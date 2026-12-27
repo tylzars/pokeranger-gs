@@ -58,7 +58,7 @@ void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDat
     if (height > -24 && height < 48) {
         CFieldPlayer *player = fieldContext->GetPlayer(-1);
 
-        if (player->mRideKind == 1 && player->mUnk_840 != 0) {
+        if (player->mRideKind == 1 && player->mIsDashing != FALSE) {
             return;
         }
 
@@ -74,12 +74,12 @@ void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDat
             return;
         }
         if (mStopsAtGround != FALSE) {
-            if (fieldContext->GetPlayer(-1)->func_v34(offset.mX, offset.mY, 20, 5, 30, 16) != 0) {
+            if (fieldContext->GetPlayer(-1)->KnockBack(offset.mX, offset.mY, 20, 5, 30, 16) != 0) {
                 StartSeqArcByDistance(29);
             }
             return;
         }
-        if (fieldContext->GetPlayer(-1)->func_v34(0, 0, 60, 5, 30, 16) != 0) {
+        if (fieldContext->GetPlayer(-1)->KnockBack(0, 0, 60, 5, 30, 16) != 0) {
             StartSeqArcByDistance(29);
         }
         fieldContext->func_ov002_020f09e0_inline(fieldContext->mMapId, -1, fieldContext->GetReturnPointX(),

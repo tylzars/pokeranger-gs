@@ -103,7 +103,7 @@ void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
         mState = 0;
     }
     player = context->GetPlayer(-1);
-    player->func_v35();
+    player->ResetMoveState();
     mSideIndex = 0;
     samePlayer = context->GetPlayer(-1);
     position = samePlayer->GetPosition();
@@ -124,7 +124,7 @@ static inline BOOL func_ov002_020e71a8_inline() {
 
 static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b, struct Vec2 *c) {
     FieldMapCollision *d = a->mMapCollision;
-    return d->SweepCircle(a->GetPlayer(-1)->GetPosition(), c, b->mUnk_800,
+    return d->SweepCircle(a->GetPlayer(-1)->GetPosition(), c, b->mCollisionRadius,
                           FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
 }
 

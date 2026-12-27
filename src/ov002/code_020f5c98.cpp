@@ -93,7 +93,7 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
                 return;
             }
             CFieldPlayer *player = fieldContext->GetPlayer(-1);
-            if (player->mRideKind == 1 && player->mUnk_840 != 0) {
+            if (player->mRideKind == 1 && player->mIsDashing != FALSE) {
                 return;
             }
             Vec2 diff = *fieldContext->GetPlayer(-1)->GetPosition();
@@ -106,7 +106,7 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
                 return;
             }
             mAreaShape.mUnk_18 &= ~FIELD_SHAPE_ENABLED;
-            if (fieldContext->GetPlayer(-1)->func_v34(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
+            if (fieldContext->GetPlayer(-1)->KnockBack(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
                 return;
             }
             StartSeqArcByDistance(0x1d);

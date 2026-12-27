@@ -68,10 +68,10 @@ static inline BOOL func_ov002_021051b4_inline(CFieldContext *a1) {
     if (a1->mStateId != 1 || a1->mNextStateId != 0) {
         b = FALSE;
     } else if (a1->GetPlayer(-1)->mRideKind < 0) {
-        if (a1->GetPlayer(-1)->mUnk_7f4 != 0 && a1->GetPlayer(-1)->mUnk_7f4 != 1) {
+        if (a1->GetPlayer(-1)->mMoveState != 0 && a1->GetPlayer(-1)->mMoveState != 1) {
             b = FALSE;
         }
-    } else if (a1->GetPlayer(-1)->mUnk_870 != 0) {
+    } else if (a1->GetPlayer(-1)->mRideActionState != 0) {
         b = FALSE;
     }
     return b;

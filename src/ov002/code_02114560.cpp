@@ -239,7 +239,7 @@ void CCommuWaitingRoomContext::UpdateField(s32 a1, CCommuDataManager *param_2) {
         v6 = (CCommuPlayer *) data_ov002_0212c838.GetActor(v5);
         if (v6) {
             v7 = v3;
-            v6->mUnk_884 = GetPlayerState(v5)->mAreaAndIcons & 0xf;
+            v6->mMapId = GetPlayerState(v5)->mAreaAndIcons & 0xf;
             if (v5 != v7) {
                 v8 = (mUnk_57b4 & (1 << v5)) != 0;
                 if (v8 != 0 && v4 == 0 &&
@@ -328,7 +328,7 @@ void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
     struct CommuPlayerState *v2 = &gCommuData.mPlayers[a2].mPlayerState;
     u8 v4;
 
-    u8 t = v1->mUnk_7f4;
+    u8 t = v1->mMoveState;
     v2->mState = (v2->mState & 0x80) | t;
     v4 = v2->mState & 0x7f;
     switch (v4) {
@@ -511,7 +511,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     q->mUnk_894 = v;
     q->SetFacingAngle(0x4000);
     q->Enable();
-    q->mUnk_7fc = 0x1800;
+    q->mMaxSpeed = 0x1800;
     struct CommuPlayer *x = &gCommuData.mPlayers[(u8) a1];
 
     if (x->mPlayerSex == 0) {
@@ -519,7 +519,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     } else {
         q->SetData(mUnk_57b0, 0);
     }
-    q->func_ov002_021005e0();
+    q->StopMoving();
     q->mUnk_89c = v;
     q->mUnk_8a8 = q->mFacingAngle;
     q->mDrawImp.mPaletteNumber = a1;

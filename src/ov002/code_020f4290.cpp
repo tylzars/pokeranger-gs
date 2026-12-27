@@ -707,7 +707,7 @@ s32 CActor::FindClearingCommuPlayer() {
     for (; index < manage->mActorCount; index++) {
         player = (CCommuPlayer *) manage->GetActor(index);
         if (player && player->mEnabled != 0) {
-            playerState = player->mUnk_7f4;
+            playerState = player->mMoveState;
             if (playerState == 9) {
                 targetId = player->mUnk_8a4;
                 objectId = mUnk_08;

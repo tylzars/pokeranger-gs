@@ -117,12 +117,12 @@ BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {
     playerPosition = player->GetPosition();
     diffX = playerPosition->mX - rockPosition->mX;
     s32 diffY = playerPosition->mY - rockPosition->mY;
-    reach = radius + player->mUnk_800;
+    reach = radius + player->mCollisionRadius;
     if (ComputeApproxLength(diffX, diffY) <= reach) {
         mMover.StartMoveByFrames_inline();
-        if (player->mUnk_7f4 != 3) {
+        if (player->mMoveState != 3) {
             damage = mUnk_864;
-            if (player->func_v34(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
+            if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
                 StartSeqArcByDistance(0x1d);
             }
         }

@@ -47,7 +47,7 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
     s32 v4;
     s32 v5;
 
-    v1 = this->GetPlayer(-1)->mUnk_848 != 0;
+    v1 = this->GetPlayer(-1)->mInvincibleTimer != 0;
     if (v1 != 0) {
         return v1;
     }
@@ -312,7 +312,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                     }
                 }
                 if (i != b && gCommuData.mPlayers[(int) i].mIsReceived != 0) {
-                    s32 e = d->mUnk_7f4;
+                    s32 e = d->mMoveState;
                     switch (func_ov002_02110668_inline8(func_ov002_02110668_inline7(i))) {
                         case 1: {
                             d->func_ov002_0210b950();
@@ -339,7 +339,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             d->mUnk_894 = h;
                             d->SetPosition(&h);
                             d->SetFacingAngle(func_ov002_02110668_inline6(i));
-                            d->func_ov002_021005e0();
+                            d->StopMoving();
                             break;
                         }
                         case 4: {
@@ -350,7 +350,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             d->mUnk_894 = h;
                             d->SetPosition(&h);
                             d->SetFacingAngle(func_ov002_02110668_inline6(i));
-                            d->func_ov002_02100678();
+                            d->SetCapturing();
                             break;
                         }
                         case 3: {
@@ -364,8 +364,8 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             d->SetFacingMode(0, 0);
                             d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
                             d->SetFacingAngle(func_ov002_02110668_inline6(i));
-                            d->mUnk_82c = 10;
-                            d->func_ov002_0210069c();
+                            d->mMoveStateTimer = 10;
+                            d->StartKnockBack();
                             break;
                         }
                         case 5: {
@@ -386,7 +386,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             d->mUnk_894 = h;
                             d->SetPosition(&h);
                             d->SetFacingMode(1, 0);
-                            d->func_ov002_021005e0();
+                            d->StopMoving();
                             (d)->func_ov002_0210b774(func_ov002_02110668_inline6(i) + 0x20000000);
                             break;
                         }

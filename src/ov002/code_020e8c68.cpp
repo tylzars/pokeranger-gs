@@ -68,20 +68,20 @@ static inline void AddPos(struct Vec2 *r, const struct Vec2 &p, const struct Vec
 void CFieldToGameOverState::Proc(CFieldContext *context, s32 frameStep) {
     Vec2 goal;
 
-    if (context->GetPlayer(-1)->mUnk_7f4 == 3) {
+    if (context->GetPlayer(-1)->mMoveState == 3) {
         CFieldPlayer *player = (context->GetPlayer(-1));
-        const Vec2 &offset = *(const Vec2 *) &player->mUnk_834.mX;
+        const Vec2 &offset = *(const Vec2 *) &player->mMoveVelocity.mX;
         Vec2 *playerPosition = (player->GetPosition());
         AddPos(&goal, *playerPosition, offset);
-        if (player->mUnk_834.mX != 0 || player->mUnk_834.mY != 0) {
-            player->mUnk_7f8 = 0xe00;
+        if (player->mMoveVelocity.mX != 0 || player->mMoveVelocity.mY != 0) {
+            player->mSpeed = 0xe00;
         }
-        if (player->HasAnim(player->mUnk_84c) != 0) {
-            player->func_ov002_0210026c(context->mMapCollision, &goal, player->mUnk_84c, 1, 1);
+        if (player->HasAnim(player->mKnockbackAnimId) != 0) {
+            player->MoveTowardPoint(context->mMapCollision, &goal, player->mKnockbackAnimId, 1, 1);
         } else {
-            player->func_ov002_0210026c(context->mMapCollision, &goal, 1, 1, 1);
+            player->MoveTowardPoint(context->mMapCollision, &goal, 1, 1, 1);
         }
-        player->mUnk_7f4 = 3;
+        player->mMoveState = 3;
     }
     if (gScreenFaders.IsFading(0) != 0) {
         return;
@@ -93,7 +93,7 @@ void CFieldToGameOverState::Proc(CFieldContext *context, s32 frameStep) {
         (context->GetPlayer(-1)->mRideKind == 2 && gSaveData.GetSaveValue_inline()->mUnk_00_7 != 0)) {
         context->SetScriptFunction("sGameOverSea", 1, 0);
     } else {
-        context->GetPlayer(-1)->func_ov002_0210107c();
+        context->GetPlayer(-1)->ApplyPlayerData();
         context->SetScriptFunction("sGameOver", 1, 1);
     }
     context->mNextStateId = 7;

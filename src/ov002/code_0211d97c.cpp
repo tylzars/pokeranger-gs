@@ -137,7 +137,7 @@ s32 func_ov002_0211db14(struct Unkov002_0211db14Z *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     if (v1 != 0) {
-        v1->func_ov002_020fe6f0(v2);
+        v1->SetActKind(v2);
     }
     return 0;
 }
@@ -186,7 +186,7 @@ s32 func_ov002_0211dbb0(struct Unkov002_0211dbb0 *a0) {
     if (v1) {
         v1->SetFacingMode(1, 0);
         v1->func_v5(2, 0);
-        v1->func_ov002_020febf0(&sp0, v2);
+        v1->StartMoveByFrames(&sp0, v2);
     }
     return 0;
 }
@@ -232,7 +232,7 @@ s32 func_ov002_0211dcb4(struct Unkov002_0211dcb4 *a0) {
     if (v1) {
         v1->SetFacingMode(1, 0);
         v1->func_v5(2, 0);
-        v1->func_ov002_020fecac(&sp0);
+        v1->MoveToPoint(&sp0);
     }
     return 0;
 }
@@ -306,7 +306,7 @@ s32 func_ov002_0211de58(struct Unkov002_0211de58 *a0) {
 }
 
 void func_ov002_0211de74(CFieldWildPokemon **a0) {
-    (*a0)->func_ov002_020feb38();
+    (*a0)->IsActionDone();
 }
 
 s32 func_ov002_0211de84(CFieldWildPokemon **a0, s32 a1) {
@@ -511,7 +511,7 @@ void func_ov002_0211e350(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     v2 = v1->mPokeParam;
-    v1->func_ov002_020ff014(v2->mSightRange << 0xc, v2->mSightAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
+    v1->FindPlayerInSightFromSelf(v2->mSightRange << 0xc, v2->mSightAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
 }
 
 void func_ov002_0211e384(CFieldWildPokemon **a0) {
@@ -523,7 +523,7 @@ void func_ov002_0211e384(CFieldWildPokemon **a0) {
     PokeParam *v2 = v1->mPokeParam;
     v3 = v2->mSightAngle;
     v4 = v2->mSightRange;
-    v1->func_ov002_020ff014(v4 << 0xc, v3, v1->GetPosition(), v2->mTargetRadius << 0xc);
+    v1->FindPlayerInSightFromSelf(v4 << 0xc, v3, v1->GetPosition(), v2->mTargetRadius << 0xc);
 }
 
 void func_ov002_0211e3cc(CFieldWildPokemon **a0) {
@@ -534,7 +534,7 @@ void func_ov002_0211e3cc(CFieldWildPokemon **a0) {
     v1 = *a0;
     v3 = v1->mPokeParam->mSightAngle;
     v4 = v1->mPokeParam->mSightRange;
-    v1->func_ov002_020ff078(v4 << 0xc, v3, v1->GetPosition(), v1->mPokeParam->mTargetRadius << 0xc);
+    v1->FindPlayerInSightFromEffect(v4 << 0xc, v3, v1->GetPosition(), v1->mPokeParam->mTargetRadius << 0xc);
 }
 
 void func_ov002_0211e414(CFieldWildPokemon **a0) {
@@ -543,7 +543,7 @@ void func_ov002_0211e414(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     v2 = v1->mPokeParam;
-    v1->func_ov002_020ff014(v2->mNearRange << 0xc, v2->mNearAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
+    v1->FindPlayerInSightFromSelf(v2->mNearRange << 0xc, v2->mNearAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
 }
 
 void func_ov002_0211e448(CFieldWildPokemon **a0) {
@@ -552,7 +552,7 @@ void func_ov002_0211e448(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     v2 = v1->mPokeParam;
-    v1->func_ov002_020ff014(v2->mUnk_20 << 0xc, v2->mNearAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
+    v1->FindPlayerInSightFromSelf(v2->mUnk_20 << 0xc, v2->mNearAngle, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
 }
 
 void func_ov002_0211e47c(CFieldWildPokemon **a0) {
@@ -561,7 +561,7 @@ void func_ov002_0211e47c(CFieldWildPokemon **a0) {
 
     v1 = *a0;
     v2 = v1->mPokeParam;
-    v1->func_ov002_020ff014(v2->mSightRange << 0xc, 0, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
+    v1->FindPlayerInSightFromSelf(v2->mSightRange << 0xc, 0, &v1->mRoamCenter, v2->mTargetRadius << 0xc);
 }
 
 void func_ov002_0211e4b0(void) {

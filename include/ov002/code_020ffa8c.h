@@ -34,6 +34,7 @@ public:
 s32 func_ov002_020ffbb0(s32 a0);
 s32 func_ov002_020ffbc8(s32 a0);
 
+#define POKEMON_SCRIPT_SLOT_COUNT 0x14
 // One script file held by CFieldPokemonScriptManage.
 struct PokemonScriptSlot {
     PokemonScriptSlot();

@@ -351,9 +351,9 @@ s32 CFieldTargetObject::IsTouchHit(s32 x, s32 y) {
 
 s32 CFieldTargetObject::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
     if (context->mStateId == 1 && context->mNextStateId == 0 &&
-        (context->GetPlayer(-1)->mUnk_7f4 == 0 || context->GetPlayer(-1)->mUnk_7f4 == 1 ||
-         context->GetPlayer(-1)->mUnk_7f4 == 2) &&
-        (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mUnk_870 == 0)) {
+        (context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
+         context->GetPlayer(-1)->mMoveState == 2) &&
+        (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
         struct Vec2 screenPosition;
 
         WorldToScreen(&context->mCamera.mCamera.mPos, GetPosition(), &screenPosition);
@@ -454,9 +454,9 @@ BOOL CFieldTargetObject::TryStartTouch(CFieldContext *context) {
     if (stateId == 1) {
         nextStateId = context->mNextStateId;
         if (nextStateId == 0) {
-            if ((context->GetPlayer(-1)->mUnk_7f4 == 0 || context->GetPlayer(-1)->mUnk_7f4 == 1 ||
-                 context->GetPlayer(-1)->mUnk_7f4 == 2) &&
-                (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mUnk_870 == 0)) {
+            if ((context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
+                 context->GetPlayer(-1)->mMoveState == 2) &&
+                (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
                 if (mTouchScriptNumber == 0) {
                     if (mState == 0) {
                         context->ClearActorOutlines();

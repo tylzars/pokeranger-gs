@@ -154,7 +154,7 @@ void CFieldCompanionState::FollowLeader(CFieldPokemon *pokemon, s32 frameStep) {
             mFollowTrail.AddPoint(followedPosition);
             keepsGap = 0;
         }
-        playerSpeed = gFieldContext->GetPlayer(-1)->mUnk_7f8;
+        playerSpeed = gFieldContext->GetPlayer(-1)->mSpeed;
         if (playerSpeed == 0) {
             playerSpeed = 0x1ccc;
         }
@@ -203,7 +203,7 @@ void CFieldCompanionState::FollowPokemonAhead(CFieldPokemon *pokemon, s32 frameS
     }
     if (distance > 0x1c000) {
         context = gFieldContext;
-        playerSpeed = context->GetPlayer(-1)->mUnk_7f8;
+        playerSpeed = context->GetPlayer(-1)->mSpeed;
         goalPointer = &goal;
         if (playerSpeed == 0) {
             playerSpeed = 0x1ccc;
@@ -292,17 +292,17 @@ void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *p
                     break;
             }
             if (mapGroup != 3) {
-                if (context->GetPlayer(-1)->mUnk_7f4 != 0) {
-                    if (context->GetPlayer(-1)->mUnk_7f4 == 1) {
+                if (context->GetPlayer(-1)->mMoveState != 0) {
+                    if (context->GetPlayer(-1)->mMoveState == 1) {
                         goto l57;
                     }
-                    if (context->GetPlayer(-1)->mUnk_7f4 == 2) {
+                    if (context->GetPlayer(-1)->mMoveState == 2) {
                         goto l57;
                     }
                 } else {
                 l57:;
                     if (context->GetPlayer(-1)->mRideKind >= 0) {
-                        if (context->GetPlayer(-1)->mUnk_870 == 0) {
+                        if (context->GetPlayer(-1)->mRideActionState == 0) {
                             goto l74;
                         }
                     } else {

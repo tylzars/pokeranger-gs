@@ -124,19 +124,26 @@ struct LoadedMessageFile;
 class CTextureVramBlock;
 class CFieldPartyNpc;
 struct FieldManageCapacities;
+#define PLAYER_JUMP_STEP_ARC 0
+#define PLAYER_JUMP_STEP_FALL 1
+#define PLAYER_JUMP_STEP_LAND 2
+#define PLAYER_JUMP_STEP_DROP_WAIT 3
+#define PLAYER_JUMP_PLAIN 0
+#define PLAYER_JUMP_SKIP_BLOCKED 1
+#define PLAYER_JUMP_DROP_SKIP_BLOCKED 2
 
 class CFieldPlayer : public CFieldActor, public IFieldTouchInputListener {
 public:
     using CFieldActor::func_v5;
     CFieldPlayer();
-    s32 func_ov002_021005e0();
-    void func_ov002_0210069c();
-    s32 func_ov002_02100c18();
-    void func_ov002_0210026c(struct FieldMapCollision *a1, struct Vec2 *a2, s32 a3, s32 a4, s32 a5);
-    s32 func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-    void func_ov002_0210107c();
-    void func_ov002_021010e4();
-    void func_ov002_02100188(s32 a1);
+    s32 StopMoving();
+    void StartKnockBack();
+    BOOL StartGameOver();
+    void MoveTowardPoint(struct FieldMapCollision *a1, struct Vec2 *a2, s32 a3, s32 a4, s32 a5);
+    BOOL StartJumpToTile(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+    void ApplyPlayerData();
+    void ApplyRideData();
+    void UpdateActorAndTimers(s32 a1);
     virtual s32 func_v24();
     virtual void func_v2(s32 a1);
     virtual s32 func_v25();
@@ -145,67 +152,67 @@ public:
     virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
     virtual void OnTouchExited(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-    virtual void func_v35();
-    virtual void func_v36();
-    void func_ov002_02100c50();
-    s32 func_ov002_02101068();
-    void func_ov002_021012a4(s32 a1);
-    void func_ov002_0210026c_set(s32 a1, s32 a2);
+    virtual s32 KnockBack(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+    virtual void ResetMoveState();
+    virtual void ClearInvincibility();
+    void ResetRideAction();
+    BOOL IsRideActionFinishing();
+    void SetRideActionTimer(s32 a1);
+    void StartInstantMove(s32 a1, s32 a2);
 
     void set_848_inline(s32 a0) {
-        mUnk_848 = a0;
+        mInvincibleTimer = a0;
     }
     void set_870_inline(s32 a0) {
-        mUnk_870 = a0;
+        mRideActionState = a0;
     }
     void set_874_inline(s32 a0) {
-        mUnk_874 = a0;
+        mActionFrames = a0;
     }
     void set_878_inline(s32 a0) {
-        mUnk_878 = a0;
+        mActionFrameCount = a0;
     }
     s32 get_874_inline() {
-        return mUnk_874;
+        return mActionFrames;
     }
     s32 get_878_inline() {
-        return mUnk_878;
+        return mActionFrameCount;
     }
 
-    /* 7f4 */ s32 mUnk_7f4;
-    /* 7f8 */ s32 mUnk_7f8;
-    /* 7fc */ s32 mUnk_7fc;
-    /* 800 */ s32 mUnk_800;
+    /* 7f4 */ s32 mMoveState;
+    /* 7f8 */ s32 mSpeed;
+    /* 7fc */ s32 mMaxSpeed;
+    /* 800 */ s32 mCollisionRadius;
     /* 804 */ s32 mUnk_804;
     /* 808 */ CFieldTouchable mTouchable;
     /* 81c */ struct ActorData *mPlayerData;
     /* 820 */ struct ActorData *mRideData;
-    /* 824 */ struct ActorData *mUnk_824;
+    /* 824 */ struct ActorData *mRide2ShadowData;
     /* 828 */ BOOL mIsRiding;
-    /* 82c */ s32 mUnk_82c;
-    /* 830 */ s32 mUnk_830;
-    /* 834 */ struct Vec2 mUnk_834;
+    /* 82c */ s32 mMoveStateTimer;
+    /* 830 */ s32 mIdleFrames;
+    /* 834 */ struct Vec2 mMoveVelocity;
     /* 83c */ s8 mRideKind;
     /* 83d */ u8 pad_83d[0x3];
-    /* 840 */ s32 mUnk_840;
+    /* 840 */ BOOL mIsDashing;
     /* 844 */ u16 mRideScore;
     /* 846 */ u8 pad_846[0x2];
-    /* 848 */ s32 mUnk_848;
-    /* 84c */ s32 mUnk_84c;
-    /* 850 */ s32 mUnk_850;
-    /* 854 */ s32 mUnk_854;
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s32 mUnk_85c;
-    /* 860 */ s32 mUnk_860;
-    /* 864 */ s32 mUnk_864;
-    /* 868 */ s32 mUnk_868;
-    /* 86c */ s32 mUnk_86c;
-    /* 870 */ s32 mUnk_870;
-    /* 874 */ s32 mUnk_874;
-    /* 878 */ s32 mUnk_878;
-    /* 87c */ s32 mUnk_87c;
-    /* 880 */ s32 mUnk_880;
-    /* 884 */ s32 mUnk_884;
+    /* 848 */ s32 mInvincibleTimer;
+    /* 84c */ s32 mKnockbackAnimId;
+    /* 850 */ s32 mLandingAngle;
+    /* 854 */ s32 mJumpStep;
+    /* 858 */ s32 mLandingHeight;
+    /* 85c */ s32 mJumpDistance;
+    /* 860 */ s32 mJumpGoalDistance;
+    /* 864 */ s32 mJumpGravity;
+    /* 868 */ s32 mJumpMaxFallSpeed;
+    /* 86c */ s32 mLandingTimer;
+    /* 870 */ s32 mRideActionState;
+    /* 874 */ s32 mActionFrames;
+    /* 878 */ s32 mActionFrameCount;
+    /* 87c */ BOOL mHasJumpPoint;
+    /* 880 */ s32 mRideActionTimer;
+    /* 884 */ s32 mMapId;
     /* 888 */ CTextureVramBlock *mPlayerVramBlock;
     /* 88c */ CTextureVramBlock *mSharedVramBlock;
 };
@@ -279,10 +286,10 @@ struct PokemonScriptSlot;
 struct CFieldPokemonScriptManage {
     CFieldPokemonScriptManage();
     virtual ~CFieldPokemonScriptManage();
-    void func_ov002_020ffb2c();
-    s32 func_ov002_020ffbe0();
-    s32 func_ov002_020ffc84(s32 a1, s32 a2);
-    struct ScriptBlock *func_ov002_020ffd3c(s32 a1);
+    void InitSlots();
+    BOOL ReleaseSlots();
+    BOOL LoadScript(s32 a1, s32 a2);
+    struct ScriptBlock *GetScriptBlock(s32 a1);
 
     /* 04 */ struct PokemonScriptSlot *mSlots;
 };
@@ -306,9 +313,9 @@ public:
     void UpdateStretchMove(s32 a1);
     void UpdateAnimMove(s32 a1);
     void UpdateHopMove(s32 a1);
-    s32 func_ov002_020feddc(Vec2 pos, s32 angle, s32 range, u32 spread, Vec2 *center, s32 radius);
-    s32 func_ov002_020ff014(s32 a1, s32 a2, Vec2 *a3, s32 a4);
-    void func_ov002_020ff078(s32 a1, s32 a2, struct Vec2 *a3, s32 a4);
+    s32 FindPlayerInSight(Vec2 pos, s32 angle, s32 range, u32 spread, Vec2 *center, s32 radius);
+    s32 FindPlayerInSightFromSelf(s32 a1, s32 a2, Vec2 *a3, s32 a4);
+    void FindPlayerInSightFromEffect(s32 a1, s32 a2, struct Vec2 *a3, s32 a4);
     virtual void func_v2(s32 a1);
     virtual void func_v4();
     virtual void func_v5(s32 a1, s32 a2);

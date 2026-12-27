@@ -106,7 +106,7 @@ void CFieldPartyNpc::func_v2(s32 frames) {
                 if (ComputeApproxLength(followedPosition->mX - startPosition.mX,
                                         followedPosition->mY - startPosition.mY) > 0x1f800) {
                     fieldContext = gFieldContext;
-                    playerSpeed = fieldContext->GetPlayer(-1)->mUnk_7f8;
+                    playerSpeed = fieldContext->GetPlayer(-1)->mSpeed;
                     if (playerSpeed == 0) {
                         playerSpeed = 0x1ccc;
                     }
@@ -153,9 +153,9 @@ s32 CFieldPartyNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
         return 1;
     }
     if (context->mStateId == 1 && context->mNextStateId == 0) {
-        if (context->GetPlayer(-1)->mUnk_7f4 == 0 || context->GetPlayer(-1)->mUnk_7f4 == 1 ||
-            context->GetPlayer(-1)->mUnk_7f4 == 2) {
-            if (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mUnk_870 == 0) {
+        if (context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
+            context->GetPlayer(-1)->mMoveState == 2) {
+            if (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0) {
                 context->SetScriptFunction(mTouchFunction, 0, 0);
                 context->mNextStateId = 7;
                 context->mNextStateArg = 0;

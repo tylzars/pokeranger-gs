@@ -77,7 +77,7 @@ void CFieldPokePortState::Enter(CFieldContext *context) {
     mActorDataLoader.StartLoad(&context->mStateDataManage, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
     gSoundManager.LoadGroup(0x17a);
     player = context->GetPlayer(-1);
-    player->func_v35();
+    player->ResetMoveState();
 }
 
 static inline s32 func_ov002_020e58f0_inline(CFieldContext *a) {

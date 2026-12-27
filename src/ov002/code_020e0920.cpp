@@ -45,7 +45,7 @@
 static inline BOOL func_ov002_020e0920_inline(CFieldContext *a0, Vec2 *a1) {
     CFieldPlayer *v1 = a0->GetPlayer(-1);
     FieldMapCollision *v2 = a0->mMapCollision;
-    return v2->SweepCircle(a0->GetPlayer(-1)->GetPosition(), a1, v1->mUnk_800,
+    return v2->SweepCircle(a0->GetPlayer(-1)->GetPosition(), a1, v1->mCollisionRadius,
                            FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
 }
 
@@ -113,7 +113,7 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
     } else {
         mExitDirection = 0;
     }
-    context->GetPlayer(-1)->func_v35();
+    context->GetPlayer(-1)->ResetMoveState();
 }
 
 CFieldGetoffPokemonState gFieldGetoffPokemonState;
@@ -194,7 +194,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             }
             mPokemonActor->StartMoveBySpeed(&goal, 0x2000);
             mPokemonActor->func_v5(2, 0);
-            (context->GetPlayer(-1))->func_ov002_0210107c();
+            (context->GetPlayer(-1))->ApplyPlayerData();
             context->GetPlayer(-1)->func_v5(1, 1);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
@@ -215,9 +215,9 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             CFieldPlayer *clearedPlayer = context->GetPlayer(-1);
             clearedPlayer->mRideData = NULL;
             CFieldPlayer *secondPlayer = context->GetPlayer(-1);
-            context->mPlayerDataManage.DeleteData(secondPlayer->mUnk_824);
+            context->mPlayerDataManage.DeleteData(secondPlayer->mRide2ShadowData);
             CFieldPlayer *secondClearedPlayer = context->GetPlayer(-1);
-            secondClearedPlayer->mUnk_824 = NULL;
+            secondClearedPlayer->mRide2ShadowData = NULL;
             context->StartPartyLoad();
             mState = 6;
             break;
@@ -298,9 +298,9 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
 }
 
 void CFieldGetoffPokemonState::Leave(CFieldContext *context) {
-    context->GetPlayer(-1)->mUnk_7f8 = 0x1ccc;
+    context->GetPlayer(-1)->mSpeed = 0x1ccc;
     CFieldPlayer *player = context->GetPlayer(-1);
-    player->mUnk_7f8 = player->mUnk_7fc;
+    player->mSpeed = player->mMaxSpeed;
 }
 
 void CFieldGetoffPokemonState::DrawState() {}

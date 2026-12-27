@@ -43,21 +43,21 @@
 #include "main/code_02059f14.h"
 #include "ov002/code_020d4140.h"
 
-CFieldWildPokemonManage data_ov002_0212992c;
+CFieldWildPokemonManage gFieldWildPokemonManage;
 
 void CFieldWildPokemonManage::func_v3() {
-    u32 v1;
-    CFieldWildPokemon *v2;
+    u32 slot;
+    CFieldWildPokemon *pokemon;
 
     CFieldActorManage::func_v3();
     if (!mActors) {
         return;
     }
-    v1 = 0;
-    for (; v1 < mCapacity; v1++) {
-        v2 = (CFieldWildPokemon *) mActors[v1];
-        if (v2 && v2->mEnabled != 0) {
-            v2->mUnk_c08.Draw();
+    slot = 0;
+    for (; slot < mCapacity; slot++) {
+        pokemon = (CFieldWildPokemon *) mActors[slot];
+        if (pokemon && pokemon->mEnabled != 0) {
+            pokemon->mUnk_c08.Draw();
         }
     }
 }

@@ -87,7 +87,7 @@ void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *context, CCommuDa
                 return;
             }
             fallingPlayer = fieldContext->GetPlayer(-1);
-            fallingPlayer->func_v34(0, 0, 0x3c, 2, 0x1e, 0x10);
+            fallingPlayer->KnockBack(0, 0, 0x3c, 2, 0x1e, 0x10);
             fieldContext->SetScriptFunction("sFallCrumbledFloor", FALSE, 0);
             fieldContext->mNextStateId = 7;
             fieldContext->mNextStateArg = 0;

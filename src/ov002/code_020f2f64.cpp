@@ -118,7 +118,7 @@ BOOL CFieldTargetObjectElectricFloor::CheckPlayerHit(CFieldContext *context, s32
 
     frames = hurtFrames;
     player = context->GetPlayer(-1);
-    if (player->mUnk_7f4 == 3) {
+    if (player->mMoveState == 3) {
         return FALSE;
     }
     playerPosition = player->GetPosition();
@@ -127,7 +127,7 @@ BOOL CFieldTargetObjectElectricFloor::CheckPlayerHit(CFieldContext *context, s32
         if (frames < 0x1e) {
             frames = 0x1e;
         }
-        if (player->func_v34(0, 0, frames, 2, frames, 0x800) != 0) {
+        if (player->KnockBack(0, 0, frames, 2, frames, 0x800) != 0) {
             if (context->GetGauge(-1) != 0) {
                 StartSeqArcByDistance(0x1df);
                 mIsHitSoundOn = TRUE;

@@ -128,12 +128,12 @@ BOOL CFieldTargetObjectFlyingPlate::CheckFlightEnd(CFieldContext *context) {
     plateWidth = mAreaShape.mUnk_08.mUnk_08;
     diffX = playerPosition->mX - platePosition->mX;
     diffY = playerPosition->mY - platePosition->mY;
-    reach = player->mUnk_800 + plateWidth / 2;
+    reach = player->mCollisionRadius + plateWidth / 2;
     if (ComputeApproxLength(diffX, diffY) <= reach) {
         mMover.StartMoveByFrames_inline();
-        if (player->mUnk_7f4 != 3) {
+        if (player->mMoveState != 3) {
             damage = mUnk_864;
-            if (player->func_v34(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
+            if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
                 StartSeqArcByDistance(0x1d);
             }
         }

@@ -137,7 +137,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             break;
         case 0xb:
             CCommuFieldTargetClearState::Leave(p1);
-            (p1->GetPlayer(-1))->func_ov002_021005e0();
+            (p1->GetPlayer(-1))->StopMoving();
             p1->mNextStateId = 1;
             p1->mNextStateArg = 0;
             break;

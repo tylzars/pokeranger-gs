@@ -60,59 +60,60 @@ static inline s32 func_ov002_0210173c_inline2(Vec2 a) {
     return ComputeApproxLength(a.mX, a.mY);
 }
 
-s32 CFieldPlayerControl::IsTouchHit(s32 a1, s32 a2) {
+s32 CFieldPlayerControl::IsTouchHit(s32 touchX, s32 touchY) {
     s32 x;
     s32 y;
-    s32 d;
-    Vec2 *p = mUnk_08->GetPosition();
-    CFieldPlayer *b = mUnk_08;
+    s32 rideKind;
+    Vec2 *position = mPlayer->GetPosition();
+    CFieldPlayer *player = mPlayer;
 
-    d = b->mRideKind;
-    y = p->mY - (b->mHeightMotion.mBaseHeight + b->mHeightMotion.mOffset);
-    x = p->mX;
-    switch (d) {
+    rideKind = player->mRideKind;
+    y = position->mY - (player->mHeightMotion.mBaseHeight + player->mHeightMotion.mOffset);
+    x = position->mX;
+    switch (rideKind) {
         case 0:
         case 1:
         case 2:
         case 3:
-            return a1 >= x - 0x18000 && a1 < x + 0x18000 && a2 >= y - 0x28000 && a2 < y + 0x8000 ? 0 : 1;
+            return touchX >= x - 0x18000 && touchX < x + 0x18000 && touchY >= y - 0x28000 && touchY < y + 0x8000 ? 0
+                                                                                                                 : 1;
         default:
-            return a1 >= x - 0xa000 && a1 >= x + 0xa000 && a2 < y - 0x20000 && a2 >= y + 0x8000 ? 0 : 1;
+            return touchX >= x - 0xa000 && touchX >= x + 0xa000 && touchY < y - 0x20000 && touchY >= y + 0x8000 ? 0 : 1;
     }
 }
 
-s32 CFieldPlayerControl::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
-    CFieldPlayer *v1;
-    CFieldPlayer *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct RideJumpPoint *v7;
-    struct RideJumpPoint *v8;
+s32 CFieldPlayerControl::OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY) {
+    CFieldPlayer *unusedPlayer;
+    CFieldPlayer *unusedOtherPlayer;
+    s32 offsetX;
+    s32 facing;
+    s32 jumpDirection;
+    s32 angleOrRide;
+    struct RideJumpPoint *ride0Point;
+    struct RideJumpPoint *ride2Point;
 
-    gFieldTouchManage.SetExclusiveTouchable(&mUnk_10);
-    if (a1->GetPlayer(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
-        if (a1->GetPlayer(-1)->mUnk_7f4 != 0) {
-            v3 = a2 - mUnk_08->GetPosition()->mX;
-            v6 = FX_Atan2Idx(a3 - mUnk_08->GetPosition()->mY, v3);
-            v4 = mUnk_08->mFacingAngle;
-            v5 = (u32) (v4 - 0x3000 << 0x10) >> 0x1d;
-            if (AbsValue((s16) (v6 - v4)) < 0x3000) {
-                mUnk_68 = 1;
+    gFieldTouchManage.SetExclusiveTouchable(&mTouchable);
+    if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mUnk_08) {
+        if (context->GetPlayer(-1)->mMoveState != 0) {
+            offsetX = touchX - mPlayer->GetPosition()->mX;
+            angleOrRide = FX_Atan2Idx(touchY - mPlayer->GetPosition()->mY, offsetX);
+            facing = mPlayer->mFacingAngle;
+            jumpDirection = (u32) (facing - 0x3000 << 0x10) >> 0x1d;
+            if (AbsValue((s16) (angleOrRide - facing)) < 0x3000) {
+                mIsDashRequested = TRUE;
             }
-            v6 = mUnk_08->mRideKind;
-            switch (v6) {
+            angleOrRide = mPlayer->mRideKind;
+            switch (angleOrRide) {
                 case 0:
-                    v7 = &a1->mRide0JumpPoints[v5];
-                    if (v7 != 0 && v7->mIsSet != 0) {
-                        mUnk_68 = 1;
+                    ride0Point = &context->mRide0JumpPoints[jumpDirection];
+                    if (ride0Point != NULL && ride0Point->mIsSet != 0) {
+                        mIsDashRequested = TRUE;
                     }
                     break;
                 case 2:
-                    v8 = &a1->mRide2JumpPoints[v5];
-                    if (v8 != 0 && v8->mIsSet != 0) {
-                        mUnk_68 = 1;
+                    ride2Point = &context->mRide2JumpPoints[jumpDirection];
+                    if (ride2Point != NULL && ride2Point->mIsSet != 0) {
+                        mIsDashRequested = TRUE;
                     }
                     break;
             }
@@ -121,149 +122,149 @@ s32 CFieldPlayerControl::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CFieldPlayerControl::OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3) {
-    if (mUnk_08 != NULL) {
-        Vec2 p = *mUnk_08->GetPosition();
-        s32 dx = a2 - p.mX;
-        s32 dy = a3 - p.mY;
+s32 CFieldPlayerControl::OnTouchHeld(CFieldContext *context, s32 touchX, s32 touchY) {
+    if (mPlayer != NULL) {
+        Vec2 position = *mPlayer->GetPosition();
+        s32 dx = touchX - position.mX;
+        s32 dy = touchY - position.mY;
         if ((dx < 0 ? -dx : dx) >= 0x8000 || (dy < 0 ? -dy : dy) >= 0x8000) {
             s32 i = FX_Atan2Idx(dy, dx) >> 4;
-            mUnk_38.mX = FX_Mul(FX_SinCosTable_[i * 2 + 1], 0xa000);
-            mUnk_38.mY = FX_Mul(FX_SinCosTable_[i * 2], 0xa000);
-            mUnk_24.mUnk_10 = 1;
+            mTouchDirection.mX = FX_Mul(FX_SinCosTable_[i * 2 + 1], 0xa000);
+            mTouchDirection.mY = FX_Mul(FX_SinCosTable_[i * 2], 0xa000);
+            mButtonable.mUnk_10 = 1;
         }
     }
     return 1;
 }
 
-s32 CFieldPlayerControl::OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
-    mUnk_24.mUnk_10 = 0;
-    gFieldTouchManage.SetExclusiveTouchable(0);
-    mUnk_60 = 0;
-    if (mUnk_5c >= 0x14) {
+s32 CFieldPlayerControl::OnTouchReleased(CFieldContext *context, s32 touchX, s32 touchY) {
+    mButtonable.mUnk_10 = 0;
+    gFieldTouchManage.SetExclusiveTouchable(NULL);
+    mReleasedFrames = 0;
+    if (mReleaseGapFrames >= 0x14) {
         mUnk_64 = 0;
     }
-    mUnk_5c = 0;
+    mReleaseGapFrames = 0;
     return 1;
 }
 
-void CFieldPlayerControl::func_ov002_02101680() {
-    gFieldTouchManage.Add(&mUnk_10, TRUE);
+void CFieldPlayerControl::AddTouchable() {
+    gFieldTouchManage.Add(&mTouchable, TRUE);
 }
 
-u16 CFieldPlayerControl::func_v0(u16 a1) {
-    return a1 & 0x8f1;
+u16 CFieldPlayerControl::func_v0(u16 keys) {
+    return keys & 0x8f1;
 }
 
-u16 CFieldPlayerControl::func_v2(CFieldContext *a1, u16 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+u16 CFieldPlayerControl::func_v2(CFieldContext *context, u16 heldKeys) {
+    s32 moveX;
+    s32 hasDirection;
+    s32 moveY;
 
-    if ((u32) a1->mNextStateId <= 1) {
-        v1 = 0;
-        v2 = 0;
-        v3 = 0;
-        if ((a2 & 0x10) != 0) {
-            v1 += 0xa000;
-            v2 = 1;
-        } else if ((a2 & 0x20) != 0) {
-            v1 -= 0xa000;
-            v2 = 1;
+    if ((u32) context->mNextStateId <= 1) {
+        moveX = 0;
+        hasDirection = 0;
+        moveY = 0;
+        if ((heldKeys & 0x10) != 0) {
+            moveX += 0xa000;
+            hasDirection = 1;
+        } else if ((heldKeys & 0x20) != 0) {
+            moveX -= 0xa000;
+            hasDirection = 1;
         }
-        if ((a2 & 0x80) != 0) {
-            v3 += 0xa000;
-            v2 = 1;
-        } else if ((a2 & 0x40) != 0) {
-            v3 -= 0xa000;
-            v2 = 1;
+        if ((heldKeys & 0x80) != 0) {
+            moveY += 0xa000;
+            hasDirection = 1;
+        } else if ((heldKeys & 0x40) != 0) {
+            moveY -= 0xa000;
+            hasDirection = 1;
         }
-        if (v2 != 0) {
-            mUnk_40 = 1;
-            mUnk_44.mX = v1;
-            mUnk_44.mY = v3;
+        if (hasDirection != 0) {
+            mHasKeyInput = TRUE;
+            mKeyDirection.mX = moveX;
+            mKeyDirection.mY = moveY;
         }
-        return a2 & 0xf0;
+        return heldKeys & 0xf0;
     }
     return 0;
 }
 
-u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
-    if (a1->mStateId == 1 && a1->mNextStateId == 0) {
-        if ((a2 & 1) &&
-            (a1->GetPlayer(-1)->mUnk_7f4 == 0 || a1->GetPlayer(-1)->mUnk_7f4 == 1 ||
-             a1->GetPlayer(-1)->mUnk_7f4 == 2) &&
-            (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mUnk_870 == 0)) {
-            Vec2 b = *mUnk_08->GetPosition();
-            CFieldPlayer *c = mUnk_08;
-            s32 f = c->mUnk_800 + 0x20000;
-            u16 g = c->mFacingAngle;
-            CFieldActorManage *h = a1->mNpcManage;
-            CFieldNpc *d = NULL;
-            s32 e = 0x100000;
-            u32 i;
+u16 CFieldPlayerControl::func_v1(CFieldContext *context, u16 pressedKeys) {
+    if (context->mStateId == 1 && context->mNextStateId == 0) {
+        if ((pressedKeys & 1) &&
+            (context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
+             context->GetPlayer(-1)->mMoveState == 2) &&
+            (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
+            Vec2 position = *mPlayer->GetPosition();
+            CFieldPlayer *player = mPlayer;
+            s32 reach = player->mCollisionRadius + 0x20000;
+            u16 facing = player->mFacingAngle;
+            CFieldActorManage *npcs = context->mNpcManage;
+            CFieldNpc *nearestNpc = NULL;
+            s32 npcDistance = 0x100000;
+            u32 index;
 
-            for (i = 0; i < h->mActorCount; i++) {
-                CFieldNpc *j = (CFieldNpc *) h->GetActor(i);
-                if (j->mEnabled) {
-                    Vec2 k;
-                    func_ov002_0210173c_inline(k, *j->GetPosition(), b);
-                    s32 l = func_ov002_0210173c_inline2(k);
-                    if (l < e && l <= f + j->mTouchRadius) {
-                        u16 m = FX_Atan2Idx(k.mY, k.mX) - g;
-                        if (m <= 0x2000 || m >= 0xe000) {
-                            d = j;
-                            e = l;
+            for (index = 0; index < npcs->mActorCount; index++) {
+                CFieldNpc *npc = (CFieldNpc *) npcs->GetActor(index);
+                if (npc->mEnabled) {
+                    Vec2 offset;
+                    func_ov002_0210173c_inline(offset, *npc->GetPosition(), position);
+                    s32 distance = func_ov002_0210173c_inline2(offset);
+                    if (distance < npcDistance && distance <= reach + npc->mTouchRadius) {
+                        u16 angle = FX_Atan2Idx(offset.mY, offset.mX) - facing;
+                        if (angle <= 0x2000 || angle >= 0xe000) {
+                            nearestNpc = npc;
+                            npcDistance = distance;
                         }
                     }
                 }
             }
-            if (d != NULL) {
-                d->func_ov002_021063d8(a1);
+            if (nearestNpc != NULL) {
+                nearestNpc->func_ov002_021063d8(context);
                 return 1;
             }
 
-            CFieldTargetObjectManage *n = a1->mTargetObjectManage;
-            s32 p = 0x100000;
-            CFieldTargetObject *o = NULL;
-            for (u32 i = 0; i < n->mActorCount; i++) {
-                CFieldTargetObject *j = n->GetActor(i);
-                if (j->mEnabled && j->GetTouchRadius() > 0) {
-                    Vec2 k;
-                    func_ov002_0210173c_inline(k, *j->GetPosition(), b);
-                    s32 l = func_ov002_0210173c_inline2(k);
-                    if (l < p && l <= f + j->GetTouchRadius()) {
-                        u16 m = FX_Atan2Idx(k.mY, k.mX) - g;
-                        if (m <= 0x2000 || m >= 0xe000) {
-                            o = j;
-                            p = l;
+            CFieldTargetObjectManage *targetObjects = context->mTargetObjectManage;
+            s32 targetDistance = 0x100000;
+            CFieldTargetObject *nearestTarget = NULL;
+            for (u32 index = 0; index < targetObjects->mActorCount; index++) {
+                CFieldTargetObject *targetObject = targetObjects->GetActor(index);
+                if (targetObject->mEnabled && targetObject->GetTouchRadius() > 0) {
+                    Vec2 offset;
+                    func_ov002_0210173c_inline(offset, *targetObject->GetPosition(), position);
+                    s32 distance = func_ov002_0210173c_inline2(offset);
+                    if (distance < targetDistance && distance <= reach + targetObject->GetTouchRadius()) {
+                        u16 angle = FX_Atan2Idx(offset.mY, offset.mX) - facing;
+                        if (angle <= 0x2000 || angle >= 0xe000) {
+                            nearestTarget = targetObject;
+                            targetDistance = distance;
                         }
                     }
                 }
             }
-            if (o != NULL) {
-                o->TryStartTouch(a1);
+            if (nearestTarget != NULL) {
+                nearestTarget->TryStartTouch(context);
                 return 1;
             }
         }
-        if (a2 & 0x800) {
-            CFieldPlayer *c = mUnk_08;
-            if (c->mIsRiding != 0) {
-                if (c->mUnk_7f8 >= data_ov002_021244c8->mUnk_08 && c->mUnk_7f4 != 0) {
-                    mUnk_68 = 1;
+        if (pressedKeys & 0x800) {
+            CFieldPlayer *player = mPlayer;
+            if (player->mIsRiding != 0) {
+                if (player->mSpeed >= gPlayerControlParams->mUnk_08 && player->mMoveState != 0) {
+                    mIsDashRequested = TRUE;
                     return 0x800;
                 }
-                if (c->mUnk_870 == 0 && c->mUnk_7f8 == 0 && c->mUnk_880 == 0) {
-                    c->mUnk_870 = 5;
-                    mUnk_08->func_ov002_021012a4(-1);
+                if (player->mRideActionState == 0 && player->mSpeed == 0 && player->mRideActionTimer == 0) {
+                    player->mRideActionState = 5;
+                    mPlayer->SetRideActionTimer(-1);
                     return 0x800;
                 }
-            } else if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden && a1->mMapKind != 6 && a1->mMapKind != 5 &&
-                       a1->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {
-                switch (c->mUnk_7f4) {
+            } else if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden && context->mMapKind != 6 &&
+                       context->mMapKind != 5 && context->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {
+                switch (player->mMoveState) {
                     case 0:
                     case 1:
-                        a1->mTouchFlags.mStartsPartyAbsorb = 1;
+                        context->mTouchFlags.mStartsPartyAbsorb = 1;
                         return 0x800;
                 }
             }
@@ -272,8 +273,8 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-void CFieldPlayerControl::func_ov002_02101b8c(CFieldContext *a1) {
-    gFieldButtonManage.Add(&mUnk_24, TRUE);
+void CFieldPlayerControl::AddButtonable(CFieldContext *context) {
+    gFieldButtonManage.Add(&mButtonable, TRUE);
 }
 
 static inline s32 func_ov002_02101bac_inline3(s32 a, s32 b, s32 c) {
@@ -301,608 +302,624 @@ static inline s32 func_ov002_02101bac_inline6(Vec2 a) {
     return ComputeApproxLength(a.mX, a.mY);
 }
 
-s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
-    s32 b = 0;
-    s32 c = 0;
-    s32 d = 0;
-    s32 e = 0;
-    s32 f = a->mFramesPerUpdate;
-    s32 g = 0xffff;
-    CMapPlacementDataLayerFloorAttribute *h =
-        (CMapPlacementDataLayerFloorAttribute *) a->mPlacementData.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
-    if (h != NULL) {
-        e = h->GetTile(h->GetTileIndexAtPosition(mUnk_08->GetPosition()));
+s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
+    s32 usesInertia = 0;
+    s32 pausesAnim = 0;
+    s32 inputKind = 0;
+    s32 floorTile = 0;
+    s32 frames = context->mFramesPerUpdate;
+    s32 direction = 0xffff;
+    CMapPlacementDataLayerFloorAttribute *floorLayer =
+        (CMapPlacementDataLayerFloorAttribute *) context->mPlacementData.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
+    if (floorLayer != NULL) {
+        floorTile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(mPlayer->GetPosition()));
     }
-    CMapPlacementDataLayerWallAttribute *i =
-        (CMapPlacementDataLayerWallAttribute *) a->mPlacementData.FindLayer(MAP_LAYER_WALL_ATTRIBUTE);
-    if (i != NULL) {
-        i->GetTile(i->GetTileIndexAtPosition(mUnk_08->GetPosition()));
+    CMapPlacementDataLayerWallAttribute *wallLayer =
+        (CMapPlacementDataLayerWallAttribute *) context->mPlacementData.FindLayer(MAP_LAYER_WALL_ATTRIBUTE);
+    if (wallLayer != NULL) {
+        wallLayer->GetTile(wallLayer->GetTileIndexAtPosition(mPlayer->GetPosition()));
     }
-    BOOL j = FALSE;
-    Vec2 k;
-    k.mX = 0;
-    k.mY = 0;
-    switch (a->GetPlayer(-1)->mUnk_7f4) {
+    BOOL isMoving = FALSE;
+    Vec2 move;
+    move.mX = 0;
+    move.mY = 0;
+    switch (context->GetPlayer(-1)->mMoveState) {
         case 3:
-            func_ov002_02101bac_inline4(k, *mUnk_08->GetPosition(), mUnk_08->mUnk_834);
-            if (mUnk_08->mUnk_834.mX != 0 || mUnk_08->mUnk_834.mY != 0) {
-                mUnk_08->mUnk_7f8 = 0x3800;
+            func_ov002_02101bac_inline4(move, *mPlayer->GetPosition(), mPlayer->mMoveVelocity);
+            if (mPlayer->mMoveVelocity.mX != 0 || mPlayer->mMoveVelocity.mY != 0) {
+                mPlayer->mSpeed = 0x3800;
             }
-            if (mUnk_08->HasAnim(mUnk_08->mUnk_84c)) {
-                mUnk_08->func_ov002_0210026c(a->mMapCollision, &k, mUnk_08->mUnk_84c, f, 1);
+            if (mPlayer->HasAnim(mPlayer->mKnockbackAnimId)) {
+                mPlayer->MoveTowardPoint(context->mMapCollision, &move, mPlayer->mKnockbackAnimId, frames, 1);
             } else {
-                mUnk_08->func_ov002_0210026c(a->mMapCollision, &k, 1, f, 1);
+                mPlayer->MoveTowardPoint(context->mMapCollision, &move, 1, frames, 1);
             }
-            mUnk_08->mUnk_7f4 = 3;
+            mPlayer->mMoveState = 3;
             break;
         case 5:
-            mUnk_08->mUnk_7f4 = 5;
+            mPlayer->mMoveState = 5;
             break;
         case 6:
-            func_ov002_0210496c(a);
+            UpdateJump(context);
             break;
         case 9:
-            mUnk_08->mUnk_7f4 = 9;
+            mPlayer->mMoveState = 9;
             break;
         default: {
-            k.mX = 0;
-            k.mY = 0;
-            if (mUnk_40 != 0) {
-                j = TRUE;
-                k = mUnk_44;
-                d = 2;
-            } else if (mUnk_24.mUnk_10 != 0) {
-                j = TRUE;
-                k = mUnk_38;
-                d = 1;
+            move.mX = 0;
+            move.mY = 0;
+            if (mHasKeyInput != FALSE) {
+                isMoving = TRUE;
+                move = mKeyDirection;
+                inputKind = 2;
+            } else if (mButtonable.mUnk_10 != 0) {
+                isMoving = TRUE;
+                move = mTouchDirection;
+                inputKind = 1;
             }
-            s32 x = func_ov002_02101bac_inline6(k);
-            s32 m;
-            switch (mUnk_08->mRideKind) {
+            s32 length = func_ov002_02101bac_inline6(move);
+            s32 speed;
+            switch (mPlayer->mRideKind) {
                 case 0:
-                    m = 0x2ccc;
+                    speed = 0x2ccc;
                     break;
                 case 1:
-                    m = 0x2ccc;
+                    speed = 0x2ccc;
                     break;
                 case 2:
-                    m = 0x2ccc;
+                    speed = 0x2ccc;
                     break;
                 default:
-                    if (a->mMapKind == 1) {
-                        m = 0x1333;
-                    } else if (e == 14 || e == 31) {
-                        m = 0x1000;
+                    if (context->mMapKind == 1) {
+                        speed = 0x1333;
+                    } else if (floorTile == 14 || floorTile == 31) {
+                        speed = 0x1000;
                     } else {
-                        m = mUnk_08->mUnk_7fc;
+                        speed = mPlayer->mMaxSpeed;
                     }
-                    if (a->mMapKind == 11) {
-                        m /= 2;
+                    if (context->mMapKind == 11) {
+                        speed /= 2;
                     }
                     break;
             }
-            if (x != 0) {
-                s32 n = ((s64) m << 12) / x;
-                k.mX = MUL_FIXED12_ROUNDED(k.mX, n);
-                k.mY = MUL_FIXED12_ROUNDED(k.mY, n);
+            if (length != 0) {
+                s32 scale = ((s64) speed << 12) / length;
+                move.mX = MUL_FIXED12_ROUNDED(move.mX, scale);
+                move.mY = MUL_FIXED12_ROUNDED(move.mY, scale);
             }
-            s32 o;
-            if (j) {
-                o = FX_Atan2Idx(k.mY, k.mX);
-                g = (o & 0xe000) + ((o & 0x1000) ? 0x2000 : 0);
+            s32 angle;
+            if (isMoving) {
+                angle = FX_Atan2Idx(move.mY, move.mX);
+                direction = (angle & 0xe000) + ((angle & 0x1000) ? 0x2000 : 0);
             }
-            BOOL p = FALSE;
-            if (i != NULL) {
-                switch (i->GetTile(i->GetTileIndexAtPosition(mUnk_08->GetPosition()))) {
+            BOOL isJumping = FALSE;
+            if (wallLayer != NULL) {
+                switch (wallLayer->GetTile(wallLayer->GetTileIndexAtPosition(mPlayer->GetPosition()))) {
                     case 51:
-                        if (g == 0 || g == 0xe000 || g == 0x2000) {
-                            mUnk_08->func_ov002_02100c6c(0, 0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x10000, 8, 0);
-                            p = TRUE;
+                        if (direction == 0 || direction == 0xe000 || direction == 0x2000) {
+                            mPlayer->StartJumpToTile(0, 0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x10000, 8,
+                                                     PLAYER_JUMP_PLAIN);
+                            isJumping = TRUE;
                         }
                         break;
                     case 52:
-                        if (g == 0x8000 || g == 0xa000 || g == 0x6000) {
-                            mUnk_08->func_ov002_02100c6c(0x8000, -0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x10000, 8,
-                                                         0);
-                            p = TRUE;
+                        if (direction == 0x8000 || direction == 0xa000 || direction == 0x6000) {
+                            mPlayer->StartJumpToTile(0x8000, -0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x10000, 8,
+                                                     PLAYER_JUMP_PLAIN);
+                            isJumping = TRUE;
                         }
                         break;
                     case 53:
-                        if (g == 0x4000 || g == 0x6000 || g == 0x2000) {
-                            mUnk_08->func_ov002_02100c6c(0x4000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x28000, 8, 0);
-                            p = TRUE;
+                        if (direction == 0x4000 || direction == 0x6000 || direction == 0x2000) {
+                            mPlayer->StartJumpToTile(0x4000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x28000, 8,
+                                                     PLAYER_JUMP_PLAIN);
+                            isJumping = TRUE;
                         }
                         break;
                     case 54:
-                        if (g == 0xc000 || g == 0xa000 || g == 0xe000) {
-                            mUnk_08->func_ov002_02100c6c(0xc000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x28000, 8, 0);
-                            p = TRUE;
+                        if (direction == 0xc000 || direction == 0xa000 || direction == 0xe000) {
+                            mPlayer->StartJumpToTile(0xc000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x28000, 8,
+                                                     PLAYER_JUMP_PLAIN);
+                            isJumping = TRUE;
                         }
                         break;
                     case 55:
-                        if (g == 0 || g == 0xe000 || g == 0x2000) {
-                            mUnk_08->func_ov002_02100c6c(0, 0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x20000, 8, 0);
-                            p = TRUE;
+                        if (direction == 0 || direction == 0xe000 || direction == 0x2000) {
+                            mPlayer->StartJumpToTile(0, 0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x20000, 8,
+                                                     PLAYER_JUMP_PLAIN);
+                            isJumping = TRUE;
                         }
                         break;
                     case 56:
-                        if (g == 0x8000 || g == 0xa000 || g == 0x6000) {
-                            mUnk_08->func_ov002_02100c6c(0x8000, -0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x20000, 8,
-                                                         0);
-                            p = TRUE;
+                        if (direction == 0x8000 || direction == 0xa000 || direction == 0x6000) {
+                            mPlayer->StartJumpToTile(0x8000, -0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x20000, 8,
+                                                     PLAYER_JUMP_PLAIN);
+                            isJumping = TRUE;
                         }
                         break;
                     case 57:
-                        if (g == 0x4000 || g == 0x6000 || g == 0x2000) {
-                            mUnk_08->func_ov002_02100c6c(0x4000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x38000, 8, 0);
-                            p = TRUE;
+                        if (direction == 0x4000 || direction == 0x6000 || direction == 0x2000) {
+                            mPlayer->StartJumpToTile(0x4000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x38000, 8,
+                                                     PLAYER_JUMP_PLAIN);
+                            isJumping = TRUE;
                         }
                         break;
                     case 58:
-                        if (g == 0xc000 || g == 0xa000 || g == 0xe000) {
-                            mUnk_08->func_ov002_02100c6c(0xc000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x38000, 8, 0);
-                            p = TRUE;
+                        if (direction == 0xc000 || direction == 0xa000 || direction == 0xe000) {
+                            mPlayer->StartJumpToTile(0xc000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x38000, 8,
+                                                     PLAYER_JUMP_PLAIN);
+                            isJumping = TRUE;
                         }
                         break;
                     case 59:
-                        if (g == 0 || g == 0xe000 || g == 0x2000) {
-                            mUnk_08->func_ov002_02100c6c(0, 0x2000, -0x2000, 0x333, 0x3000, 0x20000, 0x10000, 16, 1);
-                            p = TRUE;
+                        if (direction == 0 || direction == 0xe000 || direction == 0x2000) {
+                            mPlayer->StartJumpToTile(0, 0x2000, -0x2000, 0x333, 0x3000, 0x20000, 0x10000, 16,
+                                                     PLAYER_JUMP_SKIP_BLOCKED);
+                            isJumping = TRUE;
                         }
                         break;
                     case 60:
-                        if (g == 0x8000 || g == 0xa000 || g == 0x6000) {
-                            mUnk_08->func_ov002_02100c6c(0x8000, -0x2000, -0x2000, 0x333, 0x3000, 0x20000, 0x10000, 16,
-                                                         1);
-                            p = TRUE;
+                        if (direction == 0x8000 || direction == 0xa000 || direction == 0x6000) {
+                            mPlayer->StartJumpToTile(0x8000, -0x2000, -0x2000, 0x333, 0x3000, 0x20000, 0x10000, 16,
+                                                     PLAYER_JUMP_SKIP_BLOCKED);
+                            isJumping = TRUE;
                         }
                         break;
                     case 61:
-                        if (g == 0x4000 || g == 0x6000 || g == 0x2000) {
-                            mUnk_08->func_ov002_02100c6c(0x4000, 0, -0x2000, 0x333, 0x3000, 0, 0x20000, 16, 1);
-                            p = TRUE;
+                        if (direction == 0x4000 || direction == 0x6000 || direction == 0x2000) {
+                            mPlayer->StartJumpToTile(0x4000, 0, -0x2000, 0x333, 0x3000, 0, 0x20000, 16,
+                                                     PLAYER_JUMP_SKIP_BLOCKED);
+                            isJumping = TRUE;
                         }
                         break;
                     case 62:
-                        if (g == 0xc000 || g == 0xa000 || g == 0xe000) {
-                            mUnk_08->func_ov002_02100c6c(0xc000, 0, -0x2000, 0x333, 0x3000, 0, 0x20000, 16, 1);
-                            p = TRUE;
+                        if (direction == 0xc000 || direction == 0xa000 || direction == 0xe000) {
+                            mPlayer->StartJumpToTile(0xc000, 0, -0x2000, 0x333, 0x3000, 0, 0x20000, 16,
+                                                     PLAYER_JUMP_SKIP_BLOCKED);
+                            isJumping = TRUE;
                         }
                         break;
                 }
             }
-            if (p) {
+            if (isJumping) {
                 break;
             }
-            if (h != NULL) {
-                s32 q = h->GetTile(h->GetTileIndexAtPosition(mUnk_08->GetPosition()));
-                s32 s = gSaveData.GetSaveValue_inline()->mFloorCarrySpeed;
-                s32 r = gSaveData.GetSaveValue_inline()->mFloorPushSpeed;
-                switch (q) {
+            if (floorLayer != NULL) {
+                s32 tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(mPlayer->GetPosition()));
+                s32 carrySpeed = gSaveData.GetSaveValue_inline()->mFloorCarrySpeed;
+                s32 pushSpeed = gSaveData.GetSaveValue_inline()->mFloorPushSpeed;
+                switch (tile) {
                     case 15:
-                        k.mY -= r;
-                        j = TRUE;
+                        move.mY -= pushSpeed;
+                        isMoving = TRUE;
                         break;
                     case 16:
-                        k.mX += r;
-                        j = TRUE;
+                        move.mX += pushSpeed;
+                        isMoving = TRUE;
                         break;
                     case 17:
-                        k.mY += r;
-                        j = TRUE;
+                        move.mY += pushSpeed;
+                        isMoving = TRUE;
                         break;
                     case 18:
-                        k.mX -= r;
-                        j = TRUE;
+                        move.mX -= pushSpeed;
+                        isMoving = TRUE;
                         break;
                     case 19: {
-                        s32 w = MUL_FIXED12_ROUNDED(r, 0xb33);
-                        k.mX += w;
-                        k.mY -= w;
-                        j = TRUE;
+                        s32 diagonal = MUL_FIXED12_ROUNDED(pushSpeed, 0xb33);
+                        move.mX += diagonal;
+                        move.mY -= diagonal;
+                        isMoving = TRUE;
                         break;
                     }
                     case 20: {
-                        s32 w = MUL_FIXED12_ROUNDED(r, 0xb33);
-                        k.mX += w;
-                        k.mY += w;
-                        j = TRUE;
+                        s32 diagonal = MUL_FIXED12_ROUNDED(pushSpeed, 0xb33);
+                        move.mX += diagonal;
+                        move.mY += diagonal;
+                        isMoving = TRUE;
                         break;
                     }
                     case 21: {
-                        s32 w = MUL_FIXED12_ROUNDED(r, 0xb33);
-                        k.mX -= w;
-                        k.mY += w;
-                        j = TRUE;
+                        s32 diagonal = MUL_FIXED12_ROUNDED(pushSpeed, 0xb33);
+                        move.mX -= diagonal;
+                        move.mY += diagonal;
+                        isMoving = TRUE;
                         break;
                     }
                     case 22: {
-                        s32 w = -MUL_FIXED12_ROUNDED(r, 0xb33);
-                        k.mX += w;
-                        k.mY += w;
-                        j = TRUE;
+                        s32 diagonal = -MUL_FIXED12_ROUNDED(pushSpeed, 0xb33);
+                        move.mX += diagonal;
+                        move.mY += diagonal;
+                        isMoving = TRUE;
                         break;
                     }
                     case 23: {
-                        mUnk_40 = 0;
-                        mUnk_24.mUnk_10 = 0;
-                        j = TRUE;
-                        s32 w = func_ov002_02101bac_inline3(-((u16) mUnk_08->GetPosition()->mX - 0x8000), -s, s);
-                        mUnk_08->SetPositionXY(w + mUnk_08->GetPosition()->mX, mUnk_08->GetPosition()->mY);
-                        func_ov002_02101bac_inline5(k, 0, -s);
-                        m = s;
+                        mHasKeyInput = FALSE;
+                        mButtonable.mUnk_10 = 0;
+                        isMoving = TRUE;
+                        s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mX - 0x8000),
+                                                                 -carrySpeed, carrySpeed);
+                        mPlayer->SetPositionXY(offset + mPlayer->GetPosition()->mX, mPlayer->GetPosition()->mY);
+                        func_ov002_02101bac_inline5(move, 0, -carrySpeed);
+                        speed = carrySpeed;
                         break;
                     }
                     case 24: {
-                        mUnk_40 = 0;
-                        mUnk_24.mUnk_10 = 0;
-                        j = TRUE;
-                        s32 w = func_ov002_02101bac_inline3(-((u16) mUnk_08->GetPosition()->mY - 0x8000), -s, s);
-                        mUnk_08->SetPositionXY(mUnk_08->GetPosition()->mX, w + mUnk_08->GetPosition()->mY);
-                        func_ov002_02101bac_inline5(k, s, 0);
-                        m = s;
+                        mHasKeyInput = FALSE;
+                        mButtonable.mUnk_10 = 0;
+                        isMoving = TRUE;
+                        s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mY - 0x8000),
+                                                                 -carrySpeed, carrySpeed);
+                        mPlayer->SetPositionXY(mPlayer->GetPosition()->mX, offset + mPlayer->GetPosition()->mY);
+                        func_ov002_02101bac_inline5(move, carrySpeed, 0);
+                        speed = carrySpeed;
                         break;
                     }
                     case 25: {
-                        mUnk_40 = 0;
-                        mUnk_24.mUnk_10 = 0;
-                        j = TRUE;
-                        s32 w = func_ov002_02101bac_inline3(-((u16) mUnk_08->GetPosition()->mX - 0x8000), -s, s);
-                        mUnk_08->SetPositionXY(w + mUnk_08->GetPosition()->mX, mUnk_08->GetPosition()->mY);
-                        func_ov002_02101bac_inline5(k, 0, s);
-                        m = s;
+                        mHasKeyInput = FALSE;
+                        mButtonable.mUnk_10 = 0;
+                        isMoving = TRUE;
+                        s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mX - 0x8000),
+                                                                 -carrySpeed, carrySpeed);
+                        mPlayer->SetPositionXY(offset + mPlayer->GetPosition()->mX, mPlayer->GetPosition()->mY);
+                        func_ov002_02101bac_inline5(move, 0, carrySpeed);
+                        speed = carrySpeed;
                         break;
                     }
                     case 26: {
-                        mUnk_40 = 0;
-                        mUnk_24.mUnk_10 = 0;
-                        j = TRUE;
-                        s32 w = func_ov002_02101bac_inline3(-((u16) mUnk_08->GetPosition()->mY - 0x8000), -s, s);
-                        mUnk_08->SetPositionXY(mUnk_08->GetPosition()->mX, w + mUnk_08->GetPosition()->mY);
-                        func_ov002_02101bac_inline5(k, -s, 0);
-                        m = s;
+                        mHasKeyInput = FALSE;
+                        mButtonable.mUnk_10 = 0;
+                        isMoving = TRUE;
+                        s32 offset = func_ov002_02101bac_inline3(-((u16) mPlayer->GetPosition()->mY - 0x8000),
+                                                                 -carrySpeed, carrySpeed);
+                        mPlayer->SetPositionXY(mPlayer->GetPosition()->mX, offset + mPlayer->GetPosition()->mY);
+                        func_ov002_02101bac_inline5(move, -carrySpeed, 0);
+                        speed = carrySpeed;
                         break;
                     }
                     case 27: {
-                        mUnk_40 = 0;
-                        mUnk_24.mUnk_10 = 0;
-                        s32 w = MUL_FIXED12_ROUNDED(s, 0xb33);
-                        func_ov002_02101bac_inline5(k, w, -w);
-                        m = s;
-                        j = TRUE;
+                        mHasKeyInput = FALSE;
+                        mButtonable.mUnk_10 = 0;
+                        s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
+                        func_ov002_02101bac_inline5(move, diagonal, -diagonal);
+                        speed = carrySpeed;
+                        isMoving = TRUE;
                         break;
                     }
                     case 28: {
-                        mUnk_40 = 0;
-                        mUnk_24.mUnk_10 = 0;
-                        s32 w = MUL_FIXED12_ROUNDED(s, 0xb33);
-                        func_ov002_02101bac_inline5(k, w, w);
-                        m = s;
-                        j = TRUE;
+                        mHasKeyInput = FALSE;
+                        mButtonable.mUnk_10 = 0;
+                        s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
+                        func_ov002_02101bac_inline5(move, diagonal, diagonal);
+                        speed = carrySpeed;
+                        isMoving = TRUE;
                         break;
                     }
                     case 29: {
-                        mUnk_40 = 0;
-                        mUnk_24.mUnk_10 = 0;
-                        s32 w = MUL_FIXED12_ROUNDED(s, 0xb33);
-                        func_ov002_02101bac_inline5(k, -w, w);
-                        m = s;
-                        j = TRUE;
+                        mHasKeyInput = FALSE;
+                        mButtonable.mUnk_10 = 0;
+                        s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
+                        func_ov002_02101bac_inline5(move, -diagonal, diagonal);
+                        speed = carrySpeed;
+                        isMoving = TRUE;
                         break;
                     }
                     case 30: {
-                        mUnk_40 = 0;
-                        mUnk_24.mUnk_10 = 0;
-                        s32 w = MUL_FIXED12_ROUNDED(s, 0xb33);
-                        func_ov002_02101bac_inline5(k, -w, -w);
-                        m = s;
-                        j = TRUE;
+                        mHasKeyInput = FALSE;
+                        mButtonable.mUnk_10 = 0;
+                        s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
+                        func_ov002_02101bac_inline5(move, -diagonal, -diagonal);
+                        speed = carrySpeed;
+                        isMoving = TRUE;
                         break;
                     }
                     case 12:
-                        b = 1;
+                        usesInertia = 1;
                         break;
                     case 14:
                     case 31:
-                        c = 1;
+                        pausesAnim = 1;
                         break;
                 }
             }
-            SaveBlock *y = gSaveData.GetSaveValue_inline();
-            s32 t = y->mPushSpeed;
-            if (t != 0) {
-                s32 u = y->mPushAngle >> 4;
-                k.mX += MUL_FIXED12_ROUNDED(t, FX_SinCosTable_[u * 2 + 1]);
-                k.mY += MUL_FIXED12_ROUNDED(t, FX_SinCosTable_[u * 2]);
-                j = TRUE;
+            SaveBlock *saveData = gSaveData.GetSaveValue_inline();
+            s32 areaPushSpeed = saveData->mPushSpeed;
+            if (areaPushSpeed != 0) {
+                s32 angleIndex = saveData->mPushAngle >> 4;
+                move.mX += MUL_FIXED12_ROUNDED(areaPushSpeed, FX_SinCosTable_[angleIndex * 2 + 1]);
+                move.mY += MUL_FIXED12_ROUNDED(areaPushSpeed, FX_SinCosTable_[angleIndex * 2]);
+                isMoving = TRUE;
             }
-            if (j) {
-                m = func_ov002_02101bac_inline6(k);
+            if (isMoving) {
+                speed = func_ov002_02101bac_inline6(move);
             }
-            mUnk_08->mAnimSpeed = 0x1000;
-            switch (mUnk_08->mRideKind) {
+            mPlayer->mAnimSpeed = 0x1000;
+            switch (mPlayer->mRideKind) {
                 case 0:
-                    func_ov002_02102f0c(j, a, &k, m, 0);
+                    UpdateRide0(isMoving, context, &move, speed, 0);
                     break;
                 case 1:
-                    func_ov002_021036ac(j, a, &k, m, 0);
+                    UpdateRide1(isMoving, context, &move, speed, 0);
                     break;
                 case 2:
-                    func_ov002_02103b98(j, a, &k, m, 0);
+                    UpdateRide2(isMoving, context, &move, speed, 0);
                     break;
                 default:
-                    if (a->mMapKind == 1) {
-                        func_ov002_02102e44(j, a, &k, m, 0, 0x199, 0xcc);
-                    } else if (b) {
-                        func_ov002_02102e44(j, a, &k, m, 0, 0x199, 0x51);
-                    } else if (c) {
-                        func_ov002_02102d74(j, a, &k, m, 0);
+                    if (context->mMapKind == 1) {
+                        UpdateInertiaWalk(isMoving, context, &move, speed, 0, 0x199, 0xcc);
+                    } else if (usesInertia) {
+                        UpdateInertiaWalk(isMoving, context, &move, speed, 0, 0x199, 0x51);
+                    } else if (pausesAnim) {
+                        UpdateWalkPausingAnim(isMoving, context, &move, speed, 0);
                     } else {
-                        func_ov002_02102c8c(j, a, &k, m, 0);
+                        UpdateWalk(isMoving, context, &move, speed, 0);
                     }
                     break;
             }
             break;
         }
     }
-    struct CPlayerGauge *v = a->mPlayerGauge;
-    if (v->mState != PLAYER_GAUGE_STATE_HIDDEN) {
-        if (mUnk_40 != 0 || mUnk_24.mUnk_10 != 0 || mUnk_68 != 0) {
-            v->func_ov002_02101bac_inline();
-            mUnk_70 = 0;
-        } else if (v->mState == PLAYER_GAUGE_STATE_SMALL && mUnk_08->mUnk_870 == 0) {
-            if (mUnk_70++ >= 13) {
-                a->mPlayerGauge->func_ov002_02101bac_inline2();
-                mUnk_70 = 0;
+    struct CPlayerGauge *gauge = context->mPlayerGauge;
+    if (gauge->mState != PLAYER_GAUGE_STATE_HIDDEN) {
+        if (mHasKeyInput != FALSE || mButtonable.mUnk_10 != 0 || mIsDashRequested != FALSE) {
+            gauge->func_ov002_02101bac_inline();
+            mNoInputFrames = 0;
+        } else if (gauge->mState == PLAYER_GAUGE_STATE_SMALL && mPlayer->mRideActionState == 0) {
+            if (mNoInputFrames++ >= 13) {
+                context->mPlayerGauge->func_ov002_02101bac_inline2();
+                mNoInputFrames = 0;
             }
         }
     }
-    mUnk_40 = 0;
-    mUnk_24.mUnk_10 = 0;
-    mUnk_68 = 0;
-    if (mUnk_5c < 360) {
-        mUnk_5c += f;
+    mHasKeyInput = FALSE;
+    mButtonable.mUnk_10 = 0;
+    mIsDashRequested = FALSE;
+    if (mReleaseGapFrames < 360) {
+        mReleaseGapFrames += frames;
     }
-    if (mUnk_60 < 360) {
-        mUnk_60 += f;
+    if (mReleasedFrames < 360) {
+        mReleasedFrames += frames;
     }
-    if (j && d == 0) {
-        d = 3;
+    if (isMoving && inputKind == 0) {
+        inputKind = 3;
     }
-    return d;
+    return inputKind;
 }
 
-void CFieldPlayerControl::func_ov002_02102c8c(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5) {
-    s32 v1;
-    s32 v5;
-    Vec2 *v6;
-    CFieldPlayer *v7;
-    Vec2 b8;
+void CFieldPlayerControl::UpdateWalk(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused) {
+    s32 frames;
+    s32 animId;
+    Vec2 *position;
+    CFieldPlayer *player;
+    Vec2 goal;
 
-    v1 = a2->mFramesPerUpdate;
-    if (a1 != 0) {
-        mUnk_08->mUnk_7f8 = a4;
-        v5 = mUnk_40 != 0 || mUnk_24.mUnk_10 != 0 ? 2 : 1;
-        v6 = mUnk_08->GetPosition();
-        b8.mX = a3->mX + v6->mX;
-        b8.mY = a3->mY + v6->mY;
-        mUnk_08->func_ov002_0210026c(a2->mMapCollision, &b8, v5, v1, 1);
-        mUnk_4c.mX = a3->mX;
-        mUnk_4c.mY = a3->mY;
+    frames = context->mFramesPerUpdate;
+    if (isMoving != 0) {
+        mPlayer->mSpeed = speed;
+        animId = mHasKeyInput != FALSE || mButtonable.mUnk_10 != 0 ? 2 : 1;
+        position = mPlayer->GetPosition();
+        goal.mX = move->mX + position->mX;
+        goal.mY = move->mY + position->mY;
+        mPlayer->MoveTowardPoint(context->mMapCollision, &goal, animId, frames, 1);
+        mVelocity.mX = move->mX;
+        mVelocity.mY = move->mY;
     } else {
-        v7 = mUnk_08;
-        if (v7->mUnk_7f4 != 0) {
-            v7->func_ov002_021005e0();
-            mUnk_4c.mX = 0;
-            mUnk_4c.mY = 0;
+        player = mPlayer;
+        if (player->mMoveState != 0) {
+            player->StopMoving();
+            mVelocity.mX = 0;
+            mVelocity.mY = 0;
         }
     }
-    mUnk_54.mX = mUnk_4c.mX;
-    mUnk_54.mY = mUnk_4c.mY;
+    mLastMove.mX = mVelocity.mX;
+    mLastMove.mY = mVelocity.mY;
 }
 
-void CFieldPlayerControl::func_ov002_02102d74(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5) {
-    s32 v1;
-    Vec2 *v3;
-    Vec2 b8;
+void CFieldPlayerControl::UpdateWalkPausingAnim(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed,
+                                                s32 unused) {
+    s32 frames;
+    Vec2 *position;
+    Vec2 goal;
 
-    v1 = a2->mFramesPerUpdate;
-    if (a1 != 0) {
-        mUnk_08->mUnk_7f8 = a4;
-        v3 = mUnk_08->GetPosition();
-        b8.mX = a3->mX + v3->mX;
-        b8.mY = a3->mY + v3->mY;
-        mUnk_08->func_ov002_0210026c(a2->mMapCollision, &b8, 0x40000, v1, 1);
-        mUnk_08->mAnimSpeed = 0x1000;
-        mUnk_4c.mX = a3->mX;
-        mUnk_4c.mY = a3->mY;
+    frames = context->mFramesPerUpdate;
+    if (isMoving != 0) {
+        mPlayer->mSpeed = speed;
+        position = mPlayer->GetPosition();
+        goal.mX = move->mX + position->mX;
+        goal.mY = move->mY + position->mY;
+        mPlayer->MoveTowardPoint(context->mMapCollision, &goal, 0x40000, frames, 1);
+        mPlayer->mAnimSpeed = 0x1000;
+        mVelocity.mX = move->mX;
+        mVelocity.mY = move->mY;
     } else {
-        mUnk_08->mAnimSpeed = 0;
-        mUnk_4c.mX = 0;
-        mUnk_4c.mY = 0;
+        mPlayer->mAnimSpeed = 0;
+        mVelocity.mX = 0;
+        mVelocity.mY = 0;
     }
-    mUnk_54.mX = mUnk_4c.mX;
-    mUnk_54.mY = mUnk_4c.mY;
+    mLastMove.mX = mVelocity.mX;
+    mLastMove.mY = mVelocity.mY;
 }
 
-void CFieldPlayerControl::func_ov002_02102e44(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    s32 v2;
+void CFieldPlayerControl::UpdateInertiaWalk(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused,
+                                            s32 accel, s32 friction) {
+    s32 animId;
 
-    mUnk_08->GetPosition();
-    if (mUnk_40 != 0) {
-        v2 = 2;
-        mUnk_08->SetFacingAngle(FX_Atan2Idx(mUnk_44.mY, mUnk_44.mX));
-    } else if (mUnk_24.mUnk_10 == 0) {
-        v2 = 1;
+    mPlayer->GetPosition();
+    if (mHasKeyInput != FALSE) {
+        animId = 2;
+        mPlayer->SetFacingAngle(FX_Atan2Idx(mKeyDirection.mY, mKeyDirection.mX));
+    } else if (mButtonable.mUnk_10 == 0) {
+        animId = 1;
     } else {
-        v2 = 2;
-        mUnk_08->SetFacingAngle(FX_Atan2Idx(mUnk_38.mY, mUnk_38.mX));
+        animId = 2;
+        mPlayer->SetFacingAngle(FX_Atan2Idx(mTouchDirection.mY, mTouchDirection.mX));
     }
-    func_ov002_02104334(a1, a2, a3, a4, a6, a7, v2, 1, 0);
+    MoveByInertia(isMoving, context, move, speed, accel, friction, animId, 1, 0);
 }
 
-static inline BOOL func_ov002_02102f0c_inline(CFieldPlayer *a) {
-    return a->mAnimPlayer.mCommandPos == 0;
+static inline BOOL UpdateRide0_inline(CFieldPlayer *a) {
+    return a->mAnimPlayer.mCommandPos == NULL;
 }
 
-static inline s32 func_ov002_02102f0c_inline3(s32 a, s32 b) {
+static inline s32 UpdateRide0_inline3(s32 a, s32 b) {
     return ((s64) a << 12) / b;
 }
 
-static inline void func_ov002_02102f0c_inline4(Vec2 &c, const Vec2 &a, const Vec2 &b) {
+static inline void UpdateRide0_inline4(Vec2 &c, const Vec2 &a, const Vec2 &b) {
     s32 d = a.mX - b.mX;
     s32 e = a.mY - b.mY;
     c.mX = d;
     c.mY = e;
 }
 
-static inline struct RideJumpPoint *func_ov002_02102f0c_inline5(CFieldContext *a, u16 b) {
+static inline struct RideJumpPoint *UpdateRide0_inline5(CFieldContext *a, u16 b) {
     return &a->mRide0JumpPoints[(u16) (b >> 13)];
 }
 
-static inline struct RideJumpPoint *func_ov002_02103b98_inline(CFieldContext *a, u16 b) {
+static inline struct RideJumpPoint *UpdateRide2_inline(CFieldContext *a, u16 b) {
     return &a->mRide2JumpPoints[(u16) (b >> 13)];
 }
 
-void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5) {
-    s32 step = a2->mFramesPerUpdate;
-    Vec2 d;
-    SoundManager *player = &gSoundManager;
+void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused) {
+    s32 step = context->mFramesPerUpdate;
+    Vec2 delta;
+    SoundManager *soundManager = &gSoundManager;
 
-    if (mUnk_68 != 0 && mUnk_08->mUnk_7f8 >= data_ov002_021244c8->mUnk_08 && mUnk_08->mUnk_7f4 != 0 &&
-        (mUnk_08->mUnk_870 == 0 || mUnk_08->mUnk_870 == 4)) {
-        mUnk_08->mUnk_870 = 1;
+    if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mUnk_08 && mPlayer->mMoveState != 0 &&
+        (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
+        mPlayer->mRideActionState = 1;
         if (gSaveData.GetSaveValue_inline()->mUnk_00_7 == 0) {
-            a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
+            context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
     }
-    d.mX = 0;
-    d.mY = 0;
-    switch (mUnk_08->mUnk_870) {
+    delta.mX = 0;
+    delta.mY = 0;
+    switch (mPlayer->mRideActionState) {
         case 0:
-            d = *mUnk_08->GetPosition();
-            func_ov002_02104334(a1, a2, a3, a4, 0x199, 0x147, 2, 0, 1);
-            if (a1 != 0 || (mUnk_08->mUnk_7f4 != 0 && mUnk_60 <= 5)) {
-                func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
+            delta = *mPlayer->GetPosition();
+            MoveByInertia(isMoving, context, move, speed, 0x199, 0x147, 2, 0, 1);
+            if (isMoving != 0 || (mPlayer->mMoveState != 0 && mReleasedFrames <= 5)) {
+                UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
             } else {
-                d.mX = 0;
-                d.mY = 0;
+                delta.mX = 0;
+                delta.mY = 0;
             }
-            func_ov002_02104704(a2, &d, a1 != 0 ? data_ov002_021244c8->mUnk_10 : data_ov002_021244c8->mUnk_14);
-            if (a2->GetPlayer(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
-                mUnk_08->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
+            UpdateCameraOffset(context, &delta,
+                               isMoving != 0 ? gPlayerControlParams->mUnk_10 : gPlayerControlParams->mUnk_14);
+            if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mUnk_08) {
+                mPlayer->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
             } else {
-                mUnk_08->mDrawImp.ClearAfterimages();
+                mPlayer->mDrawImp.ClearAfterimages();
             }
             return;
         case 1:
-            mUnk_08->func_v36();
-            mUnk_08->mUnk_870 = 2;
-            mUnk_08->func_v5(0x2000, 0);
-            mUnk_08->mUnk_874 = 0;
-            mUnk_08->mUnk_878 = 0x1b;
-            mUnk_08->mUnk_840 = 1;
+            mPlayer->ClearInvincibility();
+            mPlayer->mRideActionState = 2;
+            mPlayer->func_v5(0x2000, 0);
+            mPlayer->mActionFrames = 0;
+            mPlayer->mActionFrameCount = 0x1b;
+            mPlayer->mIsDashing = TRUE;
         case 2:
-            if (!func_ov002_02102f0c_inline(mUnk_08)) {
-                if (mUnk_08->mAnimPlayer.mLoops != FALSE) {
-                    mUnk_08->mUnk_870 = 0;
+            if (!UpdateRide0_inline(mPlayer)) {
+                if (mPlayer->mAnimPlayer.mLoops != FALSE) {
+                    mPlayer->mRideActionState = 0;
                 }
-                d.mX = mUnk_54.mX;
-                d.mY = mUnk_54.mY;
-                d.mX = MUL_FIXED12_ROUNDED(d.mX, data_ov002_021244c8->mUnk_18);
-                func_ov002_02104704(a2, &d, 0x2ccc);
+                delta.mX = mLastMove.mX;
+                delta.mY = mLastMove.mY;
+                delta.mX = MUL_FIXED12_ROUNDED(delta.mX, gPlayerControlParams->mUnk_18);
+                UpdateCameraOffset(context, &delta, 0x2ccc);
                 return;
             }
-            mUnk_08->mUnk_870 = 3;
+            mPlayer->mRideActionState = 3;
             {
-                u16 a = FX_Atan2Idx(mUnk_4c.mY, mUnk_4c.mX) - 0x3000;
-                struct RideJumpPoint *e = func_ov002_02102f0c_inline5(a2, a);
+                u16 jumpDirection = FX_Atan2Idx(mVelocity.mY, mVelocity.mX) - 0x3000;
+                struct RideJumpPoint *jumpPoint = UpdateRide0_inline5(context, jumpDirection);
 
-                s32 sound = 0xf;
+                s32 seqId = 0xf;
 
-                if (e->mIsSet) {
+                if (jumpPoint->mIsSet) {
                     s32 x, y;
-                    y = e->mY << 12;
-                    x = e->mX << 12;
-                    Vec2 *p = mUnk_08->GetPosition();
-                    s32 dx = x - p->mX;
-                    s32 dy = y - p->mY;
-                    s32 len;
+                    y = jumpPoint->mY << 12;
+                    x = jumpPoint->mX << 12;
+                    Vec2 *position = mPlayer->GetPosition();
+                    s32 dx = x - position->mX;
+                    s32 dy = y - position->mY;
+                    s32 length;
 
-                    mUnk_4c.mX = dx;
-                    mUnk_4c.mY = dy;
-                    mUnk_54.mX = mUnk_4c.mX;
-                    mUnk_54.mY = mUnk_4c.mY;
-                    len = ComputeApproxLength(mUnk_4c.mX, mUnk_4c.mY);
-                    mUnk_08->mUnk_878 = (func_ov002_02102f0c_inline3(len, 0x4800) >> 12) + 1;
-                    mUnk_08->mUnk_87c = 1;
-                    gSaveData.GetSaveValue_inline()->mUnk_00_7 = e->mUnk_04_1;
-                    if (len > 0x100000) {
-                        mUnk_6c = 0x30000;
-                        sound = 0xf;
+                    mVelocity.mX = dx;
+                    mVelocity.mY = dy;
+                    mLastMove.mX = mVelocity.mX;
+                    mLastMove.mY = mVelocity.mY;
+                    length = ComputeApproxLength(mVelocity.mX, mVelocity.mY);
+                    mPlayer->mActionFrameCount = (UpdateRide0_inline3(length, 0x4800) >> 12) + 1;
+                    mPlayer->mHasJumpPoint = TRUE;
+                    gSaveData.GetSaveValue_inline()->mUnk_00_7 = jumpPoint->mUnk_04_1;
+                    if (length > 0x100000) {
+                        mDashJumpHeight = 0x30000;
+                        seqId = 0xf;
                     } else {
-                        mUnk_6c = 0x18000;
+                        mDashJumpHeight = 0x18000;
                     }
-                    mUnk_74 = 1;
-                    mUnk_78.mX = x;
-                    mUnk_78.mY = y;
+                    mHasLandingPoint = TRUE;
+                    mLandingPosition.mX = x;
+                    mLandingPosition.mY = y;
                 } else {
-                    mUnk_08->mUnk_878 = 0x1b;
-                    mUnk_08->mUnk_87c = 0;
-                    mUnk_6c = 0x18000;
-                    mUnk_74 = 0;
-                    Vec2 *p = mUnk_08->GetPosition();
-                    mUnk_78.mX = p->mX;
-                    mUnk_78.mY = p->mY;
+                    mPlayer->mActionFrameCount = 0x1b;
+                    mPlayer->mHasJumpPoint = FALSE;
+                    mDashJumpHeight = 0x18000;
+                    mHasLandingPoint = FALSE;
+                    Vec2 *position = mPlayer->GetPosition();
+                    mLandingPosition.mX = position->mX;
+                    mLandingPosition.mY = position->mY;
                 }
-                player->StartSeqArc(sound);
+                soundManager->StartSeqArc(seqId);
             }
-            mUnk_08->mDrawImp.StartAfterimages(6, 4, 0x7de1, 0);
-            mUnk_08->mUnk_7f8 = 0x4800;
+            mPlayer->mDrawImp.StartAfterimages(6, 4, 0x7de1, 0);
+            mPlayer->mSpeed = 0x4800;
         case 3: {
-            mUnk_08->mUnk_874 += step;
-            s32 n = mUnk_08->mUnk_878;
-            s32 t = mUnk_08->mUnk_874;
-            s32 now = t * 0x2ccc;
-            s32 end = n * 0x2ccc;
-            s32 h = FX_Mul(func_ov002_02102f0c_inline3(FX_Mul(mUnk_6c * 4, now), end),
-                           0x1000 - func_ov002_02102f0c_inline3(now, end));
+            mPlayer->mActionFrames += step;
+            s32 frameCount = mPlayer->mActionFrameCount;
+            s32 elapsed = mPlayer->mActionFrames;
+            s32 now = elapsed * 0x2ccc;
+            s32 end = frameCount * 0x2ccc;
+            s32 height = FX_Mul(UpdateRide0_inline3(FX_Mul(mDashJumpHeight * 4, now), end),
+                                0x1000 - UpdateRide0_inline3(now, end));
 
-            if (t > n) {
-                mUnk_08->mUnk_870 = 4;
-                mUnk_08->mUnk_874 = 0;
-                mUnk_08->mHeightMotion.mBaseHeight = 0;
-                mUnk_08->func_v5(0x8000, 0);
-                mUnk_08->mUnk_87c = 0;
-                if (mUnk_74 != 0) {
-                    mUnk_08->SetPosition(&mUnk_78);
-                    mUnk_74 = 0;
+            if (elapsed > frameCount) {
+                mPlayer->mRideActionState = 4;
+                mPlayer->mActionFrames = 0;
+                mPlayer->mHeightMotion.mBaseHeight = 0;
+                mPlayer->func_v5(0x8000, 0);
+                mPlayer->mHasJumpPoint = FALSE;
+                if (mHasLandingPoint != FALSE) {
+                    mPlayer->SetPosition(&mLandingPosition);
+                    mHasLandingPoint = FALSE;
                 }
-                player->StartSeqArc(0x10);
+                soundManager->StartSeqArc(0x10);
             } else {
-                mUnk_08->mHeightMotion.mBaseHeight = h;
-                d = *mUnk_08->GetPosition();
-                func_ov002_02104334(0, a2, a3, 0x4800, 0, -0x4800, 0x4000, 0, 1);
-                d.mX = mUnk_08->mMover.mGoal.mX - d.mX;
-                d.mX = MUL_FIXED12_ROUNDED(d.mX, -0x800);
-                d.mY = 0;
-                func_ov002_02104704(a2, &d, data_ov002_021244c8->mUnk_04);
+                mPlayer->mHeightMotion.mBaseHeight = height;
+                delta = *mPlayer->GetPosition();
+                MoveByInertia(0, context, move, 0x4800, 0, -0x4800, 0x4000, 0, 1);
+                delta.mX = mPlayer->mMover.mGoal.mX - delta.mX;
+                delta.mX = MUL_FIXED12_ROUNDED(delta.mX, -0x800);
+                delta.mY = 0;
+                UpdateCameraOffset(context, &delta, gPlayerControlParams->mUnk_04);
                 return;
             }
         }
         case 4:
-            if (func_ov002_02102f0c_inline(mUnk_08)) {
-                mUnk_08->mUnk_870 = 0;
-                mUnk_08->mUnk_840 = 0;
-                mUnk_08->mDrawImp.StopAfterimages(1);
+            if (UpdateRide0_inline(mPlayer)) {
+                mPlayer->mRideActionState = 0;
+                mPlayer->mIsDashing = FALSE;
+                mPlayer->mDrawImp.StopAfterimages(1);
                 if (gSaveData.GetSaveValue_inline()->mUnk_00_7 == 0) {
-                    a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
+                    context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
                 }
             }
-            d = *mUnk_08->GetPosition();
-            func_ov002_02104334(0, a2, a3, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
-            func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
-            func_ov002_02104704(a2, &d, data_ov002_021244c8->mUnk_10);
+            delta = *mPlayer->GetPosition();
+            MoveByInertia(0, context, move, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
+            UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
+            UpdateCameraOffset(context, &delta, gPlayerControlParams->mUnk_10);
             return;
         case 5:
         case 6:
@@ -910,86 +927,87 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Vec2 *
         case 8:
         case 9:
         case 10:
-            func_ov002_02104cdc(a2);
+            UpdateRideAction(context);
             return;
     }
 }
 
-void CFieldPlayerControl::func_ov002_021036ac(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5) {
-    SoundManager *snd = &gSoundManager;
-    s32 step = a2->mFramesPerUpdate;
-    Vec2 d;
+void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused) {
+    SoundManager *soundManager = &gSoundManager;
+    s32 step = context->mFramesPerUpdate;
+    Vec2 delta;
 
-    if (mUnk_68 != 0 && mUnk_08->mUnk_7f8 >= data_ov002_021244c8->mUnk_08 && mUnk_08->mUnk_7f4 != 0 &&
-        mUnk_08->mUnk_870 == 0) {
-        mUnk_08->mUnk_870 = 1;
-        a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
+    if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mUnk_08 && mPlayer->mMoveState != 0 &&
+        mPlayer->mRideActionState == 0) {
+        mPlayer->mRideActionState = 1;
+        context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
-    d.mX = 0;
-    d.mY = 0;
-    switch (mUnk_08->mUnk_870) {
+    delta.mX = 0;
+    delta.mY = 0;
+    switch (mPlayer->mRideActionState) {
         case 0:
-            d = *mUnk_08->GetPosition();
-            func_ov002_02104334(a1, a2, a3, a4, 0x199, 0x147, 2, 0, 1);
-            if (a1 != 0 || (mUnk_08->mUnk_7f4 != 0 && mUnk_60 <= 5)) {
-                func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
+            delta = *mPlayer->GetPosition();
+            MoveByInertia(isMoving, context, move, speed, 0x199, 0x147, 2, 0, 1);
+            if (isMoving != 0 || (mPlayer->mMoveState != 0 && mReleasedFrames <= 5)) {
+                UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
             } else {
-                d.mX = 0;
-                d.mY = 0;
+                delta.mX = 0;
+                delta.mY = 0;
             }
-            func_ov002_02104704(a2, &d, a1 != 0 ? data_ov002_021244c8->mUnk_10 : data_ov002_021244c8->mUnk_14);
-            if (a2->GetPlayer(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
-                mUnk_08->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
+            UpdateCameraOffset(context, &delta,
+                               isMoving != 0 ? gPlayerControlParams->mUnk_10 : gPlayerControlParams->mUnk_14);
+            if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mUnk_08) {
+                mPlayer->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
             } else {
-                mUnk_08->mDrawImp.ClearAfterimages();
+                mPlayer->mDrawImp.ClearAfterimages();
             }
             return;
         case 1:
-            mUnk_08->func_v36();
-            mUnk_08->mUnk_870 = 2;
-            mUnk_08->func_v5(0x2000, 0);
-            mUnk_08->mUnk_874 = 0;
-            mUnk_08->mUnk_878 = 0x19;
-            mUnk_08->mUnk_840 = 1;
-            snd->StartSeqArc(0xa);
+            mPlayer->ClearInvincibility();
+            mPlayer->mRideActionState = 2;
+            mPlayer->func_v5(0x2000, 0);
+            mPlayer->mActionFrames = 0;
+            mPlayer->mActionFrameCount = 0x19;
+            mPlayer->mIsDashing = TRUE;
+            soundManager->StartSeqArc(0xa);
         case 2:
-            if (!func_ov002_02102f0c_inline(mUnk_08)) {
-                d.mX = mUnk_54.mX;
-                d.mY = mUnk_54.mY;
-                d.mX = MUL_FIXED12_ROUNDED(d.mX, data_ov002_021244c8->mUnk_18);
-                func_ov002_02104704(a2, &d, 0x2ccc);
+            if (!UpdateRide0_inline(mPlayer)) {
+                delta.mX = mLastMove.mX;
+                delta.mY = mLastMove.mY;
+                delta.mX = MUL_FIXED12_ROUNDED(delta.mX, gPlayerControlParams->mUnk_18);
+                UpdateCameraOffset(context, &delta, 0x2ccc);
                 return;
             }
-            mUnk_08->mUnk_870 = 3;
-            mUnk_08->mDrawImp.StartAfterimages(6, 4, 0x680f, 0);
-            mUnk_08->mUnk_7f8 = 0x4800;
+            mPlayer->mRideActionState = 3;
+            mPlayer->mDrawImp.StartAfterimages(6, 4, 0x680f, 0);
+            mPlayer->mSpeed = 0x4800;
         case 3:
-            mUnk_08->mUnk_874 += step;
-            if (mUnk_08->mUnk_874 > mUnk_08->mUnk_878) {
-                mUnk_08->mUnk_870 = 4;
-                mUnk_08->mUnk_874 = 0;
-                mUnk_08->func_v5(0x8000, 0);
+            mPlayer->mActionFrames += step;
+            if (mPlayer->mActionFrames > mPlayer->mActionFrameCount) {
+                mPlayer->mRideActionState = 4;
+                mPlayer->mActionFrames = 0;
+                mPlayer->func_v5(0x8000, 0);
             } else {
-                Vec2 c;
+                Vec2 cameraDelta;
 
-                func_ov002_02104334(0, a2, a3, 0x4800, 0, -0x4800, 0x4000, 0, 1);
-                c.mX = mUnk_54.mX;
-                c.mX = MUL_FIXED12_ROUNDED(c.mX, -0x800);
-                c.mY = 0;
-                func_ov002_02104704(a2, &c, data_ov002_021244c8->mUnk_04);
+                MoveByInertia(0, context, move, 0x4800, 0, -0x4800, 0x4000, 0, 1);
+                cameraDelta.mX = mLastMove.mX;
+                cameraDelta.mX = MUL_FIXED12_ROUNDED(cameraDelta.mX, -0x800);
+                cameraDelta.mY = 0;
+                UpdateCameraOffset(context, &cameraDelta, gPlayerControlParams->mUnk_04);
                 return;
             }
         case 4:
-            if (func_ov002_02102f0c_inline(mUnk_08)) {
-                mUnk_08->mUnk_870 = 0;
-                mUnk_08->mUnk_840 = 0;
-                mUnk_08->mDrawImp.StopAfterimages(1);
-                a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
+            if (UpdateRide0_inline(mPlayer)) {
+                mPlayer->mRideActionState = 0;
+                mPlayer->mIsDashing = FALSE;
+                mPlayer->mDrawImp.StopAfterimages(1);
+                context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
             }
-            d = *mUnk_08->GetPosition();
-            func_ov002_02104334(0, a2, a3, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
-            func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
-            func_ov002_02104704(a2, &d, data_ov002_021244c8->mUnk_10);
+            delta = *mPlayer->GetPosition();
+            MoveByInertia(0, context, move, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
+            UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
+            UpdateCameraOffset(context, &delta, gPlayerControlParams->mUnk_10);
             return;
         case 5:
         case 6:
@@ -997,146 +1015,147 @@ void CFieldPlayerControl::func_ov002_021036ac(BOOL a1, CFieldContext *a2, Vec2 *
         case 8:
         case 9:
         case 10:
-            func_ov002_02104cdc(a2);
+            UpdateRideAction(context);
             return;
     }
 }
 
-static inline s32 func_ov002_02103b98_inline2(s32 a, s32 t, s32 n) {
+static inline s32 UpdateRide2_inline2(s32 a, s32 t, s32 n) {
     s32 now = t * 0x2ccc;
     s32 end = n * 0x2ccc;
-    return FX_Mul(func_ov002_02102f0c_inline3(FX_Mul(a * 4, now), end), 0x1000 - func_ov002_02102f0c_inline3(now, end));
+    return FX_Mul(UpdateRide0_inline3(FX_Mul(a * 4, now), end), 0x1000 - UpdateRide0_inline3(now, end));
 }
 
-void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5) {
-    s32 step = a2->mFramesPerUpdate;
-    Vec2 d;
-    SaveData *b = &gSaveData;
+void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused) {
+    s32 step = context->mFramesPerUpdate;
+    Vec2 delta;
+    SaveData *saveData = &gSaveData;
 
-    if (mUnk_68 != 0 && mUnk_08->mUnk_7f8 >= data_ov002_021244c8->mUnk_08 && mUnk_08->mUnk_7f4 != 0 &&
-        (mUnk_08->mUnk_870 == 0 || mUnk_08->mUnk_870 == 4)) {
-        mUnk_08->mUnk_870 = 1;
-        if (b->GetSaveValue_inline()->mUnk_00_7 == 0) {
-            a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
+    if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mUnk_08 && mPlayer->mMoveState != 0 &&
+        (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
+        mPlayer->mRideActionState = 1;
+        if (saveData->GetSaveValue_inline()->mUnk_00_7 == 0) {
+            context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
     }
-    d.mX = 0;
-    d.mY = 0;
-    switch (mUnk_08->mUnk_870) {
+    delta.mX = 0;
+    delta.mY = 0;
+    switch (mPlayer->mRideActionState) {
         case 0:
-            d = *mUnk_08->GetPosition();
-            func_ov002_02104334(a1, a2, a3, a4, 0x199, 0x147, 2, 0, 1);
-            if (a1 != 0 || (mUnk_08->mUnk_7f4 != 0 && mUnk_60 <= 5)) {
-                func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
+            delta = *mPlayer->GetPosition();
+            MoveByInertia(isMoving, context, move, speed, 0x199, 0x147, 2, 0, 1);
+            if (isMoving != 0 || (mPlayer->mMoveState != 0 && mReleasedFrames <= 5)) {
+                UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
             } else {
-                d.mX = 0;
-                d.mY = 0;
+                delta.mX = 0;
+                delta.mY = 0;
             }
-            func_ov002_02104704(a2, &d, a1 != 0 ? data_ov002_021244c8->mUnk_10 : data_ov002_021244c8->mUnk_14);
-            if (a2->GetPlayer(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
-                mUnk_08->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
+            UpdateCameraOffset(context, &delta,
+                               isMoving != 0 ? gPlayerControlParams->mUnk_10 : gPlayerControlParams->mUnk_14);
+            if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mUnk_08) {
+                mPlayer->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
             } else {
-                mUnk_08->mDrawImp.ClearAfterimages();
+                mPlayer->mDrawImp.ClearAfterimages();
             }
             return;
         case 1:
-            mUnk_08->func_v36();
-            mUnk_08->mUnk_870 = 2;
-            mUnk_08->func_v5(0x2000, 0);
-            mUnk_08->mUnk_874 = 0;
-            mUnk_08->mUnk_878 = 0x19;
-            mUnk_08->mUnk_840 = 1;
+            mPlayer->ClearInvincibility();
+            mPlayer->mRideActionState = 2;
+            mPlayer->func_v5(0x2000, 0);
+            mPlayer->mActionFrames = 0;
+            mPlayer->mActionFrameCount = 0x19;
+            mPlayer->mIsDashing = TRUE;
         case 2:
-            if (!func_ov002_02102f0c_inline(mUnk_08)) {
-                if (mUnk_08->mAnimPlayer.mLoops != FALSE) {
-                    mUnk_08->mUnk_870 = 0;
+            if (!UpdateRide0_inline(mPlayer)) {
+                if (mPlayer->mAnimPlayer.mLoops != FALSE) {
+                    mPlayer->mRideActionState = 0;
                 }
-                d.mX = mUnk_54.mX;
-                d.mY = mUnk_54.mY;
-                d.mX = MUL_FIXED12_ROUNDED(d.mX, data_ov002_021244c8->mUnk_18);
-                func_ov002_02104704(a2, &d, 0x2ccc);
+                delta.mX = mLastMove.mX;
+                delta.mY = mLastMove.mY;
+                delta.mX = MUL_FIXED12_ROUNDED(delta.mX, gPlayerControlParams->mUnk_18);
+                UpdateCameraOffset(context, &delta, 0x2ccc);
                 return;
             }
-            mUnk_08->mUnk_870 = 3;
+            mPlayer->mRideActionState = 3;
             {
-                u16 a = FX_Atan2Idx(mUnk_4c.mY, mUnk_4c.mX) - 0x3000;
-                struct RideJumpPoint *e = func_ov002_02103b98_inline(a2, a);
-                mUnk_08->mAlpha = 0xc;
+                u16 jumpDirection = FX_Atan2Idx(mVelocity.mY, mVelocity.mX) - 0x3000;
+                struct RideJumpPoint *jumpPoint = UpdateRide2_inline(context, jumpDirection);
+                mPlayer->mAlpha = 0xc;
 
-                if (e->mIsSet) {
+                if (jumpPoint->mIsSet) {
                     s32 x, y;
-                    y = e->mY << 12;
-                    x = e->mX << 12;
-                    Vec2 *p = mUnk_08->GetPosition();
-                    s32 dx = x - p->mX;
-                    s32 dy = y - p->mY;
-                    s32 len;
+                    y = jumpPoint->mY << 12;
+                    x = jumpPoint->mX << 12;
+                    Vec2 *position = mPlayer->GetPosition();
+                    s32 dx = x - position->mX;
+                    s32 dy = y - position->mY;
+                    s32 length;
 
-                    mUnk_4c.mX = dx;
-                    mUnk_4c.mY = dy;
-                    mUnk_54.mX = mUnk_4c.mX;
-                    mUnk_54.mY = mUnk_4c.mY;
-                    len = ComputeApproxLength(mUnk_4c.mX, mUnk_4c.mY);
-                    mUnk_08->mUnk_878 = (func_ov002_02102f0c_inline3(len, 0x4000) >> 12) + 1;
-                    mUnk_08->mUnk_87c = 1;
-                    gSaveData.GetSaveValue_inline()->mUnk_00_7 = e->mUnk_04_1;
-                    mUnk_6c = 0x1c000;
-                    mUnk_74 = 1;
-                    mUnk_78.mX = x;
-                    mUnk_78.mY = y;
+                    mVelocity.mX = dx;
+                    mVelocity.mY = dy;
+                    mLastMove.mX = mVelocity.mX;
+                    mLastMove.mY = mVelocity.mY;
+                    length = ComputeApproxLength(mVelocity.mX, mVelocity.mY);
+                    mPlayer->mActionFrameCount = (UpdateRide0_inline3(length, 0x4000) >> 12) + 1;
+                    mPlayer->mHasJumpPoint = TRUE;
+                    gSaveData.GetSaveValue_inline()->mUnk_00_7 = jumpPoint->mUnk_04_1;
+                    mDashJumpHeight = 0x1c000;
+                    mHasLandingPoint = TRUE;
+                    mLandingPosition.mX = x;
+                    mLandingPosition.mY = y;
                 } else {
-                    mUnk_08->mUnk_878 = 0x19;
-                    mUnk_08->mUnk_87c = 0;
-                    mUnk_6c = 0x1c000;
-                    mUnk_74 = 0;
-                    Vec2 *p = mUnk_08->GetPosition();
-                    mUnk_78.mX = p->mX;
-                    mUnk_78.mY = p->mY;
+                    mPlayer->mActionFrameCount = 0x19;
+                    mPlayer->mHasJumpPoint = FALSE;
+                    mDashJumpHeight = 0x1c000;
+                    mHasLandingPoint = FALSE;
+                    Vec2 *position = mPlayer->GetPosition();
+                    mLandingPosition.mX = position->mX;
+                    mLandingPosition.mY = position->mY;
                 }
             }
             gSoundManager.StartSeqArc(0x14);
-            mUnk_08->mDrawImp.StartAfterimages(6, 4, 0x31e0, 0);
-            mUnk_08->mUnk_7f8 = 0x4000;
+            mPlayer->mDrawImp.StartAfterimages(6, 4, 0x31e0, 0);
+            mPlayer->mSpeed = 0x4000;
         case 3: {
-            mUnk_08->mUnk_874 += step;
-            s32 h = func_ov002_02103b98_inline2(mUnk_6c, mUnk_08->mUnk_874, mUnk_08->mUnk_878);
+            mPlayer->mActionFrames += step;
+            s32 height = UpdateRide2_inline2(mDashJumpHeight, mPlayer->mActionFrames, mPlayer->mActionFrameCount);
 
-            if (mUnk_08->mUnk_874 > mUnk_08->mUnk_878) {
-                mUnk_08->mUnk_870 = 4;
-                mUnk_08->mUnk_874 = 0;
-                mUnk_08->mHeightMotion.mBaseHeight = 0;
-                mUnk_08->func_v5(0x8000, 0);
-                mUnk_08->mUnk_87c = 0;
-                if (mUnk_74 != 0) {
-                    mUnk_08->SetPosition(&mUnk_78);
-                    mUnk_74 = 0;
+            if (mPlayer->mActionFrames > mPlayer->mActionFrameCount) {
+                mPlayer->mRideActionState = 4;
+                mPlayer->mActionFrames = 0;
+                mPlayer->mHeightMotion.mBaseHeight = 0;
+                mPlayer->func_v5(0x8000, 0);
+                mPlayer->mHasJumpPoint = FALSE;
+                if (mHasLandingPoint != FALSE) {
+                    mPlayer->SetPosition(&mLandingPosition);
+                    mHasLandingPoint = FALSE;
                 }
-                mUnk_08->mAlpha = 0x1f;
+                mPlayer->mAlpha = 0x1f;
                 gSoundManager.StartSeqArc(0x15);
             } else {
-                mUnk_08->mHeightMotion.mBaseHeight = h;
-                d = *mUnk_08->GetPosition();
-                func_ov002_02104334(0, a2, a3, 0x4000, 0, -0x4000, 0x4000, 0, 1);
-                d.mX = mUnk_08->mMover.mGoal.mX - d.mX;
-                d.mX = MUL_FIXED12_ROUNDED(d.mX, -0x800);
-                d.mY = 0;
-                func_ov002_02104704(a2, &d, data_ov002_021244c8->mUnk_04);
+                mPlayer->mHeightMotion.mBaseHeight = height;
+                delta = *mPlayer->GetPosition();
+                MoveByInertia(0, context, move, 0x4000, 0, -0x4000, 0x4000, 0, 1);
+                delta.mX = mPlayer->mMover.mGoal.mX - delta.mX;
+                delta.mX = MUL_FIXED12_ROUNDED(delta.mX, -0x800);
+                delta.mY = 0;
+                UpdateCameraOffset(context, &delta, gPlayerControlParams->mUnk_04);
                 return;
             }
         }
         case 4:
-            if (func_ov002_02102f0c_inline(mUnk_08)) {
-                mUnk_08->mUnk_870 = 0;
-                mUnk_08->mUnk_840 = 0;
-                mUnk_08->mDrawImp.StopAfterimages(1);
-                if (b->GetSaveValue_inline()->mUnk_00_7 == 0) {
-                    a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
+            if (UpdateRide0_inline(mPlayer)) {
+                mPlayer->mRideActionState = 0;
+                mPlayer->mIsDashing = FALSE;
+                mPlayer->mDrawImp.StopAfterimages(1);
+                if (saveData->GetSaveValue_inline()->mUnk_00_7 == 0) {
+                    context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
                 }
             }
-            d = *mUnk_08->GetPosition();
-            func_ov002_02104334(0, a2, a3, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
-            func_ov002_02102f0c_inline4(d, mUnk_08->mMover.mGoal, d);
-            func_ov002_02104704(a2, &d, data_ov002_021244c8->mUnk_10);
+            delta = *mPlayer->GetPosition();
+            MoveByInertia(0, context, move, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
+            UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
+            UpdateCameraOffset(context, &delta, gPlayerControlParams->mUnk_10);
             return;
         case 5:
         case 6:
@@ -1144,31 +1163,31 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Vec2 *
         case 8:
         case 9:
         case 10:
-            func_ov002_02104cdc(a2);
+            UpdateRideAction(context);
             return;
     }
 }
 
-static inline s32 func_ov002_02104334_inline(struct Vec2 a) {
+static inline s32 MoveByInertia_inline(struct Vec2 a) {
     return ComputeApproxLength(a.mX, a.mY);
 }
 
 // non-matching: regs, sched
-void CFieldPlayerControl::func_ov002_02104334(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                                              s32 a8, s32 a9) {
+void CFieldPlayerControl::MoveByInertia(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
+                                        s32 a9) {
     CFieldContext *g = a2;
     struct Vec2 *p = a3;
     s32 d = g->mFramesPerUpdate;
-    s32 h = mUnk_08->mUnk_7f8;
+    s32 h = mPlayer->mSpeed;
     struct Vec2 v;
     struct Vec2 r;
 
     if (a1 != 0) {
         if (a8 != 0) {
-            s64 m = func_ov002_02104334_inline(mUnk_4c);
-            s32 x = MUL_FIXED12_ROUNDED(mUnk_4c.mX, h);
-            s32 y = MUL_FIXED12_ROUNDED(mUnk_4c.mY, h);
-            s32 n = func_ov002_02104334_inline(*p);
+            s64 m = MoveByInertia_inline(mVelocity);
+            s32 x = MUL_FIXED12_ROUNDED(mVelocity.mX, h);
+            s32 y = MUL_FIXED12_ROUNDED(mVelocity.mY, h);
+            s32 n = MoveByInertia_inline(*p);
             s32 z = p->mX;
             s32 w = p->mY;
             s32 k = a5 * d;
@@ -1179,211 +1198,214 @@ void CFieldPlayerControl::func_ov002_02104334(BOOL a1, CFieldContext *a2, Vec2 *
             v.mY = ((s64) w << 12) / n;
             v.mX += (s32) (((s64) x << 12) / m);
             v.mY += (s32) (((s64) y << 12) / m);
-            h = func_ov002_02104334_inline(v);
-            mUnk_4c = v;
+            h = MoveByInertia_inline(v);
+            mVelocity = v;
             if (h > a4) {
                 h = a4;
             }
-            mUnk_08->mUnk_7f8 = h;
+            mPlayer->mSpeed = h;
 
-            struct Vec2 *q = mUnk_08->GetPosition();
+            struct Vec2 *q = mPlayer->GetPosition();
             struct Vec2 u;
 
             u.mX = v.mX + q->mX;
             u.mY = v.mY + q->mY;
-            mUnk_08->func_ov002_0210026c(g->mMapCollision, &u, a7, d, a9);
-            mUnk_08->GetPosition();
+            mPlayer->MoveTowardPoint(g->mMapCollision, &u, a7, d, a9);
+            mPlayer->GetPosition();
         } else {
             h += a5 * d;
             if (h > a4) {
                 h = a4;
             }
-            mUnk_4c = *p;
-            mUnk_08->mUnk_7f8 = h;
+            mVelocity = *p;
+            mPlayer->mSpeed = h;
 
-            struct Vec2 *q = mUnk_08->GetPosition();
+            struct Vec2 *q = mPlayer->GetPosition();
             struct Vec2 u;
 
             u.mX = p->mX + q->mX;
             u.mY = p->mY + q->mY;
-            mUnk_08->func_ov002_0210026c(g->mMapCollision, &u, a7, d, a9);
-            q = mUnk_08->GetPosition();
+            mPlayer->MoveTowardPoint(g->mMapCollision, &u, a7, d, a9);
+            q = mPlayer->GetPosition();
 
-            CFieldPlayer *o = mUnk_08;
+            CFieldPlayer *o = mPlayer;
             s32 y = o->mMover.mGoal.mY;
             s32 w = q->mY;
 
-            mUnk_54.mX = o->mMover.mGoal.mX - q->mX;
-            mUnk_54.mY = y - w;
+            mLastMove.mX = o->mMover.mGoal.mX - q->mX;
+            mLastMove.mY = y - w;
         }
-    } else if (mUnk_08->mUnk_7f4 != 0) {
-        if (mUnk_60 > 5) {
+    } else if (mPlayer->mMoveState != 0) {
+        if (mReleasedFrames > 5) {
             h -= a6 * d;
         }
         if (h > a4) {
             h = a4;
         }
         if (h > 0) {
-            struct Vec2 *q = mUnk_08->GetPosition();
+            struct Vec2 *q = mPlayer->GetPosition();
 
-            r.mX = q->mX + mUnk_4c.mX;
-            r.mY = q->mY + mUnk_4c.mY;
-            mUnk_08->mUnk_7f8 = h;
-            q = mUnk_08->GetPosition();
+            r.mX = q->mX + mVelocity.mX;
+            r.mY = q->mY + mVelocity.mY;
+            mPlayer->mSpeed = h;
+            q = mPlayer->GetPosition();
 
             s32 x = q->mX;
             s32 y = q->mY;
 
-            mUnk_08->func_ov002_0210026c(mUnk_08->mUnk_87c != 0 ? NULL : g->mMapCollision, &r, a7, d, a9);
+            mPlayer->MoveTowardPoint(mPlayer->mHasJumpPoint != FALSE ? NULL : g->mMapCollision, &r, a7, d, a9);
 
-            CFieldPlayer *o = mUnk_08;
+            CFieldPlayer *o = mPlayer;
             s32 w = o->mMover.mGoal.mY;
 
-            mUnk_54.mX = o->mMover.mGoal.mX - x;
-            mUnk_54.mY = w - y;
+            mLastMove.mX = o->mMover.mGoal.mX - x;
+            mLastMove.mY = w - y;
         } else {
-            mUnk_08->mUnk_7f8 = 0;
-            mUnk_08->func_ov002_021005e0();
-            mUnk_54.mX = 0;
-            mUnk_54.mY = 0;
+            mPlayer->mSpeed = 0;
+            mPlayer->StopMoving();
+            mLastMove.mX = 0;
+            mLastMove.mY = 0;
         }
     } else {
-        mUnk_08->mUnk_7f8 = 0;
-        mUnk_54.mX = 0;
-        mUnk_54.mY = 0;
+        mPlayer->mSpeed = 0;
+        mLastMove.mX = 0;
+        mLastMove.mY = 0;
     }
 }
 
-static inline s32 func_ov002_02104704_inline(s32 a0, s32 a1) {
+static inline s32 UpdateCameraOffset_inline(s32 a0, s32 a1) {
     return ((s64) a0 << 12) / (s64) a1;
 }
 
-void CFieldPlayerControl::func_ov002_02104704(CFieldContext *a1, struct Vec2 *a2, s32 a3) {
-    Vec2 v1 = *a2;
-    s32 v2 = a1->mFramesPerUpdate;
-    s32 v4;
+void CFieldPlayerControl::UpdateCameraOffset(CFieldContext *context, struct Vec2 *move, s32 cameraSpeed) {
+    Vec2 delta = *move;
+    s32 frames = context->mFramesPerUpdate;
+    s32 distance;
 
-    if (v2 != 1) {
-        v1.mX = func_ov002_02104704_inline(v1.mX, v2 << 12);
-        v1.mY = func_ov002_02104704_inline(v1.mY, v2 << 12);
+    if (frames != 1) {
+        delta.mX = UpdateCameraOffset_inline(delta.mX, frames << 12);
+        delta.mY = UpdateCameraOffset_inline(delta.mY, frames << 12);
     }
-    v4 = AbsValue(v1.mX);
-    if (v4 > func_ov002_02104704_inline(*(const s32 *) &data_ov002_021244c8->mUnk_0c, v2 << 12)) {
-        Vec2 v3;
+    distance = AbsValue(delta.mX);
+    if (distance > UpdateCameraOffset_inline(*(const s32 *) &gPlayerControlParams->mUnk_0c, frames << 12)) {
+        Vec2 goalOffset;
 
-        if (a2->mX > 0) {
-            v3.mX = FX_Mul(v1.mX - func_ov002_02104704_inline(data_ov002_021244c8->mUnk_0c, a1->mFramesPerUpdate << 12),
-                           data_ov002_021244c8->mUnk_00);
+        if (move->mX > 0) {
+            goalOffset.mX = FX_Mul(
+                delta.mX - UpdateCameraOffset_inline(gPlayerControlParams->mUnk_0c, context->mFramesPerUpdate << 12),
+                gPlayerControlParams->mUnk_00);
         } else {
-            v3.mX = FX_Mul(v1.mX + func_ov002_02104704_inline(data_ov002_021244c8->mUnk_0c, a1->mFramesPerUpdate << 12),
-                           data_ov002_021244c8->mUnk_00);
+            goalOffset.mX = FX_Mul(
+                delta.mX + UpdateCameraOffset_inline(gPlayerControlParams->mUnk_0c, context->mFramesPerUpdate << 12),
+                gPlayerControlParams->mUnk_00);
         }
-        v3.mY = 0;
-        a1->mCamera.SetGoalOffset(v3, MUL_FIXED12_ROUNDED(a3, a1->mFramesPerUpdate << 12));
+        goalOffset.mY = 0;
+        context->mCamera.SetGoalOffset(goalOffset, MUL_FIXED12_ROUNDED(cameraSpeed, context->mFramesPerUpdate << 12));
         return;
     }
-    v4 = MUL_FIXED12_ROUNDED(a3, a1->mFramesPerUpdate << 12);
-    a1->mCamera.SetGoalOffset(Unk020031acB(0, 0), v4);
+    distance = MUL_FIXED12_ROUNDED(cameraSpeed, context->mFramesPerUpdate << 12);
+    context->mCamera.SetGoalOffset(Unk020031acB(0, 0), distance);
 }
 
-void CFieldPlayerControl::func_ov002_021048f4() {
-    CFieldPlayer *v1;
+void CFieldPlayerControl::ResetMovement() {
+    CFieldPlayer *player;
 
-    mUnk_24.mUnk_10 = 0;
-    mUnk_40 = 0;
-    mUnk_4c.mX = 0;
-    mUnk_4c.mY = 0;
-    mUnk_54.mX = mUnk_4c.mX;
-    mUnk_54.mY = mUnk_4c.mY;
-    mUnk_5c = 0;
-    mUnk_60 = 0;
+    mButtonable.mUnk_10 = 0;
+    mHasKeyInput = FALSE;
+    mVelocity.mX = 0;
+    mVelocity.mY = 0;
+    mLastMove.mX = mVelocity.mX;
+    mLastMove.mY = mVelocity.mY;
+    mReleaseGapFrames = 0;
+    mReleasedFrames = 0;
     mUnk_64 = 0;
-    mUnk_68 = 0;
-    if (mUnk_08 == 0) {
+    mIsDashRequested = FALSE;
+    if (mPlayer == NULL) {
         return;
     }
-    mUnk_08->mDrawImp.ClearAfterimages();
-    mUnk_08->func_ov002_021005e0();
-    v1 = mUnk_08;
-    if (v1->mIsRiding != 0) {
-        v1->mUnk_7f8 = 0;
+    mPlayer->mDrawImp.ClearAfterimages();
+    mPlayer->StopMoving();
+    player = mPlayer;
+    if (player->mIsRiding != 0) {
+        player->mSpeed = 0;
     }
-    mUnk_08->func_ov002_02100c50();
+    mPlayer->ResetRideAction();
 }
 
-static inline s32 func_ov002_0210496c_inline(const HeightMotion &a) {
+static inline s32 UpdateJump_inline(const HeightMotion &a) {
     return a.mBaseHeight + a.mOffset;
 }
 
-static inline void func_ov002_0210496c_inline2(Vec2 &c, s32 a, s32 b) {
+static inline void UpdateJump_inline2(Vec2 &c, s32 a, s32 b) {
     c.mX = a;
     c.mY = b;
 }
 
-void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
-    s32 c;
-    CFieldPlayer *b = mUnk_08;
-    c = a->mFramesPerUpdate;
-    switch (b->mUnk_854) {
-        case 0: {
-            Vec2 *g = b->GetPosition();
-            mUnk_08->SetPositionXY(g->mX + c * b->mUnk_834.mX, b->GetPosition()->mY);
-            mUnk_08->mHeightMotion.mBaseHeight =
-                func_ov002_0210496c_inline(mUnk_08->mHeightMotion) - c * mUnk_08->mUnk_834.mY;
-            mUnk_08->mUnk_834.mY += c * mUnk_08->mUnk_864;
-            if (mUnk_08->mUnk_834.mY > mUnk_08->mUnk_868) {
-                mUnk_08->mUnk_834.mY = mUnk_08->mUnk_868;
+void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
+    s32 frames;
+    CFieldPlayer *player = mPlayer;
+    frames = context->mFramesPerUpdate;
+    switch (player->mJumpStep) {
+        case PLAYER_JUMP_STEP_ARC: {
+            Vec2 *position = player->GetPosition();
+            mPlayer->SetPositionXY(position->mX + frames * player->mMoveVelocity.mX, player->GetPosition()->mY);
+            mPlayer->mHeightMotion.mBaseHeight =
+                UpdateJump_inline(mPlayer->mHeightMotion) - frames * mPlayer->mMoveVelocity.mY;
+            mPlayer->mMoveVelocity.mY += frames * mPlayer->mJumpGravity;
+            if (mPlayer->mMoveVelocity.mY > mPlayer->mJumpMaxFallSpeed) {
+                mPlayer->mMoveVelocity.mY = mPlayer->mJumpMaxFallSpeed;
             }
-            s32 f = mUnk_08->mUnk_85c;
-            mUnk_08->mUnk_85c = f + AbsValue(c * mUnk_08->mUnk_834.mX);
-            if ((mUnk_08->mUnk_834.mX != 0 && mUnk_08->mUnk_85c >= mUnk_08->mUnk_860) ||
-                (mUnk_08->mUnk_834.mX == 0 &&
-                 func_ov002_0210496c_inline(mUnk_08->mHeightMotion) <= mUnk_08->mUnk_858)) {
-                if (mUnk_08->mUnk_834.mY < mUnk_08->mUnk_868) {
-                    mUnk_08->mUnk_834.mY = mUnk_08->mUnk_868;
+            s32 distance = mPlayer->mJumpDistance;
+            mPlayer->mJumpDistance = distance + AbsValue(frames * mPlayer->mMoveVelocity.mX);
+            if ((mPlayer->mMoveVelocity.mX != 0 && mPlayer->mJumpDistance >= mPlayer->mJumpGoalDistance) ||
+                (mPlayer->mMoveVelocity.mX == 0 &&
+                 UpdateJump_inline(mPlayer->mHeightMotion) <= mPlayer->mLandingHeight)) {
+                if (mPlayer->mMoveVelocity.mY < mPlayer->mJumpMaxFallSpeed) {
+                    mPlayer->mMoveVelocity.mY = mPlayer->mJumpMaxFallSpeed;
                 }
-                mUnk_08->mUnk_854 = 1;
+                mPlayer->mJumpStep = PLAYER_JUMP_STEP_FALL;
             }
-            Vec2 d;
-            func_ov002_0210496c_inline2(d, 0, -func_ov002_0210496c_inline(mUnk_08->mHeightMotion));
-            a->mCamera.SetGoalOffset(*&d, 0x200000);
+            Vec2 offset;
+            UpdateJump_inline2(offset, 0, -UpdateJump_inline(mPlayer->mHeightMotion));
+            context->mCamera.SetGoalOffset(*&offset, 0x200000);
             return;
         }
-        case 3:
-            b->mUnk_874 += c;
-            if (mUnk_08->mUnk_874 < mUnk_08->mUnk_878) {
+        case PLAYER_JUMP_STEP_DROP_WAIT:
+            player->mActionFrames += frames;
+            if (mPlayer->mActionFrames < mPlayer->mActionFrameCount) {
                 return;
             }
-            mUnk_08->mUnk_834.mY = mUnk_08->mUnk_868;
-            mUnk_08->mUnk_854 = 1;
-            mUnk_08->func_v5(0x100, 0);
+            mPlayer->mMoveVelocity.mY = mPlayer->mJumpMaxFallSpeed;
+            mPlayer->mJumpStep = PLAYER_JUMP_STEP_FALL;
+            mPlayer->func_v5(0x100, 0);
             gSoundManager.StartSeqArc(8);
             return;
-        case 1: {
-            b->mHeightMotion.mBaseHeight = func_ov002_0210496c_inline(b->mHeightMotion) - c * b->mUnk_834.mY;
-            if (func_ov002_0210496c_inline(mUnk_08->mHeightMotion) <= 0) {
-                mUnk_08->mHeightMotion.mBaseHeight = 0;
-                a->mCamera.ResetOffset();
-                mUnk_08->mUnk_854 = 2;
-                mUnk_08->func_v5(0x200, 0);
-                mUnk_08->PlayFootStep(TRUE, FALSE);
+        case PLAYER_JUMP_STEP_FALL: {
+            player->mHeightMotion.mBaseHeight =
+                UpdateJump_inline(player->mHeightMotion) - frames * player->mMoveVelocity.mY;
+            if (UpdateJump_inline(mPlayer->mHeightMotion) <= 0) {
+                mPlayer->mHeightMotion.mBaseHeight = 0;
+                context->mCamera.ResetOffset();
+                mPlayer->mJumpStep = PLAYER_JUMP_STEP_LAND;
+                mPlayer->func_v5(0x200, 0);
+                mPlayer->PlayFootStep(TRUE, FALSE);
             } else {
-                mUnk_08->mUnk_834.mY += mUnk_08->mUnk_864;
-                if (mUnk_08->mUnk_834.mY > 0x4000) {
-                    mUnk_08->mUnk_834.mY = 0x4000;
+                mPlayer->mMoveVelocity.mY += mPlayer->mJumpGravity;
+                if (mPlayer->mMoveVelocity.mY > 0x4000) {
+                    mPlayer->mMoveVelocity.mY = 0x4000;
                 }
-                Vec2 e;
-                func_ov002_0210496c_inline2(e, 0, -func_ov002_0210496c_inline(mUnk_08->mHeightMotion));
-                a->mCamera.SetGoalOffset(*&e, 0x200000);
+                Vec2 fallOffset;
+                UpdateJump_inline2(fallOffset, 0, -UpdateJump_inline(mPlayer->mHeightMotion));
+                context->mCamera.SetGoalOffset(*&fallOffset, 0x200000);
                 return;
             }
         }
-        case 2:
-            mUnk_08->mUnk_86c -= c;
-            if (mUnk_08->mUnk_86c > 0) {
+        case PLAYER_JUMP_STEP_LAND:
+            mPlayer->mLandingTimer -= frames;
+            if (mPlayer->mLandingTimer > 0) {
                 return;
             }
-            mUnk_08->func_ov002_021005e0();
+            mPlayer->StopMoving();
             if (gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
                 gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_NPCS | ABSORB_PARTNER_POKEMON);
             } else {
@@ -1397,28 +1419,28 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
     }
 }
 
-void CFieldPlayerControl::func_ov002_02104cdc(CFieldContext *a1) {
-    s32 v1 = a1->mFramesPerUpdate;
+void CFieldPlayerControl::UpdateRideAction(CFieldContext *context) {
+    s32 frames = context->mFramesPerUpdate;
 
-    switch (mUnk_08->mUnk_870) {
+    switch (mPlayer->mRideActionState) {
         case 5:
-            mUnk_08->SetFacingAngle((u16) (((mUnk_08->mFacingAngle + 0x4000) & 0x8000) ? 0x6000 : 0x2000));
-            mUnk_08->func_v5(0x200000, 0);
-            mUnk_08->set_870_inline(6);
-            mUnk_08->set_878_inline(0x14);
-            mUnk_08->set_874_inline(0);
+            mPlayer->SetFacingAngle((u16) (((mPlayer->mFacingAngle + 0x4000) & 0x8000) ? 0x6000 : 0x2000));
+            mPlayer->func_v5(0x200000, 0);
+            mPlayer->set_870_inline(6);
+            mPlayer->set_878_inline(0x14);
+            mPlayer->set_874_inline(0);
         case 6:
-            mUnk_08->set_874_inline(v1 + mUnk_08->get_874_inline());
-            if (mUnk_08->get_874_inline() < mUnk_08->get_878_inline()) {
+            mPlayer->set_874_inline(frames + mPlayer->get_874_inline());
+            if (mPlayer->get_874_inline() < mPlayer->get_878_inline()) {
                 return;
             }
-            mUnk_08->func_v5(0x400000, 0);
-            mUnk_08->set_870_inline(7);
-            mUnk_08->set_878_inline(0x28);
-            mUnk_08->set_874_inline(0);
+            mPlayer->func_v5(0x400000, 0);
+            mPlayer->set_870_inline(7);
+            mPlayer->set_878_inline(0x28);
+            mPlayer->set_874_inline(0);
         case 7:
-            if (mUnk_08->mAnimPlayer.mNewPointMask & 2) {
-                switch (mUnk_08->mRideKind) {
+            if (mPlayer->mAnimPlayer.mNewPointMask & 2) {
+                switch (mPlayer->mRideKind) {
                     case 0:
                         gSoundManager.StartStreamTwin(0xf3, 0x40);
                         break;
@@ -1432,45 +1454,45 @@ void CFieldPlayerControl::func_ov002_02104cdc(CFieldContext *a1) {
                         gSoundManager.StartStreamTwin(0x17c, 0x40);
                         break;
                 }
-                EnvEffectParams v2 __attribute__((aligned(4)));
-                s16 *v4;
+                EnvEffectParams effectParams __attribute__((aligned(4)));
+                s16 *animPoint;
 
-                v2.mEffectId = 0xe;
-                *(Vec2 *) &v2.mPosition = *mUnk_08->GetPosition();
-                v4 = (s16 *) mUnk_08->mAnimPlayer.GetPoint(1);
-                if (v4) {
-                    v2.mPosition.mX += v4[0] << 4;
-                    v2.mPosition.mY += (v4[1] - v4[2]) << 4;
+                effectParams.mEffectId = 0xe;
+                *(Vec2 *) &effectParams.mPosition = *mPlayer->GetPosition();
+                animPoint = (s16 *) mPlayer->mAnimPlayer.GetPoint(1);
+                if (animPoint) {
+                    effectParams.mPosition.mX += animPoint[0] << 4;
+                    effectParams.mPosition.mY += (animPoint[1] - animPoint[2]) << 4;
                 }
-                gEnvEffectManage.SpawnEffect((&v2));
-                a1->mCamera.mIsShaking = TRUE;
-                a1->mCamera.mShakeRange = 2;
-                mUnk_08->func_v36();
-                mUnk_08->set_848_inline(-1);
-                mUnk_08->set_870_inline(8);
+                gEnvEffectManage.SpawnEffect((&effectParams));
+                context->mCamera.mIsShaking = TRUE;
+                context->mCamera.mShakeRange = 2;
+                mPlayer->ClearInvincibility();
+                mPlayer->set_848_inline(-1);
+                mPlayer->set_870_inline(8);
             }
         case 8:
-            mUnk_08->set_874_inline(v1 + mUnk_08->get_874_inline());
-            if (mUnk_08->get_874_inline() < mUnk_08->get_878_inline()) {
+            mPlayer->set_874_inline(frames + mPlayer->get_874_inline());
+            if (mPlayer->get_874_inline() < mPlayer->get_878_inline()) {
                 return;
             }
-            mUnk_08->set_878_inline(0x14);
-            mUnk_08->set_874_inline(0);
-            mUnk_08->set_870_inline(9);
+            mPlayer->set_878_inline(0x14);
+            mPlayer->set_874_inline(0);
+            mPlayer->set_870_inline(9);
         case 9:
-            mUnk_08->set_874_inline(v1 + mUnk_08->get_874_inline());
-            if (mUnk_08->get_874_inline() < mUnk_08->get_878_inline()) {
+            mPlayer->set_874_inline(frames + mPlayer->get_874_inline());
+            if (mPlayer->get_874_inline() < mPlayer->get_878_inline()) {
                 return;
             }
-            a1->mCamera.mIsShaking = FALSE;
-            mUnk_08->set_848_inline(0);
-            mUnk_08->set_870_inline(0xa);
-            mUnk_08->func_ov002_021005e0();
+            context->mCamera.mIsShaking = FALSE;
+            mPlayer->set_848_inline(0);
+            mPlayer->set_870_inline(0xa);
+            mPlayer->StopMoving();
         case 10:
-            mUnk_08->set_870_inline(0);
+            mPlayer->set_870_inline(0);
             return;
         default:
-            mUnk_08->set_870_inline(0);
+            mPlayer->set_870_inline(0);
             break;
     }
 }

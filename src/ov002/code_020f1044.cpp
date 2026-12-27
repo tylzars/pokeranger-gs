@@ -86,7 +86,7 @@ void CFieldTargetObjectStayRockForAction::UpdateLocally(CFieldContext *context, 
     if (player->mRideKind != 1) {
         return;
     }
-    if (player->mUnk_840 == 0) {
+    if (player->mIsDashing == FALSE) {
         return;
     }
     playerPosition = player->GetPosition();
@@ -114,7 +114,7 @@ void CFieldTargetObjectStayRockExplosion::UpdateLocally(CFieldContext *context, 
     if (player->mRideKind != 1) {
         return;
     }
-    if (player->mUnk_840 == 0) {
+    if (player->mIsDashing == FALSE) {
         return;
     }
     playerPosition = player->GetPosition();
@@ -130,5 +130,5 @@ void CFieldTargetObjectStayRockExplosion::UpdateLocally(CFieldContext *context, 
     Vec2 offset = *pushedPosition;
     offset.mX -= ((mBlockShape.mUnk_08.mUnk_00 + (mBlockShape.mUnk_08.mUnk_08 >> 1)));
     offset.mY -= ((mBlockShape.mUnk_08.mUnk_04 + (mBlockShape.mUnk_08.mUnk_0c >> 1)));
-    player->func_v34(offset.mX, offset.mY, 0x14, mUnk_85c, 0x1e, 0x10);
+    player->KnockBack(offset.mX, offset.mY, 0x14, mUnk_85c, 0x1e, 0x10);
 }

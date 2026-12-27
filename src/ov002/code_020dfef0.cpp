@@ -245,7 +245,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case 0xf:
-            context->GetPlayer(-1)->func_ov002_021010e4();
+            context->GetPlayer(-1)->ApplyRideData();
             landedPlayer = context->GetPlayer(-1);
             landedPlayer->func_v5(1, 1);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
@@ -267,20 +267,20 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             switch (pokemonFileId) {
                 case 0x761:
                     context->GetPlayer(-1)->EnableFootSteps(0xd, 0x18);
-                    context->GetPlayer(-1)->mUnk_7f8 = 0;
+                    context->GetPlayer(-1)->mSpeed = 0;
                     break;
                 case 0x766:
                     context->GetPlayer(-1)->EnableFootSteps(0xd, 0x18);
-                    context->GetPlayer(-1)->mUnk_7f8 = 0;
+                    context->GetPlayer(-1)->mSpeed = 0;
                     break;
                 case 0x767:
                     context->GetPlayer(-1)->EnableFootSteps(0xd, 0x18);
-                    context->GetPlayer(-1)->mUnk_7f8 = 0;
+                    context->GetPlayer(-1)->mSpeed = 0;
                     break;
                 case 0x7a9:
                 default:
                     (context->GetPlayer(-1))->DisableFootSteps();
-                    context->GetPlayer(-1)->mUnk_7f8 = 0;
+                    context->GetPlayer(-1)->mSpeed = 0;
                     break;
             }
             break;

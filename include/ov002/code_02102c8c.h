@@ -47,4 +47,4 @@ struct Unkov002_02102c8cY {
     /* 7f8 */ s32 mUnk_7f8;
 };
 
-void func_ov002_02102c8c(struct Unkov002_02102c8cX *a0, s32 a1, struct Unkov002_02102c8cW *a2, struct Vec2 *a3, s32 a4);
+void UpdateWalk(struct Unkov002_02102c8cX *a0, s32 a1, struct Unkov002_02102c8cW *a2, struct Vec2 *a3, s32 a4);

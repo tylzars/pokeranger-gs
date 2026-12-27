@@ -49,7 +49,7 @@ void CCommuFieldGameOverState::Enter(CFieldContext *a1) {
     gSoundManager.StopSeq(0);
     gSoundManager.LoadSeqGroupTwin(0x35);
     gSoundManager.StartSeq(0x34, 0);
-    a1->GetPlayer(-1)->func_ov002_02100c18();
+    a1->GetPlayer(-1)->StartGameOver();
 }
 
 void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {

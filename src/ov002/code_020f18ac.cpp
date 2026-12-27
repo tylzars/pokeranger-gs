@@ -160,7 +160,7 @@ void CFieldTargetObjectPokeSwitch::ShowLinkedPokemon() {
                 objectId = (u16) objectId;
                 u32 bitIndex = objectId;
                 ShowLinkedPokemon_inline2(&gCommuData.mPlayerStatuses[commuData->GetAid()], bitIndex);
-                pokemon->func_ov002_020fe6f0(pokemon->mUnk_ba4);
+                pokemon->SetActKind(pokemon->mUnk_ba4);
             }
         }
     }

@@ -9,35 +9,35 @@
 #include "main/code_02041f14.h"
 #include "main/code_02055f40.h"
 
-void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
-    CMapPlacementDataLayerRunawayPoint *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Vec2 sp8;
-    s16 sp6;
-    s16 sp4;
+void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, s32 playsStream) {
+    CMapPlacementDataLayerRunawayPoint *runaway;
+    s32 spot;
+    s32 goalY;
+    s32 isAnimLocked;
+    struct Vec2 goal;
+    s16 spotX;
+    s16 spotY;
 
-    v1 = (CMapPlacementDataLayerRunawayPoint *) gFieldContext->mPlacementData.FindLayer(MAP_LAYER_RUNAWAY_POINT);
-    func_ov002_020fe19c();
-    v2 = v1->AllocSpot(a1);
-    if (v2 < 0) {
-        v1->ClearSpots(a1);
-        v2 = v1->AllocSpot(a1);
+    runaway = (CMapPlacementDataLayerRunawayPoint *) gFieldContext->mPlacementData.FindLayer(MAP_LAYER_RUNAWAY_POINT);
+    FreeRunawaySpot();
+    spot = runaway->AllocSpot(areaIndex);
+    if (spot < 0) {
+        runaway->ClearSpots(areaIndex);
+        spot = runaway->AllocSpot(areaIndex);
     }
-    mUnk_bd2 = a1;
-    mUnk_bd3 = v2;
-    GetRunawaySpotPosition(v1, mUnk_bd2, v2, &sp6, &sp4);
-    v3 = sp4 * 0x1000;
-    sp8.mX = sp6 * 0x1000;
-    sp8.mY = v3;
-    SetFacingMode(1, 0);
-    v4 = (mUnk_7dc & 4) != 0;
-    if (v4 == 0) {
+    mUnk_bd2 = areaIndex;
+    mUnk_bd3 = spot;
+    GetRunawaySpotPosition(runaway, mUnk_bd2, spot, &spotX, &spotY);
+    goalY = spotY * 0x1000;
+    goal.mX = spotX * 0x1000;
+    goal.mY = goalY;
+    SetFacingMode(1, NULL);
+    isAnimLocked = (mUnk_7dc & 4) != 0;
+    if (isAnimLocked == 0) {
         func_v5(2, 0);
     }
-    func_v49(&sp8, mPokeParam->mFleeSpeed);
-    if (a2 == 0) {
+    func_v49(&goal, mPokeParam->mFleeSpeed);
+    if (playsStream == 0) {
         return;
     }
     if (mUnk_1020 != 0) {

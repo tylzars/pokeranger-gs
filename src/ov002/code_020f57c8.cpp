@@ -107,7 +107,7 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
         return;
     }
     ridingPlayer = fieldContext->GetPlayer(-1);
-    if (ridingPlayer->mRideKind == 1 && ridingPlayer->mUnk_840 != 0) {
+    if (ridingPlayer->mRideKind == 1 && ridingPlayer->mIsDashing != FALSE) {
         return;
     }
     Vec2 diff = *fieldContext->GetPlayer(-1)->GetPosition();
@@ -118,7 +118,7 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
         return;
     }
     hitPlayer = fieldContext->GetPlayer(-1);
-    if (hitPlayer->func_v34(diff.mX, diff.mY, 0x14, 5, 0x1e, 0x10) == 0) {
+    if (hitPlayer->KnockBack(diff.mX, diff.mY, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
     StartSeqArcByDistance(0x1d);

@@ -80,10 +80,10 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
     a1->mCamera.mMoveFrameCount = 0;
     if (!*v4) {
         if (mPlayerControl) {
-            mPlayerControl->func_v9(a1);
+            mPlayerControl->UpdateMovement(a1);
         }
     } else {
-        v2->func_ov002_021005e0();
+        v2->StopMoving();
         if (v1) {
             mUnk_98 = 3;
             v3->StartMessage(0x1000112, 0xa, 0, 1, 1, 1, 1, 0);
@@ -117,7 +117,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115d40(CFieldContext *a1, CCommuDataMan
 
     v1 = a2->GetAid();
     v2 = &gMessageWindow;
-    (a1->GetPlayer(-1))->func_ov002_021005e0();
+    (a1->GetPlayer(-1))->StopMoving();
     v3 = func_ov002_0211635c((CCommuContext *) a1);
     if (mUnk_9c != a2->GetConnectedMask() || v3 == 0) {
         gCommuData.mIsStartRequested = 0;
@@ -147,7 +147,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115e64(CFieldContext *a1, CCommuDataMan
         return 1;
     }
     v1 = a2->GetAid();
-    (a1->GetPlayer(-1))->func_ov002_021005e0();
+    (a1->GetPlayer(-1))->StopMoving();
     v2 = gCommuData.mIsPlayerReady;
     if (*v2) {
         gCommuData.mStartMemberMask = a2->GetConnectedMask();
@@ -179,7 +179,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115f34(void *a1, CCommuDataManager *a2)
 }
 
 s32 CCommuWaitingRoomState::func_ov002_02115fa8(CFieldContext *a1) {
-    (a1->GetPlayer(-1))->func_ov002_021005e0();
+    (a1->GetPlayer(-1))->StopMoving();
     if (gMessageWindow.IsMessageActive() != 0) {
         return 0;
     }

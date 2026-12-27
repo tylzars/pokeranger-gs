@@ -183,9 +183,9 @@ s32 CFieldNpc::IsTouchHit(s32 a1, s32 a2) {
 
 s32 CFieldNpc::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
     if (a1->mStateId == 1 && a1->mNextStateId == 0) {
-        if ((a1->GetPlayer(-1)->mUnk_7f4 == 0 || a1->GetPlayer(-1)->mUnk_7f4 == 1 ||
-             a1->GetPlayer(-1)->mUnk_7f4 == 2) &&
-            (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mUnk_870 == 0)) {
+        if ((a1->GetPlayer(-1)->mMoveState == 0 || a1->GetPlayer(-1)->mMoveState == 1 ||
+             a1->GetPlayer(-1)->mMoveState == 2) &&
+            (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mRideActionState == 0)) {
             struct Vec2 v1;
             struct UnkS32x4 v3;
             struct UnkS32x4 v2;
@@ -218,9 +218,9 @@ s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
     char v2[0x20];
 
     if (a1->mStateId == 1) {
-        if ((a1->GetPlayer(-1)->mUnk_7f4 == 0 || a1->GetPlayer(-1)->mUnk_7f4 == 1 ||
-             a1->GetPlayer(-1)->mUnk_7f4 == 2) &&
-            (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mUnk_870 == 0)) {
+        if ((a1->GetPlayer(-1)->mMoveState == 0 || a1->GetPlayer(-1)->mMoveState == 1 ||
+             a1->GetPlayer(-1)->mMoveState == 2) &&
+            (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mRideActionState == 0)) {
             v1 = a1->mNpcScript.GetScriptBlock();
             if (v1) {
                 *--mScriptRunner.mStackTop = mUnk_08;

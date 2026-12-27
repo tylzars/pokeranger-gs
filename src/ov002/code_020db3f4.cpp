@@ -13,11 +13,11 @@ void CFieldNormalStateBase::Enter(CFieldContext *context) {
     if (mPlayerControl) {
         player = fieldContext->GetPlayer(-1);
         control = mPlayerControl;
-        control->mUnk_24.mUnk_10 = 0;
-        control->mUnk_40 = 0;
-        control->mUnk_08 = player;
-        control->mUnk_0c = &fieldContext->mCamera;
-        control->mUnk_70 = 0;
+        control->mButtonable.mUnk_10 = 0;
+        control->mHasKeyInput = FALSE;
+        control->mPlayer = player;
+        control->mCamera = &fieldContext->mCamera;
+        control->mNoInputFrames = 0;
     }
     gSoundManager.func_02022028();
     fieldContext->mPlayerGauge->func_ov002_02116a40_inline();
@@ -31,8 +31,8 @@ void CFieldNormalStateBase::UpdateBeforeProc(CFieldContext *context, s32 a2) {
     if (control == NULL) {
         return;
     }
-    control->func_ov002_02101680();
-    mPlayerControl->func_ov002_02101b8c(context);
+    control->AddTouchable();
+    mPlayerControl->AddButtonable(context);
 }
 
 void CFieldNormalStateBase::Proc(CFieldContext *context, s32 a2) {
@@ -48,13 +48,13 @@ void CFieldNormalStateBase::Proc(CFieldContext *context, s32 a2) {
 
     control = mPlayerControl;
     if (control) {
-        control->func_v9(context);
+        control->UpdateMovement(context);
     }
     fieldContext = gFieldContext;
     player = fieldContext->GetPlayer(-1);
-    v4 = player->mUnk_848 != 0;
-    if (v4 == 0 && ((v5 = player->mRideKind) != 2 || player->mUnk_840 == 0)) {
-        if (v5 != -1 || (v6 = player->mUnk_7f4) != 6) {
+    v4 = player->mInvincibleTimer != 0;
+    if (v4 == 0 && ((v5 = player->mRideKind) != 2 || player->mIsDashing == FALSE)) {
+        if (v5 != -1 || (v6 = player->mMoveState) != 6) {
             wildPokemon = (CFieldPokemon *) fieldContext->FindWildPokemonAtPlayer();
             if (wildPokemon != NULL) {
                 fieldContext->SetContactPokemon(wildPokemon);
@@ -105,7 +105,7 @@ void CFieldNormalState::Leave(CFieldContext *context) {
 
     isBitClear = (context->mUpdateFlags & 2) ? FALSE : TRUE;
     if (isBitClear == FALSE && context->mNextStateId != 0x16) {
-        mOwnPlayerControl.func_ov002_021048f4();
+        mOwnPlayerControl.ResetMovement();
     }
     CFieldNormalStateBase::Leave(context);
     gEnvEffectManage.mEmitsParticles = FALSE;
@@ -124,8 +124,8 @@ void CFieldNormalState::UpdateAfterField(CFieldContext *context, s32 a2) {
 
     if (context->mNextStateId == 0) {
         if (context->GetGauge(-1) != 0) {
-            if (context->GetPlayer(-1)->mUnk_7f4 != 0) {
-                if (context->GetPlayer(-1)->mUnk_7f4 == 1) {
+            if (context->GetPlayer(-1)->mMoveState != 0) {
+                if (context->GetPlayer(-1)->mMoveState == 1) {
                     goto l29;
                 }
             } else {

@@ -128,7 +128,7 @@ void CCommuPokemonManage::func_ov002_0210c520(CFieldWildPokemon *a1) {
         return;
     }
     a1->func_v50(0);
-    a1->func_ov002_020febf0(a1->GetPosition(), 1);
+    a1->StartMoveByFrames(a1->GetPosition(), 1);
     a1->func_v48(3);
     a1->mMoveCommand = 3;
     a1->mUnk_1d8.Show(4);
@@ -238,7 +238,7 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
     enum Unkov002_0210c978E k = (enum Unkov002_0210c978E)(a3 % 3);
     struct CommuAreaPokemon *q = &gCommuData.mAreaPokemonGroups[a3 / 3].mPokemon[k];
 
-    a2->func_ov002_020fe6f0(q->mUnk_02);
+    a2->SetActKind(q->mUnk_02);
 
     s32 b = q->mUnk_03;
 
@@ -264,7 +264,7 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
         }
         case 3:
             a2->func_v50(0);
-            a2->func_ov002_020fecac(a2->GetPosition());
+            a2->MoveToPoint(a2->GetPosition());
             if (a2->mUnk_1d8.mKind != 4) {
                 a2->mUnk_1d8.Show(4);
             }

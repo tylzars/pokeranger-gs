@@ -54,7 +54,7 @@ void CCommuFieldPartnerPokemonState::OnTouchPress(CFieldContext *a1, CFieldPokem
         return;
     }
     v1 = a1->GetPlayer(-1);
-    if (v1 && v1->mUnk_7f4 == 3) {
+    if (v1 && v1->mMoveState == 3) {
         return;
     }
     if (a1->mStateId != 1) {

@@ -73,7 +73,7 @@ void CFieldToSignState::Enter(CFieldContext *context) {
     upper->mIsReturnTimed = 0;
     upper->mReturnFrames = 0;
     player = context->GetPlayer(-1);
-    player->func_v35();
+    player->ResetMoveState();
 }
 
 void CFieldToSignState::Leave(CFieldContext *context) {

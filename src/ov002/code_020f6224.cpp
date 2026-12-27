@@ -643,7 +643,7 @@ void CFieldActor::PlayFootStep(s32 playsSound, s32 showsEffect) {
     params.mPosition.mX = x + (mUnk_7b4 << 0xc);
     params.mPosition.mY = y + (mUnk_7b5 << 0xc);
     params.mAngle = mFacingAngle;
-    params.mEmitSpeed = context->GetPlayer(-1)->mUnk_7f8;
+    params.mEmitSpeed = context->GetPlayer(-1)->mSpeed;
     gEnvEffectManage.SpawnEffect(&params);
 }
 

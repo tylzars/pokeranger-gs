@@ -126,7 +126,7 @@ void CFieldTeleportState::Enter(CFieldContext *context) {
     gSaveData.SetSceneArg(1, 0);
     context->mUpper->mUsesFade = TRUE;
     context->mUpper->ChangeScreen(3, 0, 1, 0);
-    context->GetPlayer(-1)->func_v35();
+    context->GetPlayer(-1)->ResetMoveState();
     mFreesEffectTexture = FALSE;
 }
 
@@ -164,7 +164,7 @@ static inline void func_ov002_020e457c_inline2(CFieldActor *a, struct Vec2 b) {
 static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Vec2 *b) {
     CFieldPlayer *c = a->GetPlayer(-1);
     FieldMapCollision *d = a->mMapCollision;
-    return d->SweepCircle(a->GetPlayer(-1)->GetPosition(), b, c->mUnk_800,
+    return d->SweepCircle(a->GetPlayer(-1)->GetPosition(), b, c->mCollisionRadius,
                           FIELD_SWEEP_MAX_LEVEL_2 | FIELD_SWEEP_NPC_SHAPES, NULL, NULL, NULL, 1);
 }
 

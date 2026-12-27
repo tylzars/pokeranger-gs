@@ -82,7 +82,7 @@ s32 func_ov002_0211e628(s32 *a0) {
     if (v3 < 0) {
         return -1;
     }
-    return ((CFieldPlayer *) v2->GetActor(v3))->mUnk_884;
+    return ((CFieldPlayer *) v2->GetActor(v3))->mMapId;
 }
 
 s32 func_ov002_0211e680(void) {
@@ -251,7 +251,7 @@ s32 func_ov002_0211e96c(s32 *a0) {
 }
 
 void func_ov002_0211e9a4(s32 *a0) {
-    func_ov002_0211da90(*a0)->func_ov002_02101068();
+    func_ov002_0211da90(*a0)->IsRideActionFinishing();
 }
 
 s32 func_ov002_0211e9b8(CFieldPokemon **a0) {
@@ -287,12 +287,12 @@ s32 func_ov002_0211ea6c(struct Unkov002_0211e80c *a0) {
 }
 
 s32 func_ov002_0211ea8c(CFieldWildPokemon **a0) {
-    (*a0)->func_ov002_020ff388();
+    (*a0)->DisableLinkedTarget();
     return 0;
 }
 
 s32 func_ov002_0211eaa0(CFieldWildPokemon **a0) {
-    (*a0)->func_ov002_020ff3d0();
+    (*a0)->EnableLinkedTarget();
     return 0;
 }
 
@@ -312,7 +312,7 @@ s32 func_ov002_0211eaec(struct Unkov002_0211eaecY *a0) {
     CFieldWildPokemon *v1;
 
     v1 = a0->mUnk_00;
-    v1->func_ov002_020fe19c();
+    v1->FreeRunawaySpot();
     v1->mUnk_bd2 = a0->mUnk_04;
     return 0;
 }

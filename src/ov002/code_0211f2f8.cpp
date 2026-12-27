@@ -264,7 +264,7 @@ s32 func_ov002_0211f788(void) {
     if (v3 == 0) {
         return 1;
     }
-    v2->func_ov002_020fe6f0(1);
+    v2->SetActKind(1);
     return 0;
 }
 
@@ -359,7 +359,7 @@ s32 func_ov002_0211f994(s32 *a0) {
 
     v2 = gFieldContext->GetPlayer(-1);
     if (v2 != 0) {
-        v2->func_ov002_021005e0();
+        v2->StopMoving();
         v2->SetFacingAngle((u16) *a0);
     }
     return 0;

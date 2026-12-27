@@ -40,8 +40,8 @@
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
 
-s32 CCommuPlayerControl::func_v9(CFieldContext *a1) {
-    return CFieldPlayerControl::func_v9(a1);
+s32 CCommuPlayerControl::UpdateMovement(CFieldContext *a1) {
+    return CFieldPlayerControl::UpdateMovement(a1);
 }
 
 u16 CCommuPlayerControl::func_v0(u16 a1) {

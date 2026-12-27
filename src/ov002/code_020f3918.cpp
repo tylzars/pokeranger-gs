@@ -65,7 +65,7 @@ BOOL CFieldTargetObjectMagmaFloor::CheckPlayerHit(CFieldContext *context) {
     s32 v5;
 
     player = context->GetPlayer(-1);
-    if (player->mUnk_7f4 == 3) {
+    if (player->mMoveState == 3) {
         return FALSE;
     }
     playerPosition = player->GetPosition();
@@ -77,7 +77,7 @@ BOOL CFieldTargetObjectMagmaFloor::CheckPlayerHit(CFieldContext *context) {
         if (pos.mX == 0 && pos.mY == 0) {
             pos.mX = -0x1000;
         }
-        if (player->func_v34(pos.mX, pos.mY, 0x14, mUnk_864, 0x1e, 0x10) != 0) {
+        if (player->KnockBack(pos.mX, pos.mY, 0x14, mUnk_864, 0x1e, 0x10) != 0) {
             StartSeqArcByDistance(0x1d);
         }
         return TRUE;

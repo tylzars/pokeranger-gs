@@ -128,7 +128,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                 struct CaptureSetup *g = &d->mSetup;
                 g->mUnk_02 = a1->GetCaptureBgIndex();
                 g->mSeqKind = ((CCommuContext *) a1)->func_v37();
-                ((CCommuPlayer *) a1->GetPlayer(-1))->func_ov002_02100678();
+                ((CCommuPlayer *) a1->GetPlayer(-1))->SetCapturing();
                 break;
             }
             if (a1->mNextSceneId < 0) {

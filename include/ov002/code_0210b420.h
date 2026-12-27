@@ -17,7 +17,7 @@ class CCommuPlayer : public CFieldPlayer {
 public:
     CCommuPlayer();
     virtual ~CCommuPlayer() {}
-    void func_ov002_02100678();
+    void SetCapturing();
     void func_ov002_0210b774(s32 a1);
     void func_ov002_0210b72c();
     void func_ov002_0210b764();
@@ -30,8 +30,8 @@ public:
     virtual void func_v3();
     virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
-    virtual s32 func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    virtual void func_v35();
+    virtual s32 KnockBack(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    virtual void ResetMoveState();
     void func_ov002_0210ba14(s32 a1);
 
     /* 890 */ s32 mUnk_890;

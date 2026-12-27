@@ -185,7 +185,7 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
         }
         if (a->mUnk_00_a[i].mUnk_00 != 0) {
             p->Enable();
-            p->mUnk_7fc = 0x1800;
+            p->mMaxSpeed = 0x1800;
             if (func_ov002_0210d3ec_inline2(v12)) {
                 p->func_ov002_0210b9f4();
             } else {
@@ -195,7 +195,7 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
             p->Disable();
             p->func_ov002_0210ba04();
         }
-        p->func_ov002_021005e0();
+        p->StopMoving();
         s32 y = p->GetPosition()->mY;
         s32 x = p->GetPosition()->mX;
         p->mUnk_89c.mX = x;
@@ -206,7 +206,7 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
             mPlayer = p;
             p->mFieldCamera = &mCamera;
             if (gCommuField != NULL && *v10 == 0 && gCommuField->mPrevSceneId == SCENE_ID_COMMU_CAPTURE) {
-                p->mUnk_848 = 120;
+                p->mInvincibleTimer = 120;
             }
         } else {
             p->func_ov002_0210b9d0();
@@ -316,7 +316,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
                 continue;
             }
             struct CommuPlayerState *q = &gCommuData.mPlayers[i].mPlayerState;
-            p->mUnk_884 = q->mAreaAndIcons & 0xf;
+            p->mMapId = q->mAreaAndIcons & 0xf;
             if (i == v1) {
                 continue;
             }
@@ -329,17 +329,17 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
                     p->Enable();
                     if ((q->mState & 0x7f) == 4) {
                         if (mUnk_2388 > 60) {
-                            p->func_ov002_02100678();
+                            p->SetCapturing();
                             p->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
                                              gCommuData.mPlayers[i].mPlayerState.mPosition[1] << 12);
                             p->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
                             p->func_ov002_0210b72c();
                         }
-                    } else if (p->mUnk_7f4 != 3 && p->mUnk_7f4 != 5 && p->mUnk_1d8.mKind == 4) {
+                    } else if (p->mMoveState != 3 && p->mMoveState != 5 && p->mUnk_1d8.mKind == 4) {
                         p->func_ov002_0210b764();
                     }
                     if (!v5 || func_ov002_0210dccc_inline2(i, q)) {
-                        p->func_ov002_021005e0();
+                        p->StopMoving();
                         p->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
                                          gCommuData.mPlayers[i].mPlayerState.mPosition[1] << 12);
                         p->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
@@ -354,7 +354,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
         }
         CCommuPlayer *o = (CCommuPlayer *) data_ov002_0212c838.GetActor(v1);
         if (func_ov002_0210dccc_inline4()) {
-            o->mUnk_7fc = 0x1e66;
+            o->mMaxSpeed = 0x1e66;
         }
         if (mUnk_2388 < 120) {
             mUnk_2388++;
@@ -531,7 +531,7 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
     v1 = GetPlayer(-1);
     v2 = GetPlayerState(a2);
     v3 = v2->mState & 0x80;
-    v3 |= v1->mUnk_7f4 & 0xff;
+    v3 |= v1->mMoveState & 0xff;
     v2->mState = v3;
     v4 = v2->mState & 0x7f;
     switch (v4) {
@@ -1198,7 +1198,7 @@ void CCommuContext::func_ov002_0210fc08() {
         mNextStateArg = 0;
         mUnk_23a0 = 1;
         gSoundManager.StartSeqArc(0x1ea);
-        GetPlayer(-1)->func_ov002_021005e0();
+        GetPlayer(-1)->StopMoving();
         return;
     }
     if (v1->CheckGameOver()) {
@@ -1208,8 +1208,8 @@ void CCommuContext::func_ov002_0210fc08() {
         if (func_ov002_0210fc08_inline(gCommuData.mSharedMasks.mSignalBits, 2)) {
             return;
         }
-        if (GetPlayer(-1)->mUnk_7f4 != 5) {
-            GetPlayer(-1)->func_ov002_02100c18();
+        if (GetPlayer(-1)->mMoveState != 5) {
+            GetPlayer(-1)->StartGameOver();
         }
         if (v2 == 0) {
             gCommuData.mClearTimeLeft = 0;

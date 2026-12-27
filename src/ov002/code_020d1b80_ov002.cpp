@@ -282,7 +282,7 @@ void CFieldScene::LoadResource() {
     npcs = mUnk_14->mNpcManage;
     targetObjects = mUnk_14->mTargetObjectManage;
     if (saveData->mIsCaptureFailed) {
-        (mUnk_14->GetPlayer(-1))->func_v34(0, 0, 0, 0, 60, 16);
+        (mUnk_14->GetPlayer(-1))->KnockBack(0, 0, 0, 0, 60, 16);
         saveData->mIsCaptureFailed = FALSE;
     }
     if (gSaveData.GetSaveValue_inline()->mHasMapState) {

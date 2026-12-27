@@ -1715,15 +1715,15 @@ s32 func_ov002_0211ab24(void) {
         v2 = v1->GetPlayer(-1);
         gSaveData.GetSaveValue_inline()->mRideKind = -1;
         v2->mRideKind = -1;
-        v2->func_ov002_0210107c();
+        v2->ApplyPlayerData();
         v2->func_v5(1, 1);
         v2->mHeightMotion.mBaseHeight = 0;
         v1->mPlayerDataManage.DeleteData(v2->mRideData);
         v2->mRideData = 0;
-        v3 = v2->mUnk_824;
+        v3 = v2->mRide2ShadowData;
         if (v3 != 0) {
             v1->mPlayerDataManage.DeleteData(v3);
-            v2->mUnk_824 = 0;
+            v2->mRide2ShadowData = 0;
         }
         v2->mDrawImp.ClearAfterimages();
         v2->mDrawImp.ClearOutline();
@@ -1746,8 +1746,8 @@ s32 func_ov002_0211ab24(void) {
         }
         v1->GetPlayer(-1)->EnableFootSteps(0x1cc, 0x18);
         v1->mCamera.ResetOffset();
-        v2->mUnk_7f8 = 0x1ccc;
-        v2->mUnk_7f8 = v2->mUnk_7fc;
+        v2->mSpeed = 0x1ccc;
+        v2->mSpeed = v2->mMaxSpeed;
         v1->mPlayerGauge->SetButtonVariant(0);
     }
     return 0;
@@ -1772,15 +1772,15 @@ s32 func_ov002_0211ad20(void) {
         v2 = v1->GetPlayer(-1);
         gSaveData.GetSaveValue_inline()->mRideKind = -1;
         v2->mRideKind = -1;
-        v2->func_ov002_0210107c();
+        v2->ApplyPlayerData();
         v2->func_v5(1, 1);
         v2->mHeightMotion.mBaseHeight = 0;
         v1->mPlayerDataManage.DeleteData(v2->mRideData);
         v2->mRideData = 0;
-        v3 = v2->mUnk_824;
+        v3 = v2->mRide2ShadowData;
         if (v3 != 0) {
             v1->mPlayerDataManage.DeleteData(v3);
-            v2->mUnk_824 = 0;
+            v2->mRide2ShadowData = 0;
         }
         v2->mDrawImp.ClearAfterimages();
         v2->mDrawImp.ClearOutline();
@@ -1812,8 +1812,8 @@ s32 func_ov002_0211ad20(void) {
         }
         v1->GetPlayer(-1)->EnableFootSteps(0x1cc, 0x18);
         v1->mCamera.ResetOffset();
-        v2->mUnk_7f8 = 0x1ccc;
-        v2->mUnk_7f8 = v2->mUnk_7fc;
+        v2->mSpeed = 0x1ccc;
+        v2->mSpeed = v2->mMaxSpeed;
         v1->mPlayerGauge->SetButtonVariant(0);
     }
     return 0;

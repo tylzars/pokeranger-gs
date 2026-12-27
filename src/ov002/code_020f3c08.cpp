@@ -123,7 +123,7 @@ BOOL CFieldTargetObjectSpout::CheckPlayerHit(CFieldContext *context) {
     s32 pushY;
 
     player = context->GetPlayer(-1);
-    if (player->mUnk_7f4 == 3) {
+    if (player->mMoveState == 3) {
         return FALSE;
     }
     position = GetPosition();
@@ -144,7 +144,7 @@ BOOL CFieldTargetObjectSpout::CheckPlayerHit(CFieldContext *context) {
             pushX = 0x1000;
             pushX = -pushX;
         }
-        if (player->func_v34(pushX, pushY, 0x14, mDamage, 0x1e, 0x10) != 0) {
+        if (player->KnockBack(pushX, pushY, 0x14, mDamage, 0x1e, 0x10) != 0) {
             StartSeqArcByDistance(0x1d);
         }
         return TRUE;

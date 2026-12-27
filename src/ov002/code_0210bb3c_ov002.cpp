@@ -52,7 +52,7 @@ void CCommuFieldState::Proc(CFieldContext *param_1, s32 a2) {
     a1->mActiveFlags = 0xffefcfff;
     v3 = mPlayerControl;
     if (v3) {
-        v3->func_v9(a1);
+        v3->UpdateMovement(a1);
     }
     a1->mCamera.mTargetActor = a1->GetPlayer(-1);
     a1->mCamera.mMoveFrameCount = 0;
@@ -86,7 +86,7 @@ void CCommuFieldState::Leave(CFieldContext *param_1) {
 
     this->CFieldNormalStateBase::Leave(param_1);
     v1 = param_1->GetPlayer(-1);
-    v1->func_v35();
+    v1->ResetMoveState();
 }
 
 CCommuFieldState data_ov002_0212c4f4;

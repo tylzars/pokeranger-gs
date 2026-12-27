@@ -232,7 +232,7 @@ void CFieldContext::InitField(Unk0203f4a8 *params) {
         mUpper->func_v2();
         mUpper->func_v3();
     }
-    mWildPokemonManage = &data_ov002_0212992c;
+    mWildPokemonManage = &gFieldWildPokemonManage;
     mTargetObjectManage = &gFieldTargetObjectManage;
     mCommuPlayerManage = NULL;
     mNpcManage = &data_ov002_02129960;
@@ -261,8 +261,8 @@ void CFieldContext::InitField(Unk0203f4a8 *params) {
         if (params->mUnk_a8 == 0x6a5 || params->mUnk_a8 == 0x6b0) {
             CTextureVramBlock *e = GetPartyVramBlock(6);
 
-            mPlayer->mUnk_824 = mPlayerDataManage.FindOrLoadData(0x18dd, 1, 5, GetPartyActorBuffer(6), 0x15800,
-                                                                 e->mVramKey, 0x1800, 0, 0);
+            mPlayer->mRide2ShadowData = mPlayerDataManage.FindOrLoadData(0x18dd, 1, 5, GetPartyActorBuffer(6), 0x15800,
+                                                                         e->mVramKey, 0x1800, 0, 0);
         }
     }
     {
@@ -290,7 +290,7 @@ void CFieldContext::InitField(Unk0203f4a8 *params) {
                 case 3:
                     break;
             }
-            mPlayer->func_ov002_021010e4();
+            mPlayer->ApplyRideData();
             mPlayer->mRideKind = rideKind;
             mPlayer->mIsRiding = TRUE;
             mPlayer->mRideScore = f;
@@ -299,15 +299,15 @@ void CFieldContext::InitField(Unk0203f4a8 *params) {
                 mPlayer->func_ov002_020d4140_inline(0, 0);
             }
             mPlayerGauge->SetButtonVariant(1);
-            mPlayer->mUnk_7f8 = 0;
+            mPlayer->mSpeed = 0;
         } else {
-            mPlayer->func_ov002_0210107c();
+            mPlayer->ApplyPlayerData();
         }
     }
     mPlayer->SetPosition(&params->mUnk_08);
     mPlayer->SetFacingAngle(0x4000);
     mPlayer->Enable();
-    mPlayer->func_ov002_021005e0();
+    mPlayer->StopMoving();
     mPlayer->mDrawImp.mPolygonId = 0;
     mCompanions.Init(mPlayer, NULL);
     mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, TRUE);
@@ -369,12 +369,12 @@ void CFieldContext::InitManagers(struct FieldManageCapacities *info) {
     mEffectDataManage.Init(0x20);
     effectManage = &mEffectManage;
     effectManage->func_v3(0x20);
-    mPokemonScriptManage.func_ov002_020ffb2c();
+    mPokemonScriptManage.InitSlots();
     scriptNo = 0x411;
     scriptSlotBase = -scriptNo;
     scriptNoEnd = scriptNo + 0x14;
     do {
-        mPokemonScriptManage.func_ov002_020ffc84(scriptNo + scriptSlotBase, scriptNo);
+        mPokemonScriptManage.LoadScript(scriptNo + scriptSlotBase, scriptNo);
         scriptNo++;
     } while (scriptNo < scriptNoEnd);
     mCamera.Init();
@@ -522,7 +522,7 @@ void CFieldContext::ReleaseManagers() {
     effects = &mEffectManage;
     effects->ReleaseActors();
     gFieldStationedActorDataManage.Release();
-    mPokemonScriptManage.func_ov002_020ffbe0();
+    mPokemonScriptManage.ReleaseSlots();
     mMapScript.Unload();
     mEventRectScript.Unload();
     mChapterScript.Unload();
@@ -543,7 +543,7 @@ void CFieldContext::UpdateTouchManagers(s32 frames) {
 
 static inline BOOL func_ov002_020d51ac_inline(CFieldContext *a) {
     BOOL ret = TRUE;
-    if (a->GetPlayer(-1)->mUnk_7f4 != 6 && a->GetPlayer(-1)->mUnk_7f4 != 3) {
+    if (a->GetPlayer(-1)->mMoveState != 6 && a->GetPlayer(-1)->mMoveState != 3) {
         ret = FALSE;
     }
     return ret;
@@ -839,7 +839,7 @@ CFieldWildPokemon *CFieldContext::FindWildPokemonAtPlayer() {
         Vec2 p = *o->GetPosition();
         for (i = 0; i < n; i++) {
             e = mWildPokemonManage->GetActor(i);
-            if (e->func_ov002_020fe73c() != 0 && (u32) e->mAlpha >= 0x1f) {
+            if (e->CanContactPlayer() != 0 && (u32) e->mAlpha >= 0x1f) {
                 Vec2 q = *e->GetPosition();
                 dx = q.mX - p.mX;
                 dy = q.mY - p.mY;
@@ -971,7 +971,7 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
     }
     if (!playerData) {
         mPlayer->mPlayerData = mPlayerDataManage.FindOrLoadData(playerFileId, 0x40b9b, 0xc, 0, 0, 0, 0, 0, 0);
-        mPlayer->func_ov002_0210107c();
+        mPlayer->ApplyPlayerData();
         v14 = mPlayer;
         v14->func_v5(1, 0);
         if (params->mUnk_72 == 1) {
@@ -1360,9 +1360,9 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                         k = 2;
                     }
                 }
-                p->func_ov002_020ff26c(0, d->mFirstBehavior);
-                p->func_ov002_020ff26c(1, d->mSecondBehavior);
-                p->func_ov002_020ff26c(2, d->mThirdBehavior);
+                p->SetBehavior(0, d->mFirstBehavior);
+                p->SetBehavior(1, d->mSecondBehavior);
+                p->SetBehavior(2, d->mThirdBehavior);
                 p->mUnk_a9c = &mPokemonScriptManage;
                 p->ShowIconForCode(0);
                 p->SetBehaviorIndex(k);
@@ -1487,7 +1487,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                     p->SetHideScript(p->mUnk_864);
                     p->mUnk_bd1 = 0;
                 } else {
-                    p->SetHideScript(mPokemonScriptManage.func_ov002_020ffd3c(x));
+                    p->SetHideScript(mPokemonScriptManage.GetScriptBlock(x));
                     p->mUnk_bd1 = 0;
                     p->CallHideScriptInit();
                 }
@@ -1709,7 +1709,7 @@ void CFieldContext::UnloadMap() {
     gNpcCollisions.mFirst = NULL;
     gEnvEffectManage.ReleaseAll();
     mCamera.ResetOffset();
-    gFieldNormalState.mOwnPlayerControl.func_ov002_021048f4();
+    gFieldNormalState.mOwnPlayerControl.ResetMovement();
     ClearRide0JumpPoints();
     gSoundManager.LoadBaseHeapState();
 }
@@ -1752,7 +1752,7 @@ void CFieldContext::FinishMapChange() {
         }
     }
     RestoreTargetObjects(TRUE);
-    mPlayer->func_v35();
+    mPlayer->ResetMoveState();
     if (mPartnerPokemon) {
         mPartnerPokemon->SetPosition(GetPlayer(-1)->GetPosition());
     }

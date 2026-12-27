@@ -48,7 +48,7 @@ void CFieldTargetObjectClumbleFloor::UpdateLocally(CFieldContext *context, CComm
 
     frames = fieldContext->mFramesPerUpdate;
     player = fieldContext->GetPlayer(-1);
-    if (player->mRideKind != 0 || player->mUnk_840 == 0) {
+    if (player->mRideKind != 0 || player->mIsDashing == FALSE) {
         playerPosition = player->GetPosition();
         areaLeft = mBlockShape.mUnk_08.mUnk_00;
         playerX = playerPosition->mX;

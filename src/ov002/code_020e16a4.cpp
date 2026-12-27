@@ -212,7 +212,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 a1->mActiveFlags = 0xcb2cf;
             }
             if (a1->mUnk_21b0) {
-                (a1->GetPlayer(-1))->func_ov002_0210107c();
+                (a1->GetPlayer(-1))->ApplyPlayerData();
                 a1->GetPlayer(-1)->func_v5(1, 1);
                 a1->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
                 gFieldPartyManage.PlaceAt(a1->GetPlayer(-1)->GetPosition());

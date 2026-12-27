@@ -155,8 +155,8 @@ void CFieldTargetObjectMine::UpdateShownAndHit(CFieldContext *context) {
     if (mState != 3) {
         return;
     }
-    if (IsPlayerInRange(context, (player = context->GetPlayer(-1))->mUnk_800 + (mTouchRect.mUnk_08 << 0xc), player) ==
-        FALSE) {
+    if (IsPlayerInRange(context, (player = context->GetPlayer(-1))->mCollisionRadius + (mTouchRect.mUnk_08 << 0xc),
+                        player) == FALSE) {
         return;
     }
     position = GetPosition();
@@ -164,7 +164,7 @@ void CFieldTargetObjectMine::UpdateShownAndHit(CFieldContext *context) {
     offset.mX = playerPosition->mX - position->mX;
     offset.mY = playerPosition->mY - position->mY;
     NormalizeVector(&offset);
-    if (player->func_v34(offset.mX, offset.mY, 0x14, 5, 0x1e, 0x10) == 0) {
+    if (player->KnockBack(offset.mX, offset.mY, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
     StartSeqArcByDistance(0x1d);
@@ -177,7 +177,7 @@ BOOL CFieldTargetObjectMine::IsPlayerInRange(CFieldContext *context, s32 range, 
     BOOL isInRange;
     Vec2 offset;
 
-    if (player->mUnk_7f4 == 3) {
+    if (player->mMoveState == 3) {
         return FALSE;
     }
     if (player->mEnabled == 0) {

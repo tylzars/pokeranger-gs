@@ -95,7 +95,7 @@ BOOL CFieldTargetObjectSplinterFloor::CheckPlayerHit(CFieldContext *context) {
     Vec2 *position;
 
     player = context->GetPlayer(-1);
-    if (player->mUnk_7f4 == 3) {
+    if (player->mMoveState == 3) {
         return FALSE;
     }
     playerPosition = player->GetPosition();
@@ -107,7 +107,7 @@ BOOL CFieldTargetObjectSplinterFloor::CheckPlayerHit(CFieldContext *context) {
         if (offset.mX == 0 && offset.mY == 0) {
             offset.mX = -0x1000;
         }
-        if (player->func_v34(offset.mX, offset.mY, 0x14, 8, 0x1e, 0x10) != 0) {
+        if (player->KnockBack(offset.mX, offset.mY, 0x14, 8, 0x1e, 0x10) != 0) {
             StartSeqArcByDistance(0x1d);
         }
         return TRUE;

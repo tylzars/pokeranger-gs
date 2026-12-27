@@ -100,7 +100,7 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
     MtxFx33 rotation;
 
     player = context->GetPlayer(-1);
-    if (player->mUnk_7f4 == 3) {
+    if (player->mMoveState == 3) {
         return FALSE;
     }
     barLength = mTouchRect.mUnk_00 - GetPosition()->mX;
@@ -129,7 +129,7 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
         absAcross = -acrossDistance;
         isNegativeSide = TRUE;
     }
-    if (absAcross > barRadius + player->mUnk_800) {
+    if (absAcross > barRadius + player->mCollisionRadius) {
         return FALSE;
     }
     if (alongDistance < 0) {
@@ -156,7 +156,7 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
     sinCosIndex = mDrawImp.mAngle >> 4 << 1;
     MTX_RotZ33_(&rotation, FX_SinCosTable_[sinCosIndex], FX_SinCosTable_[sinCosIndex + 1]);
     MTX_MultVec33((const Vec3 *) &normal, &rotation, (Vec3 *) &rotated);
-    if (player->func_v34(rotated.mUnk_00, rotated.mUnk_04, 0x14, 3, 0x1e, 0x10) != 0) {
+    if (player->KnockBack(rotated.mUnk_00, rotated.mUnk_04, 0x14, 3, 0x1e, 0x10) != 0) {
         StartSeqArcByDistance(0x1d);
     }
     return TRUE;
