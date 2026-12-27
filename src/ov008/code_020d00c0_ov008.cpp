@@ -59,7 +59,7 @@
 #include "main/scene_ids.h"
 
 CBrowserScene::CBrowserScene() {
-    gSoundManager.func_02021d7c();
+    gSoundManager.ResetToMenuGroup();
     SetPokemonDetailMenuManager(&mPokemonDetail, &mMenuManager);
 }
 

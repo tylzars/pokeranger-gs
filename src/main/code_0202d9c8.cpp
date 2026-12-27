@@ -270,7 +270,7 @@ void CEnvEffectStormSmoke::Update(u32 elapsed) {
             entryCount++;
         }
     }
-    func_0208cbbc((u16 *) mSortEntries, entryCount, 4, (s32(*)(...)) CompareSmokeSortEntries, 0);
+    MATH_QSort(mSortEntries, entryCount, 4, (s32(*)(...)) CompareSmokeSortEntries, 0);
     mSortEntryCount = entryCount;
     mDepthCount = entryCount;
     mCounter += 0x800;

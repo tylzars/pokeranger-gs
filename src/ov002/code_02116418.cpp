@@ -106,7 +106,7 @@ typedef s32 (*FN)(...);
 CReleaseScene::CReleaseScene() {
     SoundManager *soundManager = &gSoundManager;
 
-    soundManager->func_02021d7c();
+    soundManager->ResetToMenuGroup();
     soundManager->LoadGroup(GRP_ACT_ELECTRIC_04);
     if (!soundManager->IsSeqPlaying(SEQ_BGM_MENU)) {
         soundManager->LoadSeqGroupTwin(GRP_BGM_MENU);

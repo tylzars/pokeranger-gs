@@ -2,9 +2,9 @@
     .thumb
 
 // Fills a 4x4 matrix with the rotation about the z axis for the sine in r1 and the cosine in r2.
-    .global func_02071960
-    .type func_02071960, @function
-func_02071960:
+    .global MTX_RotZ44_
+    .type MTX_RotZ44_, @function
+MTX_RotZ44_:
     // the cosine goes on the first two places of the diagonal
     str r2, [r0, #0]
     str r2, [r0, #20]
@@ -28,5 +28,5 @@ func_02071960:
     stmia r0!, {r1, r2}
     stmia r0!, {r1, r2, r3}
     bx lr
-    .size func_02071960, . - func_02071960
+    .size MTX_RotZ44_, . - MTX_RotZ44_
     .space 0x2

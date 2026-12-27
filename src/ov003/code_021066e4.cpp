@@ -260,7 +260,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             break;
         case 2:
             if (gScreenFaders.IsFading(0) == FALSE) {
-                gSoundManager.func_02021dc8();
+                gSoundManager.ResetToBattleGroup();
                 gSoundManager.LoadGroup(GRP_ASS_HIKOU);
                 gScreenFaders.StartFadeIn(0, 4, 0);
                 mStateFrames = 0;

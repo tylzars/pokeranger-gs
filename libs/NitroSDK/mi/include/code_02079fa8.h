@@ -6,9 +6,9 @@
 extern "C" {
 #endif
 
-s32 MI_UncompressLZ8(void *a0, void *a1);
-s32 func_0207a0a8(s32 *a0, void *a1);
-s32 func_0207a1a0(s32 *a0, void *a1);
+s32 MI_UncompressLZ8(void *src, void *dest);
+s32 MI_UncompressHuffman(void *src, void *dest);
+s32 MI_UncompressRL8(void *src, void *dest);
 
 #ifdef __cplusplus
 }

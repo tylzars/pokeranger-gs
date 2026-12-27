@@ -89,7 +89,7 @@ void CDoubleScreenScene::LoadResource() {
 
 void CDoubleScreenScene::InitContext() {
     SetSyscallPage(0xc, gDoubleScreenSyscalls);
-    gSoundManager.func_02021c8c();
+    gSoundManager.ResetToCommonGroup();
     mContext->Init();
     mContext->LoadResources();
 }

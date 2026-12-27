@@ -44,7 +44,7 @@
 #include "main/scene_ids.h"
 
 CPlayerStatusScene::CPlayerStatusScene() {
-    gSoundManager.func_02021d7c();
+    gSoundManager.ResetToMenuGroup();
 }
 
 CPlayerStatusScene::~CPlayerStatusScene() {}

@@ -369,7 +369,7 @@ void CFieldScene::InitData(MapEnterParams *mapParams, s32 initsMessage) {
     if (initsMessage != 0) {
         gMessageWindow.Init(1, 0, 1);
     }
-    gSoundManager.func_02021c8c();
+    gSoundManager.ResetToCommonGroup();
     params = (FieldMapParams *) mapParams;
     mContext->InitField(params);
     mState->Enter(mContext);

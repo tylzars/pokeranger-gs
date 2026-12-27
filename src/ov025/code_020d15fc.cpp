@@ -150,7 +150,7 @@ void CDoubleScreenObject::UpdateSway() {
     mMover.StartInstantMoveTo(&position);
 }
 
-static inline s32 GetVectorLength(const Vec2 vector) {
+static inline s32 GetVectorLength(Vec2 vector) {
     return ComputeApproxLength(vector.mX, vector.mY);
 }
 void CDoubleScreenObject::UpdateMoveBySpeed() {

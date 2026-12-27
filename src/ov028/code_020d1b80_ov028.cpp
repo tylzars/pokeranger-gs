@@ -92,7 +92,7 @@ void CDemoScene::LoadResource() {
 
 void CDemoScene::InitContext() {
     SetSyscallPage(0xe, &gDemoSyscalls);
-    gSoundManager.func_02021c8c();
+    gSoundManager.ResetToCommonGroup();
     gSoundManager.LoadGroup(GRP_MENU_SYSTEM);
     gSoundManager.LoadGroup(GRP_EVE_KAZEKIRI);
     gSoundManager.LoadGroup(GRP_ENV_SEA_02);

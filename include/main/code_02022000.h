@@ -35,7 +35,7 @@ public:
     void MoveSeqVolume(s32 volume, s32 frames);
     s32 GetSeqTempoRatio();
     BOOL IsSeqPlaying(s32 seqNumber);
-    void func_02021c8c();
+    void ResetToCommonGroup();
     void LoadGroupTwin(s32 group);
     void SaveSecondHeapStateWrapper();
     void LoadGroupOtherTwin(s32 group);
@@ -43,10 +43,10 @@ public:
     void LoadGroupOnThirdState(s32 group);
     void LoadGroupOnFourthState(s32 group);
     void LoadGroup(s32 group);
-    void func_02021d7c();
-    void func_02021dc8();
+    void ResetToMenuGroup();
+    void ResetToBattleGroup();
     void SaveSeventhHeapStateWrapper();
-    void func_02021e1c();
+    void ResetToResultGroup();
     void SaveBaseHeapState();
     void SaveSecondHeapState();
     void SaveThirdHeapState();

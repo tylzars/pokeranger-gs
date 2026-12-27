@@ -106,7 +106,7 @@ void CBossProduceScene::LoadResource() {
     scene->mNextBossIndex = gSaveData.GetSceneArg(1);
     scene->mMenuManager.Init(1, 0);
     if (scene->mBossIndex >= 0) {
-        gSoundManager.func_02021d7c();
+        gSoundManager.ResetToMenuGroup();
         gSoundManager.LoadGroup(GRP_EVE_BOSS_IN_01);
         gSoundManager.LoadGroup(GRP_EVE_BOSS_IN_02);
         scene->mMenuManager.StartLoadMenu(0, scene->mBossIndex + 0x1395, 0, 0, 0, 0, 0);

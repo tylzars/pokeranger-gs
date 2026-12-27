@@ -42,7 +42,7 @@
 #include "main/scene_ids.h"
 
 CDictionaryScene::CDictionaryScene() {
-    gSoundManager.func_02021d7c();
+    gSoundManager.ResetToMenuGroup();
 }
 
 CDictionaryScene::~CDictionaryScene() {}

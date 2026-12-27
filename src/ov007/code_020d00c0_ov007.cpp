@@ -67,7 +67,7 @@ u8 gLoadResourceString[16] = "LoadResource";
 
 CSignScene::CSignScene() {
     SoundManager *soundManager = &gSoundManager;
-    soundManager->func_02021d7c();
+    soundManager->ResetToMenuGroup();
     soundManager->LoadGroup(GRP_MENU_SIGN);
     soundManager->LoadGroup(GRP_COM_SYSTEM);
 }

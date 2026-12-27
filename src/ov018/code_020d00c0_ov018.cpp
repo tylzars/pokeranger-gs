@@ -53,7 +53,7 @@
 CStylerCustomScene::CStylerCustomScene() {
     mSoundManager = &gSoundManager;
     mMessageFiles = &gMessageFiles;
-    mSoundManager->func_02021d7c();
+    mSoundManager->ResetToMenuGroup();
     if (gSaveData.GetSaveValue(0x21) == 0) {
         mIsTutorial = FALSE;
         mTutorialState = 0;

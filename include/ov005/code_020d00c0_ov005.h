@@ -29,4 +29,4 @@ struct CommuAreaPacket {
     /* 344 */ s8 mBoxContents[48];
 };
 
-extern "C" s32 func_0208cbbc(u16 *a0, s32 a1, s32 a2, s32 (*a3)(...), s32 a4);
+extern "C" s32 MATH_QSort(void *entries, u32 count, u32 entrySize, s32 (*compare)(...), void *workBuffer);

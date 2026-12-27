@@ -3,9 +3,9 @@
 
 
 // Unpacks Huffman coded data from r0 to r1, writing a word at a time.
-    .global func_0207a0a8
-    .type func_0207a0a8, @function
-func_0207a0a8:
+    .global MI_UncompressHuffman
+    .type MI_UncompressHuffman, @function
+MI_UncompressHuffman:
     stmfd sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
     sub sp, sp, #4
     // r2 = the tree size byte after the header word, r7 = the root node
@@ -30,16 +30,16 @@ func_0207a0a8:
     add r0, r2, sl, lsl #1
     // r2 = the current node
     mov r2, r7
-func_0207a0a8_next_word:
+MI_UncompressHuffman_next_word:
     // done when no bytes are left
     cmp ip, #0
-    ble func_0207a0a8_done
+    ble MI_UncompressHuffman_done
     // r5 = the next 32 bits, r8 = bits left
     mov r8, #32
     ldr r5, [r0], #4
-func_0207a0a8_next_bit:
+MI_UncompressHuffman_next_bit:
     subs r8, r8, #1
-    blt func_0207a0a8_next_word
+    blt MI_UncompressHuffman_next_word
     // r9 = the next bit: which child to take
     mov sl, #1
     and r9, sl, r5, lsr #31
@@ -56,7 +56,7 @@ func_0207a0a8_next_bit:
     add r2, sl, r9
     // not a leaf: go on with the next bit
     tst r6, #128
-    beq func_0207a0a8_bit_done
+    beq MI_UncompressHuffman_bit_done
     // leaf: shift its value into the top of the output word and go back to the root
     mov r3, r3, lsr r4
     ldrb sl, [r2]
@@ -67,76 +67,76 @@ func_0207a0a8_next_bit:
     add lr, lr, #1
     ldr fp, [sp]
     cmp lr, fp
-    beq func_0207a0a8_store_word
-    b func_0207a0a8_test_count_size
-func_0207a0a8_store_word:
+    beq MI_UncompressHuffman_store_word
+    b MI_UncompressHuffman_test_count_size
+MI_UncompressHuffman_store_word:
     str r3, [r1], #4
-func_0207a0a8_test_count_size:
-    beq func_0207a0a8_count_size
-    b func_0207a0a8_test_reset
-func_0207a0a8_count_size:
+MI_UncompressHuffman_test_count_size:
+    beq MI_UncompressHuffman_count_size
+    b MI_UncompressHuffman_test_reset
+MI_UncompressHuffman_count_size:
     sub ip, ip, #4
-func_0207a0a8_test_reset:
-    beq func_0207a0a8_reset_count
-    b func_0207a0a8_bit_done
-func_0207a0a8_reset_count:
+MI_UncompressHuffman_test_reset:
+    beq MI_UncompressHuffman_reset_count
+    b MI_UncompressHuffman_bit_done
+MI_UncompressHuffman_reset_count:
     mov lr, #0
-func_0207a0a8_bit_done:
+MI_UncompressHuffman_bit_done:
     // while bytes are left, move the next bit to the top
     cmp ip, #0
-    bgt func_0207a0a8_shift_bits
-    b func_0207a0a8_test_left
-func_0207a0a8_shift_bits:
+    bgt MI_UncompressHuffman_shift_bits
+    b MI_UncompressHuffman_test_left
+MI_UncompressHuffman_shift_bits:
     mov r5, r5, lsl #1
-func_0207a0a8_test_left:
-    bgt func_0207a0a8_next_bit
-    b func_0207a0a8_next_word
-func_0207a0a8_done:
+MI_UncompressHuffman_test_left:
+    bgt MI_UncompressHuffman_next_bit
+    b MI_UncompressHuffman_next_word
+MI_UncompressHuffman_done:
     add sp, sp, #4
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
     bx lr
-    .size func_0207a0a8, . - func_0207a0a8
+    .size MI_UncompressHuffman, . - MI_UncompressHuffman
 
 // Unpacks run length coded data from r0 to r1, writing one byte at a time.
-    .global func_0207a1a0
-    .type func_0207a1a0, @function
-func_0207a1a0:
+    .global MI_UncompressRL8
+    .type MI_UncompressRL8, @function
+MI_UncompressRL8:
     stmfd sp!, {r4, r5, r7}
     // r7 = the unpacked size, from the upper 24 bits of the header word
     ldmia r0!, {r3}
     mov r7, r3, lsr #8
-func_0207a1a0_next_block:
+MI_UncompressRL8_next_block:
     // done when no bytes are left
     cmp r7, #0
-    ble func_0207a1a0_done
+    ble MI_UncompressRL8_done
     // r4 = the flag byte, r2 = its lower 7 bits
     ldrb r4, [r0], #1
     ands r2, r4, #127
     // a set top bit is a run
     tst r4, #128
-    bne func_0207a1a0_run
+    bne MI_UncompressRL8_run
     // plain block of r2 + 1 bytes
     add r2, r2, #1
     sub r7, r7, r2
-func_0207a1a0_copy:
+MI_UncompressRL8_copy:
     ldrb r3, [r0], #1
     swpb r3, r3, [r1]
     add r1, r1, #1
     subs r2, r2, #1
-    bgt func_0207a1a0_copy
-    b func_0207a1a0_next_block
-func_0207a1a0_run:
+    bgt MI_UncompressRL8_copy
+    b MI_UncompressRL8_next_block
+MI_UncompressRL8_run:
     // run of r2 + 3 copies of the next byte
     add r2, r2, #3
     sub r7, r7, r2
     ldrb r5, [r0], #1
-func_0207a1a0_fill:
+MI_UncompressRL8_fill:
     swpb r4, r5, [r1]
     add r1, r1, #1
     subs r2, r2, #1
-    bgt func_0207a1a0_fill
-    b func_0207a1a0_next_block
-func_0207a1a0_done:
+    bgt MI_UncompressRL8_fill
+    b MI_UncompressRL8_next_block
+MI_UncompressRL8_done:
     ldmfd sp!, {r4, r5, r7}
     bx lr
-    .size func_0207a1a0, . - func_0207a1a0
+    .size MI_UncompressRL8, . - MI_UncompressRL8

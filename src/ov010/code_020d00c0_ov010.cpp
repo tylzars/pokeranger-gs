@@ -43,7 +43,7 @@
 #include "main/scene_ids.h"
 
 CMapScene::CMapScene() {
-    gSoundManager.func_02021d7c();
+    gSoundManager.ResetToMenuGroup();
 
     s32 sceneArg = gSaveData.GetSceneArg(0);
     mShowsPokemonDetail = sceneArg;

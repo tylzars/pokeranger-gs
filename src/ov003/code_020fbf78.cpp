@@ -153,7 +153,7 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 mPokemonActor->SetAnim(1, 1);
                 mPokemonActor->SetPositionXY(0x80000, 0x60000);
                 mPokemonActor->Disable();
-                gSoundManager.func_02021c8c();
+                gSoundManager.ResetToCommonGroup();
                 gSoundManager.LoadGroup(GRP_ACT_ELECTRIC_04);
                 gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                 gMessageWindow.ReleaseMessageWindow();

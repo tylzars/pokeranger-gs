@@ -238,7 +238,7 @@ void CCaptureContext::InitResources() {
     mShakeHeight = 0;
     mShakeTimer = 0;
     soundManager = &gSoundManager;
-    soundManager->func_02021dc8();
+    soundManager->ResetToBattleGroup();
     if (mScriptedMode & 1) {
         soundManager->LoadGroup(GRP_COM_SYSTEM);
         soundManager->LoadGroup(GRP_ACT_ELECTRIC_04);

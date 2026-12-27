@@ -40,7 +40,7 @@ void CSignRegisterScene::LoadResource() {
 }
 
 void CSignRegisterScene::InitContext() {
-    gSoundManager.func_02021c8c();
+    gSoundManager.ResetToCommonGroup();
     gSoundManager.LoadGroup(GRP_MENU_SIGN);
     gSoundManager.LoadGroup(GRP_MENU_SYSTEM);
     gSoundManager.LoadSeqGroupTwin(GRP_BGM_SIGN);

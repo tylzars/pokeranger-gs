@@ -282,7 +282,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 return -2;
             }
             if (mPickedCount > 8) {
-                func_0208cbbc((u16 *) gCommuPickEntries, mPickedCount, 12, (s32(*)(...)) CompareCommuPickEntries, 0);
+                MATH_QSort(gCommuPickEntries, mPickedCount, 12, (s32(*)(...)) CompareCommuPickEntries, 0);
                 mPickedCount = 8;
             }
             gCommuAreaPacket.mAddedObjectCount = mPickedCount;

@@ -1403,7 +1403,7 @@ void CFieldTargetClearState::QueuePokemonStreams() {
         }
     }
     mStreamQueue.mCount = count;
-    func_0208cbbc(numbers, count, 2, (s32(*)(...)) CompareBrowserNumbers, 0);
+    MATH_QSort(numbers, count, 2, (s32(*)(...)) CompareBrowserNumbers, 0);
     mStreamQueue.mIndex = 0;
 }
 

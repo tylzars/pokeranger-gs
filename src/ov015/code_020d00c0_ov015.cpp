@@ -43,7 +43,7 @@
 #include "main/scene_ids.h"
 
 CQuestScene::CQuestScene() {
-    gSoundManager.func_02021d7c();
+    gSoundManager.ResetToMenuGroup();
 }
 
 CQuestScene::~CQuestScene() {}

@@ -77,7 +77,7 @@ void CCaptureUpperResultScreen::InitScreen() {
     mUnused23A0 = 0;
     mMessageFile = (gMessageFiles.FindOrLoad(0x10000e9));
     mNameMessageFile = (gMessageFiles.FindOrLoad(0x100010c));
-    gSoundManager.func_02021e1c();
+    gSoundManager.ResetToResultGroup();
     gSoundManager.LoadSeqGroup(GRP_FAN_CAP_BRIDGE);
     gSoundManager.StartSeq(SEQ_FAN_CAP_BRIDGE, 0);
     mBgFiles.Unload();

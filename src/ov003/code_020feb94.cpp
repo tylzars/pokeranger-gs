@@ -103,7 +103,7 @@ void CCommuCaptureContext::Init(CScene *scene) {
     mUnusedMemberCount = 0;
     mUnusedState = 0;
     mIsCaptureLoaded = FALSE;
-    gSoundManager.func_02021e1c();
+    gSoundManager.ResetToResultGroup();
     mTouchData = (struct CaptureTouchDataBuffer *) gCaptureTouchData;
     InitResources();
     commuData = GetCommuDataManagerOtherTwin(this);

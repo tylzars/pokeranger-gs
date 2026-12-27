@@ -92,7 +92,7 @@ void CCommuErrorMessageScene::LoadResource() {
     mBgFiles.UnloadPaletteFile();
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x1000112);
-    gSoundManager.func_02021c8c();
+    gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();
     fileLoader->SetAsync(wasAsync, "BinaryFileLoadManage.h", 0x18a, "");
     gScreenFaders.SetMinBrightness(0);

@@ -46,7 +46,7 @@ void CRetryScene::LoadResource() {
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
     gMessageFiles.FindOrLoad(0x10000e8);
-    gSoundManager.func_02021c8c();
+    gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);

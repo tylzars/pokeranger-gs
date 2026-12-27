@@ -331,7 +331,7 @@ BOOL CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
                         gCapturePlayerManage->DisablePichuSupport();
                     }
                     soundManager = &gSoundManager;
-                    soundManager->func_02021dc8();
+                    soundManager->ResetToBattleGroup();
                     soundManager->LoadGroup(GRP_ACT_ELECTRIC_04);
                     soundManager->LoadGroup(GRP_ACT_JUMP_01);
                     soundManager->LoadGroup(GRP_ACT_BREAK_01);

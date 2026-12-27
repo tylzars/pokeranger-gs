@@ -56,7 +56,7 @@ CCaptureWinState::CCaptureWinState() {}
 void CCaptureWinState::Init(CCaptureContext *context) {
     CCaptureWinState *self = this;
     if (!context->IsSinglePlay()) {
-        gSoundManager.func_02021e1c();
+        gSoundManager.ResetToResultGroup();
         gSoundManager.LoadGroup(GRP_EVE_ACTIONSIGN_01);
     }
     gSoundManager.LoadSeqGroup(GRP_FAN_CAP_END);

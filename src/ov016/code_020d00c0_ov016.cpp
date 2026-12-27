@@ -57,7 +57,7 @@
 CFieldMenuScene::CFieldMenuScene() {
     SoundManager *sound = &gSoundManager;
 
-    sound->func_02021d7c();
+    sound->ResetToMenuGroup();
     if (sound->IsSeqPlaying(SEQ_BGM_MENU) == FALSE) {
         sound->LoadSeqGroupTwin(GRP_BGM_MENU);
         sound->StartSeq(SEQ_BGM_MENU, 0);

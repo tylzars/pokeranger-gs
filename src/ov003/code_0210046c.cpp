@@ -302,7 +302,7 @@ void CSkyContext::Init(CScene *scene) {
     u32 index;
 
     SetSyscallPage(7, gSkySyscalls);
-    gSoundManager.func_02021c8c();
+    gSoundManager.ResetToCommonGroup();
     gSoundManager.StopSeq(0);
     mEnvEffectManage = &gSkyEnvEffectManage;
     mEnemyObjectManage = &gSkyEnemyObjectManage;

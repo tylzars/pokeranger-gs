@@ -56,7 +56,7 @@ void CDownloadMissionRestartScene::LoadResource() {
     gMessageFiles.FindOrLoad(0x10000eb);
     gMessageFiles.FindOrLoad(0x10000e8);
     gMessageFiles.FindOrLoad(0x10000f9);
-    gSoundManager.func_02021c8c();
+    gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();
     mBgFiles.Unload();
     mBgFiles.mBg = 4;

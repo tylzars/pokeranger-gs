@@ -117,7 +117,7 @@ void CPlayerSelectScene::LoadResource() {
     CreateActors();
     gSoundManager.LoadSeqGroupTwin(GRP_BGM_RANGERNET);
     gSoundManager.StartSeq(SEQ_BGM_RANGERNET, 0);
-    gSoundManager.func_02021d7c();
+    gSoundManager.ResetToMenuGroup();
     gSoundManager.LoadGroup(GRP_EVE_POSEBOY_01);
     gSoundManager.LoadGroup(GRP_EVE_POSEGIRL_01);
     gScreenFaders.StartFadeIn(0, 0x1e, 1);

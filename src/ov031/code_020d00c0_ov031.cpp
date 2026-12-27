@@ -49,7 +49,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
-    gSoundManager.func_02021c8c();
+    gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();
     gSaveData.AddElapsedPlayTime(NULL, NULL);
     struct BgFiles bgFiles;

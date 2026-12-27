@@ -46,7 +46,7 @@
 #include "main/scene_ids.h"
 
 CNameEntryUsScene::CNameEntryUsScene() {
-    gSoundManager.func_02021d7c();
+    gSoundManager.ResetToMenuGroup();
     gSoundManager.LoadSeqGroupTwin(GRP_BGM_MENU);
     gSoundManager.StartSeq(SEQ_BGM_MENU, 0x1e);
 }

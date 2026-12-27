@@ -43,7 +43,7 @@
 #include "ov011/code_020d00c0_ov011.h"
 
 CSubMap003Scene::CSubMap003Scene() {
-    gSoundManager.func_02021d7c();
+    gSoundManager.ResetToMenuGroup();
     mShowsPokemonDetail = gSaveData.GetSceneArg(0);
     if (mShowsPokemonDetail == 0) {
         SetSubMapMarkerMenuManager(&mMarkerScreen, &mMenuManager);

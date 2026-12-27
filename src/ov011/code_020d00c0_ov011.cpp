@@ -44,7 +44,7 @@
 #include "main/scene_ids.h"
 
 CSubMap001Scene::CSubMap001Scene() {
-    gSoundManager.func_02021d7c();
+    gSoundManager.ResetToMenuGroup();
     mShowsPokemonDetail = gSaveData.GetSceneArg(0);
     if (mShowsPokemonDetail == 0) {
         SetSubMapMarkerMenuManager(&mMarkerScreen, &mMenuManager);

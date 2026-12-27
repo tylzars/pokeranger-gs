@@ -76,7 +76,7 @@ void CMultiPlayDeokisisCheckScene::LoadMenuResource() {
     gMessageWindow.Init(1, 0, 1);
     self->mMessages->FindOrLoad(0x10000e8);
     self->mMessages->FindOrLoad(0x100010e);
-    gSoundManager.func_02021c8c();
+    gSoundManager.ResetToCommonGroup();
     self->mBgFiles.Unload();
     self->mBgFiles.mBg = 4;
     self->mBgFiles.LoadFile(&self->mBgFiles.mCharFile, 0xb72, 0);

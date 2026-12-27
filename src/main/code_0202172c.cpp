@@ -277,7 +277,7 @@ BOOL SoundManager::IsSeqPlaying(s32 seqNumber) {
     return mSoundSystem->IsSeqPlaying(seqNumber);
 }
 
-void SoundManager::func_02021c8c() {
+void SoundManager::ResetToCommonGroup() {
     mBaseHeapState = -1;
     mSecondHeapState = -1;
     mThirdHeapState = -1;
@@ -326,7 +326,7 @@ void SoundManager::LoadGroup(s32 group) {
     mSoundSystem->LoadGroup(group);
 }
 
-void SoundManager::func_02021d7c() {
+void SoundManager::ResetToMenuGroup() {
     mBaseHeapState = -1;
     mSecondHeapState = -1;
     mThirdHeapState = -1;
@@ -339,7 +339,7 @@ void SoundManager::func_02021d7c() {
     SaveBaseHeapState();
 }
 
-void SoundManager::func_02021dc8() {
+void SoundManager::ResetToBattleGroup() {
     mBaseHeapState = -1;
     mSecondHeapState = -1;
     mThirdHeapState = -1;
@@ -356,7 +356,7 @@ void SoundManager::SaveSeventhHeapStateWrapper() {
     SaveSeventhHeapState();
 }
 
-void SoundManager::func_02021e1c() {
+void SoundManager::ResetToResultGroup() {
     mBaseHeapState = -1;
     mSecondHeapState = -1;
     mThirdHeapState = -1;

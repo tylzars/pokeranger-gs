@@ -66,7 +66,7 @@ void CSkyEventFlightState::Enter(CSkyContext *context) {
         gSkyCaptureGroupTable.Reset();
     }
     mDrawSortKey = 0x1ff0;
-    sound->func_02021c8c();
+    sound->ResetToCommonGroup();
     sound->LoadGroup(GRP_FLD_SKY);
     sound->SaveSecondHeapState();
     mState = SKY_EVENT_FLIGHT_STATE_START;
