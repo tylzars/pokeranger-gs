@@ -390,7 +390,7 @@ void func_ov003_0210523c(void) {
 }
 
 s32 func_ov003_02105250(s32 *args) {
-    ((CStaffrollContext *) (void *) data_ov003_02123148)->func_ov003_021019e8(args[0]);
+    ((CStaffrollContext *) data_ov003_02123148)->func_ov003_021019e8(args[0]);
     return 0;
 }
 

@@ -651,7 +651,7 @@ void CSkyPlayer::func_ov003_0210ce88() {
     }
     Vec3 a;
 
-    mUnk_1d8->func_ov003_021008d8((UnkS32x6 *) func_v11(), mUnk_22c, &a);
+    mUnk_1d8->func_ov003_021008d8(func_v11(), mUnk_22c, &a);
     Vec3 b = a;
 
     mUnk_1dc.x = b.x;

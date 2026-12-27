@@ -210,7 +210,7 @@ void CSkyCaptureAddBrowserState::func_v4() {
 void CSkyCaptureAddBrowserState::func_v3() {
     COBJText *v1;
     struct Unk020031ac sp0;
-    Unk0200b91c *pD = (Unk0200b91c *) &data_020aa7d4;
+    Unk0200b91c *pD = data_020aa7d4;
 
     if (mUnk_10 == 0) {
         return;

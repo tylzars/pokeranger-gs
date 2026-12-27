@@ -240,7 +240,7 @@ s32 Unkov003_02122cd8::func_ov003_021007a8(Vec3 *a1, s32 *a2, s32 *a3) {
     return 1;
 }
 
-void Unkov003_02122cd8::func_ov003_021008d8(UnkS32x6 *a1, s32 a2, Vec3 *a3) {
+void Unkov003_02122cd8::func_ov003_021008d8(Unk020031ac *a1, s32 a2, Vec3 *a3) {
     struct Vec3 b24;
     struct Vec3 b12;
     struct Vec3 b0;

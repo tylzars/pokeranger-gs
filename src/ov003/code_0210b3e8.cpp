@@ -62,7 +62,7 @@ void CSkyShadow::func_v2(s32 a1) {
     }
     if (v1->mUnk_13c != 0) {
         if ((mUnk_1e8 & 0x80000000) != 0) {
-            mUnk_1d8->func_ov003_021008d8((struct UnkS32x6 *) v1->func_v11(), v1->mUnk_22c, &sp0);
+            mUnk_1d8->func_ov003_021008d8(v1->func_v11(), v1->mUnk_22c, &sp0);
         } else {
             sp0.x = v1->mUnk_1dc.x;
             sp0.y = v1->mUnk_1dc.y;

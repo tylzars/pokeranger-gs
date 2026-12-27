@@ -141,7 +141,7 @@ struct Unkov003_02122cd8 {
     void func_ov003_02100508(s32 a1);
     void func_ov003_021005cc();
     s32 func_ov003_021007a8(struct Vec3 *a1, s32 *a2, s32 *a3);
-    void func_ov003_021008d8(struct UnkS32x6 *a1, s32 a2, struct Vec3 *a3);
+    void func_ov003_021008d8(struct Unk020031ac *a1, s32 a2, struct Vec3 *a3);
     s32 func_ov003_02100968(struct Vec3 *a1);
     s32 func_ov003_02100998(struct Vec3 *a1);
     void func_ov003_021009ec(s32 a1, s32 a2);
