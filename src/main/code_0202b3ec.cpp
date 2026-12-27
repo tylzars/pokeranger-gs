@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "fx_mtx44.h"
 #include "main/code_0202b3ec.h"
 #include "fixed_arctangent.h"
 #include "main/code_02000b98.h"
@@ -261,10 +262,10 @@ void CEnvEffectEncounter::func_v8(u32 a1) {
                             v10 = v8->mUnk_88.func_02030960();
                             v11 = v8->mUnk_88.mUnk_00.mUnk_0c;
                             v12 = mUnk_fc;
-                            v8->mUnk_48 = (s32) (((s64) v11 * v12 + 0x800) >> 12);
+                            v8->mUnk_48 = FX_Mul(v11, v12);
                             v13 = v8->mUnk_88.mUnk_00.mUnk_10;
                             v14 = mUnk_100;
-                            v8->mUnk_4c = (s32) (((s64) v13 * v14 + 0x800) >> 12);
+                            v8->mUnk_4c = FX_Mul(v13, v14);
                             v15 = v8->mUnk_08;
                             if (v15 == 0) {
                                 if (v10 == 1) {
@@ -283,7 +284,7 @@ void CEnvEffectEncounter::func_v8(u32 a1) {
                             if (mUnk_ec != 0xf7) {
                                 v16 = FX_SinCosTable_[(v8->mUnk_14 >> 4) * 2];
                                 v17 = v8->mUnk_24;
-                                v8->mUnk_28 = v8->mUnk_28 + (s32) (((s64) v16 * v17 + 0x800) >> 12);
+                                v8->mUnk_28 = v8->mUnk_28 + FX_Mul(v16, v17);
                             }
                         }
                         v8++;
@@ -352,7 +353,7 @@ void CEnvEffectEncounter::func_v3(IDrawableListener *a1) {
                             v12 = v5->mUnk_4c;
                             v13 = v5->mUnk_1c + (v5->mUnk_2c >> 0xc);
                             G3_Translate((v5->mUnk_28 >> 0xc) + v5->mUnk_18, v13, v3);
-                            G3_Translate(-((s32) (((s64) v9 * v10 + 0x800) >> 12) >> 0xc),
+                            G3_Translate(-(FX_Mul(v9, v10) >> 0xc),
                                          -((s32) (((s64) v11 * v12 + 0x800) >> 12) >> 0xc), 0);
                             v14 = v5->mUnk_4c;
                             G3_Scale(v5->mUnk_48, v14, 0x1000);

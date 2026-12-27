@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "fx_mtx44.h"
 #include "main/code_02010000.h"
 #include "main/code_02013b3c.h"
 #include "main/code_02012fcc.h"
@@ -113,7 +114,7 @@ void UnkStruct_02013d90::func_02013b3c(s32 a1) {
             v6 = StepAngle(this, v3);
             v9 = FX_SinCosTable_[(v6 >> 4) * 2];
             v10 = mUnk_14;
-            mUnk_08 = (s32) (((s64) v9 * v10 + 0x800) >> 12);
+            mUnk_08 = FX_Mul(v9, v10);
             if ((mUnk_00 & 0x80000000) != 0) {
                 return;
             }
@@ -154,7 +155,7 @@ void UnkStruct_02013d90::func_02013b3c(s32 a1) {
             s32 tV86 = mUnk_14;
             v22 = 0x1000 - FX_SinCosTable_[(v18 >> 4) * 2];
             v23 = tV86 - v21;
-            mUnk_08 = v21 + (s32) (((s64) v22 * v23 + 0x800) >> 12);
+            mUnk_08 = v21 + FX_Mul(v22, v23);
             if ((mUnk_00 & 0x80000000) != 0) {
                 return;
             }
@@ -844,7 +845,7 @@ void CLargeBmpMapBase::func_02015258(s32 a1, s32 a2, s32 a3) {
         return;
     }
     i = a1 < 0 ? -a1 : 0;
-    end = a1 + mUnk_48 >= (s32) ((u32) v1->mUnk_00 >> 5) ? (s32) ((u32) v1->mUnk_00 >> 5) - a1 : mUnk_48;
+    end = a1 + mUnk_48 >= (s32) ((u32) v1->mUnk_00 >> 5) ? ((u32) v1->mUnk_00 >> 5) - a1 : mUnk_48;
     if (a3 != 0) {
         GX_BeginLoadTex();
     }
@@ -870,7 +871,7 @@ void CLargeBmpMapBase::func_02015308(s32 a1, s32 a2, s32 a3) {
         return;
     }
     i = a2 < 0 ? -a2 : 0;
-    end = a2 + mUnk_4c >= (s32) ((u32) v1->mUnk_02 >> 5) ? (s32) ((u32) v1->mUnk_02 >> 5) - a2 : mUnk_4c;
+    end = a2 + mUnk_4c >= (s32) ((u32) v1->mUnk_02 >> 5) ? ((u32) v1->mUnk_02 >> 5) - a2 : mUnk_4c;
     if (a3 != 0) {
         GX_BeginLoadTex();
     }

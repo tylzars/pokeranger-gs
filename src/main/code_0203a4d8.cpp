@@ -102,7 +102,7 @@ void CEnvEffectWaterGameFilter::func_v27() {
     v2 = mUnk_ec + 1;
     v3 = v2 << 0xc;
     s32 k = 0x80000;
-    v4 = (s32) (((s64) v3 * k + 0x800) >> 12);
+    v4 = FX_Mul(v3, k);
     mUnk_ec = v2;
     mUnk_150 = v4;
     if (v4 <= 0x1000000 && v4 >= (s32) 0xff000000) {

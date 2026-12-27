@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "fx_mtx44.h"
 #include "main/code_02024ca4.h"
 #include "main/code_0202d9c8.h"
 #include "main/code_0202d984.h"
@@ -99,7 +100,7 @@ void CEnvEffectStormSmoke::func_0202dae4(struct Unk0202da6cB *a1) {
     v1 = a1->mUnk_18;
     v2 = a1->mUnk_14 >> 4 << 1;
     v3 = FX_SinCosTable_[v2];
-    sp30.x = (s32) (((s64) v1 * v3 + 0x800) >> 12) + 0x80000;
+    sp30.x = FX_Mul(v1, v3) + 0x80000;
     sp30.y = 0;
     sp30.z = (s32) (((s64) v1 * (FX_SinCosTable_[v2 + 1]) + 0x800) >> 12) + 0x80000;
     MTX_Identity43_(&sp0);

@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "fx_mtx44.h"
 #include "main/code_02056bc8.h"
 #include "main/code_02000b98.h"
 #include "main/code_02003060.h"
@@ -76,23 +77,23 @@ void CActorEffectPokemonSkill::func_020568f4() {
             case 1:
                 v6 = v2->mUnk_00;
                 v7 = v2->mUnk_02;
-                v4 = (s32) (((s64) v4 * v6 + 0x800) >> 12);
-                v5 = (s32) (((s64) v5 * v7 + 0x800) >> 12);
+                v4 = FX_Mul(v4, v6);
+                v5 = FX_Mul(v5, v7);
                 break;
             case 2:
                 v8 = v2->mUnk_04;
                 v9 = v2->mUnk_06;
-                v4 = (s32) (((s64) v4 * v8 + 0x800) >> 12);
+                v4 = FX_Mul(v4, v8);
                 v10 = ((s64) v5 * v9 + 0x800);
                 mUnk_148.mUnk_18 = v4;
-                v5 = (s32) (v10 >> 12);
+                v5 = (v10 >> 12);
                 mUnk_148.mUnk_1c = v5;
                 break;
             case 3:
                 v11 = v2->mUnk_08;
                 v12 = v2->mUnk_0a;
-                v4 = (s32) (((s64) v4 * v11 + 0x800) >> 12);
-                v5 = (s32) (((s64) v5 * v12 + 0x800) >> 12);
+                v4 = FX_Mul(v4, v11);
+                v5 = FX_Mul(v5, v12);
                 break;
         }
         v13 = mUnk_271;
@@ -146,7 +147,7 @@ void CActorEffectPokemonSkill::func_02056a44() {
         v4 = mUnk_26c->mUnk_14 * 0x1000;
         v5 = mUnk_148.mUnk_18;
         v6 = (s64) v4 * v5;
-        v7 = (s32) ((v6 + 0x800) >> 12);
+        v7 = ((v6 + 0x800) >> 12);
         if (v7 < 0) {
             v7 = -v7;
         }
@@ -159,7 +160,7 @@ void CActorEffectPokemonSkill::func_02056a44() {
     v9 = mUnk_26c->mUnk_15 << 0xc;
     v10 = mUnk_148.mUnk_18;
     v11 = (s64) v9 * v10;
-    v12 = (s32) ((v11 + 0x800) >> 12);
+    v12 = ((v11 + 0x800) >> 12);
     if (v12 < 0) {
         v12 = -v12;
     }

@@ -149,8 +149,8 @@ void CTutorialObject::func_02063f00() {
     v4 = mUnk_278;
     v5 = FX_SinCosTable_[v2];
     v6 = mUnk_27c;
-    v7 = (s32) (((s64) v3 * v4 + 0x800) >> 12);
-    v8 = (s32) (((s64) v5 * v6 + 0x800) >> 12);
+    v7 = FX_Mul(v3, v4);
+    v8 = FX_Mul(v5, v6);
     v9 = FX_Atan2Idx(mUnk_274 - mUnk_26c, mUnk_270 - mUnk_268) >> 4 << 1;
     func_02070dfc(&sp0, FX_SinCosTable_[v9], FX_SinCosTable_[v9 + 1]);
     v10 = sp0.mUnk_00;

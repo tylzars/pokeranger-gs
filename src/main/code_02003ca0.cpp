@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "fx_mtx44.h"
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
 #include "code_02083370.h"
@@ -33,14 +34,14 @@ s32 func_02003ca0(struct Unk020031ac *a0, s32 a1, s32 a2, struct UnkS32x4 *a3) {
     v2 = sp0.mUnk_00 - a3->mUnk_00;
     v3 = sp0.mUnk_04 - a3->mUnk_04;
     if (v1 < func_02003228(v2) || v1 < func_02003228(v3) ||
-        (s32) (((s64) v1 * v1 + 0x800) >> 12) <
-            (s32) (((s64) v2 * v3 + 0x800) >> 12) + (s32) (((s64) v3 * v3 + 0x800) >> 12)) {
+        FX_Mul(v1, v1) <
+            FX_Mul(v2, v3) + FX_Mul(v3, v3)) {
         return 0;
     }
     v4 = a3->mUnk_08;
     v5 = (((s64) v4 << 0xc) / v1);
     v6 = (s64) v3 * v5;
-    a0->mUnk_00 = a3->mUnk_00 + (s32) (((s64) v2 * v5 + 0x800) >> 12);
+    a0->mUnk_00 = a3->mUnk_00 + FX_Mul(v2, v5);
     a0->mUnk_04 = a3->mUnk_04 + (s32) ((v6 + 0x800) >> 12);
     return 1;
 }
@@ -61,7 +62,7 @@ s32 func_02003dd8(struct UnkS32x4 *a0, struct UnkS32x4 *a1) {
     v4 = a1->mUnk_04 - v2;
     v5 = a0->mUnk_0c - v2;
     v6 = a1->mUnk_00 - v1;
-    v7 = (s32) (((s64) v3 * v4 + 0x800) >> 12) - (s32) (((s64) v5 * v6 + 0x800) >> 12);
+    v7 = FX_Mul(v3, v4) - FX_Mul(v5, v6);
     v8 = 0;
     if (v7 < 0) {
         return v8 - 1;
@@ -105,16 +106,16 @@ s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct Unk020031ac *
         v9 = a0->mUnk_08 - v3;
         v10 = a0->mUnk_0c - v4;
         v11 = func_02003228((s32) (((s64) v5 * (a0->mUnk_00 - v3) + 0x800) >> 12) -
-                            (s32) (((s64) v7 * v8 + 0x800) >> 12));
-        v12 = v11 + func_02003228((s32) (((s64) v5 * v9 + 0x800) >> 12) - (s32) (((s64) v7 * v10 + 0x800) >> 12));
+                            FX_Mul(v7, v8));
+        v12 = v11 + func_02003228(FX_Mul(v5, v9) - FX_Mul(v7, v10));
         if (v12 == 0) {
             a2->mUnk_00 = a0->mUnk_00;
             a2->mUnk_04 = a0->mUnk_04;
         } else {
             v13 = a0->mUnk_00;
             v14 = a0->mUnk_0c - a0->mUnk_04;
-            a2->mUnk_00 = v13 + (s32) (((s64) (a0->mUnk_08 - v13) * (s32) (((s64) v11 << 0xc) / v12) + 0x800) >> 12);
-            a2->mUnk_04 = a0->mUnk_04 + (s32) (((s64) v14 * (s32) (((s64) v11 << 0xc) / v12) + 0x800) >> 12);
+            a2->mUnk_00 = v13 + FX_Mul(a0->mUnk_08 - v13, (s32) (((s64) v11 << 0xc) / v12));
+            a2->mUnk_04 = a0->mUnk_04 + FX_Mul(v14, (s32) (((s64) v11 << 0xc) / v12));
         }
     }
     return 1;

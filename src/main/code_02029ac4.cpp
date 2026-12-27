@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "fx_mtx44.h"
 #include "code_0206a008.h"
 #include "main/code_0202b3ec.h"
 #include "main/code_02029ac4.h"
@@ -561,10 +562,10 @@ void CEnvEffectFlyBoost::func_0202a830(struct Unk0202a830 *a1, struct Unk0202a83
         v3 = (u16) (a1->mUnk_06 + data_0209bcf0[(u32) a1->mUnk_00 >> 1].mUnk_00[v2]) >> 4 << 1;
         v4 = FX_SinCosTable_[v3 + 1];
         v5 = v1 << 0xc;
-        a2->mUnk_00[v2].mUnk_00 = ((s32) (((s64) v4 * v5 + 0x800) >> 12) >> 0xc) + 0x80;
+        a2->mUnk_00[v2].mUnk_00 = (FX_Mul(v4, v5) >> 0xc) + 0x80;
         v6 = FX_SinCosTable_[v3];
         v7 = v1 - 0x18 << 0xc;
-        a2->mUnk_00[v2].mUnk_02 = ((s32) (((s64) v6 * v7 + 0x800) >> 12) >> 0xc) + 0x60;
+        a2->mUnk_00[v2].mUnk_02 = (FX_Mul(v6, v7) >> 0xc) + 0x60;
         a2->mUnk_10 = a1->mUnk_0e;
         a2->mUnk_0c = a1->mUnk_0c;
         a2->mUnk_0e = a1->mUnk_0a;

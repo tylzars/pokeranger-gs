@@ -527,7 +527,7 @@ void CPokemonSkill::func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3) {
     if (!mUnk_19c) {
         mUnk_19c = new CActor[mUnk_18c];
     }
-    v2 = a3 == 0 ? 0x40 : (s32) ((0x1000000 / (s64) a3));
+    v2 = a3 == 0 ? 0x40 : ((0x1000000 / (s64) a3));
     mUnk_20 = v2;
     for (v3 = 0; v3 < mUnk_18c; v3++) {
         mUnk_19c[v3].func_02010668(a1, 0);
@@ -1721,8 +1721,8 @@ s32 CPokemonSkill::func_02055f40(Unk020031ac *a1) {
         v2 = mUnk_188->mUnk_20.func_020126e4(v1);
         if (v2) {
             {
-                s32 dx = (s32) (((s64) (v2->mUnk_00 << 4) * mUnk_188->mUnk_148.mUnk_18 + 0x800) >> 12);
-                s32 dy = (s32) (((s64) (v2->mUnk_02 << 4) * mUnk_188->mUnk_148.mUnk_1c + 0x800) >> 12);
+                s32 dx = FX_Mul(v2->mUnk_00 << 4, mUnk_188->mUnk_148.mUnk_18);
+                s32 dy = FX_Mul(v2->mUnk_02 << 4, mUnk_188->mUnk_148.mUnk_1c);
                 a1->mUnk_00 = mUnk_188->func_v11()->mUnk_00 + dx;
                 s32 h = mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
                 a1->mUnk_04 = mUnk_188->func_v11()->mUnk_04 - h + dy;
@@ -1761,8 +1761,8 @@ s32 CPokemonSkill::func_020560d4(Unk020031ac *a1) {
         v2 = mUnk_188->mUnk_20.func_020126e4(3);
         if (v2) {
             {
-                s32 dx = (s32) (((s64) (v2->mUnk_00 << 4) * mUnk_188->mUnk_148.mUnk_18 + 0x800) >> 12);
-                s32 dy = (s32) (((s64) (v2->mUnk_02 << 4) * mUnk_188->mUnk_148.mUnk_1c + 0x800) >> 12);
+                s32 dx = FX_Mul(v2->mUnk_00 << 4, mUnk_188->mUnk_148.mUnk_18);
+                s32 dy = FX_Mul(v2->mUnk_02 << 4, mUnk_188->mUnk_148.mUnk_1c);
                 a1->mUnk_00 = mUnk_188->func_v11()->mUnk_00 + dx;
                 s32 h = mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
                 a1->mUnk_04 = mUnk_188->func_v11()->mUnk_04 - h + dy;
@@ -1771,8 +1771,8 @@ s32 CPokemonSkill::func_020560d4(Unk020031ac *a1) {
             v10 = mUnk_188->mUnk_20.func_020126e4(1);
             if (v10) {
                 {
-                    s32 dx = (s32) (((s64) (v10->mUnk_00 << 4) * mUnk_188->mUnk_148.mUnk_18 + 0x800) >> 12);
-                    s32 dy = (s32) (((s64) (v10->mUnk_02 << 4) * mUnk_188->mUnk_148.mUnk_1c + 0x800) >> 12);
+                    s32 dx = FX_Mul(v10->mUnk_00 << 4, mUnk_188->mUnk_148.mUnk_18);
+                    s32 dy = FX_Mul(v10->mUnk_02 << 4, mUnk_188->mUnk_148.mUnk_1c);
                     a1->mUnk_00 = mUnk_188->func_v11()->mUnk_00 + dx;
                     s32 h = mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
                     a1->mUnk_04 = mUnk_188->func_v11()->mUnk_04 - h + dy;
@@ -1851,7 +1851,7 @@ CActorEffectPokemonSkill *func_02056300(CPokemonSkill *a0, struct UnkS32x3 *a1) 
                             sp0.mUnk_04 = v11;
                             v12 = a1->mUnk_08 + sp8.mUnk_08;
                             if (sp0.mUnk_00 <= v12 && v11 <= v12 &&
-                                sp0.func_020031ac() <= (s32) (((s64) v12 * v12 + 0x800) >> 12)) {
+                                sp0.func_020031ac() <= FX_Mul(v12, v12)) {
                                 return v3;
                             }
                         }
@@ -1961,11 +1961,11 @@ void func_020565c4(s32 a0, CCaptureActorDataManage *a1) {
     s32 v4;
     s32 v5;
 
-    v2 = data_020bd2c4.func_020567c0((s32) ((struct Unk020567a0 *) data_020bd2c4.func_020567a0(a0, 1))->mUnk_06);
+    v2 = data_020bd2c4.func_020567c0(((struct Unk020567a0 *) data_020bd2c4.func_020567a0(a0, 1))->mUnk_06);
     if (v2) {
         v1 = v2->mUnk_12;
         if (v1) {
-            func_0200e9cc(a1, v1 + 0x190d, (s32) 1, (s32) 0x65, (s32) 0, (s32) 0, (s32) 0, (s32) 0, (s32) 0, (s32) 0);
+            func_0200e9cc(a1, v1 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
         }
     }
     v3 = v2->mUnk_0e;

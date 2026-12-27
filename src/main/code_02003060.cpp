@@ -94,7 +94,7 @@ s32 func_0200316c(struct Unk020031ac *a0, struct Unk020031ac *a1) {
     v2 = a1->mUnk_00;
     v3 = a0->mUnk_04;
     v4 = a1->mUnk_04;
-    return (s32) (((s64) v1 * v2 + 0x800) >> 12) + (s32) (((s64) v3 * v4 + 0x800) >> 12);
+    return FX_Mul(v1, v2) + FX_Mul(v3, v4);
 }
 
 s32 Unk020031ac::func_020031ac() {
@@ -104,7 +104,7 @@ s32 Unk020031ac::func_020031ac() {
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_00;
-    return (s32) (((s64) v2 * v2 + 0x800) >> 12) + (s32) (((s64) v1 * v1 + 0x800) >> 12);
+    return FX_Mul(v2, v2) + FX_Mul(v1, v1);
 }
 
 s32 func_020031e4(struct Unk020031ac *a0) {
@@ -281,7 +281,7 @@ s32 func_020034b0(struct UnkS32x3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *
     v8 = v5 / 2;
     v9 = FX_SinCosTable_[v3];
     v10 = (s64) v8 * v9;
-    v11 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
+    v11 = (((s64) v6 * v7 + 0x800) >> 12);
     v12 = (v10 + 0x800) >> 12;
     v13 = func_02003108(v1, v2);
     t5 = func_02003108(v11, v12);
@@ -295,9 +295,9 @@ s32 func_020034b0(struct UnkS32x3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *
             v20 = (((s64) v2 * 0x1000) / v13);
             if (a2) {
                 v21 = v16;
-                a2->mUnk_00 = v11 + (a1->mUnk_00 + (a1->mUnk_08 >> 1)) + (s32) (((s64) v21 * v19 + 0x800) >> 12);
+                a2->mUnk_00 = v11 + (a1->mUnk_00 + (a1->mUnk_08 >> 1)) + FX_Mul(v21, v19);
                 v22 = a0->mUnk_08;
-                a2->mUnk_04 = v12 + (a1->mUnk_04 + (a1->mUnk_0c >> 1)) + (s32) (((s64) v22 * v20 + 0x800) >> 12);
+                a2->mUnk_04 = v12 + (a1->mUnk_04 + (a1->mUnk_0c >> 1)) + FX_Mul(v22, v20);
             }
             if (a3) {
                 a3->mUnk_00 = v19;
@@ -443,21 +443,21 @@ void func_02003a90(struct Unk020031ac *a0, struct UnkS32x4 *a1, struct Vec3 *a2)
     v5 = a1->mUnk_0c - v3;
     v6 = a2->x - v1;
     v7 = a2->y - v3;
-    v8 = (s32) (((s64) v4 * v6 + 0x800) >> 12) + (s32) (((s64) v5 * v7 + 0x800) >> 12);
+    v8 = FX_Mul(v4, v6) + FX_Mul(v5, v7);
     if ((0) >= ((s64) v8)) {
         a0->mUnk_00 = v1;
         a0->mUnk_04 = a1->mUnk_04;
         return;
     }
-    v9 = (s32) (((s64) v4 * v4 + 0x800) >> 12) + (s32) (((s64) v5 * v5 + 0x800) >> 12);
+    v9 = FX_Mul(v4, v4) + FX_Mul(v5, v5);
     if (v9 < ((s64) v8)) {
         a0->mUnk_00 = v2;
         a0->mUnk_04 = a1->mUnk_0c;
         return;
     }
     v10 = (((s64) v8 << 0xc) / v9);
-    a0->mUnk_00 = v1 + (s32) (((s64) v4 * v10 + 0x800) >> 12);
-    a0->mUnk_04 = a1->mUnk_04 + (s32) (((s64) v5 * v10 + 0x800) >> 12);
+    a0->mUnk_00 = v1 + FX_Mul(v4, v10);
+    a0->mUnk_04 = a1->mUnk_04 + FX_Mul(v5, v10);
 }
 
 s32 func_02003be4(void *a0, struct UnkS32x3 *a1) {

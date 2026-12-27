@@ -406,7 +406,7 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
                     s32 sin = FX_SinCosTable_[(a1->mUnk_84 >> 4) * 2];
                     v5->mUnk_18 = 0;
                     s32 w = a1->mUnk_8c;
-                    v5->mUnk_1c = (s32) (((s64) w * sin + 0x800) >> 12);
+                    v5->mUnk_1c = FX_Mul(w, sin);
                     v5->mUnk_41 = 1;
                     break;
                 case 3:
@@ -470,7 +470,7 @@ void CEnvEffMassEmitter::func_020374e8(struct Unk020374e8B *a1) {
                     sin = FX_SinCosTable_[(a1->mUnk_84 >> 4) * 2];
                     v5->mUnk_18 = 0;
                     w = a1->mUnk_8c;
-                    v5->mUnk_1c = (s32) (((s64) w * sin + 0x800) >> 12);
+                    v5->mUnk_1c = FX_Mul(w, sin);
                     v5->mUnk_68 = 0;
                     v4->mUnk_00 = 0;
                     s32 v26 = mUnk_3d8;
@@ -544,10 +544,10 @@ void CEnvEffMassEmitter::func_v27(s32 a1) {
         v6 = v5->mUnk_46 >> 4 << 1;
         v7 = v5->mUnk_54;
         v8 = FX_SinCosTable_[v6];
-        v5->mUnk_10 = (s32) (((s64) v7 * v8 + 0x800) >> 12);
+        v5->mUnk_10 = FX_Mul(v7, v8);
         v9 = v5->mUnk_54;
         v10 = FX_SinCosTable_[v6 + 1];
-        v11 = (s32) (((s64) v9 * v10 + 0x800) >> 12);
+        v11 = FX_Mul(v9, v10);
         v5->mUnk_14 = v11;
         Unk020031ac p;
         p.mUnk_00 = v5->mUnk_00 + v5->mUnk_10;
@@ -1253,10 +1253,10 @@ void func_020392e4(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         v18 = a1->mUnk_46 >> 4 << 1;
         v19 = a1->mUnk_54;
         v20 = FX_SinCosTable_[v18];
-        a1->mUnk_10.mUnk_00 = (s32) (((s64) v19 * v20 + 0x800) >> 12);
+        a1->mUnk_10.mUnk_00 = FX_Mul(v19, v20);
         v21 = a1->mUnk_54;
         v22 = FX_SinCosTable_[v18 + 1];
-        a1->mUnk_10.mUnk_04 = (s32) (((s64) v21 * v22 + 0x800) >> 12);
+        a1->mUnk_10.mUnk_04 = FX_Mul(v21, v22);
         func_02037c78_inline(&a2->mUnk_38, a1, *&a1->mUnk_10, a1->mUnk_3c);
         v30 = a1->mUnk_10.mUnk_00;
         v31 = a1->mUnk_68 + 8 << 0xc;
@@ -1319,14 +1319,14 @@ void func_0203966c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
         v11 = a1->mUnk_46 >> 4 << 1;
         v12 = FX_SinCosTable_[v11];
         v13 = a1->mUnk_54;
-        a1->mUnk_10.mUnk_00 = (s32) (((s64) v13 * v12 + 0x800) >> 12);
+        a1->mUnk_10.mUnk_00 = FX_Mul(v13, v12);
         v14 = FX_SinCosTable_[v11 + 1];
         v15 = a1->mUnk_54;
-        a1->mUnk_10.mUnk_04 = (s32) (((s64) v15 * v14 + 0x800) >> 12);
+        a1->mUnk_10.mUnk_04 = FX_Mul(v15, v14);
         v16 = a1->mUnk_60;
-        a1->mUnk_18 = (s32) (((s64) v16 * v12 + 0x800) >> 12);
+        a1->mUnk_18 = FX_Mul(v16, v12);
         v17 = a1->mUnk_60;
-        a1->mUnk_1c = (s32) (((s64) v17 * v14 + 0x800) >> 12);
+        a1->mUnk_1c = FX_Mul(v17, v14);
         v18 = (u16) -a1->mUnk_46 >> 4 << 1;
         v19 = FX_SinCosTable_[v18 + 1];
         a2->mUnk_30 = FX_SinCosTable_[v18];
@@ -1461,7 +1461,7 @@ void func_02039c6c(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     v2 = a1->mUnk_54;
     v3 = FX_SinCosTable_[v1];
     v4 = FX_SinCosTable_[v1 + 1];
-    a1->mUnk_10.mUnk_00 = (s32) (((s64) v2 * v3 + 0x800) >> 12);
+    a1->mUnk_10.mUnk_00 = FX_Mul(v2, v3);
     v5 = a1->mUnk_54;
     a1->mUnk_10.mUnk_04 = MUL_FIXED12_ROUNDED(v5, v4);
     func_02037c78_inline(&a2->mUnk_38, a1, *&a1->mUnk_10, a1->mUnk_3c);
@@ -1518,8 +1518,8 @@ void func_02039e60(struct Unk020382f0 *a0, struct Unk020382f0B *a1, struct Unk02
     s32 idx = a1->mUnk_46 >> 4 << 1;
     s32 sin = FX_SinCosTable_[idx];
     s32 cos = FX_SinCosTable_[idx + 1];
-    a1->mUnk_10.mUnk_00 = (s32) (((s64) a1->mUnk_54 * sin + 0x800) >> 12);
-    a1->mUnk_10.mUnk_04 = (s32) (((s64) a1->mUnk_54 * cos + 0x800) >> 12);
+    a1->mUnk_10.mUnk_00 = FX_Mul(a1->mUnk_54, sin);
+    a1->mUnk_10.mUnk_04 = FX_Mul(a1->mUnk_54, cos);
 
     struct Unk020031ac pos = *&a1->mUnk_10;
     MtxFx43 mtx;
@@ -1582,8 +1582,8 @@ void func_0203a14c(struct Unk0203a14cZ *a0, struct Unk020382f0B *a1, struct Unk0
     s32 idx = a1->mUnk_46 >> 4 << 1;
     s32 sin = FX_SinCosTable_[idx];
     s32 cos = FX_SinCosTable_[idx + 1];
-    a1->mUnk_10.mUnk_00 = (s32) (((s64) a1->mUnk_54 * sin + 0x800) >> 12);
-    a1->mUnk_10.mUnk_04 = (s32) (((s64) a1->mUnk_54 * cos + 0x800) >> 12);
+    a1->mUnk_10.mUnk_00 = FX_Mul(a1->mUnk_54, sin);
+    a1->mUnk_10.mUnk_04 = FX_Mul(a1->mUnk_54, cos);
 
     struct Unk020031ac pos = *&a1->mUnk_10;
     MtxFx43 mtx;

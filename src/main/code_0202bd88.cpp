@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "fx_mtx44.h"
 #include "main/code_0202b3ec.h"
 #include "fixed_arctangent.h"
 #include "main/code_02000b98.h"
@@ -370,7 +371,7 @@ void CEnvEffectLenzFlare::func_v8(u32 a1) {
 }
 
 static inline s32 func_0202c7e4_mul(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800LL) >> 12);
+    return FX_Mul(a0, a1);
 }
 
 void CEnvEffectLenzFlare::func_v3(IDrawableListener *a1) {

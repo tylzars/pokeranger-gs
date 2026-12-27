@@ -715,7 +715,7 @@ void CCommuFieldUpperNormal::func_0204d88c(s32 a1, s32 a2, s32 a3) {
         v1 = a2 << 0xc;
         v2 = a3 << 0xc;
         v3 = (((s64) v1 << 0xc) / v2);
-        v4 = (s32) ((((s64) v3 * 0x38000) + 0x800) >> 12);
+        v4 = ((((s64) v3 * 0x38000) + 0x800) >> 12);
         if (v3 <= 0x333) {
             mUnk_2c[a1]->mUnk_04 = 0;
             mUnk_1c[a1]->func_0201a96c(0xd);

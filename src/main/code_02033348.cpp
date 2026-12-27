@@ -303,8 +303,8 @@ void CEnvEffectPrimTri::func_v27() {
     v5 = FX_SinCosTable_[v4 + 1];
     v6 = FX_SinCosTable_[v4];
     v7 = &a0->mUnk_124;
-    v8 = (s32) (((s64) v3 * v5 + 0x800) >> 12);
-    v9 = (s32) (((s64) v3 * v6 + 0x800) >> 12);
+    v8 = FX_Mul(v3, v5);
+    v9 = FX_Mul(v3, v6);
     if (a0->mUnk_140 % a0->mUnk_13c == 0) {
         a0->mUnk_70 = a0->mUnk_70 + 1;
     }
@@ -313,12 +313,12 @@ void CEnvEffectPrimTri::func_v27() {
         v11 = v10 / v7->mUnk_04;
         v12 = v10 * 0x1000;
         v13 = v11 / 4 * 0x1000;
-        v14 = (s32) (((s64) v12 * v13 + 0x800) >> 12);
+        v14 = FX_Mul(v12, v13);
         v15 = v7->mUnk_02 * 0x1000;
-        a0->mUnk_fc = (s32) (((s64) v14 * v15 + 0x800) >> 12);
+        a0->mUnk_fc = FX_Mul(v14, v15);
     } else {
         v16 = a0->mUnk_70 * 0x1000;
-        v17 = (s32) (((s64) v16 * v8 + 0x800) >> 12);
+        v17 = FX_Mul(v16, v8);
         a0->mUnk_fc = v17;
         if (a0->mUnk_104 < v17 || a0->mUnk_108 > v17) {
             a0->mUnk_fc = 0;
@@ -328,11 +328,11 @@ void CEnvEffectPrimTri::func_v27() {
     if (v7->mUnk_00 == 2) {
         v18 = a0->mUnk_80 * v7->mUnk_04 << 0xc;
         v19 = v7->mUnk_02 << 0xc;
-        a0->mUnk_100 = (s32) (((s64) v18 * v19 + 0x800) >> 12);
+        a0->mUnk_100 = FX_Mul(v18, v19);
         return;
     }
     v20 = a0->mUnk_70 << 0xc;
-    v21 = (s32) (((s64) v20 * v9 + 0x800) >> 12);
+    v21 = FX_Mul(v20, v9);
     a0->mUnk_100 = v21;
     if (a0->mUnk_10c >= v21 && a0->mUnk_110 <= v21) {
         return;

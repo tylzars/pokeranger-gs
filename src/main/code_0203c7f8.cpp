@@ -181,7 +181,7 @@ void CEnvEffectMorpthPrimTri::func_v8(u32 a1) {
         if (v1 > v2) {
             v1 = v2;
         }
-        mUnk_100 = (s32) ((((s64) v3[v1] << 0x17) + 0x800) >> 12);
+        mUnk_100 = ((((s64) v3[v1] << 0x17) + 0x800) >> 12);
     }
     v5 = 1;
     if (a1 < 2 && (mUnk_1e4 & 1) != 0) {

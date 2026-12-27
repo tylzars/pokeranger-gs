@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "fx_mtx44.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02012fcc.h"
 #include "main/code_02000b98.h"
@@ -100,7 +101,7 @@ void CActor::func_v2(s32 a1) {
     }
     v13 = a1 << 0xc;
     v12 = mUnk_14;
-    mUnk_20.func_02011948((s32) (((s64) v12 * v13 + 0x800) >> 12), 0);
+    mUnk_20.func_02011948(FX_Mul(v12, v13), 0);
     mUnk_144 = a1;
 }
 
@@ -430,7 +431,7 @@ u8 *data_020a2904[8] = {data_020a2878, data_020a287c, data_020a2880, data_020a28
                         data_020a2888, data_020a2890, data_020a2898, data_020a28b0};
 
 static inline u32 func_v3_inline5(struct Unkov002_02113460Y *a) {
-    return (u32) (a->mUnk_04 & 0xffff) << 3;
+    return (a->mUnk_04 & 0xffff) << 3;
 }
 
 static inline s32 func_v3_inline7(struct Unkov002_02113460Y *a) {

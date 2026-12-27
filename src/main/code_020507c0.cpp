@@ -532,7 +532,7 @@ s32 CActorEffect::func_v22(s32 a1, s32 a2, s32 a3) {
     func_02051c24();
     func_0205209c();
     if (mUnk_242 != 7) {
-        mUnk_148.mUnk_1c = mUnk_148.mUnk_18 = (s32) (((s64) mUnk_1f4 * mUnk_1f8 + 0x800) >> 12);
+        mUnk_148.mUnk_1c = mUnk_148.mUnk_18 = FX_Mul(mUnk_1f4, mUnk_1f8);
     }
     if (mUnk_1e6 == 4) {
         return 0;

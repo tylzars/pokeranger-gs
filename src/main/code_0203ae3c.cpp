@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "fx_mtx44.h"
 #include "main/code_0203a9c8.h"
 #include "g3_inlines.h"
 #include "main/code_02000b98.h"
@@ -187,9 +188,9 @@ void CEnvEffectPokemonTeleport::func_v3(IDrawableListener *a1) {
             s32 tV21 = mUnk_9a;
             v6 = mUnk_124.mUnk_00.mUnk_0c;
             v8 = tV21 << 0xc;
-            v7 = (s32) (((s64) v5 * v6 + 0x800) >> 12) >> 0xc;
+            v7 = FX_Mul(v5, v6) >> 0xc;
             v9 = mUnk_124.mUnk_00.mUnk_10;
-            v10 = (s32) (((s64) v8 * v9 + 0x800) >> 12) >> 0xc;
+            v10 = FX_Mul(v8, v9) >> 0xc;
             v11 = mUnk_8c;
             G3_Translate(mUnk_88, v11, 0);
             if (v3->mUnk_0c == 1) {

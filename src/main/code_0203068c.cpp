@@ -22,7 +22,7 @@ const struct Unk0209c03a data_0209c076[7] = {{2, {0, 0, 0, 0x10}, 0, 0x1000}, {2
                                              {2, {0, 0, 0, 0x10}, -32, 0}};
 
 static inline s32 FX_Div_i(s32 a, s32 b) {
-    return (s32) (((s64) a << 12) / b);
+    return (((s64) a << 12) / b);
 }
 
 void Unk020305c4B::func_0203068c(s32 a1) {
