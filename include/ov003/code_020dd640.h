@@ -21,7 +21,7 @@ class CCapturePlayer;
 class CCaptureStylerLine;
 class CCaptureCircle;
 union Unkov003_020e3874;
-struct Unkov003_020e92ac;
+struct CapturePokeAssistManage;
 struct PokeAssistData;
 struct Unkov003_020eb7c4;
 struct Vec3;
@@ -90,7 +90,7 @@ public:
     s32 WritePlayerRecord();
     BOOL ExecCommand(s32 a1, union Unkov003_020e3874 *a2);
     BOOL ExecCircleCommand(union Unkov003_020e3874 *a1);
-    struct Unkov003_020ea56cV *GetActiveAssist();
+    struct CapturePartyAssist *GetActiveAssist();
     BOOL ExecAssistCommand(Unkov003_020eb170B *a1);
     BOOL ExecPichuSupportCommand(Unkov003_020e433c *a1);
     CCapturePlayer();
@@ -242,7 +242,7 @@ public:
     /* 2730 */ BOOL mIsGaugeEmpty;
     /* 2734 */ s32 mGaugeEmptyFrames;
     /* 2738 */ s32 mLineSoundPitch;
-    /* 273c */ struct Unkov003_020e92ac mPokeAssist;
+    /* 273c */ struct CapturePokeAssistManage mPokeAssist;
     /* 33a8 */ struct CaptureComboCounter *mComboCounter;
     /* 33ac */ struct Unkov003_020eb7c4 *mAssistManage;
     /* 33b0 */ struct CapturePichuSupportControl *mPichuSupport;

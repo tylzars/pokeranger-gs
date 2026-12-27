@@ -6,8 +6,8 @@
 
 class CCaptureDeltaLine;
 
-s32 func_ov003_020e762c(struct Segment a0, struct Vec2 a1);
-s32 func_ov003_020e76a0(struct Vec2 a0, struct Segment a1);
-s32 func_ov003_020e7750(struct Vec2 *a0, struct Vec2 *a1, struct Vec2 *a2, struct Vec2 *a3);
-s32 func_ov003_020e7838(struct Vec2 *a0);
-void func_ov003_020e78a0(CCaptureDeltaLine *a0);
+BOOL IsCrossNotPositiveTwin(struct Segment segment, struct Vec2 point);
+BOOL DoesLeftRayIntersectSegmentTwin(struct Vec2 point, struct Segment segment);
+BOOL IsPointInTriangle(struct Vec2 *point, struct Vec2 *cornerA, struct Vec2 *cornerB, struct Vec2 *cornerC);
+s32 FindInnerCorner(struct Vec2 *corners);
+void InitCaptureDeltaLine(CCaptureDeltaLine *line);

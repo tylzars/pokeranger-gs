@@ -65,7 +65,7 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
     s32 v1;
     CapturePlayerManage *v2;
     CCapturePlayer *v3;
-    struct Unkov003_020ea56cV *v4;
+    struct CapturePartyAssist *v4;
     CActor *v5;
 
     v1 = a0->mUnk_00;
@@ -99,12 +99,12 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
                 return -0xff;
             }
             v4 = v3->GetActiveAssist();
-            if (v4->mUnk_28 == 0) {
-                v5 = &v4->mUnk_f8;
+            if (v4->mShowsEntryActor == FALSE) {
+                v5 = &v4->mActor;
             } else {
-                v5 = v4->mUnk_2dc;
+                v5 = v4->mEntryActor;
                 if (!v5) {
-                    v5 = &v4->mUnk_f8;
+                    v5 = &v4->mActor;
                 }
             }
             return v5->GetPosition()->mX >> 0xc;
@@ -113,12 +113,12 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
                 return -0xff;
             }
             v4 = v3->GetActiveAssist();
-            if (v4->mUnk_28 == 0) {
-                v5 = &v4->mUnk_f8;
+            if (v4->mShowsEntryActor == FALSE) {
+                v5 = &v4->mActor;
             } else {
-                v5 = v4->mUnk_2dc;
+                v5 = v4->mEntryActor;
                 if (!v5) {
-                    v5 = &v4->mUnk_f8;
+                    v5 = &v4->mActor;
                 }
             }
             return v5->GetPosition()->mY >> 0xc;
@@ -127,7 +127,7 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
             if (!v3->GetActiveAssist()) {
                 return -0xff;
             }
-            return v3->GetActiveAssist()->func_ov003_020eb7a8(v10);
+            return v3->GetActiveAssist()->GetScriptValue(v10);
     }
     return 0;
 }

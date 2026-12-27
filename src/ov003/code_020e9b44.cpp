@@ -44,67 +44,67 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-s32 func_ov003_020e9b44(s32 a0, s32 a1) {
-    struct PokeParam *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    u16 v5;
-    struct Unk02042074 *v6;
-    s32 v7;
-    s32 v8;
+s32 FindAssistSkillIndex(s32 pokemonId, s32 numberOverride) {
+    struct PokeParam *pokemon;
+    s32 assistKind;
+    s32 number;
+    s32 key;
+    u16 index;
+    struct Unk02042074 *entry;
+    s32 entryKind;
+    s32 entryKey;
 
-    v1 = gPokeParamTable.GetEntry(a0);
-    v2 = v1->mAssistKind;
-    if (!gCurrentCaptureContext->IsSinglePlay() && v2 == POKE_ASSIST_RECOVER) {
-        v2 = 3;
+    pokemon = gPokeParamTable.GetEntry(pokemonId);
+    assistKind = pokemon->mAssistKind;
+    if (!gCurrentCaptureContext->IsSinglePlay() && assistKind == POKE_ASSIST_RECOVER) {
+        assistKind = 3;
     }
-    v3 = v1->mSkillNumber;
-    if (a1 != 0) {
-        v3 = a1;
+    number = pokemon->mSkillNumber;
+    if (numberOverride != 0) {
+        number = numberOverride;
     }
-    v4 = v3 + gCapturePokemonTable.GetEntry(a0)->mUnk_4e * 0xa;
-    v5 = 0;
+    key = number + gCapturePokemonTable.GetEntry(pokemonId)->mUnk_4e * 0xa;
+    index = 0;
     if (gPokemonSkillTable.mFile.GetRowCount() > 0) {
         do {
-            v6 = gPokemonSkillTable.GetEntry(v5);
-            v7 = v6->mUnk_06;
-            if (v2 == v7) {
-                v8 = v6->mUnk_07;
-                if (v4 == v8) {
-                    return v5;
+            entry = gPokemonSkillTable.GetEntry(index);
+            entryKind = entry->mUnk_06;
+            if (assistKind == entryKind) {
+                entryKey = entry->mUnk_07;
+                if (key == entryKey) {
+                    return index;
                 }
             }
-            v5++;
-        } while (gPokemonSkillTable.mFile.GetRowCount() > v5);
+            index++;
+        } while (gPokemonSkillTable.mFile.GetRowCount() > index);
     }
     return 0;
 }
 
-Unkov003_020ea56cV::Unkov003_020ea56cV() {
+CapturePartyAssist::CapturePartyAssist() {
     mUnk_06 = 0;
-    mUnk_f4 = 0;
-    mUnk_2c = 0;
+    mSkill = NULL;
+    mScriptBlock = NULL;
     mUnk_f0 = 0;
 }
 
-Unkov003_020ea56cV::~Unkov003_020ea56cV() {
-    func_ov003_020e9ebc();
+CapturePartyAssist::~CapturePartyAssist() {
+    Release();
 }
 
-void Unkov003_020ea56cV::func_ov003_020e9e30(CCapturePlayer *a1, CPokemonSkill *a2) {
-    func_ov003_020e9ebc();
+void CapturePartyAssist::Init(CCapturePlayer *player, CPokemonSkill *skill) {
+    Release();
     mUnk_06 = 0;
-    mUnk_4b4.Init(0xa);
-    mUnk_4ec = a1;
-    mUnk_2e0.mUsesFixedSortKey = 1;
-    mUnk_2e0.mFixedSortKey = 0x849;
-    mUnk_f4 = a2;
-    a2->Init(0x10, &mUnk_4b4);
-    mUnk_2c = 0;
-    mUnk_30.Init(mUnk_54, 0x20);
-    mUnk_2dc = 0;
-    mUnk_28 = 0;
-    mUnk_15 = 0;
-    mUnk_26 = 0;
+    mActorDataManage.Init(0xa);
+    mPlayer = player;
+    mExitEffect.mUsesFixedSortKey = 1;
+    mExitEffect.mFixedSortKey = 0x849;
+    mSkill = skill;
+    skill->Init(0x10, &mActorDataManage);
+    mScriptBlock = NULL;
+    mScriptRunner.Init(mScriptStack, 0x20);
+    mEntryActor = NULL;
+    mShowsEntryActor = FALSE;
+    mIsPartnerAssist = FALSE;
+    mActStep = CAPTURE_PARTY_ASSIST_ACT_WAIT;
 }

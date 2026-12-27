@@ -138,12 +138,12 @@ void CCapturePlayer::Init(s32 isFullInit) {
     line = &mStylerLine;
     line->Init(0x100);
     mCircle.Alloc(0x100);
-    func_ov003_020e78a0(&mDeltaLine);
+    InitCaptureDeltaLine(&mDeltaLine);
     mCircleTimer = 0;
     mParticleTimer = 0;
     mChargeFrames = 0;
     mHasChargeEnvEffect = FALSE;
-    mPokeAssist.func_ov003_020e92c8(this);
+    mPokeAssist.Init(this);
     mCommandSerial = 0;
     mLineSerial = 0;
     mAssistCommandSerial = 0;
@@ -243,7 +243,7 @@ void CCapturePlayer::Release() {
         delete number;
         mDamageNumber = NULL;
     }
-    mPokeAssist.func_ov003_020e92f4();
+    mPokeAssist.Release();
 }
 
 void CCapturePlayer::Load(s32 playerIndex) {
@@ -543,7 +543,7 @@ void CCapturePlayer::Reset() {
     mLinkedPlayer = NULL;
     stylerTip = &mStylerTip;
     stylerTip->SetAnim(1 << mPlayerIndex, 0);
-    mPokeAssist.func_ov003_020e96cc();
+    mPokeAssist.EndAssist();
     mAssistState = CAPTURE_ASSIST_NONE;
     if (mKind == 1) {
         GetPartyMenu(this)->func_ov003_020eda50();
@@ -862,8 +862,8 @@ void CCapturePlayer::UpdateParts(s32 frames) {
 }
 
 void CCapturePlayer::UpdateDeltaJoin(s32 frames) {
-    Unkov003_020e461c *delta;
-    Unkov003_020e461c *linkedDelta;
+    CaptureDeltaManage *delta;
+    CaptureDeltaManage *linkedDelta;
     Vec2 firstPoint;
 
     if (mDeltaState == 3 && IsInDelta() != FALSE) {
@@ -871,7 +871,7 @@ void CCapturePlayer::UpdateDeltaJoin(s32 frames) {
     }
     if (mDeltaState == 2 && (delta = mPlayerManage->mDeltaManage) != NULL) {
         mStylerLine.GetFirstPoint(&firstPoint);
-        delta->func_ov003_020e9164(mPlayerIndex, &firstPoint);
+        delta->CheckPrevLink(mPlayerIndex, &firstPoint);
     }
     if (!mLinkedPlayer) {
         return;
@@ -880,7 +880,7 @@ void CCapturePlayer::UpdateDeltaJoin(s32 frames) {
     if (linkedDelta == NULL) {
         return;
     }
-    linkedDelta->func_ov003_020e8a54(mPlayerIndex);
+    linkedDelta->UnlinkPlayer(mPlayerIndex);
 }
 
 s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandManage, u8 *scratch) {
@@ -945,7 +945,7 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
                 penPos.mX = self->mTouchPos.mX << 0xc;
                 penPos.mY = penY;
                 if (self->mKind == 1 && self->mDeltaState == 2) {
-                    joinIndex = self->mPlayerManage->mDeltaManage->func_ov003_020e8f80(self->mPlayerIndex, &penPos);
+                    joinIndex = self->mPlayerManage->mDeltaManage->FindJoinTarget(self->mPlayerIndex, &penPos);
                     if (joinIndex != 0xff) {
                         self->JoinDelta(joinIndex);
                         return 1;
@@ -1217,7 +1217,7 @@ void CCapturePlayer::Draw() {
     if (!mContext->IsSinglePlay()) {
         if (mLineBits & 4) {
             if (mPlayerManage->mDeltaManage != NULL) {
-                joinPoint = mPlayerManage->mDeltaManage->func_ov003_020e91c0(mPlayerIndex);
+                joinPoint = mPlayerManage->mDeltaManage->GetLineStart(mPlayerIndex);
                 if (joinPoint != NULL) {
                     mLineStartPoint.SetPosition(joinPoint->mX, joinPoint->mY);
                     mLineStartPoint.Draw(2);
@@ -1249,7 +1249,7 @@ void CCapturePlayer::Draw() {
     if (mLinkEffectTimer != 0) {
         mLinkEffect.Draw();
     }
-    mPokeAssist.func_ov003_020e94a0();
+    mPokeAssist.Draw();
     if (mContext->IsSkyCapture() == 0) {
         penY = mKind == 1;
         if (penY != 0) {
@@ -1559,7 +1559,7 @@ struct Unkov003_020dfe24V {
     /* 0 */ u16 mUnk_00_12 : 4;
 };
 
-static inline struct Unkov003_020ea56cV *func_ov003_020dfe24_get(struct Unkov003_020eb7c4 *p, s32 i) {
+static inline struct CapturePartyAssist *func_ov003_020dfe24_get(struct Unkov003_020eb7c4 *p, s32 i) {
     if (i >= p->mUnk_ed5) {
         return NULL;
     }
@@ -1592,27 +1592,27 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
         s32 partnerIndex = gSaveData.GetMultiPartnerIndex();
         struct Unkov003_020dfe24V &partner =
             ((struct Unkov003_020dfe24V *) gSaveData.GetSaveValue_inline()->mMultiPartners)[partnerIndex];
-        u32 assistRank = partner.mUnk_00_4;
-        u32 assistForm = partner.mUnk_00_8;
-        u32 skillSlot = partner.mUnk_00_12;
+        u32 firstLevel = partner.mUnk_00_4;
+        u32 secondLevel = partner.mUnk_00_8;
+        u32 thirdLevel = partner.mUnk_00_12;
         s32 rowCount = gMultiPartnerTable.mUnk_00.GetRowCount();
         for (long row = 0; row < rowCount; row++) {
             struct Unkov003_0205f578_13 *partnerRow = (struct Unkov003_0205f578_13 *) gMultiPartnerTable.GetEntry(row);
             if (partnerRow->mUnk_00 == pokemonId) {
-                u16 rank = assistRank;
+                u16 skillNumber = firstLevel;
                 if (GetEntry()->mUnk_1d != 0) {
-                    rank++;
+                    skillNumber++;
                 }
-                u16 frames = partnerRow->mUnk_0c[assistForm];
+                u16 frames = partnerRow->mUnk_0c[secondLevel];
                 mParty[mPartyCount].mBaseRechargeFrames = frames;
                 mParty[mPartyCount].mRechargeLength = frames;
-                mAssistManage->func_ov003_020ec3b4(mParty[mPartyCount].mPokemonId, skillSlot & 0xff, rank);
+                mAssistManage->func_ov003_020ec3b4(mParty[mPartyCount].mPokemonId, thirdLevel & 0xff, skillNumber);
                 break;
             }
         }
     }
     mParty[mPartyCount].mAssistKind =
-        (gPokemonSkillTable.GetEntry(func_ov003_020dfe24_get(mAssistManage, mPartyCount)->mUnk_02))->mUnk_06;
+        (gPokemonSkillTable.GetEntry(func_ov003_020dfe24_get(mAssistManage, mPartyCount)->mSkillIndex))->mUnk_06;
     if (mContext->IsSinglePlay() != 0) {
         GetPartyMenu(this)->func_ov003_020ed3e0((u16) pokemonId, partnerKind ? 1 : 0);
     }
@@ -1631,15 +1631,15 @@ struct Unkov003_020dcb58T {
 };
 
 s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
-    struct Unkov003_020ea56cV *assist;
+    struct CapturePartyAssist *assist;
     void *record;
     s32 assistCount;
     s32 slot;
     struct Unkov003_020eb7c4 *assistManage;
-    s32 skillId;
+    s32 power;
     s32 frames;
-    s32 formIndex;
-    s32 rank;
+    s32 secondLevel;
+    s32 skillNumber;
     struct Unkov003_020dcb58T *row;
     s32 rowIndex;
     struct Unkov003_020f26f4B *capturePokemon;
@@ -1705,18 +1705,18 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
         if (row->mUnk_00 != pokemonId) {
             continue;
         }
-        rank = func_020445a8(record, mPlayerIndex);
-        formIndex = func_020445c4(record, mPlayerIndex);
-        skillId = row->mUnk_h.mUnk_02[func_020445e0(record, mPlayerIndex)];
-        frames = row->mUnk_h.mUnk_0c[formIndex];
+        skillNumber = func_020445a8(record, mPlayerIndex);
+        secondLevel = func_020445c4(record, mPlayerIndex);
+        power = row->mUnk_h.mUnk_02[func_020445e0(record, mPlayerIndex)];
+        frames = row->mUnk_h.mUnk_0c[secondLevel];
         mParty[mPartyCount].mBaseRechargeFrames = frames;
         mParty[mPartyCount].mRechargeLength = frames;
-        mAssistManage->func_ov003_020ec528(mParty[mPartyCount].mPokemonId, skillId, (u16) rank);
+        mAssistManage->func_ov003_020ec528(mParty[mPartyCount].mPokemonId, power, (u16) skillNumber);
         assistManage = mAssistManage;
         slot = mPartyCount;
         assistCount = assistManage->mUnk_ed5;
         assist = slot >= assistCount ? NULL : &assistManage->mUnk_ec8[slot];
-        mParty[mPartyCount].mAssistKind = (gPokemonSkillTable.GetEntry(assist->mUnk_02))->mUnk_06;
+        mParty[mPartyCount].mAssistKind = (gPokemonSkillTable.GetEntry(assist->mSkillIndex))->mUnk_06;
         mPartyCount = mPartyCount + 1;
         return 1;
     }
@@ -1807,7 +1807,7 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
 
     commandManage = gCaptureCommandManage;
     pokemonManage = gCapturePokemonManage;
-    if (mPokeAssist.func_ov003_020e9718() != 0) {
+    if (mPokeAssist.GetActiveKind() != 0) {
         if (pokemonManage->func_ov003_020f3b38() == 0) {
             playerIndex = mPlayerIndex;
             command.mCommand = 0x85;
@@ -1817,7 +1817,7 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
             commandManage->StoreCommand(&command, 1);
             return 1;
         }
-        if (mPokeAssist.func_ov003_020e93ac(frames) == 0) {
+        if (mPokeAssist.Update(frames) == 0) {
             playerIndex2 = mPlayerIndex;
             command.mCommand = 0x85;
             command.mArgs.mUnk_00_3[0] = 0xff;
@@ -1827,7 +1827,7 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
             return 1;
         }
     } else {
-        mPokeAssist.func_ov003_020e93ac(frames);
+        mPokeAssist.Update(frames);
     }
     return 0;
 }
@@ -1912,7 +1912,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
             }
         } else {
             if (mKind == 1) {
-                mParty[mPartyIndex].mUsesLeft = assistManage->mUnk_ed0->mUnk_12;
+                mParty[mPartyIndex].mUsesLeft = assistManage->mUnk_ed0->mHitsLeft;
                 if (mParty[mPartyIndex].mUsesLeft != 0) {
                     mParty[mPartyIndex].mRechargeLength = mParty[mPartyIndex].mBaseRechargeFrames;
                     mParty[mPartyIndex].mRechargeLeft = mParty[mPartyIndex].mRechargeLength;
@@ -1920,7 +1920,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
                 } else {
                     if (mContext->IsSinglePlay() == 0) {
                         UpdatePartyAssist_inline5(this, mParty[mPartyIndex].mBaseRechargeFrames + 900);
-                        mAssistManage->mUnk_ed0->mUnk_12 = mAssistManage->mUnk_ed0->mUnk_13;
+                        mAssistManage->mUnk_ed0->mHitsLeft = mAssistManage->mUnk_ed0->mMaxHits;
                     }
                     UpdatePartyAssist_inline4(this, mPartyIndex);
                 }
@@ -1934,13 +1934,13 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
 
 BOOL IsPartyAssistAttacking(CCapturePlayer *player) {
     Unkov003_020eb7c4 *assistManage;
-    Unkov003_020ea56cV *assist;
+    CapturePartyAssist *assist;
     s32 isAttacking;
 
     assistManage = player->mAssistManage;
     if (assistManage && (assist = assistManage->mUnk_ed0)) {
         isAttacking = 0;
-        if (assist->mUnk_22 >= 3 && assist->mUnk_22 < 4) {
+        if (assist->mState >= CAPTURE_PARTY_ASSIST_STATE_ACTING && assist->mState < CAPTURE_PARTY_ASSIST_STATE_DONE) {
             isAttacking = 1;
         }
         if (isAttacking != 0) {
@@ -1950,7 +1950,7 @@ BOOL IsPartyAssistAttacking(CCapturePlayer *player) {
     return FALSE;
 }
 
-Unkov003_020ea56cV *CCapturePlayer::GetActiveAssist() {
+CapturePartyAssist *CCapturePlayer::GetActiveAssist() {
     struct Unkov003_020eb7c4 *assistManage;
 
     assistManage = mAssistManage;
@@ -1961,14 +1961,14 @@ s32 CCapturePlayer::CheckEffectiveAssist() {
     CCapturePokemon *pokemon;
     struct Unkov003_020eb7c4 *assistManage;
     s32 assistKind;
-    struct Unkov003_020ea56cV *assist;
+    struct CapturePartyAssist *assist;
     ActorIterator iterator;
 
     assistManage = mAssistManage;
     if (assistManage) {
         assist = assistManage->mUnk_ed0;
         if (assist) {
-            assistKind = assist->mUnk_4f8->mUnk_06;
+            assistKind = assist->mSkillParam->mUnk_06;
             iterator.Init(gCapturePokemonManage);
             pokemon = CCapturePokemonManage::Next(&iterator);
             if (pokemon) {
@@ -2805,10 +2805,10 @@ void CCapturePlayer::StartRisingParticles() {
 }
 
 BOOL CCapturePlayer::IsInDelta() {
-    struct Unkov003_020e461c *delta;
+    struct CaptureDeltaManage *delta;
 
     delta = mPlayerManage->mDeltaManage;
-    if (delta != NULL && delta->func_ov003_020e90e8(mPlayerIndex) != 0) {
+    if (delta != NULL && delta->CheckLinks(mPlayerIndex) != FALSE) {
         return TRUE;
     }
     return FALSE;
@@ -2819,7 +2819,7 @@ void CCapturePlayer::LeaveDelta() {
         return;
     }
     mJoinPlayerIndex = 0xff;
-    mPlayerManage->mDeltaManage->func_ov003_020e8a54(mPlayerIndex);
+    mPlayerManage->mDeltaManage->UnlinkPlayer(mPlayerIndex);
 }
 
 s32 CCapturePlayer::JoinDelta(s32 joinIndex) {
@@ -2834,11 +2834,11 @@ s32 CCapturePlayer::JoinDelta(s32 joinIndex) {
     s32 ownIndex;
 
     playerManage = mPlayerManage;
-    Unkov003_020e461c *delta = playerManage->mDeltaManage;
+    CaptureDeltaManage *delta = playerManage->mDeltaManage;
     if (!delta) {
         return 0;
     }
-    isBusy = delta->mUnk_00 != 0;
+    isBusy = delta->mStatus != CAPTURE_DELTA_STATUS_OPEN;
     if (isBusy != 0) {
         return 0;
     }
@@ -2851,8 +2851,8 @@ s32 CCapturePlayer::JoinDelta(s32 joinIndex) {
         ClearCaptureLine(this);
         return 0;
     }
-    joinResult = delta->func_ov003_020e88ec(mPlayerIndex, joinIndex);
-    if (joinResult == 0) {
+    joinResult = delta->LinkPlayers(mPlayerIndex, joinIndex);
+    if (joinResult == CAPTURE_DELTA_LINK_REFUSED) {
         ClearCaptureLine(this);
         mDeltaState = 0;
         return 0;
@@ -2869,10 +2869,10 @@ s32 CCapturePlayer::JoinDelta(s32 joinIndex) {
     if (mKind == 1) {
         gSoundManager.SetSeqTempoRatio(0x100);
     }
-    if (joinResult == 1) {
+    if (joinResult == CAPTURE_DELTA_LINK_ADDED) {
         gSoundManager.StartSeqArc(0x175);
     }
-    if (joinResult == 2) {
+    if (joinResult == CAPTURE_DELTA_LINK_CLOSED) {
         if (mKind == 1) {
             mPlayerManage->CloseDeltaAndHit();
             HitPokemonInDelta();
@@ -2894,10 +2894,10 @@ s32 CCapturePlayer::JoinDelta(s32 joinIndex) {
             }
             ownIndex = ownPlayer->mPlayerIndex;
             if (ownIndex == 0) {
-                if (delta->func_ov003_020e8a94(ownIndex) != 0xff) {
+                if (delta->GetNextPlayer(ownIndex) != 0xff) {
                     mPlayerManage->CloseDeltaAndHit();
                 }
-            } else if (ownIndex == 1 && delta->func_ov003_020e8a94(0) == 0xff) {
+            } else if (ownIndex == 1 && delta->GetNextPlayer(0) == 0xff) {
                 mPlayerManage->CloseDeltaAndHit();
             }
             LeaveDelta();
@@ -2938,7 +2938,7 @@ s32 CCapturePlayer::HitPokemonInDelta() {
     command.mCommand = 0x8a;
     command.mArgs.mUnk_00_3[0] = 3;
     sendManage = commandManage;
-    command.mArgs.mUnk_00_3[3] = mPlayerManage->mDeltaManage->mUnk_0c;
+    command.mArgs.mUnk_00_3[3] = mPlayerManage->mDeltaManage->mPlayerOrder;
     sendManage->StoreCommand(&command, 1);
     return hitCount;
 }

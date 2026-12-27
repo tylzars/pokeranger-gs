@@ -70,10 +70,10 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     struct Unkov003_020eb7c4 *assistManage;
     union Unkov003_020e3874 *args;
     s32 assistCount;
-    Unkov003_020ea56cV *firstAssist;
+    CapturePartyAssist *firstAssist;
     struct Unkov003_020eb7c4 *assistManage2;
     s32 assistCount2;
-    Unkov003_020ea56cV *firstAssist2;
+    CapturePartyAssist *firstAssist2;
     s32 isPartnerAssist;
     s32 prevState;
     s32 newState;
@@ -81,8 +81,8 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     CActor *actor;
     struct Unkov003_020eb7c4 *assistManage3;
     s32 assistCount3;
-    Unkov003_020ea56cV *checkedAssist;
-    Unkov003_020ea56cV *firstAssist3;
+    CapturePartyAssist *checkedAssist;
+    CapturePartyAssist *firstAssist3;
     union Unkov003_020e3874 argData;
 
     if (record->mCommand != 0) {
@@ -102,11 +102,11 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
             args = &argData;
             assistCount = assistManage->mUnk_ed5;
             firstAssist = assistCount <= 0 ? NULL : assistManage->mUnk_ec8;
-            argData.mUnk_00_2[0] = firstAssist->mUnk_02;
+            argData.mUnk_00_2[0] = firstAssist->mSkillIndex;
             assistManage2 = mAssistManage;
             assistCount2 = assistManage2->mUnk_ed5;
             firstAssist2 = assistCount2 <= 0 ? NULL : assistManage2->mUnk_ec8;
-            argData.mUnk_00_2[1] = firstAssist2->mUnk_04;
+            argData.mUnk_00_2[1] = firstAssist2->mPower;
             isPartnerAssist = (record->mAssistSerialBits & 4) != 0;
             argData.mUnk_00_3[4] = isPartnerAssist;
             argData.mUnk_00_3[5] = 1;
@@ -157,5 +157,5 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
         return;
     }
     firstAssist3 = assistCount3 <= 0 ? NULL : assistManage3->mUnk_ec8;
-    firstAssist3->func_ov003_020ea0b8();
+    firstAssist3->BoostSkill();
 }

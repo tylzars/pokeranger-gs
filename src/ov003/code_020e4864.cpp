@@ -60,7 +60,7 @@ void CapturePlayerManage::Update(s32 frames) {
     u32 index;
     CCapturePlayer *player;
     s32 kind;
-    Unkov003_020e461c *deltaManage;
+    CaptureDeltaManage *deltaManage;
     s32 chargeTimer;
     s32 lineTimer;
 
@@ -78,7 +78,7 @@ void CapturePlayerManage::Update(s32 frames) {
     }
     deltaManage = mDeltaManage;
     if (deltaManage) {
-        deltaManage->func_ov003_020e877c(frames);
+        deltaManage->Update(frames);
         chargeTimer = mChargeBlockTimer;
         if (chargeTimer != 0) {
             mChargeBlockTimer = chargeTimer - 1;
@@ -104,7 +104,7 @@ void CapturePlayerManage::Draw() {
     u32 index;
     CCapturePlayer *player;
     s32 kind;
-    Unkov003_020e461c *deltaManage;
+    CaptureDeltaManage *deltaManage;
 
     for (index = 0; index < 4; index++) {
         player = mPlayers[index];
@@ -119,7 +119,7 @@ void CapturePlayerManage::Draw() {
     if (!deltaManage) {
         return;
     }
-    deltaManage->func_ov003_020e884c();
+    deltaManage->Draw();
 }
 
 void ExecPlayerCommand(CCapturePlayer **players, struct CaptureCommand *command, s32 unused) {
@@ -314,7 +314,7 @@ static inline CCapturePlayer *R6find(CapturePlayerManage *a0) {
     return NULL;
 }
 void CapturePlayerManage::CloseDeltaAndHit() {
-    mDeltaManage->func_ov003_020e8aa0();
+    mDeltaManage->CloseChain();
     R6find(this)->HitPokemonInDelta();
 }
 
@@ -322,7 +322,7 @@ void CapturePlayerManage::StartDelta(s32 deltaBits) {
     s32 index;
     CCapturePlayer *player;
 
-    mDeltaManage->func_ov003_020e8c3c(deltaBits);
+    mDeltaManage->Form(deltaBits);
     index = 0;
     while (TRUE) {
         player = mPlayers[index];
@@ -342,7 +342,7 @@ void CapturePlayerManage::StartDelta(s32 deltaBits) {
 }
 
 s32 CapturePlayerManage::IsPointInDelta(Vec2 *point) {
-    return mDeltaManage->func_ov003_020e8eb8(point);
+    return mDeltaManage->ContainsPoint(point);
 }
 
 BOOL CapturePlayerManage::IsChargeAllowed() {

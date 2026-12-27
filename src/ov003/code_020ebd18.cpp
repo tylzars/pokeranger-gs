@@ -38,7 +38,7 @@
 void Unkov003_020eb7c4::func_ov003_020ebd18(s32 a1) {
     s32 v1;
     CActor *v4;
-    struct Unkov003_020ea56cV *v5;
+    struct CapturePartyAssist *v5;
     s32 v6;
     CActor *v7;
     CActor *v8;
@@ -51,7 +51,7 @@ void Unkov003_020eb7c4::func_ov003_020ebd18(s32 a1) {
         return;
     }
     for (v1 = 0; v1 < mUnk_ed5; v1++) {
-        mUnk_ec8[v1].func_ov003_020ea56c(a1);
+        mUnk_ec8[v1].Update(a1);
     }
     for (s32 v3 = 0; v3 < 8; v3++) {
         v4 = &mUnk_14[v3];
@@ -73,12 +73,12 @@ void Unkov003_020eb7c4::func_ov003_020ebd18(s32 a1) {
             v8->Update(a1);
             v9 = mUnk_eda;
             if (v9 == 0) {
-                v10 = mUnk_ed0->mUnk_23 == 2;
+                v10 = mUnk_ed0->mLoadState == CAPTURE_PARTY_ASSIST_LOAD_READY;
                 if (v10 != 0) {
                     v11 = mUnk_ec0;
                     v11->mDrawImp.mScaleX = 0x1000;
                     v11->mDrawImp.mScaleY = 0x1000;
-                    mUnk_ed0->func_ov003_020eadec(this, mUnk_10, mUnk_ec0);
+                    mUnk_ed0->Enter(this, mUnk_10, mUnk_ec0);
                     mUnk_ed9 = 3;
                 }
             } else {
@@ -86,7 +86,7 @@ void Unkov003_020eb7c4::func_ov003_020ebd18(s32 a1) {
             }
             break;
         case 3:
-            v12 = v5->mUnk_22 == 4;
+            v12 = v5->mState == CAPTURE_PARTY_ASSIST_STATE_DONE;
             if (v12 != 0) {
                 mUnk_ed9 = 4;
             }
@@ -102,7 +102,7 @@ static inline s32 func_ov003_020ebe90_inline(CActor *a0) {
 }
 
 void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
-    Unkov003_020ea56cV *v1;
+    CapturePartyAssist *v1;
     CActor *v2;
     s32 v3;
     CActor *v4;
@@ -131,12 +131,12 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
     }
     if (v3 == 2) {
         v4 = mUnk_ec0;
-    } else if (v1->mUnk_28 == 0) {
-        v4 = &v1->mUnk_f8;
+    } else if (v1->mShowsEntryActor == FALSE) {
+        v4 = &v1->mActor;
     } else {
-        v4 = v1->mUnk_2dc;
+        v4 = v1->mEntryActor;
         if (!v4) {
-            v4 = &v1->mUnk_f8;
+            v4 = &v1->mActor;
         }
     }
     v5 = v4;
@@ -153,7 +153,7 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
         v10 = mUnk_ec4;
         v10->SetPosition(&sp0);
         v11 = 0x60000 - (v4->mHeightMotion.mBaseHeight + v4->mHeightMotion.mOffset + func_ov003_020ebe90_inline(v4));
-        v13 = mUnk_ed0->mUnk_4f0->mShadowScale * 0x1000 >> 6;
+        v13 = mUnk_ed0->mPokeParam->mShadowScale * 0x1000 >> 6;
         v14 = (((s64) v11 * 0x1000) / 0x60000);
         v15 = FX_Mul(v13, v14);
         v12 = mUnk_ec4;
@@ -196,7 +196,7 @@ void Unkov003_020eb7c4::func_ov003_020ec010(s32 a1, s32 a2) {
     v6 = mUnk_ec0;
     v6->SetPositionXY(mUnk_00, mUnk_04);
     mUnk_ec0->SetFacingAngle(mUnk_10);
-    mUnk_ed0->func_ov003_020ead48(this, mUnk_10);
+    mUnk_ed0->SetPosition(this, mUnk_10);
 }
 
 void Unkov003_020eb7c4::func_ov003_020ec0c0() {
@@ -224,7 +224,7 @@ void Unkov003_020eb7c4::func_ov003_020ec0f0(s32 a1) {
 void Unkov003_020eb7c4::func_ov003_020ec190() {
     s32 v2;
     CActor *v3;
-    Unkov003_020ea56cV *v4;
+    CapturePartyAssist *v4;
     s32 v5;
     CActor *v6;
     CActor *v7;
@@ -259,7 +259,7 @@ void Unkov003_020eb7c4::func_ov003_020ec190() {
             v8->Draw();
             break;
         case 3:
-            v4->func_ov003_020eb00c();
+            v4->Draw();
             v9 = mUnk_ec4;
             if (!v9) {
                 return;
@@ -271,7 +271,7 @@ void Unkov003_020eb7c4::func_ov003_020ec190() {
 
 s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
     s32 v1;
-    Unkov003_020ea56cV *v2;
+    CapturePartyAssist *v2;
     PokeParam *v3;
     struct CaptureLoadBuffer *v4;
     s32 v5;
@@ -287,7 +287,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
     v2 = &mUnk_ec8[v1];
     v3 = gPokeParamTable.GetEntry(a1);
     gCapturePokemonTable.GetEntry(a1);
-    v2->func_ov003_020e9ef8(a1, a2, 1);
+    v2->SetPartyPokemon(a1, a2, 1);
     v4 = &gCaptureBuffers.mAssistData[mUnk_ed5];
     v5 = v4->mSize;
     v6 = v5 != 0;
@@ -305,7 +305,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
 
 s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
     s32 v1;
-    Unkov003_020ea56cV *v2;
+    CapturePartyAssist *v2;
     PokeParam *v3;
     struct CaptureLoadBuffer *v4;
     s32 v5;
@@ -321,7 +321,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
     v2 = &mUnk_ec8[v1];
     v3 = gPokeParamTable.GetEntry(a1);
     gCapturePokemonTable.GetEntry(a1);
-    v2->func_ov003_020e9fa8(a1, a2, a3, 1);
+    v2->SetPartnerPokemon(a1, a2, a3, 1);
     v4 = &gCaptureBuffers.mAssistData[mUnk_ed5];
     v5 = v4->mSize;
     v6 = v5 != 0;
@@ -339,7 +339,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
 
 s32 Unkov003_020eb7c4::func_ov003_020ec528(s32 a1, s32 a2, s32 a3) {
     s32 v1;
-    Unkov003_020ea56cV *v2;
+    CapturePartyAssist *v2;
     PokeParam *v3;
     ActorData *v4;
     CActor *v5;
@@ -351,7 +351,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec528(s32 a1, s32 a2, s32 a3) {
     v2 = &mUnk_ec8[v1];
     v3 = gPokeParamTable.GetEntry(a1);
     gCapturePokemonTable.GetEntry(a1);
-    v2->func_ov003_020ea02c(a1, a2, a3, 1);
+    v2->SetMultiPlayPokemon(a1, a2, a3, 1);
     v4 = RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     if (v4 != 0) {
         mUnk_ebc[mUnk_ed5].SetData(v4, 0);
@@ -365,8 +365,8 @@ s32 Unkov003_020eb7c4::func_ov003_020ec528(s32 a1, s32 a2, s32 a3) {
 s32 Unkov003_020eb7c4::func_ov003_020ec630(s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unkov003_020ea56cV *v3;
-    struct Unkov003_020ea56cV *v4;
+    struct CapturePartyAssist *v3;
+    struct CapturePartyAssist *v4;
     CActor *v5;
 
     v1 = mUnk_ed5;
@@ -383,7 +383,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec630(s32 a1) {
     if (v4 == 0) {
         return 0;
     }
-    v4->func_ov003_020ead8c();
+    v4->ResetParams();
     v5 = &mUnk_ebc[mUnk_ed6];
     mUnk_ec0 = v5;
     v5->mDrawImp.mScaleX = 0x1000;
@@ -396,25 +396,25 @@ s32 Unkov003_020eb7c4::func_ov003_020ec630(s32 a1) {
 }
 
 void Unkov003_020eb7c4::func_ov003_020ec6e0() {
-    struct Unkov003_020ea56cV *v1;
+    struct CapturePartyAssist *v1;
 
     mUnk_ed6 = -1;
     v1 = mUnk_ed0;
     if (!v1) {
         return;
     }
-    v1->func_ov003_020eade0();
+    v1->Finish();
     mUnk_ed0 = 0;
     mUnk_ec0 = 0;
     mUnk_ed9 = 0;
 }
 
 void Unkov003_020eb7c4::func_ov003_020ec714() {
-    Unkov003_020ea56cV *v1;
+    CapturePartyAssist *v1;
 
     v1 = mUnk_ed0;
     if (v1 != 0) {
-        v1->func_ov003_020eafa0();
+        v1->Dismiss();
         mUnk_ed0 = 0;
         mUnk_ec0 = 0;
         mUnk_ed9 = 0;
@@ -423,7 +423,7 @@ void Unkov003_020eb7c4::func_ov003_020ec714() {
 }
 
 void Unkov003_020eb7c4::func_ov003_020ec748(struct Unkov003_020eb7c4 *a1, s32 a2) {
-    Unkov003_020ea56cV *v1;
+    CapturePartyAssist *v1;
     CActor *v2;
     CActor *v3;
 
@@ -432,7 +432,7 @@ void Unkov003_020eb7c4::func_ov003_020ec748(struct Unkov003_020eb7c4 *a1, s32 a2
     mUnk_10 = a2;
     v1 = mUnk_ed0;
     if (v1) {
-        v1->func_ov003_020ead48(a1, a2);
+        v1->SetPosition(a1, a2);
         v2 = mUnk_ec0;
         v2->SetPositionXY(mUnk_00, mUnk_04);
         mUnk_ec0->SetFacingAngle(a2);
@@ -449,7 +449,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec7c4() {
         return 0;
     }
     if (gCurrentCaptureContext->IsSinglePlay() != 0) {
-        mUnk_ed0->func_ov003_020ea1c8();
+        mUnk_ed0->RequestFiles();
     }
     mUnk_ed9 = 2;
     func_ov003_020ec0c0();
@@ -470,10 +470,10 @@ s32 Unkov003_020eb7c4::func_ov003_020ec814() {
         v1 = mUnk_ec0;
         v1->mDrawImp.mScaleX = 0x1000;
         v1->mDrawImp.mScaleY = 0x1000;
-        mUnk_ed0->func_ov003_020eadec(this, mUnk_10, mUnk_ec0);
+        mUnk_ed0->Enter(this, mUnk_10, mUnk_ec0);
         mUnk_ed9 = 3;
     }
-    mUnk_ed0->func_ov003_020eaed4();
+    mUnk_ed0->StartHitLeave();
     v2 = gCurrentCaptureContext->IsSinglePlay();
     if (v2 != 0) {
         v3 = mUnk_eb4;
@@ -486,11 +486,11 @@ s32 Unkov003_020eb7c4::func_ov003_020ec814() {
 }
 
 void Unkov003_020eb7c4::func_ov003_020ec8a8() {
-    struct Unkov003_020ea56cV *v1;
+    struct CapturePartyAssist *v1;
 
     v1 = mUnk_ed0;
     if (v1 != 0) {
-        v1->func_ov003_020eb748();
+        v1->Cancel();
         mUnk_ed0 = 0;
     }
     mUnk_ed9 = 0;
@@ -516,11 +516,11 @@ void Unkov003_020eb7c4::func_ov003_020ec8dc(struct Vec2 *a1) {
 }
 
 s32 Unkov003_020eb7c4::func_ov003_020ec94c() {
-    Unkov003_020ea56cV *v1;
+    CapturePartyAssist *v1;
 
     v1 = mUnk_ed0;
     if (v1) {
-        if (v1->mUnk_26 == 5) {
+        if (v1->mActStep == CAPTURE_PARTY_ASSIST_ACT_HIT_JUMP) {
             return 2;
         }
         if (mUnk_ed9 == 2) {

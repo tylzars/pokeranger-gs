@@ -230,14 +230,14 @@ void Unkov003_02126550::func_ov003_02116774(s32 a1, s32 a2, s32 a3, s32 a4, Vec2
 }
 
 void CSkyCapturePlayer::Load(s32 a1) {
-    AddAssist(6, 0);
+    AddAssist(CAPTURE_POKE_ASSIST_MAELSTROM, 0);
     LoadActors();
 }
 
 s32 CSkyCapturePlayer::AddAssist(s32 a1, s32 a2) {
     s32 v1;
 
-    if (mPokeAssist.func_ov003_020e94d4(a1, 1)) {
+    if (mPokeAssist.AddAssist(a1, 1)) {
         v1 = 1;
     } else {
         v1 = 0;
@@ -303,7 +303,7 @@ s32 CSkyCapturePlayer::CheckAssistButton() {
         return 0;
     }
     v2 = data_ov003_02123148->mUnk_23b0;
-    if (mPokeAssist.mUnk_c54 == 0 && v2->mUnk_388.func_ov003_02117930() == 1) {
+    if (mPokeAssist.mActiveAssist == 0 && v2->mUnk_388.func_ov003_02117930() == 1) {
         v2->mUnk_388.mUnk_1d4 = v2->mUnk_388.mUnk_1d4 & ~8;
         v2->mUnk_388.func_ov003_021178d4();
         v3 = mPlayerIndex;
@@ -319,7 +319,7 @@ s32 CSkyCapturePlayer::CheckAssistButton() {
 }
 
 void CSkyCapturePlayer::EndPokeAssist() {
-    mPokeAssist.func_ov003_020e96cc();
+    mPokeAssist.EndAssist();
     if (gScreenFaders.GetBrightness(0) == 0) {
         return;
     }

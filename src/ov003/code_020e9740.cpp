@@ -1,108 +1,109 @@
 #include "ov003/code_020dd640.h"
 #include "ov003/code_02119bf8.h"
 
-Unkov003_0211e65c data_ov003_0211e65c[7] = {
-    Unkov003_0211e65c(0x50000, 0x3c000), Unkov003_0211e65c(0x80000, 0x3c000), Unkov003_0211e65c(0xb0000, 0x3c000),
-    Unkov003_0211e65c(0x38000, 0x78000), Unkov003_0211e65c(0x68000, 0x78000), Unkov003_0211e65c(0x98000, 0x78000),
-    Unkov003_0211e65c(0xc8000, 0x78000),
+PokeAssistIconPosition gPokeAssistIconPositions[7] = {
+    PokeAssistIconPosition(0x50000, 0x3c000), PokeAssistIconPosition(0x80000, 0x3c000),
+    PokeAssistIconPosition(0xb0000, 0x3c000), PokeAssistIconPosition(0x38000, 0x78000),
+    PokeAssistIconPosition(0x68000, 0x78000), PokeAssistIconPosition(0x98000, 0x78000),
+    PokeAssistIconPosition(0xc8000, 0x78000),
 };
 
-inline void Unkov003_020e92ac::func_ov003_020e9580_set(s32 i) {
-    if (mUnk_c54) {
-        mUnk_c54->func_v6();
-        if (mUnk_c54 != mUnk_c1c[i]) {
-            mUnk_c54->func_v3();
-            mUnk_c54 = mUnk_c1c[i];
-            mUnk_c54->func_v2();
+inline void CapturePokeAssistManage::SetActiveAssist(s32 i) {
+    if (mActiveAssist) {
+        mActiveAssist->Stop();
+        if (mActiveAssist != mAssists[i]) {
+            mActiveAssist->Release();
+            mActiveAssist = mAssists[i];
+            mActiveAssist->Setup();
         }
     } else {
-        mUnk_c54 = mUnk_c1c[i];
-        mUnk_c54->func_v2();
+        mActiveAssist = mAssists[i];
+        mActiveAssist->Setup();
     }
 }
 
-Unkov003_020e9740::Unkov003_020e9740() {
-    mUnk_c1c[0] = 0;
-    mUnk_c1c[2] = 0;
+CapturePokeAssistManageBase::CapturePokeAssistManageBase() {
+    mAssists[0] = NULL;
+    mAssists[2] = NULL;
 }
 
-Unkov003_020e97c8::Unkov003_020e97c8() {}
+CapturePokeAssistIcon::CapturePokeAssistIcon() {}
 
-Unkov003_020e97c8::~Unkov003_020e97c8() {}
+CapturePokeAssistIcon::~CapturePokeAssistIcon() {}
 
-Unkov003_020e9740::~Unkov003_020e9740() {}
+CapturePokeAssistManageBase::~CapturePokeAssistManageBase() {}
 
-void Unkov003_020e92ac::func_ov003_020e9860() {
-    CActorManage *v1;
+void CapturePokeAssistManage::InitActors() {
+    CActorManage *actorManage;
 
-    func_ov003_020e9890();
-    v1 = &mUnk_f4;
-    v1->InitActors(0x10);
-    mUnk_108 = 0;
+    ReleaseActors();
+    actorManage = &mActorManage;
+    actorManage->InitActors(0x10);
+    mIconCount = 0;
     mUnk_f0 = 0;
 }
 
-void Unkov003_020e92ac::func_ov003_020e9890() {
-    CActorManage *v1;
+void CapturePokeAssistManage::ReleaseActors() {
+    CActorManage *actorManage;
 
-    v1 = &mUnk_f4;
-    v1->ReleaseActors();
-    mUnk_c1c[0] = 0;
-    mUnk_c1c[2] = 0;
+    actorManage = &mActorManage;
+    actorManage->ReleaseActors();
+    mAssists[0] = NULL;
+    mAssists[2] = NULL;
 }
 
-void Unkov003_020e92ac::func_ov003_020e98b8(s32 a1, s32 a2) {
-    CActorManage *v1;
-    s32 v2;
-    struct Unkov003_020e97c8 *v3;
+void CapturePokeAssistManage::UpdateActors(s32 frames, s32 skipActors) {
+    CActorManage *actorManage;
+    s32 i;
+    struct CapturePokeAssistIcon *icon;
 
     if (mUnk_f0 != 0) {
-        func_ov003_020e9920();
+        NopCapturePokeAssistManage();
         return;
     }
-    if (a2 != 0) {
+    if (skipActors != 0) {
         return;
     }
-    v1 = &mUnk_f4;
-    v1->UpdateActors(a1);
-    v2 = 0;
-    if (mUnk_108 <= 0) {
+    actorManage = &mActorManage;
+    actorManage->UpdateActors(frames);
+    i = 0;
+    if (mIconCount <= 0) {
         return;
     }
-    v3 = &mUnk_110[0];
+    icon = &mIcons[0];
     do {
-        v3->mUnk_84.AdvanceAnimation();
-        v2++;
-        v3++;
-    } while (v2 < mUnk_108);
+        icon->mCell.AdvanceAnimation();
+        i++;
+        icon++;
+    } while (i < mIconCount);
 }
 
-void Unkov003_020e92ac::func_ov003_020e9920() {}
+void CapturePokeAssistManage::NopCapturePokeAssistManage() {}
 
-static inline s32 func_ov003_020e9924_inline2() {
+static inline s32 DrawIcons_inline2() {
     return reg_GX_DISPCNT & 0x300010;
 }
 
-void Unkov003_020e92ac::func_ov003_020e9924() {
-    OamBuffer *ga7d4 = gScreenOamBuffers;
-    s32 v2 __attribute__((aligned(4)));
-    struct Unkov003_020e97c8 *v3;
-    CActorManage *v1;
-    struct Vec2 sp0;
+void CapturePokeAssistManage::DrawIcons() {
+    OamBuffer *oamBuffers = gScreenOamBuffers;
+    s32 i __attribute__((aligned(4)));
+    struct CapturePokeAssistIcon *icon;
+    CActorManage *actorManage;
+    struct Vec2 position;
 
-    v1 = &mUnk_f4;
-    v1->Draw();
-    v2 = 0;
-    if (mUnk_108 <= 0) {
+    actorManage = &mActorManage;
+    actorManage->Draw();
+    i = 0;
+    if (mIconCount <= 0) {
         return;
     }
-    v3 = &mUnk_110[0];
+    icon = &mIcons[0];
     do {
-        sp0.mX = data_ov003_0211e65c[v2].mUnk_00 - 0x30000;
-        sp0.mY = data_ov003_0211e65c[v2].mUnk_04 - 0x30000;
-        Vec2 *q = &sp0;
-        v3->mUnk_84.DrawToOamBuffer(func_ov003_020e9924_inline2(), ga7d4, q);
-        v2++;
-        v3++;
-    } while (v2 < mUnk_108);
+        position.mX = gPokeAssistIconPositions[i].mX - 0x30000;
+        position.mY = gPokeAssistIconPositions[i].mY - 0x30000;
+        Vec2 *positionPtr = &position;
+        icon->mCell.DrawToOamBuffer(DrawIcons_inline2(), oamBuffers, positionPtr);
+        i++;
+        icon++;
+    } while (i < mIconCount);
 }

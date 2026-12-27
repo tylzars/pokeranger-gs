@@ -8,7 +8,7 @@ class IDrawableListener;
 
 class CDrawable {
 public:
-    void func_ov003_020e78f4();
+    void AddToRendererTwin();
     void func_ov023_020d76e4();
     CDrawable() : mUnk_04(0), mUnk_08(0) {}
     virtual ~CDrawable() {}

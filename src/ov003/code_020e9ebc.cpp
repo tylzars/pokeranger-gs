@@ -34,67 +34,67 @@
 #include "ov003/code_020d18d8.h"
 #include "ov003/code_020f26f4.h"
 
-void Unkov003_020ea56cV::func_ov003_020e9ebc() {
-    CPokemonSkill *v1;
+void CapturePartyAssist::Release() {
+    CPokemonSkill *skill;
 
-    v1 = mUnk_f4;
-    if (v1 != 0) {
-        v1->Release();
-        mUnk_f4 = 0;
+    skill = mSkill;
+    if (skill != NULL) {
+        skill->Release();
+        mSkill = NULL;
     }
-    mUnk_4b4.Release();
-    mUnk_23 = 0;
-    mUnk_2dc = 0;
+    mActorDataManage.Release();
+    mLoadState = CAPTURE_PARTY_ASSIST_LOAD_NONE;
+    mEntryActor = NULL;
 }
 
-void Unkov003_020ea56cV::func_ov003_020e9ef8(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+void CapturePartyAssist::SetPartyPokemon(s32 pokemonId, s32 upgrade, s32 hits) {
+    s32 skillIndex;
 
-    mUnk_00 = a1;
-    if (a2 == 0) {
-        v1 = func_ov003_020e9b44(a1, 0);
+    mPokemonId = pokemonId;
+    if (upgrade == 0) {
+        skillIndex = FindAssistSkillIndex(pokemonId, 0);
     } else {
-        s32 v2 = gPokeParamTable.GetEntry(a1)->mSkillNumber;
-        v1 = func_ov003_020e9b44(a1, v2 + a2);
+        s32 skillNumber = gPokeParamTable.GetEntry(pokemonId)->mSkillNumber;
+        skillIndex = FindAssistSkillIndex(pokemonId, skillNumber + upgrade);
     }
-    mUnk_02 = v1;
-    mUnk_4f0 = gPokeParamTable.GetEntry(mUnk_00);
-    mUnk_4f4 = gCapturePokemonTable.GetEntry(mUnk_00);
-    mUnk_4f8 = gPokemonSkillTable.GetEntry(mUnk_02);
-    mUnk_04 = 0x100;
-    mUnk_27 = mUnk_4f4->mUnk_4d;
-    mUnk_12 = mUnk_13 = a3;
-    mUnk_15 = 0;
+    mSkillIndex = skillIndex;
+    mPokeParam = gPokeParamTable.GetEntry(mPokemonId);
+    mCaptureParam = gCapturePokemonTable.GetEntry(mPokemonId);
+    mSkillParam = gPokemonSkillTable.GetEntry(mSkillIndex);
+    mPower = 0x100;
+    mAttacksLeft = mCaptureParam->mUnk_4d;
+    mHitsLeft = mMaxHits = hits;
+    mIsPartnerAssist = FALSE;
 }
 
-void Unkov003_020ea56cV::func_ov003_020e9fa8(s32 a1, s32 a2, s32 a3, u8 a4) {
-    mUnk_00 = a1;
-    mUnk_02 = func_ov003_020e9b44(a1, a3);
-    mUnk_4f0 = gPokeParamTable.GetEntry(mUnk_00);
-    mUnk_4f4 = gCapturePokemonTable.GetEntry(mUnk_00);
-    mUnk_4f8 = gPokemonSkillTable.GetEntry(mUnk_02);
-    mUnk_27 = mUnk_4f4->mUnk_4d;
-    mUnk_04 = a2;
-    mUnk_13 = a4;
-    mUnk_12 = a4;
-    mUnk_15 = 1;
+void CapturePartyAssist::SetPartnerPokemon(s32 pokemonId, s32 power, s32 skillNumber, u8 hits) {
+    mPokemonId = pokemonId;
+    mSkillIndex = FindAssistSkillIndex(pokemonId, skillNumber);
+    mPokeParam = gPokeParamTable.GetEntry(mPokemonId);
+    mCaptureParam = gCapturePokemonTable.GetEntry(mPokemonId);
+    mSkillParam = gPokemonSkillTable.GetEntry(mSkillIndex);
+    mAttacksLeft = mCaptureParam->mUnk_4d;
+    mPower = power;
+    mMaxHits = hits;
+    mHitsLeft = hits;
+    mIsPartnerAssist = TRUE;
 }
 
-void Unkov003_020ea56cV::func_ov003_020ea02c(s32 a1, s32 a2, s32 a3, u8 a4) {
-    mUnk_00 = a1;
-    mUnk_02 = func_ov003_020e9b44(a1, a3);
-    mUnk_4f0 = gPokeParamTable.GetEntry(mUnk_00);
-    mUnk_4f4 = gCapturePokemonTable.GetEntry(mUnk_00);
-    mUnk_4f8 = gPokemonSkillTable.GetEntry(mUnk_02);
-    mUnk_27 = mUnk_4f4->mUnk_4d;
-    mUnk_04 = a2;
-    mUnk_13 = a4;
-    mUnk_12 = a4;
-    func_ov003_020ea1c8();
-    mUnk_15 = 1;
+void CapturePartyAssist::SetMultiPlayPokemon(s32 pokemonId, s32 power, s32 skillNumber, u8 hits) {
+    mPokemonId = pokemonId;
+    mSkillIndex = FindAssistSkillIndex(pokemonId, skillNumber);
+    mPokeParam = gPokeParamTable.GetEntry(mPokemonId);
+    mCaptureParam = gCapturePokemonTable.GetEntry(mPokemonId);
+    mSkillParam = gPokemonSkillTable.GetEntry(mSkillIndex);
+    mAttacksLeft = mCaptureParam->mUnk_4d;
+    mPower = power;
+    mMaxHits = hits;
+    mHitsLeft = hits;
+    RequestFiles();
+    mIsPartnerAssist = TRUE;
 }
 
-static inline BOOL func_ov003_020ea0b8_inline(s32 a1, s32 a2, s32 a3) {
+static inline BOOL BoostSkill_inline(s32 a1, s32 a2, s32 a3) {
     BOOL r = 0;
     if ((u32) a1 >= a2 && (u32) a1 < a3) {
         r = 1;
@@ -102,182 +102,182 @@ static inline BOOL func_ov003_020ea0b8_inline(s32 a1, s32 a2, s32 a3) {
     return r;
 }
 
-void Unkov003_020ea56cV::func_ov003_020ea0b8() {
-    struct Unk02042074 *v3;
-    s32 v4;
-    s32 v5;
-    struct Unk02042074 *v6;
+void CapturePartyAssist::BoostSkill() {
+    struct Unk02042074 *skill;
+    s32 key;
+    s32 boostedIndex;
+    struct Unk02042074 *boosted;
 
-    if (func_ov003_020ea0b8_inline(mUnk_22, 3, 4)) {
+    if (BoostSkill_inline(mState, CAPTURE_PARTY_ASSIST_STATE_ACTING, CAPTURE_PARTY_ASSIST_STATE_DONE)) {
         return;
     }
-    v3 = mUnk_4f8;
-    if (!v3) {
+    skill = mSkillParam;
+    if (!skill) {
         return;
     }
-    v4 = v3->mUnk_07;
-    if (v4 % 0xa != 5) {
+    key = skill->mUnk_07;
+    if (key % 0xa != 5) {
         return;
     }
-    v5 = func_ov003_020e9b44(mUnk_00, 6);
-    v6 = gPokemonSkillTable.GetEntry(v5);
-    if (!v6) {
+    boostedIndex = FindAssistSkillIndex(mPokemonId, 6);
+    boosted = gPokemonSkillTable.GetEntry(boostedIndex);
+    if (!boosted) {
         return;
     }
-    if (mUnk_f4->HasSkillFiles(v6->mUnk_00) != FALSE) {
-        mUnk_02 = v5;
-        mUnk_4f8 = v6;
-        mUnk_f4->ClearSkill();
-        mUnk_f4->LoadSkill(mUnk_4f8->mUnk_00);
+    if (mSkill->HasSkillFiles(boosted->mUnk_00) != FALSE) {
+        mSkillIndex = boostedIndex;
+        mSkillParam = boosted;
+        mSkill->ClearSkill();
+        mSkill->LoadSkill(mSkillParam->mUnk_00);
         return;
     }
-    if (v5 != 0x1cd) {
+    if (boostedIndex != 0x1cd) {
         return;
     }
-    mUnk_02 = v5;
-    mUnk_4f8 = v6;
-    mUnk_f4->ClearSkill();
-    mUnk_f4->mActorDataManage = &gCaptureActorDataManage;
-    mUnk_f4->LoadSkill(mUnk_4f8->mUnk_00);
+    mSkillIndex = boostedIndex;
+    mSkillParam = boosted;
+    mSkill->ClearSkill();
+    mSkill->mActorDataManage = &gCaptureActorDataManage;
+    mSkill->LoadSkill(mSkillParam->mUnk_00);
     mUnk_06 = mUnk_06 | 1;
 }
 
-void Unkov003_020ea56cV::func_ov003_020ea1c8() {
-    struct ActorData *v1;
-    struct Unk02042074 *v2;
+void CapturePartyAssist::RequestFiles() {
+    struct ActorData *shadowData;
+    struct Unk02042074 *skill;
 
-    v1 = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
+    shadowData = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
     if (gCurrentCaptureContext->IsSinglePlay() != 0) {
         gSoundManager.func_02022058();
         gHeaps.SetCurrent(3);
-        RequestActorData(&mUnk_4b4, mUnk_4f0->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
-        v2 = mUnk_4f8;
-        if (v2) {
-            mUnk_f4->SetSkill(v2->mUnk_00);
-            LoadCaptureSkillVram(&gCaptureBuffers.mAssistSkillVram, mUnk_f4);
-            mUnk_f4->mFlags |= SKILL_FLAG_SORT_LOWER;
-            mUnk_f4->CreateShadows(v1, 0xb, 0);
+        RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
+        skill = mSkillParam;
+        if (skill) {
+            mSkill->SetSkill(skill->mUnk_00);
+            LoadCaptureSkillVram(&gCaptureBuffers.mAssistSkillVram, mSkill);
+            mSkill->mFlags |= SKILL_FLAG_SORT_LOWER;
+            mSkill->CreateShadows(shadowData, 0xb, 0);
         }
     } else {
-        RequestActorData(&mUnk_4b4, mUnk_4f0->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
-        v2 = mUnk_4f8;
-        if (v2) {
-            mUnk_f4->LoadSkill(v2->mUnk_00);
-            mUnk_f4->mFlags |= SKILL_FLAG_SORT_LOWER;
-            mUnk_f4->CreateShadows(v1, 0xb, 0);
+        RequestActorData(&mActorDataManage, mPokeParam->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
+        skill = mSkillParam;
+        if (skill) {
+            mSkill->LoadSkill(skill->mUnk_00);
+            mSkill->mFlags |= SKILL_FLAG_SORT_LOWER;
+            mSkill->CreateShadows(shadowData, 0xb, 0);
         }
     }
-    mUnk_d4 = 0x5e0;
-    gBinaryFileLoadManage->Load(mUnk_d8, mUnk_d4, 0, 0);
-    mUnk_23 = 1;
-    mUnk_22 = 1;
+    mScriptFileId = 0x5e0;
+    gBinaryFileLoadManage->Load(mScript, mScriptFileId, NULL, 0);
+    mLoadState = CAPTURE_PARTY_ASSIST_LOAD_REQUESTED;
+    mState = CAPTURE_PARTY_ASSIST_STATE_LOADING;
 }
 
-s32 Unkov003_020ea56cV::func_ov003_020ea378() {
-    s32 v1;
-    ActorData *v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    ActorData *v7;
+BOOL CapturePartyAssist::UpdateLoading() {
+    s32 loadState;
+    ActorData *data;
+    BOOL isSkillReady;
+    s32 i;
+    BOOL isLoaded;
+    ActorData *effectData;
 
-    v1 = mUnk_23;
-    switch (v1) {
-        case 1:
-            if (mUnk_4b4.UpdateRequests() == 0) {
-                return 0;
+    loadState = mLoadState;
+    switch (loadState) {
+        case CAPTURE_PARTY_ASSIST_LOAD_REQUESTED:
+            if (mActorDataManage.UpdateRequests() == 0) {
+                return FALSE;
             }
-            v2 = mUnk_4b4.FindData(mUnk_4f0->mActorNumber + 0x6b7, 0x38, 0x4c);
-            if (v2 == 0) {
-                return 0;
+            data = mActorDataManage.FindData(mPokeParam->mActorNumber + 0x6b7, 0x38, 0x4c);
+            if (data == NULL) {
+                return FALSE;
             }
-            v3 = mUnk_f4->mLoadState == SKILL_LOAD_READY;
-            if (v3 == 0) {
-                return 0;
+            isSkillReady = mSkill->mLoadState == SKILL_LOAD_READY;
+            if (isSkillReady == FALSE) {
+                return FALSE;
             }
-            v4 = 0;
+            i = 0;
             do {
-                v6 = mUnk_d8[v4].mFileLoadState == 5;
-                if (v6 == 0) {
-                    return 0;
+                isLoaded = mScript[i].mFileLoadState == 5;
+                if (isLoaded == FALSE) {
+                    return FALSE;
                 }
-                v4++;
-            } while (v4 < 1);
+                i++;
+            } while (i < 1);
             if (gCurrentCaptureContext->IsSinglePlay() != 0) {
-                mUnk_f8.SetData(v2, gCaptureBuffers.mAssistVram.mVramBlock);
+                mActor.SetData(data, gCaptureBuffers.mAssistVram.mVramBlock);
             } else {
-                mUnk_f8.SetData(v2, 0);
+                mActor.SetData(data, NULL);
             }
-            mUnk_2c = mUnk_d8->GetScriptBlock();
-            mUnk_30.Reset();
-            v7 = gCaptureActorDataManage.FindData(0x18e3, 1, 0x45);
-            if (v7 != 0) {
-                mUnk_2e0.SetData(v7, 0);
+            mScriptBlock = mScript->GetScriptBlock();
+            mScriptRunner.Reset();
+            effectData = gCaptureActorDataManage.FindData(0x18e3, 1, 0x45);
+            if (effectData != NULL) {
+                mExitEffect.SetData(effectData, NULL);
             }
-            mUnk_23 = 2;
-            return 1;
-        case 2:
-            return 1;
-        case 0:
+            mLoadState = CAPTURE_PARTY_ASSIST_LOAD_READY;
+            return TRUE;
+        case CAPTURE_PARTY_ASSIST_LOAD_READY:
+            return TRUE;
+        case CAPTURE_PARTY_ASSIST_LOAD_NONE:
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-void Unkov003_020ea56cV::func_ov003_020ea4ec() {
-    struct ActorData *v1;
-    CPokemonSkill *v2;
+void CapturePartyAssist::UnloadFiles() {
+    struct ActorData *data;
+    CPokemonSkill *skill;
 
-    mUnk_4b4.CancelRequests();
-    mUnk_d8->Unload();
+    mActorDataManage.CancelRequests();
+    mScript->Unload();
     mUnk_f0 = 0;
-    v1 = mUnk_f8.mData;
-    if (v1 != 0) {
-        mUnk_4b4.DeleteData(v1);
-        mUnk_f8.SetData(0, 0);
+    data = mActor.mData;
+    if (data != NULL) {
+        mActorDataManage.DeleteData(data);
+        mActor.SetData(NULL, NULL);
     }
-    v2 = mUnk_f4;
-    if (v2 && v2->mActorDataManage == &mUnk_4b4) {
-        v2->DeleteSkillFiles();
+    skill = mSkill;
+    if (skill && skill->mActorDataManage == &mActorDataManage) {
+        skill->DeleteSkillFiles();
     }
-    mUnk_4b4.DeleteAllData();
+    mActorDataManage.DeleteAllData();
 }
 
-void Unkov003_020ea56cV::func_ov003_020ea56c(s32 a1) {
-    struct UnkS32x4 v1;
+void CapturePartyAssist::Update(s32 frames) {
+    struct UnkS32x4 area;
 
-    if (mUnk_22 == 0) {
+    if (mState == CAPTURE_PARTY_ASSIST_STATE_INACTIVE) {
         return;
     }
-    if (mUnk_2dc) {
-        mUnk_2dc->Update(a1);
+    if (mEntryActor) {
+        mEntryActor->Update(frames);
     }
-    mUnk_f8.Update(a1);
-    if (mUnk_f4) {
-        mUnk_f4->Update(a1);
-        v1.mUnk_00 = -0x40000;
-        v1.mUnk_04 = -0x40000;
-        v1.mUnk_08 = 0x180000;
-        v1.mUnk_0c = 0x180000;
-        mUnk_f4->RemoveEffectsOutside(&v1);
+    mActor.Update(frames);
+    if (mSkill) {
+        mSkill->Update(frames);
+        area.mUnk_00 = -0x40000;
+        area.mUnk_04 = -0x40000;
+        area.mUnk_08 = 0x180000;
+        area.mUnk_0c = 0x180000;
+        mSkill->RemoveEffectsOutside(&area);
     }
-    func_ov003_020eb088();
+    UpdateRecovery();
     gTouchInput.GetTouchPanel();
-    switch (mUnk_22) {
-        case 1:
-            if (func_ov003_020ea378() == 0) {
+    switch (mState) {
+        case CAPTURE_PARTY_ASSIST_STATE_LOADING:
+            if (UpdateLoading() == FALSE) {
                 return;
             }
-            mUnk_f8.mUnk_1d4.mUnk_08 = mUnk_4f4->mUnk_44 >> 1 << 0xc;
-            mUnk_f8.mUnk_1e0 = 0;
-            mUnk_22 = 2;
+            mActor.mUnk_1d4.mUnk_08 = mCaptureParam->mUnk_44 >> 1 << 0xc;
+            mActor.mUnk_1e0 = 0;
+            mState = CAPTURE_PARTY_ASSIST_STATE_LOADED;
             break;
-        case 3:
-            func_ov003_020ea688(a1);
+        case CAPTURE_PARTY_ASSIST_STATE_ACTING:
+            UpdateAct(frames);
             break;
-        case 0:
-        case 2:
-        case 4:
+        case CAPTURE_PARTY_ASSIST_STATE_INACTIVE:
+        case CAPTURE_PARTY_ASSIST_STATE_LOADED:
+        case CAPTURE_PARTY_ASSIST_STATE_DONE:
         default:
             break;
     }

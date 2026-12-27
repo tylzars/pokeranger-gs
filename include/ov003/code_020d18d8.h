@@ -18,7 +18,7 @@ extern struct UnkS32x3 gCaptureActorDataList[];
 extern class CCapturePokemonSkillActorDataManage gCapturePokemonSkillActorDataManage;
 extern class CCaptureBeforeEventActorDataManage gCaptureBeforeEventActorDataManage;
 extern class CCaptureUpper gCaptureUpper;
-extern class Unkov003_020e9210 data_ov003_0211e658;
+extern class PokeAssistTable gPokeAssistTable;
 extern s32 data_ov003_02122160;
 extern class CCapturePokemon *data_ov003_02122164;
 
@@ -42,7 +42,7 @@ class CPokemonSkill;
 class CCaptureContext;
 struct CapturePichuSupportControl;
 class CCapturePlayer;
-struct Unkov003_020ea56cV;
+struct CapturePartyAssist;
 struct CaptureStylerPoint;
 class CCapturePlayer;
 struct PokeAssistData;
@@ -122,7 +122,7 @@ struct CapturePlayerManage {
     /* 01a */ u16 mChargeBlockTimer;
     /* 01c */ u8 mHostPlayerIndex;
     /* 01d */ u8 pad_1d[0x3];
-    /* 020 */ struct Unkov003_020e461c *mDeltaManage;
+    /* 020 */ struct CaptureDeltaManage *mDeltaManage;
 };
 
 extern struct CaptureParentSnapshot gCaptureParentSnapshot;
@@ -144,7 +144,7 @@ struct Unkov003_020d32dcZ;
 struct Unk02057ec8D;
 struct Unk02057ec8E;
 struct LineSegment;
-struct Unkov003_020e7934C;
+struct ActorDataView;
 struct CapturePokemonSkillManage;
 
 struct Vec2;
@@ -196,7 +196,7 @@ public:
     /* 1c */ s32 mSin;
     /* 20 */ s32 mCos;
     /* 24 */ BOOL mIsClosed;
-    /* 28 */ struct Unkov003_020e7934C *mActorData;
+    /* 28 */ struct ActorDataView *mActorData;
 };
 
 struct Unkov003_020d32dcZ {

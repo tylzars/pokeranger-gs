@@ -111,8 +111,8 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     gCapturePlayerManage->Init(1, TRUE, this);
     gCapturePokemonTable.Init();
     gCapturePokemonTable.Load(1);
-    data_ov003_0211e658.func_ov003_020e9210();
-    data_ov003_0211e658.func_ov003_020e921c();
+    gPokeAssistTable.Clear();
+    gPokeAssistTable.Init();
     mUnk_388.func_ov003_021176e4();
 }
 

@@ -24,152 +24,153 @@
 #include "ov003/code_020d9970.h"
 #include "ov003/code_021198c8.h"
 
-void Unkov003_020ea56cV::func_ov003_020ead48(struct Unkov003_020eb7c4 *a1, s32 a2) {
-    mUnk_08 = a1->mUnk_00;
-    mUnk_0c = a1->mUnk_04;
-    mUnk_10 = a2;
-    mUnk_f8.SetPositionXY(mUnk_08, mUnk_0c);
-    mUnk_f8.SetFacingAngle(mUnk_10);
+void CapturePartyAssist::SetPosition(struct Unkov003_020eb7c4 *assistManage, s32 angle) {
+    mX = assistManage->mUnk_00;
+    mY = assistManage->mUnk_04;
+    mAngle = angle;
+    mActor.SetPositionXY(mX, mY);
+    mActor.SetFacingAngle(mAngle);
 }
 
-void Unkov003_020ea56cV::func_ov003_020ead8c() {
-    mUnk_4f0 = gPokeParamTable.GetEntry(mUnk_00);
-    mUnk_4f4 = gCapturePokemonTable.GetEntry(mUnk_00);
-    mUnk_4f8 = gPokemonSkillTable.GetEntry(mUnk_02);
-    mUnk_27 = mUnk_4f4->mUnk_4d;
+void CapturePartyAssist::ResetParams() {
+    mPokeParam = gPokeParamTable.GetEntry(mPokemonId);
+    mCaptureParam = gCapturePokemonTable.GetEntry(mPokemonId);
+    mSkillParam = gPokemonSkillTable.GetEntry(mSkillIndex);
+    mAttacksLeft = mCaptureParam->mUnk_4d;
 }
 
-void Unkov003_020ea56cV::func_ov003_020eade0() {
-    mUnk_22 = 4;
+void CapturePartyAssist::Finish() {
+    mState = CAPTURE_PARTY_ASSIST_STATE_DONE;
 }
 
-void Unkov003_020ea56cV::func_ov003_020eadec(struct Unkov003_020eb7c4 *a1, s32 a2, CActor *a3) {
-    mUnk_2dc = a3;
-    mUnk_08 = a1->mUnk_00;
-    mUnk_0c = a1->mUnk_04;
-    mUnk_10 = a2;
-    mUnk_f8.SetPositionXY(mUnk_08, mUnk_0c);
-    mUnk_f8.SetFacingAngle(mUnk_10);
-    mUnk_f8.func_ov003_020f8dd4(0, 0);
-    mUnk_f8.mUnk_1e0 = 1;
-    func_ov003_020eae54();
+void CapturePartyAssist::Enter(struct Unkov003_020eb7c4 *assistManage, s32 angle, CActor *entryActor) {
+    mEntryActor = entryActor;
+    mX = assistManage->mUnk_00;
+    mY = assistManage->mUnk_04;
+    mAngle = angle;
+    mActor.SetPositionXY(mX, mY);
+    mActor.SetFacingAngle(mAngle);
+    mActor.func_ov003_020f8dd4(0, 0);
+    mActor.mUnk_1e0 = 1;
+    StartAct();
 }
 
-void Unkov003_020ea56cV::func_ov003_020eae54() {
-    mUnk_2dc->mAlpha = 0x1f;
-    mUnk_f8.SetAnim(8, 1);
-    mUnk_f8.SetFacingAngle(mUnk_10);
-    mUnk_f8.mAlpha = 0x1f;
-    gSoundManager.StartStreamTwin(mUnk_4f0->mBrowserNumber, 0x40);
-    mUnk_26 = 1;
-    mUnk_24 = 0x3c;
-    mUnk_14 = 0;
-    mUnk_22 = 3;
-    mUnk_28 = 0;
+void CapturePartyAssist::StartAct() {
+    mEntryActor->mAlpha = 0x1f;
+    mActor.SetAnim(8, 1);
+    mActor.SetFacingAngle(mAngle);
+    mActor.mAlpha = 0x1f;
+    gSoundManager.StartStreamTwin(mPokeParam->mBrowserNumber, 0x40);
+    mActStep = CAPTURE_PARTY_ASSIST_ACT_APPEAR;
+    mTimer = 0x3c;
+    mHitBlockTimer = 0;
+    mState = CAPTURE_PARTY_ASSIST_STATE_ACTING;
+    mShowsEntryActor = FALSE;
 }
 
-void Unkov003_020ea56cV::func_ov003_020eaed4() {
-    CPokemonSkill *v1;
+void CapturePartyAssist::StartHitLeave() {
+    CPokemonSkill *skill;
 
-    if ((u32) ((mUnk_26 + 0xfb) & 0xff) <= 1) {
+// already in the hit jump or hit flee step
+    if ((u32) ((mActStep + 0xfb) & 0xff) <= 1) {
         return;
     }
-    mUnk_24 = 0x32;
-    gSoundManager.StartStreamTwin(mUnk_4f0->mBrowserNumber, 0x40);
-    mUnk_2dc->mHeightMotion.StartJump(0x14000, 0x1e, 0);
-    mUnk_2e0.SetAnim(1, 1);
-    mUnk_26 = 5;
-    mUnk_28 = 1;
-    v1 = mUnk_f4;
-    if (!v1) {
+    mTimer = 0x32;
+    gSoundManager.StartStreamTwin(mPokeParam->mBrowserNumber, 0x40);
+    mEntryActor->mHeightMotion.StartJump(0x14000, 0x1e, 0);
+    mExitEffect.SetAnim(1, 1);
+    mActStep = CAPTURE_PARTY_ASSIST_ACT_HIT_JUMP;
+    mShowsEntryActor = TRUE;
+    skill = mSkill;
+    if (!skill) {
         return;
     }
-    v1->Stop();
+    skill->Stop();
 }
 
-void Unkov003_020ea56cV::func_ov003_020eaf6c() {
-    mUnk_28 = 0;
-    mUnk_2dc = 0;
-    mUnk_f8.SetPositionXY(0, 0xf0000);
-    mUnk_22 = 0;
+void CapturePartyAssist::Hide() {
+    mShowsEntryActor = FALSE;
+    mEntryActor = NULL;
+    mActor.SetPositionXY(0, 0xf0000);
+    mState = CAPTURE_PARTY_ASSIST_STATE_INACTIVE;
 }
 
-void Unkov003_020ea56cV::func_ov003_020eafa0() {
-    mUnk_2dc = 0;
-    mUnk_f8.SetPositionXY(0, 0xf0000);
+void CapturePartyAssist::Dismiss() {
+    mEntryActor = NULL;
+    mActor.SetPositionXY(0, 0xf0000);
     if (gCurrentCaptureContext->IsSinglePlay()) {
-        func_ov003_020ea4ec();
+        UnloadFiles();
         gHeaps.NopHeapSet(3);
         gHeaps.SetCurrent(2);
     }
-    mUnk_22 = 0;
+    mState = CAPTURE_PARTY_ASSIST_STATE_INACTIVE;
 }
 
-void Unkov003_020ea56cV::func_ov003_020eb00c() {
-    CActor *v1;
-    CPokemonSkill *v2;
+void CapturePartyAssist::Draw() {
+    CActor *actor;
+    CPokemonSkill *skill;
 
-    if (mUnk_22 == 0) {
+    if (mState == CAPTURE_PARTY_ASSIST_STATE_INACTIVE) {
         return;
     }
-    if (mUnk_28 == 0) {
-        v1 = &mUnk_f8;
+    if (mShowsEntryActor == FALSE) {
+        actor = &mActor;
     } else {
-        v1 = mUnk_2dc;
-        if (!v1) {
-            v1 = &mUnk_f8;
+        actor = mEntryActor;
+        if (!actor) {
+            actor = &mActor;
         }
     }
-    v1->Draw();
-    v2 = mUnk_f4;
-    if (v2) {
-        if (v2->mIsRunning != FALSE) {
-            v2->Draw();
+    actor->Draw();
+    skill = mSkill;
+    if (skill) {
+        if (skill->mIsRunning != FALSE) {
+            skill->Draw();
         }
     }
-    if (mUnk_26 < 5) {
+    if (mActStep < CAPTURE_PARTY_ASSIST_ACT_HIT_JUMP) {
         return;
     }
-    mUnk_2e0.Draw();
+    mExitEffect.Draw();
 }
 
-s32 Unkov003_020ea56cV::func_ov003_020eb088() {
-    struct Unk02042074 *v1;
-    s32 v2;
-    CPokemonSkill *v3;
-    s32 v4;
-    struct CapturePlayerManage *v5;
-    CCapturePlayer *v6;
-    s32 v7;
+BOOL CapturePartyAssist::UpdateRecovery() {
+    struct Unk02042074 *skillParam;
+    s32 assistKind;
+    CPokemonSkill *skill;
+    s32 i;
+    struct CapturePlayerManage *playerManage;
+    CCapturePlayer *player;
+    s32 key;
 
-    v1 = mUnk_4f8;
-    v2 = v1->mUnk_06;
-    u8 v8[6] = {0, 1, 2, 3, 4, 7};
-    if (v2 != 0x11) {
-        return 0;
+    skillParam = mSkillParam;
+    assistKind = skillParam->mUnk_06;
+    u8 amounts[6] = {0, 1, 2, 3, 4, 7};
+    if (assistKind != POKE_ASSIST_RECOVER) {
+        return FALSE;
     }
-    v3 = mUnk_f4;
-    if (!v3) {
-        return 0;
+    skill = mSkill;
+    if (!skill) {
+        return FALSE;
     }
-    if (v3->mIsRunning != FALSE && (v3->mEventBits & SKILL_EVENT_LAUNCHED) != 0) {
-        v4 = 0;
-        v5 = gCapturePlayerManage;
+    if (skill->mIsRunning != FALSE && (skill->mEventBits & SKILL_EVENT_LAUNCHED) != 0) {
+        i = 0;
+        playerManage = gCapturePlayerManage;
         while (TRUE) {
-            v6 = v5->mPlayers[v4];
-            if (!v6 || v6->mKind != 1) {
-                v4++;
-                if (v4 < 4) {
+            player = playerManage->mPlayers[i];
+            if (!player || player->mKind != 1) {
+                i++;
+                if (i < 4) {
                     continue;
                 }
-                v6 = 0;
+                player = NULL;
                 break;
             }
             break;
         }
-        v7 = v1->mUnk_07;
-        v6->RecoverGauge(v8[v7], 0, v7);
-        return 1;
+        key = skillParam->mUnk_07;
+        player->RecoverGauge(amounts[key], 0, key);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

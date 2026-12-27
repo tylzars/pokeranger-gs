@@ -8,6 +8,6 @@ class CCaptureContext;
 struct CaptureCommand;
 class CCapturePlayer;
 class CCapturePlayer;
-struct Unkov003_020e461c;
+struct CaptureDeltaManage;
 
 s32 IsHitCheckSkipped(void);

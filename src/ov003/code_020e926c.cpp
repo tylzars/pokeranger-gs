@@ -44,179 +44,179 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-Unkov003_020e92ac::Unkov003_020e92ac() {
+CapturePokeAssistManage::CapturePokeAssistManage() {
 
-    for (s32 v1 = 0; v1 < 7; v1++) {
-        mUnk_c1c[v1] = 0;
-        mUnk_c38[v1] = 0;
+    for (s32 i = 0; i < 7; i++) {
+        mAssists[i] = NULL;
+        mUnk_c38[i] = NULL;
     }
-    mUnk_c54 = 0;
-    mUnk_c58 = 0;
-    mUnk_c68 = 0;
+    mActiveAssist = NULL;
+    mAssistCount = 0;
+    mPlayer = NULL;
 }
 
-Unkov003_020e92ac::~Unkov003_020e92ac() {
-    func_ov003_020e92f4();
+CapturePokeAssistManage::~CapturePokeAssistManage() {
+    Release();
 }
 
-void Unkov003_020e92ac::func_ov003_020e92c8(CCapturePlayer *a1) {
-    func_ov003_020e92f4();
-    mUnk_c68 = a1;
-    mUnk_c60 = 0;
+void CapturePokeAssistManage::Init(CCapturePlayer *player) {
+    Release();
+    mPlayer = player;
+    mIsFadeInPending = FALSE;
     mUnk_c64 = 0;
-    func_ov003_020e9860();
+    InitActors();
 }
 
-void Unkov003_020e92ac::func_ov003_020e92f4() {
-    CCapturePokeAssist *v1;
-    s32 v2;
-    CCapturePokeAssist *v3;
-    CCapturePokeAssist *v4;
+void CapturePokeAssistManage::Release() {
+    CCapturePokeAssist *active;
+    s32 i;
+    CCapturePokeAssist *assist;
+    CCapturePokeAssist *other;
 
-    v1 = mUnk_c54;
-    if (v1) {
-        v1->func_v6();
+    active = mActiveAssist;
+    if (active) {
+        active->Stop();
     }
-    for (v2 = 0; v2 < 7; v2++) {
-        v3 = mUnk_c1c[v2];
-        if (v3) {
-            delete v3;
-            mUnk_c1c[v2] = 0;
+    for (i = 0; i < 7; i++) {
+        assist = mAssists[i];
+        if (assist) {
+            delete assist;
+            mAssists[i] = NULL;
         }
-        v4 = mUnk_c38[v2];
-        if (v4) {
-            delete v4;
-            mUnk_c38[v2] = 0;
+        other = mUnk_c38[i];
+        if (other) {
+            delete other;
+            mUnk_c38[i] = NULL;
         }
     }
-    mUnk_c54 = 0;
-    mUnk_c58 = 0;
-    mUnk_c5c = 0;
-    func_ov003_020e9890();
+    mActiveAssist = NULL;
+    mAssistCount = 0;
+    mTimer = 0;
+    ReleaseActors();
 }
 
-s32 Unkov003_020e92ac::func_ov003_020e93ac(s32 a1) {
-    CCapturePokeAssist *v1;
-    s32 v2;
-    s32 v3;
-    CCapturePokeAssist *v4;
-    CCapturePokeAssist *v5;
-    s32 v6;
+s32 CapturePokeAssistManage::Update(s32 frames) {
+    CCapturePokeAssist *active;
+    s32 result;
+    s32 timeLeft;
+    CCapturePokeAssist *ended;
+    CCapturePokeAssist *released;
+    BOOL skipActors;
 
-    v1 = mUnk_c54;
-    v2 = 0;
-    if (v1) {
-        v2 = v1->func_v7(a1);
-        v3 = mUnk_c5c - a1;
-        mUnk_c5c = v3;
-        if (v3 <= 0) {
-            v4 = mUnk_c54;
-            v4->func_v6();
-            v5 = mUnk_c54;
-            v5->func_v3();
-            mUnk_c54 = 0;
-            if (mUnk_c68->mKind == 1) {
-                mUnk_c60 = 1;
+    active = mActiveAssist;
+    result = 0;
+    if (active) {
+        result = active->Update(frames);
+        timeLeft = mTimer - frames;
+        mTimer = timeLeft;
+        if (timeLeft <= 0) {
+            ended = mActiveAssist;
+            ended->Stop();
+            released = mActiveAssist;
+            released->Release();
+            mActiveAssist = NULL;
+            if (mPlayer->mKind == 1) {
+                mIsFadeInPending = TRUE;
                 gScreenFaders.StartFadeOut(0, 5, 2);
             }
         }
     }
-    if (mUnk_c60 == 1 && gScreenFaders.IsFading(0) == 0) {
+    if (mIsFadeInPending == TRUE && gScreenFaders.IsFading(0) == 0) {
         gScreenFaders.StartFadeIn(0, 5, 2);
-        mUnk_c60 = 0;
+        mIsFadeInPending = FALSE;
     }
-    v6 = mUnk_c64 == 1;
-    func_ov003_020e98b8(a1, v6);
-    return v2;
+    skipActors = mUnk_c64 == 1;
+    UpdateActors(frames, skipActors);
+    return result;
 }
 
-void Unkov003_020e92ac::func_ov003_020e94a0() {
-    CCapturePokeAssist *v1;
+void CapturePokeAssistManage::Draw() {
+    CCapturePokeAssist *active;
 
     if (mUnk_c64 == 1) {
-        func_ov003_020e9924();
+        DrawIcons();
     }
-    v1 = mUnk_c54;
-    if (!v1) {
+    active = mActiveAssist;
+    if (!active) {
         return;
     }
-    v1->func_v8();
+    active->Draw();
 }
 
-CCapturePokeAssistMaelstrom *Unkov003_020e92ac::func_ov003_020e94d4(s32 a1, s32 a2) {
-    CCapturePokeAssistMaelstrom *v1;
-    s32 v5;
+CCapturePokeAssistMaelstrom *CapturePokeAssistManage::AddAssist(s32 kind, s32 cost) {
+    CCapturePokeAssistMaelstrom *assist;
+    s32 count;
 
-    v1 = 0;
-    if (a1 == 6) {
-        v1 = new CCapturePokeAssistMaelstrom;
-        v1->func_v2();
+    assist = NULL;
+    if (kind == CAPTURE_POKE_ASSIST_MAELSTROM) {
+        assist = new CCapturePokeAssistMaelstrom;
+        assist->Setup();
     }
-    if (!v1) {
-        return 0;
+    if (!assist) {
+        return NULL;
     }
-    v1->mUnk_10 = mUnk_c68;
-    v1->mUnk_04 = a2;
-    v1->func_ov003_020e9238();
-    v5 = mUnk_c58;
-    mUnk_c58 = v5 + 1;
-    mUnk_c1c[v5] = v1;
-    return v1;
+    assist->mPlayer = mPlayer;
+    assist->mGaugeCost = cost;
+    assist->InitData();
+    count = mAssistCount;
+    mAssistCount = count + 1;
+    mAssists[count] = assist;
+    return assist;
 }
 
-inline void Unkov003_020e92ac::func_ov003_020e9580_set(s32 i) {
-    if (mUnk_c54) {
-        mUnk_c54->func_v6();
-        if (mUnk_c54 != mUnk_c1c[i]) {
-            mUnk_c54->func_v3();
-            mUnk_c54 = mUnk_c1c[i];
-            mUnk_c54->func_v2();
+inline void CapturePokeAssistManage::SetActiveAssist(s32 i) {
+    if (mActiveAssist) {
+        mActiveAssist->Stop();
+        if (mActiveAssist != mAssists[i]) {
+            mActiveAssist->Release();
+            mActiveAssist = mAssists[i];
+            mActiveAssist->Setup();
         }
     } else {
-        mUnk_c54 = mUnk_c1c[i];
-        mUnk_c54->func_v2();
+        mActiveAssist = mAssists[i];
+        mActiveAssist->Setup();
     }
 }
 
-s32 Unkov003_020e92ac::func_ov003_020e9580(s32 a1) {
-    func_ov003_020e9580_set(a1);
-    mUnk_c54->func_v5();
-    CCapturePlayer *o = mUnk_c68;
-    const struct PokeAssistData *d = mUnk_c54->mUnk_54;
-    if (o->mKind == 1) {
-        s32 n = mUnk_c54->mUnk_04;
-        mUnk_c68->StoreSecondGaugeValue((u8) (s8) (o->GetSecondGaugeValue() - n));
-        CPlayerGauge *g = gPlayerGauge;
-        SetSecondGaugeValue(g, mUnk_c68->GetSecondGaugeValue());
+BOOL CapturePokeAssistManage::StartAssist(s32 index) {
+    SetActiveAssist(index);
+    mActiveAssist->Start();
+    CCapturePlayer *player = mPlayer;
+    const struct PokeAssistData *data = mActiveAssist->mData;
+    if (player->mKind == 1) {
+        s32 cost = mActiveAssist->mGaugeCost;
+        mPlayer->StoreSecondGaugeValue((u8) (s8) (player->GetSecondGaugeValue() - cost));
+        CPlayerGauge *gauge = gPlayerGauge;
+        SetSecondGaugeValue(gauge, mPlayer->GetSecondGaugeValue());
     }
-    mUnk_c5c = d->mDurationSeconds * 0x3c;
-    s32 tbl[3] = {0x1000, 0x1333, 0x1666};
-    mUnk_c5c = mUnk_c5c * tbl[mUnk_c68->mAssistTimeUpgrade] >> 0xc;
-    return 1;
+    mTimer = data->mDurationSeconds * 0x3c;
+    s32 timeRates[3] = {0x1000, 0x1333, 0x1666};
+    mTimer = mTimer * timeRates[mPlayer->mAssistTimeUpgrade] >> 0xc;
+    return TRUE;
 }
 
-void Unkov003_020e92ac::func_ov003_020e96cc() {
-    CCapturePokeAssist *v1;
-    CCapturePokeAssist *v2;
+void CapturePokeAssistManage::EndAssist() {
+    CCapturePokeAssist *active;
+    CCapturePokeAssist *released;
 
-    mUnk_c60 = 0;
-    if (!mUnk_c54) {
+    mIsFadeInPending = FALSE;
+    if (!mActiveAssist) {
         return;
     }
-    mUnk_c5c = 0;
-    v1 = mUnk_c54;
-    v1->func_v6();
-    v2 = mUnk_c54;
-    v2->func_v3();
-    mUnk_c54 = 0;
+    mTimer = 0;
+    active = mActiveAssist;
+    active->Stop();
+    released = mActiveAssist;
+    released->Release();
+    mActiveAssist = NULL;
 }
 
-s32 Unkov003_020e92ac::func_ov003_020e9718() {
-    CCapturePokeAssist *v1;
+s32 CapturePokeAssistManage::GetActiveKind() {
+    CCapturePokeAssist *active;
 
-    v1 = mUnk_c54;
-    if (v1 == 0) {
+    active = mActiveAssist;
+    if (active == NULL) {
         return 0;
     }
-    return v1->func_v10();
+    return active->GetKind();
 }

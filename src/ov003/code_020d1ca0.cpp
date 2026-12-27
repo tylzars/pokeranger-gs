@@ -154,8 +154,8 @@ void CCaptureContext::InitResources() {
     }
     gCapturePokemonTable.Init();
     gCapturePokemonTable.Load(IsSinglePlay());
-    data_ov003_0211e658.func_ov003_020e9210();
-    data_ov003_0211e658.func_ov003_020e921c();
+    gPokeAssistTable.Clear();
+    gPokeAssistTable.Init();
     gPokemonSkillTable.NopPokemonSkillTable();
     gPokemonSkillTable.Load();
     gCaptureBuffers.ClearSkillVram();

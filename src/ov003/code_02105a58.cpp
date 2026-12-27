@@ -429,7 +429,7 @@ void CSkyCaptureState::func_ov003_021065f4(CSkyContext *a1) {
     if (v3 != 0) {
         return;
     }
-    v4 = v1->mPokeAssist.mUnk_c54 != 0;
+    v4 = v1->mPokeAssist.mActiveAssist != 0;
     if (v4 != 0) {
         return;
     }

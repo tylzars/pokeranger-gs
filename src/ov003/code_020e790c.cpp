@@ -46,9 +46,9 @@
 #include "main/code_020528fc.h"
 #include "ov003/code_021198c8.h"
 
-s32 CCaptureDeltaLine::func_v2(s32 a1, Vec2 *a2) {
+s32 CCaptureDeltaLine::func_v2(s32 depth, Vec2 *view) {
     G3_RestoreMtx(0);
-    G3_Translate(0, 0, a1 + 1);
+    G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
@@ -57,496 +57,496 @@ static inline void func_ov003_020e7934_inline2(u32 a, int f) {
     reg_G3_TEXPLTT_BASE = a >> s;
 }
 
-void CCaptureDeltaLine::func_v3(IDrawableListener *a1) {
-    s32 v1;
-    s32 v2;
-    struct Unkov003_020e7934G *v3;
-    struct Vec2 *v4;
-    s32 v7;
-    s32 v6;
+void CCaptureDeltaLine::func_v3(IDrawableListener *listener) {
+    s32 halfWidth;
+    s32 paletteIndex;
+    struct TextureView *texture;
+    struct Vec2 *palette;
+    s32 offsetX;
+    s32 offsetY;
 
-    v1 = 2;
-    v2 = 2;
+    halfWidth = 2;
+    paletteIndex = 2;
     if (mIsClosed == TRUE) {
-        v1 = 4;
-        v2 = 3;
+        halfWidth = 4;
+        paletteIndex = 3;
     }
-    v3 = func_ov003_020e7934_inline(mActorData, 0);
-    v4 = mActorData->mUnk_18;
-    reg_G3_TEXIMAGE_PARAM = (u16) v3->mUnk_0c & -0xe0000001 | (v3->mUnk_04 << 0x1a) | 0x1200000 | 0x20000000;
-    func_ov003_020e7934_inline2((u16) v4->mY * 8 + (v2 << 5), v4->mX);
+    texture = func_ov003_020e7934_inline(mActorData, 0);
+    palette = mActorData->mPalette;
+    reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & -0xe0000001 | (texture->mFormat << 0x1a) | 0x1200000 | 0x20000000;
+    func_ov003_020e7934_inline2((u16) palette->mY * 8 + (paletteIndex << 5), palette->mX);
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     G3_Begin(1);
     G3_Color(0x7fff);
-    v7 = mSin * v1;
-    v6 = mCos * v1;
+    offsetX = mSin * halfWidth;
+    offsetY = mCos * halfWidth;
     reg_G3_TEXCOORD = 0;
-    G3_Vtx(mStart.mX + v7 >> 0xc, mStart.mY - v6 >> 0xc, 0);
+    G3_Vtx(mStart.mX + offsetX >> 0xc, mStart.mY - offsetY >> 0xc, 0);
     reg_G3_TEXCOORD = 0x1f0;
-    G3_VtxXY(mStart.mX - v7 >> 0xc, mStart.mY + v6 >> 0xc);
+    G3_VtxXY(mStart.mX - offsetX >> 0xc, mStart.mY + offsetY >> 0xc);
     reg_G3_TEXCOORD = 0x1f001f0;
-    G3_VtxXY(mEndX - v7 >> 0xc, mEndY + v6 >> 0xc);
+    G3_VtxXY(mEndX - offsetX >> 0xc, mEndY + offsetY >> 0xc);
     reg_G3_TEXCOORD = 0x1f00000;
-    G3_VtxXY(mEndX + v7 >> 0xc, mEndY - v6 >> 0xc);
+    G3_VtxXY(mEndX + offsetX >> 0xc, mEndY - offsetY >> 0xc);
     G3_End();
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-s32 CCaptureDeltaLine::SetEnds(Vec2 *a1, Vec2 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 CCaptureDeltaLine::SetEnds(Vec2 *start, Vec2 *end) {
+    s32 endY;
+    s32 angleIndex;
+    s32 cosine;
 
-    mStart.mX = a1->mX;
-    mStart.mY = a1->mY;
-    mEndX = a2->mX;
-    v1 = a2->mY;
-    mEndY = v1;
-    v2 = FX_Atan2Idx(v1 - mStart.mY, mEndX - mStart.mX) >> 4 << 1;
-    mSin = FX_SinCosTable_[v2];
-    mCos = v3 = FX_SinCosTable_[v2 + 1];
-    return v3;
+    mStart.mX = start->mX;
+    mStart.mY = start->mY;
+    mEndX = end->mX;
+    endY = end->mY;
+    mEndY = endY;
+    angleIndex = FX_Atan2Idx(endY - mStart.mY, mEndX - mStart.mX) >> 4 << 1;
+    mSin = FX_SinCosTable_[angleIndex];
+    mCos = cosine = FX_SinCosTable_[angleIndex + 1];
+    return cosine;
 }
 
-void CCaptureDeltaPolygon::func_ov003_020e7bac(Vec2 *a1, s32 a2) {
-    s32 v1;
-    struct UnkS32x4 v2;
-    struct UnkS32x4 v3;
+void CCaptureDeltaPolygon::Setup(Vec2 *corners, s32 count) {
+    s32 i;
+    struct UnkS32x4 first;
+    struct UnkS32x4 second;
 
-    mUnk_3c = a2;
-    mUnk_0c = mUnk_10 = v1 = 0;
-    for (; v1 < a2; v1++) {
-        mUnk_1c[v1] = a1[v1];
-        mUnk_0c += mUnk_1c[v1].mX;
-        mUnk_10 += mUnk_1c[v1].mY;
+    mCornerCount = count;
+    mCenterX = mCenterY = i = 0;
+    for (; i < count; i++) {
+        mCorners[i] = corners[i];
+        mCenterX += mCorners[i].mX;
+        mCenterY += mCorners[i].mY;
     }
-    mUnk_0c = mUnk_0c / a2;
-    mUnk_10 = mUnk_10 / a2;
-    for (v1 = 0; v1 < a2; v1++) {
-        mUnk_1c[v1].mX -= mUnk_0c;
-        mUnk_1c[v1].mY -= mUnk_10;
+    mCenterX = mCenterX / count;
+    mCenterY = mCenterY / count;
+    for (i = 0; i < count; i++) {
+        mCorners[i].mX -= mCenterX;
+        mCorners[i].mY -= mCenterY;
     }
-    mUnk_42 = 0;
-    mUnk_3d = 0;
-    mUnk_3f = 0x10;
-    mUnk_3e = 0;
-    mUnk_44 = 0;
-    if (mUnk_3c == 4) {
-        v2.mUnk_00 = mUnk_1c[0].mX;
-        v2.mUnk_04 = mUnk_1c[0].mY;
-        v2.mUnk_08 = mUnk_1c[1].mX;
-        v2.mUnk_0c = mUnk_1c[1].mY;
-        v3.mUnk_00 = mUnk_1c[2].mX;
-        v3.mUnk_04 = mUnk_1c[2].mY;
-        v3.mUnk_08 = mUnk_1c[3].mX;
-        v3.mUnk_0c = mUnk_1c[3].mY;
-        if (IntersectSegments(&v2, &v3, &mUnk_14) != 0) {
-            mUnk_44 = mUnk_44 | 2;
+    mAngle = 0;
+    mStateFrames = 0;
+    mAlpha = 0x10;
+    mState = CAPTURE_DELTA_POLYGON_SHRINKING;
+    mShapeBits = 0;
+    if (mCornerCount == 4) {
+        first.mUnk_00 = mCorners[0].mX;
+        first.mUnk_04 = mCorners[0].mY;
+        first.mUnk_08 = mCorners[1].mX;
+        first.mUnk_0c = mCorners[1].mY;
+        second.mUnk_00 = mCorners[2].mX;
+        second.mUnk_04 = mCorners[2].mY;
+        second.mUnk_08 = mCorners[3].mX;
+        second.mUnk_0c = mCorners[3].mY;
+        if (IntersectSegments(&first, &second, &mCrossPoint) != FALSE) {
+            mShapeBits = mShapeBits | CAPTURE_DELTA_SHAPE_CROSSED_FIRST;
         }
-        if (mUnk_44 == 0) {
-            v2.mUnk_00 = mUnk_1c[1].mX;
-            v2.mUnk_04 = mUnk_1c[1].mY;
-            v2.mUnk_08 = mUnk_1c[2].mX;
-            v2.mUnk_0c = mUnk_1c[2].mY;
-            v3.mUnk_00 = mUnk_1c[3].mX;
-            v3.mUnk_04 = mUnk_1c[3].mY;
-            v3.mUnk_08 = mUnk_1c[0].mX;
-            v3.mUnk_0c = mUnk_1c[0].mY;
-            if (IntersectSegments(&v2, &v3, &mUnk_14) != 0) {
-                mUnk_44 = mUnk_44 | 4;
+        if (mShapeBits == 0) {
+            first.mUnk_00 = mCorners[1].mX;
+            first.mUnk_04 = mCorners[1].mY;
+            first.mUnk_08 = mCorners[2].mX;
+            first.mUnk_0c = mCorners[2].mY;
+            second.mUnk_00 = mCorners[3].mX;
+            second.mUnk_04 = mCorners[3].mY;
+            second.mUnk_08 = mCorners[0].mX;
+            second.mUnk_0c = mCorners[0].mY;
+            if (IntersectSegments(&first, &second, &mCrossPoint) != FALSE) {
+                mShapeBits = mShapeBits | CAPTURE_DELTA_SHAPE_CROSSED_SECOND;
             }
         }
-        if (mUnk_44 == 0) {
-            v2.mUnk_00 = mUnk_1c[0].mX;
-            v2.mUnk_04 = mUnk_1c[0].mY;
-            v2.mUnk_08 = mUnk_1c[2].mX;
-            v2.mUnk_0c = mUnk_1c[2].mY;
-            v3.mUnk_00 = mUnk_1c[1].mX;
-            v3.mUnk_04 = mUnk_1c[1].mY;
-            v3.mUnk_08 = mUnk_1c[3].mX;
-            v3.mUnk_0c = mUnk_1c[3].mY;
-            if (IntersectSegments(&v2, &v3, 0) == 0) {
-                mUnk_44 = mUnk_44 | 1;
-                mUnk_40 = func_ov003_020e7838(mUnk_1c);
+        if (mShapeBits == 0) {
+            first.mUnk_00 = mCorners[0].mX;
+            first.mUnk_04 = mCorners[0].mY;
+            first.mUnk_08 = mCorners[2].mX;
+            first.mUnk_0c = mCorners[2].mY;
+            second.mUnk_00 = mCorners[1].mX;
+            second.mUnk_04 = mCorners[1].mY;
+            second.mUnk_08 = mCorners[3].mX;
+            second.mUnk_0c = mCorners[3].mY;
+            if (IntersectSegments(&first, &second, NULL) == FALSE) {
+                mShapeBits = mShapeBits | CAPTURE_DELTA_SHAPE_CONCAVE;
+                mInnerCorner = FindInnerCorner(mCorners);
             }
         }
     }
-    for (v1 = 0; v1 < 5; v1++) {
-        mUnk_48[v1].mUnk_00 = 0x1000;
-        mUnk_48[v1].mUnk_04 = 0;
+    for (i = 0; i < 5; i++) {
+        mEchoes[i].mScale = 0x1000;
+        mEchoes[i].mState = CAPTURE_DELTA_ECHO_WAITING;
     }
 }
 
-void func_ov003_020e7e10(CCaptureDeltaPolygon *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v7;
+void UpdateCaptureDeltaPolygon(CCaptureDeltaPolygon *polygon) {
+    s32 state;
+    s32 i;
+    s32 echoState;
+    s32 frames;
+    s32 alpha;
 
-    v1 = a0->mUnk_3e;
-    switch (v1) {
-        case 0:
-            for (v2 = 0; v2 < 5; v2++) {
-                v3 = a0->mUnk_48[v2].mUnk_04;
-                switch (v3) {
-                    case 0:
-                        v4 = a0->mUnk_3d;
-                        if (v4 / 0xe >= v2) {
-                            a0->mUnk_48[v2].mUnk_04 = 1;
+    state = polygon->mState;
+    switch (state) {
+        case CAPTURE_DELTA_POLYGON_SHRINKING:
+            for (i = 0; i < 5; i++) {
+                echoState = polygon->mEchoes[i].mState;
+                switch (echoState) {
+                    case CAPTURE_DELTA_ECHO_WAITING:
+                        frames = polygon->mStateFrames;
+                        if (frames / 0xe >= i) {
+                            polygon->mEchoes[i].mState = CAPTURE_DELTA_ECHO_SHOWN;
                         }
                         break;
-                    case 1:
-                        a0->mUnk_48[v2].mUnk_00 -= 0x11e;
-                        if (a0->mUnk_48[v2].mUnk_00 < 0x199) {
-                            a0->mUnk_48[v2].mUnk_04 = 2;
+                    case CAPTURE_DELTA_ECHO_SHOWN:
+                        polygon->mEchoes[i].mScale -= 0x11e;
+                        if (polygon->mEchoes[i].mScale < 0x199) {
+                            polygon->mEchoes[i].mState = CAPTURE_DELTA_ECHO_DONE;
                         }
                         break;
                 }
             }
-            if (a0->mUnk_48[4].mUnk_04 == 2) {
-                a0->mUnk_48[0].mUnk_04 = 1;
-                a0->mUnk_48[0].mUnk_00 = 0xcc;
-                a0->mUnk_3e = 1;
-                a0->mUnk_3f = 0;
-                a0->mUnk_3d = 0;
+            if (polygon->mEchoes[4].mState == CAPTURE_DELTA_ECHO_DONE) {
+                polygon->mEchoes[0].mState = CAPTURE_DELTA_ECHO_SHOWN;
+                polygon->mEchoes[0].mScale = 0xcc;
+                polygon->mState = CAPTURE_DELTA_POLYGON_GROWING;
+                polygon->mAlpha = 0;
+                polygon->mStateFrames = 0;
             } else {
-                a0->mUnk_3d = a0->mUnk_3d + 1;
+                polygon->mStateFrames = polygon->mStateFrames + 1;
             }
             break;
-        case 1:
-            a0->mUnk_48[0].mUnk_00 = a0->mUnk_48[0].mUnk_00 + 0x199;
-            a0->mUnk_42 = a0->mUnk_42 + 0x800;
-            a0->mUnk_3d += 1;
-            if ((a0->mUnk_3d & 0xff & 1) == 0 && (u32) (v7 = a0->mUnk_3f) < 0x1c) {
-                a0->mUnk_3f = v7 + 1;
+        case CAPTURE_DELTA_POLYGON_GROWING:
+            polygon->mEchoes[0].mScale = polygon->mEchoes[0].mScale + 0x199;
+            polygon->mAngle = polygon->mAngle + 0x800;
+            polygon->mStateFrames += 1;
+            if ((polygon->mStateFrames & 0xff & 1) == 0 && (u32) (alpha = polygon->mAlpha) < 0x1c) {
+                polygon->mAlpha = alpha + 1;
             }
             break;
     }
-    gRenderer.AddDrawable(a0);
+    gRenderer.AddDrawable(polygon);
 }
 
-static inline void func_ov003_020e8028_inline3(int a1, int a2, int a3, int a4, int a5, int a6) {
+static inline void DrawTriangle_inline3(int a1, int a2, int a3, int a4, int a5, int a6) {
     reg_G3_POLYGON_ATTR = a1 | (a2 << 4) | (a3 << 6) | (a4 << 0x18) | (a5 << 0x10) | a6;
 }
 
-s32 CCaptureDeltaPolygon::func_v2(s32 a1, struct Vec2 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 CCaptureDeltaPolygon::func_v2(s32 depth, struct Vec2 *view) {
+    s32 angleIndex;
+    s32 centerY;
+    s32 sin;
+    s32 cos;
 
-    v1 = mUnk_42 >> 4;
+    angleIndex = mAngle >> 4;
     G3_RestoreMtx(0);
-    v2 = mUnk_10;
-    v3 = FX_SinCosTable_[v1 << 1];
-    v4 = FX_SinCosTable_[(v1 << 1) + 1];
-    G3_Translate(mUnk_0c >> 0xc, v2 >> 0xc, a1 + 1);
-    G3_RotZ(v3, v4);
+    centerY = mCenterY;
+    sin = FX_SinCosTable_[angleIndex << 1];
+    cos = FX_SinCosTable_[(angleIndex << 1) + 1];
+    G3_Translate(mCenterX >> 0xc, centerY >> 0xc, depth + 1);
+    G3_RotZ(sin, cos);
     return 4;
 }
 
-void CCaptureDeltaPolygon::func_v3(IDrawableListener *a1) {
-    s32 v1;
+void CCaptureDeltaPolygon::func_v3(IDrawableListener *listener) {
+    s32 shape;
 
     reg_G3_TEXIMAGE_PARAM = 0x40000000;
-    if (mUnk_3c == 3) {
-        func_ov003_020e8028();
+    if (mCornerCount == 3) {
+        DrawTriangle();
     } else {
-        v1 = mUnk_44;
-        if ((v1 & 2) != 0) {
-            func_ov003_020e8508();
-        } else if ((v1 & 4) != 0) {
-            func_ov003_020e8508();
-        } else if ((v1 & 1) != 0) {
-            func_ov003_020e82b0();
+        shape = mShapeBits;
+        if ((shape & CAPTURE_DELTA_SHAPE_CROSSED_FIRST) != 0) {
+            DrawCrossed();
+        } else if ((shape & CAPTURE_DELTA_SHAPE_CROSSED_SECOND) != 0) {
+            DrawCrossed();
+        } else if ((shape & CAPTURE_DELTA_SHAPE_CONCAVE) != 0) {
+            DrawConcave();
         } else {
-            func_ov003_020e8154();
+            DrawQuad();
         }
     }
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CCaptureDeltaPolygon::func_ov003_020e8028() {
-    s32 v1;
-    s32 v3;
+void CCaptureDeltaPolygon::DrawTriangle() {
+    s32 i;
+    s32 scale;
 
-    for (v1 = 0; v1 < 5; v1++) {
-        if (mUnk_48[v1].mUnk_04 == 1) {
-            func_ov003_020e8028_inline3(0, 0, 3, v1 + 0xa, mUnk_3f, 0);
+    for (i = 0; i < 5; i++) {
+        if (mEchoes[i].mState == CAPTURE_DELTA_ECHO_SHOWN) {
+            DrawTriangle_inline3(0, 0, 3, i + 0xa, mAlpha, 0);
             G3_PushMtx();
-            v3 = mUnk_48[v1].mUnk_00;
-            G3_Scale(v3, v3, 0x1000);
+            scale = mEchoes[i].mScale;
+            G3_Scale(scale, scale, 0x1000);
             G3_Begin(0);
             G3_Color(0x7fff);
-            G3_Vtx(mUnk_1c[0].mX >> 0xc, mUnk_1c[0].mY >> 0xc, 1);
-            G3_VtxXY(mUnk_1c[1].mX >> 0xc, mUnk_1c[1].mY >> 0xc);
-            G3_VtxXY(mUnk_1c[2].mX >> 0xc, mUnk_1c[2].mY >> 0xc);
+            G3_Vtx(mCorners[0].mX >> 0xc, mCorners[0].mY >> 0xc, 1);
+            G3_VtxXY(mCorners[1].mX >> 0xc, mCorners[1].mY >> 0xc);
+            G3_VtxXY(mCorners[2].mX >> 0xc, mCorners[2].mY >> 0xc);
             G3_End();
             G3_PopMtx(1);
         }
     }
 }
 
-void CCaptureDeltaPolygon::func_ov003_020e8154() {
-    s32 v1;
-    s32 v3;
+void CCaptureDeltaPolygon::DrawQuad() {
+    s32 i;
+    s32 scale;
 
-    for (v1 = 0; v1 < 5; v1++) {
-        if (mUnk_48[v1].mUnk_04 == 1) {
-            func_ov003_020e8028_inline3(0, 0, 3, v1 + 0xa, mUnk_3f, 0);
+    for (i = 0; i < 5; i++) {
+        if (mEchoes[i].mState == CAPTURE_DELTA_ECHO_SHOWN) {
+            DrawTriangle_inline3(0, 0, 3, i + 0xa, mAlpha, 0);
             G3_PushMtx();
-            v3 = mUnk_48[v1].mUnk_00;
-            G3_Scale(v3, v3, 0x1000);
+            scale = mEchoes[i].mScale;
+            G3_Scale(scale, scale, 0x1000);
             G3_Begin(1);
             G3_Color(0x3ff);
-            G3_Vtx(mUnk_1c[0].mX >> 0xc, mUnk_1c[0].mY >> 0xc, 1);
-            G3_VtxXY(mUnk_1c[1].mX >> 0xc, mUnk_1c[1].mY >> 0xc);
-            G3_VtxXY(mUnk_1c[2].mX >> 0xc, mUnk_1c[2].mY >> 0xc);
-            G3_VtxXY(mUnk_1c[3].mX >> 0xc, mUnk_1c[3].mY >> 0xc);
+            G3_Vtx(mCorners[0].mX >> 0xc, mCorners[0].mY >> 0xc, 1);
+            G3_VtxXY(mCorners[1].mX >> 0xc, mCorners[1].mY >> 0xc);
+            G3_VtxXY(mCorners[2].mX >> 0xc, mCorners[2].mY >> 0xc);
+            G3_VtxXY(mCorners[3].mX >> 0xc, mCorners[3].mY >> 0xc);
             G3_End();
             G3_PopMtx(1);
         }
     }
 }
 
-void CCaptureDeltaPolygon::func_ov003_020e82b0() {
-    struct Unkov003_021196c4 b0 = {1, 2, 3, 2, 3, 0, 3, 0, 1, 0, 1, 2};
-    s32 v1 = b0.mUnk_00[mUnk_40][0];
-    s32 v2 = b0.mUnk_00[mUnk_40][1];
-    s32 v3 = b0.mUnk_00[mUnk_40][2];
+void CCaptureDeltaPolygon::DrawConcave() {
+    struct CaptureDeltaFanTable fanTable = {1, 2, 3, 2, 3, 0, 3, 0, 1, 0, 1, 2};
+    s32 first = fanTable.mUnk_00[mInnerCorner][0];
+    s32 second = fanTable.mUnk_00[mInnerCorner][1];
+    s32 third = fanTable.mUnk_00[mInnerCorner][2];
 
     for (s32 i = 0; i < 5; i++) {
-        if (mUnk_48[i].mUnk_04 == 1) {
+        if (mEchoes[i].mState == CAPTURE_DELTA_ECHO_SHOWN) {
             s32 scale;
 
-            G3_PolygonAttr(0, 0, 3, i + 0xa, mUnk_3f, 0);
+            G3_PolygonAttr(0, 0, 3, i + 0xa, mAlpha, 0);
             G3_PushMtx();
-            scale = mUnk_48[i].mUnk_00;
+            scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);
             G3_Color(0x3ff);
             G3_Begin(0);
-            G3_Vtx(mUnk_1c[mUnk_40].mX >> 0xc, mUnk_1c[mUnk_40].mY >> 0xc, 1);
-            G3_VtxXY(mUnk_1c[v1].mX >> 0xc, mUnk_1c[v1].mY >> 0xc);
-            G3_VtxXY(mUnk_1c[v2].mX >> 0xc, mUnk_1c[v2].mY >> 0xc);
+            G3_Vtx(mCorners[mInnerCorner].mX >> 0xc, mCorners[mInnerCorner].mY >> 0xc, 1);
+            G3_VtxXY(mCorners[first].mX >> 0xc, mCorners[first].mY >> 0xc);
+            G3_VtxXY(mCorners[second].mX >> 0xc, mCorners[second].mY >> 0xc);
             G3_End();
             G3_Color(0x3ff);
             G3_Begin(0);
-            G3_Vtx(mUnk_1c[mUnk_40].mX >> 0xc, mUnk_1c[mUnk_40].mY >> 0xc, 1);
-            G3_VtxXY(mUnk_1c[v2].mX >> 0xc, mUnk_1c[v2].mY >> 0xc);
-            G3_VtxXY(mUnk_1c[v3].mX >> 0xc, mUnk_1c[v3].mY >> 0xc);
+            G3_Vtx(mCorners[mInnerCorner].mX >> 0xc, mCorners[mInnerCorner].mY >> 0xc, 1);
+            G3_VtxXY(mCorners[second].mX >> 0xc, mCorners[second].mY >> 0xc);
+            G3_VtxXY(mCorners[third].mX >> 0xc, mCorners[third].mY >> 0xc);
             G3_End();
             G3_PopMtx(1);
         }
     }
 }
 
-void CCaptureDeltaPolygon::func_ov003_020e8508() {
-    struct Unkov003_021196a4 b0 = {1, 2, 3, 0, 0, 1, 2, 3};
-    s32 v2 = (mUnk_44 & 2) ? 0 : 1;
+void CCaptureDeltaPolygon::DrawCrossed() {
+    struct CaptureDeltaCrossTable crossTable = {1, 2, 3, 0, 0, 1, 2, 3};
+    s32 row = (mShapeBits & CAPTURE_DELTA_SHAPE_CROSSED_FIRST) ? 0 : 1;
 
     for (s32 i = 0; i < 5; i++) {
-        if (mUnk_48[i].mUnk_04 == 1) {
+        if (mEchoes[i].mState == CAPTURE_DELTA_ECHO_SHOWN) {
             s32 scale;
 
-            G3_PolygonAttr(0, 0, 3, i + 0xa, mUnk_3f, 0);
+            G3_PolygonAttr(0, 0, 3, i + 0xa, mAlpha, 0);
             G3_PushMtx();
-            scale = mUnk_48[i].mUnk_00;
+            scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);
             G3_Begin(0);
             G3_Color(0x3ff);
-            G3_Vtx(mUnk_14.mX >> 0xc, mUnk_14.mY >> 0xc, 1);
-            G3_VtxXY(mUnk_1c[b0.mUnk_00[v2][0]].mX >> 0xc, mUnk_1c[b0.mUnk_00[v2][0]].mY >> 0xc);
-            G3_VtxXY(mUnk_1c[b0.mUnk_00[v2][1]].mX >> 0xc, mUnk_1c[b0.mUnk_00[v2][1]].mY >> 0xc);
+            G3_Vtx(mCrossPoint.mX >> 0xc, mCrossPoint.mY >> 0xc, 1);
+            G3_VtxXY(mCorners[crossTable.mUnk_00[row][0]].mX >> 0xc, mCorners[crossTable.mUnk_00[row][0]].mY >> 0xc);
+            G3_VtxXY(mCorners[crossTable.mUnk_00[row][1]].mX >> 0xc, mCorners[crossTable.mUnk_00[row][1]].mY >> 0xc);
             G3_Color(0x3ff);
-            G3_Vtx(mUnk_14.mX >> 0xc, mUnk_14.mY >> 0xc, 1);
-            G3_VtxXY(mUnk_1c[b0.mUnk_00[v2][2]].mX >> 0xc, mUnk_1c[b0.mUnk_00[v2][2]].mY >> 0xc);
-            G3_VtxXY(mUnk_1c[b0.mUnk_00[v2][3]].mX >> 0xc, mUnk_1c[b0.mUnk_00[v2][3]].mY >> 0xc);
+            G3_Vtx(mCrossPoint.mX >> 0xc, mCrossPoint.mY >> 0xc, 1);
+            G3_VtxXY(mCorners[crossTable.mUnk_00[row][2]].mX >> 0xc, mCorners[crossTable.mUnk_00[row][2]].mY >> 0xc);
+            G3_VtxXY(mCorners[crossTable.mUnk_00[row][3]].mX >> 0xc, mCorners[crossTable.mUnk_00[row][3]].mY >> 0xc);
             G3_End();
             G3_PopMtx(1);
         }
     }
 }
 
-void Unkov003_020e461c::func_ov003_020e8744() {
-    func_ov003_020e8750();
+void CaptureDeltaManage::ResetWrapper() {
+    Reset();
 }
 
-struct Unkov003_020e461c *Unkov003_020e461c::func_ov003_020e8750() {
-    mUnk_0b = 0;
-    mUnk_00 = 0;
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        mUnk_0d[v1] = 0xff;
-        mUnk_11[v1] = 0xff;
+struct CaptureDeltaManage *CaptureDeltaManage::Reset() {
+    mLineMask = 0;
+    mStatus = CAPTURE_DELTA_STATUS_OPEN;
+    for (s32 i = 0; i < 4; i++) {
+        mPrevPlayers[i] = 0xff;
+        mNextPlayers[i] = 0xff;
     }
     return this;
 }
 
-void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
-    s32 v1;
-    CCapturePlayer **v3;
-    s32 v4;
-    CCapturePlayer *v6;
-    s32 v7;
-    s32 v8;
-    Vec2 sp0;
+void CaptureDeltaManage::Update(s32 frames) {
+    s32 timer;
+    CCapturePlayer **players;
+    s32 i;
+    CCapturePlayer *player;
+    s32 kind;
+    s32 deltaState;
+    Vec2 point;
 
-    if (mUnk_00 == 2) {
-        v1 = mUnk_04 - 1;
-        mUnk_04 = v1;
-        if (v1 != 0) {
+    if (mStatus == CAPTURE_DELTA_STATUS_FORMED) {
+        timer = mTimer - 1;
+        mTimer = timer;
+        if (timer != 0) {
             return;
         }
-        func_ov003_020e88e0();
+        ResetWrapperTwin();
         return;
     }
-    CCaptureDeltaLine *v2 = mUnk_1c;
-    v3 = gCapturePlayerManage->mPlayers;
-    v4 = 0;
+    CCaptureDeltaLine *line = mLines;
+    players = gCapturePlayerManage->mPlayers;
+    i = 0;
     do {
-        v6 = v3[v4];
-        if (v6) {
-            v7 = v6->mKind;
-            if (v7 != 0) {
-                v8 = v6->mDeltaState;
-                if (v8 == 2) {
-                    if (v6->mStylerLine.GetFirstPoint(&sp0) != FALSE) {
-                        mUnk_13c[v4].mX = sp0.mX;
-                        mUnk_13c[v4].mY = sp0.mY;
+        player = players[i];
+        if (player) {
+            kind = player->mKind;
+            if (kind != 0) {
+                deltaState = player->mDeltaState;
+                if (deltaState == 2) {
+                    if (player->mStylerLine.GetFirstPoint(&point) != FALSE) {
+                        mCorners[i].mX = point.mX;
+                        mCorners[i].mY = point.mY;
                     }
-                } else if (v8 == 3) {
-                    mUnk_13c[v4].mX = v2->mStart.mX;
-                    mUnk_13c[v4].mY = v2->mStart.mY;
+                } else if (deltaState == 3) {
+                    mCorners[i].mX = line->mStart.mX;
+                    mCorners[i].mY = line->mStart.mY;
                 }
             }
         }
-        v4++;
-        v2++;
-    } while (v4 < 4);
+        i++;
+        line++;
+    } while (i < 4);
 }
 
-void Unkov003_020e461c::func_ov003_020e884c() {
-    s32 v4;
-    CCaptureDeltaLine *v3;
-    s32 v2;
-    CCaptureDeltaLine *v1;
+void CaptureDeltaManage::Draw() {
+    s32 j;
+    CCaptureDeltaLine *line;
+    s32 i;
+    CCaptureDeltaLine *formedLine;
 
-    if (mUnk_00 == 2) {
-        if (mUnk_04 == 0) {
+    if (mStatus == CAPTURE_DELTA_STATUS_FORMED) {
+        if (mTimer == 0) {
             return;
         }
-        v1 = mUnk_1c;
-        v2 = 0;
+        formedLine = mLines;
+        i = 0;
         do {
-            if ((mUnk_0b & (1 << v2)) != 0) {
-                v1->func_ov003_020e78f4();
+            if ((mLineMask & (1 << i)) != 0) {
+                formedLine->AddToRendererTwin();
             }
-            v2++;
-            v1++;
-        } while (v2 < 4);
-        func_ov003_020e7e10(&mUnk_cc);
+            i++;
+            formedLine++;
+        } while (i < 4);
+        UpdateCaptureDeltaPolygon(&mPolygon);
         return;
     }
-    v3 = mUnk_1c;
-    v4 = 0;
+    line = mLines;
+    j = 0;
     do {
-        if (mUnk_11[v4] != 0xff) {
-            v3->func_ov003_020e78f4();
+        if (mNextPlayers[j] != 0xff) {
+            line->AddToRendererTwin();
         }
-        v4++;
-        v3++;
-    } while (v4 < 4);
+        j++;
+        line++;
+    } while (j < 4);
 }
 
-void Unkov003_020e461c::func_ov003_020e88dc() {}
+void CaptureDeltaManage::NopCaptureDeltaManage() {}
 
-void Unkov003_020e461c::func_ov003_020e88e0() {
-    func_ov003_020e8750();
+void CaptureDeltaManage::ResetWrapperTwin() {
+    Reset();
 }
 
 #pragma opt_propagation off
-s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
-    u8 *v1 = mUnk_0d;
-    u32 v2 = v1[a2];
-    s32 v3 = 0;
-    s32 v4;
-    struct CapturePlayerManage *v6;
-    CCapturePlayer *v7;
-    Vec2 sp8;
-    struct Vec2 sp0;
+s32 CaptureDeltaManage::LinkPlayers(u32 player, s32 target) {
+    u8 *prevPlayers = mPrevPlayers;
+    u32 targetPrev = prevPlayers[target];
+    s32 isClosed = 0;
+    s32 targetNext;
+    struct CapturePlayerManage *playerManage;
+    CCapturePlayer *targetPlayer;
+    Vec2 start;
+    struct Vec2 end;
 
-    if (v2 != 0xff) {
-        if (mUnk_0d[a1] != 0xff || a1 < v2) {
-            mUnk_11[v2] = 0xff;
-            mUnk_0d[a2] = a1;
-            mUnk_11[a1] = a2;
+    if (targetPrev != 0xff) {
+        if (mPrevPlayers[player] != 0xff || player < targetPrev) {
+            mNextPlayers[targetPrev] = 0xff;
+            mPrevPlayers[target] = player;
+            mNextPlayers[player] = target;
         } else {
-            return v3;
+            return isClosed;
         }
     } else {
-        v4 = mUnk_11[a2];
-        if (v4 != 0xff) {
-            if (a1 == v4) {
-                func_ov003_020e8a54(a2);
-                return v3;
+        targetNext = mNextPlayers[target];
+        if (targetNext != 0xff) {
+            if (player == targetNext) {
+                UnlinkPlayer(target);
+                return isClosed;
             }
-            s32 v5 = func_ov003_020e8a68(a2);
-            if (a1 != v5) {
-                v1[a2] = a1;
-                mUnk_11[a1] = a2;
+            s32 chainEnd = FindChainEnd(target);
+            if (player != chainEnd) {
+                prevPlayers[target] = player;
+                mNextPlayers[player] = target;
             } else {
-                v1[a2] = a1;
-                mUnk_11[a1] = a2;
-                v3 = 1;
+                prevPlayers[target] = player;
+                mNextPlayers[player] = target;
+                isClosed = 1;
             }
         } else {
-            v1[a2] = a1;
-            mUnk_11[a1] = a2;
+            prevPlayers[target] = player;
+            mNextPlayers[player] = target;
         }
     }
-    v6 = gCapturePlayerManage;
-    v6->mPlayers[a1]->mStylerLine.GetFirstPoint(&sp8);
-    v7 = v6->mPlayers[a2];
-    if (v7->mDeltaState == 3) {
-        CCaptureDeltaLine *v8 = &mUnk_1c[a2];
-        sp0.mX = v8->mStart.mX;
-        sp0.mY = v8->mStart.mY;
+    playerManage = gCapturePlayerManage;
+    playerManage->mPlayers[player]->mStylerLine.GetFirstPoint(&start);
+    targetPlayer = playerManage->mPlayers[target];
+    if (targetPlayer->mDeltaState == 3) {
+        CCaptureDeltaLine *targetLine = &mLines[target];
+        end.mX = targetLine->mStart.mX;
+        end.mY = targetLine->mStart.mY;
     } else {
-        v7->mStylerLine.GetFirstPoint(&sp0);
+        targetPlayer->mStylerLine.GetFirstPoint(&end);
     }
-    func_ov003_020e78a0(&mUnk_1c[a1]);
-    mUnk_1c[a1].mIsClosed = FALSE;
-    mUnk_1c[a1].SetEnds(&sp8, &sp0);
-    return v3 != 0 ? 2 : 1;
+    InitCaptureDeltaLine(&mLines[player]);
+    mLines[player].mIsClosed = FALSE;
+    mLines[player].SetEnds(&start, &end);
+    return isClosed != 0 ? CAPTURE_DELTA_LINK_CLOSED : CAPTURE_DELTA_LINK_ADDED;
 }
 #pragma opt_propagation reset
 
-void Unkov003_020e461c::func_ov003_020e8a54(s32 a1) {
-    mUnk_11[a1] = 0xff;
-    mUnk_0d[a1] = 0xff;
+void CaptureDeltaManage::UnlinkPlayer(s32 player) {
+    mNextPlayers[player] = 0xff;
+    mPrevPlayers[player] = 0xff;
 }
 
-s32 Unkov003_020e461c::func_ov003_020e8a68(s32 a1) {
-    s32 v1;
-    s32 v2;
+s32 CaptureDeltaManage::FindChainEnd(s32 player) {
+    s32 current;
+    s32 last;
 
-    v1 = a1;
-    v2 = 0xff;
-    while ((v1 = mUnk_11[v1]) != 0xff && a1 != v1) {
-        v2 = v1;
+    current = player;
+    last = 0xff;
+    while ((current = mNextPlayers[current]) != 0xff && player != current) {
+        last = current;
     }
-    return v2;
+    return last;
 }
 
-s32 Unkov003_020e461c::func_ov003_020e8a94(s32 a1) {
-    return mUnk_11[a1];
+s32 CaptureDeltaManage::GetNextPlayer(s32 player) {
+    return mNextPlayers[player];
 }
 
 static inline CCapturePlayer *find020e8c3c(CapturePlayerManage *v2, s32 v4) {
@@ -556,172 +556,172 @@ static inline CCapturePlayer *find020e8c3c(CapturePlayerManage *v2, s32 v4) {
             return p;
         }
     }
-    return 0;
+    return NULL;
 }
-void Unkov003_020e461c::func_ov003_020e8aa0() {
-    struct CapturePlayerManage *v2 = (gCapturePlayerManage);
-    s32 first = mUnk_11[0] == 0xff;
+void CaptureDeltaManage::CloseChain() {
+    struct CapturePlayerManage *playerManage = (gCapturePlayerManage);
+    s32 first = mNextPlayers[0] == 0xff;
     s32 total = 0;
-    mUnk_18 = total;
-    mUnk_0b = 1 << first;
+    mSideCount = total;
+    mLineMask = 1 << first;
     s32 index = first;
-    mUnk_0c = first;
+    mPlayerOrder = first;
     Vec2 points[4];
     while (TRUE) {
-        CCapturePlayer *styler = find020e8c3c(v2, index);
-        CCaptureDeltaLine *line = &mUnk_1c[index];
-        func_ov003_020e78a0(&mUnk_1c[index]);
-        mUnk_1c[index].mIsClosed = TRUE;
-        points[mUnk_18] = *&line->mStart;
+        CCapturePlayer *styler = find020e8c3c(playerManage, index);
+        CCaptureDeltaLine *line = &mLines[index];
+        InitCaptureDeltaLine(&mLines[index]);
+        mLines[index].mIsClosed = TRUE;
+        points[mSideCount] = *&line->mStart;
         total += styler->mPower;
-        index = mUnk_11[index];
-        mUnk_18++;
+        index = mNextPlayers[index];
+        mSideCount++;
         if (index == first) {
-            if (mUnk_18 == 4) {
-                mUnk_0c |= 0x80;
+            if (mSideCount == 4) {
+                mPlayerOrder |= 0x80;
             }
             break;
         }
         if (index == 0xff) {
             break;
         }
-        mUnk_0b |= 1 << index;
-        if ((u32) mUnk_18 < 3) {
-            mUnk_0c |= index << (mUnk_18 * 2);
+        mLineMask |= 1 << index;
+        if ((u32) mSideCount < 3) {
+            mPlayerOrder |= index << (mSideCount * 2);
         }
     }
     s32 scale = gCurrentCaptureContext->mCaptureFrames / 0x3c * 0x28 + 0x333;
     if (scale > 0x1800) {
         scale = 0x1800;
     }
-    mUnk_08 = (total * 0x8) * FX_Mul(scale, 0x2800) >> 0xc;
+    mDamage = (total * 0x8) * FX_Mul(scale, 0x2800) >> 0xc;
 }
 
-void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
-    struct CapturePlayerManage *v2 = (gCapturePlayerManage);
-    s32 v9;
-    s32 v3 = (a1 & 0x80) != 0 ? 4 : 3;
-    s32 sp28[4];
+void CaptureDeltaManage::Form(s32 order) {
+    struct CapturePlayerManage *playerManage = (gCapturePlayerManage);
+    s32 totalPower;
+    s32 sideCount = (order & 0x80) != 0 ? 4 : 3;
+    s32 players[4];
     for (s32 i = 0; i < 3; i++) {
-        sp28[i] = a1 >> i * 2 & 3;
+        players[i] = order >> i * 2 & 3;
     }
-    if (v3 == 4) {
-        for (s32 v5 = 0; v5 < 4; v5++) {
-            s32 v7 = 0;
-            for (s32 v8 = 0; v8 < 3; v8++) {
-                if (v5 == sp28[v8]) {
-                    v7 = 1;
+    if (sideCount == 4) {
+        for (s32 candidate = 0; candidate < 4; candidate++) {
+            BOOL isUsed = FALSE;
+            for (s32 slot = 0; slot < 3; slot++) {
+                if (candidate == players[slot]) {
+                    isUsed = TRUE;
                     break;
                 }
             }
-            if (v7 == 0) {
-                sp28[3] = v5;
+            if (isUsed == FALSE) {
+                players[3] = candidate;
                 break;
             }
         }
     }
-    mUnk_18 = v3;
-    v9 = 0;
-    mUnk_0b = 0;
-    Vec2 sp8[4];
-    for (s32 v10 = 0; v10 < v3; v10++) {
-        s32 v12 = sp28[v10];
-        mUnk_0b |= 1 << v12;
-        s32 v13 = v10 == v3 - 1 ? sp28[0] : sp28[v10 + 1];
-        CCapturePlayer *v15 = find020e8c3c(v2, v12);
-        find020e8c3c(v2, v13);
-        CCaptureDeltaLine *e = &mUnk_1c[v12];
-        func_ov003_020e78a0(e);
-        mUnk_1c[v12].mIsClosed = TRUE;
-        e->SetEnds(&mUnk_13c[v12], &mUnk_13c[v13]);
-        Vec2 *q = sp8;
-        q[v10] = mUnk_13c[v12];
-        v9 += v15->mPower;
+    mSideCount = sideCount;
+    totalPower = 0;
+    mLineMask = 0;
+    Vec2 points[4];
+    for (s32 side = 0; side < sideCount; side++) {
+        s32 player = players[side];
+        mLineMask |= 1 << player;
+        s32 scale = side == sideCount - 1 ? players[0] : players[side + 1];
+        CCapturePlayer *styler = find020e8c3c(playerManage, player);
+        find020e8c3c(playerManage, scale);
+        CCaptureDeltaLine *line = &mLines[player];
+        InitCaptureDeltaLine(line);
+        mLines[player].mIsClosed = TRUE;
+        line->SetEnds(&mCorners[player], &mCorners[scale]);
+        Vec2 *out = points;
+        out[side] = mCorners[player];
+        totalPower += styler->mPower;
     }
     gSoundManager.StartSeqArc(0x175);
     gSoundManager.StartStreamTwin(0x21d, 0x40);
-    s32 v13 = gCurrentCaptureContext->mCaptureFrames / 0x3c * 0x28 + 0x333;
-    if (v13 > 0x1800) {
-        v13 = 0x1800;
+    s32 scale = gCurrentCaptureContext->mCaptureFrames / 0x3c * 0x28 + 0x333;
+    if (scale > 0x1800) {
+        scale = 0x1800;
     }
-    mUnk_08 = (v9 * 0x8) * FX_Mul(v13, 0x2800) >> 0xc;
-    mUnk_cc.func_ov003_020e7bac(sp8, mUnk_18);
-    mUnk_00 = 2;
-    mUnk_04 = 0xa0;
+    mDamage = (totalPower * 0x8) * FX_Mul(scale, 0x2800) >> 0xc;
+    mPolygon.Setup(points, mSideCount);
+    mStatus = CAPTURE_DELTA_STATUS_FORMED;
+    mTimer = 0xa0;
 }
 
-struct Unkov003_020e8eb8Y {
-    /* 00 */ Segment mUnk_00;
+struct CaptureDeltaSide {
+    /* 00 */ Segment mSegment;
 };
 
-s32 Unkov003_020e461c::func_ov003_020e8eb8(Vec2 *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    CCaptureDeltaLine *v5;
-    struct Unkov003_020e8eb8Y sp8;
+BOOL CaptureDeltaManage::ContainsPoint(Vec2 *point) {
+    s32 x;
+    s32 y;
+    s32 crossCount;
+    s32 i;
+    CCaptureDeltaLine *line;
+    struct CaptureDeltaSide side;
 
-    v1 = a1->mX;
-    if (v1 < 0 || v1 >= 0x100000 || (v2 = a1->mY) < 0 || v2 >= 0xc0000) {
-        return 0;
+    x = point->mX;
+    if (x < 0 || x >= 0x100000 || (y = point->mY) < 0 || y >= 0xc0000) {
+        return FALSE;
     }
-    v3 = 0;
-    v4 = 0;
-    v5 = mUnk_1c;
-    for (; v4 < 4; v4++) {
-        if ((mUnk_0b & (1 << v4)) != 0) {
-            sp8.mUnk_00.mStart.mX = v5->mStart.mX;
-            sp8.mUnk_00.mStart.mY = v5->mStart.mY;
-            sp8.mUnk_00.mEnd.mX = v5->mEndX;
-            sp8.mUnk_00.mEnd.mY = v5->mEndY;
-            if (func_ov003_020e76a0(*a1, sp8.mUnk_00) != 0) {
-                v3++;
+    crossCount = 0;
+    i = 0;
+    line = mLines;
+    for (; i < 4; i++) {
+        if ((mLineMask & (1 << i)) != 0) {
+            side.mSegment.mStart.mX = line->mStart.mX;
+            side.mSegment.mStart.mY = line->mStart.mY;
+            side.mSegment.mEnd.mX = line->mEndX;
+            side.mSegment.mEnd.mY = line->mEndY;
+            if (DoesLeftRayIntersectSegmentTwin(*point, side.mSegment) != FALSE) {
+                crossCount++;
             }
         }
-        v5++;
+        line++;
     }
-    return (v3 & 1) != 0;
+    return (crossCount & 1) != 0;
 }
 
-static inline CCapturePlayer *func_ov003_020e8f80_inline(CapturePlayerManage *a0, s32 a1) {
+static inline CCapturePlayer *FindJoinTarget_inline(CapturePlayerManage *a0, s32 a1) {
     return a0->mPlayers[a1];
 }
 
-s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, Vec2 *a2) {
-    struct CapturePlayerManage *v1 = gCapturePlayerManage;
-    CCapturePlayer *v2;
-    CCapturePlayer *v3;
-    CCaptureDeltaLine *v4;
-    struct Vec2 b0;
-    struct Vec2 b1;
+s32 CaptureDeltaManage::FindJoinTarget(s32 player, Vec2 *penPos) {
+    struct CapturePlayerManage *playerManage = gCapturePlayerManage;
+    CCapturePlayer *self;
+    CCapturePlayer *other;
+    CCaptureDeltaLine *line;
+    struct Vec2 touch;
+    struct Vec2 offset;
 
-    if ((u32) CountPlayers(v1->mPlayers) <= 2) {
+    if ((u32) CountPlayers(playerManage->mPlayers) <= 2) {
         return 0xff;
     }
-    v2 = func_ov003_020e8f80_inline(v1, a1);
+    self = FindJoinTarget_inline(playerManage, player);
     for (u8 k = 0; k < 4; k++) {
         s32 i = k;
-        if (a1 != i && (v3 = func_ov003_020e8f80_inline(v1, i)) != 0) {
-            if (v3->mDeltaState == 2) {
-                if (mUnk_0d[i] == 0xff) {
-                    if (mUnk_0d[a1] == 0xff && i < a1) {
-                        b0.mX = v3->mTouchPos.mX << 0xc;
-                        b0.mY = v3->mTouchPos.mY << 0xc;
-                        if (v2->mStylerLine.IsNearFirstChargeStart(&b0) != FALSE) {
+        if (player != i && (other = FindJoinTarget_inline(playerManage, i)) != NULL) {
+            if (other->mDeltaState == 2) {
+                if (mPrevPlayers[i] == 0xff) {
+                    if (mPrevPlayers[player] == 0xff && i < player) {
+                        touch.mX = other->mTouchPos.mX << 0xc;
+                        touch.mY = other->mTouchPos.mY << 0xc;
+                        if (self->mStylerLine.IsNearFirstChargeStart(&touch) != FALSE) {
                             continue;
                         }
                     }
-                    if (v3->mStylerLine.IsNearFirstChargeStart(a2) != FALSE) {
+                    if (other->mStylerLine.IsNearFirstChargeStart(penPos) != FALSE) {
                         return i;
                     }
                 }
-            } else if (v3->mDeltaState == 3) {
-                if (a1 != mUnk_11[i] && mUnk_0d[i] == 0xff && mUnk_0d[a1] != 0xff) {
-                    v4 = &mUnk_1c[i];
-                    b1.mX = a2->mX - v4->mStart.mX;
-                    b1.mY = a2->mY - v4->mStart.mY;
-                    if (b1.LengthSquared() < 0x100000) {
+            } else if (other->mDeltaState == 3) {
+                if (player != mNextPlayers[i] && mPrevPlayers[i] == 0xff && mPrevPlayers[player] != 0xff) {
+                    line = &mLines[i];
+                    offset.mX = penPos->mX - line->mStart.mX;
+                    offset.mY = penPos->mY - line->mStart.mY;
+                    if (offset.LengthSquared() < 0x100000) {
                         return i;
                     }
                 }
@@ -731,56 +731,56 @@ s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, Vec2 *a2) {
     return 0xff;
 }
 
-s32 Unkov003_020e461c::func_ov003_020e90e8(s32 a1) {
-    u8 *v1;
-    s32 v2;
-    u8 *v3;
-    s32 v4;
-    s32 v5;
+BOOL CaptureDeltaManage::CheckLinks(s32 player) {
+    u8 *nextPlayers;
+    s32 next;
+    u8 *prevPlayers;
+    s32 prev;
+    s32 prevNext;
 
-    v1 = mUnk_11;
-    v2 = v1[a1];
-    v3 = mUnk_0d;
-    v4 = v3[a1];
-    if (v2 == 0xff) {
-        v3[a1] = 0xff;
-        return 0;
+    nextPlayers = mNextPlayers;
+    next = nextPlayers[player];
+    prevPlayers = mPrevPlayers;
+    prev = prevPlayers[player];
+    if (next == 0xff) {
+        prevPlayers[player] = 0xff;
+        return FALSE;
     }
-    if (a1 != mUnk_0d[v2]) {
-        v1[a1] = 0xff;
-        v3[a1] = 0xff;
-        return 0;
+    if (player != mPrevPlayers[next]) {
+        nextPlayers[player] = 0xff;
+        prevPlayers[player] = 0xff;
+        return FALSE;
     }
-    if (v4 == 0xff || a1 == (v5 = mUnk_11[v4])) {
-        return 1;
+    if (prev == 0xff || player == (prevNext = mNextPlayers[prev])) {
+        return TRUE;
     }
-    v1[a1] = 0xff;
-    v3[a1] = 0xff;
-    return 0;
+    nextPlayers[player] = 0xff;
+    prevPlayers[player] = 0xff;
+    return FALSE;
 }
 
-void Unkov003_020e461c::func_ov003_020e9164(s32 a1, Vec2 *a2) {
-    s32 v1;
-    CCaptureDeltaLine *v2;
+void CaptureDeltaManage::CheckPrevLink(s32 player, Vec2 *point) {
+    s32 prev;
+    CCaptureDeltaLine *line;
 
-    v1 = mUnk_0d[a1];
-    if (v1 == 0xff) {
+    prev = mPrevPlayers[player];
+    if (prev == 0xff) {
         return;
     }
-    if (a1 != mUnk_11[v1]) {
-        mUnk_0d[a1] = 0xff;
+    if (player != mNextPlayers[prev]) {
+        mPrevPlayers[player] = 0xff;
         return;
     }
-    v2 = &mUnk_1c[v1];
-    if (a2->mX != v2->mEndX || a2->mY != v2->mEndY) {
-        mUnk_0d[a1] = 0xff;
+    line = &mLines[prev];
+    if (point->mX != line->mEndX || point->mY != line->mEndY) {
+        mPrevPlayers[player] = 0xff;
     }
 }
 
-Vec2 *Unkov003_020e461c::func_ov003_020e91c0(u32 a1) {
-    if (mUnk_11[a1] == 0xff) {
-        return 0;
+Vec2 *CaptureDeltaManage::GetLineStart(u32 player) {
+    if (mNextPlayers[player] == 0xff) {
+        return NULL;
     }
-    CCaptureDeltaLine *v1 = &mUnk_1c[a1];
-    return &v1->mStart;
+    CCaptureDeltaLine *line = &mLines[player];
+    return &line->mStart;
 }

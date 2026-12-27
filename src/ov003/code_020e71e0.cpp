@@ -31,8 +31,8 @@
 #include "fx_mtx44.h"
 
 CCaptureCircle::CCaptureCircle() {
-    mSegments = 0;
-    mSegmentSinCos = 0;
+    mSegments = NULL;
+    mSegmentSinCos = NULL;
     mColor = 0x3e0;
 }
 
@@ -40,25 +40,25 @@ CCaptureCircle::~CCaptureCircle() {
     Release();
 }
 
-void CCaptureCircle::Alloc(s32 a1) {
+void CCaptureCircle::Alloc(s32 capacity) {
     Release();
-    mCapacity = a1;
-    mSegments = new LineSegment[a1];
-    mSegmentSinCos = new LinePoint[a1];
+    mCapacity = capacity;
+    mSegments = new LineSegment[capacity];
+    mSegmentSinCos = new LinePoint[capacity];
     mAlpha = 0x1f;
     mPolygonId = 0;
 }
 
 void CCaptureCircle::Release() {
-    if (mSegments != 0) {
+    if (mSegments != NULL) {
         delete[] mSegments;
-        mSegments = 0;
+        mSegments = NULL;
     }
-    if (mSegmentSinCos == 0) {
+    if (mSegmentSinCos == NULL) {
         return;
     }
     delete[] mSegmentSinCos;
-    mSegmentSinCos = 0;
+    mSegmentSinCos = NULL;
 }
 
 void CCaptureCircle::ComputeBounds() {
@@ -94,13 +94,13 @@ static inline BOOL ContainsPoint_inline(s32 *a0, struct Vec2 *a1) {
     return 0;
 }
 
-BOOL CCaptureCircle::ContainsPoint(struct Vec2 *a1) {
-    if (!ContainsPoint_inline(&mBoundsLeft, a1)) {
+BOOL CCaptureCircle::ContainsPoint(struct Vec2 *point) {
+    if (!ContainsPoint_inline(&mBoundsLeft, point)) {
         return FALSE;
     }
     s32 n = 0;
     for (u32 i = 0; i < mSegmentCount; i++) {
-        if (DoesLeftRayIntersectSegment(*a1, mSegments[i]) != FALSE) {
+        if (DoesLeftRayIntersectSegment(*point, mSegments[i]) != FALSE) {
             n++;
         }
     }
@@ -111,9 +111,9 @@ void CCaptureCircle::AddToRenderer() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureCircle::func_v2(s32 a1, Vec2 *a2) {
+s32 CCaptureCircle::func_v2(s32 depth, Vec2 *view) {
     G3_RestoreMtx(0);
-    G3_Translate(0, 0, a1 + 1);
+    G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
@@ -121,7 +121,7 @@ static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s3
     reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | (id << 24) | (alpha << 16) | misc;
 }
 
-void CCaptureCircle::func_v3(IDrawableListener *a1) {
+void CCaptureCircle::func_v3(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     func_ov003_020e7488_inline0(0, 0, 3, mPolygonId, mAlpha, 0);
     G3_Color(mColor);
@@ -141,87 +141,87 @@ void CCaptureCircle::func_v3(IDrawableListener *a1) {
         G3_VtxXY((q->mEnd.mX - (ex * 2)) >> 0xc, (q->mEnd.mY + (ey << 1)) >> 0xc);
     }
     G3_End();
-    if (a1) {
-        a1->OnDrawDone();
+    if (listener) {
+        listener->OnDrawDone();
     }
 }
 
-s32 func_ov003_020e762c(Segment a0, struct Vec2 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+BOOL IsCrossNotPositiveTwin(Segment segment, struct Vec2 point) {
+    s32 startY;
+    s32 startX;
+    s32 dirX;
+    s32 pointY;
+    BOOL isNotPositive;
+    s32 dirY;
+    s32 pointX;
 
-    v1 = a0.mStart.mY;
-    v2 = a0.mStart.mX;
-    v3 = a0.mEnd.mX - v2;
-    v4 = a1.mY - v1;
-    v5 = 0;
-    v6 = a0.mEnd.mY - v1;
-    v7 = a1.mX - v2;
-    if (FX_Mul(v3, v4) - FX_Mul(v6, v7) <= 0) {
-        v5 = 1;
+    startY = segment.mStart.mY;
+    startX = segment.mStart.mX;
+    dirX = segment.mEnd.mX - startX;
+    pointY = point.mY - startY;
+    isNotPositive = FALSE;
+    dirY = segment.mEnd.mY - startY;
+    pointX = point.mX - startX;
+    if (FX_Mul(dirX, pointY) - FX_Mul(dirY, pointX) <= 0) {
+        isNotPositive = TRUE;
     }
-    return v5;
+    return isNotPositive;
 }
 
-s32 func_ov003_020e76a0(struct Vec2 a0, Segment a1) {
-    struct Vec2 b0;
-    s32 v1;
+BOOL DoesLeftRayIntersectSegmentTwin(struct Vec2 point, Segment segment) {
+    struct Vec2 leftPoint;
+    BOOL side;
 
-    if ((a0.mY <= a1.mStart.mY) != (a0.mY <= a1.mEnd.mY)) {
-        b0.mX = a0.mX - 0x100000;
-        b0.mY = a0.mY;
-        v1 = func_ov003_020e762c(a1, a0);
-        if (v1 != func_ov003_020e762c(a1, b0)) {
-            return 1;
+    if ((point.mY <= segment.mStart.mY) != (point.mY <= segment.mEnd.mY)) {
+        leftPoint.mX = point.mX - 0x100000;
+        leftPoint.mY = point.mY;
+        side = IsCrossNotPositiveTwin(segment, point);
+        if (side != IsCrossNotPositiveTwin(segment, leftPoint)) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov003_020e7750(Vec2 *a0, Vec2 *a1, Vec2 *a2, Vec2 *a3) {
-    Segment l;
-    l.mStart = *a2;
-    l.mEnd = *a1;
-    s32 v = func_ov003_020e762c(l, *a0);
-    l.mStart = *a3;
-    l.mEnd = *a2;
-    if (v != func_ov003_020e762c(l, *a0)) {
-        return 0;
+BOOL IsPointInTriangle(Vec2 *point, Vec2 *cornerA, Vec2 *cornerB, Vec2 *cornerC) {
+    Segment edge;
+    edge.mStart = *cornerB;
+    edge.mEnd = *cornerA;
+    BOOL side = IsCrossNotPositiveTwin(edge, *point);
+    edge.mStart = *cornerC;
+    edge.mEnd = *cornerB;
+    if (side != IsCrossNotPositiveTwin(edge, *point)) {
+        return FALSE;
     }
-    l.mStart = *a1;
-    l.mEnd = *a3;
-    return v == func_ov003_020e762c(l, *a0);
+    edge.mStart = *cornerA;
+    edge.mEnd = *cornerC;
+    return side == IsCrossNotPositiveTwin(edge, *point);
 }
 
-s32 func_ov003_020e7838(Vec2 *a0) {
-    if (func_ov003_020e7750(a0, a0 + 1, a0 + 2, a0 + 3) != 0) {
+s32 FindInnerCorner(Vec2 *corners) {
+    if (IsPointInTriangle(corners, corners + 1, corners + 2, corners + 3) != FALSE) {
         return 0;
     }
-    if (func_ov003_020e7750(a0 + 1, a0 + 2, a0 + 3, a0) != 0) {
+    if (IsPointInTriangle(corners + 1, corners + 2, corners + 3, corners) != FALSE) {
         return 1;
     }
-    return func_ov003_020e7750(a0 + 2, a0 + 3, a0, a0 + 1) != 0 ? 2 : 3;
+    return IsPointInTriangle(corners + 2, corners + 3, corners, corners + 1) != FALSE ? 2 : 3;
 }
 
-void func_ov003_020e78a0(CCaptureDeltaLine *a0) {
-    a0->Clear();
-    a0->FindActorData();
+void InitCaptureDeltaLine(CCaptureDeltaLine *line) {
+    line->Clear();
+    line->FindActorData();
 }
 
 void CCaptureDeltaLine::Clear() {
     mIsClosed = FALSE;
-    mActorData = 0;
+    mActorData = NULL;
 }
 
 void CCaptureDeltaLine::FindActorData() {
-    mActorData = (Unkov003_020e7934C *) gCaptureActorDataManage.FindData(0x18ff, 0xff, 0x65);
+    mActorData = (ActorDataView *) gCaptureActorDataManage.FindData(0x18ff, 0xff, 0x65);
 }
 
-void CDrawable::func_ov003_020e78f4() {
+void CDrawable::AddToRendererTwin() {
     gRenderer.AddDrawable(this);
 }

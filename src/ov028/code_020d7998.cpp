@@ -106,8 +106,7 @@ void CDemoLine::func_ov028_020d79e8() {
 }
 
 void CDemoLine::func_ov028_020d7a1c() {
-    mUnk_a38 =
-        (struct Unkov003_020e7934C *) data_ov028_020dd700->mUnk_17c.FindOrLoadData(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
+    mUnk_a38 = (struct ActorDataView *) data_ov028_020dd700->mUnk_17c.FindOrLoadData(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
 }
 
 void CDemoLine::func_ov028_020d7a74(s32 a1) {
@@ -234,10 +233,10 @@ static inline void func_ov028_020d7cac_inline6(s32 a0, s32 a1) {
 
 void CDemoLine::func_v3(IDrawableListener *a1) {
     if (mUnk_a10 >= 2) {
-        struct Unkov003_020e7934G *v2 = func_ov003_020e7934_inline(mUnk_a38, 0);
-        struct Vec2 *v3 = mUnk_a38->mUnk_18;
+        struct TextureView *v2 = func_ov003_020e7934_inline(mUnk_a38, 0);
+        struct Vec2 *v3 = mUnk_a38->mPalette;
 
-        reg_G3_TEXIMAGE_PARAM = (u16) v2->mUnk_0c & -0xe0000001 | (v2->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
+        reg_G3_TEXIMAGE_PARAM = (u16) v2->mVramKey & -0xe0000001 | (v2->mFormat << 0x1a) | 0x230000 | 0x61000000;
         func_ov028_020d7cac_inline5((u16) v3->mY << 3, v3->mX);
         reg_G3_POLYGON_ATTR = mUnk_a1c << 0x10 | 0xc0;
         G3_Color(mUnk_a14);

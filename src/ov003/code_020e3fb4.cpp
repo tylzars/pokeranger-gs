@@ -299,7 +299,7 @@ void CapturePlayerManage::SetPlayer(s32 index, CCapturePlayer *player) {
 }
 
 void CapturePlayerManage::Init(s32 playerCount, s32 isHost, CCaptureContext *context) {
-    struct Unkov003_020e461c *deltaManage;
+    struct CaptureDeltaManage *deltaManage;
 
     mHostPlayerIndex = 0xff;
     mPlayerCount = playerCount;
@@ -316,24 +316,24 @@ void CapturePlayerManage::Init(s32 playerCount, s32 isHost, CCaptureContext *con
     NopPlayers(mPlayers);
     LoadChargePointGraphics();
     if (!context->IsSinglePlay()) {
-        deltaManage = new Unkov003_020e461c;
+        deltaManage = new CaptureDeltaManage;
         mDeltaManage = deltaManage;
-        deltaManage->func_ov003_020e8744();
-        mDeltaManage->func_ov003_020e88dc();
+        deltaManage->ResetWrapper();
+        mDeltaManage->NopCaptureDeltaManage();
     }
     mChargeBlockTimer = 0;
     mLineBlockTimer = 0;
 }
 
 void CapturePlayerManage::Release() {
-    struct Unkov003_020e461c *deltaManage;
-    struct Unkov003_020e461c *deletedDelta;
+    struct CaptureDeltaManage *deltaManage;
+    struct CaptureDeltaManage *deletedDelta;
     u32 index;
     CCapturePlayer *player;
 
     deltaManage = mDeltaManage;
     if (deltaManage != NULL) {
-        deltaManage->func_ov003_020e8750();
+        deltaManage->Reset();
         deletedDelta = mDeltaManage;
         if (deletedDelta != NULL) {
             delete deletedDelta;
@@ -354,7 +354,7 @@ void CapturePlayerManage::Reset() {
     s32 index;
     CCapturePlayer *player;
     s32 kind;
-    struct Unkov003_020e461c *deltaManage;
+    struct CaptureDeltaManage *deltaManage;
 
     for (index = 0; index < 4; index++) {
         player = (mPlayers[index]);
@@ -367,7 +367,7 @@ void CapturePlayerManage::Reset() {
     }
     deltaManage = mDeltaManage;
     if (deltaManage) {
-        deltaManage->func_ov003_020e88e0();
+        deltaManage->ResetWrapperTwin();
     }
     gCaptureCommandManage->mPendingTarget = 0;
     mChargeBlockTimer = 0;

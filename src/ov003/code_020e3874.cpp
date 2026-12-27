@@ -141,10 +141,10 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union Unkov003_020e3874 *args) {
         }
         case 0x85: {
             s32 assistIndex = args->mUnk_00_3[0];
-            if (mPokeAssist.mUnk_c58 > assistIndex) {
-                mPokeAssist.func_ov003_020e9580(assistIndex);
+            if (mPokeAssist.mAssistCount > assistIndex) {
+                mPokeAssist.StartAssist(assistIndex);
             } else {
-                mPokeAssist.func_ov003_020e96cc();
+                mPokeAssist.EndAssist();
             }
             return TRUE;
         }
@@ -191,7 +191,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union Unkov003_020e3874 *args) {
                 while ((pokemon = iterator.Next()) != NULL) {
                     s32 objectId = pokemon->mUnk_08 & 0xff;
                     if (args->mUnk_00_3[2] & (1 << objectId)) {
-                        commands->StartDelayedHit(objectId, mPlayerManage->mDeltaManage->mUnk_08);
+                        commands->StartDelayedHit(objectId, mPlayerManage->mDeltaManage->mDamage);
                     }
                 }
             }

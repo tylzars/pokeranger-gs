@@ -47,7 +47,7 @@ public:
     /* a32 */ s16 mUnk_a32;
     /* a34 */ s16 mUnk_a34;
     /* a36 */ s16 mUnk_a36;
-    /* a38 */ struct Unkov003_020e7934C *mUnk_a38;
+    /* a38 */ struct ActorDataView *mUnk_a38;
     /* a3c */ u8 pad_a3c[0x4];
 };
 

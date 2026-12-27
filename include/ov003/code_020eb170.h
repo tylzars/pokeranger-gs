@@ -4,12 +4,12 @@
 #include "main/code_02010000.h"
 #include "types.h"
 
-struct Unkov003_020ea56cV;
+struct CapturePartyAssist;
 class CCapturePlayer;
 class CCaptureActorDataManage;
 class CCapturePokemonSkill;
 class CActor;
-struct Unkov003_020ea56cV;
+struct CapturePartyAssist;
 struct Unkov003_020eb170D;
 struct Unkov003_020eb170E;
 struct Unkov003_020eb7c4;
@@ -73,9 +73,9 @@ struct Unkov003_020eb7c4 {
     /* ebc */ CActor *mUnk_ebc;
     /* ec0 */ CActor *mUnk_ec0;
     /* ec4 */ CActor *mUnk_ec4;
-    /* ec8 */ struct Unkov003_020ea56cV *mUnk_ec8;
+    /* ec8 */ struct CapturePartyAssist *mUnk_ec8;
     /* ecc */ class CCapturePokemonSkill *mUnk_ecc;
-    /* ed0 */ struct Unkov003_020ea56cV *mUnk_ed0;
+    /* ed0 */ struct CapturePartyAssist *mUnk_ed0;
     /* ed4 */ u8 mUnk_ed4;
     /* ed5 */ u8 mUnk_ed5;
     /* ed6 */ s8 mUnk_ed6;

@@ -9,171 +9,171 @@
 #include "ov003/code_020edb9c.h"
 #include "main/code_0201071c.h"
 
-static inline void func_ov003_020ea688_inline(struct Unkov003_020ea56cV *a0) {
-    a0->mUnk_28 = 1;
-    a0->mUnk_26 = 0;
-    a0->mUnk_24 = a0->mUnk_4f4->mUnk_4c;
-    if (a0->mUnk_27 != 0) {
-        a0->mUnk_27--;
+static inline void UpdateAct_inline(struct CapturePartyAssist *a0) {
+    a0->mShowsEntryActor = TRUE;
+    a0->mActStep = CAPTURE_PARTY_ASSIST_ACT_WAIT;
+    a0->mTimer = a0->mCaptureParam->mUnk_4c;
+    if (a0->mAttacksLeft != 0) {
+        a0->mAttacksLeft--;
     }
-    if (a0->mUnk_27 == 0) {
-        a0->mUnk_26 = 3;
-        a0->mUnk_24 = 0x1e;
+    if (a0->mAttacksLeft == 0) {
+        a0->mActStep = CAPTURE_PARTY_ASSIST_ACT_END_WAIT;
+        a0->mTimer = 0x1e;
     }
 }
 
-static inline void func_ov003_020ea688_inline2(struct Unkov003_020ea56cV *a0, s32 y, s32 x) {
-    CActor *v33 = a0->mUnk_2dc;
+static inline void UpdateAct_inline2(struct CapturePartyAssist *a0, s32 y, s32 x) {
+    CActor *v33 = a0->mEntryActor;
     s32 v36 = v33->mHeightMotion.mBaseHeight + v33->mHeightMotion.mOffset;
     Vec2 *v37 = v33->GetPosition();
-    a0->mUnk_2e0.SetPositionXY(v37->mX + (x << 4), v33->GetPosition()->mY - v36 + (y << 4));
+    a0->mExitEffect.SetPositionXY(v37->mX + (x << 4), v33->GetPosition()->mY - v36 + (y << 4));
 }
 
-void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
-    switch (mUnk_26) {
-        case 0:
-            if (mUnk_24 != 0) {
-                mUnk_24--;
+void CapturePartyAssist::UpdateAct(s32 frames) {
+    switch (mActStep) {
+        case CAPTURE_PARTY_ASSIST_ACT_WAIT:
+            if (mTimer != 0) {
+                mTimer--;
             } else {
-                mUnk_24 = 0x3c;
-                mUnk_26 = 1;
-                mUnk_28 = 0;
-                mUnk_f8.SetAnim(8, 1);
-                gSoundManager.StartStreamTwin(mUnk_4f0->mBrowserNumber, 0x40);
+                mTimer = 0x3c;
+                mActStep = CAPTURE_PARTY_ASSIST_ACT_APPEAR;
+                mShowsEntryActor = FALSE;
+                mActor.SetAnim(8, 1);
+                gSoundManager.StartStreamTwin(mPokeParam->mBrowserNumber, 0x40);
             }
             break;
-        case 1:
-            if (mUnk_f8.mAnimPlayer.mLooped != FALSE || mUnk_f8.mAnimPlayer.func_ov003_020efebc_inline()) {
-                mUnk_26 = 2;
-                if (mUnk_f8.HasAnim(0x10)) {
-                    mUnk_f8.SetAnim(0x10, 1);
-                    if (mUnk_f8.mAnimPlayer.mLoops == TRUE) {
-                        mUnk_29 = 1;
+        case CAPTURE_PARTY_ASSIST_ACT_APPEAR:
+            if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.func_ov003_020efebc_inline()) {
+                mActStep = CAPTURE_PARTY_ASSIST_ACT_ATTACK;
+                if (mActor.HasAnim(0x10)) {
+                    mActor.SetAnim(0x10, 1);
+                    if (mActor.mAnimPlayer.mLoops == TRUE) {
+                        mAttackAnimLoops = TRUE;
                     } else {
-                        mUnk_29 = 0;
+                        mAttackAnimLoops = FALSE;
                     }
                 }
-                mUnk_f4->StartAtAngle(&mUnk_f8, mUnk_f8.mFacingAngle);
-                mUnk_24 = 0x1e;
+                mSkill->StartAtAngle(&mActor, mActor.mFacingAngle);
+                mTimer = 0x1e;
             }
             break;
-        case 2:
-            if (mUnk_4f0->mUnk_54 != 0 || mUnk_29 != 0) {
-                if (mUnk_24 != 0) {
-                    mUnk_24--;
-                } else if (mUnk_f4->mIsRunning == FALSE) {
-                    if (mUnk_f8.mAnimPlayer.mLooped != FALSE || mUnk_f8.mAnimPlayer.func_ov003_020efebc_inline()) {
-                        if (mUnk_f8.mAnimId == 0x10 && mUnk_f8.HasAnim(0x20)) {
-                            mUnk_f8.SetAnim(0x20, 1);
+        case CAPTURE_PARTY_ASSIST_ACT_ATTACK:
+            if (mPokeParam->mUnk_54 != 0 || mAttackAnimLoops != FALSE) {
+                if (mTimer != 0) {
+                    mTimer--;
+                } else if (mSkill->mIsRunning == FALSE) {
+                    if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.func_ov003_020efebc_inline()) {
+                        if (mActor.mAnimId == 0x10 && mActor.HasAnim(0x20)) {
+                            mActor.SetAnim(0x20, 1);
                         } else {
-                            func_ov003_020ea688_inline(this);
+                            UpdateAct_inline(this);
                         }
                     }
                 }
             } else {
-                if (mUnk_f4->mIsRunning == FALSE) {
-                    s32 v18 = 1;
-                    if (mUnk_28 == 0) {
-                        if (mUnk_f8.mAnimPlayer.mLooped != FALSE || mUnk_f8.mAnimPlayer.func_ov003_020efebc_inline()) {
-                            if (mUnk_f8.mAnimId == 0x10 && mUnk_f8.HasAnim(0x20)) {
-                                mUnk_f8.SetAnim(0x20, 1);
-                                v18 = 0;
+                if (mSkill->mIsRunning == FALSE) {
+                    BOOL isDone = TRUE;
+                    if (mShowsEntryActor == FALSE) {
+                        if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.func_ov003_020efebc_inline()) {
+                            if (mActor.mAnimId == 0x10 && mActor.HasAnim(0x20)) {
+                                mActor.SetAnim(0x20, 1);
+                                isDone = FALSE;
                             }
                         } else {
-                            v18 = 0;
+                            isDone = FALSE;
                         }
                     }
-                    if (v18 != 0) {
-                        func_ov003_020ea688_inline(this);
+                    if (isDone != FALSE) {
+                        UpdateAct_inline(this);
                     }
-                } else if (mUnk_28 == 0) {
-                    switch (mUnk_f8.mAnimId) {
+                } else if (mShowsEntryActor == FALSE) {
+                    switch (mActor.mAnimId) {
                         case 0x10:
-                            if (mUnk_f8.mAnimPlayer.mLooped != FALSE ||
-                                mUnk_f8.mAnimPlayer.func_ov003_020efebc_inline()) {
-                                if (!mUnk_f8.HasAnim(0x20)) {
-                                    mUnk_28 = 1;
+                            if (mActor.mAnimPlayer.mLooped != FALSE ||
+                                mActor.mAnimPlayer.func_ov003_020efebc_inline()) {
+                                if (!mActor.HasAnim(0x20)) {
+                                    mShowsEntryActor = TRUE;
                                 } else {
-                                    mUnk_f8.SetAnim(0x20, 1);
+                                    mActor.SetAnim(0x20, 1);
                                 }
                             }
                             break;
                         case 0x20:
-                            if (mUnk_f8.mAnimPlayer.func_ov003_020efebc_inline()) {
-                                mUnk_28 = 1;
+                            if (mActor.mAnimPlayer.func_ov003_020efebc_inline()) {
+                                mShowsEntryActor = TRUE;
                             }
                             break;
                     }
                 }
             }
             break;
-        case 3:
-            if (mUnk_24 != 0) {
-                mUnk_24--;
+        case CAPTURE_PARTY_ASSIST_ACT_END_WAIT:
+            if (mTimer != 0) {
+                mTimer--;
             } else {
-                mUnk_26 = 4;
-                mUnk_24 = 0x1e;
+                mActStep = CAPTURE_PARTY_ASSIST_ACT_RISE_AWAY;
+                mTimer = 0x1e;
             }
             break;
-        case 4:
-            if (mUnk_24 != 0) {
-                mUnk_24--;
-                s32 v24 = 0x1e - mUnk_24;
-                s32 v25 = 0xa - v24;
-                mUnk_2dc->mHeightMotion.mBaseHeight = v24 * (v24 * v24) * 0x333;
-                if (v25 < 0) {
-                    v25 = 0;
+        case CAPTURE_PARTY_ASSIST_ACT_RISE_AWAY:
+            if (mTimer != 0) {
+                mTimer--;
+                s32 progress = 0x1e - mTimer;
+                s32 width = 0xa - progress;
+                mEntryActor->mHeightMotion.mBaseHeight = progress * (progress * progress) * 0x333;
+                if (width < 0) {
+                    width = 0;
                 }
-                CActor *v26 = mUnk_2dc;
-                v26->mDrawImp.mScaleX = 4096.0f * (0.1f * v25);
-                v26->mDrawImp.mScaleY = 4096.0f * (1.0f + 0.1f * (10 - v25));
-                CActor *v27 = mUnk_2dc;
-                s32 v28 = v27->mHeightMotion.mBaseHeight + v27->mHeightMotion.mOffset;
-                if (v27->GetPosition()->mY - v28 < 0) {
-                    mUnk_f4->Stop();
-                    mUnk_22 = 4;
+                CActor *actor = mEntryActor;
+                actor->mDrawImp.mScaleX = 4096.0f * (0.1f * width);
+                actor->mDrawImp.mScaleY = 4096.0f * (1.0f + 0.1f * (10 - width));
+                CActor *heightActor = mEntryActor;
+                s32 height = heightActor->mHeightMotion.mBaseHeight + heightActor->mHeightMotion.mOffset;
+                if (heightActor->GetPosition()->mY - height < 0) {
+                    mSkill->Stop();
+                    mState = CAPTURE_PARTY_ASSIST_STATE_DONE;
                 }
             } else {
-                mUnk_f4->Stop();
-                mUnk_22 = 4;
+                mSkill->Stop();
+                mState = CAPTURE_PARTY_ASSIST_STATE_DONE;
             }
             break;
-        case 5:
-            if (mUnk_24 != 0) {
-                mUnk_24--;
-                UnkS16x3 *v32 = mUnk_2dc->mAnimPlayer.GetPoint(0);
-                if (v32) {
-                    func_ov003_020ea688_inline2(this, v32->mUnk_02, v32->mUnk_00);
+        case CAPTURE_PARTY_ASSIST_ACT_HIT_JUMP:
+            if (mTimer != 0) {
+                mTimer--;
+                UnkS16x3 *point = mEntryActor->mAnimPlayer.GetPoint(0);
+                if (point) {
+                    UpdateAct_inline2(this, point->mUnk_02, point->mUnk_00);
                 }
-                mUnk_2e0.Update(a1);
+                mExitEffect.Update(frames);
             } else {
-                if (mUnk_08 < 0x80000) {
-                    mUnk_2dc->SetFacingAngle(0xb000);
-                    mUnk_2dc->mMover.StartAngleMove(0xb000, 0x4000);
+                if (mX < 0x80000) {
+                    mEntryActor->SetFacingAngle(0xb000);
+                    mEntryActor->mMover.StartAngleMove(0xb000, 0x4000);
                 } else {
-                    mUnk_2dc->SetFacingAngle(0xd000);
-                    mUnk_2dc->mMover.StartAngleMove(0xd000, 0x4000);
+                    mEntryActor->SetFacingAngle(0xd000);
+                    mEntryActor->mMover.StartAngleMove(0xd000, 0x4000);
                 }
-                mUnk_24 = 0x50;
-                mUnk_26 = 6;
+                mTimer = 0x50;
+                mActStep = CAPTURE_PARTY_ASSIST_ACT_HIT_FLEE;
             }
             break;
-        case 6:
-            if (mUnk_24 != 0 && mUnk_2dc->GetPosition()->mY > -0xa000) {
-                mUnk_24--;
-                UnkS16x3 *v42 = mUnk_2dc->mAnimPlayer.GetPoint(0);
-                if (v42) {
-                    func_ov003_020ea688_inline2(this, v42->mUnk_02, v42->mUnk_00);
+        case CAPTURE_PARTY_ASSIST_ACT_HIT_FLEE:
+            if (mTimer != 0 && mEntryActor->GetPosition()->mY > -0xa000) {
+                mTimer--;
+                UnkS16x3 *fleePoint = mEntryActor->mAnimPlayer.GetPoint(0);
+                if (fleePoint) {
+                    UpdateAct_inline2(this, fleePoint->mUnk_02, fleePoint->mUnk_00);
                 }
-                mUnk_2e0.Update(a1);
+                mExitEffect.Update(frames);
             } else {
-                mUnk_26 = 7;
-                mUnk_22 = 4;
-                mUnk_f4->Stop();
+                mActStep = CAPTURE_PARTY_ASSIST_ACT_GONE;
+                mState = CAPTURE_PARTY_ASSIST_STATE_DONE;
+                mSkill->Stop();
             }
             break;
     }
-    if (mUnk_14 != 0) {
-        mUnk_14--;
+    if (mHitBlockTimer != 0) {
+        mHitBlockTimer--;
     }
 }

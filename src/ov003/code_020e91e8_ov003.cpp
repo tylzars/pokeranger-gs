@@ -44,25 +44,25 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-const PokeAssistData data_ov003_021196f4[7] = {
+const PokeAssistData gPokeAssistData[7] = {
     {{0, 0, 1}, 10}, {{0, 0, 0}, 0},        {{5242930, 150, 1}, 15}, {{20, 0, 1}, 15},
     {{0, 0, 1}, 10}, {{327681, 15, 1}, 15}, {{1, 0, 0}, 5},
 };
 
-Unkov003_020e9210 data_ov003_0211e658;
+PokeAssistTable gPokeAssistTable;
 
-void Unkov003_020e9210::func_ov003_020e9210() {
-    mUnk_00 = 0;
+void PokeAssistTable::Clear() {
+    mData = NULL;
 }
 
-void Unkov003_020e9210::func_ov003_020e921c() {
-    mUnk_00 = data_ov003_021196f4;
+void PokeAssistTable::Init() {
+    mData = gPokeAssistData;
 }
 
-const PokeAssistData *Unkov003_020e9210::func_ov003_020e922c(s32 a1) {
-    return mUnk_00 + a1;
+const PokeAssistData *PokeAssistTable::GetData(s32 kind) {
+    return mData + kind;
 }
 
-void CCapturePokeAssist::func_ov003_020e9238() {
-    mUnk_54 = data_ov003_0211e658.func_ov003_020e922c(func_v10());
+void CCapturePokeAssist::InitData() {
+    mData = gPokeAssistTable.GetData(GetKind());
 }

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unkov003_020ea56cV;
+struct CapturePartyAssist;
 
 extern "C" s32 _fadd(s32 a0, s32 a1);
 extern "C" s32 _ffix(s32 a0);

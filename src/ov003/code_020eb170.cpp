@@ -39,26 +39,26 @@
 #include "unk_virtuals.h"
 #include "main/code_02010668.h"
 
-static inline CCaptureActor *func_ov003_020eb170_inline(s32 a0, s32 a1) {
+static inline CCaptureActor *CheckSkillHits_inline(s32 a0, s32 a1) {
     return ((CCapturePokemonManage *) a0)->func_ov003_020f3408(a1);
 }
 
-s32 Unkov003_020ea56cV::func_ov003_020eb170() {
+BOOL CapturePartyAssist::CheckSkillHits() {
     s32 v5;
     s32 v4;
     CCaptureCommandManage *v1 = gCaptureCommandManage;
     CCapturePokemonManage *v2 = gCapturePokemonManage;
-    CPokemonSkill *v3 = mUnk_f4;
+    CPokemonSkill *v3 = mSkill;
     CActorEffectPokemonSkill *v6;
     s32 v7;
 
     if (v3 == 0) {
-        return 0;
+        return FALSE;
     }
     if (v3->mIsRunning != FALSE) {
         v4 = v3->mEffectCount;
         for (v5 = 0; v5 < v4; v5++) {
-            v3 = mUnk_f4;
+            v3 = mSkill;
             v6 = v5 < v3->mEffectCount ? &v3->mEffects[v5] : 0;
             s32 v8 = 0;
             if (v6->mEffectState != EFFECT_STATE_NONE && v6->mEffectState != EFFECT_STATE_DONE) {
@@ -73,44 +73,44 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 if (v7 == 0) {
                     continue;
                 }
-                if (mUnk_4f8->mUnk_09 != 0) {
-                    v6->mHitTimer = mUnk_4f8->mUnk_09 + 1;
+                if (mSkillParam->mUnk_09 != 0) {
+                    v6->mHitTimer = mSkillParam->mUnk_09 + 1;
                 } else {
                     v6->StopEffect(0);
                 }
                 for (s32 v9 = 0; v9 < 8; v9++) {
                     if (((u32) v7 & (1 << v9)) != 0) {
                         if (pos.mUnk_08 <= 0x8000) {
-                            mUnk_4ec->mAssistManage->func_ov003_020ec8dc(&pos);
+                            mPlayer->mAssistManage->func_ov003_020ec8dc(&pos);
                         } else {
-                            CCaptureActor *v10 = func_ov003_020eb170_inline((s32) v2, v9);
+                            CCaptureActor *v10 = CheckSkillHits_inline((s32) v2, v9);
                             if (v10 != 0) {
                                 struct Vec2 b04 = v10->func_1d4_inline();
-                                mUnk_4ec->mAssistManage->func_ov003_020ec8dc(&b04);
+                                mPlayer->mAssistManage->func_ov003_020ec8dc(&b04);
                             }
                         }
                     }
                 }
-                if (mUnk_4ec->mKind == 1) {
+                if (mPlayer->mKind == 1) {
                     struct Unkov003_020eb170 b74;
                     struct Unkov003_020eb170B *v12;
                     u16 v13;
 
-                    b74.mUnk_00 = mUnk_4ec->mPlayerIndex;
+                    b74.mUnk_00 = mPlayer->mPlayerIndex;
                     b74.mUnk_01 = 0x8d;
                     v12 = &b74.mUnk_04;
-                    v13 = mUnk_02;
+                    v13 = mSkillIndex;
                     v12->mUnk_05 = v7;
                     v12->mUnk_00 = v13;
-                    v12->mUnk_02 = mUnk_04;
+                    v12->mUnk_02 = mPower;
                     if (gCurrentCaptureContext->IsSinglePlay()) {
-                        v12->mUnk_04 = mUnk_15;
+                        v12->mUnk_04 = mIsPartnerAssist;
                     } else {
-                        v12->mUnk_04 = (mUnk_4ec->mBoostBits & 4) != 0;
+                        v12->mUnk_04 = (mPlayer->mBoostBits & 4) != 0;
                     }
                     v1->StoreCommand(&b74, 1);
                 }
-                return 1;
+                return TRUE;
             } else {
                 struct Unkov003_020eb170D b64;
                 struct Vec2 b24[8];
@@ -120,47 +120,47 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 if (v7 == 0) {
                     continue;
                 }
-                if (mUnk_4f8->mUnk_09 != 0) {
-                    v6->mHitTimer = mUnk_4f8->mUnk_09 + 1;
+                if (mSkillParam->mUnk_09 != 0) {
+                    v6->mHitTimer = mSkillParam->mUnk_09 + 1;
                 } else {
                     v6->StopEffect(0);
                 }
                 for (s32 v11 = 0; v11 < 8; v11++) {
                     if ((v7 & (1 << v11)) != 0) {
-                        mUnk_4ec->mAssistManage->func_ov003_020ec8dc(b24);
+                        mPlayer->mAssistManage->func_ov003_020ec8dc(b24);
                     }
                 }
-                if (mUnk_4ec->mKind == 1) {
+                if (mPlayer->mKind == 1) {
                     struct Unkov003_020eb170 b18;
                     struct Unkov003_020eb170B *v12;
                     u16 v13;
 
-                    b18.mUnk_00 = mUnk_4ec->mPlayerIndex;
+                    b18.mUnk_00 = mPlayer->mPlayerIndex;
                     b18.mUnk_01 = 0x8d;
                     v12 = &b18.mUnk_04;
-                    v13 = mUnk_02;
+                    v13 = mSkillIndex;
                     v12->mUnk_05 = v7;
                     v12->mUnk_00 = v13;
-                    v12->mUnk_02 = mUnk_04;
+                    v12->mUnk_02 = mPower;
                     if (gCurrentCaptureContext->IsSinglePlay()) {
-                        v12->mUnk_04 = mUnk_15;
+                        v12->mUnk_04 = mIsPartnerAssist;
                     } else {
-                        v12->mUnk_04 = (mUnk_4ec->mBoostBits & 4) != 0;
+                        v12->mUnk_04 = (mPlayer->mBoostBits & 4) != 0;
                     }
                     v1->StoreCommand(&b18, 1);
                 }
-                return 1;
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 dec_b4f4(Unkov003_020ea56cV *a0) {
-    if (a0->mUnk_12 != 0) {
-        a0->mUnk_12--;
+static inline s32 dec_b4f4(CapturePartyAssist *a0) {
+    if (a0->mHitsLeft != 0) {
+        a0->mHitsLeft--;
     }
-    return a0->mUnk_12 == 0;
+    return a0->mHitsLeft == 0;
 }
 struct V_b4f4 {
     s32 a, b;
@@ -173,7 +173,7 @@ static inline void set_xy_b4f4(struct UnkS32x3 *d, s32 x, s32 y) {
     d->mUnk_04 = y;
     d->mUnk_00 = x;
 }
-s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
+BOOL CapturePartyAssist::CheckHitsTaken() {
     CCapturePokemonManage *v1;
     CCapturePokemon *v2;
     s32 v3;
@@ -197,15 +197,15 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
     s32 v24;
     ActorIterator sp8;
 
-    if (mUnk_4ec->mKind != 1) {
-        return 0;
+    if (mPlayer->mKind != 1) {
+        return FALSE;
     }
     v1 = gCapturePokemonManage;
-    if (mUnk_14 != 0) {
-        return 0;
+    if (mHitBlockTimer != 0) {
+        return FALSE;
     }
-    if (mUnk_26 >= 4) {
-        return 0;
+    if (mActStep >= CAPTURE_PARTY_ASSIST_ACT_RISE_AWAY) {
+        return FALSE;
     }
     sp8.Init(v1);
     for (v2 = CCapturePokemonManage::Next(&sp8); v2; v2 = CCapturePokemonManage::Next(&sp8)) {
@@ -231,9 +231,9 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                             if (v11->mMotionKind != EFFECT_MOTION_RAY) {
                                 Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &v11->mHitX;
                                 if (pos.mUnk_08 != 0) {
-                                    v15 = &mUnk_f8;
+                                    v15 = &mActor;
                                     if (v15->func_v22(&pos) != 0) {
-                                        mUnk_14 = 0x1e;
+                                        mHitBlockTimer = 0x1e;
                                         return dec_b4f4(this);
                                     }
                                 }
@@ -242,10 +242,10 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                                 struct UnkS32x3 sp10;
                                 *&sp1c = *(struct Quad_b4f4 *) &v11->mRayStart;
                                 v20 = v11->GetMainHitRadius();
-                                set_xy_b4f4(&sp10, mUnk_f8.mUnk_1d4.mX, mUnk_f8.mUnk_1d4.mY);
-                                sp10.mUnk_08 = mUnk_f8.mUnk_1d4.mUnk_08 + v20;
+                                set_xy_b4f4(&sp10, mActor.mUnk_1d4.mX, mActor.mUnk_1d4.mY);
+                                sp10.mUnk_08 = mActor.mUnk_1d4.mUnk_08 + v20;
                                 if (DoesCircleOverlapSegment(&sp1c, &sp10) != 0) {
-                                    mUnk_14 = 0x1e;
+                                    mHitBlockTimer = 0x1e;
                                     return dec_b4f4(this);
                                 }
                             }
@@ -257,26 +257,26 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
             v3 = v24;
         } while (v24 < 6);
     }
-    return 0;
+    return FALSE;
 }
 
-void Unkov003_020ea56cV::func_ov003_020eb748() {
-    func_ov003_020eaf6c();
-    if (mUnk_23 != 0) {
-        mUnk_f4->Stop();
+void CapturePartyAssist::Cancel() {
+    Hide();
+    if (mLoadState != CAPTURE_PARTY_ASSIST_LOAD_NONE) {
+        mSkill->Stop();
     }
     if (gCurrentCaptureContext->IsSinglePlay() != 0) {
-        func_ov003_020eafa0();
+        Dismiss();
         return;
     }
-    mUnk_26 = 0;
-    mUnk_12 = 1;
+    mActStep = CAPTURE_PARTY_ASSIST_ACT_WAIT;
+    mHitsLeft = 1;
 }
 
-u8 Unkov003_020ea56cV::func_ov003_020eb7a8(s32 a1) {
+u8 CapturePartyAssist::GetScriptValue(s32 a1) {
     switch (a1) {
         case 0:
-            return mUnk_4f8->mUnk_06;
+            return mSkillParam->mUnk_06;
     }
     return 0;
 }
@@ -302,11 +302,11 @@ void Unkov003_020eb7c4::func_ov003_020eb850(s32 a1, CCapturePlayer *a2, s32 a3) 
     mUnk_eb8 = &gCaptureActorDataManage;
     mUnk_ed4 = a1;
     mUnk_eb4 = a2;
-    mUnk_ec8 = new Unkov003_020ea56cV[mUnk_ed4];
+    mUnk_ec8 = new CapturePartyAssist[mUnk_ed4];
     mUnk_ecc = new CCapturePokemonSkill[mUnk_ed4];
     mUnk_ebc = new CActor[mUnk_ed4];
     for (v1 = 0; v1 < mUnk_ed4; v1++) {
-        mUnk_ec8[v1].func_ov003_020e9e30(mUnk_eb4, &mUnk_ecc[v1]);
+        mUnk_ec8[v1].Init(mUnk_eb4, &mUnk_ecc[v1]);
     }
     if (a3 != 0) {
         mUnk_ec4 = new CActor;
@@ -324,12 +324,12 @@ void Unkov003_020eb7c4::func_ov003_020eb850(s32 a1, CCapturePlayer *a2, s32 a3) 
 void Unkov003_020eb7c4::func_ov003_020ebad8() {
     s32 v1;
     CActor *v2;
-    Unkov003_020ea56cV *v3;
+    CapturePartyAssist *v3;
     CPokemonSkill *v4;
     CActor *v5;
 
     for (v1 = 0; v1 < mUnk_ed4; v1++) {
-        mUnk_ec8[v1].func_ov003_020e9ebc();
+        mUnk_ec8[v1].Release();
     }
     v2 = mUnk_ebc;
     if (v2 != 0) {

@@ -65,11 +65,12 @@ s32 Unkov003_020eb7c4::func_ov003_020eca68() {
     if (mUnk_ed9 == 3 && mUnk_ed0 != NULL) {
         BOOL b = FALSE;
 
-        if (mUnk_ed0->mUnk_22 >= 3 && mUnk_ed0->mUnk_22 < 4) {
+        if (mUnk_ed0->mState >= CAPTURE_PARTY_ASSIST_STATE_ACTING &&
+            mUnk_ed0->mState < CAPTURE_PARTY_ASSIST_STATE_DONE) {
             b = TRUE;
         }
         if (b && a->IsPlayerCommandTaken(mUnk_eb4->mPlayerIndex) != 0) {
-            return mUnk_ed0->func_ov003_020eb170();
+            return mUnk_ed0->CheckSkillHits();
         }
     }
     return 0;
@@ -79,10 +80,11 @@ s32 Unkov003_020eb7c4::func_ov003_020ecadc() {
     if (mUnk_ed9 == 3 && mUnk_ed0 != NULL) {
         BOOL b = FALSE;
 
-        if (mUnk_ed0->mUnk_22 >= 3 && mUnk_ed0->mUnk_22 < 4) {
+        if (mUnk_ed0->mState >= CAPTURE_PARTY_ASSIST_STATE_ACTING &&
+            mUnk_ed0->mState < CAPTURE_PARTY_ASSIST_STATE_DONE) {
             b = TRUE;
         }
-        if (b && mUnk_ed0->func_ov003_020eb4f4() != 0) {
+        if (b && mUnk_ed0->CheckHitsTaken() != FALSE) {
             func_ov003_020ec814();
             return 1;
         }

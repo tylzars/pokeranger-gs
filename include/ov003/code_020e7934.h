@@ -11,16 +11,29 @@
 class IDrawableListener;
 class CCaptureDeltaPolygon;
 class CCaptureDeltaLine;
-struct Unkov003_020e7934C;
-struct Unkov003_020e7934G;
+struct ActorDataView;
+struct TextureView;
 
 struct Vec2;
-struct Unkov003_020e8028Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 mUnk_04;
+// CCaptureDeltaPolygon.mShapeBits
+#define CAPTURE_DELTA_SHAPE_CONCAVE 1
+// sides 0-1 and 2-3 cross
+#define CAPTURE_DELTA_SHAPE_CROSSED_FIRST 2
+// sides 1-2 and 3-0 cross
+#define CAPTURE_DELTA_SHAPE_CROSSED_SECOND 4
+// CaptureDeltaEcho.mState
+#define CAPTURE_DELTA_ECHO_WAITING 0
+#define CAPTURE_DELTA_ECHO_SHOWN 1
+#define CAPTURE_DELTA_ECHO_DONE 2
+// CCaptureDeltaPolygon.mState
+#define CAPTURE_DELTA_POLYGON_SHRINKING 0
+#define CAPTURE_DELTA_POLYGON_GROWING 1
+struct CaptureDeltaEcho {
+    /* 0 */ s32 mScale;
+    /* 4 */ u8 mState;
 };
 
-struct Unkov003_021196c4 {
+struct CaptureDeltaFanTable {
     /* 00 */ s32 mUnk_00[4][3];
 };
 
@@ -29,49 +42,49 @@ public:
     virtual ~CCaptureDeltaPolygon() {}
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    void func_ov003_020e7bac(Vec2 *a1, s32 a2);
-    void func_ov003_020e8028();
-    void func_ov003_020e8154();
-    void func_ov003_020e82b0();
-    void func_ov003_020e8508();
+    void Setup(Vec2 *a1, s32 a2);
+    void DrawTriangle();
+    void DrawQuad();
+    void DrawConcave();
+    void DrawCrossed();
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Vec2 mUnk_14;
-    /* 1c */ Vec2 mUnk_1c[4];
-    /* 3c */ u8 mUnk_3c;
-    /* 3d */ u8 mUnk_3d;
-    /* 3e */ u8 mUnk_3e;
-    /* 3f */ u8 mUnk_3f;
-    /* 40 */ u8 mUnk_40;
+    /* 0c */ s32 mCenterX;
+    /* 10 */ s32 mCenterY;
+    /* 14 */ struct Vec2 mCrossPoint;
+    /* 1c */ Vec2 mCorners[4];
+    /* 3c */ u8 mCornerCount;
+    /* 3d */ u8 mStateFrames;
+    /* 3e */ u8 mState;
+    /* 3f */ u8 mAlpha;
+    /* 40 */ u8 mInnerCorner;
     /* 41 */ u8 pad_41[0x1];
-    /* 42 */ u16 mUnk_42;
-    /* 44 */ u8 mUnk_44;
+    /* 42 */ u16 mAngle;
+    /* 44 */ u8 mShapeBits;
     /* 45 */ u8 pad_45[0x3];
-    /* 48 */ struct Unkov003_020e8028Z mUnk_48[5];
+    /* 48 */ struct CaptureDeltaEcho mEchoes[5];
 };
 
-struct Unkov003_020e7934C {
+struct ActorDataView {
     /* 000 */ u8 pad_00[0xc];
-    /* 00c */ u32 mUnk_0c;
+    /* 00c */ u32 mCharsCount;
     /* 010 */ u8 pad_10[0x8];
-    /* 018 */ struct Vec2 *mUnk_18;
+    /* 018 */ struct Vec2 *mPalette;
     /* 01c */ u8 pad_1c[0x4];
-    /* 020 */ struct Unkov003_020e7934G **mUnk_20;
+    /* 020 */ struct TextureView **mChars;
 };
 
-struct Unkov003_020e7934G {
+struct TextureView {
     /* 000 */ u8 pad_00[0x4];
-    /* 004 */ s32 mUnk_04;
+    /* 004 */ s32 mFormat;
     /* 008 */ u8 pad_08[0x4];
-    /* 00c */ s32 mUnk_0c;
+    /* 00c */ s32 mVramKey;
 };
 
-static inline struct Unkov003_020e7934G *func_ov003_020e7934_inline(struct Unkov003_020e7934C *c, u32 i) {
-    if (c->mUnk_20 && i < c->mUnk_0c) {
-        return c->mUnk_20[i];
+static inline struct TextureView *func_ov003_020e7934_inline(struct ActorDataView *c, u32 i) {
+    if (c->mChars && i < c->mCharsCount) {
+        return c->mChars[i];
     }
-    return 0;
+    return NULL;
 }
 
-void func_ov003_020e7e10(CCaptureDeltaPolygon *a0);
+void UpdateCaptureDeltaPolygon(CCaptureDeltaPolygon *polygon);

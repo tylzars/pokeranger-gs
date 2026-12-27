@@ -44,32 +44,32 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-void CCapturePokeAssistMaelstrom::func_v2() {}
+void CCapturePokeAssistMaelstrom::Setup() {}
 
-void CCapturePokeAssistMaelstrom::func_v3() {}
+void CCapturePokeAssistMaelstrom::Release() {}
 
-s32 CCapturePokeAssistMaelstrom::func_v7(s32 a1) {
-    struct Unkov003_020e99d0Z *v1;
-    ActorIterator *v2;
-    ActorIterator b0;
+s32 CCapturePokeAssistMaelstrom::Update(s32 frames) {
+    struct Unkov003_020e99d0Z *pokemon;
+    ActorIterator *iteratorPtr;
+    ActorIterator iterator;
 
-    b0.Init(gCapturePokemonManage);
-    v1 = (Unkov003_020e99d0Z *) b0.Next();
-    if (v1) {
-        v2 = &b0;
+    iterator.Init(gCapturePokemonManage);
+    pokemon = (Unkov003_020e99d0Z *) iterator.Next();
+    if (pokemon) {
+        iteratorPtr = &iterator;
         do {
-            if (v1->mUnk_04_0) {
-                v1->mUnk_4000 = v1->mUnk_4000 | 1;
+            if (pokemon->mEnabled) {
+                pokemon->mUnk_4000 = pokemon->mUnk_4000 | 1;
             }
-            v1 = (Unkov003_020e99d0Z *) v2->Next();
-        } while (v1);
+            pokemon = (Unkov003_020e99d0Z *) iteratorPtr->Next();
+        } while (pokemon);
     }
     return 1;
 }
 
-void CCapturePokeAssistMaelstrom::func_v8() {}
+void CCapturePokeAssistMaelstrom::Draw() {}
 
-void CCapturePokeAssistMaelstrom::func_v5() {
+void CCapturePokeAssistMaelstrom::Start() {
     gEnvEffectManage.SetSlotDrawOrder(0xf0, gEnvEffectManage.AddEffect(0xf0), -2);
     gSoundManager.StartSeqArc(0x183);
 }
@@ -78,21 +78,21 @@ s32 CCapturePokeAssistMaelstrom::func_v4() {
     return 0;
 }
 
-void CCapturePokeAssistMaelstrom::func_v6() {
-    struct Unkov003_020e99d0Z *v1;
-    ActorIterator *v2;
-    ActorIterator sp0;
+void CCapturePokeAssistMaelstrom::Stop() {
+    struct Unkov003_020e99d0Z *pokemon;
+    ActorIterator *iteratorPtr;
+    ActorIterator iterator;
 
-    sp0.Init(gCapturePokemonManage);
-    v1 = (Unkov003_020e99d0Z *) sp0.Next();
-    if (v1) {
-        v2 = &sp0;
+    iterator.Init(gCapturePokemonManage);
+    pokemon = (Unkov003_020e99d0Z *) iterator.Next();
+    if (pokemon) {
+        iteratorPtr = &iterator;
         do {
-            if (v1->mUnk_04_0) {
-                v1->mUnk_4000 = v1->mUnk_4000 & ~1;
+            if (pokemon->mEnabled) {
+                pokemon->mUnk_4000 = pokemon->mUnk_4000 & ~1;
             }
-            v1 = (Unkov003_020e99d0Z *) v2->Next();
-        } while (v1);
+            pokemon = (Unkov003_020e99d0Z *) iteratorPtr->Next();
+        } while (pokemon);
     }
     gEnvEffectManage.StopEffect(0xf0, -1);
     gSoundManager.StopSeqArc(0x183, 0xb4);
