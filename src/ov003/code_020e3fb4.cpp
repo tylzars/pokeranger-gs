@@ -57,7 +57,7 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
         this->func_ov003_020e26e8((u16) (v6 + 1));
         v7 = p->mUnk_92;
         if (v6 < 0x63) {
-            p->mUnk_33a8->func_ov003_020d4d38(v7, 0);
+            p->mUnk_33a8->ShowCount(v7, FALSE);
         }
     }
     if (func_ov003_020d1634() == 0) {
@@ -389,7 +389,7 @@ void func_ov003_020e4824(CCapturePlayer **a0, s32 a1, UnkU8x2 *a2, s32 a3) {
     if (a3 == 0) {
         return;
     }
-    func_ov003_020d43e4((Vec2 *) &v1->mUnk_164, a2->mUnk_00, a2->mUnk_01, 0);
+    SetVec2At((Vec2 *) &v1->mUnk_164, a2->mUnk_00, a2->mUnk_01, 0);
 }
 
 Unkov003_020e45d8 data_ov003_0211e558;

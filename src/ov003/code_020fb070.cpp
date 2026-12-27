@@ -78,7 +78,7 @@ void CCaptureResultState::Init(CCaptureContext *a1) {
     data_ov003_0211e228->func_ov003_020f84e0();
     gBinaryFileLoadManage->SetAsync(1, "CaptureResultState.cpp", 0x72, __FUNCTION__);
     a1->func_ov003_020d37d0();
-    a1->mUnk_08->func_ov003_020d5c00(2);
+    a1->mUnk_08->ChangeScreen(CAPTURE_UPPER_SCREEN_RESULT);
     v1 = 0;
     v2 = (data_ov003_0211e230);
     while (TRUE) {
@@ -132,7 +132,7 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
     v1 = mUnk_04;
     switch (v1) {
         case 0:
-            if (a1->mUnk_08->mUnk_10 == 0) {
+            if (a1->mUnk_08->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 v2 = mUnk_06;
                 if (v2 < 0xa) {
                     mUnk_06 = v2 + 1;

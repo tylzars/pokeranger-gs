@@ -28,165 +28,165 @@
 #include "registers.h"
 #include "g3_inlines.h"
 
-void UnkStruct_020d4908::func_ov003_020d4908(s32 a1) {
+void CaptureComboCounter::Update(s32 frames) {
     for (s32 i = 0; i < 3; i++) {
-        mUnk_00[i].Update(a1);
+        mNumbers[i].Update(frames);
     }
-    mUnk_117c.Update(a1);
-    mUnk_1350.Update(a1);
-    if (mUnk_1524 != 0) {
-        mUnk_1524--;
-        if (mUnk_1524 <= 17) {
-            if (mUnk_1524 <= 17 && mUnk_1524 >= 13) {
-                mUnk_117c.mAlpha = (17 - mUnk_1524) * 31 / 5;
+    mSymbolActor.Update(frames);
+    mSlidingActor.Update(frames);
+    if (mShowTimer != 0) {
+        mShowTimer--;
+        if (mShowTimer <= 17) {
+            if (mShowTimer <= 17 && mShowTimer >= 13) {
+                mSymbolActor.mAlpha = (17 - mShowTimer) * 31 / 5;
             } else {
-                mUnk_117c.mAlpha = 31;
+                mSymbolActor.mAlpha = 31;
             }
         }
-        if (mUnk_1524 <= 3 && mUnk_1524 > 1) {
-            mUnk_117c.SetPositionXY(0x1f000, 0xc000);
+        if (mShowTimer <= 3 && mShowTimer > 1) {
+            mSymbolActor.SetPositionXY(0x1f000, 0xc000);
         } else {
-            mUnk_117c.SetPositionXY(0x1f000, 0xb000);
+            mSymbolActor.SetPositionXY(0x1f000, 0xb000);
         }
-        if (mUnk_1524 > 4) {
-            mUnk_00[0].SetPosition(0xc000, (14 - (mUnk_1524 - 4) * 24 / 6) << 12, 13);
-        } else if (mUnk_1524 <= 3 && mUnk_1524 > 1) {
-            mUnk_00[0].SetPosition(0xc000, 0xf000, 13);
+        if (mShowTimer > 4) {
+            mNumbers[0].SetPosition(0xc000, (14 - (mShowTimer - 4) * 24 / 6) << 12, 13);
+        } else if (mShowTimer <= 3 && mShowTimer > 1) {
+            mNumbers[0].SetPosition(0xc000, 0xf000, 13);
         } else {
-            mUnk_00[0].SetPosition(0xc000, 0xe000, 13);
+            mNumbers[0].SetPosition(0xc000, 0xe000, 13);
         }
-        if (mUnk_00[0].mNumber > 2) {
-            if (mUnk_1524 > 6) {
-                mUnk_00[1].SetAlpha((mUnk_1524 - 6) * 31 / 6);
-                mUnk_00[1].SetPosition(0xc000, 0xe000, 13);
+        if (mNumbers[0].mNumber > 2) {
+            if (mShowTimer > 6) {
+                mNumbers[1].SetAlpha((mShowTimer - 6) * 31 / 6);
+                mNumbers[1].SetPosition(0xc000, 0xe000, 13);
             } else {
-                mUnk_00[1].SetPosition(-0x4a000, 0x2000, 13);
+                mNumbers[1].SetPosition(-0x4a000, 0x2000, 13);
             }
         }
-        if (mUnk_1524 == 4 && mUnk_00[0].mNumber % 5 == 0) {
-            mUnk_00[2].SetAlpha(31);
-            mUnk_1530 = 16;
+        if (mShowTimer == 4 && mNumbers[0].mNumber % 5 == 0) {
+            mNumbers[2].SetAlpha(31);
+            mZoomTimer = 16;
         }
-    } else if (mUnk_1528 != 0) {
-        if (mUnk_152c-- == 0) {
-            struct Vec2 v;
-            struct Vec2 w;
-            struct Vec2 x;
+    } else if (mIsHidePending != FALSE) {
+        if (mHideTimer-- == 0) {
+            struct Vec2 numberTarget;
+            struct Vec2 symbolTarget;
+            struct Vec2 slideTarget;
 
-            v.mX = -0x4a000;
-            v.mY = 0x2000;
-            mUnk_00[0].StartMove(v, 10);
-            w.mX = -0x2b000;
-            w.mY = 0xb000;
-            mUnk_117c.mMover.StartMoveByFrames(&w, 10);
-            x.mX = -0x4a000;
-            x.mY = 0x18000;
-            mUnk_1350.mMover.StartMoveByFrames(&x, 10);
-            mUnk_1528 = 0;
+            numberTarget.mX = -0x4a000;
+            numberTarget.mY = 0x2000;
+            mNumbers[0].StartMove(numberTarget, 10);
+            symbolTarget.mX = -0x2b000;
+            symbolTarget.mY = 0xb000;
+            mSymbolActor.mMover.StartMoveByFrames(&symbolTarget, 10);
+            slideTarget.mX = -0x4a000;
+            slideTarget.mY = 0x18000;
+            mSlidingActor.mMover.StartMoveByFrames(&slideTarget, 10);
+            mIsHidePending = FALSE;
         }
     }
-    if (mUnk_1530 != 0) {
-        mUnk_00[2].SetPosition(0xc000, 0xe000, 13);
+    if (mZoomTimer != 0) {
+        mNumbers[2].SetPosition(0xc000, 0xe000, 13);
 
-        s32 s = (16 - mUnk_1530) * 10 / 16 * 0x199 + 0x1000;
+        s32 scale = (16 - mZoomTimer) * 10 / 16 * 0x199 + 0x1000;
 
-        mUnk_00[2].SetScale(s, s);
-        mUnk_00[2].SetAlpha(mUnk_1530 * 31 / 16);
-        mUnk_1530--;
+        mNumbers[2].SetScale(scale, scale);
+        mNumbers[2].SetAlpha(mZoomTimer * 31 / 16);
+        mZoomTimer--;
     } else {
-        mUnk_00[2].SetPosition(-0x4a000, 0xe000, 13);
+        mNumbers[2].SetPosition(-0x4a000, 0xe000, 13);
     }
 }
 
-void UnkStruct_020d4908::func_ov003_020d4cd4() {
+void CaptureComboCounter::Draw() {
 
-    if (mUnk_00[0].mNumber <= 1) {
+    if (mNumbers[0].mNumber <= 1) {
         return;
     }
-    for (s32 v2 = 0; v2 < 3; v2++) {
-        mUnk_00[v2].Draw();
+    for (s32 index = 0; index < 3; index++) {
+        mNumbers[index].Draw();
     }
-    mUnk_117c.Draw();
-    mUnk_1350.Draw();
+    mSymbolActor.Draw();
+    mSlidingActor.Draw();
 }
 
-void UnkStruct_020d4908::func_ov003_020d4d38(s32 a1, s32 a2) {
-    CActor *v1;
-    Vec2 sp0;
+void CaptureComboCounter::ShowCount(s32 count, s32 showsZeros) {
+    CActor *slidingActor;
+    Vec2 slideTarget;
 
-    mUnk_152c = 0;
-    if (a1 == 2) {
-        v1 = &mUnk_1350;
-        v1->SetPositionXY(-0x4a000, 0x18000);
-        sp0.mX = 0;
-        sp0.mY = 0x18000;
-        mUnk_1350.mMover.StartMoveByFrames(&sp0, 7);
-        mUnk_117c.mAlpha = 0;
-        mUnk_1524 = 0x18;
-        mUnk_1530 = 0;
-        mUnk_00[1].SetAlpha(0);
+    mHideTimer = 0;
+    if (count == 2) {
+        slidingActor = &mSlidingActor;
+        slidingActor->SetPositionXY(-0x4a000, 0x18000);
+        slideTarget.mX = 0;
+        slideTarget.mY = 0x18000;
+        mSlidingActor.mMover.StartMoveByFrames(&slideTarget, 7);
+        mSymbolActor.mAlpha = 0;
+        mShowTimer = 0x18;
+        mZoomTimer = 0;
+        mNumbers[1].SetAlpha(0);
     } else {
-        mUnk_117c.mAlpha = 0x1f;
-        mUnk_1524 = 0xc;
-        mUnk_00[1].SetAlpha(0x1f);
-        mUnk_00[1].SetNumber(a1 - 1, a2);
+        mSymbolActor.mAlpha = 0x1f;
+        mShowTimer = 0xc;
+        mNumbers[1].SetAlpha(0x1f);
+        mNumbers[1].SetNumber(count - 1, showsZeros);
     }
-    mUnk_00[2].SetNumber(a1, a2);
-    mUnk_00[0].SetPosition(0xc000, -0xc000, 0xd);
-    mUnk_00[0].SetNumber(a1, a2);
-    mUnk_1528 = 0;
+    mNumbers[2].SetNumber(count, showsZeros);
+    mNumbers[0].SetPosition(0xc000, -0xc000, 0xd);
+    mNumbers[0].SetNumber(count, showsZeros);
+    mIsHidePending = FALSE;
 }
 
-void UnkStruct_020d4908::func_ov003_020d4e48(s32 a1) {
-    mUnk_152c = a1;
-    mUnk_1528 = 1;
+void CaptureComboCounter::StartHide(s32 delayFrames) {
+    mHideTimer = delayFrames;
+    mIsHidePending = TRUE;
 }
 
-void UnkStruct_020d4908::func_ov003_020d4e5c() {
-    mUnk_152c = 0;
-    func_ov003_020d4d38(1, 0);
+void CaptureComboCounter::Hide() {
+    mHideTimer = 0;
+    ShowCount(1, FALSE);
 }
 
-void CCaptureParticle::func_v4() {
-    s32 v1;
-    s32 v2;
+void CCaptureParticle::Update() {
+    s32 velocityY;
+    s32 positionY;
 
-    v1 = mUnk_20;
-    v2 = mUnk_10;
-    mUnk_0c = mUnk_0c + mUnk_1c;
-    mUnk_10 = v1 + v2;
-    mUnk_1c = mUnk_1c + mUnk_14;
-    mUnk_20 = mUnk_20 + mUnk_18;
+    velocityY = mVelocityY;
+    positionY = mY;
+    mX = mX + mVelocityX;
+    mY = velocityY + positionY;
+    mVelocityX = mVelocityX + mAccelerationX;
+    mVelocityY = mVelocityY + mAccelerationY;
 }
 
-void CCaptureParticle::func_v5() {
+void CCaptureParticle::Draw() {
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureParticle::func_v2(s32 a1, struct Vec2 *a2) {
-    s32 v1;
-    s32 v2;
+s32 CCaptureParticle::func_v2(s32 depth, struct Vec2 *camera) {
+    s32 positionY;
+    s32 scaleY;
 
     G3_RestoreMtx(0);
-    v1 = mUnk_10;
-    G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
-    v2 = mUnk_28;
-    G3_Scale(mUnk_24, v2, 0x1000);
+    positionY = mY;
+    G3_Translate(mX >> 0xc, positionY >> 0xc, depth + 1);
+    scaleY = mScaleY;
+    G3_Scale(mScaleX, scaleY, 0x1000);
     return 1;
 }
 
-void CCaptureParticle::func_v3(IDrawableListener *a1) {
+void CCaptureParticle::func_v3(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
-    G3_Color(mUnk_2c);
+    G3_Color(mColor);
     G3_Begin(1);
     G3_Vtx(-2, -2, 0);
     reg_G3_VTX_XY = 0x10002fffe;
     reg_G3_VTX_XY = -0xfffdfffe;
     G3_VtxXY(2, -2);
     G3_End();
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }

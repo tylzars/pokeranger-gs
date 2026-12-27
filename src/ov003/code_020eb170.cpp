@@ -299,7 +299,7 @@ Unkov003_020eb7c4::~Unkov003_020eb7c4() {
 void Unkov003_020eb7c4::func_ov003_020eb850(s32 a1, CCapturePlayer *a2, s32 a3) {
     s32 v1;
 
-    mUnk_eb8 = &data_ov003_0211e4dc;
+    mUnk_eb8 = &gCaptureActorDataManage;
     mUnk_ed4 = a1;
     mUnk_eb4 = a2;
     mUnk_ec8 = new Unkov003_020ea56cV[mUnk_ed4];

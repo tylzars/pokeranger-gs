@@ -40,127 +40,131 @@
 #include "main/code_0203e6e4.h"
 #include "ov003/code_021198c8.h"
 
-void CCaptureUpperNormalScreen::func_ov003_020d74a0(s32 a1) {
-    s32 v4;
-    s32 v2;
-    struct Unkov003_020d7698B *v3;
-    struct Unkov003_0211ad9c *v1;
-    s32 v5;
-    s32 v6;
-    class MessageFiles *gp;
+void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
+    s32 pokemonId;
+    s32 count;
+    struct CaptureUpperRow *rows;
+    struct Unkov003_0211ad9c *components;
+    s32 shownIndex;
+    s32 hiddenIndex;
+    class MessageFiles *messages;
 
-    gp = &gMessageFiles;
+    messages = &gMessageFiles;
 
-    v4 = mUnk_24c0[a1];
-    v2 = mUnk_24d0[a1];
-    v1 = &data_ov003_0211ad9c[a1];
-    v3 = mUnk_24ec;
-    v3[a1].mUnk_00 = 0;
-    mUnk_08.ClearLabel(1, v1->mUnk_0c[3], 0);
-    if (v4 != 0xffff && v2 > 0) {
-        mUnk_08.SetButtonAnimation(1, v1->mUnk_08, v2);
-        mUnk_08.SetButtonAnimation(1, v1->mUnk_00[0], 1);
-        mUnk_08.SetButtonPriority(1, v1->mUnk_00[0], 1);
-        for (v5 = 1; v5 < 7; v5++) {
-            mUnk_08.SetButtonVisible(1, v1->mUnk_00[v5], 1);
-            mUnk_08.SetExtObjVisible(1, v1->mUnk_00[v5], 1);
+    pokemonId = mPokemonIds[row];
+    count = mPokemonCounts[row];
+    components = &gCaptureUpperRowComponents[row];
+    rows = mRows;
+    rows[row].mIsShown = FALSE;
+    mMenuManager.ClearLabel(1, components->mUnk_0c[3], 0);
+    if (pokemonId != 0xffff && count > 0) {
+        mMenuManager.SetButtonAnimation(1, components->mUnk_08, count);
+        mMenuManager.SetButtonAnimation(1, components->mUnk_00[0], 1);
+        mMenuManager.SetButtonPriority(1, components->mUnk_00[0], 1);
+        for (shownIndex = 1; shownIndex < 7; shownIndex++) {
+            mMenuManager.SetButtonVisible(1, components->mUnk_00[shownIndex], TRUE);
+            mMenuManager.SetExtObjVisible(1, components->mUnk_00[shownIndex], TRUE);
         }
-        mUnk_08.PrintLabelText(1, v1->mUnk_0c[3],
-                               (gp->GetMessage(0x100010c, (gPokeParamTable.GetEntry(mUnk_24c0[a1]))->mBrowserNumber)),
-                               0x20, 1, 1, 1, 1);
-        v3[a1].mUnk_00 = 1;
+        mMenuManager.PrintLabelText(
+            1, components->mUnk_0c[3],
+            (messages->GetMessage(0x100010c, (gPokeParamTable.GetEntry(mPokemonIds[row]))->mBrowserNumber)), 0x20, 1, 1,
+            1, 1);
+        rows[row].mIsShown = TRUE;
         return;
     }
-    mUnk_24c0[a1] = 0xffff;
-    mUnk_08.SetButtonAnimation(1, v1->mUnk_00[0], 2);
-    for (v6 = 1; v6 < 7; v6++) {
-        mUnk_08.SetButtonVisible(1, v1->mUnk_00[v6], 0);
-        mUnk_08.SetExtObjVisible(1, v1->mUnk_00[v6], 0);
+    mPokemonIds[row] = 0xffff;
+    mMenuManager.SetButtonAnimation(1, components->mUnk_00[0], 2);
+    for (hiddenIndex = 1; hiddenIndex < 7; hiddenIndex++) {
+        mMenuManager.SetButtonVisible(1, components->mUnk_00[hiddenIndex], FALSE);
+        mMenuManager.SetExtObjVisible(1, components->mUnk_00[hiddenIndex], FALSE);
     }
 }
 
-void CCaptureUpperNormalScreen::func_ov003_020d7670() {
-    s32 v1;
+void CCaptureUpperNormalScreen::UpdateRows() {
+    s32 row;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        func_ov003_020d7698(v1);
+    for (row = 0; row < 4; row++) {
+        UpdateRow(row);
     }
 }
 
-void CCaptureUpperNormalScreen::func_ov003_020d7698(s32 a1) {
-    Unkov003_020d7698B *v1;
-    s32 v2;
-    struct Unkov003_0211ad9c *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+void CCaptureUpperNormalScreen::UpdateRow(s32 row) {
+    CaptureUpperRow *rowState;
+    s32 state;
+    struct Unkov003_0211ad9c *components;
+    s32 delay;
+    s32 slideFrames;
+    s32 index;
+    s32 framesLeft;
+    s32 outIndex;
+    s32 emptyOutIndex;
+    s32 outFrames;
 
-    v1 = &mUnk_24ec[a1];
-    v2 = v1->mUnk_04;
-    v3 = &data_ov003_0211ad9c[a1];
-    switch (v2) {
-        case 0:
-            func_ov003_020d74a0(a1);
-            v4 = v1->mUnk_06;
-            v1->mUnk_06 = v4 - 1;
-            if (v4 != 0) {
+    rowState = &mRows[row];
+    state = rowState->mState;
+    components = &gCaptureUpperRowComponents[row];
+    switch (state) {
+        case CAPTURE_ROW_STATE_WAIT:
+            RefreshRow(row);
+            delay = rowState->mTimer;
+            rowState->mTimer = delay - 1;
+            if (delay != 0) {
                 return;
             }
-            v1->mUnk_04 = 1;
-            v1->mUnk_06 = 0xf;
+            rowState->mState = CAPTURE_ROW_STATE_SLIDE_IN;
+            rowState->mTimer = 0xf;
             break;
-        case 1:
-            v5 = v1->mUnk_06;
-            v1->mUnk_06 = v5 - 1;
-            if (v5 != 0) {
-                for (v6 = 0; v6 < 7; v6++) {
-                    mUnk_08.SetComponentPosition(1, v3->mUnk_00[v6],
-                                                 mUnk_250c[v6] + (((v7 = v1->mUnk_06) + 1 << 1) * v7 >> 1),
-                                                 mUnk_08.GetComponentY(1, v3->mUnk_00[v6]));
+        case CAPTURE_ROW_STATE_SLIDE_IN:
+            slideFrames = rowState->mTimer;
+            rowState->mTimer = slideFrames - 1;
+            if (slideFrames != 0) {
+                for (index = 0; index < 7; index++) {
+                    mMenuManager.SetComponentPosition(
+                        1, components->mUnk_00[index],
+                        mRowHomeXs[index] + (((framesLeft = rowState->mTimer) + 1 << 1) * framesLeft >> 1),
+                        mMenuManager.GetComponentY(1, components->mUnk_00[index]));
                 }
                 return;
             }
-            for (v6 = 0; v6 < 7; v6++) {
-                (&mUnk_08)->SetComponentPosition(1, v3->mUnk_00[v6], mUnk_250c[v6],
-                                                 mUnk_08.GetComponentY(1, v3->mUnk_00[v6]));
+            for (index = 0; index < 7; index++) {
+                (&mMenuManager)
+                    ->SetComponentPosition(1, components->mUnk_00[index], mRowHomeXs[index],
+                                           mMenuManager.GetComponentY(1, components->mUnk_00[index]));
             }
-            v1->mUnk_04 = 2;
+            rowState->mState = CAPTURE_ROW_STATE_IDLE;
             break;
-        case 2:
-            if (v1->mUnk_00 == 1) {
-                if (mUnk_24d0[a1] != 0) {
+        case CAPTURE_ROW_STATE_IDLE:
+            if (rowState->mIsShown == TRUE) {
+                if (mPokemonCounts[row] != 0) {
                     return;
                 }
-                for (v8 = 0; v8 < 7; v8++) {
-                    mUnk_08.StartComponentMove(1, v3->mUnk_00[v8], mUnk_250c[v8] + 0xf0,
-                                               mUnk_08.GetComponentY(1, v3->mUnk_00[v8]), 0xf);
+                for (outIndex = 0; outIndex < 7; outIndex++) {
+                    mMenuManager.StartComponentMove(1, components->mUnk_00[outIndex], mRowHomeXs[outIndex] + 0xf0,
+                                                    mMenuManager.GetComponentY(1, components->mUnk_00[outIndex]), 0xf);
                 }
-                v1->mUnk_04 = 3;
-                v1->mUnk_06 = 0xb;
+                rowState->mState = CAPTURE_ROW_STATE_SLIDE_OUT;
+                rowState->mTimer = 0xb;
                 return;
             }
-            if (mUnk_24d0[a1] <= 0) {
+            if (mPokemonCounts[row] <= 0) {
                 return;
             }
-            for (v9 = 0; v9 < 7; v9++) {
-                (&mUnk_08)->StartComponentMove(1, v3->mUnk_00[v9], mUnk_250c[v9] + 0xf0,
-                                               mUnk_08.GetComponentY(1, v3->mUnk_00[v9]), 0xf);
+            for (emptyOutIndex = 0; emptyOutIndex < 7; emptyOutIndex++) {
+                (&mMenuManager)
+                    ->StartComponentMove(1, components->mUnk_00[emptyOutIndex], mRowHomeXs[emptyOutIndex] + 0xf0,
+                                         mMenuManager.GetComponentY(1, components->mUnk_00[emptyOutIndex]), 0xf);
             }
-            v1->mUnk_04 = 3;
-            v1->mUnk_06 = 0xf;
+            rowState->mState = CAPTURE_ROW_STATE_SLIDE_OUT;
+            rowState->mTimer = 0xf;
             break;
-        case 3:
-            v10 = v1->mUnk_06;
-            v1->mUnk_06 = v10 - 1;
-            if (v10 != 0) {
+        case CAPTURE_ROW_STATE_SLIDE_OUT:
+            outFrames = rowState->mTimer;
+            rowState->mTimer = outFrames - 1;
+            if (outFrames != 0) {
                 return;
             }
-            v1->mUnk_04 = 0;
-            v1->mUnk_06 = 1;
+            rowState->mState = CAPTURE_ROW_STATE_WAIT;
+            rowState->mTimer = 1;
             break;
     }
 }

@@ -103,7 +103,7 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     mUnk_04 = 0;
     mUnk_10 = 0;
     mUnk_14 = 0;
-    data_ov003_0211e4dc.Init(0x80);
+    gCaptureActorDataManage.Init(0x80);
     data_ov003_0211e234->func_ov003_020d0958(this);
     mUnk_564.Init(0x10);
     data_ov003_0211e228->func_ov003_020f8228(&mUnk_564);
@@ -122,7 +122,7 @@ void CSkyCaptureContext::Term() {
     data_ov003_0211e228->func_ov003_020f82d4();
     data_ov003_0211e22c->ReleaseActors();
     gCapturePokemonTable.Unload();
-    data_ov003_0211e4dc.Release();
+    gCaptureActorDataManage.Release();
     mUnk_388.func_ov003_021176f4();
     mUnk_564.Release();
 }
@@ -163,9 +163,9 @@ void CSkyCaptureContext::func_v5(s32 a1) {
         mUnk_1c = mUnk_1c + 1;
         data_ov003_0211e234->func_ov003_020d0bac();
     }
-    v8 = data_ov003_0211e4dc.mRequestCount != 0 || data_ov003_0211e4dc.mPendingFreeData != 0;
+    v8 = gCaptureActorDataManage.mRequestCount != 0 || gCaptureActorDataManage.mPendingFreeData != 0;
     if (v8 != 0) {
-        data_ov003_0211e4dc.UpdateRequests();
+        gCaptureActorDataManage.UpdateRequests();
     } else if ((v1->mUnk_e48 & 2) != 0) {
         Clr_((u32 *) &v1->mUnk_e48, 2);
         func_ov003_02117248();
@@ -239,7 +239,7 @@ void LoadCapturePokemon(CSkyCaptureContext *a0) {
     v1 = gBinaryFileLoadManage;
     v2 = v1->mIsAsync;
     v1->SetAsync(1, "SkyCaptureContext.cpp", 0x11a, __FUNCTION__);
-    ge4dc = &data_ov003_0211e4dc;
+    ge4dc = &gCaptureActorDataManage;
     for (v3 = 0; v3 < a0->mUnk_204; v3++) {
         RequestActorData(ge4dc, a0->mUnk_208[v3].mUnk_00, a0->mUnk_208[v3].mUnk_04, a0->mUnk_208[v3].mUnk_08, 0, 0, 0,
                          0, 0, 0);
@@ -248,7 +248,7 @@ void LoadCapturePokemon(CSkyCaptureContext *a0) {
 }
 
 void CSkyCaptureContext::func_ov003_02117324() {
-    CActorDataManage *ge4dc = &data_ov003_0211e4dc;
+    CActorDataManage *ge4dc = &gCaptureActorDataManage;
     s32 v1;
 
     for (v1 = 0; v1 < mUnk_204; v1++) {

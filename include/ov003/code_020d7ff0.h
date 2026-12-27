@@ -5,10 +5,10 @@
 
 class CCaptureUpperResultScreen;
 class CCaptureUpperResultScreen;
-struct Unkov003_0211aef0;
+struct CaptureResultRowComponents;
 
-struct Unkov003_0211aef0 {
-    /* 0 */ s32 mUnk_00[4];
+struct CaptureResultRowComponents {
+    /* 0 */ s32 mComponentIds[4];
 };
 
-extern struct Unkov003_0211aef0 data_ov003_0211aef0[];
+extern struct CaptureResultRowComponents gCaptureResultRowComponents[];

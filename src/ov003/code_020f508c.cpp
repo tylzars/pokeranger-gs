@@ -1287,7 +1287,7 @@ void CCapturePokemon::func_ov003_020f741c() {
     if (v2 != 0) {
         v2->func_ov003_020f7fe8();
     }
-    data_ov003_0211e4dc.DeleteData(mData);
+    gCaptureActorDataManage.DeleteData(mData);
     SetData(0, 0);
     gTexturePool.NopWalkBlocks();
     gHeaps.NopHeapSet(3);

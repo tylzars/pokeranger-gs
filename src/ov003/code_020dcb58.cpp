@@ -116,9 +116,9 @@ void CCapturePlayer::func_ov003_020dd34c(s32 a1) {
     struct NumberActors *v0;
     Unkov003_020eb7c4 *v5;
     Unkov003_020da348 *v6;
-    struct UnkStruct_020d4908 *v7;
+    struct CaptureComboCounter *v7;
     Unkov003_020eb7c4 *v8;
-    struct UnkStruct_020d4908 *v9;
+    struct CaptureComboCounter *v9;
 
     mUnk_09 = 0;
     mUnk_0a = 0;
@@ -184,7 +184,7 @@ void CCapturePlayer::func_ov003_020dd34c(s32 a1) {
             v6 = new Unkov003_020da348;
             mUnk_33b0 = v6;
             v6->func_ov003_020da39c();
-            v7 = new UnkStruct_020d4908;
+            v7 = new CaptureComboCounter;
             mUnk_33a8 = v7;
         } else {
             v8 = new Unkov003_020eb7c4();
@@ -192,9 +192,9 @@ void CCapturePlayer::func_ov003_020dd34c(s32 a1) {
             mUnk_33ac->func_ov003_020eb850(1, this, 1);
         }
     } else {
-        v9 = new UnkStruct_020d4908;
+        v9 = new CaptureComboCounter;
         mUnk_33a8 = v9;
-        v9->func_ov003_020d4774();
+        v9->Init();
     }
     if (mUnk_44c8->func_ov003_020d40cc() == 0) {
         mUnk_23c = 0;
@@ -206,7 +206,7 @@ void CCapturePlayer::func_ov003_020dd640() {
     CCaptureStylerLine *v1;
     CCaptureContext *v2;
     s32 v3;
-    struct UnkStruct_020d4908 *v4;
+    struct CaptureComboCounter *v4;
     struct Unkov003_020da348 *v5;
     struct Unkov003_020eb7c4 *v6;
     struct NumberActors *v7;
@@ -295,10 +295,10 @@ void CCapturePlayer::func_ov003_020dd8c8() {
     CCaptureLineParticle *v8;
     CActor *v9;
     struct Unkov003_020da348 *v10;
-    struct UnkStruct_020d4908 *v11;
+    struct CaptureComboCounter *v11;
     CActor *v12;
 
-    v1 = &data_ov003_0211e4dc;
+    v1 = &gCaptureActorDataManage;
     func_ov003_020df904(0);
     v2 = v1->FindData(0x18ff, 0xff, 0x65);
     mUnk_4088.func_ov003_020e6f5c(v2);
@@ -332,7 +332,7 @@ void CCapturePlayer::func_ov003_020dd8c8() {
     }
     mUnk_3938.mUsesFixedSortKey = 1;
     mUnk_3938.mFixedSortKey = 0x841;
-    mUnk_44b0->TryFinishLoad(0x1000161, &data_ov003_0211e4dc, 0);
+    mUnk_44b0->TryFinishLoad(0x1000161, &gCaptureActorDataManage, 0);
     mUnk_44b0->SetSortKey(0x8a8);
     mUnk_3ce0.SetData(v1->FindData(0x1000161, 0x3ff, 0x45), 0);
     mUnk_3ce0.mUsesFixedSortKey = 1;
@@ -345,7 +345,7 @@ void CCapturePlayer::func_ov003_020dd8c8() {
     }
     v11 = mUnk_33a8;
     if (v11 != 0) {
-        v11->func_ov003_020d4774();
+        v11->Init();
     }
     if (!mUnk_44c8->func_ov003_020d40cc()) {
         mUnk_33b4 = v1->FindData(0x18da, 1, 0x45);
@@ -410,7 +410,7 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
                 mUnk_2730 = 0;
                 data_ov003_0211e234->func_ov003_020d1168(mUnk_158);
                 if (mUnk_33a8 != 0) {
-                    mUnk_33a8->func_ov003_020d4e5c();
+                    mUnk_33a8->Hide();
                 }
                 mUnk_92 = 0;
             } else {
@@ -780,7 +780,7 @@ void CCapturePlayer::func_ov003_020de69c(s32 a1) {
     CActor *v6;
     s32 v7;
     CActor *v8;
-    struct UnkStruct_020d4908 *v9;
+    struct CaptureComboCounter *v9;
     s32 v10;
     s32 v11;
     s32 v12;
@@ -823,7 +823,7 @@ void CCapturePlayer::func_ov003_020de69c(s32 a1) {
     func_ov003_020e0a64();
     v9 = mUnk_33a8;
     if (v9 != 0) {
-        v9->func_ov003_020d48fc(a1);
+        v9->UpdateWrapper(a1);
     }
     if (mUnk_170.CLineBase::mUnk_08 != 0) {
         mUnk_94 = mUnk_94 | 1;
@@ -1262,7 +1262,7 @@ void CCapturePlayer::func_ov003_020df1a8() {
         mUnk_33b0->func_ov003_020da83c();
     }
     if (mUnk_33a8 != 0) {
-        mUnk_33a8->func_ov003_020d4cd4();
+        mUnk_33a8->Draw();
     }
     if (mUnk_3938.mEnabled) {
         mUnk_3938.Draw();
@@ -1348,7 +1348,7 @@ void CCapturePlayer::func_ov003_020df904(s32 a1) {
     ActorData *v2;
     CActor *v3;
 
-    v1 = (&data_ov003_0211e4dc);
+    v1 = (&gCaptureActorDataManage);
     v2 = 0;
     switch (a1) {
         case 0:
@@ -1405,7 +1405,7 @@ void func_ov003_020dfa94(CCapturePlayer *a0) {
     a0->mUnk_15b = 0;
     if (a0->mUnk_44c8->func_ov003_020d40cc()) {
         if (a0->mUnk_92 >= 2) {
-            a0->mUnk_33a8->func_ov003_020d4e48(0xb4);
+            a0->mUnk_33a8->StartHide(0xb4);
         }
         a0->func_ov003_020e26e8(0);
     }
@@ -1437,7 +1437,7 @@ void CCapturePlayer::func_ov003_020dfb58(s32 a1, s32 a2, s32 a3) {
     v1 = a2;
     v2 = a3;
     v3 = a1 == 0 ? 0x18d8 : a1 < 0xa ? 0x18d5 : 0x18d6;
-    v4 = data_ov003_0211e4dc.FindData(v3, 1, 0x45);
+    v4 = gCaptureActorDataManage.FindData(v3, 1, 0x45);
     if (v4) {
         mUnk_3938.SetData(v4, 0);
         v5 = &mUnk_3938;
@@ -1479,7 +1479,7 @@ void CCapturePlayer::func_ov003_020dfc9c() {
     CActor *v2;
 
     func_ov003_020e2d90(0x166);
-    mUnk_33bc.SetData(data_ov003_0211e4dc.FindData(0x18fd, 0xf, 0x45), 0);
+    mUnk_33bc.SetData(gCaptureActorDataManage.FindData(0x18fd, 0xf, 0x45), 0);
     v1 = &mUnk_33bc;
     v1->SetAnim(1, 1);
     mUnk_33bc.mMover.StartMoveByFrames_inline();
@@ -3269,6 +3269,6 @@ void CCapturePlayer::func_ov003_020e2e48(s32 a1) {
 }
 
 void CCapturePlayer::func_ov003_020e2e68() {
-    mUnk_33a8->func_ov003_020d4e48(0);
+    mUnk_33a8->StartHide(0);
     func_ov003_020e26e8(0);
 }

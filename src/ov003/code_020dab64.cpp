@@ -97,7 +97,7 @@ void CCapturePichuSupport::func_ov003_020daef8() {
     mUnk_1f2 = gCaptureData.mPlayers[0].mUnk_19;
     mUnk_1e4 = v3;
     do {
-        v4->Init(0x10, &data_ov003_0211e4dc);
+        v4->Init(0x10, &gCaptureActorDataManage);
         v4->LoadSkill(data_ov003_0211b044[v3]);
         v4++;
         v3++;
@@ -114,15 +114,15 @@ void CCapturePichuSupport::func_ov003_020daff8() {
     struct ActorData *v1;
     s32 v4;
 
-    v1 = data_ov003_0211e4dc.FindData(0x71a, 0x49b, 0x4c);
+    v1 = gCaptureActorDataManage.FindData(0x71a, 0x49b, 0x4c);
     if (v1 != 0) {
         SetData(v1, 0);
         mAnimSpeed = 0x1000;
         SetAnim(1, 0);
         SetPositionXY(0x80000, 0xf0000);
     }
-    mUnk_1fc.SetData(data_ov003_0211e4dc.FindData(0x18d9, 0xff, 0x45), 0);
-    mUnk_1434.SetData(data_ov003_0211e4dc.FindData(0x18dc, 1, 0x45), 0);
+    mUnk_1fc.SetData(gCaptureActorDataManage.FindData(0x18d9, 0xff, 0x45), 0);
+    mUnk_1434.SetData(gCaptureActorDataManage.FindData(0x18dc, 1, 0x45), 0);
     mUnk_1434.SetAnim(1, 0);
     mUnk_1434.mSortOffsetY = -0x100;
     mUnk_1434.mDrawImp.mPolygonId = 0xb;
@@ -134,7 +134,7 @@ void CCapturePichuSupport::func_ov003_020daff8() {
 }
 
 void CCapturePichuSupport::Update(s32 a1) {
-    data_ov003_0211e4dc.UpdateRequests();
+    gCaptureActorDataManage.UpdateRequests();
     CCaptureActor::Update(a1);
     CActor *v2 = &mUnk_1fc;
     v2->Update(a1);

@@ -9,65 +9,72 @@
 
 class IDrawableListener;
 
+// A moving quad of one colour.
 class CCaptureParticle : public CDrawable {
 public:
     CCaptureParticle()
-        : mUnk_14(0), mUnk_18(0), mUnk_1c(0), mUnk_20(0), mUnk_24(0x1000), mUnk_28(0x1000), mUnk_2c(0x7fff) {}
+        : mAccelerationX(0), mAccelerationY(0), mVelocityX(0), mVelocityY(0), mScaleX(0x1000), mScaleY(0x1000),
+          mColor(0x7fff) {}
     virtual ~CCaptureParticle() {}
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v4();
-    virtual void func_v5();
+    virtual void Update();
+    virtual void Draw();
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
+    /* 0c */ s32 mX;
+    /* 10 */ s32 mY;
+    /* 14 */ s32 mAccelerationX;
+    /* 18 */ s32 mAccelerationY;
+    /* 1c */ s32 mVelocityX;
+    /* 20 */ s32 mVelocityY;
+    /* 24 */ s32 mScaleX;
+    /* 28 */ s32 mScaleY;
+    /* 2c */ u16 mColor;
 };
 
-struct UnkStruct_020d4908 {
-    UnkStruct_020d4908();
-    ~UnkStruct_020d4908();
-    void func_ov003_020d4774();
-    void func_ov003_020d48fc(s32 a1);
-    void func_ov003_020d4908(s32 a1);
-    void func_ov003_020d4cd4();
-    void func_ov003_020d4d38(s32 a1, s32 a2);
-    void func_ov003_020d4e48(s32 a1);
-    void func_ov003_020d4e5c();
+// Shows how many loops in a row had a Pokemon inside.
+struct CaptureComboCounter {
+    CaptureComboCounter();
+    ~CaptureComboCounter();
+    void Init();
+    void UpdateWrapper(s32 a1);
+    void Update(s32 a1);
+    void Draw();
+    void ShowCount(s32 a1, s32 a2);
+    void StartHide(s32 a1);
+    void Hide();
 
-    /* 0000 */ struct NumberActors mUnk_00[3];
-    /* 117c */ CActor mUnk_117c;
-    /* 1350 */ CActor mUnk_1350;
-    /* 1524 */ u16 mUnk_1524;
+    /* 0000 */ struct NumberActors mNumbers[3];
+    /* 117c */ CActor mSymbolActor;
+    /* 1350 */ CActor mSlidingActor;
+    /* 1524 */ u16 mShowTimer;
     /* 1526 */ u8 pad_1526[0x2];
-    /* 1528 */ s32 mUnk_1528;
-    /* 152c */ s32 mUnk_152c;
-    /* 1530 */ u16 mUnk_1530;
+    /* 1528 */ BOOL mIsHidePending;
+    /* 152c */ s32 mHideTimer;
+    /* 1530 */ u16 mZoomTimer;
 };
 
-struct UnkStruct_020d5304 {
-    UnkStruct_020d5304();
-    ~UnkStruct_020d5304();
-    void func_ov003_020d5604();
-    void func_ov003_020d5610();
-    void func_ov003_020d56f4(s32 a1);
-    void func_ov003_020d5830();
-    void func_ov003_020d5860(s32 a1);
+// BonusPointsDisplay.mState
+#define BONUS_POINTS_STATE_DROP 0
+#define BONUS_POINTS_STATE_BOUNCE 1
+#define BONUS_POINTS_STATE_DONE 2
+struct BonusPointsDisplay {
+    BonusPointsDisplay();
+    ~BonusPointsDisplay();
+    void Reset();
+    void Load();
+    void Update(s32 a1);
+    void Draw();
+    void Start(s32 a1);
 
-    /* 000 */ CActor mUnk_00;
-    /* 1d4 */ CActor mUnk_1d4;
-    /* 3a8 */ NumberActors mUnk_3a8;
-    /* 97c */ u16 mUnk_97c;
-    /* 97e */ u8 mUnk_97e;
-    /* 97f */ u8 mUnk_97f;
-    /* 980 */ u8 mUnk_980;
+    /* 000 */ CActor mBackActor;
+    /* 1d4 */ CActor mSymbolActor;
+    /* 3a8 */ NumberActors mNumber;
+    /* 97c */ u16 mPoints;
+    /* 97e */ u8 mNumberX;
+    /* 97f */ u8 mSymbolX;
+    /* 980 */ u8 mState;
     /* 981 */ u8 pad_981[0x3];
 };
 
-extern s32 data_ov003_0211abac[];
+extern s32 gResultBonusPoints[];

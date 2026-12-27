@@ -100,58 +100,59 @@ extern "C" s32 _ZN15CCapturePokemonD1Ev(...);
 
 s32 data_ov003_0211e514;
 
-void func_ov003_020d43e4(struct Vec2 *a0, s32 a1, s32 a2, s32 a3) {
-    if (a3 >= 1) {
+// points holds one entry: an index of 1 or more halts.
+void SetVec2At(struct Vec2 *points, s32 x, s32 y, s32 index) {
+    if (index >= 1) {
         OS_Terminate();
     }
-    a0[a3].mX = a1;
-    a0[a3].mY = a2;
+    points[index].mX = x;
+    points[index].mY = y;
 }
 
-UnkStruct_020d4908::UnkStruct_020d4908() {}
+CaptureComboCounter::CaptureComboCounter() {}
 
-UnkStruct_020d4908::~UnkStruct_020d4908() {}
+CaptureComboCounter::~CaptureComboCounter() {}
 
 extern s32 data_ov003_0211e514;
 
-void UnkStruct_020d4908::func_ov003_020d4774() {
-    CActorDataManage *ge4dc = &data_ov003_0211e4dc;
-    s32 v1 __attribute__((aligned(4)));
-    NumberActors *v2;
-    ActorData *v3;
-    class CActor *v4;
-    class CActor *v5;
+void CaptureComboCounter::Init() {
+    CActorDataManage *dataManage = &gCaptureActorDataManage;
+    s32 index __attribute__((aligned(4)));
+    NumberActors *numbers;
+    ActorData *actorData;
+    class CActor *symbolActor;
+    class CActor *slidingActor;
 
-    v1 = 0;
-    v2 = mUnk_00;
+    index = 0;
+    numbers = mNumbers;
     do {
-        v2->Init(2);
-        v2->Load(0x1000160, ge4dc, 0);
-        v2->SetSortKey(0x8a8);
-        v2->SetPosition(0, 0x2000, 0xd);
-        v2++;
-        v1++;
-    } while (v1 < 3);
-    mUnk_00[1].SetPolygonId(0x28, TRUE);
-    mUnk_00[2].SetPolygonId(0x28, TRUE);
-    mUnk_00[2].SetSolidColor(0x7fff);
-    v3 = ge4dc->FindData(0x1000160, -1, 0x45);
-    if (v3 != 0) {
-        mUnk_117c.SetData(v3, 0);
-        v4 = &mUnk_117c;
-        v4->SetAnim(0x400, 1);
-        mUnk_117c.mUsesFixedSortKey = 1;
-        mUnk_117c.mFixedSortKey = 0x8ab;
-        mUnk_1350.SetData(v3, 0);
-        v5 = &mUnk_1350;
-        v5->SetAnim(0x800, 1);
-        mUnk_1350.mUsesFixedSortKey = 1;
-        mUnk_1350.mFixedSortKey = 0x8a8;
+        numbers->Init(2);
+        numbers->Load(0x1000160, dataManage, 0);
+        numbers->SetSortKey(0x8a8);
+        numbers->SetPosition(0, 0x2000, 0xd);
+        numbers++;
+        index++;
+    } while (index < 3);
+    mNumbers[1].SetPolygonId(0x28, TRUE);
+    mNumbers[2].SetPolygonId(0x28, TRUE);
+    mNumbers[2].SetSolidColor(0x7fff);
+    actorData = dataManage->FindData(0x1000160, -1, 0x45);
+    if (actorData != NULL) {
+        mSymbolActor.SetData(actorData, 0);
+        symbolActor = &mSymbolActor;
+        symbolActor->SetAnim(0x400, 1);
+        mSymbolActor.mUsesFixedSortKey = TRUE;
+        mSymbolActor.mFixedSortKey = 0x8ab;
+        mSlidingActor.SetData(actorData, 0);
+        slidingActor = &mSlidingActor;
+        slidingActor->SetAnim(0x800, 1);
+        mSlidingActor.mUsesFixedSortKey = TRUE;
+        mSlidingActor.mFixedSortKey = 0x8a8;
     }
-    mUnk_152c = 0;
+    mHideTimer = 0;
     data_ov003_0211e514 = 2;
 }
 
-void UnkStruct_020d4908::func_ov003_020d48fc(s32 a1) {
-    func_ov003_020d4908(a1);
+void CaptureComboCounter::UpdateWrapper(s32 frames) {
+    Update(frames);
 }

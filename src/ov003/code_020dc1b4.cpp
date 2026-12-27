@@ -79,7 +79,7 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc34c() {
 void func_ov003_020dc360(CCapturePichuSupportBigIcon *a0) {}
 
 void CCapturePichuSupportBigIcon::func_ov003_020dc364() {
-    SetData(data_ov003_0211e4dc.FindData(0x1aae, 0xff, 0x4c), 0);
+    SetData(gCaptureActorDataManage.FindData(0x1aae, 0xff, 0x4c), 0);
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0x1028;
 }

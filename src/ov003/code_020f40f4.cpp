@@ -106,7 +106,7 @@ struct Unkov003_020f4274 *func_ov003_020f4274(s32 a0) {
 }
 
 void UnkStruct_ov003_020ee51c::func_ov003_020f4288() {
-    struct ActorData *v3 = data_ov003_0211e4dc.FindData(0x18f9, 0x3ff, 0x65);
+    struct ActorData *v3 = gCaptureActorDataManage.FindData(0x18f9, 0x3ff, 0x65);
     for (s32 v2 = 0; v2 < 4; v2++) {
         mUnk_10[v2].SetData(v3, 0);
         mUnk_10[v2].Disable();
@@ -219,7 +219,7 @@ void UnkStruct_020edb9cB::func_ov003_020f457c() {
     CActor *v5;
     s32 v7;
 
-    v1 = &data_ov003_0211e4dc;
+    v1 = &gCaptureActorDataManage;
     if (mUnk_00 < 3) {
         mUnk_44.SetData(v1->FindData(0x18f3, 7, 0x45), 0);
         v2 = &mUnk_44;

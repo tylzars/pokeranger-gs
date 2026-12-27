@@ -90,9 +90,9 @@ s32 func_ov003_020fe0e8(s32 *a0) {
     v2 = new CCapturePokemonNormalState;
     v3 = v1->func_ov003_020f37b8(0, 1, pD, v2);
     v3->mUnk_212 = v3->mUnk_212 | 4;
-    v4 = (CCaptureUpperNormalScreen *) data_ov003_0211e224->mUnk_08->mUnk_0c;
-    v4->func_ov003_020d6958();
-    v4->func_ov003_020d6b74();
+    v4 = (CCaptureUpperNormalScreen *) data_ov003_0211e224->mUnk_08->mScreen;
+    v4->CollectPokemonRows();
+    v4->PrintPokemonNames();
     return 0;
 }
 

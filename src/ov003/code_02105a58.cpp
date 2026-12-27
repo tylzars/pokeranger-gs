@@ -175,7 +175,7 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
             if (gSoundManager.IsSeqPlaying(0x56) == 0) {
                 data_ov003_0211e224->func_v4();
                 data_ov003_0211e228->func_ov003_020f84e0();
-                a1->mUnk_23b0->mUnk_60.func_ov003_020d4fc0();
+                a1->mUnk_23b0->mUnk_60.ComputeBonus();
                 a1->mUnk_df4.func_ov003_02112b74(5);
                 a1->mUnk_23b0->mUnk_10 = 9;
                 mUnk_1c = 0;
@@ -406,8 +406,8 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
         }
     }
     v28 = (CCaptureUpperNormalScreen *) a1->mUnk_df4.mUnk_0c;
-    v28->func_ov003_020d6958();
-    v28->func_ov003_020d6b74();
+    v28->CollectPokemonRows();
+    v28->PrintPokemonNames();
 }
 
 void CSkyCaptureState::func_ov003_021065f4(CSkyContext *a1) {

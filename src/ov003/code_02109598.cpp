@@ -53,7 +53,7 @@ void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
     mUnk_08 = &p1->mUnk_23b0->mUnk_8c;
     gSaveData.SetSceneArg(0, (s16) mUnk_08->mUnk_00[0]);
     gSaveData.SetSceneArg(1, -0x100);
-    gSaveData.SetSceneArg(2, (s16) (u16) p1->mUnk_23b0->mUnk_60.func_ov003_020d52bc());
+    gSaveData.SetSceneArg(2, (s16) (u16) p1->mUnk_23b0->mUnk_60.GetBrowserState());
     p1->func_ov003_021019e8(0x10000e4);
     p1->mUnk_df4.func_ov003_02112b74(6);
     LoadBinaryFile(&mUnk_18.mCellFile, 0xa55);
@@ -127,7 +127,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
                 if (mUnk_16 < mUnk_08->mUnk_20) {
                     gSaveData.SetSceneArg(0, (s16) mUnk_08->mUnk_00[mUnk_16]);
                     gSaveData.SetSceneArg(1, -0x100);
-                    gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_23b0->mUnk_60.func_ov003_020d52bc());
+                    gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_23b0->mUnk_60.GetBrowserState());
                     a1->mUnk_df4.func_ov003_02112b94(6);
                     mUnk_16++;
                     func_ov003_02109744_inline(4);
@@ -150,7 +150,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
                     if (mUnk_16 < mUnk_08->mUnk_20) {
                         gSaveData.SetSceneArg(0, (s16) mUnk_08->mUnk_00[mUnk_16]);
                         gSaveData.SetSceneArg(1, -0x100);
-                        gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_23b0->mUnk_60.func_ov003_020d52bc());
+                        gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_23b0->mUnk_60.GetBrowserState());
                         a1->mUnk_df4.func_ov003_02112b94(6);
                         mUnk_0c = 0;
                         mUnk_16++;

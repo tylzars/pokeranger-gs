@@ -64,28 +64,28 @@ CCaptureUpperNormalScreen::~CCaptureUpperNormalScreen() {}
 void CCaptureUpperNormalScreen::OnLoaded() {}
 
 void CCaptureUpperNormalScreen::InitDisplay() {
-    BgControl b28;
-    struct BgControlParams b0;
+    BgControl bgControl;
+    struct BgControlParams params;
 
     GXS_SetGraphicsMode(1);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    b28.SetBg(5);
-    b0.SetControl_inline();
-    b0.mKind = BG_KIND_TEXT;
-    b0.mSizeCode = 2;
-    b0.mScreenBase = 6;
-    b0.mCharBase = 0;
-    b0.mColorMode = 0;
-    b28.SetControl(&b0);
-    b28.SetBg(7);
-    b0.SetControl_inline();
-    b0.mKind = BG_KIND_AFFINE;
-    b0.mSizeCode = 2;
-    b0.mScreenBase = 5;
-    b0.mCharBase = 1;
-    b28.SetControl(&b0);
+    bgControl.SetBg(5);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 6;
+    params.mCharBase = 0;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(7);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_AFFINE;
+    params.mSizeCode = 2;
+    params.mScreenBase = 5;
+    params.mCharBase = 1;
+    bgControl.SetControl(&params);
     SetBgPriority(4, 0);
     SetBgPriority(5, 3);
     SetBgPriority(7, 1);
@@ -93,20 +93,20 @@ void CCaptureUpperNormalScreen::InitDisplay() {
 }
 
 void CCaptureUpperNormalScreen::InitScreen() {
-    mUnk_24a8 = 0;
-    mUnk_24a0 = gMessageFiles.FindOrLoad(0x10000ea);
-    mUnk_24a4 = gMessageFiles.FindOrLoad(0x100010c);
+    mLoadStep = 0;
+    mMessageFile = gMessageFiles.FindOrLoad(0x10000ea);
+    mNameMessageFile = gMessageFiles.FindOrLoad(0x100010c);
     for (s32 i = 0; i < 4; i++) {
-        mUnk_24c0[i] = 0xffff;
-        mUnk_24d0[i] = 0;
+        mPokemonIds[i] = 0xffff;
+        mPokemonCounts[i] = 0;
     }
-    mUnk_24ac = 0;
-    mUnk_24b4 = 0;
-    mUnk_252a = 0x112;
-    mUnk_252e = 0x14;
-    mUnk_252c = 0x10;
-    mUnk_2528 = 0x5c00;
-    mUnk_24b0 = 0;
+    mIsIconUploadPending = FALSE;
+    mState = 0;
+    mSpinBgX = 0x112;
+    mSpinBgSpeed = 0x14;
+    mSpinBgY = 0x10;
+    mSpinBgAngle = 0x5c00;
+    mFlags = 0;
 }
 
 static inline CCapturePlayer *func_ov003_020d6144_inline() {
@@ -123,111 +123,112 @@ static inline CCapturePlayer *func_ov003_020d6144_inline() {
 }
 
 s32 CCaptureUpperNormalScreen::LoadScreen() {
-    switch (mUnk_24a8) {
+    switch (mLoadStep) {
         case 0:
-            if (mUnk_24a0->TryFinishLoad() != 0 && mUnk_24a4->TryFinishLoad() != 0) {
-                mUnk_2530 = data_ov003_0211e224;
-                mUnk_2534 = data_ov003_0211e22c;
-                mUnk_2538 = func_ov003_020d6144_inline();
-                func_ov003_020d6958();
-                mUnk_2390.Unload();
-                mUnk_2390.mBg = 7;
-                mUnk_2390.LoadFile(&mUnk_2390.mCharFile, 0x1ab4, 0);
-                mUnk_2390.LoadFile(&mUnk_2390.mScreenFile, 0x1ab3, 0);
-                mUnk_2390.LoadFile(&mUnk_2390.mPaletteFile, 0x1ab5, 0);
-                mUnk_23e8.Unload();
-                mUnk_23e8.mBg = 5;
-                mUnk_23e8.LoadFile(&mUnk_23e8.mCharFile, 0x1000238, 0);
-                mUnk_23e8.LoadFile(&mUnk_23e8.mScreenFile, 0x100023a, 0);
-                mUnk_23e8.LoadFile(&mUnk_23e8.mPaletteFile, 0x1000239, 0);
-                mUnk_08.Init(1, data_ov003_0211e224->func_ov003_020d4088());
-                mUnk_08.StartLoadMenu(1, 0x1373, 0x2000, 0x2000, 7, 0, 0);
-                mUnk_24a8 = 1;
+            if (mMessageFile->TryFinishLoad() != 0 && mNameMessageFile->TryFinishLoad() != 0) {
+                mContext = data_ov003_0211e224;
+                mPokemonManage = data_ov003_0211e22c;
+                mPlayer = func_ov003_020d6144_inline();
+                CollectPokemonRows();
+                mSpinBgFiles.Unload();
+                mSpinBgFiles.mBg = 7;
+                mSpinBgFiles.LoadFile(&mSpinBgFiles.mCharFile, 0x1ab4, 0);
+                mSpinBgFiles.LoadFile(&mSpinBgFiles.mScreenFile, 0x1ab3, 0);
+                mSpinBgFiles.LoadFile(&mSpinBgFiles.mPaletteFile, 0x1ab5, 0);
+                mBackBgFiles.Unload();
+                mBackBgFiles.mBg = 5;
+                mBackBgFiles.LoadFile(&mBackBgFiles.mCharFile, 0x1000238, 0);
+                mBackBgFiles.LoadFile(&mBackBgFiles.mScreenFile, 0x100023a, 0);
+                mBackBgFiles.LoadFile(&mBackBgFiles.mPaletteFile, 0x1000239, 0);
+                mMenuManager.Init(1, data_ov003_0211e224->func_ov003_020d4088());
+                mMenuManager.StartLoadMenu(1, 0x1373, 0x2000, 0x2000, 7, 0, 0);
+                mLoadStep = 1;
             }
             return 0;
         case 1:
-            if (mUnk_08.AdvanceMenuLoad() != 0) {
-                s32 b;
-                s32 c;
+            if (mMenuManager.AdvanceMenuLoad() != 0) {
+                s32 screenSize;
+                BOOL isSecondIcon;
                 s32 i;
 
-                b = mUnk_23e8.mScreenFile.GetDataSize();
-                func_ov003_020d5e8c(mUnk_23e8.mScreenFile.GetRawData(), b, 0, 1);
+                screenSize = mBackBgFiles.mScreenFile.GetDataSize();
+                AddToScreenEntries(mBackBgFiles.mScreenFile.GetRawData(), screenSize, 0, 1);
                 DC_StoreAll();
-                mUnk_2390.UploadChars(0, 0, 0);
-                mUnk_2390.UploadScreenMap(0, 0, 0);
-                mUnk_2390.UploadPalette(0, 0, 0);
-                mUnk_23e8.UploadChars(0, 0, 0);
-                mUnk_23e8.UploadScreenMap(0, 0, 0);
-                mUnk_23e8.UploadPalette(0, 0x20, 0);
+                mSpinBgFiles.UploadChars(0, 0, 0);
+                mSpinBgFiles.UploadScreenMap(0, 0, 0);
+                mSpinBgFiles.UploadPalette(0, 0, 0);
+                mBackBgFiles.UploadChars(0, 0, 0);
+                mBackBgFiles.UploadScreenMap(0, 0, 0);
+                mBackBgFiles.UploadPalette(0, 0x20, 0);
                 if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
-                    SetBgOffset(mUnk_23e8.mBg, 0, 0);
+                    SetBgOffset(mBackBgFiles.mBg, 0, 0);
                 }
                 for (i = 0; i < 4; i++) {
-                    if (mUnk_24c0[i] != 0xffff) {
-                        s32 d = gPokeParamTable.GetEntry(mUnk_24c0[i])->mIconNumber * 4;
-                        mUnk_2440[i] = mUnk_08.LoadObjFiles(1, d + 0xe7a, d + 0xe79, d + 0xe7b, d + 0xe7c, 1, 1);
+                    if (mPokemonIds[i] != 0xffff) {
+                        s32 iconFileBase = gPokeParamTable.GetEntry(mPokemonIds[i])->mIconNumber * 4;
+                        mIconObjFiles[i] = mMenuManager.LoadObjFiles(1, iconFileBase + 0xe7a, iconFileBase + 0xe79,
+                                                                     iconFileBase + 0xe7b, iconFileBase + 0xe7c, 1, 1);
                     } else {
-                        mUnk_2440[i] = mUnk_08.LoadObjFiles(1, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
+                        mIconObjFiles[i] = mMenuManager.LoadObjFiles(1, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
                     }
                 }
-                c = 0;
+                isSecondIcon = FALSE;
                 for (i = 0; i < 4; i++) {
-                    s32 e;
-                    s32 f;
-                    s32 g;
-                    s32 h;
+                    s32 cellId;
+                    s32 animId;
+                    s32 charId;
+                    s32 paletteId;
                     s32 k;
 
-                    if (mUnk_24c0[i] != 0xffff) {
-                        gPokeParamTable.GetEntry(mUnk_24c0[i]);
-                        k = mUnk_24c8[i] * 4;
-                        e = k + 0xe02;
-                        f = k + 0xe01;
-                        g = k + 0xe03;
-                        h = k + 0xe04;
+                    if (mPokemonIds[i] != 0xffff) {
+                        gPokeParamTable.GetEntry(mPokemonIds[i]);
+                        k = mAssistRateIndexes[i] * 4;
+                        cellId = k + 0xe02;
+                        animId = k + 0xe01;
+                        charId = k + 0xe03;
+                        paletteId = k + 0xe04;
                     } else {
-                        e = 0xe02;
-                        f = 0xe01;
-                        g = 0xe03;
-                        h = 0xe04;
+                        cellId = 0xe02;
+                        animId = 0xe01;
+                        charId = 0xe03;
+                        paletteId = 0xe04;
                     }
-                    if (c == 0) {
+                    if (isSecondIcon == FALSE) {
                         k = 2;
-                        c = 1;
+                        isSecondIcon = TRUE;
                     } else {
                         k = -2;
                     }
-                    mUnk_2440[i + 4] = mUnk_08.LoadObjFiles(1, e, f, g, h, k, 1);
+                    mIconObjFiles[i + 4] = mMenuManager.LoadObjFiles(1, cellId, animId, charId, paletteId, k, 1);
                 }
-                func_ov003_020d6a84();
-                mUnk_08.SetButtonVisible(1, 8, 0);
-                mUnk_24a8 = 2;
+                InitTextBoxes();
+                mMenuManager.SetButtonVisible(1, 8, FALSE);
+                mLoadStep = 2;
             }
             return 0;
         case 2:
-            if (mUnk_08.AdvanceObjLoads() != 0) {
-                s32 b;
+            if (mMenuManager.AdvanceObjLoads() != 0) {
+                s32 componentX;
                 s32 i;
 
-                mUnk_2390.UnloadCharFile();
-                mUnk_2390.UnloadScreenFile();
-                mUnk_2390.UnloadPaletteFile();
-                mUnk_23e8.UnloadCharFile();
-                mUnk_23e8.UnloadScreenFile();
-                mUnk_23e8.UnloadPaletteFile();
+                mSpinBgFiles.UnloadCharFile();
+                mSpinBgFiles.UnloadScreenFile();
+                mSpinBgFiles.UnloadPaletteFile();
+                mBackBgFiles.UnloadCharFile();
+                mBackBgFiles.UnloadScreenFile();
+                mBackBgFiles.UnloadPaletteFile();
                 for (i = 0; i < 4; i++) {
-                    mUnk_08.SetExtObjAnimation(1, i + 0x23, mUnk_2440[i], 0);
-                    mUnk_08.SetExtObjAnimation(1, i + 0x27, mUnk_2440[i + 4], 0);
+                    mMenuManager.SetExtObjAnimation(1, i + 0x23, mIconObjFiles[i], 0);
+                    mMenuManager.SetExtObjAnimation(1, i + 0x27, mIconObjFiles[i + 4], 0);
                 }
-                b = mUnk_08.GetComponentX(1, 0);
-                mUnk_08.SetComponentPosition(1, 0, b + 0x90, mUnk_08.GetComponentY(1, 0));
-                b = mUnk_08.GetComponentX(1, 0x33);
-                mUnk_08.SetComponentPosition(1, 0x33, b + 0x90, mUnk_08.GetComponentY(1, 0x33));
+                componentX = mMenuManager.GetComponentX(1, 0);
+                mMenuManager.SetComponentPosition(1, 0, componentX + 0x90, mMenuManager.GetComponentY(1, 0));
+                componentX = mMenuManager.GetComponentX(1, 0x33);
+                mMenuManager.SetComponentPosition(1, 0x33, componentX + 0x90, mMenuManager.GetComponentY(1, 0x33));
                 for (i = 0; i < 4; i++) {
-                    func_ov003_020d73f8(i);
+                    InitRow(i);
                 }
-                mUnk_24a8 = 3;
+                mLoadStep = 3;
             }
             return 0;
         case 3:
@@ -238,7 +239,7 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
 }
 
 void CCaptureUpperNormalScreen::ReleaseScreen() {
-    mUnk_08.Release();
+    mMenuManager.Release();
     gMessageFiles.Unload(0x10000ea);
     gMessageFiles.Unload(0x100010c);
     GXS_SetGraphicsMode(0);
@@ -248,42 +249,43 @@ void CCaptureUpperNormalScreen::ReleaseScreen() {
 }
 
 s32 CCaptureUpperNormalScreen::UpdateScreen() {
-    s32 v1;
-    ScreenFaders *v2 = &gScreenFaders;
+    s32 state;
+    ScreenFaders *faders = &gScreenFaders;
 
-    func_ov003_020d6da4();
-    v1 = mUnk_24b4;
-    switch (v1) {
+    UploadLoadedIconFiles();
+    state = mState;
+    switch (state) {
         case 0:
-            if (v2->IsFading(1) == 0) {
-                mUnk_24b4 = 1;
-                mUnk_24b8 = 0;
+            if (faders->IsFading(1) == 0) {
+                mState = 1;
+                mIntroStep = 0;
             }
             break;
         case 1:
-            func_ov003_020d6ee8();
+            UpdateIntro();
             break;
     }
     if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
-        SetBgOffset(mUnk_23e8.mBg, 0, 0);
+        SetBgOffset(mBackBgFiles.mBg, 0, 0);
     }
-    func_ov003_020d6fdc();
-    if ((mUnk_24b0 & 1) != 0) {
-        func_ov003_020d7670();
+    UpdateNumbers();
+    if ((mFlags & CAPTURE_NORMAL_FLAG_ROWS) != 0) {
+        UpdateRows();
     }
-    mUnk_08.Update(0x1000);
+    mMenuManager.Update(0x1000);
     return 0;
 }
 
 void CCaptureUpperNormalScreen::DrawScreen() {
-    mUnk_08.Draw();
+    mMenuManager.Draw();
 }
 
 void CCaptureUpperNormalScreen::func_v9() {
-    mUnk_08.NopMenuManager();
+    mMenuManager.NopMenuManager();
 }
 
-struct Unkov003_0211ad9c data_ov003_0211ad9c[4] = {
+// Component ids of each row: [0] the row button, [2] its count, [6] its name box.
+struct Unkov003_0211ad9c gCaptureUpperRowComponents[4] = {
     {{1, 9}, 10, {35, 39, 43, 47}},
     {{2, 11}, 12, {36, 40, 44, 48}},
     {{3, 13}, 14, {37, 41, 45, 49}},
@@ -291,274 +293,278 @@ struct Unkov003_0211ad9c data_ov003_0211ad9c[4] = {
 };
 
 void CCaptureUpperNormalScreen::UpdateBeforeVBlank() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct UnkS32x4 b8;
+    s32 sinIndex;
+    s32 sine;
+    s32 cosine;
+    struct UnkS32x4 matrix;
 
-    v1 = mUnk_2528 >> 4 << 1;
-    v2 = FX_SinCosTable_[v1];
-    v3 = FX_SinCosTable_[v1 + 1];
-    b8.mUnk_08 = -v2;
-    b8.mUnk_00 = v3;
-    b8.mUnk_0c = v3;
-    b8.mUnk_04 = v2;
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (s32 *) (&b8), 0x80, 0x60, mUnk_252a, mUnk_252c);
-    mUnk_08.ArrangeText();
+    sinIndex = mSpinBgAngle >> 4 << 1;
+    sine = FX_SinCosTable_[sinIndex];
+    cosine = FX_SinCosTable_[sinIndex + 1];
+    matrix.mUnk_08 = -sine;
+    matrix.mUnk_00 = cosine;
+    matrix.mUnk_0c = cosine;
+    matrix.mUnk_04 = sine;
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (s32 *) (&matrix), 0x80, 0x60, mSpinBgX, mSpinBgY);
+    mMenuManager.ArrangeText();
 }
 
-void CCaptureUpperNormalScreen::func_ov003_020d6958() {
-    CCaptureUpperNormalScreen *a0 = this;
-    s32 v1;
-    CCapturePokemon *v3;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    ActorIterator sp0;
+void CCaptureUpperNormalScreen::CollectPokemonRows() {
+    CCaptureUpperNormalScreen *self = this;
+    s32 index;
+    CCapturePokemon *pokemon;
+    BOOL isFound;
+    s32 row;
+    s32 emptyRow;
+    ActorIterator iterator;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        a0->mUnk_24d0[v1] = 0;
+    for (index = 0; index < 4; index++) {
+        self->mPokemonCounts[index] = 0;
     }
-    sp0.Init(a0->mUnk_2534);
-    for (v3 = CCapturePokemonManage::Next(&sp0); v3 != 0; v3 = CCapturePokemonManage::Next(&sp0)) {
-        u16 v4 = v3->mUnk_1e6;
-        v5 = 0;
-        for (v6 = 0; v6 < 4; v6++) {
-            if (v4 == a0->mUnk_24c0[v6]) {
-                v5 = 1;
-                a0->mUnk_24d0[v6]++;
+    iterator.Init(self->mPokemonManage);
+    for (pokemon = CCapturePokemonManage::Next(&iterator); pokemon != NULL;
+         pokemon = CCapturePokemonManage::Next(&iterator)) {
+        u16 pokemonId = pokemon->mUnk_1e6;
+        isFound = FALSE;
+        for (row = 0; row < 4; row++) {
+            if (pokemonId == self->mPokemonIds[row]) {
+                isFound = TRUE;
+                self->mPokemonCounts[row]++;
                 break;
             }
         }
-        if (v5 == 0) {
-            for (v7 = 0; v7 < 4; v7++) {
-                if (a0->mUnk_24c0[v7] == 0xffff) {
-                    a0->mUnk_24c0[v7] = v4;
-                    a0->mUnk_24d0[v7]++;
-                    a0->mUnk_24c8[v7] = v3->mUnk_24c->mAssistRateIndex;
+        if (isFound == FALSE) {
+            for (emptyRow = 0; emptyRow < 4; emptyRow++) {
+                if (self->mPokemonIds[emptyRow] == 0xffff) {
+                    self->mPokemonIds[emptyRow] = pokemonId;
+                    self->mPokemonCounts[emptyRow]++;
+                    self->mAssistRateIndexes[emptyRow] = pokemon->mUnk_24c->mAssistRateIndex;
                     break;
                 }
             }
         }
     }
-    if (a0->mUnk_24a8 != 3) {
+    if (self->mLoadStep != 3) {
         return;
     }
-    a0->func_ov003_020d6c44();
+    self->LoadIconFiles();
 }
 
-void CCaptureUpperNormalScreen::func_ov003_020d6a84() {
-    s32 v1;
-    s32 v3;
+void CCaptureUpperNormalScreen::InitTextBoxes() {
+    s32 boxIndex;
+    s32 row;
 
-    v1 = 0;
-    mUnk_08.InitLabelTextBox(1, 0x33, v1++, 0x1000115, -1, -1);
-    mUnk_08.PrintLabelText(1, 0x33, gMessageFiles.GetMessage(0x10000ea, 1), 0x28, 1, 3, 1, 0);
-    mUnk_08.SetButtonPriority(1, 0, 1);
-    struct Unkov003_0211ad9c *v2 = data_ov003_0211ad9c;
-    v3 = 0;
-    for (; v3 < 4; v3++) {
-        mUnk_08.InitLabelTextBox(1, v2->mUnk_0c[3], v1, 0x1000115, -1, -1);
-        v1++;
-        v2++;
+    boxIndex = 0;
+    mMenuManager.InitLabelTextBox(1, 0x33, boxIndex++, 0x1000115, -1, -1);
+    mMenuManager.PrintLabelText(1, 0x33, gMessageFiles.GetMessage(0x10000ea, 1), 0x28, 1, 3, 1, 0);
+    mMenuManager.SetButtonPriority(1, 0, 1);
+    struct Unkov003_0211ad9c *components = gCaptureUpperRowComponents;
+    row = 0;
+    for (; row < 4; row++) {
+        mMenuManager.InitLabelTextBox(1, components->mUnk_0c[3], boxIndex, 0x1000115, -1, -1);
+        boxIndex++;
+        components++;
     }
 }
 
-void CCaptureUpperNormalScreen::func_ov003_020d6b74() {
-    s32 v3;
+void CCaptureUpperNormalScreen::PrintPokemonNames() {
+    s32 pokemonId;
 
-    if (mUnk_24a8 != 3) {
+    if (mLoadStep != 3) {
         return;
     }
-    class MessageFiles *v4 = &gMessageFiles;
-    s32 v2;
-    struct Unkov003_0211ad9c *v1 = data_ov003_0211ad9c;
-    v2 = 0;
-    for (; v2 < 4; v2++) {
-        mUnk_08.ClearLabel(1, v1->mUnk_0c[3], 0);
-        v3 = mUnk_24c0[v2];
-        if (v3 != 0xffff) {
-            mUnk_08.PrintLabelText(1, v1->mUnk_0c[3],
-                                   v4->GetMessage(0x100010c, (gPokeParamTable.GetEntry(v3))->mBrowserNumber), 0x20, 1,
-                                   1, 1, 1);
+    class MessageFiles *messages = &gMessageFiles;
+    s32 row;
+    struct Unkov003_0211ad9c *components = gCaptureUpperRowComponents;
+    row = 0;
+    for (; row < 4; row++) {
+        mMenuManager.ClearLabel(1, components->mUnk_0c[3], 0);
+        pokemonId = mPokemonIds[row];
+        if (pokemonId != 0xffff) {
+            mMenuManager.PrintLabelText(
+                1, components->mUnk_0c[3],
+                messages->GetMessage(0x100010c, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber), 0x20, 1, 1, 1,
+                1);
         }
-        v1++;
+        components++;
     }
 }
 
-void CCaptureUpperNormalScreen::func_ov003_020d6c44() {
+void CCaptureUpperNormalScreen::LoadIconFiles() {
     for (s32 i = 0; i < 4; i++) {
-        s32 no = mUnk_24c0[i];
-        if (no != 0xffff) {
-            s32 id = gPokeParamTable.GetEntry(no)->mIconNumber * 4;
-            s32 c = id + 0xe7b;
-            s32 e = id + 0xe7c;
-            if (mUnk_2440[i] == 0 || mUnk_2440[i]->mCharFile.mFileId != c) {
-                LoadBinaryFile(mUnk_2440[i], c);
-                LoadBinaryFile(&mUnk_2440[i]->mPaletteFile, e);
+        s32 pokemonId = mPokemonIds[i];
+        if (pokemonId != 0xffff) {
+            s32 iconFileBase = gPokeParamTable.GetEntry(pokemonId)->mIconNumber * 4;
+            s32 iconCharId = iconFileBase + 0xe7b;
+            s32 iconPaletteId = iconFileBase + 0xe7c;
+            if (mIconObjFiles[i] == NULL || mIconObjFiles[i]->mCharFile.mFileId != iconCharId) {
+                LoadBinaryFile(mIconObjFiles[i], iconCharId);
+                LoadBinaryFile(&mIconObjFiles[i]->mPaletteFile, iconPaletteId);
             }
         }
     }
     for (s32 i = 0; i < 4; i++) {
-        s32 no = mUnk_24c0[i];
-        if (no != 0xffff) {
-            gPokeParamTable.GetEntry(no);
-            s32 id = mUnk_24c8[i] * 4;
-            s32 f = id + 0xe02;
-            s32 c = id + 0xe03;
-            s32 e = id + 0xe04;
-            if (mUnk_2440[i + 4] == 0 || mUnk_2440[i + 4]->mCharFile.mFileId != c) {
-                LoadBinaryFile(mUnk_2440[i + 4], c);
-                LoadBinaryFile(&mUnk_2440[i + 4]->mPaletteFile, e);
-                mUnk_2440[i + 4]->UnloadCellFile();
-                LoadBinaryFile(&mUnk_2440[i + 4]->mCellFile, f);
-                mUnk_08.ClearComponentCell(1, i + 0x27);
+        s32 pokemonId = mPokemonIds[i];
+        if (pokemonId != 0xffff) {
+            gPokeParamTable.GetEntry(pokemonId);
+            s32 assistFileBase = mAssistRateIndexes[i] * 4;
+            s32 cellId = assistFileBase + 0xe02;
+            s32 charId = assistFileBase + 0xe03;
+            s32 paletteId = assistFileBase + 0xe04;
+            if (mIconObjFiles[i + 4] == NULL || mIconObjFiles[i + 4]->mCharFile.mFileId != charId) {
+                LoadBinaryFile(mIconObjFiles[i + 4], charId);
+                LoadBinaryFile(&mIconObjFiles[i + 4]->mPaletteFile, paletteId);
+                mIconObjFiles[i + 4]->UnloadCellFile();
+                LoadBinaryFile(&mIconObjFiles[i + 4]->mCellFile, cellId);
+                mMenuManager.ClearComponentCell(1, i + 0x27);
             }
         }
     }
-    mUnk_24ac = 1;
+    mIsIconUploadPending = TRUE;
 }
 
 static inline s32 isBusy020d6da4(CBinaryFileLoadManage *v1) {
     return v1->mQueueReadIndex != v1->mQueueWriteIndex;
 }
-s32 CCaptureUpperNormalScreen::func_ov003_020d6da4() {
-    s32 v3;
+BOOL CCaptureUpperNormalScreen::UploadLoadedIconFiles() {
+    s32 row;
 
-    if (mUnk_24ac == 1) {
+    if (mIsIconUploadPending == TRUE) {
         if (!isBusy020d6da4(gBinaryFileLoadManage)) {
-            for (v3 = 0; v3 < 4; v3++) {
-                if (mUnk_24c0[v3] != 0xffff) {
-                    (mUnk_2440[v3])->UploadChars(1, 0, mUnk_2440[v3]->mCharVramOffset, 0);
-                    (mUnk_2440[v3])->UploadPalette(1, 0, mUnk_2440[v3]->mPaletteVramOffset, 0x20);
-                    (mUnk_2440[v3])->UploadPalette(1, 0, mUnk_2440[v3]->mPaletteVramOffset, 0x20);
-                    (mUnk_2440[v3])->UploadPalette(1, 0, mUnk_2440[v3]->mPaletteVramOffset, 0x20);
-                    (mUnk_2440[v3 + 4])->UploadChars(1, 0, mUnk_2440[v3 + 4]->mCharVramOffset, 0);
-                    mUnk_08.SetExtObjAnimation(1, v3 + 0x27, mUnk_2440[v3 + 4], 0);
+            for (row = 0; row < 4; row++) {
+                if (mPokemonIds[row] != 0xffff) {
+                    (mIconObjFiles[row])->UploadChars(1, 0, mIconObjFiles[row]->mCharVramOffset, 0);
+                    (mIconObjFiles[row])->UploadPalette(1, 0, mIconObjFiles[row]->mPaletteVramOffset, 0x20);
+                    (mIconObjFiles[row])->UploadPalette(1, 0, mIconObjFiles[row]->mPaletteVramOffset, 0x20);
+                    (mIconObjFiles[row])->UploadPalette(1, 0, mIconObjFiles[row]->mPaletteVramOffset, 0x20);
+                    (mIconObjFiles[row + 4])->UploadChars(1, 0, mIconObjFiles[row + 4]->mCharVramOffset, 0);
+                    mMenuManager.SetExtObjAnimation(1, row + 0x27, mIconObjFiles[row + 4], 0);
                 }
             }
-            mUnk_24ac = 0;
+            mIsIconUploadPending = FALSE;
         }
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void CCaptureUpperNormalScreen::func_ov003_020d6ee8() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CCaptureUpperNormalScreen::UpdateIntro() {
+    s32 introStep;
+    s32 speed;
+    s32 frames;
 
-    v1 = mUnk_24b8;
-    switch (v1) {
+    introStep = mIntroStep;
+    switch (introStep) {
         case 3:
             break;
         case 0:
-            mUnk_24b8 = 1;
-            mUnk_24bc = 0;
+            mIntroStep = 1;
+            mIntroFrames = 0;
             break;
         case 1:
-            v2 = mUnk_252e;
-            if (v2 > 1) {
-                mUnk_252a = mUnk_252a - v2;
-                mUnk_2528 = mUnk_2528 + (mUnk_252e << 9);
-                mUnk_252e = mUnk_252e - 1;
+            speed = mSpinBgSpeed;
+            if (speed > 1) {
+                mSpinBgX = mSpinBgX - speed;
+                mSpinBgAngle = mSpinBgAngle + (mSpinBgSpeed << 9);
+                mSpinBgSpeed = mSpinBgSpeed - 1;
                 return;
             }
-            mUnk_252a = 0x40;
-            mUnk_2528 = 0;
-            mUnk_08.StartComponentMoveHome(1, 0, 0xa);
-            mUnk_08.StartComponentMoveHome(1, 0x33, 0xa);
-            mUnk_24b8 = 2;
-            mUnk_24bc = 0;
+            mSpinBgX = 0x40;
+            mSpinBgAngle = 0;
+            mMenuManager.StartComponentMoveHome(1, 0, 0xa);
+            mMenuManager.StartComponentMoveHome(1, 0x33, 0xa);
+            mIntroStep = 2;
+            mIntroFrames = 0;
             break;
         case 2:
-            v3 = mUnk_24bc;
-            mUnk_24bc = v3 + 1;
-            if (v3 != 0xa) {
+            frames = mIntroFrames;
+            mIntroFrames = frames + 1;
+            if (frames != 0xa) {
                 return;
             }
-            mUnk_24b0 = mUnk_24b0 | 1;
-            mUnk_24b8 = 3;
+            mFlags = mFlags | CAPTURE_NORMAL_FLAG_ROWS;
+            mIntroStep = 3;
             break;
     }
 }
 
-void CCaptureUpperNormalScreen::func_ov003_020d6fdc() {
-    CCapturePokemon *v1;
-    s32 v5;
+void CCaptureUpperNormalScreen::UpdateNumbers() {
+    CCapturePokemon *pokemon;
+    s32 hundredths;
     s32 v4;
     s32 v3;
-    s32 v2;
-    ActorIterator b0;
+    s32 value;
+    ActorIterator iterator;
 
     for (s32 i = 0; i < 4; i++) {
-        mUnk_24d0[i] = 0;
+        mPokemonCounts[i] = 0;
     }
-    b0.Init(mUnk_2534);
-    for (v1 = CCapturePokemonManage::Next(&b0); v1 != 0; v1 = CCapturePokemonManage::Next(&b0)) {
-        v2 = v1->mUnk_1e6;
+    iterator.Init(mPokemonManage);
+    for (pokemon = CCapturePokemonManage::Next(&iterator); pokemon != NULL;
+         pokemon = CCapturePokemonManage::Next(&iterator)) {
+        value = pokemon->mUnk_1e6;
         for (s32 i = 0; i < 4; i++) {
-            if (v2 == mUnk_24c0[i]) {
-                mUnk_24d0[i]++;
+            if (value == mPokemonIds[i]) {
+                mPokemonCounts[i]++;
                 break;
             }
         }
     }
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_24c0[i] != 0xffff) {
-            mUnk_08.SetButtonAnimation(1, data_ov003_0211ad9c[i].mUnk_08, mUnk_24d0[i]);
+        if (mPokemonIds[i] != 0xffff) {
+            mMenuManager.SetButtonAnimation(1, gCaptureUpperRowComponents[i].mUnk_08, mPokemonCounts[i]);
         }
     }
-    mUnk_24e0 = mUnk_2530->mUnk_04;
-    v2 = mUnk_24e0;
-    v5 = v2 % 60 * 100 / 60;
-    v4 = v2 / 60 % 60;
-    v3 = v2 / 60 / 60;
+    mCaptureFrames = mContext->mUnk_04;
+    value = mCaptureFrames;
+    hundredths = value % 60 * 100 / 60;
+    v4 = value / 60 % 60;
+    v3 = value / 60 / 60;
     if (v3 > 99) {
         v3 = 99;
         v4 = 59;
-        v5 = 99;
+        hundredths = 99;
     }
-    mUnk_08.SetButtonAnimation(1, 0x17, v5 % 10 + 0xe);
-    mUnk_08.SetButtonAnimation(1, 0x16, v5 / 10 + 0xe);
-    mUnk_08.SetButtonAnimation(1, 0x15, v4 % 10);
-    mUnk_08.SetButtonAnimation(1, 0x14, v4 / 10);
-    mUnk_08.SetButtonAnimation(1, 0x13, v3 % 10);
-    mUnk_08.SetButtonAnimation(1, 0x12, v3 / 10);
-    if (mUnk_24e4 == 0 && mUnk_2538->mUnk_98.mUnk_48 != 0) {
-        mUnk_08.SetButtonVisible(1, 8, 1);
+    mMenuManager.SetButtonAnimation(1, 0x17, hundredths % 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, 0x16, hundredths / 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, 0x15, v4 % 10);
+    mMenuManager.SetButtonAnimation(1, 0x14, v4 / 10);
+    mMenuManager.SetButtonAnimation(1, 0x13, v3 % 10);
+    mMenuManager.SetButtonAnimation(1, 0x12, v3 / 10);
+    if (mUnk_24e4 == 0 && mPlayer->mUnk_98.mUnk_48 != 0) {
+        mMenuManager.SetButtonVisible(1, 8, TRUE);
     }
-    v2 = mUnk_2538->mUnk_98.mUnk_4c;
-    mUnk_24e8 = v2;
-    v4 = v2 % 60 * 100 / 60;
-    v3 = v2 / 60;
+    value = mPlayer->mUnk_98.mUnk_4c;
+    mShortestLoopFrames = value;
+    v4 = value % 60 * 100 / 60;
+    v3 = value / 60;
     if (v3 > 59) {
         v3 = 59;
         v4 = 99;
     }
-    mUnk_08.SetButtonAnimation(1, 0x1f, v4 % 10 + 0xe);
-    mUnk_08.SetButtonAnimation(1, 0x1e, v4 / 10 + 0xe);
-    mUnk_08.SetButtonAnimation(1, 0x1d, v3 % 10);
-    mUnk_08.SetButtonAnimation(1, 0x1c, v3 / 10);
-    mUnk_24ea = mUnk_2538->mUnk_98.mUnk_4e;
-    mUnk_08.SetButtonAnimation(1, 0x22, mUnk_24ea % 10);
-    mUnk_08.SetButtonAnimation(1, 0x21, mUnk_24ea / 10);
+    mMenuManager.SetButtonAnimation(1, 0x1f, v4 % 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, 0x1e, v4 / 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, 0x1d, v3 % 10);
+    mMenuManager.SetButtonAnimation(1, 0x1c, v3 / 10);
+    mHighestComboCount = mPlayer->mUnk_98.mUnk_4e;
+    mMenuManager.SetButtonAnimation(1, 0x22, mHighestComboCount % 10);
+    mMenuManager.SetButtonAnimation(1, 0x21, mHighestComboCount / 10);
 }
 
-void CCaptureUpperNormalScreen::func_ov003_020d73f8(s32 a1) {
-    struct Unkov003_0211ad9c *v1;
-    s32 v2;
-    s32 v3;
+void CCaptureUpperNormalScreen::InitRow(s32 row) {
+    struct Unkov003_0211ad9c *components;
+    s32 index;
+    s32 homeX;
 
-    v1 = &data_ov003_0211ad9c[a1];
-    for (v2 = 0; v2 < 7; v2++) {
-        v3 = mUnk_08.GetComponentX(1, v1->mUnk_00[v2]);
-        mUnk_08.SetComponentPosition(1, v1->mUnk_00[v2], v3 + 0xf0, mUnk_08.GetComponentY(1, v1->mUnk_00[v2]));
-        if (a1 == 0) {
-            mUnk_250c[v2] = v3;
+    components = &gCaptureUpperRowComponents[row];
+    for (index = 0; index < 7; index++) {
+        homeX = mMenuManager.GetComponentX(1, components->mUnk_00[index]);
+        mMenuManager.SetComponentPosition(1, components->mUnk_00[index], homeX + 0xf0,
+                                          mMenuManager.GetComponentY(1, components->mUnk_00[index]));
+        if (row == 0) {
+            mRowHomeXs[index] = homeX;
         }
     }
-    mUnk_24ec[a1].mUnk_04 = 0;
-    mUnk_24ec[a1].mUnk_06 = a1 * 0xa;
+    mRows[row].mState = CAPTURE_ROW_STATE_WAIT;
+    mRows[row].mTimer = row * 0xa;
 }

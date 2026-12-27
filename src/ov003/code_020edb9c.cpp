@@ -773,7 +773,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
     v2 = data_ov003_0211e224;
     switch (v1) {
         case 0: {
-            m = &data_ov003_0211e4dc;
+            m = &gCaptureActorDataManage;
             v3 = m->FindData(p->mUnk_248->mUnk_0c + 0x6b7, -1, p->mUnk_230);
             if (!v3) {
                 return 0;
@@ -798,7 +798,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                 p->mUnk_3c4c.Enable();
                 p->mUnk_3a78.SetData(v7, 0);
                 p->mUnk_3a78.Enable();
-                p->mUnk_2fe4.func_ov003_020f85e4(&data_ov003_0211e4dc);
+                p->mUnk_2fe4.func_ov003_020f85e4(&gCaptureActorDataManage);
                 p->mUnk_2c3c.SetData(m->FindData(0x18d9, 0xff, 0x45), 0);
                 v10 = v2->func_ov003_020d4088() != 0 ? m->FindData(0x18dd, 1, 0x45) : m->FindData(0x18dc, 1, 0x45);
                 p->mUnk_2e10.SetData(v10, 0);
@@ -808,7 +808,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                 p->mUnk_2e10.mDrawImp.mPolygonId = 0xb;
                 p->mUnk_2e10.mAlpha = 0x10;
                 p->mUnk_2e10.SetPositionXY(-0x80000, -0x80000);
-                p->mUnk_36a0.Setup(&data_ov003_0211e4dc, p, 0, 0, 0x20000);
+                p->mUnk_36a0.Setup(&gCaptureActorDataManage, p, 0, 0, 0x20000);
                 v14 = p->mUnk_1e8;
                 switch (v14) {
                     case 0:
@@ -932,7 +932,7 @@ void CCapturePokemon::Draw() {
         mUnk_2fe4.func_ov003_020f872c();
         if (mUnk_369c != 0) {
             for (s32 i = 0; i < 8; i++) {
-                mUnk_351c[i].func_v5();
+                mUnk_351c[i].Draw();
             }
         }
     }
@@ -975,7 +975,7 @@ void CCapturePokemon::func_ov003_020f103c(s32 a1) {
     s32 v3;
 
     v1 = data_ov003_0211e134.mUnk_00.mUnk_04;
-    v2 = &data_ov003_0211e4dc;
+    v2 = &gCaptureActorDataManage;
     v3 = v1 != 0;
     if (v3 != 0) {
         RequestActorData(v2, a1, -1, mUnk_230, (s32) data_ov003_0211e134.mUnk_00.mUnk_00, v1, 0, 0, 0, 0);
@@ -1076,7 +1076,7 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
     CActor *v10;
 
     v1 = mUnk_1e8;
-    v2 = &data_ov003_0211e4dc;
+    v2 = &gCaptureActorDataManage;
     mUnk_1e8 = a1;
     v3 = mUnk_1e8;
     if (v3 == 1) {
@@ -1329,16 +1329,16 @@ void CCapturePokemon::func_ov003_020f1c34() {
     for (s32 i = 0; i < 8; i++) {
         s32 y = GetPosition()->mY - (data_020c20bc_inline(0x40) << 0xc);
         s32 x = GetPosition()->mX;
-        mUnk_351c[i].mUnk_0c = x;
-        mUnk_351c[i].mUnk_10 = y;
+        mUnk_351c[i].mX = x;
+        mUnk_351c[i].mY = y;
         mUnk_351c[i].mUnk_04 = 0x200;
         s32 v = data_020c20bc_inline(3) << 0xc;
-        mUnk_351c[i].mUnk_1c = 0;
-        mUnk_351c[i].mUnk_20 = v;
-        mUnk_351c[i].mUnk_14 = 0;
-        mUnk_351c[i].mUnk_18 = -0x1000;
-        mUnk_351c[i].mUnk_24 = 0x4cc;
-        mUnk_351c[i].mUnk_28 = 0x4cc;
+        mUnk_351c[i].mVelocityX = 0;
+        mUnk_351c[i].mVelocityY = v;
+        mUnk_351c[i].mAccelerationX = 0;
+        mUnk_351c[i].mAccelerationY = -0x1000;
+        mUnk_351c[i].mScaleX = 0x4cc;
+        mUnk_351c[i].mScaleY = 0x4cc;
     }
     mUnk_369c = 0x1e;
 }

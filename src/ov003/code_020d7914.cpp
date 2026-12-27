@@ -49,8 +49,8 @@ CCaptureUpperResultScreen::~CCaptureUpperResultScreen() {}
 void CCaptureUpperResultScreen::OnLoaded() {}
 
 void CCaptureUpperResultScreen::InitDisplay() {
-    BgControl sp1c;
-    struct BgControlParams sp0;
+    BgControl bgControl;
+    struct BgControlParams params;
 
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
@@ -58,89 +58,90 @@ void CCaptureUpperResultScreen::InitDisplay() {
     GXS_SetOBJVRamModeChar(0x10);
     GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
-    sp1c.SetBg(5);
-    sp0.mExtPlttSlot = 0;
-    sp0.mAreaOver = 0;
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 6;
-    sp0.mCharBase = 0;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
+    bgControl.SetBg(5);
+    params.mExtPlttSlot = 0;
+    params.mAreaOver = 0;
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 6;
+    params.mCharBase = 0;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
     SetBgPriority(4, 0);
     SetBgPriority(5, 3);
     GXS_SetVisiblePlane(0x12);
 }
 
 void CCaptureUpperResultScreen::InitScreen() {
-    mUnk_239c = 0;
+    mLoadStep = 0;
     mUnk_23a0 = 0;
-    mUnk_2394 = (gMessageFiles.FindOrLoad(0x10000e9));
-    mUnk_2398 = (gMessageFiles.FindOrLoad(0x100010c));
+    mMessageFile = (gMessageFiles.FindOrLoad(0x10000e9));
+    mNameMessageFile = (gMessageFiles.FindOrLoad(0x100010c));
     gSoundManager.func_02021e1c();
     gSoundManager.LoadSeqGroup(0x58);
     gSoundManager.StartSeq(0x57, 0);
-    mUnk_2444.Unload();
-    mUnk_2444.mBg = 5;
-    mUnk_2444.LoadFile(&mUnk_2444.mScreenFile, 0x1000271, 0);
-    mUnk_23a8 = 0;
-    mUnk_23c8 = 0;
-    mUnk_23c9 = 0;
+    mBgFiles.Unload();
+    mBgFiles.mBg = 5;
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0x1000271, 0);
+    mState = CAPTURE_RESULT_STATE_FADE;
+    mIsBonusSkipped = FALSE;
+    mIsMenuReleased = FALSE;
 }
 
 s32 CCaptureUpperResultScreen::LoadScreen() {
-    s32 v1;
-    s32 v3;
-    CCapturePlayer *v4;
-    s32 v5;
+    s32 loadStep;
+    s32 index;
+    CCapturePlayer *player;
+    s32 rankFileBase;
 
-    v1 = mUnk_239c;
-    switch (v1) {
+    loadStep = mLoadStep;
+    switch (loadStep) {
         case 0:
-            if (mUnk_2394->TryFinishLoad() != 0 && mUnk_2398->TryFinishLoad() != 0) {
-                mUnk_2438 = data_ov003_0211e224;
-                v3 = 0;
+            if (mMessageFile->TryFinishLoad() != 0 && mNameMessageFile->TryFinishLoad() != 0) {
+                mContext = data_ov003_0211e224;
+                index = 0;
                 for (;;) {
-                    v4 = data_ov003_0211e230->mUnk_00[v3];
-                    if (!(!v4 || v4->mUnk_159 != 1)) {
+                    player = data_ov003_0211e230->mUnk_00[index];
+                    if (!(!player || player->mUnk_159 != 1)) {
                         break;
                     }
-                    v3++;
-                    if (v3 < 4) {
+                    index++;
+                    if (index < 4) {
                         continue;
                     }
-                    v4 = 0;
+                    player = NULL;
                     break;
                 }
-                mUnk_243c = v4;
-                mUnk_2440 = (struct Unkov003_020d8ee0Y *) &mUnk_243c->mUnk_f0;
-                func_ov003_020d7fc0();
-                mUnk_08.Init(1, data_ov003_0211e224->func_ov003_020d4088());
-                mUnk_08.StartLoadMenu(1, 0x1374, 0x2000, 0x2000, 7, 0, 0);
-                mUnk_239c = 1;
+                mPlayer = player;
+                mLevelUp = (struct Unkov003_020d8ee0Y *) &mPlayer->mUnk_f0;
+                InitValues();
+                mMenuManager.Init(1, data_ov003_0211e224->func_ov003_020d4088());
+                mMenuManager.StartLoadMenu(1, 0x1374, 0x2000, 0x2000, 7, 0, 0);
+                mLoadStep = 1;
             }
             return 0;
         case 1:
-            if (mUnk_08.AdvanceMenuLoad() != 0) {
-                mUnk_08.StartLoadMenu(0, 0x1375, 0x4000, 0x2000, 7, 0, 0);
-                mUnk_239c = 2;
+            if (mMenuManager.AdvanceMenuLoad() != 0) {
+                mMenuManager.StartLoadMenu(0, 0x1375, 0x4000, 0x2000, 7, 0, 0);
+                mLoadStep = 2;
             }
             return 0;
         case 2:
-            if (mUnk_08.AdvanceMenuLoad() != 0) {
-                func_ov003_020d7ff0();
-                func_ov003_020d8244();
-                v5 = mUnk_2414 * 0x4;
-                mUnk_2390 = mUnk_08.LoadObjFiles(1, v5 + 0xa45, v5 + 0xa46, v5 + 0xa47, v5 + 0xa48, 3, 1);
-                mUnk_239c = 3;
+            if (mMenuManager.AdvanceMenuLoad() != 0) {
+                SetupBonusRows();
+                InitTextBoxes();
+                rankFileBase = mRank * 0x4;
+                mRankObjFiles = mMenuManager.LoadObjFiles(1, rankFileBase + 0xa45, rankFileBase + 0xa46,
+                                                          rankFileBase + 0xa47, rankFileBase + 0xa48, 3, 1);
+                mLoadStep = 3;
             }
             return 0;
         case 3:
-            if (mUnk_08.AdvanceObjLoads() != 0) {
-                mUnk_239c = 4;
-                mUnk_08.SetExtObjAnimation(1, 0x11, mUnk_2390, 0);
-                func_ov003_020d8404();
-                func_ov003_020d85b4();
+            if (mMenuManager.AdvanceObjLoads() != 0) {
+                mLoadStep = 4;
+                mMenuManager.SetExtObjAnimation(1, 0x11, mRankObjFiles, 0);
+                InitSlideIn();
+                InitPrompt();
             }
             return 0;
         case 4:
@@ -151,65 +152,65 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
 }
 
 void CCaptureUpperResultScreen::ReleaseScreen() {
-    mUnk_08.Release();
+    mMenuManager.Release();
     gMessageFiles.Unload(0x10000e9);
     gMessageFiles.Unload(0x100010c);
 }
 
 s32 CCaptureUpperResultScreen::UpdateScreen() {
-    s32 v1;
-    CCapturePlayer *v2;
-    class CCaptureContext *v3;
+    s32 state;
+    CCapturePlayer *player;
+    class CCaptureContext *context;
 
-    v1 = mUnk_23a8;
-    v2 = mUnk_243c;
-    switch (v1) {
-        case 0:
+    state = mState;
+    player = mPlayer;
+    switch (state) {
+        case CAPTURE_RESULT_STATE_FADE:
             if (gScreenFaders.IsFading(1) == 0) {
-                mUnk_23a8 = 1;
-                mUnk_23ac = 0;
+                mState = CAPTURE_RESULT_STATE_BONUS;
+                mStep = 0;
             }
             break;
-        case 1:
-            if (v2->mUnk_f0 != 0) {
-                v2->mUnk_f0 = 0;
-                if (mUnk_23ac < 2) {
-                    func_ov003_020d96ec();
+        case CAPTURE_RESULT_STATE_BONUS:
+            if (player->mUnk_f0 != 0) {
+                player->mUnk_f0 = 0;
+                if (mStep < 2) {
+                    SkipBonusRows();
                 }
             }
-            func_ov003_020d8628();
+            UpdateBonusPhase();
             break;
-        case 2:
-            if (v2->mUnk_f0 != 0) {
-                v2->mUnk_f0 = 0;
-                if (mUnk_23ac < 2) {
-                    func_ov003_020d9744(0);
+        case CAPTURE_RESULT_STATE_LEVEL_UP:
+            if (player->mUnk_f0 != 0) {
+                player->mUnk_f0 = 0;
+                if (mStep < 2) {
+                    SkipLevelUp(0);
                 }
             }
-            func_ov003_020d8cc8();
+            UpdateLevelUp();
             break;
-        case 3:
-            v2->mUnk_f4 = 1;
-            mUnk_23a8 = 4;
+        case CAPTURE_RESULT_STATE_END:
+            player->mUnk_f4 = 1;
+            mState = CAPTURE_RESULT_STATE_WAIT_CLOSE;
             break;
-        case 4:
-            v3 = mUnk_2438;
-            if (v3->mUnk_60.mUnk_28 != 0) {
-                mUnk_23c9 = 1;
-                mUnk_08.mScreens[0].mCurrentMenu->Release();
-                v3->mUnk_60.mUnk_28 = 0;
+        case CAPTURE_RESULT_STATE_WAIT_CLOSE:
+            context = mContext;
+            if (context->mUnk_60.mUnk_28 != 0) {
+                mIsMenuReleased = TRUE;
+                mMenuManager.mScreens[0].mCurrentMenu->Release();
+                context->mUnk_60.mUnk_28 = 0;
             }
             break;
     }
-    if ((mUnk_23a4 & 1) != 0) {
-        func_ov003_020d8778();
+    if ((mFlags & CAPTURE_RESULT_FLAG_ROWS) != 0) {
+        UpdateRows();
     }
-    if ((mUnk_23a4 & 4) != 0) {
-        func_ov003_020d8ac0();
-        func_ov003_020d89a8();
+    if ((mFlags & CAPTURE_RESULT_FLAG_STAMP) != 0) {
+        UpdateRankStamp();
+        UpdateTotalSlide();
     }
-    func_ov003_020d9620();
-    mUnk_08.Update(0x1000);
+    UpdatePrompt();
+    mMenuManager.Update(0x1000);
     if (gSoundManager.IsSeqPlaying(0x57) == 0 && gSoundManager.IsSeqPlaying(0x58) == 0) {
         gSoundManager.LoadSeqGroup(0x58);
         gSoundManager.StartSeq(0x57, 0);
@@ -218,365 +219,369 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
 }
 
 void CCaptureUpperResultScreen::DrawScreen() {
-    mUnk_08.Draw();
+    mMenuManager.Draw();
 }
 
 void CCaptureUpperResultScreen::func_v9() {
-    mUnk_08.NopMenuManager();
+    mMenuManager.NopMenuManager();
 }
 
 void CCaptureUpperResultScreen::UpdateBeforeVBlank() {
-    mUnk_08.ArrangeText();
+    mMenuManager.ArrangeText();
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d7fc0() {
-    mUnk_2414 = 0;
-    mUnk_2418 = 0;
-    mUnk_2420 = 0;
-    mUnk_2424 = 0;
-    mUnk_2428 = 0;
-    mUnk_2434 = 0;
-    mUnk_2414 = mUnk_2438->mUnk_60.mUnk_24;
+void CCaptureUpperResultScreen::InitValues() {
+    mRank = 0;
+    mGainedPoints = 0;
+    mLevel = 0;
+    mPowerGain = 0;
+    mGaugeMaxGain = 0;
+    mHasLeveledUp = FALSE;
+    mRank = mContext->mUnk_60.mUnk_24;
 }
 
-extern s32 data_ov003_0211ae74[];
+extern s32 gResultBonusMessages[];
 
-s32 data_ov003_0211ae74[31] = {0,    1,    2,    3,    4,    5,    5,    7,    8,    9,    0xa,
-                               0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
-                               0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e};
-struct Unkov003_0211aef0 data_ov003_0211aef0[8] = {
+// Message of each result bonus, by bonus id.
+s32 gResultBonusMessages[31] = {0,    1,    2,    3,    4,    5,    5,    7,    8,    9,    0xa,
+                                0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
+                                0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e};
+struct CaptureResultRowComponents gCaptureResultRowComponents[8] = {
     {{7, 0xf, 0x1b, 0x23}}, {{6, 0xe, 0x1a, 0x22}}, {{5, 0xd, 0x19, 0x21}}, {{4, 0xc, 0x18, 0x20}},
     {{3, 0xb, 0x17, 0x1f}}, {{2, 0xa, 0x16, 0x1e}}, {{1, 9, 0x15, 0x1d}},   {{0, 8, 0x14, 0x1c}}};
 
-static inline struct Unkov003_020d4fc0 *func_ov003_020d7ff0_inline0(CCaptureUpperResultScreen *a0) {
-    return &a0->mUnk_2438->mUnk_60;
+static inline struct Unkov003_020d4fc0 *SetupBonusRows_inline0(CCaptureUpperResultScreen *a0) {
+    return &a0->mContext->mUnk_60;
 }
 
-static inline s32 func_ov003_020d7ff0_inline1(struct Unkov003_020d4fc0 *a0, s32 a1) {
+static inline s32 SetupBonusRows_inline1(struct Unkov003_020d4fc0 *a0, s32 a1) {
     return a0->mUnk_00[a1];
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d7ff0() {
-    s32 v1;
-    s32 v2;
-    struct Unkov003_020d4fc0 *v3;
-    s32 v4;
-    s32 v6;
-    s32 v8;
-    s32 v7;
-    s32 v9;
-    class MenuManager *v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
+void CCaptureUpperResultScreen::SetupBonusRows() {
+    s32 bonusCount;
+    s32 slot;
+    struct Unkov003_020d4fc0 *resultBonus;
+    s32 slotBonusId;
+    s32 row;
+    s32 bonusId;
+    s32 index;
+    s32 points;
+    class MenuManager *menu;
+    s32 component;
+    s32 emptyRow;
+    s32 total;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = func_ov003_020d7ff0_inline0(this);
-    while (v2 < 8) {
-        v4 = v3->mUnk_00[v2];
-        v2++;
-        if (v4 != 0) {
-            v1++;
+    bonusCount = 0;
+    slot = 0;
+    resultBonus = SetupBonusRows_inline0(this);
+    while (slot < 8) {
+        slotBonusId = resultBonus->mUnk_00[slot];
+        slot++;
+        if (slotBonusId != 0) {
+            bonusCount++;
         }
     }
-    v6 = (8 - v1);
-    for (v7 = 0; v7 < 8; v7++) {
-        v8 = func_ov003_020d7ff0_inline1(v3, v7);
-        if (v8 != 0) {
-            mUnk_08.SetButtonPriority(1, v6, 1);
-            mUnk_08.InitLabelTextBox(1, v6 + 8, v6, 0x1000115, -1, -1);
-            mUnk_08.PrintLabelText(1, v6 + 8, gMessageFiles.GetMessage(0x10000e9, data_ov003_0211ae74[v8]), 2, 1, 5, 0,
-                                   0);
-            v9 = v3->func_ov003_020d52a8(v7);
-            v10 = &mUnk_08;
-            v11 = v6 + 0x1c;
-            if (v9 >= 0xa) {
-                v10->SetButtonAnimation(1, v11, v9 / 0xa + 0xa);
+    row = (8 - bonusCount);
+    for (index = 0; index < 8; index++) {
+        bonusId = SetupBonusRows_inline1(resultBonus, index);
+        if (bonusId != 0) {
+            mMenuManager.SetButtonPriority(1, row, 1);
+            mMenuManager.InitLabelTextBox(1, row + 8, row, 0x1000115, -1, -1);
+            mMenuManager.PrintLabelText(1, row + 8, gMessageFiles.GetMessage(0x10000e9, gResultBonusMessages[bonusId]),
+                                        2, 1, 5, 0, 0);
+            points = resultBonus->GetCategoryPoints(index);
+            menu = &mMenuManager;
+            component = row + 0x1c;
+            if (points >= 0xa) {
+                menu->SetButtonAnimation(1, component, points / 0xa + 0xa);
             } else {
-                v10->SetButtonVisible(1, v11, 0);
+                menu->SetButtonVisible(1, component, FALSE);
             }
-            mUnk_08.SetButtonAnimation(1, v6 + 0x14, v9 % 0xa + 0xa);
-            v6++;
+            mMenuManager.SetButtonAnimation(1, row + 0x14, points % 0xa + 0xa);
+            row++;
         }
     }
-    for (v12 = 0; v12 < (8 - v1); v12++) {
-        mUnk_08.SetButtonAnimation(1, v12, 1);
-        mUnk_08.SetButtonVisible(1, v12 + 0x14, 0);
-        mUnk_08.SetButtonVisible(1, v12 + 0x1c, 0);
+    for (emptyRow = 0; emptyRow < (8 - bonusCount); emptyRow++) {
+        mMenuManager.SetButtonAnimation(1, emptyRow, 1);
+        mMenuManager.SetButtonVisible(1, emptyRow + 0x14, FALSE);
+        mMenuManager.SetButtonVisible(1, emptyRow + 0x1c, FALSE);
     }
-    v13 = v3->mUnk_20;
-    mUnk_08.SetButtonAnimation(1, 0x25, v13 % 0xa);
-    if (v13 >= 0xa) {
-        mUnk_08.SetButtonAnimation(1, 0x24, v13 / 0xa);
+    total = resultBonus->mUnk_20;
+    mMenuManager.SetButtonAnimation(1, 0x25, total % 0xa);
+    if (total >= 0xa) {
+        mMenuManager.SetButtonAnimation(1, 0x24, total / 0xa);
         return;
     }
-    mUnk_08.SetButtonVisible(1, 0x24, 0);
+    mMenuManager.SetButtonVisible(1, 0x24, FALSE);
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d8244() {
-    mUnk_08.SetButtonPriority(0, 0, 1);
-    mUnk_08.SetButtonPriority(0, 2, 1);
-    mUnk_08.SetButtonPriority(0, 3, 1);
-    mUnk_08.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
-    mUnk_08.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
-    mUnk_08.InitLabelTextBox(0, 7, 2, 0x1000115, -1, -1);
-    mUnk_08.InitLabelTextBox(0, 8, 3, 0x1000115, -1, -1);
-    mUnk_08.InitLabelTextBox(0, 9, 4, 0x1000115, -1, -1);
+void CCaptureUpperResultScreen::InitTextBoxes() {
+    mMenuManager.SetButtonPriority(0, 0, 1);
+    mMenuManager.SetButtonPriority(0, 2, 1);
+    mMenuManager.SetButtonPriority(0, 3, 1);
+    mMenuManager.InitLabelTextBox(0, 5, 0, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 6, 1, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 7, 2, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 8, 3, 0x1000115, -1, -1);
+    mMenuManager.InitLabelTextBox(0, 9, 4, 0x1000115, -1, -1);
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d8360() {
-    mUnk_08.PrintLabelText(0, 6, gMessageFiles.GetMessage(0x10000e9, 0x1f), 2, 1, 3, 0, 0);
-    mUnk_08.PrintLabelText(0, 7, gMessageFiles.GetMessage(0x10000e9, 0x20), 2, 1, 3, 0, 0);
+void CCaptureUpperResultScreen::PrintPanelLabels() {
+    mMenuManager.PrintLabelText(0, 6, gMessageFiles.GetMessage(0x10000e9, 0x1f), 2, 1, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 7, gMessageFiles.GetMessage(0x10000e9, 0x20), 2, 1, 3, 0, 0);
 }
 
 #pragma opt_strength_reduction off
 
-void CCaptureUpperResultScreen::func_ov003_020d8404() {
-    mUnk_08.SetExtObjVisible(1, 0x11, 0);
-    s32 v1;
-    s32 v4;
-    Unkov003_0211aef0 *v2;
-    s32 v3;
-    v1 = 0;
-    v2 = data_ov003_0211aef0;
-    v3 = v1;
-    for (; v1 < 8; v1++) {
-        for (v4 = 0; v4 < 4; v4++) {
-            s32 v5 = mUnk_08.GetComponentX(1, v2->mUnk_00[v4]);
-            mUnk_08.SetComponentPosition(1, v2->mUnk_00[v4], v5 + 0x100, mUnk_08.GetComponentY(1, v2->mUnk_00[v4]));
-            if (v1 == 0) {
-                mUnk_23ec[v4] = v5;
+void CCaptureUpperResultScreen::InitSlideIn() {
+    mMenuManager.SetExtObjVisible(1, 0x11, FALSE);
+    s32 row;
+    s32 column;
+    CaptureResultRowComponents *components;
+    s32 delay;
+    row = 0;
+    components = gCaptureResultRowComponents;
+    delay = row;
+    for (; row < 8; row++) {
+        for (column = 0; column < 4; column++) {
+            s32 homeX = mMenuManager.GetComponentX(1, components->mComponentIds[column]);
+            mMenuManager.SetComponentPosition(1, components->mComponentIds[column], homeX + 0x100,
+                                              mMenuManager.GetComponentY(1, components->mComponentIds[column]));
+            if (row == 0) {
+                mRowHomeXs[column] = homeX;
             }
         }
-        mUnk_23ca[v1].mUnk_00 = 0;
-        mUnk_23ca[v1].mUnk_02 = v3;
-        v2++;
-        v3 += 5;
+        mRows[row].mState = CAPTURE_RESULT_ROW_WAIT;
+        mRows[row].mTimer = delay;
+        components++;
+        delay += 5;
     }
-    s32 v8 = mUnk_08.GetComponentX(1, 0x13);
-    s32 v9 = mUnk_08.GetComponentY(1, 0x13);
-    mUnk_23fc = v8;
-    mUnk_2400 = v9;
-    mUnk_08.SetComponentPosition(1, 0x13, v8 - 0x100, v9);
-    s32 v10 = mUnk_08.GetComponentX(1, 0x25);
-    s32 v11 = mUnk_08.GetComponentY(1, 0x25);
-    mUnk_2404 = v10;
-    mUnk_2408 = v11;
-    mUnk_08.SetComponentPosition(1, 0x25, v10 - 0x100, v11);
-    s32 v12 = mUnk_08.GetComponentX(1, 0x24);
-    s32 v13 = mUnk_08.GetComponentY(1, 0x24);
-    mUnk_08.SetComponentPosition(1, 0x24, v12 - 0x100, v13);
-    mUnk_240c = v12;
-    mUnk_2410 = v13;
+    s32 partX = mMenuManager.GetComponentX(1, 0x13);
+    s32 partY = mMenuManager.GetComponentY(1, 0x13);
+    mTotalPartX = partX;
+    mTotalPartY = partY;
+    mMenuManager.SetComponentPosition(1, 0x13, partX - 0x100, partY);
+    s32 onesX = mMenuManager.GetComponentX(1, 0x25);
+    s32 onesY = mMenuManager.GetComponentY(1, 0x25);
+    mTotalOnesX = onesX;
+    mTotalOnesY = onesY;
+    mMenuManager.SetComponentPosition(1, 0x25, onesX - 0x100, onesY);
+    s32 tensX = mMenuManager.GetComponentX(1, 0x24);
+    s32 tensY = mMenuManager.GetComponentY(1, 0x24);
+    mMenuManager.SetComponentPosition(1, 0x24, tensX - 0x100, tensY);
+    mTotalTensX = tensX;
+    mTotalTensY = tensY;
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d85b4() {
-    mUnk_08.SetButtonsAndExtObjsVisible(0, 0);
-    mUnk_08.PrintLabelText(0, 5, gMessageFiles.GetMessage(0x10000e9, 0x23), 0x40, 3, 9, 1, 0);
+void CCaptureUpperResultScreen::InitPrompt() {
+    mMenuManager.SetButtonsAndExtObjsVisible(0, FALSE);
+    mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(0x10000e9, 0x23), 0x40, 3, 9, 1, 0);
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d8628() {
-    s32 v1;
-    s32 v2;
+void CCaptureUpperResultScreen::UpdateBonusPhase() {
+    s32 step;
+    s32 frames;
 
-    v1 = mUnk_23ac;
-    switch (v1) {
+    step = mStep;
+    switch (step) {
         case 3:
             break;
         case 0:
-            mUnk_23a4 = mUnk_23a4 | 8;
-            mUnk_08.SetButtonsAndExtObjsVisible(0, 1);
-            func_ov003_020d8360();
-            mUnk_08.SetButtonVisible(0, 4, 0);
-            mUnk_08.SetButtonVisible(0, 2, 0);
-            mUnk_08.SetButtonVisible(0, 3, 0);
-            func_ov003_020d8ee0();
-            mUnk_2430 = mUnk_242c;
-            func_ov003_020d8f48();
-            mUnk_23a4 = mUnk_23a4 | 1;
-            mUnk_2438->func_ov003_020d41c8(1);
-            mUnk_23ac = 1;
-            mUnk_23b0 = 0;
+            mFlags = mFlags | CAPTURE_RESULT_FLAG_LEVEL_PANEL;
+            mMenuManager.SetButtonsAndExtObjsVisible(0, TRUE);
+            PrintPanelLabels();
+            mMenuManager.SetButtonVisible(0, 4, FALSE);
+            mMenuManager.SetButtonVisible(0, 2, FALSE);
+            mMenuManager.SetButtonVisible(0, 3, FALSE);
+            RefreshLevelValues();
+            mStartPointsBarRate = mPointsBarRate;
+            RefreshLevelDisplay();
+            mFlags = mFlags | CAPTURE_RESULT_FLAG_ROWS;
+            mContext->func_ov003_020d41c8(1);
+            mStep = 1;
+            mStepTimer = 0;
             break;
         case 1:
-            v2 = mUnk_23b0;
-            mUnk_23b0 = v2 + 1;
-            if (v2 != 0x3a) {
+            frames = mStepTimer;
+            mStepTimer = frames + 1;
+            if (frames != 0x3a) {
                 return;
             }
-            mUnk_23a4 = mUnk_23a4 | 4;
-            mUnk_23ac = 2;
-            mUnk_23b0 = 0;
+            mFlags = mFlags | CAPTURE_RESULT_FLAG_STAMP;
+            mStep = 2;
+            mStepTimer = 0;
             break;
         case 2:
-            if (mUnk_23b4 != 4) {
+            if (mStampState != 4) {
                 return;
             }
-            mUnk_23a8 = 2;
-            mUnk_23ac = 0;
-            if (mUnk_23c8 == 0) {
+            mState = CAPTURE_RESULT_STATE_LEVEL_UP;
+            mStep = 0;
+            if (mIsBonusSkipped == FALSE) {
                 return;
             }
-            func_ov003_020d9744(1);
-            mUnk_23c8 = 0;
+            SkipLevelUp(1);
+            mIsBonusSkipped = FALSE;
             break;
     }
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d8778() {
-    s32 v1;
+void CCaptureUpperResultScreen::UpdateRows() {
+    s32 row;
 
-    for (v1 = 0; v1 < 8; v1++) {
-        func_ov003_020d87a0(v1);
+    for (row = 0; row < 8; row++) {
+        UpdateRow(row);
     }
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d87a0(s32 a1) {
-    struct Unkov003_020d892cB *e = &mUnk_23ca[a1];
-    s32 *ids = data_ov003_0211aef0[a1].mUnk_00;
-    switch (e->mUnk_00) {
-        case 0:
-            if (e->mUnk_02-- != 0) {
+void CCaptureUpperResultScreen::UpdateRow(s32 row) {
+    struct CaptureResultRow *rowState = &mRows[row];
+    s32 *componentIds = gCaptureResultRowComponents[row].mComponentIds;
+    switch (rowState->mState) {
+        case CAPTURE_RESULT_ROW_WAIT:
+            if (rowState->mTimer-- != 0) {
                 return;
             }
-            e->mUnk_00 = 1;
-            e->mUnk_02 = 0x10;
+            rowState->mState = CAPTURE_RESULT_ROW_MOVE;
+            rowState->mTimer = 0x10;
             gSoundManager.StartSeqArc(0x155);
             break;
-        case 1:
-            if (e->mUnk_02 != 0) {
+        case CAPTURE_RESULT_ROW_MOVE:
+            if (rowState->mTimer != 0) {
                 for (s32 i = 0; i < 4; i++) {
-                    s32 w = mUnk_08.GetComponentY(1, ids[i]);
-                    s32 y = mUnk_23ec[i] + (e->mUnk_02 * ((e->mUnk_02 + 1) * 2) >> 1);
-                    if (y >= 0x100) {
-                        mUnk_08.SetComponentPosition(1, ids[i], 0x100, w);
+                    s32 componentY = mMenuManager.GetComponentY(1, componentIds[i]);
+                    s32 slideX = mRowHomeXs[i] + (rowState->mTimer * ((rowState->mTimer + 1) * 2) >> 1);
+                    if (slideX >= 0x100) {
+                        mMenuManager.SetComponentPosition(1, componentIds[i], 0x100, componentY);
                     } else {
-                        mUnk_08.SetComponentPosition(1, ids[i], y, w);
+                        mMenuManager.SetComponentPosition(1, componentIds[i], slideX, componentY);
                     }
                 }
-                e->mUnk_02--;
+                rowState->mTimer--;
                 return;
             }
             for (s32 j = 0; j < 4; j++) {
-                mUnk_08.SetComponentPosition(1, ids[j], mUnk_23ec[j], mUnk_08.GetComponentY(1, ids[j]));
+                mMenuManager.SetComponentPosition(1, componentIds[j], mRowHomeXs[j],
+                                                  mMenuManager.GetComponentY(1, componentIds[j]));
             }
-            e->mUnk_00 = 2;
+            rowState->mState = CAPTURE_RESULT_ROW_DONE;
             break;
-        case 2:
+        case CAPTURE_RESULT_ROW_DONE:
             break;
     }
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d8904() {
-    s32 v1;
+void CCaptureUpperResultScreen::FinishRows() {
+    s32 row;
 
-    for (v1 = 0; v1 < 8; v1++) {
-        func_ov003_020d892c(v1);
+    for (row = 0; row < 8; row++) {
+        FinishRow(row);
     }
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d892c(s32 a1) {
-    struct Unkov003_020d892cB *v1;
-    struct Unkov003_0211aef0 *v2;
-    s32 v3;
+void CCaptureUpperResultScreen::FinishRow(s32 row) {
+    struct CaptureResultRow *rows;
+    struct CaptureResultRowComponents *components;
+    s32 index;
 
-    v1 = mUnk_23ca;
-    v2 = &data_ov003_0211aef0[a1];
-    for (v3 = 0; v3 < 4; v3++) {
-        mUnk_08.SetComponentPosition(1, v2->mUnk_00[v3], mUnk_23ec[v3], mUnk_08.GetComponentY(1, v2->mUnk_00[v3]));
+    rows = mRows;
+    components = &gCaptureResultRowComponents[row];
+    for (index = 0; index < 4; index++) {
+        mMenuManager.SetComponentPosition(1, components->mComponentIds[index], mRowHomeXs[index],
+                                          mMenuManager.GetComponentY(1, components->mComponentIds[index]));
     }
-    v1[a1].mUnk_00 = 2;
+    rows[row].mState = CAPTURE_RESULT_ROW_DONE;
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d89a8() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CCaptureUpperResultScreen::UpdateTotalSlide() {
+    s32 timer;
+    s32 timeLeft;
+    s32 framesLeft;
+    s32 offset;
 
-    v1 = mUnk_23c0;
-    if (v1 == 0) {
+    timer = mSlideTimer;
+    if (timer == 0) {
         return;
     }
-    v2 = v1 - 1;
-    mUnk_23c0 = v2;
-    v3 = v2 & 0xff;
-    if (v3 != 0) {
-        v4 = v3 * (v3 + 1 << 1);
-        mUnk_08.SetComponentPosition(1, 0x13, mUnk_23fc - (v4 >> 1), mUnk_2400);
-        mUnk_08.SetComponentPosition(1, 0x25, mUnk_2404 - (v4 >> 1), mUnk_2408);
-        mUnk_08.SetComponentPosition(1, 0x24, mUnk_240c - (v4 >> 1), mUnk_2410);
+    timeLeft = timer - 1;
+    mSlideTimer = timeLeft;
+    framesLeft = timeLeft & 0xff;
+    if (framesLeft != 0) {
+        offset = framesLeft * (framesLeft + 1 << 1);
+        mMenuManager.SetComponentPosition(1, 0x13, mTotalPartX - (offset >> 1), mTotalPartY);
+        mMenuManager.SetComponentPosition(1, 0x25, mTotalOnesX - (offset >> 1), mTotalOnesY);
+        mMenuManager.SetComponentPosition(1, 0x24, mTotalTensX - (offset >> 1), mTotalTensY);
         return;
     }
-    mUnk_08.SetComponentPosition(1, 0x13, mUnk_23fc, mUnk_2400);
-    mUnk_08.SetComponentPosition(1, 0x25, mUnk_2404, mUnk_2408);
-    mUnk_08.SetComponentPosition(1, 0x24, mUnk_240c, mUnk_2410);
-    mUnk_23a4 = mUnk_23a4 & ~2;
-    mUnk_23c0 = 0;
+    mMenuManager.SetComponentPosition(1, 0x13, mTotalPartX, mTotalPartY);
+    mMenuManager.SetComponentPosition(1, 0x25, mTotalOnesX, mTotalOnesY);
+    mMenuManager.SetComponentPosition(1, 0x24, mTotalTensX, mTotalTensY);
+    mFlags = mFlags & ~CAPTURE_RESULT_FLAG_TOTAL_SLIDE;
+    mSlideTimer = 0;
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d8ac0() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void CCaptureUpperResultScreen::UpdateRankStamp() {
+    s32 stampState;
+    s32 waitFrames;
+    s32 scale;
+    s32 shownScale;
+    s32 halfSize;
+    s32 timer;
+    s32 timeLeft;
+    s32 rank;
 
-    mUnk_08.mScreens[1].mCurrentMenu->FindComponent(0x11);
-    v1 = mUnk_23b4;
-    switch (v1) {
+    mMenuManager.mScreens[1].mCurrentMenu->FindComponent(0x11);
+    stampState = mStampState;
+    switch (stampState) {
         case 0:
-            mUnk_23b4 = 1;
-            mUnk_23b8 = 0;
+            mStampState = 1;
+            mStampTimer = 0;
             break;
         case 1:
-            v2 = mUnk_23b8;
-            mUnk_23b8 = v2 + 1;
-            if (v2 != 0x1e) {
+            waitFrames = mStampTimer;
+            mStampTimer = waitFrames + 1;
+            if (waitFrames != 0x1e) {
                 return;
             }
-            mUnk_23bc = 0x1800;
-            mUnk_23b4 = 2;
-            mUnk_23b8 = 0;
-            mUnk_23c0 = 0xc;
-            mUnk_23a4 = mUnk_23a4 | 2;
-            mUnk_2444.UploadScreenMap(0x600, 0x500, 0x100);
-            if (mUnk_2414 == 0) {
+            mStampScale = 0x1800;
+            mStampState = 2;
+            mStampTimer = 0;
+            mSlideTimer = 0xc;
+            mFlags = mFlags | CAPTURE_RESULT_FLAG_TOTAL_SLIDE;
+            mBgFiles.UploadScreenMap(0x600, 0x500, 0x100);
+            if (mRank == 0) {
                 return;
             }
             gSoundManager.StartSeqArc(0x158);
             break;
         case 2:
-            v3 = mUnk_23bc - 0x200;
-            mUnk_23bc = v3;
-            if (v3 < 0x1000) {
-                mUnk_23bc = 0x1000;
-                mUnk_23b4 = 4;
-                if (mUnk_2414 == 0) {
-                    mUnk_23b4 = 3;
-                    mUnk_23b8 = 0x14;
-                    mUnk_08.SetExtObjAnimation(1, 0x11, mUnk_2390, 1);
+            scale = mStampScale - 0x200;
+            mStampScale = scale;
+            if (scale < 0x1000) {
+                mStampScale = 0x1000;
+                mStampState = 4;
+                if (mRank == 0) {
+                    mStampState = 3;
+                    mStampTimer = 0x14;
+                    mMenuManager.SetExtObjAnimation(1, 0x11, mRankObjFiles, 1);
                 }
             }
-            mUnk_08.SetExtObjVisible(1, 0x11, 1);
-            v4 = mUnk_23bc;
-            mUnk_08.SetExtObjScale(1, 0x11, v4, v4);
-            v5 = mUnk_23bc << 5 >> 0xc;
-            mUnk_08.SetComponentPosition(1, 0x11, 0xd0 - v5, 0xa0 - v5);
+            mMenuManager.SetExtObjVisible(1, 0x11, TRUE);
+            shownScale = mStampScale;
+            mMenuManager.SetExtObjScale(1, 0x11, shownScale, shownScale);
+            halfSize = mStampScale << 5 >> 0xc;
+            mMenuManager.SetComponentPosition(1, 0x11, 0xd0 - halfSize, 0xa0 - halfSize);
             break;
         case 3:
-            v6 = mUnk_23b8;
-            mUnk_23b8 = v6 - 1;
-            if (v6 == 0) {
-                mUnk_23b4 = 4;
-                mUnk_08.SetExtObjAnimation(1, 0x11, mUnk_2390, 0);
+            timer = mStampTimer;
+            mStampTimer = timer - 1;
+            if (timer == 0) {
+                mStampState = 4;
+                mMenuManager.SetExtObjAnimation(1, 0x11, mRankObjFiles, 0);
             }
-            v7 = mUnk_23b8;
-            if (v7 != 0xe || (v8 = mUnk_2414) != 0) {
+            timeLeft = mStampTimer;
+            if (timeLeft != 0xe || (rank = mRank) != 0) {
                 return;
             }
             gSoundManager.StartSeqArc(0x174);
@@ -587,72 +592,72 @@ void CCaptureUpperResultScreen::func_ov003_020d8ac0() {
     }
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void CCaptureUpperResultScreen::UpdateLevelUp() {
+    s32 step;
+    s32 timer;
+    s32 timeLeft;
+    s32 levelResult;
+    s32 endTimer;
+    s32 endTimeLeft;
 
-    v1 = mUnk_23ac;
-    switch (v1) {
+    step = mStep;
+    switch (step) {
         case 0:
-            mUnk_23ac = 1;
-            mUnk_23b0 = 0;
+            mStep = 1;
+            mStepTimer = 0;
             gSoundManager.StartSeqArc(0x156);
             break;
         case 1:
-            v2 = mUnk_23b0;
-            if (v2 > 0) {
-                v3 = v2 - 1;
-                mUnk_23b0 = v3;
-                if (v3 == 0x28) {
-                    func_ov003_020d9594();
+            timer = mStepTimer;
+            if (timer > 0) {
+                timeLeft = timer - 1;
+                mStepTimer = timeLeft;
+                if (timeLeft == 0x28) {
+                    PrintGaugeMaxGain();
                 }
-                if (mUnk_23b0 == 0x14) {
-                    func_ov003_020d9518();
+                if (mStepTimer == 0x14) {
+                    PrintPowerGain();
                 }
-                if (mUnk_23b0 == 0) {
+                if (mStepTimer == 0) {
                     if (!(gSoundManager.IsSeqPlaying(0x58) != 0)) {
                         gSoundManager.StartSeqArc(0x156);
                         gSoundManager.LoadSeqGroup(0x58);
                         gSoundManager.StartSeq(0x57, 0);
                     } else {
-                        mUnk_23b0 = 1;
+                        mStepTimer = 1;
                     }
                 }
-                func_ov003_020d8f48();
+                RefreshLevelDisplay();
                 return;
             }
-            v4 = mUnk_243c->func_ov003_020e3298();
-            func_ov003_020d8ee0();
-            func_ov003_020d8f48();
-            if (v4 == 0) {
+            levelResult = mPlayer->func_ov003_020e3298();
+            RefreshLevelValues();
+            RefreshLevelDisplay();
+            if (levelResult == 0) {
                 return;
             }
-            switch (v4) {
+            switch (levelResult) {
                 default:
                     return;
                 case 1:
-                    mUnk_23b0 = 0x3c;
+                    mStepTimer = 0x3c;
                     gSoundManager.StopSeqArc(0x156, 0);
                     gSoundManager.LoadSeqGroup(0x59);
                     gSoundManager.StartSeq(0x58, 0);
                     return;
                 case 2:
                     gSoundManager.StopSeqArc(0x156, 0);
-                    mUnk_2438->func_ov003_020d41c8(2);
-                    mUnk_23ac = 3;
+                    mContext->func_ov003_020d41c8(2);
+                    mStep = 3;
                     return;
             }
             break;
         case 2:
-            v5 = mUnk_23b0;
-            if (v5 > 0) {
-                v6 = v5 - 1;
-                mUnk_23b0 = v6;
-                if (v6 != 0) {
+            endTimer = mStepTimer;
+            if (endTimer > 0) {
+                endTimeLeft = endTimer - 1;
+                mStepTimer = endTimeLeft;
+                if (endTimeLeft != 0) {
                     return;
                 }
                 if (gSoundManager.IsSeqPlaying(0x58) == 0) {
@@ -660,234 +665,235 @@ void CCaptureUpperResultScreen::func_ov003_020d8cc8() {
                     gSoundManager.StartSeq(0x57, 0);
                     return;
                 }
-                mUnk_23b0 = 1;
+                mStepTimer = 1;
                 return;
             }
-            mUnk_2438->func_ov003_020d41c8(2);
-            mUnk_23ac = 3;
+            mContext->func_ov003_020d41c8(2);
+            mStep = 3;
             break;
         case 3:
-            mUnk_23a8 = 3;
+            mState = CAPTURE_RESULT_STATE_END;
             break;
     }
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d8ee0() {
-    mUnk_2420 = mUnk_243c->mUnk_08;
-    if (mUnk_2440->mUnk_1e != 0) {
-        mUnk_2434 = 1;
+void CCaptureUpperResultScreen::RefreshLevelValues() {
+    mLevel = mPlayer->mUnk_08;
+    if (mLevelUp->mUnk_1e != 0) {
+        mHasLeveledUp = TRUE;
     }
-    mUnk_2418 = mUnk_2440->mUnk_20;
-    mUnk_241c = mUnk_2440->mUnk_24;
-    mUnk_2424 = mUnk_2440->mUnk_28;
-    mUnk_2428 = mUnk_2440->mUnk_2a;
-    mUnk_242c = mUnk_2440->mUnk_2c;
+    mGainedPoints = mLevelUp->mUnk_20;
+    mPointsNeeded = mLevelUp->mUnk_24;
+    mPowerGain = mLevelUp->mUnk_28;
+    mGaugeMaxGain = mLevelUp->mUnk_2a;
+    mPointsBarRate = mLevelUp->mUnk_2c;
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d8f48() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v5;
-    s32 v7;
-    s32 v6;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
+void CCaptureUpperResultScreen::RefreshLevelDisplay() {
+    s32 level;
+    s32 timer;
+    s32 zoom;
+    s32 spread;
+    s32 points;
+    s32 digitCount;
+    s32 digitX;
+    s32 powerGain;
+    s32 powerTens;
+    s32 gaugeGain;
+    s32 gaugeTens;
     s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
+    s32 barPixels;
+    s32 piece;
+    s32 pieceX;
+    s32 partPieceX;
+    s32 markX;
 
-    v1 = mUnk_2420;
-    mUnk_08.SetButtonAnimation(0, 0x17, v1 % 0xa);
-    mUnk_08.SetButtonAnimation(0, 0x18, v1 / 0xa);
-    v2 = mUnk_23b0;
-    if (v2 > 0x2d) {
-        v3 = (v2 - 0x2d) << 8;
-        mUnk_08.SetButtonScale(0, 0x17, v3 + 0x1000, v3 + 0x1000);
-        mUnk_08.SetButtonScale(0, 0x18, v3 + 0x1000, v3 + 0x1000);
-        v5 = v3 * 8 >> 0xc;
-        mUnk_08.SetComponentPosition(0, 0x17, v5 + 0xcb, 0x58);
-        mUnk_08.SetComponentPosition(0, 0x18, 0xbd - v5, 0x58);
+    level = mLevel;
+    mMenuManager.SetButtonAnimation(0, 0x17, level % 0xa);
+    mMenuManager.SetButtonAnimation(0, 0x18, level / 0xa);
+    timer = mStepTimer;
+    if (timer > 0x2d) {
+        zoom = (timer - 0x2d) << 8;
+        mMenuManager.SetButtonScale(0, 0x17, zoom + 0x1000, zoom + 0x1000);
+        mMenuManager.SetButtonScale(0, 0x18, zoom + 0x1000, zoom + 0x1000);
+        spread = zoom * 8 >> 0xc;
+        mMenuManager.SetComponentPosition(0, 0x17, spread + 0xcb, 0x58);
+        mMenuManager.SetComponentPosition(0, 0x18, 0xbd - spread, 0x58);
     } else {
-        mUnk_08.SetButtonScale(0, 0x17, 0x1000, 0x1000);
-        mUnk_08.SetButtonScale(0, 0x18, 0x1000, 0x1000);
-        mUnk_08.SetComponentPosition(0, 0x17, 0xcb, 0x58);
-        mUnk_08.SetComponentPosition(0, 0x18, 0xbd, 0x58);
+        mMenuManager.SetButtonScale(0, 0x17, 0x1000, 0x1000);
+        mMenuManager.SetButtonScale(0, 0x18, 0x1000, 0x1000);
+        mMenuManager.SetComponentPosition(0, 0x17, 0xcb, 0x58);
+        mMenuManager.SetComponentPosition(0, 0x18, 0xbd, 0x58);
     }
-    if (mUnk_2434 != 0) {
-        mUnk_08.SetButtonVisible(0, 4, 1);
+    if (mHasLeveledUp != FALSE) {
+        mMenuManager.SetButtonVisible(0, 4, TRUE);
     }
-    v6 = 0;
-    v7 = mUnk_2418;
-    while (v6 == 0 || (v7 != 0 && v6 < 5)) {
-        mUnk_08.SetButtonVisible(0, v6 + 0xc, 1);
-        mUnk_08.SetButtonAnimation(0, v6 + 0xc, v7 % 0xa);
-        v7 /= 0xa;
-        v6++;
+    digitCount = 0;
+    points = mGainedPoints;
+    while (digitCount == 0 || (points != 0 && digitCount < 5)) {
+        mMenuManager.SetButtonVisible(0, digitCount + 0xc, TRUE);
+        mMenuManager.SetButtonAnimation(0, digitCount + 0xc, points % 0xa);
+        points /= 0xa;
+        digitCount++;
     }
-    mUnk_08.SetButtonVisible(0, 0x2d, 1);
-    v9 = mUnk_08.GetComponentX(0, 0xc);
-    mUnk_08.SetComponentPosition(0, 0x2d, v9 - (v6 + (v6 << 3)), mUnk_08.GetComponentY(0, 0x2d));
-    while (v6 < 5) {
-        mUnk_08.SetButtonVisible(0, v6 + 0xc, 0);
-        v6++;
+    mMenuManager.SetButtonVisible(0, 0x2d, TRUE);
+    digitX = mMenuManager.GetComponentX(0, 0xc);
+    mMenuManager.SetComponentPosition(0, 0x2d, digitX - (digitCount + (digitCount << 3)),
+                                      mMenuManager.GetComponentY(0, 0x2d));
+    while (digitCount < 5) {
+        mMenuManager.SetButtonVisible(0, digitCount + 0xc, FALSE);
+        digitCount++;
     }
-    if ((mUnk_23a4 & 0x20) != 0) {
-        v10 = mUnk_2424;
-        mUnk_08.SetButtonVisible(0, 0x11, 1);
-        mUnk_08.SetButtonAnimation(0, 0x11, v10 % 0xa);
-        v11 = v10 / 0xa;
-        if (v11 > 0) {
-            mUnk_08.SetButtonVisible(0, 0x12, 1);
-            mUnk_08.SetButtonAnimation(0, 0x12, v11);
+    if ((mFlags & CAPTURE_RESULT_FLAG_POWER_GAIN) != 0) {
+        powerGain = mPowerGain;
+        mMenuManager.SetButtonVisible(0, 0x11, TRUE);
+        mMenuManager.SetButtonAnimation(0, 0x11, powerGain % 0xa);
+        powerTens = powerGain / 0xa;
+        if (powerTens > 0) {
+            mMenuManager.SetButtonVisible(0, 0x12, TRUE);
+            mMenuManager.SetButtonAnimation(0, 0x12, powerTens);
         } else {
-            mUnk_08.SetButtonVisible(0, 0x12, 0);
+            mMenuManager.SetButtonVisible(0, 0x12, FALSE);
         }
-        mUnk_08.SetButtonVisible(0, 0x13, 1);
-        mUnk_08.SetButtonVisible(0, 3, 1);
+        mMenuManager.SetButtonVisible(0, 0x13, TRUE);
+        mMenuManager.SetButtonVisible(0, 3, TRUE);
     } else {
-        mUnk_08.SetButtonVisible(0, 0x11, 0);
-        mUnk_08.SetButtonVisible(0, 0x12, 0);
-        mUnk_08.SetButtonVisible(0, 0x13, 0);
+        mMenuManager.SetButtonVisible(0, 0x11, FALSE);
+        mMenuManager.SetButtonVisible(0, 0x12, FALSE);
+        mMenuManager.SetButtonVisible(0, 0x13, FALSE);
     }
-    if ((mUnk_23a4 & 0x10) != 0) {
-        v12 = mUnk_2428;
-        mUnk_08.SetButtonVisible(0, 0x14, 1);
-        mUnk_08.SetButtonAnimation(0, 0x14, v12 % 0xa);
-        v13 = v12 / 0xa;
-        if (v13 > 0) {
-            mUnk_08.SetButtonVisible(0, 0x15, 1);
-            mUnk_08.SetButtonAnimation(0, 0x15, v13);
+    if ((mFlags & CAPTURE_RESULT_FLAG_GAUGE_GAIN) != 0) {
+        gaugeGain = mGaugeMaxGain;
+        mMenuManager.SetButtonVisible(0, 0x14, TRUE);
+        mMenuManager.SetButtonAnimation(0, 0x14, gaugeGain % 0xa);
+        gaugeTens = gaugeGain / 0xa;
+        if (gaugeTens > 0) {
+            mMenuManager.SetButtonVisible(0, 0x15, TRUE);
+            mMenuManager.SetButtonAnimation(0, 0x15, gaugeTens);
         } else {
-            mUnk_08.SetButtonVisible(0, 0x15, 0);
+            mMenuManager.SetButtonVisible(0, 0x15, FALSE);
         }
-        mUnk_08.SetButtonVisible(0, 0x16, 1);
-        mUnk_08.SetButtonVisible(0, 2, 1);
+        mMenuManager.SetButtonVisible(0, 0x16, TRUE);
+        mMenuManager.SetButtonVisible(0, 2, TRUE);
     } else {
-        mUnk_08.SetButtonVisible(0, 0x14, 0);
-        mUnk_08.SetButtonVisible(0, 0x15, 0);
-        mUnk_08.SetButtonVisible(0, 0x16, 0);
+        mMenuManager.SetButtonVisible(0, 0x14, FALSE);
+        mMenuManager.SetButtonVisible(0, 0x15, FALSE);
+        mMenuManager.SetButtonVisible(0, 0x16, FALSE);
     }
-    v14 = mUnk_242c * 0x98;
-    v15 = v14 >> 0xc;
-    v16 = 0;
-    v17 = 0x34;
-    v18 = 0x33;
+    v14 = mPointsBarRate * 0x98;
+    barPixels = v14 >> 0xc;
+    piece = 0;
+    pieceX = 0x34;
+    partPieceX = 0x33;
     do {
-        if (v15 >= 8) {
-            mUnk_08.SetButtonVisible(0, v16 + 0x19, 1);
-            v15 -= 8;
-            mUnk_08.SetButtonScale(0, v16 + 0x19, 0x1000, 0x1000);
-            mUnk_08.SetComponentPosition(0, v16 + 0x19, v17, 0x78);
-        } else if (v15 > 0) {
+        if (barPixels >= 8) {
+            mMenuManager.SetButtonVisible(0, piece + 0x19, TRUE);
+            barPixels -= 8;
+            mMenuManager.SetButtonScale(0, piece + 0x19, 0x1000, 0x1000);
+            mMenuManager.SetComponentPosition(0, piece + 0x19, pieceX, 0x78);
+        } else if (barPixels > 0) {
             v14 = (v14 & 0x7fff) >> 3;
-            mUnk_08.SetButtonVisible(0, v16 + 0x19, 1);
-            mUnk_08.SetButtonScale(0, v16 + 0x19, v14, 0x1000);
-            mUnk_08.SetComponentPosition(0, v16 + 0x19, v18, 0x78);
-            v15 = 0;
+            mMenuManager.SetButtonVisible(0, piece + 0x19, TRUE);
+            mMenuManager.SetButtonScale(0, piece + 0x19, v14, 0x1000);
+            mMenuManager.SetComponentPosition(0, piece + 0x19, partPieceX, 0x78);
+            barPixels = 0;
         } else {
-            mUnk_08.SetButtonVisible(0, v16 + 0x19, 0);
+            mMenuManager.SetButtonVisible(0, piece + 0x19, FALSE);
         }
-        v17 += 8;
-        v18 += 8;
-        v16++;
-    } while (v16 < 0x13);
-    v19 = mUnk_2430 * 0x98;
-    mUnk_08.SetComponentPosition(0, 0x2c, (v19 >> 0xc) + 0x31, mUnk_08.GetComponentY(0, 0x2c));
+        pieceX += 8;
+        partPieceX += 8;
+        piece++;
+    } while (piece < 0x13);
+    markX = mStartPointsBarRate * 0x98;
+    mMenuManager.SetComponentPosition(0, 0x2c, (markX >> 0xc) + 0x31, mMenuManager.GetComponentY(0, 0x2c));
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d9518() {
-    s32 v1;
-    MessageFiles *pD = &gMessageFiles;
+void CCaptureUpperResultScreen::PrintPowerGain() {
+    s32 flags;
+    MessageFiles *messages = &gMessageFiles;
 
-    v1 = mUnk_23a4;
-    if ((v1 & 0x20) != 0) {
+    flags = mFlags;
+    if ((flags & CAPTURE_RESULT_FLAG_POWER_GAIN) != 0) {
         return;
     }
-    mUnk_23a4 = v1 | 0x20;
-    mUnk_08.PrintLabelText(0, 8, pD->GetMessage(0x10000e9, 0x21), 2, 1, 3, 0, 0);
+    mFlags = flags | CAPTURE_RESULT_FLAG_POWER_GAIN;
+    mMenuManager.PrintLabelText(0, 8, messages->GetMessage(0x10000e9, 0x21), 2, 1, 3, 0, 0);
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d9594() {
-    s32 v1;
-    MessageFiles *pD = &gMessageFiles;
+void CCaptureUpperResultScreen::PrintGaugeMaxGain() {
+    s32 flags;
+    MessageFiles *messages = &gMessageFiles;
 
-    v1 = mUnk_23a4;
-    if ((v1 & 0x10) != 0) {
+    flags = mFlags;
+    if ((flags & CAPTURE_RESULT_FLAG_GAUGE_GAIN) != 0) {
         return;
     }
-    mUnk_23a4 = v1 | 0x10;
+    mFlags = flags | CAPTURE_RESULT_FLAG_GAUGE_GAIN;
     gSaveData.GetLanguage();
-    mUnk_08.PrintLabelText(0, 9, pD->GetMessage(0x10000e9, 0x22), 2, 1, 3, 0, 0);
+    mMenuManager.PrintLabelText(0, 9, messages->GetMessage(0x10000e9, 0x22), 2, 1, 3, 0, 0);
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d9620() {
-    if (mUnk_23c9 != 0) {
+void CCaptureUpperResultScreen::UpdatePrompt() {
+    if (mIsMenuReleased != FALSE) {
         return;
     }
-    if (mUnk_2438->func_ov003_020d41dc() != 0) {
-        mUnk_08.PrintLabelText(0, 5, gMessageFiles.GetMessage(0x10000e9, 0x23), 0x40, 3, 9, 1, 0);
-        mUnk_08.SetButtonVisible(0, 1, 1);
+    if (mContext->func_ov003_020d41dc() != 0) {
+        mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(0x10000e9, 0x23), 0x40, 3, 9, 1, 0);
+        mMenuManager.SetButtonVisible(0, 1, TRUE);
         return;
     }
-    mUnk_08.ClearLabel(0, 5, 0);
-    mUnk_08.SetButtonVisible(0, 1, 0);
+    mMenuManager.ClearLabel(0, 5, 0);
+    mMenuManager.SetButtonVisible(0, 1, FALSE);
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d96ec() {
-    func_ov003_020d8904();
-    mUnk_23a4 = mUnk_23a4 | 4;
-    mUnk_23ac = 2;
-    mUnk_23b0 = 0;
-    mUnk_23c8 = 1;
-    mUnk_23b4 = 1;
-    mUnk_23b8 = 0x1d;
-    mUnk_23c0 = 0xc;
-    mUnk_23a4 = mUnk_23a4 | 2;
+void CCaptureUpperResultScreen::SkipBonusRows() {
+    FinishRows();
+    mFlags = mFlags | CAPTURE_RESULT_FLAG_STAMP;
+    mStep = 2;
+    mStepTimer = 0;
+    mIsBonusSkipped = TRUE;
+    mStampState = 1;
+    mStampTimer = 0x1d;
+    mSlideTimer = 0xc;
+    mFlags = mFlags | CAPTURE_RESULT_FLAG_TOTAL_SLIDE;
 }
 
-void CCaptureUpperResultScreen::func_ov003_020d9744(s32 a1) {
-    CCapturePlayer *v1;
-    s32 v2;
-    s32 v3;
+void CCaptureUpperResultScreen::SkipLevelUp(s32 isSilent) {
+    CCapturePlayer *player;
+    s32 oldLevel;
+    BOOL hasRisen;
 
-    mUnk_23a4 = mUnk_23a4 | 8;
-    mUnk_08.SetButtonsAndExtObjsVisible(0, 1);
-    v1 = mUnk_243c;
-    v2 = v1->mUnk_08;
-    v1->func_ov003_020e3164();
-    v3 = mUnk_243c->mUnk_08 > v2;
-    func_ov003_020d8360();
-    mUnk_08.SetButtonVisible(0, 4, 0);
-    mUnk_08.SetButtonVisible(0, 2, 0);
-    mUnk_08.SetButtonVisible(0, 3, 0);
-    if (a1 == 0) {
+    mFlags = mFlags | CAPTURE_RESULT_FLAG_LEVEL_PANEL;
+    mMenuManager.SetButtonsAndExtObjsVisible(0, TRUE);
+    player = mPlayer;
+    oldLevel = player->mUnk_08;
+    player->func_ov003_020e3164();
+    hasRisen = mPlayer->mUnk_08 > oldLevel;
+    PrintPanelLabels();
+    mMenuManager.SetButtonVisible(0, 4, FALSE);
+    mMenuManager.SetButtonVisible(0, 2, FALSE);
+    mMenuManager.SetButtonVisible(0, 3, FALSE);
+    if (isSilent == 0) {
         gSoundManager.StopSeqArc(0x156, 0);
         gSoundManager.StartSeqArc(0x172);
     }
-    func_ov003_020d8ee0();
-    if (v3 == 1 || mUnk_2434 == 1) {
-        func_ov003_020d9518();
-        func_ov003_020d9594();
+    RefreshLevelValues();
+    if (hasRisen == TRUE || mHasLeveledUp == TRUE) {
+        PrintPowerGain();
+        PrintGaugeMaxGain();
     }
-    mUnk_23ac = 3;
-    mUnk_23b0 = 0;
-    func_ov003_020d8f48();
-    if (v3 == 1) {
+    mStep = 3;
+    mStepTimer = 0;
+    RefreshLevelDisplay();
+    if (hasRisen == TRUE) {
         gSoundManager.LoadSeqGroup(0x59);
         gSoundManager.StartSeq(0x58, 0);
-        mUnk_2438->func_ov003_020d41c8(0);
-        mUnk_23ac = 2;
-        mUnk_23b0 = 1;
+        mContext->func_ov003_020d41c8(0);
+        mStep = 2;
+        mStepTimer = 1;
         return;
     }
-    mUnk_2438->func_ov003_020d41c8(2);
-    mUnk_23ac = 3;
-    mUnk_23b0 = 0;
+    mContext->func_ov003_020d41c8(2);
+    mStep = 3;
+    mStepTimer = 0;
 }

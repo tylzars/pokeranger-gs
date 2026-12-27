@@ -88,10 +88,10 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     gSaveData.SetSceneArg(0, mUnk_14);
     gSaveData.SetSceneArg(1, -0x100);
     gSaveData.SetSceneArg(2, 3);
-    p1->mUnk_08->func_ov003_020d5c00(5);
+    p1->mUnk_08->ChangeScreen(CAPTURE_UPPER_SCREEN_PARTY);
     data_ov003_0211e228->func_ov003_020f833c();
-    data_ov003_0211e46c.Release();
-    data_ov003_0211e4a4.Release();
+    gCaptureBeforeEventActorDataManage.Release();
+    gCapturePokemonSkillActorDataManage.Release();
     v1 = &mUnk_1c;
     v1->InitActors(2);
     mUnk_30 = mUnk_1c.AddActor(0, 1);
@@ -105,7 +105,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
             break;
         }
     }
-    v6 = &data_ov003_0211e4dc;
+    v6 = &gCaptureActorDataManage;
     v7 = v6->FindData(v2->mUnk_0c + 0x6b7, -1, v3);
     if (v7 != 0) {
         v6->DeleteData(v7);
@@ -146,8 +146,8 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
     a = func_ov003_020fc174_inline();
     switch (mUnk_16) {
         case 0:
-            if (a1->mUnk_08->mUnk_10 == 0) {
-                mUnk_30->SetData((data_ov003_0211e4dc.FindData(mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc)), 0);
+            if (a1->mUnk_08->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
+                mUnk_30->SetData((gCaptureActorDataManage.FindData(mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc)), 0);
                 mUnk_30->SetAnim(1, 1);
                 mUnk_30->SetPositionXY(0x80000, 0x60000);
                 mUnk_30->Disable();
@@ -189,7 +189,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                 }
                 gMessageWindow.CloseMessageWindow();
                 if (b && a->func_v2() < (u32) a->func_v4()) {
-                    RequestActorData(&data_ov003_0211e4dc, 0x1940, 1, 0x45, 0, 0, 0, 0, 0, 0);
+                    RequestActorData(&gCaptureActorDataManage, 0x1940, 1, 0x45, 0, 0, 0, 0, 0, 0);
                     mUnk_10 = 0;
                     mUnk_16 = 4;
                 } else {
@@ -284,7 +284,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
             mUnk_10++;
             if (mUnk_10 == 1) {
                 mUnk_34 = mUnk_1c.AddActor(0, 1);
-                mUnk_34->SetData(data_ov003_0211e4dc.FindData(0x1940, 1, 0x45), 0);
+                mUnk_34->SetData(gCaptureActorDataManage.FindData(0x1940, 1, 0x45), 0);
             }
             if (mUnk_10 == 5) {
                 v9 = v3->func_v2();

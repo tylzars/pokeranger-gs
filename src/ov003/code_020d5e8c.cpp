@@ -33,19 +33,20 @@
 #include "main/code_02010000.h"
 #include "gx_inlines.h"
 
-u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
+// Adds lowValue + (highValue << 12) to every halfword of a screen map; size is in bytes.
+u16 *AddToScreenEntries(u16 *entries, s32 size, s32 lowValue, s32 highValue) {
+    s32 offset;
+    s32 addend;
 
-    v1 = 0;
-    if (a1 <= 0) {
-        return a0;
+    offset = 0;
+    if (size <= 0) {
+        return entries;
     }
-    v2 = a2 + (a3 << 0xc);
+    addend = lowValue + (highValue << 0xc);
     do {
-        v1 += 2;
-        *a0 += v2;
-        a0++;
-    } while (v1 < a1);
-    return a0;
+        offset += 2;
+        *entries += addend;
+        entries++;
+    } while (offset < size);
+    return entries;
 }

@@ -15,9 +15,9 @@ extern ScriptSyscallFunc gTutorialSyscalls[57];
 extern struct UnkS32x3 data_ov003_0211a89c[];
 extern struct UnkS32x3 data_ov003_0211a8cc[];
 extern struct UnkS32x3 data_ov003_0211a914[];
-extern class CCapturePokemonSkillActorDataManage data_ov003_0211e4a4;
-extern class CCaptureBeforeEventActorDataManage data_ov003_0211e46c;
-extern class CCaptureUpper data_ov003_0211e524;
+extern class CCapturePokemonSkillActorDataManage gCapturePokemonSkillActorDataManage;
+extern class CCaptureBeforeEventActorDataManage gCaptureBeforeEventActorDataManage;
+extern class CCaptureUpper gCaptureUpper;
 extern class Unkov003_020e9210 data_ov003_0211e658;
 extern s32 data_ov003_02122160;
 extern class CCapturePokemon *data_ov003_02122164;
@@ -226,4 +226,4 @@ public:
     virtual ~CCapturePokemonSkillActorDataManage();
 };
 
-void func_ov003_020d43e4(struct Vec2 *a0, s32 a1, s32 a2, s32 a3);
+void SetVec2At(struct Vec2 *points, s32 x, s32 y, s32 index);

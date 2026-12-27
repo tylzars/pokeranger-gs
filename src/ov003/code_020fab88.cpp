@@ -76,7 +76,7 @@ void CCaptureWinState::func_v1(CCaptureContext *a1, s32 a2) {
 
 s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     s32 v1;
-    UnkStruct_020d5304 *v2;
+    BonusPointsDisplay *v2;
 
     if (a1->mUnk_4f == 0) {
         mUnk_08++;
@@ -89,7 +89,7 @@ s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, CCaptureC
             a1->func_ov003_020d3d80(5);
         }
         if (mUnk_08 == 0xa && (v2 = a1->mUnk_b0) != 0 && (gCaptureData.mSetup.mFlags & 1) == 0) {
-            v2->func_ov003_020d5860(data_ov003_0211e22c->mUnk_1c);
+            v2->Start(data_ov003_0211e22c->mUnk_1c);
         }
         if (mUnk_08 == 0x78) {
             gSoundManager.LoadSeqGroup(0x57);

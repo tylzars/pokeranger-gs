@@ -59,8 +59,8 @@ void CCaptureAddBrowserState::Init(CCaptureContext *p1) {
     mUnk_0c = &p1->mUnk_8c;
     gSaveData.SetSceneArg(0, (s16) mUnk_0c->mUnk_00[0]);
     gSaveData.SetSceneArg(1, -0x100);
-    gSaveData.SetSceneArg(2, (s16) (u16) p1->mUnk_60.func_ov003_020d52bc());
-    p1->mUnk_08->func_ov003_020d5c00(4);
+    gSaveData.SetSceneArg(2, (s16) (u16) p1->mUnk_60.GetBrowserState());
+    p1->mUnk_08->ChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
     LoadBinaryFile(&mUnk_1c.mCellFile, 0xa55);
     LoadBinaryFile(&mUnk_1c.mAnimFile, 0xa56);
     LoadBinaryFile(&mUnk_1c.mCharFile, 0xa57);
@@ -97,7 +97,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 func_ov003_020fb8a8_inline(1);
             }
         case 1:
-            if (a1->mUnk_08->mUnk_10 == 0) {
+            if (a1->mUnk_08->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                 gMessageWindow.ReleaseMessageWindow();
                 gMessageWindow.Init(1, 0, 1);
@@ -131,8 +131,8 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 if (mUnk_10 < mUnk_0c->mUnk_20) {
                     gSaveData.SetSceneArg(0, (s16) mUnk_0c->mUnk_00[mUnk_10]);
                     gSaveData.SetSceneArg(1, -0x100);
-                    gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_60.func_ov003_020d52bc());
-                    a1->mUnk_08->func_ov003_020d5c54(4);
+                    gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_60.GetBrowserState());
+                    a1->mUnk_08->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
                     mUnk_10++;
                     func_ov003_020fb8a8_inline(4);
                     gSoundManager.StartSeqArc(0x16f);
@@ -144,7 +144,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
             }
             break;
         case 4:
-            if (a1->mUnk_08->mUnk_10 == 0) {
+            if (a1->mUnk_08->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 if (mUnk_14 == 0) {
                     gSoundManager.StartSeqArc(0x15a);
                     mUnk_14 = 1;
@@ -153,8 +153,8 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                     if (mUnk_10 < mUnk_0c->mUnk_20) {
                         gSaveData.SetSceneArg(0, (s16) mUnk_0c->mUnk_00[mUnk_10]);
                         gSaveData.SetSceneArg(1, -0x100);
-                        gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_60.func_ov003_020d52bc());
-                        a1->mUnk_08->func_ov003_020d5c54(4);
+                        gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_60.GetBrowserState());
+                        a1->mUnk_08->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
                         mUnk_14 = 0;
                         mUnk_10++;
                         gSoundManager.StartSeqArc(0x16f);

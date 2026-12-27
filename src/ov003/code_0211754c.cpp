@@ -115,7 +115,7 @@ void CSkyRatiButton::func_ov003_021176f8() {
         return;
     }
     s32 v3 = v2 == 0 ? 0x1ab0 : 0x1aaf;
-    SetData(data_ov003_0211e4dc.FindData(v3, 1, 0x45), 0);
+    SetData(gCaptureActorDataManage.FindData(v3, 1, 0x45), 0);
     SetAnim(1, 0);
     SetPositionXY(0x100000, 0xc0000);
     mUsesFixedSortKey = 1;

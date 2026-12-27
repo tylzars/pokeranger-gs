@@ -377,7 +377,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
                 gSoundManager.StartSeqArc(0x75);
                 gScreenFaders.StartFadeIn(0, 1, 0);
                 a->mUnk_cfc.func_ov003_02101e2c(31, 31, 0, 0x10000);
-                k = data_ov003_0211e4dc.FindData(data_ov003_02126550.mUnk_10, 0xffff, 5);
+                k = gCaptureActorDataManage.FindData(data_ov003_02126550.mUnk_10, 0xffff, 5);
                 for (s32 i = 2; i < 4; i++) {
                     CActor *q = CActorManage::GetActor(i);
 

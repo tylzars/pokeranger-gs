@@ -17,6 +17,7 @@ class CCaptureUpperNormalScreen;
 class CCaptureUpperClearScreen;
 class CUpperScreenBase;
 
+// Upper screen that loads and draws nothing.
 class CCaptureUpperClearScreen : public CUpperScreenBase {
 public:
     virtual ~CCaptureUpperClearScreen() {}
@@ -37,21 +38,28 @@ public:
     virtual void UpdateBeforeVBlank() {}
 };
 
-struct Unkov003_020d7698B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 mUnk_04;
+// CaptureUpperRow.mState
+#define CAPTURE_ROW_STATE_WAIT 0
+#define CAPTURE_ROW_STATE_SLIDE_IN 1
+#define CAPTURE_ROW_STATE_IDLE 2
+#define CAPTURE_ROW_STATE_SLIDE_OUT 3
+struct CaptureUpperRow {
+    /* 0 */ BOOL mIsShown;
+    /* 4 */ u8 mState;
     /* 5 */ u8 pad_05[0x1];
-    /* 6 */ u16 mUnk_06;
+    /* 6 */ u16 mTimer;
 };
 
+// CCaptureUpperNormalScreen.mFlags
+#define CAPTURE_NORMAL_FLAG_ROWS 1
 class CCaptureUpperNormalScreen : public CUpperScreenBase {
 public:
-    s32 func_ov003_020d6da4();
-    void func_ov003_020d7670();
-    void func_ov003_020d7698(s32 a1);
-    void func_ov003_020d74a0(s32 a1);
+    BOOL UploadLoadedIconFiles();
+    void UpdateRows();
+    void UpdateRow(s32 a1);
+    void RefreshRow(s32 a1);
     CCaptureUpperNormalScreen();
-    void func_ov003_020d6fdc();
+    void UpdateNumbers();
     virtual ~CCaptureUpperNormalScreen();
     virtual void OnLoaded();
     virtual void InitDisplay();
@@ -62,45 +70,45 @@ public:
     virtual void DrawScreen();
     virtual void func_v9();
     virtual void UpdateBeforeVBlank();
-    void func_ov003_020d6a84();
-    void func_ov003_020d73f8(s32 a1);
-    void func_ov003_020d6958();
-    void func_ov003_020d6b74();
-    void func_ov003_020d6c44();
-    void func_ov003_020d6ee8();
+    void InitTextBoxes();
+    void InitRow(s32 a1);
+    void CollectPokemonRows();
+    void PrintPokemonNames();
+    void LoadIconFiles();
+    void UpdateIntro();
 
-    /* 0008 */ MenuManager mUnk_08;
-    /* 2390 */ BgFiles mUnk_2390;
-    /* 23e8 */ BgFiles mUnk_23e8;
-    /* 2440 */ struct ObjFiles *mUnk_2440[8];
+    /* 0008 */ MenuManager mMenuManager;
+    /* 2390 */ BgFiles mSpinBgFiles;
+    /* 23e8 */ BgFiles mBackBgFiles;
+    /* 2440 */ struct ObjFiles *mIconObjFiles[8];
     /* 2460 */ u8 pad_2460[0x40];
-    /* 24a0 */ struct LoadedMessageFile *mUnk_24a0;
-    /* 24a4 */ struct LoadedMessageFile *mUnk_24a4;
-    /* 24a8 */ s32 mUnk_24a8;
-    /* 24ac */ s32 mUnk_24ac;
-    /* 24b0 */ s32 mUnk_24b0;
-    /* 24b4 */ s32 mUnk_24b4;
-    /* 24b8 */ s32 mUnk_24b8;
-    /* 24bc */ s32 mUnk_24bc;
-    /* 24c0 */ u16 mUnk_24c0[4];
-    /* 24c8 */ u16 mUnk_24c8[4];
-    /* 24d0 */ s32 mUnk_24d0[4];
-    /* 24e0 */ s32 mUnk_24e0;
+    /* 24a0 */ struct LoadedMessageFile *mMessageFile;
+    /* 24a4 */ struct LoadedMessageFile *mNameMessageFile;
+    /* 24a8 */ s32 mLoadStep;
+    /* 24ac */ BOOL mIsIconUploadPending;
+    /* 24b0 */ s32 mFlags;
+    /* 24b4 */ s32 mState;
+    /* 24b8 */ s32 mIntroStep;
+    /* 24bc */ s32 mIntroFrames;
+    /* 24c0 */ u16 mPokemonIds[4];
+    /* 24c8 */ u16 mAssistRateIndexes[4];
+    /* 24d0 */ s32 mPokemonCounts[4];
+    /* 24e0 */ s32 mCaptureFrames;
     /* 24e4 */ s32 mUnk_24e4;
-    /* 24e8 */ u16 mUnk_24e8;
-    /* 24ea */ u8 mUnk_24ea;
+    /* 24e8 */ u16 mShortestLoopFrames;
+    /* 24ea */ u8 mHighestComboCount;
     /* 24eb */ u8 pad_24eb[0x1];
-    /* 24ec */ struct Unkov003_020d7698B mUnk_24ec[4];
-    /* 250c */ s32 mUnk_250c[7];
-    /* 2528 */ u16 mUnk_2528;
-    /* 252a */ s16 mUnk_252a;
-    /* 252c */ s16 mUnk_252c;
-    /* 252e */ s16 mUnk_252e;
-    /* 2530 */ CCaptureContext *mUnk_2530;
-    /* 2534 */ class CCapturePokemonManage *mUnk_2534;
-    /* 2538 */ CCapturePlayer *mUnk_2538;
+    /* 24ec */ struct CaptureUpperRow mRows[4];
+    /* 250c */ s32 mRowHomeXs[7];
+    /* 2528 */ u16 mSpinBgAngle;
+    /* 252a */ s16 mSpinBgX;
+    /* 252c */ s16 mSpinBgY;
+    /* 252e */ s16 mSpinBgSpeed;
+    /* 2530 */ CCaptureContext *mContext;
+    /* 2534 */ class CCapturePokemonManage *mPokemonManage;
+    /* 2538 */ CCapturePlayer *mPlayer;
 };
 
-u16 *func_ov003_020d5e8c(u16 *a0, s32 a1, s32 a2, s32 a3);
+u16 *AddToScreenEntries(u16 *entries, s32 size, s32 lowValue, s32 highValue);
 
 #include "ov003/code_020d5974.h"

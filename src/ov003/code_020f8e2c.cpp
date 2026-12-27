@@ -579,7 +579,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
             CActor *k;
             s32 h;
 
-            b2 = data_ov003_0211e4dc.FindData(f->mUnk_0c + 0x6b7, 1, e->mUnk_230);
+            b2 = gCaptureActorDataManage.FindData(f->mUnk_0c + 0x6b7, 1, e->mUnk_230);
             func_ov003_020f9fd4_inline(i + 4)->SetData(b2, 0);
             func_ov003_020f9fd4_inline(i + 4)->SetAnim(1, 1);
             func_ov003_020f9fd4_inline(i + 4)->SetPositionXY((0xd0 - i * 24) << 12, (0x54 - i) << 12);
@@ -589,7 +589,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
             if (e->mUnk_1e6 == 0x68) {
                 func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(i + 4), 0x2000);
             }
-            b2 = data_ov003_0211e4dc.FindData(0x18dc, 1, 0x45);
+            b2 = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
             func_ov003_020f9fd4_inline(i + 12)->SetData(b2, 0);
             func_ov003_020f9fd4_inline(i + 12)->SetAnim(1, 1);
             k = func_ov003_020f9fd4_inline(i + 12);

@@ -13,4 +13,4 @@ struct Unkov003_0211ad9c {
     /* 0c */ s32 mUnk_0c[4];
 };
 
-extern struct Unkov003_0211ad9c data_ov003_0211ad9c[4];
+extern struct Unkov003_0211ad9c gCaptureUpperRowComponents[4];

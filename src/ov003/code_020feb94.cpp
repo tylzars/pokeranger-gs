@@ -134,9 +134,9 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
             break;
     }
     gCapturePokemonTable.Load(0);
-    data_ov003_0211e4dc.Init(0x80);
-    data_ov003_0211e4a4.Init(0x40);
-    data_ov003_0211e46c.Init(0x80);
+    gCaptureActorDataManage.Init(0x80);
+    gCapturePokemonSkillActorDataManage.Init(0x40);
+    gCaptureBeforeEventActorDataManage.Init(0x80);
     v9 = data_ov003_0211e22c;
     v9->InitActors(1);
     switch (v5) {
@@ -147,7 +147,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
             break;
     }
     mUnk_204 = new CCommuIcon;
-    mUnk_204->Init(&data_ov003_0211e4dc);
+    mUnk_204->Init(&gCaptureActorDataManage);
     mUnk_204->CreateActors();
     mUnk_204->RestoreShownIcons();
     mUnk_21c = 1;

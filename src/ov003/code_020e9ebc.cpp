@@ -137,7 +137,7 @@ void Unkov003_020ea56cV::func_ov003_020ea0b8() {
     mUnk_02 = v5;
     mUnk_4f8 = v6;
     mUnk_f4->ClearSkill();
-    mUnk_f4->mActorDataManage = &data_ov003_0211e4dc;
+    mUnk_f4->mActorDataManage = &gCaptureActorDataManage;
     mUnk_f4->LoadSkill(mUnk_4f8->mUnk_00);
     mUnk_06 = mUnk_06 | 1;
 }
@@ -146,7 +146,7 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
     struct ActorData *v1;
     struct Unk02042074 *v2;
 
-    v1 = data_ov003_0211e4dc.FindData(0x18dc, 1, 0x45);
+    v1 = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
     if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
         gSoundManager.func_02022058();
         gHeaps.SetCurrent(3);
@@ -210,7 +210,7 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
             }
             mUnk_2c = mUnk_d8->GetScriptBlock();
             mUnk_30.Reset();
-            v7 = data_ov003_0211e4dc.FindData(0x18e3, 1, 0x45);
+            v7 = gCaptureActorDataManage.FindData(0x18e3, 1, 0x45);
             if (v7 != 0) {
                 mUnk_2e0.SetData(v7, 0);
             }

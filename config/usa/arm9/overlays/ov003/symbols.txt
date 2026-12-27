@@ -146,55 +146,55 @@ _ZN34CCaptureBeforeEventActorDataManageD1Ev kind:function(arm,size=0x14) addr:0x
 _ZN34CCaptureBeforeEventActorDataManageD0Ev kind:function(arm,size=0x1c) addr:0x020d4398
 _ZN35CCapturePokemonSkillActorDataManageD1Ev kind:function(arm,size=0x14) addr:0x020d43b4
 _ZN35CCapturePokemonSkillActorDataManageD0Ev kind:function(arm,size=0x1c) addr:0x020d43c8
-_Z19func_ov003_020d43e4P4Vec2iii kind:function(arm,size=0x30) addr:0x020d43e4
+_Z9SetVec2AtP4Vec2iii kind:function(arm,size=0x30) addr:0x020d43e4
 _ZN12NumberActorsC1Ev kind:function(arm,size=0x44) addr:0x020d4414 weak
-_ZN18UnkStruct_020d4908C1Ev kind:function(arm,size=0x2d8) addr:0x020d4458
-_ZN18UnkStruct_020d4908D1Ev kind:function(arm,size=0x44) addr:0x020d4730
-_ZN18UnkStruct_020d490819func_ov003_020d4774Ev kind:function(arm,size=0x188) addr:0x020d4774
-_ZN18UnkStruct_020d490819func_ov003_020d48fcEi kind:function(arm,size=0xc) addr:0x020d48fc
-_ZN18UnkStruct_020d490819func_ov003_020d4908Ei kind:function(arm,size=0x3cc) addr:0x020d4908
-_ZN18UnkStruct_020d490819func_ov003_020d4cd4Ev kind:function(arm,size=0x64) addr:0x020d4cd4
-_ZN18UnkStruct_020d490819func_ov003_020d4d38Eii kind:function(arm,size=0x110) addr:0x020d4d38
-_ZN18UnkStruct_020d490819func_ov003_020d4e48Ei kind:function(arm,size=0x14) addr:0x020d4e48
-_ZN18UnkStruct_020d490819func_ov003_020d4e5cEv kind:function(arm,size=0x1c) addr:0x020d4e5c
-_ZN16CCaptureParticle7func_v4Ev kind:function(arm,size=0x44) addr:0x020d4e78
-_ZN16CCaptureParticle7func_v5Ev kind:function(arm,size=0x18) addr:0x020d4ebc
+_ZN19CaptureComboCounterC1Ev kind:function(arm,size=0x2d8) addr:0x020d4458
+_ZN19CaptureComboCounterD1Ev kind:function(arm,size=0x44) addr:0x020d4730
+_ZN19CaptureComboCounter4InitEv kind:function(arm,size=0x188) addr:0x020d4774
+_ZN19CaptureComboCounter13UpdateWrapperEi kind:function(arm,size=0xc) addr:0x020d48fc
+_ZN19CaptureComboCounter6UpdateEi kind:function(arm,size=0x3cc) addr:0x020d4908
+_ZN19CaptureComboCounter4DrawEv kind:function(arm,size=0x64) addr:0x020d4cd4
+_ZN19CaptureComboCounter9ShowCountEii kind:function(arm,size=0x110) addr:0x020d4d38
+_ZN19CaptureComboCounter9StartHideEi kind:function(arm,size=0x14) addr:0x020d4e48
+_ZN19CaptureComboCounter4HideEv kind:function(arm,size=0x1c) addr:0x020d4e5c
+_ZN16CCaptureParticle6UpdateEv kind:function(arm,size=0x44) addr:0x020d4e78
+_ZN16CCaptureParticle4DrawEv kind:function(arm,size=0x18) addr:0x020d4ebc
 _ZN16CCaptureParticle7func_v2EiP4Vec2 kind:function(arm,size=0x50) addr:0x020d4ed4
 _ZN16CCaptureParticle7func_v3EP17IDrawableListener kind:function(arm,size=0x84) addr:0x020d4f24
 _ZN16CCaptureParticleD0Ev kind:function(arm,size=0x14) addr:0x020d4fa8 weak
 _ZN16CCaptureParticleD1Ev kind:function(arm,size=0x4) addr:0x020d4fbc weak
-_ZN17Unkov003_020d4fc019func_ov003_020d4fc0Ev kind:function(arm,size=0x2e8) addr:0x020d4fc0
-_ZN17Unkov003_020d4fc019func_ov003_020d52a8Ei kind:function(arm,size=0x14) addr:0x020d52a8
-_ZN17Unkov003_020d4fc019func_ov003_020d52bcEv kind:function(arm,size=0x48) addr:0x020d52bc
-_ZN18UnkStruct_020d5304C1Ev kind:function(arm,size=0x2c8) addr:0x020d5304
-_ZN18UnkStruct_020d5304D1Ev kind:function(arm,size=0x38) addr:0x020d55cc
-_ZN18UnkStruct_020d530419func_ov003_020d5604Ev kind:function(arm,size=0xc) addr:0x020d5604
-_ZN18UnkStruct_020d530419func_ov003_020d5610Ev kind:function(arm,size=0xe4) addr:0x020d5610
-_ZN18UnkStruct_020d530419func_ov003_020d56f4Ei kind:function(arm,size=0x13c) addr:0x020d56f4
-_ZN18UnkStruct_020d530419func_ov003_020d5830Ev kind:function(arm,size=0x30) addr:0x020d5830
-_ZN18UnkStruct_020d530419func_ov003_020d5860Ei kind:function(arm,size=0x114) addr:0x020d5860
+_ZN17Unkov003_020d4fc012ComputeBonusEv kind:function(arm,size=0x2e8) addr:0x020d4fc0
+_ZN17Unkov003_020d4fc017GetCategoryPointsEi kind:function(arm,size=0x14) addr:0x020d52a8
+_ZN17Unkov003_020d4fc015GetBrowserStateEv kind:function(arm,size=0x48) addr:0x020d52bc
+_ZN18BonusPointsDisplayC1Ev kind:function(arm,size=0x2c8) addr:0x020d5304
+_ZN18BonusPointsDisplayD1Ev kind:function(arm,size=0x38) addr:0x020d55cc
+_ZN18BonusPointsDisplay5ResetEv kind:function(arm,size=0xc) addr:0x020d5604
+_ZN18BonusPointsDisplay4LoadEv kind:function(arm,size=0xe4) addr:0x020d5610
+_ZN18BonusPointsDisplay6UpdateEi kind:function(arm,size=0x13c) addr:0x020d56f4
+_ZN18BonusPointsDisplay4DrawEv kind:function(arm,size=0x30) addr:0x020d5830
+_ZN18BonusPointsDisplay5StartEi kind:function(arm,size=0x114) addr:0x020d5860
 _ZN13CCaptureUpperC1Ev kind:function(arm,size=0x20) addr:0x020d5974
 _ZN13CCaptureUpperD1Ev kind:function(arm,size=0x4) addr:0x020d5994
 _ZN13CCaptureUpperD0Ev kind:function(arm,size=0x14) addr:0x020d5998
-_ZN13CCaptureUpper7func_v2Ev kind:function(arm,size=0x4) addr:0x020d59ac
-_ZN13CCaptureUpper7func_v9Ev kind:function(arm,size=0x18) addr:0x020d59b0
-_ZN13CCaptureUpper7func_v3Ev kind:function(arm,size=0x8) addr:0x020d59c8
-_ZN13CCaptureUpper7func_v4Ev kind:function(arm,size=0x14) addr:0x020d59d0
-_ZN13CCaptureUpper19func_ov003_020d59e4Ev kind:function(arm,size=0x54) addr:0x020d59e4
+_ZN13CCaptureUpper4InitEv kind:function(arm,size=0x4) addr:0x020d59ac
+_ZN13CCaptureUpper5ResetEv kind:function(arm,size=0x18) addr:0x020d59b0
+_ZN13CCaptureUpper4LoadEv kind:function(arm,size=0x8) addr:0x020d59c8
+_ZN13CCaptureUpper7ReleaseEv kind:function(arm,size=0x14) addr:0x020d59d0
+_ZN13CCaptureUpper13ReleaseScreenEv kind:function(arm,size=0x54) addr:0x020d59e4
 _ZN16CUpperScreenOv0313ReleaseScreenEv kind:function(arm,size=0x4) addr:0x020d5a38 weak
 _ZN16CUpperScreenOv03D0Ev kind:function(arm,size=0x14) addr:0x020d5a3c weak
-_ZN13CCaptureUpper19func_ov003_020d5a50Ei kind:function(arm,size=0xec) addr:0x020d5a50
-_ZN13CCaptureUpper7func_v5Ev kind:function(arm,size=0x38) addr:0x020d5b3c
+_ZN13CCaptureUpper12CreateScreenEi kind:function(arm,size=0xec) addr:0x020d5a50
+_ZN13CCaptureUpper11UpdateUpperEv kind:function(arm,size=0x38) addr:0x020d5b3c
 _ZN16CUpperScreenOv0312UpdateScreenEv kind:function(arm,size=0x8) addr:0x020d5b74 weak
-_ZN13CCaptureUpper7func_v6Ev kind:function(arm,size=0x28) addr:0x020d5b7c
+_ZN13CCaptureUpper4DrawEv kind:function(arm,size=0x28) addr:0x020d5b7c
 _ZN16CUpperScreenOv0310DrawScreenEv kind:function(arm,size=0x4) addr:0x020d5ba4 weak
 _ZN13CCaptureUpper7func_v7Ev kind:function(arm,size=0x28) addr:0x020d5ba8
 _ZN16CUpperScreenOv037func_v9Ev kind:function(arm,size=0x4) addr:0x020d5bd0 weak
-_ZN13CCaptureUpper7func_v8Ev kind:function(arm,size=0x28) addr:0x020d5bd4
+_ZN13CCaptureUpper18UpdateBeforeVBlankEv kind:function(arm,size=0x28) addr:0x020d5bd4
 _ZN16CUpperScreenOv0318UpdateBeforeVBlankEv kind:function(arm,size=0x4) addr:0x020d5bfc weak
-_ZN13CCaptureUpper19func_ov003_020d5c00Ei kind:function(arm,size=0x54) addr:0x020d5c00
-_ZN13CCaptureUpper19func_ov003_020d5c54Ei kind:function(arm,size=0x4c) addr:0x020d5c54
-_ZN13CCaptureUpper19func_ov003_020d5ca0Ev kind:function(arm,size=0x180) addr:0x020d5ca0
+_ZN13CCaptureUpper12ChangeScreenEi kind:function(arm,size=0x54) addr:0x020d5c00
+_ZN13CCaptureUpper17ForceChangeScreenEi kind:function(arm,size=0x4c) addr:0x020d5c54
+_ZN13CCaptureUpper18UpdateScreenSwitchEv kind:function(arm,size=0x180) addr:0x020d5ca0
 _ZN16CUpperScreenOv0311StartReloadEv kind:function(arm,size=0x4) addr:0x020d5e20 weak
 _ZN16CUpperScreenOv0311InitDisplayEv kind:function(arm,size=0x4) addr:0x020d5e24 weak
 _ZN16CUpperScreenOv0310InitScreenEv kind:function(arm,size=0x4) addr:0x020d5e28 weak
@@ -214,7 +214,7 @@ _ZN24CCaptureUpperClearScreen11InitDisplayEv kind:function(arm,size=0x4) addr:0x
 _ZN24CCaptureUpperClearScreen8OnLoadedEv kind:function(arm,size=0x4) addr:0x020d5e80 weak
 _ZN24CCaptureUpperClearScreenD1Ev kind:function(arm,size=0x4) addr:0x020d5e84 weak
 _ZN16CUpperScreenOv03D1Ev kind:function(arm,size=0x4) addr:0x020d5e88 weak
-_Z19func_ov003_020d5e8cPtiii kind:function(arm,size=0x2c) addr:0x020d5e8c
+_Z18AddToScreenEntriesPtiii kind:function(arm,size=0x2c) addr:0x020d5e8c
 _ZN25CCaptureUpperNormalScreenC1Ev kind:function(arm,size=0x50) addr:0x020d5eb8
 _ZN25CCaptureUpperNormalScreenD1Ev kind:function(arm,size=0x30) addr:0x020d5f08
 _ZN25CCaptureUpperNormalScreenD0Ev kind:function(arm,size=0x38) addr:0x020d5f38
@@ -227,17 +227,17 @@ _ZN25CCaptureUpperNormalScreen12UpdateScreenEv kind:function(arm,size=0xc4) addr
 _ZN25CCaptureUpperNormalScreen10DrawScreenEv kind:function(arm,size=0x10) addr:0x020d68b4
 _ZN25CCaptureUpperNormalScreen7func_v9Ev kind:function(arm,size=0x10) addr:0x020d68c4
 _ZN25CCaptureUpperNormalScreen18UpdateBeforeVBlankEv kind:function(arm,size=0x84) addr:0x020d68d4
-_ZN25CCaptureUpperNormalScreen19func_ov003_020d6958Ev kind:function(arm,size=0x12c) addr:0x020d6958
-_ZN25CCaptureUpperNormalScreen19func_ov003_020d6a84Ev kind:function(arm,size=0xf0) addr:0x020d6a84
-_ZN25CCaptureUpperNormalScreen19func_ov003_020d6b74Ev kind:function(arm,size=0xd0) addr:0x020d6b74
-_ZN25CCaptureUpperNormalScreen19func_ov003_020d6c44Ev kind:function(arm,size=0x160) addr:0x020d6c44
-_ZN25CCaptureUpperNormalScreen19func_ov003_020d6da4Ev kind:function(arm,size=0x144) addr:0x020d6da4
-_ZN25CCaptureUpperNormalScreen19func_ov003_020d6ee8Ev kind:function(arm,size=0xf4) addr:0x020d6ee8
-_ZN25CCaptureUpperNormalScreen19func_ov003_020d6fdcEv kind:function(arm,size=0x41c) addr:0x020d6fdc
-_ZN25CCaptureUpperNormalScreen19func_ov003_020d73f8Ei kind:function(arm,size=0xa8) addr:0x020d73f8
-_ZN25CCaptureUpperNormalScreen19func_ov003_020d74a0Ei kind:function(arm,size=0x1d0) addr:0x020d74a0
-_ZN25CCaptureUpperNormalScreen19func_ov003_020d7670Ev kind:function(arm,size=0x28) addr:0x020d7670
-_ZN25CCaptureUpperNormalScreen19func_ov003_020d7698Ei kind:function(arm,size=0x27c) addr:0x020d7698
+_ZN25CCaptureUpperNormalScreen18CollectPokemonRowsEv kind:function(arm,size=0x12c) addr:0x020d6958
+_ZN25CCaptureUpperNormalScreen13InitTextBoxesEv kind:function(arm,size=0xf0) addr:0x020d6a84
+_ZN25CCaptureUpperNormalScreen17PrintPokemonNamesEv kind:function(arm,size=0xd0) addr:0x020d6b74
+_ZN25CCaptureUpperNormalScreen13LoadIconFilesEv kind:function(arm,size=0x160) addr:0x020d6c44
+_ZN25CCaptureUpperNormalScreen21UploadLoadedIconFilesEv kind:function(arm,size=0x144) addr:0x020d6da4
+_ZN25CCaptureUpperNormalScreen11UpdateIntroEv kind:function(arm,size=0xf4) addr:0x020d6ee8
+_ZN25CCaptureUpperNormalScreen13UpdateNumbersEv kind:function(arm,size=0x41c) addr:0x020d6fdc
+_ZN25CCaptureUpperNormalScreen7InitRowEi kind:function(arm,size=0xa8) addr:0x020d73f8
+_ZN25CCaptureUpperNormalScreen10RefreshRowEi kind:function(arm,size=0x1d0) addr:0x020d74a0
+_ZN25CCaptureUpperNormalScreen10UpdateRowsEv kind:function(arm,size=0x28) addr:0x020d7670
+_ZN25CCaptureUpperNormalScreen9UpdateRowEi kind:function(arm,size=0x27c) addr:0x020d7698
 _ZN25CCaptureUpperResultScreenC1Ev kind:function(arm,size=0x44) addr:0x020d7914
 _ZN25CCaptureUpperResultScreenD1Ev kind:function(arm,size=0x24) addr:0x020d7958
 _ZN25CCaptureUpperResultScreenD0Ev kind:function(arm,size=0x2c) addr:0x020d797c
@@ -250,27 +250,27 @@ _ZN25CCaptureUpperResultScreen12UpdateScreenEv kind:function(arm,size=0x1a0) add
 _ZN25CCaptureUpperResultScreen10DrawScreenEv kind:function(arm,size=0x10) addr:0x020d7f90
 _ZN25CCaptureUpperResultScreen7func_v9Ev kind:function(arm,size=0x10) addr:0x020d7fa0
 _ZN25CCaptureUpperResultScreen18UpdateBeforeVBlankEv kind:function(arm,size=0x10) addr:0x020d7fb0
-_ZN25CCaptureUpperResultScreen19func_ov003_020d7fc0Ev kind:function(arm,size=0x30) addr:0x020d7fc0
-_ZN25CCaptureUpperResultScreen19func_ov003_020d7ff0Ev kind:function(arm,size=0x254) addr:0x020d7ff0
-_ZN25CCaptureUpperResultScreen19func_ov003_020d8244Ev kind:function(arm,size=0x11c) addr:0x020d8244
-_ZN25CCaptureUpperResultScreen19func_ov003_020d8360Ev kind:function(arm,size=0xa4) addr:0x020d8360
-_ZN25CCaptureUpperResultScreen19func_ov003_020d8404Ev kind:function(arm,size=0x1b0) addr:0x020d8404
-_ZN25CCaptureUpperResultScreen19func_ov003_020d85b4Ev kind:function(arm,size=0x74) addr:0x020d85b4
-_ZN25CCaptureUpperResultScreen19func_ov003_020d8628Ev kind:function(arm,size=0x150) addr:0x020d8628
-_ZN25CCaptureUpperResultScreen19func_ov003_020d8778Ev kind:function(arm,size=0x28) addr:0x020d8778
-_ZN25CCaptureUpperResultScreen19func_ov003_020d87a0Ei kind:function(arm,size=0x164) addr:0x020d87a0
-_ZN25CCaptureUpperResultScreen19func_ov003_020d8904Ev kind:function(arm,size=0x28) addr:0x020d8904
-_ZN25CCaptureUpperResultScreen19func_ov003_020d892cEi kind:function(arm,size=0x7c) addr:0x020d892c
-_ZN25CCaptureUpperResultScreen19func_ov003_020d89a8Ev kind:function(arm,size=0x118) addr:0x020d89a8
-_ZN25CCaptureUpperResultScreen19func_ov003_020d8ac0Ev kind:function(arm,size=0x208) addr:0x020d8ac0
-_ZN25CCaptureUpperResultScreen19func_ov003_020d8cc8Ev kind:function(arm,size=0x218) addr:0x020d8cc8
-_ZN25CCaptureUpperResultScreen19func_ov003_020d8ee0Ev kind:function(arm,size=0x68) addr:0x020d8ee0
-_ZN25CCaptureUpperResultScreen19func_ov003_020d8f48Ev kind:function(arm,size=0x5d0) addr:0x020d8f48
-_ZN25CCaptureUpperResultScreen19func_ov003_020d9518Ev kind:function(arm,size=0x7c) addr:0x020d9518
-_ZN25CCaptureUpperResultScreen19func_ov003_020d9594Ev kind:function(arm,size=0x8c) addr:0x020d9594
-_ZN25CCaptureUpperResultScreen19func_ov003_020d9620Ev kind:function(arm,size=0xcc) addr:0x020d9620
-_ZN25CCaptureUpperResultScreen19func_ov003_020d96ecEv kind:function(arm,size=0x58) addr:0x020d96ec
-_ZN25CCaptureUpperResultScreen19func_ov003_020d9744Ei kind:function(arm,size=0x184) addr:0x020d9744
+_ZN25CCaptureUpperResultScreen10InitValuesEv kind:function(arm,size=0x30) addr:0x020d7fc0
+_ZN25CCaptureUpperResultScreen14SetupBonusRowsEv kind:function(arm,size=0x254) addr:0x020d7ff0
+_ZN25CCaptureUpperResultScreen13InitTextBoxesEv kind:function(arm,size=0x11c) addr:0x020d8244
+_ZN25CCaptureUpperResultScreen16PrintPanelLabelsEv kind:function(arm,size=0xa4) addr:0x020d8360
+_ZN25CCaptureUpperResultScreen11InitSlideInEv kind:function(arm,size=0x1b0) addr:0x020d8404
+_ZN25CCaptureUpperResultScreen10InitPromptEv kind:function(arm,size=0x74) addr:0x020d85b4
+_ZN25CCaptureUpperResultScreen16UpdateBonusPhaseEv kind:function(arm,size=0x150) addr:0x020d8628
+_ZN25CCaptureUpperResultScreen10UpdateRowsEv kind:function(arm,size=0x28) addr:0x020d8778
+_ZN25CCaptureUpperResultScreen9UpdateRowEi kind:function(arm,size=0x164) addr:0x020d87a0
+_ZN25CCaptureUpperResultScreen10FinishRowsEv kind:function(arm,size=0x28) addr:0x020d8904
+_ZN25CCaptureUpperResultScreen9FinishRowEi kind:function(arm,size=0x7c) addr:0x020d892c
+_ZN25CCaptureUpperResultScreen16UpdateTotalSlideEv kind:function(arm,size=0x118) addr:0x020d89a8
+_ZN25CCaptureUpperResultScreen15UpdateRankStampEv kind:function(arm,size=0x208) addr:0x020d8ac0
+_ZN25CCaptureUpperResultScreen13UpdateLevelUpEv kind:function(arm,size=0x218) addr:0x020d8cc8
+_ZN25CCaptureUpperResultScreen18RefreshLevelValuesEv kind:function(arm,size=0x68) addr:0x020d8ee0
+_ZN25CCaptureUpperResultScreen19RefreshLevelDisplayEv kind:function(arm,size=0x5d0) addr:0x020d8f48
+_ZN25CCaptureUpperResultScreen14PrintPowerGainEv kind:function(arm,size=0x7c) addr:0x020d9518
+_ZN25CCaptureUpperResultScreen17PrintGaugeMaxGainEv kind:function(arm,size=0x8c) addr:0x020d9594
+_ZN25CCaptureUpperResultScreen12UpdatePromptEv kind:function(arm,size=0xcc) addr:0x020d9620
+_ZN25CCaptureUpperResultScreen13SkipBonusRowsEv kind:function(arm,size=0x58) addr:0x020d96ec
+_ZN25CCaptureUpperResultScreen11SkipLevelUpEi kind:function(arm,size=0x184) addr:0x020d9744
 _ZN26CCaptureUpperPokemonScreenC1Ev kind:function(arm,size=0x4c) addr:0x020d98c8
 _ZN26CCaptureUpperPokemonScreenD1Ev kind:function(arm,size=0x20) addr:0x020d9914
 _ZN26CCaptureUpperPokemonScreenD0Ev kind:function(arm,size=0x28) addr:0x020d9934
@@ -2115,7 +2115,7 @@ _ZTS35CCapturePokemonSkillActorDataManage kind:data(byte[38]) addr:0x0211ab44 we
 _ZTI16CCaptureParticle kind:data(any) addr:0x0211ab6c weak
 _ZTS16CCaptureParticle kind:data(byte[19]) addr:0x0211ab78 weak
 _ZTV16CCaptureParticle kind:data(any) addr:0x0211ab8c
-data_ov003_0211abac kind:data(any) addr:0x0211abac
+gResultBonusPoints kind:data(any) addr:0x0211abac
 _ZTI16CUpperScreenOv03 kind:data(any) addr:0x0211ac28 weak
 _ZTI13CCaptureUpper kind:data(any) addr:0x0211ac30 weak
 _ZTI24CCaptureUpperClearScreen kind:data(any) addr:0x0211ac38 weak
@@ -2128,12 +2128,12 @@ _ZTV24CCaptureUpperClearScreen kind:data(any) addr:0x0211acf4 weak
 _ZTI25CCaptureUpperNormalScreen kind:data(any) addr:0x0211ad34 weak
 _ZTS25CCaptureUpperNormalScreen kind:data(any) addr:0x0211ad40 weak
 _ZTV25CCaptureUpperNormalScreen kind:data(any) addr:0x0211ad5c
-data_ov003_0211ad9c kind:data(any) addr:0x0211ad9c
+gCaptureUpperRowComponents kind:data(any) addr:0x0211ad9c
 _ZTI25CCaptureUpperResultScreen kind:data(any) addr:0x0211ae0c weak
 _ZTS25CCaptureUpperResultScreen kind:data(any) addr:0x0211ae18 weak
 _ZTV25CCaptureUpperResultScreen kind:data(any) addr:0x0211ae34
-data_ov003_0211ae74 kind:data(any) addr:0x0211ae74
-data_ov003_0211aef0 kind:data(any) addr:0x0211aef0
+gResultBonusMessages kind:data(any) addr:0x0211ae74
+gCaptureResultRowComponents kind:data(any) addr:0x0211aef0
 _ZTI26CCaptureUpperPokemonScreen kind:data(any) addr:0x0211af70 weak
 _ZTS26CCaptureUpperPokemonScreen kind:data(byte[29]) addr:0x0211af7c weak
 _ZTV26CCaptureUpperPokemonScreen kind:data(any) addr:0x0211af9c
@@ -2456,12 +2456,12 @@ data_ov003_0211e244 kind:bss(size=0x204) addr:0x0211e244
 @5565 kind:bss addr:0x0211e448 local
 @5564 kind:bss addr:0x0211e454 local
 @5566 kind:bss addr:0x0211e460 local
-data_ov003_0211e46c kind:bss addr:0x0211e46c
-data_ov003_0211e4a4 kind:bss addr:0x0211e4a4
-data_ov003_0211e4dc kind:bss(size=0x38) addr:0x0211e4dc
+gCaptureBeforeEventActorDataManage kind:bss addr:0x0211e46c
+gCapturePokemonSkillActorDataManage kind:bss addr:0x0211e4a4
+gCaptureActorDataManage kind:bss(size=0x38) addr:0x0211e4dc
 data_ov003_0211e514 kind:bss(size=0x4) addr:0x0211e514
 @6866 kind:bss addr:0x0211e518 local
-data_ov003_0211e524 kind:bss(size=0x14) addr:0x0211e524
+gCaptureUpper kind:bss(size=0x14) addr:0x0211e524
 data_ov003_0211e538 kind:bss addr:0x0211e538
 @7314 kind:bss(size=0xc) addr:0x0211e540 local
 @6798 kind:bss addr:0x0211e54c local

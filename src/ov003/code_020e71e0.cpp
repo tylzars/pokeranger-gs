@@ -219,7 +219,7 @@ void CCaptureDeltaLine::func_ov003_020e78b8() {
 }
 
 void CCaptureDeltaLine::func_ov003_020e78c8() {
-    mUnk_28 = (Unkov003_020e7934C *) data_ov003_0211e4dc.FindData(0x18ff, 0xff, 0x65);
+    mUnk_28 = (Unkov003_020e7934C *) gCaptureActorDataManage.FindData(0x18ff, 0xff, 0x65);
 }
 
 void CDrawable::func_ov003_020e78f4() {

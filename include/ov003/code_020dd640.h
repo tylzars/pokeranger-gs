@@ -14,7 +14,7 @@ class CCapturePokemon;
 struct Unk01ff8050B;
 struct ActorData;
 struct NumberActors;
-struct UnkStruct_020d4908;
+struct CaptureComboCounter;
 struct Unk020a1e78;
 struct Unk020bd31c;
 class CCapturePlayer;
@@ -233,7 +233,7 @@ public:
     /* 2734 */ s32 mUnk_2734;
     /* 2738 */ s32 mUnk_2738;
     /* 273c */ struct Unkov003_020e92ac mUnk_273c;
-    /* 33a8 */ struct UnkStruct_020d4908 *mUnk_33a8;
+    /* 33a8 */ struct CaptureComboCounter *mUnk_33a8;
     /* 33ac */ struct Unkov003_020eb7c4 *mUnk_33ac;
     /* 33b0 */ struct Unkov003_020da348 *mUnk_33b0;
     /* 33b4 */ struct ActorData *mUnk_33b4;

@@ -69,9 +69,9 @@ public:
 
 struct Unkov003_020d4fc0 {
     Unkov003_020d4fc0() : mUnk_28(0), mUnk_29(0) {}
-    void func_ov003_020d4fc0();
-    s32 func_ov003_020d52a8(s32 a1);
-    s32 func_ov003_020d52bc();
+    void ComputeBonus();
+    s32 GetCategoryPoints(s32 a1);
+    s32 GetBrowserState();
     /* 000 */ s32 mUnk_00[8];
     /* 020 */ s32 mUnk_20;
     /* 024 */ s32 mUnk_24;
@@ -204,7 +204,7 @@ public:
     /* 05e */ u8 pad_5e[0x2];
     /* 060 */ Unkov003_020d4fc0 mUnk_60;
     /* 08c */ struct Unkov003_020fb8a8C mUnk_8c;
-    /* 0b0 */ struct UnkStruct_020d5304 *mUnk_b0;
+    /* 0b0 */ struct BonusPointsDisplay *mUnk_b0;
     /* 0b4 */ u16 mUnk_b4;
     /* 0b6 */ u16 mUnk_b6[4];
     /* 0be */ u16 mUnk_be;
