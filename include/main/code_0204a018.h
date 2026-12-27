@@ -4,12 +4,10 @@
 #include "code_02084568.h"
 #include "code_02085794.h"
 
-struct Unk0204a9e0Z;
-
-struct Unk0204a9e0Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+struct MacAddressWords {
+    /* 0 */ u16 mWord0;
+    /* 2 */ u16 mWord1;
+    /* 4 */ u16 mWord2;
     /* 6 */ u8 pad_06[0x2];
 };
 

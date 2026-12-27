@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02085794.h"
+#include "main/code_0204a018.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -155,13 +156,6 @@ void DisconnectWhCallback(WirelessMessage *event);
 BOOL StartWhReset(void);
 void StartWhResetCallback(WirelessMessage *event);
 void PrintWhBufferSizes(void);
-struct MacAddressWords;
-struct MacAddressWords {
-    /* 0 */ u16 mWord0;
-    /* 2 */ u16 mWord1;
-    /* 4 */ u16 mWord2;
-    /* 6 */ u8 pad_06[0x2];
-};
 s32 MeasureNextWhChannel(s32 channel);
 void StartWhMeasureChannelCallback(WirelessMessage *event);
 s32 StartWhMeasureChannel(WirelessMessageCallback callback, s32 channel);

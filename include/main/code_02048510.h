@@ -64,14 +64,6 @@ public:
     /* 250 */ BOOL mIsSyncStalled;
 };
 
-struct Unk02048ce0 {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ u64 mUnk_1c;
-    /* 24 */ u8 pad_24[0x4];
-    /* 28 */ u8 mUnk_28;
-    /* 29 */ u8 pad_29[0x3f];
-};
-
 extern u8 data_ov003_0212282c[];
 
 struct CaptureTouchData *GetCaptureTouchData(void);

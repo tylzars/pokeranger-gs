@@ -8,18 +8,11 @@
 #include "code_020865dc.h"
 #include "main/code_020422a4.h"
 
-struct Unk0204b1b4;
 class UnkStruct_0204b7b4;
 struct Unk0204b7b4;
 struct Unk0204b8c4Z;
 struct Unk020a5ff4;
 struct WhMacAddress;
-
-struct Unk0204b1b4 {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
 
 struct Unk020a5ff4 {
     /* 0 */ struct UnkS16x2 (*mUnk_00)[9];
@@ -76,7 +69,7 @@ void WhPowerOnCallback(WirelessMessage *message);
 BOOL WhConnectAsParentTwin(s32 connectMode, s32 tgid, s32 channel);
 BOOL WhConnectAsChild(s32 connectMode, WMBssDesc *bssDesc);
 void WhSetConnectCallback(s32 (*callback)(struct WhStartParentMessage *));
-struct Unk0204b1b4 *WhGetSharedData(s32 aid);
+struct CommuPacket *WhGetSharedData(s32 aid);
 BOOL WhUpdateDataSharing(void *sendData);
 void WhShutDownOrFailTwin(void);
 void WhFinalizeTwin(void);

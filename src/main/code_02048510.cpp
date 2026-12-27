@@ -348,8 +348,8 @@ void CCommuWireless::UpdateDataSharing() {
     u16 i;
     u16 j;
     u16 k;
-    struct Unk02048ce0 *shared;
-    struct Unk02048ce0 *dest;
+    struct CommuPacket *shared;
+    struct CommuPacket *dest;
     u64 lowBits __attribute__((aligned(4)));
 
     if (gCommuData.mUseWireless == FALSE) {
@@ -365,19 +365,20 @@ void CCommuWireless::UpdateDataSharing() {
         mIsReceiving = TRUE;
         if (WhUpdateDataSharing(gSendBuffers[1 - GetSendBufferIndex()])) {
             for (i = 0; i < 4; i++) {
-                shared = (struct Unk02048ce0 *) WhGetSharedData(i);
-                dest = &((struct Unk02048ce0 *) (gReceiveBuffers[1 - GetReceiveBufferIndex()]))[i];
+                shared = WhGetSharedData(i);
+                dest = &((struct CommuPacket *) gReceiveBuffers[1 - GetReceiveBufferIndex()])[i];
                 if (i == GetAid()) {
                     if (shared) {
-                        lowBits = shared->mUnk_1c & 0xffffffffffffULL;
-                        dest->mUnk_1c = (dest->mUnk_1c & 0xffff000000000000ULL) | (lowBits & 0xffffffffffffULL);
+                        lowBits = shared->mUnk_18.mFlags & 0xffffffffffffULL;
+                        dest->mUnk_18.mFlags =
+                            (dest->mUnk_18.mFlags & 0xffff000000000000ULL) | (lowBits & 0xffffffffffffULL);
                         SetReceived(i, TRUE);
                     }
                 } else if (shared) {
-                    MIi_CpuCopyFast(shared, dest, sizeof(struct Unk02048ce0));
+                    MIi_CpuCopyFast(shared, dest, sizeof(struct CommuPacket));
                     SetReceived(i, TRUE);
                 } else {
-                    dest->mUnk_28 &= 0x80;
+                    dest->mUnk_28_I.mPlayerState.mState &= 0x80;
                     SetReceived(i, FALSE);
                 }
             }

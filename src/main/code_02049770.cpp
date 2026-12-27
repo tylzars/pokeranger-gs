@@ -1006,11 +1006,11 @@ static inline u32 OS_GetVBlankCount(void) {
 
 BOOL WhStartChannelSearch(void) {
     s32 result;
-    struct Unk0204a9e0Z macAddress;
+    struct MacAddressWords macAddress;
 
     OS_GetMacAddress(&macAddress);
     gWhRandomSeed =
-        (macAddress.mUnk_00 + OS_GetVBlankCount() + macAddress.mUnk_02 + macAddress.mUnk_04) * 0x10dcd + 0x3039;
+        (macAddress.mWord0 + OS_GetVBlankCount() + macAddress.mWord1 + macAddress.mWord2) * 0x10dcd + 0x3039;
     gWhDecidedChannel = 0;
     gWhLowestBusyRatio = 0x65;
     WhSetSysStateTwin(WH_SYSSTATE_BUSY);
@@ -1339,8 +1339,8 @@ void WhSetConnectCallback(s32 (*callback)(struct WhStartParentMessage *)) {
     gWhConnectCallback = callback;
 }
 
-struct Unk0204b1b4 *WhGetSharedData(s32 aid) {
-    return (struct Unk0204b1b4 *) WM_GetSharedDataAddress(&gWhDataSharing, &gWhDataSharingRecv, aid);
+struct CommuPacket *WhGetSharedData(s32 aid) {
+    return (struct CommuPacket *) WM_GetSharedDataAddress(&gWhDataSharing, &gWhDataSharingRecv, aid);
 }
 
 BOOL WhUpdateDataSharing(void *sendData) {
