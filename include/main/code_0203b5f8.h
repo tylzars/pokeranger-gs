@@ -22,4 +22,7 @@ public:
     virtual void InitParticles(s32 unused);
     virtual void SetupQuad();
     virtual void Advance();
+
+    /* 3c8 */ struct RoarParticle *mCenterParticles;
+    /* 3cc */ struct RoarParticle *mOutwardParticles;
 };

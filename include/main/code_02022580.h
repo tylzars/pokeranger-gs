@@ -604,7 +604,6 @@ public:
     /* 27c */ struct EnvEffectMaterial mMaterials[5];
     /* 330 */ struct EnvEffectQuad mQuads[5];
     /* 3bc */ struct AlphaRamp mFade;
-    /* 3c8 */ struct Vec2 mKindValues;
 };
 
 struct FieldMapDataRow;

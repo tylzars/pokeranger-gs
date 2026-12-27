@@ -41,16 +41,16 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 CEnvEffectRoar::CEnvEffectRoar() {
-    mKindValues.mX = NULL;
-    mKindValues.mY = NULL;
+    mCenterParticles = NULL;
+    mOutwardParticles = NULL;
 }
 
 void CEnvEffectRoar::Reset() {
     CEnvEffectBase::Reset();
     mInstanceIndex = 0;
     mDepthCount = 0xb;
-    *(void **) &mKindValues.mX = AllocMemory(0x1b0, 4);
-    *(void **) &mKindValues.mY = AllocMemory(0x480, 4);
+    mCenterParticles = (struct RoarParticle *) AllocMemory(0x1b0, 4);
+    mOutwardParticles = (struct RoarParticle *) AllocMemory(0x480, 4);
 }
 
 void CEnvEffectRoar::Setup(void *data) {
@@ -92,15 +92,15 @@ void CEnvEffectRoar::Release() {
         delete mParticleSprites;
         mParticleSprites = NULL;
     }
-    if (mKindValues.mX != NULL) {
-        delete (struct RoarParticle *) mKindValues.mX;
-        mKindValues.mX = NULL;
+    if (mCenterParticles != NULL) {
+        delete mCenterParticles;
+        mCenterParticles = NULL;
     }
-    if (mKindValues.mY == NULL) {
+    if (mOutwardParticles == NULL) {
         return;
     }
-    delete (struct RoarParticle *) mKindValues.mY;
-    mKindValues.mY = NULL;
+    delete mOutwardParticles;
+    mOutwardParticles = NULL;
 }
 
 void CEnvEffectRoar::Update(u32 frameCount) {
@@ -132,7 +132,7 @@ void CEnvEffectRoar::Advance() {
     s32 outerLife;
 
     if (mTimer != 0) {
-        particle = *(struct RoarParticle **) &mKindValues.mX;
+        particle = mCenterParticles;
         i = 0;
         do {
             delay = particle->mDelayTimer;
@@ -150,7 +150,7 @@ void CEnvEffectRoar::Advance() {
             particle++;
         } while (i < 3);
         j = 0;
-        outerParticle = *(struct RoarParticle **) &mKindValues.mY;
+        outerParticle = mOutwardParticles;
         do {
             outerDelay = outerParticle->mDelayTimer;
             if (outerDelay != 0) {
@@ -182,7 +182,7 @@ void CEnvEffectRoar::SubmitDraw(IDrawableListener *listener) {
         G3_MtxMode(3);
         G3_Identity();
         G3_MtxMode(1);
-        particle = (struct RoarParticle *) mKindValues.mX;
+        particle = mCenterParticles;
         for (i = 0; i < 3; particle++, i++) {
             G3_PushMtx();
             if (particle->mDelayTimer == 0 && particle->mLifeTimer != 0) {
@@ -204,7 +204,7 @@ void CEnvEffectRoar::SubmitDraw(IDrawableListener *listener) {
             }
             G3_PopMtx(1);
         }
-        particle = (struct RoarParticle *) mKindValues.mY;
+        particle = mOutwardParticles;
         for (i = 0; i < 8; particle++, i++) {
             G3_PushMtx();
             if (particle->mDelayTimer == 0 && particle->mLifeTimer != 0) {
@@ -250,7 +250,7 @@ s32 CEnvEffectRoar::InitParticlesAt(s32 x, s32 y, s32 polygonId) {
     u32 shiftedAngle;
     u16 delayTable[3] = {0, 0x000a, 0x000f};
 
-    particle = *(struct RoarParticle **) &mKindValues.mX;
+    particle = mCenterParticles;
     self = this;
     delays = delayTable;
     i = 0;
@@ -267,7 +267,7 @@ s32 CEnvEffectRoar::InitParticlesAt(s32 x, s32 y, s32 polygonId) {
         particle++;
     } while (i < 3);
     angle = 0;
-    struct RoarParticle *outerParticle = *(struct RoarParticle **) &self->mKindValues.mY;
+    struct RoarParticle *outerParticle = self->mOutwardParticles;
     for (j = 0; j < 8; j++) {
         outerParticle->mX = x;
         outerParticle->mY = y;

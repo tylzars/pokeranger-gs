@@ -73,6 +73,8 @@ public:
     virtual void Advance();
     void UpdateAlphaLimit();
 
+    /* 3c8 */ BOOL mHasStarted;
+    /* 3cc */ BOOL mIsSingle;
     /* 3d0 */ BOOL mIsInView;
     /* 3d4 */ u8 pad_3d4[0xc];
     /* 3e0 */ s32 mKind;
@@ -151,7 +153,7 @@ public:
     virtual void SetupQuad();
     virtual void Advance();
 
-    /* 3d0 */ u8 pad_3d0[0x8];
+    /* 3c8 */ u8 pad_3c8[0x10];
     /* 3d8 */ s32 mSplashCount;
     /* 3dc */ struct RainSprite *mDrops;
     /* 3e0 */ u16 mUnused3E0;

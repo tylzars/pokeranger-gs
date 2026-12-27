@@ -47,6 +47,8 @@ public:
     virtual void InitParticles(s32 unused);
     virtual void SetupQuad();
     virtual void Advance();
+
+    /* 3c8 */ struct Vec2 mCameraPosition;
 };
 
 extern const struct AlphaRampPreset gMassEmitterFadeInRamp;

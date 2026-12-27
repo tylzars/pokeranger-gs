@@ -46,6 +46,8 @@ public:
     void InitParticleFade(struct VolcanoParticle *particle, BOOL isDelayed);
 
 // allocated and freed, never used
+    /* 3c8 */ BOOL mIsErupting;
+    /* 3cc */ s32 mUnused3CC;
     /* 3d0 */ u8 *mUnusedParticleBuffer;
     /* 3d4 */ struct VolcanoParticle *mVolcanoParticles;
 };

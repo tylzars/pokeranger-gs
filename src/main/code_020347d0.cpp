@@ -62,9 +62,9 @@ void CEnvEffectSnow::Reset() {
         mParamRecords[i] = NULL;
         mAnimRecords[i] = NULL;
     }
-    mKindValues.mY = 8;
+    mSwayCount = 8;
     mDepthCount = mParticleCount = 0x90;
-    mSways = (struct SnowSway *) AllocMemory(mKindValues.mY * 0x8, 4);
+    mSways = (struct SnowSway *) AllocMemory(mSwayCount * 0x8, 4);
     mSnowParticles = (struct SnowParticle *) AllocMemory(mParticleCount * 0x38, 4);
 }
 
@@ -147,7 +147,7 @@ static inline s32 RandGlobal15() {
 
 void CEnvEffectSnow::Advance() {
     struct SnowSway *sway = mSways;
-    for (s32 k = 0; k < mKindValues.mY; k++, sway++) {
+    for (s32 k = 0; k < mSwayCount; k++, sway++) {
         sway->mAngle = sway->mAngle + sway->mAnglePerCall;
         s32 effectId = mEffectId;
         if (!(effectId != 0x14 && (u32) (effectId - 0x1a) > 2)) {
@@ -346,7 +346,7 @@ void CEnvEffectSnow::InitParticles(s32 unused) {
         particle->mCos = FX_SinCosTable_[(angle >> 4) * 2 + 1];
     }
     struct SnowSway *sway = mSways;
-    for (s32 i = 0; i < mKindValues.mY; i++, sway++) {
+    for (s32 i = 0; i < mSwayCount; i++, sway++) {
         sway->mAngle = RandGlobal16(0x40) * 0x3ff;
         if (mEffectId == 0x14) {
             sway->mAnglePerCall = 0x100;

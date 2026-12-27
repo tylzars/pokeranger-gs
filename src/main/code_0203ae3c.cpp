@@ -267,8 +267,8 @@ void CEnvEffectPokemonTeleport::InitParticles(s32 unused) {
 }
 
 s32 CEnvEffectPokemonTeleport::SetupDraw(s32 depth, struct Vec2 *camera) {
-    mKindValues.mX = camera->mX;
-    mKindValues.mY = camera->mY;
+    mCameraPosition.mX = camera->mX;
+    mCameraPosition.mY = camera->mY;
     CEnvEffectBase::SetupDraw(depth, camera);
 }
 

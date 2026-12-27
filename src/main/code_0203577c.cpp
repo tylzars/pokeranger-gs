@@ -55,7 +55,7 @@ void CEnvEffectVolcano::Reset() {
         i++;
     } while (i < 4);
     mParticleCount = 0x20;
-    mKindValues.mY = 0x20;
+    mUnused3CC = 0x20;
     mDepthCount = mParticleCount;
     mUnusedParticleBuffer = (u8 *) AllocMemory(mParticleCount * 0xc, 4);
     mVolcanoParticles = (struct VolcanoParticle *) AllocMemory(mParticleCount * 0x3c, 4);
@@ -82,7 +82,7 @@ void CEnvEffectVolcano::Setup(void *data) {
     InitMaterialAndQuad(setup->mParamRecord);
     InitParticles(TRUE);
     mIsPlaced = FALSE;
-    mKindValues.mX = 1;
+    mIsErupting = TRUE;
     mUnused180 = 1;
     mWrapCheckFrames = 1;
     mAnimRecord->InitScaleAnim(&mScaleAnim);
@@ -231,7 +231,7 @@ void CEnvEffectVolcano::SubmitDraw(IDrawableListener *listener) {
 void CEnvEffectVolcano::Start() {}
 
 void CEnvEffectVolcano::Stop() {
-    mKindValues.mX = 0;
+    mIsErupting = FALSE;
     mTimer = 0;
 }
 
@@ -309,7 +309,7 @@ void CEnvEffectVolcano::InitParticleFade(struct VolcanoParticle *particle, BOOL 
         }
     }
     InitAlphaRamp(&gVolcanoFadeOutRamp, &particle->mFade);
-    if (mKindValues.mX != 0) {
+    if (mIsErupting != FALSE) {
         return;
     }
     particle->mFade.mGoalLevel = 0;

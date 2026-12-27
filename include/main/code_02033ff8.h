@@ -92,6 +92,8 @@ public:
     virtual void Advance();
     virtual void ResetWithEffectId(s32 effectId);
 
+    /* 3c8 */ u8 pad_3c8[0x4];
+    /* 3cc */ s32 mSwayCount;
     /* 3d0 */ struct SnowSway *mSways;
     /* 3d4 */ struct SnowParticle *mSnowParticles;
 };

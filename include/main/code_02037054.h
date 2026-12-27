@@ -168,7 +168,7 @@ public:
     void AdvanceRadialState16(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void AdvanceRadialState18(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
 
-    /* 3d0 */ u8 pad_3d0[0x8];
+    /* 3c8 */ u8 pad_3c8[0x10];
     /* 3d8 */ u8 mKind;
     /* 3d9 */ u8 mTexAnimInterval;
     /* 3da */ u8 pad_3da[0x2];
