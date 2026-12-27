@@ -181,8 +181,8 @@ BOOL BackupManager::ContinueTwoStageSave() {
 }
 
 CBackup::CBackup() {
-    mUnk_10 = 0;
-    mUnk_14 = FALSE;
+    mCallback = NULL;
+    mRequestPending = FALSE;
 }
 
 CBackup::~CBackup() {}
@@ -194,13 +194,13 @@ s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     s32 resultCode;
     s32 sent;
 
-    mUnk_10 = 0;
+    mCallback = NULL;
     if (mIsOpen == FALSE && Open() == 0) {
         return 0;
     }
     GetBackupPageSize();
     CARD_GetBackupTotalSize();
-    mUnk_10 = callback;
+    mCallback = (BackupCallback) callback;
     CARD_LockBackup((u16) mLockId);
     isType1 = (GetCardCommandType() & 0xff) == 1;
     if (isType1 != 0) {
@@ -219,7 +219,7 @@ s32 CBackup::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
         sent = 0;
     } else {
         sent = 1;
-        mUnk_14 = sent;
+        mRequestPending = sent;
     }
     return sent;
 }
@@ -231,13 +231,13 @@ s32 CBackup::Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
     s32 resultCode;
     s32 sent;
 
-    mUnk_10 = 0;
+    mCallback = NULL;
     if (mIsOpen == FALSE && Open() == 0) {
         return 0;
     }
     GetBackupPageSize();
     CARD_GetBackupTotalSize();
-    mUnk_10 = callback;
+    mCallback = (BackupCallback) callback;
     CARD_LockBackup((u16) mLockId);
     isType1 = (GetCardCommandType() & 0xff) == 1;
     if (isType1 != 0) {
@@ -256,7 +256,7 @@ s32 CBackup::Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
         sent = 0;
     } else {
         sent = 1;
-        mUnk_14 = sent;
+        mRequestPending = sent;
     }
     return sent;
 }
@@ -266,11 +266,11 @@ s32 CBackup::AdvanceRequest(s32 wait) {
         CARD_WaitBackupAsync();
         return 1;
     }
-    return mUnk_14 == 0;
+    return mRequestPending == FALSE;
 }
 
-void FinishBackupRequest(struct BackupView *backup) {
-    s32 (*callback)(...);
+void FinishBackupRequest(CBackup *backup) {
+    BackupCallback callback;
 
     if (!backup) {
         return;

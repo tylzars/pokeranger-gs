@@ -50,15 +50,7 @@
 #define BACKUP_STATE_LOAD_DONE 20
 #define BACKUP_STATE_LOAD_FAILED 21
 #define BACKUP_ERROR_DATA_CHECKSUM 11
-struct BackupView;
-
-struct BackupView {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mLockId;
-    /* 0c */ s32 mResultCode;
-    /* 10 */ s32 (*mCallback)(...);
-    /* 14 */ BOOL mRequestPending;
-};
+typedef s32 (*BackupCallback)(...);
 
 class CBackup : public CBackupBase {
 public:
@@ -67,6 +59,9 @@ public:
     virtual s32 Write(s32 a1, u8 *a2, s32 a3, s32 a4);
     virtual s32 Read(s32 a1, u8 *a2, s32 a3, s32 a4);
     virtual s32 AdvanceRequest(s32 a1);
+
+    /* 10 */ BackupCallback mCallback;
+    /* 14 */ BOOL mRequestPending;
 };
 
 class CBackupSync : public CBackupBase {
@@ -78,6 +73,8 @@ public:
     virtual s32 Read(s32 a1, u8 *a2, s32 a3, s32 a4);
     virtual s32 AdvanceRequest(s32 a1); // advances the pending request
 
+    /* 10 */ s32 mSizeRemaining;
+    /* 14 */ s32 mBufferAddress;
     /* 18 */ s32 mBackupPos;
     /* 1c */ s32 mRequest;
 };
@@ -141,4 +138,4 @@ public:
     /* c */ void (*mWakeCallback)(void);
 };
 
-void FinishBackupRequest(struct BackupView *backup);
+void FinishBackupRequest(CBackup *backup);

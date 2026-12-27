@@ -98,11 +98,8 @@ public:
     /* 04 */ BOOL mIsOpen;
     /* 08 */ s32 mLockId;
     /* 0c */ s32 mResultCode;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
 };
 
-// The first words read bit by bit, one word per slot.
 extern struct BackupRegion gSlotBackupRegions[2];
 extern struct BackupRegion gSingleCopyBackupRegions[5];
 extern struct BackupRegion gTwoCopyBackupRegions[5];
