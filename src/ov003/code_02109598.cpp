@@ -115,7 +115,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
                 if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
                     SetBgOffset(1, 0, 0);
                 }
-                data_020b4da4.func_0201cccc(0x10000e9, 0x26, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x10000e9, 0x26, 0, 1, 0, 0, 1, 0);
                 InitObjTextBox(mUnk_94, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
                 mUnk_94->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
                 func_ov003_02109744_inline(3);
@@ -123,7 +123,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
             }
             break;
         case 3:
-            if (data_020b4da4.func_0201ceac() == 0) {
+            if (gMessageWindow.IsMessageActive() == 0) {
                 if (mUnk_16 < mUnk_08->mUnk_20) {
                     data_020bd32c.func_0205c4b0(0, (s16) mUnk_08->mUnk_00[mUnk_16]);
                     data_020bd32c.func_0205c4b0(1, -0x100);
@@ -163,7 +163,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
             }
             break;
         case 5:
-            data_020b4da4.func_0201cec8();
+            gMessageWindow.CloseMessageWindow();
             a1->mUnk_cfc.func_ov003_02101e2c(8, 0, 0x10, 0x2000);
             a1->mUnk_e44 = 4;
             break;

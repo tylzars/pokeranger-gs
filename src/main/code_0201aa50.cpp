@@ -32,33 +32,33 @@
 
 CMenuLabel::CMenuLabel() {
     mKind = MENU_KIND_LABEL;
-    mText = 0;
+    mText = NULL;
     mIsMoving = FALSE;
 }
 
 CMenuLabel::~CMenuLabel() {}
 
-void CMenuLabel::Update(s32 a1) {
+void CMenuLabel::Update(s32 updateArg) {
     AdvanceMove();
 }
 
 void CMenuLabel::AdvanceMove() {
-    s32 v1;
-    s32 v2;
+    s32 delay;
+    s32 timer;
 
     if (mIsMoving != TRUE) {
         return;
     }
-    v1 = mMoveDelayTimer;
-    if (v1 > 0) {
-        mMoveDelayTimer = v1 - 1;
+    delay = mMoveDelayTimer;
+    if (delay > 0) {
+        mMoveDelayTimer = delay - 1;
         return;
     }
     mMoveX = mMoveX + mMoveXPerFrame;
     mMoveY = mMoveY + mMoveYPerFrame;
-    v2 = mMoveTimer;
-    if (v2 != 0) {
-        mMoveTimer = v2 - 1;
+    timer = mMoveTimer;
+    if (timer != 0) {
+        mMoveTimer = timer - 1;
     }
     if (mMoveTimer == 0) {
         mIsMoving = FALSE;
@@ -73,82 +73,82 @@ void CMenuLabel::Draw() {}
 #pragma optimization_level 4
 
 void CMenuLabel::ArrangeText() {
-    CTextBase *v1;
+    CTextBase *text;
 
-    v1 = mText;
-    if (!v1) {
+    text = mText;
+    if (!text) {
         return;
     }
-    v1->ArrangeBox(mBoxIndex);
+    text->ArrangeBox(mBoxIndex);
 }
 
 void CMenuLabel::OnHit(s32 a1, s32 a2) {}
 
-void CMenuLabel::InitTextBox(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mBoxIndex = a1;
-    s32 v2;
-    if (a3 > -1 && (v2 = a4) > -1) {
-        mX = a3;
-        mY = v2;
+void CMenuLabel::InitTextBox(s32 boxIndex, s32 fontId, s32 x, s32 y) {
+    mBoxIndex = boxIndex;
+    s32 newY;
+    if (x > -1 && (newY = y) > -1) {
+        mX = x;
+        mY = newY;
     }
     if (mTextKind == MENU_TEXT_BG) {
-        mText = mManager->AddBgTextBox(mMenu->mScreen, a1, (struct UnkS32x4 *) &mX, a2);
+        mText = mManager->AddBgTextBox(mMenu->mScreen, boxIndex, (struct UnkS32x4 *) &mX, fontId);
     } else {
-        mText = mManager->AddObjTextBox(mMenu->mScreen, a1, (struct UnkS32x4 *) &mX, a2);
+        mText = mManager->AddObjTextBox(mMenu->mScreen, boxIndex, (struct UnkS32x4 *) &mX, fontId);
     }
 }
 
-void CMenuLabel::PrintText(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    if (a6 != 0) {
-        u8 b0[20];
+void CMenuLabel::PrintText(const void *text, s32 left, s32 top, s32 color, s32 centered, s32 isUppercase) {
+    if (isUppercase != 0) {
+        u8 upperText[20];
 
-        CopyUppercase((s8 *) a1, b0, -1);
-        mText->PrintText(mBoxIndex, a2, a3, a4, b0, a5);
+        CopyUppercase((s8 *) text, upperText, -1);
+        mText->PrintText(mBoxIndex, left, top, color, upperText, centered);
         return;
     }
-    mText->PrintText(mBoxIndex, a2, a3, a4, a1, a5);
+    mText->PrintText(mBoxIndex, left, top, color, text, centered);
 }
 
-void CMenuLabel::PrintChar(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    mText->PrintChar(mBoxIndex, a2, a3, a4, a1, a5, a6);
+void CMenuLabel::PrintChar(const void *text, s32 left, s32 top, s32 color, s32 charIndex, s32 centered) {
+    mText->PrintChar(mBoxIndex, left, top, color, text, charIndex, centered);
 }
 
-u8 *CMenuLabel::GetChar(const void *a1, s32 a2) {
-    return mText->GetChar(mBoxIndex, a1, a2);
+u8 *CMenuLabel::GetChar(const void *text, s32 charIndex) {
+    return mText->GetChar(mBoxIndex, text, charIndex);
 }
 
-void CMenuLabel::ClearBox(s32 a1) {
-    mText->ClearBox(mBoxIndex, a1);
+void CMenuLabel::ClearBox(s32 color) {
+    mText->ClearBox(mBoxIndex, color);
 }
 
-void CMenuLabel::ClearBoxArea(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    mText->ClearBoxArea(mBoxIndex, a1, a2, a3, a4, a5);
+void CMenuLabel::ClearBoxArea(s32 color, s32 left, s32 top, s32 width, s32 height) {
+    mText->ClearBoxArea(mBoxIndex, color, left, top, width, height);
 }
 
-CMenuLabel *CMenuLabel::SetTextKind(s32 a1) {
-    mTextKind = a1;
+CMenuLabel *CMenuLabel::SetTextKind(s32 textKind) {
+    mTextKind = textKind;
     mDrawLayer = 0;
     return this;
 }
 
-void CMenuLabel::SetInsertId(s32 a1, s32 a2) {
-    mText->SetInsertId(a1, a2);
+void CMenuLabel::SetInsertId(s32 slot, s32 insertId) {
+    mText->SetInsertId(slot, insertId);
 }
 
-void CMenuLabel::StartMove(COBJText *a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
+void CMenuLabel::StartMove(COBJText *objText, s32 x, s32 y, s32 frames) {
+    s32 frameCount;
 
-    if (a4 <= 0) {
-        a4 = 1;
+    if (frames <= 0) {
+        frames = 1;
     }
-    mObjText = a1;
+    mObjText = objText;
     mIsMoving = TRUE;
-    mTargetX = a2 << 0xc;
-    mTargetY = a3 << 0xc;
-    v1 = a4;
+    mTargetX = x << 0xc;
+    mTargetY = y << 0xc;
+    frameCount = frames;
     mMoveX = mObjText->mBoxes[mBoxIndex].mX << 0xc;
     mMoveY = mObjText->mBoxes[mBoxIndex].mY << 0xc;
-    mMoveTimer = v1;
+    mMoveTimer = frameCount;
     mMoveDelayTimer = 0;
     mMoveXPerFrame = (mTargetX - mMoveX) / mMoveTimer;
     mMoveYPerFrame = (mTargetY - mMoveY) / mMoveTimer;

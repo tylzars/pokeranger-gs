@@ -136,9 +136,9 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
         case 6:
             if (data_020b61b0.func_02022664(0) == 0) {
                 mUnk_0c.func_ov028_020dba64();
-                data_020b4da4.Init(3, 0, 1);
+                gMessageWindow.Init(3, 0, 1);
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
-                data_020b4da4.func_0201cccc(0x10000e8, 0x14, 0, 1, 0, 1, 1, 0);
+                gMessageWindow.StartMessage(0x10000e8, 0x14, 0, 1, 0, 1, 1, 0);
                 mUnk_2dc = 1;
                 data_020b61b0.func_020224f0(0, 8, 0);
                 data_020b61b0.func_020224f0(1, 8, 0);
@@ -147,9 +147,9 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
             break;
         case 7:
             if (data_020b61b0.func_02022664(0) == 0) {
-                UnkStruct_0201c520 *v1 = &data_020b4da4;
-                if (v1->func_0201ceac() == 0 && v1->func_0201cfa4() == 0) {
-                    if (v1->func_0201d5ac() == 1) {
+                MessageWindow *v1 = &gMessageWindow;
+                if (v1->IsMessageActive() == 0 && v1->UpdateChoice() == 0) {
+                    if (v1->GetChoice() == MESSAGE_CHOICE_LEFT) {
                         mUnk_2e0 = 1;
                         mUnk_04 = 9;
                     } else {
@@ -162,7 +162,7 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
             break;
         case 8:
             if (data_020b61b0.func_02022664(0) == 0) {
-                data_020b4da4.func_0201da34();
+                gMessageWindow.ReleaseMessageWindow();
                 mUnk_2dc = 0;
                 mUnk_0c.func_ov028_020db9e4();
                 mUnk_0c.mUnk_00 |= 1;
@@ -222,7 +222,7 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
             break;
     }
     if (mUnk_2dc != 0) {
-        data_020b4da4.func_0201d5b4();
+        gMessageWindow.Update();
     }
     mUnk_0c.func_ov028_020dbaa8(a2);
 }
@@ -233,14 +233,14 @@ void CDemoMenuState::func_v5(CDemoContext *a1) {
 
 void CDemoMenuState::func_v3() {
     if (mUnk_2dc != 0) {
-        data_020b4da4.func_0201dd18();
+        gMessageWindow.Draw();
     }
     mUnk_0c.func_ov028_020dbaf0();
 }
 
 void CDemoMenuState::func_v4() {
     if (mUnk_2dc != 0) {
-        data_020b4da4.func_0201d6b4();
+        gMessageWindow.ArrangeText();
     }
     mUnk_0c.func_ov028_020dbb7c();
 }
@@ -251,7 +251,7 @@ void CDemoMenuState::func_ov028_020d97d0(CDemoContext *a1) {
     a1->mUnk_1d8->func_ov028_020d42a8();
     a1->mUnk_178->func_ov028_020da7e0();
     mUnk_0c.func_ov028_020dba64();
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
 }
 
 CDemoMenuState::~CDemoMenuState() {}

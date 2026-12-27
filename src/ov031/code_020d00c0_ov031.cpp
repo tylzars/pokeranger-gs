@@ -45,7 +45,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     s32 v4;
     char sp0[32];
 
-    data_020b4da4.Init(1, 0, 1);
+    gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
     data_020b617c.func_02021c8c();
@@ -121,14 +121,14 @@ void CSaveBetweenChaptersScene::InitGraphics() {
 }
 
 void CSaveBetweenChaptersScene::ReleaseResource() {
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
     gMessageFiles.UnloadAll();
 }
 
 s32 CSaveBetweenChaptersScene::func_v2() {
     s32 v1;
 
-    data_020b4da4.func_0201d5b4();
+    gMessageWindow.Update();
     v1 = mUnk_10;
     switch (v1) {
         case 0:
@@ -148,9 +148,9 @@ s32 CSaveBetweenChaptersScene::func_v2() {
 }
 
 void CSaveBetweenChaptersScene::func_v3() {
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
 }
 
 void CSaveBetweenChaptersScene::func_v7(s32 a1) {
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
 }

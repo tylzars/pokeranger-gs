@@ -1017,8 +1017,8 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d6584(u16 a1, u16 a2, s32 a3, s3
         v2 = 0x1a;
         v1 = v1 != 0 ? 0x1e : 0x1f;
     }
-    mUnk_23c8.func_0201b470(0, 2, v1, v2, 1, 2, a1, a2);
-    mUnk_23c8.func_0201b5a8();
+    mUnk_23c8.Init(0, 2, v1, v2, 1, 2, a1, a2);
+    mUnk_23c8.Queue();
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d664c() {

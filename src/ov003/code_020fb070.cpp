@@ -163,18 +163,18 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
         case 1:
             mUnk_06 = mUnk_06 + 1;
             if (mUnk_06 == 0xa) {
-                data_020b4da4.Init(1, 0, 1);
+                gMessageWindow.Init(1, 0, 1);
                 ((gBinaryFileLoadManage))->SetAsync(1, "CaptureResultState.cpp", 0xdd, __FUNCTION__);
-                data_020b4da4.func_0201df04(0, a1->mUnk_60.mUnk_29);
-                data_020b4da4.func_0201cccc(0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
+                gMessageWindow.SetMessageParam(0, a1->mUnk_60.mUnk_29);
+                gMessageWindow.StartMessage(0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
                 func_ov003_020fb4a8();
                 a1->func_ov003_020d41c8(2);
                 mUnk_04 = 2;
             }
             break;
         case 2:
-            if (data_020b4da4.func_0201ceac() == 0) {
-                data_020b4da4.func_0201cec8();
+            if (gMessageWindow.IsMessageActive() == 0) {
+                gMessageWindow.CloseMessageWindow();
                 func_ov003_020fb5f8(a1);
             }
             break;

@@ -1093,27 +1093,28 @@ BOOL MenuManager::IsScreenMoving(s32 screen) {
 void MenuManager::CreateScrollList(s32 visibleRowCount, s32 itemCount, s32 maxDragRows, s32 x, s32 y, s32 width,
                                    s32 height, s32 upButtonId, s32 downButtonId, s32 barButtonId, s32 cursorId,
                                    s32 listBg) {
-    mScrollList = new Unk0201b7f8Y;
-    mScrollList->func_0201b624(this, visibleRowCount, itemCount, maxDragRows, x, y, width, height, upButtonId,
-                               downButtonId, barButtonId, cursorId, listBg);
+    mScrollList = new ScrollList;
+    mScrollList->Init(this, visibleRowCount, itemCount, maxDragRows, x, y, width, height, upButtonId, downButtonId,
+                      barButtonId, cursorId, listBg);
 }
 
 void MenuManager::ResetScrollList(s32 itemCount) {
-    mScrollList->func_0201b7f8(itemCount);
+    mScrollList->Reset(itemCount);
 }
 
 void MenuManager::SetScrollButtonAnimations(s32 upPressedAnim, s32 upAnim, s32 upDisabledAnim, s32 downPressedAnim,
                                             s32 downAnim, s32 downDisabledAnim) {
-    mScrollList->func_0201b9b8(upPressedAnim, upAnim, upDisabledAnim, downPressedAnim, downAnim, downDisabledAnim);
+    mScrollList->SetButtonAnimations(upPressedAnim, upAnim, upDisabledAnim, downPressedAnim, downAnim,
+                                     downDisabledAnim);
 }
 
 void MenuManager::SetScrollListEnabled(s32 isEnabled) {
     ResetPressedId();
-    mScrollList->mUnk_74 = isEnabled;
+    mScrollList->mEnabled = isEnabled;
 }
 
 BOOL MenuManager::IsScrollListEnabled() {
-    return mScrollList->mUnk_74;
+    return mScrollList->mEnabled;
 }
 
 void MenuManager::ResetPressedId() {
@@ -1121,63 +1122,63 @@ void MenuManager::ResetPressedId() {
 }
 
 Unk020031ac *MenuManager::GetScrollRowToRedraw() {
-    struct Unk0201b7f8Y *scrollList;
+    struct ScrollList *scrollList;
 
     scrollList = mScrollList;
     if (scrollList == NULL) {
         return NULL;
     }
-    return scrollList->func_0201c428();
+    return scrollList->GetRowToRedraw();
 }
 
 s32 MenuManager::GetScrollSelectedIndex() {
-    struct Unk0201b7f8Y *scrollList;
+    struct ScrollList *scrollList;
 
     scrollList = mScrollList;
     if (scrollList == NULL) {
         return -1;
     }
-    return scrollList->func_0201c458();
+    return scrollList->GetSelectedIndex();
 }
 
 s32 MenuManager::TakeScrollCopyIndex() {
-    struct Unk0201b7f8Y *scrollList;
+    struct ScrollList *scrollList;
 
     scrollList = mScrollList;
     if (scrollList == NULL) {
         return -1;
     }
-    return scrollList->func_0201c468();
+    return scrollList->TakeCopyIndex();
 }
 
 void MenuManager::SetListScrollAndRow(s32 scroll, s32 row) {
-    struct Unk0201b7f8Y *scrollList;
+    struct ScrollList *scrollList;
 
     scrollList = mScrollList;
     if (scrollList == NULL) {
         return;
     }
-    scrollList->func_0201c47c(scroll, row);
+    scrollList->SetScrollAndRow(scroll, row);
 }
 
 s32 MenuManager::GetListScroll() {
-    struct Unk0201b7f8Y *scrollList;
+    struct ScrollList *scrollList;
 
     scrollList = mScrollList;
     if (scrollList == NULL) {
         return 0;
     }
-    return scrollList->func_0201c510();
+    return scrollList->GetScroll();
 }
 
 s32 MenuManager::GetListRow() {
-    struct Unk0201b7f8Y *scrollList;
+    struct ScrollList *scrollList;
 
     scrollList = mScrollList;
     if (scrollList == NULL) {
         return 0;
     }
-    return scrollList->func_0201c518();
+    return scrollList->GetRow();
 }
 
 static inline void Release_inline(struct MenuScreenData *v1) {
@@ -1251,11 +1252,11 @@ void MenuManager::Release() {
 }
 
 void MenuManager::Update(s32 updateArg) {
-    struct Unk0201b7f8Y *scrollList;
+    struct ScrollList *scrollList;
 
     scrollList = mScrollList;
     if (scrollList != NULL) {
-        scrollList->func_0201ba20();
+        scrollList->Update();
     }
     UpdateMenusAndBgScrolls(updateArg);
 }

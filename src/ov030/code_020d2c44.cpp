@@ -97,7 +97,7 @@ void CSignMemoInputState::func_v0(CSignMemoContext *a1) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x318 | 0x400;
-    data_020b4da4.Init(3, 0, 1);
+    gMessageWindow.Init(3, 0, 1);
     mUnk_08 = 0;
     mUnk_30 = 0;
     mUnk_38 = 0;
@@ -112,7 +112,7 @@ void CSignMemoInputState::func_v0(CSignMemoContext *a1) {
     func_v10(a1, 4);
     func_v11(a1);
     a1->func_ov030_020d08a8(0x1000104);
-    data_020b4da4.func_0201cccc(0x1000104, 0x21, 0, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(0x1000104, 0x21, 0, 1, 0, 1, 1, 0);
     mUnk_c8c = 1;
     mUnk_c88 = data_020bd32c.func_0205c3a4(0xf);
     mUnk_04 = 1;
@@ -122,7 +122,7 @@ void CSignMemoInputState::func_v1(CSignMemoContext *a1, s32 a2) {
     CSignMemoInputState *a0 = this;
     CActorManage *v1;
 
-    data_020b4da4.func_0201d5b4();
+    gMessageWindow.Update();
     a0->func_v12();
     v1 = &a0->mUnk_10;
     v1->func_v6(a2);
@@ -144,11 +144,11 @@ void CSignMemoInputState::func_v6(CSignMemoContext *a1) {
             return;
         case 2:
             if ((gTouchInput.GetTouchPanel())->mPressed != 0) {
-                data_020b4da4.func_0201cec8();
+                gMessageWindow.CloseMessageWindow();
                 mUnk_c8c = 0;
                 mUnk_04 = 3;
-            } else if (data_020b4da4.func_0201ceac() == 0) {
-                data_020b4da4.func_0201cec8();
+            } else if (gMessageWindow.IsMessageActive() == 0) {
+                gMessageWindow.CloseMessageWindow();
                 mUnk_c8c = 0;
                 mUnk_04 = 3;
                 return;
@@ -198,7 +198,7 @@ void CSignMemoInputState::func_v5(CSignMemoContext *a1) {
     v2 = &mUnk_10;
     v2->ReleaseActors();
     a1->mUnk_18.DeleteData(mUnk_c80);
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
     data_020bd32c.func_0205c43c(0xf, mUnk_c88);
 }
 
@@ -221,7 +221,7 @@ void CSignMemoInputState::func_v3() {
         mUnk_40.func_0203ed2c();
         return;
     }
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
     v6 = &mUnk_10;
     v6->func_v3();
     data_020b7b38.func_02041d28();
@@ -230,7 +230,7 @@ void CSignMemoInputState::func_v3() {
 }
 
 void CSignMemoInputState::func_v4() {
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
 }
 
 s32 CSignMemoInputState::func_v7(CSignMemoContext *a1) {

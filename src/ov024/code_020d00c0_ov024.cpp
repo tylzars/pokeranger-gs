@@ -76,7 +76,7 @@ void CPlayerSelectScene::InitGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     GX_SetVisiblePlane(0x7);
-    data_020b4da4.Init(1, 1, 1);
+    gMessageWindow.Init(1, 1, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 3, 0xd, 0x1d, 2);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -167,7 +167,7 @@ void CPlayerSelectScene::func_ov024_020d05a4() {
         v8++;
         v9->mAlpha = 0;
     } while (v8 <= 6);
-    data_020b4da4.func_0201cccc(0x10000e8, 1, 0, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(0x10000e8, 1, 0, 1, 0, 1, 1, 0);
 }
 
 const struct UnkS32x5 data_ov024_020d1118[9] = {
@@ -180,7 +180,7 @@ void CPlayerSelectScene::ReleaseResource() {
     func_0206515c();
     mUnk_24.Release();
     gMessageFiles.Unload(0x10000e8);
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
 }
 
 s32 CPlayerSelectScene::func_v2() {
@@ -197,27 +197,27 @@ s32 CPlayerSelectScene::func_v2() {
                 mUnk_70 = 0;
                 mUnk_74 = 30;
                 mUnk_6c = 2;
-                data_020b4da4.func_0201cccc(0x10000e8, mUnk_68 != 0 ? 3 : 2, 0, 1, 0, 1, 1, 0);
+                gMessageWindow.StartMessage(0x10000e8, mUnk_68 != 0 ? 3 : 2, 0, 1, 0, 1, 1, 0);
             }
             break;
         case 2:
-            if (func_ov024_020d0eb8() == 1 && data_020b4da4.func_0201ceac() == 0) {
+            if (func_ov024_020d0eb8() == 1 && gMessageWindow.IsMessageActive() == 0) {
                 GetActor(mUnk_68)->mDrawImp.ClearOutline();
                 mUnk_6c = 3;
             }
             break;
         case 3:
-            if (data_020b4da4.func_0201cfa4() == 0) {
-                s32 a = data_020b4da4.func_0201d5ac();
+            if (gMessageWindow.UpdateChoice() == 0) {
+                s32 a = gMessageWindow.GetChoice();
                 if (a != 0) {
-                    if (a == 1) {
+                    if (a == MESSAGE_CHOICE_LEFT) {
                         mUnk_78 = 0;
                         mUnk_70 = 0;
                         mUnk_74 = 16;
                         func_ov024_020d1030();
                         mUnk_6c = 5;
                     } else {
-                        data_020b4da4.func_0201cccc(0x10000e8, 1, 0, 1, 0, 1, 1, 0);
+                        gMessageWindow.StartMessage(0x10000e8, 1, 0, 1, 0, 1, 1, 0);
                         mUnk_60 = mUnk_5c;
                         mUnk_64 = 0;
                         mUnk_70 = 0;
@@ -241,7 +241,7 @@ s32 CPlayerSelectScene::func_v2() {
             }
             G2x_SetBlendBrightnessExt_(&reg_G2_BLDCNT, 0x16, 5, 0x1d, 2, -(mUnk_70 * 16) / mUnk_74);
             if (mUnk_70 >= mUnk_74) {
-                data_020b4da4.func_0201cec8();
+                gMessageWindow.CloseMessageWindow();
                 GetActor(2)->mDrawImp.SetOutline(0x7f20);
                 GetActor(2)->mDrawImp.SetOutline(0x7f20);
                 for (s32 i = 0; i <= 6; i++) {
@@ -310,7 +310,7 @@ s32 CPlayerSelectScene::func_v2() {
             break;
     }
     CActorManage::func_v6(1);
-    data_020b4da4.func_0201d5b4();
+    gMessageWindow.Update();
     return -2;
 }
 
@@ -318,7 +318,7 @@ void CPlayerSelectScene::func_v3() {
     G3X_Reset();
     gRenderer.Reset();
     CActorManage::func_v3();
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
     gRenderer.SetupMatrices();
     gRenderer.Draw();
     reg_G3_SWAP_BUFFERS = 1;
@@ -327,7 +327,7 @@ void CPlayerSelectScene::func_v3() {
 void CPlayerSelectScene::func_v4() {}
 
 void CPlayerSelectScene::func_v7(s32 a1) {
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
 }
 
 const struct UnkS16x4 data_ov024_020d1108[2] = {{0x38, 0x18, 0x30, 0x78}, {0x90, 0x18, 0x30, 0x78}};

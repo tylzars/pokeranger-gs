@@ -10,269 +10,274 @@
 #include "ov016/code_020d0b0c.h"
 #include "main/code_0200148c.h"
 
-void Unk0201b7f8Y::func_0201b7f8(s32 a1) {
-    s32 v1;
-    s32 v4;
-    struct Unk020031ac *v5;
+void ScrollList::Reset(s32 itemCount) {
+    s32 visibleCount;
+    s32 i;
+    struct Unk020031ac *unused;
 
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_24 = a1;
-    mUnk_30 = mUnk_38;
-    mUnk_00->SetComponentPosition(0, mUnk_4c, mUnk_00->GetComponentX(0, mUnk_4c), mUnk_30 >> 0xc);
-    v1 = mUnk_20;
-    mUnk_34 = (v1 - 3 << 0x10) / (mUnk_24 - v1);
-    if (mUnk_24 <= mUnk_20) {
-        mUnk_00->SetButtonVisible(0, mUnk_4c, 0);
-        mUnk_00->SetButtonAnimation(0, mUnk_44, mUnk_5c);
-        mUnk_00->SetButtonAnimation(0, mUnk_48, mUnk_68);
+    mScroll = 0;
+    mRow = 0;
+    mItemCount = itemCount;
+    mBarY = mBarMinY;
+    mManager->SetComponentPosition(0, mBarButtonId, mManager->GetComponentX(0, mBarButtonId), mBarY >> 0xc);
+    visibleCount = mVisibleRowCount;
+    mBarYPerRow = (visibleCount - 3 << 0x10) / (mItemCount - visibleCount);
+    if (mItemCount <= mVisibleRowCount) {
+        mManager->SetButtonVisible(0, mBarButtonId, 0);
+        mManager->SetButtonAnimation(0, mUpButtonId, mUpDisabledAnim);
+        mManager->SetButtonAnimation(0, mDownButtonId, mDownDisabledAnim);
     } else {
-        mUnk_00->SetButtonVisible(0, mUnk_4c, 1);
-        mUnk_00->SetButtonAnimation(0, mUnk_44, mUnk_58);
-        mUnk_00->SetButtonAnimation(0, mUnk_48, mUnk_64);
+        mManager->SetButtonVisible(0, mBarButtonId, 1);
+        mManager->SetButtonAnimation(0, mUpButtonId, mUpAnim);
+        mManager->SetButtonAnimation(0, mDownButtonId, mDownAnim);
     }
-    if (mUnk_24 == 0) {
-        mUnk_00->SetButtonVisible(0, mUnk_50, 0);
+    if (mItemCount == 0) {
+        mManager->SetButtonVisible(0, mCursorId, 0);
     } else {
-        mUnk_00->SetButtonVisible(0, mUnk_50, 1);
+        mManager->SetButtonVisible(0, mCursorId, 1);
     }
-    mUnk_00->SetComponentPosition(0, mUnk_50, mUnk_00->GetComponentX(0, mUnk_50), mUnk_0c);
-    for (v4 = 0; v4 < 0x10; v4++) {
-        mUnk_7c[v4].mUnk_00 = -1;
-        mUnk_7c[v4].mUnk_04 = -1;
+    mManager->SetComponentPosition(0, mCursorId, mManager->GetComponentX(0, mCursorId), mCursorHomeY);
+    for (i = 0; i < 0x10; i++) {
+        mRowsToRedraw[i].mUnk_00 = -1;
+        mRowsToRedraw[i].mUnk_04 = -1;
     }
-    mUnk_00->SetBgScroll(0, 0, 0, -mUnk_14);
-    mUnk_00->SetBgScroll(0, mUnk_2c, 0, -mUnk_14);
-    mUnk_74 = 1;
+    mManager->SetBgScroll(0, 0, 0, -mY);
+    mManager->SetBgScroll(0, mListBg, 0, -mY);
+    mEnabled = TRUE;
 }
 
-static inline BOOL func_0201ba20_inline(struct Unk0201b7f8Y *a0, s32 a1, s32 a2) {
-    if (a1 >= a0->mUnk_10 && a1 < a0->mUnk_10 + a0->mUnk_18 && a2 >= a0->mUnk_14 && a2 < a0->mUnk_14 + a0->mUnk_1c) {
+static inline BOOL Update_inline(struct ScrollList *a0, s32 a1, s32 a2) {
+    if (a1 >= a0->mX && a1 < a0->mX + a0->mWidth && a2 >= a0->mY && a2 < a0->mY + a0->mHeight) {
         return TRUE;
     }
     return FALSE;
 }
 
-void Unk0201b7f8Y::func_0201b9b8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    mUnk_54 = a1;
-    mUnk_58 = a2;
-    mUnk_5c = a3;
-    mUnk_60 = a4;
-    mUnk_64 = a5;
-    mUnk_68 = a6;
-    if (mUnk_24 > mUnk_20) {
+void ScrollList::SetButtonAnimations(s32 upPressedAnim, s32 upAnim, s32 upDisabledAnim, s32 downPressedAnim,
+                                     s32 downAnim, s32 downDisabledAnim) {
+    mUpPressedAnim = upPressedAnim;
+    mUpAnim = upAnim;
+    mUpDisabledAnim = upDisabledAnim;
+    mDownPressedAnim = downPressedAnim;
+    mDownAnim = downAnim;
+    mDownDisabledAnim = downDisabledAnim;
+    if (mItemCount > mVisibleRowCount) {
         return;
     }
-    mUnk_00->SetButtonAnimation(0, mUnk_44, mUnk_5c);
-    mUnk_00->SetButtonAnimation(0, mUnk_48, mUnk_68);
+    mManager->SetButtonAnimation(0, mUpButtonId, mUpDisabledAnim);
+    mManager->SetButtonAnimation(0, mDownButtonId, mDownDisabledAnim);
 }
 
-void Unk0201b7f8Y::func_0201ba20() {
-    CTouchPanel *p;
-    s32 a;
-    UnkStruct_020b617c *t = &data_020b617c;
-    s32 b;
+void ScrollList::Update() {
+    CTouchPanel *touch;
+    s32 pressedId;
+    UnkStruct_020b617c *sound = &data_020b617c;
+    s32 repeatedId;
 
-    if (mUnk_74 == 0) {
+    if (mEnabled == FALSE) {
         return;
     }
-    p = gTouchInput.GetTouchPanel();
-    mUnk_78 = 1;
-    if (mUnk_00->IsScreenMoving(0) == 0) {
-        a = mUnk_00->GetPressedButtonId(1);
-        b = mUnk_00->GetRepeatedButtonId();
+    touch = gTouchInput.GetTouchPanel();
+    mSoundEnabled = TRUE;
+    if (mManager->IsScreenMoving(0) == 0) {
+        pressedId = mManager->GetPressedButtonId(1);
+        repeatedId = mManager->GetRepeatedButtonId();
         if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x40)) {
-            func_0201bfb8(0, 8, 1);
+            Move(SCROLL_LIST_UP, 8, 1);
         } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x40)) {
-            func_0201bfb8(0, 4, 1);
+            Move(SCROLL_LIST_UP, 4, 1);
         } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x80)) {
-            func_0201bfb8(2, 8, 1);
+            Move(SCROLL_LIST_DOWN, 8, 1);
         } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x80)) {
-            func_0201bfb8(2, 4, 1);
+            Move(SCROLL_LIST_DOWN, 4, 1);
         } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x20)) {
-            for (s32 i = 0; i < mUnk_20; i++) {
-                func_0201bfb8(0, 1, 0);
-                mUnk_00->AdvanceMoves();
+            for (s32 i = 0; i < mVisibleRowCount; i++) {
+                Move(SCROLL_LIST_UP, 1, 0);
+                mManager->AdvanceMoves();
             }
         } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x20)) {
-            for (s32 i = 0; i < mUnk_20; i++) {
-                func_0201bfb8(0, 1, 0);
-                mUnk_00->AdvanceMoves();
+            for (s32 i = 0; i < mVisibleRowCount; i++) {
+                Move(SCROLL_LIST_UP, 1, 0);
+                mManager->AdvanceMoves();
             }
         } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(0x10)) {
-            for (s32 i = 0; i < mUnk_20; i++) {
-                func_0201bfb8(2, 1, 0);
-                mUnk_00->AdvanceMoves();
+            for (s32 i = 0; i < mVisibleRowCount; i++) {
+                Move(SCROLL_LIST_DOWN, 1, 0);
+                mManager->AdvanceMoves();
             }
         } else if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline2(0x10)) {
-            for (s32 i = 0; i < mUnk_20; i++) {
-                func_0201bfb8(2, 1, 0);
-                mUnk_00->AdvanceMoves();
+            for (s32 i = 0; i < mVisibleRowCount; i++) {
+                Move(SCROLL_LIST_DOWN, 1, 0);
+                mManager->AdvanceMoves();
             }
-        } else if (a == mUnk_44 && mUnk_24 > mUnk_20) {
-            mUnk_00->SetButtonAnimation(0, mUnk_44, mUnk_54);
-            func_0201bfb8(0, 8, 0);
-        } else if (b == mUnk_44 && mUnk_24 > mUnk_20) {
-            func_0201bfb8(0, 4, 0);
-        } else if (a == mUnk_48 && mUnk_24 > mUnk_20) {
-            mUnk_00->SetButtonAnimation(0, mUnk_48, mUnk_60);
-            func_0201bfb8(2, 8, 0);
-        } else if (b == mUnk_48 && mUnk_24 > mUnk_20) {
-            func_0201bfb8(2, 4, 0);
-        } else if (a == mUnk_4c) {
-            mUnk_40 = (p->mY << 0xc) - mUnk_30;
-        } else if (mUnk_4c == mUnk_00->mPressedId) {
-            s32 c = (p->mY << 0xc) - mUnk_40;
-            s32 d = mUnk_28;
-            while (d != 0) {
-                d--;
-                if (c < mUnk_30) {
-                    if (mUnk_30 - c > mUnk_34) {
-                        func_0201bfb8(0, 1, 0);
-                        if (d > 0) {
-                            mUnk_00->AdvanceMoves();
+        } else if (pressedId == mUpButtonId && mItemCount > mVisibleRowCount) {
+            mManager->SetButtonAnimation(0, mUpButtonId, mUpPressedAnim);
+            Move(SCROLL_LIST_UP, 8, 0);
+        } else if (repeatedId == mUpButtonId && mItemCount > mVisibleRowCount) {
+            Move(SCROLL_LIST_UP, 4, 0);
+        } else if (pressedId == mDownButtonId && mItemCount > mVisibleRowCount) {
+            mManager->SetButtonAnimation(0, mDownButtonId, mDownPressedAnim);
+            Move(SCROLL_LIST_DOWN, 8, 0);
+        } else if (repeatedId == mDownButtonId && mItemCount > mVisibleRowCount) {
+            Move(SCROLL_LIST_DOWN, 4, 0);
+        } else if (pressedId == mBarButtonId) {
+            mBarGrabOffsetY = (touch->mY << 0xc) - mBarY;
+        } else if (mBarButtonId == mManager->mPressedId) {
+            s32 targetY = (touch->mY << 0xc) - mBarGrabOffsetY;
+            s32 rowsRemaining = mMaxDragRows;
+            while (rowsRemaining != 0) {
+                rowsRemaining--;
+                if (targetY < mBarY) {
+                    if (mBarY - targetY > mBarYPerRow) {
+                        Move(SCROLL_LIST_UP, 1, 0);
+                        if (rowsRemaining > 0) {
+                            mManager->AdvanceMoves();
                         }
                     } else {
                         break;
                     }
                 } else {
-                    if (c - mUnk_30 > mUnk_34) {
-                        func_0201bfb8(2, 1, 0);
-                        if (d > 0) {
-                            mUnk_00->AdvanceMoves();
+                    if (targetY - mBarY > mBarYPerRow) {
+                        Move(SCROLL_LIST_DOWN, 1, 0);
+                        if (rowsRemaining > 0) {
+                            mManager->AdvanceMoves();
                         }
                     } else {
                         break;
                     }
                 }
             }
-        } else if (p->mPressed != 0) {
-            s32 e = p->mX;
-            s32 f = p->mY;
-            if (func_0201ba20_inline(this, e, f)) {
-                s32 g = mUnk_00->GetComponentX(0, mUnk_50);
-                s32 h = (f - mUnk_14) / 0x10;
-                if (h < mUnk_24) {
-                    t->func_0202208c(0xf2);
-                    mUnk_08 = h;
-                    mUnk_00->SetComponentPosition(0, mUnk_50, g, mUnk_0c + h * 0x10);
+        } else if (touch->mPressed != 0) {
+            s32 touchX = touch->mX;
+            s32 touchY = touch->mY;
+            if (Update_inline(this, touchX, touchY)) {
+                s32 cursorX = mManager->GetComponentX(0, mCursorId);
+                s32 row = (touchY - mY) / 0x10;
+                if (row < mItemCount) {
+                    sound->func_0202208c(0xf2);
+                    mRow = row;
+                    mManager->SetComponentPosition(0, mCursorId, cursorX, mCursorHomeY + row * 0x10);
                 }
             }
         }
     }
-    if (p->mReleased == 0) {
+    if (touch->mReleased == 0) {
         return;
     }
-    if (mUnk_24 <= mUnk_20) {
+    if (mItemCount <= mVisibleRowCount) {
         return;
     }
-    mUnk_00->SetButtonAnimation(0, mUnk_44, mUnk_58);
-    mUnk_00->SetButtonAnimation(0, mUnk_48, mUnk_64);
+    mManager->SetButtonAnimation(0, mUpButtonId, mUpAnim);
+    mManager->SetButtonAnimation(0, mDownButtonId, mDownAnim);
 }
 
-void Unk0201b7f8Y::func_0201bfb8(s32 a1, s32 a2, s32 a3) {
-    UnkStruct_020b617c *t = &data_020b617c;
-    s32 b = mUnk_00->GetBgScrollX(0, 0);
-    s32 c = mUnk_00->GetBgScrollY(0, 0);
-    s32 d = 0;
+void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
+    UnkStruct_020b617c *sound = &data_020b617c;
+    s32 scrollX = mManager->GetBgScrollX(0, 0);
+    s32 scrollY = mManager->GetBgScrollY(0, 0);
+    s32 isImmediate = 0;
 
-    if (a2 == 1) {
-        d = 1;
+    if (frames == 1) {
+        isImmediate = 1;
     }
-    switch (a1) {
-        case 0:
-            if (a3 == 1 && mUnk_08 > 0) {
-                s32 e = mUnk_00->GetComponentX(0, mUnk_50);
-                s32 f = mUnk_00->GetComponentY(0, mUnk_50);
-                mUnk_00->StartComponentMove(0, mUnk_50, e, f - 0x10, a2);
-                mUnk_08--;
-                if (mUnk_78 != 0) {
-                    t->func_0202208c(0xf2);
+    switch (direction) {
+        case SCROLL_LIST_UP:
+            if (movesCursor == 1 && mRow > 0) {
+                s32 upX = mManager->GetComponentX(0, mCursorId);
+                s32 upY = mManager->GetComponentY(0, mCursorId);
+                mManager->StartComponentMove(0, mCursorId, upX, upY - 0x10, frames);
+                mRow--;
+                if (mSoundEnabled != FALSE) {
+                    sound->func_0202208c(0xf2);
                 }
                 return;
             }
-            if (mUnk_04 <= 0) {
+            if (mScroll <= 0) {
                 return;
             }
-            mUnk_30 -= mUnk_34;
-            mUnk_00->StartComponentMove(0, mUnk_4c, mUnk_00->GetComponentX(0, mUnk_4c), mUnk_30 >> 0xc, a2);
-            mUnk_00->StartBgScroll(0, 0, b, c - 0x10, a2, d);
-            mUnk_00->StartBgScroll(0, mUnk_2c, b, c - 0x10, a2, d);
-            func_0201c418((mUnk_04 - 1) % 16, mUnk_04 - 1);
-            if (a2 != 4 && a2 != 8) {
-                mUnk_fc = -1;
+            mBarY -= mBarYPerRow;
+            mManager->StartComponentMove(0, mBarButtonId, mManager->GetComponentX(0, mBarButtonId), mBarY >> 0xc,
+                                         frames);
+            mManager->StartBgScroll(0, 0, scrollX, scrollY - 0x10, frames, isImmediate);
+            mManager->StartBgScroll(0, mListBg, scrollX, scrollY - 0x10, frames, isImmediate);
+            RequestRowRedraw((mScroll - 1) % 16, mScroll - 1);
+            if (frames != 4 && frames != 8) {
+                mPendingCopyIndex = -1;
             } else {
-                mUnk_fc = (mUnk_04 + mUnk_20 - 1) % 16;
+                mPendingCopyIndex = (mScroll + mVisibleRowCount - 1) % 16;
             }
-            mUnk_04--;
-            if (mUnk_78 != 0) {
-                t->func_0202208c(0xf2);
+            mScroll--;
+            if (mSoundEnabled != FALSE) {
+                sound->func_0202208c(0xf2);
             }
-            if (mUnk_04 == 0 && mUnk_30 != mUnk_38) {
-                mUnk_30 = mUnk_38;
-                mUnk_00->StartComponentMove(0, mUnk_4c, mUnk_00->GetComponentX(0, mUnk_4c), mUnk_30 >> 0xc, 1);
+            if (mScroll == 0 && mBarY != mBarMinY) {
+                mBarY = mBarMinY;
+                mManager->StartComponentMove(0, mBarButtonId, mManager->GetComponentX(0, mBarButtonId), mBarY >> 0xc,
+                                             1);
             }
             break;
-        case 2:
-            if (a3 == 1 && mUnk_08 < mUnk_20 - 1 && mUnk_08 < mUnk_24 - 1) {
-                s32 e = mUnk_00->GetComponentX(0, mUnk_50);
-                s32 f = mUnk_00->GetComponentY(0, mUnk_50);
-                mUnk_00->StartComponentMove(0, mUnk_50, e, f + 0x10, a2);
-                mUnk_08++;
-                if (mUnk_78 != 0) {
-                    t->func_0202208c(0xf2);
+        case SCROLL_LIST_DOWN:
+            if (movesCursor == 1 && mRow < mVisibleRowCount - 1 && mRow < mItemCount - 1) {
+                s32 downX = mManager->GetComponentX(0, mCursorId);
+                s32 downY = mManager->GetComponentY(0, mCursorId);
+                mManager->StartComponentMove(0, mCursorId, downX, downY + 0x10, frames);
+                mRow++;
+                if (mSoundEnabled != FALSE) {
+                    sound->func_0202208c(0xf2);
                 }
                 return;
             }
-            if (mUnk_04 >= mUnk_24 - mUnk_20) {
+            if (mScroll >= mItemCount - mVisibleRowCount) {
                 return;
             }
-            mUnk_30 += mUnk_34;
-            mUnk_00->StartComponentMove(0, mUnk_4c, mUnk_00->GetComponentX(0, mUnk_4c), mUnk_30 >> 0xc, a2);
-            mUnk_00->StartBgScroll(0, 0, b, c + 0x10, a2, d);
-            mUnk_00->StartBgScroll(0, mUnk_2c, b, c + 0x10, a2, d);
-            func_0201c418((mUnk_04 + mUnk_20) % 16, mUnk_04 + mUnk_20);
-            if (a2 != 4 && a2 != 8) {
-                mUnk_fc = -1;
+            mBarY += mBarYPerRow;
+            mManager->StartComponentMove(0, mBarButtonId, mManager->GetComponentX(0, mBarButtonId), mBarY >> 0xc,
+                                         frames);
+            mManager->StartBgScroll(0, 0, scrollX, scrollY + 0x10, frames, isImmediate);
+            mManager->StartBgScroll(0, mListBg, scrollX, scrollY + 0x10, frames, isImmediate);
+            RequestRowRedraw((mScroll + mVisibleRowCount) % 16, mScroll + mVisibleRowCount);
+            if (frames != 4 && frames != 8) {
+                mPendingCopyIndex = -1;
             } else {
-                mUnk_fc = mUnk_04 % 16;
+                mPendingCopyIndex = mScroll % 16;
             }
-            mUnk_04++;
-            if (mUnk_78 != 0) {
-                t->func_0202208c(0xf2);
+            mScroll++;
+            if (mSoundEnabled != FALSE) {
+                sound->func_0202208c(0xf2);
             }
-            if (mUnk_04 == mUnk_24 - mUnk_20) {
-                mUnk_30 = mUnk_3c;
-                mUnk_00->StartComponentMove(0, mUnk_4c, mUnk_00->GetComponentX(0, mUnk_4c), mUnk_30 >> 0xc, 1);
+            if (mScroll == mItemCount - mVisibleRowCount) {
+                mBarY = mBarMaxY;
+                mManager->StartComponentMove(0, mBarButtonId, mManager->GetComponentX(0, mBarButtonId), mBarY >> 0xc,
+                                             1);
             }
             break;
     }
 }
 
-void Unk0201b7f8Y::func_0201c418(s32 a1, s32 a2) {
-    mUnk_7c[a1].mUnk_00 = a1;
-    mUnk_7c[a1].mUnk_04 = a2;
+void ScrollList::RequestRowRedraw(s32 rowSlot, s32 item) {
+    mRowsToRedraw[rowSlot].mUnk_00 = rowSlot;
+    mRowsToRedraw[rowSlot].mUnk_04 = item;
 }
 
-struct Unk020031ac *Unk0201b7f8Y::func_0201c428() {
-    s32 v1;
+struct Unk020031ac *ScrollList::GetRowToRedraw() {
+    s32 i;
 
-    for (v1 = 0; v1 < 0x10; v1++) {
-        if (mUnk_7c[v1].mUnk_00 >= 0) {
-            return &mUnk_7c[v1];
+    for (i = 0; i < 0x10; i++) {
+        if (mRowsToRedraw[i].mUnk_00 >= 0) {
+            return &mRowsToRedraw[i];
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 Unk0201b7f8Y::func_0201c458() {
-    return mUnk_04 + mUnk_08;
+s32 ScrollList::GetSelectedIndex() {
+    return mScroll + mRow;
 }
 
-s32 Unk0201b7f8Y::func_0201c468() {
-    s32 v1;
+s32 ScrollList::TakeCopyIndex() {
+    s32 copyIndex;
 
-    v1 = mUnk_fc;
-    mUnk_fc = -1;
-    return v1;
+    copyIndex = mPendingCopyIndex;
+    mPendingCopyIndex = -1;
+    return copyIndex;
 }

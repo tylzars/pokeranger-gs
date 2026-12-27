@@ -8,4 +8,4 @@
 #include "types.h"
 #include "main/code_0201c000.h"
 
-struct Unk0201b7f8Y;
+struct ScrollList;

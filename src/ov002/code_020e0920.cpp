@@ -243,14 +243,14 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             }
             a->func_v11(-1)->func_v5(1, 0);
             mUnk_04 = 9;
-            data_020b4da4.func_0201df04(0, mUnk_58);
-            data_020b4da4.func_0201cccc(0x100010e, 25, 0, 1, 0, 1, 1, 0);
+            gMessageWindow.SetMessageParam(0, mUnk_58);
+            gMessageWindow.StartMessage(0x100010e, 25, 0, 1, 0, 1, 1, 0);
             break;
         case 9:
-            if (data_020b4da4.func_0201ceac() != 0) {
+            if (gMessageWindow.IsMessageActive() != 0) {
                 return;
             }
-            data_020b4da4.func_0201cec8();
+            gMessageWindow.CloseMessageWindow();
             mUnk_04 = 10;
             break;
         case 10:

@@ -22,7 +22,7 @@ public:
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ MenuManager mUnk_14;
-    /* 239c */ struct Unk0201b440 mUnk_239c;
+    /* 239c */ struct ScreenCopy mUnk_239c;
     /* 23b0 */ s32 mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
     /* 23b8 */ s32 mUnk_23b8;

@@ -38,38 +38,38 @@ CMenuExtObj::CMenuExtObj() {
 
 CMenuExtObj::~CMenuExtObj() {}
 
-void CMenuExtObj::Update(s32 a1) {
+void CMenuExtObj::Update(s32 updateArg) {
     mCell.AdvanceAnimation();
     AdvanceMove();
 }
 
 void CMenuExtObj::AdvanceMove() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    s32 delay;
+    s32 timer;
+    s32 moveY;
 
     if (mIsMoving != TRUE) {
         return;
     }
-    v1 = mMoveDelayTimer;
-    if (v1 > 0) {
-        mMoveDelayTimer = v1 - 1;
+    delay = mMoveDelayTimer;
+    if (delay > 0) {
+        mMoveDelayTimer = delay - 1;
         return;
     }
     mMoveX = mMoveX + mMoveXPerFrame;
     mMoveY = mMoveY + mMoveYPerFrame;
-    v2 = mMoveTimer;
-    if (v2 != 0) {
-        mMoveTimer = v2 - 1;
+    timer = mMoveTimer;
+    if (timer != 0) {
+        mMoveTimer = timer - 1;
     }
     if (mMoveTimer == 0) {
         mIsMoving = FALSE;
         mMoveX = mTargetX;
         mMoveY = mTargetY;
     }
-    v3 = mMoveY;
+    moveY = mMoveY;
     mX = mMoveX >> 0xc;
-    mY = v3 >> 0xc;
+    mY = moveY >> 0xc;
 }
 
 inline void CG2DCell::func_0201af9c_draw(s32 x, s32 y, struct OamBuffer *anim) {
@@ -89,18 +89,18 @@ void CMenuExtObj::Draw() {
 
 void CMenuExtObj::OnHit(s32 a1, s32 a2) {}
 
-void CMenuExtObj::SetCellAnimation(struct ObjFiles *a1, s32 a2) {
-    mCell.mFiles = a1;
-    mCell.SetAnimation(a2, 0x1000, 0);
+void CMenuExtObj::SetCellAnimation(struct ObjFiles *files, s32 seqIndex) {
+    mCell.mFiles = files;
+    mCell.SetAnimation(seqIndex, 0x1000, 0);
 }
 
-void CMenuExtObj::SetDrawLayer(s32 a1) {
-    mDrawLayer = a1;
+void CMenuExtObj::SetDrawLayer(s32 drawLayer) {
+    mDrawLayer = drawLayer;
 }
 
-void CMenuExtObj::SetScale(s32 a1, s32 a2) {
-    mCell.mScaleX = a1;
-    mCell.mScaleY = a2;
+void CMenuExtObj::SetScale(s32 scaleX, s32 scaleY) {
+    mCell.mScaleX = scaleX;
+    mCell.mScaleY = scaleY;
 }
 
 void CMenuExtObj::func_0201b048() {
@@ -111,255 +111,256 @@ void CMenuExtObj::func_0201b054() {
     mCell.mUnk_84 = 0;
 }
 
-void CMenuExtObj::StartMove(s32 a1, s32 a2, s32 a3) {
-    a3 = a3 > 0 ? a3 : 1;
+void CMenuExtObj::StartMove(s32 x, s32 y, s32 frames) {
+    frames = frames > 0 ? frames : 1;
     mIsMoving = TRUE;
-    mTargetX = a1 * 0x1000;
-    mTargetY = a2 * 0x1000;
+    mTargetX = x * 0x1000;
+    mTargetY = y * 0x1000;
     mMoveX = mX * 0x1000;
     mMoveY = mY * 0x1000;
-    mMoveTimer = a3;
+    mMoveTimer = frames;
     mMoveDelayTimer = 0;
     mMoveXPerFrame = (mTargetX - mMoveX) / mMoveTimer;
     mMoveYPerFrame = (mTargetY - mMoveY) / mMoveTimer;
     AdvanceMove();
 }
 
-UnkStruct_0201b0f0::UnkStruct_0201b0f0() {
-    func_0201b154();
+BgFileSet::BgFileSet() {
+    Reset();
 }
 
-UnkStruct_0201b0f0::~UnkStruct_0201b0f0() {}
+BgFileSet::~BgFileSet() {}
 
-void UnkStruct_0201b0f0::func_0201b154() {
-    s32 v1;
+void BgFileSet::Reset() {
+    s32 i;
 
-    mUnk_174 = -1;
-    mUnk_178 = -1;
-    mUnk_17c = -1;
-    for (v1 = 0; v1 < 4; v1++) {
-        mUnk_00[v1].Unload();
-        mUnk_160[v1] = 0;
+    mLoadedCharFileId = -1;
+    mLoadedScreenFileId = -1;
+    mLoadedPaletteFileId = -1;
+    for (i = 0; i < 4; i++) {
+        mFiles[i].Unload();
+        mPendingLoads[i] = FALSE;
     }
 }
 
-void UnkStruct_0201b0f0::func_0201b19c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    BgFiles *v1;
-    BgFiles *v2;
+void BgFileSet::Load(s32 screen, s32 bgNumber, s32 screenFileId, s32 charFileId, s32 paletteFileId) {
+    BgFiles *files;
+    BgFiles *asyncFiles;
 
     if (gBinaryFileLoadManage->mIsAsync == 0) {
-        mUnk_00[a2].mBg = a2 | (a1 << 2);
-        v1 = &mUnk_00[a2];
-        if (mUnk_174 != a4) {
-            v1->LoadFile(&v1->mCharFile, a4, 0);
+        mFiles[bgNumber].mBg = bgNumber | (screen << 2);
+        files = &mFiles[bgNumber];
+        if (mLoadedCharFileId != charFileId) {
+            files->LoadFile(&files->mCharFile, charFileId, NULL);
         }
-        v1->LoadFile(&v1->mScreenFile, a3, 0);
-        if (mUnk_17c != a5) {
-            v1->LoadFile(&v1->mPaletteFile, a5, 0);
+        files->LoadFile(&files->mScreenFile, screenFileId, NULL);
+        if (mLoadedPaletteFileId != paletteFileId) {
+            files->LoadFile(&files->mPaletteFile, paletteFileId, NULL);
         }
         DC_StoreAll();
-        if (mUnk_174 != a4) {
-            v1->UploadChars(0, 0, 0);
+        if (mLoadedCharFileId != charFileId) {
+            files->UploadChars(0, 0, 0);
         }
-        v1->UploadScreenMap(0, 0, 0);
-        if (mUnk_17c != a5) {
-            v1->UploadPalette(0, 0, 0);
+        files->UploadScreenMap(0, 0, 0);
+        if (mLoadedPaletteFileId != paletteFileId) {
+            files->UploadPalette(0, 0, 0);
         }
-        if (mUnk_174 != a4) {
-            v1->UnloadCharFile();
+        if (mLoadedCharFileId != charFileId) {
+            files->UnloadCharFile();
         }
-        v1->UnloadScreenFile();
-        if (mUnk_17c != a5) {
-            v1->UnloadPaletteFile();
+        files->UnloadScreenFile();
+        if (mLoadedPaletteFileId != paletteFileId) {
+            files->UnloadPaletteFile();
         }
-        mUnk_174 = a4;
-        mUnk_178 = a3;
-        mUnk_17c = a5;
+        mLoadedCharFileId = charFileId;
+        mLoadedScreenFileId = screenFileId;
+        mLoadedPaletteFileId = paletteFileId;
         return;
     }
-    v2 = &mUnk_00[a2];
-    mUnk_170 = 0;
-    mUnk_160[a2] = 1;
-    mUnk_00[a2].mBg = a2 | (a1 << 2);
-    v2->LoadFile(&v2->mCharFile, a4, 0);
-    v2->LoadFile(&v2->mScreenFile, a3, 0);
-    v2->LoadFile(&v2->mPaletteFile, a5, 0);
+    asyncFiles = &mFiles[bgNumber];
+    mSearchStartIndex = 0;
+    mPendingLoads[bgNumber] = TRUE;
+    mFiles[bgNumber].mBg = bgNumber | (screen << 2);
+    asyncFiles->LoadFile(&asyncFiles->mCharFile, charFileId, NULL);
+    asyncFiles->LoadFile(&asyncFiles->mScreenFile, screenFileId, NULL);
+    asyncFiles->LoadFile(&asyncFiles->mPaletteFile, paletteFileId, NULL);
 }
 
 static inline BOOL func_0201b328_done(s32 a0) {
     return a0 == 5;
 }
 
-s32 UnkStruct_0201b0f0::func_0201b328() {
-    s32 v1;
-    s32 v5;
+BOOL BgFileSet::AdvanceLoads() {
+    s32 i;
+    s32 next;
 
-    for (v1 = mUnk_170; v1 < 4; v1++) {
-        if (mUnk_160[v1] == 1) {
+    for (i = mSearchStartIndex; i < 4; i++) {
+        if (mPendingLoads[i] == TRUE) {
             break;
         }
     }
-    mUnk_170 = v1;
-    if (v1 >= 4) {
-        return 1;
+    mSearchStartIndex = i;
+    if (i >= 4) {
+        return TRUE;
     }
-    if (func_0201b328_done(mUnk_00[v1].mCharFile.mUnk_14) && func_0201b328_done(mUnk_00[v1].mScreenFile.mUnk_14) &&
-        func_0201b328_done(mUnk_00[v1].mPaletteFile.mUnk_14)) {
+    if (func_0201b328_done(mFiles[i].mCharFile.mUnk_14) && func_0201b328_done(mFiles[i].mScreenFile.mUnk_14) &&
+        func_0201b328_done(mFiles[i].mPaletteFile.mUnk_14)) {
         DC_StoreAll();
-        mUnk_00[v1].UploadChars(0, 0, 0);
-        mUnk_00[v1].UploadScreenMap(0, 0, 0);
-        mUnk_00[v1].UploadPalette(0, 0, 0);
-        mUnk_00[v1].UnloadCharFile();
-        mUnk_00[v1].UnloadScreenFile();
-        mUnk_00[v1].UnloadPaletteFile();
-        v5 = mUnk_170 + 1;
-        mUnk_170 = v5;
-        return v5 >= 4;
+        mFiles[i].UploadChars(0, 0, 0);
+        mFiles[i].UploadScreenMap(0, 0, 0);
+        mFiles[i].UploadPalette(0, 0, 0);
+        mFiles[i].UnloadCharFile();
+        mFiles[i].UnloadScreenFile();
+        mFiles[i].UnloadPaletteFile();
+        next = mSearchStartIndex + 1;
+        mSearchStartIndex = next;
+        return next >= 4;
     }
-    return 0;
+    return FALSE;
 }
 
-Unk0201b440::Unk0201b440() {
-    mUnk_00 = 8;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0a = 0;
-    mUnk_0c = 0;
-    mUnk_0e = 0;
-    mUnk_10 = 0;
-    mUnk_12 = 0;
+ScreenCopy::ScreenCopy() {
+    mTransferType = 8;
+    mScrPtr = NULL;
+    mSrcX = 0;
+    mSrcY = 0;
+    mWidth = 0;
+    mHeight = 0;
+    mDestX = 0;
+    mDestY = 0;
 }
 
-Unk0201b440::~Unk0201b440() {}
+ScreenCopy::~ScreenCopy() {}
 
-void Unk0201b440::func_0201b470(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {
-    u32 v1;
+void ScreenCopy::Init(s32 screen, s32 bgNumber, s32 srcX, u16 srcY, u16 width, u16 height, u16 destX, u16 destY) {
+    u32 column;
 
-    if (a1 == 0) {
-        switch (a2) {
+    if (screen == 0) {
+        switch (bgNumber) {
             case 0:
-                mUnk_00 = 8;
-                mUnk_04 = (u8 *) G2_GetBG0ScrPtr();
+                mTransferType = 8;
+                mScrPtr = (u8 *) G2_GetBG0ScrPtr();
                 break;
             case 1:
-                mUnk_00 = 9;
-                mUnk_04 = (u8 *) G2_GetBG1ScrPtr();
+                mTransferType = 9;
+                mScrPtr = (u8 *) G2_GetBG1ScrPtr();
                 break;
             case 2:
-                mUnk_00 = 0xa;
-                mUnk_04 = (u8 *) G2_GetBG2ScrPtr();
+                mTransferType = 0xa;
+                mScrPtr = (u8 *) G2_GetBG2ScrPtr();
                 break;
             case 3:
-                mUnk_00 = 0xb;
-                mUnk_04 = (u8 *) G2_GetBG3ScrPtr();
+                mTransferType = 0xb;
+                mScrPtr = (u8 *) G2_GetBG3ScrPtr();
                 break;
         }
     } else {
-        switch (a2) {
+        switch (bgNumber) {
             case 0:
-                mUnk_00 = 0x18;
-                mUnk_04 = (u8 *) G2S_GetBG0ScrPtr();
+                mTransferType = 0x18;
+                mScrPtr = (u8 *) G2S_GetBG0ScrPtr();
                 break;
             case 1:
-                mUnk_00 = 0x19;
-                mUnk_04 = (u8 *) G2S_GetBG1ScrPtr();
+                mTransferType = 0x19;
+                mScrPtr = (u8 *) G2S_GetBG1ScrPtr();
                 break;
             case 2:
-                mUnk_00 = 0x1a;
-                mUnk_04 = (u8 *) G2S_GetBG2ScrPtr();
+                mTransferType = 0x1a;
+                mScrPtr = (u8 *) G2S_GetBG2ScrPtr();
                 break;
             case 3:
-                mUnk_00 = 0x1b;
-                mUnk_04 = (u8 *) G2S_GetBG3ScrPtr();
+                mTransferType = 0x1b;
+                mScrPtr = (u8 *) G2S_GetBG3ScrPtr();
                 break;
         }
     }
-    mUnk_08 = a3;
-    mUnk_0a = a4;
-    mUnk_0c = a5;
-    mUnk_0e = a6;
-    mUnk_10 = a7;
-    mUnk_12 = a8;
-    v1 = mUnk_08;
-    if (v1 < 0x20) {
+    mSrcX = srcX;
+    mSrcY = srcY;
+    mWidth = width;
+    mHeight = height;
+    mDestX = destX;
+    mDestY = destY;
+    column = mSrcX;
+    if (column < 0x20) {
         return;
     }
-    mUnk_08 = v1 - 0x20;
-    mUnk_0a = mUnk_0a + 0x20;
+    mSrcX = column - 0x20;
+    mSrcY = mSrcY + 0x20;
 }
 
-void Unk0201b440::func_0201b5a8() {
-    s32 v1;
-    s32 v2;
+void ScreenCopy::Queue() {
+    s32 row;
+    s32 rowCount;
 
-    v1 = 0;
-    v2 = mUnk_0e;
-    if (v2 <= 0) {
+    row = 0;
+    rowCount = mHeight;
+    if (rowCount <= 0) {
         return;
     }
     do {
-        NNS_GfdRegisterNewVramTransferTask(mUnk_00, (mUnk_12 + v1 << 6) + (mUnk_10 << 1),
-                                           (mUnk_04 + ((mUnk_0a + v1 << 6) + (mUnk_08 << 1))), mUnk_0c << 1);
-        v1++;
-    } while (v1 < mUnk_0e);
+        NNS_GfdRegisterNewVramTransferTask(mTransferType, (mDestY + row << 6) + (mDestX << 1),
+                                           (mScrPtr + ((mSrcY + row << 6) + (mSrcX << 1))), mWidth << 1);
+        row++;
+    } while (row < mHeight);
 }
 
-Unk0201b7f8Y::Unk0201b7f8Y() {
-    mUnk_00 = 0;
+ScrollList::ScrollList() {
+    mManager = NULL;
 }
 
-Unk0201b7f8Y::~Unk0201b7f8Y() {}
+ScrollList::~ScrollList() {}
 
-void Unk0201b7f8Y::func_0201b624(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
-                                 s32 a10, s32 a11, s32 a12, s32 a13) {
-    s32 v1;
-    s32 v3;
-    s32 v6;
-    s32 z9;
+void ScrollList::Init(MenuManager *manager, s32 visibleRowCount, s32 itemCount, s32 maxDragRows, s32 x, s32 y,
+                      s32 width, s32 height, s32 upButtonId, s32 downButtonId, s32 barButtonId, s32 cursorId,
+                      s32 listBg) {
+    s32 visibleCount;
+    s32 downAnim;
+    s32 scrollY;
+    s32 none;
 
-    mUnk_00 = a1;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = mUnk_00->GetComponentY(0, a12);
-    mUnk_10 = a5;
-    mUnk_14 = a6;
-    mUnk_18 = a7;
-    mUnk_1c = a8;
-    mUnk_20 = a2;
-    mUnk_24 = a3;
-    mUnk_28 = a4;
-    mUnk_44 = a9;
-    mUnk_48 = a10;
-    mUnk_4c = a11;
-    mUnk_50 = a12;
-    mUnk_2c = a13;
-    mUnk_30 = mUnk_00->GetComponentY(0, mUnk_4c) << 0xc;
-    v1 = mUnk_20;
-    mUnk_34 = (v1 - 3 << 0x10) / (mUnk_24 - v1);
-    mUnk_38 = mUnk_30;
-    mUnk_3c = mUnk_30 + (mUnk_20 - 3 << 0x10);
-    mUnk_40 = 0;
-    mUnk_58 = mUnk_00->GetButtonAnimation(0, mUnk_44);
-    mUnk_54 = mUnk_58;
-    mUnk_5c = mUnk_58;
-    v3 = mUnk_00->GetButtonAnimation(0, mUnk_48);
-    mUnk_64 = v3;
-    mUnk_60 = v3;
-    mUnk_68 = mUnk_64;
-    mUnk_fc = -1;
-    if (mUnk_24 <= mUnk_20) {
-        mUnk_00->SetButtonVisible(0, mUnk_4c, 0);
+    mManager = manager;
+    mScroll = 0;
+    mRow = 0;
+    mCursorHomeY = mManager->GetComponentY(0, cursorId);
+    mX = x;
+    mY = y;
+    mWidth = width;
+    mHeight = height;
+    mVisibleRowCount = visibleRowCount;
+    mItemCount = itemCount;
+    mMaxDragRows = maxDragRows;
+    mUpButtonId = upButtonId;
+    mDownButtonId = downButtonId;
+    mBarButtonId = barButtonId;
+    mCursorId = cursorId;
+    mListBg = listBg;
+    mBarY = mManager->GetComponentY(0, mBarButtonId) << 0xc;
+    visibleCount = mVisibleRowCount;
+    mBarYPerRow = (visibleCount - 3 << 0x10) / (mItemCount - visibleCount);
+    mBarMinY = mBarY;
+    mBarMaxY = mBarY + (mVisibleRowCount - 3 << 0x10);
+    mBarGrabOffsetY = 0;
+    mUpAnim = mManager->GetButtonAnimation(0, mUpButtonId);
+    mUpPressedAnim = mUpAnim;
+    mUpDisabledAnim = mUpAnim;
+    downAnim = mManager->GetButtonAnimation(0, mDownButtonId);
+    mDownAnim = downAnim;
+    mDownPressedAnim = downAnim;
+    mDownDisabledAnim = mDownAnim;
+    mPendingCopyIndex = -1;
+    if (mItemCount <= mVisibleRowCount) {
+        mManager->SetButtonVisible(0, mBarButtonId, 0);
     }
-    if (mUnk_24 == 0) {
-        mUnk_00->SetButtonVisible(0, mUnk_50, 0);
+    if (mItemCount == 0) {
+        mManager->SetButtonVisible(0, mCursorId, 0);
     }
-    for (s32 v4 = 0; v4 < 0x10; v4++) {
-        z9 = -1;
-        mUnk_7c[v4].mUnk_00 = z9;
-        mUnk_7c[v4].mUnk_04 = z9;
+    for (s32 i = 0; i < 0x10; i++) {
+        none = -1;
+        mRowsToRedraw[i].mUnk_00 = none;
+        mRowsToRedraw[i].mUnk_04 = none;
     }
-    v6 = -a6;
-    mUnk_00->SetBgScroll(0, 0, 0, v6);
-    mUnk_00->SetBgScroll(0, mUnk_2c, 0, v6);
-    mUnk_74 = 1;
+    scrollY = -y;
+    mManager->SetBgScroll(0, 0, 0, scrollY);
+    mManager->SetBgScroll(0, mListBg, 0, scrollY);
+    mEnabled = TRUE;
 }

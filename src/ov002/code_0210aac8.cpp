@@ -161,7 +161,7 @@ void CCommuField::ReleaseResource() {
     mUnk_14 = 0;
     func_0206515c();
     data_020b617c.func_02021c30(0x14);
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
     func_ov002_020d3fac();
     gGameSystem.mFlags.mUpdatesInput = 1;
 }
@@ -255,14 +255,14 @@ s32 CCommuField::func_v2() {
         }
         data_020b874c.mUnk_1194 = 2;
     }
-    data_020b4da4.func_0201d5b4();
+    gMessageWindow.Update();
     func_02022694();
     return func_ov002_020d337c(mUnk_14, mUnk_20);
 }
 
 void CCommuField::func_v3() {
     func_ov002_020d3660();
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
 }
 
 void CCommuField::func_v4() {

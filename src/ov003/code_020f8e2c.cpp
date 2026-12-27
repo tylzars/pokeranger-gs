@@ -253,7 +253,7 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     v1->SetAsync(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
     a1->mUnk_28 = a1->mUnk_28 & ~4;
     if (a1->func_ov003_020d40cc() != 0) {
-        data_020b4da4.func_0201da34();
+        gMessageWindow.ReleaseMessageWindow();
     }
     mUnk_68 = GX_GetVisiblePlane();
     mUnk_60 = GetBgVramBanks();
@@ -301,7 +301,7 @@ void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
     gMessageFiles.Unload(0x1000000);
     gMessageFiles.Unload(0x100010c);
     if (a1->func_ov003_020d40cc() != 0) {
-        data_020b4da4.Init(1, 2, 1);
+        gMessageWindow.Init(1, 2, 1);
     }
 }
 

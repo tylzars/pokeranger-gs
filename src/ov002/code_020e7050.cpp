@@ -127,7 +127,7 @@ static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b
 }
 
 void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
-    UnkStruct_0201c520 *b = &data_020b4da4;
+    MessageWindow *b = &gMessageWindow;
     Unk0205f25c *c = data_020bd37c.func_0205f25c(mUnk_50);
     Unk0205f25c *d = data_020bd37c.func_0205f25c(0xc1);
 
@@ -399,15 +399,15 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_08++ <= 60) {
                 return;
             }
-            b->func_0201df04(0, c->mUnk_2e);
-            b->func_0201cccc(0x100010e, 42, 0, 1, 0, 1, 1, 0);
+            b->SetMessageParam(0, c->mUnk_2e);
+            b->StartMessage(0x100010e, 42, 0, 1, 0, 1, 1, 0);
             mUnk_04 = 11;
             return;
         case 11: {
-            if (b->func_0201ceac()) {
+            if (b->IsMessageActive()) {
                 return;
             }
-            b->func_0201cec8();
+            b->CloseMessageWindow();
             struct Unk020031ac e = *mUnk_60->GetPosition();
             struct Unk020031ac f = a->mUnk_b0.mUnk_70;
             e.mUnk_00 = e.mUnk_00 - f.mUnk_00 >= 0 ? f.mUnk_00 - 0xc0000 : f.mUnk_00 + 0xc0000;
@@ -469,19 +469,19 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_08++ <= 60) {
                 return;
             }
-            b->func_0201df04(0, c->mUnk_2e);
+            b->SetMessageParam(0, c->mUnk_2e);
             if (mUnk_70 == 2) {
-                b->func_0201cccc(0x100010e, 55, 0, 1, 0, 1, 1, 0);
+                b->StartMessage(0x100010e, 55, 0, 1, 0, 1, 1, 0);
             } else {
-                b->func_0201cccc(0x100010e, 41, 0, 1, 0, 1, 1, 0);
+                b->StartMessage(0x100010e, 41, 0, 1, 0, 1, 1, 0);
             }
             mUnk_04 = 18;
             return;
         case 18:
-            if (b->func_0201ceac()) {
+            if (b->IsMessageActive()) {
                 return;
             }
-            b->func_0201cec8();
+            b->CloseMessageWindow();
             data_020b617c.func_020220cc(d->mUnk_2e, 0x40);
             data_020b617c.func_0202208c(0x77);
             data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
@@ -553,15 +553,15 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_08++ <= 60) {
                 return;
             }
-            b->func_0201df04(0, c->mUnk_2e);
-            b->func_0201cccc(0x100010e, 40, 0, 1, 0, 1, 1, 0);
+            b->SetMessageParam(0, c->mUnk_2e);
+            b->StartMessage(0x100010e, 40, 0, 1, 0, 1, 1, 0);
             mUnk_04 = 27;
             return;
         case 27: {
-            if (b->func_0201ceac()) {
+            if (b->IsMessageActive()) {
                 return;
             }
-            b->func_0201cec8();
+            b->CloseMessageWindow();
             struct Unk020031ac e = *mUnk_60->GetPosition();
             struct Unk020031ac f = a->mUnk_b0.mUnk_70;
             e.mUnk_00 = e.mUnk_00 - f.mUnk_00 >= 0 ? f.mUnk_00 - 0xc0000 : f.mUnk_00 + 0xc0000;

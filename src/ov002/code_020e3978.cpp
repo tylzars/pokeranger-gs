@@ -70,9 +70,9 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
     s32 v8;
     CPlayerGauge *v9;
 
-    class UnkStruct_0201c520 *d;
+    class MessageWindow *d;
 
-    d = &data_020b4da4;
+    d = &gMessageWindow;
     mUnk_0c = 0;
     a1->mUnk_1f64 = 0xcbaff;
     v1 = (CFieldPokemon *) a1->mUnk_1f1c;
@@ -81,15 +81,15 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
     v2 = mUnk_64;
     v3 = v2 ? v2->mUnk_838->mUnk_31 : 1;
     mUnk_08 = v3;
-    d->func_0201df04(0, ((CFieldPokemon *) a1->mUnk_1f1c)->mUnk_838->mUnk_2e);
+    d->SetMessageParam(0, ((CFieldPokemon *) a1->mUnk_1f1c)->mUnk_838->mUnk_2e);
     v4 = a1->func_v22(-1);
     v5 = a1->func_v21(-1);
     v6 = 1;
     if (v4 >= v5) {
-        d->func_0201cccc(0x100010e, 0x18, 0, v6, 0, 1, 1, 0);
+        d->StartMessage(0x100010e, 0x18, 0, v6, 0, 1, 1, 0);
         v7 = 0;
     } else {
-        d->func_0201cccc(0x100010e, 0x17, 0, v6, 0, 1, 1, 0);
+        d->StartMessage(0x100010e, 0x17, 0, v6, 0, 1, 1, 0);
         v7 = 1;
     }
     mUnk_04 = v7;
@@ -139,30 +139,30 @@ static inline BOOL func_ov002_020e3c00_inline3(CFieldContext *a) {
 }
 
 void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
-    UnkStruct_0201c520 *p = &data_020b4da4;
+    MessageWindow *p = &gMessageWindow;
 
     switch (mUnk_04) {
         case 0:
-            if (p->func_0201ceac() != 0) {
+            if (p->IsMessageActive() != 0) {
                 return;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_04 = 13;
             mUnk_64->mDrawImp.ClearOutline();
             break;
         case 1:
-            if (p->func_0201ceac() != 0) {
+            if (p->IsMessageActive() != 0) {
                 return;
             }
-            if (p->func_0201cfa4() != 0) {
+            if (p->UpdateChoice() != 0) {
                 return;
             }
-            if (p->func_0201d5ac() == 1) {
+            if (p->GetChoice() == MESSAGE_CHOICE_LEFT) {
                 mUnk_04 = 2;
             } else {
                 mUnk_04 = 13;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_64->mDrawImp.ClearOutline();
             break;
         case 2:
@@ -229,7 +229,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             if (a1->mUnk_2184->func_0205ae88() != 0) {
                 return;
             }
-            p->func_0201cccc(0x100010e, 0x19, 0, 1, 0, 1, 1, 0);
+            p->StartMessage(0x100010e, 0x19, 0, 1, 0, 1, 1, 0);
             a1->func_v26((u8) (mUnk_10 > 0xff ? 0xff : mUnk_10), -1);
             mUnk_64->Enable();
             mUnk_5c->Disable();
@@ -250,10 +250,10 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_04 = 11;
             break;
         case 11:
-            if (p->func_0201ceac() != 0) {
+            if (p->IsMessageActive() != 0) {
                 return;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             if (mUnk_64 == NULL) {
                 mUnk_04 = 13;
                 return;

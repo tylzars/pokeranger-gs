@@ -49,7 +49,7 @@ void CDownloadMissionRestartScene::LoadResource() {
     }
     data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
     mUnk_10 = 0;
-    data_020b4da4.Init(1, 0, 1);
+    gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
     gMessageFiles.FindOrLoad(0x10000e8);
@@ -74,12 +74,12 @@ void CDownloadMissionRestartScene::ReleaseResource() {
     if (mUnk_14 < 0) {
         return;
     }
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
     gMessageFiles.UnloadAll();
 }
 
 s32 CDownloadMissionRestartScene::func_v2() {
-    class UnkStruct_0201c520 *v1;
+    class MessageWindow *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -87,8 +87,8 @@ s32 CDownloadMissionRestartScene::func_v2() {
     if (mUnk_14 < 0) {
         return 1;
     }
-    v1 = &data_020b4da4;
-    v1->func_0201d5b4();
+    v1 = &gMessageWindow;
+    v1->Update();
     v2 = mUnk_10;
     switch (v2) {
         case 0:
@@ -127,7 +127,7 @@ s32 CDownloadMissionRestartScene::func_v2() {
             return 1;
         case 3:
             func_020227d8()->func_02022a6c(mUnk_14 + 2);
-            v1->func_0201cccc(0x100010e, 0x3d, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x100010e, 0x3d, 0, 1, 0, 1, 1, 0);
             data_020b61b0.func_020224f0(0, 5, 0);
             data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 4;
@@ -139,8 +139,8 @@ s32 CDownloadMissionRestartScene::func_v2() {
             }
             break;
         case 5:
-            if (v1->func_0201ceac() == 0) {
-                v1->func_0201cec8();
+            if (v1->IsMessageActive() == 0) {
+                v1->CloseMessageWindow();
                 mUnk_10 = 6;
             }
             break;
@@ -148,7 +148,7 @@ s32 CDownloadMissionRestartScene::func_v2() {
             mUnk_10 = 9;
             break;
         case 7:
-            v1->func_0201cccc(0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
             data_020b61b0.func_020224f0(0, 5, 0);
             data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 8;
@@ -171,14 +171,14 @@ void CDownloadMissionRestartScene::func_v3() {
     if (mUnk_14 < 0) {
         return;
     }
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
 }
 
 void CDownloadMissionRestartScene::func_v7(s32 a1) {
     if (mUnk_14 < 0) {
         return;
     }
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
 }
 
 void CDownloadMissionRestartScene::InitGraphics() {

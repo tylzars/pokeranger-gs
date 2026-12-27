@@ -6,7 +6,7 @@
 #include "main/code_02008470.h"
 #include "main/code_0200b4c0.h"
 
-class UnkStruct_0201c520;
+class MessageWindow;
 struct UnkStruct_0201e44c;
 
 struct UnkStruct_0201e44c {

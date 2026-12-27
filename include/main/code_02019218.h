@@ -3,9 +3,9 @@
 struct ObjFiles;
 #include "types.h"
 
-extern s32 data_020a2ab8[];
-extern s32 data_020a2bec[];
+extern s32 gLocalizedObjSourceIds[];
+extern s32 gLocalizedBgSourceIds[];
 
-s32 func_02019abc(s32 a0);
-s32 func_02019b08(s32 a0);
+s32 GetLocalizedBgFileId(s32 fileId);
+s32 GetLocalizedObjFileId(s32 fileId);
 void *func_02019b88(void *a0);

@@ -369,7 +369,7 @@ void CFieldScene::InitData(Unk02113de0 *a1, s32 a2) {
     SetSyscallPage(0xa, data_ov002_02125fdc);
     SetSyscallPage(0x10, data_ov002_021260c0);
     if (a2 != 0) {
-        data_020b4da4.Init(1, 0, 1);
+        gMessageWindow.Init(1, 0, 1);
     }
     data_020b617c.func_02021c8c();
     v1 = (Unk0203f4a8 *) a1;
@@ -400,7 +400,7 @@ void CFieldScene::ReleaseResource() {
     if (data_ov002_021260e0->mUnk_1f2c != 0x29) {
         data_020b617c.func_02021c30(0x14);
     }
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
     gMessageFiles.UnloadAll();
     func_ov002_020d3fac();
     gGameSystem.mFlags.mUpdatesInput = 1;
@@ -427,7 +427,7 @@ s32 CFieldScene::func_v2() {
         data_020bd32c.func_0205c3a4_inline()->mUnk_2f = t;
         c = mUnk_14->mUnk_1f30;
         data_020bd32c.func_0205c3a4_inline()->mUnk_2c = c;
-        data_020b4da4.func_0201d5b4();
+        gMessageWindow.Update();
         r = func_ov002_020d337c(mUnk_14, 0);
     } else {
         gGameSystem.mFlags.mUpdatesInput = 0;
@@ -547,7 +547,7 @@ void CFieldScene::func_v3() {
         }
     }
     func_ov002_020d3660();
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
     v3 = 0;
     v4 = data_020bd32c.mUnk_00->mUnk_1a8[data_020bd32c.mUnk_04];
     v5 = data_020bd32c.func_0205d16c();
@@ -597,7 +597,7 @@ void CFieldScene::func_v4() {
 void CFieldScene::func_v7(s32 a1) {
     CFieldContext *v1;
 
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
     v1 = mUnk_14;
     if (v1 == 0) {
         return;

@@ -440,66 +440,66 @@ void func_02064c98(struct UnkS32x5 *a0) {
 }
 
 s32 func_02064ca4(struct Unk020031ac *a0) {
-    data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
+    gMessageWindow.SetName(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_02064cc0(struct UnkS32x5 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
     return 0;
 }
 
 s32 func_02064cfc(struct UnkS32x5 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
     return 0;
 }
 
 s32 func_02064d3c(struct UnkS32x5 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
     return 0;
 }
 
 void func_02064d7c(void) {
-    data_020b4da4.func_0201ceac();
+    gMessageWindow.IsMessageActive();
 }
 
 s32 func_02064d90(void) {
-    data_020b4da4.func_0201cec8();
+    gMessageWindow.CloseMessageWindow();
     return 0;
 }
 
 s32 func_02064da8(struct UnkS32x5 *a0) {
-    data_020b4da4.func_0201df04(a0->mUnk_00, a0->mUnk_04);
+    gMessageWindow.SetMessageParam(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_02064dc4(void) {
-    data_020b4da4.func_0201d6f4();
+    gMessageWindow.ForceCharInterval();
     return 0;
 }
 
 s32 func_02064ddc(void) {
-    data_020b4da4.func_0201d718();
+    gMessageWindow.UnforceCharInterval();
     return 0;
 }
 
 s32 func_02064df4(s32 *a0) {
-    data_020b4da4.func_0201d73c(*a0);
+    gMessageWindow.SetAutoAdvance(*a0);
     return 0;
 }
 
 s32 func_02064e10(void) {
-    data_020b4da4.func_0201d76c();
+    gMessageWindow.ClearAutoAdvance();
     return 0;
 }
 
 s32 func_02064e28(s32 *a0) {
-    data_020b4da4.func_0201d790(*a0);
+    gMessageWindow.SetAutoClose(*a0);
     return 0;
 }
 
 s32 func_02064e44(void) {
-    data_020b4da4.func_0201d7c0();
+    gMessageWindow.ClearAutoClose();
     return 0;
 }
 
@@ -508,11 +508,11 @@ s32 func_02064e5c(void) {
 }
 
 void func_02064e64(void) {
-    data_020b4da4.func_0201cfa4();
+    gMessageWindow.UpdateChoice();
 }
 
 void func_02064e78(void) {
-    data_020b4da4.func_0201d5ac();
+    gMessageWindow.GetChoice();
 }
 
 s32 func_02064e8c(s32 *a0) {
@@ -525,6 +525,6 @@ s32 func_02064ea8(void) {
 }
 
 s32 func_02064ec4(struct UnkS32x5 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, 1, 1, 0);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, 1, 1, 0);
     return 0;
 }

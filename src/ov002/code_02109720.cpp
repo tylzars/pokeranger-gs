@@ -336,6 +336,6 @@ s32 CFieldUpperLobby::func_ov002_0210aa40(struct Unkov026_020d7d48 *a1, s32 a2) 
 }
 
 void CFieldUpperLobby::func_ov002_0210aa74(s32 a1, s32 a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {
-    mUnk_2390.func_0201b470(a1, a2, a3, a4, a5, a6, a7, a8);
-    mUnk_2390.func_0201b5a8();
+    mUnk_2390.Init(a1, a2, a3, a4, a5, a6, a7, a8);
+    mUnk_2390.Queue();
 }

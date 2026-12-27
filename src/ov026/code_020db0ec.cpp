@@ -290,16 +290,16 @@ void CMultiPlayQuestSelectScene::func_ov026_020dbc54(s32 a1, s32 a2) {
     if (a1 == 8) {
         a1 = 7;
     }
-    mUnk_23d0.func_0201b470(0, 3, 0x20, a1 << 1, 0x1a, 2, 2, a2 << 1);
-    mUnk_23d0.func_0201b5a8();
+    mUnk_23d0.Init(0, 3, 0x20, a1 << 1, 0x1a, 2, 2, a2 << 1);
+    mUnk_23d0.Queue();
 }
 
 void CMultiPlayQuestSelectScene::func_ov026_020dbcc0(s32 a1, s32 a2) {
     u16 v1;
 
     v1 = (a1 << 1);
-    mUnk_23d0.func_0201b470(0, 3, 0x3a, v1, 4, 2, 2, a2 << 1);
-    mUnk_23d0.func_0201b5a8();
+    mUnk_23d0.Init(0, 3, 0x3a, v1, 4, 2, 2, a2 << 1);
+    mUnk_23d0.Queue();
 }
 
 s32 CMultiPlayQuestSelectScene::func_v34() {

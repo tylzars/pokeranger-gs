@@ -105,7 +105,7 @@ static inline void func_ov002_020e58f0_inline4(CFieldActor *a, s32 b) {
 }
 
 void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
-    UnkStruct_0201c520 *p = &data_020b4da4;
+    MessageWindow *p = &gMessageWindow;
     CTouchPanel *t = gTouchInput.GetTouchPanel();
 
     switch (mUnk_08) {
@@ -115,17 +115,17 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 1:
-            p->func_0201ccb8(0x100010b, 0x5a);
-            p->func_0201cccc(0x10000ae, 0x60, 0, 1, 0, 1, 1, 0);
+            p->SetName(0x100010b, 0x5a);
+            p->StartMessage(0x10000ae, 0x60, 0, 1, 0, 1, 1, 0);
             mUnk_6c->SetFacingAngle(0);
             mUnk_6c->func_ov002_020f7764(0x3f9, -1);
             mUnk_08 = 2;
             return;
         case 2:
-            if (p->func_0201ceac()) {
+            if (p->IsMessageActive()) {
                 return;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_6c->mDrawImp.ClearOutline();
             mUnk_08 = 3;
             return;
@@ -258,16 +258,16 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             if (mUnk_04-- > 0) {
                 return;
             }
-            p->func_0201ccb8(0x100010b, 0x5a);
-            p->func_0201cccc(0x10000ae, 0x61, 0, 1, 0, 1, 1, 0);
+            p->SetName(0x100010b, 0x5a);
+            p->StartMessage(0x10000ae, 0x61, 0, 1, 0, 1, 1, 0);
             mUnk_6c->func_ov002_020f7764(0x3f9, -1);
             mUnk_08 = 16;
             return;
         case 16:
-            if (p->func_0201ceac()) {
+            if (p->IsMessageActive()) {
                 return;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_6c->mDrawImp.ClearOutline();
             mUnk_08 = 17;
             return;
@@ -305,28 +305,28 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             return;
         }
         case 18:
-            p->func_0201ccb8(0x100010b, 0x5a);
-            p->func_0201df04(0, mUnk_18[mUnk_1c].mUnk_18);
-            p->func_0201cccc(0x10000ae, 0x62, 0, 1, 0, 1, 1, 0);
+            p->SetName(0x100010b, 0x5a);
+            p->SetMessageParam(0, mUnk_18[mUnk_1c].mUnk_18);
+            p->StartMessage(0x10000ae, 0x62, 0, 1, 0, 1, 1, 0);
             mUnk_20->func_ov002_020f7764(0x7e08, -1);
             mUnk_6c->func_ov002_020f7764(0x3f9, -1);
             mUnk_08 = 19;
             return;
         case 19:
-            if (p->func_0201ceac()) {
+            if (p->IsMessageActive()) {
                 return;
             }
-            if (p->func_0201cfa4()) {
+            if (p->UpdateChoice()) {
                 return;
             }
             mUnk_04 = 0x14;
-            if (p->func_0201d5ac() == 1) {
+            if (p->GetChoice() == MESSAGE_CHOICE_LEFT) {
                 mUnk_08 = 20;
                 mUnk_24 = 1;
             } else {
                 mUnk_08 = 15;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_20->mDrawImp.ClearOutline();
             mUnk_6c->mDrawImp.ClearOutline();
             a1->func_v11(-1)->mDrawImp.ClearOutline();
@@ -336,17 +336,17 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             if (mUnk_04-- > 0) {
                 return;
             }
-            p->func_0201ccb8(0x100010b, 0x5a);
-            p->func_0201df04(0, mUnk_18[mUnk_1c].mUnk_18);
-            p->func_0201cccc(0x10000ae, 0x63, 0, 1, 0, 1, 1, 0);
+            p->SetName(0x100010b, 0x5a);
+            p->SetMessageParam(0, mUnk_18[mUnk_1c].mUnk_18);
+            p->StartMessage(0x10000ae, 0x63, 0, 1, 0, 1, 1, 0);
             mUnk_6c->func_ov002_020f7764(0x3f9, -1);
             mUnk_08 = 21;
             return;
         case 21:
-            if (p->func_0201ceac()) {
+            if (p->IsMessageActive()) {
                 return;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_08 = 22;
             mUnk_6c->mDrawImp.ClearOutline();
             mUnk_20->StartMoveBySpeed(&Unk020031acB(0x10e000, 0x96000), 0x2000);
@@ -373,30 +373,30 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_08 = 15;
             return;
         case 23:
-            p->func_0201ccb8(0x100010b, 0x5a);
-            p->func_0201cccc(0x10000ae, 0x64, 0, 1, 0, 1, 1, 0);
+            p->SetName(0x100010b, 0x5a);
+            p->StartMessage(0x10000ae, 0x64, 0, 1, 0, 1, 1, 0);
             mUnk_6c->func_ov002_020f7764(0x3f9, -1);
             mUnk_08 = 24;
             return;
         case 24:
-            if (p->func_0201ceac()) {
+            if (p->IsMessageActive()) {
                 return;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_6c->mDrawImp.ClearOutline();
             mUnk_08 = 27;
             return;
         case 25:
-            p->func_0201ccb8(0x100010b, 0x5a);
-            p->func_0201cccc(0x10000ae, 0x5d, 0, 1, 0, 1, 1, 0);
+            p->SetName(0x100010b, 0x5a);
+            p->StartMessage(0x10000ae, 0x5d, 0, 1, 0, 1, 1, 0);
             mUnk_6c->func_ov002_020f7764(0x3f9, -1);
             mUnk_08 = 26;
             return;
         case 26:
-            if (p->func_0201ceac()) {
+            if (p->IsMessageActive()) {
                 return;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_6c->mDrawImp.ClearOutline();
             mUnk_08 = 27;
             return;
@@ -490,20 +490,20 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 33:
-            p->func_0201ccb8(0x100010b, 0x5a);
+            p->SetName(0x100010b, 0x5a);
             if (mUnk_24) {
-                p->func_0201cccc(0x10000ae, 0x65, 0, 1, 0, 1, 1, 0);
+                p->StartMessage(0x10000ae, 0x65, 0, 1, 0, 1, 1, 0);
             } else {
-                p->func_0201cccc(0x10000ae, 0x66, 0, 1, 0, 1, 1, 0);
+                p->StartMessage(0x10000ae, 0x66, 0, 1, 0, 1, 1, 0);
             }
             mUnk_6c->func_ov002_020f7764(0x3f9, -1);
             mUnk_08 = 34;
             return;
         case 34:
-            if (p->func_0201ceac()) {
+            if (p->IsMessageActive()) {
                 return;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_6c->mDrawImp.ClearOutline();
             mUnk_08 = 35;
             return;

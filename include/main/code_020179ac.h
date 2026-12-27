@@ -16,10 +16,10 @@ struct Unk01ff8050B;
 Mover;
 struct Unk02016538;
 struct Unk02016e8c;
-struct Unk02019f44B;
-struct Unk0201b440;
+struct MenuChunk;
+struct ScreenCopy;
 struct Unk0201b7f8;
-struct Unk0201b7f8Y;
+struct ScrollList;
 struct Unk020a1e78;
 class UnkStruct_020b617c;
 struct Unk020bd31c;
@@ -159,61 +159,65 @@ struct Unk02016538 {
     /* 74 */ struct Unkov026_020e1f38 mUnk_74;
 };
 
-struct Unk02019f44B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 mUnk_08[0x4];
+struct MenuChunk {
+    /* 0 */ s32 mTag;
+    /* 4 */ s32 mSize;
+    /* 8 */ u8 mData[0x4];
 };
 
-struct Unk0201b7f8Y {
-    Unk0201b7f8Y();
-    ~Unk0201b7f8Y();
-    void func_0201b7f8(s32 a1);
-    void func_0201b9b8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void func_0201ba20();
-    void func_0201bfb8(s32 a1, s32 a2, s32 a3);
-    void func_0201c418(s32 a1, s32 a2);
-    struct Unk020031ac *func_0201c428();
-    s32 func_0201c458();
-    s32 func_0201c468();
-    void func_0201c47c(s32 a1, s32 a2);
-    s32 func_0201c510();
-    s32 func_0201c518();
-    void func_0201b624(class MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
-                       s32 a11, s32 a12, s32 a13);
+// ScrollList::Move direction
+#define SCROLL_LIST_UP 0
+#define SCROLL_LIST_DOWN 2
+struct ScrollList {
+    ScrollList();
+    ~ScrollList();
+    void Reset(s32 a1);
+    void SetButtonAnimations(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    void Update();
+    void Move(s32 a1, s32 a2, s32 a3);
+    void RequestRowRedraw(s32 a1, s32 a2);
+    struct Unk020031ac *GetRowToRedraw();
+    s32 GetSelectedIndex();
+    s32 TakeCopyIndex();
+    void SetScrollAndRow(s32 a1, s32 a2);
+    s32 GetScroll();
+    s32 GetRow();
+    void Init(class MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
+              s32 a12, s32 a13);
 
-    /* 00 */ class MenuManager *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
+    /* 00 */ class MenuManager *mManager;
+    /* 04 */ s32 mScroll;
+    /* 08 */ s32 mRow;
+    /* 0c */ s32 mCursorHomeY;
+    /* 10 */ s32 mX;
+    /* 14 */ s32 mY;
+    /* 18 */ s32 mWidth;
+    /* 1c */ s32 mHeight;
+    /* 20 */ s32 mVisibleRowCount;
+    /* 24 */ s32 mItemCount;
+    /* 28 */ s32 mMaxDragRows;
+    /* 2c */ s32 mListBg;
+    /* 30 */ s32 mBarY;
+    /* 34 */ s32 mBarYPerRow;
+    /* 38 */ s32 mBarMinY;
+    /* 3c */ s32 mBarMaxY;
+    /* 40 */ s32 mBarGrabOffsetY;
+    /* 44 */ s32 mUpButtonId;
+    /* 48 */ s32 mDownButtonId;
+    /* 4c */ s32 mBarButtonId;
+    /* 50 */ s32 mCursorId;
+    /* 54 */ s32 mUpPressedAnim;
+    /* 58 */ s32 mUpAnim;
+    /* 5c */ s32 mUpDisabledAnim;
+    /* 60 */ s32 mDownPressedAnim;
+    /* 64 */ s32 mDownAnim;
+    /* 68 */ s32 mDownDisabledAnim;
     /* 6c */ s32 pad_6c[2];
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ struct Unk020031ac mUnk_7c[16];
-    /* fc */ s32 mUnk_fc;
+    /* 74 */ BOOL mEnabled;
+// cleared while the list is being positioned
+    /* 78 */ BOOL mSoundEnabled;
+    /* 7c */ struct Unk020031ac mRowsToRedraw[16];
+    /* fc */ s32 mPendingCopyIndex;
 };
 
 class CMultiPlayMenuScene : public CScene {
@@ -357,7 +361,7 @@ public:
     void func_ov026_020d645c(s32 a1);
     s32 func_ov026_020d6584(u16 a1, u16 a2, s32 a3, s32 a4, s32 a5);
 
-    /* 23c8 */ struct Unk0201b440 mUnk_23c8;
+    /* 23c8 */ struct ScreenCopy mUnk_23c8;
     /* 23dc */ s32 mUnk_23dc;
     /* 23e0 */ s32 *mUnk_23e0;
     /* 23e4 */ s32 mUnk_23e4;
@@ -420,17 +424,18 @@ public:
     /* 24b0 */ s32 mUnk_24b0;
 };
 
-struct UnkStruct_0201b0f0 {
-    UnkStruct_0201b0f0();
-    ~UnkStruct_0201b0f0();
-    void func_0201b154();
-    void func_0201b19c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    s32 func_0201b328();
+struct BgFileSet {
+    BgFileSet();
+    ~BgFileSet();
+    void Reset();
+    void Load(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    BOOL AdvanceLoads();
 
-    /* 000 */ struct BgFiles mUnk_00[4];
-    /* 160 */ s32 mUnk_160[4];
-    /* 170 */ s32 mUnk_170;
-    /* 174 */ s32 mUnk_174;
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ s32 mUnk_17c;
+    /* 000 */ struct BgFiles mFiles[4];
+// sets whose files are still loading
+    /* 160 */ BOOL mPendingLoads[4];
+    /* 170 */ s32 mSearchStartIndex;
+    /* 174 */ s32 mLoadedCharFileId;
+    /* 178 */ s32 mLoadedScreenFileId;
+    /* 17c */ s32 mLoadedPaletteFileId;
 };

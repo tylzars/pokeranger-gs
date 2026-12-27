@@ -180,7 +180,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
         case 4: {
             s32 v3 = func_ov002_020dce98();
             if (v3 > 0) {
-                if (v3 == 1) {
+                if (v3 == MESSAGE_CHOICE_LEFT) {
                     func_ov002_020dc604(mUnk_54);
                 } else {
                     mUnk_4c = 13;
@@ -195,7 +195,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
         case 6: {
             s32 v4 = func_ov002_020dce98();
             if (v4 > 0) {
-                if (v4 == 1) {
+                if (v4 == MESSAGE_CHOICE_LEFT) {
                     mUnk_4c = 13;
                 } else {
                     func_ov002_020dea04();
@@ -638,16 +638,16 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
 }
 
 void CFieldTargetClearState::func_ov002_020dce54(s32 a1) {
-    data_020b4da4.func_0201cccc(0x100010e, a1, 0, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(0x100010e, a1, 0, 1, 0, 1, 1, 0);
 }
 
 s32 CFieldTargetClearState::func_ov002_020dce98() {
     s32 v1;
 
     v1 = -1;
-    if (data_020b4da4.func_0201ceac() == 0 && data_020b4da4.func_0201cfa4() == 0) {
-        data_020b4da4.func_0201cec8();
-        v1 = data_020b4da4.func_0201d5ac();
+    if (gMessageWindow.IsMessageActive() == 0 && gMessageWindow.UpdateChoice() == 0) {
+        gMessageWindow.CloseMessageWindow();
+        v1 = gMessageWindow.GetChoice();
     }
     return v1;
 }
@@ -1637,18 +1637,18 @@ s32 CFieldTargetClearState::func_ov002_020dea6c(CActor *a1) {
 }
 
 void CFieldTargetClearState::func_ov002_020deab0(s32 a1, s32 a2) {
-    class UnkStruct_0201c520 *v1;
+    class MessageWindow *v1;
     s32 v2;
     s32 ks;
 
-    v1 = &data_020b4da4;
+    v1 = &gMessageWindow;
     if (mUnk_54 == 1) {
         v2 = 0x1a;
     } else {
-        v1->func_0201df04(0, func_ov002_020de514(mUnk_78[0]));
+        v1->SetMessageParam(0, func_ov002_020de514(mUnk_78[0]));
         v2 = 0x19;
     }
-    v1->func_0201cccc(0x100010e, v2, 0, 1, 0, 1, 1, 0);
+    v1->StartMessage(0x100010e, v2, 0, 1, 0, 1, 1, 0);
     ks = 0x1e;
     ks += mUnk_74 * 0x3c;
     mUnk_350.mUnk_0a = ks;
@@ -1673,7 +1673,7 @@ s32 CFieldTargetClearState::func_ov002_020deb68() {
 
     v1 = 0;
     if (mUnk_350.mUnk_0a == 0 && func_ov002_020ded88() == 1) {
-        data_020b4da4.func_0201cec8();
+        gMessageWindow.CloseMessageWindow();
         if (mUnk_74 > 0) {
             do {
                 v2 = mUnk_78[v1];

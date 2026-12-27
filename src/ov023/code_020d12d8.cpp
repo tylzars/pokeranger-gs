@@ -107,16 +107,16 @@ s32 func_ov023_020d14c8(s32 *a0) {
 }
 
 s32 func_ov023_020d14e0(s32 *a0) {
-    data_020b4da4.func_0201df40(*a0);
+    gMessageWindow.func_0201df40(*a0);
     return 0;
 }
 
 void func_ov023_020d14fc(void) {
-    data_020b4da4.func_0201df68();
+    gMessageWindow.func_0201df68();
 }
 
 s32 func_ov023_020d1510(void) {
-    data_020b4da4.func_0201df70();
+    gMessageWindow.func_0201df70();
     return 0;
 }
 

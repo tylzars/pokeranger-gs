@@ -92,7 +92,7 @@ void CDemoContinueState::func_v0(CDemoContext *param_1) {
     v1 = &a1->mUnk_120;
     v1->mUnk_18[1].mUnk_14 = v1->mUnk_18[0].mUnk_14 = 0;
     v1->func_ov028_020d2c7c(0, 0, 0, 0x10000);
-    data_020b4da4.Init(3, 0, 1);
+    gMessageWindow.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 2) & ~5;
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x30;
@@ -106,48 +106,48 @@ void CDemoContinueState::func_v0(CDemoContext *param_1) {
 
 void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
     s32 v1 __attribute__((aligned(4)));
-    class UnkStruct_0201c520 *v2;
+    class MessageWindow *v2;
     s32 v3;
 
     v1 = mUnk_04;
-    v2 = &data_020b4da4;
+    v2 = &gMessageWindow;
     switch (v1) {
         case 0:
             if (data_020b61b0.func_02022664(0) == 0) {
-                v2->func_0201cccc(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
+                v2->StartMessage(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
                 mUnk_04 = 1;
             }
             break;
         case 1:
-            if (v2->func_0201ceac() == 0) {
+            if (v2->IsMessageActive() == 0) {
                 mUnk_04 = 2;
             }
             break;
         case 2:
-            if (v2->func_0201cfa4() == 0) {
-                if (v2->func_0201d5ac() == 1) {
+            if (v2->UpdateChoice() == 0) {
+                if (v2->GetChoice() == MESSAGE_CHOICE_LEFT) {
                     mUnk_08 = mUnk_08 | 3;
-                    v2->func_0201cccc(0x10000e8, 0x13, 0, 1, 0, 1, 1, 0);
+                    v2->StartMessage(0x10000e8, 0x13, 0, 1, 0, 1, 1, 0);
                     mUnk_04 = 9;
                 } else {
-                    v2->func_0201cccc(0x10000e8, 0xc, 0, 1, 0, 1, 1, 0);
+                    v2->StartMessage(0x10000e8, 0xc, 0, 1, 0, 1, 1, 0);
                     mUnk_04 = 3;
                 }
             }
             break;
         case 9:
-            if (v2->func_0201ceac() == 0) {
+            if (v2->IsMessageActive() == 0) {
                 mUnk_04 = 7;
             }
             break;
         case 3:
-            if (v2->func_0201ceac() == 0 && v2->func_0201cfa4() == 0) {
-                if (v2->func_0201d5ac() == 1) {
+            if (v2->IsMessageActive() == 0 && v2->UpdateChoice() == 0) {
+                if (v2->GetChoice() == MESSAGE_CHOICE_LEFT) {
                     mUnk_08 = mUnk_08 | 1;
                     param_1->mUnk_660 = 1;
                     mUnk_04 = 7;
                 } else {
-                    v2->func_0201cccc(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
+                    v2->StartMessage(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
                     mUnk_04 = 1;
                 }
             }
@@ -186,7 +186,7 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
             }
             break;
     }
-    data_020b4da4.func_0201d5b4();
+    gMessageWindow.Update();
 }
 
 void CDemoContinueState::func_v5(CDemoContext *a1) {
@@ -197,7 +197,7 @@ void CDemoContinueState::func_v3() {
     if (mUnk_10 == 0) {
         return;
     }
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
 }
 
 void CDemoContinueState::func_v4() {
@@ -207,7 +207,7 @@ void CDemoContinueState::func_v4() {
     if (mUnk_10 == 0) {
         return;
     }
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
     reg_G2_BG2OFS = 0x100;
     reg_G2_BG3OFS = 0;
     if (data_ov028_020dd700->mUnk_65c != 0) {
@@ -224,7 +224,7 @@ void CDemoContinueState::func_ov028_020d9e38(CDemoContext *a1) {
     a1->mUnk_1b4.func_ov028_020d59fc();
     a1->mUnk_1d8->func_ov028_020d42a8();
     a1->mUnk_178->func_ov028_020da7e0();
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
     mUnk_10 = 0;
 }
 

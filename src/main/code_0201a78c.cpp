@@ -29,72 +29,72 @@ CMenuButton::CMenuButton() {
 
 CMenuButton::~CMenuButton() {}
 
-void CMenuButton::Update(s32 a1) {
+void CMenuButton::Update(s32 updateArg) {
     mCell.AdvanceAnimation();
     AdvanceMove();
 }
 
 void CMenuButton::AdvanceMove() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    s32 delay;
+    s32 timer;
+    s32 moveY;
 
     if (mIsMoving != TRUE) {
         return;
     }
-    v1 = mMoveDelayTimer;
-    if (v1 > 0) {
-        mMoveDelayTimer = v1 - 1;
+    delay = mMoveDelayTimer;
+    if (delay > 0) {
+        mMoveDelayTimer = delay - 1;
         return;
     }
     mMoveX = mMoveX + mMoveXPerFrame;
     mMoveY = mMoveY + mMoveYPerFrame;
-    v2 = mMoveTimer;
-    if (v2 != 0) {
-        mMoveTimer = v2 - 1;
+    timer = mMoveTimer;
+    if (timer != 0) {
+        mMoveTimer = timer - 1;
     }
     if (mMoveTimer == 0) {
         mIsMoving = FALSE;
         mMoveX = mTargetX;
         mMoveY = mTargetY;
     }
-    v3 = mMoveY;
+    moveY = mMoveY;
     mX = mMoveX >> 0xc;
-    mY = v3 >> 0xc;
+    mY = moveY >> 0xc;
 }
 
 void CMenuButton::Draw() {
     if (mVisible == 0) {
         return;
     }
-    OamBuffer *d = mMenu->mScreen == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1];
-    Unk020031acB sp0(mX << 0xc, mY << 0xc);
-    s32 m = reg_GX_DISPCNT & 0x300010;
-    mCell.DrawToOamBuffer(m, d, &sp0);
+    OamBuffer *oamBuffer = mMenu->mScreen == 0 ? gScreenOamBuffers : &gScreenOamBuffers[1];
+    Unk020031acB position(mX << 0xc, mY << 0xc);
+    s32 vramMode = reg_GX_DISPCNT & 0x300010;
+    mCell.DrawToOamBuffer(vramMode, oamBuffer, &position);
 }
 
 void CMenuButton::OnHit(s32 a1, s32 a2) {}
 
-void CMenuButton::InitCell(s32 a1, s32 a2) {
-    mCell.mFiles = mMenu->mObjFiles[a1];
-    mCell.SetAnimation(a2, 0x1000, 0);
+void CMenuButton::InitCell(s32 fileIndex, s32 seqIndex) {
+    mCell.mFiles = mMenu->mObjFiles[fileIndex];
+    mCell.SetAnimation(seqIndex, 0x1000, 0);
 }
 
-void CMenuButton::SetAnimation(s32 a1) {
-    if (a1 == mCell.mSourceIndex) {
+void CMenuButton::SetAnimation(s32 seqIndex) {
+    if (seqIndex == mCell.mSourceIndex) {
         return;
     }
-    mCell.SetAnimation(a1, 0x1000, 0);
+    mCell.SetAnimation(seqIndex, 0x1000, 0);
 }
 
-void CMenuButton::SetTouchableAndDrawLayer(s32 a1, s32 a2) {
-    mTouchable = a1;
-    mDrawLayer = a2;
+void CMenuButton::SetTouchableAndDrawLayer(s32 isTouchable, s32 drawLayer) {
+    mTouchable = isTouchable;
+    mDrawLayer = drawLayer;
 }
 
-void CMenuButton::SetScale(s32 a1, s32 a2) {
-    mCell.mScaleX = a1;
-    mCell.mScaleY = a2;
+void CMenuButton::SetScale(s32 scaleX, s32 scaleY) {
+    mCell.mScaleX = scaleX;
+    mCell.mScaleY = scaleY;
 }
 
 void CMenuButton::func_0201a9a8() {
@@ -105,14 +105,14 @@ void CMenuButton::func_0201a9b4() {
     mCell.mUnk_84 = 0;
 }
 
-void CMenuButton::StartMove(s32 a1, s32 a2, s32 a3) {
-    a3 = a3 > 0 ? a3 : 1;
+void CMenuButton::StartMove(s32 x, s32 y, s32 frames) {
+    frames = frames > 0 ? frames : 1;
     mIsMoving = TRUE;
-    mTargetX = a1 * 0x1000;
-    mTargetY = a2 * 0x1000;
+    mTargetX = x * 0x1000;
+    mTargetY = y * 0x1000;
     mMoveX = mX * 0x1000;
     mMoveY = mY * 0x1000;
-    mMoveTimer = a3;
+    mMoveTimer = frames;
     mMoveDelayTimer = 0;
     mMoveXPerFrame = (mTargetX - mMoveX) / mMoveTimer;
     mMoveYPerFrame = (mTargetY - mMoveY) / mMoveTimer;

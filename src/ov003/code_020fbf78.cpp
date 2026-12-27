@@ -154,9 +154,9 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                 data_020b617c.func_02021c8c();
                 data_020b617c.func_02021d6c(0x87);
                 data_020bd31c->func_0205a3a4(2);
-                data_020b4da4.func_0201da34();
-                data_020b4da4.Init(1, 0, 1);
-                data_020b4da4.LoadReleaseButton();
+                gMessageWindow.ReleaseMessageWindow();
+                gMessageWindow.Init(1, 0, 1);
+                gMessageWindow.LoadReleaseButton();
                 gBinaryFileLoadManage->SetAsync(1, "CaptureCheckReleaseState.cpp", 0xee, __FUNCTION__);
                 mUnk_08 = gMessageFiles.FindOrLoad(0x10000e9);
                 mUnk_0c = gMessageFiles.FindOrLoad(0x100010e);
@@ -169,17 +169,17 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                 if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
                     SetBgOffset(1, 0, 0);
                 }
-                data_020b4da4.func_0201cccc(0x10000e9, 0x24, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x10000e9, 0x24, 0, 1, 0, 0, 1, 0);
                 mUnk_30->Enable();
                 mUnk_10 = 0;
                 mUnk_16 = 2;
             }
             break;
         case 2:
-            if (data_020b4da4.func_0201ceac() == 0 && data_020b4da4.func_0201cfa4() == 0) {
+            if (gMessageWindow.IsMessageActive() == 0 && gMessageWindow.UpdateChoice() == 0) {
                 c = &data_020b797c.mUnk_15c;
                 b = FALSE;
-                if (data_020b4da4.func_0201d5ac() == 1) {
+                if (gMessageWindow.GetChoice() == MESSAGE_CHOICE_LEFT) {
                     c->mUnk_04 = 1;
                 } else {
                     c->mUnk_04 = 0;
@@ -187,7 +187,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                         b = TRUE;
                     }
                 }
-                data_020b4da4.func_0201cec8();
+                gMessageWindow.CloseMessageWindow();
                 if (b && a->func_v2() < (u32) a->func_v4()) {
                     RequestActorData(&data_ov003_0211e4dc, 0x1940, 1, 0x45, 0, 0, 0, 0, 0, 0);
                     mUnk_10 = 0;
@@ -202,18 +202,18 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
             break;
         case 4:
             if (++mUnk_10 == 10) {
-                data_020b4da4.LoadYesNoButton();
+                gMessageWindow.LoadYesNoButton();
             }
             if (mUnk_10 == 20) {
-                data_020b4da4.func_0201cccc(0x10000e9, 0x25, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x10000e9, 0x25, 0, 1, 0, 0, 1, 0);
                 mUnk_10 = 0;
                 mUnk_16 = 5;
             }
             break;
         case 5:
-            if (data_020b4da4.func_0201ceac() == 0 && data_020b4da4.func_0201cfa4() == 0) {
-                data_020b4da4.func_0201cec8();
-                if (data_020b4da4.func_0201d5ac() == 1) {
+            if (gMessageWindow.IsMessageActive() == 0 && gMessageWindow.UpdateChoice() == 0) {
+                gMessageWindow.CloseMessageWindow();
+                if (gMessageWindow.GetChoice() == MESSAGE_CHOICE_LEFT) {
                     CPlayerGauge *b = data_020bd31c;
 
                     if (b->mUnk_1614 == 2) {
@@ -301,7 +301,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 v3->func_v3(v11 & 0xff);
                 data_020bd32c.func_0205d3ac(v11);
                 data_020bd31c->func_0205a3b0(0, v11);
-                data_020b4da4.func_0201df04(0, mUnk_3c->mUnk_2e);
+                gMessageWindow.SetMessageParam(0, mUnk_3c->mUnk_2e);
                 data_020b617c.func_0202208c(0x11c);
                 mUnk_17 = 1;
                 mUnk_10 = 0;
@@ -326,7 +326,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 }
                 if (mUnk_10 == 0xa) {
                     mUnk_18 = 0;
-                    data_020b4da4.func_0201cccc(0x100010e, 0x19, 0, 1, 0, 0, 1, 0);
+                    gMessageWindow.StartMessage(0x100010e, 0x19, 0, 1, 0, 0, 1, 0);
                     mUnk_17 = 2;
                 }
             }

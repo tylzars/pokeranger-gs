@@ -99,8 +99,8 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
         case 1:
             if (a1->mUnk_08->mUnk_10 == 0) {
                 data_020bd31c->func_0205a3a4(2);
-                data_020b4da4.func_0201da34();
-                data_020b4da4.Init(1, 0, 1);
+                gMessageWindow.ReleaseMessageWindow();
+                gMessageWindow.Init(1, 0, 1);
                 gBinaryFileLoadManage->SetAsync(1, "CaptureAddBrowserState.cpp", 0xb5, __FUNCTION__);
                 DC_StoreAll();
                 mUnk_1c.UploadChars(0, 0, 0x20, 0);
@@ -119,7 +119,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
                     SetBgOffset(1, 0, 0);
                 }
-                data_020b4da4.func_0201cccc(0x10000e9, 0x26, 0, 1, 0, 0, 0, 0);
+                gMessageWindow.StartMessage(0x10000e9, 0x26, 0, 1, 0, 0, 0, 0);
                 InitObjTextBox(mUnk_11c, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
                 mUnk_11c->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
                 func_ov003_020fb8a8_inline(3);
@@ -127,7 +127,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
             }
             break;
         case 3:
-            if (data_020b4da4.func_0201ceac() == 0) {
+            if (gMessageWindow.IsMessageActive() == 0) {
                 if (mUnk_10 < mUnk_0c->mUnk_20) {
                     data_020bd32c.func_0205c4b0(0, (s16) mUnk_0c->mUnk_00[mUnk_10]);
                     data_020bd32c.func_0205c4b0(1, -0x100);
@@ -166,7 +166,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
             }
             break;
         case 5:
-            data_020b4da4.func_0201cec8();
+            gMessageWindow.CloseMessageWindow();
             if (a1->func_ov003_020d3ca4() != 0) {
                 a1->func_ov003_020d3d80(11);
             } else {

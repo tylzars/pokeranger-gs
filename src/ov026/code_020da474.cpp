@@ -73,7 +73,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
     sp0 = 0;
     MIi_CpuCopy16(&sp0, (void *) HW_BG_PLTT, 2);
     MIi_CpuCopy16(&sp0, (void *) HW_DB_BG_PLTT, 2);
-    data_020b4da4.Init(1, 0, 1);
+    gMessageWindow.Init(1, 0, 1);
     a0->mUnk_2398->FindOrLoad(0x10000e8);
     a0->mUnk_2398->FindOrLoad(0x100010e);
     data_020b617c.func_02021c8c();
@@ -97,7 +97,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
 
 void CMultiPlayDeokisisCheckScene::ReleaseResource() {
     mUnk_10.Release();
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
     mUnk_2398->UnloadAll();
     func_v23();
 }
@@ -109,9 +109,9 @@ void CMultiPlayDeokisisCheckScene::func_v23() {
 void CMultiPlayDeokisisCheckScene::func_v24() {
     s32 v1;
     void *v2;
-    UnkStruct_0201c520 *v3 = &data_020b4da4;
+    MessageWindow *v3 = &gMessageWindow;
 
-    v3->func_0201d5b4();
+    v3->Update();
     switch (mUnk_23c4) {
         case 0:
             v1 = data_020bd52c.func_02062b88(6);
@@ -149,17 +149,17 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
         case 2:
             data_020b61b0.func_020224f0(0, 0x1e, 1);
             data_020b61b0.func_020224f0(1, 0x1e, 1);
-            v3->func_0201cccc(0x10000e8, 0xd, 0, 1, 1, 1, 1, 0);
+            v3->StartMessage(0x10000e8, 0xd, 0, 1, 1, 1, 1, 0);
             func_ov026_020daad0(10);
             break;
         case 3:
             data_020b61b0.func_020224f0(0, 0x1e, 1);
             data_020b61b0.func_020224f0(1, 0x1e, 1);
-            v3->func_0201cccc(0x100010e, 0x3b, 0, 1, 1, 1, 1, 0);
+            v3->StartMessage(0x100010e, 0x3b, 0, 1, 1, 1, 1, 0);
             func_ov026_020daad0(4);
             break;
         case 4:
-            if (v3->func_0201ceac() != 0) {
+            if (v3->IsMessageActive() != 0) {
                 return;
             }
             func_ov026_020daad0(5);
@@ -171,11 +171,11 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
             func_ov026_020daad0(6);
             break;
         case 6:
-            v3->func_0201cccc(0x100010e, 0x3c, 0, 1, 1, 1, 1, 0);
+            v3->StartMessage(0x100010e, 0x3c, 0, 1, 1, 1, 1, 0);
             func_ov026_020daad0(7);
             break;
         case 7:
-            if (v3->func_0201ceac() != 0) {
+            if (v3->IsMessageActive() != 0) {
                 return;
             }
             func_ov026_020daad0(8);
@@ -199,12 +199,12 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
 
 void CMultiPlayDeokisisCheckScene::func_v3() {
     CMultiPlayMenuScene::func_v3();
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
 }
 
 void CMultiPlayDeokisisCheckScene::func_v7(s32 a1) {
     this->CMultiPlayMenuScene::func_v7(a1);
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
 }
 
 void CMultiPlayDeokisisCheckScene::func_ov026_020daad0(s32 a1) {

@@ -215,14 +215,14 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
             if (mUnk_1c < 2) {
                 mUnk_1c++;
             } else {
-                data_020b4da4.func_0201df04(0, a1->mUnk_23b0->mUnk_60.mUnk_29);
-                data_020b4da4.func_0201cccc(0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
+                gMessageWindow.SetMessageParam(0, a1->mUnk_23b0->mUnk_60.mUnk_29);
+                gMessageWindow.StartMessage(0x10000e9, 0x27, 0, 1, 0, 0, 0, 0);
                 mUnk_04 = 12;
             }
             break;
         case 12:
-            if (data_020b4da4.func_0201ceac() == 0) {
-                data_020b4da4.func_0201cec8();
+            if (gMessageWindow.IsMessageActive() == 0) {
+                gMessageWindow.CloseMessageWindow();
                 mUnk_04 = 10;
             }
             break;

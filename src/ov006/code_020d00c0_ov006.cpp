@@ -91,7 +91,7 @@ void CCommuErrorMessageScene::LoadResource() {
     mUnk_14.UnloadCharFile();
     mUnk_14.UnloadScreenFile();
     mUnk_14.UnloadPaletteFile();
-    data_020b4da4.Init(1, 0, 1);
+    gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x1000112);
     data_020b617c.func_02021c8c();
     gDisplaySystem.EnableDisplays();
@@ -106,29 +106,29 @@ void CCommuErrorMessageScene::func_ov006_020d0448() {
 }
 
 void CCommuErrorMessageScene::ReleaseResource() {
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
     gMessageFiles.UnloadAll();
 }
 
 s32 CCommuErrorMessageScene::func_v2() {
-    class UnkStruct_0201c520 *v1;
+    class MessageWindow *v1;
     UnkStruct_020b61b0 *v2;
     s32 v3;
 
-    v1 = &data_020b4da4;
+    v1 = &gMessageWindow;
     v2 = &data_020b61b0;
-    v1->func_0201d5b4();
+    v1->Update();
     v3 = mUnk_10;
     switch (v3) {
         case 0:
             v2->func_020224f0(0, 0x1e, 1);
             v2->func_020224f0(1, 0x1e, 1);
-            v1->func_0201cccc(0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
+            v1->StartMessage(0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
             mUnk_10 = 1;
             break;
         case 1:
-            if (v1->func_0201ceac() == 0) {
-                v1->func_0201cec8();
+            if (v1->IsMessageActive() == 0) {
+                v1->CloseMessageWindow();
                 mUnk_10 = 2;
                 (v2)->func_02022538(0, 0x1e, 1);
                 (v2)->func_02022538(1, 0x1e, 1);
@@ -146,9 +146,9 @@ s32 CCommuErrorMessageScene::func_v2() {
 }
 
 void CCommuErrorMessageScene::func_v3() {
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
 }
 
 void CCommuErrorMessageScene::func_v7(s32 a1) {
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
 }

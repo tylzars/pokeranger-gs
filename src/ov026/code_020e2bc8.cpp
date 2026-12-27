@@ -286,6 +286,6 @@ void CMultiPlaySealInfo::func_ov026_020e3550(s32 a1, u16 a2, u16 a3) {
     u16 v1;
 
     v1 = ((a1 << 1) + 0x18);
-    mUnk_0c.func_0201b470(1, 3, 0, v1, 6, 2, a2, a3);
-    mUnk_0c.func_0201b5a8();
+    mUnk_0c.Init(1, 3, 0, v1, 6, 2, a2, a3);
+    mUnk_0c.Queue();
 }

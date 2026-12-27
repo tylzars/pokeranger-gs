@@ -108,11 +108,11 @@ public:
     void StartLoad(s32 a1);
     BOOL AdvanceLoad();
     void LoadChunk(u32 a1, void *a2);
-    void LoadObjFilesChunk(struct Unk0201a190W *a1);
+    void LoadObjFilesChunk(struct ObjFilesChunk *a1);
     BOOL AdvanceObjLoads();
     void LoadComponentChunk(void *a1);
     void LoadBgFilesChunk(u16 *a1);
-    void LoadScreenCopyChunk(struct Unk0201a4d0 *a1);
+    void LoadScreenCopyChunk(struct ScreenCopyChunk *a1);
     BOOL AddComponent(CMenuComponent *a1);
     CMenuComponent *CreateComponent(s32 a1, s32 a2);
     CMenuComponent *FindComponent(s32 a1);
@@ -122,7 +122,7 @@ public:
 
     /* 00 */ CBinaryFile mFile;
     /* 18 */ s32 mLoadState;
-    /* 1c */ struct Unk02019f44B *mChunk;
+    /* 1c */ struct MenuChunk *mChunk;
     /* 20 */ s32 mChunkTag;
     /* 24 */ u32 mChunkCount;
     /* 28 */ s32 mMenuIndex;
@@ -133,8 +133,8 @@ public:
     /* 3c */ struct ObjFiles *mObjFiles[8];
     /* 5c */ u32 mComponentCount;
     /* 60 */ CMenuComponent **mComponents;
-    /* 64 */ struct UnkStruct_0201b0f0 *mBgFileSet;
-    /* 68 */ struct Unk0201b440 *mScreenCopies;
+    /* 64 */ struct BgFileSet *mBgFileSet;
+    /* 68 */ struct ScreenCopy *mScreenCopies;
 };
 
 class CMenuComponent {
@@ -144,9 +144,9 @@ public:
     virtual void Update(s32 a1);
     virtual void AdvanceMove();
     virtual void Draw();
-    virtual void func_v5();
+    virtual void NopMenuComponent();
     virtual void ArrangeText();
-    virtual s32 Contains(struct Unk020031ac *a1);
+    virtual BOOL Contains(struct Unk020031ac *a1);
     virtual void OnHit(s32 a1, s32 a2) = 0;
 
     /* 04 */ s32 mVisible;
@@ -298,7 +298,7 @@ struct LargeBmpMapView {
     /* 10 */ u16 mIsRotated;
 };
 
-struct Unk0201b7f8Y;
+struct ScrollList;
 struct UnkS32x4;
 class COBJText;
 class CBGText;
@@ -478,6 +478,6 @@ public:
     /* 0274 */ BOOL mAdvancesBgTextOffset;
     /* 0278 */ BOOL mKeepsBgRegisters;
     /* 027c */ struct MenuScreenData mScreens[2];
-    /* 2364 */ struct Unk0201b7f8Y *mScrollList;
+    /* 2364 */ struct ScrollList *mScrollList;
     /* 2368 */ class CMenuComponent *(*mComponentFactories[8])();
 };

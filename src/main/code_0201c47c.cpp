@@ -34,108 +34,109 @@
 #include "main/code_0201f814.h"
 #include "main/code_020096fc.h"
 
-void Unk0201b7f8Y::func_0201c47c(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+void ScrollList::SetScrollAndRow(s32 scroll, s32 row) {
+    s32 i;
+    s32 j;
 
-    v1 = 0;
-    mUnk_78 = v1;
-    if (a1 > 0) {
+    i = 0;
+    mSoundEnabled = i;
+    if (scroll > 0) {
         do {
-            func_0201bfb8(2, 1, 0);
-            mUnk_00->AdvanceMoves();
-            v1++;
-        } while (v1 < a1);
+            Move(SCROLL_LIST_DOWN, 1, 0);
+            mManager->AdvanceMoves();
+            i++;
+        } while (i < scroll);
     }
-    for (v2 = 0; v2 < a2; v2++) {
-        func_0201bfb8(2, 1, 1);
+    for (j = 0; j < row; j++) {
+        Move(SCROLL_LIST_DOWN, 1, 1);
     }
-    mUnk_78 = 1;
+    mSoundEnabled = TRUE;
 }
 
-s32 Unk0201b7f8Y::func_0201c510() {
-    return mUnk_04;
+s32 ScrollList::GetScroll() {
+    return mScroll;
 }
 
-s32 Unk0201b7f8Y::func_0201c518() {
-    return mUnk_08;
+s32 ScrollList::GetRow() {
+    return mRow;
 }
 
-UnkStruct_0201c520::UnkStruct_0201c520() {}
+MessageWindow::MessageWindow() {}
 
-UnkStruct_0201c520::~UnkStruct_0201c520() {}
+MessageWindow::~MessageWindow() {}
 
 static inline s32 func_0201c65c_area(struct TextBox *p) {
     return p->mWidth * p->mHeight;
 }
 
-void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
-    UnkStruct_0201c520 *a0 = this;
-    COBJText *v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
+void MessageWindow::Init(s32 bgNumber, s32 soundSet, s32 setsPriority) {
+    MessageWindow *window = this;
+    COBJText *text;
+    s32 isAsync;
+    s32 maxOamCount;
+    s32 maxArea;
     s32 i;
     s32 j;
 
-    v2 = func_020aa2d4_inline()->mIsAsync;
+    isAsync = func_020aa2d4_inline()->mIsAsync;
     gPaletteFiles.UploadRowByFileId(1, 0, 0xe, 0x1000117);
     gPaletteFiles.UploadRowByFileId(1, 0, 0xf, 0x1000116);
-    gBinaryFileLoadManage->SetAsync(v2, "MessageWindow.cpp", 0x5a, __FUNCTION__);
-    v1 = &a0->mUnk_50;
-    v1->InitBoxes(3);
-    InitObjTextBox(&a0->mUnk_50, 0, 0, -0xf8fffd00, 0x1e, 4, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
-    InitObjTextBox(&a0->mUnk_50, 1, 0, -0xf8fffd00, 0x1e, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
-    InitObjTextBox(&a0->mUnk_50, 2, 0, -0xf8fffd00, 0xf, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
-    v4 = 0;
-    a0->mUnk_3d8 = a2;
-    v5 = 0;
+    gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0x5a, __FUNCTION__);
+    text = &window->mMessageText;
+    text->InitBoxes(3);
+    InitObjTextBox(&window->mMessageText, 0, 0, -0xf8fffd00, 0x1e, 4, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
+    InitObjTextBox(&window->mMessageText, 1, 0, -0xf8fffd00, 0x1e, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
+    InitObjTextBox(&window->mMessageText, 2, 0, -0xf8fffd00, 0xf, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
+    maxOamCount = 0;
+    window->mSoundSet = soundSet;
+    maxArea = 0;
     for (i = 0; i < 3; i++) {
-        if (v4 < a0->mUnk_50.mObjBoxes[i].mOamCount) {
-            v4 = a0->mUnk_50.mObjBoxes[i].mOamCount;
+        if (maxOamCount < window->mMessageText.mObjBoxes[i].mOamCount) {
+            maxOamCount = window->mMessageText.mObjBoxes[i].mOamCount;
         }
-        if (v5 < func_0201c65c_area(&a0->mUnk_50.mBoxes[i])) {
-            v5 = func_0201c65c_area(&a0->mUnk_50.mBoxes[i]);
+        if (maxArea < func_0201c65c_area(&window->mMessageText.mBoxes[i])) {
+            maxArea = func_0201c65c_area(&window->mMessageText.mBoxes[i]);
         }
-        for (j = 0; j < a0->mUnk_50.mObjBoxes[i].mOamCount; j++) {
-            a0->mUnk_98[i].mOamShapes[j] = a0->mUnk_50.mObjBoxes[i].mOamEntries[j].mUnk_00_14;
-            a0->mUnk_98[i].mOamSizes[j] = a0->mUnk_50.mObjBoxes[i].mOamEntries[j].mUnk_00_30;
+        for (j = 0; j < window->mMessageText.mObjBoxes[i].mOamCount; j++) {
+            window->mPrinters[i].mOamShapes[j] = window->mMessageText.mObjBoxes[i].mOamEntries[j].mUnk_00_14;
+            window->mPrinters[i].mOamSizes[j] = window->mMessageText.mObjBoxes[i].mOamEntries[j].mUnk_00_30;
         }
-        a0->mUnk_98[i].Init(&a0->mUnk_50.mBoxes[i], a0->mUnk_50.mObjBoxes[i].mOamCount,
-                            a0->mUnk_50.mObjBoxes[i].mClearColor);
+        window->mPrinters[i].Init(&window->mMessageText.mBoxes[i], window->mMessageText.mObjBoxes[i].mOamCount,
+                                  window->mMessageText.mObjBoxes[i].mClearColor);
     }
-    v1 = &a0->mUnk_00;
-    v1->InitBoxes(1);
-    InitObjTextBox(&a0->mUnk_00, 0, 0, (v4 << 3) + 0x7000300, 9, 2, 8, 0xc0, v5 + 0x300, -1, 0, 0xe, 0x1000115, 0, 0);
-    a0->mUnk_3d4 = 0;
-    a0->WindowInit();
-    func_0201e4ec(&a0->mUnk_8bc);
-    if (a1 < 0) {
+    text = &window->mNameText;
+    text->InitBoxes(1);
+    InitObjTextBox(&window->mNameText, 0, 0, (maxOamCount << 3) + 0x7000300, 9, 2, 8, 0xc0, maxArea + 0x300, -1, 0, 0xe,
+                   0x1000115, 0, 0);
+    window->mIsOpen = FALSE;
+    window->WindowInit();
+    func_0201e4ec(&window->mUnk_8bc);
+    if (bgNumber < 0) {
         return;
     }
-    a0->InitGraphics(a1, a3);
+    window->InitGraphics(bgNumber, setsPriority);
 }
 
-void UnkStruct_0201c520::InitGraphics(s32 a1, s32 a2) {
-    s32 v1;
+void MessageWindow::InitGraphics(s32 bgNumber, s32 setsPriority) {
+    s32 isAsync;
 
-    mUnk_434 = a1;
-    v1 = func_020aa2d4_inline()->mIsAsync;
+    mBg = bgNumber;
+    isAsync = func_020aa2d4_inline()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0xa2, __FUNCTION__);
-    mUnk_3dc.mBg = mUnk_434;
-    mUnk_3dc.LoadFile(&mUnk_3dc.mCharFile, 0x1902, 0);
-    mUnk_3dc.LoadFile(&mUnk_3dc.mScreenFile, 0x1904, 0);
-    mUnk_3dc.LoadFile(&mUnk_3dc.mPaletteFile, 0x1903, 0);
+    mBgFiles.mBg = mBg;
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x1902, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0x1904, NULL);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x1903, NULL);
     DC_StoreAll();
-    mUnk_3dc.UploadChars(0, 0, 0);
-    mUnk_3dc.UploadScreenMap(0, 0, 0);
-    mUnk_3dc.UploadPalette(0, 0x1a0, 0x20);
-    mUnk_3dc.UnloadCharFile();
-    mUnk_3dc.UnloadScreenFile();
-    mUnk_3dc.UnloadPaletteFile();
-    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0xb3, __FUNCTION__);
-    if (a2 != 0) {
-        switch (mUnk_434) {
+    mBgFiles.UploadChars(0, 0, 0);
+    mBgFiles.UploadScreenMap(0, 0, 0);
+    mBgFiles.UploadPalette(0, 0x1a0, 0x20);
+    mBgFiles.UnloadCharFile();
+    mBgFiles.UnloadScreenFile();
+    mBgFiles.UnloadPaletteFile();
+    gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0xb3, __FUNCTION__);
+    if (setsPriority != 0) {
+        switch (mBg) {
             case 0:
                 reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
                 reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
@@ -158,7 +159,7 @@ void UnkStruct_0201c520::InitGraphics(s32 a1, s32 a2) {
                 break;
         }
     } else {
-        switch (mUnk_434) {
+        switch (mBg) {
             case 0:
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 2, 0x1d, 2);
                 break;
@@ -175,40 +176,41 @@ void UnkStruct_0201c520::InitGraphics(s32 a1, s32 a2) {
     }
 }
 
-void UnkStruct_0201c520::func_0201ccb8(s32 a1, s32 a2) {
-    mUnk_3c4 = 1;
-    mUnk_48 = a1;
-    mUnk_4c = a2;
+void MessageWindow::SetName(s32 fileId, s32 messageIndex) {
+    mHasName = TRUE;
+    mNameFileId = fileId;
+    mNameIndex = messageIndex;
 }
 
-struct Unk0201ccccZ {
-    /* 00 */ s32 mUnk_00[2][3];
+struct BoxPositionTable {
+    /* 00 */ s32 mY[2][3];
 };
 
-void UnkStruct_0201c520::func_0201cccc(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    UnkStruct_0201c520 *a0 = this;
-    COBJText *v1;
-    const char *v3;
-    const char *v5;
-    s32 v6;
+void MessageWindow::StartMessage(u32 fileId, s32 messageIndex, s32 boxIndex, s32 position, s32 unused,
+                                 s32 showsWaitIcon, s32 soundEnabled, s32 showsIconAtEnd) {
+    MessageWindow *window = this;
+    COBJText *nameText;
+    const char *message;
+    const char *name;
+    s32 box;
 
-    a0->mUnk_3d0 = MESSAGE_STATE_STOPPED;
-    a0->mUnk_3cc = MESSAGE_STATE_STOPPED;
-    a0->mUnk_3d4 = 1;
-    a0->mUnk_3b0 = a3;
-    a0->mUnk_3b4 = a4;
-    a0->mUnk_3b8 = a5;
-    a0->mUnk_3bc = a6;
-    a0->mUnk_3c0 = a7;
-    a0->mUnk_3c8 = a8;
-    a0->mUnk_8a8 = 0;
-    a0->mUnk_8ac = 0;
-    a0->mUnk_8b0 = 0;
-    a0->mUnk_8b4 = 0;
-    a0->mUnk_8b8 = 0;
-    if (a0->mUnk_3c0 == 1) {
+    window->mPrevMessageState = MESSAGE_STATE_STOPPED;
+    window->mMessageState = MESSAGE_STATE_STOPPED;
+    window->mIsOpen = TRUE;
+    window->mBoxIndex = boxIndex;
+    window->mPosition = position;
+    window->mUnk_3b8 = unused;
+    window->mShowsWaitIcon = showsWaitIcon;
+    window->mSoundEnabled = soundEnabled;
+    window->mShowsIconAtEnd = showsIconAtEnd;
+    window->mChoiceState = 0;
+    window->mDelayTimer = 0;
+    window->mChoice = 0;
+    window->mTouchedChoice = 0;
+    window->mChoiceTimer = 0;
+    if (window->mSoundEnabled == TRUE) {
         UnkStruct_020b617c &p = data_020b617c;
-        switch (a0->mUnk_3d8) {
+        switch (window->mSoundSet) {
             case 0:
                 p.func_0202208c(1);
                 break;
@@ -220,53 +222,53 @@ void UnkStruct_0201c520::func_0201cccc(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
                 break;
         }
     }
-    v3 = gMessageFiles.GetMessage(a1, a2);
-    struct Unk0201ccccZ spc = {4, 4, 4, 156, 172, 156};
-    a0->mUnk_50.SetBoxPosition(a0->mUnk_3b0, 8, spc.mUnk_00[a0->mUnk_3b4][a0->mUnk_3b0]);
-    if (a0->mUnk_3c4 == 1) {
-        v1 = &a0->mUnk_00;
-        v1->ClearBox(0, 0);
-        a0->mUnk_00.SetBoxPosition(0, 8, 0x8a);
-        v5 = gMessageFiles.GetMessage(a0->mUnk_48, a0->mUnk_4c);
-        v1->PrintText(0, 0x24, 0, 1, v5, 1);
+    message = gMessageFiles.GetMessage(fileId, messageIndex);
+    struct BoxPositionTable spc = {4, 4, 4, 156, 172, 156};
+    window->mMessageText.SetBoxPosition(window->mBoxIndex, 8, spc.mY[window->mPosition][window->mBoxIndex]);
+    if (window->mHasName == TRUE) {
+        nameText = &window->mNameText;
+        nameText->ClearBox(0, 0);
+        window->mNameText.SetBoxPosition(0, 8, 0x8a);
+        name = gMessageFiles.GetMessage(window->mNameFileId, window->mNameIndex);
+        nameText->PrintText(0, 0x24, 0, 1, name, 1);
     } else {
-        a0->mUnk_00.SetBoxPosition(0, 8, 0xc0);
+        window->mNameText.SetBoxPosition(0, 8, 0xc0);
     }
-    a0->mUnk_98[a0->mUnk_3b0].StartMessageText(2, 0, 1, (void *) v3);
-    v6 = a0->mUnk_3b0;
-    if (v6 == 2) {
-        a0->mUnk_50.SetBoxDoubleSize(v6, TRUE);
+    window->mPrinters[window->mBoxIndex].StartMessageText(2, 0, 1, (void *) message);
+    box = window->mBoxIndex;
+    if (box == 2) {
+        window->mMessageText.SetBoxDoubleSize(box, TRUE);
     }
-    a0->func_0201dad8();
-    a0->mUnk_3c4 = 0;
+    window->SetupLayout();
+    window->mHasName = FALSE;
 }
 
-s32 UnkStruct_0201c520::func_0201ceac() {
-    return mUnk_98[mUnk_3b0].IsMessageActive();
+BOOL MessageWindow::IsMessageActive() {
+    return mPrinters[mBoxIndex].IsMessageActive();
 }
 
-void UnkStruct_0201c520::func_0201cec8() {
-    s32 v1;
-    UnkStruct_020b617c *v2;
+void MessageWindow::CloseMessageWindow() {
+    s32 soundSet;
+    UnkStruct_020b617c *sound;
 
-    mUnk_3d4 = 0;
-    mUnk_98[mUnk_3b0].StopMessageText();
-    func_0201de40(0, 5, 0x20, 5, 0, 0);
-    func_0201de40(0, 5, 0x20, 7, 0, 0x11);
-    if (mUnk_3c0 != 1) {
+    mIsOpen = FALSE;
+    mPrinters[mBoxIndex].StopMessageText();
+    QueueScreenCopy(0, 5, 0x20, 5, 0, 0);
+    QueueScreenCopy(0, 5, 0x20, 7, 0, 0x11);
+    if (mSoundEnabled != TRUE) {
         return;
     }
-    v1 = mUnk_3d8;
-    v2 = &data_020b617c;
-    switch (v1) {
+    soundSet = mSoundSet;
+    sound = &data_020b617c;
+    switch (soundSet) {
         case 0:
-            v2->func_0202208c(3);
+            sound->func_0202208c(3);
             break;
         case 1:
-            v2->func_0202208c(0xe7);
+            sound->func_0202208c(0xe7);
             break;
         case 2:
-            v2->func_0202208c(3);
+            sound->func_0202208c(3);
             break;
     }
 }
@@ -287,312 +289,315 @@ inline void UnkStruct_020b617c::func_0201cfa4_se(s32 a1, s32 a2, s32 a3, s32 a4)
     }
 }
 
-s32 UnkStruct_0201c520::func_0201cfa4() {
-    CPadKey *v1;
-    CTouchPanel *v2;
-    s32 v3;
-    s32 v4;
-    s32 v8;
-    s32 v9;
-    u32 v10;
-    u32 v11;
-    u32 v13;
-    u32 v15;
-    u32 v16;
-    u32 v17;
-    s32 v20;
+s32 MessageWindow::UpdateChoice() {
+    CPadKey *padKey;
+    CTouchPanel *touch;
+    s32 state;
+    s32 slideTimer;
+    s32 touchedChoice;
+    s32 released;
+    u32 rightReleaseX;
+    u32 rightReleaseY;
+    u32 leftReleaseY;
+    u32 pressX;
+    u32 rightPressY;
+    u32 leftPressY;
+    s32 waitTimer;
 
-    v1 = gKeyInput.GetPadKey();
-    v2 = gTouchInput.GetTouchPanel();
-    v3 = mUnk_8a8;
-    if (v3 == 1) {
-        v4 = mUnk_8b8 - 1;
-        mUnk_8b8 = v4;
-        if (v4 == 0) {
-            mUnk_8b8 = 0xf;
-            mUnk_8a0 = 0;
-            mUnk_8a4 = 0x98000;
-            mUnk_8a8 = 5;
+    padKey = gKeyInput.GetPadKey();
+    touch = gTouchInput.GetTouchPanel();
+    state = mChoiceState;
+    if (state == CHOICE_STATE_SLIDE_IN) {
+        slideTimer = mChoiceTimer - 1;
+        mChoiceTimer = slideTimer;
+        if (slideTimer == 0) {
+            mChoiceTimer = 0xf;
+            mLeftSlideX = 0;
+            mRightSlideX = 0x98000;
+            mChoiceState = CHOICE_STATE_INPUT_DELAY;
         } else {
-            mUnk_8a0 += 0x14000;
-            mUnk_8a4 -= 0x14000;
+            mLeftSlideX += 0x14000;
+            mRightSlideX -= 0x14000;
         }
-        mUnk_890 = mUnk_8a0;
-        mUnk_894 = 0x40000;
-        mUnk_898 = mUnk_8a4;
-        mUnk_89c = 0x40000;
-        return mUnk_8a8;
+        mLeftButtonX = mLeftSlideX;
+        mLeftButtonY = 0x40000;
+        mRightButtonX = mRightSlideX;
+        mRightButtonY = 0x40000;
+        return mChoiceState;
     }
-    if (v3 == 5) {
-        v20 = mUnk_8b8 - 1;
-        mUnk_8b8 = v20;
-        if (v20 == 0) {
-            data_020b617c.func_0201cfa4_se(mUnk_3d8, 0x24, 0xf5, 0x14f);
-            mUnk_780[0].SetCell(0);
-            mUnk_780[1].SetCell(2);
-            mUnk_8a8 = 2;
+    if (state == CHOICE_STATE_INPUT_DELAY) {
+        waitTimer = mChoiceTimer - 1;
+        mChoiceTimer = waitTimer;
+        if (waitTimer == 0) {
+            data_020b617c.func_0201cfa4_se(mSoundSet, 0x24, 0xf5, 0x14f);
+            mButtonCells[0].SetCell(0);
+            mButtonCells[1].SetCell(2);
+            mChoiceState = CHOICE_STATE_WAIT_INPUT;
         }
-    } else if (v3 == 2) {
-        v8 = mUnk_8b4;
-        if (v8 == 0 && (u16) (v1->mPressed & 1) != 0) {
-            if (mUnk_3c0 == 1) {
-                data_020b617c.func_0201cfa4_se(mUnk_3d8, 5, 0xe3, 0x16f);
+    } else if (state == CHOICE_STATE_WAIT_INPUT) {
+        touchedChoice = mTouchedChoice;
+        if (touchedChoice == 0 && (u16) (padKey->mPressed & 1) != 0) {
+            if (mSoundEnabled == TRUE) {
+                data_020b617c.func_0201cfa4_se(mSoundSet, 5, 0xe3, 0x16f);
             }
-            mUnk_8a8 = 3;
-            mUnk_8b0 = 1;
-            mUnk_8b8 = 5;
-            mUnk_8ac = 0x14;
-            mUnk_780[0].SetCell(1);
-        } else if (v8 == 0 && (u16) (v1->mPressed & 2) != 0) {
-            if (mUnk_3c0 == 1) {
-                data_020b617c.func_0201cfa4_se(mUnk_3d8, 6, 0xe4, 0x173);
+            mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
+            mChoice = MESSAGE_CHOICE_LEFT;
+            mChoiceTimer = 5;
+            mDelayTimer = 0x14;
+            mButtonCells[0].SetCell(1);
+        } else if (touchedChoice == 0 && (u16) (padKey->mPressed & 2) != 0) {
+            if (mSoundEnabled == TRUE) {
+                data_020b617c.func_0201cfa4_se(mSoundSet, 6, 0xe4, 0x173);
             }
-            mUnk_8a8 = 3;
-            mUnk_8b0 = 2;
-            mUnk_8b8 = 5;
-            mUnk_8ac = 0x14;
-            mUnk_780[1].SetCell(3);
-        } else if (v2->mPressed != 0) {
-            v15 = v2->mX;
-            if (v15 < 0x68 && (v17 = v2->mY) >= 0x40 && v17 < 0x80) {
-                mUnk_8b4 = 1;
-                mUnk_780[0].SetCell(1);
-            } else if (v15 >= 0x98 && v15 < 0x100 && (v16 = v2->mY) >= 0x40 && v16 < 0x80) {
-                mUnk_8b4 = 2;
-                mUnk_780[1].SetCell(3);
+            mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
+            mChoice = MESSAGE_CHOICE_RIGHT;
+            mChoiceTimer = 5;
+            mDelayTimer = 0x14;
+            mButtonCells[1].SetCell(3);
+        } else if (touch->mPressed != 0) {
+            pressX = touch->mX;
+            if (pressX < 0x68 && (leftPressY = touch->mY) >= 0x40 && leftPressY < 0x80) {
+                mTouchedChoice = MESSAGE_CHOICE_LEFT;
+                mButtonCells[0].SetCell(1);
+            } else if (pressX >= 0x98 && pressX < 0x100 && (rightPressY = touch->mY) >= 0x40 && rightPressY < 0x80) {
+                mTouchedChoice = MESSAGE_CHOICE_RIGHT;
+                mButtonCells[1].SetCell(3);
             }
-        } else if (v8 != 0) {
-            v9 = v2->mReleased;
-            if (v9 != 0) {
-                if (v8 == 1 && v2->mX < 0x68 && (v13 = v2->mY) >= 0x40 && v13 < 0x80) {
-                    if (mUnk_3c0 == 1) {
-                        data_020b617c.func_0201cfa4_se(mUnk_3d8, 5, 0xe3, 0x16f);
+        } else if (touchedChoice != 0) {
+            released = touch->mReleased;
+            if (released != 0) {
+                if (touchedChoice == MESSAGE_CHOICE_LEFT && touch->mX < 0x68 && (leftReleaseY = touch->mY) >= 0x40 &&
+                    leftReleaseY < 0x80) {
+                    if (mSoundEnabled == TRUE) {
+                        data_020b617c.func_0201cfa4_se(mSoundSet, 5, 0xe3, 0x16f);
                     }
-                    mUnk_8a8 = 3;
-                    mUnk_8b0 = 1;
-                    mUnk_8b8 = 5;
-                    mUnk_8ac = 0x14;
-                    mUnk_8b4 = 0;
-                } else if (v8 == 2 && (v10 = v2->mX) >= 0x98 && v10 < 0x100 && (v11 = v2->mY) >= 0x40 && v11 < 0x80) {
-                    if (mUnk_3c0 == 1) {
-                        data_020b617c.func_0201cfa4_se(mUnk_3d8, 6, 0xe4, 0x173);
+                    mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
+                    mChoice = MESSAGE_CHOICE_LEFT;
+                    mChoiceTimer = 5;
+                    mDelayTimer = 0x14;
+                    mTouchedChoice = 0;
+                } else if (touchedChoice == MESSAGE_CHOICE_RIGHT && (rightReleaseX = touch->mX) >= 0x98 &&
+                           rightReleaseX < 0x100 && (rightReleaseY = touch->mY) >= 0x40 && rightReleaseY < 0x80) {
+                    if (mSoundEnabled == TRUE) {
+                        data_020b617c.func_0201cfa4_se(mSoundSet, 6, 0xe4, 0x173);
                     }
-                    mUnk_8a8 = 3;
-                    mUnk_8b0 = 2;
-                    mUnk_8b8 = 5;
-                    mUnk_8ac = 0x14;
-                    mUnk_8b4 = 0;
+                    mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
+                    mChoice = MESSAGE_CHOICE_RIGHT;
+                    mChoiceTimer = 5;
+                    mDelayTimer = 0x14;
+                    mTouchedChoice = 0;
                 } else {
-                    mUnk_8b4 = 0;
-                    mUnk_780[0].SetCell(0);
-                    mUnk_780[1].SetCell(2);
+                    mTouchedChoice = 0;
+                    mButtonCells[0].SetCell(0);
+                    mButtonCells[1].SetCell(2);
                 }
             }
         }
-    } else if (v3 == 3) {
-        mUnk_8b8--;
-        if (mUnk_8b0 == 1) {
-            if (mUnk_8b8 == 0) {
-                mUnk_8a4 = 0x100000;
-                mUnk_8a8 = 4;
-                mUnk_8b8 = 5;
+    } else if (state == CHOICE_STATE_SLIDE_OUT_OTHER) {
+        mChoiceTimer--;
+        if (mChoice == MESSAGE_CHOICE_LEFT) {
+            if (mChoiceTimer == 0) {
+                mRightSlideX = 0x100000;
+                mChoiceState = CHOICE_STATE_SLIDE_OUT_CHOSEN;
+                mChoiceTimer = 5;
             } else {
-                mUnk_8a4 += 0x14000;
+                mRightSlideX += 0x14000;
             }
-            mUnk_898 = mUnk_8a4;
-            mUnk_89c = 0x40000;
+            mRightButtonX = mRightSlideX;
+            mRightButtonY = 0x40000;
         } else {
-            if (mUnk_8b8 == 0) {
-                mUnk_8a0 = -0x68000;
-                mUnk_8a8 = 4;
-                mUnk_8b8 = 5;
+            if (mChoiceTimer == 0) {
+                mLeftSlideX = -0x68000;
+                mChoiceState = CHOICE_STATE_SLIDE_OUT_CHOSEN;
+                mChoiceTimer = 5;
             } else {
-                mUnk_8a0 -= 0x14000;
+                mLeftSlideX -= 0x14000;
             }
-            mUnk_890 = mUnk_8a0;
-            mUnk_894 = 0x40000;
+            mLeftButtonX = mLeftSlideX;
+            mLeftButtonY = 0x40000;
         }
-    } else if (v3 == 4) {
-        if (mUnk_8ac != 0) {
-            mUnk_8ac--;
+    } else if (state == CHOICE_STATE_SLIDE_OUT_CHOSEN) {
+        if (mDelayTimer != 0) {
+            mDelayTimer--;
         } else {
-            mUnk_8b8--;
-            if (mUnk_8b0 == 1) {
-                if (mUnk_8b8 == 0) {
-                    mUnk_8a0 = -0x68000;
-                    mUnk_8a8 = 0;
-                    mUnk_780[0].SetCell(1);
-                    mUnk_780[1].SetCell(3);
+            mChoiceTimer--;
+            if (mChoice == MESSAGE_CHOICE_LEFT) {
+                if (mChoiceTimer == 0) {
+                    mLeftSlideX = -0x68000;
+                    mChoiceState = 0;
+                    mButtonCells[0].SetCell(1);
+                    mButtonCells[1].SetCell(3);
                 } else {
-                    mUnk_8a0 -= 0x14000;
+                    mLeftSlideX -= 0x14000;
                 }
-                mUnk_890 = mUnk_8a0;
-                mUnk_894 = 0x40000;
+                mLeftButtonX = mLeftSlideX;
+                mLeftButtonY = 0x40000;
             } else {
-                if (mUnk_8b8 == 0) {
-                    mUnk_8a4 = 0x100000;
-                    mUnk_8a8 = 0;
-                    mUnk_780[0].SetCell(1);
-                    mUnk_780[1].SetCell(3);
+                if (mChoiceTimer == 0) {
+                    mRightSlideX = 0x100000;
+                    mChoiceState = 0;
+                    mButtonCells[0].SetCell(1);
+                    mButtonCells[1].SetCell(3);
                 } else {
-                    mUnk_8a4 += 0x14000;
+                    mRightSlideX += 0x14000;
                 }
-                mUnk_898 = mUnk_8a4;
-                mUnk_89c = 0x40000;
+                mRightButtonX = mRightSlideX;
+                mRightButtonY = 0x40000;
             }
         }
     }
-    return mUnk_8a8;
+    return mChoiceState;
 }
 
-s32 UnkStruct_0201c520::func_0201d5ac() {
-    return mUnk_8b0;
+s32 MessageWindow::GetChoice() {
+    return mChoice;
 }
 
-void UnkStruct_0201c520::func_0201d5b4() {
-    UnkStruct_0201c520 *v0 = this;
-    s32 v1;
-    s32 v2;
-    UnkStruct_020b617c *v3;
+void MessageWindow::Update() {
+    MessageWindow *window = this;
+    s32 state;
+    s32 soundSet;
+    UnkStruct_020b617c *sound;
 
-    if (v0->mUnk_8bc.mUnk_04 != 0) {
-        v0->mUnk_8bc.func_0201e4f0();
+    if (window->mUnk_8bc.mUnk_04 != 0) {
+        window->mUnk_8bc.func_0201e4f0();
         return;
     }
-    if (v0->mUnk_3d4 == 0) {
+    if (window->mIsOpen == FALSE) {
         return;
     }
-    v0->mUnk_3d0 = v0->mUnk_3cc;
-    v1 = v0->mUnk_98[v0->mUnk_3b0].UpdateMessage();
-    v0->mUnk_3cc = v1;
-    if (v1 == MESSAGE_STATE_CHOICE && v0->mUnk_3d0 != MESSAGE_STATE_CHOICE) {
-        v0->mUnk_8a8 = 1;
-        v0->mUnk_8ac = 0;
-        v0->mUnk_8b0 = 0;
-        v0->mUnk_8b4 = 0;
-        v0->mUnk_8b8 = 5;
+    window->mPrevMessageState = window->mMessageState;
+    state = window->mPrinters[window->mBoxIndex].UpdateMessage();
+    window->mMessageState = state;
+    if (state == MESSAGE_STATE_CHOICE && window->mPrevMessageState != MESSAGE_STATE_CHOICE) {
+        window->mChoiceState = CHOICE_STATE_SLIDE_IN;
+        window->mDelayTimer = 0;
+        window->mChoice = 0;
+        window->mTouchedChoice = 0;
+        window->mChoiceTimer = 5;
     }
-    if (v0->mUnk_3cc == MESSAGE_STATE_SCROLL_LINE && v0->mUnk_3d0 != MESSAGE_STATE_SCROLL_LINE && v0->mUnk_3c0 == 1) {
-        v2 = v0->mUnk_3d8;
-        v3 = &data_020b617c;
-        switch (v2) {
+    if (window->mMessageState == MESSAGE_STATE_SCROLL_LINE && window->mPrevMessageState != MESSAGE_STATE_SCROLL_LINE &&
+        window->mSoundEnabled == TRUE) {
+        soundSet = window->mSoundSet;
+        sound = &data_020b617c;
+        switch (soundSet) {
             case 0:
-                v3->func_0202208c(4);
+                sound->func_0202208c(4);
                 break;
             case 1:
-                v3->func_0202208c(0xe5);
+                sound->func_0202208c(0xe5);
                 break;
             case 2:
-                v3->func_0202208c(0x172);
+                sound->func_0202208c(0x172);
                 break;
         }
     }
-    v0->func_0201dcc0();
+    window->AdvanceAnimations();
 }
 
-void UnkStruct_0201c520::func_0201d6b4() {
-    UnkStruct_0201c520 *v0 = this;
-    COBJText *v1;
+void MessageWindow::ArrangeText() {
+    MessageWindow *window = this;
+    COBJText *text;
 
-    if (v0->mUnk_3d4 == 0) {
+    if (window->mIsOpen == FALSE) {
         return;
     }
-    v1 = &v0->mUnk_50;
-    v1->ArrangeBox(v0->mUnk_3b0);
-    v1 = &v0->mUnk_00;
-    v1->ArrangeBox(0);
+    text = &window->mMessageText;
+    text->ArrangeBox(window->mBoxIndex);
+    text = &window->mNameText;
+    text->ArrangeBox(0);
 }
 
-void UnkStruct_0201c520::func_0201d6f4() {
-    mUnk_98[0].ForceCharInterval();
-    mUnk_98[1].ForceCharInterval();
-    mUnk_98[2].ForceCharInterval();
+void MessageWindow::ForceCharInterval() {
+    mPrinters[0].ForceCharInterval();
+    mPrinters[1].ForceCharInterval();
+    mPrinters[2].ForceCharInterval();
 }
 
-void UnkStruct_0201c520::func_0201d718() {
-    mUnk_98[0].UnforceCharInterval();
-    mUnk_98[1].UnforceCharInterval();
-    mUnk_98[2].UnforceCharInterval();
+void MessageWindow::UnforceCharInterval() {
+    mPrinters[0].UnforceCharInterval();
+    mPrinters[1].UnforceCharInterval();
+    mPrinters[2].UnforceCharInterval();
 }
 
-void UnkStruct_0201c520::func_0201d73c(s32 a1) {
-    mUnk_98[0].SetAutoAdvance(a1);
-    mUnk_98[1].SetAutoAdvance(a1);
-    mUnk_98[2].SetAutoAdvance(a1);
+void MessageWindow::SetAutoAdvance(s32 waitFrames) {
+    mPrinters[0].SetAutoAdvance(waitFrames);
+    mPrinters[1].SetAutoAdvance(waitFrames);
+    mPrinters[2].SetAutoAdvance(waitFrames);
 }
 
-void UnkStruct_0201c520::func_0201d76c() {
-    mUnk_98[0].ClearAutoAdvance();
-    mUnk_98[1].ClearAutoAdvance();
-    mUnk_98[2].ClearAutoAdvance();
+void MessageWindow::ClearAutoAdvance() {
+    mPrinters[0].ClearAutoAdvance();
+    mPrinters[1].ClearAutoAdvance();
+    mPrinters[2].ClearAutoAdvance();
 }
 
-void UnkStruct_0201c520::func_0201d790(s32 a1) {
-    mUnk_98[0].SetAutoClose(a1);
-    mUnk_98[1].SetAutoClose(a1);
-    mUnk_98[2].SetAutoClose(a1);
+void MessageWindow::SetAutoClose(s32 waitFrames) {
+    mPrinters[0].SetAutoClose(waitFrames);
+    mPrinters[1].SetAutoClose(waitFrames);
+    mPrinters[2].SetAutoClose(waitFrames);
 }
 
-void UnkStruct_0201c520::func_0201d7c0() {
-    mUnk_98[0].ClearAutoClose();
-    mUnk_98[1].ClearAutoClose();
-    mUnk_98[2].ClearAutoClose();
+void MessageWindow::ClearAutoClose() {
+    mPrinters[0].ClearAutoClose();
+    mPrinters[1].ClearAutoClose();
+    mPrinters[2].ClearAutoClose();
 }
 
-void UnkStruct_0201c520::WindowInit() {
-    s32 v1;
-    struct ObjFiles *v2;
-    s32 v4;
-    struct ObjFiles *v5;
+void MessageWindow::WindowInit() {
+    s32 isAsync;
+    struct ObjFiles *files;
+    s32 i;
+    struct ObjFiles *buttonFiles;
 
     WindowCharInit();
-    v1 = func_020aa2d4_inline()->mIsAsync;
+    isAsync = func_020aa2d4_inline()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x34c, __FUNCTION__);
-    LoadBinaryFile(&mUnk_438.mCellFile, 0x1000167);
-    LoadBinaryFile(&mUnk_438.mAnimFile, 0x1000168);
+    LoadBinaryFile(&mObjFiles.mCellFile, 0x1000167);
+    LoadBinaryFile(&mObjFiles.mAnimFile, 0x1000168);
     DC_StoreAll();
-    v2 = &mUnk_438;
-    mUnk_4b0.mFiles = v2;
-    for (v4 = 0; v4 < 4; v4++) {
-        mUnk_540[v4].mFiles = v2;
+    files = &mObjFiles;
+    mWaitIconCell.mFiles = files;
+    for (i = 0; i < 4; i++) {
+        mIconCells[i].mFiles = files;
     }
-    mUnk_98[0].SetIcons(mUnk_540, mUnk_760);
-    mUnk_98[1].SetIcons(mUnk_540, mUnk_760);
-    mUnk_98[2].SetIcons(mUnk_540, mUnk_760);
-    v5 = &mUnk_438;
-    mUnk_780[0].mFiles = v5;
-    mUnk_780[1].mFiles = v5;
+    mPrinters[0].SetIcons(mIconCells, mIconPositions);
+    mPrinters[1].SetIcons(mIconCells, mIconPositions);
+    mPrinters[2].SetIcons(mIconCells, mIconPositions);
+    buttonFiles = &mObjFiles;
+    mButtonCells[0].mFiles = buttonFiles;
+    mButtonCells[1].mFiles = buttonFiles;
     gMessageFiles.FindOrLoad(0x100010b);
     gMessageFiles.FindOrLoad(0x100010c);
     gMessageFiles.FindOrLoad(0x100010a);
     gMessageFiles.FindOrLoad(0x100010d);
     gMessageFiles.FindOrLoad(0x1000108);
     gMessageFiles.FindOrLoad(0x1000107);
-    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0x36b, __FUNCTION__);
-    mUnk_13b0 = 0;
+    gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0x36b, __FUNCTION__);
+    mSkipsWaitAnim = FALSE;
 }
 
-void UnkStruct_0201c520::WindowCharInit() {
-    s32 v1;
+void MessageWindow::WindowCharInit() {
+    s32 isAsync;
 
-    v1 = func_020aa2d4_inline()->mIsAsync;
+    isAsync = func_020aa2d4_inline()->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x37a, __FUNCTION__);
-    LoadBinaryFile(&mUnk_438.mCharFile, 0x1000165);
-    LoadBinaryFile(&mUnk_438.mPaletteFile, 0x1000166);
+    LoadBinaryFile(&mObjFiles.mCharFile, 0x1000165);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x1000166);
     DC_StoreAll();
-    mUnk_438.UploadChars(0, 0, 0, 0);
-    mUnk_438.UploadPalette(0, 0, 0, 0x60);
-    mUnk_438.UnloadCharFile();
-    mUnk_438.UnloadPaletteFile();
-    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0x38a, __FUNCTION__);
+    mObjFiles.UploadChars(0, 0, 0, 0);
+    mObjFiles.UploadPalette(0, 0, 0, 0x60);
+    mObjFiles.UnloadCharFile();
+    mObjFiles.UnloadPaletteFile();
+    gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0x38a, __FUNCTION__);
 }
 
-void UnkStruct_0201c520::func_0201da34() {
-    mUnk_438.UnloadCellFile();
-    mUnk_438.UnloadAnimFile();
+void MessageWindow::ReleaseMessageWindow() {
+    mObjFiles.UnloadCellFile();
+    mObjFiles.UnloadAnimFile();
     mUnk_8bc.func_0201e620();
-    mUnk_50.Release();
-    mUnk_00.Release();
+    mMessageText.Release();
+    mNameText.Release();
     gMessageFiles.Unload(0x100010b);
     gMessageFiles.Unload(0x100010c);
     gMessageFiles.Unload(0x100010a);
@@ -601,119 +606,119 @@ void UnkStruct_0201c520::func_0201da34() {
     gMessageFiles.Unload(0x1000107);
 }
 
-void UnkStruct_0201c520::func_0201dad8() {
-    s32 v2;
-    s32 v3;
+void MessageWindow::SetupLayout() {
+    s32 iconY;
+    s32 boxIndex;
 
-    struct Unk0201ccccZ spc = {4, 4, 4, 156, 172, 156};
-    v2 = spc.mUnk_00[mUnk_3b4][0] + 0x14;
-    mUnk_538 = 0xf1000;
-    mUnk_53c = v2 << 0xc;
-    if (mUnk_13b0 == 0) {
-        mUnk_4b0.SetAnimation(4, 0x1000, 0);
+    struct BoxPositionTable positions = {4, 4, 4, 156, 172, 156};
+    iconY = positions.mY[mPosition][0] + 0x14;
+    mWaitIconX = 0xf1000;
+    mWaitIconY = iconY << 0xc;
+    if (mSkipsWaitAnim == FALSE) {
+        mWaitIconCell.SetAnimation(4, 0x1000, 0);
     }
-    mUnk_8a0 = -0x68000;
-    mUnk_8a4 = 0x100000;
-    mUnk_890 = mUnk_8a0;
-    mUnk_894 = 0x40000;
-    mUnk_780[0].SetCell(1);
-    mUnk_898 = mUnk_8a4;
-    mUnk_89c = 0x40000;
-    mUnk_780[1].SetCell(3);
-    v3 = mUnk_3b0;
-    if (v3 != 1 && mUnk_3b4 == 0) {
-        func_0201de40(0, 0x1b, 0x20, 5, 0, 0);
+    mLeftSlideX = -0x68000;
+    mRightSlideX = 0x100000;
+    mLeftButtonX = mLeftSlideX;
+    mLeftButtonY = 0x40000;
+    mButtonCells[0].SetCell(1);
+    mRightButtonX = mRightSlideX;
+    mRightButtonY = 0x40000;
+    mButtonCells[1].SetCell(3);
+    boxIndex = mBoxIndex;
+    if (boxIndex != 1 && mPosition == 0) {
+        QueueScreenCopy(0, 0x1b, 0x20, 5, 0, 0);
         return;
     }
-    if (v3 != 1) {
-        if (mUnk_3b4 == 1) {
-            func_0201de40(0, 0x1b, 0x20, 5, 0, 0x13);
-            if (mUnk_3c4 != 1) {
+    if (boxIndex != 1) {
+        if (mPosition == 1) {
+            QueueScreenCopy(0, 0x1b, 0x20, 5, 0, 0x13);
+            if (mHasName != TRUE) {
                 return;
             }
-            func_0201de40(0, 0x18, 0xb, 3, 0, 0x11);
+            QueueScreenCopy(0, 0x18, 0xb, 3, 0, 0x11);
             return;
         }
     }
-    if (v3 != 1) {
+    if (boxIndex != 1) {
         return;
     }
-    func_0201de40(0, 0x1b, 0x20, 2, 0, 0x15);
-    func_0201de40(0, 0x1f, 0x20, 1, 0, 0x17);
+    QueueScreenCopy(0, 0x1b, 0x20, 2, 0, 0x15);
+    QueueScreenCopy(0, 0x1f, 0x20, 1, 0, 0x17);
 }
 
-UnkStruct_0201c520 data_020b4da4;
+MessageWindow gMessageWindow;
 
-void UnkStruct_0201c520::func_0201dcc0() {
-    s32 v2;
-    CG2DCell *v1;
+void MessageWindow::AdvanceAnimations() {
+    s32 i;
+    CG2DCell *cell;
 
-    if (mUnk_13b0 == 0) {
-        mUnk_4b0.AdvanceAnimation();
+    if (mSkipsWaitAnim == FALSE) {
+        mWaitIconCell.AdvanceAnimation();
     }
-    v1 = &mUnk_540[0];
-    v2 = 0;
+    cell = &mIconCells[0];
+    i = 0;
     do {
-        v1->AdvanceAnimation();
-        v2++;
-        v1++;
-    } while (v2 < 4);
-    mUnk_780[0].AdvanceAnimation();
-    mUnk_780[1].AdvanceAnimation();
+        cell->AdvanceAnimation();
+        i++;
+        cell++;
+    } while (i < 4);
+    mButtonCells[0].AdvanceAnimation();
+    mButtonCells[1].AdvanceAnimation();
 }
 
 static inline s32 GetObjCharVramMode() {
     return reg_GX_DISPCNT & 0x300010;
 }
-void UnkStruct_0201c520::func_0201dd18() {
-    OamBuffer *v1;
-    s32 v4;
-    s32 v5;
+void MessageWindow::Draw() {
+    OamBuffer *oamBuffer;
+    s32 i;
+    s32 state;
 
     if (mUnk_8bc.mUnk_04 != 0) {
         mUnk_8bc.func_0201e56c();
         return;
     }
-    if (mUnk_3d4 == 0) {
+    if (mIsOpen == FALSE) {
         return;
     }
-    v1 = gScreenOamBuffers;
-    if (mUnk_8a8 != 0) {
-        mUnk_780[0].DrawToOamBuffer(GetObjCharVramMode(), v1, &mUnk_890);
-        mUnk_780[1].DrawToOamBuffer(GetObjCharVramMode(), v1, &mUnk_898);
+    oamBuffer = gScreenOamBuffers;
+    if (mChoiceState != 0) {
+        mButtonCells[0].DrawToOamBuffer(GetObjCharVramMode(), oamBuffer, &mLeftButtonX);
+        mButtonCells[1].DrawToOamBuffer(GetObjCharVramMode(), oamBuffer, &mRightButtonX);
     }
-    struct Unk020031ac *v2 = &mUnk_760[0];
-    CG2DCell *v3 = &mUnk_540[0];
-    v4 = 0;
-    for (; v4 < 4; v4++) {
-        v3->DrawToOamBuffer(GetObjCharVramMode(), v1, v2);
-        v2++;
-        v3++;
+    struct Unk020031ac *position = &mIconPositions[0];
+    CG2DCell *cell = &mIconCells[0];
+    i = 0;
+    for (; i < 4; i++) {
+        cell->DrawToOamBuffer(GetObjCharVramMode(), oamBuffer, position);
+        position++;
+        cell++;
     }
-    if (mUnk_3bc == 0) {
+    if (mShowsWaitIcon == FALSE) {
         return;
     }
-    v5 = mUnk_3cc;
-    if (v5 != MESSAGE_STATE_WAIT_LINE && v5 != MESSAGE_STATE_WAIT_PAGE) {
-        if (mUnk_3c8 == 0) {
+    state = mMessageState;
+    if (state != MESSAGE_STATE_WAIT_LINE && state != MESSAGE_STATE_WAIT_PAGE) {
+        if (mShowsIconAtEnd == FALSE) {
             return;
         }
-        if (v5 != MESSAGE_STATE_END) {
+        if (state != MESSAGE_STATE_END) {
             return;
         }
     }
-    mUnk_4b0.DrawToOamBuffer(GetObjCharVramMode(), v1, &mUnk_538);
+    mWaitIconCell.DrawToOamBuffer(GetObjCharVramMode(), oamBuffer, &mWaitIconX);
 }
 
-void UnkStruct_0201c520::func_0201de40(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
+void MessageWindow::QueueScreenCopy(s32 srcX, s32 srcY, s32 width, u16 height, u16 destX, u16 destY) {
     s32 type;
     s32 base;
-    s32 h = a4;
-    s32 x = a5;
-    s32 y = a6;
+    s32 rows = height;
+    s32 x = destX;
+    s32 y = destY;
     s32 i;
 
-    switch (mUnk_434) {
+    switch (mBg) {
         case 0:
             type = 8;
             base = (s32) G2_GetBG0ScrPtr();
@@ -731,40 +736,40 @@ void UnkStruct_0201c520::func_0201de40(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u
             base = G2_GetBG3ScrPtr();
             break;
     }
-    for (i = 0; i < h; i++) {
+    for (i = 0; i < rows; i++) {
         NNS_GfdRegisterNewVramTransferTask(type, (y + i << 6) + (x << 1),
-                                           (void *) (base + ((a2 + i << 6) + (a1 * 0x2))), a3 * 2);
+                                           (void *) (base + ((srcY + i << 6) + (srcX * 0x2))), width * 2);
     }
 }
 
-void UnkStruct_0201c520::func_0201df04(u32 a1, s32 a2) {
-    UnkStruct_0201c520 *a0 = this;
-    a0->mUnk_98[0].SetMessageParam(a1, a2);
-    a0->mUnk_98[1].SetMessageParam(a1, a2);
-    a0->mUnk_98[2].SetMessageParam(a1, a2);
+void MessageWindow::SetMessageParam(u32 index, s32 value) {
+    MessageWindow *window = this;
+    window->mPrinters[0].SetMessageParam(index, value);
+    window->mPrinters[1].SetMessageParam(index, value);
+    window->mPrinters[2].SetMessageParam(index, value);
 }
 
-void UnkStruct_0201c520::func_0201df40(s32 a1) {
-    s32 v1;
-    s32 v2;
+void MessageWindow::func_0201df40(s32 a1) {
+    s32 isOpen;
+    s32 isBusy;
 
-    v1 = mUnk_3d4;
-    if (v1 != 0 || (v2 = mUnk_8bc.mUnk_04) != 0) {
+    isOpen = mIsOpen;
+    if (isOpen != 0 || (isBusy = mUnk_8bc.mUnk_04) != 0) {
         return;
     }
     mUnk_8bc.func_0201e5cc(a1);
 }
 
-s32 UnkStruct_0201c520::func_0201df68() {
+s32 MessageWindow::func_0201df68() {
     return mUnk_8bc.mUnk_08;
 }
 
-void UnkStruct_0201c520::func_0201df70() {
-    s32 v1;
+void MessageWindow::func_0201df70() {
+    s32 bgNumber;
 
     mUnk_8bc.func_0201e620();
-    v1 = mUnk_434;
-    switch (v1) {
+    bgNumber = mBg;
+    switch (bgNumber) {
         case 0:
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 2, 0x1d, 2);
             break;
@@ -781,104 +786,104 @@ void UnkStruct_0201c520::func_0201df70() {
     WindowCharInit();
 }
 
-void UnkStruct_0201c520::LoadYesNoButton() {
-    s32 v1 __attribute__((aligned(4)));
-    struct ObjFiles *v2;
-    s32 v3;
-    UnkStruct_0201c520 *v4;
+void MessageWindow::LoadYesNoButton() {
+    s32 isAsync __attribute__((aligned(4)));
+    struct ObjFiles *files;
+    s32 i;
+    MessageWindow *shiftedWindow;
 
-    mUnk_438.UnloadCellFile();
-    mUnk_438.UnloadAnimFile();
-    v1 = gBinaryFileLoadManage->mIsAsync;
+    mObjFiles.UnloadCellFile();
+    mObjFiles.UnloadAnimFile();
+    isAsync = gBinaryFileLoadManage->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x4a8, __FUNCTION__);
-    LoadBinaryFile(&mUnk_438.mCharFile, 0x1000165);
-    LoadBinaryFile(&mUnk_438.mPaletteFile, 0x1000166);
+    LoadBinaryFile(&mObjFiles.mCharFile, 0x1000165);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x1000166);
     DC_StoreAll();
-    mUnk_438.UploadChars(0, 0, 0, 0);
-    mUnk_438.UploadPalette(0, 0, 0, 0x60);
-    mUnk_438.UnloadCharFile();
-    mUnk_438.UnloadPaletteFile();
-    LoadBinaryFile(&mUnk_438.mCellFile, 0x1000167);
-    LoadBinaryFile(&mUnk_438.mAnimFile, 0x1000168);
-    v2 = &mUnk_438;
-    mUnk_4b0.mFiles = v2;
-    v3 = 0;
-    v4 = this;
+    mObjFiles.UploadChars(0, 0, 0, 0);
+    mObjFiles.UploadPalette(0, 0, 0, 0x60);
+    mObjFiles.UnloadCharFile();
+    mObjFiles.UnloadPaletteFile();
+    LoadBinaryFile(&mObjFiles.mCellFile, 0x1000167);
+    LoadBinaryFile(&mObjFiles.mAnimFile, 0x1000168);
+    files = &mObjFiles;
+    mWaitIconCell.mFiles = files;
+    i = 0;
+    shiftedWindow = this;
     do {
-        v3++;
-        v4->mUnk_540[0].mFiles = v2;
-        v4 = (UnkStruct_0201c520 *) ((struct CG2DCell *) v4 + 1);
-    } while (v3 < 4);
-    mUnk_780[0].mFiles = v2;
-    mUnk_780[1].mFiles = v2;
-    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0x4c5, __FUNCTION__);
-    mUnk_13b0 = 0;
+        i++;
+        shiftedWindow->mIconCells[0].mFiles = files;
+        shiftedWindow = (MessageWindow *) ((struct CG2DCell *) shiftedWindow + 1);
+    } while (i < 4);
+    mButtonCells[0].mFiles = files;
+    mButtonCells[1].mFiles = files;
+    gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0x4c5, __FUNCTION__);
+    mSkipsWaitAnim = FALSE;
 }
 
-void UnkStruct_0201c520::LoadReleaseButton() {
-    s32 v1 __attribute__((aligned(4)));
-    struct ObjFiles *v2;
-    s32 v3;
-    UnkStruct_0201c520 *v4;
+void MessageWindow::LoadReleaseButton() {
+    s32 isAsync __attribute__((aligned(4)));
+    struct ObjFiles *files;
+    s32 i;
+    MessageWindow *shiftedWindow;
 
-    mUnk_438.UnloadCellFile();
-    mUnk_438.UnloadAnimFile();
-    v1 = gBinaryFileLoadManage->mIsAsync;
+    mObjFiles.UnloadCellFile();
+    mObjFiles.UnloadAnimFile();
+    isAsync = gBinaryFileLoadManage->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x4d6, __FUNCTION__);
-    LoadBinaryFile(&mUnk_438.mCharFile, 0x1000169);
-    LoadBinaryFile(&mUnk_438.mPaletteFile, 0x100016a);
+    LoadBinaryFile(&mObjFiles.mCharFile, 0x1000169);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x100016a);
     DC_StoreAll();
-    mUnk_438.UploadChars(0, 0, 0, 0);
-    mUnk_438.UploadPalette(0, 0, 0, 0x60);
-    mUnk_438.UnloadCharFile();
-    mUnk_438.UnloadPaletteFile();
-    LoadBinaryFile(&mUnk_438.mCellFile, 0x100016b);
-    LoadBinaryFile(&mUnk_438.mAnimFile, 0x100016c);
-    v2 = &mUnk_438;
-    mUnk_4b0.mFiles = v2;
-    v3 = 0;
-    v4 = this;
+    mObjFiles.UploadChars(0, 0, 0, 0);
+    mObjFiles.UploadPalette(0, 0, 0, 0x60);
+    mObjFiles.UnloadCharFile();
+    mObjFiles.UnloadPaletteFile();
+    LoadBinaryFile(&mObjFiles.mCellFile, 0x100016b);
+    LoadBinaryFile(&mObjFiles.mAnimFile, 0x100016c);
+    files = &mObjFiles;
+    mWaitIconCell.mFiles = files;
+    i = 0;
+    shiftedWindow = this;
     do {
-        v3++;
-        v4->mUnk_540[0].mFiles = v2;
-        v4 = (UnkStruct_0201c520 *) ((struct CG2DCell *) v4 + 1);
-    } while (v3 < 4);
-    mUnk_780[0].mFiles = v2;
-    mUnk_780[1].mFiles = v2;
-    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0x4f2, __FUNCTION__);
-    mUnk_13b0 = 1;
+        i++;
+        shiftedWindow->mIconCells[0].mFiles = files;
+        shiftedWindow = (MessageWindow *) ((struct CG2DCell *) shiftedWindow + 1);
+    } while (i < 4);
+    mButtonCells[0].mFiles = files;
+    mButtonCells[1].mFiles = files;
+    gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0x4f2, __FUNCTION__);
+    mSkipsWaitAnim = TRUE;
 }
 
-void UnkStruct_0201c520::LoadSaveButton() {
-    s32 v1 __attribute__((aligned(4)));
-    struct ObjFiles *v2;
-    s32 v3;
-    UnkStruct_0201c520 *v4;
+void MessageWindow::LoadSaveButton() {
+    s32 isAsync __attribute__((aligned(4)));
+    struct ObjFiles *files;
+    s32 i;
+    MessageWindow *shiftedWindow;
 
-    mUnk_438.UnloadCellFile();
-    mUnk_438.UnloadAnimFile();
-    v1 = gBinaryFileLoadManage->mIsAsync;
+    mObjFiles.UnloadCellFile();
+    mObjFiles.UnloadAnimFile();
+    isAsync = gBinaryFileLoadManage->mIsAsync;
     gBinaryFileLoadManage->SetAsync(0, "MessageWindow.cpp", 0x503, __FUNCTION__);
-    LoadBinaryFile(&mUnk_438, 0x1905);
-    LoadBinaryFile(&mUnk_438.mPaletteFile, 0x1906);
+    LoadBinaryFile(&mObjFiles, 0x1905);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x1906);
     DC_StoreAll();
-    mUnk_438.UploadChars(0, 0, 0, 0);
-    mUnk_438.UploadPalette(0, 0, 0, 0x60);
-    mUnk_438.UnloadCharFile();
-    mUnk_438.UnloadPaletteFile();
-    LoadBinaryFile(&mUnk_438.mCellFile, 0x1907);
-    LoadBinaryFile(&mUnk_438.mAnimFile, 0x1908);
-    v2 = &mUnk_438;
-    mUnk_4b0.mFiles = v2;
-    v3 = 0;
-    v4 = this;
+    mObjFiles.UploadChars(0, 0, 0, 0);
+    mObjFiles.UploadPalette(0, 0, 0, 0x60);
+    mObjFiles.UnloadCharFile();
+    mObjFiles.UnloadPaletteFile();
+    LoadBinaryFile(&mObjFiles.mCellFile, 0x1907);
+    LoadBinaryFile(&mObjFiles.mAnimFile, 0x1908);
+    files = &mObjFiles;
+    mWaitIconCell.mFiles = files;
+    i = 0;
+    shiftedWindow = this;
     do {
-        v3++;
-        v4->mUnk_540[0].mFiles = v2;
-        v4 = (UnkStruct_0201c520 *) ((struct CG2DCell *) v4 + 1);
-    } while (v3 < 4);
-    mUnk_780[0].mFiles = v2;
-    mUnk_780[1].mFiles = v2;
-    gBinaryFileLoadManage->SetAsync(v1, "MessageWindow.cpp", 0x520, __FUNCTION__);
-    mUnk_13b0 = 1;
+        i++;
+        shiftedWindow->mIconCells[0].mFiles = files;
+        shiftedWindow = (MessageWindow *) ((struct CG2DCell *) shiftedWindow + 1);
+    } while (i < 4);
+    mButtonCells[0].mFiles = files;
+    mButtonCells[1].mFiles = files;
+    gBinaryFileLoadManage->SetAsync(isAsync, "MessageWindow.cpp", 0x520, __FUNCTION__);
+    mSkipsWaitAnim = TRUE;
 }

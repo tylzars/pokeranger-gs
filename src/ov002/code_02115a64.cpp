@@ -61,7 +61,7 @@ static inline s32 func_ov002_02115b1c_inline(Vec3 *a0) {
 
 s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CCommuDataManager *a2) {
     s32 v1;
-    class UnkStruct_0201c520 *v3;
+    class MessageWindow *v3;
     CFieldPlayer *v2;
     s32 v5;
     s32 *v4;
@@ -72,7 +72,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
     }
     v5 = 0xffefcfff;
     a1->mUnk_1f64 = v5;
-    v3 = &data_020b4da4;
+    v3 = &gMessageWindow;
     v2 = a1->func_v11(v5 >> 0x15);
     a1->mUnk_b0.mUnk_14 = a1->func_v11(-1);
     v4 = &data_020b874c.mUnk_117c;
@@ -85,7 +85,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
         v2->func_ov002_021005e0();
         if (v1) {
             mUnk_98 = 3;
-            v3->func_0201cccc(0x1000112, 0xa, 0, 1, 1, 1, 1, 0);
+            v3->StartMessage(0x1000112, 0xa, 0, 1, 1, 1, 1, 0);
             return 0;
         }
     }
@@ -96,7 +96,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
                 mUnk_98 = 1;
                 mUnk_9c = a2->func_v17();
                 *v4 = 1;
-                v3->func_0201cccc(0x1000112, 9, 0, 1, 1, 1, 1, 0);
+                v3->StartMessage(0x1000112, 9, 0, 1, 1, 1, 1, 0);
             }
             return 0;
         }
@@ -111,22 +111,22 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
 
 s32 CCommuWaitingRoomState::func_ov002_02115d40(CFieldContext *a1, CCommuDataManager *a2) {
     s32 v1;
-    class UnkStruct_0201c520 *v2;
+    class MessageWindow *v2;
     s32 v3;
 
     v1 = a2->func_v29();
-    v2 = &data_020b4da4;
+    v2 = &gMessageWindow;
     (a1->func_v11(-1))->func_ov002_021005e0();
     v3 = func_ov002_0211635c((CCommuContext *) a1);
     if (mUnk_9c != a2->func_v17() || v3 == 0) {
         data_020b874c.mUnk_117c = 0;
         mUnk_98 = 0;
-        data_020b4da4.func_0201cec8();
+        gMessageWindow.CloseMessageWindow();
         return 0;
     }
-    if (v2->func_0201ceac() == 0 && v2->func_0201cfa4() == 0) {
-        v2->func_0201cec8();
-        if (v2->func_0201d5ac() == 1) {
+    if (v2->IsMessageActive() == 0 && v2->UpdateChoice() == 0) {
+        v2->CloseMessageWindow();
+        if (v2->GetChoice() == MESSAGE_CHOICE_LEFT) {
             data_020b874c.mUnk_1180[v1] = 1;
             mUnk_98 = 4;
             data_020b874c.mUnk_1198 = a2->func_v17();
@@ -150,13 +150,13 @@ s32 CCommuWaitingRoomState::func_ov002_02115e64(CFieldContext *a1, CCommuDataMan
     v2 = data_020b874c.mUnk_1180;
     if (*v2) {
         data_020b874c.mUnk_1198 = a2->func_v17();
-        data_020b4da4.func_0201cec8();
+        gMessageWindow.CloseMessageWindow();
         v2[v1] = 1;
         func_ov002_02116240(6);
         return 1;
     }
     if (!data_020b874c.mUnk_117c) {
-        data_020b4da4.func_0201cec8();
+        gMessageWindow.CloseMessageWindow();
         mUnk_98 = 0;
     }
     return 0;
@@ -179,10 +179,10 @@ s32 CCommuWaitingRoomState::func_ov002_02115f34(void *a1, CCommuDataManager *a2)
 
 s32 CCommuWaitingRoomState::func_ov002_02115fa8(CFieldContext *a1) {
     (a1->func_v11(-1))->func_ov002_021005e0();
-    if (data_020b4da4.func_0201ceac() != 0) {
+    if (gMessageWindow.IsMessageActive() != 0) {
         return 0;
     }
-    data_020b4da4.func_0201cec8();
+    gMessageWindow.CloseMessageWindow();
     func_ov002_02116240(0x2d);
     return 1;
 }
@@ -245,8 +245,8 @@ s32 CCommuWaitingRoomState::func_ov002_02116170(CCommuDataManager *a1) {
         v1 = 1;
     }
     if (v1 != 0) {
-        data_020b4da4.func_0201cec8();
-        data_020b4da4.func_0201cccc(0x1000112, 0x17, 0, 1, 1, 1, 1, 0);
+        gMessageWindow.CloseMessageWindow();
+        gMessageWindow.StartMessage(0x1000112, 0x17, 0, 1, 1, 1, 1, 0);
         mUnk_98 = 6;
         return 1;
     }

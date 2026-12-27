@@ -96,12 +96,12 @@ void CFieldTeleportState::func_v0(CFieldContext *a1) {
     s32 v6;
 
     mUnk_08 = 0;
-    UnkStruct_0201c520 *d = &data_020b4da4;
+    MessageWindow *d = &gMessageWindow;
     a1->mUnk_1f64 = 0xcbaff;
     v1 = (CFieldPokemon *) a1->mUnk_1f1c;
     mUnk_58 = v1;
     v1->func_ov002_020f7764(0x7fca, -1);
-    d->func_0201df04(0, ((CFieldPokemon *) a1->mUnk_1f1c)->mUnk_838->mUnk_2e);
+    d->SetMessageParam(0, ((CFieldPokemon *) a1->mUnk_1f1c)->mUnk_838->mUnk_2e);
     if ((u16) (a1->mUnk_22b8 + 0xfffe) <= 1) {
         v2 = func_ov002_020e4224(((u8 *) data_020b7954.func_0203f478(a1->mUnk_1f30))[1]);
         if (v2 != 0) {
@@ -116,10 +116,10 @@ void CFieldTeleportState::func_v0(CFieldContext *a1) {
         mUnk_60 = 0;
     }
     if (mUnk_5c >= 0) {
-        d->func_0201cccc(0x100010e, 0x16, 0, 1, 0, 1, 1, 0);
+        d->StartMessage(0x100010e, 0x16, 0, 1, 0, 1, 1, 0);
         mUnk_04 = 1;
     } else {
-        d->func_0201cccc(0x100010e, 0x11, 0, 1, 0, 1, 1, 0);
+        d->StartMessage(0x100010e, 0x11, 0, 1, 0, 1, 1, 0);
         mUnk_04 = 0;
     }
     data_020bd32c.func_0205c4b0(0, (s16) mUnk_58->mUnk_85c);
@@ -194,31 +194,31 @@ static inline void func_ov002_020e457c_inline8(UnkStruct_020b61b0 *a, s32 b, s32
 }
 
 void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
-    UnkStruct_0201c520 *p = &data_020b4da4;
+    MessageWindow *p = &gMessageWindow;
     UnkStruct_020b61b0 *q = &data_020b61b0;
 
     switch (mUnk_04) {
         case 0:
-            if (p->func_0201ceac() != 0) {
+            if (p->IsMessageActive() != 0) {
                 return;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_04 = 21;
             mUnk_58->mDrawImp.ClearOutline();
             break;
         case 1:
-            if (p->func_0201ceac() != 0) {
+            if (p->IsMessageActive() != 0) {
                 return;
             }
-            if (p->func_0201cfa4() != 0) {
+            if (p->UpdateChoice() != 0) {
                 return;
             }
-            if (p->func_0201d5ac() == 1) {
+            if (p->GetChoice() == MESSAGE_CHOICE_LEFT) {
                 mUnk_04 = 2;
             } else {
                 mUnk_04 = 21;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_58->mDrawImp.ClearOutline();
             break;
         case 2:
@@ -464,14 +464,14 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 18;
             break;
         case 18:
-            data_020b4da4.func_0201cccc(0x100010e, 0x19, 0, 1, 0, 1, 1, 0);
+            gMessageWindow.StartMessage(0x100010e, 0x19, 0, 1, 0, 1, 1, 0);
             mUnk_04 = 19;
             break;
         case 19:
-            if (p->func_0201ceac() != 0) {
+            if (p->IsMessageActive() != 0) {
                 return;
             }
-            p->func_0201cec8();
+            p->CloseMessageWindow();
             mUnk_54->func_v22(a->mUnk_b0.mUnk_70);
             mUnk_58->func_ov002_020fa110();
             mUnk_04 = 20;

@@ -68,7 +68,7 @@ void CDownloadMissionEndScene::LoadResource() {
     mUnk_4230[1] = data_020bd32c.func_0205c3a4_inline()->mUnk_18cd;
     mUnk_4230[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_18ce;
     mUnk_4234 = data_020bd32c.func_0205c3a4_inline()->mUnk_32 - 0x2d;
-    data_020b4da4.Init(1, 0, 1);
+    gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
     data_020b617c.func_02021c8c();
@@ -91,7 +91,7 @@ void CDownloadMissionEndScene::LoadResource() {
 }
 
 void CDownloadMissionEndScene::ReleaseResource() {
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
     gMessageFiles.UnloadAll();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
@@ -102,9 +102,9 @@ static inline struct Unk020bd320A *func_ov032_020d0d84_inline() {
 }
 
 s32 CDownloadMissionEndScene::func_v2() {
-    UnkStruct_0201c520 *v1 = &data_020b4da4;
+    MessageWindow *v1 = &gMessageWindow;
 
-    v1->func_0201d5b4();
+    v1->Update();
     switch (mUnk_10) {
         case 0:
             func_020227d8()->func_02022a04(0);
@@ -202,19 +202,19 @@ s32 CDownloadMissionEndScene::func_v2() {
             }
             break;
         case 6:
-            v1->func_0201cccc(0x0100010e, 0x3e, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x0100010e, 0x3e, 0, 1, 0, 1, 1, 0);
             data_020b61b0.func_020224f0(0, 5, 0);
             data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 7;
             break;
         case 7:
-            if (v1->func_0201ceac() == 0) {
-                v1->func_0201cec8();
+            if (v1->IsMessageActive() == 0) {
+                v1->CloseMessageWindow();
                 mUnk_10 = 10;
             }
             break;
         case 8:
-            v1->func_0201cccc(0x010000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x010000e8, 0xd, 0, 1, 0, 1, 1, 0);
             data_020b61b0.func_020224f0(0, 5, 0);
             data_020b61b0.func_020224f0(1, 5, 0);
             mUnk_10 = 9;
@@ -236,11 +236,11 @@ s32 CDownloadMissionEndScene::func_v2() {
 }
 
 void CDownloadMissionEndScene::func_v3() {
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
 }
 
 void CDownloadMissionEndScene::func_v7(s32 a1) {
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
 }
 
 void CDownloadMissionEndScene::InitGraphics() {

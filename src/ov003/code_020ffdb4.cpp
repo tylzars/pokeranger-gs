@@ -115,7 +115,7 @@ void CSkyScene::LoadResource() {
     mUnk_14 = &data_ov003_02123158;
     mUnk_10 = mUnk_14->func_v6(1);
     mUnk_14->mUnk_e40 = 1;
-    data_020b4da4.Init(2, 0, 1);
+    gMessageWindow.Init(2, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
     func_ov003_02100078();
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
@@ -138,11 +138,11 @@ void CSkyScene::ReleaseResource() {
     mUnk_14 = 0;
     func_0206515c();
     data_020b617c.func_02021c30(0x14);
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
 }
 
 s32 CSkyScene::func_v2() {
-    data_020b4da4.func_0201d5b4();
+    gMessageWindow.Update();
     func_ov003_02100174(mUnk_14, 0);
 }
 
@@ -196,7 +196,7 @@ s32 CSkyScene::func_ov003_02100174(CSkyContext *a1, s32 a2) {
 
 void CSkyScene::func_v3() {
     func_ov003_0210029c();
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
 }
 
 void CSkyScene::func_ov003_0210029c() {
@@ -224,7 +224,7 @@ void CSkyScene::func_v4() {
 }
 
 void CSkyScene::func_v7(s32 a1) {
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
     if (mUnk_14 != 0) {
         mUnk_14->func_v4();
     }

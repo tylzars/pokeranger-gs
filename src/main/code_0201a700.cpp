@@ -2,28 +2,28 @@
 
 CMenuComponent::CMenuComponent() {
     mVisible = 0;
-    mMenu = 0;
-    mManager = 0;
+    mMenu = NULL;
+    mManager = NULL;
 }
 
 CMenuComponent::~CMenuComponent() {}
 
-s32 CMenuComponent::Contains(struct Unk020031ac *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+BOOL CMenuComponent::Contains(struct Unk020031ac *point) {
+    s32 left;
+    s32 pointX;
+    s32 top;
+    s32 pointY;
 
-    v1 = mX;
-    v2 = a1->mUnk_00;
-    if (v2 >= v1 && v2 < v1 + mWidth) {
-        v3 = mY;
-        v4 = a1->mUnk_04;
-        if (v4 >= v3 && v4 < v3 + mHeight) {
-            return 1;
+    left = mX;
+    pointX = point->mUnk_00;
+    if (pointX >= left && pointX < left + mWidth) {
+        top = mY;
+        pointY = point->mUnk_04;
+        if (pointY >= top && pointY < top + mHeight) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void CMenuComponent::func_v5() {}
+void CMenuComponent::NopMenuComponent() {}

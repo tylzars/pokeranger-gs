@@ -170,7 +170,7 @@ void CStylerCustomScene::InitGraphics() {
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
     GXS_SetVisiblePlane(0x1d);
-    data_020b4da4.Init(0, 1, 1);
+    gMessageWindow.Init(0, 1, 1);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
     gBinaryFileLoadManage->SetAsync(v1, "StylerCustomScene.cpp", 0xf5, __FUNCTION__);
@@ -226,7 +226,7 @@ void CStylerCustomScene::LoadResource() {
 void CStylerCustomScene::ReleaseResource() {
     mUnk_30.Release();
     mUnk_23bc->UnloadAll();
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
 }
 
 s32 CStylerCustomScene::func_v2() {
@@ -280,14 +280,14 @@ s32 CStylerCustomScene::func_v2() {
 
 void CStylerCustomScene::func_v3() {
     mUnk_30.Draw();
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
 }
 
 void CStylerCustomScene::func_v5() {}
 
 void CStylerCustomScene::func_v7(s32 a1) {
     mUnk_30.ArrangeText();
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
 }
 
 void CStylerCustomScene::func_ov018_020d0a68() {
@@ -1271,7 +1271,7 @@ void CStylerCustomScene::func_ov018_020d3fcc() {
 }
 
 void CStylerCustomScene::func_ov018_020d3ff0() {
-    data_020b4da4.func_0201d5b4();
+    gMessageWindow.Update();
     mUnk_2458 = 0;
     switch (mUnk_242c) {
         case 0:
@@ -1285,17 +1285,17 @@ void CStylerCustomScene::func_ov018_020d3ff0() {
             return;
         case 1:
             if (mUnk_2434 == 0) {
-                data_020b4da4.func_0201cccc(0x100003e, 1, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x100003e, 1, 0, 1, 0, 0, 1, 0);
                 mUnk_2434 = 1;
                 mUnk_30.SetButtonVisible(0, 0x45, 1);
                 mUnk_30.SetComponentPosition(0, 0x45, 122, 18);
                 mUnk_30.SetButtonAnimation(0, 0x45, 3);
                 return;
             }
-            if (data_020b4da4.func_0201ceac() != 0) {
+            if (gMessageWindow.IsMessageActive() != 0) {
                 return;
             }
-            data_020b4da4.func_0201cec8();
+            gMessageWindow.CloseMessageWindow();
             mUnk_2434 = 0;
             mUnk_242c = 2;
             mUnk_2430 = 0;
@@ -1311,16 +1311,16 @@ void CStylerCustomScene::func_ov018_020d3ff0() {
             return;
         case 3:
             if (mUnk_2434 == 0) {
-                data_020b4da4.func_0201cccc(0x100003e, 2, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x100003e, 2, 0, 1, 0, 0, 1, 0);
                 mUnk_2434 = 1;
                 mUnk_30.SetComponentPosition(0, 0x45, 208, 32);
                 mUnk_30.SetButtonAnimation(0, 0x45, 3);
                 return;
             }
-            if (data_020b4da4.func_0201ceac() != 0) {
+            if (gMessageWindow.IsMessageActive() != 0) {
                 return;
             }
-            data_020b4da4.func_0201cec8();
+            gMessageWindow.CloseMessageWindow();
             mUnk_2434 = 0;
             mUnk_242c = 4;
             mUnk_2430 = 0;
@@ -1401,17 +1401,17 @@ void CStylerCustomScene::func_ov018_020d3ff0() {
             break;
         case 5:
             if (mUnk_2434 == 0) {
-                data_020b4da4.func_0201cccc(0x100003e, 3, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x100003e, 3, 0, 1, 0, 0, 1, 0);
                 mUnk_2434 = 1;
                 mUnk_30.SetButtonVisible(0, 0x45, 1);
                 mUnk_30.SetComponentPosition(0, 0x45, 237, 32);
                 mUnk_30.SetButtonAnimation(0, 0x45, 3);
                 return;
             }
-            if (data_020b4da4.func_0201ceac() != 0) {
+            if (gMessageWindow.IsMessageActive() != 0) {
                 return;
             }
-            data_020b4da4.func_0201cec8();
+            gMessageWindow.CloseMessageWindow();
             mUnk_2434 = 0;
             mUnk_242c = 6;
             mUnk_2430 = 0;
@@ -1490,14 +1490,14 @@ void CStylerCustomScene::func_ov018_020d3ff0() {
             break;
         case 7:
             if (mUnk_2434 == 0) {
-                data_020b4da4.func_0201cccc(0x100003e, 4, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x100003e, 4, 0, 1, 0, 0, 1, 0);
                 mUnk_2434 = 1;
                 return;
             }
-            if (data_020b4da4.func_0201ceac() != 0) {
+            if (gMessageWindow.IsMessageActive() != 0) {
                 return;
             }
-            data_020b4da4.func_0201cec8();
+            gMessageWindow.CloseMessageWindow();
             mUnk_2434 = 0;
             mUnk_242c = 8;
             mUnk_2430 = 0;
@@ -1688,14 +1688,14 @@ void CStylerCustomScene::func_ov018_020d3ff0() {
             break;
         case 11:
             if (mUnk_2434 == 0) {
-                data_020b4da4.func_0201cccc(0x100003e, 5, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x100003e, 5, 0, 1, 0, 0, 1, 0);
                 mUnk_2434 = 1;
                 return;
             }
-            if (data_020b4da4.func_0201ceac() != 0) {
+            if (gMessageWindow.IsMessageActive() != 0) {
                 return;
             }
-            data_020b4da4.func_0201cec8();
+            gMessageWindow.CloseMessageWindow();
             mUnk_2434 = 0;
             mUnk_242c = 12;
             mUnk_2430 = 0;

@@ -135,7 +135,7 @@ void CReleaseScene::InitGraphics() {
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     gRenderer.Init();
-    data_020b4da4.Init(1, 1, 1);
+    gMessageWindow.Init(1, 1, 1);
     gDisplaySystem.EnableDisplays();
     func_0205f6dc(&mUnk_23ec);
 }
@@ -166,9 +166,9 @@ void CReleaseScene::LoadResource() {
     func_ov002_0211734c();
     func_ov002_02117a58();
     if (mUnk_1c > 0) {
-        data_020b4da4.func_0201cccc(0x10000e3, 1, 0, 1, 0, 0, 1, 0);
+        gMessageWindow.StartMessage(0x10000e3, 1, 0, 1, 0, 0, 1, 0);
     } else {
-        data_020b4da4.func_0201cccc(0x10000e3, 3, 0, 1, 0, 0, 1, 0);
+        gMessageWindow.StartMessage(0x10000e3, 3, 0, 1, 0, 0, 1, 0);
     }
     for (s32 v3 = 0; v3 < 8; v3++) {
         v4 = data_020bd32c.func_0205cc5c(v3, -1);
@@ -198,7 +198,7 @@ void CReleaseScene::ReleaseResource() {
     mUnk_25e8.ReleaseActors();
     mUnk_257c.Release();
     data_020b7b38.func_02041adc();
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
     mUnk_64.Release();
     func_02060010(&mUnk_23ec);
     gMessageFiles.UnloadAll();
@@ -214,7 +214,7 @@ s32 CReleaseScene::func_v2() {
     if (mUnk_10 == 0 && data_020b61b0.func_02022664(0)) {
         data_020bd31c->func_v0(1);
         mUnk_64.Update(0x1000);
-        data_020b4da4.func_0201d5b4();
+        gMessageWindow.Update();
         mUnk_25e8.func_v6(1);
         return -2;
     }
@@ -222,7 +222,7 @@ s32 CReleaseScene::func_v2() {
     mUnk_64.Update(0x1000);
     mUnk_23ec.func_0206003c();
     func_ov002_02117d90();
-    data_020b4da4.func_0201d5b4();
+    gMessageWindow.Update();
     mUnk_25e8.func_v6(1);
     if (mUnk_10 == 0) {
         if (func_ov002_0211791c()) {
@@ -245,7 +245,7 @@ s32 CReleaseScene::func_v2() {
             s32 b = data_020bd32c.func_0205c3a4_inline4();
             s32 c = data_020bd32c.func_0205d7a0();
             if (a == 1 && b < c) {
-                data_020b4da4.func_0201cccc(0x010000e3, 2, 0, 1, 0, 0, 1, 0);
+                gMessageWindow.StartMessage(0x010000e3, 2, 0, 1, 0, 0, 1, 0);
                 mUnk_10 = 2;
             } else {
                 mUnk_10 = 3;
@@ -254,9 +254,9 @@ s32 CReleaseScene::func_v2() {
             func_ov002_021175d4();
         }
     }
-    if (mUnk_10 == 2 && !data_020b4da4.func_0201ceac() && !data_020b4da4.func_0201cfa4()) {
-        if (data_020b4da4.func_0201d5ac() == 1) {
-            data_020b4da4.func_0201cec8();
+    if (mUnk_10 == 2 && !gMessageWindow.IsMessageActive() && !gMessageWindow.UpdateChoice()) {
+        if (gMessageWindow.GetChoice() == MESSAGE_CHOICE_LEFT) {
+            gMessageWindow.CloseMessageWindow();
             data_020bd31c->func_ov002_02116a40_inline();
             s32 a = data_020bd32c.func_0205c3a4_inline4();
             s32 b = data_020bd32c.func_0205d7a0();
@@ -307,7 +307,7 @@ s32 CReleaseScene::func_v2() {
         mUnk_25fc[16].mUnk_00->Disable();
         mUnk_10 = 4;
         if (mUnk_20 > 1) {
-            data_020b4da4.func_0201cccc(0x010000e3, 5, 0, 1, 0, 0, 1, 0);
+            gMessageWindow.StartMessage(0x010000e3, 5, 0, 1, 0, 0, 1, 0);
         } else {
             u16 a = 0;
             for (s32 i = 0; i < mUnk_18; i++) {
@@ -316,8 +316,8 @@ s32 CReleaseScene::func_v2() {
                     break;
                 }
             }
-            data_020b4da4.func_0201df04(0, a);
-            data_020b4da4.func_0201cccc(0x010000e3, 4, 0, 1, 0, 0, 1, 0);
+            gMessageWindow.SetMessageParam(0, a);
+            gMessageWindow.StartMessage(0x010000e3, 4, 0, 1, 0, 0, 1, 0);
         }
     }
     if (mUnk_10 == 4) {
@@ -361,7 +361,7 @@ void CReleaseScene::func_v3() {
     CActorManage *v1;
 
     mUnk_64.Draw();
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
     gRenderer.Reset();
     G3X_Reset();
     gRenderer.SetupMatrices();
@@ -382,7 +382,7 @@ void CReleaseScene::func_v5() {
 
 void CReleaseScene::func_v7(s32 a1) {
     mUnk_64.ArrangeText();
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
 }
 
 void CReleaseScene::func_ov002_021172d0() {
@@ -512,7 +512,7 @@ void CReleaseScene::func_ov002_021175d4() {
         s32 v9 = v7 + 0x40;
 
         if (v2 > v6 && v2 < v8 && v4 > v7 && v4 < v9) {
-            data_020b4da4.func_0201cec8();
+            gMessageWindow.CloseMessageWindow();
             if (mUnk_24[v3] == 0) {
                 mUnk_20++;
                 func_ov002_021175d4_inline(this, mUnk_1c - mUnk_20);
@@ -1202,21 +1202,21 @@ s32 func_ov002_02118c3c(s32 *a0) {
 }
 
 s32 func_ov002_02118cac(struct Unk020031ac *a0) {
-    data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
+    gMessageWindow.SetName(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_02118cc8(struct Unkov002_02119644 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
     return 0;
 }
 
 s32 func_ov002_02118d04(struct Unkov002_02119644 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
     return 0;
 }
 
 s32 func_ov002_02118d44(struct Unkov002_02119644 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
     return 0;
 }

@@ -97,7 +97,7 @@ public:
     s32 func_ov002_0210aa40(struct Unkov026_020d7d48 *a1, s32 a2);
 
     /* 0008 */ MenuManager mUnk_08;
-    /* 2390 */ struct Unk0201b440 mUnk_2390;
+    /* 2390 */ struct ScreenCopy mUnk_2390;
     /* 23a4 */ s32 mUnk_23a4;
     /* 23a8 */ struct ObjFiles *mUnk_23a8;
     /* 23ac */ struct ObjFiles *mUnk_23ac;

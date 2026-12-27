@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-class UnkStruct_0201c520;
+class MessageWindow;

@@ -199,7 +199,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     gMessageFiles.FindOrLoad(0x1000001);
     gMessageFiles.FindOrLoad(0x10000e4);
     if (func_ov003_020d40cc() != 0) {
-        data_020b4da4.Init(1, 2, 1);
+        gMessageWindow.Init(1, 2, 1);
     } else {
         struct Unkov003_020f8eacT *v7 = new Unkov003_020f8eacT;
         mUnk_54 = v7;
@@ -424,7 +424,7 @@ void CCaptureContext::Term() {
         mUnk_08->func_v4();
         mUnk_08 = 0;
         ((CTutorialManage *) &data_020c15a8)->ReleaseActors();
-        data_020b4da4.func_0201da34();
+        gMessageWindow.ReleaseMessageWindow();
         data_020bd444.func_0205f410();
     } else {
         v2 = mUnk_54;
@@ -511,7 +511,7 @@ static inline CCapturePlayer *func_ov003_020d2a64_inline(Unkov003_020e45d8 *a) {
 void CCaptureContext::func_ov003_020d2a64(s32 a1) {
     if (func_ov003_020d40cc()) {
         ((CTutorialManage *) &data_020c15a8)->func_v6(a1);
-        data_020b4da4.func_0201d5b4();
+        gMessageWindow.Update();
         mUnk_08->func_v5();
     } else {
         func_ov003_020d3208(a1);
@@ -818,7 +818,7 @@ void CCaptureContext::func_v7() {
 
     if (func_ov003_020d40cc()) {
         mUnk_08->func_v8();
-        data_020b4da4.func_0201d6b4();
+        gMessageWindow.ArrangeText();
         data_ov003_0211e4a4.UpdateRequests();
     }
     data_ov003_0211e4dc.UpdateRequests();
@@ -849,7 +849,7 @@ void CCaptureContext::func_v8() {
 
     if (func_ov003_020d40cc()) {
         ((CTutorialManage *) &data_020c15a8)->func_v3();
-        data_020b4da4.func_0201dd18();
+        gMessageWindow.Draw();
     }
     v1 = mUnk_20;
     if (v1 == 0) {

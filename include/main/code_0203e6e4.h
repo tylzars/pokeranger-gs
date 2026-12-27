@@ -434,7 +434,7 @@ public:
 
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ s32 mUnk_23cc;
-    /* 23d0 */ struct Unk0201b440 mUnk_23d0;
+    /* 23d0 */ struct ScreenCopy mUnk_23d0;
     /* 23e4 */ CDoubleDigitCounter mUnk_23e4;
     /* 23fc */ CDoubleDigitCounter mUnk_23fc;
 };
@@ -809,7 +809,7 @@ public:
 
     /* 004 */ MenuManager *mUnk_04;
     /* 008 */ class MessageFiles *mUnk_08;
-    /* 00c */ struct Unk0201b440 mUnk_0c;
+    /* 00c */ struct ScreenCopy mUnk_0c;
     /* 020 */ struct Unkov026_020de35cX mUnk_20;
     /* 060 */ s32 mUnk_60[3];
     /* 06c */ s32 mUnk_6c;
@@ -1199,7 +1199,7 @@ public:
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ MenuManager mUnk_14;
-    /* 239c */ struct Unk0201b440 mUnk_239c;
+    /* 239c */ struct ScreenCopy mUnk_239c;
     /* 23b0 */ s32 mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
     /* 23b8 */ s32 mUnk_23b8;
@@ -1229,7 +1229,7 @@ public:
 
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ MenuManager mUnk_14;
-    /* 239c */ struct Unk0201b440 mUnk_239c;
+    /* 239c */ struct ScreenCopy mUnk_239c;
     /* 23b0 */ s32 mUnk_23b0;
     /* 23b4 */ s32 mUnk_23b4;
     /* 23b8 */ s32 mUnk_23b8;

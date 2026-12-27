@@ -40,7 +40,7 @@ void CRetryScene::LoadResource() {
     v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_00_6;
     data_020bd32c.func_0205bd10();
     data_020b617c.func_02021814();
-    data_020b4da4.Init(1, 0, 1);
+    gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
     gMessageFiles.FindOrLoad(0x10000e8);
@@ -68,17 +68,17 @@ void CRetryScene::LoadResource() {
 }
 
 void CRetryScene::ReleaseResource() {
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
     gMessageFiles.UnloadAll();
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
 }
 
 s32 CRetryScene::func_v2() {
-    UnkStruct_0201c520 *v1 = &data_020b4da4;
+    MessageWindow *v1 = &gMessageWindow;
     s32 v2;
 
-    v1->func_0201d5b4();
+    v1->Update();
     switch (mUnk_10) {
         case 0:
             func_020227d8()->func_02022a04(0);
@@ -113,17 +113,17 @@ s32 CRetryScene::func_v2() {
         case 2:
             data_020b61b0.func_020224f0(0, 0, 0);
             data_020b61b0.func_020224f0(1, 0, 0);
-            v1->func_0201cccc(0x100010e, 0x3f, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x100010e, 0x3f, 0, 1, 0, 1, 1, 0);
             mUnk_10 = 3;
             break;
         case 3:
-            if (v1->func_0201ceac() == 0 && v1->func_0201cfa4() == 0) {
-                if (v1->func_0201d5ac() == 1) {
+            if (v1->IsMessageActive() == 0 && v1->UpdateChoice() == 0) {
+                if (v1->GetChoice() == MESSAGE_CHOICE_LEFT) {
                     mUnk_14 = 1;
                 } else {
                     mUnk_14 = 0x25;
                 }
-                v1->func_0201cec8();
+                v1->CloseMessageWindow();
                 data_020b61b0.func_02022538(0, 0x1e, 1);
                 data_020b61b0.func_02022538(1, 0x1e, 1);
                 mUnk_10 = 5;
@@ -147,16 +147,16 @@ s32 CRetryScene::func_v2() {
                 data_020b61b0.func_020224f0(1, 0, 0);
                 mUnk_18++;
                 if (mUnk_18 <= 1) {
-                    v1->func_0201cccc(0x10000e8, 0xf, 0, 1, 0, 1, 1, 0);
+                    v1->StartMessage(0x10000e8, 0xf, 0, 1, 0, 1, 1, 0);
                 } else {
-                    v1->func_0201cccc(0x10000e8, 0x10, 0, 1, 0, 1, 1, 0);
+                    v1->StartMessage(0x10000e8, 0x10, 0, 1, 0, 1, 1, 0);
                 }
                 mUnk_10 = 0xa;
             }
             break;
         case 0xa:
-            if (v1->func_0201ceac() == 0) {
-                v1->func_0201cec8();
+            if (v1->IsMessageActive() == 0) {
+                v1->CloseMessageWindow();
                 if (mUnk_18 <= 1) {
                     mUnk_10 = 0;
                 } else {
@@ -170,7 +170,7 @@ s32 CRetryScene::func_v2() {
         case 6:
             data_020b61b0.func_020224f0(0, 0, 0);
             data_020b61b0.func_020224f0(1, 0, 0);
-            v1->func_0201cccc(0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
+            v1->StartMessage(0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
             mUnk_10 = 7;
             break;
     }
@@ -178,11 +178,11 @@ s32 CRetryScene::func_v2() {
 }
 
 void CRetryScene::func_v3() {
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
 }
 
 void CRetryScene::func_v7(s32 a1) {
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
 }
 
 void CRetryScene::InitGraphics() {

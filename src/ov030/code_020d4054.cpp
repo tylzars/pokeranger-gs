@@ -108,22 +108,22 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
             if (v1->func_02022664(0) != 0) {
                 return;
             }
-            data_020b4da4.func_0201cccc(0x1000104, 0x22, 0, 1, 0, 1, 1, 0);
+            gMessageWindow.StartMessage(0x1000104, 0x22, 0, 1, 0, 1, 1, 0);
             mUnk_04 = 9;
             break;
         case 9:
-            if (data_020b4da4.func_0201ceac() != 0) {
+            if (gMessageWindow.IsMessageActive() != 0) {
                 return;
             }
-            if (data_020b4da4.func_0201cfa4() != 0) {
+            if (gMessageWindow.UpdateChoice() != 0) {
                 return;
             }
-            v3 = data_020b4da4.func_0201d5ac();
+            v3 = gMessageWindow.GetChoice();
             if (v3 == 0) {
                 return;
             }
-            data_020b4da4.func_0201cec8();
-            if (v3 == 1) {
+            gMessageWindow.CloseMessageWindow();
+            if (v3 == MESSAGE_CHOICE_LEFT) {
                 data_020b6d20.func_0203f0f0(a1->mUnk_9c, 1);
                 v1->func_02022538(0, 0xf, 1);
                 v1->func_02022538(1, 0xf, 1);

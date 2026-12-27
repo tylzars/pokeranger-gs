@@ -82,7 +82,7 @@
 CDemoErrorState::CDemoErrorState() {}
 
 void CDemoErrorState::func_v0(CDemoContext *param_1) {
-    UnkStruct_0201c520 *p;
+    MessageWindow *p;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -101,7 +101,7 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~4;
     param_1->func_ov028_020d2854(0x100010e);
     param_1->func_ov028_020d2854(0x10000e8);
-    data_020b4da4.Init(3, 0, 1);
+    gMessageWindow.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     s32 v1 = 0;
     *(vu16 *) HW_BG_PLTT = v1;
@@ -109,7 +109,7 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetVisiblePlane(0x18);
     GXS_SetVisiblePlane(0);
-    p = &data_020b4da4;
+    p = &gMessageWindow;
     if (param_1->mUnk_66c == 1) {
         v1 = 1;
     } else if (param_1->mUnk_670 == 1) {
@@ -160,7 +160,7 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
         v4 = 3;
     }
     mUnk_08 = v4;
-    p->func_0201cccc(v3, v2, 0, 1, 0, 1, 1, 0);
+    p->StartMessage(v3, v2, 0, 1, 0, 1, 1, 0);
     data_020b61b0.func_020224f0(0, 8, 0);
     data_020b61b0.func_020224f0(1, 8, 0);
     mUnk_04 = 0;
@@ -180,7 +180,7 @@ void CDemoErrorState::func_v1(CDemoContext *param_1, s32 a2) {
             break;
         case 3:
             v2 = (a1->mUnk_1c8 & 8) != 0;
-            if (v2 == 0 && data_020b4da4.func_0201ceac() == 0 && func_ov028_020d28c0(a1, 9) == 1) {
+            if (v2 == 0 && gMessageWindow.IsMessageActive() == 0 && func_ov028_020d28c0(a1, 9) == 1) {
                 data_020b61b0.func_02022538(0, 8, 1);
                 data_020b61b0.func_02022538(1, 8, 1);
                 mUnk_04 = 4;
@@ -193,7 +193,7 @@ void CDemoErrorState::func_v1(CDemoContext *param_1, s32 a2) {
             }
             break;
     }
-    data_020b4da4.func_0201d5b4();
+    gMessageWindow.Update();
 }
 
 void CDemoErrorState::func_v5(CDemoContext *a1) {
@@ -201,11 +201,11 @@ void CDemoErrorState::func_v5(CDemoContext *a1) {
 }
 
 void CDemoErrorState::func_v3() {
-    data_020b4da4.func_0201dd18();
+    gMessageWindow.Draw();
 }
 
 void CDemoErrorState::func_v4() {
-    data_020b4da4.func_0201d6b4();
+    gMessageWindow.ArrangeText();
 }
 
 void CDemoErrorState::func_ov028_020da254(CDemoContext *a1) {
@@ -213,7 +213,7 @@ void CDemoErrorState::func_ov028_020da254(CDemoContext *a1) {
     a1->mUnk_1b4.func_ov028_020d59fc();
     a1->mUnk_1d8->func_ov028_020d42a8();
     a1->mUnk_178->func_ov028_020da7e0();
-    data_020b4da4.func_0201da34();
+    gMessageWindow.ReleaseMessageWindow();
 }
 
 CDemoErrorState data_ov028_020ecdcc;

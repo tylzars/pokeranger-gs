@@ -160,15 +160,15 @@ void CSignMemoNewState::func_v1(CSignMemoContext *param_1, s32 a2) {
             }
             v9 = data_ov030_020d5ed0.func_ov030_020d0968(a1->mUnk_9c);
             if (v9 > 0) {
-                data_020b4da4.func_0201df04(0, (data_020bd37c.func_0205f25c(v9))->mUnk_2e);
-                data_020b4da4.func_0201cccc(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
+                gMessageWindow.SetMessageParam(0, (data_020bd37c.func_0205f25c(v9))->mUnk_2e);
+                gMessageWindow.StartMessage(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
             } else {
-                data_020b4da4.func_0201cccc(0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
+                gMessageWindow.StartMessage(0x1000104, 0x24, 0, 1, 0, 1, 1, 0);
             }
             a0->mUnk_04 = 9;
             return;
         case 9:
-            v10 = data_020b4da4.func_0201ceac();
+            v10 = gMessageWindow.IsMessageActive();
             if (v10 != 0) {
                 return;
             }
@@ -177,7 +177,7 @@ void CSignMemoNewState::func_v1(CSignMemoContext *param_1, s32 a2) {
             if (v11->mPressed == 0 && (v13 = (u16) (v12->mPressed & 1)) == 0) {
                 return;
             }
-            data_020b4da4.func_0201cec8();
+            gMessageWindow.CloseMessageWindow();
             (v1)->func_02022538(0, 0xf, 1);
             (v1)->func_02022538(1, 0xf, 1);
             a0->mUnk_04 = 6;

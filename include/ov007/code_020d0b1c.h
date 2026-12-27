@@ -34,7 +34,7 @@ public:
 
     /* 0010 */ UnkStruct_0201fa34 mUnk_10;
     /* 3558 */ MenuManager mUnk_3558;
-    /* 58e0 */ struct Unk0201b440 mUnk_58e0;
+    /* 58e0 */ struct ScreenCopy mUnk_58e0;
     /* 58f4 */ s32 mUnk_58f4;
     /* 58f8 */ s32 mUnk_58f8;
     /* 58fc */ s32 mUnk_58fc;

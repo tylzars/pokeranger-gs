@@ -296,26 +296,26 @@ s32 func_02057754(void) {
 }
 
 s32 func_02057768(struct Unk020031ac *a0) {
-    data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
+    gMessageWindow.SetName(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_02057784(struct Unk02057784 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
     return 0;
 }
 
 s32 func_020577c0(struct Unk02057784 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
     return 0;
 }
 
 s32 func_02057800(struct Unk02057784 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
     return 0;
 }
 
 s32 func_02057840(struct Unk02057784 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 1);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 1);
     return 0;
 }

@@ -651,25 +651,25 @@ s32 func_ov002_0211f234(struct Unk020031ac *a0) {
 }
 
 s32 func_ov002_0211f258(struct Unk020031ac *a0) {
-    data_020b4da4.func_0201ccb8(a0->mUnk_00, a0->mUnk_04);
+    gMessageWindow.SetName(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_0211f274(struct UnkS32x3 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
     return 0;
 }
 
 void func_ov002_0211f2b0(void) {
-    data_020b4da4.func_0201ceac();
+    gMessageWindow.IsMessageActive();
 }
 
 s32 func_ov002_0211f2c4(void) {
-    data_020b4da4.func_0201cec8();
+    gMessageWindow.CloseMessageWindow();
     return 0;
 }
 
 s32 func_ov002_0211f2dc(struct UnkS32x3 *a0) {
-    data_020b4da4.func_0201df04(a0->mUnk_00, a0->mUnk_04);
+    gMessageWindow.SetMessageParam(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }

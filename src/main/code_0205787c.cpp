@@ -39,56 +39,56 @@
 s32 data_020bd318;
 
 s32 func_0205787c(struct Unk02057784 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 1);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 1);
     return 0;
 }
 
 s32 func_020578b8(struct Unk02057784 *a0) {
-    data_020b4da4.func_0201cccc(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 1);
+    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 1);
     return 0;
 }
 
 void func_020578f4(void) {
-    data_020b4da4.func_0201ceac();
+    gMessageWindow.IsMessageActive();
 }
 
 s32 func_02057908(void) {
-    data_020b4da4.func_0201cec8();
+    gMessageWindow.CloseMessageWindow();
     return 0;
 }
 
 s32 func_02057920(struct Unk02057784 *a0) {
-    data_020b4da4.func_0201df04(a0->mUnk_00, a0->mUnk_04);
+    gMessageWindow.SetMessageParam(a0->mUnk_00, a0->mUnk_04);
     return 0;
 }
 
 s32 func_0205793c(void) {
-    data_020b4da4.func_0201d6f4();
+    gMessageWindow.ForceCharInterval();
     return 0;
 }
 
 s32 func_02057954(void) {
-    data_020b4da4.func_0201d718();
+    gMessageWindow.UnforceCharInterval();
     return 0;
 }
 
 s32 func_0205796c(s32 *a0) {
-    data_020b4da4.func_0201d73c(*a0);
+    gMessageWindow.SetAutoAdvance(*a0);
     return 0;
 }
 
 s32 func_02057988(void) {
-    data_020b4da4.func_0201d76c();
+    gMessageWindow.ClearAutoAdvance();
     return 0;
 }
 
 s32 func_020579a0(s32 *a0) {
-    data_020b4da4.func_0201d790(*a0);
+    gMessageWindow.SetAutoClose(*a0);
     return 0;
 }
 
 s32 func_020579bc(void) {
-    data_020b4da4.func_0201d7c0();
+    gMessageWindow.ClearAutoClose();
     return 0;
 }
 
@@ -97,11 +97,11 @@ s32 func_020579d4(void) {
 }
 
 void func_020579dc(void) {
-    data_020b4da4.func_0201cfa4();
+    gMessageWindow.UpdateChoice();
 }
 
 void func_020579f0(void) {
-    data_020b4da4.func_0201d5ac();
+    gMessageWindow.GetChoice();
 }
 
 s32 func_02057a04(s32 *a0) {
