@@ -222,12 +222,18 @@ libs/DWC/src/code_022710d0.c:
 src/ov004/code_02272470.c:
     .text       start:0x02272470 end:0x022736a4
     .data       start:0x022b06b4 end:0x022b0868
-    .bss        start:0x022ef3a0 end:0x022ef3bc
+    .bss        start:0x022ef388 end:0x022ef404
 
 // provisional: file name and boundaries
 libs/DWC/src/code_022736a4.c:
-    .text       start:0x022736a4 end:0x02273f6c
-    .data       start:0x022b0868 end:0x022b0980
+    .text       start:0x022736a4 end:0x02273c50
+    .data       start:0x022b0868 end:0x022b093c
+    .bss        start:0x022ef404 end:0x022ef418
+
+// provisional: file name and boundaries
+libs/DWC/src/code_02273c50.c:
+    .text       start:0x02273c50 end:0x02273f6c
+    .data       start:0x022b093c end:0x022b0980
     .bss        start:0x022ef418 end:0x022ef41c
 
 // provisional: file name and boundaries

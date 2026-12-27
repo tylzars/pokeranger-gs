@@ -393,24 +393,11 @@ void CSignMemoInputState::func_v12() {
     v2->mUnk_13c = v4;
 }
 
-struct Unkov030_020d57a0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
+// Red, green and blue of each colour the line cycles through; the last row is not used.
+static const s32 data_ov030_020d5798[8][3] = {
+    {0x1e, 0xe, 0xe},   {0x1f, 0x16, 0x10}, {0x1f, 0x1e, 0xf},  {0x15, 0x1f, 0xe},
+    {0x10, 0x1f, 0x1f}, {0x12, 0x19, 0x1f}, {0x16, 0x13, 0x1f}, {0, 0, 0},
 };
-
-struct Unkov030_020d5798 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-};
-
-struct Unkov030_020d579c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-};
-
-extern struct Unkov030_020d5798 data_ov030_020d5798[];
-extern struct Unkov030_020d579c data_ov030_020d579c[];
-extern struct Unkov030_020d57a0 data_ov030_020d57a0[];
 
 void CSignMemoInputState::func_v13(s32 a1) {
     s32 v1 __attribute__((aligned(4)));
@@ -438,10 +425,10 @@ void CSignMemoInputState::func_v13(s32 a1) {
         case 1:
             v4 = mUnk_30 + 1;
             v5 = v4 % 7;
-            v6 = data_ov030_020d57a0[v5].mUnk_00;
-            v7 = data_ov030_020d5798[v5].mUnk_00 | (data_ov030_020d579c[v5].mUnk_00 << 5);
             mUnk_30 = v5;
-            data_020b6d20.mUnk_c14 = v7 | (v6 << 0xa);
+            data_020b6d20.mUnk_c14 = data_ov030_020d5798[v5][0] |
+                                     (((const s32(*)[3]) & data_ov030_020d5798[0][1])[v5][0] << 5) |
+                                     (((const s32(*)[3]) & data_ov030_020d5798[0][2])[v5][0] << 0xa);
             break;
         case 2:
             v8 = mUnk_30 + 2;

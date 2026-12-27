@@ -17,28 +17,17 @@
 #include "code_02275a28.h"
 #include "code_02273d24.h"
 
-struct SvcLocWork *gSvcLocWork;
+extern struct SvcLocWork *gSvcLocWork;
 
 s32 ParseSvcLocResponse(void);
 s32 strcmp(const char *a0, const char *a1);
 extern struct DWCHttpParam gAuthHttpParam;
-extern struct ServerTime gHasServerTime;
-char data_ov004_022b0894[4] = "Jan";
-char data_ov004_022b0890[4] = "Feb";
-char data_ov004_022b088c[4] = "Mar";
-char data_ov004_022b0888[4] = "Apr";
-char data_ov004_022b0884[4] = "May";
-char data_ov004_022b0880[4] = "Oct";
-char data_ov004_022b087c[4] = "Nov";
-char data_ov004_022b0878[4] = "Aug";
-char data_ov004_022b0874[4] = "Sep";
-char data_ov004_022b0870[4] = "Dec";
-char data_ov004_022b086c[4] = "Jul";
-char data_ov004_022b0868[4] = "Jun";
+static s64 gServerOffset = 0;
+static s64 gLocalSecond = 0;
+static BOOL gHasServerTime = FALSE;
 char *gHttpMonthNames[12] = {
-    data_ov004_022b0894, data_ov004_022b0890, data_ov004_022b088c, data_ov004_022b0888, data_ov004_022b0884, data_ov004_022b0868, data_ov004_022b086c, data_ov004_022b0878, data_ov004_022b0874, data_ov004_022b0880, data_ov004_022b087c, data_ov004_022b0870,
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 };
-extern struct NetcheckGlobals data_ov004_022ef388;
 
 void DWCi_Netcheck_SetError(s32 error) {
     OS_LockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
@@ -114,9 +103,9 @@ s32 ParseServerDate(char *a0) {
     if (v5 == -1) {
         goto fail;
     }
-    gHasServerTime.mDifference = v4 - v5;
-    gHasServerTime.mReceivedSecond = v4;
-    gHasServerTime.mIsSet = 1;
+    gServerOffset = v4 - v5;
+    gLocalSecond = v4;
+    gHasServerTime = 1;
     return 1;
 fail:
     return 0;
@@ -173,8 +162,7 @@ s32 StartSvcLocRequest(const char *a0, void *a1) {
         DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
-    if (GetWiFiInfoAndFillAuthPostData(&v2) == 0 ||
-        AddAuthPostItems(&gSvcLocWork->mHttp, &v2, 0) == 0) {
+    if (GetWiFiInfoAndFillAuthPostData(&v2) == 0 || AddAuthPostItems(&gSvcLocWork->mHttp, &v2, 0) == 0) {
         ReleaseHttp(&gSvcLocWork->mHttp);
         DWCi_SetError(9, 0xffffa1dc);
         return 0;
@@ -198,92 +186,3 @@ s32 StartSvcLocRequest(const char *a0, void *a1) {
     DWCi_SetError(9, 0xffffa1dc);
     return 0;
 }
-
-s32 UpdateSvcLoc(void) {
-    struct SvcLocWork *work;
-
-    work = gSvcLocWork;
-    if (work == NULL) {
-        return 0;
-    }
-    if (work->mHttp.mThread.mId == 0) {
-        return 1;
-    }
-    if (OS_IsThreadTerminated(&work->mHttp.mThread) == 1) {
-        work = gSvcLocWork;
-        switch (work->mHttp.mResult) {
-            case 8:
-                if (ParseSvcLocResponse() == 0) {
-                    ReleaseHttp(&gSvcLocWork->mHttp);
-                    return 4;
-                }
-                ReleaseHttp(&gSvcLocWork->mHttp);
-                return 3;
-            case 7:
-                ReleaseHttp(&work->mHttp);
-                return 5;
-            default:
-                ReleaseHttp(&work->mHttp);
-                DWCi_SetError(0x11, 0xffffa1db);
-                return 4;
-        }
-    }
-    return 2;
-}
-
-s32 ParseSvcLocResponse(void) {
-    struct SvcLocWork *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s8 sp0;
-
-    v1 = gSvcLocWork;
-    if (DWC_Http_ParseResult(&v1->mHttp, 0) == 0) {
-        DWCi_SetError(0x10, 0xffff9df3);
-        return 0;
-    }
-    v2 = (s32) DWC_Http_GetResult(&v1->mHttp, (const char *) "Date");
-    if (v2 != 0) {
-        ParseServerDate(v2);
-    }
-    v3 = (s32) DWC_Http_GetResult(&v1->mHttp, (const char *) "httpresult");
-    if (v3 == 0) {
-        DWCi_SetError(0x10, 0xffff9df3);
-        return 0;
-    }
-    v4 = StrtolBase10(v3);
-    if ((gLibErrorCode) == 0x22) {
-        DWCi_SetError(0x10, 0xffff9df3);
-        return 0;
-    }
-    if (v4 != 0xc8) {
-        DWCi_SetError(0x10, 0xffff9e58 - v4);
-        return 0;
-    }
-    if (DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "returncd", &sp0, 4) <= 0) {
-        DWCi_SetError(0x10, 0xffff9df3);
-        return 0;
-    }
-    v5 = StrtolBase10(&sp0);
-    if ((gLibErrorCode) == 0x22) {
-        DWCi_SetError(0x10, 0xffff9df3);
-        return 0;
-    }
-    if (v5 >= 0x64) {
-        DWCi_SetError(0x10, 0xffffa240 - v5);
-        return 0;
-    }
-    if (DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "svchost",
-                                        (u8 *) gSvcLocWork->mResult + 4, 0x40) < 0 ||
-        DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "servicetoken",
-                                        gSvcLocWork->mResult->mServiceToken, 0x12c) < 0 ||
-        DWC_Http_GetBase64DecodedResult(&v1->mHttp, (const char *) "statusdata", &sp0, 1) < 0) {
-        DWCi_SetError(0x10, 0xffff9df3);
-        return 0;
-    }
-    gSvcLocWork->mResult->mStatusData = sp0 == 0x59;
-    return 1;
-}
-

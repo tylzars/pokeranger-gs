@@ -20,7 +20,7 @@
 
 char *data_ov004_022b06b4 = "http://conntest.nintendowifi.net/";
 
-extern struct NetcheckGlobals data_ov004_022ef388;
+struct NetcheckGlobals data_ov004_022ef388;
 
 u32 DWC_Netcheck_Create(DWCNetcheckParam *a0) {
     void *(*v1)() = a0->mAlloc;
@@ -160,7 +160,7 @@ void DWCi_Netcheck_Thread(void *a0) {
     for (;;) {
         DWCi_Netcheck_Thread_inline(data_ov004_022b06b4, 1, 0x1000, v4, v5, v7 / 2);
         data_ov004_022ef388.mNetcheck->mReturnCode = -2;
-        if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef3a0) != 0) {
+        if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef388.mHttpParam) != 0) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
@@ -205,7 +205,7 @@ void DWCi_Netcheck_Thread(void *a0) {
                     if (strcmp(data_ov004_022ef388.mHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
                         data_ov004_022ef388.mHttpParam.mIgnoreCa = 1;
                     }
-                    if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef3a0) != 0) {
+                    if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef388.mHttpParam) != 0) {
                         ReleaseHttp(data_ov004_022ef388.mHttp);
                         DWCi_Netcheck_SetError(1);
                         goto end;
@@ -307,7 +307,7 @@ void DWCi_Netcheck_Thread(void *a0) {
         if (strcmp(data_ov004_022ef388.mHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
             data_ov004_022ef388.mHttpParam.mIgnoreCa = 1;
         }
-        if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef3a0) != 0) {
+        if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef388.mHttpParam) != 0) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
@@ -464,7 +464,7 @@ void DWCi_Netcheck_Thread(void *a0) {
         ReleaseHttp(data_ov004_022ef388.mHttp);
         data_ov004_022ef388.mNetcheck->mReturnCode = -5;
         DWCi_Netcheck_Thread_inline(v1, 0, 0x1000, v4, v5, 120000);
-        if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef3a0) != 0) {
+        if (DWC_Http_Create(data_ov004_022ef388.mHttp, &data_ov004_022ef388.mHttpParam) != 0) {
             ReleaseHttp(data_ov004_022ef388.mHttp);
             DWCi_Netcheck_SetError(1);
             break;
@@ -523,5 +523,3 @@ end:
         v5("FREE wait", v3, 0);
     }
 }
-
-struct DWCHttpParam data_ov004_022ef3a0;

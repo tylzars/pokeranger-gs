@@ -421,7 +421,6 @@ u32 DWCi_Http_CPSCallback(u32 a0, struct HttpsState *a1, s32 a2) {
     return a0;
 }
 
-extern struct NetcheckGlobals data_ov004_022ef388;
 void DWCi_Netcheck_Thread(void *a0);
 void DWC_Auth_Abort(void);
 void DWC_Auth_Destroy(void);

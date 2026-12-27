@@ -17,7 +17,6 @@ extern char *data_ov004_022b06b4;
 extern char data_ov004_022b0710[];
 extern char data_ov004_022b072c[];
 extern struct NetcheckGlobals data_ov004_022ef388;
-extern struct DWCHttpParam data_ov004_022ef3a0;
 extern struct AuthCreateParams data_ov004_022ef3bc;
 s32 DWC_Http_Add_PostBase64Item(struct Http *http, char *name, const void *data, s32 dataSize);
 

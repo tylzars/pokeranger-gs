@@ -990,7 +990,7 @@ from:0x022735b8 kind:arm_call to:0x02271884 module:overlay(4)
 from:0x022735c0 kind:arm_call to:0x020779a0 module:main
 from:0x0227361c kind:load to:0x022ef388 module:overlay(4)
 from:0x02273624 kind:load to:0x022b06b4 module:overlay(4)
-from:0x02273628 kind:load to:0x022ef3a0 module:overlay(4)
+from:0x02273628 kind:load to:0x022ef388 add:0x18 module:overlay(4)
 from:0x0227362c kind:load to:0x020c6584 module:main
 from:0x02273630 kind:load to:0x022b07c8 module:overlay(4)
 from:0x02273634 kind:load to:0x020d0080 module:main

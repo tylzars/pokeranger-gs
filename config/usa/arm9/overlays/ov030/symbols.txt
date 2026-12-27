@@ -123,9 +123,7 @@ _ZN18CSignRegisterScene8func_v15Ev kind:function(arm,size=0x84) addr:0x020d5534
 data_ov030_020d55b8 kind:data(any) addr:0x020d55b8
 data_ov030_020d55c4 kind:data(any) addr:0x020d55c4
 data_ov030_020d5738 kind:data(any) addr:0x020d5738
-data_ov030_020d5798 kind:data(any) addr:0x020d5798
-data_ov030_020d579c kind:data(any) addr:0x020d579c
-data_ov030_020d57a0 kind:data(any) addr:0x020d57a0
+data_ov030_020d5798 kind:data(any) addr:0x020d5798 local
 __sinit_ov030_020d57f8 kind:function(arm,size=0xa0) addr:0x020d57f8
 __sinit_ov030_020d5898 kind:function(arm,size=0x2c) addr:0x020d5898
 __sinit_ov030_020d58c4 kind:function(arm,size=0x2c) addr:0x020d58c4

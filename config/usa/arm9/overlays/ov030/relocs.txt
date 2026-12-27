@@ -383,8 +383,8 @@ from:0x020d366c kind:arm_call to:0x0203ead4 module:main
 from:0x020d36bc kind:arm_call to:0x02012dd0 module:main
 from:0x020d3800 kind:load to:0x020b6d20 add:0xc00 module:main
 from:0x020d3808 kind:load to:0x020d5798 module:overlay(30)
-from:0x020d380c kind:load to:0x020d579c module:overlay(30)
-from:0x020d3810 kind:load to:0x020d57a0 module:overlay(30)
+from:0x020d380c kind:load to:0x020d5798 add:0x4 module:overlay(30)
+from:0x020d3810 kind:load to:0x020d5798 add:0x8 module:overlay(30)
 from:0x020d382c kind:arm_call to:0x020d0968 module:overlay(30)
 from:0x020d3848 kind:arm_call to:0x0205f25c module:main
 from:0x020d3858 kind:arm_call to:0x02012dd0 module:main
