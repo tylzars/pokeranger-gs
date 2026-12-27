@@ -364,7 +364,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
         case 12:
             if (!func_ov003_02106bbc_inline(1)->func_ov003_02106bbc_inline2() &&
                 !IsActorSlotActive(data_ov003_02122cd8)) {
-                a->mUnk_23b0->func_ov003_020d351c(data_ov003_02126550.mUnk_0c);
+                a->mUnk_23b0->StartCaptureSeq(data_ov003_02126550.mUnk_0c);
                 a->mUnk_e44 = 2;
             }
             break;
@@ -445,7 +445,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
 CSkyCaptureBeforeState data_ov003_021255cc;
 
 static inline CCapturePokemonManage *func_ov003_02107494_inline() {
-    return func_ov003_020d0b9c();
+    return GetPokemonManage();
 }
 
 void CSkyCaptureBeforeState::func_ov003_02107494(CSkyContext *a1) {

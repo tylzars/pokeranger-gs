@@ -38,7 +38,7 @@ void CCaptureUpperPokemonScreen::InitScreen() {
     mFieldMoveMessages = gMessageFiles.FindOrLoad(0x1000108);
     mAssistRateMessages = gMessageFiles.FindOrLoad(0x1000109);
     mDescriptionMessages = gMessageFiles.FindOrLoad(0x100003d);
-    mMenuManager.Init(1, data_ov003_0211e224->func_ov003_020d4088());
+    mMenuManager.Init(1, gCurrentCaptureContext->IsSkyCapture());
     mIsDetailInited = FALSE;
 }
 
@@ -220,7 +220,7 @@ void CCaptureUpperPartyScreen::InitDisplay() {
 }
 
 void CCaptureUpperPartyScreen::InitScreen() {
-    mMenuManager.Init(1, data_ov003_0211e224->func_ov003_020d4088());
+    mMenuManager.Init(1, gCurrentCaptureContext->IsSkyCapture());
     mIsListInited = FALSE;
 }
 

@@ -125,23 +125,23 @@ void CCapturePokemonManage::UpdateActors(s32 a1) {
     } while (v1);
 }
 
-void CCapturePokemonManage::func_ov003_020f35b8(Unkov003_020d1578B *a1, s32 a2) {
+void CCapturePokemonManage::func_ov003_020f35b8(CaptureCommand *a1, s32 a2) {
     s32 v1;
     CCapturePokemon *v2;
 
-    v1 = a1->mUnk_01;
-    v2 = func_ov003_020f3408(a1->mUnk_00);
+    v1 = a1->mCommand;
+    v2 = func_ov003_020f3408(a1->mTarget);
     if (!v2) {
         return;
     }
-    v2->func_ov003_020f2690(v1, a2, &a1->mUnk_04);
+    v2->func_ov003_020f2690(v1, a2, &a1->mArgs);
 }
 
 CActor *CCapturePokemonManage::CreateActor() {
     return new CCapturePokemon;
 }
 
-CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_0211de30B *a1, CCapturePokemonState *a2) {
+CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct CaptureParentPokemon *a1, CCapturePokemonState *a2) {
     CCapturePokemon *v1;
     struct Unkov003_020f26f4B *v3;
     s32 v4;
@@ -150,7 +150,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_0211
     CCapturePokemon *v7;
     s32 v8;
 
-    v3 = gCapturePokemonTable.GetEntry(a1->mUnk_04);
+    v3 = gCapturePokemonTable.GetEntry(a1->mPokemonId);
     v1 = 0;
     for (v4 = 0; v4 < data_ov003_02122160; v4++) {
         if ((data_ov003_02122164[v4].mEnabled) == 0) {
@@ -160,16 +160,16 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_0211
     }
     v7 = (CCapturePokemon *) CActorManage::AddActor(v1, 0);
     v7->func_v26();
-    v7->mUnk_1e6 = a1->mUnk_04;
-    v7->mUnk_08 = a1->mUnk_00;
-    v7->func_ov003_020f0fa4(a1->mUnk_04);
+    v7->mUnk_1e6 = a1->mPokemonId;
+    v7->mUnk_08 = a1->mObjectId;
+    v7->func_ov003_020f0fa4(a1->mPokemonId);
     v7->func_ov003_020f125c();
     a2->func_v0();
     v7->func_ov003_020f158c(a2);
-    v7->SetPositionXY(a1->mUnk_08 << 0xc, a1->mUnk_0a << 0xc);
+    v7->SetPositionXY(a1->mX << 0xc, a1->mY << 0xc);
     v7->SetFacingAngle(0x6000);
-    v7->mUnk_1ea = a1->mUnk_06;
-    v7->func_ov003_020f217c(a1->mUnk_01, 0);
+    v7->mUnk_1ea = a1->mPoints;
+    v7->func_ov003_020f217c(a1->mStatus, 0);
     v7->Enable();
     if (v3->mUnk_48 == 3) {
         v8 = v7->mUnk_1ea;
@@ -178,7 +178,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_0211
         v8 = v7->mUnk_1ea;
         v7->mUnk_720.func_ov003_020f4504(4, v8, v7->func_ov003_020f1e60());
     }
-    if (data_ov003_0211e224->func_ov003_020d40e0() != 0) {
+    if (gCurrentCaptureContext->func_ov003_020d40e0() != 0) {
         v7->mUnk_212 = v7->mUnk_212 & ~1;
     }
     return v7;
@@ -248,7 +248,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Capt
     Vec2 p = data_ov003_02122194[v11];
     v6->SetPositionXY(p.mX, p.mY);
     v6->SetFacingAngle(0x6000);
-    if (data_ov003_0211e224->func_ov003_020d40e0() != 0) {
+    if (gCurrentCaptureContext->func_ov003_020d40e0() != 0) {
         v6->mUnk_212 = v6->mUnk_212 & ~1;
     }
     return v6;

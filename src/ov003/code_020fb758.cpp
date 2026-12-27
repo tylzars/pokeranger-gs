@@ -56,11 +56,11 @@ CCaptureAddBrowserState::CCaptureAddBrowserState() : mUnk_11c(0) {}
 void CCaptureAddBrowserState::Init(CCaptureContext *p1) {
     COBJText *v2;
 
-    mUnk_0c = &p1->mUnk_8c;
+    mUnk_0c = &p1->mBrowserAddList;
     gSaveData.SetSceneArg(0, (s16) mUnk_0c->mUnk_00[0]);
     gSaveData.SetSceneArg(1, -0x100);
-    gSaveData.SetSceneArg(2, (s16) (u16) p1->mUnk_60.GetBrowserState());
-    p1->mUnk_08->ChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
+    gSaveData.SetSceneArg(2, (s16) (u16) p1->mResultBonus.GetBrowserState());
+    p1->mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
     LoadBinaryFile(&mUnk_1c.mCellFile, 0xa55);
     LoadBinaryFile(&mUnk_1c.mAnimFile, 0xa56);
     LoadBinaryFile(&mUnk_1c.mCharFile, 0xa57);
@@ -71,14 +71,14 @@ void CCaptureAddBrowserState::Init(CCaptureContext *p1) {
     v2->InitBoxes(1);
     mUnk_14 = 0;
     mUnk_10 = 1;
-    mUnk_04 = 0;
-    mUnk_06 = 0;
+    mState = 0;
+    mStateFrames = 0;
 }
 
-void CCaptureAddBrowserState::func_v1(CCaptureContext *a1, s32 a2) {
+void CCaptureAddBrowserState::Proc(CCaptureContext *a1, s32 a2) {
     u8 b4[12];
 
-    ProcMain(a1, a2, data_ov003_0211e234, (Unkov003_020fb8a8B *) b4);
+    ProcMain(a1, a2, gCaptureCommandManage, (Unkov003_020fb8a8B *) b4);
 }
 
 static inline BOOL func_ov003_020fb8a8_inline(ObjFiles *a0) {
@@ -91,13 +91,13 @@ static inline BOOL func_ov003_020fb8a8_inline2(ObjFiles *a0) {
 
 s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, Unkov003_020fb8a8B *a4) {
     gTouchInput.GetTouchPanel();
-    switch (mUnk_04) {
+    switch (mState) {
         case 0:
             if (::func_ov003_020fb8a8_inline(&mUnk_1c) && func_ov003_020fb8a8_inline2(&mUnk_1c)) {
                 func_ov003_020fb8a8_inline(1);
             }
         case 1:
-            if (a1->mUnk_08->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
+            if (a1->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                 gMessageWindow.ReleaseMessageWindow();
                 gMessageWindow.Init(1, 0, 1);
@@ -116,14 +116,14 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
             break;
         case 2:
             if (mUnk_08->TryFinishLoad() != 0) {
-                if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
+                if (gCurrentCaptureContext->IsSkyCapture() == 0) {
                     SetBgOffset(1, 0, 0);
                 }
                 gMessageWindow.StartMessage(0x10000e9, 0x26, 0, 1, 0, 0, 0, 0);
                 InitObjTextBox(mUnk_11c, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
                 mUnk_11c->PrintText(0, 0x40, 0, 9, gMessageFiles.GetMessage(0x10000e9, 0x23), 1);
                 func_ov003_020fb8a8_inline(3);
-                a1->func_ov003_020d41c8(2);
+                a1->SetBlinkMode(CAPTURE_BLINK_BLINKING);
             }
             break;
         case 3:
@@ -131,8 +131,8 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 if (mUnk_10 < mUnk_0c->mUnk_20) {
                     gSaveData.SetSceneArg(0, (s16) mUnk_0c->mUnk_00[mUnk_10]);
                     gSaveData.SetSceneArg(1, -0x100);
-                    gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_60.GetBrowserState());
-                    a1->mUnk_08->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
+                    gSaveData.SetSceneArg(2, (s16) (u16) a1->mResultBonus.GetBrowserState());
+                    a1->mUpper->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
                     mUnk_10++;
                     func_ov003_020fb8a8_inline(4);
                     gSoundManager.StartSeqArc(0x16f);
@@ -144,17 +144,17 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
             }
             break;
         case 4:
-            if (a1->mUnk_08->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
+            if (a1->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 if (mUnk_14 == 0) {
                     gSoundManager.StartSeqArc(0x15a);
                     mUnk_14 = 1;
                 }
-                if (a1->func_ov003_020d4110() != 0) {
+                if (a1->IsAdvanceInputPressed() != 0) {
                     if (mUnk_10 < mUnk_0c->mUnk_20) {
                         gSaveData.SetSceneArg(0, (s16) mUnk_0c->mUnk_00[mUnk_10]);
                         gSaveData.SetSceneArg(1, -0x100);
-                        gSaveData.SetSceneArg(2, (s16) (u16) a1->mUnk_60.GetBrowserState());
-                        a1->mUnk_08->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
+                        gSaveData.SetSceneArg(2, (s16) (u16) a1->mResultBonus.GetBrowserState());
+                        a1->mUpper->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
                         mUnk_14 = 0;
                         mUnk_10++;
                         gSoundManager.StartSeqArc(0x16f);
@@ -167,8 +167,8 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
             break;
         case 5:
             gMessageWindow.CloseMessageWindow();
-            if (a1->func_ov003_020d3ca4() != 0) {
-                a1->func_ov003_020d3d80(11);
+            if (a1->NeedsPartyRelease() != 0) {
+                a1->RequestState(CAPTURE_STATE_CHECK_RELEASE);
             } else {
                 gScreenFaders.StartFadeOut(0, 30, 1);
                 gScreenFaders.StartFadeOut(1, 30, 1);
@@ -177,14 +177,14 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
             break;
         case 6:
             if (gScreenFaders.IsFading(0) == 0) {
-                a4->mUnk_01 = 200;
-                a3->func_v2(a4, 1);
+                a4->mUnk_01 = CAPTURE_COMMAND_LEAVE;
+                a3->StoreCommand(a4, 1);
                 return 1;
             }
             break;
     }
-    mUnk_18 = a1->func_ov003_020d41dc();
-    if (mUnk_04 >= 3) {
+    mUnk_18 = a1->IsBlinkLit();
+    if (mState >= 3) {
         mUnk_94.AdvanceAnimation();
         mUnk_11c->func_v9(0);
     }
@@ -195,7 +195,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
     return 0;
 }
 
-void CCaptureAddBrowserState::func_v4(CCaptureContext *a1) {
+void CCaptureAddBrowserState::Leave(CCaptureContext *a1) {
     mUnk_11c->Release();
     if (mUnk_11c != NULL) {
         delete mUnk_11c;
@@ -207,7 +207,7 @@ void CCaptureAddBrowserState::func_v4(CCaptureContext *a1) {
 }
 
 s32 CCaptureAddBrowserState::func_v2() {
-    if (mUnk_04 < 3) {
+    if (mState < 3) {
         return;
     }
     if (mUnk_18 == 0) {
@@ -220,7 +220,7 @@ void CCaptureAddBrowserState::func_v3() {
     Vec2 sp0;
     struct OamBuffer *pD = gScreenOamBuffers;
 
-    if (mUnk_04 < 3) {
+    if (mState < 3) {
         return;
     }
     if (mUnk_18 == 0) {

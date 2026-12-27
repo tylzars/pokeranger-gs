@@ -10,7 +10,7 @@
 struct Unk01ff8050B;
 struct Unk0204f2c4;
 class CCaptureContext;
-struct Unkov003_020d1578B;
+struct CaptureCommand;
 struct Unkov003_020d1634;
 struct Unkov003_020e498cY;
 class CCapturePokemon;
@@ -20,79 +20,79 @@ class CCaptureCommandManage : public CCaptureCommandManageData {
 public:
     CCaptureCommandManage();
     virtual ~CCaptureCommandManage();
-    virtual void func_v2(void *a1, s32 a2);
-    virtual void func_v3(void *a1, s32 a2);
-    virtual void func_v4(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5, u8 a6);
-    virtual void func_v5(s32 a1, s32 a2, s32 a3, u16 a4);
+    virtual void StoreCommand(void *a1, s32 a2);
+    virtual void DispatchCommand(void *a1, s32 a2);
+    virtual void StoreLineHit(s32 a1, s32 a2, s32 a3, s32 a4, u8 a5, u8 a6);
+    virtual void StoreSkillHit(s32 a1, s32 a2, s32 a3, u16 a4);
 
-    void func_ov003_020d0848();
-    void func_ov003_020d0958(CCaptureContext *a1);
-    void func_ov003_020d0990();
-    void func_ov003_020d0bac();
-    void func_ov003_020d0c58();
-    void func_ov003_020d0fd4();
-    void func_ov003_020d1038();
-    void func_ov003_020d1098();
-    s32 func_ov003_020d10e4();
-    void func_ov003_020d1110(s32 a1);
-    void func_ov003_020d114c(s32 a1);
-    void func_ov003_020d1168(s32 a1);
-    s32 func_ov003_020d1188(s32 a1);
-    void func_ov003_020d14b4(s32 a1, s32 a2);
-    void func_ov003_020d14ec(s32 a1);
-    void func_ov003_020d15cc(s32 a1, s32 a2, s32 a3, u16 a4, u8 a5, u16 a6);
+    void Clear();
+    void Init(CCaptureContext *a1);
+    void StorePokemonRecords();
+    void ProcessFrame();
+    void HandleLinePairs();
+    void ApplyPlayerRecords();
+    void ApplyPokemonRecords();
+    void CopyData();
+    BOOL IsHostCapturing();
+    void AdvanceHitSerial(s32 a1);
+    void ClearPokemonRecord(s32 a1);
+    void ClearPlayerRecord(s32 a1);
+    BOOL IsPlayerCommandTaken(s32 a1);
+    void StartDelayedHit(s32 a1, s32 a2);
+    void ApplyDelayedHit(s32 a1);
+    void StoreSupportHit(s32 a1, s32 a2, s32 a3, u16 a4, u8 a5, u16 a6);
 
-    /* 0dc */ CCaptureContext *mUnk_dc;
-    /* 0e0 */ s32 mUnk_e0[8];
-    /* 100 */ u8 mUnk_100[8];
+    /* 0dc */ CCaptureContext *mContext;
+    /* 0e0 */ s32 mPendingDamage[8];
+    /* 100 */ u8 mDamageWaitFrames[8];
     /* 108 */ u8 pad_108[0x4];
-    /* 10c */ CCaptureCommandManageData mUnk_10c;
-    /* 1e8 */ s32 mUnk_1e8;
+    /* 10c */ CCaptureCommandManageData mDataCopy;
+    /* 1e8 */ s32 mFrameCounter;
 };
 
 class CCapturePlayerData {
 public:
     CCapturePlayerData() {}
     virtual ~CCapturePlayerData() {}
-    virtual s32 func_v2() {
-        return mUnk_09;
+    virtual s32 GetGaugeValue() {
+        return mGaugeValue;
     }
 
-    virtual void func_v3(s32 a1);
+    virtual void SetGaugeValue(s32 a1);
 
-    virtual s32 func_v4() {
-        return mUnk_0a;
+    virtual s32 GetGaugeMax() {
+        return mGaugeMax;
     }
 
-    virtual void func_v5(s32 a1);
+    virtual void SetGaugeMax(s32 a1);
 
-    virtual s32 func_v6() {
-        return mUnk_0b;
+    virtual s32 GetSecondGaugeValue() {
+        return mSecondGaugeValue;
     }
 
-    virtual void func_v7(s32 a1);
+    virtual void StoreSecondGaugeValue(s32 a1);
 
-    virtual s32 func_v8() {
-        return mUnk_0c;
+    virtual s32 GetSecondGaugeMax() {
+        return mSecondGaugeMax;
     }
 
-    virtual void func_v9(s32 a1);
+    virtual void SetSecondGaugeMax(s32 a1);
 
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 mUnk_08;
-    /* 9 */ u8 mUnk_09;
-    /* a */ u8 mUnk_0a;
-    /* b */ u8 mUnk_0b;
-    /* c */ u8 mUnk_0c;
+    /* 4 */ s32 mLevelPoints;
+    /* 8 */ u8 mLevel;
+    /* 9 */ u8 mGaugeValue;
+    /* a */ u8 mGaugeMax;
+    /* b */ u8 mSecondGaugeValue;
+    /* c */ u8 mSecondGaugeMax;
     /* d */ u8 pad_0d[0x1];
-    /* e */ s16 mUnk_0e;
+    /* e */ s16 mPower;
 };
 
-struct Unkov003_020d1578B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+struct CaptureCommand {
+    /* 0 */ u8 mTarget;
+    /* 1 */ u8 mCommand;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ union Unkov003_020f26f4 mUnk_04;
+    /* 4 */ union Unkov003_020f26f4 mArgs;
 };
 
 struct Unkov003_020d1634 {
@@ -101,37 +101,37 @@ struct Unkov003_020d1634 {
     /* 16 */ u16 mUnk_16;
 };
 
-struct Unkov003_0211e14c {
-    void func_ov003_020d185c(s32 a1);
-    void func_ov003_020d188c();
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ class CTextureVramBlock *mUnk_08;
+struct CaptureLoadBuffer {
+    void Alloc(s32 a1);
+    void Release();
+    /* 00 */ void *mData;
+    /* 04 */ s32 mSize;
+    /* 08 */ class CTextureVramBlock *mVramBlock;
 };
 
-struct Unkov003_020d18d8 {
-    void func_ov003_020d18d8(s32 a1);
-    void func_ov003_020d19c8();
-    /* 00 */ class CTextureVramBlock *mUnk_00[3];
-    /* 0c */ s32 mUnk_0c[3];
+struct CaptureSkillVram {
+    void Alloc(s32 a1);
+    void Release();
+    /* 00 */ class CTextureVramBlock *mBlocks[3];
+    /* 0c */ s32 mSizes[3];
 };
 
-struct Unkov003_0211e134 {
-    Unkov003_0211e134();
-    ~Unkov003_0211e134();
-    void func_ov003_020d1be4(s32 a1);
-    void func_ov003_020d1ac4();
-    void func_ov003_020d1b64();
-    void func_ov003_020d1b94();
-    void func_ov003_020d1a68();
-    /* 00 */ struct Unkov003_0211e14c mUnk_00;
-    /* 0c */ struct Unkov003_0211e14c mUnk_0c;
-    /* 18 */ struct Unkov003_0211e14c mUnk_18[7];
-    /* 6c */ struct Unkov003_020d18d8 mUnk_6c;
-    /* 84 */ struct Unkov003_020d18d8 mUnk_84[4];
-    /* e4 */ s32 mUnk_e4;
-    /* e8 */ void *mUnk_e8;
-    /* ec */ s32 mUnk_ec;
+struct CaptureBuffers {
+    CaptureBuffers();
+    ~CaptureBuffers();
+    void Init(s32 a1);
+    void Release();
+    void AllocPokemonData();
+    void AllocAssistData();
+    void ClearSkillVram();
+    /* 00 */ struct CaptureLoadBuffer mPokemonData;
+    /* 0c */ struct CaptureLoadBuffer mAssistVram;
+    /* 18 */ struct CaptureLoadBuffer mAssistData[7];
+    /* 6c */ struct CaptureSkillVram mAssistSkillVram;
+    /* 84 */ struct CaptureSkillVram mPokemonSkillVram[4];
+    /* e4 */ s32 mFlags;
+    /* e8 */ void *mHeapMemory;
+    /* ec */ s32 mHeapSize;
 };
 
 struct Unkov003_020e498cY {
@@ -145,17 +145,17 @@ extern struct Unkov003_020e45d8 data_ov003_0211e558;
 extern class CCapturePokemonManage data_ov003_02122174;
 
 struct Unkov003_020e45d8;
-struct Unkov003_020e45d8 *func_ov003_020d0fc4(void);
-struct Unkov003_020d1634 *func_ov003_020d1634(void);
-s32 func_ov003_020d1644(void);
-s32 func_ov003_020d1660(void);
-s32 func_ov003_020d1670(s32 a0);
-s32 func_ov003_020d16d8(s32 a0);
-s32 func_ov003_020d1700(s32 a0);
-s32 func_ov003_020d1724(s32 a0);
-s32 func_ov003_020d174c(s32 a0);
-s32 func_ov003_020d1774(s32 a0);
-s32 func_ov003_020d179c(s32 a0);
-struct Vec2 *func_ov003_020d17c8(s32 a0);
-s32 func_ov003_020d17f8(s32 a0);
-s32 func_ov003_020d1824(s32 a0);
+struct Unkov003_020e45d8 *GetPlayerManage(void);
+BOOL IsCaptureHost(void);
+s32 GetCapturePlayerCount(void);
+s32 GetCapturePokemonCount(void);
+s32 GetCapturePokemonObjectId(s32 index);
+s32 GetCapturePokemonId(s32 objectId);
+s32 GetCapturePokemonStatus(s32 objectId);
+s32 GetCapturePokemonGuardPoints(s32 objectId);
+s32 GetCapturePokemonGuardState(s32 objectId);
+s32 GetCapturePokemonPoints(s32 objectId);
+s32 func_ov003_020d179c(s32 objectId);
+struct Vec2 *GetCapturePokemonPosition(s32 objectId);
+BOOL IsCapturePokemonActive(s32 objectId);
+BOOL HasCapturePokemonDelayedHit(s32 objectId);

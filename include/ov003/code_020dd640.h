@@ -152,7 +152,7 @@ public:
     void LeaveDelta();
     s32 SetComboCount(s32 a1);
     void ResetCombo();
-    void ReadPlayerRecord(struct Unkov003_020d11d4C *a1);
+    void ReadPlayerRecord(struct CapturePlayerRecord *a1);
     void UpdateAndDrawChargeAnim();
     s32 ComputeMultiPlayDamage(struct Unkov003_020eb170B *a1);
     s32 ComputeCircleDamage(class CCapturePokemon *a1, s32 a2, s32 a3);

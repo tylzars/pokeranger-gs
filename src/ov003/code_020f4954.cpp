@@ -64,7 +64,7 @@ void CCapturePokemonNormalState::func_v0() {
 void CCapturePokemonNormalState::func_v1(s32 a1, Unkov003_020f49f0Z **a2) {
     u8 b0[12];
 
-    func_ov003_020f49f0(this, a2, data_ov003_0211e234, b0);
+    func_ov003_020f49f0(this, a2, gCaptureCommandManage, b0);
 }
 
 s32 func_ov003_020f49f0(void *a0, Unkov003_020f49f0Z **a1, CCaptureCommandManage *a2, u8 *a3) {
@@ -74,7 +74,7 @@ s32 func_ov003_020f49f0(void *a0, Unkov003_020f49f0Z **a1, CCaptureCommandManage
 
 void CCapturePokemonState::func_v2() {}
 
-void CCapturePokemon::func_ov003_020f4a14(Unkov003_020d11d4D *a1) {
+void CCapturePokemon::func_ov003_020f4a14(CapturePokemonRecord *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -84,38 +84,38 @@ void CCapturePokemon::func_ov003_020f4a14(Unkov003_020d11d4D *a1) {
     s32 v8;
     Unkov003_020f26f4 sp0;
 
-    if (a1->mUnk_06 != 0) {
-        v1 = a1->mUnk_0b & 7;
+    if (a1->mCommand != 0) {
+        v1 = a1->mSerialBits & 7;
         if (mUnk_23f != v1) {
             mUnk_23f = v1;
-            func_v30(a1->mUnk_06, &a1->mUnk_0c);
+            func_v30(a1->mCommand, &a1->mArgs);
             mUnk_212 = mUnk_212 | 2;
         }
-    } else if (!func_ov003_020d1634()) {
+    } else if (!IsCaptureHost()) {
         gScreenFaders.IsFading(0);
     }
-    v2 = (a1->mUnk_0b >> 3) & 7;
+    v2 = (a1->mSerialBits >> 3) & 7;
     if (mUnk_240 != v2) {
         mUnk_240 = v2;
-        v3 = a1->mUnk_07;
+        v3 = a1->mHitFlags;
         if ((v3 & 0x13) != 0) {
             v4 = (v3 & 1) != 0 ? 1 : 2;
-            sp0.mUnk_00_2[0] = a1->mUnk_00;
-            sp0.mUnk_00_3[2] = a1->mUnk_08 & 0x3f;
+            sp0.mUnk_00_2[0] = a1->mDamage;
+            sp0.mUnk_00_3[2] = a1->mStatusBits & 0x3f;
             sp0.mUnk_00_3[3] = 0;
-            if (data_ov003_0211e224->func_ov003_020d40cc()) {
+            if (gCurrentCaptureContext->IsSinglePlay()) {
                 sp0.mUnk_00_3[4] = a1->mUnk_0a;
             } else {
                 sp0.mUnk_00_3[4] = 0;
             }
-            if ((a1->mUnk_07 & 1) != 0) {
-                sp0.mUnk_00_3[3] = a1->mUnk_09;
+            if ((a1->mHitFlags & 1) != 0) {
+                sp0.mUnk_00_3[3] = a1->mComboCount;
             }
             func_ov003_020f2690(v4, 1, &sp0);
         }
     }
-    if (!func_ov003_020d1634()) {
-        v5 = a1->mUnk_08 & 0x3f;
+    if (!IsCaptureHost()) {
+        v5 = a1->mStatusBits & 0x3f;
         if (v5 != 0) {
             v6 = v5 & 0xff;
             if (v6 != mUnk_213) {
@@ -124,14 +124,14 @@ void CCapturePokemon::func_ov003_020f4a14(Unkov003_020d11d4D *a1) {
         } else {
             func_ov003_020f217c(0, 0);
         }
-        if ((a1->mUnk_08 & 0x80) != 0) {
+        if ((a1->mStatusBits & 0x80) != 0) {
             if (mUnk_1e8 != 1) {
                 func_ov003_020f12e0(1, 0);
             }
         } else if (mUnk_1e8 == 1) {
             func_ov003_020f12e0(0, 0);
         }
-        if ((a1->mUnk_08 & 0x40) != 0) {
+        if ((a1->mStatusBits & 0x40) != 0) {
             mUnk_21d = 1;
             mUnk_21c = 1;
             v8 = a1->mUnk_0a;
@@ -141,26 +141,26 @@ void CCapturePokemon::func_ov003_020f4a14(Unkov003_020d11d4D *a1) {
             mUnk_21c = 0;
             mUnk_220 = 0;
         }
-        mUnk_20c = a1->mUnk_04;
-        mUnk_1ea = a1->mUnk_02;
+        mUnk_20c = a1->mGuardPoints;
+        mUnk_1ea = a1->mPoints;
         if (mUnk_21a != 1 && mUnk_1ea == 0) {
             func_ov003_020f1a0c();
         }
     }
-    mUnk_708 = a1->mUnk_00;
-    mUnk_70a = a1->mUnk_02;
-    mUnk_70c = a1->mUnk_04;
-    mUnk_70e = a1->mUnk_06;
-    mUnk_70f = a1->mUnk_07;
-    mUnk_710 = a1->mUnk_08;
-    mUnk_711 = a1->mUnk_09;
+    mUnk_708 = a1->mDamage;
+    mUnk_70a = a1->mPoints;
+    mUnk_70c = a1->mGuardPoints;
+    mUnk_70e = a1->mCommand;
+    mUnk_70f = a1->mHitFlags;
+    mUnk_710 = a1->mStatusBits;
+    mUnk_711 = a1->mComboCount;
     mUnk_712 = a1->mUnk_0a;
-    mUnk_713 = a1->mUnk_0b;
-    mUnk_714 = a1->mUnk_0c;
+    mUnk_713 = a1->mSerialBits;
+    mUnk_714 = a1->mArgs;
 }
 
 void CCapturePokemon::func_ov003_020f4cc0() {
-    data_ov003_0211e234->func_ov003_020d114c(mUnk_08 & 0xff);
+    gCaptureCommandManage->ClearPokemonRecord(mUnk_08 & 0xff);
     mUnk_23f = 0;
     mUnk_240 = 0;
 }

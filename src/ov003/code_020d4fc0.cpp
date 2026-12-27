@@ -33,7 +33,7 @@ s32 gResultBonusPoints[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8,
 
 static inline CCapturePlayer *ComputeBonus_inline() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *p = data_ov003_0211e230->mUnk_00[i];
+        CCapturePlayer *p = gCapturePlayerManage->mUnk_00[i];
         if (p != NULL && p->mKind == 1) {
             return p;
         }
@@ -41,58 +41,58 @@ static inline CCapturePlayer *ComputeBonus_inline() {
     return NULL;
 }
 
-void Unkov003_020d4fc0::ComputeBonus() {
-    Unkov003_020d4fc0 *self = this;
-    CCaptureContext *context = data_ov003_0211e224;
+void CaptureResultBonus::ComputeBonus() {
+    CaptureResultBonus *self = this;
+    CCaptureContext *context = gCurrentCaptureContext;
     CCapturePlayer *player = ComputeBonus_inline();
 
     for (s32 i = 0; i < 8; i++) {
-        self->mUnk_00[i] = 0;
+        self->mBonusIds[i] = 0;
     }
-    self->mUnk_20 = 0;
+    self->mTotalPoints = 0;
     if (player->mStats.mUnk_52 != 0) {
-        self->mUnk_00[0] = 3;
-    } else if (context->mUnk_04 < 420) {
-        self->mUnk_00[0] = 2;
-    } else if (context->mUnk_04 < 1200) {
-        self->mUnk_00[0] = 1;
+        self->mBonusIds[0] = 3;
+    } else if (context->mCaptureFrames < 420) {
+        self->mBonusIds[0] = 2;
+    } else if (context->mCaptureFrames < 1200) {
+        self->mBonusIds[0] = 1;
     }
     if (player->mIsUndamaged != FALSE) {
-        self->mUnk_00[1] = 4;
+        self->mBonusIds[1] = 4;
     }
     s32 highestCombo = player->mStats.mUnk_4e;
     if (highestCombo >= 99) {
-        self->mUnk_00[2] = 17;
+        self->mBonusIds[2] = 17;
     } else if (highestCombo >= 50) {
-        self->mUnk_00[2] = 16;
+        self->mBonusIds[2] = 16;
     } else if (highestCombo >= 45) {
-        self->mUnk_00[2] = 15;
+        self->mBonusIds[2] = 15;
     } else if (highestCombo >= 40) {
-        self->mUnk_00[2] = 14;
+        self->mBonusIds[2] = 14;
     } else if (highestCombo >= 35) {
-        self->mUnk_00[2] = 13;
+        self->mBonusIds[2] = 13;
     } else if (highestCombo >= 30) {
-        self->mUnk_00[2] = 12;
+        self->mBonusIds[2] = 12;
     } else if (highestCombo >= 25) {
-        self->mUnk_00[2] = 11;
+        self->mBonusIds[2] = 11;
     } else if (highestCombo >= 20) {
-        self->mUnk_00[2] = 10;
+        self->mBonusIds[2] = 10;
     } else if (highestCombo >= 15) {
-        self->mUnk_00[2] = 9;
+        self->mBonusIds[2] = 9;
     } else if (highestCombo >= 10) {
-        self->mUnk_00[2] = 8;
+        self->mBonusIds[2] = 8;
     } else if (highestCombo >= 5) {
-        self->mUnk_00[2] = 7;
+        self->mBonusIds[2] = 7;
     }
     s32 shortestLoopFrames = player->mStats.mUnk_4c;
     if (shortestLoopFrames < 9) {
-        self->mUnk_00[3] = 19;
+        self->mBonusIds[3] = 19;
     } else if (shortestLoopFrames < 12) {
-        self->mUnk_00[3] = 18;
+        self->mBonusIds[3] = 18;
     }
     s32 x = player->mStats.mUnk_4f;
     if (x >= 1) {
-        self->mUnk_00[4] = 20;
+        self->mBonusIds[4] = 20;
     }
     SaveData *save = &gSaveData;
     s32 milestone = 0;
@@ -110,28 +110,28 @@ void Unkov003_020d4fc0::ComputeBonus() {
         }
     }
     if (milestone > 0) {
-        self->mUnk_00[5] = milestone + 26;
+        self->mBonusIds[5] = milestone + 26;
     }
     if (player->mStats.mUnk_50 != 0) {
-        self->mUnk_00[6] = 29;
+        self->mBonusIds[6] = 29;
     }
     if (player->mStats.mUnk_51 >= 2) {
-        self->mUnk_00[7] = 30;
+        self->mBonusIds[7] = 30;
     }
     for (s32 i = 0; i < 8; i++) {
-        if (self->mUnk_00[i] != 0) {
-            self->mUnk_20 += self->GetCategoryPoints(i);
+        if (self->mBonusIds[i] != 0) {
+            self->mTotalPoints += self->GetCategoryPoints(i);
         }
     }
-    if (self->mUnk_20 >= 10) {
-        self->mUnk_24 = 0;
-    } else if (self->mUnk_20 >= 5) {
-        self->mUnk_24 = 1;
+    if (self->mTotalPoints >= 10) {
+        self->mRank = 0;
+    } else if (self->mTotalPoints >= 5) {
+        self->mRank = 1;
     } else {
-        self->mUnk_24 = 2;
+        self->mRank = 2;
     }
-    self->mUnk_29 = 0;
-    if (self->mUnk_24 != 0) {
+    self->mImprovedPokemonCount = 0;
+    if (self->mRank != 0) {
         return;
     }
     for (s32 i = 0; i < 8; i++) {
@@ -140,19 +140,19 @@ void Unkov003_020d4fc0::ComputeBonus() {
             break;
         }
         if (gSaveData.GetBrowserState(caughtAgain->mX) != 6) {
-            self->mUnk_29++;
+            self->mImprovedPokemonCount++;
         }
     }
 }
 
-s32 Unkov003_020d4fc0::GetCategoryPoints(s32 index) {
-    return gResultBonusPoints[mUnk_00[index]];
+s32 CaptureResultBonus::GetCategoryPoints(s32 index) {
+    return gResultBonusPoints[mBonusIds[index]];
 }
 
-s32 Unkov003_020d4fc0::GetBrowserState() {
+s32 CaptureResultBonus::GetBrowserState() {
     s32 rank;
 
-    rank = mUnk_24;
+    rank = mRank;
     switch (rank) {
         case 0:
             return 6;

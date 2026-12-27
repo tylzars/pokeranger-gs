@@ -47,7 +47,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
     struct Unkov003_020f8eacT *a;
 
     mUnk_08++;
-    a = a1->mUnk_54;
+    a = a1->mCommuNotice;
     if (a1->mUnk_44 != 0) {
         a1->mUnk_44 = 0;
     }
@@ -81,12 +81,12 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
                 reg_G2_WIN0V = 0x6060;
                 mUnk_10 = 0x60;
                 gScreenFaders.StartFadeIn(0, 5, 1);
-                a1->func_v4();
-                if (func_ov003_020d1634() != 0) {
-                    a1->func_v19();
+                a1->ResetCapture();
+                if (IsCaptureHost() != 0) {
+                    a1->StoreParentInfo();
                 }
-                a1->mUnk_20 = 1;
-                a1->mUnk_48 = 1;
+                a1->mIsPaused = TRUE;
+                a1->mIsIntrusion = TRUE;
                 gSoundManager.StartSeqArc(0x162);
                 func_ov003_020fcd44(2);
             }
@@ -119,20 +119,20 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
                 }
             }
             if (mUnk_08 >= 120) {
-                if (a1->func_v17() != 0 || func_ov003_020fd49c(a1) != 0 || mUnk_18 != 0) {
-                    a1->mUnk_31 = 0;
+                if (a1->IsTimeUp() != 0 || func_ov003_020fd49c(a1) != 0 || mUnk_18 != 0) {
+                    a1->mChangedMembers = 0;
                     gScreenFaders.StartFadeOut(0, 5, 2);
                     func_ov003_020fcd44(6);
                 } else {
                     mUnk_08 = 120;
                 }
-            } else if (func_ov003_020d1634() == 0 && func_ov003_020fd4e0(a1) != 0) {
+            } else if (IsCaptureHost() == 0 && func_ov003_020fd4e0(a1) != 0) {
                 mUnk_18 = 1;
             }
             break;
         case 5:
             if (func_ov003_020fd49c(a1) != 0) {
-                a1->mUnk_31 = 0;
+                a1->mChangedMembers = 0;
                 gScreenFaders.StartFadeOut(0, 5, 2);
                 func_ov003_020fcd44(6);
             }
@@ -141,7 +141,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
             if (mUnk_08 >= 7) {
                 GX_SetVisiblePlane(0x11);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
-                a1->func_ov003_020d3d80(1);
+                a1->RequestState(CAPTURE_STATE_NORMAL);
             }
             break;
     }
@@ -156,13 +156,13 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
 }
 
 s32 CCaptureIntrusionState::func_v2() {
-    data_ov003_0211e224->mUnk_54->func_ov003_020f91e0();
+    gCurrentCaptureContext->mCommuNotice->func_ov003_020f91e0();
 }
 
 void CCaptureIntrusionState::func_v3() {
     s32 v1;
 
-    data_ov003_0211e224->mUnk_54->func_ov003_020f91dc();
+    gCurrentCaptureContext->mCommuNotice->func_ov003_020f91dc();
     for (s32 i = 0; i < mUnk_20; i++) {
         mUnk_1c[i].func_ov003_020fd454();
     }
@@ -277,20 +277,20 @@ void func_ov003_020fd494(Unkov003_020fd260 *a0, s32 a1) {
 }
 
 s32 CCaptureIntrusionState::func_ov003_020fd49c(CCaptureContext *a1) {
-    if (func_ov003_020d1634() != 0) {
-        return a1->func_ov003_020d2e58();
+    if (IsCaptureHost() != 0) {
+        return a1->AreMembersReady();
     }
-    if (a1->mUnk_33 != 6) {
+    if (a1->mHostState != CAPTURE_STATE_INTRUSION) {
         return 1;
     }
-    return a1->mUnk_34 == 0;
+    return a1->mHostStateArg == 0;
 }
 
 s32 CCaptureIntrusionState::func_ov003_020fd4e0(CCaptureContext *a1) {
-    if (a1->mUnk_33 != 6) {
+    if (a1->mHostState != CAPTURE_STATE_INTRUSION) {
         return 1;
     }
-    return a1->mUnk_34 == 0;
+    return a1->mHostStateArg == 0;
 }
 
 CCaptureDataChangeState::CCaptureDataChangeState() {}
@@ -301,7 +301,7 @@ void CCaptureDataChangeState::Init(CCaptureContext *a1) {
     mUnk_0a = 0;
 }
 
-void CCaptureDataChangeState::func_v1(CCaptureContext *a1, s32 a2) {
+void CCaptureDataChangeState::Proc(CCaptureContext *a1, s32 a2) {
     func_ov003_020fd550(a1);
 }
 
@@ -323,10 +323,10 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                 v2 = (*&gBinaryFileLoadManage);
                 v3 = v2->mQueueReadIndex != v2->mQueueWriteIndex;
                 if (v3 == 0) {
-                    a1->func_v4();
-                    if (a1->func_ov003_020d40cc() && (*&data_ov003_0211e230)) {
-                        data_ov003_0211e230->mUnk_00[0]->ResetCombo();
-                        data_ov003_0211e230->func_ov003_020e4a8c();
+                    a1->ResetCapture();
+                    if (a1->IsSinglePlay() && (*&gCapturePlayerManage)) {
+                        gCapturePlayerManage->mUnk_00[0]->ResetCombo();
+                        gCapturePlayerManage->func_ov003_020e4a8c();
                     }
                     v5 = &gSoundManager;
                     v5->func_02021dc8();
@@ -334,13 +334,13 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                     v5->LoadGroup(0x7f);
                     v5->LoadGroup(0x73);
                     v5->LoadGroup(0x8f);
-                    if (a1->func_ov003_020d40cc() && (*&data_ov003_0211e230) &&
-                        data_ov003_0211e230->mUnk_00[0]->mPichuSupport != 0) {
+                    if (a1->IsSinglePlay() && (*&gCapturePlayerManage) &&
+                        gCapturePlayerManage->mUnk_00[0]->mPichuSupport != 0) {
                         v5->LoadGroup(0xd2);
                         v5->LoadGroup(0xbc);
                     }
                     v5->SetSeqTempoRatio(0x100);
-                    v7 = data_ov003_0211e22c;
+                    v7 = gCapturePokemonManage;
                     if (v7->func_ov003_020f3ef4() != 0) {
                         v7->func_ov003_020f3f4c();
                     } else if (v7->func_ov003_020f3fa0() != 0) {
@@ -358,12 +358,12 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                 gSoundManager.func_02021e10();
                 mUnk_08 = 0;
                 mUnk_0a = 2;
-                v10 = data_ov003_0211e230;
+                v10 = gCapturePlayerManage;
                 if (v10) {
                     v10->func_ov003_020e4abc();
                 }
-                if (func_ov003_020d1634() != 0) {
-                    a1->func_ov003_020d3d80(1);
+                if (IsCaptureHost() != 0) {
+                    a1->RequestState(CAPTURE_STATE_NORMAL);
                     return 1;
                 }
             }
@@ -374,7 +374,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
     return 0;
 }
 
-void CCaptureDataChangeState::func_v4(CCaptureContext *a1) {}
+void CCaptureDataChangeState::Leave(CCaptureContext *a1) {}
 
 void CCaptureDataChangeState::func_v3() {}
 

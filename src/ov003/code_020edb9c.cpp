@@ -159,7 +159,7 @@ void CCapturePokemon::func_v28() {
     if (mUnk_2c3c.mEnabled != 0) {
         mUnk_2c3c.Disable();
     }
-    if (func_ov003_020d1634() != 0) {
+    if (IsCaptureHost() != 0) {
         if (mUnk_369f != 0) {
             mUnk_298[0].Reset();
             mUnk_298[0].ExecInstructions_inline2((s32) this);
@@ -178,7 +178,7 @@ void CCapturePokemon::func_v28() {
 
 void CCapturePokemon::func_ov003_020ef53c() {
     Unkov003_020f7d70 *v1;
-    struct Unkov003_020d1634 *v2;
+    BOOL v2;
     s32 v3;
     s32 t0;
     s32 t1;
@@ -188,7 +188,7 @@ void CCapturePokemon::func_ov003_020ef53c() {
     if (v1) {
         v1->func_ov003_020f8114();
     }
-    v2 = func_ov003_020d1634();
+    v2 = IsCaptureHost();
     if (v2) {
         v3 = mUnk_369f;
         if (v3 != 0) {
@@ -239,7 +239,7 @@ void CCapturePokemon::func_ov003_020ef63c(u32 a1) {
             if ((mUnk_213 & 4) == 0) {
                 func_ov003_020efd88();
             }
-            if (mUnk_71c && data_ov003_0211e224->mUnk_10 != 8) {
+            if (mUnk_71c && gCurrentCaptureContext->mState != CAPTURE_STATE_BEFORE) {
                 v2 = mUnk_6e4;
                 if (v2 <= a1) {
                     mUnk_6e4 = 0;
@@ -251,7 +251,7 @@ void CCapturePokemon::func_ov003_020ef63c(u32 a1) {
                 (*v4)->mUnk_04(v4, a1, this);
             }
         }
-        if (func_ov003_020d1634()) {
+        if (IsCaptureHost()) {
             func_ov003_020efe80(a1);
         }
         func_ov003_020f0650(a1);
@@ -499,11 +499,11 @@ void CCapturePokemon::func_ov003_020efd88() {
     u32 v4;
     s32 v6;
 
-    if (func_ov003_020d1634() == 0 || mUnk_1e8 == 1) {
+    if (IsCaptureHost() == 0 || mUnk_1e8 == 1) {
         return;
     }
-    v2 = data_ov003_0211e224;
-    if ((v2->mUnk_2d & 1) != 0 && v2->mUnk_c2 == 0) {
+    v2 = gCurrentCaptureContext;
+    if ((v2->mScriptedMode & 1) != 0 && v2->mScriptedRecovery == FALSE) {
         return;
     }
     v4 = mUnk_1e4;
@@ -715,7 +715,7 @@ void CCapturePokemon::func_ov003_020f0650(s32 a1) {
     s32 v2;
     s32 v3;
 
-    if (func_ov003_020d1634() == 0) {
+    if (IsCaptureHost() == 0) {
         return;
     }
     v1 = mUnk_21c;
@@ -723,7 +723,7 @@ void CCapturePokemon::func_ov003_020f0650(s32 a1) {
         v2 = v1 - 1;
         mUnk_21c = v2;
         if ((v2 & 0xff) == 0) {
-            data_ov003_0211e234->func_ov003_020d14ec(mUnk_08 & 0xff);
+            gCaptureCommandManage->ApplyDelayedHit(mUnk_08 & 0xff);
         }
     }
     v3 = mUnk_21d;
@@ -740,7 +740,7 @@ void CCapturePokemon::func_v29() {
     if ((mUnk_212 & 4) == 0) {
         return;
     }
-    if (!func_ov003_020d1634()) {
+    if (!IsCaptureHost()) {
         return;
     }
     mUnk_298[0].ExecInstructions(0xfffff);
@@ -770,7 +770,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
     s32 v19;
 
     v1 = p->mUnk_369f;
-    v2 = data_ov003_0211e224;
+    v2 = gCurrentCaptureContext;
     switch (v1) {
         case 0: {
             m = &gCaptureActorDataManage;
@@ -778,9 +778,9 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
             if (!v3) {
                 return 0;
             }
-            v4 = data_ov003_0211e134.mUnk_00.mUnk_04 != 0;
+            v4 = gCaptureBuffers.mPokemonData.mSize != 0;
             if (v4 != 0) {
-                p->SetData(v3, data_ov003_0211e134.mUnk_00.mUnk_08);
+                p->SetData(v3, gCaptureBuffers.mPokemonData.mVramBlock);
             } else {
                 p->SetData(v3, 0);
             }
@@ -788,7 +788,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
             v5 = p->mUnk_28c.func_ov003_020f7ca8(p->mUnk_6e0);
             p->mUnk_294 = v5;
             if (v5 != 0) {
-                if (func_ov003_020d1634()) {
+                if (IsCaptureHost()) {
                     p->mUnk_298[0].ExecInstructions_inline2((s32) this);
                     p->mUnk_298[0].StartNamedFunction(p->mUnk_294, "proc_AI");
                 }
@@ -800,7 +800,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                 p->mUnk_3a78.Enable();
                 p->mUnk_2fe4.func_ov003_020f85e4(&gCaptureActorDataManage);
                 p->mUnk_2c3c.SetData(m->FindData(0x18d9, 0xff, 0x45), 0);
-                v10 = v2->func_ov003_020d4088() != 0 ? m->FindData(0x18dd, 1, 0x45) : m->FindData(0x18dc, 1, 0x45);
+                v10 = v2->IsSkyCapture() != 0 ? m->FindData(0x18dd, 1, 0x45) : m->FindData(0x18dc, 1, 0x45);
                 p->mUnk_2e10.SetData(v10, 0);
                 p->mUnk_2e10.Enable();
                 p->mUnk_2e10.SetAnim(1, 1);
@@ -844,7 +844,7 @@ void CCapturePokemon::func_ov003_020f0a7c(s32 a1) {
     Unkov003_020f7d70 *v1;
     CPokemonSkill *v2;
 
-    if (!data_ov003_0211e224->func_ov003_020d40cc()) {
+    if (!gCurrentCaptureContext->IsSinglePlay()) {
         mDrawImp.mScaleX = 0x1000;
         mDrawImp.mScaleY = 0x1000;
         mAlpha = 0x1f;
@@ -864,7 +864,7 @@ void CCapturePokemon::func_ov003_020f0a7c(s32 a1) {
 }
 
 void CCapturePokemon::Draw() {
-    CCaptureContext *a = data_ov003_0211e224;
+    CCaptureContext *a = gCurrentCaptureContext;
     BOOL b;
 
     if (func_ov003_020f06f8() == 0) {
@@ -874,9 +874,9 @@ void CCapturePokemon::Draw() {
     if (mUnk_1ea != 0) {
         if (mUnk_20c != 0) {
             mUnk_720.func_ov003_020f4858(mUnk_20c, mUnk_20e);
-        } else if (a->func_ov003_020d40cc() != 0 || mUnk_21c == 0) {
+        } else if (a->IsSinglePlay() != 0 || mUnk_21c == 0) {
             mUnk_720.func_ov003_020f483c(mUnk_1ea);
-        } else if (func_ov003_020d1634() != 0) {
+        } else if (IsCaptureHost() != 0) {
             s32 m = mUnk_1ea;
             s32 c = m - mUnk_21e;
             s32 d;
@@ -957,7 +957,7 @@ void CCapturePokemon::func_ov003_020f0fa4(s32 a1) {
 
     v1 = gCapturePokemonTable.GetEntry(a1);
     mUnk_24c = gPokeParamTable.GetEntry(a1);
-    v2 = data_ov003_0211e134.mUnk_00.mUnk_04 != 0;
+    v2 = gCaptureBuffers.mPokemonData.mSize != 0;
     if (v2 != 0) {
         func_ov003_020f752c(v1);
         gHeaps.SetCurrent(3);
@@ -974,11 +974,11 @@ void CCapturePokemon::func_ov003_020f103c(s32 a1) {
     void *v2;
     s32 v3;
 
-    v1 = data_ov003_0211e134.mUnk_00.mUnk_04;
+    v1 = gCaptureBuffers.mPokemonData.mSize;
     v2 = &gCaptureActorDataManage;
     v3 = v1 != 0;
     if (v3 != 0) {
-        RequestActorData(v2, a1, -1, mUnk_230, (s32) data_ov003_0211e134.mUnk_00.mUnk_00, v1, 0, 0, 0, 0);
+        RequestActorData(v2, a1, -1, mUnk_230, (s32) gCaptureBuffers.mPokemonData.mData, v1, 0, 0, 0, 0);
         return;
     }
     RequestActorData(v2, a1, -1, mUnk_230, 0, 0, 0, 0, 0, 0);
@@ -1093,14 +1093,14 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
         if (mUnk_369f != 0) {
             mUnk_36a0.Show(2);
         }
-        v6 = data_ov003_0211e224;
-        if (v6->func_ov003_020d4088() == 0) {
+        v6 = gCurrentCaptureContext;
+        if (v6->IsSkyCapture() == 0) {
             return;
         }
-        if (!v6->func_ov003_020d40cc()) {
+        if (!v6->IsSinglePlay()) {
             return;
         }
-        v8 = data_ov003_0211e230;
+        v8 = gCapturePlayerManage;
         for (v7 = 0; v7 < 4; v7++) {
             v9 = v8->mUnk_00[v7];
             if (v9 && v9->mKind == 1) {
@@ -1294,10 +1294,10 @@ void CCapturePokemon::func_ov003_020f1a0c() {
     mUnk_21a = 1;
     mUnk_3ff4->StartSeqArc(0x142);
     v1 = &gCaptureData.mSetup;
-    v2 = data_ov003_0211e22c->mUnk_1e;
+    v2 = gCapturePokemonManage->mUnk_1e;
     v3 = (v1->mFlags & 1) != 0 ? 0xf0 : v2 * 6 + 0x3c;
     mUnk_2fe4.func_ov003_020f8770(this, v3);
-    v4 = data_ov003_0211e22c;
+    v4 = gCapturePokemonManage;
     v4->mUnk_1e = v4->mUnk_1e + 1;
     if ((v1->mFlags & 1) != 0) {
         v5 = GetPosition()->mY;
@@ -1306,15 +1306,15 @@ void CCapturePokemon::func_ov003_020f1a0c() {
         v6 = gEnvEffectManage.AddEffect(0xa4);
         gEnvEffectManage.SetSlotPosition(0xa4, v6, &sp0);
         gEnvEffectManage.SetSlotDrawOrder(0xa4, v6, 0x845);
-        if (data_ov003_0211e224->func_ov003_020d40cc() == 0) {
-            func_ov003_020ffa44(data_ov003_0211e224);
+        if (gCurrentCaptureContext->IsSinglePlay() == 0) {
+            func_ov003_020ffa44(gCurrentCaptureContext);
             gCommuData.mIsTimerRunning = 0;
         }
     }
-    if (data_ov003_0211e224->func_ov003_020d40cc() == 0) {
-        func_ov003_020ffa44(data_ov003_0211e224);
+    if (gCurrentCaptureContext->IsSinglePlay() == 0) {
+        func_ov003_020ffa44(gCurrentCaptureContext);
         gCommuData.mBonusPoints += mUnk_248->mUnk_34;
-        data_ov003_0211e22c->mUnk_1c = mUnk_248->mUnk_34;
+        gCapturePokemonManage->mUnk_1c = mUnk_248->mUnk_34;
         gCaptureData.mOutcome.mResult = 1;
     }
     v8 = mUnk_2c38;
@@ -1345,7 +1345,7 @@ void CCapturePokemon::func_ov003_020f1c34() {
 
 static inline CCapturePlayer *func_ov003_020f1d14_inline() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *a = data_ov003_0211e230->mUnk_00[i];
+        CCapturePlayer *a = gCapturePlayerManage->mUnk_00[i];
 
         if (a != NULL && a->mKind == 1) {
             return a;
@@ -1358,9 +1358,9 @@ void CCapturePokemon::func_ov003_020f1d14() {
     CCaptureContext *v1;
 
     func_ov003_020f1d14_inline()->OnPokemonCaptured(this);
-    v1 = data_ov003_0211e224;
-    if (v1->func_ov003_020d40cc()) {
-        v1->func_ov003_020d3c10(mUnk_1e6);
+    v1 = gCurrentCaptureContext;
+    if (v1->IsSinglePlay()) {
+        v1->AddBrowserPokemon(mUnk_1e6);
     }
 }
 
@@ -1369,11 +1369,11 @@ s32 CCapturePokemon::func_ov003_020f1d94(s32 a1, s32 a2, s32 a3) {
     u32 v3;
     s32 v4;
 
-    v1 = data_ov003_0211e224;
-    if (v1->func_ov003_020d4088() != 0) {
+    v1 = gCurrentCaptureContext;
+    if (v1->IsSkyCapture() != 0) {
         return 0;
     }
-    if (v1->func_ov003_020d40cc()) {
+    if (v1->IsSinglePlay()) {
         if ((mUnk_248->mUnk_00 & 4) == 0) {
             return 0;
         }
@@ -1725,7 +1725,7 @@ static inline void func_ov003_020f26f4_inline(CCapturePokemon *a0) {
 }
 
 BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
-    CCaptureContext *v1 = data_ov003_0211e224;
+    CCaptureContext *v1 = gCurrentCaptureContext;
     mUnk_3a78.Disable();
     switch (a1) {
         case 3:
@@ -1974,13 +1974,13 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
             func_ov003_020f0a7c(1);
             return TRUE;
         case 22:
-            if (v1->func_ov003_020d4088() || !v1->func_ov003_020d40cc()) {
+            if (v1->IsSkyCapture() || !v1->IsSinglePlay()) {
                 return FALSE;
             }
             func_ov003_020f7314(a2->mUnk_00_2[0]);
             return TRUE;
         case 24:
-            if (v1->func_ov003_020d4088() || !v1->func_ov003_020d40cc()) {
+            if (v1->IsSkyCapture() || !v1->IsSinglePlay()) {
                 return FALSE;
             }
             func_ov003_020f7804(a2->mUnk_00_2[0]);

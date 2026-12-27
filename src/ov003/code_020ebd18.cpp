@@ -273,7 +273,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
     s32 v1;
     Unkov003_020ea56cV *v2;
     PokeParam *v3;
-    struct Unkov003_0211e14c *v4;
+    struct CaptureLoadBuffer *v4;
     s32 v5;
     s32 v6;
     struct ActorData *v7;
@@ -288,10 +288,10 @@ s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
     v3 = gPokeParamTable.GetEntry(a1);
     gCapturePokemonTable.GetEntry(a1);
     v2->func_ov003_020e9ef8(a1, a2, 1);
-    v4 = &data_ov003_0211e134.mUnk_18[mUnk_ed5];
-    v5 = v4->mUnk_04;
+    v4 = &gCaptureBuffers.mAssistData[mUnk_ed5];
+    v5 = v4->mSize;
     v6 = v5 != 0;
-    v7 = v6 != 0 ? RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, (s32) v4->mUnk_00, v5, 0, 0, 0, 0)
+    v7 = v6 != 0 ? RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, (s32) v4->mData, v5, 0, 0, 0, 0)
                  : RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     v8 = v7;
     if (v8 != 0) {
@@ -307,7 +307,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     Unkov003_020ea56cV *v2;
     PokeParam *v3;
-    struct Unkov003_0211e14c *v4;
+    struct CaptureLoadBuffer *v4;
     s32 v5;
     s32 v6;
     struct ActorData *v7;
@@ -322,10 +322,10 @@ s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
     v3 = gPokeParamTable.GetEntry(a1);
     gCapturePokemonTable.GetEntry(a1);
     v2->func_ov003_020e9fa8(a1, a2, a3, 1);
-    v4 = &data_ov003_0211e134.mUnk_18[mUnk_ed5];
-    v5 = v4->mUnk_04;
+    v4 = &gCaptureBuffers.mAssistData[mUnk_ed5];
+    v5 = v4->mSize;
     v6 = v5 != 0;
-    v7 = v6 != 0 ? RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, (s32) v4->mUnk_00, v5, 0, 0, 0, 0)
+    v7 = v6 != 0 ? RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, (s32) v4->mData, v5, 0, 0, 0, 0)
                  : RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     v8 = v7;
     if (v8 != 0) {
@@ -448,7 +448,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec7c4() {
     if (mUnk_ed0 == 0) {
         return 0;
     }
-    if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
+    if (gCurrentCaptureContext->IsSinglePlay() != 0) {
         mUnk_ed0->func_ov003_020ea1c8();
     }
     mUnk_ed9 = 2;
@@ -474,7 +474,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec814() {
         mUnk_ed9 = 3;
     }
     mUnk_ed0->func_ov003_020eaed4();
-    v2 = data_ov003_0211e224->func_ov003_020d40cc();
+    v2 = gCurrentCaptureContext->IsSinglePlay();
     if (v2 != 0) {
         v3 = mUnk_eb4;
         v4 = v3->mStats.mUnk_51;

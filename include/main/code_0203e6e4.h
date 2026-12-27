@@ -120,8 +120,8 @@ public:
 class CCaptureScene : public CScene {
 public:
     CCaptureScene();
-    s32 func_ov003_020d0544();
-    void func_ov003_020d05c4();
+    s32 UpdateCapture();
+    void ChangeState();
     virtual ~CCaptureScene();
     virtual s32 func_v2();
     virtual void func_v3();
@@ -132,8 +132,8 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    virtual void func_v14();
-    void func_ov003_020d01a4();
+    virtual void SetContext();
+    void InitDisplay();
     void LoadResourceBase();
 
     /* 10 */ u8 pad_10[0x4];
@@ -904,7 +904,7 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    virtual void func_v14();
+    virtual void SetContext();
     void func_ov003_020fe888();
 
     /* 18 */ class CCommuFieldUpper *mUnk_18;

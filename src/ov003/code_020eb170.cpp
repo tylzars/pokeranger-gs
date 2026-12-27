@@ -46,8 +46,8 @@ static inline CCaptureActor *func_ov003_020eb170_inline(s32 a0, s32 a1) {
 s32 Unkov003_020ea56cV::func_ov003_020eb170() {
     s32 v5;
     s32 v4;
-    CCaptureCommandManage *v1 = data_ov003_0211e234;
-    CCapturePokemonManage *v2 = data_ov003_0211e22c;
+    CCaptureCommandManage *v1 = gCaptureCommandManage;
+    CCapturePokemonManage *v2 = gCapturePokemonManage;
     CPokemonSkill *v3 = mUnk_f4;
     CActorEffectPokemonSkill *v6;
     s32 v7;
@@ -103,12 +103,12 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                     v12->mUnk_05 = v7;
                     v12->mUnk_00 = v13;
                     v12->mUnk_02 = mUnk_04;
-                    if (data_ov003_0211e224->func_ov003_020d40cc()) {
+                    if (gCurrentCaptureContext->IsSinglePlay()) {
                         v12->mUnk_04 = mUnk_15;
                     } else {
                         v12->mUnk_04 = (mUnk_4ec->mBoostBits & 4) != 0;
                     }
-                    v1->func_v2(&b74, 1);
+                    v1->StoreCommand(&b74, 1);
                 }
                 return 1;
             } else {
@@ -142,12 +142,12 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                     v12->mUnk_05 = v7;
                     v12->mUnk_00 = v13;
                     v12->mUnk_02 = mUnk_04;
-                    if (data_ov003_0211e224->func_ov003_020d40cc()) {
+                    if (gCurrentCaptureContext->IsSinglePlay()) {
                         v12->mUnk_04 = mUnk_15;
                     } else {
                         v12->mUnk_04 = (mUnk_4ec->mBoostBits & 4) != 0;
                     }
-                    v1->func_v2(&b18, 1);
+                    v1->StoreCommand(&b18, 1);
                 }
                 return 1;
             }
@@ -200,7 +200,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
     if (mUnk_4ec->mKind != 1) {
         return 0;
     }
-    v1 = data_ov003_0211e22c;
+    v1 = gCapturePokemonManage;
     if (mUnk_14 != 0) {
         return 0;
     }
@@ -265,7 +265,7 @@ void Unkov003_020ea56cV::func_ov003_020eb748() {
     if (mUnk_23 != 0) {
         mUnk_f4->Stop();
     }
-    if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
+    if (gCurrentCaptureContext->IsSinglePlay() != 0) {
         func_ov003_020eafa0();
         return;
     }

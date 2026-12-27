@@ -27,7 +27,7 @@ static inline CCapturePlayer *ExecCommand_inline(struct Unkov003_020e45d8 *a0, s
 }
 
 s32 CCapturePlayer::ExecCommand(s32 a1, union Unkov003_020e3874 *a2) {
-    if (mContext->mUnk_2a == 0 && (a1 == 0x89 || a1 == 0x8a || a1 == 0x8d)) {
+    if (mContext->mIsInputEnabled == FALSE && (a1 == 0x89 || a1 == 0x8a || a1 == 0x8d)) {
         return 0;
     }
     switch (a1) {
@@ -42,22 +42,22 @@ s32 CCapturePlayer::ExecCommand(s32 a1, union Unkov003_020e3874 *a2) {
             StartRisingParticles();
             ClearCaptureLine(this);
             if (a1 == 0x82) {
-                data_ov003_0211e22c->func_ov003_020f404c(c << 0xc, d << 0xc);
+                gCapturePokemonManage->func_ov003_020f404c(c << 0xc, d << 0xc);
             }
             ShowDamage(b, c << 0xc, d << 0xc);
             if (mKind == 1) {
-                s32 e = func_v2() - b;
+                s32 e = GetGaugeValue() - b;
                 if (e <= 0) {
-                    func_v3(0);
+                    SetGaugeValue(0);
                     StartGaugeEmpty();
                 } else {
                     s32 f = mGauge->mGaugeRatio;
-                    func_v3((u8) e);
+                    SetGaugeValue((u8) e);
                     if (b == 0) {
                         StartSeqArcIfOwn(0x163);
                     } else {
-                        s32 g = func_v2();
-                        s32 h = (g << 0xc) / func_v4();
+                        s32 g = GetGaugeValue();
+                        s32 h = (g << 0xc) / GetGaugeMax();
                         StartSeqArcIfOwn(0x165);
                         if (f > 0x333 && h <= 0x333) {
                             StartSeqArcIfOwn(0x151);
@@ -67,7 +67,7 @@ s32 CCapturePlayer::ExecCommand(s32 a1, union Unkov003_020e3874 *a2) {
                     }
                 }
                 if (mKind == 1 && b != 0) {
-                    mGauge->SetGaugeValue(func_v2(), TRUE);
+                    mGauge->SetGaugeValue(GetGaugeValue(), TRUE);
                     mStats.mUnk_48 = 1;
                     mIsUndamaged = FALSE;
                     if (mPichuSupport != 0) {
@@ -156,7 +156,7 @@ s32 CCapturePlayer::ExecCommand(s32 a1, union Unkov003_020e3874 *a2) {
             s32 c = a2->mUnk_00_2[3];
             mAssistManage->func_ov003_020ec630(mPartyIndex);
             mAssistManage->func_ov003_020ec748((struct Unkov003_020eb7c4 *) b, c);
-            if (mContext->func_ov003_020d40cc() != 0) {
+            if (mContext->IsSinglePlay() != 0) {
                 CheckEffectiveAssist();
                 if (mStats.mUnk_51 == 1) {
                     mStats.mUnk_51 = 2;
@@ -169,8 +169,8 @@ s32 CCapturePlayer::ExecCommand(s32 a1, union Unkov003_020e3874 *a2) {
             ExecCircleCommand(a2);
             break;
         case 0x8a:
-            if (mContext->func_ov003_020d40cc() == 0) {
-                CCapturePokemonManage *b = data_ov003_0211e22c;
+            if (mContext->IsSinglePlay() == 0) {
+                CCapturePokemonManage *b = gCapturePokemonManage;
                 if (b->func_ov003_020f3b38() == 0) {
                     return 0;
                 }
@@ -181,17 +181,17 @@ s32 CCapturePlayer::ExecCommand(s32 a1, union Unkov003_020e3874 *a2) {
                     return 0;
                 }
                 StartSeqArcIfOwn(0x148);
-                if (func_ov003_020d1634() == 0) {
+                if (IsCaptureHost() == 0) {
                     return 0;
                 }
                 ActorIterator c;
-                class CCaptureCommandManage *d = data_ov003_0211e234;
+                class CCaptureCommandManage *d = gCaptureCommandManage;
                 c.Init(b);
                 CActor *e;
                 while ((e = c.Next()) != 0) {
                     s32 f = e->mUnk_08 & 0xff;
                     if (a2->mUnk_00_3[2] & (1 << f)) {
-                        d->func_ov003_020d14b4(f, mPlayerManage->mUnk_20->mUnk_08);
+                        d->StartDelayedHit(f, mPlayerManage->mUnk_20->mUnk_08);
                     }
                 }
             }

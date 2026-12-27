@@ -56,7 +56,7 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
 
     v1 = gPokeParamTable.GetEntry(a0);
     v2 = v1->mAssistKind;
-    if (!data_ov003_0211e224->func_ov003_020d40cc() && v2 == POKE_ASSIST_RECOVER) {
+    if (!gCurrentCaptureContext->IsSinglePlay() && v2 == POKE_ASSIST_RECOVER) {
         v2 = 3;
     }
     v3 = v1->mSkillNumber;

@@ -127,7 +127,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
                 mFlags |= 2;
                 mFrames = 0;
                 mState = 5;
-            } else if (!(data_ov003_0211e224->mUnk_2d & 1) && ShouldSink() == TRUE) {
+            } else if (!(gCurrentCaptureContext->mScriptedMode & 1) && ShouldSink() == TRUE) {
                 StartSink();
                 mState = 0xa;
             }
@@ -259,7 +259,7 @@ BOOL CCapturePichuSupportBigIcon::IsTapped(Vec2 *center) {
     s32 unused7;
     s32 isInside;
 
-    if (func_ov003_020d0fc4()->mUnk_00[0]->mAssistState == CAPTURE_ASSIST_CHOOSING) {
+    if (GetPlayerManage()->mUnk_00[0]->mAssistState == CAPTURE_ASSIST_CHOOSING) {
         isChoosing = 1;
     } else {
         isChoosing = 0;

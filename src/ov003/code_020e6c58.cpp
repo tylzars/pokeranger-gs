@@ -196,7 +196,7 @@ void UnkStruct_020dce30::func_ov003_020e6fc4(s32 a1) {
     mUnk_10.mDrawImp.mScaleY = v1;
     v2 = a1;
     mUnk_1e4.mUnk_14 = mUnk_00;
-    if (!data_ov003_0211e224->func_ov003_020d40cc()) {
+    if (!gCurrentCaptureContext->IsSinglePlay()) {
         v2 = 0;
     }
     switch (v2) {

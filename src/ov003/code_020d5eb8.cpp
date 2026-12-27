@@ -114,7 +114,7 @@ static inline CCapturePlayer *func_ov003_020d6144_inline() {
     CCapturePlayer *v0;
 
     for (i = 0; i < 4; i++) {
-        v0 = data_ov003_0211e230->mUnk_00[i];
+        v0 = gCapturePlayerManage->mUnk_00[i];
         if (v0 != NULL && v0->mKind == 1) {
             return v0;
         }
@@ -126,8 +126,8 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
     switch (mLoadStep) {
         case 0:
             if (mMessageFile->TryFinishLoad() != 0 && mNameMessageFile->TryFinishLoad() != 0) {
-                mContext = data_ov003_0211e224;
-                mPokemonManage = data_ov003_0211e22c;
+                mContext = gCurrentCaptureContext;
+                mPokemonManage = gCapturePokemonManage;
                 mPlayer = func_ov003_020d6144_inline();
                 CollectPokemonRows();
                 mSpinBgFiles.Unload();
@@ -140,7 +140,7 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                 mBackBgFiles.LoadFile(&mBackBgFiles.mCharFile, 0x1000238, 0);
                 mBackBgFiles.LoadFile(&mBackBgFiles.mScreenFile, 0x100023a, 0);
                 mBackBgFiles.LoadFile(&mBackBgFiles.mPaletteFile, 0x1000239, 0);
-                mMenuManager.Init(1, data_ov003_0211e224->func_ov003_020d4088());
+                mMenuManager.Init(1, gCurrentCaptureContext->IsSkyCapture());
                 mMenuManager.StartLoadMenu(1, 0x1373, 0x2000, 0x2000, 7, 0, 0);
                 mLoadStep = 1;
             }
@@ -160,7 +160,7 @@ s32 CCaptureUpperNormalScreen::LoadScreen() {
                 mBackBgFiles.UploadChars(0, 0, 0);
                 mBackBgFiles.UploadScreenMap(0, 0, 0);
                 mBackBgFiles.UploadPalette(0, 0x20, 0);
-                if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
+                if (gCurrentCaptureContext->IsSkyCapture() == 0) {
                     SetBgOffset(mBackBgFiles.mBg, 0, 0);
                 }
                 for (i = 0; i < 4; i++) {
@@ -265,7 +265,7 @@ s32 CCaptureUpperNormalScreen::UpdateScreen() {
             UpdateIntro();
             break;
     }
-    if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
+    if (gCurrentCaptureContext->IsSkyCapture() == 0) {
         SetBgOffset(mBackBgFiles.mBg, 0, 0);
     }
     UpdateNumbers();
@@ -515,7 +515,7 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
             mMenuManager.SetButtonAnimation(1, gCaptureUpperRowComponents[i].mUnk_08, mPokemonCounts[i]);
         }
     }
-    mCaptureFrames = mContext->mUnk_04;
+    mCaptureFrames = mContext->mCaptureFrames;
     value = mCaptureFrames;
     hundredths = value % 60 * 100 / 60;
     v4 = value / 60 % 60;

@@ -90,66 +90,66 @@ s32 func_ov003_020fe0e8(s32 *a0) {
     v2 = new CCapturePokemonNormalState;
     v3 = v1->func_ov003_020f37b8(0, 1, pD, v2);
     v3->mUnk_212 = v3->mUnk_212 | 4;
-    v4 = (CCaptureUpperNormalScreen *) data_ov003_0211e224->mUnk_08->mScreen;
+    v4 = (CCaptureUpperNormalScreen *) gCurrentCaptureContext->mUpper->mScreen;
     v4->CollectPokemonRows();
     v4->PrintPokemonNames();
     return 0;
 }
 
 s32 func_ov003_020fe188(s32 *a0) {
-    data_ov003_0211e224->mUnk_be = *a0;
+    gCurrentCaptureContext->mScriptedLinePower = *a0;
     return 0;
 }
 
 s32 func_ov003_020fe1a4(s32 *a0) {
-    data_ov003_0211e224->mUnk_c0 = *a0;
+    gCurrentCaptureContext->mScriptedSkillPower = *a0;
     return 0;
 }
 
 s32 func_ov003_020fe1c0(s32 *a0) {
-    data_ov003_0211e224->mUnk_c5 = *a0;
+    gCurrentCaptureContext->mUnk_c5 = *a0;
     return 0;
 }
 
 s32 func_ov003_020fe1dc(void) {
-    data_ov003_0211e224->mUnk_c4 = 1;
+    gCurrentCaptureContext->mUnk_c4 = 1;
     return 0;
 }
 
 s32 func_ov003_020fe1f8(void) {
     s32 v1;
 
-    v1 = data_ov003_0211e224->mUnk_2b >= 3;
+    v1 = gCurrentCaptureContext->mProgress >= 3;
     return v1 == 0;
 }
 
 s32 func_ov003_020fe224(void) {
     s32 v1;
 
-    v1 = data_ov003_0211e224->mUnk_2b >= 4;
+    v1 = gCurrentCaptureContext->mProgress >= 4;
     return v1 == 0;
 }
 
 void func_ov003_020fe250(void) {
-    data_ov003_0211e22c->func_ov003_020f3b38();
+    gCapturePokemonManage->func_ov003_020f3b38();
 }
 
 s32 func_ov003_020fe268(void) {
-    data_ov003_0211e224->func_ov003_020d3fd8(0);
+    gCurrentCaptureContext->RequestRunaway(0);
     return 0;
 }
 
 s32 func_ov003_020fe288(s32 *a0) {
-    data_ov003_0211e224->mUnk_2c = *a0;
+    gCurrentCaptureContext->mScriptValue = *a0;
     return 0;
 }
 
 s32 func_ov003_020fe2a4(void) {
-    return *&data_ov003_0211e224->mUnk_2c;
+    return *&gCurrentCaptureContext->mScriptValue;
 }
 
 static inline CCapturePlayer *Unk020fe2b8_Find(void) {
-    Unkov003_020e45d8 *v1 = data_ov003_0211e230;
+    Unkov003_020e45d8 *v1 = gCapturePlayerManage;
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -167,7 +167,7 @@ s32 func_ov003_020fe2b8(s32 *a0) {
 }
 
 s32 func_ov003_020fe310(UnkS32x3 *a0) {
-    CActor *v1 = data_ov003_0211e22c->func_ov003_020f3408(a0->mUnk_00);
+    CActor *v1 = gCapturePokemonManage->func_ov003_020f3408(a0->mUnk_00);
 
     if (v1 != NULL) {
         v1->SetPositionXY(a0->mUnk_04 << 12, a0->mUnk_08 << 12);
@@ -176,7 +176,7 @@ s32 func_ov003_020fe310(UnkS32x3 *a0) {
 }
 
 s32 func_ov003_020fe354(s32 *a0) {
-    data_ov003_0211e224->mUnk_c2 = *a0;
+    gCurrentCaptureContext->mScriptedRecovery = *a0;
     return 0;
 }
 
@@ -186,7 +186,7 @@ s32 func_ov003_020fe370(void) {
     Unkov003_020e45d8 *v2;
 
     v1 = 0;
-    v2 = data_ov003_0211e230;
+    v2 = gCapturePlayerManage;
     while (TRUE) {
         v3 = v2->mUnk_00[v1];
         if (!v3 || v3->mKind != 1) {
@@ -231,12 +231,12 @@ s32 func_ov003_020fe42c(void) {
         v1->SetState(PLAYER_GAUGE_STATE_HIDING);
         v1->mSwapsWithSmall = FALSE;
     }
-    data_ov003_0211e224->mUnk_c3 = 1;
+    gCurrentCaptureContext->mIsInputBlocked = TRUE;
     return 0;
 }
 
 s32 func_ov003_020fe48c(void) {
-    data_ov003_0211e224->mUnk_c3 = 0;
+    gCurrentCaptureContext->mIsInputBlocked = FALSE;
     return 0;
 }
 
@@ -251,7 +251,7 @@ void CCommuCaptureScene::InitGraphics() {
     gDisplaySystem.ResetDisplayPartial(0);
     gDisplaySystem.InitTexturePool(0xb);
     gDisplaySystem.InitPalettePool(0x40);
-    func_ov003_020d01a4();
+    InitDisplay();
     GX_SetVisiblePlane(0x11);
 }
 
@@ -264,8 +264,8 @@ void CCommuCaptureScene::ReleaseResource() {
     CCaptureScene::ReleaseResource();
 }
 
-void CCommuCaptureScene::func_v14() {
-    data_ov003_0211dde0 = &data_ov003_021228a4;
+void CCommuCaptureScene::SetContext() {
+    gCaptureContext = &data_ov003_021228a4;
 }
 
 typedef s32 (*FN)(...);
@@ -284,23 +284,23 @@ void CCommuCaptureScene::func_ov003_020fe590() {
     func_ov003_020feb84();
     fp = func_ov003_020fe6a8;
     v3 = (fp(func_ov003_020feb84()->GetAid())->mArg >> 8) & 0xff;
-    if (data_ov003_0211e230->mUnk_14 != 0) {
+    if (gCapturePlayerManage->mUnk_14 != 0) {
         v5 = func_ov003_020feb84()->GetAid();
     } else {
         func_ov003_020feb84();
         v5 = fp(func_ov003_020feb84()->GetAid())->mArg & 0xff;
     }
-    *((u8 *) ((s32(*)(void))(s32) func_ov003_020d0fc4)() + 0x1c) = v5;
+    *((u8 *) ((s32(*)(void))(s32) GetPlayerManage)() + 0x1c) = v5;
     for (v7 = 0; v7 < 4; v7++) {
         if (v7 != func_ov003_020feb84()->GetAid() && ((1 << v7) & 0xff & v3) != 0) {
             func_ov003_020feb84();
-            v1->mUnk_d8[v7] = GetCaptureMemberData(v7)->mUnk_02;
+            v1->mPlayerStates[v7] = GetCaptureMemberData(v7)->mUnk_02;
         }
     }
 }
 
 CCaptureCommandManage *func_ov003_020fe698(void) {
-    return data_ov003_0211e234;
+    return gCaptureCommandManage;
 }
 
 struct CommuPlayerCommand *func_ov003_020fe6a8(s32 a0) {
@@ -310,7 +310,7 @@ struct CommuPlayerCommand *func_ov003_020fe6a8(s32 a0) {
 void CCommuCaptureScene::func_ov003_020fe6bc() {
     s32 v1;
     CCommuDataManager *v3;
-    Unkov003_020d11d4C *v4;
+    CapturePlayerRecord *v4;
 
     for (v1 = 0; v1 < 4; v1++) {
         struct Unk020422a4E *v2 = GetCaptureMemberData(v1);
@@ -319,7 +319,7 @@ void CCommuCaptureScene::func_ov003_020fe6bc() {
             func_ov003_020feb84();
             if (((1 << v1) & 0xff & ((func_ov003_020fe6a8(v1)->mArg >> 8) & 0xff)) != 0) {
                 func_ov003_020feb84();
-                v4 = &data_ov003_0211e234->mUnk_08[0];
+                v4 = &gCaptureCommandManage->mPlayerRecords[0];
                 func_ov003_020feb84();
                 MI_CpuCopy8(v2->mUnk_06, &v4[v1], 0xc);
             }
@@ -330,7 +330,7 @@ void CCommuCaptureScene::func_ov003_020fe6bc() {
 void CCommuCaptureScene::func_ov003_020fe76c() {
     struct Unk020422a4D *v3;
     CCommuDataManager *v5;
-    Unkov003_020d11d4C *v6;
+    CapturePlayerRecord *v6;
     CCommuDataManager *v7;
     CCaptureCommandManage *v8;
     CCaptureCommandManage *v9;
@@ -342,7 +342,7 @@ void CCommuCaptureScene::func_ov003_020fe76c() {
         struct Unk020422a4E *b = GetCaptureMemberData(v1);
         if (v1 != v5->GetAid() && (func_ov003_020feb84())->GetPlayerMode(v1 & 0xff) == 2) {
             func_ov003_020feb84();
-            v6 = data_ov003_0211e234->mUnk_08;
+            v6 = gCaptureCommandManage->mPlayerRecords;
             func_ov003_020feb84();
             MI_CpuCopy8(b->mUnk_06, &v6[v1], 0xc);
             func_ov003_020feb84();
@@ -351,16 +351,16 @@ void CCommuCaptureScene::func_ov003_020fe76c() {
                 func_ov003_020feb84();
                 v3 = GetCaptureHeader(v1);
                 if (v3->mUnk_04[1] != 0) {
-                    v8 = data_ov003_0211e234;
-                    v8->func_v2(v3->mUnk_04, 1);
+                    v8 = gCaptureCommandManage;
+                    v8->StoreCommand(v3->mUnk_04, 1);
                     func_ov003_020feb84();
-                    v9 = data_ov003_0211e234;
-                    v9->mUnk_06 = v3->mUnk_04[2];
-                    v9->mUnk_07 = v3->mUnk_04[3];
+                    v9 = gCaptureCommandManage;
+                    v9->mFirstPairSerials = v3->mUnk_04[2];
+                    v9->mSecondPairSerials = v3->mUnk_04[3];
                 }
-                v10 = data_ov003_0211e234;
+                v10 = gCaptureCommandManage;
                 func_ov003_020feb84();
-                MI_CpuCopy8(&GetCaptureLeaderData(v1)->mUnk_02, v10->mUnk_38, 0x14);
+                MI_CpuCopy8(&GetCaptureLeaderData(v1)->mUnk_02, v10->mPokemonRecords, 0x14);
             }
         }
     }
@@ -371,15 +371,15 @@ void CCommuCaptureScene::func_ov003_020fe888() {
     CCommuDataManager *v2;
     s32 v3;
 
-    v1 = data_ov003_0211e234;
+    v1 = gCaptureCommandManage;
     v2 = func_ov003_020feb84();
     v3 = v2->GetAid();
     func_ov003_020feb84();
-    MI_CpuCopy8(&v1->mUnk_04, GetCaptureHeader(v3)->mUnk_04, 4);
+    MI_CpuCopy8(&v1->mPendingTarget, GetCaptureHeader(v3)->mUnk_04, 4);
     func_ov003_020feb84();
-    MI_CpuCopy8(&v1->mUnk_08[v3], GetCaptureMemberData(v3)->mUnk_06, 0xc);
+    MI_CpuCopy8(&v1->mPlayerRecords[v3], GetCaptureMemberData(v3)->mUnk_06, 0xc);
     func_ov003_020feb84();
-    MI_CpuCopy8(v1->mUnk_38, &GetCaptureLeaderData(v3)->mUnk_02, 0x14);
+    MI_CpuCopy8(v1->mPokemonRecords, &GetCaptureLeaderData(v3)->mUnk_02, 0x14);
 }
 
 #pragma opt_propagation off
@@ -396,16 +396,16 @@ s32 CCommuCaptureScene::func_v2() {
         gCommuData.mExitKind = 1;
         return -2;
     }
-    data_ov003_0211e234->func_ov003_020d0990();
+    gCaptureCommandManage->StorePokemonRecords();
     func_ov003_020fe590();
-    if (data_ov003_0211e230->mUnk_14 != 0) {
+    if (gCapturePlayerManage->mUnk_14 != 0) {
         func_ov003_020fe6bc();
     } else {
         func_ov003_020fe76c();
     }
-    v1 = func_ov003_020d0544();
+    v1 = UpdateCapture();
     func_ov003_020fe888();
-    v3 = data_ov003_0211e234->mUnk_d8[func_ov003_020feb84()->GetAid()];
+    v3 = gCaptureCommandManage->mPlayerStates[func_ov003_020feb84()->GetAid()];
     v5 = func_ov003_020feb84()->GetAid();
     func_ov003_020feb84();
     GetCaptureMemberData(v5)->mUnk_02 = v3;
@@ -459,8 +459,8 @@ void CCommuCaptureScene::func_v7(s32 a1) {
     if (v1 != 0) {
         v1->func_v2();
     }
-    v2 = data_ov003_0211dde0;
-    v2->func_v7();
+    v2 = gCaptureContext;
+    v2->UpdateAfterVBlank();
     CCommuFieldUpper *v3 = mUnk_18;
     if (v3 == 0) {
         return;

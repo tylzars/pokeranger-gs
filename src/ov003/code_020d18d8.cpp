@@ -98,170 +98,170 @@
 #include "main/code_02052d68.h"
 #include "main/code_02055370.h"
 
-void Unkov003_020d18d8::func_ov003_020d18d8(s32 a1) {
-    s32 v1;
-    s32 v2;
+void CaptureSkillVram::Alloc(s32 layout) {
+    s32 i;
+    s32 size;
 
-    func_ov003_020d19c8();
-    switch (a1) {
+    Release();
+    switch (layout) {
         case 0:
-            mUnk_0c[0] = 0;
-            mUnk_0c[1] = 0x8000;
-            mUnk_0c[2] = 0;
+            mSizes[0] = 0;
+            mSizes[1] = 0x8000;
+            mSizes[2] = 0;
             break;
         case 1:
-            mUnk_0c[0] = 0;
-            mUnk_0c[1] = 0x8000;
-            mUnk_0c[2] = 0;
+            mSizes[0] = 0;
+            mSizes[1] = 0x8000;
+            mSizes[2] = 0;
             break;
         case 2:
-            mUnk_0c[0] = 0x2000;
-            mUnk_0c[1] = 0x6000;
-            mUnk_0c[2] = 0;
+            mSizes[0] = 0x2000;
+            mSizes[1] = 0x6000;
+            mSizes[2] = 0;
             break;
         case 3:
-            mUnk_0c[0] = 0x2000;
-            mUnk_0c[1] = 0x4000;
-            mUnk_0c[2] = 0x2000;
+            mSizes[0] = 0x2000;
+            mSizes[1] = 0x4000;
+            mSizes[2] = 0x2000;
             break;
         case 4:
-            mUnk_0c[0] = 0;
-            mUnk_0c[1] = 0x4000;
-            mUnk_0c[2] = 0x4000;
+            mSizes[0] = 0;
+            mSizes[1] = 0x4000;
+            mSizes[2] = 0x4000;
             break;
     }
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = mUnk_0c[v1];
-        if (v2 != 0) {
-            mUnk_00[v1] = gTexturePool.CreateVramBlock(v2, 0, 1);
+    for (i = 0; i < 3; i++) {
+        size = mSizes[i];
+        if (size != 0) {
+            mBlocks[i] = gTexturePool.CreateVramBlock(size, 0, 1);
         }
     }
 }
 
-void Unkov003_020d18d8::func_ov003_020d19c8() {
+void CaptureSkillVram::Release() {
     for (s32 i = 0; i < 3; i++) {
-        if (mUnk_00[i] != 0) {
-            gTexturePool.DeleteTexture(mUnk_00[i]);
-            mUnk_00[i] = 0;
+        if (mBlocks[i] != NULL) {
+            gTexturePool.DeleteTexture(mBlocks[i]);
+            mBlocks[i] = NULL;
         }
-        mUnk_0c[i] = 0;
+        mSizes[i] = 0;
     }
 }
 
-void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, CPokemonSkill *a1) {
-    CPokemonSkill *v1;
-    struct PokemonSkillEffectData *v2;
+void LoadCaptureSkillVram(struct CaptureSkillVram *vram, CPokemonSkill *skill) {
+    CPokemonSkill *skillObject;
+    struct PokemonSkillEffectData *effectData;
 
-    v1 = a1;
-    if (!v1 || !((v2 = v1->mEffectData))) {
+    skillObject = skill;
+    if (!skillObject || !((effectData = skillObject->mEffectData))) {
         return;
     }
-    a0->func_ov003_020d18d8(v2->mVramLayout);
-    v1->LoadFilesIntoBlocks(a0->mUnk_00[0], a0->mUnk_00[1], a0->mUnk_00[2]);
+    vram->Alloc(effectData->mVramLayout);
+    skillObject->LoadFilesIntoBlocks(vram->mBlocks[0], vram->mBlocks[1], vram->mBlocks[2]);
 }
 
-Unkov003_0211e134::Unkov003_0211e134() {
-    mUnk_e4 = 0;
-    mUnk_e8 = 0;
+CaptureBuffers::CaptureBuffers() {
+    mFlags = 0;
+    mHeapMemory = NULL;
 }
 
-Unkov003_0211e134::~Unkov003_0211e134() {
-    func_ov003_020d1ac4();
+CaptureBuffers::~CaptureBuffers() {
+    Release();
 }
 
-void Unkov003_0211e134::func_ov003_020d1a68() {
+void CaptureBuffers::ClearSkillVram() {
     for (s32 i = 0; i < 3; i++) {
-        mUnk_6c.mUnk_00[i] = 0;
-        mUnk_6c.mUnk_0c[i] = 0;
+        mAssistSkillVram.mBlocks[i] = NULL;
+        mAssistSkillVram.mSizes[i] = 0;
     }
     for (s32 j = 0; j < 4; j++) {
         for (s32 k = 0; k < 3; k++) {
-            mUnk_84[j].mUnk_00[k] = 0;
-            mUnk_84[j].mUnk_0c[k] = 0;
+            mPokemonSkillVram[j].mBlocks[k] = NULL;
+            mPokemonSkillVram[j].mSizes[k] = 0;
         }
     }
 }
 
-void Unkov003_0211e134::func_ov003_020d1ac4() {
-    void *v5;
-    s32 v4;
-    struct Unkov003_0211e14c *v3;
-    s32 v2;
-    struct Unkov003_020d18d8 *v1;
+void CaptureBuffers::Release() {
+    void *heapMemory;
+    s32 j;
+    struct CaptureLoadBuffer *buffer;
+    s32 i;
+    struct CaptureSkillVram *skillVram;
 
-    mUnk_6c.func_ov003_020d19c8();
-    v1 = mUnk_84;
-    v2 = 0;
+    mAssistSkillVram.Release();
+    skillVram = mPokemonSkillVram;
+    i = 0;
     do {
-        v1->func_ov003_020d19c8();
-        v2++;
-        v1++;
-    } while (v2 < 4);
-    mUnk_00.func_ov003_020d188c();
-    mUnk_0c.func_ov003_020d188c();
-    v3 = mUnk_18;
-    v4 = 0;
+        skillVram->Release();
+        i++;
+        skillVram++;
+    } while (i < 4);
+    mPokemonData.Release();
+    mAssistVram.Release();
+    buffer = mAssistData;
+    j = 0;
     do {
-        v3->func_ov003_020d188c();
-        v4++;
-        v3++;
-    } while (v4 < 7);
-    if ((mUnk_e4 & 1) != 0) {
+        buffer->Release();
+        j++;
+        buffer++;
+    } while (j < 7);
+    if ((mFlags & 1) != 0) {
         gHeaps.ReleaseHeap(3);
-        v5 = mUnk_e8;
-        if (v5 != 0) {
-            FreeMemory(v5);
-            mUnk_e8 = 0;
+        heapMemory = mHeapMemory;
+        if (heapMemory != NULL) {
+            FreeMemory(heapMemory);
+            mHeapMemory = NULL;
         }
     }
-    mUnk_e4 = 0;
+    mFlags = 0;
 }
 
-void Unkov003_0211e134::func_ov003_020d1b64() {
-    mUnk_00.func_ov003_020d185c(0x32000);
-    mUnk_00.mUnk_08 = gTexturePool.CreateVramBlock(0x4000, 0, 1);
+void CaptureBuffers::AllocPokemonData() {
+    mPokemonData.Alloc(0x32000);
+    mPokemonData.mVramBlock = gTexturePool.CreateVramBlock(0x4000, 0, 1);
 }
 
-void Unkov003_0211e134::func_ov003_020d1b94() {
-    s32 v2;
-    struct Unkov003_0211e14c *v1;
+void CaptureBuffers::AllocAssistData() {
+    s32 i;
+    struct CaptureLoadBuffer *buffer;
 
-    v1 = mUnk_18;
-    v2 = 0;
+    buffer = mAssistData;
+    i = 0;
     do {
-        v1->func_ov003_020d185c(0x7800);
-        v2++;
-        v1++;
-    } while (v2 < 7);
-    mUnk_0c.mUnk_08 = gTexturePool.CreateVramBlock(0x4000, 0, 1);
+        buffer->Alloc(0x7800);
+        i++;
+        buffer++;
+    } while (i < 7);
+    mAssistVram.mVramBlock = gTexturePool.CreateVramBlock(0x4000, 0, 1);
 }
 
-void Unkov003_0211e134::func_ov003_020d1be4(s32 a1) {
-    s32 v3;
+void CaptureBuffers::Init(s32 hasExtra) {
+    s32 i;
 
-    func_ov003_020d1b94();
-    mUnk_ec = 0x19800;
-    if (a1 != 0) {
-        func_ov003_020d1b64();
-        mUnk_ec = mUnk_ec + 0x18000;
+    AllocAssistData();
+    mHeapSize = 0x19800;
+    if (hasExtra != 0) {
+        AllocPokemonData();
+        mHeapSize = mHeapSize + 0x18000;
     }
-    mUnk_e4 = mUnk_e4 | 1;
-    mUnk_e8 = AllocMemory(mUnk_ec, 4);
-    gHeaps.CreateHeap(3, ((s32) mUnk_e8 + 0xf) & ~0xf, mUnk_ec - 0x10);
+    mFlags = mFlags | 1;
+    mHeapMemory = AllocMemory(mHeapSize, 4);
+    gHeaps.CreateHeap(3, ((s32) mHeapMemory + 0xf) & ~0xf, mHeapSize - 0x10);
     gHeaps.func_02001068();
-    mUnk_6c.func_ov003_020d18d8(3);
-    if (a1 == 0) {
+    mAssistSkillVram.Alloc(3);
+    if (hasExtra == 0) {
         return;
     }
-    struct Unkov003_020d18d8 *v2 = mUnk_84;
-    v3 = 0;
+    struct CaptureSkillVram *skillVram = mPokemonSkillVram;
+    i = 0;
     do {
-        v2->func_ov003_020d18d8(3);
-        v3++;
-        v2++;
-    } while (v3 < 4);
+        skillVram->Alloc(3);
+        i++;
+        skillVram++;
+    } while (i < 4);
 }
 
 extern "C" s32 _ZN15CCapturePokemonD1Ev(...);
 
-Unkov003_0211e134 data_ov003_0211e134;
+CaptureBuffers gCaptureBuffers;

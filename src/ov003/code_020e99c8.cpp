@@ -53,7 +53,7 @@ s32 CCapturePokeAssistMaelstrom::func_v7(s32 a1) {
     ActorIterator *v2;
     ActorIterator b0;
 
-    b0.Init(data_ov003_0211e22c);
+    b0.Init(gCapturePokemonManage);
     v1 = (Unkov003_020e99d0Z *) b0.Next();
     if (v1) {
         v2 = &b0;
@@ -83,7 +83,7 @@ void CCapturePokeAssistMaelstrom::func_v6() {
     ActorIterator *v2;
     ActorIterator sp0;
 
-    sp0.Init(data_ov003_0211e22c);
+    sp0.Init(gCapturePokemonManage);
     v1 = (Unkov003_020e99d0Z *) sp0.Next();
     if (v1) {
         v2 = &sp0;

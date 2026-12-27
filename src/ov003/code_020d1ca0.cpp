@@ -96,28 +96,29 @@
 #include "main/code_0200148c.h"
 #include "ov003/code_021198c8.h"
 #include "fx_mtx44.h"
+#include "main/scene_ids.h"
 
 struct Unkov003_020f26f4B;
 
-struct Unkov003_0211e228 *data_ov003_0211e228;
-CCaptureContext *data_ov003_0211e224;
-class CCapturePokemonManage *data_ov003_0211e22c;
-class CCaptureCommandManage *data_ov003_0211e234;
-struct Unkov003_020e45d8 *data_ov003_0211e230;
+struct Unkov003_0211e228 *gCapturePokemonSkillManage;
+CCaptureContext *gCurrentCaptureContext;
+class CCapturePokemonManage *gCapturePokemonManage;
+class CCaptureCommandManage *gCaptureCommandManage;
+struct Unkov003_020e45d8 *gCapturePlayerManage;
 // non-matching: sched
-CCaptureContext data_ov003_0211e244;
+CCaptureContext gCaptureContextObject;
 
-UnkS32x3 data_ov003_0211a89c[4] = {
+UnkS32x3 gSinglePlayActorDataList[4] = {
     {0x1000160, -1, 0x45},
     {0x100016f, 7, 0x45},
     {0x1aae, 0xff, 0x4c},
     {0x71a, 0x49b, 0x4c},
 };
-UnkS32x3 data_ov003_0211a8cc[6] = {
+UnkS32x3 gCommuCaptureActorDataList[6] = {
     {0x18da, 1, 0x45},    {0x18fe, 0xff, 0x45}, {0x1000163, 1, 0x45},
     {0x1000164, 1, 0x45}, {0x1921, 1, 0x65},    {0x197c, 1, 0x65},
 };
-UnkS32x3 data_ov003_0211a914[23] = {
+UnkS32x3 gCaptureActorDataList[23] = {
     {0x18e2, 0xff, 0x45}, {0x18df, 0xff, 0x45},   {0x18d9, 0xff, 0x45}, {0x18dc, 1, 0x45},    {0x18dd, 1, 0x45},
     {0x18fb, 0x1f, 0x45}, {0x18fd, 0xf, 0x45},    {0x18ff, 0xff, 0x65}, {0x18e0, 1, 0x45},    {0x18d5, 1, 0x45},
     {0x18d6, 1, 0x45},    {0x18d8, 1, 0x45},      {0x18f3, 7, 0x45},    {0x100016d, 3, 0x45}, {0x1000161, -1, 0x45},
@@ -125,213 +126,213 @@ UnkS32x3 data_ov003_0211a914[23] = {
     {0x18e4, 1, 0x65},    {0x190e, 1, 0x45},      {0x190f, 1, 0x45},
 };
 
-void CCaptureContext::Init(struct Unk01ff8050B **a1) {
-    mUnk_50 = a1;
-    func_v10();
+void CCaptureContext::Init(struct Unk01ff8050B **scene) {
+    mScene = scene;
+    InitManagers();
     gCaptureActorDataManage.Init(0x80);
     gCapturePokemonSkillActorDataManage.Init(0x40);
     gCaptureBeforeEventActorDataManage.Init(8);
-    func_ov003_020d1d38();
-    func_v11();
+    InitResources();
+    SetupCapture();
     gBinaryFileLoadManage->SetAsync(1, "CaptureContext.cpp", 0xbb, __FUNCTION__);
 }
 
-void CCaptureContext::func_ov003_020d1d38() {
-    SoundManager *v4;
-    s32 v5;
-    struct CaptureSetup *v2 = &gCaptureData.mSetup;
-    struct CaptureOutcome *v3 = &gCaptureData.mOutcome;
-    s32 v1;
+void CCaptureContext::InitResources() {
+    SoundManager *soundManager;
+    s32 pokemonCount;
+    struct CaptureSetup *setup = &gCaptureData.mSetup;
+    struct CaptureOutcome *outcome = &gCaptureData.mOutcome;
+    s32 hasGauge;
 
     SetSyscallPage(8, data_ov003_0211c608);
     SetSyscallPage(7, data_ov003_0211c9c8);
     SetSyscallPage(0xf, data_ov003_0211c610);
     SetSyscallPage(0xd, gTutorialSyscalls);
     RegisterPokemonSkillSyscalls();
-    if (!func_ov003_020d4088()) {
+    if (!IsSkyCapture()) {
         gPokemonSkillDataTables.LoadCaptureSkillTable();
     }
     gCapturePokemonTable.Init();
-    gCapturePokemonTable.Load(func_ov003_020d40cc());
+    gCapturePokemonTable.Load(IsSinglePlay());
     data_ov003_0211e658.func_ov003_020e9210();
     data_ov003_0211e658.func_ov003_020e921c();
     gPokemonSkillTable.NopPokemonSkillTable();
     gPokemonSkillTable.Load();
-    data_ov003_0211e134.func_ov003_020d1a68();
-    if (func_ov003_020d40cc() != 0) {
-        if (func_ov003_020d382c() != 0) {
-            data_ov003_0211e134.func_ov003_020d1be4(1);
+    gCaptureBuffers.ClearSkillVram();
+    if (IsSinglePlay() != 0) {
+        if (NeedsExtraBuffers() != 0) {
+            gCaptureBuffers.Init(1);
         } else {
-            data_ov003_0211e134.func_ov003_020d1be4(0);
+            gCaptureBuffers.Init(0);
         }
     }
-    v1 = gPlayerGauge != 0;
-    if (v1 == 0) {
+    hasGauge = gPlayerGauge != NULL;
+    if (hasGauge == 0) {
         CreatePlayerGauge(NULL);
     }
-    if (func_ov003_020d40cc() == 0) {
+    if (IsSinglePlay() == 0) {
         gPlayerGauge->Init(1, &gCaptureActorDataManage, 1);
         gPlayerGauge->SetButtonMask(PLAYER_GAUGE_SHOW_RIGHT);
     } else {
         gPlayerGauge->Init(1, &gCaptureActorDataManage, 0);
     }
-    data_ov003_0211e234->func_ov003_020d0958(this);
-    data_ov003_0211e228->func_ov003_020f8228(&gCapturePokemonSkillActorDataManage);
-    if (func_ov003_020d40cc() != 0) {
-        if (!func_ov003_020d4088()) {
-            v5 = gCaptureData.mPokemonCount;
-            if (v5 == 0) {
-                v5 = 1;
+    gCaptureCommandManage->Init(this);
+    gCapturePokemonSkillManage->func_ov003_020f8228(&gCapturePokemonSkillActorDataManage);
+    if (IsSinglePlay() != 0) {
+        if (!IsSkyCapture()) {
+            pokemonCount = gCaptureData.mPokemonCount;
+            if (pokemonCount == 0) {
+                pokemonCount = 1;
             }
-            data_ov003_02122164 = new CCapturePokemon[v5];
-            data_ov003_02122160 = v5;
-            data_ov003_0211e22c->InitActors(v5);
+            data_ov003_02122164 = new CCapturePokemon[pokemonCount];
+            data_ov003_02122160 = pokemonCount;
+            gCapturePokemonManage->InitActors(pokemonCount);
         } else {
-            data_ov003_0211e22c->InitActors(8);
+            gCapturePokemonManage->InitActors(8);
         }
     } else {
         data_ov003_02122164 = new CCapturePokemon[1];
         data_ov003_02122160 = 1;
-        data_ov003_0211e22c->InitActors(1);
+        gCapturePokemonManage->InitActors(1);
     }
     gScreenOamBuffers->Reset();
     gScreenOamBuffers[1].Reset();
     gMessageFiles.FindOrLoad(0x1000001);
     gMessageFiles.FindOrLoad(0x10000e4);
-    if (func_ov003_020d40cc() != 0) {
+    if (IsSinglePlay() != 0) {
         gMessageWindow.Init(1, 2, 1);
     } else {
-        struct Unkov003_020f8eacT *v7 = new Unkov003_020f8eacT;
-        mUnk_54 = v7;
-        v7->func_ov003_020f8eac();
-        BonusPointsDisplay *v8 = new BonusPointsDisplay;
-        mUnk_b0 = v8;
-        v8->Reset();
-        mUnk_3c = 0;
+        struct Unkov003_020f8eacT *notice = new Unkov003_020f8eacT;
+        mCommuNotice = notice;
+        notice->func_ov003_020f8eac();
+        BonusPointsDisplay *display = new BonusPointsDisplay;
+        mBonusPointsDisplay = display;
+        display->Reset();
+        mHostMissingFrames = 0;
     }
-    mUnk_04 = 0;
-    if (func_ov003_020d40cc() != 0) {
+    mCaptureFrames = 0;
+    if (IsSinglePlay() != 0) {
         s32 i;
-        mUnk_08 = &gCaptureUpper;
-        mUnk_08->Init();
-        mUnk_08->Load();
-        mUnk_08->ChangeScreen(CAPTURE_UPPER_SCREEN_NORMAL);
-        v3->mUnk_04 = 1;
+        mUpper = &gCaptureUpper;
+        mUpper->Init();
+        mUpper->Load();
+        mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_NORMAL);
+        outcome->mUnk_04 = 1;
         for (i = 0; i < 8; i++) {
-            mUnk_8c.mUnk_00[i] = 0xffff;
-            mUnk_8c.mUnk_10[i] = 0xffff;
+            mBrowserAddList.mUnk_00[i] = 0xffff;
+            mBrowserAddList.mUnk_10[i] = 0xffff;
         }
-        mUnk_8c.mUnk_20 = 0;
+        mBrowserAddList.mUnk_20 = 0;
     }
-    mUnk_b4 = 0;
-    mUnk_be = 0xa;
-    mUnk_c0 = 0xa;
-    mUnk_c2 = 0;
-    mUnk_c3 = 0;
+    mScriptedPartyCount = 0;
+    mScriptedLinePower = 0xa;
+    mScriptedSkillPower = 0xa;
+    mScriptedRecovery = FALSE;
+    mIsInputBlocked = FALSE;
     mUnk_c4 = 0;
     mUnk_c5 = 0;
     ((CTutorialManage *) &gTutorialManage)->Setup();
-    if (v2->mTutorialIndex > 0) {
-        gTutorialManage.LoadScript(v2->mTutorialIndex + 0x5e1);
+    if (setup->mTutorialIndex > 0) {
+        gTutorialManage.LoadScript(setup->mTutorialIndex + 0x5e1);
         gTutorialManage.RunScriptFunction("init");
         gTutorialManage.StartScriptFunction("main");
     }
-    mUnk_58 = 0;
-    mUnk_5c = 0;
-    v4 = &gSoundManager;
-    v4->func_02021dc8();
-    if (mUnk_2d & 1) {
-        v4->LoadGroup(0xe5);
-        v4->LoadGroup(0x87);
-        v4->LoadGroup(0x7f);
-        v4->LoadGroup(0x8f);
+    mShakeHeight = 0;
+    mShakeTimer = 0;
+    soundManager = &gSoundManager;
+    soundManager->func_02021dc8();
+    if (mScriptedMode & 1) {
+        soundManager->LoadGroup(0xe5);
+        soundManager->LoadGroup(0x87);
+        soundManager->LoadGroup(0x7f);
+        soundManager->LoadGroup(0x8f);
     } else {
-        v4->LoadGroup(0x87);
-        v4->LoadGroup(0x7f);
-        v4->LoadGroup(0x73);
-        v4->LoadGroup(0x8f);
+        soundManager->LoadGroup(0x87);
+        soundManager->LoadGroup(0x7f);
+        soundManager->LoadGroup(0x73);
+        soundManager->LoadGroup(0x8f);
     }
-    if (func_ov003_020d40cc() == 0) {
-        v4->LoadGroup(0xd4);
+    if (IsSinglePlay() == 0) {
+        soundManager->LoadGroup(0xd4);
     }
-    v4->SetSeqTempoRatio(0x100);
-    if (func_ov003_020d40cc() != 0 || func_ov003_020d40fc() == 0) {
-        func_ov003_020d351c(v2->mSeqKind);
+    soundManager->SetSeqTempoRatio(0x100);
+    if (IsSinglePlay() != 0 || func_ov003_020d40fc() == 0) {
+        StartCaptureSeq(setup->mSeqKind);
     }
-    if (func_ov003_020d40cc() != 0) {
-        mUnk_2e = 1;
+    if (IsSinglePlay() != 0) {
+        mIsPlayStarted = TRUE;
     }
-    mUnk_4e = 0;
-    mUnk_2a = 0;
-    mUnk_2b = 1;
-    mUnk_18 = -1;
+    mKeepsRunning = FALSE;
+    mIsInputEnabled = FALSE;
+    mProgress = 1;
+    mNextSceneId = -1;
 }
 
-void CCaptureContext::func_ov003_020d2284() {
-    CaptureData *v1;
-    struct Unkov003_0211de30 *v2;
-    u32 v3;
-    struct Unkov003_0211de30B *v4;
-    u32 v5;
-    s32 v6;
-    struct Unkov003_0211de30B *v7;
-    struct Unkov003_020f26f4B *v8;
+void CCaptureContext::StorePokemonInfo() {
+    CaptureData *captureData;
+    struct CaptureParentSnapshot *parentInfo;
+    u32 pokemonCount;
+    struct CaptureParentPokemon *records;
+    u32 i;
+    s32 pokemonId;
+    struct CaptureParentPokemon *record;
+    struct Unkov003_020f26f4B *tableEntry;
 
-    v1 = &gCaptureData;
-    v2 = func_v20();
-    v3 = gCaptureData.mPokemonCount;
-    v4 = v2->mUnk_20;
-    v5 = 0;
-    v2->mUnk_1c = v3;
-    while (v5 < v2->mUnk_1c) {
-        v6 = v1->mPokemon[v5].mPokemonId;
-        v7 = &v4[v5];
-        v7->mUnk_04 = v6;
-        v8 = gCapturePokemonTable.GetEntry(v6);
-        v4[v5].mUnk_00 = v5;
-        v7->mUnk_01 = 0;
-        v7->mUnk_02 = 0;
-        v7->mUnk_06 = v8->mUnk_0e;
-        v5 = (v5 + 1) & 0xff;
-        v7->mUnk_08 = 0x80;
-        v7->mUnk_0a = 0x60;
+    captureData = &gCaptureData;
+    parentInfo = GetParentInfo();
+    pokemonCount = gCaptureData.mPokemonCount;
+    records = parentInfo->mPokemon;
+    i = 0;
+    parentInfo->mPokemonCount = pokemonCount;
+    while (i < parentInfo->mPokemonCount) {
+        pokemonId = captureData->mPokemon[i].mPokemonId;
+        record = &records[i];
+        record->mPokemonId = pokemonId;
+        tableEntry = gCapturePokemonTable.GetEntry(pokemonId);
+        records[i].mObjectId = i;
+        record->mStatus = 0;
+        record->mUnk_02 = 0;
+        record->mPoints = tableEntry->mUnk_0e;
+        i = (i + 1) & 0xff;
+        record->mX = 0x80;
+        record->mY = 0x60;
     }
 }
 
-static inline struct UnkU16x4 *func_ov003_020d2320_inline(s32 a) {
-    return (struct UnkU16x4 *) (a + 0x13c);
+static inline struct UnkU16x4 *LoadGraphics_inline(s32 captureData) {
+    return (struct UnkU16x4 *) (captureData + 0x13c);
 }
 
-void CCaptureContext::func_ov003_020d2320() {
-    struct UnkU16x4 *p = func_ov003_020d2320_inline((s32) &gCaptureData);
+void CCaptureContext::LoadGraphics() {
+    struct UnkU16x4 *setup = LoadGraphics_inline((s32) &gCaptureData);
 
     gPlayerGauge->StartLoad();
     gPlayerGauge->SetPosition(0, 0);
-    if (p->mUnk_06 & 2) {
+    if (setup->mUnk_06 & 2) {
         gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     {
-        struct CPlayerGauge *v1 = gPlayerGauge;
+        struct CPlayerGauge *gauge = gPlayerGauge;
 
-        v1->mStateFrames = 0;
-        v1->SetState(PLAYER_GAUGE_STATE_SHOWN);
-        v1->SetSmall(FALSE);
+        gauge->mStateFrames = 0;
+        gauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
+        gauge->SetSmall(FALSE);
     }
-    if (func_ov003_020d40cc() == 0) {
+    if (IsSinglePlay() == 0) {
         gPlayerGauge->mShowsTime = TRUE;
     }
     {
-        CCaptureBG *v6 = (CCaptureBG *) &gCaptureBG;
+        CCaptureBG *background = (CCaptureBG *) &gCaptureBG;
 
-        v6->LoadByIndex(p->mUnk_02);
-        v6->mUnk_04 = -0x200;
+        background->LoadByIndex(setup->mUnk_02);
+        background->mUnk_04 = -0x200;
     }
-    if (p->mUnk_04 != 0) {
-        gEnvEffectManage.LoadWeatherEffects(p->mUnk_04, 0x100);
+    if (setup->mUnk_04 != 0) {
+        gEnvEffectManage.LoadWeatherEffects(setup->mUnk_04, 0x100);
     } else {
         gEnvEffectManage.LoadWeatherEffects(4, 0x100);
         gEnvEffectManage.mIsFadeOutRequested = 1;
-        gEnvEffectManage.mUnk_7f0 = 0;
+        gEnvEffectManage.mUnk_7f0 = NULL;
     }
     gEnvEffectManage.AddEffect(0xa4);
     gEnvEffectManage.StopEffect(0xa4, -1);
@@ -340,1088 +341,1089 @@ void CCaptureContext::func_ov003_020d2320() {
     gEnvEffectManage.AddEffect(0xa3);
     gEnvEffectManage.StopEffect(0xa3, -1);
     {
-        CActorDataManage *v2 = &gCaptureActorDataManage;
+        CActorDataManage *actorDataManage = &gCaptureActorDataManage;
 
-        RequestActorData(v2, 0x2342, -1, 5, 0, 0, 0, 0, 0, 0);
-        RequestActorData(v2, 0x2343, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(actorDataManage, 0x2342, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(actorDataManage, 0x2343, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    func_ov003_020d3ff8(data_ov003_0211a914, 0x17);
-    if (func_ov003_020d40cc() != 0) {
-        func_ov003_020d3ff8(data_ov003_0211a89c, 4);
+    LoadActorDataList(gCaptureActorDataList, 0x17);
+    if (IsSinglePlay() != 0) {
+        LoadActorDataList(gSinglePlayActorDataList, 4);
         RequestActorData(&gCaptureBeforeEventActorDataManage, 0x2538, 1, 0x45, 0, 0, 0, 0, 0, 0);
-        (&mUnk_cc)->Load(0x1aac, 0x1aad);
+        (&mResultBG)->Load(0x1aac, 0x1aad);
         return;
     }
-    func_ov003_020d3ff8(data_ov003_0211a8cc, 6);
-    if (mUnk_b0 != 0) {
-        mUnk_b0->Load();
+    LoadActorDataList(gCommuCaptureActorDataList, 6);
+    if (mBonusPointsDisplay != NULL) {
+        mBonusPointsDisplay->Load();
     }
 }
 
-void CCaptureContext::func_v11() {
-    func_ov003_020d2320();
-    data_ov003_0211e230->func_ov003_020e461c(func_v20()->mUnk_00, 1, this);
-    if (func_ov003_020d40cc()) {
-        func_ov003_020d36c0(0, 0);
-        func_ov003_020d3724((this), 0);
-        func_ov003_020d3754(0);
-        data_ov003_0211e230->mUnk_1c = 0;
+void CCaptureContext::SetupCapture() {
+    LoadGraphics();
+    gCapturePlayerManage->func_ov003_020e461c(GetParentInfo()->mPlayerCount, 1, this);
+    if (IsSinglePlay()) {
+        SetMemberKind(0, 0);
+        LoadPlayer((this), 0);
+        SetupMemberPlayer(0);
+        gCapturePlayerManage->mUnk_1c = 0;
     }
-    (this)->func_ov003_020d2644();
+    (this)->SpawnPokemon();
     gSoundManager.func_02021e10();
 }
 
-void CCaptureContext::func_ov003_020d2644() {
-    struct Unkov003_0211de30B *a;
-    struct Unkov003_0211de30 *v1;
-    u32 v2;
-    CapturePokemonEntry *v3;
-    struct Unkov003_0211de30B *v4;
-    CCapturePokemonState *v5;
-    CCapturePokemonState *v6;
-    CCapturePokemonState *v7;
+void CCaptureContext::SpawnPokemon() {
+    struct CaptureParentPokemon *records;
+    struct CaptureParentSnapshot *parentInfo;
+    u32 i;
+    CapturePokemonEntry *entry;
+    struct CaptureParentPokemon *infoPokemon;
+    CCapturePokemonState *normalState;
+    CCapturePokemonState *unusedState;
+    CCapturePokemonState *spawnState;
 
-    func_ov003_020d2284();
-    v1 = func_v20();
-    v2 = 0;
-    if (v2 < v1->mUnk_1c) {
-        v3 = gCaptureData.mPokemon;
-        v4 = v1->mUnk_20;
+    StorePokemonInfo();
+    parentInfo = GetParentInfo();
+    i = 0;
+    if (i < parentInfo->mPokemonCount) {
+        entry = gCaptureData.mPokemon;
+        infoPokemon = parentInfo->mPokemon;
         do {
-            if (func_ov003_020d40cc()) {
-                v5 = new CCapturePokemonNormalState;
-                data_ov003_0211e22c->func_ov003_020f37b8(v2, v1->mUnk_1c, v3, v5);
+            if (IsSinglePlay()) {
+                normalState = new CCapturePokemonNormalState;
+                gCapturePokemonManage->func_ov003_020f37b8(i, parentInfo->mPokemonCount, entry, normalState);
             } else {
-                a = v1->mUnk_20;
-                v7 = new CCapturePokemonNormalState;
-                func_ov003_020d37a4(&a[v2], v7);
+                records = parentInfo->mPokemon;
+                spawnState = new CCapturePokemonNormalState;
+                SpawnInfoPokemon(&records[i], spawnState);
             }
-            v3++;
-            v2++;
-        } while (v2 < v1->mUnk_1c);
+            entry++;
+            i++;
+        } while (i < parentInfo->mPokemonCount);
     }
-    if (!func_ov003_020d40cc()) {
+    if (!IsSinglePlay()) {
         return;
     }
     gSoundManager.func_02021e10();
 }
 
-void CCaptureContext::func_v12() {}
+void CCaptureContext::SetupAsJoiner() {}
 
-struct Unkov003_0211de30 *CCaptureContext::func_v20() {
-    return &data_ov003_0211de30;
+struct CaptureParentSnapshot *CCaptureContext::GetParentInfo() {
+    return &gCaptureParentSnapshot;
 }
 
 void CCaptureContext::Term() {
-    struct Unkov003_020f8eacT *v2;
-    BonusPointsDisplay *v3;
-    CCapturePokemon *v5;
+    struct Unkov003_020f8eacT *notice;
+    BonusPointsDisplay *display;
+    CCapturePokemon *pokemonArray;
 
-    mUnk_cc.Release();
+    mResultBG.Release();
     gSoundManager.StopPitchedSeqArc();
     gSoundManager.func_02022058();
-    if (func_ov003_020d40cc()) {
-        mUnk_08->Release();
-        mUnk_08 = 0;
+    if (IsSinglePlay()) {
+        mUpper->Release();
+        mUpper = NULL;
         ((CTutorialManage *) &gTutorialManage)->ReleaseActors();
         gMessageWindow.ReleaseMessageWindow();
         gBrowserTable.Unload();
     } else {
-        v2 = mUnk_54;
-        if (v2 != 0) {
-            delete mUnk_54;
-            mUnk_54 = 0;
+        notice = mCommuNotice;
+        if (notice != NULL) {
+            delete mCommuNotice;
+            mCommuNotice = NULL;
         }
     }
     gMessageFiles.Unload(0x10000e9);
     gMessageFiles.Unload(0x100010e);
     gMessageFiles.Unload(0x1000001);
     gMessageFiles.Unload(0x10000e4);
-    v3 = mUnk_b0;
-    if (v3 != 0) {
-        delete mUnk_b0;
-        mUnk_b0 = 0;
+    display = mBonusPointsDisplay;
+    if (display != NULL) {
+        delete mBonusPointsDisplay;
+        mBonusPointsDisplay = NULL;
     }
     gPokemonSkillTable.Unload();
     gCapturePokemonTable.Unload();
-    if (func_ov003_020d4088() == 0) {
+    if (IsSkyCapture() == 0) {
         gPokemonSkillDataTables.ReleaseExtraSkillTable();
     }
     gEnvEffectManage.ReleaseAll();
     gCaptureBG.Release();
-    data_ov003_0211e230->func_ov003_020e472c();
-    data_ov003_0211e22c->ReleaseActors();
-    if (func_ov003_020d4088() == 0) {
-        v5 = data_ov003_02122164;
-        if (v5 != 0) {
-            delete[] v5;
-            data_ov003_02122164 = 0;
+    gCapturePlayerManage->func_ov003_020e472c();
+    gCapturePokemonManage->ReleaseActors();
+    if (IsSkyCapture() == 0) {
+        pokemonArray = data_ov003_02122164;
+        if (pokemonArray != NULL) {
+            delete[] pokemonArray;
+            data_ov003_02122164 = NULL;
         }
         data_ov003_02122160 = 0;
     }
-    data_ov003_0211e228->func_ov003_020f82d4();
+    gCapturePokemonSkillManage->func_ov003_020f82d4();
     gCaptureBeforeEventActorDataManage.Release();
     gCapturePokemonSkillActorDataManage.Release();
     gCaptureActorDataManage.Release();
     gBinaryFileLoadManage->SetAsync(0, "CaptureContext.cpp", 0x2f3, __FUNCTION__);
-    mUnk_1c = 0;
+    mUpdateFrames = 0;
     gPlayerGauge->Release();
     DeletePlayerGauge();
-    data_ov003_0211e134.func_ov003_020d1ac4();
+    gCaptureBuffers.Release();
 }
 
-void CCaptureContext::func_ov003_020d29a0() {
+void CCaptureContext::ResetForIntrusion() {
     gSoundManager.StopPitchedSeqArc();
-    data_ov003_0211e230->func_ov003_020e47c0();
-    data_ov003_0211e22c->func_ov003_020f34cc();
-    data_ov003_0211e228->func_ov003_020f84e0();
-    mUnk_1c = 0;
+    gCapturePlayerManage->func_ov003_020e47c0();
+    gCapturePokemonManage->func_ov003_020f34cc();
+    gCapturePokemonSkillManage->func_ov003_020f84e0();
+    mUpdateFrames = 0;
 }
 
-void CCaptureContext::func_v4() {
+void CCaptureContext::ResetCapture() {
     gSoundManager.StopPitchedSeqArc();
-    data_ov003_0211e230->func_ov003_020e47c0();
-    data_ov003_0211e22c->func_ov003_020f3464();
-    data_ov003_0211e228->func_ov003_020f84e0();
-    mUnk_1c = 0;
+    gCapturePlayerManage->func_ov003_020e47c0();
+    gCapturePokemonManage->func_ov003_020f3464();
+    gCapturePokemonSkillManage->func_ov003_020f84e0();
+    mUpdateFrames = 0;
 }
 
 #pragma dont_inline on
-void CCaptureContext::func_v5(s32 a1) {
-    if (func_ov003_020d40cc() != 0) {
-        func_ov003_020d3198(a1);
+void CCaptureContext::Update(s32 frames) {
+    if (IsSinglePlay() != 0) {
+        SendTouchPoint(frames);
     }
-    func_ov003_020d2a64(a1);
+    UpdateFrame(frames);
 }
 
 #pragma dont_inline reset
 
-static inline CCapturePlayer *func_ov003_020d2a64_inline(Unkov003_020e45d8 *a) {
+static inline CCapturePlayer *UpdateFrame_inline(Unkov003_020e45d8 *manager) {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *p = a->mUnk_00[i];
+        CCapturePlayer *player = manager->mUnk_00[i];
 
-        if (p != NULL && p->mKind == 1) {
-            return p;
+        if (player != NULL && player->mKind == 1) {
+            return player;
         }
     }
     return NULL;
 }
 
 #pragma optimize_for_size on
-void CCaptureContext::func_ov003_020d2a64(s32 a1) {
-    if (func_ov003_020d40cc()) {
-        ((CTutorialManage *) &gTutorialManage)->UpdateActors(a1);
+void CCaptureContext::UpdateFrame(s32 frames) {
+    if (IsSinglePlay()) {
+        ((CTutorialManage *) &gTutorialManage)->UpdateActors(frames);
         gMessageWindow.Update();
-        mUnk_08->UpdateUpper();
+        mUpper->UpdateUpper();
     } else {
-        func_ov003_020d3208(a1);
+        UpdateMemberMask(frames);
     }
-    if (mUnk_20 == 0 && mUnk_48 == 0) {
-        if ((mUnk_28 & 2) && (mUnk_28 & 4)) {
-            data_ov003_0211e230->func_ov003_020e4864(a1);
-            data_ov003_0211e22c->UpdateActors(a1);
-            data_ov003_0211e228->func_ov003_020f8378(a1);
-            gPlayerGauge->UpdateGauge(a1);
-            mUnk_1c++;
-            if (mUnk_10 == 1 && func_ov003_020d3a14() != 0 && mUnk_04 < 0x57e40) {
-                mUnk_04++;
+    if (mIsPaused == FALSE && mIsIntrusion == FALSE) {
+        if ((mEnableFlags & 2) && (mEnableFlags & 4)) {
+            gCapturePlayerManage->func_ov003_020e4864(frames);
+            gCapturePokemonManage->UpdateActors(frames);
+            gCapturePokemonSkillManage->func_ov003_020f8378(frames);
+            gPlayerGauge->UpdateGauge(frames);
+            mUpdateFrames++;
+            if (mState == CAPTURE_STATE_NORMAL && IsTimeCounted() != 0 && mCaptureFrames < CAPTURE_FRAMES_MAX) {
+                mCaptureFrames++;
             }
         }
-        gEnvEffectManage.Update(a1);
-        func_ov003_020d3254(a1);
-        if (mUnk_b0 != NULL) {
-            mUnk_b0->Update(a1);
+        gEnvEffectManage.Update(frames);
+        UpdateShake(frames);
+        if (mBonusPointsDisplay != NULL) {
+            mBonusPointsDisplay->Update(frames);
         }
     }
-    if (!func_ov003_020d40cc() && mUnk_48 == 1) {
-        if (func_ov003_020d1634()) {
-            mUnk_54->func_ov003_020f9224(0, mUnk_31);
-        } else if (func_v14() != 0) {
-            if (mUnk_33 == 6) {
-                mUnk_54->func_ov003_020f9224(0, mUnk_34);
+    if (!IsSinglePlay() && mIsIntrusion == TRUE) {
+        if (IsCaptureHost()) {
+            mCommuNotice->func_ov003_020f9224(0, mChangedMembers);
+        } else if (IsHostCapturing() != 0) {
+            if (mHostState == CAPTURE_STATE_INTRUSION) {
+                mCommuNotice->func_ov003_020f9224(0, mHostStateArg);
             }
-        } else if (func_v15() != 0) {
-            struct Unkov003_0211de30 *p = func_v20();
+        } else if (IsHostAddingPlayer() != 0) {
+            struct CaptureParentSnapshot *parentInfo = GetParentInfo();
 
-            if (p->mUnk_00 == 3) {
-                mUnk_37 = 0;
+            if (parentInfo->mPlayerCount == 3) {
+                mFreeSlotMask = 0;
                 for (enum Unkov003_020d2a64E i = UNKOV003_020D2A64E_0; i < 4; i = (enum Unkov003_020d2a64E)(i + 1)) {
-                    if (p->mUnk_04[i].mUnk_01 == 0) {
-                        mUnk_37 = 1 << i;
+                    if (parentInfo->mPlayers[i].mKind == 0) {
+                        mFreeSlotMask = 1 << i;
                     }
                 }
-            } else if (p->mUnk_00 == 4 && mUnk_37 != 0xff) {
-                mUnk_54->func_ov003_020f9224(0, mUnk_37);
+            } else if (parentInfo->mPlayerCount == 4 && mFreeSlotMask != 0xff) {
+                mCommuNotice->func_ov003_020f9224(0, mFreeSlotMask);
             }
         }
-        mUnk_54->func_ov003_020f91ac(a1);
+        mCommuNotice->func_ov003_020f91ac(frames);
     }
-    if (mUnk_10 == 1 && func_v17() != 0) {
-        func_ov003_020d3fd8(0);
+    if (mState == CAPTURE_STATE_NORMAL && IsTimeUp() != 0) {
+        RequestRunaway(0);
         return;
     }
-    if (func_ov003_020d40cc()) {
-        if (mUnk_2e == 0) {
-            mUnk_2e = 1;
+    if (IsSinglePlay()) {
+        if (mIsPlayStarted == FALSE) {
+            mIsPlayStarted = TRUE;
         }
-        data_ov003_0211e234->mUnk_d8[0] = mUnk_10;
+        gCaptureCommandManage->mPlayerStates[0] = mState;
         return;
     }
 
-    CCapturePlayer *v = func_ov003_020d2a64_inline(data_ov003_0211e230);
+    CCapturePlayer *player = UpdateFrame_inline(gCapturePlayerManage);
 
-    if (v == NULL) {
+    if (player == NULL) {
         return;
     }
-    if (func_v18() != 0) {
-        u8 b = mUnk_10;
+    if (IsCaptureLoaded() != 0) {
+        u8 stateByte = mState;
 
-        if (b == 6) {
-            b |= mUnk_31 << 4;
+        if (stateByte == CAPTURE_STATE_INTRUSION) {
+            stateByte |= mChangedMembers << 4;
         }
-        if (b == 1) {
-            b |= mUnk_2e != 0 ? 0x10 : 0;
+        if (stateByte == CAPTURE_STATE_NORMAL) {
+            stateByte |= mIsPlayStarted != FALSE ? 0x10 : 0;
         }
-        func_ov003_020d1634();
-        data_ov003_0211e234->mUnk_d8[v->mPlayerIndex] = b;
-        if (func_ov003_020d1634()) {
-            if (func_v17() == 0) {
-                func_ov003_020d2ec0();
+        IsCaptureHost();
+        gCaptureCommandManage->mPlayerStates[player->mPlayerIndex] = stateByte;
+        if (IsCaptureHost()) {
+            if (IsTimeUp() == 0) {
+                CheckPlayStart();
             }
-        } else if (func_v17() == 0) {
-            func_ov003_020d2f6c();
-        } else if (mUnk_10 == 2) {
-            func_ov003_020d2f6c();
+        } else if (IsTimeUp() == 0) {
+            FollowHostState();
+        } else if (mState == CAPTURE_STATE_WIN) {
+            FollowHostState();
         }
     } else {
-        enum Unkov003_020d2a64E k = (enum Unkov003_020d2a64E) v->mPlayerIndex;
+        enum Unkov003_020d2a64E playerIndex = (enum Unkov003_020d2a64E) player->mPlayerIndex;
 
-        data_ov003_0211e234->mUnk_d8[k] = 0;
+        gCaptureCommandManage->mPlayerStates[playerIndex] = 0;
     }
 }
 
 #pragma optimize_for_size reset
 
-s32 CCaptureContext::func_v15() {
+s32 CCaptureContext::IsHostAddingPlayer() {
     return 1;
 }
 
-s32 CCaptureContext::func_v18() {
+s32 CCaptureContext::IsCaptureLoaded() {
     return 1;
 }
 
-s32 CCaptureContext::func_ov003_020d2e58() {
-    s32 v2;
-    s32 v1;
+BOOL CCaptureContext::AreMembersReady() {
+    s32 i;
+    s32 mask;
 
-    v1 = mUnk_2f;
-    for (v2 = 0; v2 < 4; v2++) {
-        if ((v1 & (1 << v2)) != 0 && func_ov003_020d2ea8(v2) != 5 && func_ov003_020d2ea8(v2) != 0xa) {
-            return 0;
+    mask = mMemberMask;
+    for (i = 0; i < 4; i++) {
+        if ((mask & (1 << i)) != 0 && GetPlayerCommandId(i) != 5 && GetPlayerCommandId(i) != 0xa) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_ov003_020d2ea8(s32 a0) {
-    return gCommuData.mPlayerCommands[a0].mCommand;
+s32 GetPlayerCommandId(s32 playerIndex) {
+    return gCommuData.mPlayerCommands[playerIndex].mCommand;
 }
 
-void CCaptureContext::func_ov003_020d2ec0() {
+void CCaptureContext::CheckPlayStart() {
     s32 i __attribute__((aligned(4)));
 
-    if (func_v14() == 0) {
+    if (IsHostCapturing() == 0) {
         return;
     }
-    if (mUnk_2e == 0) {
-        if (func_ov003_020d2e58() == 0) {
+    if (mIsPlayStarted == FALSE) {
+        if (AreMembersReady() == 0) {
             return;
         }
-        if (mUnk_10 != 1) {
+        if (mState != CAPTURE_STATE_NORMAL) {
             return;
         }
         for (i = 0; i < 4; i++) {
-            if (data_ov003_0211e230->mUnk_00[i]->mKind == 2 && (data_ov003_0211e234->mUnk_d8[i] & 0xf) != 1) {
+            if (gCapturePlayerManage->mUnk_00[i]->mKind == 2 &&
+                (gCaptureCommandManage->mPlayerStates[i] & 0xf) != CAPTURE_STATE_NORMAL) {
                 return;
             }
         }
-        mUnk_2e = 1;
-    } else if (mUnk_10 == 6) {
-        mUnk_2e = 0;
+        mIsPlayStarted = TRUE;
+    } else if (mState == CAPTURE_STATE_INTRUSION) {
+        mIsPlayStarted = FALSE;
     }
 }
 
-void CCaptureContext::func_ov003_020d2f6c() {
+void CCaptureContext::FollowHostState() {
     s32 v1 __attribute__((aligned(4)));
-    s32 v2;
+    s32 stateByte;
     s32 v3;
-    s32 v4;
+    s32 startState;
     s32 v5;
-    s32 v6;
-    s32 v7;
+    s32 state;
+    s32 hostState;
 
-    if (data_ov003_0211e230->mUnk_1c == 0xff) {
-        mUnk_3c = mUnk_3c + 1;
-        if (mUnk_3c < 0x258) {
+    if (gCapturePlayerManage->mUnk_1c == 0xff) {
+        mHostMissingFrames = mHostMissingFrames + 1;
+        if (mHostMissingFrames < 0x258) {
             return;
         }
-        if (mUnk_10 == 5) {
+        if (mState == CAPTURE_STATE_REWARD) {
             return;
         }
-        func_ov003_020d3d80(5);
+        RequestState(CAPTURE_STATE_REWARD);
         return;
     }
-    if (func_v14() == 0) {
+    if (IsHostCapturing() == 0) {
         v1 = mUnk_35 | 1;
     } else {
-        s32 i = data_ov003_0211e230->mUnk_1c;
-        v2 = data_ov003_0211e234->mUnk_d8[i];
-        mUnk_33 = v2 & 0xf;
-        mUnk_34 = v2 >> 4;
+        s32 i = gCapturePlayerManage->mUnk_1c;
+        stateByte = gCaptureCommandManage->mPlayerStates[i];
+        mHostState = stateByte & 0xf;
+        mHostStateArg = stateByte >> 4;
         v1 = mUnk_35 & ~1;
     }
     mUnk_35 = v1;
-    if (mUnk_2e == 0) {
-        if (func_v13() == 0) {
-            func_ov003_020d3d80(5);
-            mUnk_2e = 1;
+    if (mIsPlayStarted == FALSE) {
+        if (IsHostInCapture() == 0) {
+            RequestState(CAPTURE_STATE_REWARD);
+            mIsPlayStarted = TRUE;
             return;
         }
         v3 = mUnk_36;
         if (v3 != 0 && v3 != 1) {
             return;
         }
-        if (mUnk_10 != 1) {
+        if (mState != CAPTURE_STATE_NORMAL) {
             return;
         }
-        v4 = mUnk_33;
-        if (v4 == 2) {
-            func_ov003_020d3d80(5);
-            mUnk_2e = 1;
+        startState = mHostState;
+        if (startState == CAPTURE_STATE_WIN) {
+            RequestState(CAPTURE_STATE_REWARD);
+            mIsPlayStarted = TRUE;
             return;
         }
-        if (v4 == 3) {
-            func_ov003_020d3d80(5);
-            mUnk_2e = 1;
+        if (startState == CAPTURE_STATE_LOSE) {
+            RequestState(CAPTURE_STATE_REWARD);
+            mIsPlayStarted = TRUE;
             return;
         }
-        if (v4 == 7) {
-            func_ov003_020d3d80(5);
-            mUnk_2e = 1;
+        if (startState == CAPTURE_STATE_LEAVE) {
+            RequestState(CAPTURE_STATE_REWARD);
+            mIsPlayStarted = TRUE;
             return;
         }
-        if (v4 == 1) {
-            if (mUnk_34 != 0) {
+        if (startState == CAPTURE_STATE_NORMAL) {
+            if (mHostStateArg != 0) {
                 mUnk_3a = 2;
-                mUnk_2e = 1;
+                mIsPlayStarted = TRUE;
                 mUnk_36 = 1;
                 return;
             }
             mUnk_3b = mUnk_3b + 1;
             return;
         }
-        if (v4 != 6 || (v5 = mUnk_36) != 1) {
+        if (startState != CAPTURE_STATE_INTRUSION || (v5 = mUnk_36) != 1) {
             return;
         }
-        if (mUnk_34 == 0) {
+        if (mHostStateArg == 0) {
             return;
         }
-        func_ov003_020d3d80(v4);
+        RequestState(startState);
         return;
     }
-    v6 = mUnk_10;
-    if (v6 != 1 && v6 != 2) {
+    state = mState;
+    if (state != CAPTURE_STATE_NORMAL && state != CAPTURE_STATE_WIN) {
         return;
     }
-    if (func_v13() == 0) {
-        func_ov003_020d3d80(5);
+    if (IsHostInCapture() == 0) {
+        RequestState(CAPTURE_STATE_REWARD);
         return;
     }
-    v7 = mUnk_33;
-    if (v7 == mUnk_10) {
+    hostState = mHostState;
+    if (hostState == mState) {
         return;
     }
-    func_ov003_020d3d80(v7);
-    if (mUnk_33 == 6) {
-        mUnk_2e = 0;
+    RequestState(hostState);
+    if (mHostState == CAPTURE_STATE_INTRUSION) {
+        mIsPlayStarted = FALSE;
     }
 }
 
-s32 CCaptureContext::func_v13() {
+s32 CCaptureContext::IsHostInCapture() {
     return 1;
 }
 
 #pragma opt_propagation off
-void CCaptureContext::func_ov003_020d3198(s32 a1) {
-    u8 b[16];
-    if ((mUnk_28 & 2) == 0) {
+void CCaptureContext::SendTouchPoint(s32 frames) {
+    u8 touch[16];
+    if ((mEnableFlags & 2) == 0) {
         return;
     }
     CTouchPanel *link = gTouchInput.GetTouchPanel();
     s32 count = 1;
-    struct Unkov003_020e45d8 *manager = data_ov003_0211e230;
+    struct Unkov003_020e45d8 *manager = gCapturePlayerManage;
     if (link->mDown == 0) {
-        b[1] = 0xff;
+        touch[1] = 0xff;
     } else {
-        b[0] = link->mX;
-        b[1] = link->mY;
+        touch[0] = link->mX;
+        touch[1] = link->mY;
     }
-    func_ov003_020e4824(manager->mUnk_00, 0, (UnkU8x2 *) b, count);
+    func_ov003_020e4824(manager->mUnk_00, 0, (UnkU8x2 *) touch, count);
 }
 
 #pragma opt_propagation reset
 
-void CCaptureContext::func_ov003_020d3208(s32 a1) {
-    s32 v1;
-    s32 v2;
+void CCaptureContext::UpdateMemberMask(s32 frames) {
+    s32 prevMask;
+    s32 mask;
 
-    mUnk_32 = 0;
-    v1 = mUnk_30;
-    v2 = mUnk_2f;
-    if (v2 != v1 && v1 != 0) {
-        mUnk_31 = mUnk_31 | (v2 ^ v1);
-        mUnk_32 = mUnk_2f ^ mUnk_30;
+    mFrameChangedMembers = 0;
+    prevMask = mPrevMemberMask;
+    mask = mMemberMask;
+    if (mask != prevMask && prevMask != 0) {
+        mChangedMembers = mChangedMembers | (mask ^ prevMask);
+        mFrameChangedMembers = mMemberMask ^ mPrevMemberMask;
     }
-    mUnk_30 = mUnk_2f;
+    mPrevMemberMask = mMemberMask;
 }
 
-void CCaptureContext::func_ov003_020d3250(s32 a1) {}
+void CCaptureContext::NopCommuUpdate(s32 frames) {}
 
-void CCaptureContext::func_ov003_020d3254(s32 a1) {
-    s32 v1;
-    s32 v3;
-    s32 v4;
+void CCaptureContext::UpdateShake(s32 frames) {
+    s32 shakeFrames;
+    s32 direction;
+    s32 height;
 
-    v1 = mUnk_5c;
-    if (v1 == 0) {
+    shakeFrames = mShakeTimer;
+    if (shakeFrames == 0) {
         gCaptureBG.SetPosition(0, 0);
         return;
     }
-    s32 sp0[4] = {-4096, 0, 4096, 0};
-    v3 = sp0[v1 & 3];
-    v4 = mUnk_58;
-    gCaptureBG.SetPosition(0, FX_Mul(v3, v4));
-    mUnk_5c--;
+    s32 directions[4] = {-4096, 0, 4096, 0};
+    direction = directions[shakeFrames & 3];
+    height = mShakeHeight;
+    gCaptureBG.SetPosition(0, FX_Mul(direction, height));
+    mShakeTimer--;
 }
 
 void CCaptureContext::func_v6() {
-    if (func_ov003_020d40cc() == 0) {
+    if (IsSinglePlay() == 0) {
         return;
     }
-    mUnk_08->func_v7();
+    mUpper->func_v7();
 }
 
-void CCaptureContext::func_v7() {
-    CCapturePlayer *v4;
-    struct Unkov003_020e45d8 *v3;
-    s32 v2;
+void CCaptureContext::UpdateAfterVBlank() {
+    CCapturePlayer *player;
+    struct Unkov003_020e45d8 *manager;
+    s32 i;
 
-    if (func_ov003_020d40cc()) {
-        mUnk_08->UpdateBeforeVBlank();
+    if (IsSinglePlay()) {
+        mUpper->UpdateBeforeVBlank();
         gMessageWindow.ArrangeText();
         gCapturePokemonSkillActorDataManage.UpdateRequests();
     }
     gCaptureActorDataManage.UpdateRequests();
-    v2 = 0;
-    v3 = data_ov003_0211e230;
+    i = 0;
+    manager = gCapturePlayerManage;
     while (TRUE) {
-        v4 = v3->mUnk_00[v2];
-        if (!v4 || v4->mKind != 1) {
-            v2++;
-            if (v2 < 4) {
+        player = manager->mUnk_00[i];
+        if (!player || player->mKind != 1) {
+            i++;
+            if (i < 4) {
                 continue;
             }
-            v4 = 0;
+            player = NULL;
             break;
         }
         break;
     }
-    if (!v4) {
+    if (!player) {
         return;
     }
-    v4->DrawPartyMenu();
+    player->DrawPartyMenu();
 }
 
-void CCaptureContext::func_v8() {
-    s32 v1;
-    s32 v2;
-    BonusPointsDisplay *v4;
+void CCaptureContext::Draw() {
+    s32 isPaused;
+    s32 isIntrusion;
+    BonusPointsDisplay *display;
 
-    if (func_ov003_020d40cc()) {
+    if (IsSinglePlay()) {
         ((CTutorialManage *) &gTutorialManage)->func_v3();
         gMessageWindow.Draw();
     }
-    v1 = mUnk_20;
-    if (v1 == 0) {
-        v2 = mUnk_48;
-        if (v2 == 0 && (mUnk_28 & 4) != 0) {
+    isPaused = mIsPaused;
+    if (isPaused == FALSE) {
+        isIntrusion = mIsIntrusion;
+        if (isIntrusion == FALSE && (mEnableFlags & 4) != 0) {
             gEnvEffectManage.AddDrawables();
             gCaptureBG.Update();
-            if (mUnk_200 != 0) {
-                mUnk_cc.Update();
+            if (mShowsResultBG != FALSE) {
+                mResultBG.Update();
             }
-            data_ov003_0211e230->func_ov003_020e4948();
-            data_ov003_0211e22c->func_v3();
-            data_ov003_0211e228->func_ov003_020f83a8();
+            gCapturePlayerManage->func_ov003_020e4948();
+            gCapturePokemonManage->func_v3();
+            gCapturePokemonSkillManage->func_ov003_020f83a8();
             gPlayerGauge->Draw();
-            v4 = mUnk_b0;
-            if (v4 != 0) {
-                v4->Draw();
+            display = mBonusPointsDisplay;
+            if (display != NULL) {
+                display->Draw();
             }
         }
     }
-    func_ov003_020d3470();
+    NopAfterDraw();
 }
 
-void CCaptureContext::func_ov003_020d3470() {}
+void CCaptureContext::NopAfterDraw() {}
 
-void CCaptureContext::func_v9() {
+void CCaptureContext::DrawUpper() {
     struct Unkov003_020d32dcZ **v1;
 
-    if (func_ov003_020d40cc() == 0) {
+    if (IsSinglePlay() == 0) {
         return;
     }
-    mUnk_08->Draw();
+    mUpper->Draw();
 }
 
-void CCaptureContext::func_v10() {
-    data_ov003_0211e230 = &data_ov003_0211e558;
-    data_ov003_0211e230->func_ov003_020e4614(0, new CCapturePlayer);
-    data_ov003_0211e22c = &data_ov003_02122174;
-    data_ov003_0211e228 = &data_ov003_021222c0;
-    data_ov003_0211e234 = &data_ov003_0211df3c;
-    mUnk_4f = 0;
-    data_ov003_0211e224 = this;
+void CCaptureContext::InitManagers() {
+    gCapturePlayerManage = &data_ov003_0211e558;
+    gCapturePlayerManage->func_ov003_020e4614(0, new CCapturePlayer);
+    gCapturePokemonManage = &data_ov003_02122174;
+    gCapturePokemonSkillManage = &data_ov003_021222c0;
+    gCaptureCommandManage = &gCaptureCommandManageObject;
+    mIsCommu = FALSE;
+    gCurrentCaptureContext = this;
 }
 
-void CCaptureContext::func_ov003_020d351c(s32 a1) {
-    SoundManager *v1;
+void CCaptureContext::StartCaptureSeq(s32 seqKind) {
+    SoundManager *soundManager;
 
-    v1 = (&gSoundManager);
-    switch (a1) {
+    soundManager = (&gSoundManager);
+    switch (seqKind) {
         case 1:
-            v1->LoadSeqGroup(0x2c);
-            v1->StartSeq(0x2b, 0);
+            soundManager->LoadSeqGroup(0x2c);
+            soundManager->StartSeq(0x2b, 0);
             return;
         case 2:
-            v1->LoadSeqGroup(0x2d);
-            v1->StartSeq(0x2c, 0);
+            soundManager->LoadSeqGroup(0x2d);
+            soundManager->StartSeq(0x2c, 0);
             return;
         case 3:
-            v1->LoadSeqGroup(0x2e);
-            v1->StartSeq(0x2d, 0);
+            soundManager->LoadSeqGroup(0x2e);
+            soundManager->StartSeq(0x2d, 0);
             return;
         case 4:
-            v1->LoadSeqGroup(0x3e);
-            v1->StartSeq(0x3d, 0);
+            soundManager->LoadSeqGroup(0x3e);
+            soundManager->StartSeq(0x3d, 0);
             return;
         case 5:
-            v1->LoadSeqGroup(0x3f);
-            v1->StartSeq(0x3e, 0);
+            soundManager->LoadSeqGroup(0x3f);
+            soundManager->StartSeq(0x3e, 0);
             return;
         case 6:
-            v1->LoadSeqGroup(0x40);
-            v1->StartSeq(0x3f, 0);
+            soundManager->LoadSeqGroup(0x40);
+            soundManager->StartSeq(0x3f, 0);
             return;
         case 7:
-            v1->LoadSeqGroup(0x3c);
-            v1->StartSeq(0x3b, 0);
+            soundManager->LoadSeqGroup(0x3c);
+            soundManager->StartSeq(0x3b, 0);
             return;
         case 8:
-            v1->LoadSeqGroup(0x1a);
-            v1->StartSeq(0x19, 0);
+            soundManager->LoadSeqGroup(0x1a);
+            soundManager->StartSeq(0x19, 0);
             return;
         case 9:
-            v1->LoadSeqGroup(0x1b);
-            v1->StartSeq(0x1a, 0);
+            soundManager->LoadSeqGroup(0x1b);
+            soundManager->StartSeq(0x1a, 0);
             return;
         case 0xa:
-            v1->LoadSeqGroup(0x4b);
-            v1->StartSeq(0x4a, 0);
+            soundManager->LoadSeqGroup(0x4b);
+            soundManager->StartSeq(0x4a, 0);
             return;
     }
-    v1->LoadSeqGroup(0x2b);
-    v1->StartSeq(0x2a, 0);
+    soundManager->LoadSeqGroup(0x2b);
+    soundManager->StartSeq(0x2a, 0);
 }
 
-void CCaptureContext::func_ov003_020d36c0(s32 a1, s32 a2) {
-    struct Unkov003_0211de30 *v1;
-    s32 v3;
-    s32 v4;
+void CCaptureContext::SetMemberKind(s32 playerIndex, s32 ownAid) {
+    struct CaptureParentSnapshot *parentInfo;
+    s32 kind;
+    s32 i;
 
-    v1 = func_v20();
-    v3 = a1 == a2 ? 1 : 2;
-    v1->mUnk_04[a1].mUnk_01 = v3;
-    v4 = 0;
-    v1->mUnk_00 = v4;
+    parentInfo = GetParentInfo();
+    kind = playerIndex == ownAid ? 1 : 2;
+    parentInfo->mPlayers[playerIndex].mKind = kind;
+    i = 0;
+    parentInfo->mPlayerCount = i;
     do {
-        if (v1->mUnk_04[v4].mUnk_01 != 0) {
-            v1->mUnk_00++;
+        if (parentInfo->mPlayers[i].mKind != 0) {
+            parentInfo->mPlayerCount++;
         }
-        v4++;
-    } while (v4 < 4);
+        i++;
+    } while (i < 4);
 }
 
-void func_ov003_020d3724(void *a0, s32 a1) {
-    CCapturePlayer *v1;
+void LoadPlayer(void *context, s32 playerIndex) {
+    CCapturePlayer *player;
 
-    v1 = data_ov003_0211e230->mUnk_00[a1];
-    if (v1 == 0) {
+    player = gCapturePlayerManage->mUnk_00[playerIndex];
+    if (player == NULL) {
         return;
     }
-    v1->Load(a1 & 0xff);
+    player->Load(playerIndex & 0xff);
 }
 
-void CCaptureContext::func_ov003_020d3754(s32 a1) {
-    CCapturePlayer *p = data_ov003_0211e230->mUnk_00[a1];
-    struct Unkov003_0211de30 *r = func_v20();
+void CCaptureContext::SetupMemberPlayer(s32 playerIndex) {
+    CCapturePlayer *player = gCapturePlayerManage->mUnk_00[playerIndex];
+    struct CaptureParentSnapshot *parentInfo = GetParentInfo();
 
-    if (p != 0) {
-        p->Setup((u8) a1, r->mUnk_04[a1].mUnk_01);
+    if (player != NULL) {
+        player->Setup((u8) playerIndex, parentInfo->mPlayers[playerIndex].mKind);
     }
 }
 
-void CCaptureContext::func_ov003_020d37a4(Unkov003_0211de30B *a1, CCapturePokemonState *a2) {
-    CCapturePokemon *v1;
+void CCaptureContext::SpawnInfoPokemon(CaptureParentPokemon *infoPokemon, CCapturePokemonState *state) {
+    CCapturePokemon *pokemon;
 
-    v1 = data_ov003_0211e22c->func_ov003_020f360c(a1, a2);
-    if (v1->mUnk_1ea != 0) {
+    pokemon = gCapturePokemonManage->func_ov003_020f360c(infoPokemon, state);
+    if (pokemon->mUnk_1ea != 0) {
         return;
     }
-    v1->func_ov003_020f1a0c();
+    pokemon->func_ov003_020f1a0c();
 }
 
-void CCaptureContext::func_ov003_020d37d0() {
-    mUnk_cc.mAlpha = 0x10;
-    mUnk_cc.mPolygonId = 0x10;
-    mUnk_cc.mDepth = 1;
-    mUnk_cc.mUnk_04 = 1;
+void CCaptureContext::InitResultBG() {
+    mResultBG.mAlpha = 0x10;
+    mResultBG.mPolygonId = 0x10;
+    mResultBG.mDepth = 1;
+    mResultBG.mUnk_04 = 1;
     gCaptureBG.mUnk_04 = 0;
-    mUnk_cc.mColor = 0x7fff;
-    if (mUnk_cc.mLoadState == 3) {
-        mUnk_cc.BuildCommandLists();
+    mResultBG.mColor = 0x7fff;
+    if (mResultBG.mLoadState == 3) {
+        mResultBG.BuildCommandLists();
     }
-    mUnk_200 = 1;
+    mShowsResultBG = TRUE;
 }
 
-s32 CCaptureContext::func_ov003_020d382c() {
-    if (func_ov003_020d40cc() == 0 || func_ov003_020d4088() != 0) {
-        return 0;
+BOOL CCaptureContext::NeedsExtraBuffers() {
+    if (IsSinglePlay() == 0 || IsSkyCapture() != 0) {
+        return FALSE;
     }
-    CapturePokemonTable *v2 = &gCapturePokemonTable;
-    for (u32 v1 = 0; v1 < gCaptureData.mPokemonCount; v1 = (v1 + 1) & 0xff) {
-        if ((v2->GetEntry(gCaptureData.mPokemon[v1].mPokemonId)->mUnk_00 & 8) != 0) {
-            return 1;
+    CapturePokemonTable *table = &gCapturePokemonTable;
+    for (u32 i = 0; i < gCaptureData.mPokemonCount; i = (i + 1) & 0xff) {
+        if ((table->GetEntry(gCaptureData.mPokemon[i].mPokemonId)->mUnk_00 & 8) != 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void CCaptureContext::func_v19() {
-    struct Unkov003_0211de30 *r = func_v20();
+void CCaptureContext::StoreParentInfo() {
+    struct CaptureParentSnapshot *parentInfo = GetParentInfo();
 
-    r->mUnk_00 = func_ov003_020d1644();
-    if (r->mUnk_00 == 0) {
-        r->mUnk_00 = 1;
+    parentInfo->mPlayerCount = GetCapturePlayerCount();
+    if (parentInfo->mPlayerCount == 0) {
+        parentInfo->mPlayerCount = 1;
     }
     for (s32 i = 0; i < 4; i++) {
-        struct Unkov003_0211de30A *e = &r->mUnk_04[i];
-        CCapturePlayer *p = data_ov003_0211e230->mUnk_00[i];
-        if (e != 0 && p != 0 && (e->mUnk_01 = p->mKind) != 0) {
-            e->mUnk_04 = p->func_v2();
+        struct CaptureParentPlayer *pokemonInfo = &parentInfo->mPlayers[i];
+        CCapturePlayer *player = gCapturePlayerManage->mUnk_00[i];
+        if (pokemonInfo != NULL && player != NULL && (pokemonInfo->mKind = player->mKind) != 0) {
+            pokemonInfo->mGaugeValue = player->GetGaugeValue();
         }
     }
     u32 i;
-    struct Unkov003_0211de30B *e;
-    r->mUnk_1c = func_ov003_020d1660();
-    e = r->mUnk_20;
-    for (i = 0; i < r->mUnk_1c; ++i, ++e) {
-        s32 v = func_ov003_020d1670(i);
-        e->mUnk_00 = func_ov003_020d1670(i);
-        e->mUnk_04 = func_ov003_020d16d8(v);
-        e->mUnk_06 = func_ov003_020d1774(v);
-        e->mUnk_01 = func_ov003_020d1700(v);
-        struct Vec2 *q = func_ov003_020d17c8(v);
-        e->mUnk_08 = q->mX >> 0xc;
-        e->mUnk_0a = q->mY >> 0xc;
+    struct CaptureParentPokemon *pokemonInfo;
+    parentInfo->mPokemonCount = GetCapturePokemonCount();
+    pokemonInfo = parentInfo->mPokemon;
+    for (i = 0; i < parentInfo->mPokemonCount; ++i, ++pokemonInfo) {
+        s32 objectId = GetCapturePokemonObjectId(i);
+        pokemonInfo->mObjectId = GetCapturePokemonObjectId(i);
+        pokemonInfo->mPokemonId = GetCapturePokemonId(objectId);
+        pokemonInfo->mPoints = GetCapturePokemonPoints(objectId);
+        pokemonInfo->mStatus = GetCapturePokemonStatus(objectId);
+        struct Vec2 *position = GetCapturePokemonPosition(objectId);
+        pokemonInfo->mX = position->mX >> 0xc;
+        pokemonInfo->mY = position->mY >> 0xc;
     }
 }
 
-s32 CCaptureContext::func_ov003_020d39bc() {
-    s32 v1;
-    s32 v2;
+BOOL CCaptureContext::IsCaptureActive() {
+    s32 state;
+    s32 scripted;
 
-    v1 = mUnk_10;
-    if (v1 == 8 || v1 == 4 || v1 == 7) {
-        return 0;
+    state = mState;
+    if (state == CAPTURE_STATE_BEFORE || state == CAPTURE_STATE_RUNAWAY || state == CAPTURE_STATE_LEAVE) {
+        return FALSE;
     }
-    if (data_ov003_0211e22c->func_ov003_020f3b38() != 0) {
-        return 1;
+    if (gCapturePokemonManage->func_ov003_020f3b38() != 0) {
+        return TRUE;
     }
-    v2 = mUnk_2d;
-    return (v2 & 1) != 0 || mUnk_4e != 0;
+    scripted = mScriptedMode;
+    return (scripted & 1) != 0 || mKeepsRunning != FALSE;
 }
 
-s32 CCaptureContext::func_ov003_020d3a14() {
-    if ((mUnk_2d & 1) != 0) {
-        return 0;
+BOOL CCaptureContext::IsTimeCounted() {
+    if ((mScriptedMode & 1) != 0) {
+        return FALSE;
     }
-    if (data_ov003_0211e22c->func_ov003_020f3b38() != 0) {
-        return 1;
+    if (gCapturePokemonManage->func_ov003_020f3b38() != 0) {
+        return TRUE;
     }
-    return mUnk_4e != 0;
+    return mKeepsRunning != FALSE;
 }
 
-static inline CCapturePlayer *func_ov003_020d3a5c_inline(Unkov003_020e45d8 *manager) {
+static inline CCapturePlayer *StoreRecordUpdate_inline(Unkov003_020e45d8 *manager) {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *p = manager->mUnk_00[i];
-        if (p != 0 && p->mKind == 1) {
-            return p;
+        CCapturePlayer *player = manager->mUnk_00[i];
+        if (player != NULL && player->mKind == 1) {
+            return player;
         }
     }
-    return 0;
+    return NULL;
 }
 
-void CCaptureContext::func_ov003_020d3a5c() {
-    if (!func_ov003_020d40cc()) {
+void CCaptureContext::StoreRecordUpdate() {
+    if (!IsSinglePlay()) {
         return;
     }
-    CCapturePlayer *p;
-    struct CaptureOutcome *b = &gCaptureData.mOutcome;
-    struct CaptureData *c = &gCaptureData;
-    struct CaptureRecordUpdate *d = &b->mRecordUpdate;
-    p = func_ov003_020d3a5c_inline(data_ov003_0211e230);
-    if (p == 0) {
+    CCapturePlayer *player;
+    struct CaptureOutcome *outcome = &gCaptureData.mOutcome;
+    struct CaptureData *captureData = &gCaptureData;
+    struct CaptureRecordUpdate *recordUpdate = &outcome->mRecordUpdate;
+    player = StoreRecordUpdate_inline(gCapturePlayerManage);
+    if (player == NULL) {
         return;
     }
-    if ((mUnk_2d & 1) == 0) {
-        d->mUnk_05 = p->func_v2();
-        d->mUnk_06 = p->func_v4();
-        d->mUnk_07 = p->func_v6();
-        d->mUnk_04 = p->mUnk_08;
-        d->mUnk_00 = p->mUnk_04;
-        d->mUnk_09 = mUnk_60.GetBrowserState();
-        d->mUnk_0a = p->mIsUndamaged;
-        d->mUnk_0c = c->mPlayers[0].mPartyCount;
-        for (s32 i = 0; i < d->mUnk_0c; i++) {
-            d->mIsPartyRemoved[i] = p->mParty[i].mUsesLeft == 0 ? 1 : 0;
+    if ((mScriptedMode & 1) == 0) {
+        recordUpdate->mUnk_05 = player->GetGaugeValue();
+        recordUpdate->mUnk_06 = player->GetGaugeMax();
+        recordUpdate->mUnk_07 = player->GetSecondGaugeValue();
+        recordUpdate->mUnk_04 = player->mLevel;
+        recordUpdate->mUnk_00 = player->mLevelPoints;
+        recordUpdate->mUnk_09 = mResultBonus.GetBrowserState();
+        recordUpdate->mUnk_0a = player->mIsUndamaged;
+        recordUpdate->mUnk_0c = captureData->mPlayers[0].mPartyCount;
+        for (s32 i = 0; i < recordUpdate->mUnk_0c; i++) {
+            recordUpdate->mIsPartyRemoved[i] = player->mParty[i].mUsesLeft == 0 ? TRUE : FALSE;
         }
     } else {
-        b->mResult = 4;
-        d->mUnk_05 = c->mPlayers[0].mGaugeValue;
-        d->mUnk_06 = p->func_v4();
-        d->mUnk_07 = p->func_v6();
-        d->mUnk_04 = p->mUnk_08;
-        d->mUnk_00 = p->mUnk_04;
-        d->mUnk_0c = c->mPlayers[0].mPartyCount;
-        for (s32 i = 0; i < d->mUnk_0c; i++) {
-            d->mIsPartyRemoved[i] = 0;
+        outcome->mResult = 4;
+        recordUpdate->mUnk_05 = captureData->mPlayers[0].mGaugeValue;
+        recordUpdate->mUnk_06 = player->GetGaugeMax();
+        recordUpdate->mUnk_07 = player->GetSecondGaugeValue();
+        recordUpdate->mUnk_04 = player->mLevel;
+        recordUpdate->mUnk_00 = player->mLevelPoints;
+        recordUpdate->mUnk_0c = captureData->mPlayers[0].mPartyCount;
+        for (s32 i = 0; i < recordUpdate->mUnk_0c; i++) {
+            recordUpdate->mIsPartyRemoved[i] = 0;
         }
     }
 }
 
-s32 CCaptureContext::func_v17() {
+s32 CCaptureContext::IsTimeUp() {
     return 0;
 }
 
-s32 CCaptureContext::func_ov003_020d3c10(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+BOOL CCaptureContext::AddBrowserPokemon(s32 pokemonId) {
+    s32 browserNumber;
+    s32 browserState;
+    s32 i;
+    s32 count;
 
-    v1 = (gPokeParamTable.GetEntry(a1))->mBrowserNumber;
-    v2 = gSaveData.GetBrowserEntry(v1)->mUnk_00;
-    if (v2 >= 3) {
-        return 0;
+    browserNumber = (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber;
+    browserState = gSaveData.GetBrowserEntry(browserNumber)->mUnk_00;
+    if (browserState >= 3) {
+        return FALSE;
     }
-    v3 = 0;
-    v4 = mUnk_8c.mUnk_20;
-    if (v4 > 0) {
+    i = 0;
+    count = mBrowserAddList.mUnk_20;
+    if (count > 0) {
         do {
-            if (v1 == mUnk_8c.mUnk_10[v3]) {
-                return 0;
+            if (browserNumber == mBrowserAddList.mUnk_10[i]) {
+                return FALSE;
             }
-            v3++;
-        } while (v3 < v4);
+            i++;
+        } while (i < count);
     }
-    mUnk_8c.mUnk_00[v4] = a1;
-    mUnk_8c.mUnk_10[mUnk_8c.mUnk_20] = v1;
-    mUnk_8c.mUnk_20 = mUnk_8c.mUnk_20 + 1;
-    return 1;
+    mBrowserAddList.mUnk_00[count] = pokemonId;
+    mBrowserAddList.mUnk_10[mBrowserAddList.mUnk_20] = browserNumber;
+    mBrowserAddList.mUnk_20 = mBrowserAddList.mUnk_20 + 1;
+    return TRUE;
 }
 
-s32 CCaptureContext::func_ov003_020d3ca4() {
-    CaptureData *k;
-    s32 v5;
-    struct Unkov003_020e45d8 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v1;
-    s32 v6;
+BOOL CCaptureContext::NeedsPartyRelease() {
+    CaptureData *captureData;
+    s32 i;
+    struct Unkov003_020e45d8 *manager;
+    s32 player;
+    s32 partyCount;
+    s32 playerIndex;
+    s32 isKept;
 
-    if (func_ov003_020d4088() != 0 || func_ov003_020d40cc() == 0) {
-        return 0;
+    if (IsSkyCapture() != 0 || IsSinglePlay() == 0) {
+        return FALSE;
     }
-    k = &gCaptureData;
+    captureData = &gCaptureData;
     if ((gCaptureData.mSetup.mFlags & 3) != 0) {
-        return 0;
+        return FALSE;
     }
-    v1 = 0;
-    v2 = data_ov003_0211e230;
+    playerIndex = 0;
+    manager = gCapturePlayerManage;
     for (;;) {
-        v3 = (s32) v2->mUnk_00[v1];
-        if (!(v3 == 0 || ((CCapturePlayer *) v3)->mKind != 1)) {
+        player = (s32) manager->mUnk_00[playerIndex];
+        if (!(player == 0 || ((CCapturePlayer *) player)->mKind != 1)) {
             break;
         }
-        v1++;
-        if (v1 < 4) {
+        playerIndex++;
+        if (playerIndex < 4) {
             continue;
         }
-        v3 = 0;
+        player = 0;
         break;
     }
-    v4 = k->mPlayers[0].mPartyCount;
-    if ((u32) v4 < 7) {
-        return 0;
+    partyCount = captureData->mPlayers[0].mPartyCount;
+    if ((u32) partyCount < 7) {
+        return FALSE;
     }
-    v5 = 0;
-    for (; v5 < v4; v5++) {
-        v6 = *((u8 *) v3 + 0x2b) != 0;
-        if (v6 == 0) {
-            return 0;
+    i = 0;
+    for (; i < partyCount; i++) {
+        isKept = *((u8 *) player + 0x2b) != 0;
+        if (isKept == 0) {
+            return FALSE;
         }
-        v3 += 0xe;
+        player += 0xe;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 CCaptureContext::func_ov003_020d3d80(s32 a1) {
-    s32 v1;
-    CaptureOutcome *v2;
-    Unkov003_020f8eacT *v3;
-    Unkov003_020f8eacT *v4;
+s32 CCaptureContext::RequestState(s32 state) {
+    s32 prevState;
+    CaptureOutcome *outcome;
+    Unkov003_020f8eacT *notice;
+    Unkov003_020f8eacT *endNotice;
 
-    v1 = mUnk_10;
-    mUnk_14 = a1;
-    v2 = &gCaptureData.mOutcome;
+    prevState = mState;
+    mNextState = state;
+    outcome = &gCaptureData.mOutcome;
     gSoundManager.SetSeqTempoRatio(0x100);
-    switch (a1) {
-        case 4:
-            if (func_ov003_020d40cc()) {
-                v2->mResult = 3;
-                v2->mUnk_04 = 0;
+    switch (state) {
+        case CAPTURE_STATE_RUNAWAY:
+            if (IsSinglePlay()) {
+                outcome->mResult = 3;
+                outcome->mUnk_04 = 0;
             }
             return 1;
-        case 2:
-            v2->mResult = 1;
-            mUnk_60.ComputeBonus();
+        case CAPTURE_STATE_WIN:
+            outcome->mResult = 1;
+            mResultBonus.ComputeBonus();
             return 1;
-        case 3:
-            v2->mResult = 2;
-            if (func_ov003_020d40cc()) {
-                v2->mUnk_04 = 0;
+        case CAPTURE_STATE_LOSE:
+            outcome->mResult = 2;
+            if (IsSinglePlay()) {
+                outcome->mUnk_04 = 0;
             }
             return 1;
-        case 5:
+        case CAPTURE_STATE_REWARD:
             return 1;
-        case 6:
-            mUnk_2a = 0;
-            v3 = mUnk_54;
-            if (v3 != 0) {
-                v3->func_ov003_020f9210();
-                if (func_ov003_020d1634()) {
-                    mUnk_54->func_ov003_020f9224(0, mUnk_31);
+        case CAPTURE_STATE_INTRUSION:
+            mIsInputEnabled = FALSE;
+            notice = mCommuNotice;
+            if (notice != NULL) {
+                notice->func_ov003_020f9210();
+                if (IsCaptureHost()) {
+                    mCommuNotice->func_ov003_020f9224(0, mChangedMembers);
                     mUnk_44 = 0;
                 } else {
-                    mUnk_31 = 0;
-                    mUnk_37 = 0xff;
-                    mUnk_54->func_ov003_020f9224(0, mUnk_34);
+                    mChangedMembers = 0;
+                    mFreeSlotMask = 0xff;
+                    mCommuNotice->func_ov003_020f9224(0, mHostStateArg);
                     mUnk_44 = 0;
                 }
             }
             return 1;
-        case 1:
-            if (v1 == 6) {
-                v4 = mUnk_54;
-                if (v4 != 0) {
-                    v4->func_ov003_020f9254();
+        case CAPTURE_STATE_NORMAL:
+            if (prevState == CAPTURE_STATE_INTRUSION) {
+                endNotice = mCommuNotice;
+                if (endNotice != NULL) {
+                    endNotice->func_ov003_020f9254();
                 }
-                mUnk_20 = 0;
-                mUnk_48 = 0;
-                mUnk_38 = 0;
-                mUnk_39 = 0;
+                mIsPaused = FALSE;
+                mIsIntrusion = FALSE;
+                mNewMemberCount = 0;
+                mNewMemberMask = 0;
                 mUnk_44 = 0;
             }
             return 1;
-        case 9:
+        case CAPTURE_STATE_RESULT:
             return 1;
-        case 0xa:
+        case CAPTURE_STATE_ADD_BROWSER:
             return 1;
-        case 0xb:
+        case CAPTURE_STATE_CHECK_RELEASE:
             return 1;
-        case 7:
-            func_ov003_020d3a5c();
+        case CAPTURE_STATE_LEAVE:
+            StoreRecordUpdate();
             return 1;
     }
     return 0;
 }
 
-s32 CCaptureContext::func_ov003_020d3f24(struct Unkov003_020d1578B *a1) {
-    s32 v1;
-    SoundManager *v2;
-    Unkov003_020f8eacT *v3;
-    CaptureOutcome *gp;
+BOOL CCaptureContext::HandleCommand(struct CaptureCommand *command) {
+    s32 commandId;
+    SoundManager *soundManager;
+    Unkov003_020f8eacT *notice;
+    CaptureOutcome *outcome;
 
-    gp = &gCaptureData.mOutcome;
+    outcome = &gCaptureData.mOutcome;
 
-    v1 = a1->mUnk_01;
-    v2 = &gSoundManager;
-    switch (v1) {
-        case 0xc3:
-            gp->mResult = 3;
-            mUnk_14 = 4;
-            v2->SetSeqTempoRatio(0x100);
-            return 1;
-        case 0xc7:
-            mUnk_20 = 0;
-            mUnk_48 = 0;
-            mUnk_38 = 0;
-            mUnk_39 = 0;
-            v3 = mUnk_54;
-            if (v3 != 0) {
-                v3->func_ov003_020f9254();
+    commandId = command->mCommand;
+    soundManager = &gSoundManager;
+    switch (commandId) {
+        case CAPTURE_COMMAND_RUNAWAY:
+            outcome->mResult = 3;
+            mNextState = CAPTURE_STATE_RUNAWAY;
+            soundManager->SetSeqTempoRatio(0x100);
+            return TRUE;
+        case CAPTURE_COMMAND_RESUME:
+            mIsPaused = FALSE;
+            mIsIntrusion = FALSE;
+            mNewMemberCount = 0;
+            mNewMemberMask = 0;
+            notice = mCommuNotice;
+            if (notice != NULL) {
+                notice->func_ov003_020f9254();
             }
-            mUnk_14 = 1;
-            return 1;
-        case 0xc8:
-            func_ov003_020d3a5c();
-            mUnk_14 = 7;
-            v2->SetSeqTempoRatio(0x100);
-            return 1;
+            mNextState = CAPTURE_STATE_NORMAL;
+            return TRUE;
+        case CAPTURE_COMMAND_LEAVE:
+            StoreRecordUpdate();
+            mNextState = CAPTURE_STATE_LEAVE;
+            soundManager->SetSeqTempoRatio(0x100);
+            return TRUE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
-void CCaptureContext::func_ov003_020d3fd8(s32 a1) {
-    func_ov003_020d3d80(4);
+void CCaptureContext::RequestRunaway(s32 a1) {
+    RequestState(CAPTURE_STATE_RUNAWAY);
 }
 
-void CCaptureContext::func_ov003_020d3fe8() {
-    func_ov003_020d3d80(4);
+void CCaptureContext::RequestRunawayTwin() {
+    RequestState(CAPTURE_STATE_RUNAWAY);
 }
 
-void CCaptureContext::func_ov003_020d3ff8(struct UnkS32x3 *a1, s32 a2) {
-    CActorDataManage *ge4dc = &gCaptureActorDataManage;
-    struct UnkS32x3 *v1;
-    s32 v2;
+void CCaptureContext::LoadActorDataList(struct UnkS32x3 *list, s32 count) {
+    CActorDataManage *actorDataManage = &gCaptureActorDataManage;
+    struct UnkS32x3 *entry;
+    s32 i;
 
-    v1 = a1;
-    v2 = 0;
-    if (a2 <= 0) {
+    entry = list;
+    i = 0;
+    if (count <= 0) {
         return;
     }
     do {
         gHeaps.GetFreeSize(2);
-        RequestActorData(ge4dc, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, 0, 0, 0, 0, 0, 0);
+        RequestActorData(actorDataManage, entry->mUnk_00, entry->mUnk_04, entry->mUnk_08, 0, 0, 0, 0, 0, 0);
         gHeaps.GetFreeSize(2);
-        v1++;
-        v2++;
-    } while (v2 < a2);
+        entry++;
+        i++;
+    } while (i < count);
 }
 
-s32 CCaptureContext::func_ov003_020d4088() {
-    if ((*mUnk_50)->mUnk_34(mUnk_50) != 0x17) {
-        if ((*mUnk_50)->mUnk_34(mUnk_50) != 0x18) {
-            return 0;
+BOOL CCaptureContext::IsSkyCapture() {
+    if ((*mScene)->mUnk_34(mScene) != SCENE_ID_SKY) {
+        if ((*mScene)->mUnk_34(mScene) != SCENE_ID_SKY_GAME) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-BOOL CCaptureContext::func_ov003_020d40cc() {
-    return mUnk_4f == 0;
+BOOL CCaptureContext::IsSinglePlay() {
+    return mIsCommu == FALSE;
 }
 
-s32 func_ov003_020d40e0(CCaptureContext *a0) {
+BOOL func_ov003_020d40e0(CCaptureContext *context) {
     return gCaptureData.mSetup.mUnk_10 == 1;
 }
 
-s32 CCaptureContext::func_ov003_020d40fc() {
+BOOL CCaptureContext::func_ov003_020d40fc() {
     return gCaptureData.mSetup.mFlags & 1;
 }
 
-s32 CCaptureContext::func_ov003_020d4110() {
-    CTouchPanel *v1;
-    CPadKey *v2;
+BOOL CCaptureContext::IsAdvanceInputPressed() {
+    CTouchPanel *touch;
+    CPadKey *padKey;
 
-    v1 = gTouchInput.GetTouchPanel();
-    v2 = gKeyInput.GetPadKey();
-    if (v1->mPressed != 0 || (u16) (v2->mPressed & 1) != 0) {
-        return 1;
+    touch = gTouchInput.GetTouchPanel();
+    padKey = gKeyInput.GetPadKey();
+    if (touch->mPressed != 0 || (u16) (padKey->mPressed & 1) != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CCaptureContext::func_ov003_020d4160() {
-    CCapturePokemonManage *v1;
-    Unkov003_020e45d8 *v2;
-    s32 v3;
+BOOL CCaptureContext::IsCaptureOngoing() {
+    CCapturePokemonManage *pokemonManage;
+    Unkov003_020e45d8 *playerManage;
+    s32 state;
 
-    v1 = data_ov003_0211e22c;
-    if (!v1 || !((v2 = data_ov003_0211e230))) {
+    pokemonManage = gCapturePokemonManage;
+    if (!pokemonManage || !((playerManage = gCapturePlayerManage))) {
         return 0;
     }
-    v3 = mUnk_10;
-    if ((v3 == 1 || v3 == 6 || v3 == 0) && v1->func_ov003_020f3ac0() != 0 &&
-        func_ov003_020e4ecc(data_ov003_0211e230->mUnk_00) == 0) {
-        return 1;
+    state = mState;
+    if ((state == CAPTURE_STATE_NORMAL || state == CAPTURE_STATE_INTRUSION || state == CAPTURE_STATE_NONE) &&
+        pokemonManage->func_ov003_020f3ac0() != 0 && func_ov003_020e4ecc(gCapturePlayerManage->mUnk_00) == 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void CCaptureContext::func_ov003_020d41c8(s32 a1) {
-    mUnk_4c = a1;
-    if (a1 == 2) {
-        mUnk_4d = 0;
+void CCaptureContext::SetBlinkMode(s32 mode) {
+    mBlinkMode = mode;
+    if (mode == CAPTURE_BLINK_BLINKING) {
+        mBlinkFrames = 0;
     }
 }
 
-s32 CCaptureContext::func_ov003_020d41dc() {
-    s32 v1;
-    s32 v2;
+BOOL CCaptureContext::IsBlinkLit() {
+    s32 mode;
+    s32 frames;
 
-    v1 = mUnk_4c;
-    switch (v1) {
-        case 0:
-            return 0;
-        case 1:
-            return 1;
-        case 2:
-            v2 = mUnk_4d;
-            mUnk_4d = v2 + 1;
-            return (v2 & 0x20) == 0;
+    mode = mBlinkMode;
+    switch (mode) {
+        case CAPTURE_BLINK_OFF:
+            return FALSE;
+        case CAPTURE_BLINK_ON:
+            return TRUE;
+        case CAPTURE_BLINK_BLINKING:
+            frames = mBlinkFrames;
+            mBlinkFrames = frames + 1;
+            return (frames & 0x20) == 0;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
-void CCaptureContext::func_ov003_020d4230() {
-    mUnk_2d |= 1;
+void CCaptureContext::StartScriptedMode() {
+    mScriptedMode |= 1;
     gCaptureData.mPokemonCount = 0;
     gCaptureData.mPlayers[0].mUnk_19 = 4;
     gCaptureData.mOutcome.mResult = 4;
-    if (data_ov003_02122164 != 0) {
+    if (data_ov003_02122164 != NULL) {
         delete[] data_ov003_02122164;
-        data_ov003_02122164 = 0;
+        data_ov003_02122164 = NULL;
     }
     data_ov003_02122160 = 0;
     data_ov003_02122164 = new CCapturePokemon[3];
     data_ov003_02122160 = 3;
-    data_ov003_0211e22c->InitActors(3);
+    gCapturePokemonManage->InitActors(3);
 }
 
-void CCaptureContext::func_ov003_020d42f4() {
-    mUnk_2d = mUnk_2d & ~1;
+void CCaptureContext::EndScriptedMode() {
+    mScriptedMode = mScriptedMode & ~1;
 }

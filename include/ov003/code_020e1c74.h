@@ -5,7 +5,7 @@
 class CCapturePlayer;
 
 class CCaptureContext;
-struct Unkov003_020d1578B;
+struct CaptureCommand;
 class CCapturePlayer;
 class CCapturePlayer;
 struct Unkov003_020e461c;

@@ -56,8 +56,8 @@ CCaptureLoseState::CCaptureLoseState() {}
 void CCaptureLoseState::Init(CCaptureContext *a1) {
     Unkov003_020e45d8 *v1;
 
-    a1->mUnk_2b = 4;
-    v1 = data_ov003_0211e230;
+    a1->mProgress = 4;
+    v1 = gCapturePlayerManage;
     if (v1 != 0) {
         v1->func_ov003_020e4a60();
     }
@@ -65,14 +65,13 @@ void CCaptureLoseState::Init(CCaptureContext *a1) {
     mUnk_0c = 0;
 }
 
-void CCaptureLoseState::func_v1(CCaptureContext *a1, s32 a2) {
-    Unkov003_020d1578B b4;
+void CCaptureLoseState::Proc(CCaptureContext *a1, s32 a2) {
+    CaptureCommand b4;
 
-    func_ov003_020fada0(a1, a2, data_ov003_0211e234, &b4);
+    func_ov003_020fada0(a1, a2, gCaptureCommandManage, &b4);
 }
 
-s32 CCaptureLoseState::func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3,
-                                           Unkov003_020d1578B *a4) {
+s32 CCaptureLoseState::func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, CaptureCommand *a4) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -91,8 +90,8 @@ s32 CCaptureLoseState::func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCapture
             v3 = mUnk_10 + 1;
             mUnk_10 = v3;
             if (v3 == 0x48) {
-                a4->mUnk_01 = 0xc8;
-                a3->func_v2(a4, 1);
+                a4->mCommand = CAPTURE_COMMAND_LEAVE;
+                a3->StoreCommand(a4, 1);
                 return 1;
             }
             if (v3 == 0xa) {
@@ -104,7 +103,7 @@ s32 CCaptureLoseState::func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCapture
     return 0;
 }
 
-void CCaptureLoseState::func_v4(CCaptureContext *a1) {
+void CCaptureLoseState::Leave(CCaptureContext *a1) {
     gMessageFiles.Unload(0x10000e9);
 }
 

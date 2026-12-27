@@ -185,9 +185,9 @@ s32 Unkov003_020e92ac::func_ov003_020e9580(s32 a1) {
     const struct PokeAssistData *d = mUnk_c54->mUnk_54;
     if (o->mKind == 1) {
         s32 n = mUnk_c54->mUnk_04;
-        mUnk_c68->func_v7((u8) (s8) (o->func_v6() - n));
+        mUnk_c68->StoreSecondGaugeValue((u8) (s8) (o->GetSecondGaugeValue() - n));
         CPlayerGauge *g = gPlayerGauge;
-        SetSecondGaugeValue(g, mUnk_c68->func_v6());
+        SetSecondGaugeValue(g, mUnk_c68->GetSecondGaugeValue());
     }
     mUnk_c5c = d->mDurationSeconds * 0x3c;
     s32 tbl[3] = {0x1000, 0x1333, 0x1666};

@@ -97,7 +97,7 @@ void Unkov003_020ea56cV::func_ov003_020eaf6c() {
 void Unkov003_020ea56cV::func_ov003_020eafa0() {
     mUnk_2dc = 0;
     mUnk_f8.SetPositionXY(0, 0xf0000);
-    if (data_ov003_0211e224->func_ov003_020d40cc()) {
+    if (gCurrentCaptureContext->IsSinglePlay()) {
         func_ov003_020ea4ec();
         gHeaps.NopHeapSet(3);
         gHeaps.SetCurrent(2);
@@ -154,7 +154,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb088() {
     }
     if (v3->mIsRunning != FALSE && (v3->mEventBits & SKILL_EVENT_LAUNCHED) != 0) {
         v4 = 0;
-        v5 = data_ov003_0211e230;
+        v5 = gCapturePlayerManage;
         while (TRUE) {
             v6 = v5->mUnk_00[v4];
             if (!v6 || v6->mKind != 1) {

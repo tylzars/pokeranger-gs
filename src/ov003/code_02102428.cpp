@@ -798,7 +798,7 @@ s32 func_ov003_02102ed0(void) {
     Unkov003_020e45d8 *v2;
 
     v1 = 0;
-    v2 = (data_ov003_0211e230);
+    v2 = (gCapturePlayerManage);
     while (TRUE) {
         v3 = v2->mUnk_00[v1];
         if (!v3 || v3->mKind != 1) {

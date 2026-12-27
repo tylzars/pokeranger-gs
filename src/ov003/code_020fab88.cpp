@@ -55,41 +55,41 @@ CCaptureWinState::CCaptureWinState() {}
 
 void CCaptureWinState::Init(CCaptureContext *param_1) {
     CCaptureWinState *a0 = this;
-    if (!param_1->func_ov003_020d40cc()) {
+    if (!param_1->IsSinglePlay()) {
         gSoundManager.func_02021e1c();
         gSoundManager.LoadGroup(0x137);
     }
     gSoundManager.LoadSeqGroup(0x57);
     gSoundManager.StartSeq(0x56, 0);
-    param_1->func_v4();
-    data_ov003_0211e22c->func_ov003_020f3e28();
-    param_1->mUnk_2b = 4;
-    (data_ov003_0211e230)->func_ov003_020e4a34();
+    param_1->ResetCapture();
+    gCapturePokemonManage->func_ov003_020f3e28();
+    param_1->mProgress = 4;
+    (gCapturePlayerManage)->func_ov003_020e4a34();
     a0->mUnk_08 = 0;
 }
 
-void CCaptureWinState::func_v1(CCaptureContext *a1, s32 a2) {
+void CCaptureWinState::Proc(CCaptureContext *a1, s32 a2) {
     u8 b4[12];
 
-    func_ov003_020fac58(a1, a2, data_ov003_0211e234, b4);
+    func_ov003_020fac58(a1, a2, gCaptureCommandManage, b4);
 }
 
 s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     s32 v1;
     BonusPointsDisplay *v2;
 
-    if (a1->mUnk_4f == 0) {
+    if (a1->mIsCommu == FALSE) {
         mUnk_08++;
-        if (mUnk_08 == 0x96 && func_ov003_020d1634()) {
-            a1->func_ov003_020d3d80(9);
+        if (mUnk_08 == 0x96 && IsCaptureHost()) {
+            a1->RequestState(CAPTURE_STATE_RESULT);
         }
     } else {
         mUnk_08++;
-        if (mUnk_08 == 0x96 && func_ov003_020d1634()) {
-            a1->func_ov003_020d3d80(5);
+        if (mUnk_08 == 0x96 && IsCaptureHost()) {
+            a1->RequestState(CAPTURE_STATE_REWARD);
         }
-        if (mUnk_08 == 0xa && (v2 = a1->mUnk_b0) != 0 && (gCaptureData.mSetup.mFlags & 1) == 0) {
-            v2->Start(data_ov003_0211e22c->mUnk_1c);
+        if (mUnk_08 == 0xa && (v2 = a1->mBonusPointsDisplay) != 0 && (gCaptureData.mSetup.mFlags & 1) == 0) {
+            v2->Start(gCapturePokemonManage->mUnk_1c);
         }
         if (mUnk_08 == 0x78) {
             gSoundManager.LoadSeqGroup(0x57);
@@ -100,4 +100,4 @@ s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, CCaptureC
 
 void CCaptureWinState::func_v3() {}
 
-void CCaptureWinState::func_v4(CCaptureContext *a1) {}
+void CCaptureWinState::Leave(CCaptureContext *a1) {}

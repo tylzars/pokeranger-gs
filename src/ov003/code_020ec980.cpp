@@ -34,7 +34,7 @@ CActor *func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1) {
     s32 v2;
     ActorIterator sp8;
 
-    sp8.Init((*&data_ov003_0211e22c));
+    sp8.Init((*&gCapturePokemonManage));
     v1 = 0;
     v2 = 0x400000;
     for (v3 = sp8.Next(); v3; v3 = sp8.Next()) {
@@ -60,7 +60,7 @@ CActor *func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1) {
 u8 data_ov003_0211e694;
 
 s32 Unkov003_020eb7c4::func_ov003_020eca68() {
-    class CCaptureCommandManage *a = data_ov003_0211e234;
+    class CCaptureCommandManage *a = gCaptureCommandManage;
 
     if (mUnk_ed9 == 3 && mUnk_ed0 != NULL) {
         BOOL b = FALSE;
@@ -68,7 +68,7 @@ s32 Unkov003_020eb7c4::func_ov003_020eca68() {
         if (mUnk_ed0->mUnk_22 >= 3 && mUnk_ed0->mUnk_22 < 4) {
             b = TRUE;
         }
-        if (b && a->func_ov003_020d1188(mUnk_eb4->mPlayerIndex) != 0) {
+        if (b && a->IsPlayerCommandTaken(mUnk_eb4->mPlayerIndex) != 0) {
             return mUnk_ed0->func_ov003_020eb170();
         }
     }
@@ -256,7 +256,7 @@ void Unkov003_020ed1d0::func_ov003_020ed230() {
     if (mUnk_04 != 0) {
         return;
     }
-    if (data_ov003_0211e224->func_ov003_020d40cc()) {
+    if (gCurrentCaptureContext->IsSinglePlay()) {
         LoadBinaryFile(&mUnk_08.mCellFile, 0x1ab6);
         LoadBinaryFile(&mUnk_08.mAnimFile, 0x1ab7);
         LoadBinaryFile(&mUnk_08.mCharFile, 0x1ab8);
@@ -275,7 +275,7 @@ void Unkov003_020ed1d0::func_ov003_020ed230() {
                 v3 = gPokeParamTable.GetEntry(v2->mUnk_29a);
                 v4 = v3->mAssistKind;
                 v5 = v3->mIconNumber;
-                if (!data_ov003_0211e224->func_ov003_020d40cc() && v4 == POKE_ASSIST_RECOVER) {
+                if (!gCurrentCaptureContext->IsSinglePlay() && v4 == POKE_ASSIST_RECOVER) {
                     v4 = 3;
                 }
                 LoadBinaryFile(&v2->mUnk_04.mCellFile, (v5 << 2) + 0xe7a);

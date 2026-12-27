@@ -6,15 +6,15 @@
 #include "main/code_020646d4.h"
 
 struct Unk01ff8050B;
-struct Unkov003_0211e134;
+struct CaptureBuffers;
 class CPokemonSkill;
 
 typedef s32 (*ScriptSyscallFunc)(s32 *a, s32 b);
 
 extern ScriptSyscallFunc gTutorialSyscalls[57];
-extern struct UnkS32x3 data_ov003_0211a89c[];
-extern struct UnkS32x3 data_ov003_0211a8cc[];
-extern struct UnkS32x3 data_ov003_0211a914[];
+extern struct UnkS32x3 gSinglePlayActorDataList[];
+extern struct UnkS32x3 gCommuCaptureActorDataList[];
+extern struct UnkS32x3 gCaptureActorDataList[];
 extern class CCapturePokemonSkillActorDataManage gCapturePokemonSkillActorDataManage;
 extern class CCaptureBeforeEventActorDataManage gCaptureBeforeEventActorDataManage;
 extern class CCaptureUpper gCaptureUpper;
@@ -22,7 +22,7 @@ extern class Unkov003_020e9210 data_ov003_0211e658;
 extern s32 data_ov003_02122160;
 extern class CCapturePokemon *data_ov003_02122164;
 
-void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, CPokemonSkill *a1);
+void LoadCaptureSkillVram(struct CaptureSkillVram *vram, CPokemonSkill *skill);
 
 #include "ov003/code_020f752c.h"
 #include "main/code_0200910c.h"
@@ -48,7 +48,7 @@ class CCapturePlayer;
 struct PokeAssistData;
 struct Unkov003_020eb7c4;
 struct Unkov003_02117438B;
-struct Unkov003_0211de30;
+struct CaptureParentSnapshot;
 class CCaptureCommandManage;
 struct Unkov003_0211e228;
 struct Unkov003_020e45d8;
@@ -121,10 +121,10 @@ struct Unkov003_020e45d8 {
     /* 020 */ struct Unkov003_020e461c *mUnk_20;
 };
 
-extern struct Unkov003_0211de30 data_ov003_0211de30;
-extern class CCaptureContext *data_ov003_0211e224;
+extern struct CaptureParentSnapshot gCaptureParentSnapshot;
+extern class CCaptureContext *gCurrentCaptureContext;
 
-s32 func_ov003_020d2ea8(s32 a0);
+s32 GetPlayerCommandId(s32 playerIndex);
 
 #include "main/code_02012314.h"
 
@@ -199,14 +199,14 @@ struct Unkov003_020d32dcZ {
 };
 
 extern CCaptureBG gCaptureBG;
-extern class CCaptureCommandManage data_ov003_0211df3c;
+extern class CCaptureCommandManage gCaptureCommandManageObject;
 extern struct Unkov003_0211e228 data_ov003_021222c0;
 
-void func_ov003_020d3724(void *a0, s32 a1);
+void LoadPlayer(void *context, s32 playerIndex);
 
 #include "ov002/code_020da1d0.h"
 
-struct Unkov003_020d1578B;
+struct CaptureCommand;
 class CCaptureContext;
 class CCaptureContext;
 struct Unkov003_020e45d8;

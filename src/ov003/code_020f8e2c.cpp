@@ -251,8 +251,8 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     v1 = gBinaryFileLoadManage;
     v2 = v1->mIsAsync;
     v1->SetAsync(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
-    a1->mUnk_28 = a1->mUnk_28 & ~4;
-    if (a1->func_ov003_020d40cc() != 0) {
+    a1->mEnableFlags = a1->mEnableFlags & ~4;
+    if (a1->IsSinglePlay() != 0) {
         gMessageWindow.ReleaseMessageWindow();
     }
     mUnk_68 = GX_GetVisiblePlane();
@@ -270,12 +270,12 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     GX_SetVisiblePlane(0x7);
     CDrawable::mUnk_04 = -0x80000001;
-    mUnk_06 = 0;
-    CCaptureState::mUnk_04 = 0;
+    mStateFrames = 0;
+    CCaptureState::mState = 0;
 }
 
-void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
-    a1->mUnk_28 = a1->mUnk_28 | 4;
+void CCaptureBeforeState::Leave(CCaptureContext *a1) {
+    a1->mEnableFlags = a1->mEnableFlags | 4;
     mUnk_28.Release();
     CActorManage::ReleaseActors();
     GX_ResetBankForBG();
@@ -300,7 +300,7 @@ void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
     reg_G2_BG1OFS = 0;
     gMessageFiles.Unload(0x1000000);
     gMessageFiles.Unload(0x100010c);
-    if (a1->func_ov003_020d40cc() != 0) {
+    if (a1->IsSinglePlay() != 0) {
         gMessageWindow.Init(1, 2, 1);
     }
 }
@@ -308,7 +308,7 @@ void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
 static inline s32 done967c(CActor *p) {
     return p->mAnimPlayer.mCommandPos == 0;
 }
-void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
+void CCaptureBeforeState::Proc(CCaptureContext *a1, s32 a2) {
     CCaptureContext *p1 = a1;
     s32 v2;
     s32 v3;
@@ -318,13 +318,13 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
     Vec2 sp8;
     Vec2 sp0;
 
-    switch (CCaptureState::CCaptureState::mUnk_04) {
+    switch (CCaptureState::CCaptureState::mState) {
         case 0:
             gScreenFaders.StartFadeIn(0, 2, 0);
             mUnk_70 = 0x60;
-            mUnk_06 = 0;
-            CCaptureState::CCaptureState::mUnk_04 = 1;
-            mUnk_06 = 0;
+            mStateFrames = 0;
+            CCaptureState::CCaptureState::mState = 1;
+            mStateFrames = 0;
         case 1:
             v2 = mUnk_70;
             if (v2 != 0) {
@@ -334,16 +334,16 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
                     mUnk_70 = 0;
                 }
             } else {
-                mUnk_06 = mUnk_06 + 1;
-                if (mUnk_06 >= 0x28) {
+                mStateFrames = mStateFrames + 1;
+                if (mStateFrames >= 0x28) {
                     v4 = GetActor(2);
                     v4->Enable();
                     sp8.mX = 0x30000;
                     sp8.mY = 0x90000;
                     (GetActor(2))->mMover.StartMoveByFrames(&sp8, 0xf);
-                    mUnk_06 = 0;
-                    CCaptureState::mUnk_04 = 2;
-                    mUnk_06 = 0;
+                    mStateFrames = 0;
+                    CCaptureState::mState = 2;
+                    mStateFrames = 0;
                 }
             }
             break;
@@ -354,48 +354,48 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
                 sp0.mX = 0xa8000;
                 sp0.mY = 0x88000;
                 (GetActor(0))->mMover.StartMoveByFrames(&sp0, 3);
-                CCaptureState::mUnk_04 = 3;
-                mUnk_06 = 0;
+                CCaptureState::mState = 3;
+                mStateFrames = 0;
             }
             break;
         case 3:
             if (((GetActor(0)))->IsMoving() == 0) {
                 ((GetActor(1)))->Enable();
                 (GetActor(1))->mAlpha = 0x1f;
-                mUnk_06 = 0;
-                CCaptureState::mUnk_04 = 5;
-                mUnk_06 = 0;
+                mStateFrames = 0;
+                CCaptureState::mState = 5;
+                mStateFrames = 0;
             }
             break;
         case 5:
-            mUnk_06 = mUnk_06 + 1;
-            v8 = mUnk_06;
+            mStateFrames = mStateFrames + 1;
+            v8 = mStateFrames;
             v10 = 0x1f - ((v8 << 5) - v8) / 8;
             if (v10 <= 0) {
                 v10 = 0;
                 ((GetActor(1)))->Disable();
-                CCaptureState::mUnk_04 = 6;
-                mUnk_06 = v10;
+                CCaptureState::mState = 6;
+                mStateFrames = v10;
             }
             (GetActor(1))->mAlpha = v10;
             break;
         case 6:
             if (done967c(GetActor(2)) == 1) {
-                CCaptureState::mUnk_04 = 7;
-                mUnk_06 = 0;
+                CCaptureState::mState = 7;
+                mStateFrames = 0;
             }
             break;
         case 7:
-            mUnk_06 = mUnk_06 + 1;
-            if (mUnk_06 > 9) {
+            mStateFrames = mStateFrames + 1;
+            if (mStateFrames > 9) {
                 gScreenFaders.StartFadeOut(0, 8, 2);
-                CCaptureState::CCaptureState::mUnk_04 = 8;
-                mUnk_06 = 0;
+                CCaptureState::CCaptureState::mState = 8;
+                mStateFrames = 0;
             }
             break;
         case 8:
             if (gScreenFaders.IsFading(0) == 0) {
-                p1->func_ov003_020d3d80(1);
+                p1->RequestState(CAPTURE_STATE_NORMAL);
             }
             break;
     }
@@ -454,7 +454,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     a->SetupBg(2, 1, 3);
     a->InitBoxes(1);
     a->InitBox(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
-    b = data_ov003_0211e22c;
+    b = gCapturePokemonManage;
     c = gPokeParamTable.GetEntry((b->GetActor(0))->mUnk_1e6)->mBrowserNumber;
     g = &gMessageFiles;
     h = &gCaptureData.mSetup;
@@ -568,7 +568,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
     func_ov003_020f9fd4_inline(3)->SetPositionXY(0x48000, 0x88000);
     func_ov003_020f9fd4_inline(3)->mUsesFixedSortKey = 1;
     func_ov003_020f9fd4_inline(3)->mFixedSortKey = 0x200;
-    c = data_ov003_0211e22c;
+    c = gCapturePokemonManage;
     d = c->func_ov003_020f3c0c();
     s32 i = 0;
     if (d > 0) {

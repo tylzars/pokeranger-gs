@@ -457,23 +457,23 @@ s32 func_ov003_021053f8(void) {
 }
 
 s32 func_ov003_02105410(void) {
-    data_ov003_0211e224->func_ov003_020d4230();
+    gCurrentCaptureContext->StartScriptedMode();
     return 0;
 }
 
 s32 func_ov003_0210542c(void) {
-    data_ov003_0211e224->func_ov003_020d42f4();
+    gCurrentCaptureContext->EndScriptedMode();
     return 0;
 }
 
 s32 func_ov003_02105448(void) {
     gPlayerGauge->func_ov002_020d4140_inline2();
-    data_ov003_0211e224->mUnk_c3 = 1;
+    gCurrentCaptureContext->mIsInputBlocked = TRUE;
     return 0;
 }
 
 s32 func_ov003_021054a8(void) {
-    data_ov003_0211e224->mUnk_c3 = 0;
+    gCurrentCaptureContext->mIsInputBlocked = FALSE;
     return 0;
 }
 

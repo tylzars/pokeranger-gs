@@ -291,11 +291,11 @@ void CCommuWirelessScene::BuildSendPacket() {
                     case 7:
                     case 8:
                     case 9: {
-                        struct CaptureParentInfo parentInfo = data_ov003_0211de04;
+                        struct CaptureParentInfo parentInfo = gCaptureParentInfo;
                         NopPrint("-------- capture parent info -----------\n");
                         NopPrint("PlayerNum = %d\n", parentInfo.mPlayerCount);
                         NopPrint("PokeNum = %d\n", parentInfo.mPokemonCount);
-                        MIi_CpuCopyFast(&data_ov003_0211de04, &packet->mUnk_28_J, 0x2c);
+                        MIi_CpuCopyFast(&gCaptureParentInfo, &packet->mUnk_28_J, 0x2c);
                         break;
                     }
                     case 5: {

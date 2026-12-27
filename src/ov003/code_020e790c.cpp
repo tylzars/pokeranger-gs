@@ -408,7 +408,7 @@ void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
         return;
     }
     CCaptureDeltaLine *v2 = mUnk_1c;
-    v3 = data_ov003_0211e230->mUnk_00;
+    v3 = gCapturePlayerManage->mUnk_00;
     v4 = 0;
     do {
         v6 = v3[v4];
@@ -511,7 +511,7 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
             mUnk_11[a1] = a2;
         }
     }
-    v6 = data_ov003_0211e230;
+    v6 = gCapturePlayerManage;
     v6->mUnk_00[a1]->mStylerLine.GetFirstPoint(&sp8);
     v7 = v6->mUnk_00[a2];
     if (v7->mDeltaState == 3) {
@@ -559,7 +559,7 @@ static inline CCapturePlayer *find020e8c3c(Unkov003_020e45d8 *v2, s32 v4) {
     return 0;
 }
 void Unkov003_020e461c::func_ov003_020e8aa0() {
-    struct Unkov003_020e45d8 *v2 = (data_ov003_0211e230);
+    struct Unkov003_020e45d8 *v2 = (gCapturePlayerManage);
     s32 first = mUnk_11[0] == 0xff;
     s32 total = 0;
     mUnk_18 = total;
@@ -573,7 +573,7 @@ void Unkov003_020e461c::func_ov003_020e8aa0() {
         func_ov003_020e78a0(&mUnk_1c[index]);
         mUnk_1c[index].mUnk_24 = 1;
         points[mUnk_18] = *&line->mUnk_0c;
-        total += styler->mUnk_0e;
+        total += styler->mPower;
         index = mUnk_11[index];
         mUnk_18++;
         if (index == first) {
@@ -590,7 +590,7 @@ void Unkov003_020e461c::func_ov003_020e8aa0() {
             mUnk_0c |= index << (mUnk_18 * 2);
         }
     }
-    s32 scale = data_ov003_0211e224->mUnk_04 / 0x3c * 0x28 + 0x333;
+    s32 scale = gCurrentCaptureContext->mCaptureFrames / 0x3c * 0x28 + 0x333;
     if (scale > 0x1800) {
         scale = 0x1800;
     }
@@ -598,7 +598,7 @@ void Unkov003_020e461c::func_ov003_020e8aa0() {
 }
 
 void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
-    struct Unkov003_020e45d8 *v2 = (data_ov003_0211e230);
+    struct Unkov003_020e45d8 *v2 = (gCapturePlayerManage);
     s32 v9;
     s32 v3 = (a1 & 0x80) != 0 ? 4 : 3;
     s32 sp28[4];
@@ -636,11 +636,11 @@ void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
         e->func_ov003_020e7b3c(&mUnk_13c[v12], &mUnk_13c[v13]);
         Vec2 *q = sp8;
         q[v10] = mUnk_13c[v12];
-        v9 += v15->mUnk_0e;
+        v9 += v15->mPower;
     }
     gSoundManager.StartSeqArc(0x175);
     gSoundManager.StartStreamTwin(0x21d, 0x40);
-    s32 v13 = data_ov003_0211e224->mUnk_04 / 0x3c * 0x28 + 0x333;
+    s32 v13 = gCurrentCaptureContext->mCaptureFrames / 0x3c * 0x28 + 0x333;
     if (v13 > 0x1800) {
         v13 = 0x1800;
     }
@@ -689,7 +689,7 @@ static inline CCapturePlayer *func_ov003_020e8f80_inline(Unkov003_020e45d8 *a0, 
 }
 
 s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, Vec2 *a2) {
-    struct Unkov003_020e45d8 *v1 = data_ov003_0211e230;
+    struct Unkov003_020e45d8 *v1 = gCapturePlayerManage;
     CCapturePlayer *v2;
     CCapturePlayer *v3;
     CCaptureDeltaLine *v4;

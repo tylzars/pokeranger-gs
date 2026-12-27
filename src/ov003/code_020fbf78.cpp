@@ -88,8 +88,8 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     gSaveData.SetSceneArg(0, mUnk_14);
     gSaveData.SetSceneArg(1, -0x100);
     gSaveData.SetSceneArg(2, 3);
-    p1->mUnk_08->ChangeScreen(CAPTURE_UPPER_SCREEN_PARTY);
-    data_ov003_0211e228->func_ov003_020f833c();
+    p1->mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_PARTY);
+    gCapturePokemonSkillManage->func_ov003_020f833c();
     gCaptureBeforeEventActorDataManage.Release();
     gCapturePokemonSkillActorDataManage.Release();
     v1 = &mUnk_1c;
@@ -115,11 +115,11 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     mUnk_10 = 0;
 }
 
-void CCaptureCheckReleaseState::func_v1(CCaptureContext *p1, s32 p2) {
+void CCaptureCheckReleaseState::Proc(CCaptureContext *p1, s32 p2) {
     CActorManage *v1;
     u8 sp4[12];
 
-    ProcMain(p1, p2, data_ov003_0211e234, sp4);
+    ProcMain(p1, p2, gCaptureCommandManage, sp4);
     v1 = &mUnk_1c;
     v1->UpdateActors(p2);
 }
@@ -128,7 +128,7 @@ CCaptureCheckReleaseState data_ov003_021227ac;
 
 static inline CCapturePlayer *func_ov003_020fc174_inline() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *a = data_ov003_0211e230->mUnk_00[i];
+        CCapturePlayer *a = gCapturePlayerManage->mUnk_00[i];
 
         if (a != NULL && a->mKind != 0 && a->mPlayerIndex == 0) {
             return a;
@@ -146,7 +146,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
     a = func_ov003_020fc174_inline();
     switch (mUnk_16) {
         case 0:
-            if (a1->mUnk_08->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
+            if (a1->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 mUnk_30->SetData((gCaptureActorDataManage.FindData(mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc)), 0);
                 mUnk_30->SetAnim(1, 1);
                 mUnk_30->SetPositionXY(0x80000, 0x60000);
@@ -166,7 +166,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
             break;
         case 1:
             if (mUnk_08->TryFinishLoad() != 0 && mUnk_0c->TryFinishLoad() != 0) {
-                if (data_ov003_0211e224->func_ov003_020d4088() == 0) {
+                if (gCurrentCaptureContext->IsSkyCapture() == 0) {
                     SetBgOffset(1, 0, 0);
                 }
                 gMessageWindow.StartMessage(0x10000e9, 0x24, 0, 1, 0, 0, 1, 0);
@@ -188,7 +188,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                     }
                 }
                 gMessageWindow.CloseMessageWindow();
-                if (b && a->func_v2() < (u32) a->func_v4()) {
+                if (b && a->GetGaugeValue() < (u32) a->GetGaugeMax()) {
                     RequestActorData(&gCaptureActorDataManage, 0x1940, 1, 0x45, 0, 0, 0, 0, 0, 0);
                     mUnk_10 = 0;
                     mUnk_16 = 4;
@@ -237,7 +237,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
         case 7:
             if (gScreenFaders.IsFading(0) == 0) {
                 a4[1] = 200;
-                a3->func_v2(a4, 1);
+                a3->StoreCommand(a4, 1);
                 return 1;
             }
             break;
@@ -264,7 +264,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
     CActor *v23;
     CPlayerGauge *v24;
 
-    v1 = data_ov003_0211e230->mUnk_00;
+    v1 = gCapturePlayerManage->mUnk_00;
     v2 = 0;
     while (TRUE) {
         v3 = v1[v2];
@@ -287,8 +287,8 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 mUnk_34->SetData(gCaptureActorDataManage.FindData(0x1940, 1, 0x45), 0);
             }
             if (mUnk_10 == 5) {
-                v9 = v3->func_v2();
-                v10 = v3->func_v4();
+                v9 = v3->GetGaugeValue();
+                v10 = v3->GetGaugeMax();
                 v11 = v9 + GetGaugeRecovery(mUnk_3c->mFieldMoveLevel);
                 if (v11 > v10) {
                     v11 = v10;
@@ -298,7 +298,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 v17 = mUnk_30->GetPosition();
                 mUnk_34->SetPositionXY(v17->mX, mUnk_30->GetPosition()->mY);
                 mUnk_34->Enable();
-                v3->func_v3(v11 & 0xff);
+                v3->SetGaugeValue(v11 & 0xff);
                 gSaveData.SetGaugeValue(v11);
                 gPlayerGauge->SetGaugeValueWithEffect(0, v11);
                 gMessageWindow.SetMessageParam(0, mUnk_3c->mBrowserNumber);
@@ -401,7 +401,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
     return 1;
 }
 
-void CCaptureCheckReleaseState::func_v4(CCaptureContext *a1) {
+void CCaptureCheckReleaseState::Leave(CCaptureContext *a1) {
     CActorManage *v1;
 
     v1 = &mUnk_1c;

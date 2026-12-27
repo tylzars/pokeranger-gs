@@ -278,13 +278,13 @@ s32 CSkyCapturePlayer::CheckGaugeButtons() {
             }
             v2 = mGauge;
             v3 = v2->mState;
-            if (v3 != PLAYER_GAUGE_STATE_SMALL && v3 != PLAYER_GAUGE_STATE_HIDDEN && mContext->mUnk_10 == 1 &&
-                v2->IsValueEffectPlaying() == 0) {
+            if (v3 != PLAYER_GAUGE_STATE_SMALL && v3 != PLAYER_GAUGE_STATE_HIDDEN &&
+                mContext->mState == CAPTURE_STATE_NORMAL && v2->IsValueEffectPlaying() == 0) {
                 v2->mStateFrames = 0;
                 v2->SetState(PLAYER_GAUGE_STATE_HIDING);
                 v2->mSwapsWithSmall = TRUE;
             }
-            if (mContext->mUnk_10 == 1) {
+            if (mContext->mState == CAPTURE_STATE_NORMAL) {
                 v1->mUnk_388.func_ov003_021178d4();
             }
         }
@@ -296,10 +296,10 @@ s32 CSkyCapturePlayer::CheckAssistButton() {
     CCaptureCommandManage *v1;
     CSkyCaptureContext *v2;
     s32 v3;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
-    v1 = data_ov003_0211e234;
-    if (data_ov003_0211e22c->func_ov003_020f3b38() == 0) {
+    v1 = gCaptureCommandManage;
+    if (gCapturePokemonManage->func_ov003_020f3b38() == 0) {
         return 0;
     }
     v2 = data_ov003_02123148->mUnk_23b0;
@@ -307,12 +307,12 @@ s32 CSkyCapturePlayer::CheckAssistButton() {
         v2->mUnk_388.mUnk_1d4 = v2->mUnk_388.mUnk_1d4 & ~8;
         v2->mUnk_388.func_ov003_021178d4();
         v3 = mPlayerIndex;
-        sp0.mUnk_01 = 0x85;
-        sp0.mUnk_04.mUnk_00_3[0] = 0;
-        sp0.mUnk_04.mUnk_00_3[1] = 0;
-        sp0.mUnk_04.mUnk_00_3[2] = 0;
-        sp0.mUnk_00 = v3;
-        v1->func_v2(&sp0, 1);
+        sp0.mCommand = 0x85;
+        sp0.mArgs.mUnk_00_3[0] = 0;
+        sp0.mArgs.mUnk_00_3[1] = 0;
+        sp0.mArgs.mUnk_00_3[2] = 0;
+        sp0.mTarget = v3;
+        v1->StoreCommand(&sp0, 1);
         return 1;
     }
     return 0;

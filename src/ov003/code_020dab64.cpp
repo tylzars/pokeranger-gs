@@ -210,7 +210,7 @@ void CCapturePichuSupport::StartEnter(s32 x, s32 unused) {
     mStep = 1;
     mPowerScale = 0x1000;
     mState = PICHU_SUPPORT_STATE_ENTER;
-    mPower = gLevelTable.GetEntry(func_ov003_020d0fc4()->mUnk_00[0]->mUnk_08)->mPower;
+    mPower = gLevelTable.GetEntry(GetPlayerManage()->mUnk_00[0]->mLevel)->mPower;
     mFlags = (mFlags & ~0x10) | 1;
 }
 
@@ -360,7 +360,7 @@ void CCapturePichuSupport::UpdateFirstAttack() {
         case 2: {
             if (IsSkillScriptRunning(&mSkills[mSkillIndex]) != FALSE) {
                 nearestDist = 0x400000;
-                iterator.Init(data_ov003_0211e22c);
+                iterator.Init(gCapturePokemonManage);
                 pokemon = CCapturePokemonManage::Next(&iterator);
                 if (pokemon) {
                     do {
@@ -541,7 +541,7 @@ s32 CCapturePichuSupport::CheckSkillHits() {
     CCapturePichuSupport *support = this;
 
     CCapturePokemonManage *pokemonManage = data_ov003_0211e22c_inline();
-    CCaptureCommandManage *commandManage = data_ov003_0211e234;
+    CCaptureCommandManage *commandManage = gCaptureCommandManage;
     for (s32 i = 0; i < 4; i++) {
         if (support->mSkills[i].mIsRunning != FALSE) {
             s32 j;
@@ -583,9 +583,9 @@ s32 CCapturePichuSupport::CheckSkillHits() {
                                 if (damage < 1) {
                                     damage = 1;
                                 }
-                                commandManage->func_ov003_020d15cc(0, (u8) support->mSkills[i].mSkillId, (u8) (1 << k),
-                                                                   damage, gPichuSupportSettings.mUnk_00[i].mUnk_01,
-                                                                   gPichuSupportSettings.mUnk_00[i].mUnk_02);
+                                commandManage->StoreSupportHit(0, (u8) support->mSkills[i].mSkillId, (u8) (1 << k),
+                                                               damage, gPichuSupportSettings.mUnk_00[i].mUnk_01,
+                                                               gPichuSupportSettings.mUnk_00[i].mUnk_02);
                             }
                         }
                         CActor *icon = &support->mHitEffect;

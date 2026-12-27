@@ -52,7 +52,7 @@ s32 CCapturePlayer::ExecCircleCommand(union Unkov003_020e3874 *a1) {
     if (args[2] == 0) {
         return 0;
     }
-    if (p->mContext->func_ov003_020d40cc() != 0) {
+    if (p->mContext->IsSinglePlay() != 0) {
         v6 = p->mComboCount;
         this->SetComboCount((u16) (v6 + 1));
         v7 = p->mComboCount;
@@ -60,11 +60,11 @@ s32 CCapturePlayer::ExecCircleCommand(union Unkov003_020e3874 *a1) {
             p->mComboCounter->ShowCount(v7, FALSE);
         }
     }
-    if (func_ov003_020d1634() == 0) {
+    if (IsCaptureHost() == 0) {
         return 0;
     }
-    v8 = data_ov003_0211e234;
-    spc.Init(data_ov003_0211e22c);
+    v8 = gCaptureCommandManage;
+    spc.Init(gCapturePokemonManage);
     v9 = CCapturePokemonManage::Next(&spc);
     if (v9 != 0) {
         do {
@@ -74,7 +74,7 @@ s32 CCapturePlayer::ExecCircleCommand(union Unkov003_020e3874 *a1) {
                 if (args[1] != 0) {
                     v11 = (s16) v11 * 0x1334 << 4 >> 0x10;
                 }
-                v8->func_v4(v10, 1, v11, 0, p->mComboCount & 0xff, p->mStylerLine.mUnk_48);
+                v8->StoreLineHit(v10, 1, v11, 0, p->mComboCount & 0xff, p->mStylerLine.mUnk_48);
             }
             v9 = CCapturePokemonManage::Next(&spc);
         } while (v9 != 0);
@@ -114,26 +114,26 @@ s32 CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *a1) {
     CCaptureCommandManage *v19;
     ActorIterator spc;
 
-    if (func_ov003_020d1634()) {
+    if (IsCaptureHost()) {
         v1 = a1->mUnk_00;
-        v2 = (*&data_ov003_0211e234);
-        v3 = data_ov003_0211e22c;
+        v2 = (*&gCaptureCommandManage);
+        v3 = gCapturePokemonManage;
         v4 = gPokemonSkillTable.GetEntry(v1);
         v5 = v4->mUnk_08;
         v6 = v4->mUnk_02;
-        if (!mContext->func_ov003_020d40cc() && (v5 == 1 || v5 == 4)) {
+        if (!mContext->IsSinglePlay() && (v5 == 1 || v5 == 4)) {
             v7 = v4->mUnk_07;
             v6 = (gPokemonSkillTable.FindEntry(v4->mUnk_06, v7 / 0xa * 0xa + 7))->mUnk_02;
         }
-        if (!mContext->func_ov003_020d40cc() && v5 == 3) {
+        if (!mContext->IsSinglePlay() && v5 == 3) {
             v6 >>= 1;
         }
-        if (mContext->func_ov003_020d40cc()) {
+        if (mContext->IsSinglePlay()) {
             v8 = a1->mUnk_04 != 0 ? ComputePartnerAssistDamage(a1) : ComputePartyAssistDamage(a1);
             v9 = v8;
             v10 = mContext;
-            if ((v10->mUnk_2d & 1) != 0) {
-                v9 = v10->mUnk_c0;
+            if ((v10->mScriptedMode & 1) != 0) {
+                v9 = v10->mScriptedSkillPower;
             }
         } else {
             v9 = ComputeMultiPlayDamage(a1);
@@ -159,7 +159,7 @@ s32 CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *a1) {
                         }
                     }
                     v19 = v2;
-                    v19->func_v5(v13, (s16) v18, v16, v6);
+                    v19->StoreSkillHit(v13, (s16) v18, v16, v6);
                 }
                 v11 = CCapturePokemonManage::Next(&spc);
             } while (v11);
@@ -186,19 +186,19 @@ s32 CCapturePlayer::ExecPichuSupportCommand(Unkov003_020e433c *a1) {
     s32 v8;
     ActorIterator sp4;
 
-    if (func_ov003_020d1634()) {
-        v1 = (*&data_ov003_0211e234);
+    if (IsCaptureHost()) {
+        v1 = (*&gCaptureCommandManage);
         v2 = a1->mUnk_07;
         v3 = a1->mUnk_04;
         v4 = a1->mUnk_02;
-        sp4.Init((*&data_ov003_0211e22c));
+        sp4.Init((*&gCapturePokemonManage));
         v5 = sp4.Next();
         if (v5) {
             v6 = v4;
             do {
                 v8 = v5->mUnk_08 & 0xff;
                 if ((a1->mUnk_06 & (1 << v8)) != 0) {
-                    v1->func_v5(v8, v6, v2, v3);
+                    v1->StoreSkillHit(v8, v6, v2, v3);
                 }
                 v5 = sp4.Next();
             } while (v5);
@@ -304,7 +304,7 @@ void Unkov003_020e45d8::func_ov003_020e461c(s32 a1, s32 a2, CCaptureContext *a3)
     mUnk_14 = a2;
     for (u32 v1 = 0; v1 < 4; v1++) {
         if (mUnk_00[v1]) {
-            if (a3->func_ov003_020d40cc() && v1 != 0) {
+            if (a3->IsSinglePlay() && v1 != 0) {
                 mUnk_00[v1]->Init(0);
             } else {
                 mUnk_00[v1]->Init(1);
@@ -313,7 +313,7 @@ void Unkov003_020e45d8::func_ov003_020e461c(s32 a1, s32 a2, CCaptureContext *a3)
     }
     func_ov003_020e4820(mUnk_00);
     func_ov003_020e69f0();
-    if (!a3->func_ov003_020d40cc()) {
+    if (!a3->IsSinglePlay()) {
         v3 = new Unkov003_020e461c;
         mUnk_20 = v3;
         v3->func_ov003_020e8744();
@@ -367,7 +367,7 @@ void Unkov003_020e45d8::func_ov003_020e47c0() {
     if (v4) {
         v4->func_ov003_020e88e0();
     }
-    data_ov003_0211e234->mUnk_04 = 0;
+    gCaptureCommandManage->mPendingTarget = 0;
     mUnk_1a = 0;
     mUnk_18 = 0;
 }

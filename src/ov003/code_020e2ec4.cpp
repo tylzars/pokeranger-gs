@@ -123,10 +123,10 @@ void CCapturePlayer::OnPokemonCaptured(CCapturePokemon *pokemon) {
         }
     }
     recovery = mCaptureRecovery;
-    gaugeValue = func_v2();
+    gaugeValue = GetGaugeValue();
     newGaugeValue = gaugeValue + recovery;
-    if (newGaugeValue > func_v4()) {
-        newGaugeValue = func_v4();
+    if (newGaugeValue > GetGaugeMax()) {
+        newGaugeValue = GetGaugeMax();
     }
     SetGaugeValueAndShow(newGaugeValue & 0xff);
 }
@@ -147,7 +147,7 @@ void CCapturePlayer::InitResultValues() {
     u32 pointsLeft;
     s32 overflow;
 
-    s32 level = mUnk_08;
+    s32 level = mLevel;
     if (level == 0x63) {
         mNewLevel = 0x63;
         mNewLevelPoints = 0;
@@ -158,9 +158,9 @@ void CCapturePlayer::InitResultValues() {
         mPointsBarRate = 0x1000;
         return;
     }
-    points = mEarnedPoints + mUnk_04;
+    points = mEarnedPoints + mLevelPoints;
     startRow = gLevelTable.GetEntry(level);
-    mGaugeMaxBonus = func_v4() - startRow->mGaugeMax;
+    mGaugeMaxBonus = GetGaugeMax() - startRow->mGaugeMax;
     newRow = gLevelTable.GetEntry(level);
     pointsNeeded = newRow->mPointsNeeded;
     isLevelUp = FALSE;
@@ -188,7 +188,7 @@ void CCapturePlayer::InitResultValues() {
     mShownPointsNeeded = startRow->mPointsNeeded;
     mShownPowerGain = 0;
     mShownGaugeMaxGain = 0;
-    mBarPointsFx = mUnk_04 * 0x1000;
+    mBarPointsFx = mLevelPoints * 0x1000;
     mCountedPointsFx = 0;
     pointsFx = mBarPointsFx;
     neededFx = mShownPointsNeeded * 0x1000;
@@ -196,10 +196,10 @@ void CCapturePlayer::InitResultValues() {
     fullBarFx = mShownPointsNeeded * 0x1000;
 // a full level of points takes 32 calls of UpdatePointCount
     mPointsPerFrameFx = (((s64) fullBarFx << 0xc) / 0x20000);
-    pointsLeft = mShownPointsNeeded - mUnk_04;
+    pointsLeft = mShownPointsNeeded - mLevelPoints;
     overflow = mEarnedPoints >= pointsLeft ? mEarnedPoints - pointsLeft : -1;
     mOverflowPoints = overflow;
-    mUnk_04 = mNewLevelPoints;
+    mLevelPoints = mNewLevelPoints;
     mIsSkipRequested = FALSE;
     mIsResultDone = FALSE;
 }
@@ -212,17 +212,17 @@ void CCapturePlayer::SkipPointCount() {
     s32 pointsFx;
     s32 neededFx;
 
-    gLevelTable.GetEntry(mUnk_08);
-    mUnk_08 = mNewLevel;
-    mUnk_04 = mNewLevelPoints;
-    row = gLevelTable.GetEntry(mUnk_08);
+    gLevelTable.GetEntry(mLevel);
+    mLevel = mNewLevel;
+    mLevelPoints = mNewLevelPoints;
+    row = gLevelTable.GetEntry(mLevel);
     if (mIsLevelUp != FALSE) {
-        func_v5((row->mGaugeMax + mGaugeMaxBonus) & 0xff);
-        gaugeMax = func_v4();
+        SetGaugeMax((row->mGaugeMax + mGaugeMaxBonus) & 0xff);
+        gaugeMax = GetGaugeMax();
         gauge = mGauge;
         gauge->mGaugeMax = gaugeMax;
         gauge->mMaxDigits.SetNumber(gaugeMax, TRUE);
-        SetGaugeValueAndShow(func_v4());
+        SetGaugeValueAndShow(GetGaugeMax());
     }
     mShownLevelUps = (mIsLevelUp != FALSE) & 0xff;
     mShownPoints = mResultPoints;
@@ -233,7 +233,7 @@ void CCapturePlayer::SkipPointCount() {
     mBarPointsFx = pointsFx;
     neededFx = mShownPointsNeeded << 0xc;
     mPointsBarRate = (((s64) pointsFx << 0xc) / neededFx);
-    if (mUnk_08 == 0x63) {
+    if (mLevel == 0x63) {
         mPointsBarRate = 0x1000;
     }
 }
@@ -260,7 +260,7 @@ s32 CCapturePlayer::UpdatePointCount() {
     s32 barPointsFx;
     s32 shownNeededFx;
 
-    level = mUnk_08;
+    level = mLevel;
     if (level == 0x63) {
         return CAPTURE_POINT_COUNT_DONE;
     }
@@ -279,15 +279,15 @@ s32 CCapturePlayer::UpdatePointCount() {
             mBarPointsFx = 0;
             mCountedPointsFx = 0;
             hasLeveledUp = TRUE;
-            nextLevel = mUnk_08 + 1;
-            mUnk_08 = nextLevel;
+            nextLevel = mLevel + 1;
+            mLevel = nextLevel;
             nextRow = gLevelTable.GetEntry(nextLevel & 0xff);
-            func_v5((nextRow->mGaugeMax + mGaugeMaxBonus) & 0xff);
-            gaugeMax = func_v4();
+            SetGaugeMax((nextRow->mGaugeMax + mGaugeMaxBonus) & 0xff);
+            gaugeMax = GetGaugeMax();
             gauge = mGauge;
             gauge->mGaugeMax = gaugeMax;
             gauge->mMaxDigits.SetNumber(gaugeMax, hasLeveledUp);
-            SetGaugeValueAndShow(func_v4());
+            SetGaugeValueAndShow(GetGaugeMax());
             mShownLevelUps = mShownLevelUps + 1;
             mShownPointsNeeded = nextRow->mPointsNeeded;
             mShownPowerGain = mShownPowerGain + (u16) (nextRow->mPower - row->mPower);

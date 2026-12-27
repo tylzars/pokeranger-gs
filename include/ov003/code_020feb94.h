@@ -7,7 +7,7 @@
 
 class CCommuCaptureContext;
 struct CaptureParentInfo;
-struct Unkov003_0211de30;
+struct CaptureParentSnapshot;
 
 struct Unkov003_020fefb4B {
     Unkov003_020fefb4B() {}
@@ -22,7 +22,7 @@ class CCommuCaptureContext : public CCaptureContext {
 public:
     CCommuCaptureContext() : mUnk_204(0), mUnk_208(0), mUnk_20c(0), mUnk_210(0), mUnk_218(0) {}
     void func_ov003_020fedd4();
-    void func_ov003_020fee4c(struct Unkov003_0211de30 *a1, s32 a2);
+    void func_ov003_020fee4c(struct CaptureParentSnapshot *a1, s32 a2);
     void func_ov003_020feef4();
     s32 func_ov003_020ff4b8();
     void func_ov003_020ff8a8(s32 a1);
@@ -31,22 +31,22 @@ public:
     virtual ~CCommuCaptureContext() {}
     virtual void Init(struct Unk01ff8050B **a1);
     virtual void Term();
-    virtual void func_v5(s32 a1);
-    virtual void func_v8();
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13();
-    virtual s32 func_v14();
-    virtual s32 func_v15();
-    virtual s32 func_v16();
-    virtual s32 func_v17();
-    virtual s32 func_v18() {
+    virtual void Update(s32 a1);
+    virtual void Draw();
+    virtual void InitManagers();
+    virtual void SetupCapture();
+    virtual void SetupAsJoiner();
+    virtual s32 IsHostInCapture();
+    virtual s32 IsHostCapturing();
+    virtual s32 IsHostAddingPlayer();
+    virtual s32 GetFrameCounter();
+    virtual s32 IsTimeUp();
+    virtual s32 IsCaptureLoaded() {
         return mUnk_214;
     }
 
-    virtual struct Unkov003_0211de30 *func_v20();
-    virtual s32 func_v21();
+    virtual struct CaptureParentSnapshot *GetParentInfo();
+    virtual s32 GetParentInfoSize();
 
     /* 204 */ CCommuIcon *mUnk_204;
     /* 208 */ struct Unkov003_020fefb4B *mUnk_208;
@@ -61,7 +61,7 @@ public:
     /* 22c */ s32 mUnk_22c;
 };
 
-extern struct CaptureParentInfo data_ov003_0211de04;
+extern struct CaptureParentInfo gCaptureParentInfo;
 
 s32 func_ov003_020ff4a0(s32 a0);
 
@@ -97,14 +97,14 @@ class CCommuCapturePlayer : public CCapturePlayer {
 public:
     CCommuCapturePlayer();
     virtual ~CCommuCapturePlayer();
-    virtual s32 func_v2();
-    virtual void func_v3(s32 a1);
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a1);
-    virtual s32 func_v6();
-    virtual void func_v7(s32 a1);
-    virtual s32 func_v8();
-    virtual void func_v9(s32 a1);
+    virtual s32 GetGaugeValue();
+    virtual void SetGaugeValue(s32 a1);
+    virtual s32 GetGaugeMax();
+    virtual void SetGaugeMax(s32 a1);
+    virtual s32 GetSecondGaugeValue();
+    virtual void StoreSecondGaugeValue(s32 a1);
+    virtual s32 GetSecondGaugeMax();
+    virtual void SetSecondGaugeMax(s32 a1);
     virtual void OnPokemonCaptured(CCapturePokemon *a1);
 };
 

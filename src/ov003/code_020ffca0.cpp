@@ -79,38 +79,38 @@ CCommuCapturePlayer::CCommuCapturePlayer() {}
 
 CCommuCapturePlayer::~CCommuCapturePlayer() {}
 
-s32 CCommuCapturePlayer::func_v4() {
+s32 CCommuCapturePlayer::GetGaugeMax() {
     return GetPlayerGauge(mPlayerIndex)[1];
 }
 
-s32 CCommuCapturePlayer::func_v2() {
+s32 CCommuCapturePlayer::GetGaugeValue() {
     return gCommuData.mPlayers[mPlayerIndex].mPlayerState.mGauge[0];
 }
 
-s32 CCommuCapturePlayer::func_v6() {
+s32 CCommuCapturePlayer::GetSecondGaugeValue() {
     return 0;
 }
 
-s32 CCommuCapturePlayer::func_v8() {
+s32 CCommuCapturePlayer::GetSecondGaugeMax() {
     return 0;
 }
 
-void CCommuCapturePlayer::func_v5(s32 a1) {
+void CCommuCapturePlayer::SetGaugeMax(s32 a1) {
     CCommuDataManager *v1;
 
     v1 = gCommuDataManager;
     GetPlayerGauge(v1->GetAid())[1] = a1;
 }
 
-void CCommuCapturePlayer::func_v3(s32 a1) {
+void CCommuCapturePlayer::SetGaugeValue(s32 a1) {
     CCommuDataManager *v1;
 
     v1 = gCommuDataManager;
     gCommuData.mPlayers[v1->GetAid()].mPlayerState.mGauge[0] = a1;
 }
 
-void CCommuCapturePlayer::func_v7(s32 a1) {}
+void CCommuCapturePlayer::StoreSecondGaugeValue(s32 a1) {}
 
-void CCommuCapturePlayer::func_v9(s32 a1) {}
+void CCommuCapturePlayer::SetSecondGaugeMax(s32 a1) {}
 
 void CCommuCapturePlayer::OnPokemonCaptured(CCapturePokemon *a1) {}

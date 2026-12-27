@@ -61,10 +61,10 @@ void CCaptureRewardState::Init(CCaptureContext *a1) {
     gSoundManager.StartSeq(0x58, 0);
 }
 
-void CCaptureRewardState::func_v1(CCaptureContext *a1, s32 a2) {
+void CCaptureRewardState::Proc(CCaptureContext *a1, s32 a2) {
     u8 b4[12];
 
-    func_ov003_020fafd8(a1, a2, data_ov003_0211e234, b4);
+    func_ov003_020fafd8(a1, a2, gCaptureCommandManage, b4);
 }
 
 s32 CCaptureRewardState::func_ov003_020fafd8(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
@@ -79,7 +79,7 @@ s32 CCaptureRewardState::func_ov003_020fafd8(CCaptureContext *a1, s32 a2, CCaptu
             break;
         case 1:
             if (gScreenFaders.IsFading(0) == 0) {
-                a1->func_ov003_020d3d80(7);
+                a1->RequestState(CAPTURE_STATE_LEAVE);
                 return 1;
             }
             break;
@@ -89,6 +89,6 @@ s32 CCaptureRewardState::func_ov003_020fafd8(CCaptureContext *a1, s32 a2, CCaptu
     return 0;
 }
 
-void CCaptureRewardState::func_v4(CCaptureContext *a1) {}
+void CCaptureRewardState::Leave(CCaptureContext *a1) {}
 
 void CCaptureRewardState::func_v3() {}

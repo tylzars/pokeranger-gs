@@ -91,72 +91,72 @@ CCaptureNormalState::CCaptureNormalState() {}
 
 CCaptureNormalState data_ov003_0212250c;
 
-extern CCapturePokemonManage *data_ov003_0211e22c;
+extern CCapturePokemonManage *gCapturePokemonManage;
 
 void CCaptureNormalState::Init(CCaptureContext *a1) {
-    if (a1->func_ov003_020d40cc() != 0) {
+    if (a1->IsSinglePlay() != 0) {
         data_ov003_0211e6a4.func_ov003_020ed230();
     }
-    mUnk_04 = 0;
+    mState = 0;
 }
 
-void CCaptureNormalState::func_v1(CCaptureContext *a1, s32 a2) {
+void CCaptureNormalState::Proc(CCaptureContext *a1, s32 a2) {
     s32 v[3];
 
-    func_ov003_020fa820(a1, a2, data_ov003_0211e234, v);
+    func_ov003_020fa820(a1, a2, gCaptureCommandManage, v);
 }
 
 s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, s32 *a4) {
-    CCapturePokemonManage *v1 = data_ov003_0211e22c;
-    struct Unkov003_020e45d8 *v2 = data_ov003_0211e230;
+    CCapturePokemonManage *v1 = gCapturePokemonManage;
+    struct Unkov003_020e45d8 *v2 = gCapturePlayerManage;
     ActorIterator v3;
 
-    switch (mUnk_04) {
+    switch (mState) {
         case 0:
-            if (a1->mUnk_2b >= 1u) {
-                if (a1->func_ov003_020d40cc() != 0) {
+            if (a1->mProgress >= 1u) {
+                if (a1->IsSinglePlay() != 0) {
                     if (gScreenFaders.GetBrightness(1) != 0) {
                         if (gScreenFaders.IsFading(1) != 0) {
                             gScreenFaders.StartFadeIn(0, 8, 0);
-                            mUnk_04 = 1;
-                            mUnk_06 = 0;
+                            mState = 1;
+                            mStateFrames = 0;
                         }
                     } else {
                         gScreenFaders.StartFadeIn(0, 8, 0);
-                        mUnk_04 = 1;
-                        mUnk_06 = 0;
+                        mState = 1;
+                        mStateFrames = 0;
                     }
-                } else if (a1->mUnk_2e != 0) {
+                } else if (a1->mIsPlayStarted != FALSE) {
                     gScreenFaders.StartFadeIn(1, 2, 0);
                     gScreenFaders.StartFadeIn(0, 2, 0);
-                    mUnk_04 = 1;
-                    mUnk_06 = 0;
+                    mState = 1;
+                    mStateFrames = 0;
                     mUnk_08 = 0;
                 }
             }
             break;
         case 1:
-            if (a1->func_ov003_020d40cc() != 0) {
+            if (a1->IsSinglePlay() != 0) {
                 if (gScreenFaders.IsFading(0) == 0) {
-                    if (a1->func_ov003_020d40cc() == 0 && a1->func_ov003_020d40fc() != 0) {
-                        a1->func_ov003_020d351c(gCaptureData.mSetup.mSeqKind);
+                    if (a1->IsSinglePlay() == 0 && a1->func_ov003_020d40fc() != 0) {
+                        a1->StartCaptureSeq(gCaptureData.mSetup.mSeqKind);
                     }
                     v1->func_ov003_020f3e94(1);
-                    a1->mUnk_2b = 3;
-                    mUnk_04 = 2;
-                    mUnk_06 = 0;
-                    a1->mUnk_2a = 1;
+                    a1->mProgress = 3;
+                    mState = 2;
+                    mStateFrames = 0;
+                    a1->mIsInputEnabled = TRUE;
                 }
             } else {
                 if (gScreenFaders.IsFading(0) == 0) {
-                    if (a1->func_ov003_020d40cc() == 0 && a1->func_ov003_020d40fc() != 0) {
-                        a1->func_ov003_020d351c(gCaptureData.mSetup.mSeqKind);
+                    if (a1->IsSinglePlay() == 0 && a1->func_ov003_020d40fc() != 0) {
+                        a1->StartCaptureSeq(gCaptureData.mSetup.mSeqKind);
                     }
                     v1->func_ov003_020f3e94(1);
-                    a1->mUnk_2b = 3;
-                    mUnk_04 = 2;
-                    mUnk_06 = 0;
-                    a1->mUnk_2a = 1;
+                    a1->mProgress = 3;
+                    mState = 2;
+                    mStateFrames = 0;
+                    a1->mIsInputEnabled = TRUE;
                 }
             }
             break;
@@ -166,28 +166,28 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
             }
             break;
     }
-    if (func_ov003_020d1634() != 0) {
+    if (IsCaptureHost() != 0) {
         v3.Init(v1);
         if (v3.Next() == 0) {
-            if ((a1->mUnk_2d & 1) == 0) {
-                a1->func_ov003_020d3d80(2);
+            if ((a1->mScriptedMode & 1) == 0) {
+                a1->RequestState(CAPTURE_STATE_WIN);
                 return 1;
             }
         } else if (func_ov003_020e4ecc(v2->mUnk_00) != 0) {
-            a1->func_ov003_020d3d80(3);
+            a1->RequestState(CAPTURE_STATE_LOSE);
             return 1;
-        } else if (a1->func_ov003_020d40cc() == 0 && a1->mUnk_31 != 0 && (gCaptureData.mSetup.mFlags & 1) == 0) {
-            a1->func_ov003_020d3d80(6);
+        } else if (a1->IsSinglePlay() == 0 && a1->mChangedMembers != 0 && (gCaptureData.mSetup.mFlags & 1) == 0) {
+            a1->RequestState(CAPTURE_STATE_INTRUSION);
             return 1;
-        } else if (a1->func_ov003_020d40cc() != 0 && v1->func_ov003_020f3ef4() != 0) {
-            a1->func_ov003_020d3d80(0xc);
-        } else if (a1->func_ov003_020d40cc() != 0 && v1->func_ov003_020f3fa0() != 0) {
-            a1->func_ov003_020d3d80(0xc);
+        } else if (a1->IsSinglePlay() != 0 && v1->func_ov003_020f3ef4() != 0) {
+            a1->RequestState(CAPTURE_STATE_DATA_CHANGE);
+        } else if (a1->IsSinglePlay() != 0 && v1->func_ov003_020f3fa0() != 0) {
+            a1->RequestState(CAPTURE_STATE_DATA_CHANGE);
         }
     }
     return 0;
 }
 
-void CCaptureNormalState::func_v4(CCaptureContext *a1) {}
+void CCaptureNormalState::Leave(CCaptureContext *a1) {}
 
 void CCaptureNormalState::func_v3() {}

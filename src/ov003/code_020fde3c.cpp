@@ -69,7 +69,7 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
     CActor *v5;
 
     v1 = a0->mUnk_00;
-    v2 = data_ov003_0211e230;
+    v2 = gCapturePlayerManage;
     switch (v1) {
         case 0:
             return func_ov003_020e4d80(v2->mUnk_00);
@@ -89,7 +89,7 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
         case 5:
             return v3->mTouchPos.mY;
         case 6:
-            return v3->func_v2();
+            return v3->GetGaugeValue();
         case 7:
             return v3->mComboCount;
         case 0xc:
@@ -133,12 +133,12 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
 }
 
 s32 func_ov003_020fe01c(void) {
-    data_ov003_0211e224->func_ov003_020d4230();
+    gCurrentCaptureContext->StartScriptedMode();
     return 0;
 }
 
 s32 func_ov003_020fe038(void) {
-    data_ov003_0211e224->func_ov003_020d4230();
+    gCurrentCaptureContext->StartScriptedMode();
     gCaptureData.mPlayers[0].mUnk_19 = 1;
     return 0;
 }
@@ -146,9 +146,9 @@ s32 func_ov003_020fe038(void) {
 s32 func_ov003_020fe064(s32 *a0) {
     class CCaptureContext *v1;
 
-    v1 = (data_ov003_0211e224);
-    v1->mUnk_b6[v1->mUnk_b4] = *a0;
-    v1->mUnk_b4 = v1->mUnk_b4 + 1;
+    v1 = (gCurrentCaptureContext);
+    v1->mScriptedPartyIds[v1->mScriptedPartyCount] = *a0;
+    v1->mScriptedPartyCount = v1->mScriptedPartyCount + 1;
     return 0;
 }
 

@@ -56,29 +56,29 @@ CCaptureRunawayState::CCaptureRunawayState() {}
 void CCaptureRunawayState::Init(CCaptureContext *a1) {
     Unkov003_020e45d8 *v1;
 
-    a1->mUnk_2b = 4;
-    v1 = data_ov003_0211e230;
+    a1->mProgress = 4;
+    v1 = gCapturePlayerManage;
     if (v1 != 0) {
         v1->func_ov003_020e4a60();
     }
     mUnk_08 = 0;
 }
 
-void CCaptureRunawayState::func_v1(CCaptureContext *a1, s32 a2) {
-    Unkov003_020d1578B b4;
+void CCaptureRunawayState::Proc(CCaptureContext *a1, s32 a2) {
+    CaptureCommand b4;
 
-    func_ov003_020faee8(a1, a2, data_ov003_0211e234, &b4);
+    func_ov003_020faee8(a1, a2, gCaptureCommandManage, &b4);
 }
 
 s32 CCaptureRunawayState::func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3,
-                                              Unkov003_020d1578B *a4) {
+                                              CaptureCommand *a4) {
     s32 v1;
 
     v1 = mUnk_08 + 1;
     mUnk_08 = v1;
     if (v1 == 0x3c) {
-        a4->mUnk_01 = 0xc8;
-        a3->func_v2(a4, 1);
+        a4->mCommand = CAPTURE_COMMAND_LEAVE;
+        a3->StoreCommand(a4, 1);
         return 1;
     }
     if (v1 == 0x1e) {
@@ -88,6 +88,6 @@ s32 CCaptureRunawayState::func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCapt
     return 0;
 }
 
-void CCaptureRunawayState::func_v4(CCaptureContext *a1) {}
+void CCaptureRunawayState::Leave(CCaptureContext *a1) {}
 
 void CCaptureRunawayState::func_v3() {}

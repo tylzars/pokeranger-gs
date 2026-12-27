@@ -16,7 +16,7 @@
 s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
     s32 v0 = a0->mUnk_00;
     CCapturePokemon *v1 = a0->mUnk_04;
-    CCapturePlayer **v2 = data_ov003_0211e230->mUnk_00;
+    CCapturePlayer **v2 = gCapturePlayerManage->mUnk_00;
     switch (v0) {
         case 0:
             return v1->func_ov003_020f6994();
@@ -288,7 +288,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             break;
         }
         case 40:
-            return data_ov003_0211e22c->func_ov003_020f3c0c();
+            return gCapturePokemonManage->func_ov003_020f3c0c();
         case 55: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;

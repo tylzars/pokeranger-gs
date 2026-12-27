@@ -38,17 +38,17 @@
 #include "ov003/code_020fc174.h"
 #include "ov003/code_020fcd54.h"
 
-class CCaptureContext *data_ov003_0211dde0;
-CameraHolder data_ov003_0211ddf0;
+class CCaptureContext *gCaptureContext;
+CameraHolder gCaptureCamera;
 
 struct T6 {
     struct UnkU16x2 p[6];
 };
-void func_ov003_020d00c0(void) {
-    data_ov003_0211de30.func_ov003_020d0838();
-    data_ov003_0211de30.mUnk_00 = 1;
-    T6 sp0 = {0x0100, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0};
-    MIi_CpuCopyFast(&sp0, data_ov003_0211de30.mUnk_04, 0x18);
+void InitParentInfo(void) {
+    gCaptureParentSnapshot.Clear();
+    gCaptureParentSnapshot.mPlayerCount = 1;
+    T6 playerIndices = {0x0100, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0};
+    MIi_CpuCopyFast(&playerIndices, gCaptureParentSnapshot.mPlayers, 0x18);
 }
 
 CCaptureScene::CCaptureScene() {}
@@ -60,25 +60,25 @@ void CCaptureScene::InitGraphics() {
     gDisplaySystem.ResetDisplay();
     gDisplaySystem.InitTexturePool(0xf);
     gDisplaySystem.InitPalettePool(0x40);
-    func_ov003_020d01a4();
+    InitDisplay();
 }
 
-void CCaptureScene::func_ov003_020d01a4() {
+void CCaptureScene::InitDisplay() {
     GX_SetGraphicsMode(1, 0, 1);
     ((s32(*)(...)) GX_SetBankForOBJ)(0x10);
     GX_SetOBJVRamModeChar(0x10);
     GX_SetBankForBG(0x20);
-    BgControl sp20;
-    struct BgControlParams sp4;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    sp20.SetBg(1);
-    sp4.SetControl_inline();
-    sp4.mKind = BG_KIND_TEXT;
-    sp4.mSizeCode = 2;
-    sp4.mScreenBase = 6;
-    sp4.mCharBase = 0;
-    sp4.mColorMode = 0;
-    sp20.SetControl(&sp4);
+    bgControl.SetBg(1);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 6;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     GX_SetVisiblePlane(0x13);
     SetBgPriority(0, 3);
     SetBgPriority(1, 2);
@@ -92,8 +92,8 @@ void CCaptureScene::func_ov003_020d01a4() {
 }
 
 void CCaptureScene::LoadResource() {
-    func_ov003_020d00c0();
-    func_v14();
+    InitParentInfo();
+    SetContext();
     LoadResourceBase();
 }
 
@@ -110,54 +110,54 @@ extern CCaptureIntrusionState data_ov003_021227ec;
 extern CCaptureDataChangeState data_ov003_02122810;
 
 void CCaptureScene::LoadResourceBase() {
-    CCaptureContext *v1;
-    CCaptureContext *v2;
-    CCaptureContext *v3;
-    CCaptureContext *v4;
-    CCaptureContext *v5;
-    CCaptureContext *v6;
+    CCaptureContext *initContext;
+    CCaptureContext *context;
+    CCaptureContext *commuContext;
+    CCaptureContext *joinedContext;
+    CCaptureContext *beforeContext;
+    CCaptureContext *scriptedContext;
 
     gBinaryFileLoadManage->SetAsync(0, "CaptureScene.cpp", 0xef, __FUNCTION__);
-    v1 = data_ov003_0211dde0;
-    v1->Init((struct Unk01ff8050B **) this);
-    v2 = data_ov003_0211dde0;
-    if (v2->mUnk_4f == 0) {
-        if ((v2->mUnk_2d & 1) == 0) {
+    initContext = gCaptureContext;
+    initContext->Init((struct Unk01ff8050B **) this);
+    context = gCaptureContext;
+    if (context->mIsCommu == FALSE) {
+        if ((context->mScriptedMode & 1) == 0) {
             mUnk_14 = &data_ov003_02122498;
-            mUnk_14->Init(data_ov003_0211dde0);
-            v5 = data_ov003_0211dde0;
-            v5->mUnk_0c = v5->mUnk_10;
-            v5->mUnk_10 = 8;
+            mUnk_14->Init(gCaptureContext);
+            beforeContext = gCaptureContext;
+            beforeContext->mPrevState = beforeContext->mState;
+            beforeContext->mState = CAPTURE_STATE_BEFORE;
         } else {
             mUnk_14 = &data_ov003_0212250c;
-            mUnk_14->Init(data_ov003_0211dde0);
-            v6 = data_ov003_0211dde0;
-            v6->mUnk_0c = v6->mUnk_10;
-            v6->mUnk_10 = 1;
+            mUnk_14->Init(gCaptureContext);
+            scriptedContext = gCaptureContext;
+            scriptedContext->mPrevState = scriptedContext->mState;
+            scriptedContext->mState = CAPTURE_STATE_NORMAL;
         }
-    } else if (v2->func_ov003_020d40fc() == 0) {
+    } else if (context->func_ov003_020d40fc() == 0) {
         mUnk_14 = &data_ov003_0212250c;
-        mUnk_14->Init(data_ov003_0211dde0);
-        v3 = data_ov003_0211dde0;
-        v3->mUnk_0c = v3->mUnk_10;
-        v3->mUnk_10 = 1;
+        mUnk_14->Init(gCaptureContext);
+        commuContext = gCaptureContext;
+        commuContext->mPrevState = commuContext->mState;
+        commuContext->mState = CAPTURE_STATE_NORMAL;
     } else {
         mUnk_14 = &data_ov003_0212250c;
-        mUnk_14->Init(data_ov003_0211dde0);
-        v4 = data_ov003_0211dde0;
-        v4->mUnk_0c = v4->mUnk_10;
-        v4->mUnk_10 = 1;
+        mUnk_14->Init(gCaptureContext);
+        joinedContext = gCaptureContext;
+        joinedContext->mPrevState = joinedContext->mState;
+        joinedContext->mState = CAPTURE_STATE_NORMAL;
     }
-    data_ov003_0211dde0->mUnk_14 = 0;
+    gCaptureContext->mNextState = CAPTURE_STATE_NONE;
 }
 
 void CCaptureScene::ReleaseResource() {
-    CCaptureContext *v1;
+    CCaptureContext *context;
 
-    v1 = data_ov003_0211dde0;
-    if (v1) {
-        v1->Term();
-        data_ov003_0211dde0 = 0;
+    context = gCaptureContext;
+    if (context) {
+        context->Term();
+        gCaptureContext = NULL;
     }
     NopRandom();
     gSoundManager.StopSeq(0);
@@ -166,145 +166,145 @@ void CCaptureScene::ReleaseResource() {
     gBinaryFileLoadManage->SetAsync(0, "CaptureScene.cpp", 0x130, __FUNCTION__);
 }
 
-void CCaptureScene::func_v14() {
-    data_ov003_0211dde0 = &data_ov003_0211e244;
+void CCaptureScene::SetContext() {
+    gCaptureContext = &gCaptureContextObject;
 }
 
 s32 CCaptureScene::func_v2() {
-    data_ov003_0211e234->func_ov003_020d0990();
-    func_ov003_020d0544();
+    gCaptureCommandManage->StorePokemonRecords();
+    UpdateCapture();
 }
 
-s32 CCaptureScene::func_ov003_020d0544() {
-    CCaptureState *v1;
-    s32 v2;
-    CCaptureContext *v3;
-    s32 v4;
+s32 CCaptureScene::UpdateCapture() {
+    CCaptureState *state;
+    s32 result;
+    CCaptureContext *context;
+    s32 nextSceneId;
 
-    v1 = mUnk_14;
-    v2 = -2;
-    if (v1) {
-        v1->func_v1(data_ov003_0211dde0, 1);
+    state = mUnk_14;
+    result = -2;
+    if (state) {
+        state->Proc(gCaptureContext, 1);
     }
-    v3 = data_ov003_0211dde0;
-    v3->func_v5(1);
-    data_ov003_0211e234->func_ov003_020d0bac();
-    func_ov003_020d05c4();
-    v4 = data_ov003_0211dde0->mUnk_18;
-    if (v4 >= 0) {
-        v2 = v4;
+    context = gCaptureContext;
+    context->Update(1);
+    gCaptureCommandManage->ProcessFrame();
+    ChangeState();
+    nextSceneId = gCaptureContext->mNextSceneId;
+    if (nextSceneId >= 0) {
+        result = nextSceneId;
     }
-    return v2;
+    return result;
 }
 
-void CCaptureScene::func_ov003_020d05c4() {
-    CCaptureContext *v1;
-    CCaptureState *v3;
+void CCaptureScene::ChangeState() {
+    CCaptureContext *context;
+    CCaptureState *nextState;
     s32 v4;
-    CCaptureState *v5;
-    CCaptureContext *v6;
-    CCaptureState *v7;
+    CCaptureState *curState;
+    CCaptureContext *changedContext;
+    CCaptureState *newState;
 
-    v1 = data_ov003_0211dde0;
-    struct CaptureSetup *g = &gCaptureData.mSetup;
-    s32 v2 = v1->mUnk_14;
-    if (v2 == 0) {
+    context = gCaptureContext;
+    struct CaptureSetup *setup = &gCaptureData.mSetup;
+    s32 stateId = context->mNextState;
+    if (stateId == CAPTURE_STATE_NONE) {
         return;
     }
-    v3 = 0;
-    switch (v2) {
-        case 8:
-            v3 = &data_ov003_02122498;
+    nextState = NULL;
+    switch (stateId) {
+        case CAPTURE_STATE_BEFORE:
+            nextState = &data_ov003_02122498;
             break;
-        case 1:
-            v3 = &data_ov003_0212250c;
+        case CAPTURE_STATE_NORMAL:
+            nextState = &data_ov003_0212250c;
             break;
-        case 2:
-            v3 = &data_ov003_02122518;
+        case CAPTURE_STATE_WIN:
+            nextState = &data_ov003_02122518;
             break;
-        case 3:
-            v3 = &data_ov003_02122524;
+        case CAPTURE_STATE_LOSE:
+            nextState = &data_ov003_02122524;
             break;
-        case 4:
-            v3 = &data_ov003_02122538;
+        case CAPTURE_STATE_RUNAWAY:
+            nextState = &data_ov003_02122538;
             break;
-        case 5:
-            v3 = &data_ov003_02122544;
+        case CAPTURE_STATE_REWARD:
+            nextState = &data_ov003_02122544;
             break;
-        case 9:
-            v3 = &data_ov003_02122560;
+        case CAPTURE_STATE_RESULT:
+            nextState = &data_ov003_02122560;
             break;
-        case 6:
-            v3 = &data_ov003_021227ec;
+        case CAPTURE_STATE_INTRUSION:
+            nextState = &data_ov003_021227ec;
             break;
-        case 0xa:
-            v3 = &data_ov003_02122680;
+        case CAPTURE_STATE_ADD_BROWSER:
+            nextState = &data_ov003_02122680;
             break;
-        case 0xb:
-            v3 = &data_ov003_021227ac;
+        case CAPTURE_STATE_CHECK_RELEASE:
+            nextState = &data_ov003_021227ac;
             break;
-        case 0xc:
-            v3 = &data_ov003_02122810;
+        case CAPTURE_STATE_DATA_CHANGE:
+            nextState = &data_ov003_02122810;
             break;
-        case 7: {
-            s32 cur = v1->mUnk_18;
-            s32 nv = g->mUnk_08;
-            if (cur < 0) {
-                v1->mUnk_18 = nv;
+        case CAPTURE_STATE_LEAVE: {
+            s32 sceneId = context->mNextSceneId;
+            s32 returnSceneId = setup->mUnk_08;
+            if (sceneId < 0) {
+                context->mNextSceneId = returnSceneId;
             }
         } break;
     }
-    v5 = mUnk_14;
-    if (v3 != v5) {
-        if (v5) {
-            v5->func_v4(data_ov003_0211dde0);
+    curState = mUnk_14;
+    if (nextState != curState) {
+        if (curState) {
+            curState->Leave(gCaptureContext);
         }
-        mUnk_14 = v3;
-        v6 = data_ov003_0211dde0;
-        v6->mUnk_0c = v6->mUnk_10;
-        v6->mUnk_10 = v2;
-        v7 = mUnk_14;
-        if (v7) {
-            v7->Init(data_ov003_0211dde0);
+        mUnk_14 = nextState;
+        changedContext = gCaptureContext;
+        changedContext->mPrevState = changedContext->mState;
+        changedContext->mState = stateId;
+        newState = mUnk_14;
+        if (newState) {
+            newState->Init(gCaptureContext);
         }
     }
-    data_ov003_0211dde0->mUnk_14 = 0;
+    gCaptureContext->mNextState = CAPTURE_STATE_NONE;
 }
 
 void CCaptureScene::func_v3() {
-    class CRenderer *v1;
+    class CRenderer *renderer;
 
-    v1 = &gRenderer;
+    renderer = &gRenderer;
     G3X_Reset();
-    v1->Reset();
-    v1->SetCamera(&data_ov003_0211ddf0.mCamera);
-    v1->SetupMatrices();
-    data_ov003_0211dde0->func_v8();
+    renderer->Reset();
+    renderer->SetCamera(&gCaptureCamera.mCamera);
+    renderer->SetupMatrices();
+    gCaptureContext->Draw();
     if (mUnk_14) {
         mUnk_14->func_v3();
     }
-    v1->DrawWrapper();
-    v1->NopRenderer();
+    renderer->DrawWrapper();
+    renderer->NopRenderer();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
 void CCaptureScene::func_v4() {
-    data_ov003_0211dde0->func_v9();
+    gCaptureContext->DrawUpper();
 }
 
 void CCaptureScene::func_v5() {
-    data_ov003_0211dde0->func_v6();
+    gCaptureContext->func_v6();
 }
 
 void CCaptureScene::func_v7(s32 a1) {
-    CCaptureState *v1;
+    CCaptureState *state;
 
-    v1 = mUnk_14;
-    if (v1 != 0) {
-        v1->func_v2();
+    state = mUnk_14;
+    if (state != NULL) {
+        state->func_v2();
     }
-    data_ov003_0211dde0->func_v7();
+    gCaptureContext->UpdateAfterVBlank();
 }
 
-/* the result of the capture */
-struct CaptureParentInfo data_ov003_0211de04;
+/* what the wireless parent sends about the capture */
+struct CaptureParentInfo gCaptureParentInfo;

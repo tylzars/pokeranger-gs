@@ -120,18 +120,18 @@ void CCapturePlayer::Init(s32 isFullInit) {
     Unkov003_020eb7c4 *otherAssist;
     struct CaptureComboCounter *otherCounter;
 
-    mUnk_09 = 0;
-    mUnk_0a = 0;
-    mUnk_0b = 0;
-    mUnk_0c = 0;
+    mGaugeValue = 0;
+    mGaugeMax = 0;
+    mSecondGaugeValue = 0;
+    mSecondGaugeMax = 0;
     mTouchPos.mY = mPrevTouchY = 0xff;
     mComboCount = 0;
     mLineBits = 0;
-    mUnk_0e = 0xf;
+    mPower = 0xf;
     mPartyCount = 0;
     mPartyIndex = -1;
     mBoostBits = 0;
-    mContext = data_ov003_0211e224;
+    mContext = gCurrentCaptureContext;
     if (isFullInit == 0) {
         return;
     }
@@ -169,13 +169,13 @@ void CCapturePlayer::Init(s32 isFullInit) {
     mGauge = (*&gPlayerGauge);
     mAssistState = CAPTURE_ASSIST_NONE;
     mIsGaugeEmpty = FALSE;
-    mPlayerManage = (*&data_ov003_0211e230);
-    mCommandManage = data_ov003_0211e234;
+    mPlayerManage = (*&gCapturePlayerManage);
+    mCommandManage = gCaptureCommandManage;
     number = new NumberActors;
     mDamageNumber = number;
     number->Init(2);
-    if (mContext->func_ov003_020d4088() == 0) {
-        if (mContext->func_ov003_020d40cc() != 0) {
+    if (mContext->IsSkyCapture() == 0) {
+        if (mContext->IsSinglePlay() != 0) {
             GetPartyMenu(this)->func_ov003_020ed18c();
             isLocal = mContext->func_ov003_020d40e0() == 0;
             assist = new Unkov003_020eb7c4();
@@ -196,7 +196,7 @@ void CCapturePlayer::Init(s32 isFullInit) {
         mComboCounter = otherCounter;
         otherCounter->Init();
     }
-    if (mContext->func_ov003_020d40cc() == 0) {
+    if (mContext->IsSinglePlay() == 0) {
         mDeltaState = 0;
         mPrevDeltaState = 0;
     }
@@ -217,7 +217,7 @@ void CCapturePlayer::Release() {
     line = &mStylerLine;
     line->func_v3();
     context = mContext;
-    if (context != NULL && context->func_ov003_020d4088() == 0) {
+    if (context != NULL && context->IsSkyCapture() == 0) {
         isOwn = mKind == 1;
         if (isOwn != 0) {
             GetPartyMenu(this)->func_ov003_020ed1d0();
@@ -256,9 +256,9 @@ void CCapturePlayer::Load(s32 playerIndex) {
 
     mPlayerIndex = playerIndex;
     entry = GetEntry();
-    if (mContext->func_ov003_020d40cc()) {
+    if (mContext->IsSinglePlay()) {
         context = mContext;
-        if ((context->mUnk_2d & 1) == 0) {
+        if ((context->mScriptedMode & 1) == 0) {
             for (index = 0; index < entry->mPartyCount; index++) {
                 if (index == entry->mUnk_1b) {
                     AddAssist(entry->mPartyPokemonIds[index], 1);
@@ -269,9 +269,9 @@ void CCapturePlayer::Load(s32 playerIndex) {
                 }
             }
         } else {
-            scriptedParty = &context->mUnk_b4;
+            scriptedParty = &context->mScriptedPartyCount;
             scriptedIndex = 0;
-            scriptedCount = context->mUnk_b4;
+            scriptedCount = context->mScriptedPartyCount;
             if (scriptedCount > 0) {
                 do {
                     AddAssist(scriptedParty[scriptedIndex + 1], 0);
@@ -309,7 +309,7 @@ void CCapturePlayer::LoadActors() {
     mStylerLine.func_ov003_020e53e0(lineData);
     mStylerLine.mUnk_54 = 0x7fff;
     mStylerLine.func_ov003_020e53e8(playerIndex);
-    if (!mContext->func_ov003_020d40cc()) {
+    if (!mContext->IsSinglePlay()) {
         mChargeMarker.SetData(lineData, NULL);
         mChargeMarker.mDrawImp.mPaletteNumber = playerIndex;
         mChargeMarker.mUsesFixedSortKey = 1;
@@ -347,7 +347,7 @@ void CCapturePlayer::LoadActors() {
     if (counter != NULL) {
         counter->Init();
     }
-    if (!mContext->func_ov003_020d40cc()) {
+    if (!mContext->IsSinglePlay()) {
         mChargeEffectData = dataManage->FindData(0x18da, 1, 0x45);
         mLinkEffect.SetData(dataManage->FindData(0x18e1, 1, 0x45), NULL);
         linkActor = &mLinkEffect;
@@ -399,7 +399,7 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
             mStylerLine.mUnk_54 = 0x7fff;
             mStylerLine.mUnk_4c = 1;
             mCircle.mUnk_38 = 0x7fff;
-            if (mContext->func_ov003_020d40cc() != 0) {
+            if (mContext->IsSinglePlay() != 0) {
                 CopyEntryValues();
                 mCommandSerial = 0;
                 mLineSerial = 0;
@@ -408,7 +408,7 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
                 mParticleTimer = 0;
                 mChargeFrames = 0;
                 mIsGaugeEmpty = FALSE;
-                data_ov003_0211e234->func_ov003_020d1168(mPlayerIndex);
+                gCaptureCommandManage->ClearPlayerRecord(mPlayerIndex);
                 if (mComboCounter != NULL) {
                     mComboCounter->Hide();
                 }
@@ -416,13 +416,13 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
             } else {
                 InitMultiPlayValues();
             }
-            mGauge->mSecondGaugeMax = func_v8();
-            gaugeMax = func_v4();
+            mGauge->mSecondGaugeMax = GetSecondGaugeMax();
+            gaugeMax = GetGaugeMax();
             gauge = mGauge;
             gauge->func_ov002_020d4140_inline(gaugeMax);
-            mGauge->SetGaugeValue(func_v2(), FALSE);
-            SetSecondGaugeValue(mGauge, func_v6());
-            if (mContext->func_ov003_020d40cc() == 0) {
+            mGauge->SetGaugeValue(GetGaugeValue(), FALSE);
+            SetSecondGaugeValue(mGauge, GetSecondGaugeValue());
+            if (mContext->IsSinglePlay() == 0) {
                 if (!func_ov003_020ddbf0_inline(GetPartyMenu(this))) {
                     if (func_ov003_020ddbf0_inline2(this)) {
                         GetPartyMenu(this)->func_ov003_020ed3e0(mParty[0].mPokemonId, 0);
@@ -449,16 +449,16 @@ void CCapturePlayer::CopyEntryValues() {
     s32 scriptedMaxLevel;
 
     entry = GetEntry();
-    mUnk_08 = entry->mLevel;
-    mUnk_04 = entry->mLevelPoints;
-    func_v3(entry->mGaugeValue);
-    func_v5(entry->mGaugeMax);
-    func_v7(entry->mSecondGaugeValue);
-    func_v9(entry->mSecondGaugeMax);
-    mUnk_0e = entry->mUnk_04;
+    mLevel = entry->mLevel;
+    mLevelPoints = entry->mLevelPoints;
+    SetGaugeValue(entry->mGaugeValue);
+    SetGaugeMax(entry->mGaugeMax);
+    StoreSecondGaugeValue(entry->mSecondGaugeValue);
+    SetSecondGaugeMax(entry->mSecondGaugeMax);
+    mPower = entry->mUnk_04;
     mMaxChargeLevel = entry->mUnk_0d;
-    context = data_ov003_0211e224;
-    if ((context->mUnk_2d & 1) != 0) {
+    context = gCurrentCaptureContext;
+    if ((context->mScriptedMode & 1) != 0) {
         scriptedMaxLevel = context->mUnk_c4 != 0;
         mMaxChargeLevel = scriptedMaxLevel;
     }
@@ -474,23 +474,23 @@ void CCapturePlayer::CopyEntryValues() {
     if ((gCaptureData.mSetup.mFlags & 1) != 0) {
         mStats.mUnk_52 = 1;
     }
-    mLevelRow = gLevelTable.GetEntry(mUnk_08);
+    mLevelRow = gLevelTable.GetEntry(mLevel);
 }
 
-void CCapturePlayerData::func_v3(s32 value) {
-    mUnk_09 = value;
+void CCapturePlayerData::SetGaugeValue(s32 value) {
+    mGaugeValue = value;
 }
 
-void CCapturePlayerData::func_v5(s32 value) {
-    mUnk_0a = value;
+void CCapturePlayerData::SetGaugeMax(s32 value) {
+    mGaugeMax = value;
 }
 
-void CCapturePlayerData::func_v7(s32 value) {
-    mUnk_0b = value;
+void CCapturePlayerData::StoreSecondGaugeValue(s32 value) {
+    mSecondGaugeValue = value;
 }
 
-void CCapturePlayerData::func_v9(s32 value) {
-    mUnk_0c = value;
+void CCapturePlayerData::SetSecondGaugeMax(s32 value) {
+    mSecondGaugeMax = value;
 }
 
 s32 CCapturePlayer::InitMultiPlayValues() {
@@ -499,12 +499,12 @@ s32 CCapturePlayer::InitMultiPlayValues() {
     s32 boost;
 
     GetEntry();
-    mUnk_08 = 1;
+    mLevel = 1;
     mLevelRow = gLevelTable.GetEntry(1);
     mMaxChargeLevel = 1;
-    func_ov003_020ffa44(data_ov003_0211e224);
+    func_ov003_020ffa44(gCurrentCaptureContext);
     rank = gCommuData.mUnk_10a0[mPlayerIndex].mUnk_02;
-    mUnk_0e = gMultiPlayLevelTable.GetPower(rank);
+    mPower = gMultiPlayLevelTable.GetPower(rank);
     mDamageCutUpgrade = gMultiPlayLevelTable.func_0205f678(rank);
     mChargeUpgrade = gMultiPlayLevelTable.func_0205f680(rank);
     mLowGaugeUpgrade = gMultiPlayLevelTable.func_0205f690(rank);
@@ -530,7 +530,7 @@ void CCapturePlayer::Reset() {
     mLineSerial = 0;
     mAssistCommandSerial = 0;
     if (mKind == 1) {
-        data_ov003_0211e234->func_ov003_020d1168(mPlayerIndex);
+        gCaptureCommandManage->ClearPlayerRecord(mPlayerIndex);
     }
     line = &mStylerLine;
     line->Clear();
@@ -552,7 +552,7 @@ void CCapturePlayer::Reset() {
         mPartyIndex = -1;
         mAssistManage->func_ov003_020ec8a8();
     }
-    if (!mContext->func_ov003_020d40cc()) {
+    if (!mContext->IsSinglePlay()) {
         mDeltaState = 0;
         mPrevDeltaState = 0;
     }
@@ -563,7 +563,7 @@ void CCapturePlayer::Update(s32 frames) {
     s32 assistState;
     u8 scratch[12];
 
-    commandManage = data_ov003_0211e234;
+    commandManage = gCaptureCommandManage;
     UpdateGaugeButtons();
     UpdateTouchHistory();
     UpdateGaugeEmptyIfSet(frames);
@@ -582,7 +582,7 @@ void CCapturePlayer::Update(s32 frames) {
             break;
     }
     UpdateParts(frames);
-    if (mContext->func_ov003_020d40cc() == 0) {
+    if (mContext->IsSinglePlay() == 0) {
         UpdateDeltaJoin(frames);
     }
     WritePlayerRecord();
@@ -603,7 +603,7 @@ void CCapturePlayer::UpdateGaugeButtons() {
     s32 unused6;
     s32 unused7;
 
-    if (player->mContext->func_ov003_020d4088() != 0) {
+    if (player->mContext->IsSkyCapture() != 0) {
         return;
     }
     s32 partyCount = player->mPartyCount;
@@ -630,7 +630,7 @@ void CCapturePlayer::UpdateGaugeButtons() {
             gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, TRUE);
         }
     }
-    if (player->mContext->func_ov003_020d40cc() == 0) {
+    if (player->mContext->IsSinglePlay() == 0) {
         return;
     }
     if ((gCaptureData.mSetup.mFlags & 2) != 0) {
@@ -639,7 +639,7 @@ void CCapturePlayer::UpdateGaugeButtons() {
     if (gCaptureData.mPokemon[0].mPokemonId == 0xb5) {
         return;
     }
-    if (data_ov003_0211e22c->func_ov003_020f3bb0() != 0) {
+    if (gCapturePokemonManage->func_ov003_020f3bb0() != 0) {
         if (gPlayerGauge->IsButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT) == 0) {
             return;
         }
@@ -725,7 +725,7 @@ s32 CCapturePlayer::CheckGaugeButtons() {
             }
             CPlayerGauge *gauge = mGauge;
             if (gauge->mState != PLAYER_GAUGE_STATE_SMALL && gauge->mState != PLAYER_GAUGE_STATE_HIDDEN &&
-                mContext->mUnk_10 == 1) {
+                mContext->mState == CAPTURE_STATE_NORMAL) {
                 gauge->mStateFrames = 0;
                 gauge->SetState(PLAYER_GAUGE_STATE_HIDING);
                 gauge->mSwapsWithSmall = TRUE;
@@ -743,11 +743,11 @@ s32 CCapturePlayer::UpdateBoostBits() {
     s32 hasPower;
     s32 oldBits;
 
-    isSinglePlay = mContext->func_ov003_020d40cc();
+    isSinglePlay = mContext->IsSinglePlay();
     if (isSinglePlay) {
         return isSinglePlay;
     }
-    func_ov003_020ffa44(data_ov003_0211e224);
+    func_ov003_020ffa44(gCurrentCaptureContext);
     bits = 0;
     iconBits = gCommuData.mIconBits;
     hasCut = (iconBits & 2) != 0;
@@ -815,7 +815,7 @@ void CCapturePlayer::UpdateParts(s32 frames) {
         sign->Update(frames);
     }
     mLineBits = 0;
-    if (mContext->func_ov003_020d4088() != 0) {
+    if (mContext->IsSkyCapture() != 0) {
         UpdateSkyPokeAssist(frames);
     } else {
         UpdatePartyAssist(frames);
@@ -893,7 +893,7 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
     s32 isLoopMade;
 
     isHit = 0;
-    if (self->func_v2() == 0) {
+    if (self->GetGaugeValue() == 0) {
         return isHit;
     }
     self->mStrokeState = self->mStylerLine.CLineBase::mUnk_08 != 0 ? CAPTURE_STROKE_DRAWING : CAPTURE_STROKE_NONE;
@@ -904,18 +904,18 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
         }
         return 0;
     }
-    if (self->mContext->mUnk_c3 != 0) {
+    if (self->mContext->mIsInputBlocked != FALSE) {
         return 0;
     }
-    switch (self->mContext->mUnk_10) {
-        case 9:
-        case 0xa:
-        case 0xb:
+    switch (self->mContext->mState) {
+        case CAPTURE_STATE_RESULT:
+        case CAPTURE_STATE_ADD_BROWSER:
+        case CAPTURE_STATE_CHECK_RELEASE:
             return 0;
     }
     if (self->mTouchPointCount != 0) {
         if (self->CheckGaugeButtons() != 0) {
-            if (!self->mContext->func_ov003_020d40cc()) {
+            if (!self->mContext->IsSinglePlay()) {
                 self->LeaveDelta();
             }
             return 1;
@@ -923,8 +923,8 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
         if (self->mKind == 1 && self->IsTouching() != FALSE && self->mStylerLine.CLineBase::mUnk_08 != 0) {
             isHit = self->CheckSkillHit();
         }
-        if (isHit == 0 && self->mKind == 1 && self->mContext->func_ov003_020d4088() == 0 &&
-            self->IsTouching() != FALSE && self->mStylerLine.CLineBase::mUnk_08 != 0) {
+        if (isHit == 0 && self->mKind == 1 && self->mContext->IsSkyCapture() == 0 && self->IsTouching() != FALSE &&
+            self->mStylerLine.CLineBase::mUnk_08 != 0) {
             isHit = self->CheckBodyHit();
         }
         if (self->mLinkedPlayer != NULL && self->mStylerLine.mUnk_60 == NULL) {
@@ -940,7 +940,7 @@ s32 CCapturePlayer::UpdateDrawing(s32 frames, CCaptureCommandManage *commandMana
             if (self->mStylerLine.CLineBase::mUnk_08 == 0) {
                 return self->TryStartLine();
             }
-            if (!self->mContext->func_ov003_020d40cc()) {
+            if (!self->mContext->IsSinglePlay()) {
                 penY = self->mTouchPos.mY << 0xc;
                 penPos.mX = self->mTouchPos.mX << 0xc;
                 penPos.mY = penY;
@@ -1078,7 +1078,7 @@ s32 CCapturePlayer::UpdateAssistPlacement(s32 frames) {
     s32 prevX;
     s32 prevY;
     CCaptureCommandManage *commandManage;
-    struct Unkov003_020d1578B command;
+    struct CaptureCommand command;
 
     if (IsTouching() == FALSE) {
         prevX = mPrevTouchX;
@@ -1092,14 +1092,14 @@ s32 CCapturePlayer::UpdateAssistPlacement(s32 frames) {
                 return 0;
             }
         }
-        command.mUnk_00 = mPlayerIndex;
-        command.mUnk_01 = 0x86;
-        commandManage = data_ov003_0211e234;
-        command.mUnk_04.mUnk_00_2[0] = mPartyIndex;
-        command.mUnk_04.mUnk_00_2[1] = mAssistManage->mUnk_00 >> 0xc;
-        command.mUnk_04.mUnk_00_2[2] = mAssistManage->mUnk_04 >> 0xc;
-        command.mUnk_04.mUnk_00_2[3] = mAssistManage->mUnk_10;
-        commandManage->func_v2(&command, 1);
+        command.mTarget = mPlayerIndex;
+        command.mCommand = 0x86;
+        commandManage = gCaptureCommandManage;
+        command.mArgs.mUnk_00_2[0] = mPartyIndex;
+        command.mArgs.mUnk_00_2[1] = mAssistManage->mUnk_00 >> 0xc;
+        command.mArgs.mUnk_00_2[2] = mAssistManage->mUnk_04 >> 0xc;
+        command.mArgs.mUnk_00_2[3] = mAssistManage->mUnk_10;
+        commandManage->StoreCommand(&command, 1);
         mAssistState = CAPTURE_ASSIST_NONE;
         StartSeqArcIfOwn(0x16c);
     } else {
@@ -1183,7 +1183,7 @@ void CCapturePlayer::Draw() {
         mLineStartPoint.func_ov003_020e6fa8(firstPoint.mX, firstPoint.mY);
         mPenPoint.func_ov003_020e6fa8(mTouchPos.mX << 0xc, mTouchPos.mY - 1 << 0xc);
         mChargeUpActor.SetPositionXY(mTouchPos.mX << 0xc, mTouchPos.mY << 0xc);
-        if (mContext->func_ov003_020d40cc()) {
+        if (mContext->IsSinglePlay()) {
             mLineStartPoint.func_ov003_020e6fc4(mStylerLine.mUnk_48);
             mPenPoint.func_ov003_020e6fc4(mStylerLine.mUnk_48);
             if (mStylerLine.mUnk_48 != 0 && mChargeAnimStep != 0) {
@@ -1205,7 +1205,7 @@ void CCapturePlayer::Draw() {
                 if (mKind == 1 && mChargeFrames >= 5) {
                     mDeltaChargePoint.func_ov003_020e6d94();
                 }
-                if (mKind != 1 && mContext->mUnk_10 == 1) {
+                if (mKind != 1 && mContext->mState == CAPTURE_STATE_NORMAL) {
                     mChargeMarker.SetPositionXY(firstPoint.mX, firstPoint.mY);
                     mChargeMarker.mDrawImp.mPaletteNumber = colorIndex;
                     mChargeMarker.Draw();
@@ -1214,7 +1214,7 @@ void CCapturePlayer::Draw() {
             mPenPoint.func_ov003_020e6fc4(0);
         }
     }
-    if (!mContext->func_ov003_020d40cc()) {
+    if (!mContext->IsSinglePlay()) {
         if (mLineBits & 4) {
             if (mPlayerManage->mUnk_20 != NULL) {
                 joinPoint = mPlayerManage->mUnk_20->func_ov003_020e91c0(mPlayerIndex);
@@ -1250,7 +1250,7 @@ void CCapturePlayer::Draw() {
         mLinkEffect.Draw();
     }
     mPokeAssist.func_ov003_020e94a0();
-    if (mContext->func_ov003_020d4088() == 0) {
+    if (mContext->IsSkyCapture() == 0) {
         penY = mKind == 1;
         if (penY != 0) {
             GetPartyMenu(this)->func_ov003_020ed91c();
@@ -1303,7 +1303,7 @@ void CCapturePlayer::DrawPartyMenu() {
     s32 isSky;
     s32 isOwn;
 
-    isSky = mContext->func_ov003_020d4088();
+    isSky = mContext->IsSkyCapture();
     if (isSky != 0) {
         return;
     }
@@ -1319,24 +1319,24 @@ void CCapturePlayer::RecoverGauge(s32 amount, s32 isInstant, s32 effectArg) {
     if (mKind != 1) {
         return;
     }
-    if (func_v2() == 0) {
+    if (GetGaugeValue() == 0) {
         return;
     }
-    s32 value = amount + func_v2();
-    if (value > func_v4()) {
-        func_v3(func_v4());
+    s32 value = amount + GetGaugeValue();
+    if (value > GetGaugeMax()) {
+        SetGaugeValue(GetGaugeMax());
     } else {
-        func_v3((u8) value);
+        SetGaugeValue((u8) value);
     }
     if (isInstant == 0) {
-        mGauge->SetGaugeValueWithEffect(effectArg, func_v2());
+        mGauge->SetGaugeValueWithEffect(effectArg, GetGaugeValue());
     } else {
-        mGauge->SetGaugeValue(func_v2(), FALSE);
+        mGauge->SetGaugeValue(GetGaugeValue(), FALSE);
     }
 }
 
 void CCapturePlayer::SetGaugeValueAndShow(s32 value) {
-    func_v3(value);
+    SetGaugeValue(value);
     mGauge->SetGaugeValue(value, FALSE);
 }
 
@@ -1404,13 +1404,13 @@ void ClearCaptureLine(CCapturePlayer *player) {
     player->mStylerLine.mUnk_4a = 0;
     player->mChargeFrames = 0;
     player->mLinkEffectTimer = 0;
-    if (player->mContext->func_ov003_020d40cc()) {
+    if (player->mContext->IsSinglePlay()) {
         if (player->mComboCount >= 2) {
             player->mComboCounter->StartHide(0xb4);
         }
         player->SetComboCount(0);
     }
-    if (!player->mContext->func_ov003_020d40cc()) {
+    if (!player->mContext->IsSinglePlay()) {
         if (player->mLinkedPlayer) {
             player->mLinkedPlayer = NULL;
         }
@@ -1498,7 +1498,7 @@ void CCapturePlayer::StopPichuSupport() {
     if (context == NULL) {
         return;
     }
-    if (!context->func_ov003_020d40cc() || !((support = (mPichuSupport)))) {
+    if (!context->IsSinglePlay() || !((support = (mPichuSupport)))) {
         return;
     }
     support->Stop();
@@ -1512,7 +1512,7 @@ void CCapturePlayer::StopPichuSupportTwin() {
     if (context == NULL) {
         return;
     }
-    if (!context->func_ov003_020d40cc() || !((support = (mPichuSupport)))) {
+    if (!context->IsSinglePlay() || !((support = (mPichuSupport)))) {
         return;
     }
     support->Stop();
@@ -1526,7 +1526,7 @@ void CCapturePlayer::DisablePichuSupport() {
     if (context == NULL) {
         return;
     }
-    if (!context->func_ov003_020d40cc() || !((support = (mPichuSupport)))) {
+    if (!context->IsSinglePlay() || !((support = (mPichuSupport)))) {
         return;
     }
     support->Disable();
@@ -1540,7 +1540,7 @@ void CCapturePlayer::ResumePichuSupport() {
     if (context == NULL) {
         return;
     }
-    if (!context->func_ov003_020d40cc() || !((support = (mPichuSupport)))) {
+    if (!context->IsSinglePlay() || !((support = (mPichuSupport)))) {
         return;
     }
     support->Resume();
@@ -1570,7 +1570,7 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
     if (mContext == NULL) {
         return 0;
     }
-    if (mContext->func_ov003_020d4088() != 0) {
+    if (mContext->IsSkyCapture() != 0) {
         return 0;
     }
     gPokeParamTable.GetEntry(pokemonId);
@@ -1613,7 +1613,7 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
     }
     mParty[mPartyCount].mAssistKind =
         (gPokemonSkillTable.GetEntry(func_ov003_020dfe24_get(mAssistManage, mPartyCount)->mUnk_02))->mUnk_06;
-    if (mContext->func_ov003_020d40cc() != 0) {
+    if (mContext->IsSinglePlay() != 0) {
         GetPartyMenu(this)->func_ov003_020ed3e0((u16) pokemonId, partnerKind ? 1 : 0);
     }
     mPartyCount++;
@@ -1698,7 +1698,7 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     mParty[mPartyCount].mMaxUses = capturePokemon->mUnk_4b;
     mParty[mPartyCount].mRechargeLeft = 0;
     mParty[mPartyCount].mIsRefilling = FALSE;
-    record = func_ov003_020ffa44(data_ov003_0211e224);
+    record = func_ov003_020ffa44(gCurrentCaptureContext);
     rowCount = gMultiPartnerTable.mUnk_00.GetRowCount();
     for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
         row = (struct Unkov003_020dcb58T *) gMultiPartnerTable.GetEntry(rowIndex);
@@ -1742,21 +1742,21 @@ s32 CCapturePlayer::CheckAssistButton() {
     struct Unkov003_020ed1d0 *menu;
     struct Unkov003_020ecb40 *menuItem;
     CPlayerGauge *gauge;
-    struct Unkov003_020d1578B command;
+    struct CaptureCommand command;
 
-    commandManage = data_ov003_0211e234;
-    if (data_ov003_0211e22c->func_ov003_020f3b38() == 0) {
+    commandManage = gCaptureCommandManage;
+    if (gCapturePokemonManage->func_ov003_020f3b38() == 0) {
         return 0;
     }
-    if ((*&data_ov003_0211e224)->mUnk_10 != 1) {
+    if ((*&gCurrentCaptureContext)->mState != CAPTURE_STATE_NORMAL) {
         return 0;
     }
-    if (mContext->mUnk_2a == 0) {
+    if (mContext->mIsInputEnabled == FALSE) {
         return 0;
     }
     button = mGauge->CheckButtonTouch(&mTouchPos, FALSE);
     if (button == PLAYER_GAUGE_BUTTON_RIGHT) {
-        if (mContext->func_ov003_020d4088() == 0) {
+        if (mContext->IsSkyCapture() == 0) {
             if (!func_ov003_020e02a8_isClear(mAssistManage)) {
                 return 0;
             }
@@ -1778,12 +1778,12 @@ s32 CCapturePlayer::CheckAssistButton() {
         } else {
             mGauge->PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
             StartSeqArcIfOwn(0x172);
-            command.mUnk_00 = mPlayerIndex;
-            command.mUnk_01 = 0x86;
-            command.mUnk_04.mUnk_00_3[0] = 0;
-            command.mUnk_04.mUnk_00_3[1] = 0;
-            command.mUnk_04.mUnk_00_3[2] = 0;
-            commandManage->func_v2(&command, 1);
+            command.mTarget = mPlayerIndex;
+            command.mCommand = 0x86;
+            command.mArgs.mUnk_00_3[0] = 0;
+            command.mArgs.mUnk_00_3[1] = 0;
+            command.mArgs.mUnk_00_3[2] = 0;
+            commandManage->StoreCommand(&command, 1);
         }
         return 1;
     }
@@ -1803,27 +1803,27 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
     CCapturePokemonManage *pokemonManage;
     s32 playerIndex;
     s32 playerIndex2;
-    struct Unkov003_020d1578B command;
+    struct CaptureCommand command;
 
-    commandManage = data_ov003_0211e234;
-    pokemonManage = data_ov003_0211e22c;
+    commandManage = gCaptureCommandManage;
+    pokemonManage = gCapturePokemonManage;
     if (mPokeAssist.func_ov003_020e9718() != 0) {
         if (pokemonManage->func_ov003_020f3b38() == 0) {
             playerIndex = mPlayerIndex;
-            command.mUnk_01 = 0x85;
-            command.mUnk_04.mUnk_00_3[0] = 0xff;
-            command.mUnk_04.mUnk_00_3[2] = 0;
-            command.mUnk_00 = playerIndex;
-            commandManage->func_v2(&command, 1);
+            command.mCommand = 0x85;
+            command.mArgs.mUnk_00_3[0] = 0xff;
+            command.mArgs.mUnk_00_3[2] = 0;
+            command.mTarget = playerIndex;
+            commandManage->StoreCommand(&command, 1);
             return 1;
         }
         if (mPokeAssist.func_ov003_020e93ac(frames) == 0) {
             playerIndex2 = mPlayerIndex;
-            command.mUnk_01 = 0x85;
-            command.mUnk_04.mUnk_00_3[0] = 0xff;
-            command.mUnk_04.mUnk_00_3[2] = 0;
-            command.mUnk_00 = playerIndex2;
-            commandManage->func_v2(&command, 1);
+            command.mCommand = 0x85;
+            command.mArgs.mUnk_00_3[0] = 0xff;
+            command.mArgs.mUnk_00_3[2] = 0;
+            command.mTarget = playerIndex2;
+            commandManage->StoreCommand(&command, 1);
             return 1;
         }
     } else {
@@ -1875,7 +1875,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
             rechargeRatio = 0x1000;
             if (i != mPartyIndex && mParty[i].mRechargeLeft != 0) {
                 context = mContext;
-                if ((context->mUnk_2d & 1) == 0 || context->mUnk_c5 == 0) {
+                if ((context->mScriptedMode & 1) == 0 || context->mUnk_c5 == 0) {
                     mParty[i].mRechargeLeft--;
                     if (mParty[i].mRechargeLeft == 0) {
                         mParty[i].mIsRefilling = FALSE;
@@ -1903,7 +1903,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
     if (!UpdatePartyAssist_inline2(assistManage)) {
         if (!UpdatePartyAssist_inline3(assistManage)) {
             assistManage->func_ov003_020eca68();
-            if (mAssistManage->func_ov003_020ecadc() != 0 && mContext->func_ov003_020d40cc() != 0) {
+            if (mAssistManage->func_ov003_020ecadc() != 0 && mContext->IsSinglePlay() != 0) {
                 mParty[mPartyIndex].mUsesLeft = 0;
             }
             if (pokemonManage->func_ov003_020f3b38() == 0) {
@@ -1918,7 +1918,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
                     mParty[mPartyIndex].mRechargeLeft = mParty[mPartyIndex].mRechargeLength;
                     UpdatePartyAssist_inline4(this, mPartyIndex);
                 } else {
-                    if (mContext->func_ov003_020d40cc() == 0) {
+                    if (mContext->IsSinglePlay() == 0) {
                         UpdatePartyAssist_inline5(this, mParty[mPartyIndex].mBaseRechargeFrames + 900);
                         mAssistManage->mUnk_ed0->mUnk_12 = mAssistManage->mUnk_ed0->mUnk_13;
                     }
@@ -1969,7 +1969,7 @@ s32 CCapturePlayer::CheckEffectiveAssist() {
         assist = assistManage->mUnk_ed0;
         if (assist) {
             assistKind = assist->mUnk_4f8->mUnk_06;
-            iterator.Init(data_ov003_0211e22c);
+            iterator.Init(gCapturePokemonManage);
             pokemon = CCapturePokemonManage::Next(&iterator);
             if (pokemon) {
                 do {
@@ -2009,7 +2009,7 @@ void CCapturePlayer::CheckPichuSupportHits() {
     if (mPichuSupport == NULL) {
         return;
     }
-    if (data_ov003_0211e234->func_ov003_020d1188(mPlayerIndex) == 0) {
+    if (gCaptureCommandManage->IsPlayerCommandTaken(mPlayerIndex) == 0) {
         return;
     }
     mPichuSupport->CheckSkillHits();
@@ -2018,21 +2018,21 @@ void CCapturePlayer::CheckPichuSupportHits() {
 s32 CCapturePlayer::CheckRunawayButton() {
     s32 button;
 
-    if (data_ov003_0211e22c->func_ov003_020f3b38() == 0) {
+    if (gCapturePokemonManage->func_ov003_020f3b38() == 0) {
         return 0;
     }
-    if (data_ov003_0211e224->mUnk_10 != 1) {
+    if (gCurrentCaptureContext->mState != CAPTURE_STATE_NORMAL) {
         return 0;
     }
-    if (mContext->mUnk_2a == 0) {
+    if (mContext->mIsInputEnabled == FALSE) {
         return 0;
     }
     button = mGauge->CheckButtonTouch(&mTouchPos, FALSE);
     if (button == PLAYER_GAUGE_BUTTON_LEFT) {
-        if (mContext->func_ov003_020d40cc() != 0) {
+        if (mContext->IsSinglePlay() != 0) {
             mGauge->PressButton(PLAYER_GAUGE_BUTTON_LEFT);
             StartSeqArcIfOwn(0x172);
-            mContext->func_ov003_020d3fe8();
+            mContext->RequestRunawayTwin();
         }
         return 1;
     }
@@ -2095,26 +2095,26 @@ BOOL CCapturePlayer::CanDrawLine() {
         return FALSE;
     }
     if (mKind == 1) {
-        if (context->mUnk_2a == 0) {
+        if (context->mIsInputEnabled == FALSE) {
             return FALSE;
         }
         if (mPlayerManage->func_ov003_020e4d6c() == 0) {
             return FALSE;
         }
     }
-    return mContext->func_ov003_020d39bc();
+    return mContext->IsCaptureActive();
 }
 
 s32 CCapturePlayer::TryStartLine() {
     u8 lineSerial;
-    struct Unkov003_020d11d4C *record = &data_ov003_0211e234->mUnk_08[mPlayerIndex];
+    struct CapturePlayerRecord *record = &gCaptureCommandManage->mPlayerRecords[mPlayerIndex];
 
     if (CanDrawLine() == FALSE) {
         return 0;
     }
-    lineSerial = (record->mUnk_02 >> 3) & 7;
+    lineSerial = (record->mSerialBits >> 3) & 7;
     if (mKind != 1) {
-        if ((record->mUnk_01 & 7) != 1) {
+        if ((record->mDeltaStateBits & 7) != 1) {
             return 0;
         }
         if (mLineSerial == lineSerial) {
@@ -2141,12 +2141,13 @@ s32 CCapturePlayer::TryEndLine() {
     s32 otherState;
 
     isOver = 0;
-    commandManage = data_ov003_0211e234;
+    commandManage = gCaptureCommandManage;
     if (IsTouching() == FALSE) {
         isOver = 1;
     }
-    if (isOver == 0 && mKind != 1 && (otherState = commandManage->mUnk_08[mPlayerIndex].mUnk_01 & 7) != 1 &&
-        otherState != 2 && otherState != 3) {
+    if (isOver == 0 && mKind != 1 &&
+        (otherState = commandManage->mPlayerRecords[mPlayerIndex].mDeltaStateBits & 7) != 1 && otherState != 2 &&
+        otherState != 3) {
         isOver = 1;
     }
     if (isOver == 0 && CanDrawLine() == FALSE) {
@@ -2166,7 +2167,7 @@ BOOL CCapturePlayer::CanCharge() {
     u32 level;
     u32 maxLevel;
 
-    if (mContext->func_ov003_020d40cc() != 0) {
+    if (mContext->IsSinglePlay() != 0) {
         level = mStylerLine.mUnk_48;
         if (level < 2) {
             maxLevel = mMaxChargeLevel;
@@ -2192,10 +2193,10 @@ void CCapturePlayer::UpdateCharge() {
     s32 penYFx;
     struct Vec2 penPos;
 
-    (*self->mContext->mUnk_50)->mUnk_34(self->mContext->mUnk_50);
+    (*self->mContext->mScene)->mUnk_34(self->mContext->mScene);
     moveX = self->mMoveDelta.mX >> 0xc;
     moveY = self->mMoveDelta.mY >> 0xc;
-    if (!self->mContext->func_ov003_020d40cc()) {
+    if (!self->mContext->IsSinglePlay()) {
         if (self->mLinkedPlayer != NULL) {
             self->mChargeFrames = 0;
             return;
@@ -2220,7 +2221,7 @@ void CCapturePlayer::UpdateCharge() {
             self->StartChargeEnvEffect();
         }
         self->mChargeFrames++;
-        if (self->mContext->func_ov003_020d40cc()) {
+        if (self->mContext->IsSinglePlay()) {
             if (self->mStylerLine.mUnk_48 == 0 && self->mChargeFrames == 0x64 - self->mChargeUpgrade * 0x14) {
                 self->mChargeFrames = 0;
                 self->mStylerLine.mUnk_48 = 1;
@@ -2267,7 +2268,7 @@ void CCapturePlayer::UpdateCharge() {
             }
         }
     } else {
-        if (self->mStylerLine.mUnk_48 == 0 && !self->mContext->func_ov003_020d40cc() && self->mKind != 1 &&
+        if (self->mStylerLine.mUnk_48 == 0 && !self->mContext->IsSinglePlay() && self->mKind != 1 &&
             self->mChargeMarker.mAnimId == 8) {
             self->mChargeMarker.SetAnim(4, 1);
         }
@@ -2280,7 +2281,7 @@ void CCapturePlayer::StartChargeEnvEffect() {
     s32 effectId;
     Vec2 pos;
 
-    if (!mContext->func_ov003_020d40cc()) {
+    if (!mContext->IsSinglePlay()) {
         return;
     }
     if (mHasChargeEnvEffect != FALSE) {
@@ -2302,12 +2303,12 @@ void CCapturePlayer::StartChargeEnvEffect() {
 }
 
 s32 CCapturePlayer::HitPokemonInCircle() {
-    CCapturePokemonManage *pokemonManage = data_ov003_0211e22c;
-    class CCaptureCommandManage *commandManage = data_ov003_0211e234;
+    CCapturePokemonManage *pokemonManage = gCapturePokemonManage;
+    class CCaptureCommandManage *commandManage = gCaptureCommandManage;
     u8 hitCount = 0;
     u8 hitBits = 0;
     BOOL isAllImmune = TRUE;
-    struct Unkov003_020d1578B command;
+    struct CaptureCommand command;
     ActorIterator iterator;
     CCapturePokemon *pokemon;
 
@@ -2342,16 +2343,16 @@ s32 CCapturePlayer::HitPokemonInCircle() {
         }
     }
     if (mKind == 1) {
-        if (commandManage->func_ov003_020d1188(mPlayerIndex) != 0) {
-            command.mUnk_00 = mPlayerIndex;
-            command.mUnk_04.mUnk_00_3[2] = hitBits;
-            command.mUnk_01 = 0x89;
-            command.mUnk_04.mUnk_00_3[1] = (mBoostBits & 1) != 0;
-            command.mUnk_04.mUnk_00_3[0] = mCircle.mUnk_1c;
-            if (!mContext->func_ov003_020d40cc() && (u8) (mCircle.mUnk_1c + 0xff) <= 1 && mLinkedPlayer != NULL) {
-                command.mUnk_04.mUnk_00_3[0] |= 1 << (mLinkedPlayer->mPlayerIndex + 4);
+        if (commandManage->IsPlayerCommandTaken(mPlayerIndex) != 0) {
+            command.mTarget = mPlayerIndex;
+            command.mArgs.mUnk_00_3[2] = hitBits;
+            command.mCommand = 0x89;
+            command.mArgs.mUnk_00_3[1] = (mBoostBits & 1) != 0;
+            command.mArgs.mUnk_00_3[0] = mCircle.mUnk_1c;
+            if (!mContext->IsSinglePlay() && (u8) (mCircle.mUnk_1c + 0xff) <= 1 && mLinkedPlayer != NULL) {
+                command.mArgs.mUnk_00_3[0] |= 1 << (mLinkedPlayer->mPlayerIndex + 4);
             }
-            commandManage->func_v2(&command, 1);
+            commandManage->StoreCommand(&command, 1);
         }
         if (hitBits != 0) {
             if (mStats.mUnk_4c == 0 || mStats.mUnk_4c > mLoopFrames) {
@@ -2389,8 +2390,8 @@ s32 CCapturePlayer::HitPokemonInCircle() {
 
 s32 CCapturePlayer::HitPokemonInSharedCircle() {
     CCapturePlayer *self = this;
-    CCapturePokemonManage *pokemonManage = data_ov003_0211e22c;
-    class CCaptureCommandManage *commandManage = data_ov003_0211e234;
+    CCapturePokemonManage *pokemonManage = gCapturePokemonManage;
+    class CCaptureCommandManage *commandManage = gCaptureCommandManage;
 
     if (self->mCircle.mUnk_1c != 2 || self->mLinkedPlayer == NULL) {
         return 0;
@@ -2399,7 +2400,7 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
     u8 hitCount = 0;
     u8 hitBits = 0;
     BOOL isAllImmune = TRUE;
-    struct Unkov003_020d1578B command;
+    struct CaptureCommand command;
     ActorIterator iterator;
     CCapturePokemon *pokemon;
 
@@ -2437,12 +2438,12 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
         otherIndex = ownIndex;
     }
     if (self->mKind == 1) {
-        command.mUnk_00 = senderIndex;
-        command.mUnk_04.mUnk_00_3[2] = hitBits;
-        command.mUnk_01 = 0x89;
-        command.mUnk_04.mUnk_00_3[1] = (self->mBoostBits & 1) != 0;
-        command.mUnk_04.mUnk_00_3[0] = self->mCircle.mUnk_1c | 1 << (otherIndex + 4);
-        commandManage->func_v2(&command, 1);
+        command.mTarget = senderIndex;
+        command.mArgs.mUnk_00_3[2] = hitBits;
+        command.mCommand = 0x89;
+        command.mArgs.mUnk_00_3[1] = (self->mBoostBits & 1) != 0;
+        command.mArgs.mUnk_00_3[0] = self->mCircle.mUnk_1c | 1 << (otherIndex + 4);
+        commandManage->StoreCommand(&command, 1);
         if (hitBits != 0) {
             if (self->mStats.mUnk_4c == 0 || self->mStats.mUnk_4c > self->mLoopFrames) {
                 self->mStats.mUnk_4c = self->mLoopFrames;
@@ -2470,12 +2471,12 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
         }
         return hitCount;
     } else {
-        command.mUnk_00 = senderIndex;
-        command.mUnk_04.mUnk_00_3[2] = hitBits;
-        command.mUnk_01 = 0x89;
-        command.mUnk_04.mUnk_00_3[1] = (self->mBoostBits & 1) != 0;
-        command.mUnk_04.mUnk_00_3[0] = self->mCircle.mUnk_1c | 1 << (otherIndex + 4);
-        commandManage->func_v2(&command, 1);
+        command.mTarget = senderIndex;
+        command.mArgs.mUnk_00_3[2] = hitBits;
+        command.mCommand = 0x89;
+        command.mArgs.mUnk_00_3[1] = (self->mBoostBits & 1) != 0;
+        command.mArgs.mUnk_00_3[0] = self->mCircle.mUnk_1c | 1 << (otherIndex + 4);
+        commandManage->StoreCommand(&command, 1);
         if (hitBits != 0) {
             if (isAllImmune) {
                 self->StartSeqArcIfOwn(0x168);
@@ -2542,15 +2543,15 @@ s32 CCapturePlayer::CheckBodyHit() {
     s32 unused7;
     s32 playerIndex;
     s32 hitY;
-    struct Unkov003_020d1578B command;
+    struct CaptureCommand command;
     ActorIterator iterator;
 
     if (IsHitCheckSkipped() != 0) {
         return 0;
     }
     isHit = 0;
-    pokemonManage = data_ov003_0211e22c;
-    commandManage = data_ov003_0211e234;
+    pokemonManage = gCapturePokemonManage;
+    commandManage = gCaptureCommandManage;
     if (mStylerLine.mUnk_48 == 3) {
         return isHit;
     }
@@ -2564,12 +2565,12 @@ s32 CCapturePlayer::CheckBodyHit() {
                     (mLinkedPlayer == NULL && mStylerLine.func_ov003_020e5c58((Vec3 *) &pos))) {
                     playerIndex = mPlayerIndex;
                     hitY = pos.mY >> 0xc;
-                    command.mUnk_00 = playerIndex;
-                    command.mUnk_01 = 0x83;
-                    command.mUnk_04.mUnk_00_2[0] = 0;
-                    command.mUnk_04.mUnk_00_2[1] = pos.mX >> 0xc;
-                    command.mUnk_04.mUnk_00_2[2] = hitY;
-                    commandManage->func_v2(&command, 1);
+                    command.mTarget = playerIndex;
+                    command.mCommand = 0x83;
+                    command.mArgs.mUnk_00_2[0] = 0;
+                    command.mArgs.mUnk_00_2[1] = pos.mX >> 0xc;
+                    command.mArgs.mUnk_00_2[2] = hitY;
+                    commandManage->StoreCommand(&command, 1);
                     isHit = 1;
                     break;
                 }
@@ -2598,7 +2599,7 @@ s32 CCapturePlayer::CheckSkillHit() {
     s32 hitY;
     CCapturePokemonManage *pokemonManage;
     ActorIterator iterator;
-    struct Unkov003_020d1578B command;
+    struct CaptureCommand command;
     struct Vec3 circle;
     Segment ray;
 
@@ -2606,8 +2607,8 @@ s32 CCapturePlayer::CheckSkillHit() {
         return 0;
     }
     cutLevel = mDamageCutUpgrade;
-    pokemonManage = data_ov003_0211e22c;
-    commandManage = data_ov003_0211e234;
+    pokemonManage = gCapturePokemonManage;
+    commandManage = gCaptureCommandManage;
     isHit = 0;
     if (cutLevel > 3) {
         cutLevel = 3;
@@ -2616,18 +2617,18 @@ s32 CCapturePlayer::CheckSkillHit() {
     while ((pokemon = CCapturePokemonManage::Next(&iterator)) != NULL) {
         if (pokemon->mUnk_21b == 2) {
             value = ReduceDamage((s16) pokemon->mUnk_2c38->mUnk_0c[2], cutLevel);
-            command.mUnk_00 = mPlayerIndex;
-            command.mUnk_01 = 0x82;
-            command.mUnk_04.mUnk_00_2[0] = value;
-            command.mUnk_04.mUnk_00_2[1] = mTouchPos.mX;
-            command.mUnk_04.mUnk_00_2[2] = mTouchPos.mY;
-            commandManage->func_v2(&command, 1);
+            command.mTarget = mPlayerIndex;
+            command.mCommand = 0x82;
+            command.mArgs.mUnk_00_2[0] = value;
+            command.mArgs.mUnk_00_2[1] = mTouchPos.mX;
+            command.mArgs.mUnk_00_2[2] = mTouchPos.mY;
+            commandManage->StoreCommand(&command, 1);
             return 1;
         }
         for (skillSlot = 0; skillSlot < 6; skillSlot++) {
             skill = pokemon->mUnk_2c38 ? pokemon->mUnk_2c38->mUnk_18[skillSlot] : NULL;
             if (skill != NULL && skill->mIsRunning != FALSE) {
-                command.mUnk_04.mUnk_00_2[0] = ReduceDamage((s16) pokemon->mUnk_2c38->mUnk_0c[skillSlot], cutLevel);
+                command.mArgs.mUnk_00_2[0] = ReduceDamage((s16) pokemon->mUnk_2c38->mUnk_0c[skillSlot], cutLevel);
                 effectCount = skill->mEffectCount;
                 for (effectIndex = 0; effectIndex < effectCount; effectIndex++) {
                     effect = effectIndex < skill->mEffectCount ? &skill->mEffects[effectIndex] : NULL;
@@ -2649,32 +2650,32 @@ s32 CCapturePlayer::CheckSkillHit() {
                                 if (value < 0x14000) {
                                     if (IsPenInCircle(circlePtr) != FALSE ||
                                         (mLinkedPlayer == NULL && mStylerLine.func_ov003_020e5c58(circlePtr) != NULL)) {
-                                        command.mUnk_00 = mPlayerIndex;
-                                        command.mUnk_01 = 0x81;
-                                        command.mUnk_04.mUnk_00_2[1] = circle.x >> 0xc;
-                                        command.mUnk_04.mUnk_00_2[2] = circle.y >> 0xc;
-                                        commandManage->func_v2(&command, 1);
+                                        command.mTarget = mPlayerIndex;
+                                        command.mCommand = 0x81;
+                                        command.mArgs.mUnk_00_2[1] = circle.x >> 0xc;
+                                        command.mArgs.mUnk_00_2[2] = circle.y >> 0xc;
+                                        commandManage->StoreCommand(&command, 1);
                                         isHit = 1;
                                         break;
                                     }
                                 } else {
                                     if (IsPenInCircle(circlePtr) != FALSE) {
-                                        command.mUnk_00 = mPlayerIndex;
-                                        command.mUnk_01 = 0x81;
-                                        command.mUnk_04.mUnk_00_2[1] = mTouchPos.mX;
-                                        command.mUnk_04.mUnk_00_2[2] = mTouchPos.mY;
-                                        commandManage->func_v2(&command, 1);
+                                        command.mTarget = mPlayerIndex;
+                                        command.mCommand = 0x81;
+                                        command.mArgs.mUnk_00_2[1] = mTouchPos.mX;
+                                        command.mArgs.mUnk_00_2[2] = mTouchPos.mY;
+                                        commandManage->StoreCommand(&command, 1);
                                         isHit = 1;
                                         break;
                                     }
                                     if (mLinkedPlayer == NULL) {
                                         hitSegment = mStylerLine.func_ov003_020e5c58(circlePtr);
                                         if (hitSegment != NULL) {
-                                            command.mUnk_00 = mPlayerIndex;
-                                            command.mUnk_01 = 0x81;
-                                            command.mUnk_04.mUnk_00_2[1] = hitSegment->mStart.mX >> 0xc;
-                                            command.mUnk_04.mUnk_00_2[2] = hitSegment->mStart.mY >> 0xc;
-                                            commandManage->func_v2(&command, 1);
+                                            command.mTarget = mPlayerIndex;
+                                            command.mCommand = 0x81;
+                                            command.mArgs.mUnk_00_2[1] = hitSegment->mStart.mX >> 0xc;
+                                            command.mArgs.mUnk_00_2[2] = hitSegment->mStart.mY >> 0xc;
+                                            commandManage->StoreCommand(&command, 1);
                                             isHit = 1;
                                             break;
                                         }
@@ -2692,22 +2693,22 @@ s32 CCapturePlayer::CheckSkillHit() {
                             ray.mEnd.mY = hitY;
                             value = effect->GetMainHitRadius();
                             if (IsPenNearSegment(rayPtr, value) != 0) {
-                                command.mUnk_00 = mPlayerIndex;
-                                command.mUnk_01 = 0x81;
-                                command.mUnk_04.mUnk_00_2[1] = mTouchPos.mX;
-                                command.mUnk_04.mUnk_00_2[2] = mTouchPos.mY;
-                                commandManage->func_v2(&command, 1);
+                                command.mTarget = mPlayerIndex;
+                                command.mCommand = 0x81;
+                                command.mArgs.mUnk_00_2[1] = mTouchPos.mX;
+                                command.mArgs.mUnk_00_2[2] = mTouchPos.mY;
+                                commandManage->StoreCommand(&command, 1);
                                 isHit = 1;
                                 break;
                             }
                             if (mLinkedPlayer == NULL) {
                                 hitSegment = mStylerLine.func_ov003_020e5cec(rayPtr, value);
                                 if (hitSegment != NULL) {
-                                    command.mUnk_00 = mPlayerIndex;
-                                    command.mUnk_01 = 0x81;
-                                    command.mUnk_04.mUnk_00_2[1] = hitSegment->mStart.mX >> 0xc;
-                                    command.mUnk_04.mUnk_00_2[2] = hitSegment->mStart.mY >> 0xc;
-                                    commandManage->func_v2(&command, 1);
+                                    command.mTarget = mPlayerIndex;
+                                    command.mCommand = 0x81;
+                                    command.mArgs.mUnk_00_2[1] = hitSegment->mStart.mX >> 0xc;
+                                    command.mArgs.mUnk_00_2[2] = hitSegment->mStart.mY >> 0xc;
+                                    commandManage->StoreCommand(&command, 1);
                                     isHit = 1;
                                     break;
                                 }
@@ -2814,7 +2815,7 @@ BOOL CCapturePlayer::IsInDelta() {
 }
 
 void CCapturePlayer::LeaveDelta() {
-    if (mContext->func_ov003_020d40cc() != 0) {
+    if (mContext->IsSinglePlay() != 0) {
         return;
     }
     mJoinPlayerIndex = 0xff;
@@ -2915,12 +2916,12 @@ s32 CCapturePlayer::HitPokemonInDelta() {
     s32 playerIndex;
     class CCaptureCommandManage *sendManage;
     ActorIterator iterator;
-    struct Unkov003_020d1578B command;
+    struct CaptureCommand command;
 
     hitCount = 0;
     hitBits = 0;
-    commandManage = data_ov003_0211e234;
-    iterator.Init((*&data_ov003_0211e22c));
+    commandManage = gCaptureCommandManage;
+    iterator.Init((*&gCapturePokemonManage));
     for (pokemon = CCapturePokemonManage::Next(&iterator); pokemon; pokemon = CCapturePokemonManage::Next(&iterator)) {
         isInside = pokemon->mUnk_1ea != 0;
         if (isInside != 0) {
@@ -2932,13 +2933,13 @@ s32 CCapturePlayer::HitPokemonInDelta() {
         }
     }
     playerIndex = mPlayerIndex;
-    command.mUnk_00 = playerIndex;
-    command.mUnk_04.mUnk_00_3[2] = hitBits;
-    command.mUnk_01 = 0x8a;
-    command.mUnk_04.mUnk_00_3[0] = 3;
+    command.mTarget = playerIndex;
+    command.mArgs.mUnk_00_3[2] = hitBits;
+    command.mCommand = 0x8a;
+    command.mArgs.mUnk_00_3[0] = 3;
     sendManage = commandManage;
-    command.mUnk_04.mUnk_00_3[3] = mPlayerManage->mUnk_20->mUnk_0c;
-    sendManage->func_v2(&command, 1);
+    command.mArgs.mUnk_00_3[3] = mPlayerManage->mUnk_20->mUnk_0c;
+    sendManage->StoreCommand(&command, 1);
     return hitCount;
 }
 
@@ -2947,7 +2948,7 @@ s32 CCapturePlayer::SetComboCount(s32 count) {
     s32 maxCombo;
 
     mStylerLine.mUnk_54 = 0x7fff;
-    if (mContext->func_ov003_020d40cc() != 0 && (mComboCount = count) > 0x63) {
+    if (mContext->IsSinglePlay() != 0 && (mComboCount = count) > 0x63) {
         mComboCount = 0x63;
     }
     comboCount = mComboCount;
@@ -2976,7 +2977,7 @@ void CCapturePlayer::PlayLinkEffect() {
 }
 
 s32 CCapturePlayer::ComputePartyAssistDamage(Unkov003_020eb170B *hit) {
-    return (u16) ((u16) mUnk_0e * ((gPokemonSkillTable.GetEntry(hit->mUnk_00))->mUnk_04 << 8) >> 0x10);
+    return (u16) ((u16) mPower * ((gPokemonSkillTable.GetEntry(hit->mUnk_00))->mUnk_04 << 8) >> 0x10);
 }
 
 s32 CCapturePlayer::ComputePartnerAssistDamage(Unkov003_020eb170B *hit) {
@@ -2997,7 +2998,7 @@ s32 CCapturePlayer::ComputePartnerAssistDamage(Unkov003_020eb170B *hit) {
     baseSkill = gPokemonSkillTable.FindEntry(skill->mUnk_06, skillLevel / 0xa * 0xa + 1);
     s32 powerBonus[7] = {0, 8, 15, 25, 40, 70, 70};
     chargeStep = hit->mUnk_02;
-    power = (u16) (powerBonus[chargeStep] + (mUnk_0e * 0xccd >> 0xc));
+    power = (u16) (powerBonus[chargeStep] + (mPower * 0xccd >> 0xc));
     if (entry->mUnk_1d != 0) {
         power = power + 0x14 << 0x10;
         power = power >> 0x10;
@@ -3049,7 +3050,7 @@ s32 CCapturePlayer::ComputeMultiPlayDamage(struct Unkov003_020eb170B *hit) {
 }
 
 s32 CCapturePlayer::ReduceDamage(s32 damage, s32 cutLevel) {
-    if ((this->mContext)->func_ov003_020d40cc() != 0) {
+    if ((this->mContext)->IsSinglePlay() != 0) {
         s32 cutTenths = damage;
         s32 cutRates[4] = {0, 20, 40, 50};
         if (cutLevel > 3) {
@@ -3083,7 +3084,7 @@ s32 CCapturePlayer::ReduceDamage(s32 damage, s32 cutLevel) {
 }
 
 BOOL CCapturePlayer::HasGauge() {
-    if (mKind != 0 && func_v2() != 0) {
+    if (mKind != 0 && GetGaugeValue() != 0) {
         return TRUE;
     }
     return FALSE;
@@ -3110,29 +3111,29 @@ s32 CCapturePlayer::ComputeCircleDamage(CCapturePokemon *pokemon, s32 hitKind, s
     s32 secondPower;
 
     damage = 0;
-    if (mContext->func_ov003_020d40cc()) {
+    if (mContext->IsSinglePlay()) {
         context = mContext;
-        if ((context->mUnk_2d & 1) == 0) {
+        if ((context->mScriptedMode & 1) == 0) {
             switch (mStylerLine.mUnk_48) {
                 case 0:
-                    power = mUnk_0e;
+                    power = mPower;
                     break;
                 case 1:
-                    power = mUnk_0e << 1;
+                    power = mPower << 1;
                     break;
                 case 2:
-                    basePower = mUnk_0e;
+                    basePower = mPower;
                     power = basePower + (basePower << 1);
                     break;
                 case 3:
-                    power = mUnk_0e << 1;
+                    power = mPower << 1;
                     break;
                 default:
-                    power = mUnk_0e;
+                    power = mPower;
                     break;
             }
-            gauge = func_v2();
-            if (gauge * 0x64 / func_v4() <= 0xf) {
+            gauge = GetGaugeValue();
+            if (gauge * 0x64 / GetGaugeMax() <= 0xf) {
                 boostLevel = mLowGaugeUpgrade;
                 if (boostLevel == 1) {
                     product = power * 0x78;
@@ -3144,19 +3145,19 @@ s32 CCapturePlayer::ComputeCircleDamage(CCapturePokemon *pokemon, s32 hitKind, s
                 }
             }
         } else {
-            power = context->mUnk_be;
+            power = context->mScriptedLinePower;
             if (mStylerLine.mUnk_48 == 1) {
                 power <<= 1;
             }
         }
         damage = power * gComboDamageRates[mComboCount] >> 0xc;
     } else {
-        ownPower = mUnk_0e;
+        ownPower = mPower;
         switch (hitKind) {
             case 0:
                 damage = ownPower;
-                gaugeNow = func_v2();
-                if (gaugeNow * 0x64 / func_v4() <= 0xf) {
+                gaugeNow = GetGaugeValue();
+                if (gaugeNow * 0x64 / GetGaugeMax() <= 0xf) {
                     damage += mLowGaugeUpgrade;
                 }
                 break;
@@ -3177,7 +3178,7 @@ s32 CCapturePlayer::ComputeCircleDamage(CCapturePokemon *pokemon, s32 hitKind, s
                         }
                     }
                     if (other) {
-                        otherPower = other->mUnk_0e;
+                        otherPower = other->mPower;
                         if (ownPower < otherPower) {
                             ownPower = otherPower;
                         }
@@ -3202,7 +3203,7 @@ s32 CCapturePlayer::ComputeCircleDamage(CCapturePokemon *pokemon, s32 hitKind, s
                         }
                     }
                     if (second) {
-                        secondPower = second->mUnk_0e;
+                        secondPower = second->mPower;
                         if (ownPower < secondPower) {
                             ownPower = secondPower;
                         }

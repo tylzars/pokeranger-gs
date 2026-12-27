@@ -18,9 +18,9 @@ public:
     virtual ~CSkyCaptureContext() {}
     virtual void Init(struct Unk01ff8050B **a1);
     virtual void Term();
-    virtual void func_v5(s32 a1);
-    virtual void func_v8();
-    virtual void func_v10();
+    virtual void Update(s32 a1);
+    virtual void Draw();
+    virtual void InitManagers();
     void func_ov003_02117324();
     void func_ov003_021173fc();
     void func_ov003_02117150();

@@ -78,27 +78,27 @@ typedef s32 (*FN)(...);
 void CCapturePokemon::func_ov003_020f508c(s32 a1) {
     class CCaptureCommandManage *v1;
     s32 v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
-    v1 = data_ov003_0211e234;
+    v1 = gCaptureCommandManage;
     v2 = mUnk_08;
-    sp0.mUnk_04.mUnk_00_2[3] = a1;
-    sp0.mUnk_00 = v2;
-    sp0.mUnk_01 = 4;
-    v1->func_v2(&sp0, 1);
+    sp0.mArgs.mUnk_00_2[3] = a1;
+    sp0.mTarget = v2;
+    sp0.mCommand = 4;
+    v1->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f50d0(s32 a1) {
     class CCaptureCommandManage *v1;
     s32 v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
-    v1 = data_ov003_0211e234;
+    v1 = gCaptureCommandManage;
     v2 = mUnk_08;
-    sp0.mUnk_04.mUnk_00_2[0] = a1;
-    sp0.mUnk_00 = v2;
-    sp0.mUnk_01 = 5;
-    v1->func_v2(&sp0, 1);
+    sp0.mArgs.mUnk_00_2[0] = a1;
+    sp0.mTarget = v2;
+    sp0.mCommand = 5;
+    v1->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f5114(s32 a1) {
@@ -111,11 +111,11 @@ void CCapturePokemon::func_ov003_020f5114(s32 a1) {
     s32 v7;
     s32 v9;
     Vec2 sp8;
-    struct Unkov003_020d1578B sp10;
+    struct CaptureCommand sp10;
 
     v1 = mUnk_248;
     v2 = a1;
-    v3 = data_ov003_0211e234;
+    v3 = gCaptureCommandManage;
     if (mUnk_1e8 != 2) {
         v4 = v1->mUnk_04;
     } else {
@@ -124,8 +124,8 @@ void CCapturePokemon::func_ov003_020f5114(s32 a1) {
     }
     v5 = mUnk_08;
     v6 = (mUnk_213 & 2) != 0;
-    sp10.mUnk_00 = v5;
-    sp10.mUnk_01 = 6;
+    sp10.mTarget = v5;
+    sp10.mCommand = 6;
     v4 >>= v6;
     v7 = v4;
     if (sp8.func_ov003_020f4d64(GetPosition(), v1, v2, v7, mUnk_213 & 0x80) == 0) {
@@ -139,10 +139,10 @@ void CCapturePokemon::func_ov003_020f5114(s32 a1) {
         } while (sp8.func_ov003_020f4d64(GetPosition(), v1, v2, v7, mUnk_213 & 0x80) == 0);
     }
     v9 = sp8.mY;
-    sp10.mUnk_04.mUnk_00_2[0] = sp8.mX;
-    sp10.mUnk_04.mUnk_00_2[1] = v9;
-    sp10.mUnk_04.mUnk_00_2[3] = v2;
-    v3->func_v2(&sp10, 1);
+    sp10.mArgs.mUnk_00_2[0] = sp8.mX;
+    sp10.mArgs.mUnk_00_2[1] = v9;
+    sp10.mArgs.mUnk_00_2[3] = v2;
+    v3->StoreCommand(&sp10, 1);
 }
 
 #pragma opt_common_subs off
@@ -156,12 +156,12 @@ void CCapturePokemon::func_ov003_020f5278(s32 a1, s32 a2) {
     Vec2 *v8;
     s32 v9;
     Vec2 sp8;
-    struct Unkov003_020d1578B sp10;
+    struct CaptureCommand sp10;
 
     v1 = mUnk_248;
-    sp10.mUnk_00 = mUnk_08;
-    sp10.mUnk_01 = 6;
-    v3 = data_ov003_0211e234;
+    sp10.mTarget = mUnk_08;
+    sp10.mCommand = 6;
+    v3 = gCaptureCommandManage;
     v2 = a2;
     v6 = (mUnk_213 & 2) != 0;
     a1 >>= v6;
@@ -178,10 +178,10 @@ void CCapturePokemon::func_ov003_020f5278(s32 a1, s32 a2) {
         } while (sp8.func_ov003_020f4d64(GetPosition(), v1, v2, v7, mUnk_213 & 0x80) == 0);
     }
     v9 = sp8.mY;
-    sp10.mUnk_04.mUnk_00_2[0] = sp8.mX;
-    sp10.mUnk_04.mUnk_00_2[1] = v9;
-    sp10.mUnk_04.mUnk_00_2[3] = v2;
-    v3->func_v2(&sp10, 1);
+    sp10.mArgs.mUnk_00_2[0] = sp8.mX;
+    sp10.mArgs.mUnk_00_2[1] = v9;
+    sp10.mArgs.mUnk_00_2[3] = v2;
+    v3->StoreCommand(&sp10, 1);
 }
 #pragma opt_common_subs reset
 
@@ -193,30 +193,30 @@ void CCapturePokemon::func_ov003_020f53b8(s32 a1, u16 a2) {
     s32 v5;
     s32 v6;
     s32 v7;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
-    v1 = data_ov003_0211e234;
+    v1 = gCaptureCommandManage;
     v2 = mUnk_248;
     v3 = mUnk_1e8 == 2 ? v2->mUnk_08 : v2->mUnk_04;
     s32 t = v3 >> ((mUnk_213 & 2) != 0);
     s32 idx = a2 >> 4 << 1;
-    sp0.mUnk_00 = mUnk_08;
-    sp0.mUnk_01 = 6;
+    sp0.mTarget = mUnk_08;
+    sp0.mCommand = 6;
     v5 = FX_SinCosTable_[idx + 1];
     v6 = MUL_FIXED12_ROUNDED(v5, t * a1) + GetPosition()->mX >> 0xc;
     v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[idx], t * a1) + GetPosition()->mY >> 0xc;
-    sp0.mUnk_04.mUnk_00_2[0] = v6;
-    sp0.mUnk_04.mUnk_00_2[3] = a1;
-    sp0.mUnk_04.mUnk_00_2[1] = v7;
-    v1->func_v2(&sp0, 1);
+    sp0.mArgs.mUnk_00_2[0] = v6;
+    sp0.mArgs.mUnk_00_2[3] = a1;
+    sp0.mArgs.mUnk_00_2[1] = v7;
+    v1->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f54c8(s32 a1, s32 a2) {
-    class CCaptureCommandManage *v2 = data_ov003_0211e234;
+    class CCaptureCommandManage *v2 = gCaptureCommandManage;
     struct Unkov003_020f26f4B *v3 = mUnk_248;
     s16 v15;
     Vec2 sp0;
-    struct Unkov003_020d1578B sp8;
+    struct CaptureCommand sp8;
 
     if (a1 == GetPosition()->mX) {
         if (a2 == GetPosition()->mY) {
@@ -225,10 +225,10 @@ void CCapturePokemon::func_ov003_020f54c8(s32 a1, s32 a2) {
     }
     s32 v6 = mUnk_1e8 == 2 ? v3->mUnk_08 : v3->mUnk_04;
     s32 v10 = (mUnk_213 & 2) != 0;
-    sp8.mUnk_00 = mUnk_08;
-    sp8.mUnk_01 = 6;
-    sp8.mUnk_04.mUnk_00_2[0] = a1 >> 0xc;
-    sp8.mUnk_04.mUnk_00_2[1] = a2 >> 0xc;
+    sp8.mTarget = mUnk_08;
+    sp8.mCommand = 6;
+    sp8.mArgs.mUnk_00_2[0] = a1 >> 0xc;
+    sp8.mArgs.mUnk_00_2[1] = a2 >> 0xc;
     s32 v11 = v6 >> v10;
     s32 v12 = GetPosition()->mX - a1;
     if (v12 < 0) {
@@ -244,8 +244,8 @@ void CCapturePokemon::func_ov003_020f54c8(s32 a1, s32 a2) {
     if (v15 == 0) {
         v15 = 1;
     }
-    sp8.mUnk_04.mUnk_00_2[3] = v15;
-    v2->func_v2(&sp8, 1);
+    sp8.mArgs.mUnk_00_2[3] = v15;
+    v2->StoreCommand(&sp8, 1);
 }
 
 void CCapturePokemon::func_ov003_020f5604(s32 a1, s32 a2, s32 a3) {
@@ -256,13 +256,13 @@ void CCapturePokemon::func_ov003_020f5604(s32 a1, s32 a2, s32 a3) {
     s32 v6;
     s32 v7;
     Vec2 sp0;
-    struct Unkov003_020d1578B sp8;
+    struct CaptureCommand sp8;
 
-    sp8.mUnk_00 = mUnk_08;
-    sp8.mUnk_01 = 6;
-    sp8.mUnk_04.mUnk_00_2[0] = a1 >> 0xc;
-    sp8.mUnk_04.mUnk_00_2[1] = a2 >> 0xc;
-    v1 = data_ov003_0211e234;
+    sp8.mTarget = mUnk_08;
+    sp8.mCommand = 6;
+    sp8.mArgs.mUnk_00_2[0] = a1 >> 0xc;
+    sp8.mArgs.mUnk_00_2[1] = a2 >> 0xc;
+    v1 = gCaptureCommandManage;
     v3 = (mUnk_213 & 2) != 0;
     v4 = a3 >> v3;
     v5 = GetPosition()->mX - a1;
@@ -276,24 +276,24 @@ void CCapturePokemon::func_ov003_020f5604(s32 a1, s32 a2, s32 a3) {
     }
     sp0.mY = v6;
     v7 = FX_Sqrt(sp0.LengthSquared());
-    sp8.mUnk_04.mUnk_00_2[3] = (s32) ((((s64) v7 * 0x1000) / v4)) >> 0xc;
-    v1->func_v2(&sp8, 1);
+    sp8.mArgs.mUnk_00_2[3] = (s32) ((((s64) v7 * 0x1000) / v4)) >> 0xc;
+    v1->StoreCommand(&sp8, 1);
 }
 
 void CCapturePokemon::func_ov003_020f56e8(s32 a1, u16 a2, s32 a3, s32 a4) {
     s32 v1;
     class CCaptureCommandManage *v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
     v1 = mUnk_08;
-    sp0.mUnk_04.mUnk_00_2[0] = a1;
-    sp0.mUnk_04.mUnk_00_2[1] = a2;
-    v2 = data_ov003_0211e234;
-    sp0.mUnk_00 = v1;
-    sp0.mUnk_01 = 9;
-    sp0.mUnk_04.mUnk_00_2[3] = a4;
-    sp0.mUnk_04.mUnk_00_2[2] = a3;
-    v2->func_v2(&sp0, 1);
+    sp0.mArgs.mUnk_00_2[0] = a1;
+    sp0.mArgs.mUnk_00_2[1] = a2;
+    v2 = gCaptureCommandManage;
+    sp0.mTarget = v1;
+    sp0.mCommand = 9;
+    sp0.mArgs.mUnk_00_2[3] = a4;
+    sp0.mArgs.mUnk_00_2[2] = a3;
+    v2->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f573c(s32 a1, s16 a2) {
@@ -307,11 +307,11 @@ void CCapturePokemon::func_ov003_020f573c(s32 a1, s16 a2) {
     Vec2 *v8;
     s32 v9;
     Vec2 sp8;
-    struct Unkov003_020d1578B sp10;
+    struct CaptureCommand sp10;
 
     v1 = mUnk_248;
     v2 = a1;
-    v3 = data_ov003_0211e234;
+    v3 = gCaptureCommandManage;
     if (mUnk_1e8 != 2) {
         v4 = v1->mUnk_04;
     } else {
@@ -320,8 +320,8 @@ void CCapturePokemon::func_ov003_020f573c(s32 a1, s16 a2) {
     }
     v5 = mUnk_08;
     v6 = (mUnk_213 & 2) != 0;
-    sp10.mUnk_00 = v5;
-    sp10.mUnk_01 = 7;
+    sp10.mTarget = v5;
+    sp10.mCommand = 7;
     v7 = v4 >> v6;
     if (sp8.func_ov003_020f4d64(GetPosition(), v1, v2, v7, mUnk_213 & 0x80) == 0) {
         v8 = &sp8;
@@ -335,11 +335,11 @@ void CCapturePokemon::func_ov003_020f573c(s32 a1, s16 a2) {
         } while (sp8.func_ov003_020f4d64(GetPosition(), v1, v2, v7, mUnk_213 & 0x80) == 0);
     }
     v9 = sp8.mY;
-    sp10.mUnk_04.mUnk_00_2[0] = sp8.mX;
-    sp10.mUnk_04.mUnk_00_2[1] = v9;
-    sp10.mUnk_04.mUnk_00_2[3] = v2;
-    sp10.mUnk_04.mUnk_00_2[2] = a2;
-    v3->func_v2(&sp10, 1);
+    sp10.mArgs.mUnk_00_2[0] = sp8.mX;
+    sp10.mArgs.mUnk_00_2[1] = v9;
+    sp10.mArgs.mUnk_00_2[3] = v2;
+    sp10.mArgs.mUnk_00_2[2] = a2;
+    v3->StoreCommand(&sp10, 1);
 }
 
 #pragma opt_common_subs off
@@ -353,12 +353,12 @@ void CCapturePokemon::func_ov003_020f58a8(s32 a1, s32 a2, s16 a3) {
     Vec2 *v8;
     s32 v9;
     Vec2 sp8;
-    struct Unkov003_020d1578B sp10;
+    struct CaptureCommand sp10;
 
     v1 = mUnk_248;
-    sp10.mUnk_00 = mUnk_08;
-    sp10.mUnk_01 = 7;
-    v3 = data_ov003_0211e234;
+    sp10.mTarget = mUnk_08;
+    sp10.mCommand = 7;
+    v3 = gCaptureCommandManage;
     v2 = a2;
     v6 = (mUnk_213 & 2) != 0;
     a1 >>= v6;
@@ -375,11 +375,11 @@ void CCapturePokemon::func_ov003_020f58a8(s32 a1, s32 a2, s16 a3) {
         } while (sp8.func_ov003_020f4d64(GetPosition(), v1, v2, v7, mUnk_213 & 0x80) == 0);
     }
     v9 = sp8.mY;
-    sp10.mUnk_04.mUnk_00_2[0] = sp8.mX;
-    sp10.mUnk_04.mUnk_00_2[1] = v9;
-    sp10.mUnk_04.mUnk_00_2[3] = v2;
-    sp10.mUnk_04.mUnk_00_2[2] = a3;
-    v3->func_v2(&sp10, 1);
+    sp10.mArgs.mUnk_00_2[0] = sp8.mX;
+    sp10.mArgs.mUnk_00_2[1] = v9;
+    sp10.mArgs.mUnk_00_2[3] = v2;
+    sp10.mArgs.mUnk_00_2[2] = a3;
+    v3->StoreCommand(&sp10, 1);
 }
 #pragma opt_common_subs reset
 
@@ -388,23 +388,23 @@ void CCapturePokemon::func_ov003_020f59f0(s32 a1, u16 a2, s16 a3) {
     s32 v5;
     s32 v6;
     s32 v7;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
-    v1 = data_ov003_0211e234;
+    v1 = gCaptureCommandManage;
     struct Unkov003_020f26f4B *v2 = mUnk_248;
     s32 v3 = mUnk_1e8 == 2 ? v2->mUnk_08 : v2->mUnk_04;
     s32 t = v3 >> ((mUnk_213 & 2) != 0);
     s32 idx = a2 >> 4 << 1;
-    sp0.mUnk_00 = mUnk_08;
-    sp0.mUnk_01 = 7;
+    sp0.mTarget = mUnk_08;
+    sp0.mCommand = 7;
     v5 = FX_SinCosTable_[idx + 1];
     v6 = MUL_FIXED12_ROUNDED(v5, t * a1) + GetPosition()->mX >> 0xc;
     v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[idx], t * a1) + GetPosition()->mY >> 0xc;
-    sp0.mUnk_04.mUnk_00_2[0] = v6;
-    sp0.mUnk_04.mUnk_00_2[3] = a1;
-    sp0.mUnk_04.mUnk_00_2[1] = v7;
-    sp0.mUnk_04.mUnk_00_2[2] = a3;
-    v1->func_v2(&sp0, 1);
+    sp0.mArgs.mUnk_00_2[0] = v6;
+    sp0.mArgs.mUnk_00_2[3] = a1;
+    sp0.mArgs.mUnk_00_2[1] = v7;
+    sp0.mArgs.mUnk_00_2[2] = a3;
+    v1->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f5b08(s32 a1, u16 a2, s32 a3, s16 a4) {
@@ -412,29 +412,29 @@ void CCapturePokemon::func_ov003_020f5b08(s32 a1, u16 a2, s32 a3, s16 a4) {
     s32 v5;
     s32 v6;
     s32 v7;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
-    v1 = data_ov003_0211e234;
+    v1 = gCaptureCommandManage;
     s32 t = a3 >> ((mUnk_213 & 2) != 0);
     s32 idx = a2 >> 4 << 1;
-    sp0.mUnk_00 = mUnk_08;
-    sp0.mUnk_01 = 7;
+    sp0.mTarget = mUnk_08;
+    sp0.mCommand = 7;
     v5 = FX_SinCosTable_[idx + 1];
     v6 = MUL_FIXED12_ROUNDED(v5, t * a1) + GetPosition()->mX >> 0xc;
     v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[idx], t * a1) + GetPosition()->mY >> 0xc;
-    sp0.mUnk_04.mUnk_00_2[0] = v6;
-    sp0.mUnk_04.mUnk_00_2[3] = a1;
-    sp0.mUnk_04.mUnk_00_2[1] = v7;
-    sp0.mUnk_04.mUnk_00_2[2] = a4;
-    v1->func_v2(&sp0, 1);
+    sp0.mArgs.mUnk_00_2[0] = v6;
+    sp0.mArgs.mUnk_00_2[3] = a1;
+    sp0.mArgs.mUnk_00_2[1] = v7;
+    sp0.mArgs.mUnk_00_2[2] = a4;
+    v1->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f5c08(s32 a1, s32 a2, s16 a3) {
-    class CCaptureCommandManage *v2 = data_ov003_0211e234;
+    class CCaptureCommandManage *v2 = gCaptureCommandManage;
     struct Unkov003_020f26f4B *v3 = mUnk_248;
     s16 v15;
     Vec2 sp0;
-    struct Unkov003_020d1578B sp8;
+    struct CaptureCommand sp8;
 
     if (a1 == GetPosition()->mX) {
         if (a2 == GetPosition()->mY) {
@@ -443,10 +443,10 @@ void CCapturePokemon::func_ov003_020f5c08(s32 a1, s32 a2, s16 a3) {
     }
     s32 v6 = mUnk_1e8 == 2 ? v3->mUnk_08 : v3->mUnk_04;
     s32 v10 = (mUnk_213 & 2) != 0;
-    sp8.mUnk_00 = mUnk_08;
-    sp8.mUnk_01 = 7;
-    sp8.mUnk_04.mUnk_00_2[0] = a1 >> 0xc;
-    sp8.mUnk_04.mUnk_00_2[1] = a2 >> 0xc;
+    sp8.mTarget = mUnk_08;
+    sp8.mCommand = 7;
+    sp8.mArgs.mUnk_00_2[0] = a1 >> 0xc;
+    sp8.mArgs.mUnk_00_2[1] = a2 >> 0xc;
     s32 v11 = v6 >> v10;
     s32 v12 = GetPosition()->mX - a1;
     if (v12 < 0) {
@@ -462,9 +462,9 @@ void CCapturePokemon::func_ov003_020f5c08(s32 a1, s32 a2, s16 a3) {
     if (v15 == 0) {
         v15 = 1;
     }
-    sp8.mUnk_04.mUnk_00_2[3] = v15;
-    sp8.mUnk_04.mUnk_00_2[2] = a3;
-    v2->func_v2(&sp8, 1);
+    sp8.mArgs.mUnk_00_2[3] = v15;
+    sp8.mArgs.mUnk_00_2[2] = a3;
+    v2->StoreCommand(&sp8, 1);
 }
 
 void CCapturePokemon::func_ov003_020f5d4c(s32 a1, s32 a2, s32 a3, s16 a4) {
@@ -475,13 +475,13 @@ void CCapturePokemon::func_ov003_020f5d4c(s32 a1, s32 a2, s32 a3, s16 a4) {
     s32 v6;
     s32 v7;
     Vec2 sp0;
-    struct Unkov003_020d1578B sp8;
+    struct CaptureCommand sp8;
 
-    sp8.mUnk_00 = mUnk_08;
-    sp8.mUnk_01 = 7;
-    sp8.mUnk_04.mUnk_00_2[0] = a1 >> 0xc;
-    sp8.mUnk_04.mUnk_00_2[1] = a2 >> 0xc;
-    v1 = data_ov003_0211e234;
+    sp8.mTarget = mUnk_08;
+    sp8.mCommand = 7;
+    sp8.mArgs.mUnk_00_2[0] = a1 >> 0xc;
+    sp8.mArgs.mUnk_00_2[1] = a2 >> 0xc;
+    v1 = gCaptureCommandManage;
     v3 = (mUnk_213 & 2) != 0;
     v4 = a3 >> v3;
     v5 = GetPosition()->mX - a1;
@@ -495,9 +495,9 @@ void CCapturePokemon::func_ov003_020f5d4c(s32 a1, s32 a2, s32 a3, s16 a4) {
     }
     sp0.mY = v6;
     v7 = FX_Sqrt(sp0.LengthSquared());
-    sp8.mUnk_04.mUnk_00_2[3] = (s32) ((((s64) v7 * 0x1000) / v4)) >> 0xc;
-    sp8.mUnk_04.mUnk_00_2[2] = a4;
-    v1->func_v2(&sp8, 1);
+    sp8.mArgs.mUnk_00_2[3] = (s32) ((((s64) v7 * 0x1000) / v4)) >> 0xc;
+    sp8.mArgs.mUnk_00_2[2] = a4;
+    v1->StoreCommand(&sp8, 1);
 }
 
 void CCapturePokemon::func_ov003_020f5e38(s32 a1, s32 a2) {
@@ -511,11 +511,11 @@ void CCapturePokemon::func_ov003_020f5e38(s32 a1, s32 a2) {
     Vec2 *v8;
     s32 v9;
     Vec2 sp8;
-    struct Unkov003_020d1578B sp10;
+    struct CaptureCommand sp10;
 
     v1 = mUnk_248;
     v2 = a1;
-    v3 = data_ov003_0211e234;
+    v3 = gCaptureCommandManage;
     if (mUnk_1e8 != 2) {
         v4 = v1->mUnk_04;
     } else {
@@ -524,8 +524,8 @@ void CCapturePokemon::func_ov003_020f5e38(s32 a1, s32 a2) {
     }
     v5 = mUnk_08;
     v6 = (mUnk_213 & 2) != 0;
-    sp10.mUnk_00 = v5;
-    sp10.mUnk_01 = 0xa;
+    sp10.mTarget = v5;
+    sp10.mCommand = 0xa;
     v7 = v4 >> v6;
     if (sp8.func_ov003_020f4d64(GetPosition(), v1, v2, v7, mUnk_213 & 0x80) == 0) {
         v8 = &sp8;
@@ -539,11 +539,11 @@ void CCapturePokemon::func_ov003_020f5e38(s32 a1, s32 a2) {
         } while (sp8.func_ov003_020f4d64(GetPosition(), v1, v2, v7, mUnk_213 & 0x80) == 0);
     }
     v9 = sp8.mY;
-    sp10.mUnk_04.mUnk_00_2[0] = sp8.mX;
-    sp10.mUnk_04.mUnk_00_2[1] = v9;
-    sp10.mUnk_04.mUnk_00_2[3] = v2;
-    sp10.mUnk_04.mUnk_00_2[2] = a2;
-    v3->func_v2(&sp10, 1);
+    sp10.mArgs.mUnk_00_2[0] = sp8.mX;
+    sp10.mArgs.mUnk_00_2[1] = v9;
+    sp10.mArgs.mUnk_00_2[3] = v2;
+    sp10.mArgs.mUnk_00_2[2] = a2;
+    v3->StoreCommand(&sp10, 1);
 }
 
 void CCapturePokemon::func_ov003_020f5fa4(s32 a1, u16 a2, s32 a3) {
@@ -551,31 +551,31 @@ void CCapturePokemon::func_ov003_020f5fa4(s32 a1, u16 a2, s32 a3) {
     s32 v5;
     s32 v6;
     s32 v7;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
-    v1 = data_ov003_0211e234;
+    v1 = gCaptureCommandManage;
     struct Unkov003_020f26f4B *v2 = mUnk_248;
     s32 v3 = mUnk_1e8 == 2 ? v2->mUnk_08 : v2->mUnk_04;
     s32 t = v3 >> ((mUnk_213 & 2) != 0);
     s32 idx = a2 >> 4 << 1;
-    sp0.mUnk_00 = mUnk_08;
-    sp0.mUnk_01 = 0xa;
+    sp0.mTarget = mUnk_08;
+    sp0.mCommand = 0xa;
     v5 = FX_SinCosTable_[idx + 1];
     v6 = MUL_FIXED12_ROUNDED(v5, t * a1) + GetPosition()->mX >> 0xc;
     v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[idx], t * a1) + GetPosition()->mY >> 0xc;
-    sp0.mUnk_04.mUnk_00_2[0] = v6;
-    sp0.mUnk_04.mUnk_00_2[3] = a1;
-    sp0.mUnk_04.mUnk_00_2[1] = v7;
-    sp0.mUnk_04.mUnk_00_2[2] = a3;
-    v1->func_v2(&sp0, 1);
+    sp0.mArgs.mUnk_00_2[0] = v6;
+    sp0.mArgs.mUnk_00_2[3] = a1;
+    sp0.mArgs.mUnk_00_2[1] = v7;
+    sp0.mArgs.mUnk_00_2[2] = a3;
+    v1->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f60bc(s32 a1, s32 a2, s32 a3) {
-    class CCaptureCommandManage *v2 = data_ov003_0211e234;
+    class CCaptureCommandManage *v2 = gCaptureCommandManage;
     struct Unkov003_020f26f4B *v3 = mUnk_248;
     s16 v15;
     Vec2 sp0;
-    struct Unkov003_020d1578B sp8;
+    struct CaptureCommand sp8;
 
     if (a1 == GetPosition()->mX) {
         if (a2 == GetPosition()->mY) {
@@ -584,10 +584,10 @@ void CCapturePokemon::func_ov003_020f60bc(s32 a1, s32 a2, s32 a3) {
     }
     s32 v6 = mUnk_1e8 == 2 ? v3->mUnk_08 : v3->mUnk_04;
     s32 v10 = (mUnk_213 & 2) != 0;
-    sp8.mUnk_00 = mUnk_08;
-    sp8.mUnk_01 = 0xa;
-    sp8.mUnk_04.mUnk_00_2[0] = a1 >> 0xc;
-    sp8.mUnk_04.mUnk_00_2[1] = a2 >> 0xc;
+    sp8.mTarget = mUnk_08;
+    sp8.mCommand = 0xa;
+    sp8.mArgs.mUnk_00_2[0] = a1 >> 0xc;
+    sp8.mArgs.mUnk_00_2[1] = a2 >> 0xc;
     s32 v11 = v6 >> v10;
     s32 v12 = GetPosition()->mX - a1;
     if (v12 < 0) {
@@ -603,57 +603,57 @@ void CCapturePokemon::func_ov003_020f60bc(s32 a1, s32 a2, s32 a3) {
     if (v15 == 0) {
         v15 = 1;
     }
-    sp8.mUnk_04.mUnk_00_2[3] = v15;
-    sp8.mUnk_04.mUnk_00_2[2] = a3;
-    v2->func_v2(&sp8, 1);
+    sp8.mArgs.mUnk_00_2[3] = v15;
+    sp8.mArgs.mUnk_00_2[2] = a3;
+    v2->StoreCommand(&sp8, 1);
 }
 
 void CCapturePokemon::func_ov003_020f6200(s32 a1, s32 a2) {
     s32 v1;
     class CCaptureCommandManage *v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
     if (mUnk_21b == 2) {
         func_ov003_020f68bc(a1, a2);
         return;
     }
     v1 = mUnk_08;
-    v2 = data_ov003_0211e234;
-    sp0.mUnk_00 = v1;
-    sp0.mUnk_01 = 0xb;
-    sp0.mUnk_04.mUnk_00_2[0] = a1 >> 0xc;
-    sp0.mUnk_04.mUnk_00_2[1] = a2 >> 0xc;
-    sp0.mUnk_04.mUnk_00_2[3] = 0x1e;
-    v2->func_v2(&sp0, 1);
+    v2 = gCaptureCommandManage;
+    sp0.mTarget = v1;
+    sp0.mCommand = 0xb;
+    sp0.mArgs.mUnk_00_2[0] = a1 >> 0xc;
+    sp0.mArgs.mUnk_00_2[1] = a2 >> 0xc;
+    sp0.mArgs.mUnk_00_2[3] = 0x1e;
+    v2->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f6270(s16 a1, s32 a2) {
     s32 v1;
     class CCaptureCommandManage *v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
     v1 = mUnk_08;
-    sp0.mUnk_04.mUnk_00_2[3] = a2;
-    sp0.mUnk_04.mUnk_00_2[2] = a1;
-    v2 = data_ov003_0211e234;
-    sp0.mUnk_00 = v1;
-    sp0.mUnk_01 = 0xc;
-    v2->func_v2(&sp0, 1);
+    sp0.mArgs.mUnk_00_2[3] = a2;
+    sp0.mArgs.mUnk_00_2[2] = a1;
+    v2 = gCaptureCommandManage;
+    sp0.mTarget = v1;
+    sp0.mCommand = 0xc;
+    v2->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f62b8() {
     struct Unkov003_020f26f4B *v1;
     s32 v2;
     class CCaptureCommandManage *v3;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
     v1 = mUnk_248;
     v2 = mUnk_08;
-    sp0.mUnk_01 = 0xd;
-    sp0.mUnk_00 = v2;
-    v3 = data_ov003_0211e234;
-    sp0.mUnk_04.mUnk_00_2[1] = v1->mUnk_20[0];
-    v3->func_v2(&sp0, 1);
+    sp0.mCommand = 0xd;
+    sp0.mTarget = v2;
+    v3 = gCaptureCommandManage;
+    sp0.mArgs.mUnk_00_2[1] = v1->mUnk_20[0];
+    v3->StoreCommand(&sp0, 1);
 }
 
 static inline u16 rand020f6304(s32 n) {
@@ -672,10 +672,10 @@ void CCapturePokemon::func_ov003_020f6304(s32 a1, s32 a2) {
     u32 v7;
     u32 v8;
     u32 v9;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
     v1 = &mUnk_250[a1];
-    v2 = data_ov003_0211e234;
+    v2 = gCaptureCommandManage;
     v3 = func_ov003_020f4cf0(GetPosition());
     v4 = mFacingAngle;
     switch (v3) {
@@ -692,14 +692,14 @@ void CCapturePokemon::func_ov003_020f6304(s32 a1, s32 a2) {
             v4 = dir020f6304(0x8000);
             break;
     }
-    sp0.mUnk_00 = mUnk_08;
-    sp0.mUnk_01 = 0xe;
-    sp0.mUnk_04.mUnk_00_3[4] = a1;
-    sp0.mUnk_04.mUnk_00_2[1] = v1->mUnk_04;
-    sp0.mUnk_04.mUnk_00_2[0] = v4;
-    sp0.mUnk_04.mUnk_00_3[5] = MATH_Rand16_i(&gRandContext, 0x100);
-    sp0.mUnk_04.mUnk_00_3[6] = a2;
-    v2->func_v2(&sp0, 1);
+    sp0.mTarget = mUnk_08;
+    sp0.mCommand = 0xe;
+    sp0.mArgs.mUnk_00_3[4] = a1;
+    sp0.mArgs.mUnk_00_2[1] = v1->mUnk_04;
+    sp0.mArgs.mUnk_00_2[0] = v4;
+    sp0.mArgs.mUnk_00_3[5] = MATH_Rand16_i(&gRandContext, 0x100);
+    sp0.mArgs.mUnk_00_3[6] = a2;
+    v2->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f6498(s32 a1, s32 a2) {
@@ -708,58 +708,58 @@ void CCapturePokemon::func_ov003_020f6498(s32 a1, s32 a2) {
     s32 v3;
     u32 v4;
     class CCaptureCommandManage *v5;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
     v1 = mFacingAngle;
     v2 = mUnk_08;
-    sp0.mUnk_04.mUnk_00_3[4] = a1;
-    sp0.mUnk_01 = 0xe;
-    sp0.mUnk_00 = v2;
+    sp0.mArgs.mUnk_00_3[4] = a1;
+    sp0.mCommand = 0xe;
+    sp0.mTarget = v2;
     v3 = gRandContext.mValue;
-    sp0.mUnk_04.mUnk_00_2[1] = mUnk_250[a1].mUnk_04;
-    sp0.mUnk_04.mUnk_00_2[0] = v1;
+    sp0.mArgs.mUnk_00_2[1] = mUnk_250[a1].mUnk_04;
+    sp0.mArgs.mUnk_00_2[0] = v1;
     v4 = gRandContext.mMultiplier * v3 + gRandContext.mIncrement;
-    sp0.mUnk_04.mUnk_00_3[6] = a2;
+    sp0.mArgs.mUnk_00_3[6] = a2;
     gRandContext.mValue = v4;
-    v5 = data_ov003_0211e234;
-    sp0.mUnk_04.mUnk_00_3[5] = (v4 >> 0x10) * 0x100 >> 0x10;
-    v5->func_v2(&sp0, 1);
+    v5 = gCaptureCommandManage;
+    sp0.mArgs.mUnk_00_3[5] = (v4 >> 0x10) * 0x100 >> 0x10;
+    v5->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f6528() {
     UnkStruct_020edb9cD *v1;
     class CCaptureCommandManage *v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
     v1 = &mUnk_250[mUnk_6e8];
-    sp0.mUnk_00 = mUnk_08;
-    v2 = data_ov003_0211e234;
-    sp0.mUnk_04.mUnk_00_2[3] = v1->mUnk_06;
+    sp0.mTarget = mUnk_08;
+    v2 = gCaptureCommandManage;
+    sp0.mArgs.mUnk_00_2[3] = v1->mUnk_06;
     if ((mUnk_213 & 8) != 0) {
-        sp0.mUnk_01 = 0x10;
+        sp0.mCommand = 0x10;
     } else {
-        sp0.mUnk_01 = 0x11;
+        sp0.mCommand = 0x11;
     }
-    v2->func_v2(&sp0, 1);
+    v2->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f6594(s32 a1, s32 a2) {
     UnkStruct_020edb9cD *v1;
     class CCaptureCommandManage *v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
     v1 = &mUnk_250[mUnk_6e8];
-    sp0.mUnk_00 = mUnk_08;
-    sp0.mUnk_04.mUnk_00_2[3] = v1->mUnk_06;
-    sp0.mUnk_04.mUnk_00_2[0] = a1 >> 0xc;
-    sp0.mUnk_04.mUnk_00_2[1] = a2 >> 0xc;
-    v2 = data_ov003_0211e234;
+    sp0.mTarget = mUnk_08;
+    sp0.mArgs.mUnk_00_2[3] = v1->mUnk_06;
+    sp0.mArgs.mUnk_00_2[0] = a1 >> 0xc;
+    sp0.mArgs.mUnk_00_2[1] = a2 >> 0xc;
+    v2 = gCaptureCommandManage;
     if ((mUnk_213 & 8) != 0) {
-        sp0.mUnk_01 = 0x10;
+        sp0.mCommand = 0x10;
     } else {
-        sp0.mUnk_01 = 0x14;
+        sp0.mCommand = 0x14;
     }
-    v2->func_v2(&sp0, 1);
+    v2->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f660c(s32 a1, u16 a2, s32 a3) {
@@ -770,15 +770,15 @@ void CCapturePokemon::func_ov003_020f660c(s32 a1, u16 a2, s32 a3) {
     s32 v5;
     s32 v7;
     s32 v8;
-    struct Unkov003_020d1578B *v10;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand *v10;
+    struct CaptureCommand sp0;
 
     v1 = a1;
-    v2 = data_ov003_0211e234;
+    v2 = gCaptureCommandManage;
     v3 = mUnk_248;
     v4 = a2 >> 4;
-    sp0.mUnk_00 = mUnk_08;
-    sp0.mUnk_01 = 0x12;
+    sp0.mTarget = mUnk_08;
+    sp0.mCommand = 0x12;
     if (v1 == 0) {
         v1 = v3->mUnk_20[0];
     }
@@ -786,107 +786,107 @@ void CCapturePokemon::func_ov003_020f660c(s32 a1, u16 a2, s32 a3) {
     v7 = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(v4 << 1) + 1], a3 * v1) + GetPosition()->mX >> 0xc;
     s32 sin = FX_SinCosTable_[v4 * 0x2];
     v8 = MUL_FIXED12_ROUNDED(sin, a3 * v1) + GetPosition()->mY >> 0xc;
-    sp0.mUnk_04.mUnk_00_2[0] = v7;
-    sp0.mUnk_04.mUnk_00_2[3] = v1;
-    sp0.mUnk_04.mUnk_00_2[1] = v8;
+    sp0.mArgs.mUnk_00_2[0] = v7;
+    sp0.mArgs.mUnk_00_2[3] = v1;
+    sp0.mArgs.mUnk_00_2[1] = v8;
     v10 = &sp0;
     if ((mUnk_213 & 8) != 0) {
-        sp0.mUnk_01 = 0x10;
+        sp0.mCommand = 0x10;
     }
-    v2->func_v2((&sp0), 1);
+    v2->StoreCommand((&sp0), 1);
 }
 
 void CCapturePokemon::func_ov003_020f6708(s32 a1, s32 a2) {
-    class CCaptureCommandManage *v3 = data_ov003_0211e234;
+    class CCaptureCommandManage *v3 = gCaptureCommandManage;
     struct Unkov003_020f26f4B *v1 = mUnk_248;
     s32 v4;
     s32 v5;
     Vec2 sp0;
-    struct Unkov003_020d1578B sp8;
+    struct CaptureCommand sp8;
 
-    sp8.mUnk_00 = mUnk_08;
-    sp8.mUnk_01 = 0x13;
-    sp8.mUnk_04.mUnk_00_2[0] = a1 + GetPosition()->mX >> 0xc;
-    sp8.mUnk_04.mUnk_00_2[1] = a2 + GetPosition()->mY >> 0xc;
+    sp8.mTarget = mUnk_08;
+    sp8.mCommand = 0x13;
+    sp8.mArgs.mUnk_00_2[0] = a1 + GetPosition()->mX >> 0xc;
+    sp8.mArgs.mUnk_00_2[1] = a2 + GetPosition()->mY >> 0xc;
     v4 = v1->mUnk_04;
     sp0.mX = a1;
     sp0.mY = a2;
     v5 = FX_Sqrt(sp0.LengthSquared());
-    sp8.mUnk_04.mUnk_00_2[3] = (s32) ((((s64) v5 << 0xc) / v4)) >> 0xc;
+    sp8.mArgs.mUnk_00_2[3] = (s32) ((((s64) v5 << 0xc) / v4)) >> 0xc;
     if ((mUnk_213 & 8) != 0) {
-        sp8.mUnk_01 = 0x10;
+        sp8.mCommand = 0x10;
     }
-    v3->func_v2(&sp8, 1);
+    v3->StoreCommand(&sp8, 1);
 }
 
 void CCapturePokemon::func_ov003_020f67e4(s32 a1, s32 a2, s32 a3) {
     class CCaptureCommandManage *v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
-    sp0.mUnk_00 = mUnk_08;
-    sp0.mUnk_04.mUnk_00_3[4] = a1;
-    sp0.mUnk_01 = 0x15;
-    sp0.mUnk_04.mUnk_00_2[1] = 5;
-    sp0.mUnk_04.mUnk_00_3[5] = data_020c20bc_inline(0x100);
-    sp0.mUnk_04.mUnk_00_3[6] = a2;
-    v2 = data_ov003_0211e234;
+    sp0.mTarget = mUnk_08;
+    sp0.mArgs.mUnk_00_3[4] = a1;
+    sp0.mCommand = 0x15;
+    sp0.mArgs.mUnk_00_2[1] = 5;
+    sp0.mArgs.mUnk_00_3[5] = data_020c20bc_inline(0x100);
+    sp0.mArgs.mUnk_00_3[6] = a2;
+    v2 = gCaptureCommandManage;
     if ((mUnk_213 & 8) != 0 && a3 == 0) {
-        sp0.mUnk_01 = 0x10;
+        sp0.mCommand = 0x10;
     }
-    v2->func_v2(&sp0, 1);
+    v2->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f6874(s32 a1) {
     class CCaptureCommandManage *v1;
     s32 v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
-    v1 = data_ov003_0211e234;
+    v1 = gCaptureCommandManage;
     v2 = mUnk_08;
-    sp0.mUnk_00 = v2;
-    sp0.mUnk_01 = 0x19;
-    sp0.mUnk_04.mUnk_00_2[0] = a1 & 0xff;
-    v1->func_v2(&sp0, 1);
+    sp0.mTarget = v2;
+    sp0.mCommand = 0x19;
+    sp0.mArgs.mUnk_00_2[0] = a1 & 0xff;
+    v1->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f68bc(s32 a1, s32 a2) {
     s32 v1;
     class CCaptureCommandManage *v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
     v1 = mUnk_08;
-    sp0.mUnk_01 = 0x1a;
-    v2 = data_ov003_0211e234;
-    sp0.mUnk_00 = v1;
-    sp0.mUnk_04.mUnk_00_2[0] = a1 >> 0xc;
-    sp0.mUnk_04.mUnk_00_2[1] = a2 >> 0xc;
-    v2->func_v2(&sp0, 1);
+    sp0.mCommand = 0x1a;
+    v2 = gCaptureCommandManage;
+    sp0.mTarget = v1;
+    sp0.mArgs.mUnk_00_2[0] = a1 >> 0xc;
+    sp0.mArgs.mUnk_00_2[1] = a2 >> 0xc;
+    v2->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f690c(s32 a1) {
     class CCaptureCommandManage *v1;
     s32 v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
-    v1 = data_ov003_0211e234;
+    v1 = gCaptureCommandManage;
     v2 = mUnk_08;
-    sp0.mUnk_04.mUnk_00_2[0] = a1;
-    sp0.mUnk_00 = v2;
-    sp0.mUnk_01 = 0x16;
-    v1->func_v2(&sp0, 1);
+    sp0.mArgs.mUnk_00_2[0] = a1;
+    sp0.mTarget = v2;
+    sp0.mCommand = 0x16;
+    v1->StoreCommand(&sp0, 1);
 }
 
 void CCapturePokemon::func_ov003_020f6950(s32 a1) {
     class CCaptureCommandManage *v1;
     s32 v2;
-    struct Unkov003_020d1578B sp0;
+    struct CaptureCommand sp0;
 
-    v1 = data_ov003_0211e234;
+    v1 = gCaptureCommandManage;
     v2 = mUnk_08;
-    sp0.mUnk_04.mUnk_00_2[0] = a1;
-    sp0.mUnk_00 = v2;
-    sp0.mUnk_01 = 0x18;
-    v1->func_v2(&sp0, 1);
+    sp0.mArgs.mUnk_00_2[0] = a1;
+    sp0.mTarget = v2;
+    sp0.mCommand = 0x18;
+    v1->StoreCommand(&sp0, 1);
 }
 
 s32 CCapturePokemon::func_ov003_020f6994() {
@@ -1279,7 +1279,7 @@ void CCapturePokemon::func_ov003_020f741c() {
     mUnk_704 = 0;
     v1 = mUnk_242;
     gHeaps.SetCurrent(3);
-    if (func_ov003_020d1634() != 0) {
+    if (IsCaptureHost() != 0) {
         mUnk_298->Reset();
     }
     mUnk_28c.func_ov003_020f7c28();
@@ -1375,7 +1375,7 @@ void CCapturePokemon::func_ov003_020f7694() {
     mUnk_28c.func_ov003_020f7b88(0, mUnk_6e0);
     for (s32 j = 0; j < 4; j++) {
         if (mUnk_248->mUnk_18[j] != 0) {
-            func_ov003_020d1a14(&data_ov003_0211e134.mUnk_84[j], mUnk_2c38->mUnk_18[j]);
+            LoadCaptureSkillVram(&gCaptureBuffers.mPokemonSkillVram[j], mUnk_2c38->mUnk_18[j]);
         }
     }
 }

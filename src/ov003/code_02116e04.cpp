@@ -98,17 +98,17 @@
 void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     SetSyscallPage(8, data_ov003_0211c608);
     RegisterPokemonSkillSyscalls();
-    mUnk_50 = a1;
-    func_v10();
-    mUnk_04 = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
+    mScene = a1;
+    InitManagers();
+    mCaptureFrames = 0;
+    mState = CAPTURE_STATE_NONE;
+    mNextState = CAPTURE_STATE_NONE;
     gCaptureActorDataManage.Init(0x80);
-    data_ov003_0211e234->func_ov003_020d0958(this);
+    gCaptureCommandManage->Init(this);
     mUnk_564.Init(0x10);
-    data_ov003_0211e228->func_ov003_020f8228(&mUnk_564);
-    data_ov003_0211e22c->InitActors(8);
-    data_ov003_0211e230->func_ov003_020e461c(1, 1, this);
+    gCapturePokemonSkillManage->func_ov003_020f8228(&mUnk_564);
+    gCapturePokemonManage->InitActors(8);
+    gCapturePlayerManage->func_ov003_020e461c(1, 1, this);
     gCapturePokemonTable.Init();
     gCapturePokemonTable.Load(1);
     data_ov003_0211e658.func_ov003_020e9210();
@@ -117,10 +117,10 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
 }
 
 void CSkyCaptureContext::Term() {
-    data_ov003_0211e230->func_ov003_020e472c();
-    data_ov003_0211e22c->ReleaseActors();
-    data_ov003_0211e228->func_ov003_020f82d4();
-    data_ov003_0211e22c->ReleaseActors();
+    gCapturePlayerManage->func_ov003_020e472c();
+    gCapturePokemonManage->ReleaseActors();
+    gCapturePokemonSkillManage->func_ov003_020f82d4();
+    gCapturePokemonManage->ReleaseActors();
     gCapturePokemonTable.Unload();
     gCaptureActorDataManage.Release();
     mUnk_388.func_ov003_021176f4();
@@ -130,7 +130,7 @@ void CSkyCaptureContext::Term() {
 static inline void Clr_(u32 *p, u32 m) {
     *p &= ~m;
 }
-void CSkyCaptureContext::func_v5(s32 a1) {
+void CSkyCaptureContext::Update(s32 a1) {
     s32 v3;
     CSkyContext *v1;
     CActorManage *v4;
@@ -146,29 +146,29 @@ void CSkyCaptureContext::func_v5(s32 a1) {
     s32 v2 = v1->mUnk_222c;
     v3 = v2 & 0x1000000;
     if (v3 != 0) {
-        data_ov003_0211e234->func_ov003_020d0990();
+        gCaptureCommandManage->StorePokemonRecords();
     }
     if ((v2 & 0x40000) != 0) {
-        func_ov003_020d3198(a1);
-        data_ov003_0211e230->func_ov003_020e4864(a1);
+        SendTouchPoint(a1);
+        gCapturePlayerManage->func_ov003_020e4864(a1);
     }
     if ((v2 & 0x100000) != 0) {
-        v4 = data_ov003_0211e22c;
+        v4 = gCapturePokemonManage;
         v4->UpdateActors(a1);
-        data_ov003_0211e228->func_ov003_020f8378(a1);
+        gCapturePokemonSkillManage->func_ov003_020f8378(a1);
     }
     v5 = &mUnk_388;
     v5->Update(a1);
     if (v3 != 0) {
-        mUnk_1c = mUnk_1c + 1;
-        data_ov003_0211e234->func_ov003_020d0bac();
+        mUpdateFrames = mUpdateFrames + 1;
+        gCaptureCommandManage->ProcessFrame();
     }
     v8 = gCaptureActorDataManage.mRequestCount != 0 || gCaptureActorDataManage.mPendingFreeData != 0;
     if (v8 != 0) {
         gCaptureActorDataManage.UpdateRequests();
     } else if ((v1->mUnk_e48 & 2) != 0) {
         Clr_((u32 *) &v1->mUnk_e48, 2);
-        func_ov003_02117248();
+        LoadOwnPlayer();
     }
     v11 = mUnk_564.mRequestCount != 0 || mUnk_564.mPendingFreeData != 0;
     if (v11 == 0) {
@@ -177,15 +177,15 @@ void CSkyCaptureContext::func_v5(s32 a1) {
     mUnk_564.UpdateRequests();
 }
 
-void CSkyCaptureContext::func_v8() {
+void CSkyCaptureContext::Draw() {
     s32 a = data_ov003_02123148->mUnk_222c;
 
     if (a & 0x80000) {
-        data_ov003_0211e230->func_ov003_020e4948();
+        gCapturePlayerManage->func_ov003_020e4948();
     }
     if (a & 0x200000) {
-        data_ov003_0211e22c->func_v3();
-        data_ov003_0211e228->func_ov003_020f83a8();
+        gCapturePokemonManage->func_v3();
+        gCapturePokemonSkillManage->func_ov003_020f83a8();
     }
     mUnk_388.Draw();
 }
@@ -205,29 +205,29 @@ struct UnkS32x3 data_ov003_0211da34[2] = {
 void CSkyCaptureContext::func_ov003_02117150() {
     s32 v1;
 
-    func_ov003_020d3ff8(data_ov003_0211da4c, 0x12);
+    LoadActorDataList(data_ov003_0211da4c, 0x12);
     v1 = gSkyStartParams.mPlayerKind;
     if ((v1 & 1) != 0) {
         return;
     }
-    func_ov003_020d3ff8(&data_ov003_0211da34[v1 >> 1], 1);
+    LoadActorDataList(&data_ov003_0211da34[v1 >> 1], 1);
 }
 
-void CSkyCaptureContext::func_v10() {
+void CSkyCaptureContext::InitManagers() {
     CSkyCapturePlayer *v1;
 
-    data_ov003_0211e230 = &data_ov003_0211e558;
+    gCapturePlayerManage = &data_ov003_0211e558;
     v1 = new CSkyCapturePlayer;
-    data_ov003_0211e230->func_ov003_020e4614(0, v1);
-    data_ov003_0211e22c = &data_ov003_02122174;
-    data_ov003_0211e228 = &data_ov003_021222c0;
-    data_ov003_0211e234 = &data_ov003_0211df3c;
-    mUnk_4f = 0;
-    data_ov003_0211e224 = this;
+    gCapturePlayerManage->func_ov003_020e4614(0, v1);
+    gCapturePokemonManage = &data_ov003_02122174;
+    gCapturePokemonSkillManage = &data_ov003_021222c0;
+    gCaptureCommandManage = &gCaptureCommandManageObject;
+    mIsCommu = FALSE;
+    gCurrentCaptureContext = this;
 }
 
-void CCaptureContext::func_ov003_02117248() {
-    func_ov003_020d3724(this, 0);
+void CCaptureContext::LoadOwnPlayer() {
+    LoadPlayer(this, 0);
 }
 
 void LoadCapturePokemon(CSkyCaptureContext *a0) {
@@ -275,8 +275,8 @@ void CSkyCaptureContext::func_ov003_02117388(s32 a1, s32 a2) {
 
 void CSkyCaptureContext::func_ov003_021173fc() {
     mUnk_564.DeleteAllData();
-    data_ov003_0211e228->func_ov003_020f82d4();
-    data_ov003_0211e228->func_ov003_020f8228(&mUnk_564);
+    gCapturePokemonSkillManage->func_ov003_020f82d4();
+    gCapturePokemonSkillManage->func_ov003_020f8228(&mUnk_564);
 }
 
 void func_ov003_02117438(CSkyCaptureContext *a0) {
@@ -287,12 +287,12 @@ void func_ov003_02117438(CSkyCaptureContext *a0) {
     struct Unkov003_02117438B *v6;
     Vec2 *v7;
 
-    data_ov003_0211e234->func_ov003_020d0958(a0);
+    gCaptureCommandManage->Init(a0);
     v1 = 0;
-    a0->mUnk_04 = v1;
-    a0->mUnk_10 = v1;
-    a0->mUnk_14 = v1;
-    struct Unkov003_020fb8a8C *v2 = &a0->mUnk_8c;
+    a0->mCaptureFrames = v1;
+    a0->mState = v1;
+    a0->mNextState = v1;
+    struct Unkov003_020fb8a8C *v2 = &a0->mBrowserAddList;
     do {
         v2->mUnk_00[v1] = 0xffff;
         v3 = &v2->mUnk_00[v1];
@@ -301,7 +301,7 @@ void func_ov003_02117438(CSkyCaptureContext *a0) {
     } while (v1 < 8);
     v4 = 0;
     v2->mUnk_20 = v4;
-    v5 = data_ov003_0211e230->mUnk_00[0];
+    v5 = gCapturePlayerManage->mUnk_00[0];
     v6 = &v5->mStats;
     v6->mUnk_48 = v4;
     v6->mUnk_4e = v4;

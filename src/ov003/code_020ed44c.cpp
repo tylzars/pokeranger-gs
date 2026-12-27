@@ -58,7 +58,7 @@ s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
             return 0;
         }
     }
-    if ((data_ov003_0211e224->mUnk_2d & 1) == 0) {
+    if ((gCurrentCaptureContext->mScriptedMode & 1) == 0) {
         c = 0xa80;
         a = 0;
         b = 0x540;
@@ -75,7 +75,7 @@ s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
     }
     DC_StoreAll();
     mUnk_08.UploadChars(0, 0, c, 0);
-    if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
+    if (gCurrentCaptureContext->IsSinglePlay() != 0) {
         mUnk_08.UploadPalette(0, 0, d * 0x20, 0x20);
     } else {
         mUnk_08.UploadPalette(0, 0, d * 0x20, 0x40);

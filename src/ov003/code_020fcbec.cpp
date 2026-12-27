@@ -60,13 +60,13 @@ CCaptureIntrusionState::CCaptureIntrusionState() {
 }
 
 void CCaptureIntrusionState::Init(CCaptureContext *a1) {
-    a1->func_ov003_020d29a0();
+    a1->ResetForIntrusion();
     gScreenFaders.StartFadeOut(0, 5, 1);
     mUnk_18 = 0;
     func_ov003_020fcd44(0);
 }
 
-void CCaptureIntrusionState::func_v4(CCaptureContext *a1) {
+void CCaptureIntrusionState::Leave(CCaptureContext *a1) {
     if (mUnk_1c != 0) {
         delete mUnk_1c;
         mUnk_1c = 0;
@@ -85,11 +85,11 @@ struct Unkov003_020fd260 *CCaptureIntrusionState::func_ov003_020fcc84() {
     return 0;
 }
 
-void CCaptureIntrusionState::func_v1(CCaptureContext *a1, s32 a2) {
+void CCaptureIntrusionState::Proc(CCaptureContext *a1, s32 a2) {
     u8 sp4[12];
     s32 i;
 
-    func_ov003_020fcd54(a1, a2, data_ov003_0211e234, sp4);
+    func_ov003_020fcd54(a1, a2, gCaptureCommandManage, sp4);
     for (i = 0; i < mUnk_20; i++) {
         func_ov003_020fd36c(&mUnk_1c[i]);
     }

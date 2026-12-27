@@ -26,138 +26,138 @@
 #include "unk_virtuals.h"
 #include "ov003/code_020dd640.h"
 
-struct Unkov003_020d1634 *func_ov003_020d1634(void) {
-    return (struct Unkov003_020d1634 *) data_ov003_0211e558.mUnk_14;
+BOOL IsCaptureHost(void) {
+    return data_ov003_0211e558.mUnk_14;
 }
 
-s32 func_ov003_020d1644(void) {
+s32 GetCapturePlayerCount(void) {
     return func_ov003_020e4d80(data_ov003_0211e558.mUnk_00);
 }
 
-// the class table holds this one as CCapturePlayerData::func_v2, which is inline in the class
-s32 func_ov003_020d1658(CCapturePlayerData *a0) {
-    return a0->mUnk_09;
+// the class table holds this one as CCapturePlayerData::GetGaugeValue, which is inline in the class
+s32 GetGaugeValueTwin(CCapturePlayerData *playerData) {
+    return playerData->mGaugeValue;
 }
 
-s32 func_ov003_020d1660(void) {
+s32 GetCapturePokemonCount(void) {
     return data_ov003_02122174.mActorCount;
 }
 
-s32 func_ov003_020d1670(s32 a0) {
-    ActorIterator *v3;
-    CActor *v2;
-    s32 v1;
-    ActorIterator b0;
+s32 GetCapturePokemonObjectId(s32 index) {
+    ActorIterator *pokemonIterator;
+    CActor *pokemon;
+    s32 count;
+    ActorIterator iterator;
 
-    b0.Init(&data_ov003_02122174);
-    v1 = 0;
-    v2 = b0.Next();
-    if (v2) {
-        v3 = &b0;
+    iterator.Init(&data_ov003_02122174);
+    count = 0;
+    pokemon = iterator.Next();
+    if (pokemon) {
+        pokemonIterator = &iterator;
         do {
-            if (v1 == a0) {
-                return v2->mUnk_08 & 0xff;
+            if (count == index) {
+                return pokemon->mUnk_08 & 0xff;
             }
-            v1++;
-            v2 = v3->Next();
-        } while (v2);
+            count++;
+            pokemon = pokemonIterator->Next();
+        } while (pokemon);
     }
     return 0xff;
 }
 
-s32 func_ov003_020d16d8(s32 a0) {
-    CCapturePokemon *v1;
+s32 GetCapturePokemonId(s32 objectId) {
+    CCapturePokemon *pokemon;
 
-    v1 = data_ov003_02122174.func_ov003_020f3408(a0);
-    return v1 != 0 ? v1->mUnk_1e6 : 0;
+    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    return pokemon != NULL ? pokemon->mUnk_1e6 : 0;
 }
 
-s32 func_ov003_020d1700(s32 a0) {
-    CCapturePokemon *v1;
+s32 GetCapturePokemonStatus(s32 objectId) {
+    CCapturePokemon *pokemon;
 
-    v1 = data_ov003_02122174.func_ov003_020f3408(a0);
-    return v1 != 0 ? v1->mUnk_213 : 0;
+    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    return pokemon != NULL ? pokemon->mUnk_213 : 0;
 }
 
-s32 func_ov003_020d1724(s32 a0) {
-    CCapturePokemon *v1;
+s32 GetCapturePokemonGuardPoints(s32 objectId) {
+    CCapturePokemon *pokemon;
 
-    v1 = data_ov003_02122174.func_ov003_020f3408(a0);
-    return v1 != 0 ? v1->mUnk_20c : 0;
+    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    return pokemon != NULL ? pokemon->mUnk_20c : 0;
 }
 
-s32 func_ov003_020d174c(s32 a0) {
-    CCapturePokemon *v1;
+s32 GetCapturePokemonGuardState(s32 objectId) {
+    CCapturePokemon *pokemon;
 
-    v1 = data_ov003_02122174.func_ov003_020f3408(a0);
-    return v1 != 0 ? v1->mUnk_1e8 : 0;
+    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    return pokemon != NULL ? pokemon->mUnk_1e8 : 0;
 }
 
-s32 func_ov003_020d1774(s32 a0) {
-    CCapturePokemon *v1;
+s32 GetCapturePokemonPoints(s32 objectId) {
+    CCapturePokemon *pokemon;
 
-    v1 = data_ov003_02122174.func_ov003_020f3408(a0);
-    return v1 != 0 ? v1->mUnk_1ea : 0;
+    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    return pokemon != NULL ? pokemon->mUnk_1ea : 0;
 }
 
-s32 func_ov003_020d179c(s32 a0) {
-    CCapturePokemon *v1;
+s32 func_ov003_020d179c(s32 objectId) {
+    CCapturePokemon *pokemon;
 
-    v1 = data_ov003_02122174.func_ov003_020f3408(a0);
-    if (v1 == 0) {
+    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    if (pokemon == NULL) {
         return 0;
     }
-    return v1->mUnk_720.func_ov003_020f492c();
+    return pokemon->mUnk_720.func_ov003_020f492c();
 }
 
-struct Vec2 *func_ov003_020d17c8(s32 a0) {
-    CCapturePokemon *v1;
+struct Vec2 *GetCapturePokemonPosition(s32 objectId) {
+    CCapturePokemon *pokemon;
 
-    v1 = data_ov003_02122174.func_ov003_020f3408(a0);
-    if (!v1) {
-        return 0;
+    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    if (!pokemon) {
+        return NULL;
     }
-    return v1->GetPosition();
+    return pokemon->GetPosition();
 }
 
-s32 func_ov003_020d17f8(s32 a0) {
-    CCapturePokemon *v1;
+BOOL IsCapturePokemonActive(s32 objectId) {
+    CCapturePokemon *pokemon;
 
-    v1 = data_ov003_02122174.func_ov003_020f3408(a0);
-    return v1 && v1->mUnk_21a != 3;
+    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    return pokemon && pokemon->mUnk_21a != 3;
 }
 
-s32 func_ov003_020d1824(s32 a0) {
-    CCapturePokemon *v1;
+BOOL HasCapturePokemonDelayedHit(s32 objectId) {
+    CCapturePokemon *pokemon;
 
-    v1 = data_ov003_02122174.func_ov003_020f3408(a0);
-    if (v1 != 0) {
-        return v1->mUnk_21d != 0;
+    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    if (pokemon != NULL) {
+        return pokemon->mUnk_21d != 0;
     }
-    return 0;
+    return FALSE;
 }
 
-void Unkov003_0211e14c::func_ov003_020d185c(s32 a1) {
-    if (mUnk_00 != 0) {
-        func_ov003_020d188c();
+void CaptureLoadBuffer::Alloc(s32 size) {
+    if (mData != NULL) {
+        Release();
     }
-    mUnk_00 = AllocMemory(a1, 4);
-    mUnk_04 = a1;
+    mData = AllocMemory(size, 4);
+    mSize = size;
 }
 
-void Unkov003_0211e14c::func_ov003_020d188c() {
-    CTextureVramBlock *v1;
-    void *v2;
+void CaptureLoadBuffer::Release() {
+    CTextureVramBlock *vramBlock;
+    void *data;
 
-    v1 = mUnk_08;
-    if (v1 != 0) {
-        gTexturePool.DeleteTexture(v1);
-        mUnk_08 = 0;
+    vramBlock = mVramBlock;
+    if (vramBlock != NULL) {
+        gTexturePool.DeleteTexture(vramBlock);
+        mVramBlock = NULL;
     }
-    v2 = mUnk_00;
-    if (v2 != 0) {
-        FreeMemory(v2);
-        mUnk_00 = 0;
+    data = mData;
+    if (data != NULL) {
+        FreeMemory(data);
+        mData = NULL;
     }
-    mUnk_04 = 0;
+    mSize = 0;
 }

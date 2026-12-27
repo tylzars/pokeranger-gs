@@ -46,4 +46,4 @@ public:
     /* b04 */ u8 pad_b04[0x4];
 };
 
-extern struct CaptureParentInfo data_ov003_0211de04;
+extern struct CaptureParentInfo gCaptureParentInfo;

@@ -6,11 +6,11 @@ struct Unkov003_020eb170D;
 struct Unkov003_020e16d0V;
 
 class CCapturePokemon;
-struct Unkov003_0211de30B;
+struct CaptureParentPokemon;
 struct Unk01ff8050B;
 class CCapturePokemon;
 class CSkyEnvEffectManage;
-struct Unkov003_020d1578B;
+struct CaptureCommand;
 class CCapturePokemon;
 class CCapturePokemon;
 struct Unkov003_020f49f0Z;
@@ -48,7 +48,7 @@ public:
     CCapturePokemon *func_ov003_020f3408(s32 a1);
     void func_ov003_020f3464();
     void func_ov003_020f34cc();
-    void func_ov003_020f35b8(Unkov003_020d1578B *a1, s32 a2);
+    void func_ov003_020f35b8(CaptureCommand *a1, s32 a2);
     CCapturePokemon *func_ov003_020f37b8(s32 a1, s32 a2, CapturePokemonEntry *a3, CCapturePokemonState *a4);
     s32 func_ov003_020f3ac0();
     s32 func_ov003_020f3b38();
@@ -64,7 +64,7 @@ public:
     s32 func_ov003_020f3fa0();
     void func_ov003_020f3ff8();
     void func_ov003_020f404c(s32 a1, s32 a2);
-    CCapturePokemon *func_ov003_020f360c(struct Unkov003_0211de30B *a1, CCapturePokemonState *a2);
+    CCapturePokemon *func_ov003_020f360c(struct CaptureParentPokemon *a1, CCapturePokemonState *a2);
 
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;

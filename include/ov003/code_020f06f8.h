@@ -8,4 +8,4 @@
 class CCapturePokemon;
 struct Unkov003_020f7d70;
 
-extern struct Unkov003_0211e134 data_ov003_0211e134;
+extern struct CaptureBuffers gCaptureBuffers;

@@ -6,4 +6,4 @@
 #include "main/code_02012fcc.h"
 #include "main/code_020596a0.h"
 
-struct Unkov003_020d4fc0;
+struct CaptureResultBonus;

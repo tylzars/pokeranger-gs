@@ -16,9 +16,9 @@ class CCaptureDataChangeState : public CCaptureState {
 public:
     CCaptureDataChangeState();
     virtual void Init(CCaptureContext *a1);
-    virtual void func_v1(CCaptureContext *a1, s32 a2);
+    virtual void Proc(CCaptureContext *a1, s32 a2);
     virtual void func_v3();
-    virtual void func_v4(class CCaptureContext *a1);
+    virtual void Leave(class CCaptureContext *a1);
     s32 func_ov003_020fd550(CCaptureContext *a1);
 
     /* 08 */ u16 mUnk_08;

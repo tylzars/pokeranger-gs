@@ -98,10 +98,10 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
     switch (loadStep) {
         case 0:
             if (mMessageFile->TryFinishLoad() != 0 && mNameMessageFile->TryFinishLoad() != 0) {
-                mContext = data_ov003_0211e224;
+                mContext = gCurrentCaptureContext;
                 index = 0;
                 for (;;) {
-                    player = data_ov003_0211e230->mUnk_00[index];
+                    player = gCapturePlayerManage->mUnk_00[index];
                     if (!(!player || player->mKind != 1)) {
                         break;
                     }
@@ -115,7 +115,7 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
                 mPlayer = player;
                 mLevelUp = (struct CaptureLevelUpValues *) &mPlayer->mIsSkipRequested;
                 InitValues();
-                mMenuManager.Init(1, data_ov003_0211e224->func_ov003_020d4088());
+                mMenuManager.Init(1, gCurrentCaptureContext->IsSkyCapture());
                 mMenuManager.StartLoadMenu(1, 0x1374, 0x2000, 0x2000, 7, 0, 0);
                 mLoadStep = 1;
             }
@@ -195,10 +195,10 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
             break;
         case CAPTURE_RESULT_STATE_WAIT_CLOSE:
             context = mContext;
-            if (context->mUnk_60.mUnk_28 != 0) {
+            if (context->mResultBonus.mIsMenuReleaseRequested != FALSE) {
                 mIsMenuReleased = TRUE;
                 mMenuManager.mScreens[0].mCurrentMenu->Release();
-                context->mUnk_60.mUnk_28 = 0;
+                context->mResultBonus.mIsMenuReleaseRequested = FALSE;
             }
             break;
     }
@@ -237,7 +237,7 @@ void CCaptureUpperResultScreen::InitValues() {
     mPowerGain = 0;
     mGaugeMaxGain = 0;
     mHasLeveledUp = FALSE;
-    mRank = mContext->mUnk_60.mUnk_24;
+    mRank = mContext->mResultBonus.mRank;
 }
 
 extern s32 gResultBonusMessages[];
@@ -250,18 +250,18 @@ struct CaptureResultRowComponents gCaptureResultRowComponents[8] = {
     {{7, 0xf, 0x1b, 0x23}}, {{6, 0xe, 0x1a, 0x22}}, {{5, 0xd, 0x19, 0x21}}, {{4, 0xc, 0x18, 0x20}},
     {{3, 0xb, 0x17, 0x1f}}, {{2, 0xa, 0x16, 0x1e}}, {{1, 9, 0x15, 0x1d}},   {{0, 8, 0x14, 0x1c}}};
 
-static inline struct Unkov003_020d4fc0 *SetupBonusRows_inline0(CCaptureUpperResultScreen *a0) {
-    return &a0->mContext->mUnk_60;
+static inline struct CaptureResultBonus *SetupBonusRows_inline0(CCaptureUpperResultScreen *a0) {
+    return &a0->mContext->mResultBonus;
 }
 
-static inline s32 SetupBonusRows_inline1(struct Unkov003_020d4fc0 *a0, s32 a1) {
-    return a0->mUnk_00[a1];
+static inline s32 SetupBonusRows_inline1(struct CaptureResultBonus *a0, s32 a1) {
+    return a0->mBonusIds[a1];
 }
 
 void CCaptureUpperResultScreen::SetupBonusRows() {
     s32 bonusCount;
     s32 slot;
-    struct Unkov003_020d4fc0 *resultBonus;
+    struct CaptureResultBonus *resultBonus;
     s32 slotBonusId;
     s32 row;
     s32 bonusId;
@@ -276,7 +276,7 @@ void CCaptureUpperResultScreen::SetupBonusRows() {
     slot = 0;
     resultBonus = SetupBonusRows_inline0(this);
     while (slot < 8) {
-        slotBonusId = resultBonus->mUnk_00[slot];
+        slotBonusId = resultBonus->mBonusIds[slot];
         slot++;
         if (slotBonusId != 0) {
             bonusCount++;
@@ -307,7 +307,7 @@ void CCaptureUpperResultScreen::SetupBonusRows() {
         mMenuManager.SetButtonVisible(1, emptyRow + 0x14, FALSE);
         mMenuManager.SetButtonVisible(1, emptyRow + 0x1c, FALSE);
     }
-    total = resultBonus->mUnk_20;
+    total = resultBonus->mTotalPoints;
     mMenuManager.SetButtonAnimation(1, 0x25, total % 0xa);
     if (total >= 0xa) {
         mMenuManager.SetButtonAnimation(1, 0x24, total / 0xa);
@@ -398,7 +398,7 @@ void CCaptureUpperResultScreen::UpdateBonusPhase() {
             mStartPointsBarRate = mPointsBarRate;
             RefreshLevelDisplay();
             mFlags = mFlags | CAPTURE_RESULT_FLAG_ROWS;
-            mContext->func_ov003_020d41c8(1);
+            mContext->SetBlinkMode(CAPTURE_BLINK_ON);
             mStep = 1;
             mStepTimer = 0;
             break;
@@ -647,7 +647,7 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
                     return;
                 case CAPTURE_POINT_COUNT_DONE:
                     gSoundManager.StopSeqArc(0x156, 0);
-                    mContext->func_ov003_020d41c8(2);
+                    mContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
                     mStep = 3;
                     return;
             }
@@ -668,7 +668,7 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
                 mStepTimer = 1;
                 return;
             }
-            mContext->func_ov003_020d41c8(2);
+            mContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
             mStep = 3;
             break;
         case 3:
@@ -678,7 +678,7 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
 }
 
 void CCaptureUpperResultScreen::RefreshLevelValues() {
-    mLevel = mPlayer->mUnk_08;
+    mLevel = mPlayer->mLevel;
     if (mLevelUp->mShownLevelUps != 0) {
         mHasLeveledUp = TRUE;
     }
@@ -837,7 +837,7 @@ void CCaptureUpperResultScreen::UpdatePrompt() {
     if (mIsMenuReleased != FALSE) {
         return;
     }
-    if (mContext->func_ov003_020d41dc() != 0) {
+    if (mContext->IsBlinkLit() != 0) {
         mMenuManager.PrintLabelText(0, 5, gMessageFiles.GetMessage(0x10000e9, 0x23), 0x40, 3, 9, 1, 0);
         mMenuManager.SetButtonVisible(0, 1, TRUE);
         return;
@@ -866,9 +866,9 @@ void CCaptureUpperResultScreen::SkipLevelUp(s32 isSilent) {
     mFlags = mFlags | CAPTURE_RESULT_FLAG_LEVEL_PANEL;
     mMenuManager.SetButtonsAndExtObjsVisible(0, TRUE);
     player = mPlayer;
-    oldLevel = player->mUnk_08;
+    oldLevel = player->mLevel;
     player->SkipPointCount();
-    hasRisen = mPlayer->mUnk_08 > oldLevel;
+    hasRisen = mPlayer->mLevel > oldLevel;
     PrintPanelLabels();
     mMenuManager.SetButtonVisible(0, 4, FALSE);
     mMenuManager.SetButtonVisible(0, 2, FALSE);
@@ -888,12 +888,12 @@ void CCaptureUpperResultScreen::SkipLevelUp(s32 isSilent) {
     if (hasRisen == TRUE) {
         gSoundManager.LoadSeqGroup(0x59);
         gSoundManager.StartSeq(0x58, 0);
-        mContext->func_ov003_020d41c8(0);
+        mContext->SetBlinkMode(CAPTURE_BLINK_OFF);
         mStep = 2;
         mStepTimer = 1;
         return;
     }
-    mContext->func_ov003_020d41c8(2);
+    mContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
     mStep = 3;
     mStepTimer = 0;
 }

@@ -419,7 +419,7 @@ void CSkyContext::func_v1(s32 a1) {
             mUnk_e54->UpdateActors(a1);
         }
         if (mUnk_23b0) {
-            mUnk_23b0->func_v5(a1);
+            mUnk_23b0->Update(a1);
         }
         mUnk_d24.func_ov003_0210bc98(a1);
     }
@@ -477,7 +477,7 @@ void CSkyContext::func_v7() {
     }
     v4 = mUnk_23b0;
     if (v4) {
-        v4->func_v8();
+        v4->Draw();
     }
     mUnk_cfc.func_ov003_02101ef8();
 }
@@ -609,10 +609,10 @@ class CSkyState *CSkyContext::func_v6(s32 a1) {
         case 3:
             return &data_ov003_021255cc;
         case 4:
-            mUnk_23b0->func_ov003_020d3a5c();
+            mUnk_23b0->StoreRecordUpdate();
             return &data_ov003_02125858;
         case 2:
-            mUnk_23b0->mUnk_1c = 0;
+            mUnk_23b0->mUpdateFrames = 0;
             return &data_ov003_02125564;
         case 6:
             return &data_ov003_021258bc;

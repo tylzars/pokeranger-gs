@@ -22,14 +22,14 @@ public:
     CCaptureAddBrowserState();
     ~CCaptureAddBrowserState();
     void func_ov003_020fb8a8_inline(u8 a1) {
-        mUnk_04 = a1;
-        mUnk_06 = 0;
+        mState = a1;
+        mStateFrames = 0;
     }
     virtual void Init(CCaptureContext *a1);
-    virtual void func_v1(CCaptureContext *a1, s32 a2);
+    virtual void Proc(CCaptureContext *a1, s32 a2);
     virtual s32 func_v2();
     virtual void func_v3();
-    virtual void func_v4(class CCaptureContext *a1);
+    virtual void Leave(class CCaptureContext *a1);
     s32 ProcMain(CCaptureContext *a1, s32 a2, class CCaptureCommandManage *a3, struct Unkov003_020fb8a8B *a4);
 
     /* 008 */ struct LoadedMessageFile *mUnk_08;

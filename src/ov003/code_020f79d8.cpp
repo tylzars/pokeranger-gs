@@ -228,9 +228,9 @@ void Unkov003_020f7d70::func_ov003_020f7dc4(s32 a1) {
                 mUnk_18[v3]->RemoveEffectsOutside(&sp0);
                 v7 = mUnk_18[v3];
                 if ((v7->mEventBits & SKILL_EVENT_SHAKE) != 0) {
-                    v8 = data_ov003_0211e224;
-                    v8->mUnk_5c = v7->mShakeFrames;
-                    v8->mUnk_58 = v7->mShakeHeight << 0xc;
+                    v8 = gCurrentCaptureContext;
+                    v8->mShakeTimer = v7->mShakeFrames;
+                    v8->mShakeHeight = v7->mShakeHeight << 0xc;
                 }
             }
         }

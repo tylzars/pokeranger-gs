@@ -66,7 +66,7 @@ void Unkov003_020e45d8::func_ov003_020e4864(s32 a1) {
 
     v1 = (&gSoundManager);
     mUnk_10 = func_ov003_020e4d80(mUnk_00);
-    v2 = data_ov003_0211e224;
+    v2 = gCurrentCaptureContext;
     for (v3 = 0; v3 < 4; v3++) {
         v4 = mUnk_00[v3];
         if (v4) {
@@ -88,7 +88,7 @@ void Unkov003_020e45d8::func_ov003_020e4864(s32 a1) {
             mUnk_18 = v8 - 1;
         }
     }
-    if (v2->mUnk_10 == 1) {
+    if (v2->mState == CAPTURE_STATE_NORMAL) {
         func_ov003_020e4aec();
     }
     if (func_ov003_020e4f10(mUnk_00) == 0) {
@@ -195,7 +195,7 @@ void Unkov003_020e45d8::func_ov003_020e4a60() {
 void Unkov003_020e45d8::func_ov003_020e4a8c() {
     CCapturePlayer *v1;
 
-    if (data_ov003_0211e224->func_ov003_020d40cc() == 0 || (v1 = mUnk_00[0]) == 0) {
+    if (gCurrentCaptureContext->IsSinglePlay() == 0 || (v1 = mUnk_00[0]) == 0) {
         return;
     }
     v1->DisablePichuSupport();
@@ -204,7 +204,7 @@ void Unkov003_020e45d8::func_ov003_020e4a8c() {
 void Unkov003_020e45d8::func_ov003_020e4abc() {
     CCapturePlayer *v1;
 
-    if (data_ov003_0211e224->func_ov003_020d40cc() == 0 || (v1 = mUnk_00[0]) == 0) {
+    if (gCurrentCaptureContext->IsSinglePlay() == 0 || (v1 = mUnk_00[0]) == 0) {
         return;
     }
     v1->ResumePichuSupport();
@@ -225,7 +225,7 @@ s32 Unkov003_020e45d8::func_ov003_020e4aec() {
     s32 i;
 
     v1 = mUnk_00;
-    if (func_ov003_020d1634() == 0) {
+    if (IsCaptureHost() == 0) {
         return 0;
     }
     v5 = 0;
@@ -289,12 +289,12 @@ s32 Unkov003_020e45d8::func_ov003_020e4aec() {
         }
     }
     if (v5 != 0) {
-        v4 = data_ov003_0211e234;
-        v4->mUnk_05 = 0xca;
-        v4->mUnk_04 = v5 | (v6 << 4);
-        v4->mUnk_06 = v1[v10]->mLineSerial | (v1[v9]->mLineSerial << 3);
+        v4 = gCaptureCommandManage;
+        v4->mPendingCommand = CAPTURE_COMMAND_LINE_PAIRS;
+        v4->mPendingTarget = v5 | (v6 << 4);
+        v4->mFirstPairSerials = v1[v10]->mLineSerial | (v1[v9]->mLineSerial << 3);
         if (v6 != 0) {
-            v4->mUnk_07 = v1[v8]->mLineSerial | (v1[v7]->mLineSerial << 3);
+            v4->mSecondPairSerials = v1[v8]->mLineSerial | (v1[v7]->mLineSerial << 3);
         }
         return 1;
     }
@@ -927,7 +927,7 @@ s32 CCaptureStylerLine::func_ov003_020e5dec() {
 
     v0 = this;
     if (v0->mUnk_48 == 3) {
-        if ((data_ov003_0211e224->mUnk_1c & 7) == 0) {
+        if ((gCurrentCaptureContext->mUpdateFrames & 7) == 0) {
             v1 = v0->mUnk_49 + 1;
             v2 = v1 & 0xff;
             v0->mUnk_49 = v1;
@@ -1074,7 +1074,7 @@ void CCaptureStylerLine::func_v3(IDrawableListener *a1) {
         return;
     }
     v1 = mUnk_48;
-    if (!data_ov003_0211e224->func_ov003_020d40cc()) {
+    if (!gCurrentCaptureContext->IsSinglePlay()) {
         v1 = 0;
     }
     switch (v1) {

@@ -147,14 +147,14 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
     struct Unk02042074 *v2;
 
     v1 = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
-    if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
+    if (gCurrentCaptureContext->IsSinglePlay() != 0) {
         gSoundManager.func_02022058();
         gHeaps.SetCurrent(3);
         RequestActorData(&mUnk_4b4, mUnk_4f0->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         v2 = mUnk_4f8;
         if (v2) {
             mUnk_f4->SetSkill(v2->mUnk_00);
-            func_ov003_020d1a14(&data_ov003_0211e134.mUnk_6c, mUnk_f4);
+            LoadCaptureSkillVram(&gCaptureBuffers.mAssistSkillVram, mUnk_f4);
             mUnk_f4->mFlags |= SKILL_FLAG_SORT_LOWER;
             mUnk_f4->CreateShadows(v1, 0xb, 0);
         }
@@ -203,8 +203,8 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
                 }
                 v4++;
             } while (v4 < 1);
-            if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
-                mUnk_f8.SetData(v2, data_ov003_0211e134.mUnk_0c.mUnk_08);
+            if (gCurrentCaptureContext->IsSinglePlay() != 0) {
+                mUnk_f8.SetData(v2, gCaptureBuffers.mAssistVram.mVramBlock);
             } else {
                 mUnk_f8.SetData(v2, 0);
             }

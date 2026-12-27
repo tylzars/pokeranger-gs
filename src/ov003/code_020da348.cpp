@@ -88,7 +88,7 @@ void CapturePichuSupportControl::Release() {
 }
 
 void LoadPichuSupport(CapturePichuSupportControl *control) {
-    if (data_ov003_0211e224->func_ov003_020d40e0() != 0) {
+    if (gCurrentCaptureContext->func_ov003_020d40e0() != 0) {
         return;
     }
     if (gCaptureData.mPlayers[0].mUnk_19 == 0) {
@@ -237,7 +237,7 @@ BOOL CapturePichuSupportControl::ShouldStart() {
     s32 usesLeft;
     s32 isUsedUp;
 
-    if ((data_ov003_0211e224->mUnk_2d & 1) == 1) {
+    if ((gCurrentCaptureContext->mScriptedMode & 1) == 1) {
         isRequested = (mFlags & 4) != 0;
         if (isRequested == 0) {
             return FALSE;
@@ -251,11 +251,11 @@ BOOL CapturePichuSupportControl::ShouldStart() {
     } else {
         mRollTimer = gPichuSupportSettings.mUnk_04->mUnk_04;
         weight = mRollWeight;
-        if (data_ov003_0211e22c->func_ov003_020f3bb0() != 0) {
+        if (gCapturePokemonManage->func_ov003_020f3bb0() != 0) {
             weight <<= 1;
         }
         range = mRollRange;
-        player = (s32) func_ov003_020d0fc4()->mUnk_00[0];
+        player = (s32) GetPlayerManage()->mUnk_00[0];
         usableCount = 0;
         partyCount = ((CCapturePlayer *) player)->mPartyCount;
         index = 0;
