@@ -904,7 +904,6 @@ CFieldPokemonScriptManage::~CFieldPokemonScriptManage() {
 
 void CFieldPokemonScriptManage::func_ov002_020ffb2c() {
     struct UnkStruct_020ffbc8 *v1;
-    s32 v2;
 
     v1 = mUnk_04;
     if (v1) {
@@ -912,11 +911,9 @@ void CFieldPokemonScriptManage::func_ov002_020ffb2c() {
         mUnk_04 = 0;
     }
     mUnk_04 = new UnkStruct_020ffbc8[0x14];
-    v2 = 0;
-    do {
+    for (s32 v2 = 0; v2 < 0x14; v2++) {
         mUnk_04[v2].mUnk_00 = 0;
-        v2++;
-    } while (v2 < 0x14);
+    }
 }
 
 UnkStruct_020ffbc8::UnkStruct_020ffbc8() {}

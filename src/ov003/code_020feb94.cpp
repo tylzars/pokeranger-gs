@@ -190,19 +190,16 @@ void CCommuCaptureContext::func_ov003_020fee4c(struct Unkov003_0211de30 *a1, s32
 }
 
 void CCommuCaptureContext::func_ov003_020feef4() {
-    s32 v2;
     CCommuDataManager *v3;
 
     struct Unkov003_0211de30 *v1 = func_v20();
-    v2 = 0;
-    do {
+    for (s32 v2 = 0; v2 < 4; v2++) {
         if (v1->mUnk_04[v2].mUnk_01 != 0) {
             v3 = func_ov003_020ffa44(this);
             func_ov003_020d36c0(v2, v3->func_v29());
             func_ov003_020d3754(v2);
         }
-        v2++;
-    } while (v2 < 4);
+    }
 }
 
 struct Unkov003_0211de30 *CCommuCaptureContext::func_v20() {

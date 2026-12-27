@@ -63,11 +63,9 @@ void CreateApEntryObjects(void) {
     s32 positionIndex;
     s32 setType;
     s32 screen;
-    s32 entryIndex;
 
-    entryIndex = 0;
     screen = 0;
-    do {
+    for (s32 entryIndex = 0; entryIndex < 3; entryIndex++) {
         setType = GetApEntrySetType(entryIndex);
         if (setType == AP_SET_TYPE_EMPTY) {
             setType = 3;
@@ -82,8 +80,7 @@ void CreateApEntryObjects(void) {
         SetOamRangePosition(gApState.mAp->mEntryIconObjects[entryIndex], OAM_RANGE_ALL_ENTRIES,
                             gApObjectPositions[entryIndex].mX, gApObjectPositions[entryIndex].mY);
         SetOamRangePriority(gApState.mAp->mEntryIconObjects[entryIndex], OAM_RANGE_ALL_ENTRIES, 3);
-        entryIndex++;
-    } while (entryIndex < 3);
+    }
 }
 
 void StartApFadeIn(void) {
@@ -105,7 +102,7 @@ void UpdateApFadeIn(void) {
 }
 
 const struct ObjectPosition gApObjectPositions[6] = {{0x8, 0x30}, {0x5a, 0x30}, {0xac, 0x30},
-                                                        {0xc, 0x58}, {0x5e, 0x58}, {0xb0, 0x58}};
+                                                     {0xc, 0x58}, {0x5e, 0x58}, {0xb0, 0x58}};
 
 void UpdateApButtonsIn(void) {
     if (GetButtonResult() != BUTTON_RESULT_NOT_READY && IsMenuPairObjectsSliding() != TRUE) {

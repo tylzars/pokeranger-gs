@@ -53,7 +53,6 @@ void CreateJb3List(void) {
     ApWorkCopy *record;
     struct Jb3List *jb3List;
     s32 scaledScrollY;
-    s32 cellIndex;
     s32 screen;
     s32 setType;
     OamEntry *aossOamEntry;
@@ -76,12 +75,10 @@ void CreateJb3List(void) {
     scaledScrollY = gJb3ListState.mScrollY * SCROLL_BAR_OFFSET_MAX_LARGE;
     CreateScrollBar(2, 0x55, 0xf1, 0x41, scaledScrollY / 0x91);
     gJb3ListState.mList->mBgTextCanvas = InitBgTextCanvas(0, 1);
-    cellIndex = 0;
     screen = 0;
-    do {
+    for (s32 cellIndex = 0; cellIndex < 7; cellIndex++) {
         (&gJb3ListState.mList->mFirstCellOamEntry)[cellIndex] = CreateOamEntryFromNceImage(screen, 0x29);
-        cellIndex++;
-    } while (cellIndex < 7);
+    }
     setType = record->mEntry.mSetType;
     switch (setType) {
         case 1:

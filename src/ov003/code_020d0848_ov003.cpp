@@ -70,14 +70,11 @@ CCaptureCommandManage::CCaptureCommandManage() : mUnk_dc(0) {}
 CCaptureCommandManage::~CCaptureCommandManage() {}
 
 void CCaptureCommandManage::func_ov003_020d0958(CCaptureContext *a1) {
-    s32 v1;
 
     func_ov003_020d0848();
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 8; v1++) {
         mUnk_100[v1] = 0;
-        v1++;
-    } while (v1 < 8);
+    }
     mUnk_dc = a1;
     mUnk_1e8 = 0;
 }

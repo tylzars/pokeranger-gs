@@ -550,7 +550,6 @@ extern const struct Unk0202a830V data_0209bcf0[12];
 
 void CEnvEffectFlyBoost::func_0202a830(struct Unk0202a830 *a1, struct Unk0202a830W *a2) {
     s32 v1;
-    s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -558,8 +557,7 @@ void CEnvEffectFlyBoost::func_0202a830(struct Unk0202a830 *a1, struct Unk0202a83
     s32 v7;
 
     v1 = a1->mUnk_04;
-    v2 = 0;
-    do {
+    for (s32 v2 = 0; v2 < 3; v2++) {
         v3 = (u16) (a1->mUnk_06 + data_0209bcf0[(u32) a1->mUnk_00 >> 1].mUnk_00[v2]) >> 4 << 1;
         v4 = FX_SinCosTable_[v3 + 1];
         v5 = v1 << 0xc;
@@ -573,8 +571,7 @@ void CEnvEffectFlyBoost::func_0202a830(struct Unk0202a830 *a1, struct Unk0202a83
         if (v2 == 0) {
             v1 += a1->mUnk_08;
         }
-        v2++;
-    } while (v2 < 3);
+    }
     mUnk_f0 = mUnk_f0 + 1;
 }
 

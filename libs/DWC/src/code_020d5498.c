@@ -18,11 +18,9 @@ void func_ov027_020d54a0(s32 a0) {
         data_ov027_020eacb0 = v1;
         MI_CpuFill8(v1, 0, 0x253);
     }
-    v2 = 0;
-    do {
+    for (v2 = 0; v2 < 8; v2++) {
         data_ov027_020eacb0->mAidSyncValue[v2] = 0xff;
-        v2++;
-    } while (v2 < 8);
+    }
     data_ov027_020eacb0->mSyncedValue = 0xff;
     data_ov027_020eacb0->mSyncValue = 0xff;
     data_ov027_020eacb0->mSyncPending = 0;

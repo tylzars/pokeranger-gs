@@ -226,20 +226,17 @@ s32 FindByteSequence(char *data, s32 size, char *needle, s32 needleSize) {
 }
 
 s32 FreeDownloadAttrs(void) {
-    s32 index;
     u8 *cleared;
     s32 result;
 
-    index = 0;
     cleared = NULL;
-    do {
+    for (s32 index = 0; index < DOWNLOAD_ATTR_COUNT; index++) {
         result = (s32) gDownloadEncodedAttrs[index];
         if (result != 0) {
             result = gDownloadFree(result);
             gDownloadEncodedAttrs[index] = cleared;
         }
-        index++;
-    } while (index < DOWNLOAD_ATTR_COUNT);
+    }
     return result;
 }
 

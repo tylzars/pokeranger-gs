@@ -1111,13 +1111,10 @@ s32 CCommuDataManager::func_02044694() {
 }
 
 void CCommuDataManager::func_020446f4() {
-    s32 v1;
 
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 5; v1++) {
         data_020b874c.mUnk_1170[v1] = 0;
-        v1++;
-    } while (v1 < 5);
+    }
 }
 
 void CCommuDataManager::func_02044720(s32 a1) {
@@ -1147,14 +1144,12 @@ static inline BOOL func_02044790_inline2(s32 a0) {
 s32 CCommuDataManager::func_02044790() {
     s32 v2;
 
-    v2 = 0;
-    do {
+    for (v2 = 0; v2 < 4; v2++) {
         if (func_v18(v2) != 0 && data_020b874c.mUnk_12c[v2].mUnk_21a.mUnk_02[0] == 0 &&
             (func_02043d20(v2 & 0xff) != 1 || func_02044790_inline(v2) != 3)) {
             break;
         }
-        v2++;
-    } while (v2 < 4);
+    }
     if (v2 < 4) {
         if (func_v29() == 0) {
             data_020b874c.mUnk_116f = data_020b874c.mUnk_1178 == 0 ? v2 & 0xff : (v2 + 5) & 0xff;
@@ -1198,16 +1193,13 @@ s32 CCommuDataManager::func_020448dc(s32 a1) {
 }
 
 void CCommuDataManager::func_02044990(s8 *a1) {
-    s32 v2;
 
-    v2 = 0;
-    do {
+    for (s32 v2 = 0; v2 < 0x40; v2++) {
         data_020b874c.mUnk_1214[v2] = a1[v2];
         if (a1[v2] == 0) {
             break;
         }
-        v2++;
-    } while (v2 < 0x40);
+    }
     data_020b874c.mUnk_1214[0x3f] = 0;
 }
 

@@ -226,14 +226,12 @@ void UnkStruct_0201e44c::func_0201ea34() {
     DC_StoreAll();
     v1 = 0;
     v2 = 0;
-    v3 = 0;
     v4 = &mUnk_10[0];
-    do {
+    for (v3 = 0; v3 < 3; v3++) {
         v1 += v4->func_0200ac1c(0, 0, v1, 0);
         v2 += v4->func_0200aca8(0, 0, v2, 0x60);
         v4++;
-        v3++;
-    } while (v3 < 3);
+    }
     struct UnkStruct_0200ab40 *v5 = &mUnk_10[0];
     v6 = 0;
     do {

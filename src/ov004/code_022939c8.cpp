@@ -592,7 +592,6 @@ s32 PickWhChannel(s32 channelMask) {
     u16 channelCount;
     s16 bitIndex;
     struct WhWork *work;
-    s16 scanIndex;
     u16 remaining;
 
     lastChannel = 0;
@@ -607,10 +606,9 @@ s32 PickWhChannel(s32 channelMask) {
         return lastChannel;
     }
     work = gWhMovWork;
-    scanIndex = 0;
     work->mRandomSeed = work->mRandomSeed * 0x10dcd + 0x3039;
     remaining = channelCount * (gWhMovWork->mRandomSeed & 0xff) >> 8;
-    do {
+    for (s16 scanIndex = 0; scanIndex < 0x10; scanIndex++) {
         if ((channelMask & 1) != 0) {
             if (remaining == 0) {
                 return (s16) (scanIndex + 1);
@@ -618,8 +616,7 @@ s32 PickWhChannel(s32 channelMask) {
             remaining--;
         }
         channelMask = (u16) (channelMask >> 1);
-        scanIndex++;
-    } while (scanIndex < 0x10);
+    }
     return 0;
 }
 

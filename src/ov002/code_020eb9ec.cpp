@@ -133,19 +133,16 @@ void CFieldPartyNpc::func_v2(s32 a1) {
 }
 
 void CFieldNpc::func_v7() {
-    s32 v1;
     CActorEffect *v2;
 
-    v1 = 0;
     mUnk_81c.mUnk_18 = mUnk_81c.mUnk_18 & ~2;
     mUnk_04_0 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 4; v1++) {
         v2 = mUnk_5b0[v1];
         if (v2) {
             v2->func_v23(0);
         }
-        v1++;
-    } while (v1 < 4);
+    }
 }
 
 s32 CFieldPartyNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {

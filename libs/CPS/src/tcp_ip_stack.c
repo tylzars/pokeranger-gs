@@ -2800,8 +2800,7 @@ s32 rawip(u8 *name, u32 *address) {
     u8 *fieldEnd;
 
     result = 0;
-    fieldIndex = 0;
-    do {
+    for (fieldIndex = 0; fieldIndex < 4; fieldIndex++) {
         result <<= 8;
         octet = strtol10(name, &fieldEnd);
         if (name == fieldEnd) {
@@ -2812,8 +2811,7 @@ s32 rawip(u8 *name, u32 *address) {
             return FALSE;
         }
         result |= octet;
-        fieldIndex++;
-    } while (fieldIndex < 4);
+    }
     *address = result;
     return TRUE;
 }

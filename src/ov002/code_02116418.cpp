@@ -140,8 +140,6 @@ void CReleaseScene::InitGraphics() {
 }
 
 void CReleaseScene::LoadResource() {
-    s32 v1;
-    s32 v3;
     s32 v4;
     s32 v6;
     s32 v7;
@@ -159,12 +157,10 @@ void CReleaseScene::LoadResource() {
     mUnk_10 = 0;
     mUnk_14 = 0;
     data_020aa770.func_0200910c(0x10000e3);
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 8; v1++) {
         mUnk_24[v1] = 0;
         mUnk_44[v1] = 0;
-        v1++;
-    } while (v1 < 8);
+    }
     func_ov002_021172d0();
     func_ov002_0211734c();
     func_ov002_02117a58();
@@ -173,12 +169,10 @@ void CReleaseScene::LoadResource() {
     } else {
         data_020b4da4.func_0201cccc(0x10000e3, 3, 0, 1, 0, 0, 1, 0);
     }
-    v3 = 0;
-    do {
+    for (s32 v3 = 0; v3 < 8; v3++) {
         v4 = data_020bd32c.func_0205cc5c(v3, -1);
         mUnk_44[v3] = v4;
-        v3++;
-    } while (v3 < 8);
+    }
     mUnk_64.func_0201620c(1, 0);
     mUnk_23ec.func_0205f88c();
     v6 = data_020bd32c.func_0205c3a4_inline4();

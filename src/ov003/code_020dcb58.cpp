@@ -2091,8 +2091,7 @@ CCapturePlayer *CCapturePlayer::func_ov003_020e0be4(s32 a1) {
         return 0;
     }
     mUnk_170.func_02052954(&v6);
-    v1 = 0;
-    do {
+    for (v1 = 0; v1 < 4; v1++) {
         v3 = mUnk_44c0->mUnk_00[v1];
         if (v3 && v3 != this) {
             v4 = v3->mUnk_158;
@@ -2103,8 +2102,7 @@ CCapturePlayer *CCapturePlayer::func_ov003_020e0be4(s32 a1) {
                 }
             }
         }
-        v1++;
-    } while (v1 < 4);
+    }
     return 0;
 }
 

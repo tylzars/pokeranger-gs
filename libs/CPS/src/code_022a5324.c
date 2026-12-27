@@ -227,8 +227,7 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
             break;
         case ITEM_TAG_PREFIX_LOOKUP:
             itemStart = cursor;
-            v6 = 0;
-            do {
+            for (v6 = 0; v6 < 6; v6++) {
                 prefix = data_ov004_022b3074[v6];
                 if (memcmp(itemStart, prefix, strlen(prefix)) == 0) {
                     switch (v6) {
@@ -253,8 +252,7 @@ BOOL ParseTaggedItem(HttpsState *httpsState, u8 **position, s32 depth, s32 index
                     }
                     break;
                 }
-                v6++;
-            } while (v6 < 6);
+            }
             cursor += v4;
             break;
         case 0x0c:

@@ -202,7 +202,6 @@ void Unkov003_020f7d70::func_ov003_020f7d70() {
 void Unkov003_020f7d70::func_ov003_020f7dc4(s32 a1) {
     s32 v1;
     CPokemonSkill *v2;
-    s32 v3;
     CPokemonSkill *v5;
     s32 v6;
     CPokemonSkill *v7;
@@ -220,8 +219,7 @@ void Unkov003_020f7d70::func_ov003_020f7dc4(s32 a1) {
             v2->func_02053fac();
         }
     }
-    v3 = 0;
-    do {
+    for (s32 v3 = 0; v3 < 6; v3++) {
         v5 = mUnk_18[v3];
         if (v5) {
             v6 = v5->mUnk_0f;
@@ -236,8 +234,7 @@ void Unkov003_020f7d70::func_ov003_020f7dc4(s32 a1) {
                 }
             }
         }
-        v3++;
-    } while (v3 < 6);
+    }
     v9 = mUnk_30;
     if (!v9) {
         return;

@@ -353,8 +353,6 @@ void CLargeBmpMapBase::func_020142d0(struct Unk020d6408D *a1, s32 a2) {
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v10;
-    s32 v11;
     s32 v14;
     s32 v15;
     s32 v16;
@@ -395,19 +393,16 @@ void CLargeBmpMapBase::func_020142d0(struct Unk020d6408D *a1, s32 a2) {
             break;
     }
     v8 = 0;
-    v10 = 1;
-    do {
+    for (s32 v10 = 1; v10 < 5; v10++) {
         if (mUnk_3c->mUnk_08[v10] != 0) {
             v8 = 1;
             break;
         }
-        v10++;
-    } while (v10 < 5);
+    }
     if (v8 != 0) {
         mUnk_1148 += 0x14000;
     }
-    v11 = 0;
-    do {
+    for (s32 v11 = 0; v11 < 5; v11++) {
         v14 = mUnk_3c->mUnk_08[v11];
         switch (v14) {
             default:
@@ -422,8 +417,7 @@ void CLargeBmpMapBase::func_020142d0(struct Unk020d6408D *a1, s32 a2) {
                 mUnk_114c += 0x20;
                 break;
         }
-        v11++;
-    } while (v11 < 5);
+    }
     mUnk_10f8 = (u8 *) func_020010ec(mUnk_3c->mUnk_04 * (mUnk_48 + mUnk_4c), 4);
     for (v15 = 0; v15 < mUnk_48; v15++) {
         mUnk_40[v15] = mUnk_3c->mUnk_04 * v15 + mUnk_10f8;

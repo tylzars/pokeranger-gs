@@ -1104,29 +1104,24 @@ s32 func_0204ac28(void) {
 s32 func_0204ac88(s32 a0) {
     s16 v1;
     u16 v2;
-    s16 v3;
-    s16 v4;
     s32 v5;
     u16 v6;
 
     v1 = 0;
     v2 = 0;
-    v3 = 0;
-    do {
+    for (s16 v3 = 0; v3 < 0x10; v3++) {
         if ((a0 & (1 << v3)) != 0) {
             v1 = v3 + 1;
             v2++;
         }
-        v3++;
-    } while (v3 < 0x10);
+    }
     if (v2 <= 1) {
         return v1;
     }
-    v4 = 0;
     v5 = data_020ba658 * 0x10dcd + 0x3039;
     data_020ba658 = v5;
     v6 = v2 * (v5 & 0xff) >> 8;
-    do {
+    for (s16 v4 = 0; v4 < 0x10; v4++) {
         if ((a0 & 1) != 0) {
             if (v6 == 0) {
                 return (s16) (v4 + 1);
@@ -1134,8 +1129,7 @@ s32 func_0204ac88(s32 a0) {
             v6--;
         }
         a0 = (u16) (a0 >> 1);
-        v4++;
-    } while (v4 < 0x10);
+    }
     return 0;
 }
 

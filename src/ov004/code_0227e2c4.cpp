@@ -123,18 +123,16 @@ void CreateEditKeyboard(void) {
         keyIndex++;
         priorityExtraKey->mAttr2 = (priorityExtraKey->mAttr2 & ~0xc00) | 0xc00;
     } while (keyIndex < 4);
-    index = 0;
     row4KeyImage = gEditKeyboardRow4KeyImages;
     row4Screen = 0;
     affineIndex = 0;
-    do {
+    for (index = 0; index < 2; index++) {
         row4ImageIndex = *row4KeyImage;
         row4KeyImage++;
         gEditKeyboard->mRow4Keys[index] = CreateOamRangeFromNceImage(row4Screen, row4ImageIndex, 1);
         SetOamRangeEffect(gEditKeyboard->mRow4Keys[index], OAM_RANGE_ALL_ENTRIES, 0x200, affineIndex);
         SetOamRangePriority(gEditKeyboard->mRow4Keys[index], OAM_RANGE_ALL_ENTRIES, 3);
-        index++;
-    } while (index < 2);
+    }
     index = 0;
     text.mTerminator = index;
     do {
@@ -621,12 +619,10 @@ void ChangeEditKeyboardPage(int page) {
 
     page2Highlight = 0;
     page1Highlight = 0;
-    rowIndex = 0;
     gEditKeyboard->mPage = page;
-    do {
+    for (rowIndex = 0; rowIndex < 4; rowIndex++) {
         SetEditKeyboardRowY(page, rowIndex, gEditKeyboardKeyPositions[rowIndex * 0xc].mY);
-        rowIndex++;
-    } while (rowIndex < 4);
+    }
     if (page == EDIT_KEYBOARD_PAGE2) {
         page2Highlight = 1;
     } else if (page == EDIT_KEYBOARD_PAGE1) {

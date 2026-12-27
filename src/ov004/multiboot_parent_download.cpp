@@ -177,10 +177,9 @@ void StartMultiBootBootRequests(void) {
     u16 requestedMask;
     s32 baseBit;
 
-    aid = 1;
     requestedMask = 0;
     baseBit = 1;
-    do {
+    for (aid = 1; aid < 0x10; aid++) {
         if ((gMultiBootParent->mSendCompleteMask & (baseBit << aid)) != 0) {
             if (MB_CommResponseRequest(aid, MULTIBOOT_RESPONSE_BOOT) == 0) {
                 AcceptMultiBootChildRequest_inline(aid);
@@ -189,8 +188,7 @@ void StartMultiBootBootRequests(void) {
                 requestedMask |= baseBit << aid;
             }
         }
-        aid++;
-    } while (aid < 0x10);
+    }
     if (requestedMask == 0) {
         SetMultiBootParentState(MULTIBOOT_PARENT_STATE_FAILED);
         return;

@@ -34,13 +34,11 @@ void WcmCpsifUnlockMutexInIRQ(OSMutex *mutex) {
 BOOL WCM_CompareBssID(const u8 *bssidLeft, const u8 *bssidRight) {
     int byteIndex;
 
-    byteIndex = 0;
-    do {
+    for (byteIndex = 0; byteIndex < 6; byteIndex++) {
         if (bssidLeft[byteIndex] != bssidRight[byteIndex]) {
             return FALSE;
         }
-        byteIndex++;
-    } while (byteIndex < 6);
+    }
     return TRUE;
 }
 

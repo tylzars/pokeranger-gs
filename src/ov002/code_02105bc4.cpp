@@ -84,9 +84,8 @@ void CFieldActorManage::func_ov002_02105cac() {
     if (!mUnk_08) {
         return;
     }
-    v1 = 0;
     v2 = data_ov002_021260e0->mUnk_1f30;
-    do {
+    for (v1 = 0; v1 < 0x3c; v1++) {
         v3 = func_0205f3e4(v1);
         if (v3->mUnk_04 == v2) {
             v4 = data_020bd32c.func_0205c3ec(v1, 0);
@@ -109,8 +108,7 @@ void CFieldActorManage::func_ov002_02105cac() {
                 v6->func_ov002_020f7fdc();
             }
         }
-        v1++;
-    } while (v1 < 0x3c);
+    }
 }
 
 CFieldNpcManage data_ov002_02129960;

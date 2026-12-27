@@ -207,16 +207,14 @@ void MBi_ParentCallback(struct WirelessMessage *message) {
             parentWork = mbc;
             if (parentWork->mUseWvrFlag != 0) {
                 activeCount = 0;
-                childIndex = 0;
-                do {
+                for (childIndex = 0; childIndex < 0xf; childIndex++) {
                     if (parentWork->mPCommState[childIndex] != 0) {
                         activeCount++;
                         if (activeCount >= 2) {
                             break;
                         }
                     }
-                    childIndex++;
-                } while (childIndex < 0xf);
+                }
                 if (activeCount == 1) {
                     OS_SpinWait(0x32c8);
                 }
@@ -699,12 +697,10 @@ s32 MBi_StartParentCore(u16 channel) {
     mbc->mBlockSizeMax = gWirelessWork->mSendDataSize - 6;
     MBi_SetChildMPMaxSize(gWirelessWork->mReceiveDataSize);
     MBi_SetParentPieceBuffer(&mbc->mReqDataBuf);
-    i = 0;
-    do {
+    for (i = 0; i < 15; i++) {
         mbc->mPCommState[i] = 0;
         mbc->mChildEntryIndex[i] = -1;
-        i++;
-    } while (i < 15);
+    }
     mbc->mEntryCount = 0;
     MIi_CpuClear16(0, mbc->mFiles, sizeof(mbc->mFiles));
     MI_CpuFill8(mbc->mReq2child, 0, 30);

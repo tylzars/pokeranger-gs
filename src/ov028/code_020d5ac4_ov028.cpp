@@ -159,17 +159,12 @@ void CDemoLargeBmpMap::func_ov028_020d5ebc(void *a1) {
     s32 v7;
     s32 v8;
     s32 v10;
-    s32 v11;
     s32 v14;
-    s32 v15;
-    s32 v18;
 
-    v1 = 0;
     v2 = 0;
-    do {
+    for (v1 = 0; v1 < 0xa; v1++) {
         mUnk_40[v1].mUnk_00 = (struct Unkov028_020d6becD *) v2;
-        v1++;
-    } while (v1 < 0xa);
+    }
     v4 = v2 = 0;
     do {
         mUnk_40[10 + v2].mUnk_00 = (struct Unkov028_020d6becD *) v4;
@@ -205,8 +200,7 @@ void CDemoLargeBmpMap::func_ov028_020d5ebc(void *a1) {
     if (v8 != 0) {
         mUnk_e1e8 += 0x14000;
     }
-    v11 = 0;
-    do {
+    for (s32 v11 = 0; v11 < 5; v11++) {
         v14 = mUnk_3c->mUnk_08[v11];
         switch (v14) {
             default:
@@ -221,19 +215,14 @@ void CDemoLargeBmpMap::func_ov028_020d5ebc(void *a1) {
                 mUnk_e1ec += 0x20;
                 break;
         }
-        v11++;
-    } while (v11 < 5);
+    }
     mUnk_e198 = func_020010ec(mUnk_3c->mUnk_04 * 0x1a, 4);
-    v15 = 0;
-    do {
+    for (s32 v15 = 0; v15 < 0xa; v15++) {
         mUnk_40[v15].mUnk_00 = (struct Unkov028_020d6becD *) (mUnk_3c->mUnk_04 * v15 + (s32) mUnk_e198);
-        v15++;
-    } while (v15 < 0xa);
-    v18 = 0;
-    do {
+    }
+    for (s32 v18 = 0; v18 < 0x10; v18++) {
         mUnk_40[10 + v18].mUnk_00 = (struct Unkov028_020d6becD *) (mUnk_3c->mUnk_04 * (v18 + 0x10) + (s32) mUnk_e198);
-        v18++;
-    } while (v18 < 0x10);
+    }
     mUnk_e1b0 = (mUnk_3c->mUnk_00 + 0xf) / 0x10;
     mUnk_e1b4 = (mUnk_3c->mUnk_02 + 0xf) / 0x10;
     mUnk_e1b8 = (mUnk_3c->mUnk_00 + 0x1f) / 0x20;

@@ -1086,7 +1086,6 @@ void CFieldTargetClearState::func_ov002_020dda8c() {
     Unkov002_020ddbd0V_2 *v1 = &mUnk_350;
     CFieldPokemon *v2;
     CFieldPokemon *v3;
-    s32 v4;
     CFieldPokemon *v5;
     CFieldPokemon *v6;
 
@@ -1101,16 +1100,14 @@ void CFieldTargetClearState::func_ov002_020dda8c() {
         v1->mUnk_38 = 0;
         return;
     }
-    v4 = 0;
-    do {
+    for (s32 v4 = 0; v4 < 8; v4++) {
         if (v1->mUnk_50[v4].mUnk_00 == 1 && (v5 = mUnk_78[v4]) && v5->func_v13() == 0) {
             v6 = mUnk_78[v4];
             v6->func_v5(1, 0);
             func_ov002_020de2b0(v4, v1->mUnk_50[v4].mUnk_04);
             v1->mUnk_50[v4].mUnk_00 = 0;
         }
-        v4++;
-    } while (v4 < 8);
+    }
 }
 
 void CFieldTargetClearState::func_ov002_020ddb74() {
@@ -1654,7 +1651,6 @@ s32 CFieldTargetClearState::func_ov002_020dea6c(CActor *a1) {
 void CFieldTargetClearState::func_ov002_020deab0(s32 a1, s32 a2) {
     class UnkStruct_0201c520 *v1;
     s32 v2;
-    s32 v3;
     s32 ks;
 
     v1 = &data_020b4da4;
@@ -1668,11 +1664,9 @@ void CFieldTargetClearState::func_ov002_020deab0(s32 a1, s32 a2) {
     ks = 0x1e;
     ks += mUnk_74 * 0x3c;
     mUnk_350.mUnk_0a = ks;
-    v3 = 0;
-    do {
+    for (s32 v3 = 0; v3 < 8; v3++) {
         mUnk_350.mUnk_18[v3] = 0;
-        v3++;
-    } while (v3 < 8);
+    }
     mUnk_350.mUnk_08 = 0;
     mUnk_350.mUnk_00 = 1;
 }

@@ -148,13 +148,10 @@ void UnkStruct_ov003_020ee51c::func_ov003_020f4354() {
 }
 
 void UnkStruct_ov003_020ee51c::func_ov003_020f4404(s32 a1) {
-    s32 v1;
 
-    v1 = 0;
-    do {
+    for (s32 v1 = 0; v1 < 4; v1++) {
         mUnk_10[v1].mUnk_130 = a1;
-        v1++;
-    } while (v1 < 4);
+    }
 }
 
 struct Unkov003_020f4274 data_ov003_0211bce4[5] = {

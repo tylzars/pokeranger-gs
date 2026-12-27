@@ -937,16 +937,14 @@ s32 CheckTagAgainstSavedBytesOrFirstRequest(s32 kind, const u8 *tag) {
     u8 *cursor;
     result = 0;
     foundNonzero = FALSE;
-    byteIndex = 0;
     cursor = gSavedTagBytes;
-    do {
+    for (byteIndex = 0; byteIndex < 6; byteIndex++) {
         if (*cursor != 0) {
             foundNonzero = TRUE;
             break;
         }
         cursor++;
-        byteIndex++;
-    } while (byteIndex < 6);
+    }
     if (foundNonzero != FALSE) {
         if (CompareBytes(gSavedTagBytes, tag, 6) != 0) {
             result = 1;
