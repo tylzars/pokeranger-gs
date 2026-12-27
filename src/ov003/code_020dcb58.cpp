@@ -474,7 +474,7 @@ void CCapturePlayer::func_ov003_020dde30() {
     if ((gCaptureData.mSetup.mFlags & 1) != 0) {
         mUnk_98.mUnk_52 = 1;
     }
-    mUnk_44b4 = data_020bd41c.func_0205f3c4(mUnk_08);
+    mUnk_44b4 = gLevelTable.GetEntry(mUnk_08);
 }
 
 void CCapturePlayerData::func_v3(s32 a1) {
@@ -500,16 +500,16 @@ s32 CCapturePlayer::func_ov003_020ddf6c() {
 
     func_ov003_020df8ec();
     mUnk_08 = 1;
-    mUnk_44b4 = data_020bd41c.func_0205f3c4(1);
+    mUnk_44b4 = gLevelTable.GetEntry(1);
     mUnk_14 = 1;
     func_ov003_020ffa44(data_ov003_0211e224);
     v1 = gCommuData.mUnk_10a0[mUnk_158].mUnk_02;
-    mUnk_0e = data_020bd4e8.func_0205f660(v1);
-    mUnk_15 = data_020bd4e8.func_0205f678(v1);
-    mUnk_12 = data_020bd4e8.func_0205f680(v1);
-    mUnk_18 = data_020bd4e8.func_0205f690(v1);
-    mUnk_10 = data_020bd4e8.func_0205f658(v1);
-    mUnk_19 = data_020bd4e8.func_0205f688(v1);
+    mUnk_0e = gMultiPlayLevelTable.GetPower(v1);
+    mUnk_15 = gMultiPlayLevelTable.func_0205f678(v1);
+    mUnk_12 = gMultiPlayLevelTable.func_0205f680(v1);
+    mUnk_18 = gMultiPlayLevelTable.func_0205f690(v1);
+    mUnk_10 = gMultiPlayLevelTable.GetLineLength(v1);
+    mUnk_19 = gMultiPlayLevelTable.func_0205f688(v1);
     v2 = mUnk_159;
     if (v2 != 1) {
         return v2;
@@ -1572,7 +1572,7 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
     if (mUnk_44c8->func_ov003_020d4088() != 0) {
         return 0;
     }
-    data_020bd37c.func_0205f25c(a1);
+    gPokeParamTable.GetEntry(a1);
     struct Unkov003_020f26f4B *v2 = gCapturePokemonTable.GetEntry(a1 & 0xffff);
     mUnk_20[mUnk_1e].mUnk_00 = a1;
     mUnk_20[mUnk_1e].mUnk_0b = v2->mUnk_4b;
@@ -1593,9 +1593,9 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
         u32 v6 = v.mUnk_00_4;
         u32 v7 = v.mUnk_00_8;
         u32 v8 = v.mUnk_00_12;
-        s32 v9 = data_020bd4c0.mUnk_00.GetRowCount();
+        s32 v9 = gMultiPartnerTable.mUnk_00.GetRowCount();
         for (long v10 = 0; v10 < v9; v10++) {
-            struct Unkov003_0205f578_13 *v11 = (struct Unkov003_0205f578_13 *) data_020bd4c0.func_0205f578(v10);
+            struct Unkov003_0205f578_13 *v11 = (struct Unkov003_0205f578_13 *) gMultiPartnerTable.GetEntry(v10);
             if (v11->mUnk_00 == a1) {
                 u16 v12 = v6;
                 if (func_ov003_020df8ec()->mUnk_1d != 0) {
@@ -1689,7 +1689,7 @@ s32 CCapturePlayer::func_ov003_020e00f8(s32 a1) {
         /* 53 */ u8 mUnk_53;
     };
 
-    data_020bd37c.func_0205f25c(a1);
+    gPokeParamTable.GetEntry(a1);
     v1 = gCapturePokemonTable.GetEntry((u16) a1);
     mUnk_20[mUnk_1e].mUnk_00 = a1;
     mUnk_20[mUnk_1e].mUnk_0b = v1->mUnk_4b;
@@ -1697,9 +1697,9 @@ s32 CCapturePlayer::func_ov003_020e00f8(s32 a1) {
     mUnk_20[mUnk_1e].mUnk_02 = 0;
     mUnk_20[mUnk_1e].mUnk_0d = 0;
     v2 = func_ov003_020ffa44(data_ov003_0211e224);
-    v3 = data_020bd4c0.mUnk_00.GetRowCount();
+    v3 = gMultiPartnerTable.mUnk_00.GetRowCount();
     for (v4 = 0; v4 < v3; v4++) {
-        v5 = (struct Unkov003_020dcb58T *) data_020bd4c0.func_0205f578(v4);
+        v5 = (struct Unkov003_020dcb58T *) gMultiPartnerTable.GetEntry(v4);
         if (v5->mUnk_00 != a1) {
             continue;
         }
@@ -1970,7 +1970,7 @@ s32 CCapturePlayer::func_ov003_020e0990() {
             v4 = CCapturePokemonManage::Next(&v6);
             if (v4) {
                 do {
-                    if (func_ov003_020edb24(v3, v4->mUnk_24c->mUnk_3e) >= 2) {
+                    if (func_ov003_020edb24(v3, v4->mUnk_24c->mAssistRateIndex) >= 2) {
                         mUnk_98.mUnk_50 = 1;
                         return 1;
                     }

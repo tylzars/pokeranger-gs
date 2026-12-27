@@ -5,10 +5,10 @@
 #include "main/code_02009e6c.h"
 
 class MenuManager;
-struct Unk0205f450;
-struct Unk0205f25c;
+struct BrowserRow;
+struct PokeParam;
 
-extern class UnkStruct_020bd444 data_020bd444;
+extern class BrowserTable gBrowserTable;
 
 void ReleasePartyList(void *list);
 void func_020601cc(void *a0);

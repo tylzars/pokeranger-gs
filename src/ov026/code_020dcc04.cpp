@@ -419,7 +419,7 @@ void CMultiPlayQuestStartScene::func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s3
         v1 = mUnk_2398->GetMessage(0x1000112, a2 + 2);
         mUnk_10.SetExtObjVisible(0, 7, 1);
         mUnk_10.SetButtonVisible(0, 9, 1);
-        v4 = data_020bd37c.func_0205f25c(a3)->mUnk_3c << 2;
+        v4 = gPokeParamTable.GetEntry(a3)->mIconNumber << 2;
         mUnk_10.ReloadObjFiles(0, mUnk_2488, v4 + 0xe7a, v4 + 0xe79, v4 + 0xe7b, v4 + 0xe7c, 1);
     }
     switch (gSaveData.GetLanguage()) {

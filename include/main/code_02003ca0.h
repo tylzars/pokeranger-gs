@@ -10,9 +10,9 @@ struct BackupManager;
 
 struct BackupRegion;
 class CBackup;
-struct Unk0205ec58;
+struct RangerNetMissionRecord;
 struct BackupScript;
-struct Unk020bd358;
+struct RangerNetMissionFlags;
 struct Unkov002_020d4140F;
 struct Unkov002_020d4140G;
 struct Unkov002_02119094B;
@@ -30,13 +30,18 @@ struct BackupRegion {
     /* 4 */ s32 mSizeOrCopyCount;
 };
 
-// The 8 byte record behind data_020bd358: two fixed marks around two sets of flags. It starts at one of the first 32
-// words of the buffer.
-struct Unk0205ec58 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+// First and last halfword of a valid RangerNetMissionRecord
+#define RANGER_NET_RECORD_START_MAGIC 0x8c2d
+#define RANGER_NET_RECORD_END_MAGIC 0xa14b
+// Missions the record keeps bits for
+#define RANGER_NET_MISSION_COUNT 7
+// The 8 byte record of the Ranger Net missions: two fixed magic values around the result and completed bits. It starts
+// at one of the first 32 words of the buffer.
+struct RangerNetMissionRecord {
+    /* 0 */ u16 mStartMagic;
+    /* 2 */ u16 mResultBits;
+    /* 4 */ u16 mCompletedBits;
+    /* 6 */ u16 mEndMagic;
 };
 
 struct BackupScript {
@@ -69,18 +74,18 @@ struct BackupScript {
     /* 250 */ s32 mUnk_250;
 };
 
-struct Unk020bd358 {
-    Unk020bd358();
-    ~Unk020bd358();
-    s32 func_0205f06c(s32 a1);
-    s32 func_0205edb0(s32 a1);
-    void func_0205efd8(s32 a1, s32 a2);
-    void func_0205ec58(s32 a1, s32 a2);
-    void func_0205ebd4();
-    void func_0205ee54(s32 a1, s32 a2);
-    s32 func_0205ef30(s32 a1);
-    /* 0 */ u32 *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct RangerNetMissionFlags {
+    RangerNetMissionFlags();
+    ~RangerNetMissionFlags();
+    BOOL IsCompleted(s32 a1);
+    BOOL HasResult(s32 a1);
+    void SetCompleted(s32 a1, s32 a2);
+    void SetHasResult(s32 a1, s32 a2);
+    void Reset();
+    void SetResultSent(s32 a1, s32 a2);
+    BOOL IsResultSent(s32 a1);
+    /* 0 */ u32 *mBuffer;
+    /* 4 */ s32 mRecordOffset;
 };
 
 class CBackupBase {
@@ -206,7 +211,7 @@ extern struct BackupRegion gSingleCopyBackupRegions[5];
 extern struct BackupRegion gTwoCopyBackupRegions[5];
 extern struct BackupRegion *gBackupRegionTables[9];
 extern BOOL gBackupIdentified;
-extern struct Unk020bd358 data_020bd358;
+extern struct RangerNetMissionFlags gRangerNetMissionFlags;
 
 BOOL IntersectSegmentCircle(struct Vec2 *outPoint, s32 segment, s32 margin, struct UnkS32x4 *circle);
 s32 GetPointSideOfLine(struct UnkS32x4 *line, struct UnkS32x4 *point);

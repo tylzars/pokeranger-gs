@@ -14,7 +14,7 @@ struct Unkov003_020f26f4B;
 struct UnkS32x4;
 class CPokemonSkill;
 class CCaptureActorDataManage;
-struct Unk0205f25c;
+struct PokeParam;
 struct Unkov003_020ea56cV;
 
 struct Unkov003_020eb7c4;
@@ -80,7 +80,7 @@ struct Unkov003_020ea56cV {
     /* 2e0 */ CActor mUnk_2e0;
     /* 4b4 */ CActorDataManage mUnk_4b4;
     /* 4ec */ class CCapturePlayer *mUnk_4ec;
-    /* 4f0 */ struct Unk0205f25c *mUnk_4f0;
+    /* 4f0 */ struct PokeParam *mUnk_4f0;
     /* 4f4 */ struct Unkov003_020f26f4B *mUnk_4f4;
     /* 4f8 */ struct Unk02042074 *mUnk_4f8;
     /* 4fc */ u8 pad_4fc[0x4];

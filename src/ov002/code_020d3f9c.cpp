@@ -840,13 +840,13 @@ CFieldWildPokemon *CFieldContext::func_v15() {
                 CFieldPlayer *m = func_v11(-1);
                 s32 dz = m->mHeightMotion.mBaseHeight + m->mHeightMotion.mOffset -
                          (e->mHeightMotion.mBaseHeight + e->mHeightMotion.mOffset);
-                u8 rx = e->mUnk_838->mUnk_19;
+                u8 rx = e->mUnk_838->mCollisionRadius;
                 if (AbsValue(dx) < rx << 0xc) {
                     dx = q.mX - p.mX;
-                    u8 ry = e->mUnk_838->mUnk_19;
+                    u8 ry = e->mUnk_838->mCollisionRadius;
                     if (AbsValue(dy) < ry << 0xc && AbsValue(dz) < 0x20000) {
                         dy = q.mY - p.mY;
-                        u8 r = e->mUnk_838->mUnk_19;
+                        u8 r = e->mUnk_838->mCollisionRadius;
                         if (ComputeApproxLength(dx, dy) < r << 0xc) {
                             return e;
                         }
@@ -1255,40 +1255,40 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
             o->mUnk_14 = a->mUnk_48;
             for (s32 i = 0; i < l->mEntryCount; i++) {
                 struct Unk020400f8B *e = func_ov002_020d6408_inline2(l, i);
-                Unk0205f2b4 *d = data_020bd3a4.func_0205f2b4(e->mUnk_06);
+                TargetObjectParam *d = gTargetObjectParamTable.GetEntry(e->mUnk_06);
                 struct ActorData *r;
                 CFieldTargetObject *p;
                 s32 g = 5;
 
-                if (d->mUnk_0b == 0 || d->mUnk_0c == 0) {
+                if (d->mBodyWidth == 0 || d->mBodyHeight == 0) {
                     g |= 0x40;
                 }
-                r = h->FindOrLoadData(d->mUnk_00 + 0x89a, b | 0x1f, g, 0, 0, 0, 0, 0, 0);
-                p = o->func_ov002_020ed510(d->mUnk_04);
+                r = h->FindOrLoadData(d->mActorNumber + 0x89a, b | 0x1f, g, 0, 0, 0, 0, 0, 0);
+                p = o->func_ov002_020ed510(d->mKind);
                 p->SetPositionXY(e->mUnk_00 << 12, e->mUnk_02 << 12);
                 p->SetData(r, 0);
                 p->Enable();
                 p->func_v5(1, 0);
                 p->SetFacingAngle(0);
                 p->mDrawImp.mPolygonId = 7;
-                p->func_v32(d->mUnk_09, d->mUnk_0a, d->mUnk_0b, d->mUnk_0c);
-                p->func_ov002_020f7794(d->mUnk_19, d->mUnk_1a);
-                y1 = d->mUnk_18 << 12;
-                x1 = d->mUnk_17 << 12;
+                p->func_v32(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
+                p->func_ov002_020f7794(d->mShadowScaleX, d->mShadowScaleY);
+                y1 = d->mShadowY << 12;
+                x1 = d->mShadowX << 12;
                 p->mUnk_7cc.mX = x1;
                 p->mUnk_7cc.mY = y1;
                 p->mUnk_875 = 0;
-                p->mUnk_875 |= d->mUnk_12;
-                p->func_ov002_020edf6c(d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11, d->mUnk_0d);
+                p->mUnk_875 |= d->mFlags;
+                p->func_ov002_020edf6c(d->mAreaX, d->mAreaY, d->mAreaWidth, d->mAreaHeight, d->mIsEllipse);
                 p->mUnk_870 = e->mUnk_06;
-                p->func_v48(d->mUnk_04, e->mUnk_0e, e->mUnk_10, e->mUnk_12, e->mUnk_14, e->mUnk_16);
+                p->func_v48(d->mKind, e->mUnk_0e, e->mUnk_10, e->mUnk_12, e->mUnk_14, e->mUnk_16);
                 p->mUnk_920 = d;
                 p->mUnk_08 = a->mUnk_48 + i;
                 p->mUnk_878 = e->mUnk_0a;
                 if (a->mUnk_72 == 1) {
                     p->mUnk_5e0.Disable();
                 }
-                if (mUnk_22ba == 1 && (d->mUnk_12 & 0x10) != 0) {
+                if (mUnk_22ba == 1 && (d->mFlags & 0x10) != 0) {
                     CActorEffect *t = mUnk_22fc.AddEffect(EFFECT_KIND_BASE);
 
                     t->SetStateData(1, mUnk_22c4.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
@@ -1317,7 +1317,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
         if (l != NULL) {
             for (s32 i = 0; i < l->mEntryCount; i++) {
                 struct Unk020400f8B *e = func_ov002_020d6408_inline2(l, i);
-                Unk0205f25c *d = data_020bd37c.func_0205f25c(e->mUnk_06);
+                PokeParam *d = gPokeParamTable.GetEntry(e->mUnk_06);
                 CFieldWildPokemon *p = (CFieldWildPokemon *) o->AddActor(func_v34(), 1);
                 struct ActorData *r;
                 s32 g;
@@ -1338,9 +1338,9 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                 u = s + e->mUnk_1a;
                 w = e->mUnk_1c + u;
                 if (w == 0) {
-                    s = d->mUnk_50;
-                    u = s + d->mUnk_51;
-                    w = d->mUnk_52 + u;
+                    s = d->mFirstBehaviorWeight;
+                    u = s + d->mSecondBehaviorWeight;
+                    w = d->mThirdBehaviorWeight + u;
                 }
                 if (w != 0) {
                     u16 f = func_ov002_020d6408_inline9(w);
@@ -1352,9 +1352,9 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                         k = 2;
                     }
                 }
-                p->func_ov002_020ff26c(0, d->mUnk_4f);
-                p->func_ov002_020ff26c(1, d->mUnk_1a);
-                p->func_ov002_020ff26c(2, d->mUnk_1b);
+                p->func_ov002_020ff26c(0, d->mFirstBehavior);
+                p->func_ov002_020ff26c(1, d->mSecondBehavior);
+                p->func_ov002_020ff26c(2, d->mThirdBehavior);
                 p->mUnk_a9c = &mUnk_22bc;
                 p->func_ov002_020fa070(0);
                 p->func_v36(k);
@@ -1365,37 +1365,37 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                 p->mUnk_1018 = e->mUnk_12;
                 p->mUnk_101a = e->mUnk_14;
                 p->mUnk_101c = e->mUnk_16;
-                if (d->mUnk_3f == 5) {
+                if (d->mFieldActorKind == 5) {
                     g |= 0x7000000;
                 }
                 if (k == 1) {
-                    if (d->mUnk_23 >= 0) {
-                        g |= 8 << d->mUnk_23;
+                    if (d->mStartAnim >= 0) {
+                        g |= 8 << d->mStartAnim;
                     }
-                    if (d->mUnk_24 >= 0) {
-                        g |= 8 << d->mUnk_24;
+                    if (d->mMainAnim >= 0) {
+                        g |= 8 << d->mMainAnim;
                     }
-                    if (d->mUnk_25 >= 0) {
-                        g |= 8 << d->mUnk_25;
+                    if (d->mEndAnim >= 0) {
+                        g |= 8 << d->mEndAnim;
                     }
                 }
                 switch (p->mUnk_bc0) {
                     case 3:
                     case 9:
                     case 16:
-                        p->mUnk_c08.LoadSkill(d->mUnk_42);
+                        p->mUnk_c08.LoadSkill(d->mSkillId);
                         p->mUnk_c08.CreateShadows(m, 1, 0);
                     case 1:
                     case 2:
                     case 5:
-                        if (d->mUnk_23 >= 0) {
-                            g |= 8 << d->mUnk_23;
+                        if (d->mStartAnim >= 0) {
+                            g |= 8 << d->mStartAnim;
                         }
-                        if (d->mUnk_24 >= 0) {
-                            g |= 8 << d->mUnk_24;
+                        if (d->mMainAnim >= 0) {
+                            g |= 8 << d->mMainAnim;
                         }
-                        if (d->mUnk_25 >= 0) {
-                            g |= 8 << d->mUnk_25;
+                        if (d->mEndAnim >= 0) {
+                            g |= 8 << d->mEndAnim;
                         }
                         break;
                     case 6:
@@ -1424,14 +1424,14 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                         break;
                     }
                     case 10:
-                        if (d->mUnk_23 >= 0) {
-                            g |= 8 << d->mUnk_23;
+                        if (d->mStartAnim >= 0) {
+                            g |= 8 << d->mStartAnim;
                         }
-                        if (d->mUnk_24 >= 0) {
-                            g |= 8 << d->mUnk_24;
+                        if (d->mMainAnim >= 0) {
+                            g |= 8 << d->mMainAnim;
                         }
-                        if (d->mUnk_25 >= 0) {
-                            g |= 8 << d->mUnk_25;
+                        if (d->mEndAnim >= 0) {
+                            g |= 8 << d->mEndAnim;
                         }
                     case 11:
                         g |= 0x6000000;
@@ -1441,7 +1441,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                         g |= 0x5000000;
                         break;
                 }
-                r = h->FindOrLoadData(d->mUnk_00 + 0x6b7, g, 5, 0, 0, 0, 0, 0, 0);
+                r = h->FindOrLoadData(d->mActorNumber + 0x6b7, g, 5, 0, 0, 0, 0, 0, 0);
                 if (q != NULL) {
                     x = q[i].mUnk_08;
                     y = q[i].mUnk_0c;
@@ -1454,8 +1454,8 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                     v2 = 0x10000000 | a->mUnk_54 << 16 | i;
                 }
                 p->func_v34(x, y, z, e->mUnk_00 << 12, e->mUnk_02 << 12, r, j);
-                p->mHeightMotion.mBaseHeight = d->mUnk_53 << 12;
-                p->func_ov002_020f9d0c(d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
+                p->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
+                p->func_ov002_020f9d0c(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
                 p->mUnk_08 = v2;
                 p->mUnk_85c = e->mUnk_06;
                 p->mUnk_838 = d;
@@ -1463,7 +1463,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                 if (a->mUnk_72 == 1) {
                     p->mUnk_5e0.Disable();
                 } else {
-                    func_ov002_020d6408_inline11(p, (d->mUnk_4e << 12) / 64);
+                    func_ov002_020d6408_inline11(p, (d->mShadowScale << 12) / 64);
                     p->func_ov002_020f6cf8();
                 }
                 p->mDrawImp.mPolygonId = 6;
@@ -1564,13 +1564,13 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                 s32 y = 0;
 
                 if (e->mUnk_0c == 0) {
-                    Unk0205f30c *d = data_020bd3cc.func_0205f30c(e->mUnk_06);
-                    r = h->FindOrLoadData(d->mUnk_00 + 0x82c, g, 5, 0, 0, 0, 0, 0, 0);
+                    PartyNpcParam *d = gPartyNpcParamTable.GetEntry(e->mUnk_06);
+                    r = h->FindOrLoadData(d->mActorNumber + 0x82c, g, 5, 0, 0, 0, 0, 0, 0);
                 } else {
-                    Unk0205f25c *d = data_020bd37c.func_0205f25c(e->mUnk_06);
-                    r = h->FindOrLoadData(d->mUnk_00 + 0x6b7, f, 5, 0, 0, 0, 0, 0, 0);
-                    x = (d->mUnk_4e << 12) / 64;
-                    y = d->mUnk_53 << 12;
+                    PokeParam *d = gPokeParamTable.GetEntry(e->mUnk_06);
+                    r = h->FindOrLoadData(d->mActorNumber + 0x6b7, f, 5, 0, 0, 0, 0, 0, 0);
+                    x = (d->mShadowScale << 12) / 64;
+                    y = d->mBaseHeight << 12;
                 }
                 p = (CFieldNpc *) o->AddActor(NULL, 1);
                 p->SetPositionAndHeight(e->mUnk_00 << 12, e->mUnk_02 << 12, y);
@@ -1800,13 +1800,13 @@ void CFieldContext::func_v8(s32 a1, s32 a2, s32 a3, u16 a4, s32 a5) {
     a0->func_ov002_020d7fd4();
 }
 
-extern class UnkStruct_020bd3f4 data_020bd3f4;
+extern class ChapterStartTable gChapterStartTable;
 
 void CFieldContext::func_ov002_020d832c(s32 a1) {
     struct ChapterStartRow *v1;
     Unk0203f4a8 *v2;
 
-    v1 = data_020bd3f4.func_0205f364(a1);
+    v1 = gChapterStartTable.GetEntry(a1);
     func_ov002_020d7ed8(v1->mMapId);
     func_ov002_020d8744();
     func_ov002_020d85e8(a1);
@@ -1893,7 +1893,7 @@ void CFieldContext::func_ov002_020d85e8(s32 a1) {
 
     mUnk_22b0 = a1;
     v1 = gBinaryFileLoadManage;
-    v2 = data_020bd3f4.func_0205f364(a1);
+    v2 = gChapterStartTable.GetEntry(a1);
     v1->Load(&mUnk_1fd0, v2->mUnk_02 + 0x47d, mUnk_2370, 0);
     mUnk_2378->Load(v2->mUnk_03 + 0x1000003, mUnk_2374);
     gMessageFiles.Add(mUnk_2378);
@@ -1905,7 +1905,7 @@ void CFieldContext::func_ov002_020d8698(s32 a1) {
     s32 v2;
 
     mUnk_22b0 = a1;
-    v1 = data_020bd3f4.func_0205f364(a1);
+    v1 = gChapterStartTable.GetEntry(a1);
     v2 = gSaveData.GetBackupSlotBuffer()->mBodySize >> 8;
     func_02079fa8(gSaveData.GetBackupSlotBuffer(), mUnk_2370);
     mUnk_1fd0.SetData(mUnk_2370, v2, 1);
@@ -2099,11 +2099,11 @@ static inline s32 func_ov002_020d8cf8_inline(s32 a) {
     return (a << 12) / 64;
 }
 
-static inline void func_ov002_020d8cf8_inline2(CFieldActor *a, s32 b, Unk0205f25c *c) {
+static inline void func_ov002_020d8cf8_inline2(CFieldActor *a, s32 b, PokeParam *c) {
     if (b == 1) {
         a->mUnk_5e0.Disable();
     } else {
-        a->func_ov002_020e71a8_inline(func_ov002_020d8cf8_inline(c->mUnk_4e));
+        a->func_ov002_020e71a8_inline(func_ov002_020d8cf8_inline(c->mShadowScale));
         a->func_ov002_020f6cf8();
     }
 }
@@ -2118,7 +2118,7 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
             func_v13(-1)->func_ov002_020ea380(p);
         }
         if (p != NULL) {
-            Unk0205f25c *c = data_020bd37c.func_0205f25c(b);
+            PokeParam *c = gPokeParamTable.GetEntry(b);
             s32 f = 3;
             s32 x;
             s32 y;
@@ -2128,28 +2128,28 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
                 x = func_ov002_020da124();
                 y = 0xb400;
             } else {
-                if (c->mUnk_23 >= 0) {
-                    f |= 8 << c->mUnk_23;
+                if (c->mStartAnim >= 0) {
+                    f |= 8 << c->mStartAnim;
                 }
-                if (c->mUnk_24 >= 0) {
-                    f |= 8 << c->mUnk_24;
+                if (c->mMainAnim >= 0) {
+                    f |= 8 << c->mMainAnim;
                 }
-                if (c->mUnk_25 >= 0) {
-                    f |= 8 << c->mUnk_25;
+                if (c->mEndAnim >= 0) {
+                    f |= 8 << c->mEndAnim;
                 }
                 x = func_ov002_020da130(0);
                 y = func_ov002_020da178() * 4;
             }
-            struct ActorData *r = mUnk_1e34.FindOrLoadData(c->mUnk_00 + 0x6b7, f, 12, x, y, 0, 0, 0, 0);
+            struct ActorData *r = mUnk_1e34.FindOrLoadData(c->mActorNumber + 0x6b7, f, 12, x, y, 0, 0, 0, 0);
             p->SetData(r, func_ov002_020da3e4());
             p->mUnk_838 = c;
             p->Enable();
             p->SetPosition(func_v11(-1)->GetPosition());
-            p->mHeightMotion.mBaseHeight = c->mUnk_53 << 12;
+            p->mHeightMotion.mBaseHeight = c->mBaseHeight << 12;
             p->func_v5(1, 0);
             p->SetFacingMode(1, 0);
             p->SetFacingAngle(0x4000);
-            p->func_ov002_020f9d0c(c->mUnk_4a, c->mUnk_4b, c->mUnk_4c, c->mUnk_4d);
+            p->func_ov002_020f9d0c(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
             p->mUnk_85c = b;
             p->mDrawImp.mPolygonId = 2;
             p->mUnk_860_3 = 1;
@@ -2157,9 +2157,9 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
             func_ov002_020d8cf8_inline2(p, a, c);
             CFieldCompanionState *q = (CFieldCompanionState *) mUnk_12c->mUnk_804;
             ((CFieldPartnerPokemonState *) q)
-                ->func_ov002_020d8cf8_inline((c->mUnk_4c / 2 + 1) << 12, (c->mUnk_4d / 2 + 1) << 12);
-            q->func_ov002_020d8cf8_inline2(-((c->mUnk_4c / 2 + 10) << 12), -((c->mUnk_4d / 2 + 5) << 12));
-            ((CFieldPartnerPokemonState *) q)->mUnk_140 = (c->mUnk_19 / 2) << 12;
+                ->func_ov002_020d8cf8_inline((c->mBodyWidth / 2 + 1) << 12, (c->mBodyHeight / 2 + 1) << 12);
+            q->func_ov002_020d8cf8_inline2(-((c->mBodyWidth / 2 + 10) << 12), -((c->mBodyHeight / 2 + 5) << 12));
+            ((CFieldPartnerPokemonState *) q)->mUnk_140 = (c->mCollisionRadius / 2) << 12;
         }
     }
 
@@ -2171,22 +2171,22 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
 
         if (p != NULL) {
             s32 d = gSaveData.GetPartyPokemonId(i, a);
-            Unk0205f25c *c = data_020bd37c.func_0205f25c(d);
+            PokeParam *c = gPokeParamTable.GetEntry(d);
 
             p->func_ov002_020f99b4();
             p->mUnk_860_1 = 1;
             struct ActorData *r =
-                mUnk_1e34.FindOrLoadData(c->mUnk_00 + 0x6b7, 3, 12, func_ov002_020da130(k), 0xac00, 0, 0, 0, 0);
+                mUnk_1e34.FindOrLoadData(c->mActorNumber + 0x6b7, 3, 12, func_ov002_020da130(k), 0xac00, 0, 0, 0, 0);
             p->SetData(r, func_ov002_020da3fc(k));
             p->mUnk_08 = gSaveData.GetPartyObjectId(i, a);
             p->mUnk_838 = c;
             p->Enable();
             p->SetPosition(func_v11(-1)->GetPosition());
-            p->mHeightMotion.mBaseHeight = c->mUnk_53 << 12;
+            p->mHeightMotion.mBaseHeight = c->mBaseHeight << 12;
             p->func_v5(1, 0);
             p->SetFacingMode(1, 0);
             p->SetFacingAngle(0x4000);
-            p->func_ov002_020f9d0c(c->mUnk_4a, c->mUnk_4b, c->mUnk_4c, c->mUnk_4d);
+            p->func_ov002_020f9d0c(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
             p->mUnk_85c = d;
             p->mDrawImp.mPolygonId = 4;
             p->mUnk_824.mUnk_0c = 0x4000;
@@ -2206,9 +2206,9 @@ void CFieldContext::func_ov002_020d8cf8(s32 a, s32 b) {
             struct ActorData *r;
 
             if (gSaveData.GetSaveValue_inline()->mUnk_15c[i] != 0x7fff) {
-                Unk0205f30c *c = data_020bd3cc.func_0205f30c(gSaveData.GetSaveValue_inline()->mUnk_15c[i]);
-                r = mUnk_1e34.FindOrLoadData(c->mUnk_00 + 0x82c, 3, 12, func_ov002_020da150(i), func_ov002_020da180(i),
-                                             0, 0, 0, 0);
+                PartyNpcParam *c = gPartyNpcParamTable.GetEntry(gSaveData.GetSaveValue_inline()->mUnk_15c[i]);
+                r = mUnk_1e34.FindOrLoadData(c->mActorNumber + 0x82c, 3, 12, func_ov002_020da150(i),
+                                             func_ov002_020da180(i), 0, 0, 0, 0);
             } else {
                 s32 e = gSaveData.GetSaveValue_inline2() == 0 ? 0x6ac : 0x6a1;
                 r = mUnk_1e34.FindOrLoadData(e, 3, 12, func_ov002_020da150(i), func_ov002_020da180(i), 0, 0, 0, 0);
@@ -2247,7 +2247,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
             mUnk_21cc = 0;
             func_ov002_020f6224(&mUnk_21e0);
             if (mUnk_21d4 >= 0) {
-                Unk0205f25c *a = data_020bd37c.func_0205f25c(mUnk_21d4);
+                PokeParam *a = gPokeParamTable.GetEntry(mUnk_21d4);
                 s32 b = 3;
                 s32 c;
                 s32 d;
@@ -2256,19 +2256,19 @@ s32 CFieldContext::func_ov002_020d94d0() {
                     c = func_ov002_020da124();
                     d = 0xb400;
                 } else {
-                    if (a->mUnk_23 >= 0) {
-                        b |= 8 << a->mUnk_23;
+                    if (a->mStartAnim >= 0) {
+                        b |= 8 << a->mStartAnim;
                     }
-                    if (a->mUnk_24 >= 0) {
-                        b |= 8 << a->mUnk_24;
+                    if (a->mMainAnim >= 0) {
+                        b |= 8 << a->mMainAnim;
                     }
-                    if (a->mUnk_25 >= 0) {
-                        b |= 8 << a->mUnk_25;
+                    if (a->mEndAnim >= 0) {
+                        b |= 8 << a->mEndAnim;
                     }
                     c = func_ov002_020da130(0);
                     d = func_ov002_020da178() * 4;
                 }
-                mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, a->mUnk_00 + 0x6b7, b, 12, c, d, 0, 0, 0, 0);
+                mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, a->mActorNumber + 0x6b7, b, 12, c, d, 0, 0, 0, 0);
                 mUnk_21c8 = 2;
             } else {
                 mUnk_21c8 = 3;
@@ -2276,7 +2276,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
             break;
         case 2:
             if (mUnk_21e0.func_ov002_020f62f8()) {
-                Unk0205f25c *a = data_020bd37c.func_0205f25c(mUnk_21d4);
+                PokeParam *a = gPokeParamTable.GetEntry(mUnk_21d4);
                 struct ActorData *b = mUnk_21e0.mUnk_24;
                 mUnk_12c->func_ov002_020f99b4();
                 func_v13(-1)->func_ov002_020ea39c(mUnk_12c);
@@ -2284,41 +2284,41 @@ s32 CFieldContext::func_ov002_020d94d0() {
                 mUnk_12c->SetData(b, func_ov002_020da3e4());
                 mUnk_12c->mUnk_838 = a;
                 mUnk_12c->SetPosition(func_v11(-1)->GetPosition());
-                mUnk_12c->mHeightMotion.mBaseHeight = a->mUnk_53 << 12;
+                mUnk_12c->mHeightMotion.mBaseHeight = a->mBaseHeight << 12;
                 mUnk_12c->func_v5(1, 0);
                 mUnk_12c->SetFacingMode(1, 0);
                 mUnk_12c->SetFacingAngle(0x4000);
-                mUnk_12c->func_ov002_020f9d0c(a->mUnk_4a, a->mUnk_4b, a->mUnk_4c, a->mUnk_4d);
+                mUnk_12c->func_ov002_020f9d0c(a->mBodyX, a->mBodyY, a->mBodyWidth, a->mBodyHeight);
                 mUnk_12c->mUnk_85c = mUnk_21d4;
                 mUnk_12c->mDrawImp.mPolygonId = 2;
                 mUnk_12c->mUnk_860_3 = 1;
                 if (mUnk_21d0 == 1) {
                     mUnk_12c->mUnk_5e0.Disable();
                 } else {
-                    s32 c = (a->mUnk_4e << 12) / 64;
+                    s32 c = (a->mShadowScale << 12) / 64;
                     CFieldPokemon *d = mUnk_12c;
                     d->mUnk_7c4 = c;
                     d->mUnk_7c8 = c;
                     mUnk_12c->func_ov002_020f6cf8();
                 }
-                s32 d = a->mUnk_4c / 2 + 1;
-                s32 e = a->mUnk_4d / 2 + 1;
+                s32 d = a->mBodyWidth / 2 + 1;
+                s32 e = a->mBodyHeight / 2 + 1;
                 CFieldPartnerPokemonState *f = (CFieldPartnerPokemonState *) mUnk_12c->mUnk_804;
-                func_ov002_020d94d0_inline(f, a->mUnk_4c / 2 + 1, a->mUnk_4d / 2 + 1);
-                s32 g = (a->mUnk_4c / 2 + 10) << 12;
-                s32 h = (a->mUnk_4d / 2 + 5) << 12;
+                func_ov002_020d94d0_inline(f, a->mBodyWidth / 2 + 1, a->mBodyHeight / 2 + 1);
+                s32 g = (a->mBodyWidth / 2 + 10) << 12;
+                s32 h = (a->mBodyHeight / 2 + 5) << 12;
                 f->mUnk_08 = -g;
                 f->mUnk_0c = -h;
-                f->mUnk_140 = a->mUnk_19 / 2 << 12;
+                f->mUnk_140 = a->mCollisionRadius / 2 << 12;
                 mUnk_21c8 = 3;
             }
             break;
         case 3:
             if (mUnk_21cc < gSaveData.GetPartyCount(mUnk_21d0)) {
                 mUnk_21d8 = func_ov002_020da32c();
-                Unk0205f25c *a = data_020bd37c.func_0205f25c(gSaveData.GetPartyPokemonId(mUnk_21cc, mUnk_21d0));
-                mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, a->mUnk_00 + 0x6b7, 3, 12, func_ov002_020da130(mUnk_21d8),
-                                              0xac00, 0, 0, 0, 0);
+                PokeParam *a = gPokeParamTable.GetEntry(gSaveData.GetPartyPokemonId(mUnk_21cc, mUnk_21d0));
+                mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, a->mActorNumber + 0x6b7, 3, 12,
+                                              func_ov002_020da130(mUnk_21d8), 0xac00, 0, 0, 0, 0);
                 mUnk_21c8 = 4;
             } else if (mUnk_21d0 != 0) {
                 mUnk_21c8 = 7;
@@ -2330,7 +2330,7 @@ s32 CFieldContext::func_ov002_020d94d0() {
         case 4:
             if (mUnk_21e0.func_ov002_020f62f8()) {
                 s32 a = gSaveData.GetPartyPokemonId(mUnk_21cc, mUnk_21d0);
-                Unk0205f25c *b = data_020bd37c.func_0205f25c(a);
+                PokeParam *b = gPokeParamTable.GetEntry(a);
                 struct ActorData *c = mUnk_21e0.mUnk_24;
                 CFieldPokemon *d = data_ov002_0212981c.AddActor(func_ov002_020da190(mUnk_21d8), 0);
                 d->func_ov002_020f99b4();
@@ -2339,18 +2339,18 @@ s32 CFieldContext::func_ov002_020d94d0() {
                 d->mUnk_08 = gSaveData.GetPartyObjectId(mUnk_21cc, mUnk_21d0);
                 d->mUnk_838 = b;
                 d->SetPosition(func_v11(-1)->GetPosition());
-                d->mHeightMotion.mBaseHeight = b->mUnk_53 << 12;
+                d->mHeightMotion.mBaseHeight = b->mBaseHeight << 12;
                 d->func_v5(1, 0);
                 d->SetFacingMode(1, 0);
                 d->SetFacingAngle(0x4000);
-                d->func_ov002_020f9d0c(b->mUnk_4a, b->mUnk_4b, b->mUnk_4c, b->mUnk_4d);
+                d->func_ov002_020f9d0c(b->mBodyX, b->mBodyY, b->mBodyWidth, b->mBodyHeight);
                 d->mUnk_85c = a;
                 d->mDrawImp.mPolygonId = 4;
                 func_v13(-1)->func_ov002_020ea39c(d);
                 if (mUnk_21d0 == 1) {
                     d->mUnk_5e0.Disable();
                 } else {
-                    s32 e = (b->mUnk_4e << 12) / 64;
+                    s32 e = (b->mShadowScale << 12) / 64;
                     d->mUnk_7c4 = e;
                     d->mUnk_7c8 = e;
                     d->func_ov002_020f6cf8();
@@ -2364,9 +2364,9 @@ s32 CFieldContext::func_ov002_020d94d0() {
             if (a < gSaveData.GetPartyNpcCount()) {
                 Unk020bd320A *b = gSaveData.GetSaveValue_inline();
                 if (b->mUnk_15c[a] != 0x7fff) {
-                    Unk0205f30c *c = data_020bd3cc.func_0205f30c(b->mUnk_15c[a]);
+                    PartyNpcParam *c = gPartyNpcParamTable.GetEntry(b->mUnk_15c[a]);
                     s32 d = func_ov002_020da150(mUnk_21cc);
-                    mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, c->mUnk_00 + 0x82c, 3, 12, d,
+                    mUnk_21e0.func_ov002_020f6258(&mUnk_1e34, c->mActorNumber + 0x82c, 3, 12, d,
                                                   func_ov002_020da180(mUnk_21cc), 0, 0, 0, 0);
                 } else {
                     s32 c = (u8) b->mUnk_00_0 == 0 ? 0x6ac : 0x6a1;
@@ -2453,7 +2453,7 @@ void CFieldContext::func_ov002_020d9f5c(BOOL a1) {
     v3 = 0;
     for (; v3 < v2->mActorCount; v3++) {
         v4 = v2->GetActor(v3);
-        if (v4 && (a1 == 0 || (v4->mUnk_920->mUnk_12 & 0x20) == 0)) {
+        if (v4 && (a1 == 0 || (v4->mUnk_920->mFlags & 0x20) == 0)) {
             v5 = v1->GetTargetObjectState(mUnk_1f30, v3);
             switch (v5) {
                 case 0:

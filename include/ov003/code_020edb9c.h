@@ -12,7 +12,7 @@
 #include "ov003/code_020f88bc.h"
 #include "types.h"
 
-struct Unk0205f25c;
+struct PokeParam;
 
 struct ScriptBlock;
 #include "main/code_02012fcc.h"
@@ -302,7 +302,7 @@ public:
     /* 0242 */ u16 mUnk_242;
     /* 0244 */ struct Unkov003_020f7744 *mUnk_244;
     /* 0248 */ Unkov003_020f26f4B *mUnk_248;
-    /* 024c */ Unk0205f25c *mUnk_24c;
+    /* 024c */ PokeParam *mUnk_24c;
     /* 0250 */ UnkStruct_020edb9cD mUnk_250[6];
     /* 028c */ CCapturePokemonScriptManage mUnk_28c;
     /* 0294 */ struct ScriptBlock *mUnk_294;

@@ -21,16 +21,16 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-UnkStruct_020bd494 data_020bd494;
+PokePortTable gPokePortTable;
 
-void UnkStruct_020bd494::func_0205f4d0() {
+void PokePortTable::Unload() {
     mUnk_04.Unload();
 }
 
-void UnkStruct_020bd494::func_0205f4e0() {
+void PokePortTable::Load() {
     gBinaryFileLoadManage->Load(&mUnk_04, 0x2539, 0, 0);
 }
 
-struct Unk0205f518 *UnkStruct_020bd494::func_0205f518(u16 a1) {
-    return (struct Unk0205f518 *) mUnk_04.GetRow(a1);
+struct PokePortRow *PokePortTable::GetEntry(u16 pokePortId) {
+    return (struct PokePortRow *) mUnk_04.GetRow(pokePortId);
 }

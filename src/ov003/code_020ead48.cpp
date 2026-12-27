@@ -33,7 +33,7 @@ void Unkov003_020ea56cV::func_ov003_020ead48(struct Unkov003_020eb7c4 *a1, s32 a
 }
 
 void Unkov003_020ea56cV::func_ov003_020ead8c() {
-    mUnk_4f0 = data_020bd37c.func_0205f25c(mUnk_00);
+    mUnk_4f0 = gPokeParamTable.GetEntry(mUnk_00);
     mUnk_4f4 = gCapturePokemonTable.GetEntry(mUnk_00);
     mUnk_4f8 = gPokemonSkillTable.GetEntry(mUnk_02);
     mUnk_27 = mUnk_4f4->mUnk_4d;
@@ -60,7 +60,7 @@ void Unkov003_020ea56cV::func_ov003_020eae54() {
     mUnk_f8.func_v5(8, 1);
     mUnk_f8.SetFacingAngle(mUnk_10);
     mUnk_f8.mAlpha = 0x1f;
-    gSoundManager.StartStreamTwin(mUnk_4f0->mUnk_2e, 0x40);
+    gSoundManager.StartStreamTwin(mUnk_4f0->mBrowserNumber, 0x40);
     mUnk_26 = 1;
     mUnk_24 = 0x3c;
     mUnk_14 = 0;
@@ -75,7 +75,7 @@ void Unkov003_020ea56cV::func_ov003_020eaed4() {
         return;
     }
     mUnk_24 = 0x32;
-    gSoundManager.StartStreamTwin(mUnk_4f0->mUnk_2e, 0x40);
+    gSoundManager.StartStreamTwin(mUnk_4f0->mBrowserNumber, 0x40);
     mUnk_2dc->mHeightMotion.StartJump(0x14000, 0x1e, 0);
     mUnk_2e0.func_v5(1, 1);
     mUnk_26 = 5;

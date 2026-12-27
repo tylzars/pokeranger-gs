@@ -131,18 +131,18 @@ void CBrowserScene::LoadResource() {
     s32 v7;
     char v8[4];
 
-    data_020bd444.func_0205f40c();
+    gBrowserTable.NopBrowserTable();
     if (gSaveData.GetSaveValue(0x25) == 1) {
-        data_020bd444.func_0205f41c(0x9b6);
+        gBrowserTable.Load(0x9b6);
     } else {
-        data_020bd444.func_0205f41c(0x9b5);
+        gBrowserTable.Load(0x9b5);
     }
-    data_020bd46c.func_0205f47c(0x9b7);
+    gBrowserNameOrderTable.Load(0x9b7);
     mUnk_10 = -1;
     mUnk_14 = 0;
     mUnk_18 = 0;
     mUnk_1c = 0;
-    mUnk_2b84 = data_020bd444.mUnk_00.GetRowCount();
+    mUnk_2b84 = gBrowserTable.mUnk_00.GetRowCount();
     for (v2 = 0; v2 < mUnk_2b84; v2++) {
         mUnk_23b4[v2] = -1;
     }
@@ -248,8 +248,8 @@ void CBrowserScene::LoadResource() {
 void CBrowserScene::ReleaseResource() {
     gMessageFiles.UnloadAll();
     mUnk_2c.Release();
-    data_020bd444.func_0205f410();
-    data_020bd46c.func_0205f470();
+    gBrowserTable.Unload();
+    gBrowserNameOrderTable.Unload();
 }
 
 s32 CBrowserScene::func_v2() {
@@ -783,7 +783,7 @@ void CBrowserScene::func_v7(s32 a1) {
 
 s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
     class MessageFiles *v2;
-    Unk0205f25c *v7;
+    PokeParam *v7;
     s32 v4;
     s32 v1;
     s32 v5;
@@ -810,9 +810,9 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
     }
     OS_SPrintf(v3, "%03d", v5);
     mUnk_2c.PrintLabelText(0, 0x1d, v3, 0x13, v6, 1, 0, 0);
-    v7 = data_020bd37c.func_0205f25c(v1);
-    s32 v8 = gSaveData.GetBrowserEntry(v7->mUnk_2e)->mUnk_00;
-    v8 > 0 ? mUnk_2c.PrintLabelText(0, 0x1e, v2->GetMessage(0x100010c, v7->mUnk_2e), 3, v6, 1, 0, 1)
+    v7 = gPokeParamTable.GetEntry(v1);
+    s32 v8 = gSaveData.GetBrowserEntry(v7->mBrowserNumber)->mUnk_00;
+    v8 > 0 ? mUnk_2c.PrintLabelText(0, 0x1e, v2->GetMessage(0x100010c, v7->mBrowserNumber), 3, v6, 1, 0, 1)
            : mUnk_2c.PrintLabelText(0, 0x1e, v2->GetMessage(0x100010c, 0), 3, v6, 1, 0, 0);
     if (v8 <= 2) {
         return;
@@ -874,9 +874,9 @@ void CBrowserScene::func_ov008_020d28a4(s32 a1) {
 void CBrowserScene::func_ov008_020d2a84(s32 a1) {
     s32 v1 = 0;
     for (s32 i = 0; i < mUnk_2b84; i++) {
-        Unk0205f450 *v5 = data_020bd444.func_0205f450(i);
-        s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v5->mUnk_02))->mUnk_2e)->mUnk_00;
-        mUnk_23b4[mUnk_2b88] = v5->mUnk_02;
+        BrowserRow *v5 = gBrowserTable.GetEntry(i);
+        s32 v6 = gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(v5->mPokemonId))->mBrowserNumber)->mUnk_00;
+        mUnk_23b4[mUnk_2b88] = v5->mPokemonId;
         mUnk_2b88++;
         if (v6 > 0) {
             v1 = mUnk_2b88;
@@ -891,48 +891,53 @@ void CBrowserScene::func_ov008_020d2a84(s32 a1) {
 
 void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
     for (s32 v1 = 0; v1 < mUnk_2b84; v1++) {
-        struct Unk0205f4b0 *v4 = data_020bd46c.func_0205f4b0(v1);
+        struct BrowserNameOrderRow *v4 = gBrowserNameOrderTable.GetEntry(v1);
         switch (gSaveData.GetLanguage()) {
             case 1: {
-                s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v4->mUnk_00))->mUnk_2e)->mUnk_00;
-                if (v6 > 0 && a1 == v4->mUnk_02) {
-                    mUnk_23b4[mUnk_2b88] = v4->mUnk_00;
+                s32 v6 = gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(v4->mPokemonIdLanguage1))->mBrowserNumber)
+                             ->mUnk_00;
+                if (v6 > 0 && a1 == v4->mNameGroupLanguage1) {
+                    mUnk_23b4[mUnk_2b88] = v4->mPokemonIdLanguage1;
                     mUnk_2b88++;
                     mUnk_2b8c++;
                 }
                 break;
             }
             case 2: {
-                s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v4->mUnk_04))->mUnk_2e)->mUnk_00;
-                if (v6 > 0 && a1 == v4->mUnk_06) {
-                    mUnk_23b4[mUnk_2b88] = v4->mUnk_04;
+                s32 v6 = gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(v4->mPokemonIdLanguage2))->mBrowserNumber)
+                             ->mUnk_00;
+                if (v6 > 0 && a1 == v4->mNameGroupLanguage2) {
+                    mUnk_23b4[mUnk_2b88] = v4->mPokemonIdLanguage2;
                     mUnk_2b88++;
                     mUnk_2b8c++;
                 }
                 break;
             }
             case 3: {
-                s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v4->mUnk_08))->mUnk_2e)->mUnk_00;
-                if (v6 > 0 && a1 == v4->mUnk_0a) {
-                    mUnk_23b4[mUnk_2b88] = v4->mUnk_08;
+                s32 v6 = gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(v4->mPokemonIdLanguage3))->mBrowserNumber)
+                             ->mUnk_00;
+                if (v6 > 0 && a1 == v4->mNameGroupLanguage3) {
+                    mUnk_23b4[mUnk_2b88] = v4->mPokemonIdLanguage3;
                     mUnk_2b88++;
                     mUnk_2b8c++;
                 }
                 break;
             }
             case 4: {
-                s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v4->mUnk_0c))->mUnk_2e)->mUnk_00;
-                if (v6 > 0 && a1 == v4->mUnk_0e) {
-                    mUnk_23b4[mUnk_2b88] = v4->mUnk_0c;
+                s32 v6 = gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(v4->mPokemonIdLanguage4))->mBrowserNumber)
+                             ->mUnk_00;
+                if (v6 > 0 && a1 == v4->mNameGroupLanguage4) {
+                    mUnk_23b4[mUnk_2b88] = v4->mPokemonIdLanguage4;
                     mUnk_2b88++;
                     mUnk_2b8c++;
                 }
                 break;
             }
             case 5: {
-                s32 v6 = gSaveData.GetBrowserEntry((data_020bd37c.func_0205f25c(v4->mUnk_10))->mUnk_2e)->mUnk_00;
-                if (v6 > 0 && a1 == v4->mUnk_12) {
-                    mUnk_23b4[mUnk_2b88] = v4->mUnk_10;
+                s32 v6 = gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(v4->mPokemonIdLanguage5))->mBrowserNumber)
+                             ->mUnk_00;
+                if (v6 > 0 && a1 == v4->mNameGroupLanguage5) {
+                    mUnk_23b4[mUnk_2b88] = v4->mPokemonIdLanguage5;
                     mUnk_2b88++;
                     mUnk_2b8c++;
                 }
@@ -944,11 +949,11 @@ void CBrowserScene::func_ov008_020d2b4c(s32 a1) {
 
 void CBrowserScene::func_ov008_020d2db8(s32 a1) {
     for (s32 v1 = 0; v1 < mUnk_2b84; v1++) {
-        Unk0205f450 *v4 = data_020bd444.func_0205f450(v1);
-        Unk0205f25c *v5 = data_020bd37c.func_0205f25c(v4->mUnk_02);
-        s32 v6 = gSaveData.GetBrowserEntry(v5->mUnk_2e)->mUnk_00;
-        if (v6 > 2 && a1 == v5->mUnk_32) {
-            mUnk_23b4[mUnk_2b88] = v4->mUnk_02;
+        BrowserRow *v4 = gBrowserTable.GetEntry(v1);
+        PokeParam *v5 = gPokeParamTable.GetEntry(v4->mPokemonId);
+        s32 v6 = gSaveData.GetBrowserEntry(v5->mBrowserNumber)->mUnk_00;
+        if (v6 > 2 && a1 == v5->mAssistKind) {
+            mUnk_23b4[mUnk_2b88] = v4->mPokemonId;
             mUnk_2b88++;
             mUnk_2b8c++;
         }
@@ -959,12 +964,12 @@ void CBrowserScene::func_ov008_020d2e78(s32 a1) {
     s32 count[6] = {0};
     s32 ids[6][30];
     for (s32 v1 = 0; v1 < mUnk_2b84; v1++) {
-        Unk0205f450 *v5 = data_020bd444.func_0205f450(v1);
-        Unk0205f25c *v6 = data_020bd37c.func_0205f25c(v5->mUnk_02);
-        s32 v7 = gSaveData.GetBrowserEntry(v6->mUnk_2e)->mUnk_00;
-        if (v7 > 2 && a1 == v6->mUnk_30) {
-            s32 v8 = v6->mUnk_31;
-            ids[v8][count[v8]] = v5->mUnk_02;
+        BrowserRow *v5 = gBrowserTable.GetEntry(v1);
+        PokeParam *v6 = gPokeParamTable.GetEntry(v5->mPokemonId);
+        s32 v7 = gSaveData.GetBrowserEntry(v6->mBrowserNumber)->mUnk_00;
+        if (v7 > 2 && a1 == v6->mFieldMoveKind) {
+            s32 v8 = v6->mFieldMoveLevel;
+            ids[v8][count[v8]] = v5->mPokemonId;
             count[v8]++;
             mUnk_2b88++;
             mUnk_2b8c++;
@@ -981,12 +986,12 @@ void CBrowserScene::func_ov008_020d2e78(s32 a1) {
 
 s32 CBrowserScene::func_ov008_020d2fcc(s32 a1) {
     s32 v1;
-    struct Unk0205f450 *v2;
+    struct BrowserRow *v2;
 
     for (v1 = 0; v1 < mUnk_2b84; v1++) {
-        v2 = data_020bd444.func_0205f450(v1);
-        if (a1 == v2->mUnk_02) {
-            return v2->mUnk_00;
+        v2 = gBrowserTable.GetEntry(v1);
+        if (a1 == v2->mPokemonId) {
+            return v2->mShownNumber;
         }
     }
     return 0;
@@ -1246,16 +1251,16 @@ void CBrowserScene::func_ov008_020d3d0c() {
 }
 
 void CBrowserScene::func_ov008_020d3e74() {
-    Unk0205f25c *v1;
+    PokeParam *v1;
 
-    v1 = data_020bd37c.func_0205f25c(mUnk_23b4[mUnk_2c.GetScrollSelectedIndex()]);
+    v1 = gPokeParamTable.GetEntry(mUnk_23b4[mUnk_2c.GetScrollSelectedIndex()]);
     if (v1 == 0) {
         mUnk_2bd0 = 0;
         mUnk_2c.ClearLabel(0, 0x12, 0);
         mUnk_2c.QueueScreenCopy(0, 0xa0);
         return;
     }
-    if (gSaveData.GetBrowserEntry(v1->mUnk_2e)->mUnk_00 == 0) {
+    if (gSaveData.GetBrowserEntry(v1->mBrowserNumber)->mUnk_00 == 0) {
         mUnk_2bd0 = 0;
         mUnk_2c.ClearLabel(0, 0x12, 0);
         mUnk_2c.QueueScreenCopy(0, 0xa0);

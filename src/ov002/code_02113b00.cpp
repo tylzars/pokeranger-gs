@@ -243,7 +243,7 @@ void CCommuWaitingRoom::func_ov002_02114490() {
     GetPlayerState(v2)->mPosition[1] = v4 + 0x14a;
     GetPlayerState(v2)->mAngle = 0x4000;
     v1->SavePlayerPosition(v2);
-    v6 = data_020bd4e8.func_0205f640(gCommuData.mUnk_10a0[v2].mUnk_02);
+    v6 = gMultiPlayLevelTable.GetGaugeMax(gCommuData.mUnk_10a0[v2].mUnk_02);
     gCommuData.mPlayers[v2].mPlayerState.mGauge[0] = GetPlayerGauge(v2)[1] = v6;
     gCommuData.mSharedMasks.mCaptureTargets[v2] = -1;
 }

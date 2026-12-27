@@ -150,11 +150,11 @@ void CPlayerStatusScene::InitGraphics() {
 }
 
 void CPlayerStatusScene::LoadResource() {
-    data_020bd444.func_0205f40c();
+    gBrowserTable.NopBrowserTable();
     if (gSaveData.GetSaveValue(0x25) == 1) {
-        data_020bd444.func_0205f41c(0x9b6);
+        gBrowserTable.Load(0x9b6);
     } else {
-        data_020bd444.func_0205f41c(0x9b5);
+        gBrowserTable.Load(0x9b5);
     }
     MessageFiles *v1 = &gMessageFiles;
     v1->FindOrLoad(0x10000e6);
@@ -304,7 +304,8 @@ void CPlayerStatusScene::LoadResource() {
     mUnk_14.SetButtonVisible(1, 7, 0);
     s32 v25 = 0;
     for (s32 v26 = 0; v26 < 301; v26++) {
-        if (gSaveData.GetBrowserEntry(data_020bd37c.func_0205f25c(data_020bd444.func_0205f450(v26)->mUnk_02)->mUnk_2e)
+        if (gSaveData
+                .GetBrowserEntry(gPokeParamTable.GetEntry(gBrowserTable.GetEntry(v26)->mPokemonId)->mBrowserNumber)
                 ->mUnk_00 == 6) {
             v25++;
         }
@@ -345,7 +346,7 @@ void CPlayerStatusScene::LoadResource() {
 void CPlayerStatusScene::ReleaseResource() {
     mUnk_14.Release();
     gMessageFiles.UnloadAll();
-    data_020bd444.func_0205f410();
+    gBrowserTable.Unload();
 }
 
 s32 CPlayerStatusScene::func_v2() {

@@ -90,11 +90,11 @@ s32 func_ov002_0211e680(void) {
 }
 
 s32 func_ov002_0211e698(CFieldPokemon **a0) {
-    return (*a0)->mUnk_838->mUnk_14;
+    return (*a0)->mUnk_838->mRoamRadius;
 }
 
 s32 func_ov002_0211e6a8(CFieldPokemon **a0) {
-    return (*a0)->mUnk_838->mUnk_16;
+    return (*a0)->mUnk_838->mTargetRadius;
 }
 
 struct Unkov002_0211e6b8 {
@@ -108,7 +108,7 @@ s32 func_ov002_0211e6b8(struct Unkov002_0211e6b8 *a0) {
     Vec2 *pos = &v1->mUnk_7f4;
     Vec2 *to = target->GetPosition();
     s32 dist = ComputeApproxLength(to->mX - pos->mX, to->mY - pos->mY);
-    return dist < v1->mUnk_838->mUnk_16 << 0xc;
+    return dist < v1->mUnk_838->mTargetRadius << 0xc;
 }
 
 s32 func_ov002_0211e70c(struct Unkov002_0211e6b8 *a0) {
@@ -124,23 +124,23 @@ s32 func_ov002_0211e70c(struct Unkov002_0211e6b8 *a0) {
     v3 = v1->GetPosition();
     v4 = v2->GetPosition();
     v5 = ComputeApproxLength(v4->mX - v3->mX, v4->mY - v3->mY);
-    v6 = v1->mUnk_838->mUnk_16;
+    v6 = v1->mUnk_838->mTargetRadius;
     return v5 < v6 << 0xc;
 }
 
 s32 func_ov002_0211e778(CFieldPokemon **a0) {
-    return (*a0)->mUnk_838->mUnk_04;
+    return (*a0)->mUnk_838->mMoveSpeed;
 }
 
 s32 func_ov002_0211e788(CFieldPokemon **a0) {
-    return (*a0)->mUnk_838->mUnk_08;
+    return (*a0)->mUnk_838->mTargetClearSpeed;
 }
 
 s32 func_ov002_0211e798(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->mUnk_bcc = v1->mUnk_838->mUnk_2c;
+    v1->mUnk_bcc = v1->mUnk_838->mAfterFrameCount;
     return 0;
 }
 
@@ -262,7 +262,7 @@ void func_ov002_0211e9c8(CFieldPokemon **a0) {
     CFieldContext *v2;
 
     v2 = data_ov002_021260e0;
-    IsSquareOnScreen(&v2->mUnk_b0.mUnk_00.mPos, (*a0)->GetPosition(), (*a0)->mUnk_838->mUnk_19);
+    IsSquareOnScreen(&v2->mUnk_b0.mUnk_00.mPos, (*a0)->GetPosition(), (*a0)->mUnk_838->mCollisionRadius);
 }
 
 s32 func_ov002_0211ea04(struct Unkov002_0211e80c *a0) {
@@ -328,7 +328,7 @@ s32 func_ov002_0211eb20(struct Unkov002_0211eb20Z *a0) {
 }
 
 s32 func_ov002_0211eb3c(CFieldPokemon **a0) {
-    return (*a0)->mUnk_838->mUnk_56 == 0;
+    return (*a0)->mUnk_838->mFieldMoveSkillId == 0;
 }
 
 CActor *func_ov002_0211eb58(u32 a0) {

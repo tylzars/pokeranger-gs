@@ -350,7 +350,7 @@ void CCapturePokemon::func_ov003_020ef970(s32 a1) {
             sp8.mY = v4 + a0->mAnimPlayer.mOffset.mY;
             v5->SetPosition(&sp8);
             v6 = 0x60000 - (a0->mHeightMotion.mBaseHeight + a0->mHeightMotion.mOffset + func_ov003_020ef970_inline(a0));
-            v7 = a0->mUnk_24c->mUnk_4e * 0x1000 >> 6;
+            v7 = a0->mUnk_24c->mShadowScale * 0x1000 >> 6;
             v8 = (((s64) v6 * 0x1000) / 0x60000);
             v9 = FX_Mul(v7, v8);
             a0->mUnk_2e10.mDrawImp.mScaleX = v9;
@@ -638,7 +638,7 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
                     }
                     break;
             }
-        } else if (mUnk_24c->mUnk_3e == 13) {
+        } else if (mUnk_24c->mAssistRateIndex == 13) {
             if (mUnk_6e4 == 59) {
                 mUnk_3ff4->StartSeqArc(0x124);
             }
@@ -956,7 +956,7 @@ void CCapturePokemon::func_ov003_020f0fa4(s32 a1) {
     s32 v2;
 
     v1 = gCapturePokemonTable.GetEntry(a1);
-    mUnk_24c = data_020bd37c.func_0205f25c(a1);
+    mUnk_24c = gPokeParamTable.GetEntry(a1);
     v2 = data_ov003_0211e134.mUnk_00.mUnk_04 != 0;
     if (v2 != 0) {
         func_ov003_020f752c(v1);
@@ -1695,7 +1695,7 @@ s32 CCapturePokemon::func_ov003_020f24fc() {
 u16 CCapturePokemon::func_ov003_020f2674(s32 a1) {
     switch (a1) {
         case 0:
-            return mUnk_24c->mUnk_2e;
+            return mUnk_24c->mBrowserNumber;
     }
     return 0;
 }
@@ -1873,7 +1873,7 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
             mMover.StartMoveByFrames_inline();
             func_ov003_020f1904(mUnk_6e8);
             func_ov003_020f0a7c(1);
-            mUnk_3ff4->StartStreamTwin(mUnk_24c->mUnk_2e, 64);
+            mUnk_3ff4->StartStreamTwin(mUnk_24c->mBrowserNumber, 64);
             func_ov003_020f26f4_inline(this);
             return TRUE;
         case 17:

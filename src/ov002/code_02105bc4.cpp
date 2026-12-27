@@ -86,7 +86,7 @@ void CFieldActorManage::func_ov002_02105cac() {
     }
     v2 = data_ov002_021260e0->mUnk_1f30;
     for (v1 = 0; v1 < 0x3c; v1++) {
-        v3 = func_0205f3e4(v1);
+        v3 = GetQuestEntry(v1);
         if (v3->mUnk_04 == v2) {
             v4 = gSaveData.GetQuestValue(v1, 0);
             v5 = -1;

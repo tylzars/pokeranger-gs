@@ -106,7 +106,7 @@ public:
     /* 01f2 */ u16 mUnk_1f2;
     /* 01f4 */ u16 mUnk_1f4;
     /* 01f6 */ u16 mUnk_1f6;
-    /* 01f8 */ struct Unk0205f25c *mUnk_1f8;
+    /* 01f8 */ struct PokeParam *mUnk_1f8;
     /* 01fc */ CActor mUnk_1fc;
     /* 03d0 */ CCapturePokemonSkill mUnk_3d0[4];
     /* 1400 */ u8 pad_1400[0x24];

@@ -123,23 +123,23 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
             break;
     }
     struct RectS32 box;
-    struct Unk0205f2b4 *size = mUnk_920;
+    struct TargetObjectParam *size = mUnk_920;
     s32 w;
     s32 h;
     s32 y;
     s32 x;
-    struct Unk0205f2b4 *s2;
-    h = size->mUnk_11 << 0xc;
-    w = size->mUnk_10 << 0xc;
-    y = GetPosition()->mY + (size->mUnk_0f << 0xc) - (size->mUnk_11 << 0xc) / 2;
+    struct TargetObjectParam *s2;
+    h = size->mAreaHeight << 0xc;
+    w = size->mAreaWidth << 0xc;
+    y = GetPosition()->mY + (size->mAreaY << 0xc) - (size->mAreaHeight << 0xc) / 2;
     s2 = mUnk_920;
-    x = GetPosition()->mX + (s2->mUnk_0e << 0xc) - (s2->mUnk_10 << 0xc) / 2;
+    x = GetPosition()->mX + (s2->mAreaX << 0xc) - (s2->mAreaWidth << 0xc) / 2;
     box.x = x;
     box.y = y;
     box.w = w;
     box.h = h;
-    setArea020f4380(&mUnk_818.mUnk_08, &mUnk_818.mUnk_1c, box, s2->mUnk_0d);
-    setArea020f4380(&mUnk_838.mUnk_08, &mUnk_838.mUnk_1c, box, mUnk_920->mUnk_0d);
+    setArea020f4380(&mUnk_818.mUnk_08, &mUnk_818.mUnk_1c, box, s2->mIsEllipse);
+    setArea020f4380(&mUnk_838.mUnk_08, &mUnk_838.mUnk_1c, box, mUnk_920->mIsEllipse);
     struct Vec2 pos = data_ov002_021260e0->mUnk_b0.mUnk_70;
     if (AbsValue(pos.mX - GetPosition()->mX) < 0xc0000) {
         if (AbsValue(pos.mY - GetPosition()->mY) < 0xa0000) {

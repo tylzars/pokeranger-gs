@@ -247,7 +247,7 @@ void Unkov003_020ed1d0::func_ov003_020ed1d0() {
 }
 
 void Unkov003_020ed1d0::func_ov003_020ed230() {
-    struct Unk0205f25c *v3;
+    struct PokeParam *v3;
     s32 v1;
     s32 v5;
     s32 v4;
@@ -272,10 +272,10 @@ void Unkov003_020ed1d0::func_ov003_020ed230() {
         v2 = mUnk_190;
         do {
             if (v2) {
-                v3 = data_020bd37c.func_0205f25c(v2->mUnk_29a);
-                v4 = v3->mUnk_32;
-                v5 = v3->mUnk_3c;
-                if (!data_ov003_0211e224->func_ov003_020d40cc() && v4 == 0x11) {
+                v3 = gPokeParamTable.GetEntry(v2->mUnk_29a);
+                v4 = v3->mAssistKind;
+                v5 = v3->mIconNumber;
+                if (!data_ov003_0211e224->func_ov003_020d40cc() && v4 == POKE_ASSIST_RECOVER) {
                     v4 = 3;
                 }
                 LoadBinaryFile(&v2->mUnk_04.mCellFile, (v5 << 2) + 0xe7a);

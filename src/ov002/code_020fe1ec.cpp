@@ -101,7 +101,7 @@ BOOL CFieldWildPokemon::func_ov002_020fe1ec(Vec2 *a1) {
     Vec2 n = v;
     s32 f[2];
     s32 l[2];
-    s32 m = mUnk_838->mUnk_34;
+    s32 m = mUnk_838->mFleeSpeed;
     n.mX = -func_ov002_020fe1ec_inline(FX_Mul(n.mX, m), r);
     n.mY = -func_ov002_020fe1ec_inline(FX_Mul(n.mY, m), r);
     for (i = 0; i < 2; i++) {
@@ -249,7 +249,7 @@ void CFieldWildPokemon::SaveState(struct Unk02010a20T *a1) {
     p1->mUnk_1e4 = mUnk_bd4;
     p1->mUnk_1e8 = mUnk_bd8;
     p1->mUnk_210 = mUnk_c00;
-    if (mUnk_838->mUnk_3f == 1) {
+    if (mUnk_838->mFieldActorKind == 1) {
         v7 = mUnk_c04;
         if (v7 == 0) {
             return;
@@ -346,7 +346,7 @@ void CFieldWildPokemon::RestoreState(struct Unk02010a20T *a1) {
                 break;
         }
     }
-    if (mUnk_838->mUnk_3f == 1) {
+    if (mUnk_838->mFieldActorKind == 1) {
         v8 = mUnk_c04;
         if (v8 == 0) {
             return;
@@ -569,7 +569,7 @@ s32 CFieldWildPokemon::func_ov002_020ff110(s32 a1, s32 a2) {
         v8 = w.mY - v6->mY;
         w.mY = v8;
         v9 = ComputeApproxLength(v7, v8);
-        v10 = mUnk_838->mUnk_22;
+        v10 = mUnk_838->mHitRadius;
         v11 = v2->mHeightMotion.mBaseHeight + v2->mHeightMotion.mOffset -
               (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
         if (v9 <= v10 << 0xc && AbsValue(v11) < 0x20000) {
@@ -778,13 +778,13 @@ void CFieldWildPokemon::func_v57(s32 a1) {
         sp0.mX = 0;
         sp0.mY = 0;
     } else {
-        v8 = FX_Mul(sp0.mX, a0->mUnk_838->mUnk_28 << 0xc);
+        v8 = FX_Mul(sp0.mX, a0->mUnk_838->mMainFrameCount << 0xc);
         sp0.mX = v8;
-        v9 = FX_Mul(sp0.mY, a0->mUnk_838->mUnk_28 << 0xc);
+        v9 = FX_Mul(sp0.mY, a0->mUnk_838->mMainFrameCount << 0xc);
         sp0.mY = v9;
-        v10 = FX_Mul(v8, a0->mUnk_838->mUnk_1c);
+        v10 = FX_Mul(v8, a0->mUnk_838->mAttackSpeed);
         sp0.mX = v10;
-        sp0.mY = FX_Mul(v9, a0->mUnk_838->mUnk_1c);
+        sp0.mY = FX_Mul(v9, a0->mUnk_838->mAttackSpeed);
         sp0.mX = (((s64) v10 << 0xc) / v7);
         sp0.mY = (((s64) sp0.mY << 0xc) / v7);
     }

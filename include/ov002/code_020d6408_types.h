@@ -347,7 +347,7 @@ public:
     /* 0810 */ s32 mUnk_810;
     /* 0814 */ struct UnkS32x4 mUnk_814;
     /* 0824 */ CFieldTouchable mUnk_824;
-    /* 0838 */ struct Unk0205f25c *mUnk_838;
+    /* 0838 */ struct PokeParam *mUnk_838;
     /* 083c */ Vec2 mUnk_83c;
     /* 0844 */ s32 mUnk_844;
     /* 0848 */ s32 mUnk_848;

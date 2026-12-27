@@ -22,195 +22,195 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-Unk020bd358 data_020bd358;
+RangerNetMissionFlags gRangerNetMissionFlags;
 
-char data_020a8898[5] = "Init";
+char gStationedParamInitName[5] = "Init";
 
-static inline struct Unk0205ec58 *func_0205eb90_inline(void) {
-    return (struct Unk0205ec58 *) &data_020bd358.mUnk_00[data_020bd358.mUnk_04];
+static inline struct RangerNetMissionRecord *IsRangerNetMissionRecordValid_inline(void) {
+    return (struct RangerNetMissionRecord *) &gRangerNetMissionFlags.mBuffer[gRangerNetMissionFlags.mRecordOffset];
 }
 
-static inline void func_0205ec58_inline(u16 a0) {
-    struct Unk0205ec58 *v1;
+static inline void SetHasResult_inline(u16 count) {
+    struct RangerNetMissionRecord *record;
 
-    v1 = func_0205eb90_inline();
-    v1->mUnk_02 = v1->mUnk_02 | a0 << 7;
+    record = IsRangerNetMissionRecordValid_inline();
+    record->mResultBits = record->mResultBits | count << 7;
 }
 
-static inline void func_0205ee54_inline(void) {
-    struct Unk0205ec58 *v1;
+static inline void SetResultSent_inline(void) {
+    struct RangerNetMissionRecord *record;
     s32 v2;
 
-    v1 = func_0205eb90_inline();
-    v2 = v1->mUnk_02;
-    v1->mUnk_02 = v2 & ~0x180;
+    record = IsRangerNetMissionRecordValid_inline();
+    v2 = record->mResultBits;
+    record->mResultBits = v2 & ~0x180;
     v2 = (((v2 >> 7) & 3) + 1) & 3;
-    func_0205ec58_inline(v2);
+    SetHasResult_inline(v2);
 }
 
-void func_0205eb50(void) {
-    data_020bd358.mUnk_00 = (u32 *) AllocMemory(0x88, 4);
-    data_020bd358.mUnk_04 = ~RandomBelow(0x20) & 0x1f;
+void AllocRangerNetMissionRecord(void) {
+    gRangerNetMissionFlags.mBuffer = (u32 *) AllocMemory(0x88, 4);
+    gRangerNetMissionFlags.mRecordOffset = ~RandomBelow(0x20) & 0x1f;
 }
 
-Unk020bd358::Unk020bd358() {}
+RangerNetMissionFlags::RangerNetMissionFlags() {}
 
-Unk020bd358::~Unk020bd358() {}
+RangerNetMissionFlags::~RangerNetMissionFlags() {}
 
-s32 func_0205eb90(void) {
-    struct Unk0205ec58 *v1;
+BOOL IsRangerNetMissionRecordValid(void) {
+    struct RangerNetMissionRecord *record;
 
-    v1 = func_0205eb90_inline();
-    return v1->mUnk_00 == 0x8c2d && v1->mUnk_06 == 0xa14b;
+    record = IsRangerNetMissionRecordValid_inline();
+    return record->mStartMagic == RANGER_NET_RECORD_START_MAGIC && record->mEndMagic == RANGER_NET_RECORD_END_MAGIC;
 }
 
-void Unk020bd358::func_0205ebd4() {
-    mUnk_04 = ~(RandomBelow(0x20) & 0x1f) & 0x1f;
-    func_0205eb90_inline()->mUnk_00 = 0x8c2d;
-    func_0205eb90_inline()->mUnk_06 = 0xa14b;
-    func_0205eb90_inline()->mUnk_02 = 0x180;
-    func_0205eb90_inline()->mUnk_04 = 0;
+void RangerNetMissionFlags::Reset() {
+    mRecordOffset = ~(RandomBelow(0x20) & 0x1f) & 0x1f;
+    IsRangerNetMissionRecordValid_inline()->mStartMagic = RANGER_NET_RECORD_START_MAGIC;
+    IsRangerNetMissionRecordValid_inline()->mEndMagic = RANGER_NET_RECORD_END_MAGIC;
+    IsRangerNetMissionRecordValid_inline()->mResultBits = 0x180;
+    IsRangerNetMissionRecordValid_inline()->mCompletedBits = 0;
 }
 
-void Unk020bd358::func_0205ec58(s32 a1, s32 a2) {
-    struct Unk0205ec58 *v1;
-    struct Unk0205ec58 *v2;
-    struct Unk0205ec58 *v3;
+void RangerNetMissionFlags::SetHasResult(s32 mission, s32 isSet) {
+    struct RangerNetMissionRecord *groupRecord;
+    struct RangerNetMissionRecord *record;
+    struct RangerNetMissionRecord *clearRecord;
 
-    if (func_0205eb90() == 0) {
-        func_0205ebd4();
+    if (IsRangerNetMissionRecordValid() == 0) {
+        Reset();
     }
-    if (a1 >= 0 && a1 < 7) {
-        if (a2 != 0) {
-            switch (a1) {
+    if (mission >= 0 && mission < RANGER_NET_MISSION_COUNT) {
+        if (isSet != 0) {
+            switch (mission) {
                 case 3:
                 case 4:
                 case 5:
                 case 6:
-                    v1 = func_0205eb90_inline();
-                    v1->mUnk_02 = v1->mUnk_02 & ~0x78;
-                    func_0205ee54(3, 0);
-                    func_0205ee54(4, 0);
-                    func_0205ee54(5, 0);
-                    func_0205ee54(6, 0);
+                    groupRecord = IsRangerNetMissionRecordValid_inline();
+                    groupRecord->mResultBits = groupRecord->mResultBits & ~0x78;
+                    SetResultSent(3, 0);
+                    SetResultSent(4, 0);
+                    SetResultSent(5, 0);
+                    SetResultSent(6, 0);
                     break;
             }
-            v2 = func_0205eb90_inline();
-            v2->mUnk_02 = v2->mUnk_02 | (1 << a1);
+            record = IsRangerNetMissionRecordValid_inline();
+            record->mResultBits = record->mResultBits | (1 << mission);
         } else {
-            v3 = func_0205eb90_inline();
-            v3->mUnk_02 = v3->mUnk_02 & ~(1 << a1);
+            clearRecord = IsRangerNetMissionRecordValid_inline();
+            clearRecord->mResultBits = clearRecord->mResultBits & ~(1 << mission);
         }
     }
-    func_0205ee54_inline();
+    SetResultSent_inline();
 }
 
-s32 Unk020bd358::func_0205edb0(s32 a1) {
-    s32 v4;
+BOOL RangerNetMissionFlags::HasResult(s32 mission) {
+    s32 result;
 
-    if (func_0205eb90() == 0) {
-        func_0205ebd4();
+    if (IsRangerNetMissionRecordValid() == 0) {
+        Reset();
     }
-    func_0205ee54_inline();
-    if (a1 >= 0 && a1 < 7) {
-        v4 = 1;
-        if ((func_0205eb90_inline()->mUnk_02 & (v4 << a1)) == 0) {
-            v4 = 0;
+    SetResultSent_inline();
+    if (mission >= 0 && mission < RANGER_NET_MISSION_COUNT) {
+        result = 1;
+        if ((IsRangerNetMissionRecordValid_inline()->mResultBits & (result << mission)) == 0) {
+            result = 0;
         }
-        return v4;
+        return result;
     }
-    return 0;
+    return FALSE;
 }
 
-void Unk020bd358::func_0205ee54(s32 a1, s32 a2) {
-    struct Unk0205ec58 *v1;
-    struct Unk0205ec58 *v2;
+void RangerNetMissionFlags::SetResultSent(s32 mission, s32 isSet) {
+    struct RangerNetMissionRecord *record;
+    struct RangerNetMissionRecord *clearRecord;
 
-    if (func_0205eb90() == 0) {
-        func_0205ebd4();
+    if (IsRangerNetMissionRecordValid() == 0) {
+        Reset();
     }
-    if (a1 >= 0 && a1 < 7) {
-        if (a2 != 0) {
-            v1 = func_0205eb90_inline();
-            v1->mUnk_02 = v1->mUnk_02 | (1 << a1 + 9);
+    if (mission >= 0 && mission < RANGER_NET_MISSION_COUNT) {
+        if (isSet != 0) {
+            record = IsRangerNetMissionRecordValid_inline();
+            record->mResultBits = record->mResultBits | (1 << mission + 9);
         } else {
-            v2 = func_0205eb90_inline();
-            v2->mUnk_02 = v2->mUnk_02 & ~(1 << a1 + 9);
+            clearRecord = IsRangerNetMissionRecordValid_inline();
+            clearRecord->mResultBits = clearRecord->mResultBits & ~(1 << mission + 9);
         }
     }
-    func_0205ee54_inline();
+    SetResultSent_inline();
 }
 
-s32 Unk020bd358::func_0205ef30(s32 a1) {
-    s32 v4;
+BOOL RangerNetMissionFlags::IsResultSent(s32 mission) {
+    s32 result;
 
-    if (func_0205eb90() == 0) {
-        func_0205ebd4();
+    if (IsRangerNetMissionRecordValid() == 0) {
+        Reset();
     }
-    func_0205ee54_inline();
-    if (a1 >= 0 && a1 < 7) {
-        v4 = 1;
-        if ((func_0205eb90_inline()->mUnk_02 & (v4 << a1 + 9)) == 0) {
-            v4 = 0;
+    SetResultSent_inline();
+    if (mission >= 0 && mission < RANGER_NET_MISSION_COUNT) {
+        result = 1;
+        if ((IsRangerNetMissionRecordValid_inline()->mResultBits & (result << mission + 9)) == 0) {
+            result = 0;
         }
-        return v4;
+        return result;
     }
-    return 0;
+    return FALSE;
 }
 
-void Unk020bd358::func_0205efd8(s32 a1, s32 a2) {
-    if (func_0205eb90() == 0) {
-        func_0205ebd4();
+void RangerNetMissionFlags::SetCompleted(s32 mission, s32 isSet) {
+    if (IsRangerNetMissionRecordValid() == 0) {
+        Reset();
     }
-    if (a1 >= 0 && a1 < 7) {
-        if (a2 != 0) {
-            func_0205eb90_inline()->mUnk_04 |= 1 << a1 + 8;
+    if (mission >= 0 && mission < RANGER_NET_MISSION_COUNT) {
+        if (isSet != 0) {
+            IsRangerNetMissionRecordValid_inline()->mCompletedBits |= 1 << mission + 8;
         } else {
-            func_0205eb90_inline()->mUnk_04 &= ~(1 << a1 + 8);
+            IsRangerNetMissionRecordValid_inline()->mCompletedBits &= ~(1 << mission + 8);
         }
     }
 }
 
-s32 Unk020bd358::func_0205f06c(s32 a1) {
-    s32 v1;
+BOOL RangerNetMissionFlags::IsCompleted(s32 mission) {
+    s32 result;
 
-    if (func_0205eb90() == 0) {
-        func_0205ebd4();
+    if (IsRangerNetMissionRecordValid() == 0) {
+        Reset();
     }
-    if (a1 >= 0 && a1 < 7) {
-        v1 = 1;
-        if ((func_0205eb90_inline()->mUnk_04 & (v1 << a1 + 8)) == 0) {
-            v1 = 0;
+    if (mission >= 0 && mission < RANGER_NET_MISSION_COUNT) {
+        result = 1;
+        if ((IsRangerNetMissionRecordValid_inline()->mCompletedBits & (result << mission + 8)) == 0) {
+            result = 0;
         }
-        return v1;
+        return result;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0205f0d0(u8 *a0) {
-    s32 v2;
+void InitStationedParamData(u8 *manage) {
+    s32 wasAsync;
 
-    CBinaryFileLoadManage *d = gBinaryFileLoadManage;
-    v2 = d->mIsAsync;
-    d->SetAsync(0, "StationedParamDataManage.cpp", 0x23, data_020a8898);
-    data_020bd37c.func_0205f224();
-    data_020bd37c.func_0205f228(0x9b0);
-    data_020bd3a4.func_0205f27c();
-    data_020bd3a4.func_0205f280(0x9af);
-    data_020bd3cc.func_0205f2d4();
-    data_020bd3cc.func_0205f2d8(0x9b1);
-    data_020bd3f4.func_0205f32c();
-    data_020bd3f4.func_0205f330(0x9b3);
-    data_020bd41c.func_0205f384();
-    data_020bd41c.func_0205f390(0x9b4);
-    data_020bd2c4.NopPokemonSkillTables();
-    data_020bd2c4.LoadTables();
-    data_020bd494.func_0205f4d0();
-    data_020bd494.func_0205f4e0();
-    data_020bd4c0.func_0205f540();
-    data_020bd4c0.func_0205f544(0x9b8);
-    data_020bd4e8.func_0205f5f0();
-    data_020bd4e8.func_0205f600(0x9b9);
+    CBinaryFileLoadManage *loadManage = gBinaryFileLoadManage;
+    wasAsync = loadManage->mIsAsync;
+    loadManage->SetAsync(0, "StationedParamDataManage.cpp", 0x23, gStationedParamInitName);
+    gPokeParamTable.NopPokeParamTable();
+    gPokeParamTable.Load(0x9b0);
+    gTargetObjectParamTable.NopTargetObjectParamTable();
+    gTargetObjectParamTable.Load(0x9af);
+    gPartyNpcParamTable.NopPartyNpcParamTable();
+    gPartyNpcParamTable.Load(0x9b1);
+    gChapterStartTable.NopChapterStartTable();
+    gChapterStartTable.Load(0x9b3);
+    gLevelTable.Unload();
+    gLevelTable.Load(0x9b4);
+    gPokemonSkillDataTables.NopPokemonSkillTables();
+    gPokemonSkillDataTables.LoadTables();
+    gPokePortTable.Unload();
+    gPokePortTable.Load();
+    gMultiPartnerTable.NopMultiPartnerTable();
+    gMultiPartnerTable.Load(0x9b8);
+    gMultiPlayLevelTable.NopMultiPlayLevelTable();
+    gMultiPlayLevelTable.Load(0x9b9);
     gFieldMapDataManage.Load();
-    gBinaryFileLoadManage->SetAsync(v2, "StationedParamDataManage.cpp", 0x4b, data_020a8898);
+    gBinaryFileLoadManage->SetAsync(wasAsync, "StationedParamDataManage.cpp", 0x4b, gStationedParamInitName);
 }

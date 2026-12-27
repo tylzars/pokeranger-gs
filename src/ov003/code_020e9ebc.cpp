@@ -54,11 +54,11 @@ void Unkov003_020ea56cV::func_ov003_020e9ef8(s32 a1, s32 a2, s32 a3) {
     if (a2 == 0) {
         v1 = func_ov003_020e9b44(a1, 0);
     } else {
-        s32 v2 = data_020bd37c.func_0205f25c(a1)->mUnk_33;
+        s32 v2 = gPokeParamTable.GetEntry(a1)->mSkillNumber;
         v1 = func_ov003_020e9b44(a1, v2 + a2);
     }
     mUnk_02 = v1;
-    mUnk_4f0 = data_020bd37c.func_0205f25c(mUnk_00);
+    mUnk_4f0 = gPokeParamTable.GetEntry(mUnk_00);
     mUnk_4f4 = gCapturePokemonTable.GetEntry(mUnk_00);
     mUnk_4f8 = gPokemonSkillTable.GetEntry(mUnk_02);
     mUnk_04 = 0x100;
@@ -70,7 +70,7 @@ void Unkov003_020ea56cV::func_ov003_020e9ef8(s32 a1, s32 a2, s32 a3) {
 void Unkov003_020ea56cV::func_ov003_020e9fa8(s32 a1, s32 a2, s32 a3, u8 a4) {
     mUnk_00 = a1;
     mUnk_02 = func_ov003_020e9b44(a1, a3);
-    mUnk_4f0 = data_020bd37c.func_0205f25c(mUnk_00);
+    mUnk_4f0 = gPokeParamTable.GetEntry(mUnk_00);
     mUnk_4f4 = gCapturePokemonTable.GetEntry(mUnk_00);
     mUnk_4f8 = gPokemonSkillTable.GetEntry(mUnk_02);
     mUnk_27 = mUnk_4f4->mUnk_4d;
@@ -83,7 +83,7 @@ void Unkov003_020ea56cV::func_ov003_020e9fa8(s32 a1, s32 a2, s32 a3, u8 a4) {
 void Unkov003_020ea56cV::func_ov003_020ea02c(s32 a1, s32 a2, s32 a3, u8 a4) {
     mUnk_00 = a1;
     mUnk_02 = func_ov003_020e9b44(a1, a3);
-    mUnk_4f0 = data_020bd37c.func_0205f25c(mUnk_00);
+    mUnk_4f0 = gPokeParamTable.GetEntry(mUnk_00);
     mUnk_4f4 = gCapturePokemonTable.GetEntry(mUnk_00);
     mUnk_4f8 = gPokemonSkillTable.GetEntry(mUnk_02);
     mUnk_27 = mUnk_4f4->mUnk_4d;
@@ -150,7 +150,7 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
     if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
         gSoundManager.func_02022058();
         gHeaps.SetCurrent(3);
-        RequestActorData(&mUnk_4b4, mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
+        RequestActorData(&mUnk_4b4, mUnk_4f0->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         v2 = mUnk_4f8;
         if (v2) {
             mUnk_f4->SetSkill(v2->mUnk_00);
@@ -159,7 +159,7 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
             mUnk_f4->CreateShadows(v1, 0xb, 0);
         }
     } else {
-        RequestActorData(&mUnk_4b4, mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
+        RequestActorData(&mUnk_4b4, mUnk_4f0->mActorNumber + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         v2 = mUnk_4f8;
         if (v2) {
             mUnk_f4->LoadSkill(v2->mUnk_00);
@@ -187,7 +187,7 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
             if (mUnk_4b4.UpdateRequests() == 0) {
                 return 0;
             }
-            v2 = mUnk_4b4.FindData(mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c);
+            v2 = mUnk_4b4.FindData(mUnk_4f0->mActorNumber + 0x6b7, 0x38, 0x4c);
             if (v2 == 0) {
                 return 0;
             }

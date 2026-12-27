@@ -90,13 +90,13 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     if (save->mResult == 1) {
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
-                Unk0205f25c *pokemon =
-                    data_020bd37c.func_0205f25c(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mDirectionKind);
-                player->AddCaptureCount(pokemon->mUnk_2e, 1);
-                if (save->mRecordUpdate.mUnk_09 == 6 && player->GetBrowserState(pokemon->mUnk_2e) != 6) {
+                PokeParam *pokemon =
+                    gPokeParamTable.GetEntry(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mDirectionKind);
+                player->AddCaptureCount(pokemon->mBrowserNumber, 1);
+                if (save->mRecordUpdate.mUnk_09 == 6 && player->GetBrowserState(pokemon->mBrowserNumber) != 6) {
                     player->AddCustomPoints(1);
                 }
-                player->SetBrowserState(pokemon->mUnk_2e, save->mRecordUpdate.mUnk_09, 0);
+                player->SetBrowserState(pokemon->mBrowserNumber, save->mRecordUpdate.mUnk_09, 0);
             }
         }
         player->SetLevel(save->mRecordUpdate.mUnk_04);
@@ -112,8 +112,8 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
                 player->SetBrowserState(
-                    data_020bd37c.func_0205f25c(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mDirectionKind)
-                        ->mUnk_2e,
+                    gPokeParamTable.GetEntry(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mDirectionKind)
+                        ->mBrowserNumber,
                     2, 0);
             }
         }

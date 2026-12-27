@@ -3,64 +3,64 @@
 #include "unk_plain_types.h"
 #include "main/code_0205f000.h"
 #include "types.h"
-struct Unk020bd358;
+struct RangerNetMissionFlags;
 
 class SaveData;
-struct Unk0205f4b0;
+struct BrowserNameOrderRow;
 class MenuManager;
 struct LevelRow;
 
-struct Unk0205f2b4 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+struct TargetObjectParam {
+    /* 00 */ u16 mActorNumber;
+    /* 02 */ u16 mIconNumber;
+    /* 04 */ u16 mKind;
+    /* 06 */ u16 mNameNumber;
     /* 08 */ u8 pad_08[0x1];
-    /* 09 */ s8 mUnk_09;
-    /* 0a */ s8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ s8 mUnk_0e;
-    /* 0f */ s8 mUnk_0f;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ u8 mUnk_13;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
+    /* 09 */ s8 mBodyX;
+    /* 0a */ s8 mBodyY;
+    /* 0b */ u8 mBodyWidth;
+    /* 0c */ u8 mBodyHeight;
+    /* 0d */ u8 mIsEllipse;
+    /* 0e */ s8 mAreaX;
+    /* 0f */ s8 mAreaY;
+    /* 10 */ u8 mAreaWidth;
+    /* 11 */ u8 mAreaHeight;
+    /* 12 */ u8 mFlags;
+    /* 13 */ u8 mFieldMoveKind;
+    /* 14 */ u8 mFieldMoveLevel;
+    /* 15 */ u8 mPokemonCount;
     /* 16 */ u8 mUnk_16;
-    /* 17 */ s8 mUnk_17;
-    /* 18 */ s8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
+    /* 17 */ s8 mShadowX;
+    /* 18 */ s8 mShadowY;
+    /* 19 */ u8 mShadowScaleX;
+    /* 1a */ u8 mShadowScaleY;
 };
 
-struct Unk0205f4b0 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+struct BrowserNameOrderRow {
+    /* 00 */ u16 mPokemonIdLanguage1;
+    /* 02 */ u16 mNameGroupLanguage1;
+    /* 04 */ u16 mPokemonIdLanguage2;
+    /* 06 */ u16 mNameGroupLanguage2;
+    /* 08 */ u16 mPokemonIdLanguage3;
+    /* 0a */ u16 mNameGroupLanguage3;
+    /* 0c */ u16 mPokemonIdLanguage4;
+    /* 0e */ u16 mNameGroupLanguage4;
+    /* 10 */ u16 mPokemonIdLanguage5;
+    /* 12 */ u16 mNameGroupLanguage5;
 };
 
-extern char data_020a8898[];
-extern struct UnkS32x4 data_020a88c0[];
+extern char gStationedParamInitName[];
+extern struct UnkS32x4 gQuestEntries[];
 extern u8 data_020a8c80[];
-extern class UnkStruct_020bd3f4 data_020bd3f4;
-extern class UnkStruct_020bd4e8 data_020bd4e8;
+extern class ChapterStartTable gChapterStartTable;
+extern class MultiPlayLevelTable gMultiPlayLevelTable;
 
 void SetMultiPlayLevelPoints(SaveData *save, s32 points);
-void func_0205eb50(void);
-s32 func_0205eb90(void);
-void func_0205f0d0(u8 *a0);
-struct UnkS32x4 *func_0205f3e4(u32 a0);
-s32 func_0205f3fc(s32 a0);
+void AllocRangerNetMissionRecord(void);
+BOOL IsRangerNetMissionRecordValid(void);
+void InitStationedParamData(u8 *manage);
+struct UnkS32x4 *GetQuestEntry(u32 questNo);
+s32 GetGaugeRecovery(s32 level);
 void func_0205f6c4(u8 *a0);
 void **func_0205f6b0(void **a0);
 void func_0205f6c8(void *a0);

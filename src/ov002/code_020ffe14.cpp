@@ -537,7 +537,7 @@ void CFieldPlayer::func_ov002_0210107c() {
 
 void CFieldPlayer::func_ov002_021010e4() {
     s32 v1;
-    Unk0205f25c *v2;
+    PokeParam *v2;
     s32 v3;
     s32 v4;
     ActorData *v5;
@@ -549,18 +549,18 @@ void CFieldPlayer::func_ov002_021010e4() {
         case 0x6a3:
         case 0x6ae:
         default:
-            v2 = data_020bd37c.func_0205f25c(0xb5);
+            v2 = gPokeParamTable.GetEntry(0xb5);
             break;
         case 0x6a4:
         case 0x6af:
-            v2 = data_020bd37c.func_0205f25c(0xba);
+            v2 = gPokeParamTable.GetEntry(0xba);
             break;
         case 0x6a5:
         case 0x6b0:
-            v2 = data_020bd37c.func_0205f25c(0xbb);
+            v2 = gPokeParamTable.GetEntry(0xbb);
             break;
     }
-    v3 = v2->mUnk_4e << 0xc;
+    v3 = v2->mShadowScale << 0xc;
     v4 = v3 / 0x40;
     mUnk_7c4 = v4;
     mUnk_7c8 = v4;

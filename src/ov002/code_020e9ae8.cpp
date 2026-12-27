@@ -129,45 +129,45 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
                 case 0:
                     break;
                 case 1:
-                    if (a2->mUnk_838->mUnk_23 >= 0 && a2->HasAnim(8 << a2->mUnk_838->mUnk_23)) {
-                        a2->func_v5(8 << a2->mUnk_838->mUnk_23, 0);
+                    if (a2->mUnk_838->mStartAnim >= 0 && a2->HasAnim(8 << a2->mUnk_838->mStartAnim)) {
+                        a2->func_v5(8 << a2->mUnk_838->mStartAnim, 0);
                         mUnk_134 = 0;
                     } else {
-                        mUnk_134 = a2->mUnk_838->mUnk_26;
+                        mUnk_134 = a2->mUnk_838->mStartFrameCount;
                     }
                     mUnk_144 = 2;
                 case 2:
                     mUnk_134 += a1;
-                    if (mUnk_134 <= a2->mUnk_838->mUnk_26 ||
+                    if (mUnk_134 <= a2->mUnk_838->mStartFrameCount ||
                         !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
                           (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
-                    if (a2->mUnk_838->mUnk_24 >= 0 && a2->HasAnim(8 << a2->mUnk_838->mUnk_24)) {
-                        a2->func_v5(8 << a2->mUnk_838->mUnk_24, 0);
+                    if (a2->mUnk_838->mMainAnim >= 0 && a2->HasAnim(8 << a2->mUnk_838->mMainAnim)) {
+                        a2->func_v5(8 << a2->mUnk_838->mMainAnim, 0);
                         mUnk_134 = 0;
                     } else {
-                        mUnk_134 = a2->mUnk_838->mUnk_28;
+                        mUnk_134 = a2->mUnk_838->mMainFrameCount;
                     }
                     a2->func_ov002_020fa110();
                     mUnk_144 = 3;
                 case 3:
                     mUnk_134 += a1;
-                    if (mUnk_134 <= a2->mUnk_838->mUnk_28 ||
+                    if (mUnk_134 <= a2->mUnk_838->mMainFrameCount ||
                         !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
                           (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
-                    if (a2->mUnk_838->mUnk_25 >= 0 && a2->HasAnim(8 << a2->mUnk_838->mUnk_25)) {
-                        a2->func_v5(8 << a2->mUnk_838->mUnk_25, 0);
+                    if (a2->mUnk_838->mEndAnim >= 0 && a2->HasAnim(8 << a2->mUnk_838->mEndAnim)) {
+                        a2->func_v5(8 << a2->mUnk_838->mEndAnim, 0);
                         mUnk_134 = 0;
                     } else {
-                        mUnk_134 = a2->mUnk_838->mUnk_2a;
+                        mUnk_134 = a2->mUnk_838->mEndFrameCount;
                     }
                     mUnk_144 = 4;
                 case 4:
                     mUnk_134 += a1;
-                    if (mUnk_134 <= a2->mUnk_838->mUnk_2a ||
+                    if (mUnk_134 <= a2->mUnk_838->mEndFrameCount ||
                         !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
                           (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
                         break;

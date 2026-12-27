@@ -96,8 +96,8 @@ void CCaptureResultState::Init(CCaptureContext *a1) {
     mUnk_08 = v3;
     v3->func_ov003_020e2fa4();
     if (a1->mUnk_8c.mUnk_20 != 0) {
-        data_020bd444.func_0205f40c();
-        data_020bd444.func_0205f41c(0x9b5);
+        gBrowserTable.NopBrowserTable();
+        gBrowserTable.Load(0x9b5);
     }
     v4 = new COBJText;
     mUnk_110 = v4;

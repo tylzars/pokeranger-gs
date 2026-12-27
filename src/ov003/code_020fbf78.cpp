@@ -96,7 +96,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     v1->func_v3(2);
     mUnk_30 = mUnk_1c.AddActor(0, 1);
     mUnk_38 = gCapturePokemonTable.GetEntry((u16) mUnk_14);
-    mUnk_3c = data_020bd37c.func_0205f25c((u16) mUnk_14);
+    mUnk_3c = gPokeParamTable.GetEntry((u16) mUnk_14);
     v2 = mUnk_38;
     v3 = 0x4c;
     for (v4 = 0; v4 < 4; v4++) {
@@ -183,7 +183,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                     c->mUnk_04 = 1;
                 } else {
                     c->mUnk_04 = 0;
-                    if (mUnk_3c->mUnk_32 == 0x11) {
+                    if (mUnk_3c->mAssistKind == POKE_ASSIST_RECOVER) {
                         b = TRUE;
                     }
                 }
@@ -289,7 +289,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
             if (mUnk_10 == 5) {
                 v9 = v3->func_v2();
                 v10 = v3->func_v4();
-                v11 = v9 + func_0205f3fc(mUnk_3c->mUnk_31);
+                v11 = v9 + GetGaugeRecovery(mUnk_3c->mFieldMoveLevel);
                 if (v11 > v10) {
                     v11 = v10;
                 }
@@ -301,7 +301,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 v3->func_v3(v11 & 0xff);
                 gSaveData.SetGaugeValue(v11);
                 gPlayerGauge->SetGaugeValueWithEffect(0, v11);
-                gMessageWindow.SetMessageParam(0, mUnk_3c->mUnk_2e);
+                gMessageWindow.SetMessageParam(0, mUnk_3c->mBrowserNumber);
                 gSoundManager.StartSeqArc(0x11c);
                 mUnk_17 = 1;
                 mUnk_10 = 0;
@@ -370,7 +370,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
         v5 = mUnk_30;
         v5->func_v5(2, 0);
         mUnk_30->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
-        pD->StartStreamTwin(mUnk_3c->mUnk_2e, 0x40);
+        pD->StartStreamTwin(mUnk_3c->mBrowserNumber, 0x40);
         mUnk_18 = 1;
     } else {
         switch (v1) {

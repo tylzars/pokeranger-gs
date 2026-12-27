@@ -78,18 +78,18 @@ CCapturePichuSupport::~CCapturePichuSupport() {}
 extern u16 data_ov003_0211b044[];
 
 void CCapturePichuSupport::func_ov003_020daef8() {
-    struct Unk0205f25c *v1;
-    struct Unk0205f25c *v2;
+    struct PokeParam *v1;
+    struct PokeParam *v2;
     s32 v3;
     CCapturePokemonSkill *v4;
 
-    v1 = data_020bd37c.func_0205f25c(0x6b);
+    v1 = gPokeParamTable.GetEntry(0x6b);
     mUnk_1f8 = v1;
-    mUnk_1d4.mUnk_08 = v1->mUnk_4c >> 1 << 0xc;
+    mUnk_1d4.mUnk_08 = v1->mBodyWidth >> 1 << 0xc;
     SetFacingMode(1, 0);
     mUnk_1e0 = 0;
     v2 = mUnk_1f8;
-    func_ov003_020f8dd4(v2->mUnk_4a << 0xc, v2->mUnk_4b << 0xc);
+    func_ov003_020f8dd4(v2->mBodyX << 0xc, v2->mBodyY << 0xc);
     v3 = 0;
     mUnk_1e8 = v3;
     mUnk_1f0 = v3;
@@ -127,7 +127,7 @@ void CCapturePichuSupport::func_ov003_020daff8() {
     mUnk_1434.mSortOffsetY = -0x100;
     mUnk_1434.mDrawImp.mPolygonId = 0xb;
     mUnk_1434.mAlpha = 0x10;
-    v4 = mUnk_1f8->mUnk_4e << 0xc >> 6;
+    v4 = mUnk_1f8->mShadowScale << 0xc >> 6;
     mUnk_1434.mDrawImp.mScaleX = mUnk_1608 = v4;
     mUnk_1434.mDrawImp.mScaleY = v4;
     mUnk_1434.SetPositionXY(-0x80000, -0x80000);
@@ -138,8 +138,8 @@ void CCapturePichuSupport::func_v2(s32 a1) {
     CCaptureActor::func_v2(a1);
     CActor *v2 = &mUnk_1fc;
     v2->func_v2(a1);
-    struct Unk0205f25c *v3 = mUnk_1f8;
-    func_ov003_020f8dd4(v3->mUnk_4a << 0xc, v3->mUnk_4b << 0xc);
+    struct PokeParam *v3 = mUnk_1f8;
+    func_ov003_020f8dd4(v3->mBodyX << 0xc, v3->mBodyY << 0xc);
     switch (mUnk_1e4) {
         case 1:
             func_ov003_020db440();
@@ -210,7 +210,7 @@ void CCapturePichuSupport::func_ov003_020db394(s32 a1, s32 a2) {
     mUnk_1f4 = 1;
     mUnk_1430 = 0x1000;
     mUnk_1e4 = 1;
-    mUnk_142c = data_020bd41c.func_0205f3c4(func_ov003_020d0fc4()->mUnk_00[0]->mUnk_08)->mUnk_06;
+    mUnk_142c = gLevelTable.GetEntry(func_ov003_020d0fc4()->mUnk_00[0]->mUnk_08)->mUnk_06;
     mUnk_1e8 = (mUnk_1e8 & ~0x10) | 1;
 }
 
@@ -576,8 +576,8 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                                 } else {
                                     v24 = FX_Mul(data_ov003_0211e538.mUnk_00[i].mUnk_04, self->mUnk_1430);
                                 }
-                                s32 v25 =
-                                    func_ov003_020edb3c(data_ov003_0211e538.mUnk_00[i].mUnk_00, v20->mUnk_24c->mUnk_3e);
+                                s32 v25 = func_ov003_020edb3c(data_ov003_0211e538.mUnk_00[i].mUnk_00,
+                                                              v20->mUnk_24c->mAssistRateIndex);
                                 u16 v27 = self->mUnk_142c * FX_Mul(v24, v25) >> 0xc;
                                 if (v27 < 1) {
                                     v27 = 1;

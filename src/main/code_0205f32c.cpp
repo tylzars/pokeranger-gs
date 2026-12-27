@@ -22,14 +22,14 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-UnkStruct_020bd3f4 data_020bd3f4;
+ChapterStartTable gChapterStartTable;
 
-void UnkStruct_020bd3f4::func_0205f32c() {}
+void ChapterStartTable::NopChapterStartTable() {}
 
-void UnkStruct_020bd3f4::func_0205f330(s32 a1) {
-    gBinaryFileLoadManage->Load(this, a1, 0, 0);
+void ChapterStartTable::Load(s32 fileId) {
+    gBinaryFileLoadManage->Load(this, fileId, 0, 0);
 }
 
-struct ChapterStartRow *UnkStruct_020bd3f4::func_0205f364(s32 a1) {
-    return (struct ChapterStartRow *) mUnk_00.GetRow(a1);
+struct ChapterStartRow *ChapterStartTable::GetEntry(s32 index) {
+    return (struct ChapterStartRow *) mUnk_00.GetRow(index);
 }

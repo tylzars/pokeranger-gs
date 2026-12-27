@@ -1299,7 +1299,7 @@ void CCapturePokemon::func_ov003_020f741c() {
         v3++;
     } while (v4 < 6);
     v5 = gCapturePokemonTable.GetEntry(v1);
-    mUnk_24c = data_020bd37c.func_0205f25c(v1);
+    mUnk_24c = gPokeParamTable.GetEntry(v1);
     func_ov003_020f752c(v5);
     func_ov003_020f7694();
     mUnk_1e0 = 1;

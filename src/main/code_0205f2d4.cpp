@@ -21,14 +21,14 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-UnkStruct_020bd3cc data_020bd3cc;
+PartyNpcParamTable gPartyNpcParamTable;
 
-void UnkStruct_020bd3cc::func_0205f2d4() {}
+void PartyNpcParamTable::NopPartyNpcParamTable() {}
 
-void UnkStruct_020bd3cc::func_0205f2d8(s32 a1) {
-    gBinaryFileLoadManage->Load(this, a1, 0, 0);
+void PartyNpcParamTable::Load(s32 fileId) {
+    gBinaryFileLoadManage->Load(this, fileId, 0, 0);
 }
 
-Unk0205f30c *UnkStruct_020bd3cc::func_0205f30c(s32 a1) {
-    return (Unk0205f30c *) mUnk_00.GetRow(a1);
+PartyNpcParam *PartyNpcParamTable::GetEntry(s32 partyNpcId) {
+    return (PartyNpcParam *) mUnk_00.GetRow(partyNpcId);
 }

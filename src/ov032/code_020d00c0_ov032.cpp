@@ -54,7 +54,7 @@ void CDownloadMissionStartScene::LoadResource() {
     player->SetGaugeValue(player->GetGaugeMax());
     gSaveData.GetSaveValue_inline()->mUnk_00_11 = 1;
     gSaveData.StartPlayTime();
-    struct ChapterStartRow *info = data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
+    struct ChapterStartRow *info = gChapterStartTable.GetEntry(mUnk_14 + 0x2d);
     char name[32];
     OS_SPrintf(name, "c%03d_start", info->mStartNo);
     player->SetNextScriptFunction(name, 1);

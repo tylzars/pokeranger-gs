@@ -50,7 +50,7 @@ static inline BOOL func_ov002_020e0920_inline(CFieldContext *a0, Vec2 *a1) {
 
 void CFieldGetoffPokemonState::func_v0(CFieldContext *a1) {
     SoundManager *v2;
-    Unk0205f25c *v3;
+    PokeParam *v3;
 
     func_ov002_020f6224(&mUnk_14);
     mUnk_0c = 0;
@@ -61,25 +61,25 @@ void CFieldGetoffPokemonState::func_v0(CFieldContext *a1) {
         case 0:
             mUnk_5c = 0x761;
             mUnk_58 = 0xf3;
-            v3 = data_020bd37c.func_0205f25c(0xb5);
+            v3 = gPokeParamTable.GetEntry(0xb5);
             break;
         case 1:
             mUnk_5c = 0x766;
             mUnk_58 = 0xf4;
-            v3 = data_020bd37c.func_0205f25c(0xba);
+            v3 = gPokeParamTable.GetEntry(0xba);
             break;
         case 2:
             mUnk_5c = 0x767;
             mUnk_58 = 0xf5;
-            v3 = data_020bd37c.func_0205f25c(0xbb);
+            v3 = gPokeParamTable.GetEntry(0xbb);
             break;
         case 3:
             mUnk_5c = 0x7a9;
             v2->StartStreamTwin(0x17d, 0x40);
-            v3 = data_020bd37c.func_0205f25c(0xfb);
+            v3 = gPokeParamTable.GetEntry(0xfb);
             break;
     }
-    mUnk_60 = (v3->mUnk_4e << 12) / 64;
+    mUnk_60 = (v3->mShadowScale << 12) / 64;
     gSaveData.GetSaveValue_inline()->mUnk_2e = -1;
     a1->func_v11(-1)->mUnk_83c = -1;
     mUnk_64 = 0;

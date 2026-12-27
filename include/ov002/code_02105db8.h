@@ -78,7 +78,7 @@ public:
     /* 2898 */ void *mUnk_2898[7];
 };
 
-struct Unkov026_020d7d48;
+struct MultiPartnerParam;
 class CFieldUpperLobby : public CUpperScreenBase {
 public:
     CFieldUpperLobby();
@@ -94,7 +94,7 @@ public:
     virtual void func_v10();
     void func_ov002_0210aa74(s32 a1, s32 a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
     void func_ov002_0210a808();
-    s32 func_ov002_0210aa40(struct Unkov026_020d7d48 *a1, s32 a2);
+    s32 func_ov002_0210aa40(struct MultiPartnerParam *a1, s32 a2);
 
     /* 0008 */ MenuManager mUnk_08;
     /* 2390 */ struct ScreenCopy mUnk_2390;

@@ -1022,7 +1022,7 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    void func_ov002_02117438(s32 a1, s32 a2, Unk0205f25c *a3);
+    void func_ov002_02117438(s32 a1, s32 a2, PokeParam *a3);
     struct ActorData *func_ov002_02117598(s32 a1, s32 a2);
     void func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_ov002_02117e00(s32 a1);

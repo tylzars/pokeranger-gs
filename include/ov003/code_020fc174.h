@@ -36,7 +36,7 @@ public:
     /* 30 */ CActor *mUnk_30;
     /* 34 */ CActor *mUnk_34;
     /* 38 */ struct Unkov003_020f26f4B *mUnk_38;
-    /* 3c */ struct Unk0205f25c *mUnk_3c;
+    /* 3c */ struct PokeParam *mUnk_3c;
 };
 
 class CCaptureIntrusionState : public CCaptureState {

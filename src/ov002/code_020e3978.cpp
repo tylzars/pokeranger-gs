@@ -79,9 +79,9 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
     mUnk_64 = v1;
     v1->func_ov002_020f7764(0x7fca, -1);
     v2 = mUnk_64;
-    v3 = v2 ? v2->mUnk_838->mUnk_31 : 1;
+    v3 = v2 ? v2->mUnk_838->mFieldMoveLevel : 1;
     mUnk_08 = v3;
-    d->SetMessageParam(0, ((CFieldPokemon *) a1->mUnk_1f1c)->mUnk_838->mUnk_2e);
+    d->SetMessageParam(0, ((CFieldPokemon *) a1->mUnk_1f1c)->mUnk_838->mBrowserNumber);
     v4 = a1->func_v22(-1);
     v5 = a1->func_v21(-1);
     v6 = 1;
@@ -220,7 +220,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
                 }
             }
             mUnk_5c->func_v5(16, 0);
-            mUnk_10 = a1->func_v22(-1) + func_0205f3fc(mUnk_08);
+            mUnk_10 = a1->func_v22(-1) + GetGaugeRecovery(mUnk_08);
             a1->mUnk_2184->SetGaugeValueWithEffect(mUnk_08, mUnk_10);
             gSoundManager.StartSeqArc(27);
             mUnk_04 = 8;

@@ -74,5 +74,5 @@ public:
     /* 87a */ u8 pad_87a[0x2];
     /* 87c */ class ScriptRunner mUnk_87c;
     /* 8a0 */ u8 mUnk_8a0[0x80];
-    /* 920 */ struct Unk0205f2b4 *mUnk_920;
+    /* 920 */ struct TargetObjectParam *mUnk_920;
 };

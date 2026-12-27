@@ -371,7 +371,7 @@ s32 CFieldUpperNormal::func_ov002_0210783c() {
     static s32 data_ov002_021247bc[7] = {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c};
     s32 v2;
     SaveData *v1;
-    struct Unk0205f25c *v3;
+    struct PokeParam *v3;
     s32 v4;
     s32 v5;
 
@@ -381,10 +381,10 @@ s32 CFieldUpperNormal::func_ov002_0210783c() {
         v1 = &gSaveData;
         v2 = 0;
         for (; v2 < v1->GetPartyCount(-1); v2++) {
-            v3 = data_020bd37c.func_0205f25c(v1->GetPartyPokemonId(v2, -1));
+            v3 = gPokeParamTable.GetEntry(v1->GetPartyPokemonId(v2, -1));
             mUnk_08.SetExtObjAnimation(1, data_ov002_021247d8[v2], mUnk_287c[v2], 0);
             mUnk_08.SetExtObjAnimation(1, data_ov002_021247bc[v2], mUnk_2898[v2], 0);
-            v4 = v3->mUnk_31;
+            v4 = v3->mFieldMoveLevel;
             v5 = v1->GetPartyObjectId(v2, -1) == 0x58010fff ||
                  (0xfff & (v1->GetPartyObjectId(v2, -1) >> 0x10)) == 0x801 ||
                  (0xfff & (v1->GetPartyObjectId(v2, -1) >> 0x10)) == 0x803;
@@ -401,20 +401,20 @@ s32 CFieldUpperNormal::func_ov002_0210783c() {
 
 void CFieldUpperNormal::func_ov002_02107a0c() {
     SaveData *g = &gSaveData;
-    UnkStruct_020bd37c *d = &data_020bd37c;
+    PokeParamTable *d = &gPokeParamTable;
     s32 i;
 
     for (i = 0; i < g->GetPartyCount(-1); i++) {
-        Unk0205f25c *v2 = (d->func_0205f25c(g->GetPartyPokemonId(i, -1)));
+        PokeParam *v2 = (d->GetEntry(g->GetPartyPokemonId(i, -1)));
         if (v2) {
-            s32 v3 = v2->mUnk_3c * 0x4;
+            s32 v3 = v2->mIconNumber * 0x4;
             mUnk_287c[i] = mUnk_08.LoadObjFiles(1, v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b, v3 + 0xe7c, 1, 1);
         }
     }
     s32 v5 = 3;
     s32 j;
     for (j = 0; j < g->GetPartyCount(-1); j++) {
-        s32 v6 = (d->func_0205f25c(g->GetPartyPokemonId(j, -1)))->mUnk_30 * 0x4;
+        s32 v6 = (d->GetEntry(g->GetPartyPokemonId(j, -1)))->mFieldMoveKind * 0x4;
         mUnk_2898[j] = mUnk_08.LoadObjFiles(1, v6 + 0xe4a, v6 + 0xe49, v6 + 0xe4b, v6 + 0xe4c, v5, 1);
         v5 = -3;
     }

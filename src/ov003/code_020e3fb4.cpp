@@ -150,7 +150,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
                     if (v5 != 0) {
                         v16 = 1 << (v5 - 1);
                     }
-                    v18 = func_ov003_020edb7c(v17, v14, v11->mUnk_24c->mUnk_3e);
+                    v18 = func_ov003_020edb7c(v17, v14, v11->mUnk_24c->mAssistRateIndex);
                     if (v11->mUnk_21b == 1) {
                         v16 = 0;
                         v18 = v18 / 0xa;

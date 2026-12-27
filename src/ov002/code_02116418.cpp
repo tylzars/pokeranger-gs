@@ -239,7 +239,7 @@ s32 CReleaseScene::func_v2() {
             mUnk_25fc[16].mUnk_00->Disable();
             s32 a = 0;
             for (s32 i = 0; i < mUnk_18; i++) {
-                if (mUnk_24[i] > 0 && data_020bd37c.func_0205f25c(mUnk_44[i])->mUnk_32 == 17) {
+                if (mUnk_24[i] > 0 && gPokeParamTable.GetEntry(mUnk_44[i])->mAssistKind == POKE_ASSIST_RECOVER) {
                     a = 1;
                 }
             }
@@ -264,9 +264,9 @@ s32 CReleaseScene::func_v2() {
             s32 c = 0;
             for (s32 i = 0; i < mUnk_18; i++) {
                 if (mUnk_24[i] > 0) {
-                    Unk0205f25c *p = data_020bd37c.func_0205f25c(mUnk_44[i]);
-                    if (p->mUnk_32 == 17) {
-                        c += func_0205f3fc(p->mUnk_31);
+                    PokeParam *p = gPokeParamTable.GetEntry(mUnk_44[i]);
+                    if (p->mAssistKind == POKE_ASSIST_RECOVER) {
+                        c += GetGaugeRecovery(p->mFieldMoveLevel);
                         mUnk_25fc[i].mUnk_00->func_v5(16, 0);
                         mUnk_25fc[i + 20].mUnk_00->Enable();
                         t->StartSeqArc(284);
@@ -290,7 +290,7 @@ s32 CReleaseScene::func_v2() {
     }
     if (mUnk_10 == 6 && !gPlayerGauge->IsValueEffectPlaying()) {
         for (s32 i = 0; i < mUnk_18; i++) {
-            if (mUnk_24[i] > 0 && data_020bd37c.func_0205f25c(mUnk_44[i])->mUnk_32 == 17) {
+            if (mUnk_24[i] > 0 && gPokeParamTable.GetEntry(mUnk_44[i])->mAssistKind == POKE_ASSIST_RECOVER) {
                 mUnk_25fc[i].mUnk_00->func_v5(1, 0);
                 mUnk_25fc[i + 20].mUnk_00->Disable();
             }
@@ -313,7 +313,7 @@ s32 CReleaseScene::func_v2() {
             u16 a = 0;
             for (s32 i = 0; i < mUnk_18; i++) {
                 if (mUnk_24[i] > 0) {
-                    a = data_020bd37c.func_0205f25c(mUnk_44[i])->mUnk_2e;
+                    a = gPokeParamTable.GetEntry(mUnk_44[i])->mBrowserNumber;
                     break;
                 }
             }
@@ -404,7 +404,7 @@ void CReleaseScene::func_ov002_0211734c() {
     s32 v1;
     s32 v2;
     s32 v3;
-    Unk0205f25c *v4;
+    PokeParam *v4;
 
     func_ov002_021173e8();
     v1 = mUnk_1c;
@@ -419,8 +419,8 @@ void CReleaseScene::func_ov002_0211734c() {
         if (v3 < 0) {
             return;
         }
-        v4 = data_020bd37c.func_0205f25c(v3);
-        func_ov002_02117438(v2, v4->mUnk_00 + 0x6b7, v4);
+        v4 = gPokeParamTable.GetEntry(v3);
+        func_ov002_02117438(v2, v4->mActorNumber + 0x6b7, v4);
         v2++;
     } while (v2 < mUnk_18);
 }
@@ -439,12 +439,12 @@ void CReleaseScene::func_ov002_021173e8() {
     } while (v1 < 8);
 }
 
-void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, Unk0205f25c *a3) {
+void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, PokeParam *a3) {
     CActor *v2;
     s32 v3;
     CActor *v4;
 
-    if (a3->mUnk_32 == 0x11) {
+    if (a3->mAssistKind == POKE_ASSIST_RECOVER) {
         mUnk_25b4[a1] = func_ov002_02117598(a2, 0x13);
     } else {
         mUnk_25b4[a1] = func_ov002_02117598(a2, 3);
@@ -454,7 +454,7 @@ void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, Unk0205f25c *a3) {
     if (v2) {
         v2->SetData(mUnk_25b4[a1], 0);
         v3 = func_ov002_02117e00(a1);
-        v2->SetPositionXY(v3 - a3->mUnk_4a << 0xc, func_ov002_02117f20(a1) - a3->mUnk_4b << 0xc);
+        v2->SetPositionXY(v3 - a3->mBodyX << 0xc, func_ov002_02117f20(a1) - a3->mBodyY << 0xc);
         v2->mAnimSpeed = 0x1000;
         v2->Enable();
         v2->SetFacingAngle(mUnk_25fc[a1].mUnk_0c);
@@ -464,7 +464,7 @@ void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, Unk0205f25c *a3) {
     mUnk_25fc[a1].mUnk_00 = v2;
     mUnk_25fc[a1].mUnk_04 = 0;
     mUnk_25fc[a1].mUnk_08 = 0xa;
-    mUnk_25fc[a1].mUnk_0e = a3->mUnk_2e;
+    mUnk_25fc[a1].mUnk_0e = a3->mBrowserNumber;
     v4 = mUnk_25fc[a1].mUnk_00;
     v4->func_v5(1 << mUnk_25fc[a1].mUnk_04, 0);
     mUnk_25fc[a1].mUnk_00->mAnimSpeed = 0x1000;

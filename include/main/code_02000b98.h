@@ -270,7 +270,7 @@ void *operator new[](unsigned long a0);
 void operator delete(void *block) throw();
 void operator delete[](void *a0) throw();
 
-extern u8 data_020bd36c[];
+extern u8 gStationedParamDataManage[];
 
 #ifdef __cplusplus
 extern "C" {

@@ -198,7 +198,7 @@ void CFieldPokemon::func_v4() {
 
 void CFieldPokemon::func_v2(s32 a1) {
     CFieldPokemonState *v1 __attribute__((aligned(4)));
-    struct Unk0205f25c *v2;
+    struct PokeParam *v2;
     s32 v4;
     CFieldContext *v5;
 
@@ -209,7 +209,7 @@ void CFieldPokemon::func_v2(s32 a1) {
     CFieldActor::func_v2(a1);
     v2 = mUnk_838;
     if (v2 && (mUnk_7e0 != 0) == 0) {
-        v4 = v2->mUnk_3f;
+        v4 = v2->mFieldActorKind;
         if (mUnk_860_1 != 0 || mUnk_860_3 != 0) {
             switch (v4) {
                 case 1:
@@ -420,13 +420,13 @@ void CFieldPokemon::func_ov002_020fa0f4(s32 a1) {
 }
 
 void CFieldPokemon::func_ov002_020fa110() {
-    struct Unk0205f25c *v1;
+    struct PokeParam *v1;
 
     v1 = mUnk_838;
     if (v1 == 0) {
         return;
     }
-    gSoundManager.StartStreamTwin(v1->mUnk_2e, 0x40);
+    gSoundManager.StartStreamTwin(v1->mBrowserNumber, 0x40);
 }
 
 void CFieldPokemon::func_ov002_020fa138(s32 a1) {
@@ -830,23 +830,24 @@ void CFieldPokemon::func_v39() {
 }
 
 void CFieldPokemon::func_v5(s32 a1, s32 a2) {
-    if (a2 == 0 && !mUnk_860_3 && !mUnk_860_1 && mUnk_838 && (mUnk_838->mUnk_3f == 5 || mUnk_838->mUnk_3f == 2) &&
-        mUnk_844 != 0 && (u32) (a1 - 1) <= 1 && mAnimId != 0) {
+    if (a2 == 0 && !mUnk_860_3 && !mUnk_860_1 && mUnk_838 &&
+        (mUnk_838->mFieldActorKind == 5 || mUnk_838->mFieldActorKind == 2) && mUnk_844 != 0 && (u32) (a1 - 1) <= 1 &&
+        mAnimId != 0) {
         return;
     }
     CActor::func_v5(a1, a2);
 }
 
 void CFieldPokemon::SetPositionAndHeight(s32 a1, s32 a2, s32 a3) {
-    struct Unk0205f25c *v1;
+    struct PokeParam *v1;
 
     CFieldActor::SetPositionAndHeight(a1, a2, a3);
     v1 = mUnk_838;
-    if (v1 && v1->mUnk_3f == 2 && mUnk_844 != 0) {
+    if (v1 && v1->mFieldActorKind == 2 && mUnk_844 != 0) {
         return;
     }
-    if (!(v1 && !(v1->mUnk_3f != 5 && v1->mUnk_3f != 4 && v1->mUnk_3f != 3) && mUnk_844 != 0) || mUnk_860_3 ||
-        mUnk_860_1) {
+    if (!(v1 && !(v1->mFieldActorKind != 5 && v1->mFieldActorKind != 4 && v1->mFieldActorKind != 3) && mUnk_844 != 0) ||
+        mUnk_860_3 || mUnk_860_1) {
         mUnk_83c.mX = mMover.mPosition.mX;
         mUnk_83c.mY = mMover.mPosition.mY;
         mUnk_844 = 0;
@@ -858,15 +859,15 @@ void CFieldPokemon::SetPositionAndHeight(s32 a1, s32 a2, s32 a3) {
 }
 
 void CFieldPokemon::SetPositionXY(s32 a1, s32 a2) {
-    struct Unk0205f25c *v1;
+    struct PokeParam *v1;
 
     CFieldActor::SetPositionXY(a1, a2);
     v1 = mUnk_838;
-    if (v1 && v1->mUnk_3f == 2 && mUnk_844 != 0) {
+    if (v1 && v1->mFieldActorKind == 2 && mUnk_844 != 0) {
         return;
     }
-    if (!(v1 && !(v1->mUnk_3f != 5 && v1->mUnk_3f != 4 && v1->mUnk_3f != 3) && mUnk_844 != 0) || mUnk_860_3 ||
-        mUnk_860_1) {
+    if (!(v1 && !(v1->mFieldActorKind != 5 && v1->mFieldActorKind != 4 && v1->mFieldActorKind != 3) && mUnk_844 != 0) ||
+        mUnk_860_3 || mUnk_860_1) {
         mUnk_83c.mX = mMover.mPosition.mX;
         mUnk_83c.mY = mMover.mPosition.mY;
         mUnk_844 = 0;
@@ -878,15 +879,15 @@ void CFieldPokemon::SetPositionXY(s32 a1, s32 a2) {
 }
 
 void CFieldPokemon::SetPosition(struct Vec2 *a1) {
-    struct Unk0205f25c *v1;
+    struct PokeParam *v1;
 
     CFieldActor::SetPosition(a1);
     v1 = mUnk_838;
-    if (v1 && v1->mUnk_3f == 2 && mUnk_844 != 0) {
+    if (v1 && v1->mFieldActorKind == 2 && mUnk_844 != 0) {
         return;
     }
-    if (!(v1 && !(v1->mUnk_3f != 5 && v1->mUnk_3f != 4 && v1->mUnk_3f != 3) && mUnk_844 != 0) || mUnk_860_3 ||
-        mUnk_860_1) {
+    if (!(v1 && !(v1->mFieldActorKind != 5 && v1->mFieldActorKind != 4 && v1->mFieldActorKind != 3) && mUnk_844 != 0) ||
+        mUnk_860_3 || mUnk_860_1) {
         mUnk_83c.mX = mMover.mPosition.mX;
         mUnk_83c.mY = mMover.mPosition.mY;
         mUnk_844 = 0;

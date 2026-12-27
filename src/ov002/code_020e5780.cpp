@@ -184,26 +184,26 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             gBinaryFileLoadManage->SetAsync(0, "FieldPokePortState.cpp", 0xdc, __FUNCTION__);
             for (s32 i = 0; i < mUnk_0c; i++) {
                 s32 k = gSaveData.GetPokePortId(i);
-                s32 m = data_020bd494.func_0205f518(k)->mUnk_04;
-                Unk0205f25c *d = data_020bd37c.func_0205f25c(m);
-                struct ActorData *r = a1->mUnk_1ea4.FindOrLoadData(d->mUnk_00 + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
+                s32 m = gPokePortTable.GetEntry(k)->mPokemonId;
+                PokeParam *d = gPokeParamTable.GetEntry(m);
+                struct ActorData *r = a1->mUnk_1ea4.FindOrLoadData(d->mActorNumber + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
                 CFieldActor *s = data_ov002_02126138.AddActor(NULL, 1);
                 struct Unk020031acB v((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c) << 12);
                 s->SetData(r, 0);
                 s->SetPosition(&v);
-                s->mHeightMotion.mBaseHeight = d->mUnk_53 << 12;
+                s->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
                 s->func_v5(2, 0);
                 s->SetFacingAngle(0x6000);
                 s->Enable();
-                func_ov002_020e58f0_inline4(s, (d->mUnk_4e << 12) / 64);
+                func_ov002_020e58f0_inline4(s, (d->mShadowScale << 12) / 64);
                 s->mUnk_08 = i + 0x80;
                 mUnk_18[i].mUnk_00 = 1;
                 mUnk_18[i].mUnk_14 = k;
                 mUnk_18[i].mUnk_16 = m;
-                func_ov002_020e58f0_inline2(&mUnk_18[i].mUnk_04, s->GetPosition()->mX + (d->mUnk_4a << 12),
-                                            s->GetPosition()->mY + (d->mUnk_4b << 12), d->mUnk_4c << 12,
-                                            d->mUnk_4d << 12);
-                mUnk_18[i].mUnk_18 = d->mUnk_2e;
+                func_ov002_020e58f0_inline2(&mUnk_18[i].mUnk_04, s->GetPosition()->mX + (d->mBodyX << 12),
+                                            s->GetPosition()->mY + (d->mBodyY << 12), d->mBodyWidth << 12,
+                                            d->mBodyHeight << 12);
+                mUnk_18[i].mUnk_18 = d->mBrowserNumber;
                 mUnk_18[i].mUnk_1a = -1;
                 s->SetPositionXY(v.mX + ((i * 0x10 + 0x20) << 12), v.mY - ((i * 8 + 0x40) << 12));
             }
@@ -424,9 +424,9 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                         if (!mUnk_18[j].mUnk_00 && i == mUnk_18[j].mUnk_1a) {
                             s32 m = mUnk_18[j].mUnk_16;
                             s32 k = mUnk_18[j].mUnk_14 | 0x58000000;
-                            Unk0205f25c *d = data_020bd37c.func_0205f25c(m);
+                            PokeParam *d = gPokeParamTable.GetEntry(m);
                             gSaveData.AddPartyPokemon(m, k, -1);
-                            gSaveData.SetBrowserState(d->mUnk_2e, 3, 0);
+                            gSaveData.SetBrowserState(d->mBrowserNumber, 3, 0);
                             break;
                         }
                     }
@@ -440,29 +440,29 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                             CFieldPokemon *s = data_ov002_0212981c.AddActor(a1->func_ov002_020da190(n), 0);
                             s32 m = mUnk_18[j].mUnk_16;
                             s32 k = mUnk_18[j].mUnk_14 | 0x58000000;
-                            Unk0205f25c *d = data_020bd37c.func_0205f25c(m);
+                            PokeParam *d = gPokeParamTable.GetEntry(m);
                             if (s) {
                                 s->func_ov002_020f99b4();
-                                struct ActorData *r =
-                                    a1->mUnk_1e34.FindOrLoadData(d->mUnk_00 + 0x6b7, 3, 12, a1->func_ov002_020da130(n),
-                                                                 a1->func_ov002_020da178(), 0, 0, 0, 0);
+                                struct ActorData *r = a1->mUnk_1e34.FindOrLoadData(
+                                    d->mActorNumber + 0x6b7, 3, 12, a1->func_ov002_020da130(n),
+                                    a1->func_ov002_020da178(), 0, 0, 0, 0);
                                 s->SetData(r, a1->func_ov002_020da3fc(n));
                                 s->mUnk_08 = k;
                                 s->mUnk_838 = d;
                                 s->SetPosition(a1->func_v11(-1)->GetPosition());
-                                s->mHeightMotion.mBaseHeight = d->mUnk_53 << 12;
+                                s->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
                                 s->func_v5(1, 0);
                                 s->SetFacingMode(1, 0);
-                                s->func_ov002_020f9d0c(d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
+                                s->func_ov002_020f9d0c(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
                                 s->mUnk_85c = m;
                                 s->mDrawImp.mPolygonId = 4;
                                 s->mUnk_824.mUnk_0c = 0x4000;
                                 a1->func_v13(-1)->func_ov002_020ea39c(s);
-                                func_ov002_020e58f0_inline4(s, (d->mUnk_4e << 12) / 64);
+                                func_ov002_020e58f0_inline4(s, (d->mShadowScale << 12) / 64);
                                 s->func_ov002_020f6cf8();
                             }
                             gSaveData.AddPartyPokemon(m, k, -1);
-                            gSaveData.SetBrowserState(d->mUnk_2e, 3, 0);
+                            gSaveData.SetBrowserState(d->mBrowserNumber, 3, 0);
                             break;
                         }
                     }

@@ -339,7 +339,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e1730() {
 
 void CMultiPlayQuestResultScene::func_ov026_020e17d4() {
     struct ActorData *v1 =
-        mUnk_23f4.FindOrLoadData(data_020bd37c.func_0205f25c(mUnk_23e8)->mUnk_00 + 0x6b7, 1, 0xd, 0, 0, 0, 0, 0, 0);
+        mUnk_23f4.FindOrLoadData(gPokeParamTable.GetEntry(mUnk_23e8)->mActorNumber + 0x6b7, 1, 0xd, 0, 0, 0, 0, 0, 0);
     mUnk_242c = new CActor();
     mUnk_242c->SetData(v1, 0);
     mUnk_242c->func_v5(1, 0);

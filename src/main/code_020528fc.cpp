@@ -52,7 +52,7 @@
 #include "ov003/code_0210cff4.h"
 #include "main/code_02012214.h"
 
-UnkStruct_020bd2c4 data_020bd2c4;
+PokemonSkillDataTables gPokemonSkillDataTables;
 
 u16 gRepeatedSeqArcIndices[18] = {0x10d, 0x10e, 0x116, 0x119, 0x11e, 0x11f, 0x129, 0x136, 0x12f,
                                   0x132, 0x17a, 0x17d, 0x180, 0x186, 0x18f, 0x19e, 0x1a4, 0xffff};
@@ -470,7 +470,7 @@ void CPokemonSkill::SetSkillData(struct PokemonSkillData *skillData, s32 loadFil
 
     mSkillData = skillData;
     mIsRunning = FALSE;
-    mEffectData = data_020bd2c4.GetEffectData(mSkillData->mEffectDataIndex);
+    mEffectData = gPokemonSkillDataTables.GetEffectData(mSkillData->mEffectDataIndex);
     for (i = 0; i < mEffectCount; i++) {
         mEffects[i].SetData(NULL, NULL);
         mEffects[i].SetEffectData(mEffectData);
@@ -545,7 +545,7 @@ BOOL CPokemonSkill::HasSkillFiles(s32 skillId) {
     if (!skillData) {
         return FALSE;
     }
-    effectData = data_020bd2c4.GetEffectData(skillData->mEffectDataIndex);
+    effectData = gPokemonSkillDataTables.GetEffectData(skillData->mEffectDataIndex);
     if (!effectData) {
         return FALSE;
     }
@@ -1877,7 +1877,7 @@ CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct UnkS32
 }
 
 struct PokemonSkillData *CPokemonSkill::GetSkillData(s32 skillId) {
-    data_020bd2c4.GetSkillData(skillId, 0);
+    gPokemonSkillDataTables.GetSkillData(skillId, 0);
 }
 
 void CPokemonSkill::SaveFirstEffect(struct UnkU8x2 *out) {
@@ -1959,7 +1959,7 @@ void CPokemonSkill::RestoreEffects(UnkU8x2 *record) {
 }
 
 struct PokemonSkillData *CCapturePokemonSkill::GetSkillData(s32 skillId) {
-    data_020bd2c4.GetSkillData(skillId, 1);
+    gPokemonSkillDataTables.GetSkillData(skillId, 1);
 }
 
 struct PokemonSkillDataView {
@@ -1974,8 +1974,8 @@ void RequestCaptureSkillFiles(s32 skillId, CCaptureActorDataManage *manage) {
     s32 startNo;
     s32 endNo;
 
-    effectData = data_020bd2c4.GetEffectData(
-        ((struct PokemonSkillDataView *) data_020bd2c4.GetSkillData(skillId, 1))->mEffectDataIndex);
+    effectData = gPokemonSkillDataTables.GetEffectData(
+        ((struct PokemonSkillDataView *) gPokemonSkillDataTables.GetSkillData(skillId, 1))->mEffectDataIndex);
     if (effectData) {
         launchNo = effectData->mLaunchGraphicNo;
         if (launchNo) {
@@ -1999,34 +1999,34 @@ void RequestCaptureSkillFiles(s32 skillId, CCaptureActorDataManage *manage) {
 
 CCapturePokemonSkill::~CCapturePokemonSkill() {}
 
-void UnkStruct_020bd2c4::NopPokemonSkillTables() {}
+void PokemonSkillDataTables::NopPokemonSkillTables() {}
 
-void UnkStruct_020bd2c4::LoadTables() {
-    gBinaryFileLoadManage->Load(&mUnk_00, 0x19f3, NULL, 0);
-    gBinaryFileLoadManage->Load(&mUnk_38, 0x19f2, NULL, 0);
+void PokemonSkillDataTables::LoadTables() {
+    gBinaryFileLoadManage->Load(&mSkillTable, 0x19f3, NULL, 0);
+    gBinaryFileLoadManage->Load(&mEffectTable, 0x19f2, NULL, 0);
 }
 
-void *UnkStruct_020bd2c4::GetSkillData(s32 skillId, s32 isExtraTable) {
+void *PokemonSkillDataTables::GetSkillData(s32 skillId, s32 isExtraTable) {
     if (isExtraTable == 0) {
-        return mUnk_00.GetRow(skillId);
+        return mSkillTable.GetRow(skillId);
     }
-    return mUnk_1c.GetRow(skillId);
+    return mExtraSkillTable.GetRow(skillId);
 }
 
-struct PokemonSkillEffectData *UnkStruct_020bd2c4::GetEffectData(s32 index) {
-    return (struct PokemonSkillEffectData *) mUnk_38.GetRow(index);
+struct PokemonSkillEffectData *PokemonSkillDataTables::GetEffectData(s32 index) {
+    return (struct PokemonSkillEffectData *) mEffectTable.GetRow(index);
 }
 
-void UnkStruct_020bd2c4::LoadCaptureSkillTable() {
-    gBinaryFileLoadManage->Load(&mUnk_1c, 0x19f4, NULL, 0);
+void PokemonSkillDataTables::LoadCaptureSkillTable() {
+    gBinaryFileLoadManage->Load(&mExtraSkillTable, 0x19f4, NULL, 0);
 }
 
-void UnkStruct_020bd2c4::ReleaseExtraSkillTable() {
-    mUnk_1c.Unload();
+void PokemonSkillDataTables::ReleaseExtraSkillTable() {
+    mExtraSkillTable.Unload();
 }
 
-void UnkStruct_020bd2c4::LoadTargetClearSkillTable() {
-    gBinaryFileLoadManage->Load(&mUnk_1c, 0x19f5, NULL, 0);
+void PokemonSkillDataTables::LoadTargetClearSkillTable() {
+    gBinaryFileLoadManage->Load(&mExtraSkillTable, 0x19f5, NULL, 0);
 }
 
-UnkStruct_020bd2c4::~UnkStruct_020bd2c4() {}
+PokemonSkillDataTables::~PokemonSkillDataTables() {}

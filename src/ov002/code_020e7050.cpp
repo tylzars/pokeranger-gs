@@ -129,14 +129,14 @@ static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b
 
 void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
     MessageWindow *b = &gMessageWindow;
-    Unk0205f25c *c = data_020bd37c.func_0205f25c(mUnk_50);
-    Unk0205f25c *d = data_020bd37c.func_0205f25c(0xc1);
+    PokeParam *c = gPokeParamTable.GetEntry(mUnk_50);
+    PokeParam *d = gPokeParamTable.GetEntry(0xc1);
 
     switch (mUnk_04) {
         case 0:
             mUnk_64 = a->func_ov002_020da32c();
-            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1e34, c->mUnk_00 + 0x6b7, 3, 12, a->func_ov002_020da130(mUnk_64),
-                                            a->func_ov002_020da178(), 0, 0, 0, 0)) {
+            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1e34, c->mActorNumber + 0x6b7, 3, 12,
+                                            a->func_ov002_020da130(mUnk_64), a->func_ov002_020da178(), 0, 0, 0, 0)) {
                 gSaveData.AddPartyPokemon(mUnk_50, 0x58010fff, -1);
                 BOOL e = gSignSceneData.GetSignScore() == 1000;
                 gSaveData.GetSaveValue_inline()->mUnk_00_12 = e;
@@ -157,12 +157,12 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             f->SetData(e, a->func_ov002_020da3fc(mUnk_64));
             f->Enable();
             f->SetPositionXY(a->func_v11(-1)->GetPosition()->mX, a->func_v11(-1)->GetPosition()->mY);
-            f->mHeightMotion.mBaseHeight = c->mUnk_53 << 12;
+            f->mHeightMotion.mBaseHeight = c->mBaseHeight << 12;
             f->func_v5(1, 0);
             f->SetFacingMode(1, 0);
-            f->func_ov002_020f9d0c(c->mUnk_4a, c->mUnk_4b, c->mUnk_4c, c->mUnk_4d);
+            f->func_ov002_020f9d0c(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
             a->func_v13(-1)->func_ov002_020ea39c(f);
-            f->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(c->mUnk_4e));
+            f->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(c->mShadowScale));
             f->func_ov002_020f6cf8();
             mUnk_04 = 2;
             return;
@@ -171,7 +171,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             a->func_v11(-1)->func_v5(0x100, 0);
             a->func_v11(-1)->SetFacingAngle(0x4000);
             a->func_v11(-1)->mHeightMotion.mBaseHeight = 0x78000;
-            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, c->mUnk_00 + 0x6b7, 1, 5, 0, 0, 0, 0, 0, 0)) {
+            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, c->mActorNumber + 0x6b7, 1, 5, 0, 0, 0, 0, 0, 0)) {
                 mUnk_04 = 3;
             }
             struct Vec2 e = *a->func_v11(-1)->GetPosition();
@@ -234,16 +234,16 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                     break;
             }
             mUnk_58->SetPosition(&e);
-            mUnk_58->mHeightMotion.mBaseHeight = c->mUnk_53 << 12;
+            mUnk_58->mHeightMotion.mBaseHeight = c->mBaseHeight << 12;
             mUnk_58->SetData(mUnk_54, 0);
             mUnk_58->func_v5(1, 0);
             mUnk_58->SetFacingMode(1, 0);
-            mUnk_58->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(c->mUnk_4e));
+            mUnk_58->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(c->mShadowScale));
             mUnk_58->func_ov002_020f6cf8();
             if (mUnk_70 == 0) {
                 mUnk_58->Enable();
             }
-            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, d->mUnk_00 + 0x6b7, 1, 5, 0, 0, 0, 0, 0, 0)) {
+            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, d->mActorNumber + 0x6b7, 1, 5, 0, 0, 0, 0, 0, 0)) {
                 mUnk_04 = 4;
             }
             return;
@@ -255,7 +255,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             mUnk_5c = mUnk_0c.mUnk_24;
             mUnk_60 = data_ov002_02126138.AddActor(NULL, 1);
             struct Vec2 e = *a->func_v11(-1)->GetPosition();
-            s32 f = ((c->mUnk_19 / 2) << 12) + 0x10000;
+            s32 f = ((c->mCollisionRadius / 2) << 12) + 0x10000;
             if (mUnk_70 != 0) {
                 switch (mUnk_71) {
                     case 0:
@@ -319,14 +319,14 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 }
                 mUnk_68.mX = e.mX;
                 mUnk_68.mY = e.mY;
-                mUnk_68.mY -= d->mUnk_53 << 12;
+                mUnk_68.mY -= d->mBaseHeight << 12;
             }
             mUnk_60->SetPosition(&e);
-            mUnk_60->mHeightMotion.mBaseHeight = d->mUnk_53 << 12;
+            mUnk_60->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
             mUnk_60->SetData(mUnk_5c, 0);
             mUnk_60->func_v5(1, 0);
             mUnk_60->SetFacingMode(1, 0);
-            mUnk_60->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(d->mUnk_4e));
+            mUnk_60->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(d->mShadowScale));
             mUnk_60->func_ov002_020f6cf8();
             if (!gEnvEffectManage.IsEffectTextureLoaded(0x7e)) {
                 gEnvEffectManage.SetupEffectTexture(0x7e, 1);
@@ -400,7 +400,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_08++ <= 60) {
                 return;
             }
-            b->SetMessageParam(0, c->mUnk_2e);
+            b->SetMessageParam(0, c->mBrowserNumber);
             b->StartMessage(0x100010e, 42, 0, 1, 0, 1, 1, 0);
             mUnk_04 = 11;
             return;
@@ -414,7 +414,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             e.mX = e.mX - f.mX >= 0 ? f.mX - 0xc0000 : f.mX + 0xc0000;
             mUnk_60->StartMoveBySpeed(&e, 0x4000);
             mUnk_60->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
-            gSoundManager.StartStreamTwin(d->mUnk_2e, 0x40);
+            gSoundManager.StartStreamTwin(d->mBrowserNumber, 0x40);
             mUnk_04 = 12;
             return;
         }
@@ -470,7 +470,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_08++ <= 60) {
                 return;
             }
-            b->SetMessageParam(0, c->mUnk_2e);
+            b->SetMessageParam(0, c->mBrowserNumber);
             if (mUnk_70 == 2) {
                 b->StartMessage(0x100010e, 55, 0, 1, 0, 1, 1, 0);
             } else {
@@ -483,7 +483,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             b->CloseMessageWindow();
-            gSoundManager.StartStreamTwin(d->mUnk_2e, 0x40);
+            gSoundManager.StartStreamTwin(d->mBrowserNumber, 0x40);
             gSoundManager.StartSeqArc(0x77);
             gEnvEffectManage.AddEffectAtWrapper(0x7e, mUnk_68.mX >> 12, mUnk_68.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
@@ -554,7 +554,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_08++ <= 60) {
                 return;
             }
-            b->SetMessageParam(0, c->mUnk_2e);
+            b->SetMessageParam(0, c->mBrowserNumber);
             b->StartMessage(0x100010e, 40, 0, 1, 0, 1, 1, 0);
             mUnk_04 = 27;
             return;
@@ -568,7 +568,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             e.mX = e.mX - f.mX >= 0 ? f.mX - 0xc0000 : f.mX + 0xc0000;
             mUnk_60->StartMoveBySpeed(&e, 0x4000);
             mUnk_60->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
-            gSoundManager.StartStreamTwin(d->mUnk_2e, 0x40);
+            gSoundManager.StartStreamTwin(d->mBrowserNumber, 0x40);
             mUnk_04 = 28;
             return;
         }

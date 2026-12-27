@@ -39,7 +39,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                 mUnk_26 = 1;
                 mUnk_28 = 0;
                 mUnk_f8.func_v5(8, 1);
-                gSoundManager.StartStreamTwin(mUnk_4f0->mUnk_2e, 0x40);
+                gSoundManager.StartStreamTwin(mUnk_4f0->mBrowserNumber, 0x40);
             }
             break;
         case 1:

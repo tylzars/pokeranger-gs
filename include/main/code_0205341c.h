@@ -9,4 +9,4 @@ class CActorEffectPokemonSkill;
 struct Unk020b7c7c;
 class CPokemonSkill;
 
-extern class UnkStruct_020bd2c4 data_020bd2c4;
+extern class PokemonSkillDataTables gPokemonSkillDataTables;

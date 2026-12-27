@@ -22,8 +22,8 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-s32 func_0205f3fc(s32 a0) {
-    static u8 table[8] = {0, 0xa, 0x14, 0x1e, 0x28, 0x32, 0, 0};
+s32 GetGaugeRecovery(s32 level) {
+    static u8 recoveries[8] = {0, 0xa, 0x14, 0x1e, 0x28, 0x32, 0, 0};
 
-    return table[a0];
+    return recoveries[level];
 }

@@ -178,7 +178,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de60c() {
 
 void CMultiPlayCaptureInfo::func_ov026_020de66c() {
     s32 v1;
-    struct Unk0205f25c *v2;
+    struct PokeParam *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -187,14 +187,14 @@ void CMultiPlayCaptureInfo::func_ov026_020de66c() {
     mUnk_04->ClearLabel(1, 3, 0);
     mUnk_04->ClearLabel(1, 0xc, 0);
     v1 = FindMultiPartnerIndex(mUnk_5c.mY);
-    v2 = data_020bd37c.func_0205f25c(mUnk_5c.mY);
+    v2 = gPokeParamTable.GetEntry(mUnk_5c.mY);
     mUnk_04->SetExtObjVisible(1, 0x15, 1);
     mUnk_04->SetExtObjVisible(1, 0x1e, 1);
-    v3 = v2->mUnk_3c << 2;
+    v3 = v2->mIconNumber << 2;
     mUnk_04->ReloadObjFiles(1, mUnk_68[0], v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b, v3 + 0xe7c, 1);
-    v4 = v2->mUnk_32 << 2;
+    v4 = v2->mAssistKind << 2;
     mUnk_04->ReloadObjFiles(1, mUnk_8c[0], v4 + 0xe02, v4 + 0xe01, v4 + 0xe03, v4 + 0xe04, -2);
-    mUnk_04->PrintLabelText(1, 3, mUnk_08->GetMessage(0x100010c, v2->mUnk_2e), 3, 1, 1, 0, 1);
+    mUnk_04->PrintLabelText(1, 3, mUnk_08->GetMessage(0x100010c, v2->mBrowserNumber), 3, 1, 1, 0, 1);
     mUnk_04->PrintLabelText(1, 0xc, mUnk_08->GetMessage(0x10000f6, 0x12), 9, 1, 1, 0, 0);
     v5 = gSaveData.IsMultiPartnerUnlocked(v1);
     mUnk_04->SetButtonVisible(1, 0x27, v5 == 0);
@@ -210,7 +210,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de84c() {
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unk0205f25c *v9;
+    struct PokeParam *v9;
     s32 v10;
     s32 v11;
     s32 v12;
@@ -233,14 +233,14 @@ void CMultiPlayCaptureInfo::func_ov026_020de84c() {
             if (v6 != v4) {
                 v7 = mUnk_1c.mUnk_00[v5].mY;
                 v8 = FindMultiPartnerIndex(v7);
-                v9 = data_020bd37c.func_0205f25c(v7);
+                v9 = gPokeParamTable.GetEntry(v7);
                 mUnk_04->SetExtObjVisible(1, v3 + 0x15, 1);
                 mUnk_04->SetExtObjVisible(1, v3 + 0x1e, 1);
-                v10 = v9->mUnk_3c * 0x4;
+                v10 = v9->mIconNumber * 0x4;
                 mUnk_04->ReloadObjFiles(1, mUnk_68[v3], v10 + 0xe7a, v10 + 0xe79, v10 + 0xe7b, v10 + 0xe7c, 1);
-                v11 = v9->mUnk_32 << 2;
+                v11 = v9->mAssistKind << 2;
                 mUnk_04->ReloadObjFiles(1, mUnk_8c[v3], v11 + 0xe02, v11 + 0xe01, v11 + 0xe03, v11 + 0xe04, -2);
-                mUnk_04->PrintLabelText(1, v3 + 3, mUnk_08->GetMessage(0x100010c, v9->mUnk_2e), 3, 1, 1, 0, 1);
+                mUnk_04->PrintLabelText(1, v3 + 3, mUnk_08->GetMessage(0x100010c, v9->mBrowserNumber), 3, 1, 1, 0, 1);
                 mUnk_04->PrintLabelText(1, v3 + 0xc, gCommuDataManager->GetPlayerName(v6), 9, 1, 1, 0, 0);
                 v12 = gSaveData.IsMultiPartnerUnlocked(v8);
                 mUnk_04->SetButtonVisible(1, v3 + 0x27, v12 == 0);

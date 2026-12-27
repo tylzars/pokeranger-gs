@@ -129,7 +129,7 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     gBinaryFileLoadManage->SetAsync(0, "GameSystem.cpp", 0x145, __FUNCTION__);
     gHeaps.SetCurrent(0);
     AllocSaveData();
-    func_0205eb50();
+    AllocRangerNetMissionRecord();
     gSoundManager.Init();
     gFonts.InitFonts(3);
     gFonts.LoadFont(0, 0x1000115);

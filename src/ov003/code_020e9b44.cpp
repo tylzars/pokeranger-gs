@@ -45,7 +45,7 @@
 #include "ov003/code_02116e04.h"
 
 s32 func_ov003_020e9b44(s32 a0, s32 a1) {
-    struct Unk0205f25c *v1;
+    struct PokeParam *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -54,12 +54,12 @@ s32 func_ov003_020e9b44(s32 a0, s32 a1) {
     s32 v7;
     s32 v8;
 
-    v1 = data_020bd37c.func_0205f25c(a0);
-    v2 = v1->mUnk_32;
-    if (!data_ov003_0211e224->func_ov003_020d40cc() && v2 == 0x11) {
+    v1 = gPokeParamTable.GetEntry(a0);
+    v2 = v1->mAssistKind;
+    if (!data_ov003_0211e224->func_ov003_020d40cc() && v2 == POKE_ASSIST_RECOVER) {
         v2 = 3;
     }
-    v3 = v1->mUnk_33;
+    v3 = v1->mSkillNumber;
     if (a1 != 0) {
         v3 = a1;
     }

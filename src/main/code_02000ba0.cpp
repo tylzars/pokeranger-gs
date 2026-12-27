@@ -70,7 +70,7 @@ int main(void) {
     SetCurrentHeap(0);
     gGameSystemSetup.mGameSystem->SetSceneCreatorAndFirstScene(CreateScene, SCENE_ID_START);
     gGameSystemSetup.mGameSystem->SetSceneHeapCallback(LoadSceneOverlayAndGetHeapRange);
-    func_0205f0d0(data_020bd36c);
+    InitStationedParamData(gStationedParamDataManage);
     SetCurrentHeap(2);
     gSaveData.ResetSaveData();
     for (;;) {

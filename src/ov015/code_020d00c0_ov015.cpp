@@ -168,7 +168,7 @@ void CQuestScene::LoadResource() {
     mUnk_18.Init(1, 0);
     mUnk_18.StartLoadMenu(0, 0x1377, 0x1500, 0x800, 0, 1, 0);
     mUnk_18.StartLoadMenu(1, 0x1376, 0x300, 0x1800, 0, 1, 0);
-    s32 v3 = func_0205f3e4(mUnk_249c)->mUnk_0c * 4;
+    s32 v3 = GetQuestEntry(mUnk_249c)->mUnk_0c * 4;
     mUnk_24a8 = mUnk_18.LoadObjFiles(1, v3 + 0xd96, v3 + 0xd95, v3 + 0xd97, v3 + 0xd98, 1, 1);
     mUnk_18.SetExtObjAnimation(1, 1, mUnk_24a8, 0);
     mUnk_18.InitLabelTextBox(0, 14, 0, 0x1000115, -1, -1);
@@ -471,7 +471,7 @@ void CQuestScene::func_ov015_020d13b0(s32 a1) {
 void CQuestScene::func_ov015_020d13dc() {
     s32 v1;
 
-    v1 = func_0205f3e4(mUnk_249c)->mUnk_0c << 2;
+    v1 = GetQuestEntry(mUnk_249c)->mUnk_0c << 2;
     mUnk_18.ReloadObjFiles(1, mUnk_24a8, v1 + 0xd96, v1 + 0xd95, v1 + 0xd97, v1 + 0xd98, 1);
     func_ov015_020d1800();
     mUnk_24ac = 0;
@@ -590,7 +590,7 @@ void CQuestScene::func_ov015_020d1800() {
         return;
     }
     v1 = &gMessageFiles;
-    v2 = func_0205f3e4(mUnk_249c);
+    v2 = GetQuestEntry(mUnk_249c);
     v3 = gSaveData.GetQuestValue(mUnk_249c, 0) - 2;
     if (v3 < 0) {
         return;

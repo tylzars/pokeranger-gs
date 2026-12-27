@@ -211,7 +211,7 @@ s32 CSkyRatiButton::func_ov003_02117930() {
                 } else {
                     v5 = 0xfd;
                 }
-                gSoundManager.StartStreamTwin((data_020bd37c.func_0205f25c(v5))->mUnk_2e, 0x40);
+                gSoundManager.StartStreamTwin((gPokeParamTable.GetEntry(v5))->mBrowserNumber, 0x40);
                 return 1;
             }
         }

@@ -95,14 +95,14 @@ void CFieldCompanionState::func_v1(s32 a1, CFieldPokemon *a2) {
     }
     if (!mUnk_14.func_ov002_020ec788()) {
         if (mUnk_14.func_ov002_020ec5d8(a2, 0x1ccc) == 1) {
-            struct Unk0205f25c *v8;
+            struct PokeParam *v8;
             s32 v7;
 
             v7 = a2->mAnimId;
             v8 = a2->mUnk_838;
 
-            if (v7 != 0x80000 && (v8->mUnk_23 < 0 || 8 << v8->mUnk_23 != v7) &&
-                (v8->mUnk_24 < 0 || 8 << v8->mUnk_24 != v7) && (v8->mUnk_25 < 0 || 8 << v8->mUnk_25 != v7)) {
+            if (v7 != 0x80000 && (v8->mStartAnim < 0 || 8 << v8->mStartAnim != v7) &&
+                (v8->mMainAnim < 0 || 8 << v8->mMainAnim != v7) && (v8->mEndAnim < 0 || 8 << v8->mEndAnim != v7)) {
                 func_ov002_020e986c(a2, 1);
             }
             Vec2 *v9 = a2->GetPosition();
@@ -300,7 +300,7 @@ void CFieldCompanionState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
                         }
                     } else {
                     l74:;
-                        v6 = a2->mUnk_838->mUnk_30;
+                        v6 = a2->mUnk_838->mFieldMoveKind;
                         switch (v6) {
                             case 9:
                                 v7 = a1;

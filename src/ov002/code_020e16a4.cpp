@@ -168,9 +168,9 @@ static inline void func_ov002_020e18b4_inline8(SaveData *a, u32 b) {
 }
 
 static inline void func_ov002_020e18b4_inline9(s32 a, s32 *b, s32 *c) {
-    UnkStruct_020bd3cc *p = &data_020bd3cc;
+    PartyNpcParamTable *p = &gPartyNpcParamTable;
     if (a != 0x7fff) {
-        *b = p->func_0205f30c(a)->mUnk_00 + 0x82c;
+        *b = p->GetEntry(a)->mActorNumber + 0x82c;
         *c = 3;
     } else if (!func_ov002_020e18b4_inline2(&gSaveData)) {
         *b = 0x6ac;
@@ -285,7 +285,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s32 c;
                         s32 d;
                         if (mUnk_d0[i] != 0x7fff) {
-                            d = data_020bd3cc.func_0205f30c(mUnk_d0[i])->mUnk_00 + 0x82c;
+                            d = gPartyNpcParamTable.GetEntry(mUnk_d0[i])->mActorNumber + 0x82c;
                             c = 3;
                         } else {
                             d = func_ov002_020e18b4_inline2(&gSaveData) == 0 ? 0x6ac : 0x6a1;
@@ -318,9 +318,9 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 for (s32 i = 0; i < 10; i++) {
                     if (mUnk_120[i] != -1) {
                         s32 n = a1->func_ov002_020da32c();
-                        Unk0205f25c *d = data_020bd37c.func_0205f25c(mUnk_120[i]);
+                        PokeParam *d = gPokeParamTable.GetEntry(mUnk_120[i]);
                         struct ActorData *r =
-                            a1->mUnk_1e34.FindOrLoadData(d->mUnk_00 + 0x6b7, 3, 12, a1->func_ov002_020da130(n),
+                            a1->mUnk_1e34.FindOrLoadData(d->mActorNumber + 0x6b7, 3, 12, a1->func_ov002_020da130(n),
                                                          a1->func_ov002_020da178(), 0, 0, 0, 0);
                         gSaveData.AddPartyPokemon(mUnk_120[i], mUnk_148[i], -1);
                         CFieldPokemon *s = (CFieldPokemon *) (&data_ov002_0212981c)
@@ -338,16 +338,16 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s->SetData(r, a1->func_ov002_020da3fc(n));
                         s->Enable();
                         s->SetPosition(a1->func_v11(-1)->GetPosition());
-                        s->mHeightMotion.mBaseHeight = d->mUnk_53 << 12;
+                        s->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
                         s->func_v5(1, 0);
                         s->SetFacingMode(1, 0);
-                        s->func_ov002_020f9d0c(d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
+                        s->func_ov002_020f9d0c(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
                         s->mDrawImp.mPolygonId = 4;
                         a1->func_v13(-1)->func_ov002_020ea39c(s);
                         if (a1->mUnk_22b8 == 1) {
                             s->mUnk_5e0.Disable();
                         } else {
-                            func_ov002_020e18b4_inline6(s, (d->mUnk_4e << 12) / 64);
+                            func_ov002_020e18b4_inline6(s, (d->mShadowScale << 12) / 64);
                             s->func_ov002_020f6cf8();
                         }
                         mUnk_178 = 1;
@@ -393,9 +393,9 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     for (s32 i = 0; i < 10; i++) {
                         if (mUnk_120[i] != -1) {
                             s32 n = a1->func_ov002_020da32c();
-                            Unk0205f25c *d = data_020bd37c.func_0205f25c(mUnk_120[i]);
+                            PokeParam *d = gPokeParamTable.GetEntry(mUnk_120[i]);
                             s32 u = a1->func_ov002_020da130(n);
-                            mUnk_04.func_ov002_020f6258(&a1->mUnk_1e34, d->mUnk_00 + 0x6b7, 3, 12, u,
+                            mUnk_04.func_ov002_020f6258(&a1->mUnk_1e34, d->mActorNumber + 0x6b7, 3, 12, u,
                                                         a1->func_ov002_020da178(), 0, 0, 0, 0);
                             gSaveData.AddPartyPokemon(mUnk_120[i], mUnk_148[i], -1);
                             CFieldPokemon *s = (CFieldPokemon *) (&data_ov002_0212981c)
@@ -455,20 +455,20 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 case 2: {
                     CFieldPokemon *s =
                         (CFieldPokemon *) (&data_ov002_0212981c)->CActorManage::FindActor(mUnk_148[k & 0xf]);
-                    Unk0205f25c *d = s->mUnk_838;
+                    PokeParam *d = s->mUnk_838;
                     s->SetData(r, a1->func_ov002_020da3fc(k >> 4 & 0xf));
                     s->Enable();
                     s->SetPosition(a1->func_v11(-1)->GetPosition());
-                    s->mHeightMotion.mBaseHeight = d->mUnk_53 << 12;
+                    s->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
                     s->func_v5(1, 0);
                     s->SetFacingMode(1, 0);
-                    s->func_ov002_020f9d0c(d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
+                    s->func_ov002_020f9d0c(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
                     s->mDrawImp.mPolygonId = 4;
                     a1->func_v13(-1)->func_ov002_020ea39c(s);
                     if (a1->mUnk_22b8 == 1) {
                         s->mUnk_5e0.Disable();
                     } else {
-                        func_ov002_020e18b4_inline6(s, (d->mUnk_4e << 12) / 64);
+                        func_ov002_020e18b4_inline6(s, (d->mShadowScale << 12) / 64);
                         s->func_ov002_020f6cf8();
                     }
                     mUnk_cc = 4;

@@ -78,8 +78,8 @@ s32 CCaptureToFieldScene::func_v2() {
         Set48(outcome->mRecordUpdate.mUnk_0b);
         if (outcome->mResult == 1) {
             for (u32 pokemonIndex = 0; pokemonIndex < captureData->mPokemonCount; pokemonIndex++) {
-                Unk0205f25c *pokemonRow =
-                    data_020bd37c.func_0205f25c(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId);
+                PokeParam *pokemonRow =
+                    gPokeParamTable.GetEntry(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId);
                 s32 objectId = func_02061940_inline2(captureData, pokemonIndex)->mUnk_00;
                 if (objectId != 0) {
                     gSaveData.GetSaveValue_inline()->mUnk_1ce8 |= 1 << (u16) objectId;
@@ -92,11 +92,11 @@ s32 CCaptureToFieldScene::func_v2() {
                         }
                     }
                 }
-                saveData->AddCaptureCount(pokemonRow->mUnk_2e, 1);
-                if (recordUpdate->mUnk_09 == 6 && saveData->GetBrowserState(pokemonRow->mUnk_2e) != 6) {
+                saveData->AddCaptureCount(pokemonRow->mBrowserNumber, 1);
+                if (recordUpdate->mUnk_09 == 6 && saveData->GetBrowserState(pokemonRow->mBrowserNumber) != 6) {
                     saveData->AddCustomPoints(1);
                 }
-                saveData->SetBrowserState(pokemonRow->mUnk_2e, recordUpdate->mUnk_09, 0);
+                saveData->SetBrowserState(pokemonRow->mBrowserNumber, recordUpdate->mUnk_09, 0);
             }
             saveData->SetLevel(recordUpdate->mUnk_04);
             saveData->SetLevelPoints(recordUpdate->mUnk_00);
@@ -106,8 +106,8 @@ s32 CCaptureToFieldScene::func_v2() {
             saveData->func_0205db34(0);
             for (u32 pokemonIndex = 0; pokemonIndex < captureData->mPokemonCount; pokemonIndex++) {
                 saveData->SetBrowserState(
-                    (data_020bd37c.func_0205f25c(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId))
-                        ->mUnk_2e,
+                    (gPokeParamTable.GetEntry(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId))
+                        ->mBrowserNumber,
                     2, 0);
             }
         }

@@ -22,59 +22,59 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-UnkStruct_020bd4e8 data_020bd4e8;
+MultiPlayLevelTable gMultiPlayLevelTable;
 
-void UnkStruct_020bd4e8::func_0205f5f0() {}
+void MultiPlayLevelTable::NopMultiPlayLevelTable() {}
 
-void UnkStruct_020bd4e8::func_0205f5f4() {
+void MultiPlayLevelTable::Unload() {
     mUnk_00.Unload();
 }
 
-void UnkStruct_020bd4e8::func_0205f600(s32 a1) {
-    gBinaryFileLoadManage->Load(this, a1, 0, 0);
+void MultiPlayLevelTable::Load(s32 fileId) {
+    gBinaryFileLoadManage->Load(this, fileId, 0, 0);
 }
 
-struct Unk0205f634 *UnkStruct_020bd4e8::func_0205f634(s32 a1) {
-    return (struct Unk0205f634 *) mUnk_00.GetRow(a1);
+struct Unk0205f634 *MultiPlayLevelTable::GetEntry(s32 level) {
+    return (struct Unk0205f634 *) mUnk_00.GetRow(level);
 }
 
-s32 UnkStruct_020bd4e8::func_0205f640(s32 a1) {
-    struct Unk0205f634 *v1;
+s32 MultiPlayLevelTable::GetGaugeMax(s32 level) {
+    struct Unk0205f634 *row;
 
-    v1 = func_0205f634(a1);
-    return v1 ? v1->mUnk_04 : 0xa;
+    row = GetEntry(level);
+    return row ? row->mUnk_04 : 0xa;
 }
 
-s32 UnkStruct_020bd4e8::func_0205f658(s32 a1) {
+s32 MultiPlayLevelTable::GetLineLength(s32 level) {
     return 0x1c0;
 }
 
-s32 UnkStruct_020bd4e8::func_0205f660(s32 a1) {
-    struct Unk0205f634 *v1;
+s32 MultiPlayLevelTable::GetPower(s32 level) {
+    struct Unk0205f634 *row;
 
-    v1 = func_0205f634(a1);
-    return v1 ? v1->mUnk_06 : 1;
+    row = GetEntry(level);
+    return row ? row->mUnk_06 : 1;
 }
 
-s32 UnkStruct_020bd4e8::func_0205f678(s32 a1) {
+s32 MultiPlayLevelTable::func_0205f678(s32 level) {
     return 0;
 }
 
-s32 UnkStruct_020bd4e8::func_0205f680(s32 a1) {
+s32 MultiPlayLevelTable::func_0205f680(s32 level) {
     return 0x3c;
 }
 
-s32 UnkStruct_020bd4e8::func_0205f688(s32 a1) {
+s32 MultiPlayLevelTable::func_0205f688(s32 level) {
     return 0;
 }
 
-s32 UnkStruct_020bd4e8::func_0205f690(s32 a1) {
+s32 MultiPlayLevelTable::func_0205f690(s32 level) {
     return 0;
 }
 
-s32 UnkStruct_020bd4e8::func_0205f698(s32 a1) {
-    struct Unk0205f634 *v1;
+s32 MultiPlayLevelTable::GetLevelPointsNeeded(s32 level) {
+    struct Unk0205f634 *row;
 
-    v1 = func_0205f634(a1);
-    return v1 ? v1->mUnk_00 : -1;
+    row = GetEntry(level);
+    return row ? row->mUnk_00 : -1;
 }

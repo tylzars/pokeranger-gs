@@ -21,16 +21,16 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-UnkStruct_020bd46c data_020bd46c;
+BrowserNameOrderTable gBrowserNameOrderTable;
 
-void UnkStruct_020bd46c::func_0205f470() {
+void BrowserNameOrderTable::Unload() {
     mUnk_00.Unload();
 }
 
-void UnkStruct_020bd46c::func_0205f47c(s32 a1) {
-    gBinaryFileLoadManage->Load(this, a1, 0, 0);
+void BrowserNameOrderTable::Load(s32 fileId) {
+    gBinaryFileLoadManage->Load(this, fileId, 0, 0);
 }
 
-struct Unk0205f4b0 *UnkStruct_020bd46c::func_0205f4b0(s32 a1) {
-    return (struct Unk0205f4b0 *) mUnk_00.GetRow(a1);
+struct BrowserNameOrderRow *BrowserNameOrderTable::GetEntry(s32 index) {
+    return (struct BrowserNameOrderRow *) mUnk_00.GetRow(index);
 }

@@ -101,7 +101,7 @@ void CFieldTeleportState::func_v0(CFieldContext *a1) {
     v1 = (CFieldPokemon *) a1->mUnk_1f1c;
     mUnk_58 = v1;
     v1->func_ov002_020f7764(0x7fca, -1);
-    d->SetMessageParam(0, ((CFieldPokemon *) a1->mUnk_1f1c)->mUnk_838->mUnk_2e);
+    d->SetMessageParam(0, ((CFieldPokemon *) a1->mUnk_1f1c)->mUnk_838->mBrowserNumber);
     if ((u16) (a1->mUnk_22b8 + 0xfffe) <= 1) {
         v2 = func_ov002_020e4224(((u8 *) gFieldMapDataManage.GetRow(a1->mUnk_1f30))[1]);
         if (v2 != 0) {

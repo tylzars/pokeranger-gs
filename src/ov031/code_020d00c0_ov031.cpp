@@ -34,7 +34,7 @@
 #include "main/code_02003ca0.h"
 #include "main/scene_ids.h"
 
-extern class UnkStruct_020bd3f4 data_020bd3f4;
+extern class ChapterStartTable gChapterStartTable;
 static inline void Set31_(struct Vec2 *p, s32 a, s32 b) {
     p->mX = a;
     p->mY = b;
@@ -66,7 +66,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     b0.UnloadScreenFile();
     b0.UnloadPaletteFile();
     v1 = gSaveData.GetSaveValue_inline()->mUnk_32;
-    v2 = data_020bd3f4.func_0205f364(v1);
+    v2 = gChapterStartTable.GetEntry(v1);
     gSaveData.ClearChapterValues();
     gSaveData.ResetMapState();
     gSaveData.GetSaveValue_inline()->mUnk_2c = v2->mMapId;

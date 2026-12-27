@@ -66,8 +66,8 @@ void CCaptureUpperNormalScreen::func_ov003_020d74a0(s32 a1) {
             mUnk_08.SetExtObjVisible(1, v1->mUnk_00[v5], 1);
         }
         mUnk_08.PrintLabelText(1, v1->mUnk_0c[3],
-                               (gp->GetMessage(0x100010c, (data_020bd37c.func_0205f25c(mUnk_24c0[a1]))->mUnk_2e)), 0x20,
-                               1, 1, 1, 1);
+                               (gp->GetMessage(0x100010c, (gPokeParamTable.GetEntry(mUnk_24c0[a1]))->mBrowserNumber)),
+                               0x20, 1, 1, 1, 1);
         v3[a1].mUnk_00 = 1;
         return;
     }

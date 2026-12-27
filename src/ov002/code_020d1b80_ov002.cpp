@@ -138,8 +138,8 @@ void CFieldScene::LoadResource() {
     gMessageFiles.FindOrLoad(0x1000109);
     gMessageFiles.FindOrLoad(0x100003d);
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
-    data_020bd444.func_0205f40c();
-    data_020bd444.func_0205f41c(0x9b5);
+    gBrowserTable.NopBrowserTable();
+    gBrowserTable.Load(0x9b5);
     s32 b = gSaveData.GetSaveValue_inline()->mUnk_2c;
     Unk0203f478 *c = gFieldMapDataManage.GetRow(b);
     CFieldContext *d;
@@ -405,7 +405,7 @@ void CFieldScene::ReleaseResource() {
     gMessageFiles.UnloadAll();
     func_ov002_020d3fac();
     gGameSystem.mFlags.mUpdatesInput = 1;
-    data_020bd444.func_0205f410();
+    gBrowserTable.Unload();
 }
 
 s32 CFieldScene::func_v2() {

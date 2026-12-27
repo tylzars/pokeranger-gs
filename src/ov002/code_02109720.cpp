@@ -279,25 +279,25 @@ void CFieldUpperLobby::func_v10() {
 
 void CFieldUpperLobby::func_ov002_0210a808() {
     s32 v2;
-    Unk0205f25c *v3;
+    PokeParam *v3;
     s32 v4;
     struct Unkov002_0210a808B *v5;
-    struct Unkov026_020d7d48 *v6;
+    struct MultiPartnerParam *v6;
 
     v2 = gSaveData.GetMultiPartnerPokemonId();
-    v3 = data_020bd37c.func_0205f25c(v2);
+    v3 = gPokeParamTable.GetEntry(v2);
     v4 = v3->mUnk_40;
     if (v4 == 0xffff) {
         v4 = 0;
     }
     mUnk_23b4 = v4;
-    mUnk_23b8 = v3->mUnk_32;
-    mUnk_23bc = v3->mUnk_30;
-    mUnk_23c0 = v3->mUnk_2e;
+    mUnk_23b8 = v3->mAssistKind;
+    mUnk_23bc = v3->mFieldMoveKind;
+    mUnk_23c0 = v3->mBrowserNumber;
     mUnk_23d8 = gSaveData.GetSaveValue_inline()->mUnk_1af8 ^ gSaveData.GetSaveValue_inline()->mUnk_1db8;
-    mUnk_23dc = data_020bd4e8.func_0205f640(mUnk_23d8);
-    mUnk_23e0 = data_020bd4e8.func_0205f660(mUnk_23d8);
-    mUnk_23e4 = data_020bd4e8.func_0205f698(mUnk_23d8);
+    mUnk_23dc = gMultiPlayLevelTable.GetGaugeMax(mUnk_23d8);
+    mUnk_23e0 = gMultiPlayLevelTable.GetPower(mUnk_23d8);
+    mUnk_23e4 = gMultiPlayLevelTable.GetLevelPointsNeeded(mUnk_23d8);
     mUnk_23e8 = gSaveData.GetSaveValue_inline()->mUnk_1af4 ^ gSaveData.GetSaveValue_inline()->mUnk_1dbc;
     if (mUnk_23e8 >= mUnk_23e4) {
         mUnk_23e8 = mUnk_23e4 > 0 ? mUnk_23e4 - 1 : 0;
@@ -314,7 +314,7 @@ void CFieldUpperLobby::func_ov002_0210a808() {
     mUnk_23c4 = v5[v4].mUnk_00_4;
     mUnk_23c8 = v5[v4].mUnk_00_8;
     mUnk_23cc = v5[v4].mUnk_00_c;
-    v6 = data_020bd4c0.func_0205f578(FindMultiPartnerIndex(v2));
+    v6 = gMultiPartnerTable.GetEntry(FindMultiPartnerIndex(v2));
     mUnk_23d0 = gSaveData.GetSaveValue_inline()->mUnk_18c6;
     mUnk_23d4 = func_ov002_0210aa40(v6, mUnk_23c8) * 100 / 60;
     if (mUnk_23d4 > 999) {
@@ -322,17 +322,17 @@ void CFieldUpperLobby::func_ov002_0210a808() {
     }
 }
 
-s32 CFieldUpperLobby::func_ov002_0210aa40(struct Unkov026_020d7d48 *a1, s32 a2) {
+s32 CFieldUpperLobby::func_ov002_0210aa40(struct MultiPartnerParam *a1, s32 a2) {
     if (a2 == 1) {
-        return a1->mUnk_0e;
+        return a1->mSecondFramesLevel1;
     }
     if (a2 == 2) {
-        return a1->mUnk_10;
+        return a1->mSecondFramesLevel2;
     }
     if (a2 == 3) {
-        return a1->mUnk_12;
+        return a1->mSecondFramesLevel3;
     }
-    return a2 == 4 ? a1->mUnk_14 : a1->mUnk_16;
+    return a2 == 4 ? a1->mSecondFramesLevel4 : a1->mSecondFramesLevel5;
 }
 
 void CFieldUpperLobby::func_ov002_0210aa74(s32 a1, s32 a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {

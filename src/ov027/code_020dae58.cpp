@@ -171,7 +171,7 @@ s32 CRangerNetScene::func_ov027_020db19c() {
 }
 
 s32 CRangerNetScene::func_ov027_020db1e8(s32 a1) {
-    if (data_020bd358.func_0205f06c(a1) != 0 || func_ov027_020db0a8(a1) == 0) {
+    if (gRangerNetMissionFlags.IsCompleted(a1) != 0 || func_ov027_020db0a8(a1) == 0) {
         return 1;
     }
     return 0;
@@ -186,17 +186,16 @@ s32 CRangerNetScene::func_ov027_020db22c() {
 }
 
 s32 CRangerNetScene::func_ov027_020db290(s32 a1) {
-    struct Unk020bd358 *v1;
+    struct RangerNetMissionFlags *v1;
 
-    v1 = &data_020bd358;
+    v1 = &gRangerNetMissionFlags;
     if (a1 == 3) {
-        if (v1->func_0205edb0(3) != 0 || v1->func_0205edb0(4) != 0 || v1->func_0205edb0(5) != 0 ||
-            v1->func_0205edb0(6) != 0) {
+        if (v1->HasResult(3) != 0 || v1->HasResult(4) != 0 || v1->HasResult(5) != 0 || v1->HasResult(6) != 0) {
             return 1;
         }
         return 0;
     }
-    return v1->func_0205edb0(a1);
+    return v1->HasResult(a1);
 }
 
 s32 CRangerNetScene::func_ov027_020db30c() {
@@ -208,19 +207,19 @@ s32 CRangerNetScene::func_ov027_020db30c() {
 }
 
 s32 CRangerNetScene::func_ov027_020db370(s32 a1) {
-    struct Unk020bd358 *v1;
+    struct RangerNetMissionFlags *v1;
     s32 v2;
 
-    v1 = &data_020bd358;
+    v1 = &gRangerNetMissionFlags;
     if (a1 == 3) {
-        v2 = v1->func_0205ef30(3) != 0 || v1->func_0205ef30(4) != 0 || v1->func_0205ef30(5) != 0 ||
-             v1->func_0205ef30(6) != 0;
+        v2 = v1->IsResultSent(3) != 0 || v1->IsResultSent(4) != 0 || v1->IsResultSent(5) != 0 ||
+             v1->IsResultSent(6) != 0;
         if (v2 == 0 && func_ov027_020db290(3) != 0) {
             return 1;
         }
         return 0;
     }
-    if (v1->func_0205ef30(a1) == 0 && func_ov027_020db290(a1) != 0) {
+    if (v1->IsResultSent(a1) == 0 && func_ov027_020db290(a1) != 0) {
         return 1;
     }
     return 0;
@@ -232,7 +231,7 @@ s32 CRangerNetScene::func_ov027_020db43c() {
 
     v1 = -1;
     for (v2 = 3; v2 <= 6; v2++) {
-        if (data_020bd358.func_0205edb0(v2) != 0) {
+        if (gRangerNetMissionFlags.HasResult(v2) != 0) {
             v1 = v2 - 3;
             break;
         }
@@ -1405,19 +1404,19 @@ void CRangerNetScene::func_ov027_020de098() {
 
 void CRangerNetScene::func_ov027_020de0ac() {
     s32 v1;
-    Unk020bd358 *v2;
+    RangerNetMissionFlags *v2;
 
     mUnk_23c4->StartTwoStageSave(0);
     v1 = mUnk_2428;
-    v2 = &data_020bd358;
+    v2 = &gRangerNetMissionFlags;
     if (v1 == 3) {
-        v2->func_0205ee54(3, 1);
-        v2->func_0205ee54(4, 1);
-        v2->func_0205ee54(5, 1);
-        v2->func_0205ee54(6, 1);
+        v2->SetResultSent(3, 1);
+        v2->SetResultSent(4, 1);
+        v2->SetResultSent(5, 1);
+        v2->SetResultSent(6, 1);
         return;
     }
-    v2->func_0205ee54(v1, 1);
+    v2->SetResultSent(v1, 1);
 }
 
 s32 CRangerNetScene::func_ov027_020de128() {

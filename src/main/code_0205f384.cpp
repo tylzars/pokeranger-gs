@@ -22,9 +22,9 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-UnkStruct_020bd41c data_020bd41c;
+LevelTable gLevelTable;
 
-struct UnkS32x4 data_020a88c0[60] = {
+struct UnkS32x4 gQuestEntries[60] = {
     {0xe, 0x11, 0x30110002, 0xf},   {0x24, 0xc, 0x300c0003, 2},     {0x2b, 0x10, 0x30100003, 0xc},
     {0x29, 0xc, 0x300c0009, 8},     {0xe, 0x11, 0x30110002, 0xf},   {0x25, 0x24, 0x30240003, 3},
     {0x29, 0x27, 0x30270000, 7},    {0x2c, 0x13, 0x30130001, 0xd},  {0x27, 0x42, 0x30420004, 5},
@@ -46,20 +46,20 @@ struct UnkS32x4 data_020a88c0[60] = {
     {0x17, 0xed, 0x30ed0000, 0x15}, {0x13, 0x3a, 0x303a0006, 0x12}, {0xe, 0x11, 0x30110002, 0xf},
     {0x18, 0xf, 0x300f0000, 5},     {0x13, 0x3a, 0x303a0006, 0x12}, {0x62, 0xd1, 0x30d10001, 0x14}};
 
-void UnkStruct_020bd41c::func_0205f384() {
+void LevelTable::Unload() {
     mUnk_00.Unload();
 }
 
-void UnkStruct_020bd41c::func_0205f390(s32 a1) {
-    gBinaryFileLoadManage->Load(this, a1, 0, 0);
+void LevelTable::Load(s32 fileId) {
+    gBinaryFileLoadManage->Load(this, fileId, 0, 0);
 }
 
-struct LevelRow *UnkStruct_020bd41c::func_0205f3c4(s32 a1) {
-    return (struct LevelRow *) mUnk_00.GetRow(a1);
+struct LevelRow *LevelTable::GetEntry(s32 level) {
+    return (struct LevelRow *) mUnk_00.GetRow(level);
 }
 
-UnkStruct_020bd41c::~UnkStruct_020bd41c() {}
+LevelTable::~LevelTable() {}
 
-struct UnkS32x4 *func_0205f3e4(u32 a0) {
-    return a0 < 0x3c ? &data_020a88c0[a0] : 0;
+struct UnkS32x4 *GetQuestEntry(u32 questNo) {
+    return questNo < 0x3c ? &gQuestEntries[questNo] : NULL;
 }

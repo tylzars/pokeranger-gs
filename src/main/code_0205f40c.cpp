@@ -21,18 +21,18 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-UnkStruct_020bd444 data_020bd444;
+BrowserTable gBrowserTable;
 
-void UnkStruct_020bd444::func_0205f40c() {}
+void BrowserTable::NopBrowserTable() {}
 
-void UnkStruct_020bd444::func_0205f410() {
+void BrowserTable::Unload() {
     mUnk_00.Unload();
 }
 
-void UnkStruct_020bd444::func_0205f41c(s32 a1) {
-    gBinaryFileLoadManage->Load(this, a1, 0, 0);
+void BrowserTable::Load(s32 fileId) {
+    gBinaryFileLoadManage->Load(this, fileId, 0, 0);
 }
 
-Unk0205f450 *UnkStruct_020bd444::func_0205f450(s32 a1) {
-    return (Unk0205f450 *) mUnk_00.GetRow(a1);
+BrowserRow *BrowserTable::GetEntry(s32 index) {
+    return (BrowserRow *) mUnk_00.GetRow(index);
 }

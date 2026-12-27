@@ -795,7 +795,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
     struct ActorData *r = mUnk_1e6c.FindOrLoadData(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
     m = gCommuData.mAreaObjectCount;
     x = a->mUnk_48 + o->mActorCount;
-    Unk0205f2b4 *d = data_020bd3a4.func_0205f2b4(0x10c);
+    TargetObjectParam *d = gTargetObjectParamTable.GetEntry(0x10c);
 
     for (s32 i = 0; i < m; i++) {
         if (a->mUnk_54 == gCommuData.mAreaObjects[i].mArea) {
@@ -808,16 +808,16 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
             p->func_v5(1, 0);
             p->SetFacingAngle(0);
             p->mDrawImp.mPolygonId = 7;
-            p->func_v32(d->mUnk_09, d->mUnk_0a, d->mUnk_0b, d->mUnk_0c);
-            p->func_ov002_020f7794(d->mUnk_19, d->mUnk_1a);
-            s32 y1 = d->mUnk_18 << 12;
-            s32 x1 = d->mUnk_17 << 12;
+            p->func_v32(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
+            p->func_ov002_020f7794(d->mShadowScaleX, d->mShadowScaleY);
+            s32 y1 = d->mShadowY << 12;
+            s32 x1 = d->mShadowX << 12;
             p->mUnk_7cc.mX = x1;
             p->mUnk_7cc.mY = y1;
             p->mUnk_875 = 0;
-            p->mUnk_875 |= d->mUnk_12;
+            p->mUnk_875 |= d->mFlags;
             p->mUnk_920 = d;
-            p->func_ov002_020edf6c(d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11, d->mUnk_0d);
+            p->func_ov002_020edf6c(d->mAreaX, d->mAreaY, d->mAreaWidth, d->mAreaHeight, d->mIsEllipse);
             p->mUnk_870 = 0x10c;
             p->SetFacingAngle(0);
             p->func_v48(26, 0, 0, 0, 0, 7);
@@ -922,7 +922,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     if (v1 == NULL) {
         return;
     }
-    UnkStruct_020bd37c *g = &data_020bd37c;
+    PokeParamTable *g = &gPokeParamTable;
     CFieldPlayer *q = func_v11(a1);
     BOOL t = a1 == v1->GetAid();
     func_v41(a1)->mUnk_148 = t;
@@ -953,20 +953,21 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     f->func_v5(1, 0);
     f->SetFacingMode(1, 0);
 
-    struct Unk0205f25c *h = g->func_0205f25c(a2);
+    struct PokeParam *h = g->GetEntry(a2);
 
-    f->func_ov002_020f9d0c(h->mUnk_4a, h->mUnk_4b, h->mUnk_4c, h->mUnk_4d);
+    f->func_ov002_020f9d0c(h->mBodyX, h->mBodyY, h->mBodyWidth, h->mBodyHeight);
     f->mUnk_838 = h;
-    f->mHeightMotion.mBaseHeight = h->mUnk_53 << 12;
-    f->func_ov002_020e71a8_inline((h->mUnk_4e << 12) / 64);
+    f->mHeightMotion.mBaseHeight = h->mBaseHeight << 12;
+    f->func_ov002_020e71a8_inline((h->mShadowScale << 12) / 64);
     f->mUnk_85c = a2;
 
     CFieldCompanionState *w = (CFieldCompanionState *) f->mUnk_804;
 
     ((CFieldPartnerPokemonState *) w)
-        ->func_ov002_020d8cf8_inline((((u32) h->mUnk_4c >> 1) + 1) << 12, (((u32) h->mUnk_4d >> 1) + 1) << 12);
-    w->func_ov002_020d8cf8_inline2(-((((u32) h->mUnk_4c >> 1) + 10) << 12), -((((u32) h->mUnk_4d >> 1) + 5) << 12));
-    ((CFieldPartnerPokemonState *) w)->mUnk_140 = (u32) h->mUnk_19 >> 1 << 12;
+        ->func_ov002_020d8cf8_inline((((u32) h->mBodyWidth >> 1) + 1) << 12, (((u32) h->mBodyHeight >> 1) + 1) << 12);
+    w->func_ov002_020d8cf8_inline2(-((((u32) h->mBodyWidth >> 1) + 10) << 12),
+                                   -((((u32) h->mBodyHeight >> 1) + 5) << 12));
+    ((CFieldPartnerPokemonState *) w)->mUnk_140 = (u32) h->mCollisionRadius >> 1 << 12;
 }
 
 CFieldWildPokemon *CCommuContext::func_v34() {
@@ -1047,7 +1048,7 @@ CCommuFieldPartnerPokemonState *CCommuContext::func_v41(s32 a1) {
 }
 
 struct ActorData *CCommuContext::func_ov002_0210f864(s32 a1, s32 a2, s32 a3) {
-    return mUnk_1e34.FindOrLoadData(data_020bd37c.func_0205f25c(a1)->mUnk_00 + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
+    return mUnk_1e34.FindOrLoadData(gPokeParamTable.GetEntry(a1)->mActorNumber + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
 }
 
 s32 CCommuContext::func_v33() {

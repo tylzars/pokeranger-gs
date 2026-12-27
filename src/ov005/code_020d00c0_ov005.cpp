@@ -252,10 +252,10 @@ s32 CCommuAreaChangeScene::FieldInit() {
                     v4->mAreas[mUnk_14].mActorCount = q->mUnk_04;
                     for (k = 0; k < v4->mAreas[mUnk_14].mActorCount; k++) {
                         struct Unkov005_020d0154Y *e = q->FieldInit_inline2(k);
-                        struct Unk0205f2b4 *g = data_020bd3a4.func_0205f2b4(e->mUnk_06);
+                        struct TargetObjectParam *g = gTargetObjectParamTable.GetEntry(e->mUnk_06);
                         s8 n = -1;
 
-                        if (g->mUnk_04 == 0x1a) {
+                        if (g->mKind == 0x1a) {
                             n = e->mUnk_16;
                         }
                         data_ov005_020d11c0[mUnk_14][k] = n;
@@ -362,7 +362,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 gCommuData.mPlayers[i].mPlayerState.mPosition[0] = data_ov005_020d13a0.mStartX + x;
                 gCommuData.mPlayers[i].mPlayerState.mPosition[1] = data_ov005_020d13a0.mStartY + y;
                 gCommuData.mPlayers[i].mPlayerState.mGauge[0] = gCommuData.mPlayers[i].mPlayerState.mGauge[1] =
-                    data_020bd4e8.func_0205f640(gCommuData.mUnk_10a0[i].mUnk_02);
+                    gMultiPlayLevelTable.GetGaugeMax(gCommuData.mUnk_10a0[i].mUnk_02);
                 gCommuData.mSharedMasks.mCaptureTargets[i] = -1;
                 gCommuData.mPlayerOpenedBoxes[i] = 0;
             }

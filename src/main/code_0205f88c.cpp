@@ -47,12 +47,12 @@ void PartyListBase::Init() {
         if (mPokemonIds[i] < 0) {
             break;
         }
-        Unk0205f25c *pokemonRow = data_020bd37c.func_0205f25c(mPokemonIds[i]);
-        mBrowserNumbers[i] = pokemonRow->mUnk_2e;
-        mIconIndices[i] = pokemonRow->mUnk_3c;
-        mUnk_64[i] = pokemonRow->mUnk_30;
-        mRowAnims[i] = pokemonRow->mUnk_31;
-        mUnk_a4[i] = pokemonRow->mUnk_32;
+        PokeParam *pokemonRow = gPokeParamTable.GetEntry(mPokemonIds[i]);
+        mBrowserNumbers[i] = pokemonRow->mBrowserNumber;
+        mIconIndices[i] = pokemonRow->mIconNumber;
+        mUnk_64[i] = pokemonRow->mFieldMoveKind;
+        mRowAnims[i] = pokemonRow->mFieldMoveLevel;
+        mUnk_a4[i] = pokemonRow->mAssistKind;
         if (gSaveData.GetPartyObjectId(i, -1) == 0x58010fff ||
             ((gSaveData.GetPartyObjectId(i, -1) >> 16) & 0xfff) == 0x801 ||
             ((gSaveData.GetPartyObjectId(i, -1) >> 16) & 0xfff) == 0x803) {
@@ -380,17 +380,17 @@ void PokemonDetail::SetBrowserStateButton(s32 browserState) {
 }
 
 s32 PokemonDetail::LookupShownNumber(s32 pokemonId) {
-    struct Unk0205f450 *tableRow;
+    struct BrowserRow *tableRow;
     s32 browserNumber;
     s32 i;
     s32 rowCount;
 
-    browserNumber = (data_020bd37c.func_0205f25c(pokemonId))->mUnk_2e;
-    rowCount = data_020bd444.mUnk_00.GetRowCount();
+    browserNumber = (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber;
+    rowCount = gBrowserTable.mUnk_00.GetRowCount();
     for (i = 0; i < rowCount; i++) {
-        tableRow = data_020bd444.func_0205f450(i);
-        if (browserNumber == (data_020bd37c.func_0205f25c(tableRow->mUnk_02))->mUnk_2e) {
-            return tableRow->mUnk_00;
+        tableRow = gBrowserTable.GetEntry(i);
+        if (browserNumber == (gPokeParamTable.GetEntry(tableRow->mPokemonId))->mBrowserNumber) {
+            return tableRow->mShownNumber;
         }
     }
     return 0;

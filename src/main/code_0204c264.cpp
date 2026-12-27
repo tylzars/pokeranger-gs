@@ -815,7 +815,7 @@ void CCommuFieldUpperNormal::LoadTargetPokemonIcon() {
     s32 fileOffset;
 
     fileOffset =
-        (data_020bd37c.func_0205f25c(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mTargetPokemonId))->mUnk_3c << 2;
+        (gPokeParamTable.GetEntry(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mTargetPokemonId))->mIconNumber << 2;
     mIconFiles[4] = mMenuManager->LoadObjFilesAt(1, 0, fileOffset + 0xe7a, fileOffset + 0xe79, fileOffset + 0xe7b,
                                                  fileOffset + 0xe7c, 0x1d1);
 }
@@ -838,7 +838,7 @@ void CCommuFieldUpperNormal::LoadPlayerIcons(s32 aid) {
     s32 kindAnimId;
     s32 kindCharId;
     s32 kindPaletteId;
-    struct Unk0205f25c *pokemon;
+    struct PokeParam *pokemon;
     s32 iconNumber;
     ObjFiles *pokemonFiles;
     s32 cellId;
@@ -872,11 +872,11 @@ void CCommuFieldUpperNormal::LoadPlayerIcons(s32 aid) {
                                                        kindPaletteId, 0x172);
         mKindIconNumbers[aid] = kind;
     }
-    pokemon = data_020bd37c.func_0205f25c(player->mPokemonId);
+    pokemon = gPokeParamTable.GetEntry(player->mPokemonId);
     if (!pokemon) {
         return;
     }
-    iconNumber = pokemon->mUnk_3c;
+    iconNumber = pokemon->mIconNumber;
     if (iconNumber == mPokemonIconNumbers[aid]) {
         return;
     }

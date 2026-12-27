@@ -123,7 +123,7 @@ void CMultiPlayQuestExperience::func_ov026_020ded98(CMultiPlayMenuScene *a1, Men
     mUnk_2c = 0xa4;
     mUnk_30 = 0x70;
     mUnk_34 = 0x18;
-    data_020bd4e8.func_0205f5f0();
+    gMultiPlayLevelTable.NopMultiPlayLevelTable();
     func_ov026_020df464();
     func_ov026_020df618();
     mUnk_80 = 1;
@@ -146,14 +146,14 @@ void CMultiPlayQuestExperience::func_ov026_020defc4() {
         delete mUnk_24;
         mUnk_24 = NULL;
     }
-    data_020bd4e8.func_0205f5f4();
+    gMultiPlayLevelTable.Unload();
     mUnk_08 = 0;
 }
 
 s32 CMultiPlayQuestExperience::func_ov026_020df074() {
     s32 v1;
     s32 v2;
-    UnkStruct_020bd4e8 *v3;
+    MultiPlayLevelTable *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -172,12 +172,12 @@ s32 CMultiPlayQuestExperience::func_ov026_020df074() {
                 mUnk_04->StartSeqArc(0x156);
                 mUnk_80 = 0;
             }
-            v3 = &data_020bd4e8;
+            v3 = &gMultiPlayLevelTable;
             v4 = mUnk_64 + 1;
             mUnk_64 = v4;
             if (v4 > 0x13) {
                 func_ov026_020dfa80(1);
-                v5 = v3->func_0205f698(mUnk_60);
+                v5 = v3->GetLevelPointsNeeded(mUnk_60);
                 v6 = v5 << 0xc;
                 mUnk_68 = mUnk_70;
                 mUnk_70 = mUnk_70 + (v5 << 0xc);
@@ -192,7 +192,7 @@ s32 CMultiPlayQuestExperience::func_ov026_020df074() {
                 func_ov026_020df870();
                 func_ov026_020df8b0();
             } else {
-                v5 = v3->func_0205f698(mUnk_60);
+                v5 = v3->GetLevelPointsNeeded(mUnk_60);
                 mUnk_5c = v5 * mUnk_64 / 0x13;
                 mUnk_68 = mUnk_68 + mUnk_6c;
             }
@@ -254,7 +254,7 @@ void CMultiPlayQuestExperience::func_ov026_020df3c4() {
 
 void CMultiPlayQuestExperience::func_ov026_020df464() {
     SaveData *v1;
-    UnkStruct_020bd4e8 *v2;
+    MultiPlayLevelTable *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -272,11 +272,11 @@ void CMultiPlayQuestExperience::func_ov026_020df464() {
     s32 v18;
 
     v1 = (&gSaveData);
-    v2 = &data_020bd4e8;
+    v2 = &gMultiPlayLevelTable;
     Unk020bd320A *b = v1->GetSaveValue_inline();
     v3 = b->mUnk_1af4 ^ b->mUnk_1dbc;
     v4 = b->mUnk_1af8 ^ b->mUnk_1db8;
-    v5 = v2->func_0205f698(v4);
+    v5 = v2->GetLevelPointsNeeded(v4);
     if (v3 >= v5) {
         v3 = v5 > 0 ? v5 - 1 : 0;
     }
@@ -285,7 +285,7 @@ void CMultiPlayQuestExperience::func_ov026_020df464() {
     v8 = v3 + v6;
     v9 = 0;
     for (;;) {
-        v10 = v2->func_0205f698(v7);
+        v10 = v2->GetLevelPointsNeeded(v7);
         if (v10 == -1) {
             if (v9 > 0) {
                 v6 -= v8;
@@ -305,12 +305,12 @@ void CMultiPlayQuestExperience::func_ov026_020df464() {
     }
     v11 = v4;
     v12 = v11 + v9;
-    v13 = v2->func_0205f698(v11);
+    v13 = v2->GetLevelPointsNeeded(v11);
     v14 = 0x13;
     if (v13 > 0) {
         v14 = v3 * v14 / v13;
     }
-    v15 = v2->func_0205f698(v12);
+    v15 = v2->GetLevelPointsNeeded(v12);
     v16 = 0x13;
     if (v15 > 0) {
         v16 = v8 * v16 / v15;
@@ -449,10 +449,10 @@ void CMultiPlayQuestExperience::func_ov026_020dfa80(s32 a1) {
     mUnk_60 = mUnk_60 + a1;
     mUnk_58 = mUnk_58 - a1;
     mUnk_08->SetButtonVisible(mUnk_10, 3, 1);
-    v1 = data_020bd4e8.func_0205f640(mUnk_60);
-    mUnk_74 = v1 - data_020bd4e8.func_0205f640(mUnk_3c);
-    v2 = data_020bd4e8.func_0205f660(mUnk_60);
-    mUnk_78 = v2 - data_020bd4e8.func_0205f660(mUnk_3c);
+    v1 = gMultiPlayLevelTable.GetGaugeMax(mUnk_60);
+    mUnk_74 = v1 - gMultiPlayLevelTable.GetGaugeMax(mUnk_3c);
+    v2 = gMultiPlayLevelTable.GetPower(mUnk_60);
+    mUnk_78 = v2 - gMultiPlayLevelTable.GetPower(mUnk_3c);
     mUnk_04->StopSeqArc(0x156);
     mUnk_04->StartSeqIfStopped(0x59, 0x58);
     mUnk_80 = 1;

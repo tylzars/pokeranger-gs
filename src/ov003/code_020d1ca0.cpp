@@ -149,7 +149,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     SetSyscallPage(0xd, gTutorialSyscalls);
     RegisterPokemonSkillSyscalls();
     if (!func_ov003_020d4088()) {
-        data_020bd2c4.LoadCaptureSkillTable();
+        gPokemonSkillDataTables.LoadCaptureSkillTable();
     }
     gCapturePokemonTable.Init();
     gCapturePokemonTable.Load(func_ov003_020d40cc());
@@ -425,7 +425,7 @@ void CCaptureContext::Term() {
         mUnk_08 = 0;
         ((CTutorialManage *) &gTutorialManage)->ReleaseActors();
         gMessageWindow.ReleaseMessageWindow();
-        data_020bd444.func_0205f410();
+        gBrowserTable.Unload();
     } else {
         v2 = mUnk_54;
         if (v2 != 0) {
@@ -445,7 +445,7 @@ void CCaptureContext::Term() {
     gPokemonSkillTable.Unload();
     gCapturePokemonTable.Unload();
     if (func_ov003_020d4088() == 0) {
-        data_020bd2c4.ReleaseExtraSkillTable();
+        gPokemonSkillDataTables.ReleaseExtraSkillTable();
     }
     gEnvEffectManage.ReleaseAll();
     gCaptureBG.Release();
@@ -1130,7 +1130,7 @@ s32 CCaptureContext::func_ov003_020d3c10(s32 a1) {
     s32 v3;
     s32 v4;
 
-    v1 = (data_020bd37c.func_0205f25c(a1))->mUnk_2e;
+    v1 = (gPokeParamTable.GetEntry(a1))->mBrowserNumber;
     v2 = gSaveData.GetBrowserEntry(v1)->mUnk_00;
     if (v2 >= 3) {
         return 0;

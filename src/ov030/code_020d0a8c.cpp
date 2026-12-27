@@ -555,7 +555,7 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
         if (v4 == 0) {
             v4 = gSaveData.GetMultiPartnerPokemonId();
         }
-        v2 = v1->GetMessage(0x100010c, (data_020bd37c.func_0205f25c(v4))->mUnk_2e);
+        v2 = v1->GetMessage(0x100010c, (gPokeParamTable.GetEntry(v4))->mBrowserNumber);
         mUnk_1ad0c.ClearBox(2, 0);
         CopyUppercase((s8 *) v2, v5, -1);
         mUnk_1ad0c.PrintText(2, 0x2c, 5, 1, v5, 1);

@@ -21,28 +21,28 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-UnkStruct_020bd4c0 data_020bd4c0;
+MultiPartnerTable gMultiPartnerTable;
 
-void UnkStruct_020bd4c0::func_0205f540() {}
+void MultiPartnerTable::NopMultiPartnerTable() {}
 
-void UnkStruct_020bd4c0::func_0205f544(s32 a1) {
-    gBinaryFileLoadManage->Load(this, a1, 0, 0);
+void MultiPartnerTable::Load(s32 fileId) {
+    gBinaryFileLoadManage->Load(this, fileId, 0, 0);
 }
 
-struct Unkov026_020d7d48 *UnkStruct_020bd4c0::func_0205f578(s32 a1) {
-    return (struct Unkov026_020d7d48 *) mUnk_00.GetRow(a1);
+struct MultiPartnerParam *MultiPartnerTable::GetEntry(s32 index) {
+    return (struct MultiPartnerParam *) mUnk_00.GetRow(index);
 }
 
-s32 UnkStruct_020bd4c0::func_0205f584(s32 a1) {
-    s32 v1;
-    s32 v2;
+s32 MultiPartnerTable::FindIndex(s32 pokemonId) {
+    s32 result;
+    s32 row;
 
-    v1 = -1;
-    for (v2 = 0; v2 < mUnk_00.GetRowCount(); v2++) {
-        if (a1 == func_0205f578(v2)->mUnk_00) {
-            v1 = v2;
+    result = -1;
+    for (row = 0; row < mUnk_00.GetRowCount(); row++) {
+        if (pokemonId == GetEntry(row)->mPokemonId) {
+            result = row;
             break;
         }
     }
-    return v1;
+    return result;
 }

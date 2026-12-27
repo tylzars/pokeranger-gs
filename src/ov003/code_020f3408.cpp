@@ -440,7 +440,7 @@ s32 CCapturePokemonManage::func_ov003_020f3da0(s32 a1) {
     if (v2) {
         v3 = &b0;
         do {
-            v4 = v2->mUnk_24c->mUnk_3e;
+            v4 = v2->mUnk_24c->mAssistRateIndex;
             if (func_ov003_020edb24(a1, v4) >= 2) {
                 v1 = (v1 | 1) & 0xff;
             }

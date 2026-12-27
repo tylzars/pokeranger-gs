@@ -165,7 +165,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                 }
                 for (i = 0; i < 4; i++) {
                     if (mUnk_24c0[i] != 0xffff) {
-                        s32 d = data_020bd37c.func_0205f25c(mUnk_24c0[i])->mUnk_3c * 4;
+                        s32 d = gPokeParamTable.GetEntry(mUnk_24c0[i])->mIconNumber * 4;
                         mUnk_2440[i] = mUnk_08.LoadObjFiles(1, d + 0xe7a, d + 0xe79, d + 0xe7b, d + 0xe7c, 1, 1);
                     } else {
                         mUnk_2440[i] = mUnk_08.LoadObjFiles(1, 0xe7a, 0xe79, 0xe7b, 0xe7c, 1, 1);
@@ -180,7 +180,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                     s32 k;
 
                     if (mUnk_24c0[i] != 0xffff) {
-                        data_020bd37c.func_0205f25c(mUnk_24c0[i]);
+                        gPokeParamTable.GetEntry(mUnk_24c0[i]);
                         k = mUnk_24c8[i] * 4;
                         e = k + 0xe02;
                         f = k + 0xe01;
@@ -335,7 +335,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6958() {
                 if (a0->mUnk_24c0[v7] == 0xffff) {
                     a0->mUnk_24c0[v7] = v4;
                     a0->mUnk_24d0[v7]++;
-                    a0->mUnk_24c8[v7] = v3->mUnk_24c->mUnk_3e;
+                    a0->mUnk_24c8[v7] = v3->mUnk_24c->mAssistRateIndex;
                     break;
                 }
             }
@@ -379,8 +379,8 @@ void CCaptureUpperNormalScreen::func_ov003_020d6b74() {
         v3 = mUnk_24c0[v2];
         if (v3 != 0xffff) {
             mUnk_08.PrintLabelText(1, v1->mUnk_0c[3],
-                                   v4->GetMessage(0x100010c, (data_020bd37c.func_0205f25c(v3))->mUnk_2e), 0x20, 1, 1, 1,
-                                   1);
+                                   v4->GetMessage(0x100010c, (gPokeParamTable.GetEntry(v3))->mBrowserNumber), 0x20, 1,
+                                   1, 1, 1);
         }
         v1++;
     }
@@ -390,7 +390,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6c44() {
     for (s32 i = 0; i < 4; i++) {
         s32 no = mUnk_24c0[i];
         if (no != 0xffff) {
-            s32 id = data_020bd37c.func_0205f25c(no)->mUnk_3c * 4;
+            s32 id = gPokeParamTable.GetEntry(no)->mIconNumber * 4;
             s32 c = id + 0xe7b;
             s32 e = id + 0xe7c;
             if (mUnk_2440[i] == 0 || mUnk_2440[i]->mCharFile.mUnk_10 != c) {
@@ -402,7 +402,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6c44() {
     for (s32 i = 0; i < 4; i++) {
         s32 no = mUnk_24c0[i];
         if (no != 0xffff) {
-            data_020bd37c.func_0205f25c(no);
+            gPokeParamTable.GetEntry(no);
             s32 id = mUnk_24c8[i] * 4;
             s32 f = id + 0xe02;
             s32 c = id + 0xe03;

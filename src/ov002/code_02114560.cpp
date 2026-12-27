@@ -443,17 +443,17 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
 
 struct ActorData *CCommuWaitingRoomContext::func_ov002_02115308(s32 a1, s32 a2, s32 a3) {
     CActorDataManage *v1;
-    Unk0205f25c *v2;
+    PokeParam *v2;
     s32 v3;
     s32 v4;
     struct ActorData *v5;
 
     v1 = mUnk_56b8;
-    v2 = data_020bd37c.func_0205f25c(a2);
+    v2 = gPokeParamTable.GetEntry(a2);
     v1[a1].DeleteAllData();
     v3 = 3;
     mUnk_57b5 = mUnk_57b5 | (1 << a1);
-    mUnk_57b8[a1] = v2->mUnk_00 + 0x6b7;
+    mUnk_57b8[a1] = v2->mActorNumber + 0x6b7;
     v4 = 5;
     if (a1 == func_v19()) {
         v3 |= 0x18;
@@ -462,7 +462,7 @@ struct ActorData *CCommuWaitingRoomContext::func_ov002_02115308(s32 a1, s32 a2, 
     if (a3 != 0) {
         return RequestActorData(&v1[a1], mUnk_57b8[a1], v3, v4, 0, 0, 0, 0, 0, 0);
     }
-    v5 = v1[a1].FindOrLoadData(v2->mUnk_00 + 0x6b7, v3, v4, 0, 0, 0, 0, 0, 0);
+    v5 = v1[a1].FindOrLoadData(v2->mActorNumber + 0x6b7, v3, v4, 0, 0, 0, 0, 0, 0);
     mUnk_57b5 = mUnk_57b5 & ~(1 << a1);
     return v5;
 }
@@ -542,12 +542,12 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     f->func_v5(1, 0);
     f->SetFacingMode(1, 0);
 
-    struct Unk0205f25c *h = data_020bd37c.func_0205f25c(d);
+    struct PokeParam *h = gPokeParamTable.GetEntry(d);
 
-    f->func_ov002_020f9d0c(h->mUnk_4a, h->mUnk_4b, h->mUnk_4c, h->mUnk_4d);
+    f->func_ov002_020f9d0c(h->mBodyX, h->mBodyY, h->mBodyWidth, h->mBodyHeight);
     f->mUnk_838 = h;
-    f->mHeightMotion.mBaseHeight = h->mUnk_53 << 12;
-    f->func_ov002_020e71a8_inline((h->mUnk_4e << 12) / 64);
+    f->mHeightMotion.mBaseHeight = h->mBaseHeight << 12;
+    f->func_ov002_020e71a8_inline((h->mShadowScale << 12) / 64);
     f->mUnk_85c = d;
     mUnk_57b4 |= 1 << a1;
     mUnk_57b5 &= ~(1 << a1);
@@ -555,9 +555,10 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     CFieldCompanionState *w = (CFieldCompanionState *) f->mUnk_804;
 
     ((CFieldPartnerPokemonState *) w)
-        ->func_ov002_020d8cf8_inline((((u32) h->mUnk_4c >> 1) + 1) << 12, (((u32) h->mUnk_4d >> 1) + 1) << 12);
-    w->func_ov002_020d8cf8_inline2(-((((u32) h->mUnk_4c >> 1) + 10) << 12), -((((u32) h->mUnk_4d >> 1) + 5) << 12));
-    ((CFieldPartnerPokemonState *) w)->mUnk_140 = (u32) h->mUnk_19 >> 1 << 12;
+        ->func_ov002_020d8cf8_inline((((u32) h->mBodyWidth >> 1) + 1) << 12, (((u32) h->mBodyHeight >> 1) + 1) << 12);
+    w->func_ov002_020d8cf8_inline2(-((((u32) h->mBodyWidth >> 1) + 10) << 12),
+                                   -((((u32) h->mBodyHeight >> 1) + 5) << 12));
+    ((CFieldPartnerPokemonState *) w)->mUnk_140 = (u32) h->mCollisionRadius >> 1 << 12;
     return 1;
 }
 

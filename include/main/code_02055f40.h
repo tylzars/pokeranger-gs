@@ -135,7 +135,7 @@ public:
     /* 086c */ class ScriptRunner mUnk_86c;
     /* 0890 */ u8 mUnk_890[0x80];
     /* 0910 */ u8 pad_910[0x10];
-    /* 0920 */ struct Unk0205f2b4 *mUnk_920;
+    /* 0920 */ struct TargetObjectParam *mUnk_920;
     /* 0924 */ u8 pad_924[0x4];
     /* 0928 */ s32 mUnk_928;
     /* 092c */ u8 pad_92c[0x54];

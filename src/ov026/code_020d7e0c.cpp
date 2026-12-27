@@ -818,42 +818,42 @@ s32 func_ov026_020d9bbc(CMultiPlayLevelUpScene *a0) {
 }
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d9c14(s32 a1) {
-    struct Unkov026_020d7d48 *v1;
+    struct MultiPartnerParam *v1;
 
-    v1 = data_020bd4c0.func_0205f578(mUnk_23c8);
+    v1 = gMultiPartnerTable.GetEntry(mUnk_23c8);
     if (a1 == 1) {
-        return v1->mUnk_18;
+        return v1->mFirstCostLevel1;
     }
     if (a1 == 2) {
-        return v1->mUnk_1a;
+        return v1->mFirstCostLevel2;
     }
-    return a1 == 3 ? v1->mUnk_1c : v1->mUnk_1e;
+    return a1 == 3 ? v1->mFirstCostLevel3 : v1->mFirstCostLevel4;
 }
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d9c58(s32 a1) {
-    struct Unkov026_020d7d48 *v1;
+    struct MultiPartnerParam *v1;
 
-    v1 = data_020bd4c0.func_0205f578(mUnk_23c8);
+    v1 = gMultiPartnerTable.GetEntry(mUnk_23c8);
     if (a1 == 1) {
-        return v1->mUnk_28;
+        return v1->mSecondCostLevel1;
     }
     if (a1 == 2) {
-        return v1->mUnk_2a;
+        return v1->mSecondCostLevel2;
     }
-    return a1 == 3 ? v1->mUnk_2c : v1->mUnk_2e;
+    return a1 == 3 ? v1->mSecondCostLevel3 : v1->mSecondCostLevel4;
 }
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d9c9c(s32 a1) {
-    struct Unkov026_020d7d48 *v1;
+    struct MultiPartnerParam *v1;
 
-    v1 = data_020bd4c0.func_0205f578(mUnk_23c8);
+    v1 = gMultiPartnerTable.GetEntry(mUnk_23c8);
     if (a1 == 1) {
-        return v1->mUnk_20;
+        return v1->mThirdCostLevel1;
     }
     if (a1 == 2) {
-        return v1->mUnk_22;
+        return v1->mThirdCostLevel2;
     }
-    return a1 == 3 ? v1->mUnk_24 : v1->mUnk_26;
+    return a1 == 3 ? v1->mThirdCostLevel3 : v1->mThirdCostLevel4;
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d9ce0() {

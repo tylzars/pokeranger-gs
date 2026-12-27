@@ -349,15 +349,15 @@ void CMultiPlayTradeScene::func_ov026_020e4214() {
     n = func_ov026_020d1f34(&mUnk_24b8);
     for (i = 0; i < n; i++) {
         s32 j = i * 2 + 10;
-        Unk0205f25c *v6 = data_020bd37c.func_0205f25c(func_ov026_020d1f3c(&mUnk_24b8, i));
+        PokeParam *v6 = gPokeParamTable.GetEntry(func_ov026_020d1f3c(&mUnk_24b8, i));
         mUnk_10.ClearLabel(0, i + 0x1c, 0);
         mUnk_10.SetExtObjVisible(0, i + 7, 1);
         mUnk_10.SetExtObjVisible(0, i + 0xf, 1);
-        s32 v7 = v6->mUnk_3c << 2;
+        s32 v7 = v6->mIconNumber << 2;
         mUnk_10.ReloadObjFiles(0, mUnk_2594[i], v7 + 0xe7a, v7 + 0xe79, v7 + 0xe7b, v7 + 0xe7c, 1);
-        s32 v8 = v6->mUnk_32 << 2;
+        s32 v8 = v6->mAssistKind << 2;
         mUnk_10.ReloadObjFiles(0, mUnk_25b4[i], v8 + 0xe02, v8 + 0xe01, v8 + 0xe03, v8 + 0xe04, -2);
-        mUnk_10.PrintLabelText(0, i + 0x1c, mUnk_2398->GetMessage(0x100010c, v6->mUnk_2e), mUnk_25d4[j],
+        mUnk_10.PrintLabelText(0, i + 0x1c, mUnk_2398->GetMessage(0x100010c, v6->mBrowserNumber), mUnk_25d4[j],
                                mUnk_25d4[j + 1], 1, 1, 1);
     }
     for (; n < 8; n++) {

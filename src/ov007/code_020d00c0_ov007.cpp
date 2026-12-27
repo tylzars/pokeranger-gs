@@ -387,7 +387,7 @@ s32 CSignScene::func_v2() {
             if (d[e] > 0) {
                 q->StartStreamTwin(d[e], 64);
             } else {
-                q->StartStreamTwin(data_020bd37c.func_0205f25c(gSaveData.GetMultiPartnerPokemonId())->mUnk_2e, 64);
+                q->StartStreamTwin(gPokeParamTable.GetEntry(gSaveData.GetMultiPartnerPokemonId())->mBrowserNumber, 64);
             }
         }
         if (mUnk_5904 > 110 && mUnk_58fc == 1000 && mUnk_5924 == 0) {

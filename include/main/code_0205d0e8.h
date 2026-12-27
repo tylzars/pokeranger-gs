@@ -13,7 +13,7 @@ struct LevelRow {
 };
 
 extern const u8 gCustomUpgradeLimits[];
-extern class UnkStruct_020bd41c data_020bd41c;
+extern class LevelTable gLevelTable;
 
 void SetMapStateStored(SaveData *save, s32 mapId);
 void SetTargetObjectState(SaveData *save, s32 mapId, s32 target, s32 state);

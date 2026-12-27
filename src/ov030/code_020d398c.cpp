@@ -160,7 +160,7 @@ void CSignMemoNewState::func_v1(CSignMemoContext *param_1, s32 a2) {
             }
             v9 = data_ov030_020d5ed0.func_ov030_020d0968(a1->mUnk_9c);
             if (v9 > 0) {
-                gMessageWindow.SetMessageParam(0, (data_020bd37c.func_0205f25c(v9))->mUnk_2e);
+                gMessageWindow.SetMessageParam(0, (gPokeParamTable.GetEntry(v9))->mBrowserNumber);
                 gMessageWindow.StartMessage(0x1000104, 0x23, 0, 1, 0, 1, 1, 0);
             } else {
                 gMessageWindow.StartMessage(0x1000104, 0x24, 0, 1, 0, 1, 1, 0);

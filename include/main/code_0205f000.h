@@ -7,221 +7,223 @@
 struct PokemonSkillEffectData;
 
 struct CommuAreaObjectEntry;
-struct Unk0205f2b4;
+struct TargetObjectParam;
 
-struct Unk0205f4b0;
-struct Unk0205f25c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
+struct BrowserNameOrderRow;
+// PokeParam.mAssistKind of the assist that recovers the gauge
+#define POKE_ASSIST_RECOVER 0x11
+struct PokeParam {
+    /* 00 */ s32 mActorNumber;
+    /* 04 */ s32 mMoveSpeed;
+    /* 08 */ s32 mTargetClearSpeed;
+    /* 0c */ u16 mNearRange;
+    /* 0e */ u16 mNearAngle;
+    /* 10 */ u16 mSightRange;
+    /* 12 */ u16 mSightAngle;
+    /* 14 */ u16 mRoamRadius;
+    /* 16 */ u16 mTargetRadius;
     /* 18 */ u8 pad_18[0x1];
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-    /* 1c */ s32 mUnk_1c;
+    /* 19 */ u8 mCollisionRadius;
+    /* 1a */ u8 mSecondBehavior;
+    /* 1b */ u8 mThirdBehavior;
+    /* 1c */ s32 mAttackSpeed;
     /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 mUnk_22;
-    /* 23 */ s8 mUnk_23;
-    /* 24 */ s8 mUnk_24;
-    /* 25 */ s8 mUnk_25;
-    /* 26 */ s16 mUnk_26;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 mUnk_31;
-    /* 32 */ u8 mUnk_32;
-    /* 33 */ u8 mUnk_33;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u8 mUnk_3e;
-    /* 3f */ u8 mUnk_3f;
+    /* 22 */ u8 mHitRadius;
+    /* 23 */ s8 mStartAnim;
+    /* 24 */ s8 mMainAnim;
+    /* 25 */ s8 mEndAnim;
+    /* 26 */ s16 mStartFrameCount;
+    /* 28 */ s16 mMainFrameCount;
+    /* 2a */ s16 mEndFrameCount;
+    /* 2c */ u16 mAfterFrameCount;
+    /* 2e */ u16 mBrowserNumber;
+    /* 30 */ u8 mFieldMoveKind;
+    /* 31 */ u8 mFieldMoveLevel;
+    /* 32 */ u8 mAssistKind;
+    /* 33 */ u8 mSkillNumber;
+    /* 34 */ s32 mFleeSpeed;
+    /* 38 */ s32 mGravity;
+    /* 3c */ u16 mIconNumber;
+    /* 3e */ u8 mAssistRateIndex;
+    /* 3f */ u8 mFieldActorKind;
     /* 40 */ u16 mUnk_40;
-    /* 42 */ u16 mUnk_42;
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u16 mUnk_46;
-    /* 48 */ u16 mUnk_48;
-    /* 4a */ s8 mUnk_4a;
-    /* 4b */ s8 mUnk_4b;
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 mUnk_4d;
-    /* 4e */ u8 mUnk_4e;
-    /* 4f */ u8 mUnk_4f;
-    /* 50 */ u8 mUnk_50;
-    /* 51 */ u8 mUnk_51;
-    /* 52 */ u8 mUnk_52;
-    /* 53 */ u8 mUnk_53;
+    /* 42 */ u16 mSkillId;
+    /* 44 */ u16 mAttackDamage;
+    /* 46 */ u16 mWaitFrameCount;
+    /* 48 */ u16 mWaitRandomFrameCount;
+    /* 4a */ s8 mBodyX;
+    /* 4b */ s8 mBodyY;
+    /* 4c */ u8 mBodyWidth;
+    /* 4d */ u8 mBodyHeight;
+    /* 4e */ u8 mShadowScale;
+    /* 4f */ u8 mFirstBehavior;
+    /* 50 */ u8 mFirstBehaviorWeight;
+    /* 51 */ u8 mSecondBehaviorWeight;
+    /* 52 */ u8 mThirdBehaviorWeight;
+    /* 53 */ u8 mBaseHeight;
     /* 54 */ u8 mUnk_54;
     /* 55 */ u8 mUnk_55;
-    /* 56 */ u16 mUnk_56;
+    /* 56 */ u16 mFieldMoveSkillId;
 };
 
-struct Unk0205f30c {
-    /* 00 */ s32 mUnk_00;
+struct PartyNpcParam {
+    /* 00 */ s32 mActorNumber;
 };
 
-struct Unk0205f518 {
-    /* 00 */ u16 mUnk_00;
+struct PokePortRow {
+    /* 00 */ u16 mActorNumber;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
+    /* 04 */ u16 mPokemonId;
+    /* 06 */ s16 mEnemyScriptNumber;
+    /* 08 */ s16 mEnemyX;
+    /* 0a */ s16 mEnemyZ;
 };
 
-struct Unk0205f450 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+struct BrowserRow {
+    /* 00 */ u16 mShownNumber;
+    /* 02 */ u16 mPokemonId;
     /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u64 mUnk_08;
+    /* 08 */ u64 mMapBits;
 };
 
-class UnkStruct_020bd37c {
+class PokeParamTable {
 public:
-    ~UnkStruct_020bd37c() {}
-    Unk0205f25c *func_0205f25c(s32 a1);
-    void func_0205f228(s32 a1);
-    void func_0205f224();
+    ~PokeParamTable() {}
+    PokeParam *GetEntry(s32 a1);
+    void Load(s32 a1);
+    void NopPokeParamTable();
 
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
-class UnkStruct_020bd3a4 {
+class TargetObjectParamTable {
 public:
-    ~UnkStruct_020bd3a4() {}
-    Unk0205f2b4 *func_0205f2b4(s32 a1);
-    void func_0205f280(s32 a1);
-    void func_0205f27c();
+    ~TargetObjectParamTable() {}
+    TargetObjectParam *GetEntry(s32 a1);
+    void Load(s32 a1);
+    void NopTargetObjectParamTable();
 
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
-class UnkStruct_020bd3cc {
+class PartyNpcParamTable {
 public:
-    ~UnkStruct_020bd3cc() {}
-    Unk0205f30c *func_0205f30c(s32 a1);
-    void func_0205f2d8(s32 a1);
-    void func_0205f2d4();
+    ~PartyNpcParamTable() {}
+    PartyNpcParam *GetEntry(s32 a1);
+    void Load(s32 a1);
+    void NopPartyNpcParamTable();
 
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
-class UnkStruct_020bd444 {
+class BrowserTable {
 public:
-    ~UnkStruct_020bd444() {}
-    void func_0205f40c();
-    void func_0205f41c(s32 a1);
-    Unk0205f450 *func_0205f450(s32 a1);
-    void func_0205f410();
+    ~BrowserTable() {}
+    void NopBrowserTable();
+    void Load(s32 a1);
+    BrowserRow *GetEntry(s32 a1);
+    void Unload();
 
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
-class UnkStruct_020bd46c {
+class BrowserNameOrderTable {
 public:
-    ~UnkStruct_020bd46c() {}
-    void func_0205f47c(s32 a1);
-    void func_0205f470();
-    struct Unk0205f4b0 *func_0205f4b0(s32 a1);
+    ~BrowserNameOrderTable() {}
+    void Load(s32 a1);
+    void Unload();
+    struct BrowserNameOrderRow *GetEntry(s32 a1);
 
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
-// One partner's level table: an id and the values for each level.
-struct Unkov026_020d7d48 {
-    s32 func_ov026_020d7d48(s32 a1);
-    s32 func_ov026_020d7d7c(s32 a1);
+// One multiplayer partner: Pokemon id, upgrade values per level and level point costs.
+struct MultiPartnerParam {
+    s32 GetThirdValue(s32 a1);
+    s32 GetSecondFrames(s32 a1);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
+    /* 00 */ s32 mPokemonId;
+    /* 04 */ s16 mThirdValueLevel1;
+    /* 06 */ s16 mThirdValueLevel2;
+    /* 08 */ s16 mThirdValueLevel3;
+    /* 0a */ s16 mThirdValueLevel4;
+    /* 0c */ s16 mThirdValueLevel5;
+    /* 0e */ u16 mSecondFramesLevel1;
+    /* 10 */ u16 mSecondFramesLevel2;
+    /* 12 */ u16 mSecondFramesLevel3;
+    /* 14 */ u16 mSecondFramesLevel4;
+    /* 16 */ u16 mSecondFramesLevel5;
+    /* 18 */ u16 mFirstCostLevel1;
+    /* 1a */ u16 mFirstCostLevel2;
+    /* 1c */ u16 mFirstCostLevel3;
+    /* 1e */ u16 mFirstCostLevel4;
+    /* 20 */ u16 mThirdCostLevel1;
+    /* 22 */ u16 mThirdCostLevel2;
+    /* 24 */ u16 mThirdCostLevel3;
+    /* 26 */ u16 mThirdCostLevel4;
+    /* 28 */ u16 mSecondCostLevel1;
+    /* 2a */ u16 mSecondCostLevel2;
+    /* 2c */ u16 mSecondCostLevel3;
+    /* 2e */ u16 mSecondCostLevel4;
 };
 
-class UnkStruct_020bd4c0 {
+class MultiPartnerTable {
 public:
-    ~UnkStruct_020bd4c0() {}
-    struct Unkov026_020d7d48 *func_0205f578(s32 a1);
-    void func_0205f544(s32 a1);
-    s32 func_0205f584(s32 a1);
-    void func_0205f540();
+    ~MultiPartnerTable() {}
+    struct MultiPartnerParam *GetEntry(s32 a1);
+    void Load(s32 a1);
+    s32 FindIndex(s32 a1);
+    void NopMultiPartnerTable();
 
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
-class UnkStruct_020bd494 {
+class PokePortTable {
 public:
-    ~UnkStruct_020bd494() {}
-    struct Unk0205f518 *func_0205f518(u16 a1);
-    void func_0205f4d0();
-    void func_0205f4e0();
+    ~PokePortTable() {}
+    struct PokePortRow *GetEntry(u16 a1);
+    void Unload();
+    void Load();
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CCsv2BinData mUnk_04;
 };
 
-class UnkStruct_020bd3f4 {
+class ChapterStartTable {
 public:
-    ~UnkStruct_020bd3f4() {}
-    void func_0205f32c();
-    void func_0205f330(s32 a1);
-    struct ChapterStartRow *func_0205f364(s32 a1);
+    ~ChapterStartTable() {}
+    void NopChapterStartTable();
+    void Load(s32 a1);
+    struct ChapterStartRow *GetEntry(s32 a1);
 
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
-class UnkStruct_020bd41c {
+class LevelTable {
 public:
-    ~UnkStruct_020bd41c();
-    void func_0205f384();
-    void func_0205f390(s32 a1);
-    struct LevelRow *func_0205f3c4(s32 a1);
+    ~LevelTable();
+    void Unload();
+    void Load(s32 a1);
+    struct LevelRow *GetEntry(s32 a1);
 
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
-class UnkStruct_020bd4e8 {
+class MultiPlayLevelTable {
 public:
-    ~UnkStruct_020bd4e8() {}
-    void func_0205f5f0();
-    void func_0205f5f4();
-    void func_0205f600(s32 a1);
-    struct Unk0205f634 *func_0205f634(s32 a1);
-    s32 func_0205f640(s32 a1);
-    s32 func_0205f658(s32 a1);
-    s32 func_0205f660(s32 a1);
+    ~MultiPlayLevelTable() {}
+    void NopMultiPlayLevelTable();
+    void Unload();
+    void Load(s32 a1);
+    struct Unk0205f634 *GetEntry(s32 a1);
+    s32 GetGaugeMax(s32 a1);
+    s32 GetLineLength(s32 a1);
+    s32 GetPower(s32 a1);
     s32 func_0205f678(s32 a1);
     s32 func_0205f680(s32 a1);
     s32 func_0205f688(s32 a1);
     s32 func_0205f690(s32 a1);
-    s32 func_0205f698(s32 a1);
+    s32 GetLevelPointsNeeded(s32 a1);
 
     /* 00 */ CCsv2BinData mUnk_00;
 };
@@ -314,9 +316,9 @@ public:
 
 extern CapturePokemonTable gCapturePokemonTable;
 
-class UnkStruct_020bd2c4 {
+class PokemonSkillDataTables {
 public:
-    ~UnkStruct_020bd2c4();
+    ~PokemonSkillDataTables();
     void NopPokemonSkillTables();
     void LoadTables();
     void *GetSkillData(s32 a1, s32 a2);
@@ -325,15 +327,15 @@ public:
     void ReleaseExtraSkillTable();
     void LoadTargetClearSkillTable();
 
-    /* 00 */ CCsv2BinData mUnk_00;
-    /* 1c */ CCsv2BinData mUnk_1c;
-    /* 38 */ CCsv2BinData mUnk_38;
+    /* 00 */ CCsv2BinData mSkillTable;
+    /* 1c */ CCsv2BinData mExtraSkillTable;
+    /* 38 */ CCsv2BinData mEffectTable;
 };
 
-extern UnkStruct_020bd37c data_020bd37c;
-extern UnkStruct_020bd3a4 data_020bd3a4;
-extern UnkStruct_020bd3cc data_020bd3cc;
-extern UnkStruct_020bd444 data_020bd444;
-extern UnkStruct_020bd46c data_020bd46c;
-extern UnkStruct_020bd4c0 data_020bd4c0;
-extern UnkStruct_020bd494 data_020bd494;
+extern PokeParamTable gPokeParamTable;
+extern TargetObjectParamTable gTargetObjectParamTable;
+extern PartyNpcParamTable gPartyNpcParamTable;
+extern BrowserTable gBrowserTable;
+extern BrowserNameOrderTable gBrowserNameOrderTable;
+extern MultiPartnerTable gMultiPartnerTable;
+extern PokePortTable gPokePortTable;

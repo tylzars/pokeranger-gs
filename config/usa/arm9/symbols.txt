@@ -2675,14 +2675,14 @@ _ZN20CCapturePokemonSkill12GetSkillDataEi kind:function(arm,size=0x18) addr:0x02
 _Z24RequestCaptureSkillFilesiP23CCaptureActorDataManage kind:function(arm,size=0x140) addr:0x020565c4
 _ZN20CCapturePokemonSkillD1Ev kind:function(arm,size=0x14) addr:0x02056704
 _ZN20CCapturePokemonSkillD0Ev kind:function(arm,size=0x1c) addr:0x02056718
-_ZN18UnkStruct_020bd2c421NopPokemonSkillTablesEv kind:function(arm,size=0x4) addr:0x02056734
-_ZN18UnkStruct_020bd2c410LoadTablesEv kind:function(arm,size=0x68) addr:0x02056738
-_ZN18UnkStruct_020bd2c412GetSkillDataEii kind:function(arm,size=0x20) addr:0x020567a0
-_ZN18UnkStruct_020bd2c413GetEffectDataEi kind:function(arm,size=0x10) addr:0x020567c0
-_ZN18UnkStruct_020bd2c421LoadCaptureSkillTableEv kind:function(arm,size=0x38) addr:0x020567d0
-_ZN18UnkStruct_020bd2c422ReleaseExtraSkillTableEv kind:function(arm,size=0x10) addr:0x02056808
-_ZN18UnkStruct_020bd2c425LoadTargetClearSkillTableEv kind:function(arm,size=0x38) addr:0x02056818
-_ZN18UnkStruct_020bd2c4D1Ev kind:function(arm,size=0x28) addr:0x02056850
+_ZN22PokemonSkillDataTables21NopPokemonSkillTablesEv kind:function(arm,size=0x4) addr:0x02056734
+_ZN22PokemonSkillDataTables10LoadTablesEv kind:function(arm,size=0x68) addr:0x02056738
+_ZN22PokemonSkillDataTables12GetSkillDataEii kind:function(arm,size=0x20) addr:0x020567a0
+_ZN22PokemonSkillDataTables13GetEffectDataEi kind:function(arm,size=0x10) addr:0x020567c0
+_ZN22PokemonSkillDataTables21LoadCaptureSkillTableEv kind:function(arm,size=0x38) addr:0x020567d0
+_ZN22PokemonSkillDataTables22ReleaseExtraSkillTableEv kind:function(arm,size=0x10) addr:0x02056808
+_ZN22PokemonSkillDataTables25LoadTargetClearSkillTableEv kind:function(arm,size=0x38) addr:0x02056818
+_ZN22PokemonSkillDataTablesD1Ev kind:function(arm,size=0x28) addr:0x02056850
 _ZN24CActorEffectPokemonSkill13SetEffectDataEP22PokemonSkillEffectData kind:function(arm,size=0x30) addr:0x02056878
 _ZN24CActorEffectPokemonSkill7func_v2Ei kind:function(arm,size=0x4c) addr:0x020568a8
 _ZN24CActorEffectPokemonSkill16UpdateStateScaleEv kind:function(arm,size=0x150) addr:0x020568f4
@@ -2902,71 +2902,71 @@ _ZN8SaveData8SetLevelEi kind:function(arm,size=0x50) addr:0x0205eaf0
 _ZN8SaveData11GetLanguageEv kind:function(arm,size=0x8) addr:0x0205eb40
 _ZN8SaveData11NopSaveDataEv kind:function(arm,size=0x4) addr:0x0205eb48
 _ZN8SaveDataD1Ev kind:function(arm,size=0x4) addr:0x0205eb4c weak
-_Z13func_0205eb50v kind:function(arm,size=0x38) addr:0x0205eb50
-_ZN11Unk020bd358C1Ev kind:function(arm,size=0x4) addr:0x0205eb88
-_ZN11Unk020bd358D1Ev kind:function(arm,size=0x4) addr:0x0205eb8c
-_Z13func_0205eb90v kind:function(arm,size=0x44) addr:0x0205eb90
-_ZN11Unk020bd35813func_0205ebd4Ev kind:function(arm,size=0x84) addr:0x0205ebd4
-_ZN11Unk020bd35813func_0205ec58Eii kind:function(arm,size=0x158) addr:0x0205ec58
-_ZN11Unk020bd35813func_0205edb0Ei kind:function(arm,size=0xa4) addr:0x0205edb0
-_ZN11Unk020bd35813func_0205ee54Eii kind:function(arm,size=0xdc) addr:0x0205ee54
-_ZN11Unk020bd35813func_0205ef30Ei kind:function(arm,size=0xa8) addr:0x0205ef30
-_ZN11Unk020bd35813func_0205efd8Eii kind:function(arm,size=0x94) addr:0x0205efd8
-_ZN11Unk020bd35813func_0205f06cEi kind:function(arm,size=0x64) addr:0x0205f06c
-_Z13func_0205f0d0Ph kind:function(arm,size=0x154) addr:0x0205f0d0
-_ZN18UnkStruct_020bd37c13func_0205f224Ev kind:function(arm,size=0x4) addr:0x0205f224
-_ZN18UnkStruct_020bd37c13func_0205f228Ei kind:function(arm,size=0x34) addr:0x0205f228
-_ZN18UnkStruct_020bd37c13func_0205f25cEi kind:function(arm,size=0xc) addr:0x0205f25c
-_ZN18UnkStruct_020bd37cD1Ev kind:function(arm,size=0x14) addr:0x0205f268 weak
-_ZN18UnkStruct_020bd3a413func_0205f27cEv kind:function(arm,size=0x4) addr:0x0205f27c
-_ZN18UnkStruct_020bd3a413func_0205f280Ei kind:function(arm,size=0x34) addr:0x0205f280
-_ZN18UnkStruct_020bd3a413func_0205f2b4Ei kind:function(arm,size=0xc) addr:0x0205f2b4
-_ZN18UnkStruct_020bd3a4D1Ev kind:function(arm,size=0x14) addr:0x0205f2c0 weak
-_ZN18UnkStruct_020bd3cc13func_0205f2d4Ev kind:function(arm,size=0x4) addr:0x0205f2d4
-_ZN18UnkStruct_020bd3cc13func_0205f2d8Ei kind:function(arm,size=0x34) addr:0x0205f2d8
-_ZN18UnkStruct_020bd3cc13func_0205f30cEi kind:function(arm,size=0xc) addr:0x0205f30c
-_ZN18UnkStruct_020bd3ccD1Ev kind:function(arm,size=0x14) addr:0x0205f318 weak
-_ZN18UnkStruct_020bd3f413func_0205f32cEv kind:function(arm,size=0x4) addr:0x0205f32c
-_ZN18UnkStruct_020bd3f413func_0205f330Ei kind:function(arm,size=0x34) addr:0x0205f330
-_ZN18UnkStruct_020bd3f413func_0205f364Ei kind:function(arm,size=0xc) addr:0x0205f364
-_ZN18UnkStruct_020bd3f4D1Ev kind:function(arm,size=0x14) addr:0x0205f370 weak
-_ZN18UnkStruct_020bd41c13func_0205f384Ev kind:function(arm,size=0xc) addr:0x0205f384
-_ZN18UnkStruct_020bd41c13func_0205f390Ei kind:function(arm,size=0x34) addr:0x0205f390
-_ZN18UnkStruct_020bd41c13func_0205f3c4Ei kind:function(arm,size=0xc) addr:0x0205f3c4
-_ZN18UnkStruct_020bd41cD1Ev kind:function(arm,size=0x14) addr:0x0205f3d0
-_Z13func_0205f3e4j kind:function(arm,size=0x18) addr:0x0205f3e4
-_Z13func_0205f3fci kind:function(arm,size=0x10) addr:0x0205f3fc
-_ZN18UnkStruct_020bd44413func_0205f40cEv kind:function(arm,size=0x4) addr:0x0205f40c
-_ZN18UnkStruct_020bd44413func_0205f410Ev kind:function(arm,size=0xc) addr:0x0205f410
-_ZN18UnkStruct_020bd44413func_0205f41cEi kind:function(arm,size=0x34) addr:0x0205f41c
-_ZN18UnkStruct_020bd44413func_0205f450Ei kind:function(arm,size=0xc) addr:0x0205f450
-_ZN18UnkStruct_020bd444D1Ev kind:function(arm,size=0x14) addr:0x0205f45c weak
-_ZN18UnkStruct_020bd46c13func_0205f470Ev kind:function(arm,size=0xc) addr:0x0205f470
-_ZN18UnkStruct_020bd46c13func_0205f47cEi kind:function(arm,size=0x34) addr:0x0205f47c
-_ZN18UnkStruct_020bd46c13func_0205f4b0Ei kind:function(arm,size=0xc) addr:0x0205f4b0
-_ZN18UnkStruct_020bd46cD1Ev kind:function(arm,size=0x14) addr:0x0205f4bc weak
-_ZN18UnkStruct_020bd49413func_0205f4d0Ev kind:function(arm,size=0x10) addr:0x0205f4d0
-_ZN18UnkStruct_020bd49413func_0205f4e0Ev kind:function(arm,size=0x38) addr:0x0205f4e0
-_ZN18UnkStruct_020bd49413func_0205f518Et kind:function(arm,size=0x10) addr:0x0205f518
-_ZN18UnkStruct_020bd494D1Ev kind:function(arm,size=0x18) addr:0x0205f528 weak
-_ZN18UnkStruct_020bd4c013func_0205f540Ev kind:function(arm,size=0x4) addr:0x0205f540
-_ZN18UnkStruct_020bd4c013func_0205f544Ei kind:function(arm,size=0x34) addr:0x0205f544
-_ZN18UnkStruct_020bd4c013func_0205f578Ei kind:function(arm,size=0xc) addr:0x0205f578
-_ZN18UnkStruct_020bd4c013func_0205f584Ei kind:function(arm,size=0x58) addr:0x0205f584
-_ZN18UnkStruct_020bd4c0D1Ev kind:function(arm,size=0x14) addr:0x0205f5dc weak
-_ZN18UnkStruct_020bd4e813func_0205f5f0Ev kind:function(arm,size=0x4) addr:0x0205f5f0
-_ZN18UnkStruct_020bd4e813func_0205f5f4Ev kind:function(arm,size=0xc) addr:0x0205f5f4
-_ZN18UnkStruct_020bd4e813func_0205f600Ei kind:function(arm,size=0x34) addr:0x0205f600
-_ZN18UnkStruct_020bd4e813func_0205f634Ei kind:function(arm,size=0xc) addr:0x0205f634
-_ZN18UnkStruct_020bd4e813func_0205f640Ei kind:function(arm,size=0x18) addr:0x0205f640
-_ZN18UnkStruct_020bd4e813func_0205f658Ei kind:function(arm,size=0x8) addr:0x0205f658
-_ZN18UnkStruct_020bd4e813func_0205f660Ei kind:function(arm,size=0x18) addr:0x0205f660
-_ZN18UnkStruct_020bd4e813func_0205f678Ei kind:function(arm,size=0x8) addr:0x0205f678
-_ZN18UnkStruct_020bd4e813func_0205f680Ei kind:function(arm,size=0x8) addr:0x0205f680
-_ZN18UnkStruct_020bd4e813func_0205f688Ei kind:function(arm,size=0x8) addr:0x0205f688
-_ZN18UnkStruct_020bd4e813func_0205f690Ei kind:function(arm,size=0x8) addr:0x0205f690
-_ZN18UnkStruct_020bd4e813func_0205f698Ei kind:function(arm,size=0x18) addr:0x0205f698
-_ZN18UnkStruct_020bd4e8D1Ev kind:function(arm,size=0x14) addr:0x0205f6b0 weak
+_Z27AllocRangerNetMissionRecordv kind:function(arm,size=0x38) addr:0x0205eb50
+_ZN21RangerNetMissionFlagsC1Ev kind:function(arm,size=0x4) addr:0x0205eb88
+_ZN21RangerNetMissionFlagsD1Ev kind:function(arm,size=0x4) addr:0x0205eb8c
+_Z29IsRangerNetMissionRecordValidv kind:function(arm,size=0x44) addr:0x0205eb90
+_ZN21RangerNetMissionFlags5ResetEv kind:function(arm,size=0x84) addr:0x0205ebd4
+_ZN21RangerNetMissionFlags12SetHasResultEii kind:function(arm,size=0x158) addr:0x0205ec58
+_ZN21RangerNetMissionFlags9HasResultEi kind:function(arm,size=0xa4) addr:0x0205edb0
+_ZN21RangerNetMissionFlags13SetResultSentEii kind:function(arm,size=0xdc) addr:0x0205ee54
+_ZN21RangerNetMissionFlags12IsResultSentEi kind:function(arm,size=0xa8) addr:0x0205ef30
+_ZN21RangerNetMissionFlags12SetCompletedEii kind:function(arm,size=0x94) addr:0x0205efd8
+_ZN21RangerNetMissionFlags11IsCompletedEi kind:function(arm,size=0x64) addr:0x0205f06c
+_Z22InitStationedParamDataPh kind:function(arm,size=0x154) addr:0x0205f0d0
+_ZN14PokeParamTable17NopPokeParamTableEv kind:function(arm,size=0x4) addr:0x0205f224
+_ZN14PokeParamTable4LoadEi kind:function(arm,size=0x34) addr:0x0205f228
+_ZN14PokeParamTable8GetEntryEi kind:function(arm,size=0xc) addr:0x0205f25c
+_ZN14PokeParamTableD1Ev kind:function(arm,size=0x14) addr:0x0205f268 weak
+_ZN22TargetObjectParamTable25NopTargetObjectParamTableEv kind:function(arm,size=0x4) addr:0x0205f27c
+_ZN22TargetObjectParamTable4LoadEi kind:function(arm,size=0x34) addr:0x0205f280
+_ZN22TargetObjectParamTable8GetEntryEi kind:function(arm,size=0xc) addr:0x0205f2b4
+_ZN22TargetObjectParamTableD1Ev kind:function(arm,size=0x14) addr:0x0205f2c0 weak
+_ZN18PartyNpcParamTable21NopPartyNpcParamTableEv kind:function(arm,size=0x4) addr:0x0205f2d4
+_ZN18PartyNpcParamTable4LoadEi kind:function(arm,size=0x34) addr:0x0205f2d8
+_ZN18PartyNpcParamTable8GetEntryEi kind:function(arm,size=0xc) addr:0x0205f30c
+_ZN18PartyNpcParamTableD1Ev kind:function(arm,size=0x14) addr:0x0205f318 weak
+_ZN17ChapterStartTable20NopChapterStartTableEv kind:function(arm,size=0x4) addr:0x0205f32c
+_ZN17ChapterStartTable4LoadEi kind:function(arm,size=0x34) addr:0x0205f330
+_ZN17ChapterStartTable8GetEntryEi kind:function(arm,size=0xc) addr:0x0205f364
+_ZN17ChapterStartTableD1Ev kind:function(arm,size=0x14) addr:0x0205f370 weak
+_ZN10LevelTable6UnloadEv kind:function(arm,size=0xc) addr:0x0205f384
+_ZN10LevelTable4LoadEi kind:function(arm,size=0x34) addr:0x0205f390
+_ZN10LevelTable8GetEntryEi kind:function(arm,size=0xc) addr:0x0205f3c4
+_ZN10LevelTableD1Ev kind:function(arm,size=0x14) addr:0x0205f3d0
+_Z13GetQuestEntryj kind:function(arm,size=0x18) addr:0x0205f3e4
+_Z16GetGaugeRecoveryi kind:function(arm,size=0x10) addr:0x0205f3fc
+_ZN12BrowserTable15NopBrowserTableEv kind:function(arm,size=0x4) addr:0x0205f40c
+_ZN12BrowserTable6UnloadEv kind:function(arm,size=0xc) addr:0x0205f410
+_ZN12BrowserTable4LoadEi kind:function(arm,size=0x34) addr:0x0205f41c
+_ZN12BrowserTable8GetEntryEi kind:function(arm,size=0xc) addr:0x0205f450
+_ZN12BrowserTableD1Ev kind:function(arm,size=0x14) addr:0x0205f45c weak
+_ZN21BrowserNameOrderTable6UnloadEv kind:function(arm,size=0xc) addr:0x0205f470
+_ZN21BrowserNameOrderTable4LoadEi kind:function(arm,size=0x34) addr:0x0205f47c
+_ZN21BrowserNameOrderTable8GetEntryEi kind:function(arm,size=0xc) addr:0x0205f4b0
+_ZN21BrowserNameOrderTableD1Ev kind:function(arm,size=0x14) addr:0x0205f4bc weak
+_ZN13PokePortTable6UnloadEv kind:function(arm,size=0x10) addr:0x0205f4d0
+_ZN13PokePortTable4LoadEv kind:function(arm,size=0x38) addr:0x0205f4e0
+_ZN13PokePortTable8GetEntryEt kind:function(arm,size=0x10) addr:0x0205f518
+_ZN13PokePortTableD1Ev kind:function(arm,size=0x18) addr:0x0205f528 weak
+_ZN17MultiPartnerTable20NopMultiPartnerTableEv kind:function(arm,size=0x4) addr:0x0205f540
+_ZN17MultiPartnerTable4LoadEi kind:function(arm,size=0x34) addr:0x0205f544
+_ZN17MultiPartnerTable8GetEntryEi kind:function(arm,size=0xc) addr:0x0205f578
+_ZN17MultiPartnerTable9FindIndexEi kind:function(arm,size=0x58) addr:0x0205f584
+_ZN17MultiPartnerTableD1Ev kind:function(arm,size=0x14) addr:0x0205f5dc weak
+_ZN19MultiPlayLevelTable22NopMultiPlayLevelTableEv kind:function(arm,size=0x4) addr:0x0205f5f0
+_ZN19MultiPlayLevelTable6UnloadEv kind:function(arm,size=0xc) addr:0x0205f5f4
+_ZN19MultiPlayLevelTable4LoadEi kind:function(arm,size=0x34) addr:0x0205f600
+_ZN19MultiPlayLevelTable8GetEntryEi kind:function(arm,size=0xc) addr:0x0205f634
+_ZN19MultiPlayLevelTable11GetGaugeMaxEi kind:function(arm,size=0x18) addr:0x0205f640
+_ZN19MultiPlayLevelTable13GetLineLengthEi kind:function(arm,size=0x8) addr:0x0205f658
+_ZN19MultiPlayLevelTable8GetPowerEi kind:function(arm,size=0x18) addr:0x0205f660
+_ZN19MultiPlayLevelTable13func_0205f678Ei kind:function(arm,size=0x8) addr:0x0205f678
+_ZN19MultiPlayLevelTable13func_0205f680Ei kind:function(arm,size=0x8) addr:0x0205f680
+_ZN19MultiPlayLevelTable13func_0205f688Ei kind:function(arm,size=0x8) addr:0x0205f688
+_ZN19MultiPlayLevelTable13func_0205f690Ei kind:function(arm,size=0x8) addr:0x0205f690
+_ZN19MultiPlayLevelTable20GetLevelPointsNeededEi kind:function(arm,size=0x18) addr:0x0205f698
+_ZN19MultiPlayLevelTableD1Ev kind:function(arm,size=0x14) addr:0x0205f6b0 weak
 _ZN9PartyListC2Ev kind:function(arm,size=0x4) addr:0x0205f6c4
 _ZN9PartyListC1Ev kind:function(arm,size=0x4) addr:0x0205f6c8
 _ZN9PartyListD1Ev kind:function(arm,size=0x4) addr:0x0205f6cc
@@ -5601,10 +5601,10 @@ _ZTI18CPlayerMapLocation kind:data(any) addr:0x020a8854 weak
 _ZTS18CPlayerMapLocation kind:data(byte[21]) addr:0x020a8860 weak
 _ZTV18CPlayerMapLocation kind:data(any) addr:0x020a8878
 gDefaultNames kind:data(any) addr:0x020a8890
-data_020a8898 kind:data(byte[5]) addr:0x020a8898
+gStationedParamInitName kind:data(byte[5]) addr:0x020a8898
 @4470 kind:data(byte[29]) addr:0x020a88a0 local
-data_020a88c0 kind:data(any) addr:0x020a88c0
-table$4124 kind:data(any) addr:0x020a8c80 local
+gQuestEntries kind:data(any) addr:0x020a88c0
+recoveries$4124 kind:data(any) addr:0x020a8c80 local
 sNumberFormat kind:data(byte[5]) addr:0x020a8c88 local
 gSubMapMarkerPositions kind:data(any) addr:0x020a8c90
 @5531 kind:data(byte[10]) addr:0x020a8e80 local
@@ -5931,34 +5931,34 @@ gCommuFieldUpperNormal kind:bss(size=0x31c) addr:0x020bcf84
 @2145 kind:bss addr:0x020bd2a0 local
 gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac
 @7703 kind:bss addr:0x020bd2b8 local
-data_020bd2c4 kind:bss(size=0x54) addr:0x020bd2c4
+gPokemonSkillDataTables kind:bss(size=0x54) addr:0x020bd2c4
 gStubSaveFrames kind:bss(size=0x4) addr:0x020bd318
 gPlayerGauge kind:bss(size=0x4) addr:0x020bd31c
 @4506 kind:bss addr:0x020bd320 local
 gSaveData kind:bss(size=0x2c) addr:0x020bd32c
-data_020bd358 kind:bss addr:0x020bd358
+gRangerNetMissionFlags kind:bss addr:0x020bd358
 @4120 kind:bss(size=0xc) addr:0x020bd360 local
-data_020bd36c kind:bss addr:0x020bd36c
+gStationedParamDataManage kind:bss addr:0x020bd36c
 @4120 kind:bss addr:0x020bd370 local
-data_020bd37c kind:bss(size=0x1c) addr:0x020bd37c
+gPokeParamTable kind:bss(size=0x1c) addr:0x020bd37c
 @4120 kind:bss addr:0x020bd398 local
-data_020bd3a4 kind:bss(size=0x1c) addr:0x020bd3a4
+gTargetObjectParamTable kind:bss(size=0x1c) addr:0x020bd3a4
 @4120 kind:bss addr:0x020bd3c0 local
-data_020bd3cc kind:bss(size=0x1c) addr:0x020bd3cc
+gPartyNpcParamTable kind:bss(size=0x1c) addr:0x020bd3cc
 @4120 kind:bss addr:0x020bd3e8 local
-data_020bd3f4 kind:bss(size=0x1c) addr:0x020bd3f4
+gChapterStartTable kind:bss(size=0x1c) addr:0x020bd3f4
 @4120 kind:bss addr:0x020bd410 local
-data_020bd41c kind:bss(size=0x1c) addr:0x020bd41c
+gLevelTable kind:bss(size=0x1c) addr:0x020bd41c
 @4120 kind:bss addr:0x020bd438 local
-data_020bd444 kind:bss(size=0x1c) addr:0x020bd444
+gBrowserTable kind:bss(size=0x1c) addr:0x020bd444
 @4120 kind:bss addr:0x020bd460 local
-data_020bd46c kind:bss(size=0x1c) addr:0x020bd46c
+gBrowserNameOrderTable kind:bss(size=0x1c) addr:0x020bd46c
 @4120 kind:bss addr:0x020bd488 local
-data_020bd494 kind:bss(size=0x20) addr:0x020bd494
+gPokePortTable kind:bss(size=0x20) addr:0x020bd494
 @4120 kind:bss addr:0x020bd4b4 local
-data_020bd4c0 kind:bss(size=0x1c) addr:0x020bd4c0
+gMultiPartnerTable kind:bss(size=0x1c) addr:0x020bd4c0
 @4120 kind:bss addr:0x020bd4dc local
-data_020bd4e8 kind:bss(size=0x1c) addr:0x020bd4e8
+gMultiPlayLevelTable kind:bss(size=0x1c) addr:0x020bd4e8
 data_020bd504 kind:bss(size=0x4) addr:0x020bd504
 data_020bd508 kind:bss(size=0x10) addr:0x020bd508
 gSkyToFieldIndex kind:bss(size=0x4) addr:0x020bd518

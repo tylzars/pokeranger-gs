@@ -48,8 +48,8 @@ void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
     CG2DCell *v2;
     COBJText *v3;
 
-    data_020bd444.func_0205f40c();
-    data_020bd444.func_0205f41c(0x9b5);
+    gBrowserTable.NopBrowserTable();
+    gBrowserTable.Load(0x9b5);
     mUnk_08 = &p1->mUnk_23b0->mUnk_8c;
     gSaveData.SetSceneArg(0, (s16) mUnk_08->mUnk_00[0]);
     gSaveData.SetSceneArg(1, -0x100);
@@ -194,7 +194,7 @@ void CSkyCaptureAddBrowserState::func_v5(CSkyContext *a1) {
     mUnk_18.UnloadCellFile();
     mUnk_18.UnloadAnimFile();
     gMessageFiles.Unload(0x10000e9);
-    data_020bd444.func_0205f410();
+    gBrowserTable.Unload();
 }
 
 void CSkyCaptureAddBrowserState::func_v4() {

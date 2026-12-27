@@ -48,7 +48,7 @@ void CDownloadMissionRestartScene::LoadResource() {
         mUnk_14 = -1;
         return;
     }
-    data_020bd3f4.func_0205f364(mUnk_14 + 0x2d);
+    gChapterStartTable.GetEntry(mUnk_14 + 0x2d);
     mUnk_10 = 0;
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);

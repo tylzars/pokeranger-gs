@@ -85,9 +85,9 @@ void CFieldUpperTarget::func_v3() {
 void CFieldUpperTarget::func_v4() {
     s32 v1;
     s32 v4;
-    struct Unk0205f25c *v5;
+    struct PokeParam *v5;
     s32 v6;
-    Unk0205f2b4 *v7;
+    TargetObjectParam *v7;
 
     mUnk_23d8 = 0;
     for (v1 = 0; v1 < 7; v1++) {
@@ -96,10 +96,10 @@ void CFieldUpperTarget::func_v4() {
         if (v4 < 0) {
             break;
         }
-        v5 = data_020bd37c.func_0205f25c(v4);
-        mUnk_23f8[v1] = v5->mUnk_3c;
-        mUnk_2414[v1] = v5->mUnk_30;
-        mUnk_2430[v1] = v5->mUnk_31;
+        v5 = gPokeParamTable.GetEntry(v4);
+        mUnk_23f8[v1] = v5->mIconNumber;
+        mUnk_2414[v1] = v5->mFieldMoveKind;
+        mUnk_2430[v1] = v5->mFieldMoveLevel;
         if (gSaveData.GetPartyObjectId(v1, -1) == 0x58010fff ||
             (0xfff & (gSaveData.GetPartyObjectId(v1, -1) >> 0x10)) == 0x801 ||
             (0xfff & (gSaveData.GetPartyObjectId(v1, -1) >> 0x10)) == 0x803) {
@@ -111,12 +111,12 @@ void CFieldUpperTarget::func_v4() {
     }
     mUnk_2468 = gSaveData.GetSceneArg(0);
     v6 = mUnk_2468;
-    v7 = data_020bd3a4.func_0205f2b4(v6);
-    mUnk_246c = v7->mUnk_02;
-    mUnk_2470 = v7->mUnk_06;
-    mUnk_2474 = v7->mUnk_13;
-    mUnk_2478 = v7->mUnk_14;
-    mUnk_247c = v7->mUnk_15;
+    v7 = gTargetObjectParamTable.GetEntry(v6);
+    mUnk_246c = v7->mIconNumber;
+    mUnk_2470 = v7->mNameNumber;
+    mUnk_2474 = v7->mFieldMoveKind;
+    mUnk_2478 = v7->mFieldMoveLevel;
+    mUnk_247c = v7->mPokemonCount;
     mUnk_2390 = 0;
 }
 

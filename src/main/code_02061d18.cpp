@@ -452,9 +452,9 @@ s32 GetMultiQuestKind(s32 questId) {
 s32 LookupMultiPartnerPokemonId(s32 partnerIndex) {
     s32 rowCount;
 
-    rowCount = data_020bd4c0.mUnk_00.GetRowCount();
+    rowCount = gMultiPartnerTable.mUnk_00.GetRowCount();
     if (partnerIndex >= 0 && partnerIndex < rowCount) {
-        return (s16) data_020bd4c0.func_0205f578(partnerIndex)->mUnk_00;
+        return (s16) gMultiPartnerTable.GetEntry(partnerIndex)->mPokemonId;
     }
     return -1;
 }
@@ -463,9 +463,9 @@ s32 FindMultiPartnerIndex(s32 pokemonId) {
     s32 i;
     s32 rowCount;
 
-    rowCount = data_020bd4c0.mUnk_00.GetRowCount();
+    rowCount = gMultiPartnerTable.mUnk_00.GetRowCount();
     for (i = 0; i < rowCount; i++) {
-        if (pokemonId == data_020bd4c0.func_0205f578(i)->mUnk_00) {
+        if (pokemonId == gMultiPartnerTable.GetEntry(i)->mPokemonId) {
             return (s16) i;
         }
     }

@@ -1154,7 +1154,7 @@ void CSkyEnemyObject::func_ov003_02111bb8() {
 void CSkyEnemyObject::func_ov003_02111c24() {
     Vec2 p = *GetPosition();
 
-    p.mY -= (data_020bd37c.func_0205f25c(mUnk_9c6))->mUnk_4b << 0xc;
+    p.mY -= (gPokeParamTable.GetEntry(mUnk_9c6))->mBodyY << 0xc;
     data_ov003_02126550.func_ov003_02116774(mUnk_9c6, -1, 0, 0, p);
 }
 

@@ -21,15 +21,15 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-u8 data_020bd36c[4];
-UnkStruct_020bd37c data_020bd37c;
+u8 gStationedParamDataManage[4];
+PokeParamTable gPokeParamTable;
 
-void UnkStruct_020bd37c::func_0205f224() {}
+void PokeParamTable::NopPokeParamTable() {}
 
-void UnkStruct_020bd37c::func_0205f228(s32 a1) {
-    gBinaryFileLoadManage->Load(this, a1, 0, 0);
+void PokeParamTable::Load(s32 fileId) {
+    gBinaryFileLoadManage->Load(this, fileId, 0, 0);
 }
 
-Unk0205f25c *UnkStruct_020bd37c::func_0205f25c(s32 a1) {
-    return (Unk0205f25c *) mUnk_00.GetRow(a1);
+PokeParam *PokeParamTable::GetEntry(s32 pokemonId) {
+    return (PokeParam *) mUnk_00.GetRow(pokemonId);
 }

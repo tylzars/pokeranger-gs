@@ -23,7 +23,7 @@ class SoundManager;
 class CPokemonSkill;
 class CTutorialManage;
 struct Unkov002_020ea6c4;
-struct Unk0205f25c;
+struct PokeParam;
 struct Unkov002_0211e80cB;
 struct Unkov003_020ef41cB;
 struct Unkov003_020efc34B;
@@ -192,7 +192,7 @@ struct Unk020108b8 {
     /* 0240 */ u8 mUnk_240;
     /* 0241 */ u8 pad_241[0x7];
     /* 0248 */ struct Unkov003_020f1a0c *mUnk_248;
-    /* 024c */ struct Unk0205f25c *mUnk_24c;
+    /* 024c */ struct PokeParam *mUnk_24c;
     /* 0250 */ u8 pad_250[0x8];
     /* 0258 */ struct Unkov003_020f1e6c mUnk_258[1];
     /* 0262 */ u8 pad_262[0x2];
@@ -223,7 +223,7 @@ struct Unk020108b8 {
     /* 0824 */ u8 mUnk_824[0xc];
     /* 0830 */ s32 mUnk_830;
     /* 0834 */ u8 pad_834[0x4];
-    /* 0838 */ struct Unk0205f25c *mUnk_838;
+    /* 0838 */ struct PokeParam *mUnk_838;
     /* 083c */ s32 mUnk_83c;
     /* 0840 */ s32 mUnk_840;
     /* 0844 */ s32 mUnk_844;

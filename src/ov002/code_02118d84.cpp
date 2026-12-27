@@ -1061,7 +1061,7 @@ s32 func_ov002_02119d74(struct Unkov002_02119644 *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v2) {
-        v3 = (data_020bd37c.func_0205f25c(v1))->mUnk_4e << 0xc;
+        v3 = (gPokeParamTable.GetEntry(v1))->mShadowScale << 0xc;
         v4 = v3 / 0x40;
         v2->mUnk_7c4 = v4;
         v2->mUnk_7c8 = v4;
@@ -2036,7 +2036,7 @@ s32 func_ov002_0211b590(void) {
     v2 = 0;
     do {
         v3 = gSaveData
-                 .GetBrowserEntry((data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e)
+                 .GetBrowserEntry((gPokeParamTable.GetEntry((gBrowserTable.GetEntry(v2))->mPokemonId))->mBrowserNumber)
                  ->mUnk_00;
         v2++;
         if (v3 >= 3) {
@@ -2077,7 +2077,7 @@ s32 func_ov002_0211b678(void) {
     v2 = 0;
     do {
         v3 = gSaveData
-                 .GetBrowserEntry((data_020bd37c.func_0205f25c((data_020bd444.func_0205f450(v2))->mUnk_02))->mUnk_2e)
+                 .GetBrowserEntry((gPokeParamTable.GetEntry((gBrowserTable.GetEntry(v2))->mPokemonId))->mBrowserNumber)
                  ->mUnk_00;
         v2++;
         if (v3 == 6) {

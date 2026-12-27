@@ -209,11 +209,11 @@ BOOL TryIdentifyBackup(struct BackupScript *owner) {
 
 #pragma opt_common_subs reset
 void *func_020042c0(void) {
-    return &data_020bd358.mUnk_04;
+    return &gRangerNetMissionFlags.mRecordOffset;
 }
 
 void *func_020042cc(void) {
-    return data_020bd358.mUnk_00;
+    return gRangerNetMissionFlags.mBuffer;
 }
 
 void *func_020042dc(void) {

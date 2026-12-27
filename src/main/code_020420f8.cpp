@@ -1012,7 +1012,7 @@ void CCommuDataManager::ClearPlayerPokemonLists() {
 s32 CCommuDataManager::func_020443e8(s32 pokemonId) {
     s32 value;
 
-    value = (data_020bd37c.func_0205f25c(pokemonId))->mUnk_30;
+    value = (gPokeParamTable.GetEntry(pokemonId))->mFieldMoveKind;
     if (value == 9) {
         value = 5;
     }

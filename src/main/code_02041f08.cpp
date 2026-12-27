@@ -26,7 +26,7 @@ struct Unkov003_020f26f4B *CapturePokemonTable::GetEntry(s32 pokemonId) {
 CapturePokemonTable::~CapturePokemonTable() {}
 
 s32 FindPokemonSkillIndex(s32 pokemonId, s32 numberOverride) {
-    struct Unk0205f25c *pokemon;
+    struct PokeParam *pokemon;
     s32 number;
     s32 group;
     s32 key;
@@ -35,9 +35,9 @@ s32 FindPokemonSkillIndex(s32 pokemonId, s32 numberOverride) {
     s32 entryGroup;
     s32 entryKey;
 
-    pokemon = data_020bd37c.func_0205f25c(pokemonId);
-    number = pokemon->mUnk_33;
-    group = pokemon->mUnk_32;
+    pokemon = gPokeParamTable.GetEntry(pokemonId);
+    number = pokemon->mSkillNumber;
+    group = pokemon->mAssistKind;
     if (numberOverride != 0) {
         number = numberOverride;
     }

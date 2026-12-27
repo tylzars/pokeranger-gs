@@ -34,7 +34,7 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
     s32 v1;
     u16 v5;
     s32 v6;
-    Unk0205f25c *v7;
+    PokeParam *v7;
     s8 v3;
     s32 v8;
     s32 v9;
@@ -62,7 +62,7 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
             mUnk_6c = 0xf3;
             mUnk_6a = 0xe;
             mUnk_6e = 0x20;
-            v7 = data_020bd37c.func_0205f25c(0xb5);
+            v7 = gPokeParamTable.GetEntry(0xb5);
             break;
         case 1:
             gSoundManager.func_02021d3c(0xe6);
@@ -73,7 +73,7 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
             mUnk_69 = 6;
             mUnk_6c = 0xf4;
             mUnk_6a = 9;
-            v7 = data_020bd37c.func_0205f25c(0xba);
+            v7 = gPokeParamTable.GetEntry(0xba);
             break;
         case 2:
             gSoundManager.func_02021d3c(0xe8);
@@ -84,7 +84,7 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
             mUnk_69 = 0xa;
             mUnk_6c = 0xf5;
             mUnk_6a = 0x13;
-            v7 = data_020bd37c.func_0205f25c(0xbb);
+            v7 = gPokeParamTable.GetEntry(0xbb);
             break;
         case 3:
             mUnk_58 = 0x7a9;
@@ -93,10 +93,10 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
             mUnk_69 = 0x12;
             mUnk_6c = 0x17d;
             mUnk_6a = 0;
-            v7 = data_020bd37c.func_0205f25c(0xfb);
+            v7 = gPokeParamTable.GetEntry(0xfb);
             break;
     }
-    v10 = v7->mUnk_4e << 0xc;
+    v10 = v7->mShadowScale << 0xc;
     mUnk_64 = v10 / 0x40;
     param_1->func_v11(-1)->mUnk_83c = v3;
     gSaveData.GetSaveValue_inline()->mUnk_2e = v3;

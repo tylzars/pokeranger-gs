@@ -110,7 +110,7 @@ void CCapturePlayer::func_v14(CCapturePokemon *a1) {
     if (mUnk_98.mUnk_4f < v1) {
         mUnk_98.mUnk_4f = v1;
     }
-    v3 = a1->mUnk_24c->mUnk_2e;
+    v3 = a1->mUnk_24c->mBrowserNumber;
     for (s32 v2 = 0; v2 < 8; v2++) {
         if (v3 == mUnk_98.mUnk_00[v2].mX) {
             mUnk_98.mUnk_00[v2].mY++;
@@ -159,9 +159,9 @@ void CCapturePlayer::func_ov003_020e2fa4() {
         return;
     }
     v2 = mUnk_ec + mUnk_04;
-    v3 = data_020bd41c.func_0205f3c4(v1);
+    v3 = gLevelTable.GetEntry(v1);
     mUnk_130 = func_v4() - v3->mGaugeMax;
-    v4 = data_020bd41c.func_0205f3c4(v1);
+    v4 = gLevelTable.GetEntry(v1);
     v5 = v4->mPointsNeeded;
     v6 = 0;
     while (v2 >= v5) {
@@ -211,10 +211,10 @@ void CCapturePlayer::func_ov003_020e3164() {
     s32 v5;
     s32 v6;
 
-    data_020bd41c.func_0205f3c4(mUnk_08);
+    gLevelTable.GetEntry(mUnk_08);
     mUnk_08 = mUnk_10c;
     mUnk_04 = mUnk_100;
-    v1 = data_020bd41c.func_0205f3c4(mUnk_08);
+    v1 = gLevelTable.GetEntry(mUnk_08);
     if (mUnk_f8 != 0) {
         func_v5((v1->mGaugeMax + mUnk_130) & 0xff);
         v3 = func_v4();
@@ -267,7 +267,7 @@ s32 CCapturePlayer::func_ov003_020e3298() {
         return 2;
     }
     v2 = 0;
-    v3 = data_020bd41c.func_0205f3c4(v1);
+    v3 = gLevelTable.GetEntry(v1);
     if (mUnk_12c >= 0) {
         mUnk_120 = mUnk_120 + mUnk_128;
         mUnk_124 = mUnk_124 + mUnk_128;
@@ -280,7 +280,7 @@ s32 CCapturePlayer::func_ov003_020e3298() {
             v2 = 1;
             v9 = mUnk_08 + 1;
             mUnk_08 = v9;
-            v10 = data_020bd41c.func_0205f3c4(v9 & 0xff);
+            v10 = gLevelTable.GetEntry(v9 & 0xff);
             func_v5((v10->mGaugeMax + mUnk_130) & 0xff);
             v11 = func_v4();
             v12 = mUnk_44bc;

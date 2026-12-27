@@ -193,11 +193,11 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
     mUnk_04->ClearLabel(1, 9, 0);
     mUnk_04->ClearLabel(1, 32, 0);
     SaveData *p = &gSaveData;
-    UnkStruct_020bd37c *q = &data_020bd37c;
-    Unk0205f25c *r = q->func_0205f25c(p->GetMultiPartnerPokemonId());
-    s32 b = r->mUnk_32;
-    s32 c = r->mUnk_30;
-    mUnk_04->PrintLabelText(1, 2, mUnk_08->GetMessage(0x0100010c, r->mUnk_2e), 32, 4, 1, 1, 1);
+    PokeParamTable *q = &gPokeParamTable;
+    PokeParam *r = q->GetEntry(p->GetMultiPartnerPokemonId());
+    s32 b = r->mAssistKind;
+    s32 c = r->mFieldMoveKind;
+    mUnk_04->PrintLabelText(1, 2, mUnk_08->GetMessage(0x0100010c, r->mBrowserNumber), 32, 4, 1, 1, 1);
     s32 d = r->mUnk_40;
     if (d == 0xffff) {
         d = 0;
@@ -206,11 +206,11 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
     mUnk_04->ReloadObjFiles(1, mUnk_14, b * 4 + 0xe02, b * 4 + 0xe01, b * 4 + 0xe03, b * 4 + 0xe04, -2);
     mUnk_04->ReloadObjFiles(1, mUnk_1c, c * 4 + 0xe4a, c * 4 + 0xe49, c * 4 + 0xe4b, c * 4 + 0xe4c, -2);
     if (a1 != 0) {
-        Unk0205f25c *s = q->func_0205f25c(a2);
+        PokeParam *s = q->GetEntry(a2);
         s32 e = FindMultiPartnerIndex(a2);
-        s32 f = s->mUnk_32;
-        s32 g = s->mUnk_30;
-        mUnk_04->PrintLabelText(1, 3, mUnk_08->GetMessage(0x0100010c, s->mUnk_2e), 32, 0, 1, 1, 1);
+        s32 f = s->mAssistKind;
+        s32 g = s->mFieldMoveKind;
+        mUnk_04->PrintLabelText(1, 3, mUnk_08->GetMessage(0x0100010c, s->mBrowserNumber), 32, 0, 1, 1, 1);
         s32 h = s->mUnk_40;
         if (h == 0xffff) {
             h = 0;
@@ -250,15 +250,15 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
             mUnk_04->SetComponentPosition(1, 22, 157, mUnk_04->GetComponentY(1, 22));
         }
         func_ov026_020d7cb0(2, k, k);
-        struct Unkov026_020d7d48 *l = data_020bd4c0.func_0205f578(e);
+        struct MultiPartnerParam *l = gMultiPartnerTable.GetEntry(e);
         struct Unk02042074 *m = gPokemonSkillTable.GetEntry(FindPokemonSkillIndex((u16) a2, 7));
-        s32 n = l->func_ov026_020d7d48(k);
+        s32 n = l->GetThirdValue(k);
         s32 t = FX_Mul(n << 7, m->mUnk_04 << 4) >> 12;
         if (t < 0 || t >= 1000) {
             t = 999;
         }
         mUnk_30->func_ov026_020d08d0(t, 0);
-        s32 u = l->func_ov026_020d7d7c(j) * 100 / 60;
+        s32 u = l->GetSecondFrames(j) * 100 / 60;
         if (u < 0 || u >= 1000) {
             u = 999;
         }
@@ -282,7 +282,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
 void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) {
     SaveData *v1;
     s32 v2;
-    struct Unkov026_020d7d48 *v6;
+    struct MultiPartnerParam *v6;
     struct Unk02042074 *v7;
     s32 v8;
     s32 v9;
@@ -319,16 +319,16 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
         mUnk_04->SetComponentPosition(1, 0x16, 0x9d, mUnk_04->GetComponentY(1, 0x16));
     }
     func_ov026_020d7cb0(2, v1->GetMultiPartnerThirdLevel(v2), a4);
-    v6 = data_020bd4c0.func_0205f578(v2);
+    v6 = gMultiPartnerTable.GetEntry(v2);
     v7 = gPokemonSkillTable.GetEntry(FindPokemonSkillIndex((u16) a1, 7));
-    v8 = v6->func_ov026_020d7d48(a4);
+    v8 = v6->GetThirdValue(a4);
     v9 = v7->mUnk_04 << 4;
     v10 = FX_Mul(v8 << 7, v9) >> 0xc;
     if (v10 < 0 || v10 >= 0x3e8) {
         v10 = 0x3e7;
     }
     mUnk_30->func_ov026_020d08d0(v10, 0);
-    v11 = v6->func_ov026_020d7d7c(a3) * 0x64;
+    v11 = v6->GetSecondFrames(a3) * 0x64;
     v12 = v11 / 0x3c;
     if (v12 < 0 || v12 >= 0x3e8) {
         v12 = 0x3e7;
@@ -359,7 +359,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d7bb8(s32 a1) {
 s32 CMultiPlayPartnerInfo::func_ov026_020d7c08() {
     s32 v1;
     s32 v2;
-    struct Unkov026_020d7d48 *v3;
+    struct MultiPartnerParam *v3;
     struct Unk02042074 *v4;
     s32 v5;
     s32 v6;
@@ -367,9 +367,9 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7c08() {
 
     v1 = gSaveData.GetMultiPartnerPokemonId();
     v2 = FindMultiPartnerIndex(v1);
-    v3 = data_020bd4c0.func_0205f578(v2);
+    v3 = gMultiPartnerTable.GetEntry(v2);
     v4 = gPokemonSkillTable.GetEntry(FindPokemonSkillIndex((u16) v1, 7));
-    v5 = v3->func_ov026_020d7d48(gSaveData.GetMultiPartnerThirdLevel(v2)) << 7;
+    v5 = v3->GetThirdValue(gSaveData.GetMultiPartnerThirdLevel(v2)) << 7;
     v6 = v4->mUnk_04 << 4;
     v7 = FX_Mul(v5, v6) >> 0xc;
     if (v7 >= 0 && v7 < 0x3e8) {
@@ -393,30 +393,30 @@ void CMultiPlayPartnerInfo::func_ov026_020d7cb0(s32 a1, s32 a2, s32 a3) {
     }
 }
 
-s32 Unkov026_020d7d48::func_ov026_020d7d48(s32 a1) {
+s32 MultiPartnerParam::GetThirdValue(s32 a1) {
     if (a1 == 1) {
-        return mUnk_04;
+        return mThirdValueLevel1;
     }
     if (a1 == 2) {
-        return mUnk_06;
+        return mThirdValueLevel2;
     }
     if (a1 == 3) {
-        return mUnk_08;
+        return mThirdValueLevel3;
     }
-    return a1 == 4 ? mUnk_0a : mUnk_0c;
+    return a1 == 4 ? mThirdValueLevel4 : mThirdValueLevel5;
 }
 
-s32 Unkov026_020d7d48::func_ov026_020d7d7c(s32 a1) {
+s32 MultiPartnerParam::GetSecondFrames(s32 a1) {
     if (a1 == 1) {
-        return mUnk_0e;
+        return mSecondFramesLevel1;
     }
     if (a1 == 2) {
-        return mUnk_10;
+        return mSecondFramesLevel2;
     }
     if (a1 == 3) {
-        return mUnk_12;
+        return mSecondFramesLevel3;
     }
-    return a1 == 4 ? mUnk_14 : mUnk_16;
+    return a1 == 4 ? mSecondFramesLevel4 : mSecondFramesLevel5;
 }
 
 s32 CMultiPlayPartnerInfo::func_ov026_020d7db0(s32 a1) {

@@ -32,7 +32,7 @@ s32 CFieldTargetObject::func_v30(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk0205f2b4 *v4;
+    struct TargetObjectParam *v4;
     s32 v6;
     s32 v5;
     s32 v10;
@@ -55,17 +55,17 @@ s32 CFieldTargetObject::func_v30(s32 a1) {
         }
     }
     v4 = mUnk_920;
-    v5 = v4->mUnk_11 << 0xc;
-    v6 = v4->mUnk_10 << 0xc;
-    v10 = GetPosition()->mY + (v4->mUnk_0f << 0xc) - v4->mUnk_11 * 0x1000 / 2;
-    v12 = GetPosition()->mX + (mUnk_920->mUnk_0e << 0xc) - (mUnk_920->mUnk_10 << 0xc) / 2;
-    v13 = mUnk_920->mUnk_0d;
+    v5 = v4->mAreaHeight << 0xc;
+    v6 = v4->mAreaWidth << 0xc;
+    v10 = GetPosition()->mY + (v4->mAreaY << 0xc) - v4->mAreaHeight * 0x1000 / 2;
+    v12 = GetPosition()->mX + (mUnk_920->mAreaX << 0xc) - (mUnk_920->mAreaWidth << 0xc) / 2;
+    v13 = mUnk_920->mIsEllipse;
     mUnk_818.mUnk_08.mUnk_00 = v12;
     mUnk_818.mUnk_08.mUnk_04 = v10;
     mUnk_818.mUnk_08.mUnk_08 = v6;
     mUnk_818.mUnk_08.mUnk_0c = v5;
     mUnk_818.mUnk_1c = v13;
-    v14 = mUnk_920->mUnk_0d;
+    v14 = mUnk_920->mIsEllipse;
     mUnk_838.mUnk_08.mUnk_00 = v12;
     mUnk_838.mUnk_08.mUnk_04 = v10;
     mUnk_838.mUnk_08.mUnk_08 = v6;
@@ -392,13 +392,13 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
 }
 
 s32 CFieldTargetObject::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
-    struct Unk0205f2b4 *v1;
+    struct TargetObjectParam *v1;
     CFieldPokemon *v2;
-    struct Unk0205f25c *v3;
+    struct PokeParam *v3;
 
     if (a1->mUnk_1f14 == 2 && mEnabled && mUnk_858 != 2 && (v1 = mUnk_920) != 0 &&
-        (v2 = data_ov002_021261ec.mUnk_7a8) != 0 && (v3 = v2->mUnk_838) != 0 && v3->mUnk_30 == v1->mUnk_13 &&
-        v3->mUnk_31 >= v1->mUnk_14) {
+        (v2 = data_ov002_021261ec.mUnk_7a8) != 0 && (v3 = v2->mUnk_838) != 0 &&
+        v3->mFieldMoveKind == v1->mFieldMoveKind && v3->mFieldMoveLevel >= v1->mFieldMoveLevel) {
         return 1;
     }
     return 0;
@@ -519,12 +519,12 @@ void CFieldTargetObject::SetPositionAndHeight(s32 a1, s32 a2, s32 a3) {
     struct func_ov002_020eeb10_R sp0;
 
     a0->CFieldActor::SetPositionAndHeight(a1, a2, a3);
-    Unk0205f2b4 *v1 = a0->mUnk_920;
+    TargetObjectParam *v1 = a0->mUnk_920;
     v2 = 0;
     v3 = 0;
     if (v1) {
-        v2 = v1->mUnk_0e;
-        v3 = v1->mUnk_0f;
+        v2 = v1->mAreaX;
+        v3 = v1->mAreaY;
     }
     sp0 = ((struct func_ov002_020eeb10_M *) &a0->mUnk_818.mUnk_08)->r;
     func_ov002_020eeb10_inline2(a0, &sp0, v2, v3);
@@ -546,12 +546,12 @@ void CFieldTargetObject::SetPositionXY(s32 a1, s32 a2) {
     struct func_ov002_020eeb10_R sp0;
 
     a0->CFieldActor::SetPositionXY(a1, a2);
-    Unk0205f2b4 *v1 = a0->mUnk_920;
+    TargetObjectParam *v1 = a0->mUnk_920;
     v2 = 0;
     v3 = 0;
     if (v1) {
-        v2 = v1->mUnk_0e;
-        v3 = v1->mUnk_0f;
+        v2 = v1->mAreaX;
+        v3 = v1->mAreaY;
     }
     sp0 = ((struct func_ov002_020eeb10_M *) &a0->mUnk_818.mUnk_08)->r;
     func_ov002_020eeb10_inline2(a0, &sp0, v2, v3);
@@ -573,12 +573,12 @@ void CFieldTargetObject::SetPosition(struct Vec2 *a1) {
     struct func_ov002_020eeb10_R sp0;
 
     a0->CFieldActor::SetPosition(a1);
-    Unk0205f2b4 *v1 = a0->mUnk_920;
+    TargetObjectParam *v1 = a0->mUnk_920;
     v2 = 0;
     v3 = 0;
     if (v1) {
-        v2 = v1->mUnk_0e;
-        v3 = v1->mUnk_0f;
+        v2 = v1->mAreaX;
+        v3 = v1->mAreaY;
     }
     sp0 = ((struct func_ov002_020eeb10_M *) &a0->mUnk_818.mUnk_08)->r;
     func_ov002_020eeb10_inline2(a0, &sp0, v2, v3);

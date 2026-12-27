@@ -42,19 +42,19 @@ s32 gSubMapMarkerPositions[124] = {
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
 
 void PokemonDetail::ReadPokemonData() {
-    struct Unk0205f25c *pokemonRow;
+    struct PokeParam *pokemonRow;
     s32 imageIndex;
 
-    pokemonRow = data_020bd37c.func_0205f25c(mPokemonId);
-    mBrowserNumber = pokemonRow->mUnk_2e;
+    pokemonRow = gPokeParamTable.GetEntry(mPokemonId);
+    mBrowserNumber = pokemonRow->mBrowserNumber;
     imageIndex = pokemonRow->mUnk_40;
     if (imageIndex == 0xffff) {
         imageIndex = 0;
     }
     mImageIndex = imageIndex;
-    mUnk_20 = pokemonRow->mUnk_30;
-    mButtonAnim = pokemonRow->mUnk_31;
-    mUnk_2c = pokemonRow->mUnk_3e;
+    mUnk_20 = pokemonRow->mFieldMoveKind;
+    mButtonAnim = pokemonRow->mFieldMoveLevel;
+    mUnk_2c = pokemonRow->mAssistRateIndex;
     if ((u16) gSaveData.GetSceneArg(1) == 0xff00) {
         mBrowserState = gSaveData.GetSceneArg(2);
         gSaveData.SetSceneArg(1, -1);
@@ -62,9 +62,9 @@ void PokemonDetail::ReadPokemonData() {
     } else if (mPokemonId >= 0x1f4) {
         mBrowserState = 7;
     } else {
-        mBrowserState = *(u8 *) gSaveData.GetBrowserEntry(pokemonRow->mUnk_2e);
+        mBrowserState = *(u8 *) gSaveData.GetBrowserEntry(pokemonRow->mBrowserNumber);
     }
-    mUnk_28 = pokemonRow->mUnk_32;
+    mUnk_28 = pokemonRow->mAssistKind;
 }
 
 void PokemonDetail::InitTextBoxes() {

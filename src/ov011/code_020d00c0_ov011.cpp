@@ -185,11 +185,11 @@ void CSubMap001Scene::LoadResource() {
     if (mUnk_2454 == 0) {
         mUnk_2494.Init(0);
     } else {
-        data_020bd444.func_0205f40c();
+        gBrowserTable.NopBrowserTable();
         if (gSaveData.GetSaveValue(37) == 1) {
-            data_020bd444.func_0205f41c(0x9b6);
+            gBrowserTable.Load(0x9b6);
         } else {
-            data_020bd444.func_0205f41c(0x9b5);
+            gBrowserTable.Load(0x9b5);
         }
         v1->FindOrLoad(0x10000e4);
         v1->FindOrLoad(0x100010c);
@@ -204,15 +204,15 @@ void CSubMap001Scene::LoadResource() {
         mUnk_2534.ReloadPokemon();
         s32 v13;
         s32 v14;
-        s32 v12 = data_020bd444.mUnk_00.GetRowCount();
+        s32 v12 = gBrowserTable.mUnk_00.GetRowCount();
         v13 = 0;
         for (v14 = 0; v14 < v12; v14++) {
-            if (v11 == data_020bd444.func_0205f450(v14)->mUnk_02) {
+            if (v11 == gBrowserTable.GetEntry(v14)->mPokemonId) {
                 v13 = v14;
                 break;
             }
         }
-        u64 v15 = data_020bd444.func_0205f450(v13)->mUnk_08;
+        u64 v15 = gBrowserTable.GetEntry(v13)->mMapBits;
         if ((v15 & 0x1) && mUnk_23c8[0] != 0) {
             mUnk_14.SetButtonAnimation(0, 9, 7);
             mUnk_2458[0]++;
@@ -295,7 +295,7 @@ void CSubMap001Scene::ReleaseResource() {
     if (mUnk_2454 == 0) {
         return;
     }
-    data_020bd444.func_0205f410();
+    gBrowserTable.Unload();
 }
 
 s32 CSubMap001Scene::func_v2() {

@@ -26,8 +26,8 @@ struct Unk02010a20V;
 struct Unk02010a20W;
 struct Unk02010a20Y;
 struct Unk020114d4;
-struct Unk0205f25c;
-struct Unk0205f2b4;
+struct PokeParam;
+struct TargetObjectParam;
 
 struct ActorCellBank {
     CActorDLCell *func_ov003_0210a200_inline(s32 a1) {

@@ -24,5 +24,5 @@ struct Unk020136c4 {
     /* 8 */ u16 *mCharTransfers;
 };
 
-struct Unk0205f25c;
-struct Unk0205f2b4;
+struct PokeParam;
+struct TargetObjectParam;

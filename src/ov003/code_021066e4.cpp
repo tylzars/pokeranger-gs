@@ -421,7 +421,8 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
         case 18:
             if (mUnk_1c == 60) {
                 gSoundManager.StartStreamTwin(
-                    data_020bd37c.func_0205f25c(data_ov003_02126550.mUnk_14[0].mUnk_08[0].mDirectionKind)->mUnk_2e, 64);
+                    gPokeParamTable.GetEntry(data_ov003_02126550.mUnk_14[0].mUnk_08[0].mDirectionKind)->mBrowserNumber,
+                    64);
             }
             if (mUnk_1c >= 120) {
                 a->mUnk_cfc.func_ov003_02101e2c(31, 0, 16, 0x10000);
@@ -479,7 +480,7 @@ void CSkyCaptureBeforeState::func_ov003_021075b4() {
     const char *v6;
     char b12[128];
 
-    v2 = data_020bd37c.func_0205f25c(v1->mUnk_14[0].mUnk_08[0].mDirectionKind)->mUnk_2e;
+    v2 = gPokeParamTable.GetEntry(v1->mUnk_14[0].mUnk_08[0].mDirectionKind)->mBrowserNumber;
     v3 = &gMessageFiles;
     v4 = v3->GetMessage(0x1000000, v1->mUnk_08);
     if (v1->mUnk_14[0].mUnk_00 > 1) {

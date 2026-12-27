@@ -104,22 +104,22 @@ void UnkStruct_ov003_020d9b80::func_ov003_020d9b80() {
         if (mPokemonIds[i] < 0) {
             break;
         }
-        struct Unk0205f25c *v5 = data_020bd37c.func_0205f25c(mPokemonIds[i]);
-        mBrowserNumbers[i] = v5->mUnk_2e;
-        mIconIndices[i] = v5->mUnk_3c;
-        mUnk_64[i] = v5->mUnk_30;
-        mRowAnims[i] = v5->mUnk_31;
-        mUnk_a4[i] = v5->mUnk_32;
+        struct PokeParam *v5 = gPokeParamTable.GetEntry(mPokemonIds[i]);
+        mBrowserNumbers[i] = v5->mBrowserNumber;
+        mIconIndices[i] = v5->mIconNumber;
+        mUnk_64[i] = v5->mFieldMoveKind;
+        mRowAnims[i] = v5->mFieldMoveLevel;
+        mUnk_a4[i] = v5->mAssistKind;
         mPokemonCount++;
     }
     mPokemonIds[mPokemonCount] = x->mPokemonId;
     if (mPokemonIds[mPokemonCount] >= 0) {
-        struct Unk0205f25c *v8 = data_020bd37c.func_0205f25c(mPokemonIds[mPokemonCount]);
-        mBrowserNumbers[mPokemonCount] = v8->mUnk_2e;
-        mIconIndices[mPokemonCount] = v8->mUnk_3c;
-        mUnk_64[mPokemonCount] = v8->mUnk_30;
-        mRowAnims[mPokemonCount] = v8->mUnk_31;
-        mUnk_a4[mPokemonCount] = v8->mUnk_32;
+        struct PokeParam *v8 = gPokeParamTable.GetEntry(mPokemonIds[mPokemonCount]);
+        mBrowserNumbers[mPokemonCount] = v8->mBrowserNumber;
+        mIconIndices[mPokemonCount] = v8->mIconNumber;
+        mUnk_64[mPokemonCount] = v8->mFieldMoveKind;
+        mRowAnims[mPokemonCount] = v8->mFieldMoveLevel;
+        mUnk_a4[mPokemonCount] = v8->mAssistKind;
         mPokemonCount++;
     }
     mUnk_14c = gMessageFiles.FindOrLoad(0x10000e4);

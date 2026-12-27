@@ -119,7 +119,7 @@ void CCommuPokemon::func_v56(s32 a1) {
 }
 
 void CCommuPokemon::func_v58(Vec2 *a1) {
-    func_v5(8 << mUnk_838->mUnk_24, 0);
+    func_v5(8 << mUnk_838->mMainAnim, 0);
     CFieldWildPokemon::func_v58(a1);
     mUnk_1024 = 0x86;
 }
@@ -132,7 +132,7 @@ void CCommuPokemon::func_v52(s32 a1) {
 }
 
 void CCommuPokemon::func_v55(Vec2 *a1) {
-    func_v5(8 << mUnk_838->mUnk_24, 0);
+    func_v5(8 << mUnk_838->mMainAnim, 0);
     CFieldWildPokemon::func_v55(a1);
     mUnk_1024 = 0x8b;
 }

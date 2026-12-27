@@ -176,16 +176,16 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
         for (v3 = 0; v3 < func_ov026_020d1f34(&v6); v3++) {
             s32 v10;
             s32 v11;
-            Unk0205f25c *v12;
+            PokeParam *v12;
             s32 v13;
             s32 v14;
 
             v10 = func_ov026_020d1f3c(&v6, v3);
             v11 = FindMultiPartnerIndex(v10);
-            v12 = data_020bd37c.func_0205f25c(v10);
-            v13 = v12->mUnk_3c << 2;
+            v12 = gPokeParamTable.GetEntry(v10);
+            v13 = v12->mIconNumber << 2;
             mUnk_04->ReloadObjFiles(1, mUnk_70[v4], v13 + 0xe7a, v13 + 0xe79, v13 + 0xe7b, v13 + 0xe7c, 1);
-            v14 = v12->mUnk_32 << 2;
+            v14 = v12->mAssistKind << 2;
             mUnk_04->ReloadObjFiles(1, mUnk_90[v4], v14 + 0xe02, v14 + 0xe01, v14 + 0xe03, v14 + 0xe04, -2);
             mUnk_04->SetExtObjVisible(1, v4 + 4, 1);
             mUnk_04->SetComponentPosition(1, v4 + 4, v1, v2);

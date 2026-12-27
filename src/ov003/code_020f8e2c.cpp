@@ -86,7 +86,7 @@
 #include "main/code_0206149c.h"
 #include "g3_inlines.h"
 
-struct Unk0205f25c;
+struct PokeParam;
 
 Unkov003_020f8eacT::Unkov003_020f8eacT() {}
 
@@ -455,7 +455,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     a->InitBoxes(1);
     a->InitBox(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
     b = data_ov003_0211e22c;
-    c = data_020bd37c.func_0205f25c((b->GetActor(0))->mUnk_1e6)->mUnk_2e;
+    c = gPokeParamTable.GetEntry((b->GetActor(0))->mUnk_1e6)->mBrowserNumber;
     g = &gMessageFiles;
     h = &gCaptureData.mSetup;
     d = g->GetMessage(0x1000000, h->mMessageIndex);
@@ -575,7 +575,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
         for (; i < d; i++) {
             CCapturePokemon *e = c->GetActor(i);
             Unkov003_020f26f4B *f = e->mUnk_248;
-            Unk0205f25c *g = e->mUnk_24c;
+            PokeParam *g = e->mUnk_24c;
             CActor *k;
             s32 h;
 
@@ -594,7 +594,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
             func_ov003_020f9fd4_inline(i + 12)->func_v5(1, 1);
             k = func_ov003_020f9fd4_inline(i + 12);
             k->SetPosition(func_ov003_020f9fd4_inline(i + 4)->GetPosition());
-            h = (g->mUnk_4e << 12) >> 6;
+            h = (g->mShadowScale << 12) >> 6;
             h = MUL_FIXED12_ROUNDED(
                 h, (s32) (((s64) (0x60000 - func_ov003_020f9fd4_inline3(func_ov003_020f9fd4_inline(i + 4))) << 12) /
                           0x60000));

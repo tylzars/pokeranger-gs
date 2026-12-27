@@ -93,7 +93,7 @@ CFieldTargetClearState::CFieldTargetClearState()
 
 void CFieldTargetClearState::func_v0(CFieldContext *a1) {
     func_ov002_020dd878();
-    data_020bd2c4.LoadTargetClearSkillTable();
+    gPokemonSkillDataTables.LoadTargetClearSkillTable();
     mUnk_7a8 = a1->mUnk_1f20;
     mUnk_574 = 0;
     a1->mUnk_1df8 = this;
@@ -318,7 +318,7 @@ void CFieldTargetClearState::func_v4(CFieldContext *a1) {
     mUnk_7b0.func_ov002_020d3f64();
     gEnvEffectManage.mCache.mUsedActorCount = 0;
     gEnvEffectManage.mCache.mActorManage.RemoveAllActors();
-    data_020bd2c4.ReleaseExtraSkillTable();
+    gPokemonSkillDataTables.ReleaseExtraSkillTable();
     mUnk_2e4.Unload();
 }
 
@@ -442,7 +442,7 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
         case 3:
             v2 = mUnk_2d8;
             v3 = gBinaryFileLoadManage;
-            v4 = mUnk_7ac->mUnk_920->mUnk_13;
+            v4 = mUnk_7ac->mUnk_920->mFieldMoveKind;
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
                     v5 = data_ov002_0211fa60[v2].mUnk_02;
@@ -566,7 +566,7 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
         case 14:
             v2 = mUnk_2d8;
             v3 = gBinaryFileLoadManage;
-            v4 = mUnk_7ac->mUnk_920->mUnk_13;
+            v4 = mUnk_7ac->mUnk_920->mFieldMoveKind;
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
                     v5 = data_ov002_0211fa60[v2].mUnk_02;
@@ -691,14 +691,14 @@ s32 CFieldTargetClearState::func_ov002_020dcee0(CFieldContext *a1) {
             v6 = mUnk_78[v1];
             v4->SetPosition(v6->GetPosition());
             v4->SetFacingAngle(mUnk_78[v1]->mFacingAngle);
-            v4->mHeightMotion.mBaseHeight = mUnk_78[v1]->mUnk_838->mUnk_53 << 0xc;
+            v4->mHeightMotion.mBaseHeight = mUnk_78[v1]->mUnk_838->mBaseHeight << 0xc;
             v4->Disable();
             mUnk_29c[v1] = v4;
             mUnk_2e0 = v2;
             mUnk_298 = mUnk_298 + 1;
         } else if (mUnk_2e0 == 0) {
-            mUnk_08.func_ov002_020f6258(&a1->mUnk_1ea4, mUnk_78[v1]->mUnk_838->mUnk_00 + 0x6b7, 0x38, 0xc, 0, 0, 0, 0,
-                                        0, 0);
+            mUnk_08.func_ov002_020f6258(&a1->mUnk_1ea4, mUnk_78[v1]->mUnk_838->mActorNumber + 0x6b7, 0x38, 0xc, 0, 0, 0,
+                                        0, 0, 0);
             mUnk_2e0 = 1;
         }
     }
@@ -713,8 +713,8 @@ void CFieldTargetClearState::func_ov002_020dd0b8(CFieldContext *a1) {
 void CFieldTargetClearState::func_v0(s32 a1, void *a2) {
     BOOL v4;
     s32 v9;
-    struct Unk0205f2b4 *v2;
-    struct Unk0205f25c *v3;
+    struct TargetObjectParam *v2;
+    struct PokeParam *v3;
 
     switch (a1) {
         case 2:
@@ -737,26 +737,26 @@ void CFieldTargetClearState::func_v0(s32 a1, void *a2) {
             }
             v3 = mUnk_7a8->mUnk_838;
             v2 = ((CFieldTargetObject *) a2)->mUnk_920;
-            if (v3->mUnk_30 != v2->mUnk_13) {
+            if (v3->mFieldMoveKind != v2->mFieldMoveKind) {
                 return;
             }
-            if (v3->mUnk_31 < v2->mUnk_14) {
+            if (v3->mFieldMoveLevel < v2->mFieldMoveLevel) {
                 return;
             }
             mUnk_7ac = (CFieldTargetObject *) a2;
             mUnk_580 = 1;
             mUnk_578 = 1;
             v4 = 0;
-            if (mUnk_7ac->mUnk_920->mUnk_15 > 1) {
+            if (mUnk_7ac->mUnk_920->mPokemonCount > 1) {
                 mUnk_7a8->mUnk_1d8.Show(6);
                 mUnk_7a8->func_ov002_020f7764(0x21f, -1);
                 mUnk_7ac->func_ov002_020f7764(0x7fca, -1);
                 mUnk_78[mUnk_74] = mUnk_7a8;
-                mUnk_98[mUnk_74] = mUnk_7a8->mUnk_838->mUnk_56;
+                mUnk_98[mUnk_74] = mUnk_7a8->mUnk_838->mFieldMoveSkillId;
                 mUnk_74++;
                 mUnk_54 = 1;
                 mUnk_5c = 0;
-                if (mUnk_74 >= mUnk_7ac->mUnk_920->mUnk_15) {
+                if (mUnk_74 >= mUnk_7ac->mUnk_920->mPokemonCount) {
                     v4 = 1;
                 } else {
                     mUnk_7a8 = 0;
@@ -765,7 +765,7 @@ void CFieldTargetClearState::func_v0(s32 a1, void *a2) {
                 }
             } else if (mUnk_74 == 0) {
                 mUnk_78[mUnk_74] = mUnk_7a8;
-                mUnk_98[mUnk_74] = mUnk_7a8->mUnk_838->mUnk_56;
+                mUnk_98[mUnk_74] = mUnk_7a8->mUnk_838->mFieldMoveSkillId;
                 mUnk_74++;
                 mUnk_54 = 0;
                 v4 = 1;
@@ -1161,7 +1161,7 @@ void CFieldTargetClearState::func_ov002_020ddbd0(s32 a1, s32 a2) {
     }
     v7->mUnk_38 = 1;
     v7->mUnk_3c = v7->mUnk_3e[v8];
-    v1->StartMoveBySpeed(&v5, v1->mUnk_838->mUnk_08);
+    v1->StartMoveBySpeed(&v5, v1->mUnk_838->mTargetClearSpeed);
     v1->func_v5(2, 0);
 }
 
@@ -1370,7 +1370,7 @@ s32 CFieldTargetClearState::func_ov002_020de3a8() {
     v1 = mUnk_7ac;
     result = 0;
     if (v1) {
-        result = data_020bd3a4.func_0205f2b4(v1->mUnk_870)->mUnk_06;
+        result = gTargetObjectParamTable.GetEntry(v1->mUnk_870)->mNameNumber;
     }
     return result;
 }
@@ -1437,7 +1437,7 @@ s32 CFieldTargetClearState::func_ov002_020de514(CFieldPokemon *a1) {
 
     v1 = 0;
     if (a1) {
-        v1 = a1->mUnk_838->mUnk_2e;
+        v1 = a1->mUnk_838->mBrowserNumber;
     }
     return v1;
 }
@@ -1518,7 +1518,7 @@ void CFieldTargetClearState::func_ov002_020de71c() {
     } else {
         mUnk_7ac->func_v35(-1);
     }
-    v4 = mUnk_7ac->mUnk_920->mUnk_13;
+    v4 = mUnk_7ac->mUnk_920->mFieldMoveKind;
     for (v5 = 0; v5 < 0xa; v5++) {
         if (v4 == data_ov002_0211fa60[v5].mUnk_00) {
             v6 = data_ov002_0211fa60[v5].mUnk_02;
@@ -2035,7 +2035,7 @@ void CFieldTargetClearState::func_ov002_020df450(s32 a1, struct Vec2 *a2) {
     Unkov002_020ddbd0V_2 *sub = &mUnk_350;
 
     if (sub->mUnk_f0[a1].mUnk_0c < sub->mUnk_f0[a1].mUnk_0d) {
-        u8 id = mUnk_7ac->mUnk_920->mUnk_13;
+        u8 id = mUnk_7ac->mUnk_920->mFieldMoveKind;
         s32 i;
         for (i = 0; i < 6; i++) {
             if (id == data_ov002_0211fa48[i].mUnk_00) {

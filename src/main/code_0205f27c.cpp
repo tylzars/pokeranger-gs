@@ -21,14 +21,14 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205f000.h"
 
-UnkStruct_020bd3a4 data_020bd3a4;
+TargetObjectParamTable gTargetObjectParamTable;
 
-void UnkStruct_020bd3a4::func_0205f27c() {}
+void TargetObjectParamTable::NopTargetObjectParamTable() {}
 
-void UnkStruct_020bd3a4::func_0205f280(s32 a1) {
-    gBinaryFileLoadManage->Load(this, a1, 0, 0);
+void TargetObjectParamTable::Load(s32 fileId) {
+    gBinaryFileLoadManage->Load(this, fileId, 0, 0);
 }
 
-struct Unk0205f2b4 *UnkStruct_020bd3a4::func_0205f2b4(s32 a1) {
-    return (struct Unk0205f2b4 *) mUnk_00.GetRow(a1);
+struct TargetObjectParam *TargetObjectParamTable::GetEntry(s32 index) {
+    return (struct TargetObjectParam *) mUnk_00.GetRow(index);
 }

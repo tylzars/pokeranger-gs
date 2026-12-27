@@ -754,8 +754,8 @@ s32 SaveData::SetCustomUpgradeLevel(s32 upgrade, s32 level) {
 s32 SaveData::GetGaugeMax() {
     s32 base;
 
-    base = data_020bd41c.func_0205f3c4((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff)
-               ->mGaugeMax;
+    base =
+        gLevelTable.GetEntry((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff)->mGaugeMax;
     return base + GetSaveValue_inline7()->mUnk_40[0] * 5;
 }
 
@@ -766,8 +766,7 @@ s32 SaveData::GetSecondGaugeMax() {
 s32 SaveData::func_0205d804() {
     s32 base;
 
-    base = data_020bd41c.func_0205f3c4((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff)
-               ->mUnk_06;
+    base = gLevelTable.GetEntry((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff)->mUnk_06;
     return base + GetSaveValue_inline7()->mUnk_40[1] * 5;
 }
 
@@ -776,14 +775,14 @@ s32 SaveData::func_0205d860() {
 }
 
 s32 SaveData::GetLevelPointsNeeded() {
-    return data_020bd41c.func_0205f3c4((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff)
+    return gLevelTable.GetEntry((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff)
         ->mPointsNeeded;
 }
 
 s32 SaveData::GetLevelPointsRemaining() {
     struct LevelRow *row;
 
-    row = data_020bd41c.func_0205f3c4((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff);
+    row = gLevelTable.GetEntry((GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) & 0xff);
     if ((u8) (GetSaveValue_inline7()->mUnk_3c ^ GetSaveValue_inline7()->mUnk_1dee) >= 0x63) {
         return 0;
     }

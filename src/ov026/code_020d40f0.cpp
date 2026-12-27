@@ -561,7 +561,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d54d0(s32 a1) {
     s32 v4;
     s32 v8;
     s32 v9;
-    Unk0205f25c *v10;
+    PokeParam *v10;
     s32 v18;
 
     v1 = this;
@@ -575,9 +575,9 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d54d0(s32 a1) {
         struct UnkU16x3 *v7 = (struct UnkU16x3 *) data_ov026_020e6d70.func_ov026_020da454(v4);
         v8 = (a1 != -1 && v1->mUnk_2400 == 1) ? v7->mUnk_02 : v7->mUnk_00;
         v9 = FindMultiPartnerIndex(v8);
-        v10 = data_020bd37c.func_0205f25c(v8);
-        v18 = (a1 == -1 || (v1->mUnk_2400 == 1 && a1 == v7->mUnk_04) || (v1->mUnk_2400 == 3 && a1 == v10->mUnk_32) ||
-               (v1->mUnk_2400 == 2 && a1 + 1 == v10->mUnk_30))
+        v10 = gPokeParamTable.GetEntry(v8);
+        v18 = (a1 == -1 || (v1->mUnk_2400 == 1 && a1 == v7->mUnk_04) ||
+               (v1->mUnk_2400 == 3 && a1 == v10->mAssistKind) || (v1->mUnk_2400 == 2 && a1 + 1 == v10->mFieldMoveKind))
                   ? 1
                   : 0;
         if (gSaveData.IsMultiPartnerUnlocked(v9) != 0) {
@@ -647,8 +647,8 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
         mUnk_10.PrintLabelText(0, 5, sp14, 5, v7, 1, 0, 0);
         if (v1->IsMultiPartnerUnlocked(v3) != 0) {
             mUnk_10.PrintLabelText(
-                0, 6, (mUnk_2398->GetMessage(0x100010c, data_020bd37c.func_0205f25c(mUnk_23e0[a2])->mUnk_2e)), 0, v7, 1,
-                0, 1);
+                0, 6, (mUnk_2398->GetMessage(0x100010c, gPokeParamTable.GetEntry(mUnk_23e0[a2])->mBrowserNumber)), 0,
+                v7, 1, 0, 1);
         } else {
             mUnk_10.PrintLabelText(0, 6, mUnk_2398->GetMessage(0x100010c, 0), 0, v7, 1, 0, 0);
         }

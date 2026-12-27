@@ -149,7 +149,7 @@ void CMultiPlayToFieldScene::LoadResource() {
             if (v10->mPartnerPokemonIds[i] < 0) {
                 break;
             }
-            v1->SetMultiPartnerUnlocked(data_020bd4c0.func_0205f584(v10->mPartnerPokemonIds[i]), 1);
+            v1->SetMultiPartnerUnlocked(gMultiPartnerTable.FindIndex(v10->mPartnerPokemonIds[i]), 1);
         }
         s32 v12 = func_ov029_020d00c0_inline4();
         v12 += v10->mPoints;
@@ -158,11 +158,11 @@ void CMultiPlayToFieldScene::LoadResource() {
         s32 v6 = v4->mUnk_1af4 ^ v4->mUnk_1dbc;
         v6 += v10->mPoints;
         s32 v5 = v4->mUnk_1af8 ^ v4->mUnk_1db8;
-        Unk0205f634 *v7 = data_020bd4e8.func_0205f634(v5);
+        Unk0205f634 *v7 = gMultiPlayLevelTable.GetEntry(v5);
         while (v7 != NULL && v7->mUnk_00 > 0 && v6 >= v7->mUnk_00) {
             v6 -= v7->mUnk_00;
             v5++;
-            v7 = data_020bd4e8.func_0205f634(v5);
+            v7 = gMultiPlayLevelTable.GetEntry(v5);
         }
         if (v7->mUnk_00 <= 0) {
             v6 = 0;
@@ -198,19 +198,19 @@ void CMultiPlayToFieldScene::LoadResource() {
             if (v10->mQuestId == 24 && v10->mIsParent != 0) {
                 switch (v10->mQuestState) {
                     case 3:
-                        data_020bd358.func_0205ec58(3, 1);
+                        gRangerNetMissionFlags.SetHasResult(3, 1);
                         break;
                     case 4:
-                        data_020bd358.func_0205ec58(4, 1);
+                        gRangerNetMissionFlags.SetHasResult(4, 1);
                         break;
                     case 5:
-                        data_020bd358.func_0205ec58(5, 1);
+                        gRangerNetMissionFlags.SetHasResult(5, 1);
                         break;
                     case 6:
-                        data_020bd358.func_0205ec58(6, 1);
+                        gRangerNetMissionFlags.SetHasResult(6, 1);
                         break;
                 }
-                data_020bd358.func_0205efd8(6, 1);
+                gRangerNetMissionFlags.SetCompleted(6, 1);
             }
         }
     }
