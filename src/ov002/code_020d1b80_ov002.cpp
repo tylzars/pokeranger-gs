@@ -352,11 +352,11 @@ Unk0203f4a8 *CFieldContext::func_v31() {
 }
 
 static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
-    struct Unkov002_020d31d4B *p;
+    Unk020bd32cA *p;
 
-    p = (struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04];
-    p->mUnk_24 = a0.mUnk_00;
-    p->mUnk_28 = a0.mUnk_04;
+    p = data_020bd32c.func_0205c3a4_inline();
+    p->mUnk_24.mUnk_00 = a0.mUnk_00;
+    p->mUnk_24.mUnk_04 = a0.mUnk_04;
 }
 
 void CFieldScene::InitData(s32 a1, s32 a2) {
@@ -449,11 +449,11 @@ s32 CFieldScene::func_v2() {
 }
 
 static inline void func_ov002_020d31d4_inline(struct Unk020031ac a0) {
-    struct Unkov002_020d31d4B *p;
+    Unk020bd32cA *p;
 
-    p = (struct Unkov002_020d31d4B *) &data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04];
-    p->mUnk_24 = a0.mUnk_00;
-    p->mUnk_28 = a0.mUnk_04;
+    p = data_020bd32c.func_0205c3a4_inline();
+    p->mUnk_24.mUnk_00 = a0.mUnk_00;
+    p->mUnk_24.mUnk_04 = a0.mUnk_04;
 }
 
 s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, CCommuDataManager *a2) {

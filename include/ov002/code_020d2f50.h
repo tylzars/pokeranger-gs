@@ -274,15 +274,6 @@ struct Unk0203fdd8 {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unkov002_020d31d4B {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 pad_2e[0x1];
-    /* 2f */ u8 mUnk_2f;
-};
-
 struct Unkov002_020d31d4C {
     /* 000 */ s32 *mUnk_00;
     /* 004 */ s32 mUnk_04;

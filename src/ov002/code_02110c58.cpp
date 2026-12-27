@@ -45,36 +45,6 @@ void CCommuFieldMapJumpState::func_v0(CFieldContext *a1) {
     a1->mUnk_1f64 = 0xcbaff;
 }
 
-struct Unkov002_0210ec20 {
-    /* 000 */ u8 pad_00[0xe6c];
-    /* e6c */ u8 mUnk_e6c[0xac];
-    /* f18 */ s32 mUnk_f18;
-    /* f1c */ s32 mUnk_f1c;
-    /* f20 */ u8 pad_f20[0x10];
-    /* f30 */ s32 mUnk_f30;
-};
-
-struct Unkov002_0210dc4c {
-    /* 0000 */ struct Unkov002_02110c74B *mUnk_00;
-    /* 0004 */ u8 pad_04[0xac];
-    /* 00b0 */ u8 mUnk_b0[0xf50];
-    /* 1000 */ struct Unkov002_0210ec20 mUnk_1000;
-    /* 1f34 */ s32 mUnk_1f34;
-    /* 1f38 */ u8 pad_1f38[0x4];
-    /* 1f3c */ struct Unkov002_020ed510 *mUnk_1f3c;
-    /* 1f40 */ u8 pad_1f40[0x28];
-    /* 1f68 */ u16 mUnk_1f68;
-    /* 1f6a */ s16 mUnk_1f6a;
-    /* 1f6c */ u8 pad_1f6c[0x8];
-    /* 1f74 */ struct Unk0203fdd8 mUnk_1f74;
-    /* 1f80 */ u8 pad_1f80[0x3fc];
-    /* 237c */ s32 mUnk_237c;
-    /* 2380 */ u8 pad_2380[0x20];
-    /* 23a0 */ s32 mUnk_23a0;
-    /* 23a4 */ u8 pad_23a4[0x90];
-    /* 2434 */ s32 mUnk_2434;
-};
-
 struct Unkov002_02110c74B {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ s32 (*mUnk_1c)(...);
@@ -118,7 +88,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             v6 = (v1->func_v11());
             v1->mUnk_b0.mUnk_14 = v6->mUnk_00;
             v1->mUnk_b0.mUnk_18 = v6->mUnk_04;
-            v7 = (CCommuFieldUpper *) ((struct Unkov002_0210dc4c *) a1)->mUnk_2434;
+            v7 = (CCommuFieldUpper *) ((CCommuContext *) a1)->mUnk_2434;
             if (v7 != 0) {
                 v7->func_0204c1c8();
                 v8 = (int *) (v1->func_v11());
@@ -146,8 +116,8 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             }
             break;
         case 5:
-            ((struct Unkov002_0210dc4c *) a1)->mUnk_1000.mUnk_f18 = 1;
-            ((struct Unkov002_0210dc4c *) a1)->mUnk_1000.mUnk_f1c = 0;
+            a1->mUnk_1f18 = 1;
+            a1->mUnk_1f1c = 0;
             break;
     }
 }
