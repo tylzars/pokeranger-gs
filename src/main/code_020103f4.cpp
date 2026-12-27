@@ -206,7 +206,7 @@ void CActor::func_v3() {
                     v16 = v3->mUnk_00;
                     v17 = v15->mUnk_20;
                     v18 = (v17 && v16 < v15->mUnk_0c) ? v17[v16].mUnk_00 : 0;
-                    if (mUnk_148.func_020114b8(v6, (struct Unk020136c4B *) v18) != 0) {
+                    if (mUnk_148.func_020114b8(v6, (CTextureBase *) v18) != 0) {
                         mUnk_18 = v4;
                     }
                 } else {
@@ -599,7 +599,7 @@ void CActor::CDrawImp::func_02011480() {
     mUnk_89 = 0;
 }
 
-s32 CActor::CDrawImp::func_020114b8(void *a1, struct Unk020136c4B *a2) {
+s32 CActor::CDrawImp::func_020114b8(void *a1, CTextureBase *a2) {
     return ((struct Unk020136c4 *) a1)->func_020136c4(a2, (struct Unk0200beb4 *) mUnk_34);
 }
 

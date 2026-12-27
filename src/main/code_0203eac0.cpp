@@ -1,4 +1,5 @@
 #include "main/code_02010668.h"
+#include "main/code_0200b4c0.h"
 #include "unk_plain_types.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02000b98.h"
@@ -163,16 +164,9 @@ s32 CFieldCaptureLine::func_v2(s32 a1, struct Unk020031ac *a2) {
     return v1;
 }
 
-struct Unk0203ed84B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ u32 mUnk_0c;
-};
-
-static inline struct Unk0203ed84B *func_0203ed84_inline(struct Unk02010668 *a0, u32 a1) {
+static inline CTextureBase *func_0203ed84_inline(struct Unk02010668 *a0, u32 a1) {
     if (a0->mUnk_20 != 0 && a1 < a0->mUnk_0c) {
-        return (struct Unk0203ed84B *) a0->mUnk_20[a1].mUnk_00;
+        return (CTextureBase *) a0->mUnk_20[a1].mUnk_00;
     }
     return 0;
 }
@@ -191,7 +185,7 @@ static inline void func_0203ed84_inline6(s16 a0, s16 a1) {
 
 void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
     struct Unk020031ac v1[256];
-    struct Unk0203ed84B *v3;
+    CTextureBase *v3;
     u32 v4;
     u16 v5;
     s32 v6;

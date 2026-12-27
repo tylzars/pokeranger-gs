@@ -9,6 +9,8 @@
 #include "main/code_02012314.h"
 #include "code_02072fbc.h"
 
+class CTextureBase;
+
 struct Unk01ff8050B;
 struct Unk02010a20T;
 struct Unk02056c88Y {
@@ -78,7 +80,7 @@ public:
         }
         void func_02011414(u32 a1, s32 a2);
         void func_02011480();
-        s32 func_020114b8(void *a1, struct Unk020136c4B *a2);
+        s32 func_020114b8(void *a1, CTextureBase *a2);
         void func_020114d4(s32 a1, s32 a2, s32 a3, s32 a4);
         void func_02011514(s32 a1);
         void func_02011524();

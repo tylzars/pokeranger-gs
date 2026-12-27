@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "main/code_0200b4c0.h"
 #include "ov003/code_02109db8.h"
 #include "main/code_02000b98.h"
 #include "main/code_0200910c.h"
@@ -131,7 +132,7 @@ void CSkyActor::func_v3() {
     }
     if (b != mUnk_18) {
         if (c->func_ov003_0210a200_inline()) {
-            if (mUnk_148.func_020114b8(c, (Unk020136c4B *) mUnk_1c->func_ov003_0210a200_inline(a->mUnk_00))) {
+            if (mUnk_148.func_020114b8(c, (CTextureBase *) mUnk_1c->func_ov003_0210a200_inline(a->mUnk_00))) {
                 mUnk_18 = b;
             }
         } else {

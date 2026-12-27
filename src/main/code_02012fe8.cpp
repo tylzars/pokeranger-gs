@@ -38,7 +38,7 @@ struct Unk02013018S {
 };
 
 union Unk02013018R {
-    /* 00 */ struct UnkU16x3 a;
+    /* 00 */ NNSG2dCellOAMAttrData a;
     /* 00 */ struct Unk02013018S b;
     /* 00 */ u32 c;
 };
@@ -108,9 +108,9 @@ static inline void func_02013018_inline6(struct CommandListWriter *a0) {
     }
 }
 
-s32 Unk02013018Y::func_02013018(struct Unk02013018X *a1, struct Unkov002_02113460Y *a2, struct Unk0200cdd8 *a3, s32 a4,
+s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct Unkov002_02113460Y *a2, struct Unk0200cdd8 *a3, s32 a4,
                                 s32 *a5) {
-    if (this != NULL && a3 != NULL) {
+    if (a0 != NULL && a3 != NULL) {
         a3->func_0200cdd8();
         if (a1 == NULL) {
             AddCommandListTexImage(a3, 0, 0, 0, 0, 0, 0, 1, 0);
@@ -126,10 +126,10 @@ s32 Unk02013018Y::func_02013018(struct Unk02013018X *a1, struct Unkov002_0211346
         s32 py = 0;
         u32 offset = 0;
 
-        for (u16 i = 0; i < mUnk_00; i++) {
+        for (u16 i = 0; i < a0->mNumOAMAttrs; i++) {
             union Unk02013018R oam;
 
-            oam.a = mUnk_04[i];
+            oam.a = a0->mPOamAttrArray[i];
 
             s32 s0 = 0;
             s32 t0 = 0;
@@ -172,7 +172,7 @@ s32 Unk02013018Y::func_02013018(struct Unk02013018X *a1, struct Unkov002_0211346
                 AddCommandListTexImage(a3, a1->mUnk_04, 0, func_02013018_inline5(w), func_02013018_inline5(h), 0, 0, 1,
                                        addr);
                 if (a2 != NULL) {
-                    AddCommandListTexPalette(a3, (((oam.a.mUnk_04 & 0xf000) >> 12) << 5) + ((u16) a2->mUnk_04 << 3),
+                    AddCommandListTexPalette(a3, (((oam.a.mAttr2 & 0xf000) >> 12) << 5) + ((u16) a2->mUnk_04 << 3),
                                              a1->mUnk_04);
                 }
             }
@@ -260,7 +260,7 @@ CCellData *CCellData::func_0201366c(u16 *a1) {
     return this;
 }
 
-s32 Unk020136c4::func_020136c4(struct Unk020136c4B *a1, struct Unk0200beb4 *a2) {
+s32 Unk020136c4::func_020136c4(CTextureBase *a1, struct Unk0200beb4 *a2) {
     u16 *v3;
     s32 v1;
     s32 v5;

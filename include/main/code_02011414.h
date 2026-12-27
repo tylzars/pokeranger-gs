@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+class CTextureBase;
+
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02010000.h"
@@ -12,19 +14,13 @@ class CFieldCompanionState;
 struct Unk0200beb4;
 struct Unk020031ac;
 struct Unk020136c4;
-struct Unk020136c4B;
 struct Unk020a1e78;
 
 struct Unk020136c4 {
-    s32 func_020136c4(struct Unk020136c4B *a1, struct Unk0200beb4 *a2);
+    s32 func_020136c4(CTextureBase *a1, struct Unk0200beb4 *a2);
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ u32 mUnk_04;
     /* 8 */ u16 *mUnk_08;
-};
-
-struct Unk020136c4B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
 };
 
 struct Unk0205f25c;
