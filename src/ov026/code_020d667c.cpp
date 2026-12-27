@@ -105,15 +105,15 @@ void CMultiPlayPartnerInfo::func_ov026_020d67a0(MenuManager *a1, s32 a2) {
     func_ov026_020d6cb0();
     func_ov026_020d6ee4();
     mUnk_30 = new CTripleDigitCounter();
-    mUnk_30->func_ov026_020d0840(mUnk_04, 1, 0x18, 0x19, 0x1a, 0xe);
+    mUnk_30->Init(mUnk_04, 1, 0x18, 0x19, 0x1a, 0xe);
     mUnk_34 = new CTripleDigitCounter();
-    mUnk_34->func_ov026_020d0840(mUnk_04, 1, 0x1c, 0x1e, 0x1f, 0xe);
+    mUnk_34->Init(mUnk_04, 1, 0x1c, 0x1e, 0x1f, 0xe);
     for (s32 v3 = 0; v3 < 3; v3++) {
         mUnk_24[v3] = new CSingleDigitCounter();
     }
-    mUnk_24[0]->func_ov026_020d0390(mUnk_04, 1, 0x12, 0, 5, 0xb);
-    mUnk_24[1]->func_ov026_020d0390(mUnk_04, 1, 0x14, 0, 5, 0xb);
-    mUnk_24[2]->func_ov026_020d0390(mUnk_04, 1, 0x16, 0, 5, 0xb);
+    mUnk_24[0]->InitWithLimit(mUnk_04, 1, 0x12, 0, 5, 0xb);
+    mUnk_24[1]->InitWithLimit(mUnk_04, 1, 0x14, 0, 5, 0xb);
+    mUnk_24[2]->InitWithLimit(mUnk_04, 1, 0x16, 0, 5, 0xb);
     if (a2 != 0) {
         GXS_SetVisiblePlane(0x1f);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 3, 0xa, 6, 0xa);
@@ -221,7 +221,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
         mUnk_04->PrintLabelText(1, 7, mUnk_08->GetMessage(0x01000106, f + 1), 40, 0, 1, 1, 0);
         mUnk_04->PrintLabelText(1, 9, mUnk_08->GetMessage(0x01000108, g + 1), 40, 0, 1, 1, 0);
         s32 i = p->GetMultiPartnerFirstLevel(e);
-        mUnk_24[0]->func_ov026_020d03c8(i);
+        mUnk_24[0]->SetValue(i);
         if (i == 5) {
             mUnk_04->SetButtonVisible(1, 17, 0);
             mUnk_04->SetComponentPosition(1, 18, 143, mUnk_04->GetComponentY(1, 18));
@@ -231,7 +231,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
         }
         func_ov026_020d7cb0(0, i, i);
         s32 j = p->GetMultiPartnerSecondLevel(e);
-        mUnk_24[1]->func_ov026_020d03c8(j);
+        mUnk_24[1]->SetValue(j);
         if (j == 5) {
             mUnk_04->SetButtonVisible(1, 19, 0);
             mUnk_04->SetComponentPosition(1, 20, 143, mUnk_04->GetComponentY(1, 20));
@@ -241,7 +241,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
         }
         func_ov026_020d7cb0(1, j, j);
         s32 k = p->GetMultiPartnerThirdLevel(e);
-        mUnk_24[2]->func_ov026_020d03c8(k);
+        mUnk_24[2]->SetValue(k);
         if (k == 5) {
             mUnk_04->SetButtonVisible(1, 21, 0);
             mUnk_04->SetComponentPosition(1, 22, 143, mUnk_04->GetComponentY(1, 22));
@@ -257,22 +257,22 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
         if (t < 0 || t >= 1000) {
             t = 999;
         }
-        mUnk_30->func_ov026_020d08d0(t, 0);
+        mUnk_30->SetValue(t, 0);
         s32 u = l->GetSecondFrames(j) * 100 / 60;
         if (u < 0 || u >= 1000) {
             u = 999;
         }
-        mUnk_34->func_ov026_020d08d0(u, 0);
+        mUnk_34->SetValue(u, 0);
         mUnk_04->PrintLabelText(1, 32, mUnk_08->GetMessage(0x010000fd, func_ov026_020d7db0(a2)), 0, 0, 11, 0, 0);
     } else {
         for (s32 i = 0; i < 3; i++) {
             mUnk_04->SetButtonVisible(1, i * 2 + 17, 1);
             mUnk_04->SetComponentPosition(1, i * 2 + 18, 157, mUnk_04->GetComponentY(1, i * 2 + 18));
             func_ov026_020d7cb0(i, 0, 0);
-            mUnk_24[i]->func_ov026_020d0424(12);
+            mUnk_24[i]->ShowAnimation(12);
         }
-        mUnk_30->func_ov026_020d08d0(0, 0);
-        mUnk_34->func_ov026_020d08d0(0, 0);
+        mUnk_30->SetValue(0, 0);
+        mUnk_34->SetValue(0, 0);
     }
     mUnk_04->SetExtObjVisible(1, 12, a1);
     mUnk_04->SetExtObjVisible(1, 14, a1);
@@ -292,7 +292,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
 
     v1 = &gSaveData;
     v2 = FindMultiPartnerIndex(a1);
-    mUnk_24[0]->func_ov026_020d03c8(a2);
+    mUnk_24[0]->SetValue(a2);
     if (a2 == 5) {
         mUnk_04->SetButtonVisible(1, 0x11, 0);
         mUnk_04->SetComponentPosition(1, 0x12, 0x8f, mUnk_04->GetComponentY(1, 0x12));
@@ -301,7 +301,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
         mUnk_04->SetComponentPosition(1, 0x12, 0x9d, mUnk_04->GetComponentY(1, 0x12));
     }
     func_ov026_020d7cb0(0, v1->GetMultiPartnerFirstLevel(v2), a2);
-    mUnk_24[1]->func_ov026_020d03c8(a3);
+    mUnk_24[1]->SetValue(a3);
     if (a3 == 5) {
         mUnk_04->SetButtonVisible(1, 0x13, 0);
         mUnk_04->SetComponentPosition(1, 0x14, 0x8f, mUnk_04->GetComponentY(1, 0x14));
@@ -310,7 +310,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
         mUnk_04->SetComponentPosition(1, 0x14, 0x9d, mUnk_04->GetComponentY(1, 0x14));
     }
     func_ov026_020d7cb0(1, v1->GetMultiPartnerSecondLevel(v2), a3);
-    mUnk_24[2]->func_ov026_020d03c8(a4);
+    mUnk_24[2]->SetValue(a4);
     if (a4 == 5) {
         mUnk_04->SetButtonVisible(1, 0x15, 0);
         mUnk_04->SetComponentPosition(1, 0x16, 0x8f, mUnk_04->GetComponentY(1, 0x16));
@@ -327,13 +327,13 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
     if (v10 < 0 || v10 >= 0x3e8) {
         v10 = 0x3e7;
     }
-    mUnk_30->func_ov026_020d08d0(v10, 0);
+    mUnk_30->SetValue(v10, 0);
     v11 = v6->GetSecondFrames(a3) * 0x64;
     v12 = v11 / 0x3c;
     if (v12 < 0 || v12 >= 0x3e8) {
         v12 = 0x3e7;
     }
-    mUnk_34->func_ov026_020d08d0(v12, 0);
+    mUnk_34->SetValue(v12, 0);
 }
 
 void CMultiPlayPartnerInfo::func_ov026_020d7b70() {

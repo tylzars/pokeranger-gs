@@ -131,30 +131,30 @@ void func_ov026_020dc350(CMultiPlayQuestSelectMemberScene *a0) {
     a0->mUnk_2418 = 0;
 }
 
-void func_ov026_020dc368(Unkov026_020d20e0Z *a0, CMultiPlayQuestSelectMemberScene *a1) {
-    func_ov026_020d20cc(a0);
-    if (func_ov026_020d22b8(a1->mUnk_2420) <= 0) {
+void func_ov026_020dc368(CommuHost *a0, CMultiPlayQuestSelectMemberScene *a1) {
+    ConstructCommuHost(a0);
+    if (GetCommuHostCount(a1->mUnk_2420) <= 0) {
         return;
     }
-    func_ov026_020d2118(a0, func_ov026_020d22f0(a1->mUnk_2420, a1->mUnk_23c8));
+    CopyCommuHost(a0, GetCommuHost(a1->mUnk_2420, a1->mUnk_23c8));
 }
 
-void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(struct Unkov026_020d20e0Z *a1) {
+void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(struct CommuHost *a1) {
     if (IsSceneChangeRequested() != 0) {
         return;
     }
-    if (func_ov026_020d023c(this) != 0) {
+    if (IsMenuScreenMoving(this) != FALSE) {
         return;
     }
     if (a1 == 0) {
         return;
     }
-    func_ov026_020d20e0(&mUnk_2642);
-    if (func_ov026_020d22b8(mUnk_2420) > 0) {
-        func_ov026_020d2118(&mUnk_2642, func_ov026_020d22f0(mUnk_2420, mUnk_23c8));
+    ClearCommuHost(&mUnk_2642);
+    if (GetCommuHostCount(mUnk_2420) > 0) {
+        CopyCommuHost(&mUnk_2642, GetCommuHost(mUnk_2420, mUnk_23c8));
         mUnk_266c = mUnk_10.GetListRow();
     }
-    if (func_ov026_020d21f0(mUnk_2420, a1) == 0) {
+    if (SyncCommuHostList(mUnk_2420, a1) == FALSE) {
         return;
     }
     func_ov026_020dcaec();
@@ -175,14 +175,14 @@ void CMultiPlayQuestSelectMemberScene::func_v30() {
 void CMultiPlayQuestSelectMemberScene::func_v31() {}
 
 void CMultiPlayQuestSelectMemberScene::func_v32(s32 a1, s32 a2) {
-    struct Unkov026_020d20e0Z *v1;
+    struct CommuHost *v1;
     char sp14[56];
 
     mUnk_10.ClearLabelArea(0, 0xa, 0, 0, a1 << 4, 0xb0, 0x10);
-    if (a2 < func_ov026_020d22b8(mUnk_2420)) {
-        v1 = func_ov026_020d22f0(mUnk_2420, a2);
-        func_ov026_020dbc54(GetMultiQuestKind(v1->mUnk_01), a1);
-        OS_SPrintf(sp14, "%s", v1->mUnk_02);
+    if (a2 < GetCommuHostCount(mUnk_2420)) {
+        v1 = GetCommuHost(mUnk_2420, a2);
+        func_ov026_020dbc54(GetMultiQuestKind(v1->mQuestId), a1);
+        OS_SPrintf(sp14, "%s", v1->mName);
         mUnk_10.PrintLabelText(0, 0xa, sp14, 3, (a1 << 4) + 1, 1, 0, 0);
         return;
     }
@@ -190,19 +190,19 @@ void CMultiPlayQuestSelectMemberScene::func_v32(s32 a1, s32 a2) {
 }
 
 void CMultiPlayQuestSelectMemberScene::func_v33() {
-    if (func_ov026_020d22b8(mUnk_2420) <= 0) {
+    if (GetCommuHostCount(mUnk_2420) <= 0) {
         return;
     }
-    func_ov026_020db858(func_ov026_020d22f0(mUnk_2420, mUnk_23c8)->mUnk_01);
+    func_ov026_020db858(GetCommuHost(mUnk_2420, mUnk_23c8)->mQuestId);
 }
 
 void CMultiPlayQuestSelectMemberScene::func_v36() {
     const char *v1;
     CCommuDataManager *v2;
-    struct Unkov026_020d20e0Z b0;
+    struct CommuHost b0;
 
     func_ov026_020dc368(&b0, this);
-    v1 = mUnk_2398->GetMessage(0x10000f4, b0.mUnk_01);
+    v1 = mUnk_2398->GetMessage(0x10000f4, b0.mQuestId);
     v2 = gCommuDataManager;
     if (v2 == 0) {
         return;
@@ -279,13 +279,13 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dcaec() {
     }
     v1 = 0;
     v2 = v1;
-    v3 = func_ov026_020d22b8(mUnk_2420);
+    v3 = GetCommuHostCount(mUnk_2420);
     if (func_ov026_020dcaec_inline(v3)) {
         func_ov026_020dc6d0(0);
         func_ov026_020dbaac();
     } else {
         func_ov026_020dc6d0(1);
-        if (func_ov026_020d21b4(&mUnk_2642) != 0 && (v4 = func_ov026_020d2350(mUnk_2420, &mUnk_2642)) != -1) {
+        if (IsCommuHostUsed(&mUnk_2642) != FALSE && (v4 = FindCommuHostIndex(mUnk_2420, &mUnk_2642)) != -1) {
             v2 = mUnk_266c;
             if (v2 <= v4 && v3 > 7) {
                 v1 = v4 - v2;

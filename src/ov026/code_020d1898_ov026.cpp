@@ -35,468 +35,469 @@
 #include "main/code_0201ab68.h"
 #include "ov026/code_020d3e60.h"
 
-void Unkov026_020d1cd4Z::func_ov026_020d1898() {
-    switch (mUnk_20) {
-        case 0:
+void TwoButtonPrompt::Update() {
+    switch (mState) {
+        case TWO_BUTTON_STATE_CLOSED:
             break;
-        case 1: {
-            s32 a = mUnk_04->GetComponentX(mUnk_08, mUnk_0c);
-            s32 b = mUnk_04->GetComponentX(mUnk_08, mUnk_10);
-            if (a == 0 && b == 0x98) {
-                func_ov026_020d1cd4(2);
+        case TWO_BUTTON_STATE_OPENING: {
+            s32 firstX = mMenuManager->GetComponentX(mScreen, mFirstButtonId);
+            s32 secondX = mMenuManager->GetComponentX(mScreen, mSecondButtonId);
+            if (firstX == 0 && secondX == 0x98) {
+                SetState(TWO_BUTTON_STATE_DELAY);
             }
             break;
         }
-        case 2:
-            if (mUnk_24 <= 0xf) {
-                mUnk_24++;
+        case TWO_BUTTON_STATE_DELAY:
+            if (mStateFrames <= 0xf) {
+                mStateFrames++;
             } else {
-                mUnk_00->StartSeqArc(0xf5);
-                mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, 0);
-                mUnk_04->SetButtonAnimation(mUnk_08, mUnk_10, 2);
-                func_ov026_020d1cd4(3);
+                mScene->StartSeqArc(0xf5);
+                mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 0);
+                mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 2);
+                SetState(TWO_BUTTON_STATE_INPUT);
             }
             break;
-        case 3: {
-            CPadKey *a = gKeyInput.GetPadKey();
-            CTouchPanel *b = gTouchInput.GetTouchPanel();
-            if (mUnk_28 == 3) {
-                if (a->func_ov016_020d0b0c_inline(1)) {
-                    func_ov026_020d1ce4(1);
-                } else if (a->func_ov016_020d0b0c_inline(2)) {
-                    func_ov026_020d1ce4(0);
-                } else if (b->mPressed != 0) {
-                    s32 c = b->mX;
-                    s32 d = b->mY;
-                    if (mUnk_2c.func_ov016_020d0b0c_inline4(c, d)) {
-                        mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, 1);
-                        mUnk_28 = 0;
-                    } else if (mUnk_3c.func_ov016_020d0b0c_inline4(c, d)) {
-                        mUnk_04->SetButtonAnimation(mUnk_08, mUnk_10, 3);
-                        mUnk_28 = 1;
+        case TWO_BUTTON_STATE_INPUT: {
+            CPadKey *padKey = gKeyInput.GetPadKey();
+            CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
+            if (mTouchedIndex == 3) {
+                if (padKey->func_ov016_020d0b0c_inline(1)) {
+                    Choose(1);
+                } else if (padKey->func_ov016_020d0b0c_inline(2)) {
+                    Choose(0);
+                } else if (touchPanel->mPressed != 0) {
+                    s32 touchX = touchPanel->mX;
+                    s32 touchY = touchPanel->mY;
+                    if (mFirstButtonRect.func_ov016_020d0b0c_inline4(touchX, touchY)) {
+                        mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 1);
+                        mTouchedIndex = 0;
+                    } else if (mSecondButtonRect.func_ov016_020d0b0c_inline4(touchX, touchY)) {
+                        mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 3);
+                        mTouchedIndex = 1;
                     }
                 }
-            } else if (b->mDown == 0) {
-                s32 d = b->mY;
-                s32 c = b->mX;
-                if (mUnk_28 == 0 && mUnk_2c.func_ov016_020d0b0c_inline4(c, d)) {
-                    func_ov026_020d1ce4(1);
-                } else if (mUnk_28 == 1 && mUnk_3c.func_ov016_020d0b0c_inline4(c, d)) {
-                    func_ov026_020d1ce4(0);
+            } else if (touchPanel->mDown == 0) {
+                s32 touchY = touchPanel->mY;
+                s32 touchX = touchPanel->mX;
+                if (mTouchedIndex == 0 && mFirstButtonRect.func_ov016_020d0b0c_inline4(touchX, touchY)) {
+                    Choose(1);
+                } else if (mTouchedIndex == 1 && mSecondButtonRect.func_ov016_020d0b0c_inline4(touchX, touchY)) {
+                    Choose(0);
                 } else {
-                    mUnk_28 = 3;
-                    mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, 0);
-                    mUnk_04->SetButtonAnimation(mUnk_08, mUnk_10, 2);
+                    mTouchedIndex = 3;
+                    mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 0);
+                    mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 2);
                 }
             }
             break;
         }
-        case 4:
-            if (mUnk_24 >= 0xf) {
-                s32 a = mUnk_04->GetComponentX(mUnk_08, mUnk_0c);
-                s32 b = mUnk_04->GetComponentX(mUnk_08, mUnk_10);
-                if (a == -0x68) {
-                    mUnk_04->StartComponentMove(mUnk_08, mUnk_10, 0x100, mUnk_18, 0xa);
-                    func_ov026_020d1cd4(5);
-                } else if (b == 0x100) {
-                    mUnk_04->StartComponentMove(mUnk_08, mUnk_0c, -0x68, mUnk_14, 0xa);
-                    func_ov026_020d1cd4(5);
+        case TWO_BUTTON_STATE_CHOSEN:
+            if (mStateFrames >= 0xf) {
+                s32 firstX = mMenuManager->GetComponentX(mScreen, mFirstButtonId);
+                s32 secondX = mMenuManager->GetComponentX(mScreen, mSecondButtonId);
+                if (firstX == -0x68) {
+                    mMenuManager->StartComponentMove(mScreen, mSecondButtonId, 0x100, mSecondButtonY, 0xa);
+                    SetState(TWO_BUTTON_STATE_CLOSING);
+                } else if (secondX == 0x100) {
+                    mMenuManager->StartComponentMove(mScreen, mFirstButtonId, -0x68, mFirstButtonY, 0xa);
+                    SetState(TWO_BUTTON_STATE_CLOSING);
                 }
             } else {
-                mUnk_24++;
+                mStateFrames++;
             }
             break;
-        case 5: {
-            s32 a = mUnk_04->GetComponentX(mUnk_08, mUnk_0c);
-            s32 b = mUnk_04->GetComponentX(mUnk_08, mUnk_10);
-            if (a == -0x68 && b == 0x100) {
-                mUnk_00->func_v14(mUnk_1c == mUnk_0c ? 2 : 3);
-                func_ov026_020d1cd4(0);
+        case TWO_BUTTON_STATE_CLOSING: {
+            s32 firstX = mMenuManager->GetComponentX(mScreen, mFirstButtonId);
+            s32 secondX = mMenuManager->GetComponentX(mScreen, mSecondButtonId);
+            if (firstX == -0x68 && secondX == 0x100) {
+                mScene->func_v14(mChosenButtonId == mFirstButtonId ? TWO_BUTTON_EVENT_FIRST_CLOSED
+                                                                   : TWO_BUTTON_EVENT_SECOND_CLOSED);
+                SetState(TWO_BUTTON_STATE_CLOSED);
             }
             break;
         }
     }
 }
 
-void Unkov026_020d1cd4Z::func_ov026_020d1cd4(s32 a1) {
-    mUnk_20 = a1;
-    mUnk_24 = 0;
+void TwoButtonPrompt::SetState(s32 state) {
+    mState = state;
+    mStateFrames = 0;
 }
 
-void Unkov026_020d1cd4Z::func_ov026_020d1ce4(s32 a1) {
-    if (a1 != 0) {
-        mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, 1);
-        mUnk_04->StartComponentMove(mUnk_08, mUnk_10, 0x100, mUnk_18, 0xa);
-        mUnk_1c = mUnk_0c;
-        mUnk_00->func_v14(0);
+void TwoButtonPrompt::Choose(s32 isFirst) {
+    if (isFirst != 0) {
+        mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 1);
+        mMenuManager->StartComponentMove(mScreen, mSecondButtonId, 0x100, mSecondButtonY, 0xa);
+        mChosenButtonId = mFirstButtonId;
+        mScene->func_v14(TWO_BUTTON_EVENT_FIRST_CHOSEN);
     } else {
-        mUnk_04->SetButtonAnimation(mUnk_08, mUnk_10, 3);
-        mUnk_04->StartComponentMove(mUnk_08, mUnk_0c, -0x68, mUnk_14, 0xa);
-        mUnk_1c = mUnk_10;
-        mUnk_00->func_v14(1);
+        mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 3);
+        mMenuManager->StartComponentMove(mScreen, mFirstButtonId, -0x68, mFirstButtonY, 0xa);
+        mChosenButtonId = mSecondButtonId;
+        mScene->func_v14(TWO_BUTTON_EVENT_SECOND_CHOSEN);
     }
-    func_ov026_020d1cd4(4);
+    SetState(TWO_BUTTON_STATE_CHOSEN);
 }
 
-struct Unkov026_020d1e50Z *func_ov026_020d1d9c(struct Unkov026_020d1e50Z *a0) {
-    a0->mUnk_20 = 0;
-    func_ov026_020d1e50(a0);
-    return a0;
+struct CatchList *ConstructCatchList(struct CatchList *list) {
+    list->mCount = 0;
+    ClearCatchList(list);
+    return list;
 }
 
-void func_ov026_020d1db8(struct Unkov026_020d1e50Z *a0, s32 a1) {
-    s32 v1;
+void AddCatch(struct CatchList *list, s32 pokemonId) {
+    s32 count;
 
-    v1 = a0->mUnk_20;
-    if (v1 >= 8) {
+    count = list->mCount;
+    if (count >= 8) {
         return;
     }
-    if (a1 < 0) {
-        a1 = -1;
+    if (pokemonId < 0) {
+        pokemonId = -1;
     }
-    a0->mUnk_00[v1] = a1;
-    a0->mUnk_20 = a0->mUnk_20 + 1;
+    list->mPokemonIds[count] = pokemonId;
+    list->mCount = list->mCount + 1;
 }
 
-void func_ov026_020d1de0(struct Unkov026_020d1e50Z *a0, s32 a1) {
-    s32 v3;
-    s32 v2;
-    s32 v1;
+void RemoveCatch(struct CatchList *list, s32 pokemonId) {
+    s32 shiftIndex;
+    s32 index;
+    s32 count;
 
-    v1 = a0->mUnk_20;
-    v2 = 0;
-    if (v1 <= 0) {
+    count = list->mCount;
+    index = 0;
+    if (count <= 0) {
         return;
     }
-    while (v2 < v1) {
-        if (a1 == a0->mUnk_00[v2]) {
-            for (v3 = v1 - 1; v2 < v3; v3 = a0->mUnk_20 - 1) {
-                a0->mUnk_00[v2] = a0->mUnk_00[v2 + 1];
-                v2++;
+    while (index < count) {
+        if (pokemonId == list->mPokemonIds[index]) {
+            for (shiftIndex = count - 1; index < shiftIndex; shiftIndex = list->mCount - 1) {
+                list->mPokemonIds[index] = list->mPokemonIds[index + 1];
+                index++;
             }
-            a0->mUnk_00[v3] = -1;
-            a0->mUnk_20 = a0->mUnk_20 - 1;
+            list->mPokemonIds[shiftIndex] = -1;
+            list->mCount = list->mCount - 1;
             break;
         }
-        v2++;
+        index++;
     }
 }
 
-void func_ov026_020d1e50(struct Unkov026_020d1e50Z *a0) {
-    s32 v1;
+void ClearCatchList(struct CatchList *list) {
+    s32 i;
 
-    for (v1 = 0; v1 < 8; v1++) {
-        a0->mUnk_00[v1] = -1;
+    for (i = 0; i < 8; i++) {
+        list->mPokemonIds[i] = -1;
     }
-    a0->mUnk_20 = 0;
+    list->mCount = 0;
 }
 
-void func_ov026_020d1e74(struct Unkov026_020d1e50Z *a0, struct Unkov026_020d1e50Z *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void SyncCatchCounts(struct CatchList *list, struct CatchList *source) {
+    s32 index;
+    s32 pokemonId;
+    s32 wantedCount;
 
-    v1 = 0;
-    if (func_ov026_020d1f34(a1) <= 0) {
+    index = 0;
+    if (GetCatchCount(source) <= 0) {
         return;
     }
     do {
-        v2 = func_ov026_020d1f3c(a1, v1);
-        v3 = func_ov026_020d1f64(a1, v2);
-        while (v3 > func_ov026_020d1f64(a0, v2)) {
-            func_ov026_020d1db8(a0, v2);
+        pokemonId = GetCatch(source, index);
+        wantedCount = CountCatch(source, pokemonId);
+        while (wantedCount > CountCatch(list, pokemonId)) {
+            AddCatch(list, pokemonId);
         }
-        while (v3 < func_ov026_020d1f64(a0, v2)) {
-            func_ov026_020d1de0(a0, v2);
+        while (wantedCount < CountCatch(list, pokemonId)) {
+            RemoveCatch(list, pokemonId);
         }
-        v1++;
-    } while (v1 < func_ov026_020d1f34(a1));
+        index++;
+    } while (index < GetCatchCount(source));
 }
 
-s32 func_ov026_020d1f34(struct Unkov026_020d1e50Z *a0) {
-    return a0->mUnk_20;
+s32 GetCatchCount(struct CatchList *list) {
+    return list->mCount;
 }
 
-s32 func_ov026_020d1f3c(struct Unkov026_020d1e50Z *a0, s32 a1) {
-    s32 v1;
+s32 GetCatch(struct CatchList *list, s32 index) {
+    s32 pokemonId;
 
-    v1 = 0x2a4;
-    if (a1 >= 0 && a1 < func_ov026_020d1f34(a0)) {
-        v1 = a0->mUnk_00[a1];
+    pokemonId = 0x2a4;
+    if (index >= 0 && index < GetCatchCount(list)) {
+        pokemonId = list->mPokemonIds[index];
     }
-    return v1;
+    return pokemonId;
 }
 
-s32 func_ov026_020d1f64(struct Unkov026_020d1e50Z *a0, s32 a1) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v1;
+s32 CountCatch(struct CatchList *list, s32 pokemonId) {
+    s32 matchCount;
+    s32 index;
+    s32 entry;
+    s32 count;
 
-    v1 = a0->mUnk_20;
-    v2 = 0;
-    v3 = 0;
-    if (v1 > 0) {
+    count = list->mCount;
+    matchCount = 0;
+    index = 0;
+    if (count > 0) {
         do {
-            v4 = a0->mUnk_00[v3];
-            v3++;
-            if (a1 == v4) {
-                v2++;
+            entry = list->mPokemonIds[index];
+            index++;
+            if (pokemonId == entry) {
+                matchCount++;
             }
-        } while (v3 < v1);
+        } while (index < count);
     }
-    return v2;
+    return matchCount;
 }
 
-void func_ov026_020d1f9c(struct Vec2 *a0) {
-    a0->mX = -1;
-    a0->mY = -1;
+void ConstructResultCatch(struct Vec2 *entry) {
+    entry->mX = -1;
+    entry->mY = -1;
 }
 
-s32 func_ov026_020d1fac(struct Unkov026_020d1e50Z *a0, struct Vec2 *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 CollectPlayerCatches(struct CatchList *list, struct Vec2 *catches, s32 player) {
+    s32 i;
+    s32 catchPlayer;
+    s32 pokemonId;
 
-    func_ov026_020d1d9c(a0);
-    for (v1 = 0; v1 < 8; v1++) {
-        v2 = a1[v1].mX;
-        v3 = a1[v1].mY;
-        if (v2 == a2) {
-            v2 = ((s32(*)(...)) func_ov026_020d1db8)(a0, v3);
+    ConstructCatchList(list);
+    for (i = 0; i < 8; i++) {
+        catchPlayer = catches[i].mX;
+        pokemonId = catches[i].mY;
+        if (catchPlayer == player) {
+            catchPlayer = ((s32(*)(...)) AddCatch)(list, pokemonId);
         }
     }
-    return v2;
+    return catchPlayer;
 }
 
-s32 func_ov026_020d1ff0(struct Vec2 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 CountResultCatches(struct Vec2 *catches) {
+    s32 count;
+    s32 index;
+    s32 player;
 
-    v1 = 0;
-    v2 = 0;
+    count = 0;
+    index = 0;
     do {
-        v3 = a0[v2].mX;
-        v2++;
-        if (v3 != -1) {
-            v1++;
+        player = catches[index].mX;
+        index++;
+        if (player != -1) {
+            count++;
         }
-    } while (v2 < 8);
-    return v1;
+    } while (index < 8);
+    return count;
 }
 
-void func_ov026_020d201c(struct Unkov026_020d201c *a0) {
-    s32 v1;
+void ConstructPlayerSexes(struct PlayerSexes *playerSexes) {
+    s32 i;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        a0->mUnk_00.mUnk_00[v1] = 2;
+    for (i = 0; i < 4; i++) {
+        playerSexes->mUnk_00.mUnk_00[i] = 2;
     }
 }
 
-u8 *func_ov026_020d2038(u8 *a0) {
-    func_ov026_020d204c(a0);
-    return a0;
+u8 *ConstructSelectFlags(u8 *flags) {
+    ClearSelectFlags(flags);
+    return flags;
 }
 
-void func_ov026_020d204c(u8 *a0) {
-    MI_CpuFill8(a0, 0, 0x20);
+void ClearSelectFlags(u8 *flags) {
+    MI_CpuFill8(flags, 0, 0x20);
 }
 
-s32 func_ov026_020d2060(s32 *a0) {
-    s32 v1;
+BOOL HasSelectFlag(s32 *flags) {
+    s32 i;
 
-    for (v1 = 0; v1 < 8; v1++) {
-        if (a0[v1]) {
-            return 1;
+    for (i = 0; i < 8; i++) {
+        if (flags[i]) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov026_020d2088(s32 *a0, s32 a1) {
-    s32 v1;
+BOOL GetSelectFlag(s32 *flags, s32 index) {
+    BOOL flag;
 
-    v1 = 0;
-    if (a1 >= 0 && a1 < 8) {
-        v1 = a0[a1];
+    flag = FALSE;
+    if (index >= 0 && index < 8) {
+        flag = flags[index];
     }
-    return v1;
+    return flag;
 }
 
-void func_ov026_020d20a4(s32 *a0, s32 a1) {
-    s32 v1;
+void ToggleSelectFlag(s32 *flags, s32 index) {
+    BOOL flag;
 
-    if (a1 < 0) {
+    if (index < 0) {
         return;
     }
-    if (a1 >= 8) {
+    if (index >= 8) {
         return;
     }
-    v1 = a0[a1] == 0;
-    a0[a1] = v1;
+    flag = flags[index] == 0;
+    flags[index] = flag;
 }
 
-struct Unkov026_020d20e0Z *func_ov026_020d20cc(struct Unkov026_020d20e0Z *a0) {
-    func_ov026_020d20e0(a0);
-    return a0;
+struct CommuHost *ConstructCommuHost(struct CommuHost *host) {
+    ClearCommuHost(host);
+    return host;
 }
 
-void func_ov026_020d20e0(struct Unkov026_020d20e0Z *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_01 = 0xff;
-    MI_CpuFill8(a0->mUnk_02, 0, 0x1f);
-    MI_CpuFill8(a0->mUnk_21, 0, 6);
+void ClearCommuHost(struct CommuHost *host) {
+    host->mChannel = 0;
+    host->mQuestId = 0xff;
+    MI_CpuFill8(host->mName, 0, 0x1f);
+    MI_CpuFill8(host->mBssid, 0, 6);
 }
 
-void func_ov026_020d2118(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z *a1) {
-    a0->mUnk_00 = a1->mUnk_00;
-    a0->mUnk_01 = a1->mUnk_01;
-    MI_CpuCopy8(a1->mUnk_02, a0->mUnk_02, 0x1f);
-    MI_CpuCopy8(a1->mUnk_21, a0->mUnk_21, 6);
+void CopyCommuHost(struct CommuHost *host, struct CommuHost *source) {
+    host->mChannel = source->mChannel;
+    host->mQuestId = source->mQuestId;
+    MI_CpuCopy8(source->mName, host->mName, 0x1f);
+    MI_CpuCopy8(source->mBssid, host->mBssid, 6);
 }
 
-s32 func_ov026_020d2158(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+BOOL IsSameCommuHost(struct CommuHost *host, struct CommuHost *other) {
+    s32 otherChannel;
+    s32 channel;
+    s32 questId;
+    s32 otherQuestId;
 
-    v1 = a1->mUnk_00;
-    v2 = a0->mUnk_00;
-    if (v2 == v1) {
-        v3 = a0->mUnk_01;
-        v4 = a1->mUnk_01;
-        if (v3 == v4 && CompareStrings((const char *) a0->mUnk_02, (const char *) a1->mUnk_02) == 0 &&
-            CompareStrings((const char *) a0->mUnk_21, (const char *) a1->mUnk_21) == 0) {
-            return 1;
+    otherChannel = other->mChannel;
+    channel = host->mChannel;
+    if (channel == otherChannel) {
+        questId = host->mQuestId;
+        otherQuestId = other->mQuestId;
+        if (questId == otherQuestId && CompareStrings((const char *) host->mName, (const char *) other->mName) == 0 &&
+            CompareStrings((const char *) host->mBssid, (const char *) other->mBssid) == 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov026_020d21b4(struct Unkov026_020d20e0Z *a0) {
-    return a0->mUnk_00 != 0;
+BOOL IsCommuHostUsed(struct CommuHost *host) {
+    return host->mChannel != 0;
 }
 
-void func_ov026_020d21c8(struct Unkov026_020d20e0Z *a0) {
-    struct Unkov026_020d20e0Z *v1;
-    u32 v2;
-
-    v1 = a0;
-    v2 = 0;
-    do {
-        func_ov026_020d20e0(v1);
-        v2++;
-        v1++;
-    } while (v2 < 0xe);
-}
-
-s32 func_ov026_020d21f0(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z *a1) {
-    struct Unkov026_020d20e0Z *v2;
-    s32 v3;
+void ClearCommuHostList(struct CommuHost *hosts) {
+    struct CommuHost *host;
     u32 i;
-    struct Unkov026_020d20e0Z *v1;
 
-    v3 = 0;
-    v2 = a1;
+    host = hosts;
     i = 0;
-    v1 = a0;
     do {
-        if (func_ov026_020d21b4(v1) == 0) {
+        ClearCommuHost(host);
+        i++;
+        host++;
+    } while (i < 0xe);
+}
+
+BOOL SyncCommuHostList(struct CommuHost *hosts, struct CommuHost *found) {
+    struct CommuHost *foundHost;
+    BOOL changed;
+    u32 i;
+    struct CommuHost *current;
+
+    changed = FALSE;
+    foundHost = found;
+    i = 0;
+    current = hosts;
+    do {
+        if (IsCommuHostUsed(current) == FALSE) {
             break;
         }
-        if (func_ov026_020d2310(v2, v1) != 0) {
-            v1++;
+        if (ContainsCommuHost(foundHost, current) != FALSE) {
+            current++;
             i++;
         } else {
-            func_ov026_020d2390(a0, i);
-            v3 = 1;
+            RemoveCommuHost(hosts, i);
+            changed = TRUE;
         }
     } while (i < 0xe);
-    v1 = a0 + func_ov026_020d22b8(a0);
-    for (i = 0; i < 0xe; i++, v2++) {
-        if (func_ov026_020d21b4(v2) == 0) {
+    current = hosts + GetCommuHostCount(hosts);
+    for (i = 0; i < 0xe; i++, foundHost++) {
+        if (IsCommuHostUsed(foundHost) == FALSE) {
             break;
         }
-        if (func_ov026_020d2310(a0, v2) == 0) {
-            func_ov026_020d2118(v1, v2);
-            v3 = 1;
-            v1++;
+        if (ContainsCommuHost(hosts, foundHost) == FALSE) {
+            CopyCommuHost(current, foundHost);
+            changed = TRUE;
+            current++;
         }
     }
-    return v3;
+    return changed;
 }
 
-s32 func_ov026_020d22b8(struct Unkov026_020d20e0Z *a0) {
-    struct Unkov026_020d20e0Z *v1;
-    u32 v2;
+s32 GetCommuHostCount(struct CommuHost *hosts) {
+    struct CommuHost *host;
+    u32 count;
 
-    v1 = a0;
-    v2 = 0;
+    host = hosts;
+    count = 0;
     do {
-        if (func_ov026_020d21b4(v1) == 0) {
-            return v2;
+        if (IsCommuHostUsed(host) == FALSE) {
+            return count;
         }
-        v2++;
-        v1++;
-    } while (v2 < 0xe);
+        count++;
+        host++;
+    } while (count < 0xe);
     return 0xe;
 }
 
-struct Unkov026_020d20e0Z *func_ov026_020d22f0(struct Unkov026_020d20e0Z *a0, s32 a1) {
-    struct Unkov026_020d20e0Z *v1;
+struct CommuHost *GetCommuHost(struct CommuHost *hosts, s32 index) {
+    struct CommuHost *host;
 
-    v1 = 0;
-    if (a1 >= 0 && (u32) a1 < 0xe) {
-        v1 = &a0[a1];
+    host = NULL;
+    if (index >= 0 && (u32) index < 0xe) {
+        host = &hosts[index];
     }
-    return v1;
+    return host;
 }
 
-s32 func_ov026_020d2310(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z *a1) {
-    struct Unkov026_020d20e0Z *v1;
-    u32 v2;
+BOOL ContainsCommuHost(struct CommuHost *hosts, struct CommuHost *target) {
+    struct CommuHost *host;
+    u32 i;
 
-    v1 = a0;
-    v2 = 0;
+    host = hosts;
+    i = 0;
     do {
-        if (func_ov026_020d2158(v1, a1) != 0) {
-            return 1;
+        if (IsSameCommuHost(host, target) != FALSE) {
+            return TRUE;
         }
-        v2++;
-        v1++;
-    } while (v2 < 0xe);
-    return 0;
+        i++;
+        host++;
+    } while (i < 0xe);
+    return FALSE;
 }
 
-s32 func_ov026_020d2350(struct Unkov026_020d20e0Z *a0, struct Unkov026_020d20e0Z *a1) {
-    struct Unkov026_020d20e0Z *v1;
-    u32 v2;
+s32 FindCommuHostIndex(struct CommuHost *hosts, struct CommuHost *target) {
+    struct CommuHost *host;
+    u32 i;
 
-    v1 = a0;
-    v2 = 0;
+    host = hosts;
+    i = 0;
     do {
-        if (func_ov026_020d2158(v1, a1) != 0) {
-            return v2;
+        if (IsSameCommuHost(host, target) != FALSE) {
+            return i;
         }
-        v2++;
-        v1++;
-    } while (v2 < 0xe);
+        i++;
+        host++;
+    } while (i < 0xe);
     return -1;
 }
 
-void func_ov026_020d2390(struct Unkov026_020d20e0Z *a0, s32 a1) {
-    struct Unkov026_020d20e0Z *v1 = a0;
+void RemoveCommuHost(struct CommuHost *hosts, s32 index) {
+    struct CommuHost *list = hosts;
 
-    if (a1 < 0) {
+    if (index < 0) {
         return;
     }
-    if ((u32) a1 >= 0xe) {
+    if ((u32) index >= 0xe) {
         return;
     }
-    for (; a1 < 0xd; a1++) {
-        func_ov026_020d2118(&v1[a1], &v1[a1 + 1]);
+    for (; index < 0xd; index++) {
+        CopyCommuHost(&list[index], &list[index + 1]);
     }
-    func_ov026_020d20e0(&v1[0xd]);
+    ClearCommuHost(&list[0xd]);
 }

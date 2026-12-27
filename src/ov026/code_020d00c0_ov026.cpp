@@ -26,8 +26,8 @@
 #include "ov003/code_020ea688.h"
 #include "unk_virtuals.h"
 
-CMultiPlayScrollMenuScene::CMultiPlayScrollMenuScene(s32 a1) : CMultiPlayMenuScene(1) {
-    mUnk_23c4 = a1;
+CMultiPlayScrollMenuScene::CMultiPlayScrollMenuScene(s32 priorityLayout) : CMultiPlayMenuScene(1) {
+    mUnk_23c4 = priorityLayout;
 }
 
 CMultiPlayScrollMenuScene::~CMultiPlayScrollMenuScene() {}
@@ -50,27 +50,27 @@ void CMultiPlayScrollMenuScene::func_v20() {
     SetBgPriority(7, 3);
 }
 
-void CMultiPlayScrollMenuScene::func_v27(s32 a1) {
+void CMultiPlayScrollMenuScene::func_v27(s32 nextSceneId) {
     mUnk_10.SetScrollListEnabled(0);
-    CMultiPlayMenuScene::func_v27(a1);
+    CMultiPlayMenuScene::func_v27(nextSceneId);
 }
 
-void CMultiPlayQuestSelectScene::func_ov026_020d0204() {
-    struct Vec2 *v1;
+void CMultiPlayQuestSelectScene::DiscardRowsToRedraw() {
+    struct Vec2 *rowToRedraw;
 
-    v1 = mUnk_10.GetScrollRowToRedraw();
-    if (!v1) {
+    rowToRedraw = mUnk_10.GetScrollRowToRedraw();
+    if (!rowToRedraw) {
         return;
     }
     do {
-        v1->mX = -1;
-        v1->mY = -1;
-        v1 = mUnk_10.GetScrollRowToRedraw();
-    } while (v1);
+        rowToRedraw->mX = -1;
+        rowToRedraw->mY = -1;
+        rowToRedraw = mUnk_10.GetScrollRowToRedraw();
+    } while (rowToRedraw);
 }
 
-s32 func_ov026_020d023c(CMultiPlayMenuScene *a0) {
-    return a0->mUnk_10.IsScreenMoving(0);
+BOOL IsMenuScreenMoving(CMultiPlayMenuScene *scene) {
+    return scene->mUnk_10.IsScreenMoving(0);
 }
 
 void CMultiPlayScrollMenuScene::func_v25() {

@@ -75,7 +75,7 @@ CMultiPlayCaptureInfo::CMultiPlayCaptureInfo() {
     v1 = mUnk_1c.mUnk_00;
     v2 = &mUnk_5c;
     do {
-        func_ov026_020d1f9c(v1);
+        ConstructResultCatch(v1);
         v1++;
     } while (v1 < v2);
     mUnk_5c.mX = 0;
@@ -132,7 +132,7 @@ void CMultiPlayCaptureInfo::func_ov026_020de3ac(s32 a1) {
 }
 
 s32 CMultiPlayCaptureInfo::func_ov026_020de3b4() {
-    return func_ov026_020d1ff0(mUnk_1c.mUnk_00) > 0;
+    return CountResultCatches(mUnk_1c.mUnk_00) > 0;
 }
 
 void CMultiPlayCaptureInfo::func_ov026_020de3d0() {

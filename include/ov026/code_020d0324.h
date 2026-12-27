@@ -10,4 +10,4 @@ class CDoubleDigitCounter;
 class CTripleDigitCounter;
 class CQuadrupleDigitCounter;
 class CQuintupleDigitCounter;
-struct Unkov026_020d1cd4Z;
+struct TwoButtonPrompt;

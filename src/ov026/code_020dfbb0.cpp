@@ -138,7 +138,7 @@ void CMultiPlayQuestFailureScene::func_ov026_020dfdd8(s32 a1) {
     mUnk_2458 = v1;
 }
 
-void CMultiPlayQuestFailureScene::func_ov026_020dfe18(struct Unkov026_020d201c a1) {
+void CMultiPlayQuestFailureScene::func_ov026_020dfe18(struct PlayerSexes a1) {
     mUnk_2494.mUnk_00 = a1.mUnk_00;
 }
 

@@ -86,7 +86,7 @@ CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
     v1 = mUnk_20.mUnk_00;
     v2 = mUnk_20.mUnk_00 + 8;
     do {
-        func_ov026_020d1f9c(v1);
+        ConstructResultCatch(v1);
         v1++;
     } while (v1 < v2);
     mUnk_6c = 0;
@@ -151,7 +151,7 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
     v1 = 0x18;
     v2 = 0x38;
     for (v5 = 0; v5 < mUnk_6c; v5++) {
-        struct Unkov026_020d1e50Z v6;
+        struct CatchList v6;
         s32 v7;
 
         v7 = mUnk_60[v5];
@@ -172,15 +172,15 @@ void CMultiPlaySealInfo::func_ov026_020e2db0(s32 a1) {
                 mUnk_04->PrintLabelText(1, v5 + 1, gCommuDataManager->GetPlayerName(v7), 0x20, 1, 0xb, 1, 0);
             }
         }
-        func_ov026_020d1fac(&v6, mUnk_20.mUnk_00, v7);
-        for (v3 = 0; v3 < func_ov026_020d1f34(&v6); v3++) {
+        CollectPlayerCatches(&v6, mUnk_20.mUnk_00, v7);
+        for (v3 = 0; v3 < GetCatchCount(&v6); v3++) {
             s32 v10;
             s32 v11;
             PokeParam *v12;
             s32 v13;
             s32 v14;
 
-            v10 = func_ov026_020d1f3c(&v6, v3);
+            v10 = GetCatch(&v6, v3);
             v11 = FindMultiPartnerIndex(v10);
             v12 = gPokeParamTable.GetEntry(v10);
             v13 = v12->mIconNumber << 2;

@@ -152,7 +152,7 @@ void CMultiPlayQuestStartScene::func_ov026_020dce88(s32 a1) {
     mUnk_23d0 = v1;
 }
 
-void CMultiPlayQuestStartScene::func_ov026_020dcec8(struct Unkov026_020d201c a1) {
+void CMultiPlayQuestStartScene::func_ov026_020dcec8(struct PlayerSexes a1) {
     mUnk_240c.mUnk_00 = a1.mUnk_00;
 }
 
@@ -208,7 +208,7 @@ void CMultiPlayQuestStartScene::func_v22() {
     s32 v2 = ((u16 *) gCommuQuestTable.GetQuest(mUnk_23cc))[3];
     s32 v3 = v2 / 100 * 60 + v2 % 100;
     mUnk_2428 = new CAnimatedTimeCounter(&mUnk_10, 0, 0, 1, 0, 2, 3, 0, v3, 60);
-    mUnk_2428->func_ov026_020d1458();
+    mUnk_2428->Finish();
     mUnk_10.SetButtonPriority(0, 0, 1);
     mUnk_10.SetButtonPriority(0, 1, 1);
     mUnk_10.SetButtonPriority(0, 2, 1);
@@ -339,11 +339,11 @@ void CMultiPlayQuestStartScene::func_v24() {
             mUnk_248c++;
             break;
         case 5:
-            if (mUnk_2428->func_ov026_020d1418() != 0) {
+            if (mUnk_2428->IsDone() != FALSE) {
                 StopSeqArc(0x156);
                 func_ov026_020ddc28(6);
             } else {
-                mUnk_2428->func_ov026_020d133c();
+                mUnk_2428->Update();
             }
             break;
         case 6:

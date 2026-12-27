@@ -8,6 +8,6 @@
 struct Unkov026_020de35cX;
 class CMultiPlayQuestResultScene;
 class CMultiPlayQuestResultScene;
-struct Unkov026_020d201c;
+struct PlayerSexes;
 
 void func_ov026_020e1048(CMultiPlayQuestResultScene *a0, struct Unkov026_020de35cX a1);

@@ -27,594 +27,602 @@
 #include "unk_virtuals.h"
 
 CSingleDigitCounter::CSingleDigitCounter() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
+    mMenuManager = NULL;
+    mScreen = 0;
+    mButtonId = 0;
+    mZeroAnim = 0;
+    mHasLimit = FALSE;
+    mLimit = 0;
+    mLimitAnim = 0;
 }
 
 CSingleDigitCounter::~CSingleDigitCounter() {}
 
-void CSingleDigitCounter::func_ov026_020d036c(MenuManager *a1, s32 a2, s32 a3, s32 a4) {
-    mUnk_04 = a1;
-    mUnk_08 = a2;
-    mUnk_0c = a3;
-    mUnk_10 = a4;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
+void CSingleDigitCounter::Init(MenuManager *menuManager, s32 screen, s32 buttonId, s32 zeroAnim) {
+    mMenuManager = menuManager;
+    mScreen = screen;
+    mButtonId = buttonId;
+    mZeroAnim = zeroAnim;
+    mHasLimit = FALSE;
+    mLimit = 0;
+    mLimitAnim = 0;
 }
 
-void CSingleDigitCounter::func_ov026_020d0390(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    func_ov026_020d036c(a1, a2, a3, a4);
-    mUnk_18 = a5;
-    mUnk_1c = a6;
-    mUnk_14 = 1;
+void CSingleDigitCounter::InitWithLimit(MenuManager *menuManager, s32 screen, s32 buttonId, s32 zeroAnim, s32 limit,
+                                        s32 limitAnim) {
+    Init(menuManager, screen, buttonId, zeroAnim);
+    mLimit = limit;
+    mLimitAnim = limitAnim;
+    mHasLimit = TRUE;
 }
 
-void CSingleDigitCounter::func_ov026_020d03c8(s32 a1) {
-    if (mUnk_14 != 0 && a1 >= mUnk_18) {
-        mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, mUnk_1c);
+void CSingleDigitCounter::SetValue(s32 value) {
+    if (mHasLimit != FALSE && value >= mLimit) {
+        mMenuManager->SetButtonAnimation(mScreen, mButtonId, mLimitAnim);
         return;
     }
-    mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, mUnk_10 + a1);
+    mMenuManager->SetButtonAnimation(mScreen, mButtonId, mZeroAnim + value);
 }
 
-void CSingleDigitCounter::func_ov026_020d040c(s32 a1) {
-    mUnk_04->SetButtonVisible(mUnk_08, mUnk_0c, a1);
+void CSingleDigitCounter::SetVisible(s32 visible) {
+    mMenuManager->SetButtonVisible(mScreen, mButtonId, visible);
 }
 
-void CSingleDigitCounter::func_ov026_020d0424(s32 a1) {
-    func_ov026_020d040c(1);
-    mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, a1);
+void CSingleDigitCounter::ShowAnimation(s32 anim) {
+    SetVisible(1);
+    mMenuManager->SetButtonAnimation(mScreen, mButtonId, anim);
 }
 
 CDoubleDigitCounter::CDoubleDigitCounter() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
+    mTensDigit = NULL;
+    mOnesDigit = NULL;
+    mHasLimit = FALSE;
+    mLimit = 0;
     mUnk_14 = 0;
 }
 
-void CDoubleDigitCounter::func_ov026_020d0498(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    CSingleDigitCounter *v1;
-    CSingleDigitCounter *v2;
+void CDoubleDigitCounter::Init(MenuManager *menuManager, s32 screen, s32 tensButtonId, s32 onesButtonId, s32 zeroAnim) {
+    CSingleDigitCounter *tensDigit;
+    CSingleDigitCounter *onesDigit;
 
-    v1 = new CSingleDigitCounter();
-    mUnk_04 = v1;
-    mUnk_04->func_ov026_020d036c(a1, a2, a3, a5);
-    v2 = new CSingleDigitCounter();
-    mUnk_08 = v2;
-    mUnk_08->func_ov026_020d036c(a1, a2, a4, a5);
-    mUnk_0c = 0;
-    mUnk_10 = 0;
+    tensDigit = new CSingleDigitCounter();
+    mTensDigit = tensDigit;
+    mTensDigit->Init(menuManager, screen, tensButtonId, zeroAnim);
+    onesDigit = new CSingleDigitCounter();
+    mOnesDigit = onesDigit;
+    mOnesDigit->Init(menuManager, screen, onesButtonId, zeroAnim);
+    mHasLimit = FALSE;
+    mLimit = 0;
     mUnk_14 = 0;
 }
 
 CDoubleDigitCounter::~CDoubleDigitCounter() {
-    if (mUnk_04 != NULL) {
-        delete mUnk_04;
-        mUnk_04 = NULL;
+    if (mTensDigit != NULL) {
+        delete mTensDigit;
+        mTensDigit = NULL;
     }
-    if (mUnk_08 != NULL) {
-        delete mUnk_08;
-        mUnk_08 = NULL;
+    if (mOnesDigit != NULL) {
+        delete mOnesDigit;
+        mOnesDigit = NULL;
     }
 }
 
-void CDoubleDigitCounter::func_ov026_020d065c(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+void CDoubleDigitCounter::SetValue(s32 value, s32 hideLeadingZero) {
+    s32 tens;
+    s32 ones;
 
-    if (mUnk_0c != 0 && a1 >= mUnk_10) {
-        mUnk_08->func_ov026_020d040c(0);
-        mUnk_04->func_ov026_020d03c8(0xa);
+    if (mHasLimit != FALSE && value >= mLimit) {
+        mOnesDigit->SetVisible(0);
+        mTensDigit->SetValue(0xa);
         return;
     }
-    func_ov026_020d070c(1);
-    v1 = a1 / 0xa;
-    v2 = a1 % 0xa;
-    if (a2 != 0 && v1 == 0) {
-        mUnk_04->func_ov026_020d040c(0);
+    SetVisible(1);
+    tens = value / 0xa;
+    ones = value % 0xa;
+    if (hideLeadingZero != 0 && tens == 0) {
+        mTensDigit->SetVisible(0);
     } else {
-        mUnk_04->func_ov026_020d03c8(v1);
+        mTensDigit->SetValue(tens);
     }
-    mUnk_08->func_ov026_020d03c8(v2);
+    mOnesDigit->SetValue(ones);
 }
 
-void CDoubleDigitCounter::func_ov026_020d070c(s32 a1) {
-    mUnk_04->func_ov026_020d040c(a1);
-    mUnk_08->func_ov026_020d040c(a1);
+void CDoubleDigitCounter::SetVisible(s32 visible) {
+    mTensDigit->SetVisible(visible);
+    mOnesDigit->SetVisible(visible);
 }
 
-void CDoubleDigitCounter::func_ov026_020d0730(s32 a1) {
-    (mUnk_04)->func_ov026_020d0424(a1);
-    (mUnk_08)->func_ov026_020d0424(a1);
+void CDoubleDigitCounter::ShowAnimation(s32 anim) {
+    (mTensDigit)->ShowAnimation(anim);
+    (mOnesDigit)->ShowAnimation(anim);
 }
 
 CTripleDigitCounter::CTripleDigitCounter() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
+    mHundredsDigit = NULL;
+    mLowDigits = NULL;
 }
 
 CTripleDigitCounter::~CTripleDigitCounter() {
-    if (mUnk_04 != NULL) {
-        delete mUnk_04;
-        mUnk_04 = NULL;
+    if (mHundredsDigit != NULL) {
+        delete mHundredsDigit;
+        mHundredsDigit = NULL;
     }
-    if (mUnk_08 != NULL) {
-        delete mUnk_08;
-        mUnk_08 = NULL;
+    if (mLowDigits != NULL) {
+        delete mLowDigits;
+        mLowDigits = NULL;
     }
 }
 
-void CTripleDigitCounter::func_ov026_020d0840(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    CSingleDigitCounter *v1;
-    CDoubleDigitCounter *v2;
+void CTripleDigitCounter::Init(MenuManager *menuManager, s32 screen, s32 hundredsButtonId, s32 tensButtonId,
+                               s32 onesButtonId, s32 zeroAnim) {
+    CSingleDigitCounter *hundredsDigit;
+    CDoubleDigitCounter *lowDigits;
 
-    v1 = new CSingleDigitCounter();
-    mUnk_04 = v1;
-    mUnk_04->func_ov026_020d036c(a1, a2, a3, a6);
-    v2 = new CDoubleDigitCounter();
-    mUnk_08 = v2;
-    mUnk_08->func_ov026_020d0498(a1, a2, a4, a5, a6);
+    hundredsDigit = new CSingleDigitCounter();
+    mHundredsDigit = hundredsDigit;
+    mHundredsDigit->Init(menuManager, screen, hundredsButtonId, zeroAnim);
+    lowDigits = new CDoubleDigitCounter();
+    mLowDigits = lowDigits;
+    mLowDigits->Init(menuManager, screen, tensButtonId, onesButtonId, zeroAnim);
 }
 
-void CTripleDigitCounter::func_ov026_020d08d0(s32 a1, s32 a2) {
-    struct CSingleDigitCounter *v3;
-    s32 v2;
-    s32 v1;
+void CTripleDigitCounter::SetValue(s32 value, s32 hideLeadingZeros) {
+    struct CSingleDigitCounter *hundredsDigit;
+    s32 hundreds;
+    s32 rest;
 
-    v1 = a1 % 0x64;
-    v2 = a1 / 0x64;
-    func_ov026_020d0978(1);
-    if (a2 != 0) {
-        v3 = mUnk_04;
-        if (v2 == 0) {
-            v3->func_ov026_020d040c(0);
-            mUnk_08->func_ov026_020d065c(v1, 1);
+    rest = value % 0x64;
+    hundreds = value / 0x64;
+    SetVisible(1);
+    if (hideLeadingZeros != 0) {
+        hundredsDigit = mHundredsDigit;
+        if (hundreds == 0) {
+            hundredsDigit->SetVisible(0);
+            mLowDigits->SetValue(rest, 1);
             return;
         }
-        v3->func_ov026_020d03c8(v2);
-        mUnk_08->func_ov026_020d065c(v1, 0);
+        hundredsDigit->SetValue(hundreds);
+        mLowDigits->SetValue(rest, 0);
         return;
     }
-    mUnk_04->func_ov026_020d03c8(v2);
-    mUnk_08->func_ov026_020d065c(v1, 0);
+    mHundredsDigit->SetValue(hundreds);
+    mLowDigits->SetValue(rest, 0);
 }
 
-void CTripleDigitCounter::func_ov026_020d0978(s32 a1) {
-    mUnk_04->func_ov026_020d040c(a1);
-    mUnk_08->func_ov026_020d070c(a1);
+void CTripleDigitCounter::SetVisible(s32 visible) {
+    mHundredsDigit->SetVisible(visible);
+    mLowDigits->SetVisible(visible);
 }
 
 CQuadrupleDigitCounter::CQuadrupleDigitCounter() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
+    mHighDigits = NULL;
+    mLowDigits = NULL;
 }
 
 CQuadrupleDigitCounter::~CQuadrupleDigitCounter() {
-    if (mUnk_04 != NULL) {
-        delete mUnk_04;
-        mUnk_04 = NULL;
+    if (mHighDigits != NULL) {
+        delete mHighDigits;
+        mHighDigits = NULL;
     }
-    if (mUnk_08 != NULL) {
-        delete mUnk_08;
-        mUnk_08 = NULL;
+    if (mLowDigits != NULL) {
+        delete mLowDigits;
+        mLowDigits = NULL;
     }
 }
 
-void CQuadrupleDigitCounter::func_ov026_020d0b08(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    CDoubleDigitCounter *v1;
-    CDoubleDigitCounter *v2;
+void CQuadrupleDigitCounter::Init(MenuManager *menuManager, s32 screen, s32 thousandsButtonId, s32 hundredsButtonId,
+                                  s32 tensButtonId, s32 onesButtonId, s32 zeroAnim) {
+    CDoubleDigitCounter *highDigits;
+    CDoubleDigitCounter *lowDigits;
 
-    v1 = new CDoubleDigitCounter();
-    mUnk_04 = v1;
-    mUnk_04->func_ov026_020d0498(a1, a2, a3, a4, a7);
-    v2 = new CDoubleDigitCounter();
-    mUnk_08 = v2;
-    mUnk_08->func_ov026_020d0498(a1, a2, a5, a6, a7);
+    highDigits = new CDoubleDigitCounter();
+    mHighDigits = highDigits;
+    mHighDigits->Init(menuManager, screen, thousandsButtonId, hundredsButtonId, zeroAnim);
+    lowDigits = new CDoubleDigitCounter();
+    mLowDigits = lowDigits;
+    mLowDigits->Init(menuManager, screen, tensButtonId, onesButtonId, zeroAnim);
 }
 
-void CQuadrupleDigitCounter::func_ov026_020d0ba0(s32 a1, s32 a2) {
-    CDoubleDigitCounter *v3;
-    s32 v2;
-    s32 v1;
+void CQuadrupleDigitCounter::SetValue(s32 value, s32 hideLeadingZeros) {
+    CDoubleDigitCounter *highDigits;
+    s32 high;
+    s32 low;
 
-    v1 = a1 % 0x64;
-    v2 = a1 / 0x64;
-    func_ov026_020d0c50(1);
-    if (a2 != 0) {
-        v3 = mUnk_04;
-        if (v2 == 0) {
-            v3->func_ov026_020d070c(0);
-            mUnk_08->func_ov026_020d065c(v1, 1);
+    low = value % 0x64;
+    high = value / 0x64;
+    SetVisible(1);
+    if (hideLeadingZeros != 0) {
+        highDigits = mHighDigits;
+        if (high == 0) {
+            highDigits->SetVisible(0);
+            mLowDigits->SetValue(low, 1);
             return;
         }
-        v3->func_ov026_020d065c(v2, 1);
-        mUnk_08->func_ov026_020d065c(v1, 0);
+        highDigits->SetValue(high, 1);
+        mLowDigits->SetValue(low, 0);
         return;
     }
-    mUnk_04->func_ov026_020d065c(v2, 0);
-    mUnk_08->func_ov026_020d065c(v1, 0);
+    mHighDigits->SetValue(high, 0);
+    mLowDigits->SetValue(low, 0);
 }
 
-void CQuadrupleDigitCounter::func_ov026_020d0c50(s32 a1) {
-    mUnk_04->func_ov026_020d070c(a1);
-    mUnk_08->func_ov026_020d070c(a1);
+void CQuadrupleDigitCounter::SetVisible(s32 visible) {
+    mHighDigits->SetVisible(visible);
+    mLowDigits->SetVisible(visible);
 }
 
-void CQuadrupleDigitCounter::func_ov026_020d0c74(s32 a1) {
-    mUnk_04->func_ov026_020d0730(a1);
-    mUnk_08->func_ov026_020d0730(a1);
+void CQuadrupleDigitCounter::ShowAnimation(s32 anim) {
+    mHighDigits->ShowAnimation(anim);
+    mLowDigits->ShowAnimation(anim);
 }
 
 CQuintupleDigitCounter::CQuintupleDigitCounter() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
+    mHighDigits = NULL;
+    mLowDigits = NULL;
 }
 
 CQuintupleDigitCounter::~CQuintupleDigitCounter() {
-    if (mUnk_04 != NULL) {
-        delete mUnk_04;
-        mUnk_04 = NULL;
+    if (mHighDigits != NULL) {
+        delete mHighDigits;
+        mHighDigits = NULL;
     }
-    if (mUnk_08 != NULL) {
-        delete mUnk_08;
-        mUnk_08 = NULL;
+    if (mLowDigits != NULL) {
+        delete mLowDigits;
+        mLowDigits = NULL;
     }
 }
 
-void CQuintupleDigitCounter::func_ov026_020d0d84(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                                                 s32 a8) {
-    CTripleDigitCounter *v1;
-    CDoubleDigitCounter *v2;
+void CQuintupleDigitCounter::Init(MenuManager *menuManager, s32 screen, s32 tenThousandsButtonId, s32 thousandsButtonId,
+                                  s32 hundredsButtonId, s32 tensButtonId, s32 onesButtonId, s32 zeroAnim) {
+    CTripleDigitCounter *highDigits;
+    CDoubleDigitCounter *lowDigits;
 
-    v1 = new CTripleDigitCounter();
-    mUnk_04 = v1;
-    mUnk_04->func_ov026_020d0840(a1, a2, a3, a4, a5, a8);
-    v2 = new CDoubleDigitCounter();
-    mUnk_08 = v2;
-    mUnk_08->func_ov026_020d0498(a1, a2, a6, a7, a8);
+    highDigits = new CTripleDigitCounter();
+    mHighDigits = highDigits;
+    mHighDigits->Init(menuManager, screen, tenThousandsButtonId, thousandsButtonId, hundredsButtonId, zeroAnim);
+    lowDigits = new CDoubleDigitCounter();
+    mLowDigits = lowDigits;
+    mLowDigits->Init(menuManager, screen, tensButtonId, onesButtonId, zeroAnim);
 }
 
-void CQuintupleDigitCounter::func_ov026_020d0e24(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    struct CTripleDigitCounter *v3;
+void CQuintupleDigitCounter::SetValue(s32 value, s32 hideLeadingZeros) {
+    s32 high;
+    s32 low;
+    struct CTripleDigitCounter *highDigits;
 
-    func_ov026_020d0ee4(1);
-    v1 = a1 / 0x64;
-    v2 = a1 % 0x64;
-    func_ov026_020d0ee4(1);
-    if (a2 != 0) {
-        v3 = mUnk_04;
-        if (v1 == 0) {
-            v3->func_ov026_020d0978(0);
-            mUnk_08->func_ov026_020d065c(v2, 1);
+    SetVisible(1);
+    high = value / 0x64;
+    low = value % 0x64;
+    SetVisible(1);
+    if (hideLeadingZeros != 0) {
+        highDigits = mHighDigits;
+        if (high == 0) {
+            highDigits->SetVisible(0);
+            mLowDigits->SetValue(low, 1);
             return;
         }
-        v3->func_ov026_020d08d0(v1, 1);
-        mUnk_08->func_ov026_020d065c(v2, 0);
+        highDigits->SetValue(high, 1);
+        mLowDigits->SetValue(low, 0);
         return;
     }
-    mUnk_04->func_ov026_020d08d0(v1, 0);
-    mUnk_08->func_ov026_020d065c(v2, 0);
+    mHighDigits->SetValue(high, 0);
+    mLowDigits->SetValue(low, 0);
 }
 
-void CQuintupleDigitCounter::func_ov026_020d0ee4(s32 a1) {
-    mUnk_04->func_ov026_020d0978(a1);
-    mUnk_08->func_ov026_020d070c(a1);
+void CQuintupleDigitCounter::SetVisible(s32 visible) {
+    mHighDigits->SetVisible(visible);
+    mLowDigits->SetVisible(visible);
 }
 
-CAnimatedDoubleDigitCounter::CAnimatedDoubleDigitCounter(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
-                                                         s32 a7) {
-    mUnk_18 = a6;
-    mUnk_1c = 0;
-    mUnk_20 = a7;
-    mUnk_24 = 0;
-    func_ov026_020d0498(a1, a2, a3, a4, a5);
+CAnimatedDoubleDigitCounter::CAnimatedDoubleDigitCounter(MenuManager *menuManager, s32 screen, s32 tensButtonId,
+                                                         s32 onesButtonId, s32 zeroAnim, s32 value, s32 frameCount) {
+    mValue = value;
+    mFrames = 0;
+    mFrameCount = frameCount;
+    mIsDone = FALSE;
+    Init(menuManager, screen, tensButtonId, onesButtonId, zeroAnim);
 }
 
 CAnimatedDoubleDigitCounter::~CAnimatedDoubleDigitCounter() {}
 
-void CAnimatedDoubleDigitCounter::func_ov026_020d0fac() {
-    s32 v1;
-    s32 v2;
+void CAnimatedDoubleDigitCounter::Update() {
+    s32 frameCount;
+    s32 frames;
 
-    if (mUnk_24 != 0) {
+    if (mIsDone != FALSE) {
         return;
     }
-    v1 = mUnk_20;
-    v2 = mUnk_1c;
-    if (v2 >= v1) {
-        func_ov026_020d065c(mUnk_18, 1);
-        mUnk_24 = 1;
+    frameCount = mFrameCount;
+    frames = mFrames;
+    if (frames >= frameCount) {
+        SetValue(mValue, 1);
+        mIsDone = TRUE;
         return;
     }
-    func_ov026_020d065c(mUnk_18 * v2 / v1, 1);
-    mUnk_1c = mUnk_1c + 1;
+    SetValue(mValue * frames / frameCount, 1);
+    mFrames = mFrames + 1;
 }
 
-s32 CAnimatedDoubleDigitCounter::func_ov026_020d1014() {
-    return mUnk_24;
+BOOL CAnimatedDoubleDigitCounter::IsDone() {
+    return mIsDone;
 }
 
-void CAnimatedDoubleDigitCounter::func_ov026_020d101c() {
-    func_ov026_020d065c(0, 1);
-    mUnk_1c = 0;
-    mUnk_24 = 0;
+void CAnimatedDoubleDigitCounter::Reset() {
+    SetValue(0, 1);
+    mFrames = 0;
+    mIsDone = FALSE;
 }
 
-void CAnimatedDoubleDigitCounter::func_ov026_020d1040() {
-    mUnk_24 = 0;
-    mUnk_1c = mUnk_20;
-    func_ov026_020d0fac();
+void CAnimatedDoubleDigitCounter::Finish() {
+    mIsDone = FALSE;
+    mFrames = mFrameCount;
+    Update();
 }
 
-CAnimatedQuadrupleDigitCounter::CAnimatedQuadrupleDigitCounter(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
-                                                               s32 a7, s32 a8, s32 a9) {
-    mUnk_0c = a8;
-    mUnk_10 = 0;
-    mUnk_14 = a9;
-    mUnk_18 = 0;
-    func_ov026_020d0b08(a1, a2, a3, a4, a5, a6, a7);
+CAnimatedQuadrupleDigitCounter::CAnimatedQuadrupleDigitCounter(MenuManager *menuManager, s32 screen,
+                                                               s32 thousandsButtonId, s32 hundredsButtonId,
+                                                               s32 tensButtonId, s32 onesButtonId, s32 zeroAnim,
+                                                               s32 value, s32 frameCount) {
+    mValue = value;
+    mFrames = 0;
+    mFrameCount = frameCount;
+    mIsDone = FALSE;
+    Init(menuManager, screen, thousandsButtonId, hundredsButtonId, tensButtonId, onesButtonId, zeroAnim);
 }
 
 CAnimatedQuadrupleDigitCounter::~CAnimatedQuadrupleDigitCounter() {}
 
-void CAnimatedQuadrupleDigitCounter::func_ov026_020d1110() {
-    s32 v1;
-    s32 v2;
+void CAnimatedQuadrupleDigitCounter::Update() {
+    s32 frameCount;
+    s32 frames;
 
-    if (mUnk_18 != 0) {
+    if (mIsDone != FALSE) {
         return;
     }
-    v1 = mUnk_14;
-    v2 = mUnk_10;
-    if (v2 >= v1) {
-        func_ov026_020d0ba0(mUnk_0c, 1);
-        mUnk_18 = 1;
+    frameCount = mFrameCount;
+    frames = mFrames;
+    if (frames >= frameCount) {
+        SetValue(mValue, 1);
+        mIsDone = TRUE;
         return;
     }
-    func_ov026_020d0ba0(mUnk_0c * v2 / v1, 1);
-    mUnk_10 = mUnk_10 + 1;
+    SetValue(mValue * frames / frameCount, 1);
+    mFrames = mFrames + 1;
 }
 
-s32 CAnimatedQuadrupleDigitCounter::func_ov026_020d1178() {
-    return mUnk_18;
+BOOL CAnimatedQuadrupleDigitCounter::IsDone() {
+    return mIsDone;
 }
 
-void CAnimatedQuadrupleDigitCounter::func_ov026_020d1180() {
-    func_ov026_020d0ba0(0, 1);
-    mUnk_10 = 0;
-    mUnk_18 = 0;
+void CAnimatedQuadrupleDigitCounter::Reset() {
+    SetValue(0, 1);
+    mFrames = 0;
+    mIsDone = FALSE;
 }
 
-void CAnimatedQuadrupleDigitCounter::func_ov026_020d11a4() {
-    mUnk_18 = 0;
-    mUnk_10 = mUnk_14;
-    func_ov026_020d1110();
+void CAnimatedQuadrupleDigitCounter::Finish() {
+    mIsDone = FALSE;
+    mFrames = mFrameCount;
+    Update();
 }
 
-CAnimatedTimeCounter::CAnimatedTimeCounter(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
-                                           s32 a9, s32 a10) {
-    mUnk_04 = a9;
-    mUnk_08 = 0;
-    mUnk_0c = a10;
-    mUnk_10 = 0;
-    mUnk_14[0] = new CDoubleDigitCounter();
-    mUnk_14[0]->func_ov026_020d0498(a1, a2, a3, a4, a5);
-    mUnk_14[1] = new CDoubleDigitCounter();
-    mUnk_14[1]->func_ov026_020d0498(a1, a2, a6, a7, a8);
+CAnimatedTimeCounter::CAnimatedTimeCounter(MenuManager *menuManager, s32 screen, s32 minuteTensId, s32 minuteOnesId,
+                                           s32 minuteZeroAnim, s32 secondTensId, s32 secondOnesId, s32 secondZeroAnim,
+                                           s32 seconds, s32 frameCount) {
+    mSeconds = seconds;
+    mFrames = 0;
+    mFrameCount = frameCount;
+    mIsDone = FALSE;
+    mTimeDigits[0] = new CDoubleDigitCounter();
+    mTimeDigits[0]->Init(menuManager, screen, minuteTensId, minuteOnesId, minuteZeroAnim);
+    mTimeDigits[1] = new CDoubleDigitCounter();
+    mTimeDigits[1]->Init(menuManager, screen, secondTensId, secondOnesId, secondZeroAnim);
 }
 
 CAnimatedTimeCounter::~CAnimatedTimeCounter() {
-    s32 v1;
+    s32 i;
 
-    for (v1 = 0; v1 < 2; v1++) {
-        if (mUnk_14[v1]) {
-            delete mUnk_14[v1];
-            mUnk_14[v1] = 0;
+    for (i = 0; i < 2; i++) {
+        if (mTimeDigits[i]) {
+            delete mTimeDigits[i];
+            mTimeDigits[i] = NULL;
         }
     }
 }
 
-void CAnimatedTimeCounter::func_ov026_020d133c() {
-    s32 v1;
-    s32 v2;
+void CAnimatedTimeCounter::Update() {
+    s32 frameCount;
+    s32 frames;
 
-    if (mUnk_10 != 0) {
+    if (mIsDone != FALSE) {
         return;
     }
-    v1 = mUnk_0c;
-    v2 = mUnk_08;
-    if (v2 >= v1) {
-        func_ov026_020d139c(mUnk_04);
-        mUnk_10 = 1;
+    frameCount = mFrameCount;
+    frames = mFrames;
+    if (frames >= frameCount) {
+        SetTime(mSeconds);
+        mIsDone = TRUE;
         return;
     }
-    func_ov026_020d139c(mUnk_04 * v2 / v1);
-    mUnk_08 = mUnk_08 + 1;
+    SetTime(mSeconds * frames / frameCount);
+    mFrames = mFrames + 1;
 }
 
-void CAnimatedTimeCounter::func_ov026_020d139c(s32 a1) {
-    s32 v1;
+void CAnimatedTimeCounter::SetTime(s32 time) {
+    s32 minutes;
 
-    mUnk_14[1]->func_ov026_020d065c(a1 % 0x3c, 0);
-    v1 = a1 / 0x3c;
-    mUnk_14[0]->func_ov026_020d065c(v1 % 0x3c, 0);
+    mTimeDigits[1]->SetValue(time % 0x3c, 0);
+    minutes = time / 0x3c;
+    mTimeDigits[0]->SetValue(minutes % 0x3c, 0);
 }
 
-s32 CAnimatedTimeCounter::func_ov026_020d1418() {
-    return mUnk_10;
+BOOL CAnimatedTimeCounter::IsDone() {
+    return mIsDone;
 }
 
-void CAnimatedTimeCounter::func_ov026_020d1420() {
-    mUnk_14[1]->func_ov026_020d065c(0, 0);
-    mUnk_14[0]->func_ov026_020d065c(0, 0);
-    mUnk_08 = 0;
-    mUnk_10 = 0;
+void CAnimatedTimeCounter::Reset() {
+    mTimeDigits[1]->SetValue(0, 0);
+    mTimeDigits[0]->SetValue(0, 0);
+    mFrames = 0;
+    mIsDone = FALSE;
 }
 
-void CAnimatedTimeCounter::func_ov026_020d1458() {
-    if (mUnk_10 != 0) {
+void CAnimatedTimeCounter::Finish() {
+    if (mIsDone != FALSE) {
         return;
     }
-    mUnk_08 = mUnk_0c;
-    func_ov026_020d133c();
+    mFrames = mFrameCount;
+    Update();
 }
 
-void CAnimatedTimeCounter::func_ov026_020d1478(s32 a1) {
-    s32 v1;
+void CAnimatedTimeCounter::SetVisible(s32 visible) {
+    s32 i;
 
-    for (v1 = 0; v1 < 2; v1++) {
-        mUnk_14[v1]->func_ov026_020d070c(a1);
+    for (i = 0; i < 2; i++) {
+        mTimeDigits[i]->SetVisible(visible);
     }
 }
 
-CButtonStamper::CButtonStamper(MenuManager *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    mUnk_04 = a1;
-    mUnk_08 = a2;
-    mUnk_0c = a3;
-    mUnk_10 = 0;
-    mUnk_14 = a4;
-    mUnk_18 = 0;
-    mUnk_24 = _ffix(_fmul(0x45800000, a5));
-    mUnk_28 = a6;
-    mUnk_2c = a7;
-    mUnk_30 = a8;
-    mUnk_1c = mUnk_04->GetComponentX(mUnk_08, mUnk_0c);
-    mUnk_20 = mUnk_04->GetComponentY(mUnk_08, mUnk_0c);
-    func_ov026_020d1674();
+CButtonStamper::CButtonStamper(MenuManager *menuManager, s32 screen, s32 buttonId, s32 frameCount, s32 startScale,
+                               s32 width, s32 height, s32 isExtObj) {
+    mMenuManager = menuManager;
+    mScreen = screen;
+    mButtonId = buttonId;
+    mFrames = 0;
+    mFrameCount = frameCount;
+    mIsDone = FALSE;
+    mStartScale = _ffix(_fmul(0x45800000, startScale));
+    mWidth = width;
+    mHeight = height;
+    mIsExtObj = isExtObj;
+    mTargetX = mMenuManager->GetComponentX(mScreen, mButtonId);
+    mTargetY = mMenuManager->GetComponentY(mScreen, mButtonId);
+    Reset();
 }
 
 CButtonStamper::~CButtonStamper() {}
 
-static inline void Unkov026_020d1544SetScale(CButtonStamper *a0, s32 x, s32 y) {
-    if (a0->mUnk_30 != 0) {
-        a0->mUnk_04->SetExtObjScale(a0->mUnk_08, a0->mUnk_0c, x, y);
+static inline void SetStampScale(CButtonStamper *stamper, s32 x, s32 y) {
+    if (stamper->mIsExtObj != FALSE) {
+        stamper->mMenuManager->SetExtObjScale(stamper->mScreen, stamper->mButtonId, x, y);
     } else {
-        a0->mUnk_04->SetButtonScale(a0->mUnk_08, a0->mUnk_0c, x, y);
+        stamper->mMenuManager->SetButtonScale(stamper->mScreen, stamper->mButtonId, x, y);
     }
 }
-static inline void Unkov026_020d1544SetMode(CButtonStamper *a0, s32 m) {
-    if (a0->mUnk_30 != 0) {
-        a0->mUnk_04->SetExtObjVisible(a0->mUnk_08, a0->mUnk_0c, m);
+static inline void SetStampVisible(CButtonStamper *stamper, s32 visible) {
+    if (stamper->mIsExtObj != FALSE) {
+        stamper->mMenuManager->SetExtObjVisible(stamper->mScreen, stamper->mButtonId, visible);
     } else {
-        a0->mUnk_04->SetButtonVisible(a0->mUnk_08, a0->mUnk_0c, m);
+        stamper->mMenuManager->SetButtonVisible(stamper->mScreen, stamper->mButtonId, visible);
     }
 }
-void CButtonStamper::func_ov026_020d1544() {
-    if (mUnk_18 != 0) {
+void CButtonStamper::Update() {
+    if (mIsDone != FALSE) {
         return;
     }
-    if (mUnk_10 >= mUnk_14) {
-        Unkov026_020d1544SetScale(this, 0x1000, 0x1000);
-        mUnk_04->SetComponentPosition(mUnk_08, mUnk_0c, mUnk_1c, mUnk_20);
-        mUnk_18 = 1;
+    if (mFrames >= mFrameCount) {
+        SetStampScale(this, 0x1000, 0x1000);
+        mMenuManager->SetComponentPosition(mScreen, mButtonId, mTargetX, mTargetY);
+        mIsDone = TRUE;
         return;
     }
-    if (mUnk_10 == 0) {
-        Unkov026_020d1544SetMode(this, 1);
+    if (mFrames == 0) {
+        SetStampVisible(this, 1);
     }
-    s32 s = mUnk_24;
-    s32 v = (s - (s - 0x1000) * mUnk_10 / mUnk_14) & ~0xff;
-    Unkov026_020d1544SetScale(this, v, v);
-    s32 x = mUnk_1c - (((v * mUnk_28) >> 0xc) - mUnk_28) / 2;
-    s32 y = mUnk_20 - (((v * mUnk_2c) >> 0xc) - mUnk_2c) / 2;
-    mUnk_04->SetComponentPosition(mUnk_08, mUnk_0c, x, y);
-    mUnk_10++;
+    s32 startScale = mStartScale;
+    s32 scale = (startScale - (startScale - 0x1000) * mFrames / mFrameCount) & ~0xff;
+    SetStampScale(this, scale, scale);
+    s32 x = mTargetX - (((scale * mWidth) >> 0xc) - mWidth) / 2;
+    s32 y = mTargetY - (((scale * mHeight) >> 0xc) - mHeight) / 2;
+    mMenuManager->SetComponentPosition(mScreen, mButtonId, x, y);
+    mFrames++;
 }
 
-s32 CButtonStamper::func_ov026_020d166c() {
-    return mUnk_18;
+BOOL CButtonStamper::IsDone() {
+    return mIsDone;
 }
 
-void CButtonStamper::func_ov026_020d1674() {
-    mUnk_18 = 0;
-    mUnk_10 = 0;
-    if (mUnk_30 != 0) {
-        mUnk_04->SetExtObjScale(mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
-        mUnk_04->SetExtObjVisible(mUnk_08, mUnk_0c, 0);
+void CButtonStamper::Reset() {
+    mIsDone = FALSE;
+    mFrames = 0;
+    if (mIsExtObj != FALSE) {
+        mMenuManager->SetExtObjScale(mScreen, mButtonId, mStartScale, mStartScale);
+        mMenuManager->SetExtObjVisible(mScreen, mButtonId, 0);
         return;
     }
-    mUnk_04->SetButtonScale(mUnk_08, mUnk_0c, mUnk_24, mUnk_24);
-    mUnk_04->SetButtonVisible(mUnk_08, mUnk_0c, 0);
+    mMenuManager->SetButtonScale(mScreen, mButtonId, mStartScale, mStartScale);
+    mMenuManager->SetButtonVisible(mScreen, mButtonId, 0);
 }
 
-void CButtonStamper::func_ov026_020d16d8() {
-    MenuManager *v1;
-    s32 v2;
-    s32 v3;
+void CButtonStamper::Finish() {
+    MenuManager *menuManager;
+    s32 screen;
+    s32 buttonId;
 
-    if (mUnk_18 != 0) {
+    if (mIsDone != FALSE) {
         return;
     }
-    v3 = mUnk_0c;
-    v1 = mUnk_04;
-    v2 = mUnk_08;
-    if (mUnk_30 != 0) {
-        v1->SetExtObjVisible(v2, v3, 1);
+    buttonId = mButtonId;
+    menuManager = mMenuManager;
+    screen = mScreen;
+    if (mIsExtObj != FALSE) {
+        menuManager->SetExtObjVisible(screen, buttonId, 1);
     } else {
-        v1->SetButtonVisible(v2, v3, 1);
+        menuManager->SetButtonVisible(screen, buttonId, 1);
     }
-    mUnk_10 = mUnk_14;
-    func_ov026_020d1544();
+    mFrames = mFrameCount;
+    Update();
 }
 
-s32 CButtonStamper::func_ov026_020d1720() {
-    return mUnk_0c;
+s32 CButtonStamper::GetButtonId() {
+    return mButtonId;
 }
 
-Unkov026_020d1cd4Z::Unkov026_020d1cd4Z() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
-    mUnk_1c = 0;
-    mUnk_20 = 0;
-    mUnk_24 = 0;
-    mUnk_28 = 3;
-    mUnk_2c.mUnk_00 = 0;
-    mUnk_2c.mUnk_04 = 0x40;
-    mUnk_2c.mUnk_08 = 0x68;
-    mUnk_2c.mUnk_0c = 0x42;
-    mUnk_3c.mUnk_00 = 0x98;
-    mUnk_3c.mUnk_04 = 0x40;
-    mUnk_3c.mUnk_08 = 0x68;
-    mUnk_3c.mUnk_0c = 0x42;
+TwoButtonPrompt::TwoButtonPrompt() {
+    mMenuManager = NULL;
+    mScreen = 0;
+    mFirstButtonId = 0;
+    mSecondButtonId = 0;
+    mFirstButtonY = 0;
+    mSecondButtonY = 0;
+    mChosenButtonId = 0;
+    mState = TWO_BUTTON_STATE_CLOSED;
+    mStateFrames = 0;
+    mTouchedIndex = 3;
+    mFirstButtonRect.mUnk_00 = 0;
+    mFirstButtonRect.mUnk_04 = 0x40;
+    mFirstButtonRect.mUnk_08 = 0x68;
+    mFirstButtonRect.mUnk_0c = 0x42;
+    mSecondButtonRect.mUnk_00 = 0x98;
+    mSecondButtonRect.mUnk_04 = 0x40;
+    mSecondButtonRect.mUnk_08 = 0x68;
+    mSecondButtonRect.mUnk_0c = 0x42;
 }
 
-Unkov026_020d1cd4Z::~Unkov026_020d1cd4Z() {}
+TwoButtonPrompt::~TwoButtonPrompt() {}
 
-void Unkov026_020d1cd4Z::func_ov026_020d1790(CMultiPlayMenuScene *a1, MenuManager *a2, s32 a3, s32 a4, s32 a5) {
-    mUnk_00 = a1;
-    mUnk_04 = a2;
-    mUnk_08 = a3;
-    mUnk_0c = a4;
-    mUnk_10 = a5;
-    mUnk_14 = mUnk_04->GetComponentY(mUnk_08, mUnk_0c);
-    mUnk_18 = mUnk_04->GetComponentY(mUnk_08, mUnk_10);
-    mUnk_04->SetComponentPosition(mUnk_08, mUnk_0c, -0x68, mUnk_14);
-    mUnk_04->SetComponentPosition(mUnk_08, mUnk_10, 0x100, mUnk_18);
+void TwoButtonPrompt::Init(CMultiPlayMenuScene *scene, MenuManager *menuManager, s32 screen, s32 firstButtonId,
+                           s32 secondButtonId) {
+    mScene = scene;
+    mMenuManager = menuManager;
+    mScreen = screen;
+    mFirstButtonId = firstButtonId;
+    mSecondButtonId = secondButtonId;
+    mFirstButtonY = mMenuManager->GetComponentY(mScreen, mFirstButtonId);
+    mSecondButtonY = mMenuManager->GetComponentY(mScreen, mSecondButtonId);
+    mMenuManager->SetComponentPosition(mScreen, mFirstButtonId, -0x68, mFirstButtonY);
+    mMenuManager->SetComponentPosition(mScreen, mSecondButtonId, 0x100, mSecondButtonY);
 }
 
-void Unkov026_020d1cd4Z::func_ov026_020d1804() {
-    mUnk_04->SetButtonAnimation(mUnk_08, mUnk_0c, 1);
-    mUnk_04->SetButtonAnimation(mUnk_08, mUnk_10, 3);
-    mUnk_04->StartComponentMove(mUnk_08, mUnk_0c, 0, mUnk_14, 0xa);
-    mUnk_04->StartComponentMove(mUnk_08, mUnk_10, 0x98, mUnk_18, 0xa);
-    mUnk_28 = 3;
-    func_ov026_020d1cd4(1);
+void TwoButtonPrompt::Open() {
+    mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 1);
+    mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 3);
+    mMenuManager->StartComponentMove(mScreen, mFirstButtonId, 0, mFirstButtonY, 0xa);
+    mMenuManager->StartComponentMove(mScreen, mSecondButtonId, 0x98, mSecondButtonY, 0xa);
+    mTouchedIndex = 3;
+    SetState(TWO_BUTTON_STATE_OPENING);
 }
 
-s32 Unkov026_020d1cd4Z::func_ov026_020d1884() {
-    return mUnk_20 != 0;
+BOOL TwoButtonPrompt::IsOpen() {
+    return mState != TWO_BUTTON_STATE_CLOSED;
 }

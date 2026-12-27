@@ -54,18 +54,27 @@
 #include "main/code_02008470.h"
 #include "main/scene_ids.h"
 
+// CMultiPlayQuestDictionaryScene::mState
+#define DICTIONARY_STATE_LIST 0
+#define DICTIONARY_STATE_PAGE 1
+#define DICTIONARY_STATE_NONE 3
+// CMultiPlayQuestDictionaryScene::mListKind
+#define DICTIONARY_LIST_ENTRY 0
+#define DICTIONARY_LIST_QUEST 1
+#define DICTIONARY_LIST_NONE 3
 CMultiPlayQuestDictionaryScene::CMultiPlayQuestDictionaryScene()
-    : CMultiPlayScrollMenuScene(0), mUnk_23c8(3), mUnk_23cc(3), mUnk_23d8(0), mUnk_23ec(0), mUnk_23f0(0), mUnk_23f4(0),
-      mUnk_23f8(0), mUnk_23fc(0), mUnk_2400(0), mUnk_240c(0), mUnk_2410(0) {
-    mUnk_2470 = -1;
-    mUnk_2474 = 0;
-    mUnk_2478 = 0;
-    mUnk_247c = 0;
-    mUnk_2480 = 0;
-    MI_CpuFill8(mUnk_23d0, 0, 8);
-    MI_CpuFill8(&mUnk_23dc, 0, 8);
-    MI_CpuFill8(mUnk_23e4, 0, 8);
-    MI_CpuFill8(&mUnk_2404, 0, 8);
+    : CMultiPlayScrollMenuScene(0), mState(DICTIONARY_STATE_NONE), mListKind(DICTIONARY_LIST_NONE), mListedIds(NULL),
+      mSavedListScroll(0), mSavedListRow(0), mOpenedId(0), mFirstPageIndex(0), mLastPageIndex(0), mPageIndex(0),
+      mNeedsRedraw(FALSE), mNeedsButtonLabels(FALSE) {
+    mPictureFileId = -1;
+    mPictureText = NULL;
+    mPictureTextOam = 0;
+    mPictureTextCharIndex = 0;
+    mPictureTextBoxCount = 0;
+    MI_CpuFill8(mSelectedIndexes, 0, 8);
+    MI_CpuFill8(&mEntryCount, 0, 8);
+    MI_CpuFill8(mListedCounts, 0, 8);
+    MI_CpuFill8(&mPreviousPressTimer, 0, 8);
 }
 
 CMultiPlayQuestDictionaryScene::~CMultiPlayQuestDictionaryScene() {}
@@ -88,30 +97,30 @@ void CMultiPlayQuestDictionaryScene::func_v16() {
 }
 
 void CMultiPlayQuestDictionaryScene::func_v18() {
-    s32 t0;
-    s32 t1;
+    s32 sizeCode;
+    s32 bgKind;
 
-    BgControl sp34;
-    struct BgControlParams sp18;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    struct UnkS32x4 sp8 __attribute__((aligned(4)));
-    sp34.SetBg(7);
-    sp18.mColorMode = 0;
-    sp18.mExtPlttSlot = 0;
-    sp18.mAreaOver = 0;
-    t0 = 2;
-    t1 = BG_KIND_DC_BMP;
-    sp18.mKind = t1;
-    sp18.mSizeCode = t0;
-    sp18.mScreenBase = 0;
-    sp18.mCharBase = 0;
-    sp34.SetControl(&sp18);
+    struct UnkS32x4 affine __attribute__((aligned(4)));
+    bgControl.SetBg(7);
+    bgParams.mColorMode = 0;
+    bgParams.mExtPlttSlot = 0;
+    bgParams.mAreaOver = 0;
+    sizeCode = 2;
+    bgKind = BG_KIND_DC_BMP;
+    bgParams.mKind = bgKind;
+    bgParams.mSizeCode = sizeCode;
+    bgParams.mScreenBase = 0;
+    bgParams.mCharBase = 0;
+    bgControl.SetControl(&bgParams);
     reg_G2S_DB_BG3OFS = 0;
-    sp8.mUnk_04 = 0;
-    sp8.mUnk_08 = 0;
-    sp8.mUnk_00 = 0x1000;
-    sp8.mUnk_0c = 0x1000;
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (const s32 *) &sp8, 0x80, 0x60, 0, 0);
+    affine.mUnk_04 = 0;
+    affine.mUnk_08 = 0;
+    affine.mUnk_00 = 0x1000;
+    affine.mUnk_0c = 0x1000;
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (const s32 *) &affine, 0x80, 0x60, 0, 0);
 }
 
 void CMultiPlayQuestDictionaryScene::func_v21() {
@@ -119,53 +128,53 @@ void CMultiPlayQuestDictionaryScene::func_v21() {
 }
 
 void CMultiPlayQuestDictionaryScene::func_v22() {
-    COBJText *v1;
+    COBJText *pictureText;
 
     LoadSoundGroup(0xe5);
     LoadSoundGroup(0x1fb);
     StartSeqIfStopped(0x31, 0x30);
-    mUnk_23d8 = new s32 *[2];
+    mListedIds = new s32 *[2];
     mUnk_2398->FindOrLoad(0x10000ec);
     mUnk_2398->FindOrLoad(0x10000ed);
     mUnk_2398->FindOrLoad(0x10000ee);
     mUnk_2398->FindOrLoad(0x10000f4);
     mUnk_10.StartLoadMenu(0, 0x1389, 0x3000, 0x800, 0, 1, 0);
-    v1 = new COBJText();
-    mUnk_2474 = v1;
-    mUnk_2474->InitBoxes(0xa);
+    pictureText = new COBJText();
+    mPictureText = pictureText;
+    mPictureText->InitBoxes(0xa);
     gPaletteFiles.UploadRowByFileId(1, 1, 0xe, 0x1000117);
     gPaletteFiles.UploadRowByFileId(1, 1, 0xf, 0x1000116);
-    func_ov026_020d289c();
-    func_ov026_020d29ec();
+    InitLabelTextBoxes();
+    InitLists();
     mUnk_10.SetButtonPriority(0, 0x17, 1);
     mUnk_10.SetButtonPriority(0, 0x18, 1);
     mUnk_10.SetButtonPriority(0, 0x15, 1);
     mUnk_10.SetButtonPriority(0, 0x16, 1);
-    func_ov026_020d3668(0);
+    SetState(DICTIONARY_STATE_LIST);
     mUnk_10.SetScrollListEnabled(0);
 }
 
 void CMultiPlayQuestDictionaryScene::func_v23() {
-    s32 v1;
+    s32 i;
 
-    for (v1 = 0; v1 < 2; v1++) {
-        if (mUnk_23d8[v1] != 0) {
-            delete[] mUnk_23d8[v1];
-            mUnk_23d8[v1] = 0;
+    for (i = 0; i < 2; i++) {
+        if (mListedIds[i] != NULL) {
+            delete[] mListedIds[i];
+            mListedIds[i] = NULL;
         }
     }
-    if (mUnk_23d8 != 0) {
-        delete[] mUnk_23d8;
-        mUnk_23d8 = 0;
+    if (mListedIds != NULL) {
+        delete[] mListedIds;
+        mListedIds = NULL;
     }
-    if (mUnk_2474 == 0) {
+    if (mPictureText == NULL) {
         return;
     }
-    delete mUnk_2474;
-    mUnk_2474 = 0;
+    delete mPictureText;
+    mPictureText = NULL;
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d289c() {
+void CMultiPlayQuestDictionaryScene::InitLabelTextBoxes() {
     mUnk_10.InitLabelTextBox(0, 0xb, 0, 0x1000115, -1, -1);
     mUnk_10.InitLabelTextBox(0, 0x19, 0, 0x1000115, -1, -1);
     mUnk_10.InitLabelTextBox(0, 0x1a, 1, 0x1000115, -1, -1);
@@ -176,136 +185,137 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d289c() {
     mUnk_10.InitLabelTextBox(0, 0x11, 6, 0x1000115, -1, -1);
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d29ec() {
-    s32 v1;
-    s32 v2;
-    s32 v4;
+void CMultiPlayQuestDictionaryScene::InitLists() {
+    s32 entryCount;
+    s32 entryBytes;
+    s32 questBytes;
 
-    v1 = mUnk_2398->GetMessageCount(0x10000ee) - 1;
-    v2 = v1 << 2;
-    mUnk_23dc = v1;
-    mUnk_23d8[0] = (s32 *) AllocMemory(v2, 4);
-    MIi_CpuClearFast(0, mUnk_23d8[0], v2);
-    func_ov026_020d2ba4();
-    mUnk_23e0 = mUnk_2398->GetMessageCount(0x10000f4);
-    v4 = mUnk_23e0 << 2;
-    mUnk_23d8[1] = (s32 *) AllocMemory(v4, 4);
-    MIi_CpuClearFast(0, mUnk_23d8[1], v4);
-    func_ov026_020d2b34();
-    mUnk_10.CreateScrollList(8, mUnk_23e8, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
+    entryCount = mUnk_2398->GetMessageCount(0x10000ee) - 1;
+    entryBytes = entryCount << 2;
+    mEntryCount = entryCount;
+    mListedIds[DICTIONARY_LIST_ENTRY] = (s32 *) AllocMemory(entryBytes, 4);
+    MIi_CpuClearFast(0, mListedIds[DICTIONARY_LIST_ENTRY], entryBytes);
+    CollectListedEntries();
+    mQuestCount = mUnk_2398->GetMessageCount(0x10000f4);
+    questBytes = mQuestCount << 2;
+    mListedIds[DICTIONARY_LIST_QUEST] = (s32 *) AllocMemory(questBytes, 4);
+    MIi_CpuClearFast(0, mListedIds[DICTIONARY_LIST_QUEST], questBytes);
+    CollectListedQuests();
+    mUnk_10.CreateScrollList(8, mListedQuestCount, 0x100, 0x10, 0x28, 0xd0, 0x80, 1, 2, 3, 4, 2);
     mUnk_10.SetScrollButtonAnimations(2, 1, 0, 5, 4, 3);
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d2b34() {
-    SaveData *gd32c = &gSaveData;
-    s32 v1;
+void CMultiPlayQuestDictionaryScene::CollectListedQuests() {
+    SaveData *saveData = &gSaveData;
+    s32 quest;
 
-    v1 = 0;
-    mUnk_23e8 = v1;
-    for (; v1 < mUnk_23e0; v1++) {
-        if (gd32c->GetMultiQuestState(v1) >= 3) {
-            mUnk_23d8[1][mUnk_23e8] = v1;
-            *(&mUnk_23e8) = *(&mUnk_23e8) + 1;
+    quest = 0;
+    mListedQuestCount = quest;
+    for (; quest < mQuestCount; quest++) {
+        if (saveData->GetMultiQuestState(quest) >= 3) {
+            mListedIds[DICTIONARY_LIST_QUEST][mListedQuestCount] = quest;
+            *(&mListedQuestCount) = *(&mListedQuestCount) + 1;
         }
     }
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d2ba4() {
-    s32 v1;
+void CMultiPlayQuestDictionaryScene::CollectListedEntries() {
+    s32 entry;
 
-    v1 = 0;
-    mUnk_23e4[0] = v1;
-    if (mUnk_23dc <= 0) {
+    entry = 0;
+    mListedCounts[DICTIONARY_LIST_ENTRY] = entry;
+    if (mEntryCount <= 0) {
         return;
     }
     do {
-        if (gSaveData.GetDictionaryEntryState(v1) != 0) {
-            mUnk_23d8[0][mUnk_23e4[0]] = v1;
-            *(&mUnk_23e4[0]) = *(&mUnk_23e4[0]) + 1;
+        if (gSaveData.GetDictionaryEntryState(entry) != 0) {
+            mListedIds[DICTIONARY_LIST_ENTRY][mListedCounts[DICTIONARY_LIST_ENTRY]] = entry;
+            *(&mListedCounts[DICTIONARY_LIST_ENTRY]) = *(&mListedCounts[DICTIONARY_LIST_ENTRY]) + 1;
         }
-        v1++;
-    } while (v1 < mUnk_23dc);
+        entry++;
+    } while (entry < mEntryCount);
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d2c14(s32 a1, s32 a2) {
-    s32 v1;
-    class SaveData *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void CMultiPlayQuestDictionaryScene::PrintListRow(s32 row, s32 index) {
+    s32 listKind;
+    class SaveData *saveData;
+    s32 entry;
+    BOOL isEntryOpened;
+    s32 quest;
+    BOOL isQuestOpened;
 
-    mUnk_10.ClearLabelArea(0, 0xb, 0, 0, a1 << 4, 0xb0, 0x10);
-    v1 = mUnk_23cc;
-    v2 = &gSaveData;
-    if (a2 < mUnk_23e4[v1]) {
-        switch (v1) {
-            case 0:
-                v3 = mUnk_23d8[v1][a2];
-                v4 = v2->GetDictionaryEntryState(v3) == 2;
-                if (v4 != 0) {
-                    mUnk_10.QueueScreenCopy(0, a1);
+    mUnk_10.ClearLabelArea(0, 0xb, 0, 0, row << 4, 0xb0, 0x10);
+    listKind = mListKind;
+    saveData = &gSaveData;
+    if (index < mListedCounts[listKind]) {
+        switch (listKind) {
+            case DICTIONARY_LIST_ENTRY:
+                entry = mListedIds[listKind][index];
+                isEntryOpened = saveData->GetDictionaryEntryState(entry) == 2;
+                if (isEntryOpened != FALSE) {
+                    mUnk_10.QueueScreenCopy(0, row);
                 } else {
-                    mUnk_10.QueueScreenCopy(0, a1 + 0x10);
+                    mUnk_10.QueueScreenCopy(0, row + 0x10);
                 }
-                mUnk_10.PrintLabelText(0, 0xb, (mUnk_2398->GetMessage(0x10000ee, v3 + 1)), 0, (a1 << 4) + 1, 1, 0, 0);
+                mUnk_10.PrintLabelText(0, 0xb, (mUnk_2398->GetMessage(0x10000ee, entry + 1)), 0, (row << 4) + 1, 1, 0,
+                                       0);
                 break;
-            case 1:
-                v5 = mUnk_23d8[v1][a2];
-                v6 = v2->GetDictionaryQuestState(v5) == 2;
-                if (v6 != 0) {
-                    mUnk_10.QueueScreenCopy(0, a1);
+            case DICTIONARY_LIST_QUEST:
+                quest = mListedIds[listKind][index];
+                isQuestOpened = saveData->GetDictionaryQuestState(quest) == 2;
+                if (isQuestOpened != FALSE) {
+                    mUnk_10.QueueScreenCopy(0, row);
                 } else {
-                    mUnk_10.QueueScreenCopy(0, a1 + 0x10);
+                    mUnk_10.QueueScreenCopy(0, row + 0x10);
                 }
-                mUnk_10.PrintLabelText(0, 0xb, mUnk_2398->GetMessage(0x10000f4, v5), 0, (a1 << 4) + 1, 1, 0, 0);
+                mUnk_10.PrintLabelText(0, 0xb, mUnk_2398->GetMessage(0x10000f4, quest), 0, (row << 4) + 1, 1, 0, 0);
                 break;
         }
     } else {
-        mUnk_10.QueueScreenCopy(0, a1);
+        mUnk_10.QueueScreenCopy(0, row);
     }
 }
 
-s32 CMultiPlayQuestDictionaryScene::func_ov026_020d2ddc(s32 a1, s32 a2) {
-    s32 v1;
-    s32 r5;
+BOOL CMultiPlayQuestDictionaryScene::SetListKind(s32 listKind, s32 resetsList) {
+    s32 row;
+    BOOL changed;
 
-    r5 = 0;
-    if (mUnk_23cc != a1) {
-        mUnk_23cc = a1;
-        switch (a1) {
-            case 0:
+    changed = FALSE;
+    if (mListKind != listKind) {
+        mListKind = listKind;
+        switch (listKind) {
+            case DICTIONARY_LIST_ENTRY:
                 mUnk_10.SetButtonAnimation(0, 0x17, 5);
                 mUnk_10.SetButtonAnimation(0, 0x18, 4);
                 break;
-            case 1:
+            case DICTIONARY_LIST_QUEST:
                 mUnk_10.SetButtonAnimation(0, 0x17, 4);
                 mUnk_10.SetButtonAnimation(0, 0x18, 5);
                 break;
         }
         mUnk_10.ResetPressedId();
-        if (a2 != 0) {
-            mUnk_10.ResetScrollList(mUnk_23e4[mUnk_23cc]);
-            for (v1 = 0; v1 < 8; v1++) {
-                func_ov026_020d2c14(v1, v1);
+        if (resetsList != 0) {
+            mUnk_10.ResetScrollList(mListedCounts[mListKind]);
+            for (row = 0; row < 8; row++) {
+                PrintListRow(row, row);
             }
-            mUnk_10.SetListScrollAndRow(mUnk_23ec, mUnk_23f0);
-            mUnk_23ec = 0;
-            mUnk_23f0 = 0;
+            mUnk_10.SetListScrollAndRow(mSavedListScroll, mSavedListRow);
+            mSavedListScroll = 0;
+            mSavedListRow = 0;
         }
-        r5 = 1;
+        changed = TRUE;
     }
-    return r5;
+    return changed;
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d2ee0() {
-    s32 v1;
-    s32 v2;
-    const char *v3;
+void CMultiPlayQuestDictionaryScene::PrintStateLabels() {
+    s32 state;
+    s32 listKind;
+    const char *title;
 
-    v1 = mUnk_23c8;
-    switch (v1) {
-        case 0:
+    state = mState;
+    switch (state) {
+        case DICTIONARY_STATE_LIST:
             mUnk_10.ClearLabel(0, 0xd, 0);
             mUnk_10.ClearLabel(0, 0xe, 0);
             mUnk_10.ClearLabel(0, 0xf, 0);
@@ -313,54 +323,54 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d2ee0() {
             mUnk_10.ClearLabel(0, 0x11, 0);
             mUnk_10.ClearLabel(0, 0x19, 0);
             mUnk_10.ClearLabel(0, 0x1a, 0);
-            v2 = mUnk_23cc;
-            switch (v2) {
+            listKind = mListKind;
+            switch (listKind) {
                 default:
                     return;
-                case 0:
+                case DICTIONARY_LIST_ENTRY:
                     mUnk_10.PrintLabelText(0, 0x19, mUnk_2398->GetMessage(0x10000ed, 5), 0x20, 0, 3, 1, 0);
                     mUnk_10.PrintLabelText(0, 0x1a, mUnk_2398->GetMessage(0x10000ed, 1), 0x20, 0, 7, 1, 0);
                     return;
-                case 1:
+                case DICTIONARY_LIST_QUEST:
                     mUnk_10.PrintLabelText(0, 0x19, mUnk_2398->GetMessage(0x10000ed, 5), 0x20, 0, 7, 1, 0);
                     mUnk_10.PrintLabelText(0, 0x1a, mUnk_2398->GetMessage(0x10000ed, 1), 0x20, 0, 3, 1, 0);
                     return;
             }
             break;
-        case 1:
+        case DICTIONARY_STATE_PAGE:
             mUnk_10.ClearLabel(0, 0xd, 0);
             mUnk_10.ClearLabel(0, 0xb, 0);
             mUnk_10.ClearLabel(0, 0x19, 0);
             mUnk_10.ClearLabel(0, 0x1a, 0);
-            v3 = mUnk_23cc == 0 ? mUnk_2398->GetMessage(0x10000ee, mUnk_23f4 + 1)
-                                : mUnk_2398->GetMessage(0x10000f4, mUnk_23f4);
-            mUnk_10.PrintLabelText(0, 0xd, v3, 0x60, 0, 3, 1, 0);
-            func_ov026_020d38f4();
+            title = mListKind == DICTIONARY_LIST_ENTRY ? mUnk_2398->GetMessage(0x10000ee, mOpenedId + 1)
+                                                       : mUnk_2398->GetMessage(0x10000f4, mOpenedId);
+            mUnk_10.PrintLabelText(0, 0xd, title, 0x60, 0, 3, 1, 0);
+            PrintPage();
             break;
     }
 }
 
 s32 CMultiPlayQuestDictionaryScene::Update() {
-    s32 v1;
+    s32 i;
 
-    for (v1 = 0; v1 < mUnk_2480; v1++) {
-        mUnk_2474->func_v9(v1);
+    for (i = 0; i < mPictureTextBoxCount; i++) {
+        mPictureText->func_v9(i);
     }
     CMultiPlayMenuScene::Update();
 }
 
-extern const s32 data_ov026_020e5d00[44];
-const s32 data_ov026_020e5d00[44] = {104, 106, 107, 108, 109, 109, 123, 124, 77,  80,  82, 83, 113, 113, 81,
-                                     81,  99,  99,  100, 103, 95,  95,  84,  85,  86,  90, 91, 91,  117, 117,
-                                     110, 110, 118, 122, 93,  94,  114, 115, 111, 112, 97, 98, 0,   0};
+extern const s32 gDictionaryEntryPages[44];
+const s32 gDictionaryEntryPages[44] = {104, 106, 107, 108, 109, 109, 123, 124, 77,  80,  82, 83, 113, 113, 81,
+                                       81,  99,  99,  100, 103, 95,  95,  84,  85,  86,  90, 91, 91,  117, 117,
+                                       110, 110, 118, 122, 93,  94,  114, 115, 111, 112, 97, 98, 0,   0};
 
-extern const s32 data_ov026_020e5db0[50];
-const s32 data_ov026_020e5db0[50] = {0,  0,  1,  3,  4,  5,  6,  7,  8,  9,  10, 11, 13, 15, 17, 18, 19,
-                                     20, 22, 23, 25, 28, 30, 31, 33, 35, 36, 37, 38, 40, 43, 44, 46, 48,
-                                     49, 50, 52, 56, 58, 59, 60, 61, 62, 63, 64, 68, 69, 72, 74, 75};
+extern const s32 gDictionaryQuestPages[50];
+const s32 gDictionaryQuestPages[50] = {0,  0,  1,  3,  4,  5,  6,  7,  8,  9,  10, 11, 13, 15, 17, 18, 19,
+                                       20, 22, 23, 25, 28, 30, 31, 33, 35, 36, 37, 38, 40, 43, 44, 46, 48,
+                                       49, 50, 52, 56, 58, 59, 60, 61, 62, 63, 64, 68, 69, 72, 74, 75};
 
-extern const s32 data_ov026_020e5e78[125];
-const s32 data_ov026_020e5e78[125] = {
+extern const s32 gDictionaryPagePictures[125];
+const s32 gDictionaryPagePictures[125] = {
     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152, 5152,     5152,
     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152, 5152,     5152,
     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152,     5152, 5152,     5152,
@@ -374,147 +384,147 @@ const s32 data_ov026_020e5e78[125] = {
     5171,     5172,     5172,     16777566, 5173};
 
 void CMultiPlayQuestDictionaryScene::Draw() {
-    s32 v1;
+    s32 i;
 
-    for (v1 = 0; v1 < mUnk_2480; v1++) {
-        mUnk_2474->ArrangeBox(v1);
+    for (i = 0; i < mPictureTextBoxCount; i++) {
+        mPictureText->ArrangeBox(i);
     }
     CMultiPlayMenuScene::Draw();
 }
 
 void CMultiPlayQuestDictionaryScene::func_v24() {
-    if (mUnk_240c != 0) {
-        if (mUnk_23c8 == 0) {
+    if (mNeedsRedraw != FALSE) {
+        if (mState == DICTIONARY_STATE_LIST) {
             GX_SetVisiblePlane(0x17);
         } else {
             GX_SetVisiblePlane(0x18);
         }
-        func_ov026_020d2ee0();
+        PrintStateLabels();
         mUnk_10.SetButtonAnimation(0, 0, 0);
-        mUnk_240c = 0;
+        mNeedsRedraw = FALSE;
     }
-    if (mUnk_2410 != 0) {
-        func_ov026_020d3a6c();
-        mUnk_2410 = 0;
+    if (mNeedsButtonLabels != FALSE) {
+        PrintPageButtonLabels();
+        mNeedsButtonLabels = FALSE;
     }
-    func_ov026_020d3334();
-    if (func_ov026_020d023c(this) == 0 && func_ov026_020d33d4() == 0) {
-        func_ov026_020d3530(mUnk_10.GetPressedButtonId(1));
+    UpdateScrollList();
+    if (IsMenuScreenMoving(this) == FALSE && UpdateKeyInput() == FALSE) {
+        OnButtonPressed(mUnk_10.GetPressedButtonId(1));
     }
-    func_ov026_020d3c94();
+    UpdatePageButtons();
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d3334() {
-    struct Vec2 *v1;
+void CMultiPlayQuestDictionaryScene::UpdateScrollList() {
+    struct Vec2 *rowToRedraw;
 
-    if (mUnk_23d0[mUnk_23cc] != mUnk_10.GetScrollSelectedIndex()) {
-        mUnk_23d0[mUnk_23cc] = mUnk_10.GetScrollSelectedIndex();
-        if (mUnk_23d0[mUnk_23cc] < 0) {
-            mUnk_23d0[mUnk_23cc] = 0;
+    if (mSelectedIndexes[mListKind] != mUnk_10.GetScrollSelectedIndex()) {
+        mSelectedIndexes[mListKind] = mUnk_10.GetScrollSelectedIndex();
+        if (mSelectedIndexes[mListKind] < 0) {
+            mSelectedIndexes[mListKind] = 0;
         }
     }
-    v1 = mUnk_10.GetScrollRowToRedraw();
-    if (!v1) {
+    rowToRedraw = mUnk_10.GetScrollRowToRedraw();
+    if (!rowToRedraw) {
         return;
     }
     do {
-        func_ov026_020d2c14(v1->mX, v1->mY);
-        v1->mX = -1;
-        v1->mY = -1;
-        v1 = mUnk_10.GetScrollRowToRedraw();
-    } while (v1);
+        PrintListRow(rowToRedraw->mX, rowToRedraw->mY);
+        rowToRedraw->mX = -1;
+        rowToRedraw->mY = -1;
+        rowToRedraw = mUnk_10.GetScrollRowToRedraw();
+    } while (rowToRedraw);
 }
 
-s32 CMultiPlayQuestDictionaryScene::func_ov026_020d33d4() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+BOOL CMultiPlayQuestDictionaryScene::UpdateKeyInput() {
+    s32 state;
+    BOOL handled;
+    s32 listKeys;
+    s32 pageKeys;
 
-    v1 = mUnk_23c8;
-    v2 = 1;
-    switch (v1) {
-        case 0:
-            v3 = gKeyInput.GetPadKey()->mPressed;
-            if ((u16) (v3 & 1) != 0) {
-                if (mUnk_23e4[mUnk_23cc] > 0) {
-                    func_ov026_020d3530(4);
+    state = mState;
+    handled = TRUE;
+    switch (state) {
+        case DICTIONARY_STATE_LIST:
+            listKeys = gKeyInput.GetPadKey()->mPressed;
+            if ((u16) (listKeys & 1) != 0) {
+                if (mListedCounts[mListKind] > 0) {
+                    OnButtonPressed(4);
                 }
-            } else if ((u16) (v3 & 2) != 0) {
-                func_ov026_020d3530(0);
-            } else if (!((u16) (v3 & 0x200) == 0) || !((u16) (v3 & 0x100) == 0)) {
-                if (mUnk_23cc == 1) {
-                    func_ov026_020d3530(0x17);
+            } else if ((u16) (listKeys & 2) != 0) {
+                OnButtonPressed(0);
+            } else if (!((u16) (listKeys & 0x200) == 0) || !((u16) (listKeys & 0x100) == 0)) {
+                if (mListKind == DICTIONARY_LIST_QUEST) {
+                    OnButtonPressed(0x17);
                 } else {
-                    func_ov026_020d3530(0x18);
+                    OnButtonPressed(0x18);
                 }
             } else {
-                v2 = 0;
+                handled = FALSE;
             }
             break;
-        case 1:
-            v4 = gKeyInput.GetPadKey()->mPressed;
-            if ((u16) (v4 & 2) != 0) {
-                func_ov026_020d3530(0);
-            } else if ((u16) (v4 & 0x20) != 0) {
-                func_ov026_020d3530(0x15);
-            } else if ((u16) (v4 & 0x10) == 0) {
-                v2 = 0;
+        case DICTIONARY_STATE_PAGE:
+            pageKeys = gKeyInput.GetPadKey()->mPressed;
+            if ((u16) (pageKeys & 2) != 0) {
+                OnButtonPressed(0);
+            } else if ((u16) (pageKeys & 0x20) != 0) {
+                OnButtonPressed(0x15);
+            } else if ((u16) (pageKeys & 0x10) == 0) {
+                handled = FALSE;
             } else {
-                func_ov026_020d3530(0x16);
+                OnButtonPressed(0x16);
             }
             break;
     }
-    return v2;
+    return handled;
 }
 
-s32 CMultiPlayQuestDictionaryScene::func_ov026_020d3530(s32 a1) {
-    switch (a1) {
+BOOL CMultiPlayQuestDictionaryScene::OnButtonPressed(s32 buttonId) {
+    switch (buttonId) {
         case 4:
             StartSeqArc(0xe6);
-            func_ov026_020d3668(1);
+            SetState(DICTIONARY_STATE_PAGE);
             break;
         case 0:
             StartSeqArc(0xe7);
             mUnk_10.SetButtonAnimation(0, 0, 1);
-            if (mUnk_23c8 == 0) {
+            if (mState == DICTIONARY_STATE_LIST) {
                 func_v27(SCENE_ID_FIELD);
             } else {
-                func_ov026_020d3668(0);
+                SetState(DICTIONARY_STATE_LIST);
             }
             break;
         case 0x17:
-            if (func_ov026_020d2ddc(0, 1) != 0) {
+            if (SetListKind(DICTIONARY_LIST_ENTRY, TRUE) != FALSE) {
                 StartSeqArc(0xf1);
-                mUnk_240c = 1;
+                mNeedsRedraw = TRUE;
             }
             break;
         case 0x18:
-            if (func_ov026_020d2ddc(1, 1) != 0) {
+            if (SetListKind(DICTIONARY_LIST_QUEST, TRUE) != FALSE) {
                 StartSeqArc(0xf1);
-                mUnk_240c = 1;
+                mNeedsRedraw = TRUE;
             }
             break;
         case 0x15:
-            func_ov026_020d3b94();
+            ShowPreviousPage();
             break;
         case 0x16:
-            func_ov026_020d3c14();
+            ShowNextPage();
             break;
     }
-    return 1;
+    return TRUE;
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d3668(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CMultiPlayQuestDictionaryScene::SetState(s32 state) {
+    s32 newState;
+    s32 listKind;
+    s32 openedList;
 
-    mUnk_23c8 = a1;
-    mUnk_240c = 1;
-    v1 = mUnk_23c8;
-    switch (v1) {
-        case 0:
+    mState = state;
+    mNeedsRedraw = TRUE;
+    newState = mState;
+    switch (newState) {
+        case DICTIONARY_STATE_LIST:
             mUnk_10.SetButtonVisible(0, 1, 1);
             mUnk_10.SetButtonVisible(0, 2, 1);
             mUnk_10.SetButtonVisible(0, 3, 1);
@@ -524,20 +534,20 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3668(s32 a1) {
             mUnk_10.SetButtonVisible(0, 0x15, 0);
             mUnk_10.SetButtonVisible(0, 0x16, 0);
             mUnk_10.SetScrollListEnabled(1);
-            v2 = mUnk_23cc;
-            if (v2 == 3) {
-                func_ov026_020d2ddc(0, 1);
+            listKind = mListKind;
+            if (listKind == DICTIONARY_LIST_NONE) {
+                SetListKind(DICTIONARY_LIST_ENTRY, TRUE);
                 func_v24();
             } else {
-                mUnk_23cc = 3;
-                func_ov026_020d2ddc(v2, 1);
+                mListKind = DICTIONARY_LIST_NONE;
+                SetListKind(listKind, TRUE);
                 mUnk_10.Update(0x1000);
-                func_ov026_020d3334();
+                UpdateScrollList();
             }
-            mUnk_2400 = 0;
-            func_ov026_020d3d3c();
+            mPageIndex = 0;
+            LoadPagePicture();
             break;
-        case 1:
+        case DICTIONARY_STATE_PAGE:
             mUnk_10.SetButtonVisible(0, 1, 0);
             mUnk_10.SetButtonVisible(0, 2, 0);
             mUnk_10.SetButtonVisible(0, 3, 0);
@@ -545,219 +555,220 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3668(s32 a1) {
             mUnk_10.SetButtonVisible(0, 0x17, 0);
             mUnk_10.SetButtonVisible(0, 0x18, 0);
             mUnk_10.SetScrollListEnabled(0);
-            mUnk_23ec = mUnk_10.GetListScroll();
-            mUnk_23f0 = mUnk_10.GetListRow();
-            v3 = mUnk_23cc;
-            mUnk_23f4 = mUnk_23d8[v3][mUnk_23d0[v3]];
-            func_ov026_020d38ac();
-            if (mUnk_23cc == 0) {
-                gSaveData.SetDictionaryEntryState(mUnk_23f4, 2);
+            mSavedListScroll = mUnk_10.GetListScroll();
+            mSavedListRow = mUnk_10.GetListRow();
+            openedList = mListKind;
+            mOpenedId = mListedIds[openedList][mSelectedIndexes[openedList]];
+            SetPageRange();
+            if (mListKind == DICTIONARY_LIST_ENTRY) {
+                gSaveData.SetDictionaryEntryState(mOpenedId, 2);
                 return;
             }
-            gSaveData.SetDictionaryQuestState(mUnk_23f4, 2);
+            gSaveData.SetDictionaryQuestState(mOpenedId, 2);
             break;
     }
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d38ac() {
-    s32 v1 = mUnk_23f4;
+void CMultiPlayQuestDictionaryScene::SetPageRange() {
+    s32 openedId = mOpenedId;
 
-    if (mUnk_23cc == 0) {
-        s32 *v3 = (s32 *) data_ov026_020e5d00;
-        mUnk_23f8 = v3[v1 * 2];
-        mUnk_23fc = v3[v1 * 2 + 1];
+    if (mListKind == DICTIONARY_LIST_ENTRY) {
+        s32 *pages = (s32 *) gDictionaryEntryPages;
+        mFirstPageIndex = pages[openedId * 2];
+        mLastPageIndex = pages[openedId * 2 + 1];
     } else {
-        s32 *v3 = (s32 *) data_ov026_020e5db0;
-        mUnk_23f8 = v3[v1 * 2];
-        mUnk_23fc = v3[v1 * 2 + 1];
+        s32 *pages = (s32 *) gDictionaryQuestPages;
+        mFirstPageIndex = pages[openedId * 2];
+        mLastPageIndex = pages[openedId * 2 + 1];
     }
-    mUnk_2400 = mUnk_23f8;
+    mPageIndex = mFirstPageIndex;
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d38f4() {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    char v5[24];
-    s32 v4;
+void CMultiPlayQuestDictionaryScene::PrintPage() {
+    s32 firstPage __attribute__((aligned(4)));
+    s32 pageOffset;
+    s32 pageCount;
+    char numberText[24];
+    s32 pageNumber;
 
     mUnk_10.ClearLabel(0, 0x10, 0);
-    mUnk_10.PrintLabelText(0, 0x10, mUnk_2398->GetMessage(0x10000ec, mUnk_2400), 0, 0, 0xb, 0, 0);
-    if (func_ov026_020d3b5c() != 0) {
+    mUnk_10.PrintLabelText(0, 0x10, mUnk_2398->GetMessage(0x10000ec, mPageIndex), 0, 0, 0xb, 0, 0);
+    if (HasPreviousPage() != FALSE) {
         mUnk_10.SetButtonVisible(0, 0x15, 1);
     } else {
         mUnk_10.SetButtonVisible(0, 0x15, 0);
     }
-    if (func_ov026_020d3b78() != 0) {
+    if (HasNextPage() != FALSE) {
         mUnk_10.SetButtonVisible(0, 0x16, 1);
     } else {
         mUnk_10.SetButtonVisible(0, 0x16, 0);
     }
-    v1 = mUnk_23f8;
-    v2 = mUnk_2400 - v1;
-    v3 = mUnk_23fc - v1 + 1;
-    v4 = v2 + 1;
-    OS_SPrintf(v5, "%d%s%d", v4, mUnk_2398->GetMessage(0x10000ed, 4), v3);
+    firstPage = mFirstPageIndex;
+    pageOffset = mPageIndex - firstPage;
+    pageCount = mLastPageIndex - firstPage + 1;
+    pageNumber = pageOffset + 1;
+    OS_SPrintf(numberText, "%d%s%d", pageNumber, mUnk_2398->GetMessage(0x10000ed, 4), pageCount);
     mUnk_10.ClearLabel(0, 0x11, 0);
-    mUnk_10.PrintLabelText(0, 0x11, v5, 0x10, 0, 1, 1, 0);
-    func_ov026_020d3d3c();
-    mUnk_2410 = 1;
+    mUnk_10.PrintLabelText(0, 0x11, numberText, 0x10, 0, 1, 1, 0);
+    LoadPagePicture();
+    mNeedsButtonLabels = TRUE;
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d3a6c() {
-    if (func_ov026_020d3b5c() != 0) {
+void CMultiPlayQuestDictionaryScene::PrintPageButtonLabels() {
+    if (HasPreviousPage() != FALSE) {
         mUnk_10.PrintLabelText(0, 0xe, mUnk_2398->GetMessage(0x10000ed, 2), 0x34, 0, 1, 1, 0);
     } else {
         mUnk_10.ClearLabel(0, 0xe, 0);
     }
-    if (func_ov026_020d3b78() != 0) {
+    if (HasNextPage() != FALSE) {
         mUnk_10.PrintLabelText(0, 0xf, mUnk_2398->GetMessage(0x10000ed, 3), 0x34, 0, 1, 1, 0);
         return;
     }
     mUnk_10.ClearLabel(0, 0xf, 0);
 }
 
-s32 CMultiPlayQuestDictionaryScene::func_ov026_020d3b5c() {
-    return mUnk_2400 > mUnk_23f8;
+BOOL CMultiPlayQuestDictionaryScene::HasPreviousPage() {
+    return mPageIndex > mFirstPageIndex;
 }
 
-s32 CMultiPlayQuestDictionaryScene::func_ov026_020d3b78() {
-    return mUnk_2400 < mUnk_23fc;
+BOOL CMultiPlayQuestDictionaryScene::HasNextPage() {
+    return mPageIndex < mLastPageIndex;
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d3b94() {
-    if (func_ov026_020d3b5c() == 0) {
+void CMultiPlayQuestDictionaryScene::ShowPreviousPage() {
+    if (HasPreviousPage() == FALSE) {
         return;
     }
     StartSeqArc(0xf1);
     mUnk_10.SetButtonAnimation(0, 0x15, 3);
     mUnk_10.SetComponentPosition(0, 0xe, 0, 0xa7);
-    mUnk_2404 = 5;
-    mUnk_2400--;
-    func_ov026_020d38f4();
+    mPreviousPressTimer = 5;
+    mPageIndex--;
+    PrintPage();
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d3c14() {
-    if (func_ov026_020d3b78() == 0) {
+void CMultiPlayQuestDictionaryScene::ShowNextPage() {
+    if (HasNextPage() == FALSE) {
         return;
     }
     StartSeqArc(0xf1);
     mUnk_10.SetButtonAnimation(0, 0x16, 1);
     mUnk_10.SetComponentPosition(0, 0xf, 0x98, 0xa7);
-    mUnk_2408 = 5;
-    mUnk_2400++;
-    func_ov026_020d38f4();
+    mNextPressTimer = 5;
+    mPageIndex++;
+    PrintPage();
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d3c94() {
-    s32 v1;
-    s32 v2;
+void CMultiPlayQuestDictionaryScene::UpdatePageButtons() {
+    s32 previousTimer;
+    s32 nextTimer;
 
-    v1 = mUnk_2404;
-    if (v1 > 0) {
-        mUnk_2404 = v1 - 1;
+    previousTimer = mPreviousPressTimer;
+    if (previousTimer > 0) {
+        mPreviousPressTimer = previousTimer - 1;
     } else {
         mUnk_10.SetButtonAnimation(0, 0x15, 2);
         mUnk_10.SetComponentPosition(0, 0xe, 0, 0xa6);
     }
-    v2 = mUnk_2408;
-    if (v2 > 0) {
-        mUnk_2408 = v2 - 1;
+    nextTimer = mNextPressTimer;
+    if (nextTimer > 0) {
+        mNextPressTimer = nextTimer - 1;
         return;
     }
     mUnk_10.SetButtonAnimation(0, 0x16, 0);
     mUnk_10.SetComponentPosition(0, 0xf, 0x98, 0xa6);
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d3d3c() {
-    s32 v1;
+void CMultiPlayQuestDictionaryScene::LoadPagePicture() {
+    s32 fileId;
 
-    v1 = data_ov026_020e5e78[mUnk_2400];
-    if (mUnk_2470 == v1) {
+    fileId = gDictionaryPagePictures[mPageIndex];
+    if (mPictureFileId == fileId) {
         return;
     }
-    mUnk_2418.mBg = 7;
-    mUnk_2418.LoadFile(&mUnk_2418.mCharFile, v1, 0);
+    mPictureFiles.mBg = 7;
+    mPictureFiles.LoadFile(&mPictureFiles.mCharFile, fileId, 0);
     DC_StoreAll();
-    mUnk_2418.UploadChars(0, 0x6200000, 0);
-    mUnk_2418.UnloadCharFile();
-    mUnk_2470 = v1;
-    func_ov026_020d3dc4();
+    mPictureFiles.UploadChars(0, 0x6200000, 0);
+    mPictureFiles.UnloadCharFile();
+    mPictureFileId = fileId;
+    AddPictureLabels();
 }
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d3dc4() {
-    s32 v1;
-    s32 v2;
+void CMultiPlayQuestDictionaryScene::AddPictureLabels() {
+    s32 offset;
+    s32 fileId;
 
-    mUnk_2478 = 0x7000400;
-    v1 = 0;
-    mUnk_247c = v1;
-    mUnk_2480 = v1;
+    mPictureTextOam = 0x7000400;
+    offset = 0;
+    mPictureTextCharIndex = offset;
+    mPictureTextBoxCount = offset;
     for (;;) {
-        v2 = data_ov026_020e5c6c[v1];
-        if (v2 == 0) {
+        fileId = gDictionaryPictureLabels[offset];
+        if (fileId == 0) {
             break;
         }
-        if (v2 == mUnk_2470) {
-            func_ov026_020d3e60(data_ov026_020e5c6c[v1 + 1], data_ov026_020e5c6c[v1 + 2],
-                                (s32) mUnk_2398->GetMessage(0x10000ed, data_ov026_020e5c6c[v1 + 3]),
-                                data_ov026_020e5c6c[v1 + 4], data_ov026_020e5c6c[v1 + 5]);
+        if (fileId == mPictureFileId) {
+            AddPictureLabel(gDictionaryPictureLabels[offset + 1], gDictionaryPictureLabels[offset + 2],
+                            (s32) mUnk_2398->GetMessage(0x10000ed, gDictionaryPictureLabels[offset + 3]),
+                            gDictionaryPictureLabels[offset + 4], gDictionaryPictureLabels[offset + 5]);
         }
-        v1 += 6;
+        offset += 6;
     }
 }
 
-const s32 data_ov026_020e5c6c[37] = {
+const s32 gDictionaryPictureLabels[37] = {
     0x100015e, 0x2c, 0x16, 6,   0xd,       1,         0x1435, 0x54, 0x2c, 7,   0xd, 1,      0x100014c,
     0x42,      0x2a, 8,    0xd, 1,         0x100014d, 0x50,   0x82, 9,    0xd, 1,   0x142c, 0x20,
     0x62,      0x10, 0xd,  1,   0x1000151, 0x56,      0x42,   0x11, 0xd,  1,   0,
 };
 
-void CMultiPlayQuestDictionaryScene::func_ov026_020d3e60(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    COBJText *v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct TextBox *v7;
-    COBJText *v8;
-    COBJText *v9;
-    struct TextBox *v10;
-    COBJText *v11;
-    s32 v12;
-    COBJText *v13;
-    s32 v14;
-    COBJText *v15;
+void CMultiPlayQuestDictionaryScene::AddPictureLabel(s32 x, s32 y, s32 text, s32 color, s32 hasBox) {
+    COBJText *pictureText;
+    s32 textWidth;
+    s32 boxWidth;
+    s32 charIndex;
+    s32 backIndex;
+    struct TextBox *box;
+    COBJText *clearText;
+    COBJText *printText;
+    struct TextBox *backBox;
+    COBJText *backText;
+    s32 outerWidth;
+    COBJText *outerText;
+    s32 innerWidth;
+    COBJText *innerText;
 
-    v1 = mUnk_2474;
-    v2 = v1->GetStringWidth(0x1000115, (void *) a3);
-    s32 v3 = mUnk_2480;
-    v4 = v2 / 8 + 2;
-    v5 = mUnk_247c;
-    v6 = v3 + 1;
-    InitObjTextBox(mUnk_2474, v3, 1, mUnk_2478, v4, 3, a1, a2, v5, -1, 0, 0xe, 0x1000115, 0, 0);
-    mUnk_2478 = mUnk_2478 + (mUnk_2474->mObjBoxes[v3].mOamCount << 3);
-    v7 = &mUnk_2474->mBoxes[v3];
-    mUnk_247c = v7->mWidth * v7->mHeight + mUnk_247c;
-    mUnk_2480 = mUnk_2480 + 1;
-    v8 = mUnk_2474;
-    v8->ClearBox(v3, 0);
-    v9 = mUnk_2474;
-    v9->PrintText(v3, v2 / 2 + 5, 3, a4, (void *) a3, 1);
-    if (a5 == 0) {
+    pictureText = mPictureText;
+    textWidth = pictureText->GetStringWidth(0x1000115, (void *) text);
+    s32 index = mPictureTextBoxCount;
+    boxWidth = textWidth / 8 + 2;
+    charIndex = mPictureTextCharIndex;
+    backIndex = index + 1;
+    InitObjTextBox(mPictureText, index, 1, mPictureTextOam, boxWidth, 3, x, y, charIndex, -1, 0, 0xe, 0x1000115, 0, 0);
+    mPictureTextOam = mPictureTextOam + (mPictureText->mObjBoxes[index].mOamCount << 3);
+    box = &mPictureText->mBoxes[index];
+    mPictureTextCharIndex = box->mWidth * box->mHeight + mPictureTextCharIndex;
+    mPictureTextBoxCount = mPictureTextBoxCount + 1;
+    clearText = mPictureText;
+    clearText->ClearBox(index, 0);
+    printText = mPictureText;
+    printText->PrintText(index, textWidth / 2 + 5, 3, color, (void *) text, 1);
+    if (hasBox == 0) {
         return;
     }
-    InitObjTextBox(mUnk_2474, v6, 1, mUnk_2478, v4, 3, a1, a2, mUnk_247c, -1, 0, 0xe, 0x1000115, 0, 0);
-    mUnk_2478 = mUnk_2478 + (mUnk_2474->mObjBoxes[v6].mOamCount << 3);
-    v10 = &mUnk_2474->mBoxes[v6];
-    mUnk_247c = v10->mWidth * v10->mHeight + mUnk_247c;
-    mUnk_2480 = mUnk_2480 + 1;
-    v11 = mUnk_2474;
-    v11->ClearBox(v6, 0);
-    v12 = v2 + 8;
-    v13 = mUnk_2474;
-    v13->ClearBoxArea(v6, 2, 0, 0, v12, 0x14);
-    v14 = v2 + 4;
-    v15 = mUnk_2474;
-    v15->ClearBoxArea(v6, 1, 2, 2, v14, 0x10);
+    InitObjTextBox(mPictureText, backIndex, 1, mPictureTextOam, boxWidth, 3, x, y, mPictureTextCharIndex, -1, 0, 0xe,
+                   0x1000115, 0, 0);
+    mPictureTextOam = mPictureTextOam + (mPictureText->mObjBoxes[backIndex].mOamCount << 3);
+    backBox = &mPictureText->mBoxes[backIndex];
+    mPictureTextCharIndex = backBox->mWidth * backBox->mHeight + mPictureTextCharIndex;
+    mPictureTextBoxCount = mPictureTextBoxCount + 1;
+    backText = mPictureText;
+    backText->ClearBox(backIndex, 0);
+    outerWidth = textWidth + 8;
+    outerText = mPictureText;
+    outerText->ClearBoxArea(backIndex, 2, 0, 0, outerWidth, 0x14);
+    innerWidth = textWidth + 4;
+    innerText = mPictureText;
+    innerText->ClearBoxArea(backIndex, 1, 2, 2, innerWidth, 0x10);
 }

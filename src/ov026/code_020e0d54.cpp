@@ -124,7 +124,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e0f3c(s32 a1, s32 a2) {
     mUnk_2484.func_ov026_020de3ac(a2);
 }
 
-void CMultiPlayQuestResultScene::func_ov026_020e0f8c(struct Unkov026_020d201c a1) {
+void CMultiPlayQuestResultScene::func_ov026_020e0f8c(struct PlayerSexes a1) {
     mUnk_23cc.mUnk_00 = a1.mUnk_00;
 }
 
@@ -275,9 +275,9 @@ void CMultiPlayQuestResultScene::func_v22() {
     a0->mUnk_10.SetButtonVisible(0, 0, 0);
     a0->mUnk_253c.func_ov026_020df794(0, 1);
     a0->mUnk_10.SetButtonVisible(0, 0xe, 0);
-    a0->mUnk_25c8->func_ov026_020d070c(0);
-    a0->mUnk_25cc->func_ov026_020d0c50(0);
-    a0->mUnk_25d0->func_ov026_020d1478(0);
+    a0->mUnk_25c8->SetVisible(0);
+    a0->mUnk_25cc->SetVisible(0);
+    a0->mUnk_25d0->SetVisible(0);
     if (a0->mUnk_23c8 > 1) {
         a0->SetLinkLevelButton(0, 0xb, 0);
     } else {
@@ -462,17 +462,17 @@ void CMultiPlayQuestResultScene::func_v24() {
             func_ov026_020e1f38_inline2(this)->ClearLabel(0, 8, 0);
             func_ov026_020e1f38_inline2(this)->SetButtonVisible(0, 14, 0);
             mUnk_253c.func_ov026_020df284();
-            mUnk_25c8->func_ov026_020d101c();
-            mUnk_25c8->func_ov026_020d070c(0);
-            mUnk_25cc->func_ov026_020d1180();
-            mUnk_25cc->func_ov026_020d0c50(0);
-            mUnk_25d0->func_ov026_020d1420();
-            mUnk_25d0->func_ov026_020d1478(0);
+            mUnk_25c8->Reset();
+            mUnk_25c8->SetVisible(0);
+            mUnk_25cc->Reset();
+            mUnk_25cc->SetVisible(0);
+            mUnk_25d0->Reset();
+            mUnk_25d0->SetVisible(0);
             func_ov026_020e1f38_inline2(this)->SetButtonPriority(0, 0, 1);
             func_ov026_020e1f38_inline2(this)->SetButtonVisible(0, 0, 0);
             GX_SetVisiblePlane(0x1d);
             mUnk_253c.func_ov026_020df794(0, 1);
-            mUnk_25d4->func_ov026_020d1674();
+            mUnk_25d4->Reset();
             func_ov026_020e1cc4(4, 0, 0);
             break;
         case 1:
@@ -514,11 +514,11 @@ void CMultiPlayQuestResultScene::func_v24() {
             StartSeqArc(0x156);
             break;
         case 6:
-            if (mUnk_25d0->func_ov026_020d1418()) {
+            if (mUnk_25d0->IsDone()) {
                 StopSeqArc(0x156);
                 func_ov026_020e1cc4(11, 1, 15);
             } else {
-                mUnk_25d0->func_ov026_020d133c();
+                mUnk_25d0->Update();
             }
             break;
         case 7:
@@ -526,11 +526,11 @@ void CMultiPlayQuestResultScene::func_v24() {
             func_ov026_020e1cc4(8, 0, 0);
             StartSeqArc(0x156);
         case 8:
-            if (mUnk_25c8->func_ov026_020d1014()) {
+            if (mUnk_25c8->IsDone()) {
                 StopSeqArc(0x156);
                 func_ov026_020e1cc4(9, 1, 10);
             } else {
-                mUnk_25c8->func_ov026_020d0fac();
+                mUnk_25c8->Update();
             }
             break;
         case 9:
@@ -538,11 +538,11 @@ void CMultiPlayQuestResultScene::func_v24() {
             func_ov026_020e1cc4(10, 0, 0);
             StartSeqArc(0x156);
         case 10:
-            if (mUnk_25cc->func_ov026_020d1178()) {
+            if (mUnk_25cc->IsDone()) {
                 StopSeqArc(0x156);
                 func_ov026_020e1cc4(16, 1, 10);
             } else {
-                mUnk_25cc->func_ov026_020d1110();
+                mUnk_25cc->Update();
             }
             break;
         case 11:
@@ -550,15 +550,15 @@ void CMultiPlayQuestResultScene::func_v24() {
             func_ov026_020e1cc4(12, 0, 0);
             break;
         case 12:
-            if (mUnk_25d4->func_ov026_020d166c()) {
+            if (mUnk_25d4->IsDone()) {
                 StartSeqArc(0x158);
-                if (mUnk_25d4->func_ov026_020d1720() == 32) {
+                if (mUnk_25d4->GetButtonId() == 32) {
                     func_ov026_020e1cc4(13, 1, 10);
                 } else {
                     func_ov026_020e1cc4(15, 0, 0);
                 }
             } else {
-                mUnk_25d4->func_ov026_020d1544();
+                mUnk_25d4->Update();
             }
             break;
         case 13:
@@ -608,11 +608,11 @@ void CMultiPlayQuestResultScene::func_v24() {
             func_ov026_020e2aec();
             func_ov026_020e2b54();
             mUnk_253c.func_ov026_020df794(1, 1);
-            mUnk_25c8->func_ov026_020d1040();
-            mUnk_25cc->func_ov026_020d11a4();
-            mUnk_25d0->func_ov026_020d1458();
+            mUnk_25c8->Finish();
+            mUnk_25cc->Finish();
+            mUnk_25d0->Finish();
             if (mUnk_25d4 != NULL) {
-                mUnk_25d4->func_ov026_020d16d8();
+                mUnk_25d4->Finish();
             }
             mUnk_253c.func_ov026_020df208();
             func_ov026_020e1cc4(18, 0, 0);
@@ -702,17 +702,17 @@ void CMultiPlayQuestResultScene::Draw() {
 
 void CMultiPlayQuestResultScene::func_ov026_020e2a08() {
     mUnk_10.SetButtonVisible(0, 0xe, 1);
-    mUnk_25d0->func_ov026_020d1478(1);
+    mUnk_25d0->SetVisible(1);
     mUnk_10.PrintLabelText(0, 6, mUnk_2398->GetMessage(0x10000f6, 1), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2a84() {
-    mUnk_25c8->func_ov026_020d070c(1);
+    mUnk_25c8->SetVisible(1);
     mUnk_10.PrintLabelText(0, 7, mUnk_2398->GetMessage(0x10000f6, 2), 0, 0, 3, 0, 0);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e2aec() {
-    mUnk_25cc->func_ov026_020d0c50(1);
+    mUnk_25cc->SetVisible(1);
     mUnk_10.PrintLabelText(0, 8, mUnk_2398->GetMessage(0x10000f6, 0x11), 0, 0, 3, 0, 0);
 }
 

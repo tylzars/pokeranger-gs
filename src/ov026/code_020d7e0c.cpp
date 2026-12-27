@@ -94,13 +94,13 @@ extern s32 data_ov026_020e6d60;
 void CMultiPlayLevelUpScene::func_v14(s32 a1) {
     CMultiPlayLevelUpScene *a0 = this;
     switch (a1) {
-        case 0:
+        case TWO_BUTTON_EVENT_FIRST_CHOSEN:
             a0->StartSeqArc(0xef);
             break;
-        case 1:
+        case TWO_BUTTON_EVENT_SECOND_CHOSEN:
             a0->StartSeqArc(6);
             break;
-        case 2:
+        case TWO_BUTTON_EVENT_FIRST_CLOSED:
             if (a0->mUnk_24a0 == 0) {
                 a0->func_ov026_020da128();
                 a0->mUnk_245c = 0;
@@ -116,7 +116,7 @@ void CMultiPlayLevelUpScene::func_v14(s32 a1) {
             data_ov026_020e6d60 = 0;
             a0->func_v27(SCENE_ID_FIELD);
             break;
-        case 3:
+        case TWO_BUTTON_EVENT_SECOND_CLOSED:
             if (a0->mUnk_24a0 == 0) {
                 a0->mUnk_245c = 0;
                 a0->mUnk_2468 = 1;
@@ -170,27 +170,27 @@ void CMultiPlayLevelUpScene::func_v22() {
     do {
         v4 = new CQuadrupleDigitCounter();
         a0->mUnk_2474[v2] = v4;
-        a0->mUnk_2474[v2]->func_ov026_020d0b08(&a0->mUnk_10, 0, v3, v3 + 1, v3 + 2, v3 + 3, 0xe);
+        a0->mUnk_2474[v2]->Init(&a0->mUnk_10, 0, v3, v3 + 1, v3 + 2, v3 + 3, 0xe);
         v2++;
         v3 += 4;
     } while (v2 < 3);
     v5 = new CQuintupleDigitCounter();
     a0->mUnk_246c = v5;
-    a0->mUnk_246c->func_ov026_020d0d84(&a0->mUnk_10, 0, 9, 0xa, 0xb, 0xc, 0xd, 0);
+    a0->mUnk_246c->Init(&a0->mUnk_10, 0, 9, 0xa, 0xb, 0xc, 0xd, 0);
     v6 = new CQuintupleDigitCounter();
     a0->mUnk_2470 = v6;
-    a0->mUnk_2470->func_ov026_020d0d84(&a0->mUnk_10, 0, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0xe);
+    a0->mUnk_2470->Init(&a0->mUnk_10, 0, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0xe);
     v7 = new CSingleDigitCounter();
     a0->mUnk_2480[0] = v7;
-    a0->mUnk_2480[0]->func_ov026_020d036c(&a0->mUnk_10, 0, 0x1b, 0);
+    a0->mUnk_2480[0]->Init(&a0->mUnk_10, 0, 0x1b, 0);
     v8 = new CSingleDigitCounter();
     a0->mUnk_2480[1] = v8;
-    a0->mUnk_2480[1]->func_ov026_020d036c(&a0->mUnk_10, 0, 0x1e, 0);
+    a0->mUnk_2480[1]->Init(&a0->mUnk_10, 0, 0x1e, 0);
     v9 = new CSingleDigitCounter();
     a0->mUnk_2480[2] = v9;
-    a0->mUnk_2480[2]->func_ov026_020d036c(&a0->mUnk_10, 0, 0x21, 0);
-    a0->mUnk_249c = new Unkov026_020d1cd4Z;
-    a0->mUnk_249c->func_ov026_020d1790(a0, &a0->mUnk_10, 0, 0x2a, 0x2b);
+    a0->mUnk_2480[2]->Init(&a0->mUnk_10, 0, 0x21, 0);
+    a0->mUnk_249c = new TwoButtonPrompt;
+    a0->mUnk_249c->Init(a0, &a0->mUnk_10, 0, 0x2a, 0x2b);
     a0->mUnk_10.SetButtonVisible(0, 8, 0);
     a0->func_ov026_020d90ec();
     a0->func_ov026_020d915c();
@@ -255,8 +255,8 @@ void CMultiPlayLevelUpScene::func_v24() {
     s32 v1;
     s32 v2;
 
-    if (a0->mUnk_249c->func_ov026_020d1884() != 0) {
-        a0->mUnk_249c->func_ov026_020d1898();
+    if (a0->mUnk_249c->IsOpen() != FALSE) {
+        a0->mUnk_249c->Update();
     } else {
         v1 = a0->mUnk_2520;
         if (v1 > 0) {
@@ -390,7 +390,7 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
                 if (v2 != 0) {
                     func_v27(-3);
                 } else {
-                    mUnk_249c->func_ov026_020d1804();
+                    mUnk_249c->Open();
                     func_ov026_020d986c(1);
                 }
             }
@@ -509,9 +509,9 @@ void CMultiPlayLevelUpScene::func_ov026_020d915c() {
     MenuManager *v12;
 
     v1 = gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey;
-    mUnk_246c->func_ov026_020d0e24(v1, 1);
+    mUnk_246c->SetValue(v1, 1);
     v2 = v1 - mUnk_248c;
-    mUnk_2470->func_ov026_020d0e24(v2, 1);
+    mUnk_2470->SetValue(v2, 1);
     v3 = v2;
     v4 = 0xd1;
     if (v2 > 9) {
@@ -526,48 +526,48 @@ void CMultiPlayLevelUpScene::func_ov026_020d915c() {
     mUnk_10.SetComponentPosition(0, 0x32, v4, 0x2f);
     v7 = mUnk_2490;
     if (v7 >= 5) {
-        mUnk_2474[0]->func_ov026_020d0c74(0x18);
+        mUnk_2474[0]->ShowAnimation(0x18);
     } else {
-        (mUnk_2474[0])->func_ov026_020d0ba0(func_ov026_020d9c14(v7), 1);
+        (mUnk_2474[0])->SetValue(func_ov026_020d9c14(v7), 1);
     }
     v8 = mUnk_2494;
     if (v8 >= 5) {
-        mUnk_2474[1]->func_ov026_020d0c74(0x18);
+        mUnk_2474[1]->ShowAnimation(0x18);
     } else {
-        (mUnk_2474[1])->func_ov026_020d0ba0(func_ov026_020d9c58(v8), 1);
+        (mUnk_2474[1])->SetValue(func_ov026_020d9c58(v8), 1);
     }
     v9 = mUnk_2498;
     if (v9 >= 5) {
-        mUnk_2474[2]->func_ov026_020d0c74(0x18);
+        mUnk_2474[2]->ShowAnimation(0x18);
     } else {
-        (mUnk_2474[2])->func_ov026_020d0ba0(func_ov026_020d9c9c(v9), 1);
+        (mUnk_2474[2])->SetValue(func_ov026_020d9c9c(v9), 1);
     }
     v10 = &mUnk_10;
     if (v7 >= 5) {
         v10->SetButtonAnimation(0, 0x1a, 0xb);
-        mUnk_2480[0]->func_ov026_020d040c(0);
+        mUnk_2480[0]->SetVisible(0);
     } else {
         v10->SetButtonAnimation(0, 0x1a, 0xe);
-        mUnk_2480[0]->func_ov026_020d040c(1);
-        mUnk_2480[0]->func_ov026_020d03c8(v7 + 1);
+        mUnk_2480[0]->SetVisible(1);
+        mUnk_2480[0]->SetValue(v7 + 1);
     }
     v11 = &mUnk_10;
     if (v8 >= 5) {
         v11->SetButtonAnimation(0, 0x1d, 0xb);
-        mUnk_2480[1]->func_ov026_020d040c(0);
+        mUnk_2480[1]->SetVisible(0);
     } else {
         v11->SetButtonAnimation(0, 0x1d, 0xe);
-        mUnk_2480[1]->func_ov026_020d040c(1);
-        mUnk_2480[1]->func_ov026_020d03c8(v8 + 1);
+        mUnk_2480[1]->SetVisible(1);
+        mUnk_2480[1]->SetValue(v8 + 1);
     }
     v12 = &mUnk_10;
     if (v9 >= 5) {
         v12->SetButtonAnimation(0, 0x20, 0xb);
-        mUnk_2480[2]->func_ov026_020d040c(0);
+        mUnk_2480[2]->SetVisible(0);
     } else {
         v12->SetButtonAnimation(0, 0x20, 0xe);
-        mUnk_2480[2]->func_ov026_020d040c(1);
-        mUnk_2480[2]->func_ov026_020d03c8(v9 + 1);
+        mUnk_2480[2]->SetVisible(1);
+        mUnk_2480[2]->SetValue(v9 + 1);
     }
     func_ov026_020d9584();
     func_ov026_020d9e00();
@@ -995,7 +995,7 @@ void CMultiPlayLevelUpScene::func_ov026_020da0e4() {
     mUnk_245c = 1;
     mUnk_2468 = 1;
     func_ov026_020d9e00();
-    mUnk_249c->func_ov026_020d1804();
+    mUnk_249c->Open();
     func_ov026_020d986c(0);
 }
 

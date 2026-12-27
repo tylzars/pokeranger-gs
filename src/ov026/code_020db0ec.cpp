@@ -114,8 +114,8 @@ void CMultiPlayQuestSelectScene::func_v22() {
     mUnk_10.StartLoadMenu(0, 0x1383, 0x1500, 0x1000, 0, 1, 0);
     mUnk_10.StartLoadMenu(1, 0x1384, 0x1500, 0x800, 0, 1, 0);
     mUnk_10.SetButtonPriority(0, 1, 1);
-    mUnk_23e4.func_ov026_020d0498(&mUnk_10, 1, 0x10, 0x11, 0);
-    mUnk_23fc.func_ov026_020d0498(&mUnk_10, 1, 0x13, 0x14, 0);
+    mUnk_23e4.Init(&mUnk_10, 1, 0x10, 0x11, 0);
+    mUnk_23fc.Init(&mUnk_10, 1, 0x13, 0x14, 0);
     mUnk_10.SetButtonVisible(1, 0xa, 0);
     func_ov026_020db554();
     func_ov026_020db6a4();
@@ -124,7 +124,7 @@ void CMultiPlayQuestSelectScene::func_v22() {
     for (s32 i = 0; i < 7; i++) {
         func_v32(i, i);
     }
-    func_ov026_020d0204();
+    DiscardRowsToRedraw();
     func_v30();
     func_v33();
     mUnk_10.SetScrollListEnabled(0);
@@ -166,7 +166,7 @@ void CMultiPlayQuestSelectScene::func_v24() {
         p->mX = -1;
         p->mY = -1;
     }
-    if (func_ov026_020d023c(this) != 0) {
+    if (IsMenuScreenMoving(this) != FALSE) {
         return;
     }
     if (func_v35() != 0) {
@@ -218,8 +218,8 @@ void CMultiPlayQuestSelectScene::func_ov026_020db858(s32 a1) {
     mUnk_10.PrintLabelText(1, 4, (mUnk_2398->GetMessage(0x10000f2, v3 + a1)), 0, 0, 0xb, 0, 0);
     v5 = gCommuQuestTable.GetQuest(a1);
     v6 = v5->mTimeLimit;
-    mUnk_23e4.func_ov026_020d065c(v6 / 0x64, 0);
-    mUnk_23fc.func_ov026_020d065c(v6 % 0x64, 0);
+    mUnk_23e4.SetValue(v6 / 0x64, 0);
+    mUnk_23fc.SetValue(v6 % 0x64, 0);
     v7 = v5->mRating;
     v9 = (u32) v7 >> 1;
     v10 = v7 % 2 == 1;
@@ -248,8 +248,8 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dbaac() {
     for (v1 = 0; v1 < 5; v1++) {
         mUnk_10.QueueScreenCopy(1, v1);
     }
-    mUnk_23e4.func_ov026_020d065c(0, 0);
-    mUnk_23fc.func_ov026_020d065c(0, 0);
+    mUnk_23e4.SetValue(0, 0);
+    mUnk_23fc.SetValue(0, 0);
 }
 
 s32 CMultiPlayQuestSelectScene::func_v35() {

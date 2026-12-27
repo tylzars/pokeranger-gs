@@ -40,9 +40,9 @@ CMultiPlayTradeScene::CMultiPlayTradeScene() : CMultiPlayTransmissionMenuScene(3
     mUnk_2480 = 0;
     mUnk_2484 = 0;
     mUnk_2488 = -1;
-    func_ov026_020d2038((u8 *) mUnk_2498);
-    func_ov026_020d1d9c(&mUnk_24b8);
-    func_ov026_020d1d9c(&mUnk_24dc);
+    ConstructSelectFlags((u8 *) mUnk_2498);
+    ConstructCatchList(&mUnk_24b8);
+    ConstructCatchList(&mUnk_24dc);
     mUnk_2500 = 1;
     mUnk_2504 = 5;
     mUnk_2588 = 0;
@@ -119,9 +119,9 @@ s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct Unkov026_020de35cX a1) {
         }
     }
     mUnk_23c8.func_ov026_020e2d6c(a1);
-    struct Unkov026_020d1e50Z v3;
-    func_ov026_020d1fac(&v3, a1.mUnk_00, mUnk_2488);
-    func_ov026_020d1e74(&mUnk_24b8, &v3);
+    struct CatchList v3;
+    CollectPlayerCatches(&v3, a1.mUnk_00, mUnk_2488);
+    SyncCatchCounts(&mUnk_24b8, &v3);
     mUnk_2500 = 1;
     return 1;
 }
@@ -346,10 +346,10 @@ void CMultiPlayTradeScene::func_ov026_020e4214() {
     s32 i;
     s32 n;
 
-    n = func_ov026_020d1f34(&mUnk_24b8);
+    n = GetCatchCount(&mUnk_24b8);
     for (i = 0; i < n; i++) {
         s32 j = i * 2 + 10;
-        PokeParam *v6 = gPokeParamTable.GetEntry(func_ov026_020d1f3c(&mUnk_24b8, i));
+        PokeParam *v6 = gPokeParamTable.GetEntry(GetCatch(&mUnk_24b8, i));
         mUnk_10.ClearLabel(0, i + 0x1c, 0);
         mUnk_10.SetExtObjVisible(0, i + 7, 1);
         mUnk_10.SetExtObjVisible(0, i + 0xf, 1);
@@ -371,7 +371,7 @@ void CMultiPlayTradeScene::func_ov026_020e4424() {
     s32 v1;
     s32 v2;
 
-    if (mUnk_2588 != 0 || func_ov026_020d1f34(&mUnk_24b8) <= 0) {
+    if (mUnk_2588 != 0 || GetCatchCount(&mUnk_24b8) <= 0) {
         for (v1 = 0; v1 < 3; v1++) {
             mUnk_10.SetButtonAnimation(0, v1, mUnk_248c[v1] + 8);
         }
@@ -396,13 +396,13 @@ void CMultiPlayTradeScene::func_ov026_020e4520() {
 
     for (v1 = 0; v1 < 8; v1++) {
         if (mUnk_2504 == 3) {
-            if (v1 < func_ov026_020d1f34(&mUnk_24b8)) {
+            if (v1 < GetCatchCount(&mUnk_24b8)) {
                 mUnk_10.QueueScreenCopy(0, v1);
             } else {
                 mUnk_10.QueueScreenCopy(0, v1 + 0x30);
             }
-        } else if (v1 < func_ov026_020d1f34(&mUnk_24b8)) {
-            if (func_ov026_020d2088(mUnk_2498, v1) != 0) {
+        } else if (v1 < GetCatchCount(&mUnk_24b8)) {
+            if (GetSelectFlag(mUnk_2498, v1) != FALSE) {
                 t5 = func_ov026_020e3934() << 3;
                 mUnk_10.QueueScreenCopy(0, t5 + 0x10 + v1);
             } else {
@@ -424,7 +424,7 @@ void CMultiPlayTradeScene::func_ov026_020e4600() {
     mUnk_10.SetButtonAnimation(0, 5, 0);
     mUnk_10.SetButtonAnimation(0, 6, 0);
     mUnk_10.SetButtonAnimation(0, 0x28, 0);
-    if (func_ov026_020d2060(mUnk_2498)) {
+    if (HasSelectFlag(mUnk_2498)) {
         mUnk_10.SetButtonVisible(0, 5, 1);
         mUnk_10.PrintLabelText(0, 0x24, mUnk_2398->GetMessage(0x10000f6, 0xf), mUnk_25d4[26], mUnk_25d4[27], 1, 1, 0);
         mUnk_10.SetButtonVisible(0, 6, 1);
@@ -440,7 +440,7 @@ void CMultiPlayTradeScene::func_ov026_020e4600() {
         mUnk_10.SetButtonVisible(0, 6, 1);
         mUnk_10.PrintLabelText(0, 0x25, mUnk_2398->GetMessage(0x10000f6, 0xd), mUnk_25d4[28], mUnk_25d4[29], 1, 1, 0);
         v1 = 8;
-        if (func_ov026_020d1f34(&mUnk_24b8) == 0) {
+        if (GetCatchCount(&mUnk_24b8) == 0) {
             v1 = 0xb;
         } else if (mUnk_2504 != 3) {
             v1 = 0xa;
@@ -454,12 +454,12 @@ void CMultiPlayTradeScene::func_ov026_020e4974() {
     s32 v3;
 
     v1 = 0;
-    if (func_ov026_020d1f34(&mUnk_24b8) > 0) {
+    if (GetCatchCount(&mUnk_24b8) > 0) {
         do {
-            v3 = gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(func_ov026_020d1f3c(&mUnk_24b8, v1))) == 0;
+            v3 = gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(GetCatch(&mUnk_24b8, v1))) == 0;
             mUnk_10.SetButtonVisible(0, v1 + 0x2c, v3);
             v1++;
-        } while (v1 < func_ov026_020d1f34(&mUnk_24b8));
+        } while (v1 < GetCatchCount(&mUnk_24b8));
     }
     if (v1 >= 8) {
         return;
@@ -482,7 +482,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e4a28(s32 a1, s32 a2) {
     v2 = mUnk_2504;
     v1 = a1 == 3;
     if (v1 != 0 || (a1 != v2 && a1 < mUnk_2484)) {
-        if (func_ov026_020d1f34(&mUnk_24b8) <= 0) {
+        if (GetCatchCount(&mUnk_24b8) <= 0) {
             v3 = 0;
         } else {
             v3 = 1;
@@ -491,7 +491,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e4a28(s32 a1, s32 a2) {
         if (v1 != 0 || v4 != 0) {
             mUnk_2504 = a1;
         }
-        func_ov026_020d204c((u8 *) mUnk_2498);
+        ClearSelectFlags((u8 *) mUnk_2498);
         v5 = mUnk_2504;
         if (v5 == 3) {
             if (!(a1 != 3 && v3 == 0)) {
@@ -707,23 +707,23 @@ s32 CMultiPlayTradeScene::func_ov026_020e50e0(s32 a1) {
 
             StartSeqArc(5);
             mUnk_2480 = 1;
-            func_ov026_020d1e50(&mUnk_24dc);
+            ClearCatchList(&mUnk_24dc);
             v2 = gCommuDataManager;
-            for (s32 v3 = func_ov026_020d1f34(&mUnk_24b8) - 1; v3 >= 0; v3--) {
-                if (func_ov026_020d2088(mUnk_2498, v3)) {
-                    func_ov026_020d1db8(&mUnk_24dc, func_ov026_020d1f3c(&mUnk_24b8, v3));
+            for (s32 v3 = GetCatchCount(&mUnk_24b8) - 1; v3 >= 0; v3--) {
+                if (GetSelectFlag(mUnk_2498, v3)) {
+                    AddCatch(&mUnk_24dc, GetCatch(&mUnk_24b8, v3));
                 }
             }
-            v4 = func_ov026_020d1f34(&mUnk_24dc);
+            v4 = GetCatchCount(&mUnk_24dc);
             for (s32 v3 = 0; v3 < v4; v3++) {
-                s32 v7 = func_ov026_020d1f3c(&mUnk_24dc, v3);
+                s32 v7 = GetCatch(&mUnk_24dc, v3);
                 s32 v8 = mUnk_2488;
 
                 gCommuData.mMovedPokemon.mPokemonIds[v3] = v7;
                 gCommuData.mMovedPokemon.mOwners[v3] = v8;
             }
             gCommuData.mMovedPokemon.mCount = v4;
-            func_ov026_020d1e50(&mUnk_24b8);
+            ClearCatchList(&mUnk_24b8);
             v5 = func_ov026_020e3934();
             if (mUnk_2488 == 0) {
                 v2->MovePokemonIds(mUnk_2488, &gCommuData.mMovedPokemon, v5);
@@ -779,7 +779,7 @@ void CMultiPlayTradeScene::func_ov026_020e5458(s32 a1) {
         return;
     }
     StartSeqArc(4);
-    func_ov026_020d20a4(mUnk_2498, a1);
+    ToggleSelectFlag(mUnk_2498, a1);
     func_ov026_020e5660(a1 + 3);
     func_ov026_020e4520();
     func_ov026_020e4600();
@@ -797,7 +797,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e54a8() {
         s32 i;
         s32 x = v1->mX;
         s32 y = v1->mY;
-        for (i = 0; i < func_ov026_020d1f34(&mUnk_24b8); i++) {
+        for (i = 0; i < GetCatchCount(&mUnk_24b8); i++) {
             if (func_ov026_020e54a8_inl(&mUnk_2508[i], x, y)) {
                 return i;
             }
@@ -809,7 +809,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e54a8() {
 void CMultiPlayTradeScene::func_ov026_020e5570(s32 a1) {
     s32 v1;
 
-    if (mUnk_2588 != 0 || func_ov026_020d1f34(&mUnk_24b8) <= 0) {
+    if (mUnk_2588 != 0 || GetCatchCount(&mUnk_24b8) <= 0) {
         func_ov026_020e5660(0xc);
         return;
     }
@@ -826,7 +826,7 @@ void CMultiPlayTradeScene::func_ov026_020e5570(s32 a1) {
         return;
     }
     if (a1 == 0) {
-        v1 = func_ov026_020d1f34(&mUnk_24b8) > 1 ? 4 : 3;
+        v1 = GetCatchCount(&mUnk_24b8) > 1 ? 4 : 3;
         func_ov026_020e5660(v1);
         return;
     }
@@ -882,7 +882,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e5758(s32 a1, u32 a2) {
             if (v8 % 2 != 0) {
                 v1 = a2 - 1;
             }
-        } else if (a2 == 0xc && func_ov026_020d2060(mUnk_2498) != 0) {
+        } else if (a2 == 0xc && HasSelectFlag(mUnk_2498) != FALSE) {
             v1 = 0xb;
         }
     } else if (a1 == 1) {
@@ -894,7 +894,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e5758(s32 a1, u32 a2) {
             }
         } else if (func_ov026_020e5a00(a2) != 0) {
             v6 = a2 - 3;
-            if (v6 % 2 == 0 && v6 < func_ov026_020d1f34(&mUnk_24b8) - 1) {
+            if (v6 % 2 == 0 && v6 < GetCatchCount(&mUnk_24b8) - 1) {
                 v1 = a2 + 1;
             }
         } else {
@@ -909,17 +909,17 @@ s32 CMultiPlayTradeScene::func_ov026_020e5758(s32 a1, u32 a2) {
             }
         } else if (func_ov026_020e5a1c(a2) != 0) {
             if (a2 == 0xb) {
-                v3 = func_ov026_020d1f34(&mUnk_24b8);
+                v3 = GetCatchCount(&mUnk_24b8);
                 if (v3 % 2 == 0) {
-                    v1 = func_ov026_020d1f34(&mUnk_24b8) + 1;
+                    v1 = GetCatchCount(&mUnk_24b8) + 1;
                 } else {
-                    v1 = func_ov026_020d1f34(&mUnk_24b8) + 2;
+                    v1 = GetCatchCount(&mUnk_24b8) + 2;
                 }
             } else if (mUnk_2504 == 3) {
                 v1 = 0;
             } else {
-                func_ov026_020d1f34(&mUnk_24b8);
-                v1 = func_ov026_020d1f34(&mUnk_24b8) + 2;
+                GetCatchCount(&mUnk_24b8);
+                v1 = GetCatchCount(&mUnk_24b8) + 2;
             }
         }
     } else if (func_ov026_020e59e4(a2) != 0) {
@@ -927,17 +927,17 @@ s32 CMultiPlayTradeScene::func_ov026_020e5758(s32 a1, u32 a2) {
             v1 = 0xc;
         } else if (a2 <= 1) {
             v1 = 3;
-        } else if (func_ov026_020d1f34(&mUnk_24b8) > 1) {
+        } else if (GetCatchCount(&mUnk_24b8) > 1) {
             v1 = 4;
         } else {
             v1 = 3;
         }
     } else if (func_ov026_020e5a00(a2) != 0) {
         v1 = a2 + 2;
-        if (v1 - 3 >= func_ov026_020d1f34(&mUnk_24b8)) {
+        if (v1 - 3 >= GetCatchCount(&mUnk_24b8)) {
             v2 = a2 - 3;
             if (v2 % 2 == 0) {
-                if (func_ov026_020d2060(mUnk_2498) != 0) {
+                if (HasSelectFlag(mUnk_2498) != FALSE) {
                     v1 = 0xb;
                 } else {
                     v1 = 0xc;
@@ -1004,7 +1004,7 @@ void CMultiPlayTradeScene::func_ov026_020e5b24() {
 
     struct Vec2 *p = list.mUnk_00;
     do {
-        func_ov026_020d1f9c(p);
+        ConstructResultCatch(p);
         p++;
     } while (p < &list.mUnk_00[8]);
     v3 = 0;

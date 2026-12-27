@@ -102,16 +102,16 @@ void CMultiPlayQuestExperience::func_ov026_020ded98(CMultiPlayMenuScene *a1, Men
     mUnk_08->StartLoadMenu(mUnk_10, 0x13b1, 0x3500, 0x400, 0, 1, 0);
     v1 = new CDoubleDigitCounter();
     mUnk_18 = v1;
-    mUnk_18->func_ov026_020d0498(mUnk_08, mUnk_10, 8, 9, 0);
+    mUnk_18->Init(mUnk_08, mUnk_10, 8, 9, 0);
     v2 = new CQuadrupleDigitCounter();
     mUnk_1c = v2;
-    mUnk_1c->func_ov026_020d0b08(mUnk_08, mUnk_10, 0xa, 0xb, 0xc, 0xd, 0);
+    mUnk_1c->Init(mUnk_08, mUnk_10, 0xa, 0xb, 0xc, 0xd, 0);
     v3 = new CDoubleDigitCounter();
     mUnk_20 = v3;
-    mUnk_20->func_ov026_020d0498(mUnk_08, mUnk_10, 0x10, 0x11, 0);
+    mUnk_20->Init(mUnk_08, mUnk_10, 0x10, 0x11, 0);
     v4 = new CDoubleDigitCounter();
     mUnk_24 = v4;
-    mUnk_24->func_ov026_020d0498(mUnk_08, mUnk_10, 0x13, 0x14, 0);
+    mUnk_24->Init(mUnk_08, mUnk_10, 0x13, 0x14, 0);
     func_ov026_020df2a4();
     func_ov026_020df2e4();
     func_ov026_020df3c4();
@@ -339,7 +339,7 @@ void CMultiPlayQuestExperience::func_ov026_020df464() {
 
 void CMultiPlayQuestExperience::func_ov026_020df618() {
     mUnk_08->SetButtonVisible(mUnk_10, 3, 0);
-    mUnk_18->func_ov026_020d065c(mUnk_3c, 0);
+    mUnk_18->SetValue(mUnk_3c, 0);
     func_ov026_020dfb2c(mUnk_44);
     mUnk_08->SetComponentPosition(mUnk_10, 0x2c, (mUnk_40 << 3) + 0x31, 0x5d);
     func_ov026_020df8d8(mUnk_40);
@@ -398,7 +398,7 @@ void CMultiPlayQuestExperience::func_ov026_020df85c(s32 a1) {
 }
 
 void CMultiPlayQuestExperience::func_ov026_020df870() {
-    mUnk_18->func_ov026_020d065c(mUnk_60, 0);
+    mUnk_18->SetValue(mUnk_60, 0);
 }
 
 void CMultiPlayQuestExperience::func_ov026_020df88c() {
@@ -429,13 +429,13 @@ void CMultiPlayQuestExperience::func_ov026_020df91c(s32 a1, s32 a2, s32 a3) {
     mUnk_08->SetButtonVisible(mUnk_10, 2, a1);
     mUnk_08->SetButtonVisible(mUnk_10, 0xf, a1);
     mUnk_08->SetButtonVisible(mUnk_10, 0x12, a1);
-    mUnk_20->func_ov026_020d070c(a1);
-    mUnk_24->func_ov026_020d070c(a1);
+    mUnk_20->SetVisible(a1);
+    mUnk_24->SetVisible(a1);
     if (a1 != 0) {
         mUnk_08->PrintLabelText(mUnk_10, 6, mUnk_0c->GetMessage(0x10000e9, 0x22), 0, 0, 3, 0, 0);
         mUnk_08->PrintLabelText(mUnk_10, 7, mUnk_0c->GetMessage(0x10000e9, 0x21), 0, 0, 3, 0, 0);
-        mUnk_20->func_ov026_020d065c(a2, 1);
-        mUnk_24->func_ov026_020d065c(a3, 1);
+        mUnk_20->SetValue(a2, 1);
+        mUnk_24->SetValue(a3, 1);
         return;
     }
     mUnk_08->ClearLabel(mUnk_10, 6, 0);
@@ -462,7 +462,7 @@ void CMultiPlayQuestExperience::func_ov026_020dfb2c(s32 a1) {
     s32 v1;
     s32 v2;
 
-    mUnk_1c->func_ov026_020d0ba0(a1, 1);
+    mUnk_1c->SetValue(a1, 1);
     v1 = a1;
     v2 = 0xbc;
     if (a1 > 9) {

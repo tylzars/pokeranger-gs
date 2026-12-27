@@ -273,7 +273,7 @@ void CMultiPlayPartnerSelectScene::func_v24() {
         }
         mUnk_262c = 0;
     }
-    if (func_ov026_020d023c(this) != 0) {
+    if (IsMenuScreenMoving(this) != FALSE) {
         return;
     }
     if (func_ov026_020d4b14() != 0) {

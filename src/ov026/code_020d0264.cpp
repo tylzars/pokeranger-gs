@@ -26,20 +26,20 @@
 #include "ov003/code_020ea688.h"
 #include "unk_virtuals.h"
 
-CMultiPlayTransmissionMenuScene::CMultiPlayTransmissionMenuScene(s32 a1) : CMultiPlayMenuScene(1) {
-    mUnk_23c4 = a1;
+CMultiPlayTransmissionMenuScene::CMultiPlayTransmissionMenuScene(s32 disconnectExitKind) : CMultiPlayMenuScene(1) {
+    mDisconnectExitKind = disconnectExitKind;
 }
 
 CMultiPlayTransmissionMenuScene::~CMultiPlayTransmissionMenuScene() {}
 
 s32 CMultiPlayTransmissionMenuScene::Update() {
-    s32 v1;
-    CCommuDataManager *v2;
+    s32 nextSceneId;
+    CCommuDataManager *manager;
 
-    v1 = CMultiPlayMenuScene::Update();
-    v2 = gCommuDataManager;
-    if (v2 != 0 && v2->IsDisconnected() != 0) {
-        gCommuData.mExitKind = mUnk_23c4;
+    nextSceneId = CMultiPlayMenuScene::Update();
+    manager = gCommuDataManager;
+    if (manager != NULL && manager->IsDisconnected() != 0) {
+        gCommuData.mExitKind = mDisconnectExitKind;
     }
-    return v1;
+    return nextSceneId;
 }

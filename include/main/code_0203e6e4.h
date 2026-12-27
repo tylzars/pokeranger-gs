@@ -69,8 +69,8 @@ class CWaterState;
 class CSingleDigitCounter;
 class CDoubleDigitCounter;
 struct Unkov026_020d099cA;
-struct Unkov026_020d1cd4Z;
-struct Unkov026_020d201c;
+struct TwoButtonPrompt;
+struct PlayerSexes;
 class CDemoState;
 class CSignMemoInputState;
 
@@ -210,18 +210,18 @@ public:
 class CMultiPlayQuestDictionaryScene : public CMultiPlayScrollMenuScene {
 public:
     CMultiPlayQuestDictionaryScene();
-    void func_ov026_020d29ec();
-    void func_ov026_020d2c14(s32 a1, s32 a2);
-    s32 func_ov026_020d2ddc(s32 a1, s32 a2);
-    void func_ov026_020d2ee0();
-    void func_ov026_020d3334();
-    s32 func_ov026_020d33d4();
-    s32 func_ov026_020d3530(s32 a1);
-    void func_ov026_020d3668(s32 a1);
-    void func_ov026_020d38ac();
-    void func_ov026_020d38f4();
-    void func_ov026_020d3a6c();
-    void func_ov026_020d3c94();
+    void InitLists();
+    void PrintListRow(s32 a1, s32 a2);
+    BOOL SetListKind(s32 a1, s32 a2);
+    void PrintStateLabels();
+    void UpdateScrollList();
+    BOOL UpdateKeyInput();
+    BOOL OnButtonPressed(s32 a1);
+    void SetState(s32 a1);
+    void SetPageRange();
+    void PrintPage();
+    void PrintPageButtonLabels();
+    void UpdatePageButtons();
     virtual ~CMultiPlayQuestDictionaryScene();
     virtual s32 Update();
     virtual void Draw();
@@ -233,43 +233,44 @@ public:
     virtual void func_v22();
     virtual void func_v23();
     virtual void func_v24();
-    void func_ov026_020d289c();
-    s32 func_ov026_020d3b5c();
-    s32 func_ov026_020d3b78();
-    void func_ov026_020d3b94();
-    void func_ov026_020d3c14();
-    void func_ov026_020d2b34();
-    void func_ov026_020d2ba4();
-    void func_ov026_020d3d3c();
-    void func_ov026_020d3dc4();
-    void func_ov026_020d3e60(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void InitLabelTextBoxes();
+    BOOL HasPreviousPage();
+    BOOL HasNextPage();
+    void ShowPreviousPage();
+    void ShowNextPage();
+    void CollectListedQuests();
+    void CollectListedEntries();
+    void LoadPagePicture();
+    void AddPictureLabels();
+    void AddPictureLabel(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 
-    /* 23c8 */ s32 mUnk_23c8;
-    /* 23cc */ s32 mUnk_23cc;
-    /* 23d0 */ s32 mUnk_23d0[1];
+    /* 23c8 */ s32 mState;
+    /* 23cc */ s32 mListKind;
+    /* 23d0 */ s32 mSelectedIndexes[1];
     /* 23d4 */ u8 pad_23d4[0x4];
-    /* 23d8 */ s32 **mUnk_23d8;
-    /* 23dc */ s32 mUnk_23dc;
-    /* 23e0 */ s32 mUnk_23e0;
-    /* 23e4 */ s32 mUnk_23e4[1];
-    /* 23e8 */ s32 mUnk_23e8;
-    /* 23ec */ s32 mUnk_23ec;
-    /* 23f0 */ s32 mUnk_23f0;
-    /* 23f4 */ s32 mUnk_23f4;
-    /* 23f8 */ s32 mUnk_23f8;
-    /* 23fc */ s32 mUnk_23fc;
-    /* 2400 */ s32 mUnk_2400;
-    /* 2404 */ s32 mUnk_2404;
-    /* 2408 */ s32 mUnk_2408;
-    /* 240c */ s32 mUnk_240c;
-    /* 2410 */ s32 mUnk_2410;
+    /* 23d8 */ s32 **mListedIds;
+    /* 23dc */ s32 mEntryCount;
+    /* 23e0 */ s32 mQuestCount;
+// one count per list, element 1 is mListedQuestCount
+    /* 23e4 */ s32 mListedCounts[1];
+    /* 23e8 */ s32 mListedQuestCount;
+    /* 23ec */ s32 mSavedListScroll;
+    /* 23f0 */ s32 mSavedListRow;
+    /* 23f4 */ s32 mOpenedId;
+    /* 23f8 */ s32 mFirstPageIndex;
+    /* 23fc */ s32 mLastPageIndex;
+    /* 2400 */ s32 mPageIndex;
+    /* 2404 */ s32 mPreviousPressTimer;
+    /* 2408 */ s32 mNextPressTimer;
+    /* 240c */ BOOL mNeedsRedraw;
+    /* 2410 */ BOOL mNeedsButtonLabels;
     /* 2414 */ u8 pad_2414[0x4];
-    /* 2418 */ struct BgFiles mUnk_2418;
-    /* 2470 */ s32 mUnk_2470;
-    /* 2474 */ class COBJText *mUnk_2474;
-    /* 2478 */ s32 mUnk_2478;
-    /* 247c */ s32 mUnk_247c;
-    /* 2480 */ s32 mUnk_2480;
+    /* 2418 */ struct BgFiles mPictureFiles;
+    /* 2470 */ s32 mPictureFileId;
+    /* 2474 */ class COBJText *mPictureText;
+    /* 2478 */ s32 mPictureTextOam;
+    /* 247c */ s32 mPictureTextCharIndex;
+    /* 2480 */ s32 mPictureTextBoxCount;
 };
 
 class CSignMemoScene : public CScene {
@@ -376,7 +377,7 @@ public:
     /* 2490 */ s32 mUnk_2490;
     /* 2494 */ s32 mUnk_2494;
     /* 2498 */ s32 mUnk_2498;
-    /* 249c */ struct Unkov026_020d1cd4Z *mUnk_249c;
+    /* 249c */ struct TwoButtonPrompt *mUnk_249c;
     /* 24a0 */ s32 mUnk_24a0;
     /* 24a4 */ s32 mUnk_24a4[6];
     /* 24bc */ struct UnkS32x4 mUnk_24bc[6];
@@ -437,7 +438,7 @@ public:
     s32 func_ov026_020dbbc0(s32 a1);
     void func_ov026_020dbc54(s32 a1, s32 a2);
     void func_ov026_020dbcc0(s32 a1, s32 a2);
-    void func_ov026_020d0204();
+    void DiscardRowsToRedraw();
 
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ s32 mUnk_23cc;
@@ -446,9 +447,9 @@ public:
     /* 23fc */ CDoubleDigitCounter mUnk_23fc;
 };
 
-struct UnkStruct_020dc1ecB : public Unkov026_020d20e0Z {
+struct UnkStruct_020dc1ecB : public CommuHost {
     UnkStruct_020dc1ecB() {
-        func_ov026_020d20cc(this);
+        ConstructCommuHost(this);
     }
 };
 
@@ -470,7 +471,7 @@ public:
     void func_ov026_020dbaac();
     void func_ov026_020dc6d0(s32 a1);
     void func_ov026_020dcaec();
-    void func_ov026_020dc3b0(struct Unkov026_020d20e0Z *a1);
+    void func_ov026_020dc3b0(struct CommuHost *a1);
 
     /* 2414 */ s32 mUnk_2414;
     /* 2418 */ s32 mUnk_2418;
@@ -516,16 +517,16 @@ public:
     virtual ~CMultiPlayTransmissionMenuScene();
     virtual s32 Update();
 
-    /* 23c4 */ s32 mUnk_23c4;
+    /* 23c4 */ s32 mDisconnectExitKind;
 };
 
-struct Unkov026_020d201c {
+struct PlayerSexes {
     /* 0 */ struct Unk02046dac mUnk_00;
 };
 
-struct UnkStruct_020dfbb0B : public Unkov026_020d201c {
+struct UnkStruct_020dfbb0B : public PlayerSexes {
     UnkStruct_020dfbb0B() {
-        func_ov026_020d201c(this);
+        ConstructPlayerSexes(this);
     }
 };
 
@@ -534,7 +535,7 @@ public:
     CMultiPlayQuestStartScene();
     void func_ov026_020dce70(s32 a1);
     void func_ov026_020dce88(s32 a1);
-    void func_ov026_020dcec8(struct Unkov026_020d201c a1);
+    void func_ov026_020dcec8(struct PlayerSexes a1);
     void func_ov026_020dcee8(s32 a1, s32 a2, s32 a3);
     void func_ov026_020ddc28(s32 a1);
     void func_ov026_020ddc3c(char *a1, s32 a2, s32 a3, s32 a4);
@@ -693,7 +694,7 @@ public:
     virtual void func_v24();
     void func_ov026_020dfdc0(s32 a1);
     void func_ov026_020dfe38(s32 a1);
-    void func_ov026_020dfe18(struct Unkov026_020d201c a1);
+    void func_ov026_020dfe18(struct PlayerSexes a1);
 
     /* 23c4 */ MenuManager *mUnk_23c4;
     /* 23c8 */ CMultiPlayQuestExperience mUnk_23c8;
@@ -765,7 +766,7 @@ public:
     void func_ov026_020e101c(s32 a1);
     void func_ov026_020e1034(s32 a1);
     void func_ov026_020e10a4(s32 a1);
-    void func_ov026_020e0f8c(struct Unkov026_020d201c a1);
+    void func_ov026_020e0f8c(struct PlayerSexes a1);
     void func_ov026_020e1730();
 
     /* 23c4 */ MenuManager *mUnk_23c4;
@@ -878,8 +879,8 @@ public:
     /* 2488 */ s32 mUnk_2488;
     /* 248c */ s32 mUnk_248c[3];
     /* 2498 */ s32 mUnk_2498[8];
-    /* 24b8 */ struct Unkov026_020d1e50Z mUnk_24b8;
-    /* 24dc */ struct Unkov026_020d1e50Z mUnk_24dc;
+    /* 24b8 */ struct CatchList mUnk_24b8;
+    /* 24dc */ struct CatchList mUnk_24dc;
     /* 2500 */ s32 mUnk_2500;
     /* 2504 */ s32 mUnk_2504;
     /* 2508 */ struct UnkS32x4 mUnk_2508[8];
