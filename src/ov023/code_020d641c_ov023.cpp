@@ -192,13 +192,13 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         mDrawImp.mCos = FX_CosIdx(mDrawImp.mAngle);
         v5 = mUnk_738 + mUnk_73c;
         mUnk_738 = v5;
-        d = &data_ov023_020d9470;
-        v6 = mUnk_738 - data_ov023_020d9470.mUnk_1ad4;
-        if (data_ov023_020d9470.mUnk_1860 != 0) {
+        d = &gWaterContextObject;
+        v6 = mUnk_738 - gWaterContextObject.mStartY;
+        if (gWaterContextObject.mIsUpward != FALSE) {
             v6 = -v6;
         }
         if (v6 < 0) {
-            mUnk_73c = d->mUnk_1ad4 - v5;
+            mUnk_73c = d->mStartY - v5;
             mUnk_33c = 3;
             v1 = 1;
         } else {
@@ -229,7 +229,7 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
 void CWaterPlayer::func_ov023_020d6c0c() {
     Vec2 v1 = *GetPosition();
     Vec2 v2 = mMover.mGoal;
-    if (data_ov023_020d9470.mUnk_1860 != 0) {
+    if (gWaterContextObject.mIsUpward != FALSE) {
         if (v2.mX > v1.mX) {
             SetFacingAngle(0xe000);
         } else if (v2.mX < v1.mX) {
@@ -271,8 +271,8 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
             if (a2 != 0) {
                 func_ov023_020d7144(a2 + 0x64);
             }
-            d = &data_ov023_020d9470;
-            if (data_ov023_020d9470.mUnk_1860 != 0) {
+            d = &gWaterContextObject;
+            if (gWaterContextObject.mIsUpward != FALSE) {
                 mUnk_73c = a1;
                 SetAnim(2, 0);
             } else {
@@ -284,7 +284,7 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
             mUnk_72c = v3;
             if (v3 <= 0) {
                 mUnk_72c = 0;
-                d->mUnk_1854 |= 8;
+                d->mFlags |= WATER_FLAG_SLOW;
                 gSoundManager.StartSeqArc(0x1e);
             } else {
                 gSoundManager.StartSeqArc(0x1d);
@@ -299,7 +299,7 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
                     gSoundManager.StartSeqArc(0x25);
                 }
             }
-            d->mUnk_1870->SetGaugeValue(mUnk_72c, TRUE);
+            d->mPlayerGauge->SetGaugeValue(mUnk_72c, TRUE);
             return 1;
         }
     }
@@ -322,7 +322,7 @@ void CWaterPlayer::func_ov023_020d6eec(s32 a1, s32 a2) {
     mUnk_1dc.mUnk_08 = 0x7000;
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0x100;
-    mUnk_340.Setup(&data_ov023_020d9470.mUnk_1814, this, 0, 0, 0x20000);
+    mUnk_340.Setup(&gWaterContextObject.mActorDataManage, this, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
         CActor *p = Get_(mUnk_340.mIcons, i);
         p->mUsesFixedSortKey = 1;
@@ -365,7 +365,7 @@ void CWaterPlayer::func_ov023_020d70bc() {
     CActor *v3;
     CActor *v4;
 
-    v1 = data_ov023_020d9470.mUnk_1814.FindData(0x18d6, -1, 5);
+    v1 = gWaterContextObject.mActorDataManage.FindData(0x18d6, -1, 5);
     if (!v1) {
         return;
     }

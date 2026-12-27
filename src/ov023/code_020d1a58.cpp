@@ -26,623 +26,623 @@
 #include "ov003/code_0210cff4.h"
 #include "ov023/code_020d641c_ov023.h"
 
-CWaterNormalState data_ov023_020daf94;
+CWaterNormalState gWaterNormalState;
 
-s32 func_ov023_020d1a58(s32 *a0) {
-    CWaterActor *v1;
+s32 EnableWaterEnemySyscall(s32 *args) {
+    CWaterActor *enemy;
 
-    v1 = func_ov023_020d12d8(*a0);
-    if (v1) {
-        v1->Enable();
+    enemy = FindWaterEnemyObject(*args);
+    if (enemy) {
+        enemy->Enable();
     }
     return 0;
 }
 
-s32 func_ov023_020d1a80(s32 *a0) {
-    CWaterActor *v1;
+s32 DisableWaterEnemySyscall(s32 *args) {
+    CWaterActor *enemy;
 
-    v1 = func_ov023_020d12d8(*a0);
-    if (v1) {
-        v1->Disable();
+    enemy = FindWaterEnemyObject(*args);
+    if (enemy) {
+        enemy->Disable();
     }
     return 0;
 }
 
-s32 func_ov023_020d1aa8(Vec2 *a0) {
-    u16 v1;
-    CWaterEnemyObject *v2;
+s32 SetWaterEnemyFacingAngleSyscall(Vec2 *args) {
+    u16 angle;
+    CWaterEnemyObject *enemy;
 
-    v1 = a0->mY;
-    v2 = func_ov023_020d12d8(a0->mX);
-    if (v2 != 0) {
-        v2->SetFacingAngle(v1);
+    angle = args->mY;
+    enemy = FindWaterEnemyObject(args->mX);
+    if (enemy != NULL) {
+        enemy->SetFacingAngle(angle);
     }
     return 0;
 }
 
-s32 func_ov023_020d1ad8(s32 *a0) {
-    CWaterActor *v1;
+s32 EnableWaterEnemyAutoFacingSyscall(s32 *args) {
+    CWaterActor *enemy;
 
-    v1 = func_ov023_020d12d8(*a0);
-    if (v1) {
-        v1->mUnk_1d8 = v1->mUnk_1d8 & ~0x10000000;
+    enemy = FindWaterEnemyObject(*args);
+    if (enemy) {
+        enemy->mUnk_1d8 = enemy->mUnk_1d8 & ~0x10000000;
     }
     return 0;
 }
 
-s32 func_ov023_020d1afc(s32 *a0) {
-    CWaterActor *v1;
+s32 DisableWaterEnemyAutoFacingSyscall(s32 *args) {
+    CWaterActor *enemy;
 
-    v1 = func_ov023_020d12d8(*a0);
-    if (v1) {
-        v1->mUnk_1d8 = v1->mUnk_1d8 | 0x10000000;
+    enemy = FindWaterEnemyObject(*args);
+    if (enemy) {
+        enemy->mUnk_1d8 = enemy->mUnk_1d8 | 0x10000000;
     }
     return 0;
 }
 
-s32 func_ov023_020d1b20(s32 *a0) {
-    CWaterActor *v1;
+s32 EnableWaterEnemyAutoAnimSyscall(s32 *args) {
+    CWaterActor *enemy;
 
-    v1 = func_ov023_020d12d8(*a0);
-    if (v1) {
-        v1->mUnk_1d8 = v1->mUnk_1d8 & ~0x8000000;
+    enemy = FindWaterEnemyObject(*args);
+    if (enemy) {
+        enemy->mUnk_1d8 = enemy->mUnk_1d8 & ~0x8000000;
     }
     return 0;
 }
 
-s32 func_ov023_020d1b44(s32 *a0) {
-    CWaterActor *v1;
+s32 DisableWaterEnemyAutoAnimSyscall(s32 *args) {
+    CWaterActor *enemy;
 
-    v1 = func_ov023_020d12d8(*a0);
-    if (v1) {
-        v1->mUnk_1d8 = v1->mUnk_1d8 | 0x8000000;
+    enemy = FindWaterEnemyObject(*args);
+    if (enemy) {
+        enemy->mUnk_1d8 = enemy->mUnk_1d8 | 0x8000000;
     }
     return 0;
 }
 
-s32 func_ov023_020d1b68(s32 *a0) {
-    CWaterActor *v1;
+s32 EnableWaterEnemyMoveFacingSyscall(s32 *args) {
+    CWaterActor *enemy;
 
-    v1 = func_ov023_020d12d8(*a0);
-    if (v1) {
-        v1->mUnk_1d8 = v1->mUnk_1d8 | 0x4000000;
+    enemy = FindWaterEnemyObject(*args);
+    if (enemy) {
+        enemy->mUnk_1d8 = enemy->mUnk_1d8 | 0x4000000;
     }
     return 0;
 }
 
-s32 func_ov023_020d1b8c(UnkS32x4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CWaterEnemyObject *v4;
+s32 StartWaterEnemyScaleChangeSyscall(UnkS32x4 *args) {
+    s32 startScale;
+    s32 goalScale;
+    s32 frames;
+    CWaterEnemyObject *enemy;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    v3 = a0->mUnk_0c;
-    v4 = func_ov023_020d12d8(a0->mUnk_00);
-    if (v4 != 0) {
-        v4->func_ov023_020d3f14(v1, v2, v3);
+    startScale = args->mUnk_04;
+    goalScale = args->mUnk_08;
+    frames = args->mUnk_0c;
+    enemy = FindWaterEnemyObject(args->mUnk_00);
+    if (enemy != NULL) {
+        enemy->func_ov023_020d3f14(startScale, goalScale, frames);
     }
     return 0;
 }
 
-s32 func_ov023_020d1bb8(UnkS32x4 *a0) {
-    s16 v1;
-    s16 v2;
-    s16 v3;
-    CWaterEnemyObject *v4;
+s32 StartWaterEnemyAlphaChangeSyscall(UnkS32x4 *args) {
+    s16 startAlpha;
+    s16 goalAlpha;
+    s16 frames;
+    CWaterEnemyObject *enemy;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    v3 = a0->mUnk_0c;
-    v4 = func_ov023_020d12d8(a0->mUnk_00);
-    if (v4 != 0) {
-        v4->func_ov023_020d3f94(v1, v2, v3);
+    startAlpha = args->mUnk_04;
+    goalAlpha = args->mUnk_08;
+    frames = args->mUnk_0c;
+    enemy = FindWaterEnemyObject(args->mUnk_00);
+    if (enemy != NULL) {
+        enemy->func_ov023_020d3f94(startAlpha, goalAlpha, frames);
     }
     return 0;
 }
 
-s32 func_ov023_020d1bfc(Vec2 *a0) {
-    s32 v1;
-    CWaterEnemyObject *v2;
+s32 SetWaterEnemySortKeySyscall(Vec2 *args) {
+    s32 sortKey;
+    CWaterEnemyObject *enemy;
 
-    v1 = a0->mY;
-    v2 = func_ov023_020d12d8(a0->mX);
-    if (v2) {
-        v2->mUsesFixedSortKey = 1;
-        v2->mFixedSortKey = v1;
+    sortKey = args->mY;
+    enemy = FindWaterEnemyObject(args->mX);
+    if (enemy) {
+        enemy->mUsesFixedSortKey = 1;
+        enemy->mFixedSortKey = sortKey;
     }
     return 0;
 }
 
-s32 func_ov023_020d1c24(Vec2 *a0) {
-    u16 v1;
-    CWaterEnemyObject *v2;
+s32 SetWaterEnemySolidColorSyscall(Vec2 *args) {
+    u16 color;
+    CWaterEnemyObject *enemy;
 
-    v1 = a0->mY;
-    v2 = func_ov023_020d12d8(a0->mX);
-    if (v2) {
-        v2->SetSolidColor(v1);
+    color = args->mY;
+    enemy = FindWaterEnemyObject(args->mX);
+    if (enemy) {
+        enemy->SetSolidColor(color);
     }
     return 0;
 }
 
-s32 func_ov023_020d1c5c(s32 *a0) {
-    CWaterActor *v1;
+s32 ClearWaterEnemySolidColorSyscall(s32 *args) {
+    CWaterActor *enemy;
 
-    v1 = func_ov023_020d12d8(*a0);
-    if (v1) {
-        v1->ClearSolidColor();
+    enemy = FindWaterEnemyObject(*args);
+    if (enemy) {
+        enemy->ClearSolidColor();
     }
     return 0;
 }
 
-s32 func_ov023_020d1c84(Vec2 *a0) {
-    s32 v1;
-    CWaterEnemyObject *v2;
+s32 SetWaterEnemyAnimSpeedSyscall(Vec2 *args) {
+    s32 speed;
+    CWaterEnemyObject *enemy;
 
-    v1 = a0->mY;
-    v2 = func_ov023_020d12d8(a0->mX);
-    if (v2) {
-        v2->mAnimSpeed = v1;
+    speed = args->mY;
+    enemy = FindWaterEnemyObject(args->mX);
+    if (enemy) {
+        enemy->mAnimSpeed = speed;
     }
     return 0;
 }
 
-s32 func_ov023_020d1ca4(s32 *a0) {
-    CWaterActor *v1;
+s32 HideWaterEnemyIconSyscall(s32 *args) {
+    CWaterActor *enemy;
 
-    v1 = func_ov023_020d12d8(*a0);
-    if (v1) {
-        v1->mUnk_1d8 = v1->mUnk_1d8 | 0x2000000;
+    enemy = FindWaterEnemyObject(*args);
+    if (enemy) {
+        enemy->mUnk_1d8 = enemy->mUnk_1d8 | 0x2000000;
     }
     return 0;
 }
 
-struct Unkov023_020d1d98 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+struct WaterShotParamsSyscallArgs {
+    /* 00 */ s32 mParamsIndex;
+    /* 04 */ s32 mActorDataId;
+    /* 08 */ s32 mExtraActorDataId;
+    /* 0c */ u32 mSize;
+    /* 10 */ s32 mSpeed;
+    /* 14 */ s32 mDamage;
+    /* 18 */ s32 mScale;
 };
 
-s32 func_ov023_020d1cc8(UnkS32x5 *a0) {
-    Vec2 v1;
-    Vec2 v2;
-    s32 v3;
-    s32 v7;
-    CActor *v4;
-    CWaterShotObjectManage *v5;
-    struct UnkS16x3 *v6;
+s32 FireWaterEnemyShotSyscall(UnkS32x5 *args) {
+    Vec2 goal;
+    Vec2 pointOffset;
+    s32 frames;
+    s32 paramsIndex;
+    CActor *enemy;
+    CWaterShotObjectManage *shots;
+    struct UnkS16x3 *point;
 
-    v5 = data_ov023_020d9470.mUnk_1868;
-    v1.mX = a0->mUnk_04 << 0xc;
-    v1.mY = a0->mUnk_08 << 0xc;
-    v3 = a0->mUnk_0c;
-    v7 = a0->mUnk_10;
-    v4 = func_ov023_020d12d8(a0->mUnk_00);
-    if (v4 != NULL && v5 != NULL) {
-        v4->GetPosition();
-        v6 = v4->mAnimPlayer.GetPoint(1);
-        v2.mX = 0;
-        v2.mY = 0;
-        if (v6 != NULL) {
-            v2.mX = v6->mUnk_00 << 4;
-            v2.mY = v6->mUnk_02 << 4;
+    shots = gWaterContextObject.mShotObjectManage;
+    goal.mX = args->mUnk_04 << 0xc;
+    goal.mY = args->mUnk_08 << 0xc;
+    frames = args->mUnk_0c;
+    paramsIndex = args->mUnk_10;
+    enemy = FindWaterEnemyObject(args->mUnk_00);
+    if (enemy != NULL && shots != NULL) {
+        enemy->GetPosition();
+        point = enemy->mAnimPlayer.GetPoint(1);
+        pointOffset.mX = 0;
+        pointOffset.mY = 0;
+        if (point != NULL) {
+            pointOffset.mX = point->mUnk_00 << 4;
+            pointOffset.mY = point->mUnk_02 << 4;
         }
-        v1.mY += v2.mY;
-        return ((s32(*)(...)) func_ov023_020d41e0)(v5, v4, v2, v1, v3, v7);
+        goal.mY += pointOffset.mY;
+        return ((s32(*)(...)) func_ov023_020d41e0)(shots, enemy, pointOffset, goal, frames, paramsIndex);
     }
     return -1;
 }
 
-s32 func_ov023_020d1d98(Unkov023_020d1d98 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    CWaterShotObjectManage *v7;
-    s32 v8;
+s32 SetWaterShotParamsSyscall(WaterShotParamsSyscallArgs *args) {
+    s32 paramsIndex;
+    s32 actorDataId;
+    s32 extraDataId;
+    s32 speed;
+    s32 damage;
+    s32 scale;
+    CWaterShotObjectManage *shots;
+    s32 radius;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = a0->mUnk_08;
-    v8 = a0->mUnk_0c >> 1 << 0xc;
-    v4 = a0->mUnk_10;
-    v5 = a0->mUnk_14;
-    v6 = a0->mUnk_18;
-    v7 = data_ov023_020d9470.mUnk_1868;
-    if (v7) {
-        v7->func_ov023_020d449c(v1, v2, v3, v8, v4, v5, v6);
+    paramsIndex = args->mParamsIndex;
+    actorDataId = args->mActorDataId;
+    extraDataId = args->mExtraActorDataId;
+    radius = args->mSize >> 1 << 0xc;
+    speed = args->mSpeed;
+    damage = args->mDamage;
+    scale = args->mScale;
+    shots = gWaterContextObject.mShotObjectManage;
+    if (shots) {
+        shots->func_ov023_020d449c(paramsIndex, actorDataId, extraDataId, radius, speed, damage, scale);
     }
     return 0;
 }
 
-s32 func_ov023_020d1df0(UnkS32x4 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct Vec2 b0;
+s32 SetWaterShotKindSyscall(UnkS32x4 *args) {
+    s32 paramsIndex;
+    s32 kind;
+    s32 unused;
+    struct Vec2 kindValues;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    b0.mX = a0->mUnk_08 << 0xc;
-    b0.mY = a0->mUnk_0c;
-    CWaterShotObjectManage *v5 = data_ov023_020d9470.mUnk_1868;
-    if (v5 != 0) {
-        v5->func_ov023_020d4574(v1, v2, (&b0));
+    paramsIndex = args->mUnk_00;
+    kind = args->mUnk_04;
+    kindValues.mX = args->mUnk_08 << 0xc;
+    kindValues.mY = args->mUnk_0c;
+    CWaterShotObjectManage *shots = gWaterContextObject.mShotObjectManage;
+    if (shots != NULL) {
+        shots->func_ov023_020d4574(paramsIndex, kind, (&kindValues));
     }
     return 0;
 }
 
-s32 func_ov023_020d1e34(Vec2 *a0) {
-    s32 v1;
-    CWaterShotObjectManage *v2;
-    s32 v3;
+s32 SetWaterShotKnockbackSyscall(Vec2 *args) {
+    s32 paramsIndex;
+    CWaterShotObjectManage *shots;
+    s32 knockback;
 
-    v1 = a0->mX;
-    v3 = a0->mY << 0xc;
-    v2 = data_ov023_020d9470.mUnk_1868;
-    if (v2) {
-        v2->func_ov023_020d45a4(v1, v3);
+    paramsIndex = args->mX;
+    knockback = args->mY << 0xc;
+    shots = gWaterContextObject.mShotObjectManage;
+    if (shots) {
+        shots->func_ov023_020d45a4(paramsIndex, knockback);
     }
     return 0;
 }
 
-s32 func_ov023_020d1e60(s32 *a0) {
-    s32 v1;
-    CWaterShotObjectManage *v2;
+s32 IsWaterShotActiveSyscall(s32 *args) {
+    s32 shotIndex;
+    CWaterShotObjectManage *shots;
 
-    v1 = *a0;
-    v2 = data_ov023_020d9470.mUnk_1868;
-    if (v2 == 0) {
+    shotIndex = *args;
+    shots = gWaterContextObject.mShotObjectManage;
+    if (shots == NULL) {
         return -1;
     }
-    return v2->func_ov023_020d45d8(v1);
+    return shots->func_ov023_020d45d8(shotIndex);
 }
 
-s32 func_ov023_020d1e88(s32 *a0) {
-    CActor *v1;
+s32 StopWaterLaserSyscall(s32 *args) {
+    CActor *shot;
 
-    v1 = data_ov023_020d9470.mUnk_1868->GetActor(a0[0]);
-    if (v1 != 0) {
-        ((CWaterActor *) v1)->mUnk_1d4 = 7;
+    shot = gWaterContextObject.mShotObjectManage->GetActor(args[0]);
+    if (shot != NULL) {
+        ((CWaterActor *) shot)->mUnk_1d4 = 7;
     }
     return 0;
 }
 
-s32 func_ov023_020d1eb8(UnkS32x3 *a0) {
-    s32 v1;
-    s32 v2;
-    Unkov023_020d5ed8 *v3;
+s32 LoadWaterBgSyscall(UnkS32x3 *args) {
+    s32 bgPlane;
+    s32 fileId;
+    Unkov023_020d5ed8 *background;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = &data_ov023_020d9470.mUnk_994;
-    if (v3) {
-        v3->func_ov023_020d6160(v1, v2, 0);
+    bgPlane = args->mUnk_00;
+    fileId = args->mUnk_04;
+    background = &gWaterContextObject.mBackground;
+    if (background) {
+        background->func_ov023_020d6160(bgPlane, fileId, 0);
     }
     return 0;
 }
 
-s32 func_ov023_020d1ee0(UnkS32x3 *a0) {
-    s32 v1;
-    s32 v2;
-    Unkov023_020d5ed8 *v3;
+s32 SetWaterBgScrollSpeedSyscall(UnkS32x3 *args) {
+    s32 bgPlane;
+    s32 speed;
+    Unkov023_020d5ed8 *background;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = &data_ov023_020d9470.mUnk_994;
-    if (v3) {
-        v3->func_ov023_020d63bc(v1, v2);
+    bgPlane = args->mUnk_00;
+    speed = args->mUnk_04;
+    background = &gWaterContextObject.mBackground;
+    if (background) {
+        background->func_ov023_020d63bc(bgPlane, speed);
     }
     return 0;
 }
 
-s32 func_ov023_020d1f04(s32 *a0) {
-    s32 v1;
-    s32 v2;
+s32 SetWaterPlayerPositionSyscall(s32 *args) {
+    s32 x;
+    s32 y;
 
-    v1 = a0[0] << 0xc;
-    v2 = a0[1] << 0xc;
-    CWaterPlayer *v3 = &data_ov023_020d9470.mUnk_18;
-    if (v3 != 0) {
-        v3->SetPositionXY(v1, v2);
+    x = args[0] << 0xc;
+    y = args[1] << 0xc;
+    CWaterPlayer *player = &gWaterContextObject.mPlayer;
+    if (player != NULL) {
+        player->SetPositionXY(x, y);
     }
     return 0;
 }
 
-s32 func_ov023_020d1f38(UnkS32x3 *a0) {
-    CWaterPlayer *v1;
-    s32 v2;
-    s32 v3;
-    Vec2 sp0;
+s32 MoveWaterPlayerByFramesSyscall(UnkS32x3 *args) {
+    CWaterPlayer *player;
+    s32 y;
+    s32 frames;
+    Vec2 goal;
 
-    v1 = &data_ov023_020d9470.mUnk_18;
-    v2 = a0->mUnk_04 << 0xc;
-    sp0.mX = a0->mUnk_00 << 0xc;
-    sp0.mY = v2;
-    v3 = a0->mUnk_08;
-    if (v1) {
-        v1->mMover.StartMoveByFrames(&sp0, v3);
-        v1->mUnk_33c = 4;
-        v1->SetAnim(1, 0);
-        v1->mAnimSpeed = 0x1000;
+    player = &gWaterContextObject.mPlayer;
+    y = args->mUnk_04 << 0xc;
+    goal.mX = args->mUnk_00 << 0xc;
+    goal.mY = y;
+    frames = args->mUnk_08;
+    if (player) {
+        player->mMover.StartMoveByFrames(&goal, frames);
+        player->mUnk_33c = 4;
+        player->SetAnim(1, 0);
+        player->mAnimSpeed = 0x1000;
     }
     return 0;
 }
 
-s32 func_ov023_020d1fa8(void) {
-    CWaterPlayer *v1 = &data_ov023_020d9470.mUnk_18;
-    return v1->GetPosition()->mX >> 0xc;
+s32 GetWaterPlayerXSyscall(void) {
+    CWaterPlayer *player = &gWaterContextObject.mPlayer;
+    return player->GetPosition()->mX >> 0xc;
 }
 
-s32 func_ov023_020d1fcc(void) {
-    CWaterPlayer *v1 = &data_ov023_020d9470.mUnk_18;
-    return v1->GetPosition()->mY >> 0xc;
+s32 GetWaterPlayerYSyscall(void) {
+    CWaterPlayer *player = &gWaterContextObject.mPlayer;
+    return player->GetPosition()->mY >> 0xc;
 }
 
-s32 func_ov023_020d1ff0(void) {
-    data_ov023_020d9470.mUnk_1854 |= 0x10;
-    data_ov023_020d9470.mUnk_18.mUnk_33c = 0;
+s32 EnableWaterControlSyscall(void) {
+    gWaterContextObject.mFlags |= WATER_FLAG_CONTROL;
+    gWaterContextObject.mPlayer.mUnk_33c = 0;
     return 0;
 }
 
-s32 func_ov023_020d2018(void) {
-    data_ov023_020d9470.mUnk_1854 &= ~0x10;
-    data_ov023_020d9470.mUnk_18.mUnk_33c = 4;
+s32 DisableWaterControlSyscall(void) {
+    gWaterContextObject.mFlags &= ~WATER_FLAG_CONTROL;
+    gWaterContextObject.mPlayer.mUnk_33c = 4;
     return 0;
 }
 
-s32 func_ov023_020d2044(s32 *a0) {
-    data_ov023_020d9470.mUnk_18.mAnimSpeed = *a0;
+s32 SetWaterPlayerAnimSpeedSyscall(s32 *args) {
+    gWaterContextObject.mPlayer.mAnimSpeed = *args;
     return 0;
 }
 
-s32 func_ov023_020d205c(s32 *a0) {
-    data_ov023_020d9470.mUnk_18.mDrawImp.SetOutline((u16) *a0);
+s32 SetWaterPlayerOutlineSyscall(s32 *args) {
+    gWaterContextObject.mPlayer.mDrawImp.SetOutline((u16) *args);
     return 0;
 }
 
-s32 func_ov023_020d2080(void) {
-    data_ov023_020d9470.mUnk_18.mDrawImp.ClearOutline();
+s32 ClearWaterPlayerOutlineSyscall(void) {
+    gWaterContextObject.mPlayer.mDrawImp.ClearOutline();
     return 0;
 }
 
-s32 func_ov023_020d2098(s32 *a0) {
-    data_ov023_020d9470.mUnk_18.mUnk_1f0 = *a0;
+s32 SetWaterPlayerSpeedXSyscall(s32 *args) {
+    gWaterContextObject.mPlayer.mUnk_1f0 = *args;
     return 0;
 }
 
-s32 func_ov023_020d20b0(Vec2 *a0) {
-    data_ov023_020d9470.mUnk_18.func_ov023_020d71d8(a0->mX, a0->mY);
+s32 ShowWaterGaugeSyscall(Vec2 *args) {
+    gWaterContextObject.mPlayer.func_ov023_020d71d8(args->mX, args->mY);
     return 0;
 }
 
-s32 func_ov023_020d20cc(s32 a0) {
-    data_ov023_020d9470.mUnk_18.func_ov023_020d7254();
+s32 HideWaterGaugeSyscall(s32 args) {
+    gWaterContextObject.mPlayer.func_ov023_020d7254();
     return 0;
 }
 
-s32 func_ov023_020d20e4(s32 *a0) {
-    data_ov023_020d9470.mUnk_18.mUnk_918.mUnk_34 = *a0;
+s32 SetWaterGaugeColorSyscall(s32 *args) {
+    gWaterContextObject.mPlayer.mUnk_918.mUnk_34 = *args;
     return 0;
 }
 
-s32 func_ov023_020d20fc(void) {
-    data_ov023_020d9470.mUnk_18.func_ov023_020d7280();
+s32 StartWaterGaugeEffectSyscall(void) {
+    gWaterContextObject.mPlayer.func_ov023_020d7280();
     return 0;
 }
 
-s32 func_ov023_020d2114(void) {
-    data_ov023_020d9470.mUnk_18.func_ov023_020d72f4();
+s32 StopWaterGaugeEffectSyscall(void) {
+    gWaterContextObject.mPlayer.func_ov023_020d72f4();
     return 0;
 }
 
-s32 func_ov023_020d212c(s32 *a0) {
-    CWaterPlayer *v1 = &data_ov023_020d9470.mUnk_18;
-    v1->SetSolidColor((u16) *a0);
+s32 SetWaterPlayerSolidColorSyscall(s32 *args) {
+    CWaterPlayer *player = &gWaterContextObject.mPlayer;
+    player->SetSolidColor((u16) *args);
     return 0;
 }
 
-s32 func_ov023_020d215c(void) {
-    CWaterPlayer *v1 = &data_ov023_020d9470.mUnk_18;
-    v1->ClearSolidColor();
+s32 ClearWaterPlayerSolidColorSyscall(void) {
+    CWaterPlayer *player = &gWaterContextObject.mPlayer;
+    player->ClearSolidColor();
     return 0;
 }
 
-s32 func_ov023_020d217c(void) {
-    func_ov023_020d5c4c(&data_ov023_020d9470.mUnk_18.mUnk_214, 5, 0x10, 0x7fff);
+s32 StartWaterPlayerBlurSyscall(void) {
+    func_ov023_020d5c4c(&gWaterContextObject.mPlayer.mUnk_214, 5, 0x10, 0x7fff);
     gEnvEffectManage.StartEffect(0x1e, -1);
     gEnvEffectManage.StartEffect(0x1f, -1);
     return 0;
 }
 
-s32 func_ov023_020d21c8(s32 a0) {
-    func_ov023_020d5c8c(&data_ov023_020d9470.mUnk_18.mUnk_214);
+s32 StopWaterPlayerBlurSyscall(s32 args) {
+    func_ov023_020d5c8c(&gWaterContextObject.mPlayer.mUnk_214);
     gEnvEffectManage.StopEffect(0x1e, -1);
     gEnvEffectManage.StopEffect(0x1f, -1);
     return 0;
 }
 
-s32 func_ov023_020d2204(void) {
-    return data_ov023_020d9470.mUnk_18.mUnk_33c == 2;
+BOOL IsWaterPlayerKnockedBackSyscall(void) {
+    return gWaterContextObject.mPlayer.mUnk_33c == 2;
 }
 
-s32 func_ov023_020d2220(s32 *a0) {
-    s32 v1;
-    CWaterEnvEffectManage *v2;
+s32 SetWaterEnvSpeedSyscall(s32 *args) {
+    s32 speed;
+    CWaterEnvEffectManage *envEffects;
 
-    v1 = *a0;
-    v2 = data_ov023_020d9470.mUnk_186c;
-    if (v2) {
-        v2->mUnk_18 = v1;
+    speed = *args;
+    envEffects = gWaterContextObject.mEnvEffectManage;
+    if (envEffects) {
+        envEffects->mUnk_18 = speed;
     }
     return 0;
 }
 
-s32 func_ov023_020d2240(s32 *a0) {
-    gSoundManager.LoadSeqGroupOtherTwin(a0[0]);
+s32 LoadWaterSeqGroupSyscall(s32 *args) {
+    gSoundManager.LoadSeqGroupOtherTwin(args[0]);
     return 0;
 }
 
-s32 func_ov023_020d225c(s32 *a0) {
-    gSoundManager.StartSeq(a0[0], a0[1]);
+s32 StartWaterSeqSyscall(s32 *args) {
+    gSoundManager.StartSeq(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov023_020d2278(s32 *a0) {
-    gSoundManager.StopSeq(a0[0]);
+s32 StopWaterSeqSyscall(s32 *args) {
+    gSoundManager.StopSeq(args[0]);
     return 0;
 }
 
-void func_ov023_020d2294(s32 *a0) {
-    gSoundManager.IsSeqPlaying(a0[0]);
+void IsWaterSeqPlayingSyscall(s32 *args) {
+    gSoundManager.IsSeqPlaying(args[0]);
 }
 
-s32 func_ov023_020d22ac(s32 *a0) {
-    gSoundManager.SetSeqTempoRatio(a0[0]);
+s32 SetWaterSeqTempoRatioSyscall(s32 *args) {
+    gSoundManager.SetSeqTempoRatio(args[0]);
     return 0;
 }
 
-s32 func_ov023_020d22c8(s32 *a0) {
-    gSoundManager.SetSeqVolume(a0[0]);
+s32 SetWaterSeqVolumeSyscall(s32 *args) {
+    gSoundManager.SetSeqVolume(args[0]);
     return 0;
 }
 
-s32 func_ov023_020d22e4(s32 *a0) {
-    gSoundManager.LoadGroup(a0[0]);
+s32 LoadWaterSoundGroupSyscall(s32 *args) {
+    gSoundManager.LoadGroup(args[0]);
     return 0;
 }
 
-s32 func_ov023_020d2300(s32 *a0) {
-    gSoundManager.StartSeqArc(a0[0]);
+s32 StartWaterSeqArcSyscall(s32 *args) {
+    gSoundManager.StartSeqArc(args[0]);
     return 0;
 }
 
-s32 func_ov023_020d231c(s32 *a0) {
-    gSoundManager.StartSeqArcWithVolume(a0[0], a0[1]);
+s32 StartWaterSeqArcWithVolumeSyscall(s32 *args) {
+    gSoundManager.StartSeqArcWithVolume(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov023_020d2338(s32 *a0) {
-    gSoundManager.StopSeqArc(a0[0], a0[1]);
+s32 StopWaterSeqArcSyscall(s32 *args) {
+    gSoundManager.StopSeqArc(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov023_020d2354(s32 *a0) {
-    gSoundManager.StartStreamTwin(a0[0], 0x40);
+s32 StartWaterStreamSyscall(s32 *args) {
+    gSoundManager.StartStreamTwin(args[0], 0x40);
     return 0;
 }
 
-s32 func_ov023_020d2374(s32 *a0) {
-    gSoundManager.StopStream(a0[0]);
+s32 StopWaterStreamSyscall(s32 *args) {
+    gSoundManager.StopStream(args[0]);
     return 0;
 }
 
 CWaterNormalState::CWaterNormalState() {}
 
-void CWaterNormalState::func_v0(CWaterContext *a1) {
-    a1->mUnk_1874 = 0x7fff;
-    mUnk_04.func_ov023_020d734c(&a1->mUnk_18);
-    mUnk_28 = 0;
-    mUnk_30 = 0x100;
-    mUnk_34 = 0;
-    a1->mUnk_18.mUnk_71c = a1->mUnk_1ad4;
-    a1->mUnk_1854 = a1->mUnk_1854 | 0x10;
-    a1->mUnk_1878.func_ov023_020d7efc((s8 *) "main");
+void CWaterNormalState::Enter(CWaterContext *context) {
+    context->mEnableFlags = 0x7fff;
+    mPlayerControl.func_ov023_020d734c(&context->mPlayer);
+    mFlags = 0;
+    mTempoRatio = 0x100;
+    mNearLevel = 0;
+    context->mPlayer.mUnk_71c = context->mStartY;
+    context->mFlags = context->mFlags | WATER_FLAG_CONTROL;
+    context->mScriptPlayer.func_ov023_020d7efc((s8 *) "main");
 }
 
-void CWaterNormalState::func_v1(CWaterContext *a1, s32 a2) {
-    if (func_ov023_020d2464(a1) != 0) {
+void CWaterNormalState::Proc(CWaterContext *context, s32 frames) {
+    if (UpdatePlay(context) != FALSE) {
         return;
     }
-    mUnk_04.func_v0(a1);
-    a1->mUnk_1878.func_ov023_020d7fc8();
+    mPlayerControl.func_v0(context);
+    context->mScriptPlayer.func_ov023_020d7fc8();
 }
 
-void CWaterNormalState::func_v4(CWaterContext *a1) {}
+void CWaterNormalState::Leave(CWaterContext *context) {}
 
-s32 CWaterNormalState::func_ov023_020d2464(CWaterContext *a1) {
-    s32 v1;
-    CWaterEnemyObject *v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+BOOL CWaterNormalState::UpdatePlay(CWaterContext *context) {
+    BOOL isPlaying;
+    CWaterEnemyObject *enemy;
+    s32 distance;
+    s32 speedY;
+    s32 unused;
+    s32 warningTimer;
+    s32 tempoRatio;
 
-    v1 = (a1->mUnk_1854 & 0x10) != 0;
-    if (v1 == 1) {
-        if (a1->mUnk_18.mUnk_72c <= 0) {
-            a1->func_ov023_020d0eec();
-            return 1;
+    isPlaying = (context->mFlags & WATER_FLAG_CONTROL) != 0;
+    if (isPlaying == TRUE) {
+        if (context->mPlayer.mUnk_72c <= 0) {
+            context->StartGameOverEvent();
+            return TRUE;
         }
-        v2 = (CWaterEnemyObject *) a1->mUnk_1864->FindActor(0x10000000);
-        v3 = v2->mUnk_1dc.mUnk_04 - a1->mUnk_18.mUnk_1dc.mUnk_04;
-        v4 = a1->mUnk_1ad0;
-        if (a1->mUnk_1860 != 0) {
-            v3 = -v3;
+        enemy = (CWaterEnemyObject *) context->mEnemyObjectManage->FindActor(0x10000000);
+        distance = enemy->mUnk_1dc.mUnk_04 - context->mPlayer.mUnk_1dc.mUnk_04;
+        speedY = context->mPlayerSpeedY;
+        if (context->mIsUpward != FALSE) {
+            distance = -distance;
         }
-        if (v3 <= 0) {
-            v4 = 0;
+        if (distance <= 0) {
+            speedY = 0;
         }
-        a1->mUnk_18.mUnk_720 = v4;
-        if (v3 <= a1->mUnk_1ad8) {
-            mUnk_28 = mUnk_28 | 2;
-            v2->func_ov023_020d3d70();
-            mUnk_34++;
+        context->mPlayer.mUnk_720 = speedY;
+        if (distance <= context->mNearDistance) {
+            mFlags = mFlags | WATER_NORMAL_ENEMY_NEAR;
+            enemy->func_ov023_020d3d70();
+            mNearLevel++;
         } else {
-            mUnk_28 = mUnk_28 & ~2;
-            v2->func_ov023_020d3de0();
-            mUnk_34--;
+            mFlags = mFlags & ~WATER_NORMAL_ENEMY_NEAR;
+            enemy->func_ov023_020d3de0();
+            mNearLevel--;
         }
-        func_ov023_020d25e8();
-        if (a1->mUnk_18.func_ov023_020d5a7c(&v2->mUnk_1dc) == 1) {
-            v2->func_ov023_020d5a44(2);
-            a1->func_ov023_020d0e9c();
-            return 1;
+        UpdateTempoRatio();
+        if (context->mPlayer.func_ov023_020d5a7c(&enemy->mUnk_1dc) == 1) {
+            enemy->func_ov023_020d5a44(2);
+            context->StartClearEvent();
+            return TRUE;
         }
-        if (a1->mUnk_18.mUnk_72c <= a1->mUnk_18.mUnk_730 >> 2) {
-            mUnk_28 = mUnk_28 | 4;
+        if (context->mPlayer.mUnk_72c <= context->mPlayer.mUnk_730 >> 2) {
+            mFlags = mFlags | WATER_NORMAL_LOW_GAUGE;
         }
-        if ((mUnk_28 & 0xc) != 0) {
-            v7 = mUnk_2c - 1;
-            mUnk_2c = v7;
-            if (v7 < 0) {
-                mUnk_2c = 0x5a;
+        if ((mFlags & (WATER_NORMAL_LOW_GAUGE | 8)) != 0) {
+            warningTimer = mWarningTimer - 1;
+            mWarningTimer = warningTimer;
+            if (warningTimer < 0) {
+                mWarningTimer = 0x5a;
                 gSoundManager.StartSeqArc(0xe8);
             }
         } else {
-            mUnk_2c = 0;
+            mWarningTimer = 0;
         }
-        v8 = mUnk_30;
-        if (v8 != gSoundManager.GetSeqTempoRatio()) {
-            gSoundManager.SetSeqTempoRatio(v8);
+        tempoRatio = mTempoRatio;
+        if (tempoRatio != gSoundManager.GetSeqTempoRatio()) {
+            gSoundManager.SetSeqTempoRatio(tempoRatio);
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void CWaterNormalState::func_ov023_020d25e8() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CWaterNormalState::UpdateTempoRatio() {
+    s32 nearLevel;
+    s32 clampedLevel;
+    s32 weightedRatio;
 
-    v1 = mUnk_34;
-    if (v1 > 0xb4) {
-        mUnk_34 = 0xb4;
-    } else if (v1 < 0) {
-        mUnk_34 = 0;
+    nearLevel = mNearLevel;
+    if (nearLevel > 0xb4) {
+        mNearLevel = 0xb4;
+    } else if (nearLevel < 0) {
+        mNearLevel = 0;
     }
-    v2 = mUnk_34;
-    v3 = v2 * 0x180 + (0xb4 - v2 << 8);
-    mUnk_30 = v3 / 0xb4;
+    clampedLevel = mNearLevel;
+    weightedRatio = clampedLevel * 0x180 + (0xb4 - clampedLevel << 8);
+    mTempoRatio = weightedRatio / 0xb4;
 }
 
-void CWaterNormalState::func_v3() {}
+void CWaterNormalState::Draw() {}

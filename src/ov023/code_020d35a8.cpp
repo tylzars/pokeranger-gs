@@ -30,11 +30,11 @@
 #include "fx_sincos.h"
 
 CWaterEnemyObject::CWaterEnemyObject() : mUnk_71c(0), mUnk_71e(0), mUnk_948(0), mUnk_956(0) {
-    mUnk_33c.Setup(&data_ov023_020d9460->mUnk_1814, this, 0, 0, 0x20000);
+    mUnk_33c.Setup(&gCurrentWaterContext->mActorDataManage, this, 0, 0, 0x20000);
 }
 
 static inline s32 func_ov023_020d37d4_inline(s32 a0) {
-    return (a0 & 0x10) != 0;
+    return (a0 & WATER_FLAG_CONTROL) != 0;
 }
 
 static inline s32 func_ov023_020d37d4_inline2(s32 a, s32 b) {
@@ -47,7 +47,7 @@ void CWaterEnemyObject::Update(s32 a1) {
     s32 v3;
     s32 v4;
 
-    if (func_ov023_020d37d4_inline(data_ov023_020d9470.mUnk_1854) == 1 && (mUnk_1d8 & 0x20000000) != 0) {
+    if (func_ov023_020d37d4_inline(gWaterContextObject.mFlags) == 1 && (mUnk_1d8 & 0x20000000) != 0) {
         mUnk_720.ExecInstructions(0xfffff);
     }
     switch (mUnk_1d4) {
@@ -213,10 +213,10 @@ void CWaterEnemyObject::func_ov023_020d3c90() {
     if ((mUnk_1d8 & 0x40000000) == 0) {
         return;
     }
-    if (func_ov023_020d5a7c((struct UnkS32x3 *) ((s32) &data_ov023_020d9470.mUnk_18 + 0x1dc)) != 1) {
+    if (func_ov023_020d5a7c((struct UnkS32x3 *) ((s32) &gWaterContextObject.mPlayer + 0x1dc)) != 1) {
         return;
     }
-    ((CWaterPlayer *) (((s32) &data_ov023_020d9470.mUnk_18)))->func_ov023_020d6cc8(0x30000, 1);
+    ((CWaterPlayer *) (((s32) &gWaterContextObject.mPlayer)))->func_ov023_020d6cc8(0x30000, 1);
 }
 
 void CWaterEnemyObject::func_ov023_020d3ccc() {
@@ -231,7 +231,7 @@ void CWaterEnemyObject::func_ov023_020d3ccc() {
     if ((mUnk_1d8 & 0x8000000) == 0) {
         SetAnim(2, 0);
     }
-    if (data_ov023_020d9470.mUnk_1860 != 0) {
+    if (gWaterContextObject.mIsUpward != FALSE) {
         if (v2 > v1) {
             SetFacingAngle(0xe000);
             return;

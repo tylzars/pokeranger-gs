@@ -70,7 +70,7 @@ void CWaterPlayerControl::func_v0(CWaterContext *a1) {
     b0.mX = v3;
     v4 = mUnk_04;
     v4->mUnk_1d8 = v4->mUnk_1d8 & ~0x20000000;
-    v5 = a1->mUnk_18.mUnk_33c;
+    v5 = a1->mPlayer.mUnk_33c;
     if (v5 != 0 && v5 != 3) {
         return;
     }

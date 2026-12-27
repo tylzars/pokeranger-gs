@@ -135,7 +135,7 @@ void CWaterObjTitle::Draw() {
 void CWaterObjTitle::func_ov023_020d82f8(s32 a1, s32 a2, s32 a3) {
     mUnk_1d4 = a1;
     Disable();
-    SetData(data_ov023_020d9470.mUnk_1814.FindOrLoadData(mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+    SetData(gWaterContextObject.mActorDataManage.FindOrLoadData(mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0), 0);
     SetAnim(1, 0);
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0x10001;

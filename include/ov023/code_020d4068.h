@@ -75,7 +75,7 @@ public:
     /* 2a8 */ s32 mUnk_2a8;
 };
 
-extern class CWaterContext *data_ov023_020d9460;
+extern class CWaterContext *gCurrentWaterContext;
 
 s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_020d41e0B a2);
 

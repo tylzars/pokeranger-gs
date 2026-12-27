@@ -17,7 +17,6 @@
 #include "ov023/code_020d7d58.h"
 #include "ov023/code_020d7ec0.h"
 
-struct s3;
 
 class IDrawableListener;
 class CWaterContext;
@@ -25,135 +24,157 @@ class CWaterEnemyObjectManage;
 class CWaterShotObjectManage;
 class CWaterEnvEffectManage;
 struct CPlayerGauge;
-struct Unkov023_020d19b4Z;
+struct WaterEnemyScriptSyscallArgs;
 struct Unkov023_020d7dfc;
 
+// CWaterColorFilter.mFlags
+#define WATER_FILTER_ON 1
+#define WATER_FILTER_FADE_DONE 2
 class CWaterColorFilter : public CDrawable {
 public:
     CWaterColorFilter();
     virtual ~CWaterColorFilter() {}
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    void func_ov023_020d1108(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov023_020d1140(s32 a1);
-    void func_ov023_020d11d4();
+    void StartFade(s32 a1, s32 a2, s32 a3, s32 a4);
+    void UpdateFade(s32 a1);
+    void AddToRenderer();
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+    /* 0c */ s32 mFlags;
+    /* 10 */ u16 mColor;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 14 */ s32 mAlpha;
+    /* 18 */ s32 mStartAlpha;
+    /* 1c */ s32 mGoalAlpha;
+    /* 20 */ s32 mFadeFrameCount;
+    /* 24 */ s32 mFadeFrames;
 };
 
+// CWaterContext.mState and mNextState
+#define WATER_STATE_NONE 0
+#define WATER_STATE_NORMAL 1
+#define WATER_STATE_EVENT 2
+#define WATER_STATE_INFO 3
+#define WATER_STATE_GAME_OVER 4
+// CWaterContext.mProgress
+#define WATER_PROGRESS_START 0
+#define WATER_PROGRESS_PLAY 1
+#define WATER_PROGRESS_CLEAR 2
+#define WATER_PROGRESS_GAME_OVER 3
+// CWaterContext.mFlags
+#define WATER_FLAG_UPDATE 2
+#define WATER_FLAG_GAUGE_SHOWN 4
+#define WATER_FLAG_SLOW 8
+#define WATER_FLAG_CONTROL 0x10
 class CWaterContext {
 public:
-    void func_ov023_020d0e44(const char *a1);
-    s8 *func_ov023_020d0e74();
-    void func_ov023_020d0e80();
+    void SetEventFunctionName(const char *a1);
+    s8 *GetEventFunctionName();
+    void ClearEventFunctionName();
     CWaterContext()
-        : mUnk_184c(0), mUnk_1850(0), mUnk_1854(7), mUnk_1858(-1), mUnk_185c(0), mUnk_1864(0), mUnk_1868(0),
-          mUnk_1870(0), mUnk_1ad8(0x40000), mUnk_1b00(0) {}
-    virtual void func_v0();
-    virtual void *func_v1(s32 a1);
-    void func_ov023_020d0690();
-    void func_ov023_020d08c0();
-    void func_ov023_020d0e9c();
-    void func_ov023_020d0eec();
-    void func_ov023_020d0fbc(s32 a1, s32 a2, s32 a3);
-    void func_ov023_020d0ff8();
-    void func_ov023_020d09d8();
-    void func_ov023_020d0b34(s32 a1, s32 a2);
-    void func_ov023_020d0ca8();
-    s32 func_ov023_020d0f40(s32 a1);
-    void func_ov023_020d0d94();
+        : mState(WATER_STATE_NONE), mNextState(WATER_STATE_NONE),
+          mFlags(WATER_FLAG_UPDATE | WATER_FLAG_GAUGE_SHOWN | 1), mNextSceneId(-1), mProgress(WATER_PROGRESS_START),
+          mEnemyObjectManage(NULL), mShotObjectManage(NULL), mPlayerGauge(NULL), mNearDistance(0x40000),
+          mMessageFileCount(0) {}
+    virtual void UpdateAfterVBlank();
+    virtual void *GetState(s32 a1);
+    void Init();
+    void LoadResources();
+    void StartClearEvent();
+    void StartGameOverEvent();
+    void SetStartAndSpeedY(s32 a1, s32 a2, s32 a3);
+    void StoreGaugeValue();
+    void Term();
+    void Update(s32 a1, s32 a2);
+    void Draw();
+    BOOL LoadMessageFile(s32 a1);
+    void UpdateAfterDraw();
 
-    /* 0004 */ struct Camera mUnk_04;
-    /* 0018 */ CWaterPlayer mUnk_18;
-    /* 096c */ CWaterColorFilter mUnk_96c;
-    /* 0994 */ struct Unkov023_020d5ed8 mUnk_994;
-    /* 1634 */ struct Unkov023_020d8004 mUnk_1634;
-    /* 1638 */ CWaterObjTitle mUnk_1638;
-    /* 1810 */ struct Unkov023_020d83c0 mUnk_1810;
-    /* 1814 */ CActorDataManage mUnk_1814;
-    /* 184c */ s32 mUnk_184c;
-    /* 1850 */ s32 mUnk_1850;
-    /* 1854 */ s32 mUnk_1854;
-    /* 1858 */ s32 mUnk_1858;
-    /* 185c */ s32 mUnk_185c;
-    /* 1860 */ s32 mUnk_1860;
-    /* 1864 */ CWaterEnemyObjectManage *mUnk_1864;
-    /* 1868 */ CWaterShotObjectManage *mUnk_1868;
-    /* 186c */ CWaterEnvEffectManage *mUnk_186c;
-    /* 1870 */ CPlayerGauge *mUnk_1870;
-    /* 1874 */ s32 mUnk_1874;
-    /* 1878 */ struct Unkov023_020d7dfc mUnk_1878;
-    /* 1ad0 */ s32 mUnk_1ad0;
-    /* 1ad4 */ s32 mUnk_1ad4;
-    /* 1ad8 */ s32 mUnk_1ad8;
-    /* 1adc */ s32 mUnk_1adc;
-    /* 1ae0 */ s32 mUnk_1ae0[8];
-    /* 1b00 */ s32 mUnk_1b00;
-    /* 1b04 */ s8 mUnk_1b04[0x20];
+    /* 0004 */ struct Camera mCamera;
+    /* 0018 */ CWaterPlayer mPlayer;
+    /* 096c */ CWaterColorFilter mColorFilter;
+    /* 0994 */ struct Unkov023_020d5ed8 mBackground;
+    /* 1634 */ struct Unkov023_020d8004 mUpper;
+    /* 1638 */ CWaterObjTitle mTitle;
+    /* 1810 */ struct Unkov023_020d83c0 mInfoText;
+    /* 1814 */ CActorDataManage mActorDataManage;
+    /* 184c */ s32 mState;
+    /* 1850 */ s32 mNextState;
+// Bits of mFlags: WATER_FLAG_; the start value also sets 1, which is never tested
+    /* 1854 */ s32 mFlags;
+    /* 1858 */ s32 mNextSceneId;
+    /* 185c */ s32 mProgress;
+    /* 1860 */ BOOL mIsUpward;
+    /* 1864 */ CWaterEnemyObjectManage *mEnemyObjectManage;
+    /* 1868 */ CWaterShotObjectManage *mShotObjectManage;
+    /* 186c */ CWaterEnvEffectManage *mEnvEffectManage;
+    /* 1870 */ CPlayerGauge *mPlayerGauge;
+// Bits, update / draw: 1 / 2 player, 0x10 / 0x20 enemies, 4 / 8 shots, 0x40 / 0x80 effects, 0x100 / 0x200 gauge,
+// 0x800 background, 0x2000 / 0x4000 title; 0x1000 the background after the VBlank wait
+    /* 1874 */ s32 mEnableFlags;
+    /* 1878 */ struct Unkov023_020d7dfc mScriptPlayer;
+    /* 1ad0 */ s32 mPlayerSpeedY;
+    /* 1ad4 */ s32 mStartY;
+    /* 1ad8 */ s32 mNearDistance;
+    /* 1adc */ s32 mUpdateCount;
+    /* 1ae0 */ s32 mMessageFileIds[8];
+    /* 1b00 */ s32 mMessageFileCount;
+    /* 1b04 */ s8 mEventFunctionName[0x20];
 };
 
-struct Unkov023_020d19b4Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
+struct WaterEnemyScriptSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ void *mFunctionName;
 };
 
-extern u8 data_ov023_020d8c34[];
-extern u8 data_ov023_020d8c3c[];
-extern CWaterContext data_ov023_020d9470;
-extern class CWaterNormalState data_ov023_020daf94;
-extern class CWaterEventState data_ov023_020dafcc;
-extern class CWaterInfoState data_ov023_020dafe8;
-extern class CWaterGameOverState data_ov023_020db270;
+extern CWaterContext gWaterContextObject;
+extern class CWaterNormalState gWaterNormalState;
+extern class CWaterEventState gWaterEventState;
+extern class CWaterInfoState gWaterInfoState;
+extern class CWaterGameOverState gWaterGameOverState;
 
-class CWaterEnemyObject *func_ov023_020d12d8(s32 a0);
-s32 func_ov023_020d1330(struct UnkS32x3 *a0);
-s32 func_ov023_020d134c(struct UnkS32x3 *a0);
-s32 func_ov023_020d1368(s32 *a0);
-s32 func_ov023_020d1390(struct UnkS32x3 *a0);
-s32 func_ov023_020d13bc(void);
-s32 func_ov023_020d13e8(s32 *a0);
-s32 func_ov023_020d1404(s32 *a0);
-s32 func_ov023_020d141c(s32 *a0);
-s32 func_ov023_020d1438(s32 *a0);
-s32 func_ov023_020d1454(s32 *a0);
-s32 func_ov023_020d1478(s32 *a0);
-s32 func_ov023_020d14c8(s32 *a0);
-s32 func_ov023_020d14e0(s32 *a0);
-void func_ov023_020d14fc(void);
-s32 func_ov023_020d1510(void);
-s32 func_ov023_020d1528(void);
-s32 func_ov023_020d1598(void);
-s32 func_ov023_020d15b4(void);
-s32 func_ov023_020d15e0(s32 *a0);
-s32 func_ov023_020d15fc(struct UnkS32x4 *a0);
-s32 func_ov023_020d16a4(struct UnkS32x4 *a0);
-s32 func_ov023_020d1754(struct UnkS32x3 *a0);
-s32 func_ov023_020d1788(s32 *a0);
-s32 func_ov023_020d17ac(s32 *a0);
-s32 func_ov023_020d17dc(struct Vec2 *a0);
-s32 func_ov023_020d194c(s32 *a0);
-s32 func_ov023_020d19a0(void);
-s32 func_ov023_020d19b4(struct Unkov023_020d19b4Z *a0);
-s32 func_ov023_020d1a10(s32 *a0);
-s32 func_ov023_020d1a34(s32 *a0);
+class CWaterEnemyObject *FindWaterEnemyObject(s32 enemyId);
+s32 StartWaterFadeInSyscall(struct UnkS32x3 *args);
+s32 StartWaterFadeOutSyscall(struct UnkS32x3 *args);
+s32 IsWaterFadingSyscall(s32 *args);
+s32 StartWaterColorFilterFadeSyscall(struct UnkS32x3 *args);
+BOOL IsWaterColorFilterFadingSyscall(void);
+s32 SetWaterEventFunctionSyscall(s32 *args);
+s32 SetWaterToFieldIndexSyscall(s32 *args);
+s32 RunWaterScriptFunctionSyscall(s32 *args);
+s32 StartWaterScriptFunctionSyscall(s32 *args);
+s32 SetWaterStartAndSpeedYSyscall(s32 *args);
+s32 LoadWaterActorDataSyscall(s32 *args);
+s32 SetWaterPlayerSpeedYSyscall(s32 *args);
+s32 StartWaterBannerSyscall(s32 *args);
+void GetWaterBannerStateSyscall(void);
+s32 ReleaseWaterBannerSyscall(void);
+s32 HideWaterPlayerGaugeSyscall(void);
+BOOL IsWaterDoubleTapSyscall(void);
+s32 GetWaterEnemyDistanceSyscall(void);
+s32 SetWaterNearDistanceSyscall(s32 *args);
+s32 MoveWaterEnemyByDistanceSyscall(struct UnkS32x4 *args);
+s32 MoveWaterEnemySyscall(struct UnkS32x4 *args);
+s32 StartWaterEnemySwaySyscall(struct UnkS32x3 *args);
+s32 StopWaterEnemySyscall(s32 *args);
+s32 IsWaterEnemyBusySyscall(s32 *args);
+s32 SetWaterEnemySpeedSyscall(struct Vec2 *args);
+s32 SpawnWaterEnemySyscall(s32 *args);
+s32 GetUpdatingWaterEnemyIdSyscall(void);
+s32 StartWaterEnemyScriptFunctionSyscall(struct WaterEnemyScriptSyscallArgs *args);
+s32 ResumeWaterEnemyScriptSyscall(s32 *args);
+s32 SuspendWaterEnemyScriptSyscall(s32 *args);
 
 /* script system calls */
-s32 func_ov023_020d12f8(s32 *a0);
-s32 func_ov023_020d1544(struct UnkS32x3 *a0);
-s32 func_ov023_020d1570(void);
-s32 func_ov023_020d163c(UnkS32x3 *a0);
-s32 func_ov023_020d16fc(struct UnkS32x5 *a0);
-s32 func_ov023_020d17fc(UnkS32x3 *a0);
-s32 func_ov023_020d184c(s32 *a0);
-s32 func_ov023_020d1894(s32 *a0);
-s32 func_ov023_020d18dc(struct Vec2 *a0);
-s32 func_ov023_020d1910(s32 *a0);
+s32 GetWaterRandomSyscall(s32 *args);
+s32 ShowWaterTitleSyscall(struct UnkS32x3 *args);
+s32 HideWaterTitleSyscall(void);
+s32 MoveWaterEnemyToXSyscall(UnkS32x3 *args);
+s32 MoveWaterEnemyInArcSyscall(struct UnkS32x5 *args);
+s32 SetWaterEnemyPositionSyscall(UnkS32x3 *args);
+s32 GetWaterEnemyXSyscall(s32 *args);
+s32 GetWaterEnemyYSyscall(s32 *args);
+s32 SetWaterEnemyAnimSyscall(struct Vec2 *args);
+BOOL IsWaterEnemyAnimUnfinishedSyscall(s32 *args);
 
-extern ScriptSyscallFunc data_ov023_020d8c80[97];
+extern ScriptSyscallFunc gWaterSyscalls[97];

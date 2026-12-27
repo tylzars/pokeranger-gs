@@ -42,7 +42,7 @@ struct Unkov023_020d10d0 {
 
 CWaterGameOverState::CWaterGameOverState() {}
 
-void CWaterGameOverState::func_v0(CWaterContext *param_1) {
+void CWaterGameOverState::Enter(CWaterContext *param_1) {
     CWaterContext *a1 = param_1;
     NNSG2dFont *v1;
     const char *v2;
@@ -50,9 +50,9 @@ void CWaterGameOverState::func_v0(CWaterContext *param_1) {
     const char *v4;
     s32 v5;
 
-    a1->mUnk_1874 = 0;
-    a1->mUnk_994.func_ov023_020d5f00();
-    a1->func_ov023_020d0f40(0x100010f);
+    a1->mEnableFlags = 0;
+    a1->mBackground.func_ov023_020d5f00();
+    a1->LoadMessageFile(0x100010f);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     *(vu16 *) HW_BG_PLTT = 0;
     mUnk_08.SetupBg(2, 4, 6);
@@ -74,7 +74,7 @@ void CWaterGameOverState::func_v0(CWaterContext *param_1) {
     mUnk_04 = 1;
 }
 
-void CWaterGameOverState::func_v1(CWaterContext *param_1, s32 a2) {
+void CWaterGameOverState::Proc(CWaterContext *param_1, s32 a2) {
     s32 v1;
     s32 v2;
 
@@ -101,17 +101,17 @@ void CWaterGameOverState::func_v1(CWaterContext *param_1, s32 a2) {
             if (gScreenFaders.IsFading(0) != 0) {
                 return;
             }
-            if (param_1->mUnk_1858 < 0) {
-                param_1->mUnk_1858 = SCENE_ID_RETRY;
+            if (param_1->mNextSceneId < 0) {
+                param_1->mNextSceneId = SCENE_ID_RETRY;
             }
             break;
     }
 }
 
-void CWaterGameOverState::func_v4(CWaterContext *a1) {
+void CWaterGameOverState::Leave(CWaterContext *a1) {
     mUnk_08.Release();
 }
 
-void CWaterGameOverState::func_v3() {}
+void CWaterGameOverState::Draw() {}
 
-CWaterGameOverState data_ov023_020db270;
+CWaterGameOverState gWaterGameOverState;

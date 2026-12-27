@@ -30,20 +30,20 @@
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
 
-CWaterInfoState data_ov023_020dafe8;
+CWaterInfoState gWaterInfoState;
 
 CWaterInfoState::CWaterInfoState() {}
 
-void CWaterInfoState::func_v0(CWaterContext *a1) {
+void CWaterInfoState::Enter(CWaterContext *a1) {
     class MessageFiles *v1;
     const char *v2;
 
-    a1->mUnk_1874 = 0;
+    a1->mEnableFlags = 0;
     GXS_SetVisiblePlane(1);
-    mUnk_08.SetData(a1->mUnk_1814.FindOrLoadData(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), 0);
+    mUnk_08.SetData(a1->mActorDataManage.FindOrLoadData(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), 0);
     mUnk_08.Enable();
-    a1->mUnk_994.func_ov023_020d5f00();
-    a1->func_ov023_020d0f40(0x100010f);
+    a1->mBackground.func_ov023_020d5f00();
+    a1->LoadMessageFile(0x100010f);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
     mUnk_1dc[0].SetupBg(1, 2, 5);
     mUnk_1dc[0].InitBoxes(1);
@@ -53,7 +53,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
     mUnk_1dc[1].InitBox(0, 0xc, 0x18, 6, 0, 1, 0, 0, 0xf, 0x1000114, 0);
     gFonts.FindFont(0x1000114);
     v1 = &gMessageFiles;
-    if (a1->mUnk_185c == 0) {
+    if (a1->mProgress == WATER_PROGRESS_START) {
         v2 = v1->GetMessage(0x100010f, 1);
         mUnk_1dc[0].PrintText(0, 0x80, 0x40, 1, v2, 1);
         v2 = v1->GetMessage(0x100010f, 2);
@@ -83,7 +83,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
     mUnk_04 = 1;
 }
 
-void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
+void CWaterInfoState::Proc(CWaterContext *a1, s32 a2) {
     CTouchPanel *v1;
     s32 v2;
     s32 v3;
@@ -114,7 +114,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
         case 3:
             if (v1->mPressed != 0) {
                 gSoundManager.StartSeqArc(4);
-                if (a1->mUnk_185c != 0) {
+                if (a1->mProgress != WATER_PROGRESS_START) {
                     mUnk_04 = 5;
                 } else {
                     mUnk_274 = 0;
@@ -140,12 +140,12 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
             break;
         case 6:
             if (gScreenFaders.IsFading(0) == 0) {
-                if (a1->mUnk_185c == 0) {
+                if (a1->mProgress == WATER_PROGRESS_START) {
                     GX_SetVisiblePlane(1);
                     GXS_SetVisiblePlane(8);
-                    a1->mUnk_1850 = 2;
-                } else if (a1->mUnk_1858 < 0) {
-                    a1->mUnk_1858 = SCENE_ID_SKY_TO_FIELD;
+                    a1->mNextState = WATER_STATE_EVENT;
+                } else if (a1->mNextSceneId < 0) {
+                    a1->mNextSceneId = SCENE_ID_SKY_TO_FIELD;
                 }
             }
             break;
@@ -154,12 +154,12 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
     v6->Update(1);
 }
 
-void CWaterInfoState::func_v4(CWaterContext *a1) {
+void CWaterInfoState::Leave(CWaterContext *a1) {
     mUnk_1dc[0].Release();
     mUnk_1dc[1].Release();
 }
 
-void CWaterInfoState::func_v3() {
+void CWaterInfoState::Draw() {
     CActor *v1;
 
     if (mUnk_08.mEnabled == 0) {

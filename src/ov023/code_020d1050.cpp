@@ -52,67 +52,67 @@
 #include "ov023/code_020d7ec0.h"
 #include "main/code_02006ae4.h"
 
-CWaterColorFilter::CWaterColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+CWaterColorFilter::CWaterColorFilter() : mFlags(0), mColor(0), mAlpha(0) {
     mUnk_04 = 0x7fffffff;
 }
 
-void CWaterColorFilter::func_ov023_020d1108(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mUnk_24 = 0;
-    mUnk_20 = a3;
-    mUnk_18 = a1 << 0xc;
-    mUnk_1c = a2 << 0xc;
-    mUnk_04 = a4;
-    mUnk_0c = (mUnk_0c | 1) & ~2;
+void CWaterColorFilter::StartFade(s32 startAlpha, s32 goalAlpha, s32 frameCount, s32 sortKey) {
+    mFadeFrames = 0;
+    mFadeFrameCount = frameCount;
+    mStartAlpha = startAlpha << 0xc;
+    mGoalAlpha = goalAlpha << 0xc;
+    mUnk_04 = sortKey;
+    mFlags = (mFlags | WATER_FILTER_ON) & ~WATER_FILTER_FADE_DONE;
 }
 
-void CWaterColorFilter::func_ov023_020d1140(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CWaterColorFilter::UpdateFade(s32 frames) {
+    s32 frameCount;
+    s32 startAlpha;
+    s32 fadeFrames;
 
-    if ((mUnk_0c & 1) == 0) {
+    if ((mFlags & WATER_FILTER_ON) == 0) {
         return;
     }
-    v1 = mUnk_20;
-    if (v1 != 0) {
-        v2 = mUnk_18;
-        mUnk_14 = v2 + mUnk_24 * (mUnk_1c - v2) / v1;
+    frameCount = mFadeFrameCount;
+    if (frameCount != 0) {
+        startAlpha = mStartAlpha;
+        mAlpha = startAlpha + mFadeFrames * (mGoalAlpha - startAlpha) / frameCount;
     }
-    v3 = mUnk_24 + a1;
-    mUnk_24 = v3;
-    if (v3 < mUnk_20) {
+    fadeFrames = mFadeFrames + frames;
+    mFadeFrames = fadeFrames;
+    if (fadeFrames < mFadeFrameCount) {
         return;
     }
-    mUnk_24 = 0;
-    mUnk_20 = 0;
-    mUnk_14 = mUnk_1c;
-    mUnk_0c = mUnk_0c | 2;
-    if (mUnk_14 <= 0) {
-        mUnk_0c = mUnk_0c & ~1;
+    mFadeFrames = 0;
+    mFadeFrameCount = 0;
+    mAlpha = mGoalAlpha;
+    mFlags = mFlags | WATER_FILTER_FADE_DONE;
+    if (mAlpha <= 0) {
+        mFlags = mFlags & ~WATER_FILTER_ON;
     }
 }
 
-void CWaterColorFilter::func_ov023_020d11d4() {
-    if ((mUnk_0c & 1) == 0) {
+void CWaterColorFilter::AddToRenderer() {
+    if ((mFlags & WATER_FILTER_ON) == 0) {
         return;
     }
     gRenderer.AddDrawable(this);
 }
 
-s32 CWaterColorFilter::func_v2(s32 a1, Vec2 *a2) {
+s32 CWaterColorFilter::func_v2(s32 depth, Vec2 *unused) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
-    G3_Translate(0, 0, a1 + 1);
+    G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CWaterColorFilter::func_v3(IDrawableListener *a1) {
-    if (mUnk_14 >> 0xc == 0) {
+void CWaterColorFilter::func_v3(IDrawableListener *listener) {
+    if (mAlpha >> 0xc == 0) {
         return;
     }
     reg_G3_TEXIMAGE_PARAM = 0;
-    G3_PolygonAttr(0, 0, 3, 0, mUnk_14 >> 0xc, 0);
-    G3_Color(mUnk_10);
+    G3_PolygonAttr(0, 0, 3, 0, mAlpha >> 0xc, 0);
+    G3_Color(mColor);
     G3_Begin(1);
     G3_Vtx(0, 0, 0);
     G3_VtxXY(0, 0x100);
@@ -120,108 +120,108 @@ void CWaterColorFilter::func_v3(IDrawableListener *a1) {
     G3_VtxXY(0xc0, 0);
     G3_End();
     G3_RestoreMtx(0);
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-ScriptSyscallFunc data_ov023_020d8c80[97] = {
-    (ScriptSyscallFunc) func_ov023_020d12f8,
-    (ScriptSyscallFunc) func_ov023_020d1330,
-    (ScriptSyscallFunc) func_ov023_020d134c,
-    (ScriptSyscallFunc) func_ov023_020d1368,
-    (ScriptSyscallFunc) func_ov023_020d1390,
-    (ScriptSyscallFunc) func_ov023_020d13bc,
-    (ScriptSyscallFunc) func_ov023_020d13e8,
-    (ScriptSyscallFunc) func_ov023_020d1404,
-    (ScriptSyscallFunc) func_ov023_020d141c,
-    (ScriptSyscallFunc) func_ov023_020d1438,
-    (ScriptSyscallFunc) func_ov023_020d1454,
-    (ScriptSyscallFunc) func_ov023_020d1478,
-    (ScriptSyscallFunc) func_ov023_020d14c8,
-    (ScriptSyscallFunc) func_ov023_020d14e0,
-    (ScriptSyscallFunc) func_ov023_020d14fc,
-    (ScriptSyscallFunc) func_ov023_020d1510,
-    (ScriptSyscallFunc) func_ov023_020d1528,
-    (ScriptSyscallFunc) func_ov023_020d1544,
-    (ScriptSyscallFunc) func_ov023_020d1570,
-    (ScriptSyscallFunc) func_ov023_020d1598,
-    (ScriptSyscallFunc) func_ov023_020d15b4,
-    (ScriptSyscallFunc) func_ov023_020d15e0,
-    (ScriptSyscallFunc) func_ov023_020d15fc,
-    (ScriptSyscallFunc) func_ov023_020d163c,
-    (ScriptSyscallFunc) func_ov023_020d16a4,
-    (ScriptSyscallFunc) func_ov023_020d16fc,
-    (ScriptSyscallFunc) func_ov023_020d1754,
-    (ScriptSyscallFunc) func_ov023_020d1788,
-    (ScriptSyscallFunc) func_ov023_020d17ac,
-    (ScriptSyscallFunc) func_ov023_020d17dc,
-    (ScriptSyscallFunc) func_ov023_020d17fc,
-    (ScriptSyscallFunc) func_ov023_020d184c,
-    (ScriptSyscallFunc) func_ov023_020d1894,
-    (ScriptSyscallFunc) func_ov023_020d18dc,
-    (ScriptSyscallFunc) func_ov023_020d1910,
-    (ScriptSyscallFunc) func_ov023_020d194c,
-    (ScriptSyscallFunc) func_ov023_020d19a0,
-    (ScriptSyscallFunc) func_ov023_020d19b4,
-    (ScriptSyscallFunc) func_ov023_020d1a10,
-    (ScriptSyscallFunc) func_ov023_020d1a34,
-    (ScriptSyscallFunc) func_ov023_020d1a58,
-    (ScriptSyscallFunc) func_ov023_020d1a80,
-    (ScriptSyscallFunc) func_ov023_020d1aa8,
-    (ScriptSyscallFunc) func_ov023_020d1ad8,
-    (ScriptSyscallFunc) func_ov023_020d1afc,
-    (ScriptSyscallFunc) func_ov023_020d1b20,
-    (ScriptSyscallFunc) func_ov023_020d1b44,
-    (ScriptSyscallFunc) func_ov023_020d1b68,
-    (ScriptSyscallFunc) func_ov023_020d1b8c,
-    (ScriptSyscallFunc) func_ov023_020d1bb8,
-    (ScriptSyscallFunc) func_ov023_020d1bfc,
-    (ScriptSyscallFunc) func_ov023_020d1c24,
-    (ScriptSyscallFunc) func_ov023_020d1c5c,
-    (ScriptSyscallFunc) func_ov023_020d1c84,
-    (ScriptSyscallFunc) func_ov023_020d1ca4,
-    (ScriptSyscallFunc) func_ov023_020d1cc8,
-    (ScriptSyscallFunc) func_ov023_020d1d98,
-    (ScriptSyscallFunc) func_ov023_020d1df0,
-    (ScriptSyscallFunc) func_ov023_020d1e34,
-    (ScriptSyscallFunc) func_ov023_020d1e60,
-    (ScriptSyscallFunc) func_ov023_020d1e88,
-    (ScriptSyscallFunc) func_ov023_020d1eb8,
-    (ScriptSyscallFunc) func_ov023_020d1ee0,
-    (ScriptSyscallFunc) func_ov023_020d1f04,
-    (ScriptSyscallFunc) func_ov023_020d1f38,
-    (ScriptSyscallFunc) func_ov023_020d1fa8,
-    (ScriptSyscallFunc) func_ov023_020d1fcc,
-    (ScriptSyscallFunc) func_ov023_020d1ff0,
-    (ScriptSyscallFunc) func_ov023_020d2018,
-    (ScriptSyscallFunc) func_ov023_020d2044,
-    (ScriptSyscallFunc) func_ov023_020d205c,
-    (ScriptSyscallFunc) func_ov023_020d2080,
-    (ScriptSyscallFunc) func_ov023_020d2098,
-    (ScriptSyscallFunc) func_ov023_020d20b0,
-    (ScriptSyscallFunc) func_ov023_020d20cc,
-    (ScriptSyscallFunc) func_ov023_020d20e4,
-    (ScriptSyscallFunc) func_ov023_020d20fc,
-    (ScriptSyscallFunc) func_ov023_020d2114,
-    (ScriptSyscallFunc) func_ov023_020d212c,
-    (ScriptSyscallFunc) func_ov023_020d215c,
-    (ScriptSyscallFunc) func_ov023_020d217c,
-    (ScriptSyscallFunc) func_ov023_020d21c8,
-    (ScriptSyscallFunc) func_ov023_020d2204,
-    (ScriptSyscallFunc) func_ov023_020d2220,
-    (ScriptSyscallFunc) func_ov023_020d2240,
-    (ScriptSyscallFunc) func_ov023_020d225c,
-    (ScriptSyscallFunc) func_ov023_020d2278,
-    (ScriptSyscallFunc) func_ov023_020d2294,
-    (ScriptSyscallFunc) func_ov023_020d22ac,
-    (ScriptSyscallFunc) func_ov023_020d22c8,
-    (ScriptSyscallFunc) func_ov023_020d22e4,
-    (ScriptSyscallFunc) func_ov023_020d2300,
-    (ScriptSyscallFunc) func_ov023_020d231c,
-    (ScriptSyscallFunc) func_ov023_020d2338,
-    (ScriptSyscallFunc) func_ov023_020d2354,
-    (ScriptSyscallFunc) func_ov023_020d2374,
+ScriptSyscallFunc gWaterSyscalls[97] = {
+    (ScriptSyscallFunc) GetWaterRandomSyscall,
+    (ScriptSyscallFunc) StartWaterFadeInSyscall,
+    (ScriptSyscallFunc) StartWaterFadeOutSyscall,
+    (ScriptSyscallFunc) IsWaterFadingSyscall,
+    (ScriptSyscallFunc) StartWaterColorFilterFadeSyscall,
+    (ScriptSyscallFunc) IsWaterColorFilterFadingSyscall,
+    (ScriptSyscallFunc) SetWaterEventFunctionSyscall,
+    (ScriptSyscallFunc) SetWaterToFieldIndexSyscall,
+    (ScriptSyscallFunc) RunWaterScriptFunctionSyscall,
+    (ScriptSyscallFunc) StartWaterScriptFunctionSyscall,
+    (ScriptSyscallFunc) SetWaterStartAndSpeedYSyscall,
+    (ScriptSyscallFunc) LoadWaterActorDataSyscall,
+    (ScriptSyscallFunc) SetWaterPlayerSpeedYSyscall,
+    (ScriptSyscallFunc) StartWaterBannerSyscall,
+    (ScriptSyscallFunc) GetWaterBannerStateSyscall,
+    (ScriptSyscallFunc) ReleaseWaterBannerSyscall,
+    (ScriptSyscallFunc) HideWaterPlayerGaugeSyscall,
+    (ScriptSyscallFunc) ShowWaterTitleSyscall,
+    (ScriptSyscallFunc) HideWaterTitleSyscall,
+    (ScriptSyscallFunc) IsWaterDoubleTapSyscall,
+    (ScriptSyscallFunc) GetWaterEnemyDistanceSyscall,
+    (ScriptSyscallFunc) SetWaterNearDistanceSyscall,
+    (ScriptSyscallFunc) MoveWaterEnemyByDistanceSyscall,
+    (ScriptSyscallFunc) MoveWaterEnemyToXSyscall,
+    (ScriptSyscallFunc) MoveWaterEnemySyscall,
+    (ScriptSyscallFunc) MoveWaterEnemyInArcSyscall,
+    (ScriptSyscallFunc) StartWaterEnemySwaySyscall,
+    (ScriptSyscallFunc) StopWaterEnemySyscall,
+    (ScriptSyscallFunc) IsWaterEnemyBusySyscall,
+    (ScriptSyscallFunc) SetWaterEnemySpeedSyscall,
+    (ScriptSyscallFunc) SetWaterEnemyPositionSyscall,
+    (ScriptSyscallFunc) GetWaterEnemyXSyscall,
+    (ScriptSyscallFunc) GetWaterEnemyYSyscall,
+    (ScriptSyscallFunc) SetWaterEnemyAnimSyscall,
+    (ScriptSyscallFunc) IsWaterEnemyAnimUnfinishedSyscall,
+    (ScriptSyscallFunc) SpawnWaterEnemySyscall,
+    (ScriptSyscallFunc) GetUpdatingWaterEnemyIdSyscall,
+    (ScriptSyscallFunc) StartWaterEnemyScriptFunctionSyscall,
+    (ScriptSyscallFunc) ResumeWaterEnemyScriptSyscall,
+    (ScriptSyscallFunc) SuspendWaterEnemyScriptSyscall,
+    (ScriptSyscallFunc) EnableWaterEnemySyscall,
+    (ScriptSyscallFunc) DisableWaterEnemySyscall,
+    (ScriptSyscallFunc) SetWaterEnemyFacingAngleSyscall,
+    (ScriptSyscallFunc) EnableWaterEnemyAutoFacingSyscall,
+    (ScriptSyscallFunc) DisableWaterEnemyAutoFacingSyscall,
+    (ScriptSyscallFunc) EnableWaterEnemyAutoAnimSyscall,
+    (ScriptSyscallFunc) DisableWaterEnemyAutoAnimSyscall,
+    (ScriptSyscallFunc) EnableWaterEnemyMoveFacingSyscall,
+    (ScriptSyscallFunc) StartWaterEnemyScaleChangeSyscall,
+    (ScriptSyscallFunc) StartWaterEnemyAlphaChangeSyscall,
+    (ScriptSyscallFunc) SetWaterEnemySortKeySyscall,
+    (ScriptSyscallFunc) SetWaterEnemySolidColorSyscall,
+    (ScriptSyscallFunc) ClearWaterEnemySolidColorSyscall,
+    (ScriptSyscallFunc) SetWaterEnemyAnimSpeedSyscall,
+    (ScriptSyscallFunc) HideWaterEnemyIconSyscall,
+    (ScriptSyscallFunc) FireWaterEnemyShotSyscall,
+    (ScriptSyscallFunc) SetWaterShotParamsSyscall,
+    (ScriptSyscallFunc) SetWaterShotKindSyscall,
+    (ScriptSyscallFunc) SetWaterShotKnockbackSyscall,
+    (ScriptSyscallFunc) IsWaterShotActiveSyscall,
+    (ScriptSyscallFunc) StopWaterLaserSyscall,
+    (ScriptSyscallFunc) LoadWaterBgSyscall,
+    (ScriptSyscallFunc) SetWaterBgScrollSpeedSyscall,
+    (ScriptSyscallFunc) SetWaterPlayerPositionSyscall,
+    (ScriptSyscallFunc) MoveWaterPlayerByFramesSyscall,
+    (ScriptSyscallFunc) GetWaterPlayerXSyscall,
+    (ScriptSyscallFunc) GetWaterPlayerYSyscall,
+    (ScriptSyscallFunc) EnableWaterControlSyscall,
+    (ScriptSyscallFunc) DisableWaterControlSyscall,
+    (ScriptSyscallFunc) SetWaterPlayerAnimSpeedSyscall,
+    (ScriptSyscallFunc) SetWaterPlayerOutlineSyscall,
+    (ScriptSyscallFunc) ClearWaterPlayerOutlineSyscall,
+    (ScriptSyscallFunc) SetWaterPlayerSpeedXSyscall,
+    (ScriptSyscallFunc) ShowWaterGaugeSyscall,
+    (ScriptSyscallFunc) HideWaterGaugeSyscall,
+    (ScriptSyscallFunc) SetWaterGaugeColorSyscall,
+    (ScriptSyscallFunc) StartWaterGaugeEffectSyscall,
+    (ScriptSyscallFunc) StopWaterGaugeEffectSyscall,
+    (ScriptSyscallFunc) SetWaterPlayerSolidColorSyscall,
+    (ScriptSyscallFunc) ClearWaterPlayerSolidColorSyscall,
+    (ScriptSyscallFunc) StartWaterPlayerBlurSyscall,
+    (ScriptSyscallFunc) StopWaterPlayerBlurSyscall,
+    (ScriptSyscallFunc) IsWaterPlayerKnockedBackSyscall,
+    (ScriptSyscallFunc) SetWaterEnvSpeedSyscall,
+    (ScriptSyscallFunc) LoadWaterSeqGroupSyscall,
+    (ScriptSyscallFunc) StartWaterSeqSyscall,
+    (ScriptSyscallFunc) StopWaterSeqSyscall,
+    (ScriptSyscallFunc) IsWaterSeqPlayingSyscall,
+    (ScriptSyscallFunc) SetWaterSeqTempoRatioSyscall,
+    (ScriptSyscallFunc) SetWaterSeqVolumeSyscall,
+    (ScriptSyscallFunc) LoadWaterSoundGroupSyscall,
+    (ScriptSyscallFunc) StartWaterSeqArcSyscall,
+    (ScriptSyscallFunc) StartWaterSeqArcWithVolumeSyscall,
+    (ScriptSyscallFunc) StopWaterSeqArcSyscall,
+    (ScriptSyscallFunc) StartWaterStreamSyscall,
+    (ScriptSyscallFunc) StopWaterStreamSyscall,
     NULL,
 };

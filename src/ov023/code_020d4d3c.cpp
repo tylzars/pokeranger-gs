@@ -193,7 +193,7 @@ void CWaterLaser::func_ov023_020d54e8() {
     if ((mUnk_1d8 & 0x80000000) != 0) {
         return;
     }
-    CWaterPlayer *g = &data_ov023_020d9470.mUnk_18;
+    CWaterPlayer *g = &gWaterContextObject.mPlayer;
     Vec2 v9 = *GetPosition();
     mUnk_2d54.mX = v9.mX;
     mUnk_2d54.mY = v9.mY + v3 * -0x8000;
@@ -229,7 +229,7 @@ void CWaterLaser::func_ov023_020d5680() {
     if ((mUnk_1d8 & 0x80000000) == 0) {
         return;
     }
-    CWaterPlayer *limits = &data_ov023_020d9470.mUnk_18;
+    CWaterPlayer *limits = &gWaterContextObject.mPlayer;
     s32 y = mUnk_2d54.mY;
     if (mUnk_2d48->mUnk_0c < 0) {
         if (y < limits->mUnk_1dc.mUnk_04) {
@@ -258,7 +258,7 @@ void CWaterLaser::func_ov023_020d57e8() {
     s32 y;
     CWaterPlayer *g;
 
-    g = &data_ov023_020d9470.mUnk_18;
+    g = &gWaterContextObject.mPlayer;
     if ((mUnk_1d8 & 0x80000000) != 0) {
         y = g->mUnk_1dc.mUnk_04;
         func_ov023_020d57e8_put(mk_(GetPosition()->mX, y));

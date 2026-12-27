@@ -125,7 +125,7 @@ void CWaterShotObject::func_ov023_020d48bc() {
         return;
     }
     mUnk_270 = mUnk_270 & ~2;
-    data_ov023_020d9460->mUnk_18.func_ov023_020d6cc8(mUnk_2a0->mUnk_28, mUnk_27c);
+    gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mUnk_2a0->mUnk_28, mUnk_27c);
     mUnk_26c = 1;
     StopEffect(1);
 }
@@ -152,7 +152,7 @@ void CWaterShotObject::func_ov023_020d4968() {
         return;
     }
     mUnk_270 = mUnk_270 & ~2;
-    data_ov023_020d9460->mUnk_18.func_ov023_020d6cc8(mUnk_2a0->mUnk_28, mUnk_27c);
+    gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mUnk_2a0->mUnk_28, mUnk_27c);
     mUnk_26c = 1;
     StopEffect(1);
 }
@@ -198,7 +198,7 @@ void CWaterShotObject::func_ov023_020d4a74() {
     v7 = v6 & ~2;
     if ((v6 & 0x10) != 0) {
         mUnk_270 = v7;
-        data_ov023_020d9460->mUnk_18.func_ov023_020d6cc8(mUnk_2a0->mUnk_28, mUnk_27c);
+        gCurrentWaterContext->mPlayer.func_ov023_020d6cc8(mUnk_2a0->mUnk_28, mUnk_27c);
         return;
     }
     mUnk_270 = v7 | 0x10;
@@ -244,7 +244,7 @@ s32 CWaterShotObject::func_ov023_020d4cf8() {
     if ((mUnk_270 & 2) == 0) {
         return 0;
     }
-    return data_ov023_020d9460->mUnk_18.func_ov023_020d5a7c((struct UnkS32x3 *) &mHitX);
+    return gCurrentWaterContext->mPlayer.func_ov023_020d5a7c((struct UnkS32x3 *) &mHitX);
 }
 
 CWaterShotObject::~CWaterShotObject() {}

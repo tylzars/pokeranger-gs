@@ -1313,7 +1313,7 @@ public:
 class CWaterScene : public CScene {
 public:
     CWaterScene();
-    void func_ov023_020d0314();
+    void InitContext();
     virtual ~CWaterScene();
     virtual s32 Update();
     virtual void Draw();
@@ -1323,8 +1323,8 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    s32 func_ov023_020d0434(CWaterContext *a1, s32 a2);
-    void func_ov023_020d053c();
+    s32 UpdateContext(CWaterContext *a1, s32 a2);
+    void DrawWaterGraphics();
 
     /* 10 */ CWaterState *mUnk_10;
     /* 14 */ CWaterContext *mUnk_14;

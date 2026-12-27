@@ -96,7 +96,7 @@ CWaterEnemyObject *CWaterEnemyObjectManage::func_ov023_020d34ac(s32 a1, s32 a2) 
 
     v1 = (CWaterEnemyObject *) GetActor(a1);
     if (v1) {
-        v1->SetData(data_ov023_020d9470.mUnk_1814.FindOrLoadData(a2, 0xff, 5, 0, 0, 0, 0, 0, 0), 0);
+        v1->SetData(gWaterContextObject.mActorDataManage.FindOrLoadData(a2, 0xff, 5, 0, 0, 0, 0, 0, 0), 0);
         v1->Enable();
         v1->SetAnim(2, 0);
         v1->mUnk_1d4 = 1;

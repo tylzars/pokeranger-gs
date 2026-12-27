@@ -40,56 +40,56 @@
 #include "code_0206ac44.h"
 #include "main/code_0200148c.h"
 
-CWaterEventState data_ov023_020dafcc;
+CWaterEventState gWaterEventState;
 
 CWaterEventState::CWaterEventState() {}
 
-void CWaterEventState::func_v0(CWaterContext *a1) {
+void CWaterEventState::Enter(CWaterContext *a1) {
     struct Unkov023_020d5ed8 *v1;
 
-    a1->mUnk_1874 = 0x7fff;
-    if (a1->mUnk_185c == 0) {
-        v1 = &a1->mUnk_994;
+    a1->mEnableFlags = 0x7fff;
+    if (a1->mProgress == WATER_PROGRESS_START) {
+        v1 = &a1->mBackground;
         if (v1) {
             v1->func_ov023_020d5f00();
             v1->func_ov023_020d5f58();
         }
-        a1->mUnk_1878.func_ov023_020d7ec0();
+        a1->mScriptPlayer.func_ov023_020d7ec0();
     }
-    a1->mUnk_1878.func_ov023_020d7efc(a1->func_ov023_020d0e74());
+    a1->mScriptPlayer.func_ov023_020d7efc(a1->GetEventFunctionName());
 }
 
-void CWaterEventState::func_v1(CWaterContext *a1, s32 a2) {
+void CWaterEventState::Proc(CWaterContext *a1, s32 a2) {
     s32 v1;
 
-    v1 = a1->mUnk_185c;
+    v1 = a1->mProgress;
     switch (v1) {
         default:
             break;
-        case 1:
+        case WATER_PROGRESS_PLAY:
             break;
-        case 0:
-            if (a1->mUnk_1878.func_ov023_020d7fc8() != 2) {
+        case WATER_PROGRESS_START:
+            if (a1->mScriptPlayer.func_ov023_020d7fc8() != 2) {
                 return;
             }
-            a1->mUnk_1850 = 1;
+            a1->mNextState = WATER_STATE_NORMAL;
             break;
-        case 2:
+        case WATER_PROGRESS_CLEAR:
         case 4:
-            if (a1->mUnk_1878.func_ov023_020d7fc8() != 2) {
+            if (a1->mScriptPlayer.func_ov023_020d7fc8() != 2) {
                 return;
             }
-            a1->func_ov023_020d0ff8();
-            a1->mUnk_1850 = 3;
+            a1->StoreGaugeValue();
+            a1->mNextState = WATER_STATE_INFO;
             break;
-        case 3:
-            if (a1->mUnk_1878.func_ov023_020d7fc8() == 2) {
-                a1->mUnk_1850 = 4;
+        case WATER_PROGRESS_GAME_OVER:
+            if (a1->mScriptPlayer.func_ov023_020d7fc8() == 2) {
+                a1->mNextState = WATER_STATE_GAME_OVER;
             }
             break;
     }
 }
 
-void CWaterEventState::func_v4(CWaterContext *a1) {}
+void CWaterEventState::Leave(CWaterContext *a1) {}
 
-void CWaterEventState::func_v3() {}
+void CWaterEventState::Draw() {}

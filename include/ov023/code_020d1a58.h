@@ -16,97 +16,100 @@ struct Unkov023_020d5ed8;
 
 class CWaterState {
 public:
-    virtual void func_v0(CWaterContext *a1) = 0;
-    virtual void func_v1(CWaterContext *a1, s32 a2) = 0;
-    virtual void func_v2(CWaterContext *a1, s32 a2) {}
-    virtual void func_v3() = 0;
-    virtual void func_v4(CWaterContext *a1) = 0;
+    virtual void Enter(CWaterContext *a1) = 0;
+    virtual void Proc(CWaterContext *a1, s32 a2) = 0;
+    virtual void UpdateAfterContext(CWaterContext *a1, s32 a2) {}
+    virtual void Draw() = 0;
+    virtual void Leave(CWaterContext *a1) = 0;
 };
 
+// CWaterNormalState.mFlags
+#define WATER_NORMAL_ENEMY_NEAR 2
+#define WATER_NORMAL_LOW_GAUGE 4
 class CWaterNormalState : public CWaterState {
 public:
     CWaterNormalState();
-    s32 func_ov023_020d2464(CWaterContext *a1);
-    void func_ov023_020d25e8();
-    virtual void func_v0(CWaterContext *a1);
-    virtual void func_v1(CWaterContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CWaterContext *a1);
+    BOOL UpdatePlay(CWaterContext *a1);
+    void UpdateTempoRatio();
+    virtual void Enter(CWaterContext *a1);
+    virtual void Proc(CWaterContext *a1, s32 a2);
+    virtual void Draw();
+    virtual void Leave(CWaterContext *a1);
 
-    /* 04 */ CWaterPlayerControl mUnk_04;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 04 */ CWaterPlayerControl mPlayerControl;
+    /* 28 */ s32 mFlags;
+    /* 2c */ s32 mWarningTimer;
+    /* 30 */ s32 mTempoRatio;
+    /* 34 */ s32 mNearLevel;
 };
 
 class CWaterEventState : public CWaterState {
 public:
     CWaterEventState();
     ~CWaterEventState() {}
-    virtual void func_v0(CWaterContext *a1);
-    virtual void func_v1(CWaterContext *a1, s32 a2);
-    virtual void func_v3();
-    virtual void func_v4(CWaterContext *a1);
+    virtual void Enter(CWaterContext *a1);
+    virtual void Proc(CWaterContext *a1, s32 a2);
+    virtual void Draw();
+    virtual void Leave(CWaterContext *a1);
 };
 
-s32 func_ov023_020d1a58(s32 *a0);
-s32 func_ov023_020d1a80(s32 *a0);
-s32 func_ov023_020d1aa8(struct Vec2 *a0);
-s32 func_ov023_020d1ad8(s32 *a0);
-s32 func_ov023_020d1afc(s32 *a0);
-s32 func_ov023_020d1b20(s32 *a0);
-s32 func_ov023_020d1b44(s32 *a0);
-s32 func_ov023_020d1b68(s32 *a0);
-s32 func_ov023_020d1b8c(struct UnkS32x4 *a0);
-s32 func_ov023_020d1bb8(struct UnkS32x4 *a0);
-s32 func_ov023_020d1bfc(struct Vec2 *a0);
-s32 func_ov023_020d1c24(struct Vec2 *a0);
-s32 func_ov023_020d1c5c(s32 *a0);
-s32 func_ov023_020d1c84(struct Vec2 *a0);
-s32 func_ov023_020d1ca4(s32 *a0);
-s32 func_ov023_020d1df0(struct UnkS32x4 *a0);
-s32 func_ov023_020d1e60(s32 *a0);
-s32 func_ov023_020d1e88(s32 *a0);
-s32 func_ov023_020d1eb8(struct UnkS32x3 *a0);
-s32 func_ov023_020d1ee0(struct UnkS32x3 *a0);
-s32 func_ov023_020d205c(s32 *a0);
-s32 func_ov023_020d2080(void);
-s32 func_ov023_020d20b0(struct Vec2 *a0);
-s32 func_ov023_020d20cc(s32 a0);
-s32 func_ov023_020d20e4(s32 *a0);
-s32 func_ov023_020d20fc(void);
-s32 func_ov023_020d2114(void);
-s32 func_ov023_020d217c(void);
-s32 func_ov023_020d21c8(s32 a0);
-s32 func_ov023_020d2204(void);
-s32 func_ov023_020d2220(s32 *a0);
-s32 func_ov023_020d2240(s32 *a0);
-s32 func_ov023_020d225c(s32 *a0);
-s32 func_ov023_020d2278(s32 *a0);
-void func_ov023_020d2294(s32 *a0);
-s32 func_ov023_020d22ac(s32 *a0);
-s32 func_ov023_020d22c8(s32 *a0);
-s32 func_ov023_020d22e4(s32 *a0);
-s32 func_ov023_020d2300(s32 *a0);
-s32 func_ov023_020d231c(s32 *a0);
-s32 func_ov023_020d2338(s32 *a0);
-s32 func_ov023_020d2354(s32 *a0);
-s32 func_ov023_020d2374(s32 *a0);
+s32 EnableWaterEnemySyscall(s32 *args);
+s32 DisableWaterEnemySyscall(s32 *args);
+s32 SetWaterEnemyFacingAngleSyscall(struct Vec2 *args);
+s32 EnableWaterEnemyAutoFacingSyscall(s32 *args);
+s32 DisableWaterEnemyAutoFacingSyscall(s32 *args);
+s32 EnableWaterEnemyAutoAnimSyscall(s32 *args);
+s32 DisableWaterEnemyAutoAnimSyscall(s32 *args);
+s32 EnableWaterEnemyMoveFacingSyscall(s32 *args);
+s32 StartWaterEnemyScaleChangeSyscall(struct UnkS32x4 *args);
+s32 StartWaterEnemyAlphaChangeSyscall(struct UnkS32x4 *args);
+s32 SetWaterEnemySortKeySyscall(struct Vec2 *args);
+s32 SetWaterEnemySolidColorSyscall(struct Vec2 *args);
+s32 ClearWaterEnemySolidColorSyscall(s32 *args);
+s32 SetWaterEnemyAnimSpeedSyscall(struct Vec2 *args);
+s32 HideWaterEnemyIconSyscall(s32 *args);
+s32 SetWaterShotKindSyscall(struct UnkS32x4 *args);
+s32 IsWaterShotActiveSyscall(s32 *args);
+s32 StopWaterLaserSyscall(s32 *args);
+s32 LoadWaterBgSyscall(struct UnkS32x3 *args);
+s32 SetWaterBgScrollSpeedSyscall(struct UnkS32x3 *args);
+s32 SetWaterPlayerOutlineSyscall(s32 *args);
+s32 ClearWaterPlayerOutlineSyscall(void);
+s32 ShowWaterGaugeSyscall(struct Vec2 *args);
+s32 HideWaterGaugeSyscall(s32 args);
+s32 SetWaterGaugeColorSyscall(s32 *args);
+s32 StartWaterGaugeEffectSyscall(void);
+s32 StopWaterGaugeEffectSyscall(void);
+s32 StartWaterPlayerBlurSyscall(void);
+s32 StopWaterPlayerBlurSyscall(s32 args);
+BOOL IsWaterPlayerKnockedBackSyscall(void);
+s32 SetWaterEnvSpeedSyscall(s32 *args);
+s32 LoadWaterSeqGroupSyscall(s32 *args);
+s32 StartWaterSeqSyscall(s32 *args);
+s32 StopWaterSeqSyscall(s32 *args);
+void IsWaterSeqPlayingSyscall(s32 *args);
+s32 SetWaterSeqTempoRatioSyscall(s32 *args);
+s32 SetWaterSeqVolumeSyscall(s32 *args);
+s32 LoadWaterSoundGroupSyscall(s32 *args);
+s32 StartWaterSeqArcSyscall(s32 *args);
+s32 StartWaterSeqArcWithVolumeSyscall(s32 *args);
+s32 StopWaterSeqArcSyscall(s32 *args);
+s32 StartWaterStreamSyscall(s32 *args);
+s32 StopWaterStreamSyscall(s32 *args);
 
-struct Unkov023_020d1d98;
+struct WaterShotParamsSyscallArgs;
 
 /* script system calls */
-s32 func_ov023_020d1cc8(struct UnkS32x5 *a0);
-s32 func_ov023_020d1d98(struct Unkov023_020d1d98 *a0);
-s32 func_ov023_020d1e34(struct Vec2 *a0);
-s32 func_ov023_020d1f04(s32 *a0);
-s32 func_ov023_020d1f38(struct UnkS32x3 *a0);
-s32 func_ov023_020d1fa8(void);
-s32 func_ov023_020d1fcc(void);
-s32 func_ov023_020d1ff0(void);
-s32 func_ov023_020d2018(void);
-s32 func_ov023_020d2044(s32 *a0);
-s32 func_ov023_020d2098(s32 *a0);
-s32 func_ov023_020d212c(s32 *a0);
-s32 func_ov023_020d215c(void);
+s32 FireWaterEnemyShotSyscall(struct UnkS32x5 *args);
+s32 SetWaterShotParamsSyscall(struct WaterShotParamsSyscallArgs *args);
+s32 SetWaterShotKnockbackSyscall(struct Vec2 *args);
+s32 SetWaterPlayerPositionSyscall(s32 *args);
+s32 MoveWaterPlayerByFramesSyscall(struct UnkS32x3 *args);
+s32 GetWaterPlayerXSyscall(void);
+s32 GetWaterPlayerYSyscall(void);
+s32 EnableWaterControlSyscall(void);
+s32 DisableWaterControlSyscall(void);
+s32 SetWaterPlayerAnimSpeedSyscall(s32 *args);
+s32 SetWaterPlayerSpeedXSyscall(s32 *args);
+s32 SetWaterPlayerSolidColorSyscall(s32 *args);
+s32 ClearWaterPlayerSolidColorSyscall(void);

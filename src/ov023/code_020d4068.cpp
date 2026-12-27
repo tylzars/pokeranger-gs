@@ -198,7 +198,7 @@ void CWaterShotObjectManage::func_ov023_020d449c(s32 a1, s32 a2, s32 a3, s32 a4,
     if (!v1) {
         return;
     }
-    v2 = &data_ov023_020d9470.mUnk_1814;
+    v2 = &gWaterContextObject.mActorDataManage;
     v1->mUnk_00 = v2->FindOrLoadData(a2, -1, 5, 0, 0, 0, 0, 0, 0);
     if (a3 != 0) {
         v1->mUnk_04 = v2->FindOrLoadData(a3, -1, 5, 0, 0, 0, 0, 0, 0);
