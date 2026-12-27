@@ -686,7 +686,7 @@ void CSkyPlayer::func_ov003_0210cf10(s32 a1) {
     func_v9(pos.mUnk_00, pos.mUnk_04);
 }
 
-const u8 data_ov003_0211982c[16] = {0xa6, 6, 0, 0, 0xa9, 6, 0, 0, 0xb1, 6, 0, 0, 0xb4, 6, 0, 0};
+const s32 data_ov003_0211982c[4] = {0x6a6, 0x6a9, 0x6b1, 0x6b4};
 
 void CSkyPlayer::func_ov003_0210cff4(Unk020031acB a1, Unk020031acB a2, s32 a3) {
     mUnk_2a8 = a3;
@@ -930,41 +930,23 @@ void CSkyPlayer::func_ov003_0210d69c() {
     data_020ab4a0.func_0200ce9c(&mUnk_b3c);
 }
 
-extern const u8 data_ov003_0211982c[];
+extern const s32 data_ov003_0211982c[];
 
 struct P2_ {
     s32 x, y;
 };
-class CSkyActor_0210d70c : public CSkyActor {
-public:
-    /* 258 */ u8 pad_258[0xa];
-    /* 262 */ u16 mUnk_262;
-    /* 264 */ u8 pad_264[0x1c];
-    /* 280 */ struct Vec3 mUnk_280;
-    /* 28c */ u8 pad_28c[0x34];
-    /* 2c0 */ u8 mUnk_2c0[4];
-    /* 2c4 */ CActor mUnk_2c4[2];
-    /* 66c */ u8 pad_66c[0x224];
-    /* 890 */ s32 mUnk_890;
-    /* 894 */ s32 mUnk_894;
-    /* 898 */ u8 pad_898[0x1c];
-    /* 8b4 */ CSkyShadow mUnk_8b4;
+static inline CActor *GetIconActor(CActorIcon *icon, s32 i) {
+    return i < 2 ? &icon->mUnk_04[i] : 0;
+}
 
-    CActor *GetIconActor(s32 i) {
-        return i < 2 ? &mUnk_2c4[i] : 0;
-    }
-};
-
-void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, CCaptureActorDataManage *a2) {
-    CSkyActor_0210d70c *actor = (CSkyActor_0210d70c *) a0;
+void func_ov003_0210d70c(CSkyPlayer *actor, Unkov003_02122cd8 *a1, CCaptureActorDataManage *a2) {
     s32 v3;
     CSkyContext *v2;
 
     actor->mUnk_890 = (data_020bd508.mUnk_02 & 1) != 0;
-    ((CSkyShadow *) actor)
-        ->func_ov003_0210a90c(a2, ((const s32 *) data_ov003_0211982c)[data_020bd508.mUnk_02], -0x100, 5);
+    actor->func_ov003_0210a90c(a2, data_ov003_0211982c[data_020bd508.mUnk_02], -0x100, 5);
     actor->mUnk_1e8 = 0;
-    ((CSkyPlayer *) actor)->func_ov003_0210c6e4(0);
+    actor->func_ov003_0210c6e4(0);
     actor->mUnk_1d8 = a1;
     actor->mUnk_20c = 0;
     actor->func_v9(0x80000, 0x78000);
@@ -987,9 +969,9 @@ void func_ov003_0210d70c(void *a0, Unkov003_02122cd8 *a1, CCaptureActorDataManag
     }
     actor->mUnk_8b4.func_ov003_0210b4e0(0x20);
     actor->mUnk_1e8 |= 0x80;
-    ((CActorIcon *) actor->mUnk_2c0)->func_0204f230(&v2->mUnk_e08, actor, 0, 0, 0x20000);
+    actor->mUnk_2c0.func_0204f230(&v2->mUnk_e08, actor, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
-        CActor *p = actor->GetIconActor(i);
+        CActor *p = GetIconActor(&actor->mUnk_2c0, i);
         p->mUnk_128 = 1;
         p->mUnk_130 = 0xc01;
     }

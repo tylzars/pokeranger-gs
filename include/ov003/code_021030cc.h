@@ -33,6 +33,7 @@ public:
     virtual void func_v3();
     virtual void func_v5(s32 a1, s32 a2);
     s32 func_ov003_0210a634(struct Vec3 *a1);
+    void func_ov003_0210a90c(CCaptureActorDataManage *a1, s32 a2, s32 a3, s32 a4);
     s32 func_ov003_0210a67c(struct Vec3 *a1);
     void func_ov003_0210a6ac(s32 a1, s32 a2);
     void func_ov003_0210a704();
