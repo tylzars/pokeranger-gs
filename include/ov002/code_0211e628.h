@@ -12,143 +12,143 @@ class CFieldWildPokemon;
 class CFieldWildPokemon;
 struct Unk01ff8050B;
 class CFieldWildPokemon;
-struct Unkov002_0211e7e0Y;
-struct Unkov002_0211e7f4Y;
-struct Unkov002_0211e888Y;
-struct Unkov002_0211e8e8Y;
-struct Unkov002_0211e914Y;
-struct Unkov002_0211e948Y;
-struct Unkov002_0211eaecY;
-struct Unkov002_0211eb10Y;
-struct Unkov002_0211eb20Z;
+struct PokemonScriptValueGetSyscallArgs;
+struct PokemonScriptValueSetSyscallArgs;
+struct PokemonPlacementSyscallArgs;
+struct PokemonContactSyscallArgs;
+struct PokemonShownSyscallArgs;
+struct ActorAlphaSyscallArgs;
+struct PokemonRunawayPointSyscallArgs;
+struct PokemonMoveStateSyscallArgs;
+struct ActorIconSyscallArgs;
 
-struct Unkov002_0211e7e0Y {
-    /* 0 */ class CFieldWildPokemon *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct PokemonScriptValueGetSyscallArgs {
+    /* 0 */ class CFieldWildPokemon *mPokemon;
+    /* 4 */ s32 mIndex;
 };
 
-struct Unkov002_0211e7f4Y {
-    /* 0 */ class CFieldWildPokemon *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct PokemonScriptValueSetSyscallArgs {
+    /* 0 */ class CFieldWildPokemon *mPokemon;
+    /* 4 */ s32 mIndex;
+    /* 8 */ s32 mValue;
 };
 
-struct Unkov002_0211e888Y {
-    /* 0 */ class CFieldWildPokemon *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct PokemonPlacementSyscallArgs {
+    /* 0 */ class CFieldWildPokemon *mPokemon;
+    /* 4 */ s32 mIndex;
 };
 
-struct Unkov002_0211e8e8Y {
-    /* 0 */ class CFieldWildPokemon *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct PokemonContactSyscallArgs {
+    /* 0 */ class CFieldWildPokemon *mPokemon;
+    /* 4 */ s32 mIsEnabled;
 };
 
-struct Unkov002_0211e914Y {
-    /* 0 */ class CFieldWildPokemon *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct PokemonShownSyscallArgs {
+    /* 0 */ class CFieldWildPokemon *mPokemon;
+    /* 4 */ s32 mIsShown;
 };
 
-struct Unkov002_0211e948Y {
-    /* 0 */ class CActor *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct ActorAlphaSyscallArgs {
+    /* 0 */ class CActor *mActor;
+    /* 4 */ s32 mAlpha;
 };
 
-struct Unkov002_0211eaecY {
-    /* 0 */ class CFieldWildPokemon *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct PokemonRunawayPointSyscallArgs {
+    /* 0 */ class CFieldWildPokemon *mPokemon;
+    /* 4 */ s32 mPointIndex;
 };
 
-struct Unkov002_0211eb10Y {
-    /* 0 */ class CFieldPokemon *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct PokemonMoveStateSyscallArgs {
+    /* 0 */ class CFieldPokemon *mPokemon;
+    /* 4 */ s32 mShownMoveState;
 };
 
-struct Unkov002_0211eb20Z {
-    /* 0 */ class CFieldActor *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct ActorIconSyscallArgs {
+    /* 0 */ class CFieldActor *mActor;
+    /* 4 */ s32 mKind;
 };
 
-s32 func_ov002_0211e680(void);
-s32 func_ov002_0211e698(CFieldPokemon **a0);
-s32 func_ov002_0211e6a8(CFieldPokemon **a0);
-s32 func_ov002_0211e778(CFieldPokemon **a0);
-s32 func_ov002_0211e788(CFieldPokemon **a0);
-s32 func_ov002_0211e798(CFieldWildPokemon **a0);
-s32 func_ov002_0211e7b0(CFieldWildPokemon **a0);
-s32 func_ov002_0211e7bc(CFieldPokemon **a0);
-s32 func_ov002_0211e7d4(CFieldWildPokemon **a0);
-s32 func_ov002_0211e7e0(struct Unkov002_0211e7e0Y *a0);
-s32 func_ov002_0211e7f4(struct Unkov002_0211e7f4Y *a0);
-s32 func_ov002_0211e888(struct Unkov002_0211e888Y *a0);
-s32 func_ov002_0211e8e8(struct Unkov002_0211e8e8Y *a0);
-s32 func_ov002_0211e8f8(CActor **a0);
-s32 func_ov002_0211e914(struct Unkov002_0211e914Y *a0);
-s32 func_ov002_0211e948(struct Unkov002_0211e948Y *a0);
-s32 func_ov002_0211e958(CFieldPokemon **a0);
-void func_ov002_0211e9a4(s32 *a0);
-s32 func_ov002_0211e9b8(CFieldPokemon **a0);
-s32 func_ov002_0211ea54(CActor **a0);
-s32 func_ov002_0211ea6c(struct Unkov002_0211e80c *a0);
-s32 func_ov002_0211ea8c(CFieldWildPokemon **a0);
-s32 func_ov002_0211eaa0(CFieldWildPokemon **a0);
-void func_ov002_0211eab4(void);
-s32 func_ov002_0211ead4(CFieldPokemon **a0);
-s32 func_ov002_0211eaec(struct Unkov002_0211eaecY *a0);
-s32 func_ov002_0211eb10(struct Unkov002_0211eb10Y *a0);
-s32 func_ov002_0211eb20(struct Unkov002_0211eb20Z *a0);
-s32 func_ov002_0211eb3c(CFieldPokemon **a0);
-class CFieldPokemon *func_ov002_0211ec74(s32 a0);
-class CFieldTargetObject *func_ov002_0211ec84(void);
-s32 func_ov002_0211ec94(void);
-s32 func_ov002_0211ec9c(void);
-s32 func_ov002_0211eca4(void);
-void func_ov002_0211ecac(void);
-void func_ov002_0211ecc0(void);
-s32 func_ov002_0211ed1c(void);
-s32 func_ov002_0211ed5c(s32 *a0);
-s32 func_ov002_0211ee14(void);
-s32 func_ov002_0211ee1c(void);
-s32 func_ov002_0211ee5c(struct UnkS32x3 *a0);
-s32 func_ov002_0211ee80(void);
-s32 func_ov002_0211ee88(void);
-s32 func_ov002_0211ee90(struct UnkS32x4 *a0);
-s32 func_ov002_0211ef94(s32 *a0);
-s32 func_ov002_0211f030(void);
-s32 func_ov002_0211f1cc(s32 *a0);
-s32 func_ov002_0211f1ec(struct Vec2 *a0);
-s32 func_ov002_0211f210(struct UnkS32x3 *a0);
-s32 func_ov002_0211f234(struct Vec2 *a0);
-s32 func_ov002_0211f258(struct Vec2 *a0);
-s32 func_ov002_0211f274(struct UnkS32x3 *a0);
-void func_ov002_0211f2b0(void);
-s32 func_ov002_0211f2c4(void);
-s32 func_ov002_0211f2dc(struct UnkS32x3 *a0);
+s32 GetMapIdSyscall(void);
+s32 GetPokemonRoamRadiusSyscall(CFieldPokemon **args);
+s32 GetPokemonTargetRadiusSyscall(CFieldPokemon **args);
+s32 GetPokemonMoveSpeedSyscall(CFieldPokemon **args);
+s32 GetPokemonTargetClearSpeedSyscall(CFieldPokemon **args);
+s32 StartPokemonAfterTimerSyscall(CFieldWildPokemon **args);
+s32 GetPokemonAfterTimerSyscall(CFieldWildPokemon **args);
+BOOL IsPokemonMoveBlockedSyscall(CFieldPokemon **args);
+s32 GetPokemonBehaviorSyscall(CFieldWildPokemon **args);
+s32 GetPokemonScriptValueSyscall(struct PokemonScriptValueGetSyscallArgs *args);
+s32 SetPokemonScriptValueSyscall(struct PokemonScriptValueSetSyscallArgs *args);
+s32 GetPokemonPlacementValueSyscall(struct PokemonPlacementSyscallArgs *args);
+s32 SetPokemonContactEnabledSyscall(struct PokemonContactSyscallArgs *args);
+s32 DisablePokemonSyscall(CActor **args);
+s32 SetPokemonShownSyscall(struct PokemonShownSyscallArgs *args);
+s32 SetPokemonAlphaSyscall(struct ActorAlphaSyscallArgs *args);
+s32 StartPokemonStreamTwinSyscall(CFieldPokemon **args);
+void IsPlayerRideFinishingSyscall(s32 *args);
+s32 GetPokemonBehaviorIndexSyscall(CFieldPokemon **args);
+BOOL IsPokemonAnimEndedSyscall(CActor **args);
+s32 StartPokemonActionSyscall(struct WildPokemonValueSyscallArgs *args);
+s32 DisablePokemonLinkedTargetSyscall(CFieldWildPokemon **args);
+s32 EnablePokemonLinkedTargetSyscall(CFieldWildPokemon **args);
+void GetFramesPerUpdateSyscall(void);
+s32 ShowPokemonBehaviorIconSyscall(CFieldPokemon **args);
+s32 SetPokemonRunawayPointSyscall(struct PokemonRunawayPointSyscallArgs *args);
+s32 SetPokemonShownMoveStateSyscall(struct PokemonMoveStateSyscallArgs *args);
+s32 ShowPokemonIconKindSyscall(struct ActorIconSyscallArgs *args);
+BOOL HasNoFieldMoveSkillSyscall(CFieldPokemon **args);
+class CFieldPokemon *GetTargetClearPokemon(s32 index);
+class CFieldTargetObject *GetTargetClearObject(void);
+s32 NopTargetClearSyscall0(void);
+s32 NopTargetClearSyscall1(void);
+s32 NopTargetClearSyscall34(void);
+void GetTargetNameNumberSyscall(void);
+void GetTargetClearObjectIdSyscall(void);
+s32 StartLinkedPokemonStreamSyscall(void);
+s32 GetClearPokemonSpotDigitSyscall(s32 *args);
+s32 NopTargetClearSyscall42(void);
+s32 NopTargetClearSyscall43(void);
+s32 SetTargetPointEffectSyscall(struct UnkS32x3 *args);
+s32 NopTargetClearSyscall47(void);
+s32 NopTargetClearSyscall48(void);
+s32 SpawnTargetClearEffectSyscall(struct UnkS32x4 *args);
+s32 SetClearEffectByteSyscall(s32 *args);
+BOOL UpdateClearPokemonMovesSyscall(void);
+s32 MoveFirstClearPokemonSyscall(s32 *args);
+s32 SetClearPokemonFacingSyscall(struct Vec2 *args);
+s32 SetClearSpotFacingSyscall(struct UnkS32x3 *args);
+s32 RequestClearPokemonFacingSyscall(struct Vec2 *args);
+s32 SetTargetClearMessageNameSyscall(struct Vec2 *args);
+s32 StartTargetClearMessageSyscall(struct UnkS32x3 *args);
+void IsTargetClearMessageActiveSyscall(void);
+s32 CloseTargetClearMessageSyscall(void);
+s32 SetTargetClearMessageParamSyscall(struct UnkS32x3 *args);
 
-struct Unkov002_0211e6b8;
-struct Unkov002_0211e80c;
-struct Unkov002_0211e924;
+struct PokemonPlayerSyscallArgs;
+struct WildPokemonValueSyscallArgs;
+struct PokemonCollisionSyscallArgs;
 
 /* script system calls */
-s32 func_ov002_0211e628(s32 *a0);
-s32 func_ov002_0211e6b8(struct Unkov002_0211e6b8 *a0);
-s32 func_ov002_0211e70c(struct Unkov002_0211e6b8 *a0);
-s32 func_ov002_0211e80c(struct Unkov002_0211e80c *a0);
-s32 func_ov002_0211e8a0(s32 *a0);
-s32 func_ov002_0211e924(struct Unkov002_0211e924 *a0);
-s32 func_ov002_0211e96c(s32 *a0);
-void func_ov002_0211e9c8(CFieldPokemon **a0);
-s32 func_ov002_0211ea04(struct Unkov002_0211e80c *a0);
-class CActor *func_ov002_0211eb58(u32 a0);
-s32 func_ov002_0211ecd4(void);
-s32 func_ov002_0211eda8(struct UnkS32x3 *a0);
-s32 func_ov002_0211ede4(struct UnkS32x3 *a0);
-s32 func_ov002_0211ee24(struct Vec2 *a0);
-s32 func_ov002_0211ee40(struct Vec2 *a0);
-s32 func_ov002_0211ef40(struct UnkS32x3 *a0);
-s32 func_ov002_0211efac(struct UnkS32x4 *a0);
-s32 func_ov002_0211f054(struct UnkS32x3 *a0);
-s32 func_ov002_0211f078(struct UnkS32x3 *a0);
-s32 func_ov002_0211f0ec(struct UnkS32x3 *a0);
-s32 func_ov002_0211f160(struct UnkS32x3 *a0);
+s32 GetPlayerMapIdByIndexSyscall(s32 *args);
+BOOL IsPlayerNearRoamCenterSyscall(struct PokemonPlayerSyscallArgs *args);
+BOOL IsPlayerNearPokemonSyscall(struct PokemonPlayerSyscallArgs *args);
+s32 MovePokemonToRoamCenterSyscall(struct WildPokemonValueSyscallArgs *args);
+s32 GetRunawayPointSyscall(s32 *args);
+s32 SetPokemonMapCollisionSyscall(struct PokemonCollisionSyscallArgs *args);
+s32 GetRandomSyscall(s32 *args);
+void IsPokemonOnScreenSyscall(CFieldPokemon **args);
+s32 StopPokemonWithAnimSyscall(struct WildPokemonValueSyscallArgs *args);
+class CActor *FindTargetClearScriptActor(u32 objectId);
+s32 GetLinkedPokemonBrowserNumberSyscall(void);
+s32 StartTargetShakeSyscall(struct UnkS32x3 *args);
+s32 StartTargetHitShakeSyscall(struct UnkS32x3 *args);
+s32 SetTargetHitScatterSyscall(struct Vec2 *args);
+s32 SetHitScatterSecondPairSyscall(struct Vec2 *args);
+s32 SetClearEffectSideOffsetSyscall(struct UnkS32x3 *args);
+s32 MoveClearPokemonToTargetSyscall(struct UnkS32x4 *args);
+s32 SetSecondClearSpotSyscall(struct UnkS32x3 *args);
+s32 SetClearSpotFromTargetSyscall(struct UnkS32x3 *args);
+s32 SetSecondClearSpotFromTargetSyscall(struct UnkS32x3 *args);
+s32 SetClearSkillTargetPosSyscall(struct UnkS32x3 *args);
 
-extern ScriptSyscallFunc data_ov002_02125fdc[57];
+extern ScriptSyscallFunc gTargetClearSyscalls[57];

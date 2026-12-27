@@ -53,7 +53,7 @@ s32 func_ov002_0211f340(struct UnkS32x3 *a0) {
     s32 v1 = a0->mUnk_00;
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
-    CActor *v4 = func_ov002_0211ec84();
+    CActor *v4 = GetTargetClearObject();
     Vec2 pos = *(v4->GetPosition());
     Vec2 out;
 
@@ -89,7 +89,7 @@ s32 func_ov002_0211f3d8(void) {
 
     v1 = &gFieldContext->mCamera;
     if (v1) {
-        v2 = func_ov002_0211eb58(-1);
+        v2 = FindTargetClearScriptActor(-1);
         if (v2) {
             v3 = v2->GetPosition()->mX >> 0xc;
             v4 = v2->GetPosition()->mY >> 0xc;
@@ -105,7 +105,7 @@ s32 func_ov002_0211f45c(struct UnkS32x4 *a0) {
     s32 v1 = a0->mUnk_04;
     s32 v2 = a0->mUnk_08;
     s32 v3 = a0->mUnk_0c;
-    CActor *v4 = func_ov002_0211ec74(a0->mUnk_00);
+    CActor *v4 = GetTargetClearPokemon(a0->mUnk_00);
     Vec2 v5 = *(v4->GetPosition());
     Vec2 v6;
 
@@ -141,7 +141,7 @@ s32 func_ov002_0211f528(s32 *a0) {
     CActor *v2;
 
     v1 = *a0;
-    v2 = func_ov002_0211ec84();
+    v2 = GetTargetClearObject();
     if (v2) {
         v2->SetAnim(v1, 0);
     }
@@ -154,7 +154,7 @@ s32 func_ov002_0211f558(void) {
     s32 v3;
 
     v1 = 0;
-    v2 = func_ov002_0211ec84();
+    v2 = GetTargetClearObject();
     if (v2) {
         v3 = v2->mAnimPlayer.mCommandPos == 0;
         if (v3 == 0) {
@@ -291,7 +291,7 @@ s32 func_ov002_0211f850(s32 *a0) {
 
     v1 = *a0;
     v2 = 0;
-    if (func_ov002_0211eb58(v1)) {
+    if (FindTargetClearScriptActor(v1)) {
         v3 = 1;
         if ((gSaveData.mBlock->mUnk_1ce8[gSaveData.mWordOffset] & (1 << (u16) v1)) == 0) {
             v3 = 0;
