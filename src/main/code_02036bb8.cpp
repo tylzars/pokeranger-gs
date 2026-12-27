@@ -172,34 +172,29 @@ void CEnvEffMassEmitter::Update(u32 frameCount) {
     }
 }
 
-struct MassEmitterStateFunc {
-    /* 0 */ void (*mFunc)(struct MassEmitterView *a0, struct MassEmitterParticleView *a1, struct MassEmitterSprite *a2);
-    /* 4 */ u32 mUnk_04;
-};
+typedef void (CEnvEffMassEmitter::*MassEmitterStateFunc)(struct MassEmitterParticle *particle,
+                                                         struct MassEmitterSprite *sprite);
 
-struct MassEmitterStateFunc gMassEmitterStateFuncs[20] = {
-    {AdvanceOrbitParticle, 0},
-    {AdvanceSpinningParticle, 0},
-    {AdvanceAreaParticle, 0},
-    {PlaceParticleAtPoint, 0},
-    {AdvanceConvergeState4, 0},
-    {AdvanceBurstParticle, 0},
-    {AdvanceOrbitParticle, 0},
-    {AdvanceOrbitParticle, 0},
-    {AdvanceFlashingOrbitParticle, 0},
-    {(void (*)(struct MassEmitterView *, struct MassEmitterParticleView *,
-               struct MassEmitterSprite *)) AdvanceFastOrbitParticle,
-     0},
-    {AdvanceGrowingOrbitState10, 0},
-    {ShowParticleAtPoint, 0},
-    {AdvanceFallingParticle, 0},
-    {AdvanceConvergeState13, 0},
-    {AdvanceConvergeState14, 0},
-    {AdvanceFlashingOrbitParticle, 0},
-    {AdvanceRadialState16, 0},
-    {AdvanceGrowingOrbitState17, 0},
-    {AdvanceRadialState18, 0},
-    {AdvanceFlashingOrbitParticle, 0}};
+MassEmitterStateFunc gMassEmitterStateFuncs[20] = {&CEnvEffMassEmitter::AdvanceOrbitParticle,
+                                                   &CEnvEffMassEmitter::AdvanceSpinningParticle,
+                                                   &CEnvEffMassEmitter::AdvanceAreaParticle,
+                                                   &CEnvEffMassEmitter::PlaceParticleAtPoint,
+                                                   &CEnvEffMassEmitter::AdvanceConvergeState4,
+                                                   &CEnvEffMassEmitter::AdvanceBurstParticle,
+                                                   &CEnvEffMassEmitter::AdvanceOrbitParticle,
+                                                   &CEnvEffMassEmitter::AdvanceOrbitParticle,
+                                                   &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle,
+                                                   (MassEmitterStateFunc) &CEnvEffMassEmitter::AdvanceFastOrbitParticle,
+                                                   &CEnvEffMassEmitter::AdvanceGrowingOrbitState10,
+                                                   &CEnvEffMassEmitter::ShowParticleAtPoint,
+                                                   &CEnvEffMassEmitter::AdvanceFallingParticle,
+                                                   &CEnvEffMassEmitter::AdvanceConvergeState13,
+                                                   &CEnvEffMassEmitter::AdvanceConvergeState14,
+                                                   &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle,
+                                                   &CEnvEffMassEmitter::AdvanceRadialState16,
+                                                   &CEnvEffMassEmitter::AdvanceGrowingOrbitState17,
+                                                   &CEnvEffMassEmitter::AdvanceRadialState18,
+                                                   &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle};
 const struct Unk0209bdb8 gMassEmitterFadeOutRamp = {2, {0, 0}, 4096, -128, 0};
 const struct Unk0209bdb8 gMassEmitterStopFadeRamp = {2, {0, 0}, 0x1000, -64, 0};
 const struct Unk0209bdb8 gMassEmitterFastFadeRamp = {2, {0, 0}, 2048, -256, 0};
@@ -211,7 +206,6 @@ const struct Unk0209bdb8 gMassEmitterFallFadeRamp = {2, {0, 0}, 0x1000, -64, 0};
 const struct Unk0209bdd8 gMassEmitterScaleAnimState10 = {0x1000, 0x1000, 5, 0x66, 0x1800, 0, 0x3000, 0, 0, 0};
 const struct Unk0209bdd8 gMassEmitterScaleAnimState17 = {0x1000, 0x1000, 5, 0x33, 0x1400, 0, 0x1400, 0, 0, 0};
 
-typedef void (CEnvEffMassEmitter::*Pmf6ee8)(MassEmitterParticle *, MassEmitterSprite *);
 void CEnvEffMassEmitter::Advance() {
     s32 timer;
     struct MassEmitterSprite *sprite = mPartSprites;
@@ -219,7 +213,7 @@ void CEnvEffMassEmitter::Advance() {
     struct MassEmitterParticle *particle = mPartParticles;
     mCurrentParticles = particle;
     for (s32 i = 0; i < mPartParticleCounts; i++) {
-        (this->*((Pmf6ee8 *) gMassEmitterStateFuncs)[particle->mState])(&mCurrentParticles[i], &mCurrentSprites[i]);
+        (this->*gMassEmitterStateFuncs[particle->mState])(&mCurrentParticles[i], &mCurrentSprites[i]);
         particle++;
         sprite->mPivotOffsetX = -(MUL_FIXED12_ROUNDED(mFixedPivotXs[0], sprite->mScaleAnim.mUnk_00.mUnk_0c) >> 12);
         sprite->mPivotOffsetY = -(MUL_FIXED12_ROUNDED(mFixedPivotYs[0], sprite->mScaleAnim.mUnk_00.mUnk_10) >> 12);
@@ -340,8 +334,8 @@ void CEnvEffMassEmitter::Stop() {
                 particle->mDriftVelocityY = FX_SinCosTable_[(particle->mDriftAngle >> 4) * 2 + 1];
                 particle->mDriftVelocityX = MUL_FIXED12_ROUNDED_S64(particle->mDriftVelocityX, 0x1400);
                 particle->mDriftVelocityY = MUL_FIXED12_ROUNDED_S64(particle->mDriftVelocityY, 0x1400);
-                particle->mDriftOffsetX = 0;
-                particle->mDriftOffsetY = 0;
+                particle->mDriftOffset.mUnk_00 = 0;
+                particle->mDriftOffset.mUnk_04 = 0;
                 func_02030dc8(&gMassEmitterFallFadeRamp, &sprite->mFade);
                 break;
             case MASS_PARTICLE_STATE_FLASHING_ORBIT_15:
@@ -396,7 +390,7 @@ void CEnvEffMassEmitter::SetupParticles(struct MassEmitterSetup *setup) {
 
     s32 angle = setup->mStartAngle;
     if (mKind == 5) {
-        mPoints = setup->mPointFile->mRows;
+        mPoints = (struct UnkS16x2 *) setup->mPointFile->mRows;
     }
     mTimer = -1;
     for (s32 part = 0; part < 1; part++) {
@@ -578,14 +572,14 @@ void CEnvEffMassEmitter::InitParticles(s32 a1) {
         index = particle->mAngle >> 4 << 1;
         radius = particle->mRadius;
         sinAngle = FX_SinCosTable_[index];
-        particle->mOffsetX = FX_Mul(radius, sinAngle);
+        particle->mOffset.mUnk_00 = FX_Mul(radius, sinAngle);
         radiusY = particle->mRadius;
         cosAngle = FX_SinCosTable_[index + 1];
         offsetY = FX_Mul(radiusY, cosAngle);
-        particle->mOffsetY = offsetY;
+        particle->mOffset.mUnk_04 = offsetY;
         Unk020031ac position;
-        position.mUnk_00 = particle->mPositionX + particle->mOffsetX;
-        position.mUnk_04 = particle->mPositionY + particle->mOffsetY;
+        position.mUnk_00 = particle->mPositionX + particle->mOffset.mUnk_00;
+        position.mUnk_04 = particle->mPositionY + particle->mOffset.mUnk_04;
         sprite->mPosition = position;
         func_020379e0_inline(sprite, sprite->mPosition);
         mParamRecords[0]->func_02030fe4(&sprite->mTexAnim);
@@ -607,46 +601,37 @@ s32 CEnvEffMassEmitter::func_v2(s32 depth, struct Unk020031ac *position) {
     CEnvEffectBase::func_v2(depth, position);
 }
 
-struct MassEmitterPartView {
-    /* 000 */ u8 pad_00[0x27c];
-    /* 27c */ struct EnvEffectMaterial mMaterials[5];
-    /* 330 */ struct EnvEffectQuad mQuads[5];
-};
-
 void CEnvEffMassEmitter::SetupPartMaterialAndQuad(s32 part, struct EnvEffectParamRecord *record) {
-    struct MassEmitterPartView *quadView;
-    struct MassEmitterPartView *materialView = (struct MassEmitterPartView *) ((u8 *) this + part * 0x24);
+    s32 index __attribute__((aligned(4))) = part;
 
-    materialView->mMaterials[0].mTexture = mTextures[part];
-    materialView->mMaterials[0].mTexturePalette = mTexturePalettes[part];
-    materialView->mMaterials[0].mPolygonId = 0x28;
-    materialView->mMaterials[0].mRepeatMode = 0;
-    materialView->mMaterials[0].mFlipMode = 0;
-    materialView->mMaterials[0].mPaletteIndex = 0;
-    materialView->mMaterials[0].mAlpha = record->mAlpha;
-    materialView->mMaterials[0].mPolygonFlags = 0;
-    materialView->mMaterials[0].mColor = record->mRed | (record->mGreen << 5) | (record->mBlue << 0xa);
+    mMaterials[index].mTexture = mTextures[index];
+    mMaterials[index].mTexturePalette = mTexturePalettes[index];
+    mMaterials[index].mPolygonId = 0x28;
+    mMaterials[index].mRepeatMode = 0;
+    mMaterials[index].mFlipMode = 0;
+    mMaterials[index].mPaletteIndex = 0;
+    mMaterials[index].mAlpha = record->mAlpha;
+    mMaterials[index].mPolygonFlags = 0;
+    mMaterials[index].mColor = record->mRed | (record->mGreen << 5) | (record->mBlue << 0xa);
     if (mMaterialList == NULL) {
-        mMaterial = materialView->mMaterials[0];
+        mMaterial = mMaterials[index];
         InitMaterial(&mMaterial);
     }
-    this->mQuads[part].mUnk_00 = 0;
-    quadView = (struct MassEmitterPartView *) ((u8 *) this + part * 0x1c);
-    quadView->mQuads[0].mUnk_02 = 0;
-    quadView->mQuads[0].mBufferSize = 0x38;
-    quadView->mQuads[0].mUnk_14 = 0;
-    quadView->mQuads[0].mUnk_18 = 0;
-    quadView->mQuads[0].mTexS = record->mTexS;
-    quadView->mQuads[0].mTexT = record->mTexT;
-    quadView->mQuads[0].mWidth = mWidths[part];
-    quadView->mQuads[0].mHeight = mHeights[part];
-    quadView->mQuads[0].mTextureWidth = mTextureWidths[part];
-    quadView->mQuads[0].mTextureHeight = mTextureHeights[part];
-    InitQuad(&((struct MassEmitterPartView *) this)->mQuads[part], part);
+    mQuads[index].mUnk_00 = 0;
+    mQuads[index].mUnk_02 = 0;
+    mQuads[index].mBufferSize = 0x38;
+    mQuads[index].mUnk_14 = 0;
+    mQuads[index].mUnk_18 = 0;
+    mQuads[index].mTexS = record->mTexS;
+    mQuads[index].mTexT = record->mTexT;
+    mQuads[index].mWidth = mWidths[index];
+    mQuads[index].mHeight = mHeights[index];
+    mQuads[index].mTextureWidth = mTextureWidths[index];
+    mQuads[index].mTextureHeight = mTextureHeights[index];
+    InitQuad(&mQuads[index], part);
 }
 
-void AdvanceOrbitParticle(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                          struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
     s32 index;
     s32 radius;
     s32 sinValue;
@@ -692,14 +677,14 @@ void AdvanceOrbitParticle(struct MassEmitterView *emitter, struct MassEmitterPar
             }
         } else if (delay == 0xff) {
             if (isAnimDone == 1) {
-                emitter->mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
+                mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
                 sprite->mScaleAnim.mUnk_00.mUnk_00 = 1;
             }
         } else {
             delayLeft = delay - 1;
             particle->mDelayTimer = delayLeft;
             if ((delayLeft & 0xff) == 0) {
-                emitter->mAnimRecords[1]->func_020305c4(&sprite->mScaleAnim);
+                mAnimRecords[1]->func_020305c4(&sprite->mScaleAnim);
                 sprite->mScaleAnim.mUnk_00.mUnk_00 = 0;
             }
         }
@@ -717,8 +702,8 @@ void AdvanceOrbitParticle(struct MassEmitterView *emitter, struct MassEmitterPar
         << 0xc;
 }
 
-s32 AdvanceFastOrbitParticle(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                             struct MassEmitterSprite *sprite) {
+s32 CEnvEffMassEmitter::AdvanceFastOrbitParticle(struct MassEmitterParticle *particle,
+                                                 struct MassEmitterSprite *sprite) {
     s32 index;
     s32 radius;
     s32 sinValue;
@@ -750,7 +735,7 @@ s32 AdvanceFastOrbitParticle(struct MassEmitterView *emitter, struct MassEmitter
     }
     isAnimDone = sprite->mScaleAnim.func_020307c4(1);
     if (particle->mUnk_6c == 0 && isAnimDone == 1) {
-        emitter->mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
+        mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
         isAnimDone = 1;
         sprite->mScaleAnim.mUnk_00.mUnk_00 = isAnimDone;
     }
@@ -765,8 +750,8 @@ s32 AdvanceFastOrbitParticle(struct MassEmitterView *emitter, struct MassEmitter
     return newRadius;
 }
 
-void AdvanceGrowingOrbitState10(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                                struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceGrowingOrbitState10(struct MassEmitterParticle *particle,
+                                                    struct MassEmitterSprite *sprite) {
     s32 index;
     s32 radius;
     s32 sinValue;
@@ -795,20 +780,20 @@ void AdvanceGrowingOrbitState10(struct MassEmitterView *emitter, struct MassEmit
     sprite->mScaleAnim.func_020307c4(1);
     sprite->mFade.func_02030e3c(0);
     sprite->mAlpha = sprite->mFade.mAlpha;
-    if (emitter->mUpdateFrames % particle->mSpinAngle == 0) {
+    if (mUpdateFrames % particle->mSpinAngle == 0) {
         particle->mBaseRadius = particle->mBaseRadius + 1;
         particle->mRadius = particle->mBaseRadius << 0xc;
     }
     timer = particle->mTimer;
     if (timer == 0) {
-        emitter->mIsDone = TRUE;
+        mIsDone = TRUE;
     } else {
         particle->mTimer = timer - 1;
     }
 }
 
-void AdvanceSpinningParticle(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                             struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceSpinningParticle(struct MassEmitterParticle *particle,
+                                                 struct MassEmitterSprite *sprite) {
     s32 index;
     s32 radius;
     s32 sinValue;
@@ -872,7 +857,7 @@ void AdvanceSpinningParticle(struct MassEmitterView *emitter, struct MassEmitter
             newCos = FX_SinCosTable_[newIndex + 1];
             particle->mOffset.mUnk_04 = FX_Mul(newRadiusY, newCos);
             func_02030dc8(&gMassEmitterFadeOutRamp, fade);
-            emitter->mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
+            mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
         }
     }
     sprite->mScaleAnim.func_020307c4(1);
@@ -882,8 +867,7 @@ static inline BOOL AdvanceAreaParticle_inline(struct MassEmitterSprite *a) {
     return a->mTexAnim.mUnk_05 - 1 == a->mTexAnim.mUnk_04;
 }
 
-void AdvanceAreaParticle(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                         struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceAreaParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
     if (particle->mTimer == 0) {
         if (sprite->mFade.func_02030e3c(0) == 1) {
             if (particle->mDelayTimer != 0) {
@@ -902,12 +886,12 @@ void AdvanceAreaParticle(struct MassEmitterView *emitter, struct MassEmitterPart
                 position.mUnk_04 = particle->mPositionY + particle->mOffset.mUnk_04;
                 *&sprite->mPosition = position;
                 s32 part = MATH_Rand16_i2(&gRandContext, 4);
-                emitter->mParamRecords[part]->func_02030fe4(&sprite->mTexAnim);
-                emitter->mParamRecords[part]->func_02030ad0(&sprite->mFade, 0);
+                mParamRecords[part]->func_02030fe4(&sprite->mTexAnim);
+                mParamRecords[part]->func_02030ad0(&sprite->mFade, 0);
                 sprite->mAlpha = sprite->mFade.mAlpha;
                 sprite->mScaleAnim.mUnk_00.mUnk_00 = 0;
                 sprite->mMaterialIndex = part;
-                particle->mTimer = emitter->mParamRecords[part]->mUnk_06 + 4;
+                particle->mTimer = mParamRecords[part]->mUnk_06 + 4;
                 if (particle->mEndAngle != 0) {
                     s32 angle = MATH_Rand16_i2(&gRandContext, particle->mEndAngle);
                     if (MATH_Rand16_i2(&gRandContext, 3) > 1) {
@@ -925,15 +909,14 @@ void AdvanceAreaParticle(struct MassEmitterView *emitter, struct MassEmitterPart
     }
 }
 
-void PlaceParticleAtPoint(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                          struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::PlaceParticleAtPoint(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
     u32 pointIndex;
 
     if (particle->mTimer != 0) {
         return;
     }
-    particle->mOffset.mUnk_00 = emitter->mPoints[particle->mPointIndex].mUnk_00 - 0x40 << 0xc;
-    particle->mOffset.mUnk_04 = emitter->mPoints[particle->mPointIndex].mUnk_02 - 0x28 << 0xc;
+    particle->mOffset.mUnk_00 = mPoints[particle->mPointIndex].mUnk_00 - 0x40 << 0xc;
+    particle->mOffset.mUnk_04 = mPoints[particle->mPointIndex].mUnk_02 - 0x28 << 0xc;
     s32 y = particle->mPositionY;
     s32 dy = particle->mOffset.mUnk_04;
     sprite->mPosition.mUnk_00 = particle->mPositionX + particle->mOffset.mUnk_00;
@@ -953,8 +936,7 @@ void PlaceParticleAtPoint(struct MassEmitterView *emitter, struct MassEmitterPar
         FX_Atan2Idx((sprite->mPosition.mUnk_00 >> 0xc) - 0xe0, (sprite->mPosition.mUnk_04 >> 0xc) - 0x90);
 }
 
-void ShowParticleAtPoint(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                         struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::ShowParticleAtPoint(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
     s32 timer;
     s32 pointIndex;
     s32 y;
@@ -966,8 +948,8 @@ void ShowParticleAtPoint(struct MassEmitterView *emitter, struct MassEmitterPart
     timer = particle->mTimer;
     pointIndex = particle->mPointIndex;
     if (timer == 0) {
-        particle->mOffset.mUnk_00 = emitter->mPoints[pointIndex].mUnk_00 - 0x40 << 0xc;
-        particle->mOffset.mUnk_04 = emitter->mPoints[pointIndex].mUnk_02 - 0x28 << 0xc;
+        particle->mOffset.mUnk_00 = mPoints[pointIndex].mUnk_00 - 0x40 << 0xc;
+        particle->mOffset.mUnk_04 = mPoints[pointIndex].mUnk_02 - 0x28 << 0xc;
         particle->mVelocityX = 0;
         particle->mVelocityY = -0x5c00;
         y = particle->mPositionY;
@@ -989,8 +971,8 @@ void ShowParticleAtPoint(struct MassEmitterView *emitter, struct MassEmitterPart
     particle->mTimer = timer - 1;
 }
 
-void AdvanceFallingParticle(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                            struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceFallingParticle(struct MassEmitterParticle *particle,
+                                                struct MassEmitterSprite *sprite) {
     s32 y;
     s32 offsetY;
     s32 pointIndex;
@@ -1056,8 +1038,7 @@ void AdvanceFallingParticle(struct MassEmitterView *emitter, struct MassEmitterP
 static inline u16 rand02038bcc(s32 a) {
     return MATH_Rand16_i(&gRandContext, a);
 }
-void AdvanceConvergeState4(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                           struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceConvergeState4(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
     if (particle->mDelayTimer != 0) {
         particle->mDelayTimer--;
         return;
@@ -1130,13 +1111,13 @@ void AdvanceConvergeState4(struct MassEmitterView *emitter, struct MassEmitterPa
         particle->mVelocityX = -(s32) ((((s64) particle->mOffset.mUnk_00 << 0xc) / duration));
         particle->mVelocityY = -(s32) ((((s64) particle->mOffset.mUnk_04 << 0xc) / duration));
         func_02030dc8(&gMassEmitterFadeOutRamp, &sprite->mFade);
-        emitter->mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
+        mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
     }
     sprite->mScaleAnim.func_020307c4(1);
 }
 
-void AdvanceConvergeState13(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                            struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceConvergeState13(struct MassEmitterParticle *particle,
+                                                struct MassEmitterSprite *sprite) {
     if (particle->mDelayTimer != 0) {
         particle->mDelayTimer--;
         return;
@@ -1206,7 +1187,7 @@ void AdvanceConvergeState13(struct MassEmitterView *emitter, struct MassEmitterP
         particle->mVelocityX = -(s32) ((((s64) particle->mOffset.mUnk_00 << 0xc) / duration));
         particle->mVelocityY = -(s32) ((((s64) particle->mOffset.mUnk_04 << 0xc) / duration));
         func_02030dc8(&gMassEmitterFastestFadeRamp, &sprite->mFade);
-        emitter->mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
+        mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
     }
     sprite->mScaleAnim.func_020307c4(1);
 }
@@ -1214,8 +1195,8 @@ void AdvanceConvergeState13(struct MassEmitterView *emitter, struct MassEmitterP
 extern const struct Unk0209bdb8 gMassEmitterBrightenRamp;
 extern const struct Unk0209bdb8 gMassEmitterDimRamp;
 
-void AdvanceConvergeState14(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                            struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceConvergeState14(struct MassEmitterParticle *particle,
+                                                struct MassEmitterSprite *sprite) {
     s32 delay;
     s32 timer;
     s32 startRadius;
@@ -1273,13 +1254,12 @@ void AdvanceConvergeState14(struct MassEmitterView *emitter, struct MassEmitterP
         offsetY = particle->mOffset.mUnk_04;
         particle->mVelocityY = -(s32) ((((s64) offsetY << 0xc) / duration));
         func_02030dc8(&gMassEmitterFastFadeRamp, &sprite->mFade);
-        emitter->mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
+        mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
     }
     sprite->mScaleAnim.func_020307c4(1);
 }
 
-void AdvanceBurstParticle(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                          struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceBurstParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
     s32 delay;
     s32 y;
     s32 timer;
@@ -1341,8 +1321,8 @@ void AdvanceBurstParticle(struct MassEmitterView *emitter, struct MassEmitterPar
         spinCos = FX_SinCosTable_[spinIndex + 1];
         sprite->mSin = FX_SinCosTable_[spinIndex];
         sprite->mCos = spinCos;
-        emitter->mParamRecords[0]->func_02030ad0(&sprite->mFade, 0);
-        emitter->mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
+        mParamRecords[0]->func_02030ad0(&sprite->mFade, 0);
+        mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
         sprite->mAlpha = 1;
     }
     sprite->mScaleAnim.func_020307c4(1);
@@ -1410,8 +1390,8 @@ static inline Unk020031acB AddVectors(const Unk020031ac &left, const Unk020031ac
     return Unk020031acB(x, y);
 }
 
-void AdvanceFlashingOrbitParticle(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                                  struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceFlashingOrbitParticle(struct MassEmitterParticle *particle,
+                                                      struct MassEmitterSprite *sprite) {
     u16 angle = particle->mAngle;
     s32 sin = LookupSin(angle);
     s32 cos = LookupCos(angle);
@@ -1441,7 +1421,7 @@ void AdvanceFlashingOrbitParticle(struct MassEmitterView *emitter, struct MassEm
     s32 done = sprite->mFade.func_02030e3c(0);
     if (particle->mIsFading == TRUE && done == 1) {
         particle->mAngle = particle->mStartAngle;
-        if (particle->mSpinAngle == 0 && emitter->mAlpha == 0x1f) {
+        if (particle->mSpinAngle == 0 && mAlpha == 0x1f) {
             particle->mDelayTimer = data_020c20bc_inline(0xa0) + 0x40;
         }
         particle->mSpinAngle = (particle->mSpinAngle + 1) % 3;
@@ -1458,8 +1438,8 @@ void AdvanceFlashingOrbitParticle(struct MassEmitterView *emitter, struct MassEm
     }
 }
 
-void AdvanceGrowingOrbitState17(struct MassEmitterView *emitter, struct MassEmitterParticleView *particle,
-                                struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceGrowingOrbitState17(struct MassEmitterParticle *particle,
+                                                    struct MassEmitterSprite *sprite) {
     s32 index;
     s32 radius;
     s32 sinValue;
@@ -1489,7 +1469,7 @@ void AdvanceGrowingOrbitState17(struct MassEmitterView *emitter, struct MassEmit
     sprite->mScaleAnim.func_020307c4(1);
     sprite->mFade.func_02030e3c(1);
     sprite->mAlpha = sprite->mFade.mAlpha;
-    if (emitter->mUpdateFrames % particle->mSpinAngle == 0) {
+    if (mUpdateFrames % particle->mSpinAngle == 0) {
         count = particle->mDelayTimer;
         if (count % 3 == 0) {
             particle->mBaseRadius = particle->mBaseRadius + 1;
@@ -1499,7 +1479,7 @@ void AdvanceGrowingOrbitState17(struct MassEmitterView *emitter, struct MassEmit
     }
     timer = particle->mTimer;
     if (timer == 0) {
-        emitter->mIsDone = TRUE;
+        mIsDone = TRUE;
     } else {
         particle->mTimer = timer - 1;
     }
@@ -1510,8 +1490,7 @@ static inline s32 AdvanceRadialState16_inline(s32 x, s32 y) {
 }
 
 // non-matching: order
-void AdvanceRadialState16(struct MassEmitterView *a0, struct MassEmitterParticleView *a1,
-                          struct MassEmitterSprite *a2) {
+void CEnvEffMassEmitter::AdvanceRadialState16(struct MassEmitterParticle *a1, struct MassEmitterSprite *a2) {
     if (a1->mDelayTimer != 0) {
         a2->mAlpha = 0;
         a1->mAngle += a1->mAnglePerCall;
@@ -1522,8 +1501,8 @@ void AdvanceRadialState16(struct MassEmitterView *a0, struct MassEmitterParticle
         if (--a1->mDelayTimer != 0) {
             return;
         }
-        a0->mAnimRecords[0]->func_020305c4(&a2->mScaleAnim);
-        a0->mParamRecords[0]->func_02030fe4(&a2->mTexAnim);
+        mAnimRecords[0]->func_020305c4(&a2->mScaleAnim);
+        mParamRecords[0]->func_02030fe4(&a2->mTexAnim);
         func_02031054(&a2->mTexAnim, 0x10);
         func_02030dc8(&gMassEmitterFadeInRamp, &a2->mFade);
         a2->mMaterialIndex = 0;
@@ -1573,8 +1552,7 @@ void AdvanceRadialState16(struct MassEmitterView *a0, struct MassEmitterParticle
 }
 
 // non-matching: order
-void AdvanceRadialState18(struct MassEmitterView *a0, struct MassEmitterParticleView *a1,
-                          struct MassEmitterSprite *a2) {
+void CEnvEffMassEmitter::AdvanceRadialState18(struct MassEmitterParticle *a1, struct MassEmitterSprite *a2) {
     if (a1->mDelayTimer != 0) {
         a2->mAlpha = 0;
         a1->mAngle += a1->mAnglePerCall;
@@ -1586,8 +1564,8 @@ void AdvanceRadialState18(struct MassEmitterView *a0, struct MassEmitterParticle
             return;
         }
         u16 n = data_020c20bc_inline(2);
-        a0->mAnimRecords[n]->func_020305c4(&a2->mScaleAnim);
-        a0->mParamRecords[n]->func_02030fe4(&a2->mTexAnim);
+        mAnimRecords[n]->func_020305c4(&a2->mScaleAnim);
+        mParamRecords[n]->func_02030fe4(&a2->mTexAnim);
         func_02031054(&a2->mTexAnim, 0x10);
         func_02030dc8(&gMassEmitterFadeInRamp, &a2->mFade);
         a2->mMaterialIndex = n;

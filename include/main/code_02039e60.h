@@ -11,10 +11,9 @@
 class IDrawableListener;
 struct Unk020305c4;
 struct EnvEffectParamRecord;
-struct MassEmitterView;
-struct MassEmitterParticleView;
+class CEnvEffMassEmitter;
+struct MassEmitterParticle;
 struct MassEmitterSprite;
-struct MassEmitterView;
 struct Unk0209bdb8;
 
 class CEnvEffectWaterGameFilter : public CEnvEffectFilterBase {
@@ -51,6 +50,3 @@ public:
 };
 
 extern const struct Unk0209bdb8 gMassEmitterFadeInRamp;
-
-void AdvanceRadialState16(struct MassEmitterView *a0, struct MassEmitterParticleView *a1, struct MassEmitterSprite *a2);
-void AdvanceRadialState18(struct MassEmitterView *a0, struct MassEmitterParticleView *a1, struct MassEmitterSprite *a2);

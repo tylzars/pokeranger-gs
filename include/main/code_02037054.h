@@ -77,24 +77,22 @@ struct MassEmitterSetup {
     /* bc */ s32 mUnk_bc;
 };
 
-// The motion record of one particle of CEnvEffMassEmitter; MassEmitterParticleView is the same record.
+// The motion record of one particle of CEnvEffMassEmitter.
 struct MassEmitterParticle {
     /* 00 */ s32 mPositionX;
     /* 04 */ s32 mPositionY;
     /* 08 */ s32 mStartPositionX;
     /* 0c */ s32 mStartPositionY;
-    /* 10 */ s32 mOffsetX;
-    /* 14 */ s32 mOffsetY;
+    /* 10 */ struct Unk020031ac mOffset;
     /* 18 */ s32 mVelocityX;
     /* 1c */ s32 mVelocityY;
-    /* 20 */ s32 mDriftOffsetX;
-    /* 24 */ s32 mDriftOffsetY;
+    /* 20 */ struct Unk020031ac mDriftOffset;
     /* 28 */ s32 mDriftVelocityX;
     /* 2c */ s32 mDriftVelocityY;
     /* 30 */ s32 mPixelX;
     /* 34 */ s32 mPixelY;
     /* 38 */ u16 mDriftAngle;
-    /* 3a */ u8 pad_3a[0x2];
+    /* 3a */ u16 mIsFading;
     /* 3c */ u16 mTiltDegrees;
     /* 3e */ u8 pad_3e[0x2];
 // mDelayTimer: counted down before a restart or a spawn; states 0 and 9 keep 0xff in it, state 17 counts it up
@@ -107,27 +105,27 @@ struct MassEmitterParticle {
     /* 44 */ u16 mSpinAngle;
     /* 46 */ u16 mAngle;
     /* 48 */ u16 mEndAngle;
-    /* 4a */ u16 mStartAngle;
+    /* 4a */ s16 mStartAngle;
     /* 4c */ u16 mUnk_4c;
-    /* 4e */ u16 mStartRadius;
+    /* 4e */ s16 mStartRadius;
     /* 50 */ s16 mBaseRadius;
-    /* 52 */ u16 mMaxRadius;
+    /* 52 */ s16 mMaxRadius;
     /* 54 */ s32 mRadius;
     /* 58 */ s32 mRadiusPerCall;
-    /* 5c */ u8 pad_5c[0x4];
+    /* 5c */ s32 pad_5c[1];
     /* 60 */ s32 mSpeed;
     /* 64 */ s16 mAnglePerCall;
     /* 66 */ u16 mPointIndex;
     /* 68 */ u16 mTimer;
     /* 6a */ u16 mLifeFrameCount;
     /* 6c */ s32 mUnk_6c;
-    /* 70 */ u8 pad_70[0x4];
+    /* 70 */ s32 mUnk_70;
     /* 74 */ s16 mAimOffsetY;
     /* 76 */ u16 mRadialDelayRange;
-    /* 78 */ u16 mAreaOffsetX;
-    /* 7a */ u16 mAreaOffsetY;
-    /* 7c */ u16 mAreaWidth;
-    /* 7e */ u16 mAreaHeight;
+    /* 78 */ s16 mAreaOffsetX;
+    /* 7a */ s16 mAreaOffsetY;
+    /* 7c */ s16 mAreaWidth;
+    /* 7e */ s16 mAreaHeight;
 };
 
 class CEnvEffMassEmitter : public CEnvEffMassPrimBase {
@@ -151,6 +149,22 @@ public:
     virtual void func_v28();
     virtual void Advance();
     void InitParticleBuffers();
+    void AdvanceOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    s32 AdvanceFastOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceGrowingOrbitState10(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceSpinningParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceAreaParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void PlaceParticleAtPoint(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void ShowParticleAtPoint(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceFallingParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceConvergeState4(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceConvergeState13(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceConvergeState14(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceBurstParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceFlashingOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceGrowingOrbitState17(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceRadialState16(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceRadialState18(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
 
     /* 3d0 */ u8 pad_3d0[0x8];
     /* 3d8 */ u8 mKind;
@@ -165,7 +179,7 @@ public:
     /* 418 */ struct MassEmitterParticle *mCurrentParticles;
     /* 41c */ struct MassEmitterSprite *mCurrentSprites;
     /* 420 */ u8 pad_420[0x4];
-    /* 424 */ void *mPoints;
+    /* 424 */ struct UnkS16x2 *mPoints;
     /* 428 */ struct MassEmitterParticle *mPartParticles;
     /* 42c */ u8 pad_42c[0xc];
     /* 438 */ struct MassEmitterSprite *mPartSprites;
