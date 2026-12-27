@@ -311,12 +311,7 @@ s32 func_020034b0(struct UnkS32x3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *
 
 s32 func_02003908(Vec3 *a0, struct UnkS32x3 a1, struct Unk020031ac *a2, struct Unk020031ac *a3);
 
-s32 func_02003670(void *a0_, void *a1_, void *a2_, void *a3_) {
-    Vec3 *a0 = (Vec3 *) a0_;
-    struct UnkS32x4 *a1 = (struct UnkS32x4 *) a1_;
-    struct Unk020031ac *a2 = (struct Unk020031ac *) a2_;
-    struct UnkS32x4 *a3 = (struct UnkS32x4 *) a3_;
-
+s32 func_02003670(Vec3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2, struct UnkS32x4 *a3) {
     if (func_02003228(a1->mUnk_08 - a1->mUnk_0c) < 0x2000) {
         struct UnkS32x3 v1 = {a1->mUnk_00 + (a1->mUnk_08 >> 1), a1->mUnk_04 + (a1->mUnk_0c >> 1),
                               a1->mUnk_08 >= a1->mUnk_0c ? a1->mUnk_08 / 2 : a1->mUnk_0c / 2};

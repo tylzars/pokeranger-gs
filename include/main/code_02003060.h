@@ -21,7 +21,7 @@ s32 func_02003234(s32 a0);
 s32 func_0200326c(s32 a0);
 s32 func_0200327c(Vec3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2, struct UnkS32x4 *a3);
 s32 func_020034b0(struct UnkS32x3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2, struct Unk020031ac *a3);
-s32 func_02003670(void *a0, void *a1, void *a2, void *a3);
+s32 func_02003670(Vec3 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2, struct UnkS32x4 *a3);
 s32 func_02003880(struct UnkS32x4 *a0, struct UnkS32x4 *a1);
 void func_02003a90(struct Unk020031ac *a0, struct UnkS32x4 *a1, struct Vec3 *a2);
 s32 func_02003be4(void *a0, struct UnkS32x3 *a1);

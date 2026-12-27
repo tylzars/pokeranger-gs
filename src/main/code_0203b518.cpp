@@ -169,8 +169,8 @@ void CEnvEffectEmitPrim::func_v8(u32 a1) {
     s32 v8;
     s32 v9;
     s32 v10;
-    struct UnkS32x3 spc;
-    struct UnkS32x3 sp0;
+    Vec3 spc;
+    Vec3 sp0;
 
     flag = 1;
     v1 = 0;
@@ -220,18 +220,18 @@ void CEnvEffectEmitPrim::func_v8(u32 a1) {
             mUnk_1a0 = mUnk_1a0 + mUnk_198;
             mUnk_1a4 = mUnk_1a4 + mUnk_19c;
             if (mUnk_ec == 1) {
-                spc.mUnk_00 = mUnk_198;
-                spc.mUnk_04 = mUnk_19c;
-                spc.mUnk_08 = 0;
-                sp0.mUnk_08 = 0;
-                sp0.mUnk_04 = 0;
-                sp0.mUnk_00 = 0;
-                v8 = VEC_Distance((const Vec3 *) &spc, (const Vec3 *) &sp0);
-                spc.mUnk_00 = mUnk_f0;
-                spc.mUnk_04 = mUnk_f4;
-                sp0.mUnk_00 = mUnk_1a0;
-                sp0.mUnk_04 = mUnk_1a4;
-                if (VEC_Distance((const Vec3 *) &spc, (const Vec3 *) &sp0) <= v8) {
+                spc.x = mUnk_198;
+                spc.y = mUnk_19c;
+                spc.z = 0;
+                sp0.z = 0;
+                sp0.y = 0;
+                sp0.x = 0;
+                v8 = VEC_Distance(&spc, &sp0);
+                spc.x = mUnk_f0;
+                spc.y = mUnk_f4;
+                sp0.x = mUnk_1a0;
+                sp0.y = mUnk_1a4;
+                if (VEC_Distance(&spc, &sp0) <= v8) {
                     mUnk_19c = 0;
                     mUnk_198 = 0;
                     mUnk_ec = 0;

@@ -163,7 +163,7 @@ s32 UnkStruct_020f80d0::func_ov002_020f83c4(struct Unk020031ac *a1, s32 a2, stru
             s32 v8 = (v4->mUnk_18 & 2) != 0;
             if (v8 != 0) {
                 s32 v9 = v4->mUnk_1c == 0 ? func_0200327c(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n)
-                                          : func_02003670(&b32, &v4->mUnk_08, &pt, &n);
+                                          : func_02003670(&b32, &v4->mUnk_08, &pt, (struct UnkS32x4 *) &n);
                 if (v9 != 0) {
                     hit = 1;
                     acc.mUnk_00 = acc.mUnk_00 + n.mUnk_00;
