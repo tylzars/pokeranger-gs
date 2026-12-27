@@ -8,7 +8,6 @@
 class IDrawableListener;
 class CActorDataManage;
 struct Unk01ff8050B;
-struct Unk020a1e78;
 class CWaterPlayerControl;
 
 // CWaterGauge.mFlags: the bar has the color of the gauge effect

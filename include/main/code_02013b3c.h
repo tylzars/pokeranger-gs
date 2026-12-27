@@ -30,7 +30,6 @@ struct AcfHeader;
 class COBJText;
 class CTextBase;
 struct LargeBmpMapObject;
-struct Unk020a1e78;
 
 class CMenuComponent;
 

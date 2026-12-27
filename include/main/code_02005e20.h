@@ -11,7 +11,6 @@
 
 class SoundSystem;
 struct TextBox;
-struct Unk0200747cB;
 struct Fonts;
 class CBGText;
 
@@ -69,9 +68,9 @@ public:
 struct TextPrinter {
     void InsertNpcNameText();
     void BreakColumn();
-    void PrintChar(struct Unk0200747cB *textCanvas, s32 left, s32 top, s32 color, const s8 *text, s32 charIndex,
+    void PrintChar(struct TextCanvas *textCanvas, s32 left, s32 top, s32 color, const s8 *text, s32 charIndex,
                    s32 centered);
-    u8 *GetChar(struct Unk0200747cB *textCanvas, const s8 *str, s32 target);
+    u8 *GetChar(struct TextCanvas *textCanvas, const s8 *str, s32 target);
     void SetInsertId(s32 slot, s32 insertId);
     s32 GetInsertId(s32 slot);
     /* 00 */ u8 *mText;
@@ -86,18 +85,11 @@ struct TextPrinter {
     /* 24 */ s32 mInsertIds[4];
 };
 
-struct Unk0200747cB {
-    /* 0 */ NNSG2dCharCanvas *mUnk_00;
-    /* 4 */ NNSG2dFont *mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct TextBox {
     ~TextBox() {}
 
     /* 00 */ NNSG2dCharCanvas mCharCanvas;
-    /* 18 */ struct Unk0200747cB mTextCanvas;
+    /* 18 */ struct TextCanvas mTextCanvas;
     /* 28 */ s32 mX;
     /* 2c */ s32 mY;
     /* 30 */ s32 mWidth;

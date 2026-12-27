@@ -12,7 +12,6 @@ struct ObjFiles;
 
 struct Unk01ff8050B;
 struct CG2DCell;
-struct Unk0200b300D;
 
 struct OamBuffer;
 
@@ -45,7 +44,7 @@ struct CG2DCell {
     /* 1c */ s32 mAnimActive;
     /* 20 */ u8 pad_20[0x8];
     /* 28 */ s32 mAnimPlayMode;
-    /* 2c */ struct Unk0200b300D *mAnimSequence;
+    /* 2c */ struct NNSG2dAnimSequenceData *mAnimSequence;
     /* 30 */ u8 pad_30[0x20];
     /* 50 */ s32 mAnimScaleX;
     /* 54 */ s32 mAnimScaleY;
@@ -64,11 +63,6 @@ struct CG2DCell {
     /* 7c */ s32 mPaletteNumber;
     /* 80 */ s32 mPriority;
     /* 84 */ BOOL mIsBlended;
-};
-
-struct Unk0200b300D {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mAnimType;
 };
 
 class CNCERFile : public CBinaryFile {

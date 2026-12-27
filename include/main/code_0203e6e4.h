@@ -43,7 +43,6 @@ struct Camera;
 struct ActorData;
 struct ObjFiles;
 struct CommuChunkTransfer;
-struct Unk020a1e78;
 class CActor;
 class CCommuDataManager;
 class CCommuDataManager;

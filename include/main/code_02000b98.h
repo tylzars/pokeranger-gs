@@ -6,8 +6,6 @@
 #include "code_02079c48.h"
 
 struct Unk01ff8050B;
-struct Unk02000e68;
-struct Unk020a1e78;
 struct GameSystemSetup;
 class CHeap;
 class CPadKey;
@@ -81,11 +79,6 @@ struct Unk01ff8050B {
     /* 100 */ s32 (*mUnk_100)(...);
 };
 
-struct Unk02000e68 {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ struct Unk02000e68 *mUnk_1c;
-};
-
 class CPadKey {
 public:
     void Init();
@@ -109,60 +102,6 @@ public:
     /* 0d */ u8 mRepeatInterval;
     /* 0e */ u8 pad_0e[0x2];
     /* 10 */ u16 mRepeatTimers[0x10];
-};
-
-struct Unk020a1e78 {
-    /* 000 */ s32 (*mUnk_00)(...);
-    /* 004 */ s32 (*mUnk_04)(...);
-    /* 008 */ s32 (*mUnk_08)(...);
-    /* 00c */ s32 (*mUnk_0c)(...);
-    /* 010 */ s32 (*mUnk_10)(...);
-    /* 014 */ s32 (*mUnk_14)(...);
-    /* 018 */ s32 (*mUnk_18)(...);
-    /* 01c */ s32 (*mUnk_1c)(...);
-    /* 020 */ u8 pad_20[0x4];
-    /* 024 */ s32 (*mUnk_24)(...);
-    /* 028 */ s32 (*mUnk_28)(...);
-    /* 02c */ s32 (*mUnk_2c)(...);
-    /* 030 */ s32 (*mUnk_30)(...);
-    /* 034 */ s32 (*mUnk_34)(...);
-    /* 038 */ s32 (*mUnk_38)(...);
-    /* 03c */ s32 (*mUnk_3c)(...);
-    /* 040 */ s32 (*mUnk_40)(...);
-    /* 044 */ s32 (*mUnk_44)(...);
-    /* 048 */ u8 pad_48[0x4];
-    /* 04c */ s32 (*mUnk_4c)(...);
-    /* 050 */ s32 (*mUnk_50)(...);
-    /* 054 */ u8 pad_54[0x4];
-    /* 058 */ s32 (*mUnk_58)(...);
-    /* 05c */ s32 (*mUnk_5c)(...);
-    /* 060 */ s32 (*mUnk_60)(...);
-    /* 064 */ s32 (*mUnk_64)(...);
-    /* 068 */ s32 (*mUnk_68)(...);
-    /* 06c */ s32 (*mUnk_6c)(...);
-    /* 070 */ u8 pad_70[0x8];
-    /* 078 */ s32 (*mUnk_78)(...);
-    /* 07c */ u8 pad_7c[0x10];
-    /* 08c */ s32 (*mUnk_8c)(...);
-    /* 090 */ s32 (*mUnk_90)(...);
-    /* 094 */ u8 pad_94[0x2c];
-    /* 0c0 */ s32 (*mUnk_c0)(...);
-    /* 0c4 */ s32 (*mUnk_c4)(...);
-    /* 0c8 */ s32 (*mUnk_c8)(...);
-    /* 0cc */ s32 (*mUnk_cc)(...);
-    /* 0d0 */ s32 (*mUnk_d0)(...);
-    /* 0d4 */ s32 (*mUnk_d4)(...);
-    /* 0d8 */ u8 pad_d8[0x4];
-    /* 0dc */ s32 (*mUnk_dc)(...);
-    /* 0e0 */ s32 (*mUnk_e0)(...);
-    /* 0e4 */ u8 pad_e4[0x4];
-    /* 0e8 */ s32 (*mUnk_e8)(...);
-    /* 0ec */ s32 (*mUnk_ec)(...);
-    /* 0f0 */ u8 pad_f0[0x4];
-    /* 0f4 */ s32 (*mUnk_f4)(...);
-    /* 0f8 */ u8 pad_f8[0x4];
-    /* 0fc */ s32 (*mUnk_fc)(...);
-    /* 100 */ s32 (*mUnk_100)(...);
 };
 
 struct GameSystemParams {

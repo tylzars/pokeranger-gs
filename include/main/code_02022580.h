@@ -22,7 +22,6 @@ class IDrawableListener;
 class ScreenFaders;
 struct Unk01ff8050B;
 struct ScriptBlock;
-struct Unk02022610;
 struct EnvEffectModelRow;
 struct EnvEffectParamFile;
 struct EnvEffectMaterial;
@@ -52,7 +51,6 @@ struct CPokemonSkillScriptManage;
 struct PokemonSkillScriptSlot;
 struct PokemonSkillData;
 struct PokemonSkillEffectData;
-struct Unk020b61a4;
 struct BackupScript;
 class CEnvEffMassPrimBase;
 class CPokemonSkill;
@@ -159,11 +157,6 @@ struct EnvEffectModelFile {
     /* 08 */ s32 mEntryCount;
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ struct EnvEffectModelRow mRows[1];
-};
-
-struct Unk020b61a4 {
-    /* 00 */ u8 pad_00[0x54];
-    /* 54 */ s32 mUnk_54;
 };
 
 class EnvEffectParamsBase {
@@ -636,7 +629,6 @@ public:
     /* 0c */ CCsv2BinData mFile;
 };
 
-extern struct Unk020b61a4 data_020b61a4;
 extern BackupScript gBackupScript;
 
 extern EnvEffectManage gEnvEffectManage;

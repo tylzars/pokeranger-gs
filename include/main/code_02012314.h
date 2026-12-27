@@ -23,10 +23,8 @@ struct ActorIterator {
     /* 04 */ s32 mIndex;
 };
 struct Unk01ff8050B;
-struct Unk02012764Z;
 class CFieldPartyNpc;
 class CSkyEnvEffectManage;
 
-struct Unk02012764Z **func_02012764(struct Unk02012764Z **a0);
 s32 FindActorIndex(CActorManage *manager, CActorEffect *actor);
 BOOL IsActorDataUsed(CActorManage *manager, void *data);

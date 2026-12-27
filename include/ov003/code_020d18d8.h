@@ -35,7 +35,6 @@ void LoadCaptureSkillVram(struct CaptureSkillVram *vram, CPokemonSkill *skill);
 struct Unk01ff8050B;
 struct CG2DCell;
 struct ActorData;
-struct Unk020a1e78;
 class CPokemonSkill;
 class CCaptureContext;
 struct CapturePichuSupportControl;
@@ -133,11 +132,9 @@ s32 GetPlayerCommandId(s32 playerIndex);
 class IDrawableListener;
 class CCaptureContext;
 struct Unk01ff8050B;
-struct Unk020a1e78;
 class CCaptureDeltaChargePoint;
 class CCaptureCircle;
 class CCaptureDeltaLine;
-struct Unkov003_020d32dcZ;
 struct LineSegment;
 struct ActorDataView;
 struct CapturePokemonSkillManage;
@@ -192,13 +189,6 @@ public:
     /* 20 */ s32 mCos;
     /* 24 */ BOOL mIsClosed;
     /* 28 */ struct ActorDataView *mActorData;
-};
-
-struct Unkov003_020d32dcZ {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)(...);
-    /* 18 */ s32 (*mUnk_18)(...);
-    /* 1c */ s32 (*mUnk_1c)(...);
 };
 
 extern CCaptureBG gCaptureBG;

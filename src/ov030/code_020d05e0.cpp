@@ -57,17 +57,17 @@ void CSignMemoContext::UpdateAfterDraw() {
 }
 
 void CSignMemoContext::SetupCaptureOamsOtherTwin() {
-    struct Unk020aa7d4 *oams;
+    GXOamAttr *oams;
     s32 oamIndex = 0;
     s32 y, x;
 
-    oams = (struct Unk020aa7d4 *) &gScreenOamBuffers[1];
+    oams = gScreenOamBuffers[1].mOam;
 
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
     for (y = 0; y < 192; y += 64) {
         for (x = 0; x < 256; x += 64, oamIndex++) {
-            oams[oamIndex].mUnk_00 = (y & 0xff) | 0xc0000c00 | ((x & 0x1ff) << 16);
-            oams[oamIndex].mUnk_04 = ((y / 8) * 32 + x / 8) | 0xf000;
+            oams[oamIndex].mAttr01 = (y & 0xff) | 0xc0000c00 | ((x & 0x1ff) << 16);
+            oams[oamIndex].mAttrs[2] = ((y / 8) * 32 + x / 8) | 0xf000;
         }
     }
 }

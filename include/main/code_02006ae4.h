@@ -14,7 +14,6 @@ class COBJText;
 struct ObjTextBox;
 struct ObjWidthTable;
 struct TextPrinter;
-struct Unk0200747cB;
 
 // The OBJ entries of one COBJText box.
 struct ObjTextBox {
@@ -42,7 +41,7 @@ void **func_02006d08(void **a0);
 void InitObjTextBox(COBJText *objText, s32 index, s32 screen, s32 oam, s32 width, s32 height, s32 x, s32 y,
                     s32 charIndex, s32 charSpacing, s32 lineSpacing, s32 paletteIndex, s32 fontId, s32 clearColor,
                     s32 mappingMode);
-void PrintHorizontalText(struct TextPrinter *printer, struct Unk0200747cB *textCanvas, s32 width, s32 left, s32 top,
+void PrintHorizontalText(struct TextPrinter *printer, struct TextCanvas *textCanvas, s32 width, s32 left, s32 top,
                          s32 color, u8 *text, s32 centered);
 void BreakTextLine(struct TextPrinter *printer);
 void BreakTwoTextLines(struct TextPrinter *printer);

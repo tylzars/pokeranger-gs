@@ -141,10 +141,10 @@ static inline void SetBoxOrigin(struct TextBox *box, s32 x, s32 y) {
 }
 
 static inline void SetTextCanvas(struct TextBox *box, NNSG2dFont *font, s32 first, s32 second) {
-    box->mTextCanvas.mUnk_00 = &box->mCharCanvas;
-    box->mTextCanvas.mUnk_04 = font;
-    box->mTextCanvas.mUnk_08 = first;
-    box->mTextCanvas.mUnk_0c = second;
+    box->mTextCanvas.mCharCanvas = &box->mCharCanvas;
+    box->mTextCanvas.mFont = font;
+    box->mTextCanvas.mCharSpacing = first;
+    box->mTextCanvas.mLineSpacing = second;
 }
 
 void CBGText::InitBox(s32 index, s32 width, s32 height, s32 x, s32 y, s32 charNo, s32 charSpacing, s32 lineSpacing,

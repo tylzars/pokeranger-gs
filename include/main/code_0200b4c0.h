@@ -11,9 +11,7 @@
 struct OamAffineEntry;
 struct OamBuffer;
 struct CG2DCell;
-struct Unk0200beb4;
 struct Unk020a2310;
-struct Unk020aa7d4;
 struct TexturePool;
 struct Unk0200bb78;
 
@@ -26,18 +24,6 @@ struct OamAffineEntry {
     /* 16 */ s16 mElement2;
     /* 18 */ u8 pad_18[0x6];
     /* 1e */ s16 mElement3;
-};
-
-struct Unk0200beb4 {
-    void TransferToVram(void *data, s32 size, s32 offset);
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ s32 mVramKey;
-};
-
-struct Unk020aa7d4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 pad_06[0x2];
 };
 
 struct TexVramManagerWork;
@@ -85,6 +71,7 @@ class CTextureVramBlock : public CTextureBase {
 public:
     CTextureVramBlock() : mBlockSize(0) {}
     void SetSize(s32 size, s32 b);
+    void TransferToVram(void *data, s32 size, s32 offset);
     virtual ~CTextureVramBlock() {}
     virtual void SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 a4);
     virtual s32 GetSize() {

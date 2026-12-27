@@ -8,7 +8,6 @@
 #include "code_022759ec.h"
 #include "code_02275a28.h"
 
-struct Unk02000e68;
 struct WCMWork;
 struct SOCConfig;
 struct DWCNetcheckParam;
@@ -38,7 +37,7 @@ void DWCi_AC_FreeAll(void);
 s32 func_ov004_0226c040(void *a0);
 s32 UpdateInetConnect(struct InetConnect *work);
 void *AllocDwcMemory(s32 name, s32 size, s32 align);
-void FreeDwcMemory(s32 a0, struct Unk02000e68 *a1);
+void FreeDwcMemory(s32 a0, void *a1);
 void RunMainLoopWithBuffer(struct InetConnect *a0);
 s32 GetMainLoopLanguageIndex(void);
 

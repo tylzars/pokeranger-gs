@@ -77,14 +77,14 @@ struct PlttVramManagerWork {
     /* 200 */ s32 mWorkSize;
 };
 
-struct Unk02013568Y;
+class CTextureVramBlock;
 
 // A command list together with its buffer.
 struct CommandListBuffer : public CommandListWriter {
     void InitWriter();
     void Finish();
     void Send(s32 startWord);
-    void SetTextureAddresses(struct Unk02013568Y *textureBlock, class CCellData *cell, s32 omitsPalette);
+    void SetTextureAddresses(CTextureVramBlock *textureBlock, class CCellData *cell, s32 omitsPalette);
     /* 14 */ u32 *mBuffer;
     /* 18 */ s32 mBufferSize;
     /* 1c */ s32 mListSize;

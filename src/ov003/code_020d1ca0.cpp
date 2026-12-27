@@ -879,7 +879,6 @@ void CCaptureContext::Draw() {
 void CCaptureContext::NopAfterDraw() {}
 
 void CCaptureContext::DrawUpper() {
-    struct Unkov003_020d32dcZ **v1;
 
     if (IsSinglePlay() == 0) {
         return;

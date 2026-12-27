@@ -98,9 +98,9 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
         mDrawnOamCount = oamCount;
         tileCount = 0;
         for (i = 0; i < oamCount; i++, oam++) {
-            switch (oam->mUnk_00_14) {
+            switch (oam->mShape) {
                 case 0:
-                    switch (oam->mUnk_00_30) {
+                    switch (oam->mSize) {
                         case 0:
                             tileCount += 1;
                             break;
@@ -117,7 +117,7 @@ s32 CG2DCell::DrawTransformedOams(s32 vramMode, struct OamBuffer *buffer, s32 oa
                     break;
                 case 1:
                 case 2:
-                    switch (oam->mUnk_00_30) {
+                    switch (oam->mSize) {
                         case 0:
                             tileCount += 2;
                             break;

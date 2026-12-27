@@ -15,7 +15,6 @@ struct Unk01ff8050B;
 struct ActorData;
 struct NumberActors;
 struct CaptureComboCounter;
-struct Unk020a1e78;
 class CCapturePlayer;
 class CCaptureStylerLine;
 class CCaptureCircle;

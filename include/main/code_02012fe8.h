@@ -12,18 +12,10 @@ struct CommandListBuffer;
 #include "code_0206a700.h"
 #include "code_02072fbc.h"
 
-struct Unk0200beb4;
 struct Vec2;
-struct Unk02013568Y;
-struct Unk020136c4;
 
 s32 BuildCellCommandList(struct NNSG2dCellDataWithBR *cell, CTextureBase *texture, struct TexturePalette *palette,
                          struct CommandListBuffer *list, BOOL usesCharTransfers, s32 *oamStartWord);
-
-struct Unk02013568Y {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 mVramKey;
-};
 
 #include "fx_sincos.h"
 

@@ -128,9 +128,9 @@ s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 
             if (made > 0) {
                 charOam = cellOams;
                 do {
-                    charAttr = charOam->mUnk_04;
+                    charAttr = charOam->mAttr2;
                     charLoop++;
-                    charOam->mUnk_04 =
+                    charOam->mAttr2 =
                         (charAttr & ~0x3ff) |
                         ((u32) (charAttr << 0x16) >> 0x16) + (charOffset >> charShift) & (0xfffffc00 >> 0x16);
                     charOam++;
@@ -150,9 +150,9 @@ s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 
             if (made > 0) {
                 paletteOam = cellOams;
                 do {
-                    paletteAttr = paletteOam->mUnk_04;
+                    paletteAttr = paletteOam->mAttr2;
                     paletteLoop++;
-                    paletteOam->mUnk_04 =
+                    paletteOam->mAttr2 =
                         (paletteAttr & ~0xf000) | (u16) (paletteAdd + ((u32) (paletteAttr << 0x10) >> 0x1c) << 0xc);
                     paletteOam++;
                 } while (paletteLoop < made);
@@ -165,7 +165,7 @@ s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 
                 priorityBits = priority;
                 do {
                     priorityLoop++;
-                    priorityOam->mUnk_04 = (priorityOam->mUnk_04 & ~0xc00) | ((priorityBits << 0x1e) >> 0x14);
+                    priorityOam->mAttr2 = (priorityOam->mAttr2 & ~0xc00) | ((priorityBits << 0x1e) >> 0x14);
                     priorityOam++;
                 } while (priorityLoop < made);
             }
@@ -175,7 +175,7 @@ s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 
             if (made > 0) {
                 do {
                     modeLoop++;
-                    cellOams->mUnk_00 = (cellOams->mUnk_00 & ~0xc00) | 0x400;
+                    cellOams->mAttr01 = (cellOams->mAttr01 & ~0xc00) | 0x400;
                     cellOams++;
                 } while (modeLoop < made);
             }
@@ -225,9 +225,9 @@ s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams
             if (made > 0) {
                 charOam = cellOams;
                 do {
-                    charAttr = charOam->mUnk_04;
+                    charAttr = charOam->mAttr2;
                     charLoop++;
-                    charOam->mUnk_04 =
+                    charOam->mAttr2 =
                         (charAttr & ~0x3ff) |
                         ((u32) (charAttr << 0x16) >> 0x16) + (charOffset >> charShift) & (0xfffffc00 >> 0x16);
                     charOam++;
@@ -247,9 +247,9 @@ s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams
             if (made > 0) {
                 paletteOam = cellOams;
                 do {
-                    paletteAttr = paletteOam->mUnk_04;
+                    paletteAttr = paletteOam->mAttr2;
                     paletteLoop++;
-                    paletteOam->mUnk_04 =
+                    paletteOam->mAttr2 =
                         (paletteAttr & ~0xf000) | (u16) (paletteAdd + ((u32) (paletteAttr << 0x10) >> 0x1c) << 0xc);
                     paletteOam++;
                 } while (paletteLoop < made);
@@ -262,7 +262,7 @@ s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams
                 priorityBits = priority;
                 do {
                     priorityLoop++;
-                    priorityOam->mUnk_04 = (priorityOam->mUnk_04 & ~0xc00) | ((priorityBits << 0x1e) >> 0x14);
+                    priorityOam->mAttr2 = (priorityOam->mAttr2 & ~0xc00) | ((priorityBits << 0x1e) >> 0x14);
                     priorityOam++;
                 } while (priorityLoop < made);
             }
@@ -272,7 +272,7 @@ s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams
             if (made > 0) {
                 do {
                     modeLoop++;
-                    cellOams->mUnk_00 = (cellOams->mUnk_00 & ~0xc00) | 0x400;
+                    cellOams->mAttr01 = (cellOams->mAttr01 & ~0xc00) | 0x400;
                     cellOams++;
                 } while (modeLoop < made);
             }
@@ -302,11 +302,11 @@ BOOL RemapOamCharNames(s32 mappingMode, s32 objCharMode, GXOamAttr *oams, s32 oa
             shiftDiff = vramShift - mappingMode;
             if (shiftDiff > 0) {
                 for (s32 i = 0; i < oamCount; i++) {
-                    oams[i].mUnk_04_0 >>= shiftDiff;
+                    oams[i].mCharName >>= shiftDiff;
                 }
             } else {
                 for (s32 i = 0; i < oamCount; i++) {
-                    oams[i].mUnk_04_0 <<= -shiftDiff;
+                    oams[i].mCharName <<= -shiftDiff;
                 }
             }
         }
@@ -397,10 +397,10 @@ s32 CG2DCell::DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLi
         i = 0;
         if (made > 0) {
             do {
-                v9 = oam->mUnk_00;
-                switch (oam->mUnk_00_14) {
+                v9 = oam->mAttr01;
+                switch (oam->mShape) {
                     case 0:
-                        switch (oam->mUnk_00_30) {
+                        switch (oam->mSize) {
                             case 0:
                                 tileCount++;
                                 break;
@@ -417,7 +417,7 @@ s32 CG2DCell::DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLi
                         break;
                     case 1:
                     case 2:
-                        switch (oam->mUnk_00_30) {
+                        switch (oam->mSize) {
                             case 0:
                                 tileCount += 2;
                                 break;

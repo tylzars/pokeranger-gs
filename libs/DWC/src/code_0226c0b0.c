@@ -64,7 +64,7 @@ void *AllocDwcMemory(s32 name, s32 size, s32 align) {
     return v2;
 }
 
-void FreeDwcMemory(s32 a0, struct Unk02000e68 *a1) {
+void FreeDwcMemory(s32 a0, void *a1) {
     _ZN5CHeap4FreeEPv(&data_ov004_022b32b8, a1);
 }
 

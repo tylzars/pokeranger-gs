@@ -12,7 +12,6 @@ class CFieldContext;
 struct FieldManageCapacities;
 struct Unk01ff8050B;
 struct Unk0200bb78;
-struct Unk020a1e78;
 struct SkyCamera;
 class CDoubleDigitCounter;
 struct CFieldActorManage;

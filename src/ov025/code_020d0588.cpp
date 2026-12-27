@@ -133,18 +133,18 @@ void CDoubleScreenContext::UpdateAfterDraw() {
 }
 
 void SetupCaptureOamsTwin(void) {
-    struct Unk020aa7d4 *entries;
+    GXOamAttr *entries;
     s32 count;
     s32 y;
     s32 x;
 
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x60 | 0x20;
-    entries = (Unk020aa7d4 *) &gScreenOamBuffers[1];
+    entries = gScreenOamBuffers[1].mOam;
     count = 0;
     for (y = 0; y < 0xc0; y += 0x40) {
         for (x = 0; x < 0x100; x += 0x40, count++) {
-            entries[count].mUnk_00 = 0xc0000c00 | (y & 0xff) | ((x & 0x1ff) << 16);
-            entries[count].mUnk_04 = (x / 8 + y / 8 * 32) | 0xf000;
+            entries[count].mAttr01 = 0xc0000c00 | (y & 0xff) | ((x & 0x1ff) << 16);
+            entries[count].mAttrs[2] = (x / 8 + y / 8 * 32) | 0xf000;
         }
     }
 }

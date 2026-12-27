@@ -184,7 +184,6 @@ s32 CFieldTargetObjectTreasureBox::OpenByMatchingFieldMove(s32 playerIndex) {
 }
 
 void CFieldTargetObjectTreasureBox::StartTreasureEffect(s32 playerIndex) {
-    struct Unkov002_020f4670 *v4;
     CFieldTargetObjectManage *manage;
     CFieldContext *context;
     CCommuDataManager *commuData;

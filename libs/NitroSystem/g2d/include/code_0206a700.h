@@ -10,19 +10,19 @@ typedef struct GXOamAttr {
         u16 mAttrs[4];
         struct {
             union {
-                u32 mUnk_00;
+                u32 mAttr01;
                 struct {
-                    u32 mUnk_00_0 : 14;
-                    u32 mUnk_00_14 : 2;
-                    u32 mUnk_00_16 : 14;
-                    u32 mUnk_00_30 : 2;
+                    u32 mPositionYAndModes : 14;
+                    u32 mShape : 2;
+                    u32 mPositionXAndFlip : 14;
+                    u32 mSize : 2;
                 };
             };
             union {
-                s32 mUnk_04;
+                s32 mAttr2;
                 struct {
-                    u32 mUnk_04_0 : 10;
-                    u32 mUnk_04_10 : 22;
+                    u32 mCharName : 10;
+                    u32 mPriorityAndPalette : 22;
                 };
             };
         };
@@ -34,7 +34,7 @@ extern "C" {
 #endif
 
 u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDataWithBR *pCell, const MtxFx22 *pMtxSR,
-                  const s32 *pBaseTrans, u16 affineIndex, BOOL bDoubleAffine);
+                          const s32 *pBaseTrans, u16 affineIndex, BOOL bDoubleAffine);
 
 #ifdef __cplusplus
 }

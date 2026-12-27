@@ -11,7 +11,6 @@
 class CFieldCompanionState;
 #include "main/code_0200c14c.h"
 
-struct Unk0200fbcc;
 class CActorDLCell;
 struct Unk01ff8050B;
 struct AcfHeader;
@@ -63,6 +62,7 @@ public:
     virtual void Draw(class IDrawableListener *listener, s32 ownAttr) = 0;
     virtual void SetTextureAddress(class CTextureVramBlock *texture) = 0;
     CCellData *SetCharTransfers(u16 *transfers);
+    BOOL TransferChars(CTextureBase *texture, CTextureVramBlock *block);
 
     /* 04 */ u32 mOamCount;
     /* 08 */ u16 *mCharTransfers;
@@ -104,7 +104,7 @@ public:
     /* 34 */ BOOL mOmitsPalette;
 };
 
-s32 CreateG2dCells(struct Unk0200fbcc *actorData, struct AcfHeader **archive, struct ActorFileHeader *header,
+s32 CreateG2dCells(struct ActorData *actorData, struct AcfHeader **archive, struct ActorFileHeader *header,
                    s32 cellArray, s32 kindMask, s32 loadFlags, s32 *charsSlots, s32 *bankSlots,
                    CActorG2dCell *cellBuffer, s32 a9);
 struct ActorData *CreateActorData(NNSG2dBinaryFileHeader *file, s32 fileId, s32 kindMask, s32 loadFlags, s32 buffer,

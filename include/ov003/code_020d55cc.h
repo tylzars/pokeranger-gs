@@ -8,7 +8,6 @@ struct ObjFiles;
 #include "main/code_02060000.h"
 
 class CCaptureContext;
-struct Unk020a1e78;
 struct LoadedMessageFile;
 class CActor;
 

@@ -7,11 +7,6 @@
 
 struct Vec2;
 
-struct UnkStruct_0210b5bcB {
-    /* 000 */ CFieldCompanionState mUnk_00;
-    /* 134 */ u8 pad_134[0x4];
-};
-
 class CCommuPlayer : public CFieldPlayer {
 public:
     CCommuPlayer();
@@ -44,7 +39,8 @@ public:
     /* 8a8 */ u16 mLastFacingAngle;
     /* 8aa */ u8 mAid;
     /* 8ac */ CFieldPokemon mUnk_8ac;
-    /* 1110 */ struct UnkStruct_0210b5bcB mUnk_1110;
+    /* 1110 */ CFieldCompanionState mCompanion;
+    /* 1244 */ u8 pad_1244[0x4];
     /* 1248 */ CCommuTextPrimitive mTextPrimitive;
     /* 2350 */ u8 pad_2350[0x1c];
 };

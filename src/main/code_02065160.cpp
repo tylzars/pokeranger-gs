@@ -103,15 +103,15 @@ s32 FindFunctionCode(struct ScriptBlock *block, const s8 *name) {
 }
 
 void RelocateScriptBlock(s32 data, s32 unused, s32 extra, s32 secondExtra) {
-    struct UnkS32x5 *scriptBlock;
+    struct ScriptBlock *scriptBlock;
     s32 headerSize;
-    u32 function;
+    struct ScriptFunction *function;
 
-    scriptBlock = (struct UnkS32x5 *) data;
+    scriptBlock = (struct ScriptBlock *) data;
     if (data == 0) {
         return;
     }
-    headerSize = scriptBlock->mUnk_00;
+    headerSize = (s32) scriptBlock->mHeaderEnd;
     if (headerSize == 0x20000000) {
         PrintLine((s32) "fsc:script endian error\n", headerSize, extra, secondExtra);
         return;
@@ -120,19 +120,19 @@ void RelocateScriptBlock(s32 data, s32 unused, s32 extra, s32 secondExtra) {
         PrintLine((s32) "fsc:script block header error\n", headerSize, extra, secondExtra);
         return;
     }
-    scriptBlock->mUnk_00 = headerSize + data;
-    scriptBlock->mUnk_04 += data;
-    scriptBlock->mUnk_08 += data;
-    scriptBlock->mUnk_0c += data;
-    scriptBlock->mUnk_10 = 0;
-    function = scriptBlock->mUnk_04;
-    if (function >= scriptBlock->mUnk_08) {
+    scriptBlock->mHeaderEnd = (struct ScriptBlock *) (headerSize + data);
+    scriptBlock->mFunctions = (struct ScriptFunction *) ((s32) scriptBlock->mFunctions + data);
+    scriptBlock->mImports = (struct ScriptImport *) ((s32) scriptBlock->mImports + data);
+    scriptBlock->mData += data;
+    scriptBlock->mNext = NULL;
+    function = scriptBlock->mFunctions;
+    if (function >= (struct ScriptFunction *) scriptBlock->mImports) {
         return;
     }
     do {
-        ((struct Unk0206588cB *) function)->mCode = data + (((struct Unk0206588cB *) function)->mCode << 2);
-        function += sizeof(struct Unk0206588cB);
-    } while (function < scriptBlock->mUnk_08);
+        function->mCode = data + (function->mCode << 2);
+        function++;
+    } while (function < (struct ScriptFunction *) scriptBlock->mImports);
 }
 
 s32 SetSyscallPage(s32 page, void *table) {

@@ -421,9 +421,7 @@ s32 CFieldMenuScene::Update() {
 
 class ScreenFaders;
 
-struct Unk02022610;
 void SetMinBrightness(ScreenFaders *a0, s32 a1);
-s32 IsFading(Unk02022610 *a0, s32 a1);
 
 void CFieldMenuScene::Draw() {
     mMenuManager.Draw();

@@ -9,16 +9,6 @@
 
 struct ActorData;
 
-class Unk0201fd68 {
-public:
-    virtual ~Unk0201fd68();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v6(s32 a1);
-};
-
 struct SignMarker {
     void SetAnim(s32 anim) {
         mMarkerAnim = anim;

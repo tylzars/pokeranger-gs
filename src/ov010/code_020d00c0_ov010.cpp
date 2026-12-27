@@ -344,9 +344,6 @@ void CMapScene::LoadResource() {
     gScreenFaders.StartFadeIn(1, 30, 1);
 }
 
-struct Unk02022610;
-s32 IsFading(Unk02022610 *a0, s32 a1);
-
 void CMapScene::ReleaseResource() {
     mMenuManager.Release();
     gMessageFiles.UnloadAll();

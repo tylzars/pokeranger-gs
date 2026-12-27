@@ -39,36 +39,19 @@
 #include "main/code_02010d78.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
-struct Unk0200fbcc {
-    /* 00 */ u8 pad_00[0x24];
-    /* 24 */ struct Unk0200fbccF *mCellBanks;
-    /* 28 */ u8 pad_28[0x8];
-    /* 30 */ s32 mOwnsMemory;
-    /* 34 */ u8 pad_34[0x4];
-    /* 38 */ CActorG2dCell *mCellBuffer;
-};
-
-struct Unk0200fbccF {
-    /* 00 */ s32 mCharsIndex;
-    /* 04 */ s32 mCellCount;
-    /* 08 */ s32 mCells;
-    /* 0c */ s32 mPlainCells;
-    /* 10 */ u8 pad_10[0x4];
-};
-
-static inline void InitG2dCellBank(struct Unk0200fbccF *bank, s32 charsIndex, s32 cellCount, s32 cells,
+static inline void InitG2dCellBank(struct ActorCellBank *bank, s32 charsIndex, s32 cellCount, s32 cells,
                                    BOOL hasPlainCells) {
     bank->mCharsIndex = charsIndex;
     bank->mCellCount = cellCount;
-    bank->mCells = cells;
+    bank->mCells = (CActorDLCell **) cells;
     if (hasPlainCells) {
-        bank->mPlainCells = bank->mCells + (cellCount << 2);
+        bank->mPlainCells = bank->mCells + cellCount;
     } else {
         bank->mPlainCells = 0;
     }
 }
 
-s32 CreateG2dCells(struct Unk0200fbcc *actorData, struct AcfHeader **archive, struct ActorFileHeader *header,
+s32 CreateG2dCells(struct ActorData *actorData, struct AcfHeader **archive, struct ActorFileHeader *header,
                    s32 cellArray, s32 kindMask, s32 loadFlags, s32 *charsSlots, s32 *bankSlots,
                    CActorG2dCell *cellBuffer, s32 a9) {
     struct ActorCellBankInfo *entries = header->mCellBankInfos;
@@ -81,13 +64,13 @@ s32 CreateG2dCells(struct Unk0200fbcc *actorData, struct AcfHeader **archive, st
         }
     }
     if (cellBuffer) {
-        actorData->mCellBuffer = cellBuffer;
+        actorData->mCellBuffer = (s32) cellBuffer;
     } else {
-        actorData->mCellBuffer = (CActorG2dCell *) AllocMemory(size, 4);
+        actorData->mCellBuffer = (s32) AllocMemory(size, 4);
         actorData->mOwnsMemory |= 1;
     }
     s32 n = 0;
-    CActorG2dCell *cells = actorData->mCellBuffer;
+    CActorG2dCell *cells = (CActorG2dCell *) actorData->mCellBuffer;
     for (unsigned long i = 0; i < header->mCellBankCount; i++) {
         bankSlots[i] = -1;
         if (kindMask & entries[i].mKindMask) {
@@ -96,7 +79,7 @@ s32 CreateG2dCells(struct Unk0200fbcc *actorData, struct AcfHeader **archive, st
             s32 *data = (s32 *) FindAcfFileData(archive, base + (s32) i);
             if (data != NULL) {
                 u16 *bank;
-                ((struct ActorData *) actorData)->Uncompress(data, (struct Unk0200bb78 **) cells);
+                actorData->Uncompress(data, (struct Unk0200bb78 **) cells);
                 UnpackCellBankFile(cells, (NNSG2dCellDataBank **) &bank);
                 InitG2dCellBank(&actorData->mCellBanks[n], charsSlots[entries[n].mCharsIndex], *bank, cellArray,
                                 (loadFlags & 0x40) != 0);

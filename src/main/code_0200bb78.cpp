@@ -172,6 +172,6 @@ void CTextureVramBlock::SetupVram(struct TexVramManagerWork *work, s32 useTransf
     mOwnsVram = TRUE;
 }
 
-void Unk0200beb4::TransferToVram(void *data, s32 size, s32 offset) {
+void CTextureVramBlock::TransferToVram(void *data, s32 size, s32 offset) {
     NNS_GfdRegisterNewVramTransferTask(0, offset + ((u16) mVramKey << 3), data, size);
 }

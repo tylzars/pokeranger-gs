@@ -23,20 +23,20 @@ void TextPrinter::InsertNpcNameText() {
     mIsInserting = TRUE;
 }
 
-void PrintVerticalText(struct TextPrinter *printer, struct Unk0200747cB *textCanvas, s32 height, s32 left, s32 top,
+void PrintVerticalText(struct TextPrinter *printer, struct TextCanvas *textCanvas, s32 height, s32 left, s32 top,
                        s32 color, u8 *text, s32 centered) {
     s32 charSpacing;
     NNSG2dFont *font;
     SplitCharFunc *splitChar;
     s32 code;
 
-    charSpacing = textCanvas->mUnk_08;
+    charSpacing = textCanvas->mCharSpacing;
     printer->mColor = color;
     printer->mText = text;
-    printer->mLineHeight = textCanvas->mUnk_0c + textCanvas->mUnk_04->mPRes->mLinefeed;
+    printer->mLineHeight = textCanvas->mLineSpacing + textCanvas->mFont->mPRes->mLinefeed;
     printer->mStartX = left;
     printer->mStartY = top;
-    font = textCanvas->mUnk_04;
+    font = textCanvas->mFont;
     splitChar = font->mCbCharSpliter;
     printer->mPenX = printer->mStartX;
     printer->mPenY = printer->mStartY;
@@ -51,7 +51,7 @@ void PrintVerticalText(struct TextPrinter *printer, struct Unk0200747cB *textCan
             }
         } else {
             {
-                s32 nextY = printer->mPenY + NNS_G2dCharCanvasDrawChar(textCanvas->mUnk_00, font, printer->mPenX,
+                s32 nextY = printer->mPenY + NNS_G2dCharCanvasDrawChar(textCanvas->mCharCanvas, font, printer->mPenX,
                                                                        printer->mPenY, printer->mColor, code);
                 nextY += charSpacing;
                 printer->mPenY = nextY;
@@ -66,8 +66,8 @@ void TextPrinter::BreakColumn() {
     mText = mText + 1;
 }
 
-void TextPrinter::PrintChar(struct Unk0200747cB *textCanvas, s32 left, s32 top, s32 color, const s8 *text,
-                            s32 charIndex, s32 centered) {
+void TextPrinter::PrintChar(struct TextCanvas *textCanvas, s32 left, s32 top, s32 color, const s8 *text, s32 charIndex,
+                            s32 centered) {
     u8 charBytes[8];
     s32 i;
     const s8 *start;
@@ -83,7 +83,7 @@ void TextPrinter::PrintChar(struct Unk0200747cB *textCanvas, s32 left, s32 top, 
         charBytes[i] = 0;
     }
     charCount = 0;
-    font = textCanvas->mUnk_04;
+    font = textCanvas->mFont;
     splitChar = (s32(*)(const void **)) font->mCbCharSpliter;
     for (;;) {
         start = text;
@@ -102,7 +102,7 @@ void TextPrinter::PrintChar(struct Unk0200747cB *textCanvas, s32 left, s32 top, 
     }
     mColor = color;
     if (centered != 0) {
-        textWidth = NNSi_G2dFontGetStringWidth(textCanvas->mUnk_04, textCanvas->mUnk_08, charBytes, NULL);
+        textWidth = NNSi_G2dFontGetStringWidth(textCanvas->mFont, textCanvas->mCharSpacing, charBytes, NULL);
         left -= textWidth / 2 + textWidth % 2;
     }
     mText = charBytes;
@@ -113,11 +113,11 @@ void TextPrinter::PrintChar(struct Unk0200747cB *textCanvas, s32 left, s32 top, 
         if (code == 0) {
             return;
         }
-        NNS_G2dCharCanvasDrawChar(textCanvas->mUnk_00, font, mStartX, mStartY, mColor, code);
+        NNS_G2dCharCanvasDrawChar(textCanvas->mCharCanvas, font, mStartX, mStartY, mColor, code);
     }
 }
 
-u8 *TextPrinter::GetChar(struct Unk0200747cB *textCanvas, const s8 *text, s32 charIndex) {
+u8 *TextPrinter::GetChar(struct TextCanvas *textCanvas, const s8 *text, s32 charIndex) {
     u8 buf[8];
     s32 i;
     s32 len;
@@ -130,7 +130,7 @@ u8 *TextPrinter::GetChar(struct Unk0200747cB *textCanvas, const s8 *text, s32 ch
         buf[i] = 0;
     }
     charCount = 0;
-    splitChar = textCanvas->mUnk_04->mCbCharSpliter;
+    splitChar = textCanvas->mFont->mCbCharSpliter;
     for (;;) {
         start = text;
         if (!splitChar(&text)) {
@@ -191,14 +191,14 @@ void MessagePrinter::SetIcons(struct CG2DCell *cells, struct Vec2 *positions) {
 }
 
 void MessagePrinter::StartMessageText(s32 left, s32 top, s32 color, void *text) {
-    struct Unk0200747cB *textCanvas;
+    struct TextCanvas *textCanvas;
 
     if (mState != MESSAGE_STATE_STOPPED) {
         StopMessageText();
     }
     mText = (u8 *) text;
     textCanvas = mTextCanvas;
-    mLineHeight = textCanvas->mUnk_0c + textCanvas->mUnk_04->mPRes->mLinefeed - 2;
+    mLineHeight = textCanvas->mLineSpacing + textCanvas->mFont->mPRes->mLinefeed - 2;
     mState = MESSAGE_STATE_TYPING;
     mStartX = left;
     mStartY = top;
@@ -231,7 +231,7 @@ s32 MessagePrinter::UpdateMessage() {
     s32 prevIndex;
     struct TextBox *canvasBox;
     s32 frames;
-    struct Unk0200747cB *textCanvas;
+    struct TextCanvas *textCanvas;
     SplitCharFunc *splitChar;
     NNSG2dFont *font;
     s32 code;
@@ -305,9 +305,9 @@ s32 MessagePrinter::UpdateMessage() {
     }
     mIntervalFrames = 0;
     textCanvas = mTextCanvas;
-    font = textCanvas->mUnk_04;
+    font = textCanvas->mFont;
     splitChar = font->mCbCharSpliter;
-    mLineHeight = textCanvas->mUnk_0c + font->mPRes->mLinefeed - 2;
+    mLineHeight = textCanvas->mLineSpacing + font->mPRes->mLinefeed - 2;
     while (TRUE) {
         code = splitChar(&mText);
         switch (code) {
@@ -315,9 +315,9 @@ s32 MessagePrinter::UpdateMessage() {
                 again = ProcessMessageTag(splitChar(&mText));
                 goto check;
             default:
-                nextX = mPenX + NNS_G2dCharCanvasDrawChar(mTextCanvas->mUnk_00, font, mPenX, mPenY, mColor, code);
+                nextX = mPenX + NNS_G2dCharCanvasDrawChar(mTextCanvas->mCharCanvas, font, mPenX, mPenY, mColor, code);
                 mPenX = nextX;
-                mPenX = nextX + mTextCanvas->mUnk_08;
+                mPenX = nextX + mTextCanvas->mCharSpacing;
                 goto next;
             case 0:
             case '\n':

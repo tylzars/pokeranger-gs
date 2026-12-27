@@ -10,7 +10,6 @@ class IDrawableListener;
 struct Unk01ff8050B;
 struct LoadedMessageFile;
 class CActorDataManage;
-struct Unk020a1e78;
 class CStaffrollContext;
 class CSkyContext;
 

@@ -16,7 +16,6 @@ struct Unk01ff8050B;
 struct MenuChunk;
 struct ScreenCopy;
 struct ScrollList;
-struct Unk020a1e78;
 class SoundManager;
 class CSingleDigitCounter;
 class CDoubleDigitCounter;

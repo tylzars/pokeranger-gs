@@ -281,8 +281,8 @@ void CCommuWirelessScene::BuildSendPacket() {
                     packet->mCapture.mMemberData.mPoints[i] = GetCaptureTouchData()->mPoints[i];
                 }
                 struct CommuCaptureMemberData *captureData = &gCommuData.mCapturePlayers[aid].mPayload.mMemberData;
-                *(struct CommuCaptureCommand *) packet->mCapture.mMemberData.mPlayerRecord =
-                    *(struct CommuCaptureCommand *) captureData->mPlayerRecord;
+                *(struct CapturePlayerRecord *) packet->mCapture.mMemberData.mPlayerRecord =
+                    *(struct CapturePlayerRecord *) captureData->mPlayerRecord;
                 u8 *gauge = gCommuData.mPlayers[aid].mPlayerState.mGauge;
                 packet->mCapture.mMemberData.mGauge[0] = gauge[0];
                 packet->mCapture.mMemberData.mGauge[1] = gauge[1];

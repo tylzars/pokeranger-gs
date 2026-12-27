@@ -8,7 +8,6 @@
 
 class SkyAreaMessage;
 
-struct Unk020a1e78;
 class CSkyUpperFreeMap;
 class CCaptureActorDataManage;
 

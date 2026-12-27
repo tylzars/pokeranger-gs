@@ -901,24 +901,19 @@ static inline u32 FindRayHit_inline(CCaptureStylerLine *r, u32 i) {
 LineSegment *CCaptureStylerLine::FindRayHit(struct Segment *ray, s32 radius) {
     s32 position;
     u32 index;
-    struct Unkov003_020e5cecV_ {
-        s32 x;
-        s32 y;
-        s32 z;
-    } startCircle;
+    struct Circle startCircle;
 
     if (CLineBase::mPointCount < 2) {
         return NULL;
     }
-    startCircle.z = radius + 0x1000;
+    startCircle.mRadius = radius + 0x1000;
     for (position = 0; position < CLineBase::mPointCount - 1; position++) {
         struct LineSegment *segments = mSegments;
         index = FindRayHit_inline(this, position);
-        startCircle.x = *(s32 *) &segments[index];
-        startCircle.y = *((s32 *) &segments[index] + 1);
+        startCircle.mX = *(s32 *) &segments[index];
+        startCircle.mY = *((s32 *) &segments[index] + 1);
         index = FindRayHit_inline(this, position);
-        if (DoSegmentsIntersect(*ray, mSegments[index]) != FALSE &&
-            DoesCircleOverlapSegment(ray, (struct Circle *) &startCircle) != 0) {
+        if (DoSegmentsIntersect(*ray, mSegments[index]) != FALSE && DoesCircleOverlapSegment(ray, &startCircle) != 0) {
             index = FindRayHit_inline(this, position);
             return &mSegments[index];
         }

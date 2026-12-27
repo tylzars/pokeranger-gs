@@ -11,8 +11,6 @@ struct UncompStream;
 struct AcfHeader;
 struct Unk0200bb78;
 struct Unk0201406c;
-struct Unk0207a2f0;
-struct Unk0207a2f0B;
 struct UncompReadBuffer;
 class CBinaryFileLoadManage;
 
@@ -38,29 +36,9 @@ struct Unk0201406c {
     /* 0 */ u8 pad_00[0x1];
 };
 
-struct Unk0207a2f0B {
-    /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unk0207a2f0 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk0207a2f0B *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 pad_19[0x3];
-    /* 1c */ struct Unk0207a2f0B mUnk_1c;
-    /* 1d */ u8 pad_1d[0x3];
-};
-
 struct UncompReadBuffer {
     /* 000 */ u32 mHeaderWord;
-    /* 004 */ struct Unk0207a2f0 mUnk_04;
-    /* 024 */ u8 pad_24[0x1dc];
+    /* 004 */ u8 pad_04[0x1fc];
     /* 200 */ struct Unk0201406c mSecondHalf;
     /* 201 */ u8 pad_201[0x1ff];
 };

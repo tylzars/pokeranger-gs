@@ -14,7 +14,6 @@
 
 class IDrawableListener;
 struct Unk01ff8050B;
-struct Unk020a1e78;
 class CSkyMenuState;
 class CStaffrollContext;
 class CSkyContext;

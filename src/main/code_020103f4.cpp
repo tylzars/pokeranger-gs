@@ -601,7 +601,7 @@ void CActor::CDrawImp::ReleaseTexture() {
 }
 
 s32 CActor::CDrawImp::TransferCellChars(void *cell, CTextureBase *texture) {
-    return ((struct Unk020136c4 *) cell)->TransferChars(texture, (struct Unk0200beb4 *) mVramBlock);
+    return ((CCellData *) cell)->TransferChars(texture, mVramBlock);
 }
 
 void CActor::CDrawImp::StartAfterimages(s32 interval, s32 count, s32 color, s32 isFlat) {

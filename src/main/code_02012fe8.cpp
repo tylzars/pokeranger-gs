@@ -207,7 +207,7 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
     return 0;
 }
 
-void CommandListBuffer::SetTextureAddresses(Unk02013568Y *textureBlock, CCellData *cell, s32 omitsPalette) {
+void CommandListBuffer::SetTextureAddresses(CTextureVramBlock *textureBlock, CCellData *cell, s32 omitsPalette) {
     s32 unused1;
     s32 unused2;
     s32 unused3;
@@ -263,7 +263,7 @@ CCellData *CCellData::SetCharTransfers(u16 *transfers) {
     return this;
 }
 
-BOOL Unk020136c4::TransferChars(CTextureBase *texture, struct Unk0200beb4 *block) {
+BOOL CCellData::TransferChars(CTextureBase *texture, CTextureVramBlock *block) {
     u16 *transfer;
     s32 offset;
     s32 value;

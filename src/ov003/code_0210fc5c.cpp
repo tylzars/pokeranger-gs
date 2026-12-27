@@ -1015,7 +1015,7 @@ void CSkyEnemyObject::UpdatePlayerNearSide() {
     s32 offsetZ;
     CSkyContext *context;
     s16 angleDiff;
-    struct Unkov003_021118c8Z position;
+    Vec3Block position;
 
     flags = mFlags;
     if ((flags & SKY_ENEMY_HIDDEN) != 0) {
@@ -1024,10 +1024,10 @@ void CSkyEnemyObject::UpdatePlayerNearSide() {
     if ((flags & SKY_ENEMY_BEING_CAPTURED) != 0) {
         return;
     }
-    position = *(Unkov003_021118c8Z *) &mWorldPosition;
+    position = *(struct Vec3Block *) &mWorldPosition;
     cameraTarget = mCamera->mTarget;
-    offsetX = position.mPosition[0] - cameraTarget->x;
-    offsetZ = position.mPosition[2] - cameraTarget->z;
+    offsetX = position.mAxes[0] - cameraTarget->x;
+    offsetZ = position.mAxes[2] - cameraTarget->z;
     context = gCurrentSkyContext;
     if (ComputeApproxLength(offsetX, offsetZ) >= 0x60000) {
         return;

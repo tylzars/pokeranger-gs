@@ -20,7 +20,7 @@
 #include "main/code_0201e2f0.h"
 #include "main/code_0201d73c.h"
 
-void PrintHorizontalText(struct TextPrinter *printer, struct Unk0200747cB *textCanvas, s32 width, s32 left, s32 top,
+void PrintHorizontalText(struct TextPrinter *printer, struct TextCanvas *textCanvas, s32 width, s32 left, s32 top,
                          s32 color, u8 *text, s32 centered) {
     s32 charSpacing;
     s32 startX;
@@ -30,21 +30,21 @@ void PrintHorizontalText(struct TextPrinter *printer, struct Unk0200747cB *textC
     s32 code;
     s32 tag;
 
-    charSpacing = textCanvas->mUnk_08;
+    charSpacing = textCanvas->mCharSpacing;
     startX = left;
     printer->mColor = color;
     printer->mText = text;
     printer->mIsInserting = FALSE;
-    printer->mLineHeight = textCanvas->mUnk_0c + textCanvas->mUnk_04->mPRes->mLinefeed - 4;
+    printer->mLineHeight = textCanvas->mLineSpacing + textCanvas->mFont->mPRes->mLinefeed - 4;
     if (centered != 0) {
-        startX -=
-            (textWidth = NNSi_G2dFontGetStringWidth(textCanvas->mUnk_04, textCanvas->mUnk_08, printer->mText, NULL)) %
-                2 +
-            textWidth / 2;
+        startX -= (textWidth =
+                       NNSi_G2dFontGetStringWidth(textCanvas->mFont, textCanvas->mCharSpacing, printer->mText, NULL)) %
+                      2 +
+                  textWidth / 2;
     }
     printer->mStartX = startX;
     printer->mStartY = top;
-    font = textCanvas->mUnk_04;
+    font = textCanvas->mFont;
     splitChar = font->mCbCharSpliter;
     printer->mPenX = printer->mStartX;
     printer->mPenY = printer->mStartY;
@@ -74,8 +74,8 @@ void PrintHorizontalText(struct TextPrinter *printer, struct Unk0200747cB *textC
                         break;
                 }
             } else {
-                printer->mPenX += NNS_G2dCharCanvasDrawChar(textCanvas->mUnk_00, font, printer->mPenX, printer->mPenY,
-                                                            printer->mColor, code);
+                printer->mPenX += NNS_G2dCharCanvasDrawChar(textCanvas->mCharCanvas, font, printer->mPenX,
+                                                            printer->mPenY, printer->mColor, code);
                 printer->mPenX += charSpacing;
             }
             continue;

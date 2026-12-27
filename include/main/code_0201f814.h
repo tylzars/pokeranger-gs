@@ -11,14 +11,9 @@
 #include "main/code_02062d28.h"
 
 struct Unk01ff8050B;
-struct Unk02012764Z;
 struct MessageBanner;
 class SignRecognizer;
 
-struct Unk02012764Z {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 (*mUnk_10)(...);
-};
 // SignRecognizerData.mStatus, returned by GetStatus
 #define SIGN_STATUS_STOPPED 0
 #define SIGN_STATUS_WAITING 1

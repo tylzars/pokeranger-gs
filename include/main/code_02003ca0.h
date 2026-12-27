@@ -13,8 +13,6 @@ class CBackup;
 struct RangerNetMissionRecord;
 struct BackupScript;
 struct RangerNetMissionFlags;
-struct Unkov004_02281cccB;
-struct Unkov004_02281cccC;
 struct Vec3;
 
 struct BackupRegion {

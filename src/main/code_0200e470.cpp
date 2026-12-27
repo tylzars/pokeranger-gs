@@ -518,8 +518,8 @@ s32 ActorData::LoadData(struct AcfHeader **archive, s32 fileId, s32 kindMask, s3
         cursor = (s32) CreateDLCells(this, archive, header, (CActorDLCell **) cursor, kindMask, loadFlags, charsSlots,
                                      bankSlots, cellBuffer, bufferSize);
     } else {
-        cursor = CreateG2dCells((struct Unk0200fbcc *) this, archive, header, cursor, kindMask, loadFlags, charsSlots,
-                                bankSlots, (CActorG2dCell *) cellBuffer, bufferSize);
+        cursor = CreateG2dCells(this, archive, header, cursor, kindMask, loadFlags, charsSlots, bankSlots,
+                                (CActorG2dCell *) cellBuffer, bufferSize);
     }
     struct Vec2 *animInfos = header->mAnimInfos;
     mAnims = (struct ActorAnim *) cursor;

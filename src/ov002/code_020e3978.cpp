@@ -106,7 +106,6 @@ void CFieldChargeState::Enter(CFieldContext *contextArg) {
 }
 
 void CFieldChargeState::Leave(CFieldContext *context) {
-    struct Unkov002_020ea54cB_4 *v1;
     s32 v2;
     s32 v3;
 

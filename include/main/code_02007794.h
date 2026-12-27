@@ -68,7 +68,7 @@ struct MessagePrinter {
     BOOL InsertNpcName();
     /* 00 */ struct TextBox *mBox;
     /* 04 */ struct TextBox *mCanvasBox;
-    /* 08 */ struct Unk0200747cB *mTextCanvas;
+    /* 08 */ struct TextCanvas *mTextCanvas;
     /* 0c */ s32 mWidth;
     /* 10 */ s32 mOamCount;
     /* 14 */ u8 pad_14[0x4];
@@ -106,5 +106,5 @@ struct NNSG2dCharCanvas;
 
 struct NNSG2dCharCanvas;
 
-void PrintVerticalText(struct TextPrinter *printer, struct Unk0200747cB *textCanvas, s32 height, s32 left, s32 top,
+void PrintVerticalText(struct TextPrinter *printer, struct TextCanvas *textCanvas, s32 height, s32 left, s32 top,
                        s32 color, u8 *text, s32 centered);

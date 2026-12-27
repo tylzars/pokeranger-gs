@@ -17,7 +17,6 @@ class CCaptureCircle;
 struct Unk01ff8050B;
 Vec2;
 struct PokemonSkillScriptSlot;
-struct Unk020a1e78;
 class CPokemonSkill;
 struct CPokemonSkillScriptManage;
 

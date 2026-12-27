@@ -23,12 +23,10 @@ struct CG2DCell;
 struct Unk0200bb78;
 struct ActorData;
 class CMapPlacementDataLayerActor;
-struct Unk020a1e78;
 class CActor;
 class CFieldTargetClearState;
 class CMultiPlayQuestExperience;
 class CFieldUpper;
-struct Unkov002_020f4670;
 class CommuMessageBar;
 class CFieldContext;
 struct SkyCamera;
@@ -36,11 +34,6 @@ struct SkyAreaTriggerList;
 class CDoubleDigitCounter;
 
 class CFieldScene;
-
-struct Unkov002_020f4670 {
-    /* 000 */ u8 pad_00[0x698];
-    /* 698 */ s32 mUnk_698;
-};
 
 extern s32 *data_020b4d94;
 extern u8 data_ov002_02120880[];

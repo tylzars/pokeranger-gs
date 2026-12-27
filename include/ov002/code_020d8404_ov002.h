@@ -11,8 +11,6 @@ class CFieldContext;
 struct Unk01ff8050B;
 class CFieldToCaptureState;
 
-extern Unk020a1e78 data_ov002_02121764;
-
 // which groups CFieldPartyManage absorbs or releases, as bits
 #define ABSORB_PARTY_POKEMON 1
 #define ABSORB_PARTY_NPCS 2

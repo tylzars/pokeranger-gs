@@ -171,16 +171,11 @@ struct ActionScriptArgs {
     /* 4 */ s32 mAction;
 };
 
-struct Unk020659f4A {
-    /* 0 */ u8 pad_00[8];
-    /* 8 */ s32 *mCode;
-};
-
 struct ScriptImport {
     /* 0 */ s32 mFirstNameWord;
     /* 4 */ s32 mSecondNameWord;
     /* 8 */ struct ScriptBlock *mBlock;
-    /* c */ struct Unk020659f4A *mFunction;
+    /* c */ struct ScriptFunction *mFunction;
 };
 
 class ScriptRunner {
@@ -289,11 +284,6 @@ struct ScriptNameWords {
 
     /* 0 */ s32 mFirstWord;
     /* 4 */ s32 mSecondWord;
-};
-
-struct Unk0206588cB {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ s32 mCode;
 };
 
 struct ReportedPrintArgs {

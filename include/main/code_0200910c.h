@@ -18,7 +18,6 @@ struct MessageFileData;
 struct Unk0200bb78;
 struct ActorData;
 struct BgTransferTypeRow;
-struct Unk020a1e78;
 class CPlayerMapLocation;
 class CCaptureActorDataManage;
 

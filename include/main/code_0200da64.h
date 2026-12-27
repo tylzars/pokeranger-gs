@@ -14,7 +14,6 @@ class CCaptureActorDataManage;
 
 class CActorDataManage;
 class CActorDataManage;
-struct Unk020a1e78;
 struct Unk01ff8050B;
 struct SceneCallbacks;
 class CScene;
@@ -25,7 +24,6 @@ struct ActorData;
 struct ActorChars;
 struct ActorPalette;
 struct ActorCellBank;
-struct Unk020aa7d4;
 
 struct SceneCallbacks {
     /* 0 */ s32 pad_00[2];

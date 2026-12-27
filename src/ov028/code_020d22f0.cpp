@@ -121,17 +121,17 @@ CDemoContext *CDemoContext::UpdateAfterDraw() {
 }
 
 void SetupCaptureOams(void) {
-    struct Unk020aa7d4 *entries;
+    GXOamAttr *entries;
     s32 count = 0;
     s32 y, x;
 
-    entries = (struct Unk020aa7d4 *) &gScreenOamBuffers[1];
+    entries = gScreenOamBuffers[1].mOam;
 
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
     for (y = 0; y < 192; y += 64) {
         for (x = 0; x < 256; x += 64, count++) {
-            entries[count].mUnk_00 = (y & 0xff) | 0xc0000c00 | ((x & 0x1ff) << 16);
-            entries[count].mUnk_04 = ((y / 8) * 32 + x / 8) | 0xf000;
+            entries[count].mAttr01 = (y & 0xff) | 0xc0000c00 | ((x & 0x1ff) << 16);
+            entries[count].mAttrs[2] = ((y / 8) * 32 + x / 8) | 0xf000;
         }
     }
 }

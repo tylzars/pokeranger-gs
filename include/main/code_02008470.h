@@ -17,7 +17,6 @@ struct Fonts;
 struct MessageFileData;
 struct CG2DCell;
 struct Unk0200bb78;
-struct Unk020a1e78;
 struct PaletteFiles;
 
 // One loaded font, looked up by its file id.

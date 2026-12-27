@@ -114,7 +114,7 @@ struct ScriptImport *ScriptRunner::ResolveImport(s32 importIndex) {
     name.mY = import->mSecondNameWord;
     function = FindFunctionInBlocks((ScriptNameWords *) &name, &block);
     if (function != NULL) {
-        import->mFunction = (struct Unk020659f4A *) function;
+        import->mFunction = function;
         import->mBlock = block;
         return import;
     }
@@ -258,7 +258,7 @@ s32 ScriptRunner::ExecInstructions(s32 count) {
                     PushCallStack(mCode);
                     PushCallStack(mFramePointer);
                     PushCallStack(mBlock);
-                    mCode = import->mFunction->mCode;
+                    mCode = (s32 *) import->mFunction->mCode;
                     mBlock = import->mBlock;
                     mFramePointer = mStackTop;
                 }

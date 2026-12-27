@@ -162,10 +162,10 @@ void COBJText::Release() {
 }
 
 static inline void SetCanvas(struct TextBox *line, NNSG2dFont *font, s32 x, s32 y) {
-    line->mTextCanvas.mUnk_00 = &line->mCharCanvas;
-    line->mTextCanvas.mUnk_04 = font;
-    line->mTextCanvas.mUnk_08 = x;
-    line->mTextCanvas.mUnk_0c = y;
+    line->mTextCanvas.mCharCanvas = &line->mCharCanvas;
+    line->mTextCanvas.mFont = font;
+    line->mTextCanvas.mCharSpacing = x;
+    line->mTextCanvas.mLineSpacing = y;
 }
 
 void InitObjTextBox(COBJText *objText, s32 index, s32 screen, s32 oam, s32 width, s32 height, s32 x, s32 y,

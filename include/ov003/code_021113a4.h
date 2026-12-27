@@ -9,9 +9,7 @@ class CSkyActor;
 
 class CSkyEnemyObject;
 class CSkyEnvEffectManage;
-struct Unk020a1e78;
 class CSkyEnemyObject;
-struct Unkov003_021118c8Z;
 struct Vec3;
 
 class CSkyShotObject;
@@ -48,8 +46,9 @@ public:
     /* 118 */ s32 mUnused118;
 };
 
-struct Unkov003_021118c8Z {
-    /* 0 */ s32 mPosition[3];
+// A Vec3 copied as one block
+struct Vec3Block {
+    /* 0 */ s32 mAxes[3];
 };
 
 #include "ov003/code_020d55cc.h"

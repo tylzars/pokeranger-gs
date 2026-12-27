@@ -59,14 +59,6 @@ public:
     /* 6 */ u16 mStateFrames;
 };
 
-struct CapturePlayerRecord {
-    /* 0 */ u8 mCommand;
-    /* 1 */ u8 mDeltaStateBits;
-    /* 2 */ u8 mSerialBits;
-    /* 3 */ u8 mAssistSerialBits;
-    /* 4 */ union CaptureCommandArgs mArgs;
-};
-
 class CCaptureCommandManageData {
 public:
     virtual ~CCaptureCommandManageData() {}

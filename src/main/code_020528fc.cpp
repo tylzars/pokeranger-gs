@@ -1386,7 +1386,7 @@ PokemonSkillEffectData *CPokemonSkill::LaunchRayEffect(s32 angleDegrees) {
     struct PokemonSkillData *skillData;
     struct PokemonSkillEffectData *effectData;
     struct PokemonSkillData *dataAgain;
-    struct Unk0205ba6cY angles;
+    struct SkillLaunchAngles angles;
     Vec2 point;
     s32 baseAngle;
     CActorEffect *launchEffect;
@@ -1394,13 +1394,13 @@ PokemonSkillEffectData *CPokemonSkill::LaunchRayEffect(s32 angleDegrees) {
 
     offset = mNextEffectIndex * sizeof(CActorEffectPokemonSkill);
     effects = (u8 *) mEffects;
-    angles = *(const struct Unk0205ba6cY *) &gSkillLaunchAngleTable.mRows[5];
+    angles = gSkillLaunchAngleTable.mRows[5];
     GetLaunchPoint(&point);
     ((CActorEffectPokemonSkill *) (effects + offset))->SetPositionXY(point.mX, point.mY);
     startKind = mStartKind;
     switch (startKind) {
         case SKILL_START_FACING:
-            baseAngle = angles.mUnk_00[mOwner->mFacingAngle >> 0xe];
+            baseAngle = angles.mAngles[mOwner->mFacingAngle >> 0xe];
             angle = baseAngle + (u16) ((angleDegrees << 0x10) / 0x168);
             ((CActorEffectPokemonSkill *) (effects + offset))->SetFacingAngle(angle);
             mMotionKind = EFFECT_MOTION_RAY;
@@ -1414,7 +1414,7 @@ PokemonSkillEffectData *CPokemonSkill::LaunchRayEffect(s32 angleDegrees) {
             mIsRotatedToMotion = TRUE;
             break;
         case SKILL_START_AT_ANGLE:
-            baseAngle = angles.mUnk_00[mOwner->mFacingAngle >> 0xe];
+            baseAngle = angles.mAngles[mOwner->mFacingAngle >> 0xe];
             otherAngle = baseAngle + (u16) ((angleDegrees << 0x10) / 0x168);
             ((CActorEffectPokemonSkill *) (effects + offset))->SetFacingAngle(otherAngle);
             mMotionKind = EFFECT_MOTION_RAY;

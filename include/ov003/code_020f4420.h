@@ -8,7 +8,6 @@ class CCapturePokemon;
 struct CaptureCommand;
 
 struct CapturePokemonParam;
-struct Unk020a1e78;
 class CCapturePokemon;
 struct CaptureCommand;
 class CCaptureCommandManage;

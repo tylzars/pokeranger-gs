@@ -234,8 +234,6 @@ void CCommuField::LoadResource() {
     mCommuDataManager->mElapsedFrames = 1;
 }
 
-extern Unk020a1e78 data_ov002_02121764;
-
 CCommuFieldPartnerPokemonState::CCommuFieldPartnerPokemonState() : mCanStartTargetClear(FALSE) {}
 
 CCommuFieldPartnerPokemonState::~CCommuFieldPartnerPokemonState() {}

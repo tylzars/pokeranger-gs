@@ -17,6 +17,15 @@ struct CapturePokemonRecord {
     /* 0c */ union CaptureCommandArgs mArgs;
 };
 
+// Command of one player
+struct CapturePlayerRecord {
+    /* 0 */ u8 mCommand;
+    /* 1 */ u8 mDeltaStateBits;
+    /* 2 */ u8 mSerialBits;
+    /* 3 */ u8 mAssistSerialBits;
+    /* 4 */ union CaptureCommandArgs mArgs;
+};
+
 // Start of the capture snapshot of the leader, sent to the other players
 struct CaptureParentInfo {
     /* 00 */ s32 mPlayerCount;

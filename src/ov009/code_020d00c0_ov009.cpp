@@ -42,9 +42,6 @@
 #include "unk_virtuals.h"
 #include "main/scene_ids.h"
 
-struct Unk02022610;
-s32 IsFading(Unk02022610 *a0, s32 a1);
-
 CDictionaryScene::CDictionaryScene() {
     gSoundManager.func_02021d7c();
 }

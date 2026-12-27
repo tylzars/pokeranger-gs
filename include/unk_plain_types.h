@@ -45,13 +45,6 @@ struct Unk02042074 {
     /* 9 */ u8 mUnk_09;
 };
 
-struct Unk0205ba6cY {
-    /* 0 */ u16 mUnk_00[1];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
-
 struct ChapterStartRow {
     /* 0 */ u16 mMapId;
     /* 2 */ u8 mScriptNumber;

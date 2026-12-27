@@ -12,14 +12,6 @@ struct CommuActorStates {
     /* 0 */ u8 mPackedStates[0xc];
 };
 
-struct CommuCaptureCommand {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u16 mUnk_04[4];
-};
-
 struct CaptureTouchData {
     /* 0 */ u8 pad_00[2];
     /* 2 */ u8 mPlayerState;
