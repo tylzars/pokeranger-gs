@@ -199,8 +199,6 @@ s32 func_ov023_020d1ca4(s32 *a0) {
     return 0;
 }
 
-struct Unk020c15a8_11;
-
 struct Unkov023_020d1d98 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -217,10 +215,10 @@ s32 func_ov023_020d1cc8(UnkS32x5 *a0) {
     s32 v3;
     s32 v7;
     CActor *v4;
-    struct Unk020c15a8_11 *v5;
+    CWaterShotObjectManage *v5;
     struct UnkS16x3 *v6;
 
-    v5 = (Unk020c15a8_11 *) data_ov023_020d9470.mUnk_1868;
+    v5 = data_ov023_020d9470.mUnk_1868;
     v1.mUnk_00 = a0->mUnk_04 << 0xc;
     v1.mUnk_04 = a0->mUnk_08 << 0xc;
     v3 = a0->mUnk_0c;
@@ -248,7 +246,7 @@ s32 func_ov023_020d1d98(Unkov023_020d1d98 *a0) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk020c15a8_11 *v7;
+    CWaterShotObjectManage *v7;
     s32 v8;
 
     v1 = a0->mUnk_00;
@@ -258,9 +256,9 @@ s32 func_ov023_020d1d98(Unkov023_020d1d98 *a0) {
     v4 = a0->mUnk_10;
     v5 = a0->mUnk_14;
     v6 = a0->mUnk_18;
-    v7 = (Unk020c15a8_11 *) data_ov023_020d9470.mUnk_1868;
+    v7 = data_ov023_020d9470.mUnk_1868;
     if (v7) {
-        func_ov023_020d449c((s32) v7, v1, v2, v3, v8, v4, v5, v6);
+        v7->func_ov023_020d449c((s32) v1, (s32) v2, (s32) v3, (s32) v8, (s32) v4, (s32) v5, (s32) v6);
     }
     return 0;
 }
@@ -275,33 +273,33 @@ s32 func_ov023_020d1df0(UnkS32x4 *a0) {
     v2 = a0->mUnk_04;
     b0.mUnk_00 = a0->mUnk_08 << 0xc;
     b0.mUnk_04 = a0->mUnk_0c;
-    v3 = (s32) data_ov023_020d9470.mUnk_1868;
-    if (v3 != 0) {
-        func_ov023_020d4574(v3, v1, v2, (&b0));
+    CWaterShotObjectManage *v5 = data_ov023_020d9470.mUnk_1868;
+    if (v5 != 0) {
+        v5->func_ov023_020d4574(v1, v2, (&b0));
     }
     return 0;
 }
 
 s32 func_ov023_020d1e34(Unk020031ac *a0) {
     s32 v1;
-    struct Unk020c15a8_11 *v2;
+    CWaterShotObjectManage *v2;
     s32 v3;
 
     v1 = a0->mUnk_00;
     v3 = a0->mUnk_04 << 0xc;
-    v2 = (Unk020c15a8_11 *) data_ov023_020d9470.mUnk_1868;
+    v2 = data_ov023_020d9470.mUnk_1868;
     if (v2) {
-        func_ov023_020d45a4((s32) v2, v1, v3);
+        v2->func_ov023_020d45a4((s32) v1, (s32) v3);
     }
     return 0;
 }
 
 s32 func_ov023_020d1e60(s32 *a0) {
     s32 v1;
-    struct Unkov023_020d45d8Y *v2;
+    CWaterShotObjectManage *v2;
 
     v1 = *a0;
-    v2 = (Unkov023_020d45d8Y *) data_ov023_020d9470.mUnk_1868;
+    v2 = data_ov023_020d9470.mUnk_1868;
     if (v2 == 0) {
         return -1;
     }
@@ -432,7 +430,7 @@ s32 func_ov023_020d20cc(s32 a0) {
 }
 
 s32 func_ov023_020d20e4(s32 *a0) {
-    ((Unkov023_020d9d70 *) ((u8 *) &data_ov023_020d9470.mUnk_18 + 0x8e8))->mUnk_64 = *a0;
+    data_ov023_020d9470.mUnk_18.mUnk_918.mUnk_34 = *a0;
     return 0;
 }
 
@@ -478,10 +476,10 @@ s32 func_ov023_020d2204(void) {
 
 s32 func_ov023_020d2220(s32 *a0) {
     s32 v1;
-    struct Unkov023_020d2220Z *v2;
+    CWaterEnvEffectManage *v2;
 
     v1 = *a0;
-    v2 = (Unkov023_020d2220Z *) data_ov023_020d9470.mUnk_186c;
+    v2 = data_ov023_020d9470.mUnk_186c;
     if (v2) {
         v2->mUnk_18 = v1;
     }

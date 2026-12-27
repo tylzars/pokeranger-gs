@@ -68,12 +68,6 @@ s32 CWaterShotObjectManage::func_ov023_020d40b8() {
     return v8;
 }
 
-struct Unkov023_020d4184 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov023_020d4660 **mUnk_08;
-};
-
 struct Unkov023_020d4d58 {
     /* 00 */ u8 mUnk_00[0x4];
     /* 04 */ s32 mUnk_04;
@@ -167,19 +161,19 @@ struct Unkov023_020d4660 {
     /* 2d4c */ s32 mUnk_2d4c;
 };
 
-struct Unkov023_020d4660 *func_ov023_020d4184(struct Unkov023_020d4184 *a0, s32 a1) {
+CActor *CWaterShotObjectManage::func_ov023_020d4184(s32 a1) {
     u32 v3;
-    struct Unkov023_020d4660 *v4;
-    struct Unkov023_020d4660 **v1;
+    CActor *v4;
+    CActor **v1;
     u32 v2;
 
-    v1 = a0->mUnk_08;
+    v1 = mUnk_08;
     if (v1) {
-        v2 = a0->mUnk_04;
+        v2 = mUnk_04;
         for (v3 = 0; v3 < v2; v3++) {
             v4 = v1[v3];
-            if ((u32) (v4->mUnk_04 << 0x1f) >> 0x1f == 0) {
-                if (a1 == (0xfff & (v4->mUnk_08 >> 0x10))) {
+            if (v4->mUnk_04_0 == 0) {
+                if (a1 == (0xfff & ((u32) v4->mUnk_08 >> 0x10))) {
                     return v4;
                 }
             }
@@ -211,12 +205,12 @@ static inline void Place41e0(CWaterShotObject *v, Unk020031ac p) {
     v->func_v10(&p);
 }
 
-s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2) {
+s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_020d41e0B a2) {
     struct Unkov023_020d5214 *v1;
     CWaterLaser *v2;
     s32 v3;
     CWaterShotObject *v4;
-    s32 v5;
+    Unk02010668 *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -233,10 +227,10 @@ s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2) {
     u8 spc[16];
     u8 x1[64];
 
-    v1 = (struct Unkov023_020d5214 *) func_ov023_020d45bc(a0, a2.mUnk_14);
+    v1 = a0->func_ov023_020d45bc(a2.mUnk_14);
     if (v1) {
         if (v1->mUnk_18 == 3) {
-            v2 = (CWaterLaser *) func_ov023_020d4184((struct Unkov023_020d4184 *) a0, 1);
+            v2 = (CWaterLaser *) a0->func_ov023_020d4184(1);
             if (v2) {
                 v2->mUnk_1e4 = v1->mUnk_08;
                 v2->mUnk_1f0 = v1->mUnk_0c;
@@ -245,13 +239,13 @@ s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2) {
                 return (u16) v2->mUnk_08;
             }
         } else {
-            v4 = (CWaterShotObject *) func_ov023_020d4184((struct Unkov023_020d4184 *) a0, 0);
+            v4 = (CWaterShotObject *) a0->func_ov023_020d4184(0);
             if (v4) {
                 v4->mUnk_2a0 = v1;
                 v4->func_02051784(1, v1->mUnk_00);
                 v5 = v1->mUnk_04;
                 if (v5 != 0) {
-                    v4->func_02051784(2, (Unk02010668 *) v5);
+                    v4->func_02051784(2, v5);
                 }
                 v4->func_ov023_020d4cd4();
                 v4->mUnk_220 = v1->mUnk_08;
@@ -292,11 +286,11 @@ s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2) {
     return -1;
 }
 
-void func_ov023_020d449c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    struct Unkov023_020d449cZ *v1;
+void CWaterShotObjectManage::func_ov023_020d449c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    struct Unkov023_020d5214 *v1;
     class CActorDataManage *v2;
 
-    v1 = (struct Unkov023_020d449cZ *) func_ov023_020d45bc(a0, a1);
+    v1 = func_ov023_020d45bc(a1);
     if (!v1) {
         return;
     }
@@ -315,10 +309,10 @@ void func_ov023_020d449c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
     v1->mUnk_28 = 0x30000;
 }
 
-void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct Unk020031ac *a3) {
-    struct Unkov023_020d4574Y *v1;
+void CWaterShotObjectManage::func_ov023_020d4574(s32 a1, s32 a2, struct Unk020031ac *a3) {
+    struct Unkov023_020d5214 *v1;
 
-    v1 = (struct Unkov023_020d4574Y *) func_ov023_020d45bc(a0, a1);
+    v1 = func_ov023_020d45bc(a1);
     if (!v1) {
         return;
     }
@@ -327,42 +321,42 @@ void func_ov023_020d4574(s32 a0, s32 a1, s32 a2, struct Unk020031ac *a3) {
     v1->mUnk_24 = a3->mUnk_04;
 }
 
-void func_ov023_020d45a4(s32 a0, s32 a1, s32 a2) {
-    struct Unkov023_020d45a4Z *v1;
+void CWaterShotObjectManage::func_ov023_020d45a4(s32 a1, s32 a2) {
+    struct Unkov023_020d5214 *v1;
 
-    v1 = (struct Unkov023_020d45a4Z *) func_ov023_020d45bc(a0, a1);
+    v1 = func_ov023_020d45bc(a1);
     if (v1) {
         v1->mUnk_28 = a2;
     }
 }
 
-void *func_ov023_020d45bc(s32 a0, s32 a1) {
+struct Unkov023_020d5214 *CWaterShotObjectManage::func_ov023_020d45bc(s32 a1) {
     if (a1 < 8) {
-        return (void *) (a1 * 0x2c + (a0 + 0x18));
+        return &mUnk_18[a1];
     }
     return 0;
 }
 
-s32 Unkov023_020d45d8Y::func_ov023_020d45d8(s32 a1) {
-    struct Unkov023_020d45d8Z **v1;
+s32 CWaterShotObjectManage::func_ov023_020d45d8(s32 a1) {
+    CActor **v1;
     s32 v2;
-    struct Unkov023_020d45d8Z *v3;
+    CActor *v3;
     s32 v4;
 
     v1 = mUnk_08;
     v2 = 0;
     if (v1) {
         v3 = v1[a1];
-        v4 = 0xfff & (v3->mUnk_08 >> 0x10);
+        v4 = 0xfff & ((u32) v3->mUnk_08 >> 0x10);
         switch (v4) {
             case 0:
                 if (v3) {
-                    v2 = v3->mUnk_26c;
+                    v2 = ((CWaterShotObject *) v3)->mUnk_26c;
                 }
                 break;
             case 1:
                 if (v3) {
-                    v2 = v3->mUnk_1d4;
+                    v2 = ((CWaterLaser *) v3)->mUnk_1d4;
                 }
                 break;
         }

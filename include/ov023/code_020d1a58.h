@@ -11,12 +11,8 @@
 
 struct Unk01ff8050B;
 struct Unk020114d4;
-struct Unkov023_020d2220Z;
 class CWaterContext;
-struct Unkov023_020d45d8Y;
-struct Unkov023_020d45d8Z;
 struct Unkov023_020d5ed8;
-struct Unkov023_020d9d70;
 
 class CWaterState {
 public:
@@ -52,32 +48,6 @@ public:
     virtual void func_v1(CWaterContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(CWaterContext *a1);
-};
-
-struct Unkov023_020d2220Z {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 mUnk_18;
-};
-
-struct Unkov023_020d45d8Y {
-    s32 func_ov023_020d45d8(s32 a1);
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ struct Unkov023_020d45d8Z **mUnk_08;
-};
-
-struct Unkov023_020d45d8Z {
-    /* 000 */ s32 pad_00[2];
-    /* 008 */ u32 mUnk_08;
-    /* 00c */ s32 pad_0c[114];
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 pad_1d8[37];
-    /* 26c */ s32 mUnk_26c;
-};
-
-struct Unkov023_020d9d70 {
-    /* 00 */ u8 pad_00[0x64];
-    /* 64 */ u16 mUnk_64;
-    /* 66 */ u8 pad_66[6];
 };
 
 s32 func_ov023_020d1a58(s32 *a0);
