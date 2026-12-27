@@ -492,12 +492,12 @@ s32 func_ov002_020feddc(s32 a0, Unk020031ac pos, s32 angle, s32 range, u32 sprea
                         v10 = v12;
                     }
                     if (v25 != 0) {
-                        sp20.mUnk_00 = (((s16 *) &FX_SinCosTable_)[(angle >> 4 << 1) + 1]);
-                        sp20.mUnk_04 = (((s16 *) &FX_SinCosTable_)[angle >> 4 << 1]);
+                        sp20.mUnk_00 = (FX_SinCosTable_[(angle >> 4 << 1) + 1]);
+                        sp20.mUnk_04 = (FX_SinCosTable_[angle >> 4 << 1]);
                         v26 = func_0200316c(&sp20, &sp28);
                         if (v26 != 0 &&
                             (s32) ((((s64) v26 << 0xc) / v25)) >
-                                (((s16 *) &FX_SinCosTable_)[((u16) ((s32) ((spread >> 1) << 0x10) / 0x168) >> 4 << 1) +
+                                (FX_SinCosTable_[((u16) ((s32) ((spread >> 1) << 0x10) / 0x168) >> 4 << 1) +
                                                             1]) &&
                             v25 < v9) {
                             v9 = v25;

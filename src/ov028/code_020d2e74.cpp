@@ -148,10 +148,10 @@ s32 func_ov028_020d32e0(s32*a0) {
     s32 v4;
     CDemoColorFilter *v5;
 
-    v1 = ((s32 *) a0)[0];
-    v2 = ((s32 *) a0)[1];
-    v3 = ((s32 *) a0)[2];
-    v4 = ((s32 *) a0)[3];
+    v1 = a0[0];
+    v2 = a0[1];
+    v3 = a0[2];
+    v4 = a0[3];
     v5 = &data_ov028_020dd700->mUnk_120;
     if (v5 != 0) {
         v5->mUnk_18[0].mUnk_14 = v1;
@@ -174,7 +174,7 @@ s32 func_ov028_020d3324(void) {
 s32 func_ov028_020d3354(s32*a0) {
     s32 v1;
 
-    v1 = *(s32 *) a0;
+    v1 = *a0;
     data_ov028_020dd700->mUnk_1d4 = 0x1a;
     *&data_020bd518 = v1;
     return 0;

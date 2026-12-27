@@ -159,7 +159,7 @@ s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
         spc.mUnk_08 = 0;
     }
     v17 = mUnk_148.mUnk_22 >> 4 << 1;
-    MTX_RotZ33_(&sp30, ((s16 *) &FX_SinCosTable_)[v17], ((s16 *) &FX_SinCosTable_)[v17 + 1]);
+    MTX_RotZ33_(&sp30, FX_SinCosTable_[v17], FX_SinCosTable_[v17 + 1]);
     MTX_MultVec33((const Vec3 *) &spc, &sp30, (Vec3 *) &sp18);
     if (v1->func_v34(sp18.mUnk_00, sp18.mUnk_04, 0x14, 3, 0x1e, 0x10) != 0) {
         func_ov002_020ee218(0x1d);

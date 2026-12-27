@@ -1396,7 +1396,7 @@ s32 func_ov002_0211a4c0(void) {
 }
 
 s32 func_ov002_0211a4e0(s32*a0) {
-    *(s32 *) (*(s32 *) (&data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + (*(s32 *) (a0) << 2) + 0x1830) =
+    *(s32 *) (*(s32 *) (&data_020bd32c) + (*(s32 *) ((u8 *) &data_020bd32c + 4) << 2) + (*a0 << 2) + 0x1830) =
         1;
     return 0;
 }
@@ -2686,11 +2686,11 @@ s32 func_ov002_0211c6ec(s32*a0) {
     struct Unk020031ac start;
     struct Unk020031ac end;
 
-    start.mUnk_00 = ((s32 *) a0)[1] << 0xc;
-    start.mUnk_04 = ((s32 *) a0)[2] << 0xc;
-    end.mUnk_00 = ((s32 *) a0)[3] << 0xc;
-    end.mUnk_04 = ((s32 *) a0)[4] << 0xc;
-    data_020b6468.func_02028880(((s32 *) a0)[0], start, end, ((s32 *) a0)[5]);
+    start.mUnk_00 = a0[1] << 0xc;
+    start.mUnk_04 = a0[2] << 0xc;
+    end.mUnk_00 = a0[3] << 0xc;
+    end.mUnk_04 = a0[4] << 0xc;
+    data_020b6468.func_02028880(a0[0], start, end, a0[5]);
     return 0;
 }
 
@@ -2729,10 +2729,10 @@ s32 func_ov002_0211c808(s32*a0) {
     struct Unk020031ac start;
     struct Unk020031ac end;
 
-    start.mUnk_00 = ((s32 *) a0)[0] << 0xc;
-    start.mUnk_04 = ((s32 *) a0)[1] << 0xc;
-    end.mUnk_00 = ((s32 *) a0)[2] << 0xc;
-    end.mUnk_04 = ((s32 *) a0)[3] << 0xc;
+    start.mUnk_00 = a0[0] << 0xc;
+    start.mUnk_04 = a0[1] << 0xc;
+    end.mUnk_00 = a0[2] << 0xc;
+    end.mUnk_04 = a0[3] << 0xc;
     data_020b6468.func_020287f4(start, end);
     return 0;
 }

@@ -109,8 +109,8 @@ void StartLinkReceive(void*a0) {
     v1 = GetTransfer();
     v1->mDirection = 2;
     v1->mState = 3;
-    v1->mBuffer = (void *) a0;
-    v1->mData = (void *) a0;
+    v1->mBuffer = a0;
+    v1->mData = a0;
     v1->mSize = 0x30;
     v1->mUnk_14 = 0;
     v1->mTimer = 0x78;

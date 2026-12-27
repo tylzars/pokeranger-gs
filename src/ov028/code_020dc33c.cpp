@@ -129,13 +129,13 @@ s32 func_ov028_020dc530(s32 a0, CBGText*a1, s32 a2, s32 a3, s32 a4) {
               << 1;
         v15 = (e[v8].mUnk_02 & 7) > 4 ? 3 : 2;
         if (e[v8].mUnk_00 == 0) {
-            ((CBGText *) a1)
+            (a1)
                 ->func_02006818(0, v12, v15, 0x10 - (v12 >> 1), e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
-            ((CBGText *) a1)->func_v3(0, v12 << 2, e[v8].mUnk_02 & 7, e[v8].mUnk_06, (const void *) v11, 1);
+            a1->func_v3(0, v12 << 2, e[v8].mUnk_02 & 7, e[v8].mUnk_06, (const void *) v11, 1);
         } else {
-            ((CBGText *) a1)
+            (a1)
                 ->func_02006818(0, v12, v15, e[v8].mUnk_00 >> 3, e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
-            ((CBGText *) a1)->func_v3(0, e[v8].mUnk_00 & 7, e[v8].mUnk_02 & 7, e[v8].mUnk_06, (const void *) v11, 0);
+            a1->func_v3(0, e[v8].mUnk_00 & 7, e[v8].mUnk_02 & 7, e[v8].mUnk_06, (const void *) v11, 0);
         }
         a4 += v12 + (v12 << 1);
     }

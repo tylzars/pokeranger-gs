@@ -169,8 +169,8 @@ void CDoubleScreenObject::func_ov025_020d1ad0() {
         mUnk_1d4 = 1;
     } else {
         s32 v8 = FX_Atan2Idx(d.mUnk_04, d.mUnk_00) >> 4 << 1;
-        v1.mUnk_00 += (s32) (((s64) mUnk_1dc * ((s16 *) &FX_SinCosTable_)[v8 + 1] + 0x800) >> 12);
-        v1.mUnk_04 += (s32) (((s64) mUnk_1dc * ((s16 *) &FX_SinCosTable_)[v8] + 0x800) >> 12);
+        v1.mUnk_00 += (s32) (((s64) mUnk_1dc * FX_SinCosTable_[v8 + 1] + 0x800) >> 12);
+        v1.mUnk_04 += (s32) (((s64) mUnk_1dc * FX_SinCosTable_[v8] + 0x800) >> 12);
     }
     func_v10(&v1);
 }
