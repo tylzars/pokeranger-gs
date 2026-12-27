@@ -78,9 +78,9 @@ CFieldUpperLobby::CFieldUpperLobby() {}
 
 CFieldUpperLobby::~CFieldUpperLobby() {}
 
-void CFieldUpperLobby::func_v2() {}
+void CFieldUpperLobby::OnLoaded() {}
 
-void CFieldUpperLobby::func_v3() {
+void CFieldUpperLobby::InitDisplay() {
     BgControl sp1c;
     struct BgControlParams sp0;
 
@@ -127,7 +127,7 @@ void CFieldUpperLobby::func_v3() {
     GXS_SetVisiblePlane(0x1d);
 }
 
-void CFieldUpperLobby::func_v4() {
+void CFieldUpperLobby::InitScreen() {
     mUnk_23a4 = 0;
     func_ov002_0210a808();
 }
@@ -138,7 +138,7 @@ static inline u8 func_ov002_02109980_inline2(const SaveBlock *a) {
     return a->mPlayerSex;
 }
 
-s32 CFieldUpperLobby::func_v5() {
+s32 CFieldUpperLobby::LoadScreen() {
     MessageFiles *a = &gMessageFiles;
 
     switch (mUnk_23a4) {
@@ -256,16 +256,16 @@ s32 CFieldUpperLobby::func_v5() {
     }
 }
 
-void CFieldUpperLobby::func_v6() {
+void CFieldUpperLobby::ReleaseScreen() {
     mUnk_08.Release();
 }
 
-s32 CFieldUpperLobby::func_v7() {
+s32 CFieldUpperLobby::UpdateScreen() {
     mUnk_08.Update(0x1000);
     return -2;
 }
 
-void CFieldUpperLobby::func_v8() {
+void CFieldUpperLobby::DrawScreen() {
     mUnk_08.Draw();
 }
 
@@ -273,7 +273,7 @@ void CFieldUpperLobby::func_v9() {
     mUnk_08.NopMenuManager();
 }
 
-void CFieldUpperLobby::func_v10() {
+void CFieldUpperLobby::UpdateBeforeVBlank() {
     mUnk_08.ArrangeText();
 }
 

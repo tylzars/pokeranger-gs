@@ -9,7 +9,7 @@ Unk0203f4a8;
 class CCommuDataManager;
 class CFieldContext;
 class CFieldWildPokemon;
-struct Unkov002_02105590;
+struct FieldEventRect;
 
 extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt, s32 opt);
 

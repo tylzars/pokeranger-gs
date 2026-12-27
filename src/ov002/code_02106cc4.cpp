@@ -78,88 +78,88 @@
 typedef s32 (*FN)(...);
 
 CFieldUpperNormal::CFieldUpperNormal() {
-    mUnk_23e8 = 0;
-    mUnk_23f4 = 0;
-    mUnk_23fc = 0;
-    mUnk_2404 = 1;
+    mMap = NULL;
+    mLoadStep = 0;
+    mMenu = NULL;
+    mFollowsPlayer = TRUE;
 }
 
 CFieldUpperNormal::~CFieldUpperNormal() {
-    if (mUnk_23fc) {
-        delete mUnk_23fc;
-        mUnk_23fc = 0;
+    if (mMenu) {
+        delete mMenu;
+        mMenu = NULL;
     }
 }
 
-void CFieldUpperNormal::func_v2() {
-    Vec2 *v3;
+void CFieldUpperNormal::OnLoaded() {
+    Vec2 *position;
 
-    v3 = gFieldContext->GetPlayer(-1)->GetPosition();
-    func_v17(v3->mX >> 0xf, v3->mY >> 0xf);
+    position = gFieldContext->GetPlayer(-1)->GetPosition();
+    ScrollMap(position->mX >> 0xf, position->mY >> 0xf);
 }
 
-void CFieldUpperNormal::func_v3() {
-    func_v14();
+void CFieldUpperNormal::InitDisplay() {
+    InitSubScreen();
 }
 
-struct Vec2 data_ov002_021247b4 = {0x42, 0xad};
+struct Vec2 gPlayerIconPosition = {0x42, 0xad};
 
-void CFieldUpperNormal::func_v14() {
+void CFieldUpperNormal::InitSubScreen() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     u32 dispcnt = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = dispcnt | 0x10;
-    BgControl sp1c;
-    struct BgControlParams sp0;
+    BgControl bgControl;
+    struct BgControlParams params;
 
-    sp1c.SetBg(4);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 0xc;
-    sp0.mCharBase = 0;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(5);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 0xd;
-    sp0.mCharBase = 0;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(6);
-    sp0.mKind = 0;
-    sp0.mScreenBase = 0;
-    sp0.mSizeCode = 2;
-    sp0.mExtPlttSlot = 0;
-    sp0.mAreaOver = 0;
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 0xe;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(7);
-    sp0.mExtPlttSlot = 0;
-    sp0.mAreaOver = 0;
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 0xf;
-    sp0.mCharBase = 0;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
+    bgControl.SetBg(4);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 0xc;
+    params.mCharBase = 0;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(5);
+    params.SetControl_inline();
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 0xd;
+    params.mCharBase = 0;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(6);
+    params.mKind = 0;
+    params.mScreenBase = 0;
+    params.mSizeCode = 2;
+    params.mExtPlttSlot = 0;
+    params.mAreaOver = 0;
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 0xe;
+    params.mCharBase = 1;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
+    bgControl.SetBg(7);
+    params.mExtPlttSlot = 0;
+    params.mAreaOver = 0;
+    params.mKind = BG_KIND_TEXT;
+    params.mSizeCode = 2;
+    params.mScreenBase = 0xf;
+    params.mCharBase = 0;
+    params.mColorMode = 0;
+    bgControl.SetControl(&params);
     SetBgPriority(4, 0);
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
     GXS_SetVisiblePlane(0x1f);
-    func_v15();
+    SetupWindows();
     OS_WaitVBlankIntr();
 }
 
-void CFieldUpperNormal::func_v15() {
+void CFieldUpperNormal::SetupWindows() {
     reg_G2S_DB_WIN0H = 0x6df9;
     reg_G2S_DB_WIN0V = 0x889;
     reg_G2S_DB_WIN1H = 0x65ff;
@@ -170,376 +170,379 @@ void CFieldUpperNormal::func_v15() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 
-void CFieldUpperNormal::func_v4() {
-    mUnk_23f4 = 0;
+void CFieldUpperNormal::InitScreen() {
+    mLoadStep = 0;
     mUnk_240c = 0;
 }
 
-s32 CFieldUpperNormal::func_v5() {
-    switch (mUnk_23f4) {
+s32 CFieldUpperNormal::LoadScreen() {
+    switch (mLoadStep) {
         case 0: {
             DC_StoreAll();
-            mUnk_08.Init(1, 0);
-            CMenu *p = mUnk_23fc;
-            if (p != 0) {
-                delete p;
-                mUnk_23fc = 0;
+            mMenuManager.Init(1, 0);
+            CMenu *menu = mMenu;
+            if (menu != NULL) {
+                delete menu;
+                mMenu = NULL;
             }
-            func_v15();
-            mUnk_08.StartLoadMenu(1, 0x1358, 0, 0x1c00, 0xc, 0, 0);
-            mUnk_23f4 = 1;
+            SetupWindows();
+            mMenuManager.StartLoadMenu(1, 0x1358, 0, 0x1c00, 0xc, 0, 0);
+            mLoadStep = 1;
             mUnk_240c = 0;
         }
         case 1:
-            if (mUnk_08.AdvanceMenuLoad() == 0) {
+            if (mMenuManager.AdvanceMenuLoad() == 0) {
                 break;
             }
-            func_ov002_021077b8();
-            mUnk_23f4 = 0x65;
+            LoadIconFiles();
+            mLoadStep = 0x65;
         case 0x65:
-            if (func_ov002_0210783c() == 0) {
+            if (TryFinishIconLoads() == FALSE) {
                 break;
             }
-            func_ov002_02107c98();
-            func_ov002_02107e00(gFieldContext->GetMapParams()->mUnk_76);
+            QueueScreenCopies();
+            QueueAreaScreenCopy(gFieldContext->GetMapParams()->mUnk_76);
             {
-                CFieldUpperMap *q = mUnk_23e8;
-                if (q != 0) {
-                    delete q;
-                    mUnk_23e8 = 0;
+                CFieldUpperMap *map = mMap;
+                if (map != NULL) {
+                    delete map;
+                    mMap = NULL;
                 }
-                mUnk_23e8 = new CFieldUpperMap;
+                mMap = new CFieldUpperMap;
             }
-            mUnk_23e8->InitShownArea(0x65, 2, 0xa0, 0x90);
-            mUnk_23f4 = 0x66;
+            mMap->InitShownArea(0x65, 2, 0xa0, 0x90);
+            mLoadStep = 0x66;
         case 0x66:
-            mUnk_08.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
-            mUnk_08.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
-            func_ov002_02107cd8();
-            mUnk_23f4 = 2;
-            func_ov002_0210779c(gSaveData.mUpperPlayerIconVisible);
+            mMenuManager.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
+            mMenuManager.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
+            ShowAreaNamesAndMarker();
+            mLoadStep = 2;
+            SetPlayerIconVisible(gSaveData.mUpperPlayerIconVisible);
         case 2:
-            if (mUnk_23e8->Load(1, 2, 8) == 0) {
+            if (mMap->Load(1, 2, 8) == 0) {
                 break;
             }
-            func_v18(gFieldContext->mMapScreenFileId);
-            mUnk_23f4 = 3;
+            LoadMapScreenFile(gFieldContext->mMapScreenFileId);
+            mLoadStep = 3;
         case 3:
-            if (func_v19() == 0) {
+            if (TryLocateMapScreen() == 0) {
                 break;
             }
-            func_ov002_02107f5c();
-            mUnk_23f4 = 4;
+            UpdateQuestMarkers();
+            mLoadStep = 4;
         case 4:
             return 1;
     }
     return 0;
 }
 
-void CFieldUpperNormal::func_v12() {
+void CFieldUpperNormal::StartReload() {
     mUnk_23f8 = 0;
-    func_v18(gFieldContext->mMapScreenFileId);
+    LoadMapScreenFile(gFieldContext->mMapScreenFileId);
 }
 
-s32 CFieldUpperNormal::func_v13() {
-    if (func_v19() == 0) {
+s32 CFieldUpperNormal::TryFinishScreenLoad() {
+    if (TryLocateMapScreen() == 0) {
         return 0;
     }
-    func_ov002_02107c98();
-    func_ov002_02107cd8();
-    func_ov002_02107e00(gFieldContext->GetMapParams()->mUnk_76);
-    func_ov002_0210779c(gSaveData.mUpperPlayerIconVisible);
+    QueueScreenCopies();
+    ShowAreaNamesAndMarker();
+    QueueAreaScreenCopy(gFieldContext->GetMapParams()->mUnk_76);
+    SetPlayerIconVisible(gSaveData.mUpperPlayerIconVisible);
     return 1;
 }
 
-void CFieldUpperNormal::func_v6() {
-    CFieldUpperMap *v1;
+void CFieldUpperNormal::ReleaseScreen() {
+    CFieldUpperMap *map;
 
-    v1 = mUnk_23e8;
-    if (v1) {
-        v1->Release();
+    map = mMap;
+    if (map) {
+        map->Release();
     }
-    if (mUnk_23e8 != 0) {
-        delete mUnk_23e8;
-        mUnk_23e8 = 0;
+    if (mMap != NULL) {
+        delete mMap;
+        mMap = NULL;
     }
-    mUnk_23f4 = 0;
-    mUnk_08.Release();
+    mLoadStep = 0;
+    mMenuManager.Release();
 }
 
-void CFieldUpperNormal::func_v17(s32 a1, s32 a2) {
-    CFieldUpperMap *v1;
+void CFieldUpperNormal::ScrollMap(s32 x, s32 y) {
+    CFieldUpperMap *map;
 
-    mUnk_23ec = a1;
-    mUnk_23f0 = a2 - 0x10 / func_ov002_02108184();
-    v1 = mUnk_23e8;
-    if (!v1) {
+    mMapX = x;
+    mMapY = y - 0x10 / GetMapScale();
+    map = mMap;
+    if (!map) {
         return;
     }
-    v1->ScrollAndCopyView(mUnk_23ec, mUnk_23f0);
+    map->ScrollAndCopyView(mMapX, mMapY);
 }
 
-void CFieldUpperNormal::func_ov002_021075b0(s32 a1, s32 a2, s32 a3) {
-    mUnk_23ec = a1;
-    mUnk_23f0 = a2 - 0x10 / a3;
+void CFieldUpperNormal::SetMapPosition(s32 x, s32 y, s32 scale) {
+    mMapX = x;
+    mMapY = y - 0x10 / scale;
 }
 
-s32 CFieldUpperNormal::func_v7() {
-    CFieldContext *v1;
-    Vec2 *v3;
-    s32 v4;
+s32 CFieldUpperNormal::UpdateScreen() {
+    CFieldContext *context;
+    Vec2 *position;
+    s32 scale;
 
-    v1 = gFieldContext;
-    if (mUnk_2404 != 0) {
-        v3 = v1->GetPlayer(-1)->GetPosition();
-        v4 = func_ov002_02108184();
-        func_ov002_021075b0((v3->mX >> 0xc) / v4, (v3->mY >> 0xc) / v4, v4);
+    context = gFieldContext;
+    if (mFollowsPlayer != FALSE) {
+        position = context->GetPlayer(-1)->GetPosition();
+        scale = GetMapScale();
+        SetMapPosition((position->mX >> 0xc) / scale, (position->mY >> 0xc) / scale, scale);
     }
-    mUnk_08.Update(0x1000);
-    func_ov002_02107f5c();
-    if (mUnk_23e8 != 0) {
+    mMenuManager.Update(0x1000);
+    UpdateQuestMarkers();
+    if (mMap != NULL) {
         NopFieldUpperMapUpdate();
     }
     return -2;
 }
 
-void CFieldUpperNormal::func_v8() {
-    mUnk_08.Draw();
-    if (!mUnk_23e8) {
+void CFieldUpperNormal::DrawScreen() {
+    mMenuManager.Draw();
+    if (!mMap) {
         return;
     }
-    mUnk_23e8->ScrollAndCopyNewTiles(mUnk_23ec, mUnk_23f0);
-    NopFieldUpperMap(mUnk_23e8);
+    mMap->ScrollAndCopyNewTiles(mMapX, mMapY);
+    NopFieldUpperMap(mMap);
 }
 
 void CFieldUpperNormal::func_v9() {}
 
-void CFieldUpperNormal::func_v10() {
-    CFieldUpperMap *v1;
+void CFieldUpperNormal::UpdateBeforeVBlank() {
+    CFieldUpperMap *map;
 
-    v1 = mUnk_23e8;
-    if (v1 == 0) {
+    map = mMap;
+    if (map == NULL) {
         return;
     }
-    v1->SetViewBgOffsetWrapper();
+    map->SetViewBgOffsetWrapper();
 }
 
-void CFieldUpperNormal::func_v18(s32 a1) {
-    if (!mUnk_23e8) {
+void CFieldUpperNormal::LoadMapScreenFile(s32 fileId) {
+    if (!mMap) {
         return;
     }
-    mUnk_23e8->LoadScreenFile(a1);
+    mMap->LoadScreenFile(fileId);
 }
 
-s32 CFieldUpperNormal::func_v19() {
-    if (!mUnk_23e8) {
+s32 CFieldUpperNormal::TryLocateMapScreen() {
+    if (!mMap) {
         return 0;
     }
-    return mUnk_23e8->TryLocateScreen();
+    return mMap->TryLocateScreen();
 }
 
 void CFieldUpperNormal::func_v11() {}
 
-void CFieldUpperNormal::func_v16() {
-    s32 v1;
-    s32 v2;
+void CFieldUpperNormal::PlacePlayerIcon() {
+    s32 x;
+    s32 y;
 
-    v1 = data_ov002_021247b4.mY;
-    v2 = data_ov002_021247b4.mX;
-    mUnk_08.SetButtonVisible(1, 0xa, 1);
-    mUnk_08.SetComponentPosition(1, 0xa, v1, v2);
+    x = gPlayerIconPosition.mY;
+    y = gPlayerIconPosition.mX;
+    mMenuManager.SetButtonVisible(1, 0xa, TRUE);
+    mMenuManager.SetComponentPosition(1, 0xa, x, y);
 }
 
-void CFieldUpperNormal::func_ov002_0210779c(s32 a1) {
-    mUnk_08.SetExtObjVisible(1, 0xa, a1);
+void CFieldUpperNormal::SetPlayerIconVisible(s32 isVisible) {
+    mMenuManager.SetExtObjVisible(1, 0xa, isVisible);
 }
 
-void CFieldUpperNormal::func_ov002_021077b8() {
-    s32 v1;
+void CFieldUpperNormal::LoadIconFiles() {
+    s32 sex;
 
-    v1 = gSaveData.GetSaveValue_inline2();
-    if (v1) {
-        v1 = 1;
+    sex = gSaveData.GetSaveValue_inline2();
+    if (sex) {
+        sex = 1;
     }
-    mUnk_2878 =
-        mUnk_08.LoadObjFiles(1, (v1 << 2) + 0xd8e, (v1 << 2) + 0xd8d, (v1 << 2) + 0xd8f, (v1 << 2) + 0xd90, 1, 1);
-    func_ov002_02107a0c();
+    mPlayerIconFiles = mMenuManager.LoadObjFiles(1, (sex << 2) + 0xd8e, (sex << 2) + 0xd8d, (sex << 2) + 0xd8f,
+                                                 (sex << 2) + 0xd90, 1, 1);
+    LoadPartyIconFiles();
 }
 
-s32 CFieldUpperNormal::func_ov002_0210783c() {
-    static s32 data_ov002_021247d8[7] = {0xb, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
-    static s32 data_ov002_021247bc[7] = {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c};
-    s32 v2;
-    SaveData *v1;
-    struct PokeParam *v3;
-    s32 v4;
-    s32 v5;
+BOOL CFieldUpperNormal::TryFinishIconLoads() {
+    static s32 gPartyIconIds[7] = {0xb, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15};
+    static s32 gFieldMoveIconIds[7] = {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c};
+    s32 i;
+    SaveData *saveData;
+    struct PokeParam *pokemonRow;
+    s32 moveLevel;
+    BOOL hasMarker;
 
-    if (mUnk_08.AdvanceObjLoads() != 0) {
-        mUnk_08.mScreens[1].mCurrentMenu->FindComponent(0x2c)->mVisible = 0;
-        mUnk_08.SetExtObjAnimation(1, 0xa, mUnk_2878, 0);
-        v1 = &gSaveData;
-        v2 = 0;
-        for (; v2 < v1->GetPartyCount(-1); v2++) {
-            v3 = gPokeParamTable.GetEntry(v1->GetPartyPokemonId(v2, -1));
-            mUnk_08.SetExtObjAnimation(1, data_ov002_021247d8[v2], mUnk_287c[v2], 0);
-            mUnk_08.SetExtObjAnimation(1, data_ov002_021247bc[v2], mUnk_2898[v2], 0);
-            v4 = v3->mFieldMoveLevel;
-            v5 = v1->GetPartyObjectId(v2, -1) == 0x58010fff ||
-                 (0xfff & (v1->GetPartyObjectId(v2, -1) >> 0x10)) == 0x801 ||
-                 (0xfff & (v1->GetPartyObjectId(v2, -1) >> 0x10)) == 0x803;
-            func_ov002_02107bb0(v2, v4, v5);
+    if (mMenuManager.AdvanceObjLoads() != 0) {
+        mMenuManager.mScreens[1].mCurrentMenu->FindComponent(0x2c)->mVisible = FALSE;
+        mMenuManager.SetExtObjAnimation(1, 0xa, mPlayerIconFiles, 0);
+        saveData = &gSaveData;
+        i = 0;
+        for (; i < saveData->GetPartyCount(-1); i++) {
+            pokemonRow = gPokeParamTable.GetEntry(saveData->GetPartyPokemonId(i, -1));
+            mMenuManager.SetExtObjAnimation(1, gPartyIconIds[i], mPartyIconFiles[i], 0);
+            mMenuManager.SetExtObjAnimation(1, gFieldMoveIconIds[i], mFieldMoveIconFiles[i], 0);
+            moveLevel = pokemonRow->mFieldMoveLevel;
+            hasMarker = saveData->GetPartyObjectId(i, -1) == 0x58010fff ||
+                        (0xfff & (saveData->GetPartyObjectId(i, -1) >> 0x10)) == 0x801 ||
+                        (0xfff & (saveData->GetPartyObjectId(i, -1) >> 0x10)) == 0x803;
+            SetupPartyRow(i, moveLevel, hasMarker);
         }
-        while (v2 < 7) {
-            func_ov002_02107bb0(v2, -1, 0);
-            v2++;
+        while (i < 7) {
+            SetupPartyRow(i, -1, 0);
+            i++;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void CFieldUpperNormal::func_ov002_02107a0c() {
-    SaveData *g = &gSaveData;
-    PokeParamTable *d = &gPokeParamTable;
+void CFieldUpperNormal::LoadPartyIconFiles() {
+    SaveData *saveData = &gSaveData;
+    PokeParamTable *paramTable = &gPokeParamTable;
     s32 i;
 
-    for (i = 0; i < g->GetPartyCount(-1); i++) {
-        PokeParam *v2 = (d->GetEntry(g->GetPartyPokemonId(i, -1)));
-        if (v2) {
-            s32 v3 = v2->mIconNumber * 0x4;
-            mUnk_287c[i] = mUnk_08.LoadObjFiles(1, v3 + 0xe7a, v3 + 0xe79, v3 + 0xe7b, v3 + 0xe7c, 1, 1);
+    for (i = 0; i < saveData->GetPartyCount(-1); i++) {
+        PokeParam *param = (paramTable->GetEntry(saveData->GetPartyPokemonId(i, -1)));
+        if (param) {
+            s32 iconFileOffset = param->mIconNumber * 0x4;
+            mPartyIconFiles[i] = mMenuManager.LoadObjFiles(1, iconFileOffset + 0xe7a, iconFileOffset + 0xe79,
+                                                           iconFileOffset + 0xe7b, iconFileOffset + 0xe7c, 1, 1);
         }
     }
-    s32 v5 = 3;
+    s32 paletteSpec = 3;
     s32 j;
-    for (j = 0; j < g->GetPartyCount(-1); j++) {
-        s32 v6 = (d->GetEntry(g->GetPartyPokemonId(j, -1)))->mFieldMoveKind * 0x4;
-        mUnk_2898[j] = mUnk_08.LoadObjFiles(1, v6 + 0xe4a, v6 + 0xe49, v6 + 0xe4b, v6 + 0xe4c, v5, 1);
-        v5 = -3;
+    for (j = 0; j < saveData->GetPartyCount(-1); j++) {
+        s32 moveFileOffset = (paramTable->GetEntry(saveData->GetPartyPokemonId(j, -1)))->mFieldMoveKind * 0x4;
+        mFieldMoveIconFiles[j] =
+            mMenuManager.LoadObjFiles(1, moveFileOffset + 0xe4a, moveFileOffset + 0xe49, moveFileOffset + 0xe4b,
+                                      moveFileOffset + 0xe4c, paletteSpec, 1);
+        paletteSpec = -3;
     }
     for (; j < 7; j++) {
-        mUnk_287c[j] = 0;
-        mUnk_2898[j] = 0;
+        mPartyIconFiles[j] = NULL;
+        mFieldMoveIconFiles[j] = NULL;
     }
 }
 
-struct Unkov002_02107bb0Z {
-    /* 00 */ s32 mUnk_00[7];
+struct PartyRowIds {
+    /* 00 */ s32 mIds[7];
 };
 
-static inline CMenu *func_ov002_02107bb0_inline(CFieldUpperNormal *a0) {
-    return a0->mUnk_08.mScreens[1].mCurrentMenu;
+static inline CMenu *SetupPartyRow_inline(CFieldUpperNormal *a0) {
+    return a0->mMenuManager.mScreens[1].mCurrentMenu;
 }
 
-void CFieldUpperNormal::func_ov002_02107bb0(s32 a1, s32 a2, s32 a3) {
-    CMenu *v2;
-    CMenuComponent *v3;
-    CMenuComponent *v4;
-    CMenuComponent *v5;
-    s32 v6;
-    struct Unkov002_02107bb0Z sp1c = {29, 30, 31, 32, 33, 34, 35};
-    struct Unkov002_02107bb0Z sp0 = {2, 3, 4, 5, 6, 7, 8};
+void CFieldUpperNormal::SetupPartyRow(s32 row, s32 moveLevel, s32 hasMarker) {
+    CMenu *menu;
+    CMenuComponent *levelButton;
+    CMenuComponent *rowComponent;
+    CMenuComponent *marker;
+    s32 markerY;
+    struct PartyRowIds levelButtonIds = {29, 30, 31, 32, 33, 34, 35};
+    struct PartyRowIds rowComponentIds = {2, 3, 4, 5, 6, 7, 8};
 
-    v2 = func_ov002_02107bb0_inline(this);
-    v3 = v2->FindComponent(sp1c.mUnk_00[a1]);
-    v4 = v2->FindComponent(sp0.mUnk_00[a1]);
-    if (a2 < 0) {
-        v3->mVisible = 0;
-        v4->mVisible = 0;
+    menu = SetupPartyRow_inline(this);
+    levelButton = menu->FindComponent(levelButtonIds.mIds[row]);
+    rowComponent = menu->FindComponent(rowComponentIds.mIds[row]);
+    if (moveLevel < 0) {
+        levelButton->mVisible = FALSE;
+        rowComponent->mVisible = FALSE;
     } else {
-        v4->mVisible = 1;
-        v3->mVisible = 1;
-        ((CMenuButton *) v3)->SetAnimation(a2);
+        rowComponent->mVisible = TRUE;
+        levelButton->mVisible = TRUE;
+        ((CMenuButton *) levelButton)->SetAnimation(moveLevel);
     }
-    if (a3 == 0) {
+    if (hasMarker == 0) {
         return;
     }
-    v5 = v2->FindComponent(0x2c);
-    v5->mVisible = 1;
-    v6 = v4->mY;
-    v5->mX = v4->mX;
-    v5->mY = v6;
+    marker = menu->FindComponent(0x2c);
+    marker->mVisible = TRUE;
+    markerY = rowComponent->mY;
+    marker->mX = rowComponent->mX;
+    marker->mY = markerY;
 }
 
-void CFieldUpperNormal::func_ov002_02107c98() {
-    CMenu *v1;
+void CFieldUpperNormal::QueueScreenCopies() {
+    CMenu *menu;
 
-    v1 = mUnk_08.mScreens[1].mCurrentMenu;
-    v1->QueueScreenCopy(0);
+    menu = mMenuManager.mScreens[1].mCurrentMenu;
+    menu->QueueScreenCopy(0);
     if (gSaveData.GetSaveValue(1) == 0) {
         return;
     }
-    v1->QueueScreenCopy(9);
+    menu->QueueScreenCopy(9);
 }
 
-void CFieldUpperNormal::func_ov002_02107cd8() {
-    class MessageFiles *v1;
-    s32 v3;
-    s32 v4;
+void CFieldUpperNormal::ShowAreaNamesAndMarker() {
+    class MessageFiles *messages;
+    s32 nameIndex;
+    s32 secondNameIndex;
 
-    v1 = &gMessageFiles;
-    CFieldContext *v2 = gFieldContext;
-    if (!v2) {
+    messages = &gMessageFiles;
+    CFieldContext *context = gFieldContext;
+    if (!context) {
         return;
     }
-    v3 = v2->GetMapParams()->mUnk_76;
-    v4 = v2->GetMapParams()->mUnk_78;
-    mUnk_08.ClearLabel(1, 0, 0);
-    mUnk_08.ClearLabel(1, 1, 0);
-    if (v3 != 0 && v3 >= 0) {
-        mUnk_08.PrintLabelText(1, 0, v1->GetMessage(0x100010a, v3), 0x38, 0, 7, 1, 0);
+    nameIndex = context->GetMapParams()->mUnk_76;
+    secondNameIndex = context->GetMapParams()->mUnk_78;
+    mMenuManager.ClearLabel(1, 0, 0);
+    mMenuManager.ClearLabel(1, 1, 0);
+    if (nameIndex != 0 && nameIndex >= 0) {
+        mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x100010a, nameIndex), 0x38, 0, 7, 1, 0);
     }
-    if (v4 != 0 && v4 >= 0) {
-        mUnk_08.PrintLabelText(1, 1, (v1->GetMessage(0x100010a, v4 + 0xd)), 0x38, 0, 1, 1, 0);
+    if (secondNameIndex != 0 && secondNameIndex >= 0) {
+        mMenuManager.PrintLabelText(1, 1, (messages->GetMessage(0x100010a, secondNameIndex + 0xd)), 0x38, 0, 1, 1, 0);
     }
-    func_ov002_02107ebc();
+    PlaceAreaMarker();
 }
 
-void CFieldUpperNormal::func_ov002_02107e00(s32 a1) {
-    CMenu *v1;
-    s32 v2;
+void CFieldUpperNormal::QueueAreaScreenCopy(s32 nameIndex) {
+    CMenu *menu;
+    s32 copyIndex;
 
-    v1 = mUnk_08.mScreens[1].mCurrentMenu;
-    v2 = -1;
-    switch (a1) {
+    menu = mMenuManager.mScreens[1].mCurrentMenu;
+    copyIndex = -1;
+    switch (nameIndex) {
         case 0:
         case 0xd:
             return;
         case 1:
-            v2 = 7;
+            copyIndex = 7;
             break;
         case 2:
-            v1->QueueScreenCopy(0xa);
-            v2 = 5;
+            menu->QueueScreenCopy(0xa);
+            copyIndex = 5;
             break;
         case 3:
-            v2 = 4;
+            copyIndex = 4;
             break;
         case 5:
-            v2 = 1;
+            copyIndex = 1;
             break;
         case 4:
-            v2 = 3;
+            copyIndex = 3;
             break;
         case 7:
-            v2 = 0xb;
+            copyIndex = 0xb;
             break;
         case 6:
-            v2 = 2;
+            copyIndex = 2;
             break;
         case 0xc:
-            v2 = 6;
+            copyIndex = 6;
             break;
     }
-    if (v2 == -1) {
+    if (copyIndex == -1) {
         return;
     }
-    v1->QueueScreenCopy(v2);
+    menu->QueueScreenCopy(copyIndex);
 }
 
-void CFieldUpperNormal::func_ov002_02107ebc() {
-    static s32 data_ov002_021247f4[124] = {
+void CFieldUpperNormal::PlaceAreaMarker() {
+    static s32 gAreaMarkerPositions[124] = {
         0,    0,    0,    0,    0,    0,    0,    0,    0x25, 0x60, 0x23, 0x5d, 0x27, 0x5e, 0x2c, 0x53, 0x24, 0x53,
         0x24, 0x4f, 0x32, 0x56, 0x2f, 0x5b, 0x2f, 0x5b, 0x37, 0x53, 0x37, 0x52, 0x37, 0x4f, 0x31, 0x4f, 0x2a, 0x4d,
         0x31, 0x4b, 0x38, 0x48, 0x3e, 0x49, 0x44, 0x48, 0x48, 0x42, 0x46, 0x3f, 0x4f, 0x3f, 0x48, 0x45, 0x54, 0x41,
@@ -547,117 +550,117 @@ void CFieldUpperNormal::func_ov002_02107ebc() {
         0x3d, 0x21, 0x3d, 0x21, 0x61, 0x5a, 0x1c, 0x30, 0x1b, 0x20, 0xb,  0x4c, 0xb,  0x4c, 0x2c, 0x5c, 0x61, 0x18,
         0x61, 0x18, 0x38, 0x35, 0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
         0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0};
-    s32 v2;
-    CMenuComponent *v3;
-    s32 v4 __attribute__((aligned(4)));
-    s32 v5;
-    s32 v6;
+    s32 nameIndex;
+    CMenuComponent *marker;
+    BOOL isShown __attribute__((aligned(4)));
+    s32 x;
+    s32 y;
 
     CFieldContext *ctx = gFieldContext;
     if (!ctx) {
         return;
     }
-    v2 = ctx->GetMapParams()->mUnk_78;
-    v3 = mUnk_08.mScreens[1].mCurrentMenu->FindComponent(9);
-    v4 = 1;
-    if (v2 == 0 || v2 == 2 || v2 == 3) {
-        v4 = 0;
+    nameIndex = ctx->GetMapParams()->mUnk_78;
+    marker = mMenuManager.mScreens[1].mCurrentMenu->FindComponent(9);
+    isShown = TRUE;
+    if (nameIndex == 0 || nameIndex == 2 || nameIndex == 3) {
+        isShown = FALSE;
     }
-    if (v4 != 0 && v2 >= 0 && (u32) v2 < 0x3e) {
-        v3->mVisible = 1;
-        v5 = data_ov002_021247f4[v2 * 0x2];
-        v6 = data_ov002_021247f4[(v2 << 1) + 1];
-        v3->mX = v5;
-        v3->mY = v6;
+    if (isShown != FALSE && nameIndex >= 0 && (u32) nameIndex < 0x3e) {
+        marker->mVisible = TRUE;
+        x = gAreaMarkerPositions[nameIndex * 0x2];
+        y = gAreaMarkerPositions[(nameIndex << 1) + 1];
+        marker->mX = x;
+        marker->mY = y;
         return;
     }
-    v3->mVisible = 0;
+    marker->mVisible = FALSE;
 }
 /* nothing reads it */
 s32 data_ov002_021299a0;
 
 typedef s32 (*FN)(...);
 
-void CFieldUpperNormal::func_ov002_02107f5c() {
-    CFieldContext *v1;
-    CMenuComponent *v3;
+void CFieldUpperNormal::UpdateQuestMarkers() {
+    CFieldContext *context;
+    CMenuComponent *playerIcon;
     s32 i;
     s32 count;
-    CFieldActor *v12;
-    s32 v13;
-    s32 v14;
-    struct CFieldActorManage *v5;
-    CMenuButton *v15;
-    s32 v18;
-    CMenu *v2;
-    CMenuComponent *v20;
-    u32 v10;
-    s32 v7;
-    s32 v17;
+    CFieldActor *npc;
+    s32 iconKind;
+    s32 markerAnim;
+    struct CFieldActorManage *npcManage;
+    CMenuButton *marker;
+    s32 screenY;
+    CMenu *menu;
+    CMenuComponent *hiddenMarker;
+    u32 markerCount;
+    s32 scale;
+    s32 screenX;
 
-    s32 sp10[8] = {36, 37, 38, 39, 40, 41, 42, 43};
-    v2 = mUnk_08.mScreens[1].mCurrentMenu;
-    if (v2 == 0) {
+    s32 markerIds[8] = {36, 37, 38, 39, 40, 41, 42, 43};
+    menu = mMenuManager.mScreens[1].mCurrentMenu;
+    if (menu == NULL) {
         return;
     }
-    v3 = v2->FindComponent(0xa);
-    if (v3 == 0 || (v1 = gFieldContext) == 0) {
+    playerIcon = menu->FindComponent(0xa);
+    if (playerIcon == NULL || (context = gFieldContext) == NULL) {
         return;
     }
-    v5 = v1->mNpcManage;
-    if (v5 == 0) {
+    npcManage = context->mNpcManage;
+    if (npcManage == NULL) {
         return;
     }
-    count = v5->mActorCount;
-    v7 = func_ov002_02108184();
-    v1->GetPlayer(-1)->GetPosition();
-    v10 = 0;
+    count = npcManage->mActorCount;
+    scale = GetMapScale();
+    context->GetPlayer(-1)->GetPosition();
+    markerCount = 0;
     for (i = 0; i < count; i++) {
-        v12 = (CFieldActor *) v5->GetActor(i);
-        if (v12 != 0 && v12->mEnabled != 0) {
-            v13 = v12->mUnk_1d8.mKind;
-            switch (v13) {
+        npc = (CFieldActor *) npcManage->GetActor(i);
+        if (npc != NULL && npc->mEnabled != FALSE) {
+            iconKind = npc->mUnk_1d8.mKind;
+            switch (iconKind) {
                 case 7:
-                    v14 = 1;
+                    markerAnim = 1;
                     break;
                 case 8:
-                    v14 = 2;
+                    markerAnim = 2;
                     break;
                 default:
                     continue;
             }
-            v15 = (CMenuButton *) v2->FindComponent(sp10[v10]);
-            s32 x = v12->GetPosition()->mX;
-            s32 y = v12->GetPosition()->mY;
-            v17 = (x >> 0xc) / v7 + 8 - mUnk_23ec;
-            v17 += v3->mX;
-            v18 = (y >> 0xc) / v7 + 8 - mUnk_23f0;
-            v18 += v3->mY;
-            if (v17 >= 0x69 && v18 >= 4 && v17 <= 0xfd && v18 <= 0x8d) {
-                v15->mVisible = 1;
-                v15->SetAnimation(v14);
-                v15->mCell.mPriority = 2;
-                v15->mX = v17;
-                v10++;
-                v15->mY = v18;
-                if (v10 >= 8) {
+            marker = (CMenuButton *) menu->FindComponent(markerIds[markerCount]);
+            s32 x = npc->GetPosition()->mX;
+            s32 y = npc->GetPosition()->mY;
+            screenX = (x >> 0xc) / scale + 8 - mMapX;
+            screenX += playerIcon->mX;
+            screenY = (y >> 0xc) / scale + 8 - mMapY;
+            screenY += playerIcon->mY;
+            if (screenX >= 0x69 && screenY >= 4 && screenX <= 0xfd && screenY <= 0x8d) {
+                marker->mVisible = TRUE;
+                marker->SetAnimation(markerAnim);
+                marker->mCell.mPriority = 2;
+                marker->mX = screenX;
+                markerCount++;
+                marker->mY = screenY;
+                if (markerCount >= 8) {
                     break;
                 }
             }
         }
     }
-    for (; v10 < 8; v10++) {
-        v20 = v2->FindComponent(sp10[v10]);
-        v20->mVisible = 0;
+    for (; markerCount < 8; markerCount++) {
+        hiddenMarker = menu->FindComponent(markerIds[markerCount]);
+        hiddenMarker->mVisible = FALSE;
     }
 }
 
-s32 CFieldUpperNormal::func_ov002_02108184() {
-    CFieldContext *v1;
+s32 CFieldUpperNormal::GetMapScale() {
+    CFieldContext *context;
 
-    v1 = gFieldContext;
-    if (v1 == 0) {
+    context = gFieldContext;
+    if (context == NULL) {
         return 0;
     }
-    return v1->GetMapParams()->mUnk_7a != 0 ? 8 : 4;
+    return context->GetMapParams()->mUnk_7a != 0 ? 8 : 4;
 }

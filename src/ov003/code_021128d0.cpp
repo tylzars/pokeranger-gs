@@ -81,7 +81,7 @@ void CSkyUpper::func_ov003_02112940() {
     if (!v1) {
         return;
     }
-    v1->func_v6();
+    v1->ReleaseScreen();
     v2 = mUnk_0c;
     if (v2) {
         delete v2;
@@ -133,7 +133,7 @@ void CSkyUpper::func_ov003_02112994(s32 a1) {
 
 s32 CSkyUpper::func_v5() {
     if (mUnk_10 != 2 && mUnk_10 != 5 && mUnk_0c) {
-        mUnk_0c->func_v7();
+        mUnk_0c->UpdateScreen();
     }
     func_ov003_02112c34();
     return 1;
@@ -141,7 +141,7 @@ s32 CSkyUpper::func_v5() {
 
 void CSkyUpper::func_v6() {
     if (mUnk_10 != 2 && mUnk_10 != 5 && mUnk_0c) {
-        mUnk_0c->func_v8();
+        mUnk_0c->DrawScreen();
     }
 }
 
@@ -153,7 +153,7 @@ void CSkyUpper::func_v7() {
 
 void CSkyUpper::func_v8() {
     if (mUnk_10 != 2 && mUnk_10 != 5 && mUnk_0c) {
-        mUnk_0c->func_v10();
+        mUnk_0c->UpdateBeforeVBlank();
     }
     if (reg_G2_BLDCNT != 0) {
         return;
@@ -191,9 +191,9 @@ void CSkyUpper::func_ov003_02112b94(s32 a1) {
 
 void CSkyUpper::func_ov003_02112be4(s32 a1) {
     func_ov003_02112994(a1);
-    mUnk_0c->func_v3();
-    mUnk_0c->func_v4();
-    mUnk_0c->func_v5();
+    mUnk_0c->InitDisplay();
+    mUnk_0c->InitScreen();
+    mUnk_0c->LoadScreen();
     mUnk_08 = 0;
     mUnk_10 = 0x5;
 }
@@ -209,8 +209,8 @@ void CSkyUpper::func_ov003_02112c34() {
                 return;
             }
             func_ov003_02112994(mUnk_08);
-            mUnk_0c->func_v3();
-            mUnk_0c->func_v4();
+            mUnk_0c->InitDisplay();
+            mUnk_0c->InitScreen();
             mUnk_08 = 0;
             mUnk_10 = 2;
             break;
@@ -218,11 +218,11 @@ void CSkyUpper::func_ov003_02112c34() {
         case 3:
             switch (v1) {
                 case 2:
-                    if (mUnk_0c->func_v5() == 0) {
+                    if (mUnk_0c->LoadScreen() == 0) {
                         return;
                     }
                 case 3:
-                    if (mUnk_0c->func_v13() == 0) {
+                    if (mUnk_0c->TryFinishScreenLoad() == 0) {
                         return;
                     }
                     break;
@@ -231,7 +231,7 @@ void CSkyUpper::func_ov003_02112c34() {
                 mUnk_10 = 1;
                 return;
             }
-            mUnk_0c->func_v2();
+            mUnk_0c->OnLoaded();
             mUnk_10 = 4;
             v2->StartFadeIn(1, 0xf, 1);
             break;
@@ -241,10 +241,10 @@ void CSkyUpper::func_ov003_02112c34() {
             }
             break;
         case 5:
-            if (mUnk_0c->func_v5() == 0) {
+            if (mUnk_0c->LoadScreen() == 0) {
                 return;
             }
-            mUnk_0c->func_v2();
+            mUnk_0c->OnLoaded();
             mUnk_10 = 0;
             break;
     }

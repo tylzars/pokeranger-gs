@@ -615,7 +615,7 @@ void CMultiPlayPartnerAddFieldPartyState::Leave(CFieldContext *context) {
         gEnvEffectManage.FreeEffectTexture(0x7e);
         mFreesEffectTexture = FALSE;
     }
-    context->mUpper->ChangeScreen(1, 0, 1, 0);
+    context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
 }
 
 void CMultiPlayPartnerAddFieldPartyState::DrawState() {}

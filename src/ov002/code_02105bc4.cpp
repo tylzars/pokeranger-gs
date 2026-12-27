@@ -33,82 +33,82 @@
 #include "main/code_02062d28.h"
 #include "ov003/code_021018e4.h"
 
-u8 data_ov002_02124644[5] = "Proc";
+u8 gProcFunctionName[5] = "Proc";
 
-extern u8 data_ov002_02124644[];
+extern u8 gProcFunctionName[];
 
-s32 FieldMapScript::func_ov002_02105bc4() {
-    s32 v1;
+s32 FieldMapScript::RunProc() {
+    BOOL isLoaded;
 
-    v1 = mScript.mFileLoadState == 5;
-    if (v1 == 0) {
+    isLoaded = mScript.mFileLoadState == 5;
+    if (isLoaded == FALSE) {
         return 1;
     }
     mRunner.Init(mStack, 0x40);
-    return mRunner.RunNamedFunction((mScript.GetScriptBlock()), data_ov002_02124644, 0);
+    return mRunner.RunNamedFunction((mScript.GetScriptBlock()), gProcFunctionName, 0);
 }
 
 CActor *CFieldNpcManage::func_v8() {
     new CFieldNpc();
 }
 
-void CFieldActorManage::func_ov002_02105c3c() {
-    u32 v1;
-    CFieldNpc *v2;
+void CFieldActorManage::HideQuestIcons() {
+    u32 i;
+    CFieldNpc *npc;
 
     if (!mActors) {
         return;
     }
-    v1 = 0;
-    for (; v1 < mCapacity; v1++) {
-        v2 = (CFieldNpc *) mActors[v1];
-        if (v2 && v2->mEnabled != 0) {
-            switch (v2->mUnk_1d8.mKind) {
+    i = 0;
+    for (; i < mCapacity; i++) {
+        npc = (CFieldNpc *) mActors[i];
+        if (npc && npc->mEnabled != FALSE) {
+            switch (npc->mUnk_1d8.mKind) {
                 case 7:
                 case 8:
-                    v2->mUnk_1d8.Hide();
+                    npc->mUnk_1d8.Hide();
                     break;
             }
         }
     }
 }
 
-void CFieldActorManage::func_ov002_02105cac() {
-    s32 v1;
-    struct QuestEntry *v3;
-    s32 v4;
-    s32 v5;
-    s32 v2;
-    CFieldNpc *v6;
+void CFieldActorManage::ShowQuestIcons() {
+    s32 questNo;
+    struct QuestEntry *quest;
+    s32 questValue;
+    s32 iconKind;
+    s32 mapId;
+    CFieldNpc *client;
 
     if (!mActors) {
         return;
     }
-    v2 = gFieldContext->mMapId;
-    for (v1 = 0; v1 < 0x3c; v1++) {
-        v3 = GetQuestEntry(v1);
-        if (v3->mMapId == v2) {
-            v4 = gSaveData.GetQuestValue(v1, 0);
-            v5 = -1;
-            switch (v4) {
+    mapId = gFieldContext->mMapId;
+    for (questNo = 0; questNo < 0x3c; questNo++) {
+        quest = GetQuestEntry(questNo);
+        if (quest->mMapId == mapId) {
+            questValue = gSaveData.GetQuestValue(questNo, 0);
+            iconKind = -1;
+            switch (questValue) {
                 case 1:
-                    v5 = 7;
+                    iconKind = 7;
                     break;
                 case 2:
                 case 3:
                 case 4:
                 case 5:
-                    v5 = 8;
+                    iconKind = 8;
                     break;
                 case 6:
                     break;
             }
-            if (v5 > 0 && (v6 = (CFieldNpc *) FindActor(v3->mClientActorId))) {
-                v6->mUnk_1d8.Show(v5);
-                v6->UpdateIcon();
+            if (iconKind > 0 && (client = (CFieldNpc *) FindActor(quest->mClientActorId))) {
+                client->mUnk_1d8.Show(iconKind);
+                client->UpdateIcon();
             }
         }
     }
 }
 
-CFieldNpcManage data_ov002_02129960;
+CFieldNpcManage gFieldNpcManage;

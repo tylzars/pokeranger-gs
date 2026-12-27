@@ -83,9 +83,9 @@ CFieldUpperSingle::CFieldUpperSingle() {}
 
 CFieldUpperSingle::~CFieldUpperSingle() {}
 
-void CFieldUpperSingle::func_v2() {}
+void CFieldUpperSingle::OnLoaded() {}
 
-void CFieldUpperSingle::func_v3() {
+void CFieldUpperSingle::InitDisplay() {
     BgControl b28;
     struct BgControlParams b0;
 
@@ -110,7 +110,7 @@ void CFieldUpperSingle::func_v3() {
     GXS_SetVisiblePlane(0x18);
 }
 
-void CFieldUpperSingle::func_v4() {
+void CFieldUpperSingle::InitScreen() {
     mUnk_2390 = 0;
     mUnk_2394 = gSaveData.GetSceneArg(0);
     mUnk_2398 = gSaveData.GetSceneArg(1) - 1;
@@ -120,7 +120,7 @@ void CFieldUpperSingle::func_v4() {
     }
 }
 
-s32 CFieldUpperSingle::func_v5() {
+s32 CFieldUpperSingle::LoadScreen() {
     u32 v2;
     s32 v3;
 
@@ -194,6 +194,6 @@ s32 CFieldUpperSingle::func_v5() {
     return 0;
 }
 
-void CFieldUpperSingle::func_v6() {
+void CFieldUpperSingle::ReleaseScreen() {
     mUnk_08.Release();
 }

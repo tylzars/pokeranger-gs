@@ -46,9 +46,9 @@ CCaptureUpperResultScreen::CCaptureUpperResultScreen() {}
 
 CCaptureUpperResultScreen::~CCaptureUpperResultScreen() {}
 
-void CCaptureUpperResultScreen::func_v2() {}
+void CCaptureUpperResultScreen::OnLoaded() {}
 
-void CCaptureUpperResultScreen::func_v3() {
+void CCaptureUpperResultScreen::InitDisplay() {
     BgControl sp1c;
     struct BgControlParams sp0;
 
@@ -72,7 +72,7 @@ void CCaptureUpperResultScreen::func_v3() {
     GXS_SetVisiblePlane(0x12);
 }
 
-void CCaptureUpperResultScreen::func_v4() {
+void CCaptureUpperResultScreen::InitScreen() {
     mUnk_239c = 0;
     mUnk_23a0 = 0;
     mUnk_2394 = (gMessageFiles.FindOrLoad(0x10000e9));
@@ -88,7 +88,7 @@ void CCaptureUpperResultScreen::func_v4() {
     mUnk_23c9 = 0;
 }
 
-s32 CCaptureUpperResultScreen::func_v5() {
+s32 CCaptureUpperResultScreen::LoadScreen() {
     s32 v1;
     s32 v3;
     CCapturePlayer *v4;
@@ -150,13 +150,13 @@ s32 CCaptureUpperResultScreen::func_v5() {
     }
 }
 
-void CCaptureUpperResultScreen::func_v6() {
+void CCaptureUpperResultScreen::ReleaseScreen() {
     mUnk_08.Release();
     gMessageFiles.Unload(0x10000e9);
     gMessageFiles.Unload(0x100010c);
 }
 
-s32 CCaptureUpperResultScreen::func_v7() {
+s32 CCaptureUpperResultScreen::UpdateScreen() {
     s32 v1;
     CCapturePlayer *v2;
     class CCaptureContext *v3;
@@ -217,7 +217,7 @@ s32 CCaptureUpperResultScreen::func_v7() {
     return 0;
 }
 
-void CCaptureUpperResultScreen::func_v8() {
+void CCaptureUpperResultScreen::DrawScreen() {
     mUnk_08.Draw();
 }
 
@@ -225,7 +225,7 @@ void CCaptureUpperResultScreen::func_v9() {
     mUnk_08.NopMenuManager();
 }
 
-void CCaptureUpperResultScreen::func_v10() {
+void CCaptureUpperResultScreen::UpdateBeforeVBlank() {
     mUnk_08.ArrangeText();
 }
 

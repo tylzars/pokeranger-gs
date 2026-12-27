@@ -108,7 +108,7 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
     mTargetObjectManage = &gFieldTargetObjectManage;
     mCommuPlayerManage = &data_ov002_0212c838;
     mUnk_237c = &data_ov002_0212c968;
-    mNpcManage = &data_ov002_02129960;
+    mNpcManage = &gFieldNpcManage;
     if (mUnk_5698 != NULL) {
         delete mUnk_5698;
         mUnk_5698 = NULL;

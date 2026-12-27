@@ -18,7 +18,7 @@ struct Unkov002_02119bb0Z {
     /* 8 */ s8 *mUnk_08;
 };
 
-extern class CFieldUpper data_ov002_02129980;
+extern class CFieldUpper gFieldUpper;
 
 s32 func_ov002_02119a50(struct Unkov002_02119644 *a0);
 s32 func_ov002_02119ac4(struct Unkov002_02119644 *a0);

@@ -78,7 +78,7 @@ public:
     void UpdateIcon();
     void ShowShadow();
     void SetShadowScale(s32 a1, s32 a2);
-    void func_ov002_02106004();
+    void AddCollisionShape();
     void DisableFootSteps();
     void PlayFootStep(s32 a1, s32 a2);
 
@@ -114,8 +114,8 @@ public:
 struct CFieldActorManage : public CActorManage {
     using CActorManage::func_v3;
     virtual void func_v3();
-    void func_ov002_02105c3c();
-    void func_ov002_02105cac();
+    void HideQuestIcons();
+    void ShowQuestIcons();
 };
 
 class CFieldTargetObjectManage : public CFieldActorManage {

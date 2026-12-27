@@ -122,7 +122,7 @@ void CFieldAuthoringEventState::Enter(CFieldContext *context) {
     }
     mScriptRunner.Init(mScriptStack, 0x80);
     context->GetPlayer(-1)->SetFacingMode(1, NULL);
-    context->mNpcManage->func_ov002_02105c3c();
+    context->mNpcManage->HideQuestIcons();
     mUnk_178 = FALSE;
     mHiddenFlags &= ~1;
     mHiddenFlags &= ~2;
@@ -148,9 +148,9 @@ static inline void func_ov002_020e18b4_inline5(s32 a) {
     } else {
         gSaveData.mUpperPlayerIconVisible = FALSE;
     }
-    const CFieldUpper *p = &data_ov002_02129980;
-    if (p->mScreenKind == 1 && p->mScreen) {
-        ((CFieldUpperNormal *) p->mScreen)->func_ov002_0210779c(a);
+    const CFieldUpper *p = &gFieldUpper;
+    if (p->mScreenKind == FIELD_UPPER_SCREEN_NORMAL && p->mScreen) {
+        ((CFieldUpperNormal *) p->mScreen)->SetPlayerIconVisible(a);
     }
 }
 
@@ -220,7 +220,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 gSaveData.GetSaveValue_inline()->mRideKind = -1;
                 *&a1->GetPlayer(-1)->mRideKind = -1;
             }
-            a1->mUpper->ChangeScreen(1, 0, 1, 0);
+            a1->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
             return;
         }
         case 10:
@@ -592,7 +592,7 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     gFieldEventActorManage.RemoveAllActors();
     context->mStateDataManage.DeleteAllData();
     (context->GetPlayer(-1))->SetFacingMode(0, NULL);
-    context->mNpcManage->func_ov002_02105cac();
+    context->mNpcManage->ShowQuestIcons();
     if ((gSaveData.GetSaveValue(0xb) != 0 || gSaveData.GetSaveValue(0x12) != 0 || gSaveData.GetSaveValue(0x13) != 0) &&
         !gSaveData.GetSaveValue_inline()->mIsLeftButtonLocked && *&context->mMapKind == 0 &&
         !gSaveData.GetSaveValue_inline()->mUnk_00_7) {
@@ -609,8 +609,8 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     if (mIsPartyNpcHidden != 0) {
         gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden = TRUE;
     }
-    CFieldUpper *upper = &data_ov002_02129980;
-    upper->func_ov002_02106860();
+    CFieldUpper *upper = &gFieldUpper;
+    upper->EnablePlayerFollow();
     if (gSaveData.mFlags << 0x1e >> 0x1f != 0) {
         return;
     }
@@ -618,14 +618,14 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     if (!upper) {
         return;
     }
-    if (upper->mScreenKind != 1) {
+    if (upper->mScreenKind != FIELD_UPPER_SCREEN_NORMAL) {
         return;
     }
     upperScreen = upper->mScreen;
     if (upperScreen == NULL) {
         return;
     }
-    ((CFieldUpperNormal *) upperScreen)->func_ov002_0210779c(1);
+    ((CFieldUpperNormal *) upperScreen)->SetPlayerIconVisible(1);
 }
 
 BOOL CFieldAuthoringEventState::IsLoadPending() {

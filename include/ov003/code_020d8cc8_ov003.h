@@ -12,15 +12,15 @@ class CCaptureUpperPokemonScreen : public CUpperScreenBase {
 public:
     CCaptureUpperPokemonScreen();
     virtual ~CCaptureUpperPokemonScreen();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
+    virtual void OnLoaded();
+    virtual void InitDisplay();
+    virtual void InitScreen();
+    virtual s32 LoadScreen();
+    virtual void ReleaseScreen();
+    virtual s32 UpdateScreen();
+    virtual void DrawScreen();
     virtual void func_v9();
-    virtual void func_v10();
+    virtual void UpdateBeforeVBlank();
 
     /* 0008 */ struct LoadedMessageFile *mUnk_08;
     /* 000c */ struct LoadedMessageFile *mUnk_0c;

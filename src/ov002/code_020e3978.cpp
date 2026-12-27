@@ -96,7 +96,7 @@ void CFieldChargeState::Enter(CFieldContext *contextArg) {
     gSaveData.SetSceneArg(0, (s16) mPokemon->mPokemonId);
     gSaveData.SetSceneArg(1, 0);
     context->mUpper->mUsesFade = TRUE;
-    context->mUpper->ChangeScreen(3, 0, 1, 0);
+    context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_POKEMON, 0, 1, 0);
     playerGauge = context->mPlayerGauge;
     if (playerGauge->mState != PLAYER_GAUGE_STATE_SMALL) {
         return;
@@ -121,7 +121,7 @@ void CFieldChargeState::Leave(CFieldContext *context) {
     mPokemon = NULL;
     gFieldEventActorManage.RemoveAllActors();
     context->mStateDataManage.DeleteAllData();
-    context->mUpper->ChangeScreen(1, 0, 1, 0);
+    context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
 }
 
 CFieldChargeState gFieldChargeState;

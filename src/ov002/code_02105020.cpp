@@ -50,6 +50,7 @@
 #include "ov002/code_020ea8c0.h"
 #include "ov002/code_020eb434.h"
 #include "main/code_02023108.h"
+#include "registers.h"
 
 CFieldPlayerGauge::CFieldPlayerGauge() {
     mTouchable.mUnk_04 = this;
@@ -77,14 +78,14 @@ static inline BOOL func_ov002_021051b4_inline(CFieldContext *a1) {
     return b;
 }
 
-s32 CFieldPlayerGauge::IsTouchHit(s32 a1, s32 a2) {
-    struct Vec2 v2;
-    struct Vec2 v1;
+s32 CFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
+    struct Vec2 worldPoint;
+    struct Vec2 screenPoint;
 
-    v2.mX = a1;
-    v2.mY = a2;
-    WorldToScreen(&gFieldContext->mCamera.mCamera.mPos, &v2, &v1);
-    mButtonable.mUnk_10 = CheckEnabledButtonTouchAt(v1.mX >> 12, v1.mY >> 12, FALSE);
+    worldPoint.mX = x;
+    worldPoint.mY = y;
+    WorldToScreen(&gFieldContext->mCamera.mCamera.mPos, &worldPoint, &screenPoint);
+    mButtonable.mUnk_10 = CheckEnabledButtonTouchAt(screenPoint.mX >> 12, screenPoint.mY >> 12, FALSE);
     switch (mButtonable.mUnk_10) {
         case PLAYER_GAUGE_BUTTON_LEFT:
             return 1;
@@ -94,67 +95,67 @@ s32 CFieldPlayerGauge::IsTouchHit(s32 a1, s32 a2) {
     return 0;
 }
 
-s32 CFieldPlayerGauge::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
-    if (func_ov002_021051b4_inline(a1)) {
+s32 CFieldPlayerGauge::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
+    if (func_ov002_021051b4_inline(context)) {
         PressButton(mButtonable.mUnk_10);
         switch (mButtonable.mUnk_10) {
             case PLAYER_GAUGE_BUTTON_LEFT:
                 if (mButtonVariant == 0) {
-                    a1->mTouchFlags.mStartsSign = 1;
+                    context->mTouchFlags.mStartsSign = TRUE;
                 } else {
-                    a1->mTouchFlags.mStartsGetoff = 1;
+                    context->mTouchFlags.mStartsGetoff = TRUE;
                 }
                 break;
             case PLAYER_GAUGE_BUTTON_RIGHT:
-                a1->mTouchFlags.mStartsMenu = 1;
+                context->mTouchFlags.mStartsMenu = TRUE;
                 break;
         }
     }
     return 1;
 }
 
-s32 CFieldPlayerGauge::OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayerGauge::OnTouchReleased(CFieldContext *context, s32 x, s32 y) {
     return 1;
 }
 
-void CFieldPlayerGauge::OnTouchExited(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldPlayerGauge::OnTouchExited(CFieldContext *context, s32 x, s32 y) {}
 
-s32 CFieldPlayerGauge::OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldPlayerGauge::OnTouchHeld(CFieldContext *context, s32 x, s32 y) {
     return 1;
 }
 
-u16 CFieldPlayerGauge::GetWantedKeys(u16 a1) {
-    return 0x300;
+u16 CFieldPlayerGauge::GetWantedKeys(u16 activeKeys) {
+    return PAD_KEY_R | PAD_KEY_L;
 }
 
-u16 CFieldPlayerGauge::OnKeyPressed(CFieldContext *a1, u16 a2) {
-    if (mState == PLAYER_GAUGE_STATE_SHOWN && func_ov002_021051b4_inline(a1)) {
-        if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 && (a2 & 0x100)) {
+u16 CFieldPlayerGauge::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
+    if (mState == PLAYER_GAUGE_STATE_SHOWN && func_ov002_021051b4_inline(context)) {
+        if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 && (pressedKeys & PAD_KEY_R)) {
             PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
-            a1->mTouchFlags.mStartsMenu = 1;
-            return 0x100;
+            context->mTouchFlags.mStartsMenu = TRUE;
+            return PAD_KEY_R;
         }
-        if (IsButtonEnabled(1) != 0 && (a2 & 0x200)) {
+        if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT) != 0 && (pressedKeys & PAD_KEY_L)) {
             PressButton(PLAYER_GAUGE_BUTTON_LEFT);
             if (mButtonVariant == 0) {
-                a1->mTouchFlags.mStartsSign = 1;
+                context->mTouchFlags.mStartsSign = TRUE;
             } else {
-                a1->mTouchFlags.mStartsGetoff = 1;
+                context->mTouchFlags.mStartsGetoff = TRUE;
             }
-            return 0x200;
+            return PAD_KEY_L;
         }
     }
     return 0;
 }
 
-u16 CFieldPlayerGauge::OnKeyHeld(CFieldContext *a1, u16 a2) {
+u16 CFieldPlayerGauge::OnKeyHeld(CFieldContext *context, u16 downKeys) {
     return 0;
 }
 
-u16 CFieldPlayerGauge::OnKeyReleased(CFieldContext *a1, u16 a2) {
+u16 CFieldPlayerGauge::OnKeyReleased(CFieldContext *context, u16 downKeys) {
     return 0;
 }
 
-u16 CFieldPlayerGauge::OnKeyRepeated(CFieldContext *a1, u16 a2) {
+u16 CFieldPlayerGauge::OnKeyRepeated(CFieldContext *context, u16 downKeys) {
     return 0;
 }

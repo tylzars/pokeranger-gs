@@ -32,17 +32,17 @@
 #include "main/code_02062d28.h"
 #include "ov003/code_021018e4.h"
 
-u8 data_ov002_0212463c[6] = "Leave";
+u8 gLeaveFunctionName[6] = "Leave";
 
-extern u8 data_ov002_0212463c[];
+extern u8 gLeaveFunctionName[];
 
-s32 FieldMapScript::func_ov002_02105b6c() {
-    s32 v1;
+s32 FieldMapScript::RunLeave() {
+    BOOL isLoaded;
 
-    v1 = mScript.mFileLoadState == 5;
-    if (v1 == 0) {
+    isLoaded = mScript.mFileLoadState == 5;
+    if (isLoaded == FALSE) {
         return 1;
     }
     mRunner.Init(mStack, 0x40);
-    return mRunner.RunNamedFunction((mScript.GetScriptBlock()), data_ov002_0212463c, 0);
+    return mRunner.RunNamedFunction((mScript.GetScriptBlock()), gLeaveFunctionName, 0);
 }

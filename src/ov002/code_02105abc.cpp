@@ -33,10 +33,10 @@
 #include "ov003/code_021018e4.h"
 
 s32 FieldMapScript::RunEnter() {
-    s32 v1;
+    BOOL isLoaded;
 
-    v1 = mScript.mFileLoadState == 5;
-    if (v1 == 0) {
+    isLoaded = mScript.mFileLoadState == 5;
+    if (isLoaded == FALSE) {
         return 1;
     }
     mRunner.Init(mStack, 0x40);
@@ -44,10 +44,10 @@ s32 FieldMapScript::RunEnter() {
 }
 
 s32 FieldMapScript::RunReturn() {
-    s32 v1;
+    BOOL isLoaded;
 
-    v1 = mScript.mFileLoadState == 5;
-    if (v1 == 0) {
+    isLoaded = mScript.mFileLoadState == 5;
+    if (isLoaded == FALSE) {
         return 1;
     }
     mRunner.Init(mStack, 0x40);

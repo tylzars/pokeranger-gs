@@ -111,7 +111,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
                 gSaveData.SetSceneArg(0, (s16) mSelectedPokemon->mPokemonId);
                 gSaveData.SetSceneArg(1, 0);
                 context->mUpper->mUsesFade = TRUE;
-                context->mUpper->ChangeScreen(3, 0, 1, 0);
+                context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_POKEMON, 0, 1, 0);
                 mIsPokemonInfoRequested = FALSE;
             }
         } else {
@@ -119,13 +119,14 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
                 if (mTargetObject != NULL && mIsTargetInfoShown == FALSE) {
                     gSaveData.SetSceneArg(0, (s16) mTargetObject->mParamIndex);
                     context->mUpper->mUsesFade = TRUE;
-                    context->mUpper->ChangeScreen(2, 0, 1, 0);
+                    context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_TARGET, 0, 1, 0);
                     mIsTargetInfoShown = TRUE;
                 }
                 mIsTargetInfoRequested = FALSE;
             }
             if (mIsPartyButtonPending == TRUE) {
-                if (context->mUpper->mScreenKind == 2 && context->mUpper->mSwitchState == 0) {
+                if (context->mUpper->mScreenKind == FIELD_UPPER_SCREEN_TARGET &&
+                    context->mUpper->mSwitchState == FIELD_UPPER_SWITCH_NONE) {
                     CFieldUpperTarget *targetScreen = (CFieldUpperTarget *) context->mUpper->mScreen;
                     for (s32 i = 0; i < mPokemonCount; i++) {
                         targetScreen->func_ov002_02109704(GetPartyIndex(mPokemon[i]), 1);
@@ -226,10 +227,10 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
             mLineHandle.ClearActors();
             CFieldUpper *fieldUpper = context->mUpper;
             switch (fieldUpper->mScreenKind) {
-                case 2:
-                case 3:
+                case FIELD_UPPER_SCREEN_TARGET:
+                case FIELD_UPPER_SCREEN_POKEMON:
                     fieldUpper->mUsesFade = 1;
-                    context->mUpper->ChangeScreen(1, 0, 1, 0);
+                    context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
                     break;
                 default:
                     fieldUpper->mIsReturnTimed = 1;

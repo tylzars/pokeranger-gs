@@ -227,15 +227,15 @@ void CFieldContext::InitField(Unk0203f4a8 *params) {
     mPlayer->mPlayerVramBlock = GetPlayerVramBlock();
     mPlayer->mSharedVramBlock = GetSharedVramBlock();
     loadManage->Load(&mCommonScript, 0x507, NULL, 0);
-    mUpper = &data_ov002_02129980;
+    mUpper = &gFieldUpper;
     if (mUpper != NULL) {
-        mUpper->func_v2();
-        mUpper->func_v3();
+        mUpper->Init();
+        mUpper->Load();
     }
     mWildPokemonManage = &gFieldWildPokemonManage;
     mTargetObjectManage = &gFieldTargetObjectManage;
     mCommuPlayerManage = NULL;
-    mNpcManage = &data_ov002_02129960;
+    mNpcManage = &gFieldNpcManage;
     {
         struct FieldManageCapacities e = {4, 8, 4, 16, 64, 64, 128, 32, 32, 32, 32, 64};
 
@@ -408,7 +408,7 @@ void CFieldContext::ReleaseField() {
     ReleaseManagers();
     upper = mUpper;
     if (upper) {
-        upper->func_v4();
+        upper->Release();
     }
     player = mPlayer;
     if (player) {
@@ -625,7 +625,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
             mEventRectManage.UpdateRects(this, GetPlayer(-1)->GetPosition());
         }
         if (GetActiveFlags() & 0x10000) {
-            mMapEventScript.func_ov002_02105bc4();
+            mMapEventScript.RunProc();
         }
         if (mUpper != NULL) {
             mUpper->UpdateUpper(frames);
@@ -757,7 +757,7 @@ void CFieldContext::UpdateAfterSwap() {
     if (!upper) {
         return;
     }
-    upper->func_v6();
+    upper->Draw();
 }
 
 void CFieldContext::AddFieldDrawables() {
@@ -820,7 +820,7 @@ void CFieldContext::UpdateFieldBeforeVBlank() {
     if (!upper) {
         return;
     }
-    upper->func_v8();
+    upper->UpdateBeforeVBlank();
 }
 
 void CFieldContext::SetContactPokemon(CFieldPokemon *pokemon) {
@@ -1051,7 +1051,7 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
             }
             break;
     }
-    mNpcManage->func_ov002_02105cac();
+    mNpcManage->ShowQuestIcons();
 }
 
 const s32 gPokemonScriptNumbers[4] = {0x41a, -1, 0x41b, 0x416};
@@ -1588,10 +1588,10 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                 p->SetAnim(1, 0);
                 LoadMapContents_inline11(p, x);
                 p->SetFacingAngle((u16) ((e->mUnk_04 + 1) << 14));
-                p->mUnk_83c = e->mUnk_08;
+                p->mScriptNumber = e->mUnk_08;
                 p->mUnk_08 = params->mUnk_4c + i;
                 p->mDrawImp.mPolygonId = 5;
-                p->func_ov002_02106004();
+                p->AddCollisionShape();
                 if (e->mUnk_0c == 0) {
                     switch (e->mUnk_06) {
                         case 0x60:
@@ -1640,7 +1640,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
     if (mMapKind != 10) {
         ShowNormalUpperScreen(1);
     } else if (mUpper != NULL) {
-        mUpper->ChangeScreen(5, 0, 1, 1);
+        mUpper->ChangeScreen(FIELD_UPPER_SCREEN_LOBBY, 0, 1, 1);
     }
     SumTexVramBlockSizesWrapper(&gTexturePool.mVramManagerWork);
     SumPlttVramBlockSizesWrapper(&gPalettePool.mVramManagerWork);
@@ -1658,7 +1658,7 @@ void CFieldTargetObject::Enable() {
 }
 
 void CFieldNpc::Enable() {
-    mUnk_81c.mUnk_18 |= FIELD_SHAPE_ENABLED;
+    mCollisionShape.mUnk_18 |= FIELD_SHAPE_ENABLED;
     mEnabled = 1;
 }
 
@@ -1722,7 +1722,7 @@ void CFieldContext::PrepareMapChange(s32 mapId) {
 
     gFieldTouchManage.Reset();
     gFieldButtonManage.Reset();
-    mMapEventScript.func_ov002_02105b6c();
+    mMapEventScript.RunLeave();
     UnloadMap();
     saveData = &gSaveData;
     saveData->ResetMapState();
@@ -2516,7 +2516,7 @@ void CFieldContext::ShowNormalUpperScreen(s32 isImmediate) {
     if (upper == NULL) {
         return;
     }
-    upper->ChangeScreen(1, 0, 1, isImmediate);
+    upper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, isImmediate);
 }
 
 s32 CFieldContext::GetPartnerActorBuffer() {

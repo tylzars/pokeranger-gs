@@ -125,7 +125,7 @@ void CFieldTeleportState::Enter(CFieldContext *context) {
     gSaveData.SetSceneArg(0, (s16) mPokemon->mPokemonId);
     gSaveData.SetSceneArg(1, 0);
     context->mUpper->mUsesFade = TRUE;
-    context->mUpper->ChangeScreen(3, 0, 1, 0);
+    context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_POKEMON, 0, 1, 0);
     context->GetPlayer(-1)->ResetMoveState();
     mFreesEffectTexture = FALSE;
 }
@@ -146,7 +146,7 @@ void CFieldTeleportState::Leave(CFieldContext *context) {
         gEnvEffectManage.FreeEffectTexture(0x7e);
         mFreesEffectTexture = FALSE;
     }
-    context->mUpper->ChangeScreen(1, 0, 1, 0);
+    context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
 }
 
 static inline void func_ov002_020e457c_inline(s32 a) {

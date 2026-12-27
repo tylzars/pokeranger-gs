@@ -195,7 +195,7 @@ void CCaptureUpper::func_ov003_020d59e4() {
     if (!v1) {
         return;
     }
-    v1->func_v6();
+    v1->ReleaseScreen();
     v2 = mUnk_0c;
     if (v2) {
         delete v2;
@@ -242,7 +242,7 @@ void CCaptureUpper::func_ov003_020d5a50(s32 a1) {
 
 s32 CCaptureUpper::func_v5() {
     if (mUnk_10 != 2 && mUnk_0c) {
-        mUnk_0c->func_v7();
+        mUnk_0c->UpdateScreen();
     }
     func_ov003_020d5ca0();
     return 1;
@@ -250,7 +250,7 @@ s32 CCaptureUpper::func_v5() {
 
 void CCaptureUpper::func_v6() {
     if (mUnk_10 != 2 && mUnk_0c) {
-        mUnk_0c->func_v8();
+        mUnk_0c->DrawScreen();
     }
 }
 
@@ -262,7 +262,7 @@ void CCaptureUpper::func_v7() {
 
 void CCaptureUpper::func_v8() {
     if (mUnk_10 != 2 && mUnk_0c) {
-        mUnk_0c->func_v10();
+        mUnk_0c->UpdateBeforeVBlank();
     }
 }
 
@@ -320,7 +320,7 @@ void CCaptureUpper::func_ov003_020d5ca0() {
             if (mUnk_04 == v3) {
                 v4 = mUnk_0c;
                 if (v4->mUnk_04 != 0) {
-                    v4->func_v12();
+                    v4->StartReload();
                     mUnk_08 = 0;
                     mUnk_10 = 2;
                     return;
@@ -328,9 +328,9 @@ void CCaptureUpper::func_ov003_020d5ca0() {
             }
             func_ov003_020d5a50(v3);
             v5 = mUnk_0c;
-            v5->func_v3();
+            v5->InitDisplay();
             v6 = mUnk_0c;
-            v6->func_v4();
+            v6->InitScreen();
             mUnk_08 = 0;
             mUnk_10 = 2;
             return;
@@ -339,17 +339,17 @@ void CCaptureUpper::func_ov003_020d5ca0() {
             switch (v1) {
                 case 2:
                     v7 = mUnk_0c;
-                    if (v7->func_v5() == 0) {
+                    if (v7->LoadScreen() == 0) {
                         return;
                     }
                     v8 = mUnk_0c;
-                    if (v8->func_v13() == 0) {
+                    if (v8->TryFinishScreenLoad() == 0) {
                         return;
                     }
                     break;
                 case 3:
                     v9 = mUnk_0c;
-                    if (v9->func_v13() == 0) {
+                    if (v9->TryFinishScreenLoad() == 0) {
                         return;
                     }
                     break;
@@ -359,7 +359,7 @@ void CCaptureUpper::func_ov003_020d5ca0() {
                 return;
             }
             v10 = mUnk_0c;
-            v10->func_v2();
+            v10->OnLoaded();
             mUnk_10 = 4;
             v2->StartFadeIn(1, 0xf, 1);
             return;

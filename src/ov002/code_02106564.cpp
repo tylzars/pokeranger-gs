@@ -76,9 +76,9 @@
 #include "main/code_02008470.h"
 
 CFieldUpper::CFieldUpper() {
-    mScreen = 0;
-    mScreenKind = 0;
-    mSwitchState = 0;
+    mScreen = NULL;
+    mScreenKind = FIELD_UPPER_SCREEN_NONE;
+    mSwitchState = FIELD_UPPER_SWITCH_NONE;
     mReturnFrames = 0;
     mUsesFade = TRUE;
     mIsReturnTimed = FALSE;
@@ -87,321 +87,321 @@ CFieldUpper::CFieldUpper() {
 
 CFieldUpper::~CFieldUpper() {}
 
-void CFieldUpper::func_v2() {}
+void CFieldUpper::Init() {}
 
-void CFieldUpper::func_v9() {
+void CFieldUpper::Reset() {
     ReleaseScreen();
-    mSwitchState = 0;
+    mSwitchState = FIELD_UPPER_SWITCH_NONE;
 }
 
-s32 CFieldUpper::func_v3() {
+s32 CFieldUpper::Load() {
     return 1;
 }
 
-void CFieldUpper::func_v4() {
-    func_v9();
+void CFieldUpper::Release() {
+    Reset();
 }
 
 void CFieldUpper::ReleaseScreen() {
-    CUpperScreenBase *v1;
-    CUpperScreenBase *v2;
+    CUpperScreenBase *screen;
+    CUpperScreenBase *current;
 
-    v1 = mScreen;
-    if (!v1) {
+    screen = mScreen;
+    if (!screen) {
         return;
     }
-    v1->func_v6();
-    v2 = mScreen;
-    if (v2) {
-        delete v2;
-        mScreen = 0;
+    screen->ReleaseScreen();
+    current = mScreen;
+    if (current) {
+        delete current;
+        mScreen = NULL;
     }
-    mScreen = 0;
-    mScreenKind = 0;
+    mScreen = NULL;
+    mScreenKind = FIELD_UPPER_SCREEN_NONE;
 }
 
-void CFieldUpper::CreateScreen(s32 a1) {
+void CFieldUpper::CreateScreen(s32 screenKind) {
     ReleaseScreen();
-    mScreenKind = a1;
-    switch (a1) {
-        case 0:
+    mScreenKind = screenKind;
+    switch (screenKind) {
+        case FIELD_UPPER_SCREEN_NONE:
             break;
-        case 1:
+        case FIELD_UPPER_SCREEN_NORMAL:
             mScreen = new CFieldUpperNormal;
             break;
-        case 2:
+        case FIELD_UPPER_SCREEN_TARGET:
             mScreen = new CFieldUpperTarget;
             break;
-        case 3:
+        case FIELD_UPPER_SCREEN_POKEMON:
             mScreen = new CFieldUpperPokemon;
             break;
-        case 4:
+        case FIELD_UPPER_SCREEN_SINGLE:
             mScreen = new CFieldUpperSingle;
             break;
-        case 5:
+        case FIELD_UPPER_SCREEN_LOBBY:
             mScreen = new CFieldUpperLobby;
             break;
     }
 }
 
-s32 CFieldUpper::UpdateUpper(s32 a1) {
-    s32 v1;
-    struct HeapSet *v2;
-    s32 v3;
-    s32 v4;
-    CUpperScreenBase *v5;
-    s32 v6;
+s32 CFieldUpper::UpdateUpper(s32 elapsedFrames) {
+    s32 screenKind;
+    struct HeapSet *heaps;
+    s32 heapIndex;
+    s32 switchState;
+    CUpperScreenBase *screen;
+    s32 frames;
 
-    v1 = mScreenKind;
-    v2 = &gHeaps;
-    v3 = v2->mCurrentIndex;
-    v4 = mSwitchState;
-    v5 = (CUpperScreenBase *) v2->SetCurrent(1);
-    if (v4 != 2) {
-        v5 = mScreen;
-        if (v5) {
-            v5->func_v7();
-            if (mIsReturnTimed != 0) {
-                v6 = mReturnFrames + a1;
-                mReturnFrames = v6;
-                if (v6 >= 0xb4) {
+    screenKind = mScreenKind;
+    heaps = &gHeaps;
+    heapIndex = heaps->mCurrentIndex;
+    switchState = mSwitchState;
+    screen = (CUpperScreenBase *) heaps->SetCurrent(1);
+    if (switchState != FIELD_UPPER_SWITCH_LOAD) {
+        screen = mScreen;
+        if (screen) {
+            screen->UpdateScreen();
+            if (mIsReturnTimed != FALSE) {
+                frames = mReturnFrames + elapsedFrames;
+                mReturnFrames = frames;
+                if (frames >= 0xb4) {
                     mIsReturnTimed = FALSE;
                     mReturnFrames = 0;
-                    if (v1 != 1) {
-                        ChangeScreen(1, 0, 1, 0);
+                    if (screenKind != FIELD_UPPER_SCREEN_NORMAL) {
+                        ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
                     }
                 }
             }
         }
     }
     UpdateScreenSwitch();
-    v2->SetCurrent(v3);
+    heaps->SetCurrent(heapIndex);
     return 1;
 }
 
-void CFieldUpper::func_v6() {
+void CFieldUpper::Draw() {
     CUpperScreenBase *v1;
 
-    if (mSwitchState == 2 || !((v1 = mScreen))) {
+    if (mSwitchState == FIELD_UPPER_SWITCH_LOAD || !((v1 = mScreen))) {
         return;
     }
-    v1->func_v8();
+    v1->DrawScreen();
 }
 
 void CFieldUpper::func_v7() {
-    CUpperScreenBase *v1;
+    CUpperScreenBase *screen;
 
-    if (mSwitchState == 2 || !((v1 = mScreen))) {
+    if (mSwitchState == FIELD_UPPER_SWITCH_LOAD || !((screen = mScreen))) {
         return;
     }
-    v1->func_v9();
+    screen->func_v9();
 }
 
-void CFieldUpper::func_v8() {
-    CUpperScreenBase *v1;
+void CFieldUpper::UpdateBeforeVBlank() {
+    CUpperScreenBase *screen;
 
-    if (mSwitchState == 2 || !((v1 = mScreen))) {
+    if (mSwitchState == FIELD_UPPER_SWITCH_LOAD || !((screen = mScreen))) {
         return;
     }
-    v1->func_v10();
+    screen->UpdateBeforeVBlank();
 }
 
-void CFieldUpper::func_ov002_02106860() {
-    CUpperScreenBase *v1;
+void CFieldUpper::EnablePlayerFollow() {
+    CUpperScreenBase *screen;
 
-    if (mScreenKind != 1) {
+    if (mScreenKind != FIELD_UPPER_SCREEN_NORMAL) {
         return;
     }
-    v1 = mScreen;
-    if (v1) {
-        ((CFieldUpperNormal *) v1)->mUnk_2404 = 1;
-    }
-}
-
-void CFieldUpper::func_ov002_02106884() {
-    CUpperScreenBase *v1;
-
-    if (mScreenKind != 1) {
-        return;
-    }
-    v1 = mScreen;
-    if (v1) {
-        ((CFieldUpperNormal *) v1)->mUnk_2404 = 0;
+    screen = mScreen;
+    if (screen) {
+        ((CFieldUpperNormal *) screen)->mFollowsPlayer = TRUE;
     }
 }
 
-void CFieldUpper::ChangeScreen(s32 a1, s32 a2, s32 a3, s32 a4) {
-    HeapSet *v3;
-    s32 v4;
-    ScreenFaders *v5;
+void CFieldUpper::DisablePlayerFollow() {
+    CUpperScreenBase *screen;
+
+    if (mScreenKind != FIELD_UPPER_SCREEN_NORMAL) {
+        return;
+    }
+    screen = mScreen;
+    if (screen) {
+        ((CFieldUpperNormal *) screen)->mFollowsPlayer = FALSE;
+    }
+}
+
+void CFieldUpper::ChangeScreen(s32 screenKind, s32 isTimed, s32 isForced, s32 isImmediate) {
+    HeapSet *heaps;
+    s32 heapIndex;
+    ScreenFaders *faders;
 
     mReturnFrames = 0;
-    if (a2 != 0) {
+    if (isTimed != 0) {
         mIsReturnTimed = TRUE;
         mReturnFrames = 0;
     } else {
         mIsReturnTimed = FALSE;
         mReturnFrames = 0;
     }
-    if (a3 != 0) {
-        mScreenKind = 0;
+    if (isForced != 0) {
+        mScreenKind = FIELD_UPPER_SCREEN_NONE;
     } else {
-        if (a1 == mNextScreenKind || mSwitchState == 2) {
+        if (screenKind == mNextScreenKind || mSwitchState == FIELD_UPPER_SWITCH_LOAD) {
             return;
         }
     }
-    mNextScreenKind = a1;
-    if (a4 != 0) {
-        v3 = &gHeaps;
-        v4 = v3->mCurrentIndex;
-        v3->SetCurrent(1);
+    mNextScreenKind = screenKind;
+    if (isImmediate != 0) {
+        heaps = &gHeaps;
+        heapIndex = heaps->mCurrentIndex;
+        heaps->SetCurrent(1);
         LoadNextScreen(1);
-        gHeaps.SetCurrent(v4);
+        gHeaps.SetCurrent(heapIndex);
         return;
     }
-    mSwitchState = 1;
-    if (mUsesFade == 0) {
+    mSwitchState = FIELD_UPPER_SWITCH_FADE_OUT;
+    if (mUsesFade == FALSE) {
         return;
     }
-    v5 = &gScreenFaders;
-    if (((v5))->IsFadedOut(1) != 0) {
+    faders = &gScreenFaders;
+    if (((faders))->IsFadedOut(1) != 0) {
         return;
     }
-    (v5)->StartFadeOut(1, 0xa, 1);
+    (faders)->StartFadeOut(1, 0xa, 1);
 }
 
-s32 CFieldUpper::LoadNextScreen(s32 a1) {
-    __typeof__(gScreenFaders) &w = gScreenFaders;
-    s32 v1;
-    CBinaryFileLoadManage *v2;
-    CUpperScreenBase *v3;
-    CUpperScreenBase *v4;
-    s32 v5;
-    CUpperScreenBase *v6;
-    CUpperScreenBase *v7;
-    CUpperScreenBase *v8;
-    CUpperScreenBase *v9;
-    s32 v10;
-    CUpperScreenBase *v11;
-    CUpperScreenBase *v12;
+BOOL CFieldUpper::LoadNextScreen(s32 isBlocking) {
+    __typeof__(gScreenFaders) &faders = gScreenFaders;
+    s32 screenKind;
+    CBinaryFileLoadManage *loadManage;
+    CUpperScreenBase *sameScreen;
+    CUpperScreenBase *reloadScreen;
+    s32 wasAsync;
+    CUpperScreenBase *pollScreen;
+    CUpperScreenBase *shownScreen;
+    CUpperScreenBase *newScreen;
+    CUpperScreenBase *createdScreen;
+    s32 wasLoadAsync;
+    CUpperScreenBase *loadingScreen;
+    CUpperScreenBase *doneScreen;
 
-    v1 = mNextScreenKind;
-    v2 = (*&gBinaryFileLoadManage);
-    if (mScreenKind == v1) {
-        v3 = mScreen;
-        if (v3->mUnk_04 != 0) {
-            v3->func_v3();
-            v4 = mScreen;
-            v4->func_v12();
-            if (a1 != 0) {
-                v5 = v2->mIsAsync;
-                v2->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
+    screenKind = mNextScreenKind;
+    loadManage = (*&gBinaryFileLoadManage);
+    if (mScreenKind == screenKind) {
+        sameScreen = mScreen;
+        if (sameScreen->mUnk_04 != 0) {
+            sameScreen->InitDisplay();
+            reloadScreen = mScreen;
+            reloadScreen->StartReload();
+            if (isBlocking != 0) {
+                wasAsync = loadManage->mIsAsync;
+                loadManage->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
                 do {
-                    v6 = mScreen;
-                } while (v6->func_v13() == 0);
-                v2->SetAsync(v5, "BinaryFileLoadManage.h", 0x18a, "");
-                v7 = mScreen;
-                v7->func_v2();
-                if (mUsesFade == 0) {
-                    mSwitchState = 0;
+                    pollScreen = mScreen;
+                } while (pollScreen->TryFinishScreenLoad() == 0);
+                loadManage->SetAsync(wasAsync, "BinaryFileLoadManage.h", 0x18a, "");
+                shownScreen = mScreen;
+                shownScreen->OnLoaded();
+                if (mUsesFade == FALSE) {
+                    mSwitchState = FIELD_UPPER_SWITCH_NONE;
                 } else {
-                    w.StartFadeIn(1, 0xa, 1);
-                    mSwitchState = 4;
+                    faders.StartFadeIn(1, 0xa, 1);
+                    mSwitchState = FIELD_UPPER_SWITCH_FADE_IN;
                 }
             }
-            return 1;
+            return TRUE;
         }
     }
-    CreateScreen(v1);
-    v8 = mScreen;
-    v8->func_v3();
-    v9 = mScreen;
-    v9->func_v4();
-    if (a1 != 0) {
-        v10 = v2->mIsAsync;
-        v2->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
+    CreateScreen(screenKind);
+    newScreen = mScreen;
+    newScreen->InitDisplay();
+    createdScreen = mScreen;
+    createdScreen->InitScreen();
+    if (isBlocking != 0) {
+        wasLoadAsync = loadManage->mIsAsync;
+        loadManage->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
         do {
-            v11 = mScreen;
-        } while (v11->func_v5() == 0);
-        v2->SetAsync(v10, "BinaryFileLoadManage.h", 0x18a, "");
-        v12 = mScreen;
-        v12->func_v2();
-        if (mUsesFade == 0) {
-            mSwitchState = 0;
+            loadingScreen = mScreen;
+        } while (loadingScreen->LoadScreen() == 0);
+        loadManage->SetAsync(wasLoadAsync, "BinaryFileLoadManage.h", 0x18a, "");
+        doneScreen = mScreen;
+        doneScreen->OnLoaded();
+        if (mUsesFade == FALSE) {
+            mSwitchState = FIELD_UPPER_SWITCH_NONE;
         } else {
-            w.StartFadeIn(1, 0xa, 1);
-            mSwitchState = 4;
+            faders.StartFadeIn(1, 0xa, 1);
+            mSwitchState = FIELD_UPPER_SWITCH_FADE_IN;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void CFieldUpper::UpdateScreenSwitch() {
-    s32 v1;
-    ScreenFaders *v2;
-    s32 v3;
-    CUpperScreenBase *v4;
-    CUpperScreenBase *v5;
-    CUpperScreenBase *v6;
+    s32 switchState;
+    ScreenFaders *faders;
+    s32 nextState;
+    CUpperScreenBase *loadingScreen;
+    CUpperScreenBase *reloadingScreen;
+    CUpperScreenBase *screen;
 
-    v1 = mSwitchState;
-    v2 = &gScreenFaders;
-    switch (v1) {
-        case 0:
+    switchState = mSwitchState;
+    faders = &gScreenFaders;
+    switch (switchState) {
+        case FIELD_UPPER_SWITCH_NONE:
             break;
-        case 1:
-            if (v2->IsFading(1) != 0) {
+        case FIELD_UPPER_SWITCH_FADE_OUT:
+            if (faders->IsFading(1) != 0) {
                 return;
             }
-            v3 = LoadNextScreen(0) != 0 ? 3 : 2;
-            mSwitchState = v3;
-            mNextScreenKind = 0;
+            nextState = LoadNextScreen(0) != FALSE ? FIELD_UPPER_SWITCH_RELOAD : FIELD_UPPER_SWITCH_LOAD;
+            mSwitchState = nextState;
+            mNextScreenKind = FIELD_UPPER_SCREEN_NONE;
             return;
-        case 2:
-        case 3:
-            switch (v1) {
-                case 2:
-                    v4 = mScreen;
-                    if (v4->func_v5() == 0) {
+        case FIELD_UPPER_SWITCH_LOAD:
+        case FIELD_UPPER_SWITCH_RELOAD:
+            switch (switchState) {
+                case FIELD_UPPER_SWITCH_LOAD:
+                    loadingScreen = mScreen;
+                    if (loadingScreen->LoadScreen() == 0) {
                         return;
                     }
                     break;
-                case 3:
-                    v5 = mScreen;
-                    if (v5->func_v13() == 0) {
+                case FIELD_UPPER_SWITCH_RELOAD:
+                    reloadingScreen = mScreen;
+                    if (reloadingScreen->TryFinishScreenLoad() == 0) {
                         return;
                     }
                     break;
             }
-            if (mNextScreenKind != 0) {
-                mSwitchState = 1;
+            if (mNextScreenKind != FIELD_UPPER_SCREEN_NONE) {
+                mSwitchState = FIELD_UPPER_SWITCH_FADE_OUT;
                 return;
             }
-            v6 = mScreen;
-            v6->func_v2();
-            if (mUsesFade == 0) {
-                mSwitchState = 0;
+            screen = mScreen;
+            screen->OnLoaded();
+            if (mUsesFade == FALSE) {
+                mSwitchState = FIELD_UPPER_SWITCH_NONE;
                 return;
             }
-            mSwitchState = 4;
-            v2->StartFadeIn(1, 0xa, 1);
+            mSwitchState = FIELD_UPPER_SWITCH_FADE_IN;
+            faders->StartFadeIn(1, 0xa, 1);
             return;
-        case 4:
-            if (v2->IsFading(1) == 0) {
-                mSwitchState = 0;
+        case FIELD_UPPER_SWITCH_FADE_IN:
+            if (faders->IsFading(1) == 0) {
+                mSwitchState = FIELD_UPPER_SWITCH_NONE;
             }
             return;
     }
 }
 
 BOOL CFieldUpper::IsScreenReady() {
-    s32 v1;
+    s32 switchState;
 
-    v1 = mSwitchState;
-    switch (v1) {
-        case 1:
-        case 2:
-        case 3:
+    switchState = mSwitchState;
+    switch (switchState) {
+        case FIELD_UPPER_SWITCH_FADE_OUT:
+        case FIELD_UPPER_SWITCH_LOAD:
+        case FIELD_UPPER_SWITCH_RELOAD:
             return FALSE;
     }
     return TRUE;

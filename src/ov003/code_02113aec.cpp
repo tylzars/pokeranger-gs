@@ -32,7 +32,7 @@ CSkyUpperFreeMap::CSkyUpperFreeMap() {
 
 CSkyUpperFreeMap::~CSkyUpperFreeMap() {}
 
-void CSkyUpperFreeMap::func_v3() {
+void CSkyUpperFreeMap::InitDisplay() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubOBJ(0x100);
     GX_SetBankForSubBG(0x80);
@@ -45,11 +45,11 @@ void CSkyUpperFreeMap::func_v3() {
     GXS_SetVisiblePlane(1);
 }
 
-void CSkyUpperFreeMap::func_v4() {
+void CSkyUpperFreeMap::InitScreen() {
     mUnk_60 = 0;
 }
 
-s32 CSkyUpperFreeMap::func_v5() {
+s32 CSkyUpperFreeMap::LoadScreen() {
     switch (mUnk_60) {
         case 0:
             mUnk_08.mBg = 4;
@@ -69,19 +69,19 @@ s32 CSkyUpperFreeMap::func_v5() {
     return 0;
 }
 
-void CSkyUpperFreeMap::func_v2() {}
+void CSkyUpperFreeMap::OnLoaded() {}
 
-void CSkyUpperFreeMap::func_v6() {}
+void CSkyUpperFreeMap::ReleaseScreen() {}
 
-s32 CSkyUpperFreeMap::func_v7() {
+s32 CSkyUpperFreeMap::UpdateScreen() {
     return 0;
 }
 
-void CSkyUpperFreeMap::func_v8() {}
+void CSkyUpperFreeMap::DrawScreen() {}
 
 void CSkyUpperFreeMap::func_v9() {}
 
-void CSkyUpperFreeMap::func_v10() {}
+void CSkyUpperFreeMap::UpdateBeforeVBlank() {}
 
 s32 CSkyUpperFreeMap::func_ov003_02113ce4() {
     s32 v1;

@@ -20,21 +20,21 @@ class CUpperScreenBase;
 class CCaptureUpperClearScreen : public CUpperScreenBase {
 public:
     virtual ~CCaptureUpperClearScreen() {}
-    virtual void func_v2() {}
-    virtual void func_v3() {}
-    virtual void func_v4() {}
-    virtual s32 func_v5() {
+    virtual void OnLoaded() {}
+    virtual void InitDisplay() {}
+    virtual void InitScreen() {}
+    virtual s32 LoadScreen() {
         return 1;
     }
 
-    virtual void func_v6() {}
-    virtual s32 func_v7() {
+    virtual void ReleaseScreen() {}
+    virtual s32 UpdateScreen() {
         return 1;
     }
 
-    virtual void func_v8() {}
+    virtual void DrawScreen() {}
     virtual void func_v9() {}
-    virtual void func_v10() {}
+    virtual void UpdateBeforeVBlank() {}
 };
 
 struct Unkov003_020d7698B {
@@ -53,15 +53,15 @@ public:
     CCaptureUpperNormalScreen();
     void func_ov003_020d6fdc();
     virtual ~CCaptureUpperNormalScreen();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
+    virtual void OnLoaded();
+    virtual void InitDisplay();
+    virtual void InitScreen();
+    virtual s32 LoadScreen();
+    virtual void ReleaseScreen();
+    virtual s32 UpdateScreen();
+    virtual void DrawScreen();
     virtual void func_v9();
-    virtual void func_v10();
+    virtual void UpdateBeforeVBlank();
     void func_ov003_020d6a84();
     void func_ov003_020d73f8(s32 a1);
     void func_ov003_020d6958();

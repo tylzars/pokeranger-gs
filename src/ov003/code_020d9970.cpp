@@ -32,7 +32,7 @@
 #include "ov003/code_02106744.h"
 #include "main/code_02012214.h"
 
-void CCaptureUpperPokemonScreen::func_v4() {
+void CCaptureUpperPokemonScreen::InitScreen() {
     mUnk_08 = gMessageFiles.FindOrLoad(0x100010c);
     mUnk_0c = gMessageFiles.FindOrLoad(0x1000106);
     mUnk_10 = gMessageFiles.FindOrLoad(0x1000108);
@@ -42,7 +42,7 @@ void CCaptureUpperPokemonScreen::func_v4() {
     mUnk_23e0 = 0;
 }
 
-s32 CCaptureUpperPokemonScreen::func_v5() {
+s32 CCaptureUpperPokemonScreen::LoadScreen() {
     CCaptureUpperPokemonScreen *a0 = this;
     if (a0->mUnk_23e0 == 0) {
         if (a0->mUnk_08->TryFinishLoad() != 0 && a0->mUnk_0c->TryFinishLoad() != 0 &&
@@ -57,7 +57,7 @@ s32 CCaptureUpperPokemonScreen::func_v5() {
     return a0->mUnk_1c.AdvanceLoad();
 }
 
-void CCaptureUpperPokemonScreen::func_v6() {
+void CCaptureUpperPokemonScreen::ReleaseScreen() {
     s32 v1 __attribute__((aligned(4)));
 
     gMessageFiles.Unload(0x100010c);
@@ -74,12 +74,12 @@ void CCaptureUpperPokemonScreen::func_v6() {
     mUnk_54.Release();
 }
 
-s32 CCaptureUpperPokemonScreen::func_v7() {
+s32 CCaptureUpperPokemonScreen::UpdateScreen() {
     mUnk_54.Update(0x1000);
     return -2;
 }
 
-void CCaptureUpperPokemonScreen::func_v8() {
+void CCaptureUpperPokemonScreen::DrawScreen() {
     mUnk_54.Draw();
 }
 
@@ -87,7 +87,7 @@ void CCaptureUpperPokemonScreen::func_v9() {
     mUnk_54.NopMenuManager();
 }
 
-void CCaptureUpperPokemonScreen::func_v10() {
+void CCaptureUpperPokemonScreen::UpdateBeforeVBlank() {
     mUnk_54.ArrangeText();
 }
 
@@ -212,18 +212,18 @@ CCaptureUpperPartyScreen::CCaptureUpperPartyScreen() {
 
 CCaptureUpperPartyScreen::~CCaptureUpperPartyScreen() {}
 
-void CCaptureUpperPartyScreen::func_v2() {}
+void CCaptureUpperPartyScreen::OnLoaded() {}
 
-void CCaptureUpperPartyScreen::func_v3() {
+void CCaptureUpperPartyScreen::InitDisplay() {
     InitPartyListSubScreen(&mUnk_08);
 }
 
-void CCaptureUpperPartyScreen::func_v4() {
+void CCaptureUpperPartyScreen::InitScreen() {
     mUnk_15c.Init(1, data_ov003_0211e224->func_ov003_020d4088());
     mUnk_24e4 = 0;
 }
 
-s32 CCaptureUpperPartyScreen::func_v5() {
+s32 CCaptureUpperPartyScreen::LoadScreen() {
     UnkStruct_ov003_020d9b80 *v1;
 
     v1 = &mUnk_08;
@@ -236,17 +236,17 @@ s32 CCaptureUpperPartyScreen::func_v5() {
     return v1->func_ov003_020d9cf8();
 }
 
-void CCaptureUpperPartyScreen::func_v6() {
+void CCaptureUpperPartyScreen::ReleaseScreen() {
     ReleasePartyList(&mUnk_08);
     mUnk_15c.Release();
 }
 
-s32 CCaptureUpperPartyScreen::func_v7() {
+s32 CCaptureUpperPartyScreen::UpdateScreen() {
     mUnk_15c.Update(0x1000);
     return -2;
 }
 
-void CCaptureUpperPartyScreen::func_v8() {
+void CCaptureUpperPartyScreen::DrawScreen() {
     mUnk_15c.Draw();
 }
 
@@ -254,6 +254,6 @@ void CCaptureUpperPartyScreen::func_v9() {
     mUnk_15c.NopMenuManager();
 }
 
-void CCaptureUpperPartyScreen::func_v10() {
+void CCaptureUpperPartyScreen::UpdateBeforeVBlank() {
     mUnk_15c.ArrangeText();
 }

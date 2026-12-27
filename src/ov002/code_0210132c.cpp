@@ -220,7 +220,7 @@ u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
                 }
             }
             if (nearestNpc != NULL) {
-                nearestNpc->func_ov002_021063d8(context);
+                nearestNpc->RunTouchScript(context);
                 return 1;
             }
 

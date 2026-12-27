@@ -61,7 +61,7 @@ UnkStruct_ov003_02112f08::~UnkStruct_ov003_02112f08() {}
 
 CSkyUpperFreeFlight::~CSkyUpperFreeFlight() {}
 
-void CSkyUpperFreeFlight::func_v3() {
+void CSkyUpperFreeFlight::InitDisplay() {
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubOBJ(0x100);
     GX_SetBankForSubBG(0x80);
@@ -75,14 +75,14 @@ void CSkyUpperFreeFlight::func_v3() {
     GXS_SetVisiblePlane(0x13);
 }
 
-void CSkyUpperFreeFlight::func_v4() {
+void CSkyUpperFreeFlight::InitScreen() {
     mUnk_630 = 0;
     for (s32 v1 = 0; v1 < 7; v1++) {
         mUnk_174[v1].mUnk_00 = 0;
     }
 }
 
-s32 CSkyUpperFreeFlight::func_v5() {
+s32 CSkyUpperFreeFlight::LoadScreen() {
     switch (mUnk_630) {
         case 0:
             func_ov003_02113450(0x251c);
@@ -121,9 +121,9 @@ s32 CSkyUpperFreeFlight::func_v5() {
     return 0;
 }
 
-void CSkyUpperFreeFlight::func_v2() {}
+void CSkyUpperFreeFlight::OnLoaded() {}
 
-void CSkyUpperFreeFlight::func_v6() {
+void CSkyUpperFreeFlight::ReleaseScreen() {
     u32 v2;
     ObjFiles *v1;
 
@@ -137,7 +137,7 @@ void CSkyUpperFreeFlight::func_v6() {
     } while (v2 < 3);
 }
 
-s32 CSkyUpperFreeFlight::func_v7() {
+s32 CSkyUpperFreeFlight::UpdateScreen() {
     class CSkyContext *v1;
     struct Unkov003_0210beb8 *v3;
     s32 v4;
@@ -178,7 +178,7 @@ s32 CSkyUpperFreeFlight::func_v7() {
     return 0;
 }
 
-void CSkyUpperFreeFlight::func_v8() {
+void CSkyUpperFreeFlight::DrawScreen() {
     struct OamBuffer *anim = &gScreenOamBuffers[1];
     for (s32 i = 0; i < 7; i++) {
         if (mUnk_174[i].mUnk_00 == 1) {
@@ -189,7 +189,7 @@ void CSkyUpperFreeFlight::func_v8() {
 
 void CSkyUpperFreeFlight::func_v9() {}
 
-void CSkyUpperFreeFlight::func_v10() {}
+void CSkyUpperFreeFlight::UpdateBeforeVBlank() {}
 
 void CSkyUpperFreeFlight::func_ov003_02113450(s32 a1) {
     mUnk_580[1].mBg = 5;

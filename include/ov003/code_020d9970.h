@@ -29,15 +29,15 @@ class CCaptureUpperPartyScreen : public CUpperScreenBase {
 public:
     CCaptureUpperPartyScreen();
     virtual ~CCaptureUpperPartyScreen();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
+    virtual void OnLoaded();
+    virtual void InitDisplay();
+    virtual void InitScreen();
+    virtual s32 LoadScreen();
+    virtual void ReleaseScreen();
+    virtual s32 UpdateScreen();
+    virtual void DrawScreen();
     virtual void func_v9();
-    virtual void func_v10();
+    virtual void UpdateBeforeVBlank();
 
     /* 0008 */ UnkStruct_ov003_020d9b80 mUnk_08;
     /* 015c */ MenuManager mUnk_15c;

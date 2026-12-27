@@ -75,7 +75,7 @@
 #include "gx_inlines.h"
 #include "main/code_02008470.h"
 
-CFieldUpper data_ov002_02129980;
+CFieldUpper gFieldUpper;
 
 typedef s32 (*FN)(...);
 
@@ -91,7 +91,7 @@ CFieldNpc::CFieldNpc() {
     mTouchable.mUnk_0c = 0x6000;
     mScriptRunner.Init(mScriptStack, 0x20);
     mUnk_7dc |= 0x80;
-    mUnk_81c.mUnk_04 = this;
+    mCollisionShape.mUnk_04 = this;
 }
 
 void CFieldNpc::Reset() {
@@ -104,57 +104,57 @@ void CFieldNpc::Reset() {
     mTouchRadius = 0x8000;
     mTouchable.mUnk_0c = 0x6000;
     mUnk_7dc |= 0x80;
-    mUnk_81c.mUnk_04 = this;
+    mCollisionShape.mUnk_04 = this;
 }
 
-void CFieldActor::func_ov002_02106004() {
-    CFieldNpc *v2;
+void CFieldActor::AddCollisionShape() {
+    CFieldNpc *npc;
 
-    v2 = (CFieldNpc *) this;
-    v2->mUnk_81c.mUnk_04 = this;
-    v2->mUnk_81c.mUnk_08.mUnk_00 = -0x8000;
-    v2->mUnk_81c.mUnk_08.mUnk_04 = -0x8000;
-    v2->mUnk_81c.mUnk_08.mUnk_08 = 0x10000;
-    v2->mUnk_81c.mUnk_08.mUnk_0c = 0x10000;
-    v2->mUnk_81c.mUnk_1c = 1;
-    gNpcCollisions.AddShape(&v2->mUnk_81c);
+    npc = (CFieldNpc *) this;
+    npc->mCollisionShape.mUnk_04 = this;
+    npc->mCollisionShape.mUnk_08.mUnk_00 = -0x8000;
+    npc->mCollisionShape.mUnk_08.mUnk_04 = -0x8000;
+    npc->mCollisionShape.mUnk_08.mUnk_08 = 0x10000;
+    npc->mCollisionShape.mUnk_08.mUnk_0c = 0x10000;
+    npc->mCollisionShape.mUnk_1c = 1;
+    gNpcCollisions.AddShape(&npc->mCollisionShape);
 }
 
-void CFieldNpc::Update(s32 a1) {
-    s32 v1;
-    CFieldContext *v2;
+void CFieldNpc::Update(s32 elapsedFrames) {
+    s32 positionY;
+    CFieldContext *context;
 
-    CFieldActor::Update(a1);
-    v1 = GetPosition()->mY;
-    mUnk_81c.mUnk_08.mUnk_00 = GetPosition()->mX - 0x8000;
-    mUnk_81c.mUnk_08.mUnk_04 = v1 - 0x8000;
-    mUnk_81c.mUnk_08.mUnk_08 = 0x10000;
-    mUnk_81c.mUnk_08.mUnk_0c = 0x10000;
-    mUnk_81c.mUnk_1c = 0x1;
-    v2 = gFieldContext;
-    if (v2->mStateId != 1) {
+    CFieldActor::Update(elapsedFrames);
+    positionY = GetPosition()->mY;
+    mCollisionShape.mUnk_08.mUnk_00 = GetPosition()->mX - 0x8000;
+    mCollisionShape.mUnk_08.mUnk_04 = positionY - 0x8000;
+    mCollisionShape.mUnk_08.mUnk_08 = 0x10000;
+    mCollisionShape.mUnk_08.mUnk_0c = 0x10000;
+    mCollisionShape.mUnk_1c = 0x1;
+    context = gFieldContext;
+    if (context->mStateId != 1) {
         return;
     }
-    Vec2 p = v2->mCamera.mCenter;
-    if (AbsValue(p.mX - GetPosition()->mX) >= 0xc0000) {
+    Vec2 center = context->mCamera.mCenter;
+    if (AbsValue(center.mX - GetPosition()->mX) >= 0xc0000) {
         return;
     }
-    if (AbsValue(p.mY - GetPosition()->mY) >= 0xa0000) {
+    if (AbsValue(center.mY - GetPosition()->mY) >= 0xa0000) {
         return;
     }
     gFieldTouchManage.Add(&mTouchable, TRUE);
 }
 
-void CFieldNpc::SetTouchRect(s32 a1, s32 a2, s16 a3, s16 a4) {
-    mTouchOffsetX = a1;
-    mTouchOffsetY = a2;
-    mTouchWidth = a3;
-    mTouchHeight = a4;
-    if (a3 != 0 && a4 != 0) {
-        if (a3 <= a4) {
-            a3 = a4;
+void CFieldNpc::SetTouchRect(s32 offsetX, s32 offsetY, s16 width, s16 height) {
+    mTouchOffsetX = offsetX;
+    mTouchOffsetY = offsetY;
+    mTouchWidth = width;
+    mTouchHeight = height;
+    if (width != 0 && height != 0) {
+        if (width <= height) {
+            width = height;
         }
-        mTouchRadius = a3 << 0xc;
+        mTouchRadius = width << 0xc;
         return;
     }
     mTouchRadius = 0;
@@ -167,65 +167,65 @@ static inline BOOL func_ov002_021061a4_inline(s32 a, s32 b, s32 c, s32 d, const 
     return FALSE;
 }
 
-s32 CFieldNpc::IsTouchHit(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 CFieldNpc::IsTouchHit(s32 x, s32 y) {
+    s32 left;
+    s32 top;
+    s32 width;
+    s32 height;
 
     GetPosition();
-    v1 = GetPosition()->mX + (mTouchOffsetX << 0xc);
-    v2 = GetPosition()->mY + (mTouchOffsetY << 0xc);
-    v3 = mTouchWidth << 0xc;
-    v4 = mTouchHeight << 0xc;
-    return func_ov002_021061a4_inline(v1, v2, v3, v4, Unk020031acB(a1, a2));
+    left = GetPosition()->mX + (mTouchOffsetX << 0xc);
+    top = GetPosition()->mY + (mTouchOffsetY << 0xc);
+    width = mTouchWidth << 0xc;
+    height = mTouchHeight << 0xc;
+    return func_ov002_021061a4_inline(left, top, width, height, Unk020031acB(x, y));
 }
 
-s32 CFieldNpc::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
-    if (a1->mStateId == 1 && a1->mNextStateId == 0) {
-        if ((a1->GetPlayer(-1)->mMoveState == 0 || a1->GetPlayer(-1)->mMoveState == 1 ||
-             a1->GetPlayer(-1)->mMoveState == 2) &&
-            (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mRideActionState == 0)) {
-            struct Vec2 v1;
-            struct UnkS32x4 v3;
-            struct UnkS32x4 v2;
+s32 CFieldNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
+    if (context->mStateId == 1 && context->mNextStateId == 0) {
+        if ((context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
+             context->GetPlayer(-1)->mMoveState == 2) &&
+            (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
+            struct Vec2 screenPosition;
+            struct UnkS32x4 touchRect;
+            struct UnkS32x4 screenArea;
 
-            WorldToScreen(&a1->mCamera.mCamera.mPos, GetPosition(), &v1);
-            v3.mUnk_00 = v1.mX + (mTouchOffsetX << 0xc);
-            v3.mUnk_04 = v1.mY + (mTouchOffsetY << 0xc);
-            v3.mUnk_08 = mTouchWidth << 0xc;
-            v3.mUnk_0c = mTouchHeight << 0xc;
-            v2.mUnk_00 = 0x10000;
-            v2.mUnk_04 = 0x18000;
-            v2.mUnk_08 = 0xe0000;
-            v2.mUnk_0c = 0x98000;
-            if (DoRectsOverlap(&v3, &v2) != 0) {
-                func_ov002_021063d8(a1);
+            WorldToScreen(&context->mCamera.mCamera.mPos, GetPosition(), &screenPosition);
+            touchRect.mUnk_00 = screenPosition.mX + (mTouchOffsetX << 0xc);
+            touchRect.mUnk_04 = screenPosition.mY + (mTouchOffsetY << 0xc);
+            touchRect.mUnk_08 = mTouchWidth << 0xc;
+            touchRect.mUnk_0c = mTouchHeight << 0xc;
+            screenArea.mUnk_00 = 0x10000;
+            screenArea.mUnk_04 = 0x18000;
+            screenArea.mUnk_08 = 0xe0000;
+            screenArea.mUnk_0c = 0x98000;
+            if (DoRectsOverlap(&touchRect, &screenArea) != 0) {
+                RunTouchScript(context);
             }
         }
     }
     return 1;
 }
 
-s32 CFieldNpc::OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldNpc::OnTouchReleased(CFieldContext *context, s32 x, s32 y) {
     return 0;
 }
 
-void CFieldNpc::OnTouchExited(CFieldContext *a1, s32 a2, s32 a3) {}
+void CFieldNpc::OnTouchExited(CFieldContext *context, s32 x, s32 y) {}
 
-s32 CFieldNpc::func_ov002_021063d8(CFieldContext *a1) {
-    struct ScriptBlock *v1;
-    char v2[0x20];
+s32 CFieldNpc::RunTouchScript(CFieldContext *context) {
+    struct ScriptBlock *block;
+    char functionName[0x20];
 
-    if (a1->mStateId == 1) {
-        if ((a1->GetPlayer(-1)->mMoveState == 0 || a1->GetPlayer(-1)->mMoveState == 1 ||
-             a1->GetPlayer(-1)->mMoveState == 2) &&
-            (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mRideActionState == 0)) {
-            v1 = a1->mNpcScript.GetScriptBlock();
-            if (v1) {
+    if (context->mStateId == 1) {
+        if ((context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
+             context->GetPlayer(-1)->mMoveState == 2) &&
+            (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
+            block = context->mNpcScript.GetScriptBlock();
+            if (block) {
                 *--mScriptRunner.mStackTop = mUnk_08;
-                OS_SPrintf(v2, "Touch%03d", mUnk_83c);
-                mScriptRunner.RunNamedFunction(v1, v2, 1);
+                OS_SPrintf(functionName, "Touch%03d", mScriptNumber);
+                mScriptRunner.RunNamedFunction(block, functionName, 1);
             }
         }
     }

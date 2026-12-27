@@ -15,7 +15,7 @@ void *operator new(unsigned long a);
 extern class CFieldStationedActorDataManage gFieldStationedActorDataManage;
 extern class CFieldTargetObjectManage gFieldTargetObjectManage;
 extern CFieldWildPokemonManage gFieldWildPokemonManage;
-extern CFieldNpcManage data_ov002_02129960;
-extern struct CFieldUpper data_ov002_02129980;
+extern CFieldNpcManage gFieldNpcManage;
+extern struct CFieldUpper gFieldUpper;
 
 void RegisterPokemonSkillSyscalls();

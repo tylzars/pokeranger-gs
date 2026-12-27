@@ -23,7 +23,7 @@
 #include "main/code_0205c000.h"
 #include "gx_inlines.h"
 
-s32 CFieldUpperSingle::func_v7() {
+s32 CFieldUpperSingle::UpdateScreen() {
     s32 v1;
     s32 v2;
     u32 v3;
@@ -79,7 +79,7 @@ s32 CFieldUpperSingle::func_v7() {
     return -2;
 }
 
-void CFieldUpperSingle::func_v8() {
+void CFieldUpperSingle::DrawScreen() {
     mUnk_08.Draw();
 }
 
@@ -87,7 +87,7 @@ void CFieldUpperSingle::func_v9() {
     mUnk_08.NopMenuManager();
 }
 
-void CFieldUpperSingle::func_v10() {
+void CFieldUpperSingle::UpdateBeforeVBlank() {
     mUnk_08.ArrangeText();
 }
 
@@ -97,31 +97,31 @@ CFieldUpperPokemon::CFieldUpperPokemon() {
 
 CFieldUpperPokemon::~CFieldUpperPokemon() {}
 
-void CFieldUpperPokemon::func_v2() {}
+void CFieldUpperPokemon::OnLoaded() {}
 
-void CFieldUpperPokemon::func_v3() {
+void CFieldUpperPokemon::InitDisplay() {
     InitPokemonDetailSubScreen(&mUnk_08);
 }
 
-void CFieldUpperPokemon::func_v4() {
+void CFieldUpperPokemon::InitScreen() {
     mUnk_40.Init(1, 0);
     mUnk_08.Init();
 }
 
-s32 CFieldUpperPokemon::func_v5() {
+s32 CFieldUpperPokemon::LoadScreen() {
     mUnk_08.AdvanceLoad();
 }
 
-void CFieldUpperPokemon::func_v6() {
+void CFieldUpperPokemon::ReleaseScreen() {
     mUnk_40.Release();
 }
 
-s32 CFieldUpperPokemon::func_v7() {
+s32 CFieldUpperPokemon::UpdateScreen() {
     mUnk_40.Update(0x1000);
     return -2;
 }
 
-void CFieldUpperPokemon::func_v8() {
+void CFieldUpperPokemon::DrawScreen() {
     mUnk_40.Draw();
 }
 
@@ -129,6 +129,6 @@ void CFieldUpperPokemon::func_v9() {
     mUnk_40.NopMenuManager();
 }
 
-void CFieldUpperPokemon::func_v10() {
+void CFieldUpperPokemon::UpdateBeforeVBlank() {
     mUnk_40.ArrangeText();
 }

@@ -50,8 +50,8 @@ CCaptureUpperPokemonScreen::CCaptureUpperPokemonScreen() {
 
 CCaptureUpperPokemonScreen::~CCaptureUpperPokemonScreen() {}
 
-void CCaptureUpperPokemonScreen::func_v2() {}
+void CCaptureUpperPokemonScreen::OnLoaded() {}
 
-void CCaptureUpperPokemonScreen::func_v3() {
+void CCaptureUpperPokemonScreen::InitDisplay() {
     InitPokemonDetailSubScreen(&mUnk_1c);
 }

@@ -1047,14 +1047,14 @@ _ZThn11720_N17CFieldPlayerGauge13OnKeyReleasedEP13CFieldContextt kind:function(a
 _ZThn11720_N17CFieldPlayerGauge9OnKeyHeldEP13CFieldContextt kind:function(arm,size=0x10) addr:0x021054e4 weak
 _ZThn11720_N17CFieldPlayerGauge12OnKeyPressedEP13CFieldContextt kind:function(arm,size=0x10) addr:0x021054f4 weak
 _ZThn11720_N17CFieldPlayerGauge13GetWantedKeysEt kind:function(arm,size=0x10) addr:0x02105504 weak
-_ZN17Unkov002_02105590C1Ev kind:function(arm,size=0x68) addr:0x02105514
-_ZN17Unkov002_02105590D1Ev kind:function(arm,size=0x14) addr:0x0210557c
-_Z19func_ov002_02105590P17Unkov002_02105590P13CFieldContextP4Vec2 kind:function(arm,size=0x1cc) addr:0x02105590
-_ZN17Unkov002_0210559019func_ov002_0210575cEv kind:function(arm,size=0x84) addr:0x0210575c
-_ZN17Unkov002_0210559019func_ov002_021057e0Ev kind:function(arm,size=0x70) addr:0x021057e0
-_ZN17Unkov002_0210559019func_ov002_02105850Eiiiiii kind:function(arm,size=0x48) addr:0x02105850
-_ZN17Unkov002_0210559019func_ov002_02105898EPaP11ScriptBlock kind:function(arm,size=0x5c) addr:0x02105898
-_ZN17Unkov002_0210559019func_ov002_021058f4Ev kind:function(arm,size=0x20) addr:0x021058f4
+_ZN14FieldEventRectC1Ev kind:function(arm,size=0x68) addr:0x02105514
+_ZN14FieldEventRectD1Ev kind:function(arm,size=0x14) addr:0x0210557c
+_Z15UpdateEventRectP14FieldEventRectP13CFieldContextP4Vec2 kind:function(arm,size=0x1cc) addr:0x02105590
+_ZN14FieldEventRect4InitEv kind:function(arm,size=0x84) addr:0x0210575c
+_ZN14FieldEventRect7ReleaseEv kind:function(arm,size=0x70) addr:0x021057e0
+_ZN14FieldEventRect5SetupEiiiiii kind:function(arm,size=0x48) addr:0x02105850
+_ZN14FieldEventRect11StartScriptEPaP11ScriptBlock kind:function(arm,size=0x5c) addr:0x02105898
+_ZN14FieldEventRect9RunScriptEv kind:function(arm,size=0x20) addr:0x021058f4
 _ZN20FieldEventRectManageC1Ev kind:function(arm,size=0x10) addr:0x02105914
 _ZN20FieldEventRectManageD1Ev kind:function(arm,size=0x14) addr:0x02105924
 _ZN20FieldEventRectManage11CreateRectsEi kind:function(arm,size=0x40) addr:0x02105938
@@ -1065,91 +1065,91 @@ _ZN14FieldMapScript4LoadEi kind:function(arm,size=0x38) addr:0x02105a74
 _ZN14FieldMapScript6UnloadEv kind:function(arm,size=0x10) addr:0x02105aac
 _ZN14FieldMapScript8RunEnterEv kind:function(arm,size=0x58) addr:0x02105abc
 _ZN14FieldMapScript9RunReturnEv kind:function(arm,size=0x58) addr:0x02105b14
-_ZN14FieldMapScript19func_ov002_02105b6cEv kind:function(arm,size=0x58) addr:0x02105b6c
-_ZN14FieldMapScript19func_ov002_02105bc4Ev kind:function(arm,size=0x58) addr:0x02105bc4
+_ZN14FieldMapScript8RunLeaveEv kind:function(arm,size=0x58) addr:0x02105b6c
+_ZN14FieldMapScript7RunProcEv kind:function(arm,size=0x58) addr:0x02105bc4
 _ZN15CFieldNpcManage7func_v8Ev kind:function(arm,size=0x20) addr:0x02105c1c
-_ZN17CFieldActorManage19func_ov002_02105c3cEv kind:function(arm,size=0x70) addr:0x02105c3c
-_ZN17CFieldActorManage19func_ov002_02105cacEv kind:function(arm,size=0xdc) addr:0x02105cac
+_ZN17CFieldActorManage14HideQuestIconsEv kind:function(arm,size=0x70) addr:0x02105c3c
+_ZN17CFieldActorManage14ShowQuestIconsEv kind:function(arm,size=0xdc) addr:0x02105cac
 _ZN15CFieldNpcManageD0Ev kind:function(arm,size=0x1c) addr:0x02105d88 weak
 _ZN15CFieldNpcManageD1Ev kind:function(arm,size=0x14) addr:0x02105da4 weak
 _ZN9CFieldNpcC2Ev kind:function(arm,size=0xf4) addr:0x02105db8
 _ZN9CFieldNpcC1Ev kind:function(arm,size=0xf4) addr:0x02105eac
 _ZN9CFieldNpc5ResetEv kind:function(arm,size=0x64) addr:0x02105fa0
-_ZN11CFieldActor19func_ov002_02106004Ev kind:function(arm,size=0x50) addr:0x02106004
+_ZN11CFieldActor17AddCollisionShapeEv kind:function(arm,size=0x50) addr:0x02106004
 _ZN9CFieldNpc6UpdateEi kind:function(arm,size=0x104) addr:0x02106054
 _ZN9CFieldNpc12SetTouchRectEiiss kind:function(arm,size=0x4c) addr:0x02106158
 _ZN9CFieldNpc10IsTouchHitEii kind:function(arm,size=0xb0) addr:0x021061a4
 _ZN9CFieldNpc14OnTouchPressedEP13CFieldContextii kind:function(arm,size=0x178) addr:0x02106254
 _ZN9CFieldNpc15OnTouchReleasedEP13CFieldContextii kind:function(arm,size=0x8) addr:0x021063cc
 _ZN9CFieldNpc13OnTouchExitedEP13CFieldContextii kind:function(arm,size=0x4) addr:0x021063d4
-_ZN9CFieldNpc19func_ov002_021063d8EP13CFieldContext kind:function(arm,size=0x124) addr:0x021063d8
+_ZN9CFieldNpc14RunTouchScriptEP13CFieldContext kind:function(arm,size=0x124) addr:0x021063d8
 _ZN9CFieldNpcD0Ev kind:function(arm,size=0x30) addr:0x021064fc weak
 _ZN9CFieldNpcD1Ev kind:function(arm,size=0x28) addr:0x0210652c weak
 _ZThn2032_N9CFieldNpc14OnTouchPressedEP13CFieldContextii kind:function(arm,size=0x10) addr:0x02106554 weak
 _ZN11CFieldUpperC1Ev kind:function(arm,size=0x34) addr:0x02106564
 _ZN11CFieldUpperD1Ev kind:function(arm,size=0x4) addr:0x02106598
 _ZN11CFieldUpperD0Ev kind:function(arm,size=0x14) addr:0x0210659c
-_ZN11CFieldUpper7func_v2Ev kind:function(arm,size=0x4) addr:0x021065b0
-_ZN11CFieldUpper7func_v9Ev kind:function(arm,size=0x18) addr:0x021065b4
-_ZN11CFieldUpper7func_v3Ev kind:function(arm,size=0x8) addr:0x021065cc
-_ZN11CFieldUpper7func_v4Ev kind:function(arm,size=0x14) addr:0x021065d4
+_ZN11CFieldUpper4InitEv kind:function(arm,size=0x4) addr:0x021065b0
+_ZN11CFieldUpper5ResetEv kind:function(arm,size=0x18) addr:0x021065b4
+_ZN11CFieldUpper4LoadEv kind:function(arm,size=0x8) addr:0x021065cc
+_ZN11CFieldUpper7ReleaseEv kind:function(arm,size=0x14) addr:0x021065d4
 _ZN11CFieldUpper13ReleaseScreenEv kind:function(arm,size=0x54) addr:0x021065e8
-_ZN16CUpperScreenBase7func_v6Ev kind:function(arm,size=0x4) addr:0x0210663c weak
+_ZN16CUpperScreenBase13ReleaseScreenEv kind:function(arm,size=0x4) addr:0x0210663c weak
 _ZN16CUpperScreenBaseD0Ev kind:function(arm,size=0x14) addr:0x02106640 weak
 _ZN11CFieldUpper12CreateScreenEi kind:function(arm,size=0xd4) addr:0x02106654
 _ZN11CFieldUpper11UpdateUpperEi kind:function(arm,size=0xac) addr:0x02106728
-_ZN16CUpperScreenBase7func_v7Ev kind:function(arm,size=0x8) addr:0x021067d4 weak
-_ZN11CFieldUpper7func_v6Ev kind:function(arm,size=0x28) addr:0x021067dc
-_ZN16CUpperScreenBase7func_v8Ev kind:function(arm,size=0x4) addr:0x02106804 weak
+_ZN16CUpperScreenBase12UpdateScreenEv kind:function(arm,size=0x8) addr:0x021067d4 weak
+_ZN11CFieldUpper4DrawEv kind:function(arm,size=0x28) addr:0x021067dc
+_ZN16CUpperScreenBase10DrawScreenEv kind:function(arm,size=0x4) addr:0x02106804 weak
 _ZN11CFieldUpper7func_v7Ev kind:function(arm,size=0x28) addr:0x02106808
 _ZN16CUpperScreenBase7func_v9Ev kind:function(arm,size=0x4) addr:0x02106830 weak
-_ZN11CFieldUpper7func_v8Ev kind:function(arm,size=0x28) addr:0x02106834
-_ZN16CUpperScreenBase8func_v10Ev kind:function(arm,size=0x4) addr:0x0210685c weak
-_ZN11CFieldUpper19func_ov002_02106860Ev kind:function(arm,size=0x24) addr:0x02106860
-_ZN11CFieldUpper19func_ov002_02106884Ev kind:function(arm,size=0x24) addr:0x02106884
+_ZN11CFieldUpper18UpdateBeforeVBlankEv kind:function(arm,size=0x28) addr:0x02106834
+_ZN16CUpperScreenBase18UpdateBeforeVBlankEv kind:function(arm,size=0x4) addr:0x0210685c weak
+_ZN11CFieldUpper18EnablePlayerFollowEv kind:function(arm,size=0x24) addr:0x02106860
+_ZN11CFieldUpper19DisablePlayerFollowEv kind:function(arm,size=0x24) addr:0x02106884
 _ZN11CFieldUpper12ChangeScreenEiiii kind:function(arm,size=0xc8) addr:0x021068a8
 _ZN11CFieldUpper14LoadNextScreenEi kind:function(arm,size=0x1e4) addr:0x02106970
-_ZN16CUpperScreenBase7func_v3Ev kind:function(arm,size=0x4) addr:0x02106b54 weak
-_ZN16CUpperScreenBase8func_v12Ev kind:function(arm,size=0x4) addr:0x02106b58 weak
-_ZN16CUpperScreenBase8func_v13Ev kind:function(arm,size=0x8) addr:0x02106b5c weak
-_ZN16CUpperScreenBase7func_v2Ev kind:function(arm,size=0x4) addr:0x02106b64 weak
-_ZN16CUpperScreenBase7func_v4Ev kind:function(arm,size=0x4) addr:0x02106b68 weak
-_ZN16CUpperScreenBase7func_v5Ev kind:function(arm,size=0x8) addr:0x02106b6c weak
+_ZN16CUpperScreenBase11InitDisplayEv kind:function(arm,size=0x4) addr:0x02106b54 weak
+_ZN16CUpperScreenBase11StartReloadEv kind:function(arm,size=0x4) addr:0x02106b58 weak
+_ZN16CUpperScreenBase19TryFinishScreenLoadEv kind:function(arm,size=0x8) addr:0x02106b5c weak
+_ZN16CUpperScreenBase8OnLoadedEv kind:function(arm,size=0x4) addr:0x02106b64 weak
+_ZN16CUpperScreenBase10InitScreenEv kind:function(arm,size=0x4) addr:0x02106b68 weak
+_ZN16CUpperScreenBase10LoadScreenEv kind:function(arm,size=0x8) addr:0x02106b6c weak
 _ZN11CFieldUpper18UpdateScreenSwitchEv kind:function(arm,size=0x12c) addr:0x02106b74
 _ZN11CFieldUpper13IsScreenReadyEv kind:function(arm,size=0x24) addr:0x02106ca0
 _ZN17CFieldUpperNormalC1Ev kind:function(arm,size=0xc0) addr:0x02106cc4
 _ZN17CFieldUpperNormalD1Ev kind:function(arm,size=0x94) addr:0x02106d84
 _ZN17CFieldUpperNormalD0Ev kind:function(arm,size=0x9c) addr:0x02106e18
-_ZN17CFieldUpperNormal7func_v2Ev kind:function(arm,size=0x54) addr:0x02106eb4
-_ZN17CFieldUpperNormal7func_v3Ev kind:function(arm,size=0x14) addr:0x02106f08
-_ZN17CFieldUpperNormal8func_v14Ev kind:function(arm,size=0x1c4) addr:0x02106f1c
-_ZN17CFieldUpperNormal8func_v15Ev kind:function(arm,size=0x7c) addr:0x021070e0
-_ZN17CFieldUpperNormal7func_v4Ev kind:function(arm,size=0x14) addr:0x0210715c
-_ZN17CFieldUpperNormal7func_v5Ev kind:function(arm,size=0x2d8) addr:0x02107170
-_ZN17CFieldUpperNormal8func_v12Ev kind:function(arm,size=0x34) addr:0x02107448
-_ZN17CFieldUpperNormal8func_v13Ev kind:function(arm,size=0x78) addr:0x0210747c
-_ZN17CFieldUpperNormal7func_v6Ev kind:function(arm,size=0x68) addr:0x021074f4
-_ZN17CFieldUpperNormal8func_v17Eii kind:function(arm,size=0x54) addr:0x0210755c
-_ZN17CFieldUpperNormal19func_ov002_021075b0Eiii kind:function(arm,size=0x30) addr:0x021075b0
-_ZN17CFieldUpperNormal7func_v7Ev kind:function(arm,size=0xb8) addr:0x021075e0
-_ZN17CFieldUpperNormal7func_v8Ev kind:function(arm,size=0x44) addr:0x02107698
+_ZN17CFieldUpperNormal8OnLoadedEv kind:function(arm,size=0x54) addr:0x02106eb4
+_ZN17CFieldUpperNormal11InitDisplayEv kind:function(arm,size=0x14) addr:0x02106f08
+_ZN17CFieldUpperNormal13InitSubScreenEv kind:function(arm,size=0x1c4) addr:0x02106f1c
+_ZN17CFieldUpperNormal12SetupWindowsEv kind:function(arm,size=0x7c) addr:0x021070e0
+_ZN17CFieldUpperNormal10InitScreenEv kind:function(arm,size=0x14) addr:0x0210715c
+_ZN17CFieldUpperNormal10LoadScreenEv kind:function(arm,size=0x2d8) addr:0x02107170
+_ZN17CFieldUpperNormal11StartReloadEv kind:function(arm,size=0x34) addr:0x02107448
+_ZN17CFieldUpperNormal19TryFinishScreenLoadEv kind:function(arm,size=0x78) addr:0x0210747c
+_ZN17CFieldUpperNormal13ReleaseScreenEv kind:function(arm,size=0x68) addr:0x021074f4
+_ZN17CFieldUpperNormal9ScrollMapEii kind:function(arm,size=0x54) addr:0x0210755c
+_ZN17CFieldUpperNormal14SetMapPositionEiii kind:function(arm,size=0x30) addr:0x021075b0
+_ZN17CFieldUpperNormal12UpdateScreenEv kind:function(arm,size=0xb8) addr:0x021075e0
+_ZN17CFieldUpperNormal10DrawScreenEv kind:function(arm,size=0x44) addr:0x02107698
 _ZN17CFieldUpperNormal7func_v9Ev kind:function(arm,size=0x4) addr:0x021076dc
-_ZN17CFieldUpperNormal8func_v10Ev kind:function(arm,size=0x1c) addr:0x021076e0
-_ZN17CFieldUpperNormal8func_v18Ei kind:function(arm,size=0x24) addr:0x021076fc
-_ZN17CFieldUpperNormal8func_v19Ev kind:function(arm,size=0x28) addr:0x02107720
+_ZN17CFieldUpperNormal18UpdateBeforeVBlankEv kind:function(arm,size=0x1c) addr:0x021076e0
+_ZN17CFieldUpperNormal17LoadMapScreenFileEi kind:function(arm,size=0x24) addr:0x021076fc
+_ZN17CFieldUpperNormal18TryLocateMapScreenEv kind:function(arm,size=0x28) addr:0x02107720
 _ZN17CFieldUpperNormal8func_v11Ev kind:function(arm,size=0x4) addr:0x02107748
-_ZN17CFieldUpperNormal8func_v16Ev kind:function(arm,size=0x50) addr:0x0210774c
-_ZN17CFieldUpperNormal19func_ov002_0210779cEi kind:function(arm,size=0x1c) addr:0x0210779c
-_ZN17CFieldUpperNormal19func_ov002_021077b8Ev kind:function(arm,size=0x84) addr:0x021077b8
-_ZN17CFieldUpperNormal19func_ov002_0210783cEv kind:function(arm,size=0x1d0) addr:0x0210783c
-_ZN17CFieldUpperNormal19func_ov002_02107a0cEv kind:function(arm,size=0x1a4) addr:0x02107a0c
-_ZN17CFieldUpperNormal19func_ov002_02107bb0Eiii kind:function(arm,size=0xe8) addr:0x02107bb0
-_ZN17CFieldUpperNormal19func_ov002_02107c98Ev kind:function(arm,size=0x40) addr:0x02107c98
-_ZN17CFieldUpperNormal19func_ov002_02107cd8Ev kind:function(arm,size=0x128) addr:0x02107cd8
-_ZN17CFieldUpperNormal19func_ov002_02107e00Ei kind:function(arm,size=0xbc) addr:0x02107e00
-_ZN17CFieldUpperNormal19func_ov002_02107ebcEv kind:function(arm,size=0xa0) addr:0x02107ebc
-_ZN17CFieldUpperNormal19func_ov002_02107f5cEv kind:function(arm,size=0x228) addr:0x02107f5c
-_ZN17CFieldUpperNormal19func_ov002_02108184Ev kind:function(arm,size=0x3c) addr:0x02108184
+_ZN17CFieldUpperNormal15PlacePlayerIconEv kind:function(arm,size=0x50) addr:0x0210774c
+_ZN17CFieldUpperNormal20SetPlayerIconVisibleEi kind:function(arm,size=0x1c) addr:0x0210779c
+_ZN17CFieldUpperNormal13LoadIconFilesEv kind:function(arm,size=0x84) addr:0x021077b8
+_ZN17CFieldUpperNormal18TryFinishIconLoadsEv kind:function(arm,size=0x1d0) addr:0x0210783c
+_ZN17CFieldUpperNormal18LoadPartyIconFilesEv kind:function(arm,size=0x1a4) addr:0x02107a0c
+_ZN17CFieldUpperNormal13SetupPartyRowEiii kind:function(arm,size=0xe8) addr:0x02107bb0
+_ZN17CFieldUpperNormal17QueueScreenCopiesEv kind:function(arm,size=0x40) addr:0x02107c98
+_ZN17CFieldUpperNormal22ShowAreaNamesAndMarkerEv kind:function(arm,size=0x128) addr:0x02107cd8
+_ZN17CFieldUpperNormal19QueueAreaScreenCopyEi kind:function(arm,size=0xbc) addr:0x02107e00
+_ZN17CFieldUpperNormal15PlaceAreaMarkerEv kind:function(arm,size=0xa0) addr:0x02107ebc
+_ZN17CFieldUpperNormal18UpdateQuestMarkersEv kind:function(arm,size=0x228) addr:0x02107f5c
+_ZN17CFieldUpperNormal11GetMapScaleEv kind:function(arm,size=0x3c) addr:0x02108184
 _ZN16CUpperScreenBase8func_v11Ev kind:function(arm,size=0x4) addr:0x021081c0 weak
 _ZN22CUpperScreenBaseReloadD0Ev kind:function(arm,size=0x14) addr:0x021081c4 weak
 _ZN22CUpperScreenBaseReloadD1Ev kind:function(arm,size=0x4) addr:0x021081d8 weak
@@ -1157,54 +1157,54 @@ _ZN16CUpperScreenBaseD1Ev kind:function(arm,size=0x4) addr:0x021081dc weak
 _ZN17CFieldUpperSingleC1Ev kind:function(arm,size=0x38) addr:0x021081e0
 _ZN17CFieldUpperSingleD1Ev kind:function(arm,size=0x18) addr:0x02108218
 _ZN17CFieldUpperSingleD0Ev kind:function(arm,size=0x20) addr:0x02108230
-_ZN17CFieldUpperSingle7func_v2Ev kind:function(arm,size=0x4) addr:0x02108250
-_ZN17CFieldUpperSingle7func_v3Ev kind:function(arm,size=0xdc) addr:0x02108254
-_ZN17CFieldUpperSingle7func_v4Ev kind:function(arm,size=0x5c) addr:0x02108330
-_ZN17CFieldUpperSingle7func_v5Ev kind:function(arm,size=0x388) addr:0x0210838c
-_ZN17CFieldUpperSingle7func_v6Ev kind:function(arm,size=0x10) addr:0x02108714
-_ZN17CFieldUpperSingle7func_v7Ev kind:function(arm,size=0x27c) addr:0x02108724
-_ZN17CFieldUpperSingle7func_v8Ev kind:function(arm,size=0x10) addr:0x021089a0
+_ZN17CFieldUpperSingle8OnLoadedEv kind:function(arm,size=0x4) addr:0x02108250
+_ZN17CFieldUpperSingle11InitDisplayEv kind:function(arm,size=0xdc) addr:0x02108254
+_ZN17CFieldUpperSingle10InitScreenEv kind:function(arm,size=0x5c) addr:0x02108330
+_ZN17CFieldUpperSingle10LoadScreenEv kind:function(arm,size=0x388) addr:0x0210838c
+_ZN17CFieldUpperSingle13ReleaseScreenEv kind:function(arm,size=0x10) addr:0x02108714
+_ZN17CFieldUpperSingle12UpdateScreenEv kind:function(arm,size=0x27c) addr:0x02108724
+_ZN17CFieldUpperSingle10DrawScreenEv kind:function(arm,size=0x10) addr:0x021089a0
 _ZN17CFieldUpperSingle7func_v9Ev kind:function(arm,size=0x10) addr:0x021089b0
-_ZN17CFieldUpperSingle8func_v10Ev kind:function(arm,size=0x10) addr:0x021089c0
+_ZN17CFieldUpperSingle18UpdateBeforeVBlankEv kind:function(arm,size=0x10) addr:0x021089c0
 _ZN18CFieldUpperPokemonC1Ev kind:function(arm,size=0x4c) addr:0x021089d0
 _ZN18CFieldUpperPokemonD1Ev kind:function(arm,size=0x20) addr:0x02108a1c
 _ZN18CFieldUpperPokemonD0Ev kind:function(arm,size=0x28) addr:0x02108a3c
-_ZN18CFieldUpperPokemon7func_v2Ev kind:function(arm,size=0x4) addr:0x02108a64
-_ZN18CFieldUpperPokemon7func_v3Ev kind:function(arm,size=0x10) addr:0x02108a68
-_ZN18CFieldUpperPokemon7func_v4Ev kind:function(arm,size=0x24) addr:0x02108a78
-_ZN18CFieldUpperPokemon7func_v5Ev kind:function(arm,size=0x10) addr:0x02108a9c
-_ZN18CFieldUpperPokemon7func_v6Ev kind:function(arm,size=0x10) addr:0x02108aac
-_ZN18CFieldUpperPokemon7func_v7Ev kind:function(arm,size=0x18) addr:0x02108abc
-_ZN18CFieldUpperPokemon7func_v8Ev kind:function(arm,size=0x10) addr:0x02108ad4
+_ZN18CFieldUpperPokemon8OnLoadedEv kind:function(arm,size=0x4) addr:0x02108a64
+_ZN18CFieldUpperPokemon11InitDisplayEv kind:function(arm,size=0x10) addr:0x02108a68
+_ZN18CFieldUpperPokemon10InitScreenEv kind:function(arm,size=0x24) addr:0x02108a78
+_ZN18CFieldUpperPokemon10LoadScreenEv kind:function(arm,size=0x10) addr:0x02108a9c
+_ZN18CFieldUpperPokemon13ReleaseScreenEv kind:function(arm,size=0x10) addr:0x02108aac
+_ZN18CFieldUpperPokemon12UpdateScreenEv kind:function(arm,size=0x18) addr:0x02108abc
+_ZN18CFieldUpperPokemon10DrawScreenEv kind:function(arm,size=0x10) addr:0x02108ad4
 _ZN18CFieldUpperPokemon7func_v9Ev kind:function(arm,size=0x10) addr:0x02108ae4
-_ZN18CFieldUpperPokemon8func_v10Ev kind:function(arm,size=0x10) addr:0x02108af4
+_ZN18CFieldUpperPokemon18UpdateBeforeVBlankEv kind:function(arm,size=0x10) addr:0x02108af4
 _ZN17CFieldUpperTargetC1Ev kind:function(arm,size=0x38) addr:0x02108b04
 _ZN17CFieldUpperTargetD1Ev kind:function(arm,size=0x18) addr:0x02108b3c
 _ZN17CFieldUpperTargetD0Ev kind:function(arm,size=0x20) addr:0x02108b54
-_ZN17CFieldUpperTarget7func_v2Ev kind:function(arm,size=0x4) addr:0x02108b74
-_ZN17CFieldUpperTarget7func_v3Ev kind:function(arm,size=0x1b0) addr:0x02108b78
-_ZN17CFieldUpperTarget7func_v4Ev kind:function(arm,size=0x184) addr:0x02108d28
-_ZN17CFieldUpperTarget7func_v5Ev kind:function(arm,size=0x754) addr:0x02108eac
-_ZN17CFieldUpperTarget7func_v6Ev kind:function(arm,size=0x10) addr:0x02109600
-_ZN17CFieldUpperTarget7func_v7Ev kind:function(arm,size=0x18) addr:0x02109610
-_ZN17CFieldUpperTarget7func_v8Ev kind:function(arm,size=0x10) addr:0x02109628
+_ZN17CFieldUpperTarget8OnLoadedEv kind:function(arm,size=0x4) addr:0x02108b74
+_ZN17CFieldUpperTarget11InitDisplayEv kind:function(arm,size=0x1b0) addr:0x02108b78
+_ZN17CFieldUpperTarget10InitScreenEv kind:function(arm,size=0x184) addr:0x02108d28
+_ZN17CFieldUpperTarget10LoadScreenEv kind:function(arm,size=0x754) addr:0x02108eac
+_ZN17CFieldUpperTarget13ReleaseScreenEv kind:function(arm,size=0x10) addr:0x02109600
+_ZN17CFieldUpperTarget12UpdateScreenEv kind:function(arm,size=0x18) addr:0x02109610
+_ZN17CFieldUpperTarget10DrawScreenEv kind:function(arm,size=0x10) addr:0x02109628
 _ZN17CFieldUpperTarget7func_v9Ev kind:function(arm,size=0x10) addr:0x02109638
-_ZN17CFieldUpperTarget8func_v10Ev kind:function(arm,size=0x10) addr:0x02109648
+_ZN17CFieldUpperTarget18UpdateBeforeVBlankEv kind:function(arm,size=0x10) addr:0x02109648
 _ZN17CFieldUpperTarget19func_ov002_02109658Eii kind:function(arm,size=0x1c) addr:0x02109658
 _ZN17CFieldUpperTarget19func_ov002_02109674Eii kind:function(arm,size=0x90) addr:0x02109674
 _ZN17CFieldUpperTarget19func_ov002_02109704Eii kind:function(arm,size=0x1c) addr:0x02109704
 _ZN16CFieldUpperLobbyC1Ev kind:function(arm,size=0x44) addr:0x02109720
 _ZN16CFieldUpperLobbyD1Ev kind:function(arm,size=0x24) addr:0x02109764
 _ZN16CFieldUpperLobbyD0Ev kind:function(arm,size=0x2c) addr:0x02109788
-_ZN16CFieldUpperLobby7func_v2Ev kind:function(arm,size=0x4) addr:0x021097b4
-_ZN16CFieldUpperLobby7func_v3Ev kind:function(arm,size=0x1b0) addr:0x021097b8
-_ZN16CFieldUpperLobby7func_v4Ev kind:function(arm,size=0x18) addr:0x02109968
-_ZN16CFieldUpperLobby7func_v5Ev kind:function(arm,size=0xe30) addr:0x02109980
-_ZN16CFieldUpperLobby7func_v6Ev kind:function(arm,size=0x10) addr:0x0210a7b0
-_ZN16CFieldUpperLobby7func_v7Ev kind:function(arm,size=0x18) addr:0x0210a7c0
-_ZN16CFieldUpperLobby7func_v8Ev kind:function(arm,size=0x10) addr:0x0210a7d8
+_ZN16CFieldUpperLobby8OnLoadedEv kind:function(arm,size=0x4) addr:0x021097b4
+_ZN16CFieldUpperLobby11InitDisplayEv kind:function(arm,size=0x1b0) addr:0x021097b8
+_ZN16CFieldUpperLobby10InitScreenEv kind:function(arm,size=0x18) addr:0x02109968
+_ZN16CFieldUpperLobby10LoadScreenEv kind:function(arm,size=0xe30) addr:0x02109980
+_ZN16CFieldUpperLobby13ReleaseScreenEv kind:function(arm,size=0x10) addr:0x0210a7b0
+_ZN16CFieldUpperLobby12UpdateScreenEv kind:function(arm,size=0x18) addr:0x0210a7c0
+_ZN16CFieldUpperLobby10DrawScreenEv kind:function(arm,size=0x10) addr:0x0210a7d8
 _ZN16CFieldUpperLobby7func_v9Ev kind:function(arm,size=0x10) addr:0x0210a7e8
-_ZN16CFieldUpperLobby8func_v10Ev kind:function(arm,size=0x10) addr:0x0210a7f8
+_ZN16CFieldUpperLobby18UpdateBeforeVBlankEv kind:function(arm,size=0x10) addr:0x0210a7f8
 _ZN16CFieldUpperLobby19func_ov002_0210a808Ev kind:function(arm,size=0x238) addr:0x0210a808
 _ZN16CFieldUpperLobby19func_ov002_0210aa40EP17MultiPartnerParami kind:function(arm,size=0x34) addr:0x0210aa40
 _ZN16CFieldUpperLobby19func_ov002_0210aa74Eiitttttt kind:function(arm,size=0x54) addr:0x0210aa74
@@ -2491,8 +2491,8 @@ _ZTV17CFieldPlayerGauge kind:data(any) addr:0x021245a4
 @7574 kind:data(byte[10]) addr:0x02124620 local
 @7272 kind:data(byte[6]) addr:0x0212462c local
 @7281 kind:data(byte[7]) addr:0x02124634 local
-data_ov002_0212463c kind:data(byte[6]) addr:0x0212463c
-data_ov002_02124644 kind:data(byte[5]) addr:0x02124644
+gLeaveFunctionName kind:data(byte[6]) addr:0x0212463c
+gProcFunctionName kind:data(byte[5]) addr:0x02124644
 _ZTI15CFieldNpcManage kind:data(any) addr:0x0212464c weak
 _ZTS15CFieldNpcManage kind:data(byte[18]) addr:0x02124658 weak
 _ZTV15CFieldNpcManage kind:data(any) addr:0x0212466c
@@ -2503,10 +2503,10 @@ _ZTS11CFieldUpper kind:data(byte[14]) addr:0x02124758 weak
 _ZTV11CFieldUpper kind:data(any) addr:0x02124768
 @8119 kind:data(byte[23]) addr:0x02124798 local
 @8120 kind:data(byte[1]) addr:0x021247b0 local
-data_ov002_021247b4 kind:data(any) addr:0x021247b4
-data_ov002_021247bc$7831 kind:data(any) addr:0x021247bc local
-data_ov002_021247d8$7830 kind:data(any) addr:0x021247d8 local
-data_ov002_021247f4$7950 kind:data(any) addr:0x021247f4 local
+gPlayerIconPosition kind:data(any) addr:0x021247b4
+gFieldMoveIconIds$7831 kind:data(any) addr:0x021247bc local
+gPartyIconIds$7830 kind:data(any) addr:0x021247d8 local
+gAreaMarkerPositions$7950 kind:data(any) addr:0x021247f4 local
 _ZTI16CUpperScreenBase kind:data(any) addr:0x021249e4 weak
 _ZTI17CFieldUpperNormal kind:data(any) addr:0x021249ec weak
 _ZTI22CUpperScreenBaseReload kind:data(any) addr:0x021249f8 weak
@@ -2679,12 +2679,12 @@ gTargetAreaCollisions kind:bss addr:0x02129918
 gNpcCollisions kind:bss(size=0x4) addr:0x0212991c
 @6246 kind:bss addr:0x02129920 local
 gFieldWildPokemonManage kind:bss(size=0x14) addr:0x0212992c
-data_ov002_02129940 kind:bss addr:0x02129940
+gFieldEventRectManage kind:bss addr:0x02129940
 @7429 kind:bss(size=0xc) addr:0x02129948 local
 @7309 kind:bss addr:0x02129954 local
-data_ov002_02129960 kind:bss(size=0x14) addr:0x02129960
+gFieldNpcManage kind:bss(size=0x14) addr:0x02129960
 @7643 kind:bss addr:0x02129974 local
-data_ov002_02129980 kind:bss(size=0x20) addr:0x02129980
+gFieldUpper kind:bss(size=0x20) addr:0x02129980
 data_ov002_021299a0 kind:bss(size=0x4) addr:0x021299a0
 @2965 kind:bss addr:0x021299a4 local
 data_ov002_021299b0 kind:bss(size=0x28b4) addr:0x021299b0

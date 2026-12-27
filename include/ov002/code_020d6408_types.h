@@ -222,7 +222,7 @@ public:
     using CFieldActor::SetAnim;
     void SetTouchRect(s32 a1, s32 a2, s16 a3, s16 a4);
     CFieldNpc();
-    s32 func_ov002_021063d8(CFieldContext *a1);
+    s32 RunTouchScript(CFieldContext *a1);
     virtual s32 IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
     virtual void Update(s32 a1);
@@ -240,8 +240,8 @@ public:
     /* 802 */ s16 mTouchHeight;
     /* 804 */ s32 mTouchRadius;
     /* 808 */ CFieldTouchable mTouchable;
-    /* 81c */ Unkov002_020f83c4D mUnk_81c;
-    /* 83c */ u16 mUnk_83c;
+    /* 81c */ Unkov002_020f83c4D mCollisionShape;
+    /* 83c */ u16 mScriptNumber;
     /* 83e */ u8 pad_83e[0x2];
     /* 840 */ ScriptRunner mScriptRunner;
     /* 864 */ u8 mScriptStack[0x80];
@@ -371,26 +371,39 @@ public:
     /* 0860 */ u32 mUnk_860_4 : 28;
 };
 
+// CFieldUpper.mScreenKind and mNextScreenKind
+#define FIELD_UPPER_SCREEN_NONE 0
+#define FIELD_UPPER_SCREEN_NORMAL 1
+#define FIELD_UPPER_SCREEN_TARGET 2
+#define FIELD_UPPER_SCREEN_POKEMON 3
+#define FIELD_UPPER_SCREEN_SINGLE 4
+#define FIELD_UPPER_SCREEN_LOBBY 5
+// CFieldUpper.mSwitchState
+#define FIELD_UPPER_SWITCH_NONE 0
+#define FIELD_UPPER_SWITCH_FADE_OUT 1
+#define FIELD_UPPER_SWITCH_LOAD 2
+#define FIELD_UPPER_SWITCH_RELOAD 3
+#define FIELD_UPPER_SWITCH_FADE_IN 4
 class CFieldUpper {
 public:
     CFieldUpper();
-    void func_ov002_02106860();
-    void func_ov002_02106884();
+    void EnablePlayerFollow();
+    void DisablePlayerFollow();
     void UpdateScreenSwitch();
     BOOL IsScreenReady();
     virtual ~CFieldUpper();
-    virtual void func_v2();
-    virtual s32 func_v3();
-    virtual void func_v4();
+    virtual void Init();
+    virtual s32 Load();
+    virtual void Release();
     virtual s32 UpdateUpper(s32 a1);
-    virtual void func_v6();
+    virtual void Draw();
     virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
+    virtual void UpdateBeforeVBlank();
+    virtual void Reset();
     void ReleaseScreen();
     void CreateScreen(s32 a1);
     void ChangeScreen(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 LoadNextScreen(s32 a1);
+    BOOL LoadNextScreen(s32 a1);
 
     /* 04 */ s32 mScreenKind;
     /* 08 */ s32 mNextScreenKind;
@@ -647,10 +660,10 @@ struct FieldEventRectManage {
     void CreateRects(s32 a1);
     void ReleaseRects();
     s32 SetRect(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    s32 UpdateRects(class CFieldContext *a1, struct Vec2 *a2);
+    BOOL UpdateRects(class CFieldContext *a1, struct Vec2 *a2);
 
     /* 0 */ s32 mRectCount;
-    /* 4 */ struct Unkov002_02105590 *mRects;
+    /* 4 */ struct FieldEventRect *mRects;
 };
 
 struct CPlayerGauge;
@@ -660,8 +673,8 @@ struct FieldMapScript {
     s32 RunEnter();
     s32 RunReturn();
     s32 Load(s32 a1);
-    s32 func_ov002_02105bc4();
-    s32 func_ov002_02105b6c();
+    s32 RunProc();
+    s32 RunLeave();
 
     /* 00 */ CScriptData mScript;
     /* 18 */ class ScriptRunner mRunner;

@@ -299,7 +299,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                     gSaveData.SetSceneArg(0, mPokemons[mSelectedIndex].mPokemonId);
                     gSaveData.SetSceneArg(1, 0);
                     context->mUpper->mUsesFade = TRUE;
-                    context->mUpper->ChangeScreen(3, 0, 1, 0);
+                    context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_POKEMON, 0, 1, 0);
                     mState = 18;
                     return;
                 }
@@ -332,7 +332,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mSelectedActor->mDrawImp.ClearOutline();
             mSpeakerActor->mDrawImp.ClearOutline();
             context->GetPlayer(-1)->mDrawImp.ClearOutline();
-            context->mUpper->ChangeScreen(1, 0, 1, 0);
+            context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
             return;
         case 20:
             if (mTimer-- > 0) {
@@ -472,7 +472,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 }
                 gBinaryFileLoadManage->SetAsync(1, "FieldPokePortState.cpp", 0x279, __FUNCTION__);
             }
-            context->mUpper->ChangeScreen(1, 0, 1, 0);
+            context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
             mSpeakerActor = mNpcActor;
             mSpeakerActor->SetFacingAngle(0x4000);
             mSpeakerActor->Enable();

@@ -16,8 +16,8 @@ class CSkyUpperEventFlight : public CSkyUpperFreeFlight {
 public:
     CSkyUpperEventFlight();
     virtual ~CSkyUpperEventFlight();
-    virtual s32 func_v5();
-    virtual s32 func_v7();
+    virtual s32 LoadScreen();
+    virtual s32 UpdateScreen();
 };
 
 class CSkyEnemyObject;

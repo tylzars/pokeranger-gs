@@ -61,9 +61,9 @@ CCaptureUpperNormalScreen::CCaptureUpperNormalScreen() {}
 
 CCaptureUpperNormalScreen::~CCaptureUpperNormalScreen() {}
 
-void CCaptureUpperNormalScreen::func_v2() {}
+void CCaptureUpperNormalScreen::OnLoaded() {}
 
-void CCaptureUpperNormalScreen::func_v3() {
+void CCaptureUpperNormalScreen::InitDisplay() {
     BgControl b28;
     struct BgControlParams b0;
 
@@ -92,7 +92,7 @@ void CCaptureUpperNormalScreen::func_v3() {
     GXS_SetVisiblePlane(0x1a);
 }
 
-void CCaptureUpperNormalScreen::func_v4() {
+void CCaptureUpperNormalScreen::InitScreen() {
     mUnk_24a8 = 0;
     mUnk_24a0 = gMessageFiles.FindOrLoad(0x10000ea);
     mUnk_24a4 = gMessageFiles.FindOrLoad(0x100010c);
@@ -122,7 +122,7 @@ static inline CCapturePlayer *func_ov003_020d6144_inline() {
     return NULL;
 }
 
-s32 CCaptureUpperNormalScreen::func_v5() {
+s32 CCaptureUpperNormalScreen::LoadScreen() {
     switch (mUnk_24a8) {
         case 0:
             if (mUnk_24a0->TryFinishLoad() != 0 && mUnk_24a4->TryFinishLoad() != 0) {
@@ -237,7 +237,7 @@ s32 CCaptureUpperNormalScreen::func_v5() {
     }
 }
 
-void CCaptureUpperNormalScreen::func_v6() {
+void CCaptureUpperNormalScreen::ReleaseScreen() {
     mUnk_08.Release();
     gMessageFiles.Unload(0x10000ea);
     gMessageFiles.Unload(0x100010c);
@@ -247,7 +247,7 @@ void CCaptureUpperNormalScreen::func_v6() {
     GXS_SetVisiblePlane(0x1);
 }
 
-s32 CCaptureUpperNormalScreen::func_v7() {
+s32 CCaptureUpperNormalScreen::UpdateScreen() {
     s32 v1;
     ScreenFaders *v2 = &gScreenFaders;
 
@@ -275,7 +275,7 @@ s32 CCaptureUpperNormalScreen::func_v7() {
     return 0;
 }
 
-void CCaptureUpperNormalScreen::func_v8() {
+void CCaptureUpperNormalScreen::DrawScreen() {
     mUnk_08.Draw();
 }
 
@@ -290,7 +290,7 @@ struct Unkov003_0211ad9c data_ov003_0211ad9c[4] = {
     {{4, 15}, 16, {38, 42, 46, 50}},
 };
 
-void CCaptureUpperNormalScreen::func_v10() {
+void CCaptureUpperNormalScreen::UpdateBeforeVBlank() {
     s32 v1;
     s32 v2;
     s32 v3;

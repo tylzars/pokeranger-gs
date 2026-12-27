@@ -57,4 +57,4 @@ public:
 };
 
 extern struct Vec2 data_ov002_02128bfc;
-extern class CFieldUpper data_ov002_02129980;
+extern class CFieldUpper gFieldUpper;

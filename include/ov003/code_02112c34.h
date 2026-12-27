@@ -28,15 +28,15 @@ public:
     void func_ov003_021137b0(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_ov003_02113810();
     virtual ~CSkyUpperFreeFlight();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
+    virtual void OnLoaded();
+    virtual void InitDisplay();
+    virtual void InitScreen();
+    virtual s32 LoadScreen();
+    virtual void ReleaseScreen();
+    virtual s32 UpdateScreen();
+    virtual void DrawScreen();
     virtual void func_v9();
-    virtual void func_v10();
+    virtual void UpdateBeforeVBlank();
     void func_ov003_02113450(s32 a1);
 
     /* 008 */ struct Unkov003_02122cd8 *mUnk_08;

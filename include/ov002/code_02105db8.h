@@ -28,54 +28,54 @@ struct UnkStruct_02106cc4B {
 class CFieldUpperNormal : public CUpperScreenBaseReload {
 public:
     CFieldUpperNormal();
-    void func_ov002_021075b0(s32 a1, s32 a2, s32 a3);
-    void func_ov002_021077b8();
-    void func_ov002_02107bb0(s32 a1, s32 a2, s32 a3);
-    void func_ov002_02107c98();
-    void func_ov002_02107e00(s32 a1);
-    void func_ov002_02107f5c();
+    void SetMapPosition(s32 a1, s32 a2, s32 a3);
+    void LoadIconFiles();
+    void SetupPartyRow(s32 a1, s32 a2, s32 a3);
+    void QueueScreenCopies();
+    void QueueAreaScreenCopy(s32 a1);
+    void UpdateQuestMarkers();
     virtual ~CFieldUpperNormal();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
+    virtual void OnLoaded();
+    virtual void InitDisplay();
+    virtual void InitScreen();
+    virtual s32 LoadScreen();
+    virtual void ReleaseScreen();
+    virtual s32 UpdateScreen();
+    virtual void DrawScreen();
     virtual void func_v9();
-    virtual void func_v10();
+    virtual void UpdateBeforeVBlank();
     virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13();
-    virtual void func_v14();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v17(s32 a1, s32 a2);
-    virtual void func_v18(s32 a1);
-    virtual s32 func_v19();
-    s32 func_ov002_0210783c();
-    void func_ov002_02107a0c();
-    void func_ov002_02107cd8();
-    void func_ov002_02107ebc();
-    s32 func_ov002_02108184();
-    void func_ov002_0210779c(s32 b);
+    virtual void StartReload();
+    virtual s32 TryFinishScreenLoad();
+    virtual void InitSubScreen();
+    virtual void SetupWindows();
+    virtual void PlacePlayerIcon();
+    virtual void ScrollMap(s32 a1, s32 a2);
+    virtual void LoadMapScreenFile(s32 a1);
+    virtual s32 TryLocateMapScreen();
+    BOOL TryFinishIconLoads();
+    void LoadPartyIconFiles();
+    void ShowAreaNamesAndMarker();
+    void PlaceAreaMarker();
+    s32 GetMapScale();
+    void SetPlayerIconVisible(s32 b);
 
-    /* 0008 */ MenuManager mUnk_08;
+    /* 0008 */ MenuManager mMenuManager;
     /* 2390 */ struct BgFiles mUnk_2390;
-    /* 23e8 */ class CFieldUpperMap *mUnk_23e8;
-    /* 23ec */ s32 mUnk_23ec;
-    /* 23f0 */ s32 mUnk_23f0;
-    /* 23f4 */ s32 mUnk_23f4;
+    /* 23e8 */ class CFieldUpperMap *mMap;
+    /* 23ec */ s32 mMapX;
+    /* 23f0 */ s32 mMapY;
+    /* 23f4 */ s32 mLoadStep;
     /* 23f8 */ s32 mUnk_23f8;
-    /* 23fc */ class CMenu *mUnk_23fc;
+    /* 23fc */ class CMenu *mMenu;
     /* 2400 */ s32 mUnk_2400;
-    /* 2404 */ s32 mUnk_2404;
+    /* 2404 */ BOOL mFollowsPlayer;
     /* 2408 */ s32 mUnk_2408;
     /* 240c */ s32 mUnk_240c;
     /* 2410 */ struct UnkStruct_02106cc4B mUnk_2410;
-    /* 2878 */ struct ObjFiles *mUnk_2878;
-    /* 287c */ void *mUnk_287c[7];
-    /* 2898 */ void *mUnk_2898[7];
+    /* 2878 */ struct ObjFiles *mPlayerIconFiles;
+    /* 287c */ void *mPartyIconFiles[7];
+    /* 2898 */ void *mFieldMoveIconFiles[7];
 };
 
 struct MultiPartnerParam;
@@ -83,15 +83,15 @@ class CFieldUpperLobby : public CUpperScreenBase {
 public:
     CFieldUpperLobby();
     virtual ~CFieldUpperLobby();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
+    virtual void OnLoaded();
+    virtual void InitDisplay();
+    virtual void InitScreen();
+    virtual s32 LoadScreen();
+    virtual void ReleaseScreen();
+    virtual s32 UpdateScreen();
+    virtual void DrawScreen();
     virtual void func_v9();
-    virtual void func_v10();
+    virtual void UpdateBeforeVBlank();
     void func_ov002_0210aa74(s32 a1, s32 a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
     void func_ov002_0210a808();
     s32 func_ov002_0210aa40(struct MultiPartnerParam *a1, s32 a2);
@@ -122,7 +122,7 @@ public:
 
 class CFieldUpperNormal;
 
-extern struct Vec2 data_ov002_021247b4;
+extern struct Vec2 gPlayerIconPosition;
 
 class CFieldUpperNormal;
 
@@ -130,15 +130,15 @@ class CFieldUpperSingle : public CUpperScreenBase {
 public:
     CFieldUpperSingle();
     virtual ~CFieldUpperSingle();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
+    virtual void OnLoaded();
+    virtual void InitDisplay();
+    virtual void InitScreen();
+    virtual s32 LoadScreen();
+    virtual void ReleaseScreen();
+    virtual s32 UpdateScreen();
+    virtual void DrawScreen();
     virtual void func_v9();
-    virtual void func_v10();
+    virtual void UpdateBeforeVBlank();
 
     /* 0008 */ MenuManager mUnk_08;
     /* 2390 */ s32 mUnk_2390;

@@ -33,9 +33,9 @@ CFieldUpperTarget::CFieldUpperTarget() {}
 
 CFieldUpperTarget::~CFieldUpperTarget() {}
 
-void CFieldUpperTarget::func_v2() {}
+void CFieldUpperTarget::OnLoaded() {}
 
-void CFieldUpperTarget::func_v3() {
+void CFieldUpperTarget::InitDisplay() {
     BgControl sp1c;
     struct BgControlParams sp0;
 
@@ -82,7 +82,7 @@ void CFieldUpperTarget::func_v3() {
     GXS_SetVisiblePlane(0x1b);
 }
 
-void CFieldUpperTarget::func_v4() {
+void CFieldUpperTarget::InitScreen() {
     s32 v1;
     s32 v4;
     struct PokeParam *v5;
@@ -120,7 +120,7 @@ void CFieldUpperTarget::func_v4() {
     mUnk_2390 = 0;
 }
 
-s32 CFieldUpperTarget::func_v5() {
+s32 CFieldUpperTarget::LoadScreen() {
     MessageFiles *v1 = &gMessageFiles;
 
     switch (mUnk_2390) {
@@ -214,16 +214,16 @@ s32 CFieldUpperTarget::func_v5() {
     return 0;
 }
 
-void CFieldUpperTarget::func_v6() {
+void CFieldUpperTarget::ReleaseScreen() {
     mUnk_08.Release();
 }
 
-s32 CFieldUpperTarget::func_v7() {
+s32 CFieldUpperTarget::UpdateScreen() {
     mUnk_08.Update(0x1000);
     return -2;
 }
 
-void CFieldUpperTarget::func_v8() {
+void CFieldUpperTarget::DrawScreen() {
     mUnk_08.Draw();
 }
 
@@ -231,7 +231,7 @@ void CFieldUpperTarget::func_v9() {
     mUnk_08.NopMenuManager();
 }
 
-void CFieldUpperTarget::func_v10() {
+void CFieldUpperTarget::UpdateBeforeVBlank() {
     mUnk_08.ArrangeText();
 }
 

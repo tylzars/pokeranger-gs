@@ -58,7 +58,7 @@ static inline void setup02113940(CG2DCell *cell, ObjFiles *res) {
     cell->mFiles = res;
     cell->SetAnimation(0, 0x1000, 0);
 }
-s32 CSkyUpperEventFlight::func_v5() {
+s32 CSkyUpperEventFlight::LoadScreen() {
     switch (mUnk_630) {
         case 0:
             func_ov003_02113450(0x2524);
@@ -89,7 +89,7 @@ s32 CSkyUpperEventFlight::func_v5() {
     return 0;
 }
 
-s32 CSkyUpperEventFlight::func_v7() {
+s32 CSkyUpperEventFlight::UpdateScreen() {
     for (s32 v3 = 0; v3 < 7; v3++) {
         if (mUnk_174[v3].mUnk_00 == 1) {
             mUnk_174[v3].mUnk_04.AdvanceAnimation();

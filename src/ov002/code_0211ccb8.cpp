@@ -699,14 +699,14 @@ void func_ov002_0211d8d4(void) {
 }
 
 s32 func_ov002_0211d8e8(void) {
-    data_ov002_02129980.mIsReturnTimed = 1;
-    data_ov002_02129980.mReturnFrames = 0;
+    gFieldUpper.mIsReturnTimed = 1;
+    gFieldUpper.mReturnFrames = 0;
     return 0;
 }
 
 s32 func_ov002_0211d904(void) {
-    data_ov002_02129980.mIsReturnTimed = 0;
-    data_ov002_02129980.mReturnFrames = 0;
+    gFieldUpper.mIsReturnTimed = 0;
+    gFieldUpper.mReturnFrames = 0;
     return 0;
 }
 

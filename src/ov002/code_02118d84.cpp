@@ -1442,7 +1442,7 @@ s32 func_ov002_0211a494(s32 *a0) {
 }
 
 s32 func_ov002_0211a4c0(void) {
-    return data_ov002_02129980.IsScreenReady() == 0;
+    return gFieldUpper.IsScreenReady() == 0;
 }
 
 s32 func_ov002_0211a4e0(s32 *a0) {
@@ -1451,22 +1451,22 @@ s32 func_ov002_0211a4e0(s32 *a0) {
 }
 
 s32 func_ov002_0211a510(void) {
-    data_ov002_02129980.mUsesFade = 1;
+    gFieldUpper.mUsesFade = 1;
     return 0;
 }
 
 s32 func_ov002_0211a528(void) {
-    data_ov002_02129980.mUsesFade = 0;
+    gFieldUpper.mUsesFade = 0;
     return 0;
 }
 
 s32 func_ov002_0211a53c(void) {
-    data_ov002_02129980.func_ov002_02106860();
+    gFieldUpper.EnablePlayerFollow();
     return 0;
 }
 
 s32 func_ov002_0211a554(void) {
-    data_ov002_02129980.func_ov002_02106884();
+    gFieldUpper.DisablePlayerFollow();
     return 0;
 }
 
@@ -1887,7 +1887,7 @@ s32 func_ov002_0211b1cc(s32 *a0) {
 
 s32 func_ov002_0211b1e8(s32 *a0) {
     gSaveData.SetSceneArg(0, (s16) *a0);
-    data_ov002_02129980.ChangeScreen(4, 0, 1, 0);
+    gFieldUpper.ChangeScreen(FIELD_UPPER_SCREEN_SINGLE, 0, 1, 0);
     return 0;
 }
 
@@ -1897,26 +1897,26 @@ s32 func_ov002_0211b22c(void) {
     s32 v3;
     s32 v4;
 
-    v1 = &data_ov002_02129980;
+    v1 = &gFieldUpper;
     v2 = v1->mScreenKind;
-    v3 = gFieldContext->mMapKind != 0xa ? 1 : 5;
-    if ((v3 != v2 || (v4 = v1->mNextScreenKind) != 0) && v3 != v1->mNextScreenKind) {
+    v3 = gFieldContext->mMapKind != 0xa ? FIELD_UPPER_SCREEN_NORMAL : FIELD_UPPER_SCREEN_LOBBY;
+    if ((v3 != v2 || (v4 = v1->mNextScreenKind) != FIELD_UPPER_SCREEN_NONE) && v3 != v1->mNextScreenKind) {
         v1->ChangeScreen(v3, 0, 1, 0);
     }
     return 0;
 }
 
 s32 func_ov002_0211b290(void) {
-    CFieldUpper *pD = &data_ov002_02129980;
-    pD->ChangeScreen((gFieldContext->mMapKind != 0xa ? 1 : 5), 0, 1, 0);
+    CFieldUpper *pD = &gFieldUpper;
+    pD->ChangeScreen((gFieldContext->mMapKind != 0xa ? FIELD_UPPER_SCREEN_NORMAL : FIELD_UPPER_SCREEN_LOBBY), 0, 1, 0);
     return 0;
 }
 
 s32 func_ov002_0211b2d4(void) {
     CFieldUpper *v1;
 
-    v1 = (&data_ov002_02129980);
-    return v1 ? v1->mSwitchState : 0;
+    v1 = (&gFieldUpper);
+    return v1 ? v1->mSwitchState : FIELD_UPPER_SWITCH_NONE;
 }
 
 s32 func_ov002_0211b2ec(s32 *a0) {
@@ -1969,9 +1969,9 @@ s32 func_ov002_0211b41c(void) {
     CFieldUpper *upper;
 
     gSaveData.mFlags |= 2;
-    upper = &data_ov002_02129980;
-    if (upper->mScreenKind == 1 && (v2 = upper->mScreen)) {
-        ((CFieldUpperNormal *) v2)->func_ov002_0210779c(1);
+    upper = &gFieldUpper;
+    if (upper->mScreenKind == FIELD_UPPER_SCREEN_NORMAL && (v2 = upper->mScreen)) {
+        ((CFieldUpperNormal *) v2)->SetPlayerIconVisible(1);
     }
     return 0;
 }
@@ -1981,9 +1981,9 @@ s32 func_ov002_0211b464(void) {
     CFieldUpper *upper;
 
     gSaveData.mFlags &= ~2;
-    upper = &data_ov002_02129980;
-    if (upper->mScreenKind == 1 && (v2 = upper->mScreen)) {
-        ((CFieldUpperNormal *) v2)->func_ov002_0210779c(0);
+    upper = &gFieldUpper;
+    if (upper->mScreenKind == FIELD_UPPER_SCREEN_NORMAL && (v2 = upper->mScreen)) {
+        ((CFieldUpperNormal *) v2)->SetPlayerIconVisible(0);
     }
     return 0;
 }
@@ -2127,7 +2127,7 @@ s32 func_ov002_0211b778(struct Unkov002_0211b700 *a0) {
 s32 func_ov002_0211b7f0(s32 *a0) {
     gSaveData.SetSceneArg(0, (s16) *a0);
     gSaveData.SetSceneArg(1, 0);
-    gFieldContext->mUpper->ChangeScreen(3, 0, 1, 0);
+    gFieldContext->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_POKEMON, 0, 1, 0);
     return 0;
 }
 

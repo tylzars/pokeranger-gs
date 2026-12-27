@@ -34,235 +34,235 @@
 #include "ov003/code_021018e4.h"
 #include "ov002/code_020d6408_types.h"
 
-Unkov002_02105590::Unkov002_02105590() {
-    struct UnkS32x4 b0 = {0, 0, 0, 0};
+FieldEventRect::FieldEventRect() {
+    struct UnkS32x4 emptyRect = {0, 0, 0, 0};
 
-    mUnk_00 = 0;
-    mUnk_04 = b0.mUnk_04;
-    mUnk_08 = b0.mUnk_08;
-    mUnk_0c = b0.mUnk_0c;
-    mUnk_10 = 1;
-    mUnk_14 = 0;
-    mUnk_40 = 0;
-    mUnk_18 = 2;
-    func_ov002_0210575c();
+    mLeft = 0;
+    mTop = emptyRect.mUnk_04;
+    mWidth = emptyRect.mUnk_08;
+    mHeight = emptyRect.mUnk_0c;
+    mIsEnabled = TRUE;
+    mState = EVENT_RECT_STATE_OUTSIDE;
+    mScriptWork = NULL;
+    mRunState = 2;
+    Init();
 }
 
-Unkov002_02105590::~Unkov002_02105590() {
-    func_ov002_021057e0();
+FieldEventRect::~FieldEventRect() {
+    Release();
 }
 
-static inline s32 Contains(Unkov002_02105590 *a0, Vec2 *a2) {
-    s32 x0 = a0->mUnk_00;
-    s32 x = a2->mX;
-    if (x >= x0 && x < x0 + a0->mUnk_08) {
-        s32 y0 = a0->mUnk_04;
-        s32 y = a2->mY;
-        if (y >= y0 && y < y0 + a0->mUnk_0c) {
-            return 1;
+static inline BOOL Contains(FieldEventRect *rect, Vec2 *point) {
+    s32 left = rect->mLeft;
+    s32 x = point->mX;
+    if (x >= left && x < left + rect->mWidth) {
+        s32 top = rect->mTop;
+        s32 y = point->mY;
+        if (y >= top && y < top + rect->mHeight) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
-s32 func_ov002_02105590(Unkov002_02105590 *a0, CFieldContext *a1, Vec2 *a2) {
+BOOL UpdateEventRect(FieldEventRect *rect, CFieldContext *context, Vec2 *point) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    struct ScriptBlock *v7;
-    s32 v8;
+    BOOL isInside;
+    s32 state;
+    struct ScriptBlock *block;
+    s32 currentState;
     s32 v9;
     s32 v10;
     s32 v11;
     s32 v12;
-    s32 v13;
-    char sp0[12];
+    BOOL isStillInside;
+    char functionName[12];
 
-    if (a2) {
-        v5 = Contains(a0, a2);
-        v6 = a0->mUnk_14;
-        if (v5 != 0) {
-            switch (v6) {
-                case 0:
-                    a0->mUnk_14 = 1;
+    if (point) {
+        isInside = Contains(rect, point);
+        state = rect->mState;
+        if (isInside != FALSE) {
+            switch (state) {
+                case EVENT_RECT_STATE_OUTSIDE:
+                    rect->mState = EVENT_RECT_STATE_ENTER;
                     break;
-                case 1:
-                    a0->mUnk_14 = 2;
+                case EVENT_RECT_STATE_ENTER:
+                    rect->mState = EVENT_RECT_STATE_INSIDE;
                     break;
-                case 2:
+                case EVENT_RECT_STATE_INSIDE:
                     break;
-                case 3:
-                    a0->mUnk_14 = 1;
+                case EVENT_RECT_STATE_LEAVE:
+                    rect->mState = EVENT_RECT_STATE_ENTER;
                     break;
             }
         } else {
-            switch (v6) {
-                case 1:
-                case 2:
-                    a0->mUnk_14 = 3;
+            switch (state) {
+                case EVENT_RECT_STATE_ENTER:
+                case EVENT_RECT_STATE_INSIDE:
+                    rect->mState = EVENT_RECT_STATE_LEAVE;
                     break;
-                case 3:
-                    a0->mUnk_14 = 0;
+                case EVENT_RECT_STATE_LEAVE:
+                    rect->mState = EVENT_RECT_STATE_OUTSIDE;
                     break;
-                case 0:
+                case EVENT_RECT_STATE_OUTSIDE:
                     break;
             }
         }
     }
-    v7 = a1->mEventRectScript.GetScriptBlock();
-    if (v7) {
-        v8 = a0->mUnk_14;
-        switch (v8) {
-            case 1:
-                OS_SPrintf(sp0, "Enter%03d", a0->mUnk_48);
-                a0->func_ov002_02105898((s8 *) sp0, v7);
+    block = context->mEventRectScript.GetScriptBlock();
+    if (block) {
+        currentState = rect->mState;
+        switch (currentState) {
+            case EVENT_RECT_STATE_ENTER:
+                OS_SPrintf(functionName, "Enter%03d", rect->mScriptNumber);
+                rect->StartScript((s8 *) functionName, block);
                 break;
-            case 3:
-                OS_SPrintf(sp0, "Leave%03d", a0->mUnk_48);
-                a0->func_ov002_02105898((s8 *) sp0, v7);
+            case EVENT_RECT_STATE_LEAVE:
+                OS_SPrintf(functionName, "Leave%03d", rect->mScriptNumber);
+                rect->StartScript((s8 *) functionName, block);
                 break;
-            case 0:
-            case 2:
+            case EVENT_RECT_STATE_OUTSIDE:
+            case EVENT_RECT_STATE_INSIDE:
                 break;
         }
     }
-    a0->func_ov002_021058f4();
-    if (a2) {
-        v13 = Contains(a0, a2);
-        if (v13 != 0) {
-            return 1;
+    rect->RunScript();
+    if (point) {
+        isStillInside = Contains(rect, point);
+        if (isStillInside != FALSE) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void Unkov002_02105590::func_ov002_0210575c() {
-    struct UnkS32x4 b0 = {0, 0, 0, 0};
+void FieldEventRect::Init() {
+    struct UnkS32x4 emptyRect = {0, 0, 0, 0};
 
-    mUnk_00 = 0;
-    mUnk_04 = b0.mUnk_04;
-    mUnk_08 = b0.mUnk_08;
-    mUnk_0c = b0.mUnk_0c;
-    mUnk_10 = 0;
-    mUnk_48 = 0;
-    mUnk_18 = 2;
-    if (mUnk_40 == 0) {
-        mUnk_40 = (u8 *) AllocMemory(0x100, 4);
+    mLeft = 0;
+    mTop = emptyRect.mUnk_04;
+    mWidth = emptyRect.mUnk_08;
+    mHeight = emptyRect.mUnk_0c;
+    mIsEnabled = FALSE;
+    mScriptNumber = 0;
+    mRunState = 2;
+    if (mScriptWork == NULL) {
+        mScriptWork = (u8 *) AllocMemory(0x100, 4);
         return;
     }
-    MIi_CpuClear32(0, mUnk_40, 0x100);
+    MIi_CpuClear32(0, mScriptWork, 0x100);
 }
 
-void Unkov002_02105590::func_ov002_021057e0() {
-    struct UnkS32x4 *v1 __attribute__((aligned(4)));
-    u8 *v2;
-    struct UnkS32x4 sp0;
+void FieldEventRect::Release() {
+    struct UnkS32x4 *rectPointer __attribute__((aligned(4)));
+    u8 *work;
+    struct UnkS32x4 emptyRect;
 
-    v1 = &sp0;
-    v1->mUnk_00 = 0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0c = 0;
-    mUnk_00 = 0;
-    mUnk_04 = sp0.mUnk_04;
-    mUnk_08 = sp0.mUnk_08;
-    mUnk_0c = sp0.mUnk_0c;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    v2 = mUnk_40;
-    if (v2 != 0) {
-        FreeMemory(v2);
-        mUnk_40 = 0;
+    rectPointer = &emptyRect;
+    rectPointer->mUnk_00 = 0;
+    rectPointer->mUnk_04 = 0;
+    rectPointer->mUnk_08 = 0;
+    rectPointer->mUnk_0c = 0;
+    mLeft = 0;
+    mTop = emptyRect.mUnk_04;
+    mWidth = emptyRect.mUnk_08;
+    mHeight = emptyRect.mUnk_0c;
+    mIsEnabled = FALSE;
+    mState = EVENT_RECT_STATE_OUTSIDE;
+    work = mScriptWork;
+    if (work != NULL) {
+        FreeMemory(work);
+        mScriptWork = NULL;
     }
-    mUnk_18 = 2;
+    mRunState = 2;
 }
 
-void Unkov002_02105590::func_ov002_02105850(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    func_ov002_0210575c();
-    mUnk_10 = 1;
-    mUnk_00 = a1;
-    mUnk_04 = a2;
-    mUnk_08 = a3;
-    mUnk_0c = a4;
-    mUnk_44 = a5;
-    mUnk_48 = a6;
+void FieldEventRect::Setup(s32 left, s32 top, s32 width, s32 height, s32 index, s32 scriptNumber) {
+    Init();
+    mIsEnabled = TRUE;
+    mLeft = left;
+    mTop = top;
+    mWidth = width;
+    mHeight = height;
+    mIndex = index;
+    mScriptNumber = scriptNumber;
 }
 
-s32 Unkov002_02105590::func_ov002_02105898(s8 *a1, ScriptBlock *a2) {
-    if (a2 != 0) {
-        mUnk_1c.Init(mUnk_40, 0x40);
-        if (mUnk_1c.StartNamedFunction(a2, a1) == 0) {
-            return 0;
+BOOL FieldEventRect::StartScript(s8 *functionName, ScriptBlock *block) {
+    if (block != NULL) {
+        mScriptRunner.Init(mScriptWork, 0x40);
+        if (mScriptRunner.StartNamedFunction(block, functionName) == 0) {
+            return FALSE;
         }
-        mUnk_18 = 8;
+        mRunState = 8;
     } else {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void Unkov002_02105590::func_ov002_021058f4() {
-    mUnk_18 = mUnk_1c.ExecInstructions(0xfffff);
+void FieldEventRect::RunScript() {
+    mRunState = mScriptRunner.ExecInstructions(0xfffff);
 }
 
 FieldEventRectManage::FieldEventRectManage() {
     mRectCount = 0;
-    mRects = 0;
+    mRects = NULL;
 }
 
 FieldEventRectManage::~FieldEventRectManage() {
     ReleaseRects();
 }
 
-void FieldEventRectManage::CreateRects(s32 a1) {
+void FieldEventRectManage::CreateRects(s32 count) {
     ReleaseRects();
-    mRectCount = a1;
-    mRects = new Unkov002_02105590[a1];
+    mRectCount = count;
+    mRects = new FieldEventRect[count];
 }
 
 void FieldEventRectManage::ReleaseRects() {
-    struct Unkov002_02105590 *v1;
+    struct FieldEventRect *rects;
 
-    v1 = mRects;
-    if (v1 != 0) {
-        delete[] v1;
-        mRects = 0;
+    rects = mRects;
+    if (rects != NULL) {
+        delete[] rects;
+        mRects = NULL;
     }
     mRectCount = 0;
 }
 
-s32 FieldEventRectManage::UpdateRects(CFieldContext *a1, Vec2 *a2) {
-    s32 v1;
-    s32 v2;
-    Unkov002_02105590 *v3;
+BOOL FieldEventRectManage::UpdateRects(CFieldContext *context, Vec2 *point) {
+    BOOL isInside;
+    s32 i;
+    FieldEventRect *rect;
 
-    v1 = 0;
+    isInside = FALSE;
     if (mRects) {
-        for (v2 = 0; v2 < mRectCount; v2++) {
-            v3 = &mRects[v2];
-            if (v3->mUnk_10 != 0) {
-                v1 |= func_ov002_02105590(v3, a1, a2);
+        for (i = 0; i < mRectCount; i++) {
+            rect = &mRects[i];
+            if (rect->mIsEnabled != FALSE) {
+                isInside |= UpdateEventRect(rect, context, point);
             }
         }
     }
-    return v1;
+    return isInside;
 }
 
-s32 FieldEventRectManage::SetRect(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    if (a5 >= mRectCount) {
+s32 FieldEventRectManage::SetRect(s32 left, s32 top, s32 width, s32 height, s32 index, s32 scriptNumber) {
+    if (index >= mRectCount) {
         return -1;
     }
-    mRects[a5].func_ov002_02105850(a1, a2, a3, a4, a5, a6);
-    return a5;
+    mRects[index].Setup(left, top, width, height, index, scriptNumber);
+    return index;
 }
 
-s32 FieldMapScript::Load(s32 a1) {
-    CBinaryFileLoadManage *v1;
+s32 FieldMapScript::Load(s32 fileId) {
+    CBinaryFileLoadManage *loadManage;
 
-    v1 = *&gBinaryFileLoadManage;
-    v1->Load(this, a1, 0, 0);
+    loadManage = *&gBinaryFileLoadManage;
+    loadManage->Load(this, fileId, NULL, 0);
     return 1;
 }
 
@@ -271,4 +271,4 @@ s32 FieldMapScript::Unload() {
     return 1;
 }
 
-FieldEventRectManage data_ov002_02129940;
+FieldEventRectManage gFieldEventRectManage;
