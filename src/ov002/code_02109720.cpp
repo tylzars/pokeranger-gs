@@ -26,7 +26,6 @@
 #include "ov002/code_02108eac.h"
 #include "ov002/code_02109600.h"
 #include "main/code_0200ab40.h"
-#include "ov002/code_0210a808.h"
 #include "main/code_0201ab68.h"
 #include "ov002/code_02109980.h"
 #include "ov002/code_0210a7b0.h"
@@ -282,7 +281,7 @@ void CFieldUpperLobby::ReadMultiPlayData() {
     s32 pokemonId;
     PokeParam *pokemonRow;
     s32 v4;
-    struct Unkov002_0210a808B *partners;
+    struct MultiPartnerState *partners;
     struct MultiPartnerParam *partnerParam;
 
     pokemonId = gSaveData.GetMultiPartnerPokemonId();
@@ -314,10 +313,10 @@ void CFieldUpperLobby::ReadMultiPlayData() {
     mMultiPlayPoints =
         gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey;
     v4 = gSaveData.GetMultiPartnerIndex();
-    partners = (struct Unkov002_0210a808B *) gSaveData.GetSaveValue_inline()->mMultiPartners;
-    mFirstLevel = partners[v4].mUnk_00_4;
-    mSecondLevel = partners[v4].mUnk_00_8;
-    mThirdLevel = partners[v4].mUnk_00_c;
+    partners = gSaveData.GetSaveValue_inline()->mMultiPartners;
+    mFirstLevel = partners[v4].mFirstLevel;
+    mSecondLevel = partners[v4].mSecondLevel;
+    mThirdLevel = partners[v4].mThirdLevel;
     partnerParam = gMultiPartnerTable.GetEntry(FindMultiPartnerIndex(pokemonId));
     mThirdValue = gSaveData.GetSaveValue_inline()->mUnk_18c6;
     mSecondValue = GetSecondFramesTwin(partnerParam, mSecondLevel) * 100 / 60;
