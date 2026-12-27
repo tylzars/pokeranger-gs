@@ -5,4 +5,4 @@
 class CCommuAreaChangeScene;
 struct CommuPickEntry;
 
-s32 func_ov005_020d0f4c(struct CommuPickEntry *a0, struct CommuPickEntry *a1);
+s32 CompareCommuPickEntries(struct CommuPickEntry *left, struct CommuPickEntry *right);

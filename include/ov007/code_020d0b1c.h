@@ -11,15 +11,20 @@
 
 class CActor;
 
+// CSignScene.mState
+#define SIGN_SCENE_STATE_INTRO 0
+#define SIGN_SCENE_STATE_DRAW 1
+#define SIGN_SCENE_STATE_CLEAR 2
+#define SIGN_SCENE_STATE_LEAVE 3
 class CSignScene : public CScene {
 public:
     CSignScene();
-    s32 func_ov007_020d12a4();
-    void func_ov007_020d1554();
-    s32 func_ov007_020d1898(s32 a1);
-    void func_ov007_020d1ab4(s32 a1);
-    void func_ov007_020d1dd8();
-    void func_ov007_020d1ebc();
+    s32 UpdateButtons();
+    void UpdateDrawing();
+    s32 LoadSignPicture(s32 a1);
+    void CreateActors(s32 a1);
+    void DrawTimeGauge();
+    void LoadModeMenu();
     virtual ~CSignScene();
     virtual s32 Update();
     virtual void Draw();
@@ -29,46 +34,48 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    void func_ov007_020d238c(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
-    struct ActorData *func_ov007_020d1d9c(s32 a1, s32 a2);
+    void QueueScreenCopy(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
+    struct ActorData *FindOrLoadActorData(s32 a1, s32 a2);
 
-    /* 0010 */ SignRecognizer mUnk_10;
-    /* 3558 */ MenuManager mUnk_3558;
-    /* 58e0 */ struct ScreenCopy mUnk_58e0;
-    /* 58f4 */ s32 mUnk_58f4;
-    /* 58f8 */ s32 mUnk_58f8;
-    /* 58fc */ s32 mUnk_58fc;
-    /* 5900 */ s32 mUnk_5900;
-    /* 5904 */ s32 mUnk_5904;
-    /* 5908 */ s32 mUnk_5908;
-    /* 590c */ s32 mUnk_590c;
-    /* 5910 */ s32 mUnk_5910;
-    /* 5914 */ s32 mUnk_5914;
-    /* 5918 */ s32 mUnk_5918;
-    /* 591c */ s32 mUnk_591c;
-    /* 5920 */ s32 mUnk_5920;
-    /* 5924 */ s32 mUnk_5924;
-    /* 5928 */ struct BgFiles mUnk_5928;
-    /* 5980 */ struct BgFiles mUnk_5980;
-    /* 59d8 */ s32 mUnk_59d8;
-    /* 59dc */ s32 mUnk_59dc;
-    /* 59e0 */ CActorDataManage mUnk_59e0;
-    /* 5a18 */ struct ActorData *mUnk_5a18;
-    /* 5a1c */ struct ActorData *mUnk_5a1c;
-    /* 5a20 */ struct ActorData *mUnk_5a20;
-    /* 5a24 */ CActorManage mUnk_5a24;
-    /* 5a38 */ CActor *mUnk_5a38;
-    /* 5a3c */ s32 mUnk_5a3c;
-    /* 5a40 */ CActor *mUnk_5a40;
-    /* 5a44 */ s32 mUnk_5a44;
-    /* 5a48 */ CActor *mUnk_5a48;
-    /* 5a4c */ s32 mUnk_5a4c;
-    /* 5a50 */ s32 mUnk_5a50;
-    /* 5a54 */ s32 mUnk_5a54;
-    /* 5a58 */ s32 mUnk_5a58;
-    /* 5a5c */ s32 mUnk_5a5c;
-    /* 5a60 */ s32 mUnk_5a60;
-    /* 5a64 */ s32 mUnk_5a64;
-    /* 5a68 */ s32 mUnk_5a68;
-    /* 5a6c */ s32 mUnk_5a6c;
+    /* 0010 */ SignRecognizer mSignRecognizer;
+    /* 3558 */ MenuManager mMenuManager;
+    /* 58e0 */ struct ScreenCopy mScreenCopy;
+    /* 58f4 */ BOOL mOpensSignList;
+    /* 58f8 */ s32 mSignIndex;
+    /* 58fc */ s32 mSignScore;
+    /* 5900 */ s32 mState;
+// Counts down in the intro and leave states and up in the clear state.
+    /* 5904 */ s32 mTimer;
+    /* 5908 */ s32 mSignStatus;
+    /* 590c */ s32 mPrevSignStatus;
+    /* 5910 */ s32 mFirstPatternMask;
+    /* 5914 */ s32 mSecondPatternMask;
+    /* 5918 */ s32 mMenuFileId;
+    /* 591c */ s32 mMode;
+    /* 5920 */ s32 mButtonMask;
+// Set for signs 6 to 9, which get no flash and no second picture at score 1000.
+    /* 5924 */ BOOL mSkipsHoldEffect;
+    /* 5928 */ struct BgFiles mBgFiles;
+    /* 5980 */ struct BgFiles mUnusedBgFiles;
+    /* 59d8 */ s32 mColorCycle;
+    /* 59dc */ s32 mColorLevel;
+    /* 59e0 */ CActorDataManage mActorDataManage;
+    /* 5a18 */ struct ActorData *mCenterActorData;
+    /* 5a1c */ struct ActorData *mBackActorData;
+    /* 5a20 */ struct ActorData *mListActorData;
+    /* 5a24 */ CActorManage mActorManage;
+    /* 5a38 */ CActor *mCenterActor;
+    /* 5a3c */ s32 mCenterAnimIndex;
+    /* 5a40 */ CActor *mBackActor;
+    /* 5a44 */ s32 mBackAnimIndex;
+    /* 5a48 */ CActor *mListActor;
+    /* 5a4c */ s32 mListAnimIndex;
+    /* 5a50 */ s32 mPulseFrames;
+    /* 5a54 */ BOOL mIsAlphaFalling;
+    /* 5a58 */ s32 mFlashFrames;
+    /* 5a5c */ s32 mReturnSceneId;
+    /* 5a60 */ s32 mDrawTimeLimit;
+    /* 5a64 */ s32 mShownDrawTimer;
+    /* 5a68 */ s32 mDrawTimer;
+    /* 5a6c */ BOOL mIsDrawTimeUp;
 };

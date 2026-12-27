@@ -5,6 +5,15 @@
 #include "main/code_02060000.h"
 #include "types.h"
 
+// CBrowserScene.mViewKind and mListedViewKind
+#define BROWSER_VIEW_LIST 0
+#define BROWSER_VIEW_GROUP 1
+#define BROWSER_VIEW_ASSIST 2
+#define BROWSER_VIEW_FIELD_MOVE 3
+// CBrowserScene.mState
+#define BROWSER_SCENE_STATE_FADE_IN -1
+#define BROWSER_SCENE_STATE_INPUT 0
+#define BROWSER_SCENE_STATE_FADE_OUT 5
 class CBrowserScene : public CScene {
 public:
     CBrowserScene();
@@ -17,49 +26,50 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    s32 func_ov008_020d164c();
-    s32 func_ov008_020d1818();
-    s32 func_ov008_020d1a7c();
-    s32 func_ov008_020d1d18();
-    s32 func_ov008_020d3f9c();
-    void func_ov008_020d41c8();
-    s32 func_ov008_020d260c(s32 a1, s32 a2);
-    s32 func_ov008_020d2fcc(s32 a1);
-    void func_ov008_020d286c();
-    void func_ov008_020d28a4(s32 a1);
-    void func_ov008_020d3024();
-    void func_ov008_020d30ac();
-    void func_ov008_020d3e74();
-    void func_ov008_020d34b0();
-    void func_ov008_020d2a84(s32 a1);
-    void func_ov008_020d2b4c(s32 a1);
-    void func_ov008_020d2db8(s32 a1);
-    void func_ov008_020d2e78(s32 a1);
-    s32 func_ov008_020d1644();
-    void func_ov008_020d3370();
-    void func_ov008_020d3d0c();
-    void func_ov008_020d30fc();
-    void func_ov008_020d39b8();
-    void func_ov008_020d369c();
-    void func_ov008_020d37f0();
-    void func_ov008_020d3b20();
+    BOOL UpdateGroupView();
+    BOOL UpdateAssistView();
+    BOOL UpdateFieldMoveView();
+    BOOL MoveCellCursor();
+    BOOL TryOpenMap();
+    void PrintCompleteCount();
+    s32 DrawRow(s32 a1, s32 a2);
+    s32 LookupShownNumber(s32 a1);
+    void RedrawRows();
+    void BuildList(s32 a1);
+    void SetupView();
+    void DrawViewText();
+    void RefreshMapButton();
+    void SetupGroupView();
+    void BuildFullList(s32 a1);
+    void BuildGroupList(s32 a1);
+    void BuildAssistList(s32 a1);
+    void BuildFieldMoveList(s32 a1);
+    BOOL UpdateListView();
+    void DrawListViewText();
+    void DrawFieldMoveViewText();
+    void SetupListView();
+    void DrawAssistViewText();
+    void DrawGroupViewText();
+    void SetupAssistView();
+    void SetupFieldMoveView();
 
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ s32 mUnk_20;
-    /* 0024 */ s32 mUnk_24;
-    /* 0028 */ s32 mUnk_28;
-    /* 002c */ MenuManager mUnk_2c;
-    /* 23b4 */ s32 mUnk_23b4[500];
-    /* 2b84 */ s32 mUnk_2b84;
-    /* 2b88 */ s32 mUnk_2b88;
-    /* 2b8c */ s32 mUnk_2b8c;
-    /* 2b90 */ s32 mUnk_2b90;
-    /* 2b94 */ s32 mUnk_2b94;
-    /* 2b98 */ PokemonDetail mUnk_2b98;
-    /* 2bd0 */ s32 mUnk_2bd0;
-    /* 2bd4 */ s32 mUnk_2bd4;
-    /* 2bd8 */ s32 mUnk_2bd8;
+    /* 0010 */ s32 mState;
+    /* 0014 */ s32 mListedViewKind;
+    /* 0018 */ s32 mFilterValue;
+    /* 001c */ s32 mViewKind;
+    /* 0020 */ s32 mCursorIndex;
+    /* 0024 */ s32 mPrevCursorIndex;
+    /* 0028 */ s32 mChosenTimer;
+    /* 002c */ MenuManager mMenuManager;
+    /* 23b4 */ s32 mListedPokemonIds[500];
+    /* 2b84 */ s32 mEntryCount;
+    /* 2b88 */ s32 mListedCount;
+    /* 2b8c */ s32 mShownCount;
+// Never read.
+    /* 2b90 */ s32 mFirstPokemonId;
+    /* 2b94 */ s32 mCompleteCount;
+    /* 2b98 */ PokemonDetail mPokemonDetail;
+    /* 2bd0 */ BOOL mCanOpenMap;
+    /* 2bd4 */ s32 mNextSceneId;
+    /* 2bd8 */ BOOL mNeedsViewDraw;
 };

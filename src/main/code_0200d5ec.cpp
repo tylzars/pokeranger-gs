@@ -92,14 +92,14 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     InitRandom();
     checkValue = 0x2d67901;
     FS_LoadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
+    checkValue +=
+        (~(u32) RegisterBackupSyscalls == RunAlways((void (*)()) CallAndComplement, RegisterBackupSyscalls, 0)) *
+        0x8c294;
     checkValue += (~(u32) RegisterBackupSyscalls ==
-                   func_ov000_020d058c((void (*)()) CallAndComplement, RegisterBackupSyscalls, 0)) *
-                  0x8c294;
-    checkValue += (~(u32) RegisterBackupSyscalls ==
-                   func_ov000_020d0514((void (*)()) CallAndComplement, RegisterBackupSyscalls, 0)) *
+                   RunUnlessListedConsole((void (*)()) CallAndComplement, RegisterBackupSyscalls, 0)) *
                   0x1a47bc;
     checkValue += (~(u32) RegisterStubSaveSyscalls ==
-                   func_ov000_020d0460((void (*)()) CallAndComplement, RegisterStubSaveSyscalls, 0)) *
+                   RunIfRomReadsDiffer((void (*)()) CallAndComplement, RegisterStubSaveSyscalls, 0)) *
                   0x244d;
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     InitRandomAndHeaps(params->mFirstHeapSize, params->mSecondHeapSize, checkValue);

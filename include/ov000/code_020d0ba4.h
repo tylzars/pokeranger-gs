@@ -3,10 +3,10 @@
 #include "types.h"
 #include "unk_plain_types.h"
 
-extern "C" s32 func_ov000_020d0ba4(s32 a0, s32 a1);
-s32 func_ov000_020d0bcc(u32 a0);
-void func_ov000_020d0c08(struct UnkU32x2 *a0);
-s32 func_ov000_020d0d08(u32 a0, s32 a1, u32 a2);
-s32 func_ov000_020d0d90(u32 a0, s32 a1, u32 a2);
-extern "C" void func_ov000_020d0e20(void);
-extern "C" void func_ov000_020d0e70(void);
+extern "C" s32 FlushCodeRange(s32 start, s32 size);
+s32 GetInstructionKind(u32 instruction);
+void DecryptFunctions(struct UnkU32x2 *entry);
+s32 DecryptFunction(u32 keyWord, s32 function, u32 sizeWord);
+s32 EncryptFunction(u32 keyWord, s32 function, u32 sizeWord);
+extern "C" void CallEncryptedFunction(void);
+extern "C" void DecryptCallRoutines(void);

@@ -2,18 +2,18 @@
 
 #include "types.h"
 
-struct Unkov000_020d16e8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c[256];
+struct CipherState {
+    /* 00 */ s32 mFeedback;
+    /* 04 */ s32 mIndex;
+    /* 08 */ s32 mSwapIndex;
+    /* 0c */ u8 mTable[256];
 }; /* 10c */
 
-void func_ov000_020d165c(struct Unkov000_020d16e8 *a0, u8 *a1, u32 a2);
-s32 func_ov000_020d16e8(struct Unkov000_020d16e8 *a0);
-s32 func_ov000_020d1740(u32 *a0);
-s32 func_ov000_020d1778(struct Unkov000_020d16e8 *a0, u8 *a1, u8 *a2, u32 a3);
-s32 func_ov000_020d1890(struct Unkov000_020d16e8 *a0, u8 *a1, u8 *a2, u32 a3);
-s32 func_ov000_020d1a18(u8 *a0, u8 *a1, u8 *a2, u32 a3);
-s32 func_ov000_020d1a70(u8 *a0, u8 *a1, u8 *a2, u32 a3);
-extern "C" void func_ov000_020d1ac8(void);
+void InitCipher(struct CipherState *state, u8 *keyBytes, u32 keySize);
+s32 GetNextCipherByte(struct CipherState *state);
+s32 FillInvertedBytes(u32 *table);
+s32 EncryptCode(struct CipherState *state, u8 *source, u8 *dest, u32 size);
+s32 DecryptCode(struct CipherState *state, u8 *source, u8 *dest, u32 size);
+s32 EncryptWithKey(u8 *keyBytes, u8 *source, u8 *dest, u32 size);
+s32 DecryptWithKey(u8 *keyBytes, u8 *source, u8 *dest, u32 size);
+extern "C" void DecryptCipherFunctions(void);

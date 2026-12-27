@@ -29,11 +29,11 @@
 #include "gx_inlines.h"
 
 CCommuErrorMessageScene::CCommuErrorMessageScene() {
-    mUnk_10 = 0;
+    mState = COMMU_ERROR_STATE_START;
 }
 
 CCommuErrorMessageScene::~CCommuErrorMessageScene() {
-    func_ov006_020d0448();
+    ReleaseResourceWrapper();
 }
 
 void CCommuErrorMessageScene::InitGraphics() {
@@ -52,56 +52,56 @@ void CCommuErrorMessageScene::InitGraphics() {
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gDisplaySystem.EnableDisplays();
     SetBgPriority(1, 1);
-    BgControl sp20;
-    struct BgControlParams sp4;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    sp20.SetBg(4);
-    sp4.mKind = 0;
-    sp4.mCharBase = 0;
-    sp4.mColorMode = 0;
-    sp4.mSizeCode = 2;
-    sp4.mScreenBase = 0;
-    sp4.mExtPlttSlot = 0;
-    sp4.mAreaOver = 0;
-    sp4.mKind = BG_KIND_TEXT;
-    sp4.mSizeCode = 2;
-    sp4.mScreenBase = 7;
-    sp4.mCharBase = 0;
-    sp4.mColorMode = 0;
-    sp20.SetControl(&sp4);
+    bgControl.SetBg(4);
+    bgParams.mKind = 0;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mExtPlttSlot = 0;
+    bgParams.mAreaOver = 0;
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 7;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     GXS_SetVisiblePlane(0x1);
 }
 
 void CCommuErrorMessageScene::LoadResource() {
-    s32 v2;
+    s32 wasAsync;
 
     InitGraphics();
-    CBinaryFileLoadManage *v1 = gBinaryFileLoadManage;
-    v2 = (s64) v1->mIsAsync;
-    v1->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
-    mUnk_14.Unload();
-    mUnk_14.mBg = 4;
-    mUnk_14.LoadFile(&mUnk_14.mCharFile, 0xb72, 0);
-    mUnk_14.LoadFile(&mUnk_14.mScreenFile, 0xb71, 0);
-    mUnk_14.LoadFile(&mUnk_14.mPaletteFile, 0xb73, 0);
+    CBinaryFileLoadManage *fileLoader = gBinaryFileLoadManage;
+    wasAsync = (s64) fileLoader->mIsAsync;
+    fileLoader->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
+    mBgFiles.Unload();
+    mBgFiles.mBg = 4;
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0xb72, 0);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0xb71, 0);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0xb73, 0);
     DC_StoreAll();
-    mUnk_14.UploadChars(0, 0, 0);
-    mUnk_14.UploadScreenMap(0, 0, 0);
-    mUnk_14.UploadPalette(0, 0, 0);
-    mUnk_14.UnloadCharFile();
-    mUnk_14.UnloadScreenFile();
-    mUnk_14.UnloadPaletteFile();
+    mBgFiles.UploadChars(0, 0, 0);
+    mBgFiles.UploadScreenMap(0, 0, 0);
+    mBgFiles.UploadPalette(0, 0, 0);
+    mBgFiles.UnloadCharFile();
+    mBgFiles.UnloadScreenFile();
+    mBgFiles.UnloadPaletteFile();
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x1000112);
     gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
-    v1->SetAsync(v2, "BinaryFileLoadManage.h", 0x18a, "");
+    fileLoader->SetAsync(wasAsync, "BinaryFileLoadManage.h", 0x18a, "");
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    mUnk_10 = 0;
+    mState = COMMU_ERROR_STATE_START;
 }
 
-void CCommuErrorMessageScene::func_ov006_020d0448() {
+void CCommuErrorMessageScene::ReleaseResourceWrapper() {
     ReleaseResource();
 }
 
@@ -111,35 +111,35 @@ void CCommuErrorMessageScene::ReleaseResource() {
 }
 
 s32 CCommuErrorMessageScene::Update() {
-    class MessageWindow *v1;
-    ScreenFaders *v2;
-    s32 v3;
+    class MessageWindow *messageWindow;
+    ScreenFaders *faders;
+    s32 state;
 
-    v1 = &gMessageWindow;
-    v2 = &gScreenFaders;
-    v1->Update();
-    v3 = mUnk_10;
-    switch (v3) {
-        case 0:
-            v2->StartFadeIn(0, 0x1e, 1);
-            v2->StartFadeIn(1, 0x1e, 1);
-            v1->StartMessage(0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
-            mUnk_10 = 1;
+    messageWindow = &gMessageWindow;
+    faders = &gScreenFaders;
+    messageWindow->Update();
+    state = mState;
+    switch (state) {
+        case COMMU_ERROR_STATE_START:
+            faders->StartFadeIn(0, 0x1e, 1);
+            faders->StartFadeIn(1, 0x1e, 1);
+            messageWindow->StartMessage(0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
+            mState = COMMU_ERROR_STATE_MESSAGE;
             break;
-        case 1:
-            if (v1->IsMessageActive() == 0) {
-                v1->CloseMessageWindow();
-                mUnk_10 = 2;
-                (v2)->StartFadeOut(0, 0x1e, 1);
-                (v2)->StartFadeOut(1, 0x1e, 1);
+        case COMMU_ERROR_STATE_MESSAGE:
+            if (messageWindow->IsMessageActive() == FALSE) {
+                messageWindow->CloseMessageWindow();
+                mState = COMMU_ERROR_STATE_FADE_OUT;
+                (faders)->StartFadeOut(0, 0x1e, 1);
+                (faders)->StartFadeOut(1, 0x1e, 1);
             }
             break;
-        case 2:
-            if (v2->IsFading(0) == 0) {
-                mUnk_10 = 3;
+        case COMMU_ERROR_STATE_FADE_OUT:
+            if (faders->IsFading(0) == FALSE) {
+                mState = COMMU_ERROR_STATE_END;
             }
             break;
-        case 3:
+        case COMMU_ERROR_STATE_END:
             return -3;
     }
     return -2;
@@ -149,6 +149,6 @@ void CCommuErrorMessageScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CCommuErrorMessageScene::UpdateAfterVBlank(s32 a1) {
+void CCommuErrorMessageScene::UpdateAfterVBlank(s32 unused) {
     gMessageWindow.ArrangeText();
 }

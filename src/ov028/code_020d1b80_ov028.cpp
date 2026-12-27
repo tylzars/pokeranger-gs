@@ -75,17 +75,17 @@ void CDemoScene::LoadResource() {
     u32 overlayId = (u32) SDK_OVERLAY_OV000_ID;
     FS_LoadOverlay(0, overlayId);
     inverted = ~(s32) ClearSceneHeapCallback;
-    creator += (func_ov000_020d0550((void (*)()) RunAndInvertTwin, ClearSceneHeapCallback, 0) == inverted) << 7;
+    creator += (RunNever((void (*)()) RunAndInvertTwin, ClearSceneHeapCallback, 0) == inverted) << 7;
     gBinaryFileLoadManage->SetAsync(0, "DemoScene.cpp", 0xc5, __FUNCTION__);
     mUnk_14 = &gDemoContextObject;
     mUnk_10 = (CDemoState *) mUnk_14->GetState(DEMO_STATE_LOGO);
     mUnk_14->mState = DEMO_STATE_LOGO;
     func_v14();
-    creator *= func_ov000_020d0514((void (*)()) RunAndInvertTwin, (void (*)()) RestoreSceneHeapCallback, 0) ==
+    creator *= RunUnlessListedConsole((void (*)()) RunAndInvertTwin, (void (*)()) RestoreSceneHeapCallback, 0) ==
                ~(s32) RestoreSceneHeapCallback;
     mUnk_14->mScriptPlayer.Load(0x69f);
     mUnk_14->mScriptPlayer.Init();
-    creator += ((s32) func_ov000_020d0460((void (*)()) RunAndInvertTwin, ClearSceneHeapCallback, 0) == inverted) << 7;
+    creator += ((s32) RunIfRomReadsDiffer((void (*)()) RunAndInvertTwin, ClearSceneHeapCallback, 0) == inverted) << 7;
     FS_UnloadOverlay(0, overlayId);
     SetSceneCreator(gGameSystem.mSceneManage, (CScene * (*) (s32)) creator);
 }

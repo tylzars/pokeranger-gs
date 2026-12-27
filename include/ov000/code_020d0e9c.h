@@ -2,22 +2,22 @@
 
 #include "types.h"
 
-extern const u8 data_ov000_020d1b2c[];
+extern const u8 gListedMacInverted[];
 
-s32 func_ov000_020d0e9c(void);
-s32 func_ov000_020d0f4c(void);
-extern "C" void func_ov000_020d0ffc(void);
-extern "C" void func_ov000_020d1038(void);
-void func_ov000_020d1074(u8 *a0, u32 a1, s32 a2);
-u32 func_ov000_020d11c4(u8 *a0, s32 a1);
-extern "C" s32 func_ov000_020d1258(u32 *a0, u32 a1, u32 a2);
-extern "C" s32 func_ov000_020d1294(u32 *a0, u32 a1);
-s32 func_ov000_020d12d0(s32 a0);
-s32 func_ov000_020d13e8(s32 a0);
-extern "C" void func_ov000_020d1500(void);
-extern "C" void func_ov000_020d153c(void);
-s32 func_ov000_020d1578(void);
-s32 func_ov000_020d1584(void);
-extern "C" void func_ov000_020d1590(void);
-extern "C" void func_ov000_020d15cc(void);
-extern "C" void func_ov000_020d1608(void);
+s32 GetListedConsoleValueBody(void);
+s32 GetUnlistedConsoleValueBody(void);
+extern "C" void GetListedConsoleValue(void);
+extern "C" void GetUnlistedConsoleValue(void);
+void ReadRomByRegistersBody(u8 *dest, u32 address, s32 size);
+u32 ComputeCrc32Body(u8 *data, s32 size);
+extern "C" s32 ReadRomByRegisters(u32 *buffer, u32 offset, u32 size);
+extern "C" s32 ComputeCrc32(u32 *buffer, u32 size);
+s32 GetRomDifferValueBody(s32 unused);
+s32 GetRomMatchValueBody(s32 unused);
+extern "C" void GetRomDifferValue(void);
+extern "C" void GetRomMatchValue(void);
+s32 GetRunNeverValueBody(void);
+s32 GetRunAlwaysValueBody(void);
+extern "C" void GetRunNeverValue(void);
+extern "C" void GetRunAlwaysValue(void);
+extern "C" void DecryptHelperStubs(void);

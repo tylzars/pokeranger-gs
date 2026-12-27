@@ -8,9 +8,9 @@
 #include "main/code_02274d3c_types.h"
 #include "registers.h"
 
-const u8 data_ov000_020d1b2c[8] = {0xff, 0xf6, 0x40, 0xff, 0xff, 0xce, 0, 0};
+const u8 gListedMacInverted[8] = {0xff, 0xf6, 0x40, 0xff, 0xff, 0xce, 0, 0};
 
-static inline s32 func_ov000_020d0e9c_inline(u8 *a0) {
+static inline s32 GetListedConsoleValueBody_inline(u8 *a0) {
     for (s32 v9 = 0; v9 < 6; v9++, a0++) {
         if (*a0 != 0) {
             return 0xf1;
@@ -19,28 +19,28 @@ static inline s32 func_ov000_020d0e9c_inline(u8 *a0) {
     return 0xfb;
 }
 
-s32 func_ov000_020d0e9c(void) {
-    u8 b0[6];
-    OSOwnerInfo b6;
-    s32 v3;
-    s32 v7;
+s32 GetListedConsoleValueBody(void) {
+    u8 macAddress[6];
+    OSOwnerInfo ownerInfo;
+    s32 matchCount;
+    s32 value;
 
-    OS_GetMacAddress(b0);
-    for (v3 = 0; v3 < 6; v3++) {
-        if (data_ov000_020d1b2c[v3] != (b0[v3] ^ 0xff)) {
+    OS_GetMacAddress(macAddress);
+    for (matchCount = 0; matchCount < 6; matchCount++) {
+        if (gListedMacInverted[matchCount] != (macAddress[matchCount] ^ 0xff)) {
             break;
         }
     }
-    OS_GetOwnerInfo(&b6);
-    if (v3 == 6 && b6.birthMonth == 1 && b6.birthDay == 1 && b6.nickNameLength == 0) {
-        v7 = 0xfb;
+    OS_GetOwnerInfo(&ownerInfo);
+    if (matchCount == 6 && ownerInfo.birthMonth == 1 && ownerInfo.birthDay == 1 && ownerInfo.nickNameLength == 0) {
+        value = 0xfb;
     } else {
-        v7 = func_ov000_020d0e9c_inline(b0);
+        value = GetListedConsoleValueBody_inline(macAddress);
     }
-    return v7 * 0xad;
+    return value * 0xad;
 }
 
-static inline s32 func_ov000_020d0f4c_inline(u8 *a0) {
+static inline s32 GetUnlistedConsoleValueBody_inline(u8 *a0) {
     for (s32 v9 = 0; v9 < 6; v9++, a0++) {
         if (*a0 != 0) {
             return 0xfb;
@@ -49,30 +49,30 @@ static inline s32 func_ov000_020d0f4c_inline(u8 *a0) {
     return 0xf1;
 }
 
-s32 func_ov000_020d0f4c(void) {
-    u8 b0[6];
-    OSOwnerInfo b6;
-    s32 v3;
-    s32 v7;
+s32 GetUnlistedConsoleValueBody(void) {
+    u8 macAddress[6];
+    OSOwnerInfo ownerInfo;
+    s32 matchCount;
+    s32 value;
 
-    OS_GetMacAddress(b0);
-    for (v3 = 0; v3 < 6; v3++) {
-        if (data_ov000_020d1b2c[v3] != (b0[v3] ^ 0xff)) {
+    OS_GetMacAddress(macAddress);
+    for (matchCount = 0; matchCount < 6; matchCount++) {
+        if (gListedMacInverted[matchCount] != (macAddress[matchCount] ^ 0xff)) {
             break;
         }
     }
-    OS_GetOwnerInfo(&b6);
-    if (v3 == 6 && b6.birthMonth == 1 && b6.birthDay == 1 && b6.nickNameLength == 0) {
-        v7 = 0xf1;
+    OS_GetOwnerInfo(&ownerInfo);
+    if (matchCount == 6 && ownerInfo.birthMonth == 1 && ownerInfo.birthDay == 1 && ownerInfo.nickNameLength == 0) {
+        value = 0xf1;
     } else {
-        v7 = func_ov000_020d0f4c_inline(b0);
+        value = GetUnlistedConsoleValueBody_inline(macAddress);
     }
-    return v7 * 0xb3;
+    return value * 0xb3;
 }
 
 // clang-format off
 // Finds its own table, takes the address in its last word and goes there.
-asm void func_ov000_020d0ffc(void) {
+asm void GetListedConsoleValue(void) {
     orr r12, pc, pc
     ands r12, r12, r12
     moveq r12, #0
@@ -84,14 +84,14 @@ asm void func_ov000_020d0ffc(void) {
     ldmia sp!, {pc}
     dcd DSProt_BSS + 0x1
     dcd DSProt_BSS + 0xd80d
-    dcd func_ov000_020d0e9c + 0x1600
+    dcd GetListedConsoleValueBody + 0x1600
     dcd DSProt_BSS + 0x16ac
     dcd 0
-    dcd func_ov000_020d0e20 + 0x1600
+    dcd CallEncryptedFunction + 0x1600
 }
 
 // Finds its own table, takes the address in its last word and goes there.
-asm void func_ov000_020d1038(void) {
+asm void GetUnlistedConsoleValue(void) {
     orr r12, pc, pc
     ands r12, r12, r12
     moveq r12, #0
@@ -103,137 +103,137 @@ asm void func_ov000_020d1038(void) {
     ldmia sp!, {pc}
     dcd DSProt_BSS + 0x1
     dcd DSProt_BSS + 0xd80d
-    dcd func_ov000_020d0f4c + 0x1600
+    dcd GetUnlistedConsoleValueBody + 0x1600
     dcd DSProt_BSS + 0x16ac
     dcd 0
-    dcd func_ov000_020d0e20 + 0x1600
+    dcd CallEncryptedFunction + 0x1600
 }
 // clang-format on
 
 #pragma opt_propagation off
-void func_ov000_020d1074(u8 *a0, u32 a1, s32 a2) {
-    u8 b[8];
-    vu8 *io;
-    u8 cmd;
-    u32 r;
-    u32 ctrl;
-    s32 off;
-    u16 ex;
-    u32 page;
-    u32 data;
+void ReadRomByRegistersBody(u8 *dest, u32 address, s32 size) {
+    u8 savedCommand[8];
+    vu8 *ioRegisters;
+    u8 command;
+    u32 ioBase;
+    u32 control;
+    s32 offset;
+    u16 savedExmemcnt;
+    u32 addressMiddle;
+    u32 dataPort;
     s32 i;
-    u8 *p;
-    u32 n;
-    u32 d;
+    u8 *commandByte;
+    u32 maskOffset;
+    u32 word;
 
-    r = 1;
-    ex = reg_MI_EXMEMCNT;
-    r <<= 26;
-    n = 5;
+    ioBase = 1;
+    savedExmemcnt = reg_MI_EXMEMCNT;
+    ioBase <<= 26;
+    maskOffset = 5;
     reg_MI_EXMEMCNT &= ~0x800;
-    ctrl = (*(u32 *) ((((*(vu8 *) (r + 0x4000) & 1) + 5 << 18) - 0xd) << 5) & ~0x7000000) | 0xa1000000;
-    off = -(a1 & (0x204 - n));
-    while (*(vu32 *) (r + 0x1a4) & 0x80000000) {
+    control = (*(u32 *) ((((*(vu8 *) (ioBase + 0x4000) & 1) + 5 << 18) - 0xd) << 5) & ~0x7000000) | 0xa1000000;
+    offset = -(address & (0x204 - maskOffset));
+    while (*(vu32 *) (ioBase + 0x1a4) & 0x80000000) {
     }
-    *(vu8 *) (r + 0x1a1) = 0x80;
-    p = b;
+    *(vu8 *) (ioBase + 0x1a1) = 0x80;
+    commandByte = savedCommand;
     i = 0;
     do {
-        *p++ = *(&reg_MI_MCCMD0_B0 + i);
+        *commandByte++ = *(&reg_MI_MCCMD0_B0 + i);
         i++;
     } while (i < 8);
-    a1 += off;
-    if (off < a2) {
-        page = a1 >> 8;
-        data = r + 0x100000;
-        cmd = 0xb7;
-        io = (vu8 *) 0x04000000;
+    address += offset;
+    if (offset < size) {
+        addressMiddle = address >> 8;
+        dataPort = ioBase + 0x100000;
+        command = 0xb7;
+        ioRegisters = (vu8 *) 0x04000000;
         do {
-            io[0x1a8] = cmd;
-            io[0x1a8 + 1] = a1 >> 24;
-            io[0x1a8 + 2] = a1 >> 16;
-            io[0x1a8 + 3] = page;
-            io[0x1a8 + 4] = a1;
-            io[0x1a8 + 5] = 0;
-            io[0x1a8 + 6] = 0;
-            io[0x1a8 + 7] = 0;
-            *(vu32 *) (r + 0x1a4) = ctrl;
+            ioRegisters[0x1a8] = command;
+            ioRegisters[0x1a8 + 1] = address >> 24;
+            ioRegisters[0x1a8 + 2] = address >> 16;
+            ioRegisters[0x1a8 + 3] = addressMiddle;
+            ioRegisters[0x1a8 + 4] = address;
+            ioRegisters[0x1a8 + 5] = 0;
+            ioRegisters[0x1a8 + 6] = 0;
+            ioRegisters[0x1a8 + 7] = 0;
+            *(vu32 *) (ioBase + 0x1a4) = control;
             do {
-                if (*(vu32 *) (r + 0x1a4) & 0x800000) {
-                    d = *(vu32 *) (data + 0x10);
-                    if (off >= 0 && off < a2) {
-                        *(u32 *) (a0 + off) = d;
+                if (*(vu32 *) (ioBase + 0x1a4) & 0x800000) {
+                    word = *(vu32 *) (dataPort + 0x10);
+                    if (offset >= 0 && offset < size) {
+                        *(u32 *) (dest + offset) = word;
                     }
-                    off += 4;
+                    offset += 4;
                 }
-            } while (*(vu32 *) (r + 0x1a4) & 0x80000000);
-            page += 2;
-            a1 += 0x200;
-        } while (off < a2);
+            } while (*(vu32 *) (ioBase + 0x1a4) & 0x80000000);
+            addressMiddle += 2;
+            address += 0x200;
+        } while (offset < size);
     }
-    p = b;
+    commandByte = savedCommand;
     i = 0;
     do {
-        *(&reg_MI_MCCMD0_B0 + i) = *p++;
+        *(&reg_MI_MCCMD0_B0 + i) = *commandByte++;
         i++;
     } while (i < 8);
-    *(vu16 *) (r + 0x204) = ex;
+    *(vu16 *) (ioBase + 0x204) = savedExmemcnt;
 }
 #pragma opt_propagation reset
 
-u32 func_ov000_020d11c4(u8 *a0, s32 a1) {
-    u32 v;
+u32 ComputeCrc32Body(u8 *data, s32 size) {
+    u32 crc;
 
-    v = 0xffffffff;
-    while (a1--) {
-        v ^= *a0++;
-        if (v & 1) {
-            v >>= 1;
+    crc = 0xffffffff;
+    while (size--) {
+        crc ^= *data++;
+        if (crc & 1) {
+            crc >>= 1;
         } else {
-            v = (v >> 1) ^ 0xedb88320;
+            crc = (crc >> 1) ^ 0xedb88320;
         }
-        if (v & 1) {
-            v >>= 1;
+        if (crc & 1) {
+            crc >>= 1;
         } else {
-            v = (v >> 1) ^ 0xedb88320;
+            crc = (crc >> 1) ^ 0xedb88320;
         }
-        if (v & 1) {
-            v >>= 1;
+        if (crc & 1) {
+            crc >>= 1;
         } else {
-            v = (v >> 1) ^ 0xedb88320;
+            crc = (crc >> 1) ^ 0xedb88320;
         }
-        if (v & 1) {
-            v >>= 1;
+        if (crc & 1) {
+            crc >>= 1;
         } else {
-            v = (v >> 1) ^ 0xedb88320;
+            crc = (crc >> 1) ^ 0xedb88320;
         }
-        if (v & 1) {
-            v >>= 1;
+        if (crc & 1) {
+            crc >>= 1;
         } else {
-            v = (v >> 1) ^ 0xedb88320;
+            crc = (crc >> 1) ^ 0xedb88320;
         }
-        if (v & 1) {
-            v >>= 1;
+        if (crc & 1) {
+            crc >>= 1;
         } else {
-            v = (v >> 1) ^ 0xedb88320;
+            crc = (crc >> 1) ^ 0xedb88320;
         }
-        if (v & 1) {
-            v >>= 1;
+        if (crc & 1) {
+            crc >>= 1;
         } else {
-            v = (v >> 1) ^ 0xedb88320;
+            crc = (crc >> 1) ^ 0xedb88320;
         }
-        if (v & 1) {
-            v >>= 1;
+        if (crc & 1) {
+            crc >>= 1;
         } else {
-            v = (v >> 1) ^ 0xedb88320;
+            crc = (crc >> 1) ^ 0xedb88320;
         }
     }
-    return ~v;
+    return ~crc;
 }
 
 // clang-format off
 // Finds its own table, takes the address in its last word and goes there.
-asm s32 func_ov000_020d1258(u32 *a0, u32 a1, u32 a2) {
+asm s32 ReadRomByRegisters(u32 *buffer, u32 offset, u32 size) {
     orr r12, pc, pc
     ands r12, r12, r12
     moveq r12, #0
@@ -245,14 +245,14 @@ asm s32 func_ov000_020d1258(u32 *a0, u32 a1, u32 a2) {
     ldmia sp!, {pc}
     dcd DSProt_BSS + 0x1
     dcd DSProt_BSS + 0xd80d
-    dcd func_ov000_020d1074 + 0x1600
+    dcd ReadRomByRegistersBody + 0x1600
     dcd DSProt_BSS + 0x174c
     dcd 0
-    dcd func_ov000_020d0e20 + 0x1600
+    dcd CallEncryptedFunction + 0x1600
 }
 
 // Finds its own table, takes the address in its last word and goes there.
-asm s32 func_ov000_020d1294(u32 *a0, u32 a1) {
+asm s32 ComputeCrc32(u32 *buffer, u32 size) {
     orr r12, pc, pc
     ands r12, r12, r12
     moveq r12, #0
@@ -264,88 +264,87 @@ asm s32 func_ov000_020d1294(u32 *a0, u32 a1) {
     ldmia sp!, {pc}
     dcd DSProt_BSS + 0x1
     dcd DSProt_BSS + 0xd80d
-    dcd func_ov000_020d11c4 + 0x1600
+    dcd ComputeCrc32Body + 0x1600
     dcd DSProt_BSS + 0x1690
     dcd 0
-    dcd func_ov000_020d0e20 + 0x1600
-}
-// clang-format on
+    dcd CallEncryptedFunction + 0x1600
+}// clang-format on
 
-s32 func_ov000_020d12d0(s32 a0) {
-    s32 off = 0x1000;
+s32 GetRomDifferValueBody(s32 unused) {
+    s32 offset = 0x1000;
     u32 crc[7];
-    u32 buf[0x80];
-    u16 lock = OS_GetLockID();
-    CARD_LockRom(lock);
+    u32 buffer[0x80];
+    u16 lockId = OS_GetLockID();
+    CARD_LockRom(lockId);
     for (s32 i = 0; i < 3; i++) {
-        func_ov000_020d1258(buf, off, 0x200);
-        crc[i] = func_ov000_020d1294(buf, 0x200);
-        CARDi_ReadRom(-1, off + 0x7000, buf, 0x200, 0, 0, 0);
-        crc[i + 3] = func_ov000_020d1294(buf, 0x200);
-        off += 0x200;
+        ReadRomByRegisters(buffer, offset, 0x200);
+        crc[i] = ComputeCrc32(buffer, 0x200);
+        CARDi_ReadRom(-1, offset + 0x7000, buffer, 0x200, NULL, NULL, 0);
+        crc[i + 3] = ComputeCrc32(buffer, 0x200);
+        offset += 0x200;
     }
-    CARD_UnlockRom(lock);
-    func_02076e84(lock);
-    s32 v;
-    u32 x = crc[3];
+    CARD_UnlockRom(lockId);
+    func_02076e84(lockId);
+    s32 value;
+    u32 libraryCrc = crc[3];
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (x != crc[i]) {
-            v = 0xfb;
+        if (libraryCrc != crc[i]) {
+            value = 0xfb;
             goto done;
         }
     }
-    if (x == crc[4] && x == crc[5]) {
-        v = 0xfb;
+    if (libraryCrc == crc[4] && libraryCrc == crc[5]) {
+        value = 0xfb;
     } else {
-        v = 0xf1;
+        value = 0xf1;
     }
 done:
     for (s32 j = 0; j < 0x80; j++) {
-        buf[j] = j;
+        buffer[j] = j;
     }
-    return v * 0xbf;
+    return value * 0xbf;
 }
 
-s32 func_ov000_020d13e8(s32 a0) {
-    s32 off = 0x1000;
+s32 GetRomMatchValueBody(s32 unused) {
+    s32 offset = 0x1000;
     u32 crc[7];
-    u32 buf[0x80];
-    u16 lock = OS_GetLockID();
-    CARD_LockRom(lock);
+    u32 buffer[0x80];
+    u16 lockId = OS_GetLockID();
+    CARD_LockRom(lockId);
     for (s32 i = 0; i < 3; i++) {
-        func_ov000_020d1258(buf, off, 0x200);
-        crc[i] = func_ov000_020d1294(buf, 0x200);
-        CARDi_ReadRom(-1, off + 0x7000, buf, 0x200, 0, 0, 0);
-        crc[i + 3] = func_ov000_020d1294(buf, 0x200);
-        off += 0x200;
+        ReadRomByRegisters(buffer, offset, 0x200);
+        crc[i] = ComputeCrc32(buffer, 0x200);
+        CARDi_ReadRom(-1, offset + 0x7000, buffer, 0x200, NULL, NULL, 0);
+        crc[i + 3] = ComputeCrc32(buffer, 0x200);
+        offset += 0x200;
     }
-    CARD_UnlockRom(lock);
-    func_02076e84(lock);
-    s32 v;
-    u32 x = crc[3];
+    CARD_UnlockRom(lockId);
+    func_02076e84(lockId);
+    s32 value;
+    u32 libraryCrc = crc[3];
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (x != crc[i]) {
-            v = 0xf1;
+        if (libraryCrc != crc[i]) {
+            value = 0xf1;
             goto done;
         }
     }
-    if (x == crc[4] && x == crc[5]) {
-        v = 0xf1;
+    if (libraryCrc == crc[4] && libraryCrc == crc[5]) {
+        value = 0xf1;
     } else {
-        v = 0xfb;
+        value = 0xfb;
     }
 done:
     for (s32 j = 0; j < 0x80; j++) {
-        buf[j] = j;
+        buffer[j] = j;
     }
-    return v * 0xb5;
+    return value * 0xb5;
 }
 
 // clang-format off
 // Finds its own table, takes the address in its last word and goes there.
-asm void func_ov000_020d1500(void) {
+asm void GetRomDifferValue(void) {
     orr r12, pc, pc
     ands r12, r12, r12
     moveq r12, #0
@@ -357,14 +356,14 @@ asm void func_ov000_020d1500(void) {
     ldmia sp!, {pc}
     dcd DSProt_BSS + 0x1
     dcd DSProt_BSS + 0xd80d
-    dcd func_ov000_020d12d0 + 0x1600
+    dcd GetRomDifferValueBody + 0x1600
     dcd DSProt_BSS + 0x1718
     dcd 0
-    dcd func_ov000_020d0e20 + 0x1600
+    dcd CallEncryptedFunction + 0x1600
 }
 
 // Finds its own table, takes the address in its last word and goes there.
-asm void func_ov000_020d153c(void) {
+asm void GetRomMatchValue(void) {
     orr r12, pc, pc
     ands r12, r12, r12
     moveq r12, #0
@@ -376,23 +375,23 @@ asm void func_ov000_020d153c(void) {
     ldmia sp!, {pc}
     dcd DSProt_BSS + 0x1
     dcd DSProt_BSS + 0xd80d
-    dcd func_ov000_020d13e8 + 0x1600
+    dcd GetRomMatchValueBody + 0x1600
     dcd DSProt_BSS + 0x1718
     dcd 0
-    dcd func_ov000_020d0e20 + 0x1600
+    dcd CallEncryptedFunction + 0x1600
 }// clang-format on
 
-s32 func_ov000_020d1578(void) {
+s32 GetRunNeverValueBody(void) {
     return 0xb5b1;
 }
 
-s32 func_ov000_020d1584(void) {
+s32 GetRunAlwaysValueBody(void) {
     return 0xc127;
 }
 
 // clang-format off
 // Finds its own table, takes the address in its last word and goes there.
-asm void func_ov000_020d1590(void) {
+asm void GetRunNeverValue(void) {
     orr r12, pc, pc
     ands r12, r12, r12
     moveq r12, #0
@@ -404,14 +403,14 @@ asm void func_ov000_020d1590(void) {
     ldmia sp!, {pc}
     dcd DSProt_BSS + 0x1
     dcd DSProt_BSS + 0xd80d
-    dcd func_ov000_020d1578 + 0x1600
+    dcd GetRunNeverValueBody + 0x1600
     dcd DSProt_BSS + 0x1608
     dcd 0
-    dcd func_ov000_020d0e20 + 0x1600
+    dcd CallEncryptedFunction + 0x1600
 }
 
 // Finds its own table, takes the address in its last word and goes there.
-asm void func_ov000_020d15cc(void) {
+asm void GetRunAlwaysValue(void) {
     orr r12, pc, pc
     ands r12, r12, r12
     moveq r12, #0
@@ -423,32 +422,32 @@ asm void func_ov000_020d15cc(void) {
     ldmia sp!, {pc}
     dcd DSProt_BSS + 0x1
     dcd DSProt_BSS + 0xd80d
-    dcd func_ov000_020d1584 + 0x1600
+    dcd GetRunAlwaysValueBody + 0x1600
     dcd DSProt_BSS + 0x1608
     dcd 0
-    dcd func_ov000_020d0e20 + 0x1600
+    dcd CallEncryptedFunction + 0x1600
 }
 
 // Passes the table behind it on.
-asm void func_ov000_020d1608(void) {
+asm void DecryptHelperStubs(void) {
     orr r0, pc, #0
     adds r0, r0, #4
-    bne func_ov000_020d0c08
-    dcd func_ov000_020d1500 + 0x1600
+    bne DecryptFunctions
+    dcd GetRomDifferValue + 0x1600
     dcd DSProt_BSS + 0x1624
-    dcd func_ov000_020d153c + 0x1600
+    dcd GetRomMatchValue + 0x1600
     dcd DSProt_BSS + 0x1624
-    dcd func_ov000_020d0ffc + 0x1600
+    dcd GetListedConsoleValue + 0x1600
     dcd DSProt_BSS + 0x1624
-    dcd func_ov000_020d1038 + 0x1600
+    dcd GetUnlistedConsoleValue + 0x1600
     dcd DSProt_BSS + 0x1624
-    dcd func_ov000_020d1258 + 0x1600
+    dcd ReadRomByRegisters + 0x1600
     dcd DSProt_BSS + 0x1624
-    dcd func_ov000_020d1294 + 0x1600
+    dcd ComputeCrc32 + 0x1600
     dcd DSProt_BSS + 0x1624
-    dcd func_ov000_020d1590 + 0x1600
+    dcd GetRunNeverValue + 0x1600
     dcd DSProt_BSS + 0x1624
-    dcd func_ov000_020d15cc + 0x1600
+    dcd GetRunAlwaysValue + 0x1600
     dcd DSProt_BSS + 0x1624
     dcd 0
     dcd 0

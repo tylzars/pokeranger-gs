@@ -1090,9 +1090,19 @@ public:
     virtual void LoadResource();
     virtual s32 GetSceneId();
 
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mWaitFrames;
 };
 
+// CCommuAreaChangeScene.mState
+#define COMMU_AREA_CHANGE_SCENE_STATE_WAIT_PLAYERS 0
+#define COMMU_AREA_CHANGE_SCENE_STATE_LOAD_FILE 3
+#define COMMU_AREA_CHANGE_SCENE_STATE_READ_FILE 4
+#define COMMU_AREA_CHANGE_SCENE_STATE_APPLY 5
+#define COMMU_AREA_CHANGE_SCENE_STATE_START_SEND 6
+#define COMMU_AREA_CHANGE_SCENE_STATE_SEND 7
+#define COMMU_AREA_CHANGE_SCENE_STATE_DELAY 10
+#define COMMU_AREA_CHANGE_SCENE_STATE_SECOND_DELAY 11
+#define COMMU_AREA_CHANGE_SCENE_STATE_END 12
 class CCommuAreaChangeScene : public CScene {
 public:
     CCommuAreaChangeScene();
@@ -1102,23 +1112,28 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    s32 func_ov005_020d0f64(s32 a1, s32 a2);
-    s32 func_ov005_020d0f78(s32 a1);
+    s32 PickRankPokemonIdWrapper(s32 a1, s32 a2);
+    s32 PickPokemonIdWrapper(s32 a1);
     s32 FieldInit();
 
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 10 */ s32 mState;
+    /* 14 */ s32 mAreaIndex;
+    /* 18 */ s32 mPickedCount;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ struct MapPlacementData mUnk_24;
-    /* 48 */ struct CommuChunkTransfer mUnk_48;
+    /* 20 */ s32 mSavedIsAsync;
+    /* 24 */ struct MapPlacementData mPlacementData;
+    /* 48 */ struct CommuChunkTransfer mTransfer;
 };
 
+// CCommuErrorMessageScene.mState
+#define COMMU_ERROR_STATE_START 0
+#define COMMU_ERROR_STATE_MESSAGE 1
+#define COMMU_ERROR_STATE_FADE_OUT 2
+#define COMMU_ERROR_STATE_END 3
 class CCommuErrorMessageScene : public CScene {
 public:
     CCommuErrorMessageScene();
-    void func_ov006_020d0448();
+    void ReleaseResourceWrapper();
     virtual ~CCommuErrorMessageScene();
     virtual s32 Update();
     virtual void Draw();
@@ -1128,8 +1143,8 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
 
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ struct BgFiles mUnk_14;
+    /* 10 */ s32 mState;
+    /* 14 */ struct BgFiles mBgFiles;
 };
 
 class CDictionaryScene : public CScene {

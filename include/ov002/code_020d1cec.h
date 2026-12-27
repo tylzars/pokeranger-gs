@@ -16,7 +16,7 @@
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
 void *operator new(unsigned long a);
-extern "C" u32 func_ov000_020d0460(void (*a)(), void (*b)(), s32 c);
-extern "C" u32 func_ov000_020d0514(void (*a)(), void (*b)(), s32 c);
-extern "C" u32 func_ov000_020d0550(void (*a)(), void (*b)(), s32 c);
+extern "C" u32 RunIfRomReadsDiffer(void (*a)(), void (*b)(), s32 c);
+extern "C" u32 RunUnlessListedConsole(void (*a)(), void (*b)(), s32 c);
+extern "C" u32 RunNever(void (*a)(), void (*b)(), s32 c);
 void SetCaptureToFieldPCreator();

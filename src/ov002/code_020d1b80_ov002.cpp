@@ -122,19 +122,19 @@ void CFieldScene::LoadResource() {
     s32 checkSum = 0xdeff4d;
     FS_LoadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     checkSum += (~(u32) SetCaptureToFieldPCreator ==
-                 func_ov000_020d0460((void (*)(void)) RunAndInvert, SetCaptureToFieldPCreator, 0)) *
+                 RunIfRomReadsDiffer((void (*)(void)) RunAndInvert, SetCaptureToFieldPCreator, 0)) *
                 0x3a1;
     gBinaryFileLoadManage->SetAsync(0, "FieldScene.cpp", 233, __FUNCTION__);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x100010a);
     checkSum -= (~(u32) RestoreSceneCreator ==
-                 func_ov000_020d0514((void (*)(void)) RunAndInvert, (void (*)(void)) RestoreSceneCreator, 0)) *
+                 RunUnlessListedConsole((void (*)(void)) RunAndInvert, (void (*)(void)) RestoreSceneCreator, 0)) *
                 0x40d9a;
     gMessageFiles.FindOrLoad(0x10000e4);
     gMessageFiles.FindOrLoad(0x1000106);
-    checkSum += (~(u32) SetCaptureToFieldPCreator ==
-                 func_ov000_020d0550((void (*)(void)) RunAndInvert, SetCaptureToFieldPCreator, 0)) *
-                0xf43;
+    checkSum +=
+        (~(u32) SetCaptureToFieldPCreator == RunNever((void (*)(void)) RunAndInvert, SetCaptureToFieldPCreator, 0)) *
+        0xf43;
     gMessageFiles.FindOrLoad(0x1000109);
     gMessageFiles.FindOrLoad(0x100003d);
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);

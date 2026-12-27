@@ -6,16 +6,16 @@
 #include "main/code_02000b98.h"
 #include "main/scene_ids.h"
 
-CStartScene::CStartScene() : mUnk_10(0) {}
+CStartScene::CStartScene() : mWaitFrames(0) {}
 
 CStartScene::~CStartScene() {}
 
 void CStartScene::LoadResource() {}
 
 s32 CStartScene::Update() {
-    s32 v1;
+    s32 frames;
 
-    v1 = mUnk_10;
-    mUnk_10 = v1 + 1;
-    return v1 > 1 ? SCENE_ID_DEMO : -2;
+    frames = mWaitFrames;
+    mWaitFrames = frames + 1;
+    return frames > 1 ? SCENE_ID_DEMO : -2;
 }

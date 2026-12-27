@@ -63,21 +63,21 @@
 #include "main/code_02016d6c.h"
 #include "main/scene_ids.h"
 
-u8 data_ov007_020d24fc[16] = "LoadResource";
+u8 gLoadResourceString[16] = "LoadResource";
 
 CSignScene::CSignScene() {
-    SoundManager *a = &gSoundManager;
-    a->func_02021d7c();
-    a->LoadGroup(0x1fc);
-    a->LoadGroup(0xe5);
+    SoundManager *soundManager = &gSoundManager;
+    soundManager->func_02021d7c();
+    soundManager->LoadGroup(0x1fc);
+    soundManager->LoadGroup(0xe5);
 }
 
 CSignScene::~CSignScene() {}
 
 void CSignScene::InitGraphics() {
     InitRandom();
-    BgControl b32;
-    struct BgControlParams b4;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
     gDisplaySystem.ResetDisplay();
     GX_SetGraphicsMode(1, 3, 1);
@@ -101,38 +101,38 @@ void CSignScene::InitGraphics() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    b32.SetBg(4);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 0xc;
-    b4.mCharBase = 0;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(5);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 0xd;
-    b4.mCharBase = 0;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(6);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 0xe;
-    b4.mCharBase = 0;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
-    b32.SetBg(7);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 0xf;
-    b4.mCharBase = 0;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
+    bgControl.SetBg(4);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0xc;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(5);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0xd;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(6);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0xe;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(7);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0xf;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(4, 0);
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
@@ -142,36 +142,36 @@ void CSignScene::InitGraphics() {
 }
 
 void CSignScene::LoadResource() {
-    gBinaryFileLoadManage->SetAsync(0, "SignScene.cpp", 0xde, (const char *) data_ov007_020d24fc);
-    mUnk_10.Init(0x230f, 0x2310);
-    mUnk_58f4 = 0;
-    mUnk_58f8 = -1;
-    mUnk_5900 = 0;
-    mUnk_5904 = 0x1e;
-    mUnk_5910 = gSaveData.GetSaveValue(0xb);
-    mUnk_5914 = gSaveData.GetSaveValue(0x11);
-    mUnk_591c = gSaveData.GetSaveValue(0xf);
-    mUnk_5920 = gSaveData.GetSaveValue(0x10);
+    gBinaryFileLoadManage->SetAsync(0, "SignScene.cpp", 0xde, (const char *) gLoadResourceString);
+    mSignRecognizer.Init(0x230f, 0x2310);
+    mOpensSignList = FALSE;
+    mSignIndex = -1;
+    mState = SIGN_SCENE_STATE_INTRO;
+    mTimer = 0x1e;
+    mFirstPatternMask = gSaveData.GetSaveValue(0xb);
+    mSecondPatternMask = gSaveData.GetSaveValue(0x11);
+    mMode = gSaveData.GetSaveValue(0xf);
+    mButtonMask = gSaveData.GetSaveValue(0x10);
     if (gSaveData.GetSaveValue(0x1f) == 0) {
-        SoundManager *a = &gSoundManager;
-        if ((u32) (mUnk_591c - 1) <= 2) {
-            a->LoadSeqGroupTwin(0x4c);
-            a->StartSeq(0x4b, 0);
+        SoundManager *soundManager = &gSoundManager;
+        if ((u32) (mMode - 1) <= 2) {
+            soundManager->LoadSeqGroupTwin(0x4c);
+            soundManager->StartSeq(0x4b, 0);
         } else {
-            a->LoadSeqGroupTwin(0x2f);
-            a->StartSeq(0x2e, 0);
+            soundManager->LoadSeqGroupTwin(0x2f);
+            soundManager->StartSeq(0x2e, 0);
         }
     }
-    MessageFiles *b = &gMessageFiles;
-    b->FindOrLoad(0x100010c);
-    if (mUnk_591c == 5) {
-        b->FindOrLoad(0x100003f);
-        b->FindOrLoad(0x100010b);
+    MessageFiles *messageFiles = &gMessageFiles;
+    messageFiles->FindOrLoad(0x100010c);
+    if (mMode == 5) {
+        messageFiles->FindOrLoad(0x100003f);
+        messageFiles->FindOrLoad(0x100010b);
     }
-    func_ov007_020d1ebc();
-    gSignSceneData.SetSignIndex(mUnk_58f8);
+    LoadModeMenu();
+    gSignSceneData.SetSignIndex(mSignIndex);
     gCaptureBG.Load(0x1a04, 0x1a05);
-    switch (mUnk_591c) {
+    switch (mMode) {
         case 0:
             gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
             break;
@@ -198,43 +198,43 @@ void CSignScene::LoadResource() {
     if (gCaptureBG.mLoadState == 3) {
         gCaptureBG.BuildCommandLists();
     }
-    func_ov007_020d1ab4(0);
-    mUnk_5928.mBg = 2;
-    mUnk_5928.LoadFile(&mUnk_5928.mCharFile, 0x233a, 0);
-    mUnk_5928.LoadFile(&mUnk_5928.mScreenFile, 0x233c, 0);
-    mUnk_5928.LoadFile(&mUnk_5928.mPaletteFile, 0x233b, 0);
+    CreateActors(0);
+    mBgFiles.mBg = 2;
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x233a, 0);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0x233c, 0);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x233b, 0);
     DC_StoreAll();
-    mUnk_5928.UploadChars(0, 0, 0);
-    mUnk_5928.UploadScreenMap(0, 0, 0);
-    mUnk_5928.UploadPalette(0, 0, 0);
-    mUnk_5928.UnloadCharFile();
-    mUnk_5928.UnloadScreenFile();
-    mUnk_5928.UnloadPaletteFile();
-    mUnk_5928.mBg = 3;
-    mUnk_5928.LoadFile(&mUnk_5928.mCharFile, 0x233d, 0);
-    mUnk_5928.LoadFile(&mUnk_5928.mScreenFile, 0x233f, 0);
-    mUnk_5928.LoadFile(&mUnk_5928.mPaletteFile, 0x233e, 0);
+    mBgFiles.UploadChars(0, 0, 0);
+    mBgFiles.UploadScreenMap(0, 0, 0);
+    mBgFiles.UploadPalette(0, 0, 0);
+    mBgFiles.UnloadCharFile();
+    mBgFiles.UnloadScreenFile();
+    mBgFiles.UnloadPaletteFile();
+    mBgFiles.mBg = 3;
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x233d, 0);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0x233f, 0);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x233e, 0);
     DC_StoreAll();
-    mUnk_5928.UploadChars(0, 0, 0);
-    mUnk_5928.UploadScreenMap(0, 0, 0);
-    mUnk_5928.UploadPalette(0, 0, 0);
-    mUnk_5928.UnloadCharFile();
-    mUnk_5928.UnloadScreenFile();
-    mUnk_5928.UnloadPaletteFile();
-    mUnk_5a60 = 0xb4;
-    mUnk_5a64 = 0;
-    mUnk_5a68 = mUnk_5a60;
-    mUnk_5a6c = 0;
-    func_ov007_020d1dd8();
+    mBgFiles.UploadChars(0, 0, 0);
+    mBgFiles.UploadScreenMap(0, 0, 0);
+    mBgFiles.UploadPalette(0, 0, 0);
+    mBgFiles.UnloadCharFile();
+    mBgFiles.UnloadScreenFile();
+    mBgFiles.UnloadPaletteFile();
+    mDrawTimeLimit = 0xb4;
+    mShownDrawTimer = 0;
+    mDrawTimer = mDrawTimeLimit;
+    mIsDrawTimeUp = FALSE;
+    DrawTimeGauge();
     gMessageWindow.Init(1, 1, 0);
-    s32 c = gSaveData.GetSaveValue(0xe);
-    s32 d = mPrevSceneId;
+    s32 savedSceneId = gSaveData.GetSaveValue(0xe);
+    s32 prevSceneId = mPrevSceneId;
     if (gSaveData.GetSaveValue(0x1f) == 0) {
-        mUnk_5a5c = d;
+        mReturnSceneId = prevSceneId;
     } else {
-        mUnk_5a5c = c;
+        mReturnSceneId = savedSceneId;
     }
-    gSaveData.SetSaveValue(0xe, mUnk_5a5c & 0xff);
+    gSaveData.SetSaveValue(0xe, mReturnSceneId & 0xff);
     gSaveData.SetSaveValue(0x1f, 0);
     gScreenFaders.SetMaxBrightness(0);
     gScreenFaders.SetMaxBrightness(1);
@@ -243,264 +243,266 @@ void CSignScene::LoadResource() {
 }
 
 void CSignScene::ReleaseResource() {
-    class MessageFiles *v1;
+    class MessageFiles *messageFiles;
 
-    v1 = &gMessageFiles;
-    v1->Unload(0x100010c);
-    if (mUnk_591c == 5) {
-        v1->Unload(0x100003f);
-        v1->Unload(0x100010b);
+    messageFiles = &gMessageFiles;
+    messageFiles->Unload(0x100010c);
+    if (mMode == 5) {
+        messageFiles->Unload(0x100003f);
+        messageFiles->Unload(0x100010b);
     }
-    mUnk_10.Stop();
-    mUnk_10.Release();
-    mUnk_3558.Release();
+    mSignRecognizer.Stop();
+    mSignRecognizer.Release();
+    mMenuManager.Release();
     gCaptureBG.Release();
-    (&mUnk_5a24)->ReleaseActors();
-    mUnk_59e0.Release();
+    (&mActorManage)->ReleaseActors();
+    mActorDataManage.Release();
     gMessageWindow.ReleaseMessageWindow();
     NopRandom();
 }
 
 s32 CSignScene::Update() {
-    CTouchPanel *p = gTouchInput.GetTouchPanel();
-    SoundManager *q = &gSoundManager;
+    CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
+    SoundManager *soundManager = &gSoundManager;
 
-    mUnk_3558.Update(0x1000);
+    mMenuManager.Update(0x1000);
     gMessageWindow.Update();
-    if (mUnk_5a68 != mUnk_5a64) {
-        func_ov007_020d1dd8();
+    if (mDrawTimer != mShownDrawTimer) {
+        DrawTimeGauge();
     }
-    mUnk_5a50++;
-    if (mUnk_5a50 % 8 == 0) {
-        s32 a = mUnk_5a38->mAlpha;
-        if (mUnk_5a54 == 0) {
-            a++;
-            if (a > 10) {
-                mUnk_5a54 = 1;
-                a = 10;
+    mPulseFrames++;
+    if (mPulseFrames % 8 == 0) {
+        s32 alpha = mCenterActor->mAlpha;
+        if (mIsAlphaFalling == FALSE) {
+            alpha++;
+            if (alpha > 10) {
+                mIsAlphaFalling = TRUE;
+                alpha = 10;
             }
         } else {
-            a--;
-            if (a < 4) {
-                mUnk_5a54 = 0;
-                a = 4;
+            alpha--;
+            if (alpha < 4) {
+                mIsAlphaFalling = FALSE;
+                alpha = 4;
             }
         }
-        mUnk_5a38->mAlpha = a;
+        mCenterActor->mAlpha = alpha;
     }
-    mUnk_5a24.UpdateActors(1);
-    if (mUnk_5900 == 0) {
-        if (mUnk_591c == 5) {
-            if (mUnk_5904 > 0) {
-                if (mUnk_5904 == 30) {
+    mActorManage.UpdateActors(1);
+    if (mState == SIGN_SCENE_STATE_INTRO) {
+        if (mMode == 5) {
+            if (mTimer > 0) {
+                if (mTimer == 30) {
                     if (!gScreenFaders.IsFading(0)) {
                         gMessageWindow.SetName(0x0100010b, 19);
                         gMessageWindow.StartMessage(0x0100003f, 1, 0, 1, 0, 0, 1, 0);
-                        mUnk_5904 = 20;
+                        mTimer = 20;
                     }
-                } else if (mUnk_5904 == 20) {
+                } else if (mTimer == 20) {
                     if (!gMessageWindow.IsMessageActive()) {
-                        mUnk_5904--;
+                        mTimer--;
                     }
                 } else {
-                    mUnk_5904--;
+                    mTimer--;
                 }
             } else {
                 gMessageWindow.CloseMessageWindow();
-                mUnk_5a44 = 1;
-                mUnk_5a40->SetAnim(1 << mUnk_5a44, 0);
-                mUnk_5900 = 3;
-                mUnk_5904 = 30;
-                q->StopSeq(30);
+                mBackAnimIndex = 1;
+                mBackActor->SetAnim(1 << mBackAnimIndex, 0);
+                mState = SIGN_SCENE_STATE_LEAVE;
+                mTimer = 30;
+                soundManager->StopSeq(30);
                 gScreenFaders.StartFadeOut(0, 30, 1);
                 gScreenFaders.StartFadeOut(1, 30, 1);
                 return -2;
             }
-        } else if (mUnk_5904 > 0) {
-            mUnk_5904--;
-        } else if (p->mPressed == 0 && p->mDown == 0 && p->mReleased == 0) {
-            mUnk_10.Start();
-            mUnk_5900 = 1;
+        } else if (mTimer > 0) {
+            mTimer--;
+        } else if (touchPanel->mPressed == 0 && touchPanel->mDown == 0 && touchPanel->mReleased == 0) {
+            mSignRecognizer.Start();
+            mState = SIGN_SCENE_STATE_DRAW;
         }
         return -2;
-    } else if (mUnk_5900 == 1) {
-        mUnk_59d8 = (mUnk_59d8 + 1) % 16;
-        if (mUnk_59d8 >= 8) {
-            mUnk_59dc = 7 - (mUnk_59d8 - 8);
+    } else if (mState == SIGN_SCENE_STATE_DRAW) {
+        mColorCycle = (mColorCycle + 1) % 16;
+        if (mColorCycle >= 8) {
+            mColorLevel = 7 - (mColorCycle - 8);
         } else {
-            mUnk_59dc = mUnk_59d8;
+            mColorLevel = mColorCycle;
         }
-        s32 b = mUnk_59dc + 24;
-        gFieldCaptureLine.mColor = b | (b << 5) | (b << 10);
-    } else if (mUnk_5900 == 2) {
-        if (mUnk_58fc == 1000 && mUnk_5924 == 0) {
-            mUnk_59d8 = (mUnk_59d8 + 1) % 7;
-            s32 c[8][3] = {
+        s32 level = mColorLevel + 24;
+        gFieldCaptureLine.mColor = level | (level << 5) | (level << 10);
+    } else if (mState == SIGN_SCENE_STATE_CLEAR) {
+        if (mSignScore == 1000 && mSkipsHoldEffect == FALSE) {
+            mColorCycle = (mColorCycle + 1) % 7;
+            s32 rainbow[8][3] = {
                 {30, 14, 14}, {31, 22, 16}, {31, 30, 15}, {21, 31, 14}, {16, 31, 31}, {18, 25, 31}, {22, 19, 31},
             };
-            gFieldCaptureLine.mColor = c[mUnk_59d8][0] | (c[mUnk_59d8][1] << 5) | (c[mUnk_59d8][2] << 10);
+            gFieldCaptureLine.mColor =
+                rainbow[mColorCycle][0] | (rainbow[mColorCycle][1] << 5) | (rainbow[mColorCycle][2] << 10);
         } else {
-            mUnk_59d8 = (mUnk_59d8 + 2) % 16;
-            if (mUnk_59d8 >= 8) {
-                mUnk_59dc = 7 - (mUnk_59d8 - 8);
+            mColorCycle = (mColorCycle + 2) % 16;
+            if (mColorCycle >= 8) {
+                mColorLevel = 7 - (mColorCycle - 8);
             } else {
-                mUnk_59dc = mUnk_59d8;
+                mColorLevel = mColorCycle;
             }
-            s32 b = mUnk_59dc + 24;
-            gFieldCaptureLine.mColor = b | (b << 5) | (b << 10);
+            s32 level = mColorLevel + 24;
+            gFieldCaptureLine.mColor = level | (level << 5) | (level << 10);
         }
-        mUnk_5904++;
-        if (mUnk_591c == 1 || mUnk_591c == 3 || mUnk_591c == 4) {
-            if (mUnk_5904 == 100) {
-                q->StartSeqArc(236);
+        mTimer++;
+        if (mMode == 1 || mMode == 3 || mMode == 4) {
+            if (mTimer == 100) {
+                soundManager->StartSeqArc(236);
             }
-            if (mUnk_5904 == 120) {
+            if (mTimer == 120) {
                 gScreenFaders.StartFadeOut(0, 10, 2);
                 gScreenFaders.StartFadeOut(1, 10, 2);
             }
-            if (mUnk_5904 > 150) {
-                return mUnk_5a5c;
+            if (mTimer > 150) {
+                return mReturnSceneId;
             }
             return -2;
         }
-        if (mUnk_5904 == 100) {
+        if (mTimer == 100) {
             gScreenFaders.StartFadeOut(0, 10, 2);
         }
-        if (mUnk_5904 == 110) {
-            if (func_ov007_020d1898(mUnk_58f8) != -1) {
+        if (mTimer == 110) {
+            if (LoadSignPicture(mSignIndex) != -1) {
                 GX_SetVisiblePlane(0x9);
             } else {
                 GX_SetVisiblePlane(0x1);
             }
             gScreenFaders.StartFadeIn(0, 10, 2);
-            mUnk_5a58 = 0;
+            mFlashFrames = 0;
         }
-        if (mUnk_5904 == 110) {
-            s32 d[31] = {
+        if (mTimer == 110) {
+            s32 streamIds[31] = {
                 243, 244, 245, 381, 380, 250, 146, 145, 144, 249, 75, 189, 237, 399, 157, 160,
                 154, 376, 445, 150, 393, 133, 2,   418, -1,  427, 37, 56,  190, 304, 453,
             };
-            s32 e = mUnk_58f8;
-            if (e == 3) {
-                e += gSaveData.GetSaveValue_inline2();
+            s32 streamIndex = mSignIndex;
+            if (streamIndex == 3) {
+                streamIndex += gSaveData.GetSaveValue_inline2();
             }
-            if (d[e] > 0) {
-                q->StartStreamTwin(d[e], 64);
+            if (streamIds[streamIndex] > 0) {
+                soundManager->StartStreamTwin(streamIds[streamIndex], 64);
             } else {
-                q->StartStreamTwin(gPokeParamTable.GetEntry(gSaveData.GetMultiPartnerPokemonId())->mBrowserNumber, 64);
+                soundManager->StartStreamTwin(
+                    gPokeParamTable.GetEntry(gSaveData.GetMultiPartnerPokemonId())->mBrowserNumber, 64);
             }
         }
-        if (mUnk_5904 > 110 && mUnk_58fc == 1000 && mUnk_5924 == 0) {
-            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 8, ++mUnk_5a58 % 8);
-        } else if (mUnk_5904 > 110 && mUnk_58f8 == 5) {
-            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 8, ++mUnk_5a58 % 8);
+        if (mTimer > 110 && mSignScore == 1000 && mSkipsHoldEffect == FALSE) {
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 8, ++mFlashFrames % 8);
+        } else if (mTimer > 110 && mSignIndex == 5) {
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 8, ++mFlashFrames % 8);
         }
-        if (mUnk_5904 == 190) {
-            q->StartSeqArc(236);
+        if (mTimer == 190) {
+            soundManager->StartSeqArc(236);
         }
-        if (mUnk_5904 > 190) {
-            s32 f = 0x1000 / (mUnk_5904 - 190);
-            s32 g[4];
-            g[0] = f;
-            g[1] = 0;
-            g[2] = 0;
-            g[3] = f;
-            G2x_SetBGyAffine_(&reg_G2_BG3PA, g, 128, 96, 0, 0);
+        if (mTimer > 190) {
+            s32 scale = 0x1000 / (mTimer - 190);
+            s32 matrix[4];
+            matrix[0] = scale;
+            matrix[1] = 0;
+            matrix[2] = 0;
+            matrix[3] = scale;
+            G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 128, 96, 0, 0);
         }
-        if (mUnk_5904 == 210) {
-            if (mUnk_58f8 <= 3) {
+        if (mTimer == 210) {
+            if (mSignIndex <= 3) {
                 gSaveData.SetSaveValue(31, 1);
             }
             gScreenFaders.StartFadeOut(0, 10, 2);
             gScreenFaders.StartFadeOut(1, 10, 2);
         }
-        if (mUnk_5904 > 220) {
-            return mUnk_5a5c;
+        if (mTimer > 220) {
+            return mReturnSceneId;
         }
         return -2;
     }
-    if (mUnk_5900 == 3) {
-        mUnk_5904--;
-        if (mUnk_5904 <= 0) {
-            if (mUnk_58f4 == 0) {
-                return mUnk_5a5c;
+    if (mState == SIGN_SCENE_STATE_LEAVE) {
+        mTimer--;
+        if (mTimer <= 0) {
+            if (mOpensSignList == FALSE) {
+                return mReturnSceneId;
             }
             gSaveData.SetSaveValue(31, 1);
             return SCENE_ID_SIGN_LIST;
         }
     }
-    if (func_ov007_020d12a4() == -2) {
+    if (UpdateButtons() == -2) {
         return -2;
     }
-    func_ov007_020d1554();
+    UpdateDrawing();
     return -2;
 }
 
-s32 CSignScene::func_ov007_020d12a4() {
-    CTouchPanel *v1;
-    SoundManager *v2;
-    s32 v3;
-    CActor *v4;
-    s32 v5;
-    s32 v6;
-    CActor *v7;
-    s32 v8;
-    s32 v9;
-    CActor *v10;
+s32 CSignScene::UpdateButtons() {
+    CTouchPanel *touchPanel;
+    SoundManager *soundManager;
+    s32 mode;
+    CActor *keyBackActor;
+    s32 backX;
+    s32 backY;
+    CActor *touchBackActor;
+    s32 listX;
+    s32 listY;
+    CActor *listActor;
 
-    v1 = gTouchInput.GetTouchPanel();
-    v2 = &gSoundManager;
-    if (mUnk_5900 == 1) {
-        v3 = mUnk_591c;
-        if (v3 != 1 && v3 != 2 && v3 != 5) {
+    touchPanel = gTouchInput.GetTouchPanel();
+    soundManager = &gSoundManager;
+    if (mState == SIGN_SCENE_STATE_DRAW) {
+        mode = mMode;
+        if (mode != 1 && mode != 2 && mode != 5) {
             if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
-                mUnk_5a44 = 1;
-                v4 = mUnk_5a40;
-                v4->SetAnim(1 << mUnk_5a44, 0);
-                v2->StartSeqArc(0xe7);
-                mUnk_5900 = 3;
-                mUnk_5904 = 0x1e;
-                v2->StopSeq(0x1e);
-                v2->StopSeqArc(0xf3, 0);
-                v2->StopSeqArc(0xed, 0);
+                mBackAnimIndex = 1;
+                keyBackActor = mBackActor;
+                keyBackActor->SetAnim(1 << mBackAnimIndex, 0);
+                soundManager->StartSeqArc(0xe7);
+                mState = SIGN_SCENE_STATE_LEAVE;
+                mTimer = 0x1e;
+                soundManager->StopSeq(0x1e);
+                soundManager->StopSeqArc(0xf3, 0);
+                soundManager->StopSeqArc(0xed, 0);
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 return -2;
             }
-            if (v1->mPressed != 0) {
-                v5 = v1->mX;
-                v6 = v1->mY;
-                if (v5 >= 0xe4 && v5 <= 0x100 && v6 >= 0 && v6 <= 0x1c) {
-                    mUnk_5a44 = 1;
-                    v7 = mUnk_5a40;
-                    v7->SetAnim(1 << mUnk_5a44, 0);
-                    v2->StartSeqArc(0xe7);
-                    mUnk_5900 = 3;
-                    mUnk_5904 = 0x1e;
-                    v2->StopSeq(0x1e);
-                    v2->StopSeqArc(0xf3, 0);
-                    v2->StopSeqArc(0xed, 0);
+            if (touchPanel->mPressed != 0) {
+                backX = touchPanel->mX;
+                backY = touchPanel->mY;
+                if (backX >= 0xe4 && backX <= 0x100 && backY >= 0 && backY <= 0x1c) {
+                    mBackAnimIndex = 1;
+                    touchBackActor = mBackActor;
+                    touchBackActor->SetAnim(1 << mBackAnimIndex, 0);
+                    soundManager->StartSeqArc(0xe7);
+                    mState = SIGN_SCENE_STATE_LEAVE;
+                    mTimer = 0x1e;
+                    soundManager->StopSeq(0x1e);
+                    soundManager->StopSeqArc(0xf3, 0);
+                    soundManager->StopSeqArc(0xed, 0);
                     gScreenFaders.StartFadeOut(0, 0x1e, 1);
                     gScreenFaders.StartFadeOut(1, 0x1e, 1);
                     return -2;
                 }
             }
         }
-        if (v1->mPressed != 0) {
-            v8 = v1->mX;
-            v9 = v1->mY;
-            if (v8 >= 0 && v8 <= 0x1c && v9 >= 0 && v9 <= 0x1c) {
-                mUnk_5a4c = 1;
-                v10 = mUnk_5a48;
-                v10->SetAnim(1 << mUnk_5a4c, 0);
-                v2->StartSeqArc(0xe6);
-                mUnk_5900 = 3;
-                mUnk_5904 = 0x1e;
-                v2->StopSeqArc(0xf3, 0);
-                v2->StopSeqArc(0xed, 0);
+        if (touchPanel->mPressed != 0) {
+            listX = touchPanel->mX;
+            listY = touchPanel->mY;
+            if (listX >= 0 && listX <= 0x1c && listY >= 0 && listY <= 0x1c) {
+                mListAnimIndex = 1;
+                listActor = mListActor;
+                listActor->SetAnim(1 << mListAnimIndex, 0);
+                soundManager->StartSeqArc(0xe6);
+                mState = SIGN_SCENE_STATE_LEAVE;
+                mTimer = 0x1e;
+                soundManager->StopSeqArc(0xf3, 0);
+                soundManager->StopSeqArc(0xed, 0);
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
-                mUnk_58f4 = 1;
+                mOpensSignList = TRUE;
                 return -2;
             }
         }
@@ -508,83 +510,84 @@ s32 CSignScene::func_ov007_020d12a4() {
     return 0;
 }
 
-void CSignScene::func_ov007_020d1554() {
-    SignRecognizer *a = &mUnk_10;
+void CSignScene::UpdateDrawing() {
+    SignRecognizer *recognizer = &mSignRecognizer;
 
     gTouchInput.GetTouchPanel();
-    SoundManager *d = &gSoundManager;
-    if (mUnk_5900 != 1) {
+    SoundManager *soundManager = &gSoundManager;
+    if (mState != SIGN_SCENE_STATE_DRAW) {
         return;
     }
-    a->Update();
-    s32 b = a->GetPatternIndex();
-    s32 c = a->GetScore();
-    mUnk_590c = mUnk_5908;
-    mUnk_5908 = a->GetStatus();
-    if (mUnk_590c == SIGN_STATUS_WAITING && mUnk_5908 == SIGN_STATUS_DRAWING) {
-        mUnk_5a68 = mUnk_5a60;
-        mUnk_5a6c = 0;
-    } else if (mUnk_5908 == SIGN_STATUS_DRAWING) {
-        if (mUnk_5a68 > 0) {
-            mUnk_5a68--;
-            if (mUnk_5a68 == 0) {
-                mUnk_5a6c = 1;
-                a->DiscardStroke();
-                d->StopSeqArc(0xed, 0);
-                d->StartSeqArc(0xeb);
+    recognizer->Update();
+    s32 patternIndex = recognizer->GetPatternIndex();
+    s32 score = recognizer->GetScore();
+    mPrevSignStatus = mSignStatus;
+    mSignStatus = recognizer->GetStatus();
+    if (mPrevSignStatus == SIGN_STATUS_WAITING && mSignStatus == SIGN_STATUS_DRAWING) {
+        mDrawTimer = mDrawTimeLimit;
+        mIsDrawTimeUp = FALSE;
+    } else if (mSignStatus == SIGN_STATUS_DRAWING) {
+        if (mDrawTimer > 0) {
+            mDrawTimer--;
+            if (mDrawTimer == 0) {
+                mIsDrawTimeUp = TRUE;
+                recognizer->DiscardStroke();
+                soundManager->StopSeqArc(0xed, 0);
+                soundManager->StartSeqArc(0xeb);
             }
         }
-    } else if (mUnk_5908 == SIGN_STATUS_WAITING) {
-        mUnk_5a68 += 4;
-        if (mUnk_5a68 > mUnk_5a60) {
-            mUnk_5a68 = mUnk_5a60;
-            mUnk_5a6c = 0;
+    } else if (mSignStatus == SIGN_STATUS_WAITING) {
+        mDrawTimer += 4;
+        if (mDrawTimer > mDrawTimeLimit) {
+            mDrawTimer = mDrawTimeLimit;
+            mIsDrawTimeUp = FALSE;
         }
     }
-    if ((mUnk_590c < SIGN_STATUS_DRAWING || mUnk_590c == SIGN_STATUS_FINISHED) && mUnk_5908 == SIGN_STATUS_DRAWING) {
-        d->StartSeqArc(0xed);
+    if ((mPrevSignStatus < SIGN_STATUS_DRAWING || mPrevSignStatus == SIGN_STATUS_FINISHED) &&
+        mSignStatus == SIGN_STATUS_DRAWING) {
+        soundManager->StartSeqArc(0xed);
     }
-    if (mUnk_5908 != SIGN_STATUS_FINISHED) {
+    if (mSignStatus != SIGN_STATUS_FINISHED) {
         return;
     }
-    d->StopSeqArc(0xed, 0);
-    if (b >= 0) {
-        b /= 2;
+    soundManager->StopSeqArc(0xed, 0);
+    if (patternIndex >= 0) {
+        patternIndex /= 2;
     }
-    mUnk_58f8 = b;
-    mUnk_58fc = c;
-    if (mUnk_58f8 >= 0 && !gSaveData.GetSaveValue_inline6(mUnk_58f8) && mUnk_58f8 != 4) {
-        a->DiscardStroke();
-        mUnk_58f8 = -1;
+    mSignIndex = patternIndex;
+    mSignScore = score;
+    if (mSignIndex >= 0 && !gSaveData.GetSaveValue_inline6(mSignIndex) && mSignIndex != 4) {
+        recognizer->DiscardStroke();
+        mSignIndex = -1;
     }
-    if (mUnk_5a6c == 1) {
-        mUnk_58f8 = -1;
+    if (mIsDrawTimeUp == TRUE) {
+        mSignIndex = -1;
     }
-    if (mUnk_58f8 == -1) {
-        d->StartSeqArc(0xeb);
-        gSignSceneData.SetSignIndex(mUnk_58f8);
-        gSignSceneData.SetSignScore(mUnk_58fc);
+    if (mSignIndex == -1) {
+        soundManager->StartSeqArc(0xeb);
+        gSignSceneData.SetSignIndex(mSignIndex);
+        gSignSceneData.SetSignScore(mSignScore);
         return;
     }
-    d->StartSeqArc(0xea);
-    mUnk_5900 = 2;
-    mUnk_5904 = 0;
-    gSignSceneData.SetSignIndex(mUnk_58f8);
-    gSignSceneData.SetSignScore(mUnk_58fc);
-    gFieldCaptureLine.StorePoints(mUnk_58f8, 0);
+    soundManager->StartSeqArc(0xea);
+    mState = SIGN_SCENE_STATE_CLEAR;
+    mTimer = 0;
+    gSignSceneData.SetSignIndex(mSignIndex);
+    gSignSceneData.SetSignScore(mSignScore);
+    gFieldCaptureLine.StorePoints(mSignIndex, 0);
 }
 
 void CSignScene::Draw() {
-    CActorManage *v1;
+    CActorManage *actorManage;
 
     gRenderer.Reset();
     G3X_Reset();
     gRenderer.SetupMatrices();
     G3_PushMtx();
-    v1 = &mUnk_5a24;
-    v1->Draw();
-    mUnk_10.Draw();
-    mUnk_3558.Draw();
+    actorManage = &mActorManage;
+    actorManage->Draw();
+    mSignRecognizer.Draw();
+    mMenuManager.Draw();
     gMessageWindow.Draw();
     gCaptureBG.Update();
     gRenderer.DrawWrapper();
@@ -595,251 +598,252 @@ void CSignScene::Draw() {
 
 void CSignScene::func_v5() {}
 
-void CSignScene::UpdateAfterVBlank(s32 a1) {
-    mUnk_3558.ArrangeText();
+void CSignScene::UpdateAfterVBlank(s32 unused) {
+    mMenuManager.ArrangeText();
     gMessageWindow.ArrangeText();
 }
 
-s32 CSignScene::func_ov007_020d1898(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct UnkS32x4 sp8;
+s32 CSignScene::LoadSignPicture(s32 signIndex) {
+    s32 picture;
+    s32 score;
+    BOOL skipsEffect;
+    struct UnkS32x4 matrix;
 
-    v1 = a1;
-    mUnk_5924 = 0;
-    if (v1 == 3) {
-        v1 += gSaveData.GetSaveValue_inline2();
+    picture = signIndex;
+    mSkipsHoldEffect = FALSE;
+    if (picture == 3) {
+        picture += gSaveData.GetSaveValue_inline2();
     } else {
-        if (v1 == 4) {
+        if (picture == 4) {
             return -1;
         }
-        if (v1 == 5) {
-            v1 = 0xc;
-        } else if (v1 == 6) {
-            mUnk_5924 = 1;
-            v1 = 5;
-        } else if (v1 == 7) {
-            mUnk_5924 = 1;
-            v1 = 5;
-        } else if (v1 == 8) {
-            mUnk_5924 = 1;
-            v1 = 5;
-        } else if (v1 == 9) {
-            mUnk_5924 = 1;
-            v1 = 5;
-        } else if (v1 >= 0xa && v1 < 0x1f) {
-            v1 = 5;
+        if (picture == 5) {
+            picture = 0xc;
+        } else if (picture == 6) {
+            mSkipsHoldEffect = TRUE;
+            picture = 5;
+        } else if (picture == 7) {
+            mSkipsHoldEffect = TRUE;
+            picture = 5;
+        } else if (picture == 8) {
+            mSkipsHoldEffect = TRUE;
+            picture = 5;
+        } else if (picture == 9) {
+            mSkipsHoldEffect = TRUE;
+            picture = 5;
+        } else if (picture >= 0xa && picture < 0x1f) {
+            picture = 5;
         }
     }
-    if (v1 <= 5) {
-        v2 = mUnk_58fc;
-        if (v2 == 0x3e8) {
-            v3 = mUnk_5924;
-            if (v3 == 0) {
-                v1 += 6;
+    if (picture <= 5) {
+        score = mSignScore;
+        if (score == 0x3e8) {
+            skipsEffect = mSkipsHoldEffect;
+            if (skipsEffect == FALSE) {
+                picture += 6;
             }
         }
     }
-    mUnk_5928.mBg = 3;
-    mUnk_5928.LoadFile(&mUnk_5928.mCharFile, v1 + (v1 << 1) + 0x2311, 0);
-    mUnk_5928.LoadFile(&mUnk_5928.mScreenFile, v1 + (v1 << 1) + 0x2313, 0);
-    mUnk_5928.LoadFile(&mUnk_5928.mPaletteFile, v1 + (v1 << 1) + 0x2312, 0);
+    mBgFiles.mBg = 3;
+    mBgFiles.LoadFile(&mBgFiles.mCharFile, picture + (picture << 1) + 0x2311, 0);
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, picture + (picture << 1) + 0x2313, 0);
+    mBgFiles.LoadFile(&mBgFiles.mPaletteFile, picture + (picture << 1) + 0x2312, 0);
     DC_StoreAll();
-    mUnk_5928.UploadChars(0, 0, 0);
-    mUnk_5928.UploadScreenMap(0, 0, 0);
-    mUnk_5928.UploadPalette(0, 0, 0);
-    mUnk_5928.UnloadCharFile();
-    mUnk_5928.UnloadScreenFile();
-    mUnk_5928.UnloadPaletteFile();
-    sp8.mUnk_00 = 0x1000;
-    sp8.mUnk_0c = 0x1000;
-    sp8.mUnk_04 = 0;
-    sp8.mUnk_08 = 0;
-    G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &sp8, 0x80, 0x60, 0, 0);
-    return v1;
+    mBgFiles.UploadChars(0, 0, 0);
+    mBgFiles.UploadScreenMap(0, 0, 0);
+    mBgFiles.UploadPalette(0, 0, 0);
+    mBgFiles.UnloadCharFile();
+    mBgFiles.UnloadScreenFile();
+    mBgFiles.UnloadPaletteFile();
+    matrix.mUnk_00 = 0x1000;
+    matrix.mUnk_0c = 0x1000;
+    matrix.mUnk_04 = 0;
+    matrix.mUnk_08 = 0;
+    G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &matrix, 0x80, 0x60, 0, 0);
+    return picture;
 }
 
-struct Unkov007_020d1ab4V {
-    /* 00 */ s32 mUnk_00[4];
+struct ActorFileIds {
+    /* 00 */ s32 mFileIds[4];
 };
 
-struct Unkov007_020d1ab4U {
-    /* 00 */ struct Unkov007_020d1ab4V mUnk_00;
+struct ActorFileIdsView {
+    /* 00 */ struct ActorFileIds mIds;
 };
 
-void CSignScene::func_ov007_020d1ab4(s32 a1) {
-    CActorManage *v2;
-    CActor *v3;
-    CActor *v4;
-    CActor *v5;
-    struct Unkov007_020d1ab4U sp0 = {9016, 6383, 6386, -1};
+void CSignScene::CreateActors(s32 unused) {
+    CActorManage *actorManage;
+    CActor *centerActor;
+    CActor *backActor;
+    CActor *listActor;
+    struct ActorFileIdsView fileIds = {9016, 6383, 6386, -1};
 
-    mUnk_5a24.ReleaseActors();
-    mUnk_59e0.Release();
-    mUnk_59e0.Init(0x20);
-    v2 = &mUnk_5a24;
-    v2->InitActors(0x20);
-    MI_CpuFill8(&mUnk_5a18, 0, 0xc);
-    MI_CpuFill8(&mUnk_5a38, 0, 0x18);
-    mUnk_5a18 = func_ov007_020d1d9c(sp0.mUnk_00.mUnk_00[0], -1);
-    mUnk_5a1c = func_ov007_020d1d9c(sp0.mUnk_00.mUnk_00[1], -1);
-    mUnk_5a20 = func_ov007_020d1d9c(sp0.mUnk_00.mUnk_00[2], -1);
-    mUnk_5a3c = 0;
-    v3 = mUnk_5a24.AddActor(0, 1);
-    if (v3) {
-        v3->SetData(mUnk_5a18, 0);
-        v3->SetAnim(1 << mUnk_5a3c, 0);
-        v3->SetPositionXY(0x80000, 0x60000);
-        v3->mAnimSpeed = 0;
-        v3->Enable();
-        v3->mUsesFixedSortKey = 1;
-        v3->mFixedSortKey = 0;
-        v3->mAlpha = 4;
+    mActorManage.ReleaseActors();
+    mActorDataManage.Release();
+    mActorDataManage.Init(0x20);
+    actorManage = &mActorManage;
+    actorManage->InitActors(0x20);
+    MI_CpuFill8(&mCenterActorData, 0, 0xc);
+    MI_CpuFill8(&mCenterActor, 0, 0x18);
+    mCenterActorData = FindOrLoadActorData(fileIds.mIds.mFileIds[0], -1);
+    mBackActorData = FindOrLoadActorData(fileIds.mIds.mFileIds[1], -1);
+    mListActorData = FindOrLoadActorData(fileIds.mIds.mFileIds[2], -1);
+    mCenterAnimIndex = 0;
+    centerActor = mActorManage.AddActor(0, 1);
+    if (centerActor) {
+        centerActor->SetData(mCenterActorData, 0);
+        centerActor->SetAnim(1 << mCenterAnimIndex, 0);
+        centerActor->SetPositionXY(0x80000, 0x60000);
+        centerActor->mAnimSpeed = 0;
+        centerActor->Enable();
+        centerActor->mUsesFixedSortKey = TRUE;
+        centerActor->mFixedSortKey = 0;
+        centerActor->mAlpha = 4;
     }
-    mUnk_5a38 = v3;
-    mUnk_5a54 = 0;
-    mUnk_5a50 = 0;
-    mUnk_5a44 = 0;
-    v4 = mUnk_5a24.AddActor(0, 1);
-    if (v4) {
-        v4->SetData(mUnk_5a1c, 0);
-        v4->SetAnim(1 << mUnk_5a44, 0);
-        v4->SetPositionXY(0xe6000, 0x2000);
-        v4->mAnimSpeed = 0;
-        v4->Enable();
-        v4->mUsesFixedSortKey = 1;
-        v4->mFixedSortKey = 0x5000;
-        if ((u32) (mUnk_591c - 1) <= 1) {
-            v4->Disable();
+    mCenterActor = centerActor;
+    mIsAlphaFalling = FALSE;
+    mPulseFrames = 0;
+    mBackAnimIndex = 0;
+    backActor = mActorManage.AddActor(0, 1);
+    if (backActor) {
+        backActor->SetData(mBackActorData, 0);
+        backActor->SetAnim(1 << mBackAnimIndex, 0);
+        backActor->SetPositionXY(0xe6000, 0x2000);
+        backActor->mAnimSpeed = 0;
+        backActor->Enable();
+        backActor->mUsesFixedSortKey = TRUE;
+        backActor->mFixedSortKey = 0x5000;
+        if ((u32) (mMode - 1) <= 1) {
+            backActor->Disable();
         }
     }
-    mUnk_5a40 = v4;
-    mUnk_5a4c = 0;
-    v5 = mUnk_5a24.AddActor(0, 1);
-    if (v5) {
-        v5->SetData(mUnk_5a20, 0);
-        v5->SetAnim(1 << mUnk_5a4c, 0);
-        v5->SetPositionXY(0x2000, 0x2000);
-        v5->mAnimSpeed = 0;
-        v5->Enable();
-        v5->mUsesFixedSortKey = 1;
-        v5->mFixedSortKey = 0x5000;
+    mBackActor = backActor;
+    mListAnimIndex = 0;
+    listActor = mActorManage.AddActor(0, 1);
+    if (listActor) {
+        listActor->SetData(mListActorData, 0);
+        listActor->SetAnim(1 << mListAnimIndex, 0);
+        listActor->SetPositionXY(0x2000, 0x2000);
+        listActor->mAnimSpeed = 0;
+        listActor->Enable();
+        listActor->mUsesFixedSortKey = TRUE;
+        listActor->mFixedSortKey = 0x5000;
     }
-    mUnk_5a48 = v5;
+    mListActor = listActor;
 }
 
-struct ActorData *CSignScene::func_ov007_020d1d9c(s32 a1, s32 a2) {
-    return (mUnk_59e0).FindOrLoadData(a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
+struct ActorData *CSignScene::FindOrLoadActorData(s32 fileId, s32 kindMask) {
+    return (mActorDataManage).FindOrLoadData(fileId, kindMask, 0xd, 0, 0, 0, 0, 0, 0);
 }
 
-void CSignScene::func_ov007_020d1dd8() {
-    struct UnkS32x4 sp14;
+void CSignScene::DrawTimeGauge() {
+    struct UnkS32x4 matrix;
 
-    s32 v1 = mUnk_5a68;
-    s32 v2 = v1 * 0xa8 / mUnk_5a60;
-    mUnk_5a64 = v1;
-    sp14.mUnk_00 = 0x1000;
-    sp14.mUnk_0c = 0x1000;
-    sp14.mUnk_04 = 0;
-    sp14.mUnk_08 = 0;
-    G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &sp14, 0x80, 0x60, -(v2 - 1), 0);
-    for (s32 v3 = 0; v3 < 0x15; v3++) {
-        s32 v4;
-        if (v2 > 8) {
-            v4 = 8;
-            v2 -= 8;
+    s32 timer = mDrawTimer;
+    s32 width = timer * 0xa8 / mDrawTimeLimit;
+    mShownDrawTimer = timer;
+    matrix.mUnk_00 = 0x1000;
+    matrix.mUnk_0c = 0x1000;
+    matrix.mUnk_04 = 0;
+    matrix.mUnk_08 = 0;
+    G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &matrix, 0x80, 0x60, -(width - 1), 0);
+    for (s32 column = 0; column < 0x15; column++) {
+        s32 columnWidth;
+        if (width > 8) {
+            columnWidth = 8;
+            width -= 8;
         } else {
-            v4 = v2;
-            v2 = 0;
+            columnWidth = width;
+            width = 0;
         }
-        func_ov007_020d238c(0, 2, (u16) v4, 0x18, 1, 1, v3 + 6, 0);
+        QueueScreenCopy(0, 2, (u16) columnWidth, 0x18, 1, 1, column + 6, 0);
     }
 }
 
-void CSignScene::func_ov007_020d1ebc() {
-    mUnk_3558.Init(1, 0);
-    switch (mUnk_591c) {
+void CSignScene::LoadModeMenu() {
+    mMenuManager.Init(1, 0);
+    switch (mMode) {
         case 0:
         case 2:
         case 4:
         case 5:
-            mUnk_5918 = 0x1366;
-            mUnk_3558.StartLoadMenu(1, mUnk_5918, 0x2000, 0x1400, 0, 1, 0);
+            mMenuFileId = 0x1366;
+            mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
             break;
         case 1:
-            mUnk_5918 = 0x135d;
-            mUnk_3558.StartLoadMenu(1, mUnk_5918, 0x2000, 0x1400, 0, 1, 0);
+            mMenuFileId = 0x135d;
+            mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
             break;
         case 3:
-            mUnk_5918 = 0x136f;
-            mUnk_3558.StartLoadMenu(1, mUnk_5918, 0x2000, 0x1400, 0, 1, 0);
-            mUnk_3558.SetButtonVisible(1, 0, 0);
-            mUnk_3558.SetButtonVisible(1, 1, 0);
-            mUnk_3558.SetButtonVisible(1, 2, 0);
-            if (mUnk_5920 & 1) {
-                mUnk_3558.SetButtonVisible(1, 0, 1);
+            mMenuFileId = 0x136f;
+            mMenuManager.StartLoadMenu(1, mMenuFileId, 0x2000, 0x1400, 0, 1, 0);
+            mMenuManager.SetButtonVisible(1, 0, 0);
+            mMenuManager.SetButtonVisible(1, 1, 0);
+            mMenuManager.SetButtonVisible(1, 2, 0);
+            if (mButtonMask & 1) {
+                mMenuManager.SetButtonVisible(1, 0, 1);
             }
-            if (mUnk_5920 & 4) {
-                mUnk_3558.SetButtonVisible(1, 1, 1);
+            if (mButtonMask & 4) {
+                mMenuManager.SetButtonVisible(1, 1, 1);
             }
-            if (mUnk_5920 & 2) {
-                mUnk_3558.SetButtonVisible(1, 2, 1);
+            if (mButtonMask & 2) {
+                mMenuManager.SetButtonVisible(1, 2, 1);
             }
             break;
         case 6: {
-            s32 a = 1;
-            mUnk_5918 = 0x1370;
-            mUnk_3558.StartLoadMenu(1, mUnk_5918, 0, 0x6000, 0, 1, 0);
-            u16 b = gSaveData.GetSaveValue_inline()->mChapter;
-            if (b == 0x21) {
-                mUnk_3558.SetButtonVisible(1, 0, 1);
-                mUnk_3558.SetButtonVisible(1, 1, 1);
-                mUnk_3558.SetButtonVisible(1, 2, 1);
-                mUnk_3558.SetButtonVisible(1, 3, 1);
-                mUnk_3558.SetButtonVisible(1, 4, 1);
-                mUnk_3558.SetButtonAnimation(1, 0, 2);
+            s32 clearedBits = 1;
+            mMenuFileId = 0x1370;
+            mMenuManager.StartLoadMenu(1, mMenuFileId, 0, 0x6000, 0, 1, 0);
+            u16 chapter = gSaveData.GetSaveValue_inline()->mChapter;
+            if (chapter == 0x21) {
+                mMenuManager.SetButtonVisible(1, 0, 1);
+                mMenuManager.SetButtonVisible(1, 1, 1);
+                mMenuManager.SetButtonVisible(1, 2, 1);
+                mMenuManager.SetButtonVisible(1, 3, 1);
+                mMenuManager.SetButtonVisible(1, 4, 1);
+                mMenuManager.SetButtonAnimation(1, 0, 2);
                 if (gSaveData.GetChapterValue(1) == 1) {
-                    mUnk_3558.SetButtonAnimation(1, 1, 2);
-                    a |= 2;
+                    mMenuManager.SetButtonAnimation(1, 1, 2);
+                    clearedBits |= 2;
                 }
                 if (gSaveData.GetChapterValue(2) == 1) {
-                    mUnk_3558.SetButtonAnimation(1, 2, 2);
-                    a |= 4;
+                    mMenuManager.SetButtonAnimation(1, 2, 2);
+                    clearedBits |= 4;
                 }
                 if (gSaveData.GetChapterValue(4) == 1) {
-                    mUnk_3558.SetButtonAnimation(1, 3, 2);
-                    a |= 8;
+                    mMenuManager.SetButtonAnimation(1, 3, 2);
+                    clearedBits |= 8;
                 }
                 if (gSaveData.GetChapterValue(5) == 5) {
-                    mUnk_3558.SetButtonAnimation(1, 4, 2);
-                    a |= 0x10;
+                    mMenuManager.SetButtonAnimation(1, 4, 2);
+                    clearedBits |= 0x10;
                 }
-                if ((a & 0x1f) == 0x1f) {
-                    mUnk_3558.SetButtonAnimation(1, 5, 6);
-                } else if ((a & 0xf) == 0xf) {
-                    mUnk_3558.SetButtonAnimation(1, 5, 5);
-                } else if ((a & 7) == 7) {
-                    mUnk_3558.SetButtonAnimation(1, 5, 4);
-                } else if ((a & 3) == 3) {
-                    mUnk_3558.SetButtonAnimation(1, 5, 3);
+                if ((clearedBits & 0x1f) == 0x1f) {
+                    mMenuManager.SetButtonAnimation(1, 5, 6);
+                } else if ((clearedBits & 0xf) == 0xf) {
+                    mMenuManager.SetButtonAnimation(1, 5, 5);
+                } else if ((clearedBits & 7) == 7) {
+                    mMenuManager.SetButtonAnimation(1, 5, 4);
+                } else if ((clearedBits & 3) == 3) {
+                    mMenuManager.SetButtonAnimation(1, 5, 3);
                 } else {
-                    mUnk_3558.SetButtonVisible(1, 5, 0);
+                    mMenuManager.SetButtonVisible(1, 5, 0);
                 }
-            } else if (b > 0x21) {
-                mUnk_3558.SetButtonAnimation(1, 0, 2);
-                mUnk_3558.SetButtonAnimation(1, 1, 2);
-                mUnk_3558.SetButtonAnimation(1, 2, 2);
-                mUnk_3558.SetButtonAnimation(1, 3, 2);
-                mUnk_3558.SetButtonAnimation(1, 4, 2);
-                mUnk_3558.SetButtonAnimation(1, 5, 6);
+            } else if (chapter > 0x21) {
+                mMenuManager.SetButtonAnimation(1, 0, 2);
+                mMenuManager.SetButtonAnimation(1, 1, 2);
+                mMenuManager.SetButtonAnimation(1, 2, 2);
+                mMenuManager.SetButtonAnimation(1, 3, 2);
+                mMenuManager.SetButtonAnimation(1, 4, 2);
+                mMenuManager.SetButtonAnimation(1, 5, 6);
             }
             break;
         }
     }
 }
 
-void CSignScene::func_ov007_020d238c(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {
-    mUnk_58e0.Init(a1, a2, a3, a4, a5, a6, a7, a8);
-    mUnk_58e0.Queue();
+void CSignScene::QueueScreenCopy(s32 screen, s32 bgNumber, s32 srcX, u16 srcY, u16 width, u16 height, u16 destX,
+                                 u16 destY) {
+    mScreenCopy.Init(screen, bgNumber, srcX, srcY, width, height, destX, destY);
+    mScreenCopy.Queue();
 }
