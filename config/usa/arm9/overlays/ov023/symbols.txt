@@ -331,16 +331,16 @@ __sinit_code_020d789c.cpp kind:function(arm,size=0x5c) addr:0x020d8af0 local
 .p__sinit_code_020d4068.cpp kind:data(word) addr:0x020d8b64 local
 .p__sinit_code_020d789c.cpp kind:data(word) addr:0x020d8b68 local
 _ZTI11CWaterScene kind:data(any) addr:0x020d8b80 weak
-__FUNCTION__$5742 kind:data(byte[13]) addr:0x020d8b8c local
+__FUNCTION__$5728 kind:data(byte[13]) addr:0x020d8b8c local
 _ZTS11CWaterScene kind:data(byte[14]) addr:0x020d8b9c weak
-__FUNCTION__$5750 kind:data(any) addr:0x020d8bac local
+__FUNCTION__$5736 kind:data(any) addr:0x020d8bac local
 _ZTV11CWaterScene kind:data(any) addr:0x020d8bbc
-@5861 kind:data(byte[15]) addr:0x020d8bfc local
+@5847 kind:data(byte[15]) addr:0x020d8bfc local
 _ZTI13CWaterContext kind:data(any) addr:0x020d8c0c weak
 _ZTV13CWaterContext kind:data(any) addr:0x020d8c14
 _ZTS13CWaterContext kind:data(any) addr:0x020d8c24 weak
-@5827 kind:data(byte[6]) addr:0x020d8c34 local
-@5832 kind:data(byte[9]) addr:0x020d8c3c local
+@5813 kind:data(byte[6]) addr:0x020d8c34 local
+@5818 kind:data(byte[9]) addr:0x020d8c3c local
 _ZTI17CWaterColorFilter kind:data(any) addr:0x020d8c48 weak
 _ZTS17CWaterColorFilter kind:data(any) addr:0x020d8c54 weak
 _ZTV17CWaterColorFilter kind:data(any) addr:0x020d8c68
@@ -350,7 +350,7 @@ _ZTI17CWaterNormalState kind:data(any) addr:0x020d8e0c weak
 _ZTS11CWaterState kind:data(byte[14]) addr:0x020d8e18 weak
 _ZTS17CWaterNormalState kind:data(any) addr:0x020d8e28 weak
 _ZTV17CWaterNormalState kind:data(any) addr:0x020d8e3c
-@8150 kind:data(byte[5]) addr:0x020d8e58 local
+@8136 kind:data(byte[5]) addr:0x020d8e58 local
 _ZTI16CWaterEventState kind:data(any) addr:0x020d8e60 weak
 _ZTS16CWaterEventState kind:data(byte[19]) addr:0x020d8e6c weak
 _ZTV16CWaterEventState kind:data(any) addr:0x020d8e80
@@ -401,18 +401,18 @@ _ZTI14CWaterObjTitle kind:data(any) addr:0x020d93c4 weak
 _ZTS14CWaterObjTitle kind:data(byte[17]) addr:0x020d93d0 weak
 _ZTV14CWaterObjTitle kind:data(byte[96]) addr:0x020d93e4
 gCurrentWaterContext kind:bss addr:0x020d9460
-@5603 kind:bss addr:0x020d9464 local
+@5589 kind:bss addr:0x020d9464 local
 gWaterContextObject kind:bss(size=0x1b24) addr:0x020d9470
 gWaterNormalState kind:bss(size=0x38) addr:0x020daf94
 gWaterEventState kind:bss addr:0x020dafcc
-@7560 kind:bss(size=0xc) addr:0x020dafd0 local
-@7520 kind:bss addr:0x020dafdc local
+@7546 kind:bss(size=0xc) addr:0x020dafd0 local
+@7506 kind:bss addr:0x020dafdc local
 gWaterInfoState kind:bss(size=0x27c) addr:0x020dafe8
-@7565 kind:bss addr:0x020db264 local
+@7551 kind:bss addr:0x020db264 local
 gWaterGameOverState kind:bss(size=0x58) addr:0x020db270
-@7808 kind:bss addr:0x020db2c8 local
+@7794 kind:bss addr:0x020db2c8 local
 gWaterEnemyObjectManage kind:bss(size=0x18) addr:0x020db2d4
-@4117 kind:bss addr:0x020db2ec local
+@4103 kind:bss addr:0x020db2ec local
 gWaterShotObjectManage kind:bss(size=0x17c) addr:0x020db2f8
-@7549 kind:bss addr:0x020db474 local
+@7535 kind:bss addr:0x020db474 local
 gWaterEnvEffectManage kind:bss(size=0x1c) addr:0x020db480

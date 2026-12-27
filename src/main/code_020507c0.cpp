@@ -329,13 +329,13 @@ void CActorEffect::UpdateMotion(s32 elapsedFrames) {
             break;
         }
         case EFFECT_MOTION_ORBIT:
-            if (self->mOrbitRadius != self->mMotionParams.mOrbitGrow.mRadiusLimit) {
-                self->mOrbitRadius += self->mMotionParams.mOrbitGrow.mRadiusPerCall;
-                if (self->mOrbitRadius >= self->mMotionParams.mOrbitGrow.mRadiusLimit) {
-                    self->mOrbitRadius = self->mMotionParams.mOrbitGrow.mRadiusLimit;
+            if (self->mOrbitRadius != self->mMotionParams.mOrbit.mRadiusLimit) {
+                self->mOrbitRadius += self->mMotionParams.mOrbit.mRadiusPerCall;
+                if (self->mOrbitRadius >= self->mMotionParams.mOrbit.mRadiusLimit) {
+                    self->mOrbitRadius = self->mMotionParams.mOrbit.mRadiusLimit;
                 }
                 s32 radius = self->mOrbitRadius;
-                s32 radiusY = FX_Mul(radius, self->mMotionParams.mOrbitGrow.mRadiusYScale);
+                s32 radiusY = FX_Mul(radius, self->mMotionParams.mOrbit.mRadiusYScale);
                 self->mMover.mRadiusX = radius;
                 self->mMover.mRadiusY = radiusY;
             }
@@ -358,7 +358,7 @@ void CActorEffect::UpdateMotion(s32 elapsedFrames) {
             case EFFECT_MOTION_NONE:
                 break;
             case EFFECT_MOTION_JUMP: {
-                struct EffectJumpAngleView *jump = &self->mMotionParams.mJumpAngle;
+                EffectJumpParams *jump = &self->mMotionParams.mJump;
                 if (!IsHeightMotionActive(self)) {
                     self->mMover.StartAngleMove(jump->mAngle, 0);
                 }
@@ -693,9 +693,9 @@ void CActorEffect::StartMotion() {
             break;
         }
         case EFFECT_MOTION_FALL: {
-            EffectAngleParams *fallParams = &mMotionParams.mAngle;
-            s32 fallHeight = fallParams->mSpeed;
-            s32 fallSum = (fallParams->mAngle + 1) * fallParams->mAngle / 2;
+            EffectFallParams *fallParams = &mMotionParams.mFall;
+            s32 fallHeight = fallParams->mHeight;
+            s32 fallSum = (fallParams->mFrameCount + 1) * fallParams->mFrameCount / 2;
             mHeightMotion.StartAccelerated(fallHeight, 0, 0, ((s64) fallHeight << 12) / (fallSum << 12));
             break;
         }
@@ -711,7 +711,7 @@ void CActorEffect::StartMotion() {
             break;
         }
         case EFFECT_MOTION_RAY:
-            mMotionAngle = mMotionParams.mRayStart.mAngle;
+            mMotionAngle = mMotionParams.mRay.mAngle;
             mDrawImp.mScaleX = 0;
             mDrawImp.mScaleY = 0x1000;
             SetFacingAngle(mMotionAngle);

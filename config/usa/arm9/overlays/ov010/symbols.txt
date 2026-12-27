@@ -11,7 +11,7 @@ _ZN9CMapScene17UpdateAfterVBlankEv kind:function(arm,size=0x10) addr:0x020d12c4
 _ZN9CMapScene17UpdateAreaButtonsEv kind:function(arm,size=0x7b4) addr:0x020d12d4
 _ZTS9CMapScene kind:data(byte[11]) addr:0x020d1aa0 weak
 _ZTI9CMapScene kind:data(any) addr:0x020d1aac weak
-__FUNCTION__$5360 kind:data(byte[13]) addr:0x020d1ab8 local
+__FUNCTION__$5346 kind:data(byte[13]) addr:0x020d1ab8 local
 _ZTV9CMapScene kind:data(any) addr:0x020d1ac8
 gMapMarkerPositions kind:data(any) addr:0x020d1b08
-@5825 kind:data(byte[13]) addr:0x020d1cf8 local
+@5811 kind:data(byte[13]) addr:0x020d1cf8 local

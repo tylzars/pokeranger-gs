@@ -1097,7 +1097,7 @@ void CPokemonSkill::SetEffectParams(CActorEffectPokemonSkill *effect) {
     flags = mLaunchFlags;
     flipY = flags & SKILL_LAUNCH_FLIP_Y;
     SetBits0c(&effect->mFlags, flags & SKILL_LAUNCH_FLIP_X, flipY);
-    effect->SetMotionParams(&mUnk_24);
+    effect->SetMotionParams(&mMotionParams);
     effect->SetSpeedChangeParams(&mSpeedChangePerCall);
     effect->SetScaleAnimParams(&pad_4d[3]);
     effect->mAnglePerCall = mAnglePerCall;
@@ -1187,8 +1187,8 @@ void CPokemonSkill::LaunchEffectAtAngle(u16 angle) {
     rotates = skillData->mRotationKind == SKILL_ROTATION_TO_MOTION;
     speed = skillData->mSpeed;
     mMotionKind = EFFECT_MOTION_ANGLE;
-    mUnk_24 = speed;
-    mUnk_28h = angle;
+    mMotionParams.mAngle.mSpeed = speed;
+    mMotionParams.mAngle.mAngle = angle;
     mIsRotatedToMotion = rotates;
     SetEffectParams((CActorEffectPokemonSkill *) ((u8 *) effects + offset));
     dataAgain = mSkillData;
@@ -1200,9 +1200,9 @@ void CPokemonSkill::LaunchEffectAtAngle(u16 angle) {
 
 static inline void SetMoveState(CPokemonSkill *skill, s32 anim, struct Vec2 from, struct Vec2 to, BOOL loop) {
     skill->mMotionKind = EFFECT_MOTION_GOAL;
-    skill->mUnk_24 = anim;
-    *(struct Vec2 *) &skill->mUnk_28 = to;
-    skill->mUnk_30h[0] = FX_Atan2Idx(to.mY - from.mY, to.mX - from.mX);
+    skill->mMotionParams.mGoal.mSpeed = anim;
+    skill->mMotionParams.mGoal.mGoal = to;
+    skill->mMotionParams.mGoal.mAngle = FX_Atan2Idx(to.mY - from.mY, to.mX - from.mX);
     skill->mIsRotatedToMotion = loop;
 }
 
@@ -1238,8 +1238,8 @@ void CPokemonSkill::LaunchEffectAtTarget(s32 angle) {
 
 inline void CPokemonSkill::SetAngleMotionUnrotated(s32 speed, u16 angle) {
     mMotionKind = EFFECT_MOTION_ANGLE;
-    mUnk_24 = speed;
-    mUnk_28h = angle;
+    mMotionParams.mAngle.mSpeed = speed;
+    mMotionParams.mAngle.mAngle = angle;
     mIsRotatedToMotion = FALSE;
 }
 void CPokemonSkill::LaunchEffectFromFacing(s32 angleDegrees) {
@@ -1285,10 +1285,10 @@ void CPokemonSkill::LaunchJumpingEffectEx(s32 angleDegrees, s32 speed, s32 jumpH
     GetJumpLaunchPoint(&pos);
     actor->SetPositionXY(pos.mX, pos.mY);
     mMotionKind = EFFECT_MOTION_JUMP;
-    mUnk_24 = speed;
-    mUnk_2ch[0] = angle;
-    mUnk_28 = jumpHeight;
-    mUnk_2ch[1] = jumpFrames;
+    mMotionParams.mJump.mSpeed = speed;
+    mMotionParams.mJump.mAngle = angle;
+    mMotionParams.mJump.mHeight = jumpHeight;
+    mMotionParams.mJump.mFrameCount = jumpFrames;
     mIsRotatedToMotion = rotates;
     SetEffectParams(actor);
     struct PokemonSkillData *data = mSkillData;
@@ -1310,8 +1310,8 @@ void CPokemonSkill::LaunchEffectAt(struct Vec2 *point) {
     effect = &effects[index];
     effect->SetPositionXY(point->mX, point->mY);
     mMotionKind = EFFECT_MOTION_ANGLE;
-    mUnk_24 = 0;
-    mUnk_28h = 0;
+    mMotionParams.mAngle.mSpeed = 0;
+    mMotionParams.mAngle.mAngle = 0;
     mIsRotatedToMotion = FALSE;
     SetEffectParams(&effects[index]);
     skillData = mSkillData;
@@ -1343,8 +1343,8 @@ void CPokemonSkill::LaunchFallingEffect(struct Vec2 *point, s32 height, s32 fram
     placed = effect;
     placed->SetPositionXY(point->mX, point->mY);
     mMotionKind = EFFECT_MOTION_FALL;
-    mUnk_24 = height;
-    mUnk_28h = frames;
+    mMotionParams.mFall.mHeight = height;
+    mMotionParams.mFall.mFrameCount = frames;
     SetEffectParams(effect);
     skillData = mSkillData;
     launched = effect;
@@ -1364,11 +1364,11 @@ void CPokemonSkill::LaunchDroppingEffect(struct Vec2 *point, s32 offsetX, s32 he
     }
     Vec2 pos = *point;
     mMotionKind = EFFECT_MOTION_DROP;
-    mUnk_24 = pos.mX;
-    mUnk_28 = pos.mY;
-    mUnk_2c = offsetX;
-    mUnk_30 = height;
-    mUnk_34h = frames;
+    mMotionParams.mDrop.mX = pos.mX;
+    mMotionParams.mDrop.mY = pos.mY;
+    mMotionParams.mDrop.mOffsetX = offsetX;
+    mMotionParams.mDrop.mHeight = height;
+    mMotionParams.mDrop.mFrameCount = frames;
     SetEffectParams(actor);
     struct PokemonSkillData *data = mSkillData;
     actor->StartEffect(frames, data->mMainDuration, data->mEndDuration);
@@ -1403,13 +1403,13 @@ PokemonSkillEffectData *CPokemonSkill::LaunchRayEffect(s32 angleDegrees) {
             angle = baseAngle + (u16) ((angleDegrees << 0x10) / 0x168);
             ((CActorEffectPokemonSkill *) (effects + offset))->SetFacingAngle(angle);
             mMotionKind = EFFECT_MOTION_RAY;
-            mUnk_24 = point.mX;
-            mUnk_28 = point.mY;
-            mUnk_2c = 0;
-            mUnk_38 = angle;
-            mUnk_30 = 0x199;
-            mUnk_34 = 0x3800;
-            mUnk_3a = 0;
+            mMotionParams.mRay.mX = point.mX;
+            mMotionParams.mRay.mY = point.mY;
+            mMotionParams.mRay.mSpeed = 0;
+            mMotionParams.mRay.mAngle = angle;
+            mMotionParams.mRay.mScalePerCall = 0x199;
+            mMotionParams.mRay.mScaleLimit = 0x3800;
+            mMotionParams.mRay.mAnglePerCall = 0;
             mIsRotatedToMotion = TRUE;
             break;
         case SKILL_START_AT_ANGLE:
@@ -1417,13 +1417,13 @@ PokemonSkillEffectData *CPokemonSkill::LaunchRayEffect(s32 angleDegrees) {
             otherAngle = baseAngle + (u16) ((angleDegrees << 0x10) / 0x168);
             ((CActorEffectPokemonSkill *) (effects + offset))->SetFacingAngle(otherAngle);
             mMotionKind = EFFECT_MOTION_RAY;
-            mUnk_24 = point.mX;
-            mUnk_28 = point.mY;
-            mUnk_2c = 0;
-            mUnk_38 = otherAngle;
-            mUnk_30 = 0x199;
-            mUnk_34 = 0x3800;
-            mUnk_3a = 0;
+            mMotionParams.mRay.mX = point.mX;
+            mMotionParams.mRay.mY = point.mY;
+            mMotionParams.mRay.mSpeed = 0;
+            mMotionParams.mRay.mAngle = otherAngle;
+            mMotionParams.mRay.mScalePerCall = 0x199;
+            mMotionParams.mRay.mScaleLimit = 0x3800;
+            mMotionParams.mRay.mAnglePerCall = 0;
             mIsRotatedToMotion = TRUE;
             break;
         case SKILL_START_TO_POINT:
@@ -1462,13 +1462,13 @@ s32 CPokemonSkill::LaunchRayEffectEx(s32 angleDegrees, s32 scalePerCall, s32 sca
             u16 angle = base + (u16) ((angleDegrees << 0x10) / 0x168);
             actor->SetFacingAngle(angle);
             mMotionKind = EFFECT_MOTION_RAY;
-            mUnk_24 = pos.mX;
-            mUnk_28 = pos.mY;
-            mUnk_2c = 0;
-            mUnk_38 = angle;
-            mUnk_30 = scalePerCall;
-            mUnk_34 = scaleLimit;
-            mUnk_3a = anglePerCall;
+            mMotionParams.mRay.mX = pos.mX;
+            mMotionParams.mRay.mY = pos.mY;
+            mMotionParams.mRay.mSpeed = 0;
+            mMotionParams.mRay.mAngle = angle;
+            mMotionParams.mRay.mScalePerCall = scalePerCall;
+            mMotionParams.mRay.mScaleLimit = scaleLimit;
+            mMotionParams.mRay.mAnglePerCall = anglePerCall;
             mIsRotatedToMotion = TRUE;
             break;
         }
@@ -1482,13 +1482,13 @@ s32 CPokemonSkill::LaunchRayEffectEx(s32 angleDegrees, s32 scalePerCall, s32 sca
             u16 angle = base + (u16) ((angleDegrees << 0x10) / 0x168);
             actor->SetFacingAngle(angle);
             mMotionKind = EFFECT_MOTION_RAY;
-            mUnk_24 = pos.mX;
-            mUnk_28 = pos.mY;
-            mUnk_2c = 0;
-            mUnk_38 = angle;
-            mUnk_30 = scalePerCall;
-            mUnk_34 = scaleLimit;
-            mUnk_3a = anglePerCall;
+            mMotionParams.mRay.mX = pos.mX;
+            mMotionParams.mRay.mY = pos.mY;
+            mMotionParams.mRay.mSpeed = 0;
+            mMotionParams.mRay.mAngle = angle;
+            mMotionParams.mRay.mScalePerCall = scalePerCall;
+            mMotionParams.mRay.mScaleLimit = scaleLimit;
+            mMotionParams.mRay.mAnglePerCall = anglePerCall;
             mIsRotatedToMotion = TRUE;
             break;
         }
@@ -1528,13 +1528,13 @@ PokemonSkillEffectData *CPokemonSkill::LaunchRayEffectAt(s32 x, s32 y, u16 angle
         case SKILL_START_FACING:
             effects[index].SetFacingAngle(angle);
             self->mMotionKind = EFFECT_MOTION_RAY;
-            self->mUnk_24 = x;
-            self->mUnk_28 = y;
-            self->mUnk_2c = 0;
-            self->mUnk_38 = angle;
-            self->mUnk_30 = scalePerCall;
-            self->mUnk_34 = scaleLimit;
-            self->mUnk_3a = anglePerCall;
+            self->mMotionParams.mRay.mX = x;
+            self->mMotionParams.mRay.mY = y;
+            self->mMotionParams.mRay.mSpeed = 0;
+            self->mMotionParams.mRay.mAngle = angle;
+            self->mMotionParams.mRay.mScalePerCall = scalePerCall;
+            self->mMotionParams.mRay.mScaleLimit = scaleLimit;
+            self->mMotionParams.mRay.mAnglePerCall = anglePerCall;
             self->mIsRotatedToMotion = TRUE;
             break;
         case SKILL_START_TO_POINT:
@@ -1545,13 +1545,13 @@ PokemonSkillEffectData *CPokemonSkill::LaunchRayEffectAt(s32 x, s32 y, u16 angle
         case SKILL_START_AT_ANGLE:
             effects[index].SetFacingAngle(angle);
             self->mMotionKind = EFFECT_MOTION_RAY;
-            self->mUnk_24 = x;
-            self->mUnk_28 = y;
-            self->mUnk_2c = 0;
-            self->mUnk_38 = angle;
-            self->mUnk_30 = scalePerCall;
-            self->mUnk_34 = scaleLimit;
-            self->mUnk_3a = anglePerCall;
+            self->mMotionParams.mRay.mX = x;
+            self->mMotionParams.mRay.mY = y;
+            self->mMotionParams.mRay.mSpeed = 0;
+            self->mMotionParams.mRay.mAngle = angle;
+            self->mMotionParams.mRay.mScalePerCall = scalePerCall;
+            self->mMotionParams.mRay.mScaleLimit = scaleLimit;
+            self->mMotionParams.mRay.mAnglePerCall = anglePerCall;
             self->mIsRotatedToMotion = TRUE;
             break;
     }
@@ -1586,9 +1586,9 @@ void CPokemonSkill::LaunchCurvingEffect(s32 angleDegrees, s16 anglePerCall) {
     BOOL rotates = mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION;
     s32 speed = mSkillData->mSpeed;
     mMotionKind = EFFECT_MOTION_CURVE;
-    mUnk_24 = speed;
-    mUnk_28h = angle;
-    mUnk_2a = anglePerCall;
+    mMotionParams.mCurve.mSpeed = speed;
+    mMotionParams.mCurve.mAngle = angle;
+    mMotionParams.mCurve.mAnglePerCall = anglePerCall;
     mIsRotatedToMotion = rotates;
     SetEffectParams(actor);
     struct PokemonSkillData *data = mSkillData;
@@ -1613,14 +1613,14 @@ void CPokemonSkill::LaunchOrbitEffect(s32 startRadius, s32 radiusLimit, s32 radi
     centerX = center.mX;
     actor->SetPositionXY(center.mX, center.mY);
     self->mMotionKind = EFFECT_MOTION_ORBIT;
-    self->mUnk_24 = centerX;
-    self->mUnk_28 = center.mY;
-    self->mUnk_2c = startRadius;
-    self->mUnk_30 = radiusLimit;
-    self->mUnk_34 = radiusPerCall;
-    self->mUnk_38w = radiusYScale;
-    self->mUnk_3c = angle;
-    self->mUnk_3e = anglePerCall;
+    self->mMotionParams.mOrbit.mX = centerX;
+    self->mMotionParams.mOrbit.mY = center.mY;
+    self->mMotionParams.mOrbit.mRadius = startRadius;
+    self->mMotionParams.mOrbit.mRadiusLimit = radiusLimit;
+    self->mMotionParams.mOrbit.mRadiusPerCall = radiusPerCall;
+    self->mMotionParams.mOrbit.mRadiusYScale = radiusYScale;
+    self->mMotionParams.mOrbit.mAngle = angle;
+    self->mMotionParams.mOrbit.mAnglePerCall = anglePerCall;
     SetEffectParams(actor);
     skillData = self->mSkillData;
     actor->StartEffect(skillData->mStartDuration, skillData->mMainDuration, skillData->mEndDuration);
@@ -1631,11 +1631,11 @@ void CPokemonSkill::LaunchOrbitEffect(s32 startRadius, s32 radiusLimit, s32 radi
 inline void CPokemonSkill::SetWaveMotion(s32 speed, s32 amplitude, s32 amplitudePerCall, u16 angle,
                                          u16 waveAnglePerCall, BOOL isRotatedToMotion) {
     mMotionKind = EFFECT_MOTION_WAVE;
-    mUnk_24 = speed;
-    mUnk_28 = amplitude;
-    mUnk_2c = amplitudePerCall;
-    mUnk_30h[0] = angle;
-    mUnk_30h[1] = waveAnglePerCall;
+    mMotionParams.mWave.mSpeed = speed;
+    mMotionParams.mWave.mAmplitude = amplitude;
+    mMotionParams.mWave.mAmplitudePerCall = amplitudePerCall;
+    mMotionParams.mWave.mAngle = angle;
+    mMotionParams.mWave.mWaveAnglePerCall = waveAnglePerCall;
     mIsRotatedToMotion = isRotatedToMotion;
 }
 void CPokemonSkill::LaunchWavingEffect(s32 angleDegrees, s32 amplitude, s32 amplitudePerCall, u16 waveAnglePerCall) {

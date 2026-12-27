@@ -100,26 +100,26 @@ public:
 
     void SetAngleMotion(s32 speed, u16 angle, s32 isRotatedToMotion) {
         mMotionKind = EFFECT_MOTION_ANGLE;
-        mUnk_24 = speed;
-        mUnk_28h = angle;
+        mMotionParams.mAngle.mSpeed = speed;
+        mMotionParams.mAngle.mAngle = angle;
         mIsRotatedToMotion = isRotatedToMotion;
     }
 
     void SetGoalMotion(s32 speed, struct Vec2 start, struct Vec2 goal, s32 isRotatedToMotion) {
         mMotionKind = EFFECT_MOTION_GOAL;
-        mUnk_24 = speed;
-        *(struct Vec2 *) &mUnk_28 = goal;
-        mUnk_30h[0] = FX_Atan2Idx(goal.mY - start.mY, goal.mX - start.mX);
+        mMotionParams.mGoal.mSpeed = speed;
+        mMotionParams.mGoal.mGoal = goal;
+        mMotionParams.mGoal.mAngle = FX_Atan2Idx(goal.mY - start.mY, goal.mX - start.mX);
         mIsRotatedToMotion = isRotatedToMotion;
     }
 
     void SetDropMotion(struct Vec2 a1, s32 a2, s32 a3, s32 a4) {
         mMotionKind = EFFECT_MOTION_DROP;
-        mUnk_24 = a1.mX;
-        mUnk_28 = a1.mY;
-        mUnk_2c = a2;
-        mUnk_30 = a3;
-        mUnk_34h = a4;
+        mMotionParams.mDrop.mX = a1.mX;
+        mMotionParams.mDrop.mY = a1.mY;
+        mMotionParams.mDrop.mOffsetX = a2;
+        mMotionParams.mDrop.mHeight = a3;
+        mMotionParams.mDrop.mFrameCount = a4;
     }
 
     virtual ~CPokemonSkill();
@@ -191,36 +191,7 @@ public:
     /* 01a */ u8 pad_1a[0x2];
     /* 01c */ s32 mUnk_1c;
     /* 020 */ s32 mShadowScalePerPixel;
-    /* 024 */ s32 mUnk_24;
-    union {
-        /* 028 */ s32 mUnk_28;
-        /* 028 */ u16 mUnk_28h;
-        struct {
-            /* 028 */ u8 pad_28[0x2];
-            /* 02a */ u16 mUnk_2a;
-        };
-    };
-    union {
-        /* 02c */ s32 mUnk_2c;
-        /* 02c */ u16 mUnk_2ch[2];
-    };
-    union {
-        /* 030 */ s32 mUnk_30;
-        /* 030 */ u16 mUnk_30h[2];
-    };
-    union {
-        /* 034 */ s32 mUnk_34;
-        /* 034 */ u16 mUnk_34h;
-    };
-    union {
-        /* 038 */ s32 mUnk_38w;
-        struct {
-            /* 038 */ u16 mUnk_38;
-            /* 03a */ u16 mUnk_3a;
-        };
-    };
-    /* 03c */ u16 mUnk_3c;
-    /* 03e */ u16 mUnk_3e;
+    /* 024 */ EffectMotionParams mMotionParams;
     /* 040 */ u16 mIsRotatedToMotion;
     /* 042 */ u16 mMotionKind;
     /* 044 */ s32 mSpeedChangePerCall;

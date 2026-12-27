@@ -236,40 +236,25 @@ struct EffectJumpParams {
     /* a */ u16 mFrameCount;
 };
 
-struct EffectRayStartParams {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u16 mAngle;
-};
-
 struct EffectOrbitParams {
     /* 00 */ s32 mX;
     /* 04 */ s32 mY;
     /* 08 */ s32 mRadius;
-    /* 0c */ u8 pad_0c[0x8];
+    /* 0c */ s32 mRadiusLimit;
+    /* 10 */ s32 mRadiusPerCall;
     /* 14 */ s32 mRadiusYScale;
     /* 18 */ u16 mAngle;
     /* 1a */ s16 mAnglePerCall;
 };
 
-struct EffectJumpAngleView {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u16 mAngle;
-};
-
 struct EffectRayParams {
-    /* 00 */ u8 pad_00[0x8];
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
     /* 08 */ s32 mSpeed;
     /* 0c */ s32 mScalePerCall;
     /* 10 */ s32 mScaleLimit;
     /* 14 */ u16 mAngle;
     /* 16 */ u16 mAnglePerCall;
-};
-
-struct EffectOrbitGrowParams {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mRadiusLimit;
-    /* 10 */ s32 mRadiusPerCall;
-    /* 14 */ s32 mRadiusYScale;
 };
 
 struct EffectWaveParams {
@@ -278,6 +263,11 @@ struct EffectWaveParams {
     /* 08 */ s32 mAmplitudePerCall;
     /* 0c */ u16 mAngle;
     /* 0e */ u16 mWaveAnglePerCall;
+};
+
+struct EffectFallParams {
+    /* 0 */ s32 mHeight;
+    /* 4 */ u16 mFrameCount;
 };
 
 struct EffectDropParams {
@@ -328,13 +318,11 @@ union EffectMotionParams {
     EffectAngleParams mAngle;
     EffectGoalParams mGoal;
     EffectJumpParams mJump;
+    EffectFallParams mFall;
     EffectDropParams mDrop;
-    EffectRayStartParams mRayStart;
     EffectOrbitParams mOrbit;
     EffectCurveParams mCurve;
-    struct EffectJumpAngleView mJumpAngle;
     struct EffectRayParams mRay;
-    struct EffectOrbitGrowParams mOrbitGrow;
     struct EffectWaveParams mWave;
 };
 
