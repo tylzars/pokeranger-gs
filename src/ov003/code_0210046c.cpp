@@ -296,7 +296,7 @@ extern CSkyEnemyObjectManage data_ov003_021263fc;
 extern CSkyShotObjectManage data_ov003_02126420;
 extern Unkov003_0211617c data_ov003_0212653c;
 
-void CSkyContext::func_v0(s32 a1) {
+void CSkyContext::func_v0(CScene *a1) {
     CSkyEnvEffectManage *v1 __attribute__((aligned(4)));
     CSkyEnemyObjectManage *v2;
     CSkyShotObjectManage *v3;
@@ -501,7 +501,7 @@ void CSkyContext::func_v4() {
 
 const s32 data_ov003_02119788[2] = {0x18dd, 0x252c};
 const s32 data_ov003_02119790[2] = {0x100011b, 0x18d7};
-void CSkyContext::InitBase(s32 a1) {
+void CSkyContext::InitBase(CScene *a1) {
     func_02057a94(0);
     data_020bd2c4.func_020567d0();
     mUnk_23b0 = new CSkyCaptureContext();

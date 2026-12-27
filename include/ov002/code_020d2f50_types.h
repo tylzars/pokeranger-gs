@@ -16,5 +16,5 @@ public:
 
 class IFieldSystemEventListener {
 public:
-    virtual void func_v0(s32 a1, s32 a2) = 0;
+    virtual void func_v0(s32 a1, void *a2) = 0;
 };

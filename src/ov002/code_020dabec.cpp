@@ -139,7 +139,7 @@ void func_ov002_020dabcc(IFieldSystemEventListener **a0, s32 a1, void *a2) {
     if (!v1) {
         return;
     }
-    v1->func_v0(a1, (s32) a2);
+    v1->func_v0(a1, a2);
 }
 
 CFieldColorFilter::CFieldColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {

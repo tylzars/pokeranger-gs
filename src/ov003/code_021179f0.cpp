@@ -163,7 +163,7 @@ void CSkyGameScene::LoadResource() {
 
 void CSkyGameScene::func_ov003_02117cb4() {
     mUnk_14->mUnk_2250 = 1;
-    mUnk_14->func_v0((s32) this);
+    mUnk_14->func_v0(this);
     mUnk_10->func_v0((CStaffrollContext *) mUnk_14);
     mUnk_14->mUnk_e44 = 5;
 }

@@ -104,7 +104,7 @@ void CStaffrollScene::LoadResource() {
 
 void CStaffrollScene::func_ov003_02118914() {
     mUnk_14->mUnk_2250 = 2;
-    mUnk_14->func_v0((s32) this);
+    mUnk_14->func_v0(this);
     mUnk_10->func_v0(mUnk_14);
     mUnk_14->mUnk_e44 = 5;
 }

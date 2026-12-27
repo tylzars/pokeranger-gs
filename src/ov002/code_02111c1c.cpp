@@ -281,7 +281,7 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
     return v2;
 }
 
-void CCommuFieldTargetClearState::func_v0(s32 a1, s32 a2) {
+void CCommuFieldTargetClearState::func_v0(s32 a1, void *a2) {
     CActor *v1;
     s32 v2;
     CActor *v3;

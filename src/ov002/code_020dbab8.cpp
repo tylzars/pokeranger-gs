@@ -711,7 +711,7 @@ void CFieldTargetClearState::func_ov002_020dd0b8(CFieldContext *a1) {
     a1->mUnk_1ea4.func_0200e978();
 }
 
-void CFieldTargetClearState::func_v0(s32 a1, s32 a2) {
+void CFieldTargetClearState::func_v0(s32 a1, void *a2) {
     BOOL v4;
     s32 v9;
     struct Unk0205f2b4 *v2;
@@ -794,7 +794,7 @@ void CFieldTargetClearState::func_v0(s32 a1, s32 a2) {
             }
             break;
         case 3:
-            if (mUnk_4c != 1 || a2 != (s32) &mUnk_7b0) {
+            if (mUnk_4c != 1 || a2 != &mUnk_7b0) {
                 return;
             }
             if (mUnk_54 == 1) {

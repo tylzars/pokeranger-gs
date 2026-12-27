@@ -107,7 +107,7 @@ void CStaffrollContext::func_v4() {
 
 extern u8 data_ov003_0211dd6c[];
 
-void CStaffrollContext::InitBase(s32 a1) {
+void CStaffrollContext::InitBase(CScene *a1) {
     s32 v1;
     CActorDataManage *v3;
     u32 v4;

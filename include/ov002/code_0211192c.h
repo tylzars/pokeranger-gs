@@ -68,7 +68,7 @@ public:
     virtual void func_v2(CFieldContext *a1, s32 a2);
     virtual void func_v3();
     virtual void func_v4(CFieldContext *a1);
-    virtual void func_v0(s32 a1, s32 a2);
+    virtual void func_v0(s32 a1, void *a2);
     virtual ~CCommuFieldTargetClearState() {}
     void func_ov002_021120e0();
     s32 func_ov002_021124b0();

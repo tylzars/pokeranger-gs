@@ -94,7 +94,7 @@ public:
     CSkyContext() : mUnk_e40(0), mUnk_e44(0), mUnk_e48(0x4bd), mUnk_e4c(-1), mUnk_e50(-1), mUnk_2274(0), mUnk_23b0(0) {}
     ~CSkyContext();
     void func_ov003_02101a88();
-    virtual void func_v0(s32 a1);
+    virtual void func_v0(class CScene *a1);
     virtual void func_v1(s32 a1);
     virtual void func_v2();
     virtual void func_v3();
@@ -102,7 +102,7 @@ public:
     virtual void func_v5();
     virtual class CSkyState *func_v6(s32 a1);
     virtual void func_v7();
-    virtual void InitBase(s32 a1);
+    virtual void InitBase(class CScene *a1);
     void func_ov003_0210199c(void *a1);
     void func_ov003_021019cc();
     void func_ov003_02101b48(s32 a1);
@@ -165,7 +165,7 @@ public:
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v7();
-    virtual void InitBase(s32 a1);
+    virtual void InitBase(class CScene *a1);
     void func_ov003_02101c74();
     void func_ov003_02101ce0();
     struct Unk02009064 *func_ov003_021019e8(s32 a1);
