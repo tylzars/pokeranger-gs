@@ -70,12 +70,12 @@ Unk020c20cc data_ov002_02125d3c[78] = {
 
 s32 func_ov002_0211ccb8(struct Unkov002_0211ccb8 *a0) {
     CFieldContext *v1;
-    u8 *v2;
+    const char *v2;
 
     v1 = data_ov002_021260e0;
     v2 = a0->mUnk_00;
     if (v1 != 0) {
-        v1->func_ov002_020d8568((char *) v2, 1, 0);
+        v1->func_ov002_020d8568(v2, 1, 0);
         v1->mUnk_1f18 = 7;
         v1->mUnk_1f1c = 0;
         v1->mUnk_21b4 = a0->mUnk_04;
@@ -85,12 +85,12 @@ s32 func_ov002_0211ccb8(struct Unkov002_0211ccb8 *a0) {
 
 s32 func_ov002_0211cd10(struct Unkov002_0211ccb8 *a0) {
     CFieldContext *v1;
-    u8 *v2;
+    const char *v2;
 
     v1 = data_ov002_021260e0;
     v2 = a0->mUnk_00;
     if (v1 != 0) {
-        v1->func_ov002_020d8568((char *) v2, 0, 0);
+        v1->func_ov002_020d8568(v2, 0, 0);
         v1->mUnk_1f18 = 7;
         v1->mUnk_1f1c = 0;
         v1->mUnk_21b4 = a0->mUnk_04;

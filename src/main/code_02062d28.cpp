@@ -333,7 +333,7 @@ void CTutorialManage::func_02063814(s32 a1) {
     func_020639d0();
 }
 
-s32 CTutorialManage::func_02063894(const void *a1) {
+s32 CTutorialManage::func_02063894(const char *a1) {
     s32 v1;
     s32 v2;
 
@@ -351,7 +351,7 @@ s32 CTutorialManage::func_02063894(const void *a1) {
     return v2;
 }
 
-void CTutorialManage::func_0206394c(const void *a1) {
+void CTutorialManage::func_0206394c(const char *a1) {
     mUnk_474.func_02065940(mUnk_498, 0x80);
     mUnk_474.Reset();
     mUnk_474.RunNamedFunction(mUnk_45c.func_02021700(), a1, 0);

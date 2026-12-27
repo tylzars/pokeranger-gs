@@ -27,7 +27,7 @@ struct Unk020bd508 {
 };
 
 struct Unkov002_0211ccb8 {
-    /* 0 */ u8 *mUnk_00;
+    /* 0 */ const char *mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
 

@@ -1874,7 +1874,7 @@ void *CFieldContext::func_v14(s32 a1) {
     return 0;
 }
 
-s32 CFieldContext::func_ov002_020d8568(char *a1, BOOL a2, s32 a3) {
+s32 CFieldContext::func_ov002_020d8568(const char *a1, BOOL a2, s32 a3) {
     func_ov002_020d85bc();
     MI_CpuCopy8(a1, mUnk_218c, GetStringLength(a1));
     mUnk_21ac = a2;

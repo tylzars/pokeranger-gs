@@ -850,7 +850,7 @@ public:
     s8 *func_ov002_020d85b0();
     void func_ov002_020d85bc();
     void func_ov002_020d85e8(s32 a);
-    s32 func_ov002_020d8568(char *a, BOOL b, s32 c);
+    s32 func_ov002_020d8568(const char *a, BOOL b, s32 c);
     void func_ov002_020d8744();
     void func_ov002_020d5b44();
     s32 func_ov002_020d9e58(struct Unk020031ac a1);
