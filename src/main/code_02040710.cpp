@@ -17,159 +17,160 @@
 #include "main/code_0200d218.h"
 #include "unk_virtuals.h"
 
-s32 CMapPlacementDataLayerWallAttribute::func_v3(u8 *a1) {
-    CMapPlacementDataLayerWallAttribute *a0 = this;
-    s32 v2;
-    s32 v4;
-    s32 sp10;
-    s32 spc;
-    s32 sp8;
-    s32 sp4;
-    s16 sp0;
+BOOL CMapPlacementDataLayerWallAttribute::LoadData(u8 *data) {
+    CMapPlacementDataLayerWallAttribute *layer = this;
+    s32 i;
+    s32 tileValue;
+    s32 tileSize;
+    s32 tileCount;
+    s32 width;
+    s32 height;
+    s16 tile;
 
-    MI_CpuCopy8(a1, &sp10, 4);
-    MI_CpuCopy8(a1 + 4, &spc, 4);
-    MI_CpuCopy8(a1 + 8, &sp8, 4);
-    MI_CpuCopy8(a1 + 0xc, &sp4, 4);
-    a1 += 0x10;
-    a0->mUnk_04 = spc;
-    a0->mUnk_08 = sp8;
-    a0->mUnk_0c = sp4;
-    a0->mUnk_10 = sp10;
-    a0->mUnk_14 = new u16[spc];
-    v2 = 0;
-    if (spc > 0) {
+    MI_CpuCopy8(data, &tileSize, 4);
+    MI_CpuCopy8(data + 4, &tileCount, 4);
+    MI_CpuCopy8(data + 8, &width, 4);
+    MI_CpuCopy8(data + 0xc, &height, 4);
+    data += 0x10;
+    layer->mEntryCount = tileCount;
+    layer->mWidth = width;
+    layer->mHeight = height;
+    layer->mTileSize = tileSize;
+    layer->mTiles = new u16[tileCount];
+    i = 0;
+    if (tileCount > 0) {
         do {
-            MI_CpuCopy8(a1, (&sp0), 2);
-            v4 = sp0;
-            a1 += 2;
-            if (v4 < 0 || v4 >= 0x42) {
-                sp0 = 0;
+            MI_CpuCopy8(data, (&tile), 2);
+            tileValue = tile;
+            data += 2;
+            if (tileValue < 0 || tileValue >= 0x42) {
+                tile = 0;
             }
-            a0->mUnk_14[v2] = sp0;
-            v2++;
-        } while (v2 < spc);
+            layer->mTiles[i] = tile;
+            i++;
+        } while (i < tileCount);
     }
-    return 1;
+    return TRUE;
 }
 
-void CMapPlacementDataLayerWallAttribute::func_v4() {
-    if (mUnk_14 != 0) {
-        delete[] mUnk_14;
-        mUnk_14 = 0;
+void CMapPlacementDataLayerWallAttribute::Release() {
+    if (mTiles != NULL) {
+        delete[] mTiles;
+        mTiles = NULL;
     }
-    mUnk_04 = 0;
+    mEntryCount = 0;
 }
 
-s32 CMapPlacementDataLayerWallAttribute::func_02040834(s32 a1) {
-    if (a1 >= 0 && a1 < mUnk_04) {
-        return mUnk_14[a1];
-    }
-    return -1;
-}
-
-s32 CMapPlacementDataLayerWallAttribute::func_02040860(struct Unk020031ac *a1, struct UnkS16x2 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    if (a2 && (v1 = a1->mUnk_00) >= 0) {
-        v2 = mUnk_10;
-        if (v1 <= mUnk_08 * v2 << 0xc && (v3 = a1->mUnk_04) >= 0 && v3 <= mUnk_0c * v2 << 0xc) {
-            a2->mUnk_00 = (v1 >> 0xc) / v2;
-            a2->mUnk_02 = (a1->mUnk_04 >> 0xc) / mUnk_10;
-            return 1;
-        }
-    }
-    return 0;
-}
-
-s32 CMapPlacementDataLayerWallAttribute::func_020408e0(struct UnkS16x2 *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    v1 = a1->mUnk_00;
-    if (v1 >= 0) {
-        v2 = mUnk_08;
-        if (v1 < v2 && (v3 = a1->mUnk_02) >= 0) {
-            return v1 + v3 * v2;
-        }
+s32 CMapPlacementDataLayerWallAttribute::GetTile(s32 index) {
+    if (index >= 0 && index < mEntryCount) {
+        return mTiles[index];
     }
     return -1;
 }
 
-s32 CMapPlacementDataLayerWallAttribute::func_02040910(struct Unk020031ac *a1) {
-    struct UnkS16x2 b0;
+BOOL CMapPlacementDataLayerWallAttribute::ComputeTilePosition(struct Unk020031ac *position, struct UnkS16x2 *tile) {
+    s32 positionX;
+    s32 tileSize;
+    s32 positionY;
 
-    if (func_02040860(a1, &b0) == 0) {
+    if (tile && (positionX = position->mUnk_00) >= 0) {
+        tileSize = mTileSize;
+        if (positionX <= mWidth * tileSize << 0xc && (positionY = position->mUnk_04) >= 0 &&
+            positionY <= mHeight * tileSize << 0xc) {
+            tile->mUnk_00 = (positionX >> 0xc) / tileSize;
+            tile->mUnk_02 = (position->mUnk_04 >> 0xc) / mTileSize;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+s32 CMapPlacementDataLayerWallAttribute::GetTileIndex(struct UnkS16x2 *tile) {
+    s32 column;
+    s32 width;
+    s32 row;
+
+    column = tile->mUnk_00;
+    if (column >= 0) {
+        width = mWidth;
+        if (column < width && (row = tile->mUnk_02) >= 0) {
+            return column + row * width;
+        }
+    }
+    return -1;
+}
+
+s32 CMapPlacementDataLayerWallAttribute::GetTileIndexAtPosition(struct Unk020031ac *position) {
+    struct UnkS16x2 tile;
+
+    if (ComputeTilePosition(position, &tile) == FALSE) {
         return -1;
     }
-    return func_020408e0(&b0);
+    return GetTileIndex(&tile);
 }
 
-s32 func_02040948(s32 a0) {
-    if (a0 >= 1 && a0 <= 0x19) {
-        return 1;
+BOOL func_02040948(s32 tile) {
+    if (tile >= 1 && tile <= 0x19) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02040964(s32 a0) {
-    if (a0 >= 0x1a && a0 <= 0x32) {
-        return 1;
+BOOL func_02040964(s32 tile) {
+    if (tile >= 0x1a && tile <= 0x32) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02040980(s32 a0) {
-    if (a0 >= 1 && a0 <= 0x32) {
-        return 1;
+BOOL IsSolidTile(s32 tile) {
+    if (tile >= 1 && tile <= 0x32) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0204099c(s32 a0) {
-    if (a0 == 0x3f || func_02040964(a0) != 0) {
-        return 1;
+BOOL func_0204099c(s32 tile) {
+    if (tile == 0x3f || func_02040964(tile) != FALSE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CMapPlacementDataLayerWallAttribute::func_020409c4(Unk020031ac a1, s32 a2, s32 a3) {
-    Unk020031ac sp10;
-    UnkS16x2 spc;
-    UnkS16x2 sp8;
+BOOL CMapPlacementDataLayerWallAttribute::IsSquareBlocked(Unk020031ac position, s32 halfSize, s32 mask) {
+    Unk020031ac corner;
+    UnkS16x2 firstCell;
+    UnkS16x2 cell;
 
-    sp10.mUnk_00 = a1.mUnk_00 - a2;
-    sp10.mUnk_04 = a1.mUnk_04 - a2;
-    if (sp10.mUnk_00 < 0 || ((volatile Unk020031ac *) &a1)->mUnk_00 + a2 > mUnk_08 * mUnk_10 << 0xc ||
-        sp10.mUnk_04 < 0 || ((volatile Unk020031ac *) &a1)->mUnk_04 + a2 > mUnk_0c * mUnk_10 << 0xc) {
-        return 1;
+    corner.mUnk_00 = position.mUnk_00 - halfSize;
+    corner.mUnk_04 = position.mUnk_04 - halfSize;
+    if (corner.mUnk_00 < 0 || ((volatile Unk020031ac *) &position)->mUnk_00 + halfSize > mWidth * mTileSize << 0xc ||
+        corner.mUnk_04 < 0 || ((volatile Unk020031ac *) &position)->mUnk_04 + halfSize > mHeight * mTileSize << 0xc) {
+        return TRUE;
     }
-    s32 w = (sp10.mUnk_00 + (a2 << 1) >> 0xc) / mUnk_10 - (sp10.mUnk_00 >> 0xc) / mUnk_10 + 1;
-    s32 h = (sp10.mUnk_04 + (a2 << 1) >> 0xc) / mUnk_10 - (sp10.mUnk_04 >> 0xc) / mUnk_10 + 1;
-    func_02040860(&sp10, &spc);
-    for (s32 y = 0; y < h; y++) {
-        for (s32 x = 0; x < w; x++) {
-            sp8.mUnk_00 = spc.mUnk_00 + x;
-            sp8.mUnk_02 = spc.mUnk_02 + y;
-            s32 hit;
-            s32 tile = func_02040834(func_020408e0(&sp8));
-            hit = 0;
-            if (a3 & 1) {
-                hit |= func_02040948(tile);
+    s32 columnCount = (corner.mUnk_00 + (halfSize << 1) >> 0xc) / mTileSize - (corner.mUnk_00 >> 0xc) / mTileSize + 1;
+    s32 rowCount = (corner.mUnk_04 + (halfSize << 1) >> 0xc) / mTileSize - (corner.mUnk_04 >> 0xc) / mTileSize + 1;
+    ComputeTilePosition(&corner, &firstCell);
+    for (s32 y = 0; y < rowCount; y++) {
+        for (s32 x = 0; x < columnCount; x++) {
+            cell.mUnk_00 = firstCell.mUnk_00 + x;
+            cell.mUnk_02 = firstCell.mUnk_02 + y;
+            BOOL hit;
+            s32 value = GetTile(GetTileIndex(&cell));
+            hit = FALSE;
+            if (mask & 1) {
+                hit |= func_02040948(value);
             }
-            if (a3 & 2) {
-                hit |= func_02040964(tile);
+            if (mask & 2) {
+                hit |= func_02040964(value);
             }
-            if (a3 & 4) {
-                hit |= func_0204099c(tile);
+            if (mask & 4) {
+                hit |= func_0204099c(value);
             }
-            if (hit != 0) {
-                return 1;
+            if (hit != FALSE) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }

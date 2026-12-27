@@ -153,8 +153,8 @@ void CSubMap003Scene::LoadResource() {
     mUnk_14.InitLabelTextBox(0, 12, 1, 0x1000115, -1, -1);
     s32 v8[8] = {3, 4, 5, 7, 9, 6, 8, 8};
     u16 v9 = data_020bd32c.func_0205c3a4_inline()->mUnk_2c;
-    s32 v10 = data_020b7954.func_0203f478(v9)->mUnk_1c;
-    s32 v16 = data_020b7954.func_0203f478(v9)->mUnk_1a;
+    s32 v10 = gFieldMapDataManage.GetRow(v9)->mUnk_1c;
+    s32 v16 = gFieldMapDataManage.GetRow(v9)->mUnk_1a;
     if (v10 >= 30 && v10 <= 37) {
         s32 v17 = v8[v10 - 30];
         s32 v18 = mUnk_14.GetComponentX(0, v17);
@@ -329,8 +329,8 @@ void CSubMap003Scene::func_ov013_020d0e44() {
     if (v3 < 0) {
         return;
     }
-    s32 v9 = data_020b7954.func_0203f478(v3)->mUnk_1c;
-    s32 v10 = data_020b7954.func_0203f478(v3)->mUnk_1a;
+    s32 v9 = gFieldMapDataManage.GetRow(v3)->mUnk_1c;
+    s32 v10 = gFieldMapDataManage.GetRow(v3)->mUnk_1a;
     mUnk_14.ClearLabel(0, 0xb, 0);
     mUnk_14.ClearLabel(0, 0xc, 0);
     mUnk_14.PrintLabelText(0, 0xb, msg->GetMessage(0x100010a, v10), 0x34, 6, 7, 1, 0);

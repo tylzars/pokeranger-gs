@@ -393,8 +393,8 @@ struct Unk02022c14B {
     /* 10 */ CActor *mUnk_10;
 };
 
-struct Unk02027a38B;
-struct Unk02027504U;
+struct MapEmitterPlacement;
+struct MapEmitPrimPlacement;
 struct Unk020268d4;
 class UnkStruct_020287f4 {
 public:
@@ -457,14 +457,14 @@ public:
     s32 func_020237fc(UnkStruct_02023088 *a1);
     void func_02026cac(s32 a1, s32 a2, s32 a3);
     void func_02027504(s32 a1);
-    void func_02027a38(const struct Unk02027a38B *a1, struct UnkS16x2 *a2);
+    void func_02027a38(const struct MapEmitterPlacement *a1, struct UnkS16x2 *a2);
     void func_02027cac(s32 a1);
     void func_020288f8(CActor *a1, s32 a2, u16 a3, u16 a4, s32 a5);
     void func_02028980(CActor *a1);
     void func_020289b8(s32 a1);
     void func_02025e44(s32 a1, s32 a2, s32 a3);
     void func_02025ea8(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_02027848(const struct Unk02027504U *a1, struct UnkS16x2 *a2);
+    void func_02027848(const struct MapEmitPrimPlacement *a1, struct UnkS16x2 *a2);
     void func_02027f98();
     s32 func_02028130();
     void func_02026448(s32 a1, s32 a2, s32 a3);
@@ -574,13 +574,13 @@ class CFieldMapDataManage {
 public:
     CFieldMapDataManage();
     ~CFieldMapDataManage();
-    void func_0203f420();
-    struct Unk0203f478 *func_0203f478(s32 a1);
+    void Load();
+    struct Unk0203f478 *GetRow(s32 a1);
     void func_ov002_020d832c(s32 a1);
-    virtual void func_v0(s32 a1, s32 a2, struct Unk0203f4a8 *a3);
+    virtual void ReadMapData(s32 a1, s32 a2, struct Unk0203f4a8 *a3);
 
     void func_ov002_020d1cec_inline(s32 a1, Unk0203f4a8 *a2) {
-        func_v0(a1, -1, a2);
+        ReadMapData(a1, -1, a2);
     }
 
     /* 04 */ s32 mUnk_04;

@@ -38,51 +38,51 @@ CFieldMapDataManage::~CFieldMapDataManage() {
     mUnk_08 = 0;
 }
 
-void CFieldMapDataManage::func_0203f420() {
-    gBinaryFileLoadManage->Load(&mUnk_0c, 0x9b2, 0, 0);
+void CFieldMapDataManage::Load() {
+    gBinaryFileLoadManage->Load(&mUnk_0c, 0x9b2, NULL, 0);
     mUnk_04 = mUnk_0c.func_02022740();
     mUnk_08 = mUnk_0c.func_0202272c();
 }
 
-struct Unk0203f478 *CFieldMapDataManage::func_0203f478(s32 a1) {
-    if (mUnk_04 != 0 && a1 < mUnk_08) {
-        return (struct Unk0203f478 *) mUnk_0c.func_02022754(a1);
+struct Unk0203f478 *CFieldMapDataManage::GetRow(s32 mapId) {
+    if (mUnk_04 != 0 && mapId < mUnk_08) {
+        return (struct Unk0203f478 *) mUnk_0c.func_02022754(mapId);
     }
-    return 0;
+    return NULL;
 }
 
-void CFieldMapDataManage::func_v0(s32 a1, s32 a2, struct Unk0203f4a8 *a3) {
-    struct Unk0203f478 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CFieldMapDataManage::ReadMapData(s32 mapId, s32 startPointNo, struct Unk0203f4a8 *data) {
+    struct Unk0203f478 *record;
+    BOOL isFlagSet;
+    s32 screenNo;
+    s32 screenFileId;
 
-    v1 = func_0203f478(a1);
-    a3->mUnk_54 = a1;
-    a3->mUnk_56 = v1->mUnk_00;
-    a3->mUnk_57 = v1->mUnk_01;
-    a3->mUnk_58 = v1->mUnk_02;
-    a3->mUnk_60 = v1->mUnk_08;
-    a3->mUnk_62 = v1->mUnk_08;
-    a3->mUnk_64 = v1->mUnk_0a;
-    a3->mUnk_66 = v1->mUnk_0c;
-    a3->mUnk_68 = v1->mUnk_0e;
-    a3->mUnk_6a = v1->mUnk_10;
-    a3->mUnk_6c = v1->mUnk_14;
-    a3->mUnk_6e = v1->mUnk_18;
-    a3->mUnk_70 = v1->mUnk_16;
-    a3->mUnk_72 = v1->mUnk_05;
-    a3->mUnk_74 = v1->mUnk_06;
-    a3->mUnk_76 = v1->mUnk_1a;
-    a3->mUnk_78 = v1->mUnk_1c;
-    a3->mUnk_7a = v1->mUnk_03;
-    v2 = (v1->mUnk_04 & 1) != 0;
-    a3->mUnk_7b = v2;
-    v3 = v1->mUnk_12;
-    v4 = v3 != 0xffff ? v3 + 0x234e : 0x234e;
-    a3->mUnk_50 = v4;
-    a3->mUnk_59 = a2;
-    a3->mUnk_a4 = v1;
+    record = GetRow(mapId);
+    data->mUnk_54 = mapId;
+    data->mUnk_56 = record->mUnk_00;
+    data->mUnk_57 = record->mUnk_01;
+    data->mUnk_58 = record->mUnk_02;
+    data->mUnk_60 = record->mUnk_08;
+    data->mUnk_62 = record->mUnk_08;
+    data->mUnk_64 = record->mUnk_0a;
+    data->mUnk_66 = record->mUnk_0c;
+    data->mUnk_68 = record->mUnk_0e;
+    data->mUnk_6a = record->mUnk_10;
+    data->mUnk_6c = record->mUnk_14;
+    data->mUnk_6e = record->mUnk_18;
+    data->mUnk_70 = record->mUnk_16;
+    data->mUnk_72 = record->mUnk_05;
+    data->mUnk_74 = record->mUnk_06;
+    data->mUnk_76 = record->mUnk_1a;
+    data->mUnk_78 = record->mUnk_1c;
+    data->mUnk_7a = record->mUnk_03;
+    isFlagSet = (record->mUnk_04 & 1) != 0;
+    data->mUnk_7b = isFlagSet;
+    screenNo = record->mUnk_12;
+    screenFileId = screenNo != 0xffff ? screenNo + 0x234e : 0x234e;
+    data->mUnk_50 = screenFileId;
+    data->mUnk_59 = startPointNo;
+    data->mUnk_a4 = record;
 }
 
-CFieldMapDataManage data_020b7954;
+CFieldMapDataManage gFieldMapDataManage;

@@ -775,9 +775,9 @@ void CFieldPokemon::func_v39() {
     struct Unk020031ac *v3;
 
     v1 = 0;
-    v2 = (CMapPlacementDataLayerFloorAttribute *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(8);
+    v2 = (CMapPlacementDataLayerFloorAttribute *) data_ov002_021260e0->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
     if (v2 != 0) {
-        v1 = v2->func_02040d1c(v2->func_02040df8(GetPosition()));
+        v1 = v2->GetTile(v2->GetTileIndexAtPosition(GetPosition()));
     }
     UnkStruct_02023088 b;
     v3 = GetPosition();

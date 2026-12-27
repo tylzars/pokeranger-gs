@@ -77,9 +77,9 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
             if (v1->IsFading(0) != 0) {
                 return;
             }
-            v2 = data_020b6d20.mUnk_c08;
-            MIi_CpuCopy32(data_020b6d20.mUnk_0c, mUnk_40.mUnk_0c, v2 * 8);
-            mUnk_40.mUnk_c08 = v2;
+            v2 = gFieldCaptureLine.mPointCount;
+            MIi_CpuCopy32(gFieldCaptureLine.mPoints, mUnk_40.mPoints, v2 * 8);
+            mUnk_40.mPointCount = v2;
             mUnk_40.func_ov030_020d5088();
             func_v16();
             func_v17();
@@ -98,7 +98,7 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
             (mUnk_10.GetActor(1))->Disable();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x4);
-            data_020b6d20.mUnk_c14 = 0x7fff;
+            gFieldCaptureLine.mColor = 0x7fff;
             v1->StartFadeIn(0, 0xf, 1);
             v1->StartFadeIn(1, 0xf, 1);
             mUnk_04 = 8;
@@ -124,7 +124,7 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
             }
             gMessageWindow.CloseMessageWindow();
             if (v3 == MESSAGE_CHOICE_LEFT) {
-                data_020b6d20.func_0203f0f0(a1->mUnk_9c, 1);
+                gFieldCaptureLine.StorePoints(a1->mUnk_9c, 1);
                 v1->StartFadeOut(0, 0xf, 1);
                 v1->StartFadeOut(1, 0xf, 1);
                 mUnk_04 = 6;
@@ -163,7 +163,7 @@ void CSignMemoOverwriteState::func_v3() {
 
     v1 = (mUnk_08 & 1) != 0;
     if (v1 == 1) {
-        mUnk_c90.func_0203ed2c();
+        mUnk_c90.Draw();
     }
     CSignMemoInputState::func_v3();
 }
@@ -174,7 +174,7 @@ void CSignMemoOverwriteState::func_v11(CSignMemoContext *a1) {
 
     v1 = a1->mUnk_18.FindOrLoadData(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
     mUnk_c90.func_ov030_020d4fa0();
-    mUnk_c90.func_0203ead4(v1);
+    mUnk_c90.SetData(v1);
     mUnk_c90.mUnk_c28 = 0x666;
     mUnk_c90.mUnk_c2c = 0x40000;
     mUnk_c90.mUnk_c30 = 0x67000;
@@ -183,7 +183,7 @@ void CSignMemoOverwriteState::func_v11(CSignMemoContext *a1) {
                                  data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[v2]);
     mUnk_c90.func_ov030_020d5088();
     mUnk_40.func_ov030_020d4fa0();
-    mUnk_40.func_0203ead4(v1);
+    mUnk_40.SetData(v1);
     mUnk_40.mUnk_c28 = 0x666;
     mUnk_40.mUnk_c2c = 0xc0000;
     mUnk_40.mUnk_c30 = 0x67000;

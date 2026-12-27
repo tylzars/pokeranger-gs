@@ -210,7 +210,7 @@ s32 CFieldUpperNormal::func_v5() {
                 }
                 mUnk_23e8 = new CFieldUpperMap;
             }
-            mUnk_23e8->func_v5(0x65, 2, 0xa0, 0x90);
+            mUnk_23e8->InitShownArea(0x65, 2, 0xa0, 0x90);
             mUnk_23f4 = 0x66;
         case 0x66:
             mUnk_08.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
@@ -219,7 +219,7 @@ s32 CFieldUpperNormal::func_v5() {
             mUnk_23f4 = 2;
             func_ov002_0210779c(data_020bd32c.mUnk_08_1);
         case 2:
-            if (mUnk_23e8->func_v3(1, 2, 8) == 0) {
+            if (mUnk_23e8->Load(1, 2, 8) == 0) {
                 break;
             }
             func_v18(data_ov002_021260e0->mUnk_1f34);
@@ -257,7 +257,7 @@ void CFieldUpperNormal::func_v6() {
 
     v1 = mUnk_23e8;
     if (v1) {
-        v1->func_v4();
+        v1->Release();
     }
     if (mUnk_23e8 != 0) {
         delete mUnk_23e8;
@@ -276,7 +276,7 @@ void CFieldUpperNormal::func_v17(s32 a1, s32 a2) {
     if (!v1) {
         return;
     }
-    v1->func_v6(mUnk_23ec, mUnk_23f0);
+    v1->ScrollAndCopyView(mUnk_23ec, mUnk_23f0);
 }
 
 void CFieldUpperNormal::func_ov002_021075b0(s32 a1, s32 a2, s32 a3) {
@@ -298,7 +298,7 @@ s32 CFieldUpperNormal::func_v7() {
     mUnk_08.Update(0x1000);
     func_ov002_02107f5c();
     if (mUnk_23e8 != 0) {
-        func_020411ac();
+        NopFieldUpperMapUpdate();
     }
     return -2;
 }
@@ -308,8 +308,8 @@ void CFieldUpperNormal::func_v8() {
     if (!mUnk_23e8) {
         return;
     }
-    mUnk_23e8->func_v7(mUnk_23ec, mUnk_23f0);
-    func_020411b4(mUnk_23e8);
+    mUnk_23e8->ScrollAndCopyNewTiles(mUnk_23ec, mUnk_23f0);
+    NopFieldUpperMap(mUnk_23e8);
 }
 
 void CFieldUpperNormal::func_v9() {}
@@ -321,21 +321,21 @@ void CFieldUpperNormal::func_v10() {
     if (v1 == 0) {
         return;
     }
-    v1->func_020411b8();
+    v1->SetViewBgOffsetWrapper();
 }
 
 void CFieldUpperNormal::func_v18(s32 a1) {
     if (!mUnk_23e8) {
         return;
     }
-    mUnk_23e8->func_v8(a1);
+    mUnk_23e8->LoadScreenFile(a1);
 }
 
 s32 CFieldUpperNormal::func_v19() {
     if (!mUnk_23e8) {
         return 0;
     }
-    return mUnk_23e8->func_v9();
+    return mUnk_23e8->TryLocateScreen();
 }
 
 void CFieldUpperNormal::func_v11() {}

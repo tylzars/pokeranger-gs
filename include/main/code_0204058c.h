@@ -16,101 +16,101 @@ class CFieldUpperMap;
 class CMapPlacementDataLayerEventRect : public CMapPlacementDataLayerBase {
 public:
     CMapPlacementDataLayerEventRect() {
-        mUnk_04 = 0;
-        mUnk_08 = 0;
+        mEntryCount = 0;
+        mEntries = 0;
     }
-    virtual s32 func_v0() {
-        return 4;
+    virtual s32 GetLayerKind() {
+        return MAP_LAYER_EVENT_RECT;
     }
 
     virtual ~CMapPlacementDataLayerEventRect() {
-        func_v4();
+        Release();
     }
-    virtual s32 func_v3(u8 *a1);
-    virtual void func_v4();
+    virtual BOOL LoadData(u8 *a1);
+    virtual void Release();
 
-    /* 8 */ struct Unk020d6408I *mUnk_08;
+    /* 8 */ struct Unk020d6408I *mEntries;
 };
 
 class CMapPlacementDataLayerFloorAttribute : public CMapPlacementDataLayerBase {
 public:
     CMapPlacementDataLayerFloorAttribute() {
-        mUnk_04 = 0;
-        mUnk_08 = 0;
-        mUnk_0c = 0;
-        mUnk_10 = 0;
+        mEntryCount = 0;
+        mWidth = 0;
+        mHeight = 0;
+        mTileSize = 0;
     }
-    virtual s32 func_v0() {
-        return 8;
+    virtual s32 GetLayerKind() {
+        return MAP_LAYER_FLOOR_ATTRIBUTE;
     }
 
     virtual ~CMapPlacementDataLayerFloorAttribute() {
-        func_v4();
+        Release();
     }
-    virtual s32 func_v3(u8 *a1);
-    virtual void func_v4();
-    s32 func_02040d48(struct Unk020031ac *a1, struct UnkS16x2 *a2);
-    s32 func_02040dc8(struct UnkS16x2 *a1);
-    s32 func_02040d1c(s32 a1);
-    s32 func_02040df8(struct Unk020031ac *a1);
+    virtual BOOL LoadData(u8 *a1);
+    virtual void Release();
+    BOOL ComputeTilePosition(struct Unk020031ac *a1, struct UnkS16x2 *a2);
+    s32 GetTileIndex(struct UnkS16x2 *a1);
+    s32 GetTile(s32 a1);
+    s32 GetTileIndexAtPosition(struct Unk020031ac *a1);
 
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 *mUnk_14;
+    /* 08 */ s32 mWidth;
+    /* 0c */ s32 mHeight;
+    /* 10 */ s32 mTileSize;
+    /* 14 */ u16 *mTiles;
     /* 18 */ s32 mUnk_18;
 };
 
 class CFieldUpperMap {
 public:
-    void func_02041454(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_020416f8(s32 *a1, s32 *a2, s32 *a3, s32 *a4);
-    void func_020417f0(s32 a1, s32 a2);
-    void func_020417fc(s32 a1, s32 a2);
-    void *func_02041830();
+    void CopyTileRect(s32 a1, s32 a2, s32 a3, s32 a4);
+    void GetTileRect(s32 *a1, s32 *a2, s32 *a3, s32 *a4);
+    void SetScroll(s32 a1, s32 a2);
+    void SetupView(s32 a1, s32 a2);
+    void *GetVramScreenMap();
     CFieldUpperMap();
     virtual ~CFieldUpperMap();
-    virtual void func_v2();
-    virtual s32 func_v3(s32 a1, s32 a2, s32 a3);
-    virtual void func_v4();
-    virtual void func_v5(s32 a1, s32 a2, s32 a3, s32 a4);
-    virtual void func_v6(s32 a1, s32 a2);
-    virtual void func_v7(s32 a1, s32 a2);
-    virtual void func_v8(s32 a1);
-    virtual s32 func_v9();
-    u16 *func_02041734(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    u16 *func_020417a4(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    void func_020411b8();
-    void func_020418ac();
+    virtual void Reset();
+    virtual BOOL Load(s32 a1, s32 a2, s32 a3);
+    virtual void Release();
+    virtual void InitShownArea(s32 a1, s32 a2, s32 a3, s32 a4);
+    virtual void ScrollAndCopyView(s32 a1, s32 a2);
+    virtual void ScrollAndCopyNewTiles(s32 a1, s32 a2);
+    virtual void LoadScreenFile(s32 a1);
+    virtual BOOL TryLocateScreen();
+    u16 *GetBufferEntryPtr(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    u16 *GetScreenEntryPtr(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+    void SetViewBgOffsetWrapper();
+    void SetViewBgOffset();
 
-    /* 0004 */ struct BgFiles mUnk_04;
-    /* 005c */ u16 *mUnk_5c;
-    /* 0060 */ void *mUnk_60;
+    /* 0004 */ struct BgFiles mBgFiles;
+    /* 005c */ u16 *mScreenData;
+    /* 0060 */ void *mVramScreenMap;
     /* 0064 */ u8 pad_64[0x8];
-    /* 006c */ s32 mUnk_6c;
-    /* 0070 */ s32 mUnk_70;
+    /* 006c */ s32 mScreenMapWidth;
+    /* 0070 */ s32 mScreenMapHeight;
     /* 0074 */ u8 pad_74[0x8];
-    /* 007c */ s32 mUnk_7c;
-    /* 0080 */ s32 mUnk_80;
-    /* 0084 */ s32 mUnk_84;
-    /* 0088 */ s32 mUnk_88;
-    /* 008c */ s32 mUnk_8c;
-    /* 0090 */ s32 mUnk_90;
-    /* 0094 */ u16 mUnk_94;
+    /* 007c */ s32 mVramWidth;
+    /* 0080 */ s32 mVramHeight;
+    /* 0084 */ s32 mViewWidth;
+    /* 0088 */ s32 mViewHeight;
+    /* 008c */ s32 mScrollX;
+    /* 0090 */ s32 mScrollY;
+    /* 0094 */ u16 mPaletteNo;
     /* 0096 */ u8 pad_96[0x2];
-    /* 0098 */ s32 mUnk_98;
-    /* 009c */ u16 *mUnk_9c;
-    /* 00a0 */ s32 mUnk_a0;
-    /* 00a4 */ s32 mUnk_a4;
-    /* 00a8 */ s32 mUnk_a8;
-    /* 00ac */ s32 mUnk_ac;
-    /* 00b0 */ s32 mUnk_b0;
-    /* 00b4 */ s32 mUnk_b4;
-    /* 00b8 */ s32 mUnk_b8;
-    /* 00bc */ s32 mUnk_bc;
-    /* 00c0 */ s32 mUnk_c0;
-    /* 00c4 */ s32 mUnk_c4;
-    /* 00c8 */ s32 mUnk_c8;
-    /* 00cc */ u8 mUnk_cc[0x4];
+    /* 0098 */ BOOL mIsViewCopied;
+    /* 009c */ u16 *mBuffer;
+    /* 00a0 */ s32 mScreenFileId;
+    /* 00a4 */ s32 mLoadStep;
+    /* 00a8 */ s32 mShownWidth;
+    /* 00ac */ s32 mShownHeight;
+    /* 00b0 */ s32 mShownX;
+    /* 00b4 */ s32 mShownY;
+    /* 00b8 */ s32 mShownHalfWidth;
+    /* 00bc */ s32 mShownHalfHeight;
+    /* 00c0 */ s32 mBufferColumns;
+    /* 00c4 */ s32 mBufferRows;
+    /* 00c8 */ s32 mBufferEntryCount;
+    /* 00cc */ u8 mScreenFileBuffer[0x4];
     /* 00d0 */ u8 pad_d0[0x27fc];
 };

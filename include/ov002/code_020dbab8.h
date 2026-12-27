@@ -170,10 +170,10 @@ public:
         mUnk_7b0.mUnk_04 = a->mUnk_00;
         mUnk_7b0.mUnk_08 = a->mUnk_04;
         mUnk_7b0.mUnk_04 += 0x1000;
-        mUnk_7b0.mUnk_70.mUnk_10 = a->mUnk_00;
-        mUnk_7b0.mUnk_70.mUnk_14 = a->mUnk_04;
-        mUnk_7b0.mUnk_70.mUnk_18 = a->mUnk_00;
-        mUnk_7b0.mUnk_70.mUnk_1c = a->mUnk_04;
+        mUnk_7b0.mUnk_70.mStartX = a->mUnk_00;
+        mUnk_7b0.mUnk_70.mStartY = a->mUnk_04;
+        mUnk_7b0.mUnk_70.mEndX = a->mUnk_00;
+        mUnk_7b0.mUnk_70.mEndY = a->mUnk_04;
         mUnk_7b0.mUnk_70.mUnk_0c = 1;
         if (mUnk_7b0.mUnk_28 != 0) {
             mUnk_7b0.mUnk_28->Enable();

@@ -7,5 +7,5 @@
 
 struct Unk01ff8050B;
 class CFieldUpperMap;
-s32 func_020411ac(void);
-void func_020411b4(CFieldUpperMap *a0);
+s32 NopFieldUpperMapUpdate(void);
+void NopFieldUpperMap(CFieldUpperMap *map);

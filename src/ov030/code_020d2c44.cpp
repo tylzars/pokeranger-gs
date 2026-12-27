@@ -218,7 +218,7 @@ void CSignMemoInputState::func_v3() {
         v5 = v3 == 1 ? v4 & ~3 : v4 | 2;
         mUnk_08 = v5;
         reg_GX_DISPCAPCNT = 0x80300010 | (mUnk_c84 << 0x10);
-        mUnk_40.func_0203ed2c();
+        mUnk_40.Draw();
         return;
     }
     gMessageWindow.Draw();
@@ -355,7 +355,7 @@ void CSignMemoInputState::func_v11(CSignMemoContext *a1) {
 
     v1 = a1->mUnk_18.FindOrLoadData(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
     mUnk_40.func_ov030_020d4fa0();
-    mUnk_40.func_0203ead4(v1);
+    mUnk_40.SetData(v1);
     mUnk_40.mUnk_c28 = 0x1000;
     mUnk_40.mUnk_c2c = 0x80000;
     mUnk_40.mUnk_c30 = 0x60000;
@@ -417,15 +417,15 @@ void CSignMemoInputState::func_v13(s32 a1) {
                 v2 = 7 - (v2 - 8);
             }
             v3 = v2 + 0x18;
-            data_020b6d20.mUnk_c14 = v3 | (v3 << 5) | (v3 << 0xa);
+            gFieldCaptureLine.mColor = v3 | (v3 << 5) | (v3 << 0xa);
             break;
         case 1:
             v4 = mUnk_30 + 1;
             v5 = v4 % 7;
             mUnk_30 = v5;
-            data_020b6d20.mUnk_c14 = data_ov030_020d5798[v5][0] |
-                                     (((const s32(*)[3]) & data_ov030_020d5798[0][1])[v5][0] << 5) |
-                                     (((const s32(*)[3]) & data_ov030_020d5798[0][2])[v5][0] << 0xa);
+            gFieldCaptureLine.mColor = data_ov030_020d5798[v5][0] |
+                                       (((const s32(*)[3]) & data_ov030_020d5798[0][1])[v5][0] << 5) |
+                                       (((const s32(*)[3]) & data_ov030_020d5798[0][2])[v5][0] << 0xa);
             break;
         case 2:
             v8 = mUnk_30 + 2;
@@ -435,7 +435,7 @@ void CSignMemoInputState::func_v13(s32 a1) {
                 v9 = 7 - (v9 - 8);
             }
             v10 = v9 + 0x18;
-            data_020b6d20.mUnk_c14 = v10 | (v10 << 5) | (v10 << 0xa);
+            gFieldCaptureLine.mColor = v10 | (v10 << 5) | (v10 << 0xa);
             break;
     }
 }

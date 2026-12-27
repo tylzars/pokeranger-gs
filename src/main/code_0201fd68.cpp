@@ -90,9 +90,9 @@ void SignRecognizer::Update() {
         ShowStartMarker(0);
         mStatus = SIGN_STATUS_DRAWING;
         mIsPenIgnored = FALSE;
-        data_020b6d20.func_0203eac0();
+        gFieldCaptureLine.Clear();
         mStroke.mCount = 0;
-        data_020b6d20.func_0203eb9c(panel->mX << 12, panel->mY << 12);
+        gFieldCaptureLine.ExtendTo(panel->mX << 12, panel->mY << 12);
         AddStrokePoint(&mStroke, panel->mX, panel->mY);
         mPenMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
         mStartMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
@@ -144,10 +144,10 @@ void SignRecognizer::Update() {
                 }
             }
             mStatus = SIGN_STATUS_DRAWING;
-            prevPointCount = data_020b6d20.mUnk_c08;
-            if (data_020b6d20.func_0203eb9c(panel->mX << 12, panel->mY << 12) == 1) {
+            prevPointCount = gFieldCaptureLine.mPointCount;
+            if (gFieldCaptureLine.ExtendTo(panel->mX << 12, panel->mY << 12) == 1) {
                 mPenMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
-                if (prevPointCount != data_020b6d20.mUnk_c08) {
+                if (prevPointCount != gFieldCaptureLine.mPointCount) {
                     s32 x;
                     s32 y;
                     s16 pointX;
@@ -400,7 +400,7 @@ void SignRecognizer::RejectDisallowedPattern() {
 }
 
 void SignRecognizer::ClearLine() {
-    data_020b6d20.func_0203eac0();
+    gFieldCaptureLine.Clear();
 }
 
 void SignRecognizer::DiscardStroke() {
@@ -437,7 +437,7 @@ void SignRecognizer::Draw() {
     if (mStatus == SIGN_STATUS_STOPPED) {
         return;
     }
-    data_020b6d20.func_0203ed2c();
+    gFieldCaptureLine.Draw();
 }
 
 s32 SignRecognizer::GetPatternIndex() {
@@ -471,7 +471,7 @@ void SignRecognizer::AddPointsToLine(StrokePointList *points, s32 offsetX, s32 o
         pointX = point->mX;
         isSeparator = pointX == -1;
         if (isSeparator == 0) {
-            data_020b6d20.func_0203eb9c(offsetX + pointX << 0xc, offsetY + point->mY << 0xc);
+            gFieldCaptureLine.ExtendTo(offsetX + pointX << 0xc, offsetY + point->mY << 0xc);
         }
         i++;
         point++;
@@ -503,7 +503,7 @@ s32 SignRecognizer::PickPattern(Unk0201fd68E **entries, s32 *scores) {
 }
 
 void SignRecognizer::SetLineData(s32 index) {
-    data_020b6d20.func_0203ead4(mLineData[index]);
+    gFieldCaptureLine.SetData(mLineData[index]);
 }
 
 void SignRecognizer::ShowStartMarker(s32 isHeld) {

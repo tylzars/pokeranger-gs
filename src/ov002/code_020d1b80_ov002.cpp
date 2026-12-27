@@ -140,7 +140,7 @@ void CFieldScene::LoadResource() {
     data_020bd444.func_0205f40c();
     data_020bd444.func_0205f41c(0x9b5);
     s32 b = data_020bd32c.func_0205c3a4_inline()->mUnk_2c;
-    Unk0203f478 *c = data_020b7954.func_0203f478(b);
+    Unk0203f478 *c = gFieldMapDataManage.GetRow(b);
     CFieldContext *d;
     if (func_ov002_020d1cec_inline6(a)) {
         d = new CFieldContext();
@@ -234,7 +234,7 @@ void CFieldScene::LoadResource() {
 
     Unk0203f4a8 *m = mUnk_14->func_v31();
     MIi_CpuClearFast(0, m, sizeof(Unk0203f4a8));
-    data_020b7954.func_ov002_020d1cec_inline(b, m);
+    gFieldMapDataManage.func_ov002_020d1cec_inline(b, m);
     if (i) {
         switch (data_020bd2ac.func_0204efd4()) {
             case 0:

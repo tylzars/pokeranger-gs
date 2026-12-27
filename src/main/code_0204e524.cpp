@@ -17,16 +17,16 @@ CCommuFieldUpperMap::CCommuFieldUpperMap() {
 
 CCommuFieldUpperMap::~CCommuFieldUpperMap() {}
 
-void CCommuFieldUpperMap::func_v6(s32 a1, s32 a2) {
-    CFieldUpperMap::func_v6(a1, a2);
+void CCommuFieldUpperMap::ScrollAndCopyView(s32 a1, s32 a2) {
+    CFieldUpperMap::ScrollAndCopyView(a1, a2);
 }
 
-void CCommuFieldUpperMap::func_v7(s32 a1, s32 a2) {
-    CFieldUpperMap::func_v7(a1, a2);
+void CCommuFieldUpperMap::ScrollAndCopyNewTiles(s32 a1, s32 a2) {
+    CFieldUpperMap::ScrollAndCopyNewTiles(a1, a2);
 }
 
-void CCommuFieldUpperMap::func_v8(s32 a1) {
-    CFieldUpperMap::func_v8(a1);
+void CCommuFieldUpperMap::LoadScreenFile(s32 a1) {
+    CFieldUpperMap::LoadScreenFile(a1);
 }
 
 UnkStruct_0204e5d0::UnkStruct_0204e5d0() {}

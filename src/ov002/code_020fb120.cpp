@@ -1356,25 +1356,26 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
                     mUnk_1020 = 0;
                     break;
                 }
-                CMapPlacementDataLayerActor *c = (CMapPlacementDataLayerActor *) b->mUnk_1f74.func_0203fdd8(6);
+                CMapPlacementDataLayerActor *c =
+                    (CMapPlacementDataLayerActor *) b->mUnk_1f74.FindLayer(MAP_LAYER_RUNAWAY_POINT);
                 s32 d = mUnk_bd2;
-                if (c != NULL && c->mUnk_04 > 0) {
+                if (c != NULL && c->mEntryCount > 0) {
                     if (d < 0) {
-                        if (c->mUnk_04 >= 2) {
+                        if (c->mEntryCount >= 2) {
                             struct Unk020031ac p[2];
                             s32 q[2];
                             s32 r[2];
                             s32 s;
 
                             for (s = 0; s < 2; s++) {
-                                struct Unk020400f8B *t = func_020400b0(c, s);
+                                struct Unk020400f8B *t = FindPlacementEntryTwin(c, s);
                                 func_ov002_020fd5d4_inline6(&p[s], t->mUnk_00 << 12, t->mUnk_02 << 12);
                                 q[s] = ComputeApproxLength(p[s].mUnk_00 - GetPosition()->mUnk_00,
                                                            p[s].mUnk_04 - GetPosition()->mUnk_04);
                                 r[s] = s;
                             }
-                            for (s = 2; s < c->mUnk_04; s++) {
-                                struct Unk020400f8B *t = func_020400b0(c, s);
+                            for (s = 2; s < c->mEntryCount; s++) {
+                                struct Unk020400f8B *t = FindPlacementEntryTwin(c, s);
                                 struct Unk020031ac u;
                                 func_ov002_020fd5d4_inline6(&u, t->mUnk_00 << 12, t->mUnk_02 << 12);
                                 s32 v = ComputeApproxLength(u.mUnk_00 - GetPosition()->mUnk_00,
@@ -1397,32 +1398,32 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
                                 q[z] = v - ComputeApproxLength(x - GetPosition()->mUnk_00, y - GetPosition()->mUnk_04);
                             }
                             d = q[0] >= q[1] ? r[0] : r[1];
-                        } else if (c->mUnk_04 == 1) {
+                        } else if (c->mEntryCount == 1) {
                             d = 0;
                         }
                     } else {
                         struct Unk020400f8B *g[4];
                         s32 f[4];
-                        struct Unk020400f8B *e = func_020400b0(c, d);
+                        struct Unk020400f8B *e = FindPlacementEntryTwin(c, d);
                         s32 h = 0;
                         if (e->mUnk_10 != 0xffff) {
                             f[h] = e->mUnk_10;
-                            g[h] = func_020400b0(c, e->mUnk_10);
+                            g[h] = FindPlacementEntryTwin(c, e->mUnk_10);
                             h++;
                         }
                         if (e->mUnk_12 != 0xffff) {
                             f[h] = e->mUnk_12;
-                            g[h] = func_020400b0(c, e->mUnk_12);
+                            g[h] = FindPlacementEntryTwin(c, e->mUnk_12);
                             h++;
                         }
                         if (e->mUnk_14 != 0xffff) {
                             f[h] = e->mUnk_14;
-                            g[h] = func_020400b0(c, e->mUnk_14);
+                            g[h] = FindPlacementEntryTwin(c, e->mUnk_14);
                             h++;
                         }
                         if (e->mUnk_16 != 0xffff) {
                             f[h] = e->mUnk_16;
-                            g[h] = func_020400b0(c, e->mUnk_16);
+                            g[h] = FindPlacementEntryTwin(c, e->mUnk_16);
                             h++;
                         }
                         s32 p = -0x3e8000;
@@ -1450,19 +1451,20 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
             break;
         }
         case 6: {
-            CMapPlacementDataLayerActor *c = (CMapPlacementDataLayerActor *) b->mUnk_1f74.func_0203fdd8(6);
+            CMapPlacementDataLayerActor *c =
+                (CMapPlacementDataLayerActor *) b->mUnk_1f74.FindLayer(MAP_LAYER_RUNAWAY_POINT);
             s32 d = mUnk_bd2;
-            if (c != NULL && c->mUnk_04 > 0) {
+            if (c != NULL && c->mEntryCount > 0) {
                 if (d < 0) {
-                    if (c->mUnk_04 >= 2) {
-                        struct Unk020400f8B *i = func_020400b0(c, 0);
+                    if (c->mEntryCount >= 2) {
+                        struct Unk020400f8B *i = FindPlacementEntryTwin(c, 0);
                         struct Unk020031ac n;
                         func_ov002_020fd5d4_inline6(&n, i->mUnk_00 << 12, i->mUnk_02 << 12);
                         s32 j =
                             ComputeApproxLength(n.mUnk_00 - GetPosition()->mUnk_00, n.mUnk_04 - GetPosition()->mUnk_04);
                         d = 0;
-                        for (s32 k = 1; k < c->mUnk_04; k++) {
-                            struct Unk020400f8B *l = func_020400b0(c, k);
+                        for (s32 k = 1; k < c->mEntryCount; k++) {
+                            struct Unk020400f8B *l = FindPlacementEntryTwin(c, k);
                             struct Unk020031ac o;
                             func_ov002_020fd5d4_inline6(&o, l->mUnk_00 << 12, l->mUnk_02 << 12);
                             s32 m = ComputeApproxLength(o.mUnk_00 - GetPosition()->mUnk_00,
@@ -1472,31 +1474,31 @@ s32 CFieldWildPokemon::func_ov002_020fd5d4(s32 a) {
                                 d = k;
                             }
                         }
-                    } else if (c->mUnk_04 == 1) {
+                    } else if (c->mEntryCount == 1) {
                         d = 0;
                     }
                 } else {
                     s32 f[4];
-                    struct Unk020400f8B *e = func_020400b0(c, d);
+                    struct Unk020400f8B *e = FindPlacementEntryTwin(c, d);
                     s32 h = 0;
                     if (e->mUnk_10 != 0xffff) {
                         f[h] = e->mUnk_10;
-                        func_020400b0(c, e->mUnk_10);
+                        FindPlacementEntryTwin(c, e->mUnk_10);
                         h++;
                     }
                     if (e->mUnk_12 != 0xffff) {
                         f[h] = e->mUnk_12;
-                        func_020400b0(c, e->mUnk_12);
+                        FindPlacementEntryTwin(c, e->mUnk_12);
                         h++;
                     }
                     if (e->mUnk_14 != 0xffff) {
                         f[h] = e->mUnk_14;
-                        func_020400b0(c, e->mUnk_14);
+                        FindPlacementEntryTwin(c, e->mUnk_14);
                         h++;
                     }
                     if (e->mUnk_16 != 0xffff) {
                         f[h] = e->mUnk_16;
-                        func_020400b0(c, e->mUnk_16);
+                        FindPlacementEntryTwin(c, e->mUnk_16);
                         h++;
                     }
                     u16 i = MATH_Rand16_i(&gRandContext, h);

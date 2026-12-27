@@ -330,14 +330,14 @@ s32 CSignScene::func_v2() {
             mUnk_59dc = mUnk_59d8;
         }
         s32 b = mUnk_59dc + 24;
-        data_020b6d20.mUnk_c14 = b | (b << 5) | (b << 10);
+        gFieldCaptureLine.mColor = b | (b << 5) | (b << 10);
     } else if (mUnk_5900 == 2) {
         if (mUnk_58fc == 1000 && mUnk_5924 == 0) {
             mUnk_59d8 = (mUnk_59d8 + 1) % 7;
             s32 c[8][3] = {
                 {30, 14, 14}, {31, 22, 16}, {31, 30, 15}, {21, 31, 14}, {16, 31, 31}, {18, 25, 31}, {22, 19, 31},
             };
-            data_020b6d20.mUnk_c14 = c[mUnk_59d8][0] | (c[mUnk_59d8][1] << 5) | (c[mUnk_59d8][2] << 10);
+            gFieldCaptureLine.mColor = c[mUnk_59d8][0] | (c[mUnk_59d8][1] << 5) | (c[mUnk_59d8][2] << 10);
         } else {
             mUnk_59d8 = (mUnk_59d8 + 2) % 16;
             if (mUnk_59d8 >= 8) {
@@ -346,7 +346,7 @@ s32 CSignScene::func_v2() {
                 mUnk_59dc = mUnk_59d8;
             }
             s32 b = mUnk_59dc + 24;
-            data_020b6d20.mUnk_c14 = b | (b << 5) | (b << 10);
+            gFieldCaptureLine.mColor = b | (b << 5) | (b << 10);
         }
         mUnk_5904++;
         if (mUnk_591c == 1 || mUnk_591c == 3 || mUnk_591c == 4) {
@@ -570,7 +570,7 @@ void CSignScene::func_ov007_020d1554() {
     mUnk_5904 = 0;
     data_020bd2ac.func_0204efcc(mUnk_58f8);
     data_020bd2ac.func_0204efec(mUnk_58fc);
-    data_020b6d20.func_0203f0f0(mUnk_58f8, 0);
+    gFieldCaptureLine.StorePoints(mUnk_58f8, 0);
 }
 
 void CSignScene::func_v3() {

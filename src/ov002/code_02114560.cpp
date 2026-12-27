@@ -371,7 +371,7 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
     func_ov002_020d6408(a1, 0, 1);
     v1 = a1->mUnk_7c;
     v1->mUnk_fc.func_0204b7b4(a1->mUnk_54);
-    v2 = mUnk_1f74.func_0203fdd8(5);
+    v2 = mUnk_1f74.FindLayer(MAP_LAYER_START_POINT);
     u8 y = mUnk_1f30;
     v4 = &data_020b874c.mUnk_12c[v1->func_v29()].mUnk_21a;
     v4->mUnk_01 = (v4->mUnk_01 & 0xf0) | (y & 0xf);
@@ -381,7 +381,7 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
         if (v6 != 0) {
             v6->func_0204c1e4();
         }
-        if (v5 != 0 && (v7 = (struct UnkS16x2 *) func_02040068((CMapPlacementDataLayerActor *) v2, 0))) {
+        if (v5 != 0 && (v7 = (struct UnkS16x2 *) FindPlacementEntry((CMapPlacementDataLayerActor *) v2, 0))) {
             v8 = (UnkStruct_021100d8 *) mUnk_237c->AddActor(0, 1);
             v8->mUnk_7f4 = 2;
             v8->SetPositionXY(v7->mUnk_00 << 0xc, v7->mUnk_02 << 0xc);

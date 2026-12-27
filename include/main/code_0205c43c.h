@@ -6,7 +6,7 @@
 class CFieldMapDataManage;
 class Unk020bd32c;
 
-extern CFieldMapDataManage data_020b7954;
+extern CFieldMapDataManage gFieldMapDataManage;
 
 s32 func_0205c90c(void *a0, s32 a1, s32 a2);
 s32 func_0205ce7c(Unk020bd32c *a0, s32 a1);

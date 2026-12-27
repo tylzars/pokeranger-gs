@@ -123,11 +123,11 @@ void CSignMemoNewState::func_v1(CSignMemoContext *param_1, s32 a2) {
                 return;
             }
             a1->mUnk_9c = a0->mUnk_3c;
-            data_020b6d20.func_0203f0f0(mUnk_3c, 0);
+            gFieldCaptureLine.StorePoints(mUnk_3c, 0);
             func_ov030_020d3fa0();
-            v4 = data_020b6d20.mUnk_c08;
-            MIi_CpuCopy32(data_020b6d20.mUnk_0c, &a0->mUnk_40.mUnk_0c, v4 << 3);
-            a0->mUnk_40.mUnk_c08 = v4;
+            v4 = gFieldCaptureLine.mPointCount;
+            MIi_CpuCopy32(gFieldCaptureLine.mPoints, &a0->mUnk_40.mPoints, v4 << 3);
+            a0->mUnk_40.mPointCount = v4;
             a0->mUnk_40.func_ov030_020d5088();
             a0->func_v16();
             a0->func_v17();

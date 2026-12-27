@@ -233,7 +233,7 @@ void CMapScene::LoadResource() {
     mUnk_14.SetButtonVisible(0, 8, 0);
     mUnk_14.SetButtonVisible(0, 9, 0);
     u16 v3 = data_020bd32c.func_0205c3a4_inline()->mUnk_2c;
-    s32 v4 = data_020b7954.func_0203f478(v3)->mUnk_1c;
+    s32 v4 = gFieldMapDataManage.GetRow(v3)->mUnk_1c;
     if (data_ov010_020d1b08[v4 * 2] != 0) {
         mUnk_14.SetComponentPosition(0, 10, data_ov010_020d1b08[v4 * 2] - 8, data_ov010_020d1b08[v4 * 2 + 1] - 16);
         mUnk_14.SetButtonVisible(0, 10, 1);
@@ -243,7 +243,7 @@ void CMapScene::LoadResource() {
     } else {
         mUnk_14.SetButtonVisible(0, 10, 0);
     }
-    s32 v5 = data_020b7954.func_0203f478(v3)->mUnk_1a;
+    s32 v5 = gFieldMapDataManage.GetRow(v3)->mUnk_1a;
     mUnk_14.InitLabelTextBox(0, 12, 0, 0x1000115, -1, -1);
     mUnk_14.InitLabelTextBox(0, 13, 1, 0x1000115, -1, -1);
     if (mUnk_2458 == 0) {
@@ -540,8 +540,8 @@ s32 CMapScene::func_ov010_020d12d4() {
         mUnk_23b0 = mUnk_23b4;
     }
     if (v4 >= 0 && v4 != 99) {
-        s32 v7 = data_020b7954.func_0203f478(v4)->mUnk_1a;
-        s32 v8 = data_020b7954.func_0203f478(v4)->mUnk_1c;
+        s32 v7 = gFieldMapDataManage.GetRow(v4)->mUnk_1a;
+        s32 v8 = gFieldMapDataManage.GetRow(v4)->mUnk_1c;
         mUnk_14.ClearLabel(0, 12, 0);
         mUnk_14.ClearLabel(0, 13, 0);
         mUnk_14.PrintLabelText(0, 12, v2->GetMessage(0x100010a, v7), 52, 6, 7, 1, 0);

@@ -261,7 +261,7 @@ void UnkStruct_0206149c::func_0206149c(s32 a1) {
     mUnk_00->SetButtonVisible(1, 11, 0);
     mUnk_00->SetButtonVisible(1, a1, 1);
     v2 = func_0205c3a4_inline7()->mUnk_2c;
-    v3 = data_020b7954.func_0203f478(v2)->mUnk_1c * 2;
+    v3 = gFieldMapDataManage.GetRow(v2)->mUnk_1c * 2;
     v4 = data_020a8c90[v3];
     if (v4 != 0) {
         mUnk_00->SetComponentPosition(1, 10, v4 - 8, data_020a8c90[v3 + 1] - 16);
@@ -272,7 +272,7 @@ void UnkStruct_0206149c::func_0206149c(s32 a1) {
     } else {
         mUnk_00->SetButtonVisible(1, 10, 0);
     }
-    data_020b7954.func_0203f478(v2);
+    gFieldMapDataManage.GetRow(v2);
     mUnk_00->InitLabelTextBox(1, 12, 0, 0x1000115, -1, -1);
     mUnk_00->QueueScreenCopy(1, 12);
 }

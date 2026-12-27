@@ -185,7 +185,8 @@ s32 func_ov002_0211e8a0(s32 *a0) {
     s32 v1;
     struct Unk020400f8B *v2;
 
-    v2 = func_020400b0((CMapPlacementDataLayerActor *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(6), (v1 = *a0));
+    v2 = FindPlacementEntryTwin(
+        (CMapPlacementDataLayerActor *) data_ov002_021260e0->mUnk_1f74.FindLayer(MAP_LAYER_RUNAWAY_POINT), (v1 = *a0));
     return (-0x10000 & (v2->mUnk_00 << 0x10)) | (u16) v2->mUnk_02;
 }
 

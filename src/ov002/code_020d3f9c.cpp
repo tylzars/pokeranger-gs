@@ -1026,10 +1026,11 @@ void CFieldContext::func_v9(Unk0203f4a8 *a1) {
             break;
         default:
             gSoundManager.func_02021d3c(-1);
-            v25 = (CMapPlacementDataLayerFloorAttribute *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(8);
+            v25 = (CMapPlacementDataLayerFloorAttribute *) data_ov002_021260e0->mUnk_1f74.FindLayer(
+                MAP_LAYER_FLOOR_ATTRIBUTE);
             if (v25) {
                 v26 = mUnk_128;
-                v27 = v25->func_02040d1c(v25->func_02040df8(v26->GetPosition()));
+                v27 = v25->GetTile(v25->GetTileIndexAtPosition(v26->GetPosition()));
                 if (v27 == 0xe || v27 == 0x1f) {
                     v28 = mUnk_128;
                     v28->func_v5(0x40000, 0);
@@ -1054,26 +1055,26 @@ void CFieldContext::func_v9(Unk0203f4a8 *a1) {
 const s32 data_ov002_0211f9f0[4] = {0x41a, -1, 0x41b, 0x416};
 
 static inline BOOL func_ov002_020d6408_inline(CMapPlacementDataLayerActor *a, s32 b) {
-    return a->mUnk_08 != NULL && b < a->mUnk_04;
+    return a->mEntries != NULL && b < a->mEntryCount;
 }
 
 static inline struct Unk020400f8B *func_ov002_020d6408_inline2(CMapPlacementDataLayerActor *a, s32 b) {
-    return func_ov002_020d6408_inline(a, b) ? &a->mUnk_08[b] : NULL;
+    return func_ov002_020d6408_inline(a, b) ? &a->mEntries[b] : NULL;
 }
 
 static inline struct Unk020400f8B *func_ov002_020d6408_inline12(CMapPlacementDataLayerActor *a, s32 b) {
-    if (a->mUnk_08 != NULL && b < a->mUnk_04) {
-        return &a->mUnk_08[b];
+    if (a->mEntries != NULL && b < a->mEntryCount) {
+        return &a->mEntries[b];
     }
     return NULL;
 }
 
 static inline BOOL func_ov002_020d6408_inline3(CMapPlacementDataLayerEventRect *a, s32 b) {
-    return a->mUnk_08 != NULL && b < a->mUnk_04;
+    return a->mEntries != NULL && b < a->mEntryCount;
 }
 
 static inline struct Unk020d6408I *func_ov002_020d6408_inline4(CMapPlacementDataLayerEventRect *a, s32 b) {
-    return func_ov002_020d6408_inline3(a, b) ? &a->mUnk_08[b] : NULL;
+    return func_ov002_020d6408_inline3(a, b) ? &a->mEntries[b] : NULL;
 }
 
 static inline s32 func_ov002_020d6408_inline5(struct CLargeBmpMapBase *a) {
@@ -1145,10 +1146,10 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     mUnk_22b8 = a->mUnk_72;
     mUnk_22ba = a->mUnk_74;
     if (a->mUnk_62 != 0xffff) {
-        mUnk_1f74.func_0203f8b4(a->mUnk_62 + (a->mUnk_56 == 0 ? 0x1cad : 0x1e1b));
-        mUnk_1f74.func_0203f8f4();
+        mUnk_1f74.Load(a->mUnk_62 + (a->mUnk_56 == 0 ? 0x1cad : 0x1e1b));
+        mUnk_1f74.CreateLayers();
     } else {
-        mUnk_1f74.func_0203fa74();
+        mUnk_1f74.Release();
     }
     mUnk_1f30 = a->mUnk_54;
     mUnk_1f34 = a->mUnk_50;
@@ -1157,11 +1158,11 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     v.mUnk_00 = x1;
     v.mUnk_04 = y1;
     if (a->mUnk_59 >= 0 && a->mUnk_59 < 9) {
-        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.func_0203fdd8(5);
+        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.FindLayer(MAP_LAYER_START_POINT);
         BOOL f = FALSE;
 
         if (l != NULL) {
-            for (s32 i1 = 0; i1 < l->mUnk_04; i1++) {
+            for (s32 i1 = 0; i1 < l->mEntryCount; i1++) {
                 struct Unk020400f8B *e = func_ov002_020d6408_inline12(l, i1);
                 if (e != NULL && e->mUnk_0e == a->mUnk_59) {
                     v.mUnk_00 += e->mUnk_00 << 12;
@@ -1252,11 +1253,11 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     h = &mUnk_1e6c;
     {
         CFieldTargetObjectManage *o = func_ov002_020d6408_inline13(this);
-        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.func_0203fdd8(3);
+        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.FindLayer(MAP_LAYER_OBJECT);
 
         if (l != NULL) {
             o->mUnk_14 = a->mUnk_48;
-            for (s32 i = 0; i < l->mUnk_04; i++) {
+            for (s32 i = 0; i < l->mEntryCount; i++) {
                 struct Unk020400f8B *e = func_ov002_020d6408_inline2(l, i);
                 Unk0205f2b4 *d = data_020bd3a4.func_0205f2b4(e->mUnk_06);
                 struct ActorData *r;
@@ -1315,10 +1316,10 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     {
         struct CFieldActorManage *o = func_ov002_020d6408_inline14(this);
         struct Unkov002_0212c268 *q = a->mUnk_40;
-        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.func_0203fdd8(1);
+        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.FindLayer(MAP_LAYER_ENEMY);
 
         if (l != NULL) {
-            for (s32 i = 0; i < l->mUnk_04; i++) {
+            for (s32 i = 0; i < l->mEntryCount; i++) {
                 struct Unk020400f8B *e = func_ov002_020d6408_inline2(l, i);
                 Unk0205f25c *d = data_020bd37c.func_0205f25c(e->mUnk_06);
                 CFieldWildPokemon *p = (CFieldWildPokemon *) o->AddActor(func_v34(), 1);
@@ -1549,7 +1550,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     }
     {
         struct CFieldActorManage *o = func_ov002_020d6408_inline15(this);
-        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.func_0203fdd8(2);
+        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mUnk_1f74.FindLayer(MAP_LAYER_NPC);
 
         if (l != NULL && o != NULL) {
             s32 g = 3;
@@ -1559,7 +1560,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                 g |= 0x20;
                 f |= 0x1f8;
             }
-            for (s32 i = 0; i < l->mUnk_04; i++) {
+            for (s32 i = 0; i < l->mEntryCount; i++) {
                 struct Unk020400f8B *e = func_ov002_020d6408_inline2(l, i);
                 struct ActorData *r;
                 CFieldNpc *p;
@@ -1616,11 +1617,12 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     }
     k = 0;
     if (a->mUnk_66 != 0xffff) {
-        CMapPlacementDataLayerEventRect *l = (CMapPlacementDataLayerEventRect *) mUnk_1f74.func_0203fdd8(4);
+        CMapPlacementDataLayerEventRect *l =
+            (CMapPlacementDataLayerEventRect *) mUnk_1f74.FindLayer(MAP_LAYER_EVENT_RECT);
 
-        if (l != NULL && l->mUnk_04 > 0) {
-            mUnk_1f98.func_ov002_02105938(l->mUnk_04);
-            for (s32 i = 0; i < l->mUnk_04; i++) {
+        if (l != NULL && l->mEntryCount > 0) {
+            mUnk_1f98.func_ov002_02105938(l->mEntryCount);
+            for (s32 i = 0; i < l->mEntryCount; i++) {
                 struct Unk020d6408I *e = func_ov002_020d6408_inline4(l, i);
                 mUnk_1f98.func_ov002_02105a28(e->mUnk_00 << 12, e->mUnk_02 << 12, e->mUnk_04 << 12, e->mUnk_06 << 12, i,
                                               e->mUnk_08);
@@ -1697,7 +1699,7 @@ void CFieldContext::func_v10() {
     mUnk_1fb8.Unload();
     mUnk_1fa0.Unload();
     mUnk_c50.ReleaseDataWrapper();
-    mUnk_1f74.func_0203fa74();
+    mUnk_1f74.Release();
     data_ov002_02129918.mUnk_00 = 0;
     data_ov002_02129914.mUnk_00 = 0;
     data_ov002_0212991c.mUnk_00 = 0;
@@ -1775,8 +1777,8 @@ void CFieldContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
     func_ov002_020d7ed8(a1);
     v1 = (func_v31());
     MIi_CpuClearFast(0, v1, 0xac);
-    CFieldMapDataManage *m = &data_020b7954;
-    m->func_v0(a1, a2, v1);
+    CFieldMapDataManage *m = &gFieldMapDataManage;
+    m->ReadMapData(a1, a2, v1);
     v2 = a1 << 0x10;
     v1->mUnk_48 = v2 | 0x20000000;
     v1->mUnk_4c = v2 | 0x30000000;
@@ -1792,7 +1794,7 @@ void CFieldContext::func_v8(s32 a1, s32 a2, s32 a3, u16 a4, s32 a5) {
     a0->func_ov002_020d7ed8(a1);
     v1 = (a0->func_v31());
     MIi_CpuClearFast(0, v1, 0xac);
-    data_020b7954.func_ov002_020d1cec_inline(a1, v1);
+    gFieldMapDataManage.func_ov002_020d1cec_inline(a1, v1);
     v1->mUnk_5a = a2;
     v1->mUnk_5c = a3;
     v2 = a1 << 0x10;
@@ -1815,7 +1817,7 @@ void CFieldContext::func_ov002_020d832c(s32 a1) {
     func_ov002_020d85e8(a1);
     v2 = (func_v31());
     MIi_CpuClearFast(0, v2, 0xac);
-    data_020b7954.func_ov002_020d1cec_inline(v1->mUnk_00, v2);
+    gFieldMapDataManage.func_ov002_020d1cec_inline(v1->mUnk_00, v2);
     v2->mUnk_5a = v1->mUnk_04;
     v2->mUnk_5c = v1->mUnk_06;
     v2->mUnk_5e = 0x4000;
@@ -2003,19 +2005,19 @@ s32 CFieldContext::func_v30() {
 s32 CFieldContext::func_v20() {
     s32 v1;
     struct Unk0203f478 *v2;
-    UnkStruct_0203f8b4 *v3;
+    MapPlacementData *v3;
     CMapPlacementDataLayerFloorAttribute *v4;
     CFieldPlayer *v5;
     s32 v6;
 
     v1 = 0;
-    v2 = data_020b7954.func_0203f478(mUnk_1f30);
+    v2 = gFieldMapDataManage.GetRow(mUnk_1f30);
     if (v2) {
         v3 = &mUnk_1f74;
         v1 = v2->mUnk_6c[0];
-        if (v3 && (v4 = (CMapPlacementDataLayerFloorAttribute *) v3->func_0203fdd8(8))) {
+        if (v3 && (v4 = (CMapPlacementDataLayerFloorAttribute *) v3->FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE))) {
             v5 = func_v11(-1);
-            v6 = v4->func_02040d1c(v4->func_02040df8(v5->GetPosition()));
+            v6 = v4->GetTile(v4->GetTileIndexAtPosition(v5->GetPosition()));
             if (v6 >= 0 && v6 <= 0xe) {
                 v1 = v2->mUnk_6c[v6];
             } else if (v6 <= 0x16) {

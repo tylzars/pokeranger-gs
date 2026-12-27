@@ -284,7 +284,7 @@ s32 Unk020bd32c::func_0205c790(s32 a1, s32 a2, s32 a3) {
     s32 v3;
 
     if (a3 < 0) {
-        v2 = data_020b7954.func_0203f478(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
+        v2 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
         switch (v2) {
             case 1:
                 a3 = 1;
@@ -322,7 +322,7 @@ s32 func_0205c90c(void *a0, s32 a1, s32 a2) {
 
     v1 = a1;
     if (a2 < 0) {
-        v2 = data_020b7954.func_0203f478(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
+        v2 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
         switch (v2) {
             case 1:
                 a2 = 1;
@@ -393,7 +393,7 @@ s32 Unk020bd32c::func_0205cbb4(s32 a1) {
     s32 v2;
 
     if (a1 < 0) {
-        v1 = data_020b7954.func_0203f478(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
+        v1 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
         switch (v1) {
             case 1:
                 a1 = 1;
@@ -421,7 +421,7 @@ s32 Unk020bd32c::func_0205cc5c(s32 a1, s32 a2) {
     s32 v1;
 
     if (a2 < 0) {
-        v1 = data_020b7954.func_0203f478(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
+        v1 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
         switch (v1) {
             case 1:
                 a2 = 1;
@@ -444,7 +444,7 @@ u32 Unk020bd32c::func_0205ccf0(s32 a1, s32 a2) {
     s32 v1;
 
     if (a2 < 0) {
-        v1 = data_020b7954.func_0203f478(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
+        v1 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c)->mUnk_05;
         switch (v1) {
             case 1:
                 a2 = 1;
@@ -793,14 +793,14 @@ s32 Unk020bd32c::func_0205d8c4() {
 s32 Unk020bd32c::func_0205d944() {
     struct Unk0203f478 *v1;
 
-    v1 = data_020b7954.func_0203f478(func_0205c3a4_inline7()->mUnk_2c);
+    v1 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c);
     return v1 != 0 ? v1->mUnk_22 + 1 : 0;
 }
 
 s32 Unk020bd32c::func_0205d980() {
     struct Unk0203f478 *v1;
 
-    v1 = data_020b7954.func_0203f478(func_0205c3a4_inline7()->mUnk_2c);
+    v1 = gFieldMapDataManage.GetRow(func_0205c3a4_inline7()->mUnk_2c);
     return v1 != 0 ? v1->mUnk_22 : 0;
 }
 

@@ -100,10 +100,10 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
                 mUnk_10.mUnk_04 = v4->mUnk_00;
                 mUnk_10.mUnk_08 = v4->mUnk_04;
                 mUnk_10.mUnk_04 = mUnk_10.mUnk_04 + 0x1000;
-                mUnk_10.mUnk_70.mUnk_10 = v4->mUnk_00;
-                mUnk_10.mUnk_70.mUnk_14 = v4->mUnk_04;
-                mUnk_10.mUnk_70.mUnk_18 = v4->mUnk_00;
-                mUnk_10.mUnk_70.mUnk_1c = v4->mUnk_04;
+                mUnk_10.mUnk_70.mStartX = v4->mUnk_00;
+                mUnk_10.mUnk_70.mStartY = v4->mUnk_04;
+                mUnk_10.mUnk_70.mEndX = v4->mUnk_00;
+                mUnk_10.mUnk_70.mEndY = v4->mUnk_04;
                 mUnk_10.mUnk_70.mUnk_0c = 1;
                 v5 = mUnk_10.mUnk_28;
                 if (v5) {

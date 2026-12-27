@@ -33,32 +33,32 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-s32 CFieldTargetLine::func_v2(s32 a1, struct Unk020031ac *a2) {
+s32 CFieldTargetLine::func_v2(s32 depth, struct Unk020031ac *position) {
     G3_RestoreMtx(0);
-    G3_Translate(0, 0, a1 + 1);
+    G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CFieldTargetLine::func_v3(IDrawableListener *a1) {
+void CFieldTargetLine::func_v3(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
-    s32 ex = mUnk_18;
-    ex -= mUnk_10;
-    s32 ey = mUnk_1c;
-    ey -= mUnk_14;
+    s32 ex = mEndX;
+    ex -= mStartX;
+    s32 ey = mEndY;
+    ey -= mStartY;
     s32 idx = FX_Atan2Idx(ey, ex) >> 4;
     s32 sin = FX_SinCosTable_[idx * 2];
     s32 cos = FX_SinCosTable_[idx * 2 + 1];
     s32 dy = cos * 3;
     s32 dx = sin * 3;
-    G3_Color(mUnk_20);
+    G3_Color(mColor);
     G3_Begin(1);
-    G3_Vtx((mUnk_10 - dx) >> 12, (mUnk_14 + dy) >> 12, 0);
-    G3_VtxXY((mUnk_18 - dx) >> 12, (mUnk_1c + dy) >> 12);
-    G3_VtxXY((mUnk_18 + dx) >> 12, (mUnk_1c - dy) >> 12);
-    G3_VtxXY((mUnk_10 + dx) >> 12, (mUnk_14 - dy) >> 12);
+    G3_Vtx((mStartX - dx) >> 12, (mStartY + dy) >> 12, 0);
+    G3_VtxXY((mEndX - dx) >> 12, (mEndY + dy) >> 12);
+    G3_VtxXY((mEndX + dx) >> 12, (mEndY - dy) >> 12);
+    G3_VtxXY((mStartX + dx) >> 12, (mStartY - dy) >> 12);
     G3_End();
-    if (a1 != 0) {
-        a1->OnDrawDone();
+    if (listener != NULL) {
+        listener->OnDrawDone();
     }
 }

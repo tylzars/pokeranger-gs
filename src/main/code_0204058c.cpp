@@ -16,32 +16,32 @@
 #include "main/code_0200d218.h"
 #include "unk_virtuals.h"
 
-s32 CMapPlacementDataLayerEventRect::func_v3(u8 *a1) {
-    s32 v2;
-    s32 sp0;
+BOOL CMapPlacementDataLayerEventRect::LoadData(u8 *data) {
+    s32 i;
+    s32 entryCount;
 
-    MI_CpuCopy8(a1, &sp0, 4);
-    a1 += 4;
-    mUnk_08 = (struct Unk020d6408I *) AllocMemory(sp0 * 0xa, 4);
-    v2 = 0;
-    mUnk_04 = sp0;
-    for (; v2 < sp0; a1 += 0xa, v2++) {
-        MI_CpuCopy8(a1, &mUnk_08[v2].mUnk_00, 2);
-        MI_CpuCopy8(a1 + 2, &mUnk_08[v2].mUnk_02, 2);
-        MI_CpuCopy8(a1 + 4, &mUnk_08[v2].mUnk_04, 2);
-        MI_CpuCopy8(a1 + 6, &mUnk_08[v2].mUnk_06, 2);
-        MI_CpuCopy8(a1 + 8, &mUnk_08[v2].mUnk_08, 2);
+    MI_CpuCopy8(data, &entryCount, 4);
+    data += 4;
+    mEntries = (struct Unk020d6408I *) AllocMemory(entryCount * 0xa, 4);
+    i = 0;
+    mEntryCount = entryCount;
+    for (; i < entryCount; data += 0xa, i++) {
+        MI_CpuCopy8(data, &mEntries[i].mUnk_00, 2);
+        MI_CpuCopy8(data + 2, &mEntries[i].mUnk_02, 2);
+        MI_CpuCopy8(data + 4, &mEntries[i].mUnk_04, 2);
+        MI_CpuCopy8(data + 6, &mEntries[i].mUnk_06, 2);
+        MI_CpuCopy8(data + 8, &mEntries[i].mUnk_08, 2);
     }
-    return 1;
+    return TRUE;
 }
 
-void CMapPlacementDataLayerEventRect::func_v4() {
-    void *v1;
+void CMapPlacementDataLayerEventRect::Release() {
+    void *entries;
 
-    v1 = mUnk_08;
-    if (v1 != 0) {
-        FreeMemory(v1);
-        mUnk_08 = 0;
+    entries = mEntries;
+    if (entries != NULL) {
+        FreeMemory(entries);
+        mEntries = NULL;
     }
-    mUnk_04 = 0;
+    mEntryCount = 0;
 }

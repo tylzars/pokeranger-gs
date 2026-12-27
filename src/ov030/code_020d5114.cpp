@@ -74,7 +74,7 @@ void func_ov030_020d51f0(CSignMemoWindow *a0, Unk020031ac *a1) {
     sp0.mUnk_04 = v1 + 0x24000;
     a0->mUnk_c2c = v3;
     a0->mUnk_c30 = sp0.mUnk_04;
-    a0->func_0203ed2c();
+    a0->Draw();
     set020d51f0(&sp0, v2 + 0xc000, v1 + 0x3000);
     CG2DCell &cell = *a0;
     DrawOamsToOamBuffer(&cell, mode020d51f0(), (OamBuffer *) (&gScreenOamBuffers), &sp0);

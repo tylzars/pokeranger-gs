@@ -15,59 +15,59 @@ struct Unk02029a60;
 class UnkStruct_02029a00;
 class UnkStruct_020287f4;
 
-struct Unk020a3090 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 mUnk_02[8];
+struct MapTextureRow {
+    /* 0 */ u16 mMapId;
+    /* 2 */ u8 mParamNos[8];
 };
 
-struct Unk02027a38B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u16 mUnk_08;
+struct MapEmitterPlacement {
+    /* 00 */ u16 mMapId;
+    /* 02 */ u16 mParamIndex;
+    /* 04 */ u8 mPositionNo;
+    /* 05 */ u8 mPositionFileNo;
+    /* 06 */ u8 mDrawOrderBase;
+    /* 07 */ u8 mDrawOrderOffset;
+    /* 08 */ u16 mDuration;
     /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+    /* 0c */ u16 mInterval;
+    /* 0e */ u16 mIntervalSpread;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
     /* 12 */ u16 mUnk_12;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
+    /* 18 */ u16 mAngleDegrees;
     /* 1a */ u16 mUnk_1a;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u16 mUnk_20;
 };
 
-struct Unk02027504U {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
+struct MapEmitPrimPlacement {
+    /* 00 */ u16 mMapId;
+    /* 02 */ u16 mParamIndex;
+    /* 04 */ u8 mPositionNo;
+    /* 05 */ u8 mPositionFileNo;
+    /* 06 */ u8 mDrawOrderBase;
+    /* 07 */ u8 mDrawOrderOffset;
 };
 
-struct Unk02027504V {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+struct MapModelPlacement {
+    /* 00 */ u16 mMapId;
+    /* 02 */ u16 mModelRowIndex;
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mSecondModelRowIndex;
     /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
+    /* 0a */ u8 mEffectId;
+    /* 0b */ u8 mKind;
     /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
+    /* 0e */ u8 mAnimFileNo;
+    /* 0f */ u8 mSecondAnimFileNo;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
     /* 14 */ u16 mUnk_14;
 };
 
-extern const struct Unk02027504U data_02097a68[0xf6];
-extern const struct Unk02027a38B data_02098218[0x96];
-extern const struct Unk02027504V data_02099730[0x1b4];
-extern struct Unk020a3090 data_020a3090[];
+extern const struct MapEmitPrimPlacement data_02097a68[0xf6];
+extern const struct MapEmitterPlacement data_02098218[0x96];
+extern const struct MapModelPlacement data_02099730[0x1b4];
+extern struct MapTextureRow data_020a3090[];

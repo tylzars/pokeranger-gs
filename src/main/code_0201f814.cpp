@@ -169,9 +169,9 @@ void SignRecognizer::Init(s32 patternFileId, s32 nameFileId) {
     mWriteJobIndex = 0;
     mJobCount = 0;
     gRenderer.Init();
-    data_020b6d20.func_0203eac0();
-    data_020b6d20.mUnk_04 = 0x1000;
-    data_020b6d20.mUnk_c14 = 0x7fff;
+    gFieldCaptureLine.Clear();
+    gFieldCaptureLine.mUnk_04 = 0x1000;
+    gFieldCaptureLine.mColor = 0x7fff;
     SumTexVramBlockSizes();
     Stop();
     InitMarkers();

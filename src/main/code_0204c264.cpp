@@ -198,11 +198,11 @@ s32 CCommuFieldUpperNormal::func_v5() {
                 mUnk_2f8 = 0;
             }
             mUnk_2f8 = new CCommuFieldUpperMap();
-            mUnk_2f8->func_v5(99, 35, 160, 144);
+            mUnk_2f8->InitShownArea(99, 35, 160, 144);
             gHeaps.SetCurrent(a);
         }
         case 4: {
-            if (mUnk_2f8 && mUnk_2f8->func_v3(1, 2, 8) == 0) {
+            if (mUnk_2f8 && mUnk_2f8->Load(1, 2, 8) == 0) {
                 break;
             }
             g = mUnk_180;
@@ -292,7 +292,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
         case 5: {
             s32 a = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            if (mUnk_2f8->func_v9() == 0) {
+            if (mUnk_2f8->TryLocateScreen() == 0) {
                 break;
             }
             Unk020031ac *pos = data_ov002_021260e0->func_v11(-1)->GetPosition();
@@ -313,7 +313,7 @@ CFieldPlayer *CFieldContext::func_v11(s32 a1) {
 void CCommuFieldUpperNormal::func_v6() {
     gMessageFiles.Unload(0x1000112);
     if (mUnk_2f8) {
-        mUnk_2f8->func_v4();
+        mUnk_2f8->Release();
     }
     if (mUnk_2f8) {
         delete mUnk_2f8;
@@ -344,7 +344,7 @@ s32 CCommuFieldUpperNormal::func_v7() {
     mUnk_29c->Update(0x1000);
     gHeaps.SetCurrent(v5);
     if (mUnk_2f8 != 0) {
-        func_020411ac();
+        NopFieldUpperMapUpdate();
     }
     func_0204d668(mUnk_04);
     func_0204e2d8(mUnk_04);
@@ -372,8 +372,8 @@ void CCommuFieldUpperNormal::func_v8() {
     if (!v2) {
         return;
     }
-    v2->func_v7(mUnk_2fc, mUnk_300);
-    func_020411b4(mUnk_2f8);
+    v2->ScrollAndCopyNewTiles(mUnk_2fc, mUnk_300);
+    NopFieldUpperMap(mUnk_2f8);
 }
 
 void CCommuFieldUpperNormal::func_v9() {}
@@ -390,7 +390,7 @@ void CCommuFieldUpperNormal::func_v10() {
     if (v2 == 0) {
         return;
     }
-    v2->func_020411b8();
+    v2->SetViewBgOffsetWrapper();
 }
 
 s32 CCommuFieldUpperNormal::func_0204cf2c() {
@@ -897,7 +897,7 @@ void CCommuFieldUpperNormal::func_0204de5c(s32 a1) {
     func_v13(a1);
     mUnk_128[5] = 0;
     v1 = mUnk_2f8;
-    v1->func_v9();
+    v1->TryLocateScreen();
 }
 
 void CCommuFieldUpperNormal::func_v13(s32 a1) {
@@ -907,7 +907,7 @@ void CCommuFieldUpperNormal::func_v13(s32 a1) {
     if (!v1) {
         return;
     }
-    v1->func_v8(a1);
+    v1->LoadScreenFile(a1);
 }
 
 s32 func_0204decc(CCommuFieldUpperNormal *a0) {
@@ -923,7 +923,7 @@ void CCommuFieldUpperNormal::func_v12(s32 a1, s32 a2) {
     if (!v1) {
         return;
     }
-    v1->func_v6(mUnk_2fc, mUnk_300);
+    v1->ScrollAndCopyView(mUnk_2fc, mUnk_300);
 }
 
 void CCommuFieldUpperNormal::func_0204df14(s32 a1, s32 a2, s32 a3) {

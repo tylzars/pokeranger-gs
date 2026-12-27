@@ -334,9 +334,9 @@ void CFieldActor::func_v2(s32 a1) {
     }
     i = 0;
     if (func_ov002_020e9be0_inline(0x80) && !func_v2_inline2(mUnk_7e0, 0)) {
-        v8 = (CMapPlacementDataLayerWallAttribute *) v6->mUnk_1f74.func_0203fdd8(10);
+        v8 = (CMapPlacementDataLayerWallAttribute *) v6->mUnk_1f74.FindLayer(MAP_LAYER_SHADOW);
         if (v8) {
-            v9 = v8->func_02040834(v8->func_02040910(GetPosition()));
+            v9 = v8->GetTile(v8->GetTileIndexAtPosition(GetPosition()));
             if (v9 >= 1 && v9 <= 50) {
                 i = 1;
             }
@@ -371,9 +371,9 @@ void CFieldActor::func_v3() {
     if (mUnk_5e0.mEnabled) {
         s32 show = 1;
         CMapPlacementDataLayerFloorAttribute *v8 =
-            (CMapPlacementDataLayerFloorAttribute *) v1->mUnk_1f74.func_0203fdd8(8);
+            (CMapPlacementDataLayerFloorAttribute *) v1->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
         if (v8) {
-            s32 v9 = v8->func_02040d1c(v8->func_02040df8(GetPosition()));
+            s32 v9 = v8->GetTile(v8->GetTileIndexAtPosition(GetPosition()));
             if (v9 == 0xe || v9 == 0x1f) {
                 show = 0;
             }
@@ -516,14 +516,14 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     s32 v12;
 
     v2 = 0;
-    v3 = (CMapPlacementDataLayerFloorAttribute *) v1->mUnk_1f74.func_0203fdd8(8);
+    v3 = (CMapPlacementDataLayerFloorAttribute *) v1->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
     v4 = (mUnk_7dc & 0x200) != 0;
     v5 = mUnk_7b6;
     v6 = -1;
     if (v4 == 0) {
-        v7 = data_020b7954.func_0203f478(data_ov002_021260e0->mUnk_1f30);
+        v7 = gFieldMapDataManage.GetRow(data_ov002_021260e0->mUnk_1f30);
         if (v3 != 0) {
-            v2 = v3->func_02040d1c(v3->func_02040df8(GetPosition()));
+            v2 = v3->GetTile(v3->GetTileIndexAtPosition(GetPosition()));
         }
         switch (v2) {
             case 0:

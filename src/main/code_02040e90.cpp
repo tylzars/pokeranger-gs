@@ -21,392 +21,393 @@
 #include "code_02069274.h"
 
 CFieldUpperMap::CFieldUpperMap() {
-    mUnk_98 = 0;
-    mUnk_a4 = 0;
-    mUnk_9c = 0;
+    mIsViewCopied = FALSE;
+    mLoadStep = 0;
+    mBuffer = NULL;
 }
 
 CFieldUpperMap::~CFieldUpperMap() {}
 
-void CFieldUpperMap::func_v2() {
-    mUnk_94 = 0;
-    mUnk_a0 = -1;
+void CFieldUpperMap::Reset() {
+    mPaletteNo = 0;
+    mScreenFileId = -1;
 }
 
-void CFieldUpperMap::func_v5(s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void CFieldUpperMap::InitShownArea(s32 screenX, s32 screenY, s32 width, s32 height) {
+    s32 widthForHalf;
+    s32 heightForHalf;
+    s32 widthForColumns;
+    s32 heightForRows;
+    s32 rows;
 
-    mUnk_a8 = a3;
-    mUnk_ac = a4;
-    mUnk_b0 = a1;
-    mUnk_b4 = a2;
-    v1 = mUnk_a8;
-    mUnk_b8 = v1 / 2;
-    v2 = mUnk_ac;
-    mUnk_bc = v2 / 2;
-    v3 = mUnk_a8;
-    mUnk_c0 = v3 / 8;
-    v4 = mUnk_ac;
-    v5 = v4 / 8;
-    mUnk_c4 = v5;
-    mUnk_c8 = mUnk_c0 * v5;
-    if (mUnk_9c != 0) {
-        delete mUnk_9c;
-        mUnk_9c = 0;
+    mShownWidth = width;
+    mShownHeight = height;
+    mShownX = screenX;
+    mShownY = screenY;
+    widthForHalf = mShownWidth;
+    mShownHalfWidth = widthForHalf / 2;
+    heightForHalf = mShownHeight;
+    mShownHalfHeight = heightForHalf / 2;
+    widthForColumns = mShownWidth;
+    mBufferColumns = widthForColumns / 8;
+    heightForRows = mShownHeight;
+    rows = heightForRows / 8;
+    mBufferRows = rows;
+    mBufferEntryCount = mBufferColumns * rows;
+    if (mBuffer != NULL) {
+        delete mBuffer;
+        mBuffer = NULL;
     }
-    mUnk_9c = new u16[mUnk_c8];
+    mBuffer = new u16[mBufferEntryCount];
 }
 
 static inline s32 isDone02040ff8(s32 x) {
     return x == 5;
 }
-s32 CFieldUpperMap::func_v3(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
+BOOL CFieldUpperMap::Load(s32 screen, s32 bgNo, s32 paletteNo) {
+    s32 step;
 
-    v1 = mUnk_a4;
-    switch (v1) {
+    step = mLoadStep;
+    switch (step) {
         case 0:
-            mUnk_04.mBg = a2 | (a1 * 0x4);
-            mUnk_04.LoadFile(&mUnk_04.mCharFile, 0x234d, 0);
-            mUnk_a4 = 1;
+            mBgFiles.mBg = bgNo | (screen * 0x4);
+            mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x234d, NULL);
+            mLoadStep = 1;
         case 1:
-            if (!isDone02040ff8(mUnk_04.mCharFile.mUnk_14)) {
+            if (!isDone02040ff8(mBgFiles.mCharFile.mUnk_14)) {
                 break;
             }
-            mUnk_04.LoadFile(&mUnk_04.mPaletteFile, 0x234c, 0);
-            mUnk_a4 = 2;
+            mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x234c, NULL);
+            mLoadStep = 2;
         case 2:
-            if (!isDone02040ff8(mUnk_04.mPaletteFile.mUnk_14)) {
+            if (!isDone02040ff8(mBgFiles.mPaletteFile.mUnk_14)) {
                 break;
             }
             DC_StoreAll();
-            mUnk_94 = a3;
-            mUnk_04.UploadChars(0, 0, 0);
-            mUnk_04.UploadPalette(0, a3 * 0x20, 0x80);
-            mUnk_04.UnloadCharFile();
-            mUnk_04.UnloadPaletteFile();
-            mUnk_a4 = 3;
-            func_020417fc(mUnk_a8, mUnk_ac);
-            mUnk_a0 = -1;
+            mPaletteNo = paletteNo;
+            mBgFiles.UploadChars(0, 0, 0);
+            mBgFiles.UploadPalette(0, paletteNo * 0x20, 0x80);
+            mBgFiles.UnloadCharFile();
+            mBgFiles.UnloadPaletteFile();
+            mLoadStep = 3;
+            SetupView(mShownWidth, mShownHeight);
+            mScreenFileId = -1;
         case 3:
-            return 1;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void CFieldUpperMap::func_v8(s32 a1) {
-    if (a1 == mUnk_a0) {
+void CFieldUpperMap::LoadScreenFile(s32 fileId) {
+    if (fileId == mScreenFileId) {
         return;
     }
-    mUnk_04.LoadFile(&mUnk_04.mScreenFile, a1, mUnk_cc);
-    mUnk_a0 = a1;
+    mBgFiles.LoadFile(&mBgFiles.mScreenFile, fileId, mScreenFileBuffer);
+    mScreenFileId = fileId;
 }
 
-s32 CFieldUpperMap::func_v9() {
-    s32 v1;
+BOOL CFieldUpperMap::TryLocateScreen() {
+    BOOL isLoaded;
 
-    v1 = mUnk_04.mScreenFile.mUnk_14 == 5;
-    if (v1 == 0) {
-        return 0;
+    isLoaded = mBgFiles.mScreenFile.mUnk_14 == 5;
+    if (isLoaded == FALSE) {
+        return FALSE;
     }
-    mUnk_5c = mUnk_04.mScreenFile.GetRawData();
-    mUnk_98 = 0;
-    return 1;
+    mScreenData = mBgFiles.mScreenFile.GetRawData();
+    mIsViewCopied = FALSE;
+    return TRUE;
 }
 
-void CFieldUpperMap::func_v4() {
-    mUnk_04.UnloadScreenFile();
-    if (mUnk_9c == 0) {
+void CFieldUpperMap::Release() {
+    mBgFiles.UnloadScreenFile();
+    if (mBuffer == NULL) {
         return;
     }
-    delete mUnk_9c;
-    mUnk_9c = 0;
+    delete mBuffer;
+    mBuffer = NULL;
 }
 
-s32 func_020411ac(void) {
+s32 NopFieldUpperMapUpdate(void) {
     return -2;
 }
 
-void func_020411b4(CFieldUpperMap *a0) {}
+void NopFieldUpperMap(CFieldUpperMap *map) {}
 
-void CFieldUpperMap::func_020411b8() {
-    func_020418ac();
+void CFieldUpperMap::SetViewBgOffsetWrapper() {
+    SetViewBgOffset();
 }
 
-void CFieldUpperMap::func_v6(s32 a1, s32 a2) {
-    s32 b16;
-    s32 b12;
-    s32 b8;
-    s32 b4;
+void CFieldUpperMap::ScrollAndCopyView(s32 centerX, s32 centerY) {
+    s32 tileX;
+    s32 tileY;
+    s32 tileWidth;
+    s32 tileHeight;
 
-    func_020417f0(a1 - mUnk_b8, a2 - mUnk_bc);
-    b16 = mUnk_8c;
-    b12 = mUnk_90;
-    func_020416f8(&b16, &b12, &b8, &b4);
-    func_02041454(b16, b12, b8, b4);
-    mUnk_98 = 1;
+    SetScroll(centerX - mShownHalfWidth, centerY - mShownHalfHeight);
+    tileX = mScrollX;
+    tileY = mScrollY;
+    GetTileRect(&tileX, &tileY, &tileWidth, &tileHeight);
+    CopyTileRect(tileX, tileY, tileWidth, tileHeight);
+    mIsViewCopied = TRUE;
 }
 
-void CFieldUpperMap::func_v7(s32 a1, s32 a2) {
-    s32 v2;
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 sp20;
-    s32 sp1c;
-    s32 sp18;
-    s32 sp14;
-    s32 sp10;
-    s32 spc;
-    s32 sp8;
-    s32 sp4;
+void CFieldUpperMap::ScrollAndCopyNewTiles(s32 centerX, s32 centerY) {
+    s32 left;
+    s32 top;
+    s32 oldRight;
+    s32 oldBottom;
+    s32 newWidth;
+    s32 newLeft;
+    s32 newHeight;
+    s32 newTop;
+    s32 right;
+    BOOL copied;
+    s32 bottom;
+    s32 leftEdge;
+    s32 oldEdgeY;
+    s32 newEdgeY;
+    s32 topEdge;
+    s32 oldLeft;
+    s32 oldTop;
+    s32 leftNow;
+    s32 topNow;
+    s32 oldTileX;
+    s32 oldTileY;
+    s32 oldColumns;
+    s32 oldRows;
+    s32 tileX;
+    s32 tileY;
+    s32 columns;
+    s32 rows;
 
-    if (mUnk_98 == 0) {
+    if (mIsViewCopied == FALSE) {
         return;
     }
-    v2 = a1 - mUnk_b8;
-    v1 = a2 - mUnk_bc;
-    sp20 = mUnk_8c;
-    sp1c = mUnk_90;
-    func_020416f8(&sp20, &sp1c, &sp18, &sp14);
-    v3 = sp20 + sp18;
-    v4 = sp1c + sp14;
-    func_020417f0(v2, v1);
-    sp10 = mUnk_8c;
-    spc = mUnk_90;
-    func_020416f8(&sp10, &spc, &sp8, &sp4);
-    v5 = sp8;
-    v6 = sp10;
-    v8 = sp4;
-    v9 = spc;
-    v10 = v6 + v5;
-    v11 = 0;
-    v12 = v9 + v8;
-    if (v6 != sp20 || v5 > sp18) {
-        if (v6 < sp20 && v10 >= sp20) {
-            v13 = sp10;
-            func_02041454(v13, v9, sp20 - v13, v8);
-            v11 = 1;
+    left = centerX - mShownHalfWidth;
+    top = centerY - mShownHalfHeight;
+    oldTileX = mScrollX;
+    oldTileY = mScrollY;
+    GetTileRect(&oldTileX, &oldTileY, &oldColumns, &oldRows);
+    oldRight = oldTileX + oldColumns;
+    oldBottom = oldTileY + oldRows;
+    SetScroll(left, top);
+    tileX = mScrollX;
+    tileY = mScrollY;
+    GetTileRect(&tileX, &tileY, &columns, &rows);
+    newWidth = columns;
+    newLeft = tileX;
+    newHeight = rows;
+    newTop = tileY;
+    right = newLeft + newWidth;
+    copied = FALSE;
+    bottom = newTop + newHeight;
+    if (newLeft != oldTileX || newWidth > oldColumns) {
+        if (newLeft < oldTileX && right >= oldTileX) {
+            leftEdge = tileX;
+            CopyTileRect(leftEdge, newTop, oldTileX - leftEdge, newHeight);
+            copied = TRUE;
         }
-        if (v10 > v3 && sp10 < v3) {
-            func_02041454(v3, spc, v10 - v3, sp4);
-            v11 = 1;
-        }
-    }
-    v14 = sp1c;
-    v15 = spc;
-    if (v15 != v14 || sp4 > sp14) {
-        if (v15 < v14 && v12 >= v14) {
-            v16 = spc;
-            func_02041454(sp10, v16, sp8, v14 - v16);
-            v11 = 1;
-        }
-        if (v12 > v4 && spc < v4) {
-            func_02041454(sp10, v4, sp8, v12 - v4);
-            v11 = 1;
+        if (right > oldRight && tileX < oldRight) {
+            CopyTileRect(oldRight, tileY, right - oldRight, rows);
+            copied = TRUE;
         }
     }
-    if (v11 != 0) {
+    oldEdgeY = oldTileY;
+    newEdgeY = tileY;
+    if (newEdgeY != oldEdgeY || rows > oldRows) {
+        if (newEdgeY < oldEdgeY && bottom >= oldEdgeY) {
+            topEdge = tileY;
+            CopyTileRect(tileX, topEdge, columns, oldEdgeY - topEdge);
+            copied = TRUE;
+        }
+        if (bottom > oldBottom && tileY < oldBottom) {
+            CopyTileRect(tileX, oldBottom, columns, bottom - oldBottom);
+            copied = TRUE;
+        }
+    }
+    if (copied != FALSE) {
         return;
     }
-    v17 = sp20;
-    if (v10 >= v17) {
-        v18 = sp1c;
-        if (v12 >= v18) {
-            v19 = sp10;
-            if (v19 <= v3) {
-                v20 = spc;
-                if (v20 <= v4) {
+    oldLeft = oldTileX;
+    if (right >= oldLeft) {
+        oldTop = oldTileY;
+        if (bottom >= oldTop) {
+            leftNow = tileX;
+            if (leftNow <= oldRight) {
+                topNow = tileY;
+                if (topNow <= oldBottom) {
                     return;
                 }
             }
         }
     }
-    func_02041454(sp10, spc, sp8, sp4);
+    CopyTileRect(tileX, tileY, columns, rows);
 }
 
-void CFieldUpperMap::func_02041454(s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u16 *v12;
-    s32 v2;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v18;
-    s32 v22;
-    u16 *v23;
-    u16 *v24;
-    s32 v25;
+void CFieldUpperMap::CopyTileRect(s32 tileX, s32 tileY, s32 columns, s32 rows) {
+    s32 mapColumns;
+    s32 vramRows;
+    s32 firstColumn;
+    s32 firstRow;
+    s32 columnCount;
+    s32 vramColumns;
+    s32 i;
+    u16 *entry;
+    s32 mapRows;
+    s32 j;
+    s32 column;
+    s32 rowNo;
+    s32 mapEntry;
+    s32 nextColumn;
+    s32 line;
+    s32 remaining;
+    s32 runStart;
+    s32 bufferColumn;
+    s32 vramColumn;
+    s32 runLength;
+    s32 bufferColumns;
+    s32 vramRemaining;
+    u16 *source;
+    u16 *dest;
+    s32 nextLine;
 
-    v1 = mUnk_6c / 8;
-    v2 = mUnk_70 / 8;
-    v4 = a1;
-    v5 = a2;
-    v6 = a3;
-    a4 = a4;
-    v7 = mUnk_7c / 8;
-    v3 = mUnk_80 / 8;
-    if (mUnk_5c == 0) {
+    mapColumns = mScreenMapWidth / 8;
+    mapRows = mScreenMapHeight / 8;
+    firstColumn = tileX;
+    firstRow = tileY;
+    columnCount = columns;
+    rows = rows;
+    vramColumns = mVramWidth / 8;
+    vramRows = mVramHeight / 8;
+    if (mScreenData == NULL) {
         return;
     }
-    v8 = 0;
-    if (a3 > 0) {
+    i = 0;
+    if (columns > 0) {
         do {
-            v9 = 0;
-            v10 = v4 + v8;
-            for (; v9 < a4; v9++) {
-                v11 = v5 + v9;
-                v12 = func_02041734(mUnk_9c, v10, v11, mUnk_c0, mUnk_c4);
-                if (!(v10 >= 0 && v10 < v1 && v11 >= 0 && v11 < v2)) {
-                    *v12 = 0;
+            j = 0;
+            column = firstColumn + i;
+            for (; j < rows; j++) {
+                rowNo = firstRow + j;
+                entry = GetBufferEntryPtr(mBuffer, column, rowNo, mBufferColumns, mBufferRows);
+                if (!(column >= 0 && column < mapColumns && rowNo >= 0 && rowNo < mapRows)) {
+                    *entry = 0;
                 } else {
-                    v13 = *func_020417a4(mUnk_5c, v10, v11, v1, v2);
-                    *v12 = (v13 & 0xfff) | (v13 + (mUnk_94 * 0x1000)) & 0xf000;
+                    mapEntry = *GetScreenEntryPtr(mScreenData, column, rowNo, mapColumns, mapRows);
+                    *entry = (mapEntry & 0xfff) | (mapEntry + (mPaletteNo * 0x1000)) & 0xf000;
                 }
             }
-            v14 = v8 + 1;
-            v8 = v14;
-        } while (v14 < v6);
+            nextColumn = i + 1;
+            i = nextColumn;
+        } while (nextColumn < columnCount);
     }
-    v15 = 0;
-    if (a4 <= 0) {
+    line = 0;
+    if (rows <= 0) {
         return;
     }
     do {
-        v16 = v6;
-        v17 = v4;
-        while (v16 > 0) {
-            v18 = mUnk_c0;
-            v19 = v17 % v18;
-            v20 = v17 % v7;
-            if (v19 < 0) {
-                v19 = v18 - -v19 % v18;
+        remaining = columnCount;
+        runStart = firstColumn;
+        while (remaining > 0) {
+            bufferColumns = mBufferColumns;
+            bufferColumn = runStart % bufferColumns;
+            vramColumn = runStart % vramColumns;
+            if (bufferColumn < 0) {
+                bufferColumn = bufferColumns - -bufferColumn % bufferColumns;
             }
-            if (v20 < 0) {
-                v20 = v7 - -v20 % v7;
+            if (vramColumn < 0) {
+                vramColumn = vramColumns - -vramColumn % vramColumns;
             }
-            v21 = v18 - v19;
-            v22 = v7 - v20;
-            if (v21 >= v22) {
-                v21 = v22;
+            runLength = bufferColumns - bufferColumn;
+            vramRemaining = vramColumns - vramColumn;
+            if (runLength >= vramRemaining) {
+                runLength = vramRemaining;
             }
-            if (v21 > v16) {
-                v21 = v16;
+            if (runLength > remaining) {
+                runLength = remaining;
             }
-            v23 = func_02041734(mUnk_9c, v19, v15 + v5, v18, mUnk_c4);
-            v24 = func_020417a4(0, v20, v15 + v5, v7, v3);
-            NNS_GfdRegisterNewVramTransferTask(GetBgVramTransferType(mUnk_04.mBg, 1), (u32) v24, v23, v21 << 1);
-            v16 -= v21;
-            v17 += v21;
+            source = GetBufferEntryPtr(mBuffer, bufferColumn, line + firstRow, bufferColumns, mBufferRows);
+            dest = GetScreenEntryPtr(0, vramColumn, line + firstRow, vramColumns, vramRows);
+            NNS_GfdRegisterNewVramTransferTask(GetBgVramTransferType(mBgFiles.mBg, 1), (u32) dest, source,
+                                               runLength << 1);
+            remaining -= runLength;
+            runStart += runLength;
         }
-        v25 = v15 + 1;
-        v15 = v25;
-    } while (v25 < a4);
+        nextLine = line + 1;
+        line = nextLine;
+    } while (nextLine < rows);
 }
 
-void CFieldUpperMap::func_020416f8(s32 *a1, s32 *a2, s32 *a3, s32 *a4) {
-    s32 v1;
-    s32 v2;
+void CFieldUpperMap::GetTileRect(s32 *x, s32 *y, s32 *columns, s32 *rows) {
+    s32 viewWidth;
+    s32 viewHeight;
 
-    v1 = mUnk_84;
-    v2 = mUnk_88;
-    *a1 = *a1 >> 3;
-    *a2 = *a2 >> 3;
-    *a3 = v1 >> 3;
-    *a4 = v2 >> 3;
+    viewWidth = mViewWidth;
+    viewHeight = mViewHeight;
+    *x = *x >> 3;
+    *y = *y >> 3;
+    *columns = viewWidth >> 3;
+    *rows = viewHeight >> 3;
 }
 
-u16 *CFieldUpperMap::func_02041734(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    s32 v1;
-    s32 v2;
+u16 *CFieldUpperMap::GetBufferEntryPtr(u16 *buffer, s32 column, s32 row, s32 columns, s32 rows) {
+    s32 wrappedColumn;
+    s32 wrappedRow;
 
-    v1 = a2;
-    v2 = a3;
-    if (v1 < 0) {
-        v1 = a4 - -v1 % a4;
+    wrappedColumn = column;
+    wrappedRow = row;
+    if (wrappedColumn < 0) {
+        wrappedColumn = columns - -wrappedColumn % columns;
     }
-    if (v2 < 0) {
-        v2 = a5 - -v2 % a5;
+    if (wrappedRow < 0) {
+        wrappedRow = rows - -wrappedRow % rows;
     }
-    v1 = v1 % a4;
-    v2 = v2 % a5;
-    return &a1[v2 * a4 + v1];
+    wrappedColumn = wrappedColumn % columns;
+    wrappedRow = wrappedRow % rows;
+    return &buffer[wrappedRow * columns + wrappedColumn];
 }
 
-u16 *CFieldUpperMap::func_020417a4(u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    u32 v5;
-    s32 v4;
-    s32 v3;
-    s32 v2;
-    u16 *v1;
+u16 *CFieldUpperMap::GetScreenEntryPtr(u16 *entries, s32 column, s32 row, s32 columns, s32 rows) {
+    u32 rowBits;
+    s32 blockColumn;
+    s32 wrappedRow;
+    s32 wrappedColumn;
+    u16 *block;
 
-    v1 = a1;
-    v2 = a2 % a4;
-    v3 = a3 % a5;
-    if (v2 >= 0x20) {
-        v1 += 0x400;
+    block = entries;
+    wrappedColumn = column % columns;
+    wrappedRow = row % rows;
+    if (wrappedColumn >= 0x20) {
+        block += 0x400;
     }
-    v4 = v2 & 0x1f;
-    v5 = v3 << 0x1b;
-    if (v3 >= 0x20) {
-        v1 += 0x800;
+    blockColumn = wrappedColumn & 0x1f;
+    rowBits = wrappedRow << 0x1b;
+    if (wrappedRow >= 0x20) {
+        block += 0x800;
     }
-    return &v1[v4 + (v5 >> 0x16)];
+    return &block[blockColumn + (rowBits >> 0x16)];
 }
 
-void CFieldUpperMap::func_020417f0(s32 a1, s32 a2) {
-    mUnk_8c = a1;
-    mUnk_90 = a2;
+void CFieldUpperMap::SetScroll(s32 x, s32 y) {
+    mScrollX = x;
+    mScrollY = y;
 }
 
-void CFieldUpperMap::func_020417fc(s32 a1, s32 a2) {
-    mUnk_6c = 0x200;
-    mUnk_70 = 0x200;
-    mUnk_7c = 0x100;
-    mUnk_80 = 0x100;
-    mUnk_84 = a1;
-    mUnk_88 = a2;
-    mUnk_60 = func_02041830();
+void CFieldUpperMap::SetupView(s32 viewWidth, s32 viewHeight) {
+    mScreenMapWidth = 0x200;
+    mScreenMapHeight = 0x200;
+    mVramWidth = 0x100;
+    mVramHeight = 0x100;
+    mViewWidth = viewWidth;
+    mViewHeight = viewHeight;
+    mVramScreenMap = GetVramScreenMap();
 }
 
-void *CFieldUpperMap::func_02041830() {
-    s32 v1;
+void *CFieldUpperMap::GetVramScreenMap() {
+    s32 bgNo;
 
-    v1 = mUnk_04.mBg;
-    switch (v1) {
+    bgNo = mBgFiles.mBg;
+    switch (bgNo) {
         case 0:
             return G2_GetBG0ScrPtr();
         case 1:
@@ -424,10 +425,10 @@ void *CFieldUpperMap::func_02041830() {
         case 7:
             return (void *) G2S_GetBG3ScrPtr();
         default:
-            return 0;
+            return NULL;
     }
 }
 
-void CFieldUpperMap::func_020418ac() {
-    SetBgOffset(mUnk_04.mBg, mUnk_8c - mUnk_b0, mUnk_90 - mUnk_b4);
+void CFieldUpperMap::SetViewBgOffset() {
+    SetBgOffset(mBgFiles.mBg, mScrollX - mShownX, mScrollY - mShownY);
 }

@@ -619,19 +619,19 @@ struct UnkStruct_020ea1a0 {
     /* 9d8 */ CFieldPartnerPokemonState mUnk_9d8;
 };
 
-struct UnkStruct_0203f8b4 {
-    UnkStruct_0203f8b4();
-    ~UnkStruct_0203f8b4();
-    s32 func_0203f8b4(s32 a1);
-    s32 func_0203f8f4();
-    void func_0203fa74();
-    class CMapPlacementDataLayerBase *func_0203fb18(u8 *a1);
-    void *func_0203fdd8(s32 a1);
+struct MapPlacementData {
+    MapPlacementData();
+    ~MapPlacementData();
+    BOOL Load(s32 a1);
+    BOOL CreateLayers();
+    void Release();
+    class CMapPlacementDataLayerBase *CreateLayer(u8 *a1);
+    void *FindLayer(s32 a1);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ class CMapPlacementDataLayerBase **mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ CBinaryFile mUnk_0c;
+    /* 00 */ BOOL mIsCreated;
+    /* 04 */ class CMapPlacementDataLayerBase **mLayers;
+    /* 08 */ s32 mLayerCount;
+    /* 0c */ CBinaryFile mFile;
 };
 
 struct UnkStruct_02105938 {
@@ -902,7 +902,7 @@ public:
     /* 1f6e */ s16 mUnk_1f6e;
     /* 1f70 */ u16 mUnk_1f70;
     /* 1f72 */ u8 pad_1f72[0x2];
-    /* 1f74 */ struct UnkStruct_0203f8b4 mUnk_1f74;
+    /* 1f74 */ struct MapPlacementData mUnk_1f74;
     /* 1f98 */ struct UnkStruct_02105938 mUnk_1f98;
     /* 1fa0 */ CScriptData mUnk_1fa0;
     /* 1fb8 */ CScriptData mUnk_1fb8;

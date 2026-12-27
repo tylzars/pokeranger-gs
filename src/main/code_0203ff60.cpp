@@ -21,13 +21,13 @@
 #include "fx_mtx44.h"
 #include "code_02070dfc.h"
 
-s32 CMapPlacementDataLayerNpc::func_v3(u8 *a1) {
-    func_0203f5b8(a1, data_0209c358, 0xc);
+BOOL CMapPlacementDataLayerNpc::LoadData(u8 *data) {
+    LoadEntries(data, gNpcEntryColumns, 0xc);
 }
 
-s32 CMapPlacementDataLayerNpc::func_v0() {
-    return 2;
+s32 CMapPlacementDataLayerNpc::GetLayerKind() {
+    return MAP_LAYER_NPC;
 }
 
-const struct UnkU8x2 data_0209c358[12] = {{0, 2}, {1, 2}, {2, 1},  {3, 1},  {4, 2},  {5, 2},
-                                          {8, 2}, {9, 2}, {10, 2}, {11, 2}, {12, 2}, {7, 1}};
+const struct UnkU8x2 gNpcEntryColumns[12] = {{0, 2}, {1, 2}, {2, 1},  {3, 1},  {4, 2},  {5, 2},
+                                             {8, 2}, {9, 2}, {10, 2}, {11, 2}, {12, 2}, {7, 1}};

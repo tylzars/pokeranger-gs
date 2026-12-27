@@ -62,9 +62,9 @@ class CCommuFieldUpperMap : public CFieldUpperMap {
 public:
     CCommuFieldUpperMap();
     virtual ~CCommuFieldUpperMap();
-    virtual void func_v6(s32 a1, s32 a2);
-    virtual void func_v7(s32 a1, s32 a2);
-    virtual void func_v8(s32 a1);
+    virtual void ScrollAndCopyView(s32 a1, s32 a2);
+    virtual void ScrollAndCopyNewTiles(s32 a1, s32 a2);
+    virtual void LoadScreenFile(s32 a1);
 
     /* 28cc */ struct BgFiles mUnk_28cc;
     /* 2924 */ s32 mUnk_2924;

@@ -18,16 +18,16 @@ void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
     s16 sp6;
     s16 sp4;
 
-    v1 = (CMapPlacementDataLayerRunawayPoint *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(6);
+    v1 = (CMapPlacementDataLayerRunawayPoint *) data_ov002_021260e0->mUnk_1f74.FindLayer(MAP_LAYER_RUNAWAY_POINT);
     func_ov002_020fe19c();
-    v2 = v1->func_020401ac(a1);
+    v2 = v1->AllocSpot(a1);
     if (v2 < 0) {
-        v1->func_02040338(a1);
-        v2 = v1->func_020401ac(a1);
+        v1->ClearSpots(a1);
+        v2 = v1->AllocSpot(a1);
     }
     mUnk_bd2 = a1;
     mUnk_bd3 = v2;
-    func_020403f8(v1, mUnk_bd2, v2, &sp6, &sp4);
+    GetRunawaySpotPosition(v1, mUnk_bd2, v2, &sp6, &sp4);
     v3 = sp4 * 0x1000;
     sp8.mUnk_00 = sp6 * 0x1000;
     sp8.mUnk_04 = v3;

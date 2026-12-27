@@ -78,10 +78,10 @@ void CSignMemoRegisterState::func_v1(CSignMemoContext *param_1, s32 a2) {
             if (v3 != 0) {
                 return;
             }
-            data_020b6d20.func_0203f0f0(param_1->mUnk_9c, 0);
-            v4 = data_020b6d20.mUnk_c08;
-            MIi_CpuCopy32(data_020b6d20.mUnk_0c, mUnk_40.mUnk_0c, v4 << 3);
-            mUnk_40.mUnk_c08 = v4;
+            gFieldCaptureLine.StorePoints(param_1->mUnk_9c, 0);
+            v4 = gFieldCaptureLine.mPointCount;
+            MIi_CpuCopy32(gFieldCaptureLine.mPoints, mUnk_40.mPoints, v4 << 3);
+            mUnk_40.mPointCount = v4;
             mUnk_40.func_ov030_020d5088();
             GX_SetVisiblePlane(3);
             GX_ResetBankForSubOBJ();

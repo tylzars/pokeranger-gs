@@ -58,110 +58,110 @@
 #include "main/code_0205b768.h"
 #include "main/code_0205c3a4.h"
 
-CFieldCaptureLine data_020b6d20;
+CFieldCaptureLine gFieldCaptureLine;
 
 extern "C" char SDK_OVERLAY_OV004_ID[];
 
 extern "C" char SDK_OVERLAY_OV004_ID[];
 
-void CFieldCaptureLine::func_0203eac0() {
-    mUnk_c08 = 0;
-    mUnk_c24 = 0;
-    mUnk_c0c = 0;
+void CFieldCaptureLine::Clear() {
+    mPointCount = 0;
+    mPaletteNo = 0;
+    mLength = 0;
 }
 
-void CFieldCaptureLine::func_0203ead4(struct ActorData *a1) {
-    mUnk_c20 = a1;
+void CFieldCaptureLine::SetData(struct ActorData *data) {
+    mData = data;
 }
 
-s32 CFieldCaptureLine::func_0203eadc(s32 a1, s32 a2) {
-    u32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
+BOOL CFieldCaptureLine::AddPoint(s32 x, s32 y) {
+    u32 count;
+    u32 index;
+    s32 deltaX;
+    s32 deltaY;
 
-    v1 = mUnk_c08;
-    if (v1 < 0x100 && mUnk_c0c < mUnk_c10) {
-        mUnk_0c[v1].mUnk_00 = a1;
-        mUnk_0c[mUnk_c08].mUnk_04 = a2;
-        v2 = mUnk_c08;
-        if (v2 >= 1) {
-            v3 = (&mUnk_0c[v2])[-1].mUnk_00 - a1;
-            if (v3 < 0) {
-                v3 = -v3;
+    count = mPointCount;
+    if (count < 0x100 && mLength < mLengthLimit) {
+        mPoints[count].mUnk_00 = x;
+        mPoints[mPointCount].mUnk_04 = y;
+        index = mPointCount;
+        if (index >= 1) {
+            deltaX = (&mPoints[index])[-1].mUnk_00 - x;
+            if (deltaX < 0) {
+                deltaX = -deltaX;
             }
-            v4 = (&mUnk_0c[v2])[-1].mUnk_04 - a2;
-            if (v4 < 0) {
-                v4 = -v4;
+            deltaY = (&mPoints[index])[-1].mUnk_04 - y;
+            if (deltaY < 0) {
+                deltaY = -deltaY;
             }
-            if (v3 > 0x4000 || v4 > 0x4000) {
-                mUnk_808[mUnk_c08] = ComputeApproxLength(v3, v4);
-                mUnk_c0c = mUnk_c0c + mUnk_808[mUnk_c08];
-                mUnk_c08 = mUnk_c08 + 1;
+            if (deltaX > 0x4000 || deltaY > 0x4000) {
+                mSegmentLengths[mPointCount] = ComputeApproxLength(deltaX, deltaY);
+                mLength = mLength + mSegmentLengths[mPointCount];
+                mPointCount = mPointCount + 1;
             }
         } else {
-            mUnk_c08 = v2 + 1;
+            mPointCount = index + 1;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CFieldCaptureLine::func_0203eb9c(s32 a1, s32 a2) {
-    struct Unk020031ac v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+BOOL CFieldCaptureLine::ExtendTo(s32 targetX, s32 targetY) {
+    struct Unk020031ac last;
+    s32 deltaX;
+    s32 deltaY;
+    s32 length;
+    s32 dirX;
+    s32 dirY;
+    s32 stepCount;
+    s32 i;
     s32 v9;
 
-    if (mUnk_c08 == 0) {
-        return func_0203eadc(a1, a2);
+    if (mPointCount == 0) {
+        return AddPoint(targetX, targetY);
     }
-    func_0203f0bc(&v1);
-    v2 = a1 - v1.mUnk_00;
-    if (v2 < 0) {
-        v2 = -v2;
+    GetLastPoint(&last);
+    deltaX = targetX - last.mUnk_00;
+    if (deltaX < 0) {
+        deltaX = -deltaX;
     }
-    v3 = a2 - v1.mUnk_04;
-    if (v3 < 0) {
-        v3 = -v3;
+    deltaY = targetY - last.mUnk_04;
+    if (deltaY < 0) {
+        deltaY = -deltaY;
     }
-    if (FX_Mul(v2, v2) + FX_Mul(v3, v3) >= 0x40000) {
-        v4 = ComputeApproxLength(v2, v3);
-        v5 = ((s64) (a1 - v1.mUnk_00) << 12) / v4;
-        v6 = ((s64) (a2 - v1.mUnk_04) << 12) / v4;
-        v7 = (s32) (((s64) v4 << 12) / 0x8000) >> 12;
-        for (v8 = 0; v8 < v7; v8++) {
-            func_0203f0bc(&v1);
-            if (func_0203eadc(v1.mUnk_00 + FX_Mul(v5, 0x8000), v1.mUnk_04 + FX_Mul(v6, 0x8000)) == 0) {
-                return 0;
+    if (FX_Mul(deltaX, deltaX) + FX_Mul(deltaY, deltaY) >= 0x40000) {
+        length = ComputeApproxLength(deltaX, deltaY);
+        dirX = ((s64) (targetX - last.mUnk_00) << 12) / length;
+        dirY = ((s64) (targetY - last.mUnk_04) << 12) / length;
+        stepCount = (s32) (((s64) length << 12) / 0x8000) >> 12;
+        for (i = 0; i < stepCount; i++) {
+            GetLastPoint(&last);
+            if (AddPoint(last.mUnk_00 + FX_Mul(dirX, 0x8000), last.mUnk_04 + FX_Mul(dirY, 0x8000)) == FALSE) {
+                return FALSE;
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
-void CFieldCaptureLine::func_0203ed2c() {
-    if (mUnk_c08 < 2) {
+void CFieldCaptureLine::Draw() {
+    if (mPointCount < 2) {
         return;
     }
     gRenderer.AddDrawable(this);
 }
 
-s32 CFieldCaptureLine::func_v2(s32 a1, struct Unk020031ac *a2) {
-    u32 v1;
+s32 CFieldCaptureLine::func_v2(s32 depth, struct Unk020031ac *position) {
+    u32 segmentCount;
 
     G3_RestoreMtx(0);
-    G3_Translate(0, 0, a1 + 1);
-    v1 = mUnk_c08 - 1;
-    if (v1 <= 1) {
-        v1 = 1;
+    G3_Translate(0, 0, depth + 1);
+    segmentCount = mPointCount - 1;
+    if (segmentCount <= 1) {
+        segmentCount = 1;
     }
-    return v1;
+    return segmentCount;
 }
 
 static inline CTextureBase *func_0203ed84_inline(struct ActorData *a0, u32 a1) {
@@ -183,97 +183,100 @@ static inline void func_0203ed84_inline6(s16 a0, s16 a1) {
     reg_G3_TEXCOORD = a0 | ((u16) a1 << 0x10);
 }
 
-void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
-    struct Unk020031ac v1[256];
-    CTextureBase *v3;
-    u32 v4;
-    u16 v5;
-    s32 v6;
-    struct ActorData *v7;
-    s32 v8;
-    s32 v9;
+void CFieldCaptureLine::func_v3(IDrawableListener *listener) {
+    struct Unk020031ac normals[256];
+    CTextureBase *texture;
+    u32 i;
+    u16 angle;
+    s32 texT;
+    struct ActorData *data;
+    s32 normalX;
+    s32 normalY;
 
-    if (mUnk_c08 >= 2) {
-        for (v4 = 0; v4 < mUnk_c08 - 1; v4++) {
-            v5 = FX_Atan2Idx(mUnk_0c[v4 + 1].mUnk_04 - mUnk_0c[v4].mUnk_04,
-                             mUnk_0c[v4 + 1].mUnk_00 - mUnk_0c[v4].mUnk_00);
-            v1[v4].mUnk_00 = FX_SinCosTable_[(v5 >> 4) * 2];
-            v1[v4].mUnk_04 = FX_SinCosTable_[(v5 >> 4) * 2 + 1];
+    if (mPointCount >= 2) {
+        for (i = 0; i < mPointCount - 1; i++) {
+            angle =
+                FX_Atan2Idx(mPoints[i + 1].mUnk_04 - mPoints[i].mUnk_04, mPoints[i + 1].mUnk_00 - mPoints[i].mUnk_00);
+            normals[i].mUnk_00 = FX_SinCosTable_[(angle >> 4) * 2];
+            normals[i].mUnk_04 = FX_SinCosTable_[(angle >> 4) * 2 + 1];
         }
-        v1[mUnk_c08 - 1] = v1[mUnk_c08 - 2];
-        v7 = mUnk_c20;
-        v3 = func_0203ed84_inline(v7, 0);
-        struct TexturePalette *palette = v7->mPalette.mPalette;
-        reg_G3_TEXIMAGE_PARAM = ((u16) v3->mVramKey & ~0xe0000000) | (v3->mFormat << 0x1a) | 0x230000 | 0x61000000;
-        func_0203ed84_inline5(func_0203ed84_inline2(palette) + (mUnk_c24 << 5), palette->mFormat);
+        normals[mPointCount - 1] = normals[mPointCount - 2];
+        data = mData;
+        texture = func_0203ed84_inline(data, 0);
+        struct TexturePalette *palette = data->mPalette.mPalette;
+        reg_G3_TEXIMAGE_PARAM =
+            ((u16) texture->mVramKey & ~0xe0000000) | (texture->mFormat << 0x1a) | 0x230000 | 0x61000000;
+        func_0203ed84_inline5(func_0203ed84_inline2(palette) + (mPaletteNo << 5), palette->mFormat);
         G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
-        G3_Color(mUnk_c14);
+        G3_Color(mColor);
         G3_Begin(3);
-        v8 = v1[0].mUnk_00;
-        v9 = v1[0].mUnk_04;
+        normalX = normals[0].mUnk_00;
+        normalY = normals[0].mUnk_04;
         func_0203ed84_inline6(0x20000 >> 8, 0);
-        G3_Vtx((mUnk_0c[0].mUnk_00 + (v8 << 2)) >> 0xc, (mUnk_0c[0].mUnk_04 - (v9 << 2)) >> 0xc, 0);
+        G3_Vtx((mPoints[0].mUnk_00 + (normalX << 2)) >> 0xc, (mPoints[0].mUnk_04 - (normalY << 2)) >> 0xc, 0);
         func_0203ed84_inline6(0, 0);
-        G3_Vtx((mUnk_0c[0].mUnk_00 - (v8 << 2)) >> 0xc, (mUnk_0c[0].mUnk_04 + (v9 << 2)) >> 0xc, 0);
-        for (v4 = 0; v4 < mUnk_c08 - 1; v4++) {
-            s32 idx = FX_Atan2Idx(v1[v4].mUnk_04 + v1[v4 + 1].mUnk_04, v1[v4].mUnk_00 + v1[v4 + 1].mUnk_00) >> 4;
+        G3_Vtx((mPoints[0].mUnk_00 - (normalX << 2)) >> 0xc, (mPoints[0].mUnk_04 + (normalY << 2)) >> 0xc, 0);
+        for (i = 0; i < mPointCount - 1; i++) {
+            s32 idx =
+                FX_Atan2Idx(normals[i].mUnk_04 + normals[i + 1].mUnk_04, normals[i].mUnk_00 + normals[i + 1].mUnk_00) >>
+                4;
             s32 sin = FX_SinCosTable_[idx * 2];
             s32 cos = FX_SinCosTable_[idx * 2 + 1];
             s32 dx = cos * 4;
             s32 dy = sin * 4;
-            v6 = (v4 & 0x1f) << 12;
-            func_0203ed84_inline6(0x20000 >> 8, v6 >> 8);
-            G3_Vtx((mUnk_0c[v4 + 1].mUnk_00 + dx) >> 0xc, (mUnk_0c[v4 + 1].mUnk_04 - dy) >> 0xc, v4);
-            func_0203ed84_inline6(0, v6 >> 8);
-            G3_Vtx((mUnk_0c[v4 + 1].mUnk_00 - dx) >> 0xc, (mUnk_0c[v4 + 1].mUnk_04 + dy) >> 0xc, v4);
+            texT = (i & 0x1f) << 12;
+            func_0203ed84_inline6(0x20000 >> 8, texT >> 8);
+            G3_Vtx((mPoints[i + 1].mUnk_00 + dx) >> 0xc, (mPoints[i + 1].mUnk_04 - dy) >> 0xc, i);
+            func_0203ed84_inline6(0, texT >> 8);
+            G3_Vtx((mPoints[i + 1].mUnk_00 - dx) >> 0xc, (mPoints[i + 1].mUnk_04 + dy) >> 0xc, i);
         }
         G3_End();
     }
-    if (a1) {
-        a1->OnDrawDone();
+    if (listener) {
+        listener->OnDrawDone();
     }
 }
 
-s32 CFieldCaptureLine::func_0203f0bc(struct Unk020031ac *a1) {
-    s32 v1;
-    Unk020031ac *v2;
-    s32 v3;
+BOOL CFieldCaptureLine::GetLastPoint(struct Unk020031ac *point) {
+    s32 count;
+    Unk020031ac *points;
+    s32 last;
 
-    v1 = mUnk_c08;
-    if (v1 == 0) {
-        return 0;
+    count = mPointCount;
+    if (count == 0) {
+        return FALSE;
     }
-    v2 = mUnk_0c;
-    v3 = v1 - 1;
+    points = mPoints;
+    last = count - 1;
     struct P2s32 {
         s32 x, y;
     };
-    *(P2s32 *) &a1->mUnk_00 = *(P2s32 *) &v2[v3].mUnk_00;
-    return 1;
+    *(P2s32 *) &point->mUnk_00 = *(P2s32 *) &points[last].mUnk_00;
+    return TRUE;
 }
 
-void CFieldCaptureLine::func_0203f0f0(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    u32 v3;
+void CFieldCaptureLine::StorePoints(s32 slot, s32 overwrite) {
+    s32 count;
+    BOOL isFilled;
+    u32 i;
 
-    v1 = mUnk_c08;
-    if (v1 == 0) {
+    count = mPointCount;
+    if (count == 0) {
         return;
     }
-    if (a2 == 0) {
-        v2 = func_0205c3a4_inline7()->mUnk_5d0c.mUnk_00[a1] != 0;
-        if (v2 == 1) {
+    if (overwrite == 0) {
+        isFilled = func_0205c3a4_inline7()->mUnk_5d0c.mUnk_00[slot] != FALSE;
+        if (isFilled == TRUE) {
             return;
         }
     }
-    v3 = 0;
-    func_0205c3a4_inline7()->mUnk_5d0c.mUnk_00[a1] = v1 - 1;
-    if (v3 >= mUnk_c08) {
+    i = 0;
+    func_0205c3a4_inline7()->mUnk_5d0c.mUnk_00[slot] = count - 1;
+    if (i >= mPointCount) {
         return;
     }
-    for (; v3 < mUnk_c08; v3++) {
-        func_0205c3a4_inline7()->mUnk_1f0c[a1][v3 * 2] = mUnk_0c[v3].mUnk_00 >> 0xc;
-        func_0205c3a4_inline7()->mUnk_1f0c[a1][v3 * 2 + 1] = mUnk_0c[v3].mUnk_04 >> 0xc;
+    for (; i < mPointCount; i++) {
+        func_0205c3a4_inline7()->mUnk_1f0c[slot][i * 2] = mPoints[i].mUnk_00 >> 0xc;
+        func_0205c3a4_inline7()->mUnk_1f0c[slot][i * 2 + 1] = mPoints[i].mUnk_04 >> 0xc;
     }
 }

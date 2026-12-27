@@ -90,11 +90,11 @@ void CFieldPlayer::func_v2(s32 a1) {
     if (mUnk_83c != 2) {
         return;
     }
-    v2 = (CMapPlacementDataLayerFloorAttribute *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(8);
+    v2 = (CMapPlacementDataLayerFloorAttribute *) data_ov002_021260e0->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
     if (!v2) {
         return;
     }
-    if (v2->func_02040d1c(v2->func_02040df8(GetPosition())) == 2) {
+    if (v2->GetTile(v2->GetTileIndexAtPosition(GetPosition())) == 2) {
         if (mUnk_5e0.mData != mUnk_824) {
             mUnk_5e0.SetData(mUnk_824, 0);
             mUnk_5e0.func_v5(1, 1);
@@ -239,10 +239,10 @@ s32 CFieldPlayer::func_ov002_021005e0() {
     s32 v3;
 
     mUnk_7f4 = 0;
-    v1 = (CMapPlacementDataLayerFloorAttribute *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(8);
+    v1 = (CMapPlacementDataLayerFloorAttribute *) data_ov002_021260e0->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
     v2 = 1;
     if (v1) {
-        v3 = v1->func_02040d1c(v1->func_02040df8(GetPosition()));
+        v3 = v1->GetTile(v1->GetTileIndexAtPosition(GetPosition()));
         if (v3 == 0xe || v3 == 0x1f) {
             v2 = 0;
         }
@@ -356,10 +356,10 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
         }
         mHeightMotion.mBaseHeight = 0;
         CMapPlacementDataLayerFloorAttribute *m =
-            (CMapPlacementDataLayerFloorAttribute *) g->mUnk_1f74.func_0203fdd8(8);
+            (CMapPlacementDataLayerFloorAttribute *) g->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
         s32 n = 0;
         if (m != NULL) {
-            n = m->func_02040d1c(m->func_02040df8(GetPosition()));
+            n = m->GetTile(m->GetTileIndexAtPosition(GetPosition()));
         }
         if (n == 14 || n == 31) {
             func_ov002_02100c6c(0x4000, 0, -0x2000, 0x333, 0x3000, 0, 0x10000, 0x10, 2);
@@ -429,10 +429,10 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
     v1 = a1;
     v7 = a2 >= 0 ? a6 : -a6;
     v4 = data_ov002_021260e0;
-    v8 = (CMapPlacementDataLayerWallAttribute *) v4->mUnk_1f74.func_0203fdd8(9);
-    v9 = (CMapPlacementDataLayerFloorAttribute *) v4->mUnk_1f74.func_0203fdd8(8);
+    v8 = (CMapPlacementDataLayerWallAttribute *) v4->mUnk_1f74.FindLayer(MAP_LAYER_WALL_ATTRIBUTE);
+    v9 = (CMapPlacementDataLayerFloorAttribute *) v4->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
     if (v8) {
-        v10 = v8->mUnk_10;
+        v10 = v8->mTileSize;
         if (a2 != 0) {
             v11 = (s32 *) GetPosition();
             v7 = (v10 * ((v7 + *v11 >> 0xc) / v10) + v10 / 2 << 0xc) - GetPosition()->mUnk_00;
@@ -469,19 +469,19 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
     sp1c.mUnk_00 = v15;
     v16 = &sp1c;
     if (a9 != 0 && v8) {
-        v17 = v8->func_02040834(v8->func_02040910(v16));
+        v17 = v8->GetTile(v8->GetTileIndexAtPosition(v16));
         v18 = 0;
         if (v9) {
-            v18 = v9->func_02040d1c(v9->func_02040df8(&sp1c));
+            v18 = v9->GetTile(v9->GetTileIndexAtPosition(&sp1c));
         }
         v19 = &sp1c;
-        while (func_02040980(v17) != 0 || v17 == 0x3d || v18 == 0xe || v18 == 0x1f || func_02040980(v17) != 0) {
+        while (IsSolidTile(v17) != 0 || v17 == 0x3d || v18 == 0xe || v18 == 0x1f || IsSolidTile(v17) != 0) {
             sp1c.mUnk_04 = sp1c.mUnk_04 + 0x10000;
             mUnk_858 = mUnk_858 + 0x10000;
             a7 += 0x10000;
-            v17 = v8->func_02040834(v8->func_02040910(v19));
+            v17 = v8->GetTile(v8->GetTileIndexAtPosition(v19));
             if (v9) {
-                v18 = v9->func_02040d1c(v9->func_02040df8(v19));
+                v18 = v9->GetTile(v9->GetTileIndexAtPosition(v19));
             }
         }
     }

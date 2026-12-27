@@ -716,7 +716,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
 
     CCommuDataManager *g = a->mUnk_7c;
     g->mUnk_fc.func_0204b7b4(a->mUnk_54);
-    void *l = mUnk_1f74.func_0203fdd8(5);
+    void *l = mUnk_1f74.FindLayer(MAP_LAYER_START_POINT);
     u8 k = mUnk_1f30;
     struct Unk020422a4B *q = &data_020b874c.mUnk_12c[g->func_v29()].mUnk_21a;
     q->mUnk_01 = (q->mUnk_01 & 0xf0) | (k & 0xf);
@@ -763,7 +763,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
             if (r == NULL) {
                 continue;
             }
-            struct UnkS16x2 *u = (struct UnkS16x2 *) func_02040068((CMapPlacementDataLayerActor *) l, i);
+            struct UnkS16x2 *u = (struct UnkS16x2 *) FindPlacementEntry((CMapPlacementDataLayerActor *) l, i);
             if (u == NULL) {
                 continue;
             }

@@ -21,192 +21,192 @@
 #include "fx_mtx44.h"
 #include "code_02070dfc.h"
 
-s32 CMapPlacementDataLayerObject::func_v3(u8 *a1) {
-    return func_0203f5b8(a1, data_0209c38c, 0xb);
+BOOL CMapPlacementDataLayerObject::LoadData(u8 *data) {
+    return LoadEntries(data, gObjectEntryColumns, 0xb);
 }
 
-struct Unk020400f8B *func_02040068(class CMapPlacementDataLayerActor *a0, s32 a1) {
-    s32 v2;
-    struct Unk020400f8B *v4;
-    struct Unk020400f8B *v3;
-    s32 v1;
+struct Unk020400f8B *FindPlacementEntry(class CMapPlacementDataLayerActor *layer, s32 pointId) {
+    s32 i;
+    struct Unk020400f8B *entry;
+    struct Unk020400f8B *entries;
+    s32 count;
 
-    v1 = a0->mUnk_04;
-    v2 = 0;
-    if (v1 > 0) {
-        v3 = a0->mUnk_08;
-        v4 = v3;
+    count = layer->mEntryCount;
+    i = 0;
+    if (count > 0) {
+        entries = layer->mEntries;
+        entry = entries;
         do {
-            if (a1 == v4->mUnk_0e) {
-                return &v3[v2];
+            if (pointId == entry->mUnk_0e) {
+                return &entries[i];
             }
-            v2++;
-            v4++;
-        } while (v2 < v1);
+            i++;
+            entry++;
+        } while (i < count);
     }
-    return 0;
+    return NULL;
 }
 
-struct Unk020400f8B *func_020400b0(class CMapPlacementDataLayerActor *a0, s32 a1) {
-    for (s32 i = 0; i < a0->mUnk_04; i++) {
-        if (a1 == a0->mUnk_08[i].mUnk_0e) {
-            return &a0->mUnk_08[i];
+struct Unk020400f8B *FindPlacementEntryTwin(class CMapPlacementDataLayerActor *layer, s32 pointId) {
+    for (s32 i = 0; i < layer->mEntryCount; i++) {
+        if (pointId == layer->mEntries[i].mUnk_0e) {
+            return &layer->mEntries[i];
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 CMapPlacementDataLayerRunawayPoint::func_020400f8(s32 a1) {
-    s32 v2;
-    struct Unk020400f8B *v3;
-    s32 v1;
+s32 CMapPlacementDataLayerRunawayPoint::FindEntryIndex(s32 pointId) {
+    s32 i;
+    struct Unk020400f8B *entry;
+    s32 count;
 
-    v1 = mUnk_04;
-    v2 = 0;
-    if (v1 > 0) {
-        v3 = mUnk_08;
+    count = mEntryCount;
+    i = 0;
+    if (count > 0) {
+        entry = mEntries;
         do {
-            if (a1 == v3->mUnk_0e) {
-                return v2;
+            if (pointId == entry->mUnk_0e) {
+                return i;
             }
-            v2++;
-            v3++;
-        } while (v2 < v1);
+            i++;
+            entry++;
+        } while (i < count);
     }
     return -1;
 }
 
-s32 CMapPlacementDataLayerRunawayPoint::func_v3(u8 *a1) {
-    s32 v2;
+BOOL CMapPlacementDataLayerRunawayPoint::LoadData(u8 *data) {
+    s32 i;
 
-    if (CMapPlacementDataLayerObject::func_v3(a1) == 0) {
-        return 0;
+    if (CMapPlacementDataLayerObject::LoadData(data) == FALSE) {
+        return FALSE;
     }
-    if (mUnk_0c != 0) {
-        delete mUnk_0c;
-        mUnk_0c = 0;
+    if (mSpots != NULL) {
+        delete mSpots;
+        mSpots = NULL;
     }
-    mUnk_0c = new struct Unk020401acB[mUnk_04];
-    for (v2 = 0; v2 < mUnk_04; v2++) {
-        func_02040360(v2);
+    mSpots = new struct RunawaySpots[mEntryCount];
+    for (i = 0; i < mEntryCount; i++) {
+        ClearSpotsByIndex(i);
     }
-    return 1;
+    return TRUE;
 }
 
-s32 CMapPlacementDataLayerRunawayPoint::func_020401ac(s32 a1) {
-    s32 v1;
-    struct Unk020401acB *v2;
-    s32 v3;
-    s32 v4;
-    struct Unk020401acB *v6;
+s32 CMapPlacementDataLayerRunawayPoint::AllocSpot(s32 pointId) {
+    s32 index;
+    struct RunawaySpots *spots;
+    s32 spot;
+    s32 i;
+    struct RunawaySpots *pointSpots;
 
-    v1 = func_020400f8(a1);
-    if (v1 < 0) {
+    index = FindEntryIndex(pointId);
+    if (index < 0) {
         return -1;
     }
-    v2 = mUnk_0c;
-    if (v2[v1].mUnk_00[0] == 0) {
-        v3 = 0;
+    spots = mSpots;
+    if (spots[index].mIsTaken[0] == FALSE) {
+        spot = 0;
     } else {
-        v3 = data_020c20bc_inline(8);
-        v2 = mUnk_0c;
-        v6 = &mUnk_0c[v1];
-        for (v4 = 0; v4 < 8; v4++) {
-            if (v6->mUnk_00[v3 + 1] == 0) {
-                v3++;
+        spot = data_020c20bc_inline(8);
+        spots = mSpots;
+        pointSpots = &mSpots[index];
+        for (i = 0; i < 8; i++) {
+            if (pointSpots->mIsTaken[spot + 1] == FALSE) {
+                spot++;
                 break;
             }
-            v3 = (v3 + 1) % 8;
+            spot = (spot + 1) % 8;
         }
-        if (v4 >= 8) {
-            v3 = -1;
+        if (i >= 8) {
+            spot = -1;
         }
     }
-    if (v3 >= 0) {
-        v2[v1].mUnk_00[v3] = 1;
-        return v3;
+    if (spot >= 0) {
+        spots[index].mIsTaken[spot] = TRUE;
+        return spot;
     }
     return -1;
 }
 
-CMapPlacementDataLayerRunawayPoint::CMapPlacementDataLayerRunawayPoint() : mUnk_0c(0) {}
+CMapPlacementDataLayerRunawayPoint::CMapPlacementDataLayerRunawayPoint() : mSpots(NULL) {}
 
 CMapPlacementDataLayerRunawayPoint::~CMapPlacementDataLayerRunawayPoint() {
-    if (mUnk_0c != 0) {
-        delete mUnk_0c;
-        mUnk_0c = 0;
+    if (mSpots != NULL) {
+        delete mSpots;
+        mSpots = NULL;
     }
 }
 
-void CMapPlacementDataLayerRunawayPoint::func_02040338(s32 a1) {
-    if (!mUnk_0c) {
+void CMapPlacementDataLayerRunawayPoint::ClearSpots(s32 pointId) {
+    if (!mSpots) {
         return;
     }
-    func_02040360(func_020400f8(a1));
+    ClearSpotsByIndex(FindEntryIndex(pointId));
 }
 
-void CMapPlacementDataLayerRunawayPoint::func_02040360(s32 a1) {
-    s32 v1;
+void CMapPlacementDataLayerRunawayPoint::ClearSpotsByIndex(s32 index) {
+    s32 i;
 
-    if (mUnk_0c == 0) {
+    if (mSpots == NULL) {
         return;
     }
-    if (a1 < 0) {
+    if (index < 0) {
         return;
     }
-    for (v1 = 0; v1 < 9; v1++) {
-        mUnk_0c[a1].mUnk_00[v1] = 0;
+    for (i = 0; i < 9; i++) {
+        mSpots[index].mIsTaken[i] = FALSE;
     }
 }
 
-void CMapPlacementDataLayerRunawayPoint::func_020403a0(s32 a1, s32 a2) {
-    if (!mUnk_0c) {
+void CMapPlacementDataLayerRunawayPoint::FreeSpot(s32 pointId, s32 spot) {
+    if (!mSpots) {
         return;
     }
-    func_020403d0(func_020400f8(a1), a2);
+    FreeSpotByIndex(FindEntryIndex(pointId), spot);
 }
 
-void CMapPlacementDataLayerRunawayPoint::func_020403d0(s32 a1, s32 a2) {
-    struct Unk020401acB *v1;
+void CMapPlacementDataLayerRunawayPoint::FreeSpotByIndex(s32 index, s32 spot) {
+    struct RunawaySpots *spots;
 
-    v1 = mUnk_0c;
-    if (!v1) {
+    spots = mSpots;
+    if (!spots) {
         return;
     }
-    if (a1 < 0) {
+    if (index < 0) {
         return;
     }
-    v1[a1].mUnk_00[a2] = 0;
+    spots[index].mIsTaken[spot] = FALSE;
 }
 
-void func_020403f8(CMapPlacementDataLayerActor *a0, s32 a1, s32 a2, s16 *a3, s16 *a4) {
-    struct Unk020400f8B *v1;
-    s32 v3;
-    struct Unk020403f8Y b0;
+void GetRunawaySpotPosition(CMapPlacementDataLayerActor *layer, s32 pointId, s32 spot, s16 *outX, s16 *outY) {
+    struct Unk020400f8B *entry;
+    s32 degrees;
+    struct SpotOffset offset;
 
-    v1 = func_020400b0(a0, a1);
-    if (!v1) {
+    entry = FindPlacementEntryTwin(layer, pointId);
+    if (!entry) {
         return;
     }
-    *a3 = v1->mUnk_00;
-    *a4 = v1->mUnk_02;
-    if (a2 == 0) {
+    *outX = entry->mUnk_00;
+    *outY = entry->mUnk_02;
+    if (spot == 0) {
         return;
     }
-    v3 = (a2 - 1) * 0x2d + MATH_Rand16_i(&gRandContext, 0x28);
-    u16 r = (v3 << 0x10) / 0x168;
-    func_02070dfc(&b0, FX_SinCosTable_[(r >> 4) * 2], FX_SinCosTable_[(r >> 4) * 2 + 1]);
-    *a3 += FX_Mul(b0.mUnk_00, 0x10000) >> 12;
-    *a4 += FX_Mul(b0.mUnk_04, 0x10000) >> 12;
+    degrees = (spot - 1) * 0x2d + MATH_Rand16_i(&gRandContext, 0x28);
+    u16 angle = (degrees << 0x10) / 0x168;
+    func_02070dfc(&offset, FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
+    *outX += FX_Mul(offset.mX, 0x10000) >> 12;
+    *outY += FX_Mul(offset.mY, 0x10000) >> 12;
 }
 
-s32 CMapPlacementDataLayerRunawayPoint::func_v0() {
-    return 6;
+s32 CMapPlacementDataLayerRunawayPoint::GetLayerKind() {
+    return MAP_LAYER_RUNAWAY_POINT;
 }
 
-s32 CMapPlacementDataLayerObject::func_v0() {
-    return 3;
+s32 CMapPlacementDataLayerObject::GetLayerKind() {
+    return MAP_LAYER_OBJECT;
 }
 
-const struct UnkU8x2 data_0209c38c[11] = {{0, 2}, {1, 2}, {3, 2},  {4, 2},  {5, 2}, {6, 2},
-                                          {8, 2}, {9, 2}, {10, 2}, {11, 2}, {12, 2}};
+const struct UnkU8x2 gObjectEntryColumns[11] = {{0, 2}, {1, 2}, {3, 2},  {4, 2},  {5, 2}, {6, 2},
+                                                {8, 2}, {9, 2}, {10, 2}, {11, 2}, {12, 2}};

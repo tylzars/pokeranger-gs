@@ -109,8 +109,8 @@ s32 CFieldTargetLineHandle::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
 s32 CFieldTargetLineHandle::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     mUnk_0c = a2;
     mUnk_10 = a3;
-    mUnk_70.mUnk_18 = a2;
-    mUnk_70.mUnk_1c = a3;
+    mUnk_70.mEndX = a2;
+    mUnk_70.mEndY = a3;
     if (mUnk_28) {
         mUnk_28->SetPositionXY(a2, a3);
     }
@@ -129,8 +129,8 @@ void CFieldTargetLineHandle::func_ov002_020d3c7c(Unk020031ac *a1) {
     s32 v2;
     CActor *v3;
 
-    mUnk_70.mUnk_10 = a1->mUnk_00;
-    mUnk_70.mUnk_14 = a1->mUnk_04;
+    mUnk_70.mStartX = a1->mUnk_00;
+    mUnk_70.mStartY = a1->mUnk_04;
     v1 = mUnk_28;
     if (v1) {
         v1->func_v3();

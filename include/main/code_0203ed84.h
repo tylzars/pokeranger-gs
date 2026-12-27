@@ -5,7 +5,7 @@
 #include "main/code_02012314.h"
 
 class IDrawableListener;
-struct UnkStruct_0203f8b4;
+struct MapPlacementData;
 struct Unk0203f478;
 struct Unk0203f4a8;
 struct Unk020400f8B;
@@ -138,46 +138,56 @@ struct Unk020d6408I {
     /* 08 */ u16 mUnk_08;
 };
 
+// CMapPlacementDataLayerBase::GetLayerKind
+#define MAP_LAYER_ENEMY 1
+#define MAP_LAYER_NPC 2
+#define MAP_LAYER_OBJECT 3
+#define MAP_LAYER_EVENT_RECT 4
+#define MAP_LAYER_START_POINT 5
+#define MAP_LAYER_RUNAWAY_POINT 6
+#define MAP_LAYER_FLOOR_ATTRIBUTE 8
+#define MAP_LAYER_WALL_ATTRIBUTE 9
+#define MAP_LAYER_SHADOW 0xa
 class CMapPlacementDataLayerBase {
 public:
-    virtual s32 func_v0() = 0;
+    virtual s32 GetLayerKind() = 0;
     virtual ~CMapPlacementDataLayerBase() {}
-    virtual s32 func_v3(u8 *a1) = 0;
-    virtual void func_v4() = 0;
+    virtual BOOL LoadData(u8 *a1) = 0;
+    virtual void Release() = 0;
 
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ s32 mEntryCount;
 };
 
 class CMapPlacementDataLayerActor : public CMapPlacementDataLayerBase {
 public:
     CMapPlacementDataLayerActor() {
-        mUnk_04 = 0;
-        mUnk_08 = 0;
+        mEntryCount = 0;
+        mEntries = 0;
     }
-    virtual s32 func_v0() = 0;
+    virtual s32 GetLayerKind() = 0;
     virtual ~CMapPlacementDataLayerActor() {
-        func_v4();
+        Release();
     }
-    virtual s32 func_v3(u8 *a1) = 0;
-    virtual void func_v4();
-    s32 func_0203f5b8(u8 *a1, const struct UnkU8x2 *a2, s32 a3);
+    virtual BOOL LoadData(u8 *a1) = 0;
+    virtual void Release();
+    BOOL LoadEntries(u8 *a1, const struct UnkU8x2 *a2, s32 a3);
 
-    /* 8 */ struct Unk020400f8B *mUnk_08;
+    /* 8 */ struct Unk020400f8B *mEntries;
 };
 
 class CFieldTargetLine : public CDrawable {
 public:
     CFieldTargetLine() : mUnk_0c(0) {
-        mUnk_20 = 0x7fff;
+        mColor = 0x7fff;
         mUnk_04 = 0x7fffffff;
     }
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
 
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
+    /* 10 */ s32 mStartX;
+    /* 14 */ s32 mStartY;
+    /* 18 */ s32 mEndX;
+    /* 1c */ s32 mEndY;
+    /* 20 */ u16 mColor;
 };

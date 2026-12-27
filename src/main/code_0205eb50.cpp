@@ -211,6 +211,6 @@ void func_0205f0d0(u8 *a0) {
     data_020bd4c0.func_0205f544(0x9b8);
     data_020bd4e8.func_0205f5f0();
     data_020bd4e8.func_0205f600(0x9b9);
-    data_020b7954.func_0203f420();
+    gFieldMapDataManage.Load();
     gBinaryFileLoadManage->SetAsync(v2, "StationedParamDataManage.cpp", 0x4b, data_020a8898);
 }

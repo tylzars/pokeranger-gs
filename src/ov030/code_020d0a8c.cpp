@@ -145,7 +145,7 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
         if (CSignMemoListState_func_v0_inline5(data_020bd32c, i) == TRUE &&
             data_ov030_020d5ed0.func_ov030_020d0968(i) >= 0) {
             mUnk_c50[mUnk_1b1ec].func_ov030_020d51a8();
-            mUnk_c50[mUnk_1b1ec].func_0203ead4(v1);
+            mUnk_c50[mUnk_1b1ec].SetData(v1);
             mUnk_c50[mUnk_1b1ec].mUnk_c28 = 0x2aa;
             CSignMemoListState_func_v0_inline(&mUnk_c50[mUnk_1b1ec], mUnk_1b1ec);
             Unk020bd320A *v4 = data_020bd32c.func_0205c3a4_inline();
@@ -153,7 +153,7 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
             mUnk_c50[mUnk_1b1ec].func_ov030_020d5088();
             mUnk_c50[mUnk_1b1ec].mUnk_cc8 = v2;
             mUnk_c50[mUnk_1b1ec].func_ov030_020d5294(v3, v2, i);
-            mUnk_c50[mUnk_1b1ec].mUnk_c24 = 8;
+            mUnk_c50[mUnk_1b1ec].mPaletteNo = 8;
             v3 += 0xc0;
             v2++;
             if (v2 >= 0xf) {
@@ -177,7 +177,7 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
     func_ov030_020d1ad0();
     func_ov030_020d1ecc(mUnk_1b1fc << 2);
     mUnk_10.func_ov030_020d4fa0();
-    mUnk_10.func_0203ead4(v1);
+    mUnk_10.SetData(v1);
     mUnk_10.mUnk_c28 = 0x1000;
     if (data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[mUnk_c50[mUnk_1b1f0].mUnk_c3c] != 0) {
         func_ov030_020d21e8();
@@ -311,7 +311,7 @@ void CSignMemoListState::func_v3() {
         if (mUnk_1b1f0 >= mUnk_1b1ec) {
             return;
         }
-        mUnk_10.func_0203ed2c();
+        mUnk_10.Draw();
         return;
     }
     h = (struct OamBuffer *) &gScreenOamBuffers;

@@ -42,7 +42,7 @@ public:
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 pad_08[0x10];
-    /* 18 */ struct UnkStruct_0203f8b4 mUnk_18;
+    /* 18 */ struct MapPlacementData mUnk_18;
     /* 3c */ struct Unk020474cc mUnk_3c;
 };
 

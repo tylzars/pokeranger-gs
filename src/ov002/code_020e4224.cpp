@@ -103,7 +103,7 @@ void CFieldTeleportState::func_v0(CFieldContext *a1) {
     v1->func_ov002_020f7764(0x7fca, -1);
     d->SetMessageParam(0, ((CFieldPokemon *) a1->mUnk_1f1c)->mUnk_838->mUnk_2e);
     if ((u16) (a1->mUnk_22b8 + 0xfffe) <= 1) {
-        v2 = func_ov002_020e4224(((u8 *) data_020b7954.func_0203f478(a1->mUnk_1f30))[1]);
+        v2 = func_ov002_020e4224(((u8 *) gFieldMapDataManage.GetRow(a1->mUnk_1f30))[1]);
         if (v2 != 0) {
             mUnk_5c = v2->mUnk_02;
             mUnk_60 = v2->mUnk_04;

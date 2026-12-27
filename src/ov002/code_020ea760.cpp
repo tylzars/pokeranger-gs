@@ -394,9 +394,9 @@ s32 CFieldPartyManage::func_ov002_020eaec8(Unk020031ac *a1, Unk020031ac *a2, s32
         if (hit == 1) {
             return 1;
         }
-        void *o = g->mUnk_1f74.func_0203fdd8(9);
+        void *o = g->mUnk_1f74.FindLayer(MAP_LAYER_WALL_ATTRIBUTE);
         if (o != 0) {
-            if (((CMapPlacementDataLayerWallAttribute *) o)->func_020409c4(next, 0, 7) != 0) {
+            if (((CMapPlacementDataLayerWallAttribute *) o)->IsSquareBlocked(next, 0, 7) != 0) {
                 return 1;
             }
         }

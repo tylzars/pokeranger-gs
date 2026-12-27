@@ -1108,7 +1108,7 @@ public:
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ struct UnkStruct_0203f8b4 mUnk_24;
+    /* 24 */ struct MapPlacementData mUnk_24;
     /* 48 */ struct Unk020474cc mUnk_48;
 };
 

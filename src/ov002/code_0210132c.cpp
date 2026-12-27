@@ -307,13 +307,15 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
     s32 e = 0;
     s32 f = a->mUnk_21bc;
     s32 g = 0xffff;
-    CMapPlacementDataLayerFloorAttribute *h = (CMapPlacementDataLayerFloorAttribute *) a->mUnk_1f74.func_0203fdd8(8);
+    CMapPlacementDataLayerFloorAttribute *h =
+        (CMapPlacementDataLayerFloorAttribute *) a->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
     if (h != NULL) {
-        e = h->func_02040d1c(h->func_02040df8(mUnk_08->GetPosition()));
+        e = h->GetTile(h->GetTileIndexAtPosition(mUnk_08->GetPosition()));
     }
-    CMapPlacementDataLayerWallAttribute *i = (CMapPlacementDataLayerWallAttribute *) a->mUnk_1f74.func_0203fdd8(9);
+    CMapPlacementDataLayerWallAttribute *i =
+        (CMapPlacementDataLayerWallAttribute *) a->mUnk_1f74.FindLayer(MAP_LAYER_WALL_ATTRIBUTE);
     if (i != NULL) {
-        i->func_02040834(i->func_02040910(mUnk_08->GetPosition()));
+        i->GetTile(i->GetTileIndexAtPosition(mUnk_08->GetPosition()));
     }
     BOOL j = FALSE;
     Unk020031ac k;
@@ -390,7 +392,7 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
             }
             BOOL p = FALSE;
             if (i != NULL) {
-                switch (i->func_02040834(i->func_02040910(mUnk_08->GetPosition()))) {
+                switch (i->GetTile(i->GetTileIndexAtPosition(mUnk_08->GetPosition()))) {
                     case 51:
                         if (g == 0 || g == 0xe000 || g == 0x2000) {
                             mUnk_08->func_ov002_02100c6c(0, 0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x10000, 8, 0);
@@ -472,7 +474,7 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
                 break;
             }
             if (h != NULL) {
-                s32 q = h->func_02040d1c(h->func_02040df8(mUnk_08->GetPosition()));
+                s32 q = h->GetTile(h->GetTileIndexAtPosition(mUnk_08->GetPosition()));
                 s32 s = data_020bd32c.func_0205c3a4_inline()->mUnk_1e08;
                 s32 r = data_020bd32c.func_0205c3a4_inline()->mUnk_1e04;
                 switch (q) {

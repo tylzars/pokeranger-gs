@@ -104,7 +104,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
     s32 i;
     s32 v3 = v1->func_v29();
     UnkStruct_0204b7b4 *v4 = &data_020b99f8->mUnk_fc;
-    UnkStruct_0203f8b4 *file = &mUnk_24;
+    MapPlacementData *file = &mUnk_24;
     s32 party5;
     s32 party;
     s32 place;
@@ -194,7 +194,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 s32 n = v4->func_0204b7b4(mUnk_14)->mUnk_0c;
 
                 if (n != -1) {
-                    file->func_0203f8b4(n + 0x1e1b);
+                    file->Load(n + 0x1e1b);
                     mUnk_10 = 4;
                     break;
                 }
@@ -206,10 +206,10 @@ s32 CCommuAreaChangeScene::FieldInit() {
             party = v4->mUnk_01;
             place = v4->mUnk_02;
             while (mUnk_14 < v4->mUnk_08) {
-                if (!file->func_0203f8f4()) {
+                if (!file->CreateLayers()) {
                     return -2;
                 }
-                struct Unkov005_020d0154X *p = (struct Unkov005_020d0154X *) file->func_0203fdd8(1);
+                struct Unkov005_020d0154X *p = (struct Unkov005_020d0154X *) file->FindLayer(MAP_LAYER_ENEMY);
                 if (p != NULL) {
                     for (s32 i = 0; i < p->mUnk_04; i++) {
                         struct Unkov005_020d0154Y *e = p->FieldInit_inline2(i);
@@ -246,7 +246,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 }
                 struct Unkov005_020d0154X *q;
                 s32 k;
-                q = (struct Unkov005_020d0154X *) file->func_0203fdd8(3);
+                q = (struct Unkov005_020d0154X *) file->FindLayer(MAP_LAYER_OBJECT);
                 if (q != NULL) {
                     v4->mUnk_0c[mUnk_14].mUnk_03 = q->mUnk_04;
                     for (k = 0; k < v4->mUnk_0c[mUnk_14].mUnk_03; k++) {
@@ -264,13 +264,13 @@ s32 CCommuAreaChangeScene::FieldInit() {
                     }
                 }
                 if (mUnk_14 == party) {
-                    struct Unk020400f8B *q =
-                        func_02040068((CMapPlacementDataLayerActor *) file->func_0203fdd8(5), place);
+                    struct Unk020400f8B *q = FindPlacementEntry(
+                        (CMapPlacementDataLayerActor *) file->FindLayer(MAP_LAYER_START_POINT), place);
 
                     data_ov005_020d13a0.mUnk_ac = q->mUnk_00;
                     data_ov005_020d13a0.mUnk_b0 = q->mUnk_02;
                 }
-                file->func_0203fa74();
+                file->Release();
                 mUnk_14++;
                 if (mUnk_14 >= v4->mUnk_08) {
                     break;

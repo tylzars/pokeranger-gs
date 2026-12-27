@@ -17,93 +17,94 @@
 #include "main/code_0200d218.h"
 #include "unk_virtuals.h"
 
-s32 CMapPlacementDataLayerFloorAttribute::func_v3(u8 *a1) {
-    CMapPlacementDataLayerFloorAttribute *a0 = this;
-    s32 v2;
-    s32 v4;
-    s32 sp10;
-    s32 spc;
-    s32 sp8;
-    s32 sp4;
-    s16 sp0;
+BOOL CMapPlacementDataLayerFloorAttribute::LoadData(u8 *data) {
+    CMapPlacementDataLayerFloorAttribute *layer = this;
+    s32 i;
+    s32 tileValue;
+    s32 tileSize;
+    s32 tileCount;
+    s32 width;
+    s32 height;
+    s16 tile;
 
-    MI_CpuCopy8(a1, &sp10, 4);
-    MI_CpuCopy8(a1 + 4, &spc, 4);
-    MI_CpuCopy8(a1 + 8, &sp8, 4);
-    MI_CpuCopy8(a1 + 0xc, &sp4, 4);
-    a1 += 0x10;
-    a0->mUnk_04 = spc;
-    a0->mUnk_08 = sp8;
-    a0->mUnk_0c = sp4;
-    a0->mUnk_10 = sp10;
-    a0->mUnk_14 = new u16[spc];
-    v2 = 0;
-    if (spc > 0) {
+    MI_CpuCopy8(data, &tileSize, 4);
+    MI_CpuCopy8(data + 4, &tileCount, 4);
+    MI_CpuCopy8(data + 8, &width, 4);
+    MI_CpuCopy8(data + 0xc, &height, 4);
+    data += 0x10;
+    layer->mEntryCount = tileCount;
+    layer->mWidth = width;
+    layer->mHeight = height;
+    layer->mTileSize = tileSize;
+    layer->mTiles = new u16[tileCount];
+    i = 0;
+    if (tileCount > 0) {
         do {
-            MI_CpuCopy8(a1, (&sp0), 2);
-            v4 = sp0;
-            a1 += 2;
-            if (v4 < 0 || v4 >= 0x20) {
-                sp0 = 0;
+            MI_CpuCopy8(data, (&tile), 2);
+            tileValue = tile;
+            data += 2;
+            if (tileValue < 0 || tileValue >= 0x20) {
+                tile = 0;
             }
-            a0->mUnk_14[v2] = sp0;
-            v2++;
-        } while (v2 < spc);
+            layer->mTiles[i] = tile;
+            i++;
+        } while (i < tileCount);
     }
-    return 1;
+    return TRUE;
 }
 
-void CMapPlacementDataLayerFloorAttribute::func_v4() {
-    if (mUnk_14 != 0) {
-        delete[] mUnk_14;
-        mUnk_14 = 0;
+void CMapPlacementDataLayerFloorAttribute::Release() {
+    if (mTiles != NULL) {
+        delete[] mTiles;
+        mTiles = NULL;
     }
-    mUnk_04 = 0;
+    mEntryCount = 0;
 }
 
-s32 CMapPlacementDataLayerFloorAttribute::func_02040d1c(s32 a1) {
-    if (a1 >= 0 && a1 < mUnk_04) {
-        return mUnk_14[a1];
-    }
-    return -1;
-}
-
-s32 CMapPlacementDataLayerFloorAttribute::func_02040d48(struct Unk020031ac *a1, struct UnkS16x2 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    if (a2 && (v1 = a1->mUnk_00) >= 0) {
-        v2 = mUnk_10;
-        if (v1 <= mUnk_08 * v2 << 0xc && (v3 = a1->mUnk_04) >= 0 && v3 <= mUnk_0c * v2 << 0xc) {
-            a2->mUnk_00 = (v1 >> 0xc) / v2;
-            a2->mUnk_02 = (a1->mUnk_04 >> 0xc) / mUnk_10;
-            return 1;
-        }
-    }
-    return 0;
-}
-
-s32 CMapPlacementDataLayerFloorAttribute::func_02040dc8(struct UnkS16x2 *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    v1 = a1->mUnk_00;
-    if (v1 >= 0) {
-        v2 = mUnk_08;
-        if (v1 < v2 && (v3 = a1->mUnk_02) >= 0) {
-            return v1 + v3 * v2;
-        }
+s32 CMapPlacementDataLayerFloorAttribute::GetTile(s32 index) {
+    if (index >= 0 && index < mEntryCount) {
+        return mTiles[index];
     }
     return -1;
 }
 
-s32 CMapPlacementDataLayerFloorAttribute::func_02040df8(struct Unk020031ac *a1) {
-    struct UnkS16x2 b0;
+BOOL CMapPlacementDataLayerFloorAttribute::ComputeTilePosition(struct Unk020031ac *position, struct UnkS16x2 *tile) {
+    s32 positionX;
+    s32 tileSize;
+    s32 positionY;
 
-    if (func_02040d48(a1, &b0) == 0) {
+    if (tile && (positionX = position->mUnk_00) >= 0) {
+        tileSize = mTileSize;
+        if (positionX <= mWidth * tileSize << 0xc && (positionY = position->mUnk_04) >= 0 &&
+            positionY <= mHeight * tileSize << 0xc) {
+            tile->mUnk_00 = (positionX >> 0xc) / tileSize;
+            tile->mUnk_02 = (position->mUnk_04 >> 0xc) / mTileSize;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+s32 CMapPlacementDataLayerFloorAttribute::GetTileIndex(struct UnkS16x2 *tile) {
+    s32 column;
+    s32 width;
+    s32 row;
+
+    column = tile->mUnk_00;
+    if (column >= 0) {
+        width = mWidth;
+        if (column < width && (row = tile->mUnk_02) >= 0) {
+            return column + row * width;
+        }
+    }
+    return -1;
+}
+
+s32 CMapPlacementDataLayerFloorAttribute::GetTileIndexAtPosition(struct Unk020031ac *position) {
+    struct UnkS16x2 tile;
+
+    if (ComputeTilePosition(position, &tile) == FALSE) {
         return -1;
     }
-    return func_02040dc8(&b0);
+    return GetTileIndex(&tile);
 }
