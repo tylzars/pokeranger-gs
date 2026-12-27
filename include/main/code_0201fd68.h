@@ -20,8 +20,8 @@ public:
 };
 
 struct Unk0201fd68C {
-    void Update_inline(s32 a1) {
-        mUnk_04 = a1;
+    void SetAnim(s32 anim) {
+        mUnk_04 = anim;
         mUnk_00->func_v5(1 << mUnk_04, 0);
     }
 

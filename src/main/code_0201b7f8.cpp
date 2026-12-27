@@ -46,8 +46,8 @@ void ScrollList::Reset(s32 itemCount) {
     mEnabled = TRUE;
 }
 
-static inline BOOL Update_inline(struct ScrollList *a0, s32 a1, s32 a2) {
-    if (a1 >= a0->mX && a1 < a0->mX + a0->mWidth && a2 >= a0->mY && a2 < a0->mY + a0->mHeight) {
+static inline BOOL ContainsPoint(struct ScrollList *list, s32 x, s32 y) {
+    if (x >= list->mX && x < list->mX + list->mWidth && y >= list->mY && y < list->mY + list->mHeight) {
         return TRUE;
     }
     return FALSE;
@@ -150,7 +150,7 @@ void ScrollList::Update() {
         } else if (touch->mPressed != 0) {
             s32 touchX = touch->mX;
             s32 touchY = touch->mY;
-            if (Update_inline(this, touchX, touchY)) {
+            if (ContainsPoint(this, touchX, touchY)) {
                 s32 cursorX = mManager->GetComponentX(0, mCursorId);
                 s32 row = (touchY - mY) / 0x10;
                 if (row < mItemCount) {

@@ -44,22 +44,22 @@
 #include "main/code_0201f814.h"
 #include "main/code_02062d28.h"
 
-static inline void Update_inline(StrokePointList *a0, u16 a1, u16 a2) {
-    a0->mPoints[a0->mCount].mX = a1;
-    a0->mPoints[a0->mCount].mY = a2;
-    a0->mCount++;
+static inline void AddStrokePoint(StrokePointList *stroke, u16 x, u16 y) {
+    stroke->mPoints[stroke->mCount].mX = x;
+    stroke->mPoints[stroke->mCount].mY = y;
+    stroke->mCount++;
 }
 
-static inline BOOL Update_inline2(StrokePointList *a0) {
-    return a0->mCount >= a0->mCapacity;
+static inline BOOL IsStrokeFull(StrokePointList *stroke) {
+    return stroke->mCount >= stroke->mCapacity;
 }
 
-static inline BOOL Update_inline3(StrokePointList *a0) {
-    return a0->mCount == 0;
+static inline BOOL IsStrokeEmpty(StrokePointList *stroke) {
+    return stroke->mCount == 0;
 }
 
-static inline BOOL Update_inline4(CActor *a0) {
-    return a0->mAnimPlayer.mCommandPos == 0;
+static inline BOOL IsActorAnimEnded(CActor *actor) {
+    return actor->mAnimPlayer.mCommandPos == 0;
 }
 
 void SignRecognizer::Update() {
@@ -93,7 +93,7 @@ void SignRecognizer::Update() {
         data_020b6d20.func_0203eac0();
         mStroke.mCount = 0;
         data_020b6d20.func_0203eb9c(panel->mX << 12, panel->mY << 12);
-        Update_inline(&mStroke, panel->mX, panel->mY);
+        AddStrokePoint(&mStroke, panel->mX, panel->mY);
         mPenMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
         mStartMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
         mHoldMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
@@ -108,7 +108,7 @@ void SignRecognizer::Update() {
         mPrevAngle = -1;
         mPrevLength = -1;
     } else if (panel->mDown != 0 && mIsPenIgnored == FALSE && mIsDrawing != FALSE) {
-        if (!Update_inline2(&mStroke)) {
+        if (!IsStrokeFull(&mStroke)) {
             if (mHoldStatus == SIGN_HOLD_COUNTING) {
                 s16 offsetX = mStartX - panel->mX;
                 s16 offsetY = mStartY - panel->mY;
@@ -118,7 +118,7 @@ void SignRecognizer::Update() {
                         gSoundManager.StartSeqArc(0xf3);
                         gSoundManager.SetSeqArcVolume(127);
                         gSoundManager.StartSeqArc(0xed);
-                        mPenMarker.Update_inline(1);
+                        mPenMarker.SetAnim(1);
                     }
                     if (mHoldFrames == 60) {
                         gSoundManager.StopSeqArc(0xf3, 0);
@@ -128,19 +128,19 @@ void SignRecognizer::Update() {
                         SetLineData(1);
                         ShowStartMarker(1);
                         mHoldStatus = SIGN_HOLD_DONE;
-                        mPenMarker.Update_inline(2);
+                        mPenMarker.SetAnim(2);
                     }
                 } else {
                     gSoundManager.StopSeqArc(0xf3, 0);
                     mHoldStatus = SIGN_HOLD_NONE;
                     SetLineData(0);
                     ShowStartMarker(0);
-                    mPenMarker.Update_inline(0);
+                    mPenMarker.SetAnim(0);
                 }
             } else if (mHoldStatus == SIGN_HOLD_DONE) {
-                if (Update_inline4(mPenMarker.mUnk_00) == TRUE) {
+                if (IsActorAnimEnded(mPenMarker.mUnk_00) == TRUE) {
                     mHoldStatus = SIGN_HOLD_ANIM_DONE;
-                    mPenMarker.Update_inline(3);
+                    mPenMarker.SetAnim(3);
                 }
             }
             mStatus = SIGN_STATUS_DRAWING;
@@ -153,7 +153,7 @@ void SignRecognizer::Update() {
                     s16 pointX;
                     s16 pointY;
                     s32 length;
-                    Update_inline(&mStroke, panel->mX, panel->mY);
+                    AddStrokePoint(&mStroke, panel->mX, panel->mY);
                     x = panel->mX;
                     y = panel->mY;
                     if (x < mMinX) {
@@ -198,7 +198,7 @@ void SignRecognizer::Update() {
     } else {
         mStatus = SIGN_STATUS_WAITING;
     }
-    if (mIsStrokeEnded != FALSE && !Update_inline3(&mStroke) && mJobCount < 2) {
+    if (mIsStrokeEnded != FALSE && !IsStrokeEmpty(&mStroke) && mJobCount < 2) {
         CopyStrokePointList(&mStroke, &mJobs[mWriteJobIndex].mUnk_04);
         mJobs[mWriteJobIndex].mUnk_00 = 0;
         if (SendJob(&mJobs[mWriteJobIndex])) {
@@ -217,7 +217,7 @@ void SignRecognizer::Update() {
         s32 width;
         s32 height;
         gSoundManager.StopSeqArc(0xf3, 0);
-        mPenMarker.Update_inline(0);
+        mPenMarker.SetAnim(0);
         ShowStartMarker(0);
         mPenMarker.mUnk_00->Disable();
         mStartMarker.mUnk_00->Disable();
@@ -605,7 +605,7 @@ void SignRecognizer::InitMarkers() {
         penMarker->mFixedSortKey = 0x3000;
     }
     mPenMarker.mUnk_00 = penMarker;
-    mPenMarker.Update_inline(0);
+    mPenMarker.SetAnim(0);
     mStartMarkerData = LoadMarkerData(0x1900, 0xf);
     startMarker = mActorManage.AddActor(0, 1);
     if (startMarker) {
@@ -617,7 +617,7 @@ void SignRecognizer::InitMarkers() {
         startMarker->mFixedSortKey = 0x2000;
     }
     mStartMarker.mUnk_00 = startMarker;
-    mStartMarker.Update_inline(1);
+    mStartMarker.SetAnim(1);
     mHoldMarkerData = LoadMarkerData(0x1901, 0xf);
     holdMarker = mActorManage.AddActor(0, 1);
     if (holdMarker) {
@@ -629,7 +629,7 @@ void SignRecognizer::InitMarkers() {
         holdMarker->mFixedSortKey = 0x2000;
     }
     mHoldMarker.mUnk_00 = holdMarker;
-    mHoldMarker.Update_inline(1);
+    mHoldMarker.SetAnim(1);
 }
 
 struct ActorData *SignRecognizer::LoadMarkerData(s32 fileId, s32 kindMask) {
