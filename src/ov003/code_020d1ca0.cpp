@@ -157,7 +157,7 @@ void CCaptureContext::func_ov003_020d1d38() {
     data_ov003_0211e658.func_ov003_020e921c();
     data_020b7ca4.func_02042030();
     data_020b7ca4.func_02042040();
-    func_ov003_020d1a68((s32) &data_ov003_0211e134);
+    data_ov003_0211e134.func_ov003_020d1a68();
     if (func_ov003_020d40cc() != 0) {
         if (func_ov003_020d382c() != 0) {
             data_ov003_0211e134.func_ov003_020d1be4(1);

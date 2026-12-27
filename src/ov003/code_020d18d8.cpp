@@ -170,34 +170,17 @@ Unkov003_0211e134::~Unkov003_0211e134() {
     func_ov003_020d1ac4();
 }
 
-void func_ov003_020d1a68(s32 a0) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 z9;
-
-    v1 = 0;
-    v2 = 0;
-    do {
-        v3 = a0 + (v1 << 2);
-        *(s32 *) ((u8 *) v3 + 0x6c) = v2;
-        v1++;
-        *(s32 *) ((u8 *) v3 + 0x78) = v2;
-    } while (v1 < 3);
-    do {
-        v4 = 0;
-        do {
-            z9 = 0;
-            v5 = a0 + (v4 << 2);
-            *(s32 *) ((u8 *) v5 + 0x84) = z9;
-            v4++;
-            *(s32 *) ((u8 *) v5 + 0x90) = z9;
-        } while (v4 < 3);
-        v2++;
-        a0 += 0x18;
-    } while (v2 < 4);
+void Unkov003_0211e134::func_ov003_020d1a68() {
+    for (s32 i = 0; i < 3; i++) {
+        mUnk_6c.mUnk_00[i] = 0;
+        mUnk_6c.mUnk_0c[i] = 0;
+    }
+    for (s32 j = 0; j < 4; j++) {
+        for (s32 k = 0; k < 3; k++) {
+            mUnk_84[j].mUnk_00[k] = 0;
+            mUnk_84[j].mUnk_0c[k] = 0;
+        }
+    }
 }
 
 void Unkov003_0211e134::func_ov003_020d1ac4() {
