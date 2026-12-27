@@ -50,9 +50,7 @@ public:
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ struct Unkov003_02122cd8 *mUnk_1e0;
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 mUnk_1ec;
+    /* 1e4 */ struct Vec3 mUnk_1e4;
     /* 1f0 */ s32 mUnk_1f0;
     /* 1f4 */ CDrawPers mUnk_1f4;
     /* 214 */ u8 pad_214[0x4];

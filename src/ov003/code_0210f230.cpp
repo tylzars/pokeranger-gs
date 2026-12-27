@@ -39,9 +39,9 @@ static inline BOOL func_ov003_0210f248_flag(CSkyContext *a0) {
 }
 
 static inline void func_ov003_0210f248_inline(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
-    a0->mUnk_1e4 = a1.mUnk_00;
-    a0->mUnk_1e8 = a1.mUnk_04;
-    a0->mUnk_1ec = a1.mUnk_08;
+    a0->mUnk_1e4.x = a1.mUnk_00;
+    a0->mUnk_1e4.y = a1.mUnk_04;
+    a0->mUnk_1e4.z = a1.mUnk_08;
 }
 
 void CSkyEnvEffect::func_ov003_0210f248() {
@@ -74,7 +74,7 @@ void CSkyEnvEffect::func_ov003_0210f248() {
         func_v7();
         return;
     }
-    v14 = mUnk_1e0->func_ov003_02100968((Vec3 *) &mUnk_1e4);
+    v14 = mUnk_1e0->func_ov003_02100968(&mUnk_1e4);
     if (v14 > 0x40000) {
         s32 v15;
 
@@ -113,8 +113,8 @@ void CSkyEnvEffect::func_v3() {
     CActorDLCell *v5;
     u32 v6;
     s32 v7;
-    u8 sp10[4];
-    u8 spc[4];
+    s32 sp10;
+    s32 spc;
 
     if ((mUnk_1f0 & 0x80000000) != 0) {
         return;
@@ -135,16 +135,16 @@ void CSkyEnvEffect::func_v3() {
         return;
     }
     mUnk_148.mUnk_20 = v6;
-    v7 = func_ov003_0210f5c8((Vec3 *) &mUnk_1e4);
+    v7 = func_ov003_0210f5c8(&mUnk_1e4);
     if (v7 <= 0) {
         return;
     }
     mUnk_148.mUnk_22 = -mUnk_1e0->mUnk_58.z;
     mUnk_148.mUnk_24 = FX_SinCosTable_[mUnk_148.mUnk_22 >> 4 << 1];
     mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
-    mUnk_1e0->func_ov003_021007a8((Vec3 *) &mUnk_1e4, (s32 *) sp10, (s32 *) spc);
-    mUnk_148.func_02011598(*(s32 *) sp10, *(s32 *) spc, CActor::func_v21(), v4, v5, 1);
-    mUnk_1f4.func_ov003_0210f5f0(*(s32 *) sp10, *(s32 *) spc, v7, CActor::func_v21(), v4, 0);
+    mUnk_1e0->func_ov003_021007a8(&mUnk_1e4, &sp10, &spc);
+    mUnk_148.func_02011598(sp10, spc, CActor::func_v21(), v4, v5, 1);
+    mUnk_1f4.func_ov003_0210f5f0(sp10, spc, v7, CActor::func_v21(), v4, 0);
     data_020ab4a0.func_0200ce9c(&mUnk_1f4);
 }
 

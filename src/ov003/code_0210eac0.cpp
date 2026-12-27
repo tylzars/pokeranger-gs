@@ -142,9 +142,9 @@ CSkyEnvEffect *CSkyEnvEffectManage::func_ov003_0210eee4() {
 }
 
 static inline void func_ov003_0210ef20_inline_a(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
-    a0->mUnk_1e4 = a1.mUnk_00;
-    a0->mUnk_1e8 = a1.mUnk_04;
-    a0->mUnk_1ec = a1.mUnk_08;
+    a0->mUnk_1e4.x = a1.mUnk_00;
+    a0->mUnk_1e4.y = a1.mUnk_04;
+    a0->mUnk_1e4.z = a1.mUnk_08;
 }
 static inline void func_ov003_0210ef20_inline_b(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
     a0->mUnk_1d4 = a1.mUnk_00;
