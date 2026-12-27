@@ -43,6 +43,7 @@
 #include "ov003/code_02103d64.h"
 #include "ov002/code_020d2f50.h"
 #include "ov003/code_021198c8.h"
+#include "fx_mtx44.h"
 
 Unk020c20cc data_ov003_0211c9c8[241] = {
     (Unk020c20cc) func_ov003_0210229c,
@@ -358,7 +359,7 @@ s32 func_ov003_02102598(UnkS32x7 *a0) {
     v1 = a0->mUnk_08;
     v2 = FX_SinCosTable_[((u16) ((v1 << 0x10) / 0x168) >> 4) * 2];
     v3 = a0->mUnk_04;
-    return a0->mUnk_00 + (s32) (((s64) v2 * v3 + 0x800) >> 12);
+    return a0->mUnk_00 + FX_Mul(v2, v3);
 }
 
 s32 func_ov003_021025fc(UnkS32x7 *a0) {
@@ -369,7 +370,7 @@ s32 func_ov003_021025fc(UnkS32x7 *a0) {
     v1 = a0->mUnk_08;
     v2 = FX_SinCosTable_[((u16) ((v1 << 0x10) / 0x168) >> 4 << 1) + 1];
     v3 = a0->mUnk_04;
-    return a0->mUnk_00 + (s32) (((s64) v2 * v3 + 0x800) >> 12);
+    return a0->mUnk_00 + FX_Mul(v2, v3);
 }
 
 s32 func_ov003_02102668(UnkS32x7 *a0) {

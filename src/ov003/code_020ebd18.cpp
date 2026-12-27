@@ -33,6 +33,7 @@
 #include "ov003/code_020ec980.h"
 #include "ov003/code_020f06f8.h"
 #include "main/code_02010668.h"
+#include "fx_mtx44.h"
 
 void Unkov003_020eb7c4::func_ov003_020ebd18(s32 a1) {
     s32 v1;
@@ -154,7 +155,7 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
         v11 = 0x60000 - (v4->mUnk_f0.mUnk_04 + v4->mUnk_f0.mUnk_08 + func_ov003_020ebe90_inline(v4));
         v13 = mUnk_ed0->mUnk_4f0->mUnk_4e * 0x1000 >> 6;
         v14 = (((s64) v11 * 0x1000) / 0x60000);
-        v15 = (s32) (((s64) v13 * v14 + 0x800) >> 12);
+        v15 = FX_Mul(v13, v14);
         v12 = mUnk_ec4;
         v12->mUnk_148.mUnk_18 = v15;
         v12->mUnk_148.mUnk_1c = v15;

@@ -54,6 +54,7 @@
 #include "main/code_02003060.h"
 #include "ov003/code_020f88bc.h"
 #include "main/code_02010000.h"
+#include "fx_mtx44.h"
 
 typedef s32 (*FN)(...);
 
@@ -264,7 +265,7 @@ void UnkStruct_020edb9cC::func_ov003_020f8668(s32 a1) {
                 v5 = v3 << 0xc;
                 v6 = mUnk_528;
                 v7 = (((s64) v4 << 0xc) / v5);
-                v8 = (s32) (((s64) v6 * v7 + 0x800) >> 12) >> 4;
+                v8 = FX_Mul(v6, v7) >> 4;
                 mUnk_52c = v8;
                 mUnk_00[1].mUnk_148.mUnk_18 = v8;
                 mUnk_00[1].mUnk_148.mUnk_1c = v8;

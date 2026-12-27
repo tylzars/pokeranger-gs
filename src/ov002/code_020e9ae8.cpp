@@ -214,10 +214,10 @@ void CFieldPartnerPokemonState::func_ov002_020e9fd8(struct Unk020031ac *a1) {
     for (; v10 < 8; v10++) {
         v12 = data_ov002_021297d0[v10].mUnk_00;
         v13 = mUnk_138;
-        v14 = (s32) (((s64) v12 * v13 + 0x800) >> 12);
+        v14 = FX_Mul(v12, v13);
         v15 = data_ov002_021297d0[v10].mUnk_04;
         v16 = mUnk_13c;
-        v17 = (s32) (((s64) v15 * v16 + 0x800) >> 12);
+        v17 = FX_Mul(v15, v16);
         sp8.mUnk_00 = a1->mUnk_00 + v14;
         sp8.mUnk_04 = a1->mUnk_04 + v17;
         if (data_ov002_0212981c.func_ov002_020eaec8(a1, &sp8, mUnk_140, 0, 1) == 0) {

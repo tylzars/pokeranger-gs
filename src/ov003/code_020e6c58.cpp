@@ -64,6 +64,7 @@
 #include "fx_sincos.h"
 #include "main/code_02009e6c.h"
 #include "main/code_02010668.h"
+#include "fx_mtx44.h"
 
 extern u8 data_ov003_0211e5d8[];
 
@@ -99,7 +100,7 @@ s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Unk020031ac *a2) {
     G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
     v2 = mUnk_18;
     v3 = mUnk_14;
-    v4 = (s32) (((s64) v2 * v3 + 0x800) >> 12);
+    v4 = FX_Mul(v2, v3);
     G3_Scale(v4, v4, 0x1000);
     return 1;
 }

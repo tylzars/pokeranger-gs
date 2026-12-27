@@ -93,6 +93,7 @@
 #include "fixed_arctangent.h"
 #include "ov003/code_021198c8.h"
 #include "ov003/code_020edb9c.h"
+#include "fx_mtx44.h"
 
 struct Unkov003_020f26f4B;
 
@@ -761,7 +762,7 @@ s32 CCapturePlayer::func_ov003_020de60c() {
         v6 = v2 | 4;
         v2 = v6 & 0xff;
     }
-    mUnk_1a = (unsigned char) v2;
+    mUnk_1a = v2;
     return v6;
 }
 
@@ -2536,7 +2537,7 @@ s32 CCapturePlayer::func_ov003_020e1a78(Vec3 *a1) {
         return 0;
     }
     v4 = 0;
-    v4 = sp0.LengthSquared() <= (s32) (((s64) v3 * v3 + 0x800) >> 12) ? 1 : v4;
+    v4 = sp0.LengthSquared() <= FX_Mul(v3, v3) ? 1 : v4;
     return v4;
 }
 
@@ -2650,7 +2651,7 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
             return 1;
         }
         for (v3 = 0; v3 < 6; v3++) {
-            v6 = v5->mUnk_2c38 ? (CPokemonSkill *) v5->mUnk_2c38->mUnk_18[v3] : 0;
+            v6 = v5->mUnk_2c38 ? v5->mUnk_2c38->mUnk_18[v3] : 0;
             if (v6 != 0 && v6->mUnk_0f != 0) {
                 b38.mUnk_04 = func_ov003_020e29a8((s16) v5->mUnk_2c38->mUnk_0c[v3], v2);
                 v10 = v6->mUnk_18c;

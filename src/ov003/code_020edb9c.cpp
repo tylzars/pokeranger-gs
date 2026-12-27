@@ -149,7 +149,7 @@ void CCapturePokemon::func_v28() {
     mUnk_6e4 = 0;
     v1 = &mUnk_6e4;
     *(u16 *) ((u8 *) v1 + 0x1e) = 0;
-    *(u8 *) ((u8 *) v1 + 0x20) = 0;
+    *((u8 *) v1 + 0x20) = 0;
     mUnk_148.mUnk_18 = 0x1000;
     mUnk_148.mUnk_1c = 0x1000;
     mUnk_13c = 0x1f;
@@ -351,8 +351,8 @@ void CCapturePokemon::func_ov003_020ef970(s32 a1) {
             v5->func_v10(&sp8);
             v6 = 0x60000 - (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov003_020ef970_inline(a0));
             v7 = a0->mUnk_24c->mUnk_4e * 0x1000 >> 6;
-            v8 = (s32) ((((s64) v6 * 0x1000) / 0x60000));
-            v9 = (s32) (((s64) v7 * v8 + 0x800) >> 12);
+            v8 = (((s64) v6 * 0x1000) / 0x60000);
+            v9 = FX_Mul(v7, v8);
             a0->mUnk_2e10.mUnk_148.mUnk_18 = v9;
             v10 = &a0->mUnk_2e10;
             a0->mUnk_2e10.mUnk_148.mUnk_1c = v9;
@@ -665,8 +665,8 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
             }
             if (mUnk_6e4 > 50) {
                 s32 v4 = mUnk_6e4 - 50;
-                mUnk_148.mUnk_18 = (s32) (4096.0f * (0.1f * v4));
-                mUnk_148.mUnk_1c = (s32) (4096.0f * (1.0f + 0.1f * (10 - v4)));
+                mUnk_148.mUnk_18 = 4096.0f * (0.1f * v4);
+                mUnk_148.mUnk_1c = 4096.0f * (1.0f + 0.1f * (10 - v4));
             }
             if (mUnk_6e4 == 50) {
                 func_v9(0x140000, 0);
@@ -677,8 +677,8 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
             }
             if (mUnk_6e4 < 10) {
                 s32 v4 = 10 - mUnk_6e4;
-                mUnk_148.mUnk_18 = (s32) (4096.0f * (0.1f * v4));
-                mUnk_148.mUnk_1c = (s32) (4096.0f * (1.0f + 0.1f * (10 - v4)));
+                mUnk_148.mUnk_18 = 4096.0f * (0.1f * v4);
+                mUnk_148.mUnk_1c = 4096.0f * (1.0f + 0.1f * (10 - v4));
             }
             if (mUnk_6e4 == 0) {
                 mUnk_1e0 = 1;
@@ -809,7 +809,7 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
                 p->mUnk_2e10.mUnk_148.mUnk_8a = 0xb;
                 p->mUnk_2e10.mUnk_13c = 0x10;
                 p->mUnk_2e10.func_v9(-0x80000, -0x80000);
-                p->mUnk_36a0.func_0204f230(&data_ov003_0211e4dc, p, (s32) 0, (s32) 0, (s32) 0x20000);
+                p->mUnk_36a0.func_0204f230(&data_ov003_0211e4dc, p, 0, 0, 0x20000);
                 v14 = p->mUnk_1e8;
                 switch (v14) {
                     case 0:
@@ -1336,7 +1336,7 @@ void CCapturePokemon::func_ov003_020f147c(s32 a1) {
     mUnk_228 = a1;
     mUnk_148.mUnk_18 = a1;
     mUnk_148.mUnk_1c = a1;
-    s32 h = (s32) (((s64) (mUnk_248->mUnk_44 >> 1 << 0xc) * mUnk_228 + 0x800) >> 12);
+    s32 h = FX_Mul(mUnk_248->mUnk_44 >> 1 << 0xc, mUnk_228);
     Unk020031ac p;
     Unk020031ac d;
     p.mUnk_00 = 0;
@@ -1499,7 +1499,7 @@ void CCapturePokemon::func_ov003_020f1a0c() {
     v1 = &data_020b797c.mUnk_13c;
     v2 = data_ov003_0211e22c->mUnk_1e;
     v3 = (v1->mUnk_06 & 1) != 0 ? 0xf0 : v2 * 6 + 0x3c;
-    mUnk_2fe4.func_ov003_020f8770(this, (u16) v3);
+    mUnk_2fe4.func_ov003_020f8770(this, v3);
     v4 = data_ov003_0211e22c;
     v4->mUnk_1e = v4->mUnk_1e + 1;
     if ((v1->mUnk_06 & 1) != 0) {

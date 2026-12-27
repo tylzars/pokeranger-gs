@@ -472,7 +472,7 @@ void CSkyPlayer::func_ov003_0210c91c() {
     v3 = FX_SinCosTable_[v1];
     v4 = FX_SinCosTable_[v1 + 1];
     v5 = (s64) v2 * v4;
-    mUnk_280.x = mUnk_280.x - (s32) (((s64) v2 * v3 + 0x800) >> 12);
+    mUnk_280.x = mUnk_280.x - FX_Mul(v2, v3);
     mUnk_280.z = mUnk_280.z - (s32) ((v5 + 0x800) >> 12);
     v6 = mUnk_280.x;
     if (v6 < -0x1100000) {
@@ -503,7 +503,7 @@ s32 CSkyPlayer::func_ov003_0210c9dc() {
     v1 = 0;
     v2 = (u16) mUnk_262 >> 4 << 1;
     v3 = mUnk_25c;
-    mUnk_280.x = mUnk_280.x - (s32) (((s64) v3 * (FX_SinCosTable_[v2]) + 0x800) >> 12);
+    mUnk_280.x = mUnk_280.x - FX_Mul(v3, FX_SinCosTable_[v2]);
     mUnk_280.z = mUnk_280.z - (s32) ((((s64) v3 * (FX_SinCosTable_[v2 + 1])) + 0x800) >> 12);
     v7 = mUnk_280.x;
     v8 = v1 - 0x1100000;
@@ -1082,7 +1082,7 @@ void CSkyPlayer::func_ov003_0210dae4(s32 a1, s32 a2) {
 }
 
 void CSkyPlayer::func_ov003_0210db94(s32 a1, s32 a2) {
-    mUnk_274 = (s32) (((s64) a1 * a1 + 0x800) >> 12);
+    mUnk_274 = FX_Mul(a1, a1);
     mUnk_25c = a2;
     mUnk_28c = mUnk_280.x;
     mUnk_290 = mUnk_280.z;
@@ -1227,7 +1227,7 @@ void CSkyPlayer::func_ov003_0210dea8() {
     }
     v2 = FX_SinCosTable_[(a0->mUnk_b38 >> 4) * 2];
     v3 = a0->mUnk_b34;
-    a0->mUnk_f0.mUnk_04 = (s32) (((s64) v2 * v3 + 0x800) >> 12);
+    a0->mUnk_f0.mUnk_04 = FX_Mul(v2, v3);
 }
 
 void CSkyPlayer::func_ov003_0210df34(s32 a1, s32 a2) {

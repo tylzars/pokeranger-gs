@@ -32,6 +32,7 @@
 #include "ov003/code_020f88bc.h"
 #include "main/code_02010000.h"
 #include "ov003/code_020d9970.h"
+#include "fx_mtx44.h"
 
 CCaptureActor::CCaptureActor() {
     mUnk_1e0 = 1;
@@ -65,7 +66,7 @@ s32 CCaptureActor::func_v22(Unkov003_020e16d0V *a1) {
         return 0;
     }
     v3 = 0;
-    v3 = sp0.LengthSquared() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
+    v3 = sp0.LengthSquared() <= FX_Mul(v2, v2) ? 1 : v3;
     return v3;
 }
 
@@ -87,7 +88,7 @@ s32 CCaptureActor::func_v23(Unk020031ac *a1) {
         return 0;
     }
     v3 = 0;
-    v3 = sp0.LengthSquared() <= (s32) (((s64) v2 * v2 + 0x800) >> 12) ? 1 : v3;
+    v3 = sp0.LengthSquared() <= FX_Mul(v2, v2) ? 1 : v3;
     return v3;
 }
 

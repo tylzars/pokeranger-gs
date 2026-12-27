@@ -47,6 +47,7 @@
 #include "main/code_0203e6e4.h"
 #include "fixed_arctangent.h"
 #include "ov003/code_020f26f4.h"
+#include "fx_mtx44.h"
 
 CCapturePokemonNormalState::CCapturePokemonNormalState() {
     mUnk_14 = 0;
@@ -247,8 +248,8 @@ s32 Unk020031ac::func_ov003_020f4d64(Unk020031ac *a1, Unkov003_020f26f4B *a2, s3
             v13 = MATH_Rand16_i(&gRandContext, 0) >> 4 << 1;
             v14 = FX_SinCosTable_[v13 + 1];
             v15 = FX_SinCosTable_[v13];
-            v16 = a1->mUnk_00 + (s32) (((s64) v14 * v1 + 0x800) >> 12);
-            v17 = a1->mUnk_04 + (s32) (((s64) v15 * v1 + 0x800) >> 12);
+            v16 = a1->mUnk_00 + FX_Mul(v14, v1);
+            v17 = a1->mUnk_04 + FX_Mul(v15, v1);
             if (Unkov003_020f4d64InRect(v16, v17, m, m, w, h)) {
                 v2->mUnk_00 = v16 >> 0xc;
                 v2->mUnk_04 = v3->mUnk_4a + (v17 >> 0xc);
@@ -262,8 +263,8 @@ s32 Unk020031ac::func_ov003_020f4d64(Unk020031ac *a1, Unkov003_020f26f4B *a2, s3
             v26 = FX_Atan2Idx((ty << 0xc) - a1->mUnk_04, (tx << 0xc) - a1->mUnk_00) >> 4 << 1;
             v27 = FX_SinCosTable_[v26 + 1];
             v28 = FX_SinCosTable_[v26];
-            v29 = a1->mUnk_00 + (s32) (((s64) v27 * v1 + 0x800) >> 12);
-            v30 = a1->mUnk_04 + (s32) (((s64) v28 * v1 + 0x800) >> 12);
+            v29 = a1->mUnk_00 + FX_Mul(v27, v1);
+            v30 = a1->mUnk_04 + FX_Mul(v28, v1);
             if (Unkov003_020f4d64InRect(v29, v30, m, m, w, h)) {
                 v2->mUnk_00 = v29 >> 0xc;
                 v2->mUnk_04 = v3->mUnk_4a + (v30 >> 0xc);

@@ -7,6 +7,7 @@
 #include "main/code_0204e55c.h"
 #include "ov002/code_020d8404_ov002.h"
 #include "main/code_0203f000.h"
+#include "fx_mtx44.h"
 
 void func_ov002_020f6224(struct UnkStruct_020f6224 *a0) {
     a0->mUnk_00 = 0;
@@ -389,8 +390,8 @@ void CFieldActor::func_v3() {
                 y = mUnk_7c8;
             } else {
                 s32 d = 0x100000 - h;
-                x = (s32) (((s64) (s32) (((s64) mUnk_7c4 * d + 0x800) >> 12) << 0xc) / 0xe0000);
-                y = (s32) (((s64) (s32) (((s64) mUnk_7c8 * d + 0x800) >> 12) << 0xc) / 0xe0000);
+                x = (s32) (((s64) FX_Mul(mUnk_7c4, d) << 0xc) / 0xe0000);
+                y = (s32) (((s64) FX_Mul(mUnk_7c8, d) << 0xc) / 0xe0000);
             }
             mUnk_5e0.mUnk_148.mUnk_18 = x;
             mUnk_5e0.mUnk_148.mUnk_1c = y;

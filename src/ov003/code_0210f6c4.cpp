@@ -161,7 +161,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
                     v5 = a5 + (0xa646e000 >> 0xc);
                     v6 = v1->mUnk_230;
                     v7 = (0xa646e000 / (s64) v5);
-                    v8 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
+                    v8 = FX_Mul(v6, v7);
                     v1->mUnk_214 = v8;
                     v1->mUnk_148.mUnk_18 = v8;
                     v1->mUnk_148.mUnk_1c = v8;
@@ -174,7 +174,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
                     v9 = a5 + (0xa646e000 >> 0xc);
                     v10 = v1->mUnk_230;
                     v11 = (0xa646e000 / (s64) v9);
-                    v12 = (s32) (((s64) v10 * v11 + 0x800) >> 12);
+                    v12 = FX_Mul(v10, v11);
                     v1->mUnk_214 = v12;
                     v1->mUnk_148.mUnk_18 = v12;
                     v1->mUnk_148.mUnk_1c = v12;

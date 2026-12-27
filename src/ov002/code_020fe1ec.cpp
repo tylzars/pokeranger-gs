@@ -777,13 +777,13 @@ void CFieldWildPokemon::func_v57(s32 a1) {
         sp0.mUnk_00 = 0;
         sp0.mUnk_04 = 0;
     } else {
-        v8 = (s32) (((s64) sp0.mUnk_00 * (a0->mUnk_838->mUnk_28 << 0xc) + 0x800) >> 12);
+        v8 = FX_Mul(sp0.mUnk_00, a0->mUnk_838->mUnk_28 << 0xc);
         sp0.mUnk_00 = v8;
-        v9 = (s32) (((s64) sp0.mUnk_04 * (a0->mUnk_838->mUnk_28 << 0xc) + 0x800) >> 12);
+        v9 = FX_Mul(sp0.mUnk_04, a0->mUnk_838->mUnk_28 << 0xc);
         sp0.mUnk_04 = v9;
-        v10 = (s32) (((s64) v8 * a0->mUnk_838->mUnk_1c + 0x800) >> 12);
+        v10 = FX_Mul(v8, a0->mUnk_838->mUnk_1c);
         sp0.mUnk_00 = v10;
-        sp0.mUnk_04 = (s32) (((s64) v9 * a0->mUnk_838->mUnk_1c + 0x800) >> 12);
+        sp0.mUnk_04 = FX_Mul(v9, a0->mUnk_838->mUnk_1c);
         sp0.mUnk_00 = (((s64) v10 << 0xc) / v7);
         sp0.mUnk_04 = (((s64) sp0.mUnk_04 << 0xc) / v7);
     }

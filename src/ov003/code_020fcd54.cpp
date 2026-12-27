@@ -38,6 +38,7 @@
 #include "ov003/code_021198c8.h"
 #include "ov003/code_020dd640.h"
 #include "gx_inlines.h"
+#include "fx_mtx44.h"
 
 s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, u8 *a4) {
     s32 i;
@@ -257,9 +258,9 @@ void func_ov003_020fd36c(Unkov003_020fd260 *a0) {
     }
     v2 = a0->mUnk_14;
     v3 = a0->mUnk_18 - a0->mUnk_10;
-    v4 = (s32) (((s64) v3 * v1 + 0x800) >> 12);
+    v4 = FX_Mul(v3, v1);
     v5 = a0->mUnk_1c - v2;
-    v6 = (s32) (((s64) v5 * v1 + 0x800) >> 12);
+    v6 = FX_Mul(v5, v1);
     a0->mUnk_20 = a0->mUnk_10 + (s32) ((((s64) v4 << 0xc) / 0xa));
     a0->mUnk_24 = v2 + (s32) ((((s64) v6 << 0xc) / 0xa));
     a0->mUnk_28 = a0->mUnk_28 + 1;

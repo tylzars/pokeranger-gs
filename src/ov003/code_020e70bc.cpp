@@ -29,6 +29,7 @@
 #include "ov003/code_020da4c8.h"
 #include "ov003/code_020e6140.h"
 #include "unk_virtuals.h"
+#include "fx_mtx44.h"
 
 s32 func_ov003_020e70bc(Unkov003_020e5758B a0, struct Unk020031ac a1) {
     s32 v1;
@@ -46,7 +47,7 @@ s32 func_ov003_020e70bc(Unkov003_020e5758B a0, struct Unk020031ac a1) {
     v5 = 0;
     v6 = a0.mUnk_08.mUnk_04 - v1;
     v7 = a1.mUnk_00 - v2;
-    if ((s32) (((s64) v3 * v4 + 0x800) >> 12) - (s32) (((s64) v6 * v7 + 0x800) >> 12) <= 0) {
+    if (FX_Mul(v3, v4) - FX_Mul(v6, v7) <= 0) {
         v5 = 1;
     }
     return v5;

@@ -52,6 +52,7 @@
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
 #include "unk_virtuals.h"
+#include "fx_mtx44.h"
 
 void Unkov003_020e45d8::func_ov003_020e4864(s32 a1) {
     UnkStruct_020b617c *v1;
@@ -534,7 +535,7 @@ s32 func_ov003_020e5000(Unkov003_020e5758B a0, struct Unk020031ac a1) {
     v4 = a1.mUnk_04 - v1 >> 2;
     v5 = a0.mUnk_08.mUnk_04 - v1 >> 2;
     v6 = a1.mUnk_00 - v2 >> 2;
-    v7 = (s32) (((s64) v3 * v4 + 0x800) >> 12) - (s32) (((s64) v5 * v6 + 0x800) >> 12);
+    v7 = FX_Mul(v3, v4) - FX_Mul(v5, v6);
     v8 = 0;
     if (v7 < 0) {
         return v8 - 1;

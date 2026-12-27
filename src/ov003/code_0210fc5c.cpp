@@ -225,7 +225,7 @@ void CSkyEnemyObject::func_ov003_02110028() {
                 mUnk_1e8 = mUnk_1e8 | 0x40000000;
             }
             v10 = mUnk_230;
-            v11 = (s32) (((s64) v10 * v9 + 0x800) >> 12);
+            v11 = FX_Mul(v10, v9);
             mUnk_214 = v11;
             mUnk_148.mUnk_18 = v11;
             mUnk_148.mUnk_1c = v11;
@@ -548,7 +548,7 @@ void CSkyEnemyObject::func_ov003_02110ad4() {
         v4 = mUnk_a10;
         v5 = FX_SinCosTable_[((u16) (v4 + mUnk_a08 * (mUnk_a14 - v4) / mUnk_a0c) >> 4 << 1) + 1] - 0x1000;
         v6 = mUnk_a04;
-        mUnk_f0.mUnk_04 = -(s32) (((s64) v5 * v6 + 0x800) >> 12);
+        mUnk_f0.mUnk_04 = -FX_Mul(v5, v6);
         return;
     }
     if (mUnk_a08 >= v2) {
@@ -557,7 +557,7 @@ void CSkyEnemyObject::func_ov003_02110ad4() {
     v7 = mUnk_a10;
     v8 = mUnk_a14 - v7;
     v9 = mUnk_a08 << 0xc;
-    v10 = (s32) (((s64) v8 * v9 + 0x800) >> 12);
+    v10 = FX_Mul(v8, v9);
     v11 = mUnk_a0c << 0xc;
     mUnk_f0.mUnk_04 = v7 + (s32) ((((s64) v10 << 0xc) / v11));
 }
@@ -855,7 +855,7 @@ void CSkyActor::func_ov003_021113a4() {
     func_ov003_0210a704();
     if ((mUnk_1e8 & 0x10000) == 0) {
         v2 = func_ov003_0210a634(&mUnk_1dc);
-        v3 = (s32) (((s64) mUnk_230 * v2 + 0x800) >> 12);
+        v3 = FX_Mul(mUnk_230, v2);
         mUnk_214 = v3;
         mUnk_148.mUnk_18 = v3;
         mUnk_148.mUnk_1c = v3;
@@ -916,7 +916,7 @@ void CSkyEnemyObject::func_ov003_0211159c(s32 a1, s32 a2) {
     v2 = FX_SinCosTable_[(u16) a1 >> 4 << 1];
     v3 = FX_SinCosTable_[((u16) a1 >> 4 << 1) + 1];
     v4 = (s64) v1 * v3;
-    mUnk_758.x = mUnk_74c.x + (s32) (((s64) v1 * v2 + 0x800) >> 12);
+    mUnk_758.x = mUnk_74c.x + FX_Mul(v1, v2);
     v5 = (v4 + 0x800);
     mUnk_758.y = mUnk_74c.y;
     mUnk_758.z = mUnk_74c.z + (s32) (v5 >> 12);
@@ -947,7 +947,7 @@ s32 CSkyEnemyObject::func_ov003_02111650() {
                 func_02070dfc(sp0, FX_SinCosTable_[(u16) -v6 >> 4 << 1], FX_SinCosTable_[((u16) -v6 >> 4 << 1) + 1]);
                 v7 = sp0[0];
                 v8 = sp0[2];
-                v4 = (s32) (((s64) v7 * v4 + 0x800) >> 12) + (s32) (((s64) v8 * v5 + 0x800) >> 12);
+                v4 = FX_Mul(v7, v4) + FX_Mul(v8, v5);
             }
             v9 = mUnk_1f4 + v1->mUnk_18.mUnk_1f4;
             if (-v9 < v4 && v4 < v9) {
@@ -1101,7 +1101,7 @@ void CSkyEnemyObject::func_ov003_02111ac8() {
     if (v5 == 0) {
         if ((mUnk_1e8 & 1) == 0) {
             v6 = func_ov003_0210a634(&mUnk_1dc);
-            v3 = (s32) (((s64) v3 * v6 + 0x800) >> 12);
+            v3 = FX_Mul(v3, v6);
             mUnk_214 = v3;
         }
         mUnk_148.mUnk_18 = v3;

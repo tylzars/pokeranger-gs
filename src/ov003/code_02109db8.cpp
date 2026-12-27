@@ -208,15 +208,15 @@ void CSkyActor::func_ov003_0210a74c(Unk020031ac *a1, Unk020031ac *a2) {
         v8 = mUnk_214;
     }
     if (v8 != 0x1000) {
-        v6 = (s32) (((s64) v6 * v8 + 0x800) >> 12);
-        v7 = (s32) (((s64) v7 * v8 + 0x800) >> 12);
+        v6 = FX_Mul(v6, v8);
+        v7 = FX_Mul(v7, v8);
     }
     v9 = sp8.mUnk_00;
     v10 = sp8.mUnk_08;
-    a2->mUnk_00 = a2->mUnk_00 + ((s32) (((s64) v9 * v6 + 0x800) >> 12) + (s32) (((s64) v10 * v7 + 0x800) >> 12));
+    a2->mUnk_00 = a2->mUnk_00 + (FX_Mul(v9, v6) + FX_Mul(v10, v7));
     v11 = sp8.mUnk_04;
     v12 = sp8.mUnk_0c;
-    a2->mUnk_04 = a2->mUnk_04 + ((s32) (((s64) v11 * v6 + 0x800) >> 12) + (s32) (((s64) v12 * v7 + 0x800) >> 12));
+    a2->mUnk_04 = a2->mUnk_04 + (FX_Mul(v11, v6) + FX_Mul(v12, v7));
 }
 
 void CSkyActor::func_ov003_0210a90c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4) {

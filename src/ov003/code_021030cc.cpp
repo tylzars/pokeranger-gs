@@ -31,6 +31,7 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 #include "ov003/code_02103d64.h"
+#include "fx_mtx44.h"
 
 s32 func_ov003_021030cc(UnkS32x7 *a0) {
     s32 v1;
@@ -117,7 +118,7 @@ s32 func_ov003_021031a8(struct UnkS32x7 *a0) {
         v4->mUnk_1e8 = v6;
         if ((v6 & 0x10001) == 0) {
             v9 = (s32) ((0xa646e000 / (s64) (s32) ((0xa646e000 >> 0xc) - v3)));
-            v10 = (s32) (((s64) v4->mUnk_230 * v9 + 0x800) >> 12);
+            v10 = FX_Mul(v4->mUnk_230, v9);
             v4->mUnk_214 = v10;
             v4->mUnk_148.mUnk_18 = v10;
             v4->mUnk_148.mUnk_1c = v10;

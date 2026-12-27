@@ -48,7 +48,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
     s32 v4;
     CCaptureCommandManage *v1 = data_ov003_0211e234;
     CCapturePokemonManage *v2 = data_ov003_0211e22c;
-    CPokemonSkill *v3 = (CPokemonSkill *) mUnk_f4;
+    CPokemonSkill *v3 = mUnk_f4;
     CActorEffectPokemonSkill *v6;
     s32 v7;
 
@@ -58,7 +58,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
     if (v3->mUnk_0f != 0) {
         v4 = v3->mUnk_18c;
         for (v5 = 0; v5 < v4; v5++) {
-            v3 = (CPokemonSkill *) mUnk_f4;
+            v3 = mUnk_f4;
             v6 = v5 < v3->mUnk_18c ? &v3->mUnk_198[v5] : 0;
             s32 v8 = 0;
             if (v6->mUnk_1e6 != 0 && v6->mUnk_1e6 != 4) {
@@ -76,7 +76,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 if (mUnk_4f8->mUnk_09 != 0) {
                     v6->mUnk_270 = mUnk_4f8->mUnk_09 + 1;
                 } else {
-                    ((CActorEffect *) v6)->func_v23(0);
+                    v6->func_v23(0);
                 }
                 for (s32 v9 = 0; v9 < 8; v9++) {
                     if (((u32) v7 & (1 << v9)) != 0) {
@@ -123,7 +123,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 if (mUnk_4f8->mUnk_09 != 0) {
                     v6->mUnk_270 = mUnk_4f8->mUnk_09 + 1;
                 } else {
-                    ((CActorEffect *) v6)->func_v23(0);
+                    v6->func_v23(0);
                 }
                 for (s32 v11 = 0; v11 < 8; v11++) {
                     if ((v7 & (1 << v11)) != 0) {

@@ -171,9 +171,9 @@ void CCapturePichuSupport::func_v2(s32 a1) {
         s32 v10 = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08;
         v10 = 0x100000 - (v10 + mUnk_20.mUnk_2c);
         s32 v11 = mUnk_1608;
-        s32 v12 = (s32) ((((s64) v10 << 0xc) / 0x100000));
+        s32 v12 = (((s64) v10 << 0xc) / 0x100000);
         s64 v13 = (s64) v11 * v12;
-        s32 v14 = (s32) ((v13 + 0x800) >> 12);
+        s32 v14 = (v13 + 0x800) >> 12;
         mUnk_1434.mUnk_148.mUnk_18 = v14;
         mUnk_1434.mUnk_148.mUnk_1c = v14;
     }
@@ -588,7 +588,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                                 }
                                 s32 v25 =
                                     func_ov003_020edb3c(data_ov003_0211e538.mUnk_00[i].mUnk_00, v20->mUnk_24c->mUnk_3e);
-                                u16 v27 = self->mUnk_142c * (s32) (((s64) v24 * v25 + 0x800) >> 12) >> 0xc;
+                                u16 v27 = self->mUnk_142c * FX_Mul(v24, v25) >> 0xc;
                                 if (v27 < 1) {
                                     v27 = 1;
                                 }

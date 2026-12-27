@@ -71,7 +71,7 @@ void CFieldToSignState::func_v0(CFieldContext *param_1) {
     v1 = param_1->mUnk_1f48;
     v1->mUnk_1c = 0;
     v1->mUnk_14 = 0;
-    v2 = (CFieldPlayer *) (param_1->func_v11(-1));
+    v2 = param_1->func_v11(-1);
     v2->func_v35();
 }
 

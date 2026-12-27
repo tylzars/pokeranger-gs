@@ -95,6 +95,7 @@
 #include "main/code_0205aab0.h"
 #include "main/code_0200148c.h"
 #include "ov003/code_021198c8.h"
+#include "fx_mtx44.h"
 
 struct Unkov003_020f26f4B;
 
@@ -359,7 +360,7 @@ void CCaptureContext::func_ov003_020d2320() {
 
 void CCaptureContext::func_v11() {
     func_ov003_020d2320();
-    data_ov003_0211e230->func_ov003_020e461c(func_v20()->mUnk_00, (s32) 1, this);
+    data_ov003_0211e230->func_ov003_020e461c(func_v20()->mUnk_00, 1, this);
     if (func_ov003_020d40cc()) {
         func_ov003_020d36c0(0, 0);
         func_ov003_020d3724((this), 0);
@@ -799,7 +800,7 @@ void CCaptureContext::func_ov003_020d3254(s32 a1) {
     s32 sp0[4] = {-4096, 0, 4096, 0};
     v3 = sp0[v1 & 3];
     v4 = mUnk_58;
-    data_020b7b38.func_02041eb4(0, (s32) (((s64) v3 * v4 + 0x800) >> 12));
+    data_020b7b38.func_02041eb4(0, FX_Mul(v3, v4));
     mUnk_5c--;
 }
 
@@ -1186,7 +1187,7 @@ s32 CCaptureContext::func_ov003_020d3ca4() {
     }
     v5 = 0;
     for (; v5 < v4; v5++) {
-        v6 = *(u8 *) ((u8 *) v3 + 0x2b) != 0;
+        v6 = *((u8 *) v3 + 0x2b) != 0;
         if (v6 == 0) {
             return 0;
         }

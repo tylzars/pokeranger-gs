@@ -19,6 +19,7 @@
 #include "ov002/code_020e9be0.h"
 #include "unk_virtuals.h"
 #include "ov002/code_020d6408_types.h"
+#include "fx_mtx44.h"
 
 void UnkStruct_020d3894::func_ov002_020d3a54(struct Unk020031ac a1) {
     s32 v1;
@@ -173,8 +174,8 @@ void CFieldTargetLineHandle::func_ov002_020d3d10() {
         s32 cs = FX_SinCosTable_[(angle >> 4) * 2 + 1];
         s32 sn = FX_SinCosTable_[(angle >> 4) * 2];
         for (; i < line->mUnk_1c; i++) {
-            line->mUnk_14 = (s32) (((s64) radius * cs + 0x800) >> 12);
-            line->mUnk_18 = (s32) (((s64) radius * sn + 0x800) >> 12);
+            line->mUnk_14 = FX_Mul(radius, cs);
+            line->mUnk_18 = FX_Mul(radius, sn);
             line->mUnk_14 += line->mUnk_04;
             line->mUnk_18 += line->mUnk_08;
             radius += 0x10000;
