@@ -151,7 +151,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
             }
         } else {
             mUnk_04->mUnk_898 = 1;
-            a1->mUnk_e54->mUnk_34 = g;
+            a1->mUnk_e54->mAngle = g;
         }
     } else if (func_ov003_0210e3a4_inline(b, 0x10) == TRUE) {
         s32 f = b->mUnk_ce0;
@@ -189,7 +189,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
             }
         } else {
             mUnk_04->mUnk_898 = 2;
-            a1->mUnk_e54->mUnk_34 = g;
+            a1->mUnk_e54->mAngle = g;
         }
     }
     if (d == 0) {

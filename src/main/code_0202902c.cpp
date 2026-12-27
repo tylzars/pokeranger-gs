@@ -380,16 +380,16 @@ void EnvEffectCache::ReleaseAll() {
     CActorManage *actorManage;
 
     for (textureSlot = 0; textureSlot < 0x18; textureSlot++) {
-        func_0202a1d0(textureSlot);
+        FreeTextureSlot(textureSlot);
     }
     for (paletteSlot = 0; paletteSlot < 0x18; paletteSlot++) {
-        func_0202a23c(paletteSlot);
+        FreePaletteSlot(paletteSlot);
     }
     for (fileSlot = 0; fileSlot < 0x10; fileSlot++) {
-        func_0202a290(fileSlot);
+        FreeFileSlot(fileSlot);
     }
     for (actorDataSlot = 0; actorDataSlot < 4; actorDataSlot++) {
-        func_0202a2e0(actorDataSlot);
+        FreeActorDataSlot(actorDataSlot);
     }
     mActorManage.RemoveAllActors();
     actorManage = &mActorManage;
@@ -402,7 +402,7 @@ CTexture *EnvEffectCache::GetTexture(s32 fileId) {
     s32 slot;
 
     texture = NULL;
-    slot = func_0202a34c(0, fileId);
+    slot = FindSlot(ENV_CACHE_TEXTURE, fileId);
     if (slot != -1) {
         texture = mTextureSlots[slot].mTexture;
     }
@@ -414,7 +414,7 @@ struct TexturePalette *EnvEffectCache::GetPalette(s32 fileId) {
     s32 slot;
 
     palette = NULL;
-    slot = func_0202a34c(1, fileId);
+    slot = FindSlot(ENV_CACHE_PALETTE, fileId);
     if (slot != -1) {
         palette = mPaletteSlots[slot].mTexturePalette;
     }
@@ -426,7 +426,7 @@ struct EnvEffectModelFile *EnvEffectCache::GetFileData(s32 fileId) {
     s32 slot;
 
     data = NULL;
-    slot = func_0202a34c(2, fileId);
+    slot = FindSlot(ENV_CACHE_FILE, fileId);
     if (slot != -1) {
         data = (struct EnvEffectModelFile *) mFileSlots[slot].mFile->mUnk_0c;
     }
@@ -438,7 +438,7 @@ void *EnvEffectCache::GetActorData(s32 fileId) {
     s32 slot;
 
     actorData = NULL;
-    slot = func_0202a34c(3, fileId);
+    slot = FindSlot(ENV_CACHE_ACTOR_DATA, fileId);
     if (slot != -1) {
         actorData = mActorDataSlots[slot].mActorData;
     }

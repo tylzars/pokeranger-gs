@@ -100,7 +100,7 @@ void CSkyNormalState::Proc(CSkyContext *param_1, s32 a2) {
             }
             break;
     }
-    a1->mUnk_e54->mUnk_18 = a1->mUnk_18.mUnk_25c * 5 + 0x199;
+    a1->mUnk_e54->mSpeed = a1->mUnk_18.mUnk_25c * 5 + 0x199;
     mUnk_08.func_v0(a1);
 
     struct Vec3 b0 = *(Vec3 *) &data_ov003_02122cd8[0].mUnk_58.x;

@@ -92,57 +92,57 @@
 #include "code_02069274.h"
 #include "registers.h"
 
-Unkov003_02102004::Unkov003_02102004() {}
+PaletteCrossFade::PaletteCrossFade() {}
 
-Unkov003_02102004::~Unkov003_02102004() {}
+PaletteCrossFade::~PaletteCrossFade() {}
 
-void Unkov003_02102004::func_ov003_02102004(s32 a1) {
-    if ((mUnk_00 & 1) == 0) {
+void PaletteCrossFade::func_ov003_02102004(s32 a1) {
+    if ((mFlags & 1) == 0) {
         return;
     }
-    if (++mUnk_50 >= mUnk_54) {
-        mUnk_00 &= ~1;
-        MIi_CpuCopy16(mUnk_08, mUnk_10, 0x20);
+    if (++mFadeFrames >= mFadeFrameCount) {
+        mFlags &= ~1;
+        MIi_CpuCopy16(mGoalColors, mColors, 0x20);
     } else {
         for (s32 i = 0; i < 0x10; i++) {
             union PaletteColor c2, c1, out;
-            c2.raw = mUnk_30[i].raw;
-            c1.raw = mUnk_08[i].raw;
-            out.bits.r = mUnk_50 * (c1.bits.r - c2.bits.r) / mUnk_54 + c2.bits.r;
-            out.bits.g = mUnk_50 * (c1.bits.g - c2.bits.g) / mUnk_54 + c2.bits.g;
-            out.bits.b = mUnk_50 * (c1.bits.b - c2.bits.b) / mUnk_54 + c2.bits.b;
+            c2.raw = mStartColors[i].raw;
+            c1.raw = mGoalColors[i].raw;
+            out.bits.r = mFadeFrames * (c1.bits.r - c2.bits.r) / mFadeFrameCount + c2.bits.r;
+            out.bits.g = mFadeFrames * (c1.bits.g - c2.bits.g) / mFadeFrameCount + c2.bits.g;
+            out.bits.b = mFadeFrames * (c1.bits.b - c2.bits.b) / mFadeFrameCount + c2.bits.b;
             out.raw &= 0x7fff;
-            mUnk_10[i].raw = out.raw;
+            mColors[i].raw = out.raw;
         }
     }
     func_ov003_02102248();
 }
 
-void Unkov003_02102004::func_ov003_02102180(s32 a1, s32 a2, s32 a3) {
+void PaletteCrossFade::func_ov003_02102180(s32 a1, s32 a2, s32 a3) {
     s32 v1;
 
-    if (mUnk_5c == a2) {
+    if (mPaletteIndex == a2) {
         return;
     }
-    v1 = mUnk_00;
+    v1 = mFlags;
     if ((v1 & 1) == 0) {
-        mUnk_00 = v1 | 1;
-        MIi_CpuCopy16(mUnk_0c + (a1 << 5), mUnk_30, 0x20);
+        mFlags = v1 | 1;
+        MIi_CpuCopy16(mPalettes + (a1 << 5), mStartColors, 0x20);
     } else {
-        MIi_CpuCopy16(mUnk_10, mUnk_30, 0x20);
+        MIi_CpuCopy16(mColors, mStartColors, 0x20);
     }
-    mUnk_5c = a2;
-    mUnk_08 = (union PaletteColor *) (mUnk_0c + (a2 << 5));
-    mUnk_50 = 0;
-    mUnk_54 = a3;
+    mPaletteIndex = a2;
+    mGoalColors = (union PaletteColor *) (mPalettes + (a2 << 5));
+    mFadeFrames = 0;
+    mFadeFrameCount = a3;
 }
 
-void Unkov003_02102004::func_ov003_021021f4(const u8 *a1, s32 a2) {
-    mUnk_58 = 1;
-    mUnk_00 = 0;
-    mUnk_04 = a2 << 5;
-    mUnk_0c = a1;
-    mUnk_5c = a2;
+void PaletteCrossFade::func_ov003_021021f4(const u8 *a1, s32 a2) {
+    mTransferKind = 1;
+    mFlags = 0;
+    mVramOffset = a2 << 5;
+    mPalettes = a1;
+    mPaletteIndex = a2;
 }
 
 struct Unkov003_02102218B {
@@ -151,23 +151,23 @@ struct Unkov003_02102218B {
     /* 08 */ const u8 *mUnk_08;
 };
 
-void Unkov003_02102004::func_ov003_02102218(Unkov003_02102218B *a1, s32 a2) {
-    mUnk_58 = 0;
-    mUnk_00 = 0;
-    mUnk_04 = ((u16) a1->mUnk_04 * 0x8) + (a2 << 5);
-    mUnk_0c = a1->mUnk_08;
-    mUnk_5c = a2;
+void PaletteCrossFade::func_ov003_02102218(Unkov003_02102218B *a1, s32 a2) {
+    mTransferKind = 0;
+    mFlags = 0;
+    mVramOffset = ((u16) a1->mUnk_04 * 0x8) + (a2 << 5);
+    mPalettes = a1->mUnk_08;
+    mPaletteIndex = a2;
 }
 
-void Unkov003_02102004::func_ov003_02102248() {
+void PaletteCrossFade::func_ov003_02102248() {
     void *v2;
 
-    v2 = mUnk_10;
-    if (mUnk_58 == 1) {
-        NNS_GfdRegisterNewVramTransferTask(0xf, mUnk_04, v2, 0x20);
+    v2 = mColors;
+    if (mTransferKind == 1) {
+        NNS_GfdRegisterNewVramTransferTask(0xf, mVramOffset, v2, 0x20);
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(1, mUnk_04, v2, 0x20);
+    NNS_GfdRegisterNewVramTransferTask(1, mVramOffset, v2, 0x20);
 }
 
 CSkyEnemyObject *func_ov003_0210227c(s32 a0) {

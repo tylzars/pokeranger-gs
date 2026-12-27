@@ -207,7 +207,7 @@ struct Unkov003_0210baec {
 
     /* 00 */ struct Unkov003_02122cd8 *mUnk_00;
     /* 04 */ struct BgFiles mUnk_04;
-    /* 5c */ struct Unkov003_02102004 mUnk_5c;
+    /* 5c */ struct PaletteCrossFade mUnk_5c;
     /* bc */ s32 mUnk_bc;
     /* c0 */ s32 mUnk_c0;
     /* c4 */ s32 mUnk_c4;

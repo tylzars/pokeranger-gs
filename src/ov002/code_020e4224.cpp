@@ -168,7 +168,8 @@ static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Unk020031
 }
 
 static inline s32 func_ov002_020e457c_inline4(s32 a) {
-    if (gEnvEffectManage.mCache.func_02029d1c(a) == 1 && gEnvEffectManage.mCache.func_02029f84(a + 1) == 1) {
+    if (gEnvEffectManage.mCache.FinishTextureLoad(a) == TRUE &&
+        gEnvEffectManage.mCache.FinishPaletteLoad(a + 1) == TRUE) {
         return 1;
     }
     return 0;

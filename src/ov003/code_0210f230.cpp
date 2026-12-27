@@ -48,7 +48,7 @@ void CSkyEnvEffect::func_ov003_0210f248() {
     s32 v14;
     CSkyContext *v1 = data_ov003_02123148;
     struct UnkS32x3 pos __attribute__((aligned(4))) = *(UnkS32x3 *) &mUnk_1e4;
-    u16 angle = v1->mUnk_e54->mUnk_34;
+    u16 angle = v1->mUnk_e54->mAngle;
 
     if (angle != 0) {
         s32 z;
@@ -67,8 +67,8 @@ void CSkyEnvEffect::func_ov003_0210f248() {
         }
     }
     CSkyEnvEffectManage *v2 = v1->mUnk_e54;
-    pos.mUnk_08 += v2->mUnk_18;
-    pos.mUnk_04 = mUnk_1d8 + v2->mUnk_30;
+    pos.mUnk_08 += v2->mSpeed;
+    pos.mUnk_04 = mUnk_1d8 + v2->mOffsetY;
     func_ov003_0210f248_inline(this, pos);
     if (func_ov003_0210f248_flag(v1) && pos.mUnk_08 > 0x80000) {
         Disable();

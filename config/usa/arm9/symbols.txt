@@ -1403,57 +1403,57 @@ _ZN14EnvEffectCache10GetTextureEi kind:function(arm,size=0x30) addr:0x02029a00
 _ZN14EnvEffectCache10GetPaletteEi kind:function(arm,size=0x30) addr:0x02029a30
 _ZN14EnvEffectCache11GetFileDataEi kind:function(arm,size=0x34) addr:0x02029a60
 _ZN14EnvEffectCache12GetActorDataEi kind:function(arm,size=0x30) addr:0x02029a94
-_ZN14EnvEffectCache13func_02029ac4Ei kind:function(arm,size=0x140) addr:0x02029ac4
-_ZN14EnvEffectCache13func_02029c04Ei kind:function(arm,size=0x118) addr:0x02029c04
-_ZN14EnvEffectCache13func_02029d1cEi kind:function(arm,size=0x70) addr:0x02029d1c
-_ZN14EnvEffectCache13func_02029d8cEi kind:function(arm,size=0x110) addr:0x02029d8c
-_ZN14EnvEffectCache13func_02029e9cEi kind:function(arm,size=0xe8) addr:0x02029e9c
-_ZN14EnvEffectCache13func_02029f84Ei kind:function(arm,size=0x70) addr:0x02029f84
-_ZN14EnvEffectCache13func_02029ff4Ei kind:function(arm,size=0xa8) addr:0x02029ff4
-_ZN14EnvEffectCache13func_0202a09cEi kind:function(arm,size=0x94) addr:0x0202a09c
-_ZN14EnvEffectCache13func_0202a130Ei kind:function(arm,size=0x30) addr:0x0202a130
-_ZN14EnvEffectCache13func_0202a160Ei kind:function(arm,size=0x30) addr:0x0202a160
-_ZN14EnvEffectCache13func_0202a190Ei kind:function(arm,size=0x30) addr:0x0202a190
-_ZN14EnvEffectCache13func_0202a1c0EP9ActorData kind:function(arm,size=0x10) addr:0x0202a1c0
-_ZN14EnvEffectCache13func_0202a1d0Ei kind:function(arm,size=0x6c) addr:0x0202a1d0
-_ZN14EnvEffectCache13func_0202a23cEi kind:function(arm,size=0x54) addr:0x0202a23c
-_ZN14EnvEffectCache13func_0202a290Ei kind:function(arm,size=0x50) addr:0x0202a290
-_ZN14EnvEffectCache13func_0202a2e0Ei kind:function(arm,size=0x2c) addr:0x0202a2e0
-_ZN14EnvEffectCache13func_0202a30cEv kind:function(arm,size=0x40) addr:0x0202a30c
-_ZN14EnvEffectCache13func_0202a34cEii kind:function(arm,size=0x7c) addr:0x0202a34c
+_ZN14EnvEffectCache11LoadTextureEi kind:function(arm,size=0x140) addr:0x02029ac4
+_ZN14EnvEffectCache16LoadTextureAsyncEi kind:function(arm,size=0x118) addr:0x02029c04
+_ZN14EnvEffectCache17FinishTextureLoadEi kind:function(arm,size=0x70) addr:0x02029d1c
+_ZN14EnvEffectCache11LoadPaletteEi kind:function(arm,size=0x110) addr:0x02029d8c
+_ZN14EnvEffectCache16LoadPaletteAsyncEi kind:function(arm,size=0xe8) addr:0x02029e9c
+_ZN14EnvEffectCache17FinishPaletteLoadEi kind:function(arm,size=0x70) addr:0x02029f84
+_ZN14EnvEffectCache14LoadBinaryFileEi kind:function(arm,size=0xa8) addr:0x02029ff4
+_ZN14EnvEffectCache13LoadActorDataEi kind:function(arm,size=0x94) addr:0x0202a09c
+_ZN14EnvEffectCache11FreeTextureEi kind:function(arm,size=0x30) addr:0x0202a130
+_ZN14EnvEffectCache11FreePaletteEi kind:function(arm,size=0x30) addr:0x0202a160
+_ZN14EnvEffectCache14FreeBinaryFileEi kind:function(arm,size=0x30) addr:0x0202a190
+_ZN14EnvEffectCache15DeleteActorDataEP9ActorData kind:function(arm,size=0x10) addr:0x0202a1c0
+_ZN14EnvEffectCache15FreeTextureSlotEi kind:function(arm,size=0x6c) addr:0x0202a1d0
+_ZN14EnvEffectCache15FreePaletteSlotEi kind:function(arm,size=0x54) addr:0x0202a23c
+_ZN14EnvEffectCache12FreeFileSlotEi kind:function(arm,size=0x50) addr:0x0202a290
+_ZN14EnvEffectCache17FreeActorDataSlotEi kind:function(arm,size=0x2c) addr:0x0202a2e0
+_ZN14EnvEffectCache9TakeActorEv kind:function(arm,size=0x40) addr:0x0202a30c
+_ZN14EnvEffectCache8FindSlotEii kind:function(arm,size=0x7c) addr:0x0202a34c
 _ZN18CEnvEffectFlyBoostC1Ev kind:function(arm,size=0x20) addr:0x0202a3c8
-_ZN18CEnvEffectFlyBoost8func_v27Ei kind:function(arm,size=0x18) addr:0x0202a3e8
+_ZN18CEnvEffectFlyBoost17ResetWithEffectIdEi kind:function(arm,size=0x18) addr:0x0202a3e8
 _ZN18CEnvEffectFlyBoost5ResetEv kind:function(arm,size=0x1ec) addr:0x0202a400
 _ZN18CEnvEffectFlyBoost7ReleaseEv kind:function(arm,size=0x48) addr:0x0202a5ec
 _ZN18CEnvEffectFlyBoost6UpdateEj kind:function(arm,size=0xd8) addr:0x0202a634
 _ZN18CEnvEffectFlyBoost7func_v3EP17IDrawableListener kind:function(arm,size=0x124) addr:0x0202a70c
-_ZN18CEnvEffectFlyBoost13func_0202a830EP11Unk0202a830P12Unk0202a830W kind:function(arm,size=0xf4) addr:0x0202a830
+_ZN18CEnvEffectFlyBoost13BuildTriangleEP11FlyBoostRayP16FlyBoostTriangle kind:function(arm,size=0xf4) addr:0x0202a830
 _ZN18CEnvEffectFlyBoost5StartEv kind:function(arm,size=0x4c) addr:0x0202a924
 _ZN18CEnvEffectFlyBoost4StopEv kind:function(arm,size=0xc) addr:0x0202a970
-_ZN18CEnvEffectFlyBoost13func_0202a97cEi kind:function(arm,size=0xb4) addr:0x0202a97c
+_ZN18CEnvEffectFlyBoost8ResetRayEi kind:function(arm,size=0xb4) addr:0x0202a97c
 _ZN18CEnvEffectFlyBoost7func_v2EiP11Unk020031ac kind:function(arm,size=0xc) addr:0x0202aa30
 _ZN18CEnvEffectFlyBoost11GetEffectIdEv kind:function(arm,size=0x8) addr:0x0202aa3c
 _ZN18CEnvEffectFlyBoostD1Ev kind:function(arm,size=0x14) addr:0x0202aa44
 _ZN18CEnvEffectFlyBoostD0Ev kind:function(arm,size=0x1c) addr:0x0202aa58
 _ZN15CEnvEffectStormC1Ev kind:function(arm,size=0x64) addr:0x0202aa74
 _ZN15CEnvEffectStorm5ResetEv kind:function(arm,size=0x40) addr:0x0202aad8
-_ZN15CEnvEffectStorm13func_0202ab18EP11Unk0202ab18 kind:function(arm,size=0x60) addr:0x0202ab18
-_ZN15CEnvEffectStorm13func_0202ab78EP11Unk0202ab18 kind:function(arm,size=0xd8) addr:0x0202ab78
+_ZN15CEnvEffectStorm12InitParticleEP13StormParticle kind:function(arm,size=0x60) addr:0x0202ab18
+_ZN15CEnvEffectStorm15AdvanceParticleEP13StormParticle kind:function(arm,size=0xd8) addr:0x0202ab78
 _ZN15CEnvEffectStorm5SetupEPv kind:function(arm,size=0x270) addr:0x0202ac50
 _ZN15CEnvEffectStorm7ReleaseEv kind:function(arm,size=0x48) addr:0x0202aec0
 _ZN15CEnvEffectStorm6UpdateEj kind:function(arm,size=0x108) addr:0x0202af08
 _ZN15CEnvEffectStorm7func_v3EP17IDrawableListener kind:function(arm,size=0x20) addr:0x0202b010
 _ZN15CEnvEffectStorm5StartEv kind:function(arm,size=0x4) addr:0x0202b030
 _ZN15CEnvEffectStorm4StopEv kind:function(arm,size=0x14) addr:0x0202b034
-_ZN15CEnvEffectStorm13func_0202b048Ev kind:function(arm,size=0xe8) addr:0x0202b048
-_ZN15CEnvEffectStorm13func_0202b130EiP11Unk0203068ci kind:function(arm,size=0xd4) addr:0x0202b130
-_ZN15CEnvEffectStorm13func_0202b204EiPh kind:function(arm,size=0x4) addr:0x0202b204
+_ZN15CEnvEffectStorm17BuildSpiralPointsEv kind:function(arm,size=0xe8) addr:0x0202b048
+_ZN15CEnvEffectStorm14InitAnimParamsEiP11Unk0203068ci kind:function(arm,size=0xd4) addr:0x0202b130
+_ZN15CEnvEffectStorm16NopStormParticleEiPh kind:function(arm,size=0x4) addr:0x0202b204
 _ZN15CEnvEffectStorm7func_v2EiP11Unk020031ac kind:function(arm,size=0xc) addr:0x0202b208
 _ZN15CEnvEffectStormD1Ev kind:function(arm,size=0x14) addr:0x0202b214
 _ZN15CEnvEffectStormD0Ev kind:function(arm,size=0x1c) addr:0x0202b228
 _ZN19CEnvEffectEncounterC1Ev kind:function(arm,size=0x20) addr:0x0202b244
 _ZN19CEnvEffectEncounter5ResetEv kind:function(arm,size=0x18) addr:0x0202b264
-_ZN19CEnvEffectEncounter13func_0202b27cEP12Unk0202b684Z kind:function(arm,size=0x170) addr:0x0202b27c
+_ZN19CEnvEffectEncounter12InitParticleEP12Unk0202b684Z kind:function(arm,size=0x170) addr:0x0202b27c
 _ZN19CEnvEffectEncounter5SetupEPv kind:function(arm,size=0x268) addr:0x0202b3ec
 _ZN19CEnvEffectEncounter7ReleaseEv kind:function(arm,size=0x30) addr:0x0202b654
 _ZN19CEnvEffectEncounter6UpdateEj kind:function(arm,size=0x1f8) addr:0x0202b684
@@ -1473,8 +1473,8 @@ _ZN19CEnvEffectLenzFlare5SetupEPv kind:function(arm,size=0x218) addr:0x0202bfd0
 _ZN19CEnvEffectLenzFlare7ReleaseEv kind:function(arm,size=0x28) addr:0x0202c1e8
 _ZN19CEnvEffectLenzFlare6UpdateEj kind:function(arm,size=0x5d4) addr:0x0202c210
 _ZN19CEnvEffectLenzFlare7func_v3EP17IDrawableListener kind:function(arm,size=0x224) addr:0x0202c7e4
-_ZN19CEnvEffectLenzFlare13func_0202ca08Ev kind:function(arm,size=0x58) addr:0x0202ca08
-_ZN19CEnvEffectLenzFlare13func_0202ca60Ev kind:function(arm,size=0x7c) addr:0x0202ca60
+_ZN19CEnvEffectLenzFlare27UpdateSingleFlareVisibilityEv kind:function(arm,size=0x58) addr:0x0202ca08
+_ZN19CEnvEffectLenzFlare16UpdateAlphaLimitEv kind:function(arm,size=0x7c) addr:0x0202ca60
 _ZN19CEnvEffectLenzFlare16SetLensFlareKindEii kind:function(arm,size=0xd0) addr:0x0202cadc
 _ZN19CEnvEffMassPrimBase7FadeOutEi kind:function(arm,size=0x28) addr:0x0202cbac
 _ZN19CEnvEffMassPrimBase6FadeInEi kind:function(arm,size=0x28) addr:0x0202cbd4
@@ -4817,24 +4817,24 @@ gEffectTextureRows kind:data(any) addr:0x0209745c
 gMapEmitPrimPlacements kind:data(any) addr:0x02097a68
 gMapEmitterPlacements kind:data(any) addr:0x02098218
 gMapModelPlacements kind:data(any) addr:0x02099730
-data_0209bca8 kind:data(any) addr:0x0209bca8
-data_0209bcb0 kind:data(any) addr:0x0209bcb0 local
-data_0209bcf0 kind:data(any) addr:0x0209bcf0
-data_0209bd80 kind:data(any) addr:0x0209bd80
+gFlyBoostAlphas kind:data(any) addr:0x0209bca8
+gFlyBoostRadiusIncrements kind:data(any) addr:0x0209bcb0 local
+gFlyBoostAngleOffsets kind:data(any) addr:0x0209bcf0
+gStormAnimRows kind:data(any) addr:0x0209bd80
 data_0209bd84 kind:data(any) addr:0x0209bd84
 data_0209bd94 kind:data(any) addr:0x0209bd94
-data_0209bda4 kind:data(any) addr:0x0209bda4
-data_0209bdb8 kind:data(byte[30]) addr:0x0209bdb8
-data_0209bdd8 kind:data(any) addr:0x0209bdd8
-data_0209be50 kind:data(any) addr:0x0209be50 local
-data_0209be58 kind:data(any) addr:0x0209be58
-data_0209be64 kind:data(byte[22]) addr:0x0209be64 local
-data_0209be7a kind:data(byte[30]) addr:0x0209be7a local
-data_0209be98 kind:data(any) addr:0x0209be98
-data_0209bebc kind:data(any) addr:0x0209bebc local
-data_0209bee4 kind:data(any) addr:0x0209bee4 local
-data_0209bf10 kind:data(any) addr:0x0209bf10 local
-data_0209bf3c kind:data(any) addr:0x0209bf3c local
+gStormAnimValues kind:data(any) addr:0x0209bda4
+gEncounterAlphaRamps kind:data(byte[30]) addr:0x0209bdb8
+gEncounterScaleAnims kind:data(any) addr:0x0209bdd8
+gLenzFlareCountsByKind kind:data(any) addr:0x0209be50 local
+gLenzFlareNegZAxis kind:data(any) addr:0x0209be58
+gLenzFlareDistances kind:data(byte[22]) addr:0x0209be64 local
+gLenzFlareAlphaRamps kind:data(byte[30]) addr:0x0209be7a local
+gLenzFlareKindColors kind:data(any) addr:0x0209be98
+gSingleFlareScaleAnim kind:data(any) addr:0x0209bebc local
+gLenzFlareScales kind:data(any) addr:0x0209bee4 local
+gLenzFlareColors kind:data(any) addr:0x0209bf10 local
+gLenzFlareMaterialIndices kind:data(any) addr:0x0209bf3c local
 data_0209bf68 kind:data(byte[10]) addr:0x0209bf68 local
 data_0209bf74 kind:data(any) addr:0x0209bf74 local
 data_0209bf7c kind:data(any) addr:0x0209bf7c local

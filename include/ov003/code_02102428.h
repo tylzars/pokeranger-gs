@@ -74,7 +74,7 @@ s32 func_ov003_02102fe0(UnkS32x5 *a0);
 struct Unkov003_02102b7cB {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x58];
-    /* 5c */ struct Unkov003_02102004 mUnk_5c;
+    /* 5c */ struct PaletteCrossFade mUnk_5c;
 };
 
 extern Unk020c20cc data_ov003_0211c9c8[241];

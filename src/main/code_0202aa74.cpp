@@ -39,14 +39,14 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-struct Unk0209bd80 {
+struct StormAnimRow {
     u8 mUnk_00;
-    u8 mUnk_01;
+    u8 mRepeatLimit;
     u8 mUnk_02;
     u8 mUnk_03;
 };
 
-struct Unk0209bda4 {
+struct StormAnimValues {
     s32 mUnk_00;
     s32 mUnk_04;
     s32 mUnk_08;
@@ -54,14 +54,14 @@ struct Unk0209bda4 {
     s32 mUnk_10;
 };
 
-extern const struct Unk0209bd80 data_0209bd80[1];
-extern const struct Unk0209bda4 data_0209bda4[1];
-const struct Unk0209bd80 data_0209bd80[1] = {{2, 0x18, 0, 0}};
+extern const struct StormAnimRow gStormAnimRows[1];
+extern const struct StormAnimValues gStormAnimValues[1];
+const struct StormAnimRow gStormAnimRows[1] = {{2, 0x18, 0, 0}};
 extern const s32 data_0209bd84[4];
 const s32 data_0209bd84[4] = {0x1000, 0x1000, 0x1000, 0x399};
 extern const s32 data_0209bd94[4];
 const s32 data_0209bd94[4] = {-0x33, 0x100, 0, 0};
-const struct Unk0209bda4 data_0209bda4[1] = {{0xe00, 0xe00, 0xe00, 0x33, 5}};
+const struct StormAnimValues gStormAnimValues[1] = {{0xe00, 0xe00, 0xe00, 0x33, 5}};
 
 // non-matching: sched
 CEnvEffectStorm::CEnvEffectStorm() {
@@ -76,85 +76,85 @@ CEnvEffectStorm::CEnvEffectStorm() {
 }
 
 void CEnvEffectStorm::Reset() {
-    s32 v1;
+    s32 i;
 
     CEnvEffectBase::Reset();
-    v1 = 0;
-    mCounter = v1;
-    mTextureWidth = v1;
-    mTextureHeight = v1;
-    mUnk_114 = v1;
-    mUnk_f8 = v1;
+    i = 0;
+    mCounter = i;
+    mTextureWidth = i;
+    mTextureHeight = i;
+    mUnk_114 = i;
+    mUnk_f8 = i;
     do {
-        mUnk_118[v1] = 0;
-        v1++;
-    } while (v1 < 0x40);
+        mUnk_118[i] = 0;
+        i++;
+    } while (i < 0x40);
 }
 
-void CEnvEffectStorm::func_0202ab18(struct Unk0202ab18 *a1) {
-    a1->mUnk_08 = 0;
-    a1->mUnk_24 = 1;
-    a1->mUnk_28 = 0;
-    a1->mUnk_2c = 0;
-    a1->mUnk_0c = 0x1f;
-    a1->mUnk_34 = 0x20;
-    a1->mUnk_38 = 0x80;
-    a1->mUnk_30 = 0;
-    a1->mUnk_04 = 0;
-    func_0202b130(0, &a1->mUnk_3c, 1);
-    func_0202b204(0, a1->mUnk_7c);
+void CEnvEffectStorm::InitParticle(struct StormParticle *particle) {
+    particle->mUnk_08 = 0;
+    particle->mUnk_24 = 1;
+    particle->mUnk_28 = 0;
+    particle->mUnk_2c = 0;
+    particle->mUnk_0c = 0x1f;
+    particle->mUnk_34 = 0x20;
+    particle->mUnk_38 = 0x80;
+    particle->mUnk_30 = 0;
+    particle->mUnk_04 = 0;
+    InitAnimParams(0, &particle->mUnk_3c, TRUE);
+    NopStormParticle(0, particle->mUnk_7c);
 }
 
-void CEnvEffectStorm::func_0202ab78(struct Unk0202ab18 *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    Vec3 sp3c;
-    Vec3 sp30;
-    MtxFx43 sp0;
+void CEnvEffectStorm::AdvanceParticle(struct StormParticle *particle) {
+    s32 radius;
+    s32 sinIndex;
+    s32 sine;
+    Vec3 rotated;
+    Vec3 point;
+    MtxFx43 rotation;
 
-    v1 = a1->mUnk_18;
-    v2 = a1->mUnk_14 >> 4 << 1;
-    v3 = FX_SinCosTable_[v2];
-    sp30.x = FX_Mul(v1, v3) + 0x80000;
-    sp30.y = 0;
-    sp30.z = (s32) (((s64) v1 * (FX_SinCosTable_[v2 + 1]) + 0x800) >> 12) + 0x58000;
-    MTX_Identity43_(&sp0);
-    MTX_RotX43_(&sp0, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
-    MTX_MultVec43(&sp30, &sp0, &sp3c);
-    a1->mUnk_1c = sp3c.x >> 0xc;
-    a1->mUnk_20 = sp3c.z >> 0xc;
-    a1->mUnk_14 = a1->mUnk_14 + a1->mUnk_16;
+    radius = particle->mRadius;
+    sinIndex = particle->mAngle >> 4 << 1;
+    sine = FX_SinCosTable_[sinIndex];
+    point.x = FX_Mul(radius, sine) + 0x80000;
+    point.y = 0;
+    point.z = (s32) (((s64) radius * (FX_SinCosTable_[sinIndex + 1]) + 0x800) >> 12) + 0x58000;
+    MTX_Identity43_(&rotation);
+    MTX_RotX43_(&rotation, SIN_OF_ANGLE(DEG_TO_ANGLE(315 << 12)), COS_OF_ANGLE(DEG_TO_ANGLE(315 << 12)));
+    MTX_MultVec43(&point, &rotation, &rotated);
+    particle->mX = rotated.x >> 0xc;
+    particle->mY = rotated.z >> 0xc;
+    particle->mAngle = particle->mAngle + particle->mAnglePerCall;
 }
 
 static inline s32 func_0202ac50_size(s32 count) {
     return ((count * 2 + 3) & ~3) + count * 8 + 0x20;
 }
 
-void CEnvEffectStorm::Setup(void *a1) {
-    struct StormSetup *p1 = (struct StormSetup *) a1;
-    s32 v1;
-    CTexture *v3;
-    struct TexturePalette *v4;
-    struct Unk0202ac50D *v6;
-    s32 v7;
-    s32 v8;
-    struct EnvEffectQuad spc;
+void CEnvEffectStorm::Setup(void *setupData) {
+    struct StormSetup *setup = (struct StormSetup *) setupData;
+    s32 height;
+    CTexture *texture;
+    struct TexturePalette *palette;
+    struct StormParticleGroup *group;
+    s32 groupIndex;
+    s32 particleIndex;
+    struct EnvEffectQuad quad;
 
-    v1 = p1->mHeight;
-    SetRectAndPivot(p1->mX, p1->mY, p1->mWidth, v1, ENV_PIVOT_CENTER);
-    mUnk_f8 = p1->mUnk_1c == 0 ? 0 : 1;
+    height = setup->mHeight;
+    SetRectAndPivot(setup->mX, setup->mY, setup->mWidth, height, ENV_PIVOT_CENTER);
+    mUnk_f8 = setup->mUnk_1c == 0 ? 0 : 1;
     s32 count __attribute__((aligned(4))) = 8;
-    v3 = p1->mUnk_2c;
-    v4 = p1->mUnk_30;
-    mTexture = v3;
-    mTexturePalette = v4;
-    mTextureWidth = count << v3->mWidthCode;
-    mTextureHeight = count << v3->mHeightCode;
+    texture = setup->mUnk_2c;
+    palette = setup->mUnk_30;
+    mTexture = texture;
+    mTexturePalette = palette;
+    mTextureWidth = count << texture->mWidthCode;
+    mTextureHeight = count << texture->mHeightCode;
     mDepthCount = 2;
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
-    mMaterial.mPolygonId = p1->mUnk_20 + 0x10;
+    mMaterial.mPolygonId = setup->mUnk_20 + 0x10;
     mMaterial.mRepeatMode = 0;
     mMaterial.mFlipMode = 0;
     mMaterial.mPaletteIndex = 0;
@@ -162,92 +162,92 @@ void CEnvEffectStorm::Setup(void *a1) {
     mMaterial.mPolygonFlags = 0;
     mMaterial.mColor = 0x7fff;
     InitMaterial(&mMaterial);
-    spc.mUnk_02 = 2;
-    spc.mUnk_00 = 0;
-    spc.mTexS = 0;
-    spc.mTexT = 0;
-    spc.mUnk_14 = 0;
-    spc.mUnk_18 = 0;
-    spc.mBufferSize = func_0202ac50_size(count);
-    spc.mWidth = mWidth;
-    spc.mHeight = mWidth;
-    spc.mTextureWidth = mTextureWidth;
-    spc.mTextureHeight = mTextureHeight;
-    InitQuad(&spc, 0);
-    mUnk_108 = 4;
-    mUnk_10c = 8;
-    mUnk_110 = (struct Unk0202ac50D *) AllocMemory(mUnk_108 * 0x4c8, 4);
-    v6 = mUnk_110;
-    for (v7 = 0; v7 < mUnk_108; v7++) {
-        v6->mUnk_00 = 0;
-        v6->mUnk_06 = mUnk_10c;
-        v6->mUnk_02 = v7 << 2;
-        for (v8 = 0; v8 < mUnk_10c; v8++) {
-            func_0202ab18(&v6->mUnk_08[v8]);
-            v6->mUnk_08[v8].mUnk_14 = 0xffff / mUnk_10c * v8 + (v7 % 2 << 0xa);
-            v6->mUnk_08[v8].mUnk_16 = v7 + 1 << 7;
-            v6->mUnk_08[v8].mUnk_18 = v7 * 0xc + 0x20 << 0xc;
-            if (v7 & 1) {
-                v6->mUnk_08[v8].mUnk_16 = ~v6->mUnk_08[v8].mUnk_16;
+    quad.mUnk_02 = 2;
+    quad.mUnk_00 = 0;
+    quad.mTexS = 0;
+    quad.mTexT = 0;
+    quad.mUnk_14 = 0;
+    quad.mUnk_18 = 0;
+    quad.mBufferSize = func_0202ac50_size(count);
+    quad.mWidth = mWidth;
+    quad.mHeight = mWidth;
+    quad.mTextureWidth = mTextureWidth;
+    quad.mTextureHeight = mTextureHeight;
+    InitQuad(&quad, 0);
+    mGroupCount = 4;
+    mParticleCount = 8;
+    mGroups = (struct StormParticleGroup *) AllocMemory(mGroupCount * 0x4c8, 4);
+    group = mGroups;
+    for (groupIndex = 0; groupIndex < mGroupCount; groupIndex++) {
+        group->mUnk_00 = 0;
+        group->mParticleCount = mParticleCount;
+        group->mUnk_02 = groupIndex << 2;
+        for (particleIndex = 0; particleIndex < mParticleCount; particleIndex++) {
+            InitParticle(&group->mParticles[particleIndex]);
+            group->mParticles[particleIndex].mAngle = 0xffff / mParticleCount * particleIndex + (groupIndex % 2 << 0xa);
+            group->mParticles[particleIndex].mAnglePerCall = groupIndex + 1 << 7;
+            group->mParticles[particleIndex].mRadius = groupIndex * 0xc + 0x20 << 0xc;
+            if (groupIndex & 1) {
+                group->mParticles[particleIndex].mAnglePerCall = ~group->mParticles[particleIndex].mAnglePerCall;
             }
-            func_0202ab78(&v6->mUnk_08[v8]);
+            AdvanceParticle(&group->mParticles[particleIndex]);
         }
-        v6++;
+        group++;
     }
     SetEffectId(0xf0);
-    func_0202b048();
-    mUnk_fc = 0;
+    BuildSpiralPoints();
+    mIsTimerStarted = FALSE;
 }
 
 void CEnvEffectStorm::Release() {
-    CEnvEffectBase::SetVisible(0, -1);
+    CEnvEffectBase::SetVisible(FALSE, -1);
     CEnvEffectBase::Release();
-    if (mUnk_110 != 0) {
-        delete mUnk_110;
-        mUnk_110 = 0;
+    if (mGroups != NULL) {
+        delete mGroups;
+        mGroups = NULL;
     }
     mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
 }
 
-void CEnvEffectStorm::Update(u32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CEnvEffectStorm::Update(u32 elapsed) {
+    s32 timerForSmoke;
+    s32 timerForSecondSmoke;
+    s32 timerForEdge;
+    s32 timer;
 
-    if (mUnk_fc == 0) {
-        mUnk_fc = 1;
+    if (mIsTimerStarted == FALSE) {
+        mIsTimerStarted = TRUE;
         mTimer = 0x12c;
         return;
     }
-    v1 = mTimer;
-    if (v1 % 0x3c == 0x1e) {
+    timerForSmoke = mTimer;
+    if (timerForSmoke % 0x3c == 0x1e) {
         gEnvEffectManage.AddEffect(0xff);
     }
-    v2 = mTimer;
-    if (v2 % 0x3c == 0x3b) {
+    timerForSecondSmoke = mTimer;
+    if (timerForSecondSmoke % 0x3c == 0x3b) {
         gEnvEffectManage.AddEffect(0x101);
     }
-    v3 = mTimer;
-    if (v3 % 0x14 == 0x13) {
+    timerForEdge = mTimer;
+    if (timerForEdge % 0x14 == 0x13) {
         gEnvEffectManage.AddEffect(0x100);
     }
-    v4 = mTimer;
-    if (v4 != 0) {
-        mTimer = v4 - 1;
+    timer = mTimer;
+    if (timer != 0) {
+        mTimer = timer - 1;
         return;
     }
     Release();
-    mIsDone = 1;
+    mIsDone = TRUE;
 }
 
-void CEnvEffectStorm::func_v3(IDrawableListener *a1) {
-    if (!a1) {
+void CEnvEffectStorm::func_v3(IDrawableListener *listener) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
 void CEnvEffectStorm::Start() {}
@@ -258,35 +258,35 @@ void CEnvEffectStorm::Stop() {
 }
 
 #pragma opt_strength_reduction off
-void CEnvEffectStorm::func_0202b048() {
-    s32 v2;
-    s32 v3;
+void CEnvEffectStorm::BuildSpiralPoints() {
+    s32 outerRadius;
+    s32 innerRadius;
     s32 i;
-    s32 v1;
+    s32 angleIndex;
 
     i = 0;
-    v1 = 0;
-    v2 = 0x80000;
-    v3 = 0x40000;
+    angleIndex = 0;
+    outerRadius = 0x80000;
+    innerRadius = 0x40000;
     for (; i < 48; i++) {
-        s32 v6 = FX_SinCosTable_[v1 * 2];
-        s32 v7 = FX_SinCosTable_[v1 * 2 + 1];
-        s32 v4;
-        s32 v5;
+        s32 sine = FX_SinCosTable_[angleIndex * 2];
+        s32 cosine = FX_SinCosTable_[angleIndex * 2 + 1];
+        s32 pointX;
+        s32 pointY;
         if (i % 2 == 0) {
-            v4 = MUL_FIXED12_ROUNDED(v2, v6) >> 12;
-            v5 = MUL_FIXED12_ROUNDED(v2, v7) >> 12;
+            pointX = MUL_FIXED12_ROUNDED(outerRadius, sine) >> 12;
+            pointY = MUL_FIXED12_ROUNDED(outerRadius, cosine) >> 12;
         } else {
-            v4 = MUL_FIXED12_ROUNDED(v3, v6) >> 12;
-            v5 = MUL_FIXED12_ROUNDED(v3, v7) >> 12;
+            pointX = MUL_FIXED12_ROUNDED(innerRadius, sine) >> 12;
+            pointY = MUL_FIXED12_ROUNDED(innerRadius, cosine) >> 12;
         }
-        mUnk_234[i].mUnk_00 = v4;
-        mUnk_234[i].mUnk_02 = v5;
+        mSpiralPoints[i].mUnk_00 = pointX;
+        mSpiralPoints[i].mUnk_02 = pointY;
         if (i % 2 == 1) {
-            v1 += 0x88;
+            angleIndex += 0x88;
             if (i % 4 == 3) {
-                v2 -= 0x1800;
-                v3 -= 0x1800;
+                outerRadius -= 0x1800;
+                innerRadius -= 0x1800;
             }
         }
     }
@@ -296,28 +296,28 @@ void CEnvEffectStorm::func_0202b048() {
 extern const s32 data_0209bd84[];
 extern const s32 data_0209bd94[];
 
-void CEnvEffectStorm::func_0202b130(s32 a1, struct Unk0203068c *a2, s32 a3) {
-    u8 v1 = data_0209bd80[a1].mUnk_00;
-    u8 v2 = data_0209bd80[a1].mUnk_01;
-    a2->mUnk_00 = a1;
-    a2->mUnk_01 = v1;
-    a2->mUnk_03 = v2;
-    a2->mUnk_02 = 0;
-    if (a3 == 1) {
-        a2->mUnk_0c = data_0209bda4[a1].mUnk_00;
-        a2->mUnk_10 = data_0209bda4[a1].mUnk_04;
-        a2->mUnk_14 = data_0209bda4[a1].mUnk_08;
+void CEnvEffectStorm::InitAnimParams(s32 rowIndex, struct Unk0203068c *anim, s32 setsValues) {
+    u8 v1 = gStormAnimRows[rowIndex].mUnk_00;
+    u8 repeatLimit = gStormAnimRows[rowIndex].mRepeatLimit;
+    anim->mUnk_00 = rowIndex;
+    anim->mUnk_01 = v1;
+    anim->mUnk_03 = repeatLimit;
+    anim->mUnk_02 = 0;
+    if (setsValues == TRUE) {
+        anim->mUnk_0c = gStormAnimValues[rowIndex].mUnk_00;
+        anim->mUnk_10 = gStormAnimValues[rowIndex].mUnk_04;
+        anim->mUnk_14 = gStormAnimValues[rowIndex].mUnk_08;
     }
-    a2->mUnk_18 = data_0209bda4[a1].mUnk_0c;
-    a2->mUnk_1c = data_0209bda4[a1].mUnk_10;
-    a2->mUnk_04 = (struct UnkS32x4 *) data_0209bd94 + data_0209bd80[a1].mUnk_02;
-    a2->mUnk_08 = (struct Unk0209bfb0 *) data_0209bd84 + data_0209bd80[a1].mUnk_03;
+    anim->mUnk_18 = gStormAnimValues[rowIndex].mUnk_0c;
+    anim->mUnk_1c = gStormAnimValues[rowIndex].mUnk_10;
+    anim->mUnk_04 = (struct UnkS32x4 *) data_0209bd94 + gStormAnimRows[rowIndex].mUnk_02;
+    anim->mUnk_08 = (struct Unk0209bfb0 *) data_0209bd84 + gStormAnimRows[rowIndex].mUnk_03;
 }
 
-void CEnvEffectStorm::func_0202b204(s32 a1, u8 *a2) {}
+void CEnvEffectStorm::NopStormParticle(s32 unused, u8 *unused2) {}
 
-s32 CEnvEffectStorm::func_v2(s32 a1, struct Unk020031ac *a2) {
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEffectStorm::func_v2(s32 depth, struct Unk020031ac *camera) {
+    CEnvEffectBase::func_v2(depth, camera);
 }
 
 CEnvEffectStorm::~CEnvEffectStorm() {}

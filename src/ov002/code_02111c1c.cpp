@@ -362,7 +362,7 @@ void CCommuFieldTargetClearState::func_ov002_021123dc() {
     v3 = (ActorData *) v1->GetEffectActorData(0x10d);
     v4 = 0xf00;
     for (v2 = 0; v2 < 0x11; v2++) {
-        v6 = v1->mCache.func_0202a30c();
+        v6 = v1->mCache.TakeActor();
         v6->SetData(v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {

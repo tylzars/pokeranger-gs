@@ -254,7 +254,7 @@ void CSkyPlayer::func_ov003_0210c3ec() {
             if (func_ov003_0210d9d8(mUnk_2a8) == 1) {
                 mUnk_258 = 0;
             } else {
-                v2->mUnk_e54->mUnk_34 = mUnk_278;
+                v2->mUnk_e54->mAngle = mUnk_278;
             }
             break;
         case 0xa:

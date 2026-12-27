@@ -50,7 +50,7 @@ struct Unk0202b684Y {
 
 class CEnvEffectLenzFlare : public CEnvEffMassPrimBase {
 public:
-    void func_0202ca08();
+    void UpdateSingleFlareVisibility();
     CEnvEffectLenzFlare();
     virtual ~CEnvEffectLenzFlare();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
@@ -68,7 +68,7 @@ public:
     virtual void func_v27(s32 a1);
     virtual void func_v28();
     virtual void func_v29();
-    void func_0202ca60();
+    void UpdateAlphaLimit();
 
     /* 3d0 */ s32 mUnk_3d0;
     /* 3d4 */ u8 pad_3d4[0xc];

@@ -118,7 +118,8 @@ static inline s32 func_ov002_020e71a8_inline2(s32 a) {
 
 static inline BOOL func_ov002_020e71a8_inline() {
     s32 a = gEnvEffectManage.LoadEffectTextureAsync(0x7e);
-    return gEnvEffectManage.mCache.func_02029d1c(a) == 1 && gEnvEffectManage.mCache.func_02029f84(a + 1) == 1;
+    return gEnvEffectManage.mCache.FinishTextureLoad(a) == TRUE &&
+           gEnvEffectManage.mCache.FinishPaletteLoad(a + 1) == TRUE;
 }
 
 static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b, struct Unk020031ac *c) {

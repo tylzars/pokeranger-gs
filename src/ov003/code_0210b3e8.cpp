@@ -95,7 +95,7 @@ void CSkyShadow::func_v2(s32 a1) {
         v10 = FX_Mul(v8, v9);
         mDrawImp.mScaleX = v10;
         mDrawImp.mScaleY = v10;
-        v11 = data_ov003_02123148->mUnk_e54->mUnk_18;
+        v11 = data_ov003_02123148->mUnk_e54->mSpeed;
         if (v11 > 0x1000) {
             v11 = 0x1000;
         }

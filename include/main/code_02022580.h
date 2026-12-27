@@ -347,6 +347,11 @@ public:
     /* a8 */ struct EnvEffectMaterial mMaterial;
 };
 
+// EnvEffectCache::FindSlot cacheKind: which of the four slot tables
+#define ENV_CACHE_TEXTURE 0
+#define ENV_CACHE_PALETTE 1
+#define ENV_CACHE_FILE 2
+#define ENV_CACHE_ACTOR_DATA 3
 class EnvEffectCache {
 public:
     EnvEffectCache();
@@ -358,24 +363,24 @@ public:
     void ReleaseAllWrapper();
     void ReleaseAll();
     void *GetActorData(s32 a1);
-    s32 func_0202a34c(s32 a1, s32 a2);
-    void func_0202a2e0(s32 a1);
-    s32 func_02029ac4(s32 a1);
-    s32 func_02029c04(s32 a1);
-    s32 func_02029d1c(s32 a1);
-    s32 func_02029d8c(s32 a1);
-    s32 func_02029e9c(s32 a1);
-    s32 func_02029f84(s32 a1);
-    s32 func_02029ff4(s32 a1);
-    s32 func_0202a09c(s32 a1);
-    void func_0202a130(s32 a1);
-    void func_0202a160(s32 a1);
-    void func_0202a190(s32 a1);
-    void func_0202a1d0(s32 a1);
-    void func_0202a23c(s32 a1);
-    void func_0202a290(s32 a1);
-    class CActor *func_0202a30c();
-    void func_0202a1c0(struct ActorData *a1);
+    s32 FindSlot(s32 a1, s32 a2);
+    void FreeActorDataSlot(s32 a1);
+    BOOL LoadTexture(s32 a1);
+    s32 LoadTextureAsync(s32 a1);
+    BOOL FinishTextureLoad(s32 a1);
+    BOOL LoadPalette(s32 a1);
+    s32 LoadPaletteAsync(s32 a1);
+    BOOL FinishPaletteLoad(s32 a1);
+    BOOL LoadBinaryFile(s32 a1);
+    BOOL LoadActorData(s32 a1);
+    void FreeTexture(s32 a1);
+    void FreePalette(s32 a1);
+    void FreeBinaryFile(s32 a1);
+    void FreeTextureSlot(s32 a1);
+    void FreePaletteSlot(s32 a1);
+    void FreeFileSlot(s32 a1);
+    class CActor *TakeActor();
+    void DeleteActorData(struct ActorData *a1);
 
     /* 000 */ CNCGRFile mCharFile;
     /* 01c */ CNCLRFile mPaletteFile;

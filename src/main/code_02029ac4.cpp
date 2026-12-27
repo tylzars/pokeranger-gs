@@ -39,413 +39,415 @@
 #include "main/code_0200d218.h"
 #include "g3_inlines.h"
 
-extern const u16 data_0209bca8[4];
-const u16 data_0209bca8[4] = {1, 4, 8, 0xc};
-const s32 data_0209bcb0[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
+extern const u16 gFlyBoostAlphas[4];
+const u16 gFlyBoostAlphas[4] = {1, 4, 8, 0xc};
+const s32 gFlyBoostRadiusIncrements[16] = {0, 6, 5, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0};
 
-s32 EnvEffectCache::func_02029ac4(s32 a1) {
-    s32 v1;
-    s32 v2;
-    struct EnvTextureSlot *v4;
-    struct EnvTextureSlot *v5;
-    CTexture *v6;
+BOOL EnvEffectCache::LoadTexture(s32 fileId) {
+    BOOL isLoaded;
+    s32 slot;
+    struct EnvTextureSlot *slots;
+    struct EnvTextureSlot *entry;
+    CTexture *texture;
 
-    v1 = 1;
-    if (func_0202a34c(0, a1) == -1) {
-        if ((v2 = func_0202a34c(0, -1)) != -1) {
-            gBinaryFileLoadManage->Load(this, a1, 0, 0);
+    isLoaded = TRUE;
+    if (FindSlot(ENV_CACHE_TEXTURE, fileId) == -1) {
+        if ((slot = FindSlot(ENV_CACHE_TEXTURE, -1)) != -1) {
+            gBinaryFileLoadManage->Load(this, fileId, NULL, 0);
             DC_FlushAll();
-            v4 = mTextureSlots;
-            v4[v2].mFileId = a1;
-            v5 = &v4[v2];
-            v6 = ::new CTexture;
-            v5->mTexture = v6;
-            SetTextureCharData(v6, mCharFile.mCharData, 0);
-            v5->mTexture->SetupVram(&gTexturePool.mVramManagerWork, 0, 0, 0);
+            slots = mTextureSlots;
+            slots[slot].mFileId = fileId;
+            entry = &slots[slot];
+            texture = ::new CTexture;
+            entry->mTexture = texture;
+            SetTextureCharData(texture, mCharFile.mCharData, 0);
+            entry->mTexture->SetupVram(&gTexturePool.mVramManagerWork, 0, 0, 0);
             mCharFile.Unload();
-            if (mTextureSlots[v2].mTexture->mVramKey == 0) {
-                func_0202a1d0(v2);
-                v1 = 0;
+            if (mTextureSlots[slot].mTexture->mVramKey == 0) {
+                FreeTextureSlot(slot);
+                isLoaded = FALSE;
             }
         } else {
-            v1 = 0;
+            isLoaded = FALSE;
         }
     }
-    return v1;
+    return isLoaded;
 }
 
-s32 EnvEffectCache::func_02029c04(s32 a1) {
-    s32 v1;
-    u32 v2;
-    struct EnvTextureSlot *v4;
-    struct EnvTextureSlot *v5;
-    CTexture *v6;
+s32 EnvEffectCache::LoadTextureAsync(s32 fileId) {
+    s32 queuedSlot;
+    u32 slot;
+    struct EnvTextureSlot *slots;
+    struct EnvTextureSlot *entry;
+    CTexture *texture;
 
-    v1 = -1;
-    if (func_0202a34c(0, a1) == -1 && (v2 = func_0202a34c(0, -1)) != v1) {
-        v4 = mTextureSlots;
-        v5 = &v4[v2];
-        gBinaryFileLoadManage->Load(this, a1, 0, 0);
+    queuedSlot = -1;
+    if (FindSlot(ENV_CACHE_TEXTURE, fileId) == -1 && (slot = FindSlot(ENV_CACHE_TEXTURE, -1)) != queuedSlot) {
+        slots = mTextureSlots;
+        entry = &slots[slot];
+        gBinaryFileLoadManage->Load(this, fileId, NULL, 0);
         DC_FlushAll();
-        v4[v2].mFileId = a1;
-        v6 = ::new CTexture;
-        v5->mTexture = v6;
-        SetTextureCharData(v6, mCharFile.mCharData, 0);
-        v6 = v5->mTexture;
-        v6->SetupVram(&gTexturePool.mVramManagerWork, 1, 0, 0);
-        v1 = v2;
+        slots[slot].mFileId = fileId;
+        texture = ::new CTexture;
+        entry->mTexture = texture;
+        SetTextureCharData(texture, mCharFile.mCharData, 0);
+        texture = entry->mTexture;
+        texture->SetupVram(&gTexturePool.mVramManagerWork, 1, 0, 0);
+        queuedSlot = slot;
     }
-    return v1;
+    return queuedSlot;
 }
 
-s32 EnvEffectCache::func_02029d1c(s32 a1) {
-    s32 v1;
-    s32 v2;
+BOOL EnvEffectCache::FinishTextureLoad(s32 fileId) {
+    BOOL isDone;
+    s32 slot;
 
-    v1 = 0;
-    v2 = func_0202a34c(v1, a1);
-    if (v2 != -1) {
+// The flag starts FALSE and is also passed as ENV_CACHE_TEXTURE
+    isDone = 0;
+    slot = FindSlot(isDone, fileId);
+    if (slot != -1) {
         if (GetVramTransferTotalSize() == 0) {
             mCharFile.Unload();
-            if (mTextureSlots[v2].mTexture->mVramKey == 0) {
-                func_0202a1d0(v2);
+            if (mTextureSlots[slot].mTexture->mVramKey == 0) {
+                FreeTextureSlot(slot);
             }
-            v1 = 1;
+            isDone = TRUE;
         }
     } else {
-        v1 = 1;
+        isDone = TRUE;
     }
-    return v1;
+    return isDone;
 }
 
-s32 EnvEffectCache::func_02029d8c(s32 a1) {
-    s32 v1;
-    s32 v2;
-    CBinaryFileLoadManage *v3 __attribute__((aligned(4)));
-    struct EnvPaletteSlot *v4;
-    struct EnvPaletteSlot *v5;
-    struct TexturePalette *v6;
+BOOL EnvEffectCache::LoadPalette(s32 fileId) {
+    BOOL isLoaded;
+    s32 slot;
+    CBinaryFileLoadManage *loadManage __attribute__((aligned(4)));
+    struct EnvPaletteSlot *slots;
+    struct EnvPaletteSlot *entry;
+    struct TexturePalette *palette;
 
-    v1 = 1;
-    if (func_0202a34c(v1, a1) == -1) {
-        v2 = func_0202a34c(v1, -1);
-        if (v2 != -1) {
-            v3 = gBinaryFileLoadManage;
-            v3->Load(&mPaletteFile, a1, 0, 0);
+// The flag starts 1 and is also passed as ENV_CACHE_PALETTE
+    isLoaded = 1;
+    if (FindSlot(isLoaded, fileId) == -1) {
+        slot = FindSlot(isLoaded, -1);
+        if (slot != -1) {
+            loadManage = gBinaryFileLoadManage;
+            loadManage->Load(&mPaletteFile, fileId, NULL, 0);
             DC_FlushAll();
-            v4 = mPaletteSlots;
-            v4[v2].mFileId = a1;
-            v5 = &v4[v2];
-            v6 = new TexturePalette;
-            v5->mTexturePalette = v6;
-            SetPaletteData(v6, mPaletteFile.mPaletteData);
-            LoadPaletteVram(v5->mTexturePalette, &gPalettePool.mVramManagerWork, 0, 0, 0);
+            slots = mPaletteSlots;
+            slots[slot].mFileId = fileId;
+            entry = &slots[slot];
+            palette = new TexturePalette;
+            entry->mTexturePalette = palette;
+            SetPaletteData(palette, mPaletteFile.mPaletteData);
+            LoadPaletteVram(entry->mTexturePalette, &gPalettePool.mVramManagerWork, 0, 0, 0);
             mPaletteFile.Unload();
-            if (mPaletteSlots[v2].mTexturePalette->mVramKey == 0) {
-                func_0202a23c(v2);
-                v1 = 0;
+            if (mPaletteSlots[slot].mTexturePalette->mVramKey == 0) {
+                FreePaletteSlot(slot);
+                isLoaded = FALSE;
             }
         } else {
-            v1 = 0;
+            isLoaded = FALSE;
         }
     }
-    return v1;
+    return isLoaded;
 }
 
-s32 EnvEffectCache::func_02029e9c(s32 a1) {
-    s32 v1;
-    s32 v2;
-    struct EnvPaletteSlot *v3;
-    CBinaryFileLoadManage *v4 __attribute__((aligned(4)));
-    struct EnvPaletteSlot *v5;
-    struct TexturePalette *v6;
+s32 EnvEffectCache::LoadPaletteAsync(s32 fileId) {
+    s32 queuedSlot;
+    s32 slot;
+    struct EnvPaletteSlot *slots;
+    CBinaryFileLoadManage *loadManage __attribute__((aligned(4)));
+    struct EnvPaletteSlot *entry;
+    struct TexturePalette *palette;
 
-    v1 = -1;
-    if (func_0202a34c(1, a1) == -1 && (v2 = func_0202a34c(1, -1)) != -1) {
-        v3 = mPaletteSlots;
-        v4 = gBinaryFileLoadManage;
-        v5 = &v3[v2];
-        v4->Load(&mPaletteFile, a1, 0, 0);
+    queuedSlot = -1;
+    if (FindSlot(ENV_CACHE_PALETTE, fileId) == -1 && (slot = FindSlot(ENV_CACHE_PALETTE, -1)) != -1) {
+        slots = mPaletteSlots;
+        loadManage = gBinaryFileLoadManage;
+        entry = &slots[slot];
+        loadManage->Load(&mPaletteFile, fileId, NULL, 0);
         DC_FlushAll();
-        v3[v2].mFileId = a1;
-        v6 = new TexturePalette;
-        v5->mTexturePalette = v6;
-        SetPaletteData(v6, mPaletteFile.mPaletteData);
-        LoadPaletteVram(v5->mTexturePalette, &gPalettePool.mVramManagerWork, 1, 0, 0);
-        v1 = v2;
+        slots[slot].mFileId = fileId;
+        palette = new TexturePalette;
+        entry->mTexturePalette = palette;
+        SetPaletteData(palette, mPaletteFile.mPaletteData);
+        LoadPaletteVram(entry->mTexturePalette, &gPalettePool.mVramManagerWork, 1, 0, 0);
+        queuedSlot = slot;
     }
-    return v1;
+    return queuedSlot;
 }
 
-s32 EnvEffectCache::func_02029f84(s32 a1) {
-    s32 v1;
-    s32 v2;
+BOOL EnvEffectCache::FinishPaletteLoad(s32 fileId) {
+    BOOL isDone;
+    s32 slot;
 
-    v1 = 0;
-    v2 = func_0202a34c(1, a1);
-    if (v2 != -1) {
+    isDone = FALSE;
+    slot = FindSlot(ENV_CACHE_PALETTE, fileId);
+    if (slot != -1) {
         if (GetVramTransferTotalSize() == 0) {
             mPaletteFile.Unload();
-            if (mPaletteSlots[v2].mTexturePalette->mVramKey == 0) {
-                func_0202a23c(v2);
+            if (mPaletteSlots[slot].mTexturePalette->mVramKey == 0) {
+                FreePaletteSlot(slot);
             }
-            v1 = 1;
+            isDone = TRUE;
         }
     } else {
-        v1 = 1;
+        isDone = TRUE;
     }
-    return v1;
+    return isDone;
 }
 
-s32 EnvEffectCache::func_02029ff4(s32 a1) {
-    s32 v1;
-    s32 v2;
-    struct EnvFileSlot *v3;
-    struct EnvFileSlot *v4;
+BOOL EnvEffectCache::LoadBinaryFile(s32 fileId) {
+    BOOL isLoaded;
+    s32 slot;
+    struct EnvFileSlot *slots;
+    struct EnvFileSlot *entry;
 
-    v1 = 1;
-    if (func_0202a34c(2, a1) == -1) {
-        v2 = func_0202a34c(2, -1);
-        if (v2 != -1) {
-            v3 = mFileSlots;
-            v3[v2].mFileId = a1;
-            v4 = &v3[v2];
-            v4->mFile = new CBinaryFile;
-            gBinaryFileLoadManage->Load(v4->mFile, a1, 0, 0);
+    isLoaded = TRUE;
+    if (FindSlot(ENV_CACHE_FILE, fileId) == -1) {
+        slot = FindSlot(ENV_CACHE_FILE, -1);
+        if (slot != -1) {
+            slots = mFileSlots;
+            slots[slot].mFileId = fileId;
+            entry = &slots[slot];
+            entry->mFile = new CBinaryFile;
+            gBinaryFileLoadManage->Load(entry->mFile, fileId, NULL, 0);
             DC_FlushAll();
         } else {
-            v1 = 0;
+            isLoaded = FALSE;
         }
     }
-    return v1;
+    return isLoaded;
 }
 
-s32 EnvEffectCache::func_0202a09c(s32 a1) {
-    s32 v1;
-    s32 v2;
-    struct EnvActorDataSlot *v3;
+BOOL EnvEffectCache::LoadActorData(s32 fileId) {
+    BOOL isLoaded;
+    s32 slot;
+    struct EnvActorDataSlot *entry;
 
-    v1 = 1;
-    if (func_0202a34c(3, a1) == -1) {
-        v2 = func_0202a34c(3, -1);
-        if (v2 != -1) {
-            v3 = mActorDataSlots;
-            v3[v2].mFileId = a1;
-            v3 += v2;
-            v3->mActorData = mActorDataManage.FindOrLoadData(a1, 3, 5, 0, 0, 0, 0, 0, 0);
+    isLoaded = TRUE;
+    if (FindSlot(ENV_CACHE_ACTOR_DATA, fileId) == -1) {
+        slot = FindSlot(ENV_CACHE_ACTOR_DATA, -1);
+        if (slot != -1) {
+            entry = mActorDataSlots;
+            entry[slot].mFileId = fileId;
+            entry += slot;
+            entry->mActorData = mActorDataManage.FindOrLoadData(fileId, 3, 5, 0, 0, 0, 0, 0, 0);
         } else {
-            v1 = 0;
+            isLoaded = FALSE;
         }
     }
-    return v1;
+    return isLoaded;
 }
 
-void EnvEffectCache::func_0202a130(s32 a1) {
-    s32 v1;
+void EnvEffectCache::FreeTexture(s32 fileId) {
+    s32 slot;
 
-    v1 = func_0202a34c(0, a1);
-    if (v1 == -1) {
+    slot = FindSlot(ENV_CACHE_TEXTURE, fileId);
+    if (slot == -1) {
         return;
     }
-    func_0202a1d0(v1);
+    FreeTextureSlot(slot);
 }
 
-void EnvEffectCache::func_0202a160(s32 a1) {
-    s32 v1;
+void EnvEffectCache::FreePalette(s32 fileId) {
+    s32 slot;
 
-    v1 = func_0202a34c(1, a1);
-    if (v1 == -1) {
+    slot = FindSlot(ENV_CACHE_PALETTE, fileId);
+    if (slot == -1) {
         return;
     }
-    func_0202a23c(v1);
+    FreePaletteSlot(slot);
 }
 
-void EnvEffectCache::func_0202a190(s32 a1) {
-    s32 v1;
+void EnvEffectCache::FreeBinaryFile(s32 fileId) {
+    s32 slot;
 
-    v1 = func_0202a34c(2, a1);
-    if (v1 == -1) {
+    slot = FindSlot(ENV_CACHE_FILE, fileId);
+    if (slot == -1) {
         return;
     }
-    func_0202a290(v1);
+    FreeFileSlot(slot);
 }
 
-void EnvEffectCache::func_0202a1c0(struct ActorData *a1) {
-    mActorDataManage.DeleteData(a1);
+void EnvEffectCache::DeleteActorData(struct ActorData *actorData) {
+    mActorDataManage.DeleteData(actorData);
 }
 
-void EnvEffectCache::func_0202a1d0(s32 a1) {
-    struct EnvTextureSlot *v1;
-    struct EnvTextureSlot *v2;
-    u32 v3;
+void EnvEffectCache::FreeTextureSlot(s32 slot) {
+    struct EnvTextureSlot *slots;
+    struct EnvTextureSlot *entry;
+    u32 vramKey;
 
-    v1 = mTextureSlots;
-    v2 = &v1[a1];
-    if (v1[a1].mFileId == -1) {
+    slots = mTextureSlots;
+    entry = &slots[slot];
+    if (slots[slot].mFileId == -1) {
         return;
     }
-    v3 = v2->mTexture->mVramKey;
-    if (v3 != 0) {
-        NNS_GfdDefaultFuncFreeTexVram(v3);
+    vramKey = entry->mTexture->mVramKey;
+    if (vramKey != 0) {
+        NNS_GfdDefaultFuncFreeTexVram(vramKey);
     }
-    v2->mFileId = -1;
-    if (v2->mTexture == 0) {
+    entry->mFileId = -1;
+    if (entry->mTexture == NULL) {
         return;
     }
-    delete v2->mTexture;
-    v2->mTexture = 0;
+    delete entry->mTexture;
+    entry->mTexture = NULL;
 }
 
-void EnvEffectCache::func_0202a23c(s32 a1) {
-    struct EnvPaletteSlot *v1;
-    struct EnvPaletteSlot *v2;
-    s32 v3;
+void EnvEffectCache::FreePaletteSlot(s32 slot) {
+    struct EnvPaletteSlot *slots;
+    struct EnvPaletteSlot *entry;
+    s32 vramKey;
 
-    v1 = mPaletteSlots;
-    v2 = &v1[a1];
-    if (v1[a1].mFileId == -1) {
+    slots = mPaletteSlots;
+    entry = &slots[slot];
+    if (slots[slot].mFileId == -1) {
         return;
     }
-    v3 = v2->mTexturePalette->mVramKey;
-    if (v3 != 0) {
-        NNS_GfdFreeLnkPlttVram(v3);
+    vramKey = entry->mTexturePalette->mVramKey;
+    if (vramKey != 0) {
+        NNS_GfdFreeLnkPlttVram(vramKey);
     }
-    v2->mFileId = -1;
-    if (v2->mTexturePalette == 0) {
+    entry->mFileId = -1;
+    if (entry->mTexturePalette == NULL) {
         return;
     }
-    delete v2->mTexturePalette;
-    v2->mTexturePalette = 0;
+    delete entry->mTexturePalette;
+    entry->mTexturePalette = NULL;
 }
 
-void EnvEffectCache::func_0202a290(s32 a1) {
-    struct EnvFileSlot *v1;
-    struct EnvFileSlot *v2;
+void EnvEffectCache::FreeFileSlot(s32 slot) {
+    struct EnvFileSlot *slots;
+    struct EnvFileSlot *entry;
 
-    v1 = mFileSlots;
-    v2 = &v1[a1];
-    if (v1[a1].mFileId == -1) {
+    slots = mFileSlots;
+    entry = &slots[slot];
+    if (slots[slot].mFileId == -1) {
         return;
     }
-    v2->mFileId = -1;
-    v2->mFile->Unload();
-    if (v2->mFile == 0) {
+    entry->mFileId = -1;
+    entry->mFile->Unload();
+    if (entry->mFile == NULL) {
         return;
     }
-    delete v2->mFile;
-    v2->mFile = 0;
+    delete entry->mFile;
+    entry->mFile = NULL;
 }
 
-void EnvEffectCache::func_0202a2e0(s32 a1) {
-    struct EnvActorDataSlot *v1;
-    struct EnvActorDataSlot *v2;
+void EnvEffectCache::FreeActorDataSlot(s32 slot) {
+    struct EnvActorDataSlot *slots;
+    struct EnvActorDataSlot *entry;
 
-    v1 = mActorDataSlots;
-    v2 = &v1[a1];
-    if (v1[a1].mFileId == -1) {
+    slots = mActorDataSlots;
+    entry = &slots[slot];
+    if (slots[slot].mFileId == -1) {
         return;
     }
-    v2->mFileId = -1;
-    func_0202a1c0(v2->mActorData);
+    entry->mFileId = -1;
+    DeleteActorData(entry->mActorData);
 }
 
-CActor *EnvEffectCache::func_0202a30c() {
-    u32 v1;
-    CActor *v2;
+CActor *EnvEffectCache::TakeActor() {
+    u32 usedCount;
+    CActor *actor;
 
-    v1 = mUsedActorCount;
-    if (v1 < mActorCount) {
-        v2 = mPreparedActors[v1];
-        mUsedActorCount = v1 + 1;
-        return v2;
+    usedCount = mUsedActorCount;
+    if (usedCount < mActorCount) {
+        actor = mPreparedActors[usedCount];
+        mUsedActorCount = usedCount + 1;
+        return actor;
     }
-    return mActorManage.AddActor(0, 1);
+    return mActorManage.AddActor(NULL, 1);
 }
 
-s32 EnvEffectCache::func_0202a34c(s32 a1, s32 a2) {
-    s32 v3;
-    s32 v2;
-    struct EnvCacheSlot *v1;
+s32 EnvEffectCache::FindSlot(s32 cacheKind, s32 fileId) {
+    s32 slot;
+    s32 slotCount;
+    struct EnvCacheSlot *entry;
 
-    switch (a1) {
-        case 0:
-            v1 = (struct EnvCacheSlot *) mTextureSlots;
-            v2 = 0x18;
+    switch (cacheKind) {
+        case ENV_CACHE_TEXTURE:
+            entry = (struct EnvCacheSlot *) mTextureSlots;
+            slotCount = 0x18;
             break;
-        case 1:
-            v1 = (struct EnvCacheSlot *) mPaletteSlots;
-            v2 = 0x18;
+        case ENV_CACHE_PALETTE:
+            entry = (struct EnvCacheSlot *) mPaletteSlots;
+            slotCount = 0x18;
             break;
-        case 2:
-            v1 = (struct EnvCacheSlot *) mFileSlots;
-            v2 = 0x10;
+        case ENV_CACHE_FILE:
+            entry = (struct EnvCacheSlot *) mFileSlots;
+            slotCount = 0x10;
             break;
-        case 3:
-            v1 = (struct EnvCacheSlot *) mActorDataSlots;
-            v2 = 4;
+        case ENV_CACHE_ACTOR_DATA:
+            entry = (struct EnvCacheSlot *) mActorDataSlots;
+            slotCount = 4;
             break;
     }
-    v3 = 0;
-    for (; v3 < v2;) {
-        if (v1->mFileId == a2) {
+    slot = 0;
+    for (; slot < slotCount;) {
+        if (entry->mFileId == fileId) {
             break;
         }
-        v3++;
-        v1++;
+        slot++;
+        entry++;
     }
-    if (v3 == v2) {
-        v3 = -1;
+    if (slot == slotCount) {
+        slot = -1;
     }
-    return v3;
+    return slot;
 }
 
 CEnvEffectFlyBoost::CEnvEffectFlyBoost() {}
 
-void CEnvEffectFlyBoost::func_v27(s32 a1) {
-    mUnk_e8 = a1;
+void CEnvEffectFlyBoost::ResetWithEffectId(s32 effectId) {
+    mFlyBoostEffectId = effectId;
     Reset();
 }
 
-extern const u16 data_0209bca8[];
+extern const u16 gFlyBoostAlphas[];
 
 void CEnvEffectFlyBoost::Reset() {
-    s32 v1 __attribute__((aligned(4)));
-    struct Unk0202a830 *v6;
-    s32 v5;
-    s32 v4;
-    struct Unk0202a830 *v7;
+    s32 i __attribute__((aligned(4)));
+    struct FlyBoostRay *rays;
+    s32 delay;
+    s32 j;
+    struct FlyBoostRay *ray;
 
     CEnvEffectBase::Reset();
     mInstanceIndex = 0;
     mUnk_f4 = 0x100;
     mUnk_f8 = 0xc0;
-    mUnk_fe = 0x46;
-    mUnk_ec = 0x30;
-    mDepthCount = mUnk_ec;
-    mUnk_104 = (struct Unk0202a830 *) AllocMemory(mUnk_ec << 4, 4);
-    mUnk_108 = (struct Unk0202a830W *) AllocMemory(mUnk_ec * 0x12, 4);
-    mUnk_100 = 0xffff / mUnk_ec;
-    for (v1 = 0; v1 < mUnk_ec; v1++) {
-        mUnk_104[v1].mUnk_00 = 0;
-        mUnk_104[v1].mUnk_01 = 0;
-        mUnk_104[v1].mUnk_0a = data_0209bca8[v1 % 4];
-        mUnk_104[v1].mUnk_08 = 0x80;
-        mUnk_104[v1].mUnk_04 = mUnk_fe;
+    mStartRadius = 0x46;
+    mRayCount = 0x30;
+    mDepthCount = mRayCount;
+    mRays = (struct FlyBoostRay *) AllocMemory(mRayCount << 4, 4);
+    mTriangles = (struct FlyBoostTriangle *) AllocMemory(mRayCount * 0x12, 4);
+    mAnglePerRay = 0xffff / mRayCount;
+    for (i = 0; i < mRayCount; i++) {
+        mRays[i].mFrameIndex = 0;
+        mRays[i].mUnk_01 = 0;
+        mRays[i].mAlpha = gFlyBoostAlphas[i % 4];
+        mRays[i].mLength = 0x80;
+        mRays[i].mRadius = mStartRadius;
     }
-    v4 = 0;
-    v5 = MATH_Rand16_i(&gRandContext, 0xc);
-    while (v4 < mUnk_ec) {
-        v6 = mUnk_104;
-        v7 = &v6[v4];
-        func_0202a97c(v4);
-        v7->mUnk_02 = v5 % 0xc;
-        v7->mUnk_0c = 0x10;
-        v6[v4].mUnk_00 = 8;
-        v5++;
-        v4++;
+    j = 0;
+    delay = MATH_Rand16_i(&gRandContext, 0xc);
+    while (j < mRayCount) {
+        rays = mRays;
+        ray = &rays[j];
+        ResetRay(j);
+        ray->mDelayTimer = delay % 0xc;
+        ray->mUnk_0c = 0x10;
+        rays[j].mFrameIndex = 8;
+        delay++;
+        j++;
     }
-    mMaterial.mTexture = 0;
-    mMaterial.mTexturePalette = 0;
+    mMaterial.mTexture = NULL;
+    mMaterial.mTexturePalette = NULL;
     mMaterial.mPolygonId = 0x10;
     mMaterial.mRepeatMode = 3;
     mMaterial.mFlipMode = 0;
@@ -461,165 +463,165 @@ void CEnvEffectFlyBoost::Reset() {
 
 void CEnvEffectFlyBoost::Release() {
     CEnvEffectBase::Release();
-    if (mUnk_104 != 0) {
-        delete mUnk_104;
-        mUnk_104 = 0;
+    if (mRays != NULL) {
+        delete mRays;
+        mRays = NULL;
     }
-    if (mUnk_108 != 0) {
-        delete mUnk_108;
-        mUnk_108 = 0;
+    if (mTriangles != NULL) {
+        delete mTriangles;
+        mTriangles = NULL;
     }
     mCounter = 0;
 }
 
-extern const s32 data_0209bcb0[];
+extern const s32 gFlyBoostRadiusIncrements[];
 
-void CEnvEffectFlyBoost::Update(u32 a1) {
-    struct Unk0202a830 *v2;
-    s32 v3;
-    u32 v4;
+void CEnvEffectFlyBoost::Update(u32 elapsed) {
+    struct FlyBoostRay *ray;
+    s32 delay;
+    u32 frameIndex;
 
-    if (mVisible == 0) {
+    if (mVisible == FALSE) {
         Stop();
     }
-    s32 v1 = 0;
-    mUnk_f0 = v1;
-    v2 = mUnk_104;
-    if (mUnk_ec > 0) {
+    s32 i = 0;
+    mTriangleCount = i;
+    ray = mRays;
+    if (mRayCount > 0) {
         do {
-            v3 = v2->mUnk_02;
-            if (v3 != 0) {
-                v2->mUnk_02 = v3 - 1;
+            delay = ray->mDelayTimer;
+            if (delay != 0) {
+                ray->mDelayTimer = delay - 1;
             } else {
-                v4 = v2->mUnk_00;
-                if (v4 > 7) {
+                frameIndex = ray->mFrameIndex;
+                if (frameIndex > 7) {
                     if (mTimer >= 0xc) {
-                        func_0202a97c(v1);
+                        ResetRay(i);
                     }
                 } else {
-                    v2->mUnk_04 = v2->mUnk_04 + data_0209bcb0[v4];
-                    func_0202a830(v2, &mUnk_108[mUnk_f0]);
-                    v2->mUnk_00 = v2->mUnk_00 + 1;
+                    ray->mRadius = ray->mRadius + gFlyBoostRadiusIncrements[frameIndex];
+                    BuildTriangle(ray, &mTriangles[mTriangleCount]);
+                    ray->mFrameIndex = ray->mFrameIndex + 1;
                 }
             }
-            v1++;
-            v2++;
-        } while (v1 < mUnk_ec);
+            i++;
+            ray++;
+        } while (i < mRayCount);
     }
     mCounter = mCounter + 1;
 }
 
-extern const struct Unk0202a830V data_0209bcf0[12];
-const struct Unk0202a830V data_0209bcf0[12] = {{{0, -288, 0x120}}, {{0, -256, 0x100}}, {{0, -224, 0xe0}},
-                                               {{0, -192, 0xc0}},  {{0, -224, 0xe0}},  {{0, -192, 0xc0}},
-                                               {{0, -160, 0xa0}},  {{0, -128, 0x80}},  {{0, -512, 0x200}},
-                                               {{0, -480, 0x1e0}}, {{0, -384, 0x180}}, {{0, -352, 0x160}}};
+extern const struct FlyBoostAngleOffsets gFlyBoostAngleOffsets[12];
+const struct FlyBoostAngleOffsets gFlyBoostAngleOffsets[12] = {
+    {{0, -288, 0x120}}, {{0, -256, 0x100}}, {{0, -224, 0xe0}},  {{0, -192, 0xc0}},
+    {{0, -224, 0xe0}},  {{0, -192, 0xc0}},  {{0, -160, 0xa0}},  {{0, -128, 0x80}},
+    {{0, -512, 0x200}}, {{0, -480, 0x1e0}}, {{0, -384, 0x180}}, {{0, -352, 0x160}}};
 
 static inline u32 func_0202a70c_pack_inline(s32 x, s32 y) {
     return ((u16) (s16) x) | ((u32) (y << 16) >> 16 << 16);
 }
 
-void CEnvEffectFlyBoost::func_v3(IDrawableListener *a1) {
-    IDrawableListener *v1 __attribute__((aligned(4)));
-    s32 v5;
-    IDrawableListener *v9;
+void CEnvEffectFlyBoost::func_v3(IDrawableListener *listener) {
+    IDrawableListener *keptListener __attribute__((aligned(4)));
+    s32 i;
+    IDrawableListener *doneListener;
 
-    v1 = a1;
-    if (mMaterialList != 0 && mUnk_108 && mUnk_f0 != 0) {
-        for (v5 = 0; v5 < mUnk_f0; v5++) {
-            struct Unk0202a830W *v8 = &mUnk_108[v5];
-            mMaterial.mAlpha = v8->mUnk_0e;
+    keptListener = listener;
+    if (mMaterialList != NULL && mTriangles && mTriangleCount != 0) {
+        for (i = 0; i < mTriangleCount; i++) {
+            struct FlyBoostTriangle *triangle = &mTriangles[i];
+            mMaterial.mAlpha = triangle->mAlpha;
             BuildMaterial(&mMaterial);
             DC_FlushRange(mMaterialList, mMaterialListSize);
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
             G3_Begin(0);
-            reg_G3_VTX_16 = func_0202a70c_pack_inline(v8->mUnk_00[0].mUnk_00, v8->mUnk_00[0].mUnk_02);
+            reg_G3_VTX_16 = func_0202a70c_pack_inline(triangle->mVertices[0].mUnk_00, triangle->mVertices[0].mUnk_02);
             reg_G3_VTX_16 = 0;
-            reg_G3_VTX_XY = func_0202a70c_pack_inline(v8->mUnk_00[1].mUnk_00, v8->mUnk_00[1].mUnk_02);
-            reg_G3_VTX_XY = func_0202a70c_pack_inline(v8->mUnk_00[2].mUnk_00, v8->mUnk_00[2].mUnk_02);
+            reg_G3_VTX_XY = func_0202a70c_pack_inline(triangle->mVertices[1].mUnk_00, triangle->mVertices[1].mUnk_02);
+            reg_G3_VTX_XY = func_0202a70c_pack_inline(triangle->mVertices[2].mUnk_00, triangle->mVertices[2].mUnk_02);
             G3_End();
         }
     }
-    v9 = v1;
-    if (!v9) {
+    doneListener = keptListener;
+    if (!doneListener) {
         return;
     }
-    v9->OnDrawDone();
+    doneListener->OnDrawDone();
 }
 
-extern const struct Unk0202a830V data_0209bcf0[12];
+extern const struct FlyBoostAngleOffsets gFlyBoostAngleOffsets[12];
 
-void CEnvEffectFlyBoost::func_0202a830(struct Unk0202a830 *a1, struct Unk0202a830W *a2) {
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void CEnvEffectFlyBoost::BuildTriangle(struct FlyBoostRay *ray, struct FlyBoostTriangle *triangle) {
+    s32 radius;
+    s32 sinIndex;
+    s32 cosine;
+    s32 radiusX;
+    s32 sine;
+    s32 radiusY;
 
-    v1 = a1->mUnk_04;
-    for (s32 v2 = 0; v2 < 3; v2++) {
-        v3 = (u16) (a1->mUnk_06 + data_0209bcf0[(u32) a1->mUnk_00 >> 1].mUnk_00[v2]) >> 4 << 1;
-        v4 = FX_SinCosTable_[v3 + 1];
-        v5 = v1 << 0xc;
-        a2->mUnk_00[v2].mUnk_00 = (FX_Mul(v4, v5) >> 0xc) + 0x80;
-        v6 = FX_SinCosTable_[v3];
-        v7 = v1 - 0x18 << 0xc;
-        a2->mUnk_00[v2].mUnk_02 = (FX_Mul(v6, v7) >> 0xc) + 0x60;
-        a2->mUnk_10 = a1->mUnk_0e;
-        a2->mUnk_0c = a1->mUnk_0c;
-        a2->mUnk_0e = a1->mUnk_0a;
-        if (v2 == 0) {
-            v1 += a1->mUnk_08;
+    radius = ray->mRadius;
+    for (s32 i = 0; i < 3; i++) {
+        sinIndex = (u16) (ray->mAngle + gFlyBoostAngleOffsets[(u32) ray->mFrameIndex >> 1].mAngleOffsets[i]) >> 4 << 1;
+        cosine = FX_SinCosTable_[sinIndex + 1];
+        radiusX = radius << 0xc;
+        triangle->mVertices[i].mUnk_00 = (FX_Mul(cosine, radiusX) >> 0xc) + 0x80;
+        sine = FX_SinCosTable_[sinIndex];
+        radiusY = radius - 0x18 << 0xc;
+        triangle->mVertices[i].mUnk_02 = (FX_Mul(sine, radiusY) >> 0xc) + 0x60;
+        triangle->mUnk_10 = ray->mUnk_0e;
+        triangle->mUnk_0c = ray->mUnk_0c;
+        triangle->mAlpha = ray->mAlpha;
+        if (i == 0) {
+            radius += ray->mLength;
         }
     }
-    mUnk_f0 = mUnk_f0 + 1;
+    mTriangleCount = mTriangleCount + 1;
 }
 
 void CEnvEffectFlyBoost::Start() {
-    s32 v1;
+    s32 i;
 
     mTimer = 0xb4;
-    CEnvEffectBase::SetVisible(1, -1);
-    v1 = 0;
-    if (mUnk_ec <= 0) {
+    CEnvEffectBase::SetVisible(TRUE, -1);
+    i = 0;
+    if (mRayCount <= 0) {
         return;
     }
     do {
-        func_0202a97c(v1);
-        v1++;
-    } while (v1 < mUnk_ec);
+        ResetRay(i);
+        i++;
+    } while (i < mRayCount);
 }
 
 void CEnvEffectFlyBoost::Stop() {
     mTimer = 0;
 }
 
-void CEnvEffectFlyBoost::func_0202a97c(s32 a1) {
-    u32 v1 __attribute__((aligned(4)));
-    struct Unk0202a830 *v2;
-    struct Unk0202a830 *v3;
-    u32 v5;
-    s32 v6;
+void CEnvEffectFlyBoost::ResetRay(s32 index) {
+    u32 delay __attribute__((aligned(4)));
+    struct FlyBoostRay *rays;
+    struct FlyBoostRay *ray;
+    u32 unused;
+    s32 unused2;
 
-    v2 = mUnk_104;
-    v1 = MATH_Rand16_i(&gRandContext, 0xc);
-    v3 = &v2[a1];
-    v3->mUnk_02 = v1 + 4;
-    v2[a1].mUnk_00 = 0;
-    v3->mUnk_04 = mUnk_fe;
-    v3->mUnk_06 = mUnk_100 * a1;
-    v3->mUnk_06 = v3->mUnk_06 + MATH_Rand16_i2(&gRandContext, mUnk_100);
-    v3->mUnk_06 = v3->mUnk_06;
-    v3->mUnk_0e = 0x7fff;
+    rays = mRays;
+    delay = MATH_Rand16_i(&gRandContext, 0xc);
+    ray = &rays[index];
+    ray->mDelayTimer = delay + 4;
+    rays[index].mFrameIndex = 0;
+    ray->mRadius = mStartRadius;
+    ray->mAngle = mAnglePerRay * index;
+    ray->mAngle = ray->mAngle + MATH_Rand16_i2(&gRandContext, mAnglePerRay);
+    ray->mAngle = ray->mAngle;
+    ray->mUnk_0e = 0x7fff;
 }
 
-s32 CEnvEffectFlyBoost::func_v2(s32 a1, struct Unk020031ac *a2) {
-    CEnvEffectBase::func_v2(a1, a2);
+s32 CEnvEffectFlyBoost::func_v2(s32 depth, struct Unk020031ac *camera) {
+    CEnvEffectBase::func_v2(depth, camera);
 }
 
 s32 CEnvEffectFlyBoost::GetEffectId() {
-    return mUnk_e8;
+    return mFlyBoostEffectId;
 }
 
 CEnvEffectFlyBoost::~CEnvEffectFlyBoost() {}

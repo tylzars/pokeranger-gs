@@ -39,20 +39,20 @@ void CSkyEnvEffectManage::func_ov003_0210ec64(CActorDataManage *a1) {
     u32 v2;
     CSkyEnvEffect *v3;
 
-    mUnk_18 = 0;
-    mUnk_1c = 0x200000;
-    mUnk_34 = 0;
-    mUnk_28 = -0x80000;
-    mUnk_2c = 0x80000;
-    mUnk_30 = 0;
-    mUnk_48 = 0;
-    mUnk_40 = 0;
-    mUnk_b0 = 0;
+    mSpeed = 0;
+    mNextSpawnDistance = 0x200000;
+    mAngle = 0;
+    mSpawnY = -0x80000;
+    mSecondSpawnY = 0x80000;
+    mOffsetY = 0;
+    mFlags = 0;
+    mSpeedFrameCount = 0;
+    mOffsetYFrameCount = 0;
     if (!mActors) {
         return;
     }
     v1 = a1->FindOrLoadData(0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
-    mUnk_4c.func_ov003_02102218((Unkov003_02102218B *) v1->mPalette.mPalette, 0);
+    mPaletteFade.func_ov003_02102218((Unkov003_02102218B *) v1->mPalette.mPalette, 0);
     v2 = 0;
     for (; v2 < mCapacity; v2++) {
         AddActor(0, 1);
@@ -76,18 +76,18 @@ void CSkyEnvEffectManage::func_v6(s32 a1) {
     func_ov003_0210f1c0();
     func_ov003_0210ee24();
     func_ov003_0210ee84();
-    v1 = mUnk_1c - mUnk_18;
-    mUnk_1c = v1;
+    v1 = mNextSpawnDistance - mSpeed;
+    mNextSpawnDistance = v1;
     if (v1 < 0x200000) {
         do {
             func_ov003_0210ef20();
-            v2 = mUnk_1c + (mUnk_14 << 0xc);
-            mUnk_1c = v2;
+            v2 = mNextSpawnDistance + (mSpawnSpacing << 0xc);
+            mNextSpawnDistance = v2;
         } while (v2 < 0x200000);
     }
     CActorManage::func_v6(a1);
-    mUnk_34 = 0;
-    mUnk_4c.func_ov003_02102004(a1);
+    mAngle = 0;
+    mPaletteFade.func_ov003_02102004(a1);
 }
 
 void CSkyEnvEffectManage::func_ov003_0210ee24() {
@@ -95,19 +95,19 @@ void CSkyEnvEffectManage::func_ov003_0210ee24() {
     s32 v2;
     s32 v3;
 
-    if (mUnk_40 == 0) {
+    if (mSpeedFrameCount == 0) {
         return;
     }
-    v1 = mUnk_44 + 1;
-    mUnk_44 = v1;
-    v2 = mUnk_40;
+    v1 = mSpeedFrames + 1;
+    mSpeedFrames = v1;
+    v2 = mSpeedFrameCount;
     if (v1 >= v2) {
-        mUnk_40 = 0;
-        mUnk_18 = mUnk_3c;
+        mSpeedFrameCount = 0;
+        mSpeed = mGoalSpeed;
         return;
     }
-    v3 = mUnk_38;
-    mUnk_18 = v3 + v1 * (mUnk_3c - v3) / v2;
+    v3 = mStartSpeed;
+    mSpeed = v3 + v1 * (mGoalSpeed - v3) / v2;
 }
 
 void CSkyEnvEffectManage::func_ov003_0210ee84() {
@@ -115,19 +115,19 @@ void CSkyEnvEffectManage::func_ov003_0210ee84() {
     s32 v2;
     s32 v3;
 
-    if (mUnk_b0 == 0) {
+    if (mOffsetYFrameCount == 0) {
         return;
     }
-    v1 = mUnk_ac + 1;
-    mUnk_ac = v1;
-    v2 = mUnk_b0;
+    v1 = mOffsetYFrames + 1;
+    mOffsetYFrames = v1;
+    v2 = mOffsetYFrameCount;
     if (v1 >= v2) {
-        mUnk_b0 = 0;
-        mUnk_30 = mUnk_b8;
+        mOffsetYFrameCount = 0;
+        mOffsetY = mGoalOffsetY;
         return;
     }
-    v3 = mUnk_b4;
-    mUnk_30 = v3 + v1 * (mUnk_b8 - v3) / v2;
+    v3 = mStartOffsetY;
+    mOffsetY = v3 + v1 * (mGoalOffsetY - v3) / v2;
 }
 
 CSkyEnvEffect *CSkyEnvEffectManage::func_ov003_0210eee4() {
@@ -157,10 +157,10 @@ void CSkyEnvEffectManage::func_ov003_0210ef20() {
     CSkyEnvEffect *v2 = func_ov003_0210eee4();
     s32 x = data_020c20bc_inline(0x41) - 0x20;
     struct UnkS32x3 pos;
-    s32 y = mUnk_28;
-    s32 z = -mUnk_1c;
+    s32 y = mSpawnY;
+    s32 z = -mNextSpawnDistance;
 
-    pos.mUnk_00 = mUnk_20 + (x << 0xc);
+    pos.mUnk_00 = mSpawnX + (x << 0xc);
     pos.mUnk_04 = y;
     pos.mUnk_08 = z;
     if (v2) {
@@ -169,14 +169,14 @@ void CSkyEnvEffectManage::func_ov003_0210ef20() {
         v2->Enable();
         v2->func_ov003_0210f230();
     }
-    if (mUnk_48 & 1) {
+    if (mFlags & SKY_ENV_SECOND_SPAWN) {
         CSkyEnvEffect *v12 = func_ov003_0210eee4();
         if (v12) {
             s32 x2 = data_020c20bc_inline(0x41) - 0x20;
-            s32 y2 = mUnk_2c;
-            s32 z2 = -mUnk_1c;
+            s32 y2 = mSecondSpawnY;
+            s32 z2 = -mNextSpawnDistance;
 
-            pos.mUnk_00 = mUnk_20 + (x2 << 0xc);
+            pos.mUnk_00 = mSpawnX + (x2 << 0xc);
             pos.mUnk_04 = y2;
             pos.mUnk_08 = z2;
             func_ov003_0210ef20_inline_a(v12, pos);
@@ -185,18 +185,18 @@ void CSkyEnvEffectManage::func_ov003_0210ef20() {
             v12->func_ov003_0210f230();
         }
     }
-    mUnk_20 += mUnk_24;
+    mSpawnX += mSpawnXPerSpawn;
     if (v1->mUnk_2250 == 1) {
-        if (mUnk_20 >= 0x100000) {
-            mUnk_24 = -0x80000;
-        } else if (mUnk_20 <= -0x100000) {
-            mUnk_24 = 0x80000;
+        if (mSpawnX >= 0x100000) {
+            mSpawnXPerSpawn = -0x80000;
+        } else if (mSpawnX <= -0x100000) {
+            mSpawnXPerSpawn = 0x80000;
         }
     } else {
-        if (mUnk_20 >= 0x180000) {
-            mUnk_24 = -0x80000;
-        } else if (mUnk_20 <= -0x180000) {
-            mUnk_24 = 0x80000;
+        if (mSpawnX >= 0x180000) {
+            mSpawnXPerSpawn = -0x80000;
+        } else if (mSpawnX <= -0x180000) {
+            mSpawnXPerSpawn = 0x80000;
         }
     }
 }
@@ -205,20 +205,20 @@ void CSkyEnvEffectManage::func_ov003_0210f150() {
     s32 v1;
 
     func_ov003_0210f1c0();
-    for (v1 = mUnk_1c = -0x60000; v1 < 0x200000; v1 = mUnk_1c += mUnk_14 << 0xc) {
+    for (v1 = mNextSpawnDistance = -0x60000; v1 < 0x200000; v1 = mNextSpawnDistance += mSpawnSpacing << 0xc) {
         func_ov003_0210ef20();
     }
 }
 
 void CSkyEnvEffectManage::func_ov003_0210f194(s32 a1, s32 a2, s32 a3) {
     if (a3 != 0) {
-        mUnk_38 = a1;
-        mUnk_3c = a2;
-        mUnk_40 = a3;
-        mUnk_44 = 0;
+        mStartSpeed = a1;
+        mGoalSpeed = a2;
+        mSpeedFrameCount = a3;
+        mSpeedFrames = 0;
     } else {
-        mUnk_40 = 0;
-        mUnk_18 = a2;
+        mSpeedFrameCount = 0;
+        mSpeed = a2;
     }
 }
 
@@ -226,5 +226,5 @@ void CSkyEnvEffectManage::func_ov003_0210f1c0() {
     s32 v1;
 
     v1 = data_ov003_02123148->mUnk_2250 == 1 ? 0xf : 0xa;
-    mUnk_14 = v1;
+    mSpawnSpacing = v1;
 }

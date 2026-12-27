@@ -1192,7 +1192,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         case 0xef: {
             CEnvEffectFlyBoost *v5 = new CEnvEffectFlyBoost();
             effect = v5;
-            v5->func_v27(0xef);
+            v5->ResetWithEffectId(0xef);
             break;
         }
         case 0xf0: {
@@ -1390,89 +1390,89 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
 s32 EnvEffectManage::LoadEffectFiles(s32 effectId) {
     switch (effectId) {
         case 0xe9:
-            mCache.func_02029ac4(0x1fcc);
-            mCache.func_02029d8c(0x1fcd);
+            mCache.LoadTexture(0x1fcc);
+            mCache.LoadPalette(0x1fcd);
             break;
         case 0xe8:
-            mCache.func_02029ac4(0x1fca);
-            mCache.func_02029d8c(0x1fcb);
-            mCache.func_02029ac4(0x1fd0);
-            mCache.func_02029d8c(0x1fd1);
+            mCache.LoadTexture(0x1fca);
+            mCache.LoadPalette(0x1fcb);
+            mCache.LoadTexture(0x1fd0);
+            mCache.LoadPalette(0x1fd1);
             break;
         case 0xf1:
-            mCache.func_02029ac4(0x2019);
-            mCache.func_02029d8c(0x201a);
-            mCache.func_02029ac4(0x2059);
-            mCache.func_02029d8c(0x205a);
-            mCache.func_02029ff4(0x211d);
+            mCache.LoadTexture(0x2019);
+            mCache.LoadPalette(0x201a);
+            mCache.LoadTexture(0x2059);
+            mCache.LoadPalette(0x205a);
+            mCache.LoadBinaryFile(0x211d);
             break;
         case 0x24:
         case 0x25:
         case 0x26:
-            mCache.func_02029ac4(0x2031);
-            mCache.func_02029d8c(0x2032);
+            mCache.LoadTexture(0x2031);
+            mCache.LoadPalette(0x2032);
             break;
         case 0xef:
-            mCache.func_02029ac4(0x2019);
-            mCache.func_02029d8c(0x201a);
-            mCache.func_02029ac4(0x1fde);
-            mCache.func_02029d8c(0x1fdf);
-            mCache.func_02029ac4(0x2035);
-            mCache.func_02029d8c(0x2036);
-            mCache.func_02029ac4(0x2039);
-            mCache.func_02029d8c(0x203a);
-            mCache.func_02029ac4(0x205b);
-            mCache.func_02029d8c(0x205c);
-            mCache.func_02029ac4(0x205d);
-            mCache.func_02029d8c(0x205e);
+            mCache.LoadTexture(0x2019);
+            mCache.LoadPalette(0x201a);
+            mCache.LoadTexture(0x1fde);
+            mCache.LoadPalette(0x1fdf);
+            mCache.LoadTexture(0x2035);
+            mCache.LoadPalette(0x2036);
+            mCache.LoadTexture(0x2039);
+            mCache.LoadPalette(0x203a);
+            mCache.LoadTexture(0x205b);
+            mCache.LoadPalette(0x205c);
+            mCache.LoadTexture(0x205d);
+            mCache.LoadPalette(0x205e);
             break;
     }
     switch (effectId) {
         case 0x10f:
         case 0x110:
-            mCache.func_02029ff4(0x211e);
-            mCache.func_02029ff4(0x211f);
-            mCache.func_02029ff4(0x2120);
-            mCache.func_02029ff4(0x230e);
+            mCache.LoadBinaryFile(0x211e);
+            mCache.LoadBinaryFile(0x211f);
+            mCache.LoadBinaryFile(0x2120);
+            mCache.LoadBinaryFile(0x230e);
             break;
         case 0x10e:
-            mCache.func_0202a09c(0x2125);
-            mCache.func_02029ff4(0x211e);
-            mCache.func_02029ff4(0x211f);
-            mCache.func_02029ff4(0x2120);
-            mCache.func_02029ff4(0x230e);
-            mCache.func_02029ff4(0x2121);
-            mCache.func_02029ff4(0x2122);
-            mCache.func_02029ff4(0x2123);
-            mCache.func_02029ff4(0x2124);
-            mCache.func_02029ac4(0x2029);
-            mCache.func_02029d8c(0x202a);
-            mCache.func_02029ac4(0x2087);
-            mCache.func_02029d8c(0x2088);
-            mCache.func_02029ac4(0x1fd2);
-            mCache.func_02029d8c(0x1fd3);
-            mCache.func_02029ac4(0x1fd4);
-            mCache.func_02029d8c(0x1fd5);
-            mCache.func_02029ac4(0x1fd6);
-            mCache.func_02029d8c(0x1fd7);
-            mCache.func_02029ac4(0x1fd8);
-            mCache.func_02029d8c(0x1fd9);
-            mCache.func_02029ac4(0x1fda);
-            mCache.func_02029d8c(0x1fdb);
-            mCache.func_02029ac4(0x1fe4);
-            mCache.func_02029d8c(0x1fe5);
-            mCache.func_02029ac4(0x1fec);
-            mCache.func_02029d8c(0x1fed);
-            mCache.func_02029ac4(0x1fee);
-            mCache.func_02029d8c(0x1fef);
+            mCache.LoadActorData(0x2125);
+            mCache.LoadBinaryFile(0x211e);
+            mCache.LoadBinaryFile(0x211f);
+            mCache.LoadBinaryFile(0x2120);
+            mCache.LoadBinaryFile(0x230e);
+            mCache.LoadBinaryFile(0x2121);
+            mCache.LoadBinaryFile(0x2122);
+            mCache.LoadBinaryFile(0x2123);
+            mCache.LoadBinaryFile(0x2124);
+            mCache.LoadTexture(0x2029);
+            mCache.LoadPalette(0x202a);
+            mCache.LoadTexture(0x2087);
+            mCache.LoadPalette(0x2088);
+            mCache.LoadTexture(0x1fd2);
+            mCache.LoadPalette(0x1fd3);
+            mCache.LoadTexture(0x1fd4);
+            mCache.LoadPalette(0x1fd5);
+            mCache.LoadTexture(0x1fd6);
+            mCache.LoadPalette(0x1fd7);
+            mCache.LoadTexture(0x1fd8);
+            mCache.LoadPalette(0x1fd9);
+            mCache.LoadTexture(0x1fda);
+            mCache.LoadPalette(0x1fdb);
+            mCache.LoadTexture(0x1fe4);
+            mCache.LoadPalette(0x1fe5);
+            mCache.LoadTexture(0x1fec);
+            mCache.LoadPalette(0x1fed);
+            mCache.LoadTexture(0x1fee);
+            mCache.LoadPalette(0x1fef);
             break;
         case 0x111:
-            mCache.func_02029ac4(0x2029);
-            mCache.func_02029d8c(0x202a);
-            mCache.func_02029ac4(0x207b);
-            mCache.func_02029d8c(0x207c);
-            mCache.func_02029ac4(0x207d);
-            mCache.func_02029d8c(0x207e);
+            mCache.LoadTexture(0x2029);
+            mCache.LoadPalette(0x202a);
+            mCache.LoadTexture(0x207b);
+            mCache.LoadPalette(0x207c);
+            mCache.LoadTexture(0x207d);
+            mCache.LoadPalette(0x207e);
             break;
     }
     return 1;
@@ -1978,11 +1978,11 @@ s32 EnvEffectManage::SetupEffectFiles(struct Unk020268d4 *block, s32 loads, s32 
     if (fileId != 0) {
         if (loads == 1) {
             if (deferred == 0) {
-                mCache.func_02029ac4(fileId);
-                mCache.func_02029d8c(fileId + 1);
+                mCache.LoadTexture(fileId);
+                mCache.LoadPalette(fileId + 1);
             } else {
-                mCache.func_02029c04(fileId);
-                mCache.func_02029e9c(fileId + 1);
+                mCache.LoadTextureAsync(fileId);
+                mCache.LoadPaletteAsync(fileId + 1);
             }
         }
         block->mUnk_00 = mCache.GetTexture(fileId);
@@ -1997,11 +1997,11 @@ s32 EnvEffectManage::SetupEffectFiles(struct Unk020268d4 *block, s32 loads, s32 
         record = block->mUnk_2c[v4];
         if (record != 0 && (fileId = GetTextureFileId(record)) != 0) {
             if (deferred == 0) {
-                mCache.func_02029ac4(fileId);
-                mCache.func_02029d8c(fileId + 1);
+                mCache.LoadTexture(fileId);
+                mCache.LoadPalette(fileId + 1);
             } else {
-                mCache.func_02029c04(fileId);
-                mCache.func_02029e9c(fileId + 1);
+                mCache.LoadTextureAsync(fileId);
+                mCache.LoadPaletteAsync(fileId + 1);
             }
             block->mUnk_50[v4] = mCache.GetTexture(fileId);
             block->mUnk_60[v4] = mCache.GetPalette(fileId + 1);
@@ -2108,8 +2108,8 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
         case 0xa:
         case 0xb:
         case 0xf:
-            mCache.func_02029ac4(0x2115);
-            mCache.func_02029d8c(0x2116);
+            mCache.LoadTexture(0x2115);
+            mCache.LoadPalette(0x2116);
             AddEffectInstance(0x106, -1);
             if (weather == 3) {
                 sp0.mEffectId = 0x14;
@@ -2131,10 +2131,10 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
             sp0.mEffectId = 0x13;
             break;
         case 8:
-            mCache.func_02029ac4(0x201b);
-            mCache.func_02029d8c(0x201c);
-            mCache.func_02029ac4(0x201d);
-            mCache.func_02029d8c(0x201e);
+            mCache.LoadTexture(0x201b);
+            mCache.LoadPalette(0x201c);
+            mCache.LoadTexture(0x201d);
+            mCache.LoadPalette(0x201e);
             sp0.mEffectId = 0x108;
             break;
         case 4:
@@ -2142,8 +2142,8 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
             break;
         case 5:
         case 0xc:
-            mCache.func_02029ac4(0x2115);
-            mCache.func_02029d8c(0x2116);
+            mCache.LoadTexture(0x2115);
+            mCache.LoadPalette(0x2116);
             if (weather == 0xc) {
                 AddEffectInstance(0x105, -1);
             }
@@ -2151,8 +2151,8 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
             sp0.mUnk_12 = weather;
             break;
         case 0xd:
-            mCache.func_02029ac4(0x2115);
-            mCache.func_02029d8c(0x2116);
+            mCache.LoadTexture(0x2115);
+            mCache.LoadPalette(0x2116);
             sp0.mEffectId = 0x15;
             AddEffectInstance(0x104, -1);
             break;
@@ -3112,21 +3112,21 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
                 modelRow = &modelFile->mRows[rowIndex];
                 modelFileId = modelRow->mModelIndex + 0x21fd;
                 sp0.mUnk_04 = modelFileId;
-                mCache.func_02029ff4(modelFileId);
+                mCache.LoadBinaryFile(modelFileId);
                 secondRowIndex = gMapModelPlacements[i].mSecondModelRowIndex;
                 if (secondRowIndex != 0) {
                     sp0.mUnk_08 = func_02027504_entry(modelFile, secondRowIndex)->mModelIndex + 0x21fd;
-                    mCache.func_02029ff4(sp0.mUnk_08);
+                    mCache.LoadBinaryFile(sp0.mUnk_08);
                     animFileId = gMapModelPlacements[i].mAnimFileNo - 1;
                     animFileId += 0x22fc;
                     sp0.mUnk_28 = animFileId;
-                    mCache.func_02029ff4(animFileId);
+                    mCache.LoadBinaryFile(animFileId);
                     secondAnimFileNo = gMapModelPlacements[i].mSecondAnimFileNo;
                     if (secondAnimFileNo != 0) {
                         secondAnimFileId = secondAnimFileNo - 1;
                         secondAnimFileId += 0x22fc;
                         sp0.mUnk_2c = secondAnimFileId;
-                        mCache.func_02029ff4(secondAnimFileId);
+                        mCache.LoadBinaryFile(secondAnimFileId);
                     } else {
                         sp0.mUnk_2c = 0;
                     }
@@ -3135,8 +3135,8 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
                 }
                 textureFileId = modelRow->mTextureIndex + 0x2126;
                 sp0.mUnk_0c = textureFileId;
-                mCache.func_02029ac4(textureFileId);
-                mCache.func_02029d8c(textureFileId + 1);
+                mCache.LoadTexture(textureFileId);
+                mCache.LoadPalette(textureFileId + 1);
                 modelData = mCache.GetFileData(sp0.mUnk_04);
                 sp0.mUnk_14 = modelData->mRows[0].mUnk_18;
                 sp0.mUnk_18 = modelData->mRows[0].mUnk_1c;
@@ -3156,8 +3156,8 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
                     mEffects[slot] = CreatePrimTri(&sp0);
                     mEffectIds[slot] = sp0.mUnk_1c;
                 }
-                mCache.func_0202a190(sp0.mUnk_04);
-                mCache.func_0202a190(sp0.mUnk_08);
+                mCache.FreeBinaryFile(sp0.mUnk_04);
+                mCache.FreeBinaryFile(sp0.mUnk_08);
             }
         }
     }
@@ -3165,25 +3165,25 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
         if (mapId == gMapEmitPrimPlacements[j].mMapId) {
             primPlacement = &gMapEmitPrimPlacements[j];
             primPositionFileId = primPlacement->mPositionFileNo + 0x219a;
-            mCache.func_02029ff4(primPositionFileId);
-            mCache.func_02029ff4(0x2122);
+            mCache.LoadBinaryFile(primPositionFileId);
+            mCache.LoadBinaryFile(0x2122);
             primPositionFile = mCache.GetFileData(primPositionFileId);
             if (primPositionFile) {
                 AddEmitPrim(primPlacement, (struct UnkS16x2 *) &primPositionFile->mRows[0]);
             }
-            mCache.func_0202a190(primPositionFileId);
+            mCache.FreeBinaryFile(primPositionFileId);
         }
     }
     for (k = 0; k < 0x96; k++) {
         if (mapId == gMapEmitterPlacements[k].mMapId) {
             emitterPlacement = &gMapEmitterPlacements[k];
             emitterPositionFileId = emitterPlacement->mPositionFileNo + 0x219a;
-            mCache.func_02029ff4(emitterPositionFileId);
+            mCache.LoadBinaryFile(emitterPositionFileId);
             emitterPositionFile = mCache.GetFileData(emitterPositionFileId);
             if (emitterPositionFile) {
                 AddMapEmitter(emitterPlacement, (struct UnkS16x2 *) &emitterPositionFile->mRows[0]);
             }
-            mCache.func_0202a190(emitterPositionFileId);
+            mCache.FreeBinaryFile(emitterPositionFileId);
         }
     }
 }
@@ -3233,8 +3233,8 @@ void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, 
     }
     textureFileId = GetTextureFileId(setup.mUnk_10);
     if (textureFileId != 0) {
-        mCache.func_02029ac4(textureFileId);
-        mCache.func_02029d8c(textureFileId + 1);
+        mCache.LoadTexture(textureFileId);
+        mCache.LoadPalette(textureFileId + 1);
         setup.mUnk_00 = mCache.GetTexture(textureFileId);
         setup.mUnk_04 = mCache.GetPalette(textureFileId + 1);
     }
@@ -3353,8 +3353,8 @@ void EnvEffectManage::LoadMapTextures(s32 mapId) {
                 if (paramNumber != 0) {
                     fileId = GetTextureFileId(&(paramFile->mRecords)[paramNumber - 1]);
                     if (fileId != 0) {
-                        mCache.func_02029ac4(fileId);
-                        mCache.func_02029d8c(fileId + 1);
+                        mCache.LoadTexture(fileId);
+                        mCache.LoadPalette(fileId + 1);
                     }
                     if (paramNumber - 1 == 0x29) {
                         gSoundManager.LoadGroup(0x17e);
@@ -4017,8 +4017,8 @@ void EnvEffectManage::FreeEffectTexture(s32 effectId) {
     while (i < 0x81) {
         if (row->mUnk_00 == effectId) {
             fileId = GetTextureFileId(&mParamTable->mRecords[row->mUnk_04]);
-            mCache.func_0202a130(fileId);
-            mCache.func_0202a160(fileId + 1);
+            mCache.FreeTexture(fileId);
+            mCache.FreePalette(fileId + 1);
         }
         row++;
         i++;

@@ -15,33 +15,34 @@ struct Unk01ff8050B;
 void func_ov003_02101ffc(u8 *a0);
 void func_ov003_02102000(s32 a0);
 class EnvEffectCache;
-struct Unk0202a830;
-struct Unkov003_02102004;
+struct FlyBoostRay;
+struct PaletteCrossFade;
 
 class CCapturePokemon;
 class CCapturePokemonState;
-struct Unk0202a830 {
-    /* 00 */ u8 mUnk_00;
+struct FlyBoostRay {
+    /* 00 */ u8 mFrameIndex;
     /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
+    /* 02 */ u16 mDelayTimer;
+    /* 04 */ u16 mRadius;
+    /* 06 */ u16 mAngle;
+    /* 08 */ u16 mLength;
+    /* 0a */ u16 mAlpha;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u16 mUnk_0e;
 };
 
-struct Unk0202a830W {
-    /* 00 */ struct UnkS16x2 mUnk_00[3];
+struct FlyBoostTriangle {
+    /* 00 */ struct UnkS16x2 mVertices[3];
     /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+    /* 0e */ u16 mAlpha;
     /* 10 */ u16 mUnk_10;
 };
 
+// Thin triangles that move out from the screen center
 class CEnvEffectFlyBoost : public CEnvEffectBase {
 public:
-    void func_0202a97c(s32 a1);
+    void ResetRay(s32 a1);
     CEnvEffectFlyBoost();
     virtual ~CEnvEffectFlyBoost();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
@@ -52,20 +53,20 @@ public:
     virtual void Release();
     virtual void Start();
     virtual void Stop();
-    virtual void func_v27(s32 a1);
-    void func_0202a830(struct Unk0202a830 *a1, struct Unk0202a830W *a2);
+    virtual void ResetWithEffectId(s32 a1);
+    void BuildTriangle(struct FlyBoostRay *a1, struct FlyBoostTriangle *a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
-    /* 0e8 */ s32 mUnk_e8;
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ s32 mUnk_f0;
+    /* 0e8 */ s32 mFlyBoostEffectId;
+    /* 0ec */ s32 mRayCount;
+    /* 0f0 */ s32 mTriangleCount;
     /* 0f4 */ s32 mUnk_f4;
     /* 0f8 */ s32 mUnk_f8;
     /* 0fc */ u8 pad_fc[0x2];
-    /* 0fe */ u16 mUnk_fe;
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ struct Unk0202a830 *mUnk_104;
-    /* 108 */ struct Unk0202a830W *mUnk_108;
+    /* 0fe */ u16 mStartRadius;
+    /* 100 */ s32 mAnglePerRay;
+    /* 104 */ struct FlyBoostRay *mRays;
+    /* 108 */ struct FlyBoostTriangle *mTriangles;
 };
 
 struct PaletteColorBits {
@@ -80,32 +81,36 @@ union PaletteColor {
     struct PaletteColorBits bits;
 };
 
-struct Unkov003_02102004 {
-    Unkov003_02102004();
-    ~Unkov003_02102004();
+// Fades 16 palette colors to another palette and transfers them to VRAM
+struct PaletteCrossFade {
+    PaletteCrossFade();
+    ~PaletteCrossFade();
     void func_ov003_02102004(s32 a1);
     void func_ov003_02102180(s32 a1, s32 a2, s32 a3);
     void func_ov003_021021f4(const u8 *a1, s32 a2);
     void func_ov003_02102218(struct Unkov003_02102218B *a1, s32 a2);
     void func_ov003_02102248();
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ union PaletteColor *mUnk_08;
-    /* 0c */ const u8 *mUnk_0c;
-    /* 10 */ union PaletteColor mUnk_10[0x10];
-    /* 30 */ union PaletteColor mUnk_30[0x10];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
+    /* 00 */ s32 mFlags;
+    /* 04 */ s32 mVramOffset;
+    /* 08 */ union PaletteColor *mGoalColors;
+    /* 0c */ const u8 *mPalettes;
+    /* 10 */ union PaletteColor mColors[0x10];
+    /* 30 */ union PaletteColor mStartColors[0x10];
+    /* 50 */ s32 mFadeFrames;
+    /* 54 */ s32 mFadeFrameCount;
+    /* 58 */ s32 mTransferKind;
+    /* 5c */ s32 mPaletteIndex;
 };
 
+// Places CSkyEnvEffect actors at a spacing along -z and moves them along z
+// CSkyEnvEffectManage.mFlags
+#define SKY_ENV_SECOND_SPAWN 1
 class CSkyEnvEffectManage : public CActorManage {
 public:
     CSkyEnvEffectManage()
-        : mUnk_14(0xa), mUnk_18(0), mUnk_1c(0x200000), mUnk_20(0), mUnk_24(0x80000), mUnk_30(-0x80000), mUnk_34(0),
-          mUnk_40(0) {}
+        : mSpawnSpacing(0xa), mSpeed(0), mNextSpawnDistance(0x200000), mSpawnX(0), mSpawnXPerSpawn(0x80000),
+          mOffsetY(-0x80000), mAngle(0), mSpeedFrameCount(0) {}
     void func_ov003_0210ec64(class CActorDataManage *a1);
     void func_ov003_0210ee24();
     void func_ov003_0210ee84();
@@ -118,25 +123,25 @@ public:
     class CSkyEnvEffect *func_ov003_0210eee4();
     void func_ov003_0210f194(s32 a1, s32 a2, s32 a3);
 
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ struct Unkov003_02102004 mUnk_4c;
-    /* ac */ s32 mUnk_ac;
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
+    /* 14 */ s32 mSpawnSpacing;
+    /* 18 */ s32 mSpeed;
+    /* 1c */ s32 mNextSpawnDistance;
+    /* 20 */ s32 mSpawnX;
+    /* 24 */ s32 mSpawnXPerSpawn;
+    /* 28 */ s32 mSpawnY;
+    /* 2c */ s32 mSecondSpawnY;
+    /* 30 */ s32 mOffsetY;
+    /* 34 */ s32 mAngle;
+    /* 38 */ s32 mStartSpeed;
+    /* 3c */ s32 mGoalSpeed;
+    /* 40 */ s32 mSpeedFrameCount;
+    /* 44 */ s32 mSpeedFrames;
+    /* 48 */ s32 mFlags;
+    /* 4c */ struct PaletteCrossFade mPaletteFade;
+    /* ac */ s32 mOffsetYFrames;
+    /* b0 */ s32 mOffsetYFrameCount;
+    /* b4 */ s32 mStartOffsetY;
+    /* b8 */ s32 mGoalOffsetY;
 };
 
 #ifdef __cplusplus
@@ -147,32 +152,32 @@ void DC_FlushAll(void);
 }
 #endif
 
-struct Unk0202a830W;
+struct FlyBoostTriangle;
 struct Unk01ff8050B;
 struct EnvEffectMaterial;
 class CTexture;
-struct Unk0202ab18;
-struct Unk0202ac50D;
+struct StormParticle;
+struct StormParticleGroup;
 struct Unk0202b684Z;
 struct Unk0202b684Y;
 struct AlphaRamp;
 
-struct Unk0202a830V {
-    /* 00 */ s32 mUnk_00[3];
+struct FlyBoostAngleOffsets {
+    /* 00 */ s32 mAngleOffsets[3];
 };
 
-struct Unk0202ab18 {
+struct StormParticle {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 pad_0a[0x2];
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 14 */ u16 mAngle;
+    /* 16 */ u16 mAnglePerCall;
+    /* 18 */ s32 mRadius;
+    /* 1c */ s32 mX;
+    /* 20 */ s32 mY;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
@@ -184,15 +189,16 @@ struct Unk0202ab18 {
     /* 7c */ u8 mUnk_7c[0xc];
 };
 
-struct Unk0202ac50D {
+struct StormParticleGroup {
     /* 000 */ u16 mUnk_00;
     /* 002 */ u16 mUnk_02;
     /* 004 */ u8 pad_04[0x2];
-    /* 006 */ u16 mUnk_06;
-    /* 008 */ struct Unk0202ab18 mUnk_08[8];
+    /* 006 */ u16 mParticleCount;
+    /* 008 */ struct StormParticle mParticles[8];
     /* 448 */ u8 pad_448[0x80];
 };
 
+// Adds the storm smoke and edge effects on a timer; draws nothing itself
 class CEnvEffectStorm : public CEnvEffectBase {
 public:
     CEnvEffectStorm();
@@ -205,35 +211,36 @@ public:
     virtual void Release();
     virtual void Start();
     virtual void Stop();
-    void func_0202ab78(struct Unk0202ab18 *a1);
-    void func_0202ab18(struct Unk0202ab18 *a1);
-    void func_0202b048();
-    void func_0202b130(s32 a1, struct Unk0203068c *a2, s32 a3);
-    void func_0202b204(s32 a1, u8 *a2);
+    void AdvanceParticle(struct StormParticle *a1);
+    void InitParticle(struct StormParticle *a1);
+    void BuildSpiralPoints();
+    void InitAnimParams(s32 a1, struct Unk0203068c *a2, s32 a3);
+    void NopStormParticle(s32 a1, u8 *a2);
 
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ u8 pad_ec[0xc];
     /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ s32 mUnk_fc;
+    /* 0fc */ BOOL mIsTimerStarted;
     /* 100 */ s32 mUnk_100;
     /* 104 */ u8 pad_104[0x4];
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c;
-    /* 110 */ struct Unk0202ac50D *mUnk_110;
+    /* 108 */ s32 mGroupCount;
+    /* 10c */ s32 mParticleCount;
+    /* 110 */ struct StormParticleGroup *mGroups;
     /* 114 */ s32 mUnk_114;
     /* 118 */ s32 mUnk_118[0x40];
     /* 218 */ s64 mUnk_218;
     /* 220 */ s64 mUnk_220;
     /* 228 */ s32 mUnk_228;
     /* 22c */ s64 mUnk_22c;
-    /* 234 */ struct UnkS16x2 mUnk_234[48];
+    /* 234 */ struct UnkS16x2 mSpiralPoints[48];
     /* 2f4 */ u8 pad_2f4[0x50];
 };
 
+// Groups of textured quads that drift, scale and fade out
 class CEnvEffectEncounter : public CEnvEffectBase {
 public:
-    void func_0202b27c(struct Unk0202b684Z *a1);
+    void InitParticle(struct Unk0202b684Z *a1);
     CEnvEffectEncounter();
     virtual ~CEnvEffectEncounter();
     virtual void func_v3(IDrawableListener *a1);
@@ -249,12 +256,12 @@ public:
     virtual void Stop();
 
     /* 0cc */ u8 pad_cc[0x20];
-    /* 0ec */ s32 mUnk_ec;
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ u8 mUnk_f8;
+    /* 0ec */ s32 mEncounterEffectId;
+    /* 0f0 */ s32 mGroupCount;
+    /* 0f4 */ s32 mParticleCount;
+    /* 0f8 */ u8 mIsPlaced;
     /* 0f9 */ u8 pad_f9[0x3];
-    /* 0fc */ s32 mUnk_fc;
-    /* 100 */ s32 mUnk_100;
-    /* 104 */ struct Unk0202b684Y *mUnk_104;
+    /* 0fc */ s32 mScaleX;
+    /* 100 */ s32 mScaleY;
+    /* 104 */ struct Unk0202b684Y *mGroups;
 };

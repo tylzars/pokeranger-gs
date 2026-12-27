@@ -406,7 +406,8 @@ static inline BOOL func_ov002_020dc6d4_inline(CFieldPokemon *a) {
 }
 
 static inline BOOL func_ov002_020dc6d4_inline2(s32 a) {
-    return gEnvEffectManage.mCache.func_02029d1c(a) == 1 && gEnvEffectManage.mCache.func_02029f84(a + 1) == 1;
+    return gEnvEffectManage.mCache.FinishTextureLoad(a) == TRUE &&
+           gEnvEffectManage.mCache.FinishPaletteLoad(a + 1) == TRUE;
 }
 
 s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
@@ -445,8 +446,8 @@ s32 CFieldTargetClearState::func_ov002_020dc6d4(CFieldContext *a1) {
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
                     v5 = data_ov002_0211fa60[v2].mUnk_02;
-                    gEnvEffectManage.mCache.func_02029c04(v5);
-                    gEnvEffectManage.mCache.func_02029e9c(v5 + 1);
+                    gEnvEffectManage.mCache.LoadTextureAsync(v5);
+                    gEnvEffectManage.mCache.LoadPaletteAsync(v5 + 1);
                     break;
                 }
             }
@@ -569,8 +570,8 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
             for (; v2 < 10; v2++) {
                 if (v4 == data_ov002_0211fa60[v2].mUnk_00) {
                     v5 = data_ov002_0211fa60[v2].mUnk_02;
-                    gEnvEffectManage.mCache.func_02029c04(v5);
-                    gEnvEffectManage.mCache.func_02029e9c(v5 + 1);
+                    gEnvEffectManage.mCache.LoadTextureAsync(v5);
+                    gEnvEffectManage.mCache.LoadPaletteAsync(v5 + 1);
                     break;
                 }
             }
@@ -1451,7 +1452,7 @@ void CFieldTargetClearState::func_ov002_020de528() {
     v3 = (ActorData *) v1->GetEffectActorData(0x10d);
     v4 = 0x1000;
     for (v2 = 0; v2 < 0x11; v2++) {
-        v6 = v1->mCache.func_0202a30c();
+        v6 = v1->mCache.TakeActor();
         v6->SetData(v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
@@ -1521,8 +1522,8 @@ void CFieldTargetClearState::func_ov002_020de71c() {
     for (v5 = 0; v5 < 0xa; v5++) {
         if (v4 == data_ov002_0211fa60[v5].mUnk_00) {
             v6 = data_ov002_0211fa60[v5].mUnk_02;
-            gEnvEffectManage.mCache.func_0202a130(v6);
-            gEnvEffectManage.mCache.func_0202a160(v6 + 1);
+            gEnvEffectManage.mCache.FreeTexture(v6);
+            gEnvEffectManage.mCache.FreePalette(v6 + 1);
         }
     }
 }

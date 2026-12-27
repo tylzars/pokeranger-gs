@@ -474,7 +474,7 @@ s32 func_ov003_0210287c(UnkS32x7 *a0) {
     v1 = a0->mUnk_00 << 0xc;
     v2 = data_ov003_02123148->mUnk_e54;
     if (v2 != 0) {
-        v2->mUnk_28 = v1;
+        v2->mSpawnY = v1;
     }
     return 0;
 }
@@ -486,7 +486,7 @@ s32 func_ov003_021028a4(UnkS32x7 *a0) {
     v1 = a0->mUnk_00 << 0xc;
     v2 = data_ov003_02123148->mUnk_e54;
     if (v2 != 0) {
-        v2->mUnk_2c = v1;
+        v2->mSecondSpawnY = v1;
     }
     return 0;
 }
@@ -498,7 +498,7 @@ s32 func_ov003_021028cc(UnkS32x7 *a0) {
     v1 = a0->mUnk_00 << 0xc;
     v2 = data_ov003_02123148->mUnk_e54;
     if (v2 != 0) {
-        v2->mUnk_30 = v1;
+        v2->mOffsetY = v1;
     }
     return 0;
 }
@@ -508,7 +508,7 @@ s32 func_ov003_021028f4(void) {
 
     v1 = data_ov003_02123148->mUnk_e54;
     if (v1 != 0) {
-        v1->mUnk_48 |= 1;
+        v1->mFlags |= SKY_ENV_SECOND_SPAWN;
     }
     return 0;
 }
@@ -630,7 +630,7 @@ s32 func_ov003_02102b7c(UnkS32x7 *a0) {
     }
     v6 = v4->mUnk_e54;
     if (v6 != 0) {
-        v6->mUnk_4c.func_ov003_02102180(v1, v2, v3);
+        v6->mPaletteFade.func_ov003_02102180(v1, v2, v3);
     }
     gEnvEffectManage.SetLensFlareKind(v2, v3);
     return 0;
@@ -640,15 +640,15 @@ s32 func_ov003_02102bec(Unk020031ac *a0) {
     s32 to = a0->mUnk_00 << 0xc;
     s32 frames = a0->mUnk_04;
     CSkyEnvEffectManage *v1 = data_ov003_02123148->mUnk_e54;
-    v1->mUnk_ac = 0;
-    v1->mUnk_b0 = frames;
-    v1->mUnk_b4 = v1->mUnk_30;
-    v1->mUnk_b8 = to;
+    v1->mOffsetYFrames = 0;
+    v1->mOffsetYFrameCount = frames;
+    v1->mStartOffsetY = v1->mOffsetY;
+    v1->mGoalOffsetY = to;
     return 0;
 }
 
 s32 func_ov003_02102c24(void) {
-    return data_ov003_02123148->mUnk_e54->mUnk_b0;
+    return data_ov003_02123148->mUnk_e54->mOffsetYFrameCount;
 }
 
 s32 func_ov003_02102c3c(void) {

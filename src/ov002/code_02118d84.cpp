@@ -2834,7 +2834,8 @@ s32 func_ov002_0211caf8(s32 *a0) {
 
     v1 = 1;
     v2 = gEnvEffectManage.LoadEffectTextureAsync(*a0);
-    if (gEnvEffectManage.mCache.func_02029d1c(v2) == 1 && gEnvEffectManage.mCache.func_02029f84(v2 + 1) == 1) {
+    if (gEnvEffectManage.mCache.FinishTextureLoad(v2) == TRUE &&
+        gEnvEffectManage.mCache.FinishPaletteLoad(v2 + 1) == TRUE) {
         v3 = 1;
     } else {
         v3 = 0;
