@@ -13,19 +13,6 @@ struct Unkov003_020f8eacT;
 struct Unkov003_020fc174B;
 struct Unkov003_020fd260;
 
-class UnkStruct_020fc174 {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual u32 func_v2();
-    virtual void func_v3(u8 a1);
-    virtual u32 func_v4();
-
-    /* 004 */ u8 pad_04[0x154];
-    /* 158 */ u8 mUnk_158;
-    /* 159 */ u8 mUnk_159;
-};
-
 class CCaptureCheckReleaseState : public CCaptureState {
 public:
     CCaptureCheckReleaseState();

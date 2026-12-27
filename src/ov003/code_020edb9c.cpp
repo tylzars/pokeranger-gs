@@ -1548,14 +1548,9 @@ void CCapturePokemon::func_ov003_020f1c34() {
     mUnk_369c = 0x1e;
 }
 
-struct Unkov003_020f1d14B {
-    /* 000 */ u8 pad_00[0x159];
-    /* 159 */ u8 mUnk_159;
-};
-
-static inline struct Unkov003_020f1d14B *func_ov003_020f1d14_inline() {
+static inline CCapturePlayer *func_ov003_020f1d14_inline() {
     for (s32 i = 0; i < 4; i++) {
-        struct Unkov003_020f1d14B *a = ((Unkov003_020f1d14B **) data_ov003_0211e230)[i];
+        CCapturePlayer *a = ((CCapturePlayer **) data_ov003_0211e230)[i];
 
         if (a != NULL && a->mUnk_159 == 1) {
             return a;

@@ -404,20 +404,11 @@ struct Unkov003_020e461c *Unkov003_020e461c::func_ov003_020e8750() {
     return this;
 }
 
-struct Unkov003_020e877cW {
-    /* 000 */ u8 pad_00[0x159];
-    /* 159 */ u8 mUnk_159;
-    /* 15a */ u8 pad_15a[0x16];
-    /* 170 */ class CCaptureStylerLine mUnk_170;
-    /* 1d4 */ u8 mUnk_1d4[0x68];
-    /* 23c */ u8 mUnk_23c;
-};
-
 void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
     s32 v1;
-    struct Unkov003_020e877cW **v3;
+    CCapturePlayer **v3;
     s32 v4;
-    struct Unkov003_020e877cW *v6;
+    CCapturePlayer *v6;
     s32 v7;
     s32 v8;
     Unk020031ac sp0;
@@ -432,7 +423,7 @@ void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
         return;
     }
     CCaptureDeltaLine *v2 = mUnk_1c;
-    v3 = (Unkov003_020e877cW **) (data_ov003_0211e230);
+    v3 = (CCapturePlayer **) data_ov003_0211e230;
     v4 = 0;
     do {
         v6 = v3[v4];
