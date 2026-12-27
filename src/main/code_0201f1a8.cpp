@@ -15,16 +15,16 @@ void MessageBanner::UpdateKind22() {
     s32 otherAlpha;
 
     if (mIsLoaded == FALSE) {
-        if (!UpdateKind22_inline(mObjFiles[2].mCharFile.mUnk_14)) {
+        if (!UpdateKind22_inline(mObjFiles[2].mCharFile.mFileLoadState)) {
             return;
         }
-        if (!UpdateKind22_inline(mObjFiles[2].mPaletteFile.mUnk_14)) {
+        if (!UpdateKind22_inline(mObjFiles[2].mPaletteFile.mFileLoadState)) {
             return;
         }
-        if (!UpdateKind22_inline(mObjFiles[2].mCellFile.mUnk_14)) {
+        if (!UpdateKind22_inline(mObjFiles[2].mCellFile.mFileLoadState)) {
             return;
         }
-        if (!UpdateKind22_inline(mObjFiles[2].mAnimFile.mUnk_14)) {
+        if (!UpdateKind22_inline(mObjFiles[2].mAnimFile.mFileLoadState)) {
             return;
         }
         SetupKind22();

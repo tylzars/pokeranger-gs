@@ -134,8 +134,8 @@ void CFieldUpperLobby::func_v4() {
 
 const struct Unk02109980E data_ov002_0211fb88 = {0x3c, {1, 0xb}};
 
-static inline u8 func_ov002_02109980_inline2(const Unk020bd320A *a) {
-    return a->mUnk_00_0;
+static inline u8 func_ov002_02109980_inline2(const SaveBlock *a) {
+    return a->mPlayerSex;
 }
 
 s32 CFieldUpperLobby::func_v5() {
@@ -174,7 +174,7 @@ s32 CFieldUpperLobby::func_v5() {
             mUnk_08.InitLabelTextBox(1, 0x28, 6, 0x1000115, -1, -1);
             mUnk_08.InitLabelTextBox(1, 0x29, 7, 0x1000115, -1, -1);
             mUnk_08.InitLabelTextBox(1, 0x2a, 8, 0x1000115, -1, -1);
-            mUnk_08.PrintLabelText(1, 0x22, gSaveData.GetSaveValue_inline()->mUnk_04, 0x24, 0, 7, 1, 0);
+            mUnk_08.PrintLabelText(1, 0x22, gSaveData.GetSaveValue_inline()->mPlayerName, 0x24, 0, 7, 1, 0);
             mUnk_08.PrintLabelText(1, 0x23, a->GetMessage(0x10000e4, 10), 2, 1, 1, 0, 0);
             mUnk_08.PrintLabelText(1, 0x24, a->GetMessage(0x10000e4, 11), 2, 1, 1, 0, 0);
             mUnk_08.PrintLabelText(1, 0x25, a->GetMessage(0x10000e4, 12), 2, 0, 3, 0, 0);
@@ -294,11 +294,12 @@ void CFieldUpperLobby::func_ov002_0210a808() {
     mUnk_23b8 = v3->mAssistKind;
     mUnk_23bc = v3->mFieldMoveKind;
     mUnk_23c0 = v3->mBrowserNumber;
-    mUnk_23d8 = gSaveData.GetSaveValue_inline()->mUnk_1af8 ^ gSaveData.GetSaveValue_inline()->mUnk_1db8;
+    mUnk_23d8 = gSaveData.GetSaveValue_inline()->mMultiPlayLevel ^ gSaveData.GetSaveValue_inline()->mMultiPlayLevelKey;
     mUnk_23dc = gMultiPlayLevelTable.GetGaugeMax(mUnk_23d8);
     mUnk_23e0 = gMultiPlayLevelTable.GetPower(mUnk_23d8);
     mUnk_23e4 = gMultiPlayLevelTable.GetLevelPointsNeeded(mUnk_23d8);
-    mUnk_23e8 = gSaveData.GetSaveValue_inline()->mUnk_1af4 ^ gSaveData.GetSaveValue_inline()->mUnk_1dbc;
+    mUnk_23e8 = gSaveData.GetSaveValue_inline()->mMultiPlayLevelPoints ^
+                gSaveData.GetSaveValue_inline()->mMultiPlayLevelPointsKey;
     if (mUnk_23e8 >= mUnk_23e4) {
         mUnk_23e8 = mUnk_23e4 > 0 ? mUnk_23e4 - 1 : 0;
     }
@@ -308,9 +309,10 @@ void CFieldUpperLobby::func_ov002_0210a808() {
         mUnk_23e8 = 100;
         mUnk_23ec = 0;
     }
-    mUnk_23f0 = gSaveData.GetSaveValue_inline()->mUnk_1af0 ^ gSaveData.GetSaveValue_inline()->mUnk_1dc0;
+    mUnk_23f0 =
+        gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey;
     v4 = gSaveData.GetMultiPartnerIndex();
-    v5 = (struct Unkov002_0210a808B *) gSaveData.GetSaveValue_inline()->mUnk_18d0;
+    v5 = (struct Unkov002_0210a808B *) gSaveData.GetSaveValue_inline()->mMultiPartners;
     mUnk_23c4 = v5[v4].mUnk_00_4;
     mUnk_23c8 = v5[v4].mUnk_00_8;
     mUnk_23cc = v5[v4].mUnk_00_c;

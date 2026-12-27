@@ -195,7 +195,7 @@ BOOL CPokemonSkillScriptManage::Release() {
             }
             slot = &mSlots[i];
             isIdle = TRUE;
-            state = slot->mUnk_04.mUnk_14;
+            state = slot->mUnk_04.mFileLoadState;
             if (state != 5 && state != 0) {
                 isIdle = FALSE;
             }
@@ -213,7 +213,7 @@ BOOL CPokemonSkillScriptManage::Release() {
 }
 
 static inline BOOL Idle_i(struct Unk02052b14 *p) {
-    return p->mUnk_04.mUnk_14 == 5 || p->mUnk_04.mUnk_14 == 0;
+    return p->mUnk_04.mFileLoadState == 5 || p->mUnk_04.mFileLoadState == 0;
 }
 
 s32 CPokemonSkillScriptManage::LoadScript(s32 index, s32 fileId) {
@@ -239,7 +239,7 @@ BOOL CPokemonSkillScriptManage::UnloadScripts() {
             mSlots[i].mUnk_00 = 0;
             isIdle = TRUE;
             slot = &mSlots[i];
-            state = slot->mUnk_04.mUnk_14;
+            state = slot->mUnk_04.mFileLoadState;
             if (state != 5 && state != 0) {
                 isIdle = FALSE;
             }
@@ -253,11 +253,11 @@ BOOL CPokemonSkillScriptManage::UnloadScripts() {
 }
 
 static inline BOOL Done_i(struct Unk02052b14 *p) {
-    return p->mUnk_04.mUnk_14 == 5;
+    return p->mUnk_04.mFileLoadState == 5;
 }
 ScriptBlock *CPokemonSkillScriptManage::GetScriptBlock(s32 fileId) {
     for (s32 i = 0; i < 1; i++) {
-        if (fileId == mSlots[i].mUnk_04.mUnk_10) {
+        if (fileId == mSlots[i].mUnk_04.mFileId) {
             if (mSlots[i].mUnk_00 == 0 && Done_i(&mSlots[i])) {
                 mSlots[i].mUnk_00 = 1;
             }

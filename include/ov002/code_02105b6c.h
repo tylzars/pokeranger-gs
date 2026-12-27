@@ -5,4 +5,4 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d6408.h"
 
-struct UnkStruct_02105a74;
+struct FieldMapScript;

@@ -66,7 +66,7 @@ void CFieldToTitleState::Enter(CFieldContext *context) {
     if (screenFaders->IsFadedOut(1) != TRUE && screenFaders->IsFading(1) == 0) {
         screenFaders->StartFadeOut(1, 0x1e, 1);
     }
-    context->mUnk_1f64 = 0xcbaff;
+    context->mActiveFlags = 0xcbaff;
 }
 
 void CFieldToTitleState::Leave(CFieldContext *context) {
@@ -80,8 +80,8 @@ void CFieldToTitleState::Proc(CFieldContext *context, s32 frameStep) {
     if (gScreenFaders.IsFading(0) != 0) {
         return;
     }
-    if (context->mUnk_1f2c < 0) {
-        context->mUnk_1f2c = SCENE_ID_DEMO;
+    if (context->mNextSceneId < 0) {
+        context->mNextSceneId = SCENE_ID_DEMO;
     }
 }
 

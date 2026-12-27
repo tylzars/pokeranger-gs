@@ -21,81 +21,81 @@
 #include "ov002/code_020d6408_types.h"
 #include "fx_mtx44.h"
 
-void UnkStruct_020d3894::func_ov002_020d3a54(struct Vec2 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void FieldCamera::SetViewPosition(struct Vec2 position) {
+    s32 boundsLeft;
+    s32 x;
+    s32 viewX;
+    s32 y;
+    s32 boundsTop;
+    s32 targetY;
+    s32 viewY;
 
-    v1 = mUnk_4c.mUnk_00;
-    v2 = a1.mX;
-    v3 = v1 + 0x80000;
-    v4 = a1.mY;
-    if (v2 < v3) {
-        if (mUnk_5c != 0) {
-            v3 += RandomBelow((mUnk_60 << 1) + 1) << 0xc;
+    boundsLeft = mBounds.mUnk_00;
+    x = position.mX;
+    viewX = boundsLeft + 0x80000;
+    y = position.mY;
+    if (x < viewX) {
+        if (mIsShaking != 0) {
+            viewX += RandomBelow((mShakeRange << 1) + 1) << 0xc;
         }
     } else {
-        v3 = v1 + mUnk_4c.mUnk_08 - 0x80000;
-        if (v2 > v3) {
-            if (mUnk_5c != 0) {
-                v3 -= RandomBelow((mUnk_60 << 1) + 1) << 0xc;
+        viewX = boundsLeft + mBounds.mUnk_08 - 0x80000;
+        if (x > viewX) {
+            if (mIsShaking != 0) {
+                viewX -= RandomBelow((mShakeRange << 1) + 1) << 0xc;
             }
         } else {
-            v3 = v2;
-            if (mUnk_5c != 0) {
-                v3 += RandomBelow((mUnk_60 << 1) + 1) - mUnk_60 << 0xc;
+            viewX = x;
+            if (mIsShaking != 0) {
+                viewX += RandomBelow((mShakeRange << 1) + 1) - mShakeRange << 0xc;
             }
         }
     }
-    v6 = mUnk_4c.mUnk_04;
-    v7 = v4 - 0x8000;
-    v8 = v6 + 0x60000;
-    if (v7 < v8) {
-        if (mUnk_5c != 0) {
-            v8 += RandomBelow((mUnk_60 << 1) + 1) << 0xc;
+    boundsTop = mBounds.mUnk_04;
+    targetY = y - 0x8000;
+    viewY = boundsTop + 0x60000;
+    if (targetY < viewY) {
+        if (mIsShaking != 0) {
+            viewY += RandomBelow((mShakeRange << 1) + 1) << 0xc;
         }
     } else {
-        v8 = v6 + mUnk_4c.mUnk_0c - 0x60000;
-        if (v7 > v8) {
-            if (mUnk_5c != 0) {
-                v8 -= RandomBelow((mUnk_60 << 1) + 1) << 0xc;
+        viewY = boundsTop + mBounds.mUnk_0c - 0x60000;
+        if (targetY > viewY) {
+            if (mIsShaking != 0) {
+                viewY -= RandomBelow((mShakeRange << 1) + 1) << 0xc;
             }
         } else {
-            v8 = v7;
-            if (mUnk_5c != 0) {
-                v8 += RandomBelow((mUnk_60 << 1) + 1) - mUnk_60 << 0xc;
+            viewY = targetY;
+            if (mIsShaking != 0) {
+                viewY += RandomBelow((mShakeRange << 1) + 1) - mShakeRange << 0xc;
             }
         }
     }
-    mUnk_00.mPos.mX = v3;
-    mUnk_00.mPos.mY = v8;
-    mUnk_70.mX = v3;
-    mUnk_70.mY = v8 + 0x8000;
+    mCamera.mPos.mX = viewX;
+    mCamera.mPos.mY = viewY;
+    mCenter.mX = viewX;
+    mCenter.mY = viewY + 0x8000;
 }
 
-void UnkStruct_020d3894::func_ov002_020d3bb0(const struct Vec2 &a1, s32 a2) {
-    mUnk_38 = a1.mX;
-    mUnk_3c = a1.mY;
-    mUnk_48 = a2;
+void FieldCamera::SetGoalOffset(const struct Vec2 &offset, s32 speed) {
+    mGoalOffsetX = offset.mX;
+    mGoalOffsetY = offset.mY;
+    mOffsetSpeed = speed;
 }
 
-void UnkStruct_020d3894::func_ov002_020d3bc8() {
-    mUnk_38 = 0;
-    mUnk_3c = 0;
-    mUnk_40.mX = 0;
-    mUnk_40.mY = 0;
-    mUnk_48 = 0x100000;
+void FieldCamera::ResetOffset() {
+    mGoalOffsetX = 0;
+    mGoalOffsetY = 0;
+    mOffset.mX = 0;
+    mOffset.mY = 0;
+    mOffsetSpeed = 0x100000;
 }
 
-void UnkStruct_020d3894::func_ov002_020d3be8(s32 a1, s32 a2, s32 a3) {
-    mUnk_64 = mUnk_00.mAngle;
-    mUnk_66 = a2;
-    mUnk_68 = a1;
-    mUnk_6c = a3;
+void FieldCamera::StartRotation(s32 isDecreasing, s32 goalAngle, s32 frames) {
+    mRotationAngle = mCamera.mAngle;
+    mGoalAngle = goalAngle;
+    mIsAngleDecreasing = isDecreasing;
+    mRotationTimer = frames;
 }
 
 s32 CFieldTargetLineHandle::func_v0(s32 a1, s32 a2) {
@@ -106,48 +106,48 @@ s32 CFieldTargetLineHandle::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-s32 CFieldTargetLineHandle::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
-    mUnk_0c = a2;
-    mUnk_10 = a3;
-    mUnk_70.mEndX = a2;
-    mUnk_70.mEndY = a3;
+s32 CFieldTargetLineHandle::func_v2(CFieldContext *context, s32 x, s32 y) {
+    mUnk_0c = x;
+    mUnk_10 = y;
+    mUnk_70.mEndX = x;
+    mUnk_70.mEndY = y;
     if (mUnk_28) {
-        mUnk_28->SetPositionXY(a2, a3);
+        mUnk_28->SetPositionXY(x, y);
     }
     mUnk_a8 = 1;
     return TRUE;
 }
 
-s32 CFieldTargetLineHandle::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldTargetLineHandle::func_v3(CFieldContext *context, s32 a2, s32 a3) {
     mUnk_a8 = 0;
-    ReportFieldEvent(&a1->mUnk_1df8, 3, this);
+    ReportFieldEvent(&context->mEventListener, 3, this);
     return 1;
 }
 
-void CFieldTargetLineHandle::func_ov002_020d3c7c(Vec2 *a1) {
-    CActor *v1;
-    s32 v2;
-    CActor *v3;
+void CFieldTargetLineHandle::DrawFrom(Vec2 *start) {
+    CActor *head;
+    s32 i;
+    CActor *segment;
 
-    mUnk_70.mStartX = a1->mX;
-    mUnk_70.mStartY = a1->mY;
-    v1 = mUnk_28;
-    if (v1) {
-        v1->func_v3();
+    mUnk_70.mStartX = start->mX;
+    mUnk_70.mStartY = start->mY;
+    head = mUnk_28;
+    if (head) {
+        head->func_v3();
     }
-    for (v2 = 0; v2 < 0x11; v2++) {
-        v3 = mUnk_2c[v2];
-        if (v3 && v3->mEnabled == 1) {
-            v3->func_v3();
+    for (i = 0; i < 0x11; i++) {
+        segment = mUnk_2c[i];
+        if (segment && segment->mEnabled == 1) {
+            segment->func_v3();
         }
     }
 }
 
-void CFieldTargetLineHandle::func_ov002_020d3cf0() {
+void CFieldTargetLineHandle::AddTouchable() {
     data_ov002_021298b0.func_ov002_020ec880(&mUnk_94, 1);
 }
 
-void CFieldTargetLineHandle::func_ov002_020d3d10() {
+void CFieldTargetLineHandle::UpdateActors() {
     CFieldTargetLineHandle *line = this;
 
     for (s32 i = 0; i < 0x11; i++) {
@@ -196,16 +196,16 @@ void CFieldTargetLineHandle::func_ov002_020d3d10() {
     line->mUnk_20 = (u16) (line->mUnk_20 + 0x400);
 }
 
-void CFieldTargetLineHandle::func_ov002_020d3f64() {
-    s32 v1;
+void CFieldTargetLineHandle::ClearActors() {
+    s32 i;
 
-    v1 = 0;
-    mUnk_20 = v1;
-    mUnk_24 = v1;
-    mUnk_28 = (CActor *) v1;
+    i = 0;
+    mUnk_20 = i;
+    mUnk_24 = i;
+    mUnk_28 = (CActor *) i;
     do {
-        mUnk_2c[v1] = 0;
-        v1++;
-    } while (v1 < 0x11);
+        mUnk_2c[i] = NULL;
+        i++;
+    } while (i < 0x11);
     mUnk_a8 = 0;
 }

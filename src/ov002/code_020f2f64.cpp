@@ -59,7 +59,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
     v1 = mUnk_858;
     switch (v1) {
         case 0:
-            v2 = gSaveData.GetSaveValue_inline()->mUnk_1df4;
+            v2 = gSaveData.GetSaveValue_inline()->mMapFrames;
             if (v2 < mUnk_864) {
                 return;
             }
@@ -88,7 +88,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
             if (func_ov002_020f3160() < mUnk_92c) {
                 return;
             }
-            mUnk_924 = gSaveData.GetSaveValue_inline()->mUnk_1df4;
+            mUnk_924 = gSaveData.GetSaveValue_inline()->mMapFrames;
             func_ov002_020f331c(0x2c, 0x1e);
             func_v53(1, -1);
             break;
@@ -96,7 +96,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
 }
 
 s32 CFieldTargetObjectElectricFloor::func_ov002_020f3160() {
-    return gSaveData.GetSaveValue_inline()->mUnk_1df4 - mUnk_924;
+    return gSaveData.GetSaveValue_inline()->mMapFrames - mUnk_924;
 }
 
 struct RRect_150 {
@@ -116,18 +116,18 @@ s32 CFieldTargetObjectElectricFloor::func_ov002_020f3188(CFieldContext *a1, s32 
     s32 v8;
 
     v1 = a2;
-    v2 = a1->func_v11(-1);
+    v2 = a1->GetPlayer(-1);
     if (v2->mUnk_7f4 == 3) {
         return 0;
     }
     v3 = v2->GetPosition();
     v8 = ((RRect_150 *) &mUnk_818.mUnk_08)->has(v3);
-    if (v8 != 0 && a1->mUnk_1f14 == 1) {
+    if (v8 != 0 && a1->mStateId == 1) {
         if (v1 < 0x1e) {
             v1 = 0x1e;
         }
         if (v2->func_v34(0, 0, v1, 2, v1, 0x800) != 0) {
-            if (a1->func_v22(-1) != 0) {
+            if (a1->GetGauge(-1) != 0) {
                 func_ov002_020ee218(0x1df);
                 mUnk_930 = 1;
             }
@@ -188,7 +188,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f33a4() {
     u32 v4;
 
     v1 = mUnk_864;
-    v2 = gSaveData.GetSaveValue_inline8()->mUnk_1df4;
+    v2 = gSaveData.GetSaveValue_inline8()->mMapFrames;
     if (v2 > v1) {
         v3 = (v2 - v1) % mUnk_92c;
         mUnk_924 = v2 - v3;

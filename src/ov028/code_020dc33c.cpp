@@ -88,7 +88,7 @@ s32 func_ov028_020dc530(Unkov028_020db9d8 *a0, CBGText *a1, const func_ov028_020
                                               0x50, 0x72, 0xc3, 0xb3, 0x6c, 0x6f, 0x67, 0x6f, 0, 0, 0, 0, 0, 0, 0, 0,
                                               0,    0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0, 0, 0, 0, 0};
     s32 v9;
-    Unk020bd320A *v10;
+    SaveBlock *v10;
     const char *v11;
     s32 v12;
     s32 v15;
@@ -97,8 +97,8 @@ s32 func_ov028_020dc530(Unkov028_020db9d8 *a0, CBGText *a1, const func_ov028_020
         v9 = e[v8].mUnk_04;
         if (v9 == -1) {
             v10 = GetSaveValue_inline7();
-            v11 = v10->mUnk_04;
-            if (v10->mUnk_32 == 2) {
+            v11 = v10->mPlayerName;
+            if (v10->mChapter == 2) {
                 switch (gSaveData.GetLanguage()) {
                     case 1:
                         v11 = names.m[0];

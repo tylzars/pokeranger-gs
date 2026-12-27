@@ -624,9 +624,9 @@ void CLargeBmpMapBase::LoadView(s32 x, s32 y) {
         return;
     }
     gBinaryFileLoadManage->Load(&mPaletteFile, 0x2000001, NULL, 0);
-    DC_StoreRange(mPaletteFile.mUnk_0c, mPaletteFile.mUnk_04);
+    DC_StoreRange(mPaletteFile.mData, mPaletteFile.mDataSize);
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt((u8 *) mPaletteFile.mUnk_0c + 0x10, mPlttAddress, mPlttSize);
+    GX_LoadTexPltt((u8 *) mPaletteFile.mData + 0x10, mPlttAddress, mPlttSize);
     GX_EndLoadTexPltt();
     mPaletteFile.Unload();
 }

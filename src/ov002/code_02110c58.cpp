@@ -42,7 +42,7 @@
 
 void CCommuFieldMapJumpState::Enter(CFieldContext *a1) {
     mUnk_10 = 0;
-    a1->mUnk_1f64 = 0xcbaff;
+    a1->mActiveFlags = 0xcbaff;
 }
 
 void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
@@ -55,7 +55,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     class CCommuFieldUpper *v7;
     s32 *v8;
 
-    v1 = (CCommuPlayer *) a1->func_v11(-1);
+    v1 = (CCommuPlayer *) a1->GetPlayer(-1);
     v2 = gCommuDataManager;
     v4 = v2->GetAid();
     switch (mUnk_10) {
@@ -72,7 +72,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
         case 2:
             gBinaryFileLoadManage->CancelAllLoads();
             gBinaryFileLoadManage->SetAsync(0, "CommuFieldMapJumpState.cpp", 0x55, __FUNCTION__);
-            a1->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
+            a1->JumpToStartPoint(a1->mJumpMapId, a1->mJumpStartPoint, v2);
             mUnk_10 = 3;
             a1->func_ov002_0210dc4c(v2);
             v5 = (v1->GetPosition());
@@ -93,7 +93,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
         case 3:
             if (v2->GetPlayerMode(v4) != 1) {
                 SetRequest(1, 0);
-                gCommuData.mRequestArg = a1->mUnk_1f68 & 0xff;
+                gCommuData.mRequestArg = a1->mJumpMapId & 0xff;
                 if (v4 == 0) {
                     return;
                 }
@@ -109,17 +109,17 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             }
             break;
         case 5:
-            a1->mUnk_1f18 = 1;
-            a1->mUnk_1f1c = 0;
+            a1->mNextStateId = 1;
+            a1->mNextStateArg = 0;
             break;
     }
 }
 
 void CCommuFieldMapJumpState::Leave(CFieldContext *a1) {
-    a1->mUnk_1f68 = 0xffff;
-    a1->mUnk_1f6a = 0;
-    a1->mUnk_1f6c = 0;
-    a1->mUnk_1f6e = 0;
+    a1->mJumpMapId = 0xffff;
+    a1->mJumpStartPoint = 0;
+    a1->mJumpX = 0;
+    a1->mJumpY = 0;
     gCommuDataManager->mElapsedFrames = 1;
 }
 

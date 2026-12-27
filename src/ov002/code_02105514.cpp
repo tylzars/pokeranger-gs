@@ -111,7 +111,7 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, CFieldContext *a1, Vec2 *a2) {
             }
         }
     }
-    v7 = a1->mUnk_1fb8.GetScriptBlock();
+    v7 = a1->mEventRectScript.GetScriptBlock();
     if (v7) {
         v8 = a0->mUnk_14;
         switch (v8) {
@@ -207,41 +207,41 @@ void Unkov002_02105590::func_ov002_021058f4() {
     mUnk_18 = mUnk_1c.ExecInstructions(0xfffff);
 }
 
-UnkStruct_02105938::UnkStruct_02105938() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
+FieldEventRectManage::FieldEventRectManage() {
+    mRectCount = 0;
+    mRects = 0;
 }
 
-UnkStruct_02105938::~UnkStruct_02105938() {
-    func_ov002_02105978();
+FieldEventRectManage::~FieldEventRectManage() {
+    ReleaseRects();
 }
 
-void UnkStruct_02105938::func_ov002_02105938(s32 a1) {
-    func_ov002_02105978();
-    mUnk_00 = a1;
-    mUnk_04 = new Unkov002_02105590[a1];
+void FieldEventRectManage::CreateRects(s32 a1) {
+    ReleaseRects();
+    mRectCount = a1;
+    mRects = new Unkov002_02105590[a1];
 }
 
-void UnkStruct_02105938::func_ov002_02105978() {
+void FieldEventRectManage::ReleaseRects() {
     struct Unkov002_02105590 *v1;
 
-    v1 = mUnk_04;
+    v1 = mRects;
     if (v1 != 0) {
         delete[] v1;
-        mUnk_04 = 0;
+        mRects = 0;
     }
-    mUnk_00 = 0;
+    mRectCount = 0;
 }
 
-s32 UnkStruct_02105938::func_ov002_021059b4(CFieldContext *a1, Vec2 *a2) {
+s32 FieldEventRectManage::UpdateRects(CFieldContext *a1, Vec2 *a2) {
     s32 v1;
     s32 v2;
     Unkov002_02105590 *v3;
 
     v1 = 0;
-    if (mUnk_04) {
-        for (v2 = 0; v2 < mUnk_00; v2++) {
-            v3 = &mUnk_04[v2];
+    if (mRects) {
+        for (v2 = 0; v2 < mRectCount; v2++) {
+            v3 = &mRects[v2];
             if (v3->mUnk_10 != 0) {
                 v1 |= func_ov002_02105590(v3, a1, a2);
             }
@@ -250,15 +250,15 @@ s32 UnkStruct_02105938::func_ov002_021059b4(CFieldContext *a1, Vec2 *a2) {
     return v1;
 }
 
-s32 UnkStruct_02105938::func_ov002_02105a28(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    if (a5 >= mUnk_00) {
+s32 FieldEventRectManage::SetRect(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    if (a5 >= mRectCount) {
         return -1;
     }
-    mUnk_04[a5].func_ov002_02105850(a1, a2, a3, a4, a5, a6);
+    mRects[a5].func_ov002_02105850(a1, a2, a3, a4, a5, a6);
     return a5;
 }
 
-s32 UnkStruct_02105a74::func_ov002_02105a74(s32 a1) {
+s32 FieldMapScript::Load(s32 a1) {
     CBinaryFileLoadManage *v1;
 
     v1 = *&gBinaryFileLoadManage;
@@ -266,9 +266,9 @@ s32 UnkStruct_02105a74::func_ov002_02105a74(s32 a1) {
     return 1;
 }
 
-s32 UnkStruct_02105a74::func_ov002_02105aac() {
-    mUnk_00.Unload();
+s32 FieldMapScript::Unload() {
+    mScript.Unload();
     return 1;
 }
 
-UnkStruct_02105938 data_ov002_02129940;
+FieldEventRectManage data_ov002_02129940;

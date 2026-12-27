@@ -58,16 +58,16 @@ CFieldMenuState gFieldMenuState;
 CFieldMenuState::CFieldMenuState() {}
 
 void CFieldMenuState::Enter(CFieldContext *context) {
-    context->mUnk_1f48->mUnk_18 = FALSE;
+    context->mUpper->mUsesFade = FALSE;
     gScreenFaders.StartFadeOut(0, 0x1e, 1);
     if (gScreenFaders.IsFadedOut(1) != TRUE) {
         gScreenFaders.StartFadeOut(1, 0x1e, 1);
     }
-    context->mUnk_1f64 = 0x82aaa;
+    context->mActiveFlags = 0x82aaa;
 }
 
 void CFieldMenuState::Leave(CFieldContext *context) {
-    gSignSceneData.SetCaptureBgIndex(context->func_v20());
+    gSignSceneData.SetCaptureBgIndex(context->GetCaptureBgIndex());
 }
 
 void CFieldMenuState::Proc(CFieldContext *context, s32 frameStep) {
@@ -78,8 +78,8 @@ void CFieldMenuState::Proc(CFieldContext *context, s32 frameStep) {
         return;
     }
     gSaveData.SetSceneArg(0, 0);
-    if (context->mUnk_1f2c < 0) {
-        context->mUnk_1f2c = SCENE_ID_FIELD_MENU;
+    if (context->mNextSceneId < 0) {
+        context->mNextSceneId = SCENE_ID_FIELD_MENU;
     }
 }
 

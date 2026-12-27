@@ -44,10 +44,10 @@ void CDownloadMissionEndScene::LoadResource() {
     SaveData *v2 = &gSaveData;
 
     mUnk_14 = v2->GetSaveValue_inline5();
-    mUnk_18 = v2->GetSaveValue_inline()->mUnk_38 ^ v2->GetSaveValue_inline()->mUnk_1dc4;
+    mUnk_18 = v2->GetSaveValue_inline()->mCustomPoints ^ v2->GetSaveValue_inline()->mCustomPointsKey;
     mUnk_1a = v2->GetSaveValue_inline3();
     for (s32 i = 0; i < 7; i++) {
-        mUnk_1b[i] = gSaveData.GetSaveValue_inline()->mUnk_40[i];
+        mUnk_1b[i] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[i];
     }
     mUnk_22 = gSaveData.GetSaveValue_inline()->mUnk_47;
     mUnk_23 = gSaveData.GetSaveValue_inline()->mUnk_48;
@@ -59,16 +59,16 @@ void CDownloadMissionEndScene::LoadResource() {
     }
     for (s32 i = 0; i < 31; i++) {
         for (s32 j = 0; j < 0x200; j++) {
-            mUnk_40c[i][j] = gSaveData.GetSaveValue_inline()->mUnk_1f0c[i][j];
+            mUnk_40c[i][j] = gSaveData.GetSaveValue_inline()->mDrawnLinePoints[i][j];
         }
-        mUnk_420c[i] = gSaveData.GetSaveValue_inline()->mUnk_5d0c[i];
+        mUnk_420c[i] = gSaveData.GetSaveValue_inline()->mDrawnLineLengths[i];
     }
     v2->StopPlayTime();
-    mUnk_422c = gSaveData.GetSaveValue_inline()->mUnk_18c8;
-    mUnk_4230[0] = gSaveData.GetSaveValue_inline()->mUnk_18cc;
-    mUnk_4230[1] = gSaveData.GetSaveValue_inline()->mUnk_18cd;
-    mUnk_4230[2] = gSaveData.GetSaveValue_inline()->mUnk_18ce;
-    mUnk_4234 = gSaveData.GetSaveValue_inline()->mUnk_32 - 0x2d;
+    mUnk_422c = gSaveData.GetSaveValue_inline()->mPlayHours;
+    mUnk_4230[0] = gSaveData.GetSaveValue_inline()->mPlayMinutes;
+    mUnk_4230[1] = gSaveData.GetSaveValue_inline()->mPlaySeconds;
+    mUnk_4230[2] = gSaveData.GetSaveValue_inline()->mIsPlayTimeFull;
+    mUnk_4234 = gSaveData.GetSaveValue_inline()->mChapter - 0x2d;
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
@@ -98,7 +98,7 @@ void CDownloadMissionEndScene::ReleaseResource() {
     gScreenFaders.SetMinBrightness(1);
 }
 
-static inline struct Unk020bd320A *func_ov032_020d0d84_inline() {
+static inline struct SaveBlock *func_ov032_020d0d84_inline() {
     return gSaveData.GetSaveValue_inline();
 }
 
@@ -157,14 +157,14 @@ s32 CDownloadMissionEndScene::func_v2() {
             }
             for (s32 v6 = 0; v6 < 0x1f; v6++) {
                 for (s32 v7 = 0; v7 < 0x200; v7++) {
-                    func_ov032_020d0d84_inline()->mUnk_1f0c[v6][v7] = mUnk_40c[v6][v7];
+                    func_ov032_020d0d84_inline()->mDrawnLinePoints[v6][v7] = mUnk_40c[v6][v7];
                 }
                 func_ov032_020d0d84_inline()->func_ov032_020d0d84_inline2()[v6] = mUnk_420c[v6];
             }
-            func_ov032_020d0d84_inline()->mUnk_18c8 = mUnk_422c;
-            func_ov032_020d0d84_inline()->mUnk_18cc = mUnk_4230[0];
-            func_ov032_020d0d84_inline()->mUnk_18cd = mUnk_4230[1];
-            func_ov032_020d0d84_inline()->mUnk_18ce = mUnk_4230[2];
+            func_ov032_020d0d84_inline()->mPlayHours = mUnk_422c;
+            func_ov032_020d0d84_inline()->mPlayMinutes = mUnk_4230[0];
+            func_ov032_020d0d84_inline()->mPlaySeconds = mUnk_4230[1];
+            func_ov032_020d0d84_inline()->mIsPlayTimeFull = mUnk_4230[2];
             gRangerNetMissionFlags.SetCompleted(mUnk_4234, 1);
             switch (mUnk_4234) {
                 case 0:

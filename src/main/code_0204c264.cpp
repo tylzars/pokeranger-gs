@@ -137,7 +137,7 @@ void CCommuFieldUpperNormal::SetupWindows() {
 }
 
 static inline BOOL func_0204c5f8_inline3(ObjFiles *a) {
-    return a->mPaletteFile.mUnk_14 == 5;
+    return a->mPaletteFile.mFileLoadState == 5;
 }
 
 s32 CCommuFieldUpperNormal::LoadScreen() {
@@ -296,7 +296,7 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
             if (mMap->TryLocateScreen() == 0) {
                 break;
             }
-            Vec2 *pos = data_ov002_021260e0->func_v11(-1)->GetPosition();
+            Vec2 *pos = gFieldContext->GetPlayer(-1)->GetPosition();
             ScrollMap(pos->mX >> 15, pos->mY >> 15);
             mLoadStep = 6;
             gHeaps.SetCurrent(heapIndex);
@@ -307,8 +307,8 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
     return 0;
 }
 
-CFieldPlayer *CFieldContext::func_v11(s32 index) {
-    return mUnk_128;
+CFieldPlayer *CFieldContext::GetPlayer(s32 index) {
+    return mPlayer;
 }
 
 void CCommuFieldUpperNormal::ReleaseScreen() {
@@ -899,7 +899,7 @@ void CCommuFieldUpperNormal::LoadMapScreen(s32 fileId) {
     CCommuFieldUpperMap *map;
 
     if (fileId < 0) {
-        fileId = data_ov002_021260e0->mUnk_1f34;
+        fileId = gFieldContext->mMapScreenFileId;
     }
     LoadMapScreenFile(fileId);
     mKindIconNumbers[5] = 0;

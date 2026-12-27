@@ -34,11 +34,11 @@
 #include "ov002/code_020d6408_types.h"
 
 CFieldPartyNpc::CFieldPartyNpc() {
-    mUnk_904.mUnk_100 = 0;
-    mUnk_904.mUnk_108 = 0;
-    mUnk_904.mUnk_10c = 0;
-    mUnk_904.mUnk_110.mX = 0;
-    mUnk_904.mUnk_110.mY = 0;
+    mFollowTrail.mUnk_100 = 0;
+    mFollowTrail.mUnk_108 = 0;
+    mFollowTrail.mUnk_10c = 0;
+    mFollowTrail.mUnk_110.mX = 0;
+    mFollowTrail.mUnk_110.mY = 0;
     mUnk_a1c = 0;
     mUnk_a20 = 0;
     mUnk_a24 = 0;
@@ -61,13 +61,13 @@ void CFieldPartyNpc::func_v2(s32 a1) {
     CFieldContext *v13;
     s32 v14;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     mUnk_a20 = mUnk_a20 & ~3;
     v2 = 0;
     if (mUnk_a1c == 1) {
         mUnk_a20 = mUnk_a20 & ~4;
         v3 = GetPosition();
-        v4 = mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_108);
+        v4 = mFollowTrail.func_ov002_020ec5a4(mFollowTrail.mUnk_108);
         v5 = a1 + (a1 << 1);
         v6 = v3->mY - v4->mY;
         if (AbsValue(v3->mX - v4->mX) < (u32) (v5 << 0xc) && AbsValue(v6) < (u32) (v5 << 0xc)) {
@@ -77,18 +77,18 @@ void CFieldPartyNpc::func_v2(s32 a1) {
             StartMoveBySpeed(v4, 0x3000);
         }
     } else {
-        if (v1 && v1->mUnk_1f14 != 7) {
-            if (mUnk_904.mUnk_108 == 0) {
+        if (v1 && v1->mStateId != 7) {
+            if (mFollowTrail.mUnk_108 == 0) {
                 data_ov002_02129858.func_ov002_020eb798(this);
             }
-            if (mUnk_904.func_ov002_020ec788() == 0) {
-                if (mUnk_904.func_ov002_020ec5d8(this, 0x1ccc) == 1) {
+            if (mFollowTrail.func_ov002_020ec788() == 0) {
+                if (mFollowTrail.func_ov002_020ec5d8(this, 0x1ccc) == 1) {
                     v2 = 1;
                     v8 = mUnk_a20 | 1;
                     mUnk_a20 = v8;
                     if ((v8 & 4) != 0) {
                         mUnk_a20 = mUnk_a20 & ~4;
-                        v9 = v1->func_v11(v2 - 2);
+                        v9 = v1->GetPlayer(v2 - 2);
                         if (v9) {
                             SetFacingAngle(v9->mFacingAngle);
                         }
@@ -100,15 +100,15 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                 mUnk_a20 = mUnk_a20 & ~4;
                 Unk020031acB sp14 = *GetPosition();
                 Vec2 spc;
-                v12 = mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_10c);
-                mUnk_904.func_ov002_020ec2b4(v12);
+                v12 = mFollowTrail.func_ov002_020ec5a4(mFollowTrail.mUnk_10c);
+                mFollowTrail.func_ov002_020ec2b4(v12);
                 if (ComputeApproxLength(v12->mX - sp14.mX, v12->mY - sp14.mY) > 0x1f800) {
-                    v13 = data_ov002_021260e0;
-                    v14 = v13->func_v11(-1)->mUnk_7f8;
+                    v13 = gFieldContext;
+                    v14 = v13->GetPlayer(-1)->mUnk_7f8;
                     if (v14 == 0) {
                         v14 = 0x1ccc;
                     }
-                    mUnk_904.func_ov002_020ebfe0(&sp14, v12, &spc, 0x20000, (v14 + 0x800) * a1, 1);
+                    mFollowTrail.func_ov002_020ebfe0(&sp14, v12, &spc, 0x20000, (v14 + 0x800) * a1, 1);
                     Unk020031acB delta = CFieldPartyNpc_func_v2_delta(spc, sp14);
                     if (delta.mX != 0 || delta.mY != 0) {
                         mMover.CFieldPartyNpc_func_v2_inline(spc.mX, spc.mY);
@@ -119,17 +119,17 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                 }
             }
         } else {
-            mUnk_904.mUnk_100 = 0;
+            mFollowTrail.mUnk_100 = 0;
         }
     }
     if (v2 != 0) {
         func_v5(1, 0);
     }
     CFieldActor::func_v2(a1);
-    if (data_ov002_021260e0->mUnk_1f14 != 1) {
+    if (gFieldContext->mStateId != 1) {
         return;
     }
-    data_ov002_021298b0.func_ov002_020ec880(&mUnk_808, 1);
+    data_ov002_021298b0.func_ov002_020ec880(&mTouchable, 1);
 }
 
 void CFieldNpc::Disable() {
@@ -149,12 +149,12 @@ s32 CFieldPartyNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (mUnk_a1c == 1) {
         return 1;
     }
-    if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
-        if (a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) {
-            if (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0) {
-                a1->func_ov002_020d8568(mUnk_8e4, 0, 0);
-                a1->mUnk_1f18 = 7;
-                a1->mUnk_1f1c = 0;
+    if (a1->mStateId == 1 && a1->mNextStateId == 0) {
+        if (a1->GetPlayer(-1)->mUnk_7f4 == 0 || a1->GetPlayer(-1)->mUnk_7f4 == 1 || a1->GetPlayer(-1)->mUnk_7f4 == 2) {
+            if (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mUnk_870 == 0) {
+                a1->SetScriptFunction(mTouchFunction, 0, 0);
+                a1->mNextStateId = 7;
+                a1->mNextStateArg = 0;
             }
         }
     }

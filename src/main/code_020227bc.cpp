@@ -67,7 +67,7 @@ void BackupScript::Release() {
     s32 isUnloadable;
 
     DeleteBackupManager();
-    loadState = mScriptFile.mUnk_14;
+    loadState = mScriptFile.mFileLoadState;
     isUnloadable = 1;
     if (loadState != 5 && loadState != 0) {
         isUnloadable = 0;

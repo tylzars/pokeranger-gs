@@ -14,7 +14,7 @@ public:
 
     /* 04 */ struct ActorData *mActorData[2];
     /* 0c */ class CFieldActor *mActors[2];
-    /* 14 */ struct UnkStruct_020f6224 mActorDataLoader;
+    /* 14 */ struct ActorDataAsyncLoad mActorDataLoader;
     /* 58 */ s32 mPokemonFileId;
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mSecondFileId;

@@ -63,32 +63,32 @@ void CFieldToSignState::Enter(CFieldContext *context) {
 
     mState = 0;
     mTimer = 0;
-    context->mUnk_1f64 = 0xcbaff;
+    context->mActiveFlags = 0xcbaff;
     if (gSaveData.GetSaveValue(0xf) != 0) {
         gScreenFaders.StartFadeOut(0, 0x1e, 2);
         gScreenFaders.StartFadeOut(1, 0x1e, 2);
         mState = 5;
     }
-    upper = context->mUnk_1f48;
-    upper->mUnk_1c = 0;
-    upper->mUnk_14 = 0;
-    player = context->func_v11(-1);
+    upper = context->mUpper;
+    upper->mIsReturnTimed = 0;
+    upper->mReturnFrames = 0;
+    player = context->GetPlayer(-1);
     player->func_v35();
 }
 
 void CFieldToSignState::Leave(CFieldContext *context) {
-    gSignSceneData.SetCaptureBgIndex(context->func_v20());
+    gSignSceneData.SetCaptureBgIndex(context->GetCaptureBgIndex());
 }
 
 void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
 
     switch (mState) {
         case 0:
-            context->func_v11(-1)->SetFacingAngle(0x4000);
+            context->GetPlayer(-1)->SetFacingAngle(0x4000);
             if (!gSaveData.GetSaveValue_inline2()) {
-                mActorDataLoader.func_ov002_020f6258(&context->mUnk_1ea4, 0x6ab, 0x6001, 5, 0, 0, 0, 0, 0, 0);
+                mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, 0x6ab, 0x6001, 5, 0, 0, 0, 0, 0, 0);
             } else {
-                mActorDataLoader.func_ov002_020f6258(&context->mUnk_1ea4, 0x6b6, 0x6001, 5, 0, 0, 0, 0, 0, 0);
+                mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, 0x6b6, 0x6001, 5, 0, 0, 0, 0, 0, 0);
             }
             mState = 1;
             break;
@@ -96,20 +96,20 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             if (mActorDataLoader.func_ov002_020f62f8() == 0) {
                 break;
             }
-            mActorData = mActorDataLoader.mUnk_24;
+            mActorData = mActorDataLoader.mData;
             mState = 2;
             break;
         case 2: {
             mActor = gFieldEventActorManage.AddActor(NULL, 1);
 
-            struct Vec2 *position = context->func_v11(-1)->GetPosition();
+            struct Vec2 *position = context->GetPlayer(-1)->GetPosition();
 
-            mActor->SetPositionXY(position->mX, context->func_v11(-1)->GetPosition()->mY);
+            mActor->SetPositionXY(position->mX, context->GetPlayer(-1)->GetPosition()->mY);
             mActor->SetData(mActorData, NULL);
             mActor->func_v5(1, 0);
             mActor->SetFacingAngle(0x4000);
             mActor->Enable();
-            context->func_v11(-1)->Disable();
+            context->GetPlayer(-1)->Disable();
             gSoundManager.LoadGroup(0xea);
             gSoundManager.StartSeqArc(0x23);
             mTimer = !gSaveData.GetSaveValue_inline2() ? 13 : 10;
@@ -141,9 +141,9 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
                 break;
             }
             gFieldEventActorManage.func_v5(mActor);
-            context->mUnk_1ea4.DeleteAllData();
-            if (context->mUnk_1f2c < 0) {
-                context->mUnk_1f2c = SCENE_ID_SIGN;
+            context->mStateDataManage.DeleteAllData();
+            if (context->mNextSceneId < 0) {
+                context->mNextSceneId = SCENE_ID_SIGN;
             }
             break;
     }

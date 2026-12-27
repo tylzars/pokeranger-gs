@@ -143,7 +143,7 @@ struct TargetClearWork {
 class CFieldTargetClearState : public CFieldState, public IFieldSystemEventListener {
 public:
     CFieldTargetClearState();
-    void func_ov002_020d3c7c(s32 a1);
+    void DrawFrom(s32 a1);
     void ClearSelection();
     void ClearOutlines();
     void StartTargetClear(s32 a1);
@@ -227,7 +227,7 @@ public:
         }
     }
 
-    /* 0008 */ struct UnkStruct_020f6224 mActorDataLoader;
+    /* 0008 */ struct ActorDataAsyncLoad mActorDataLoader;
     /* 004c */ s32 mState;
     /* 0050 */ s32 mConfirmDelayTimer;
     /* 0054 */ BOOL mNeedsSeveralPokemon;

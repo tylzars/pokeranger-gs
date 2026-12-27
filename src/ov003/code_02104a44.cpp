@@ -399,7 +399,7 @@ s32 func_ov003_02105274(void) {
 }
 
 s32 func_ov003_02105298(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_32;
+    return gSaveData.GetSaveValue_inline()->mChapter;
 }
 
 void func_ov003_021052b4(s32 *a0) {

@@ -58,14 +58,14 @@ void CFieldPokePortState::Enter(CFieldContext *a1) {
     CFieldPlayer *v3;
 
     mUnk_0c = gSaveData.GetPokePortIdCount();
-    v1 = (CFieldActor *) a1->mUnk_1f44->FindActor(0x30d10002);
+    v1 = (CFieldActor *) a1->mNpcManage->FindActor(0x30d10002);
     mUnk_70 = v1;
     mUnk_6c = v1;
     if (mUnk_0c != 0) {
         mUnk_08 = 0;
         mUnk_18 = (struct Unkov002_020e58f0 *) AllocMemory(mUnk_0c * 0x1c, 4);
         v2 = mUnk_6c;
-        a1->mUnk_b0.func_ov002_020d3800(*v2->GetPosition(), 0x14);
+        a1->mCamera.MoveTo(*v2->GetPosition(), 0x14);
     } else {
         mUnk_08 = 0x23;
         mUnk_18 = 0;
@@ -74,14 +74,14 @@ void CFieldPokePortState::Enter(CFieldContext *a1) {
     mUnk_24 = 0;
     mUnk_10 = mUnk_0c;
     func_ov002_020f6224(&mUnk_28);
-    mUnk_28.func_ov002_020f6258(&a1->mUnk_1ea4, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
+    mUnk_28.func_ov002_020f6258(&a1->mStateDataManage, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
     gSoundManager.LoadGroup(0x17a);
-    v3 = a1->func_v11(-1);
+    v3 = a1->GetPlayer(-1);
     v3->func_v35();
 }
 
 static inline s32 func_ov002_020e58f0_inline(CFieldContext *a) {
-    return a->mUnk_b0.mUnk_34 == 0;
+    return a->mCamera.mMoveFrameCount == 0;
 }
 
 static inline void func_ov002_020e58f0_inline2(struct UnkS32x4 *a, s32 x, s32 y, s32 w, s32 h) {
@@ -134,7 +134,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 return;
             }
             CFieldActor *s = gFieldEventActorManage.AddActor(NULL, 1);
-            s->SetData(mUnk_28.mUnk_24, 0);
+            s->SetData(mUnk_28.mData, 0);
             s->SetPosition(mUnk_6c->GetPosition());
             s->func_v5(1, 0);
             s->SetFacingAngle(0);
@@ -186,7 +186,8 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 s32 k = gSaveData.GetPokePortId(i);
                 s32 m = gPokePortTable.GetEntry(k)->mPokemonId;
                 PokeParam *d = gPokeParamTable.GetEntry(m);
-                struct ActorData *r = a1->mUnk_1ea4.FindOrLoadData(d->mActorNumber + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
+                struct ActorData *r =
+                    a1->mStateDataManage.FindOrLoadData(d->mActorNumber + 0x6b7, 3, 5, 0, 0, 0, 0, 0, 0);
                 CFieldActor *s = gFieldEventActorManage.AddActor(NULL, 1);
                 struct Unk020031acB v((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c) << 12);
                 s->SetData(r, 0);
@@ -207,7 +208,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 mUnk_18[i].mUnk_1a = -1;
                 s->SetPositionXY(v.mX + ((i * 0x10 + 0x20) << 12), v.mY - ((i * 8 + 0x40) << 12));
             }
-            struct ActorData *r = a1->mUnk_1ea4.FindOrLoadData(0x18ef, 3, 5, 0, 0, 0, 0, 0, 0);
+            struct ActorData *r = a1->mStateDataManage.FindOrLoadData(0x18ef, 3, 5, 0, 0, 0, 0, 0, 0);
             mUnk_14 = gFieldEventActorManage.AddActor(NULL, 1);
             mUnk_14->SetData(r, 0);
             mUnk_14->SetPositionXY(0x200000, 0x1c000);
@@ -216,9 +217,9 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_14->mUnk_5e0.Disable();
             mUnk_14->Enable();
             gBinaryFileLoadManage->SetAsync(1, "FieldPokePortState.cpp", 0x112, __FUNCTION__);
-            a1->mUnk_1f64 = 0xcb2cf;
-            a1->mUnk_b0.func_ov002_020d3800(Unk020031acB(0x19a000, 0x82000), 0x14);
-            a1->func_v11(-1)->mMover.StartMoveByFrames(&Unk020031acB(0x140000, 0xaa000), 0x14);
+            a1->mActiveFlags = 0xcb2cf;
+            a1->mCamera.MoveTo(Unk020031acB(0x19a000, 0x82000), 0x14);
+            a1->GetPlayer(-1)->mMover.StartMoveByFrames(&Unk020031acB(0x140000, 0xaa000), 0x14);
             mUnk_08 = 11;
             return;
         }
@@ -226,7 +227,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             if (!func_ov002_020e58f0_inline(a1)) {
                 return;
             }
-            a1->func_v11(-1)->SetFacingAngle(0);
+            a1->GetPlayer(-1)->SetFacingAngle(0);
             mUnk_08 = 12;
             return;
         case 12:
@@ -289,15 +290,15 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             }
             struct Vec2 w;
             struct Unk020031acB v(t->mX << 12, t->mY << 12);
-            ScreenToWorld(&a1->mUnk_b0.mUnk_00.mPos, &v, &w);
+            ScreenToWorld(&a1->mCamera.mCamera.mPos, &v, &w);
             for (s32 i = 0; i < mUnk_0c; i++) {
                 if (mUnk_18[i].mUnk_00 && func_ov002_020e58f0_inline3(&mUnk_18[i].mUnk_04, &w)) {
                     mUnk_1c = i;
                     mUnk_20 = gFieldEventActorManage.FindActor(i + 0x80);
                     gSaveData.SetSceneArg(0, mUnk_18[mUnk_1c].mUnk_16);
                     gSaveData.SetSceneArg(1, 0);
-                    a1->mUnk_1f48->mUnk_18 = 1;
-                    a1->mUnk_1f48->func_ov002_021068a8(3, 0, 1, 0);
+                    a1->mUpper->mUsesFade = TRUE;
+                    a1->mUpper->ChangeScreen(3, 0, 1, 0);
                     mUnk_08 = 18;
                     return;
                 }
@@ -329,8 +330,8 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             p->CloseMessageWindow();
             mUnk_20->mDrawImp.ClearOutline();
             mUnk_6c->mDrawImp.ClearOutline();
-            a1->func_v11(-1)->mDrawImp.ClearOutline();
-            a1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
+            a1->GetPlayer(-1)->mDrawImp.ClearOutline();
+            a1->mUpper->ChangeScreen(1, 0, 1, 0);
             return;
         case 20:
             if (mUnk_04-- > 0) {
@@ -414,11 +415,11 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             return;
         case 30:
             gFieldEventActorManage.RemoveAllActors();
-            a1->mUnk_1ea4.DeleteAllData();
+            a1->mStateDataManage.DeleteAllData();
             mUnk_6c->SetFacingAngle(0x4000);
-            a1->mUnk_b0.func_ov002_020d3800(Unk020031acB(0x118000, 0xaa000), 0x14);
-            a1->func_v11(-1)->mMover.StartMoveByFrames(&Unk020031acB(0x118000, 0xaa000), 0x14);
-            if (a1->func_v11(-1)->mUnk_828) {
+            a1->mCamera.MoveTo(Unk020031acB(0x118000, 0xaa000), 0x14);
+            a1->GetPlayer(-1)->mMover.StartMoveByFrames(&Unk020031acB(0x118000, 0xaa000), 0x14);
+            if (a1->GetPlayer(-1)->mIsRiding) {
                 for (s32 i = 0; i < mUnk_0c - mUnk_10; i++) {
                     for (s32 j = 0; j < mUnk_0c; j++) {
                         if (!mUnk_18[j].mUnk_00 && i == mUnk_18[j].mUnk_1a) {
@@ -436,28 +437,28 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 for (s32 i = 0; i < mUnk_0c - mUnk_10; i++) {
                     for (s32 j = 0; j < mUnk_0c; j++) {
                         if (!mUnk_18[j].mUnk_00 && i == mUnk_18[j].mUnk_1a) {
-                            s32 n = a1->func_ov002_020da32c();
-                            CFieldPokemon *s = data_ov002_0212981c.AddActor(a1->func_ov002_020da190(n), 0);
+                            s32 n = a1->AllocPartySlot();
+                            CFieldPokemon *s = data_ov002_0212981c.AddActor(a1->GetPartyPokemon(n), 0);
                             s32 m = mUnk_18[j].mUnk_16;
                             s32 k = mUnk_18[j].mUnk_14 | 0x58000000;
                             PokeParam *d = gPokeParamTable.GetEntry(m);
                             if (s) {
                                 s->func_ov002_020f99b4();
-                                struct ActorData *r = a1->mUnk_1e34.FindOrLoadData(
-                                    d->mActorNumber + 0x6b7, 3, 12, a1->func_ov002_020da130(n),
-                                    a1->func_ov002_020da178(), 0, 0, 0, 0);
-                                s->SetData(r, a1->func_ov002_020da3fc(n));
+                                struct ActorData *r = a1->mPartyDataManage.FindOrLoadData(
+                                    d->mActorNumber + 0x6b7, 3, 12, a1->GetPartyActorBuffer(n),
+                                    a1->GetPartyActorBufferSize(), 0, 0, 0, 0);
+                                s->SetData(r, a1->GetPartyVramBlock(n));
                                 s->mUnk_08 = k;
-                                s->mUnk_838 = d;
-                                s->SetPosition(a1->func_v11(-1)->GetPosition());
+                                s->mPokeParam = d;
+                                s->SetPosition(a1->GetPlayer(-1)->GetPosition());
                                 s->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
                                 s->func_v5(1, 0);
                                 s->SetFacingMode(1, 0);
                                 s->func_ov002_020f9d0c(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
-                                s->mUnk_85c = m;
+                                s->mPokemonId = m;
                                 s->mDrawImp.mPolygonId = 4;
-                                s->mUnk_824.mUnk_0c = 0x4000;
-                                a1->func_v13(-1)->func_ov002_020ea39c(s);
+                                s->mTouchable.mUnk_0c = 0x4000;
+                                a1->GetCompanions(-1)->AddFollower(s);
                                 func_ov002_020e58f0_inline4(s, (d->mShadowScale << 12) / 64);
                                 s->func_ov002_020f6cf8();
                             }
@@ -469,7 +470,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 }
                 gBinaryFileLoadManage->SetAsync(1, "FieldPokePortState.cpp", 0x279, __FUNCTION__);
             }
-            a1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
+            a1->mUpper->ChangeScreen(1, 0, 1, 0);
             mUnk_6c = mUnk_70;
             mUnk_6c->SetFacingAngle(0x4000);
             mUnk_6c->Enable();
@@ -479,8 +480,8 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             if (!func_ov002_020e58f0_inline(a1)) {
                 return;
             }
-            a1->mUnk_b0.mUnk_14 = a1->func_v11(-1);
-            a1->mUnk_b0.mUnk_34 = 0;
+            a1->mCamera.mTargetActor = a1->GetPlayer(-1);
+            a1->mCamera.mMoveFrameCount = 0;
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             mUnk_08 = 32;
             return;
@@ -508,12 +509,13 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_08 = 35;
             return;
         case 35:
-            a1->mUnk_1f64 = 0xffefcfff;
-            if (!gSaveData.GetSaveValue_inline()->mUnk_00_9 && !gSaveData.GetSaveValue_inline()->mUnk_00_8) {
+            a1->mActiveFlags = 0xffefcfff;
+            if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden &&
+                !gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
                 data_ov002_0212981c.func_ov002_020eb058(0, 7);
             }
-            a1->mUnk_1f18 = 1;
-            a1->mUnk_1f1c = 0;
+            a1->mNextStateId = 1;
+            a1->mNextStateArg = 0;
             return;
     }
 }
@@ -539,6 +541,6 @@ void CFieldPokePortState::Leave(CFieldContext *a1) {
         FreeMemory(v4);
         mUnk_18 = 0;
     }
-    v5 = a1->mUnk_1f44->FindActor(0x30d10002);
+    v5 = a1->mNpcManage->FindActor(0x30d10002);
     v5->Enable();
 }

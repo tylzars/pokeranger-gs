@@ -41,7 +41,7 @@ public:
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ struct UnkStruct_020f6224 mUnk_0c;
+    /* 0c */ struct ActorDataAsyncLoad mUnk_0c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ struct ActorData *mUnk_54;
     /* 58 */ CFieldActor *mUnk_58;

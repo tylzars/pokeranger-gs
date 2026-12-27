@@ -233,7 +233,7 @@ void CMapScene::LoadResource() {
     mUnk_14.SetButtonVisible(0, 7, 0);
     mUnk_14.SetButtonVisible(0, 8, 0);
     mUnk_14.SetButtonVisible(0, 9, 0);
-    u16 v3 = gSaveData.GetSaveValue_inline()->mUnk_2c;
+    u16 v3 = gSaveData.GetSaveValue_inline()->mMapId;
     s32 v4 = gFieldMapDataManage.GetRow(v3)->mUnk_1c;
     if (data_ov010_020d1b08[v4 * 2] != 0) {
         mUnk_14.SetComponentPosition(0, 10, data_ov010_020d1b08[v4 * 2] - 8, data_ov010_020d1b08[v4 * 2 + 1] - 16);

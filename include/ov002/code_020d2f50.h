@@ -356,5 +356,5 @@ struct Unkov007_020d0a70C {
 extern s32 *data_020b4d94;
 extern u8 data_ov002_02120880[];
 
-void func_ov002_020d3758(void);
-void func_ov002_020d3778(s32 a0, CScene *(*a1)(s32));
+void SetCaptureToFieldPCreator(void);
+void RestoreSceneCreator(s32 a0, CScene *(*a1)(s32));

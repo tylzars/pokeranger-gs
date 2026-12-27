@@ -137,7 +137,7 @@ void CFieldMenuScene::LoadResource() {
     a0->mUnk_14.Init(1, 0);
     a0->mUnk_14.StartLoadMenu(0, 0x136e, 0x1900, 0x1000, 0, 3, 0);
     a0->mUnk_14.SetButtonAnimation(0, 1, gSaveData.GetSaveValue_inline2());
-    a0->mUnk_14.SetButtonVisible(0, 2, gSaveData.GetSaveValue_inline()->mUnk_00_1);
+    a0->mUnk_14.SetButtonVisible(0, 2, gSaveData.GetSaveValue_inline()->mShowsPartner);
     if (a0->mUnk_24e8 == 0) {
         a0->mUnk_14.SetButtonVisible(0, 4, 0);
         a0->mUnk_14.QueueScreenCopy(0, 0x12);

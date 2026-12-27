@@ -134,7 +134,7 @@ s32 CFieldUpperSingle::func_v5() {
             if (mUnk_08.AdvanceMenuLoad() != 0) {
                 if (mUnk_2394 == 6) {
                     mUnk_23a0 = 0;
-                    v2 = gSaveData.GetSaveValue_inline()->mUnk_32;
+                    v2 = gSaveData.GetSaveValue_inline()->mChapter;
                     if (v2 == 0x21) {
                         mUnk_08.SetButtonVisible(1, 0, 1);
                         mUnk_08.SetButtonVisible(1, 1, 1);

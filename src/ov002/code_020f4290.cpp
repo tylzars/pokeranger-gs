@@ -140,7 +140,7 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     box.h = h;
     setArea020f4380(&mUnk_818.mUnk_08, &mUnk_818.mUnk_1c, box, s2->mIsEllipse);
     setArea020f4380(&mUnk_838.mUnk_08, &mUnk_838.mUnk_1c, box, mUnk_920->mIsEllipse);
-    struct Vec2 pos = data_ov002_021260e0->mUnk_b0.mUnk_70;
+    struct Vec2 pos = gFieldContext->mCamera.mCenter;
     if (AbsValue(pos.mX - GetPosition()->mX) < 0xc0000) {
         if (AbsValue(pos.mY - GetPosition()->mY) < 0xa0000) {
             data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
@@ -194,7 +194,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
     CFieldTargetObject *v7;
 
     v1 = gCommuDataManager;
-    v2 = data_ov002_021260e0;
+    v2 = gFieldContext;
     v3 = v1->func_020443e8((s16) GetPlayer(a1)->mPokemonId) - 1;
     if (v3 < 0) {
         v3 = 0;
@@ -314,7 +314,7 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f49a0(CFieldContext *a1) {
     v1 = mUnk_858;
     switch (v1) {
         case 0:
-            if (a1->mUnk_1f40 == 0) {
+            if (a1->mCommuPlayerManage == 0) {
                 return;
             }
             v2 = func_ov002_020f5544();
@@ -482,9 +482,9 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
     s32 i;
     CActorManage *e;
     CActor *c;
-    b = (CFieldContext *) data_ov002_021260e0;
-    e = b->mUnk_1f40;
-    c = b->func_v11(-1);
+    b = (CFieldContext *) gFieldContext;
+    e = b->mCommuPlayerManage;
+    c = b->GetPlayer(-1);
     if (e != NULL) {
         f = e->mActorCount;
         s32 g = (a->GetTimeLeft() >> 4) % a->CountConnected();
@@ -504,12 +504,12 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
             }
         }
     } else {
-        Vec2 l = *b->func_v11(-1)->GetPosition();
+        Vec2 l = *b->GetPlayer(-1)->GetPosition();
         func_ov002_020f4d20_inline(l, *GetPosition());
         if (ComputeApproxLength(l.mX, l.mY) <= 0xc000) {
             mUnk_92c = 1;
         } else {
-            CActor *k = b->func_v13(-1)->mUnk_04[0];
+            CActor *k = b->GetCompanions(-1)->mFollowers[0];
             if (k != NULL && k->mEnabled) {
                 Vec2 m = *k->GetPosition();
                 func_ov002_020f4d20_inline(m, *GetPosition());
@@ -522,7 +522,7 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
     if (mUnk_92c == 0) {
         return 0;
     }
-    BOOL d = c == b->func_v11(-1);
+    BOOL d = c == b->GetPlayer(-1);
     switch (mUnk_86c) {
         case 1:
         case 2:
@@ -618,8 +618,8 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         return;
     }
     *x = z | y;
-    c = (CCommuContext *) data_ov002_021260e0;
-    CFieldPlayer *d = c->func_v11(-1);
+    c = (CCommuContext *) gFieldContext;
+    CFieldPlayer *d = c->GetPlayer(-1);
     s32 e = gCommuData.mBoxContents[a];
     switch (e) {
         case 1:
@@ -702,7 +702,7 @@ s32 CActor::func_ov002_020f5544() {
     s32 v6;
 
     v1 = 0;
-    v2 = data_ov002_021260e0->mUnk_1f40;
+    v2 = gFieldContext->mCommuPlayerManage;
     for (; v1 < v2->mActorCount; v1++) {
         v3 = (CCommuPlayer *) v2->GetActor(v1);
         if (v3 && v3->mEnabled != 0) {

@@ -93,7 +93,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_ov002_020efa18(CFieldContext 
         return;
     }
     v1 = obj->mUnk_85c;
-    CFieldTargetObjectManage *v2 = a1->mUnk_1f3c;
+    CFieldTargetObjectManage *v2 = a1->mTargetObjectManage;
     if (v1 <= 0) {
         return;
     }

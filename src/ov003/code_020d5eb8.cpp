@@ -393,7 +393,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6c44() {
             s32 id = gPokeParamTable.GetEntry(no)->mIconNumber * 4;
             s32 c = id + 0xe7b;
             s32 e = id + 0xe7c;
-            if (mUnk_2440[i] == 0 || mUnk_2440[i]->mCharFile.mUnk_10 != c) {
+            if (mUnk_2440[i] == 0 || mUnk_2440[i]->mCharFile.mFileId != c) {
                 LoadBinaryFile(mUnk_2440[i], c);
                 LoadBinaryFile(&mUnk_2440[i]->mPaletteFile, e);
             }
@@ -407,7 +407,7 @@ void CCaptureUpperNormalScreen::func_ov003_020d6c44() {
             s32 f = id + 0xe02;
             s32 c = id + 0xe03;
             s32 e = id + 0xe04;
-            if (mUnk_2440[i + 4] == 0 || mUnk_2440[i + 4]->mCharFile.mUnk_10 != c) {
+            if (mUnk_2440[i + 4] == 0 || mUnk_2440[i + 4]->mCharFile.mFileId != c) {
                 LoadBinaryFile(mUnk_2440[i + 4], c);
                 LoadBinaryFile(&mUnk_2440[i + 4]->mPaletteFile, e);
                 mUnk_2440[i + 4]->UnloadCellFile();

@@ -70,13 +70,13 @@
 #include "ov002/code_020fa5ac.h"
 
 void CFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
-    if (a1->mUnk_1f14 != 1) {
+    if (a1->mStateId != 1) {
         return;
     }
     if ((mUnk_130 & 1) == 0) {
         return;
     }
-    if (a2->mUnk_85c == 0x6b && gSaveData.GetSaveValue_inline()->mUnk_00_1 != 0) {
+    if (a2->mPokemonId == 0x6b && gSaveData.GetSaveValue_inline()->mShowsPartner != 0) {
         if (mUnk_134 < 0x1fa) {
             mUnk_134 = 0x1fa;
             a2->func_ov002_020fa110();
@@ -84,18 +84,18 @@ void CFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     } else if (mUnk_144 == 0) {
         mUnk_144 = 1;
     }
-    data_ov002_021298b0.func_ov002_020ecc30(&a2->mUnk_824);
+    data_ov002_021298b0.func_ov002_020ecc30(&a2->mTouchable);
 }
 
 void CFieldPartnerPokemonState::func_v4(CFieldContext *a1, CFieldPokemon *a2) {
-    if (data_ov002_021298b0.mUnk_14 != &a2->mUnk_824) {
+    if (data_ov002_021298b0.mUnk_14 != &a2->mTouchable) {
         return;
     }
     data_ov002_021298b0.func_ov002_020ecc30(0);
 }
 
 void CFieldPartnerPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {
-    if (data_ov002_021298b0.mUnk_14 != &a2->mUnk_824) {
+    if (data_ov002_021298b0.mUnk_14 != &a2->mTouchable) {
         return;
     }
     data_ov002_021298b0.func_ov002_020ecc30(0);
@@ -110,8 +110,8 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
         return;
     }
     if (mUnk_130 & 1) {
-        if (a2->mUnk_85c == 107) {
-            if (data_ov002_021260e0->mUnk_1f14 == 1) {
+        if (a2->mPokemonId == 107) {
+            if (gFieldContext->mStateId == 1) {
                 if (mUnk_134 < 0x1fa) {
                     mUnk_134 += a1;
                 } else if (a2->mAnimId != 0x80000) {
@@ -129,45 +129,45 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
                 case 0:
                     break;
                 case 1:
-                    if (a2->mUnk_838->mStartAnim >= 0 && a2->HasAnim(8 << a2->mUnk_838->mStartAnim)) {
-                        a2->func_v5(8 << a2->mUnk_838->mStartAnim, 0);
+                    if (a2->mPokeParam->mStartAnim >= 0 && a2->HasAnim(8 << a2->mPokeParam->mStartAnim)) {
+                        a2->func_v5(8 << a2->mPokeParam->mStartAnim, 0);
                         mUnk_134 = 0;
                     } else {
-                        mUnk_134 = a2->mUnk_838->mStartFrameCount;
+                        mUnk_134 = a2->mPokeParam->mStartFrameCount;
                     }
                     mUnk_144 = 2;
                 case 2:
                     mUnk_134 += a1;
-                    if (mUnk_134 <= a2->mUnk_838->mStartFrameCount ||
+                    if (mUnk_134 <= a2->mPokeParam->mStartFrameCount ||
                         !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
                           (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
-                    if (a2->mUnk_838->mMainAnim >= 0 && a2->HasAnim(8 << a2->mUnk_838->mMainAnim)) {
-                        a2->func_v5(8 << a2->mUnk_838->mMainAnim, 0);
+                    if (a2->mPokeParam->mMainAnim >= 0 && a2->HasAnim(8 << a2->mPokeParam->mMainAnim)) {
+                        a2->func_v5(8 << a2->mPokeParam->mMainAnim, 0);
                         mUnk_134 = 0;
                     } else {
-                        mUnk_134 = a2->mUnk_838->mMainFrameCount;
+                        mUnk_134 = a2->mPokeParam->mMainFrameCount;
                     }
                     a2->func_ov002_020fa110();
                     mUnk_144 = 3;
                 case 3:
                     mUnk_134 += a1;
-                    if (mUnk_134 <= a2->mUnk_838->mMainFrameCount ||
+                    if (mUnk_134 <= a2->mPokeParam->mMainFrameCount ||
                         !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
                           (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
-                    if (a2->mUnk_838->mEndAnim >= 0 && a2->HasAnim(8 << a2->mUnk_838->mEndAnim)) {
-                        a2->func_v5(8 << a2->mUnk_838->mEndAnim, 0);
+                    if (a2->mPokeParam->mEndAnim >= 0 && a2->HasAnim(8 << a2->mPokeParam->mEndAnim)) {
+                        a2->func_v5(8 << a2->mPokeParam->mEndAnim, 0);
                         mUnk_134 = 0;
                     } else {
-                        mUnk_134 = a2->mUnk_838->mEndFrameCount;
+                        mUnk_134 = a2->mPokeParam->mEndFrameCount;
                     }
                     mUnk_144 = 4;
                 case 4:
                     mUnk_134 += a1;
-                    if (mUnk_134 <= a2->mUnk_838->mEndFrameCount ||
+                    if (mUnk_134 <= a2->mPokeParam->mEndFrameCount ||
                         !((a2->mAnimPlayer.mLoops == FALSE && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
                           (a2->mAnimPlayer.mLoops != FALSE && a2->mAnimPlayer.mLooped != FALSE))) {
                         break;
@@ -233,71 +233,72 @@ void CFieldPartnerPokemonState::func_ov002_020ea140() {
     mUnk_144 = 0;
 }
 
-UnkStruct_020ea1a0::UnkStruct_020ea1a0() : mUnk_00(0), mUnk_24(0), mUnk_28(0), mUnk_2c(0), mUnk_9d4(0) {}
+FieldCompanionManage::FieldCompanionManage()
+    : mLeader(0), mMaxFollowers(0), mFollowerCount(0), mUnk_2c(0), mPartnerState(0) {}
 
-UnkStruct_020ea1a0::~UnkStruct_020ea1a0() {
-    func_ov002_020ea354();
+FieldCompanionManage::~FieldCompanionManage() {
+    ReleaseStates();
 }
 
-void UnkStruct_020ea1a0::func_ov002_020ea29c(CFieldPlayer *a1, CFieldCompanionState *a2) {
+void FieldCompanionManage::Init(CFieldPlayer *a1, CFieldCompanionState *a2) {
     CFieldCompanionState *v1;
     CFieldCompanionState *v2;
     CFieldCompanionState *v3;
     CFieldCompanionState *v4;
 
-    mUnk_00 = a1;
-    mUnk_24 = 8;
-    MI_CpuFill8(mUnk_04, 0, 0x20);
+    mLeader = a1;
+    mMaxFollowers = 8;
+    MI_CpuFill8(mFollowers, 0, 0x20);
     if (!a2) {
-        mUnk_9d4 = &mUnk_9d8;
+        mPartnerState = &mOwnPartnerState;
     } else {
-        mUnk_9d4 = a2;
+        mPartnerState = a2;
     }
-    v1 = mUnk_9d4;
+    v1 = mPartnerState;
     v1->func_v0();
-    mUnk_9d4->mUnk_14.mUnk_10c = a1;
-    mUnk_9d4->mUnk_14.mUnk_108 = a1;
-    mUnk_9d4->mUnk_10 = 0x8000;
-    v2 = mUnk_9d4;
+    mPartnerState->mUnk_14.mUnk_10c = a1;
+    mPartnerState->mUnk_14.mUnk_108 = a1;
+    mPartnerState->mUnk_10 = 0x8000;
+    v2 = mPartnerState;
     v2->mUnk_08 = -0x14000;
     v2->mUnk_0c = -0x10000;
-    v3 = mUnk_9d4;
+    v3 = mPartnerState;
     v3->mUnk_14.mUnk_110.mX = 0x14000;
     v3->mUnk_14.mUnk_110.mY = -0x6000;
-    v4 = mUnk_9d4;
+    v4 = mPartnerState;
     v4->mUnk_130 = v4->mUnk_130 | 4;
-    mUnk_28 = 0;
+    mFollowerCount = 0;
     mUnk_2c = 0;
 }
 
-void UnkStruct_020ea1a0::func_ov002_020ea354() {
+void FieldCompanionManage::ReleaseStates() {
     CFieldPokemonState *v1;
 
-    v1 = mUnk_9d4;
+    v1 = mPartnerState;
     if (v1) {
         v1->func_v2();
     }
-    func_ov002_020ea670();
+    ReleaseFollowers();
 }
 
-void UnkStruct_020ea1a0::func_ov002_020ea380(CFieldPokemon *a1) {
+void FieldCompanionManage::SetPartner(CFieldPokemon *a1) {
     if (!a1) {
         return;
     }
-    a1->mUnk_804 = mUnk_9d4;
-    a1->mUnk_824.mUnk_0c = 0x64;
+    a1->mState = mPartnerState;
+    a1->mTouchable.mUnk_0c = 0x64;
 }
 
-void UnkStruct_020ea1a0::func_ov002_020ea39c(CFieldPokemon *a) {
-    CFieldCompanionState *v1 = func_ov002_020ea6c4();
+void FieldCompanionManage::AddFollower(CFieldPokemon *a) {
+    CFieldCompanionState *v1 = AllocState();
     if (v1 == 0) {
         return;
     }
     v1->func_v0();
-    a->mUnk_804 = v1;
-    v1->mUnk_14.mUnk_10c = (CFieldActor *) (mUnk_28 < 2 ? mUnk_00 : (mUnk_04 + mUnk_28)[-2]);
-    v1->mUnk_14.mUnk_108 = (CFieldPlayer *) mUnk_00;
-    switch (mUnk_28) {
+    a->mState = v1;
+    v1->mUnk_14.mUnk_10c = (CFieldActor *) (mFollowerCount < 2 ? mLeader : (mFollowers + mFollowerCount)[-2]);
+    v1->mUnk_14.mUnk_108 = (CFieldPlayer *) mLeader;
+    switch (mFollowerCount) {
         case 0:
             v1->mUnk_08 = -0x14000;
             v1->mUnk_0c = -0x10000;
@@ -313,47 +314,47 @@ void UnkStruct_020ea1a0::func_ov002_020ea39c(CFieldPokemon *a) {
             v1->mUnk_0c = 0;
             break;
     }
-    mUnk_04[mUnk_28] = a;
-    mUnk_28++;
+    mFollowers[mFollowerCount] = a;
+    mFollowerCount++;
     Unk020031acB v2[8] = {Unk020031acB(0xa000, 0x18000),    Unk020031acB(0xa000, -0x24000),
                           Unk020031acB(-0x10000, 0x18000),  Unk020031acB(0x24000, 0x18000),
                           Unk020031acB(-0x1a000, -0x14000), Unk020031acB(0x2e000, -0x14000),
                           Unk020031acB(-0x20000, 0x4000),   Unk020031acB(0x34000, 0x4000)};
-    for (u32 i = 1; i < mUnk_28; i++) {
-        mUnk_04[i]->mUnk_804->mUnk_10 = 0x8000;
+    for (u32 i = 1; i < mFollowerCount; i++) {
+        mFollowers[i]->mState->mUnk_10 = 0x8000;
         v1->mUnk_14.mUnk_110.mX = v2[i].mX;
         v1->mUnk_14.mUnk_110.mY = v2[i].mY;
     }
     data_ov002_0212981c.mUnk_14 = 0;
 }
 
-static inline CFieldCompanionState *func_ov002_020ea54c_inline(CFieldPokemon *a0) {
-    return (CFieldCompanionState *) a0->mUnk_804;
+static inline CFieldCompanionState *RemoveFollower_inline(CFieldPokemon *a0) {
+    return (CFieldCompanionState *) a0->mState;
 }
 
-void UnkStruct_020ea1a0::func_ov002_020ea54c(CFieldPokemon *a1) {
+void FieldCompanionManage::RemoveFollower(CFieldPokemon *a1) {
     CFieldPokemon *s = a1;
     u32 i;
-    for (i = 0; i < mUnk_28; i++) {
-        if (mUnk_04[i] == a1) {
+    for (i = 0; i < mFollowerCount; i++) {
+        if (mFollowers[i] == a1) {
             break;
         }
     }
-    CFieldCompanionState *p = func_ov002_020ea54c_inline(s);
+    CFieldCompanionState *p = RemoveFollower_inline(s);
     if (p != 0) {
         p->func_v2();
-        s->mUnk_804 = 0;
+        s->mState = 0;
     }
     for (s32 j = 0; j < 8; j++) {
-        if (&mUnk_34[j] == p) {
-            func_ov002_020ea714(&mUnk_34[j]);
+        if (&mStates[j] == p) {
+            FreeState(&mStates[j]);
             break;
         }
     }
-    for (i++; i < mUnk_28; i++) {
+    for (i++; i < mFollowerCount; i++) {
         s32 k = i - 1;
-        mUnk_04[k] = mUnk_04[i];
-        CFieldCompanionState *q = (CFieldCompanionState *) mUnk_04[k]->mUnk_804;
+        mFollowers[k] = mFollowers[i];
+        CFieldCompanionState *q = (CFieldCompanionState *) mFollowers[k]->mState;
         if (k < 2) {
             if (k == 0) {
                 q->mUnk_08 = -0x14000;
@@ -362,25 +363,25 @@ void UnkStruct_020ea1a0::func_ov002_020ea54c(CFieldPokemon *a1) {
                 q->mUnk_08 = -0x24000;
                 q->mUnk_0c = 0x10000;
             }
-            q->mUnk_14.mUnk_10c = (CFieldActor *) mUnk_00;
+            q->mUnk_14.mUnk_10c = (CFieldActor *) mLeader;
         } else {
-            q->mUnk_14.mUnk_10c = mUnk_04[k - 2];
+            q->mUnk_14.mUnk_10c = mFollowers[k - 2];
         }
     }
-    (mUnk_04 + mUnk_28)[-1] = 0;
-    mUnk_28--;
+    (mFollowers + mFollowerCount)[-1] = 0;
+    mFollowerCount--;
 }
 
-void UnkStruct_020ea1a0::func_ov002_020ea670() {
+void FieldCompanionManage::ReleaseFollowers() {
     s32 v2;
     s32 v3;
     CFieldCompanionState *v4;
 
-    CFieldCompanionState *v1 = mUnk_34;
+    CFieldCompanionState *v1 = mStates;
     v2 = 1;
     v3 = 0;
     do {
-        if ((mUnk_30 & v2) != 0) {
+        if ((mUsedStateMask & v2) != 0) {
             v4 = v1;
             v4->func_v2();
         }
@@ -388,30 +389,30 @@ void UnkStruct_020ea1a0::func_ov002_020ea670() {
         v2 <<= 1;
         v1++;
     } while (v3 < 8);
-    mUnk_30 = 0;
-    mUnk_28 = 0;
+    mUsedStateMask = 0;
+    mFollowerCount = 0;
 }
 
-CFieldCompanionState *UnkStruct_020ea1a0::func_ov002_020ea6c4() {
+CFieldCompanionState *FieldCompanionManage::AllocState() {
     CFieldCompanionState *v1 = 0;
     s32 v2;
     s32 i;
     for (i = 0, v2 = 1; i < 8; i++, v2 <<= 1) {
-        if (!(mUnk_30 & v2)) {
-            v1 = &mUnk_34[i];
-            mUnk_30 |= v2;
+        if (!(mUsedStateMask & v2)) {
+            v1 = &mStates[i];
+            mUsedStateMask |= v2;
             break;
         }
     }
     return v1;
 }
 
-s32 UnkStruct_020ea1a0::func_ov002_020ea714(CFieldCompanionState *a1) {
+s32 FieldCompanionManage::FreeState(CFieldCompanionState *a1) {
     s32 v2;
 
-    v2 = a1 - mUnk_34;
+    v2 = a1 - mStates;
     if (v2 >= 0 && v2 < 8) {
-        mUnk_30 &= ~(1 << v2);
+        mUsedStateMask &= ~(1 << v2);
         return 1;
     }
     return 0;

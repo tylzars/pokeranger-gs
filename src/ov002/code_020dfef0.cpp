@@ -46,7 +46,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
         mActors[i] = NULL;
     }
     mState = 0;
-    context->mUnk_1f64 = 0xbacf;
+    context->mActiveFlags = 0xbacf;
     rideKind = gSignSceneData.GetSignIndex();
     rideScore = gSignSceneData.GetSignScore();
     mSeqArcIndex = -1;
@@ -98,10 +98,10 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
     }
     shadowScale = pokemonParam->mShadowScale << 0xc;
     mShadowScale = shadowScale / 0x40;
-    context->func_v11(-1)->mUnk_83c = rideKind;
-    gSaveData.GetSaveValue_inline()->mUnk_2e = rideKind;
-    context->func_v11(-1)->mUnk_844 = rideScore;
-    gSaveData.GetSaveValue_inline()->mUnk_30 = rideScore;
+    context->GetPlayer(-1)->mRideKind = rideKind;
+    gSaveData.GetSaveValue_inline()->mRideKind = rideKind;
+    context->GetPlayer(-1)->mRideScore = rideScore;
+    gSaveData.GetSaveValue_inline()->mRideScore = rideScore;
 }
 
 void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
@@ -134,29 +134,29 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
         case 0:
             gSoundManager.func_02021b98();
             gSoundManager.func_02021bd0(0);
-            context->func_v11(-1)->mHeightMotion.mBaseHeight = 0x80000;
-            context->func_v11(-1)->SetFacingAngle(0x4000);
-            hiddenPlayer = context->func_v11(-1);
+            context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x80000;
+            context->GetPlayer(-1)->SetFacingAngle(0x4000);
+            hiddenPlayer = context->GetPlayer(-1);
             hiddenPlayer->Disable();
             mState = 1;
             break;
         case 1:
-            if (mActorDataLoader.func_ov002_020f6258(&context->mUnk_1ea4, mPokemonFileId, 3, 5, 0, 0, 0, 0, 0, 0) !=
-                0) {
+            if (mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, mPokemonFileId, 3, 5, 0, 0, 0, 0, 0,
+                                                     0) != 0) {
                 mState = 2;
             }
             break;
         case 2:
             if (mActorDataLoader.func_ov002_020f62f8() != 0) {
-                mActorData[0] = mActorDataLoader.mUnk_24;
+                mActorData[0] = mActorDataLoader.mData;
                 mState = 3;
             }
             break;
         case 3:
             mActors[0] = gFieldEventActorManage.AddActor(NULL, 1);
-            player = context->func_v11(-1);
+            player = context->GetPlayer(-1);
             position = player->GetPosition();
-            playerForY = context->func_v11(-1);
+            playerForY = context->GetPlayer(-1);
             mActors[0]->SetPositionXY(position->mX, playerForY->GetPosition()->mY);
             mActors[0]->SetData(mActorData[0], NULL);
             shadowScale = mShadowScale;
@@ -169,21 +169,22 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 4;
             break;
         case 4:
-            if (mActorDataLoader.func_ov002_020f6258(&context->mUnk_1ea4, mSecondFileId, 1, 5, 0, 0, 0, 0, 0, 0) != 0) {
+            if (mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, mSecondFileId, 1, 5, 0, 0, 0, 0, 0,
+                                                     0) != 0) {
                 mState = 5;
             }
             break;
         case 5:
             if (mActorDataLoader.func_ov002_020f62f8() != 0) {
-                mActorData[1] = mActorDataLoader.mUnk_24;
+                mActorData[1] = mActorDataLoader.mData;
                 mState = 6;
             }
             break;
         case 6:
             mActors[1] = gFieldEventActorManage.AddActor(NULL, 1);
-            secondPlayer = context->func_v11(-1);
+            secondPlayer = context->GetPlayer(-1);
             secondPosition = secondPlayer->GetPosition();
-            secondPlayerForY = context->func_v11(-1);
+            secondPlayerForY = context->GetPlayer(-1);
             mActors[1]->SetPositionXY(secondPosition->mX, secondPlayerForY->GetPosition()->mY);
             mActors[1]->mHeightMotion.mBaseHeight = mSecondActorHeight << 0xc;
             mActors[1]->SetData(mActorData[1], NULL);
@@ -229,63 +230,63 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case 0xb:
-            shownPlayer = context->func_v11(-1);
+            shownPlayer = context->GetPlayer(-1);
             shownPlayer->Enable();
-            animatedPlayer = context->func_v11(-1);
+            animatedPlayer = context->GetPlayer(-1);
             animatedPlayer->func_v5(0x100, 0);
             mState = 0xc;
             break;
         case 0xc:
-            loweredPlayer = context->func_v11(-1);
+            loweredPlayer = context->GetPlayer(-1);
             height = loweredPlayer->mHeightMotion.mBaseHeight + loweredPlayer->mHeightMotion.mOffset;
-            context->func_v11(-1)->mHeightMotion.mBaseHeight = height - 0x4000;
+            context->GetPlayer(-1)->mHeightMotion.mBaseHeight = height - 0x4000;
             if (height - 0x4000 < 0x10000) {
                 mState = 0xf;
             }
             break;
         case 0xf:
-            context->func_v11(-1)->func_ov002_021010e4();
-            landedPlayer = context->func_v11(-1);
+            context->GetPlayer(-1)->func_ov002_021010e4();
+            landedPlayer = context->GetPlayer(-1);
             landedPlayer->func_v5(1, 1);
-            context->func_v11(-1)->mHeightMotion.mBaseHeight = 0;
-            context->func_v11(-1)->SetFacingAngle(0x2000);
-            context->mUnk_2184->SetButtonVariant(1);
+            context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
+            context->GetPlayer(-1)->SetFacingAngle(0x2000);
+            context->mPlayerGauge->SetButtonVariant(1);
             mState = 0x10;
             break;
         case 0x10:
             gFieldEventActorManage.func_v5(mActors[0]);
             gFieldEventActorManage.func_v5(mActors[1]);
-            context->mUnk_1ea4.DeleteAllData();
+            context->mStateDataManage.DeleteAllData();
             mState = 0x11;
             break;
         case 0x11:
-            context->func_v11(-1)->mUnk_828 = 1;
-            context->mUnk_1f18 = 1;
-            context->mUnk_1f1c = 0;
+            context->GetPlayer(-1)->mIsRiding = TRUE;
+            context->mNextStateId = 1;
+            context->mNextStateArg = 0;
             pokemonFileId = mPokemonFileId;
             switch (pokemonFileId) {
                 case 0x761:
-                    context->func_v11(-1)->func_ov002_020f7724(0xd, 0x18);
-                    context->func_v11(-1)->mUnk_7f8 = 0;
+                    context->GetPlayer(-1)->func_ov002_020f7724(0xd, 0x18);
+                    context->GetPlayer(-1)->mUnk_7f8 = 0;
                     break;
                 case 0x766:
-                    context->func_v11(-1)->func_ov002_020f7724(0xd, 0x18);
-                    context->func_v11(-1)->mUnk_7f8 = 0;
+                    context->GetPlayer(-1)->func_ov002_020f7724(0xd, 0x18);
+                    context->GetPlayer(-1)->mUnk_7f8 = 0;
                     break;
                 case 0x767:
-                    context->func_v11(-1)->func_ov002_020f7724(0xd, 0x18);
-                    context->func_v11(-1)->mUnk_7f8 = 0;
+                    context->GetPlayer(-1)->func_ov002_020f7724(0xd, 0x18);
+                    context->GetPlayer(-1)->mUnk_7f8 = 0;
                     break;
                 case 0x7a9:
                 default:
-                    (context->func_v11(-1))->func_ov002_020f7740();
-                    context->func_v11(-1)->mUnk_7f8 = 0;
+                    (context->GetPlayer(-1))->func_ov002_020f7740();
+                    context->GetPlayer(-1)->mUnk_7f8 = 0;
                     break;
             }
             break;
     }
-    context->mUnk_b0.mUnk_14 = context->func_v11(-1);
-    context->mUnk_b0.mUnk_34 = 0;
+    context->mCamera.mTargetActor = context->GetPlayer(-1);
+    context->mCamera.mMoveFrameCount = 0;
 }
 
 void CFieldRidePokemonState::Leave(CFieldContext *context) {}

@@ -116,7 +116,7 @@ void InsertPlayerNameText(struct TextPrinter *printer) {
     printer->mText++;
     printer->mText++;
     printer->mReturnText = printer->mText;
-    printer->mText = (u8 *) GetSaveValue_inline7()->mUnk_04;
+    printer->mText = (u8 *) GetSaveValue_inline7()->mPlayerName;
     printer->mIsInserting = TRUE;
 }
 

@@ -393,9 +393,9 @@ void CDemoLargeBmpMap::func_ov028_020d6460(s32 a1, s32 a2) {
         return;
     }
     gBinaryFileLoadManage->Load(&mUnk_0c, 0x2000001, 0, 0);
-    DC_StoreRange(mUnk_0c.mUnk_0c, mUnk_0c.mUnk_04);
+    DC_StoreRange(mUnk_0c.mData, mUnk_0c.mDataSize);
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt((const u8 *) mUnk_0c.mUnk_0c + 0x10, mUnk_e1e4, mUnk_e1ec);
+    GX_LoadTexPltt((const u8 *) mUnk_0c.mData + 0x10, mUnk_e1e4, mUnk_e1ec);
     GX_EndLoadTexPltt();
     mUnk_0c.Unload();
 }

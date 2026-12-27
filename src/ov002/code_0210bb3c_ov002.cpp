@@ -49,15 +49,15 @@ void CCommuFieldState::Proc(CFieldContext *param_1, s32 a2) {
     if (v2) {
         return;
     }
-    a1->mUnk_1f64 = 0xffefcfff;
+    a1->mActiveFlags = 0xffefcfff;
     v3 = mPlayerControl;
     if (v3) {
         v3->func_v9(a1);
     }
-    a1->mUnk_b0.mUnk_14 = a1->func_v11(-1);
-    a1->mUnk_b0.mUnk_34 = 0;
+    a1->mCamera.mTargetActor = a1->GetPlayer(-1);
+    a1->mCamera.mMoveFrameCount = 0;
     a1->func_ov002_021100d8(a2);
-    CPlayerGauge *v4 = a1->mUnk_2184;
+    CPlayerGauge *v4 = a1->mPlayerGauge;
     s32 v5 = v4->mState;
     if (v5 == PLAYER_GAUGE_STATE_SHOWN) {
         return;
@@ -85,7 +85,7 @@ void CCommuFieldState::Leave(CFieldContext *param_1) {
     CFieldPlayer *v1;
 
     this->CFieldNormalStateBase::Leave(param_1);
-    v1 = param_1->func_v11(-1);
+    v1 = param_1->GetPlayer(-1);
     v1->func_v35();
 }
 

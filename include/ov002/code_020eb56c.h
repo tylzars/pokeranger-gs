@@ -13,7 +13,7 @@ class CActorEffect;
 class CCommuDataManager;
 class CFieldContext;
 class CFieldTargetObject;
-struct UnkStruct_020d3894;
+struct FieldCamera;
 
 class IFieldCollisionListener {
 public:
@@ -96,7 +96,7 @@ public:
     /* 7bc */ u16 mUnk_7bc;
     /* 7be */ u8 mUnk_7be;
     /* 7bf */ u8 mUnk_7bf;
-    /* 7c0 */ struct UnkStruct_020d3894 *mUnk_7c0;
+    /* 7c0 */ struct FieldCamera *mUnk_7c0;
     /* 7c4 */ s32 mUnk_7c4;
     /* 7c8 */ s32 mUnk_7c8;
     /* 7cc */ struct Vec2 mUnk_7cc;
@@ -137,7 +137,7 @@ public:
     void func_ov002_020ed57c(class CCommuDataManager *a1);
     void func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
     void func_ov002_020ed750(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
-    void func_ov002_020ed7fc(struct UnkStruct_020d3894 *a1);
+    void func_ov002_020ed7fc(struct FieldCamera *a1);
     CFieldTargetObject *func_ov002_020ecf5c(s32 a1);
     CFieldTargetObject *func_ov002_020ed510(s32 a1);
 

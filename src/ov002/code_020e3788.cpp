@@ -62,8 +62,8 @@ void CFieldToEventSkyState::Enter(CFieldContext *context) {}
 void CFieldToEventSkyState::Leave(CFieldContext *context) {}
 
 void CFieldToEventSkyState::Proc(CFieldContext *context, s32 frameStep) {
-    if (context->mUnk_1f2c < 0) {
-        context->mUnk_1f2c = SCENE_ID_SKY_GAME;
+    if (context->mNextSceneId < 0) {
+        context->mNextSceneId = SCENE_ID_SKY_GAME;
     }
 }
 

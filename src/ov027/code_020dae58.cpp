@@ -1003,7 +1003,7 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 145:
         case 146:
         case 147:
-            gSaveData.GetSaveValue_inline()->mUnk_32 = a - 97;
+            gSaveData.GetSaveValue_inline()->mChapter = a - 97;
             func_v27(SCENE_ID_DOWNLOAD_MISSION_START);
             return;
         case 148:

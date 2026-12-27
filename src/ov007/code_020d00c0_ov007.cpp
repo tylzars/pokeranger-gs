@@ -791,7 +791,7 @@ void CSignScene::func_ov007_020d1ebc() {
             s32 a = 1;
             mUnk_5918 = 0x1370;
             mUnk_3558.StartLoadMenu(1, mUnk_5918, 0, 0x6000, 0, 1, 0);
-            u16 b = gSaveData.GetSaveValue_inline()->mUnk_32;
+            u16 b = gSaveData.GetSaveValue_inline()->mChapter;
             if (b == 0x21) {
                 mUnk_3558.SetButtonVisible(1, 0, 1);
                 mUnk_3558.SetButtonVisible(1, 1, 1);

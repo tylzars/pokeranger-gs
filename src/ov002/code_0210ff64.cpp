@@ -47,7 +47,7 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
     s32 v4;
     s32 v5;
 
-    v1 = this->func_v11(-1)->mUnk_848 != 0;
+    v1 = this->GetPlayer(-1)->mUnk_848 != 0;
     if (v1 != 0) {
         return v1;
     }
@@ -58,8 +58,8 @@ s32 CCommuContext::func_ov002_0210ff64(u16 a1, u16 a2, s32 a3) {
     mUnk_238c = a1;
     mUnk_2390 = a2;
     mUnk_2394 = a3;
-    mUnk_1f18 = 3;
-    mUnk_1f1c = 0;
+    mNextStateId = 3;
+    mNextStateArg = 0;
     v3 = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_68;
     v4 = 0;
     if (a3 != 0) {
@@ -152,7 +152,7 @@ static inline BOOL func_ov002_021100d8_inline4(s32 a) {
     return a == 0;
 }
 
-void CCommuContext::func_v35(s32 a1) {}
+void CCommuContext::ShowNormalUpperScreen(s32 a1) {}
 
 // non-matching: regs, order
 void CCommuContext::func_ov002_021100d8(s32 a1) {
@@ -162,7 +162,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
     s32 c = b->GetAid();
     ActorIterator d;
     d.Init(j);
-    CFieldPlayer *e = func_v11(-1);
+    CFieldPlayer *e = GetPlayer(-1);
     BOOL f = FALSE;
     BOOL g = FALSE;
 
@@ -258,7 +258,7 @@ s32 CCommuContext::func_ov002_0211050c(struct Vec2 a1, s32 a2, s32 a3) {
     return 1;
 }
 
-Unk0203f4a8 *CCommuContext::func_v31() {
+Unk0203f4a8 *CCommuContext::GetMapParams() {
     return (Unk0203f4a8 *) mUnk_23b0;
 }
 
@@ -355,9 +355,9 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                         }
                         case 3: {
                             if (e != 3) {
-                                CFieldContext *context = data_ov002_021260e0;
+                                CFieldContext *context = gFieldContext;
                                 gSoundManager.StartSeqArcWithVolume(
-                                    29, context->func_ov002_020d8a9c(d->GetPosition(), 48, 96, 0x260));
+                                    29, context->ComputeDistanceVolume(d->GetPosition(), 48, 96, 0x260));
                             }
                             Vec2 h;
                             func_ov002_02110668_inline(h, i);

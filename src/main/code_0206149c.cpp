@@ -103,12 +103,12 @@ s32 gSkyToFieldIndex;
 #include "main/scene_ids.h"
 s32 CSkyToFieldScene::func_v2() {
     const struct SkyToFieldEntry *entry = &gSkyToFieldTable[*&gSkyToFieldIndex];
-    gSaveData.GetSaveValue_inline()->mUnk_2c = entry->mMapId;
+    gSaveData.GetSaveValue_inline()->mMapId = entry->mMapId;
     Vec2 position;
     position.mX = entry->mX << 0xc;
     position.mY = entry->mY << 0xc;
-    gSaveData.GetSaveValue_inline()->mUnk_24 = position;
-    gSaveData.GetSaveValue_inline()->mUnk_2f = 0;
+    gSaveData.GetSaveValue_inline()->mFieldPosition = position;
+    gSaveData.GetSaveValue_inline()->mFacingAngle = 0;
     if (entry->mScriptFunction != NULL) {
         gSaveData.SetNextScriptFunction((char *) entry->mScriptFunction, 1);
     } else {

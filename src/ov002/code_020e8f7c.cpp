@@ -70,7 +70,7 @@ void Unkov002_020e8ef8::func_ov002_020e8f80(CFieldPokemon *a1) {
         return;
     }
     v1->func_v0();
-    a1->mUnk_804 = v1;
+    a1->mState = v1;
 }
 
 CFieldEnemyPokemonState *Unkov002_020e8ef8::func_ov002_020e8fa8() {
@@ -107,8 +107,8 @@ void CFieldEnemyPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     s32 v1;
     s32 v2;
 
-    v1 = a1->mUnk_1f14;
-    if (v1 != 1 || (v2 = a1->mUnk_1f18) != 0) {
+    v1 = a1->mStateId;
+    if (v1 != 1 || (v2 = a1->mNextStateId) != 0) {
         return;
     }
     if (!a2->mEnabled) {
@@ -117,15 +117,15 @@ void CFieldEnemyPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     if (a2->func_v38() == 0) {
         return;
     }
-    a1->func_ov002_020da430();
-    gSaveData.SetSceneArg(0, (s16) a2->mUnk_85c);
+    a1->ClearActorOutlines();
+    gSaveData.SetSceneArg(0, (s16) a2->mPokemonId);
     gSaveData.SetSceneArg(1, 0);
-    a1->mUnk_1f48->mUnk_18 = 1;
-    a1->mUnk_1f48->func_ov002_021068a8(3, 1, 1, 0);
-    gSaveData.SetBrowserState((gPokeParamTable.GetEntry(a2->mUnk_85c))->mBrowserNumber, 1, 0);
+    a1->mUpper->mUsesFade = TRUE;
+    a1->mUpper->ChangeScreen(3, 1, 1, 0);
+    gSaveData.SetBrowserState((gPokeParamTable.GetEntry(a2->mPokemonId))->mBrowserNumber, 1, 0);
     a2->func_ov002_020f7764(0x21f, 0xb4);
     gSoundManager.StartSeqArc(4);
-    data_ov002_021298b0.func_ov002_020ecc30(&a2->mUnk_824);
+    data_ov002_021298b0.func_ov002_020ecc30(&a2->mTouchable);
 }
 
 s32 CFieldPokemon::func_v38() {
@@ -133,14 +133,14 @@ s32 CFieldPokemon::func_v38() {
 }
 
 void CFieldEnemyPokemonState::func_v4(CFieldContext *a1, CFieldPokemon *a2) {
-    if (data_ov002_021298b0.mUnk_14 != &a2->mUnk_824) {
+    if (data_ov002_021298b0.mUnk_14 != &a2->mTouchable) {
         return;
     }
     data_ov002_021298b0.func_ov002_020ecc30(0);
 }
 
 void CFieldEnemyPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {
-    if (data_ov002_021298b0.mUnk_14 != &a2->mUnk_824) {
+    if (data_ov002_021298b0.mUnk_14 != &a2->mTouchable) {
         return;
     }
     data_ov002_021298b0.func_ov002_020ecc30(0);

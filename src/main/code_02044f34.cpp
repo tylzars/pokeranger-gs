@@ -109,7 +109,7 @@ void CCommuScene::LoadResource() {
     gCommuDataManager->Reset();
     gCommuData.mMoveFrameCount = 1;
     gCommuData.mIsDisconnected = FALSE;
-    SetOwnName(gCommuDataManager, (s8 *) GetSaveValue_inline7()->mUnk_04);
+    SetOwnName(gCommuDataManager, (s8 *) GetSaveValue_inline7()->mPlayerName);
     heap = GetCurrentHeap();
     SetCurrentHeap(1);
     gCommuAreaChoiceTable.Load(0x24e6);
@@ -323,7 +323,7 @@ void CCommuScene::ResetCommuData() {
     gCommuDataManager->Reset();
     gCommuData.mMoveFrameCount = 1;
     gCommuData.mIsDisconnected = FALSE;
-    SetOwnName(gCommuDataManager, (s8 *) GetSaveValue_inline7()->mUnk_04);
+    SetOwnName(gCommuDataManager, (s8 *) GetSaveValue_inline7()->mPlayerName);
 }
 
 s32 CCommuScene::SetSysMode(s32 sysMode) {
@@ -943,11 +943,11 @@ void CCommuScene::SetOwnPlayerRecord() {
 
     player = &gCommuData.mPlayers[(aid = gCommuDataManager->GetAid())];
     player->mPokemonId = gSaveData.GetMultiPartnerPokemonId();
-    gCommuData.mUnk_10a0[aid].mUnk_00 = *(u16 *) &((struct Unk020bd320A *) ((saveWords = (s32 *) gSaveData.mBlock) +
-                                                                            (saveIndex = gSaveData.mWordOffset)))
-                                             ->mUnk_18d0[gSaveData.GetMultiPartnerIndex()];
-    gCommuData.mUnk_10a0[aid].mUnk_02 = ((struct Unk020bd320A *) (saveWords + saveIndex))->mUnk_1af8 ^
-                                        ((struct Unk020bd320A *) (saveWords + saveIndex))->mUnk_1db8;
+    gCommuData.mUnk_10a0[aid].mUnk_00 =
+        *(u16 *) &((struct SaveBlock *) ((saveWords = (s32 *) gSaveData.mBlock) + (saveIndex = gSaveData.mWordOffset)))
+             ->mMultiPartners[gSaveData.GetMultiPartnerIndex()];
+    gCommuData.mUnk_10a0[aid].mUnk_02 = ((struct SaveBlock *) (saveWords + saveIndex))->mMultiPlayLevel ^
+                                        ((struct SaveBlock *) (saveWords + saveIndex))->mMultiPlayLevelKey;
     player->mPlayerSex = (u32) (saveWords[saveIndex] << 0x1f) >> 0x1f;
 }
 

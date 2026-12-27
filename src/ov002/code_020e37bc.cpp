@@ -64,15 +64,15 @@ void CFieldChapterJumpState::Proc(CFieldContext *context, s32 frameStep) {
 
     gBinaryFileLoadManage->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(FALSE, "FieldChapterJumpState.cpp", 0x21, __FUNCTION__);
-    chapter = gSaveData.GetSaveValue_inline()->mUnk_32;
+    chapter = gSaveData.GetSaveValue_inline()->mChapter;
     chapterStart = gChapterStartTable.GetEntry(chapter);
     gSaveData.ClearChapterValues();
-    context->func_ov002_020d832c(chapter);
+    context->JumpToChapterStart(chapter);
     gBinaryFileLoadManage->SetAsync(TRUE, "FieldChapterJumpState.cpp", 0x2e, __FUNCTION__);
     OS_SPrintf(scriptName, "c%03d_start", chapterStart->mStartNo);
-    context->func_ov002_020d8568(scriptName, 1, 0);
-    context->mUnk_1f18 = 7;
-    context->mUnk_1f1c = 0;
+    context->SetScriptFunction(scriptName, 1, 0);
+    context->mNextStateId = 7;
+    context->mNextStateArg = 0;
 }
 
 void CFieldChapterJumpState::Leave(CFieldContext *context) {}

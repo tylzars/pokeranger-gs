@@ -73,11 +73,11 @@
 
 extern "C" void _ZN16MultiQuestResultC1Ev(void *self);
 
-s32 func_ov002_020d1b80(s32 a0) {
-    if (a0 != 0) {
-        ((s32(*)(...)) a0)();
+s32 RunAndInvert(s32 func) {
+    if (func != 0) {
+        ((s32(*)(...)) func)();
     }
-    return ~a0;
+    return ~func;
 }
 
 CFieldScene::CFieldScene() : mUnk_18(0) {}
@@ -114,66 +114,66 @@ static inline BOOL func_ov002_020d1cec_inline6(s32 a) {
 }
 
 inline void CFieldScene::func_ov002_020d1cec_inline(s32 a) {
-    mUnk_10 = (CFieldState *) mUnk_14->func_v14(a);
-    mUnk_14->mUnk_1f14 = a;
+    mUnk_10 = (CFieldState *) mUnk_14->GetState(a);
+    mUnk_14->mStateId = a;
 }
 
 void CFieldScene::LoadResource() {
-    s32 a = 0xdeff4d;
+    s32 checkSum = 0xdeff4d;
     FS_LoadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
-    a += (~(u32) func_ov002_020d3758 ==
-          func_ov000_020d0460((void (*)(void)) func_ov002_020d1b80, func_ov002_020d3758, 0)) *
-         0x3a1;
+    checkSum += (~(u32) SetCaptureToFieldPCreator ==
+                 func_ov000_020d0460((void (*)(void)) RunAndInvert, SetCaptureToFieldPCreator, 0)) *
+                0x3a1;
     gBinaryFileLoadManage->SetAsync(0, "FieldScene.cpp", 233, __FUNCTION__);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x100010a);
-    a -= (~(u32) func_ov002_020d3778 ==
-          func_ov000_020d0514((void (*)(void)) func_ov002_020d1b80, (void (*)(void)) func_ov002_020d3778, 0)) *
-         0x40d9a;
+    checkSum -= (~(u32) RestoreSceneCreator ==
+                 func_ov000_020d0514((void (*)(void)) RunAndInvert, (void (*)(void)) RestoreSceneCreator, 0)) *
+                0x40d9a;
     gMessageFiles.FindOrLoad(0x10000e4);
     gMessageFiles.FindOrLoad(0x1000106);
-    a += (~(u32) func_ov002_020d3758 ==
-          func_ov000_020d0550((void (*)(void)) func_ov002_020d1b80, func_ov002_020d3758, 0)) *
-         0xf43;
+    checkSum += (~(u32) SetCaptureToFieldPCreator ==
+                 func_ov000_020d0550((void (*)(void)) RunAndInvert, SetCaptureToFieldPCreator, 0)) *
+                0xf43;
     gMessageFiles.FindOrLoad(0x1000109);
     gMessageFiles.FindOrLoad(0x100003d);
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
     gBrowserTable.NopBrowserTable();
     gBrowserTable.Load(0x9b5);
-    s32 b = gSaveData.GetSaveValue_inline()->mUnk_2c;
-    Unk0203f478 *c = gFieldMapDataManage.GetRow(b);
-    CFieldContext *d;
-    if (func_ov002_020d1cec_inline6(a)) {
-        d = new CFieldContext();
+    s32 mapId = gSaveData.GetSaveValue_inline()->mMapId;
+    Unk0203f478 *mapRow = gFieldMapDataManage.GetRow(mapId);
+    CFieldContext *context;
+    if (func_ov002_020d1cec_inline6(checkSum)) {
+        context = new CFieldContext();
     } else {
-        d = new CFieldContextP();
+        context = new CFieldContextP();
     }
-    d->func_ov002_020d3f9c();
-    mUnk_14 = data_ov002_021260e0;
+    context->SetFieldContext();
+    mUnk_14 = gFieldContext;
 
-    SaveData *e = &gSaveData;
-    char f[32];
-    e->GetNextScriptFunction(f);
-    BOOL g = FALSE;
-    Unk020bd320A *u = e->GetSaveValue_inline();
-    BOOL h = u->mUnk_00_2;
-    if (u->func_ov002_020d1cec_inline4() == 0 && !e->mIsGameOverSkipped) {
-        if (c->mUnk_05 == 1 || (u->mUnk_2e == 2 && u->mUnk_00_7)) {
-            STD_CopyLStringZeroFill((u8 *) f, (s8 *) "sGameOverSea", 32);
+    SaveData *saveData = &gSaveData;
+    char scriptName[32];
+    saveData->GetNextScriptFunction(scriptName);
+    BOOL isGameOver = FALSE;
+    SaveBlock *saveBlock = saveData->GetSaveValue_inline();
+    BOOL isScriptArg = saveBlock->mUnk_00_2;
+    if (saveBlock->func_ov002_020d1cec_inline4() == 0 && !saveData->mIsGameOverSkipped) {
+        if (mapRow->mUnk_05 == 1 || (saveBlock->mRideKind == 2 && saveBlock->mUnk_00_7)) {
+            STD_CopyLStringZeroFill((u8 *) scriptName, (s8 *) "sGameOverSea", 32);
         } else {
-            STD_CopyLStringZeroFill((u8 *) f, (s8 *) "sGameOver", 32);
-            gSaveData.GetSaveValue_inline()->mUnk_2e = -1;
+            STD_CopyLStringZeroFill((u8 *) scriptName, (s8 *) "sGameOver", 32);
+            gSaveData.GetSaveValue_inline()->mRideKind = -1;
         }
-        h = TRUE;
-        mUnk_14->mUnk_22ac = 1;
-        g = TRUE;
+        isScriptArg = TRUE;
+        mUnk_14->mIsGameOver = TRUE;
+        isGameOver = TRUE;
     }
-    e->mIsGameOverSkipped = FALSE;
-    BOOL i = FALSE;
-    if (f[0] != 0) {
-        mUnk_14->func_ov002_020d8568(f, h, 0);
+    saveData->mIsGameOverSkipped = FALSE;
+    BOOL isRideAfterSign = FALSE;
+    if (scriptName[0] != 0) {
+        mUnk_14->SetScriptFunction(scriptName, isScriptArg, 0);
         func_ov002_020d1cec_inline(7);
-        e->ClearNextScriptFunction();
+        saveData->ClearNextScriptFunction();
     } else if (mPrevSceneId == SCENE_ID_SIGN) {
         s32 v;
         switch (gSignSceneData.GetSignIndex()) {
@@ -181,12 +181,12 @@ void CFieldScene::LoadResource() {
             case 1:
             case 2:
                 func_ov002_020d1cec_inline(5);
-                i = TRUE;
+                isRideAfterSign = TRUE;
                 break;
             case 3:
                 v = gSignSceneData.GetSignScore();
-                gSaveData.GetSaveValue_inline()->mUnk_30 = v;
-                mUnk_14->func_ov002_020d8568("sRideRatys", FALSE, 0);
+                gSaveData.GetSaveValue_inline()->mRideScore = v;
+                mUnk_14->SetScriptFunction("sRideRatys", FALSE, 0);
                 func_ov002_020d1cec_inline(7);
                 break;
             case 24:
@@ -197,16 +197,16 @@ void CFieldScene::LoadResource() {
                     char j[32];
                     v = gSignSceneData.GetSignIndex() - 10;
                     OS_SPrintf(j, "sSecSign%02d", v);
-                    mUnk_14->func_ov002_020d8568(j, FALSE, 0);
+                    mUnk_14->SetScriptFunction(j, FALSE, 0);
                     func_ov002_020d1cec_inline(7);
                 } else if (gSignSceneData.GetSignIndex() >= 5) {
                     char k[32];
                     v = gSignSceneData.GetSignIndex() - 5;
                     OS_SPrintf(k, "sLegSign%02d", v);
-                    mUnk_14->func_ov002_020d8568(k, FALSE, 0);
+                    mUnk_14->SetScriptFunction(k, FALSE, 0);
                     func_ov002_020d1cec_inline(7);
                 } else {
-                    mUnk_14->func_ov002_020d8568("sRetNoSign", FALSE, 0);
+                    mUnk_14->SetScriptFunction("sRetNoSign", FALSE, 0);
                     func_ov002_020d1cec_inline(7);
                 }
                 break;
@@ -215,99 +215,99 @@ void CFieldScene::LoadResource() {
         func_ov002_020d1cec_inline(1);
     }
 
-    if (!g) {
-        SoundManager *l = &gSoundManager;
-        if (l->HasSavedSeq()) {
-            l->LoadSavedSeqGroup();
-            l->StartSavedSeq(0);
-        } else if (l->func_02021c0c()) {
-            l->func_02021bd0(0);
-        } else if (l->HasStoredSeq()) {
-            l->LoadStoredSeqGroup();
-            l->StartStoredSeq(0);
+    if (!isGameOver) {
+        SoundManager *soundManager = &gSoundManager;
+        if (soundManager->HasSavedSeq()) {
+            soundManager->LoadSavedSeqGroup();
+            soundManager->StartSavedSeq(0);
+        } else if (soundManager->func_02021c0c()) {
+            soundManager->func_02021bd0(0);
+        } else if (soundManager->HasStoredSeq()) {
+            soundManager->LoadStoredSeqGroup();
+            soundManager->StartStoredSeq(0);
         } else if (!gSaveData.GetSaveValue(31)) {
-            l->RestoreMapSeqGroup();
-            l->StartMapSeq(0);
+            soundManager->RestoreMapSeqGroup();
+            soundManager->StartMapSeq(0);
         } else {
             gSaveData.SetSaveValue(31, 0);
         }
     }
 
-    Unk0203f4a8 *m = mUnk_14->func_v31();
-    MIi_CpuClearFast(0, m, sizeof(Unk0203f4a8));
-    gFieldMapDataManage.func_ov002_020d1cec_inline(b, m);
-    if (i) {
+    Unk0203f4a8 *params = mUnk_14->GetMapParams();
+    MIi_CpuClearFast(0, params, sizeof(Unk0203f4a8));
+    gFieldMapDataManage.func_ov002_020d1cec_inline(mapId, params);
+    if (isRideAfterSign) {
         switch (gSignSceneData.GetSignIndex()) {
             case 0:
-                m->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6ae : 0x6a3;
+                params->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6ae : 0x6a3;
                 break;
             case 1:
-                m->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6af : 0x6a4;
+                params->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6af : 0x6a4;
                 break;
             case 2:
-                m->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6b0 : 0x6a5;
+                params->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6b0 : 0x6a5;
                 break;
             default:
-                m->mUnk_a8 = -1;
+                params->mUnk_a8 = -1;
                 break;
         }
     } else {
-        switch (gSaveData.GetSaveValue_inline()->mUnk_2e) {
+        switch (gSaveData.GetSaveValue_inline()->mRideKind) {
             case 0:
-                m->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6ae : 0x6a3;
+                params->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6ae : 0x6a3;
                 break;
             case 1:
-                m->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6af : 0x6a4;
+                params->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6af : 0x6a4;
                 break;
             case 2:
-                m->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6b0 : 0x6a5;
+                params->mUnk_a8 = gSaveData.GetSaveValue_inline2() ? 0x6b0 : 0x6a5;
                 break;
             default:
-                m->mUnk_a8 = -1;
+                params->mUnk_a8 = -1;
                 break;
         }
     }
-    m->mUnk_00 = 1;
-    m->mUnk_08 = gSaveData.GetSaveValue_inline()->mUnk_24;
-    m->mUnk_5e = gSaveData.GetSaveValue_inline()->mUnk_2f << 8;
-    m->mUnk_48 = (m->mUnk_54 << 16) | 0x20000000;
-    m->mUnk_4c = (m->mUnk_54 << 16) | 0x30000000;
-    InitData(m, TRUE);
+    params->mUnk_00 = 1;
+    params->mUnk_08 = gSaveData.GetSaveValue_inline()->mFieldPosition;
+    params->mUnk_5e = gSaveData.GetSaveValue_inline()->mFacingAngle << 8;
+    params->mUnk_48 = (params->mUnk_54 << 16) | 0x20000000;
+    params->mUnk_4c = (params->mUnk_54 << 16) | 0x30000000;
+    InitData(params, TRUE);
 
-    CFieldWildPokemonManage *n;
-    CFieldActorManage *p;
+    CFieldWildPokemonManage *wildPokemons;
+    CFieldActorManage *targetObjects;
     u32 q;
-    CFieldActorManage *o;
-    n = mUnk_14->mUnk_1f38;
-    o = mUnk_14->mUnk_1f44;
-    p = mUnk_14->mUnk_1f3c;
-    if (e->mIsCaptureFailed) {
-        (mUnk_14->func_v11(-1))->func_v34(0, 0, 0, 0, 60, 16);
-        e->mIsCaptureFailed = FALSE;
+    CFieldActorManage *npcs;
+    wildPokemons = mUnk_14->mWildPokemonManage;
+    npcs = mUnk_14->mNpcManage;
+    targetObjects = mUnk_14->mTargetObjectManage;
+    if (saveData->mIsCaptureFailed) {
+        (mUnk_14->GetPlayer(-1))->func_v34(0, 0, 0, 0, 60, 16);
+        saveData->mIsCaptureFailed = FALSE;
     }
-    if (gSaveData.GetSaveValue_inline()->mUnk_00_3) {
-        mUnk_14->func_ov002_020d9f5c(mPrevSceneId == SCENE_ID_SKY_TO_FIELD);
+    if (gSaveData.GetSaveValue_inline()->mHasMapState) {
+        mUnk_14->RestoreTargetObjects(mPrevSceneId == SCENE_ID_SKY_TO_FIELD);
     }
-    if (!gSaveData.GetSaveValue_inline()->mUnk_00_3 || mPrevSceneId == SCENE_ID_SKY_TO_FIELD ||
-        mPrevSceneId == SCENE_ID_MULTI_PLAY_TO_FIELD || gSaveData.GetSaveValue_inline()->mUnk_00_11) {
-        e->ResetMapState();
-        mUnk_14->mUnk_2048.func_ov002_02105abc();
-        gSaveData.GetSaveValue_inline()->mUnk_00_3 = 1;
+    if (!gSaveData.GetSaveValue_inline()->mHasMapState || mPrevSceneId == SCENE_ID_SKY_TO_FIELD ||
+        mPrevSceneId == SCENE_ID_MULTI_PLAY_TO_FIELD || gSaveData.GetSaveValue_inline()->mNeedsMapReset) {
+        saveData->ResetMapState();
+        mUnk_14->mMapEventScript.RunEnter();
+        gSaveData.GetSaveValue_inline()->mHasMapState = 1;
         for (s32 q = 0; q < 4; q++) {
-            for (s32 r = 0; r < e->GetPartyCount(q); r++) {
-                u32 s = e->GetPartyObjectId(r, q);
-                if (((s >> 16) & 0xfff) == gSaveData.GetSaveValue_inline()->mUnk_2c) {
-                    gSaveData.GetSaveValue_inline()->mUnk_1ce8 |= 1 << (s & 0xffff);
+            for (s32 r = 0; r < saveData->GetPartyCount(q); r++) {
+                u32 s = saveData->GetPartyObjectId(r, q);
+                if (((s >> 16) & 0xfff) == gSaveData.GetSaveValue_inline()->mMapId) {
+                    gSaveData.GetSaveValue_inline()->mDisabledWildPokemonBits |= 1 << (s & 0xffff);
                 }
             }
         }
-        gSaveData.GetSaveValue_inline()->mUnk_00_11 = 0;
+        gSaveData.GetSaveValue_inline()->mNeedsMapReset = 0;
     } else {
-        mUnk_14->mUnk_2048.func_ov002_02105b14();
-        mUnk_14->func_ov002_020da68c();
-        for (q = 0; q < o->mActorCount; q++) {
-            CActor *r = o->GetActor(q);
-            if (r != 0) {
+        mUnk_14->mMapEventScript.RunReturn();
+        mUnk_14->RestoreWildPokemonStates();
+        for (q = 0; q < npcs->mActorCount; q++) {
+            CActor *r = npcs->GetActor(q);
+            if (r != NULL) {
                 if (gSaveData.GetSaveValue_inline()->func_ov002_020d1cec_inline(q)) {
                     r->Enable();
                 } else {
@@ -315,351 +315,351 @@ void CFieldScene::LoadResource() {
                 }
             }
         }
-        for (q = 0; q < p->mActorCount; q++) {
-            CActor *r = p->GetActor(q);
-            if (r != 0) {
-                r->SetPosition(e->GetStoredTargetObjectPosition(q));
+        for (q = 0; q < targetObjects->mActorCount; q++) {
+            CActor *r = targetObjects->GetActor(q);
+            if (r != NULL) {
+                r->SetPosition(saveData->GetStoredTargetObjectPosition(q));
             }
         }
     }
     for (s32 q = 0; q < 32; q++) {
         if (gSaveData.GetSaveValue_inline()->func_ov002_020d1cec_inline2(q)) {
-            CActor *r = n->GetActor(q);
-            if (r != 0) {
+            CActor *r = wildPokemons->GetActor(q);
+            if (r != NULL) {
                 r->Disable();
             }
         }
         if (gSaveData.GetSaveValue_inline()->func_ov002_020d1cec_inline3(q)) {
-            CActor *r = n->GetActor(q);
-            if (r != 0) {
+            CActor *r = wildPokemons->GetActor(q);
+            if (r != NULL) {
                 ((CFieldPokemon *) r)->func_ov002_020f9ff8();
             }
         }
     }
 
-    ScreenFaders *t = &gScreenFaders;
-    if (mUnk_14->mUnk_1f14 != 7 && mUnk_14->mUnk_1f14 != 20) {
-        t->StartFadeIn(0, 30, 0);
-        t->StartFadeIn(1, 30, 0);
+    ScreenFaders *faders = &gScreenFaders;
+    if (mUnk_14->mStateId != 7 && mUnk_14->mStateId != 20) {
+        faders->StartFadeIn(0, 30, 0);
+        faders->StartFadeIn(1, 30, 0);
     } else {
-        t->StartFadeOut(0, 0, 0);
-        t->StartFadeOut(1, 0, 0);
+        faders->StartFadeOut(0, 0, 0);
+        faders->StartFadeOut(1, 0, 0);
     }
-    mUnk_14->mUnk_21c0 = 0;
+    mUnk_14->mUpdateCount = 0;
 }
 
-Unk0203f4a8 *CFieldContext::func_v31() {
+Unk0203f4a8 *CFieldContext::GetMapParams() {
     return &mUnk_04;
 }
 
 static inline void func_ov002_020d31d4_inline_j(struct Vec2 a0) {
-    Unk020bd320A *p;
+    SaveBlock *p;
 
     p = gSaveData.GetSaveValue_inline();
-    p->mUnk_24.mX = a0.mX;
-    p->mUnk_24.mY = a0.mY;
+    p->mFieldPosition.mX = a0.mX;
+    p->mFieldPosition.mY = a0.mY;
 }
 
-void CFieldScene::InitData(Unk02113de0 *a1, s32 a2) {
-    Unk0203f4a8 *v1;
-    CFieldContext *v3;
+void CFieldScene::InitData(Unk02113de0 *mapParams, s32 initsMessage) {
+    Unk0203f4a8 *params;
+    CFieldContext *context;
 
     SetSyscallPage(3, data_ov002_02125860);
     SetSyscallPage(4, data_ov002_02125d3c);
     SetSyscallPage(6, data_ov002_02125e74);
     SetSyscallPage(0xa, data_ov002_02125fdc);
     SetSyscallPage(0x10, data_ov002_021260c0);
-    if (a2 != 0) {
+    if (initsMessage != 0) {
         gMessageWindow.Init(1, 0, 1);
     }
     gSoundManager.func_02021c8c();
-    v1 = (Unk0203f4a8 *) a1;
-    mUnk_14->func_v2(v1);
+    params = (Unk0203f4a8 *) mapParams;
+    mUnk_14->InitField(params);
     mUnk_10->Enter(mUnk_14);
-    v3 = mUnk_14;
-    v3->mUnk_1f18 = 0;
-    v3->mUnk_1f1c = 0;
-    v1->mUnk_59 = -1;
-    v1->mUnk_5a = mUnk_14->func_v11(-1)->GetPosition()->mX >> 0xc;
-    v1->mUnk_5c = mUnk_14->func_v11(-1)->GetPosition()->mY >> 0xc;
-    mUnk_14->func_v9(v1);
+    context = mUnk_14;
+    context->mNextStateId = 0;
+    context->mNextStateArg = 0;
+    params->mUnk_59 = -1;
+    params->mUnk_5a = mUnk_14->GetPlayer(-1)->GetPosition()->mX >> 0xc;
+    params->mUnk_5c = mUnk_14->GetPlayer(-1)->GetPosition()->mY >> 0xc;
+    mUnk_14->SetupMap(params);
     gBinaryFileLoadManage->SetAsync(1, "FieldScene.cpp", 0x2b5, __FUNCTION__);
 }
 
 void CFieldScene::ReleaseResource() {
-    CFieldState *v1;
+    CFieldState *state;
 
     gBinaryFileLoadManage->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(0, "FieldScene.cpp", 0x2c6, __FUNCTION__);
-    v1 = mUnk_10;
-    if (v1 != 0) {
-        v1->Leave(mUnk_14);
+    state = mUnk_10;
+    if (state != NULL) {
+        state->Leave(mUnk_14);
     }
-    mUnk_14->func_v3();
-    mUnk_14 = 0;
+    mUnk_14->ReleaseField();
+    mUnk_14 = NULL;
     NopRandom();
-    if (data_ov002_021260e0->mUnk_1f2c != SCENE_ID_BOSS_PRODUCE) {
+    if (gFieldContext->mNextSceneId != SCENE_ID_BOSS_PRODUCE) {
         gSoundManager.StopSeq(0x14);
     }
     gMessageWindow.ReleaseMessageWindow();
     gMessageFiles.UnloadAll();
-    func_ov002_020d3fac();
+    DeleteFieldContext();
     gGameSystem.mFlags.mUpdatesInput = 1;
     gBrowserTable.Unload();
 }
 
 s32 CFieldScene::func_v2() {
-    s32 r;
-    SaveData *d;
-    CFieldContext *v;
-    CActorManage *q;
-    CActor *e;
+    s32 nextSceneId;
+    SaveData *saveData;
+    CFieldContext *context;
+    CActorManage *targetObjects;
+    CActor *actor;
     s32 i;
-    s32 t;
-    u16 c;
+    s32 angle;
+    u16 mapId;
 
-    r = -2;
-    d = &gSaveData;
-    mUnk_14->mUnk_21c0++;
-    v = mUnk_14;
-    if (v->mUnk_21bc == 1 || !(v->mUnk_21c0 & 1)) {
-        func_ov002_020d31d4_inline_j(*v->func_v11(-1)->GetPosition());
-        t = mUnk_14->func_v11(-1)->mFacingAngle >> 8;
-        gSaveData.GetSaveValue_inline()->mUnk_2f = t;
-        c = mUnk_14->mUnk_1f30;
-        gSaveData.GetSaveValue_inline()->mUnk_2c = c;
+    nextSceneId = -2;
+    saveData = &gSaveData;
+    mUnk_14->mUpdateCount++;
+    context = mUnk_14;
+    if (context->mFramesPerUpdate == 1 || !(context->mUpdateCount & 1)) {
+        func_ov002_020d31d4_inline_j(*context->GetPlayer(-1)->GetPosition());
+        angle = mUnk_14->GetPlayer(-1)->mFacingAngle >> 8;
+        gSaveData.GetSaveValue_inline()->mFacingAngle = angle;
+        mapId = mUnk_14->mMapId;
+        gSaveData.GetSaveValue_inline()->mMapId = mapId;
         gMessageWindow.Update();
-        r = func_ov002_020d337c(mUnk_14, 0);
+        nextSceneId = UpdateContext(mUnk_14, NULL);
     } else {
         gGameSystem.mFlags.mUpdatesInput = 0;
     }
-    q = mUnk_14->mUnk_1f3c;
-    for (i = 0; i < q->mActorCount; i++) {
-        e = q->GetActor(i);
-        if (e) {
-            SetStoredTargetObjectPosition(d, i, e->GetPosition());
+    targetObjects = mUnk_14->mTargetObjectManage;
+    for (i = 0; i < targetObjects->mActorCount; i++) {
+        actor = targetObjects->GetActor(i);
+        if (actor) {
+            SetStoredTargetObjectPosition(saveData, i, actor->GetPosition());
         }
     }
-    if (r == SCENE_ID_COMMU_WIRELESS) {
+    if (nextSceneId == SCENE_ID_COMMU_WIRELESS) {
         _ZN16MultiQuestResultC1Ev(&gMultiQuestResult);
     }
-    if (r != -2) {
-        mUnk_14->func_ov002_020da5d4();
+    if (nextSceneId != -2) {
+        mUnk_14->SaveWildPokemonStates();
     }
-    return r;
+    return nextSceneId;
 }
 
 static inline void func_ov002_020d31d4_inline(struct Vec2 a0) {
-    Unk020bd320A *p;
+    SaveBlock *p;
 
     p = gSaveData.GetSaveValue_inline();
-    p->mUnk_24.mX = a0.mX;
-    p->mUnk_24.mY = a0.mY;
+    p->mFieldPosition.mX = a0.mX;
+    p->mFieldPosition.mY = a0.mY;
 }
 
-s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, CCommuDataManager *a2) {
-    s32 v2;
-    CFieldState *v3;
-    CFieldState *v4;
-    CFieldState *v5;
-    s32 v6;
-    CFieldState *v7;
-    CFieldState *v8;
-    CFieldState *v9;
-    s32 v10;
+s32 CFieldScene::UpdateContext(CFieldContext *context, CCommuDataManager *commuData) {
+    s32 nextSceneId;
+    CFieldState *actState;
+    CFieldState *procState;
+    CFieldState *afterState;
+    s32 stateId;
+    CFieldState *state;
+    CFieldState *nextState;
+    CFieldState *enteredState;
+    s32 sceneId;
 
-    s32 v1 = a1->mUnk_21bc;
-    v2 = -2;
-    a1->func_ov002_020d5d8c(0);
-    a1->mUnk_2334.mUnk_00_0 = 0;
-    a1->mUnk_2334.mUnk_00_1 = 0;
-    a1->mUnk_2334.mUnk_00_2 = 0;
-    a1->mUnk_2334.mUnk_00_3 = 0;
-    a1->mUnk_2334.mUnk_00_4 = 0;
+    s32 frames = context->mFramesPerUpdate;
+    nextSceneId = -2;
+    context->SetContactPokemon(NULL);
+    context->mTouchFlags.mStartsPartyAbsorb = 0;
+    context->mTouchFlags.mStartsMenu = 0;
+    context->mTouchFlags.mStartsGetoff = 0;
+    context->mTouchFlags.mStartsSign = 0;
+    context->mTouchFlags.mStartsCharge = 0;
 
-    a1->mUnk_2338 = 0;
-    a1->mUnk_2334.mUnk_00_5 = 0;
-    a1->mUnk_233c = 0;
-    a1->mUnk_2334.mUnk_00_6 = 0;
-    a1->mUnk_2340 = 0;
-    a1->mUnk_2334.mUnk_00_7 = 0;
-    a1->mUnk_2344 = 0;
-    v3 = mUnk_10;
-    if (v3) {
-        v3->UpdateBeforeProc(a1, v1);
+    context->mTouchedChargePokemon = 0;
+    context->mTouchFlags.mStartsTeleport = 0;
+    context->mTouchedTeleportPokemon = 0;
+    context->mTouchFlags.mStartsRide = 0;
+    context->mTouchedRideObjectId = 0;
+    context->mTouchFlags.mStartsTargetClear = 0;
+    context->mTouchedPokemon = NULL;
+    actState = mUnk_10;
+    if (actState) {
+        actState->UpdateBeforeProc(context, frames);
     }
-    a1->func_ov002_020d5170(v1);
-    v4 = mUnk_10;
-    if (v4) {
-        v4->Proc(a1, v1);
+    context->UpdateTouchManagers(frames);
+    procState = mUnk_10;
+    if (procState) {
+        procState->Proc(context, frames);
     }
-    a1->func_v4(v1, a2);
-    v5 = mUnk_10;
-    if (v5) {
-        v5->UpdateAfterField(a1, v1);
+    context->UpdateField(frames, commuData);
+    afterState = mUnk_10;
+    if (afterState) {
+        afterState->UpdateAfterField(context, frames);
     }
-    v6 = a1->mUnk_1f18;
-    if (v6 != 0) {
+    stateId = context->mNextStateId;
+    if (stateId != 0) {
         gGameSystem.mFlags.mUpdatesInput = 1;
-        a1->mUnk_21bc = 1;
-        a1->mUnk_21c0 = 0;
-        v7 = (CFieldState *) a1->func_v14(v6);
-        v8 = v7;
-        if (v8) {
-            v7 = mUnk_10;
-            if (v8 != v7) {
-                if (v7) {
-                    v7->Leave(a1);
+        context->mFramesPerUpdate = 1;
+        context->mUpdateCount = 0;
+        state = (CFieldState *) context->GetState(stateId);
+        nextState = state;
+        if (nextState) {
+            state = mUnk_10;
+            if (nextState != state) {
+                if (state) {
+                    state->Leave(context);
                 }
-                mUnk_10 = v8;
-                a1->mUnk_1f14 = v6;
-                v9 = mUnk_10;
-                if (v9) {
-                    v9->Enter(a1);
+                mUnk_10 = nextState;
+                context->mStateId = stateId;
+                enteredState = mUnk_10;
+                if (enteredState) {
+                    enteredState->Enter(context);
                 }
             }
         }
-        a1->mUnk_1f18 = 0;
-        a1->mUnk_1f1c = 0;
+        context->mNextStateId = 0;
+        context->mNextStateArg = 0;
         data_ov002_021298b0.func_ov002_020ec858();
         data_ov002_021298dc.func_ov002_020eccd4();
     }
-    v10 = a1->mUnk_1f2c;
-    if (v10 >= 0) {
-        v2 = v10;
+    sceneId = context->mNextSceneId;
+    if (sceneId >= 0) {
+        nextSceneId = sceneId;
     }
-    return v2;
+    return nextSceneId;
 }
 
 void CFieldScene::func_v3() {
-    CFieldContext *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    CFieldContext *context;
+    s32 frameCount;
+    s32 showsTime;
+    s32 time;
+    s32 timerStatus;
     CActorManage *v6 = &gTutorialManage;
 
     v6->func_v3();
-    v1 = mUnk_14;
-    if (v1->mUnk_21bc != 1) {
-        v2 = v1->mUnk_21c0;
-        if ((v2 & 1) == 0 && v2 != 0) {
+    context = mUnk_14;
+    if (context->mFramesPerUpdate != 1) {
+        frameCount = context->mUpdateCount;
+        if ((frameCount & 1) == 0 && frameCount != 0) {
             return;
         }
     }
-    func_ov002_020d3660();
+    DrawFieldGraphics();
     gMessageWindow.Draw();
-    v3 = 0;
-    v4 = gSaveData.mBlock->mUnk_1a8[gSaveData.mWordOffset];
-    v5 = gSaveData.GetScriptTimerStatus();
-    switch (v5) {
+    showsTime = 0;
+    time = gSaveData.mBlock->mUnk_1a8[gSaveData.mWordOffset];
+    timerStatus = gSaveData.GetScriptTimerStatus();
+    switch (timerStatus) {
         case SCRIPT_TIMER_COUNTING_DOWN:
         case SCRIPT_TIMER_COUNTDOWN_ENDED:
-            v4 += 0x3b;
-            v3 = 1;
+            time += 0x3b;
+            showsTime = 1;
             break;
         case SCRIPT_TIMER_COUNTING_UP:
         case SCRIPT_TIMER_COUNT_UP_ENDED:
-            v3 = 1;
+            showsTime = 1;
             break;
     }
-    if (v3 != 0) {
-        mUnk_14->mUnk_2184->mShowsTime = TRUE;
-        mUnk_14->mUnk_2184->SetTimeLeft(v4);
+    if (showsTime != 0) {
+        mUnk_14->mPlayerGauge->mShowsTime = TRUE;
+        mUnk_14->mPlayerGauge->SetTimeLeft(time);
         return;
     }
-    mUnk_14->mUnk_2184->mShowsTime = FALSE;
+    mUnk_14->mPlayerGauge->mShowsTime = FALSE;
 }
 
-void CFieldScene::func_ov002_020d3660() {
-    CRenderer *v1;
-    CFieldContext *v2;
-    CFieldState *v3;
+void CFieldScene::DrawFieldGraphics() {
+    CRenderer *renderer;
+    CFieldContext *context;
+    CFieldState *state;
 
-    v1 = &gRenderer;
-    v2 = mUnk_14;
+    renderer = &gRenderer;
+    context = mUnk_14;
     G3X_Reset();
-    v1->Reset();
-    v1->SetCamera(&v2->mUnk_b0.mUnk_00);
-    v2->mUnk_c50.AddDrawablesAt(&v2->mUnk_b0.mUnk_00.mPos);
-    v2->func_v5();
-    v3 = mUnk_10;
-    if (v3) {
-        v3->DrawState();
+    renderer->Reset();
+    renderer->SetCamera(&context->mCamera.mCamera);
+    context->mMap.AddDrawablesAt(&context->mCamera.mCamera.mPos);
+    context->DrawField();
+    state = mUnk_10;
+    if (state) {
+        state->DrawState();
     }
-    v1->SetupMatrices();
-    v1->Draw();
+    renderer->SetupMatrices();
+    renderer->Draw();
 }
 
 void CFieldScene::func_v4() {
-    mUnk_14->func_v6();
+    mUnk_14->UpdateAfterSwap();
 }
 
 void CFieldScene::func_v7(s32 a1) {
-    CFieldContext *v1;
+    CFieldContext *context;
 
     gMessageWindow.ArrangeText();
-    v1 = mUnk_14;
-    if (v1 == 0) {
+    context = mUnk_14;
+    if (context == NULL) {
         return;
     }
-    v1->func_v17();
+    context->UpdateFieldBeforeVBlank();
 }
 
 void CFieldScene::func_v6() {
-    CFieldContext *v1;
-    s32 v2;
+    CFieldContext *context;
+    s32 frameCount;
 
-    v1 = mUnk_14;
-    if (v1->mUnk_21bc != 1) {
-        v2 = v1->mUnk_21c0;
-        if ((v2 & 1) == 0 && v2 != 0) {
+    context = mUnk_14;
+    if (context->mFramesPerUpdate != 1) {
+        frameCount = context->mUpdateCount;
+        if ((frameCount & 1) == 0 && frameCount != 0) {
             return;
         }
     }
     reg_G3_SWAP_BUFFERS = 1;
 }
 
-void func_ov002_020d3758(void) {
+void SetCaptureToFieldPCreator(void) {
     SetSceneCreator(gGameSystem.mSceneManage, (CScene * (*) (s32)) CreateSceneWithCaptureToFieldP);
 }
 
-void func_ov002_020d3778(s32 a0, CScene *(*a1)(s32)) {
+void RestoreSceneCreator(s32 a0, CScene *(*a1)(s32)) {
     a1 = (CScene * (*) (s32))(data_020b4d94 ? *data_020b4d94 : 0);
     SetSceneCreator(gGameSystem.mSceneManage, a1);
 }
 
-void UnkStruct_020d3894::func_ov002_020d37a8() {
-    mUnk_14 = 0;
-    s32 b0[4] = {0, 0, 8388608, 8388608};
-    mUnk_4c.mUnk_00 = b0[0];
-    mUnk_4c.mUnk_04 = b0[1];
-    mUnk_4c.mUnk_08 = b0[2];
-    mUnk_4c.mUnk_0c = b0[3];
-    func_ov002_020d3bc8();
+void FieldCamera::Init() {
+    mTargetActor = NULL;
+    s32 bounds[4] = {0, 0, 8388608, 8388608};
+    mBounds.mUnk_00 = bounds[0];
+    mBounds.mUnk_04 = bounds[1];
+    mBounds.mUnk_08 = bounds[2];
+    mBounds.mUnk_0c = bounds[3];
+    ResetOffset();
 }
 
-void UnkStruct_020d3894::func_ov002_020d3800(const struct Vec2 &a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+void FieldCamera::MoveTo(const struct Vec2 &position, s32 frames) {
+    s32 centerY;
+    s32 diffY;
 
-    mUnk_14 = 0;
-    mUnk_30 = 0;
-    mUnk_34 = a2;
-    if (a2 == 0) {
-        func_ov002_020d3a54(a1);
-        mUnk_18.mX = a1.mX;
-        mUnk_18.mY = a1.mY;
+    mTargetActor = NULL;
+    mElapsedFrames = 0;
+    mMoveFrameCount = frames;
+    if (frames == 0) {
+        SetViewPosition(position);
+        mPosition.mX = position.mX;
+        mPosition.mY = position.mY;
         return;
     }
-    mUnk_20 = a1.mX;
-    mUnk_24 = a1.mY;
-    mUnk_18.mX = mUnk_70.mX;
-    v1 = mUnk_70.mY;
-    mUnk_18.mY = v1;
-    v2 = mUnk_24 - v1;
-    mUnk_28 = (mUnk_20 - mUnk_18.mX) / a2;
-    mUnk_2c = v2 / a2;
+    mGoalX = position.mX;
+    mGoalY = position.mY;
+    mPosition.mX = mCenter.mX;
+    centerY = mCenter.mY;
+    mPosition.mY = centerY;
+    diffY = mGoalY - centerY;
+    mMoveXPerFrame = (mGoalX - mPosition.mX) / frames;
+    mMoveYPerFrame = diffY / frames;
 }
 
 static inline void func_ov002_020d3894_approach(s32 *cur, s32 d, const s32 &t, const s32 &st) {
@@ -671,60 +671,60 @@ static inline void func_ov002_020d3894_approach(s32 *cur, s32 d, const s32 &t, c
         *cur = t;
     }
 }
-void UnkStruct_020d3894::func_ov002_020d3894(s32 a1) {
-    u32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    Vec2 *v7;
-    s32 v11;
-    u16 v12;
-    u16 v13;
-    s32 v14;
-    s32 v15;
+void FieldCamera::Update(s32 frames) {
+    u32 elapsed;
+    s32 angleStep;
+    s32 diffX;
+    s32 diffY;
+    Vec2 *targetPosition;
+    s32 framesLeft;
+    u16 angle;
+    u16 goalAngle;
+    s32 isDecreasing;
+    s32 angleDiff;
 
-    if (mUnk_14) {
-        Vec2 *q = &mUnk_40;
-        v3 = mUnk_38 - mUnk_40.mX;
-        v4 = mUnk_3c - mUnk_40.mY;
-        func_ov002_020d3894_approach(&q->mX, v3, mUnk_38, mUnk_48);
-        func_ov002_020d3894_approach(&q->mY, v4, mUnk_3c, mUnk_48);
-        v7 = mUnk_14->GetPosition();
-        s32 x = v7->mX + mUnk_40.mX;
-        s32 y = v7->mY + mUnk_40.mY;
-        mUnk_18.mX = x;
-        mUnk_18.mY = y;
-    } else if (mUnk_34 != 0) {
-        v1 = mUnk_30 + a1;
-        mUnk_30 = v1;
-        if (v1 >= mUnk_34) {
-            mUnk_34 = 0;
-            mUnk_18.mX = mUnk_20;
-            mUnk_18.mY = mUnk_24;
+    if (mTargetActor) {
+        Vec2 *offset = &mOffset;
+        diffX = mGoalOffsetX - mOffset.mX;
+        diffY = mGoalOffsetY - mOffset.mY;
+        func_ov002_020d3894_approach(&offset->mX, diffX, mGoalOffsetX, mOffsetSpeed);
+        func_ov002_020d3894_approach(&offset->mY, diffY, mGoalOffsetY, mOffsetSpeed);
+        targetPosition = mTargetActor->GetPosition();
+        s32 x = targetPosition->mX + mOffset.mX;
+        s32 y = targetPosition->mY + mOffset.mY;
+        mPosition.mX = x;
+        mPosition.mY = y;
+    } else if (mMoveFrameCount != 0) {
+        elapsed = mElapsedFrames + frames;
+        mElapsedFrames = elapsed;
+        if (elapsed >= mMoveFrameCount) {
+            mMoveFrameCount = 0;
+            mPosition.mX = mGoalX;
+            mPosition.mY = mGoalY;
         } else {
-            mUnk_18.mX = mUnk_28 * a1 + mUnk_18.mX;
-            mUnk_18.mY = mUnk_2c * a1 + mUnk_18.mY;
+            mPosition.mX = mMoveXPerFrame * frames + mPosition.mX;
+            mPosition.mY = mMoveYPerFrame * frames + mPosition.mY;
         }
     }
-    func_ov002_020d3a54(mUnk_18);
-    v11 = mUnk_6c;
-    if (v11 == 0) {
+    SetViewPosition(mPosition);
+    framesLeft = mRotationTimer;
+    if (framesLeft == 0) {
         return;
     }
-    v12 = mUnk_64;
-    v13 = mUnk_66;
-    v14 = mUnk_68;
-    if (v13 > v12) {
-        v15 = v14 != 0 ? v13 - 0x10000 - v12 : v13 - v12;
+    angle = mRotationAngle;
+    goalAngle = mGoalAngle;
+    isDecreasing = mIsAngleDecreasing;
+    if (goalAngle > angle) {
+        angleDiff = isDecreasing != 0 ? goalAngle - 0x10000 - angle : goalAngle - angle;
     } else {
-        v15 = v14 != 0 ? v13 - v12 : v13 + 0x10000 - v12;
+        angleDiff = isDecreasing != 0 ? goalAngle - angle : goalAngle + 0x10000 - angle;
     }
-    v2 = v15 / v11;
-    mUnk_6c--;
-    if (mUnk_6c != 0) {
-        mUnk_64 += (u16) v2;
+    angleStep = angleDiff / framesLeft;
+    mRotationTimer--;
+    if (mRotationTimer != 0) {
+        mRotationAngle += (u16) angleStep;
     } else {
-        mUnk_64 = mUnk_66;
+        mRotationAngle = mGoalAngle;
     }
-    mUnk_00.SetAngle(mUnk_64);
+    mCamera.SetAngle(mRotationAngle);
 }

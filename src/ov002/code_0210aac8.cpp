@@ -157,12 +157,12 @@ void CCommuField::ReleaseResource() {
         v1->Leave(mUnk_14);
     }
     v2 = mUnk_14;
-    v2->func_v3();
+    v2->ReleaseField();
     mUnk_14 = 0;
     NopRandom();
     gSoundManager.StopSeq(0x14);
     gMessageWindow.ReleaseMessageWindow();
-    func_ov002_020d3fac();
+    DeleteFieldContext();
     gGameSystem.mFlags.mUpdatesInput = 1;
 }
 
@@ -173,12 +173,12 @@ s32 data_ov002_0212c264;
 
 void CCommuField::LoadResource() {
     CFieldContext *d = new CCommuContext();
-    d->func_ov002_020d3f9c();
+    d->SetFieldContext();
     InitGraphics();
     mUnk_20 = gCommuDataManager;
-    mUnk_14 = data_ov002_021260e0;
+    mUnk_14 = gFieldContext;
     mUnk_10 = &data_ov002_0212c4f4;
-    mUnk_14->mUnk_1f14 = 1;
+    mUnk_14->mStateId = 1;
 
     Unk02113de0 b;
     MIi_CpuClearFast(0, &b, sizeof(b));
@@ -217,7 +217,7 @@ void CCommuField::LoadResource() {
     if ((data_ov002_0212c264 & 1) == 0) {
         data_ov002_0212c264 |= 1;
     }
-    b.mUnk_44 = ((CCommuContext *) data_ov002_021260e0)->func_ov002_0210ea5c(b.mUnk_54, data_ov002_0212c268, mUnk_20);
+    b.mUnk_44 = ((CCommuContext *) gFieldContext)->func_ov002_0210ea5c(b.mUnk_54, data_ov002_0212c268, mUnk_20);
     b.mUnk_40 = data_ov002_0212c268;
     b.mUnk_48 = q->mFirstActorIndex + 0x20000000;
     InitData(&b, 1);
@@ -225,7 +225,7 @@ void CCommuField::LoadResource() {
     struct CommuQuest *r = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
     gSoundManager.LoadSeqGroupTwin(r->mSeqGroup);
     gSoundManager.StartSeq(r->mSeqIndex, 0);
-    mUnk_1c = mUnk_14->func_v11(-1);
+    mUnk_1c = mUnk_14->GetPlayer(-1);
     gScreenFaders.StartFadeIn(0, 30, 1);
     gScreenFaders.StartFadeIn(1, 30, 1);
     DisableScreenFaders();
@@ -257,11 +257,11 @@ s32 CCommuField::func_v2() {
     }
     gMessageWindow.Update();
     EnableScreenFaders();
-    return func_ov002_020d337c(mUnk_14, mUnk_20);
+    return UpdateContext(mUnk_14, mUnk_20);
 }
 
 void CCommuField::func_v3() {
-    func_ov002_020d3660();
+    DrawFieldGraphics();
     gMessageWindow.Draw();
 }
 
@@ -272,7 +272,7 @@ void CCommuField::func_v4() {
 void CCommuField::func_v7(s32 a1) {
     CCommuField *a0 = this;
     a0->CFieldScene::func_v7(a1);
-    a0->mUnk_14->mUnk_21bc = a0->mUnk_20->mElapsedFrames;
+    a0->mUnk_14->mFramesPerUpdate = a0->mUnk_20->mElapsedFrames;
     a0->mUnk_20->mElapsedFrames = 0;
 }
 

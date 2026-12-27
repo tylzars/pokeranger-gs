@@ -22,8 +22,8 @@
 void CFieldTargetObjectRaikouJump::func_v3() {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
-    if (v1->func_v11(-1)->mUnk_83c == 0 && v1->mUnk_1f14 == 1) {
+    v1 = gFieldContext;
+    if (v1->GetPlayer(-1)->mRideKind == 0 && v1->mStateId == 1) {
         CFieldTargetObject::func_v3();
     }
 }
@@ -36,8 +36,8 @@ void CFieldTargetObjectRaikouJump::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 
 void CFieldTargetObjectSuikunJump::func_v3() {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
-    if (v1->func_v11(-1)->mUnk_83c == 2 && v1->mUnk_1f14 == 1) {
+    v1 = gFieldContext;
+    if (v1->GetPlayer(-1)->mRideKind == 2 && v1->mStateId == 1) {
         CFieldTargetObject::func_v3();
     }
 }

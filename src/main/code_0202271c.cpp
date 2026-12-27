@@ -1,7 +1,7 @@
 #include "ov002/code_020d6408_types.h"
 
 s32 CCsv2BinData::OnLoad() {
-    mHeader = (struct Csv2BinHeader *) mUnk_0c;
+    mHeader = (struct Csv2BinHeader *) mData;
     return 1;
 }
 

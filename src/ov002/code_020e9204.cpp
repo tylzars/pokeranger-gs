@@ -99,7 +99,7 @@ void CFieldCompanionState::func_v1(s32 a1, CFieldPokemon *a2) {
             s32 v7;
 
             v7 = a2->mAnimId;
-            v8 = a2->mUnk_838;
+            v8 = a2->mPokeParam;
 
             if (v7 != 0x80000 && (v8->mStartAnim < 0 || 8 << v8->mStartAnim != v7) &&
                 (v8->mMainAnim < 0 || 8 << v8->mMainAnim != v7) && (v8->mEndAnim < 0 || 8 << v8->mEndAnim != v7)) {
@@ -109,7 +109,7 @@ void CFieldCompanionState::func_v1(s32 a1, CFieldPokemon *a2) {
             Vec2 *v10 = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_108);
             s32 v11 = FX_Atan2Idx(v10->mY - v9->mY, v10->mX - v9->mX);
 
-            if (!a2->mUnk_860_3) {
+            if (!a2->mIsPartner) {
                 a2->SetFacingAngle(v11);
             }
             mUnk_130 |= 1;
@@ -151,7 +151,7 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
             mUnk_14.func_ov002_020ec2b4(v3);
             v13 = 0;
         }
-        v15 = data_ov002_021260e0->func_v11(-1)->mUnk_7f8;
+        v15 = gFieldContext->GetPlayer(-1)->mUnk_7f8;
         if (v15 == 0) {
             v15 = 0x1ccc;
         }
@@ -196,8 +196,8 @@ void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
         }
     }
     if (v2 > 0x1c000) {
-        v4 = data_ov002_021260e0;
-        v5 = v4->func_v11(-1)->mUnk_7f8;
+        v4 = gFieldContext;
+        v5 = v4->GetPlayer(-1)->mUnk_7f8;
         v6 = &spc;
         if (v5 == 0) {
             v5 = 0x1ccc;
@@ -265,11 +265,11 @@ void CFieldCompanionState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
         return;
     }
     v1 = a1;
-    v2 = v1->mUnk_1f14;
+    v2 = v1->mStateId;
     if (v2 == 1) {
-        v3 = v1->mUnk_1f18;
+        v3 = v1->mNextStateId;
         if (v3 == 0) {
-            v4 = a1->mUnk_22b8;
+            v4 = a1->mMapKind;
             switch (v4) {
                 case 1:
                     v5 = 1;
@@ -285,43 +285,43 @@ void CFieldCompanionState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
                     break;
             }
             if (v5 != 3) {
-                if (a1->func_v11(-1)->mUnk_7f4 != 0) {
-                    if (a1->func_v11(-1)->mUnk_7f4 == 1) {
+                if (a1->GetPlayer(-1)->mUnk_7f4 != 0) {
+                    if (a1->GetPlayer(-1)->mUnk_7f4 == 1) {
                         goto l57;
                     }
-                    if (a1->func_v11(-1)->mUnk_7f4 == 2) {
+                    if (a1->GetPlayer(-1)->mUnk_7f4 == 2) {
                         goto l57;
                     }
                 } else {
                 l57:;
-                    if (a1->func_v11(-1)->mUnk_83c >= 0) {
-                        if (a1->func_v11(-1)->mUnk_870 == 0) {
+                    if (a1->GetPlayer(-1)->mRideKind >= 0) {
+                        if (a1->GetPlayer(-1)->mUnk_870 == 0) {
                             goto l74;
                         }
                     } else {
                     l74:;
-                        v6 = a2->mUnk_838->mFieldMoveKind;
+                        v6 = a2->mPokeParam->mFieldMoveKind;
                         switch (v6) {
                             case 9:
                                 v7 = a1;
-                                *(s32 *) &v7->mUnk_2334 |= 0x10;
-                                v7->mUnk_2338 = (s32) a2;
+                                *(s32 *) &v7->mTouchFlags |= 0x10;
+                                v7->mTouchedChargePokemon = (s32) a2;
                                 break;
                             case 0xa:
                                 v8 = a1;
-                                *(s32 *) &v8->mUnk_2334 |= 0x20;
-                                v8->mUnk_233c = (s32) a2;
+                                *(s32 *) &v8->mTouchFlags |= 0x20;
+                                v8->mTouchedTeleportPokemon = (s32) a2;
                                 break;
                             case 0xb:
                                 v9 = a1;
                                 v10 = a2->mUnk_08;
-                                *(s32 *) &v9->mUnk_2334 |= 0x40;
-                                v9->mUnk_2340 = v10;
+                                *(s32 *) &v9->mTouchFlags |= 0x40;
+                                v9->mTouchedRideObjectId = v10;
                                 break;
                             default:
                                 v11 = a1;
-                                *(s32 *) &v11->mUnk_2334 |= 0x80;
-                                v11->mUnk_2344 = a2;
+                                *(s32 *) &v11->mTouchFlags |= 0x80;
+                                v11->mTouchedPokemon = a2;
                                 break;
                         }
                     }
@@ -330,9 +330,9 @@ void CFieldCompanionState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
         }
     }
     v12 = a1;
-    if (v12->mUnk_1f14 != 2) {
+    if (v12->mStateId != 2) {
         return;
     }
-    v12->mUnk_1f20 = a2;
-    ReportFieldEvent(&a1->mUnk_1df8, 0, this);
+    v12->mTargetClearPokemon = a2;
+    ReportFieldEvent(&a1->mEventListener, 0, this);
 }

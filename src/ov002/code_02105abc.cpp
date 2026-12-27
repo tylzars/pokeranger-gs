@@ -32,24 +32,24 @@
 #include "main/code_02062d28.h"
 #include "ov003/code_021018e4.h"
 
-s32 UnkStruct_02105a74::func_ov002_02105abc() {
+s32 FieldMapScript::RunEnter() {
     s32 v1;
 
-    v1 = mUnk_00.mUnk_14 == 5;
+    v1 = mScript.mFileLoadState == 5;
     if (v1 == 0) {
         return 1;
     }
-    mUnk_18.Init(mUnk_3c, 0x40);
-    return mUnk_18.RunNamedFunction((mUnk_00.GetScriptBlock()), "Enter", 0);
+    mRunner.Init(mStack, 0x40);
+    return mRunner.RunNamedFunction((mScript.GetScriptBlock()), "Enter", 0);
 }
 
-s32 UnkStruct_02105a74::func_ov002_02105b14() {
+s32 FieldMapScript::RunReturn() {
     s32 v1;
 
-    v1 = mUnk_00.mUnk_14 == 5;
+    v1 = mScript.mFileLoadState == 5;
     if (v1 == 0) {
         return 1;
     }
-    mUnk_18.Init(mUnk_3c, 0x40);
-    return mUnk_18.RunNamedFunction((mUnk_00.GetScriptBlock()), "Return", 0);
+    mRunner.Init(mStack, 0x40);
+    return mRunner.RunNamedFunction((mScript.GetScriptBlock()), "Return", 0);
 }

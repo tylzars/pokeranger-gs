@@ -326,7 +326,7 @@ void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
         s32 v9 = v1->mY << 0xc;
         spc.mX = v1->mX << 0xc;
         spc.mY = v9;
-        ScreenToWorld(&a1->mUnk_b0.mUnk_00.mPos, &spc, &sp4);
+        ScreenToWorld(&a1->mCamera.mCamera.mPos, &spc, &sp4);
         s32 x = sp4.mX;
         s32 y = sp4.mY;
         if (mUnk_14) {

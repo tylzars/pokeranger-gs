@@ -74,13 +74,13 @@ BOOL CFieldUpperMap::Load(s32 screen, s32 bgNo, s32 paletteNo) {
             mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x234d, NULL);
             mLoadStep = 1;
         case 1:
-            if (!isDone02040ff8(mBgFiles.mCharFile.mUnk_14)) {
+            if (!isDone02040ff8(mBgFiles.mCharFile.mFileLoadState)) {
                 break;
             }
             mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x234c, NULL);
             mLoadStep = 2;
         case 2:
-            if (!isDone02040ff8(mBgFiles.mPaletteFile.mUnk_14)) {
+            if (!isDone02040ff8(mBgFiles.mPaletteFile.mFileLoadState)) {
                 break;
             }
             DC_StoreAll();
@@ -109,7 +109,7 @@ void CFieldUpperMap::LoadScreenFile(s32 fileId) {
 BOOL CFieldUpperMap::TryLocateScreen() {
     BOOL isLoaded;
 
-    isLoaded = mBgFiles.mScreenFile.mUnk_14 == 5;
+    isLoaded = mBgFiles.mScreenFile.mFileLoadState == 5;
     if (isLoaded == FALSE) {
         return FALSE;
     }

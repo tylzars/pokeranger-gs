@@ -35,7 +35,7 @@ struct Unkov003_0211b6c0 data_ov003_0211b6c0[18] = {
     {{1, 0, 0, 0, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 0, 1}}, {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}};
 
 static inline BOOL func_ov003_020ed44c_inline(struct ObjFiles *a0) {
-    return a0->mPaletteFile.mUnk_14 == 5;
+    return a0->mPaletteFile.mFileLoadState == 5;
 }
 
 static inline void func_ov003_020ed44c_inline2(struct ObjFiles *a0) {

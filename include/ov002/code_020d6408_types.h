@@ -37,9 +37,9 @@ public:
     void *SetData(void *a1, s32 a2, s32 a3);
     void Release();
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct NNSG2dBinaryFileHeader *mUnk_0c;
+    /* 04 */ s32 mDataSize;
+    /* 08 */ BOOL mIsDataExternal;
+    /* 0c */ struct NNSG2dBinaryFileHeader *mData;
 };
 
 class CBinaryFile : public CBinaryFileBase {
@@ -49,8 +49,8 @@ public:
     virtual s32 OnLoad();
     void Unload();
 
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 10 */ s32 mFileId;
+    /* 14 */ s32 mFileLoadState;
 };
 
 struct Csv2BinHeader {
@@ -113,7 +113,7 @@ public:
     virtual ~CFieldStationedActorDataManage();
     void LoadStationedData(s32 a1);
 
-    /* 38 */ ActorData *mUnk_38;
+    /* 38 */ ActorData *mShadowData;
 };
 
 struct TexVramManagerWork;
@@ -123,7 +123,7 @@ struct ActorData;
 struct LoadedMessageFile;
 class CTextureVramBlock;
 class CFieldPartyNpc;
-struct Unk020d4140B;
+struct FieldManageCapacities;
 
 class CFieldPlayer : public CFieldActor, public IFieldTouchInputListener {
 public:
@@ -177,18 +177,18 @@ public:
     /* 7fc */ s32 mUnk_7fc;
     /* 800 */ s32 mUnk_800;
     /* 804 */ s32 mUnk_804;
-    /* 808 */ CFieldTouchable mUnk_808;
-    /* 81c */ struct ActorData *mUnk_81c;
-    /* 820 */ struct ActorData *mUnk_820;
+    /* 808 */ CFieldTouchable mTouchable;
+    /* 81c */ struct ActorData *mPlayerData;
+    /* 820 */ struct ActorData *mRideData;
     /* 824 */ struct ActorData *mUnk_824;
-    /* 828 */ s32 mUnk_828;
+    /* 828 */ BOOL mIsRiding;
     /* 82c */ s32 mUnk_82c;
     /* 830 */ s32 mUnk_830;
     /* 834 */ struct Vec2 mUnk_834;
-    /* 83c */ s8 mUnk_83c;
+    /* 83c */ s8 mRideKind;
     /* 83d */ u8 pad_83d[0x3];
     /* 840 */ s32 mUnk_840;
-    /* 844 */ u16 mUnk_844;
+    /* 844 */ u16 mRideScore;
     /* 846 */ u8 pad_846[0x2];
     /* 848 */ s32 mUnk_848;
     /* 84c */ s32 mUnk_84c;
@@ -206,14 +206,14 @@ public:
     /* 87c */ s32 mUnk_87c;
     /* 880 */ s32 mUnk_880;
     /* 884 */ s32 mUnk_884;
-    /* 888 */ CTextureVramBlock *mUnk_888;
-    /* 88c */ CTextureVramBlock *mUnk_88c;
+    /* 888 */ CTextureVramBlock *mPlayerVramBlock;
+    /* 88c */ CTextureVramBlock *mSharedVramBlock;
 };
 
 class CFieldNpc : public CFieldActor, public IFieldTouchInputListener {
 public:
     using CFieldActor::func_v5;
-    void func_ov002_02106158(s32 a1, s32 a2, s16 a3, s16 a4);
+    void SetTouchRect(s32 a1, s32 a2, s16 a3, s16 a4);
     CFieldNpc();
     s32 func_ov002_021063d8(CFieldContext *a1);
     virtual s32 func_v0(s32 a1, s32 a2);
@@ -227,17 +227,17 @@ public:
     virtual ~CFieldNpc() {}
 
     /* 7f4 */ struct Vec2 mUnk_7f4;
-    /* 7fc */ s16 mUnk_7fc;
-    /* 7fe */ s16 mUnk_7fe;
-    /* 800 */ s16 mUnk_800;
-    /* 802 */ s16 mUnk_802;
-    /* 804 */ s32 mUnk_804;
-    /* 808 */ CFieldTouchable mUnk_808;
+    /* 7fc */ s16 mTouchOffsetX;
+    /* 7fe */ s16 mTouchOffsetY;
+    /* 800 */ s16 mTouchWidth;
+    /* 802 */ s16 mTouchHeight;
+    /* 804 */ s32 mTouchRadius;
+    /* 808 */ CFieldTouchable mTouchable;
     /* 81c */ Unkov002_020f83c4D mUnk_81c;
     /* 83c */ u16 mUnk_83c;
     /* 83e */ u8 pad_83e[0x2];
-    /* 840 */ ScriptRunner mUnk_840;
-    /* 864 */ u8 mUnk_864[0x80];
+    /* 840 */ ScriptRunner mScriptRunner;
+    /* 864 */ u8 mScriptStack[0x80];
 };
 
 class CFieldPartyNpc : public CFieldNpc {
@@ -248,8 +248,8 @@ public:
     virtual void func_v4();
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
 
-    /* 8e4 */ char mUnk_8e4[0x20];
-    /* 904 */ CFieldFollowTrail mUnk_904;
+    /* 8e4 */ char mTouchFunction[0x20];
+    /* 904 */ CFieldFollowTrail mFollowTrail;
     /* a1c */ s32 mUnk_a1c;
     /* a20 */ s32 mUnk_a20;
     /* a24 */ s32 mUnk_a24;
@@ -270,8 +270,8 @@ public:
     virtual u16 func_v3(CFieldContext *a1, u16 a2);
     virtual u16 func_v4(CFieldContext *a1, u16 a2);
 
-    /* 2dcc */ CFieldTouchable mUnk_2dcc;
-    /* 2de0 */ CFieldButtonable mUnk_2de0;
+    /* 2dcc */ CFieldTouchable mTouchable;
+    /* 2de0 */ CFieldButtonable mButtonable;
 };
 
 struct PokemonScriptSlot;
@@ -284,7 +284,7 @@ struct CFieldPokemonScriptManage {
     s32 func_ov002_020ffc84(s32 a1, s32 a2);
     struct ScriptBlock *func_ov002_020ffd3c(s32 a1);
 
-    /* 04 */ struct PokemonScriptSlot *mUnk_04;
+    /* 04 */ struct PokemonScriptSlot *mSlots;
 };
 
 struct Unkov002_020fe7dcC {
@@ -341,26 +341,26 @@ public:
     /* 07f4 */ struct Vec2 mUnk_7f4;
     /* 07fc */ s32 mUnk_7fc;
     /* 0800 */ s32 mUnk_800;
-    /* 0804 */ class CFieldPokemonState *mUnk_804;
+    /* 0804 */ class CFieldPokemonState *mState;
     /* 0808 */ s32 mUnk_808;
     /* 080c */ s32 mUnk_80c;
     /* 0810 */ s32 mUnk_810;
     /* 0814 */ struct UnkS32x4 mUnk_814;
-    /* 0824 */ CFieldTouchable mUnk_824;
-    /* 0838 */ struct PokeParam *mUnk_838;
+    /* 0824 */ CFieldTouchable mTouchable;
+    /* 0838 */ struct PokeParam *mPokeParam;
     /* 083c */ Vec2 mUnk_83c;
     /* 0844 */ s32 mUnk_844;
     /* 0848 */ s32 mUnk_848;
     /* 084c */ Vec2 mUnk_84c;
     /* 0854 */ s32 mUnk_854;
     /* 0858 */ s32 mUnk_858;
-    /* 085c */ u16 mUnk_85c;
+    /* 085c */ u16 mPokemonId;
     /* 085e */ u8 mUnk_85e;
     /* 085f */ s8 mUnk_85f;
     /* 0860 */ u32 mUnk_860_0 : 1;
-    /* 0860 */ u32 mUnk_860_1 : 1;
-    /* 0860 */ u32 mUnk_860_2 : 1;
-    /* 0860 */ u32 mUnk_860_3 : 1;
+    /* 0860 */ u32 mIsPartyMember : 1;
+    /* 0860 */ u32 mIsPartnerShown : 1;
+    /* 0860 */ u32 mIsPartner : 1;
     /* 0860 */ u32 mUnk_860_4 : 28;
 };
 
@@ -369,48 +369,48 @@ public:
     CFieldUpper();
     void func_ov002_02106860();
     void func_ov002_02106884();
-    void func_ov002_02106b74();
-    s32 func_ov002_02106ca0();
+    void UpdateScreenSwitch();
+    BOOL IsScreenReady();
     virtual ~CFieldUpper();
     virtual void func_v2();
     virtual s32 func_v3();
     virtual void func_v4();
-    virtual s32 func_v5(s32 a1);
+    virtual s32 UpdateUpper(s32 a1);
     virtual void func_v6();
     virtual void func_v7();
     virtual void func_v8();
     virtual void func_v9();
-    void func_ov002_021065e8();
-    void func_ov002_02106654(s32 a1);
-    void func_ov002_021068a8(s32 a1, s32 a2, s32 a3, s32 a4);
-    s32 func_ov002_02106970(s32 a1);
+    void ReleaseScreen();
+    void CreateScreen(s32 a1);
+    void ChangeScreen(s32 a1, s32 a2, s32 a3, s32 a4);
+    s32 LoadNextScreen(s32 a1);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ class CUpperScreenBase *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 04 */ s32 mScreenKind;
+    /* 08 */ s32 mNextScreenKind;
+    /* 0c */ class CUpperScreenBase *mScreen;
+    /* 10 */ s32 mSwitchState;
+    /* 14 */ s32 mReturnFrames;
+    /* 18 */ BOOL mUsesFade;
+    /* 1c */ BOOL mIsReturnTimed;
 };
 
 class CFieldColorFilter : public CDrawable {
 public:
     CFieldColorFilter();
-    void func_ov002_020dac24(s32 a1);
-    void func_ov002_020daca0();
+    void Update(s32 a1);
+    void AddFilterDrawable();
     virtual ~CFieldColorFilter();
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+    /* 0c */ s32 mFilterFlags;
+    /* 10 */ u16 mColor;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 14 */ s32 mAlpha;
+    /* 18 */ s32 mStartAlpha;
+    /* 1c */ s32 mGoalAlpha;
+    /* 20 */ s32 mFadeFrameCount;
+    /* 24 */ s32 mElapsedFrames;
 };
 
 // Header of a large bitmap map: size in pixels and the format and palettes of each layer.
@@ -563,60 +563,60 @@ struct CLargeBmpMapBase : public CDrawable {
     /* 1178 */ BOOL mIsTall;
 };
 
-struct UnkStruct_020d3894 {
-    void func_ov002_020d37a8();
-    UnkStruct_020d3894() : mUnk_14(NULL), mUnk_38(0), mUnk_3c(0), mUnk_40(0, 0), mUnk_48(0x100000) {}
-    void func_ov002_020d3800(const struct Vec2 &a1, s32 a2);
-    void func_ov002_020d3894(s32 a1);
-    void func_ov002_020d3a54(struct Vec2 a1);
-    void func_ov002_020d3bb0(const struct Vec2 &a1, s32 a2);
-    void func_ov002_020d3bc8();
-    void func_ov002_020d3be8(s32 a1, s32 a2, s32 a3);
+struct FieldCamera {
+    void Init();
+    FieldCamera() : mTargetActor(NULL), mGoalOffsetX(0), mGoalOffsetY(0), mOffset(0, 0), mOffsetSpeed(0x100000) {}
+    void MoveTo(const struct Vec2 &a1, s32 a2);
+    void Update(s32 a1);
+    void SetViewPosition(struct Vec2 a1);
+    void SetGoalOffset(const struct Vec2 &a1, s32 a2);
+    void ResetOffset();
+    void StartRotation(s32 a1, s32 a2, s32 a3);
 
-    /* 00 */ Camera mUnk_00;
-    /* 14 */ CActor *mUnk_14;
-    /* 18 */ struct Vec2 mUnk_18;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ struct Unk020031acB mUnk_40;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ struct UnkS32x4 mUnk_4c;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ u16 mUnk_64;
-    /* 66 */ u16 mUnk_66;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ struct Vec2 mUnk_70;
+    /* 00 */ Camera mCamera;
+    /* 14 */ CActor *mTargetActor;
+    /* 18 */ struct Vec2 mPosition;
+    /* 20 */ s32 mGoalX;
+    /* 24 */ s32 mGoalY;
+    /* 28 */ s32 mMoveXPerFrame;
+    /* 2c */ s32 mMoveYPerFrame;
+    /* 30 */ s32 mElapsedFrames;
+    /* 34 */ u32 mMoveFrameCount;
+    /* 38 */ s32 mGoalOffsetX;
+    /* 3c */ s32 mGoalOffsetY;
+    /* 40 */ struct Unk020031acB mOffset;
+    /* 48 */ s32 mOffsetSpeed;
+    /* 4c */ struct UnkS32x4 mBounds;
+    /* 5c */ BOOL mIsShaking;
+    /* 60 */ s32 mShakeRange;
+    /* 64 */ u16 mRotationAngle;
+    /* 66 */ u16 mGoalAngle;
+    /* 68 */ s32 mIsAngleDecreasing;
+    /* 6c */ s32 mRotationTimer;
+    /* 70 */ struct Vec2 mCenter;
 };
 
-struct UnkStruct_020ea1a0 {
-    UnkStruct_020ea1a0();
-    ~UnkStruct_020ea1a0();
-    void func_ov002_020ea380(class CFieldPokemon *a1);
-    void func_ov002_020ea39c(class CFieldPokemon *a1);
-    void func_ov002_020ea54c(class CFieldPokemon *a1);
-    CFieldCompanionState *func_ov002_020ea6c4();
-    void func_ov002_020ea29c(CFieldPlayer *a1, CFieldCompanionState *a2);
-    void func_ov002_020ea354();
-    void func_ov002_020ea670();
-    s32 func_ov002_020ea714(CFieldCompanionState *a1);
+struct FieldCompanionManage {
+    FieldCompanionManage();
+    ~FieldCompanionManage();
+    void SetPartner(class CFieldPokemon *a1);
+    void AddFollower(class CFieldPokemon *a1);
+    void RemoveFollower(class CFieldPokemon *a1);
+    CFieldCompanionState *AllocState();
+    void Init(CFieldPlayer *a1, CFieldCompanionState *a2);
+    void ReleaseStates();
+    void ReleaseFollowers();
+    s32 FreeState(CFieldCompanionState *a1);
 
-    /* 000 */ CActor *mUnk_00;
-    /* 004 */ class CFieldPokemon *mUnk_04[8];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u32 mUnk_28;
+    /* 000 */ CActor *mLeader;
+    /* 004 */ class CFieldPokemon *mFollowers[8];
+    /* 024 */ s32 mMaxFollowers;
+    /* 028 */ u32 mFollowerCount;
     /* 02c */ s32 mUnk_2c;
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ CFieldCompanionState mUnk_34[8];
-    /* 9d4 */ CFieldCompanionState *mUnk_9d4;
-    /* 9d8 */ CFieldPartnerPokemonState mUnk_9d8;
+    /* 030 */ s32 mUsedStateMask;
+    /* 034 */ CFieldCompanionState mStates[8];
+    /* 9d4 */ CFieldCompanionState *mPartnerState;
+    /* 9d8 */ CFieldPartnerPokemonState mOwnPartnerState;
 };
 
 struct MapPlacementData {
@@ -634,31 +634,31 @@ struct MapPlacementData {
     /* 0c */ CBinaryFile mFile;
 };
 
-struct UnkStruct_02105938 {
-    UnkStruct_02105938();
-    ~UnkStruct_02105938();
-    void func_ov002_02105938(s32 a1);
-    void func_ov002_02105978();
-    s32 func_ov002_02105a28(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    s32 func_ov002_021059b4(class CFieldContext *a1, struct Vec2 *a2);
+struct FieldEventRectManage {
+    FieldEventRectManage();
+    ~FieldEventRectManage();
+    void CreateRects(s32 a1);
+    void ReleaseRects();
+    s32 SetRect(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    s32 UpdateRects(class CFieldContext *a1, struct Vec2 *a2);
 
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unkov002_02105590 *mUnk_04;
+    /* 0 */ s32 mRectCount;
+    /* 4 */ struct Unkov002_02105590 *mRects;
 };
 
 struct CPlayerGauge;
 
-struct UnkStruct_02105a74 {
-    s32 func_ov002_02105aac();
-    s32 func_ov002_02105abc();
-    s32 func_ov002_02105b14();
-    s32 func_ov002_02105a74(s32 a1);
+struct FieldMapScript {
+    s32 Unload();
+    s32 RunEnter();
+    s32 RunReturn();
+    s32 Load(s32 a1);
     s32 func_ov002_02105bc4();
     s32 func_ov002_02105b6c();
 
-    /* 00 */ CScriptData mUnk_00;
-    /* 18 */ class ScriptRunner mUnk_18;
-    /* 3c */ u8 mUnk_3c[0x100];
+    /* 00 */ CScriptData mScript;
+    /* 18 */ class ScriptRunner mRunner;
+    /* 3c */ u8 mStack[0x100];
 };
 
 class CActorEffectManage : public CActorManage {
@@ -678,296 +678,298 @@ public:
     virtual void func_v6(s32 a);
     virtual void func_v3();
     virtual CActorEffect *AddEffect(s32 a);
-    void func_ov002_020db248(CActorEffect *a1, s32 a2);
-    void func_ov002_020db2ac(CActorEffect *a1, s32 a2);
-    void func_ov002_020db310(CActorEffect *a1, s32 a2);
-    void func_ov002_020db374(CActorEffect *a1, s32 a2);
+    void SetUpdating(CActorEffect *a1, s32 a2);
+    void SetUpdatingOnce(CActorEffect *a1, s32 a2);
+    void SetDrawing(CActorEffect *a1, s32 a2);
+    void SetDrawingOnce(CActorEffect *a1, s32 a2);
 
-    /* 14 */ s32 *mUnk_14;
-    /* 18 */ s32 *mUnk_18;
-    /* 1c */ s32 *mUnk_1c;
-    /* 20 */ s32 *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 14 */ s32 *mUpdateBits;
+    /* 18 */ s32 *mDrawBits;
+    /* 1c */ s32 *mUpdateOnceBits;
+    /* 20 */ s32 *mDrawOnceBits;
+    /* 24 */ s32 mFadeState;
+    /* 28 */ s32 mFadeFrames;
+    /* 2c */ s32 mFadeFrameCount;
     /* 30 */ s16 mUnk_30;
     /* 32 */ u8 pad_32[0x2];
-    /* 34 */ s32 mUnk_34;
+    /* 34 */ s32 mRideObjectId;
 };
 
-struct UnkStruct_020f6224 {
-    UnkStruct_020f6224() : mUnk_00(0), mUnk_04(0), mUnk_08(0), mUnk_24(NULL) {}
-    ~UnkStruct_020f6224() {
-        mUnk_0c.Unload();
+struct ActorDataAsyncLoad {
+    ActorDataAsyncLoad() : mState(0), mKindMask(0), mLoadFlags(0), mData(NULL) {}
+    ~ActorDataAsyncLoad() {
+        mFile.Unload();
     }
     void func_ov002_020f6248();
     s32 func_ov002_020f62f8();
     s32 func_ov002_020f6258(class CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
                             s32 a10);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ CBinaryFile mUnk_0c;
-    /* 24 */ struct ActorData *mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ class CActorDataManage *mUnk_40;
+    /* 00 */ s32 mState;
+    /* 04 */ s32 mKindMask;
+    /* 08 */ s32 mLoadFlags;
+    /* 0c */ CBinaryFile mFile;
+    /* 24 */ struct ActorData *mData;
+    /* 28 */ s32 mBuffer;
+    /* 2c */ s32 mBufferSize;
+    /* 30 */ s32 mCharAddress;
+    /* 34 */ s32 mCharArg;
+    /* 38 */ s32 mPaletteAddress;
+    /* 3c */ s32 mPaletteArg;
+    /* 40 */ class CActorDataManage *mDataManage;
 };
 
 extern class CFieldPartyManage data_ov002_0212981c;
 
 extern class CFieldPartyNpcManage data_ov002_02129858;
 
-struct Unk020d4140B {
-    /* 00 */ s32 mUnk_00[12];
+struct FieldManageCapacities {
+    /* 00 */ s32 mCapacities[12];
 };
 
-struct Unk020d1cecA {
-    Unk020d1cecA() {
-        mUnk_00_0 = 0;
-        mUnk_00_1 = 0;
-        mUnk_00_2 = 0;
-        mUnk_00_3 = 0;
-        mUnk_00_4 = 0;
-        mUnk_00_5 = 0;
-        mUnk_00_6 = 0;
-        mUnk_00_7 = 0;
+struct FieldTouchFlags {
+    FieldTouchFlags() {
+        mStartsPartyAbsorb = 0;
+        mStartsMenu = 0;
+        mStartsGetoff = 0;
+        mStartsSign = 0;
+        mStartsCharge = 0;
+        mStartsTeleport = 0;
+        mStartsRide = 0;
+        mStartsTargetClear = 0;
     }
 
-    /* 00 */ s32 mUnk_00_0 : 1;
-    /* 00 */ s32 mUnk_00_1 : 1;
-    /* 00 */ s32 mUnk_00_2 : 1;
-    /* 00 */ s32 mUnk_00_3 : 1;
-    /* 00 */ s32 mUnk_00_4 : 1;
-    /* 00 */ s32 mUnk_00_5 : 1;
-    /* 00 */ s32 mUnk_00_6 : 1;
-    /* 00 */ s32 mUnk_00_7 : 1;
+    /* 00 */ s32 mStartsPartyAbsorb : 1;
+    /* 00 */ s32 mStartsMenu : 1;
+    /* 00 */ s32 mStartsGetoff : 1;
+    /* 00 */ s32 mStartsSign : 1;
+    /* 00 */ s32 mStartsCharge : 1;
+    /* 00 */ s32 mStartsTeleport : 1;
+    /* 00 */ s32 mStartsRide : 1;
+    /* 00 */ s32 mStartsTargetClear : 1;
     /* 00 */ u32 mUnk_00_8 : 24;
 };
 
-struct Unkov002_020d3fe4E {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ u32 mUnk_04_0 : 1;
+struct RideJumpPoint {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
+    /* 4 */ u32 mIsSet : 1;
     /* 4 */ u32 mUnk_04_1 : 1;
 };
 
 class CFieldContext {
 public:
     CFieldContext();
-    void func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c);
-    void func_ov002_020d8794(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov002_020d87d4();
-    void func_ov002_020d8830(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov002_020d8870();
-    s32 func_ov002_020d8a9c(struct Vec2 *a1, s32 a2, s32 a3, s32 a4);
+    void LoadMapContents(Unk0203f4a8 *a, s32 b, s32 c);
+    void SetRide0JumpPoint(s32 a1, s32 a2, s32 a3, s32 a4);
+    void ClearRide0JumpPoints();
+    void SetRide2JumpPoint(s32 a1, s32 a2, s32 a3, s32 a4);
+    void ClearRide2JumpPoints();
+    s32 ComputeDistanceVolume(struct Vec2 *a1, s32 a2, s32 a3, s32 a4);
     inline virtual ~CFieldContext();
-    virtual void func_v2(Unk0203f4a8 *a);
-    virtual void func_v3();
-    virtual void func_v4(s32 a, CCommuDataManager *b);
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7(s32 a, s32 b, class CCommuDataManager *c);
-    virtual void func_v8(s32 a, s32 b, s32 c, u16 d, s32 e);
-    virtual void func_v9(Unk0203f4a8 *a);
-    virtual void func_v10();
-    virtual CFieldPlayer *func_v11(s32 a);
-    virtual class CActor *func_v12(s32 a);
-    virtual struct UnkStruct_020ea1a0 *func_v13(s32 a) {
-        return &mUnk_130;
+    virtual void InitField(Unk0203f4a8 *a);
+    virtual void ReleaseField();
+    virtual void UpdateField(s32 a, CCommuDataManager *b);
+    virtual void DrawField();
+    virtual void UpdateAfterSwap();
+    virtual void JumpToStartPoint(s32 a, s32 b, class CCommuDataManager *c);
+    virtual void JumpToPosition(s32 a, s32 b, s32 c, u16 d, s32 e);
+    virtual void SetupMap(Unk0203f4a8 *a);
+    virtual void UnloadMap();
+    virtual CFieldPlayer *GetPlayer(s32 a);
+    virtual class CActor *GetPlayerActor(s32 a);
+    virtual struct FieldCompanionManage *GetCompanions(s32 a) {
+        return &mCompanions;
     }
-    virtual void *func_v14(s32 a);
-    virtual CFieldWildPokemon *func_v15();
-    virtual s32 func_v16();
-    virtual void func_v17();
-    virtual s32 func_v18();
-    virtual s32 func_v19();
-    virtual s32 func_v20();
-    virtual s32 func_v21(s32 a);
-    virtual s32 func_v22(s32 a);
-    virtual s32 func_v23(s32 a);
-    virtual s32 func_v24(s32 a);
-    virtual void func_v25(s32 a, s32 b);
-    virtual void func_v26(s32 a, s32 b);
-    virtual void func_v27(s32 a);
+    virtual void *GetState(s32 a);
+    virtual CFieldWildPokemon *FindWildPokemonAtPlayer();
+    virtual s32 GetActiveFlags();
+    virtual void UpdateFieldBeforeVBlank();
+    virtual s32 GetPacketCounter();
+    virtual s32 GetOwnAid();
+    virtual s32 GetCaptureBgIndex();
+    virtual s32 GetPlayerGaugeMax(s32 a);
+    virtual s32 GetGauge(s32 a);
+    virtual s32 GetSecondGauge(s32 a);
+    virtual s32 GetPlayerSecondGaugeMax(s32 a);
+    virtual void SetGaugeMax(s32 a, s32 b);
+    virtual void SetGauge(s32 a, s32 b);
+    virtual void SetSecondGauge(s32 a);
     virtual void func_v28();
-    virtual s32 func_v29();
-    virtual s32 func_v30();
-    virtual Unk0203f4a8 *func_v31();
-    virtual class CActor *func_v32(s32 a);
-    virtual s32 func_v33();
-    virtual CFieldWildPokemon *func_v34();
-    virtual void func_v35(s32 a);
+    virtual s32 IsHiddenMineShown();
+    virtual s32 GetMapFrames();
+    virtual Unk0203f4a8 *GetMapParams();
+    virtual class CActor *GetPartnerPokemon(s32 a);
+    virtual s32 GetFramesPerUpdate();
+    virtual CFieldWildPokemon *CreateWildPokemon();
+    virtual void ShowNormalUpperScreen(s32 a);
 
-    void func_ov002_020da31c();
-    void func_ov002_020d3f9c();
-    void func_ov002_020d4ae8(struct Unk020d4140B *info);
-    void func_ov002_020d5920(s32 a1);
-    void func_ov002_020d8698(s32 a);
-    s32 func_ov002_020da370(CActor *a1);
-    CTextureVramBlock *func_ov002_020da3d8();
-    CTextureVramBlock *func_ov002_020da3f0();
-    void func_ov002_020d9f5c(BOOL a);
-    void func_ov002_020d4f3c();
-    void func_ov002_020d8cf8(s32 a, s32 b);
-    s32 func_ov002_020da124();
-    s32 func_ov002_020da130(s32 a);
-    s32 func_ov002_020da150(s32 a1);
-    s32 func_ov002_020da180(s32 a);
-    CFieldActor *func_ov002_020da1b0(s32 a);
-    s32 func_ov002_020d94d0();
-    CTextureVramBlock *func_ov002_020da3e4();
-    CTextureVramBlock *func_ov002_020da418(s32 a);
-    s32 func_ov002_020da178();
-    CFieldPokemon *func_ov002_020da190(s32 a);
-    s32 func_ov002_020da32c();
-    CTextureVramBlock *func_ov002_020da3fc(s32 a);
-    void func_ov002_020da68c();
+    void ClearPartySlots();
+    void SetFieldContext();
+    void InitManagers(struct FieldManageCapacities *info);
+    void UpdateFieldVisuals(s32 a1);
+    void LoadDownloadedChapterFiles(s32 a);
+    s32 FreePartySlot(CActor *a1);
+    CTextureVramBlock *GetPlayerVramBlock();
+    CTextureVramBlock *GetSharedVramBlock();
+    void RestoreTargetObjects(BOOL a);
+    void ReleaseManagers();
+    void LoadParty(s32 a, s32 b);
+    s32 GetPartnerActorBuffer();
+    s32 GetPartyActorBuffer(s32 a);
+    s32 GetPartyNpcActorBuffer(s32 a1);
+    s32 GetPartyNpcActorBufferSize(s32 a);
+    CFieldActor *GetPartyNpc(s32 a);
+    s32 UpdatePartyLoad();
+    CTextureVramBlock *GetPartnerVramBlock();
+    CTextureVramBlock *GetPartyNpcVramBlock(s32 a);
+    s32 GetPartyActorBufferSize();
+    CFieldPokemon *GetPartyPokemon(s32 a);
+    s32 AllocPartySlot();
+    CTextureVramBlock *GetPartyVramBlock(s32 a);
+    void RestoreWildPokemonStates();
 
     void func_ov002_020dfacc_inline(s32 a, s32 b) {
-        mUnk_1f18 = a;
-        mUnk_1f1c = b;
+        mNextStateId = a;
+        mNextStateArg = b;
     }
 
-    void func_ov002_020d8b24(s32 a1, s32 a2);
-    s32 func_ov002_020d8b50();
-    s32 func_ov002_020d8b70();
+    void SetReturnPoint(s32 a1, s32 a2);
+    s32 GetReturnPointX();
+    s32 GetReturnPointY();
     void func_ov002_020f09e0_inline(u16 a, s16 b, s16 c, s16 d, u16 e) {
-        mUnk_1f68 = a;
-        mUnk_1f6a = b;
-        mUnk_1f6c = c;
-        mUnk_1f6e = d;
-        mUnk_1f70 = e;
+        mJumpMapId = a;
+        mJumpStartPoint = b;
+        mJumpX = c;
+        mJumpY = d;
+        mJumpFacingAngle = e;
     }
-    void func_ov002_020d7fd4();
-    s32 func_ov002_020da0e0();
-    s32 func_ov002_020da304();
+    void FinishMapChange();
+    s32 GetPlayerCount();
+    BOOL IsPartyLoading();
     void func_ov002_0210dc4c(CCommuDataManager *a1);
-    void func_ov002_020da430();
-    void func_ov002_020d832c(s32 a1);
-    void func_ov002_020d8bd0();
-    s32 func_ov002_020d9ef4();
-    void func_ov002_020da5d4();
-    void func_ov002_020d5170(s32 a1);
-    void func_ov002_020d7ed8(s32 a1);
-    void func_ov002_020d5d8c(class CFieldPokemon *a1);
-    s8 *func_ov002_020d85b0();
-    void func_ov002_020d85bc();
-    void func_ov002_020d85e8(s32 a);
-    s32 func_ov002_020d8568(const char *a, BOOL b, s32 c);
-    void func_ov002_020d8744();
-    void func_ov002_020d5b44();
-    s32 func_ov002_020d9e58(struct Vec2 a1);
-    void func_ov002_020da1d0();
-    void func_ov002_020da258();
+    void ClearActorOutlines();
+    void JumpToChapterStart(s32 a1);
+    void ReleaseParty();
+    s32 GetPlayerSpotSize();
+    void SaveWildPokemonStates();
+    void UpdateTouchManagers(s32 a1);
+    void PrepareMapChange(s32 a1);
+    void SetContactPokemon(class CFieldPokemon *a1);
+    s8 *GetScriptFunction();
+    void ClearScriptFunction();
+    void LoadChapterFiles(s32 a);
+    s32 SetScriptFunction(const char *a, BOOL b, s32 c);
+    void UnloadChapterFiles();
+    void AddFieldDrawables();
+    BOOL IsOutsidePlayerSpot(struct Vec2 a1);
+    void LoadPartyForMapKind();
+    void StartPartyLoad();
 
     /* 0004 */ Unk0203f4a8 mUnk_04;
-    /* 00b0 */ struct UnkStruct_020d3894 mUnk_b0;
-    /* 0128 */ CFieldPlayer *mUnk_128;
-    /* 012c */ CFieldPokemon *mUnk_12c;
-    /* 0130 */ struct UnkStruct_020ea1a0 mUnk_130;
-    /* 0c50 */ struct CLargeBmpMapBase mUnk_c50;
-    /* 1dcc */ CFieldColorFilter mUnk_1dcc;
+    /* 00b0 */ struct FieldCamera mCamera;
+    /* 0128 */ CFieldPlayer *mPlayer;
+    /* 012c */ CFieldPokemon *mPartnerPokemon;
+    /* 0130 */ struct FieldCompanionManage mCompanions;
+    /* 0c50 */ struct CLargeBmpMapBase mMap;
+    /* 1dcc */ CFieldColorFilter mColorFilter;
     /* 1df4 */ struct UnkStruct_020f8854 *mUnk_1df4;
-    /* 1df8 */ class IFieldSystemEventListener *mUnk_1df8;
-    /* 1dfc */ struct CActorDataManage mUnk_1dfc;
-    /* 1e34 */ struct CActorDataManage mUnk_1e34;
-    /* 1e6c */ struct CActorDataManage mUnk_1e6c;
-    /* 1ea4 */ struct CActorDataManage mUnk_1ea4;
-    /* 1edc */ struct CActorDataManage mUnk_1edc;
-    /* 1f14 */ s32 mUnk_1f14;
-    /* 1f18 */ s32 mUnk_1f18;
-    /* 1f1c */ s32 mUnk_1f1c;
-    /* 1f20 */ CFieldPokemon *mUnk_1f20;
-    /* 1f24 */ s32 mUnk_1f24;
-    /* 1f28 */ class CFieldPokemon *mUnk_1f28;
-    /* 1f2c */ s32 mUnk_1f2c;
-    /* 1f30 */ s32 mUnk_1f30;
-    /* 1f34 */ s32 mUnk_1f34;
-    /* 1f38 */ class CFieldWildPokemonManage *mUnk_1f38;
-    /* 1f3c */ CFieldTargetObjectManage *mUnk_1f3c;
-    /* 1f40 */ class CActorManage *mUnk_1f40;
-    /* 1f44 */ struct CFieldActorManage *mUnk_1f44;
-    /* 1f48 */ CFieldUpper *mUnk_1f48;
+    /* 1df8 */ class IFieldSystemEventListener *mEventListener;
+    /* 1dfc */ struct CActorDataManage mPlayerDataManage;
+    /* 1e34 */ struct CActorDataManage mPartyDataManage;
+    /* 1e6c */ struct CActorDataManage mMapActorDataManage;
+    /* 1ea4 */ struct CActorDataManage mStateDataManage;
+    /* 1edc */ struct CActorDataManage mSkillDataManage;
+    /* 1f14 */ s32 mStateId;
+    /* 1f18 */ s32 mNextStateId;
+    /* 1f1c */ s32 mNextStateArg;
+    /* 1f20 */ CFieldPokemon *mTargetClearPokemon;
+    /* 1f24 */ s32 mUpdateFlags;
+    /* 1f28 */ class CFieldPokemon *mContactPokemon;
+    /* 1f2c */ s32 mNextSceneId;
+    /* 1f30 */ s32 mMapId;
+    /* 1f34 */ s32 mMapScreenFileId;
+    /* 1f38 */ class CFieldWildPokemonManage *mWildPokemonManage;
+    /* 1f3c */ CFieldTargetObjectManage *mTargetObjectManage;
+    /* 1f40 */ class CActorManage *mCommuPlayerManage;
+    /* 1f44 */ struct CFieldActorManage *mNpcManage;
+    /* 1f48 */ CFieldUpper *mUpper;
     /* 1f4c */ CBinaryFile mUnk_1f4c;
-    /* 1f64 */ s32 mUnk_1f64;
-    /* 1f68 */ u16 mUnk_1f68;
-    /* 1f6a */ s16 mUnk_1f6a;
-    /* 1f6c */ s16 mUnk_1f6c;
-    /* 1f6e */ s16 mUnk_1f6e;
-    /* 1f70 */ u16 mUnk_1f70;
+    /* 1f64 */ s32 mActiveFlags;
+    /* 1f68 */ u16 mJumpMapId;
+    /* 1f6a */ s16 mJumpStartPoint;
+    /* 1f6c */ s16 mJumpX;
+    /* 1f6e */ s16 mJumpY;
+    /* 1f70 */ u16 mJumpFacingAngle;
     /* 1f72 */ u8 pad_1f72[0x2];
-    /* 1f74 */ struct MapPlacementData mUnk_1f74;
-    /* 1f98 */ struct UnkStruct_02105938 mUnk_1f98;
-    /* 1fa0 */ CScriptData mUnk_1fa0;
-    /* 1fb8 */ CScriptData mUnk_1fb8;
-    /* 1fd0 */ CScriptData mUnk_1fd0;
+    /* 1f74 */ struct MapPlacementData mPlacementData;
+    /* 1f98 */ struct FieldEventRectManage mEventRectManage;
+    /* 1fa0 */ CScriptData mMapScript;
+    /* 1fb8 */ CScriptData mEventRectScript;
+    /* 1fd0 */ CScriptData mChapterScript;
     /* 1fe8 */ CScriptData mUnk_1fe8;
-    /* 2000 */ CScriptData mUnk_2000;
-    /* 2018 */ CScriptData mUnk_2018;
-    /* 2030 */ CScriptData mUnk_2030;
-    /* 2048 */ struct UnkStruct_02105a74 mUnk_2048;
-    /* 2184 */ struct CPlayerGauge *mUnk_2184;
-    /* 2188 */ s32 mUnk_2188;
-    /* 218c */ s8 mUnk_218c[0x20];
+    /* 2000 */ CScriptData mCommonScript;
+    /* 2018 */ CScriptData mNpcScript;
+    /* 2030 */ CScriptData mTargetObjectScript;
+    /* 2048 */ struct FieldMapScript mMapEventScript;
+    /* 2184 */ struct CPlayerGauge *mPlayerGauge;
+    /* 2188 */ s32 mChapterMessageFileId;
+    /* 218c */ s8 mScriptFunction[0x20];
     /* 21ac */ s32 mUnk_21ac;
     /* 21b0 */ s32 mUnk_21b0;
-    /* 21b4 */ s32 mUnk_21b4;
+    /* 21b4 */ s32 mScriptArg;
     /* 21b8 */ s32 mUnk_21b8;
-    /* 21bc */ s32 mUnk_21bc;
-    /* 21c0 */ s32 mUnk_21c0;
-    /* 21c4 */ s32 mUnk_21c4;
-    /* 21c8 */ s32 mUnk_21c8;
-    /* 21cc */ s32 mUnk_21cc;
-    /* 21d0 */ s32 mUnk_21d0;
-    /* 21d4 */ s32 mUnk_21d4;
-    /* 21d8 */ s32 mUnk_21d8;
+    /* 21bc */ s32 mFramesPerUpdate;
+    /* 21c0 */ s32 mUpdateCount;
+    /* 21c4 */ BOOL mUpdatesEnvEffects;
+    /* 21c8 */ s32 mPartyLoadState;
+    /* 21cc */ s32 mPartyLoadIndex;
+    /* 21d0 */ s32 mPartyLoadParty;
+    /* 21d4 */ s32 mPartyLoadPartnerId;
+    /* 21d8 */ s32 mPartyLoadSlot;
     /* 21dc */ u8 pad_21dc[0x4];
-    /* 21e0 */ struct UnkStruct_020f6224 mUnk_21e0;
-    /* 2224 */ struct Unkov002_020d3fe4E mUnk_2224[8];
-    /* 2264 */ s32 mUnk_2264;
-    /* 2268 */ struct Unkov002_020d3fe4E mUnk_2268[8];
-    /* 22a8 */ s32 mUnk_22a8;
-    /* 22ac */ s32 mUnk_22ac;
-    /* 22b0 */ s32 mUnk_22b0;
-    /* 22b4 */ s32 mUnk_22b4;
-    /* 22b8 */ u16 mUnk_22b8;
-    /* 22ba */ u16 mUnk_22ba;
-    /* 22bc */ struct CFieldPokemonScriptManage mUnk_22bc;
-    /* 22c4 */ CActorDataManage mUnk_22c4;
-    /* 22fc */ CFieldActorEffectManage mUnk_22fc;
-    /* 2334 */ struct Unk020d1cecA mUnk_2334;
-    /* 2338 */ s32 mUnk_2338;
-    /* 233c */ s32 mUnk_233c;
-    /* 2340 */ s32 mUnk_2340;
-    /* 2344 */ CFieldPokemon *mUnk_2344;
-    /* 2348 */ void *mUnk_2348;
-    /* 234c */ CFieldPokemon *mUnk_234c;
-    /* 2350 */ CFieldPartyNpc *mUnk_2350;
+    /* 21e0 */ struct ActorDataAsyncLoad mPartyLoader;
+    /* 2224 */ struct RideJumpPoint mRide0JumpPoints[8];
+    /* 2264 */ BOOL mIsRide0JumpPointsClear;
+    /* 2268 */ struct RideJumpPoint mRide2JumpPoints[8];
+    /* 22a8 */ BOOL mIsRide2JumpPointsClear;
+    /* 22ac */ BOOL mIsGameOver;
+    /* 22b0 */ s32 mChapter;
+    /* 22b4 */ s32 mMapMessageFileId;
+    /* 22b8 */ u16 mMapKind;
+    /* 22ba */ u16 mHasPlayerSpot;
+    /* 22bc */ struct CFieldPokemonScriptManage mPokemonScriptManage;
+    /* 22c4 */ CActorDataManage mEffectDataManage;
+    /* 22fc */ CFieldActorEffectManage mEffectManage;
+    /* 2334 */ struct FieldTouchFlags mTouchFlags;
+    /* 2338 */ s32 mTouchedChargePokemon;
+    /* 233c */ s32 mTouchedTeleportPokemon;
+    /* 2340 */ s32 mTouchedRideObjectId;
+    /* 2344 */ CFieldPokemon *mTouchedPokemon;
+    /* 2348 */ void *mActorBuffer;
+    /* 234c */ CFieldPokemon *mPartyPokemons;
+    /* 2350 */ CFieldPartyNpc *mPartyNpcs;
     /* 2354 */ u8 pad_2354[0x4];
-    /* 2358 */ u8 mUnk_2358;
+    /* 2358 */ u8 mPartySlotBits;
     /* 2359 */ u8 pad_2359[0x3];
-    /* 235c */ CTextureVramBlock *mUnk_235c;
-    /* 2360 */ CTextureVramBlock *mUnk_2360;
-    /* 2364 */ CTextureVramBlock *mUnk_2364;
-    /* 2368 */ CTextureVramBlock *mUnk_2368;
-    /* 236c */ CTextureVramBlock **mUnk_236c;
-    /* 2370 */ struct Unk0200bb78 **mUnk_2370;
-    /* 2374 */ struct Unk0200bb78 **mUnk_2374;
-    /* 2378 */ struct LoadedMessageFile *mUnk_2378;
+    /* 235c */ CTextureVramBlock *mPlayerVramBlock;
+    /* 2360 */ CTextureVramBlock *mPartnerVramBlock;
+    /* 2364 */ CTextureVramBlock *mSharedVramBlock;
+    /* 2368 */ CTextureVramBlock *mPartyVramBlocks;
+    /* 236c */ CTextureVramBlock **mPartyNpcVramBlocks;
+    /* 2370 */ struct Unk0200bb78 **mChapterScriptBuffer;
+    /* 2374 */ struct Unk0200bb78 **mChapterMessageBuffer;
+    /* 2378 */ struct LoadedMessageFile *mChapterMessageFile;
 };
 
 inline CFieldContext::CFieldContext()
-    : mUnk_128(0), mUnk_1df4(0), mUnk_1df8(0), mUnk_1f14(0), mUnk_1f18(0), mUnk_1f20(0), mUnk_1f24(-1), mUnk_1f2c(-1),
-      mUnk_1f38(0), mUnk_1f3c(0), mUnk_1f40(0), mUnk_1f44(0), mUnk_2184(0), mUnk_2188(-1), mUnk_21bc(1), mUnk_2264(0),
-      mUnk_22a8(0), mUnk_2338(0), mUnk_233c(0), mUnk_2340(0), mUnk_2344(0), mUnk_2370(0), mUnk_2374(0) {
+    : mPlayer(0), mUnk_1df4(0), mEventListener(0), mStateId(0), mNextStateId(0), mTargetClearPokemon(0),
+      mUpdateFlags(-1), mNextSceneId(-1), mWildPokemonManage(0), mTargetObjectManage(0), mCommuPlayerManage(0),
+      mNpcManage(0), mPlayerGauge(0), mChapterMessageFileId(-1), mFramesPerUpdate(1), mIsRide0JumpPointsClear(FALSE),
+      mIsRide2JumpPointsClear(FALSE), mTouchedChargePokemon(0), mTouchedTeleportPokemon(0), mTouchedRideObjectId(0),
+      mTouchedPokemon(0), mChapterScriptBuffer(0), mChapterMessageBuffer(0) {
     for (s32 i = 0; i < 32; i++) {
-        mUnk_218c[i] = 0;
+        mScriptFunction[i] = 0;
     }
 }
 

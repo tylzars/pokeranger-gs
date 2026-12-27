@@ -53,16 +53,16 @@ void CCommuFieldPartnerPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a
     if (mUnk_148 == 0) {
         return;
     }
-    v1 = a1->func_v11(-1);
+    v1 = a1->GetPlayer(-1);
     if (v1 && v1->mUnk_7f4 == 3) {
         return;
     }
-    if (a1->mUnk_1f14 != 1) {
+    if (a1->mStateId != 1) {
         return;
     }
-    a1->mUnk_1f20 = a2;
-    a1->mUnk_1f18 = 0x18;
-    a1->mUnk_1f1c = 0;
+    a1->mTargetClearPokemon = a2;
+    a1->mNextStateId = 0x18;
+    a1->mNextStateArg = 0;
 }
 
 void CCommuFieldPartnerPokemonState::func_v4(CFieldContext *a1, CFieldPokemon *a2) {}

@@ -37,15 +37,15 @@ u8 data_ov002_02124644[5] = "Proc";
 
 extern u8 data_ov002_02124644[];
 
-s32 UnkStruct_02105a74::func_ov002_02105bc4() {
+s32 FieldMapScript::func_ov002_02105bc4() {
     s32 v1;
 
-    v1 = mUnk_00.mUnk_14 == 5;
+    v1 = mScript.mFileLoadState == 5;
     if (v1 == 0) {
         return 1;
     }
-    mUnk_18.Init(mUnk_3c, 0x40);
-    return mUnk_18.RunNamedFunction((mUnk_00.GetScriptBlock()), data_ov002_02124644, 0);
+    mRunner.Init(mStack, 0x40);
+    return mRunner.RunNamedFunction((mScript.GetScriptBlock()), data_ov002_02124644, 0);
 }
 
 CActor *CFieldNpcManage::func_v8() {
@@ -84,7 +84,7 @@ void CFieldActorManage::func_ov002_02105cac() {
     if (!mActors) {
         return;
     }
-    v2 = data_ov002_021260e0->mUnk_1f30;
+    v2 = gFieldContext->mMapId;
     for (v1 = 0; v1 < 0x3c; v1++) {
         v3 = GetQuestEntry(v1);
         if (v3->mMapId == v2) {

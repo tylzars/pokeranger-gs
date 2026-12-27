@@ -19,10 +19,10 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
     SoundManager *s;
     s32 d;
     struct Vec2 *q;
-    d = g->mUnk_21bc;
-    t = g->func_v30();
+    d = g->mFramesPerUpdate;
+    t = g->GetMapFrames();
     s = &gSoundManager;
-    p = g->func_v11(-1)->GetPosition();
+    p = g->GetPlayer(-1)->GetPosition();
     q = GetPosition();
     s32 k = ComputeApproxLength(q->mX - p->mX, q->mY - p->mY);
     n = FALSE;
@@ -34,7 +34,7 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
         mHeightMotion.mBaseHeight = mUnk_864 << 12;
         func_v35(-1);
         if (mUnk_930 != 0) {
-            SetPosition(g->func_v11(-1)->GetPosition());
+            SetPosition(g->GetPlayer(-1)->GetPosition());
         }
         if (n) {
             s->StartSeqArc(0x1c2);
@@ -56,13 +56,13 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
     }
     mHeightMotion.mBaseHeight = h << 12;
     if (h > -24 && h < 48) {
-        CFieldPlayer *e = g->func_v11(-1);
+        CFieldPlayer *e = g->GetPlayer(-1);
 
-        if (e->mUnk_83c == 1 && e->mUnk_840 != 0) {
+        if (e->mRideKind == 1 && e->mUnk_840 != 0) {
             return;
         }
 
-        struct Vec2 v = *g->func_v11(-1)->GetPosition();
+        struct Vec2 v = *g->GetPlayer(-1)->GetPosition();
         struct Vec2 *r = GetPosition();
 
         v.mX -= r->mX;
@@ -74,18 +74,18 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
             return;
         }
         if (mUnk_92c != 0) {
-            if (g->func_v11(-1)->func_v34(v.mX, v.mY, 20, 5, 30, 16) != 0) {
+            if (g->GetPlayer(-1)->func_v34(v.mX, v.mY, 20, 5, 30, 16) != 0) {
                 func_ov002_020ee218(29);
             }
             return;
         }
-        if (g->func_v11(-1)->func_v34(0, 0, 60, 5, 30, 16) != 0) {
+        if (g->GetPlayer(-1)->func_v34(0, 0, 60, 5, 30, 16) != 0) {
             func_ov002_020ee218(29);
         }
-        g->func_ov002_020f09e0_inline(g->mUnk_1f30, -1, g->func_ov002_020d8b50(), g->func_ov002_020d8b70(),
-                                      g->func_v11(-1)->mFacingAngle);
-        g->mUnk_1f18 = 4;
-        g->mUnk_1f1c = 30;
+        g->func_ov002_020f09e0_inline(g->mMapId, -1, g->GetReturnPointX(), g->GetReturnPointY(),
+                                      g->GetPlayer(-1)->mFacingAngle);
+        g->mNextStateId = 4;
+        g->mNextStateArg = 30;
     } else if (h < -128) {
         mUnk_928 = 0;
     }

@@ -17,7 +17,7 @@
 #define SCRIPT_TIMER_MODE_UP 2
 
 struct BackupSlotBuffer;
-struct Unk020bd320A;
+struct SaveBlock;
 
 struct Unkov026_020df464;
 class SaveData {
@@ -44,26 +44,26 @@ public:
     s32 GetMultiPartnerPokemonId();
 
     // the same view with the slot added first, as some readers build the address
-    Unk020bd320A *GetSaveValue_inline8() {
-        return (Unk020bd320A *) ((mWordOffset << 2) + (s32) mBlock);
+    SaveBlock *GetSaveValue_inline8() {
+        return (SaveBlock *) ((mWordOffset << 2) + (s32) mBlock);
     }
-    Unk020bd320A *GetSaveValue_inline() {
-        return (Unk020bd320A *) ((s32 *) mBlock + mWordOffset);
+    SaveBlock *GetSaveValue_inline() {
+        return (SaveBlock *) ((s32 *) mBlock + mWordOffset);
     }
     u8 GetSaveValue_inline2() {
-        return GetSaveValue_inline()->mUnk_00_0;
+        return GetSaveValue_inline()->mPlayerSex;
     }
     u8 GetSaveValue_inline3() {
-        return GetSaveValue_inline()->mUnk_3c ^ GetSaveValue_inline()->mUnk_1dee;
+        return GetSaveValue_inline()->mLevel ^ GetSaveValue_inline()->mLevelKey;
     }
     u8 GetSaveValue_inline4() {
-        return GetSaveValue_inline()->mUnk_3d ^ GetSaveValue_inline()->mUnk_1ded;
+        return GetSaveValue_inline()->mGauge ^ GetSaveValue_inline()->mGaugeKey;
     }
     s32 GetSaveValue_inline5() {
-        return GetSaveValue_inline()->mUnk_34 ^ GetSaveValue_inline()->mUnk_1dc8;
+        return GetSaveValue_inline()->mLevelPoints ^ GetSaveValue_inline()->mLevelPointsKey;
     }
     BOOL GetSaveValue_inline6(s32 a) {
-        return GetSaveValue_inline()->mUnk_5d0c[a] != 0;
+        return GetSaveValue_inline()->mDrawnLineLengths[a] != 0;
     }
     void GetNextScriptFunction(char *a1);
     void ClearNextScriptFunction();
@@ -164,6 +164,6 @@ public:
 
 extern SaveData gSaveData;
 
-static inline struct Unk020bd320A *GetSaveValue_inline7(void) {
-    return (struct Unk020bd320A *) ((s32) gSaveData.mBlock + (gSaveData.mWordOffset << 2));
+static inline struct SaveBlock *GetSaveValue_inline7(void) {
+    return (struct SaveBlock *) ((s32) gSaveData.mBlock + (gSaveData.mWordOffset << 2));
 }

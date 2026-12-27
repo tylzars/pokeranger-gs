@@ -173,9 +173,9 @@ BOOL MapPlacementData::CreateLayers() {
     s32 magic;
 
     if (mIsCreated == FALSE) {
-        isLoaded = mFile.mUnk_14 == 5;
+        isLoaded = mFile.mFileLoadState == 5;
         if (isLoaded != FALSE) {
-            if (ArchiveLoadFromMemory(&mapArchive, "MPK", mFile.mUnk_0c) != 0) {
+            if (ArchiveLoadFromMemory(&mapArchive, "MPK", mFile.mData) != 0) {
                 layerData = NULL;
                 fileCount = mapArchive.mFatData->mNumFiles;
                 for (i = 0; i < fileCount; i++) {

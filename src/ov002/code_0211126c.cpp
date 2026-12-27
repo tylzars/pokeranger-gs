@@ -49,7 +49,7 @@ void CCommuFieldGameOverState::Enter(CFieldContext *a1) {
     gSoundManager.StopSeq(0);
     gSoundManager.LoadSeqGroupTwin(0x35);
     gSoundManager.StartSeq(0x34, 0);
-    a1->func_v11(-1)->func_ov002_02100c18();
+    a1->GetPlayer(-1)->func_ov002_02100c18();
 }
 
 void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
@@ -58,7 +58,7 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
     s32 v3;
     s32 i;
 
-    a1->func_v11(-1);
+    a1->GetPlayer(-1);
     v1 = GetCommuDataManager();
     switch (mUnk_10) {
         case 0:
@@ -120,8 +120,8 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
             }
             if (j >= 4) {
                 gCommuData.mSyncSteps[v2->GetAid()] = 0;
-                if (a1->mUnk_1f2c < 0) {
-                    a1->mUnk_1f2c = SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
+                if (a1->mNextSceneId < 0) {
+                    a1->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
                 }
                 mUnk_10 = 6;
             } else {
@@ -138,8 +138,8 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
             }
             gCommuData.mSyncSteps[v1->GetAid()] = 0;
             gCommuData.mFailReason = 0xa;
-            if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
+            if (a1->mNextSceneId < 0) {
+                a1->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
             }
             mUnk_10 = 6;
             break;
@@ -152,10 +152,10 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CCommuFieldGameOverState::Leave(CFieldContext *a1) {
-    a1->mUnk_1f68 = 0xffff;
-    a1->mUnk_1f6a = 0;
-    a1->mUnk_1f6c = 0;
-    a1->mUnk_1f6e = 0;
+    a1->mJumpMapId = 0xffff;
+    a1->mJumpStartPoint = 0;
+    a1->mJumpX = 0;
+    a1->mJumpY = 0;
 }
 
 void CCommuFieldGameOverState::DrawState() {}

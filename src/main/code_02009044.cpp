@@ -161,7 +161,7 @@ void LoadedMessageFile::Load(s32 fileId, struct Unk0200bb78 **buffer) {
     CBinaryFileLoadManage *loadManage = gBinaryFileLoadManage;
     if (loadManage->mIsAsync == 0) {
         loadManage->Load(&mFile, fileId, buffer, 0);
-        mData = (struct MessageFileData *) mFile.mUnk_0c;
+        mData = (struct MessageFileData *) mFile.mData;
         for (u32 i = 0; i < mData->mMessageCount; i++) {
             mData->mMessages[i] += (s32) mData;
         }
@@ -191,7 +191,7 @@ s32 LoadedMessageFile::GetMessageCount() {
 }
 
 static inline s32 TryFinishLoad_inline(struct LoadedMessageFile *a0) {
-    return a0->mFile.mUnk_14 == 5;
+    return a0->mFile.mFileLoadState == 5;
 }
 
 BOOL LoadedMessageFile::TryFinishLoad() {
@@ -201,7 +201,7 @@ BOOL LoadedMessageFile::TryFinishLoad() {
     if (TryFinishLoad_inline(this)) {
         u32 i;
 
-        mData = (struct MessageFileData *) mFile.mUnk_0c;
+        mData = (struct MessageFileData *) mFile.mData;
         for (i = 0; i < mData->mMessageCount; i++) {
             mData->mMessages[i] += (s32) mData;
         }

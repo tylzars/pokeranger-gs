@@ -67,7 +67,7 @@ s32 CFieldPlayerControl::func_v0(s32 a1, s32 a2) {
     Vec2 *p = mUnk_08->GetPosition();
     CFieldPlayer *b = mUnk_08;
 
-    d = b->mUnk_83c;
+    d = b->mRideKind;
     y = p->mY - (b->mHeightMotion.mBaseHeight + b->mHeightMotion.mOffset);
     x = p->mX;
     switch (d) {
@@ -88,12 +88,12 @@ s32 CFieldPlayerControl::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unkov002_020d3fe4E *v7;
-    struct Unkov002_020d3fe4E *v8;
+    struct RideJumpPoint *v7;
+    struct RideJumpPoint *v8;
 
     data_ov002_021298b0.func_ov002_020ecc30(&mUnk_10);
-    if (a1->func_v11(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
-        if (a1->func_v11(-1)->mUnk_7f4 != 0) {
+    if (a1->GetPlayer(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
+        if (a1->GetPlayer(-1)->mUnk_7f4 != 0) {
             v3 = a2 - mUnk_08->GetPosition()->mX;
             v6 = FX_Atan2Idx(a3 - mUnk_08->GetPosition()->mY, v3);
             v4 = mUnk_08->mFacingAngle;
@@ -101,17 +101,17 @@ s32 CFieldPlayerControl::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
             if (AbsValue((s16) (v6 - v4)) < 0x3000) {
                 mUnk_68 = 1;
             }
-            v6 = mUnk_08->mUnk_83c;
+            v6 = mUnk_08->mRideKind;
             switch (v6) {
                 case 0:
-                    v7 = &a1->mUnk_2224[v5];
-                    if (v7 != 0 && v7->mUnk_04_0 != 0) {
+                    v7 = &a1->mRide0JumpPoints[v5];
+                    if (v7 != 0 && v7->mIsSet != 0) {
                         mUnk_68 = 1;
                     }
                     break;
                 case 2:
-                    v8 = &a1->mUnk_2268[v5];
-                    if (v8 != 0 && v8->mUnk_04_0 != 0) {
+                    v8 = &a1->mRide2JumpPoints[v5];
+                    if (v8 != 0 && v8->mIsSet != 0) {
                         mUnk_68 = 1;
                     }
                     break;
@@ -160,7 +160,7 @@ u16 CFieldPlayerControl::func_v2(CFieldContext *a1, u16 a2) {
     s32 v2;
     s32 v3;
 
-    if ((u32) a1->mUnk_1f18 <= 1) {
+    if ((u32) a1->mNextStateId <= 1) {
         v1 = 0;
         v2 = 0;
         v3 = 0;
@@ -189,15 +189,16 @@ u16 CFieldPlayerControl::func_v2(CFieldContext *a1, u16 a2) {
 }
 
 u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
-    if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0) {
+    if (a1->mStateId == 1 && a1->mNextStateId == 0) {
         if ((a2 & 1) &&
-            (a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
-            (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
+            (a1->GetPlayer(-1)->mUnk_7f4 == 0 || a1->GetPlayer(-1)->mUnk_7f4 == 1 ||
+             a1->GetPlayer(-1)->mUnk_7f4 == 2) &&
+            (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mUnk_870 == 0)) {
             Vec2 b = *mUnk_08->GetPosition();
             CFieldPlayer *c = mUnk_08;
             s32 f = c->mUnk_800 + 0x20000;
             u16 g = c->mFacingAngle;
-            CFieldActorManage *h = a1->mUnk_1f44;
+            CFieldActorManage *h = a1->mNpcManage;
             CFieldNpc *d = NULL;
             s32 e = 0x100000;
             u32 i;
@@ -208,7 +209,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
                     Vec2 k;
                     func_ov002_0210173c_inline(k, *j->GetPosition(), b);
                     s32 l = func_ov002_0210173c_inline2(k);
-                    if (l < e && l <= f + j->mUnk_804) {
+                    if (l < e && l <= f + j->mTouchRadius) {
                         u16 m = FX_Atan2Idx(k.mY, k.mX) - g;
                         if (m <= 0x2000 || m >= 0xe000) {
                             d = j;
@@ -222,7 +223,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
                 return 1;
             }
 
-            CFieldTargetObjectManage *n = a1->mUnk_1f3c;
+            CFieldTargetObjectManage *n = a1->mTargetObjectManage;
             s32 p = 0x100000;
             CFieldTargetObject *o = NULL;
             for (u32 i = 0; i < n->mActorCount; i++) {
@@ -247,7 +248,7 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
         }
         if (a2 & 0x800) {
             CFieldPlayer *c = mUnk_08;
-            if (c->mUnk_828 != 0) {
+            if (c->mIsRiding != 0) {
                 if (c->mUnk_7f8 >= data_ov002_021244c8->mUnk_08 && c->mUnk_7f4 != 0) {
                     mUnk_68 = 1;
                     return 0x800;
@@ -257,12 +258,12 @@ u16 CFieldPlayerControl::func_v1(CFieldContext *a1, u16 a2) {
                     mUnk_08->func_ov002_021012a4(-1);
                     return 0x800;
                 }
-            } else if (!gSaveData.GetSaveValue_inline()->mUnk_00_9 && a1->mUnk_22b8 != 6 && a1->mUnk_22b8 != 5 &&
-                       a1->mUnk_22b8 != 11 && data_ov002_0212981c.mActorCount != 0) {
+            } else if (!gSaveData.GetSaveValue_inline()->mIsPartyHidden && a1->mMapKind != 6 && a1->mMapKind != 5 &&
+                       a1->mMapKind != 11 && data_ov002_0212981c.mActorCount != 0) {
                 switch (c->mUnk_7f4) {
                     case 0:
                     case 1:
-                        a1->mUnk_2334.mUnk_00_0 = 1;
+                        a1->mTouchFlags.mStartsPartyAbsorb = 1;
                         return 0x800;
                 }
             }
@@ -305,15 +306,15 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
     s32 c = 0;
     s32 d = 0;
     s32 e = 0;
-    s32 f = a->mUnk_21bc;
+    s32 f = a->mFramesPerUpdate;
     s32 g = 0xffff;
     CMapPlacementDataLayerFloorAttribute *h =
-        (CMapPlacementDataLayerFloorAttribute *) a->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
+        (CMapPlacementDataLayerFloorAttribute *) a->mPlacementData.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
     if (h != NULL) {
         e = h->GetTile(h->GetTileIndexAtPosition(mUnk_08->GetPosition()));
     }
     CMapPlacementDataLayerWallAttribute *i =
-        (CMapPlacementDataLayerWallAttribute *) a->mUnk_1f74.FindLayer(MAP_LAYER_WALL_ATTRIBUTE);
+        (CMapPlacementDataLayerWallAttribute *) a->mPlacementData.FindLayer(MAP_LAYER_WALL_ATTRIBUTE);
     if (i != NULL) {
         i->GetTile(i->GetTileIndexAtPosition(mUnk_08->GetPosition()));
     }
@@ -321,7 +322,7 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
     Vec2 k;
     k.mX = 0;
     k.mY = 0;
-    switch (a->func_v11(-1)->mUnk_7f4) {
+    switch (a->GetPlayer(-1)->mUnk_7f4) {
         case 3:
             func_ov002_02101bac_inline4(k, *mUnk_08->GetPosition(), mUnk_08->mUnk_834);
             if (mUnk_08->mUnk_834.mX != 0 || mUnk_08->mUnk_834.mY != 0) {
@@ -357,7 +358,7 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
             }
             s32 x = func_ov002_02101bac_inline6(k);
             s32 m;
-            switch (mUnk_08->mUnk_83c) {
+            switch (mUnk_08->mRideKind) {
                 case 0:
                     m = 0x2ccc;
                     break;
@@ -368,14 +369,14 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
                     m = 0x2ccc;
                     break;
                 default:
-                    if (a->mUnk_22b8 == 1) {
+                    if (a->mMapKind == 1) {
                         m = 0x1333;
                     } else if (e == 14 || e == 31) {
                         m = 0x1000;
                     } else {
                         m = mUnk_08->mUnk_7fc;
                     }
-                    if (a->mUnk_22b8 == 11) {
+                    if (a->mMapKind == 11) {
                         m /= 2;
                     }
                     break;
@@ -475,8 +476,8 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
             }
             if (h != NULL) {
                 s32 q = h->GetTile(h->GetTileIndexAtPosition(mUnk_08->GetPosition()));
-                s32 s = gSaveData.GetSaveValue_inline()->mUnk_1e08;
-                s32 r = gSaveData.GetSaveValue_inline()->mUnk_1e04;
+                s32 s = gSaveData.GetSaveValue_inline()->mFloorCarrySpeed;
+                s32 r = gSaveData.GetSaveValue_inline()->mFloorPushSpeed;
                 switch (q) {
                     case 15:
                         k.mY -= r;
@@ -607,10 +608,10 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
                         break;
                 }
             }
-            Unk020bd320A *y = gSaveData.GetSaveValue_inline();
-            s32 t = y->mUnk_1e00;
+            SaveBlock *y = gSaveData.GetSaveValue_inline();
+            s32 t = y->mPushSpeed;
             if (t != 0) {
-                s32 u = y->mUnk_1dfc >> 4;
+                s32 u = y->mPushAngle >> 4;
                 k.mX += MUL_FIXED12_ROUNDED(t, FX_SinCosTable_[u * 2 + 1]);
                 k.mY += MUL_FIXED12_ROUNDED(t, FX_SinCosTable_[u * 2]);
                 j = TRUE;
@@ -619,7 +620,7 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
                 m = func_ov002_02101bac_inline6(k);
             }
             mUnk_08->mAnimSpeed = 0x1000;
-            switch (mUnk_08->mUnk_83c) {
+            switch (mUnk_08->mRideKind) {
                 case 0:
                     func_ov002_02102f0c(j, a, &k, m, 0);
                     break;
@@ -630,7 +631,7 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
                     func_ov002_02103b98(j, a, &k, m, 0);
                     break;
                 default:
-                    if (a->mUnk_22b8 == 1) {
+                    if (a->mMapKind == 1) {
                         func_ov002_02102e44(j, a, &k, m, 0, 0x199, 0xcc);
                     } else if (b) {
                         func_ov002_02102e44(j, a, &k, m, 0, 0x199, 0x51);
@@ -644,14 +645,14 @@ s32 CFieldPlayerControl::func_v9(CFieldContext *a) {
             break;
         }
     }
-    struct CPlayerGauge *v = a->mUnk_2184;
+    struct CPlayerGauge *v = a->mPlayerGauge;
     if (v->mState != PLAYER_GAUGE_STATE_HIDDEN) {
         if (mUnk_40 != 0 || mUnk_24.mUnk_10 != 0 || mUnk_68 != 0) {
             v->func_ov002_02101bac_inline();
             mUnk_70 = 0;
         } else if (v->mState == PLAYER_GAUGE_STATE_SMALL && mUnk_08->mUnk_870 == 0) {
             if (mUnk_70++ >= 13) {
-                a->mUnk_2184->func_ov002_02101bac_inline2();
+                a->mPlayerGauge->func_ov002_02101bac_inline2();
                 mUnk_70 = 0;
             }
         }
@@ -678,7 +679,7 @@ void CFieldPlayerControl::func_ov002_02102c8c(BOOL a1, CFieldContext *a2, Vec2 *
     CFieldPlayer *v7;
     Vec2 b8;
 
-    v1 = a2->mUnk_21bc;
+    v1 = a2->mFramesPerUpdate;
     if (a1 != 0) {
         mUnk_08->mUnk_7f8 = a4;
         v5 = mUnk_40 != 0 || mUnk_24.mUnk_10 != 0 ? 2 : 1;
@@ -705,7 +706,7 @@ void CFieldPlayerControl::func_ov002_02102d74(BOOL a1, CFieldContext *a2, Vec2 *
     Vec2 *v3;
     Vec2 b8;
 
-    v1 = a2->mUnk_21bc;
+    v1 = a2->mFramesPerUpdate;
     if (a1 != 0) {
         mUnk_08->mUnk_7f8 = a4;
         v3 = mUnk_08->GetPosition();
@@ -755,16 +756,16 @@ static inline void func_ov002_02102f0c_inline4(Vec2 &c, const Vec2 &a, const Vec
     c.mY = e;
 }
 
-static inline struct Unkov002_020d3fe4E *func_ov002_02102f0c_inline5(CFieldContext *a, u16 b) {
-    return &a->mUnk_2224[(u16) (b >> 13)];
+static inline struct RideJumpPoint *func_ov002_02102f0c_inline5(CFieldContext *a, u16 b) {
+    return &a->mRide0JumpPoints[(u16) (b >> 13)];
 }
 
-static inline struct Unkov002_020d3fe4E *func_ov002_02103b98_inline(CFieldContext *a, u16 b) {
-    return &a->mUnk_2268[(u16) (b >> 13)];
+static inline struct RideJumpPoint *func_ov002_02103b98_inline(CFieldContext *a, u16 b) {
+    return &a->mRide2JumpPoints[(u16) (b >> 13)];
 }
 
 void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5) {
-    s32 step = a2->mUnk_21bc;
+    s32 step = a2->mFramesPerUpdate;
     Vec2 d;
     SoundManager *player = &gSoundManager;
 
@@ -772,7 +773,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Vec2 *
         (mUnk_08->mUnk_870 == 0 || mUnk_08->mUnk_870 == 4)) {
         mUnk_08->mUnk_870 = 1;
         if (gSaveData.GetSaveValue_inline()->mUnk_00_7 == 0) {
-            a2->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
+            a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
     }
     d.mX = 0;
@@ -788,7 +789,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Vec2 *
                 d.mY = 0;
             }
             func_ov002_02104704(a2, &d, a1 != 0 ? data_ov002_021244c8->mUnk_10 : data_ov002_021244c8->mUnk_14);
-            if (a2->func_v11(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
+            if (a2->GetPlayer(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
                 mUnk_08->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
             } else {
                 mUnk_08->mDrawImp.ClearAfterimages();
@@ -815,14 +816,14 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Vec2 *
             mUnk_08->mUnk_870 = 3;
             {
                 u16 a = FX_Atan2Idx(mUnk_4c.mY, mUnk_4c.mX) - 0x3000;
-                struct Unkov002_020d3fe4E *e = func_ov002_02102f0c_inline5(a2, a);
+                struct RideJumpPoint *e = func_ov002_02102f0c_inline5(a2, a);
 
                 s32 sound = 0xf;
 
-                if (e->mUnk_04_0) {
+                if (e->mIsSet) {
                     s32 x, y;
-                    y = e->mUnk_02 << 12;
-                    x = e->mUnk_00 << 12;
+                    y = e->mY << 12;
+                    x = e->mX << 12;
                     Vec2 *p = mUnk_08->GetPosition();
                     s32 dx = x - p->mX;
                     s32 dy = y - p->mY;
@@ -895,7 +896,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Vec2 *
                 mUnk_08->mUnk_840 = 0;
                 mUnk_08->mDrawImp.StopAfterimages(1);
                 if (gSaveData.GetSaveValue_inline()->mUnk_00_7 == 0) {
-                    a2->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
+                    a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
                 }
             }
             d = *mUnk_08->GetPosition();
@@ -916,13 +917,13 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Vec2 *
 
 void CFieldPlayerControl::func_ov002_021036ac(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5) {
     SoundManager *snd = &gSoundManager;
-    s32 step = a2->mUnk_21bc;
+    s32 step = a2->mFramesPerUpdate;
     Vec2 d;
 
     if (mUnk_68 != 0 && mUnk_08->mUnk_7f8 >= data_ov002_021244c8->mUnk_08 && mUnk_08->mUnk_7f4 != 0 &&
         mUnk_08->mUnk_870 == 0) {
         mUnk_08->mUnk_870 = 1;
-        a2->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
+        a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     d.mX = 0;
     d.mY = 0;
@@ -937,7 +938,7 @@ void CFieldPlayerControl::func_ov002_021036ac(BOOL a1, CFieldContext *a2, Vec2 *
                 d.mY = 0;
             }
             func_ov002_02104704(a2, &d, a1 != 0 ? data_ov002_021244c8->mUnk_10 : data_ov002_021244c8->mUnk_14);
-            if (a2->func_v11(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
+            if (a2->GetPlayer(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
                 mUnk_08->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
             } else {
                 mUnk_08->mDrawImp.ClearAfterimages();
@@ -983,7 +984,7 @@ void CFieldPlayerControl::func_ov002_021036ac(BOOL a1, CFieldContext *a2, Vec2 *
                 mUnk_08->mUnk_870 = 0;
                 mUnk_08->mUnk_840 = 0;
                 mUnk_08->mDrawImp.StopAfterimages(1);
-                a2->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
+                a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
             }
             d = *mUnk_08->GetPosition();
             func_ov002_02104334(0, a2, a3, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
@@ -1008,7 +1009,7 @@ static inline s32 func_ov002_02103b98_inline2(s32 a, s32 t, s32 n) {
 }
 
 void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Vec2 *a3, s32 a4, s32 a5) {
-    s32 step = a2->mUnk_21bc;
+    s32 step = a2->mFramesPerUpdate;
     Vec2 d;
     SaveData *b = &gSaveData;
 
@@ -1016,7 +1017,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Vec2 *
         (mUnk_08->mUnk_870 == 0 || mUnk_08->mUnk_870 == 4)) {
         mUnk_08->mUnk_870 = 1;
         if (b->GetSaveValue_inline()->mUnk_00_7 == 0) {
-            a2->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
+            a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
     }
     d.mX = 0;
@@ -1032,7 +1033,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Vec2 *
                 d.mY = 0;
             }
             func_ov002_02104704(a2, &d, a1 != 0 ? data_ov002_021244c8->mUnk_10 : data_ov002_021244c8->mUnk_14);
-            if (a2->func_v11(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
+            if (a2->GetPlayer(-1)->mUnk_7f8 >= data_ov002_021244c8->mUnk_08) {
                 mUnk_08->mDrawImp.StartAfterimages(2, 2, 0x7fff, 0);
             } else {
                 mUnk_08->mDrawImp.ClearAfterimages();
@@ -1059,13 +1060,13 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Vec2 *
             mUnk_08->mUnk_870 = 3;
             {
                 u16 a = FX_Atan2Idx(mUnk_4c.mY, mUnk_4c.mX) - 0x3000;
-                struct Unkov002_020d3fe4E *e = func_ov002_02103b98_inline(a2, a);
+                struct RideJumpPoint *e = func_ov002_02103b98_inline(a2, a);
                 mUnk_08->mAlpha = 0xc;
 
-                if (e->mUnk_04_0) {
+                if (e->mIsSet) {
                     s32 x, y;
-                    y = e->mUnk_02 << 12;
-                    x = e->mUnk_00 << 12;
+                    y = e->mY << 12;
+                    x = e->mX << 12;
                     Vec2 *p = mUnk_08->GetPosition();
                     s32 dx = x - p->mX;
                     s32 dy = y - p->mY;
@@ -1129,7 +1130,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Vec2 *
                 mUnk_08->mUnk_840 = 0;
                 mUnk_08->mDrawImp.StopAfterimages(1);
                 if (b->GetSaveValue_inline()->mUnk_00_7 == 0) {
-                    a2->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
+                    a2->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
                 }
             }
             d = *mUnk_08->GetPosition();
@@ -1157,7 +1158,7 @@ void CFieldPlayerControl::func_ov002_02104334(BOOL a1, CFieldContext *a2, Vec2 *
                                               s32 a8, s32 a9) {
     CFieldContext *g = a2;
     struct Vec2 *p = a3;
-    s32 d = g->mUnk_21bc;
+    s32 d = g->mFramesPerUpdate;
     s32 h = mUnk_08->mUnk_7f8;
     struct Vec2 v;
     struct Vec2 r;
@@ -1259,7 +1260,7 @@ static inline s32 func_ov002_02104704_inline(s32 a0, s32 a1) {
 
 void CFieldPlayerControl::func_ov002_02104704(CFieldContext *a1, struct Vec2 *a2, s32 a3) {
     Vec2 v1 = *a2;
-    s32 v2 = a1->mUnk_21bc;
+    s32 v2 = a1->mFramesPerUpdate;
     s32 v4;
 
     if (v2 != 1) {
@@ -1271,18 +1272,18 @@ void CFieldPlayerControl::func_ov002_02104704(CFieldContext *a1, struct Vec2 *a2
         Vec2 v3;
 
         if (a2->mX > 0) {
-            v3.mX = FX_Mul(v1.mX - func_ov002_02104704_inline(data_ov002_021244c8->mUnk_0c, a1->mUnk_21bc << 12),
+            v3.mX = FX_Mul(v1.mX - func_ov002_02104704_inline(data_ov002_021244c8->mUnk_0c, a1->mFramesPerUpdate << 12),
                            data_ov002_021244c8->mUnk_00);
         } else {
-            v3.mX = FX_Mul(v1.mX + func_ov002_02104704_inline(data_ov002_021244c8->mUnk_0c, a1->mUnk_21bc << 12),
+            v3.mX = FX_Mul(v1.mX + func_ov002_02104704_inline(data_ov002_021244c8->mUnk_0c, a1->mFramesPerUpdate << 12),
                            data_ov002_021244c8->mUnk_00);
         }
         v3.mY = 0;
-        a1->mUnk_b0.func_ov002_020d3bb0(v3, MUL_FIXED12_ROUNDED(a3, a1->mUnk_21bc << 12));
+        a1->mCamera.SetGoalOffset(v3, MUL_FIXED12_ROUNDED(a3, a1->mFramesPerUpdate << 12));
         return;
     }
-    v4 = MUL_FIXED12_ROUNDED(a3, a1->mUnk_21bc << 12);
-    a1->mUnk_b0.func_ov002_020d3bb0(Unk020031acB(0, 0), v4);
+    v4 = MUL_FIXED12_ROUNDED(a3, a1->mFramesPerUpdate << 12);
+    a1->mCamera.SetGoalOffset(Unk020031acB(0, 0), v4);
 }
 
 void CFieldPlayerControl::func_ov002_021048f4() {
@@ -1304,7 +1305,7 @@ void CFieldPlayerControl::func_ov002_021048f4() {
     mUnk_08->mDrawImp.ClearAfterimages();
     mUnk_08->func_ov002_021005e0();
     v1 = mUnk_08;
-    if (v1->mUnk_828 != 0) {
+    if (v1->mIsRiding != 0) {
         v1->mUnk_7f8 = 0;
     }
     mUnk_08->func_ov002_02100c50();
@@ -1322,7 +1323,7 @@ static inline void func_ov002_0210496c_inline2(Vec2 &c, s32 a, s32 b) {
 void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
     s32 c;
     CFieldPlayer *b = mUnk_08;
-    c = a->mUnk_21bc;
+    c = a->mFramesPerUpdate;
     switch (b->mUnk_854) {
         case 0: {
             Vec2 *g = b->GetPosition();
@@ -1345,7 +1346,7 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
             }
             Vec2 d;
             func_ov002_0210496c_inline2(d, 0, -func_ov002_0210496c_inline(mUnk_08->mHeightMotion));
-            a->mUnk_b0.func_ov002_020d3bb0(*&d, 0x200000);
+            a->mCamera.SetGoalOffset(*&d, 0x200000);
             return;
         }
         case 3:
@@ -1362,7 +1363,7 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
             b->mHeightMotion.mBaseHeight = func_ov002_0210496c_inline(b->mHeightMotion) - c * b->mUnk_834.mY;
             if (func_ov002_0210496c_inline(mUnk_08->mHeightMotion) <= 0) {
                 mUnk_08->mHeightMotion.mBaseHeight = 0;
-                a->mUnk_b0.func_ov002_020d3bc8();
+                a->mCamera.ResetOffset();
                 mUnk_08->mUnk_854 = 2;
                 mUnk_08->func_v5(0x200, 0);
                 mUnk_08->func_ov002_020f7a40(1, 0);
@@ -1373,7 +1374,7 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
                 }
                 Vec2 e;
                 func_ov002_0210496c_inline2(e, 0, -func_ov002_0210496c_inline(mUnk_08->mHeightMotion));
-                a->mUnk_b0.func_ov002_020d3bb0(*&e, 0x200000);
+                a->mCamera.SetGoalOffset(*&e, 0x200000);
                 return;
             }
         }
@@ -1383,20 +1384,20 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
                 return;
             }
             mUnk_08->func_ov002_021005e0();
-            if (gSaveData.GetSaveValue_inline()->mUnk_00_8) {
+            if (gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
                 data_ov002_0212981c.func_ov002_020eb058(0, 6);
             } else {
                 data_ov002_0212981c.func_ov002_020eb058(0, 7);
             }
-            gSaveData.GetSaveValue_inline()->mUnk_00_9 = 0;
-            gSaveData.GetSaveValue_inline()->mUnk_00_15 = 0;
-            gSaveData.GetSaveValue_inline()->mUnk_00_16 = 0;
+            gSaveData.GetSaveValue_inline()->mIsPartyHidden = 0;
+            gSaveData.GetSaveValue_inline()->mIsPartnerHidden = 0;
+            gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden = 0;
             return;
     }
 }
 
 void CFieldPlayerControl::func_ov002_02104cdc(CFieldContext *a1) {
-    s32 v1 = a1->mUnk_21bc;
+    s32 v1 = a1->mFramesPerUpdate;
 
     switch (mUnk_08->mUnk_870) {
         case 5:
@@ -1416,7 +1417,7 @@ void CFieldPlayerControl::func_ov002_02104cdc(CFieldContext *a1) {
             mUnk_08->set_874_inline(0);
         case 7:
             if (mUnk_08->mAnimPlayer.mNewPointMask & 2) {
-                switch (mUnk_08->mUnk_83c) {
+                switch (mUnk_08->mRideKind) {
                     case 0:
                         gSoundManager.StartStreamTwin(0xf3, 0x40);
                         break;
@@ -1441,8 +1442,8 @@ void CFieldPlayerControl::func_ov002_02104cdc(CFieldContext *a1) {
                     v2.mPosition.mY += (v4[1] - v4[2]) << 4;
                 }
                 gEnvEffectManage.SpawnEffect((&v2));
-                a1->mUnk_b0.mUnk_5c = 1;
-                a1->mUnk_b0.mUnk_60 = 2;
+                a1->mCamera.mIsShaking = TRUE;
+                a1->mCamera.mShakeRange = 2;
                 mUnk_08->func_v36();
                 mUnk_08->set_848_inline(-1);
                 mUnk_08->set_870_inline(8);
@@ -1460,7 +1461,7 @@ void CFieldPlayerControl::func_ov002_02104cdc(CFieldContext *a1) {
             if (mUnk_08->get_874_inline() < mUnk_08->get_878_inline()) {
                 return;
             }
-            a1->mUnk_b0.mUnk_5c = 0;
+            a1->mCamera.mIsShaking = FALSE;
             mUnk_08->set_848_inline(0);
             mUnk_08->set_870_inline(0xa);
             mUnk_08->func_ov002_021005e0();

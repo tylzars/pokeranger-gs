@@ -49,7 +49,7 @@ UnkStruct_020d0958::UnkStruct_020d0958() {
 }
 
 static inline u8 func_ov030_020d0968_inline(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_00_0;
+    return gSaveData.GetSaveValue_inline()->mPlayerSex;
 }
 
 s32 UnkStruct_020d0958::func_ov030_020d0968(s32 a1) {

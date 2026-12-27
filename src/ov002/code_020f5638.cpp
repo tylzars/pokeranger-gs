@@ -47,8 +47,8 @@ s32 CFieldTargetObjectTreasureEffect::func_v33(s32 a1) {
     Enable();
     RestartAnim();
     func_v5(0x20 << a1, 0);
-    v1 = data_ov002_021260e0;
-    v2 = v1->func_ov002_020d8a9c(GetPosition(), 0x30, 0x60, 0x260);
+    v1 = gFieldContext;
+    v2 = v1->ComputeDistanceVolume(GetPosition(), 0x30, 0x60, 0x260);
     if (v2 > 0) {
         gSoundManager.StartSeqArcWithVolume(data_ov002_02123c90[a1], v2);
     }

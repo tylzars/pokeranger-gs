@@ -78,8 +78,8 @@ void CFieldRestartState::Proc(CFieldContext *context, s32 frameStep) {
     if (gScreenFaders.IsFading(1) != 0) {
         return;
     }
-    if (context->mUnk_1f2c < 0) {
-        context->mUnk_1f2c = SCENE_ID_FIELD;
+    if (context->mNextSceneId < 0) {
+        context->mNextSceneId = SCENE_ID_FIELD;
     }
 }
 

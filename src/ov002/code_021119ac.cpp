@@ -58,7 +58,7 @@ CCommuFieldAreaChangeState::~CCommuFieldAreaChangeState() {}
 
 void CCommuFieldAreaChangeState::Enter(CFieldContext *a1) {
     mUnk_04 = 0;
-    a1->mUnk_1f64 = 0xcbaff;
+    a1->mActiveFlags = 0xcbaff;
 }
 
 void CCommuFieldAreaChangeState::Leave(CFieldContext *a1) {}
@@ -87,8 +87,8 @@ void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
             }
             mUnk_04 = 8;
         case 8:
-            if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = SCENE_ID_COMMU_AREA_CHANGE;
+            if (a1->mNextSceneId < 0) {
+                a1->mNextSceneId = SCENE_ID_COMMU_AREA_CHANGE;
             }
             break;
     }

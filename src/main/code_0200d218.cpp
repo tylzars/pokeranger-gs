@@ -68,7 +68,7 @@ CNCGRFile::CNCGRFile() : mCharData(NULL) {}
 CNCGRFile::~CNCGRFile() {}
 
 s32 CNCGRFile::OnLoad() {
-    if (((CNCGRFile *) mUnk_0c)->UnpackObjCharsFile(&mCharData) != 0) {
+    if (((CNCGRFile *) mData)->UnpackObjCharsFile(&mCharData) != 0) {
         return 1;
     }
     mCharData = NULL;

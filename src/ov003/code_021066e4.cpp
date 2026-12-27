@@ -99,20 +99,20 @@ struct Unkov003_020f26f4B;
 
 CSkyCaptureBeforeState::CSkyCaptureBeforeState() : mUnk_1c(0) {}
 
-static inline struct Unk020bd320A *func_v0_inline(SaveData *a) {
-    return (struct Unk020bd320A *) &((s32 *) a->mBlock)[a->mWordOffset];
+static inline struct SaveBlock *func_v0_inline(SaveData *a) {
+    return (struct SaveBlock *) &((s32 *) a->mBlock)[a->mWordOffset];
 }
 
 static inline s32 func_v0_inline2(SaveData *a) {
-    return func_v0_inline(a)->mUnk_34 ^ func_v0_inline(a)->mUnk_1dc8;
+    return func_v0_inline(a)->mLevelPoints ^ func_v0_inline(a)->mLevelPointsKey;
 }
 
 static inline u8 func_v0_inline3(SaveData *a) {
-    return func_v0_inline(a)->mUnk_3c ^ func_v0_inline(a)->mUnk_1dee;
+    return func_v0_inline(a)->mLevel ^ func_v0_inline(a)->mLevelKey;
 }
 
 static inline u8 func_v0_inline4(SaveData *a) {
-    return func_v0_inline(a)->mUnk_3e;
+    return func_v0_inline(a)->mSecondGauge;
 }
 
 static inline u8 func_v0_inline5(SaveData *a) {
@@ -120,7 +120,7 @@ static inline u8 func_v0_inline5(SaveData *a) {
 }
 
 static inline u8 func_v0_inline6(SaveData *a, s32 b) {
-    return func_v0_inline(a)->mUnk_40[b];
+    return func_v0_inline(a)->mCustomUpgradeLevels[b];
 }
 
 static inline void func_ov003_02106744_inline(struct CaptureSetup *p) {
@@ -176,9 +176,9 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     e->mSecondGaugeValue = func_v0_inline4(h);
     e->mSecondGaugeMax = h->GetSecondGaugeMax();
     e->mUnk_0d = func_v0_inline5(h);
-    struct Unk020bd320A *w = func_v0_inline(h);
+    struct SaveBlock *w = func_v0_inline(h);
     for (s32 j = 0; j < 7; j++) {
-        e->mUnk_11[j] = w->mUnk_40[j];
+        e->mUnk_11[j] = w->mCustomUpgradeLevels[j];
     }
     e->mUnk_18 = h->mUnk_0c;
 

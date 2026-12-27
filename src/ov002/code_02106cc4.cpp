@@ -94,7 +94,7 @@ CFieldUpperNormal::~CFieldUpperNormal() {
 void CFieldUpperNormal::func_v2() {
     Vec2 *v3;
 
-    v3 = data_ov002_021260e0->func_v11(-1)->GetPosition();
+    v3 = gFieldContext->GetPlayer(-1)->GetPosition();
     func_v17(v3->mX >> 0xf, v3->mY >> 0xf);
 }
 
@@ -201,7 +201,7 @@ s32 CFieldUpperNormal::func_v5() {
                 break;
             }
             func_ov002_02107c98();
-            func_ov002_02107e00(data_ov002_021260e0->func_v31()->mUnk_76);
+            func_ov002_02107e00(gFieldContext->GetMapParams()->mUnk_76);
             {
                 CFieldUpperMap *q = mUnk_23e8;
                 if (q != 0) {
@@ -222,7 +222,7 @@ s32 CFieldUpperNormal::func_v5() {
             if (mUnk_23e8->Load(1, 2, 8) == 0) {
                 break;
             }
-            func_v18(data_ov002_021260e0->mUnk_1f34);
+            func_v18(gFieldContext->mMapScreenFileId);
             mUnk_23f4 = 3;
         case 3:
             if (func_v19() == 0) {
@@ -238,7 +238,7 @@ s32 CFieldUpperNormal::func_v5() {
 
 void CFieldUpperNormal::func_v12() {
     mUnk_23f8 = 0;
-    func_v18(data_ov002_021260e0->mUnk_1f34);
+    func_v18(gFieldContext->mMapScreenFileId);
 }
 
 s32 CFieldUpperNormal::func_v13() {
@@ -247,7 +247,7 @@ s32 CFieldUpperNormal::func_v13() {
     }
     func_ov002_02107c98();
     func_ov002_02107cd8();
-    func_ov002_02107e00(data_ov002_021260e0->func_v31()->mUnk_76);
+    func_ov002_02107e00(gFieldContext->GetMapParams()->mUnk_76);
     func_ov002_0210779c(gSaveData.mUpperPlayerIconVisible);
     return 1;
 }
@@ -289,9 +289,9 @@ s32 CFieldUpperNormal::func_v7() {
     Vec2 *v3;
     s32 v4;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     if (mUnk_2404 != 0) {
-        v3 = v1->func_v11(-1)->GetPosition();
+        v3 = v1->GetPlayer(-1)->GetPosition();
         v4 = func_ov002_02108184();
         func_ov002_021075b0((v3->mX >> 0xc) / v4, (v3->mY >> 0xc) / v4, v4);
     }
@@ -479,12 +479,12 @@ void CFieldUpperNormal::func_ov002_02107cd8() {
     s32 v4;
 
     v1 = &gMessageFiles;
-    CFieldContext *v2 = data_ov002_021260e0;
+    CFieldContext *v2 = gFieldContext;
     if (!v2) {
         return;
     }
-    v3 = v2->func_v31()->mUnk_76;
-    v4 = v2->func_v31()->mUnk_78;
+    v3 = v2->GetMapParams()->mUnk_76;
+    v4 = v2->GetMapParams()->mUnk_78;
     mUnk_08.ClearLabel(1, 0, 0);
     mUnk_08.ClearLabel(1, 1, 0);
     if (v3 != 0 && v3 >= 0) {
@@ -553,11 +553,11 @@ void CFieldUpperNormal::func_ov002_02107ebc() {
     s32 v5;
     s32 v6;
 
-    CFieldContext *ctx = data_ov002_021260e0;
+    CFieldContext *ctx = gFieldContext;
     if (!ctx) {
         return;
     }
-    v2 = ctx->func_v31()->mUnk_78;
+    v2 = ctx->GetMapParams()->mUnk_78;
     v3 = mUnk_08.mScreens[1].mCurrentMenu->FindComponent(9);
     v4 = 1;
     if (v2 == 0 || v2 == 2 || v2 == 3) {
@@ -601,16 +601,16 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
         return;
     }
     v3 = v2->FindComponent(0xa);
-    if (v3 == 0 || (v1 = data_ov002_021260e0) == 0) {
+    if (v3 == 0 || (v1 = gFieldContext) == 0) {
         return;
     }
-    v5 = v1->mUnk_1f44;
+    v5 = v1->mNpcManage;
     if (v5 == 0) {
         return;
     }
     count = v5->mActorCount;
     v7 = func_ov002_02108184();
-    v1->func_v11(-1)->GetPosition();
+    v1->GetPlayer(-1)->GetPosition();
     v10 = 0;
     for (i = 0; i < count; i++) {
         v12 = (CFieldActor *) v5->GetActor(i);
@@ -655,9 +655,9 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
 s32 CFieldUpperNormal::func_ov002_02108184() {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     if (v1 == 0) {
         return 0;
     }
-    return v1->func_v31()->mUnk_7a != 0 ? 8 : 4;
+    return v1->GetMapParams()->mUnk_7a != 0 ? 8 : 4;
 }

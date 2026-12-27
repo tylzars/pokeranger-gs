@@ -52,7 +52,7 @@ void ReadFileThread(struct ReadFileArgs *args) {
     args->mReadResult = FS_ReadFile(args->mFile, args->mDest, args->mSize);
 }
 
-CBinaryFileBase::CBinaryFileBase() : mUnk_04(0), mUnk_08(0), mUnk_0c(NULL) {}
+CBinaryFileBase::CBinaryFileBase() : mDataSize(0), mIsDataExternal(FALSE), mData(NULL) {}
 
 CBinaryFileBase::~CBinaryFileBase() {
     Release();
@@ -60,35 +60,35 @@ CBinaryFileBase::~CBinaryFileBase() {
 
 void *CBinaryFileBase::SetData(void *data, s32 size, s32 isExternal) {
     Release();
-    mUnk_0c = (struct NNSG2dBinaryFileHeader *) data;
-    mUnk_04 = size;
-    mUnk_08 = isExternal;
-    return mUnk_0c;
+    mData = (struct NNSG2dBinaryFileHeader *) data;
+    mDataSize = size;
+    mIsDataExternal = isExternal;
+    return mData;
 }
 
 void CBinaryFileBase::Release() {
     void *data;
 
-    if (mUnk_08 == 0 && (data = mUnk_0c) != NULL) {
+    if (mIsDataExternal == 0 && (data = mData) != NULL) {
         FreeMemory(data);
-        mUnk_0c = NULL;
+        mData = NULL;
     }
-    mUnk_0c = NULL;
-    mUnk_04 = 0;
-    mUnk_08 = 0;
+    mData = NULL;
+    mDataSize = 0;
+    mIsDataExternal = FALSE;
 }
 
-CBinaryFile::CBinaryFile() : mUnk_10(0), mUnk_14(0) {}
+CBinaryFile::CBinaryFile() : mFileId(0), mFileLoadState(0) {}
 
 CBinaryFile::~CBinaryFile() {
     Unload();
 }
 
 void CBinaryFile::Unload() {
-    if ((u32) (mUnk_14 - 1) <= 3) {
+    if ((u32) (mFileLoadState - 1) <= 3) {
         gBinaryFileLoadManage->CancelLoad(this);
     }
-    mUnk_14 = 0;
+    mFileLoadState = 0;
     Release();
 }
 
@@ -244,7 +244,7 @@ BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer,
     file->SetData(data, entry.mUnk_04, isExternal);
     loadedFile = file;
     loadedFile->OnLoad();
-    file->mUnk_14 = 5;
+    file->mFileLoadState = 5;
     return TRUE;
 }
 
@@ -320,13 +320,13 @@ s32 CBinaryFileLoadManage::Load(void *object, s32 packedId, void *buffer, s32 fl
         request->mArchive = archive;
         request->mFile = file;
         MIi_CpuCopyFast(&archive->mFsFile, &request->mFsFile, 0x48);
-        file->mUnk_14 = 1;
-        file->mUnk_10 = fileId;
+        file->mFileLoadState = 1;
+        file->mFileId = fileId;
         mQueueWriteIndex = mQueueWriteIndex + 1;
         mQueueWriteIndex = mQueueWriteIndex & 0xff;
         return 1;
     }
-    file->mUnk_10 = fileId;
+    file->mFileId = fileId;
     return LoadNow(file, fileId, data, flags);
 }
 
@@ -440,22 +440,22 @@ BOOL CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
     if (!file) {
         return TRUE;
     }
-    state = file->mUnk_14;
+    state = file->mFileLoadState;
     archive = request->mArchive;
     switch (state) {
         case 1:
             MIi_CpuCopyFast(request->mEntry, &mEntryOffset, 0xc);
             if (mEntryCompression != 0) {
                 FS_SeekFile(&request->mFsFile, archive->mDataOffset + mEntryOffset, 0);
-                mStream.Start(&request->mFsFile, mEntryCompression, (struct Unk0200bb78 **) file->mUnk_0c, 0x80);
+                mStream.Start(&request->mFsFile, mEntryCompression, (struct Unk0200bb78 **) file->mData, 0x80);
                 nextState = 2;
             } else {
                 mReadRemaining = mEntrySize;
-                mReadDest = (u8 *) file->mUnk_0c;
+                mReadDest = (u8 *) file->mData;
                 FS_SeekFile(&request->mFsFile, archive->mDataOffset + mEntryOffset, 0);
                 nextState = 4;
             }
-            file->mUnk_14 = nextState;
+            file->mFileLoadState = nextState;
             return FALSE;
         case 2:
             vcount = reg_GX_VCOUNT;
@@ -483,12 +483,12 @@ BOOL CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
                     return FALSE;
             }
             if (mStream.mStatus == UNCOMP_STATUS_DONE) {
-                file->mUnk_14 = 3;
+                file->mFileLoadState = 3;
             }
             break;
         case 3:
             file->OnLoad();
-            file->mUnk_14 = 5;
+            file->mFileLoadState = 5;
             return TRUE;
         case 4:
             readVcount = reg_GX_VCOUNT;
@@ -510,7 +510,7 @@ BOOL CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
                     return FALSE;
                 }
                 file->OnLoad();
-                file->mUnk_14 = 5;
+                file->mFileLoadState = 5;
                 return TRUE;
             }
             return FALSE;
@@ -527,22 +527,22 @@ BOOL CBinaryFileLoadManage::CancelRequest(LoadRequest *request) {
         return TRUE;
     }
     request->mFile = NULL;
-    state = file->mUnk_14;
+    state = file->mFileLoadState;
     switch (state) {
         case 1:
-            file->mUnk_14 = 0;
+            file->mFileLoadState = 0;
             file->Unload();
             return TRUE;
         case 2:
-            file->mUnk_14 = 0;
+            file->mFileLoadState = 0;
             file->Unload();
             return TRUE;
         case 3:
-            file->mUnk_14 = 0;
+            file->mFileLoadState = 0;
             file->Unload();
             return TRUE;
         case 4:
-            file->mUnk_14 = 0;
+            file->mFileLoadState = 0;
             file->Unload();
             return TRUE;
     }

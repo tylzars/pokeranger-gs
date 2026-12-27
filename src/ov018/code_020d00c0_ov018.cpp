@@ -182,16 +182,16 @@ void CStylerCustomScene::LoadResource() {
     mUnk_10 = 0;
     mUnk_14 = -1;
     mUnk_18 = -1;
-    mUnk_1c = gSaveData.GetSaveValue_inline()->mUnk_38 ^ gSaveData.GetSaveValue_inline()->mUnk_1dc4;
+    mUnk_1c = gSaveData.GetSaveValue_inline()->mCustomPoints ^ gSaveData.GetSaveValue_inline()->mCustomPointsKey;
     mUnk_20 = 0;
     mUnk_24 = gSaveData.GetSaveValue(9);
-    mUnk_23c0[0] = gSaveData.GetSaveValue_inline()->mUnk_40[0];
-    mUnk_23c0[1] = gSaveData.GetSaveValue_inline()->mUnk_40[1];
-    mUnk_23c0[2] = gSaveData.GetSaveValue_inline()->mUnk_40[2];
-    mUnk_23c0[3] = gSaveData.GetSaveValue_inline()->mUnk_40[3];
-    mUnk_23c0[4] = gSaveData.GetSaveValue_inline()->mUnk_40[4];
-    mUnk_23c0[5] = GetSaveValue_inline7()->mUnk_40.mUnk_00[5];
-    mUnk_23c0[6] = gSaveData.GetSaveValue_inline()->mUnk_40[6];
+    mUnk_23c0[0] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[0];
+    mUnk_23c0[1] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[1];
+    mUnk_23c0[2] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[2];
+    mUnk_23c0[3] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[3];
+    mUnk_23c0[4] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[4];
+    mUnk_23c0[5] = GetSaveValue_inline7()->mCustomUpgradeLevels.mBytes[5];
+    mUnk_23c0[6] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[6];
     mUnk_23dc[0] = mUnk_23c0[0];
     mUnk_23dc[1] = mUnk_23c0[1];
     mUnk_23dc[2] = mUnk_23c0[2];
@@ -1135,9 +1135,9 @@ void CStylerCustomScene::func_ov018_020d34bc() {
     v4 = v3 / 0xa;
     mUnk_30.SetButtonAnimation(1, 4, v4 % 0xa);
     mUnk_30.SetButtonAnimation(1, 5, v3 % 0xa);
-    mUnk_30.SetButtonAnimation(1, 7, gSaveData.GetSaveValue_inline()->mUnk_40[2]);
+    mUnk_30.SetButtonAnimation(1, 7, gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[2]);
     struct Unkov018_020d34bcZ sp18 = {0, 20, 40, 50};
-    v6 = sp18.mUnk_00[gSaveData.GetSaveValue_inline()->mUnk_40[3]];
+    v6 = sp18.mUnk_00[gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[3]];
     if (v6 < 0xa) {
         mUnk_30.SetButtonVisible(1, 8, 0);
     } else {
@@ -1146,14 +1146,14 @@ void CStylerCustomScene::func_ov018_020d34bc() {
     }
     mUnk_30.SetButtonAnimation(1, 9, v6 % 0xa);
     struct Unkov018_020d34bcY spc = {166, 133, 100};
-    v8 = spc.mUnk_00[gSaveData.GetSaveValue_inline()->mUnk_40[4]];
+    v8 = spc.mUnk_00[gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[4]];
     mUnk_30.SetButtonAnimation(1, 0xb, v8 / 0x64);
     v9 = v8 / 0xa;
     mUnk_30.SetButtonAnimation(1, 0xd, v9 % 0xa + 0xe);
     mUnk_30.SetButtonAnimation(1, 0xe, v8 % 0xa + 0xe);
-    mUnk_30.SetButtonAnimation(1, 0xf, gSaveData.GetSaveValue_inline()->mUnk_40[5]);
+    mUnk_30.SetButtonAnimation(1, 0xf, gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[5]);
     struct Unkov018_020d34bcY sp0 = {0, 20, 40};
-    v11 = sp0.mUnk_00[gSaveData.GetSaveValue_inline()->mUnk_40[6]];
+    v11 = sp0.mUnk_00[gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[6]];
     if (v11 < 0xa) {
         mUnk_30.SetButtonVisible(1, 0x10, 0);
     } else {

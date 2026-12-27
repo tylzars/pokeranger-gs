@@ -59,10 +59,10 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager 
     CFieldPlayer *v11;
 
     v1 = mUnk_858;
-    v2 = p1->mUnk_21bc;
+    v2 = p1->mFramesPerUpdate;
     switch (v1) {
         case 0:
-            if ((u32) gSaveData.GetSaveValue_inline()->mUnk_1df4 <= mUnk_85c) {
+            if ((u32) gSaveData.GetSaveValue_inline()->mMapFrames <= mUnk_85c) {
                 return;
             }
             mUnk_924 = 0;
@@ -79,17 +79,17 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager 
                 mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
             }
             mUnk_874_1 = 1;
-            v4 = p1->func_v11(-1);
+            v4 = p1->GetPlayer(-1);
             v5 = v4->GetPosition();
             v10 = ((RRect_175 *) &mUnk_838.mUnk_08)->has((RPoint_175 *) v5);
             if (v10 == 0) {
                 return;
             }
-            v11 = p1->func_v11(-1);
+            v11 = p1->GetPlayer(-1);
             v11->func_v34(0, 0, 0x3c, 2, 0x1e, 0x10);
-            p1->func_ov002_020d8568("sFallCrumbledFloor", 0, 0);
-            p1->mUnk_1f18 = 7;
-            p1->mUnk_1f1c = 0;
+            p1->SetScriptFunction("sFallCrumbledFloor", 0, 0);
+            p1->mNextStateId = 7;
+            p1->mNextStateArg = 0;
             break;
         case 4:
             if (mEnabled != 0) {

@@ -161,7 +161,7 @@ void CPlayerStatusScene::LoadResource() {
     v1->FindOrLoad(0x100010c);
     v1->FindOrLoad(0x100010b);
     mUnk_10 = 0;
-    s32 v2 = gSaveData.GetSaveValue_inline()->mUnk_32;
+    s32 v2 = gSaveData.GetSaveValue_inline()->mChapter;
     s32 v3 = gSaveData.GetSaveValue(12);
     if (v2 >= 51) {
         v2 = 0;
@@ -229,7 +229,7 @@ void CPlayerStatusScene::LoadResource() {
         v11 = 100;
         v12 = 0;
     }
-    s32 v13 = gSaveData.GetSaveValue_inline()->mUnk_00_1;
+    s32 v13 = gSaveData.GetSaveValue_inline()->mShowsPartner;
     mUnk_14.QueueScreenCopy(1, v4 * 2);
     mUnk_14.QueueScreenCopy(1, v4 * 2 + 1);
     mUnk_14.QueueScreenCopy(1, v4 + 4);
@@ -331,7 +331,7 @@ void CPlayerStatusScene::LoadResource() {
     mUnk_14.InitLabelTextBox(1, 28, 3, 0x1000115, -1, -1);
     mUnk_14.InitLabelTextBox(1, 29, 4, 0x1000115, -1, -1);
     mUnk_14.InitLabelTextBox(1, 30, 0, 0x1000115, -1, -1);
-    mUnk_14.PrintLabelText(1, 25, gSaveData.GetSaveValue_inline()->mUnk_04, 37, 2, 1, 1, 0);
+    mUnk_14.PrintLabelText(1, 25, gSaveData.GetSaveValue_inline()->mPlayerName, 37, 2, 1, 1, 0);
     mUnk_14.PrintLabelText(1, 26, v1->GetMessage(0x10000e6, 1), 2, 3, 3, 0, 0);
     mUnk_14.PrintLabelText(1, 27, v1->GetMessage(0x10000e6, 3), 2, 0, 3, 0, 0);
     mUnk_14.PrintLabelText(1, 28, v1->GetMessage(0x10000e6, 4), 2, 3, 3, 0, 0);

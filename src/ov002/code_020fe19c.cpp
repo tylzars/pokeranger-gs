@@ -35,7 +35,7 @@ void CFieldWildPokemon::func_ov002_020fe19c() {
         return;
     }
     CMapPlacementDataLayerRunawayPoint *v1 =
-        (CMapPlacementDataLayerRunawayPoint *) data_ov002_021260e0->mUnk_1f74.FindLayer(MAP_LAYER_RUNAWAY_POINT);
+        (CMapPlacementDataLayerRunawayPoint *) gFieldContext->mPlacementData.FindLayer(MAP_LAYER_RUNAWAY_POINT);
     v1->FreeSpot(mUnk_bd2, mUnk_bd3);
     mUnk_bd3 = -1;
 }

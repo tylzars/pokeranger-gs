@@ -46,7 +46,7 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
     s32 v7;
 
     v1 = mUnk_858;
-    v2 = p1->mUnk_21bc;
+    v2 = p1->mFramesPerUpdate;
     switch (v1) {
         case 0:
             v3 = mUnk_928;
@@ -55,7 +55,7 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
                     v4 = mUnk_924 + v2;
                     mUnk_924 = v4;
                     if (v4 >= mUnk_85c) {
-                        v5 = p1->func_v11(-1);
+                        v5 = p1->GetPlayer(-1);
                         v6 = v5->GetPosition();
                         mMover.StartAngleMove(FX_Atan2Idx(v6->mY - mUnk_92c.mY, v6->mX - mUnk_92c.mX), mUnk_860 << 0xc);
                         gSoundManager.StartSeqArc(0x1c2);
@@ -109,7 +109,7 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
             return 1;
         }
     }
-    v5 = a1->func_v11(-1);
+    v5 = a1->GetPlayer(-1);
     v6 = GetPosition();
     v7 = v5->GetPosition();
     v8 = v7->mX - v6->mX;

@@ -53,7 +53,7 @@ CNSCRFile::CNSCRFile() : mScreenData(NULL) {}
 CNSCRFile::~CNSCRFile() {}
 
 s32 CNSCRFile::OnLoad() {
-    if (NNS_G2dGetUnpackedScreenData(mUnk_0c, (NNSG2dBinaryBlockHeader **) &mScreenData) != 0) {
+    if (NNS_G2dGetUnpackedScreenData(mData, (NNSG2dBinaryBlockHeader **) &mScreenData) != 0) {
         return 1;
     }
     mScreenData = NULL;

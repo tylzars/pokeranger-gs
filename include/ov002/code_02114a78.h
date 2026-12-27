@@ -19,12 +19,12 @@ public:
     void func_ov002_021157f8();
     s32 func_ov002_02115970();
     virtual ~CCommuWaitingRoomContext();
-    virtual void func_v2(Unk0203f4a8 *a1);
-    virtual void func_v3();
-    virtual void func_v4(s32 a1, CCommuDataManager *a2);
-    virtual void func_v5();
-    virtual void func_v9(Unk0203f4a8 *a1);
-    virtual void func_v17();
+    virtual void InitField(Unk0203f4a8 *a1);
+    virtual void ReleaseField();
+    virtual void UpdateField(s32 a1, CCommuDataManager *a2);
+    virtual void DrawField();
+    virtual void SetupMap(Unk0203f4a8 *a1);
+    virtual void UpdateFieldBeforeVBlank();
     virtual void func_v40(s32 a1, s32 a2);
     virtual void func_v42(CCommuDataManager *a1, s32 a2);
     struct ActorData *func_ov002_02115308(s32 a1, s32 a2, s32 a3);

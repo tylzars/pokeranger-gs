@@ -902,7 +902,7 @@ void CNameEntryScene::func_ov020_020d2178() {
             v5++;
         } while (v5 < mUnk_23a0);
     }
-    CopyStringUpToSize(gSaveData.GetSaveValue_inline()->mUnk_04, b4, 0x1f);
+    CopyStringUpToSize(gSaveData.GetSaveValue_inline()->mPlayerName, b4, 0x1f);
 }
 
 void CNameEntryScene::func_ov020_020d2328() {
@@ -913,7 +913,7 @@ void CNameEntryScene::func_ov020_020d2328() {
     s32 v5;
     s32 v6;
     SaveData *v7;
-    Unk020bd320A *v8;
+    SaveBlock *v8;
     char sp14[52];
 
     v1 = 0;
@@ -946,7 +946,7 @@ void CNameEntryScene::func_ov020_020d2328() {
         v7 = &gSaveData;
         GX_SetVisiblePlane(0x1f);
         v8 = v7->GetSaveValue_inline();
-        OS_SPrintf(sp14, "%s%s", v8->mUnk_04, v3->GetMessage(0x10000ff, 0xe));
+        OS_SPrintf(sp14, "%s%s", v8->mPlayerName, v3->GetMessage(0x10000ff, 0xe));
         mUnk_14.PrintLabelText(0, 0x52, sp14, 0x60, 0, 0xb, 1, 0);
         mUnk_14.PrintLabelText(0, 0x53, v3->GetMessage(0x10000ff, 0xf), 0x20, 2, 1, 1, 0);
         mUnk_14.PrintLabelText(0, 0x54, v3->GetMessage(0x10000ff, 0x10), 0x20, 2, 1, 1, 0);

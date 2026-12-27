@@ -100,14 +100,14 @@ struct Unkov029_020d0af0 data_ov029_020d0af0[25] = {
     {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}, {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL},
     {0x161, 0x12c, 0x14a, "m36_q02_re01", NULL}};
 
-static inline Unk020bd320A *func_ov029_020d00c0_inline3() {
+static inline SaveBlock *func_ov029_020d00c0_inline3() {
     return gSaveData.GetSaveValue_inline();
 }
 
 static inline void func_ov029_020d00c0_inline5(s32 a0, s32 a1) {
-    Unk020bd320A *v1 = func_ov029_020d00c0_inline3();
-    v1->mUnk_24.mX = a0 << 12;
-    v1->mUnk_24.mY = a1 << 12;
+    SaveBlock *v1 = func_ov029_020d00c0_inline3();
+    v1->mFieldPosition.mX = a0 << 12;
+    v1->mFieldPosition.mY = a1 << 12;
 }
 
 static inline void func_ov029_020d00c0_inline2(SaveData *a0, const struct Unkov029_020d0af0 *a1, u32 a2, BOOL *a3) {
@@ -116,9 +116,9 @@ static inline void func_ov029_020d00c0_inline2(SaveData *a0, const struct Unkov0
         if (v1->mUnk_00 >= 0 && v1->mUnk_0c != NULL) {
             if (v1->mUnk_00 >= 0) {
                 *a3 = TRUE;
-                func_ov029_020d00c0_inline3()->mUnk_2c = v1->mUnk_00;
+                func_ov029_020d00c0_inline3()->mMapId = v1->mUnk_00;
                 func_ov029_020d00c0_inline5(v1->mUnk_04, v1->mUnk_08);
-                func_ov029_020d00c0_inline3()->mUnk_2f = 0;
+                func_ov029_020d00c0_inline3()->mFacingAngle = 0;
             }
             a0->SetNextScriptFunction(v1->mUnk_0c, 1);
         }
@@ -126,8 +126,8 @@ static inline void func_ov029_020d00c0_inline2(SaveData *a0, const struct Unkov0
 }
 
 static inline s32 func_ov029_020d00c0_inline4() {
-    Unk020bd320A *v1 = func_ov029_020d00c0_inline3();
-    return v1->mUnk_1af0 ^ v1->mUnk_1dc0;
+    SaveBlock *v1 = func_ov029_020d00c0_inline3();
+    return v1->mMultiPlayPoints ^ v1->mMultiPlayPointsKey;
 }
 
 void CMultiPlayToFieldScene::LoadResource() {
@@ -135,7 +135,7 @@ void CMultiPlayToFieldScene::LoadResource() {
     struct MultiQuestResult *v10 = &gMultiQuestResult;
     BOOL v2 = FALSE;
 
-    func_ov029_020d00c0_inline3()->mUnk_00_11 = 1;
+    func_ov029_020d00c0_inline3()->mNeedsMapReset = 1;
     func_ov029_020d00c0_inline3()->mUnk_1def = v10->mQuestState;
     if (v10->mQuestId >= 0) {
         s32 v3 = v1->GetMultiQuestState(v10->mQuestId);
@@ -154,10 +154,10 @@ void CMultiPlayToFieldScene::LoadResource() {
         s32 v12 = func_ov029_020d00c0_inline4();
         v12 += v10->mPoints;
         v1->SetMultiPlayPoints(v12);
-        Unk020bd320A *v4 = func_ov029_020d00c0_inline3();
-        s32 v6 = v4->mUnk_1af4 ^ v4->mUnk_1dbc;
+        SaveBlock *v4 = func_ov029_020d00c0_inline3();
+        s32 v6 = v4->mMultiPlayLevelPoints ^ v4->mMultiPlayLevelPointsKey;
         v6 += v10->mPoints;
-        s32 v5 = v4->mUnk_1af8 ^ v4->mUnk_1db8;
+        s32 v5 = v4->mMultiPlayLevel ^ v4->mMultiPlayLevelKey;
         MultiPlayLevelRow *v7 = gMultiPlayLevelTable.GetEntry(v5);
         while (v7 != NULL && v7->mLevelPointsNeeded > 0 && v6 >= v7->mLevelPointsNeeded) {
             v6 -= v7->mLevelPointsNeeded;
@@ -215,14 +215,14 @@ void CMultiPlayToFieldScene::LoadResource() {
         }
     }
     if (!v2) {
-        func_ov029_020d00c0_inline3()->mUnk_2c = 0x161;
+        func_ov029_020d00c0_inline3()->mMapId = 0x161;
         func_ov029_020d00c0_inline5(300, 330);
-        func_ov029_020d00c0_inline3()->mUnk_2f = 0xc0;
+        func_ov029_020d00c0_inline3()->mFacingAngle = 0xc0;
     }
     if (v1->GetMultiQuestState(23) >= 3) {
-        Unk020bd320A *v9 = func_ov029_020d00c0_inline3();
-        if (v9->mUnk_2c == 0x161) {
-            v9->mUnk_2c = 0x165;
+        SaveBlock *v9 = func_ov029_020d00c0_inline3();
+        if (v9->mMapId == 0x161) {
+            v9->mMapId = 0x165;
         }
     }
     if (v10->mQuestState == 1) {

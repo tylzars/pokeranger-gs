@@ -38,7 +38,7 @@ void CRetryScene::LoadResource() {
     s32 v1;
     s32 v2;
 
-    v1 = gSaveData.GetSaveValue_inline()->mUnk_00_6;
+    v1 = gSaveData.GetSaveValue_inline()->mIsDownloadMission;
     gSaveData.ResetSaveData();
     gSoundManager.ResetSavedStates();
     gMessageWindow.Init(1, 0, 1);

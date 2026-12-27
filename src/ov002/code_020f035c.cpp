@@ -114,7 +114,7 @@ void CFieldTargetObjectMine::func_ov002_020f0588(CFieldContext *a1) {
     v1 = func_v52();
     switch (v1) {
         case 0:
-            v2 = a1->mUnk_1f40;
+            v2 = a1->mCommuPlayerManage;
             if (v2 == 0) {
                 return;
             }
@@ -144,7 +144,7 @@ void CFieldTargetObjectMine::func_ov002_020f0680(CFieldContext *a1) {
     Vec2 *v4;
     Vec2 spc;
 
-    if (a1->func_v29() != 0) {
+    if (a1->IsHiddenMineShown() != 0) {
         mUnk_928 = 1;
     } else {
         v1 = mUnk_858 != 0;
@@ -153,7 +153,7 @@ void CFieldTargetObjectMine::func_ov002_020f0680(CFieldContext *a1) {
     if (mUnk_858 != 3) {
         return;
     }
-    if (func_ov002_020f07b4(a1, (v2 = a1->func_v11(-1))->mUnk_800 + (mUnk_7f4.mUnk_08 << 0xc), v2) == 0) {
+    if (func_ov002_020f07b4(a1, (v2 = a1->GetPlayer(-1))->mUnk_800 + (mUnk_7f4.mUnk_08 << 0xc), v2) == 0) {
         return;
     }
     v3 = GetPosition();

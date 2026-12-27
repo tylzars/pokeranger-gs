@@ -14,7 +14,7 @@ class CFieldPartyNpc;
 class CFieldActor;
 struct CFieldActorManage;
 class CFieldUpper;
-struct UnkStruct_020d3894;
+struct FieldCamera;
 
 class CFieldAuthoringEventState : public CFieldState {
 public:
@@ -30,7 +30,7 @@ public:
     void RequestPartyNpc(s32 objectId, s32 partyNpcId, s8 *name);
     void RequestPartyPokemon(u32 objectId, s32 pokemonId);
 
-    /* 004 */ struct UnkStruct_020f6224 mActorDataLoader;
+    /* 004 */ struct ActorDataAsyncLoad mActorDataLoader;
     /* 048 */ s32 mEventActorFileIds[16];
     /* 088 */ s32 mEventActorKindMasks[16];
     /* 0c8 */ u8 pad_c8[0x4];

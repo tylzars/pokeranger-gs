@@ -7,26 +7,26 @@
 struct CommandListWriter;
 
 class SaveData;
-struct Unk020bd320A;
-struct Unk020bd320B;
+struct SaveBlock;
+struct MultiPartnerState;
 
-struct Unk020bd320B {
-    u16 mUnk_00_0 : 4;
-    u16 mUnk_00_4 : 4;
-    u16 mUnk_00_8 : 4;
-    u16 mUnk_00_12 : 4;
+struct MultiPartnerState {
+    u16 mIsUnlocked : 4;
+    u16 mFirstLevel : 4;
+    u16 mSecondLevel : 4;
+    u16 mThirdLevel : 4;
 };
 
-// A byte table read through an accessor, which the readers' code shows.
-template <s32 N> struct Unk020bd32cC {
-    /* 00 */ u8 mUnk_00[N];
+// A byte table read through operator[].
+template <s32 N> struct SaveByteTable {
+    /* 00 */ u8 mBytes[N];
 
     u8 &operator[](s32 i) {
-        return mUnk_00[i];
+        return mBytes[i];
     }
 };
 
-struct Unk020bd32cP {
+struct SavePoint {
     u16 x;
     u16 y;
     void Set(s32 a, s32 b) {
@@ -36,17 +36,17 @@ struct Unk020bd32cP {
 };
 
 // Room for the largest actor save record, that of a wild Pokemon.
-struct Unk020bd32cE {
-    ActorSaveState mUnk_00;
+struct ActorSaveSlot {
+    ActorSaveState mState;
     u8 pad_fc[0x214 - sizeof(ActorSaveState)];
 };
 
-struct Unk020bd320A {
+struct SaveBlock {
     BOOL func_ov002_020d1cec_inline(s32 a) {
-        return (mUnk_1df0 & (1 << a)) != 0;
+        return (mEnabledNpcBits & (1 << a)) != 0;
     }
     BOOL func_ov002_020d1cec_inline2(s32 a) {
-        return (mUnk_1ce8 & (1 << a)) != 0;
+        return (mDisabledWildPokemonBits & (1 << a)) != 0;
     }
     BOOL func_ov002_020d1cec_inline3(s32 a) {
         return (mUnk_1cec & (1 << a)) != 0;
@@ -55,122 +55,122 @@ struct Unk020bd320A {
         return mUnk_1c96;
     }
     u8 func_ov002_020d1cec_inline4() {
-        return mUnk_3d ^ mUnk_1ded;
+        return mGauge ^ mGaugeKey;
     }
     u8 *func_ov032_020d0d84_inline2() {
-        return mUnk_5d0c.mUnk_00;
+        return mDrawnLineLengths.mBytes;
     }
 
-    /* 0000 */ u32 mUnk_00_0 : 1;
-    /* 0000 */ u32 mUnk_00_1 : 1;
+    /* 0000 */ u32 mPlayerSex : 1;
+    /* 0000 */ u32 mShowsPartner : 1;
     /* 0000 */ u32 mUnk_00_2 : 1;
-    /* 0000 */ u32 mUnk_00_3 : 1;
+    /* 0000 */ u32 mHasMapState : 1;
     /* 0000 */ u32 mUnk_00_4 : 1;
-    /* 0000 */ u32 mUnk_00_5 : 1;
-    /* 0000 */ u32 mUnk_00_6 : 1;
+    /* 0000 */ u32 mIsLeftButtonLocked : 1;
+    /* 0000 */ u32 mIsDownloadMission : 1;
     /* 0000 */ u32 mUnk_00_7 : 1;
-    /* 0000 */ u32 mUnk_00_8 : 1;
-    /* 0000 */ u32 mUnk_00_9 : 1;
+    /* 0000 */ u32 mIsPartyAbsorbed : 1;
+    /* 0000 */ u32 mIsPartyHidden : 1;
     /* 0000 */ u32 mUnk_00_10 : 1;
-    /* 0000 */ u32 mUnk_00_11 : 1;
-    /* 0000 */ u32 mUnk_00_12 : 1;
+    /* 0000 */ u32 mNeedsMapReset : 1;
+    /* 0000 */ u32 mHasFullSignScore : 1;
     /* 0000 */ u32 mUnk_00_13 : 1;
     /* 0000 */ u32 mUnk_00_14 : 1;
-    /* 0000 */ u32 mUnk_00_15 : 1;
-    /* 0000 */ u32 mUnk_00_16 : 1;
+    /* 0000 */ u32 mIsPartnerHidden : 1;
+    /* 0000 */ u32 mIsPartyNpcHidden : 1;
     /* 0000 */ u32 mUnk_00_17 : 15;
-    /* 0004 */ char mUnk_04[0x20];
-    /* 0024 */ struct Vec2 mUnk_24;
-    /* 002c */ u16 mUnk_2c;
-    /* 002e */ s8 mUnk_2e;
-    /* 002f */ u8 mUnk_2f;
-    /* 0030 */ u16 mUnk_30;
-    /* 0032 */ u16 mUnk_32;
-    /* 0034 */ s32 mUnk_34;
-    /* 0038 */ s32 mUnk_38;
-    /* 003c */ u8 mUnk_3c;
-    /* 003d */ u8 mUnk_3d;
-    /* 003e */ u8 mUnk_3e;
+    /* 0004 */ char mPlayerName[0x20];
+    /* 0024 */ struct Vec2 mFieldPosition;
+    /* 002c */ u16 mMapId;
+    /* 002e */ s8 mRideKind;
+    /* 002f */ u8 mFacingAngle;
+    /* 0030 */ u16 mRideScore;
+    /* 0032 */ u16 mChapter;
+    /* 0034 */ s32 mLevelPoints;
+    /* 0038 */ s32 mCustomPoints;
+    /* 003c */ u8 mLevel;
+    /* 003d */ u8 mGauge;
+    /* 003e */ u8 mSecondGauge;
     /* 003f */ u8 mUnk_3f;
-    /* 0040 */ Unk020bd32cC<7> mUnk_40;
+    /* 0040 */ SaveByteTable<7> mCustomUpgradeLevels;
     /* 0047 */ u8 mUnk_47;
     /* 0048 */ u8 mUnk_48;
-    /* 0049 */ char mUnk_49[0x20];
+    /* 0049 */ char mNextScriptFunction[0x20];
     /* 0069 */ u8 pad_69[0x1];
-    /* 006a */ s16 mUnk_6a[4][0xa];
+    /* 006a */ s16 mPartyPokemonIds[4][0xa];
     /* 00ba */ u8 pad_ba[0x2];
-    /* 00bc */ s32 mUnk_bc[4][0xa];
-    /* 015c */ s16 mUnk_15c[2];
-    /* 0160 */ s32 mUnk_160[2];
-    /* 0168 */ char mUnk_168[2][0x20];
-    /* 01a8 */ s32 mUnk_1a8;
-    /* 01ac */ s32 mUnk_1ac;
-    /* 01b0 */ s32 mUnk_1b0;
-    /* 01b4 */ u8 mUnk_1b4[0x188][8];
-    /* 0df4 */ u8 mUnk_df4[0x188][4];
-    /* 1414 */ u8 mUnk_1414[0x31];
-    /* 1445 */ struct UnkU8x2 mUnk_1445[0x1f4];
+    /* 00bc */ s32 mPartyObjectIds[4][0xa];
+    /* 015c */ s16 mPartyNpcIds[2];
+    /* 0160 */ s32 mPartyNpcObjectIds[2];
+    /* 0168 */ char mPartyNpcNames[2][0x20];
+    /* 01a8 */ s32 mScriptTimerFrames;
+    /* 01ac */ s32 mScriptTimerMode;
+    /* 01b0 */ s32 mScriptTimerLength;
+    /* 01b4 */ u8 mTargetObjectStates[0x188][8];
+    /* 0df4 */ u8 mTargetObjectDisabledBits[0x188][4];
+    /* 1414 */ u8 mMapStateStoredBits[0x31];
+    /* 1445 */ struct UnkU8x2 mBrowserEntries[0x1f4];
     /* 182d */ u8 pad_182d[0x3];
     /* 1830 */ s32 mUnk_1830[35];
-    /* 18bc */ u8 mUnk_18bc[7];
-    /* 18c3 */ u8 mUnk_18c3;
+    /* 18bc */ u8 mPokePortIds[7];
+    /* 18c3 */ u8 mPokePortIdCount;
     /* 18c4 */ u8 mUnk_18c4;
     /* 18c5 */ u8 pad_18c5[0x1];
     /* 18c6 */ u16 mUnk_18c6;
-    /* 18c8 */ u32 mUnk_18c8;
-    /* 18cc */ u8 mUnk_18cc;
-    /* 18cd */ u8 mUnk_18cd;
-    /* 18ce */ u8 mUnk_18ce;
-    /* 18cf */ u8 mUnk_18cf;
-    /* 18d0 */ struct Unk020bd320B mUnk_18d0[0x100];
-    /* 1ad0 */ u8 mUnk_1ad0[0x20];
-    /* 1af0 */ s32 mUnk_1af0;
-    /* 1af4 */ s32 mUnk_1af4;
-    /* 1af8 */ s32 mUnk_1af8;
+    /* 18c8 */ u32 mPlayHours;
+    /* 18cc */ u8 mPlayMinutes;
+    /* 18cd */ u8 mPlaySeconds;
+    /* 18ce */ u8 mIsPlayTimeFull;
+    /* 18cf */ u8 mMultiPartnerIndex;
+    /* 18d0 */ struct MultiPartnerState mMultiPartners[0x100];
+    /* 1ad0 */ u8 mMultiQuestStates[0x20];
+    /* 1af0 */ s32 mMultiPlayPoints;
+    /* 1af4 */ s32 mMultiPlayLevelPoints;
+    /* 1af8 */ s32 mMultiPlayLevel;
     /* 1afc */ s32 mUnk_1afc;
     /* 1b00 */ u16 mUnk_1b00;
     /* 1b02 */ u16 mUnk_1b02;
-    /* 1b04 */ u8 mUnk_1b04[0x32];
-    /* 1b36 */ u8 mUnk_1b36[0x28];
-    /* 1b5e */ u8 mUnk_1b5e[0x3c][5];
+    /* 1b04 */ u8 mSaveValues[0x32];
+    /* 1b36 */ u8 mChapterValues[0x28];
+    /* 1b5e */ u8 mQuestValues[0x3c][5];
     union {
-        /* 1c8a */ s16 mUnk_1c8a[0x2f];
+        /* 1c8a */ s16 mSceneArgs[0x2f];
         struct {
             /* 1c8a */ u8 pad_1c8a[0xc];
             /* 1c96 */ u8 mUnk_1c96[0x52];
         };
     };
-    /* 1ce8 */ u32 mUnk_1ce8;
+    /* 1ce8 */ u32 mDisabledWildPokemonBits;
     /* 1cec */ u32 mUnk_1cec;
     /* 1cf0 */ u8 pad_1cf0[0xc8];
-    /* 1db8 */ s32 mUnk_1db8;
-    /* 1dbc */ s32 mUnk_1dbc;
-    /* 1dc0 */ s32 mUnk_1dc0;
-    /* 1dc4 */ s32 mUnk_1dc4;
-    /* 1dc8 */ s32 mUnk_1dc8;
-    /* 1dcc */ u8 mUnk_1dcc[0x20];
+    /* 1db8 */ s32 mMultiPlayLevelKey;
+    /* 1dbc */ s32 mMultiPlayLevelPointsKey;
+    /* 1dc0 */ s32 mMultiPlayPointsKey;
+    /* 1dc4 */ s32 mCustomPointsKey;
+    /* 1dc8 */ s32 mLevelPointsKey;
+    /* 1dcc */ u8 mNextScriptFunctionKey[0x20];
     /* 1dec */ u8 pad_1dec[0x1];
-    /* 1ded */ u8 mUnk_1ded;
-    /* 1dee */ u8 mUnk_1dee;
+    /* 1ded */ u8 mGaugeKey;
+    /* 1dee */ u8 mLevelKey;
     /* 1def */ u8 mUnk_1def;
-    /* 1df0 */ u32 mUnk_1df0;
-    /* 1df4 */ s32 mUnk_1df4;
-    /* 1df8 */ struct Unk020bd32cP mUnk_1df8;
-    /* 1dfc */ u16 mUnk_1dfc;
+    /* 1df0 */ u32 mEnabledNpcBits;
+    /* 1df4 */ s32 mMapFrames;
+    /* 1df8 */ struct SavePoint mReturnPoint;
+    /* 1dfc */ u16 mPushAngle;
     /* 1dfe */ u8 mUnk_1dfe;
     /* 1dff */ u8 mUnk_1dff;
-    /* 1e00 */ s32 mUnk_1e00;
-    /* 1e04 */ s32 mUnk_1e04;
-    /* 1e08 */ s32 mUnk_1e08;
-    /* 1e0c */ struct Vec2 mUnk_1e0c[0x20];
-    /* 1f0c */ u8 mUnk_1f0c[0x1f][0x200];
-    /* 5d0c */ Unk020bd32cC<31> mUnk_5d0c;
-    /* 5d2b */ u8 mUnk_5d2b[0x1e];
-    /* 5d49 */ u8 mUnk_5d49[0x14];
-    /* 5d5d */ s8 mUnk_5d5d;
+    /* 1e00 */ s32 mPushSpeed;
+    /* 1e04 */ s32 mFloorPushSpeed;
+    /* 1e08 */ s32 mFloorCarrySpeed;
+    /* 1e0c */ struct Vec2 mTargetObjectPositions[0x20];
+    /* 1f0c */ u8 mDrawnLinePoints[0x1f][0x200];
+    /* 5d0c */ SaveByteTable<31> mDrawnLineLengths;
+    /* 5d2b */ u8 mDictionaryQuestStates[0x1e];
+    /* 5d49 */ u8 mDictionaryEntryStates[0x14];
+    /* 5d5d */ s8 mHasWildPokemonStates;
     /* 5d5e */ u8 pad_5d5e[0x2];
-    /* 5d60 */ s32 mUnk_5d60;
-    /* 5d64 */ Unk020bd32cE mUnk_5d64[0x16];
+    /* 5d60 */ s32 mWildPokemonStateMapId;
+    /* 5d64 */ ActorSaveSlot mWildPokemonStates[0x16];
     /* 8b1c */ u8 pad_8b1c[0x4];
 };
 
@@ -178,8 +178,8 @@ extern const s8 gDefaultNameNatsumi[0xc];
 extern const s8 gDefaultNameNatsuya[0xc];
 extern s8 *gDefaultNames[2];
 
-static inline u8 Init_inline(struct Unk020bd320A *a) {
-    return a->mUnk_00_0;
+static inline u8 Init_inline(struct SaveBlock *a) {
+    return a->mPlayerSex;
 }
 
 s32 AllocSaveData(void);

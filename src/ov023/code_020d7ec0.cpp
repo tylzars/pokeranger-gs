@@ -73,7 +73,7 @@ s32 Unkov023_020d7dfc::func_ov023_020d7fc8() {
     s32 v1;
     s32 v2;
 
-    v1 = mUnk_00.mUnk_14 == 5;
+    v1 = mUnk_00.mFileLoadState == 5;
     if (v1 == 0) {
         return 0;
     }

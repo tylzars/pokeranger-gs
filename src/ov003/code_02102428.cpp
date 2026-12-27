@@ -339,7 +339,7 @@ s32 func_ov003_021024f0(s32 *a0) {
 }
 
 s32 func_ov003_02102524(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_00_0 & 0xff;
+    return gSaveData.GetSaveValue_inline()->mPlayerSex & 0xff;
 }
 
 s32 func_ov003_02102548(UnkS32x7 *a0) {

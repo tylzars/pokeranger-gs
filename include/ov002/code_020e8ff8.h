@@ -42,7 +42,7 @@ public:
     void func_ov002_020e96cc(class CFieldPokemon *a1, s32 a2);
     void func_ov002_020e986c(class CFieldPokemon *a1, s32 a2);
     void func_ov002_020e98a4(class CFieldPokemon *a1, struct Vec2 *a2, struct Vec2 *a3);
-    void func_ov002_020d8cf8_inline2(s32 a, s32 b) {
+    void LoadParty_inline2(s32 a, s32 b) {
         mUnk_08 = a;
         mUnk_0c = b;
     }
@@ -65,7 +65,7 @@ public:
     CFieldPartnerPokemonState() : mUnk_138(0xc000), mUnk_13c(0xc000), mUnk_140(0x7000), mUnk_144(0) {}
     void func_ov002_020e9fd8(struct Vec2 *a1);
     void func_ov002_020ea140();
-    void func_ov002_020d8cf8_inline(s32 a, s32 b) {
+    void LoadParty_inline(s32 a, s32 b) {
         mUnk_138 = a;
         mUnk_13c = b;
     }

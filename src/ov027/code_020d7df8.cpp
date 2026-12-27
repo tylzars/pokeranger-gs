@@ -387,7 +387,7 @@ u8 *UnkStruct_ov027_020d801c::func_ov027_020d876c(s32 a1) {
     MI_CpuFill8(mUnk_04, 0, 0x3a8);
     CBinaryFile sp14;
     gBinaryFileLoadManage->Load(&sp14, a1, 0, 1);
-    memcpy(mUnk_04, sp14.mUnk_0c, 0x3a8);
+    memcpy(mUnk_04, sp14.mData, 0x3a8);
     struct Unkov027_020d876cZ sp4 = {0x24, 5, 0x79, 0x11, 3, 0x85, 0x29, 6, 0x63, 0x10, 0x10, 0x75, 2, 8, 0x34, 0xab};
     sp2c.Init((const u8 *) &sp4, 0x10);
     v7 = mUnk_04;

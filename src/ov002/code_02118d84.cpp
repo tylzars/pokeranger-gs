@@ -972,8 +972,8 @@ s32 func_ov002_02119bec(s32 *a0) {
     if (v3) {
         v4 = v3->mData;
         v2->func_v5(v3);
-        if (v4 && IsActorDataUsed(v2, v4) == FALSE && (v5 = data_ov002_021260e0)) {
-            v5->mUnk_1e34.DeleteData(v4);
+        if (v4 && IsActorDataUsed(v2, v4) == FALSE && (v5 = gFieldContext)) {
+            v5->mPartyDataManage.DeleteData(v4);
         }
     }
     RemovePartyNpc(&gSaveData, v1);
@@ -1136,9 +1136,9 @@ s32 func_ov002_02119ec0(s32 *a0) {
     Vec2 *v3;
 
     v1 = func_ov002_02118414(*a0, 1);
-    v2 = data_ov002_021260e0;
+    v2 = gFieldContext;
     if (v1) {
-        v3 = &v2->mUnk_b0.mUnk_70;
+        v3 = &v2->mCamera.mCenter;
         v1->func_v22(*v3);
     }
     return 0;
@@ -1165,7 +1165,7 @@ s32 func_ov002_02119f40(s32 *a0) {
     v1 = *a0;
     v2 = v1;
     if (((v1 >> 0x1c) & 0xf) == 1 && (v3 = func_ov002_02118414(v1, 0)) != 0) {
-        gSaveData.GetSaveValue_inline()->mUnk_1ce8 &= ~(1 << v2);
+        gSaveData.GetSaveValue_inline()->mDisabledWildPokemonBits &= ~(1 << v2);
         if (v3->mEnabled == 0) {
             v3->Enable();
         }
@@ -1196,80 +1196,80 @@ s32 func_ov002_02119fec(s32 *a0) {
 s32 func_ov002_0211a018(struct UnkS32x3 *a0) {
     s32 v1;
     s32 v2;
-    UnkStruct_020d3894 *v3;
+    FieldCamera *v3;
     Vec2 sp0;
 
     v1 = a0->mUnk_08;
     v2 = a0->mUnk_04;
-    v3 = &data_ov002_021260e0->mUnk_b0;
+    v3 = &gFieldContext->mCamera;
     sp0.mX = a0->mUnk_00 << 0xc;
     sp0.mY = (v2 << 0xc);
-    v3->func_ov002_020d3800(sp0, v1);
+    v3->MoveTo(sp0, v1);
     return 0;
 }
 
 s32 func_ov002_0211a060(void) {
-    UnkStruct_020d3894 *v1;
+    FieldCamera *v1;
     s32 v2;
 
-    v1 = &data_ov002_021260e0->mUnk_b0;
+    v1 = &gFieldContext->mCamera;
     if (v1) {
-        v2 = v1->mUnk_34 == 0;
+        v2 = v1->mMoveFrameCount == 0;
         return v2 == 0;
     }
     return 0;
 }
 
 s32 func_ov002_0211a09c(void) {
-    UnkStruct_020d3894 *v1;
+    FieldCamera *v1;
     CFieldActor *v2;
 
-    v1 = &data_ov002_021260e0->mUnk_b0;
+    v1 = &gFieldContext->mCamera;
     if (v1 != 0 && (v2 = func_ov002_02118414(-1, 1)) != 0) {
-        v1->mUnk_14 = v2;
-        v1->mUnk_34 = 0;
+        v1->mTargetActor = v2;
+        v1->mMoveFrameCount = 0;
     }
     return 0;
 }
 
 s32 func_ov002_0211a0d8(s32 *a0) {
     s32 v1;
-    UnkStruct_020d3894 *v2;
+    FieldCamera *v2;
     CFieldActor *v3;
 
     v1 = *a0;
-    v2 = &data_ov002_021260e0->mUnk_b0;
+    v2 = &gFieldContext->mCamera;
     if (v2 != 0 && (v3 = func_ov002_02118414(v1, 1)) != 0) {
-        v2->mUnk_14 = v3;
-        v2->mUnk_34 = 0;
+        v2->mTargetActor = v3;
+        v2->mMoveFrameCount = 0;
     }
     return 0;
 }
 
 s32 func_ov002_0211a114(void) {
-    UnkStruct_020d3894 *v1;
+    FieldCamera *v1;
     s32 v2;
 
-    v1 = &data_ov002_021260e0->mUnk_b0;
+    v1 = &gFieldContext->mCamera;
     if (v1) {
-        Vec2 sp0 = v1->mUnk_70;
-        v1->func_ov002_020d3800(sp0, 0);
+        Vec2 sp0 = v1->mCenter;
+        v1->MoveTo(sp0, 0);
     }
     return 0;
 }
 
 s32 func_ov002_0211a158(void) {
-    UnkStruct_020d3894 *v1;
+    FieldCamera *v1;
 
-    v1 = &data_ov002_021260e0->mUnk_b0;
-    return v1 != 0 ? v1->mUnk_70.mX >> 0xc : 0;
+    v1 = &gFieldContext->mCamera;
+    return v1 != 0 ? v1->mCenter.mX >> 0xc : 0;
 }
 
 s32 func_ov002_0211a178(void) {
-    UnkStruct_020d3894 *v1;
+    FieldCamera *v1;
 
-    v1 = &data_ov002_021260e0->mUnk_b0;
-    return v1 != 0 ? v1->mUnk_70.mY >> 0xc : 0;
+    v1 = &gFieldContext->mCamera;
+    return v1 != 0 ? v1->mCenter.mY >> 0xc : 0;
 }
 
 static inline s32 len(Vec2 v) {
@@ -1289,28 +1289,28 @@ s32 func_ov002_0211a198(struct UnkS32x3 *a0) {
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
-    CFieldContext *v4 = data_ov002_021260e0;
+    CFieldContext *v4 = gFieldContext;
     v5 = a0->mUnk_08;
     sp10.mX = v1 << 0xc;
     sp10.mY = v2 << 0xc;
-    v4->mUnk_b0.func_ov002_020d3800(*&sp10, (len(sub(*&sp10, *&v4->mUnk_b0.mUnk_70)) / v5));
+    v4->mCamera.MoveTo(*&sp10, (len(sub(*&sp10, *&v4->mCamera.mCenter)) / v5));
     return 0;
 }
 
 s32 func_ov002_0211a20c(s32 *a0) {
-    data_ov002_021260e0->mUnk_b0.func_ov002_020d3be8(a0[0], (u16) a0[1], a0[2]);
+    gFieldContext->mCamera.StartRotation(a0[0], (u16) a0[1], a0[2]);
     return 0;
 }
 
 s32 func_ov002_0211a240(s32 *a0) {
-    data_ov002_021260e0->mUnk_b0.func_ov002_020d3be8(a0[0], 0, a0[1]);
+    gFieldContext->mCamera.StartRotation(a0[0], 0, a0[1]);
     return 0;
 }
 
 s32 func_ov002_0211a268(void) {
     s32 v1;
 
-    v1 = data_ov002_021260e0->mUnk_b0.mUnk_6c == 0;
+    v1 = gFieldContext->mCamera.mRotationTimer == 0;
     return v1 == 0;
 }
 
@@ -1345,15 +1345,15 @@ s32 func_ov002_0211a2fc(struct UnkS32x4 *a0) {
     v2 = a0->mUnk_04;
     v4 = a0->mUnk_08;
     v5 = a0->mUnk_0c;
-    v3 = data_ov002_021260e0;
+    v3 = gFieldContext;
     if (v3) {
-        v3->mUnk_1f68 = v1;
-        v3->mUnk_1f6a = -1;
-        v3->mUnk_1f6c = v2;
-        v3->mUnk_1f6e = v4;
-        v3->mUnk_1f70 = v5;
-        v3->mUnk_1f18 = 4;
-        v3->mUnk_1f1c = 0;
+        v3->mJumpMapId = v1;
+        v3->mJumpStartPoint = -1;
+        v3->mJumpX = v2;
+        v3->mJumpY = v4;
+        v3->mJumpFacingAngle = v5;
+        v3->mNextStateId = 4;
+        v3->mNextStateArg = 0;
     }
     return 0;
 }
@@ -1387,11 +1387,11 @@ s32 func_ov002_0211a3c8(void) {
 
     v1 = 0;
     v2 = 0;
-    v3 = data_ov002_021260e0;
-    v4 = v3->mUnk_1f38->mActorCount;
+    v3 = gFieldContext;
+    v4 = v3->mWildPokemonManage->mActorCount;
     if (v4 > 0) {
         do {
-            v5 = v3->mUnk_1f38->GetActor(v2);
+            v5 = v3->mWildPokemonManage->GetActor(v2);
             if (v5 && v5->mEnabled) {
                 v1++;
             }
@@ -1405,15 +1405,15 @@ s32 func_ov002_0211a42c(s32 *a0) {
     CFieldContext *v1;
     s32 v2;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     v2 = *a0;
-    v1->mUnk_b0.mUnk_5c = 1;
-    v1->mUnk_b0.mUnk_60 = v2;
+    v1->mCamera.mIsShaking = TRUE;
+    v1->mCamera.mShakeRange = v2;
     return 0;
 }
 
 s32 func_ov002_0211a450(void) {
-    data_ov002_021260e0->mUnk_b0.mUnk_5c = 0;
+    gFieldContext->mCamera.mIsShaking = FALSE;
     return 0;
 }
 
@@ -1421,11 +1421,11 @@ s32 func_ov002_0211a468(s32 *a0) {
     CFieldContext *v1;
     s32 v2;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     v2 = *a0;
-    v1->mUnk_22fc.mUnk_24 = 1;
-    v1->mUnk_22fc.mUnk_28 = 0;
-    v1->mUnk_22fc.mUnk_2c = v2;
+    v1->mEffectManage.mFadeState = 1;
+    v1->mEffectManage.mFadeFrames = 0;
+    v1->mEffectManage.mFadeFrameCount = v2;
     return 0;
 }
 
@@ -1433,16 +1433,16 @@ s32 func_ov002_0211a494(s32 *a0) {
     CFieldContext *v1;
     s32 v2;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     v2 = *a0;
-    v1->mUnk_22fc.mUnk_24 = 3;
-    v1->mUnk_22fc.mUnk_28 = 0;
-    v1->mUnk_22fc.mUnk_2c = v2;
+    v1->mEffectManage.mFadeState = 3;
+    v1->mEffectManage.mFadeFrames = 0;
+    v1->mEffectManage.mFadeFrameCount = v2;
     return 0;
 }
 
 s32 func_ov002_0211a4c0(void) {
-    return data_ov002_02129980.func_ov002_02106ca0() == 0;
+    return data_ov002_02129980.IsScreenReady() == 0;
 }
 
 s32 func_ov002_0211a4e0(s32 *a0) {
@@ -1451,12 +1451,12 @@ s32 func_ov002_0211a4e0(s32 *a0) {
 }
 
 s32 func_ov002_0211a510(void) {
-    data_ov002_02129980.mUnk_18 = 1;
+    data_ov002_02129980.mUsesFade = 1;
     return 0;
 }
 
 s32 func_ov002_0211a528(void) {
-    data_ov002_02129980.mUnk_18 = 0;
+    data_ov002_02129980.mUsesFade = 0;
     return 0;
 }
 
@@ -1528,13 +1528,13 @@ s32 func_ov002_0211a6a4(s32 *a0) {
 s32 func_ov002_0211a6bc(void) {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     if (v1) {
         gSaveData.SetSceneArg(0, -1);
         gSaveData.SetSceneArg(1, -1);
         gFieldAuthoringEventState.RequestToCapture();
-        v1->mUnk_1f24 = v1->mUnk_1f24 & ~3;
-        v1->mUnk_22fc.mUnk_30 = -1;
+        v1->mUpdateFlags = v1->mUpdateFlags & ~3;
+        v1->mEffectManage.mUnk_30 = -1;
     }
     return 0;
 }
@@ -1543,15 +1543,15 @@ s32 func_ov002_0211a728(s32 *a0) {
     CFieldContext *v2;
     SaveData *v3;
 
-    v2 = data_ov002_021260e0;
+    v2 = gFieldContext;
     gCaptureData.mSetup.mFlags = gCaptureData.mSetup.mFlags | 1;
     v3 = ((&gSaveData));
     if (v2) {
         v3->SetSceneArg(0, -1);
         v3->SetSceneArg(1, (s16) *a0);
         gFieldAuthoringEventState.RequestToCapture();
-        v2->mUnk_1f24 = v2->mUnk_1f24 & ~3;
-        v2->mUnk_22fc.mUnk_30 = *a0;
+        v2->mUpdateFlags = v2->mUpdateFlags & ~3;
+        v2->mEffectManage.mUnk_30 = *a0;
     }
     return 0;
 }
@@ -1599,11 +1599,11 @@ s32 func_ov002_0211a878(s32 *a0) {
     CFieldContext *v2;
 
     v1 = a0[0];
-    v2 = data_ov002_021260e0;
+    v2 = gFieldContext;
     if (v2 != 0) {
-        gSaveData.GetSaveValue_inline()->mUnk_32 = v1;
-        v2->mUnk_1f18 = 0x10;
-        v2->mUnk_1f1c = 0;
+        gSaveData.GetSaveValue_inline()->mChapter = v1;
+        v2->mNextStateId = 0x10;
+        v2->mNextStateArg = 0;
     }
     return 0;
 }
@@ -1615,21 +1615,21 @@ s32 func_ov002_0211a8c4(s32 *a0) {
     SaveData *v4;
 
     v1 = a0[0];
-    v2 = data_ov002_021260e0;
+    v2 = gFieldContext;
     v3 = a0[1];
     v4 = &gSaveData;
     if (v2) {
-        v4->GetSaveValue_inline()->mUnk_32 = v1;
+        v4->GetSaveValue_inline()->mChapter = v1;
         v4->SetSceneArg(0, (s16) v3);
-        if (v2->mUnk_1f2c < 0) {
-            v2->mUnk_1f2c = SCENE_ID_SAVE_BETWEEN_CHAPTERS;
+        if (v2->mNextSceneId < 0) {
+            v2->mNextSceneId = SCENE_ID_SAVE_BETWEEN_CHAPTERS;
         }
     }
     return 0;
 }
 
 s32 func_ov002_0211a928(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_32;
+    return gSaveData.GetSaveValue_inline()->mChapter;
 }
 
 s32 func_ov002_0211a944(void) {
@@ -1661,23 +1661,23 @@ s32 func_ov002_0211a9b4(s32 *a0) {
 
     v1 = a0[0] & 0xff;
     if (v1 == 0) {
-        v1 = data_ov002_021260e0->func_v21(-1);
+        v1 = gFieldContext->GetPlayerGaugeMax(-1);
     }
-    data_ov002_021260e0->func_v26(v1, -1);
+    gFieldContext->SetGauge(v1, -1);
     return 0;
 }
 
 s32 func_ov002_0211aa04(void) {
-    data_ov002_021260e0->func_v26(0, -1);
+    gFieldContext->SetGauge(0, -1);
     return 0;
 }
 
 void func_ov002_0211aa30(void) {
-    data_ov002_021260e0->func_v22(-1);
+    gFieldContext->GetGauge(-1);
 }
 
 void func_ov002_0211aa54(void) {
-    data_ov002_021260e0->func_v21(-1);
+    gFieldContext->GetPlayerGaugeMax(-1);
 }
 
 s32 func_ov002_0211aa78(s32 *a0) {
@@ -1685,21 +1685,21 @@ s32 func_ov002_0211aa78(s32 *a0) {
 
     v1 = a0[0] & 0xff;
     if (v1 == 0) {
-        v1 = data_ov002_021260e0->func_v21(-1);
+        v1 = gFieldContext->GetPlayerGaugeMax(-1);
     }
-    data_ov002_021260e0->mUnk_2184->SetGaugeValueWithEffect(1, v1);
+    gFieldContext->mPlayerGauge->SetGaugeValueWithEffect(1, v1);
     gSaveData.SetGaugeValue(v1);
     return 0;
 }
 
 void func_ov002_0211aadc(void) {
-    data_ov002_021260e0->mUnk_2184->IsValueEffectPlaying();
+    gFieldContext->mPlayerGauge->IsValueEffectPlaying();
 }
 
 s32 func_ov002_0211aafc(void) {
     s32 v1;
 
-    v1 = gSaveData.GetSaveValue_inline()->mUnk_2e;
+    v1 = gSaveData.GetSaveValue_inline()->mRideKind;
     return v1 >= 0 ? v1 + 1 : 0;
 }
 
@@ -1710,32 +1710,32 @@ s32 func_ov002_0211ab24(void) {
     CFieldPokemon *v4;
     CFieldPlayer *v5;
 
-    if (gSaveData.GetSaveValue_inline()->mUnk_2e >= 0) {
-        v1 = data_ov002_021260e0;
-        v2 = v1->func_v11(-1);
-        gSaveData.GetSaveValue_inline()->mUnk_2e = -1;
-        v2->mUnk_83c = -1;
+    if (gSaveData.GetSaveValue_inline()->mRideKind >= 0) {
+        v1 = gFieldContext;
+        v2 = v1->GetPlayer(-1);
+        gSaveData.GetSaveValue_inline()->mRideKind = -1;
+        v2->mRideKind = -1;
         v2->func_ov002_0210107c();
         v2->func_v5(1, 1);
         v2->mHeightMotion.mBaseHeight = 0;
-        v1->mUnk_1dfc.DeleteData(v2->mUnk_820);
-        v2->mUnk_820 = 0;
+        v1->mPlayerDataManage.DeleteData(v2->mRideData);
+        v2->mRideData = 0;
         v3 = v2->mUnk_824;
         if (v3 != 0) {
-            v1->mUnk_1dfc.DeleteData(v3);
+            v1->mPlayerDataManage.DeleteData(v3);
             v2->mUnk_824 = 0;
         }
         v2->mDrawImp.ClearAfterimages();
         v2->mDrawImp.ClearOutline();
-        v1->func_ov002_020da1d0();
+        v1->LoadPartyForMapKind();
         data_ov002_0212981c.func_ov002_020ea78c(v2->GetPosition());
         data_ov002_02129858.func_ov002_020eb454(v2->GetPosition());
-        v4 = v1->mUnk_12c;
+        v4 = v1->mPartnerPokemon;
         if (v4) {
-            v5 = v1->func_v11(-1);
+            v5 = v1->GetPlayer(-1);
             v4->SetPosition(v5->GetPosition());
         }
-        v2->mUnk_828 = 0;
+        v2->mIsRiding = FALSE;
         gSoundManager.func_02021bb4();
         if (gSoundManager.HasStoredSeq() != 0) {
             gSoundManager.LoadStoredSeqGroup();
@@ -1744,11 +1744,11 @@ s32 func_ov002_0211ab24(void) {
             gSoundManager.RestoreMapSeqGroup();
             gSoundManager.StartMapSeq(0);
         }
-        v1->func_v11(-1)->func_ov002_020f7724(0x1cc, 0x18);
-        v1->mUnk_b0.func_ov002_020d3bc8();
+        v1->GetPlayer(-1)->func_ov002_020f7724(0x1cc, 0x18);
+        v1->mCamera.ResetOffset();
         v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;
-        v1->mUnk_2184->SetButtonVariant(0);
+        v1->mPlayerGauge->SetButtonVariant(0);
     }
     return 0;
 }
@@ -1767,19 +1767,19 @@ s32 func_ov002_0211ad20(void) {
     CFieldPokemon *v8;
     CFieldPlayer *v9;
 
-    if (gSaveData.GetSaveValue_inline()->mUnk_2e >= 0) {
-        CFieldContext *v1 = data_ov002_021260e0;
-        v2 = v1->func_v11(-1);
-        gSaveData.GetSaveValue_inline()->mUnk_2e = -1;
-        v2->mUnk_83c = -1;
+    if (gSaveData.GetSaveValue_inline()->mRideKind >= 0) {
+        CFieldContext *v1 = gFieldContext;
+        v2 = v1->GetPlayer(-1);
+        gSaveData.GetSaveValue_inline()->mRideKind = -1;
+        v2->mRideKind = -1;
         v2->func_ov002_0210107c();
         v2->func_v5(1, 1);
         v2->mHeightMotion.mBaseHeight = 0;
-        v1->mUnk_1dfc.DeleteData(v2->mUnk_820);
-        v2->mUnk_820 = 0;
+        v1->mPlayerDataManage.DeleteData(v2->mRideData);
+        v2->mRideData = 0;
         v3 = v2->mUnk_824;
         if (v3 != 0) {
-            v1->mUnk_1dfc.DeleteData(v3);
+            v1->mPlayerDataManage.DeleteData(v3);
             v2->mUnk_824 = 0;
         }
         v2->mDrawImp.ClearAfterimages();
@@ -1788,20 +1788,20 @@ s32 func_ov002_0211ad20(void) {
             v6 = gBinaryFileLoadManage;
             v7 = v6->mIsAsync;
             v6->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
-            v1->func_ov002_020da1d0();
+            v1->LoadPartyForMapKind();
             data_ov002_0212981c.func_ov002_020ea78c(v2->GetPosition());
             data_ov002_02129858.func_ov002_020eb454(v2->GetPosition());
-            v8 = v1->mUnk_12c;
+            v8 = v1->mPartnerPokemon;
             if (v8) {
-                v9 = v1->func_v11(-1);
+                v9 = v1->GetPlayer(-1);
                 v8->SetPosition(v9->GetPosition());
             }
             gBinaryFileLoadManage->SetAsync(v7, "BinaryFileLoadManage.h", 0x18a, "");
         } else {
-            v1->func_ov002_020da258();
+            v1->StartPartyLoad();
             data_ov002_0212cfa0 = 1;
         }
-        v2->mUnk_828 = 0;
+        v2->mIsRiding = FALSE;
         gSoundManager.func_02021bb4();
         if (gSoundManager.HasStoredSeq() != 0) {
             gSoundManager.LoadStoredSeqGroup();
@@ -1810,11 +1810,11 @@ s32 func_ov002_0211ad20(void) {
             gSoundManager.RestoreMapSeqGroup();
             gSoundManager.StartMapSeq(0);
         }
-        v1->func_v11(-1)->func_ov002_020f7724(0x1cc, 0x18);
-        v1->mUnk_b0.func_ov002_020d3bc8();
+        v1->GetPlayer(-1)->func_ov002_020f7724(0x1cc, 0x18);
+        v1->mCamera.ResetOffset();
         v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;
-        v1->mUnk_2184->SetButtonVariant(0);
+        v1->mPlayerGauge->SetButtonVariant(0);
     }
     return 0;
 }
@@ -1826,15 +1826,15 @@ s32 func_ov002_0211afcc(void) {
     CFieldPokemon *v4;
     CFieldPlayer *v5;
 
-    v1 = data_ov002_021260e0->func_ov002_020da304();
+    v1 = gFieldContext->IsPartyLoading();
     if (v1 == 0 && (*&data_ov002_0212cfa0) != 0) {
-        v2 = data_ov002_021260e0;
-        v3 = v2->func_v11(-1);
+        v2 = gFieldContext;
+        v3 = v2->GetPlayer(-1);
         data_ov002_0212981c.func_ov002_020ea78c(v3->GetPosition());
         data_ov002_02129858.func_ov002_020eb454(v3->GetPosition());
-        v4 = v2->mUnk_12c;
+        v4 = v2->mPartnerPokemon;
         if (v4) {
-            v5 = v2->func_v11(-1);
+            v5 = v2->GetPlayer(-1);
             v4->SetPosition(v5->GetPosition());
         }
         (*&data_ov002_0212cfa0) = 0;
@@ -1843,23 +1843,23 @@ s32 func_ov002_0211afcc(void) {
 }
 
 s32 func_ov002_0211b0ac(void) {
-    data_ov002_021260e0->mUnk_2184->func_ov002_020d4140_inline2();
+    gFieldContext->mPlayerGauge->func_ov002_020d4140_inline2();
     return 0;
 }
 
 s32 func_ov002_0211b100(void) {
-    data_ov002_021260e0->mUnk_2184->func_ov002_02116a40_inline();
+    gFieldContext->mPlayerGauge->func_ov002_02116a40_inline();
     return 0;
 }
 
 s32 func_ov002_0211b140(void) {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     if (v1 != 0) {
-        v1->mUnk_1f18 = 9;
-        v1->mUnk_1f1c = 0;
-        v1->mUnk_1f24 &= ~3;
+        v1->mNextStateId = 9;
+        v1->mNextStateArg = 0;
+        v1->mUpdateFlags &= ~3;
     }
     return 0;
 }
@@ -1873,7 +1873,7 @@ s32 func_ov002_0211b184(void) {
 }
 
 s32 func_ov002_0211b18c(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_38 ^ gSaveData.GetSaveValue_inline()->mUnk_1dc4;
+    return gSaveData.GetSaveValue_inline()->mCustomPoints ^ gSaveData.GetSaveValue_inline()->mCustomPointsKey;
 }
 
 void func_ov002_0211b1b4(s32 *a0) {
@@ -1887,7 +1887,7 @@ s32 func_ov002_0211b1cc(s32 *a0) {
 
 s32 func_ov002_0211b1e8(s32 *a0) {
     gSaveData.SetSceneArg(0, (s16) *a0);
-    data_ov002_02129980.func_ov002_021068a8(4, 0, 1, 0);
+    data_ov002_02129980.ChangeScreen(4, 0, 1, 0);
     return 0;
 }
 
@@ -1898,17 +1898,17 @@ s32 func_ov002_0211b22c(void) {
     s32 v4;
 
     v1 = &data_ov002_02129980;
-    v2 = v1->mUnk_04;
-    v3 = data_ov002_021260e0->mUnk_22b8 != 0xa ? 1 : 5;
-    if ((v3 != v2 || (v4 = v1->mUnk_08) != 0) && v3 != v1->mUnk_08) {
-        v1->func_ov002_021068a8(v3, 0, 1, 0);
+    v2 = v1->mScreenKind;
+    v3 = gFieldContext->mMapKind != 0xa ? 1 : 5;
+    if ((v3 != v2 || (v4 = v1->mNextScreenKind) != 0) && v3 != v1->mNextScreenKind) {
+        v1->ChangeScreen(v3, 0, 1, 0);
     }
     return 0;
 }
 
 s32 func_ov002_0211b290(void) {
     CFieldUpper *pD = &data_ov002_02129980;
-    pD->func_ov002_021068a8((data_ov002_021260e0->mUnk_22b8 != 0xa ? 1 : 5), 0, 1, 0);
+    pD->ChangeScreen((gFieldContext->mMapKind != 0xa ? 1 : 5), 0, 1, 0);
     return 0;
 }
 
@@ -1916,7 +1916,7 @@ s32 func_ov002_0211b2d4(void) {
     CFieldUpper *v1;
 
     v1 = (&data_ov002_02129980);
-    return v1 ? v1->mUnk_10 : 0;
+    return v1 ? v1->mSwitchState : 0;
 }
 
 s32 func_ov002_0211b2ec(s32 *a0) {
@@ -1933,11 +1933,11 @@ s32 func_ov002_0211b32c(char **a0) {
     CFieldContext *v2;
 
     gSaveData.SetNextScriptFunction(*a0, 1);
-    v1 = data_ov002_021260e0;
-    gSignSceneData.SetCaptureBgIndex(v1->func_v20());
-    v2 = data_ov002_021260e0;
-    if (v2->mUnk_1f2c < 0) {
-        v2->mUnk_1f2c = SCENE_ID_SIGN;
+    v1 = gFieldContext;
+    gSignSceneData.SetCaptureBgIndex(v1->GetCaptureBgIndex());
+    v2 = gFieldContext;
+    if (v2->mNextSceneId < 0) {
+        v2->mNextSceneId = SCENE_ID_SIGN;
     }
     return 0;
 }
@@ -1947,11 +1947,11 @@ s32 func_ov002_0211b390(char **a0) {
     CFieldContext *v2;
 
     gSaveData.SetNextScriptFunction(*a0, 0);
-    v1 = data_ov002_021260e0;
-    gSignSceneData.SetCaptureBgIndex(v1->func_v20());
-    v2 = data_ov002_021260e0;
-    if (v2->mUnk_1f2c < 0) {
-        v2->mUnk_1f2c = SCENE_ID_SIGN;
+    v1 = gFieldContext;
+    gSignSceneData.SetCaptureBgIndex(v1->GetCaptureBgIndex());
+    v2 = gFieldContext;
+    if (v2->mNextSceneId < 0) {
+        v2->mNextSceneId = SCENE_ID_SIGN;
     }
     return 0;
 }
@@ -1970,7 +1970,7 @@ s32 func_ov002_0211b41c(void) {
 
     gSaveData.mFlags |= 2;
     upper = &data_ov002_02129980;
-    if (upper->mUnk_04 == 1 && (v2 = upper->mUnk_0c)) {
+    if (upper->mScreenKind == 1 && (v2 = upper->mScreen)) {
         ((CFieldUpperNormal *) v2)->func_ov002_0210779c(1);
     }
     return 0;
@@ -1982,7 +1982,7 @@ s32 func_ov002_0211b464(void) {
 
     gSaveData.mFlags &= ~2;
     upper = &data_ov002_02129980;
-    if (upper->mUnk_04 == 1 && (v2 = upper->mUnk_0c)) {
+    if (upper->mScreenKind == 1 && (v2 = upper->mScreen)) {
         ((CFieldUpperNormal *) v2)->func_ov002_0210779c(0);
     }
     return 0;
@@ -1991,10 +1991,10 @@ s32 func_ov002_0211b464(void) {
 s32 func_ov002_0211b4ac(s32 *a0) {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     data_020bd51c.mUnk_00 = *a0;
-    if (v1->mUnk_1f2c < 0) {
-        v1->mUnk_1f2c = SCENE_ID_DOUBLE_SCREEN;
+    if (v1->mNextSceneId < 0) {
+        v1->mNextSceneId = SCENE_ID_DOUBLE_SCREEN;
     }
     return 0;
 }
@@ -2004,9 +2004,9 @@ s32 func_ov002_0211b4e4(char **a0) {
 
     gSaveData.SetNextScriptFunction(*a0, 1);
     gSaveData.SetSaveValue(0x21, 1);
-    v1 = data_ov002_021260e0;
-    if (v1->mUnk_1f2c < 0) {
-        v1->mUnk_1f2c = SCENE_ID_STYLER_CUSTOM;
+    v1 = gFieldContext;
+    if (v1->mNextSceneId < 0) {
+        v1->mNextSceneId = SCENE_ID_STYLER_CUSTOM;
     }
     return 0;
 }
@@ -2015,9 +2015,9 @@ s32 func_ov002_0211b534(char **a0) {
     CFieldContext *v1;
 
     gSaveData.SetNextScriptFunction(*a0, 1);
-    v1 = data_ov002_021260e0;
-    if (v1->mUnk_1f2c < 0) {
-        v1->mUnk_1f2c = SCENE_ID_NAME_ENTRY_US;
+    v1 = gFieldContext;
+    if (v1->mNextSceneId < 0) {
+        v1->mNextSceneId = SCENE_ID_NAME_ENTRY_US;
     }
     return 0;
 }
@@ -2098,11 +2098,11 @@ s32 func_ov002_0211b700(struct Unkov002_0211b700 *a0) {
     v1 = a0->mUnk_04;
     gSaveData.SetNextScriptFunction(a0->mUnk_00, 1);
     gSaveData.SetSaveValue(0x1d, v1 & 0xff);
-    v2 = data_ov002_021260e0;
-    gSignSceneData.SetCaptureBgIndex(v2->func_v20());
-    v3 = data_ov002_021260e0;
-    if (v3->mUnk_1f2c < 0) {
-        v3->mUnk_1f2c = SCENE_ID_SIGN_REGISTER;
+    v2 = gFieldContext;
+    gSignSceneData.SetCaptureBgIndex(v2->GetCaptureBgIndex());
+    v3 = gFieldContext;
+    if (v3->mNextSceneId < 0) {
+        v3->mNextSceneId = SCENE_ID_SIGN_REGISTER;
     }
     return 0;
 }
@@ -2115,11 +2115,11 @@ s32 func_ov002_0211b778(struct Unkov002_0211b700 *a0) {
     v1 = a0->mUnk_04;
     gSaveData.SetNextScriptFunction(a0->mUnk_00, 0);
     gSaveData.SetSaveValue(0x1d, v1 & 0xff);
-    v2 = data_ov002_021260e0;
-    gSignSceneData.SetCaptureBgIndex(v2->func_v20());
-    v3 = data_ov002_021260e0;
-    if (v3->mUnk_1f2c < 0) {
-        v3->mUnk_1f2c = SCENE_ID_SIGN_REGISTER;
+    v2 = gFieldContext;
+    gSignSceneData.SetCaptureBgIndex(v2->GetCaptureBgIndex());
+    v3 = gFieldContext;
+    if (v3->mNextSceneId < 0) {
+        v3->mNextSceneId = SCENE_ID_SIGN_REGISTER;
     }
     return 0;
 }
@@ -2127,15 +2127,15 @@ s32 func_ov002_0211b778(struct Unkov002_0211b700 *a0) {
 s32 func_ov002_0211b7f0(s32 *a0) {
     gSaveData.SetSceneArg(0, (s16) *a0);
     gSaveData.SetSceneArg(1, 0);
-    data_ov002_021260e0->mUnk_1f48->func_ov002_021068a8(3, 0, 1, 0);
+    gFieldContext->mUpper->ChangeScreen(3, 0, 1, 0);
     return 0;
 }
 
 s32 func_ov002_0211b850(void) {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
-    v1->mUnk_1f64 = v1->mUnk_1f64 & ~0x30;
+    v1 = gFieldContext;
+    v1->mActiveFlags = v1->mActiveFlags & ~0x30;
     gFieldAuthoringEventState.mHiddenFlags = (gFieldAuthoringEventState.mHiddenFlags & ~1) | 1;
     return 0;
 }
@@ -2147,16 +2147,16 @@ s32 func_ov002_0211b88c(void) {
     s32 *v5;
     s32 v6;
 
-    CFieldContext *v1 = data_ov002_021260e0;
-    v1->mUnk_1f64 = v1->mUnk_1f64 | 0x30;
-    v2 = v1->func_v11(-1);
+    CFieldContext *v1 = gFieldContext;
+    v1->mActiveFlags = v1->mActiveFlags | 0x30;
+    v2 = v1->GetPlayer(-1);
     data_ov002_0212981c.func_ov002_020ea78c(v2->GetPosition());
-    v3 = v1->mUnk_12c;
+    v3 = v1->mPartnerPokemon;
     if (v3) {
-        v4 = v1->func_v11(-1);
+        v4 = v1->GetPlayer(-1);
         v3->SetPosition(v4->GetPosition());
     }
-    gSaveData.GetSaveValue_inline()->mUnk_00_9 = 0;
+    gSaveData.GetSaveValue_inline()->mIsPartyHidden = 0;
     gFieldAuthoringEventState.mHiddenFlags = gFieldAuthoringEventState.mHiddenFlags & ~1;
     return 0;
 }
@@ -2250,15 +2250,15 @@ s32 func_ov002_0211bb14(s32 *a0) {
     data_ov002_0212981c.func_ov002_020eb058(0, v5);
     if ((v2 & 1) != 0) {
         v7->mHiddenFlags &= ~1;
-        gSaveData.GetSaveValue_inline()->mUnk_00_9 = 0;
+        gSaveData.GetSaveValue_inline()->mIsPartyHidden = 0;
     }
     if ((v2 & 4) != 0) {
         v7->mHiddenFlags &= ~2;
-        gSaveData.GetSaveValue_inline()->mUnk_00_15 = 0;
+        gSaveData.GetSaveValue_inline()->mIsPartnerHidden = 0;
     }
     if ((v2 & 2) != 0) {
         v7->mHiddenFlags &= ~4;
-        gSaveData.GetSaveValue_inline()->mUnk_00_16 = 0;
+        gSaveData.GetSaveValue_inline()->mIsPartyNpcHidden = 0;
     }
     return 0;
 }
@@ -2335,7 +2335,7 @@ s32 func_ov002_0211bd8c(void) {
 }
 
 s32 func_ov002_0211bd94(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_00_1;
+    return gSaveData.GetSaveValue_inline()->mShowsPartner;
 }
 
 s32 func_ov002_0211bdb4(struct Vec2 *a0) {
@@ -2455,7 +2455,7 @@ s32 func_ov002_0211bfa0(void) {
 }
 
 s32 func_ov002_0211bfc4(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_00_1;
+    return gSaveData.GetSaveValue_inline()->mShowsPartner;
 }
 
 s32 func_ov002_0211bfe4(struct Vec2 *a0) {
@@ -2473,12 +2473,12 @@ s32 func_ov002_0211bfe4(struct Vec2 *a0) {
     if (v1->mActorCount != 0) {
         v4 = v1->func_ov002_020ea8c0(v2, v3);
         if (v4 != -1 && (v5 = v1->FindActor(v4))) {
-            v6 = data_ov002_021260e0;
+            v6 = gFieldContext;
             v7 = v5->mData;
-            v6->func_v13(-1)->func_ov002_020ea54c(v5);
+            v6->GetCompanions(-1)->RemoveFollower(v5);
             gSaveData.RemovePartyPokemon(v4);
             v1->func_v5(v5);
-            data_ov002_021260e0->mUnk_1e34.DeleteData(v7);
+            gFieldContext->mPartyDataManage.DeleteData(v7);
             return 1;
         }
     } else {
@@ -2507,12 +2507,12 @@ s32 func_ov002_0211c11c(s32 *a0) {
         if (v2->mActorCount != 0) {
             v3 = v2->FindActor(v1);
             if (v3) {
-                v4 = data_ov002_021260e0;
+                v4 = gFieldContext;
                 v5 = v3->mData;
-                v4->func_v13(-1)->func_ov002_020ea54c(v3);
+                v4->GetCompanions(-1)->RemoveFollower(v3);
                 gSaveData.RemovePartyPokemon(v1);
                 v2->func_v5(v3);
-                data_ov002_021260e0->mUnk_1e34.DeleteData(v5);
+                gFieldContext->mPartyDataManage.DeleteData(v5);
                 return 1;
             }
         } else if (gSaveData.GetPartyCount(-1) != 0) {
@@ -2523,7 +2523,7 @@ s32 func_ov002_0211c11c(s32 *a0) {
 }
 
 s32 func_ov002_0211c1ec(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_00_8;
+    return gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed;
 }
 
 s32 func_ov002_0211c20c(void) {
@@ -2927,11 +2927,11 @@ s32 func_ov002_0211cc28(char **a0) {
     CFieldContext *v2;
 
     v1 = *a0;
-    v2 = data_ov002_021260e0;
+    v2 = gFieldContext;
     if (v2 != 0) {
-        v2->func_ov002_020d8568(v1, 1, 0);
-        v2->mUnk_1f18 = 7;
-        v2->mUnk_1f1c = 0;
+        v2->SetScriptFunction(v1, 1, 0);
+        v2->mNextStateId = 7;
+        v2->mNextStateArg = 0;
     }
     return 0;
 }
@@ -2941,11 +2941,11 @@ s32 func_ov002_0211cc70(char **a0) {
     CFieldContext *v2;
 
     v1 = *a0;
-    v2 = data_ov002_021260e0;
+    v2 = gFieldContext;
     if (v2 != 0) {
-        v2->func_ov002_020d8568(v1, 0, 0);
-        v2->mUnk_1f18 = 7;
-        v2->mUnk_1f1c = 0;
+        v2->SetScriptFunction(v1, 0, 0);
+        v2->mNextStateId = 7;
+        v2->mNextStateArg = 0;
     }
     return 0;
 }

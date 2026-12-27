@@ -333,7 +333,7 @@ void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, CFieldContext *a2, CC
 
 void CFieldTargetObject::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
-void CFieldTargetObjectManage::func_ov002_020ed7fc(struct UnkStruct_020d3894 *a1) {
+void CFieldTargetObjectManage::func_ov002_020ed7fc(struct FieldCamera *a1) {
     u32 v1;
     CFieldTargetObject *v2;
 

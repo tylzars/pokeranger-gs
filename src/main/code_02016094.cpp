@@ -1526,7 +1526,7 @@ CMenuComponent *MenuManager::CreateComponent(s32 componentId, s32 kind) {
 }
 
 static inline BOOL used02018650(struct ObjFiles *p) {
-    return p->mCellFile.mUnk_14 == 5;
+    return p->mCellFile.mFileLoadState == 5;
 }
 struct ObjFiles *MenuManager::LoadMenuObjFiles(s32 screen, s32 cellId, s32 animId, s32 charId, s32 paletteId,
                                                s32 paletteCount) {
@@ -1550,7 +1550,7 @@ struct ObjFiles *MenuManager::LoadMenuObjFiles(s32 screen, s32 cellId, s32 animI
         menuScreen = &mScreens[screen];
         for (i = 0; i < 8; i++) {
             files = &menuScreen->mMenuObjFiles[i];
-            if (used02018650(files) && cellId == files->mCellFile.mUnk_10) {
+            if (used02018650(files) && cellId == files->mCellFile.mFileId) {
                 return files;
             }
         }
@@ -1579,13 +1579,13 @@ struct ObjFiles *MenuManager::LoadMenuObjFiles(s32 screen, s32 cellId, s32 animI
         asyncScreen = &mScreens[screen];
         for (k = 0; k < 8; k++) {
             loadedFiles = &asyncScreen->mMenuObjFiles[k];
-            if (used02018650(loadedFiles) && cellId == loadedFiles->mCellFile.mUnk_10) {
+            if (used02018650(loadedFiles) && cellId == loadedFiles->mCellFile.mFileId) {
                 return loadedFiles;
             }
         }
         nextFiles = asyncScreen->mMenuObjFiles;
         for (slot = 0; slot < 8; slot++, nextFiles++) {
-            if (nextFiles->mCellFile.mUnk_14 == 0) {
+            if (nextFiles->mCellFile.mFileLoadState == 0) {
                 LoadBinaryFile(&nextFiles->mCellFile, cellId);
                 LoadBinaryFile(&nextFiles->mAnimFile, animId);
                 LoadBinaryFile(nextFiles, charId);
@@ -1621,10 +1621,10 @@ BOOL MenuManager::AdvanceMenuObjLoads() {
             if (slot >= 0) {
                 menuScreen = &screens[mMenuObjLoadScreens[slot]];
                 files = &menuScreen->mMenuObjFiles[slot];
-                if ((isCharLoaded = files->mCharFile.mUnk_14 == 5) != 0 &&
-                    (isPaletteLoaded = files->mPaletteFile.mUnk_14 == 5) != 0 &&
-                    (isCellLoaded = files->mCellFile.mUnk_14 == 5) != 0 &&
-                    (isAnimLoaded = files->mAnimFile.mUnk_14 == 5) != 0) {
+                if ((isCharLoaded = files->mCharFile.mFileLoadState == 5) != 0 &&
+                    (isPaletteLoaded = files->mPaletteFile.mFileLoadState == 5) != 0 &&
+                    (isCellLoaded = files->mCellFile.mFileLoadState == 5) != 0 &&
+                    (isAnimLoaded = files->mAnimFile.mFileLoadState == 5) != 0) {
                     data = files->mCharFile.GetRawData();
                     DC_FlushRange(data, files->mCharFile.GetDataSize());
                     menuScreen->mNextCharOffset =
@@ -1685,7 +1685,7 @@ CBGText *MenuManager::AddBgTextBox(s32 screen, s32 boxIndex, struct UnkS32x4 *re
 }
 
 static inline BOOL LoadObjFiles_inline(struct ObjFiles *a) {
-    return a->mCellFile.mUnk_14 == 5;
+    return a->mCellFile.mFileLoadState == 5;
 }
 
 struct ObjFiles *MenuManager::LoadObjFiles(s32 screen, s32 cellId, s32 animId, s32 charId, s32 paletteId,
@@ -1697,7 +1697,7 @@ struct ObjFiles *MenuManager::LoadObjFiles(s32 screen, s32 cellId, s32 animId, s
 
         if (isShared != 0) {
             for (i = 0, files = menuScreen->mObjFiles; i < 0x18; i++, files++) {
-                if (LoadObjFiles_inline(files) && cellId == files->mCellFile.mUnk_10) {
+                if (LoadObjFiles_inline(files) && cellId == files->mCellFile.mFileId) {
                     return files;
                 }
             }
@@ -1741,13 +1741,13 @@ struct ObjFiles *MenuManager::LoadObjFiles(s32 screen, s32 cellId, s32 animId, s
 
         if (isShared != 0) {
             for (i = 0, asyncFiles = asyncScreen->mObjFiles; i < 0x18; i++, asyncFiles++) {
-                if (LoadObjFiles_inline(asyncFiles) && cellId == asyncFiles->mCellFile.mUnk_10) {
+                if (LoadObjFiles_inline(asyncFiles) && cellId == asyncFiles->mCellFile.mFileId) {
                     return asyncFiles;
                 }
             }
         }
         for (i = 0, asyncFiles = asyncScreen->mObjFiles; i < 0x18; i++, asyncFiles++) {
-            if (asyncFiles->mCellFile.mUnk_14 == 0) {
+            if (asyncFiles->mCellFile.mFileLoadState == 0) {
                 LoadBinaryFile(&asyncFiles->mCellFile, cellId);
                 LoadBinaryFile(&asyncFiles->mAnimFile, animId);
                 LoadBinaryFile(asyncFiles, charId);
@@ -1790,10 +1790,10 @@ BOOL MenuManager::AdvanceObjLoads() {
             if (slot >= 0) {
                 menuScreen = &screens[mObjLoadScreens[slot]];
                 files = &menuScreen->mObjFiles[slot];
-                if ((isCharLoaded = files->mCharFile.mUnk_14 == 5) != 0 &&
-                    (isPaletteLoaded = files->mPaletteFile.mUnk_14 == 5) != 0 &&
-                    (isCellLoaded = files->mCellFile.mUnk_14 == 5) != 0 &&
-                    (isAnimLoaded = files->mAnimFile.mUnk_14 == 5) != 0) {
+                if ((isCharLoaded = files->mCharFile.mFileLoadState == 5) != 0 &&
+                    (isPaletteLoaded = files->mPaletteFile.mFileLoadState == 5) != 0 &&
+                    (isCellLoaded = files->mCellFile.mFileLoadState == 5) != 0 &&
+                    (isAnimLoaded = files->mAnimFile.mFileLoadState == 5) != 0) {
                     menuScreen->mObjFilesCharOffsets[slot] = menuScreen->mNextCharOffset;
                     menuScreen->mObjFilesPaletteOffsets[slot] = menuScreen->mNextPaletteOffset;
                     data = files->mCharFile.GetRawData();

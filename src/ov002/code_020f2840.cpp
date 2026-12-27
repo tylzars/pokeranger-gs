@@ -41,7 +41,7 @@ void CFieldTargetObjectFlyingPlate::func_v50(CFieldContext *a1, s32 a2, CCommuDa
 void CFieldTargetObjectFlyingPlate::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
     CFieldContext *p1 = a1;
     func_ov002_020f28bc(p1);
-    CFieldActor::func_v2(p1->mUnk_21bc);
+    CFieldActor::func_v2(p1->mFramesPerUpdate);
 }
 
 void CFieldTargetObjectFlyingPlate::func_ov002_020f28bc(CFieldContext *a1) {
@@ -64,7 +64,7 @@ void CFieldTargetObjectFlyingPlate::func_ov002_020f28bc(CFieldContext *a1) {
             if (v2 == 0) {
                 return;
             }
-            v3 = a1->func_v11(-1);
+            v3 = a1->GetPlayer(-1);
             v4 = v3->GetPosition();
             mMover.StartAngleMove(FX_Atan2Idx(v4->mY - mUnk_92c, v4->mX - mUnk_928), mUnk_860 << 0xc);
             func_v53(2, -1);
@@ -94,7 +94,7 @@ s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a0c(CFieldContext *a1) {
     Vec2 *v2;
     Vec2 *v5;
 
-    v1 = a1->func_v11(-1);
+    v1 = a1->GetPlayer(-1);
     v2 = v1->GetPosition();
     Vec2 w = *v2;
     v5 = GetPosition();
@@ -120,7 +120,7 @@ s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a98(CFieldContext *a1) {
     if (ComputeApproxLength(mUnk_928 - v1->mX, y) > mUnk_85c << 0xc) {
         return 1;
     }
-    v2 = a1->func_v11(-1);
+    v2 = a1->GetPlayer(-1);
     v3 = GetPosition();
     v4 = v2->GetPosition();
     v5 = mUnk_818.mUnk_08.mUnk_08;

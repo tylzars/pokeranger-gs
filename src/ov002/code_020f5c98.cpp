@@ -42,7 +42,7 @@ static inline BOOL func_ov002_020f5d08_inline(s32 a) {
 
 void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManager *a2) {
     CFieldContext *a1 = a0;
-    s32 b = a1->mUnk_21bc;
+    s32 b = a1->mFramesPerUpdate;
     if (mUnk_928 > 0) {
         mUnk_928--;
     }
@@ -51,7 +51,7 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
             if (mUnk_928 > 0) {
                 return;
             }
-            Vec2 *c = a1->func_v11(-1)->GetPosition();
+            Vec2 *c = a1->GetPlayer(-1)->GetPosition();
             if (ComputeApproxLength(c->mX - mUnk_934.mX, c->mY - mUnk_934.mY) > mUnk_86c << 12) {
                 return;
             }
@@ -80,7 +80,7 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
         case 2: {
             mUnk_93c -= mUnk_868 * b << 12;
             SetPositionXY(mUnk_934.mX, mUnk_934.mY - mUnk_93c);
-            Vec2 e = data_ov002_021260e0->mUnk_b0.mUnk_70;
+            Vec2 e = gFieldContext->mCamera.mCenter;
             if (GetPosition()->mY - e.mY > 0xa0000) {
                 mUnk_92c = 0;
                 mUnk_818.mUnk_18 &= ~2;
@@ -90,11 +90,11 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
             if (!func_ov002_020f5d08_inline(mUnk_818.mUnk_18)) {
                 return;
             }
-            CFieldPlayer *f = a1->func_v11(-1);
-            if (f->mUnk_83c == 1 && f->mUnk_840 != 0) {
+            CFieldPlayer *f = a1->GetPlayer(-1);
+            if (f->mRideKind == 1 && f->mUnk_840 != 0) {
                 return;
             }
-            Vec2 g = *a1->func_v11(-1)->GetPosition();
+            Vec2 g = *a1->GetPlayer(-1)->GetPosition();
             Vec2 *h = GetPosition();
             g.mX -= h->mX;
             g.mY -= h->mY;
@@ -104,7 +104,7 @@ void CFieldTargetObjectFallVertical::func_v49(CFieldContext *a0, CCommuDataManag
                 return;
             }
             mUnk_818.mUnk_18 &= ~2;
-            if (a1->func_v11(-1)->func_v34(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
+            if (a1->GetPlayer(-1)->func_v34(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
                 return;
             }
             func_ov002_020ee218(0x1d);

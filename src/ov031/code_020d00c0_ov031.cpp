@@ -65,17 +65,17 @@ void CSaveBetweenChaptersScene::LoadResource() {
     b0.UnloadCharFile();
     b0.UnloadScreenFile();
     b0.UnloadPaletteFile();
-    v1 = gSaveData.GetSaveValue_inline()->mUnk_32;
+    v1 = gSaveData.GetSaveValue_inline()->mChapter;
     v2 = gChapterStartTable.GetEntry(v1);
     gSaveData.ClearChapterValues();
     gSaveData.ResetMapState();
-    gSaveData.GetSaveValue_inline()->mUnk_2c = v2->mMapId;
-    Set31_(&gSaveData.GetSaveValue_inline()->mUnk_24, v2->mX << 0xc, v2->mY << 0xc);
-    gSaveData.GetSaveValue_inline()->mUnk_2f = 0;
+    gSaveData.GetSaveValue_inline()->mMapId = v2->mMapId;
+    Set31_(&gSaveData.GetSaveValue_inline()->mFieldPosition, v2->mX << 0xc, v2->mY << 0xc);
+    gSaveData.GetSaveValue_inline()->mFacingAngle = 0;
     OS_SPrintf(sp0, "c%03d_start", v2->mStartNo);
     gSaveData.SetNextScriptFunction(sp0, 1);
     v4 = 0;
-    gSaveData.GetSaveValue_inline()->mUnk_00_11 = 1;
+    gSaveData.GetSaveValue_inline()->mNeedsMapReset = 1;
     if (gSaveData.GetSceneArg(v4) == 0) {
         v4 |= 0x80;
     }

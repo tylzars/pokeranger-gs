@@ -70,10 +70,10 @@ s32 func_ov002_0211e628(s32 *a0) {
     CActorManage *v2;
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
-    v2 = v1->mUnk_1f40;
+    v1 = gFieldContext;
+    v2 = v1->mCommuPlayerManage;
     if (!v2) {
-        return v1->mUnk_1f30;
+        return v1->mMapId;
     }
     v3 = *a0;
     if (v3 >= func_ov002_0211da78()) {
@@ -86,15 +86,15 @@ s32 func_ov002_0211e628(s32 *a0) {
 }
 
 s32 func_ov002_0211e680(void) {
-    return data_ov002_021260e0->mUnk_1f30;
+    return gFieldContext->mMapId;
 }
 
 s32 func_ov002_0211e698(CFieldPokemon **a0) {
-    return (*a0)->mUnk_838->mRoamRadius;
+    return (*a0)->mPokeParam->mRoamRadius;
 }
 
 s32 func_ov002_0211e6a8(CFieldPokemon **a0) {
-    return (*a0)->mUnk_838->mTargetRadius;
+    return (*a0)->mPokeParam->mTargetRadius;
 }
 
 struct Unkov002_0211e6b8 {
@@ -108,7 +108,7 @@ s32 func_ov002_0211e6b8(struct Unkov002_0211e6b8 *a0) {
     Vec2 *pos = &v1->mUnk_7f4;
     Vec2 *to = target->GetPosition();
     s32 dist = ComputeApproxLength(to->mX - pos->mX, to->mY - pos->mY);
-    return dist < v1->mUnk_838->mTargetRadius << 0xc;
+    return dist < v1->mPokeParam->mTargetRadius << 0xc;
 }
 
 s32 func_ov002_0211e70c(struct Unkov002_0211e6b8 *a0) {
@@ -124,23 +124,23 @@ s32 func_ov002_0211e70c(struct Unkov002_0211e6b8 *a0) {
     v3 = v1->GetPosition();
     v4 = v2->GetPosition();
     v5 = ComputeApproxLength(v4->mX - v3->mX, v4->mY - v3->mY);
-    v6 = v1->mUnk_838->mTargetRadius;
+    v6 = v1->mPokeParam->mTargetRadius;
     return v5 < v6 << 0xc;
 }
 
 s32 func_ov002_0211e778(CFieldPokemon **a0) {
-    return (*a0)->mUnk_838->mMoveSpeed;
+    return (*a0)->mPokeParam->mMoveSpeed;
 }
 
 s32 func_ov002_0211e788(CFieldPokemon **a0) {
-    return (*a0)->mUnk_838->mTargetClearSpeed;
+    return (*a0)->mPokeParam->mTargetClearSpeed;
 }
 
 s32 func_ov002_0211e798(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->mUnk_bcc = v1->mUnk_838->mAfterFrameCount;
+    v1->mUnk_bcc = v1->mPokeParam->mAfterFrameCount;
     return 0;
 }
 
@@ -196,7 +196,7 @@ s32 func_ov002_0211e8a0(s32 *a0) {
     struct Unk020400f8B *v2;
 
     v2 = FindPlacementEntryTwin(
-        (CMapPlacementDataLayerActor *) data_ov002_021260e0->mUnk_1f74.FindLayer(MAP_LAYER_RUNAWAY_POINT), (v1 = *a0));
+        (CMapPlacementDataLayerActor *) gFieldContext->mPlacementData.FindLayer(MAP_LAYER_RUNAWAY_POINT), (v1 = *a0));
     return (-0x10000 & (v2->mUnk_00 << 0x10)) | (u16) v2->mUnk_02;
 }
 
@@ -261,8 +261,8 @@ s32 func_ov002_0211e9b8(CFieldPokemon **a0) {
 void func_ov002_0211e9c8(CFieldPokemon **a0) {
     CFieldContext *v2;
 
-    v2 = data_ov002_021260e0;
-    IsSquareOnScreen(&v2->mUnk_b0.mUnk_00.mPos, (*a0)->GetPosition(), (*a0)->mUnk_838->mCollisionRadius);
+    v2 = gFieldContext;
+    IsSquareOnScreen(&v2->mCamera.mCamera.mPos, (*a0)->GetPosition(), (*a0)->mPokeParam->mCollisionRadius);
 }
 
 s32 func_ov002_0211ea04(struct Unkov002_0211e80c *a0) {
@@ -297,7 +297,7 @@ s32 func_ov002_0211eaa0(CFieldWildPokemon **a0) {
 }
 
 void func_ov002_0211eab4(void) {
-    data_ov002_021260e0->func_v33();
+    gFieldContext->GetFramesPerUpdate();
 }
 
 s32 func_ov002_0211ead4(CFieldPokemon **a0) {
@@ -328,7 +328,7 @@ s32 func_ov002_0211eb20(struct Unkov002_0211eb20Z *a0) {
 }
 
 s32 func_ov002_0211eb3c(CFieldPokemon **a0) {
-    return (*a0)->mUnk_838->mFieldMoveSkillId == 0;
+    return (*a0)->mPokeParam->mFieldMoveSkillId == 0;
 }
 
 CActor *func_ov002_0211eb58(u32 a0) {
@@ -340,31 +340,31 @@ CActor *func_ov002_0211eb58(u32 a0) {
     class CActorManage *v6;
 
     v1 = 0;
-    v2 = data_ov002_021260e0;
+    v2 = gFieldContext;
     switch (a0) {
         case 0xffffffff:
-            v1 = v2->func_v11(-1);
+            v1 = v2->GetPlayer(-1);
             break;
         case 0xfffffffe:
-            v1 = v2->func_v13(-1)->mUnk_04[0];
+            v1 = v2->GetCompanions(-1)->mFollowers[0];
             break;
         default:
             v3 = (a0 >> 0x1c) & 0xf;
             switch (v3) {
                 case 1:
-                    v4 = v2->mUnk_1f38;
+                    v4 = v2->mWildPokemonManage;
                     if (v4 != 0) {
                         v1 = v4->FindActor(a0);
                     }
                     break;
                 case 2:
-                    v5 = v2->mUnk_1f3c;
+                    v5 = v2->mTargetObjectManage;
                     if (v5 != 0) {
                         v1 = v5->FindActor(a0);
                     }
                     break;
                 case 3:
-                    v6 = v2->mUnk_1f44;
+                    v6 = v2->mNpcManage;
                     if (v6 != 0) {
                         v1 = v6->FindActor(a0);
                     }
@@ -417,7 +417,7 @@ s32 func_ov002_0211ecd4(void) {
     s32 r = 0;
     CFieldTargetObject *v2 = v1->mTargetObject;
     if (v2) {
-        r = v1->GetBrowserNumber(data_ov002_021260e0->mUnk_1f38->GetActor(v2->mUnk_85c));
+        r = v1->GetBrowserNumber(gFieldContext->mWildPokemonManage->GetActor(v2->mUnk_85c));
     }
     return r;
 }
@@ -427,7 +427,7 @@ s32 func_ov002_0211ed1c(void) {
 
     v1 = gFieldTargetClearState.mTargetObject;
     if (v1 != 0) {
-        ((data_ov002_021260e0->mUnk_1f38->GetActor(v1->mUnk_85c)))->func_ov002_020fa110();
+        ((gFieldContext->mWildPokemonManage->GetActor(v1->mUnk_85c)))->func_ov002_020fa110();
     }
     return 0;
 }
@@ -440,7 +440,7 @@ s32 func_ov002_0211ed5c(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    v2 = v1->mUnk_838->mUnk_55;
+    v2 = v1->mPokeParam->mUnk_55;
     return v2 % 0xa;
 }
 

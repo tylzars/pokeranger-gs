@@ -53,8 +53,8 @@ CCommuFieldTargetClearState::CCommuFieldTargetClearState() {}
 
 void CCommuFieldTargetClearState::Enter(CFieldContext *a1) {
     func_ov002_021123ac();
-    mUnk_08 = a1->mUnk_1f20;
-    a1->mUnk_1df8 = this;
+    mUnk_08 = a1->mTargetClearPokemon;
+    a1->mEventListener = this;
     func_ov002_021123dc();
 }
 
@@ -74,8 +74,8 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     CCommuDataManager *v12;
     s32 v13;
 
-    this->mUnk_10.func_ov002_020d3cf0();
-    mUnk_10.func_ov002_020d3d10();
+    this->mUnk_10.AddTouchable();
+    mUnk_10.UpdateActors();
     v1 = mUnk_bc;
     switch (v1) {
         case 0:
@@ -137,9 +137,9 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             break;
         case 0xb:
             CCommuFieldTargetClearState::Leave(p1);
-            (p1->func_v11(-1))->func_ov002_021005e0();
-            p1->mUnk_1f18 = 1;
-            p1->mUnk_1f1c = 0;
+            (p1->GetPlayer(-1))->func_ov002_021005e0();
+            p1->mNextStateId = 1;
+            p1->mNextStateArg = 0;
             break;
     }
     v12 = gCommuDataManager;
@@ -163,7 +163,7 @@ void CCommuFieldTargetClearState::DrawState() {
     if (v1 == 0) {
         return;
     }
-    mUnk_10.func_ov002_020d3c7c(v1->GetPosition());
+    mUnk_10.DrawFrom(v1->GetPosition());
 }
 
 void CCommuFieldTargetClearState::UpdateAfterField(CFieldContext *a1, s32 a2) {
@@ -172,10 +172,10 @@ void CCommuFieldTargetClearState::UpdateAfterField(CFieldContext *a1, s32 a2) {
 
 void CCommuFieldTargetClearState::Leave(CFieldContext *a1) {
     func_ov002_02112024();
-    a1->mUnk_1df8 = 0;
+    a1->mEventListener = 0;
     mUnk_0c = 0;
     gEnvEffectManage.mCache.mUsedActorCount = 0;
-    mUnk_10.func_ov002_020d3f64();
+    mUnk_10.ClearActors();
 }
 
 void CCommuFieldTargetClearState::func_ov002_02112024() {
@@ -258,11 +258,11 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
             v10 = FX_Atan2Idx(dy, dx);
             mUnk_08->func_v5(0x10, 0);
             mUnk_08->SetFacingAngle(v10);
-            ((CCommuPlayer *) a1->func_v11(-1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
+            ((CCommuPlayer *) a1->GetPlayer(-1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
             mUnk_2cc = 2;
             break;
         case 2:
-            ((CCommuPlayer *) a1->func_v11(v2 - 1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
+            ((CCommuPlayer *) a1->GetPlayer(v2 - 1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
             v11 = mUnk_0c;
             if (v11->func_v37() != 0 || mUnk_0c->mEnabled == 0) {
                 mUnk_2cc = 5;

@@ -18,7 +18,7 @@ public:
     /* 08 */ s32 mTimer;
     /* 0c */ struct ActorData *mActorData;
     /* 10 */ CFieldActor *mActor;
-    /* 14 */ struct UnkStruct_020f6224 mActorDataLoader;
+    /* 14 */ struct ActorDataAsyncLoad mActorDataLoader;
 };
 
 class CFieldToTitleState : public CFieldState {

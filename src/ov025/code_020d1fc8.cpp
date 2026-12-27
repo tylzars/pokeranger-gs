@@ -266,7 +266,7 @@ s32 Unkov025_020d25f8::func_ov025_020d25f8() {
     s32 v1;
     s32 v2;
 
-    v1 = mUnk_00.mUnk_14 == 5;
+    v1 = mUnk_00.mFileLoadState == 5;
     if (v1 == 0) {
         return 0;
     }

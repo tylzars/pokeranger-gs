@@ -147,10 +147,10 @@ static inline struct UnkS32x4 func_ov002_020f97d4_inline() {
 }
 
 CFieldPokemon::CFieldPokemon()
-    : mUnk_804(0), mUnk_808(1), mUnk_80c(1), mUnk_810(0x1ccc), mUnk_814(func_ov002_020f97d4_inline()), mUnk_85c(0),
-      mUnk_85f(0), mUnk_860_0(0), mUnk_860_1(0), mUnk_860_2(1) {
-    mUnk_824.mUnk_04 = this;
-    mUnk_824.mUnk_0c = 0x2000;
+    : mState(0), mUnk_808(1), mUnk_80c(1), mUnk_810(0x1ccc), mUnk_814(func_ov002_020f97d4_inline()), mPokemonId(0),
+      mUnk_85f(0), mUnk_860_0(0), mIsPartyMember(0), mIsPartnerShown(1) {
+    mTouchable.mUnk_04 = this;
+    mTouchable.mUnk_0c = 0x2000;
     mUnk_7dc |= 0x80;
 }
 
@@ -158,7 +158,7 @@ void CFieldPokemon::func_ov002_020f99b4() {
     UnkS32x4 *v1 __attribute__((aligned(4)));
     UnkS32x4 sp0;
 
-    mUnk_804 = 0;
+    mState = 0;
     mUnk_810 = 0x1ccc;
     v1 = &sp0;
     v1->mUnk_00 = 0;
@@ -169,16 +169,16 @@ void CFieldPokemon::func_ov002_020f99b4() {
     mUnk_814.mUnk_04 = sp0.mUnk_04;
     mUnk_814.mUnk_08 = sp0.mUnk_08;
     mUnk_814.mUnk_0c = sp0.mUnk_0c;
-    mUnk_85c = 0;
+    mPokemonId = 0;
     mUnk_808 = 1;
     mUnk_80c = 1;
     mUnk_860_0 = 0;
     mUnk_85f = 0;
-    mUnk_860_1 = 0;
-    mUnk_860_2 = 1;
+    mIsPartyMember = 0;
+    mIsPartnerShown = 1;
     mUnk_7dc = mUnk_7dc | 0x80;
     mUnk_85e = 0;
-    mUnk_838 = 0;
+    mPokeParam = 0;
     mUnk_83c.mX = 0;
     mUnk_83c.mY = 0;
     mUnk_844 = 0;
@@ -188,7 +188,7 @@ void CFieldPokemon::func_ov002_020f99b4() {
     mUnk_854 = 0;
     mUnk_858 = 0;
     mUnk_860_0 = 0;
-    mUnk_824.mUnk_0c = 0x2000;
+    mTouchable.mUnk_0c = 0x2000;
 }
 
 void CFieldPokemon::func_v4() {
@@ -202,15 +202,15 @@ void CFieldPokemon::func_v2(s32 a1) {
     s32 v4;
     CFieldContext *v5;
 
-    v1 = mUnk_804;
+    v1 = mState;
     if (v1 && mUnk_860_0 == 0 && (mUnk_7e0 != 0) == 0) {
         v1->func_v1(a1, this);
     }
     CFieldActor::func_v2(a1);
-    v2 = mUnk_838;
+    v2 = mPokeParam;
     if (v2 && (mUnk_7e0 != 0) == 0) {
         v4 = v2->mFieldActorKind;
-        if (mUnk_860_1 != 0 || mUnk_860_3 != 0) {
+        if (mIsPartyMember != 0 || mIsPartner != 0) {
             switch (v4) {
                 case 1:
                 case 3:
@@ -245,11 +245,11 @@ void CFieldPokemon::func_v2(s32 a1) {
     } else {
         func_ov002_020fa138(a1);
     }
-    if (mUnk_860_2 != 0) {
-        v5 = data_ov002_021260e0;
-        Vec2 p = *&v5->mUnk_b0.mUnk_70;
+    if (mIsPartnerShown != 0) {
+        v5 = gFieldContext;
+        Vec2 p = *&v5->mCamera.mCenter;
         if (AbsValue(p.mX - GetPosition()->mX) < 0xc0000 && AbsValue(p.mY - GetPosition()->mY) < 0xa0000) {
-            data_ov002_021298b0.func_ov002_020ec880(&mUnk_824, 1);
+            data_ov002_021298b0.func_ov002_020ec880(&mTouchable, 1);
         }
     }
     if (mUnk_5e0.mEnabled == 0) {
@@ -289,28 +289,28 @@ s32 CFieldPokemon::func_v0(s32 a1, s32 a2) {
 }
 
 s32 CFieldPokemon::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
-    if (mUnk_804) {
-        mUnk_804->func_v3(a1, this);
+    if (mState) {
+        mState->func_v3(a1, this);
     }
     return 1;
 }
 
 s32 CFieldPokemon::func_v3(CFieldContext *a1, s32 a2, s32 a3) {
-    if (mUnk_804) {
-        mUnk_804->func_v4(a1, this);
+    if (mState) {
+        mState->func_v4(a1, this);
     }
     return 0;
 }
 
 void CFieldPokemon::func_v5(CFieldContext *a1, s32 a2, s32 a3) {
-    if (mUnk_804) {
-        mUnk_804->func_v5(a1, this);
+    if (mState) {
+        mState->func_v5(a1, this);
     }
 }
 
 void CFieldPokemon::func_v0(CFieldActor *a1, s32 a2) {
-    if (mUnk_804) {
-        mUnk_804->func_v6(a1, a2);
+    if (mState) {
+        mState->func_v6(a1, a2);
     }
 }
 
@@ -354,7 +354,7 @@ s32 CFieldPokemon::func_ov002_020f9f84() {
     if (a0->mUnk_85e != 0) {
         a0->mUnk_85e = 0;
         func_ov002_020fa070(0);
-        v1 = a0->mUnk_804;
+        v1 = a0->mState;
         if (v1) {
             v1->func_v8();
         }
@@ -373,7 +373,7 @@ s32 CFieldPokemon::func_ov002_020f9ff8() {
     if (v1 != 0) {
         mUnk_85e = 0;
         func_ov002_020fa070(0);
-        v2 = mUnk_804;
+        v2 = mState;
         if (v2) {
             v2->func_v8();
         }
@@ -422,7 +422,7 @@ void CFieldPokemon::func_ov002_020fa0f4(s32 a1) {
 void CFieldPokemon::func_ov002_020fa110() {
     struct PokeParam *v1;
 
-    v1 = mUnk_838;
+    v1 = mPokeParam;
     if (v1 == 0) {
         return;
     }
@@ -446,7 +446,7 @@ static inline void func_ov002_020fa160_dist(const Vec2 &a, Vec2 b) {
 void CFieldPokemon::func_ov002_020fa160(s32 a1) {
     Vec2 cur = *&mUnk_83c;
     Vec2 target = mMover.mPosition;
-    CFieldPlayer *v6 = data_ov002_021260e0->func_v11(0);
+    CFieldPlayer *v6 = gFieldContext->GetPlayer(0);
     func_ov002_020fa160_dist(target, *v6->GetPosition());
     switch (mUnk_844) {
         default:
@@ -495,7 +495,7 @@ void CFieldPokemon::func_ov002_020fa160(s32 a1) {
 void CFieldPokemon::func_ov002_020fa338(s32 a1) {
     Vec2 cur = *&mUnk_83c;
     Vec2 target = mMover.mPosition;
-    CFieldPlayer *v6 = data_ov002_021260e0->func_v11(0);
+    CFieldPlayer *v6 = gFieldContext->GetPlayer(0);
     func_ov002_020fa160_dist(target, *v6->GetPosition());
     switch (mUnk_844) {
         default:
@@ -562,10 +562,10 @@ static inline void dist020fa5ac(const Vec2 &a, const Vec2 &b) {
     ComputeApproxLength(a.mX - b.mX, a.mY - b.mY);
 }
 void CFieldPokemon::func_ov002_020fa5ac(s32 a1) {
-    CFieldContext *v1 = data_ov002_021260e0;
+    CFieldContext *v1 = gFieldContext;
     Vec2 cur = *&mUnk_83c;
     Vec2 dst = mMover.mPosition;
-    CFieldPlayer *v6 = v1->func_v11(0);
+    CFieldPlayer *v6 = v1->GetPlayer(0);
     Vec2 pos = *(v6->GetPosition());
 
     dist020fa5ac(dst, pos);
@@ -773,7 +773,7 @@ void CFieldPokemon::func_v39() {
     struct Vec2 *v3;
 
     v1 = 0;
-    v2 = (CMapPlacementDataLayerFloorAttribute *) data_ov002_021260e0->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
+    v2 = (CMapPlacementDataLayerFloorAttribute *) gFieldContext->mPlacementData.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
     if (v2 != 0) {
         v1 = v2->GetTile(v2->GetTileIndexAtPosition(GetPosition()));
     }
@@ -830,9 +830,9 @@ void CFieldPokemon::func_v39() {
 }
 
 void CFieldPokemon::func_v5(s32 a1, s32 a2) {
-    if (a2 == 0 && !mUnk_860_3 && !mUnk_860_1 && mUnk_838 &&
-        (mUnk_838->mFieldActorKind == 5 || mUnk_838->mFieldActorKind == 2) && mUnk_844 != 0 && (u32) (a1 - 1) <= 1 &&
-        mAnimId != 0) {
+    if (a2 == 0 && !mIsPartner && !mIsPartyMember && mPokeParam &&
+        (mPokeParam->mFieldActorKind == 5 || mPokeParam->mFieldActorKind == 2) && mUnk_844 != 0 &&
+        (u32) (a1 - 1) <= 1 && mAnimId != 0) {
         return;
     }
     CActor::func_v5(a1, a2);
@@ -842,12 +842,12 @@ void CFieldPokemon::SetPositionAndHeight(s32 a1, s32 a2, s32 a3) {
     struct PokeParam *v1;
 
     CFieldActor::SetPositionAndHeight(a1, a2, a3);
-    v1 = mUnk_838;
+    v1 = mPokeParam;
     if (v1 && v1->mFieldActorKind == 2 && mUnk_844 != 0) {
         return;
     }
     if (!(v1 && !(v1->mFieldActorKind != 5 && v1->mFieldActorKind != 4 && v1->mFieldActorKind != 3) && mUnk_844 != 0) ||
-        mUnk_860_3 || mUnk_860_1) {
+        mIsPartner || mIsPartyMember) {
         mUnk_83c.mX = mMover.mPosition.mX;
         mUnk_83c.mY = mMover.mPosition.mY;
         mUnk_844 = 0;
@@ -862,12 +862,12 @@ void CFieldPokemon::SetPositionXY(s32 a1, s32 a2) {
     struct PokeParam *v1;
 
     CFieldActor::SetPositionXY(a1, a2);
-    v1 = mUnk_838;
+    v1 = mPokeParam;
     if (v1 && v1->mFieldActorKind == 2 && mUnk_844 != 0) {
         return;
     }
     if (!(v1 && !(v1->mFieldActorKind != 5 && v1->mFieldActorKind != 4 && v1->mFieldActorKind != 3) && mUnk_844 != 0) ||
-        mUnk_860_3 || mUnk_860_1) {
+        mIsPartner || mIsPartyMember) {
         mUnk_83c.mX = mMover.mPosition.mX;
         mUnk_83c.mY = mMover.mPosition.mY;
         mUnk_844 = 0;
@@ -882,12 +882,12 @@ void CFieldPokemon::SetPosition(struct Vec2 *a1) {
     struct PokeParam *v1;
 
     CFieldActor::SetPosition(a1);
-    v1 = mUnk_838;
+    v1 = mPokeParam;
     if (v1 && v1->mFieldActorKind == 2 && mUnk_844 != 0) {
         return;
     }
     if (!(v1 && !(v1->mFieldActorKind != 5 && v1->mFieldActorKind != 4 && v1->mFieldActorKind != 3) && mUnk_844 != 0) ||
-        mUnk_860_3 || mUnk_860_1) {
+        mIsPartner || mIsPartyMember) {
         mUnk_83c.mX = mMover.mPosition.mX;
         mUnk_83c.mY = mMover.mPosition.mY;
         mUnk_844 = 0;

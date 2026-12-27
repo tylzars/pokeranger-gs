@@ -98,17 +98,17 @@ static inline u8 func_ov002_0210d3ec_inline(u8 a) {
     return gCommuData.mPlayers[a].mPlayerSex;
 }
 
-void CCommuContext::func_v2(Unk0203f4a8 *a) {
+void CCommuContext::InitField(Unk0203f4a8 *a) {
     gHeaps.SetCurrent(2);
     CCommuDataManager *b = gCommuDataManager;
-    mUnk_128 = NULL;
-    mUnk_1f48 = NULL;
+    mPlayer = NULL;
+    mUpper = NULL;
     mUnk_2434 = gCommuFieldUpper;
-    mUnk_1f38 = &data_ov002_0212c590;
-    mUnk_1f3c = &data_ov002_021298fc;
-    mUnk_1f40 = &data_ov002_0212c838;
+    mWildPokemonManage = &data_ov002_0212c590;
+    mTargetObjectManage = &data_ov002_021298fc;
+    mCommuPlayerManage = &data_ov002_0212c838;
     mUnk_237c = &data_ov002_0212c968;
-    mUnk_1f44 = &data_ov002_02129960;
+    mNpcManage = &data_ov002_02129960;
     if (mUnk_5698 != NULL) {
         delete mUnk_5698;
         mUnk_5698 = NULL;
@@ -118,42 +118,42 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
         mUnk_5698->func_v3(4);
     }
     mUnk_569c = new CCommuIcon;
-    struct Unk020d4140B v1 = {4, 4, 0, 0, 64, 64, 34, 2, 32, 32, 5, 32};
+    struct FieldManageCapacities v1 = {4, 4, 0, 0, 64, 64, 34, 2, 32, 32, 5, 32};
     gFieldStationedActorDataManage.LoadStationedData(1);
-    mUnk_2184 = new CCommuFieldPlayerGauge;
-    mUnk_2184->Init(2, &gFieldStationedActorDataManage, 1);
-    mUnk_2184->StartLoad();
-    mUnk_2184->SetSortKey(0x1400);
-    mUnk_2184->SetState(PLAYER_GAUGE_STATE_SHOWN);
-    mUnk_2184->func_ov002_020d4140_inline(func_v21(-1));
-    s32 v2 = func_v22(-1);
-    mUnk_2184->SetGaugeValue(v2, FALSE);
+    mPlayerGauge = new CCommuFieldPlayerGauge;
+    mPlayerGauge->Init(2, &gFieldStationedActorDataManage, 1);
+    mPlayerGauge->StartLoad();
+    mPlayerGauge->SetSortKey(0x1400);
+    mPlayerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
+    mPlayerGauge->func_ov002_020d4140_inline(GetPlayerGaugeMax(-1));
+    s32 v2 = GetGauge(-1);
+    mPlayerGauge->SetGaugeValue(v2, FALSE);
     if (b->CountConnected() > 1) {
-        mUnk_2184->SetButtonMask(PLAYER_GAUGE_SHOW_RIGHT);
+        mPlayerGauge->SetButtonMask(PLAYER_GAUGE_SHOW_RIGHT);
         if (func_ov002_0210d3ec_inline2(&gCommuData.mUnk_1199)) {
-            mUnk_2184->SetButtonVariant(0);
+            mPlayerGauge->SetButtonVariant(0);
         } else {
-            mUnk_2184->SetButtonVariant(1);
+            mPlayerGauge->SetButtonVariant(1);
         }
     } else {
-        mUnk_2184->SetButtonMask(0);
+        mPlayerGauge->SetButtonMask(0);
     }
-    CPlayerMapLocation *v3 = mUnk_2184->mMapLocation;
+    CPlayerMapLocation *v3 = mPlayerGauge->mMapLocation;
     v3->mVisible = FALSE;
     v3->mAreaCount = b->mAreaMap.mAreaCount;
     v3->mOwnAid = b->GetAid();
     v3->mLockedExitArea = b->mAreaMap.mLockedExitArea;
-    mUnk_1f30 = a->mUnk_54;
-    mUnk_1f34 = a->mUnk_50;
-    func_ov002_020d4ae8(&v1);
+    mMapId = a->mUnk_54;
+    mMapScreenFileId = a->mUnk_50;
+    InitManagers(&v1);
     data_ov002_0212c838.func_v3(4);
     mUnk_237c->func_v3(9);
     s32 v4 = a->mUnk_80;
-    struct CActorDataManage *v5 = &mUnk_1dfc;
+    struct CActorDataManage *v5 = &mPlayerDataManage;
     struct ActorData *v6 = v5->FindOrLoadData(0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
     struct ActorData *v7 = v5->FindOrLoadData(0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
     struct ActorData *v8 = v5->FindOrLoadData(0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
-    struct CActorDataManage *v9 = &mUnk_1e6c;
+    struct CActorDataManage *v9 = &mMapActorDataManage;
     *v5 = *v9;
     s32 *v10 = &gCommuData.mQuestState;
     u8 *v11 = &gCommuData.mStartMemberMask;
@@ -203,8 +203,8 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
         p->mUnk_8a8 = p->mFacingAngle;
         p->mDrawImp.mPaletteNumber = i;
         if (v4 == i) {
-            mUnk_128 = p;
-            p->mUnk_7c0 = &mUnk_b0;
+            mPlayer = p;
+            p->mUnk_7c0 = &mCamera;
             if (gCommuField != NULL && *v10 == 0 && gCommuField->mPrevSceneId == SCENE_ID_COMMU_CAPTURE) {
                 p->mUnk_848 = 120;
             }
@@ -219,7 +219,7 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
     if (mUnk_2434 != NULL) {
         s32 v13 = gHeaps.mCurrentIndex;
         gHeaps.SetCurrent(1);
-        CFieldActor *p = func_v11(-1);
+        CFieldActor *p = GetPlayer(-1);
         mUnk_2434->ReloadMapScreen();
         mUnk_2434->SetupWindows();
         mUnk_2434->ScrollMapTo(p->GetPosition()->mX >> 12, p->GetPosition()->mY >> 12);
@@ -230,20 +230,20 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
     mUnk_569c->Init(&gFieldStationedActorDataManage);
     mUnk_569c->CreateActors();
     mUnk_569c->RestoreShownIcons();
-    mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
+    mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     gHeaps.GetHeap(2)->SetGroupId(0);
-    mUnk_2184->mShowsTime = TRUE;
+    mPlayerGauge->mShowsTime = TRUE;
     mUnk_23a0 = 1;
     mUnk_23a8 = 0;
     mUnk_23ac = b->GetTimeLeft();
 }
 
 void CFieldContext::func_ov002_0210dc4c(CCommuDataManager *a1) {
-    mUnk_1f3c->func_ov002_020ed57c(a1);
-    mUnk_1f3c->func_ov002_020ed7fc(&mUnk_b0);
+    mTargetObjectManage->func_ov002_020ed57c(a1);
+    mTargetObjectManage->func_ov002_020ed7fc(&mCamera);
 }
 
-void CCommuContext::func_v3() {
+void CCommuContext::ReleaseField() {
     CActorManage *v1;
 
     data_ov002_0212c838.ReleaseActors();
@@ -252,8 +252,8 @@ void CCommuContext::func_v3() {
     if (v1) {
         v1->ReleaseActors();
     }
-    func_ov002_020d4f3c();
-    mUnk_128 = 0;
+    ReleaseManagers();
+    mPlayer = 0;
 }
 
 static inline u8 func_ov002_0210dccc_inline(struct CommuPlayerState *a) {
@@ -293,8 +293,8 @@ static inline BOOL func_ov002_0210dccc_inline8(s32 b) {
     return ((1 << b) & gCommuData.mSharedMasks.mCaughtBits) != 0;
 }
 
-void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
-    mUnk_1f28 = 0;
+void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
+    mContactPokemon = 0;
     s32 v1 = b->GetAid();
     s32 v2 = 1;
     switch (b->GetPlayerCommandGroup((u8) v1)) {
@@ -324,7 +324,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
                 if (b->GetPlayerMode(i) == 2) {
                     q->mState = (q->mState & 0x80) | 4;
                 }
-                if ((q->mAreaAndIcons & 0xf) == mUnk_1f30) {
+                if ((q->mAreaAndIcons & 0xf) == mMapId) {
                     BOOL v5 = p->mEnabled;
                     p->Enable();
                     if ((q->mState & 0x7f) == 4) {
@@ -343,7 +343,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
                         p->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
                                          gCommuData.mPlayers[i].mPlayerState.mPosition[1] << 12);
                         p->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
-                        func_v39(i)->func_ov002_020ea78c(func_v11(i)->GetPosition());
+                        func_v39(i)->func_ov002_020ea78c(GetPlayer(i)->GetPosition());
                     }
                     continue;
                 }
@@ -385,17 +385,17 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
             ((CFieldWildPokemon *) p)->mUnk_bd1 = 0;
         }
     }
-    if (mUnk_1f24 & 1) {
+    if (mUpdateFlags & 1) {
         data_ov002_021298b0.func_ov002_020ec92c(this);
     }
-    if (mUnk_1f24 & 2) {
+    if (mUpdateFlags & 2) {
         func_ov002_0210dccc_inlinePlayer(&data_ov002_0212c838, a, b);
         func_ov002_0210dccc_inline5(&data_ov002_0212c590, a, b);
-        if (mUnk_1f44 != NULL) {
-            mUnk_1f44->func_v6(a);
+        if (mNpcManage != NULL) {
+            mNpcManage->func_v6(a);
         }
         for (u8 i = 0; i < 4; i++) {
-            CFieldActor *p = func_v11(i);
+            CFieldActor *p = GetPlayer(i);
             if (p != NULL && p->mEnabled) {
                 func_v39(i)->func_ov002_020eab1c(a);
             }
@@ -407,7 +407,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
                 for (; i < gCommuData.mAreaObjectCount; i++) {
                     if (gCommuData.mAreaObjects[i].mArea == func_ov002_0210dccc_inline(q)) {
                         if (!func_ov002_0210dccc_inline8(gCommuData.mAreaObjects[i].mPokemonIndex)) {
-                            mUnk_1f3c->GetActor(gCommuData.mAreaObjects[i].mActorIndex)->Disable();
+                            mTargetObjectManage->GetActor(gCommuData.mAreaObjects[i].mActorIndex)->Disable();
                         } else if (b->GetActorState(gCommuData.mAreaObjects[i].mUnk_03) != 2) {
                             func_ov002_0210f8fc(i, 1);
                         }
@@ -417,9 +417,9 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
         }
         u32 i = 0;
         if (v2) {
-            mUnk_1f3c->func_ov002_020ed6c0(a, this, b);
-            for (; i < mUnk_1f3c->mActorCount; i++) {
-                CFieldTargetObject *p = mUnk_1f3c->GetActor(i);
+            mTargetObjectManage->func_ov002_020ed6c0(a, this, b);
+            for (; i < mTargetObjectManage->mActorCount; i++) {
+                CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
                 if (p->mUnk_876 == 26) {
                     ((UnkStruct_020f51d0 *) p)->func_ov002_020f51d0();
                 }
@@ -427,9 +427,9 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
                 b->SetActorState(k, (u8) p->func_v52());
             }
         } else {
-            mUnk_1f3c->func_ov002_020ed750(a, this, b);
-            for (; i < mUnk_1f3c->mActorCount; i++) {
-                CFieldTargetObject *p = mUnk_1f3c->GetActor(i);
+            mTargetObjectManage->func_ov002_020ed750(a, this, b);
+            for (; i < mTargetObjectManage->mActorCount; i++) {
+                CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
                 if (p->mUnk_876 == 26) {
                     ((UnkStruct_020f51d0 *) p)->func_ov002_020f51d0();
                 }
@@ -442,23 +442,23 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
         if (mUnk_2434 != NULL) {
             mUnk_2434->Update();
         }
-        func_ov002_020d5920(a);
+        UpdateFieldVisuals(a);
         if (mUnk_569c != NULL) {
-            mUnk_569c->SetPosition(mUnk_b0.mUnk_00.mPos.mX - 0x80000, mUnk_b0.mUnk_00.mPos.mY - 0x60000);
+            mUnk_569c->SetPosition(mCamera.mCamera.mPos.mX - 0x80000, mCamera.mCamera.mPos.mY - 0x60000);
             mUnk_569c->Update(a);
         }
     }
-    struct CPlayerGauge *v11 = mUnk_2184;
+    struct CPlayerGauge *v11 = mPlayerGauge;
     v11->SetTimeLeft(b->GetTimeLeft());
-    mUnk_2184->func_ov002_020d4140_inline(func_v21(-1));
-    v11 = mUnk_2184;
-    v11->SetGaugeValue(func_v22(-1), TRUE);
+    mPlayerGauge->func_ov002_020d4140_inline(GetPlayerGaugeMax(-1));
+    v11 = mPlayerGauge;
+    v11->SetGaugeValue(GetGauge(-1), TRUE);
     if (mUnk_23ac < b->GetTimeLeft()) {
-        mUnk_2184->StartTimeIcon();
+        mPlayerGauge->StartTimeIcon();
     }
     mUnk_23ac = b->GetTimeLeft();
     s32 k;
-    CPlayerMapLocation *v10 = mUnk_2184->mMapLocation;
+    CPlayerMapLocation *v10 = mPlayerGauge->mMapLocation;
     if (!func_ov002_0210dccc_inline7((u64) 1 << 49)) {
         v10->mVisible = TRUE;
         for (k = 0; k < 4; k++) {
@@ -480,7 +480,7 @@ s32 data_ov002_0212c5a4;
 s32 data_ov002_0212c5a8;
 extern class CCommuFieldMapJumpState data_ov002_0212c858;
 
-void CCommuContext::func_v5() {
+void CCommuContext::DrawField() {
     u32 v1;
     CFieldPlayer *v2;
     CFieldPartyManage *v3;
@@ -491,13 +491,13 @@ void CCommuContext::func_v5() {
 
     data_ov002_0212c838.func_v3();
     for (v1 = 0; v1 < 4; v1 = (v1 + 1) & 0xff) {
-        v2 = func_v11(v1);
+        v2 = GetPlayer(v1);
         if (v2 && v2->mEnabled != 0) {
             v3 = func_v39(v1);
             v3->func_v3();
         }
     }
-    func_ov002_020d5b44();
+    AddFieldDrawables();
     v4 = mUnk_2434;
     if (v4) {
         v4->Draw();
@@ -512,7 +512,7 @@ void CCommuContext::func_v5() {
     v7->func_v3();
 }
 
-void CCommuContext::func_v17() {
+void CCommuContext::UpdateFieldBeforeVBlank() {
     CCommuFieldUpper *v1;
 
     v1 = mUnk_2434;
@@ -528,7 +528,7 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
     s32 v3;
     s32 v4;
 
-    v1 = func_v11(-1);
+    v1 = GetPlayer(-1);
     v2 = GetPlayerState(a2);
     v3 = v2->mState & 0x80;
     v3 |= v1->mUnk_7f4 & 0xff;
@@ -581,7 +581,7 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
 extern s32 data_ov002_0212c5a8;
 struct Unkov002_0212c268 data_ov002_0212c5ac[32];
 
-void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
+void CCommuContext::JumpToStartPoint(s32 a1, s32 a2, CCommuDataManager *a3) {
     CFieldPlayer *v7;
     CFieldPartyManage *v6;
     s32 v5;
@@ -593,7 +593,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
 
     data_ov002_021298b0.func_ov002_020ec858();
     data_ov002_021298dc.func_ov002_020eccd4();
-    func_v10();
+    UnloadMap();
     MIi_CpuClearFast(0, &sp0, sizeof(sp0));
     sp0.mUnk_7c = a3;
     sp0.mUnk_80 = a3->GetAid();
@@ -624,11 +624,11 @@ void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
     sp0.mUnk_44 = func_ov002_0210ea5c(sp0.mUnk_54, data_ov002_0212c5ac, a3);
     sp0.mUnk_40 = data_ov002_0212c5ac;
     sp0.mUnk_48 = v1->mFirstActorIndex + 0x20000000;
-    func_v9((Unk0203f4a8 *) &sp0);
+    SetupMap((Unk0203f4a8 *) &sp0);
     for (v5 = 0; v5 < 4; v5++) {
         if (a3->IsConnected(v5) != 0) {
             v6 = func_v39(v5);
-            v7 = func_v11(v5);
+            v7 = GetPlayer(v5);
             v6->func_ov002_020ea78c(v7->GetPosition());
         }
     }
@@ -676,7 +676,7 @@ s32 CCommuContext::func_ov002_0210ea5c(s32 a1, struct Unkov002_0212c268 *a2, CCo
     return v1;
 }
 
-void *CCommuContext::func_v14(s32 a1) {
+void *CCommuContext::GetState(s32 a1) {
     switch (a1) {
         case 1:
             return &data_ov002_0212c4f4;
@@ -707,18 +707,18 @@ static inline BOOL func_ov002_0210ec20_inline3(u32 a, u16 b) {
     return (a & (1 << b)) != 0;
 }
 
-void CCommuContext::func_v9(Unk0203f4a8 *a1) {
+void CCommuContext::SetupMap(Unk0203f4a8 *a1) {
     Unk0203f4a8 *a = a1;
 
     gEnvEffectManage.LoadMapEffects(a1);
-    mUnk_1f30 = a->mUnk_54;
-    mUnk_1f34 = a->mUnk_50;
-    func_ov002_020d6408(a, 0x1fffe0, 1);
+    mMapId = a->mUnk_54;
+    mMapScreenFileId = a->mUnk_50;
+    LoadMapContents(a, 0x1fffe0, 1);
 
     CCommuDataManager *g = a->mUnk_7c;
     g->mAreaMap.GetArea(a->mUnk_54);
-    void *l = mUnk_1f74.FindLayer(MAP_LAYER_START_POINT);
-    u8 k = mUnk_1f30;
+    void *l = mPlacementData.FindLayer(MAP_LAYER_START_POINT);
+    u8 k = mMapId;
     struct CommuPlayerState *q = &gCommuData.mPlayers[g->GetAid()].mPlayerState;
     q->mAreaAndIcons = (q->mAreaAndIcons & 0xf0) | (k & 0xf);
 
@@ -732,7 +732,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
         }
         s32 n = 0;
         for (s32 i = 0; i < 9; i++) {
-            struct UnkS16x2 *t = &(g->mAreaMap.GetExits(mUnk_1f30, -1))[i];
+            struct UnkS16x2 *t = &(g->mAreaMap.GetExits(mMapId, -1))[i];
             struct ActorData *r;
             s32 type;
 
@@ -792,7 +792,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
     s32 m;
     s32 x;
     CFieldTargetObjectManage *o = func_v9_inline();
-    struct ActorData *r = mUnk_1e6c.FindOrLoadData(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
+    struct ActorData *r = mMapActorDataManage.FindOrLoadData(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
     m = gCommuData.mAreaObjectCount;
     x = a->mUnk_48 + o->mActorCount;
     TargetObjectParam *d = gTargetObjectParamTable.GetEntry(0x10c);
@@ -851,64 +851,64 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
     mUnk_23a0 = 1;
 }
 
-void CCommuContext::func_v10() {
+void CCommuContext::UnloadMap() {
     mUnk_237c->RemoveAllActors();
-    CFieldContext::func_v10();
+    CFieldContext::UnloadMap();
 }
 
-s32 CCommuContext::func_v18() {
+s32 CCommuContext::GetPacketCounter() {
     return gCommuDataManager == 0 ? 0 : gCommuData.mHeaders[0].mPacketCounter;
 }
 
-s32 CCommuContext::func_v19() {
+s32 CCommuContext::GetOwnAid() {
     if (!gCommuDataManager) {
         return 0;
     }
     return gCommuDataManager->GetAid();
 }
 
-s32 CCommuContext::func_v21(s32 a1) {
+s32 CCommuContext::GetPlayerGaugeMax(s32 a1) {
     return GetPlayerGauge(func_ov002_0210f358(a1))[1];
 }
 
-s32 CCommuContext::func_v22(s32 a1) {
+s32 CCommuContext::GetGauge(s32 a1) {
     return gCommuData.mPlayers[func_ov002_0210f358(a1)].mPlayerState.mGauge[0];
 }
 
-s32 CCommuContext::func_v23(s32 a1) {
+s32 CCommuContext::GetSecondGauge(s32 a1) {
     return 0;
 }
 
-s32 CCommuContext::func_v24(s32 a1) {
+s32 CCommuContext::GetPlayerSecondGaugeMax(s32 a1) {
     return 0;
 }
 
-void CCommuContext::func_v25(s32 a1, s32 a2) {
+void CCommuContext::SetGaugeMax(s32 a1, s32 a2) {
     GetPlayerGauge(func_ov002_0210f358(a2))[1] = a1;
 }
 
-void CCommuContext::func_v26(s32 a1, s32 a2) {
+void CCommuContext::SetGauge(s32 a1, s32 a2) {
     gCommuData.mPlayers[func_ov002_0210f358(a2)].mPlayerState.mGauge[0] = a1;
 }
 
-void CCommuContext::func_v27(s32 a1) {}
+void CCommuContext::SetSecondGauge(s32 a1) {}
 
 void CCommuContext::func_v28() {}
 
 s32 CCommuContext::func_ov002_0210f358(s32 a1) {
     if (a1 < 0) {
-        a1 = func_v19();
+        a1 = GetOwnAid();
     }
     return a1;
 }
 
-s32 CCommuContext::func_v29() {
-    struct CommuPlayer *v0 = &gCommuData.mPlayers[func_v19()];
+s32 CCommuContext::IsHiddenMineShown() {
+    struct CommuPlayer *v0 = &gCommuData.mPlayers[GetOwnAid()];
 
     return v0->mPokemonId == 0xd5;
 }
 
-s32 CCommuContext::func_v20() {
+s32 CCommuContext::GetCaptureBgIndex() {
     return mUnk_239c;
 }
 
@@ -923,15 +923,15 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
         return;
     }
     PokeParamTable *g = &gPokeParamTable;
-    CFieldPlayer *q = func_v11(a1);
+    CFieldPlayer *q = GetPlayer(a1);
     BOOL t = a1 == v1->GetAid();
     func_v41(a1)->mUnk_148 = t;
-    (func_v13(a1))->func_ov002_020ea29c(q, func_v41(a1));
+    (GetCompanions(a1))->Init(q, func_v41(a1));
 
     CFieldActorManage *o = (CFieldActorManage *) func_v39(a1);
     s32 b = 3;
     s32 c = 5;
-    if (a1 == func_v19()) {
+    if (a1 == GetOwnAid()) {
         b |= 0x18;
         c = 12;
     }
@@ -940,9 +940,9 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     }
     CFieldPokemon *f = (CFieldPokemon *) o->AddActor(NULL, 1);
     if (f != NULL) {
-        func_v13(a1)->func_ov002_020ea39c(f);
-        func_v13(a1)->func_ov002_020ea380(f);
-        f->mUnk_860_1 = 1;
+        GetCompanions(a1)->AddFollower(f);
+        GetCompanions(a1)->SetPartner(f);
+        f->mIsPartyMember = 1;
     }
     if (f == NULL) {
         return;
@@ -956,29 +956,28 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     struct PokeParam *h = g->GetEntry(a2);
 
     f->func_ov002_020f9d0c(h->mBodyX, h->mBodyY, h->mBodyWidth, h->mBodyHeight);
-    f->mUnk_838 = h;
+    f->mPokeParam = h;
     f->mHeightMotion.mBaseHeight = h->mBaseHeight << 12;
     f->func_ov002_020e71a8_inline((h->mShadowScale << 12) / 64);
-    f->mUnk_85c = a2;
+    f->mPokemonId = a2;
 
-    CFieldCompanionState *w = (CFieldCompanionState *) f->mUnk_804;
+    CFieldCompanionState *w = (CFieldCompanionState *) f->mState;
 
     ((CFieldPartnerPokemonState *) w)
-        ->func_ov002_020d8cf8_inline((((u32) h->mBodyWidth >> 1) + 1) << 12, (((u32) h->mBodyHeight >> 1) + 1) << 12);
-    w->func_ov002_020d8cf8_inline2(-((((u32) h->mBodyWidth >> 1) + 10) << 12),
-                                   -((((u32) h->mBodyHeight >> 1) + 5) << 12));
+        ->LoadParty_inline((((u32) h->mBodyWidth >> 1) + 1) << 12, (((u32) h->mBodyHeight >> 1) + 1) << 12);
+    w->LoadParty_inline2(-((((u32) h->mBodyWidth >> 1) + 10) << 12), -((((u32) h->mBodyHeight >> 1) + 5) << 12));
     ((CFieldPartnerPokemonState *) w)->mUnk_140 = (u32) h->mCollisionRadius >> 1 << 12;
 }
 
-CFieldWildPokemon *CCommuContext::func_v34() {
+CFieldWildPokemon *CCommuContext::CreateWildPokemon() {
     return new CCommuPokemon();
 }
 
-CFieldPlayer *CCommuContext::func_v11(s32 a1) {
+CFieldPlayer *CCommuContext::GetPlayer(s32 a1) {
     data_ov002_0212c838.GetActor(func_ov002_0210f358(a1));
 }
 
-CActor *CCommuContext::func_v12(s32 a1) {
+CActor *CCommuContext::GetPlayerActor(s32 a1) {
     s32 v3;
     CActorManage *v1;
     s32 v2;
@@ -1003,7 +1002,7 @@ CActor *CCommuContext::func_v12(s32 a1) {
     return 0;
 }
 
-CActor *CCommuContext::func_v32(s32 a1) {
+CActor *CCommuContext::GetPartnerPokemon(s32 a1) {
     s32 v3;
     CActor *v5;
     s32 v1;
@@ -1039,7 +1038,7 @@ CFieldPartyManage *CCommuContext::func_v39(s32 a1) {
     return &mUnk_50b8[func_ov002_0210f358(a1)];
 }
 
-UnkStruct_020ea1a0 *CCommuContext::func_v13(s32 a1) {
+FieldCompanionManage *CCommuContext::GetCompanions(s32 a1) {
     return &mUnk_2438[func_ov002_0210f358(a1)];
 }
 
@@ -1048,16 +1047,17 @@ CCommuFieldPartnerPokemonState *CCommuContext::func_v41(s32 a1) {
 }
 
 struct ActorData *CCommuContext::func_ov002_0210f864(s32 a1, s32 a2, s32 a3) {
-    return mUnk_1e34.FindOrLoadData(gPokeParamTable.GetEntry(a1)->mActorNumber + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
+    return mPartyDataManage.FindOrLoadData(gPokeParamTable.GetEntry(a1)->mActorNumber + 0x6b7, a2, a3, 0, 0, 0, 0, 0,
+                                           0);
 }
 
-s32 CCommuContext::func_v33() {
+s32 CCommuContext::GetFramesPerUpdate() {
     s32 v1;
     u16 v2;
 
-    v1 = mUnk_21bc;
+    v1 = mFramesPerUpdate;
     v2 = v1;
-    if (mUnk_1f38 == 0) {
+    if (mWildPokemonManage == 0) {
         return v2;
     }
     return (u16) (v1 * 0xa);
@@ -1083,7 +1083,7 @@ void CCommuContext::func_ov002_0210f8fc(s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
     struct CommuAreaObject *e = &gCommuData.mAreaObjects[a1];
-    v1 = mUnk_1f3c->GetActor(e->mActorIndex);
+    v1 = mTargetObjectManage->GetActor(e->mActorIndex);
     v2 = e->mPokemonIndex;
     v3 = v1->mUnk_08 & 0xff;
     u32 v4 = v2 / 3;
@@ -1182,23 +1182,23 @@ void CCommuContext::func_ov002_0210fc08() {
     if (v1->GetPlayerMode(v2) == 2) {
         if (gCommuData.mQuestState == 2) {
             SetLocalCommand(v2, 0, 0);
-        } else if (mUnk_1f2c < 0) {
-            mUnk_1f2c = SCENE_ID_COMMU_CAPTURE;
+        } else if (mNextSceneId < 0) {
+            mNextSceneId = SCENE_ID_COMMU_CAPTURE;
         }
         return;
     }
     if (gCommuData.mPlayerCommands[v2].mCommand == 0xf) {
         struct CommuPlayerCommand *e = gCommuData.mPlayerCommands;
         v3 = e[v2].mArg;
-        mUnk_1f68 = (v3 >> 8) & 0xff;
-        mUnk_1f6a = v3 & 0xff;
-        mUnk_1f6c = 0;
-        mUnk_1f6e = 0;
-        mUnk_1f18 = 4;
-        mUnk_1f1c = 0;
+        mJumpMapId = (v3 >> 8) & 0xff;
+        mJumpStartPoint = v3 & 0xff;
+        mJumpX = 0;
+        mJumpY = 0;
+        mNextStateId = 4;
+        mNextStateArg = 0;
         mUnk_23a0 = 1;
         gSoundManager.StartSeqArc(0x1ea);
-        func_v11(-1)->func_ov002_021005e0();
+        GetPlayer(-1)->func_ov002_021005e0();
         return;
     }
     if (v1->CheckGameOver()) {
@@ -1208,15 +1208,15 @@ void CCommuContext::func_ov002_0210fc08() {
         if (func_ov002_0210fc08_inline(gCommuData.mSharedMasks.mSignalBits, 2)) {
             return;
         }
-        if (func_v11(-1)->mUnk_7f4 != 5) {
-            func_v11(-1)->func_ov002_02100c18();
+        if (GetPlayer(-1)->mUnk_7f4 != 5) {
+            GetPlayer(-1)->func_ov002_02100c18();
         }
         if (v2 == 0) {
             gCommuData.mClearTimeLeft = 0;
         }
         gCommuData.mClearTimeLeft = -2;
-        mUnk_1f18 = 0xb;
-        mUnk_1f1c = 0;
+        mNextStateId = 0xb;
+        mNextStateArg = 0;
         return;
     }
     v7 = func_ov002_0210fc08_inline(gCommuData.mSharedMasks.mSignalBits, 1);
@@ -1230,25 +1230,25 @@ void CCommuContext::func_ov002_0210fc08() {
         }
         if (!func_ov002_0210fc08_inline(gCommuData.mSharedMasks.mSignalBits, 4) && mUnk_2384 == 0 &&
             !func_ov002_0210fc08_inline(gCommuData.mSharedMasks.mSignalBits, 8)) {
-            func_ov002_020d8568("endquest", 1, 0);
-            mUnk_1f18 = 0x19;
-            mUnk_1f1c = 0;
+            SetScriptFunction("endquest", 1, 0);
+            mNextStateId = 0x19;
+            mNextStateArg = 0;
             gCommuData.mClearTimeLeft = v1->GetTimeLeft();
             return;
         }
     }
     if (!v7) {
-        CFieldWildPokemon *v4 = func_v15();
+        CFieldWildPokemon *v4 = FindWildPokemonAtPlayer();
 
         if (v4 != 0) {
-            func_ov002_0210ff64(v4->mUnk_85c, v4->mUnk_08, 0);
+            func_ov002_0210ff64(v4->mPokemonId, v4->mUnk_08, 0);
         }
     }
     if (func_ov002_0210fc08_inline2(gCommuData.mPlayerStatuses[0].mFlags, 0x2000000000000)) {
         gCommuData.mQuestState = 1;
-        func_ov002_020d8568("main", 1, 0);
-        mUnk_1f18 = 0x19;
-        mUnk_1f1c = 0;
+        SetScriptFunction("main", 1, 0);
+        mNextStateId = 0x19;
+        mNextStateArg = 0;
     }
 }
 #pragma opt_propagation reset

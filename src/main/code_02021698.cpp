@@ -47,7 +47,7 @@ s32 CScriptData::OnLoad() {
 ScriptBlock *CScriptData::GetScriptBlock() {
     ScriptBlock *block;
 
-    block = (ScriptBlock *) mUnk_0c;
+    block = (ScriptBlock *) mData;
     if (block && block->mUnk_00 < block) {
         ((s32(*)(...)) RelocateScriptBlock)(block);
     }

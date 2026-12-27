@@ -663,8 +663,8 @@ s32 SignRecognizer::LoadPatterns(s32 fileId) {
     loadManage = gBinaryFileLoadManage;
     loadManage->SetAsync(0, gPatternsFileName, 0x2d, gLoadPatternsString);
     loadManage->Load(&mPatternFile, fileId, 0, 0);
-    mPrototypes.mPoints = (StrokePoint *) mPatternFile.mUnk_0c;
-    mPrototypes.mPointCount = (u32) mPatternFile.mUnk_04 >> 2;
+    mPrototypes.mPoints = (StrokePoint *) mPatternFile.mData;
+    mPrototypes.mPointCount = (u32) mPatternFile.mDataSize >> 2;
     mPrototypes.mEntryCount = 0;
     for (i = 0; i < mPrototypes.mPointCount; i++) {
         if (mPrototypes.mPoints[i].mX == -1 && mPrototypes.mPoints[i].mY == -1) {
@@ -710,7 +710,7 @@ void SignRecognizer::LoadPatternNames(s32 fileId) {
     loadManage->SetAsync(0, gPatternsFileName, 0x73, gLoadPatNameString);
     loadManage->Load(&mPatternNameFile, fileId, 0, 0);
     offset = 0;
-    names = (s8 *) mPatternNameFile.mUnk_0c;
+    names = (s8 *) mPatternNameFile.mData;
     for (i = 0; i < mPrototypes.mEntryCount; i++) {
         mPatternNames[i] = &names[offset + 1];
         offset = offset + names[offset] + 2;

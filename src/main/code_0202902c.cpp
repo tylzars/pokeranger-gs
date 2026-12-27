@@ -428,7 +428,7 @@ struct EnvEffectModelFile *EnvEffectCache::GetFileData(s32 fileId) {
     data = NULL;
     slot = FindSlot(ENV_CACHE_FILE, fileId);
     if (slot != -1) {
-        data = (struct EnvEffectModelFile *) mFileSlots[slot].mFile->mUnk_0c;
+        data = (struct EnvEffectModelFile *) mFileSlots[slot].mFile->mData;
     }
     return data;
 }

@@ -197,7 +197,7 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
             }
             v4 = 0;
             do {
-                v6 = mUnk_d8[v4].mUnk_14 == 5;
+                v6 = mUnk_d8[v4].mFileLoadState == 5;
                 if (v6 == 0) {
                     return 0;
                 }

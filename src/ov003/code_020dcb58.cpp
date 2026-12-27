@@ -1589,7 +1589,8 @@ s32 CCapturePlayer::func_v13(s32 a1, s32 a2) {
         }
     } else {
         s32 v3 = gSaveData.GetMultiPartnerIndex();
-        struct Unkov003_020dfe24V &v = ((struct Unkov003_020dfe24V *) gSaveData.GetSaveValue_inline()->mUnk_18d0)[v3];
+        struct Unkov003_020dfe24V &v =
+            ((struct Unkov003_020dfe24V *) gSaveData.GetSaveValue_inline()->mMultiPartners)[v3];
         u32 v6 = v.mUnk_00_4;
         u32 v7 = v.mUnk_00_8;
         u32 v8 = v.mUnk_00_12;

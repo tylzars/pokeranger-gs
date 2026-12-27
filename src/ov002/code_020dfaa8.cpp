@@ -95,8 +95,8 @@ typedef s32 (*FN)(...);
 
 void CFieldMapJumpState::Enter(CFieldContext *context) {
     mState = 0;
-    context->mUnk_1f64 = 0xcbbff;
-    mTimer = context->mUnk_1f1c;
+    context->mActiveFlags = 0xcbbff;
+    mTimer = context->mNextStateArg;
 }
 
 void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
@@ -109,8 +109,8 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             }
             mState = 1;
         case 1: {
-            mSavedUpperUsesFade = context->mUnk_1f48->mUnk_18;
-            context->mUnk_1f48->mUnk_18 = FALSE;
+            mSavedUpperUsesFade = context->mUpper->mUsesFade;
+            context->mUpper->mUsesFade = FALSE;
             if (screenFaders->IsFadedOut(0) != TRUE) {
                 screenFaders->StartFadeOut(0, 15, 1);
             }
@@ -118,7 +118,7 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
                 screenFaders->StartFadeOut(1, 15, 1);
             }
 
-            s32 seqArcIndex = (gFieldMapDataManage.GetRow(context->mUnk_1f30))->mUnk_26;
+            s32 seqArcIndex = (gFieldMapDataManage.GetRow(context->mMapId))->mUnk_26;
 
             if (seqArcIndex >= 0) {
                 gSoundManager.StopSeqArc(seqArcIndex, 15);
@@ -135,20 +135,21 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             gBinaryFileLoadManage->CancelAllLoads();
             gBinaryFileLoadManage->SetAsync(FALSE, "FieldMapJumpState.cpp", 0x6a, __FUNCTION__);
             if (mSavedUpperUsesFade != FALSE) {
-                context->mUnk_1f48->mUnk_18 = TRUE;
+                context->mUpper->mUsesFade = TRUE;
             }
 
-            struct Unk0203f478 *fromMap = gFieldMapDataManage.GetRow(context->mUnk_1f30);
-            struct Unk0203f478 *toMap = gFieldMapDataManage.GetRow(context->mUnk_1f68);
+            struct Unk0203f478 *fromMap = gFieldMapDataManage.GetRow(context->mMapId);
+            struct Unk0203f478 *toMap = gFieldMapDataManage.GetRow(context->mJumpMapId);
 
-            if (context->mUnk_1f6a >= 0) {
-                context->func_v7(context->mUnk_1f68, context->mUnk_1f6a, NULL);
+            if (context->mJumpStartPoint >= 0) {
+                context->JumpToStartPoint(context->mJumpMapId, context->mJumpStartPoint, NULL);
             } else {
-                context->func_v8(context->mUnk_1f68, context->mUnk_1f6c, context->mUnk_1f6e, context->mUnk_1f70, 0);
+                context->JumpToPosition(context->mJumpMapId, context->mJumpX, context->mJumpY,
+                                        context->mJumpFacingAngle, 0);
             }
             if (fromMap->func_ov002_020dfacc_inline() != toMap->func_ov002_020dfacc_inline()) {
-                gSaveData.GetSaveValue_inline()->mUnk_00_8 = FALSE;
-                if (gSaveData.GetSaveValue_inline()->mUnk_00_9 == FALSE) {
+                gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed = FALSE;
+                if (gSaveData.GetSaveValue_inline()->mIsPartyHidden == FALSE) {
                     data_ov002_0212981c.func_ov002_020eb058(0, 1);
                 }
             }
@@ -158,12 +159,12 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
 
             gSaveData.GetNextScriptFunction(scriptName);
             if (scriptName[0] != 0) {
-                context->func_ov002_020d8568(scriptName, gSaveData.GetSaveValue_inline()->mUnk_00_2, 0);
+                context->SetScriptFunction(scriptName, gSaveData.GetSaveValue_inline()->mUnk_00_2, 0);
                 context->func_ov002_020dfacc_inline(7, 0);
                 mState = 6;
                 gSaveData.ClearNextScriptFunction();
             } else {
-                context->mUnk_1f48->mUnk_18 = TRUE;
+                context->mUpper->mUsesFade = TRUE;
                 screenFaders->StartFadeIn(0, 16, 1);
                 screenFaders->StartFadeIn(1, 16, 1);
                 context->func_ov002_020dfacc_inline(1, 0);
@@ -184,10 +185,10 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
 }
 
 void CFieldMapJumpState::Leave(CFieldContext *context) {
-    context->mUnk_1f68 = 0xffff;
-    context->mUnk_1f6a = 0;
-    context->mUnk_1f6c = 0;
-    context->mUnk_1f6e = 0;
+    context->mJumpMapId = 0xffff;
+    context->mJumpStartPoint = 0;
+    context->mJumpX = 0;
+    context->mJumpY = 0;
 }
 
 void CFieldMapJumpState::DrawState() {}

@@ -54,9 +54,9 @@ void CCommuFieldAuthoringEventState::Enter(CFieldContext *param_1) {
 
     mUnk_50 = a1->mUnk_21ac;
     mUnk_48 = 1;
-    a1->mUnk_1f64 = 0xcb2cf;
+    a1->mActiveFlags = 0xcb2cf;
     mUnk_58.Init(mUnk_7c, 0x80);
-    a1->func_v11(-1)->SetFacingMode(1, 0);
+    a1->GetPlayer(-1)->SetFacingMode(1, 0);
     mUnk_54 = 0;
     v2 = &gCommuData.mPlayers[(u8) gCommuDataManager->GetAid()].mPlayerState;
     v2->mState &= 0x7f;
@@ -74,7 +74,7 @@ static inline void func_ov002_02112670_inline2(u8 a) {
 void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     CCommuContext *b = (CCommuContext *) a1;
 
-    b->func_v11(-1)->GetPosition();
+    b->GetPlayer(-1)->GetPosition();
     if (mUnk_48 >= 2 && mUnk_48 < 6 && mUnk_58.ExecInstructions(0xfffff) == 2) {
         if (mUnk_48 != 9) {
             mUnk_48 = 8;
@@ -82,23 +82,23 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     }
     switch (mUnk_48) {
         case 0: {
-            Vec2 c = *&b->mUnk_b0.mUnk_40;
+            Vec2 c = *&b->mCamera.mOffset;
             if (c.mX != 0 || c.mY != 0) {
                 Vec2 d;
                 d.mX = 0;
                 d.mY = 0;
-                b->mUnk_b0.func_ov002_020d3bb0(*&d, 0x4000);
+                b->mCamera.SetGoalOffset(*&d, 0x4000);
                 return;
             }
             if (gScreenFaders.IsFading(0)) {
                 return;
             }
             mUnk_48 = 1;
-            b->func_v11(-1)->mHeightMotion.mBaseHeight = 0;
+            b->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             if (mUnk_50 == 0) {
                 return;
             }
-            b->mUnk_1f64 = 0xcb2cf;
+            b->mActiveFlags = 0xcb2cf;
             return;
         }
         case 4:
@@ -120,15 +120,15 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     return;
                 }
             }
-            b->func_v11(-1)->mHeightMotion.mBaseHeight = 0;
+            b->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             data_ov002_0212cc64[0] = 0;
             data_ov002_0212cc64[1] = 0;
             struct ScriptBlock *e = b->mUnk_56a0.GetScriptBlock();
-            if ((e == NULL || !mUnk_58.StartNamedFunction(e, b->func_ov002_020d85b0())) &&
+            if ((e == NULL || !mUnk_58.StartNamedFunction(e, b->GetScriptFunction())) &&
                 gScreenFaders.GetBrightness(0)) {
                 gScreenFaders.StartFadeIn(0, 16, 1);
             }
-            b->func_ov002_020d85bc();
+            b->ClearScriptFunction();
             mUnk_48 = 5;
             return;
         }
@@ -138,7 +138,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             }
             mUnk_48 = 7;
             gScreenFaders.StartFadeIn(0, 30, 1);
-            b->mUnk_1f64 = 0xc8aff;
+            b->mActiveFlags = 0xc8aff;
             return;
         case 7:
             if (!gScreenFaders.IsFading(0)) {
@@ -149,7 +149,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             CCommuDataManager *c = gCommuDataManager;
             s32 d = c->GetAid();
             func_ov002_02112670_inline2(d);
-            if (b->mUnk_1f18 != 0) {
+            if (b->mNextStateId != 0) {
                 return;
             }
             if (gCommuData.mQuestState != 2) {
@@ -164,8 +164,8 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         return;
                     }
                 }
-                b->mUnk_1f18 = 1;
-                b->mUnk_1f1c = 0;
+                b->mNextStateId = 1;
+                b->mNextStateArg = 0;
             } else {
                 s32 e = gCommuData.mOwnPokemonCount;
                 for (s32 i = 0; i < e; i++) {
@@ -173,15 +173,15 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     gCommuData.mPlayerPokemon[d].mOwners[i] = d;
                 }
                 gCommuData.mPlayerPokemon[d].mCount = e;
-                b->mUnk_1f18 = 10;
-                b->mUnk_1f1c = 0;
+                b->mNextStateId = 10;
+                b->mNextStateArg = 0;
             }
             return;
         }
         case 9: {
             gSoundManager.LoadSeqGroup(0x55);
             gSoundManager.StartSeq(0x54, 0);
-            struct ScriptBlock *e = b->mUnk_2000.GetScriptBlock();
+            struct ScriptBlock *e = b->mCommonScript.GetScriptBlock();
             if (e != NULL) {
                 mUnk_58.StartNamedFunction(e, "sToCapture");
             }
@@ -196,6 +196,6 @@ void CCommuFieldAuthoringEventState::DrawState() {}
 
 void CCommuFieldAuthoringEventState::Leave(CFieldContext *param_1) {
     gFieldEventActorManage.RemoveAllActors();
-    param_1->mUnk_1ea4.DeleteAllData();
-    (param_1->func_v11(-1))->SetFacingMode(0, 0);
+    param_1->mStateDataManage.DeleteAllData();
+    (param_1->GetPlayer(-1))->SetFacingMode(0, 0);
 }

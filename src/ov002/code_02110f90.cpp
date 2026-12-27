@@ -64,7 +64,7 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
     s32 v2;
     s32 i;
 
-    a1->func_v11(-1);
+    a1->GetPlayer(-1);
     v1 = GetCommuDataManager();
     switch (mUnk_10) {
         case 0:
@@ -105,8 +105,8 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
                 break;
             }
             gCommuData.mSyncSteps[v1->GetAid()] = 0;
-            if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
+            if (a1->mNextSceneId < 0) {
+                a1->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
             }
             mUnk_10 = 8;
             break;
@@ -121,8 +121,8 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
                 break;
             }
             gCommuData.mSyncSteps[v1->GetAid()] = 0;
-            if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
+            if (a1->mNextSceneId < 0) {
+                a1->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
             }
             mUnk_10 = 8;
             break;
@@ -136,10 +136,10 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CCommuFieldClearState::Leave(CFieldContext *a1) {
-    a1->mUnk_1f68 = 0xffff;
-    a1->mUnk_1f6a = 0;
-    a1->mUnk_1f6c = 0;
-    a1->mUnk_1f6e = 0;
+    a1->mJumpMapId = 0xffff;
+    a1->mJumpStartPoint = 0;
+    a1->mJumpX = 0;
+    a1->mJumpY = 0;
 }
 
 void CCommuFieldClearState::DrawState() {}

@@ -43,7 +43,7 @@ static inline void sub020f5834(Vec2 &p, CActor *a) {
 }
 
 static inline s32 func_ov002_020f5834_inline(CFieldContext *c) {
-    return c->mUnk_21bc;
+    return c->mFramesPerUpdate;
 }
 
 void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager *a2) {
@@ -67,7 +67,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
     s32 v2;
 
     v2 = func_ov002_020f5834_inline(p1);
-    v3 = p1->func_v30();
+    v3 = p1->GetMapFrames();
     SoundManager *pD = &gSoundManager;
     if (mUnk_928 == 0) {
         if (v3 > mUnk_85c) {
@@ -76,7 +76,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
                 mUnk_924 = v4 + 1;
             } else {
                 v5 = GetPosition();
-                v6 = p1->func_v11(-1);
+                v6 = p1->GetPlayer(-1);
                 v7 = v6->GetPosition();
                 if (ComputeApproxLength(v7->mX - v5->mX, v7->mY - v5->mY) <= mUnk_86c << 0xc) {
                     mUnk_924 = 0;
@@ -104,18 +104,18 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
     if (v8 >= 0x20) {
         return;
     }
-    v9 = p1->func_v11(-1);
-    if (v9->mUnk_83c == 1 && v9->mUnk_840 != 0) {
+    v9 = p1->GetPlayer(-1);
+    if (v9->mRideKind == 1 && v9->mUnk_840 != 0) {
         return;
     }
-    Vec2 p = *p1->func_v11(-1)->GetPosition();
+    Vec2 p = *p1->GetPlayer(-1)->GetPosition();
     sub020f5834(p, this);
     v19 = ComputeApproxLength(p.mX, p.mY);
     struct UnkS32x4 r = mUnk_818.mUnk_08;
     if (v19 > r.mUnk_08 >> 1) {
         return;
     }
-    v20 = p1->func_v11(-1);
+    v20 = p1->GetPlayer(-1);
     if (v20->func_v34(p.mX, p.mY, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
@@ -143,7 +143,7 @@ void CFieldTargetObjectFallIcicle::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
     mUnk_928 = 0;
-    if (gSaveData.GetSaveValue_inline()->mUnk_1df4 <= (u32) mUnk_85c) {
+    if (gSaveData.GetSaveValue_inline()->mMapFrames <= (u32) mUnk_85c) {
         mUnk_924 = mUnk_860;
     } else {
         mUnk_924 = 0;

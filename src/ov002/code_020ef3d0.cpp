@@ -108,9 +108,9 @@ void CFieldTargetObjectSwitchPress::func_ov002_020ef5f8(CFieldContext *ctx) {
         return;
     }
     BOOL v2 = 0;
-    if (ctx->mUnk_1f40 != 0) {
+    if (ctx->mCommuPlayerManage != 0) {
         ActorIterator sp18;
-        sp18.Init(ctx->mUnk_1f40);
+        sp18.Init(ctx->mCommuPlayerManage);
         while (func_ov002_020ef150_valid(&sp18)) {
             CActor *v5 = sp18.Next();
             if (v5 && v5->mEnabled && func_ov002_020ef150_dist(obj, v5) <= 0xc000) {
@@ -119,10 +119,10 @@ void CFieldTargetObjectSwitchPress::func_ov002_020ef5f8(CFieldContext *ctx) {
             }
         }
     } else {
-        if (func_ov002_020ef150_dist(obj, ctx->func_v11(v2 - 1)) <= 0xc000) {
+        if (func_ov002_020ef150_dist(obj, ctx->GetPlayer(v2 - 1)) <= 0xc000) {
             v2 = 1;
         } else {
-            CActor *v26 = ctx->func_v13(-1)->mUnk_04[0];
+            CActor *v26 = ctx->GetCompanions(-1)->mFollowers[0];
             if (v26 && v26->mEnabled && func_ov002_020ef150_dist(obj, v26) <= 0xc000) {
                 v2 = 1;
             }

@@ -82,11 +82,11 @@ void CCaptureAddBrowserState::func_v1(CCaptureContext *a1, s32 a2) {
 }
 
 static inline BOOL func_ov003_020fb8a8_inline(ObjFiles *a0) {
-    return a0->mCharFile.mUnk_14 == 5;
+    return a0->mCharFile.mFileLoadState == 5;
 }
 
 static inline BOOL func_ov003_020fb8a8_inline2(ObjFiles *a0) {
-    return a0->mPaletteFile.mUnk_14 == 5;
+    return a0->mPaletteFile.mFileLoadState == 5;
 }
 
 s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, Unkov003_020fb8a8B *a4) {

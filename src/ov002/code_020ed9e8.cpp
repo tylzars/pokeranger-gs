@@ -71,8 +71,8 @@ s32 CFieldTargetObject::func_v30(s32 a1) {
     mUnk_838.mUnk_08.mUnk_08 = v6;
     mUnk_838.mUnk_08.mUnk_0c = v5;
     mUnk_838.mUnk_1c = v14;
-    v15 = data_ov002_021260e0;
-    Vec2 p = v15->mUnk_b0.mUnk_70;
+    v15 = gFieldContext;
+    Vec2 p = v15->mCamera.mCenter;
     if (AbsValue(p.mX - GetPosition()->mX) < 0xc0000) {
         if (AbsValue(p.mY - GetPosition()->mY) < 0xa0000) {
             data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
@@ -261,8 +261,8 @@ void CFieldTargetObject::func_ov002_020ee218(s32 a1) {
         gSoundManager.StartSeqArc(a1);
         return;
     }
-    v1 = data_ov002_021260e0;
-    v2 = v1->func_ov002_020d8a9c(GetPosition(), 0x30, 0x60, 0x260);
+    v1 = gFieldContext;
+    v2 = v1->ComputeDistanceVolume(GetPosition(), 0x30, 0x60, 0x260);
     if (v2 <= 0) {
         return;
     }
@@ -350,12 +350,12 @@ s32 CFieldTargetObject::func_v0(s32 a1, s32 a2) {
 }
 
 s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
-    if (a1->mUnk_1f14 == 1 && a1->mUnk_1f18 == 0 &&
-        (a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 || a1->func_v11(-1)->mUnk_7f4 == 2) &&
-        (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
+    if (a1->mStateId == 1 && a1->mNextStateId == 0 &&
+        (a1->GetPlayer(-1)->mUnk_7f4 == 0 || a1->GetPlayer(-1)->mUnk_7f4 == 1 || a1->GetPlayer(-1)->mUnk_7f4 == 2) &&
+        (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mUnk_870 == 0)) {
         struct Vec2 v1;
 
-        WorldToScreen(&a1->mUnk_b0.mUnk_00.mPos, GetPosition(), &v1);
+        WorldToScreen(&a1->mCamera.mCamera.mPos, GetPosition(), &v1);
         struct UnkS32x4 v3 = mUnk_7f4;
         v3.mUnk_00 += v1.mX;
         v3.mUnk_04 += v1.mY;
@@ -367,16 +367,16 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
         if (DoRectsOverlap(&v3, &v2) != 0) {
             if (mUnk_878 == 0) {
                 if (mUnk_858 == 0) {
-                    a1->func_ov002_020da430();
+                    a1->ClearActorOutlines();
                     gSaveData.SetSceneArg(0, (s16) mUnk_870);
-                    a1->mUnk_1f48->mUnk_18 = 1;
-                    a1->mUnk_1f48->func_ov002_021068a8(2, 1, 1, 0);
+                    a1->mUpper->mUsesFade = TRUE;
+                    a1->mUpper->ChangeScreen(2, 1, 1, 0);
                     func_ov002_020f7764(0x3f0, 0xb4);
                     gSoundManager.StartSeqArc(4);
                     data_ov002_021298b0.func_ov002_020ecc30(&mUnk_804);
                 }
             } else {
-                struct ScriptBlock *v5 = data_ov002_021260e0->mUnk_2030.GetScriptBlock();
+                struct ScriptBlock *v5 = gFieldContext->mTargetObjectScript.GetScriptBlock();
                 if (v5 != 0) {
                     char v4[32];
 
@@ -396,8 +396,8 @@ s32 CFieldTargetObject::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     CFieldPokemon *v2;
     struct PokeParam *v3;
 
-    if (a1->mUnk_1f14 == 2 && mEnabled && mUnk_858 != 2 && (v1 = mUnk_920) != 0 &&
-        (v2 = gFieldTargetClearState.mSelectedPokemon) != 0 && (v3 = v2->mUnk_838) != 0 &&
+    if (a1->mStateId == 2 && mEnabled && mUnk_858 != 2 && (v1 = mUnk_920) != 0 &&
+        (v2 = gFieldTargetClearState.mSelectedPokemon) != 0 && (v3 = v2->mPokeParam) != 0 &&
         v3->mFieldMoveKind == v1->mFieldMoveKind && v3->mFieldMoveLevel >= v1->mFieldMoveLevel) {
         return 1;
     }
@@ -411,7 +411,7 @@ void CFieldTargetObject::func_v4(CFieldContext *a1, s32 a2, s32 a3) {
     if (v1 == 2 || v1 == 6) {
         return;
     }
-    ReportFieldEvent(&a1->mUnk_1df8, 1, this);
+    ReportFieldEvent(&a1->mEventListener, 1, this);
 }
 
 void CFieldTargetObject::func_v5(CFieldContext *a1, s32 a2, s32 a3) {
@@ -449,24 +449,24 @@ s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
     ScriptBlock *v3;
     char sp4[32];
 
-    v1 = a1->mUnk_1f14;
+    v1 = a1->mStateId;
     if (v1 == 1) {
-        v2 = a1->mUnk_1f18;
+        v2 = a1->mNextStateId;
         if (v2 == 0) {
-            if ((a1->func_v11(-1)->mUnk_7f4 == 0 || a1->func_v11(-1)->mUnk_7f4 == 1 ||
-                 a1->func_v11(-1)->mUnk_7f4 == 2) &&
-                (a1->func_v11(-1)->mUnk_83c < 0 || a1->func_v11(-1)->mUnk_870 == 0)) {
+            if ((a1->GetPlayer(-1)->mUnk_7f4 == 0 || a1->GetPlayer(-1)->mUnk_7f4 == 1 ||
+                 a1->GetPlayer(-1)->mUnk_7f4 == 2) &&
+                (a1->GetPlayer(-1)->mRideKind < 0 || a1->GetPlayer(-1)->mUnk_870 == 0)) {
                 if (mUnk_878 == 0) {
                     if (mUnk_858 == 0) {
-                        a1->func_ov002_020da430();
+                        a1->ClearActorOutlines();
                         gSaveData.SetSceneArg(0, (s16) mUnk_870);
-                        a1->mUnk_1f48->mUnk_18 = 1;
-                        a1->mUnk_1f48->func_ov002_021068a8(2, 1, 1, 0);
+                        a1->mUpper->mUsesFade = TRUE;
+                        a1->mUpper->ChangeScreen(2, 1, 1, 0);
                         func_ov002_020f7764(0x3f0, 0xb4);
                         gSoundManager.StartSeqArc(4);
                     }
                 } else {
-                    v3 = data_ov002_021260e0->mUnk_2030.GetScriptBlock();
+                    v3 = gFieldContext->mTargetObjectScript.GetScriptBlock();
                     if (v3 != 0) {
                         mUnk_87c.mStackTop = (mUnk_87c.mStackTop - 1);
                         *mUnk_87c.mStackTop = mUnk_08;

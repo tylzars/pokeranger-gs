@@ -95,7 +95,7 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
     if (func_v37() != 0) {
         return;
     }
-    CActorManage *v1 = a1->mUnk_1f40;
+    CActorManage *v1 = a1->mCommuPlayerManage;
     s32 found = 0;
     if (v1 != 0) {
         ActorIterator sp18;
@@ -112,12 +112,12 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
             }
         }
     } else {
-        Vec2 p = *a1->func_v11(-1)->GetPosition();
+        Vec2 p = *a1->GetPlayer(-1)->GetPosition();
         sub020f1a(p, this);
         if (ComputeApproxLength(p.mX, p.mY) <= 0xc000) {
             found = 1;
         } else {
-            CActor *v5 = a1->func_v13(-1)->mUnk_04[0];
+            CActor *v5 = a1->GetCompanions(-1)->mFollowers[0];
             if (v5 && v5->mEnabled != 0) {
                 Vec2 p2 = *v5->GetPosition();
                 sub020f1a(p2, this);
@@ -145,7 +145,7 @@ void CFieldTargetObjectPokeSwitch::func_ov002_020f1cb8() {
     if (func_v37() == 0) {
         return;
     }
-    CFieldWildPokemonManage *v2 = data_ov002_021260e0->mUnk_1f38;
+    CFieldWildPokemonManage *v2 = gFieldContext->mWildPokemonManage;
     CCommuDataManager *v1 = gCommuDataManager;
     if ((u8) (gCommuData.mPlayerStatuses[v1->GetAid()].mKindAndTime >> 24) > 1) {
         return;

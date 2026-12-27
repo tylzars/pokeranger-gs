@@ -260,7 +260,7 @@ void SubMapMarkerScreen::Init(s32 buttonId) {
     mMenuManager->SetButtonVisible(1, 9, FALSE);
     mMenuManager->SetButtonVisible(1, 11, FALSE);
     mMenuManager->SetButtonVisible(1, buttonId, TRUE);
-    mapId = GetSaveValue_inline7()->mUnk_2c;
+    mapId = GetSaveValue_inline7()->mMapId;
     pairIndex = gFieldMapDataManage.GetRow(mapId)->mUnk_1c * 2;
     markerX = gSubMapMarkerPositions[pairIndex];
     if (markerX != 0) {

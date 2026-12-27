@@ -37,15 +37,15 @@ ScriptSyscallFunc data_ov002_021260c0[8] = {
 s32 func_ov002_0211f2f8(struct UnkS32x3 *a0) {
     s32 v1;
     s32 v2;
-    UnkStruct_020d3894 *v3;
+    FieldCamera *v3;
     Vec2 sp0;
 
     v1 = a0->mUnk_08;
     v2 = a0->mUnk_04;
-    v3 = &data_ov002_021260e0->mUnk_b0;
+    v3 = &gFieldContext->mCamera;
     sp0.mX = a0->mUnk_00 << 0xc;
     sp0.mY = (v2 << 0xc);
-    v3->func_ov002_020d3800(sp0, v1);
+    v3->MoveTo(sp0, v1);
     return 0;
 }
 
@@ -59,21 +59,21 @@ s32 func_ov002_0211f340(struct UnkS32x3 *a0) {
 
     out.mX = pos.mX + (v1 << 0xc);
     out.mY = pos.mY + (v2 << 0xc);
-    data_ov002_021260e0->mUnk_b0.func_ov002_020d3800(*&out, v3);
+    gFieldContext->mCamera.MoveTo(*&out, v3);
     return 0;
 }
 
 s32 func_ov002_0211f3a4(void) {
     s32 v1;
-    UnkStruct_020d3894 *v2;
+    FieldCamera *v2;
     s32 v3;
 
     v1 = 1;
-    v2 = &data_ov002_021260e0->mUnk_b0;
+    v2 = &gFieldContext->mCamera;
     if (!v2) {
         return v1;
     }
-    v3 = v2->mUnk_34 == 0;
+    v3 = v2->mMoveFrameCount == 0;
     if (v3 == 1) {
         v1 = 0;
     }
@@ -81,13 +81,13 @@ s32 func_ov002_0211f3a4(void) {
 }
 
 s32 func_ov002_0211f3d8(void) {
-    UnkStruct_020d3894 *v1;
+    FieldCamera *v1;
     CActor *v2;
     s32 v3;
     s32 v4;
     Vec2 sp0;
 
-    v1 = &data_ov002_021260e0->mUnk_b0;
+    v1 = &gFieldContext->mCamera;
     if (v1) {
         v2 = func_ov002_0211eb58(-1);
         if (v2) {
@@ -95,7 +95,7 @@ s32 func_ov002_0211f3d8(void) {
             v4 = v2->GetPosition()->mY >> 0xc;
             sp0.mX = v3 << 0xc;
             sp0.mY = (v4 << 0xc);
-            v1->func_ov002_020d3800(sp0, 0x1e);
+            v1->MoveTo(sp0, 0x1e);
         }
     }
     return 0;
@@ -111,7 +111,7 @@ s32 func_ov002_0211f45c(struct UnkS32x4 *a0) {
 
     v6.mX = v5.mX + (v1 << 0xc);
     v6.mY = v5.mY + (v2 << 0xc);
-    data_ov002_021260e0->mUnk_b0.func_ov002_020d3800(*&v6, v3);
+    gFieldContext->mCamera.MoveTo(*&v6, v3);
     return 0;
 }
 
@@ -239,7 +239,7 @@ s32 func_ov002_0211f6c4(void) {
     if (!v1) {
         return 0;
     }
-    v2 = data_ov002_021260e0->mUnk_1f38->GetActor(v1->mUnk_85c);
+    v2 = gFieldContext->mWildPokemonManage->GetActor(v1->mUnk_85c);
     v2->SetPosition(v1->GetPosition());
     v2->func_v48(0);
     v2->func_v5(0x4000000, 0);
@@ -259,7 +259,7 @@ s32 func_ov002_0211f788(void) {
     if (!v1) {
         return 0;
     }
-    v2 = data_ov002_021260e0->mUnk_1f38->GetActor(v1->mUnk_85c);
+    v2 = gFieldContext->mWildPokemonManage->GetActor(v1->mUnk_85c);
     v3 = v2->mAnimPlayer.mCommandPos == 0;
     if (v3 == 0) {
         return 1;
@@ -275,7 +275,7 @@ s32 func_ov002_0211f7ec(s32 *a0) {
     if (v1 == 0) {
         return 0;
     }
-    (data_ov002_021260e0->mUnk_1f38->GetActor(v1->mUnk_85c))->mSortOffsetY = *a0;
+    (gFieldContext->mWildPokemonManage->GetActor(v1->mUnk_85c))->mSortOffsetY = *a0;
     return 0;
 }
 
@@ -357,7 +357,7 @@ s32 func_ov002_0211f93c(void) {
 s32 func_ov002_0211f994(s32 *a0) {
     CFieldPlayer *v2;
 
-    v2 = data_ov002_021260e0->func_v11(-1);
+    v2 = gFieldContext->GetPlayer(-1);
     if (v2 != 0) {
         v2->func_ov002_021005e0();
         v2->SetFacingAngle((u16) *a0);

@@ -7,7 +7,7 @@
 
 struct Vec2;
 class CFieldActor;
-struct UnkStruct_020d3894;
+struct FieldCamera;
 
 struct Unkov002_020e58f0 {
     /* 00 */ s32 mUnk_00;
@@ -36,7 +36,7 @@ public:
     /* 1c */ s32 mUnk_1c;
     /* 20 */ CFieldActor *mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ struct UnkStruct_020f6224 mUnk_28;
+    /* 28 */ struct ActorDataAsyncLoad mUnk_28;
     /* 6c */ CFieldActor *mUnk_6c;
     /* 70 */ CFieldActor *mUnk_70;
 };

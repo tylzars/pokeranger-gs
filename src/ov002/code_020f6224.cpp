@@ -9,59 +9,59 @@
 #include "main/code_0203f000.h"
 #include "fx_mtx44.h"
 
-void func_ov002_020f6224(struct UnkStruct_020f6224 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_24 = 0;
-    a0->mUnk_0c.Unload();
+void func_ov002_020f6224(struct ActorDataAsyncLoad *a0) {
+    a0->mState = 0;
+    a0->mKindMask = 0;
+    a0->mLoadFlags = 0;
+    a0->mData = 0;
+    a0->mFile.Unload();
 }
 
-void UnkStruct_020f6224::func_ov002_020f6248() {
-    mUnk_0c.Unload();
+void ActorDataAsyncLoad::func_ov002_020f6248() {
+    mFile.Unload();
 }
 
-s32 UnkStruct_020f6224::func_ov002_020f6258(CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
+s32 ActorDataAsyncLoad::func_ov002_020f6258(CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
                                             s32 a8, s32 a9, s32 a10) {
-    if (mUnk_00 == 0) {
-        gBinaryFileLoadManage->Load(&mUnk_0c, a2, 0, 1);
-        mUnk_40 = a1;
-        mUnk_04 = a3;
-        mUnk_08 = a4;
-        mUnk_00 = 1;
-        mUnk_28 = a5;
-        mUnk_2c = a6;
-        mUnk_30 = a7;
-        mUnk_34 = a8;
-        mUnk_38 = a9;
-        mUnk_3c = a10;
+    if (mState == 0) {
+        gBinaryFileLoadManage->Load(&mFile, a2, 0, 1);
+        mDataManage = a1;
+        mKindMask = a3;
+        mLoadFlags = a4;
+        mState = 1;
+        mBuffer = a5;
+        mBufferSize = a6;
+        mCharAddress = a7;
+        mCharArg = a8;
+        mPaletteAddress = a9;
+        mPaletteArg = a10;
         return 1;
     }
     return 0;
 }
 
-s32 UnkStruct_020f6224::func_ov002_020f62f8() {
+s32 ActorDataAsyncLoad::func_ov002_020f62f8() {
     s32 v1;
     s32 v2;
     struct ActorData *v3;
 
-    v1 = mUnk_00;
+    v1 = mState;
     switch (v1) {
         case 1:
-            v2 = mUnk_0c.mUnk_14 == 5;
+            v2 = mFile.mFileLoadState == 5;
             if (v2 != 0) {
-                mUnk_24 = mUnk_40->CreateData(&mUnk_0c, mUnk_04, mUnk_08 | 0x10, mUnk_28, mUnk_2c, mUnk_30, mUnk_34,
-                                              mUnk_38, mUnk_3c);
-                mUnk_0c.Unload();
-                mUnk_00 = 2;
+                mData = mDataManage->CreateData(&mFile, mKindMask, mLoadFlags | 0x10, mBuffer, mBufferSize,
+                                                mCharAddress, mCharArg, mPaletteAddress, mPaletteArg);
+                mFile.Unload();
+                mState = 2;
             }
             break;
         case 2:
-            v3 = mUnk_24;
+            v3 = mData;
             if (v3 != 0) {
                 FreeActorSourceData(v3);
             }
-            mUnk_00 = 0;
+            mState = 0;
             return 1;
         case 0:
             break;
@@ -82,8 +82,8 @@ CFieldActor::CFieldActor() {
     mUnk_7c8 = 0x4cc;
     mUnk_7cc.mX = 0;
     mUnk_7cc.mY = 0;
-    if (gFieldStationedActorDataManage.mUnk_38 != 0) {
-        mUnk_5e0.SetData(gFieldStationedActorDataManage.mUnk_38, 0);
+    if (gFieldStationedActorDataManage.mShadowData != 0) {
+        mUnk_5e0.SetData(gFieldStationedActorDataManage.mShadowData, 0);
         mUnk_5e0.Enable();
         mUnk_5e0.func_v5(1, 0);
         mUnk_5e0.mSortOffsetY = -0x100;
@@ -121,7 +121,7 @@ void CFieldActor::func_v4() {
     mUnk_7c8 = 0x4cc;
     mUnk_7cc.mX = 0;
     mUnk_7cc.mY = 0;
-    v1 = gFieldStationedActorDataManage.mUnk_38;
+    v1 = gFieldStationedActorDataManage.mShadowData;
     if (v1 != 0) {
         mUnk_5e0.SetData(v1, 0);
         mUnk_5e0.Enable();
@@ -152,8 +152,8 @@ static inline void func_ov002_020f6cf8_inline(Vec2 &c, const Vec2 &a, const Vec2
 }
 
 void CFieldActor::func_ov002_020f6cf8() {
-    if (mUnk_5e0.mData == 0 && gFieldStationedActorDataManage.mUnk_38 != 0) {
-        mUnk_5e0.SetData(gFieldStationedActorDataManage.mUnk_38, 0);
+    if (mUnk_5e0.mData == 0 && gFieldStationedActorDataManage.mShadowData != 0) {
+        mUnk_5e0.SetData(gFieldStationedActorDataManage.mShadowData, 0);
         mUnk_5e0.func_v5(1, 0);
         mUnk_5e0.mSortOffsetY = -0x100;
         mUnk_5e0.func_ov002_020f63c8_inline(mUnk_7c4, mUnk_7c8);
@@ -205,7 +205,7 @@ void CFieldActor::func_v2(s32 a1) {
     s32 i;
 
     Unk020031acB v1(mMover.mPosition);
-    v6 = data_ov002_021260e0;
+    v6 = gFieldContext;
     switch (mUnk_7e0) {
         case 1:
             if ((mMoveDirection.mX > 0 && GetPosition()->mX - mUnk_7e4.mX >= 0x60000) ||
@@ -249,7 +249,7 @@ void CFieldActor::func_v2(s32 a1) {
             mUnk_7dc |= 0x10;
         }
     }
-    if (func_ov002_020e9be0_inline(8) && v6->mUnk_1f14 == 7 && !func_ov002_020e9be0_inline(4)) {
+    if (func_ov002_020e9be0_inline(8) && v6->mStateId == 7 && !func_ov002_020e9be0_inline(4)) {
         if (IsMoving()) {
             func_v5(2, 0);
         } else {
@@ -312,10 +312,10 @@ void CFieldActor::func_v2(s32 a1) {
             }
         }
         mUnk_5b0[i]->SetPosition(&v5);
-        v6->mUnk_22fc.func_ov002_020db2ac(mUnk_5b0[i], 1);
+        v6->mEffectManage.SetUpdatingOnce(mUnk_5b0[i], 1);
         switch (mUnk_5d0[i]) {
             case 1:
-                if (v6->func_ov002_020d9e58(v5)) {
+                if (v6->IsOutsidePlayerSpot(v5)) {
                     if (!func_v2_inline4(mUnk_5b0[i])) {
                         mUnk_5b0[i]->StartEffect(v9, -1, 0);
                     }
@@ -334,7 +334,7 @@ void CFieldActor::func_v2(s32 a1) {
     }
     i = 0;
     if (func_ov002_020e9be0_inline(0x80) && !func_v2_inline2(mUnk_7e0, 0)) {
-        v8 = (CMapPlacementDataLayerWallAttribute *) v6->mUnk_1f74.FindLayer(MAP_LAYER_SHADOW);
+        v8 = (CMapPlacementDataLayerWallAttribute *) v6->mPlacementData.FindLayer(MAP_LAYER_SHADOW);
         if (v8) {
             v9 = v8->GetTile(v8->GetTileIndexAtPosition(GetPosition()));
             if (v9 >= 1 && v9 <= 50) {
@@ -350,7 +350,7 @@ void CFieldActor::func_v2(s32 a1) {
 }
 
 static inline CFieldContext *GetData_020f7514() {
-    return data_ov002_021260e0;
+    return gFieldContext;
 }
 
 void CFieldActor::func_v3() {
@@ -371,7 +371,7 @@ void CFieldActor::func_v3() {
     if (mUnk_5e0.mEnabled) {
         s32 show = 1;
         CMapPlacementDataLayerFloorAttribute *v8 =
-            (CMapPlacementDataLayerFloorAttribute *) v1->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
+            (CMapPlacementDataLayerFloorAttribute *) v1->mPlacementData.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
         if (v8) {
             s32 v9 = v8->GetTile(v8->GetTileIndexAtPosition(GetPosition()));
             if (v9 == 0xe || v9 == 0x1f) {
@@ -400,7 +400,7 @@ void CFieldActor::func_v3() {
     }
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_5b0[i]) {
-            v1->mUnk_22fc.func_ov002_020db374(mUnk_5b0[i], 1);
+            v1->mEffectManage.SetDrawingOnce(mUnk_5b0[i], 1);
         }
     }
 }
@@ -435,8 +435,8 @@ void CFieldActor::func_ov002_020f7794(s32 a1, s32 a2) {
 }
 
 void CFieldActorManage::func_v3() {
-    CFieldContext *v1 = data_ov002_021260e0;
-    Vec2 pos = *(Vec2 *) &v1->mUnk_b0.mUnk_70.mX;
+    CFieldContext *v1 = gFieldContext;
+    Vec2 pos = *(Vec2 *) &v1->mCamera.mCenter.mX;
     if (mActors == 0) {
         return;
     }
@@ -516,12 +516,12 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     s32 v12;
 
     v2 = 0;
-    v3 = (CMapPlacementDataLayerFloorAttribute *) v1->mUnk_1f74.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
+    v3 = (CMapPlacementDataLayerFloorAttribute *) v1->mPlacementData.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
     v4 = (mUnk_7dc & 0x200) != 0;
     v5 = mUnk_7b6;
     v6 = -1;
     if (v4 == 0) {
-        v7 = gFieldMapDataManage.GetRow(data_ov002_021260e0->mUnk_1f30);
+        v7 = gFieldMapDataManage.GetRow(gFieldContext->mMapId);
         if (v3 != 0) {
             v2 = v3->GetTile(v3->GetTileIndexAtPosition(GetPosition()));
         }
@@ -620,7 +620,7 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
         if (mUnk_7c0 == 0) {
             gSoundManager.StartSeqArc(v5);
         } else {
-            v9 = v1->func_ov002_020d8a9c(GetPosition(), 0, 0x60, 0x15e);
+            v9 = v1->ComputeDistanceVolume(GetPosition(), 0, 0x60, 0x15e);
             if (v9 > 0) {
                 gSoundManager.StartSeqArcWithVolume(v5, v9);
             }
@@ -642,7 +642,7 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     sp4.mPosition.mX = v11 + (mUnk_7b4 << 0xc);
     sp4.mPosition.mY = v12 + (mUnk_7b5 << 0xc);
     sp4.mAngle = mFacingAngle;
-    sp4.mEmitSpeed = v1->func_v11(-1)->mUnk_7f8;
+    sp4.mEmitSpeed = v1->GetPlayer(-1)->mUnk_7f8;
     gEnvEffectManage.SpawnEffect(&sp4);
 }
 

@@ -88,15 +88,15 @@ s32 CSkyUpperFreeMap::func_ov003_02113ce4() {
     s32 v2;
     s32 v3;
 
-    v1 = mUnk_08.mCharFile.mUnk_14 == 5;
+    v1 = mUnk_08.mCharFile.mFileLoadState == 5;
     if (v1 == 0) {
         return 0;
     }
-    v2 = mUnk_08.mScreenFile.mUnk_14 == 5;
+    v2 = mUnk_08.mScreenFile.mFileLoadState == 5;
     if (v2 == 0) {
         return 0;
     }
-    v3 = mUnk_08.mPaletteFile.mUnk_14 == 5;
+    v3 = mUnk_08.mPaletteFile.mFileLoadState == 5;
     return v3 != 0;
 }
 

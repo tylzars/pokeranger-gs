@@ -597,7 +597,7 @@ public:
     ~CFieldMapDataManage();
     void Load();
     struct Unk0203f478 *GetRow(s32 a1);
-    void func_ov002_020d832c(s32 a1);
+    void JumpToChapterStart(s32 a1);
     virtual void ReadMapData(s32 a1, s32 a2, struct Unk0203f4a8 *a3);
 
     void func_ov002_020d1cec_inline(s32 a1, Unk0203f4a8 *a2) {

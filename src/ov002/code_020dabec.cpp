@@ -142,34 +142,34 @@ void ReportFieldEvent(IFieldSystemEventListener **listenerSlot, s32 event, void 
     listener->func_v0(event, source);
 }
 
-CFieldColorFilter::CFieldColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
+CFieldColorFilter::CFieldColorFilter() : mFilterFlags(0), mColor(0), mAlpha(0) {
     mUnk_04 = 0x7fffffff;
 }
 
-void CFieldColorFilter::func_ov002_020dac24(s32 frames) {
+void CFieldColorFilter::Update(s32 frames) {
     s32 duration;
     s32 startAlpha;
     s32 elapsed;
 
-    duration = mUnk_20;
+    duration = mFadeFrameCount;
     if (duration != 0) {
-        startAlpha = mUnk_18;
-        mUnk_14 = startAlpha + mUnk_24 * (mUnk_1c - startAlpha) / duration;
+        startAlpha = mStartAlpha;
+        mAlpha = startAlpha + mElapsedFrames * (mGoalAlpha - startAlpha) / duration;
     }
-    elapsed = mUnk_24 + frames;
-    mUnk_24 = elapsed;
-    if (elapsed >= mUnk_20) {
-        mUnk_24 = 0;
-        mUnk_20 = 0;
-        mUnk_14 = mUnk_1c;
+    elapsed = mElapsedFrames + frames;
+    mElapsedFrames = elapsed;
+    if (elapsed >= mFadeFrameCount) {
+        mElapsedFrames = 0;
+        mFadeFrameCount = 0;
+        mAlpha = mGoalAlpha;
     }
-    if (mUnk_14 <= 0) {
-        mUnk_0c = mUnk_0c & ~1;
+    if (mAlpha <= 0) {
+        mFilterFlags = mFilterFlags & ~1;
     }
 }
 
-void CFieldColorFilter::func_ov002_020daca0() {
-    if ((mUnk_0c & 1) == 0) {
+void CFieldColorFilter::AddFilterDrawable() {
+    if ((mFilterFlags & 1) == 0) {
         return;
     }
     gRenderer.AddDrawable(this);
@@ -185,8 +185,8 @@ s32 CFieldColorFilter::func_v2(s32 depth, struct Vec2 *position) {
 void CFieldColorFilter::func_v3(IDrawableListener *listener) {
     CFieldColorFilter *filter = this;
     reg_G3_TEXIMAGE_PARAM = 0;
-    reg_G3_POLYGON_ATTR = (filter->mUnk_14 >> 0xc << 0x10) | 0xc0;
-    G3_Color(filter->mUnk_10);
+    reg_G3_POLYGON_ATTR = (filter->mAlpha >> 0xc << 0x10) | 0xc0;
+    G3_Color(filter->mColor);
     G3_Begin(1);
     G3_Vtx(0, 0, 0);
     G3_VtxXY(0, 0xc0);

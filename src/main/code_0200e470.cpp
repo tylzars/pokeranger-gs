@@ -165,7 +165,7 @@ struct ActorData *CActorDataManage::CreateData(CBinaryFile *file, s32 kindMask, 
         freeIndex++;
     }
     if (freeIndex < mDataCount) {
-        mActorData[freeIndex] = CreateActorData(file->mUnk_0c, file->mUnk_10, kindMask, loadFlags, buffer, bufferSize,
+        mActorData[freeIndex] = CreateActorData(file->mData, file->mFileId, kindMask, loadFlags, buffer, bufferSize,
                                                 charAddress, charArg, paletteAddress, paletteArg);
         return mActorData[freeIndex];
     }
@@ -221,7 +221,7 @@ struct ActorData *LoadNewData(CActorDataManage *manage, s32 fileId, s32 kindMask
     CBinaryFile file;
     gBinaryFileLoadManage->SetAsync(0, "ActorDataManage.cpp", 0xfb, __FUNCTION__);
     loader->Load(&file, fileId, NULL, 1);
-    data = CreateActorData(file.mUnk_0c, fileId, kindMask, loadFlags, buffer, bufferSize, charAddress, charArg,
+    data = CreateActorData(file.mData, fileId, kindMask, loadFlags, buffer, bufferSize, charAddress, charArg,
                            paletteAddress, paletteArg);
     return data;
 }
@@ -328,7 +328,7 @@ BOOL CActorDataManage::UpdateRequests() {
             mState = 1;
             break;
         case 1:
-            isLoaded = mFile.mUnk_14 == 5;
+            isLoaded = mFile.mFileLoadState == 5;
             if (isLoaded != 0) {
                 mPendingFreeData = CreateData(&mFile, request->mKindMask, request->mLoadFlags | 0x10, request->mBuffer,
                                               request->mBufferSize, request->mCharVramAddress, request->mUnk_1c,

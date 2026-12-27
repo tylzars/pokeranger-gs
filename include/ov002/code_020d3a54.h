@@ -6,7 +6,7 @@
 #include "ov002/code_020eb56c.h"
 #include "ov002/code_020d2f50_types.h"
 
-struct UnkStruct_020d3894;
+struct FieldCamera;
 class CActor;
 class CFieldContext;
 
@@ -99,14 +99,14 @@ public:
             mUnk_2c[i] = 0;
         }
     }
-    void func_ov002_020d3d10();
+    void UpdateActors();
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v2(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
-    void func_ov002_020d3cf0();
-    void func_ov002_020d3f64();
-    void func_ov002_020d3c7c(Vec2 *a1);
+    void AddTouchable();
+    void ClearActors();
+    void DrawFrom(Vec2 *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -126,4 +126,4 @@ public:
 
 extern struct Unkov002_020ec7a8 data_ov002_021298b0;
 
-void func_ov002_020d3fac(void);
+void DeleteFieldContext(void);

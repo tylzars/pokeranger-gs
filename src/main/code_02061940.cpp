@@ -55,7 +55,7 @@ static inline void Set48(u8 v) {
     gSaveData.GetSaveValue_inline()->mUnk_48 = v;
 }
 static inline void Set3e(u8 v) {
-    gSaveData.GetSaveValue_inline()->mUnk_3e = v;
+    gSaveData.GetSaveValue_inline()->mSecondGauge = v;
 }
 
 static inline struct CapturePokemonEntry *func_02061940_inline2(struct CaptureData *a0, u32 a1) {
@@ -82,7 +82,7 @@ s32 CCaptureToFieldScene::func_v2() {
                     gPokeParamTable.GetEntry(func_02061940_inline2(captureData, pokemonIndex)->mPokemonId);
                 s32 objectId = func_02061940_inline2(captureData, pokemonIndex)->mUnk_00;
                 if (objectId != 0) {
-                    gSaveData.GetSaveValue_inline()->mUnk_1ce8 |= 1 << (u16) objectId;
+                    gSaveData.GetSaveValue_inline()->mDisabledWildPokemonBits |= 1 << (u16) objectId;
                     if (mapKind != 0xff) {
                         s32 v8 = outcome->mUnk_04;
                         if (v8 != 0) {

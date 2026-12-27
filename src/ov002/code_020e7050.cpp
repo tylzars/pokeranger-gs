@@ -90,7 +90,7 @@ void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *param_1) {
             v3++;
         } while (v3 < v1->GetPartyCount(0));
     }
-    param_1->mUnk_1f64 = 0x4bac7;
+    param_1->mActiveFlags = 0x4bac7;
     mUnk_04 = 2;
     if (v2 != 0) {
         mUnk_70 = 0;
@@ -102,10 +102,10 @@ void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *param_1) {
         mUnk_70 = 3;
         mUnk_04 = 0;
     }
-    v4 = param_1->func_v11(-1);
+    v4 = param_1->GetPlayer(-1);
     v4->func_v35();
     mUnk_71 = 0;
-    v5 = param_1->func_v11(-1);
+    v5 = param_1->GetPlayer(-1);
     v6 = v5->GetPosition();
     mUnk_68.mX = v6->mX;
     mUnk_68.mY = v6->mY;
@@ -124,7 +124,7 @@ static inline BOOL func_ov002_020e71a8_inline() {
 
 static inline BOOL func_ov002_020e71a8_inline3(CFieldContext *a, CFieldPlayer *b, struct Vec2 *c) {
     UnkStruct_020f8854 *d = a->mUnk_1df4;
-    return d->func_ov002_020f88ac(a->func_v11(-1)->GetPosition(), c, b->mUnk_800, 6, NULL, NULL, NULL, 1);
+    return d->func_ov002_020f88ac(a->GetPlayer(-1)->GetPosition(), c, b->mUnk_800, 6, NULL, NULL, NULL, 1);
 }
 
 void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
@@ -134,12 +134,13 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
 
     switch (mUnk_04) {
         case 0:
-            mUnk_64 = a->func_ov002_020da32c();
-            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1e34, c->mActorNumber + 0x6b7, 3, 12,
-                                            a->func_ov002_020da130(mUnk_64), a->func_ov002_020da178(), 0, 0, 0, 0)) {
+            mUnk_64 = a->AllocPartySlot();
+            if (mUnk_0c.func_ov002_020f6258(&a->mPartyDataManage, c->mActorNumber + 0x6b7, 3, 12,
+                                            a->GetPartyActorBuffer(mUnk_64), a->GetPartyActorBufferSize(), 0, 0, 0,
+                                            0)) {
                 gSaveData.AddPartyPokemon(mUnk_50, 0x58010fff, -1);
                 BOOL e = gSignSceneData.GetSignScore() == 1000;
-                gSaveData.GetSaveValue_inline()->mUnk_00_12 = e;
+                gSaveData.GetSaveValue_inline()->mHasFullSignScore = e;
             }
             mUnk_04 = 1;
             return;
@@ -147,52 +148,52 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (!mUnk_0c.func_ov002_020f62f8()) {
                 return;
             }
-            struct ActorData *e = mUnk_0c.mUnk_24;
-            CFieldPokemon *f = data_ov002_0212981c.AddActor(a->func_ov002_020da190(mUnk_64), 0);
+            struct ActorData *e = mUnk_0c.mData;
+            CFieldPokemon *f = data_ov002_0212981c.AddActor(a->GetPartyPokemon(mUnk_64), 0);
             f->func_ov002_020f99b4();
-            f->mUnk_860_1 = 1;
+            f->mIsPartyMember = 1;
             f->mUnk_08 = 0x58010fff;
-            f->mUnk_838 = c;
-            f->mUnk_85c = mUnk_50;
-            f->SetData(e, a->func_ov002_020da3fc(mUnk_64));
+            f->mPokeParam = c;
+            f->mPokemonId = mUnk_50;
+            f->SetData(e, a->GetPartyVramBlock(mUnk_64));
             f->Enable();
-            f->SetPositionXY(a->func_v11(-1)->GetPosition()->mX, a->func_v11(-1)->GetPosition()->mY);
+            f->SetPositionXY(a->GetPlayer(-1)->GetPosition()->mX, a->GetPlayer(-1)->GetPosition()->mY);
             f->mHeightMotion.mBaseHeight = c->mBaseHeight << 12;
             f->func_v5(1, 0);
             f->SetFacingMode(1, 0);
             f->func_ov002_020f9d0c(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
-            a->func_v13(-1)->func_ov002_020ea39c(f);
+            a->GetCompanions(-1)->AddFollower(f);
             f->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(c->mShadowScale));
             f->func_ov002_020f6cf8();
             mUnk_04 = 2;
             return;
         }
         case 2: {
-            a->func_v11(-1)->func_v5(0x100, 0);
-            a->func_v11(-1)->SetFacingAngle(0x4000);
-            a->func_v11(-1)->mHeightMotion.mBaseHeight = 0x78000;
-            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, c->mActorNumber + 0x6b7, 1, 5, 0, 0, 0, 0, 0, 0)) {
+            a->GetPlayer(-1)->func_v5(0x100, 0);
+            a->GetPlayer(-1)->SetFacingAngle(0x4000);
+            a->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x78000;
+            if (mUnk_0c.func_ov002_020f6258(&a->mStateDataManage, c->mActorNumber + 0x6b7, 1, 5, 0, 0, 0, 0, 0, 0)) {
                 mUnk_04 = 3;
             }
-            struct Vec2 e = *a->func_v11(-1)->GetPosition();
+            struct Vec2 e = *a->GetPlayer(-1)->GetPosition();
             e.mX += 0x10000;
             e.mY += 0x10000;
             mUnk_71 = 0;
-            if (!func_ov002_020e71a8_inline3(a, a->func_v11(-1), &e)) {
+            if (!func_ov002_020e71a8_inline3(a, a->GetPlayer(-1), &e)) {
                 return;
             }
-            e = *a->func_v11(-1)->GetPosition();
+            e = *a->GetPlayer(-1)->GetPosition();
             e.mX -= 0x10000;
             e.mY += 0x10000;
-            if (func_ov002_020e71a8_inline3(a, a->func_v11(-1), &e)) {
-                e = *a->func_v11(-1)->GetPosition();
+            if (func_ov002_020e71a8_inline3(a, a->GetPlayer(-1), &e)) {
+                e = *a->GetPlayer(-1)->GetPosition();
                 e.mX += 0x10000;
                 e.mY -= 0x10000;
-                if (func_ov002_020e71a8_inline3(a, a->func_v11(-1), &e)) {
-                    e = *a->func_v11(-1)->GetPosition();
+                if (func_ov002_020e71a8_inline3(a, a->GetPlayer(-1), &e)) {
+                    e = *a->GetPlayer(-1)->GetPosition();
                     e.mX -= 0x10000;
                     e.mY -= 0x10000;
-                    if (!func_ov002_020e71a8_inline3(a, a->func_v11(-1), &e)) {
+                    if (!func_ov002_020e71a8_inline3(a, a->GetPlayer(-1), &e)) {
                         mUnk_71 = 3;
                     }
                 } else {
@@ -207,9 +208,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (!mUnk_0c.func_ov002_020f62f8()) {
                 return;
             }
-            mUnk_54 = mUnk_0c.mUnk_24;
+            mUnk_54 = mUnk_0c.mData;
             mUnk_58 = gFieldEventActorManage.AddActor(NULL, 1);
-            struct Vec2 e = *a->func_v11(-1)->GetPosition();
+            struct Vec2 e = *a->GetPlayer(-1)->GetPosition();
             switch (mUnk_71) {
                 case 0:
                 default:
@@ -243,7 +244,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_70 == 0) {
                 mUnk_58->Enable();
             }
-            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, d->mActorNumber + 0x6b7, 1, 5, 0, 0, 0, 0, 0, 0)) {
+            if (mUnk_0c.func_ov002_020f6258(&a->mStateDataManage, d->mActorNumber + 0x6b7, 1, 5, 0, 0, 0, 0, 0, 0)) {
                 mUnk_04 = 4;
             }
             return;
@@ -252,9 +253,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (!mUnk_0c.func_ov002_020f62f8()) {
                 return;
             }
-            mUnk_5c = mUnk_0c.mUnk_24;
+            mUnk_5c = mUnk_0c.mData;
             mUnk_60 = gFieldEventActorManage.AddActor(NULL, 1);
-            struct Vec2 e = *a->func_v11(-1)->GetPosition();
+            struct Vec2 e = *a->GetPlayer(-1)->GetPosition();
             s32 f = ((c->mCollisionRadius / 2) << 12) + 0x10000;
             if (mUnk_70 != 0) {
                 switch (mUnk_71) {
@@ -353,8 +354,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (gScreenFaders.IsFading(0)) {
                 return;
             }
-            a->func_v11(-1)->mHeightMotion.mBaseHeight = 0;
-            a->func_v11(-1)->mHeightMotion.StartAccelerated(0x78000, 0, 0, 0x333);
+            a->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
+            a->GetPlayer(-1)->mHeightMotion.StartAccelerated(0x78000, 0, 0, 0x333);
             switch (mUnk_70) {
                 case 0:
                     mUnk_04 = 7;
@@ -374,10 +375,10 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mUnk_04 = 8;
         case 8:
-            if (a->func_v11(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (a->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
                 return;
             }
-            a->func_v11(-1)->func_v5(0x200, 0);
+            a->GetPlayer(-1)->func_v5(0x200, 0);
             mUnk_60->Enable();
             mUnk_60->mAlpha = 0;
             mUnk_60->func_ov002_020f79e4(31, 30);
@@ -389,7 +390,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_08++ <= 10) {
                 return;
             }
-            a->func_v11(-1)->func_v5(1, 0);
+            a->GetPlayer(-1)->func_v5(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
             mUnk_60->func_ov002_020f6cf8();
@@ -410,7 +411,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             }
             b->CloseMessageWindow();
             struct Vec2 e = *mUnk_60->GetPosition();
-            struct Vec2 f = a->mUnk_b0.mUnk_70;
+            struct Vec2 f = a->mCamera.mCenter;
             e.mX = e.mX - f.mX >= 0 ? f.mX - 0xc0000 : f.mX + 0xc0000;
             mUnk_60->StartMoveBySpeed(&e, 0x4000);
             mUnk_60->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
@@ -422,7 +423,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_60->IsMoving()) {
                 return;
             }
-            mUnk_58->StartMoveBySpeed(a->func_v11(-1)->GetPosition(), 0x2000);
+            mUnk_58->StartMoveBySpeed(a->GetPlayer(-1)->GetPosition(), 0x2000);
             mUnk_04 = 13;
             return;
         case 13:
@@ -439,10 +440,10 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             mUnk_04 = 15;
             return;
         case 15:
-            if (a->func_v11(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (a->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
                 return;
             }
-            a->func_v11(-1)->func_v5(0x200, 0);
+            a->GetPlayer(-1)->func_v5(0x200, 0);
             mUnk_08 = 0;
             mUnk_58->Enable();
             mUnk_60->Enable();
@@ -458,7 +459,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_08++ <= 10) {
                 return;
             }
-            a->func_v11(-1)->func_v5(1, 0);
+            a->GetPlayer(-1)->func_v5(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
             mUnk_58->func_ov002_020f6cf8();
@@ -523,10 +524,10 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             mUnk_04 = 24;
             return;
         case 24:
-            if (a->func_v11(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
+            if (a->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
                 return;
             }
-            a->func_v11(-1)->func_v5(0x200, 0);
+            a->GetPlayer(-1)->func_v5(0x200, 0);
             mUnk_08 = 0;
             mUnk_58->Enable();
             mUnk_60->Enable();
@@ -542,7 +543,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_08++ <= 10) {
                 return;
             }
-            a->func_v11(-1)->func_v5(1, 0);
+            a->GetPlayer(-1)->func_v5(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
             mUnk_58->func_ov002_020f6cf8();
@@ -564,7 +565,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             }
             b->CloseMessageWindow();
             struct Vec2 e = *mUnk_60->GetPosition();
-            struct Vec2 f = a->mUnk_b0.mUnk_70;
+            struct Vec2 f = a->mCamera.mCenter;
             e.mX = e.mX - f.mX >= 0 ? f.mX - 0xc0000 : f.mX + 0xc0000;
             mUnk_60->StartMoveBySpeed(&e, 0x4000);
             mUnk_60->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
@@ -576,7 +577,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_60->IsMoving()) {
                 return;
             }
-            mUnk_58->StartMoveBySpeed(a->func_v11(-1)->GetPosition(), 0x2000);
+            mUnk_58->StartMoveBySpeed(a->GetPlayer(-1)->GetPosition(), 0x2000);
             mUnk_04 = 29;
             mUnk_08 = 0;
             return;
@@ -588,9 +589,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             mUnk_04 = 30;
             return;
         case 30:
-            a->mUnk_1f18 = 1;
-            a->mUnk_1f1c = 0;
-            if (gSaveData.GetSaveValue_inline()->mUnk_00_8) {
+            a->mNextStateId = 1;
+            a->mNextStateArg = 0;
+            if (gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed) {
                 data_ov002_0212981c.func_ov002_020eb058(0, 6);
             } else {
                 data_ov002_0212981c.func_ov002_020eb058(0, 7);
@@ -603,12 +604,12 @@ CMultiPlayPartnerAddFieldPartyState data_ov002_021291c0;
 
 void CMultiPlayPartnerAddFieldPartyState::Leave(CFieldContext *a1) {
     gFieldEventActorManage.RemoveAllActors();
-    a1->mUnk_1ea4.DeleteAllData();
+    a1->mStateDataManage.DeleteAllData();
     if (mUnk_72 != 0) {
         gEnvEffectManage.FreeEffectTexture(0x7e);
         mUnk_72 = 0;
     }
-    a1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
+    a1->mUpper->ChangeScreen(1, 0, 1, 0);
 }
 
 void CMultiPlayPartnerAddFieldPartyState::DrawState() {}

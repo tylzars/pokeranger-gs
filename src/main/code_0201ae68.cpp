@@ -203,8 +203,9 @@ BOOL BgFileSet::AdvanceLoads() {
     if (i >= 4) {
         return TRUE;
     }
-    if (func_0201b328_done(mFiles[i].mCharFile.mUnk_14) && func_0201b328_done(mFiles[i].mScreenFile.mUnk_14) &&
-        func_0201b328_done(mFiles[i].mPaletteFile.mUnk_14)) {
+    if (func_0201b328_done(mFiles[i].mCharFile.mFileLoadState) &&
+        func_0201b328_done(mFiles[i].mScreenFile.mFileLoadState) &&
+        func_0201b328_done(mFiles[i].mPaletteFile.mFileLoadState)) {
         DC_StoreAll();
         mFiles[i].UploadChars(0, 0, 0);
         mFiles[i].UploadScreenMap(0, 0, 0);

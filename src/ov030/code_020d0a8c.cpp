@@ -90,8 +90,8 @@ CSignMemoListState::CSignMemoListState() {}
 
 Unkov030_020d0f5c::Unkov030_020d0f5c() {}
 
-static inline u8 *CSignMemoListState_func_v0_inline4(Unk020bd320A *a, s32 b) {
-    return &a->mUnk_5d0c[b];
+static inline u8 *CSignMemoListState_func_v0_inline4(SaveBlock *a, s32 b) {
+    return &a->mDrawnLineLengths[b];
 }
 
 static inline BOOL CSignMemoListState_func_v0_inline5(SaveData &a, s32 b) {
@@ -149,8 +149,8 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
             mUnk_c50[mUnk_1b1ec].SetData(v1);
             mUnk_c50[mUnk_1b1ec].mUnk_c28 = 0x2aa;
             CSignMemoListState_func_v0_inline(&mUnk_c50[mUnk_1b1ec], mUnk_1b1ec);
-            Unk020bd320A *v4 = gSaveData.GetSaveValue_inline();
-            mUnk_c50[mUnk_1b1ec].func_ov030_020d5038(v4->mUnk_1f0c[i], v4->mUnk_5d0c[i]);
+            SaveBlock *v4 = gSaveData.GetSaveValue_inline();
+            mUnk_c50[mUnk_1b1ec].func_ov030_020d5038(v4->mDrawnLinePoints[i], v4->mDrawnLineLengths[i]);
             mUnk_c50[mUnk_1b1ec].func_ov030_020d5088();
             mUnk_c50[mUnk_1b1ec].mUnk_cc8 = v2;
             mUnk_c50[mUnk_1b1ec].func_ov030_020d5294(v3, v2, i);
@@ -180,7 +180,7 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
     mUnk_10.func_ov030_020d4fa0();
     mUnk_10.SetData(v1);
     mUnk_10.mUnk_c28 = 0x1000;
-    if (gSaveData.GetSaveValue_inline()->mUnk_5d0c[mUnk_c50[mUnk_1b1f0].mUnk_c3c] != 0) {
+    if (gSaveData.GetSaveValue_inline()->mDrawnLineLengths[mUnk_c50[mUnk_1b1f0].mUnk_c3c] != 0) {
         func_ov030_020d21e8();
     }
     func_ov030_020d1f18(mUnk_1b1f0);
@@ -581,8 +581,8 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
     }
 }
 
-static inline void LoadMemoImage(CSignMemoObject *view, Unk020bd320A *save, s32 slot, Vec2 pos) {
-    view->func_ov030_020d5038(save->mUnk_1f0c[slot], save->mUnk_5d0c[slot]);
+static inline void LoadMemoImage(CSignMemoObject *view, SaveBlock *save, s32 slot, Vec2 pos) {
+    view->func_ov030_020d5038(save->mDrawnLinePoints[slot], save->mDrawnLineLengths[slot]);
 }
 
 void CSignMemoListState::func_ov030_020d21e8() {

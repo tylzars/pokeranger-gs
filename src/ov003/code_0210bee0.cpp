@@ -89,7 +89,7 @@ CSkyPlayer::CSkyPlayer()
     if (mUnk_2ac > mUnk_2b0) {
         mUnk_2ac = mUnk_2b0;
     }
-    mUnk_2b4 = gSaveData.GetSaveValue_inline()->mUnk_3e;
+    mUnk_2b4 = gSaveData.GetSaveValue_inline()->mSecondGauge;
     mUnk_2b8 = gSaveData.GetSecondGaugeMax();
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0xc00;

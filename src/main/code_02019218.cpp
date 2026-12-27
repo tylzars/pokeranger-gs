@@ -155,7 +155,7 @@ struct ObjFiles *MenuManager::LoadObjFilesAt(s32 screen, u32 slot, s32 cellId, s
     }
     menuScreen = &mScreens[screen];
     files = &menuScreen->mObjFiles[slot];
-    if (files->mCellFile.mUnk_14 != 0) {
+    if (files->mCellFile.mFileLoadState != 0) {
         return NULL;
     }
     if (mObjSlotStatuses[slot] == MENU_OBJ_SLOT_LOADED) {
@@ -199,10 +199,10 @@ BOOL MenuManager::AdvanceSlotObjLoads() {
             s32 spec;
             s32 paletteSize;
 
-            if (AdvanceSlotObjLoads_inline(files->mCharFile.mUnk_14) &&
-                AdvanceSlotObjLoads_inline(files->mPaletteFile.mUnk_14) &&
-                AdvanceSlotObjLoads_inline(files->mCellFile.mUnk_14) &&
-                AdvanceSlotObjLoads_inline(files->mAnimFile.mUnk_14)) {
+            if (AdvanceSlotObjLoads_inline(files->mCharFile.mFileLoadState) &&
+                AdvanceSlotObjLoads_inline(files->mPaletteFile.mFileLoadState) &&
+                AdvanceSlotObjLoads_inline(files->mCellFile.mFileLoadState) &&
+                AdvanceSlotObjLoads_inline(files->mAnimFile.mFileLoadState)) {
                 mObjSlotStatuses[i] = MENU_OBJ_SLOT_LOADED;
                 if (mObjReloadFlags[i] == 1) {
                     DC_FlushRange(files->mCharFile.GetRawData(), files->mCharFile.GetDataSize());
@@ -429,7 +429,7 @@ void CMenu::StartLoad(s32 fileId) {
 
     if (loader->mIsAsync == 0) {
         loader->Load(this, fileId, NULL, 0);
-        struct UnkU32x2 *header = (struct UnkU32x2 *) mFile.mUnk_0c;
+        struct UnkU32x2 *header = (struct UnkU32x2 *) mFile.mData;
         if (header->mUnk_00 != MENU_TAG_TADM) {
             struct UnkU32x2 *chunk;
             u32 i;
@@ -469,9 +469,9 @@ BOOL CMenu::AdvanceLoad() {
 
     switch (mLoadState) {
         case MENU_FILE_WAIT:
-            isLoaded = mFile.mUnk_14 == 5;
+            isLoaded = mFile.mFileLoadState == 5;
             if (isLoaded != 0) {
-                header = (struct MenuChunk *) mFile.mUnk_0c;
+                header = (struct MenuChunk *) mFile.mData;
                 mChunk = header;
                 magic = header->mTag;
                 mChunkTag = magic;

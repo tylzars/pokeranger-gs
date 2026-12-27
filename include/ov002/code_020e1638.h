@@ -17,7 +17,7 @@ public:
     /* 08 */ s32 mWaitFrames;
     /* 0c */ struct ActorData *mActorData;
     /* 10 */ CFieldActor *mPokemonActor;
-    /* 14 */ struct UnkStruct_020f6224 mActorDataLoader;
+    /* 14 */ struct ActorDataAsyncLoad mActorDataLoader;
 // Stream played after the message about the Pokemon, and the parameter of that message.
     /* 58 */ s32 mStreamIndex;
     /* 5c */ s32 mPokemonFileId;

@@ -154,7 +154,7 @@ void CFieldStationedActorDataManage::LoadStationedData(s32 tableIndex) {
     ActorData *data;
     s32 v6;
 
-    mUnk_38 = NULL;
+    mShadowData = NULL;
     if (tableIndex < 0) {
         return;
     }
@@ -167,7 +167,7 @@ void CFieldStationedActorDataManage::LoadStationedData(s32 tableIndex) {
         data = FindOrLoadData(gStationedFileTables[tableIndex][i].mX, -1, gStationedFileTables[tableIndex][i].mY, 0, 0,
                               0, 0, 0, 0);
         if (gStationedFileTables[tableIndex][i].mX == 0x18dc) {
-            mUnk_38 = data;
+            mShadowData = data;
         }
     }
 }

@@ -217,30 +217,30 @@ static inline s32 func_ov003_02113568_inline(s32 a0) {
 }
 
 s32 CSkyUpperFreeFlight::func_ov003_02113568() {
-    if (!func_ov003_02113568_inline(mUnk_580[1].mCharFile.mUnk_14)) {
+    if (!func_ov003_02113568_inline(mUnk_580[1].mCharFile.mFileLoadState)) {
         return 0;
     }
-    if (!func_ov003_02113568_inline(mUnk_580[1].mScreenFile.mUnk_14)) {
+    if (!func_ov003_02113568_inline(mUnk_580[1].mScreenFile.mFileLoadState)) {
         return 0;
     }
-    if (!func_ov003_02113568_inline(mUnk_580[1].mPaletteFile.mUnk_14)) {
+    if (!func_ov003_02113568_inline(mUnk_580[1].mPaletteFile.mFileLoadState)) {
         return 0;
     }
-    if (!func_ov003_02113568_inline(mUnk_580[0].mScreenFile.mUnk_14)) {
+    if (!func_ov003_02113568_inline(mUnk_580[0].mScreenFile.mFileLoadState)) {
         return 0;
     }
 
     for (u32 i = 0; i < 3; i++) {
-        if (!func_ov003_02113568_inline(mUnk_0c[i].mCharFile.mUnk_14)) {
+        if (!func_ov003_02113568_inline(mUnk_0c[i].mCharFile.mFileLoadState)) {
             return 0;
         }
-        if (!func_ov003_02113568_inline(mUnk_0c[i].mPaletteFile.mUnk_14)) {
+        if (!func_ov003_02113568_inline(mUnk_0c[i].mPaletteFile.mFileLoadState)) {
             return 0;
         }
-        if (!func_ov003_02113568_inline(mUnk_0c[i].mCellFile.mUnk_14)) {
+        if (!func_ov003_02113568_inline(mUnk_0c[i].mCellFile.mFileLoadState)) {
             return 0;
         }
-        if (!func_ov003_02113568_inline(mUnk_0c[i].mAnimFile.mUnk_14)) {
+        if (!func_ov003_02113568_inline(mUnk_0c[i].mAnimFile.mFileLoadState)) {
             return 0;
         }
     }

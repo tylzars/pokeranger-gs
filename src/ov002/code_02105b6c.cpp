@@ -36,13 +36,13 @@ u8 data_ov002_0212463c[6] = "Leave";
 
 extern u8 data_ov002_0212463c[];
 
-s32 UnkStruct_02105a74::func_ov002_02105b6c() {
+s32 FieldMapScript::func_ov002_02105b6c() {
     s32 v1;
 
-    v1 = mUnk_00.mUnk_14 == 5;
+    v1 = mScript.mFileLoadState == 5;
     if (v1 == 0) {
         return 1;
     }
-    mUnk_18.Init(mUnk_3c, 0x40);
-    return mUnk_18.RunNamedFunction((mUnk_00.GetScriptBlock()), data_ov002_0212463c, 0);
+    mRunner.Init(mStack, 0x40);
+    return mRunner.RunNamedFunction((mScript.GetScriptBlock()), data_ov002_0212463c, 0);
 }

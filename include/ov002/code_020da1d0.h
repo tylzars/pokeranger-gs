@@ -14,7 +14,7 @@ struct Unk01ff8050B;
 
 class CFieldContextP : public CFieldContext {
 public:
-    virtual void *func_v14(s32 a1);
+    virtual void *GetState(s32 a1);
 };
 
 class CFieldEventActorManage : public CActorManage {

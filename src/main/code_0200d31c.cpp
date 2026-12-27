@@ -68,8 +68,8 @@ CNCLRFile::CNCLRFile() : mPaletteData(NULL) {}
 CNCLRFile::~CNCLRFile() {}
 
 s32 CNCLRFile::OnLoad() {
-    DC_StoreRange(mUnk_0c, mUnk_04);
-    if (((CNCLRFile *) mUnk_0c)->UnpackPaletteData(&mPaletteData) != 0) {
+    DC_StoreRange(mData, mDataSize);
+    if (((CNCLRFile *) mData)->UnpackPaletteData(&mPaletteData) != 0) {
         return 1;
     }
     mPaletteData = NULL;

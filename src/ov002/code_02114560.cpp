@@ -128,7 +128,7 @@
 
 CCommuWaitingRoomContext::~CCommuWaitingRoomContext() {}
 
-void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
+void CCommuWaitingRoomContext::InitField(Unk0203f4a8 *a1) {
     CSkyEnvEffectManage *v1;
     s32 v2;
     s32 v3;
@@ -138,32 +138,32 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     struct CActorDataManage *v7;
     struct CommuPlayer *v8;
 
-    mUnk_128 = 0;
+    mPlayer = 0;
     mUnk_2434 = gCommuFieldUpper;
-    mUnk_1f38 = &data_ov002_0212c590;
-    mUnk_1f3c = &data_ov002_021298fc;
-    mUnk_1f40 = &data_ov002_0212c838;
+    mWildPokemonManage = &data_ov002_0212c590;
+    mTargetObjectManage = &data_ov002_021298fc;
+    mCommuPlayerManage = &data_ov002_0212c838;
     mUnk_237c = &data_ov002_0212c968;
-    mUnk_1f44 = &data_ov002_02129960;
+    mNpcManage = &data_ov002_02129960;
     if (mUnk_5698 != 0) {
         delete mUnk_5698;
         mUnk_5698 = 0;
     }
     mUnk_5698 = 0;
-    struct Unk020d4140B b18 = {4, 4, 0, 0, 0, 0, 8, 2, 2, 8, 4, 0};
+    struct FieldManageCapacities b18 = {4, 4, 0, 0, 0, 0, 8, 2, 2, 8, 4, 0};
     gFieldStationedActorDataManage.LoadStationedData(1);
-    mUnk_2184 = new CCommuFieldPlayerGauge();
-    mUnk_2184->Init(2, &gFieldStationedActorDataManage, 0);
-    mUnk_2184->StartLoad();
-    mUnk_2184->SetState(PLAYER_GAUGE_STATE_SHOWN);
-    mUnk_2184->SetButtonMask(0);
-    mUnk_1f30 = a1->mUnk_54;
-    mUnk_1f34 = a1->mUnk_50;
-    func_ov002_020d4ae8(&b18);
+    mPlayerGauge = new CCommuFieldPlayerGauge();
+    mPlayerGauge->Init(2, &gFieldStationedActorDataManage, 0);
+    mPlayerGauge->StartLoad();
+    mPlayerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
+    mPlayerGauge->SetButtonMask(0);
+    mMapId = a1->mUnk_54;
+    mMapScreenFileId = a1->mUnk_50;
+    InitManagers(&b18);
     gHeaps.GetHeap(2)->SetGroupId(1);
     data_ov002_0212c838.func_v3(4);
     mUnk_237c->func_v3(1);
-    v6 = &mUnk_1dfc;
+    v6 = &mPlayerDataManage;
     mUnk_57ac = v6->FindOrLoadData(0x6a1, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     mUnk_57b0 = v6->FindOrLoadData(0x6ac, 0x53, 0x2c, 0, 0, 0, 0, 0, 0);
     v1 = (CSkyEnvEffectManage *) &data_ov002_0212c838;
@@ -172,7 +172,7 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
         mUnk_56b8[v3].Init(1);
         mUnk_5798[v3] = 0;
     }
-    v7 = &mUnk_1e6c;
+    v7 = &mMapActorDataManage;
     *v6 = *v7;
     for (v3 = 0; v3 < 4; v3++) {
         v1->AddActor(0, 1);
@@ -188,12 +188,12 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     if (mUnk_2434 != 0) {
         v4 = gHeaps.mCurrentIndex;
         gHeaps.SetCurrent(1);
-        v5 = func_v11(-1);
+        v5 = GetPlayer(-1);
         mUnk_2434->ReloadMapScreen();
         mUnk_2434->ScrollMapTo(v5->GetPosition()->mX >> 0xc, v5->GetPosition()->mY >> 0xc);
         gHeaps.SetCurrent(v4);
     }
-    mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
+    mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     mUnk_57a8 = 1;
     mUnk_57c8 = 0;
     for (v3 = 0; v3 < 4; v3++) {
@@ -205,14 +205,14 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
 
 typedef s32 (*FN)(...);
 
-void CCommuWaitingRoomContext::func_v3() {
+void CCommuWaitingRoomContext::ReleaseField() {
     data_ov002_0212c838.ReleaseActors();
     mUnk_237c->ReleaseActors();
-    func_ov002_020d4f3c();
-    mUnk_128 = 0;
+    ReleaseManagers();
+    mPlayer = 0;
 }
 
-void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
+void CCommuWaitingRoomContext::UpdateField(s32 a1, CCommuDataManager *param_2) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -246,7 +246,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
                     (v9 = gCommuData.mPlayerCommands[v5].mCommand,
                      (v10 = (mUnk_57b5 & (1 << v5)) != 0, !v10 && v9 == 0x12))) {
                     if (v6->mEnabled == 0) {
-                        v11 = func_v13(v5)->mUnk_04[0];
+                        v11 = GetCompanions(v5)->mFollowers[0];
                         v11->SetPosition(v6->GetPosition());
                     }
                     v6->Enable();
@@ -259,10 +259,10 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
         }
     }
     func_ov002_021157f8();
-    if ((mUnk_1f24 & 1) != 0) {
+    if ((mUpdateFlags & 1) != 0) {
         data_ov002_021298b0.func_ov002_020ec92c(this);
     }
-    if ((mUnk_1f24 & 2) != 0) {
+    if ((mUpdateFlags & 2) != 0) {
         CCommuPlayerManage *m = &data_ov002_0212c838;
         m->func_v9(a1, param_2);
         for (v13 = 0; v13 < 4; v13 = (v13 + 1) & 0xff) {
@@ -275,18 +275,18 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
         if (v15) {
             v15->Update();
         }
-        func_ov002_020d5920(a1);
+        UpdateFieldVisuals(a1);
     }
-    v17 = func_v21(-1);
-    v16 = mUnk_2184;
+    v17 = GetPlayerGaugeMax(-1);
+    v16 = mPlayerGauge;
     v16->func_ov002_020d4140_inline(v17);
-    v18 = mUnk_2184;
-    v18->SetGaugeValue(func_v22(-1), TRUE);
+    v18 = mPlayerGauge;
+    v18->SetGaugeValue(GetGauge(-1), TRUE);
     func_v42(param_2, v3);
     param_2->ClearReceivedFlags();
 }
 
-void CCommuWaitingRoomContext::func_v5() {
+void CCommuWaitingRoomContext::DrawField() {
     u32 v1;
     CCommuFieldUpper *v3;
 
@@ -297,7 +297,7 @@ void CCommuWaitingRoomContext::func_v5() {
             func_v39(v1)->func_v3();
         }
     }
-    func_ov002_020d5b44();
+    AddFieldDrawables();
     v3 = mUnk_2434;
     if (v3) {
         v3->Draw();
@@ -305,7 +305,7 @@ void CCommuWaitingRoomContext::func_v5() {
     mUnk_237c->func_v3();
 }
 
-void CCommuWaitingRoomContext::func_v17() {
+void CCommuWaitingRoomContext::UpdateFieldBeforeVBlank() {
     s32 v2;
     CActorDataManage *v1;
 
@@ -324,7 +324,7 @@ void CCommuWaitingRoomContext::func_v17() {
 }
 
 void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
-    CFieldPlayer *v1 = func_v11(-1);
+    CFieldPlayer *v1 = GetPlayer(-1);
     struct CommuPlayerState *v2 = &gCommuData.mPlayers[a2].mPlayerState;
     u8 v4;
 
@@ -354,7 +354,7 @@ void CCommuWaitingRoomContext::func_v42(CCommuDataManager *a1, s32 a2) {
     a1->SavePlayerPosition(a2);
 }
 
-void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
+void CCommuWaitingRoomContext::SetupMap(Unk0203f4a8 *param_1) {
     Unk0203f4a8 *a1 = param_1;
     CCommuDataManager *v1;
     void *v2;
@@ -366,13 +366,13 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
     CCommuFieldUpper *v9;
 
     gEnvEffectManage.LoadMapEffects(a1);
-    mUnk_1f30 = a1->mUnk_54;
-    mUnk_1f34 = a1->mUnk_50;
-    func_ov002_020d6408(a1, 0, 1);
+    mMapId = a1->mUnk_54;
+    mMapScreenFileId = a1->mUnk_50;
+    LoadMapContents(a1, 0, 1);
     v1 = a1->mUnk_7c;
     v1->mAreaMap.GetArea(a1->mUnk_54);
-    v2 = mUnk_1f74.FindLayer(MAP_LAYER_START_POINT);
-    u8 y = mUnk_1f30;
+    v2 = mPlacementData.FindLayer(MAP_LAYER_START_POINT);
+    u8 y = mMapId;
     v4 = &gCommuData.mPlayers[v1->GetAid()].mPlayerState;
     v4->mAreaAndIcons = (v4->mAreaAndIcons & 0xf0) | (y & 0xf);
     if (v2 != 0) {
@@ -408,7 +408,7 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     CCommuDataManager *v1;
     s32 v2;
     CFieldPlayer *v3;
-    UnkStruct_020ea1a0 *v4;
+    FieldCompanionManage *v4;
     CFieldPartyManage *v5;
     CFieldPokemon *v6;
     s32 v7;
@@ -418,11 +418,11 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
         return;
     }
     v2 = v1->GetAid();
-    v3 = func_v11(a1);
+    v3 = GetPlayer(a1);
     func_v41(a1)->mUnk_148 = 0;
-    ((func_v13(a1)))->func_ov002_020ea354();
-    v4 = func_v13(a1);
-    v4->func_ov002_020ea29c(v3, func_v41(a1));
+    ((GetCompanions(a1)))->ReleaseStates();
+    v4 = GetCompanions(a1);
+    v4->Init(v3, func_v41(a1));
     v5 = func_v39(a1);
     v5->func_v3(1);
     if (a2 < 0) {
@@ -430,9 +430,9 @@ void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {
     }
     v6 = v5->AddActor(0, 1);
     if (v6) {
-        func_v13(a1)->func_ov002_020ea39c(v6);
-        func_v13(a1)->func_ov002_020ea380(v6);
-        v6->mUnk_860_1 = 1;
+        GetCompanions(a1)->AddFollower(v6);
+        GetCompanions(a1)->SetPartner(v6);
+        v6->mIsPartyMember = 1;
     }
     if (!v6) {
         return;
@@ -455,7 +455,7 @@ struct ActorData *CCommuWaitingRoomContext::func_ov002_02115308(s32 a1, s32 a2, 
     mUnk_57b5 = mUnk_57b5 | (1 << a1);
     mUnk_57b8[a1] = v2->mActorNumber + 0x6b7;
     v4 = 5;
-    if (a1 == func_v19()) {
+    if (a1 == GetOwnAid()) {
         v3 |= 0x18;
         v4 = 0xc;
     }
@@ -485,7 +485,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
 
     b = 3;
     c = 5;
-    if (a1 == func_v19()) {
+    if (a1 == GetOwnAid()) {
         b |= 0x18;
         c = 12;
     }
@@ -526,15 +526,15 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     q->Enable();
     q->func_ov002_0210b9f4();
     if (a1 == g->GetAid()) {
-        mUnk_128 = q;
-        q->mUnk_7c0 = &mUnk_b0;
+        mPlayer = q;
+        q->mUnk_7c0 = &mCamera;
     } else {
         q->func_ov002_0210b994(a1);
         q->func_ov002_0210b9d0();
     }
 
     struct ActorData *e = mUnk_5798[a1];
-    CFieldPokemon *f = func_v13(a1)->mUnk_04[0];
+    CFieldPokemon *f = GetCompanions(a1)->mFollowers[0];
 
     f->SetData(e, 0);
     f->Enable();
@@ -545,19 +545,18 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     struct PokeParam *h = gPokeParamTable.GetEntry(d);
 
     f->func_ov002_020f9d0c(h->mBodyX, h->mBodyY, h->mBodyWidth, h->mBodyHeight);
-    f->mUnk_838 = h;
+    f->mPokeParam = h;
     f->mHeightMotion.mBaseHeight = h->mBaseHeight << 12;
     f->func_ov002_020e71a8_inline((h->mShadowScale << 12) / 64);
-    f->mUnk_85c = d;
+    f->mPokemonId = d;
     mUnk_57b4 |= 1 << a1;
     mUnk_57b5 &= ~(1 << a1);
 
-    CFieldCompanionState *w = (CFieldCompanionState *) f->mUnk_804;
+    CFieldCompanionState *w = (CFieldCompanionState *) f->mState;
 
     ((CFieldPartnerPokemonState *) w)
-        ->func_ov002_020d8cf8_inline((((u32) h->mBodyWidth >> 1) + 1) << 12, (((u32) h->mBodyHeight >> 1) + 1) << 12);
-    w->func_ov002_020d8cf8_inline2(-((((u32) h->mBodyWidth >> 1) + 10) << 12),
-                                   -((((u32) h->mBodyHeight >> 1) + 5) << 12));
+        ->LoadParty_inline((((u32) h->mBodyWidth >> 1) + 1) << 12, (((u32) h->mBodyHeight >> 1) + 1) << 12);
+    w->LoadParty_inline2(-((((u32) h->mBodyWidth >> 1) + 10) << 12), -((((u32) h->mBodyHeight >> 1) + 5) << 12));
     ((CFieldPartnerPokemonState *) w)->mUnk_140 = (u32) h->mCollisionRadius >> 1 << 12;
     return 1;
 }

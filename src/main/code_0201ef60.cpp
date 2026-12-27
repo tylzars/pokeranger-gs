@@ -21,19 +21,19 @@ void MessageBanner::UpdateDefaultKind() {
     s32 holdFrames;
 
     if (mIsLoaded == FALSE) {
-        areCharsLoaded = mObjFiles[2].mCharFile.mUnk_14 == 5;
+        areCharsLoaded = mObjFiles[2].mCharFile.mFileLoadState == 5;
         if (areCharsLoaded == 0) {
             return;
         }
-        isPaletteLoaded = mObjFiles[2].mPaletteFile.mUnk_14 == 5;
+        isPaletteLoaded = mObjFiles[2].mPaletteFile.mFileLoadState == 5;
         if (isPaletteLoaded == 0) {
             return;
         }
-        isCellLoaded = mObjFiles[2].mCellFile.mUnk_14 == 5;
+        isCellLoaded = mObjFiles[2].mCellFile.mFileLoadState == 5;
         if (isCellLoaded == 0) {
             return;
         }
-        isAnimLoaded = mObjFiles[2].mAnimFile.mUnk_14 == 5;
+        isAnimLoaded = mObjFiles[2].mAnimFile.mFileLoadState == 5;
         if (isAnimLoaded == 0) {
             return;
         }

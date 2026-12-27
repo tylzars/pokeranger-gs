@@ -74,16 +74,16 @@ void CFieldChargeState::Enter(CFieldContext *param_1) {
 
     d = &gMessageWindow;
     mUnk_0c = 0;
-    a1->mUnk_1f64 = 0xcbaff;
-    v1 = (CFieldPokemon *) a1->mUnk_1f1c;
+    a1->mActiveFlags = 0xcbaff;
+    v1 = (CFieldPokemon *) a1->mNextStateArg;
     mUnk_64 = v1;
     v1->func_ov002_020f7764(0x7fca, -1);
     v2 = mUnk_64;
-    v3 = v2 ? v2->mUnk_838->mFieldMoveLevel : 1;
+    v3 = v2 ? v2->mPokeParam->mFieldMoveLevel : 1;
     mUnk_08 = v3;
-    d->SetMessageParam(0, ((CFieldPokemon *) a1->mUnk_1f1c)->mUnk_838->mBrowserNumber);
-    v4 = a1->func_v22(-1);
-    v5 = a1->func_v21(-1);
+    d->SetMessageParam(0, ((CFieldPokemon *) a1->mNextStateArg)->mPokeParam->mBrowserNumber);
+    v4 = a1->GetGauge(-1);
+    v5 = a1->GetPlayerGaugeMax(-1);
     v6 = 1;
     if (v4 >= v5) {
         d->StartMessage(0x100010e, 0x18, 0, v6, 0, 1, 1, 0);
@@ -93,11 +93,11 @@ void CFieldChargeState::Enter(CFieldContext *param_1) {
         v7 = 1;
     }
     mUnk_04 = v7;
-    gSaveData.SetSceneArg(0, (s16) mUnk_64->mUnk_85c);
+    gSaveData.SetSceneArg(0, (s16) mUnk_64->mPokemonId);
     gSaveData.SetSceneArg(1, 0);
-    a1->mUnk_1f48->mUnk_18 = 1;
-    a1->mUnk_1f48->func_ov002_021068a8(3, 0, 1, 0);
-    v9 = a1->mUnk_2184;
+    a1->mUpper->mUsesFade = TRUE;
+    a1->mUpper->ChangeScreen(3, 0, 1, 0);
+    v9 = a1->mPlayerGauge;
     if (v9->mState != PLAYER_GAUGE_STATE_SMALL) {
         return;
     }
@@ -112,16 +112,16 @@ void CFieldChargeState::Leave(CFieldContext *param_1) {
 
     if (mUnk_64 && mUnk_0c != 0) {
         ActorData *v3 = mUnk_64->mData;
-        param_1->func_v13(-1)->func_ov002_020ea54c(mUnk_64);
+        param_1->GetCompanions(-1)->RemoveFollower(mUnk_64);
         gSaveData.RemovePartyPokemon(mUnk_64->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5(mUnk_64);
-        param_1->mUnk_1e34.DeleteData(v3);
+        param_1->mPartyDataManage.DeleteData(v3);
     }
     mUnk_64 = 0;
     gFieldEventActorManage.RemoveAllActors();
-    param_1->mUnk_1ea4.DeleteAllData();
-    param_1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
+    param_1->mStateDataManage.DeleteAllData();
+    param_1->mUpper->ChangeScreen(1, 0, 1, 0);
 }
 
 CFieldChargeState data_ov002_02129050;
@@ -135,7 +135,7 @@ static inline BOOL func_ov002_020e3c00_inline2(CFieldActor *a) {
 }
 
 static inline BOOL func_ov002_020e3c00_inline3(CFieldContext *a) {
-    return a->mUnk_b0.mUnk_34 == 0;
+    return a->mCamera.mMoveFrameCount == 0;
 }
 
 void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
@@ -167,7 +167,8 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             break;
         case 2:
             func_ov002_020f6224(&mUnk_14);
-            if (mUnk_14.func_ov002_020f6258(&a1->mUnk_1ea4, mUnk_64->mData->mFileId, 0x38, 5, 0, 0, 0, 0, 0, 0) != 0) {
+            if (mUnk_14.func_ov002_020f6258(&a1->mStateDataManage, mUnk_64->mData->mFileId, 0x38, 5, 0, 0, 0, 0, 0,
+                                            0) != 0) {
                 mUnk_04 = 3;
             }
             break;
@@ -175,7 +176,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             if (mUnk_14.func_ov002_020f62f8() == 0) {
                 return;
             }
-            mUnk_58 = mUnk_14.mUnk_24;
+            mUnk_58 = mUnk_14.mData;
             mUnk_04 = 4;
             break;
         case 4:
@@ -186,15 +187,15 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_5c->func_v5(1, 0);
             mUnk_5c->SetFacingAngle(0x6000);
             mUnk_5c->SetFacingMode(1, 0);
-            if (a1->mUnk_22b8 == 1) {
+            if (a1->mMapKind == 1) {
                 mUnk_5c->mUnk_5e0.Disable();
             } else {
                 func_ov002_020e3c00_inline(mUnk_5c, mUnk_64->mUnk_7cc);
                 mUnk_5c->func_ov002_020e71a8_inline(mUnk_64->mUnk_7c4);
             }
-            a1->mUnk_b0.mUnk_14 = 0;
-            a1->mUnk_b0.mUnk_34 = 0;
-            a1->mUnk_b0.func_ov002_020d3800(*mUnk_5c->GetPosition(), 30);
+            a1->mCamera.mTargetActor = 0;
+            a1->mCamera.mMoveFrameCount = 0;
+            a1->mCamera.MoveTo(*mUnk_5c->GetPosition(), 30);
             mUnk_04 = 5;
             break;
         case 5:
@@ -220,17 +221,17 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
                 }
             }
             mUnk_5c->func_v5(16, 0);
-            mUnk_10 = a1->func_v22(-1) + GetGaugeRecovery(mUnk_08);
-            a1->mUnk_2184->SetGaugeValueWithEffect(mUnk_08, mUnk_10);
+            mUnk_10 = a1->GetGauge(-1) + GetGaugeRecovery(mUnk_08);
+            a1->mPlayerGauge->SetGaugeValueWithEffect(mUnk_08, mUnk_10);
             gSoundManager.StartSeqArc(27);
             mUnk_04 = 8;
             break;
         case 8:
-            if (a1->mUnk_2184->IsValueEffectPlaying() != 0) {
+            if (a1->mPlayerGauge->IsValueEffectPlaying() != 0) {
                 return;
             }
             p->StartMessage(0x100010e, 0x19, 0, 1, 0, 1, 1, 0);
-            a1->func_v26((u8) (mUnk_10 > 0xff ? 0xff : mUnk_10), -1);
+            a1->SetGauge((u8) (mUnk_10 > 0xff ? 0xff : mUnk_10), -1);
             mUnk_64->Enable();
             mUnk_5c->Disable();
             mUnk_64->func_v5(1, 0);
@@ -238,15 +239,15 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_04 = 9;
             break;
         case 9:
-            a1->mUnk_b0.func_ov002_020d3800(*a1->func_v11(-1)->GetPosition(), 30);
+            a1->mCamera.MoveTo(*a1->GetPlayer(-1)->GetPosition(), 30);
             mUnk_04 = 10;
             break;
         case 10:
             if (!func_ov002_020e3c00_inline3(a1)) {
                 return;
             }
-            a1->mUnk_b0.mUnk_14 = a1->func_v11(-1);
-            a1->mUnk_b0.mUnk_34 = 0;
+            a1->mCamera.mTargetActor = a1->GetPlayer(-1);
+            a1->mCamera.mMoveFrameCount = 0;
             mUnk_04 = 11;
             break;
         case 11:
@@ -260,7 +261,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             }
             mUnk_5c->Disable();
             mUnk_64->Enable();
-            mUnk_64->func_v22(a1->mUnk_b0.mUnk_70);
+            mUnk_64->func_v22(a1->mCamera.mCenter);
             mUnk_04 = 12;
             break;
         case 12:
@@ -271,8 +272,8 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_04 = 13;
             break;
         case 13:
-            a1->mUnk_1f18 = 1;
-            a1->mUnk_1f1c = 0;
+            a1->mNextStateId = 1;
+            a1->mNextStateArg = 0;
             break;
     }
 }

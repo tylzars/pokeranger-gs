@@ -244,7 +244,7 @@ s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
 
     v2.mX = a1;
     v2.mY = a2;
-    WorldToScreen(&data_ov002_021260e0->mUnk_b0.mUnk_00.mPos, &v2, &v1);
+    WorldToScreen(&gFieldContext->mCamera.mCamera.mPos, &v2, &v1);
     mUnk_2de0.mUnk_10 = CheckEnabledButtonTouchAt(v1.mX >> 12, v1.mY >> 12, FALSE);
     switch (mUnk_2de0.mUnk_10) {
         case PLAYER_GAUGE_BUTTON_RIGHT:

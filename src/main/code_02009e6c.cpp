@@ -505,7 +505,7 @@ void BgFiles::UploadChars(s32 srcOffset, s32 destOffset, s32 size) {
     s32 isLoaded;
     s32 copySize;
 
-    if (mCharFile.mUnk_14 == 5) {
+    if (mCharFile.mFileLoadState == 5) {
         isLoaded = 1;
     } else {
         isLoaded = 0;
@@ -524,7 +524,7 @@ void BgFiles::UploadScreenMap(s32 srcOffset, s32 destOffset, s32 size) {
     s32 isLoaded;
     s32 copySize;
 
-    isLoaded = mScreenFile.mUnk_14 == 5;
+    isLoaded = mScreenFile.mFileLoadState == 5;
     copySize = size;
     if (isLoaded == 0) {
         return;
@@ -540,7 +540,7 @@ void BgFiles::UploadPalette(s32 srcOffset, s32 destOffset, s32 size) {
     s32 copySize;
     s32 bgNumber;
 
-    if (mPaletteFile.mUnk_14 == 5) {
+    if (mPaletteFile.mFileLoadState == 5) {
         isLoaded = 1;
     } else {
         isLoaded = 0;
@@ -577,7 +577,7 @@ void UploadBgFilesExtPalette(struct BgFilesView *files, s32 srcOffset, s32 size)
     s32 destOffset;
     s32 bgNumber;
 
-    if (files->mPaletteFile.mUnk_14 == 5) {
+    if (files->mPaletteFile.mFileLoadState == 5) {
         isLoaded = 1;
     } else {
         isLoaded = 0;

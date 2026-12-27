@@ -95,38 +95,38 @@ CFieldTargetClearState::CFieldTargetClearState()
 void CFieldTargetClearState::Enter(CFieldContext *context) {
     ResetWork();
     gPokemonSkillDataTables.LoadTargetClearSkillTable();
-    mSelectedPokemon = context->mUnk_1f20;
+    mSelectedPokemon = context->mTargetClearPokemon;
     mIsPokemonInfoRequested = FALSE;
-    context->mUnk_1df8 = this;
+    context->mEventListener = this;
     CreateLineActors();
-    context->mUnk_1f64 = 0x1cbeff;
+    context->mActiveFlags = 0x1cbeff;
 }
 
 void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
-    mLineHandle.func_ov002_020d3cf0();
-    mLineHandle.func_ov002_020d3d10();
+    mLineHandle.AddTouchable();
+    mLineHandle.UpdateActors();
     if (mState >= TARGET_CLEAR_STATE_WAIT_RELEASE) {
         if (mIsPokemonInfoRequested == TRUE) {
             if (mSelectedPokemon != NULL) {
-                gSaveData.SetSceneArg(0, (s16) mSelectedPokemon->mUnk_85c);
+                gSaveData.SetSceneArg(0, (s16) mSelectedPokemon->mPokemonId);
                 gSaveData.SetSceneArg(1, 0);
-                context->mUnk_1f48->mUnk_18 = 1;
-                context->mUnk_1f48->func_ov002_021068a8(3, 0, 1, 0);
+                context->mUpper->mUsesFade = TRUE;
+                context->mUpper->ChangeScreen(3, 0, 1, 0);
                 mIsPokemonInfoRequested = FALSE;
             }
         } else {
             if (mIsTargetInfoRequested == TRUE) {
                 if (mTargetObject != NULL && mIsTargetInfoShown == FALSE) {
                     gSaveData.SetSceneArg(0, (s16) mTargetObject->mUnk_870);
-                    context->mUnk_1f48->mUnk_18 = 1;
-                    context->mUnk_1f48->func_ov002_021068a8(2, 0, 1, 0);
+                    context->mUpper->mUsesFade = TRUE;
+                    context->mUpper->ChangeScreen(2, 0, 1, 0);
                     mIsTargetInfoShown = TRUE;
                 }
                 mIsTargetInfoRequested = FALSE;
             }
             if (mIsPartyButtonPending == TRUE) {
-                if (context->mUnk_1f48->mUnk_04 == 2 && context->mUnk_1f48->mUnk_10 == 0) {
-                    CFieldUpperTarget *targetScreen = (CFieldUpperTarget *) context->mUnk_1f48->mUnk_0c;
+                if (context->mUpper->mScreenKind == 2 && context->mUpper->mSwitchState == 0) {
+                    CFieldUpperTarget *targetScreen = (CFieldUpperTarget *) context->mUpper->mScreen;
                     for (s32 i = 0; i < mPokemonCount; i++) {
                         targetScreen->func_ov002_02109704(GetPartyIndex(mPokemon[i]), 1);
                     }
@@ -223,21 +223,21 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
             ReleaseEventActors(context);
             gEnvEffectManage.mCache.mUsedActorCount = 0;
             gEnvEffectManage.mCache.mActorManage.RemoveAllActors();
-            mLineHandle.func_ov002_020d3f64();
-            CFieldUpper *fieldUpper = context->mUnk_1f48;
-            switch (fieldUpper->mUnk_04) {
+            mLineHandle.ClearActors();
+            CFieldUpper *fieldUpper = context->mUpper;
+            switch (fieldUpper->mScreenKind) {
                 case 2:
                 case 3:
-                    fieldUpper->mUnk_18 = 1;
-                    context->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
+                    fieldUpper->mUsesFade = 1;
+                    context->mUpper->ChangeScreen(1, 0, 1, 0);
                     break;
                 default:
-                    fieldUpper->mUnk_1c = 1;
-                    fieldUpper->mUnk_14 = 0;
+                    fieldUpper->mIsReturnTimed = 1;
+                    fieldUpper->mReturnFrames = 0;
                     break;
             }
-            context->mUnk_1f18 = 1;
-            context->mUnk_1f1c = 0;
+            context->mNextStateId = 1;
+            context->mNextStateArg = 0;
             break;
         }
         case TARGET_CLEAR_STATE_NEXT_SELECT:
@@ -245,11 +245,11 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
                 CancelLine();
                 mState = TARGET_CLEAR_STATE_ASK_QUIT;
             } else if (IsSelectionAllowed() == TRUE) {
-                if (context->mUnk_1f20 != NULL) {
-                    mSelectedPokemon = context->mUnk_1f20;
+                if (context->mTargetClearPokemon != NULL) {
+                    mSelectedPokemon = context->mTargetClearPokemon;
                     if (mIsPokemonTouched != FALSE) {
                         if (IsPokemonGathered(mSelectedPokemon) == FALSE) {
-                            context->mUnk_1df8 = this;
+                            context->mEventListener = this;
                             func_ov002_020dbcd4_inline(mSelectedPokemon->GetPosition());
                             mSelectedPokemon->func_ov002_020f7764(0x7fca, -1);
                             gSoundManager.StartSeqArc(4);
@@ -266,7 +266,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
             }
             break;
         case TARGET_CLEAR_STATE_CLEAR_CAPTURE:
-            context->mUnk_1f20 = NULL;
+            context->mTargetClearPokemon = NULL;
             mState = TARGET_CLEAR_STATE_NEXT_SELECT;
             break;
     }
@@ -288,7 +288,7 @@ void CFieldTargetClearState::DrawState() {
     state = mState;
     if ((state == TARGET_CLEAR_STATE_WAIT_LINE || state == TARGET_CLEAR_STATE_WAIT_RELEASE) &&
         (selected = mSelectedPokemon) != NULL) {
-        mLineHandle.func_ov002_020d3c7c(selected->GetPosition());
+        mLineHandle.DrawFrom(selected->GetPosition());
     }
     step = mClearStep;
     if (step != TARGET_CLEAR_STEP_RUN_SCRIPT && step != TARGET_CLEAR_STEP_GROUP_RUN_SCRIPT) {
@@ -313,11 +313,11 @@ void CFieldTargetClearState::Leave(CFieldContext *context) {
     mUsesSingleScreenFade = FALSE;
     mUsesShadow = TRUE;
     ClearSelection();
-    context->mUnk_1f24 |= 3;
-    *&context->mUnk_1df8 = NULL;
+    context->mUpdateFlags |= 3;
+    *&context->mEventListener = NULL;
     mNoDragFrames = 0;
     mTargetObject = NULL;
-    mLineHandle.func_ov002_020d3f64();
+    mLineHandle.ClearActors();
     gEnvEffectManage.mCache.mUsedActorCount = 0;
     gEnvEffectManage.mCache.mActorManage.RemoveAllActors();
     gPokemonSkillDataTables.ReleaseExtraSkillTable();
@@ -390,7 +390,7 @@ void CFieldTargetClearState::StartTargetClear(s32 needsSeveral) {
         skillState->mUnk_14 = 0;
         pokemon = mPokemon[i];
         if (pokemon) {
-            skillState->mArrivalLimit = pokemon->mUnk_838->mUnk_55 / 0xa;
+            skillState->mArrivalLimit = pokemon->mPokeParam->mUnk_55 / 0xa;
         }
         i++;
         if (skillState->mArrivalLimit == 0) {
@@ -490,9 +490,9 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
                     if (mIsOthersSwitchPending == TRUE) {
                         if (mScriptFuncIndex > 2) {
                             SetOtherActorsEnabled(TRUE);
-                            context->mUnk_1f64 = 0x1cbeff;
+                            context->mActiveFlags = 0x1cbeff;
                         } else {
-                            context->mUnk_1f64 = 0x3230;
+                            context->mActiveFlags = 0x3230;
                             SetOtherActorsEnabled(FALSE);
                         }
                         mIsOthersSwitchPending = FALSE;
@@ -503,7 +503,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
                         mFadeLevel = 31;
                         if (mIsOthersSwitchPending == TRUE) {
                             SetOtherActorsEnabled(TRUE);
-                            context->mUnk_1f64 = 0x1cbeff;
+                            context->mActiveFlags = 0x1cbeff;
                             mIsOthersSwitchPending = FALSE;
                         }
                     }
@@ -514,7 +514,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
                         mTargetObject->mSortOffsetY = mWork.mSavedSortOffsetY;
                     }
                     if (mIsOthersSwitchPending == TRUE) {
-                        context->mUnk_1f64 = 0x3230;
+                        context->mActiveFlags = 0x3230;
                         SetOtherActorsEnabled(FALSE);
                         mIsOthersSwitchPending = FALSE;
                     }
@@ -623,9 +623,9 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
                 if (mIsOthersSwitchPending == TRUE) {
                     if (mScriptFuncIndex > 2) {
                         SetOtherActorsEnabled(TRUE);
-                        context->mUnk_1f64 = 0x1cbeff;
+                        context->mActiveFlags = 0x1cbeff;
                     } else {
-                        context->mUnk_1f64 = 0x3230;
+                        context->mActiveFlags = 0x3230;
                         SetOtherActorsEnabled(FALSE);
                     }
                     mIsOthersSwitchPending = FALSE;
@@ -678,7 +678,7 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
         isDone = TRUE;
     } else if (!mEventActors[index]) {
         if (mActorDataLoader.func_ov002_020f62f8() == 1) {
-            data = mActorDataLoader.mUnk_24;
+            data = mActorDataLoader.mData;
             actor = (CFieldPokemon *) gFieldEventActorManage.AddActor((CActor *) isDone, 1);
             actor->SetData(data, NULL);
             actor->mUnk_08 = index | 0x40000000;
@@ -693,14 +693,15 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
             source = mPokemon[index];
             actor->SetPosition(source->GetPosition());
             actor->SetFacingAngle(mPokemon[index]->mFacingAngle);
-            actor->mHeightMotion.mBaseHeight = mPokemon[index]->mUnk_838->mBaseHeight << 0xc;
+            actor->mHeightMotion.mBaseHeight = mPokemon[index]->mPokeParam->mBaseHeight << 0xc;
             actor->Disable();
             mEventActors[index] = actor;
             mIsActorDataLoading = isDone;
             mEventActorCount = mEventActorCount + 1;
         } else if (mIsActorDataLoading == FALSE) {
-            mActorDataLoader.func_ov002_020f6258(&context->mUnk_1ea4, mPokemon[index]->mUnk_838->mActorNumber + 0x6b7,
-                                                 0x38, 0xc, 0, 0, 0, 0, 0, 0);
+            mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage,
+                                                 mPokemon[index]->mPokeParam->mActorNumber + 0x6b7, 0x38, 0xc, 0, 0, 0,
+                                                 0, 0, 0);
             mIsActorDataLoading = TRUE;
         }
     }
@@ -709,7 +710,7 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
 
 void CFieldTargetClearState::ReleaseEventActors(CFieldContext *context) {
     gFieldEventActorManage.RemoveAllActors();
-    context->mUnk_1ea4.DeleteAllData();
+    context->mStateDataManage.DeleteAllData();
 }
 
 void CFieldTargetClearState::func_v0(s32 event, void *source) {
@@ -737,7 +738,7 @@ void CFieldTargetClearState::func_v0(s32 event, void *source) {
             if (mPokemonCount > 0 && mTargetObject != source) {
                 return;
             }
-            pokemonRow = mSelectedPokemon->mUnk_838;
+            pokemonRow = mSelectedPokemon->mPokeParam;
             targetRow = ((CFieldTargetObject *) source)->mUnk_920;
             if (pokemonRow->mFieldMoveKind != targetRow->mFieldMoveKind) {
                 return;
@@ -754,7 +755,7 @@ void CFieldTargetClearState::func_v0(s32 event, void *source) {
                 mSelectedPokemon->func_ov002_020f7764(0x21f, -1);
                 mTargetObject->func_ov002_020f7764(0x7fca, -1);
                 mPokemon[mPokemonCount] = mSelectedPokemon;
-                mSkillIds[mPokemonCount] = mSelectedPokemon->mUnk_838->mFieldMoveSkillId;
+                mSkillIds[mPokemonCount] = mSelectedPokemon->mPokeParam->mFieldMoveSkillId;
                 mPokemonCount++;
                 mNeedsSeveralPokemon = TRUE;
                 mIsPokemonTouched = FALSE;
@@ -767,7 +768,7 @@ void CFieldTargetClearState::func_v0(s32 event, void *source) {
                 }
             } else if (mPokemonCount == 0) {
                 mPokemon[mPokemonCount] = mSelectedPokemon;
-                mSkillIds[mPokemonCount] = mSelectedPokemon->mUnk_838->mFieldMoveSkillId;
+                mSkillIds[mPokemonCount] = mSelectedPokemon->mPokeParam->mFieldMoveSkillId;
                 mPokemonCount++;
                 mNeedsSeveralPokemon = FALSE;
                 isGathered = TRUE;
@@ -827,7 +828,7 @@ BOOL CFieldTargetClearState::UpdateClearScript() {
     s32 fadedOut;
 
     isRunning = TRUE;
-    isLoaded = mScriptData.mUnk_14 == 5;
+    isLoaded = mScriptData.mFileLoadState == 5;
     if (isLoaded != 0) {
         if (mScriptRunner.ExecInstructions(0xfffff) == 2) {
             if (mScriptFuncIndex >= 4 && AreSkillsDone() == FALSE) {
@@ -906,11 +907,11 @@ void CFieldTargetClearState::RemoveGatheredPokemon(CFieldContext *context) {
         pokemon = mPokemon[i];
         if (pokemon) {
             data = pokemon->mData;
-            context->func_v13(-1)->func_ov002_020ea54c(pokemon);
+            context->GetCompanions(-1)->RemoveFollower(pokemon);
             gSaveData.RemovePartyPokemon(mPokemon[i]->mUnk_08);
             CActorManage *manager = &data_ov002_0212981c;
             manager->func_v5(mPokemon[i]);
-            context->mUnk_1e34.DeleteData(data);
+            context->mPartyDataManage.DeleteData(data);
         }
         i++;
     } while (i < mPokemonCount);
@@ -1154,7 +1155,7 @@ void CFieldTargetClearState::StartPokemonMove(s32 index, s32 unused) {
     }
 
     Vec2 goal;
-    if ((u8) (pokemon->mUnk_838->mUnk_55 % 10) != 0 && work->mSpots[spot].mHasSecondPos != FALSE) {
+    if ((u8) (pokemon->mPokeParam->mUnk_55 % 10) != 0 && work->mSpots[spot].mHasSecondPos != FALSE) {
         goal.mX = work->mSpots[spot].mSecondMovePos.mX;
         goal.mY = work->mSpots[spot].mSecondMovePos.mY;
     } else {
@@ -1163,7 +1164,7 @@ void CFieldTargetClearState::StartPokemonMove(s32 index, s32 unused) {
     }
     work->mIsFirstFacingPending = TRUE;
     work->mFirstFacingAngle = work->mSpotFacingAngles[spot];
-    pokemon->StartMoveBySpeed(&goal, pokemon->mUnk_838->mTargetClearSpeed);
+    pokemon->StartMoveBySpeed(&goal, pokemon->mPokeParam->mTargetClearSpeed);
     pokemon->func_v5(2, 0);
 }
 
@@ -1298,7 +1299,7 @@ void CFieldTargetClearState::UpdateSkillStates() {
             if (anim != 0 && eventActor->HasAnim(anim)) {
                 SetPokemonAnim(i, anim);
                 if (skillState->mStep == 1 && eventActor->mAnimPlayer.mLoops == FALSE) {
-                    skillState->mHoldTimer = pokemon->mUnk_838->mUnk_54;
+                    skillState->mHoldTimer = pokemon->mPokeParam->mUnk_54;
                 }
             } else {
                 isFinished = TRUE;
@@ -1439,7 +1440,7 @@ s32 CFieldTargetClearState::GetBrowserNumber(CFieldPokemon *pokemon) {
 
     number = 0;
     if (pokemon) {
-        number = pokemon->mUnk_838->mBrowserNumber;
+        number = pokemon->mPokeParam->mBrowserNumber;
     }
     return number;
 }
@@ -1776,8 +1777,8 @@ void CFieldTargetClearState::UpdateExitViewPos(CFieldContext *context) {
     if (mWork.mIsExiting != FALSE) {
         return;
     }
-    mWork.mExitViewPos.mX = context->mUnk_b0.mUnk_70.mX;
-    mWork.mExitViewPos.mY = context->mUnk_b0.mUnk_70.mY;
+    mWork.mExitViewPos.mX = context->mCamera.mCenter.mX;
+    mWork.mExitViewPos.mY = context->mCamera.mCenter.mY;
 }
 
 void CFieldTargetClearState::SpawnPointEffects() {

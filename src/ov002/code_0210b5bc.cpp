@@ -189,11 +189,11 @@ s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
         }
     }
     if (a0->CFieldPlayer::func_v34(a1, a2, a3, v4, a5, a6) != 0) {
-        v9 = (CCommuContext *) data_ov002_021260e0;
+        v9 = (CCommuContext *) gFieldContext;
         v10 = gCommuField->mUnk_10;
-        if (v10 == v9->func_v14(0x18)) {
-            v9->mUnk_1f18 = 1;
-            v9->mUnk_1f1c = 0;
+        if (v10 == v9->GetState(0x18)) {
+            v9->mNextStateId = 1;
+            v9->mNextStateArg = 0;
         }
         return 1;
     }

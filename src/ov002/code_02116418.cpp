@@ -829,39 +829,39 @@ CActor *func_ov002_021183fc(u32 a0) {
 }
 
 CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
-    CFieldContext *p = data_ov002_021260e0;
+    CFieldContext *p = gFieldContext;
     CActor *v = 0;
 
     switch (a0) {
         case -1:
-            v = p->func_v11(-1);
+            v = p->GetPlayer(-1);
             break;
         case -3:
-            v = p->func_v12(0);
+            v = p->GetPlayerActor(0);
             break;
         case -4:
-            v = p->func_v12(1);
+            v = p->GetPlayerActor(1);
             break;
         case -5:
-            v = p->func_v12(2);
+            v = p->GetPlayerActor(2);
             break;
         case -6:
-            v = p->func_v12(3);
+            v = p->GetPlayerActor(3);
             break;
         case -2:
-            v = p->mUnk_12c;
+            v = p->mPartnerPokemon;
             break;
         case -7:
-            v = p->func_v32(0);
+            v = p->GetPartnerPokemon(0);
             break;
         case -8:
-            v = p->func_v32(1);
+            v = p->GetPartnerPokemon(1);
             break;
         case -9:
-            v = p->func_v32(2);
+            v = p->GetPartnerPokemon(2);
             break;
         case -10:
-            v = p->func_v32(3);
+            v = p->GetPartnerPokemon(3);
             break;
         default:
             switch ((a0 >> 0x1c) & 0xf) {
@@ -869,18 +869,18 @@ CFieldActor *func_ov002_02118414(u32 a0, s32 a1) {
                     if (a1 != 0) {
                         v = data_ov002_0212981c.FindActor(a0);
                     }
-                    if (!v && p->mUnk_1f38 != 0) {
-                        v = p->mUnk_1f38->FindActor(a0);
+                    if (!v && p->mWildPokemonManage != 0) {
+                        v = p->mWildPokemonManage->FindActor(a0);
                     }
                     break;
                 case 2:
-                    if (p->mUnk_1f3c != 0) {
-                        v = p->mUnk_1f3c->FindActor(a0);
+                    if (p->mTargetObjectManage != 0) {
+                        v = p->mTargetObjectManage->FindActor(a0);
                     }
                     break;
                 case 3:
-                    if (p->mUnk_1f44 != 0) {
-                        v = p->mUnk_1f44->FindActor(a0);
+                    if (p->mNpcManage != 0) {
+                        v = p->mNpcManage->FindActor(a0);
                     }
                     break;
                 case 6:
@@ -1001,10 +1001,10 @@ s32 func_ov002_02118830(struct Vec2 *a0) {
     s32 v3;
     CFieldPlayer *v4;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     v2 = a0->mX << 0xc;
     v3 = a0->mY << 0xc;
-    v4 = v1->func_v11(-1);
+    v4 = v1->GetPlayer(-1);
     v4->SetPositionXY(v2, v3);
     return 0;
 }
@@ -1016,11 +1016,11 @@ s32 func_ov002_0211887c(struct UnkS32x3 *a0) {
     Mover *v5;
     Vec2 sp0;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     s32 v2 = a0->mUnk_08;
     v3 = a0->mUnk_00 << 0xc;
     v4 = a0->mUnk_04 << 0xc;
-    v5 = &v1->func_v11(-1)->mMover;
+    v5 = &v1->GetPlayer(-1)->mMover;
     sp0.mX = v3;
     sp0.mY = v4;
     v5->StartMoveByFrames(&sp0, v2);
@@ -1032,9 +1032,9 @@ s32 func_ov002_021188d4(s32 *a0) {
     s32 v2;
     CFieldPlayer *v3;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     v2 = *a0;
-    v3 = v1->func_v11(-1);
+    v3 = v1->GetPlayer(-1);
     v3->func_v5(v2, 1);
     return 0;
 }
@@ -1043,8 +1043,8 @@ s32 func_ov002_02118914(void) {
     CFieldContext *v1;
     CFieldPlayer *v2;
 
-    v1 = data_ov002_021260e0;
-    v2 = v1->func_v11(-1);
+    v1 = gFieldContext;
+    v2 = v1->GetPlayer(-1);
     return v2->GetPosition()->mX >> 0xc;
 }
 
@@ -1052,8 +1052,8 @@ s32 func_ov002_0211894c(void) {
     CFieldContext *v1;
     CFieldPlayer *v2;
 
-    v1 = data_ov002_021260e0;
-    v2 = v1->func_v11(-1);
+    v1 = gFieldContext;
+    v2 = v1->GetPlayer(-1);
     return v2->GetPosition()->mY >> 0xc;
 }
 

@@ -63,7 +63,7 @@ s32 CFieldTargetObjectMagmaFloor::func_ov002_020f39b0(CFieldContext *a1) {
     s32 v3;
     s32 v5;
 
-    v1 = a1->func_v11(-1);
+    v1 = a1->GetPlayer(-1);
     if (v1->mUnk_7f4 == 3) {
         return 0;
     }

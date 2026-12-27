@@ -9,7 +9,7 @@
 
 class CFieldContext;
 
-struct Unk020d4140B;
+struct FieldManageCapacities;
 struct Unk01ff8050B;
 struct Unk02001fa4;
 struct Unk0200bb78;
@@ -69,7 +69,7 @@ struct Unkov026_020e6290 {
     /* 4 */ s32 (*mUnk_04)(...);
 };
 
-class CFieldPartyManage *func_ov002_020d4ccc(void);
-class CFieldPartyNpcManage *func_ov002_020d4cd8(void);
+class CFieldPartyManage *GetPartyManage(void);
+class CFieldPartyNpcManage *GetPartyNpcManage(void);
 
 void func_0200befc(void *a0);

@@ -72,12 +72,12 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
         return 1;
     }
     v5 = 0xffefcfff;
-    a1->mUnk_1f64 = v5;
+    a1->mActiveFlags = v5;
     v3 = &gMessageWindow;
-    v2 = a1->func_v11(v5 >> 0x15);
-    a1->mUnk_b0.mUnk_14 = a1->func_v11(-1);
+    v2 = a1->GetPlayer(v5 >> 0x15);
+    a1->mCamera.mTargetActor = a1->GetPlayer(-1);
     v4 = &gCommuData.mIsStartRequested;
-    a1->mUnk_b0.mUnk_34 = 0;
+    a1->mCamera.mMoveFrameCount = 0;
     if (!*v4) {
         if (mPlayerControl) {
             mPlayerControl->func_v9(a1);
@@ -117,7 +117,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115d40(CFieldContext *a1, CCommuDataMan
 
     v1 = a2->GetAid();
     v2 = &gMessageWindow;
-    (a1->func_v11(-1))->func_ov002_021005e0();
+    (a1->GetPlayer(-1))->func_ov002_021005e0();
     v3 = func_ov002_0211635c((CCommuContext *) a1);
     if (mUnk_9c != a2->GetConnectedMask() || v3 == 0) {
         gCommuData.mIsStartRequested = 0;
@@ -147,7 +147,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115e64(CFieldContext *a1, CCommuDataMan
         return 1;
     }
     v1 = a2->GetAid();
-    (a1->func_v11(-1))->func_ov002_021005e0();
+    (a1->GetPlayer(-1))->func_ov002_021005e0();
     v2 = gCommuData.mIsPlayerReady;
     if (*v2) {
         gCommuData.mStartMemberMask = a2->GetConnectedMask();
@@ -179,7 +179,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115f34(void *a1, CCommuDataManager *a2)
 }
 
 s32 CCommuWaitingRoomState::func_ov002_02115fa8(CFieldContext *a1) {
-    (a1->func_v11(-1))->func_ov002_021005e0();
+    (a1->GetPlayer(-1))->func_ov002_021005e0();
     if (gMessageWindow.IsMessageActive() != 0) {
         return 0;
     }
@@ -204,8 +204,8 @@ s32 CCommuWaitingRoomState::func_ov002_02115ffc(CFieldContext *a1, CCommuDataMan
             goto l1;
         }
         v2 = mUnk_94;
-        if (a1->mUnk_1f2c < 0) {
-            a1->mUnk_1f2c = v2;
+        if (a1->mNextSceneId < 0) {
+            a1->mNextSceneId = v2;
         }
         return 1;
     }
@@ -230,8 +230,8 @@ s32 CCommuWaitingRoomState::func_ov002_021160d8(CFieldContext *a1, CCommuDataMan
         SetPowerManageMode(POWER_MANAGE_SLEEP);
     }
     v2 = mUnk_94;
-    if (a1->mUnk_1f2c < 0) {
-        a1->mUnk_1f2c = v2;
+    if (a1->mNextSceneId < 0) {
+        a1->mNextSceneId = v2;
     }
     return 1;
 }

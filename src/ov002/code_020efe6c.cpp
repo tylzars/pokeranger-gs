@@ -59,11 +59,11 @@ void CFieldTargetObjectThunderBar::func_ov002_020eff08(CFieldContext *a1, class 
     s32 v5;
     s32 v6;
 
-    s32 v1 = a1->mUnk_21bc;
+    s32 v1 = a1->mFramesPerUpdate;
     v2 = 0;
     if (a2 != 0) {
-        v3 = a1->func_v18();
-        if (a1->func_v19() != 0) {
+        v3 = a1->GetPacketCounter();
+        if (a1->GetOwnAid() != 0) {
             v3 += v1 * 0x2;
         }
         v4 = v3 % 0x78;
@@ -98,7 +98,7 @@ s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
     s32 v17;
     MtxFx33 sp30;
 
-    v1 = a1->func_v11(-1);
+    v1 = a1->GetPlayer(-1);
     if (v1->mUnk_7f4 == 3) {
         return 0;
     }

@@ -364,7 +364,7 @@ void LoadFontFile(struct TextFont *entry, s32 fileId) {
     wasAsync = loader->mIsAsync;
     gBinaryFileLoadManage->SetAsync(FALSE, "TextFont.cpp", 0x31, __FUNCTION__);
     loader->Load(&entry->mFile, entry->mFileId, NULL, 0);
-    InitFontUtf8(&entry->mFont, entry->mFile.mUnk_0c);
+    InitFontUtf8(&entry->mFont, entry->mFile.mData);
     gBinaryFileLoadManage->SetAsync(wasAsync, "TextFont.cpp", 0x3f, __FUNCTION__);
 }
 
@@ -389,8 +389,8 @@ void PaletteFiles::UploadRowByFileId(s32 isObj, s32 screen, s32 row, s32 fileId)
     index = 0;
     file = mFiles;
     do {
-        isLoaded = file->mUnk_14 == 5;
-        if (isLoaded != 0 && fileId == file->mUnk_10) {
+        isLoaded = file->mFileLoadState == 5;
+        if (isLoaded != 0 && fileId == file->mFileId) {
             UploadFileRow(index, isObj, screen, row);
             return;
         }
@@ -409,7 +409,7 @@ void PaletteFiles::UploadFileRow(s32 index, s32 isObj, s32 screen, s32 row) {
     NNSG2dPaletteData *palette;
 
     file = &mFiles[index];
-    isLoaded = file->mUnk_14 == 5;
+    isLoaded = file->mFileLoadState == 5;
     if (isLoaded == 0) {
         return;
     }

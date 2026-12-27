@@ -115,7 +115,7 @@ void CCommuWaitingRoom::InitGraphics() {
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     v1 = gCommuDataManager;
-    v1->SetPlayerName(v1->GetAid(), gSaveData.GetSaveValue_inline()->mUnk_04);
+    v1->SetPlayerName(v1->GetAid(), gSaveData.GetSaveValue_inline()->mPlayerName);
     gCommuData.mClearTimeLeft = -1;
 }
 
@@ -132,13 +132,13 @@ void CCommuWaitingRoom::ReleaseResource() {
     }
     v2 = mUnk_14;
     if (v2) {
-        v2->func_v3();
+        v2->ReleaseField();
         mUnk_14 = 0;
     }
     NopRandom();
     gSoundManager.StopSeq(0x14);
     gMessageWindow.ReleaseMessageWindow();
-    func_ov002_020d3fac();
+    DeleteFieldContext();
     gGameSystem.mFlags.mUpdatesInput = 1;
     for (v4 = 0; v4 < 4; v4++) {
         GetPlayerState(v4)->mAngle = 0x4000;
@@ -147,12 +147,12 @@ void CCommuWaitingRoom::ReleaseResource() {
 
 void CCommuWaitingRoom::LoadResource() {
     CFieldContext *b = new CCommuWaitingRoomContext;
-    b->func_ov002_020d3f9c();
+    b->SetFieldContext();
     mUnk_20 = gCommuDataManager;
     gCommuData.mUnk_1199 = 1;
-    mUnk_14 = data_ov002_021260e0;
+    mUnk_14 = gFieldContext;
     mUnk_10 = (CFieldState *) &data_ov002_0212cf00;
-    mUnk_14->mUnk_1f14 = 26;
+    mUnk_14->mStateId = 26;
     Unk02113de0 a;
     MIi_CpuClearFast(0, &a, sizeof(a));
     a.mUnk_7c = mUnk_20;
@@ -192,7 +192,7 @@ void CCommuWaitingRoom::LoadResource() {
     InitData(&a, TRUE);
     gSoundManager.LoadSeqGroupTwin(0x4a);
     gSoundManager.StartSeq(0x49, 0);
-    mUnk_1c = mUnk_14->func_v11(-1);
+    mUnk_1c = mUnk_14->GetPlayer(-1);
     gScreenFaders.StartFadeIn(0, 30, 1);
     gScreenFaders.StartFadeIn(1, 30, 1);
     DisableScreenFaders();
@@ -208,11 +208,11 @@ BOOL CCommuWaitingRoom::func_v11() {
 s32 CCommuWaitingRoom::func_v2() {
     EnableScreenFaders();
     gMessageWindow.Update();
-    func_ov002_020d337c(mUnk_14, mUnk_20);
+    UpdateContext(mUnk_14, mUnk_20);
 }
 
 void CCommuWaitingRoom::func_v3() {
-    func_ov002_020d3660();
+    DrawFieldGraphics();
     gMessageWindow.Draw();
 }
 

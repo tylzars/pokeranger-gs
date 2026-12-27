@@ -46,9 +46,9 @@ void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, CCommuDataManag
     u32 v11;
     u32 v12;
 
-    v2 = p1->mUnk_21bc;
-    v3 = p1->func_v11(-1);
-    if (v3->mUnk_83c != 0 || v3->mUnk_840 == 0) {
+    v2 = p1->mFramesPerUpdate;
+    v3 = p1->GetPlayer(-1);
+    if (v3->mRideKind != 0 || v3->mUnk_840 == 0) {
         v4 = v3->GetPosition();
         v5 = mUnk_838.mUnk_08.mUnk_00;
         v6 = v4->mX;
@@ -73,9 +73,9 @@ void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, CCommuDataManag
             v12 = mUnk_85c;
             if (v11 > v12) {
                 func_v34(-1);
-                p1->func_ov002_020d8568("sFallCrumbledFloor", 0, 0);
-                p1->mUnk_1f18 = 7;
-                p1->mUnk_1f1c = 0;
+                p1->SetScriptFunction("sFallCrumbledFloor", 0, 0);
+                p1->mNextStateId = 7;
+                p1->mNextStateArg = 0;
                 mAnimSpeed = 0x1000;
                 return;
             }

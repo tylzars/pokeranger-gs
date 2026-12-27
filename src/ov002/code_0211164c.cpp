@@ -79,7 +79,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
     s32 v4;
     s32 v5;
 
-    a1->func_v11(-1);
+    a1->GetPlayer(-1);
     v1 = gCommuDataManager;
     v5 = v1->GetAid();
     v3 = ((CCommuContext *) a1)->mUnk_2390;
@@ -121,18 +121,18 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
                     }
                 }
                 struct CapturePlayerEntry *e = &d->mPlayers[v5];
-                e->mGaugeValue = a1->func_v22(-1);
-                e->mGaugeMax = a1->func_v21(-1);
-                e->mSecondGaugeValue = a1->func_v23(-1);
-                e->mSecondGaugeMax = a1->func_v24(-1);
+                e->mGaugeValue = a1->GetGauge(-1);
+                e->mGaugeMax = a1->GetPlayerGaugeMax(-1);
+                e->mSecondGaugeValue = a1->GetSecondGauge(-1);
+                e->mSecondGaugeMax = a1->GetPlayerSecondGaugeMax(-1);
                 struct CaptureSetup *g = &d->mSetup;
-                g->mUnk_02 = a1->func_v20();
+                g->mUnk_02 = a1->GetCaptureBgIndex();
                 g->mSeqKind = ((CCommuContext *) a1)->func_v37();
-                ((CCommuPlayer *) a1->func_v11(-1))->func_ov002_02100678();
+                ((CCommuPlayer *) a1->GetPlayer(-1))->func_ov002_02100678();
                 break;
             }
-            if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = SCENE_ID_COMMU_CAPTURE;
+            if (a1->mNextSceneId < 0) {
+                a1->mNextSceneId = SCENE_ID_COMMU_CAPTURE;
             }
             mUnk_10 = 5;
             break;
@@ -140,8 +140,8 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
             if (v1->GetPlayerMode(v5) != 2) {
                 break;
             }
-            if (a1->mUnk_1f2c < 0) {
-                a1->mUnk_1f2c = SCENE_ID_COMMU_CAPTURE;
+            if (a1->mNextSceneId < 0) {
+                a1->mNextSceneId = SCENE_ID_COMMU_CAPTURE;
             }
             mUnk_10 = 5;
             break;
@@ -156,10 +156,10 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
 }
 
 void CCommuFieldToCaptureState::Leave(CFieldContext *a1) {
-    a1->mUnk_1f68 = 0xffff;
-    a1->mUnk_1f6a = 0;
-    a1->mUnk_1f6c = 0;
-    a1->mUnk_1f6e = 0;
+    a1->mJumpMapId = 0xffff;
+    a1->mJumpStartPoint = 0;
+    a1->mJumpX = 0;
+    a1->mJumpY = 0;
 }
 
 void CCommuFieldToCaptureState::func_ov002_02111950() {

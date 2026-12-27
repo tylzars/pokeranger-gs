@@ -149,26 +149,26 @@ s32 CSkyMenuState::func_ov003_02108580() {
     s32 b;
     s32 c;
 
-    if (!func_ov003_02108580_inline(mUnk_300.mCharFile.mUnk_14)) {
+    if (!func_ov003_02108580_inline(mUnk_300.mCharFile.mFileLoadState)) {
         return 0;
     }
-    if (!func_ov003_02108580_inline(mUnk_300.mScreenFile.mUnk_14)) {
+    if (!func_ov003_02108580_inline(mUnk_300.mScreenFile.mFileLoadState)) {
         return 0;
     }
-    if (!func_ov003_02108580_inline(mUnk_300.mPaletteFile.mUnk_14)) {
+    if (!func_ov003_02108580_inline(mUnk_300.mPaletteFile.mFileLoadState)) {
         return 0;
     }
     for (s32 i = 0; i < 2; i++) {
-        if (!func_ov003_02108580_inline(mUnk_100[i].mCharFile.mUnk_14)) {
+        if (!func_ov003_02108580_inline(mUnk_100[i].mCharFile.mFileLoadState)) {
             return 0;
         }
-        if (!func_ov003_02108580_inline(mUnk_100[i].mPaletteFile.mUnk_14)) {
+        if (!func_ov003_02108580_inline(mUnk_100[i].mPaletteFile.mFileLoadState)) {
             return 0;
         }
-        if (!func_ov003_02108580_inline(mUnk_100[i].mCellFile.mUnk_14)) {
+        if (!func_ov003_02108580_inline(mUnk_100[i].mCellFile.mFileLoadState)) {
             return 0;
         }
-        if (!func_ov003_02108580_inline(mUnk_100[i].mAnimFile.mUnk_14)) {
+        if (!func_ov003_02108580_inline(mUnk_100[i].mAnimFile.mFileLoadState)) {
             return 0;
         }
     }

@@ -52,26 +52,26 @@
 #include "main/code_02023108.h"
 
 CFieldPlayerGauge::CFieldPlayerGauge() {
-    mUnk_2dcc.mUnk_04 = this;
-    mUnk_2dcc.mUnk_0c = 0x9000;
-    mUnk_2de0.mUnk_04 = this;
+    mTouchable.mUnk_04 = this;
+    mTouchable.mUnk_0c = 0x9000;
+    mButtonable.mUnk_04 = this;
 }
 
 void CFieldPlayerGauge::UpdateGauge(s32 a1) {
     CPlayerGauge::UpdateGauge(a1);
-    data_ov002_021298b0.func_ov002_020ec880(&mUnk_2dcc, 1);
-    data_ov002_021298dc.func_ov002_020eccf0(&mUnk_2de0, 1);
+    data_ov002_021298b0.func_ov002_020ec880(&mTouchable, 1);
+    data_ov002_021298dc.func_ov002_020eccf0(&mButtonable, 1);
 }
 
 static inline BOOL func_ov002_021051b4_inline(CFieldContext *a1) {
     BOOL b = TRUE;
-    if (a1->mUnk_1f14 != 1 || a1->mUnk_1f18 != 0) {
+    if (a1->mStateId != 1 || a1->mNextStateId != 0) {
         b = FALSE;
-    } else if (a1->func_v11(-1)->mUnk_83c < 0) {
-        if (a1->func_v11(-1)->mUnk_7f4 != 0 && a1->func_v11(-1)->mUnk_7f4 != 1) {
+    } else if (a1->GetPlayer(-1)->mRideKind < 0) {
+        if (a1->GetPlayer(-1)->mUnk_7f4 != 0 && a1->GetPlayer(-1)->mUnk_7f4 != 1) {
             b = FALSE;
         }
-    } else if (a1->func_v11(-1)->mUnk_870 != 0) {
+    } else if (a1->GetPlayer(-1)->mUnk_870 != 0) {
         b = FALSE;
     }
     return b;
@@ -83,9 +83,9 @@ s32 CFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
 
     v2.mX = a1;
     v2.mY = a2;
-    WorldToScreen(&data_ov002_021260e0->mUnk_b0.mUnk_00.mPos, &v2, &v1);
-    mUnk_2de0.mUnk_10 = CheckEnabledButtonTouchAt(v1.mX >> 12, v1.mY >> 12, FALSE);
-    switch (mUnk_2de0.mUnk_10) {
+    WorldToScreen(&gFieldContext->mCamera.mCamera.mPos, &v2, &v1);
+    mButtonable.mUnk_10 = CheckEnabledButtonTouchAt(v1.mX >> 12, v1.mY >> 12, FALSE);
+    switch (mButtonable.mUnk_10) {
         case PLAYER_GAUGE_BUTTON_LEFT:
             return 1;
         case PLAYER_GAUGE_BUTTON_RIGHT:
@@ -96,17 +96,17 @@ s32 CFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
 
 s32 CFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (func_ov002_021051b4_inline(a1)) {
-        PressButton(mUnk_2de0.mUnk_10);
-        switch (mUnk_2de0.mUnk_10) {
+        PressButton(mButtonable.mUnk_10);
+        switch (mButtonable.mUnk_10) {
             case PLAYER_GAUGE_BUTTON_LEFT:
                 if (mButtonVariant == 0) {
-                    a1->mUnk_2334.mUnk_00_3 = 1;
+                    a1->mTouchFlags.mStartsSign = 1;
                 } else {
-                    a1->mUnk_2334.mUnk_00_2 = 1;
+                    a1->mTouchFlags.mStartsGetoff = 1;
                 }
                 break;
             case PLAYER_GAUGE_BUTTON_RIGHT:
-                a1->mUnk_2334.mUnk_00_1 = 1;
+                a1->mTouchFlags.mStartsMenu = 1;
                 break;
         }
     }
@@ -131,15 +131,15 @@ u16 CFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
     if (mState == PLAYER_GAUGE_STATE_SHOWN && func_ov002_021051b4_inline(a1)) {
         if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 && (a2 & 0x100)) {
             PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
-            a1->mUnk_2334.mUnk_00_1 = 1;
+            a1->mTouchFlags.mStartsMenu = 1;
             return 0x100;
         }
         if (IsButtonEnabled(1) != 0 && (a2 & 0x200)) {
             PressButton(PLAYER_GAUGE_BUTTON_LEFT);
             if (mButtonVariant == 0) {
-                a1->mUnk_2334.mUnk_00_3 = 1;
+                a1->mTouchFlags.mStartsSign = 1;
             } else {
-                a1->mUnk_2334.mUnk_00_2 = 1;
+                a1->mTouchFlags.mStartsGetoff = 1;
             }
             return 0x200;
         }

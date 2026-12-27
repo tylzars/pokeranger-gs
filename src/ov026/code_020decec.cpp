@@ -273,9 +273,9 @@ void CMultiPlayQuestExperience::func_ov026_020df464() {
 
     v1 = (&gSaveData);
     v2 = &gMultiPlayLevelTable;
-    Unk020bd320A *b = v1->GetSaveValue_inline();
-    v3 = b->mUnk_1af4 ^ b->mUnk_1dbc;
-    v4 = b->mUnk_1af8 ^ b->mUnk_1db8;
+    SaveBlock *b = v1->GetSaveValue_inline();
+    v3 = b->mMultiPlayLevelPoints ^ b->mMultiPlayLevelPointsKey;
+    v4 = b->mMultiPlayLevel ^ b->mMultiPlayLevelKey;
     v5 = v2->GetLevelPointsNeeded(v4);
     if (v3 >= v5) {
         v3 = v5 > 0 ? v5 - 1 : 0;

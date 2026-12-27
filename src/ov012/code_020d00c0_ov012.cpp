@@ -154,7 +154,7 @@ void CSubMap002Scene::LoadResource() {
     mUnk_14.InitLabelTextBox(0, 12, 0, 0x1000115, -1, -1);
     mUnk_14.InitLabelTextBox(0, 13, 1, 0x1000115, -1, -1);
     s32 v8[7] = {4, 5, 6, 8, 7, 9, 10};
-    u16 v9 = gSaveData.GetSaveValue_inline()->mUnk_2c;
+    u16 v9 = gSaveData.GetSaveValue_inline()->mMapId;
     s32 v10 = gFieldMapDataManage.GetRow(v9)->mUnk_1c;
     s32 v16 = gFieldMapDataManage.GetRow(v9)->mUnk_1a;
     if (v10 >= 21 && v10 <= 27) {

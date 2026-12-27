@@ -487,7 +487,8 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d8c58(s32 a1) {
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d90ec() {
-    mUnk_248c = gSaveData.GetSaveValue_inline()->mUnk_1af0 ^ gSaveData.GetSaveValue_inline()->mUnk_1dc0;
+    mUnk_248c =
+        gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey;
     mUnk_2490 = gSaveData.GetMultiPartnerFirstLevel(mUnk_23c8);
     mUnk_2494 = gSaveData.GetMultiPartnerSecondLevel(mUnk_23c8);
     mUnk_2498 = gSaveData.GetMultiPartnerThirdLevel(mUnk_23c8);
@@ -507,7 +508,7 @@ void CMultiPlayLevelUpScene::func_ov026_020d915c() {
     MenuManager *v11;
     MenuManager *v12;
 
-    v1 = gSaveData.GetSaveValue_inline()->mUnk_1af0 ^ gSaveData.GetSaveValue_inline()->mUnk_1dc0;
+    v1 = gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey;
     mUnk_246c->func_ov026_020d0e24(v1, 1);
     v2 = v1 - mUnk_248c;
     mUnk_2470->func_ov026_020d0e24(v2, 1);
@@ -906,7 +907,8 @@ s32 CMultiPlayLevelUpScene::func_ov026_020d9d1c() {
 }
 
 s32 CMultiPlayLevelUpScene::func_ov026_020d9dc4() {
-    return mUnk_248c != (gSaveData.GetSaveValue_inline()->mUnk_1af0 ^ gSaveData.GetSaveValue_inline()->mUnk_1dc0);
+    return mUnk_248c !=
+           (gSaveData.GetSaveValue_inline()->mMultiPlayPoints ^ gSaveData.GetSaveValue_inline()->mMultiPlayPointsKey);
 }
 
 void CMultiPlayLevelUpScene::func_ov026_020d9e00() {

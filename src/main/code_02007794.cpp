@@ -494,7 +494,7 @@ BOOL MessagePrinter::InsertPlayerName() {
     mText++;
     mText++;
     mReturnText = mText;
-    mText = (u8 *) GetSaveValue_inline7()->mUnk_04;
+    mText = (u8 *) GetSaveValue_inline7()->mPlayerName;
     mIsInserting = TRUE;
     return FALSE;
 }

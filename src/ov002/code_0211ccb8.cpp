@@ -86,13 +86,13 @@ s32 func_ov002_0211ccb8(struct Unkov002_0211ccb8 *a0) {
     CFieldContext *v1;
     const char *v2;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     v2 = a0->mUnk_00;
     if (v1 != 0) {
-        v1->func_ov002_020d8568(v2, 1, 0);
-        v1->mUnk_1f18 = 7;
-        v1->mUnk_1f1c = 0;
-        v1->mUnk_21b4 = a0->mUnk_04;
+        v1->SetScriptFunction(v2, 1, 0);
+        v1->mNextStateId = 7;
+        v1->mNextStateArg = 0;
+        v1->mScriptArg = a0->mUnk_04;
     }
     return 0;
 }
@@ -101,13 +101,13 @@ s32 func_ov002_0211cd10(struct Unkov002_0211ccb8 *a0) {
     CFieldContext *v1;
     const char *v2;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     v2 = a0->mUnk_00;
     if (v1 != 0) {
-        v1->func_ov002_020d8568(v2, 0, 0);
-        v1->mUnk_1f18 = 7;
-        v1->mUnk_1f1c = 0;
-        v1->mUnk_21b4 = a0->mUnk_04;
+        v1->SetScriptFunction(v2, 0, 0);
+        v1->mNextStateId = 7;
+        v1->mNextStateArg = 0;
+        v1->mScriptArg = a0->mUnk_04;
     }
     return 0;
 }
@@ -115,8 +115,8 @@ s32 func_ov002_0211cd10(struct Unkov002_0211ccb8 *a0) {
 s32 func_ov002_0211cd68(void) {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
-    return v1 != 0 ? v1->mUnk_21b4 : 0;
+    v1 = gFieldContext;
+    return v1 != 0 ? v1->mScriptArg : 0;
 }
 
 s32 func_ov002_0211cd88(struct Vec2 *a0) {
@@ -126,14 +126,14 @@ s32 func_ov002_0211cd88(struct Vec2 *a0) {
 
     v1 = a0->mX;
     v2 = a0->mY;
-    v3 = data_ov002_021260e0;
+    v3 = gFieldContext;
     if (v3) {
-        v3->mUnk_1f68 = v1;
-        v3->mUnk_1f6a = v2;
-        v3->mUnk_1f6c = 0;
-        v3->mUnk_1f6e = 0;
-        v3->mUnk_1f18 = 4;
-        v3->mUnk_1f1c = 0;
+        v3->mJumpMapId = v1;
+        v3->mJumpStartPoint = v2;
+        v3->mJumpX = 0;
+        v3->mJumpY = 0;
+        v3->mNextStateId = 4;
+        v3->mNextStateArg = 0;
     }
     return 0;
 }
@@ -148,16 +148,16 @@ s32 func_ov002_0211cdd4(struct UnkS32x3 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     v3 = a0->mUnk_08;
-    v4 = data_ov002_021260e0;
+    v4 = gFieldContext;
     if (v4) {
-        v5 = v4->func_v11(-1)->mFacingAngle;
-        v4->mUnk_1f68 = v1;
-        v4->mUnk_1f6a = -1;
-        v4->mUnk_1f6c = v2;
-        v4->mUnk_1f6e = v3;
-        v4->mUnk_1f70 = v5;
-        v4->mUnk_1f18 = 4;
-        v4->mUnk_1f1c = 0;
+        v5 = v4->GetPlayer(-1)->mFacingAngle;
+        v4->mJumpMapId = v1;
+        v4->mJumpStartPoint = -1;
+        v4->mJumpX = v2;
+        v4->mJumpY = v3;
+        v4->mJumpFacingAngle = v5;
+        v4->mNextStateId = 4;
+        v4->mNextStateArg = 0;
     }
     return 0;
 }
@@ -167,18 +167,18 @@ s32 func_ov002_0211ce44(void) {
     s32 v3;
     s32 v4;
 
-    CFieldContext *v1 = data_ov002_021260e0;
+    CFieldContext *v1 = gFieldContext;
     if (v1) {
-        v2 = v1->func_v11(-1)->mFacingAngle;
-        v3 = v1->func_ov002_020d8b70();
-        v4 = v1->func_ov002_020d8b50();
-        v1->mUnk_1f68 = v1->mUnk_1f30;
-        v1->mUnk_1f6a = -1;
-        v1->mUnk_1f6c = v4;
-        v1->mUnk_1f6e = v3;
-        v1->mUnk_1f70 = v2;
-        v1->mUnk_1f18 = 4;
-        v1->mUnk_1f1c = 0x28;
+        v2 = v1->GetPlayer(-1)->mFacingAngle;
+        v3 = v1->GetReturnPointY();
+        v4 = v1->GetReturnPointX();
+        v1->mJumpMapId = v1->mMapId;
+        v1->mJumpStartPoint = -1;
+        v1->mJumpX = v4;
+        v1->mJumpY = v3;
+        v1->mJumpFacingAngle = v2;
+        v1->mNextStateId = 4;
+        v1->mNextStateArg = 0x28;
     }
     return 0;
 }
@@ -192,9 +192,9 @@ s32 func_ov002_0211cec8(s32 *a0) {
     v1 = a0[0];
     v2 = a0[1];
     v3 = a0[2];
-    v4 = data_ov002_021260e0;
+    v4 = gFieldContext;
     if (v4 != 0) {
-        v4->func_ov002_020d8794(v1, v2, v3, 0);
+        v4->SetRide0JumpPoint(v1, v2, v3, 0);
     }
     return 0;
 }
@@ -208,9 +208,9 @@ s32 func_ov002_0211cef8(s32 *a0) {
     v1 = a0[0];
     v2 = a0[1];
     v3 = a0[2];
-    v4 = data_ov002_021260e0;
+    v4 = gFieldContext;
     if (v4 != 0) {
-        v4->func_ov002_020d8794(v1, v2, v3, 1);
+        v4->SetRide0JumpPoint(v1, v2, v3, 1);
     }
     return 0;
 }
@@ -218,9 +218,9 @@ s32 func_ov002_0211cef8(s32 *a0) {
 s32 func_ov002_0211cf28(void) {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     if (v1 != 0) {
-        v1->func_ov002_020d87d4();
+        v1->ClearRide0JumpPoints();
     }
     return 0;
 }
@@ -232,9 +232,9 @@ s32 func_ov002_0211cf4c(s32 *a0) {
 
     v1 = a0[0];
     v2 = a0[1];
-    v3 = data_ov002_021260e0;
+    v3 = gFieldContext;
     if (v3 != 0) {
-        v3->func_ov002_020d8b24(v1, v2);
+        v3->SetReturnPoint(v1, v2);
     }
     return 0;
 }
@@ -242,9 +242,9 @@ s32 func_ov002_0211cf4c(s32 *a0) {
 s32 func_ov002_0211cf74(void) {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     if (v1 != 0) {
-        v1->func_ov002_020d8b24(-1, -1);
+        v1->SetReturnPoint(-1, -1);
     }
     return 0;
 }
@@ -258,9 +258,9 @@ s32 func_ov002_0211cfa0(s32 *a0) {
     v1 = a0[0];
     v2 = a0[1];
     v3 = a0[2];
-    v4 = data_ov002_021260e0;
+    v4 = gFieldContext;
     if (v4 != 0) {
-        v4->func_ov002_020d8830(v1, v2, v3, 0);
+        v4->SetRide2JumpPoint(v1, v2, v3, 0);
     }
     return 0;
 }
@@ -274,9 +274,9 @@ s32 func_ov002_0211cfd0(s32 *a0) {
     v1 = a0[0];
     v2 = a0[1];
     v3 = a0[2];
-    v4 = data_ov002_021260e0;
+    v4 = gFieldContext;
     if (v4 != 0) {
-        v4->func_ov002_020d8830(v1, v2, v3, 1);
+        v4->SetRide2JumpPoint(v1, v2, v3, 1);
     }
     return 0;
 }
@@ -284,9 +284,9 @@ s32 func_ov002_0211cfd0(s32 *a0) {
 s32 func_ov002_0211d000(void) {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     if (v1 != 0) {
-        v1->func_ov002_020d8870();
+        v1->ClearRide2JumpPoints();
     }
     return 0;
 }
@@ -294,10 +294,10 @@ s32 func_ov002_0211d000(void) {
 s32 func_ov002_0211d024(s32 *a0) {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     if (v1 != 0) {
-        v1->mUnk_1f18 = a0[0];
-        v1->mUnk_1f1c = 0;
+        v1->mNextStateId = a0[0];
+        v1->mNextStateArg = 0;
     }
     return 0;
 }
@@ -306,11 +306,11 @@ s32 func_ov002_0211d054(s32 *a0) {
     CFieldContext *v1;
     s32 v2;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     if (v1) {
         v2 = *a0;
-        if (v1->mUnk_1f2c < 0) {
-            v1->mUnk_1f2c = v2;
+        if (v1->mNextSceneId < 0) {
+            v1->mNextSceneId = v2;
         }
     }
     return 0;
@@ -318,12 +318,12 @@ s32 func_ov002_0211d054(s32 *a0) {
 
 s32 func_ov002_0211d084(struct Vec2 *a0) {
     s32 state = a0->mY;
-    Unk020bd320A *slot = gSaveData.GetSaveValue_inline();
-    u8 bit = slot->mUnk_00_0;
+    SaveBlock *slot = gSaveData.GetSaveValue_inline();
+    u8 bit = slot->mPlayerSex;
     s32 id = a0->mX;
     s32 value = state + bit * 2;
     if (state == 0) {
-        slot->mUnk_30 = 0;
+        slot->mRideScore = 0;
     }
     state = value;
     data_020bd508.mUnk_00 = id;
@@ -331,10 +331,10 @@ s32 func_ov002_0211d084(struct Vec2 *a0) {
     data_020bd508.mUnk_04 = 0x80;
     data_020bd508.mUnk_08 = 0x60;
     data_020bd508.mUnk_0c = 1;
-    CFieldContext *ctx = data_ov002_021260e0;
+    CFieldContext *ctx = gFieldContext;
     if (ctx) {
-        ctx->mUnk_1f18 = 0xf;
-        ctx->mUnk_1f1c = 0;
+        ctx->mNextStateId = 0xf;
+        ctx->mNextStateArg = 0;
     }
     return 0;
 }
@@ -342,11 +342,11 @@ s32 func_ov002_0211d084(struct Vec2 *a0) {
 s32 func_ov002_0211d118(s32 *a0) {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
+    v1 = gFieldContext;
     data_020bd504.mUnk_00 = *a0;
     if (v1) {
-        if (v1->mUnk_1f2c < 0) {
-            v1->mUnk_1f2c = SCENE_ID_WATER;
+        if (v1->mNextSceneId < 0) {
+            v1->mNextSceneId = SCENE_ID_WATER;
         }
     }
     return 0;
@@ -419,24 +419,24 @@ s32 func_ov002_0211d270(struct Vec2 *a0) {
     s32 v1;
 
     v1 = a0->mY;
-    gSaveData.GetSaveValue_inline()->mUnk_1dfc = a0->mX;
-    gSaveData.GetSaveValue_inline()->mUnk_1e00 = v1;
+    gSaveData.GetSaveValue_inline()->mPushAngle = a0->mX;
+    gSaveData.GetSaveValue_inline()->mPushSpeed = v1;
     return 0;
 }
 
 s32 func_ov002_0211d2b0(void) {
-    gSaveData.GetSaveValue_inline()->mUnk_1dfc = 0;
-    gSaveData.GetSaveValue_inline()->mUnk_1e00 = 0;
+    gSaveData.GetSaveValue_inline()->mPushAngle = 0;
+    gSaveData.GetSaveValue_inline()->mPushSpeed = 0;
     return 0;
 }
 
 s32 func_ov002_0211d2e8(s32 *a0) {
-    gSaveData.GetSaveValue_inline()->mUnk_1e04 = *a0;
+    gSaveData.GetSaveValue_inline()->mFloorPushSpeed = *a0;
     return 0;
 }
 
 s32 func_ov002_0211d310(s32 *a0) {
-    gSaveData.GetSaveValue_inline()->mUnk_1e08 = *a0;
+    gSaveData.GetSaveValue_inline()->mFloorCarrySpeed = *a0;
     return 0;
 }
 
@@ -469,7 +469,7 @@ s32 func_ov002_0211d3ac(s32 *a0) {
 }
 
 s32 func_ov002_0211d3dc(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_1df4;
+    return gSaveData.GetSaveValue_inline()->mMapFrames;
 }
 
 s32 func_ov002_0211d3fc(s32 *a0) {
@@ -537,7 +537,7 @@ s32 func_ov002_0211d514(void) {
 }
 
 s32 func_ov002_0211d538(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_00_5 == 0;
+    return gSaveData.GetSaveValue_inline()->mIsLeftButtonLocked == 0;
 }
 
 s32 func_ov002_0211d560(void) {
@@ -561,7 +561,7 @@ s32 func_ov002_0211d584(void) {
 }
 
 s32 func_ov002_0211d5a8(void) {
-    if (gSaveData.GetSaveValue_inline()->mUnk_00_4 == 0 && data_ov002_021260e0->mUnk_22b8 == 0) {
+    if (gSaveData.GetSaveValue_inline()->mUnk_00_4 == 0 && gFieldContext->mMapKind == 0) {
         return 1;
     }
     return 0;
@@ -570,9 +570,9 @@ s32 func_ov002_0211d5a8(void) {
 s32 func_ov002_0211d5f0(void) {
     CFieldContext *v1;
 
-    v1 = data_ov002_021260e0;
-    v1->mUnk_1f18 = 3;
-    v1->mUnk_1f1c = 0;
+    v1 = gFieldContext;
+    v1->mNextStateId = 3;
+    v1->mNextStateArg = 0;
     return 0;
 }
 
@@ -586,9 +586,9 @@ s32 func_ov002_0211d62c(s32 *a0) {
     CFieldContext *v2;
 
     v1 = *a0;
-    v2 = data_ov002_021260e0;
-    if (v2->mUnk_1f2c < 0) {
-        v2->mUnk_1f2c = v1;
+    v2 = gFieldContext;
+    if (v2->mNextSceneId < 0) {
+        v2->mNextSceneId = v1;
     }
     return 0;
 }
@@ -630,18 +630,18 @@ u32 func_ov002_0211d6e0(struct Vec2 *a0) {
 
     b8.mX = x << 0xc;
     b8.mY = y << 0xc;
-    WorldToScreen(&data_ov002_021260e0->mUnk_b0.mUnk_00.mPos, &b8, &b0);
+    WorldToScreen(&gFieldContext->mCamera.mCamera.mPos, &b8, &b0);
     v2 = b0.mY >> 0xc;
     v1 = b0.mX >> 0xc;
     return (u16) v1 | ((u16) v2 << 0x10);
 }
 
 s32 func_ov002_0211d74c(void) {
-    return data_ov002_021260e0->mUnk_1f14;
+    return gFieldContext->mStateId;
 }
 
 s32 func_ov002_0211d764(void) {
-    return data_ov002_021260e0->mUnk_22fc.mUnk_34;
+    return gFieldContext->mEffectManage.mRideObjectId;
 }
 
 s32 func_ov002_0211d77c(struct UnkS32x3 *a0) {
@@ -669,7 +669,7 @@ s32 func_ov002_0211d818(void) {
 }
 
 s32 func_ov002_0211d838(void) {
-    return gSaveData.GetSaveValue_inline()->mUnk_2c;
+    return gSaveData.GetSaveValue_inline()->mMapId;
 }
 
 void func_ov002_0211d854(s32 *a0) {
@@ -699,14 +699,14 @@ void func_ov002_0211d8d4(void) {
 }
 
 s32 func_ov002_0211d8e8(void) {
-    data_ov002_02129980.mUnk_1c = 1;
-    data_ov002_02129980.mUnk_14 = 0;
+    data_ov002_02129980.mIsReturnTimed = 1;
+    data_ov002_02129980.mReturnFrames = 0;
     return 0;
 }
 
 s32 func_ov002_0211d904(void) {
-    data_ov002_02129980.mUnk_1c = 0;
-    data_ov002_02129980.mUnk_14 = 0;
+    data_ov002_02129980.mIsReturnTimed = 0;
+    data_ov002_02129980.mReturnFrames = 0;
     return 0;
 }
 
@@ -717,11 +717,11 @@ s32 func_ov002_0211d91c(s32 *a0) {
     CFieldContext *v2;
 
     v1 = *a0;
-    v2 = data_ov002_021260e0;
+    v2 = gFieldContext;
     if (v2) {
         gSoloQuestId = v1;
-        if (v2->mUnk_1f2c < 0) {
-            v2->mUnk_1f2c = SCENE_ID_COMMU_WIRELESS;
+        if (v2->mNextSceneId < 0) {
+            v2->mNextSceneId = SCENE_ID_COMMU_WIRELESS;
         }
     }
     return 0;

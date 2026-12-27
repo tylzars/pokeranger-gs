@@ -30,14 +30,14 @@ void CFieldTargetObjectStayRock::func_v49(CFieldContext *a1, CCommuDataManager *
     if (func_v38() != 0) {
         return;
     }
-    v1 = p1->func_v11(-1);
-    if (v1->mUnk_83c != 1) {
+    v1 = p1->GetPlayer(-1);
+    if (v1->mRideKind != 1) {
         return;
     }
     v2 = v1->GetPosition();
     sp0.mUnk_00 = v2->mX;
     sp0.mUnk_04 = v2->mY;
-    sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
+    sp0.mUnk_08 = FX_Mul(v1->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mUnk_920->mIsEllipse != 0 ? CollideCircleEllipse(&sp0, &mUnk_838.mUnk_08, 0, 0)
                                    : CollideCircleRect((Vec3 *) &sp0, &mUnk_838.mUnk_08, 0, 0)) == 0) {
         return;
@@ -81,8 +81,8 @@ void CFieldTargetObjectStayRockForAction::func_v49(CFieldContext *a1, CCommuData
     if (func_v38() != 0) {
         return;
     }
-    v1 = p1->func_v11(-1);
-    if (v1->mUnk_83c != 1) {
+    v1 = p1->GetPlayer(-1);
+    if (v1->mRideKind != 1) {
         return;
     }
     if (v1->mUnk_840 == 0) {
@@ -91,7 +91,7 @@ void CFieldTargetObjectStayRockForAction::func_v49(CFieldContext *a1, CCommuData
     v2 = v1->GetPosition();
     sp0.mUnk_00 = v2->mX;
     sp0.mUnk_04 = v2->mY;
-    sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
+    sp0.mUnk_08 = FX_Mul(v1->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mUnk_920->mIsEllipse != 0 ? CollideCircleEllipse(&sp0, &mUnk_838.mUnk_08, 0, 0)
                                    : CollideCircleRect((Vec3 *) &sp0, &mUnk_838.mUnk_08, 0, 0)) == 0) {
         return;
@@ -109,8 +109,8 @@ void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, CCommuData
     if (func_v38() != 0) {
         return;
     }
-    v1 = p1->func_v11(-1);
-    if (v1->mUnk_83c != 1) {
+    v1 = p1->GetPlayer(-1);
+    if (v1->mRideKind != 1) {
         return;
     }
     if (v1->mUnk_840 == 0) {
@@ -119,7 +119,7 @@ void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, CCommuData
     v2 = v1->GetPosition();
     sp0.mUnk_00 = v2->mX;
     sp0.mUnk_04 = v2->mY;
-    sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
+    sp0.mUnk_08 = FX_Mul(v1->mIsRiding != 0 ? 0xe000 : 0x7000, 0x1666);
     if ((mUnk_920->mIsEllipse != 0 ? CollideCircleEllipse(&sp0, &mUnk_838.mUnk_08, 0, 0)
                                    : CollideCircleRect((Vec3 *) &sp0, &mUnk_838.mUnk_08, 0, 0)) == 0) {
         return;
