@@ -107,19 +107,19 @@
 CCommuPlayer::CCommuPlayer() {
     EnableFootSteps(0x1cc, 0x18);
     mUnk_7dc |= 0x200;
-    mUnk_1248.func_v4();
+    mTextPrimitive.func_v4();
 }
 
-void CCommuPlayer::Update(s32 a1) {
-    Vec2 *v1;
+void CCommuPlayer::Update(s32 frames) {
+    Vec2 *position;
 
-    UpdateActorAndTimers(a1);
+    UpdateActorAndTimers(frames);
     if (!mEnabled) {
         return;
     }
-    v1 = GetPosition();
-    mUnk_1248.func_v9(*(Vec2 *) &v1->mX);
-    mUnk_1248.func_v5(a1);
+    position = GetPosition();
+    mTextPrimitive.func_v9(*(Vec2 *) &position->mX);
+    mTextPrimitive.func_v5(frames);
 }
 
 void CCommuPlayer::Draw() {
@@ -127,10 +127,10 @@ void CCommuPlayer::Draw() {
     if (!mEnabled) {
         return;
     }
-    mUnk_1248.func_ov002_02113020();
+    mTextPrimitive.func_ov002_02113020();
 }
 
-void CCommuPlayer::func_ov002_0210b72c() {
+void CCommuPlayer::SetCapturingAndShowIcon() {
     SetCapturing();
     if (mUnk_1d8.mKind == 4) {
         return;
@@ -139,75 +139,75 @@ void CCommuPlayer::func_ov002_0210b72c() {
     gSoundManager.StartSeqArc(0);
 }
 
-void CCommuPlayer::func_ov002_0210b764() {
+void CCommuPlayer::HideCapturingIcon() {
     mUnk_1d8.Hide();
 }
 
-void CCommuPlayer::func_ov002_0210b774(s32 a1) {
+void CCommuPlayer::SetClearingObject(s32 objectId) {
     mMoveState = 9;
-    mUnk_8a4 = a1;
+    mClearingObjectId = objectId;
 }
 
 static inline BOOL func_ov002_0210b784_inline() {
     return (gCommuData.mIconBits & 2) != 0;
 }
 
-s32 CCommuPlayer::KnockBack(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    CCommuPlayer *a0 = this;
-    CCommuDataManager *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v8;
-    CCommuContext *v9;
-    CFieldState *v10;
+s32 CCommuPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, s32 invincibleFrames, s32 animId) {
+    CCommuPlayer *player = this;
+    CCommuDataManager *dataManage;
+    s32 aid;
+    s32 moveState;
+    s32 finalDamage;
+    s32 remainder;
+    CCommuContext *context;
+    CFieldState *state;
 
-    v1 = gCommuDataManager;
-    v2 = a0->mUnk_8aa;
-    if (v2 != v1->GetAid()) {
+    dataManage = gCommuDataManager;
+    aid = player->mAid;
+    if (aid != dataManage->GetAid()) {
         return 0;
     }
-    v3 = a0->mMoveState;
-    switch (v3) {
+    moveState = player->mMoveState;
+    switch (moveState) {
         case 3:
         case 4:
         case 5:
         case 8:
             return 0;
     }
-    v4 = a4;
+    finalDamage = damage;
     if (func_ov002_0210b784_inline()) {
-        v4 *= 25;
-        v4 /= 10;
-        v8 = v4 % 10;
-        if (v8 > 0) {
-            v4 = v4 - v8 + 10;
+        finalDamage *= 25;
+        finalDamage /= 10;
+        remainder = finalDamage % 10;
+        if (remainder > 0) {
+            finalDamage = finalDamage - remainder + 10;
         }
-        v4 = a4 - v4 / 10;
-        if (v4 < 1) {
-            v4 = 1;
+        finalDamage = damage - finalDamage / 10;
+        if (finalDamage < 1) {
+            finalDamage = 1;
         }
     }
-    if (a0->CFieldPlayer::KnockBack(a1, a2, a3, v4, a5, a6) != 0) {
-        v9 = (CCommuContext *) gFieldContext;
-        v10 = gCommuField->mUnk_10;
-        if (v10 == v9->GetState(0x18)) {
-            v9->mNextStateId = 1;
-            v9->mNextStateArg = 0;
+    if (player->CFieldPlayer::KnockBack(speedX, speedY, frameCount, finalDamage, invincibleFrames, animId) != 0) {
+        context = (CCommuContext *) gFieldContext;
+        state = gCommuField->mUnk_10;
+        if (state == context->GetState(0x18)) {
+            context->mNextStateId = 1;
+            context->mNextStateArg = 0;
         }
         return 1;
     }
     return 0;
 }
 
-void CCommuPlayer::StartMoveBySpeed(struct Vec2 *param_1, s32 a2) {
-    CCommuPlayer *a0 = this;
-    a0->mMover.StartMoveBySpeed(param_1, a2);
-    a0->SetAnim(2, 0);
-    a0->mMoveState = 0xa;
+void CCommuPlayer::StartMoveBySpeed(struct Vec2 *goal, s32 speed) {
+    CCommuPlayer *player = this;
+    player->mMover.StartMoveBySpeed(goal, speed);
+    player->SetAnim(2, 0);
+    player->mMoveState = 0xa;
 }
 
-void CCommuPlayer::func_ov002_0210b950() {
+void CCommuPlayer::ResetColorAndTimers() {
     mMoveStateTimer = 0;
     mInvincibleTimer = 0;
     SetColor(0x7fff);
@@ -215,62 +215,62 @@ void CCommuPlayer::func_ov002_0210b950() {
     ClearSolidColor();
 }
 
-void CCommuPlayer::func_ov002_0210b994(s32 a1) {
-    CopyStringUpToSize((char *) mUnk_1248.mUnk_78, gCommuDataManager->GetPlayerName(a1), 0x1f);
-    mUnk_1248.mUnk_74 = GetStringLength(mUnk_1248.mUnk_78);
+void CCommuPlayer::SetPlayerName(s32 aid) {
+    CopyStringUpToSize((char *) mTextPrimitive.mUnk_78, gCommuDataManager->GetPlayerName(aid), 0x1f);
+    mTextPrimitive.mUnk_74 = GetStringLength(mTextPrimitive.mUnk_78);
 }
 
-void CCommuPlayer::func_ov002_0210b9d0() {
-    mUnk_1248.func_v7(3, 0);
+void CCommuPlayer::PrintPlayerName() {
+    mTextPrimitive.func_v7(3, 0);
 }
 
-void CCommuPlayer::func_ov002_0210b9f4() {
-    mUnk_1248.mUnk_0c = 1;
+void CCommuPlayer::ShowText() {
+    mTextPrimitive.mUnk_0c = 1;
 }
 
-void CCommuPlayer::func_ov002_0210ba04() {
-    mUnk_1248.mUnk_0c = 0;
+void CCommuPlayer::HideText() {
+    mTextPrimitive.mUnk_0c = 0;
 }
 
-void CCommuPlayer::func_ov002_0210ba14(s32 a1) {
-    s32 v1;
+void CCommuPlayer::PrintContentsMessage(s32 contentsKind) {
+    s32 command;
 
-    switch (a1) {
+    switch (contentsKind) {
         case 0:
-            v1 = 4;
+            command = 4;
             break;
         case 1:
-            v1 = 5;
+            command = 5;
             break;
         case 2:
-            v1 = 6;
+            command = 6;
             break;
         case 3:
-            v1 = 7;
+            command = 7;
             break;
         default:
-            v1 = 8;
+            command = 8;
             break;
     }
-    mUnk_1248.func_v7(v1, 0);
+    mTextPrimitive.func_v7(command, 0);
 }
 
 void CCommuPlayer::ResetMoveState() {
-    CCommuPlayer *a0 = this;
-    s32 v1;
+    CCommuPlayer *player = this;
+    s32 moveState;
 
-    a0->mMoveStateTimer = 0;
-    a0->mInvincibleTimer = 0;
-    a0->SetColor(0x7fff);
-    a0->mAlpha = 0x1f;
-    a0->mUnk_1d8.Hide();
-    a0->ClearSolidColor();
-    v1 = a0->mMoveState;
-    if (v1 == 3 || v1 == 8) {
-        a0->mMoveState = 0;
+    player->mMoveStateTimer = 0;
+    player->mInvincibleTimer = 0;
+    player->SetColor(0x7fff);
+    player->mAlpha = 0x1f;
+    player->mUnk_1d8.Hide();
+    player->ClearSolidColor();
+    moveState = player->mMoveState;
+    if (moveState == 3 || moveState == 8) {
+        player->mMoveState = 0;
     }
 }
 
-s32 CCommuPlayer::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CCommuPlayer::OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY) {
     return 1;
 }

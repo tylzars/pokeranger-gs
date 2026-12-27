@@ -30,8 +30,8 @@ public:
     virtual void func_v9();
     virtual void UpdateBeforeVBlank();
 
-    /* 08 */ PokemonDetail mUnk_08;
-    /* 40 */ MenuManager mUnk_40;
+    /* 08 */ PokemonDetail mPokemonDetail;
+    /* 40 */ MenuManager mMenuManager;
 };
 
 class CFieldUpperTarget : public CUpperScreenBase {
@@ -47,26 +47,26 @@ public:
     virtual void DrawScreen();
     virtual void func_v9();
     virtual void UpdateBeforeVBlank();
-    void func_ov002_02109658(s32 a1, s32 a2);
-    void func_ov002_02109674(s32 a1, s32 a2);
-    void func_ov002_02109704(s32 a1, s32 a2);
+    void SetMatchMarkerVisible(s32 a1, s32 a2);
+    void SetPartyMemberMatched(s32 a1, s32 a2);
+    void SetPartyButtonVisible(s32 a1, s32 a2);
 
-    /* 0008 */ MenuManager mUnk_08;
-    /* 2390 */ s32 mUnk_2390;
-    /* 2394 */ ObjFiles *mUnk_2394[16];
+    /* 0008 */ MenuManager mMenuManager;
+    /* 2390 */ s32 mLoadStep;
+    /* 2394 */ ObjFiles *mIconFiles[16];
     /* 23d4 */ u8 pad_23d4[0x4];
-    /* 23d8 */ s32 mUnk_23d8;
-    /* 23dc */ s32 mUnk_23dc[7];
-    /* 23f8 */ s32 mUnk_23f8[7];
-    /* 2414 */ s32 mUnk_2414[7];
-    /* 2430 */ s32 mUnk_2430[7];
-    /* 244c */ s32 mUnk_244c[7];
-    /* 2468 */ s32 mUnk_2468;
-    /* 246c */ s32 mUnk_246c;
-    /* 2470 */ s32 mUnk_2470;
-    /* 2474 */ s32 mUnk_2474;
-    /* 2478 */ s32 mUnk_2478;
-    /* 247c */ s32 mUnk_247c;
+    /* 23d8 */ s32 mPartyCount;
+    /* 23dc */ s32 mPartyPokemonIds[7];
+    /* 23f8 */ s32 mPartyIconNumbers[7];
+    /* 2414 */ s32 mPartyFieldMoveKinds[7];
+    /* 2430 */ s32 mPartyFieldMoveLevels[7];
+    /* 244c */ BOOL mHasMarker[7];
+    /* 2468 */ s32 mTargetParamIndex;
+    /* 246c */ s32 mTargetIconNumber;
+    /* 2470 */ s32 mTargetNameNumber;
+    /* 2474 */ s32 mTargetFieldMoveKind;
+    /* 2478 */ s32 mTargetFieldMoveLevel;
+    /* 247c */ s32 mTargetPokemonCount;
 };
 
 struct Unkov027_020e24ec {

@@ -24,75 +24,75 @@
 #include "gx_inlines.h"
 
 s32 CFieldUpperSingle::UpdateScreen() {
-    s32 v1;
-    s32 v2;
-    u32 v3;
-    s32 v4;
+    s32 newIndex;
+    s32 buttonFrames;
+    u32 chapter;
+    s32 markedMask;
 
-    mUnk_08.Update(0x1000);
-    if (mUnk_2394 == 6) {
-        if (mUnk_239c == 0 && gScreenFaders.IsFading(1) == 0) {
-            v1 = mUnk_2398;
-            if (v1 >= 0) {
-                mUnk_08.SetButtonAnimation(1, v1, 1);
+    mMenuManager.Update(0x1000);
+    if (mMenuNumber == 6) {
+        if (mNewButtonFrames == 0 && gScreenFaders.IsFading(1) == FALSE) {
+            newIndex = mNewButtonIndex;
+            if (newIndex >= 0) {
+                mMenuManager.SetButtonAnimation(1, newIndex, 1);
             }
-            mUnk_239c = 1;
+            mNewButtonFrames = 1;
         }
-        v2 = mUnk_239c;
-        if (v2 > 0 && v2 < 0x1e) {
-            mUnk_239c = v2 + 1;
-        } else if (v2 == 0x1e) {
-            if (mUnk_2398 >= 0) {
+        buttonFrames = mNewButtonFrames;
+        if (buttonFrames > 0 && buttonFrames < 0x1e) {
+            mNewButtonFrames = buttonFrames + 1;
+        } else if (buttonFrames == 0x1e) {
+            if (mNewButtonIndex >= 0) {
                 gSoundManager.StartSeqArc(5);
-                mUnk_08.SetButtonAnimation(1, mUnk_2398, 2);
+                mMenuManager.SetButtonAnimation(1, mNewButtonIndex, 2);
             }
-            mUnk_23a0 = mUnk_23a0 | (1 << mUnk_2398);
-            v3 = gSaveData.GetSaveValue_inline()->mChapter;
-            if (v3 == 0x21) {
-                v4 = mUnk_23a0;
-                if ((v4 & 0x1f) == 0x1f) {
-                    mUnk_08.SetButtonVisible(1, 5, 1);
-                    mUnk_08.SetButtonAnimation(1, 5, 6);
-                } else if ((v4 & 0xf) == 0xf) {
-                    mUnk_08.SetButtonVisible(1, 5, 1);
-                    mUnk_08.SetButtonAnimation(1, 5, 5);
-                } else if ((v4 & 7) == 7) {
-                    mUnk_08.SetButtonVisible(1, 5, 1);
-                    mUnk_08.SetButtonAnimation(1, 5, 4);
-                } else if ((v4 & 3) == 3) {
-                    mUnk_08.SetButtonVisible(1, 5, 1);
-                    mUnk_08.SetButtonAnimation(1, 5, 3);
+            mMarkedButtonMask = mMarkedButtonMask | (1 << mNewButtonIndex);
+            chapter = gSaveData.GetSaveValue_inline()->mChapter;
+            if (chapter == 0x21) {
+                markedMask = mMarkedButtonMask;
+                if ((markedMask & 0x1f) == 0x1f) {
+                    mMenuManager.SetButtonVisible(1, 5, TRUE);
+                    mMenuManager.SetButtonAnimation(1, 5, 6);
+                } else if ((markedMask & 0xf) == 0xf) {
+                    mMenuManager.SetButtonVisible(1, 5, TRUE);
+                    mMenuManager.SetButtonAnimation(1, 5, 5);
+                } else if ((markedMask & 7) == 7) {
+                    mMenuManager.SetButtonVisible(1, 5, TRUE);
+                    mMenuManager.SetButtonAnimation(1, 5, 4);
+                } else if ((markedMask & 3) == 3) {
+                    mMenuManager.SetButtonVisible(1, 5, TRUE);
+                    mMenuManager.SetButtonAnimation(1, 5, 3);
                 } else {
-                    mUnk_08.SetButtonVisible(1, 5, 0);
+                    mMenuManager.SetButtonVisible(1, 5, FALSE);
                 }
-            } else if (v3 > 0x21) {
-                mUnk_08.SetButtonAnimation(1, 0, 2);
-                mUnk_08.SetButtonAnimation(1, 1, 2);
-                mUnk_08.SetButtonAnimation(1, 2, 2);
-                mUnk_08.SetButtonAnimation(1, 3, 2);
-                mUnk_08.SetButtonAnimation(1, 4, 2);
-                mUnk_08.SetButtonAnimation(1, 5, 6);
+            } else if (chapter > 0x21) {
+                mMenuManager.SetButtonAnimation(1, 0, 2);
+                mMenuManager.SetButtonAnimation(1, 1, 2);
+                mMenuManager.SetButtonAnimation(1, 2, 2);
+                mMenuManager.SetButtonAnimation(1, 3, 2);
+                mMenuManager.SetButtonAnimation(1, 4, 2);
+                mMenuManager.SetButtonAnimation(1, 5, 6);
             }
-            mUnk_239c = 0x1f;
+            mNewButtonFrames = 0x1f;
         }
     }
     return -2;
 }
 
 void CFieldUpperSingle::DrawScreen() {
-    mUnk_08.Draw();
+    mMenuManager.Draw();
 }
 
 void CFieldUpperSingle::func_v9() {
-    mUnk_08.NopMenuManager();
+    mMenuManager.NopMenuManager();
 }
 
 void CFieldUpperSingle::UpdateBeforeVBlank() {
-    mUnk_08.ArrangeText();
+    mMenuManager.ArrangeText();
 }
 
 CFieldUpperPokemon::CFieldUpperPokemon() {
-    SetPokemonDetailMenuManager(&mUnk_08, &mUnk_40);
+    SetPokemonDetailMenuManager(&mPokemonDetail, &mMenuManager);
 }
 
 CFieldUpperPokemon::~CFieldUpperPokemon() {}
@@ -100,35 +100,35 @@ CFieldUpperPokemon::~CFieldUpperPokemon() {}
 void CFieldUpperPokemon::OnLoaded() {}
 
 void CFieldUpperPokemon::InitDisplay() {
-    InitPokemonDetailSubScreen(&mUnk_08);
+    InitPokemonDetailSubScreen(&mPokemonDetail);
 }
 
 void CFieldUpperPokemon::InitScreen() {
-    mUnk_40.Init(1, 0);
-    mUnk_08.Init();
+    mMenuManager.Init(1, 0);
+    mPokemonDetail.Init();
 }
 
 s32 CFieldUpperPokemon::LoadScreen() {
-    mUnk_08.AdvanceLoad();
+    mPokemonDetail.AdvanceLoad();
 }
 
 void CFieldUpperPokemon::ReleaseScreen() {
-    mUnk_40.Release();
+    mMenuManager.Release();
 }
 
 s32 CFieldUpperPokemon::UpdateScreen() {
-    mUnk_40.Update(0x1000);
+    mMenuManager.Update(0x1000);
     return -2;
 }
 
 void CFieldUpperPokemon::DrawScreen() {
-    mUnk_40.Draw();
+    mMenuManager.Draw();
 }
 
 void CFieldUpperPokemon::func_v9() {
-    mUnk_40.NopMenuManager();
+    mMenuManager.NopMenuManager();
 }
 
 void CFieldUpperPokemon::UpdateBeforeVBlank() {
-    mUnk_40.ArrangeText();
+    mMenuManager.ArrangeText();
 }

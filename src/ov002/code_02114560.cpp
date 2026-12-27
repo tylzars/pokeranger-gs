@@ -250,10 +250,10 @@ void CCommuWaitingRoomContext::UpdateField(s32 a1, CCommuDataManager *param_2) {
                         v11->SetPosition(v6->GetPosition());
                     }
                     v6->Enable();
-                    v6->func_ov002_0210b9f4();
+                    v6->ShowText();
                 } else {
                     v6->Disable();
-                    v6->func_ov002_0210ba04();
+                    v6->HideText();
                 }
             }
         }
@@ -524,13 +524,13 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     q->mUnk_8a8 = q->mFacingAngle;
     q->mDrawImp.mPaletteNumber = a1;
     q->Enable();
-    q->func_ov002_0210b9f4();
+    q->ShowText();
     if (a1 == g->GetAid()) {
         mPlayer = q;
         q->mFieldCamera = &mCamera;
     } else {
-        q->func_ov002_0210b994(a1);
-        q->func_ov002_0210b9d0();
+        q->SetPlayerName(a1);
+        q->PrintPlayerName();
     }
 
     struct ActorData *e = mUnk_5798[a1];

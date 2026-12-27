@@ -306,16 +306,16 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
             if (!func_ov002_02110668_inline2() || func_ov002_02110668_inline3()) {
                 if (i != b) {
                     if (func_ov002_02110668_inline4() && c) {
-                        d->func_ov002_0210b9f4();
+                        d->ShowText();
                     } else {
-                        d->func_ov002_0210ba04();
+                        d->HideText();
                     }
                 }
                 if (i != b && gCommuData.mPlayers[(int) i].mIsReceived != 0) {
                     s32 e = d->mMoveState;
                     switch (func_ov002_02110668_inline8(func_ov002_02110668_inline7(i))) {
                         case 1: {
-                            d->func_ov002_0210b950();
+                            d->ResetColorAndTimers();
                             Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(1, 0);
@@ -332,7 +332,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             break;
                         }
                         case 0: {
-                            d->func_ov002_0210b950();
+                            d->ResetColorAndTimers();
                             Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(0, 0);
@@ -343,7 +343,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             break;
                         }
                         case 4: {
-                            d->func_ov002_0210b950();
+                            d->ResetColorAndTimers();
                             Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(0, 0);
@@ -369,7 +369,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             break;
                         }
                         case 5: {
-                            d->func_ov002_0210b950();
+                            d->ResetColorAndTimers();
                             Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(0, 0);
@@ -380,14 +380,14 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             break;
                         }
                         case 9: {
-                            d->func_ov002_0210b950();
+                            d->ResetColorAndTimers();
                             Vec2 h;
                             func_ov002_02110668_inline(h, i);
                             d->mUnk_894 = h;
                             d->SetPosition(&h);
                             d->SetFacingMode(1, 0);
                             d->StopMoving();
-                            (d)->func_ov002_0210b774(func_ov002_02110668_inline6(i) + 0x20000000);
+                            (d)->SetClearingObject(func_ov002_02110668_inline6(i) + 0x20000000);
                             break;
                         }
                     }
@@ -397,7 +397,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                     continue;
                 }
             } else {
-                d->func_ov002_0210ba04();
+                d->HideText();
             }
             d->Update(a1);
         }

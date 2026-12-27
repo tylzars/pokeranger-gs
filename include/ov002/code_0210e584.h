@@ -5,7 +5,7 @@
 
 class CCommuContext;
 
-extern class CCommuFieldState data_ov002_0212c4f4;
+extern class CCommuFieldState gCommuFieldState;
 extern class CCommuFieldMapJumpState data_ov002_0212c858;
 extern class CCommuFieldClearState data_ov002_0212c878;
 extern class CCommuFieldGameOverState data_ov002_0212c89c;

@@ -36,45 +36,45 @@ CFieldUpperTarget::~CFieldUpperTarget() {}
 void CFieldUpperTarget::OnLoaded() {}
 
 void CFieldUpperTarget::InitDisplay() {
-    BgControl sp1c;
-    struct BgControlParams sp0;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    sp1c.SetBg(4);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 0;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(5);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 1;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(6);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 2;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(7);
-    sp0.SetControl_inline();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 3;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
+    bgControl.SetBg(4);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(5);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 1;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(6);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 2;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(7);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 3;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(4, 0);
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
@@ -83,130 +83,134 @@ void CFieldUpperTarget::InitDisplay() {
 }
 
 void CFieldUpperTarget::InitScreen() {
-    s32 v1;
-    s32 v4;
-    struct PokeParam *v5;
-    s32 v6;
-    TargetObjectParam *v7;
+    s32 i;
+    s32 pokemonId;
+    struct PokeParam *pokemonRow;
+    s32 paramIndex;
+    TargetObjectParam *targetParam;
 
-    mUnk_23d8 = 0;
-    for (v1 = 0; v1 < 7; v1++) {
-        mUnk_23dc[v1] = gSaveData.GetPartyPokemonId(v1, -1);
-        v4 = mUnk_23dc[v1];
-        if (v4 < 0) {
+    mPartyCount = 0;
+    for (i = 0; i < 7; i++) {
+        mPartyPokemonIds[i] = gSaveData.GetPartyPokemonId(i, -1);
+        pokemonId = mPartyPokemonIds[i];
+        if (pokemonId < 0) {
             break;
         }
-        v5 = gPokeParamTable.GetEntry(v4);
-        mUnk_23f8[v1] = v5->mIconNumber;
-        mUnk_2414[v1] = v5->mFieldMoveKind;
-        mUnk_2430[v1] = v5->mFieldMoveLevel;
-        if (gSaveData.GetPartyObjectId(v1, -1) == 0x58010fff ||
-            (0xfff & (gSaveData.GetPartyObjectId(v1, -1) >> 0x10)) == 0x801 ||
-            (0xfff & (gSaveData.GetPartyObjectId(v1, -1) >> 0x10)) == 0x803) {
-            mUnk_244c[v1] = 1;
+        pokemonRow = gPokeParamTable.GetEntry(pokemonId);
+        mPartyIconNumbers[i] = pokemonRow->mIconNumber;
+        mPartyFieldMoveKinds[i] = pokemonRow->mFieldMoveKind;
+        mPartyFieldMoveLevels[i] = pokemonRow->mFieldMoveLevel;
+        if (gSaveData.GetPartyObjectId(i, -1) == 0x58010fff ||
+            (0xfff & (gSaveData.GetPartyObjectId(i, -1) >> 0x10)) == 0x801 ||
+            (0xfff & (gSaveData.GetPartyObjectId(i, -1) >> 0x10)) == 0x803) {
+            mHasMarker[i] = TRUE;
         } else {
-            mUnk_244c[v1] = 0;
+            mHasMarker[i] = FALSE;
         }
-        mUnk_23d8++;
+        mPartyCount++;
     }
-    mUnk_2468 = gSaveData.GetSceneArg(0);
-    v6 = mUnk_2468;
-    v7 = gTargetObjectParamTable.GetEntry(v6);
-    mUnk_246c = v7->mIconNumber;
-    mUnk_2470 = v7->mNameNumber;
-    mUnk_2474 = v7->mFieldMoveKind;
-    mUnk_2478 = v7->mFieldMoveLevel;
-    mUnk_247c = v7->mPokemonCount;
-    mUnk_2390 = 0;
+    mTargetParamIndex = gSaveData.GetSceneArg(0);
+    paramIndex = mTargetParamIndex;
+    targetParam = gTargetObjectParamTable.GetEntry(paramIndex);
+    mTargetIconNumber = targetParam->mIconNumber;
+    mTargetNameNumber = targetParam->mNameNumber;
+    mTargetFieldMoveKind = targetParam->mFieldMoveKind;
+    mTargetFieldMoveLevel = targetParam->mFieldMoveLevel;
+    mTargetPokemonCount = targetParam->mPokemonCount;
+    mLoadStep = 0;
 }
 
 s32 CFieldUpperTarget::LoadScreen() {
-    MessageFiles *v1 = &gMessageFiles;
+    MessageFiles *messages = &gMessageFiles;
 
-    switch (mUnk_2390) {
+    switch (mLoadStep) {
         case 0:
-            mUnk_08.Init(1, 0);
-            mUnk_08.StartLoadMenu(1, 0x136c, 0x1000, 0x2000, 0, 1, 0);
-            mUnk_2390 = 1;
+            mMenuManager.Init(1, 0);
+            mMenuManager.StartLoadMenu(1, 0x136c, 0x1000, 0x2000, 0, 1, 0);
+            mLoadStep = 1;
             return 0;
         case 1:
-            if (mUnk_08.AdvanceMenuLoad()) {
-                mUnk_2394[0] =
-                    mUnk_08.LoadObjFiles(1, 0x143a, 0x1439, mUnk_246c * 2 + 0x16ab, mUnk_246c * 2 + 0x16ac, 1, 1);
+            if (mMenuManager.AdvanceMenuLoad()) {
+                mIconFiles[0] = mMenuManager.LoadObjFiles(1, 0x143a, 0x1439, mTargetIconNumber * 2 + 0x16ab,
+                                                          mTargetIconNumber * 2 + 0x16ac, 1, 1);
                 for (s32 i = 0; i < 7; i++) {
-                    mUnk_08.SetButtonVisible(1, i + 2, 0);
-                    mUnk_08.SetButtonVisible(1, i + 16, 0);
+                    mMenuManager.SetButtonVisible(1, i + 2, FALSE);
+                    mMenuManager.SetButtonVisible(1, i + 16, FALSE);
                 }
-                mUnk_2394[1] = mUnk_08.LoadObjFiles(1, mUnk_2474 * 4 + 0xe4a, mUnk_2474 * 4 + 0xe49,
-                                                    mUnk_2474 * 4 + 0xe4b, mUnk_2474 * 4 + 0xe4c, 2, 1);
-                for (s32 i = 0; i < mUnk_247c; i++) {
-                    mUnk_08.SetButtonAnimation(1, i + 16, mUnk_2478);
-                    mUnk_08.SetButtonVisible(1, i + 2, 1);
-                    mUnk_08.SetButtonVisible(1, i + 16, 1);
+                mIconFiles[1] =
+                    mMenuManager.LoadObjFiles(1, mTargetFieldMoveKind * 4 + 0xe4a, mTargetFieldMoveKind * 4 + 0xe49,
+                                              mTargetFieldMoveKind * 4 + 0xe4b, mTargetFieldMoveKind * 4 + 0xe4c, 2, 1);
+                for (s32 i = 0; i < mTargetPokemonCount; i++) {
+                    mMenuManager.SetButtonAnimation(1, i + 16, mTargetFieldMoveLevel);
+                    mMenuManager.SetButtonVisible(1, i + 2, TRUE);
+                    mMenuManager.SetButtonVisible(1, i + 16, TRUE);
                 }
                 for (s32 i = 0; i < 7; i++) {
-                    mUnk_08.SetButtonVisible(1, i + 9, 0);
-                    mUnk_08.SetButtonVisible(1, i + 23, 0);
+                    mMenuManager.SetButtonVisible(1, i + 9, FALSE);
+                    mMenuManager.SetButtonVisible(1, i + 23, FALSE);
                 }
-                for (s32 i = 0; i < mUnk_23d8; i++) {
-                    mUnk_2394[i + 2] = mUnk_08.LoadObjFiles(1, mUnk_2414[i] * 4 + 0xe4a, mUnk_2414[i] * 4 + 0xe49,
-                                                            mUnk_2414[i] * 4 + 0xe4b, mUnk_2414[i] * 4 + 0xe4c, -2, 1);
-                    mUnk_08.SetButtonAnimation(1, i + 23, mUnk_2430[i]);
-                    mUnk_08.SetButtonVisible(1, i + 9, 1);
-                    mUnk_08.SetButtonVisible(1, i + 23, 1);
+                for (s32 i = 0; i < mPartyCount; i++) {
+                    mIconFiles[i + 2] = mMenuManager.LoadObjFiles(
+                        1, mPartyFieldMoveKinds[i] * 4 + 0xe4a, mPartyFieldMoveKinds[i] * 4 + 0xe49,
+                        mPartyFieldMoveKinds[i] * 4 + 0xe4b, mPartyFieldMoveKinds[i] * 4 + 0xe4c, -2, 1);
+                    mMenuManager.SetButtonAnimation(1, i + 23, mPartyFieldMoveLevels[i]);
+                    mMenuManager.SetButtonVisible(1, i + 9, TRUE);
+                    mMenuManager.SetButtonVisible(1, i + 23, TRUE);
                 }
-                for (s32 i = 0; i < mUnk_23d8; i++) {
-                    mUnk_2394[i + 9] = mUnk_08.LoadObjFiles(1, mUnk_23f8[i] * 4 + 0xe7a, mUnk_23f8[i] * 4 + 0xe79,
-                                                            mUnk_23f8[i] * 4 + 0xe7b, mUnk_23f8[i] * 4 + 0xe7c, 1, 1);
+                for (s32 i = 0; i < mPartyCount; i++) {
+                    mIconFiles[i + 9] = mMenuManager.LoadObjFiles(
+                        1, mPartyIconNumbers[i] * 4 + 0xe7a, mPartyIconNumbers[i] * 4 + 0xe79,
+                        mPartyIconNumbers[i] * 4 + 0xe7b, mPartyIconNumbers[i] * 4 + 0xe7c, 1, 1);
                 }
-                mUnk_2390 = 2;
+                mLoadStep = 2;
             }
             return 0;
         case 2:
-            if (!mUnk_08.AdvanceObjLoads()) {
+            if (!mMenuManager.AdvanceObjLoads()) {
                 return 0;
             }
-            mUnk_08.SetExtObjAnimation(1, 58, mUnk_2394[0], 0);
-            for (s32 i = 0; i < mUnk_247c; i++) {
-                mUnk_08.SetExtObjAnimation(1, i + 37, mUnk_2394[1], 0);
+            mMenuManager.SetExtObjAnimation(1, 58, mIconFiles[0], 0);
+            for (s32 i = 0; i < mTargetPokemonCount; i++) {
+                mMenuManager.SetExtObjAnimation(1, i + 37, mIconFiles[1], 0);
             }
-            for (s32 i = 0; i < mUnk_23d8; i++) {
-                mUnk_08.SetExtObjAnimation(1, i + 51, mUnk_2394[i + 2], 0);
-                mUnk_08.SetExtObjAnimation(1, i + 44, mUnk_2394[i + 9], 0);
+            for (s32 i = 0; i < mPartyCount; i++) {
+                mMenuManager.SetExtObjAnimation(1, i + 51, mIconFiles[i + 2], 0);
+                mMenuManager.SetExtObjAnimation(1, i + 44, mIconFiles[i + 9], 0);
             }
-            mUnk_08.SetButtonVisible(1, 59, 0);
-            for (s32 i = 0; i < mUnk_23d8; i++) {
-                if (mUnk_244c[i] == 1) {
-                    s32 v = mUnk_08.GetComponentX(1, i + 9);
-                    s32 w = mUnk_08.GetComponentY(1, i + 9);
-                    mUnk_08.SetComponentPosition(1, 59, v, w);
-                    mUnk_08.SetButtonVisible(1, 59, 1);
+            mMenuManager.SetButtonVisible(1, 59, FALSE);
+            for (s32 i = 0; i < mPartyCount; i++) {
+                if (mHasMarker[i] == TRUE) {
+                    s32 iconX = mMenuManager.GetComponentX(1, i + 9);
+                    s32 iconY = mMenuManager.GetComponentY(1, i + 9);
+                    mMenuManager.SetComponentPosition(1, 59, iconX, iconY);
+                    mMenuManager.SetButtonVisible(1, 59, TRUE);
                 }
             }
-            mUnk_08.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
-            mUnk_08.PrintLabelText(1, 0, v1->GetMessage(0x10000e4, 1), 48, 5, 3, 1, 0);
-            mUnk_08.PrintLabelText(1, 0, v1->GetMessage(0x10000e4, 2), 48, 17, 3, 1, 0);
-            mUnk_08.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
-            mUnk_08.PrintLabelText(1, 1, v1->GetMessage(0x100010d, mUnk_2470), 44, 1, 1, 1, 0);
+            mMenuManager.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
+            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x10000e4, 1), 48, 5, 3, 1, 0);
+            mMenuManager.PrintLabelText(1, 0, messages->GetMessage(0x10000e4, 2), 48, 17, 3, 1, 0);
+            mMenuManager.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
+            mMenuManager.PrintLabelText(1, 1, messages->GetMessage(0x100010d, mTargetNameNumber), 44, 1, 1, 1, 0);
             for (s32 i = 0; i < 7; i++) {
-                func_ov002_02109658(i, 0);
-                func_ov002_02109704(i, 0);
+                SetMatchMarkerVisible(i, FALSE);
+                SetPartyButtonVisible(i, FALSE);
             }
             {
-                s32 n = 0;
-                for (s32 i = 0; i < mUnk_23d8; i++) {
-                    if (mUnk_2474 == mUnk_2414[i] && mUnk_2478 <= mUnk_2430[i]) {
-                        func_ov002_02109674(i, 1);
-                        n++;
+                s32 matchCount = 0;
+                for (s32 i = 0; i < mPartyCount; i++) {
+                    if (mTargetFieldMoveKind == mPartyFieldMoveKinds[i] &&
+                        mTargetFieldMoveLevel <= mPartyFieldMoveLevels[i]) {
+                        SetPartyMemberMatched(i, TRUE);
+                        matchCount++;
                     }
                 }
-                for (s32 i = 0; i < mUnk_247c; i++) {
-                    if (i < n) {
-                        func_ov002_02109658(i, 1);
+                for (s32 i = 0; i < mTargetPokemonCount; i++) {
+                    if (i < matchCount) {
+                        SetMatchMarkerVisible(i, TRUE);
                     }
                 }
             }
-            mUnk_2390 = 3;
+            mLoadStep = 3;
             return 1;
         case 3:
             return 1;
@@ -215,46 +219,46 @@ s32 CFieldUpperTarget::LoadScreen() {
 }
 
 void CFieldUpperTarget::ReleaseScreen() {
-    mUnk_08.Release();
+    mMenuManager.Release();
 }
 
 s32 CFieldUpperTarget::UpdateScreen() {
-    mUnk_08.Update(0x1000);
+    mMenuManager.Update(0x1000);
     return -2;
 }
 
 void CFieldUpperTarget::DrawScreen() {
-    mUnk_08.Draw();
+    mMenuManager.Draw();
 }
 
 void CFieldUpperTarget::func_v9() {
-    mUnk_08.NopMenuManager();
+    mMenuManager.NopMenuManager();
 }
 
 void CFieldUpperTarget::UpdateBeforeVBlank() {
-    mUnk_08.ArrangeText();
+    mMenuManager.ArrangeText();
 }
 
-void CFieldUpperTarget::func_ov002_02109658(s32 a1, s32 a2) {
-    mUnk_08.SetButtonVisible(1, a1 + 2, a2);
+void CFieldUpperTarget::SetMatchMarkerVisible(s32 index, s32 isVisible) {
+    mMenuManager.SetButtonVisible(1, index + 2, isVisible);
 }
 
-void CFieldUpperTarget::func_ov002_02109674(s32 a1, s32 a2) {
-    if (a2 == 1) {
-        mUnk_08.SetButtonAnimation(1, a1 + 9, 1);
-        if (mUnk_244c[a1] != 1) {
+void CFieldUpperTarget::SetPartyMemberMatched(s32 index, s32 isMatched) {
+    if (isMatched == TRUE) {
+        mMenuManager.SetButtonAnimation(1, index + 9, 1);
+        if (mHasMarker[index] != TRUE) {
             return;
         }
-        mUnk_08.SetButtonAnimation(1, 0x3b, 5);
+        mMenuManager.SetButtonAnimation(1, 0x3b, 5);
         return;
     }
-    mUnk_08.SetButtonAnimation(1, a1 + 9, 0);
-    if (mUnk_244c[a1] != 1) {
+    mMenuManager.SetButtonAnimation(1, index + 9, 0);
+    if (mHasMarker[index] != TRUE) {
         return;
     }
-    mUnk_08.SetButtonAnimation(1, 0x3b, 4);
+    mMenuManager.SetButtonAnimation(1, 0x3b, 4);
 }
 
-void CFieldUpperTarget::func_ov002_02109704(s32 a1, s32 a2) {
-    mUnk_08.SetButtonVisible(1, a1 + 0x1e, a2);
+void CFieldUpperTarget::SetPartyButtonVisible(s32 index, s32 isVisible) {
+    mMenuManager.SetButtonVisible(1, index + 0x1e, isVisible);
 }

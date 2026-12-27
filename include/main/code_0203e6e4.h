@@ -972,8 +972,8 @@ public:
     virtual s32 GetSceneId();
     virtual void func_v14();
 
-    /* 1c */ CFieldPlayer *mUnk_1c;
-    /* 20 */ CCommuDataManager *mUnk_20;
+    /* 1c */ CFieldPlayer *mPlayer;
+    /* 20 */ CCommuDataManager *mCommuDataManager;
 };
 
 class CCommuWaitingRoom : public CCommuField {

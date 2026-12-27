@@ -104,12 +104,12 @@
 #include "unk_virtuals.h"
 #include "main/code_02062d28.h"
 
-CCommuField::CCommuField() : mUnk_1c(0) {}
+CCommuField::CCommuField() : mPlayer(NULL) {}
 
 CCommuField::~CCommuField() {}
 
 void CCommuField::InitGraphics() {
-    u32 v2;
+    u32 visiblePlanes;
 
     InitRandom();
     gDisplaySystem.ResetDisplayPartial(0);
@@ -123,113 +123,115 @@ void CCommuField::InitGraphics() {
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    BgControl v0;
-    struct BgControlParams v1;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    v0.SetBg(1);
-    v1.mExtPlttSlot = 0;
-    v1.mAreaOver = 0;
-    v1.mCharBase = 0;
-    v1.mColorMode = 0;
-    v1.mKind = BG_KIND_TEXT;
-    v1.mSizeCode = 2;
-    v1.mScreenBase = 4;
-    v0.SetControl(&v1);
+    bgControl.SetBg(1);
+    bgParams.mExtPlttSlot = 0;
+    bgParams.mAreaOver = 0;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 4;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(0, 3);
     SetBgPriority(1, 2);
     SetBgPriority(2, 1);
     SetBgPriority(3, 0);
-    v2 = (reg_GX_DISPCNT & 0x1f00) >> 8;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v2 | 8) << 8;
+    visiblePlanes = (reg_GX_DISPCNT & 0x1f00) >> 8;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (visiblePlanes | 8) << 8;
     gDisplaySystem.EnableDisplays();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
 }
 
 void CCommuField::ReleaseResource() {
-    CFieldState *v1;
-    CFieldContext *v2;
+    CFieldState *state;
+    CFieldContext *context;
 
     gBinaryFileLoadManage->CancelAllLoads();
-    gBinaryFileLoadManage->SetAsync(0, "CommuField.cpp", 0xb1, __FUNCTION__);
-    v1 = mUnk_10;
-    if (v1 != 0) {
-        v1->Leave(mUnk_14);
+    gBinaryFileLoadManage->SetAsync(FALSE, "CommuField.cpp", 0xb1, __FUNCTION__);
+    state = mUnk_10;
+    if (state != NULL) {
+        state->Leave(mUnk_14);
     }
-    v2 = mUnk_14;
-    v2->ReleaseField();
-    mUnk_14 = 0;
+    context = mUnk_14;
+    context->ReleaseField();
+    mUnk_14 = NULL;
     NopRandom();
     gSoundManager.StopSeq(0x14);
     gMessageWindow.ReleaseMessageWindow();
     DeleteFieldContext();
-    gGameSystem.mFlags.mUpdatesInput = 1;
+    gGameSystem.mFlags.mUpdatesInput = TRUE;
 }
 
-extern s32 data_ov002_0212c264;
-struct Unkov002_0212c268 data_ov002_0212c268[32];
+extern s32 gCommuFieldPokemonPlacementsGuard;
+struct Unkov002_0212c268 gCommuFieldPokemonPlacements[32];
 
-s32 data_ov002_0212c264;
+// Bit 0 is set on the first load; nothing else reads it.
+s32 gCommuFieldPokemonPlacementsGuard;
 
 void CCommuField::LoadResource() {
-    CFieldContext *d = new CCommuContext();
-    d->SetFieldContext();
+    CFieldContext *newContext = new CCommuContext();
+    newContext->SetFieldContext();
     InitGraphics();
-    mUnk_20 = gCommuDataManager;
+    mCommuDataManager = gCommuDataManager;
     mUnk_14 = gFieldContext;
-    mUnk_10 = &data_ov002_0212c4f4;
+    mUnk_10 = &gCommuFieldState;
     mUnk_14->mStateId = 1;
 
-    Unk02113de0 b;
-    MIi_CpuClearFast(0, &b, sizeof(b));
-    b.mUnk_7c = mUnk_20;
-    struct CommuPlayerState *t = &gCommuData.mPlayers[mUnk_20->GetAid()].mPlayerState;
-    u16 n = t->mAreaAndIcons & 0xf;
-    struct CommuArea *q = mUnk_20->mAreaMap.GetArea(n);
-    b.mUnk_54 = n;
-    b.mUnk_56 = 1;
-    b.mUnk_57 = q->mMapNumber;
-    b.mUnk_58 = q->mMapSubNumber;
-    b.mUnk_60 = q->mUnk_08;
-    b.mUnk_62 = q->mPlacementFileNumber;
-    b.mUnk_64 = 0xffff;
-    b.mUnk_66 = 0xffff;
-    b.mUnk_68 = 0xffff;
-    b.mUnk_6a = 0xffff;
-    b.mUnk_50 = q->mScreenFileId;
-    b.mUnk_6c = 0xffff;
-    b.mUnk_6e = 0xffff;
-    b.mUnk_70 = 0xffff;
-    b.mUnk_72 = 0;
-    b.mUnk_74 = 0;
-    b.mUnk_4c = 0x30000000;
-    t = &gCommuData.mPlayers[mUnk_20->GetAid()].mPlayerState;
-    b.mUnk_5e = t->mAngle;
-    b.mUnk_80 = mUnk_20->GetAid();
+    Unk02113de0 initData;
+    MIi_CpuClearFast(0, &initData, sizeof(initData));
+    initData.mUnk_7c = mCommuDataManager;
+    struct CommuPlayerState *playerState = &gCommuData.mPlayers[mCommuDataManager->GetAid()].mPlayerState;
+    u16 areaIndex = playerState->mAreaAndIcons & 0xf;
+    struct CommuArea *area = mCommuDataManager->mAreaMap.GetArea(areaIndex);
+    initData.mUnk_54 = areaIndex;
+    initData.mUnk_56 = 1;
+    initData.mUnk_57 = area->mMapNumber;
+    initData.mUnk_58 = area->mMapSubNumber;
+    initData.mUnk_60 = area->mUnk_08;
+    initData.mUnk_62 = area->mPlacementFileNumber;
+    initData.mUnk_64 = 0xffff;
+    initData.mUnk_66 = 0xffff;
+    initData.mUnk_68 = 0xffff;
+    initData.mUnk_6a = 0xffff;
+    initData.mUnk_50 = area->mScreenFileId;
+    initData.mUnk_6c = 0xffff;
+    initData.mUnk_6e = 0xffff;
+    initData.mUnk_70 = 0xffff;
+    initData.mUnk_72 = 0;
+    initData.mUnk_74 = 0;
+    initData.mUnk_4c = 0x30000000;
+    playerState = &gCommuData.mPlayers[mCommuDataManager->GetAid()].mPlayerState;
+    initData.mUnk_5e = playerState->mAngle;
+    initData.mUnk_80 = mCommuDataManager->GetAid();
     for (s32 i = 0; i < 4; i++) {
-        b.mUnk_00_a[i].mUnk_00 = 1;
+        initData.mUnk_00_a[i].mUnk_00 = 1;
         s32 x = GetPlayerState(i)->mPosition[0] << 12;
         s32 y = GetPlayerState(i)->mPosition[1] << 12;
-        b.mUnk_00_a[i].mUnk_08.mX = x;
-        b.mUnk_00_a[i].mUnk_08.mY = y;
-        b.mUnk_00_a[i].mUnk_04 = GetPlayer(i)->mPokemonId;
+        initData.mUnk_00_a[i].mUnk_08.mX = x;
+        initData.mUnk_00_a[i].mUnk_08.mY = y;
+        initData.mUnk_00_a[i].mUnk_04 = GetPlayer(i)->mPokemonId;
     }
-    if ((data_ov002_0212c264 & 1) == 0) {
-        data_ov002_0212c264 |= 1;
+    if ((gCommuFieldPokemonPlacementsGuard & 1) == 0) {
+        gCommuFieldPokemonPlacementsGuard |= 1;
     }
-    b.mUnk_44 = ((CCommuContext *) gFieldContext)->func_ov002_0210ea5c(b.mUnk_54, data_ov002_0212c268, mUnk_20);
-    b.mUnk_40 = data_ov002_0212c268;
-    b.mUnk_48 = q->mFirstActorIndex + 0x20000000;
-    InitData(&b, 1);
+    initData.mUnk_44 = ((CCommuContext *) gFieldContext)
+                           ->func_ov002_0210ea5c(initData.mUnk_54, gCommuFieldPokemonPlacements, mCommuDataManager);
+    initData.mUnk_40 = gCommuFieldPokemonPlacements;
+    initData.mUnk_48 = area->mFirstActorIndex + 0x20000000;
+    InitData(&initData, 1);
 
-    struct CommuQuest *r = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
-    gSoundManager.LoadSeqGroupTwin(r->mSeqGroup);
-    gSoundManager.StartSeq(r->mSeqIndex, 0);
-    mUnk_1c = mUnk_14->GetPlayer(-1);
+    struct CommuQuest *quest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
+    gSoundManager.LoadSeqGroupTwin(quest->mSeqGroup);
+    gSoundManager.StartSeq(quest->mSeqIndex, 0);
+    mPlayer = mUnk_14->GetPlayer(-1);
     gScreenFaders.StartFadeIn(0, 30, 1);
     gScreenFaders.StartFadeIn(1, 30, 1);
     DisableScreenFaders();
-    mUnk_20->mElapsedFrames = 1;
+    mCommuDataManager->mElapsedFrames = 1;
 }
 
 extern Unk020a1e78 data_ov002_02121764;
@@ -245,11 +247,11 @@ BOOL CCommuField::func_v11() {
 }
 
 s32 CCommuField::func_v2() {
-    s32 v1;
+    s32 questState;
 
-    if (mUnk_20->IsDisconnected() != 0) {
-        v1 = gCommuData.mQuestState;
-        if (v1 != 2 && v1 != 3) {
+    if (mCommuDataManager->IsDisconnected() != 0) {
+        questState = gCommuData.mQuestState;
+        if (questState != 2 && questState != 3) {
             gCommuData.mExitKind = 1;
             return -2;
         }
@@ -257,7 +259,7 @@ s32 CCommuField::func_v2() {
     }
     gMessageWindow.Update();
     EnableScreenFaders();
-    return UpdateContext(mUnk_14, mUnk_20);
+    return UpdateContext(mUnk_14, mCommuDataManager);
 }
 
 void CCommuField::func_v3() {
@@ -269,11 +271,11 @@ void CCommuField::func_v4() {
     CFieldScene::func_v4();
 }
 
-void CCommuField::func_v7(s32 a1) {
-    CCommuField *a0 = this;
-    a0->CFieldScene::func_v7(a1);
-    a0->mUnk_14->mFramesPerUpdate = a0->mUnk_20->mElapsedFrames;
-    a0->mUnk_20->mElapsedFrames = 0;
+void CCommuField::func_v7(s32 unused) {
+    CCommuField *field = this;
+    field->CFieldScene::func_v7(unused);
+    field->mUnk_14->mFramesPerUpdate = field->mCommuDataManager->mElapsedFrames;
+    field->mCommuDataManager->mElapsedFrames = 0;
 }
 
 void CCommuField::func_v14() {}

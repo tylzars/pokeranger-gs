@@ -654,7 +654,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
         case 7:
         case 8:
         case 9:
-            ((CCommuPlayer *) player)->func_ov002_0210ba14(4);
+            ((CCommuPlayer *) player)->PrintContentsMessage(4);
             gCommuData.mOwnPokemonIds[gCommuData.mOwnPokemonCount] = mPokemonId;
             gCommuData.mOwnPokemonCount++;
             StartSeqArcByDistance(0x1f2);
@@ -678,7 +678,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
                     iconKind = 3;
                     break;
             }
-            ((CCommuPlayer *) player)->func_ov002_0210ba14(iconKind);
+            ((CCommuPlayer *) player)->PrintContentsMessage(iconKind);
             s32 iconBit = 1 << (contents - 10);
             gCommuData.mIconBits |= (u8) iconBit;
             if (GetCommuState() == 3) {
@@ -709,7 +709,7 @@ s32 CActor::FindClearingCommuPlayer() {
         if (player && player->mEnabled != 0) {
             playerState = player->mMoveState;
             if (playerState == 9) {
-                targetId = player->mUnk_8a4;
+                targetId = player->mClearingObjectId;
                 objectId = mUnk_08;
                 if (targetId == objectId) {
                     return index;

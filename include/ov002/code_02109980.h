@@ -7,9 +7,10 @@
 #include "types.h"
 #include "ov002/code_02105db8.h"
 
-struct Unk02109980E {
+// Where the lobby upper screen draws the level points bar.
+struct LevelPointsBarLayout {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Vec2 mUnk_04;
+    /* 4 */ struct Vec2 mTilePosition;
 };
 
-extern const struct Unk02109980E data_ov002_0211fb88;
+extern const struct LevelPointsBarLayout gLevelPointsBarLayout;

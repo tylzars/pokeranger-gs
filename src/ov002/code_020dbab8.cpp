@@ -129,7 +129,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
                     context->mUpper->mSwitchState == FIELD_UPPER_SWITCH_NONE) {
                     CFieldUpperTarget *targetScreen = (CFieldUpperTarget *) context->mUpper->mScreen;
                     for (s32 i = 0; i < mPokemonCount; i++) {
-                        targetScreen->func_ov002_02109704(GetPartyIndex(mPokemon[i]), 1);
+                        targetScreen->SetPartyButtonVisible(GetPartyIndex(mPokemon[i]), TRUE);
                     }
                     mIsPartyButtonPending = FALSE;
                 }

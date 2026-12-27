@@ -86,23 +86,23 @@ CFieldUpperSingle::~CFieldUpperSingle() {}
 void CFieldUpperSingle::OnLoaded() {}
 
 void CFieldUpperSingle::InitDisplay() {
-    BgControl b28;
-    struct BgControlParams b0;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    b28.SetBg(7);
-    b0.mScreenBase = 0xc;
-    b0.mExtPlttSlot = 0;
-    b0.mAreaOver = 0;
-    b0.mKind = BG_KIND_TEXT;
-    b0.mSizeCode = 2;
-    b0.mScreenBase = 0xc;
-    b0.mCharBase = 0;
-    b0.mColorMode = 0;
-    b28.SetControl(&b0);
+    bgControl.SetBg(7);
+    bgParams.mScreenBase = 0xc;
+    bgParams.mExtPlttSlot = 0;
+    bgParams.mAreaOver = 0;
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 0xc;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(4, 0);
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
@@ -111,80 +111,80 @@ void CFieldUpperSingle::InitDisplay() {
 }
 
 void CFieldUpperSingle::InitScreen() {
-    mUnk_2390 = 0;
-    mUnk_2394 = gSaveData.GetSceneArg(0);
-    mUnk_2398 = gSaveData.GetSceneArg(1) - 1;
-    mUnk_239c = 0;
-    if (mUnk_2394 >= 0xf) {
-        mUnk_2394 = 1;
+    mLoadStep = 0;
+    mMenuNumber = gSaveData.GetSceneArg(0);
+    mNewButtonIndex = gSaveData.GetSceneArg(1) - 1;
+    mNewButtonFrames = 0;
+    if (mMenuNumber >= 0xf) {
+        mMenuNumber = 1;
     }
 }
 
 s32 CFieldUpperSingle::LoadScreen() {
-    u32 v2;
-    s32 v3;
+    u32 chapter;
+    s32 markedMask;
 
-    switch (mUnk_2390) {
+    switch (mLoadStep) {
         case 0:
-            mUnk_08.Init(1, 0);
-            mUnk_08.StartLoadMenu(1, mUnk_2394 + 0x135c, 0, 0, 0, 1, 0);
-            mUnk_2390 = 1;
+            mMenuManager.Init(1, 0);
+            mMenuManager.StartLoadMenu(1, mMenuNumber + 0x135c, 0, 0, 0, 1, 0);
+            mLoadStep = 1;
             return 0;
         case 1:
-            if (mUnk_08.AdvanceMenuLoad() != 0) {
-                if (mUnk_2394 == 6) {
-                    mUnk_23a0 = 0;
-                    v2 = gSaveData.GetSaveValue_inline()->mChapter;
-                    if (v2 == 0x21) {
-                        mUnk_08.SetButtonVisible(1, 0, 1);
-                        mUnk_08.SetButtonVisible(1, 1, 1);
-                        mUnk_08.SetButtonVisible(1, 2, 1);
-                        mUnk_08.SetButtonVisible(1, 3, 1);
-                        mUnk_08.SetButtonVisible(1, 4, 1);
+            if (mMenuManager.AdvanceMenuLoad() != FALSE) {
+                if (mMenuNumber == 6) {
+                    mMarkedButtonMask = 0;
+                    chapter = gSaveData.GetSaveValue_inline()->mChapter;
+                    if (chapter == 0x21) {
+                        mMenuManager.SetButtonVisible(1, 0, TRUE);
+                        mMenuManager.SetButtonVisible(1, 1, TRUE);
+                        mMenuManager.SetButtonVisible(1, 2, TRUE);
+                        mMenuManager.SetButtonVisible(1, 3, TRUE);
+                        mMenuManager.SetButtonVisible(1, 4, TRUE);
                         if (gSaveData.GetChapterValue(0) == 1) {
-                            mUnk_08.SetButtonAnimation(1, 0, 2);
-                            mUnk_23a0 |= 1;
+                            mMenuManager.SetButtonAnimation(1, 0, 2);
+                            mMarkedButtonMask |= 1;
                         }
                         if (gSaveData.GetChapterValue(1) == 1) {
-                            mUnk_08.SetButtonAnimation(1, 1, 2);
-                            mUnk_23a0 |= 2;
+                            mMenuManager.SetButtonAnimation(1, 1, 2);
+                            mMarkedButtonMask |= 2;
                         }
                         if (gSaveData.GetChapterValue(2) == 1) {
-                            mUnk_08.SetButtonAnimation(1, 2, 2);
-                            mUnk_23a0 |= 4;
+                            mMenuManager.SetButtonAnimation(1, 2, 2);
+                            mMarkedButtonMask |= 4;
                         }
                         if (gSaveData.GetChapterValue(4) == 1) {
-                            mUnk_08.SetButtonAnimation(1, 3, 2);
-                            mUnk_23a0 |= 8;
+                            mMenuManager.SetButtonAnimation(1, 3, 2);
+                            mMarkedButtonMask |= 8;
                         }
                         if (gSaveData.GetChapterValue(5) == 5) {
-                            mUnk_08.SetButtonAnimation(1, 4, 2);
-                            mUnk_23a0 |= 0x10;
+                            mMenuManager.SetButtonAnimation(1, 4, 2);
+                            mMarkedButtonMask |= 0x10;
                         }
-                        v3 = mUnk_23a0;
-                        if ((v3 & 0x1f) == 0x1f) {
-                            mUnk_08.SetButtonAnimation(1, 5, 6);
-                        } else if ((v3 & 0xf) == 0xf) {
-                            mUnk_08.SetButtonAnimation(1, 5, 5);
-                        } else if ((v3 & 7) == 7) {
-                            mUnk_08.SetButtonAnimation(1, 5, 4);
+                        markedMask = mMarkedButtonMask;
+                        if ((markedMask & 0x1f) == 0x1f) {
+                            mMenuManager.SetButtonAnimation(1, 5, 6);
+                        } else if ((markedMask & 0xf) == 0xf) {
+                            mMenuManager.SetButtonAnimation(1, 5, 5);
+                        } else if ((markedMask & 7) == 7) {
+                            mMenuManager.SetButtonAnimation(1, 5, 4);
                         } else {
-                            if ((v3 & 3) == 3) {
-                                mUnk_08.SetButtonAnimation(1, 5, 3);
+                            if ((markedMask & 3) == 3) {
+                                mMenuManager.SetButtonAnimation(1, 5, 3);
                             } else {
-                                mUnk_08.SetButtonVisible(1, 5, 0);
+                                mMenuManager.SetButtonVisible(1, 5, FALSE);
                             }
                         }
-                    } else if (v2 > 0x21) {
-                        mUnk_08.SetButtonAnimation(1, 0, 2);
-                        mUnk_08.SetButtonAnimation(1, 1, 2);
-                        mUnk_08.SetButtonAnimation(1, 2, 2);
-                        mUnk_08.SetButtonAnimation(1, 3, 2);
-                        mUnk_08.SetButtonAnimation(1, 4, 2);
-                        mUnk_08.SetButtonAnimation(1, 5, 6);
+                    } else if (chapter > 0x21) {
+                        mMenuManager.SetButtonAnimation(1, 0, 2);
+                        mMenuManager.SetButtonAnimation(1, 1, 2);
+                        mMenuManager.SetButtonAnimation(1, 2, 2);
+                        mMenuManager.SetButtonAnimation(1, 3, 2);
+                        mMenuManager.SetButtonAnimation(1, 4, 2);
+                        mMenuManager.SetButtonAnimation(1, 5, 6);
                     }
                 }
-                mUnk_2390 = 2;
+                mLoadStep = 2;
                 return 1;
             }
             break;
@@ -195,5 +195,5 @@ s32 CFieldUpperSingle::LoadScreen() {
 }
 
 void CFieldUpperSingle::ReleaseScreen() {
-    mUnk_08.Release();
+    mMenuManager.Release();
 }

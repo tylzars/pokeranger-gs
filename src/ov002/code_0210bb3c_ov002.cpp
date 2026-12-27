@@ -37,56 +37,56 @@ CCommuFieldState::CCommuFieldState() {
     mUnk_8c = 0;
 }
 
-void CCommuFieldState::Proc(CFieldContext *param_1, s32 a2) {
-    CCommuContext *a1 = (CCommuContext *) param_1;
-    CCommuDataManager *v1;
-    s32 v2;
-    CFieldPlayerControl *v3;
+void CCommuFieldState::Proc(CFieldContext *baseContext, s32 frames) {
+    CCommuContext *context = (CCommuContext *) baseContext;
+    CCommuDataManager *dataManage;
+    BOOL isQuestStateSet;
+    CFieldPlayerControl *control;
 
-    v1 = gCommuDataManager;
-    v1->GetAid();
-    v2 = gCommuData.mQuestState != 0;
-    if (v2) {
+    dataManage = gCommuDataManager;
+    dataManage->GetAid();
+    isQuestStateSet = gCommuData.mQuestState != 0;
+    if (isQuestStateSet) {
         return;
     }
-    a1->mActiveFlags = 0xffefcfff;
-    v3 = mPlayerControl;
-    if (v3) {
-        v3->UpdateMovement(a1);
+    context->mActiveFlags = 0xffefcfff;
+    control = mPlayerControl;
+    if (control) {
+        control->UpdateMovement(context);
     }
-    a1->mCamera.mTargetActor = a1->GetPlayer(-1);
-    a1->mCamera.mMoveFrameCount = 0;
-    a1->func_ov002_021100d8(a2);
-    CPlayerGauge *v4 = a1->mPlayerGauge;
-    s32 v5 = v4->mState;
-    if (v5 == PLAYER_GAUGE_STATE_SHOWN) {
+    context->mCamera.mTargetActor = context->GetPlayer(-1);
+    context->mCamera.mMoveFrameCount = 0;
+    context->func_ov002_021100d8(frames);
+    CPlayerGauge *gauge = context->mPlayerGauge;
+    s32 gaugeState = gauge->mState;
+    if (gaugeState == PLAYER_GAUGE_STATE_SHOWN) {
         return;
     }
-    if (v5 != PLAYER_GAUGE_STATE_HIDDEN) {
+    if (gaugeState != PLAYER_GAUGE_STATE_HIDDEN) {
         return;
     }
-    v4->mStateFrames = 0;
-    v4->SetState(PLAYER_GAUGE_STATE_SHOWING);
+    gauge->mStateFrames = 0;
+    gauge->SetState(PLAYER_GAUGE_STATE_SHOWING);
 }
 
-void CCommuFieldState::UpdateAfterField(CFieldContext *a1, s32 a2) {
-    ((CCommuContext *) a1)->func_ov002_0210fc08();
+void CCommuFieldState::UpdateAfterField(CFieldContext *context, s32 frames) {
+    ((CCommuContext *) context)->func_ov002_0210fc08();
 }
 
-void CCommuContext::func_v36(s32 a1) {
-    mUnk_239c = a1;
+void CCommuContext::func_v36(s32 bgIndex) {
+    mUnk_239c = bgIndex;
 }
 
-void CCommuContext::func_v38(s32 a1) {
-    mUnk_239e = a1;
+void CCommuContext::func_v38(s32 seqKind) {
+    mUnk_239e = seqKind;
 }
 
-void CCommuFieldState::Leave(CFieldContext *param_1) {
-    CFieldPlayer *v1;
+void CCommuFieldState::Leave(CFieldContext *context) {
+    CFieldPlayer *player;
 
-    this->CFieldNormalStateBase::Leave(param_1);
-    v1 = param_1->GetPlayer(-1);
-    v1->ResetMoveState();
+    this->CFieldNormalStateBase::Leave(context);
+    player = context->GetPlayer(-1);
+    player->ResetMoveState();
 }
 
-CCommuFieldState data_ov002_0212c4f4;
+CCommuFieldState gCommuFieldState;

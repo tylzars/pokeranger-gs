@@ -85,7 +85,7 @@
 #include "ov002/code_0210dc4c.h"
 
 CCommuWaitingRoom::CCommuWaitingRoom() {
-    mUnk_1c = 0;
+    mPlayer = 0;
 }
 
 CCommuWaitingRoom::~CCommuWaitingRoom() {}
@@ -148,14 +148,14 @@ void CCommuWaitingRoom::ReleaseResource() {
 void CCommuWaitingRoom::LoadResource() {
     CFieldContext *b = new CCommuWaitingRoomContext;
     b->SetFieldContext();
-    mUnk_20 = gCommuDataManager;
+    mCommuDataManager = gCommuDataManager;
     gCommuData.mUnk_1199 = 1;
     mUnk_14 = gFieldContext;
     mUnk_10 = (CFieldState *) &data_ov002_0212cf00;
     mUnk_14->mStateId = 26;
     Unk02113de0 a;
     MIi_CpuClearFast(0, &a, sizeof(a));
-    a.mUnk_7c = mUnk_20;
+    a.mUnk_7c = mCommuDataManager;
     a.mUnk_54 = 0;
     a.mUnk_56 = 1;
     a.mUnk_57 = 5;
@@ -173,7 +173,7 @@ void CCommuWaitingRoom::LoadResource() {
     a.mUnk_72 = 0;
     a.mUnk_74 = 0;
     a.mUnk_5e = 0x4000;
-    a.mUnk_80 = mUnk_20->GetAid();
+    a.mUnk_80 = mCommuDataManager->GetAid();
     func_ov002_02114490();
     for (s32 i = 0; i < 4; i++) {
         a.mUnk_00_a[i].mUnk_00 = 1;
@@ -192,7 +192,7 @@ void CCommuWaitingRoom::LoadResource() {
     InitData(&a, TRUE);
     gSoundManager.LoadSeqGroupTwin(0x4a);
     gSoundManager.StartSeq(0x49, 0);
-    mUnk_1c = mUnk_14->GetPlayer(-1);
+    mPlayer = mUnk_14->GetPlayer(-1);
     gScreenFaders.StartFadeIn(0, 30, 1);
     gScreenFaders.StartFadeIn(1, 30, 1);
     DisableScreenFaders();
@@ -201,14 +201,14 @@ void CCommuWaitingRoom::LoadResource() {
 BOOL CCommuWaitingRoom::func_v11() {
     LoadResource();
     mIsLoaded = TRUE;
-    mUnk_20->mElapsedFrames = 1;
+    mCommuDataManager->mElapsedFrames = 1;
     return TRUE;
 }
 
 s32 CCommuWaitingRoom::func_v2() {
     EnableScreenFaders();
     gMessageWindow.Update();
-    UpdateContext(mUnk_14, mUnk_20);
+    UpdateContext(mUnk_14, mCommuDataManager);
 }
 
 void CCommuWaitingRoom::func_v3() {
@@ -228,7 +228,7 @@ void CCommuWaitingRoom::func_ov002_02114490() {
     struct CommuPlayerState *v5;
     s32 v6;
 
-    v1 = mUnk_20;
+    v1 = mCommuDataManager;
     v2 = v1->GetAid();
     v3 = 0xa0;
     GetPlayerState(v2)->mAreaAndIcons = GetPlayerState(v2)->mAreaAndIcons & 0xf0;

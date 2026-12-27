@@ -92,32 +92,33 @@ public:
     virtual void DrawScreen();
     virtual void func_v9();
     virtual void UpdateBeforeVBlank();
-    void func_ov002_0210aa74(s32 a1, s32 a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
-    void func_ov002_0210a808();
-    s32 func_ov002_0210aa40(struct MultiPartnerParam *a1, s32 a2);
+    void QueueScreenCopy(s32 a1, s32 a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
+    void ReadMultiPlayData();
+    s32 GetSecondFramesTwin(struct MultiPartnerParam *a1, s32 a2);
 
-    /* 0008 */ MenuManager mUnk_08;
-    /* 2390 */ struct ScreenCopy mUnk_2390;
-    /* 23a4 */ s32 mUnk_23a4;
-    /* 23a8 */ struct ObjFiles *mUnk_23a8;
-    /* 23ac */ struct ObjFiles *mUnk_23ac;
-    /* 23b0 */ struct ObjFiles *mUnk_23b0;
-    /* 23b4 */ s32 mUnk_23b4;
-    /* 23b8 */ s32 mUnk_23b8;
-    /* 23bc */ s32 mUnk_23bc;
-    /* 23c0 */ s32 mUnk_23c0;
-    /* 23c4 */ s32 mUnk_23c4;
-    /* 23c8 */ s32 mUnk_23c8;
-    /* 23cc */ s32 mUnk_23cc;
-    /* 23d0 */ s32 mUnk_23d0;
-    /* 23d4 */ s32 mUnk_23d4;
-    /* 23d8 */ s32 mUnk_23d8;
-    /* 23dc */ s32 mUnk_23dc;
-    /* 23e0 */ s32 mUnk_23e0;
-    /* 23e4 */ s32 mUnk_23e4;
-    /* 23e8 */ s32 mUnk_23e8;
-    /* 23ec */ s32 mUnk_23ec;
-    /* 23f0 */ s32 mUnk_23f0;
+    /* 0008 */ MenuManager mMenuManager;
+    /* 2390 */ struct ScreenCopy mScreenCopy;
+    /* 23a4 */ s32 mLoadStep;
+    /* 23a8 */ struct ObjFiles *mPartnerImageFiles;
+    /* 23ac */ struct ObjFiles *mAssistIconFiles;
+    /* 23b0 */ struct ObjFiles *mFieldMoveIconFiles;
+    /* 23b4 */ s32 mImageIndex;
+    /* 23b8 */ s32 mAssistKind;
+    /* 23bc */ s32 mFieldMoveKind;
+    /* 23c0 */ s32 mBrowserNumber;
+    /* 23c4 */ s32 mFirstLevel;
+    /* 23c8 */ s32 mSecondLevel;
+    /* 23cc */ s32 mThirdLevel;
+    /* 23d0 */ s32 mThirdValue;
+// The frames of the second upgrade as seconds times 100.
+    /* 23d4 */ s32 mSecondValue;
+    /* 23d8 */ s32 mMultiPlayLevel;
+    /* 23dc */ s32 mGaugeMax;
+    /* 23e0 */ s32 mPower;
+    /* 23e4 */ s32 mLevelPointsNeeded;
+    /* 23e8 */ s32 mLevelPoints;
+    /* 23ec */ s32 mLevelPointsRemaining;
+    /* 23f0 */ s32 mMultiPlayPoints;
 };
 
 class CFieldUpperNormal;
@@ -140,10 +141,11 @@ public:
     virtual void func_v9();
     virtual void UpdateBeforeVBlank();
 
-    /* 0008 */ MenuManager mUnk_08;
-    /* 2390 */ s32 mUnk_2390;
-    /* 2394 */ s32 mUnk_2394;
-    /* 2398 */ s32 mUnk_2398;
-    /* 239c */ s32 mUnk_239c;
-    /* 23a0 */ s32 mUnk_23a0;
+    /* 0008 */ MenuManager mMenuManager;
+    /* 2390 */ s32 mLoadStep;
+    /* 2394 */ s32 mMenuNumber;
+    /* 2398 */ s32 mNewButtonIndex;
+// Stays 0 while the screen fades in; in menu 6 the new button gets animation 2 when it reaches 30.
+    /* 239c */ s32 mNewButtonFrames;
+    /* 23a0 */ s32 mMarkedButtonMask;
 };

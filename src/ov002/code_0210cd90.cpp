@@ -161,8 +161,8 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
     for (s32 i = 0; i < 4; i++) {
         func_v39(i)->func_v3(1);
         CCommuPlayer *p = (CCommuPlayer *) data_ov002_0212c838.AddActor(NULL, 1);
-        p->mUnk_8aa = i;
-        p->func_ov002_0210b994(i);
+        p->mAid = i;
+        p->SetPlayerName(i);
         if (mUnk_5698 != NULL) {
             CFieldTargetObject *o = mUnk_5698->AddTargetObject(27);
             o->SetData(v6, 0);
@@ -171,7 +171,7 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
         }
         if (!b->IsConnected(i) && (*v10 != 2 || !(*v11 & (1 << i)))) {
             p->Disable();
-            p->func_ov002_0210ba04();
+            p->HideText();
             continue;
         }
         p->SetPosition(&a->mUnk_00_a[i].mUnk_08);
@@ -187,13 +187,13 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
             p->Enable();
             p->mMaxSpeed = 0x1800;
             if (func_ov002_0210d3ec_inline2(v12)) {
-                p->func_ov002_0210b9f4();
+                p->ShowText();
             } else {
-                p->func_ov002_0210ba04();
+                p->HideText();
             }
         } else {
             p->Disable();
-            p->func_ov002_0210ba04();
+            p->HideText();
         }
         p->StopMoving();
         s32 y = p->GetPosition()->mY;
@@ -209,7 +209,7 @@ void CCommuContext::InitField(Unk0203f4a8 *a) {
                 p->mInvincibleTimer = 120;
             }
         } else {
-            p->func_ov002_0210b9d0();
+            p->PrintPlayerName();
         }
         func_v40(i, gCommuData.mPlayers[i].mPokemonId);
     }
@@ -333,10 +333,10 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
                             p->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
                                              gCommuData.mPlayers[i].mPlayerState.mPosition[1] << 12);
                             p->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
-                            p->func_ov002_0210b72c();
+                            p->SetCapturingAndShowIcon();
                         }
                     } else if (p->mMoveState != 3 && p->mMoveState != 5 && p->mUnk_1d8.mKind == 4) {
-                        p->func_ov002_0210b764();
+                        p->HideCapturingIcon();
                     }
                     if (!v5 || func_ov002_0210dccc_inline2(i, q)) {
                         p->StopMoving();
@@ -538,7 +538,7 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
         case 9:
             v2->mPosition[0] = v1->GetPosition()->mX >> 0xc;
             v2->mPosition[1] = v1->GetPosition()->mY >> 0xc;
-            v2->mAngle = ((CCommuPlayer *) v1)->mUnk_8a4;
+            v2->mAngle = ((CCommuPlayer *) v1)->mClearingObjectId;
             break;
         case 3:
             v2->mAngle = v1->mFacingAngle;
@@ -679,7 +679,7 @@ s32 CCommuContext::func_ov002_0210ea5c(s32 a1, struct Unkov002_0212c268 *a2, CCo
 void *CCommuContext::GetState(s32 a1) {
     switch (a1) {
         case 1:
-            return &data_ov002_0212c4f4;
+            return &gCommuFieldState;
         case 4:
             return &data_ov002_0212c858;
         case 0xa:

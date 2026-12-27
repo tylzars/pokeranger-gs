@@ -258,11 +258,11 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
             v10 = FX_Atan2Idx(dy, dx);
             mUnk_08->SetAnim(0x10, 0);
             mUnk_08->SetFacingAngle(v10);
-            ((CCommuPlayer *) a1->GetPlayer(-1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
+            ((CCommuPlayer *) a1->GetPlayer(-1))->SetClearingObject(mUnk_0c->mUnk_08);
             mUnk_2cc = 2;
             break;
         case 2:
-            ((CCommuPlayer *) a1->GetPlayer(v2 - 1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
+            ((CCommuPlayer *) a1->GetPlayer(v2 - 1))->SetClearingObject(mUnk_0c->mUnk_08);
             v11 = mUnk_0c;
             if (v11->IsOn() != 0 || mUnk_0c->mEnabled == 0) {
                 mUnk_2cc = 5;

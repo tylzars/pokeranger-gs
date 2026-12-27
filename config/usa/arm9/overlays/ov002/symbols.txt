@@ -1190,9 +1190,9 @@ _ZN17CFieldUpperTarget12UpdateScreenEv kind:function(arm,size=0x18) addr:0x02109
 _ZN17CFieldUpperTarget10DrawScreenEv kind:function(arm,size=0x10) addr:0x02109628
 _ZN17CFieldUpperTarget7func_v9Ev kind:function(arm,size=0x10) addr:0x02109638
 _ZN17CFieldUpperTarget18UpdateBeforeVBlankEv kind:function(arm,size=0x10) addr:0x02109648
-_ZN17CFieldUpperTarget19func_ov002_02109658Eii kind:function(arm,size=0x1c) addr:0x02109658
-_ZN17CFieldUpperTarget19func_ov002_02109674Eii kind:function(arm,size=0x90) addr:0x02109674
-_ZN17CFieldUpperTarget19func_ov002_02109704Eii kind:function(arm,size=0x1c) addr:0x02109704
+_ZN17CFieldUpperTarget21SetMatchMarkerVisibleEii kind:function(arm,size=0x1c) addr:0x02109658
+_ZN17CFieldUpperTarget21SetPartyMemberMatchedEii kind:function(arm,size=0x90) addr:0x02109674
+_ZN17CFieldUpperTarget21SetPartyButtonVisibleEii kind:function(arm,size=0x1c) addr:0x02109704
 _ZN16CFieldUpperLobbyC1Ev kind:function(arm,size=0x44) addr:0x02109720
 _ZN16CFieldUpperLobbyD1Ev kind:function(arm,size=0x24) addr:0x02109764
 _ZN16CFieldUpperLobbyD0Ev kind:function(arm,size=0x2c) addr:0x02109788
@@ -1205,9 +1205,9 @@ _ZN16CFieldUpperLobby12UpdateScreenEv kind:function(arm,size=0x18) addr:0x0210a7
 _ZN16CFieldUpperLobby10DrawScreenEv kind:function(arm,size=0x10) addr:0x0210a7d8
 _ZN16CFieldUpperLobby7func_v9Ev kind:function(arm,size=0x10) addr:0x0210a7e8
 _ZN16CFieldUpperLobby18UpdateBeforeVBlankEv kind:function(arm,size=0x10) addr:0x0210a7f8
-_ZN16CFieldUpperLobby19func_ov002_0210a808Ev kind:function(arm,size=0x238) addr:0x0210a808
-_ZN16CFieldUpperLobby19func_ov002_0210aa40EP17MultiPartnerParami kind:function(arm,size=0x34) addr:0x0210aa40
-_ZN16CFieldUpperLobby19func_ov002_0210aa74Eiitttttt kind:function(arm,size=0x54) addr:0x0210aa74
+_ZN16CFieldUpperLobby17ReadMultiPlayDataEv kind:function(arm,size=0x238) addr:0x0210a808
+_ZN16CFieldUpperLobby19GetSecondFramesTwinEP17MultiPartnerParami kind:function(arm,size=0x34) addr:0x0210aa40
+_ZN16CFieldUpperLobby15QueueScreenCopyEiitttttt kind:function(arm,size=0x54) addr:0x0210aa74
 _ZN11CCommuFieldC2Ev kind:function(arm,size=0x28) addr:0x0210aac8
 _ZN11CCommuFieldC1Ev kind:function(arm,size=0x28) addr:0x0210aaf0
 _ZN11CCommuFieldD1Ev kind:function(arm,size=0x14) addr:0x0210ab18
@@ -1228,17 +1228,17 @@ _ZN11CCommuField8func_v14Ev kind:function(arm,size=0x4) addr:0x0210b5b8
 _ZN12CCommuPlayerC1Ev kind:function(arm,size=0xdc) addr:0x0210b5bc
 _ZN12CCommuPlayer6UpdateEi kind:function(arm,size=0x68) addr:0x0210b698
 _ZN12CCommuPlayer4DrawEv kind:function(arm,size=0x2c) addr:0x0210b700
-_ZN12CCommuPlayer19func_ov002_0210b72cEv kind:function(arm,size=0x38) addr:0x0210b72c
-_ZN12CCommuPlayer19func_ov002_0210b764Ev kind:function(arm,size=0x10) addr:0x0210b764
-_ZN12CCommuPlayer19func_ov002_0210b774Ei kind:function(arm,size=0x10) addr:0x0210b774
+_ZN12CCommuPlayer23SetCapturingAndShowIconEv kind:function(arm,size=0x38) addr:0x0210b72c
+_ZN12CCommuPlayer17HideCapturingIconEv kind:function(arm,size=0x10) addr:0x0210b764
+_ZN12CCommuPlayer17SetClearingObjectEi kind:function(arm,size=0x10) addr:0x0210b774
 _ZN12CCommuPlayer9KnockBackEiiiiii kind:function(arm,size=0x198) addr:0x0210b784
 _ZN12CCommuPlayer16StartMoveBySpeedEP4Vec2i kind:function(arm,size=0x34) addr:0x0210b91c
-_ZN12CCommuPlayer19func_ov002_0210b950Ev kind:function(arm,size=0x44) addr:0x0210b950
-_ZN12CCommuPlayer19func_ov002_0210b994Ei kind:function(arm,size=0x3c) addr:0x0210b994
-_ZN12CCommuPlayer19func_ov002_0210b9d0Ev kind:function(arm,size=0x24) addr:0x0210b9d0
-_ZN12CCommuPlayer19func_ov002_0210b9f4Ev kind:function(arm,size=0x10) addr:0x0210b9f4
-_ZN12CCommuPlayer19func_ov002_0210ba04Ev kind:function(arm,size=0x10) addr:0x0210ba04
-_ZN12CCommuPlayer19func_ov002_0210ba14Ei kind:function(arm,size=0x60) addr:0x0210ba14
+_ZN12CCommuPlayer19ResetColorAndTimersEv kind:function(arm,size=0x44) addr:0x0210b950
+_ZN12CCommuPlayer13SetPlayerNameEi kind:function(arm,size=0x3c) addr:0x0210b994
+_ZN12CCommuPlayer15PrintPlayerNameEv kind:function(arm,size=0x24) addr:0x0210b9d0
+_ZN12CCommuPlayer8ShowTextEv kind:function(arm,size=0x10) addr:0x0210b9f4
+_ZN12CCommuPlayer8HideTextEv kind:function(arm,size=0x10) addr:0x0210ba04
+_ZN12CCommuPlayer20PrintContentsMessageEi kind:function(arm,size=0x60) addr:0x0210ba14
 _ZN12CCommuPlayer14ResetMoveStateEv kind:function(arm,size=0x60) addr:0x0210ba74
 _ZN12CCommuPlayer14OnTouchPressedEP13CFieldContextii kind:function(arm,size=0x8) addr:0x0210bad4
 _ZN12CCommuPlayerD0Ev kind:function(arm,size=0x60) addr:0x0210badc weak
@@ -2060,7 +2060,7 @@ gBehaviorScriptNumbers kind:data(any) addr:0x0211fae8
 @7895 kind:data(any) addr:0x0211fb30 local
 @7897 kind:data(any) addr:0x0211fb4c local
 @7987 kind:data(any) addr:0x0211fb68 local
-data_ov002_0211fb88 kind:data(any) addr:0x0211fb88
+gLevelPointsBarLayout kind:data(any) addr:0x0211fb88
 @8559 kind:data(any) addr:0x0211fb94 local
 data_ov002_0211fbc4 kind:data(byte[5]) addr:0x0211fbc4 local
 @7608 kind:data(any) addr:0x0211fbcc local
@@ -2688,10 +2688,10 @@ gFieldUpper kind:bss(size=0x20) addr:0x02129980
 data_ov002_021299a0 kind:bss(size=0x4) addr:0x021299a0
 @2965 kind:bss addr:0x021299a4 local
 data_ov002_021299b0 kind:bss(size=0x28b4) addr:0x021299b0
-data_ov002_0212c264 kind:bss addr:0x0212c264
-data_ov002_0212c268 kind:bss(size=0x280) addr:0x0212c268
+gCommuFieldPokemonPlacementsGuard kind:bss addr:0x0212c264
+gCommuFieldPokemonPlacements kind:bss(size=0x280) addr:0x0212c268
 @7046 kind:bss addr:0x0212c4e8 local
-data_ov002_0212c4f4 kind:bss(size=0x90) addr:0x0212c4f4
+gCommuFieldState kind:bss(size=0x90) addr:0x0212c4f4
 @7217 kind:bss addr:0x0212c584 local
 data_ov002_0212c590 kind:bss(size=0x14) addr:0x0212c590
 data_ov002_0212c5a4 kind:bss addr:0x0212c5a4
