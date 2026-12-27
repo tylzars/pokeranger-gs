@@ -4,7 +4,7 @@
 #include "main/code_02010000.h"
 #include "ov003/code_020d00c0_ov003.h"
 
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 
 class CCaptureCheckReleaseState;
 struct CG2DCell;
@@ -35,7 +35,7 @@ public:
     /* 1c */ CActorManage mUnk_1c;
     /* 30 */ CActor *mUnk_30;
     /* 34 */ CActor *mUnk_34;
-    /* 38 */ struct Unkov003_020f26f4B *mUnk_38;
+    /* 38 */ struct CapturePokemonParam *mUnk_38;
     /* 3c */ struct PokeParam *mUnk_3c;
 };
 

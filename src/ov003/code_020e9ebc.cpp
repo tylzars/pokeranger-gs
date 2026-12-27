@@ -62,7 +62,7 @@ void CapturePartyAssist::SetPartyPokemon(s32 pokemonId, s32 upgrade, s32 hits) {
     mCaptureParam = gCapturePokemonTable.GetEntry(mPokemonId);
     mSkillParam = gPokemonSkillTable.GetEntry(mSkillIndex);
     mPower = 0x100;
-    mAttacksLeft = mCaptureParam->mUnk_4d;
+    mAttacksLeft = mCaptureParam->mAssistAttackCount;
     mHitsLeft = mMaxHits = hits;
     mIsPartnerAssist = FALSE;
 }
@@ -73,7 +73,7 @@ void CapturePartyAssist::SetPartnerPokemon(s32 pokemonId, s32 power, s32 skillNu
     mPokeParam = gPokeParamTable.GetEntry(mPokemonId);
     mCaptureParam = gCapturePokemonTable.GetEntry(mPokemonId);
     mSkillParam = gPokemonSkillTable.GetEntry(mSkillIndex);
-    mAttacksLeft = mCaptureParam->mUnk_4d;
+    mAttacksLeft = mCaptureParam->mAssistAttackCount;
     mPower = power;
     mMaxHits = hits;
     mHitsLeft = hits;
@@ -86,7 +86,7 @@ void CapturePartyAssist::SetMultiPlayPokemon(s32 pokemonId, s32 power, s32 skill
     mPokeParam = gPokeParamTable.GetEntry(mPokemonId);
     mCaptureParam = gCapturePokemonTable.GetEntry(mPokemonId);
     mSkillParam = gPokemonSkillTable.GetEntry(mSkillIndex);
-    mAttacksLeft = mCaptureParam->mUnk_4d;
+    mAttacksLeft = mCaptureParam->mAssistAttackCount;
     mPower = power;
     mMaxHits = hits;
     mHitsLeft = hits;
@@ -268,7 +268,7 @@ void CapturePartyAssist::Update(s32 frames) {
             if (UpdateLoading() == FALSE) {
                 return;
             }
-            mActor.mUnk_1d4.mUnk_08 = mCaptureParam->mUnk_44 >> 1 << 0xc;
+            mActor.mUnk_1d4.mUnk_08 = mCaptureParam->mHitDiameter >> 1 << 0xc;
             mActor.mUnk_1e0 = 0;
             mState = CAPTURE_PARTY_ASSIST_STATE_LOADED;
             break;

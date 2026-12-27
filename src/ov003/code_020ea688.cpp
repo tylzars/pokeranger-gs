@@ -12,7 +12,7 @@
 static inline void UpdateAct_inline(struct CapturePartyAssist *a0) {
     a0->mShowsEntryActor = TRUE;
     a0->mActStep = CAPTURE_PARTY_ASSIST_ACT_WAIT;
-    a0->mTimer = a0->mCaptureParam->mUnk_4c;
+    a0->mTimer = a0->mCaptureParam->mAssistWaitFrameCount;
     if (a0->mAttacksLeft != 0) {
         a0->mAttacksLeft--;
     }

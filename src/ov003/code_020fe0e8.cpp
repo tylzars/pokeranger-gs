@@ -88,8 +88,8 @@ s32 func_ov003_020fe0e8(s32 *a0) {
     gCaptureData.AddPokemon((u16) *a0, 0, 0, 0);
     CapturePokemonEntry *pD = gCaptureData.mPokemon;
     v2 = new CCapturePokemonNormalState;
-    v3 = v1->func_ov003_020f37b8(0, 1, pD, v2);
-    v3->mUnk_212 = v3->mUnk_212 | 4;
+    v3 = v1->AddEntryPokemon(0, 1, pD, v2);
+    v3->mFlags = v3->mFlags | CAPTURE_POKEMON_FLAG_AI;
     v4 = (CCaptureUpperNormalScreen *) gCurrentCaptureContext->mUpper->mScreen;
     v4->CollectPokemonRows();
     v4->PrintPokemonNames();
@@ -131,7 +131,7 @@ s32 func_ov003_020fe224(void) {
 }
 
 void func_ov003_020fe250(void) {
-    gCapturePokemonManage->func_ov003_020f3b38();
+    gCapturePokemonManage->HasPokemonLeft();
 }
 
 s32 func_ov003_020fe268(void) {
@@ -167,7 +167,7 @@ s32 func_ov003_020fe2b8(s32 *a0) {
 }
 
 s32 func_ov003_020fe310(UnkS32x3 *a0) {
-    CActor *v1 = gCapturePokemonManage->func_ov003_020f3408(a0->mUnk_00);
+    CActor *v1 = gCapturePokemonManage->FindPokemon(a0->mUnk_00);
 
     if (v1 != NULL) {
         v1->SetPositionXY(a0->mUnk_04 << 12, a0->mUnk_08 << 12);

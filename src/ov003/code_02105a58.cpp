@@ -355,13 +355,13 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     s32 v27;
     class CCaptureUpperNormalScreen *v28;
     ActorIterator sp14;
-    struct Unkov003_020f3968Z sp1c;
+    struct CapturePokemonSpawnEntry sp1c;
 
     mUnk_10 = 0x14;
     v1 = func_ov003_02106360_entry(mUnk_0c, mUnk_14);
-    sp1c.mUnk_04 = v1->mDirectionKind;
-    sp1c.mUnk_06 = v1->mLoops;
-    sp1c.mUnk_08 = 0;
+    sp1c.mPokemonId = v1->mDirectionKind;
+    sp1c.mGuardState = v1->mLoops;
+    sp1c.mUnused08 = 0;
     v3 = &data_ov003_02126550;
     CSkyCapturePokemon *v4 = new CSkyCapturePokemon;
     v5 = GetPokemonManage();
@@ -381,7 +381,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
         return;
     }
     v10 = new CCapturePokemonNormalState;
-    v5->func_ov003_020f3968(v9, mUnk_18, &sp1c, v10, v4);
+    v5->AddPokemonActor(v9, mUnk_18, &sp1c, v10, v4);
     V02106360 pos = *(V02106360 *) &v1->mCellBankIndex;
     if (pos.x < 0) {
         pos.y >>= 0xc;
@@ -392,7 +392,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
         pos.y = v22 * v23[(v24 >> 4 << 1) + 1] + 0x60000;
     }
     v4->SetPositionXY(pos.x + 0x100000, pos.y);
-    v4->mUnk_21a = 1;
+    v4->mCaptureStatus = 1;
     v4->mUnk_4000 = v4->mUnk_4000 | 2;
     v26 = mUnk_14 + 1;
     mUnk_14 = v26;

@@ -565,14 +565,14 @@ s32 CCapturePichuSupport::CheckSkillHits() {
                         hitCircle.mY -= 0x56000;
                         hitCircle.mY += FX_Mul(effect->mDrawImp.mScaleX, 0x50000);
                     }
-                    s32 hit = pokemonManage->func_ov003_020f3c80(&hitCircle);
+                    s32 hit = pokemonManage->GetCircleHitBits(&hitCircle);
                     if (hit != 0) {
                         effect->mHitTimer = 0x1e;
                         for (s32 k = 0; k < 8; k++) {
                             if ((hit & (1 << k)) != 0) {
-                                CCapturePokemon *pokemon = pokemonManage->func_ov003_020f3408(k);
+                                CCapturePokemon *pokemon = pokemonManage->FindPokemon(k);
                                 s32 rate;
-                                if (pokemon->mUnk_1e8 == 1) {
+                                if (pokemon->mGuardState == 1) {
                                     rate = FX_Mul(gPichuSupportSettings.mSkillSettings[i].mGuardDamageRate,
                                                   support->mPowerScale);
                                 } else {
@@ -581,7 +581,7 @@ s32 CCapturePichuSupport::CheckSkillHits() {
                                 }
                                 s32 effectiveness =
                                     GetEffectivenessFactor(gPichuSupportSettings.mSkillSettings[i].mAssistKind,
-                                                           pokemon->mUnk_24c->mAssistRateIndex);
+                                                           pokemon->mPokeParam->mAssistRateIndex);
                                 u16 damage = support->mPower * FX_Mul(rate, effectiveness) >> 0xc;
                                 if (damage < 1) {
                                     damage = 1;

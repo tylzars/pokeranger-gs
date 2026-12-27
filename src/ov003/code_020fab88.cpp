@@ -62,7 +62,7 @@ void CCaptureWinState::Init(CCaptureContext *param_1) {
     gSoundManager.LoadSeqGroup(0x57);
     gSoundManager.StartSeq(0x56, 0);
     param_1->ResetCapture();
-    gCapturePokemonManage->func_ov003_020f3e28();
+    gCapturePokemonManage->RemoveAllPokemon();
     param_1->mProgress = 4;
     (gCapturePlayerManage)->StopPichuSupport();
     a0->mUnk_08 = 0;
@@ -89,7 +89,7 @@ s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, CCaptureC
             a1->RequestState(CAPTURE_STATE_REWARD);
         }
         if (mUnk_08 == 0xa && (v2 = a1->mBonusPointsDisplay) != 0 && (gCaptureData.mSetup.mFlags & 1) == 0) {
-            v2->Start(gCapturePokemonManage->mUnk_1c);
+            v2->Start(gCapturePokemonManage->mLastEarnedPoints);
         }
         if (mUnk_08 == 0x78) {
             gSoundManager.LoadSeqGroup(0x57);

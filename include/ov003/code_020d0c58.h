@@ -134,7 +134,7 @@ struct CaptureBuffers {
 };
 
 extern struct CapturePlayerManage gCapturePlayerManageObject;
-extern class CCapturePokemonManage data_ov003_02122174;
+extern class CCapturePokemonManage gCapturePokemonManageObject;
 
 struct CapturePlayerManage;
 struct CapturePlayerManage *GetPlayerManage(void);

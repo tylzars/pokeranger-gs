@@ -112,7 +112,7 @@ void CSkyCapturePokemon::Update(s32 a1) {
             mHeightMotion.StartJump(0x8000, 0x1e, 0);
         } else if (v7 >= 0x3c) {
             mUnk_3ffc = 0;
-            mUnk_21a = 0;
+            mCaptureStatus = 0;
             mUnk_4000 &= ~2;
         }
         CCaptureActor::Update(a1);
@@ -122,7 +122,7 @@ void CSkyCapturePokemon::Update(s32 a1) {
     if ((mUnk_4000 & 1) == 0) {
         return;
     }
-    if (mUnk_21a != 0) {
+    if (mCaptureStatus != 0) {
         return;
     }
     Vec2 *pos = GetPosition();

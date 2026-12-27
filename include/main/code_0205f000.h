@@ -305,7 +305,7 @@ extern PokemonSkillTable gPokemonSkillTable;
 extern CommuQuestTable gCommuQuestTable;
 extern CommuAreaObjectTable gCommuAreaObjectTable;
 
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 
 class CapturePokemonTable {
 public:
@@ -314,7 +314,7 @@ public:
     void Init();
     void Load(s32 a1);
     void Unload();
-    struct Unkov003_020f26f4B *GetEntry(s32 a1);
+    struct CapturePokemonParam *GetEntry(s32 a1);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ CCsv2BinData mFile;

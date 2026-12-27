@@ -74,7 +74,7 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     param_1->mUnk_128c.func_ov003_02114a94();
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
-    gCapturePokemonManage->func_ov003_020f3e28();
+    gCapturePokemonManage->RemoveAllPokemon();
     param_1->mUnk_23b0->func_ov003_02117324();
     param_1->mUnk_23b0->func_ov003_021173fc();
     UnkStruct_02113da0 *sub = &param_1->mUnk_e60;

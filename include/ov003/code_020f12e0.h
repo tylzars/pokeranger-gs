@@ -13,7 +13,7 @@ class CCapturePokemon;
 struct Unk01ff8050B;
 class CCapturePokemon;
 class CCapturePokemon;
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 class CCaptureActorDataManage;
 
 void RequestCapturePokemonFiles(s32 pokemonId, CCaptureActorDataManage *dataManage);

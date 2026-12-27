@@ -95,7 +95,7 @@
 #include "ov003/code_020edb9c.h"
 #include "fx_mtx44.h"
 
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 
 CCapturePlayer::CCapturePlayer() : mLinkedPlayer(NULL) {
     mKind = 0;
@@ -639,7 +639,7 @@ void CCapturePlayer::UpdateGaugeButtons() {
     if (gCaptureData.mPokemon[0].mPokemonId == 0xb5) {
         return;
     }
-    if (gCapturePokemonManage->func_ov003_020f3bb0() != 0) {
+    if (gCapturePokemonManage->IsAnyGuarding() != FALSE) {
         if (gPlayerGauge->IsButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT) == 0) {
             return;
         }
@@ -1574,15 +1574,15 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
         return 0;
     }
     gPokeParamTable.GetEntry(pokemonId);
-    struct Unkov003_020f26f4B *capturePokemon = gCapturePokemonTable.GetEntry(pokemonId & 0xffff);
+    struct CapturePokemonParam *capturePokemon = gCapturePokemonTable.GetEntry(pokemonId & 0xffff);
     mParty[mPartyCount].mPokemonId = pokemonId;
-    mParty[mPartyCount].mUsesLeft = capturePokemon->mUnk_4b;
-    mParty[mPartyCount].mMaxUses = capturePokemon->mUnk_4b;
+    mParty[mPartyCount].mUsesLeft = capturePokemon->mAssistUses;
+    mParty[mPartyCount].mMaxUses = capturePokemon->mAssistUses;
     mParty[mPartyCount].mRechargeLeft = 0;
     mParty[mPartyCount].mIsRefilling = FALSE;
     if (partnerKind != 1) {
-        mParty[mPartyCount].mBaseRechargeFrames = capturePokemon->mUnk_3c;
-        mParty[mPartyCount].mRechargeLength = capturePokemon->mUnk_3c;
+        mParty[mPartyCount].mBaseRechargeFrames = capturePokemon->mAssistRechargeFrameCount;
+        mParty[mPartyCount].mRechargeLength = capturePokemon->mAssistRechargeFrameCount;
         if (partnerKind == 2) {
             mAssistManage->AddPartyAssist(mParty[mPartyCount].mPokemonId, GetEntry()->mUnk_1d != 0);
         } else {
@@ -1642,7 +1642,7 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     s32 skillNumber;
     struct Unkov003_020dcb58T *row;
     s32 rowIndex;
-    struct Unkov003_020f26f4B *capturePokemon;
+    struct CapturePokemonParam *capturePokemon;
     s32 rowCount;
 
     struct Unkov002_02117438_6 {
@@ -1694,8 +1694,8 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     gPokeParamTable.GetEntry(pokemonId);
     capturePokemon = gCapturePokemonTable.GetEntry((u16) pokemonId);
     mParty[mPartyCount].mPokemonId = pokemonId;
-    mParty[mPartyCount].mUsesLeft = capturePokemon->mUnk_4b;
-    mParty[mPartyCount].mMaxUses = capturePokemon->mUnk_4b;
+    mParty[mPartyCount].mUsesLeft = capturePokemon->mAssistUses;
+    mParty[mPartyCount].mMaxUses = capturePokemon->mAssistUses;
     mParty[mPartyCount].mRechargeLeft = 0;
     mParty[mPartyCount].mIsRefilling = FALSE;
     record = func_ov003_020ffa44(gCurrentCaptureContext);
@@ -1745,7 +1745,7 @@ s32 CCapturePlayer::CheckAssistButton() {
     struct CaptureCommand command;
 
     commandManage = gCaptureCommandManage;
-    if (gCapturePokemonManage->func_ov003_020f3b38() == 0) {
+    if (gCapturePokemonManage->HasPokemonLeft() == FALSE) {
         return 0;
     }
     if ((*&gCurrentCaptureContext)->mState != CAPTURE_STATE_NORMAL) {
@@ -1808,7 +1808,7 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
     commandManage = gCaptureCommandManage;
     pokemonManage = gCapturePokemonManage;
     if (mPokeAssist.GetActiveKind() != 0) {
-        if (pokemonManage->func_ov003_020f3b38() == 0) {
+        if (pokemonManage->HasPokemonLeft() == FALSE) {
             playerIndex = mPlayerIndex;
             command.mCommand = 0x85;
             command.mArgs.mUnk_00_3[0] = 0xff;
@@ -1888,7 +1888,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
             menu = GetPartyMenu(this);
             menu->mItems[i].mRechargeRatio = rechargeRatio;
             menu->mItems[i].mIsRefilling = isRefilling;
-            effectiveness = pokemonManage->func_ov003_020f3da0(mParty[i].mAssistKind);
+            effectiveness = pokemonManage->GetEffectivenessBits(mParty[i].mAssistKind);
             GetPartyMenu(this)->mItems[i].mEffectivenessBits = effectiveness;
         }
     }
@@ -1906,7 +1906,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
             if (mAssistManage->CheckAssistHitsTaken() != FALSE && mContext->IsSinglePlay() != 0) {
                 mParty[mPartyIndex].mUsesLeft = 0;
             }
-            if (pokemonManage->func_ov003_020f3b38() == 0) {
+            if (pokemonManage->HasPokemonLeft() == FALSE) {
                 mAssistManage->CancelCurrentAssist();
                 mPartyIndex = -1;
             }
@@ -1973,7 +1973,7 @@ s32 CCapturePlayer::CheckEffectiveAssist() {
             pokemon = CCapturePokemonManage::Next(&iterator);
             if (pokemon) {
                 do {
-                    if (GetEffectivenessLevel(assistKind, pokemon->mUnk_24c->mAssistRateIndex) >= 2) {
+                    if (GetEffectivenessLevel(assistKind, pokemon->mPokeParam->mAssistRateIndex) >= 2) {
                         mStats.mUsedEffectiveAssist = 1;
                         return 1;
                     }
@@ -2018,7 +2018,7 @@ void CCapturePlayer::CheckPichuSupportHits() {
 s32 CCapturePlayer::CheckRunawayButton() {
     s32 button;
 
-    if (gCapturePokemonManage->func_ov003_020f3b38() == 0) {
+    if (gCapturePokemonManage->HasPokemonLeft() == FALSE) {
         return 0;
     }
     if (gCurrentCaptureContext->mState != CAPTURE_STATE_NORMAL) {
@@ -2319,7 +2319,7 @@ s32 CCapturePlayer::HitPokemonInCircle() {
             struct Vec2 circlePos = pos;
 
             if (mCircle.ContainsPoint(&circlePos)) {
-                if (pokemon->mUnk_1e8 != 1) {
+                if (pokemon->mGuardState != 1) {
                     isAllImmune = FALSE;
                 }
                 hitBits |= 1 << (u8) pokemon->mUnk_08;
@@ -2411,7 +2411,7 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
             struct Vec2 circlePos = pos;
 
             if (self->mCircle.ContainsPoint(&circlePos)) {
-                if (pokemon->mUnk_1e8 != 1) {
+                if (pokemon->mGuardState != 1) {
                     isAllImmune = FALSE;
                 }
                 hitBits |= 1 << (u8) pokemon->mUnk_08;
@@ -2559,7 +2559,7 @@ s32 CCapturePlayer::CheckBodyHit() {
     pokemon = CCapturePokemonManage::Next(&iterator);
     if (pokemon) {
         do {
-            if (pokemon->mUnk_21a == 0 && pokemon->mUnk_1e0 != 0) {
+            if (pokemon->mCaptureStatus == 0 && pokemon->mUnk_1e0 != 0) {
                 Unkov003_020e16d0V pos = pokemon->mUnk_1d4;
                 if (IsPenInCircle((Vec3 *) &pos) != FALSE ||
                     (mLinkedPlayer == NULL && mStylerLine.FindSegmentInCircle((Vec3 *) &pos))) {
@@ -2615,8 +2615,8 @@ s32 CCapturePlayer::CheckSkillHit() {
     }
     iterator.Init(pokemonManage);
     while ((pokemon = CCapturePokemonManage::Next(&iterator)) != NULL) {
-        if (pokemon->mUnk_21b == 2) {
-            value = ReduceDamage((s16) pokemon->mUnk_2c38->mUnk_0c[2], cutLevel);
+        if (pokemon->mSpecialKind == 2) {
+            value = ReduceDamage((s16) pokemon->mSkillSet->mUnk_0c[2], cutLevel);
             command.mTarget = mPlayerIndex;
             command.mCommand = 0x82;
             command.mArgs.mUnk_00_2[0] = value;
@@ -2626,9 +2626,9 @@ s32 CCapturePlayer::CheckSkillHit() {
             return 1;
         }
         for (skillSlot = 0; skillSlot < 6; skillSlot++) {
-            skill = pokemon->mUnk_2c38 ? pokemon->mUnk_2c38->mUnk_18[skillSlot] : NULL;
+            skill = pokemon->mSkillSet ? pokemon->mSkillSet->mUnk_18[skillSlot] : NULL;
             if (skill != NULL && skill->mIsRunning != FALSE) {
-                command.mArgs.mUnk_00_2[0] = ReduceDamage((s16) pokemon->mUnk_2c38->mUnk_0c[skillSlot], cutLevel);
+                command.mArgs.mUnk_00_2[0] = ReduceDamage((s16) pokemon->mSkillSet->mUnk_0c[skillSlot], cutLevel);
                 effectCount = skill->mEffectCount;
                 for (effectIndex = 0; effectIndex < effectCount; effectIndex++) {
                     effect = effectIndex < skill->mEffectCount ? &skill->mEffects[effectIndex] : NULL;
@@ -2923,7 +2923,7 @@ s32 CCapturePlayer::HitPokemonInDelta() {
     commandManage = gCaptureCommandManage;
     iterator.Init((*&gCapturePokemonManage));
     for (pokemon = CCapturePokemonManage::Next(&iterator); pokemon; pokemon = CCapturePokemonManage::Next(&iterator)) {
-        isInside = pokemon->mUnk_1ea != 0;
+        isInside = pokemon->mPoints != 0;
         if (isInside != 0) {
             pokemonAlias = pokemon;
             if (mPlayerManage->IsPointInDelta(pokemonAlias->GetPosition()) != 0) {

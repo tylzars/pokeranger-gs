@@ -71,7 +71,7 @@
 #include "ov003/code_021198c8.h"
 #include "ov003/code_020dd640.h"
 
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 
 CCaptureCheckReleaseState::CCaptureCheckReleaseState() {}
 
@@ -81,7 +81,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     CActorDataManage *v6;
     ActorData *v7;
     s32 v3;
-    struct Unkov003_020f26f4B *v2;
+    struct CapturePokemonParam *v2;
     CActorManage *v1;
 
     mUnk_14 = gCaptureData.mPokemon[0].mPokemonId;
@@ -100,17 +100,17 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     v2 = mUnk_38;
     v3 = 0x4c;
     for (v4 = 0; v4 < 4; v4++) {
-        if (mUnk_38->mUnk_40[v4] >= 0xf) {
+        if (mUnk_38->mSkillKinds[v4] >= 0xf) {
             v3 = 0x6c;
             break;
         }
     }
     v6 = &gCaptureActorDataManage;
-    v7 = v6->FindData(v2->mUnk_0c + 0x6b7, -1, v3);
+    v7 = v6->FindData(v2->mActorNumber + 0x6b7, -1, v3);
     if (v7 != 0) {
         v6->DeleteData(v7);
     }
-    RequestActorData(v6, mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc, 0, 0, 0, 0, 0, 0);
+    RequestActorData(v6, mUnk_38->mActorNumber + 0x6b7, 0xff, 0xc, 0, 0, 0, 0, 0, 0);
     mUnk_16 = 0;
     mUnk_10 = 0;
 }
@@ -147,7 +147,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
     switch (mUnk_16) {
         case 0:
             if (a1->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
-                mUnk_30->SetData((gCaptureActorDataManage.FindData(mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc)), 0);
+                mUnk_30->SetData((gCaptureActorDataManage.FindData(mUnk_38->mActorNumber + 0x6b7, 0xff, 0xc)), 0);
                 mUnk_30->SetAnim(1, 1);
                 mUnk_30->SetPositionXY(0x80000, 0x60000);
                 mUnk_30->Disable();

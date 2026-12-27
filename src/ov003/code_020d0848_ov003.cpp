@@ -301,9 +301,9 @@ void CCaptureCommandManage::ApplyPokemonRecords() {
     for (u8 i = 0; i < 8; i++) {
         if (IsCapturePokemonActive(i) != 0) {
             CapturePokemonRecord *record = &mPokemonRecords[i];
-            CCapturePokemon *pokemon = pokemonManage->func_ov003_020f3408(i);
+            CCapturePokemon *pokemon = pokemonManage->FindPokemon(i);
             if (pokemon) {
-                pokemon->func_ov003_020f4a14(record);
+                pokemon->ApplyRecord(record);
             }
         }
     }
@@ -447,13 +447,13 @@ void CCaptureCommandManage::StoreLineHit(s32 pokemonIndex, s32 hitFlags, s32 pow
     if (hitFlags != 1) {
         return;
     }
-    pokemon = pokemonManage->func_ov003_020f3408(pokemonIndex);
+    pokemon = pokemonManage->FindPokemon(pokemonIndex);
     if (!pokemon) {
         return;
     }
     damage = pokemon->TakeLineDamage(power, combo, lineValue);
     waitFrames = mDamageWaitFrames[pokemonIndex];
-    guardState = pokemon->mUnk_1e8;
+    guardState = pokemon->mGuardState;
     if (waitFrames == 0) {
         mPendingDamage[pokemonIndex] = damage;
         mDamageWaitFrames[pokemonIndex] = 1;
@@ -461,7 +461,7 @@ void CCaptureCommandManage::StoreLineHit(s32 pokemonIndex, s32 hitFlags, s32 pow
         damages = mPendingDamage;
         damages[pokemonIndex] = damages[pokemonIndex] + damage;
     }
-    if (guardState != pokemon->mUnk_1e8) {
+    if (guardState != pokemon->mGuardState) {
         mDamageWaitFrames[pokemonIndex] = 7;
     }
     if (!mContext->IsSinglePlay()) {
@@ -481,11 +481,11 @@ void CCaptureCommandManage::StoreSkillHit(s32 pokemonIndex, s32 power, s32 statu
     if (!IsCaptureHost()) {
         return;
     }
-    pokemon = GetPokemonManage()->func_ov003_020f3408(pokemonIndex);
+    pokemon = GetPokemonManage()->FindPokemon(pokemonIndex);
     if (!pokemon) {
         return;
     }
-    guardState = pokemon->mUnk_1e8;
+    guardState = pokemon->mGuardState;
     damage = pokemon->TakeSkillDamage(power, status, duration);
     waitFrames = mDamageWaitFrames[pokemonIndex];
     if (waitFrames == 0) {
@@ -495,7 +495,7 @@ void CCaptureCommandManage::StoreSkillHit(s32 pokemonIndex, s32 power, s32 statu
         damages = mPendingDamage;
         damages[pokemonIndex] = damages[pokemonIndex] + damage;
     }
-    if (guardState != pokemon->mUnk_1e8) {
+    if (guardState != pokemon->mGuardState) {
         mDamageWaitFrames[pokemonIndex] = 7;
     }
 }
@@ -506,7 +506,7 @@ void CCaptureCommandManage::StartDelayedHit(s32 pokemonIndex, s32 ratio) {
     if (IsCaptureHost() == FALSE) {
         return;
     }
-    pokemon = GetPokemonManage()->func_ov003_020f3408(pokemonIndex);
+    pokemon = GetPokemonManage()->FindPokemon(pokemonIndex);
     if (pokemon == NULL) {
         return;
     }
@@ -523,11 +523,11 @@ void CCaptureCommandManage::ApplyDelayedHit(s32 pokemonIndex) {
     if (!IsCaptureHost()) {
         return;
     }
-    pokemon = GetPokemonManage()->func_ov003_020f3408(pokemonIndex);
+    pokemon = GetPokemonManage()->FindPokemon(pokemonIndex);
     if (!pokemon) {
         return;
     }
-    guardState = pokemon->mUnk_1e8;
+    guardState = pokemon->mGuardState;
     damage = pokemon->ApplyDelayedHit();
     waitFrames = mDamageWaitFrames[pokemonIndex];
     if (waitFrames == 0) {
@@ -537,7 +537,7 @@ void CCaptureCommandManage::ApplyDelayedHit(s32 pokemonIndex) {
         damages = mPendingDamage;
         damages[pokemonIndex] = damages[pokemonIndex] + damage;
     }
-    if (guardState != pokemon->mUnk_1e8) {
+    if (guardState != pokemon->mGuardState) {
         mDamageWaitFrames[pokemonIndex] = 7;
     }
 }
@@ -547,7 +547,7 @@ void CCaptureCommandManage::DispatchCommand(void *message, s32 flag) {
 
     commandId = ((u8 *) message)[1];
     if (commandId < 0x80) {
-        GetPokemonManage()->func_ov003_020f35b8((struct CaptureCommand *) message, flag);
+        GetPokemonManage()->ExecCommand((struct CaptureCommand *) message, flag);
         return;
     }
     if (commandId < 0xc0) {

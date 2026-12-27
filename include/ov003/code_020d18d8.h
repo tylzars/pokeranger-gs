@@ -19,8 +19,8 @@ extern class CCapturePokemonSkillActorDataManage gCapturePokemonSkillActorDataMa
 extern class CCaptureBeforeEventActorDataManage gCaptureBeforeEventActorDataManage;
 extern class CCaptureUpper gCaptureUpper;
 extern class PokeAssistTable gPokeAssistTable;
-extern s32 data_ov003_02122160;
-extern class CCapturePokemon *data_ov003_02122164;
+extern s32 gCapturePokemonPoolCount;
+extern class CCapturePokemon *gCapturePokemonPool;
 
 void LoadCaptureSkillVram(struct CaptureSkillVram *vram, CPokemonSkill *skill);
 

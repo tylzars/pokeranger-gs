@@ -98,7 +98,7 @@
 #include "fx_mtx44.h"
 #include "main/scene_ids.h"
 
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 
 struct CapturePokemonSkillManage *gCapturePokemonSkillManage;
 CCaptureContext *gCurrentCaptureContext;
@@ -184,15 +184,15 @@ void CCaptureContext::InitResources() {
             if (pokemonCount == 0) {
                 pokemonCount = 1;
             }
-            data_ov003_02122164 = new CCapturePokemon[pokemonCount];
-            data_ov003_02122160 = pokemonCount;
+            gCapturePokemonPool = new CCapturePokemon[pokemonCount];
+            gCapturePokemonPoolCount = pokemonCount;
             gCapturePokemonManage->InitActors(pokemonCount);
         } else {
             gCapturePokemonManage->InitActors(8);
         }
     } else {
-        data_ov003_02122164 = new CCapturePokemon[1];
-        data_ov003_02122160 = 1;
+        gCapturePokemonPool = new CCapturePokemon[1];
+        gCapturePokemonPoolCount = 1;
         gCapturePokemonManage->InitActors(1);
     }
     gScreenOamBuffers->Reset();
@@ -276,7 +276,7 @@ void CCaptureContext::StorePokemonInfo() {
     u32 i;
     s32 pokemonId;
     struct CaptureParentPokemon *record;
-    struct Unkov003_020f26f4B *tableEntry;
+    struct CapturePokemonParam *tableEntry;
 
     captureData = &gCaptureData;
     parentInfo = GetParentInfo();
@@ -292,7 +292,7 @@ void CCaptureContext::StorePokemonInfo() {
         records[i].mObjectId = i;
         record->mStatus = 0;
         record->mUnk_02 = 0;
-        record->mPoints = tableEntry->mUnk_0e;
+        record->mPoints = tableEntry->mMaxPoints;
         i = (i + 1) & 0xff;
         record->mX = 0x80;
         record->mY = 0x60;
@@ -391,7 +391,7 @@ void CCaptureContext::SpawnPokemon() {
         do {
             if (IsSinglePlay()) {
                 normalState = new CCapturePokemonNormalState;
-                gCapturePokemonManage->func_ov003_020f37b8(i, parentInfo->mPokemonCount, entry, normalState);
+                gCapturePokemonManage->AddEntryPokemon(i, parentInfo->mPokemonCount, entry, normalState);
             } else {
                 records = parentInfo->mPokemon;
                 spawnState = new CCapturePokemonNormalState;
@@ -453,12 +453,12 @@ void CCaptureContext::Term() {
     gCapturePlayerManage->Release();
     gCapturePokemonManage->ReleaseActors();
     if (IsSkyCapture() == 0) {
-        pokemonArray = data_ov003_02122164;
+        pokemonArray = gCapturePokemonPool;
         if (pokemonArray != NULL) {
             delete[] pokemonArray;
-            data_ov003_02122164 = NULL;
+            gCapturePokemonPool = NULL;
         }
-        data_ov003_02122160 = 0;
+        gCapturePokemonPoolCount = 0;
     }
     gCapturePokemonSkillManage->Release();
     gCaptureBeforeEventActorDataManage.Release();
@@ -474,7 +474,7 @@ void CCaptureContext::Term() {
 void CCaptureContext::ResetForIntrusion() {
     gSoundManager.StopPitchedSeqArc();
     gCapturePlayerManage->Reset();
-    gCapturePokemonManage->func_ov003_020f34cc();
+    gCapturePokemonManage->ResetPokemonActions();
     gCapturePokemonSkillManage->StopSkills();
     mUpdateFrames = 0;
 }
@@ -482,7 +482,7 @@ void CCaptureContext::ResetForIntrusion() {
 void CCaptureContext::ResetCapture() {
     gSoundManager.StopPitchedSeqArc();
     gCapturePlayerManage->Reset();
-    gCapturePokemonManage->func_ov003_020f3464();
+    gCapturePokemonManage->ResetAllPokemon();
     gCapturePokemonSkillManage->StopSkills();
     mUpdateFrames = 0;
 }
@@ -890,7 +890,7 @@ void CCaptureContext::DrawUpper() {
 void CCaptureContext::InitManagers() {
     gCapturePlayerManage = &gCapturePlayerManageObject;
     gCapturePlayerManage->SetPlayer(0, new CCapturePlayer);
-    gCapturePokemonManage = &data_ov003_02122174;
+    gCapturePokemonManage = &gCapturePokemonManageObject;
     gCapturePokemonSkillManage = &data_ov003_021222c0;
     gCaptureCommandManage = &gCaptureCommandManageObject;
     mIsCommu = FALSE;
@@ -987,8 +987,8 @@ void CCaptureContext::SetupMemberPlayer(s32 playerIndex) {
 void CCaptureContext::SpawnInfoPokemon(CaptureParentPokemon *infoPokemon, CCapturePokemonState *state) {
     CCapturePokemon *pokemon;
 
-    pokemon = gCapturePokemonManage->func_ov003_020f360c(infoPokemon, state);
-    if (pokemon->mUnk_1ea != 0) {
+    pokemon = gCapturePokemonManage->AddInfoPokemon(infoPokemon, state);
+    if (pokemon->mPoints != 0) {
         return;
     }
     pokemon->StartCapture();
@@ -1013,7 +1013,7 @@ BOOL CCaptureContext::NeedsExtraBuffers() {
     }
     CapturePokemonTable *table = &gCapturePokemonTable;
     for (u32 i = 0; i < gCaptureData.mPokemonCount; i = (i + 1) & 0xff) {
-        if ((table->GetEntry(gCaptureData.mPokemon[i].mPokemonId)->mUnk_00 & 8) != 0) {
+        if ((table->GetEntry(gCaptureData.mPokemon[i].mPokemonId)->mFlagBits & 8) != 0) {
             return TRUE;
         }
     }
@@ -1058,7 +1058,7 @@ BOOL CCaptureContext::IsCaptureActive() {
     if (state == CAPTURE_STATE_BEFORE || state == CAPTURE_STATE_RUNAWAY || state == CAPTURE_STATE_LEAVE) {
         return FALSE;
     }
-    if (gCapturePokemonManage->func_ov003_020f3b38() != 0) {
+    if (gCapturePokemonManage->HasPokemonLeft() != FALSE) {
         return TRUE;
     }
     scripted = mScriptedMode;
@@ -1069,7 +1069,7 @@ BOOL CCaptureContext::IsTimeCounted() {
     if ((mScriptedMode & 1) != 0) {
         return FALSE;
     }
-    if (gCapturePokemonManage->func_ov003_020f3b38() != 0) {
+    if (gCapturePokemonManage->HasPokemonLeft() != FALSE) {
         return TRUE;
     }
     return mKeepsRunning != FALSE;
@@ -1378,7 +1378,7 @@ BOOL CCaptureContext::IsCaptureOngoing() {
     }
     state = mState;
     if ((state == CAPTURE_STATE_NORMAL || state == CAPTURE_STATE_INTRUSION || state == CAPTURE_STATE_NONE) &&
-        pokemonManage->func_ov003_020f3ac0() != 0 && IsAnyGaugeEmpty(gCapturePlayerManage->mPlayers) == FALSE) {
+        pokemonManage->AllPokemonHavePoints() != FALSE && IsAnyGaugeEmpty(gCapturePlayerManage->mPlayers) == FALSE) {
         return TRUE;
     }
     return FALSE;
@@ -1415,13 +1415,13 @@ void CCaptureContext::StartScriptedMode() {
     gCaptureData.mPokemonCount = 0;
     gCaptureData.mPlayers[0].mUnk_19 = 4;
     gCaptureData.mOutcome.mResult = 4;
-    if (data_ov003_02122164 != NULL) {
-        delete[] data_ov003_02122164;
-        data_ov003_02122164 = NULL;
+    if (gCapturePokemonPool != NULL) {
+        delete[] gCapturePokemonPool;
+        gCapturePokemonPool = NULL;
     }
-    data_ov003_02122160 = 0;
-    data_ov003_02122164 = new CCapturePokemon[3];
-    data_ov003_02122160 = 3;
+    gCapturePokemonPoolCount = 0;
+    gCapturePokemonPool = new CCapturePokemon[3];
+    gCapturePokemonPoolCount = 3;
     gCapturePokemonManage->InitActors(3);
 }
 

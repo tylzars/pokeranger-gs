@@ -95,7 +95,7 @@
 #include "main/code_0201071c.h"
 #include "main/code_02029ac4.h"
 
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 
 CSkyCaptureBeforeState::CSkyCaptureBeforeState() : mUnk_1c(0) {}
 
@@ -187,17 +187,17 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
         for (s32 l = 0; l < table->mUnk_14[k].mUnk_00; l++) {
             a->mUnk_23b0->func_ov003_02117388(
                 (gCapturePokemonTable.GetEntry(CSkyCaptureBeforeState_func_v0_entry(table, k, l)->mDirectionKind))
-                        ->mUnk_0c +
+                        ->mActorNumber +
                     0x6b7,
                 0x4c);
         }
     }
-    struct Unkov003_020f26f4B *f = gCapturePokemonTable.GetEntry(table->mUnk_14[0].mUnk_08[0].mDirectionKind);
+    struct CapturePokemonParam *f = gCapturePokemonTable.GetEntry(table->mUnk_14[0].mUnk_08[0].mDirectionKind);
     mUnk_278 = 0;
     a->mUnk_e48 &= ~0x1000;
     struct CaptureSetup *q = &gCaptureData.mSetup;
     func_ov003_02106744_inline(q);
-    if (f->mUnk_48 == 3) {
+    if (f->mBarKind == 3) {
         q->mFlags |= 1;
         a->mUnk_e48 |= 0x1000;
         mUnk_278 = 1;
@@ -455,13 +455,13 @@ void CSkyCaptureBeforeState::func_ov003_02107494(CSkyContext *a1) {
 
     for (s32 i = 0; i < num; i++) {
         struct ActorAnim *entry = &data->mUnk_14[0].mUnk_08[i];
-        struct Unkov003_020f3968Z sp8;
-        sp8.mUnk_04 = entry->mDirectionKind;
-        sp8.mUnk_06 = entry->mLoops;
-        sp8.mUnk_08 = 0;
+        struct CapturePokemonSpawnEntry sp8;
+        sp8.mPokemonId = entry->mDirectionKind;
+        sp8.mGuardState = entry->mLoops;
+        sp8.mUnused08 = 0;
         CSkyCapturePokemon *pokemon = new CSkyCapturePokemon;
         CCapturePokemonNormalState *state = new CCapturePokemonNormalState;
-        context->func_ov003_020f3968(i, num, &sp8, state, pokemon);
+        context->AddPokemonActor(i, num, &sp8, state, pokemon);
         pokemon->SetPosition((Vec2 *) &entry->mCellBankIndex);
         CActor *found = a1->mUnk_e58->FindActor(entry->mId | 0x10000000);
         if (found) {

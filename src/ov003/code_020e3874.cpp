@@ -42,7 +42,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union Unkov003_020e3874 *args) {
             StartRisingParticles();
             ClearCaptureLine(this);
             if (command == 0x82) {
-                gCapturePokemonManage->func_ov003_020f404c(hitX << 0xc, hitY << 0xc);
+                gCapturePokemonManage->LaunchHitEffect(hitX << 0xc, hitY << 0xc);
             }
             ShowDamage(damage, hitX << 0xc, hitY << 0xc);
             if (mKind == 1) {
@@ -171,7 +171,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union Unkov003_020e3874 *args) {
         case 0x8a:
             if (mContext->IsSinglePlay() == 0) {
                 CCapturePokemonManage *pokemonManage = gCapturePokemonManage;
-                if (pokemonManage->func_ov003_020f3b38() == 0) {
+                if (pokemonManage->HasPokemonLeft() == FALSE) {
                     return FALSE;
                 }
                 mPlayerManage->StartDelta(args->mUnk_00_3[3]);

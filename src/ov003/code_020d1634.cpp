@@ -40,7 +40,7 @@ s32 GetGaugeValueTwin(CCapturePlayerData *playerData) {
 }
 
 s32 GetCapturePokemonCount(void) {
-    return data_ov003_02122174.mActorCount;
+    return gCapturePokemonManageObject.mActorCount;
 }
 
 s32 GetCapturePokemonObjectId(s32 index) {
@@ -49,7 +49,7 @@ s32 GetCapturePokemonObjectId(s32 index) {
     s32 count;
     ActorIterator iterator;
 
-    iterator.Init(&data_ov003_02122174);
+    iterator.Init(&gCapturePokemonManageObject);
     count = 0;
     pokemon = iterator.Next();
     if (pokemon) {
@@ -68,52 +68,52 @@ s32 GetCapturePokemonObjectId(s32 index) {
 s32 GetCapturePokemonId(s32 objectId) {
     CCapturePokemon *pokemon;
 
-    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
-    return pokemon != NULL ? pokemon->mUnk_1e6 : 0;
+    pokemon = gCapturePokemonManageObject.FindPokemon(objectId);
+    return pokemon != NULL ? pokemon->mPokemonId : 0;
 }
 
 s32 GetCapturePokemonStatus(s32 objectId) {
     CCapturePokemon *pokemon;
 
-    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
-    return pokemon != NULL ? pokemon->mUnk_213 : 0;
+    pokemon = gCapturePokemonManageObject.FindPokemon(objectId);
+    return pokemon != NULL ? pokemon->mStatus : 0;
 }
 
 s32 GetCapturePokemonGuardPoints(s32 objectId) {
     CCapturePokemon *pokemon;
 
-    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
-    return pokemon != NULL ? pokemon->mUnk_20c : 0;
+    pokemon = gCapturePokemonManageObject.FindPokemon(objectId);
+    return pokemon != NULL ? pokemon->mGuardPoints : 0;
 }
 
 s32 GetCapturePokemonGuardState(s32 objectId) {
     CCapturePokemon *pokemon;
 
-    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
-    return pokemon != NULL ? pokemon->mUnk_1e8 : 0;
+    pokemon = gCapturePokemonManageObject.FindPokemon(objectId);
+    return pokemon != NULL ? pokemon->mGuardState : 0;
 }
 
 s32 GetCapturePokemonPoints(s32 objectId) {
     CCapturePokemon *pokemon;
 
-    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
-    return pokemon != NULL ? pokemon->mUnk_1ea : 0;
+    pokemon = gCapturePokemonManageObject.FindPokemon(objectId);
+    return pokemon != NULL ? pokemon->mPoints : 0;
 }
 
 s32 func_ov003_020d179c(s32 objectId) {
     CCapturePokemon *pokemon;
 
-    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    pokemon = gCapturePokemonManageObject.FindPokemon(objectId);
     if (pokemon == NULL) {
         return 0;
     }
-    return pokemon->mUnk_720.func_ov003_020f492c();
+    return pokemon->mHPDisplay.GetBarRatio();
 }
 
 struct Vec2 *GetCapturePokemonPosition(s32 objectId) {
     CCapturePokemon *pokemon;
 
-    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    pokemon = gCapturePokemonManageObject.FindPokemon(objectId);
     if (!pokemon) {
         return NULL;
     }
@@ -123,16 +123,16 @@ struct Vec2 *GetCapturePokemonPosition(s32 objectId) {
 BOOL IsCapturePokemonActive(s32 objectId) {
     CCapturePokemon *pokemon;
 
-    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
-    return pokemon && pokemon->mUnk_21a != 3;
+    pokemon = gCapturePokemonManageObject.FindPokemon(objectId);
+    return pokemon && pokemon->mCaptureStatus != 3;
 }
 
 BOOL HasCapturePokemonDelayedHit(s32 objectId) {
     CCapturePokemon *pokemon;
 
-    pokemon = data_ov003_02122174.func_ov003_020f3408(objectId);
+    pokemon = gCapturePokemonManageObject.FindPokemon(objectId);
     if (pokemon != NULL) {
-        return pokemon->mUnk_21d != 0;
+        return pokemon->mDelayedHitLockTimer != 0;
     }
     return FALSE;
 }

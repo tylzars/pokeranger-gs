@@ -36,7 +36,7 @@ void CapturePartyAssist::ResetParams() {
     mPokeParam = gPokeParamTable.GetEntry(mPokemonId);
     mCaptureParam = gCapturePokemonTable.GetEntry(mPokemonId);
     mSkillParam = gPokemonSkillTable.GetEntry(mSkillIndex);
-    mAttacksLeft = mCaptureParam->mUnk_4d;
+    mAttacksLeft = mCaptureParam->mAssistAttackCount;
 }
 
 void CapturePartyAssist::Finish() {

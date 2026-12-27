@@ -60,120 +60,120 @@
 #include "ov003/code_021198c8.h"
 #include "main/code_02010668.h"
 
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 
-CCapturePokemon::CCapturePokemon() : mUnk_6e4(0), mUnk_700(0), mUnk_702(0), mUnk_704(0), mUnk_71c(NULL) {
-    mUnk_21a = 0;
-    mUnk_3c4c.mUsesFixedSortKey = 1;
-    mUnk_3c4c.mFixedSortKey = 0x852;
-    mUnk_3a78.mUsesFixedSortKey = 1;
-    mUnk_3a78.mFixedSortKey = 0x852;
-    mUnk_3a78.mDrawImp.mPolygonId = 0x13;
-    mUnk_2c3c.mUsesFixedSortKey = 1;
-    mUnk_2c3c.mFixedSortKey = 0x840;
-    mUnk_3e20.mUsesFixedSortKey = 1;
-    mUnk_3e20.mSortOffsetY = -0xff;
-    mUnk_3e20.mDrawImp.mPolygonId = 0x25;
-    mUnk_21a = 0;
+CCapturePokemon::CCapturePokemon() : mActionTimer(0), mActionStep(0), mAction(0), mUnused704(0), mPokemonState(NULL) {
+    mCaptureStatus = 0;
+    mStatusActor.mUsesFixedSortKey = 1;
+    mStatusActor.mFixedSortKey = 0x852;
+    mSkillMarkActor.mUsesFixedSortKey = 1;
+    mSkillMarkActor.mFixedSortKey = 0x852;
+    mSkillMarkActor.mDrawImp.mPolygonId = 0x13;
+    mUnusedActor.mUsesFixedSortKey = 1;
+    mUnusedActor.mFixedSortKey = 0x840;
+    mGuardEffectActor.mUsesFixedSortKey = 1;
+    mGuardEffectActor.mSortOffsetY = -0xff;
+    mGuardEffectActor.mDrawImp.mPolygonId = 0x25;
+    mCaptureStatus = 0;
     mUnk_1d4.mUnk_08 = 0x8000;
-    mUnk_228 = 0x1000;
+    mSizeScale = 0x1000;
 }
 
 CCapturePokemon::~CCapturePokemon() {
-    func_v27();
+    ReleasePokemon();
 }
 
-void CCapturePokemon::func_v26() {
+void CCapturePokemon::InitPokemon() {
     s32 i;
     UnkStruct_020edb9cD *slot;
 
-    mUnk_210 = 0;
-    mUnk_211 = 0;
-    *(s32 *) &mUnk_20c = 0;
-    mUnk_21a = 0;
-    mUnk_213 = 0;
-    mUnk_21c = 0;
-    mUnk_21d = 0;
-    mUnk_21e = 0;
-    mUnk_220 = 0;
-    mUnk_1e4 = 0;
-    mUnk_216 = 0;
-    mUnk_369c = 0;
-    mUnk_369e = 0;
-    mUnk_23c = 0;
-    mUnk_212 = 1;
-    mUnk_230 = 0x4c;
-    mUnk_2fe4.func_ov003_020f85d8();
-    mUnk_23e = 0;
-    mUnk_241 = 0;
-    mUnk_244 = NULL;
-    mUnk_2c38 = data_ov003_021222c0.AllocSkillSet();
-    slot = mUnk_250;
+    mGuardThresholdIndex = 0;
+    mGuardEffectTimer = 0;
+    *(s32 *) &mGuardPoints = 0;
+    mCaptureStatus = 0;
+    mStatus = 0;
+    mDelayedHitTimer = 0;
+    mDelayedHitLockTimer = 0;
+    mDelayedDamage = 0;
+    mShownPoints = 0;
+    mRecoveryDelayFrames = 0;
+    mRecoveryIntervalFrames = 0;
+    mParticleTimer = 0;
+    mSkillMarkTimer = 0;
+    mHeightTimer = 0;
+    mFlags = CAPTURE_POKEMON_FLAG_SHADOW;
+    mLoadFlags = 0x4c;
+    mCapturedEffect.func_ov003_020f85d8();
+    mCaptureChargeLevel = 0;
+    mChangeRequestFlags = 0;
+    mChangeAnim = NULL;
+    mSkillSet = data_ov003_021222c0.AllocSkillSet();
+    slot = mSkillSlots;
     i = 0;
     do {
         i++;
         slot->mUnk_00 = 0xffff;
         slot++;
     } while (i < 6);
-    mUnk_294 = NULL;
-    mUnk_298[0].Init(mUnk_2e0, 0x80);
-    mUnk_298[1].Init(mUnk_4e0, 0x80);
-    mUnk_28c.func_ov003_020f7a48();
-    mUnk_23f = 0;
-    mUnk_240 = 0;
-    mUnk_3ff4 = (&gSoundManager);
+    mScriptBlock = NULL;
+    mScriptRunners[0].Init(mAiScriptStack, 0x80);
+    mScriptRunners[1].Init(mActionScriptStack, 0x80);
+    mScriptManage.func_ov003_020f7a48();
+    mCommandSerial = 0;
+    mHitSerial = 0;
+    mSoundManager = (&gSoundManager);
 }
 
-void CCapturePokemon::func_v27() {
+void CCapturePokemon::ReleasePokemon() {
     Unkov003_020f7d70 *skillSet;
 
-    if (mUnk_71c != NULL) {
-        delete mUnk_71c;
-        mUnk_71c = NULL;
+    if (mPokemonState != NULL) {
+        delete mPokemonState;
+        mPokemonState = NULL;
     }
-    mUnk_28c.func_ov003_020f7ae0();
-    skillSet = mUnk_2c38;
+    mScriptManage.func_ov003_020f7ae0();
+    skillSet = mSkillSet;
     if (skillSet != NULL) {
         skillSet->func_ov003_020f8188();
     }
-    mUnk_2c38 = NULL;
+    mSkillSet = NULL;
 }
 
-void CCapturePokemon::func_v28() {
+void CCapturePokemon::ResetPokemon() {
     s32 *actionTimer;
 
-    if (mUnk_702 == 8) {
-        SetPositionXY(mUnk_6f8, mUnk_6fc);
+    if (mAction == 8) {
+        SetPositionXY(mTargetX, mTargetY);
     }
-    mUnk_700 = 0;
-    mUnk_6e4 = 0;
-    actionTimer = &mUnk_6e4;
+    mActionStep = 0;
+    mActionTimer = 0;
+    actionTimer = &mActionTimer;
     *(u16 *) ((u8 *) actionTimer + 0x1e) = 0;
     *((u8 *) actionTimer + 0x20) = 0;
     mDrawImp.mScaleX = 0x1000;
     mDrawImp.mScaleY = 0x1000;
     mAlpha = 0x1f;
-    if (mUnk_2c38 != NULL) {
-        mUnk_2c38->func_ov003_020f8114();
+    if (mSkillSet != NULL) {
+        mSkillSet->func_ov003_020f8114();
     }
-    if (mUnk_2c3c.mEnabled != FALSE) {
-        mUnk_2c3c.Disable();
+    if (mUnusedActor.mEnabled != FALSE) {
+        mUnusedActor.Disable();
     }
     if (IsCaptureHost() != FALSE) {
-        if (mUnk_369f != 0) {
-            mUnk_298[0].Reset();
-            mUnk_298[0].ExecInstructions_inline2((s32) this);
-            mUnk_298[0].StartNamedFunction(mUnk_294, "proc_AI");
+        if (mSetupStep != 0) {
+            mScriptRunners[0].Reset();
+            mScriptRunners[0].ExecInstructions_inline2((s32) this);
+            mScriptRunners[0].StartNamedFunction(mScriptBlock, "proc_AI");
         }
     }
-    mUnk_212 &= ~4;
+    mFlags &= ~CAPTURE_POKEMON_FLAG_AI;
     mUnk_1e0 = 1;
-    mUnk_1e4 = 0;
-    mUnk_216 = 0;
-    mUnk_21d = 0;
-    mUnk_21c = 0;
-    mUnk_220 = 0;
-    func_ov003_020f4cc0();
+    mRecoveryDelayFrames = 0;
+    mRecoveryIntervalFrames = 0;
+    mDelayedHitLockTimer = 0;
+    mDelayedHitTimer = 0;
+    mShownPoints = 0;
+    ClearRecord();
 }
 
 void CCapturePokemon::ResetAction() {
@@ -184,30 +184,30 @@ void CCapturePokemon::ResetAction() {
     s32 t1;
     s32 t2;
 
-    skillSet = mUnk_2c38;
+    skillSet = mSkillSet;
     if (skillSet) {
         skillSet->func_ov003_020f8114();
     }
     isHost = IsCaptureHost();
     if (isHost) {
-        isReady = mUnk_369f;
+        isReady = mSetupStep;
         if (isReady != 0) {
-            mUnk_298[0].Reset();
-            mUnk_298[0].ExecInstructions_inline2((s32) this);
-            mUnk_298[0].StartNamedFunction(mUnk_294, "proc_AI");
+            mScriptRunners[0].Reset();
+            mScriptRunners[0].ExecInstructions_inline2((s32) this);
+            mScriptRunners[0].StartNamedFunction(mScriptBlock, "proc_AI");
         }
     }
-    mUnk_212 &= ~2;
-    mUnk_212 &= ~4;
-    mUnk_21d = 0;
-    mUnk_21c = 0;
-    mUnk_220 = 0;
+    mFlags &= ~CAPTURE_POKEMON_FLAG_COMMAND_RECEIVED;
+    mFlags &= ~CAPTURE_POKEMON_FLAG_AI;
+    mDelayedHitLockTimer = 0;
+    mDelayedHitTimer = 0;
+    mShownPoints = 0;
     SetAnim(1, 0);
     SetFacingAngle(0x6000);
     SetFacingMode(1, NULL);
     mMover.mMoveKind = 6;
     mMover.mMoveFrameCount = mMover.mMoveFrames = 0;
-    func_ov003_020f4cc0();
+    ClearRecord();
 }
 
 void CCapturePokemon::Update(s32 frames) {
@@ -223,31 +223,31 @@ struct Unkov003_020ef63cD {
 };
 
 void CCapturePokemon::UpdatePokemon(u32 frames) {
-    Unkov003_020f26f4B *captureParam;
+    CapturePokemonParam *captureParam;
     u32 timer;
     struct Unkov003_020ef63cD **stateObject;
 
-    if (mUnk_21a == 1) {
+    if (mCaptureStatus == 1) {
         UpdateCaptured(frames);
     } else {
-        if ((mUnk_213 & 1) != 0) {
+        if ((mStatus & CAPTURE_POKEMON_STATUS_STOPPED) != 0) {
             UpdatePointRecovery();
-        } else if (mUnk_21d == 0) {
+        } else if (mDelayedHitLockTimer == 0) {
             CCaptureActor::Update(frames);
-            captureParam = mUnk_248;
-            func_ov003_020f8dd4(captureParam->mUnk_45 << 0xc, captureParam->mUnk_46 << 0xc);
-            if ((mUnk_213 & 4) == 0) {
+            captureParam = mCaptureParam;
+            func_ov003_020f8dd4(captureParam->mHitOffsetX << 0xc, captureParam->mHitOffsetY << 0xc);
+            if ((mStatus & CAPTURE_POKEMON_STATUS_NO_RECOVERY) == 0) {
                 UpdatePointRecovery();
             }
-            if (mUnk_71c && gCurrentCaptureContext->mState != CAPTURE_STATE_BEFORE) {
-                timer = mUnk_6e4;
+            if (mPokemonState && gCurrentCaptureContext->mState != CAPTURE_STATE_BEFORE) {
+                timer = mActionTimer;
                 if (timer <= frames) {
-                    mUnk_6e4 = 0;
+                    mActionTimer = 0;
                 } else {
-                    mUnk_6e4 = timer - frames;
+                    mActionTimer = timer - frames;
                 }
                 UpdateAction(frames);
-                stateObject = (Unkov003_020ef63cD **) mUnk_71c;
+                stateObject = (Unkov003_020ef63cD **) mPokemonState;
                 (*stateObject)->mUnk_04(stateObject, frames, this);
             }
         }
@@ -277,43 +277,43 @@ void CCapturePokemon::UpdateParts(s32 a1) {
     UpdateShadow(a1);
     UpdateGuardEffect(a1);
     obj->UpdateHeightChange(a1);
-    func_ov003_020f724c(a1);
-    if (obj->mUnk_2c3c.mEnabled != FALSE) {
-        obj->mUnk_2c3c.SetPosition(obj->GetPosition());
-        obj->mUnk_2c3c.Update(a1);
+    UpdateSpecialBlink(a1);
+    if (obj->mUnusedActor.mEnabled != FALSE) {
+        obj->mUnusedActor.SetPosition(obj->GetPosition());
+        obj->mUnusedActor.Update(a1);
     }
     Unkov003_020e16d0V w = func_ov003_020ef740_pos(obj);
-    func_ov003_020ef740_put(&obj->mUnk_3e20, func_ov003_020ef740_xy(w));
+    func_ov003_020ef740_put(&obj->mGuardEffectActor, func_ov003_020ef740_xy(w));
     UnkS16x3 *v8 = obj->mAnimPlayer.GetPoint(0);
     if (v8 != NULL) {
-        fx32 scale = obj->mUnk_228;
+        fx32 scale = obj->mSizeScale;
         fx32 x = v8->mUnk_00 << 4;
         fx32 z = v8->mUnk_04 << 4;
         fx32 y = v8->mUnk_02 << 4;
         x = FX_Mul(x, scale);
         y = FX_Mul(y, scale);
         z = FX_Mul(z, scale);
-        obj->mUnk_36a0.SetOffset(x, 0, y - z);
+        obj->mGuardIcon.SetOffset(x, 0, y - z);
     }
-    obj->mUnk_36a0.Update(a1);
-    obj->mUnk_3a78.Update(a1);
-    obj->mUnk_720.func_ov003_020f4698(a1);
-    obj->mUnk_3c4c.Update(a1);
-    obj->mUnk_3e20.Update(a1);
-    obj->mUnk_2fe4.func_ov003_020f8668(a1);
+    obj->mGuardIcon.Update(a1);
+    obj->mSkillMarkActor.Update(a1);
+    obj->mHPDisplay.Update(a1);
+    obj->mStatusActor.Update(a1);
+    obj->mGuardEffectActor.Update(a1);
+    obj->mCapturedEffect.func_ov003_020f8668(a1);
 }
 
 void CCapturePokemon::UpdateHeightChange(s32 frames) {
-    if (mUnk_23c == 0) {
+    if (mHeightTimer == 0) {
         return;
     }
-    mHeightMotion.mBaseHeight = mUnk_238 + (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
-    mUnk_23c = mUnk_23c - 1;
-    if (mUnk_23c != 0) {
+    mHeightMotion.mBaseHeight = mHeightStep + (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
+    mHeightTimer = mHeightTimer - 1;
+    if (mHeightTimer != 0) {
         return;
     }
-    mHeightMotion.mBaseHeight = mUnk_234;
-    mUnk_238 = 0;
+    mHeightMotion.mBaseHeight = mHeightTarget;
+    mHeightStep = 0;
 }
 
 static inline s32 GetAnimHeight_inline(CActor *actor) {
@@ -335,38 +335,38 @@ void CCapturePokemon::UpdateShadow(s32 frames) {
     struct Vec2 shadowPos;
     struct Vec2 offscreenPos;
 
-    if ((self->mUnk_212 & 1) != 0) {
-        self->mUnk_2e10.Enable();
-        if (self->mUnk_2e10.mEnabled != FALSE &&
+    if ((self->mFlags & CAPTURE_POKEMON_FLAG_SHADOW) != 0) {
+        self->mShadowActor.Enable();
+        if (self->mShadowActor.mEnabled != FALSE &&
             self->mHeightMotion.mBaseHeight + self->mHeightMotion.mOffset + GetAnimHeight_inline(self) < 0x60000 &&
-            func_ov003_020f72f4() == 0) {
+            IsLeavingScreen() == FALSE) {
             position = self->GetPosition();
             x = position->mX;
             y = position->mY;
             shadowPos.mX = x;
             shadowPos.mY = y;
             shadowPos.mX = x + self->mAnimPlayer.mOffset.mX;
-            shadow = &self->mUnk_2e10;
+            shadow = &self->mShadowActor;
             shadowPos.mY = y + self->mAnimPlayer.mOffset.mY;
             shadow->SetPosition(&shadowPos);
             headroom =
                 0x60000 - (self->mHeightMotion.mBaseHeight + self->mHeightMotion.mOffset + GetAnimHeight_inline(self));
-            baseScale = self->mUnk_24c->mShadowScale * 0x1000 >> 6;
+            baseScale = self->mPokeParam->mShadowScale * 0x1000 >> 6;
             share = (((s64) headroom * 0x1000) / 0x60000);
             scale = FX_Mul(baseScale, share);
-            self->mUnk_2e10.mDrawImp.mScaleX = scale;
-            shownShadow = &self->mUnk_2e10;
-            self->mUnk_2e10.mDrawImp.mScaleY = scale;
+            self->mShadowActor.mDrawImp.mScaleX = scale;
+            shownShadow = &self->mShadowActor;
+            self->mShadowActor.mDrawImp.mScaleY = scale;
             shownShadow->Update(frames);
             return;
         }
         offscreenPos.mX = -0x80000;
         offscreenPos.mY = -0x80000;
-        hiddenShadow = &self->mUnk_2e10;
+        hiddenShadow = &self->mShadowActor;
         hiddenShadow->SetPosition(&offscreenPos);
         return;
     }
-    self->mUnk_2e10.Disable();
+    self->mShadowActor.Disable();
 }
 
 void CCapturePokemon::UpdateGuardEffect(s32 frames) {
@@ -381,29 +381,29 @@ void CCapturePokemon::UpdateGuardEffect(s32 frames) {
     s32 v2;
     s32 timer;
 
-    timer = mUnk_211;
+    timer = mGuardEffectTimer;
     if (timer == 0) {
         return;
     }
     if (timer == 0x3c) {
-        if (mUnk_1e8 == 1) {
-            mUnk_3ff4->StartSeqArc(0x169);
+        if (mGuardState == 1) {
+            mSoundManager->StartSeqArc(0x169);
         } else {
-            mUnk_3ff4->StartSeqArc(0x16a);
+            mSoundManager->StartSeqArc(0x16a);
         }
     }
-    mUnk_211--;
-    timeRatio = (mUnk_211 << 0xc) / 0x3c;
-    if (mUnk_1e8 == 1) {
+    mGuardEffectTimer--;
+    timeRatio = (mGuardEffectTimer << 0xc) / 0x3c;
+    if (mGuardState == 1) {
         s32 scale = 0x1000 - timeRatio;
         s32 alpha = timeRatio << 6 >> 0xc;
         scale *= 3;
         if (alpha > 0x1f) {
             alpha = 0x1f;
         }
-        mUnk_3e20.mDrawImp.mScaleX = scale;
-        mUnk_3e20.mDrawImp.mScaleY = scale;
-        mUnk_3e20.mAlpha = alpha;
+        mGuardEffectActor.mDrawImp.mScaleX = scale;
+        mGuardEffectActor.mDrawImp.mScaleY = scale;
+        mGuardEffectActor.mAlpha = alpha;
     } else {
         s32 secondAlpha = (0x1000 - timeRatio) << 6 >> 0xc;
         s32 secondScale = timeRatio;
@@ -411,8 +411,8 @@ void CCapturePokemon::UpdateGuardEffect(s32 frames) {
         if (secondAlpha > 0x1f) {
             secondAlpha = 0x1f;
         }
-        mUnk_3e20.mDrawImp.mScaleY = mUnk_3e20.mDrawImp.mScaleX = secondScale;
-        mUnk_3e20.mAlpha = secondAlpha;
+        mGuardEffectActor.mDrawImp.mScaleY = mGuardEffectActor.mDrawImp.mScaleX = secondScale;
+        mGuardEffectActor.mAlpha = secondAlpha;
     }
 }
 
@@ -423,15 +423,15 @@ void CCapturePokemon::UpdateSkillMark() {
     CActor *mark;
     s32 scaled;
 
-    timer = mUnk_369e;
+    timer = mSkillMarkTimer;
     if (timer == 0) {
         return;
     }
     next = timer - 1;
-    mUnk_369e = next;
+    mSkillMarkTimer = next;
     framesLeft = next & 0xff;
     if (framesLeft == 0) {
-        mark = &mUnk_3a78;
+        mark = &mSkillMarkActor;
         mark->Disable();
         return;
     }
@@ -439,7 +439,7 @@ void CCapturePokemon::UpdateSkillMark() {
         return;
     }
     scaled = (framesLeft << 5) - framesLeft;
-    mUnk_3a78.mAlpha = scaled / 4;
+    mSkillMarkActor.mAlpha = scaled / 4;
 }
 
 void CCapturePokemon::UpdateCaptured(s32 frames) {
@@ -451,38 +451,38 @@ void CCapturePokemon::UpdateCaptured(s32 frames) {
     s32 step;
     CCaptureParticle *current;
 
-    step = mUnk_2fe4.mUnk_534;
+    step = mCapturedEffect.mState;
     switch (step) {
-        case 1:
-            isDone = mUnk_2fe4.mUnk_530 == 0;
+        case CAPTURED_EFFECT_STATE_GROWING:
+            isDone = mCapturedEffect.mTimer == 0;
             if (isDone == FALSE) {
                 return;
             }
             gEnvEffectManage.StopEffect(0xa4, -1);
-            mUnk_2fe4.func_ov003_020f88b0();
+            mCapturedEffect.func_ov003_020f88b0();
             SpawnCaptureParticles();
-            shadow = &mUnk_2e10;
+            shadow = &mShadowActor;
             mHeightMotion.mBaseHeight = 0x190000;
             shadow->Disable();
-            mUnk_218 = 0x14;
-            func_ov003_020f4cc0();
+            mCaptureTimer = 0x14;
+            ClearRecord();
             break;
-        case 2:
-            timer = mUnk_218;
+        case CAPTURED_EFFECT_STATE_DONE:
+            timer = mCaptureTimer;
             if (timer != 0) {
-                mUnk_218 = timer - 1;
-                if (mUnk_218 == 0x13) {
-                    mUnk_3ff4->StopSeqArc(0x142, 0);
-                    mUnk_3ff4->StartSeqArc(0x14d);
+                mCaptureTimer = timer - 1;
+                if (mCaptureTimer == 0x13) {
+                    mSoundManager->StopSeqArc(0x142, 0);
+                    mSoundManager->StartSeqArc(0x14d);
                 }
-                if (mUnk_218 == 0) {
-                    mUnk_21a = 2;
+                if (mCaptureTimer == 0) {
+                    mCaptureStatus = 2;
                 }
             }
-            if (mUnk_369c == 0) {
+            if (mParticleTimer == 0) {
                 return;
             }
-            particle = mUnk_351c;
+            particle = mCaptureParticles;
             i = 0;
             do {
                 current = particle;
@@ -490,7 +490,7 @@ void CCapturePokemon::UpdateCaptured(s32 frames) {
                 i++;
                 particle++;
             } while (i < 8);
-            mUnk_369c = mUnk_369c - 1;
+            mParticleTimer = mParticleTimer - 1;
             break;
     }
 }
@@ -500,215 +500,215 @@ void CCapturePokemon::UpdatePointRecovery() {
     u32 waitFrames;
     s32 points;
 
-    if (IsCaptureHost() == FALSE || mUnk_1e8 == 1) {
+    if (IsCaptureHost() == FALSE || mGuardState == 1) {
         return;
     }
     context = gCurrentCaptureContext;
     if ((context->mScriptedMode & 1) != 0 && context->mScriptedRecovery == FALSE) {
         return;
     }
-    waitFrames = mUnk_1e4;
-    if (waitFrames >= mUnk_248->mUnk_38) {
-        mUnk_216++;
-        if (mUnk_216 < mUnk_248->mUnk_3a) {
+    waitFrames = mRecoveryDelayFrames;
+    if (waitFrames >= mCaptureParam->mRecoveryDelayFrameCount) {
+        mRecoveryIntervalFrames++;
+        if (mRecoveryIntervalFrames < mCaptureParam->mRecoveryIntervalFrameCount) {
             return;
         }
-        mUnk_216 = 0;
-        points = mUnk_1ea + mUnk_248->mUnk_36;
+        mRecoveryIntervalFrames = 0;
+        points = mPoints + mCaptureParam->mRecoveryPoints;
         if (points > 0xffff) {
             points = 0xffff;
         }
-        mUnk_1ea = points;
-        if (mUnk_1ea > (u32) GetMaxPoints()) {
-            mUnk_1ea = GetMaxPoints();
+        mPoints = points;
+        if (mPoints > (u32) GetMaxPoints()) {
+            mPoints = GetMaxPoints();
         }
-        mUnk_720.func_ov003_020f483c(mUnk_1ea);
+        mHPDisplay.SetPoints(mPoints);
         return;
     }
-    mUnk_1e4 = waitFrames + 1;
+    mRecoveryDelayFrames = waitFrames + 1;
 }
 
 void CCapturePokemon::UpdateStatusTimer(s32 frames) {
     s32 timer;
 
-    timer = mUnk_214;
+    timer = mStatusTimer;
     if (timer == 0) {
         return;
     }
-    mUnk_214 = timer - 1;
-    if (mUnk_214 != 0) {
+    mStatusTimer = timer - 1;
+    if (mStatusTimer != 0) {
         return;
     }
-    mUnk_213 = mUnk_213 & ~0x7f;
+    mStatus = mStatus & ~0x7f;
     mAnimSpeed = 0x1000;
 }
 
 void CCapturePokemon::UpdateAction(s32 frames) {
-    if (mUnk_702 == 9 && mUnk_6e4 == 10) {
-        mUnk_3ff4->StartSeqArc(0x103);
+    if (mAction == 9 && mActionTimer == 10) {
+        mSoundManager->StartSeqArc(0x103);
     }
-    if (mUnk_702 == 10) {
-        UnkStruct_020edb9cD *slot = &mUnk_250[mUnk_224];
+    if (mAction == 10) {
+        UnkStruct_020edb9cD *slot = &mSkillSlots[mSkillSlot];
         if (slot->mUnk_09) {
-            if (mUnk_6e4 & 2) {
+            if (mActionTimer & 2) {
                 mDrawImp.mPaletteNumber = 1;
             } else {
                 mDrawImp.mPaletteNumber = 0;
             }
         }
-        if (mUnk_21b == 0 && mUnk_6e4 == 1) {
+        if (mSpecialKind == 0 && mActionTimer == 1) {
             u32 animKind = slot->mUnk_08;
             if ((animKind >= 3 && animKind <= 5) || animKind <= 2) {
-                mUnk_6e4 = 2;
+                mActionTimer = 2;
                 if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.UpdateAction_inline()) {
-                    mUnk_6e4 = 0;
+                    mActionTimer = 0;
                 }
             }
         }
     }
-    if (mUnk_702 == 11 && mUnk_6e4 == 1) {
-        UnkStruct_020edb9cD *useSlot = &mUnk_250[mUnk_224];
-        if (mUnk_21b == 0) {
+    if (mAction == 11 && mActionTimer == 1) {
+        UnkStruct_020edb9cD *useSlot = &mSkillSlots[mSkillSlot];
+        if (mSpecialKind == 0) {
             u32 useAnimKind = useSlot->mUnk_08;
             if ((useAnimKind >= 3 && useAnimKind <= 5) || (useAnimKind >= 12 && useAnimKind <= 14)) {
-                mUnk_6e4 = 2;
-                if (mUnk_700 == 0) {
+                mActionTimer = 2;
+                if (mActionStep == 0) {
                     if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.UpdateAction_inline()) {
-                        SetSkillEndAnim(mUnk_224);
-                        mUnk_700 = 1;
-                        CPokemonSkill *endSkill = mUnk_2c38 ? mUnk_2c38->mUnk_30 : NULL;
+                        SetSkillEndAnim(mSkillSlot);
+                        mActionStep = 1;
+                        CPokemonSkill *endSkill = mSkillSet ? mSkillSet->mUnk_30 : NULL;
                         if (endSkill && DoesSkillMoveUser(endSkill)) {
-                            mUnk_2c38->func_ov003_020f8114();
+                            mSkillSet->func_ov003_020f8114();
                         }
                     }
                 } else if (mAnimPlayer.UpdateAction_inline()) {
-                    mUnk_6e4 = 0;
+                    mActionTimer = 0;
                 }
             } else if ((useAnimKind >= 6 && useAnimKind <= 8) || useAnimKind <= 2 ||
                        (useAnimKind >= 9 && useAnimKind <= 11)) {
-                mUnk_6e4 = 2;
+                mActionTimer = 2;
                 if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.UpdateAction_inline()) {
-                    mUnk_6e4 = 0;
-                    CPokemonSkill *doneSkill = mUnk_2c38 ? mUnk_2c38->mUnk_30 : NULL;
+                    mActionTimer = 0;
+                    CPokemonSkill *doneSkill = mSkillSet ? mSkillSet->mUnk_30 : NULL;
                     if (doneSkill && DoesSkillMoveUser(doneSkill)) {
-                        mUnk_2c38->func_ov003_020f8114();
+                        mSkillSet->func_ov003_020f8114();
                     }
                 }
             }
         } else {
-            mUnk_6e4 = 2;
+            mActionTimer = 2;
             if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.UpdateAction_inline()) {
-                mUnk_6e4 = 0;
+                mActionTimer = 0;
             }
         }
     }
-    if (mUnk_702 == 8) {
+    if (mAction == 8) {
         mUnk_1e0 = 0;
         if (HasAnim(0x1000000)) {
-            switch (mUnk_700) {
+            switch (mActionStep) {
                 case 0:
-                    if (mUnk_6e4 == 59) {
-                        mUnk_3ff4->StartSeqArc(0x124);
+                    if (mActionTimer == 59) {
+                        mSoundManager->StartSeqArc(0x124);
                     }
-                    if (mUnk_6e4 > 30) {
+                    if (mActionTimer > 30) {
                         if (mAnimPlayer.UpdateAction_inline()) {
                             SetPositionXY(0x140000, 0);
-                            mUnk_700 = 1;
-                            mUnk_6e4 = 30;
+                            mActionStep = 1;
+                            mActionTimer = 30;
                         } else {
-                            mUnk_6e4++;
+                            mActionTimer++;
                         }
                     }
                     break;
                 case 1:
-                    if (mUnk_6e4 == 20) {
-                        mUnk_3ff4->StartSeqArc(0x124);
-                        SetPositionXY(mUnk_6f8, mUnk_6fc);
+                    if (mActionTimer == 20) {
+                        mSoundManager->StartSeqArc(0x124);
+                        SetPositionXY(mTargetX, mTargetY);
                         SetAnim(0x4000000, 0);
-                        mUnk_700 = 2;
-                        mUnk_6e4 = 40;
+                        mActionStep = 2;
+                        mActionTimer = 40;
                     }
                     break;
                 case 2:
-                    if (mUnk_6e4 < 30) {
+                    if (mActionTimer < 30) {
                         if (mAnimPlayer.UpdateAction_inline()) {
-                            mUnk_6e4 = 0;
+                            mActionTimer = 0;
                             mUnk_1e0 = 1;
                         } else {
-                            mUnk_6e4++;
+                            mActionTimer++;
                         }
                     }
                     break;
             }
-        } else if (mUnk_24c->mAssistRateIndex == 13) {
-            if (mUnk_6e4 == 59) {
-                mUnk_3ff4->StartSeqArc(0x124);
+        } else if (mPokeParam->mAssistRateIndex == 13) {
+            if (mActionTimer == 59) {
+                mSoundManager->StartSeqArc(0x124);
             }
-            if (mUnk_6e4 > 50) {
-                mAlpha = (s32) (4096.0f * (0.1f * (mUnk_6e4 - 50))) * 31 >> 12;
+            if (mActionTimer > 50) {
+                mAlpha = (s32) (4096.0f * (0.1f * (mActionTimer - 50))) * 31 >> 12;
             }
-            if (mUnk_6e4 == 50) {
+            if (mActionTimer == 50) {
                 SetPositionXY(0x140000, 0);
             }
-            if (mUnk_6e4 == 10) {
-                mUnk_3ff4->StartSeqArc(0x124);
-                SetPositionXY(mUnk_6f8, mUnk_6fc);
+            if (mActionTimer == 10) {
+                mSoundManager->StartSeqArc(0x124);
+                SetPositionXY(mTargetX, mTargetY);
             }
-            if (mUnk_6e4 < 10) {
-                mAlpha = (s32) (4096.0f * (0.1f * (10 - mUnk_6e4))) * 31 >> 12;
+            if (mActionTimer < 10) {
+                mAlpha = (s32) (4096.0f * (0.1f * (10 - mActionTimer))) * 31 >> 12;
             }
-            if (mUnk_6e4 == 0) {
+            if (mActionTimer == 0) {
                 mAlpha = 31;
                 mUnk_1e0 = 1;
             }
         } else {
-            if (mUnk_6e4 == 59) {
-                mUnk_3ff4->StartSeqArc(0x124);
+            if (mActionTimer == 59) {
+                mSoundManager->StartSeqArc(0x124);
             }
-            if (mUnk_6e4 > 50) {
-                s32 step = mUnk_6e4 - 50;
+            if (mActionTimer > 50) {
+                s32 step = mActionTimer - 50;
                 mDrawImp.mScaleX = 4096.0f * (0.1f * step);
                 mDrawImp.mScaleY = 4096.0f * (1.0f + 0.1f * (10 - step));
             }
-            if (mUnk_6e4 == 50) {
+            if (mActionTimer == 50) {
                 SetPositionXY(0x140000, 0);
             }
-            if (mUnk_6e4 == 10) {
-                mUnk_3ff4->StartSeqArc(0x124);
-                SetPositionXY(mUnk_6f8, mUnk_6fc);
+            if (mActionTimer == 10) {
+                mSoundManager->StartSeqArc(0x124);
+                SetPositionXY(mTargetX, mTargetY);
             }
-            if (mUnk_6e4 < 10) {
-                s32 stretchStep = 10 - mUnk_6e4;
+            if (mActionTimer < 10) {
+                s32 stretchStep = 10 - mActionTimer;
                 mDrawImp.mScaleX = 4096.0f * (0.1f * stretchStep);
                 mDrawImp.mScaleY = 4096.0f * (1.0f + 0.1f * (10 - stretchStep));
             }
-            if (mUnk_6e4 == 0) {
+            if (mActionTimer == 0) {
                 mUnk_1e0 = 1;
             }
         }
     }
-    if (mUnk_702 == 6 && mUnk_6e8-- == 0) {
-        if (mUnk_700 == 0) {
+    if (mAction == 6 && mActionArg-- == 0) {
+        if (mActionStep == 0) {
             mMover.StartMoveByFrames_inline();
-            mUnk_6e8 = mUnk_6f0;
-            mUnk_700 = 1;
+            mActionArg = mThirdActionArg;
+            mActionStep = 1;
         } else {
-            mMover.StartAngleMove(mFacingAngle, mUnk_6f4);
-            mUnk_6e8 = mUnk_6ec;
-            mUnk_700 = 0;
+            mMover.StartAngleMove(mFacingAngle, mActionSpeed);
+            mActionArg = mSecondActionArg;
+            mActionStep = 0;
         }
     }
-    if (mUnk_702 == 15) {
-        func_ov003_020f6d54(frames);
+    if (mAction == 15) {
+        UpdateSpecialAction(frames);
     }
-    if (mUnk_702 == 16) {
-        func_ov003_020f708c(frames);
+    if (mAction == 16) {
+        UpdateSpecialWarp(frames);
     }
-    if (mUnk_702 == 13) {
-        func_ov003_020f7744(frames);
+    if (mAction == 13) {
+        UpdateDataChange(frames);
     }
-    if (mUnk_702 == 14) {
-        func_ov003_020f7944(frames);
+    if (mAction == 14) {
+        UpdateBgChange(frames);
     }
 }
 
@@ -720,32 +720,32 @@ void CCapturePokemon::UpdateDelayedHit(s32 frames) {
     if (IsCaptureHost() == FALSE) {
         return;
     }
-    hitTimer = mUnk_21c;
+    hitTimer = mDelayedHitTimer;
     if (hitTimer != 0) {
         timeLeft = hitTimer - 1;
-        mUnk_21c = timeLeft;
+        mDelayedHitTimer = timeLeft;
         if ((timeLeft & 0xff) == 0) {
             gCaptureCommandManage->ApplyDelayedHit(mUnk_08 & 0xff);
         }
     }
-    lockTimer = mUnk_21d;
+    lockTimer = mDelayedHitLockTimer;
     if (lockTimer != 0) {
-        mUnk_21d = lockTimer - 1;
+        mDelayedHitLockTimer = lockTimer - 1;
     }
 }
 
-void CCapturePokemon::func_v29() {
-    if (mUnk_294 == NULL) {
+void CCapturePokemon::RunScripts() {
+    if (mScriptBlock == NULL) {
         return;
     }
-    mUnk_298[1].ExecInstructions(0xfffff);
-    if ((mUnk_212 & 4) == 0) {
+    mScriptRunners[1].ExecInstructions(0xfffff);
+    if ((mFlags & CAPTURE_POKEMON_FLAG_AI) == 0) {
         return;
     }
     if (!IsCaptureHost()) {
         return;
     }
-    mUnk_298[0].ExecInstructions(0xfffff);
+    mScriptRunners[0].ExecInstructions(0xfffff);
 }
 
 BOOL CCapturePokemon::UpdateSetup() {
@@ -771,12 +771,12 @@ BOOL CCapturePokemon::UpdateSetup() {
     s32 pokemonId;
     s32 v19;
 
-    step = pokemon->mUnk_369f;
+    step = pokemon->mSetupStep;
     context = gCurrentCaptureContext;
     switch (step) {
         case 0: {
             manage = &gCaptureActorDataManage;
-            data = manage->FindData(pokemon->mUnk_248->mUnk_0c + 0x6b7, -1, pokemon->mUnk_230);
+            data = manage->FindData(pokemon->mCaptureParam->mActorNumber + 0x6b7, -1, pokemon->mLoadFlags);
             if (!data) {
                 return FALSE;
             }
@@ -787,47 +787,47 @@ BOOL CCapturePokemon::UpdateSetup() {
                 pokemon->SetData(data, NULL);
             }
             pokemon->SetAnim(1, 0);
-            script = pokemon->mUnk_28c.func_ov003_020f7ca8(pokemon->mUnk_6e0);
-            pokemon->mUnk_294 = script;
+            script = pokemon->mScriptManage.func_ov003_020f7ca8(pokemon->mScriptNumber);
+            pokemon->mScriptBlock = script;
             if (script != NULL) {
                 if (IsCaptureHost()) {
-                    pokemon->mUnk_298[0].ExecInstructions_inline2((s32) this);
-                    pokemon->mUnk_298[0].StartNamedFunction(pokemon->mUnk_294, "proc_AI");
+                    pokemon->mScriptRunners[0].ExecInstructions_inline2((s32) this);
+                    pokemon->mScriptRunners[0].StartNamedFunction(pokemon->mScriptBlock, "proc_AI");
                 }
-                pokemon->mUnk_369f = 1;
+                pokemon->mSetupStep = 1;
                 effectData = manage->FindData(0x18e2, 0xff, 0x45);
-                pokemon->mUnk_3c4c.SetData(effectData, NULL);
-                pokemon->mUnk_3c4c.Enable();
-                pokemon->mUnk_3a78.SetData(effectData, NULL);
-                pokemon->mUnk_3a78.Enable();
-                pokemon->mUnk_2fe4.func_ov003_020f85e4(&gCaptureActorDataManage);
-                pokemon->mUnk_2c3c.SetData(manage->FindData(0x18d9, 0xff, 0x45), NULL);
+                pokemon->mStatusActor.SetData(effectData, NULL);
+                pokemon->mStatusActor.Enable();
+                pokemon->mSkillMarkActor.SetData(effectData, NULL);
+                pokemon->mSkillMarkActor.Enable();
+                pokemon->mCapturedEffect.func_ov003_020f85e4(&gCaptureActorDataManage);
+                pokemon->mUnusedActor.SetData(manage->FindData(0x18d9, 0xff, 0x45), NULL);
                 shadowData = context->IsSkyCapture() != 0 ? manage->FindData(0x18dd, 1, 0x45)
                                                           : manage->FindData(0x18dc, 1, 0x45);
-                pokemon->mUnk_2e10.SetData(shadowData, NULL);
-                pokemon->mUnk_2e10.Enable();
-                pokemon->mUnk_2e10.SetAnim(1, 1);
-                pokemon->mUnk_2e10.mSortOffsetY = -0x100;
-                pokemon->mUnk_2e10.mDrawImp.mPolygonId = 0xb;
-                pokemon->mUnk_2e10.mAlpha = 0x10;
-                pokemon->mUnk_2e10.SetPositionXY(-0x80000, -0x80000);
-                pokemon->mUnk_36a0.Setup(&gCaptureActorDataManage, pokemon, 0, 0, 0x20000);
-                guardState = pokemon->mUnk_1e8;
+                pokemon->mShadowActor.SetData(shadowData, NULL);
+                pokemon->mShadowActor.Enable();
+                pokemon->mShadowActor.SetAnim(1, 1);
+                pokemon->mShadowActor.mSortOffsetY = -0x100;
+                pokemon->mShadowActor.mDrawImp.mPolygonId = 0xb;
+                pokemon->mShadowActor.mAlpha = 0x10;
+                pokemon->mShadowActor.SetPositionXY(-0x80000, -0x80000);
+                pokemon->mGuardIcon.Setup(&gCaptureActorDataManage, pokemon, 0, 0, 0x20000);
+                guardState = pokemon->mGuardState;
                 switch (guardState) {
                     case 0:
                         break;
                     case 1:
-                        pokemon->mUnk_36a0.Show(2);
+                        pokemon->mGuardIcon.Show(2);
                         break;
                     case 2:
-                        pokemon->mUnk_36a0.Show(3);
+                        pokemon->mGuardIcon.Show(3);
                         break;
                 }
-                status = pokemon->mUnk_213;
+                status = pokemon->mStatus;
                 if (status != 0) {
-                    pokemon->mUnk_3c4c.SetAnim(status, 1);
+                    pokemon->mStatusActor.SetAnim(status, 1);
                 }
-                pokemonId = pokemon->mUnk_1e6;
+                pokemonId = pokemon->mPokemonId;
                 if (pokemonId == 0xb5 || pokemonId == 0x1a1) {
                     pokemon->UseSkillNow(3, 0, 0);
                 } else if (pokemonId == 0x54 || pokemonId == 0x19b) {
@@ -852,17 +852,17 @@ void CCapturePokemon::RefreshForNewAction(s32 frames) {
         mDrawImp.mScaleY = 0x1000;
         mAlpha = 0x1f;
         mUnk_1e0 = 1;
-        if (mUnk_230 == 0x6c) {
+        if (mLoadFlags == 0x6c) {
             mDrawImp.mPaletteNumber = 0;
         }
-        skillSet = mUnk_2c38;
+        skillSet = mSkillSet;
         skill = skillSet ? skillSet->mUnk_30 : NULL;
         if (skill && DoesSkillMoveUser(skill) != FALSE) {
-            mUnk_2c38->func_ov003_020f8114();
+            mSkillSet->func_ov003_020f8114();
         }
     }
     CCaptureActor::Update(frames);
-    func_ov003_020f8dd4(mUnk_248->mUnk_45 << 0xc, mUnk_248->mUnk_46 << 0xc);
+    func_ov003_020f8dd4(mCaptureParam->mHitOffsetX << 0xc, mCaptureParam->mHitOffsetY << 0xc);
     UpdateParts(frames);
 }
 
@@ -874,14 +874,14 @@ void CCapturePokemon::Draw() {
         return;
     }
     drewStatus = FALSE;
-    if (mUnk_1ea != 0) {
-        if (mUnk_20c != 0) {
-            mUnk_720.func_ov003_020f4858(mUnk_20c, mUnk_20e);
-        } else if (context->IsSinglePlay() != 0 || mUnk_21c == 0) {
-            mUnk_720.func_ov003_020f483c(mUnk_1ea);
+    if (mPoints != 0) {
+        if (mGuardPoints != 0) {
+            mHPDisplay.SetGuardPoints(mGuardPoints, mMaxGuardPoints);
+        } else if (context->IsSinglePlay() != 0 || mDelayedHitTimer == 0) {
+            mHPDisplay.SetPoints(mPoints);
         } else if (IsCaptureHost() != FALSE) {
-            s32 points = mUnk_1ea;
-            s32 pointsAfter = points - mUnk_21e;
+            s32 points = mPoints;
+            s32 pointsAfter = points - mDelayedDamage;
             s32 percent;
             s32 percentAfter;
             u16 thresholdPoints;
@@ -891,85 +891,86 @@ void CCapturePokemon::Draw() {
             }
             percent = points * 100 / GetMaxPoints();
             percentAfter = pointsAfter * 100 / GetMaxPoints();
-            thresholdPoints = mUnk_1ec[mUnk_210] * GetMaxPoints() / 100;
+            thresholdPoints = mGuardThresholds[mGuardThresholdIndex] * GetMaxPoints() / 100;
             if (CheckGuardThreshold(percent, percentAfter, 0) != FALSE) {
                 pointsAfter = thresholdPoints;
             }
-            mUnk_720.func_ov003_020f483c((u16) (pointsAfter + mUnk_21c * (mUnk_1ea - pointsAfter) / 70));
+            mHPDisplay.SetPoints((u16) (pointsAfter + mDelayedHitTimer * (mPoints - pointsAfter) / 70));
         } else {
-            mUnk_720.func_ov003_020f483c(mUnk_220);
+            mHPDisplay.SetPoints(mShownPoints);
         }
-        Unkov003_020f26f4B *captureParam = mUnk_248;
+        CapturePokemonParam *captureParam = mCaptureParam;
         Vec2 *xPosition = GetPosition();
         Vec2 *yPosition = GetPosition();
-        mUnk_720.func_ov003_020f4810(xPosition->mX, yPosition->mY + (captureParam->mUnk_49 << 12));
-        mUnk_720.func_ov003_020f46e0();
-        if ((mUnk_213 & 0xf) != 0) {
+        mHPDisplay.SetPosition(xPosition->mX, yPosition->mY + (captureParam->mBarOffsetY << 12));
+        mHPDisplay.Draw();
+        if ((mStatus & 0xf) != 0) {
             struct UnkS16x3 *point = mAnimPlayer.GetPoint(0);
 
             if (point != NULL) {
-                s32 x = MUL_FIXED12_ROUNDED(point->mUnk_00 << 4, mUnk_228);
-                s32 y = MUL_FIXED12_ROUNDED(point->mUnk_02 << 4, mUnk_228);
+                s32 x = MUL_FIXED12_ROUNDED(point->mUnk_00 << 4, mSizeScale);
+                s32 y = MUL_FIXED12_ROUNDED(point->mUnk_02 << 4, mSizeScale);
                 s32 height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
 
-                mUnk_3c4c.SetPositionXY(x + GetPosition()->mX + 0x9000, y + (GetPosition()->mY - height));
-                mUnk_3c4c.Draw();
+                mStatusActor.SetPositionXY(x + GetPosition()->mX + 0x9000, y + (GetPosition()->mY - height));
+                mStatusActor.Draw();
             }
             drewStatus = TRUE;
         }
-        if (mUnk_3a78.mEnabled) {
+        if (mSkillMarkActor.mEnabled) {
             struct UnkS16x3 *markPoint = mAnimPlayer.GetPoint(0);
 
             if (markPoint != NULL) {
-                s32 markX = MUL_FIXED12_ROUNDED(markPoint->mUnk_00 << 4, mUnk_228);
-                s32 markY = MUL_FIXED12_ROUNDED(markPoint->mUnk_02 << 4, mUnk_228);
+                s32 markX = MUL_FIXED12_ROUNDED(markPoint->mUnk_00 << 4, mSizeScale);
+                s32 markY = MUL_FIXED12_ROUNDED(markPoint->mUnk_02 << 4, mSizeScale);
                 s32 markHeight = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
 
-                mUnk_3a78.SetPositionXY(markX + GetPosition()->mX - 0x9000, markY + (GetPosition()->mY - markHeight));
+                mSkillMarkActor.SetPositionXY(markX + GetPosition()->mX - 0x9000,
+                                              markY + (GetPosition()->mY - markHeight));
             }
-            mUnk_3a78.Draw();
+            mSkillMarkActor.Draw();
         }
     } else {
-        mUnk_720.func_ov003_020f483c(mUnk_1ea);
-        mUnk_720.func_ov003_020f46e0();
-        mUnk_2fe4.func_ov003_020f872c();
-        if (mUnk_369c != 0) {
+        mHPDisplay.SetPoints(mPoints);
+        mHPDisplay.Draw();
+        mCapturedEffect.func_ov003_020f872c();
+        if (mParticleTimer != 0) {
             for (s32 i = 0; i < 8; i++) {
-                mUnk_351c[i].Draw();
+                mCaptureParticles[i].Draw();
             }
         }
     }
     CCaptureActor::Draw();
-    if (mUnk_2e10.mEnabled) {
-        mUnk_2e10.Draw();
+    if (mShadowActor.mEnabled) {
+        mShadowActor.Draw();
     }
-    if (mUnk_2c3c.mEnabled) {
-        mUnk_2c3c.Draw();
+    if (mUnusedActor.mEnabled) {
+        mUnusedActor.Draw();
     }
-    if (mUnk_1e8 != 0 && !drewStatus) {
-        mUnk_36a0.Draw();
+    if (mGuardState != 0 && !drewStatus) {
+        mGuardIcon.Draw();
     }
-    if (mUnk_211 != 0) {
-        mUnk_3e20.Draw();
+    if (mGuardEffectTimer != 0) {
+        mGuardEffectActor.Draw();
     }
 }
 
 void CCapturePokemon::LoadPokemon(s32 pokemonId) {
-    Unkov003_020f26f4B *captureParam;
+    CapturePokemonParam *captureParam;
     BOOL hasBuffer;
 
     captureParam = gCapturePokemonTable.GetEntry(pokemonId);
-    mUnk_24c = gPokeParamTable.GetEntry(pokemonId);
+    mPokeParam = gPokeParamTable.GetEntry(pokemonId);
     hasBuffer = gCaptureBuffers.mPokemonData.mSize != 0;
     if (hasBuffer != FALSE) {
-        func_ov003_020f752c(captureParam);
+        SetCaptureParam(captureParam);
         gHeaps.SetCurrent(3);
-        func_ov003_020f7694();
+        LoadBufferedResources();
         gHeaps.SetCurrent(2);
     } else {
         ApplyCaptureParam(captureParam);
     }
-    mUnk_369f = 0;
+    mSetupStep = 0;
 }
 
 void CCapturePokemon::RequestPokemonActorData(s32 fileId) {
@@ -981,11 +982,11 @@ void CCapturePokemon::RequestPokemonActorData(s32 fileId) {
     manage = &gCaptureActorDataManage;
     hasBuffer = bufferSize != 0;
     if (hasBuffer != FALSE) {
-        RequestActorData(manage, fileId, -1, mUnk_230, (s32) gCaptureBuffers.mPokemonData.mData, bufferSize, 0, 0, 0,
+        RequestActorData(manage, fileId, -1, mLoadFlags, (s32) gCaptureBuffers.mPokemonData.mData, bufferSize, 0, 0, 0,
                          0);
         return;
     }
-    RequestActorData(manage, fileId, -1, mUnk_230, 0, 0, 0, 0, 0, 0);
+    RequestActorData(manage, fileId, -1, mLoadFlags, 0, 0, 0, 0, 0, 0);
 }
 
 static inline Vec2 ApplyCaptureParam_inline(s32 a0, s32 a1) {
@@ -1002,59 +1003,59 @@ static inline void ApplyCaptureParam_inline2(CCapturePokemon *a0, Vec2 a1, s32 a
     a0->mUnk_1d4.mUnk_08 = a2;
 }
 
-void CCapturePokemon::ApplyCaptureParam(Unkov003_020f26f4B *captureParam) {
-    mUnk_248 = captureParam;
+void CCapturePokemon::ApplyCaptureParam(CapturePokemonParam *captureParam) {
+    mCaptureParam = captureParam;
     if (captureParam == NULL) {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_248->mUnk_40[i] >= 0xf) {
-            mUnk_230 = 0x6c;
+        if (mCaptureParam->mSkillKinds[i] >= 0xf) {
+            mLoadFlags = 0x6c;
             break;
         }
     }
-    RequestPokemonActorData(captureParam->mUnk_0c + 0x6b7);
-    ApplyCaptureParam_inline2(this, ApplyCaptureParam_inline(0, 0), captureParam->mUnk_44 >> 1 << 12);
-    mHeightMotion.mBaseHeight = mUnk_248->mUnk_4a << 12;
+    RequestPokemonActorData(captureParam->mActorNumber + 0x6b7);
+    ApplyCaptureParam_inline2(this, ApplyCaptureParam_inline(0, 0), captureParam->mHitDiameter >> 1 << 12);
+    mHeightMotion.mBaseHeight = mCaptureParam->mBaseHeight << 12;
     for (s32 i = 0; i < 4; i++) {
-        struct UnkStruct_020edb9cD *slot = &mUnk_250[i];
+        struct UnkStruct_020edb9cD *slot = &mSkillSlots[i];
 
-        if (captureParam->mUnk_18[i] == 0) {
+        if (captureParam->mSkillIds[i] == 0) {
             continue;
         }
-        slot->mUnk_00 = captureParam->mUnk_18[i];
-        slot->mUnk_02 = mUnk_248->mUnk_10[i];
-        slot->mUnk_04 = mUnk_248->mUnk_20[i];
-        slot->mUnk_06 = mUnk_248->mUnk_28[i];
-        slot->mUnk_08 = mUnk_248->mUnk_40[i];
+        slot->mUnk_00 = captureParam->mSkillIds[i];
+        slot->mUnk_02 = mCaptureParam->mSkillDamage[i];
+        slot->mUnk_04 = mCaptureParam->mSkillStartFrameCount[i];
+        slot->mUnk_06 = mCaptureParam->mSkillFrameCount[i];
+        slot->mUnk_08 = mCaptureParam->mSkillKinds[i];
         if (slot->mUnk_08 >= 0xf) {
             slot->mUnk_08 -= 0xf;
             slot->mUnk_09 = 1;
         } else {
             slot->mUnk_09 = 0;
         }
-        if (mUnk_2c38 != NULL) {
-            mUnk_2c38->func_ov003_020f7efc(i, slot->mUnk_00, 1);
-            mUnk_2c38->mUnk_0c[i] = slot->mUnk_02;
+        if (mSkillSet != NULL) {
+            mSkillSet->func_ov003_020f7efc(i, slot->mUnk_00, 1);
+            mSkillSet->mUnk_0c[i] = slot->mUnk_02;
         }
     }
     func_ov003_020f8588();
-    if (mUnk_1e6 == 0x68 || mUnk_1e6 == 0x1a0) {
+    if (mPokemonId == 0x68 || mPokemonId == 0x1a0) {
         SetBigSize(1);
     }
 }
 
 void CCapturePokemon::LoadScript() {
-    switch (mUnk_1e8) {
+    switch (mGuardState) {
         case 0:
         case 1:
-            mUnk_6e0 = func_ov003_020f79d8(mUnk_248->mUnk_30);
+            mScriptNumber = func_ov003_020f79d8(mCaptureParam->mScriptNumber);
             break;
         case 2:
-            mUnk_6e0 = func_ov003_020f79d8(mUnk_248->mUnk_32);
+            mScriptNumber = func_ov003_020f79d8(mCaptureParam->mAltScriptNumber);
             break;
     }
-    mUnk_28c.func_ov003_020f7b88(0, mUnk_6e0);
+    mScriptManage.func_ov003_020f7b88(0, mScriptNumber);
 }
 
 void CCapturePokemon::SetBigSize(s32 isBig) {
@@ -1079,23 +1080,23 @@ void CCapturePokemon::SetGuardState(s32 guardState, s32 skipsOnEffect) {
     CCapturePlayer *player;
     CActor *offEffect;
 
-    prevState = mUnk_1e8;
+    prevState = mGuardState;
     manage = &gCaptureActorDataManage;
-    mUnk_1e8 = guardState;
-    state = mUnk_1e8;
+    mGuardState = guardState;
+    state = mGuardState;
     if (state == 1) {
-        guardPoints = mUnk_248->mUnk_3e;
-        mUnk_20e = guardPoints;
-        mUnk_20c = guardPoints;
+        guardPoints = mCaptureParam->mGuardPoints;
+        mMaxGuardPoints = guardPoints;
+        mGuardPoints = guardPoints;
         if (skipsOnEffect == 0) {
-            mUnk_3e20.SetData(manage->FindData(0x18e4, 1, 0x65), NULL);
-            mUnk_3e20.mDrawImp.mPaletteNumber = 0;
-            effect = &mUnk_3e20;
+            mGuardEffectActor.SetData(manage->FindData(0x18e4, 1, 0x65), NULL);
+            mGuardEffectActor.mDrawImp.mPaletteNumber = 0;
+            effect = &mGuardEffectActor;
             effect->SetAnim(1, 1);
-            mUnk_211 = 0x3c;
+            mGuardEffectTimer = 0x3c;
         }
-        if (mUnk_369f != 0) {
-            mUnk_36a0.Show(2);
+        if (mSetupStep != 0) {
+            mGuardIcon.Show(2);
         }
         context = gCurrentCaptureContext;
         if (context->IsSkyCapture() == 0) {
@@ -1116,15 +1117,15 @@ void CCapturePokemon::SetGuardState(s32 guardState, s32 skipsOnEffect) {
     if (state != 0 || prevState != 1) {
         return;
     }
-    mUnk_3e20.SetData(manage->FindData(0x18e4, 1, 0x65), NULL);
-    mUnk_3e20.mDrawImp.mPaletteNumber = 1;
-    offEffect = &mUnk_3e20;
+    mGuardEffectActor.SetData(manage->FindData(0x18e4, 1, 0x65), NULL);
+    mGuardEffectActor.mDrawImp.mPaletteNumber = 1;
+    offEffect = &mGuardEffectActor;
     offEffect->SetAnim(1, 1);
-    mUnk_211 = 0x3c;
-    if (mUnk_369f == 0) {
+    mGuardEffectTimer = 0x3c;
+    if (mSetupStep == 0) {
         return;
     }
-    mUnk_36a0.Hide();
+    mGuardIcon.Hide();
 }
 
 static inline void func_020f147c_set(CCapturePokemon *a0, Vec2 p, Vec2 d, s32 h) {
@@ -1134,10 +1135,10 @@ static inline void func_020f147c_set(CCapturePokemon *a0, Vec2 p, Vec2 d, s32 h)
 }
 
 void CCapturePokemon::SetSizeScale(s32 scale) {
-    mUnk_228 = scale;
+    mSizeScale = scale;
     mDrawImp.mScaleX = scale;
     mDrawImp.mScaleY = scale;
-    s32 bodyHeight = FX_Mul(mUnk_248->mUnk_44 >> 1 << 0xc, mUnk_228);
+    s32 bodyHeight = FX_Mul(mCaptureParam->mHitDiameter >> 1 << 0xc, mSizeScale);
     Vec2 position;
     Vec2 unusedPosition;
     position.mX = 0;
@@ -1148,43 +1149,43 @@ void CCapturePokemon::SetSizeScale(s32 scale) {
 }
 
 void RequestCapturePokemonFiles(s32 pokemonId, CCaptureActorDataManage *dataManage) {
-    struct Unkov003_020f26f4B *captureParam;
+    struct CapturePokemonParam *captureParam;
 
     captureParam = gCapturePokemonTable.GetEntry(pokemonId);
     s32 color = 0x4c;
     for (s32 i = 0; i < 4; i++) {
-        if (captureParam->mUnk_40[i] >= 0xf) {
+        if (captureParam->mSkillKinds[i] >= 0xf) {
             color = 0x6c;
             break;
         }
     }
-    RequestActorData(dataManage, captureParam->mUnk_0c + 0x6b7, -1, color, 0, 0, 0, 0, 0, 0);
+    RequestActorData(dataManage, captureParam->mActorNumber + 0x6b7, -1, color, 0, 0, 0, 0, 0, 0);
     for (s32 i = 0; i < 4; i++) {
-        if (captureParam->mUnk_18[i] != 0) {
-            RequestCaptureSkillFiles(captureParam->mUnk_18[i], dataManage);
+        if (captureParam->mSkillIds[i] != 0) {
+            RequestCaptureSkillFiles(captureParam->mSkillIds[i], dataManage);
         }
     }
 }
 
 void CCapturePokemon::SetPokemonState(CCapturePokemonState *state) {
-    if (mUnk_71c != NULL) {
-        delete mUnk_71c;
-        mUnk_71c = NULL;
+    if (mPokemonState != NULL) {
+        delete mPokemonState;
+        mPokemonState = NULL;
     }
-    mUnk_71c = state;
+    mPokemonState = state;
 }
 
 void CCapturePokemon::UseSkill(s32 slot, s32 scriptArg, s32 secondScriptArg) {
     CCapturePokemon *pokemon = this;
 
-    pokemon->mUnk_3a78.Disable();
-    if (slot == -1 || !pokemon->mUnk_2c38) {
+    pokemon->mSkillMarkActor.Disable();
+    if (slot == -1 || !pokemon->mSkillSet) {
         return;
     }
-    pokemon->mUnk_224 = slot;
-    pokemon->mUnk_2c38->func_ov003_020f803c(slot, pokemon, secondScriptArg, scriptArg);
-    pokemon->mUnk_222 = pokemon->mUnk_2c38->mUnk_0c[slot];
-    CPokemonSkill *skill = pokemon->mUnk_2c38 != NULL ? pokemon->mUnk_2c38->mUnk_30 : NULL;
+    pokemon->mSkillSlot = slot;
+    pokemon->mSkillSet->func_ov003_020f803c(slot, pokemon, secondScriptArg, scriptArg);
+    pokemon->mActiveSkillDamage = pokemon->mSkillSet->mUnk_0c[slot];
+    CPokemonSkill *skill = pokemon->mSkillSet != NULL ? pokemon->mSkillSet->mUnk_30 : NULL;
     if (skill == NULL) {
         return;
     }
@@ -1192,7 +1193,7 @@ void CCapturePokemon::UseSkill(s32 slot, s32 scriptArg, s32 secondScriptArg) {
         return;
     }
     u16 speed = skill->mSkillData->mSpeed;
-    u16 moveFrames = pokemon->mUnk_250[slot].mUnk_06;
+    u16 moveFrames = pokemon->mSkillSlots[slot].mUnk_06;
     Vec2 pos = *pokemon->GetPosition();
     s32 distance = speed * moveFrames;
     pos.mX += FX_Mul(FX_SinCosTable_[(pokemon->mFacingAngle >> 4 << 1) + 1], distance);
@@ -1204,27 +1205,27 @@ void CCapturePokemon::UseSkillNow(s32 slot, s32 scriptArg, s32 secondScriptArg) 
     Unkov003_020f7d70 *skillSet;
     CActor *mark;
 
-    if (slot == -1 || !((skillSet = mUnk_2c38))) {
+    if (slot == -1 || !((skillSet = mSkillSet))) {
         return;
     }
-    mark = &mUnk_3a78;
+    mark = &mSkillMarkActor;
     mark->Disable();
-    mUnk_2c38->func_ov003_020f8084(slot, this, secondScriptArg, scriptArg);
-    mUnk_222 = mUnk_2c38->mUnk_0c[slot];
+    mSkillSet->func_ov003_020f8084(slot, this, secondScriptArg, scriptArg);
+    mActiveSkillDamage = mSkillSet->mUnk_0c[slot];
 }
 
 void CCapturePokemon::UseSkillAt(s32 slot, Vec2 *target, s32 scriptArg) {
     CCapturePokemon *pokemon = this;
     Vec2 *pos = target;
 
-    pokemon->mUnk_3a78.Disable();
-    if (!pokemon->mUnk_2c38) {
+    pokemon->mSkillMarkActor.Disable();
+    if (!pokemon->mSkillSet) {
         return;
     }
-    pokemon->mUnk_224 = slot;
-    pokemon->mUnk_2c38->func_ov003_020f80cc(slot, pokemon, target, scriptArg);
-    pokemon->mUnk_222 = pokemon->mUnk_2c38->mUnk_0c[slot];
-    CPokemonSkill *skill = pokemon->mUnk_2c38 != NULL ? pokemon->mUnk_2c38->mUnk_30 : NULL;
+    pokemon->mSkillSlot = slot;
+    pokemon->mSkillSet->func_ov003_020f80cc(slot, pokemon, target, scriptArg);
+    pokemon->mActiveSkillDamage = pokemon->mSkillSet->mUnk_0c[slot];
+    CPokemonSkill *skill = pokemon->mSkillSet != NULL ? pokemon->mSkillSet->mUnk_30 : NULL;
     if (skill == NULL) {
         return;
     }
@@ -1232,7 +1233,7 @@ void CCapturePokemon::UseSkillAt(s32 slot, Vec2 *target, s32 scriptArg) {
         return;
     }
     u16 speed = skill->mSkillData->mSpeed;
-    u16 moveFrames = pokemon->mUnk_250[slot].mUnk_06;
+    u16 moveFrames = pokemon->mSkillSlots[slot].mUnk_06;
     *pos = *pokemon->GetPosition();
     s32 distance = speed * moveFrames;
     pos->mX += FX_Mul(FX_SinCosTable_[(pokemon->mFacingAngle >> 4 << 1) + 1], distance);
@@ -1250,30 +1251,30 @@ void CCapturePokemon::ShowSkillMark(s32 slot) {
 
     switch (slot) {
         case 0:
-            markSlot0 = &mUnk_3a78;
+            markSlot0 = &mSkillMarkActor;
             markSlot0->SetAnim(0x10, 1);
             break;
         case 1:
-            markSlot1 = &mUnk_3a78;
+            markSlot1 = &mSkillMarkActor;
             markSlot1->SetAnim(0x20, 1);
             break;
         case 2:
-            markSlot2 = &mUnk_3a78;
+            markSlot2 = &mSkillMarkActor;
             markSlot2->SetAnim(0x40, 1);
             break;
         case 3:
-            markSlot3 = &mUnk_3a78;
+            markSlot3 = &mSkillMarkActor;
             markSlot3->SetAnim(0x80, 1);
             break;
         default:
-            markOther = &mUnk_3a78;
+            markOther = &mSkillMarkActor;
             markOther->SetAnim(0x80, 1);
             break;
     }
-    mUnk_3a78.mAlpha = 0x1f;
-    mUnk_3a78.mHeightMotion.StartJump(0x10000, 8, 0);
-    mUnk_369e = 0x26;
-    markShown = &mUnk_3a78;
+    mSkillMarkActor.mAlpha = 0x1f;
+    mSkillMarkActor.mHeightMotion.StartJump(0x10000, 8, 0);
+    mSkillMarkTimer = 0x26;
+    markShown = &mSkillMarkActor;
     markShown->Enable();
 }
 
@@ -1287,22 +1288,22 @@ void CCapturePokemon::StartCapture() {
     Unkov003_020f7d70 *skillSet;
     struct Vec2 position;
 
-    mUnk_218 = 0x3c;
+    mCaptureTimer = 0x3c;
     SetAnim(1, 0);
     SetFacingMode(1, NULL);
     mAnimSpeed = 0;
     mMover.StartMoveByFrames_inline();
     SetFacingAngle(mFacingAngle);
-    mUnk_23c = 0;
-    mUnk_238 = 0;
-    mUnk_21a = 1;
-    mUnk_3ff4->StartSeqArc(0x142);
+    mHeightTimer = 0;
+    mHeightStep = 0;
+    mCaptureStatus = 1;
+    mSoundManager->StartSeqArc(0x142);
     setup = &gCaptureData.mSetup;
-    capturedCount = gCapturePokemonManage->mUnk_1e;
+    capturedCount = gCapturePokemonManage->mFrameCaptureCount;
     displayFrames = (setup->mFlags & 1) != 0 ? 0xf0 : capturedCount * 6 + 0x3c;
-    mUnk_2fe4.func_ov003_020f8770(this, displayFrames);
+    mCapturedEffect.func_ov003_020f8770(this, displayFrames);
     manage = gCapturePokemonManage;
-    manage->mUnk_1e = manage->mUnk_1e + 1;
+    manage->mFrameCaptureCount = manage->mFrameCaptureCount + 1;
     if ((setup->mFlags & 1) != 0) {
         y = GetPosition()->mY;
         position.mX = GetPosition()->mX;
@@ -1317,34 +1318,34 @@ void CCapturePokemon::StartCapture() {
     }
     if (gCurrentCaptureContext->IsSinglePlay() == 0) {
         func_ov003_020ffa44(gCurrentCaptureContext);
-        gCommuData.mBonusPoints += mUnk_248->mUnk_34;
-        gCapturePokemonManage->mUnk_1c = mUnk_248->mUnk_34;
+        gCommuData.mBonusPoints += mCaptureParam->mEarnedPoints;
+        gCapturePokemonManage->mLastEarnedPoints = mCaptureParam->mEarnedPoints;
         gCaptureData.mOutcome.mResult = 1;
     }
-    skillSet = mUnk_2c38;
+    skillSet = mSkillSet;
     if (skillSet == NULL) {
         return;
     }
     skillSet->func_ov003_020f8188();
-    mUnk_2c38 = NULL;
+    mSkillSet = NULL;
 }
 
 void CCapturePokemon::SpawnCaptureParticles() {
     for (s32 i = 0; i < 8; i++) {
         s32 y = GetPosition()->mY - (data_020c20bc_inline(0x40) << 0xc);
         s32 x = GetPosition()->mX;
-        mUnk_351c[i].mX = x;
-        mUnk_351c[i].mY = y;
-        mUnk_351c[i].mUnk_04 = 0x200;
+        mCaptureParticles[i].mX = x;
+        mCaptureParticles[i].mY = y;
+        mCaptureParticles[i].mUnk_04 = 0x200;
         s32 speed = data_020c20bc_inline(3) << 0xc;
-        mUnk_351c[i].mVelocityX = 0;
-        mUnk_351c[i].mVelocityY = speed;
-        mUnk_351c[i].mAccelerationX = 0;
-        mUnk_351c[i].mAccelerationY = -0x1000;
-        mUnk_351c[i].mScaleX = 0x4cc;
-        mUnk_351c[i].mScaleY = 0x4cc;
+        mCaptureParticles[i].mVelocityX = 0;
+        mCaptureParticles[i].mVelocityY = speed;
+        mCaptureParticles[i].mAccelerationX = 0;
+        mCaptureParticles[i].mAccelerationY = -0x1000;
+        mCaptureParticles[i].mScaleX = 0x4cc;
+        mCaptureParticles[i].mScaleY = 0x4cc;
     }
-    mUnk_369c = 0x1e;
+    mParticleTimer = 0x1e;
 }
 
 static inline CCapturePlayer *FinishCapture_inline() {
@@ -1364,7 +1365,7 @@ void CCapturePokemon::FinishCapture() {
     FinishCapture_inline()->OnPokemonCaptured(this);
     context = gCurrentCaptureContext;
     if (context->IsSinglePlay()) {
-        context->AddBrowserPokemon(mUnk_1e6);
+        context->AddBrowserPokemon(mPokemonId);
     }
 }
 
@@ -1378,23 +1379,23 @@ BOOL CCapturePokemon::CheckGuardThreshold(s32 oldPercent, s32 newPercent, s32 st
         return FALSE;
     }
     if (context->IsSinglePlay()) {
-        if ((mUnk_248->mUnk_00 & 4) == 0) {
+        if ((mCaptureParam->mFlagBits & 4) == 0) {
             return FALSE;
         }
-    } else if ((mUnk_248->mUnk_00 & 4) == 0) {
+    } else if ((mCaptureParam->mFlagBits & 4) == 0) {
         return FALSE;
     }
-    index = mUnk_210;
+    index = mGuardThresholdIndex;
     if (index >= 8) {
         return FALSE;
     }
-    threshold = mUnk_1ec[index];
+    threshold = mGuardThresholds[index];
     if (threshold == 0) {
         return FALSE;
     }
     if (oldPercent >= threshold && newPercent < threshold) {
         if (startsGuard != 0) {
-            mUnk_210 = index + 1;
+            mGuardThresholdIndex = index + 1;
             SetGuardState(1, 0);
         }
         return TRUE;
@@ -1403,17 +1404,17 @@ BOOL CCapturePokemon::CheckGuardThreshold(s32 oldPercent, s32 newPercent, s32 st
 }
 
 s32 CCapturePokemon::GetMaxPoints() {
-    return mUnk_248->mUnk_0e;
+    return mCaptureParam->mMaxPoints;
 }
 
 void CCapturePokemon::SetSkillStartAnim(s32 slot) {
     s32 animKind;
 
-    if (mUnk_21b != 0) {
+    if (mSpecialKind != 0) {
         return;
     }
     SetFacingMode(1, NULL);
-    animKind = mUnk_250[slot].mUnk_08;
+    animKind = mSkillSlots[slot].mUnk_08;
     switch (animKind) {
         case 0:
         case 3:
@@ -1456,10 +1457,10 @@ void CCapturePokemon::SetSkillStartAnim(s32 slot) {
 void CCapturePokemon::SetSkillUseAnim(s32 slot) {
     s32 animKind;
 
-    if (mUnk_21b != 0) {
+    if (mSpecialKind != 0) {
         return;
     }
-    animKind = mUnk_250[slot].mUnk_08;
+    animKind = mSkillSlots[slot].mUnk_08;
     switch (animKind) {
         case 0:
         case 3:
@@ -1484,10 +1485,10 @@ void CCapturePokemon::SetSkillUseAnim(s32 slot) {
 void CCapturePokemon::SetSkillEndAnim(s32 slot) {
     s32 animKind;
 
-    if (mUnk_21b != 0) {
+    if (mSpecialKind != 0) {
         return;
     }
-    animKind = mUnk_250[slot].mUnk_08;
+    animKind = mSkillSlots[slot].mUnk_08;
     switch (animKind) {
         case 3:
         case 0xc:
@@ -1512,25 +1513,25 @@ void CCapturePokemon::SetStatus(s32 status, s32 duration) {
     CActor *statusActor;
 
     if (status == 0) {
-        mUnk_213 = 0;
-        actor = &mUnk_3c4c;
+        mStatus = 0;
+        actor = &mStatusActor;
         actor->SetAnim(status, 1);
         return;
     }
-    mUnk_213 = status;
-    statusActor = &mUnk_3c4c;
+    mStatus = status;
+    statusActor = &mStatusActor;
     statusActor->SetAnim(status, 1);
-    if (status == 1) {
-        mUnk_214 = duration;
+    if (status == CAPTURE_POKEMON_STATUS_STOPPED) {
+        mStatusTimer = duration;
     }
-    if (status == 4) {
-        mUnk_214 = duration;
+    if (status == CAPTURE_POKEMON_STATUS_NO_RECOVERY) {
+        mStatusTimer = duration;
     }
-    if (status == 2) {
-        mUnk_214 = duration;
+    if (status == CAPTURE_POKEMON_STATUS_SLOWED) {
+        mStatusTimer = duration;
     }
-    if (status == 8) {
-        mUnk_214 = duration;
+    if (status == CAPTURE_POKEMON_STATUS_SKILLS_SEALED) {
+        mStatusTimer = duration;
     }
 }
 
@@ -1542,41 +1543,41 @@ s32 CCapturePokemon::TakeLineDamage(s32 damage, s32 combo, s32 chargeLevel) {
     s32 thresholdScaled;
     u16 thresholdPoints;
 
-    points = mUnk_1ea;
+    points = mPoints;
     amount = damage;
     if (points == 0) {
         return 0;
     }
-    if (mUnk_1e8 != 1) {
+    if (mGuardState != 1) {
         amount = amount >= points ? 0 : points - amount;
         oldPercent = points * 0x64 / GetMaxPoints();
         newPercent = amount * 0x64 / GetMaxPoints();
-        thresholdScaled = mUnk_1ec[mUnk_210] * GetMaxPoints();
+        thresholdScaled = mGuardThresholds[mGuardThresholdIndex] * GetMaxPoints();
         thresholdPoints = thresholdScaled / 0x64;
         if (CheckGuardThreshold(oldPercent, newPercent, 1) != FALSE) {
             amount = thresholdPoints;
         }
-        damage = mUnk_1ea - amount;
+        damage = mPoints - amount;
         amount = damage;
     } else {
         amount = amount / 0xa;
         if (amount == 0) {
             amount = 1;
         }
-        if (amount < mUnk_20c) {
-            mUnk_20c = mUnk_20c - amount;
+        if (amount < mGuardPoints) {
+            mGuardPoints = mGuardPoints - amount;
         } else {
-            amount = mUnk_20c;
-            mUnk_20c = 0;
+            amount = mGuardPoints;
+            mGuardPoints = 0;
             SetGuardState(0, 0);
         }
         return amount;
     }
-    mUnk_1e4 = 0;
-    mUnk_1ea = mUnk_1ea - amount;
-    if (mUnk_1ea == 0) {
+    mRecoveryDelayFrames = 0;
+    mPoints = mPoints - amount;
+    if (mPoints == 0) {
         StartCapture();
-        mUnk_23e = chargeLevel;
+        mCaptureChargeLevel = chargeLevel;
     }
     return amount;
 }
@@ -1591,39 +1592,39 @@ s32 CCapturePokemon::TakeSkillDamage(s32 damage, s32 status, s32 duration) {
     s32 c;
     s32 guardPoints;
 
-    points = mUnk_1ea;
+    points = mPoints;
     amount = damage;
     if (points == 0) {
         return 0;
     }
-    if (mUnk_1e8 != 1) {
+    if (mGuardState != 1) {
         amount = amount >= points ? 1 : points - amount;
         s32 percent = points * 0x64 / GetMaxPoints();
         percentAfter = amount * 0x64 / GetMaxPoints();
-        thresholdPoints = mUnk_1ec[mUnk_210] * GetMaxPoints() / 0x64;
+        thresholdPoints = mGuardThresholds[mGuardThresholdIndex] * GetMaxPoints() / 0x64;
         if (CheckGuardThreshold(percent, percentAfter, 1) != FALSE) {
             amount = thresholdPoints;
         }
-        damage = mUnk_1ea - amount;
+        damage = mPoints - amount;
         amount = damage;
     } else {
-        guardPoints = mUnk_20c;
+        guardPoints = mGuardPoints;
         if (amount < guardPoints) {
-            mUnk_20c = guardPoints - amount;
+            mGuardPoints = guardPoints - amount;
         } else {
-            s32 absorbed = mUnk_20c;
+            s32 absorbed = mGuardPoints;
             amount = absorbed;
-            mUnk_20c = 0;
+            mGuardPoints = 0;
             SetGuardState(0, 0);
-            mUnk_36a0.Hide();
+            mGuardIcon.Hide();
         }
         if (status != 0) {
             SetStatus(status, duration);
         }
         return amount;
     }
-    mUnk_1e4 = 0;
-    mUnk_1ea = mUnk_1ea - amount;
+    mRecoveryDelayFrames = 0;
+    mPoints = mPoints - amount;
     if (status != 0) {
         SetStatus(status, duration);
     }
@@ -1631,13 +1632,13 @@ s32 CCapturePokemon::TakeSkillDamage(s32 damage, s32 status, s32 duration) {
 }
 
 BOOL CCapturePokemon::StartDelayedHit(s32 damage) {
-    if (mUnk_1ea == 0) {
+    if (mPoints == 0) {
         return FALSE;
     }
-    mUnk_21c = 0x46;
-    mUnk_21d = 0xa0;
-    mUnk_21e = damage;
-    mUnk_1e4 = 0;
+    mDelayedHitTimer = 0x46;
+    mDelayedHitLockTimer = 0xa0;
+    mDelayedDamage = damage;
+    mRecoveryDelayFrames = 0;
     return TRUE;
 }
 
@@ -1653,45 +1654,45 @@ s32 CCapturePokemon::ApplyDelayedHit() {
     s32 guardDamage;
 
     amount = 0;
-    mUnk_21c = amount;
-    points = mUnk_1ea;
+    mDelayedHitTimer = amount;
+    points = mPoints;
     if (points == 0) {
         return amount;
     }
-    damage = mUnk_21e;
+    damage = mDelayedDamage;
     if (points == 0) {
         return amount;
     }
-    if (mUnk_1e8 != 1) {
+    if (mGuardState != 1) {
         amount = damage < points ? points - damage : amount;
         percent = points * 0x64 / GetMaxPoints();
         percentAfter = amount * 0x64 / GetMaxPoints();
-        thresholdScaled = mUnk_1ec[mUnk_210] * GetMaxPoints();
+        thresholdScaled = mGuardThresholds[mGuardThresholdIndex] * GetMaxPoints();
         thresholdPoints = thresholdScaled / 0x64;
         if (CheckGuardThreshold(percent, percentAfter, 1) != FALSE) {
             amount = thresholdPoints;
         }
-        taken = mUnk_1ea - amount;
+        taken = mPoints - amount;
     } else {
         guardDamage = damage / 0xa;
         if (guardDamage == 0) {
             guardDamage = 1;
         }
-        if (guardDamage < mUnk_20c) {
-            mUnk_20c = mUnk_20c - guardDamage;
+        if (guardDamage < mGuardPoints) {
+            mGuardPoints = mGuardPoints - guardDamage;
         } else {
-            guardDamage = mUnk_20c;
-            mUnk_20c = 0;
+            guardDamage = mGuardPoints;
+            mGuardPoints = 0;
             SetGuardState(0, 0);
-            mUnk_36a0.Hide();
+            mGuardIcon.Hide();
         }
         return guardDamage;
     }
-    mUnk_1e4 = 0;
-    mUnk_1ea = mUnk_1ea - taken;
-    if (mUnk_1ea == 0) {
+    mRecoveryDelayFrames = 0;
+    mPoints = mPoints - taken;
+    if (mPoints == 0) {
         StartCapture();
-        mUnk_23e = 0;
+        mCaptureChargeLevel = 0;
     }
     return taken;
 }
@@ -1699,7 +1700,7 @@ s32 CCapturePokemon::ApplyDelayedHit() {
 u16 CCapturePokemon::GetScriptValue(s32 valueIndex) {
     switch (valueIndex) {
         case 0:
-            return mUnk_24c->mBrowserNumber;
+            return mPokeParam->mBrowserNumber;
     }
     return 0;
 }
@@ -1708,39 +1709,39 @@ s32 CCapturePokemon::ExecCommand(s32 command, s32 flag, Unkov003_020f26f4 *args)
     switch (command) {
         case 1:
         case 2:
-            mUnk_720.func_ov003_020f4890(args->mUnk_00_2[0], args->mUnk_00_3[3]);
+            mHPDisplay.AddDamageNumber(args->mUnk_00_2[0], args->mUnk_00_3[3]);
             break;
         case 3:
             break;
     }
-    if (mUnk_21a != 0) {
+    if (mCaptureStatus != 0) {
         return 0;
     }
-    func_v30(command, args);
+    StartAction(command, args);
     return 0;
 }
 
 static inline void func_ov003_020f26f4_inline(CCapturePokemon *a0) {
-    a0->mUnk_298[1].Reset();
-    Unk02065970B *v1 = a0->mUnk_298[1].Reset_inline();
+    a0->mScriptRunners[1].Reset();
+    Unk02065970B *v1 = a0->mScriptRunners[1].Reset_inline();
     v1->mUnk_00 = a0;
-    v1->mUnk_04 = a0->mUnk_702;
-    a0->mUnk_298[1].StartNamedFunction(a0->mUnk_294, "proc_Action");
+    v1->mUnk_04 = a0->mAction;
+    a0->mScriptRunners[1].StartNamedFunction(a0->mScriptBlock, "proc_Action");
 }
 
-BOOL CCapturePokemon::func_v30(s32 command, Unkov003_020f26f4 *args) {
+BOOL CCapturePokemon::StartAction(s32 command, Unkov003_020f26f4 *args) {
     CCaptureContext *context = gCurrentCaptureContext;
-    mUnk_3a78.Disable();
+    mSkillMarkActor.Disable();
     switch (command) {
         case 3:
             SetFacingAngle(args->mUnk_00_2[2]);
             return TRUE;
         case 4:
-            mUnk_702 = 1;
-            mUnk_6e4 = args->mUnk_00.mUnk_06;
+            mAction = 1;
+            mActionTimer = args->mUnk_00.mUnk_06;
             SetFacingMode(1, NULL);
             SetFacingAngle(mFacingAngle);
-            if (mUnk_21b == 0) {
+            if (mSpecialKind == 0) {
                 SetAnim(1, 0);
             }
             mMover.StartMoveByFrames_inline();
@@ -1748,8 +1749,8 @@ BOOL CCapturePokemon::func_v30(s32 command, Unkov003_020f26f4 *args) {
             func_ov003_020f26f4_inline(this);
             return TRUE;
         case 5:
-            mUnk_702 = 2;
-            mUnk_6e4 = 3;
+            mAction = 2;
+            mActionTimer = 3;
             SetFacingMode(1, NULL);
             SetFacingAngle(args->mUnk_00_2[0]);
             SetAnim(1, 0);
@@ -1757,10 +1758,10 @@ BOOL CCapturePokemon::func_v30(s32 command, Unkov003_020f26f4 *args) {
             RefreshForNewAction(1);
             return TRUE;
         case 6: {
-            mUnk_702 = 3;
-            mUnk_6e4 = args->mUnk_00.mUnk_06;
+            mAction = 3;
+            mActionTimer = args->mUnk_00.mUnk_06;
             SetFacingMode(1, NULL);
-            if (mUnk_21b == 0) {
+            if (mSpecialKind == 0) {
                 SetAnim(2, 0);
             }
             Vec2 goal;
@@ -1776,10 +1777,10 @@ BOOL CCapturePokemon::func_v30(s32 command, Unkov003_020f26f4 *args) {
             return TRUE;
         }
         case 7: {
-            mUnk_702 = 3;
-            mUnk_6e4 = args->mUnk_00.mUnk_06;
+            mAction = 3;
+            mActionTimer = args->mUnk_00.mUnk_06;
             SetFacingMode(1, NULL);
-            if (mUnk_21b == 0) {
+            if (mSpecialKind == 0) {
                 SetAnim(2, 0);
             }
             Vec2 riseGoal;
@@ -1790,14 +1791,14 @@ BOOL CCapturePokemon::func_v30(s32 command, Unkov003_020f26f4 *args) {
                 riseFrames = 1;
             }
             mMover.StartMoveByFrames(&riseGoal, riseFrames);
-            func_ov003_020f6b94(args->mUnk_00.mUnk_04 << 12, riseFrames);
+            StartHeightChange(args->mUnk_00.mUnk_04 << 12, riseFrames);
             RefreshForNewAction(1);
             func_ov003_020f26f4_inline(this);
             return TRUE;
         }
         case 10: {
-            mUnk_702 = 3;
-            mUnk_6e4 = args->mUnk_00.mUnk_06;
+            mAction = 3;
+            mActionTimer = args->mUnk_00.mUnk_06;
             SetFacingMode(1, NULL);
             SetAnim(2, 0);
             Vec2 jumpGoal;
@@ -1806,17 +1807,17 @@ BOOL CCapturePokemon::func_v30(s32 command, Unkov003_020f26f4 *args) {
             s32 jumpFrames = args->mUnk_00.mUnk_06;
             mMover.StartMoveByFrames(&jumpGoal, jumpFrames);
             mHeightMotion.StartJump(args->mUnk_00.mUnk_04 << 12, jumpFrames, 0);
-            mUnk_3ff4->StartSeqArc(0x114);
+            mSoundManager->StartSeqArc(0x114);
             RefreshForNewAction(1);
             func_ov003_020f26f4_inline(this);
             return TRUE;
         }
         case 11:
-            mUnk_702 = 8;
-            mUnk_700 = 0;
-            mUnk_6e4 = 60;
-            mUnk_6f8 = args->mUnk_00.mUnk_00 << 12;
-            mUnk_6fc = args->mUnk_00.mUnk_02 << 12;
+            mAction = 8;
+            mActionStep = 0;
+            mActionTimer = 60;
+            mTargetX = args->mUnk_00.mUnk_00 << 12;
+            mTargetY = args->mUnk_00.mUnk_02 << 12;
             if (HasAnim(0x1000000)) {
                 SetAnim(0x1000000, 0);
             } else {
@@ -1828,36 +1829,36 @@ BOOL CCapturePokemon::func_v30(s32 command, Unkov003_020f26f4 *args) {
             RefreshForNewAction(1);
             return TRUE;
         case 12:
-            mUnk_702 = 1;
-            mUnk_700 = 0;
-            mUnk_6e4 = args->mUnk_00.mUnk_06;
-            mUnk_6f8 = args->mUnk_00.mUnk_00 << 12;
-            func_ov003_020f6b94(args->mUnk_00.mUnk_04 << 12, args->mUnk_00.mUnk_06);
+            mAction = 1;
+            mActionStep = 0;
+            mActionTimer = args->mUnk_00.mUnk_06;
+            mTargetX = args->mUnk_00.mUnk_00 << 12;
+            StartHeightChange(args->mUnk_00.mUnk_04 << 12, args->mUnk_00.mUnk_06);
             SetAnim(1, 0);
             SetFacingMode(1, NULL);
             mMover.StartMoveByFrames_inline();
             RefreshForNewAction(1);
             return TRUE;
         case 9: {
-            mUnk_702 = 6;
-            mUnk_6e4 = args->mUnk_00_2[0];
-            mUnk_6e8 = args->mUnk_00_2[2] / 2;
-            mUnk_6ec = args->mUnk_00_2[2];
-            mUnk_6f0 = args->mUnk_00_2[3];
-            s32 moveSpeed = mUnk_248->mUnk_04;
-            mUnk_6f4 = moveSpeed >> ((mUnk_213 & 2) ? 1 : 0);
-            mUnk_700 = 0;
+            mAction = 6;
+            mActionTimer = args->mUnk_00_2[0];
+            mActionArg = args->mUnk_00_2[2] / 2;
+            mSecondActionArg = args->mUnk_00_2[2];
+            mThirdActionArg = args->mUnk_00_2[3];
+            s32 moveSpeed = mCaptureParam->mSpeed;
+            mActionSpeed = moveSpeed >> ((mStatus & CAPTURE_POKEMON_STATUS_SLOWED) ? 1 : 0);
+            mActionStep = 0;
             SetFacingMode(1, NULL);
             SetFacingAngle(args->mUnk_00_2[1]);
             SetAnim(2, 0);
-            mMover.StartAngleMove(mFacingAngle, mUnk_6f4);
+            mMover.StartAngleMove(mFacingAngle, mActionSpeed);
             RefreshForNewAction(1);
             func_ov003_020f26f4_inline(this);
             return TRUE;
         }
         case 13:
-            mUnk_702 = 9;
-            mUnk_6e4 = args->mUnk_00.mUnk_06;
+            mAction = 9;
+            mActionTimer = args->mUnk_00.mUnk_06;
             SetFacingMode(1, NULL);
             SetAnim(8, 1);
             SetFacingAngle(mFacingAngle);
@@ -1866,49 +1867,49 @@ BOOL CCapturePokemon::func_v30(s32 command, Unkov003_020f26f4 *args) {
             func_ov003_020f26f4_inline(this);
             return TRUE;
         case 14:
-            mUnk_702 = 10;
-            mUnk_6e8 = args->mUnk_00_3[4];
-            mUnk_6e4 = args->mUnk_00_2[1];
+            mAction = 10;
+            mActionArg = args->mUnk_00_3[4];
+            mActionTimer = args->mUnk_00_2[1];
             SetFacingAngle(args->mUnk_00_2[0]);
-            mUnk_224 = mUnk_6e8;
-            SetSkillStartAnim(mUnk_6e8);
-            mUnk_6ec = args->mUnk_00_3[5];
-            mUnk_6f0 = args->mUnk_00_3[6];
+            mSkillSlot = mActionArg;
+            SetSkillStartAnim(mActionArg);
+            mSecondActionArg = args->mUnk_00_3[5];
+            mThirdActionArg = args->mUnk_00_3[6];
             mMover.StartMoveByFrames_inline();
-            ShowSkillMark(mUnk_6e8);
+            ShowSkillMark(mActionArg);
             RefreshForNewAction(1);
-            mUnk_3ff4->StartStreamTwin(mUnk_24c->mBrowserNumber, 64);
+            mSoundManager->StartStreamTwin(mPokeParam->mBrowserNumber, 64);
             func_ov003_020f26f4_inline(this);
             return TRUE;
         case 17:
-            mUnk_702 = 11;
-            mUnk_6e4 = args->mUnk_00.mUnk_06;
-            SetSkillUseAnim(mUnk_6e8);
-            mUnk_700 = 0;
+            mAction = 11;
+            mActionTimer = args->mUnk_00.mUnk_06;
+            SetSkillUseAnim(mActionArg);
+            mActionStep = 0;
             mMover.StartMoveByFrames_inline();
             RefreshForNewAction(1);
-            UseSkill(mUnk_6e8, mUnk_6ec, mUnk_6f0);
+            UseSkill(mActionArg, mSecondActionArg, mThirdActionArg);
             return TRUE;
         case 18: {
-            mUnk_702 = 11;
+            mAction = 11;
             Vec2 useGoal;
             useGoal.mX = args->mUnk_00.mUnk_00 << 12;
             useGoal.mY = args->mUnk_00.mUnk_02 << 12;
             mMover.StartMoveByFrames_inline();
             mMover.StartMoveByFrames(&useGoal, args->mUnk_00.mUnk_06);
-            mUnk_6e4 = args->mUnk_00.mUnk_06;
-            SetSkillUseAnim(mUnk_6e8);
-            mUnk_700 = 0;
+            mActionTimer = args->mUnk_00.mUnk_06;
+            SetSkillUseAnim(mActionArg);
+            mActionStep = 0;
             SetFacingAngle(mFacingAngle);
             RefreshForNewAction(1);
-            UseSkill(mUnk_6e8, mUnk_6ec, mUnk_6f0);
+            UseSkill(mActionArg, mSecondActionArg, mThirdActionArg);
             return TRUE;
         }
         case 20: {
-            mUnk_702 = 11;
-            mUnk_6e4 = args->mUnk_00.mUnk_06;
-            SetSkillUseAnim(mUnk_6e8);
-            mUnk_700 = 0;
+            mAction = 11;
+            mActionTimer = args->mUnk_00.mUnk_06;
+            SetSkillUseAnim(mActionArg);
+            mActionStep = 0;
             Vec2 aimGoal;
             aimGoal.mX = args->mUnk_00.mUnk_00 << 12;
             aimGoal.mY = args->mUnk_00.mUnk_02 << 12;
@@ -1922,12 +1923,12 @@ BOOL CCapturePokemon::func_v30(s32 command, Unkov003_020f26f4 *args) {
             SetFacingAngle(angle);
             mMover.StartMoveByFrames_inline();
             RefreshForNewAction(1);
-            UseSkillAt(mUnk_6e8, &aimGoal, mUnk_6ec);
+            UseSkillAt(mActionArg, &aimGoal, mSecondActionArg);
             func_ov003_020f26f4_inline(this);
             return TRUE;
         }
         case 19: {
-            mUnk_702 = 11;
+            mAction = 11;
             Vec2 moveGoal;
             moveGoal.mX = args->mUnk_00.mUnk_00 << 12;
             moveGoal.mY = args->mUnk_00.mUnk_02 << 12;
@@ -1939,39 +1940,39 @@ BOOL CCapturePokemon::func_v30(s32 command, Unkov003_020f26f4 *args) {
             if (offset.LengthSquared() >= 0x1000) {
                 mMover.StartMoveByFrames(&moveGoal, args->mUnk_00.mUnk_06);
             }
-            mUnk_6e4 = args->mUnk_00.mUnk_06;
+            mActionTimer = args->mUnk_00.mUnk_06;
             SetAnim(16, 1);
             SetFacingMode(0, NULL);
             RefreshForNewAction(1);
-            UseSkill(mUnk_6e8, mUnk_6ec, mUnk_6f0);
+            UseSkill(mActionArg, mSecondActionArg, mThirdActionArg);
             func_ov003_020f26f4_inline(this);
             break;
         }
         case 16:
-            mUnk_702 = 1;
-            mUnk_6e4 = 3;
-            mUnk_700 = 0;
+            mAction = 1;
+            mActionTimer = 3;
+            mActionStep = 0;
             mMover.StartMoveByFrames_inline();
             RefreshForNewAction(1);
             UseSkill(-1, 0, 0);
             return TRUE;
         case 21:
-            mUnk_702 = 1;
-            mUnk_6e4 = 3;
+            mAction = 1;
+            mActionTimer = 3;
             mMover.StartMoveByFrames_inline();
             RefreshForNewAction(1);
             UseSkillNow(args->mUnk_00_3[4], args->mUnk_00_3[5], args->mUnk_00_3[6]);
-            mUnk_298[1].Reset();
+            mScriptRunners[1].Reset();
             return TRUE;
         case 25:
-            func_ov003_020f6bdc(args->mUnk_00_2[0]);
+            StartSpecialAction(args->mUnk_00_2[0]);
             return TRUE;
         case 26:
-            mUnk_702 = 16;
-            mUnk_700 = 0;
-            mUnk_6e4 = 40;
-            mUnk_6f8 = args->mUnk_00.mUnk_00 << 12;
-            mUnk_6fc = args->mUnk_00.mUnk_02 << 12;
+            mAction = 16;
+            mActionStep = 0;
+            mActionTimer = 40;
+            mTargetX = args->mUnk_00.mUnk_00 << 12;
+            mTargetY = args->mUnk_00.mUnk_02 << 12;
             SetFacingMode(1, NULL);
             SetFacingAngle(mFacingAngle);
             mMover.StartMoveByFrames_inline();
@@ -1981,13 +1982,13 @@ BOOL CCapturePokemon::func_v30(s32 command, Unkov003_020f26f4 *args) {
             if (context->IsSkyCapture() || !context->IsSinglePlay()) {
                 return FALSE;
             }
-            func_ov003_020f7314(args->mUnk_00_2[0]);
+            StartDataChange(args->mUnk_00_2[0]);
             return TRUE;
         case 24:
             if (context->IsSkyCapture() || !context->IsSinglePlay()) {
                 return FALSE;
             }
-            func_ov003_020f7804(args->mUnk_00_2[0]);
+            StartBgChange(args->mUnk_00_2[0]);
             return TRUE;
     }
     return FALSE;

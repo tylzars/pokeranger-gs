@@ -3,7 +3,7 @@
 #include "types.h"
 #include "unk_plain_types.h"
 
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 // Mover::mMoveKind values
 #define MOVER_KIND_NONE 0
 #define MOVER_KIND_INSTANT 1

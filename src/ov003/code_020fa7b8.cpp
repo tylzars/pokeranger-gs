@@ -141,7 +141,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
                     if (a1->IsSinglePlay() == 0 && a1->func_ov003_020d40fc() != 0) {
                         a1->StartCaptureSeq(gCaptureData.mSetup.mSeqKind);
                     }
-                    v1->func_ov003_020f3e94(1);
+                    v1->SetAiEnabled(1);
                     a1->mProgress = 3;
                     mState = 2;
                     mStateFrames = 0;
@@ -152,7 +152,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
                     if (a1->IsSinglePlay() == 0 && a1->func_ov003_020d40fc() != 0) {
                         a1->StartCaptureSeq(gCaptureData.mSetup.mSeqKind);
                     }
-                    v1->func_ov003_020f3e94(1);
+                    v1->SetAiEnabled(1);
                     a1->mProgress = 3;
                     mState = 2;
                     mStateFrames = 0;
@@ -161,7 +161,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
             }
             break;
         case 2:
-            if (v1 != 0 && v1->func_ov003_020f3b38() == 0) {
+            if (v1 != 0 && v1->HasPokemonLeft() == FALSE) {
                 v2->StopPichuSupport();
             }
             break;
@@ -179,9 +179,9 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
         } else if (a1->IsSinglePlay() == 0 && a1->mChangedMembers != 0 && (gCaptureData.mSetup.mFlags & 1) == 0) {
             a1->RequestState(CAPTURE_STATE_INTRUSION);
             return 1;
-        } else if (a1->IsSinglePlay() != 0 && v1->func_ov003_020f3ef4() != 0) {
+        } else if (a1->IsSinglePlay() != 0 && v1->IsDataChangePending() != FALSE) {
             a1->RequestState(CAPTURE_STATE_DATA_CHANGE);
-        } else if (a1->IsSinglePlay() != 0 && v1->func_ov003_020f3fa0() != 0) {
+        } else if (a1->IsSinglePlay() != 0 && v1->IsBgChangePending() != FALSE) {
             a1->RequestState(CAPTURE_STATE_DATA_CHANGE);
         }
     }

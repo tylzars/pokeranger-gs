@@ -63,7 +63,7 @@ s32 FindAssistSkillIndex(s32 pokemonId, s32 numberOverride) {
     if (numberOverride != 0) {
         number = numberOverride;
     }
-    key = number + gCapturePokemonTable.GetEntry(pokemonId)->mUnk_4e * 0xa;
+    key = number + gCapturePokemonTable.GetEntry(pokemonId)->mSkillKeyTens * 0xa;
     index = 0;
     if (gPokemonSkillTable.mFile.GetRowCount() > 0) {
         do {

@@ -49,318 +49,318 @@
 #include "main/code_02010668.h"
 #include "fx_mtx44.h"
 
-void CCapturePokemonHPBar::func_ov003_020f40f4(s32 a1, s32 a2, s32 a3, u16 a4) {
-    u32 v1;
+void CCapturePokemonHPBar::SetBar(s32 x, s32 y, s32 ratio, u16 color) {
+    u32 unused1;
 
-    if (mUnk_0c >= 3) {
-        mUnk_10 = a1;
-        mUnk_14 = a2 - 0x2000;
+    if (mBarKind >= 3) {
+        mX = x;
+        mY = y - 0x2000;
     } else {
-        mUnk_10 = a1;
-        mUnk_14 = a2;
+        mX = x;
+        mY = y;
     }
-    mUnk_18 = a3;
-    mUnk_0e = a4;
+    mRatio = ratio;
+    mColor = color;
     mUnk_04 = 0x84a;
 }
 
-s32 CCapturePokemonHPBar::func_v2(s32 a1, Vec2 *a2) {
+s32 CCapturePokemonHPBar::func_v2(s32 depth, Vec2 *position) {
     G3_RestoreMtx(0);
-    G3_Translate(0, 0, a1 + 1);
+    G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-struct Unkov003_020f4274 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
+struct CaptureHPBarSize {
+    /* 00 */ u8 mWidth;
+    /* 01 */ u8 mLeftOffset;
+    /* 02 */ u8 mUnused02;
 };
 
-struct Unkov003_020f4274 *func_ov003_020f4274(s32 a0);
+struct CaptureHPBarSize *GetCaptureHPBarSize(s32 barKind);
 
-void CCapturePokemonHPBar::func_v3(IDrawableListener *param_1) {
-    CCapturePokemonHPBar *a0 = this;
+void CCapturePokemonHPBar::func_v3(IDrawableListener *listener) {
+    CCapturePokemonHPBar *self = this;
     reg_G3_TEXIMAGE_PARAM = 0x40000000;
-    struct Unkov003_020f4274 *v1 = func_ov003_020f4274(a0->mUnk_0c);
-    s16 y = a0->mUnk_14 >> 12;
-    s16 w = FX_Mul(v1->mUnk_00 << 12, a0->mUnk_18) >> 12;
-    s16 x = (a0->mUnk_10 >> 12) - v1->mUnk_01;
+    struct CaptureHPBarSize *size = GetCaptureHPBarSize(self->mBarKind);
+    s16 y = self->mY >> 12;
+    s16 width = FX_Mul(size->mWidth << 12, self->mRatio) >> 12;
+    s16 x = (self->mX >> 12) - size->mLeftOffset;
     G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
     G3_Begin(1);
-    G3_Color(a0->mUnk_0e);
+    G3_Color(self->mColor);
     G3_Vtx(x, y - 1, 0);
     G3_VtxXY(x, y + 2);
-    G3_VtxXY(x + w, y + 2);
-    G3_VtxXY(x + w, y - 1);
+    G3_VtxXY(x + width, y + 2);
+    G3_VtxXY(x + width, y - 1);
     G3_End();
     G3_PopMtx(0);
-    if (param_1) {
-        param_1->OnDrawDone();
+    if (listener) {
+        listener->OnDrawDone();
     }
 }
 
-extern struct Unkov003_020f4274 data_ov003_0211bce4[5];
+extern struct CaptureHPBarSize gCaptureHPBarSizes[5];
 
-struct Unkov003_020f4274 *func_ov003_020f4274(s32 a0) {
-    return &data_ov003_0211bce4[a0];
+struct CaptureHPBarSize *GetCaptureHPBarSize(s32 barKind) {
+    return &gCaptureHPBarSizes[barKind];
 }
 
-void UnkStruct_ov003_020ee51c::func_ov003_020f4288() {
-    struct ActorData *v3 = gCaptureActorDataManage.FindData(0x18f9, 0x3ff, 0x65);
-    for (s32 v2 = 0; v2 < 4; v2++) {
-        mUnk_10[v2].SetData(v3, 0);
-        mUnk_10[v2].Disable();
-        mUnk_10[v2].mUsesFixedSortKey = 1;
+void CaptureDamageNumber::InitActors() {
+    struct ActorData *data = gCaptureActorDataManage.FindData(0x18f9, 0x3ff, 0x65);
+    for (s32 i = 0; i < 4; i++) {
+        mDigitActors[i].SetData(data, NULL);
+        mDigitActors[i].Disable();
+        mDigitActors[i].mUsesFixedSortKey = 1;
     }
 }
 
-void UnkStruct_ov003_020ee51c::func_ov003_020f4300(s32 a1) {
-    if (mUnk_00 == 0) {
+void CaptureDamageNumber::Update(s32 frames) {
+    if (mTimer == 0) {
         return;
-    }
-    for (s32 v2 = 0; v2 < 4; v2++) {
-        mUnk_10[v2].Update(a1);
-    }
-    mUnk_00 = mUnk_00 - 1;
-}
-
-void UnkStruct_ov003_020ee51c::func_ov003_020f4354() {
-    s32 v2;
-    s32 v4;
-
-    if (mUnk_00 == 0) {
-        return;
-    }
-    v2 = 0xf - mUnk_00 >> 1;
-    v4 = 0x1f;
-    if (mUnk_00 < 7) {
-        v4 = 0x1f - (7 - mUnk_00 << 2);
-    }
-    for (s32 v3 = 0; v3 < 4; v3++) {
-        CActor *p = &mUnk_10[v3];
-        if (p->mEnabled) {
-            p->SetPositionXY(mUnk_04 + 0x9000 + (v2 << 0xc) - v3 * 0x8000, mUnk_08 - 0x2000);
-            mUnk_10[v3].mAlpha = v4;
-            mUnk_10[v3].mDrawImp.mPolygonId = 0x25;
-            p->Draw();
-        }
-    }
-}
-
-void UnkStruct_ov003_020ee51c::func_ov003_020f4404(s32 a1) {
-
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        mUnk_10[v1].mFixedSortKey = a1;
-    }
-}
-
-struct Unkov003_020f4274 data_ov003_0211bce4[5] = {
-    {0x18, 0xc, 1}, {0x28, 0x14, 9}, {0x38, 0x1c, 0x13}, {0x92, 0x3d, 0x4d}, {0x92, 0x49, 0x4d}};
-
-u16 data_ov003_0211bcf4[8] = {0x1f, 0x3e, 0x7d, 0x9c, 0xdb, 0xfa, 0x139, 0x158};
-
-void UnkStruct_ov003_020ee51c::func_ov003_020f4420(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v3;
-    CActor *v4;
-    CActor *v5;
-    CActor *v6;
-
-    v1 = a1;
-    mUnk_00 = 0x1e;
-    if ((u32) v1 > 0x270f) {
-        v1 = 0x270f;
-    }
-    CActor *v2 = mUnk_10;
-    v3 = 0;
-    for (; v3 < 4; v3++) {
-        if (!(v3 != 0 && v1 == 0)) {
-            v5 = v2;
-            v5->Enable();
-            v6 = v2;
-            v6->SetAnim(1 << (u16) (v1 % 0xa), 1);
-            v2->mHeightMotion.StartJump(0xf000, 0xf, 0);
-            v1 = (u16) (v1 / 0xa);
-        } else {
-            v4 = v2;
-            v4->Disable();
-        }
-        v2++;
-    }
-}
-
-void UnkStruct_020edb9cB::func_ov003_020f4504(s32 a1, s32 a2, s32 a3) {
-    mUnk_00 = a1;
-    mUnk_04 = a2;
-    mUnk_06 = a3;
-    func_ov003_020f4540();
-    func_ov003_020f457c();
-    mUnk_28.mUnk_0c = a1;
-    mUnk_2514 = 0;
-    mUnk_08 = 0;
-}
-
-void UnkStruct_020edb9cB::func_ov003_020f4540() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    v1 = mUnk_06;
-    v2 = v1 << 0xc;
-    v3 = v1 - mUnk_04 << 0xc;
-    mUnk_10 = (((s64) v3 << 0xc) / v2);
-}
-
-void UnkStruct_020edb9cB::func_ov003_020f457c() {
-    CCaptureActorDataManage *v1;
-    CActor *v2;
-    CActor *v3;
-    CActor *v4;
-    CActor *v5;
-    s32 v7;
-
-    v1 = &gCaptureActorDataManage;
-    if (mUnk_00 < 3) {
-        mUnk_44.SetData(v1->FindData(0x18f3, 7, 0x45), 0);
-        v2 = &mUnk_44;
-        v2->Enable();
-        v3 = &mUnk_44;
-        v3->SetAnim(1 << mUnk_00, 1);
-    } else {
-        mUnk_44.SetData(v1->FindData(0x100016d, 3, 0x45), 0);
-        v4 = &mUnk_44;
-        v4->Enable();
-        v5 = &mUnk_44;
-        v5->SetAnim(1 << mUnk_00 - 3, 1);
-    }
-    mUnk_44.mUsesFixedSortKey = 1;
-    mUnk_44.mFixedSortKey = 0x849;
-    v1->FindData(0x18f9, 0x3ff, 0x65);
-    UnkStruct_ov003_020ee51c *v6 = mUnk_794;
-    v7 = 0;
-    do {
-        v6->func_ov003_020f4288();
-        v7++;
-        v6++;
-    } while (v7 < 4);
-}
-
-void UnkStruct_020edb9cB::func_ov003_020f4698(s32 a1) {
-    CActor *v1;
-    s32 v3;
-
-    v1 = &mUnk_44;
-    v1->Update(a1);
-    UnkStruct_ov003_020ee51c *v2 = mUnk_794;
-    v3 = 0;
-    do {
-        v2->func_ov003_020f4300(a1);
-        v3++;
-        v2++;
-    } while (v3 < 4);
-}
-
-void UnkStruct_020edb9cB::func_ov003_020f46e0() {
-    if (mUnk_04 != 0) {
-        mUnk_44.SetPositionXY(mUnk_18, mUnk_1c);
-        mUnk_44.Draw();
-        func_ov003_020f4768();
     }
     for (s32 i = 0; i < 4; i++) {
-        s32 v6 = mUnk_24;
-        mUnk_794[i].mUnk_04 = mUnk_20;
-        mUnk_794[i].mUnk_08 = v6 + 0x8000;
-        mUnk_794[i].func_ov003_020f4354();
+        mDigitActors[i].Update(frames);
     }
+    mTimer = mTimer - 1;
 }
 
-extern u16 data_ov003_0211bcf4[];
+void CaptureDamageNumber::Draw() {
+    s32 slide;
+    s32 alpha;
 
-void UnkStruct_020edb9cB::func_ov003_020f4768() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    v1 = mUnk_10;
-    if (v1 <= 0) {
+    if (mTimer == 0) {
         return;
     }
-    if (mUnk_02 == 0) {
-        mUnk_28.func_ov003_020f40f4(mUnk_18, mUnk_1c, v1, 0x3ff);
-    } else {
-        mUnk_08++;
-        v2 = mUnk_08 & 0x3f;
-        v3 = v2 >> 2;
-        mUnk_08 = v2;
-        if (v3 >= 8) {
-            v3 = 0xf - v3;
+    slide = 0xf - mTimer >> 1;
+    alpha = 0x1f;
+    if (mTimer < 7) {
+        alpha = 0x1f - (7 - mTimer << 2);
+    }
+    for (s32 i = 0; i < 4; i++) {
+        CActor *actor = &mDigitActors[i];
+        if (actor->mEnabled) {
+            actor->SetPositionXY(mX + 0x9000 + (slide << 0xc) - i * 0x8000, mY - 0x2000);
+            mDigitActors[i].mAlpha = alpha;
+            mDigitActors[i].mDrawImp.mPolygonId = 0x25;
+            actor->Draw();
         }
-        mUnk_28.func_ov003_020f40f4(mUnk_18, mUnk_1c, mUnk_10, data_ov003_0211bcf4[v3]);
     }
-    gRenderer.AddDrawable(&mUnk_28);
 }
 
-void UnkStruct_020edb9cB::func_ov003_020f4810(s32 a1, s32 a2) {
-    s32 v1;
+void CaptureDamageNumber::SetSortKey(s32 sortKey) {
 
-    if (mUnk_00 < 3) {
-        v1 = a2 + 0x8000;
-        mUnk_18 = a1;
+    for (s32 i = 0; i < 4; i++) {
+        mDigitActors[i].mFixedSortKey = sortKey;
+    }
+}
+
+struct CaptureHPBarSize gCaptureHPBarSizes[5] = {
+    {0x18, 0xc, 1}, {0x28, 0x14, 9}, {0x38, 0x1c, 0x13}, {0x92, 0x3d, 0x4d}, {0x92, 0x49, 0x4d}};
+
+u16 gCaptureGuardBarColors[8] = {0x1f, 0x3e, 0x7d, 0x9c, 0xdb, 0xfa, 0x139, 0x158};
+
+void CaptureDamageNumber::Start(s32 damage, s32 comboCount) {
+    s32 value;
+    s32 i;
+    CActor *hiddenActor;
+    CActor *shownActor;
+    CActor *animActor;
+
+    value = damage;
+    mTimer = 0x1e;
+    if ((u32) value > 0x270f) {
+        value = 0x270f;
+    }
+    CActor *actor = mDigitActors;
+    i = 0;
+    for (; i < 4; i++) {
+        if (!(i != 0 && value == 0)) {
+            shownActor = actor;
+            shownActor->Enable();
+            animActor = actor;
+            animActor->SetAnim(1 << (u16) (value % 0xa), 1);
+            actor->mHeightMotion.StartJump(0xf000, 0xf, 0);
+            value = (u16) (value / 0xa);
+        } else {
+            hiddenActor = actor;
+            hiddenActor->Disable();
+        }
+        actor++;
+    }
+}
+
+void CapturePokemonHPDisplay::Init(s32 barKind, s32 points, s32 maxPoints) {
+    mBarKind = barKind;
+    mPoints = points;
+    mMaxPoints = maxPoints;
+    UpdateBarRatio();
+    SetupActors();
+    mBar.mBarKind = barKind;
+    mNextDamageNumber = 0;
+    mColorFrame = 0;
+}
+
+void CapturePokemonHPDisplay::UpdateBarRatio() {
+    s32 maxPoints;
+    s32 maxFx;
+    s32 takenFx;
+
+    maxPoints = mMaxPoints;
+    maxFx = maxPoints << 0xc;
+    takenFx = maxPoints - mPoints << 0xc;
+    mBarRatio = (((s64) takenFx << 0xc) / maxFx);
+}
+
+void CapturePokemonHPDisplay::SetupActors() {
+    CCaptureActorDataManage *manage;
+    CActor *backActor;
+    CActor *animActor;
+    CActor *largeActor;
+    CActor *largeAnimActor;
+    s32 i;
+
+    manage = &gCaptureActorDataManage;
+    if (mBarKind < 3) {
+        mBackActor.SetData(manage->FindData(0x18f3, 7, 0x45), NULL);
+        backActor = &mBackActor;
+        backActor->Enable();
+        animActor = &mBackActor;
+        animActor->SetAnim(1 << mBarKind, 1);
     } else {
-        mUnk_18 = 0x80000;
-        v1 = 0x6000;
+        mBackActor.SetData(manage->FindData(0x100016d, 3, 0x45), NULL);
+        largeActor = &mBackActor;
+        largeActor->Enable();
+        largeAnimActor = &mBackActor;
+        largeAnimActor->SetAnim(1 << mBarKind - 3, 1);
     }
-    mUnk_1c = v1;
-    mUnk_20 = a1;
-    mUnk_24 = a2;
-}
-
-void UnkStruct_020edb9cB::func_ov003_020f483c(s32 a1) {
-    mUnk_04 = a1;
-    func_ov003_020f4540();
-    mUnk_02 = 0;
-}
-
-void UnkStruct_020edb9cB::func_ov003_020f4858(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-
-    v1 = a1 << 0xc;
-    v2 = a2 << 0xc;
-    mUnk_10 = (((s64) v1 << 0xc) / v2);
-    mUnk_02 = 1;
-}
-
-void UnkStruct_020edb9cB::func_ov003_020f4890(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v5;
-    s32 v6;
-
-    v1 = mUnk_2514;
-    v2 = 0;
-    v3 = a2;
+    mBackActor.mUsesFixedSortKey = 1;
+    mBackActor.mFixedSortKey = 0x849;
+    manage->FindData(0x18f9, 0x3ff, 0x65);
+    CaptureDamageNumber *number = mDamageNumbers;
+    i = 0;
     do {
-        mUnk_794[v1].func_ov003_020f4404(0x84f - v2);
-        v1++;
-        v2++;
-        if (v1 == 4) {
-            v1 = 0;
-        }
-    } while (v2 < 4);
-    v5 = mUnk_2514;
-    v6 = v3;
-    mUnk_2514 = v5 + 1;
-    mUnk_794[v5].func_ov003_020f4420(a1, v6);
-    if (mUnk_2514 == 4) {
-        mUnk_2514 = 0;
+        number->InitActors();
+        i++;
+        number++;
+    } while (i < 4);
+}
+
+void CapturePokemonHPDisplay::Update(s32 frames) {
+    CActor *backActor;
+    s32 i;
+
+    backActor = &mBackActor;
+    backActor->Update(frames);
+    CaptureDamageNumber *number = mDamageNumbers;
+    i = 0;
+    do {
+        number->Update(frames);
+        i++;
+        number++;
+    } while (i < 4);
+}
+
+void CapturePokemonHPDisplay::Draw() {
+    if (mPoints != 0) {
+        mBackActor.SetPositionXY(mBarX, mBarY);
+        mBackActor.Draw();
+        DrawBar();
+    }
+    for (s32 i = 0; i < 4; i++) {
+        s32 numberY = mY;
+        mDamageNumbers[i].mX = mX;
+        mDamageNumbers[i].mY = numberY + 0x8000;
+        mDamageNumbers[i].Draw();
     }
 }
 
-s32 UnkStruct_020edb9cB::func_ov003_020f492c() {
-    s32 v1;
+extern u16 gCaptureGuardBarColors[];
 
-    v1 = mUnk_10;
-    return (v1 << 8) - v1 >> 0xc & 0xff;
+void CapturePokemonHPDisplay::DrawBar() {
+    s32 ratio;
+    s32 frame;
+    s32 colorIndex;
+
+    ratio = mBarRatio;
+    if (ratio <= 0) {
+        return;
+    }
+    if (mShowsGuard == 0) {
+        mBar.SetBar(mBarX, mBarY, ratio, 0x3ff);
+    } else {
+        mColorFrame++;
+        frame = mColorFrame & 0x3f;
+        colorIndex = frame >> 2;
+        mColorFrame = frame;
+        if (colorIndex >= 8) {
+            colorIndex = 0xf - colorIndex;
+        }
+        mBar.SetBar(mBarX, mBarY, mBarRatio, gCaptureGuardBarColors[colorIndex]);
+    }
+    gRenderer.AddDrawable(&mBar);
+}
+
+void CapturePokemonHPDisplay::SetPosition(s32 x, s32 y) {
+    s32 barY;
+
+    if (mBarKind < 3) {
+        barY = y + 0x8000;
+        mBarX = x;
+    } else {
+        mBarX = 0x80000;
+        barY = 0x6000;
+    }
+    mBarY = barY;
+    mX = x;
+    mY = y;
+}
+
+void CapturePokemonHPDisplay::SetPoints(s32 points) {
+    mPoints = points;
+    UpdateBarRatio();
+    mShowsGuard = 0;
+}
+
+void CapturePokemonHPDisplay::SetGuardPoints(s32 points, s32 maxPoints) {
+    s32 pointsFx;
+    s32 maxFx;
+
+    pointsFx = points << 0xc;
+    maxFx = maxPoints << 0xc;
+    mBarRatio = (((s64) pointsFx << 0xc) / maxFx);
+    mShowsGuard = 1;
+}
+
+void CapturePokemonHPDisplay::AddDamageNumber(s32 damage, s32 comboCount) {
+    s32 index;
+    s32 i;
+    s32 combo;
+    s32 next;
+    s32 comboArg;
+
+    index = mNextDamageNumber;
+    i = 0;
+    combo = comboCount;
+    do {
+        mDamageNumbers[index].SetSortKey(0x84f - i);
+        index++;
+        i++;
+        if (index == 4) {
+            index = 0;
+        }
+    } while (i < 4);
+    next = mNextDamageNumber;
+    comboArg = combo;
+    mNextDamageNumber = next + 1;
+    mDamageNumbers[next].Start(damage, comboArg);
+    if (mNextDamageNumber == 4) {
+        mNextDamageNumber = 0;
+    }
+}
+
+s32 CapturePokemonHPDisplay::GetBarRatio() {
+    s32 ratio;
+
+    ratio = mBarRatio;
+    return (ratio << 8) - ratio >> 0xc & 0xff;
 }

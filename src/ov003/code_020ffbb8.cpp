@@ -79,7 +79,7 @@ extern CCommuCaptureCommandManage data_ov003_02122ae0;
 
 CCommuCapturePokemonNormalState::CCommuCapturePokemonNormalState() {}
 
-void CCommuCapturePokemonNormalState::func_v1(s32 a1, Unkov003_020f49f0Z **a2) {
+void CCommuCapturePokemonNormalState::Update(s32 a1, CapturePokemonVtable **a2) {
     CCommuDataManager *v1;
     s32 v2;
     struct CaptureCommand sp0;
@@ -89,7 +89,7 @@ void CCommuCapturePokemonNormalState::func_v1(s32 a1, Unkov003_020f49f0Z **a2) {
     switch (v2) {
         case 5:
             sp0.mCommand = 0;
-            func_ov003_020f49f0(this, a2, &data_ov003_02122ae0, (u8 *) &sp0);
+            RunCapturePokemonScripts(this, a2, &data_ov003_02122ae0, (u8 *) &sp0);
             break;
         case 10:
             break;

@@ -9,7 +9,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "ov003/code_020f88bc.h"
 
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 
 struct UnkS32x4;
 class CPokemonSkill;
@@ -100,7 +100,7 @@ struct CapturePartyAssist {
     /* 4b4 */ CActorDataManage mActorDataManage;
     /* 4ec */ class CCapturePlayer *mPlayer;
     /* 4f0 */ struct PokeParam *mPokeParam;
-    /* 4f4 */ struct Unkov003_020f26f4B *mCaptureParam;
+    /* 4f4 */ struct CapturePokemonParam *mCaptureParam;
     /* 4f8 */ struct Unk02042074 *mSkillParam;
     /* 4fc */ u8 pad_4fc[0x4];
 };

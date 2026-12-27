@@ -50,140 +50,141 @@
 #include "fx_mtx44.h"
 
 CCapturePokemonNormalState::CCapturePokemonNormalState() {
-    mUnk_14 = 0;
-    mUnk_0c = 0;
+    mUnused14 = 0;
+    mUnused0C = 0;
 }
 
-void CCapturePokemonNormalState::func_v0() {
-    mUnk_14 = 0;
-    mUnk_0c = 0;
-    mUnk_1c = 0x1000;
-    mUnk_10 = 0;
+void CCapturePokemonNormalState::Reset() {
+    mUnused14 = 0;
+    mUnused0C = 0;
+    mUnused1C = 0x1000;
+    mUnused10 = 0;
 }
 
-void CCapturePokemonNormalState::func_v1(s32 a1, Unkov003_020f49f0Z **a2) {
-    u8 b0[12];
+void CCapturePokemonNormalState::Update(s32 frames, CapturePokemonVtable **pokemon) {
+    u8 buffer[12];
 
-    func_ov003_020f49f0(this, a2, gCaptureCommandManage, b0);
+    RunCapturePokemonScripts(this, pokemon, gCaptureCommandManage, buffer);
 }
 
-s32 func_ov003_020f49f0(void *a0, Unkov003_020f49f0Z **a1, CCaptureCommandManage *a2, u8 *a3) {
-    (*a1)->mUnk_74(a1, 1);
-    return 1;
+BOOL RunCapturePokemonScripts(void *state, CapturePokemonVtable **pokemon, CCaptureCommandManage *commandManage,
+                              u8 *buffer) {
+    (*pokemon)->mRunScripts(pokemon, 1);
+    return TRUE;
 }
 
 void CCapturePokemonState::func_v2() {}
 
-void CCapturePokemon::func_ov003_020f4a14(CapturePokemonRecord *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v8;
-    Unkov003_020f26f4 sp0;
+void CCapturePokemon::ApplyRecord(CapturePokemonRecord *record) {
+    s32 commandSerial;
+    s32 hitSerial;
+    s32 hitFlags;
+    s32 hitCommand;
+    s32 status;
+    s32 statusByte;
+    s32 takenRatio;
+    Unkov003_020f26f4 args;
 
-    if (a1->mCommand != 0) {
-        v1 = a1->mSerialBits & 7;
-        if (mUnk_23f != v1) {
-            mUnk_23f = v1;
-            func_v30(a1->mCommand, &a1->mArgs);
-            mUnk_212 = mUnk_212 | 2;
+    if (record->mCommand != 0) {
+        commandSerial = record->mSerialBits & 7;
+        if (mCommandSerial != commandSerial) {
+            mCommandSerial = commandSerial;
+            StartAction(record->mCommand, &record->mArgs);
+            mFlags = mFlags | CAPTURE_POKEMON_FLAG_COMMAND_RECEIVED;
         }
     } else if (!IsCaptureHost()) {
         gScreenFaders.IsFading(0);
     }
-    v2 = (a1->mSerialBits >> 3) & 7;
-    if (mUnk_240 != v2) {
-        mUnk_240 = v2;
-        v3 = a1->mHitFlags;
-        if ((v3 & 0x13) != 0) {
-            v4 = (v3 & 1) != 0 ? 1 : 2;
-            sp0.mUnk_00_2[0] = a1->mDamage;
-            sp0.mUnk_00_3[2] = a1->mStatusBits & 0x3f;
-            sp0.mUnk_00_3[3] = 0;
+    hitSerial = (record->mSerialBits >> 3) & 7;
+    if (mHitSerial != hitSerial) {
+        mHitSerial = hitSerial;
+        hitFlags = record->mHitFlags;
+        if ((hitFlags & 0x13) != 0) {
+            hitCommand = (hitFlags & 1) != 0 ? 1 : 2;
+            args.mUnk_00_2[0] = record->mDamage;
+            args.mUnk_00_3[2] = record->mStatusBits & 0x3f;
+            args.mUnk_00_3[3] = 0;
             if (gCurrentCaptureContext->IsSinglePlay()) {
-                sp0.mUnk_00_3[4] = a1->mUnk_0a;
+                args.mUnk_00_3[4] = record->mUnk_0a;
             } else {
-                sp0.mUnk_00_3[4] = 0;
+                args.mUnk_00_3[4] = 0;
             }
-            if ((a1->mHitFlags & 1) != 0) {
-                sp0.mUnk_00_3[3] = a1->mComboCount;
+            if ((record->mHitFlags & 1) != 0) {
+                args.mUnk_00_3[3] = record->mComboCount;
             }
-            ExecCommand(v4, 1, &sp0);
+            ExecCommand(hitCommand, 1, &args);
         }
     }
     if (!IsCaptureHost()) {
-        v5 = a1->mStatusBits & 0x3f;
-        if (v5 != 0) {
-            v6 = v5 & 0xff;
-            if (v6 != mUnk_213) {
-                SetStatus(v6, 0);
+        status = record->mStatusBits & 0x3f;
+        if (status != 0) {
+            statusByte = status & 0xff;
+            if (statusByte != mStatus) {
+                SetStatus(statusByte, 0);
             }
         } else {
             SetStatus(0, 0);
         }
-        if ((a1->mStatusBits & 0x80) != 0) {
-            if (mUnk_1e8 != 1) {
+        if ((record->mStatusBits & 0x80) != 0) {
+            if (mGuardState != 1) {
                 SetGuardState(1, 0);
             }
-        } else if (mUnk_1e8 == 1) {
+        } else if (mGuardState == 1) {
             SetGuardState(0, 0);
         }
-        if ((a1->mStatusBits & 0x40) != 0) {
-            mUnk_21d = 1;
-            mUnk_21c = 1;
-            v8 = a1->mUnk_0a;
-            mUnk_220 = (0xff - v8) * GetMaxPoints() / 0xff;
+        if ((record->mStatusBits & 0x40) != 0) {
+            mDelayedHitLockTimer = 1;
+            mDelayedHitTimer = 1;
+            takenRatio = record->mUnk_0a;
+            mShownPoints = (0xff - takenRatio) * GetMaxPoints() / 0xff;
         } else {
-            mUnk_21d = 0;
-            mUnk_21c = 0;
-            mUnk_220 = 0;
+            mDelayedHitLockTimer = 0;
+            mDelayedHitTimer = 0;
+            mShownPoints = 0;
         }
-        mUnk_20c = a1->mGuardPoints;
-        mUnk_1ea = a1->mPoints;
-        if (mUnk_21a != 1 && mUnk_1ea == 0) {
+        mGuardPoints = record->mGuardPoints;
+        mPoints = record->mPoints;
+        if (mCaptureStatus != 1 && mPoints == 0) {
             StartCapture();
         }
     }
-    mUnk_708 = a1->mDamage;
-    mUnk_70a = a1->mPoints;
-    mUnk_70c = a1->mGuardPoints;
-    mUnk_70e = a1->mCommand;
-    mUnk_70f = a1->mHitFlags;
-    mUnk_710 = a1->mStatusBits;
-    mUnk_711 = a1->mComboCount;
-    mUnk_712 = a1->mUnk_0a;
-    mUnk_713 = a1->mSerialBits;
-    mUnk_714 = a1->mArgs;
+    mRecordDamage = record->mDamage;
+    mRecordPoints = record->mPoints;
+    mRecordGuardPoints = record->mGuardPoints;
+    mRecordCommand = record->mCommand;
+    mRecordHitFlags = record->mHitFlags;
+    mRecordStatusBits = record->mStatusBits;
+    mRecordComboCount = record->mComboCount;
+    mRecordValue = record->mUnk_0a;
+    mRecordSerialBits = record->mSerialBits;
+    mRecordArgs = record->mArgs;
 }
 
-void CCapturePokemon::func_ov003_020f4cc0() {
+void CCapturePokemon::ClearRecord() {
     gCaptureCommandManage->ClearPokemonRecord(mUnk_08 & 0xff);
-    mUnk_23f = 0;
-    mUnk_240 = 0;
+    mCommandSerial = 0;
+    mHitSerial = 0;
 }
 
-s32 func_ov003_020f4cf0(Vec2 *a0) {
-    s32 v1;
-    s32 v2;
+s32 GetScreenCorner(Vec2 *position) {
+    s32 x;
+    s32 y;
 
-    v1 = a0->mX;
-    if (v1 < 0x60000) {
-        return a0->mY < 0x60000 ? 1 : 3;
+    x = position->mX;
+    if (x < 0x60000) {
+        return position->mY < 0x60000 ? CAPTURE_SCREEN_CORNER_TOP_LEFT : CAPTURE_SCREEN_CORNER_BOTTOM_LEFT;
     }
-    v2 = a0->mY;
-    if (v1 > 0xa0000) {
-        return v2 < 0x60000 ? 2 : 4;
+    y = position->mY;
+    if (x > 0xa0000) {
+        return y < 0x60000 ? CAPTURE_SCREEN_CORNER_TOP_RIGHT : CAPTURE_SCREEN_CORNER_BOTTOM_RIGHT;
     }
-    if (v2 < 0x40000) {
-        return v1 < 0x80000 ? 1 : 2;
+    if (y < 0x40000) {
+        return x < 0x80000 ? CAPTURE_SCREEN_CORNER_TOP_LEFT : CAPTURE_SCREEN_CORNER_TOP_RIGHT;
     }
-    if (v2 > 0x80000) {
-        return v1 < 0x80000 ? 3 : 4;
+    if (y > 0x80000) {
+        return x < 0x80000 ? CAPTURE_SCREEN_CORNER_BOTTOM_LEFT : CAPTURE_SCREEN_CORNER_BOTTOM_RIGHT;
     }
-    return 0;
+    return CAPTURE_SCREEN_CORNER_NONE;
 }
 
 static inline BOOL Unkov003_020f4d64InRect(s32 x, s32 y, s32 l, s32 t, s32 w, s32 h) {
@@ -199,78 +200,78 @@ static inline BOOL Unkov003_020f4d64InRectRef(const s32 &x, const s32 &y, s32 l,
     return FALSE;
 }
 
-s32 Vec2::func_ov003_020f4d64(Vec2 *a1, Unkov003_020f26f4B *a2, s32 a3, s32 a4, s32 a5) {
-    s32 v1;
-    Vec2 *v2;
-    Unkov003_020f26f4B *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    u32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    u32 v24;
-    u32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    s32 v31;
+BOOL Vec2::PickMoveTarget(Vec2 *origin, CapturePokemonParam *param, s32 frames, s32 speed, s32 isWide) {
+    s32 distance;
+    Vec2 *out;
+    CapturePokemonParam *entry;
+    s32 margin;
+    s32 doubleMargin;
+    s32 unused6;
+    s32 unused7;
+    s32 unused8;
+    s32 unused9;
+    s32 unused10;
+    s32 attempt;
+    u32 unused12;
+    s32 sinCosIndex;
+    s32 cos;
+    s32 sin;
+    s32 goalX;
+    s32 goalY;
+    s32 unused18;
+    s32 unused19;
+    s32 unused20;
+    s32 retry;
+    s32 unused22;
+    s32 unused23;
+    u32 unused24;
+    u32 unused25;
+    s32 aimIndex;
+    s32 aimCos;
+    s32 aimSin;
+    s32 aimedX;
+    s32 aimedY;
+    s32 unused31;
 
-    v1 = a4 * a3;
-    v2 = this;
-    v3 = a2;
-    v4 = a2->mUnk_47;
-    if (a5 != 0) {
-        v4 = FX_Mul(v4, 0x1800);
+    distance = speed * frames;
+    out = this;
+    entry = param;
+    margin = param->mScreenMargin;
+    if (isWide != 0) {
+        margin = FX_Mul(margin, 0x1800);
     }
-    v5 = v4 << 1;
-    s32 m = v4 << 0xc;
-    s32 w = (0x100 - v5) << 0xc;
-    s32 h = (0xc0 - v5) << 0xc;
-    if (Unkov003_020f4d64InRectRef(a1->mX, a1->mY, 0x40000, 0x40000, 0x80000, 0x40000)) {
-        for (v11 = 0; v11 < 4; v11++) {
-            v13 = MATH_Rand16_i(&gRandContext, 0) >> 4 << 1;
-            v14 = FX_SinCosTable_[v13 + 1];
-            v15 = FX_SinCosTable_[v13];
-            v16 = a1->mX + FX_Mul(v14, v1);
-            v17 = a1->mY + FX_Mul(v15, v1);
-            if (Unkov003_020f4d64InRect(v16, v17, m, m, w, h)) {
-                v2->mX = v16 >> 0xc;
-                v2->mY = v3->mUnk_4a + (v17 >> 0xc);
-                return 1;
+    doubleMargin = margin << 1;
+    s32 marginFx = margin << 0xc;
+    s32 areaWidth = (0x100 - doubleMargin) << 0xc;
+    s32 areaHeight = (0xc0 - doubleMargin) << 0xc;
+    if (Unkov003_020f4d64InRectRef(origin->mX, origin->mY, 0x40000, 0x40000, 0x80000, 0x40000)) {
+        for (attempt = 0; attempt < 4; attempt++) {
+            sinCosIndex = MATH_Rand16_i(&gRandContext, 0) >> 4 << 1;
+            cos = FX_SinCosTable_[sinCosIndex + 1];
+            sin = FX_SinCosTable_[sinCosIndex];
+            goalX = origin->mX + FX_Mul(cos, distance);
+            goalY = origin->mY + FX_Mul(sin, distance);
+            if (Unkov003_020f4d64InRect(goalX, goalY, marginFx, marginFx, areaWidth, areaHeight)) {
+                out->mX = goalX >> 0xc;
+                out->mY = entry->mBaseHeight + (goalY >> 0xc);
+                return TRUE;
             }
         }
     } else {
-        for (v21 = 0; v21 < 4; v21++) {
-            s32 tx = MATH_Rand16_i(&gRandContext, 0x80) + 0x40;
-            s32 ty = MATH_Rand16_i(&gRandContext, 0x40) + 0x40;
-            v26 = FX_Atan2Idx((ty << 0xc) - a1->mY, (tx << 0xc) - a1->mX) >> 4 << 1;
-            v27 = FX_SinCosTable_[v26 + 1];
-            v28 = FX_SinCosTable_[v26];
-            v29 = a1->mX + FX_Mul(v27, v1);
-            v30 = a1->mY + FX_Mul(v28, v1);
-            if (Unkov003_020f4d64InRect(v29, v30, m, m, w, h)) {
-                v2->mX = v29 >> 0xc;
-                v2->mY = v3->mUnk_4a + (v30 >> 0xc);
-                return 1;
+        for (retry = 0; retry < 4; retry++) {
+            s32 targetX = MATH_Rand16_i(&gRandContext, 0x80) + 0x40;
+            s32 targetY = MATH_Rand16_i(&gRandContext, 0x40) + 0x40;
+            aimIndex = FX_Atan2Idx((targetY << 0xc) - origin->mY, (targetX << 0xc) - origin->mX) >> 4 << 1;
+            aimCos = FX_SinCosTable_[aimIndex + 1];
+            aimSin = FX_SinCosTable_[aimIndex];
+            aimedX = origin->mX + FX_Mul(aimCos, distance);
+            aimedY = origin->mY + FX_Mul(aimSin, distance);
+            if (Unkov003_020f4d64InRect(aimedX, aimedY, marginFx, marginFx, areaWidth, areaHeight)) {
+                out->mX = aimedX >> 0xc;
+                out->mY = entry->mBaseHeight + (aimedY >> 0xc);
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }

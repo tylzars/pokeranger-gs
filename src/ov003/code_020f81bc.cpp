@@ -189,7 +189,7 @@ void CCapturePokemon::func_ov003_020f8508(s32 a1, UnkStruct_020edb9cD *a2) {
     struct UnkStruct_020edb9cD *v2;
     Unkov003_020f7d70 *v3;
 
-    v1 = mUnk_250;
+    v1 = mSkillSlots;
     v2 = &v1[a1];
     v1[a1].mUnk_00 = a2->mUnk_00;
     v2->mUnk_02 = a2->mUnk_02;
@@ -197,12 +197,12 @@ void CCapturePokemon::func_ov003_020f8508(s32 a1, UnkStruct_020edb9cD *a2) {
     v2->mUnk_06 = a2->mUnk_06;
     v2->mUnk_08 = a2->mUnk_08;
     v2->mUnk_09 = a2->mUnk_09;
-    v3 = mUnk_2c38;
+    v3 = mSkillSet;
     if (!v3) {
         return;
     }
     v3->func_ov003_020f7efc(a1, v2->mUnk_00, 1);
-    mUnk_2c38->mUnk_0c[a1] = v2->mUnk_02;
+    mSkillSet->mUnk_0c[a1] = v2->mUnk_02;
 }
 
 void CCapturePokemon::func_ov003_020f8588() {
@@ -215,34 +215,34 @@ void CCapturePokemon::func_ov003_020f8588() {
         if (v2 == 0xffff) {
             break;
         }
-        if (v2 == mUnk_1e6) {
+        if (v2 == mPokemonId) {
             func_ov003_020f8508(v1->mUnk_02, &v1->mUnk_04);
         }
         v1++;
     }
 }
 
-void UnkStruct_020edb9cC::func_ov003_020f85d8() {
-    mUnk_534 = 0;
+void CapturedEffect::func_ov003_020f85d8() {
+    mState = CAPTURED_EFFECT_STATE_NONE;
 }
 
-void UnkStruct_020edb9cC::func_ov003_020f85e4(CCaptureActorDataManage *a1) {
+void CapturedEffect::func_ov003_020f85e4(CCaptureActorDataManage *a1) {
     ActorData *v2;
     s32 v1;
     CActor *v3;
     CActor *v4;
 
     v2 = a1->FindData(0x18df, 0xff, 0x45);
-    v3 = mUnk_00;
+    v3 = mActors;
     for (v1 = 0; v1 < 2; v1++) {
         v3->SetData(v2, 0);
         v3++;
     }
-    mUnk_00[0].SetAnim(1, 0);
-    mUnk_00[1].SetAnim(2, 0);
+    mActors[0].SetAnim(1, 0);
+    mActors[1].SetAnim(2, 0);
 }
 
-void UnkStruct_020edb9cC::func_ov003_020f8668(s32 a1) {
+void CapturedEffect::func_ov003_020f8668(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -252,46 +252,46 @@ void UnkStruct_020edb9cC::func_ov003_020f8668(s32 a1) {
     s32 v7;
     s32 v8;
 
-    v1 = mUnk_534;
-    if (v1 == 0) {
+    v1 = mState;
+    if (v1 == CAPTURED_EFFECT_STATE_NONE) {
         return;
     }
     switch (v1) {
-        case 1:
-            v2 = mUnk_530;
+        case CAPTURED_EFFECT_STATE_GROWING:
+            v2 = mTimer;
             if (v2 != 0) {
-                v3 = mUnk_532;
+                v3 = mDuration;
                 v4 = v3 - v2 << 0xc;
                 v5 = v3 << 0xc;
-                v6 = mUnk_528;
+                v6 = mFullRadius;
                 v7 = (((s64) v4 << 0xc) / v5);
                 v8 = FX_Mul(v6, v7) >> 4;
-                mUnk_52c = v8;
-                mUnk_00[1].mDrawImp.mScaleX = v8;
-                mUnk_00[1].mDrawImp.mScaleY = v8;
-                mUnk_530 = mUnk_530 - 1;
+                mScale = v8;
+                mActors[1].mDrawImp.mScaleX = v8;
+                mActors[1].mDrawImp.mScaleY = v8;
+                mTimer = mTimer - 1;
             }
-            mUnk_00[0].Update(a1);
-            mUnk_00[1].Update(a1);
+            mActors[0].Update(a1);
+            mActors[1].Update(a1);
             break;
-        case 2:
+        case CAPTURED_EFFECT_STATE_DONE:
             break;
     }
 }
 
-void UnkStruct_020edb9cC::func_ov003_020f872c() {
+void CapturedEffect::func_ov003_020f872c() {
     s32 v1;
 
-    v1 = mUnk_534;
-    if (v1 == 0) {
+    v1 = mState;
+    if (v1 == CAPTURED_EFFECT_STATE_NONE) {
         return;
     }
     switch (v1) {
-        case 1:
-            mUnk_00[0].Draw();
-            mUnk_00[1].Draw();
+        case CAPTURED_EFFECT_STATE_GROWING:
+            mActors[0].Draw();
+            mActors[1].Draw();
             break;
-        case 2:
+        case CAPTURED_EFFECT_STATE_DONE:
             break;
     }
 }
@@ -306,27 +306,27 @@ static inline void func_ov003_020f8770_put(CActor *a, struct Vec2 p) {
     a->SetPositionXY(p.mX, p.mY);
 }
 // non-matching: frame, sched
-void UnkStruct_020edb9cC::func_ov003_020f8770(CCapturePokemon *a1, u16 a2) {
-    mUnk_534 = 1;
-    mUnk_530 = a2;
-    mUnk_532 = a2;
+void CapturedEffect::func_ov003_020f8770(CCapturePokemon *a1, u16 a2) {
+    mState = CAPTURED_EFFECT_STATE_GROWING;
+    mTimer = a2;
+    mDuration = a2;
     Vec2 *v1 = a1->GetPosition();
-    mUnk_00[0].SetPositionXY(v1->mX, a1->GetPosition()->mY);
+    mActors[0].SetPositionXY(v1->mX, a1->GetPosition()->mY);
     Unkov003_020e16d0V v = func_ov003_020f8770_pos(a1);
-    mUnk_528 = v.mUnk_08 + 0x8000;
+    mFullRadius = v.mUnk_08 + 0x8000;
     Unkov003_020e16d0V w = func_ov003_020f8770_pos(a1);
-    func_ov003_020f8770_put(&mUnk_00[1], func_ov003_020f8770_xy(w));
-    mUnk_00[1].SetPositionXY(a1->GetPosition()->mX, a1->GetPosition()->mY + 0x199);
-    mUnk_00[1].mSortOffsetY = 0x10;
-    mUnk_00[1].mHeightMotion.mBaseHeight = a1->mHeightMotion.mBaseHeight + a1->mHeightMotion.mOffset + 0x8000;
-    mUnk_00[1].mDrawImp.mPolygonId = 0x26;
-    mUnk_00[1].mAlpha = 0x10;
-    mUnk_52c = 0;
-    mUnk_00[1].mDrawImp.mScaleX = 0;
-    mUnk_00[1].mDrawImp.mScaleY = 0;
+    func_ov003_020f8770_put(&mActors[1], func_ov003_020f8770_xy(w));
+    mActors[1].SetPositionXY(a1->GetPosition()->mX, a1->GetPosition()->mY + 0x199);
+    mActors[1].mSortOffsetY = 0x10;
+    mActors[1].mHeightMotion.mBaseHeight = a1->mHeightMotion.mBaseHeight + a1->mHeightMotion.mOffset + 0x8000;
+    mActors[1].mDrawImp.mPolygonId = 0x26;
+    mActors[1].mAlpha = 0x10;
+    mScale = 0;
+    mActors[1].mDrawImp.mScaleX = 0;
+    mActors[1].mDrawImp.mScaleY = 0;
 }
-void UnkStruct_020edb9cC::func_ov003_020f88b0() {
-    mUnk_534 = 2;
+void CapturedEffect::func_ov003_020f88b0() {
+    mState = CAPTURED_EFFECT_STATE_DONE;
 }
 
 struct Unkov003_0211c0b4 data_ov003_0211c0b4[10] = {

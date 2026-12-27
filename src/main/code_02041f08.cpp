@@ -19,8 +19,8 @@ void CapturePokemonTable::Unload() {
     mFile.Unload();
 }
 
-struct Unkov003_020f26f4B *CapturePokemonTable::GetEntry(s32 pokemonId) {
-    return (struct Unkov003_020f26f4B *) mFile.GetRow(pokemonId);
+struct CapturePokemonParam *CapturePokemonTable::GetEntry(s32 pokemonId) {
+    return (struct CapturePokemonParam *) mFile.GetRow(pokemonId);
 }
 
 CapturePokemonTable::~CapturePokemonTable() {}
@@ -41,7 +41,7 @@ s32 FindPokemonSkillIndex(s32 pokemonId, s32 numberOverride) {
     if (numberOverride != 0) {
         number = numberOverride;
     }
-    key = number + gCapturePokemonTable.GetEntry(pokemonId)->mUnk_4e * 0xa;
+    key = number + gCapturePokemonTable.GetEntry(pokemonId)->mSkillKeyTens * 0xa;
     index = 0;
     if (gPokemonSkillTable.mFile.GetRowCount() > 0) {
         do {

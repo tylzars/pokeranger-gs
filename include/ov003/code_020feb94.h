@@ -111,7 +111,7 @@ public:
 class CCommuCapturePokemonNormalState : public CCapturePokemonNormalState {
 public:
     CCommuCapturePokemonNormalState();
-    virtual void func_v1(s32 a1, struct Unkov003_020f49f0Z **a2);
+    virtual void Update(s32 a1, struct CapturePokemonVtable **a2);
 };
 
 class CSkyState {

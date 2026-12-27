@@ -39,155 +39,155 @@
 #include "g3_inlines.h"
 #include "main/code_02013730.h"
 
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 
-CCapturePokemon *data_ov003_02122164;
-s32 data_ov003_02122160;
+CCapturePokemon *gCapturePokemonPool;
+s32 gCapturePokemonPoolCount;
 
-CCapturePokemon *CCapturePokemonManage::func_ov003_020f3408(s32 a1) {
-    CCapturePokemon *v1;
-    ActorIterator *v2;
-    ActorIterator b0;
+CCapturePokemon *CCapturePokemonManage::FindPokemon(s32 objectId) {
+    CCapturePokemon *pokemon;
+    ActorIterator *iteratorPtr;
+    ActorIterator iterator;
 
-    b0.Init(this);
-    v1 = CCapturePokemonManage::Next(&b0);
-    if (v1) {
-        v2 = &b0;
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
+        iteratorPtr = &iterator;
         do {
-            if (a1 == v1->mUnk_08) {
-                return v1;
+            if (objectId == pokemon->mUnk_08) {
+                return pokemon;
             }
-            v1 = CCapturePokemonManage::Next(v2);
-        } while (v1);
+            pokemon = CCapturePokemonManage::Next(iteratorPtr);
+        } while (pokemon);
     }
-    return 0;
+    return NULL;
 }
 
-void CCapturePokemonManage::func_ov003_020f3464() {
-    CCapturePokemon *v1;
-    ActorIterator *v2;
-    ActorIterator b0;
+void CCapturePokemonManage::ResetAllPokemon() {
+    CCapturePokemon *pokemon;
+    ActorIterator *iteratorPtr;
+    ActorIterator iterator;
 
-    b0.Init(this);
-    v1 = CCapturePokemonManage::Next(&b0);
-    if (v1) {
-        v2 = &b0;
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
+        iteratorPtr = &iterator;
         do {
-            if (v1->mUnk_21a != 3) {
-                v1->func_v28();
+            if (pokemon->mCaptureStatus != 3) {
+                pokemon->ResetPokemon();
             }
-            v1 = CCapturePokemonManage::Next(v2);
-        } while (v1);
+            pokemon = CCapturePokemonManage::Next(iteratorPtr);
+        } while (pokemon);
     }
-    func_ov003_020f3e94(0);
+    SetAiEnabled(0);
 }
 
-void CCapturePokemonManage::func_ov003_020f34cc() {
-    CCapturePokemon *v1;
-    ActorIterator *v2;
-    ActorIterator sp0;
+void CCapturePokemonManage::ResetPokemonActions() {
+    CCapturePokemon *pokemon;
+    ActorIterator *iteratorPtr;
+    ActorIterator iterator;
 
-    sp0.Init(this);
-    v1 = CCapturePokemonManage::Next(&sp0);
-    if (v1) {
-        v2 = &sp0;
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
+        iteratorPtr = &iterator;
         do {
-            if (v1->mUnk_21a != 3) {
-                v1->ResetAction();
+            if (pokemon->mCaptureStatus != 3) {
+                pokemon->ResetAction();
             }
-            v1 = CCapturePokemonManage::Next(v2);
-        } while (v1);
+            pokemon = CCapturePokemonManage::Next(iteratorPtr);
+        } while (pokemon);
     }
-    func_ov003_020f3e94(0);
+    SetAiEnabled(0);
 }
 
-void CCapturePokemonManage::UpdateActors(s32 a1) {
-    ActorIterator *v2;
-    class CCapturePokemon *v3;
-    ActorIterator sp0;
+void CCapturePokemonManage::UpdateActors(s32 frames) {
+    ActorIterator *iteratorPtr;
+    class CCapturePokemon *removed;
+    ActorIterator iterator;
 
-    mUnk_1e = 0;
-    CActorManage::UpdateActors(a1);
-    sp0.Init(this);
-    class CCapturePokemon *v1 = CCapturePokemonManage::Next(&sp0);
-    if (!v1) {
+    mFrameCaptureCount = 0;
+    CActorManage::UpdateActors(frames);
+    iterator.Init(this);
+    class CCapturePokemon *pokemon = CCapturePokemonManage::Next(&iterator);
+    if (!pokemon) {
         return;
     }
-    v2 = &sp0;
+    iteratorPtr = &iterator;
     do {
-        if (v1->mUnk_21a == 2) {
-            v1->FinishCapture();
-            v3 = v1;
-            v3->func_v27();
-            RemoveActor(v1);
+        if (pokemon->mCaptureStatus == 2) {
+            pokemon->FinishCapture();
+            removed = pokemon;
+            removed->ReleasePokemon();
+            RemoveActor(pokemon);
         }
-        v1 = CCapturePokemonManage::Next(v2);
-    } while (v1);
+        pokemon = CCapturePokemonManage::Next(iteratorPtr);
+    } while (pokemon);
 }
 
-void CCapturePokemonManage::func_ov003_020f35b8(CaptureCommand *a1, s32 a2) {
-    s32 v1;
-    CCapturePokemon *v2;
+void CCapturePokemonManage::ExecCommand(CaptureCommand *command, s32 flag) {
+    s32 commandId;
+    CCapturePokemon *pokemon;
 
-    v1 = a1->mCommand;
-    v2 = func_ov003_020f3408(a1->mTarget);
-    if (!v2) {
+    commandId = command->mCommand;
+    pokemon = FindPokemon(command->mTarget);
+    if (!pokemon) {
         return;
     }
-    v2->ExecCommand(v1, a2, &a1->mArgs);
+    pokemon->ExecCommand(commandId, flag, &command->mArgs);
 }
 
 CActor *CCapturePokemonManage::CreateActor() {
     return new CCapturePokemon;
 }
 
-CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct CaptureParentPokemon *a1, CCapturePokemonState *a2) {
-    CCapturePokemon *v1;
-    struct Unkov003_020f26f4B *v3;
-    s32 v4;
-    CCapturePokemon *v5;
-    CCapturePokemon *v6;
-    CCapturePokemon *v7;
-    s32 v8;
+CCapturePokemon *CCapturePokemonManage::AddInfoPokemon(struct CaptureParentPokemon *info, CCapturePokemonState *state) {
+    CCapturePokemon *freeActor;
+    struct CapturePokemonParam *param;
+    s32 i;
+    CCapturePokemon *unused5;
+    CCapturePokemon *unused6;
+    CCapturePokemon *pokemon;
+    s32 points;
 
-    v3 = gCapturePokemonTable.GetEntry(a1->mPokemonId);
-    v1 = 0;
-    for (v4 = 0; v4 < data_ov003_02122160; v4++) {
-        if ((data_ov003_02122164[v4].mEnabled) == 0) {
-            v1 = &data_ov003_02122164[v4];
+    param = gCapturePokemonTable.GetEntry(info->mPokemonId);
+    freeActor = NULL;
+    for (i = 0; i < gCapturePokemonPoolCount; i++) {
+        if ((gCapturePokemonPool[i].mEnabled) == 0) {
+            freeActor = &gCapturePokemonPool[i];
             break;
         }
     }
-    v7 = (CCapturePokemon *) CActorManage::AddActor(v1, 0);
-    v7->func_v26();
-    v7->mUnk_1e6 = a1->mPokemonId;
-    v7->mUnk_08 = a1->mObjectId;
-    v7->LoadPokemon(a1->mPokemonId);
-    v7->LoadScript();
-    a2->func_v0();
-    v7->SetPokemonState(a2);
-    v7->SetPositionXY(a1->mX << 0xc, a1->mY << 0xc);
-    v7->SetFacingAngle(0x6000);
-    v7->mUnk_1ea = a1->mPoints;
-    v7->SetStatus(a1->mStatus, 0);
-    v7->Enable();
-    if (v3->mUnk_48 == 3) {
-        v8 = v7->mUnk_1ea;
-        v7->mUnk_720.func_ov003_020f4504(3, v8, v7->GetMaxPoints());
+    pokemon = (CCapturePokemon *) CActorManage::AddActor(freeActor, 0);
+    pokemon->InitPokemon();
+    pokemon->mPokemonId = info->mPokemonId;
+    pokemon->mUnk_08 = info->mObjectId;
+    pokemon->LoadPokemon(info->mPokemonId);
+    pokemon->LoadScript();
+    state->Reset();
+    pokemon->SetPokemonState(state);
+    pokemon->SetPositionXY(info->mX << 0xc, info->mY << 0xc);
+    pokemon->SetFacingAngle(0x6000);
+    pokemon->mPoints = info->mPoints;
+    pokemon->SetStatus(info->mStatus, 0);
+    pokemon->Enable();
+    if (param->mBarKind == 3) {
+        points = pokemon->mPoints;
+        pokemon->mHPDisplay.Init(3, points, pokemon->GetMaxPoints());
     } else {
-        v8 = v7->mUnk_1ea;
-        v7->mUnk_720.func_ov003_020f4504(4, v8, v7->GetMaxPoints());
+        points = pokemon->mPoints;
+        pokemon->mHPDisplay.Init(4, points, pokemon->GetMaxPoints());
     }
     if (gCurrentCaptureContext->func_ov003_020d40e0() != 0) {
-        v7->mUnk_212 = v7->mUnk_212 & ~1;
+        pokemon->mFlags = pokemon->mFlags & ~CAPTURE_POKEMON_FLAG_SHADOW;
     }
-    return v7;
+    return pokemon;
 }
 
-CCapturePokemonManage data_ov003_02122174;
+CCapturePokemonManage gCapturePokemonManageObject;
 
 // The screen positions of one, then two, then three Pokemon and so on up to eight.
-Unk020031acB data_ov003_02122194[36] = {
+Unk020031acB gCapturePokemonPositions[36] = {
     Unk020031acB(0x80000, 0x60000), Unk020031acB(0x48000, 0x60000), Unk020031acB(0xb8000, 0x60000),
     Unk020031acB(0x80000, 0x30000), Unk020031acB(0x48000, 0x70000), Unk020031acB(0xb8000, 0x70000),
     Unk020031acB(0x48000, 0x30000), Unk020031acB(0xb8000, 0x30000), Unk020031acB(0x48000, 0x90000),
@@ -202,389 +202,389 @@ Unk020031acB data_ov003_02122194[36] = {
     Unk020031acB(0xbc000, 0x90000), Unk020031acB(0x80000, 0x48000), Unk020031acB(0x80000, 0x78000),
 };
 
-static inline CCapturePokemon *func_ov003_020f37b8_inline() {
-    CCapturePokemon *found = 0;
+static inline CCapturePokemon *AddEntryPokemon_inline() {
+    CCapturePokemon *found = NULL;
 
-    for (s32 i = 0; i < data_ov003_02122160; i++) {
-        if ((data_ov003_02122164[i].mEnabled) == 0) {
-            found = &data_ov003_02122164[i];
+    for (s32 i = 0; i < gCapturePokemonPoolCount; i++) {
+        if ((gCapturePokemonPool[i].mEnabled) == 0) {
+            found = &gCapturePokemonPool[i];
             break;
         }
     }
     return found;
 }
 
-CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, CapturePokemonEntry *a3,
-                                                            CCapturePokemonState *a4) {
-    CCapturePokemon *v2;
-    CCapturePokemon *v6;
-    Unkov003_020f26f4B *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+CCapturePokemon *CCapturePokemonManage::AddEntryPokemon(s32 index, s32 count, CapturePokemonEntry *entry,
+                                                        CCapturePokemonState *state) {
+    CCapturePokemon *freeActor;
+    CCapturePokemon *pokemon;
+    CapturePokemonParam *param;
+    s32 points;
+    s32 offset;
+    s32 i;
+    s32 positionIndex;
 
-    v2 = func_ov003_020f37b8_inline();
-    v6 = (CCapturePokemon *) CActorManage::AddActor(v2, 0);
-    v6->func_v26();
-    v6->mUnk_1e6 = a3->mPokemonId;
-    v6->mUnk_08 = a1;
-    v6->LoadPokemon(a3->mPokemonId);
-    v7 = v6->mUnk_248;
-    v6->SetGuardState(a3->mUnk_06, 1);
-    v6->LoadScript();
-    a4->func_v0();
-    v6->SetPokemonState(a4);
-    v6->mUnk_1ea = v6->GetMaxPoints();
-    v6->SetStatus(0, 0);
-    v6->Enable();
-    v8 = v6->mUnk_1ea;
-    v6->mUnk_720.func_ov003_020f4504(v7->mUnk_48, v8, v6->GetMaxPoints());
-    v9 = 0;
-    for (v10 = 0; v10 < a2; v10++) {
-        v9 += v10;
+    freeActor = AddEntryPokemon_inline();
+    pokemon = (CCapturePokemon *) CActorManage::AddActor(freeActor, 0);
+    pokemon->InitPokemon();
+    pokemon->mPokemonId = entry->mPokemonId;
+    pokemon->mUnk_08 = index;
+    pokemon->LoadPokemon(entry->mPokemonId);
+    param = pokemon->mCaptureParam;
+    pokemon->SetGuardState(entry->mUnk_06, 1);
+    pokemon->LoadScript();
+    state->Reset();
+    pokemon->SetPokemonState(state);
+    pokemon->mPoints = pokemon->GetMaxPoints();
+    pokemon->SetStatus(0, 0);
+    pokemon->Enable();
+    points = pokemon->mPoints;
+    pokemon->mHPDisplay.Init(param->mBarKind, points, pokemon->GetMaxPoints());
+    offset = 0;
+    for (i = 0; i < count; i++) {
+        offset += i;
     }
-    v11 = v9 + a1;
-    Vec2 p = data_ov003_02122194[v11];
-    v6->SetPositionXY(p.mX, p.mY);
-    v6->SetFacingAngle(0x6000);
+    positionIndex = offset + index;
+    Vec2 position = gCapturePokemonPositions[positionIndex];
+    pokemon->SetPositionXY(position.mX, position.mY);
+    pokemon->SetFacingAngle(0x6000);
     if (gCurrentCaptureContext->func_ov003_020d40e0() != 0) {
-        v6->mUnk_212 = v6->mUnk_212 & ~1;
+        pokemon->mFlags = pokemon->mFlags & ~CAPTURE_POKEMON_FLAG_SHADOW;
     }
-    return v6;
+    return pokemon;
 }
 
-CCapturePokemon *CCapturePokemonManage::func_ov003_020f3968(s32 a1, s32 a2, Unkov003_020f3968Z *a3,
-                                                            CCapturePokemonState *a4, CActor *a5) {
-    CCapturePokemon *v1;
-    Unkov003_020f26f4B *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+CCapturePokemon *CCapturePokemonManage::AddPokemonActor(s32 index, s32 count, CapturePokemonSpawnEntry *entry,
+                                                        CCapturePokemonState *state, CActor *actor) {
+    CCapturePokemon *pokemon;
+    CapturePokemonParam *param;
+    s32 points;
+    s32 offset;
+    s32 i;
+    s32 positionIndex;
 
-    v1 = (CCapturePokemon *) CActorManage::AddActor(a5, 1);
-    v1->func_v26();
-    v1->mUnk_1e6 = a3->mUnk_04;
-    v1->mUnk_08 = a1;
-    v1->LoadPokemon(a3->mUnk_04);
-    v2 = v1->mUnk_248;
-    v1->SetGuardState(a3->mUnk_06, 1);
-    v1->LoadScript();
-    a4->func_v0();
-    v1->SetPokemonState(a4);
-    v1->mUnk_1ea = v1->GetMaxPoints();
-    v1->SetStatus(0, 0);
-    v1->Enable();
-    v3 = v1->mUnk_1ea;
-    v1->mUnk_720.func_ov003_020f4504(v2->mUnk_48, v3, v1->GetMaxPoints());
-    v1->mUnk_212 = v1->mUnk_212 | 4;
-    v4 = 0;
-    for (v5 = 0; v5 < a2; v5++) {
-        v4 += v5;
+    pokemon = (CCapturePokemon *) CActorManage::AddActor(actor, 1);
+    pokemon->InitPokemon();
+    pokemon->mPokemonId = entry->mPokemonId;
+    pokemon->mUnk_08 = index;
+    pokemon->LoadPokemon(entry->mPokemonId);
+    param = pokemon->mCaptureParam;
+    pokemon->SetGuardState(entry->mGuardState, 1);
+    pokemon->LoadScript();
+    state->Reset();
+    pokemon->SetPokemonState(state);
+    pokemon->mPoints = pokemon->GetMaxPoints();
+    pokemon->SetStatus(0, 0);
+    pokemon->Enable();
+    points = pokemon->mPoints;
+    pokemon->mHPDisplay.Init(param->mBarKind, points, pokemon->GetMaxPoints());
+    pokemon->mFlags = pokemon->mFlags | CAPTURE_POKEMON_FLAG_AI;
+    offset = 0;
+    for (i = 0; i < count; i++) {
+        offset += i;
     }
-    v6 = v4 + a1;
-    Vec2 p = data_ov003_02122194[v6];
-    v1->SetPositionXY(p.mX, p.mY);
-    v1->SetFacingAngle(0x6000);
-    v1->mUnk_212 = v1->mUnk_212 | 1;
-    return v1;
+    positionIndex = offset + index;
+    Vec2 position = gCapturePokemonPositions[positionIndex];
+    pokemon->SetPositionXY(position.mX, position.mY);
+    pokemon->SetFacingAngle(0x6000);
+    pokemon->mFlags = pokemon->mFlags | CAPTURE_POKEMON_FLAG_SHADOW;
+    return pokemon;
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3ac0() {
-    s32 v1;
-    CCapturePokemon *v2;
-    s32 v4;
-    ActorIterator sp0;
+BOOL CCapturePokemonManage::AllPokemonHavePoints() {
+    s32 result;
+    CCapturePokemon *pokemon;
+    s32 hasPoints;
+    ActorIterator iterator;
 
-    sp0.Init(this);
-    v1 = 0;
-    v2 = CCapturePokemonManage::Next(&sp0);
-    if (v2) {
+    iterator.Init(this);
+    result = FALSE;
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
         do {
-            v4 = v2->mUnk_1ea != 0;
-            if (v4 == 0) {
-                return 0;
+            hasPoints = pokemon->mPoints != 0;
+            if (hasPoints == 0) {
+                return FALSE;
             }
-            v1 = 1;
-            v2 = CCapturePokemonManage::Next(&sp0);
-        } while (v2);
+            result = TRUE;
+            pokemon = CCapturePokemonManage::Next(&iterator);
+        } while (pokemon);
     }
-    return v1;
+    return result;
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3b38() {
-    CCapturePokemon *v1;
-    s32 v3;
-    s32 v4;
-    ActorIterator sp0;
+BOOL CCapturePokemonManage::HasPokemonLeft() {
+    CCapturePokemon *pokemon;
+    s32 hasPoints;
+    s32 status;
+    ActorIterator iterator;
 
-    sp0.Init(this);
-    v1 = CCapturePokemonManage::Next(&sp0);
-    if (v1) {
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
         do {
-            v3 = v1->mUnk_1ea != 0;
-            if (v3 != 0) {
-                v4 = v1->mUnk_21a;
-                if (v4 != 3) {
-                    return 1;
+            hasPoints = pokemon->mPoints != 0;
+            if (hasPoints != 0) {
+                status = pokemon->mCaptureStatus;
+                if (status != 3) {
+                    return TRUE;
                 }
             }
-            v1 = CCapturePokemonManage::Next(&sp0);
-        } while (v1);
+            pokemon = CCapturePokemonManage::Next(&iterator);
+        } while (pokemon);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3bb0() {
-    CCapturePokemon *v1;
-    ActorIterator *v2;
-    ActorIterator b0;
+BOOL CCapturePokemonManage::IsAnyGuarding() {
+    CCapturePokemon *pokemon;
+    ActorIterator *iteratorPtr;
+    ActorIterator iterator;
 
-    b0.Init(this);
-    v1 = CCapturePokemonManage::Next(&b0);
-    if (v1) {
-        v2 = &b0;
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
+        iteratorPtr = &iterator;
         do {
-            if (v1->mUnk_1e8 == 1) {
-                return 1;
+            if (pokemon->mGuardState == 1) {
+                return TRUE;
             }
-            v1 = CCapturePokemonManage::Next(v2);
-        } while (v1);
+            pokemon = CCapturePokemonManage::Next(iteratorPtr);
+        } while (pokemon);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3c0c() {
-    s32 v1;
-    CCapturePokemon *v2;
-    s32 v4;
-    ActorIterator sp0;
+s32 CCapturePokemonManage::CountPokemonLeft() {
+    s32 count;
+    CCapturePokemon *pokemon;
+    s32 hasPoints;
+    ActorIterator iterator;
 
-    sp0.Init(this);
-    v1 = 0;
-    v2 = CCapturePokemonManage::Next(&sp0);
-    if (v2) {
+    iterator.Init(this);
+    count = 0;
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
         do {
-            v4 = v2->mUnk_1ea != 0;
-            if (v4 != 0) {
-                if (v4 != 0 && v2->mUnk_21a != 3) {
-                    v1++;
+            hasPoints = pokemon->mPoints != 0;
+            if (hasPoints != 0) {
+                if (hasPoints != 0 && pokemon->mCaptureStatus != 3) {
+                    count++;
                 }
             }
-            v2 = CCapturePokemonManage::Next(&sp0);
-        } while (v2);
+            pokemon = CCapturePokemonManage::Next(&iterator);
+        } while (pokemon);
     }
-    return v1;
+    return count;
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3c80(Unkov003_020e16d0V *a1) {
-    s32 v1;
-    CCapturePokemon *v2;
-    CCapturePokemon *v4;
-    ActorIterator sp0;
+s32 CCapturePokemonManage::GetCircleHitBits(Unkov003_020e16d0V *circle) {
+    s32 bits;
+    CCapturePokemon *pokemon;
+    CCapturePokemon *actor;
+    ActorIterator iterator;
 
-    v1 = 0;
-    sp0.Init(this);
-    v2 = CCapturePokemonManage::Next(&sp0);
-    if (v2) {
+    bits = 0;
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
         do {
-            if (v2->mUnk_21a == 0) {
-                v4 = v2;
-                if (v4->func_v22(a1) != 0) {
-                    v1 = (v1 | (1 << v2->mUnk_08)) & 0xff;
+            if (pokemon->mCaptureStatus == 0) {
+                actor = pokemon;
+                if (actor->func_v22(circle) != 0) {
+                    bits = (bits | (1 << pokemon->mUnk_08)) & 0xff;
                 }
             }
-            v2 = CCapturePokemonManage::Next(&sp0);
-        } while (v2);
+            pokemon = CCapturePokemonManage::Next(&iterator);
+        } while (pokemon);
     }
-    return v1;
+    return bits;
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3d04(Vec2 *a1, HitSegment *a2, s32 a3) {
-    Vec2 *v1;
-    s32 v2;
-    CCapturePokemon *v3;
-    CCapturePokemon *v5;
-    ActorIterator sp0;
+s32 CCapturePokemonManage::GetSegmentHitBits(Vec2 *hitPoints, HitSegment *segment, s32 radius) {
+    Vec2 *nextHitPoint;
+    s32 bits;
+    CCapturePokemon *pokemon;
+    CCapturePokemon *actor;
+    ActorIterator iterator;
 
-    v1 = a1;
-    v2 = 0;
-    sp0.Init(this);
-    v3 = CCapturePokemonManage::Next(&sp0);
-    if (v3) {
+    nextHitPoint = hitPoints;
+    bits = 0;
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
         do {
-            if (v3->mUnk_21a == 0) {
-                v5 = v3;
-                if (v5->func_v25(v1, a2, a3) != 0) {
-                    v1++;
-                    v2 = (v2 | (1 << v3->mUnk_08)) & 0xff;
+            if (pokemon->mCaptureStatus == 0) {
+                actor = pokemon;
+                if (actor->func_v25(nextHitPoint, segment, radius) != 0) {
+                    nextHitPoint++;
+                    bits = (bits | (1 << pokemon->mUnk_08)) & 0xff;
                 }
             }
-            v3 = CCapturePokemonManage::Next(&sp0);
-        } while (v3);
+            pokemon = CCapturePokemonManage::Next(&iterator);
+        } while (pokemon);
     }
-    return v2;
+    return bits;
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3da0(s32 a1) {
-    ActorIterator *v3;
-    s32 v1;
-    s32 v4;
-    CCapturePokemon *v2;
-    ActorIterator b0;
+s32 CCapturePokemonManage::GetEffectivenessBits(s32 assistKind) {
+    ActorIterator *iteratorPtr;
+    s32 bits;
+    s32 rateIndex;
+    CCapturePokemon *pokemon;
+    ActorIterator iterator;
 
-    v1 = 0;
-    b0.Init(this);
-    v2 = CCapturePokemonManage::Next(&b0);
-    if (v2) {
-        v3 = &b0;
+    bits = 0;
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
+        iteratorPtr = &iterator;
         do {
-            v4 = v2->mUnk_24c->mAssistRateIndex;
-            if (GetEffectivenessLevel(a1, v4) >= 2) {
-                v1 = (v1 | EFFECTIVENESS_BIT_STRONG) & 0xff;
+            rateIndex = pokemon->mPokeParam->mAssistRateIndex;
+            if (GetEffectivenessLevel(assistKind, rateIndex) >= 2) {
+                bits = (bits | EFFECTIVENESS_BIT_STRONG) & 0xff;
             }
-            if (GetEffectivenessLevel(a1, v4) == 0) {
-                v1 = (v1 | EFFECTIVENESS_BIT_WEAK) & 0xff;
+            if (GetEffectivenessLevel(assistKind, rateIndex) == 0) {
+                bits = (bits | EFFECTIVENESS_BIT_WEAK) & 0xff;
             }
-            v2 = CCapturePokemonManage::Next(v3);
-        } while (v2);
+            pokemon = CCapturePokemonManage::Next(iteratorPtr);
+        } while (pokemon);
     }
-    return v1;
+    return bits;
 }
 
-void CCapturePokemonManage::func_ov003_020f3e28() {
-    ActorIterator *v2;
-    CCapturePokemon *v3;
-    ActorIterator sp0;
+void CCapturePokemonManage::RemoveAllPokemon() {
+    ActorIterator *iteratorPtr;
+    CCapturePokemon *removed;
+    ActorIterator iterator;
 
-    sp0.Init(this);
-    CCapturePokemon *v1 = CCapturePokemonManage::Next(&sp0);
-    if (!v1) {
+    iterator.Init(this);
+    CCapturePokemon *pokemon = CCapturePokemonManage::Next(&iterator);
+    if (!pokemon) {
         return;
     }
-    v2 = &sp0;
+    iteratorPtr = &iterator;
     do {
-        v3 = v1;
-        v3->func_v27();
-        RemoveActor(v1);
-        v1 = CCapturePokemonManage::Next(v2);
-    } while (v1);
+        removed = pokemon;
+        removed->ReleasePokemon();
+        RemoveActor(pokemon);
+        pokemon = CCapturePokemonManage::Next(iteratorPtr);
+    } while (pokemon);
 }
 
-void CCapturePokemonManage::func_ov003_020f3e94(s32 a1) {
-    CCapturePokemon *v1;
-    ActorIterator *v2;
-    s32 v3;
-    s32 v4;
-    ActorIterator b0;
+void CCapturePokemonManage::SetAiEnabled(s32 enabled) {
+    CCapturePokemon *pokemon;
+    ActorIterator *iteratorPtr;
+    s32 flags;
+    s32 newFlags;
+    ActorIterator iterator;
 
-    b0.Init(this);
-    v1 = CCapturePokemonManage::Next(&b0);
-    if (!v1) {
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (!pokemon) {
         return;
     }
-    v2 = &b0;
+    iteratorPtr = &iterator;
     do {
-        v3 = v1->mUnk_212;
-        v4 = a1 != 0 ? v3 | 4 : v3 & ~4;
-        v1->mUnk_212 = v4;
-        v1 = CCapturePokemonManage::Next(v2);
-    } while (v1);
+        flags = pokemon->mFlags;
+        newFlags = enabled != 0 ? flags | CAPTURE_POKEMON_FLAG_AI : flags & ~CAPTURE_POKEMON_FLAG_AI;
+        pokemon->mFlags = newFlags;
+        pokemon = CCapturePokemonManage::Next(iteratorPtr);
+    } while (pokemon);
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3ef4() {
-    s32 v1;
-    CCapturePokemon *v2;
-    ActorIterator sp0;
+BOOL CCapturePokemonManage::IsDataChangePending() {
+    s32 result;
+    CCapturePokemon *pokemon;
+    ActorIterator iterator;
 
-    v1 = 0;
-    sp0.Init(this);
-    v2 = CCapturePokemonManage::Next(&sp0);
-    if (v2) {
+    result = FALSE;
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
         do {
-            if ((v2->mUnk_241 & 1) != 0) {
-                v1 = 1;
+            if ((pokemon->mChangeRequestFlags & CAPTURE_CHANGE_REQUEST_DATA) != 0) {
+                result = TRUE;
             }
-            v2 = CCapturePokemonManage::Next(&sp0);
-        } while (v2);
+            pokemon = CCapturePokemonManage::Next(&iterator);
+        } while (pokemon);
     }
-    return v1;
+    return result;
 }
 
-void CCapturePokemonManage::func_ov003_020f3f4c() {
-    CCapturePokemon *v1;
-    ActorIterator *v2;
-    ActorIterator sp0;
+void CCapturePokemonManage::ApplyDataChanges() {
+    CCapturePokemon *pokemon;
+    ActorIterator *iteratorPtr;
+    ActorIterator iterator;
 
-    sp0.Init(this);
-    v1 = CCapturePokemonManage::Next(&sp0);
-    if (!v1) {
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (!pokemon) {
         return;
     }
-    v2 = &sp0;
+    iteratorPtr = &iterator;
     do {
-        if ((v1->mUnk_241 & 1) != 0) {
-            v1->func_ov003_020f741c();
+        if ((pokemon->mChangeRequestFlags & CAPTURE_CHANGE_REQUEST_DATA) != 0) {
+            pokemon->ApplyDataChange();
         }
-        v1 = CCapturePokemonManage::Next(v2);
-    } while (v1);
+        pokemon = CCapturePokemonManage::Next(iteratorPtr);
+    } while (pokemon);
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3fa0() {
-    s32 v1;
-    CCapturePokemon *v2;
-    ActorIterator sp0;
+BOOL CCapturePokemonManage::IsBgChangePending() {
+    s32 result;
+    CCapturePokemon *pokemon;
+    ActorIterator iterator;
 
-    v1 = 0;
-    sp0.Init(this);
-    v2 = CCapturePokemonManage::Next(&sp0);
-    if (v2) {
+    result = FALSE;
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon) {
         do {
-            if ((v2->mUnk_241 & 2) != 0) {
-                v1 = 1;
+            if ((pokemon->mChangeRequestFlags & CAPTURE_CHANGE_REQUEST_BG) != 0) {
+                result = TRUE;
             }
-            v2 = CCapturePokemonManage::Next(&sp0);
-        } while (v2);
+            pokemon = CCapturePokemonManage::Next(&iterator);
+        } while (pokemon);
     }
-    return v1;
+    return result;
 }
 
-void CCapturePokemonManage::func_ov003_020f3ff8() {
-    CCapturePokemon *v1;
-    ActorIterator *v2;
-    ActorIterator b0;
+void CCapturePokemonManage::ApplyBgChanges() {
+    CCapturePokemon *pokemon;
+    ActorIterator *iteratorPtr;
+    ActorIterator iterator;
 
-    b0.Init(this);
-    v1 = CCapturePokemonManage::Next(&b0);
-    if (!v1) {
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (!pokemon) {
         return;
     }
-    v2 = &b0;
+    iteratorPtr = &iterator;
     do {
-        if ((v1->mUnk_241 & 2) != 0) {
-            v1->func_ov003_020f7904();
+        if ((pokemon->mChangeRequestFlags & CAPTURE_CHANGE_REQUEST_BG) != 0) {
+            pokemon->ApplyBgChange();
         }
-        v1 = CCapturePokemonManage::Next(v2);
-    } while (v1);
+        pokemon = CCapturePokemonManage::Next(iteratorPtr);
+    } while (pokemon);
 }
 
-void CCapturePokemonManage::func_ov003_020f404c(s32 a1, s32 a2) {
-    ActorIterator *v2;
-    CCapturePokemon *v1;
-    ActorIterator b0;
+void CCapturePokemonManage::LaunchHitEffect(s32 x, s32 y) {
+    ActorIterator *iteratorPtr;
+    CCapturePokemon *pokemon;
+    ActorIterator iterator;
 
-    b0.Init(this);
-    v1 = CCapturePokemonManage::Next(&b0);
-    if (v1 == 0) {
+    iterator.Init(this);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon == NULL) {
         return;
     }
-    v2 = &b0;
+    iteratorPtr = &iterator;
     do {
-        if (v1->func_ov003_020f72cc() != 0) {
-            v1->func_ov003_020f727c(a1, a2);
+        if (pokemon->HasHitEffect() != FALSE) {
+            pokemon->LaunchHitEffect(x, y);
             return;
         }
-        v1 = CCapturePokemonManage::Next(v2);
-    } while (v1 != 0);
+        pokemon = CCapturePokemonManage::Next(iteratorPtr);
+    } while (pokemon != NULL);
 }

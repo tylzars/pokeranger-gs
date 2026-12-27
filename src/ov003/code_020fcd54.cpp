@@ -341,10 +341,10 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                     }
                     v5->SetSeqTempoRatio(0x100);
                     v7 = gCapturePokemonManage;
-                    if (v7->func_ov003_020f3ef4() != 0) {
-                        v7->func_ov003_020f3f4c();
-                    } else if (v7->func_ov003_020f3fa0() != 0) {
-                        v7->func_ov003_020f3ff8();
+                    if (v7->IsDataChangePending() != FALSE) {
+                        v7->ApplyDataChanges();
+                    } else if (v7->IsBgChangePending() != FALSE) {
+                        v7->ApplyBgChanges();
                     }
                     mUnk_08 = 0;
                     mUnk_0a = 1;

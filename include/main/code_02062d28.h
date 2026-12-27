@@ -29,7 +29,7 @@ struct Unkov003_020ef41cB;
 struct Unkov003_020efc34B;
 struct Unkov003_020f1a0c;
 struct Unkov003_020f1e6c;
-struct Unkov003_020f26f4B;
+struct CapturePokemonParam;
 struct Unkov003_020f7d70;
 struct Unkov003_020f8770;
 
@@ -203,7 +203,7 @@ struct Unk020108b8 {
     /* 029c */ struct Unk020108b8 **mUnk_29c;
     /* 02a0 */ u8 pad_2a0[0x1c];
     /* 02bc */ u8 mUnk_2bc[0x4];
-    /* 02c0 */ struct Unkov003_020f26f4B *mUnk_2c0;
+    /* 02c0 */ struct CapturePokemonParam *mUnk_2c0;
     /* 02c4 */ u8 pad_2c4[0x78];
     /* 033c */ s32 *mUnk_33c;
     /* 0340 */ u8 pad_340[0xb4];

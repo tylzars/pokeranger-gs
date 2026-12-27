@@ -299,7 +299,7 @@ s32 CSkyCapturePlayer::CheckAssistButton() {
     struct CaptureCommand sp0;
 
     v1 = gCaptureCommandManage;
-    if (gCapturePokemonManage->func_ov003_020f3b38() == 0) {
+    if (gCapturePokemonManage->HasPokemonLeft() == FALSE) {
         return 0;
     }
     v2 = data_ov003_02123148->mUnk_23b0;

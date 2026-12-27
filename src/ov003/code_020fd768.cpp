@@ -19,45 +19,45 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
     CCapturePlayer **v2 = gCapturePlayerManage->mPlayers;
     switch (v0) {
         case 0:
-            return v1->func_ov003_020f6994();
+            return v1->IsActionDone();
         case 1: {
             s32 p1 = a0->mUnk_08;
-            v1->func_ov003_020f508c(p1);
+            v1->StoreWaitCommand(p1);
             return 0;
         }
         case 44: {
             s32 p1 = a0->mUnk_08;
-            v1->func_ov003_020f50d0(p1);
+            v1->StoreFaceCommand(p1);
             return 0;
         }
         case 2: {
             s32 p1 = a0->mUnk_08;
-            v1->func_ov003_020f5114(p1);
+            v1->StoreRandomMoveCommand(p1);
             return 0;
         }
         case 6: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f5278(p1, p2);
+            v1->StoreRandomMoveAtSpeedCommand(p1, p2);
             return 0;
         }
         case 3: {
             s32 p1 = a0->mUnk_08;
             u16 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f53b8(p1, p2);
+            v1->StoreAngleMoveCommand(p1, p2);
             return 0;
         }
         case 4: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f54c8(p1, p2);
+            v1->StorePointMoveCommand(p1, p2);
             return 0;
         }
         case 5: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
             s32 p3 = a0->mUnk_10;
-            v1->func_ov003_020f5604(p1, p2, p3);
+            v1->StorePointMoveAtSpeedCommand(p1, p2, p3);
             return 0;
         }
         case 7: {
@@ -65,27 +65,27 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             u16 p2 = a0->mUnk_0c;
             s32 p3 = a0->mUnk_10;
             s32 p4 = a0->mUnk_14;
-            v1->func_ov003_020f56e8(p1, p2, p3, p4);
+            v1->StoreStopAndGoCommand(p1, p2, p3, p4);
             return 0;
         }
         case 8: {
             s32 p1 = a0->mUnk_08;
             s16 p2 = a0->mUnk_0c >> 12;
-            v1->func_ov003_020f573c(p1, p2);
+            v1->StoreRandomHeightMoveCommand(p1, p2);
             return 0;
         }
         case 13: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
             s16 p3 = a0->mUnk_10 >> 12;
-            v1->func_ov003_020f58a8(p1, p2, p3);
+            v1->StoreRandomHeightMoveAtSpeedCommand(p1, p2, p3);
             return 0;
         }
         case 9: {
             s32 p1 = a0->mUnk_08;
             u16 p2 = a0->mUnk_0c;
             s16 p3 = a0->mUnk_10 >> 12;
-            v1->func_ov003_020f59f0(p1, p2, p3);
+            v1->StoreAngleHeightMoveCommand(p1, p2, p3);
             return 0;
         }
         case 10: {
@@ -93,14 +93,14 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             u16 p2 = a0->mUnk_0c;
             s32 p3 = a0->mUnk_10;
             s16 p4 = a0->mUnk_14 >> 12;
-            v1->func_ov003_020f5b08(p1, p2, p3, p4);
+            v1->StoreAngleHeightMoveAtSpeedCommand(p1, p2, p3, p4);
             return 0;
         }
         case 11: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
             s16 p3 = a0->mUnk_10 >> 12;
-            v1->func_ov003_020f5c08(p1, p2, p3);
+            v1->StorePointHeightMoveCommand(p1, p2, p3);
             return 0;
         }
         case 12: {
@@ -108,109 +108,109 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             s32 p2 = a0->mUnk_0c;
             s32 p3 = a0->mUnk_10;
             s16 p4 = a0->mUnk_14 >> 12;
-            v1->func_ov003_020f5d4c(p1, p2, p3, p4);
+            v1->StorePointHeightMoveAtSpeedCommand(p1, p2, p3, p4);
             return 0;
         }
         case 14: {
             s16 p1 = a0->mUnk_08 >> 12;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f6270(p1, p2);
+            v1->StoreHeightChangeCommand(p1, p2);
             return 0;
         }
         case 15: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f5e38(p1, p2 >> 12);
+            v1->StoreRandomJumpCommand(p1, p2 >> 12);
             return 0;
         }
         case 16: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
             s32 p3 = a0->mUnk_10;
-            v1->func_ov003_020f60bc(p1, p2, p3 >> 12);
+            v1->StorePointJumpCommand(p1, p2, p3 >> 12);
             return 0;
         }
         case 17: {
             s32 p1 = a0->mUnk_08;
             u16 p2 = a0->mUnk_0c;
             s32 p3 = a0->mUnk_10;
-            v1->func_ov003_020f5fa4(p1, p2, p3 >> 12);
+            v1->StoreAngleJumpCommand(p1, p2, p3 >> 12);
             return 0;
         }
         case 18: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f6200(p1, p2);
+            v1->StoreWarpCommand(p1, p2);
             return 0;
         }
         case 19:
-            v1->func_ov003_020f62b8();
+            v1->StoreSkillPoseCommand();
             return 0;
         case 20: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f6304(p1, p2);
+            v1->StoreSkillStartCommand(p1, p2);
             return 0;
         }
         case 21: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f6498(p1, p2);
+            v1->StoreSkillStartFacingCommand(p1, p2);
             return 0;
         }
         case 22:
-            v1->func_ov003_020f6528();
+            v1->StoreSkillUseCommand();
             return 0;
         case 43: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f6594(p1, p2);
+            v1->StoreSkillAtCommand(p1, p2);
             return 0;
         }
         case 23: {
             s32 p1 = a0->mUnk_08;
             u16 p2 = a0->mUnk_0c;
             s32 p3 = a0->mUnk_10;
-            v1->func_ov003_020f660c(p1, p2, p3);
+            v1->StoreSkillAngleMoveCommand(p1, p2, p3);
             return 0;
         }
         case 49: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f6708(p1, p2);
+            v1->StoreSkillOffsetMoveCommand(p1, p2);
             return 0;
         }
         case 46: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f67e4(p1, p2, 0);
+            v1->StoreSkillNowCommand(p1, p2, 0);
             break;
         }
         case 47: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f67e4(p1, p2, 1);
+            v1->StoreSkillNowCommand(p1, p2, 1);
             break;
         }
         case 24: {
             s32 p1 = a0->mUnk_08;
-            v1->func_ov003_020f6874(p1);
+            v1->StoreSpecialActionCommand(p1);
             break;
         }
         case 53: {
             s32 p1 = a0->mUnk_08;
-            v1->func_ov003_020f690c(p1);
+            v1->StoreDataChangeCommand(p1);
             break;
         }
         case 54: {
             s32 p1 = a0->mUnk_08;
-            v1->func_ov003_020f6950(p1);
+            v1->StoreBgChangeCommand(p1);
             break;
         }
         case 50: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->func_ov003_020f6b94(p1, p2);
+            v1->StartHeightChange(p1, p2);
             break;
         }
         case 25:
@@ -226,19 +226,19 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
         case 30:
             return v1->mFacingAngle;
         case 31:
-            return v1->mUnk_1ea;
+            return v1->mPoints;
         case 32: {
-            s32 v9 = v1->mUnk_1ea;
+            s32 v9 = v1->mPoints;
             return v9 * 100 / v1->GetMaxPoints();
         }
         case 33:
-            return v1->mUnk_1e8;
+            return v1->mGuardState;
         case 34:
-            return v1->mUnk_213;
+            return v1->mStatus;
         case 35:
-            return v1->mUnk_21b;
+            return v1->mSpecialKind;
         case 42:
-            return v1->mUnk_248->mUnk_04;
+            return v1->mCaptureParam->mSpeed;
         case 36:
             return v1->mUnk_1e0;
         case 48: {
@@ -259,10 +259,10 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             s32 v6 = a0->mUnk_14;
             s32 v7 = a0->mUnk_18;
             s32 v8 = a0->mUnk_1c;
-            if (v1->mUnk_2c38 != 0) {
-                v1->mUnk_2c38->func_ov003_020f7efc(v3, v4, 1);
-                v1->mUnk_2c38->mUnk_0c[v3] = v5;
-                UnkStruct_020edb9cD *v12 = &v1->mUnk_250[v3];
+            if (v1->mSkillSet != 0) {
+                v1->mSkillSet->func_ov003_020f7efc(v3, v4, 1);
+                v1->mSkillSet->mUnk_0c[v3] = v5;
+                UnkStruct_020edb9cD *v12 = &v1->mSkillSlots[v3];
                 v12->mUnk_04 = (u8) v6;
                 v12->mUnk_06 = (u8) v7;
                 v12->mUnk_08 = v8;
@@ -272,7 +272,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
         case 45: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->mUnk_1ec[p1] = p2;
+            v1->mGuardThresholds[p1] = p2;
             break;
         }
         case 51: {
@@ -288,7 +288,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             break;
         }
         case 40:
-            return gCapturePokemonManage->func_ov003_020f3c0c();
+            return gCapturePokemonManage->CountPokemonLeft();
         case 55: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;

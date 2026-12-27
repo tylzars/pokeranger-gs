@@ -324,7 +324,7 @@ void CCaptureUpperNormalScreen::CollectPokemonRows() {
     iterator.Init(self->mPokemonManage);
     for (pokemon = CCapturePokemonManage::Next(&iterator); pokemon != NULL;
          pokemon = CCapturePokemonManage::Next(&iterator)) {
-        u16 pokemonId = pokemon->mUnk_1e6;
+        u16 pokemonId = pokemon->mPokemonId;
         isFound = FALSE;
         for (row = 0; row < 4; row++) {
             if (pokemonId == self->mPokemonIds[row]) {
@@ -338,7 +338,7 @@ void CCaptureUpperNormalScreen::CollectPokemonRows() {
                 if (self->mPokemonIds[emptyRow] == 0xffff) {
                     self->mPokemonIds[emptyRow] = pokemonId;
                     self->mPokemonCounts[emptyRow]++;
-                    self->mAssistRateIndexes[emptyRow] = pokemon->mUnk_24c->mAssistRateIndex;
+                    self->mAssistRateIndexes[emptyRow] = pokemon->mPokeParam->mAssistRateIndex;
                     break;
                 }
             }
@@ -502,7 +502,7 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
     iterator.Init(mPokemonManage);
     for (pokemon = CCapturePokemonManage::Next(&iterator); pokemon != NULL;
          pokemon = CCapturePokemonManage::Next(&iterator)) {
-        value = pokemon->mUnk_1e6;
+        value = pokemon->mPokemonId;
         for (s32 i = 0; i < 4; i++) {
             if (value == mPokemonIds[i]) {
                 mPokemonCounts[i]++;

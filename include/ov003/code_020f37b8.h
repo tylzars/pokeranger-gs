@@ -4,12 +4,12 @@
 #include "main/code_02012314.h"
 #include "ov003/code_020edb9c.h"
 
-class UnkStruct_ov003_020ee51c;
+class CaptureDamageNumber;
 
 class CCapturePokemon;
 class IDrawableListener;
 
-struct Unkov003_020f3968Z;
+struct CapturePokemonSpawnEntry;
 
 typedef s32 (*FN)(...);
 

@@ -455,11 +455,11 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     a->InitBoxes(1);
     a->InitBox(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
     b = gCapturePokemonManage;
-    c = gPokeParamTable.GetEntry((b->GetActor(0))->mUnk_1e6)->mBrowserNumber;
+    c = gPokeParamTable.GetEntry((b->GetActor(0))->mPokemonId)->mBrowserNumber;
     g = &gMessageFiles;
     h = &gCaptureData.mSetup;
     d = g->GetMessage(0x1000000, h->mMessageIndex);
-    if (b->func_ov003_020f3c0c() > 1) {
+    if (b->CountPokemonLeft() > 1) {
         if (h->mMessageIndex == 1) {
             d = g->GetMessage(0x1000000, 0x12);
         }
@@ -468,19 +468,19 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
         }
     }
     e = g->GetMessage(0x100010c, c);
-    if (b->func_ov003_020f3c0c() > 1) {
+    if (b->CountPokemonLeft() > 1) {
         e = g->GetMessage(0x100010c, 0x1f0);
     }
     switch (gSaveData.GetLanguage()) {
         case 1:
-            if (b->func_ov003_020f3c0c() > 1) {
+            if (b->CountPokemonLeft() > 1) {
                 OS_SPrintf(f, "%s%s%s%s%s", d, " ", e, " ", g->GetMessage(0x1000000, 0x10));
             } else {
                 OS_SPrintf(f, "%s%s%s%s%s", d, " ", e, " ", g->GetMessage(0x1000000, 0xf));
             }
             break;
         case 2:
-            if (b->func_ov003_020f3c0c() > 1) {
+            if (b->CountPokemonLeft() > 1) {
                 OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->GetMessage(0x1000000, 0x10));
             } else {
                 const char *k = g->GetMessage(0x1000000, 0xf);
@@ -493,21 +493,21 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
             }
             break;
         case 3:
-            if (b->func_ov003_020f3c0c() > 1) {
+            if (b->CountPokemonLeft() > 1) {
                 OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->GetMessage(0x1000000, 0x10));
             } else {
                 OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->GetMessage(0x1000000, 0xf));
             }
             break;
         case 4:
-            if (b->func_ov003_020f3c0c() > 1) {
+            if (b->CountPokemonLeft() > 1) {
                 OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0x10), " ", e, " ", d);
             } else {
                 OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0xf), " ", e, " ", d);
             }
             break;
         case 5:
-            if (b->func_ov003_020f3c0c() > 1) {
+            if (b->CountPokemonLeft() > 1) {
                 OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0x10), " ", e, " ", d);
             } else if (h->mMessageIndex == 10 || h->mMessageIndex == 11) {
                 OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0xf), " ", e, ", ", d);
@@ -569,24 +569,24 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
     func_ov003_020f9fd4_inline(3)->mUsesFixedSortKey = 1;
     func_ov003_020f9fd4_inline(3)->mFixedSortKey = 0x200;
     c = gCapturePokemonManage;
-    d = c->func_ov003_020f3c0c();
+    d = c->CountPokemonLeft();
     s32 i = 0;
     if (d > 0) {
         for (; i < d; i++) {
             CCapturePokemon *e = c->GetActor(i);
-            Unkov003_020f26f4B *f = e->mUnk_248;
-            PokeParam *g = e->mUnk_24c;
+            CapturePokemonParam *f = e->mCaptureParam;
+            PokeParam *g = e->mPokeParam;
             CActor *k;
             s32 h;
 
-            b2 = gCaptureActorDataManage.FindData(f->mUnk_0c + 0x6b7, 1, e->mUnk_230);
+            b2 = gCaptureActorDataManage.FindData(f->mActorNumber + 0x6b7, 1, e->mLoadFlags);
             func_ov003_020f9fd4_inline(i + 4)->SetData(b2, 0);
             func_ov003_020f9fd4_inline(i + 4)->SetAnim(1, 1);
             func_ov003_020f9fd4_inline(i + 4)->SetPositionXY((0xd0 - i * 24) << 12, (0x54 - i) << 12);
-            h = f->mUnk_4a << 12;
+            h = f->mBaseHeight << 12;
             func_ov003_020f9fd4_inline(i + 4)->mHeightMotion.mBaseHeight = h;
             func_ov003_020f9fd4_inline(i + 4)->Enable();
-            if (e->mUnk_1e6 == 0x68) {
+            if (e->mPokemonId == 0x68) {
                 func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(i + 4), 0x2000);
             }
             b2 = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);

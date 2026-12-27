@@ -251,7 +251,7 @@ BOOL CapturePichuSupportControl::ShouldStart() {
     } else {
         mRollTimer = gPichuSupportSettings.mRollSettings->mUnk_04;
         weight = mRollWeight;
-        if (gCapturePokemonManage->func_ov003_020f3bb0() != 0) {
+        if (gCapturePokemonManage->IsAnyGuarding() != FALSE) {
             weight <<= 1;
         }
         range = mRollRange;

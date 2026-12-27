@@ -40,7 +40,7 @@
 #include "main/code_02010668.h"
 
 static inline CCaptureActor *CheckSkillHits_inline(s32 a0, s32 a1) {
-    return ((CCapturePokemonManage *) a0)->func_ov003_020f3408(a1);
+    return ((CCapturePokemonManage *) a0)->FindPokemon(a1);
 }
 
 BOOL CapturePartyAssist::CheckSkillHits() {
@@ -69,7 +69,7 @@ BOOL CapturePartyAssist::CheckSkillHits() {
             }
             if (effect->mMotionKind != EFFECT_MOTION_RAY) {
                 Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &effect->mHitX;
-                hitMask = pokemonManage->func_ov003_020f3c80(&pos);
+                hitMask = pokemonManage->GetCircleHitBits(&pos);
                 if (hitMask == 0) {
                     continue;
                 }
@@ -116,7 +116,7 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                 struct Vec2 hitPositions[8];
 
                 segment = *(struct HitSegment *) &effect->mRayStart;
-                hitMask = pokemonManage->func_ov003_020f3d04(hitPositions, &segment, effect->GetMainHitRadius());
+                hitMask = pokemonManage->GetSegmentHitBits(hitPositions, &segment, effect->GetMainHitRadius());
                 if (hitMask == 0) {
                     continue;
                 }
@@ -211,7 +211,7 @@ BOOL CapturePartyAssist::CheckHitsTaken() {
     for (pokemon = CCapturePokemonManage::Next(&iterator); pokemon; pokemon = CCapturePokemonManage::Next(&iterator)) {
         slot = 0;
         do {
-            skillSet = pokemon->mUnk_2c38;
+            skillSet = pokemon->mSkillSet;
             if (!skillSet) {
                 skill = NULL;
             } else {
