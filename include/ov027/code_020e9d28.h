@@ -8,4 +8,4 @@ struct Vec3;
 
 void MissionDownloadCallback(s32 requestType, s32 error, s32 returnCode);
 void MissionDownloadEndCallback(void);
-s32 IsDownloadRequestDone(void);
+BOOL IsDownloadRequestDone(void);

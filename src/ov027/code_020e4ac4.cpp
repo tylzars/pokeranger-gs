@@ -19,82 +19,82 @@
 #include "ov027/code_020e6460.h"
 #include "ov027/code_020e7060.h"
 
-void CircularDeque::func_ov027_020e4ac4(struct CircularDequeIterator a1, struct DequeMoveIterator a2,
-                                        struct DequeMoveIterator a3, struct DequeTag a4) {
-    u32 v1 = Insert_inline2(a2, a3);
+void CircularDeque::InsertTwin(struct CircularDequeIterator position, struct DequeMoveIterator first,
+                               struct DequeMoveIterator last, struct DequeTag tag) {
+    u32 count = Insert_inline2(first, last);
 
-    if (v1 == 0) {
+    if (count == 0) {
         return;
     }
-    u32 v2 = Insert_inline3(a1.mPtr, mBuffer + mHead, mSlotCount);
-    u32 v3 = func_ov027_020dec64_inline5();
-    if (v1 <= v3 && mCount <= v3 - v1) {
-        CircularDequeIterator v4(mBuffer + mHead, *this);
-        u32 v5 = mCount - v2;
-        if (v2 < v5) {
-            CircularDequeIterator v6 = v4;
-            v4.Advance(-v1);
-            mHead = v4.mPtr - mBuffer;
-            mCount += v1;
-            if (v2 != 0) {
-                v4 = MoveRange(v6, v6.Advance_inline4(v2), v4);
+    u32 offset = Insert_inline3(position.mPtr, mBuffer + mHead, mSlotCount);
+    u32 capacity = func_ov027_020dec64_inline5();
+    if (count <= capacity && mCount <= capacity - count) {
+        CircularDequeIterator end(mBuffer + mHead, *this);
+        u32 tailCount = mCount - offset;
+        if (offset < tailCount) {
+            CircularDequeIterator oldEnd = end;
+            end.Advance(-count);
+            mHead = end.mPtr - mBuffer;
+            mCount += count;
+            if (offset != 0) {
+                end = MoveRange(oldEnd, oldEnd.Advance_inline4(offset), end);
             }
         } else {
-            mCount += v1;
-            v4 = func_ov027_020dec64_inline4();
-            if (v5 != 0) {
-                v4 = MoveRangeBackward(v4.Advance_inline4(-(v1 + v5)), v4.Advance_inline4(-v1), v4);
+            mCount += count;
+            end = func_ov027_020dec64_inline4();
+            if (tailCount != 0) {
+                end = MoveRangeBackward(end.Advance_inline4(-(count + tailCount)), end.Advance_inline4(-count), end);
             }
-            v4.Advance(-v1);
+            end.Advance(-count);
         }
-        func_ov027_020e5064(a2, a3, v4);
+        CopyRangeTwin(first, last, end);
     } else {
-        CircularDequeBuffer v4(&mSlotCount);
-        u32 v5 = MeasureGrownCapacity(v1);
-        v4.AllocateBuffer(v5, DequeTag(DequeTag()));
-        s32 **v6 = v4.mBuffer + v2;
-        v4.mHead = v2;
-        for (; v1 != 0; --v1, ++v6, ++v4.mCount, a2.mBase.Advance_inline()) {
-            s32 *v7 = CopyRange_inline3(*a2.mBase.mPtr);
-            if (v6 != 0) {
-                *v6 = v7;
+        CircularDequeBuffer buffer(&mSlotCount);
+        u32 newCapacity = MeasureGrownCapacity(count);
+        buffer.AllocateBuffer(newCapacity, DequeTag(DequeTag()));
+        s32 **dest = buffer.mBuffer + offset;
+        buffer.mHead = offset;
+        for (; count != 0; --count, ++dest, ++buffer.mCount, first.mBase.Advance_inline()) {
+            s32 *value = CopyRange_inline3(*first.mBase.mPtr);
+            if (dest != NULL) {
+                *dest = value;
             }
         }
-        AppendRange_inline(&v4, a1, func_ov027_020dec64_inline4());
-        PrependRange_inline(&v4, func_ov027_020dec64_inline3(), a1);
+        AppendRange_inline(&buffer, position, func_ov027_020dec64_inline4());
+        PrependRange_inline(&buffer, func_ov027_020dec64_inline3(), position);
         Insert_inline4(this);
-        func_ov027_020dec64_inline14(v4);
-        v4.ReleaseTwin();
+        func_ov027_020dec64_inline14(buffer);
+        buffer.ReleaseTwin();
     }
 }
 
-struct CircularDequeIterator func_ov027_020e5064(struct DequeMoveIterator a1, struct DequeMoveIterator a2,
-                                                 struct CircularDequeIterator a3) {
-    if (a1.mBase.mPtr != a2.mBase.mPtr) {
-        s32 v1 = a2.mBase.DistanceFrom(a1.mBase);
+struct CircularDequeIterator CopyRangeTwin(struct DequeMoveIterator first, struct DequeMoveIterator last,
+                                           struct CircularDequeIterator dest) {
+    if (first.mBase.mPtr != last.mBase.mPtr) {
+        s32 remaining = last.mBase.DistanceFrom(first.mBase);
         while (TRUE) {
-            s32 v2 = MoveRange_inline(v1, a3.mBufferEnd - a3.mPtr);
-            DequeMoveIterator v3 = a1.DistanceFrom_inline2(v2);
-            CopyRange_inline(a1, v3, a3.mPtr);
-            v1 -= v2;
-            a3.Advance_inline2(v2);
-            if (v1 == 0) {
+            s32 chunk = MoveRange_inline(remaining, dest.mBufferEnd - dest.mPtr);
+            DequeMoveIterator next = first.DistanceFrom_inline2(chunk);
+            CopyRange_inline(first, next, dest.mPtr);
+            remaining -= chunk;
+            dest.Advance_inline2(chunk);
+            if (remaining == 0) {
                 break;
             }
-            a1 = v3;
+            first = next;
         }
     }
-    return a3;
+    return dest;
 }
 
-struct Deque *Deque::func_ov027_020e5234() {
+struct Deque *Deque::ReleaseOtherTwin() {
     PopFront_inline2(DequeTag());
     if (mBlocks.mCount != 0) {
-        CircularDequeIterator v1 = mBlocks.func_ov027_020dec64_inline4();
-        CircularDequeIterator v2 = mBlocks.func_ov027_020dec64_inline3();
-        for (; v2.mPtr != v1.mPtr; v2.Advance_inline()) {
-            if (*v2.mPtr != 0) {
-                operator delete(*v2.mPtr);
+        CircularDequeIterator end = mBlocks.func_ov027_020dec64_inline4();
+        CircularDequeIterator block = mBlocks.func_ov027_020dec64_inline3();
+        for (; block.mPtr != end.mPtr; block.Advance_inline()) {
+            if (*block.mPtr != NULL) {
+                operator delete(*block.mPtr);
             }
         }
     }
@@ -102,10 +102,10 @@ struct Deque *Deque::func_ov027_020e5234() {
     return this;
 }
 
-struct CommandDequeRef Deque::func_ov027_020e52d0(u32 a1) {
-    a1 += mStart;
-    CircularDequeIterator v1 = mBlocks.func_ov027_020dec64_inline3().Advance_inline5(a1 / 0x33);
-    CircularDequeIterator v2 = v1;
-    RangerNetCommand *v3 = mBlocks.mCount == 0 ? 0 : (RangerNetCommand *) *v2.mPtr;
-    return CommandDequeRef(v2, v3 + a1 % 0x33);
+struct CommandDequeRef Deque::GetCommandRef(u32 index) {
+    index += mStart;
+    CircularDequeIterator found = mBlocks.func_ov027_020dec64_inline3().Advance_inline5(index / 0x33);
+    CircularDequeIterator block = found;
+    RangerNetCommand *data = mBlocks.mCount == 0 ? NULL : (RangerNetCommand *) *block.mPtr;
+    return CommandDequeRef(block, data + index % 0x33);
 }

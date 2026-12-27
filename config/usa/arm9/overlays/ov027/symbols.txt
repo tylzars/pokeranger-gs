@@ -622,111 +622,111 @@ _ZN15RangerNetButton4HideEv kind:function(arm,size=0x64) addr:0x020e4040
 _ZN15RangerNetButton12QueueCommandEii8UnkS32x3 kind:function(arm,size=0x5c) addr:0x020e40a4
 _ZN15RangerNetButton10RunCommandEv kind:function(arm,size=0xd4) addr:0x020e4100
 _ZN15RangerNetButton9MoveLabelEii kind:function(arm,size=0x4c) addr:0x020e41d4
-_ZN15RangerNetButton19func_ov027_020e4220Eii kind:function(arm,size=0xa0) addr:0x020e4220
-_ZN15RangerNetButton19func_ov027_020e42c0Ei kind:function(arm,size=0x90) addr:0x020e42c0
-_ZN15RangerNetButton19func_ov027_020e4350Ei kind:function(arm,size=0xb8) addr:0x020e4350
-_ZN5Deque19func_ov027_020e4408ERK16RangerNetCommand18Unkov027_020e40a4E kind:function(arm,size=0xa0) addr:0x020e4408
-_ZN5Deque19func_ov027_020e44a8Ej kind:function(arm,size=0x4dc) addr:0x020e44a8
-_ZN5Deque19func_ov027_020e4984Ei18Unkov027_020e3a00E kind:function(arm,size=0xa4) addr:0x020e4984
-_ZN5Deque19func_ov027_020e4a28Ev kind:function(arm,size=0x9c) addr:0x020e4a28
-_ZN13CircularDeque19func_ov027_020e4ac4E21CircularDequeIterator17DequeMoveIteratorS1_8DequeTag kind:function(arm,size=0x5a0) addr:0x020e4ac4
-_Z19func_ov027_020e506417DequeMoveIteratorS_21CircularDequeIterator kind:function(arm,size=0x1d0) addr:0x020e5064
-_ZN5Deque19func_ov027_020e5234Ev kind:function(arm,size=0x9c) addr:0x020e5234
-_ZN5Deque19func_ov027_020e52d0Ej kind:function(arm,size=0xac) addr:0x020e52d0
+_ZN15RangerNetButton10MoveButtonEii kind:function(arm,size=0xa0) addr:0x020e4220
+_ZN15RangerNetButton8SetLabelEi kind:function(arm,size=0x90) addr:0x020e42c0
+_ZN15RangerNetButton9SetMarkerEi kind:function(arm,size=0xb8) addr:0x020e4350
+_ZN5Deque15PushBackCommandERK16RangerNetCommand18Unkov027_020e40a4E kind:function(arm,size=0xa0) addr:0x020e4408
+_ZN5Deque19ReserveBackCommandsEj kind:function(arm,size=0x4dc) addr:0x020e44a8
+_ZN5Deque16PopFrontCommandsEi18Unkov027_020e3a00E kind:function(arm,size=0xa4) addr:0x020e4984
+_ZN5Deque11ReleaseTwinEv kind:function(arm,size=0x9c) addr:0x020e4a28
+_ZN13CircularDeque10InsertTwinE21CircularDequeIterator17DequeMoveIteratorS1_8DequeTag kind:function(arm,size=0x5a0) addr:0x020e4ac4
+_Z13CopyRangeTwin17DequeMoveIteratorS_21CircularDequeIterator kind:function(arm,size=0x1d0) addr:0x020e5064
+_ZN5Deque16ReleaseOtherTwinEv kind:function(arm,size=0x9c) addr:0x020e5234
+_ZN5Deque13GetCommandRefEj kind:function(arm,size=0xac) addr:0x020e52d0
 _ZN20RangerNetButtonGroupC1Ev kind:function(arm,size=0x4c) addr:0x020e537c
 _ZN20RangerNetButtonGroupD1Ev kind:function(arm,size=0x28) addr:0x020e53c8
-_ZN20RangerNetButtonGroup19func_ov027_020e53f0EP15CRangerNetSceneP11MenuManagerP12MessageFiles kind:function(arm,size=0x40) addr:0x020e53f0
-_ZN20RangerNetButtonGroup19func_ov027_020e5430Ev kind:function(arm,size=0x6c) addr:0x020e5430
-_ZN20RangerNetButtonGroup19func_ov027_020e549cEi kind:function(arm,size=0x80) addr:0x020e549c
-_ZN20RangerNetButtonGroup19func_ov027_020e551cEv kind:function(arm,size=0x48) addr:0x020e551c
-_ZN20RangerNetButtonGroup19func_ov027_020e5564Ei kind:function(arm,size=0x64) addr:0x020e5564
-_ZN20RangerNetButtonGroup19func_ov027_020e55c8Ev kind:function(arm,size=0x1c) addr:0x020e55c8
-_ZN20RangerNetButtonGroup19func_ov027_020e55e4Ev kind:function(arm,size=0x84) addr:0x020e55e4
-_ZN20RangerNetButtonGroup19func_ov027_020e5668Ev kind:function(arm,size=0x84) addr:0x020e5668
-_ZN20RangerNetButtonGroup19func_ov027_020e56ecEv kind:function(arm,size=0x38) addr:0x020e56ec
-_ZN20RangerNetButtonGroup19func_ov027_020e5724Ei kind:function(arm,size=0x4c) addr:0x020e5724
-_ZN20RangerNetButtonGroup19func_ov027_020e5770Ev kind:function(arm,size=0x34) addr:0x020e5770
-_ZN20RangerNetButtonGroup19func_ov027_020e57a4Ev kind:function(arm,size=0x34) addr:0x020e57a4
-_ZN20RangerNetButtonGroup19func_ov027_020e57d8Ei kind:function(arm,size=0x4c) addr:0x020e57d8
-_ZN20RangerNetButtonGroup19func_ov027_020e5824Ei kind:function(arm,size=0x4c) addr:0x020e5824
-_ZN20RangerNetButtonGroup19func_ov027_020e5870Ev kind:function(arm,size=0x1cc) addr:0x020e5870
-_ZN20RangerNetButtonGroup19func_ov027_020e5a3cEv kind:function(arm,size=0x118) addr:0x020e5a3c
-_ZN20RangerNetButtonGroup19func_ov027_020e5b54Ev kind:function(arm,size=0x120) addr:0x020e5b54
-_ZN20RangerNetButtonGroup19func_ov027_020e5c74Ev kind:function(arm,size=0x23c) addr:0x020e5c74
-_ZN20RangerNetButtonGroup19func_ov027_020e5eb0Ev kind:function(arm,size=0xd0) addr:0x020e5eb0
-_ZN20RangerNetButtonGroup19func_ov027_020e5f80EPiii kind:function(arm,size=0x1c4) addr:0x020e5f80
-_ZN20RangerNetButtonGroup19func_ov027_020e6144Ei kind:function(arm,size=0xf4) addr:0x020e6144
-_ZN20RangerNetButtonGroup19func_ov027_020e6238Eii kind:function(arm,size=0xc0) addr:0x020e6238
-_ZN20RangerNetButtonGroup19func_ov027_020e62f8Ei kind:function(arm,size=0xa8) addr:0x020e62f8
-_ZN20RangerNetButtonGroup19func_ov027_020e63a0Ev kind:function(arm,size=0xc0) addr:0x020e63a0
-_ZN20RangerNetButtonGroup19func_ov027_020e6460Eii kind:function(arm,size=0xf4) addr:0x020e6460
-_ZN20RangerNetButtonGroup19func_ov027_020e6554Ev kind:function(arm,size=0xa8) addr:0x020e6554
-_ZN20RangerNetButtonGroup19func_ov027_020e65fcEi kind:function(arm,size=0xa0) addr:0x020e65fc
-_ZN20RangerNetButtonGroup19func_ov027_020e669cEi kind:function(arm,size=0xc8) addr:0x020e669c
-_ZN20RangerNetButtonGroup19func_ov027_020e6764Ev kind:function(arm,size=0xfc) addr:0x020e6764
-_ZN20RangerNetButtonGroup19func_ov027_020e6860Ev kind:function(arm,size=0x188) addr:0x020e6860
-_ZN20RangerNetButtonGroup19func_ov027_020e69e8Ev kind:function(arm,size=0x228) addr:0x020e69e8
-_ZN20RangerNetButtonGroup19func_ov027_020e6c10Ev kind:function(arm,size=0xe8) addr:0x020e6c10
-_ZN20RangerNetButtonGroup19func_ov027_020e6cf8EPii kind:function(arm,size=0x178) addr:0x020e6cf8
-_ZN20RangerNetButtonGroup19func_ov027_020e6e70Ev kind:function(arm,size=0x1f0) addr:0x020e6e70
-_ZN20RangerNetButtonGroup19func_ov027_020e7060Eii kind:function(arm,size=0x140) addr:0x020e7060
-_ZN20RangerNetButtonGroup19func_ov027_020e71a0EiPi kind:function(arm,size=0x154) addr:0x020e71a0
-_ZN20RangerNetButtonGroup19func_ov027_020e72f4Ev kind:function(arm,size=0x1c0) addr:0x020e72f4
-_ZN20RangerNetButtonGroup19func_ov027_020e74b4Ev kind:function(arm,size=0x25c) addr:0x020e74b4
-_ZN20RangerNetButtonGroup19func_ov027_020e7710Ei kind:function(arm,size=0x174) addr:0x020e7710
-_ZN20RangerNetButtonGroup19func_ov027_020e7884Ei kind:function(arm,size=0x14c) addr:0x020e7884
-_ZN20RangerNetButtonGroup19func_ov027_020e79d0Ev kind:function(arm,size=0xfc) addr:0x020e79d0
-_ZN20RangerNetButtonGroup19func_ov027_020e7accEPii kind:function(arm,size=0x184) addr:0x020e7acc
-_ZN20RangerNetButtonGroup19func_ov027_020e7c50Ev kind:function(arm,size=0x258) addr:0x020e7c50
-_ZN20RangerNetButtonGroup19func_ov027_020e7ea8Eii kind:function(arm,size=0x138) addr:0x020e7ea8
-_ZN20RangerNetButtonGroup19func_ov027_020e7fe0EiPi kind:function(arm,size=0x14c) addr:0x020e7fe0
-_ZN20RangerNetButtonGroup19func_ov027_020e812cEv kind:function(arm,size=0x114) addr:0x020e812c
-_ZN20RangerNetButtonGroup19func_ov027_020e8240Ev kind:function(arm,size=0x28) addr:0x020e8240
+_ZN20RangerNetButtonGroup4InitEP15CRangerNetSceneP11MenuManagerP12MessageFiles kind:function(arm,size=0x40) addr:0x020e53f0
+_ZN20RangerNetButtonGroup6UpdateEv kind:function(arm,size=0x6c) addr:0x020e5430
+_ZN20RangerNetButtonGroup15OnButtonPressedEi kind:function(arm,size=0x80) addr:0x020e549c
+_ZN20RangerNetButtonGroup18GetBottomRowButtonEv kind:function(arm,size=0x48) addr:0x020e551c
+_ZN20RangerNetButtonGroup14SelectByActionEi kind:function(arm,size=0x64) addr:0x020e5564
+_ZN20RangerNetButtonGroup19GetSelectedButtonIdEv kind:function(arm,size=0x1c) addr:0x020e55c8
+_ZN20RangerNetButtonGroup8SelectUpEv kind:function(arm,size=0x84) addr:0x020e55e4
+_ZN20RangerNetButtonGroup10SelectDownEv kind:function(arm,size=0x84) addr:0x020e5668
+_ZN20RangerNetButtonGroup17GetSelectedButtonEv kind:function(arm,size=0x38) addr:0x020e56ec
+_ZN20RangerNetButtonGroup17GetNormalButtonAtEi kind:function(arm,size=0x4c) addr:0x020e5724
+_ZN20RangerNetButtonGroup18GetTopNormalButtonEv kind:function(arm,size=0x34) addr:0x020e5770
+_ZN20RangerNetButtonGroup21GetBottomNormalButtonEv kind:function(arm,size=0x34) addr:0x020e57a4
+_ZN20RangerNetButtonGroup17GetButtonByActionEi kind:function(arm,size=0x4c) addr:0x020e57d8
+_ZN20RangerNetButtonGroup13GetButtonByIdEi kind:function(arm,size=0x4c) addr:0x020e5824
+_ZN20RangerNetButtonGroup11ShowTopMenuEv kind:function(arm,size=0x1cc) addr:0x020e5870
+_ZN20RangerNetButtonGroup23LeaveTopMenuForDownloadEv kind:function(arm,size=0x118) addr:0x020e5a3c
+_ZN20RangerNetButtonGroup16ShowDownloadMenuEv kind:function(arm,size=0x120) addr:0x020e5b54
+_ZN20RangerNetButtonGroup27ReturnToTopMenuFromDownloadEv kind:function(arm,size=0x23c) addr:0x020e5c74
+_ZN20RangerNetButtonGroup28LeaveDownloadMenuForMissionsEv kind:function(arm,size=0xd0) addr:0x020e5eb0
+_ZN20RangerNetButtonGroup15ShowMissionPageEPiii kind:function(arm,size=0x1c4) addr:0x020e5f80
+_ZN20RangerNetButtonGroup11PickMissionEi kind:function(arm,size=0xf4) addr:0x020e6144
+_ZN20RangerNetButtonGroup15HideMissionPageEii kind:function(arm,size=0xc0) addr:0x020e6238
+_ZN20RangerNetButtonGroup22SetDownloadMenuContentEi kind:function(arm,size=0xa8) addr:0x020e62f8
+_ZN20RangerNetButtonGroup29LeaveDownloadMenuForBroadcastEv kind:function(arm,size=0xc0) addr:0x020e63a0
+_ZN20RangerNetButtonGroup20ShowBroadcastMissionEii kind:function(arm,size=0xf4) addr:0x020e6460
+_ZN20RangerNetButtonGroup20PickBroadcastMissionEv kind:function(arm,size=0xa8) addr:0x020e6554
+_ZN20RangerNetButtonGroup20HideBroadcastMissionEi kind:function(arm,size=0xa0) addr:0x020e65fc
+_ZN20RangerNetButtonGroup30SetDownloadMenuContentUnmarkedEi kind:function(arm,size=0xc8) addr:0x020e669c
+_ZN20RangerNetButtonGroup20LeaveTopMenuForSlotsEv kind:function(arm,size=0xfc) addr:0x020e6764
+_ZN20RangerNetButtonGroup12ShowSlotMenuEv kind:function(arm,size=0x188) addr:0x020e6860
+_ZN20RangerNetButtonGroup24ReturnToTopMenuFromSlotsEv kind:function(arm,size=0x228) addr:0x020e69e8
+_ZN20RangerNetButtonGroup27LeaveSlotMenuForListedSlotsEv kind:function(arm,size=0xe8) addr:0x020e6c10
+_ZN20RangerNetButtonGroup18ShowListedSlotPageEPii kind:function(arm,size=0x178) addr:0x020e6cf8
+_ZN20RangerNetButtonGroup26ReturnToSlotMenuFromListedEv kind:function(arm,size=0x1f0) addr:0x020e6e70
+_ZN20RangerNetButtonGroup18HideListedSlotPageEii kind:function(arm,size=0x140) addr:0x020e7060
+_ZN20RangerNetButtonGroup22ReturnToListedSlotPageEiPi kind:function(arm,size=0x154) addr:0x020e71a0
+_ZN20RangerNetButtonGroup20ShowUnlistedSlotPageEv kind:function(arm,size=0x1c0) addr:0x020e72f4
+_ZN20RangerNetButtonGroup28ReturnToSlotMenuFromUnlistedEv kind:function(arm,size=0x25c) addr:0x020e74b4
+_ZN20RangerNetButtonGroup16PickUnlistedSlotEi kind:function(arm,size=0x174) addr:0x020e7710
+_ZN20RangerNetButtonGroup24ReturnToUnlistedSlotPageEi kind:function(arm,size=0x14c) addr:0x020e7884
+_ZN20RangerNetButtonGroup22LeaveTopMenuForResultsEv kind:function(arm,size=0xfc) addr:0x020e79d0
+_ZN20RangerNetButtonGroup14ShowResultPageEPii kind:function(arm,size=0x184) addr:0x020e7acc
+_ZN20RangerNetButtonGroup26ReturnToTopMenuFromResultsEv kind:function(arm,size=0x258) addr:0x020e7c50
+_ZN20RangerNetButtonGroup14HideResultPageEii kind:function(arm,size=0x138) addr:0x020e7ea8
+_ZN20RangerNetButtonGroup18ReturnToResultPageEiPi kind:function(arm,size=0x14c) addr:0x020e7fe0
+_ZN20RangerNetButtonGroup23LeaveTopMenuForMainLoopEv kind:function(arm,size=0x114) addr:0x020e812c
+_ZN20RangerNetButtonGroup4HideEv kind:function(arm,size=0x28) addr:0x020e8240
 _ZN22RangerNetConfirmButtonC1Ev kind:function(arm,size=0x28) addr:0x020e8268
 _ZN22RangerNetConfirmButtonD1Ev kind:function(arm,size=0x4) addr:0x020e8290
-_ZN22RangerNetConfirmButton19func_ov027_020e8294EP15CRangerNetSceneP11MenuManagerP12MessageFiles kind:function(arm,size=0x34) addr:0x020e8294
-_ZN22RangerNetConfirmButton19func_ov027_020e82c8Eiii kind:function(arm,size=0xd4) addr:0x020e82c8
-_ZN22RangerNetConfirmButton19func_ov027_020e839cEv kind:function(arm,size=0x64) addr:0x020e839c
-_ZN22RangerNetConfirmButton19func_ov027_020e8400Ev kind:function(arm,size=0x14) addr:0x020e8400
-_ZN22RangerNetConfirmButton19func_ov027_020e8414Ei kind:function(arm,size=0x78) addr:0x020e8414
-_ZN22RangerNetConfirmButton19func_ov027_020e848cEv kind:function(arm,size=0x54) addr:0x020e848c
+_ZN22RangerNetConfirmButton4InitEP15CRangerNetSceneP11MenuManagerP12MessageFiles kind:function(arm,size=0x34) addr:0x020e8294
+_ZN22RangerNetConfirmButton4ShowEiii kind:function(arm,size=0xd4) addr:0x020e82c8
+_ZN22RangerNetConfirmButton4HideEv kind:function(arm,size=0x64) addr:0x020e839c
+_ZN22RangerNetConfirmButton7IsShownEv kind:function(arm,size=0x14) addr:0x020e8400
+_ZN22RangerNetConfirmButton15OnButtonPressedEi kind:function(arm,size=0x78) addr:0x020e8414
+_ZN22RangerNetConfirmButton6UpdateEv kind:function(arm,size=0x54) addr:0x020e848c
 _ZN18RangerNetInfoPanelC1Ev kind:function(arm,size=0x14) addr:0x020e84e0
 _ZN18RangerNetInfoPanelD1Ev kind:function(arm,size=0x4) addr:0x020e84f4
-_ZN18RangerNetInfoPanel19func_ov027_020e84f8EP11MenuManagerP12MessageFiles kind:function(arm,size=0x90) addr:0x020e84f8
-_ZN18RangerNetInfoPanel19func_ov027_020e8588Ev kind:function(arm,size=0x10) addr:0x020e8588
-_ZN18RangerNetInfoPanel19func_ov027_020e8598Ei kind:function(arm,size=0x15c) addr:0x020e8598
-_ZN18RangerNetInfoPanel19func_ov027_020e86f4Ei kind:function(arm,size=0x84) addr:0x020e86f4
-_ZN18RangerNetInfoPanel19func_ov027_020e8778Ei kind:function(arm,size=0xcc) addr:0x020e8778
-_ZN18RangerNetInfoPanel19func_ov027_020e8844Ei kind:function(arm,size=0x114) addr:0x020e8844
-_ZN18RangerNetInfoPanel19func_ov027_020e8958Eiii kind:function(arm,size=0x94) addr:0x020e8958
-_ZN18RangerNetInfoPanel19func_ov027_020e89ecEiPc kind:function(arm,size=0x84) addr:0x020e89ec
-_ZN18RangerNetInfoPanel19func_ov027_020e8a70Ei kind:function(arm,size=0x118) addr:0x020e8a70
-_ZN18RangerNetInfoPanel19func_ov027_020e8b88Ev kind:function(arm,size=0xc8) addr:0x020e8b88
-_ZN18RangerNetInfoPanel19func_ov027_020e8c50Ei kind:function(arm,size=0xf8) addr:0x020e8c50
-_Z19func_ov027_020e8d48ii kind:function(arm,size=0x98) addr:0x020e8d48
-_ZN24UnkStruct_ov027_020e8de0C1EP15CRangerNetScene kind:function(arm,size=0x48) addr:0x020e8de0
-_ZN24UnkStruct_ov027_020e8de0D1Ev kind:function(arm,size=0x20) addr:0x020e8e28
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e8e48Ev kind:function(arm,size=0x498) addr:0x020e8e48
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e92e0Ev kind:function(arm,size=0x3c) addr:0x020e92e0
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e931cEv kind:function(arm,size=0x3c) addr:0x020e931c
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e9358Ev kind:function(arm,size=0xc) addr:0x020e9358
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e9364Ev kind:function(arm,size=0xc) addr:0x020e9364
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e9370Ev kind:function(arm,size=0x2c) addr:0x020e9370
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e939cEi kind:function(arm,size=0x8) addr:0x020e939c
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e93a4EPii kind:function(arm,size=0x68) addr:0x020e93a4
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e940cEv kind:function(arm,size=0x91c) addr:0x020e940c
+_ZN18RangerNetInfoPanel4InitEP11MenuManagerP12MessageFiles kind:function(arm,size=0x90) addr:0x020e84f8
+_ZN18RangerNetInfoPanel4HideEv kind:function(arm,size=0x10) addr:0x020e8588
+_ZN18RangerNetInfoPanel12ShowSlotInfoEi kind:function(arm,size=0x15c) addr:0x020e8598
+_ZN18RangerNetInfoPanel13ShowSendGuideEi kind:function(arm,size=0x84) addr:0x020e86f4
+_ZN18RangerNetInfoPanel15ShowSendingNoteEi kind:function(arm,size=0xcc) addr:0x020e8778
+_ZN18RangerNetInfoPanel19ShowSendConfirmNoteEi kind:function(arm,size=0x114) addr:0x020e8844
+_ZN18RangerNetInfoPanel10ShowPeerIdEiii kind:function(arm,size=0x94) addr:0x020e8958
+_ZN18RangerNetInfoPanel12ShowPeerNameEiPc kind:function(arm,size=0x84) addr:0x020e89ec
+_ZN18RangerNetInfoPanel15PrintPeerHeaderEi kind:function(arm,size=0x118) addr:0x020e8a70
+_ZN18RangerNetInfoPanel15PrintPlayerNameEv kind:function(arm,size=0xc8) addr:0x020e8b88
+_ZN18RangerNetInfoPanel9SetLayoutEi kind:function(arm,size=0xf8) addr:0x020e8c50
+_Z20GetErrorMessageIndexii kind:function(arm,size=0x98) addr:0x020e8d48
+_ZN15MissionDownloadC1EP15CRangerNetScene kind:function(arm,size=0x48) addr:0x020e8de0
+_ZN15MissionDownloadD1Ev kind:function(arm,size=0x20) addr:0x020e8e28
+_ZN15MissionDownload6UpdateEv kind:function(arm,size=0x498) addr:0x020e8e48
+_ZN15MissionDownload4InitEv kind:function(arm,size=0x3c) addr:0x020e92e0
+_ZN15MissionDownload5StartEv kind:function(arm,size=0x3c) addr:0x020e931c
+_ZN15MissionDownload13RequestCancelEv kind:function(arm,size=0xc) addr:0x020e9358
+_ZN15MissionDownload16SetInputTimedOutEv kind:function(arm,size=0xc) addr:0x020e9364
+_ZN15MissionDownload13CountMissionsEv kind:function(arm,size=0x2c) addr:0x020e9370
+_ZN15MissionDownload13SelectMissionEi kind:function(arm,size=0x8) addr:0x020e939c
+_ZN15MissionDownload18ListMissionsOnPageEPii kind:function(arm,size=0x68) addr:0x020e93a4
+_ZN15MissionDownload14UpdateDownloadEv kind:function(arm,size=0x91c) addr:0x020e940c
 _Z23MissionDownloadCallbackiii kind:function(arm,size=0x1c) addr:0x020e9d28
 _Z26MissionDownloadEndCallbackv kind:function(arm,size=0x14) addr:0x020e9d44
 _Z21IsDownloadRequestDonev kind:function(arm,size=0x10) addr:0x020e9d58
-_ZN24UnkStruct_ov027_020e8de010ClearAttrsEv kind:function(arm,size=0x28) addr:0x020e9d68
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e9d90Ev kind:function(arm,size=0xc) addr:0x020e9d90
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e9d9cEv kind:function(arm,size=0xc) addr:0x020e9d9c
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e9da8Ev kind:function(arm,size=0x8) addr:0x020e9da8
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e9db0Ev kind:function(arm,size=0x8) addr:0x020e9db0
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e9db8Ev kind:function(arm,size=0x8) addr:0x020e9db8
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e9dc0Ev kind:function(arm,size=0x4) addr:0x020e9dc0
-_ZN24UnkStruct_ov027_020e8de08HasErrorEv kind:function(arm,size=0x6c) addr:0x020e9dc4
-_ZN24UnkStruct_ov027_020e8de019func_ov027_020e9e30Ev kind:function(arm,size=0x50) addr:0x020e9e30
+_ZN15MissionDownload10ClearAttrsEv kind:function(arm,size=0x28) addr:0x020e9d68
+_ZN15MissionDownload5PauseEv kind:function(arm,size=0xc) addr:0x020e9d90
+_ZN15MissionDownload6ResumeEv kind:function(arm,size=0xc) addr:0x020e9d9c
+_ZN15MissionDownload13GetInetResultEv kind:function(arm,size=0x8) addr:0x020e9da8
+_ZN15MissionDownload12GetErrorCodeEv kind:function(arm,size=0x8) addr:0x020e9db0
+_ZN15MissionDownload15IsReverseLookupEv kind:function(arm,size=0x8) addr:0x020e9db8
+_ZN15MissionDownload18NopMissionDownloadEv kind:function(arm,size=0x4) addr:0x020e9dc0
+_ZN15MissionDownload8HasErrorEv kind:function(arm,size=0x6c) addr:0x020e9dc4
+_ZN15MissionDownload9ReadErrorEv kind:function(arm,size=0x50) addr:0x020e9e30
 gSystemCommands kind:data(any) addr:0x020e9e80
 gShareCommands kind:data(any) addr:0x020e9f7c
 gModeMaxEntries kind:data(any) addr:0x020e9f94
@@ -739,16 +739,16 @@ gRangerNetWindowCopyStarts kind:data(any) addr:0x020ea01c local
 gRangerNetWindowTextPositions kind:data(any) addr:0x020ea034 local
 gRangerNetWindowMessages kind:data(any) addr:0x020ea064 local
 gRangerNetButtonPositions kind:data(any) addr:0x020ea2ec
-data_ov027_020ea35c kind:data(any) addr:0x020ea35c
-data_ov027_020ea464 kind:data(any) addr:0x020ea464 local
-data_ov027_020ea474 kind:data(any) addr:0x020ea474
-data_ov027_020ea494 kind:data(any) addr:0x020ea494 local
-data_ov027_020ea4c4 kind:data(any) addr:0x020ea4c4 local
-data_ov027_020ea4f4 kind:data(any) addr:0x020ea4f4 local
-data_ov027_020ea524 kind:data(any) addr:0x020ea524
-data_ov027_020ea55c kind:data(any) addr:0x020ea55c
-data_ov027_020ea594 kind:data(any) addr:0x020ea594 local
-data_ov027_020ea5f8 kind:data(any) addr:0x020ea5f8
+gRangerNetButtonMessages kind:data(any) addr:0x020ea35c
+gRangerNetConfirmMessages kind:data(any) addr:0x020ea464 local
+gRangerNetSendingMessages kind:data(any) addr:0x020ea474
+gRangerNetSlotSubtitleMessages kind:data(any) addr:0x020ea494 local
+gRangerNetSlotTitleMessages kind:data(any) addr:0x020ea4c4 local
+gRangerNetSlotTextMessages kind:data(any) addr:0x020ea4f4 local
+gRangerNetSendGuideMessages kind:data(any) addr:0x020ea524
+gRangerNetSendConfirmMessages kind:data(any) addr:0x020ea55c
+gRangerNetSlotObjFileIds kind:data(any) addr:0x020ea594 local
+gRangerNetErrorCodeRanges kind:data(any) addr:0x020ea5f8
 @143 kind:data(byte[19]) addr:0x020ea860 local
 @142 kind:data(byte[19]) addr:0x020ea874 local
 @145 kind:data(byte[19]) addr:0x020ea888 local
@@ -790,14 +790,14 @@ _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
 @4226 kind:data(byte[2]) addr:0x020eabc8 local
 @4231 kind:data(byte[6]) addr:0x020eabcc local
 @4245 kind:data(any) addr:0x020eabd4 local
-data_ov027_020eabdc kind:data(any) addr:0x020eabdc
-_ZZ27func_ov027_020e44a8_inline2vEs kind:data(byte[26]) addr:0x020eabe0 weak
+gCommandDequeMaxSize kind:data(any) addr:0x020eabdc
+_ZZ27ReserveBackCommands_inline2vEs kind:data(byte[26]) addr:0x020eabe0 weak
 @6010 kind:data(byte[21]) addr:0x020eabfc local
 @8109 kind:data(byte[14]) addr:0x020eac14 local
 @8110 kind:data(byte[2]) addr:0x020eac24 local
 @8115 kind:data(byte[6]) addr:0x020eac28 local
 @8122 kind:data(any) addr:0x020eac30 local
-data_ov027_020eac38 kind:data(any) addr:0x020eac38
+gMissionDownloadResult kind:data(any) addr:0x020eac38
 @6672 kind:data(byte[5]) addr:0x020eac3c local
 @6673 kind:data(byte[17]) addr:0x020eac44 local
 @6674 kind:data(byte[25]) addr:0x020eac58 local
@@ -818,5 +818,5 @@ gWirelessLink kind:bss(size=0xec) addr:0x020eacdc
 _ZGVZ28MeasureGrownCapacity_inline2vE2v1 kind:bss addr:0x020eadc8 weak
 _ZGVZ18ReserveBack_inlinevE2v1 kind:bss addr:0x020eadcc weak
 _ZGVZ21AllocateBuffer_inlinevE2v1 kind:bss(size=0x4) addr:0x020eadd0 weak
-data_ov027_020eadd4 kind:bss(size=0x4) addr:0x020eadd4
+gCommandDequeMaxSizeGuard kind:bss(size=0x4) addr:0x020eadd4
 gMissionDownloadFlags kind:bss(size=0xc) addr:0x020eadd8

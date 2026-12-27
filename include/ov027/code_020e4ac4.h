@@ -9,5 +9,5 @@ class MenuManager;
 class MessageFiles;
 class CRangerNetScene;
 
-struct CircularDequeIterator func_ov027_020e5064(struct DequeMoveIterator a1, struct DequeMoveIterator a2,
-                                                 struct CircularDequeIterator a3);
+struct CircularDequeIterator CopyRangeTwin(struct DequeMoveIterator first, struct DequeMoveIterator last,
+                                           struct CircularDequeIterator dest);

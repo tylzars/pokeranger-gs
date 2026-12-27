@@ -44,189 +44,190 @@
 #include "code_022758f0.h"
 #include "ov027/code_020e9e30_ov027.h"
 
-UnkStruct_ov027_020e8de0::UnkStruct_ov027_020e8de0(CRangerNetScene *a) {
-    mUnk_8d4 = 0;
-    mUnk_8d8 = 0;
-    mUnk_8dc = -1;
-    mUnk_8e0 = 0;
-    mUnk_8e4 = 0;
-    mUnk_8e8 = 0;
-    mUnk_8f0 = a;
-    mUnk_8f4 = 0;
-    mUnk_8ec = &data_ov004_022b32c4;
-    func_ov027_020e92e0();
+MissionDownload::MissionDownload(CRangerNetScene *scene) {
+    mCancelRequested = FALSE;
+    mIsInputTimedOut = FALSE;
+    mMissionIndex = -1;
+    mInetResult = 0;
+    mErrorCode = 0;
+    mIsReverseLookup = FALSE;
+    mScene = scene;
+    mIsPaused = FALSE;
+    mInet = &data_ov004_022b32c4;
+    Init();
 }
 
-UnkStruct_ov027_020e8de0::~UnkStruct_ov027_020e8de0() {
-    if (mUnk_8bc != 0) {
-        FreeMemory(mUnk_8bc);
+MissionDownload::~MissionDownload() {
+    if (mFileData != NULL) {
+        FreeMemory(mFileData);
     }
 }
 
-s32 UnkStruct_ov027_020e8de0::func_ov027_020e8e48() {
-    switch (mUnk_00) {
-        case 1:
-            ResetInetConnect(mUnk_8ec);
-            mUnk_00 = 2;
-            mUnk_8b4 = 0;
+s32 MissionDownload::Update() {
+    switch (mState) {
+        case MISSION_DOWNLOAD_STATE_START_CONNECT:
+            ResetInetConnect(mInet);
+            mState = MISSION_DOWNLOAD_STATE_WAIT_CONNECT;
+            mConnected = FALSE;
             break;
-        case 2:
-            if (mUnk_8d4 != 0) {
-                data_ov027_020eac38 = 6;
-                mUnk_00 = 6;
-                mUnk_8d4 = 0;
+        case MISSION_DOWNLOAD_STATE_WAIT_CONNECT:
+            if (mCancelRequested != FALSE) {
+                gMissionDownloadResult = MISSION_DOWNLOAD_CANCELLED;
+                mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
+                mCancelRequested = FALSE;
                 break;
             }
-            mUnk_8e0 = UpdateInetConnect(mUnk_8ec);
-            if (mUnk_8e0 == 3) {
+            mInetResult = UpdateInetConnect(mInet);
+            if (mInetResult == 3) {
                 break;
             }
-            if (mUnk_8e0 == 1) {
-                data_ov027_020eac38 = 9;
-                mUnk_00 = 6;
-                mUnk_8c0 = 7200;
+            if (mInetResult == 1) {
+                gMissionDownloadResult = 9;
+                mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
+                mTimer = 7200;
                 break;
             }
-            if (mUnk_8e0 == 2) {
-                data_ov027_020eac38 = 8;
-                mUnk_00 = 6;
+            if (mInetResult == 2) {
+                gMissionDownloadResult = MISSION_DOWNLOAD_ERROR;
+                mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
                 break;
             }
-            mUnk_00 = 3;
-            mUnk_8b0 = 23;
-            mUnk_8b4 = 0;
-        case 3:
-            data_ov027_020eac38 = func_ov027_020e940c();
-            switch (data_ov027_020eac38) {
-                case 6:
-                    mUnk_00 = 6;
+            mState = MISSION_DOWNLOAD_STATE_DOWNLOAD;
+            mStep = MISSION_DOWNLOAD_STEP_START_AUTH;
+            mConnected = FALSE;
+        case MISSION_DOWNLOAD_STATE_DOWNLOAD:
+            gMissionDownloadResult = UpdateDownload();
+            switch (gMissionDownloadResult) {
+                case MISSION_DOWNLOAD_CANCELLED:
+                    mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
                     break;
-                case 1:
-                    data_ov027_020eac38 = 1;
-                    mUnk_00 = 6;
+                case MISSION_DOWNLOAD_NO_USABLE_FILES:
+                    gMissionDownloadResult = MISSION_DOWNLOAD_NO_USABLE_FILES;
+                    mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
                     break;
-                case 8:
-                    mUnk_00 = 6;
+                case MISSION_DOWNLOAD_ERROR:
+                    mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
                     break;
-                case 0:
-                    mUnk_00 = 12;
+                case MISSION_DOWNLOAD_DONE:
+                    mState = MISSION_DOWNLOAD_STATE_SHOW_RESULT;
                     break;
-                case 4:
-                    mUnk_8f0->RequestAction(0x33, 0);
-                    mUnk_8f0->RequestAction(1, 1);
-                    mUnk_00 = 6;
-                    mUnk_8c0 = 0;
+                case MISSION_DOWNLOAD_STALLED:
+                    mScene->RequestAction(0x33, FALSE);
+                    mScene->RequestAction(1, TRUE);
+                    mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
+                    mTimer = 0;
                     break;
-                case 5:
-                    mUnk_00 = 4;
-                    mUnk_8c0 = 0;
+                case MISSION_DOWNLOAD_NO_INPUT:
+                    mState = MISSION_DOWNLOAD_STATE_START_WAIT_BEFORE_END;
+                    mTimer = 0;
                     break;
-                case 7:
-                    mUnk_00 = 6;
-                    mUnk_8c0 = 0;
+                case MISSION_DOWNLOAD_SAVE_ERROR:
+                    mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
+                    mTimer = 0;
                     break;
-            }
-            break;
-        case 4:
-            mUnk_8c0 = 120;
-            mUnk_00 = 5;
-        case 5:
-            if (--mUnk_8c0 <= 0) {
-                mUnk_00 = 6;
             }
             break;
-        case 6:
-            mUnk_8c0 = 120;
-            if (data_ov027_020eac38 == 5 || (data_ov027_020eac38 == 6 && mUnk_8b4 != 0)) {
-                mUnk_8c0 = 0;
+        case MISSION_DOWNLOAD_STATE_START_WAIT_BEFORE_END:
+            mTimer = 120;
+            mState = MISSION_DOWNLOAD_STATE_WAIT_BEFORE_END;
+        case MISSION_DOWNLOAD_STATE_WAIT_BEFORE_END:
+            if (--mTimer <= 0) {
+                mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
             }
-            gMissionDownloadFlags.mEndDone = 0;
+            break;
+        case MISSION_DOWNLOAD_STATE_END_CONNECTION:
+            mTimer = 120;
+            if (gMissionDownloadResult == MISSION_DOWNLOAD_NO_INPUT ||
+                (gMissionDownloadResult == MISSION_DOWNLOAD_CANCELLED && mConnected != FALSE)) {
+                mTimer = 0;
+            }
+            gMissionDownloadFlags.mEndDone = FALSE;
             if (EndDownload(MissionDownloadEndCallback)) {
-                mUnk_00 = 9;
+                mState = MISSION_DOWNLOAD_STATE_WAIT_DOWNLOAD_END;
             } else {
                 func_ov004_02276018();
-                mUnk_00 = 10;
+                mState = MISSION_DOWNLOAD_STATE_WAIT_CLEANUP;
             }
             break;
-        case 9:
-            mUnk_8c0++;
-            if (gMissionDownloadFlags.mEndDone == 0) {
+        case MISSION_DOWNLOAD_STATE_WAIT_DOWNLOAD_END:
+            mTimer++;
+            if (gMissionDownloadFlags.mEndDone == FALSE) {
                 break;
             }
             func_ov004_02276018();
-            mUnk_00 = 10;
-        case 10:
-            if (++mUnk_8c0 < 120) {
+            mState = MISSION_DOWNLOAD_STATE_WAIT_CLEANUP;
+        case MISSION_DOWNLOAD_STATE_WAIT_CLEANUP:
+            if (++mTimer < 120) {
                 break;
             }
-            mUnk_00 = 12;
-            mUnk_8c0 = 0;
-            switch (data_ov027_020eac38) {
-                case 6:
-                    if (mUnk_8b4 == 0) {
-                        mUnk_00 = 11;
+            mState = MISSION_DOWNLOAD_STATE_SHOW_RESULT;
+            mTimer = 0;
+            switch (gMissionDownloadResult) {
+                case MISSION_DOWNLOAD_CANCELLED:
+                    if (mConnected == FALSE) {
+                        mState = MISSION_DOWNLOAD_STATE_WAIT_MESSAGE;
                     } else {
-                        mUnk_8f0->RequestAction(0x39, 0);
-                        mUnk_8c0 = 120;
-                        mUnk_00 = 11;
+                        mScene->RequestAction(0x39, FALSE);
+                        mTimer = 120;
+                        mState = MISSION_DOWNLOAD_STATE_WAIT_MESSAGE;
                     }
                     break;
-                case 4:
-                    mUnk_8c0 = 0;
-                    mUnk_00 = 12;
+                case MISSION_DOWNLOAD_STALLED:
+                    mTimer = 0;
+                    mState = MISSION_DOWNLOAD_STATE_SHOW_RESULT;
                     break;
-                case 5:
-                    mUnk_8f0->RequestAction(0x32, 0);
-                    mUnk_8c0 = 120;
-                    mUnk_00 = 11;
+                case MISSION_DOWNLOAD_NO_INPUT:
+                    mScene->RequestAction(0x32, FALSE);
+                    mTimer = 120;
+                    mState = MISSION_DOWNLOAD_STATE_WAIT_MESSAGE;
                     break;
-                case 8:
-                    func_ov027_020e9dc0();
+                case MISSION_DOWNLOAD_ERROR:
+                    NopMissionDownload();
                     break;
             }
             break;
-        case 11:
-            if (--mUnk_8c0 > 0) {
+        case MISSION_DOWNLOAD_STATE_WAIT_MESSAGE:
+            if (--mTimer > 0) {
                 break;
             }
-            mUnk_00 = 12;
-        case 12:
-            switch (data_ov027_020eac38) {
-                case 1:
-                    mUnk_8f0->RequestAction(0x48, 0);
+            mState = MISSION_DOWNLOAD_STATE_SHOW_RESULT;
+        case MISSION_DOWNLOAD_STATE_SHOW_RESULT:
+            switch (gMissionDownloadResult) {
+                case MISSION_DOWNLOAD_NO_USABLE_FILES:
+                    mScene->RequestAction(0x48, FALSE);
                     break;
-                case 8:
+                case MISSION_DOWNLOAD_ERROR:
                 case 9:
-                    func_ov027_020e9e30();
-                    mUnk_8f0->RequestAction(0x47, 0);
+                    ReadError();
+                    mScene->RequestAction(0x47, FALSE);
                     break;
-                case 4:
-                case 5:
-                    mUnk_8f0->RequestAction(0x10, 0);
+                case MISSION_DOWNLOAD_STALLED:
+                case MISSION_DOWNLOAD_NO_INPUT:
+                    mScene->RequestAction(0x10, FALSE);
                     return 1;
-                case 7:
-                    mUnk_8f0->RequestAction(0x49, 0);
+                case MISSION_DOWNLOAD_SAVE_ERROR:
+                    mScene->RequestAction(0x49, FALSE);
                     break;
-                case 6:
-                    mUnk_8f0->RequestAction(0x20, 0);
+                case MISSION_DOWNLOAD_CANCELLED:
+                    mScene->RequestAction(0x20, FALSE);
                     return 3;
                 default:
                     return 0;
             }
             break;
-        case 13:
-            func_ov027_020e9dc0();
-            mUnk_00 = 14;
-            mUnk_8c0 = 7200;
+        case MISSION_DOWNLOAD_STATE_START_ERROR:
+            NopMissionDownload();
+            mState = MISSION_DOWNLOAD_STATE_END_ERROR;
+            mTimer = 7200;
             break;
-        case 14:
-            mUnk_8c0 = 0;
-            switch (data_ov027_020eac38) {
+        case MISSION_DOWNLOAD_STATE_END_ERROR:
+            mTimer = 0;
+            switch (gMissionDownloadResult) {
                 case 9:
-                    mUnk_00 = 6;
+                    mState = MISSION_DOWNLOAD_STATE_END_CONNECTION;
                     break;
                 default:
-                    mUnk_00 = 5;
+                    mState = MISSION_DOWNLOAD_STATE_WAIT_BEFORE_END;
                     break;
             }
             break;
@@ -234,413 +235,413 @@ s32 UnkStruct_ov027_020e8de0::func_ov027_020e8e48() {
     return 2;
 }
 
-void UnkStruct_ov027_020e8de0::func_ov027_020e92e0() {
-    mUnk_8bc = 0;
-    mUnk_00 = 0;
-    mUnk_8b0 = 0x17;
-    mUnk_8d4 = 0;
-    mUnk_8d8 = 0;
-    mUnk_8dc = -1;
-    mUnk_8e0 = 0;
-    mUnk_8e4 = 0;
-    mUnk_8e8 = 0;
-    mUnk_8f4 = 0;
+void MissionDownload::Init() {
+    mFileData = NULL;
+    mState = MISSION_DOWNLOAD_STATE_IDLE;
+    mStep = MISSION_DOWNLOAD_STEP_START_AUTH;
+    mCancelRequested = FALSE;
+    mIsInputTimedOut = FALSE;
+    mMissionIndex = -1;
+    mInetResult = 0;
+    mErrorCode = 0;
+    mIsReverseLookup = FALSE;
+    mIsPaused = FALSE;
 }
 
-void UnkStruct_ov027_020e8de0::func_ov027_020e931c() {
-    mUnk_00 = 1;
-    mUnk_8b0 = 0x17;
-    mUnk_8d4 = 0;
-    mUnk_8d8 = 0;
-    mUnk_8dc = -1;
-    mUnk_8e0 = 0;
-    mUnk_8e4 = 0;
-    mUnk_8e8 = 0;
-    mUnk_8f4 = 0;
+void MissionDownload::Start() {
+    mState = MISSION_DOWNLOAD_STATE_START_CONNECT;
+    mStep = MISSION_DOWNLOAD_STEP_START_AUTH;
+    mCancelRequested = FALSE;
+    mIsInputTimedOut = FALSE;
+    mMissionIndex = -1;
+    mInetResult = 0;
+    mErrorCode = 0;
+    mIsReverseLookup = FALSE;
+    mIsPaused = FALSE;
 }
 
-void UnkStruct_ov027_020e8de0::func_ov027_020e9358() {
-    mUnk_8d4 = 1;
+void MissionDownload::RequestCancel() {
+    mCancelRequested = TRUE;
 }
 
-void UnkStruct_ov027_020e8de0::func_ov027_020e9364() {
-    mUnk_8d8 = 1;
+void MissionDownload::SetInputTimedOut() {
+    mIsInputTimedOut = TRUE;
 }
 
-s32 UnkStruct_ov027_020e8de0::func_ov027_020e9370() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 MissionDownload::CountMissions() {
+    s32 count;
+    s32 i;
+    s32 flag;
 
-    v1 = 0;
-    v2 = 0;
+    count = 0;
+    i = 0;
     do {
-        v3 = mUnk_84c[v2];
-        v2++;
-        if (v3 == 1) {
-            v1++;
+        flag = mMissionFlags[i];
+        i++;
+        if (flag == 1) {
+            count++;
         }
-    } while (v2 < 0xc);
-    return v1;
+    } while (i < 0xc);
+    return count;
 }
 
-void UnkStruct_ov027_020e8de0::func_ov027_020e939c(s32 a1) {
-    mUnk_8dc = a1;
+void MissionDownload::SelectMission(s32 missionIndex) {
+    mMissionIndex = missionIndex;
 }
 
-extern s32 data_ov027_020eac38;
+extern s32 gMissionDownloadResult;
 
-void UnkStruct_ov027_020e8de0::func_ov027_020e93a4(s32 *a1, s32 a2) {
-    s32 v4;
-    s32 v1;
-    s32 v3;
-    s32 v2;
+void MissionDownload::ListMissionsOnPage(s32 *missions, s32 page) {
+    s32 firstIndex;
+    s32 skipped;
+    s32 mission;
+    s32 filled;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = 0;
-    v4 = a2 * 3;
-    while (v3 < 0xc && v2 < 3) {
-        if (mUnk_84c[v3] == 1) {
-            if (v1 < v4) {
-                v1++;
+    skipped = 0;
+    filled = 0;
+    mission = 0;
+    firstIndex = page * 3;
+    while (mission < 0xc && filled < 3) {
+        if (mMissionFlags[mission] == 1) {
+            if (skipped < firstIndex) {
+                skipped++;
             } else {
-                a1[v2] = v3;
-                v2++;
+                missions[filled] = mission;
+                filled++;
             }
         }
-        v3++;
+        mission++;
     }
-    for (; v2 < 3; v2++) {
-        a1[v2] = -1;
+    for (; filled < 3; filled++) {
+        missions[filled] = -1;
     }
 }
 
-s32 data_ov027_020eac38 = 3;
+s32 gMissionDownloadResult = MISSION_DOWNLOAD_RUNNING;
 
 MissionDownloadFlags gMissionDownloadFlags;
 
-s32 UnkStruct_ov027_020e8de0::func_ov027_020e940c() {
-    if (mUnk_8d4 != 0) {
-        mUnk_8d4 = 0;
-        if (mUnk_8b4 == 0) {
-            return 6;
+s32 MissionDownload::UpdateDownload() {
+    if (mCancelRequested != FALSE) {
+        mCancelRequested = FALSE;
+        if (mConnected == FALSE) {
+            return MISSION_DOWNLOAD_CANCELLED;
         }
-        mUnk_8b0 = 9;
-        return 3;
+        mStep = MISSION_DOWNLOAD_STEP_CANCEL;
+        return MISSION_DOWNLOAD_RUNNING;
     }
-    switch (mUnk_8b0) {
-        case 23:
-            mUnk_8b4 = 0;
-            mUnk_8b2 = 23;
-            gMissionDownloadFlags.mError = 0;
-            gMissionDownloadFlags.mRequestDone = 0;
+    switch (mStep) {
+        case MISSION_DOWNLOAD_STEP_START_AUTH:
+            mConnected = FALSE;
+            mReturnStep = MISSION_DOWNLOAD_STEP_START_AUTH;
+            gMissionDownloadFlags.mError = FALSE;
+            gMissionDownloadFlags.mRequestDone = FALSE;
             if (!StartDownloadAuth()) {
-                return 8;
+                return MISSION_DOWNLOAD_ERROR;
             }
-            mUnk_8b0 = 24;
-            mUnk_8c4 = 7200;
+            mStep = MISSION_DOWNLOAD_STEP_WAIT_AUTH;
+            mNoInputTimer = 7200;
             break;
-        case 24:
+        case MISSION_DOWNLOAD_STEP_WAIT_AUTH:
             switch (UpdateDownloadAuth()) {
                 case 2:
-                    return 3;
+                    return MISSION_DOWNLOAD_RUNNING;
                 case 3:
-                    mUnk_8b0 = 0;
+                    mStep = MISSION_DOWNLOAD_STEP_START;
                     break;
                 default:
-                    return 8;
+                    return MISSION_DOWNLOAD_ERROR;
             }
             break;
-        case 0:
-            gMissionDownloadFlags.mError = 0;
-            gMissionDownloadFlags.mRequestDone = 0;
+        case MISSION_DOWNLOAD_STEP_START:
+            gMissionDownloadFlags.mError = FALSE;
+            gMissionDownloadFlags.mRequestDone = FALSE;
             if (!StartDownload(MissionDownloadCallback, "B3RE", "wTsHgjBDqKmdyNhW")) {
-                return 8;
+                return MISSION_DOWNLOAD_ERROR;
             }
-            mUnk_8b0 = 1;
+            mStep = MISSION_DOWNLOAD_STEP_CONNECT;
             break;
-        case 1:
-            if (ReportIfDisconnected() != 0) {
-                return 8;
+        case MISSION_DOWNLOAD_STEP_CONNECT:
+            if (ReportIfDisconnected() != FALSE) {
+                return MISSION_DOWNLOAD_ERROR;
             }
-            if (IsDownloadRequestDone() == 0) {
+            if (IsDownloadRequestDone() == FALSE) {
                 break;
             }
-            if (gMissionDownloadFlags.mError == 1) {
-                return 8;
+            if (gMissionDownloadFlags.mError == TRUE) {
+                return MISSION_DOWNLOAD_ERROR;
             }
-        case 2:
-            mUnk_8b4 = 1;
-            mUnk_8b2 = 2;
-            mUnk_8b0 = 3;
-        case 3:
+        case MISSION_DOWNLOAD_STEP_CONNECTED:
+            mConnected = TRUE;
+            mReturnStep = MISSION_DOWNLOAD_STEP_CONNECTED;
+            mStep = MISSION_DOWNLOAD_STEP_REQUEST_COUNT;
+        case MISSION_DOWNLOAD_STEP_REQUEST_COUNT:
             if (HasError()) {
-                return 8;
+                return MISSION_DOWNLOAD_ERROR;
             }
             ClearAttrs();
-            gMissionDownloadFlags.mError = 0;
-            gMissionDownloadFlags.mRequestDone = 0;
-            if (!RequestDownloadFileCount(&mUnk_8ac)) {
-                return 8;
+            gMissionDownloadFlags.mError = FALSE;
+            gMissionDownloadFlags.mRequestDone = FALSE;
+            if (!RequestDownloadFileCount(&mFileCount)) {
+                return MISSION_DOWNLOAD_ERROR;
             }
-            mUnk_8b0 = 4;
+            mStep = MISSION_DOWNLOAD_STEP_WAIT_COUNT;
             break;
-        case 4:
+        case MISSION_DOWNLOAD_STEP_WAIT_COUNT:
             if (HasError()) {
-                return 8;
+                return MISSION_DOWNLOAD_ERROR;
             }
-            if (IsDownloadRequestDone() == 0) {
+            if (IsDownloadRequestDone() == FALSE) {
                 break;
             }
-            if (gMissionDownloadFlags.mError == 1) {
-                return 8;
+            if (gMissionDownloadFlags.mError == TRUE) {
+                return MISSION_DOWNLOAD_ERROR;
             }
-            if (mUnk_8ac == 0) {
-                return 1;
+            if (mFileCount == 0) {
+                return MISSION_DOWNLOAD_NO_USABLE_FILES;
             }
-            mUnk_8b0 = 5;
-        case 5:
+            mStep = MISSION_DOWNLOAD_STEP_REQUEST_LIST;
+        case MISSION_DOWNLOAD_STEP_REQUEST_LIST:
             if (HasError()) {
-                return 8;
+                return MISSION_DOWNLOAD_ERROR;
             }
-            gMissionDownloadFlags.mError = 0;
-            gMissionDownloadFlags.mRequestDone = 0;
+            gMissionDownloadFlags.mError = FALSE;
+            gMissionDownloadFlags.mRequestDone = FALSE;
             if (!RequestDownloadFileList(mFiles, 0, 12)) {
-                return 8;
+                return MISSION_DOWNLOAD_ERROR;
             }
-            mUnk_8b0 = 6;
+            mStep = MISSION_DOWNLOAD_STEP_WAIT_LIST;
             break;
-        case 6: {
-            BOOL k;
-            char v[40];
+        case MISSION_DOWNLOAD_STEP_WAIT_LIST: {
+            BOOL hasMission;
+            char fileName[40];
 
             if (HasError()) {
-                return 8;
+                return MISSION_DOWNLOAD_ERROR;
             }
-            if (IsDownloadRequestDone() == 0) {
+            if (IsDownloadRequestDone() == FALSE) {
                 break;
             }
-            if (gMissionDownloadFlags.mError == 1) {
-                return 8;
+            if (gMissionDownloadFlags.mError == TRUE) {
+                return MISSION_DOWNLOAD_ERROR;
             }
-            if (mUnk_8ac == 0 || mUnk_8ac > 12) {
-                return 1;
+            if (mFileCount == 0 || mFileCount > 12) {
+                return MISSION_DOWNLOAD_NO_USABLE_FILES;
             }
-            k = FALSE;
+            hasMission = FALSE;
             for (s32 i = 0; i < 12; i++) {
-                mUnk_87c[i] = -1;
+                mFileMissionIndices[i] = -1;
             }
             for (s32 i = 0; i < 12; i++) {
                 s32 j;
-                struct DownloadFileInfo *p;
-                s32 n;
+                struct DownloadFileInfo *file;
+                s32 fileCount;
 
-                OS_SPrintf(v, "chapter_archive_%02d.fsa", i + 1);
-                n = mUnk_8ac;
+                OS_SPrintf(fileName, "chapter_archive_%02d.fsa", i + 1);
+                fileCount = mFileCount;
                 j = 0;
-                if (n > 0) {
-                    p = mFiles;
+                if (fileCount > 0) {
+                    file = mFiles;
                     do {
-                        if (strcmp(v, p->mName) == 0) {
-                            mUnk_87c[j] = i;
+                        if (strcmp(fileName, file->mName) == 0) {
+                            mFileMissionIndices[j] = i;
                             break;
                         }
                         j++;
-                        p++;
-                    } while (j < n);
+                        file++;
+                    } while (j < fileCount);
                 }
-                if (j >= mUnk_8ac) {
-                    mUnk_84c[i] = -1;
+                if (j >= mFileCount) {
+                    mMissionFlags[i] = -1;
                 } else {
-                    k = TRUE;
-                    mUnk_84c[i] = 1;
+                    hasMission = TRUE;
+                    mMissionFlags[i] = 1;
                 }
             }
-            if (!k) {
-                return 1;
+            if (!hasMission) {
+                return MISSION_DOWNLOAD_NO_USABLE_FILES;
             }
         }
-        case 7:
-            mUnk_8f0->RequestAction(33, 0);
-            mUnk_8f0->RequestAction(1, 1);
-            mUnk_8b2 = 7;
-            mUnk_8b0 = 8;
-            func_ov027_020e9d90();
+        case MISSION_DOWNLOAD_STEP_SETUP_LIST:
+            mScene->RequestAction(33, FALSE);
+            mScene->RequestAction(1, TRUE);
+            mReturnStep = MISSION_DOWNLOAD_STEP_SETUP_LIST;
+            mStep = MISSION_DOWNLOAD_STEP_SELECT;
+            Pause();
             break;
-        case 8: {
+        case MISSION_DOWNLOAD_STEP_SELECT: {
             s32 i;
 
             if (HasError()) {
-                return 8;
+                return MISSION_DOWNLOAD_ERROR;
             }
-            if (mUnk_8f4 != 0) {
+            if (mIsPaused != FALSE) {
                 break;
             }
-            if (mUnk_8dc < 0) {
-                if (mUnk_8d8 != 0) {
-                    mUnk_8d8 = 0;
-                    return 5;
+            if (mMissionIndex < 0) {
+                if (mIsInputTimedOut != FALSE) {
+                    mIsInputTimedOut = FALSE;
+                    return MISSION_DOWNLOAD_NO_INPUT;
                 }
                 break;
             }
-            for (i = 0; i < mUnk_8ac; i++) {
-                if (mUnk_8dc == mUnk_87c[i]) {
+            for (i = 0; i < mFileCount; i++) {
+                if (mMissionIndex == mFileMissionIndices[i]) {
                     break;
                 }
             }
-            if (i < mUnk_8ac) {
-                mUnk_8b8 = i;
+            if (i < mFileCount) {
+                mFileIndex = i;
             }
-            mUnk_8b0 = 10;
+            mStep = MISSION_DOWNLOAD_STEP_REQUEST_FILE;
         }
-        case 10:
+        case MISSION_DOWNLOAD_STEP_REQUEST_FILE:
             if (HasError()) {
-                return 8;
+                return MISSION_DOWNLOAD_ERROR;
             }
-            if (mUnk_8bc != NULL) {
-                FreeMemory(mUnk_8bc);
-                mUnk_8bc = NULL;
+            if (mFileData != NULL) {
+                FreeMemory(mFileData);
+                mFileData = NULL;
             }
-            mUnk_8bc = AllocMemory(mFiles[mUnk_8b8].mSize, 4);
-            if (mUnk_8bc == NULL) {
-                return 8;
+            mFileData = AllocMemory(mFiles[mFileIndex].mSize, 4);
+            if (mFileData == NULL) {
+                return MISSION_DOWNLOAD_ERROR;
             }
-            gMissionDownloadFlags.mError = 0;
-            gMissionDownloadFlags.mRequestDone = 0;
-            if (!RequestDownloadFile(&mFiles[mUnk_8b8], (char *) mUnk_8bc, mFiles[mUnk_8b8].mSize)) {
-                return 8;
+            gMissionDownloadFlags.mError = FALSE;
+            gMissionDownloadFlags.mRequestDone = FALSE;
+            if (!RequestDownloadFile(&mFiles[mFileIndex], (char *) mFileData, mFiles[mFileIndex].mSize)) {
+                return MISSION_DOWNLOAD_ERROR;
             }
             mUnk_08 = 0;
-            mUnk_8cc = 0;
-            mUnk_8d0 = 0;
-        case 11:
-            mUnk_8f0->RequestAction(54, 0);
-            mUnk_8b0 = 12;
-            mUnk_8b2 = 11;
-        case 12:
+            mStallFrames = 0;
+            mPrevProgress = 0;
+        case MISSION_DOWNLOAD_STEP_START_PROGRESS:
+            mScene->RequestAction(54, FALSE);
+            mStep = MISSION_DOWNLOAD_STEP_WAIT_FILE;
+            mReturnStep = MISSION_DOWNLOAD_STEP_START_PROGRESS;
+        case MISSION_DOWNLOAD_STEP_WAIT_FILE:
             if (HasError()) {
-                return 8;
+                return MISSION_DOWNLOAD_ERROR;
             }
-            if (mUnk_8f4 != 0) {
+            if (mIsPaused != FALSE) {
                 break;
             }
-            if (mUnk_8d8 != 0) {
-                mUnk_8d8 = 0;
-                return 5;
+            if (mIsInputTimedOut != FALSE) {
+                mIsInputTimedOut = FALSE;
+                return MISSION_DOWNLOAD_NO_INPUT;
             }
-            if (gMissionDownloadFlags.mRequestDone == 0) {
-                s32 v0;
-                s32 v1;
+            if (gMissionDownloadFlags.mRequestDone == FALSE) {
+                s32 received;
+                s32 total;
 
-                if (GetDownloadProgress(&v0, &v1) == TRUE && mUnk_8d0 != v0) {
-                    mUnk_8d0 = v0;
-                    mUnk_8cc = 0;
+                if (GetDownloadProgress(&received, &total) == TRUE && mPrevProgress != received) {
+                    mPrevProgress = received;
+                    mStallFrames = 0;
                 } else {
-                    mUnk_8cc++;
-                    if (mUnk_8cc >= 1800) {
-                        return 4;
+                    mStallFrames++;
+                    if (mStallFrames >= 1800) {
+                        return MISSION_DOWNLOAD_STALLED;
                     }
                 }
                 break;
             }
-            mUnk_8f0->RequestAction(56, 0);
-            mUnk_8f0->RequestAction(1, 1);
-            mUnk_8b0 = 15;
-            mUnk_8c0 = 120;
+            mScene->RequestAction(56, FALSE);
+            mScene->RequestAction(1, TRUE);
+            mStep = MISSION_DOWNLOAD_STEP_RECEIVED_WAIT;
+            mTimer = 120;
             break;
-        case 15:
-            if (mUnk_8d8 != 0) {
-                mUnk_8d8 = 0;
-                return 5;
+        case MISSION_DOWNLOAD_STEP_RECEIVED_WAIT:
+            if (mIsInputTimedOut != FALSE) {
+                mIsInputTimedOut = FALSE;
+                return MISSION_DOWNLOAD_NO_INPUT;
             }
-            mUnk_8c0--;
-            if (mUnk_8c0 <= 0) {
-                mUnk_8b0 = 16;
-                mUnk_8c0 = 120;
-                gMissionDownloadFlags.mEndDone = 0;
+            mTimer--;
+            if (mTimer <= 0) {
+                mStep = MISSION_DOWNLOAD_STEP_WAIT_END;
+                mTimer = 120;
+                gMissionDownloadFlags.mEndDone = FALSE;
                 if (!EndDownload(MissionDownloadEndCallback)) {
-                    gMissionDownloadFlags.mEndDone = 1;
+                    gMissionDownloadFlags.mEndDone = TRUE;
                 }
             }
             break;
-        case 16:
-            if (gMissionDownloadFlags.mEndDone == 0) {
+        case MISSION_DOWNLOAD_STEP_WAIT_END:
+            if (gMissionDownloadFlags.mEndDone == FALSE) {
                 break;
             }
-            if (mUnk_8c0 > 0) {
-                mUnk_8c0--;
+            if (mTimer > 0) {
+                mTimer--;
             }
             if (!func_ov004_022760a4()) {
                 break;
             }
-            mUnk_8b0 = 17;
-        case 17:
-            if (mUnk_8c0 > 0) {
-                mUnk_8c0--;
+            mStep = MISSION_DOWNLOAD_STEP_CLEANED_UP_WAIT;
+        case MISSION_DOWNLOAD_STEP_CLEANED_UP_WAIT:
+            if (mTimer > 0) {
+                mTimer--;
                 break;
             }
-            mUnk_8f0->RequestAction(57, 0);
-            mUnk_8b0 = 19;
-            mUnk_8c0 = 120;
+            mScene->RequestAction(57, FALSE);
+            mStep = MISSION_DOWNLOAD_STEP_WAIT_BEFORE_SAVE;
+            mTimer = 120;
             break;
         case 18:
             break;
-        case 19:
-            mUnk_8c0--;
-            if (mUnk_8c0 <= 0) {
-                mUnk_8f0->RequestAction(55, 0);
-                mUnk_8b0 = 20;
-                mUnk_8c8 = 0;
+        case MISSION_DOWNLOAD_STEP_WAIT_BEFORE_SAVE:
+            mTimer--;
+            if (mTimer <= 0) {
+                mScene->RequestAction(55, FALSE);
+                mStep = MISSION_DOWNLOAD_STEP_FIND_SLOT;
+                mSaveSlot = 0;
             }
             break;
-        case 20:
-            for (; mUnk_8c8 < 7; mUnk_8c8++) {
-                BackupSlotBuffer *v0 = &gBackupSlotBuffer;
+        case MISSION_DOWNLOAD_STEP_FIND_SLOT:
+            for (; mSaveSlot < 7; mSaveSlot++) {
+                BackupSlotBuffer *slotBuffer = &gBackupSlotBuffer;
 
-                if (ReadChapterExFile((s32) v0, mUnk_8c8, mUnk_8bc)) {
-                    v0->ResetState();
-                    mUnk_8b0 = 21;
+                if (ReadChapterExFile((s32) slotBuffer, mSaveSlot, mFileData)) {
+                    slotBuffer->ResetState();
+                    mStep = MISSION_DOWNLOAD_STEP_WRITE_SLOT;
                     break;
                 }
             }
-            if (mUnk_8c8 >= 7) {
-                mUnk_8b0 = 13;
-                mUnk_8c0 = 0;
+            if (mSaveSlot >= 7) {
+                mStep = MISSION_DOWNLOAD_STEP_SAVED_WAIT;
+                mTimer = 0;
             }
             break;
-        case 21: {
-            s32 v0 = gBackupSlotBuffer.UpdateSave(mUnk_8c8);
+        case MISSION_DOWNLOAD_STEP_WRITE_SLOT: {
+            s32 result = gBackupSlotBuffer.UpdateSave(mSaveSlot);
 
-            if (v0 != 0) {
-                if (v0 == BACKUP_SLOT_RESULT_DONE) {
-                    mUnk_8c8++;
-                    mUnk_8b0 = 20;
+            if (result != 0) {
+                if (result == BACKUP_SLOT_RESULT_DONE) {
+                    mSaveSlot++;
+                    mStep = MISSION_DOWNLOAD_STEP_FIND_SLOT;
                 } else {
-                    return 7;
+                    return MISSION_DOWNLOAD_SAVE_ERROR;
                 }
             }
             break;
         }
-        case 13:
-            mUnk_8c0++;
-            if (mUnk_8c0 >= 180) {
-                mUnk_8f0->RequestAction(mUnk_8dc + 58, 0);
-                mUnk_8b0 = 14;
+        case MISSION_DOWNLOAD_STEP_SAVED_WAIT:
+            mTimer++;
+            if (mTimer >= 180) {
+                mScene->RequestAction(mMissionIndex + 58, FALSE);
+                mStep = MISSION_DOWNLOAD_STEP_FINISH;
             }
             break;
-        case 14:
-            mUnk_8f0->RequestAction(70, 0);
-            return 0;
+        case MISSION_DOWNLOAD_STEP_FINISH:
+            mScene->RequestAction(70, FALSE);
+            return MISSION_DOWNLOAD_DONE;
         case 22:
-            if (IsDownloadRequestDone() != 0) {
+            if (IsDownloadRequestDone() != FALSE) {
                 return 2;
             }
             break;
-        case 9:
-            return HasError() ? 8 : 6;
+        case MISSION_DOWNLOAD_STEP_CANCEL:
+            return HasError() ? MISSION_DOWNLOAD_ERROR : MISSION_DOWNLOAD_CANCELLED;
     }
-    return gMissionDownloadFlags.mError == 1 ? 8 : 3;
+    return gMissionDownloadFlags.mError == TRUE ? MISSION_DOWNLOAD_ERROR : MISSION_DOWNLOAD_RUNNING;
 }
 
 void MissionDownloadCallback(s32 requestType, s32 error, s32 returnCode) {
@@ -651,69 +652,69 @@ void MissionDownloadCallback(s32 requestType, s32 error, s32 returnCode) {
 }
 
 void MissionDownloadEndCallback(void) {
-    gMissionDownloadFlags.mEndDone = 1;
+    gMissionDownloadFlags.mEndDone = TRUE;
 }
 
-s32 IsDownloadRequestDone(void) {
+BOOL IsDownloadRequestDone(void) {
     return gMissionDownloadFlags.mRequestDone;
 }
 
-void UnkStruct_ov027_020e8de0::ClearAttrs() {
+void MissionDownload::ClearAttrs() {
     if (SetDownloadAttrs("", "", "") != 0) {
         return;
     }
     OS_Terminate();
 }
 
-void UnkStruct_ov027_020e8de0::func_ov027_020e9d90() {
-    mUnk_8f4 = 1;
+void MissionDownload::Pause() {
+    mIsPaused = TRUE;
 }
 
-void UnkStruct_ov027_020e8de0::func_ov027_020e9d9c() {
-    mUnk_8f4 = 0;
+void MissionDownload::Resume() {
+    mIsPaused = FALSE;
 }
 
-s32 UnkStruct_ov027_020e8de0::func_ov027_020e9da8() {
-    return mUnk_8e0;
+s32 MissionDownload::GetInetResult() {
+    return mInetResult;
 }
 
-s32 UnkStruct_ov027_020e8de0::func_ov027_020e9db0() {
-    return mUnk_8e4;
+s32 MissionDownload::GetErrorCode() {
+    return mErrorCode;
 }
 
-s32 UnkStruct_ov027_020e8de0::func_ov027_020e9db8() {
-    return mUnk_8e8;
+BOOL MissionDownload::IsReverseLookup() {
+    return mIsReverseLookup;
 }
 
-void UnkStruct_ov027_020e8de0::func_ov027_020e9dc0() {}
+void MissionDownload::NopMissionDownload() {}
 
-BOOL UnkStruct_ov027_020e8de0::HasError() {
-    s32 b4;
-    s32 b0;
+BOOL MissionDownload::HasError() {
+    s32 errorCode;
+    s32 errorType;
 
-    if (gMissionDownloadFlags.mError != 0) {
-        return 1;
+    if (gMissionDownloadFlags.mError != FALSE) {
+        return TRUE;
     }
-    if (ReportIfDisconnected() != 0) {
-        return 1;
+    if (ReportIfDisconnected() != FALSE) {
+        return TRUE;
     }
-    if (GetLastErrorAndType(&b4, &b0) != 0) {
-        return 1;
+    if (GetLastErrorAndType(&errorCode, &errorType) != 0) {
+        return TRUE;
     }
-    return b0 != 0;
+    return errorType != 0;
 }
 
-void UnkStruct_ov027_020e8de0::func_ov027_020e9e30() {
-    s32 v1;
-    s32 v2;
-    s32 b0;
+void MissionDownload::ReadError() {
+    s32 errorCode;
+    BOOL isReverseLookup;
+    s32 errorType;
 
-    b0 = 0;
-    GetLastErrorAndType(&mUnk_8e4, &b0);
-    v1 = mUnk_8e4;
-    if (v1 < 0) {
-        mUnk_8e4 = -v1;
+    errorType = 0;
+    GetLastErrorAndType(&mErrorCode, &errorType);
+    errorCode = mErrorCode;
+    if (errorCode < 0) {
+        mErrorCode = -errorCode;
     }
-    v2 = b0 == 7;
-    mUnk_8e8 = v2;
+    isReverseLookup = errorType == 7;
+    mIsReverseLookup = isReverseLookup;
 }

@@ -7,7 +7,7 @@
 
 struct Unkov027_020e3a00E {};
 
-/* pairs of a message and the number that goes with it */
-extern const s32 data_ov027_020ea35c[66];
-extern u32 data_ov027_020eabdc;
-extern s32 data_ov027_020eadd4;
+/* message file and entry pairs */
+extern const s32 gRangerNetButtonMessages[66];
+extern u32 gCommandDequeMaxSize;
+extern s32 gCommandDequeMaxSizeGuard;

@@ -202,7 +202,7 @@ RangerNetButton::RangerNetButton()
       mDelayTimer(0), mArg0(0), mArg1(0), mArg2(0), mIsWaiting(FALSE) {}
 
 RangerNetButton::~RangerNetButton() {
-    mCommands.func_ov027_020e4a28();
+    mCommands.ReleaseTwin();
 }
 
 void RangerNetButton::Init(CRangerNetScene *scene, MenuManager *menuManager, MessageFiles *messageFiles, s32 buttonId) {
@@ -219,9 +219,9 @@ void RangerNetButton::Init(CRangerNetScene *scene, MenuManager *menuManager, Mes
     mAction = buttonId + 0xd9;
     columnOffset = buttonId % 2 == 0 ? 0 : 4;
     MoveLabel(buttonId + columnOffset, 1);
-    func_ov027_020e4220(buttonId + columnOffset, 1);
+    MoveButton(buttonId + columnOffset, 1);
     while (mCommands.mSize != 0) {
-        mCommands.func_ov027_020e4984(1, Unkov027_020e3a00E());
+        mCommands.PopFrontCommands(1, Unkov027_020e3a00E());
     }
     mCommand = RANGER_NET_COMMAND_NONE;
     mDelayTimer = 0;
@@ -244,7 +244,7 @@ void RangerNetButton::Update() {
             return;
         }
         RangerNetCommand item = Update_inline(&mCommands);
-        mCommands.func_ov027_020e4984(1, Unkov027_020e3a00E());
+        mCommands.PopFrontCommands(1, Unkov027_020e3a00E());
         mCommand = item.mType;
         mDelayTimer = item.mDelay;
         mArg0 = item.mArg0;
@@ -444,7 +444,7 @@ void RangerNetButton::QueueAction(s32 action) {
 }
 
 void RangerNetButton::Hide() {
-    func_ov027_020e42c0(0);
+    SetLabel(0);
     mMenuManager->SetButtonVisible(0, mButtonId, 0);
     mMenuManager->SetButtonVisible(0, mFirstMarkerId, 0);
     mMenuManager->SetButtonVisible(0, mSecondMarkerId, 0);
@@ -453,7 +453,7 @@ void RangerNetButton::Hide() {
 
 // non-matching: regs
 void RangerNetButton::QueueCommand(s32 a1, s32 a2, struct UnkS32x3 a3) {
-    mCommands.func_ov027_020e4408(RangerNetCommand(a1, a2, a3), Unkov027_020e40a4E());
+    mCommands.PushBackCommand(RangerNetCommand(a1, a2, a3), Unkov027_020e40a4E());
 }
 
 void RangerNetButton::RunCommand() {
@@ -465,9 +465,9 @@ void RangerNetButton::RunCommand() {
         case RANGER_NET_COMMAND_DELAY:
             break;
         case RANGER_NET_COMMAND_SET_CONTENT:
-            func_ov027_020e42c0(mArg0);
+            SetLabel(mArg0);
             mAction = mArg1;
-            func_ov027_020e4350(mArg2);
+            SetMarker(mArg2);
             break;
         case RANGER_NET_COMMAND_WAIT:
             mIsWaiting = TRUE;
@@ -475,13 +475,13 @@ void RangerNetButton::RunCommand() {
         case RANGER_NET_COMMAND_PLACE:
             position = mArg0;
             MoveLabel(position, 1);
-            func_ov027_020e4220(position, 1);
+            MoveButton(position, 1);
             break;
         case RANGER_NET_COMMAND_MOVE_LABEL:
             MoveLabel(mArg0, mArg1);
             break;
         case RANGER_NET_COMMAND_MOVE_BUTTON:
-            func_ov027_020e4220(mArg0, mArg1);
+            MoveButton(mArg0, mArg1);
             break;
         case RANGER_NET_COMMAND_SET_ANIM:
             mMenuManager->SetButtonAnimation(0, mButtonId, mArg0);

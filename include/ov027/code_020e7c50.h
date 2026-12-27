@@ -7,71 +7,131 @@ class RangerNetConfirmButton;
 class RangerNetInfoPanel;
 #include "main/code_0200910c.h"
 
-/* pairs of a message and the number that goes with it */
-extern const s32 data_ov027_020ea474[8];
-/* pairs of a message and the number that goes with it */
-extern const s32 data_ov027_020ea524[14];
+/* message file and entry pairs */
+extern const s32 gRangerNetSendingMessages[8];
+/* message file and entry pairs */
+extern const s32 gRangerNetSendGuideMessages[14];
 
 class CRangerNetScene;
 struct InetConnect;
 
-class UnkStruct_ov027_020e8de0 {
+// what UpdateDownload returns, kept in gMissionDownloadResult
+#define MISSION_DOWNLOAD_DONE 0
+#define MISSION_DOWNLOAD_NO_USABLE_FILES 1
+#define MISSION_DOWNLOAD_RUNNING 3
+#define MISSION_DOWNLOAD_STALLED 4
+#define MISSION_DOWNLOAD_NO_INPUT 5
+#define MISSION_DOWNLOAD_CANCELLED 6
+#define MISSION_DOWNLOAD_SAVE_ERROR 7
+#define MISSION_DOWNLOAD_ERROR 8
+// MissionDownload::mState
+#define MISSION_DOWNLOAD_STATE_IDLE 0
+#define MISSION_DOWNLOAD_STATE_START_CONNECT 1
+#define MISSION_DOWNLOAD_STATE_WAIT_CONNECT 2
+#define MISSION_DOWNLOAD_STATE_DOWNLOAD 3
+#define MISSION_DOWNLOAD_STATE_START_WAIT_BEFORE_END 4
+#define MISSION_DOWNLOAD_STATE_WAIT_BEFORE_END 5
+#define MISSION_DOWNLOAD_STATE_END_CONNECTION 6
+#define MISSION_DOWNLOAD_STATE_WAIT_DOWNLOAD_END 9
+#define MISSION_DOWNLOAD_STATE_WAIT_CLEANUP 10
+#define MISSION_DOWNLOAD_STATE_WAIT_MESSAGE 11
+#define MISSION_DOWNLOAD_STATE_SHOW_RESULT 12
+// nothing sets this state
+#define MISSION_DOWNLOAD_STATE_START_ERROR 13
+#define MISSION_DOWNLOAD_STATE_END_ERROR 14
+// MissionDownload::mStep and mReturnStep
+#define MISSION_DOWNLOAD_STEP_START 0
+#define MISSION_DOWNLOAD_STEP_CONNECT 1
+#define MISSION_DOWNLOAD_STEP_CONNECTED 2
+#define MISSION_DOWNLOAD_STEP_REQUEST_COUNT 3
+#define MISSION_DOWNLOAD_STEP_WAIT_COUNT 4
+#define MISSION_DOWNLOAD_STEP_REQUEST_LIST 5
+#define MISSION_DOWNLOAD_STEP_WAIT_LIST 6
+#define MISSION_DOWNLOAD_STEP_SETUP_LIST 7
+#define MISSION_DOWNLOAD_STEP_SELECT 8
+#define MISSION_DOWNLOAD_STEP_CANCEL 9
+#define MISSION_DOWNLOAD_STEP_REQUEST_FILE 10
+#define MISSION_DOWNLOAD_STEP_START_PROGRESS 11
+#define MISSION_DOWNLOAD_STEP_WAIT_FILE 12
+#define MISSION_DOWNLOAD_STEP_SAVED_WAIT 13
+#define MISSION_DOWNLOAD_STEP_FINISH 14
+#define MISSION_DOWNLOAD_STEP_RECEIVED_WAIT 15
+#define MISSION_DOWNLOAD_STEP_WAIT_END 16
+#define MISSION_DOWNLOAD_STEP_CLEANED_UP_WAIT 17
+#define MISSION_DOWNLOAD_STEP_WAIT_BEFORE_SAVE 19
+#define MISSION_DOWNLOAD_STEP_FIND_SLOT 20
+#define MISSION_DOWNLOAD_STEP_WRITE_SLOT 21
+#define MISSION_DOWNLOAD_STEP_START_AUTH 23
+#define MISSION_DOWNLOAD_STEP_WAIT_AUTH 24
+// RangerNetConfirmButton::mState
+#define RANGER_NET_CONFIRM_BUTTON_READY 0
+#define RANGER_NET_CONFIRM_BUTTON_PRESSED 1
+#define RANGER_NET_CONFIRM_BUTTON_HIDDEN 2
+#define RANGER_NET_CONFIRM_BUTTON_INIT 4
+// RangerNetInfoPanel::SetLayout
+#define RANGER_NET_INFO_HIDDEN 0
+#define RANGER_NET_INFO_TEXT 1
+#define RANGER_NET_INFO_PEER 2
+#define RANGER_NET_INFO_SLOT 3
+// a kind in the page lists of CRangerNetScene::ListResultsOnPage that shows no button
+#define RANGER_NET_RESULT_KIND_NONE 5
+class MissionDownload {
 public:
-    UnkStruct_ov027_020e8de0(CRangerNetScene *a);
-    ~UnkStruct_ov027_020e8de0();
-    s32 func_ov027_020e8e48();
-    void func_ov027_020e92e0();
-    void func_ov027_020e931c();
-    void func_ov027_020e9358();
-    void func_ov027_020e9364();
-    s32 func_ov027_020e9370();
-    void func_ov027_020e939c(s32 a);
-    void func_ov027_020e93a4(s32 *a, s32 b);
-    s32 func_ov027_020e940c();
+    MissionDownload(CRangerNetScene *a);
+    ~MissionDownload();
+    s32 Update();
+    void Init();
+    void Start();
+    void RequestCancel();
+    void SetInputTimedOut();
+    s32 CountMissions();
+    void SelectMission(s32 a);
+    void ListMissionsOnPage(s32 *a, s32 b);
+    s32 UpdateDownload();
     void ClearAttrs();
-    void func_ov027_020e9d90();
-    void func_ov027_020e9d9c();
-    s32 func_ov027_020e9da8();
-    s32 func_ov027_020e9db0();
-    s32 func_ov027_020e9db8();
+    void Pause();
+    void Resume();
+    s32 GetInetResult();
+    s32 GetErrorCode();
+    BOOL IsReverseLookup();
     BOOL HasError();
-    void func_ov027_020e9dc0();
-    void func_ov027_020e9e30();
+    void NopMissionDownload();
+    void ReadError();
 
-    /* 000 */ u16 mUnk_00;
+    /* 000 */ u16 mState;
     /* 002 */ u8 pad_02[0x6];
     /* 008 */ s32 mUnk_08;
     /* 00c */ struct DownloadFileInfo mFiles[12];
-    /* 84c */ s32 mUnk_84c[12];
-    /* 87c */ s32 mUnk_87c[12];
-    /* 8ac */ s32 mUnk_8ac;
-    /* 8b0 */ u16 mUnk_8b0;
-    /* 8b2 */ u16 mUnk_8b2;
-    /* 8b4 */ s32 mUnk_8b4;
-    /* 8b8 */ s32 mUnk_8b8;
-    /* 8bc */ void *mUnk_8bc;
-    /* 8c0 */ s32 mUnk_8c0;
-    /* 8c4 */ s32 mUnk_8c4;
-    /* 8c8 */ s32 mUnk_8c8;
-    /* 8cc */ s32 mUnk_8cc;
-    /* 8d0 */ s32 mUnk_8d0;
-    /* 8d4 */ s32 mUnk_8d4;
-    /* 8d8 */ s32 mUnk_8d8;
-    /* 8dc */ s32 mUnk_8dc;
-    /* 8e0 */ s32 mUnk_8e0;
-    /* 8e4 */ s32 mUnk_8e4;
-    /* 8e8 */ s32 mUnk_8e8;
-    /* 8ec */ struct InetConnect *mUnk_8ec;
-    /* 8f0 */ CRangerNetScene *mUnk_8f0;
-    /* 8f4 */ s32 mUnk_8f4;
+    /* 84c */ s32 mMissionFlags[12];
+    /* 87c */ s32 mFileMissionIndices[12];
+    /* 8ac */ s32 mFileCount;
+    /* 8b0 */ u16 mStep;
+    /* 8b2 */ u16 mReturnStep;
+    /* 8b4 */ BOOL mConnected;
+    /* 8b8 */ s32 mFileIndex;
+    /* 8bc */ void *mFileData;
+    /* 8c0 */ s32 mTimer;
+    /* 8c4 */ s32 mNoInputTimer;
+    /* 8c8 */ s32 mSaveSlot;
+    /* 8cc */ s32 mStallFrames;
+    /* 8d0 */ s32 mPrevProgress;
+    /* 8d4 */ BOOL mCancelRequested;
+    /* 8d8 */ BOOL mIsInputTimedOut;
+    /* 8dc */ s32 mMissionIndex;
+    /* 8e0 */ s32 mInetResult;
+    /* 8e4 */ s32 mErrorCode;
+    /* 8e8 */ BOOL mIsReverseLookup;
+    /* 8ec */ struct InetConnect *mInet;
+    /* 8f0 */ CRangerNetScene *mScene;
+    /* 8f4 */ BOOL mIsPaused;
 };
 
 extern struct InetConnect data_ov004_022b32c4;
-/* pairs of a message and the number that goes with it */
-extern const s32 data_ov027_020ea55c[14];
-extern s32 data_ov027_020eac38;
+/* message file and entry pairs */
+extern const s32 gRangerNetSendConfirmMessages[14];
+extern s32 gMissionDownloadResult;
 
-s32 func_ov027_020e8d48(s32 a0, s32 a1);
+s32 GetErrorMessageIndex(s32 errorCode, s32 isReverseLookup);
 
-/* per row: the first and last value of a range, and what the range stands for */
-extern const s32 data_ov027_020ea5f8[147];
+/* per row: first and last error code, then the message index */
+extern const s32 gRangerNetErrorCodeRanges[147];

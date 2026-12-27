@@ -84,8 +84,8 @@ struct CircularDeque {
     u32 MeasureGrownCapacity(u32 a1);
     struct CircularDeque *ReleaseTwin();
     void AllocateBuffer(u32 a1, struct DequeTag a2);
-    void func_ov027_020e4ac4(struct CircularDequeIterator a1, struct DequeMoveIterator a2, struct DequeMoveIterator a3,
-                             struct DequeTag a4);
+    void InsertTwin(struct CircularDequeIterator a1, struct DequeMoveIterator a2, struct DequeMoveIterator a3,
+                    struct DequeTag a4);
     void Insert(struct CircularDequeIterator a1, struct DequeMoveIterator a2, struct DequeMoveIterator a3,
                 struct DequeTag a4);
     void AppendConstRange(const struct CircularDequeConstIterator &a1, const struct CircularDequeConstIterator &a2,
@@ -247,15 +247,15 @@ struct Deque {
     }
 
     DequeElementRef GetElementRef(s32 a1);
-    CommandDequeRef func_ov027_020e52d0(u32 a1);
+    CommandDequeRef GetCommandRef(u32 a1);
     void PopFront(s32 a1, DequeTag a2);
     void ReserveBack(u32 a1);
     struct Deque *Release();
-    void func_ov027_020e4408(const RangerNetCommand &a1, Unkov027_020e40a4E a2);
-    void func_ov027_020e44a8(u32 a1);
-    void func_ov027_020e4984(s32 a1, struct Unkov027_020e3a00E a2);
-    struct Deque *func_ov027_020e4a28();
-    struct Deque *func_ov027_020e5234();
+    void PushBackCommand(const RangerNetCommand &a1, Unkov027_020e40a4E a2);
+    void ReserveBackCommands(u32 a1);
+    void PopFrontCommands(s32 a1, struct Unkov027_020e3a00E a2);
+    struct Deque *ReleaseTwin();
+    struct Deque *ReleaseOtherTwin();
     void PushBack(struct Vec2 *a1, struct Unkov027_020df91cC a2);
 
     void PopFront_inline() {

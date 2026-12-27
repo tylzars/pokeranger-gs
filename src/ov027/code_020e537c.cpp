@@ -36,1772 +36,1777 @@
 #include "ov004/code_02276410.h"
 #include "gx_inlines.h"
 
-RangerNetButtonGroup::RangerNetButtonGroup() : mScene(0), mMenuManager(0), mMessageFiles(0) {}
+RangerNetButtonGroup::RangerNetButtonGroup() : mScene(NULL), mMenuManager(NULL), mMessageFiles(NULL) {}
 
 RangerNetButtonGroup::~RangerNetButtonGroup() {}
 
-void RangerNetButtonGroup::func_ov027_020e53f0(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
-    s32 v2;
+void RangerNetButtonGroup::Init(CRangerNetScene *scene, MenuManager *menuManager, MessageFiles *messageFiles) {
+    s32 i;
 
-    mScene = a1;
-    mMenuManager = a2;
-    mMessageFiles = a3;
-    for (v2 = 0; v2 < 4; v2++) {
-        mButtons[v2].Init(mScene, mMenuManager, mMessageFiles, v2);
+    mScene = scene;
+    mMenuManager = menuManager;
+    mMessageFiles = messageFiles;
+    for (i = 0; i < 4; i++) {
+        mButtons[i].Init(mScene, mMenuManager, mMessageFiles, i);
     }
 }
 
-void RangerNetButtonGroup::func_ov027_020e5430() {
-    s32 v3;
-    s32 v5;
-    s32 v1;
-    RangerNetButton *v4;
-    RangerNetButton *v2;
+void RangerNetButtonGroup::Update() {
+    BOOL isAllWaiting;
+    s32 clearedCount;
+    s32 i;
+    RangerNetButton *waitingButton;
+    RangerNetButton *button;
 
-    v2 = mButtons;
-    v3 = 1;
-    for (v1 = 0; v1 < 4; v1++) {
-        v2->Update();
-        if (v2->IsWaiting() == FALSE) {
-            v3 = 0;
+    button = mButtons;
+    isAllWaiting = TRUE;
+    for (i = 0; i < 4; i++) {
+        button->Update();
+        if (button->IsWaiting() == FALSE) {
+            isAllWaiting = FALSE;
         }
-        v2++;
+        button++;
     }
-    if (v3 == 0) {
+    if (isAllWaiting == FALSE) {
         return;
     }
-    v4 = mButtons;
-    v5 = 0;
+    waitingButton = mButtons;
+    clearedCount = 0;
     do {
-        v4->ClearWaiting();
-        v5++;
-        v4++;
-    } while (v5 < 4);
+        waitingButton->ClearWaiting();
+        clearedCount++;
+        waitingButton++;
+    } while (clearedCount < 4);
 }
 
-s32 RangerNetButtonGroup::func_ov027_020e549c(s32 a1) {
-    s32 v1;
-    RangerNetButton *v2;
+BOOL RangerNetButtonGroup::OnButtonPressed(s32 buttonId) {
+    BOOL isHandled;
+    RangerNetButton *button;
 
-    v1 = 1;
-    switch (a1) {
+    isHandled = TRUE;
+    switch (buttonId) {
         case 0:
         case 1:
         case 2:
         case 3:
-            v2 = func_ov027_020e5824(a1);
-            if (v2->IsNormal() != FALSE || v2->IsSelected() != FALSE) {
+            button = GetButtonById(buttonId);
+            if (button->IsNormal() != FALSE || button->IsSelected() != FALSE) {
                 mScene->StartSeqArcWrapper(5);
-                mScene->RequestAction(v2->GetAction(), 0);
+                mScene->RequestAction(button->GetAction(), FALSE);
             }
             break;
         default:
-            v1 = 0;
+            isHandled = FALSE;
             break;
     }
-    return v1;
+    return isHandled;
 }
 
-RangerNetButton *RangerNetButtonGroup::func_ov027_020e551c() {
-    s32 v2;
-    RangerNetButton *v1;
+RangerNetButton *RangerNetButtonGroup::GetBottomRowButton() {
+    s32 i;
+    RangerNetButton *button;
 
-    v1 = mButtons;
-    v2 = 0;
+    button = mButtons;
+    i = 0;
     do {
-        if (v1->IsInBottomRow() != FALSE) {
-            return &mButtons[v2];
+        if (button->IsInBottomRow() != FALSE) {
+            return &mButtons[i];
         }
-        v2++;
-        v1++;
-    } while (v2 < 4);
-    return 0;
+        i++;
+        button++;
+    } while (i < 4);
+    return NULL;
 }
 
-void RangerNetButtonGroup::func_ov027_020e5564(s32 a1) {
-    s32 v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
+void RangerNetButtonGroup::SelectByAction(s32 action) {
+    s32 i;
+    RangerNetButton *button;
+    RangerNetButton *current;
 
-    v1 = 0;
-    v2 = mButtons;
+    i = 0;
+    button = mButtons;
     do {
-        v3 = v2;
-        if (a1 == v2->GetAction()) {
-            v3->SetSelected(TRUE);
-        } else if (v3->IsSelected() != FALSE) {
-            v2->SetSelected(FALSE);
+        current = button;
+        if (action == button->GetAction()) {
+            current->SetSelected(TRUE);
+        } else if (current->IsSelected() != FALSE) {
+            button->SetSelected(FALSE);
         }
-        v1++;
-        v2++;
-    } while (v1 < 4);
+        i++;
+        button++;
+    } while (i < 4);
 }
 
-s32 RangerNetButtonGroup::func_ov027_020e55c8() {
-    RangerNetButton *v1;
+s32 RangerNetButtonGroup::GetSelectedButtonId() {
+    RangerNetButton *selected;
 
-    v1 = func_ov027_020e56ec();
-    if (v1 == 0) {
+    selected = GetSelectedButton();
+    if (selected == NULL) {
         return -1;
     }
-    return v1->GetButtonId();
+    return selected->GetButtonId();
 }
 
-s32 RangerNetButtonGroup::func_ov027_020e55e4() {
-    RangerNetButton *v1;
-    s32 v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
+BOOL RangerNetButtonGroup::SelectUp() {
+    RangerNetButton *selected;
+    s32 positionIndex;
+    RangerNetButton *above;
+    RangerNetButton *wrapped;
 
-    v1 = func_ov027_020e56ec();
-    if (v1 == 0) {
-        return 0;
+    selected = GetSelectedButton();
+    if (selected == NULL) {
+        return FALSE;
     }
-    v2 = v1->GetPositionIndex() - 1;
-    v3 = 0;
-    if (v2 >= 8) {
-        v3 = func_ov027_020e5724(v2);
+    positionIndex = selected->GetPositionIndex() - 1;
+    above = NULL;
+    if (positionIndex >= 8) {
+        above = GetNormalButtonAt(positionIndex);
     }
-    if (v3 == 0) {
-        v4 = func_ov027_020e57a4();
-        if (v4 != 0 && v4 != v1) {
-            func_ov027_020e5564(v4->GetAction());
+    if (above == NULL) {
+        wrapped = GetBottomNormalButton();
+        if (wrapped != NULL && wrapped != selected) {
+            SelectByAction(wrapped->GetAction());
         } else {
-            return 0;
+            return FALSE;
         }
     } else {
-        func_ov027_020e5564(v3->GetAction());
+        SelectByAction(above->GetAction());
     }
-    return 1;
+    return TRUE;
 }
 
-s32 RangerNetButtonGroup::func_ov027_020e5668() {
-    RangerNetButton *v1;
-    s32 v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
+BOOL RangerNetButtonGroup::SelectDown() {
+    RangerNetButton *selected;
+    s32 positionIndex;
+    RangerNetButton *below;
+    RangerNetButton *wrapped;
 
-    v1 = func_ov027_020e56ec();
-    if (v1 == 0) {
-        return 0;
+    selected = GetSelectedButton();
+    if (selected == NULL) {
+        return FALSE;
     }
-    v2 = v1->GetPositionIndex() + 1;
-    v3 = 0;
-    if (v2 <= 0xb) {
-        v3 = func_ov027_020e5724(v2);
+    positionIndex = selected->GetPositionIndex() + 1;
+    below = NULL;
+    if (positionIndex <= 0xb) {
+        below = GetNormalButtonAt(positionIndex);
     }
-    if (v3 == 0) {
-        v4 = func_ov027_020e5770();
-        if (v4 != 0 && v4 != v1) {
-            func_ov027_020e5564(v4->GetAction());
+    if (below == NULL) {
+        wrapped = GetTopNormalButton();
+        if (wrapped != NULL && wrapped != selected) {
+            SelectByAction(wrapped->GetAction());
         } else {
-            return 0;
+            return FALSE;
         }
     } else {
-        func_ov027_020e5564(v3->GetAction());
+        SelectByAction(below->GetAction());
     }
-    return 1;
+    return TRUE;
 }
 
-RangerNetButton *RangerNetButtonGroup::func_ov027_020e56ec() {
-    s32 v2;
-    RangerNetButton *v1;
+RangerNetButton *RangerNetButtonGroup::GetSelectedButton() {
+    s32 i;
+    RangerNetButton *button;
 
-    v1 = mButtons;
-    v2 = 0;
+    button = mButtons;
+    i = 0;
     do {
-        if (v1->IsSelected() != FALSE) {
-            return v1;
+        if (button->IsSelected() != FALSE) {
+            return button;
         }
-        v2++;
-        v1++;
-    } while (v2 < 4);
-    return 0;
+        i++;
+        button++;
+    } while (i < 4);
+    return NULL;
 }
 
-RangerNetButton *RangerNetButtonGroup::func_ov027_020e5724(s32 a1) {
-    s32 v2;
-    RangerNetButton *v1;
+RangerNetButton *RangerNetButtonGroup::GetNormalButtonAt(s32 positionIndex) {
+    s32 i;
+    RangerNetButton *button;
 
-    v1 = mButtons;
-    v2 = 0;
+    button = mButtons;
+    i = 0;
     do {
-        if (v1->IsNormal() != FALSE && a1 == v1->GetPositionIndex()) {
-            return v1;
+        if (button->IsNormal() != FALSE && positionIndex == button->GetPositionIndex()) {
+            return button;
         }
-        v2++;
-        v1++;
-    } while (v2 < 4);
-    return 0;
+        i++;
+        button++;
+    } while (i < 4);
+    return NULL;
 }
 
-RangerNetButton *RangerNetButtonGroup::func_ov027_020e5770() {
-    s32 v1;
-    RangerNetButton *v2;
+RangerNetButton *RangerNetButtonGroup::GetTopNormalButton() {
+    s32 positionIndex;
+    RangerNetButton *button;
 
-    for (v1 = 8; v1 <= 0xb; v1++) {
-        v2 = func_ov027_020e5724(v1);
-        if (v2 != 0) {
-            return v2;
-        }
-    }
-    return 0;
-}
-
-RangerNetButton *RangerNetButtonGroup::func_ov027_020e57a4() {
-    s32 v1;
-    RangerNetButton *v2;
-
-    for (v1 = 0xb; v1 >= 8; v1--) {
-        v2 = func_ov027_020e5724(v1);
-        if (v2 != 0) {
-            return v2;
+    for (positionIndex = 8; positionIndex <= 0xb; positionIndex++) {
+        button = GetNormalButtonAt(positionIndex);
+        if (button != NULL) {
+            return button;
         }
     }
-    return 0;
+    return NULL;
 }
 
-RangerNetButton *RangerNetButtonGroup::func_ov027_020e57d8(s32 a1) {
-    s32 v2;
-    RangerNetButton *v1;
+RangerNetButton *RangerNetButtonGroup::GetBottomNormalButton() {
+    s32 positionIndex;
+    RangerNetButton *button;
 
-    v1 = mButtons;
-    v2 = 0;
-    do {
-        if (a1 == v1->GetAction()) {
-            return &mButtons[v2];
+    for (positionIndex = 0xb; positionIndex >= 8; positionIndex--) {
+        button = GetNormalButtonAt(positionIndex);
+        if (button != NULL) {
+            return button;
         }
-        v2++;
-        v1++;
-    } while (v2 < 4);
-    return 0;
-}
-
-RangerNetButton *RangerNetButtonGroup::func_ov027_020e5824(s32 a1) {
-    s32 v2;
-    RangerNetButton *v1;
-
-    v1 = mButtons;
-    v2 = 0;
-    do {
-        if (a1 == v1->GetButtonId()) {
-            return &mButtons[v2];
-        }
-        v2++;
-        v1++;
-    } while (v2 < 4);
-    return 0;
-}
-
-void RangerNetButtonGroup::func_ov027_020e5870() {
-    s32 v1;
-    s32 v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
-    RangerNetButton *v5;
-    RangerNetButton *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-
-    v1 = mScene->HasAnySlotData();
-    v2 = mScene->HasAnyResult();
-    v3 = func_ov027_020e57d8(0xd9);
-    v4 = func_ov027_020e57d8(0xda);
-    v5 = func_ov027_020e57d8(0xdb);
-    v6 = func_ov027_020e57d8(0xdc);
-    v3->QueueNormalAnim();
-    v3->QueuePlace(4);
-    v3->QueueSetContent(2, 4, 0);
-    v3->QueueMove(8, 0xa);
-    v3->QueueSelectedAnim();
-    v3->QueueWait();
-    v7 = 1;
-    v8 = 9;
-    v4->QueueNormalAnim();
-    v4->QueuePlace(v7);
-    v9 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    v4->QueueSetContent(3, 5, v9);
-    if (v1 != FALSE) {
-        v4->QueueMove(9, 0xa);
-        v7 = 6;
-        v8 = 0xa;
     }
-    v4->QueueWait();
-    v5->QueueNormalAnim();
-    v5->QueuePlace(v7);
-    v10 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    v5->QueueSetContent(4, 6, v10);
-    if (v2 != FALSE) {
-        v5->QueueMove(v8, 0xa);
-        if (v1 != FALSE) {
-            v7 = 3;
-            v8 = 0xb;
+    return NULL;
+}
+
+RangerNetButton *RangerNetButtonGroup::GetButtonByAction(s32 action) {
+    s32 i;
+    RangerNetButton *button;
+
+    button = mButtons;
+    i = 0;
+    do {
+        if (action == button->GetAction()) {
+            return &mButtons[i];
+        }
+        i++;
+        button++;
+    } while (i < 4);
+    return NULL;
+}
+
+RangerNetButton *RangerNetButtonGroup::GetButtonById(s32 buttonId) {
+    s32 i;
+    RangerNetButton *button;
+
+    button = mButtons;
+    i = 0;
+    do {
+        if (buttonId == button->GetButtonId()) {
+            return &mButtons[i];
+        }
+        i++;
+        button++;
+    } while (i < 4);
+    return NULL;
+}
+
+void RangerNetButtonGroup::ShowTopMenu() {
+    BOOL hasSlotData;
+    BOOL hasResult;
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    s32 startPosition;
+    s32 rowPosition;
+    s32 slotMarker;
+    s32 resultMarker;
+
+    hasSlotData = mScene->HasAnySlotData();
+    hasResult = mScene->HasAnyResult();
+    firstButton = GetButtonByAction(0xd9);
+    secondButton = GetButtonByAction(0xda);
+    thirdButton = GetButtonByAction(0xdb);
+    fourthButton = GetButtonByAction(0xdc);
+    firstButton->QueueNormalAnim();
+    firstButton->QueuePlace(4);
+    firstButton->QueueSetContent(2, 4, 0);
+    firstButton->QueueMove(8, 0xa);
+    firstButton->QueueSelectedAnim();
+    firstButton->QueueWait();
+    startPosition = 1;
+    rowPosition = 9;
+    secondButton->QueueNormalAnim();
+    secondButton->QueuePlace(startPosition);
+    slotMarker = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
+    secondButton->QueueSetContent(3, 5, slotMarker);
+    if (hasSlotData != FALSE) {
+        secondButton->QueueMove(9, 0xa);
+        startPosition = 6;
+        rowPosition = 0xa;
+    }
+    secondButton->QueueWait();
+    thirdButton->QueueNormalAnim();
+    thirdButton->QueuePlace(startPosition);
+    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
+    thirdButton->QueueSetContent(4, 6, resultMarker);
+    if (hasResult != FALSE) {
+        thirdButton->QueueMove(rowPosition, 0xa);
+        if (hasSlotData != FALSE) {
+            startPosition = 3;
+            rowPosition = 0xb;
         } else {
-            v7 = 6;
-            v8 = 0xa;
+            startPosition = 6;
+            rowPosition = 0xa;
         }
     }
-    v5->QueueWait();
-    v6->QueueNormalAnim();
-    v6->QueuePlace(v7);
-    v6->QueueSetContent(5, 7, 2);
-    v6->QueueMove(v8, 0xa);
-    v6->QueueWait();
-    v6->QueueAction(0);
+    thirdButton->QueueWait();
+    fourthButton->QueueNormalAnim();
+    fourthButton->QueuePlace(startPosition);
+    fourthButton->QueueSetContent(5, 7, 2);
+    fourthButton->QueueMove(rowPosition, 0xa);
+    fourthButton->QueueWait();
+    fourthButton->QueueAction(0);
 }
 
-void RangerNetButtonGroup::func_ov027_020e5a3c() {
-    s32 v1;
-    s32 v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
-    RangerNetButton *v5;
-    RangerNetButton *v6;
-    s32 v7;
+void RangerNetButtonGroup::LeaveTopMenuForDownload() {
+    BOOL hasSlotData;
+    BOOL hasResult;
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    s32 exitPosition;
 
-    v1 = mScene->HasAnySlotData();
-    v2 = mScene->HasAnyResult();
-    v3 = func_ov027_020e57d8(4);
-    v4 = func_ov027_020e57d8(5);
-    v5 = func_ov027_020e57d8(6);
-    v6 = func_ov027_020e57d8(7);
-    v3->QueueAnim2();
-    v3->QueueDelay(0x1e);
-    v3->QueueWait();
-    v3->QueueAnim3();
-    v7 = 1;
-    if (v1 != FALSE) {
-        v4->QueueNormalAnim();
-        v4->QueueMove(v7, 0xa);
-        v7 = 6;
+    hasSlotData = mScene->HasAnySlotData();
+    hasResult = mScene->HasAnyResult();
+    firstButton = GetButtonByAction(4);
+    secondButton = GetButtonByAction(5);
+    thirdButton = GetButtonByAction(6);
+    fourthButton = GetButtonByAction(7);
+    firstButton->QueueAnim2();
+    firstButton->QueueDelay(0x1e);
+    firstButton->QueueWait();
+    firstButton->QueueAnim3();
+    exitPosition = 1;
+    if (hasSlotData != FALSE) {
+        secondButton->QueueNormalAnim();
+        secondButton->QueueMove(exitPosition, 0xa);
+        exitPosition = 6;
     }
-    v4->QueueWait();
-    if (v2 != FALSE) {
-        v5->QueueNormalAnim();
-        v5->QueueMove(v7, 0xa);
-        v7 = v1 != FALSE ? 3 : 6;
+    secondButton->QueueWait();
+    if (hasResult != FALSE) {
+        thirdButton->QueueNormalAnim();
+        thirdButton->QueueMove(exitPosition, 0xa);
+        exitPosition = hasSlotData != FALSE ? 3 : 6;
     }
-    v5->QueueWait();
-    v6->QueueNormalAnim();
-    v6->QueueMove(v7, 0xa);
-    v6->QueueWait();
-    v3->QueueAction(0xd6);
+    thirdButton->QueueWait();
+    fourthButton->QueueNormalAnim();
+    fourthButton->QueueMove(exitPosition, 0xa);
+    fourthButton->QueueWait();
+    firstButton->QueueAction(0xd6);
 }
 
-void RangerNetButtonGroup::func_ov027_020e5b54() {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
+void RangerNetButtonGroup::ShowDownloadMenu() {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
 
-    v1 = func_ov027_020e57d8(4);
-    v2 = func_ov027_020e57d8(5);
-    v3 = func_ov027_020e57d8(6);
-    v4 = func_ov027_020e57d8(7);
-    v1->QueueSetContent(1, 0xd9, 0);
-    v1->QueueWait();
-    v2->QueuePlace(0xd);
-    v2->QueueSetContent(6, 0xe, 2);
-    v2->QueueMove(9, 0xa);
-    v2->QueueWait();
-    v2->QueueSelectedAnim();
-    v3->QueuePlace(0xd);
-    v3->QueueSetContent(7, 0x4a, 1);
+    firstButton = GetButtonByAction(4);
+    secondButton = GetButtonByAction(5);
+    thirdButton = GetButtonByAction(6);
+    fourthButton = GetButtonByAction(7);
+    firstButton->QueueSetContent(1, 0xd9, 0);
+    firstButton->QueueWait();
+    secondButton->QueuePlace(0xd);
+    secondButton->QueueSetContent(6, 0xe, 2);
+    secondButton->QueueMove(9, 0xa);
+    secondButton->QueueWait();
+    secondButton->QueueSelectedAnim();
+    thirdButton->QueuePlace(0xd);
+    thirdButton->QueueSetContent(7, 0x4a, 1);
     if (mScene->IsBroadcastFound() != FALSE) {
-        v3->QueueDelay(5);
-        v3->QueueMove(0xa, 0xa);
+        thirdButton->QueueDelay(5);
+        thirdButton->QueueMove(0xa, 0xa);
     }
-    v3->QueueWait();
-    v4->QueueSetContent(1, 0xda, 0);
-    v4->QueueWait();
-    v4->QueueAction(0);
+    thirdButton->QueueWait();
+    fourthButton->QueueSetContent(1, 0xda, 0);
+    fourthButton->QueueWait();
+    fourthButton->QueueAction(0);
 }
 
-void RangerNetButtonGroup::func_ov027_020e5c74() {
-    s32 v1;
-    s32 v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
-    RangerNetButton *v5;
-    RangerNetButton *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+void RangerNetButtonGroup::ReturnToTopMenuFromDownload() {
+    BOOL hasSlotData;
+    BOOL hasResult;
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    s32 startPosition;
+    s32 rowPosition;
+    s32 slotMarker;
+    s32 resultMarker;
 
-    v1 = mScene->HasAnySlotData();
-    v2 = mScene->HasAnyResult();
-    v3 = func_ov027_020e57d8(0xd9);
-    v4 = func_ov027_020e57d8(0xe);
-    v5 = func_ov027_020e57d8(0x4a);
-    v6 = func_ov027_020e57d8(0xda);
-    v3->QueueDelay(0xa);
-    v3->QueueNormalAnim();
-    v3->QueueWait();
-    v4->QueueNormalAnim();
-    v4->QueueMove(1, 0xa);
-    v4->QueueWait();
+    hasSlotData = mScene->HasAnySlotData();
+    hasResult = mScene->HasAnyResult();
+    firstButton = GetButtonByAction(0xd9);
+    secondButton = GetButtonByAction(0xe);
+    thirdButton = GetButtonByAction(0x4a);
+    fourthButton = GetButtonByAction(0xda);
+    firstButton->QueueDelay(0xa);
+    firstButton->QueueNormalAnim();
+    firstButton->QueueWait();
+    secondButton->QueueNormalAnim();
+    secondButton->QueueMove(1, 0xa);
+    secondButton->QueueWait();
     if (mScene->IsBroadcastFound() != FALSE) {
-        v5->QueueNormalAnim();
-        v5->QueueMove(6, 0xa);
+        thirdButton->QueueNormalAnim();
+        thirdButton->QueueMove(6, 0xa);
     }
-    v5->QueueWait();
-    v6->QueueSetContent(5, 7, 2);
-    v6->QueueWait();
-    v3->QueueDelay(0xa);
-    v3->QueueSetContent(1, 4, 0);
-    v3->QueueSelectedAnim();
-    v3->QueueWait();
-    v7 = 1;
-    v8 = 9;
-    v4->QueueNormalAnim();
-    v4->QueuePlace(v7);
-    v9 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    v4->QueueSetContent(3, 5, v9);
-    if (v1 != FALSE) {
-        v4->QueueMove(9, 0xa);
-        v7 = 6;
-        v8 = 0xa;
+    thirdButton->QueueWait();
+    fourthButton->QueueSetContent(5, 7, 2);
+    fourthButton->QueueWait();
+    firstButton->QueueDelay(0xa);
+    firstButton->QueueSetContent(1, 4, 0);
+    firstButton->QueueSelectedAnim();
+    firstButton->QueueWait();
+    startPosition = 1;
+    rowPosition = 9;
+    secondButton->QueueNormalAnim();
+    secondButton->QueuePlace(startPosition);
+    slotMarker = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
+    secondButton->QueueSetContent(3, 5, slotMarker);
+    if (hasSlotData != FALSE) {
+        secondButton->QueueMove(9, 0xa);
+        startPosition = 6;
+        rowPosition = 0xa;
     }
-    v4->QueueWait();
-    v5->QueueNormalAnim();
-    v5->QueuePlace(v7);
-    v10 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    v5->QueueSetContent(4, 6, v10);
-    if (v2 != FALSE) {
-        v5->QueueMove(v8, 0xa);
-        if (v1 != FALSE) {
-            v7 = 3;
-            v8 = 0xb;
+    secondButton->QueueWait();
+    thirdButton->QueueNormalAnim();
+    thirdButton->QueuePlace(startPosition);
+    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
+    thirdButton->QueueSetContent(4, 6, resultMarker);
+    if (hasResult != FALSE) {
+        thirdButton->QueueMove(rowPosition, 0xa);
+        if (hasSlotData != FALSE) {
+            startPosition = 3;
+            rowPosition = 0xb;
         } else {
-            v7 = 6;
-            v8 = 0xa;
+            startPosition = 6;
+            rowPosition = 0xa;
         }
     }
-    v5->QueueWait();
-    v6->QueueNormalAnim();
-    v6->QueuePlace(v7);
-    v6->QueueSetContent(5, 7, 2);
-    v6->QueueMove(v8, 0xa);
-    v6->QueueWait();
-    v6->QueueAction(0);
+    thirdButton->QueueWait();
+    fourthButton->QueueNormalAnim();
+    fourthButton->QueuePlace(startPosition);
+    fourthButton->QueueSetContent(5, 7, 2);
+    fourthButton->QueueMove(rowPosition, 0xa);
+    fourthButton->QueueWait();
+    fourthButton->QueueAction(0);
 }
 
-void RangerNetButtonGroup::func_ov027_020e5eb0() {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
+void RangerNetButtonGroup::LeaveDownloadMenuForMissions() {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
 
-    v1 = func_ov027_020e57d8(0xd9);
-    v2 = func_ov027_020e57d8(0xe);
-    v3 = func_ov027_020e57d8(0x4a);
-    v4 = func_ov027_020e57d8(0xda);
-    v1->QueueMove(0, 0xa);
-    v1->QueueWait();
-    v2->QueueAnim2();
-    v2->QueueDelay(0xa);
-    v2->QueueMove(0xc, 0xa);
-    v2->QueueWait();
+    firstButton = GetButtonByAction(0xd9);
+    secondButton = GetButtonByAction(0xe);
+    thirdButton = GetButtonByAction(0x4a);
+    fourthButton = GetButtonByAction(0xda);
+    firstButton->QueueMove(0, 0xa);
+    firstButton->QueueWait();
+    secondButton->QueueAnim2();
+    secondButton->QueueDelay(0xa);
+    secondButton->QueueMove(0xc, 0xa);
+    secondButton->QueueWait();
     if (mScene->IsBroadcastFound() != FALSE) {
-        v3->QueueNormalAnim();
-        v3->QueueMove(6, 0xa);
+        thirdButton->QueueNormalAnim();
+        thirdButton->QueueMove(6, 0xa);
     }
-    v3->QueueWait();
-    v4->QueueWait();
-    v4->QueueAction(0xf);
+    thirdButton->QueueWait();
+    fourthButton->QueueWait();
+    fourthButton->QueueAction(0xf);
 }
 
-void RangerNetButtonGroup::func_ov027_020e5f80(s32 *ba1, s32 a2, s32 a3) {
-    struct UnkS32x3 *a1 = (struct UnkS32x3 *) ba1;
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void RangerNetButtonGroup::ShowMissionPage(s32 *missions, s32 showsHeading, s32 action) {
+    struct UnkS32x3 *missionList = (struct UnkS32x3 *) missions;
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    s32 firstMission;
+    s32 secondMission;
+    s32 thirdMission;
 
-    v1 = func_ov027_020e5824(0);
-    v2 = func_ov027_020e5824(1);
-    v3 = func_ov027_020e5824(2);
-    v4 = func_ov027_020e5824(3);
-    if (a2 != 0) {
-        v1->QueuePlace(4);
-        v1->QueueAnim3();
-        v1->QueueSetContent(6, 0xd9, 0);
-        v1->QueueMove(8, 0xa);
+    firstButton = GetButtonById(0);
+    secondButton = GetButtonById(1);
+    thirdButton = GetButtonById(2);
+    fourthButton = GetButtonById(3);
+    if (showsHeading != FALSE) {
+        firstButton->QueuePlace(4);
+        firstButton->QueueAnim3();
+        firstButton->QueueSetContent(6, 0xd9, 0);
+        firstButton->QueueMove(8, 0xa);
     }
-    v1->QueueWait();
-    v2->QueuePlace(0xd);
-    v2->QueueNormalAnim();
-    v5 = a1->mUnk_00;
-    v2->QueueSetContent(v5 + 0xe, v5 + 0x24, 0);
-    v2->QueueMove(9, 0xa);
-    v2->QueueWait();
-    v2->QueueSelectedAnim();
-    v3->QueuePlace(0xd);
-    v3->QueueNormalAnim();
-    v6 = a1->mUnk_04;
-    if (v6 >= 0) {
-        v3->QueueSetContent(v6 + 0xe, v6 + 0x24, 0);
-        v3->QueueDelay(5);
-        v3->QueueMove(0xa, 0xa);
+    firstButton->QueueWait();
+    secondButton->QueuePlace(0xd);
+    secondButton->QueueNormalAnim();
+    firstMission = missionList->mUnk_00;
+    secondButton->QueueSetContent(firstMission + 0xe, firstMission + 0x24, 0);
+    secondButton->QueueMove(9, 0xa);
+    secondButton->QueueWait();
+    secondButton->QueueSelectedAnim();
+    thirdButton->QueuePlace(0xd);
+    thirdButton->QueueNormalAnim();
+    secondMission = missionList->mUnk_04;
+    if (secondMission >= 0) {
+        thirdButton->QueueSetContent(secondMission + 0xe, secondMission + 0x24, 0);
+        thirdButton->QueueDelay(5);
+        thirdButton->QueueMove(0xa, 0xa);
     } else {
-        v3->QueueSetContent(1, 0xda, 0);
+        thirdButton->QueueSetContent(1, 0xda, 0);
     }
-    v3->QueueWait();
-    v4->QueuePlace(0xd);
-    v4->QueueNormalAnim();
-    v7 = a1->mUnk_08;
-    if (v7 >= 0) {
-        v4->QueueSetContent(v7 + 0xe, v7 + 0x24, 0);
-        v4->QueueDelay(0xa);
-        v4->QueueMove(0xb, 0xa);
+    thirdButton->QueueWait();
+    fourthButton->QueuePlace(0xd);
+    fourthButton->QueueNormalAnim();
+    thirdMission = missionList->mUnk_08;
+    if (thirdMission >= 0) {
+        fourthButton->QueueSetContent(thirdMission + 0xe, thirdMission + 0x24, 0);
+        fourthButton->QueueDelay(0xa);
+        fourthButton->QueueMove(0xb, 0xa);
     } else {
-        v4->QueueSetContent(1, 0xdb, 0);
+        fourthButton->QueueSetContent(1, 0xdb, 0);
     }
-    v4->QueueWait();
-    v4->QueueAction(a3);
+    fourthButton->QueueWait();
+    fourthButton->QueueAction(action);
 }
 
-void RangerNetButtonGroup::func_ov027_020e6144(s32 a1) {
-    RangerNetButton *v7;
-    s32 v6;
-    s32 v5;
-    s32 v4;
-    RangerNetButton *v3;
-    RangerNetButton *v2;
-    RangerNetButton *v1;
+void RangerNetButtonGroup::PickMission(s32 pickedAction) {
+    RangerNetButton *current;
+    s32 action;
+    s32 i;
+    s32 sideOffset;
+    RangerNetButton *button;
+    RangerNetButton *pickedButton;
+    RangerNetButton *headingButton;
 
-    v1 = func_ov027_020e57d8(0xd9);
-    v2 = func_ov027_020e57d8(a1);
-    v1->QueueMove(0, 0xa);
-    v1->QueueWait();
-    v1->QueueAction(0x35);
-    v2->QueueAnim2();
-    v2->QueueDelay(0xa);
-    v2->QueueMove(0xc, 0xa);
-    v2->QueueWait();
-    v3 = &mButtons[1];
-    v4 = 4;
-    v5 = 1;
+    headingButton = GetButtonByAction(0xd9);
+    pickedButton = GetButtonByAction(pickedAction);
+    headingButton->QueueMove(0, 0xa);
+    headingButton->QueueWait();
+    headingButton->QueueAction(0x35);
+    pickedButton->QueueAnim2();
+    pickedButton->QueueDelay(0xa);
+    pickedButton->QueueMove(0xc, 0xa);
+    pickedButton->QueueWait();
+    button = &mButtons[1];
+    sideOffset = 4;
+    i = 1;
     do {
-        v6 = v3->GetAction();
-        if (v6 != a1) {
-            v7 = v3;
-            if ((u32) (v6 - 0xd9) <= 3) {
-                v7->QueueWait();
+        action = button->GetAction();
+        if (action != pickedAction) {
+            current = button;
+            if ((u32) (action - 0xd9) <= 3) {
+                current->QueueWait();
             } else {
-                v7->QueueNormalAnim();
-                v3->QueueMove(v4 + v5, 0xa);
-                v3->QueueWait();
-                v4 = v4 == 4 ? 0 : 4;
+                current->QueueNormalAnim();
+                button->QueueMove(sideOffset + i, 0xa);
+                button->QueueWait();
+                sideOffset = sideOffset == 4 ? 0 : 4;
             }
         }
-        v5++;
-        v3++;
-    } while (v5 < 4);
+        i++;
+        button++;
+    } while (i < 4);
 }
 
-void RangerNetButtonGroup::func_ov027_020e6238(s32 a1, s32 a2) {
-    RangerNetButton *v5;
-    s32 v4;
-    RangerNetButton *v3;
-    s32 v2;
-    RangerNetButton *v1;
+void RangerNetButtonGroup::HideMissionPage(s32 endAction, s32 hidesHeading) {
+    RangerNetButton *current;
+    s32 i;
+    RangerNetButton *button;
+    s32 sideOffset;
+    RangerNetButton *headingButton;
 
-    v1 = func_ov027_020e57d8(0xd9);
-    if (a2 != 0) {
-        v1->QueueMove(0, 0xa);
+    headingButton = GetButtonByAction(0xd9);
+    if (hidesHeading != FALSE) {
+        headingButton->QueueMove(0, 0xa);
     }
-    v1->QueueWait();
-    v2 = 4;
-    v3 = &mButtons[1];
-    v4 = 1;
+    headingButton->QueueWait();
+    sideOffset = 4;
+    button = &mButtons[1];
+    i = 1;
     do {
-        v5 = v3;
-        if ((u32) (v3->GetAction() - 0xd9) <= 3) {
-            v5->QueueWait();
+        current = button;
+        if ((u32) (button->GetAction() - 0xd9) <= 3) {
+            current->QueueWait();
         } else {
-            v5->QueueNormalAnim();
-            v3->QueueMove(v2 + v4, 0xa);
-            v3->QueueWait();
-            v2 = v2 == 4 ? 0 : 4;
+            current->QueueNormalAnim();
+            button->QueueMove(sideOffset + i, 0xa);
+            button->QueueWait();
+            sideOffset = sideOffset == 4 ? 0 : 4;
         }
-        v4++;
-        v3++;
-    } while (v4 < 4);
-    if (a1 == 0xd9) {
+        i++;
+        button++;
+    } while (i < 4);
+    if (endAction == 0xd9) {
         return;
     }
-    (this)->func_ov027_020e62f8(a1);
+    (this)->SetDownloadMenuContent(endAction);
 }
 
-void RangerNetButtonGroup::func_ov027_020e62f8(s32 a1) {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
+void RangerNetButtonGroup::SetDownloadMenuContent(s32 endAction) {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
 
-    v1 = func_ov027_020e5824(0);
-    v2 = func_ov027_020e5824(1);
-    v3 = func_ov027_020e5824(2);
-    v4 = func_ov027_020e5824(3);
-    v1->QueueSetContent(1, 0xd9, 0);
-    v2->QueueSetContent(6, 0xe, 2);
-    v3->QueueSetContent(7, 0x4a, 1);
-    v4->QueueSetContent(1, 0xda, 0);
-    v4->QueueAction(a1);
+    firstButton = GetButtonById(0);
+    secondButton = GetButtonById(1);
+    thirdButton = GetButtonById(2);
+    fourthButton = GetButtonById(3);
+    firstButton->QueueSetContent(1, 0xd9, 0);
+    secondButton->QueueSetContent(6, 0xe, 2);
+    thirdButton->QueueSetContent(7, 0x4a, 1);
+    fourthButton->QueueSetContent(1, 0xda, 0);
+    fourthButton->QueueAction(endAction);
 }
 
-void RangerNetButtonGroup::func_ov027_020e63a0() {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
+void RangerNetButtonGroup::LeaveDownloadMenuForBroadcast() {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
 
-    v1 = func_ov027_020e57d8(0xd9);
-    v2 = func_ov027_020e57d8(0xe);
-    v3 = func_ov027_020e57d8(0x4a);
-    v4 = func_ov027_020e57d8(0xda);
-    v1->QueueMove(0, 0xa);
-    v1->QueueWait();
-    v2->QueueNormalAnim();
-    v2->QueueMove(5, 0xa);
-    v2->QueueWait();
-    v3->QueueAnim2();
-    v3->QueueDelay(0xa);
-    v3->QueueMove(0xc, 0xa);
-    v3->QueueWait();
-    v4->QueueWait();
-    v4->QueueAction(0x4b);
+    firstButton = GetButtonByAction(0xd9);
+    secondButton = GetButtonByAction(0xe);
+    thirdButton = GetButtonByAction(0x4a);
+    fourthButton = GetButtonByAction(0xda);
+    firstButton->QueueMove(0, 0xa);
+    firstButton->QueueWait();
+    secondButton->QueueNormalAnim();
+    secondButton->QueueMove(5, 0xa);
+    secondButton->QueueWait();
+    thirdButton->QueueAnim2();
+    thirdButton->QueueDelay(0xa);
+    thirdButton->QueueMove(0xc, 0xa);
+    thirdButton->QueueWait();
+    fourthButton->QueueWait();
+    fourthButton->QueueAction(0x4b);
 }
 
-void RangerNetButtonGroup::func_ov027_020e6460(s32 a1, s32 a2) {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
+void RangerNetButtonGroup::ShowBroadcastMission(s32 missionIndex, s32 endAction) {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
 
-    v1 = func_ov027_020e5824(0);
-    v2 = func_ov027_020e5824(1);
-    v3 = func_ov027_020e5824(2);
-    v4 = func_ov027_020e5824(3);
-    v1->QueueSetContent(1, 0xd9, 0);
-    v1->QueueAnim3();
-    v1->QueuePlace(4);
-    v1->QueueMove(8, 0xa);
-    v1->QueueWait();
-    v2->QueueNormalAnim();
-    v2->QueueSetContent(a1 + 0xe, a1 + 0x54, 0);
-    v2->QueuePlace(0xd);
-    v2->QueueMove(9, 0xa);
-    v2->QueueSelectedAnim();
-    v2->QueueWait();
-    v2->QueueAction(a2);
-    v3->QueueWait();
-    v4->QueueWait();
+    firstButton = GetButtonById(0);
+    secondButton = GetButtonById(1);
+    thirdButton = GetButtonById(2);
+    fourthButton = GetButtonById(3);
+    firstButton->QueueSetContent(1, 0xd9, 0);
+    firstButton->QueueAnim3();
+    firstButton->QueuePlace(4);
+    firstButton->QueueMove(8, 0xa);
+    firstButton->QueueWait();
+    secondButton->QueueNormalAnim();
+    secondButton->QueueSetContent(missionIndex + 0xe, missionIndex + 0x54, 0);
+    secondButton->QueuePlace(0xd);
+    secondButton->QueueMove(9, 0xa);
+    secondButton->QueueSelectedAnim();
+    secondButton->QueueWait();
+    secondButton->QueueAction(endAction);
+    thirdButton->QueueWait();
+    fourthButton->QueueWait();
 }
 
-void RangerNetButtonGroup::func_ov027_020e6554() {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
+void RangerNetButtonGroup::PickBroadcastMission() {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
 
-    v1 = func_ov027_020e5824(0);
-    v2 = func_ov027_020e5824(1);
-    v3 = func_ov027_020e5824(2);
-    v4 = func_ov027_020e5824(3);
-    v1->QueueMove(0, 0xa);
-    v1->QueueWait();
-    v1->QueueAction(0x60);
-    v2->QueueAnim2();
-    v2->QueueDelay(0xa);
-    v2->QueueMove(0xc, 0xa);
-    v2->QueueWait();
-    v3->QueueWait();
-    v4->QueueWait();
+    firstButton = GetButtonById(0);
+    secondButton = GetButtonById(1);
+    thirdButton = GetButtonById(2);
+    fourthButton = GetButtonById(3);
+    firstButton->QueueMove(0, 0xa);
+    firstButton->QueueWait();
+    firstButton->QueueAction(0x60);
+    secondButton->QueueAnim2();
+    secondButton->QueueDelay(0xa);
+    secondButton->QueueMove(0xc, 0xa);
+    secondButton->QueueWait();
+    thirdButton->QueueWait();
+    fourthButton->QueueWait();
 }
 
-void RangerNetButtonGroup::func_ov027_020e65fc(s32 a1) {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
+void RangerNetButtonGroup::HideBroadcastMission(s32 endAction) {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
 
-    v1 = func_ov027_020e5824(0);
-    v2 = func_ov027_020e5824(1);
-    v3 = func_ov027_020e5824(2);
-    v4 = func_ov027_020e5824(3);
-    v1->QueueMove(0, 0xa);
-    v1->QueueWait();
-    v2->QueueNormalAnim();
-    v2->QueueMove(5, 0xa);
-    v2->QueueWait();
-    v3->QueueWait();
-    v4->QueueWait();
-    func_ov027_020e669c(a1);
+    firstButton = GetButtonById(0);
+    secondButton = GetButtonById(1);
+    thirdButton = GetButtonById(2);
+    fourthButton = GetButtonById(3);
+    firstButton->QueueMove(0, 0xa);
+    firstButton->QueueWait();
+    secondButton->QueueNormalAnim();
+    secondButton->QueueMove(5, 0xa);
+    secondButton->QueueWait();
+    thirdButton->QueueWait();
+    fourthButton->QueueWait();
+    SetDownloadMenuContentUnmarked(endAction);
 }
 
-void RangerNetButtonGroup::func_ov027_020e669c(s32 a1) {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
+void RangerNetButtonGroup::SetDownloadMenuContentUnmarked(s32 endAction) {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
 
-    v1 = func_ov027_020e5824(0);
-    v2 = func_ov027_020e5824(1);
-    v3 = func_ov027_020e5824(2);
-    v4 = func_ov027_020e5824(3);
-    v1->QueueSetContent(2, 0xd9, 0);
-    v1->QueueWait();
-    v2->QueueSetContent(6, 0xe, 0);
-    v2->QueueWait();
-    v3->QueueSetContent(7, 0x4a, 0);
-    v3->QueueWait();
-    v4->QueueSetContent(1, 0xda, 0);
-    v4->QueueWait();
-    v4->QueueAction(a1);
+    firstButton = GetButtonById(0);
+    secondButton = GetButtonById(1);
+    thirdButton = GetButtonById(2);
+    fourthButton = GetButtonById(3);
+    firstButton->QueueSetContent(2, 0xd9, 0);
+    firstButton->QueueWait();
+    secondButton->QueueSetContent(6, 0xe, 0);
+    secondButton->QueueWait();
+    thirdButton->QueueSetContent(7, 0x4a, 0);
+    thirdButton->QueueWait();
+    fourthButton->QueueSetContent(1, 0xda, 0);
+    fourthButton->QueueWait();
+    fourthButton->QueueAction(endAction);
 }
 
-void RangerNetButtonGroup::func_ov027_020e6764() {
-    s32 v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
-    RangerNetButton *v5;
-    s32 v6;
+void RangerNetButtonGroup::LeaveTopMenuForSlots() {
+    BOOL hasResult;
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    s32 exitPosition;
 
-    v1 = mScene->HasAnyResult();
-    v2 = func_ov027_020e57d8(4);
-    v3 = func_ov027_020e57d8(5);
-    v4 = func_ov027_020e57d8(6);
-    v5 = func_ov027_020e57d8(7);
-    v2->QueueNormalAnim();
-    v2->QueueMove(0, 0xa);
-    v2->QueueWait();
-    v3->QueueAnim2();
-    v3->QueueDelay(0x28);
-    v3->QueueMove(8, 0xa);
-    v3->QueueAnim3();
-    v3->QueueWait();
-    v6 = 6;
-    if (v1 != FALSE) {
-        v4->QueueNormalAnim();
-        v4->QueueMove(v6, 0xa);
-        v6 = 3;
+    hasResult = mScene->HasAnyResult();
+    firstButton = GetButtonByAction(4);
+    secondButton = GetButtonByAction(5);
+    thirdButton = GetButtonByAction(6);
+    fourthButton = GetButtonByAction(7);
+    firstButton->QueueNormalAnim();
+    firstButton->QueueMove(0, 0xa);
+    firstButton->QueueWait();
+    secondButton->QueueAnim2();
+    secondButton->QueueDelay(0x28);
+    secondButton->QueueMove(8, 0xa);
+    secondButton->QueueAnim3();
+    secondButton->QueueWait();
+    exitPosition = 6;
+    if (hasResult != FALSE) {
+        thirdButton->QueueNormalAnim();
+        thirdButton->QueueMove(exitPosition, 0xa);
+        exitPosition = 3;
     }
-    v4->QueueWait();
-    v5->QueueNormalAnim();
-    v5->QueueMove(v6, 0xa);
-    v5->QueueWait();
+    thirdButton->QueueWait();
+    fourthButton->QueueNormalAnim();
+    fourthButton->QueueMove(exitPosition, 0xa);
+    fourthButton->QueueWait();
 }
 
-void RangerNetButtonGroup::func_ov027_020e6860() {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+void RangerNetButtonGroup::ShowSlotMenu() {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    s32 unlistedRow;
+    s32 unlistedDelay;
+    BOOL selectsUnlisted;
+    s32 listedMarker;
+    s32 unlistedMarker;
 
-    v1 = func_ov027_020e57d8(4);
-    v2 = func_ov027_020e57d8(5);
-    v3 = func_ov027_020e57d8(6);
-    v4 = func_ov027_020e57d8(7);
-    v2->QueueSetContent(1, 0xd9, 0);
-    v2->QueueWait();
-    v5 = 9;
-    v6 = 0;
-    v7 = 1;
-    v1->QueuePlace(0xd);
-    v8 = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
-    v1->QueueSetContent(8, 0x75, v8);
+    firstButton = GetButtonByAction(4);
+    secondButton = GetButtonByAction(5);
+    thirdButton = GetButtonByAction(6);
+    fourthButton = GetButtonByAction(7);
+    secondButton->QueueSetContent(1, 0xd9, 0);
+    secondButton->QueueWait();
+    unlistedRow = 9;
+    unlistedDelay = 0;
+    selectsUnlisted = TRUE;
+    firstButton->QueuePlace(0xd);
+    listedMarker = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
+    firstButton->QueueSetContent(8, 0x75, listedMarker);
     if (mScene->HasAnyListedSlotData() != FALSE) {
-        v1->QueueMove(9, 0xa);
-        v1->QueueWait();
-        v1->QueueSelectedAnim();
-        v7 = 0;
-        v5 = 0xa;
-        v6 = 5;
+        firstButton->QueueMove(9, 0xa);
+        firstButton->QueueWait();
+        firstButton->QueueSelectedAnim();
+        selectsUnlisted = FALSE;
+        unlistedRow = 0xa;
+        unlistedDelay = 5;
     } else {
-        v1->QueueWait();
+        firstButton->QueueWait();
     }
-    v3->QueuePlace(0xd);
-    v9 = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
-    v3->QueueSetContent(9, 0x79, v9);
+    thirdButton->QueuePlace(0xd);
+    unlistedMarker = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
+    thirdButton->QueueSetContent(9, 0x79, unlistedMarker);
     if (mScene->HasAnyUnlistedSlotData() != FALSE) {
-        v3->QueueDelay(v6);
-        v3->QueueMove(v5, 0xa);
-        v3->QueueWait();
-        if (v7 != 0) {
-            v3->QueueSelectedAnim();
+        thirdButton->QueueDelay(unlistedDelay);
+        thirdButton->QueueMove(unlistedRow, 0xa);
+        thirdButton->QueueWait();
+        if (selectsUnlisted != FALSE) {
+            thirdButton->QueueSelectedAnim();
         }
     } else {
-        v3->QueueWait();
+        thirdButton->QueueWait();
     }
-    v4->QueueSetContent(1, 0xda, 0);
-    v4->QueueWait();
-    v4->QueueAction(0);
+    fourthButton->QueueSetContent(1, 0xda, 0);
+    fourthButton->QueueWait();
+    fourthButton->QueueAction(0);
 }
 
-void RangerNetButtonGroup::func_ov027_020e69e8() {
-    s32 v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
-    RangerNetButton *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+void RangerNetButtonGroup::ReturnToTopMenuFromSlots() {
+    BOOL hasResult;
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    s32 exitPosition;
+    s32 slotMarker;
+    s32 startPosition;
+    s32 rowPosition;
+    s32 resultMarker;
 
-    v1 = mScene->HasAnyResult();
-    v2 = func_ov027_020e57d8(0xd9);
-    v3 = func_ov027_020e57d8(0x75);
-    v4 = func_ov027_020e57d8(0x79);
-    v5 = func_ov027_020e57d8(0xda);
-    v2->QueueDelay(0xa);
-    v2->QueueNormalAnim();
-    v2->QueueMove(9, 0xa);
-    v2->QueueWait();
-    v6 = 1;
+    hasResult = mScene->HasAnyResult();
+    firstButton = GetButtonByAction(0xd9);
+    secondButton = GetButtonByAction(0x75);
+    thirdButton = GetButtonByAction(0x79);
+    fourthButton = GetButtonByAction(0xda);
+    firstButton->QueueDelay(0xa);
+    firstButton->QueueNormalAnim();
+    firstButton->QueueMove(9, 0xa);
+    firstButton->QueueWait();
+    exitPosition = 1;
     if (mScene->HasAnyListedSlotData() != FALSE) {
-        v3->QueueNormalAnim();
-        v3->QueueMove(v6, 0xa);
-        v6 = 6;
+        secondButton->QueueNormalAnim();
+        secondButton->QueueMove(exitPosition, 0xa);
+        exitPosition = 6;
     }
-    v3->QueueWait();
+    secondButton->QueueWait();
     if (mScene->HasAnyUnlistedSlotData() != FALSE) {
-        v4->QueueNormalAnim();
-        v4->QueueMove(v6, 0xa);
+        thirdButton->QueueNormalAnim();
+        thirdButton->QueueMove(exitPosition, 0xa);
     }
-    v4->QueueWait();
-    v5->QueueWait();
-    v3->QueueNormalAnim();
-    v3->QueuePlace(0);
-    v3->QueueSetContent(2, 4, 0);
-    v3->QueueMove(8, 0xa);
-    v3->QueueWait();
-    v7 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    v2->QueueSetContent(1, 5, v7);
-    v2->QueueDelay(0xa);
-    v2->QueueSelectedAnim();
-    v2->QueueWait();
-    v8 = 6;
-    v9 = 0xa;
-    v4->QueueNormalAnim();
-    v4->QueuePlace(v8);
-    v10 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    v4->QueueSetContent(4, 6, v10);
-    if (v1 != FALSE) {
-        v4->QueueMove(0xa, 0xa);
-        v8 = 3;
-        v9 = 0xb;
+    thirdButton->QueueWait();
+    fourthButton->QueueWait();
+    secondButton->QueueNormalAnim();
+    secondButton->QueuePlace(0);
+    secondButton->QueueSetContent(2, 4, 0);
+    secondButton->QueueMove(8, 0xa);
+    secondButton->QueueWait();
+    slotMarker = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
+    firstButton->QueueSetContent(1, 5, slotMarker);
+    firstButton->QueueDelay(0xa);
+    firstButton->QueueSelectedAnim();
+    firstButton->QueueWait();
+    startPosition = 6;
+    rowPosition = 0xa;
+    thirdButton->QueueNormalAnim();
+    thirdButton->QueuePlace(startPosition);
+    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
+    thirdButton->QueueSetContent(4, 6, resultMarker);
+    if (hasResult != FALSE) {
+        thirdButton->QueueMove(0xa, 0xa);
+        startPosition = 3;
+        rowPosition = 0xb;
     }
-    v4->QueueWait();
-    v5->QueueNormalAnim();
-    v5->QueuePlace(v8);
-    v5->QueueSetContent(5, 7, 2);
-    v5->QueueMove(v9, 0xa);
-    v5->QueueWait();
-    v5->QueueAction(0);
+    thirdButton->QueueWait();
+    fourthButton->QueueNormalAnim();
+    fourthButton->QueuePlace(startPosition);
+    fourthButton->QueueSetContent(5, 7, 2);
+    fourthButton->QueueMove(rowPosition, 0xa);
+    fourthButton->QueueWait();
+    fourthButton->QueueAction(0);
 }
 
-void RangerNetButtonGroup::func_ov027_020e6c10() {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
+void RangerNetButtonGroup::LeaveSlotMenuForListedSlots() {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
 
-    v1 = func_ov027_020e57d8(0xd9);
-    v2 = func_ov027_020e57d8(0x75);
-    v3 = func_ov027_020e57d8(0x79);
-    v4 = func_ov027_020e57d8(0xda);
-    v1->QueueMove(0, 0xa);
-    v1->QueueNormalAnim();
-    v1->QueueWait();
-    v2->QueueSetContent(1, 0xdb, 0);
-    v2->QueueAnim2();
-    v2->QueueDelay(0xa);
-    v2->QueueMove(8, 0xa);
-    v2->QueueAnim3();
-    v2->QueueWait();
+    firstButton = GetButtonByAction(0xd9);
+    secondButton = GetButtonByAction(0x75);
+    thirdButton = GetButtonByAction(0x79);
+    fourthButton = GetButtonByAction(0xda);
+    firstButton->QueueMove(0, 0xa);
+    firstButton->QueueNormalAnim();
+    firstButton->QueueWait();
+    secondButton->QueueSetContent(1, 0xdb, 0);
+    secondButton->QueueAnim2();
+    secondButton->QueueDelay(0xa);
+    secondButton->QueueMove(8, 0xa);
+    secondButton->QueueAnim3();
+    secondButton->QueueWait();
     if (mScene->HasAnyUnlistedSlotData() != FALSE) {
-        v3->QueueNormalAnim();
-        v3->QueueMove(6, 0xa);
+        thirdButton->QueueNormalAnim();
+        thirdButton->QueueMove(6, 0xa);
     }
-    v3->QueueWait();
-    v4->QueueWait();
+    thirdButton->QueueWait();
+    fourthButton->QueueWait();
 }
 
-void RangerNetButtonGroup::func_ov027_020e6cf8(s32 *a1, s32 a2) {
-    s32 *v1;
-    RangerNetButton *v2;
-    s32 v3;
-    s32 v4;
-    RangerNetButton *v5;
-    s32 v9;
-    s32 v7;
-    s32 v10;
-    s32 v8;
-    s32 v11;
-    RangerNetButton *v12;
-    s32 v13;
-    struct Unkov027_020e6cf8X b4;
+void RangerNetButtonGroup::ShowListedSlotPage(s32 *slots, s32 isFromMenu) {
+    s32 *slotList;
+    RangerNetButton *headingButton;
+    s32 count;
+    s32 i;
+    RangerNetButton *button;
+    s32 rowPosition;
+    s32 delay;
+    BOOL isNoneSelected;
+    s32 row;
+    s32 slot;
+    RangerNetButton *rowButton;
+    s32 marker;
+    struct RangerNetRowButtons rowButtons;
 
-    v1 = a1;
-    if (a2 != 0) {
-        v2 = func_ov027_020e57d8(0x75);
-        b4.mUnk_00[0] = func_ov027_020e57d8(0xd9);
-        b4.mUnk_04 = func_ov027_020e57d8(0x79);
-        b4.mUnk_08 = func_ov027_020e57d8(0xda);
+    slotList = slots;
+    if (isFromMenu != FALSE) {
+        headingButton = GetButtonByAction(0x75);
+        rowButtons.mFirstButton[0] = GetButtonByAction(0xd9);
+        rowButtons.mSecondButton = GetButtonByAction(0x79);
+        rowButtons.mThirdButton = GetButtonByAction(0xda);
     } else {
-        v2 = func_ov027_020e57d8(0xdb);
-        v3 = 0;
-        v4 = 0;
-        v5 = mButtons;
+        headingButton = GetButtonByAction(0xdb);
+        count = 0;
+        i = 0;
+        button = mButtons;
         do {
-            v4++;
-            if (v5 != v2) {
-                b4.mUnk_00[v3] = v5;
-                v3++;
+            i++;
+            if (button != headingButton) {
+                rowButtons.mFirstButton[count] = button;
+                count++;
             }
-            v5++;
-        } while (v4 < 4);
+            button++;
+        } while (i < 4);
     }
-    v2->QueueWait();
-    v2->QueueAction(0x77);
-    v7 = 0;
-    v9 = 9;
-    v10 = 1;
-    for (v8 = 0; v8 < 3; v8++) {
-        v11 = v1[v8];
-        v12 = b4.mUnk_00[v8];
-        v12->QueuePlace(0xd);
-        if (v11 != -1) {
-            v13 = mScene->IsSlotDone(v11) != FALSE ? 4 : 3;
-            v12->QueueSetContent(v11 + 0x1a, v11 + 0x7b, v13);
-            v12->QueueDelay(v7);
-            v12->QueueMove(v9, 0xa);
-            v12->QueueWait();
-            if (v10 != 0) {
-                v12->QueueSelectedAnim();
-                v10 = 0;
+    headingButton->QueueWait();
+    headingButton->QueueAction(0x77);
+    delay = 0;
+    rowPosition = 9;
+    isNoneSelected = TRUE;
+    for (row = 0; row < 3; row++) {
+        slot = slotList[row];
+        rowButton = rowButtons.mFirstButton[row];
+        rowButton->QueuePlace(0xd);
+        if (slot != -1) {
+            marker = mScene->IsSlotDone(slot) != FALSE ? 4 : 3;
+            rowButton->QueueSetContent(slot + 0x1a, slot + 0x7b, marker);
+            rowButton->QueueDelay(delay);
+            rowButton->QueueMove(rowPosition, 0xa);
+            rowButton->QueueWait();
+            if (isNoneSelected != FALSE) {
+                rowButton->QueueSelectedAnim();
+                isNoneSelected = FALSE;
             }
-            v9++;
-            v7 += 5;
+            rowPosition++;
+            delay += 5;
         } else {
-            v12->QueueSetContent(1, v8 + 0xda, 0);
-            v12->QueueWait();
+            rowButton->QueueSetContent(1, row + 0xda, 0);
+            rowButton->QueueWait();
         }
     }
 }
 
-void RangerNetButtonGroup::func_ov027_020e6e70() {
-    RangerNetButton *v1;
-    s32 v2;
-    s32 v3;
-    RangerNetButton *v4;
-    s32 v6;
-    s32 v7;
-    RangerNetButton *v9;
-    s32 v10;
-    RangerNetButton *v11;
-    RangerNetButton *v12;
-    s32 v13;
-    s32 v14;
-    struct Unkov027_020e6cf8X b0;
+void RangerNetButtonGroup::ReturnToSlotMenuFromListed() {
+    RangerNetButton *headingButton;
+    s32 count;
+    s32 i;
+    RangerNetButton *button;
+    s32 exitPosition;
+    s32 row;
+    RangerNetButton *rowButton;
+    s32 action;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    s32 listedMarker;
+    s32 unlistedMarker;
+    struct RangerNetRowButtons rowButtons;
 
-    v1 = func_ov027_020e57d8(0xdb);
-    v2 = 0;
-    v3 = 0;
-    v4 = mButtons;
+    headingButton = GetButtonByAction(0xdb);
+    count = 0;
+    i = 0;
+    button = mButtons;
     do {
-        v3++;
-        if (v4 != v1) {
-            b0.mUnk_00[v2] = v4;
-            v2++;
+        i++;
+        if (button != headingButton) {
+            rowButtons.mFirstButton[count] = button;
+            count++;
         }
-        v4++;
-    } while (v3 < 4);
-    v1->QueueDelay(0xa);
-    v1->QueueNormalAnim();
-    v1->QueueMove(9, 0xa);
-    v1->QueueWait();
-    v6 = 1;
-    for (v7 = 0; v7 < 3; v7++) {
-        v9 = b0.mUnk_00[v7];
-        v10 = v9->GetAction();
-        if (v10 >= 0x7b && v10 <= 0x81) {
-            v9->QueueNormalAnim();
-            v9->QueueMove(v6, 0xa);
-            if (v6 == 1) {
-                v6 = 6;
-            } else if (v6 == 6) {
-                v6 = 3;
+        button++;
+    } while (i < 4);
+    headingButton->QueueDelay(0xa);
+    headingButton->QueueNormalAnim();
+    headingButton->QueueMove(9, 0xa);
+    headingButton->QueueWait();
+    exitPosition = 1;
+    for (row = 0; row < 3; row++) {
+        rowButton = rowButtons.mFirstButton[row];
+        action = rowButton->GetAction();
+        if (action >= 0x7b && action <= 0x81) {
+            rowButton->QueueNormalAnim();
+            rowButton->QueueMove(exitPosition, 0xa);
+            if (exitPosition == 1) {
+                exitPosition = 6;
+            } else if (exitPosition == 6) {
+                exitPosition = 3;
             }
         }
-        v9->QueueWait();
+        rowButton->QueueWait();
     }
-    v11 = b0.mUnk_04;
-    v12 = b0.mUnk_08;
-    b0.mUnk_00[0]->QueuePlace(4);
-    b0.mUnk_00[0]->QueueAnim3();
-    b0.mUnk_00[0]->QueueSetContent(3, 0xd9, 0);
-    b0.mUnk_00[0]->QueueMove(8, 0xa);
-    b0.mUnk_00[0]->QueueWait();
-    v13 = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
-    v1->QueueSetContent(1, 0x75, v13);
-    v1->QueueSelectedAnim();
-    v1->QueueWait();
-    v11->QueuePlace(2);
-    v14 = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
-    v11->QueueSetContent(9, 0x79, v14);
+    secondButton = rowButtons.mSecondButton;
+    thirdButton = rowButtons.mThirdButton;
+    rowButtons.mFirstButton[0]->QueuePlace(4);
+    rowButtons.mFirstButton[0]->QueueAnim3();
+    rowButtons.mFirstButton[0]->QueueSetContent(3, 0xd9, 0);
+    rowButtons.mFirstButton[0]->QueueMove(8, 0xa);
+    rowButtons.mFirstButton[0]->QueueWait();
+    listedMarker = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
+    headingButton->QueueSetContent(1, 0x75, listedMarker);
+    headingButton->QueueSelectedAnim();
+    headingButton->QueueWait();
+    secondButton->QueuePlace(2);
+    unlistedMarker = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
+    secondButton->QueueSetContent(9, 0x79, unlistedMarker);
     if (mScene->HasAnyUnlistedSlotData() != FALSE) {
-        v11->QueueMove(0xa, 0xa);
-        v11->QueueWait();
+        secondButton->QueueMove(0xa, 0xa);
+        secondButton->QueueWait();
     } else {
-        v11->QueueWait();
+        secondButton->QueueWait();
     }
-    v12->QueueSetContent(1, 0xda, 0);
-    v12->QueueWait();
-    v12->QueueAction(0);
+    thirdButton->QueueSetContent(1, 0xda, 0);
+    thirdButton->QueueWait();
+    thirdButton->QueueAction(0);
 }
 
-void RangerNetButtonGroup::func_ov027_020e7060(s32 a1, s32 a2) {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    s32 v3;
-    s32 v4;
-    RangerNetButton *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void RangerNetButtonGroup::HideListedSlotPage(s32 pickedAction, s32 hidesHeading) {
+    RangerNetButton *pickedButton;
+    RangerNetButton *headingButton;
+    BOOL usesLeftSide;
+    s32 i;
+    RangerNetButton *button;
+    s32 action;
+    s32 positionIndex;
+    s32 sideOffset;
 
-    v1 = 0;
-    if (a1 != 0xd9) {
-        v1 = func_ov027_020e57d8(a1);
+    pickedButton = NULL;
+    if (pickedAction != 0xd9) {
+        pickedButton = GetButtonByAction(pickedAction);
     }
-    v2 = func_ov027_020e57d8(0xdb);
-    if (a2 != 0) {
-        v2->QueueMove(0, 0xa);
+    headingButton = GetButtonByAction(0xdb);
+    if (hidesHeading != FALSE) {
+        headingButton->QueueMove(0, 0xa);
     }
-    v2->QueueWait();
-    if (a1 != 0xd9) {
-        v2->QueueAction(0);
+    headingButton->QueueWait();
+    if (pickedAction != 0xd9) {
+        headingButton->QueueAction(0);
     }
-    if (v1) {
-        v1->QueueAnim2();
-        v1->QueueDelay(0xa);
-        v1->QueueMove(0xc, 0xa);
-        v1->QueueWait();
-        v1->QueueAction(a1 + 7);
+    if (pickedButton) {
+        pickedButton->QueueAnim2();
+        pickedButton->QueueDelay(0xa);
+        pickedButton->QueueMove(0xc, 0xa);
+        pickedButton->QueueWait();
+        pickedButton->QueueAction(pickedAction + 7);
     }
-    v3 = 0;
-    v4 = 0;
-    v5 = mButtons;
+    usesLeftSide = FALSE;
+    i = 0;
+    button = mButtons;
     do {
-        if (v5 != v2 && v5 != v1) {
-            v5->QueueNormalAnim();
-            v6 = v5->GetAction();
-            if ((v6 >= 0x7b && v6 <= 0x7d) || v6 == 0x81) {
-                v7 = v5->GetPositionIndex();
-                v8 = v3 != 0 ? 0 : 4;
-                v3 = v3 == 0;
-                v5->QueueMove(v7 - 8 + v8, 0xa);
+        if (button != headingButton && button != pickedButton) {
+            button->QueueNormalAnim();
+            action = button->GetAction();
+            if ((action >= 0x7b && action <= 0x7d) || action == 0x81) {
+                positionIndex = button->GetPositionIndex();
+                sideOffset = usesLeftSide != FALSE ? 0 : 4;
+                usesLeftSide = usesLeftSide == FALSE;
+                button->QueueMove(positionIndex - 8 + sideOffset, 0xa);
             }
-            v5->QueueWait();
+            button->QueueWait();
         }
-        v4++;
-        v5++;
-    } while (v4 < 4);
+        i++;
+        button++;
+    } while (i < 4);
 }
 
-void RangerNetButtonGroup::func_ov027_020e71a0(s32 a1, s32 *a2) {
-    s32 *v1;
-    RangerNetButton *v2;
-    s32 v3;
-    s32 v4;
-    RangerNetButton *v5;
-    s32 v9;
-    s32 v7;
-    s32 v8;
-    s32 v11;
-    RangerNetButton *v12;
-    s32 v13;
-    RangerNetButton *b4[3];
+void RangerNetButtonGroup::ReturnToListedSlotPage(s32 promptAction, s32 *slots) {
+    s32 *slotList;
+    RangerNetButton *headingButton;
+    s32 count;
+    s32 i;
+    RangerNetButton *button;
+    s32 rowPosition;
+    s32 delay;
+    s32 row;
+    s32 slot;
+    RangerNetButton *rowButton;
+    s32 marker;
+    RangerNetButton *rowButtons[3];
 
-    v1 = a2;
-    v2 = func_ov027_020e57d8(0xdb);
-    v3 = 0;
-    v4 = 0;
-    v5 = mButtons;
+    slotList = slots;
+    headingButton = GetButtonByAction(0xdb);
+    count = 0;
+    i = 0;
+    button = mButtons;
     do {
-        v4++;
-        if (v5 != v2) {
-            b4[v3] = v5;
-            v3++;
+        i++;
+        if (button != headingButton) {
+            rowButtons[count] = button;
+            count++;
         }
-        v5++;
-    } while (v4 < 4);
-    v2->QueuePlace(4);
-    v2->QueueMove(8, 0xa);
-    v2->QueueWait();
-    v2->QueueAction(0x77);
-    v7 = 0;
-    v9 = 9;
-    for (v8 = 0; v8 < 3; v8++) {
-        v11 = v1[v8];
-        v12 = b4[v8];
-        v12->QueuePlace(0xd);
-        v12->QueueNormalAnim();
-        if (v11 != -1) {
-            v13 = mScene->IsSlotDone(v11) != FALSE ? 4 : 3;
-            v12->QueueSetContent(v11 + 0x1a, v11 + 0x7b, v13);
-            v12->QueueDelay(v7);
-            v12->QueueMove(v9, 0xa);
-            v12->QueueWait();
-            if (v11 == (a1 - 0x94)) {
-                v12->QueueSelectedAnim();
+        button++;
+    } while (i < 4);
+    headingButton->QueuePlace(4);
+    headingButton->QueueMove(8, 0xa);
+    headingButton->QueueWait();
+    headingButton->QueueAction(0x77);
+    delay = 0;
+    rowPosition = 9;
+    for (row = 0; row < 3; row++) {
+        slot = slotList[row];
+        rowButton = rowButtons[row];
+        rowButton->QueuePlace(0xd);
+        rowButton->QueueNormalAnim();
+        if (slot != -1) {
+            marker = mScene->IsSlotDone(slot) != FALSE ? 4 : 3;
+            rowButton->QueueSetContent(slot + 0x1a, slot + 0x7b, marker);
+            rowButton->QueueDelay(delay);
+            rowButton->QueueMove(rowPosition, 0xa);
+            rowButton->QueueWait();
+            if (slot == (promptAction - 0x94)) {
+                rowButton->QueueSelectedAnim();
             }
-            v9++;
-            v7 += 5;
+            rowPosition++;
+            delay += 5;
         } else {
-            v12->QueueSetContent(1, v8 + 0xda, 0);
-            v12->QueueWait();
+            rowButton->QueueSetContent(1, row + 0xda, 0);
+            rowButton->QueueWait();
         }
     }
 }
 
-void RangerNetButtonGroup::func_ov027_020e72f4() {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    RangerNetButton *v10;
-    s32 v11;
-    struct Unkov027_020e6cf8X b0;
+void RangerNetButtonGroup::ShowUnlistedSlotPage() {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    BOOL hasSelection;
+    s32 rowPosition;
+    s32 delay;
+    s32 row;
+    RangerNetButton *rowButton;
+    s32 marker;
+    struct RangerNetRowButtons rowButtons;
 
-    v1 = func_ov027_020e57d8(0xd9);
-    v2 = func_ov027_020e57d8(0x75);
-    v3 = func_ov027_020e57d8(0x79);
-    v4 = func_ov027_020e57d8(0xda);
-    v1->QueueMove(0, 0xa);
-    v1->QueueNormalAnim();
-    v1->QueueWait();
+    firstButton = GetButtonByAction(0xd9);
+    secondButton = GetButtonByAction(0x75);
+    thirdButton = GetButtonByAction(0x79);
+    fourthButton = GetButtonByAction(0xda);
+    firstButton->QueueMove(0, 0xa);
+    firstButton->QueueNormalAnim();
+    firstButton->QueueWait();
     if (mScene->HasAnyListedSlotData() != FALSE) {
-        v2->QueueNormalAnim();
-        v2->QueueMove(5, 0xa);
+        secondButton->QueueNormalAnim();
+        secondButton->QueueMove(5, 0xa);
     }
-    v2->QueueWait();
-    v3->QueueSetContent(1, 0xdb, 0);
-    v3->QueueAnim2();
-    v3->QueueDelay(0xa);
-    v3->QueueMove(8, 0xa);
-    v3->QueueAnim3();
-    v3->QueueWait();
-    v4->QueueWait();
-    v3->QueueWait();
-    v3->QueueAction(0);
-    b0.mUnk_04 = v2;
-    v5 = 0;
-    b0.mUnk_00[0] = v1;
-    b0.mUnk_08 = v4;
-    v6 = 9;
-    v7 = 0;
-    for (v8 = 0; v8 < 3; v8++) {
-        v10 = b0.mUnk_00[v8];
-        v10->QueuePlace(0xd);
-        v11 = mScene->IsSlotDone(v8 + 3) != FALSE ? 4 : 3;
-        v10->QueueSetContent(v8 + 0x1d, v8 + 0x7e, v11);
-        if (mScene->HasSlotData(v8 + 3) != FALSE) {
-            v10->QueueDelay(v7);
-            v10->QueueMove(v6, 0xa);
-            if (v5 == 0) {
-                v10->QueueSelectedAnim();
-                v5 = 1;
+    secondButton->QueueWait();
+    thirdButton->QueueSetContent(1, 0xdb, 0);
+    thirdButton->QueueAnim2();
+    thirdButton->QueueDelay(0xa);
+    thirdButton->QueueMove(8, 0xa);
+    thirdButton->QueueAnim3();
+    thirdButton->QueueWait();
+    fourthButton->QueueWait();
+    thirdButton->QueueWait();
+    thirdButton->QueueAction(0);
+    rowButtons.mSecondButton = secondButton;
+    hasSelection = FALSE;
+    rowButtons.mFirstButton[0] = firstButton;
+    rowButtons.mThirdButton = fourthButton;
+    rowPosition = 9;
+    delay = 0;
+    for (row = 0; row < 3; row++) {
+        rowButton = rowButtons.mFirstButton[row];
+        rowButton->QueuePlace(0xd);
+        marker = mScene->IsSlotDone(row + 3) != FALSE ? 4 : 3;
+        rowButton->QueueSetContent(row + 0x1d, row + 0x7e, marker);
+        if (mScene->HasSlotData(row + 3) != FALSE) {
+            rowButton->QueueDelay(delay);
+            rowButton->QueueMove(rowPosition, 0xa);
+            if (hasSelection == FALSE) {
+                rowButton->QueueSelectedAnim();
+                hasSelection = TRUE;
             }
-            v6++;
-            v7 += 5;
+            rowPosition++;
+            delay += 5;
         }
-        v10->QueueWait();
+        rowButton->QueueWait();
     }
 }
 
-void RangerNetButtonGroup::func_ov027_020e74b4() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    RangerNetButton *v5;
-    RangerNetButton *v6;
-    RangerNetButton *v7;
-    RangerNetButton *v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
+void RangerNetButtonGroup::ReturnToSlotMenuFromUnlisted() {
+    BOOL hasListedData;
+    BOOL hasFirstSlotData;
+    BOOL hasSecondSlotData;
+    BOOL hasThirdSlotData;
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    s32 headingRow;
+    s32 secondSlotExit;
+    s32 thirdSlotExit;
+    s32 unlistedMarker;
+    s32 listedMarker;
 
-    v1 = mScene->HasAnyListedSlotData();
-    v2 = mScene->HasSlotData(3);
-    v3 = mScene->HasSlotData(4);
-    v4 = mScene->HasSlotData(5);
-    v5 = func_ov027_020e57d8(0xdb);
-    v6 = func_ov027_020e57d8(0x7e);
-    v7 = func_ov027_020e57d8(0x7f);
-    v8 = func_ov027_020e57d8(0x80);
-    v5->QueueDelay(0xa);
-    v5->QueueNormalAnim();
-    v9 = v1 != FALSE ? 0xa : 9;
-    v5->QueueMove(v9, 0xa);
-    v5->QueueWait();
-    if (v2 != FALSE) {
-        v6->QueueNormalAnim();
-        v6->QueueMove(1, 0xa);
+    hasListedData = mScene->HasAnyListedSlotData();
+    hasFirstSlotData = mScene->HasSlotData(3);
+    hasSecondSlotData = mScene->HasSlotData(4);
+    hasThirdSlotData = mScene->HasSlotData(5);
+    firstButton = GetButtonByAction(0xdb);
+    secondButton = GetButtonByAction(0x7e);
+    thirdButton = GetButtonByAction(0x7f);
+    fourthButton = GetButtonByAction(0x80);
+    firstButton->QueueDelay(0xa);
+    firstButton->QueueNormalAnim();
+    headingRow = hasListedData != FALSE ? 0xa : 9;
+    firstButton->QueueMove(headingRow, 0xa);
+    firstButton->QueueWait();
+    if (hasFirstSlotData != FALSE) {
+        secondButton->QueueNormalAnim();
+        secondButton->QueueMove(1, 0xa);
     }
-    v6->QueueWait();
-    if (v3 != FALSE) {
-        v10 = v2 != FALSE ? 6 : 1;
-        v7->QueueNormalAnim();
-        v7->QueueMove(v10, 0xa);
+    secondButton->QueueWait();
+    if (hasSecondSlotData != FALSE) {
+        secondSlotExit = hasFirstSlotData != FALSE ? 6 : 1;
+        thirdButton->QueueNormalAnim();
+        thirdButton->QueueMove(secondSlotExit, 0xa);
     }
-    v7->QueueWait();
-    if (v4 != FALSE) {
-        v11 = v2 != FALSE ? v3 != FALSE ? 3 : 6 : v3 != FALSE ? 6 : 1;
-        v8->QueueNormalAnim();
-        v8->QueueMove(v11, 0xa);
+    thirdButton->QueueWait();
+    if (hasThirdSlotData != FALSE) {
+        thirdSlotExit = hasFirstSlotData != FALSE    ? hasSecondSlotData != FALSE ? 3 : 6
+                        : hasSecondSlotData != FALSE ? 6
+                                                     : 1;
+        fourthButton->QueueNormalAnim();
+        fourthButton->QueueMove(thirdSlotExit, 0xa);
     }
-    v8->QueueWait();
-    v5->QueueWait();
-    v5->QueueSelectedAnim();
-    v12 = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
-    v5->QueueSetContent(1, 0x79, v12);
-    v6->QueueSetContent(3, 0xd9, 0);
-    v6->QueuePlace(4);
-    v6->QueueAnim3();
-    v6->QueueMove(8, 0xa);
-    v6->QueueWait();
-    v13 = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
-    v7->QueueSetContent(8, 0x75, v13);
+    fourthButton->QueueWait();
+    firstButton->QueueWait();
+    firstButton->QueueSelectedAnim();
+    unlistedMarker = mScene->AreAllUnlistedSlotsDone() != FALSE ? 0 : 3;
+    firstButton->QueueSetContent(1, 0x79, unlistedMarker);
+    secondButton->QueueSetContent(3, 0xd9, 0);
+    secondButton->QueuePlace(4);
+    secondButton->QueueAnim3();
+    secondButton->QueueMove(8, 0xa);
+    secondButton->QueueWait();
+    listedMarker = mScene->AreAllListedSlotsDone() != FALSE ? 0 : 3;
+    thirdButton->QueueSetContent(8, 0x75, listedMarker);
     if (mScene->HasAnyListedSlotData() != FALSE) {
-        v7->QueuePlace(1);
-        v7->QueueMove(9, 0xa);
+        thirdButton->QueuePlace(1);
+        thirdButton->QueueMove(9, 0xa);
     }
-    v7->QueueWait();
-    v8->QueueSetContent(1, 0xda, 0);
-    v8->QueueWait();
-    v8->QueueAction(0);
+    thirdButton->QueueWait();
+    fourthButton->QueueSetContent(1, 0xda, 0);
+    fourthButton->QueueWait();
+    fourthButton->QueueAction(0);
 }
 
-void RangerNetButtonGroup::func_ov027_020e7710(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    RangerNetButton *v4;
-    RangerNetButton *v5;
-    s32 v6;
-    RangerNetButton *v7;
-    s32 v8;
-    s32 v9;
+void RangerNetButtonGroup::PickUnlistedSlot(s32 pickedAction) {
+    BOOL hasFirstSlotData;
+    BOOL hasSecondSlotData;
+    BOOL hasThirdSlotData;
+    RangerNetButton *headingButton;
+    RangerNetButton *pickedButton;
+    s32 i;
+    RangerNetButton *button;
+    s32 exitPosition;
+    BOOL hasData;
 
-    v1 = mScene->HasSlotData(3);
-    v2 = mScene->HasSlotData(4);
-    v3 = mScene->HasSlotData(5);
-    v4 = func_ov027_020e57d8(0xdb);
-    v5 = func_ov027_020e57d8(a1);
-    v4->QueueMove(0, 0xa);
-    v4->QueueWait();
-    v4->QueueAction(0);
-    v5->QueueAnim2();
-    v5->QueueDelay(0xa);
-    v5->QueueMove(0xc, 0xa);
-    v5->QueueWait();
-    v5->QueueAction(a1 + 7);
-    v7 = mButtons;
-    for (v6 = 0; v6 < 4; v6++) {
-        if (v7 != v4 && v7 != v5) {
-            v7->QueueNormalAnim();
-            if (v7->GetAction() == 0x7e) {
-                v8 = 5;
-                v9 = v1;
-            } else if (v7->GetAction() == 0x7f) {
-                v8 = a1 == 0x7e ? 6 : v1 != FALSE ? 2 : 5;
-                v9 = v2;
+    hasFirstSlotData = mScene->HasSlotData(3);
+    hasSecondSlotData = mScene->HasSlotData(4);
+    hasThirdSlotData = mScene->HasSlotData(5);
+    headingButton = GetButtonByAction(0xdb);
+    pickedButton = GetButtonByAction(pickedAction);
+    headingButton->QueueMove(0, 0xa);
+    headingButton->QueueWait();
+    headingButton->QueueAction(0);
+    pickedButton->QueueAnim2();
+    pickedButton->QueueDelay(0xa);
+    pickedButton->QueueMove(0xc, 0xa);
+    pickedButton->QueueWait();
+    pickedButton->QueueAction(pickedAction + 7);
+    button = mButtons;
+    for (i = 0; i < 4; i++) {
+        if (button != headingButton && button != pickedButton) {
+            button->QueueNormalAnim();
+            if (button->GetAction() == 0x7e) {
+                exitPosition = 5;
+                hasData = hasFirstSlotData;
+            } else if (button->GetAction() == 0x7f) {
+                exitPosition = pickedAction == 0x7e ? 6 : hasFirstSlotData != FALSE ? 2 : 5;
+                hasData = hasSecondSlotData;
             } else {
-                v8 = v1 != FALSE ? v2 != FALSE ? 3 : 6 : v2 != FALSE ? 6 : 1;
-                v9 = v3;
+                exitPosition = hasFirstSlotData != FALSE    ? hasSecondSlotData != FALSE ? 3 : 6
+                               : hasSecondSlotData != FALSE ? 6
+                                                            : 1;
+                hasData = hasThirdSlotData;
             }
-            if (v9 != 0) {
-                v7->QueueMove(v8, 0xa);
+            if (hasData != FALSE) {
+                button->QueueMove(exitPosition, 0xa);
             }
-            v7->QueueWait();
+            button->QueueWait();
         }
-        v7++;
+        button++;
     }
 }
 
-void RangerNetButtonGroup::func_ov027_020e7884(s32 a1) {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
-    s32 v6;
-    s32 v5;
-    s32 v8;
-    RangerNetButton *v10;
-    struct Unkov027_020e6cf8X b0;
+void RangerNetButtonGroup::ReturnToUnlistedSlotPage(s32 promptAction) {
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    s32 rowPosition;
+    s32 delay;
+    s32 row;
+    RangerNetButton *rowButton;
+    struct RangerNetRowButtons rowButtons;
 
     mScene->HasSlotData(3);
     mScene->HasSlotData(4);
     mScene->HasSlotData(5);
-    v1 = func_ov027_020e57d8(0xdb);
-    v2 = func_ov027_020e57d8(0x7e);
-    v3 = func_ov027_020e57d8(0x7f);
-    v4 = func_ov027_020e57d8(0x80);
-    v1->QueuePlace(4);
-    v1->QueueMove(8, 0xa);
-    v1->QueueWait();
-    v1->QueueAction(0);
-    b0.mUnk_00[0] = v2;
-    v5 = 0;
-    b0.mUnk_04 = v3;
-    b0.mUnk_08 = v4;
-    v6 = 9;
-    for (v8 = 0; v8 < 3; v8++) {
-        v10 = b0.mUnk_00[v8];
-        v10->QueuePlace(0xd);
-        v10->QueueNormalAnim();
-        if (mScene->HasSlotData(v8 + 3) != FALSE) {
-            v10->QueueDelay(v5);
-            v10->QueueMove(v6, 0xa);
-            if ((a1 - 0x19) == v10->GetAction()) {
-                v10->QueueSelectedAnim();
+    firstButton = GetButtonByAction(0xdb);
+    secondButton = GetButtonByAction(0x7e);
+    thirdButton = GetButtonByAction(0x7f);
+    fourthButton = GetButtonByAction(0x80);
+    firstButton->QueuePlace(4);
+    firstButton->QueueMove(8, 0xa);
+    firstButton->QueueWait();
+    firstButton->QueueAction(0);
+    rowButtons.mFirstButton[0] = secondButton;
+    delay = 0;
+    rowButtons.mSecondButton = thirdButton;
+    rowButtons.mThirdButton = fourthButton;
+    rowPosition = 9;
+    for (row = 0; row < 3; row++) {
+        rowButton = rowButtons.mFirstButton[row];
+        rowButton->QueuePlace(0xd);
+        rowButton->QueueNormalAnim();
+        if (mScene->HasSlotData(row + 3) != FALSE) {
+            rowButton->QueueDelay(delay);
+            rowButton->QueueMove(rowPosition, 0xa);
+            if ((promptAction - 0x19) == rowButton->GetAction()) {
+                rowButton->QueueSelectedAnim();
             }
-            v6++;
-            v5 += 5;
+            rowPosition++;
+            delay += 5;
         }
-        v10->QueueWait();
+        rowButton->QueueWait();
     }
 }
 
-void RangerNetButtonGroup::func_ov027_020e79d0() {
-    s32 v1;
-    RangerNetButton *v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
-    RangerNetButton *v5;
-    s32 v6;
+void RangerNetButtonGroup::LeaveTopMenuForResults() {
+    BOOL hasSlotData;
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    s32 exitPosition;
 
-    v1 = mScene->HasAnySlotData();
-    v2 = func_ov027_020e57d8(4);
-    v3 = func_ov027_020e57d8(5);
-    v4 = func_ov027_020e57d8(6);
-    v5 = func_ov027_020e57d8(7);
-    v2->QueueNormalAnim();
-    v2->QueueMove(0, 0xa);
-    v2->QueueWait();
-    v3->QueueNormalAnim();
-    if (v1 == FALSE) {
-        v6 = 6;
+    hasSlotData = mScene->HasAnySlotData();
+    firstButton = GetButtonByAction(4);
+    secondButton = GetButtonByAction(5);
+    thirdButton = GetButtonByAction(6);
+    fourthButton = GetButtonByAction(7);
+    firstButton->QueueNormalAnim();
+    firstButton->QueueMove(0, 0xa);
+    firstButton->QueueWait();
+    secondButton->QueueNormalAnim();
+    if (hasSlotData == FALSE) {
+        exitPosition = 6;
     } else {
-        v3->QueueMove(5, 0xa);
-        v6 = 3;
+        secondButton->QueueMove(5, 0xa);
+        exitPosition = 3;
     }
-    v3->QueueWait();
-    v4->QueueAnim2();
-    v4->QueueDelay(0x28);
-    v4->QueueMove(8, 0xa);
-    v4->QueueAnim3();
-    v4->QueueWait();
-    v5->QueueNormalAnim();
-    v5->QueueMove(v6, 0xa);
-    v5->QueueWait();
+    secondButton->QueueWait();
+    thirdButton->QueueAnim2();
+    thirdButton->QueueDelay(0x28);
+    thirdButton->QueueMove(8, 0xa);
+    thirdButton->QueueAnim3();
+    thirdButton->QueueWait();
+    fourthButton->QueueNormalAnim();
+    fourthButton->QueueMove(exitPosition, 0xa);
+    fourthButton->QueueWait();
 }
 
-void RangerNetButtonGroup::func_ov027_020e7acc(s32 *a1, s32 a2) {
-    RangerNetButton *v1;
-    s32 v2;
-    s32 v3;
-    RangerNetButton *v4;
-    s32 v8;
-    s32 v6;
-    s32 v9;
-    s32 v7;
-    s32 v11;
-    RangerNetButton *v10;
-    s32 v12;
-    struct Unkov027_020e6cf8X b0;
+void RangerNetButtonGroup::ShowResultPage(s32 *kinds, s32 isFromMenu) {
+    RangerNetButton *headingButton;
+    s32 count;
+    s32 i;
+    RangerNetButton *button;
+    s32 rowPosition;
+    s32 delay;
+    BOOL isNoneSelected;
+    s32 row;
+    s32 kind;
+    RangerNetButton *rowButton;
+    s32 marker;
+    struct RangerNetRowButtons rowButtons;
 
-    if (a2 != 0) {
-        v1 = func_ov027_020e57d8(6);
-        b0.mUnk_00[0] = func_ov027_020e57d8(4);
-        b0.mUnk_04 = func_ov027_020e57d8(5);
-        b0.mUnk_08 = func_ov027_020e57d8(7);
+    if (isFromMenu != FALSE) {
+        headingButton = GetButtonByAction(6);
+        rowButtons.mFirstButton[0] = GetButtonByAction(4);
+        rowButtons.mSecondButton = GetButtonByAction(5);
+        rowButtons.mThirdButton = GetButtonByAction(7);
     } else {
-        v1 = func_ov027_020e57d8(0xd9);
-        v2 = 0;
-        v3 = 0;
-        v4 = mButtons;
-        for (; v3 < 4; v4++) {
-            v3++;
-            if (v4 != v1) {
-                b0.mUnk_00[v2] = v4;
-                v2++;
+        headingButton = GetButtonByAction(0xd9);
+        count = 0;
+        i = 0;
+        button = mButtons;
+        for (; i < 4; button++) {
+            i++;
+            if (button != headingButton) {
+                rowButtons.mFirstButton[count] = button;
+                count++;
             }
         }
     }
-    v1->QueueSetContent(1, 0xd9, 0);
-    v1->QueueWait();
-    v1->QueueAction(0xa1);
-    v6 = 0;
-    v8 = 9;
-    v9 = 1;
-    for (v7 = 0; v7 < 3; v7++) {
-        v11 = a1[v7];
-        v10 = b0.mUnk_00[v7];
-        v10->QueuePlace(0xd);
-        if (v11 != 5) {
-            v12 = mScene->HasUnsentResult(v11) != FALSE ? 3 : 0;
-            v10->QueueSetContent(v11 + 0xa, v11 + 0xa3, v12);
-            v10->QueueDelay(v6);
-            v10->QueueMove(v8, 0xa);
-            v10->QueueWait();
-            if (v9 != 0) {
-                v10->QueueSelectedAnim();
-                v9 = 0;
+    headingButton->QueueSetContent(1, 0xd9, 0);
+    headingButton->QueueWait();
+    headingButton->QueueAction(0xa1);
+    delay = 0;
+    rowPosition = 9;
+    isNoneSelected = TRUE;
+    for (row = 0; row < 3; row++) {
+        kind = kinds[row];
+        rowButton = rowButtons.mFirstButton[row];
+        rowButton->QueuePlace(0xd);
+        if (kind != RANGER_NET_RESULT_KIND_NONE) {
+            marker = mScene->HasUnsentResult(kind) != FALSE ? 3 : 0;
+            rowButton->QueueSetContent(kind + 0xa, kind + 0xa3, marker);
+            rowButton->QueueDelay(delay);
+            rowButton->QueueMove(rowPosition, 0xa);
+            rowButton->QueueWait();
+            if (isNoneSelected != FALSE) {
+                rowButton->QueueSelectedAnim();
+                isNoneSelected = FALSE;
             }
-            v8++;
-            v6 += 5;
+            rowPosition++;
+            delay += 5;
         } else {
-            v10->QueueSetContent(1, v7 + 0xda, 0);
-            v10->QueueWait();
+            rowButton->QueueSetContent(1, row + 0xda, 0);
+            rowButton->QueueWait();
         }
     }
 }
 
-const s32 data_ov027_020ea474[8] = {0x10000f9, 0x4b, 0x10000f9, 0x30, 0x10000f9, 0x30, 0x10000f9, 0x30};
-const s32 data_ov027_020ea524[14] = {0x10000f9, 0x2c,      0x10000f9, 0x2d,      0x10000f9, 0x2e,      0x10000f9,
-                                     0x51,      0x10000f9, 0x50,      0x10000f9, 0x4f,      0x10000f9, 0x4e};
+const s32 gRangerNetSendingMessages[8] = {0x10000f9, 0x4b, 0x10000f9, 0x30, 0x10000f9, 0x30, 0x10000f9, 0x30};
+const s32 gRangerNetSendGuideMessages[14] = {0x10000f9, 0x2c, 0x10000f9, 0x2d, 0x10000f9, 0x2e, 0x10000f9, 0x51,
+                                             0x10000f9, 0x50, 0x10000f9, 0x4f, 0x10000f9, 0x4e};
 
-const s32 data_ov027_020ea464[4] = {0x10000f9, 0x2f, 0x10000f9, 0xf};
-const s32 data_ov027_020ea494[12] = {0x100010b, 0x5e, 0x100010b, 0x59, 0x100010b, 0x11,
-                                     0x100010b, 0x12, 0x100010b, 0x4d, 0x100010b, 0x38};
-const s32 data_ov027_020ea4c4[12] = {0x10000f1, 1, 0x10000f1, 2, 0x10000f1, 3,
-                                     0x10000f1, 4, 0x10000f1, 5, 0x10000f1, 6};
-const s32 data_ov027_020ea4f4[12] = {0x10000f0, 1, 0x10000f0, 2, 0x10000f0, 3,
-                                     0x10000f0, 4, 0x10000f0, 5, 0x10000f0, 6};
-const s32 data_ov027_020ea594[25] = {0xd9d, 0xd9e, 0xd9f, 0xda0, 0xdf1, 0xdf2, 0xdf3, 0xdf4, 0xdd5,
-                                     0xdd6, 0xdd7, 0xdd8, 0xdd9, 0xdda, 0xddb, 0xddc, 0xde1, 0xde2,
-                                     0xde3, 0xde4, 0xd95, 0xd96, 0xd97, 0xd98, 0x31};
+const s32 gRangerNetConfirmMessages[4] = {0x10000f9, 0x2f, 0x10000f9, 0xf};
+const s32 gRangerNetSlotSubtitleMessages[12] = {0x100010b, 0x5e, 0x100010b, 0x59, 0x100010b, 0x11,
+                                                0x100010b, 0x12, 0x100010b, 0x4d, 0x100010b, 0x38};
+const s32 gRangerNetSlotTitleMessages[12] = {0x10000f1, 1, 0x10000f1, 2, 0x10000f1, 3,
+                                             0x10000f1, 4, 0x10000f1, 5, 0x10000f1, 6};
+const s32 gRangerNetSlotTextMessages[12] = {0x10000f0, 1, 0x10000f0, 2, 0x10000f0, 3,
+                                            0x10000f0, 4, 0x10000f0, 5, 0x10000f0, 6};
+const s32 gRangerNetSlotObjFileIds[25] = {0xd9d, 0xd9e, 0xd9f, 0xda0, 0xdf1, 0xdf2, 0xdf3, 0xdf4, 0xdd5,
+                                          0xdd6, 0xdd7, 0xdd8, 0xdd9, 0xdda, 0xddb, 0xddc, 0xde1, 0xde2,
+                                          0xde3, 0xde4, 0xd95, 0xd96, 0xd97, 0xd98, 0x31};
 
-void RangerNetButtonGroup::func_ov027_020e7c50() {
-    s32 v1;
-    RangerNetButton *v2;
-    s32 v3;
-    s32 v4;
-    struct Unkov027_020e6cf8X *v6;
-    RangerNetButton *v5;
-    s32 v7;
-    s32 v8;
-    RangerNetButton *v10;
-    s32 v11;
-    RangerNetButton *v12;
-    RangerNetButton *v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    struct Unkov027_020e6cf8X sp4;
+void RangerNetButtonGroup::ReturnToTopMenuFromResults() {
+    BOOL hasSlotData;
+    RangerNetButton *headingButton;
+    s32 count;
+    s32 i;
+    struct RangerNetRowButtons *unusedButtons;
+    RangerNetButton *button;
+    s32 exitPosition;
+    s32 row;
+    RangerNetButton *rowButton;
+    s32 action;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    s32 slotMarker;
+    s32 startPosition;
+    s32 rowPosition;
+    s32 resultMarker;
+    struct RangerNetRowButtons rowButtons;
 
-    v1 = mScene->HasAnySlotData();
-    v2 = func_ov027_020e57d8(0xd9);
-    v3 = 0;
-    v5 = &mButtons[0];
-    for (v4 = 0; v4 < 4; v4++, v5++) {
-        if (v5 != v2) {
-            sp4.mUnk_00[v3] = v5;
-            v3++;
+    hasSlotData = mScene->HasAnySlotData();
+    headingButton = GetButtonByAction(0xd9);
+    count = 0;
+    button = &mButtons[0];
+    for (i = 0; i < 4; i++, button++) {
+        if (button != headingButton) {
+            rowButtons.mFirstButton[count] = button;
+            count++;
         }
     }
-    v2->QueueDelay(0xa);
-    v2->QueueNormalAnim();
-    if (v1 != FALSE) {
-        v2->QueueMove(0xa, 0xa);
+    headingButton->QueueDelay(0xa);
+    headingButton->QueueNormalAnim();
+    if (hasSlotData != FALSE) {
+        headingButton->QueueMove(0xa, 0xa);
     } else {
-        v2->QueueMove(9, 0xa);
+        headingButton->QueueMove(9, 0xa);
     }
-    v2->QueueWait();
-    v7 = 1;
-    for (v8 = 0; v8 < 3; v8++) {
-        v10 = sp4.mUnk_00[v8];
-        v11 = v10->GetAction();
-        if (v11 >= 0xa3 && v11 <= 0xa6) {
-            v10->QueueNormalAnim();
-            v10->QueueMove(v7, 0xa);
-            if (v7 == 1) {
-                v7 = 6;
-            } else if (v7 == 6) {
-                v7 = 3;
+    headingButton->QueueWait();
+    exitPosition = 1;
+    for (row = 0; row < 3; row++) {
+        rowButton = rowButtons.mFirstButton[row];
+        action = rowButton->GetAction();
+        if (action >= 0xa3 && action <= 0xa6) {
+            rowButton->QueueNormalAnim();
+            rowButton->QueueMove(exitPosition, 0xa);
+            if (exitPosition == 1) {
+                exitPosition = 6;
+            } else if (exitPosition == 6) {
+                exitPosition = 3;
             }
         }
-        v10->QueueWait();
+        rowButton->QueueWait();
     }
-    v12 = sp4.mUnk_04;
-    v13 = sp4.mUnk_08;
-    sp4.mUnk_00[0]->QueueNormalAnim();
-    sp4.mUnk_00[0]->QueuePlace(4);
-    sp4.mUnk_00[0]->QueueSetContent(2, 4, 0);
-    sp4.mUnk_00[0]->QueueMove(8, 0xa);
-    sp4.mUnk_00[0]->QueueWait();
-    v12->QueueNormalAnim();
-    v12->QueuePlace(1);
-    v14 = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
-    v12->QueueSetContent(3, 5, v14);
-    if (v1 == FALSE) {
-        v15 = 2;
-        v16 = 0xa;
+    secondButton = rowButtons.mSecondButton;
+    thirdButton = rowButtons.mThirdButton;
+    rowButtons.mFirstButton[0]->QueueNormalAnim();
+    rowButtons.mFirstButton[0]->QueuePlace(4);
+    rowButtons.mFirstButton[0]->QueueSetContent(2, 4, 0);
+    rowButtons.mFirstButton[0]->QueueMove(8, 0xa);
+    rowButtons.mFirstButton[0]->QueueWait();
+    secondButton->QueueNormalAnim();
+    secondButton->QueuePlace(1);
+    slotMarker = mScene->AreAllSlotsDone() != FALSE ? 0 : 3;
+    secondButton->QueueSetContent(3, 5, slotMarker);
+    if (hasSlotData == FALSE) {
+        startPosition = 2;
+        rowPosition = 0xa;
     } else {
-        v12->QueueMove(9, 0xa);
-        v15 = 7;
-        v16 = 0xb;
+        secondButton->QueueMove(9, 0xa);
+        startPosition = 7;
+        rowPosition = 0xb;
     }
-    v12->QueueWait();
-    v17 = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
-    v2->QueueSetContent(1, 6, v17);
-    v2->QueueDelay(0xa);
-    v2->QueueSelectedAnim();
-    v2->QueueWait();
-    v13->QueueNormalAnim();
-    v13->QueuePlace(v15);
-    v13->QueueSetContent(5, 7, 2);
-    v13->QueueMove(v16, 0xa);
-    v13->QueueWait();
-    v13->QueueAction(0);
+    secondButton->QueueWait();
+    resultMarker = mScene->HasAnyUnsentResult() != FALSE ? 3 : 0;
+    headingButton->QueueSetContent(1, 6, resultMarker);
+    headingButton->QueueDelay(0xa);
+    headingButton->QueueSelectedAnim();
+    headingButton->QueueWait();
+    thirdButton->QueueNormalAnim();
+    thirdButton->QueuePlace(startPosition);
+    thirdButton->QueueSetContent(5, 7, 2);
+    thirdButton->QueueMove(rowPosition, 0xa);
+    thirdButton->QueueWait();
+    thirdButton->QueueAction(0);
 }
 
-void RangerNetButtonGroup::func_ov027_020e7ea8(s32 a1, s32 a2) {
-    RangerNetButton *v1;
-    RangerNetButton *v2;
-    s32 v3;
-    s32 v4;
-    RangerNetButton *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void RangerNetButtonGroup::HideResultPage(s32 pickedAction, s32 hidesHeading) {
+    RangerNetButton *pickedButton;
+    RangerNetButton *headingButton;
+    BOOL usesLeftSide;
+    s32 i;
+    RangerNetButton *button;
+    s32 action;
+    s32 positionIndex;
+    s32 sideOffset;
 
-    v1 = 0;
-    if (a1 != 0xd9) {
-        v1 = func_ov027_020e57d8(a1);
+    pickedButton = NULL;
+    if (pickedAction != 0xd9) {
+        pickedButton = GetButtonByAction(pickedAction);
     }
-    v2 = func_ov027_020e57d8(0xd9);
-    if (a2 != 0) {
-        v2->QueueMove(0, 0xa);
+    headingButton = GetButtonByAction(0xd9);
+    if (hidesHeading != FALSE) {
+        headingButton->QueueMove(0, 0xa);
     }
-    v2->QueueWait();
-    if (a1 != 0xd9) {
-        v2->QueueAction(0);
+    headingButton->QueueWait();
+    if (pickedAction != 0xd9) {
+        headingButton->QueueAction(0);
     }
-    if (v1) {
-        v1->QueueAnim2();
-        v1->QueueDelay(0xa);
-        v1->QueueMove(0xc, 0xa);
-        v1->QueueWait();
-        v1->QueueAction(a1 + 4);
+    if (pickedButton) {
+        pickedButton->QueueAnim2();
+        pickedButton->QueueDelay(0xa);
+        pickedButton->QueueMove(0xc, 0xa);
+        pickedButton->QueueWait();
+        pickedButton->QueueAction(pickedAction + 4);
     }
-    v3 = 0;
-    v4 = 0;
-    v5 = &mButtons[0];
+    usesLeftSide = FALSE;
+    i = 0;
+    button = &mButtons[0];
     do {
-        if (v5 != v2 && v5 != v1) {
-            v5->QueueNormalAnim();
-            v6 = v5->GetAction();
-            if (v6 >= 0xa3 && v6 <= 0xa6) {
-                v7 = v5->GetPositionIndex();
-                v8 = v3 != 0 ? 0 : 4;
-                v3 = v3 == 0;
-                v5->QueueMove(v7 - 8 + v8, 0xa);
+        if (button != headingButton && button != pickedButton) {
+            button->QueueNormalAnim();
+            action = button->GetAction();
+            if (action >= 0xa3 && action <= 0xa6) {
+                positionIndex = button->GetPositionIndex();
+                sideOffset = usesLeftSide != FALSE ? 0 : 4;
+                usesLeftSide = usesLeftSide == FALSE;
+                button->QueueMove(positionIndex - 8 + sideOffset, 0xa);
             }
-            v5->QueueWait();
+            button->QueueWait();
         }
-        v4++;
-        v5++;
-    } while (v4 < 4);
+        i++;
+        button++;
+    } while (i < 4);
 }
 
-void RangerNetButtonGroup::func_ov027_020e7fe0(s32 a1, s32 *a2) {
-    RangerNetButton *v1;
-    s32 v2;
-    s32 v3;
-    RangerNetButton *v4;
-    s32 v8;
-    s32 v6;
-    s32 v7;
-    s32 v11;
-    RangerNetButton *v10;
-    RangerNetButton *sp0[3];
+void RangerNetButtonGroup::ReturnToResultPage(s32 promptAction, s32 *kinds) {
+    RangerNetButton *headingButton;
+    s32 count;
+    s32 i;
+    RangerNetButton *button;
+    s32 rowPosition;
+    s32 delay;
+    s32 row;
+    s32 kind;
+    RangerNetButton *rowButton;
+    RangerNetButton *rowButtons[3];
 
-    v1 = func_ov027_020e57d8(0xd9);
-    v2 = 0;
-    v3 = 0;
-    v4 = &mButtons[0];
+    headingButton = GetButtonByAction(0xd9);
+    count = 0;
+    i = 0;
+    button = &mButtons[0];
     do {
-        v3++;
-        if (v4 != v1) {
-            sp0[v2] = v4;
-            v2++;
+        i++;
+        if (button != headingButton) {
+            rowButtons[count] = button;
+            count++;
         }
-        v4++;
-    } while (v3 < 4);
-    v1->QueuePlace(4);
-    v1->QueueMove(8, 0xa);
-    v1->QueueWait();
-    v1->QueueAction(0xa1);
-    v6 = 0;
-    v8 = 9;
-    for (v7 = 0; v7 < 3; v7++) {
-        v10 = sp0[v7];
-        v11 = a2[v7];
-        v10->QueuePlace(0xd);
-        v10->QueueNormalAnim();
-        if (v11 != 5) {
-            v10->QueueSetContent(v11 + 0xa, v11 + 0xa3, (mScene->HasUnsentResult(v11) != FALSE ? 3 : 0));
-            v10->QueueDelay(v6);
-            v10->QueueMove(v8, 0xa);
-            v10->QueueWait();
-            if (v11 == (a1 - 0xab)) {
-                v10->QueueSelectedAnim();
+        button++;
+    } while (i < 4);
+    headingButton->QueuePlace(4);
+    headingButton->QueueMove(8, 0xa);
+    headingButton->QueueWait();
+    headingButton->QueueAction(0xa1);
+    delay = 0;
+    rowPosition = 9;
+    for (row = 0; row < 3; row++) {
+        rowButton = rowButtons[row];
+        kind = kinds[row];
+        rowButton->QueuePlace(0xd);
+        rowButton->QueueNormalAnim();
+        if (kind != RANGER_NET_RESULT_KIND_NONE) {
+            rowButton->QueueSetContent(kind + 0xa, kind + 0xa3, (mScene->HasUnsentResult(kind) != FALSE ? 3 : 0));
+            rowButton->QueueDelay(delay);
+            rowButton->QueueMove(rowPosition, 0xa);
+            rowButton->QueueWait();
+            if (kind == (promptAction - 0xab)) {
+                rowButton->QueueSelectedAnim();
             }
-            v8++;
-            v6 += 5;
+            rowPosition++;
+            delay += 5;
         } else {
-            v10->QueueSetContent(1, v7 + 0xda, 0);
-            v10->QueueWait();
+            rowButton->QueueSetContent(1, row + 0xda, 0);
+            rowButton->QueueWait();
         }
     }
 }
 
-void RangerNetButtonGroup::func_ov027_020e812c() {
-    s32 v1;
-    s32 v2;
-    RangerNetButton *v3;
-    RangerNetButton *v4;
-    RangerNetButton *v5;
-    RangerNetButton *v6;
-    s32 v7;
+void RangerNetButtonGroup::LeaveTopMenuForMainLoop() {
+    BOOL hasSlotData;
+    BOOL hasResult;
+    RangerNetButton *firstButton;
+    RangerNetButton *secondButton;
+    RangerNetButton *thirdButton;
+    RangerNetButton *fourthButton;
+    s32 exitPosition;
 
-    v1 = mScene->HasAnySlotData();
-    v2 = mScene->HasAnyResult();
-    v3 = func_ov027_020e57d8(4);
-    v4 = func_ov027_020e57d8(5);
-    v5 = func_ov027_020e57d8(6);
-    v6 = func_ov027_020e57d8(7);
-    v3->QueueNormalAnim();
-    v3->QueueMove(0, 0xa);
-    v3->QueueWait();
-    v7 = 5;
-    if (v1 != FALSE) {
-        v4->QueueNormalAnim();
-        v4->QueueMove(v7, 0xa);
-        v7 = 2;
+    hasSlotData = mScene->HasAnySlotData();
+    hasResult = mScene->HasAnyResult();
+    firstButton = GetButtonByAction(4);
+    secondButton = GetButtonByAction(5);
+    thirdButton = GetButtonByAction(6);
+    fourthButton = GetButtonByAction(7);
+    firstButton->QueueNormalAnim();
+    firstButton->QueueMove(0, 0xa);
+    firstButton->QueueWait();
+    exitPosition = 5;
+    if (hasSlotData != FALSE) {
+        secondButton->QueueNormalAnim();
+        secondButton->QueueMove(exitPosition, 0xa);
+        exitPosition = 2;
     }
-    v4->QueueWait();
-    if (v2 != FALSE) {
-        v5->QueueNormalAnim();
-        v5->QueueMove(v7, 0xa);
+    secondButton->QueueWait();
+    if (hasResult != FALSE) {
+        thirdButton->QueueNormalAnim();
+        thirdButton->QueueMove(exitPosition, 0xa);
     }
-    v5->QueueWait();
-    v6->QueueAnim2();
-    v6->QueueWait();
-    v6->QueueDelay(0x1e);
-    v6->QueueMove(0xc, 0xa);
-    v6->QueueAction(0xd5);
+    thirdButton->QueueWait();
+    fourthButton->QueueAnim2();
+    fourthButton->QueueWait();
+    fourthButton->QueueDelay(0x1e);
+    fourthButton->QueueMove(0xc, 0xa);
+    fourthButton->QueueAction(0xd5);
 }
 
-void RangerNetButtonGroup::func_ov027_020e8240() {
-    s32 v2;
-    RangerNetButton *v1;
+void RangerNetButtonGroup::Hide() {
+    s32 i;
+    RangerNetButton *button;
 
-    v1 = mButtons;
-    v2 = 0;
+    button = mButtons;
+    i = 0;
     do {
-        v1->Hide();
-        v2++;
-        v1++;
-    } while (v2 < 4);
+        button->Hide();
+        i++;
+        button++;
+    } while (i < 4);
 }
 
 RangerNetConfirmButton::RangerNetConfirmButton() {
-    mState = 4;
+    mState = RANGER_NET_CONFIRM_BUTTON_INIT;
     mPressFrames = 0;
-    mScene = 0;
-    mMenuManager = 0;
-    mMessageFiles = 0;
+    mScene = NULL;
+    mMenuManager = NULL;
+    mMessageFiles = NULL;
     mAction = 0xd9;
 }
 
 RangerNetConfirmButton::~RangerNetConfirmButton() {}
 
-void RangerNetConfirmButton::func_ov027_020e8294(CRangerNetScene *a1, MenuManager *a2, MessageFiles *a3) {
-    mScene = a1;
-    mMenuManager = a2;
-    mMessageFiles = a3;
+void RangerNetConfirmButton::Init(CRangerNetScene *scene, MenuManager *menuManager, MessageFiles *messageFiles) {
+    mScene = scene;
+    mMenuManager = menuManager;
+    mMessageFiles = messageFiles;
     mMenuManager->SetButtonPriority(0, 0x23, 1);
-    func_ov027_020e839c();
+    Hide();
 }
 
-extern const s32 data_ov027_020ea464[];
+extern const s32 gRangerNetConfirmMessages[];
 
-void RangerNetConfirmButton::func_ov027_020e82c8(s32 a1, s32 a2, s32 a3) {
+void RangerNetConfirmButton::Show(s32 messageIndex, s32 action, s32 showsExtraButton) {
     mMenuManager->SetButtonVisible(0, 0x23, 1);
     mMenuManager->SetButtonAnimation(0, 0x23, 0xa);
     mMenuManager->ClearLabel(0, 0x1a, 0);
-    mMenuManager->PrintLabelText(
-        0, 0x1a, ((mMessageFiles->GetMessage(data_ov027_020ea464[a1 << 1], data_ov027_020ea464[(a1 << 1) + 1]))), 0x5c,
-        0, 1, 1, 0);
-    mAction = a2;
-    if (a3 != 0) {
+    mMenuManager->PrintLabelText(0, 0x1a,
+                                 ((mMessageFiles->GetMessage(gRangerNetConfirmMessages[messageIndex << 1],
+                                                             gRangerNetConfirmMessages[(messageIndex << 1) + 1]))),
+                                 0x5c, 0, 1, 1, 0);
+    mAction = action;
+    if (showsExtraButton != FALSE) {
         mMenuManager->SetButtonVisible(0, 0x24, 1);
     }
-    mState = 0;
+    mState = RANGER_NET_CONFIRM_BUTTON_READY;
 }
 
-void RangerNetConfirmButton::func_ov027_020e839c() {
+void RangerNetConfirmButton::Hide() {
     mMenuManager->SetButtonVisible(0, 0x23, 0);
     mMenuManager->SetButtonAnimation(0, 0x23, 0xa);
     mMenuManager->ClearLabel(0, 0x1a, 0);
     mMenuManager->SetButtonVisible(0, 0x24, 0);
-    mState = 2;
+    mState = RANGER_NET_CONFIRM_BUTTON_HIDDEN;
 }
 
-s32 RangerNetConfirmButton::func_ov027_020e8400() {
-    return mState != 2;
+BOOL RangerNetConfirmButton::IsShown() {
+    return mState != RANGER_NET_CONFIRM_BUTTON_HIDDEN;
 }
 
-s32 RangerNetConfirmButton::func_ov027_020e8414(s32 a1) {
+BOOL RangerNetConfirmButton::OnButtonPressed(s32 buttonId) {
     s32 v1;
 
-    if (func_ov027_020e8400() == 0) {
-        return 0;
+    if (IsShown() == FALSE) {
+        return FALSE;
     }
     v1 = 1;
-    switch (a1) {
+    switch (buttonId) {
         case 0x23:
             mScene->StartSeqArcWrapper(5);
-            mScene->RequestAction(v1, 0);
+            mScene->RequestAction(v1, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x23, 0xb);
             mPressFrames = 0;
             mState = v1;
@@ -1813,89 +1818,98 @@ s32 RangerNetConfirmButton::func_ov027_020e8414(s32 a1) {
     return v1;
 }
 
-void RangerNetConfirmButton::func_ov027_020e848c() {
-    s32 v1;
-    s32 v2;
+void RangerNetConfirmButton::Update() {
+    s32 state;
+    s32 frames;
 
-    v1 = mState;
-    if (v1 == 0) {
+    state = mState;
+    if (state == RANGER_NET_CONFIRM_BUTTON_READY) {
         return;
     }
-    switch (v1) {
-        case 1:
-            v2 = mPressFrames;
-            if (v2 < 0x1e) {
-                mPressFrames = v2 + 1;
+    switch (state) {
+        case RANGER_NET_CONFIRM_BUTTON_PRESSED:
+            frames = mPressFrames;
+            if (frames < 0x1e) {
+                mPressFrames = frames + 1;
                 return;
             }
-            mScene->RequestAction(mAction, 0);
-            func_ov027_020e839c();
+            mScene->RequestAction(mAction, FALSE);
+            Hide();
             break;
-        case 2:
+        case RANGER_NET_CONFIRM_BUTTON_HIDDEN:
             break;
     }
 }
 
 RangerNetInfoPanel::RangerNetInfoPanel() {
-    mMenuManager = 0;
-    mMessageFiles = 0;
-    mObjFiles = 0;
+    mMenuManager = NULL;
+    mMessageFiles = NULL;
+    mObjFiles = NULL;
 }
 
 RangerNetInfoPanel::~RangerNetInfoPanel() {}
 
-void RangerNetInfoPanel::func_ov027_020e84f8(MenuManager *a1, MessageFiles *a2) {
-    mMenuManager = a1;
-    mMessageFiles = a2;
+void RangerNetInfoPanel::Init(MenuManager *menuManager, MessageFiles *messageFiles) {
+    mMenuManager = menuManager;
+    mMessageFiles = messageFiles;
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 6, 8, 4, 0xc);
     mObjFiles = mMenuManager->LoadObjFiles(1, 0xd96, 0xd95, 0xd97, 0xd98, 1, 1);
     mMenuManager->SetExtObjAnimation(1, 1, mObjFiles, 0);
-    func_ov027_020e8c50(0);
+    SetLayout(RANGER_NET_INFO_HIDDEN);
 }
 
-void RangerNetInfoPanel::func_ov027_020e8588() {
-    func_ov027_020e8c50(0);
+void RangerNetInfoPanel::Hide() {
+    SetLayout(RANGER_NET_INFO_HIDDEN);
 }
 
-extern const s32 data_ov027_020ea494[];
-extern const s32 data_ov027_020ea4c4[];
-extern const s32 data_ov027_020ea4f4[];
-extern const s32 data_ov027_020ea594[];
+extern const s32 gRangerNetSlotSubtitleMessages[];
+extern const s32 gRangerNetSlotTitleMessages[];
+extern const s32 gRangerNetSlotTextMessages[];
+extern const s32 gRangerNetSlotObjFileIds[];
 
-void RangerNetInfoPanel::func_ov027_020e8598(s32 a1) {
-    s32 v1;
+void RangerNetInfoPanel::ShowSlotInfo(s32 slot) {
+    s32 entryIndex;
 
-    func_ov027_020e8c50(3);
+    SetLayout(RANGER_NET_INFO_SLOT);
     mMenuManager->ClearLabel(1, 0, 0);
-    v1 = (a1 << 1) + 1;
+    entryIndex = (slot << 1) + 1;
     mMenuManager->PrintLabelText(
-        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea4c4[a1 << 1], data_ov027_020ea4c4[v1])), 0x70, 1, 3, 1, 0);
-    mMenuManager->ReloadObjFiles(1, mObjFiles, data_ov027_020ea594[(a1 << 2) + 1], data_ov027_020ea594[a1 << 2],
-                                 data_ov027_020ea594[(a1 << 2) + 2], data_ov027_020ea594[(a1 << 2) + 3], 1);
+        1, 0,
+        (mMessageFiles->GetMessage(gRangerNetSlotTitleMessages[slot << 1], gRangerNetSlotTitleMessages[entryIndex])),
+        0x70, 1, 3, 1, 0);
+    mMenuManager->ReloadObjFiles(1, mObjFiles, gRangerNetSlotObjFileIds[(slot << 2) + 1],
+                                 gRangerNetSlotObjFileIds[slot << 2], gRangerNetSlotObjFileIds[(slot << 2) + 2],
+                                 gRangerNetSlotObjFileIds[(slot << 2) + 3], 1);
+    mMenuManager->PrintLabelText(1, 0,
+                                 (mMessageFiles->GetMessage(gRangerNetSlotSubtitleMessages[slot << 1],
+                                                            gRangerNetSlotSubtitleMessages[entryIndex])),
+                                 0x80, 0x21, 1, 1, 0);
     mMenuManager->PrintLabelText(
-        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea494[a1 << 1], data_ov027_020ea494[v1])), 0x80, 0x21, 1, 1, 0);
-    mMenuManager->PrintLabelText(
-        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea4f4[a1 << 1], data_ov027_020ea4f4[v1])), 8, 0x46, 1, 0, 0);
+        1, 0,
+        (mMessageFiles->GetMessage(gRangerNetSlotTextMessages[slot << 1], gRangerNetSlotTextMessages[entryIndex])), 8,
+        0x46, 1, 0, 0);
 }
 
-void RangerNetInfoPanel::func_ov027_020e86f4(s32 a1) {
-    func_ov027_020e8c50(1);
+void RangerNetInfoPanel::ShowSendGuide(s32 guideIndex) {
+    SetLayout(RANGER_NET_INFO_TEXT);
     mMenuManager->ClearLabel(1, 0, 0);
-    mMenuManager->PrintLabelText(
-        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea524[a1 << 1], data_ov027_020ea524[(a1 << 1) + 1])), 8, 0x10, 1,
-        0, 0);
+    mMenuManager->PrintLabelText(1, 0,
+                                 (mMessageFiles->GetMessage(gRangerNetSendGuideMessages[guideIndex << 1],
+                                                            gRangerNetSendGuideMessages[(guideIndex << 1) + 1])),
+                                 8, 0x10, 1, 0, 0);
 }
 
-void RangerNetInfoPanel::func_ov027_020e8778(s32 a1) {
-    func_ov027_020e8c50(1);
+void RangerNetInfoPanel::ShowSendingNote(s32 sendKind) {
+    SetLayout(RANGER_NET_INFO_TEXT);
     mMenuManager->ClearLabel(1, 0, 0);
     mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(0x10000f9, 0xc), 8, 4, 3, 0, 0);
-    mMenuManager->PrintLabelText(
-        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea474[a1 << 1], data_ov027_020ea474[(a1 << 1) + 1])), 8, 0x14, 1,
-        0, 0);
+    mMenuManager->PrintLabelText(1, 0,
+                                 (mMessageFiles->GetMessage(gRangerNetSendingMessages[sendKind << 1],
+                                                            gRangerNetSendingMessages[(sendKind << 1) + 1])),
+                                 8, 0x14, 1, 0, 0);
 }
 
-const s32 data_ov027_020ea5f8[147] = {
+const s32 gRangerNetErrorCodeRanges[147] = {
     0x4e20, 0x4e84, 0x17, 0x4e86, 0x4e8b,  0x17, 0x4e8d,  0x4e8d,  0x17, 0x4e8f,  0x5207,  0x17, 0xcb24, 0xcb29, 0x17,
     0xcb2d, 0xcb83, 0x17, 0xcb88, 0xcb8d,  0x17, 0xcb91,  0xcbe7,  0x17, 0xcbec,  0xcbf1,  0x17, 0xcbf5, 0xcc4b, 0x17,
     0xcc4c, 0xccaf, 0x17, 0xcf08, 0xcf6b,  0x17, 0xcf6c,  0xcfcf,  0x17, 0xcfd0,  0xd033,  0x17, 0x4e85, 0x4e85, 0x18,
@@ -1907,116 +1921,117 @@ const s32 data_ov027_020ea5f8[147] = {
     0xd2f0, 0xd6d7, 0x20, 0xea60, 0x13a2d, 0x20, 0x13a31, 0x1869f, 0x20, 0x5dc0,  0x61a7,  0x22, 0x61a8, 0x658f, 0x22,
     0x7918, 0x7cff, 0x22, 0xd2f0, 0xd6d7,  0x22, 0xea60,  0x13a2d, 0x22, 0x13a31, 0x1869f, 0x22};
 
-const s32 data_ov027_020ea55c[14] = {0x10000f9, 0x36,      0x10000f9, 0x37,      0x10000f9, 0x38,      0x10000f9,
-                                     0x58,      0x10000f9, 0x57,      0x10000f9, 0x56,      0x10000f9, 0x55};
+const s32 gRangerNetSendConfirmMessages[14] = {0x10000f9, 0x36, 0x10000f9, 0x37, 0x10000f9, 0x38, 0x10000f9, 0x58,
+                                               0x10000f9, 0x57, 0x10000f9, 0x56, 0x10000f9, 0x55};
 
-void RangerNetInfoPanel::func_ov027_020e8844(s32 a1) {
-    class MessageFiles *v1;
+void RangerNetInfoPanel::ShowSendConfirmNote(s32 noteIndex) {
+    class MessageFiles *messageFiles;
 
-    func_ov027_020e8c50(1);
+    SetLayout(RANGER_NET_INFO_TEXT);
     mMenuManager->ClearLabel(1, 0, 0);
     mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(0x10000f9, 0xc), 0x70, 4, 3, 1, 0);
-    mMenuManager->PrintLabelText(
-        1, 0, (mMessageFiles->GetMessage(data_ov027_020ea55c[a1 << 1], data_ov027_020ea55c[(a1 << 1) + 1])), 8, 0x14, 1,
-        0, 0);
+    mMenuManager->PrintLabelText(1, 0,
+                                 (mMessageFiles->GetMessage(gRangerNetSendConfirmMessages[noteIndex << 1],
+                                                            gRangerNetSendConfirmMessages[(noteIndex << 1) + 1])),
+                                 8, 0x14, 1, 0, 0);
     mMessageFiles->GetMessage(0x10000f9, 0x4a);
     mMessageFiles->GetMessage(0x10000f9, 0x3c);
-    v1 = mMessageFiles;
-    if (a1 == 0) {
-        v1->GetMessage(0x10000f9, 0x3b);
+    messageFiles = mMessageFiles;
+    if (noteIndex == 0) {
+        messageFiles->GetMessage(0x10000f9, 0x3b);
         return;
     }
-    v1->GetMessage(0x10000f9, 0x3d);
+    messageFiles->GetMessage(0x10000f9, 0x3d);
 }
 
-void RangerNetInfoPanel::func_ov027_020e8958(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    char b20[100];
+void RangerNetInfoPanel::ShowPeerId(s32 peerNumber, s32 peerIdLow, s32 peerIdHigh) {
+    s32 headerY;
+    char text[100];
 
-    v1 = func_ov027_020e8a70(a1);
-    OS_SPrintf(b20, "%s %04d%s%04d", mMessageFiles->GetMessage(0x10000f9, 0x3b), a2, "-", a3);
-    mMenuManager->PrintLabelText(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
-    func_ov027_020e8b88();
+    headerY = PrintPeerHeader(peerNumber);
+    OS_SPrintf(text, "%s %04d%s%04d", mMessageFiles->GetMessage(0x10000f9, 0x3b), peerIdLow, "-", peerIdHigh);
+    mMenuManager->PrintLabelText(1, 0, text, 8, headerY + 0x10, 1, 0, 0);
+    PrintPlayerName();
 }
 
-void RangerNetInfoPanel::func_ov027_020e89ec(s32 a1, char *ba2) {
-    s32 v1;
-    char b20[100];
+void RangerNetInfoPanel::ShowPeerName(s32 peerNumber, char *name) {
+    s32 headerY;
+    char text[100];
 
-    v1 = func_ov027_020e8a70(a1);
-    OS_SPrintf(b20, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), ba2);
-    mMenuManager->PrintLabelText(1, 0, b20, 8, v1 + 0x10, 1, 0, 0);
-    func_ov027_020e8b88();
+    headerY = PrintPeerHeader(peerNumber);
+    OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), name);
+    mMenuManager->PrintLabelText(1, 0, text, 8, headerY + 0x10, 1, 0, 0);
+    PrintPlayerName();
 }
 
-s32 RangerNetInfoPanel::func_ov027_020e8a70(s32 a1) {
-    char b20[52];
+s32 RangerNetInfoPanel::PrintPeerHeader(s32 peerNumber) {
+    char text[52];
 
-    func_ov027_020e8c50(2);
+    SetLayout(RANGER_NET_INFO_PEER);
     mMenuManager->ClearLabel(1, 0, 0);
     mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(0x10000f9, 0x39), 0x70, 4, 3, 1, 0);
     mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(0x10000f9, 0x3a), 8, 0x24, 1, 0, 0);
-    OS_SPrintf(b20, "%s %05d", mMessageFiles->GetMessage(0x10000f9, 0x3c), a1);
-    mMenuManager->PrintLabelText(1, 0, b20, 8, 0x34, 1, 0, 0);
+    OS_SPrintf(text, "%s %05d", mMessageFiles->GetMessage(0x10000f9, 0x3c), peerNumber);
+    mMenuManager->PrintLabelText(1, 0, text, 8, 0x34, 1, 0, 0);
     return 0x34;
 }
 
-void RangerNetInfoPanel::func_ov027_020e8b88() {
-    char sp14[32];
+void RangerNetInfoPanel::PrintPlayerName() {
+    char text[32];
 
     mMenuManager->PrintLabelText(1, 0, mMessageFiles->GetMessage(0x10000f9, 0x4c), 0x70, 0x64, 3, 1, 0);
-    OS_SPrintf(sp14, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), gSaveData.GetSaveValue_inline()->mPlayerName);
-    mMenuManager->PrintLabelText(1, 0, sp14, 8, 0x84, 1, 0, 0);
+    OS_SPrintf(text, "%s %s", mMessageFiles->GetMessage(0x10000f9, 0x3d), gSaveData.GetSaveValue_inline()->mPlayerName);
+    mMenuManager->PrintLabelText(1, 0, text, 8, 0x84, 1, 0, 0);
 }
 
-void RangerNetInfoPanel::func_ov027_020e8c50(s32 a1) {
-    switch (a1) {
-        case 0:
+void RangerNetInfoPanel::SetLayout(s32 layout) {
+    switch (layout) {
+        case RANGER_NET_INFO_HIDDEN:
             GXS_SetVisiblePlane(0x8);
             (mMenuManager)->SetExtObjVisible(1, 1, 0);
             break;
-        case 1:
+        case RANGER_NET_INFO_TEXT:
             GXS_SetVisiblePlane(0x1c);
             (mMenuManager)->QueueScreenCopy(1, 1);
             (mMenuManager)->SetExtObjVisible(1, 1, 0);
             break;
-        case 2:
+        case RANGER_NET_INFO_PEER:
             GXS_SetVisiblePlane(0x1c);
             (mMenuManager)->QueueScreenCopy(1, 0);
             (mMenuManager)->SetExtObjVisible(1, 1, 0);
             break;
-        case 3:
+        case RANGER_NET_INFO_SLOT:
             GXS_SetVisiblePlane(0x1a);
             (mMenuManager)->SetExtObjVisible(1, 1, 1);
             break;
     }
 }
 
-s32 func_ov027_020e8d48(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 GetErrorMessageIndex(s32 errorCode, s32 isReverseLookup) {
+    s32 remaining;
+    s32 index;
+    s32 i;
 
-    if (a1 != 0) {
-        v1 = 0x30;
-        v2 = 0x90;
+    if (isReverseLookup != 0) {
+        remaining = 0x30;
+        index = 0x90;
         do {
-            if (a0 >= data_ov027_020ea5f8[v2] && a0 <= data_ov027_020ea5f8[v2 + 1]) {
-                return data_ov027_020ea5f8[v2 + 2];
+            if (errorCode >= gRangerNetErrorCodeRanges[index] && errorCode <= gRangerNetErrorCodeRanges[index + 1]) {
+                return gRangerNetErrorCodeRanges[index + 2];
             }
-            v2 -= 3;
-            v1--;
-        } while (v1 >= 0);
+            index -= 3;
+            remaining--;
+        } while (remaining >= 0);
         return 0x22;
     }
-    v3 = 0;
-    v2 = 0;
+    i = 0;
+    index = 0;
     do {
-        if (a0 >= data_ov027_020ea5f8[v2] && a0 <= data_ov027_020ea5f8[v2 + 1]) {
-            return data_ov027_020ea5f8[v2 + 2];
+        if (errorCode >= gRangerNetErrorCodeRanges[index] && errorCode <= gRangerNetErrorCodeRanges[index + 1]) {
+            return gRangerNetErrorCodeRanges[index + 2];
         }
-        v2 += 3;
-        v3++;
-    } while (v3 < 0x31);
+        index += 3;
+        i++;
+    } while (i < 0x31);
     return 0x20;
 }

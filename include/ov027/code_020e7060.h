@@ -5,6 +5,6 @@
 
 class CRangerNetScene;
 class RangerNetButton;
-struct Unkov027_020e6cf8X;
+struct RangerNetRowButtons;
 class RangerNetButton;
 class RangerNetButton;

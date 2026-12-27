@@ -296,7 +296,7 @@ void RangerNetMessageWindow::RequestErrorMessage(s32 errorCode, s32 errorType) {
     s32 errorIndex;
 
     mErrorCode = errorCode;
-    messageIndex = func_ov027_020e8d48(errorCode, errorType);
+    messageIndex = GetErrorMessageIndex(errorCode, errorType);
     errorIndex = messageIndex - 0x17;
     mMessageIndex = messageIndex;
     switch (errorIndex) {
