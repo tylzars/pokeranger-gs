@@ -1577,10 +1577,10 @@ s32 CCapturePokemon::func_ov003_020f1d94(s32 a1, s32 a2, s32 a3) {
         return 0;
     }
     if (v1->func_ov003_020d40cc()) {
-        if (((s32) mUnk_248->mUnk_00 & 4) == 0) {
+        if ((mUnk_248->mUnk_00 & 4) == 0) {
             return 0;
         }
-    } else if (((s32) mUnk_248->mUnk_00 & 4) == 0) {
+    } else if ((mUnk_248->mUnk_00 & 4) == 0) {
         return 0;
     }
     v3 = mUnk_210;

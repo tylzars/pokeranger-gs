@@ -119,7 +119,7 @@ struct Unk020108b8;
 
 /* the data record of a pokemon */
 struct Unkov003_020f26f4B {
-    /* 00 */ struct Unk020108b8 *mUnk_00;
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u16 mUnk_0c;

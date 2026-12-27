@@ -1010,7 +1010,7 @@ s32 CCaptureContext::func_ov003_020d382c() {
     }
     UnkStruct_020b7c78 *v2 = &data_020b7c78;
     for (u32 v1 = 0; v1 < data_020b797c.mUnk_00; v1 = (v1 + 1) & 0xff) {
-        if (((s32) v2->func_02041f5c(data_020b797c.mUnk_0c[v1].mUnk_04)->mUnk_00 & 8) != 0) {
+        if ((v2->func_02041f5c(data_020b797c.mUnk_0c[v1].mUnk_04)->mUnk_00 & 8) != 0) {
             return 1;
         }
     }
