@@ -1063,6 +1063,7 @@ s32 CMultiPlayPartnerSelectScene::func_ov026_020d6584(u16 a1, u16 a2, s32 a3, s3
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d664c() {
-    ((Unk020bd320A *) ((s32 *) data_020bd32c.mUnk_00 + data_020bd32c.mUnk_04))->mUnk_18c6 =
-        mUnk_25f4.func_ov026_020d7c08();
+    u16 v1 = mUnk_25f4.func_ov026_020d7c08();
+
+    data_020bd32c.func_0205c3a4_inline()->mUnk_18c6 = v1;
 }

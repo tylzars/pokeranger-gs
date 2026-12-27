@@ -2062,11 +2062,11 @@ void func_ov002_020d8b24(s32 a0, s32 a1, s32 a2) {
 }
 
 s32 func_ov002_020d8b50(s32 a0) {
-    return *(s16 *) &data_020bd32c.func_0205c3a4_inline()->mUnk_1df8;
+    return (s16) data_020bd32c.func_0205c3a4_inline()->mUnk_1df8.x;
 }
 
 s32 func_ov002_020d8b70(s32 a0) {
-    return ((s16 *) &data_020bd32c.func_0205c3a4_inline()->mUnk_1df8)[1];
+    return (s16) data_020bd32c.func_0205c3a4_inline()->mUnk_1df8.y;
 }
 
 s32 CFieldContext::func_v16() {

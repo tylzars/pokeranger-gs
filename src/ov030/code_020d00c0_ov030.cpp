@@ -45,7 +45,7 @@ void CSignMemoScene::InitGraphics() {
 void CSignMemoScene::LoadResource() {
     data_020aa2d4->func_02002960(0, "SignMemoScene.cpp", 0x85, __FUNCTION__);
     mUnk_14 = &data_ov030_020d5e30;
-    mUnk_10 = (CSignMemoState *) mUnk_14->func_v0(1);
+    mUnk_10 = mUnk_14->func_v0(1);
     mUnk_14->mUnk_50 = 1;
     func_v15();
 }
@@ -64,44 +64,44 @@ void CSignMemoScene::func_v15() {
 void CSignMemoScene::ReleaseResource() {
     data_020aa2d4->func_020028bc();
     data_020aa2d4->func_02002960(0, "SignMemoScene.cpp", 0xba, __FUNCTION__);
-    func_ov030_020d0644((s32) mUnk_14);
+    func_ov030_020d0644(mUnk_14);
     mUnk_14 = 0;
     func_0206515c();
 }
 
 s32 CSignMemoScene::func_v2() {
-    func_v14((s32) mUnk_14, 0);
+    func_v14(mUnk_14, 0);
 }
 
-s32 CSignMemoScene::func_v14(s32 a1, s32 a2) {
+s32 CSignMemoScene::func_v14(CSignMemoContext *a1, s32 a2) {
     s32 v1 = -2;
     CSignMemoState *v3;
     s32 v2;
 
     if (mUnk_10 != 0) {
-        mUnk_10->func_v1((CSignMemoContext *) a1, 1);
+        mUnk_10->func_v1(a1, 1);
     }
     func_ov030_020d06d4(a1, 1, 0);
     if (mUnk_10 != 0) {
-        mUnk_10->func_v2((CSignMemoContext *) a1, 1);
+        mUnk_10->func_v2(a1, 1);
     }
-    v2 = ((CSignMemoContext *) a1)->mUnk_54;
+    v2 = a1->mUnk_54;
     if (v2 != 0) {
-        v3 = (CSignMemoState *) ((CSignMemoContext *) a1)->func_v0(v2);
+        v3 = a1->func_v0(v2);
         if (v3 != mUnk_10) {
             if (mUnk_10 != 0) {
-                mUnk_10->func_v5((CSignMemoContext *) a1);
+                mUnk_10->func_v5(a1);
             }
             mUnk_10 = v3;
-            ((CSignMemoContext *) a1)->mUnk_50 = v2;
+            a1->mUnk_50 = v2;
             if (mUnk_10 != 0) {
-                mUnk_10->func_v0((CSignMemoContext *) a1);
+                mUnk_10->func_v0(a1);
             }
         }
-        ((CSignMemoContext *) a1)->mUnk_54 = 0;
+        a1->mUnk_54 = 0;
     }
-    if (((CSignMemoContext *) a1)->mUnk_60 >= 0) {
-        v1 = ((CSignMemoContext *) a1)->mUnk_60;
+    if (a1->mUnk_60 >= 0) {
+        v1 = a1->mUnk_60;
     }
     return v1;
 }
@@ -117,7 +117,7 @@ void CSignMemoScene::func_v16() {
     G3X_Reset();
     v1->func_0200ce88();
     v1->func_0200cee4(&mUnk_14->mUnk_04);
-    func_ov030_020d06d8((s32) mUnk_14);
+    func_ov030_020d06d8(mUnk_14);
     if (mUnk_10) {
         mUnk_10->func_v3();
     }

@@ -278,7 +278,7 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 func_v13();
-    virtual s32 func_v14(s32 a1, s32 a2);
+    virtual s32 func_v14(CSignMemoContext *a1, s32 a2);
     virtual void func_v15();
     virtual void func_v16();
 

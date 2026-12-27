@@ -34,6 +34,10 @@ public:
     s32 func_0205e138(s32 a1);
     s32 func_0205e3b0();
 
+    // the same view with the slot added first, as some readers build the address
+    Unk020bd320A *func_0205c3a4_inline8() {
+        return (Unk020bd320A *) ((mUnk_04 << 2) + (s32) mUnk_00);
+    }
     Unk020bd320A *func_0205c3a4_inline() {
         return (Unk020bd320A *) ((s32 *) mUnk_00 + mUnk_04);
     }

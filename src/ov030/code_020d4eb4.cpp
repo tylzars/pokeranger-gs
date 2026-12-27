@@ -64,12 +64,12 @@ s32 CSignMemoObject::func_v2(s32 a1, Unk020031ac *a2) {
     return mUnk_c08 + 1;
 }
 
-void CSignMemoObject::func_ov030_020d5038(UnkU8x2 *a1, s32 a2) {
+void CSignMemoObject::func_ov030_020d5038(u8 *a1, s32 a2) {
     u32 a;
     mUnk_c08 = a2 + 1;
     for (u32 i = 0; i < mUnk_c08; i++) {
-        s32 x = ((u8 *) a1)[i * 2];
-        s32 y = ((u8 *) a1)[i * 2 + 1];
+        s32 x = a1[i * 2];
+        s32 y = a1[i * 2 + 1];
         a = y << 0xc;
         mUnk_0c[i].mUnk_00 = x << 0xc;
         mUnk_0c[i].mUnk_04 = a;

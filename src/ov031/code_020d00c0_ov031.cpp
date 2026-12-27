@@ -34,12 +34,9 @@
 #include "main/code_02003ca0.h"
 
 extern class UnkStruct_020bd3f4 data_020bd3f4;
-struct Xy31_ {
-    s32 x, y;
-};
-static inline void Set31_(struct Xy31_ *p, s32 a, s32 b) {
-    p->x = a;
-    p->y = b;
+static inline void Set31_(struct Unk020031ac *p, s32 a, s32 b) {
+    p->mUnk_00 = a;
+    p->mUnk_04 = b;
 }
 void CSaveBetweenChaptersScene::LoadResource() {
     s32 v1;
@@ -74,7 +71,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     data_020bd32c.func_0205c310();
     data_020bd32c.func_0205c668();
     data_020bd32c.func_0205c3a4_inline()->mUnk_2c = *(u16 *) v2;
-    Set31_((struct Xy31_ *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x24), v2->mUnk_04 << 0xc,
+    Set31_(&data_020bd32c.func_0205c3a4_inline()->mUnk_24, v2->mUnk_04 << 0xc,
            v2->mUnk_06 << 0xc);
     data_020bd32c.func_0205c3a4_inline()->mUnk_2f = 0;
     OS_SPrintf(sp0, "c%03d_start", v2->mUnk_08);

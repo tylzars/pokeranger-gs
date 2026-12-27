@@ -838,8 +838,8 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk020031ac *v7;
-    s32 v8;
+    Unk020bd32c *v7;
+    Unk020bd320A *v8;
     char sp14[52];
 
     v1 = 0;
@@ -869,10 +869,10 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
         mUnk_26d0 = 0xf;
         mUnk_14.func_02016900(0, 2);
         mUnk_14.func_02016900(0, 4);
-        v7 = ((struct Unk020031ac *) &data_020bd32c);
+        v7 = &data_020bd32c;
         GX_SetVisiblePlane(0x1f);
-        v8 = (((struct Unk020031ac *) &data_020bd32c))->mUnk_00 + (v7->mUnk_04 * 0x4);
-        OS_SPrintf(sp14, "%s%s", v8 + 4, v3->func_0200918c(0x10000ff, 0xe));
+        v8 = v7->func_0205c3a4_inline();
+        OS_SPrintf(sp14, "%s%s", v8->mUnk_04, v3->func_0200918c(0x10000ff, 0xe));
         mUnk_14.func_02016750(0, 0x52, sp14, 0x60, 0, 0xb, 1, 0);
         mUnk_14.func_02016750(0, 0x53, v3->func_0200918c(0x10000ff, 0xf), 0x20, 0, 1, 1, 0);
         mUnk_14.func_02016750(0, 0x54, v3->func_0200918c(0x10000ff, 0x10), 0x20, 0, 1, 1, 0);

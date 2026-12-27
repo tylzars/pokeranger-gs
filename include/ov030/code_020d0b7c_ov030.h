@@ -26,7 +26,7 @@ public:
     virtual ~CSignMemoObject();
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     void func_ov030_020d4fa0();
-    void func_ov030_020d5038(struct UnkU8x2 *a1, s32 a2);
+    void func_ov030_020d5038(u8 *a1, s32 a2);
     void func_ov030_020d5088();
 
     /* c28 */ s32 mUnk_c28;
@@ -71,8 +71,8 @@ public:
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(CSignMemoContext *a1);
-    virtual void func_v6(s32 a1);
-    virtual s32 func_v7(s32 a1);
+    virtual void func_v6(CSignMemoContext *a1);
+    virtual s32 func_v7(CSignMemoContext *a1);
     virtual s32 func_v8(CSignMemoContext *a1);
     virtual s32 func_v9();
     virtual void func_v10(CSignMemoContext *a1, s32 a2);

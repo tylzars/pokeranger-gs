@@ -2,6 +2,7 @@
 #include "graphics_hardware_startup.h"
 #include "main/code_020096fc.h"
 #include "ov030/code_020d4eb4.h"
+#include "ov030/code_020d4640_ov030.h"
 #include "gx_inlines.h"
 
 CSignMemoContext data_ov030_020d5e30;
@@ -24,25 +25,25 @@ void CSignMemoContext::func_ov030_020d05e0() {
 
 void CSignMemoContext::func_ov030_020d0640() {}
 
-void func_ov030_020d0644(s32 a0) {
+void func_ov030_020d0644(CSignMemoContext *a0) {
     CSignMemoState *v1;
     s32 v2;
 
-    v1 = (CSignMemoState *) ((CSignMemoContext *) a0)->func_v0(((CSignMemoContext *) a0)->mUnk_50);
+    v1 = a0->func_v0(a0->mUnk_50);
     if (v1 != 0) {
-        v1->func_v5((CSignMemoContext *) a0);
+        v1->func_v5(a0);
     }
-    ((CActorDataManage *) (a0 + 0x18))->func_0200e588();
+    a0->mUnk_18.func_0200e588();
     data_ov030_020d5e20 = 0;
-    for (v2 = 0; v2 < ((CSignMemoContext *) a0)->mUnk_8c; v2++) {
-        data_020aa770.func_020091b0(((CSignMemoContext *) a0)->mUnk_6c[v2]);
+    for (v2 = 0; v2 < a0->mUnk_8c; v2++) {
+        data_020aa770.func_020091b0(a0->mUnk_6c[v2]);
     }
     reg_G2_BLDCNT = 0;
 }
 
-void func_ov030_020d06d4(s32 a0, s32 a1, s32 a2) {}
+void func_ov030_020d06d4(CSignMemoContext *a0, s32 a1, s32 a2) {}
 
-void func_ov030_020d06d8(s32 a0) {}
+void func_ov030_020d06d8(CSignMemoContext *a0) {}
 
 void CSignMemoContext::func_ov030_020d06dc() {
     if ((mUnk_58 & 4) == 0) {
@@ -95,7 +96,7 @@ void CSignMemoContext::func_ov030_020d0790() {
     GXS_SetVisiblePlane(0x4);
 }
 
-void *CSignMemoContext::func_v0(s32 a1) {
+CSignMemoState *CSignMemoContext::func_v0(s32 a1) {
     switch (a1) {
         case 1:
             return &data_ov030_020d5eec;

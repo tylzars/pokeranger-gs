@@ -223,7 +223,7 @@ void CFieldTargetObjectSpout::func_ov002_020f4190() {
     u32 v4;
 
     v1 = mUnk_864;
-    v2 = ((Unk020bd320A *) ((data_020bd32c.mUnk_04 << 2) + (s32) data_020bd32c.mUnk_00))->mUnk_1df4;
+    v2 = data_020bd32c.func_0205c3a4_inline8()->mUnk_1df4;
     if (v2 > v1) {
         v3 = (v2 - v1) % mUnk_928;
         mUnk_944 = v2 - v3;

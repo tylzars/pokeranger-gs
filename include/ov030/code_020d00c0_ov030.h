@@ -11,11 +11,12 @@
 #include "ov002/code_020d6408_types.h"
 
 struct Unkov030_020d55c4;
+class CSignMemoState;
 
 class CSignMemoContext {
 public:
     CSignMemoContext() : mUnk_50(0), mUnk_54(0), mUnk_58(3), mUnk_5c(0), mUnk_60(-1), mUnk_8c(0) {}
-    virtual void *func_v0(s32 a1);
+    virtual CSignMemoState *func_v0(s32 a1);
     void func_ov030_020d0700();
     void func_ov030_020d06dc();
     void func_ov030_020d05e0();
@@ -67,8 +68,8 @@ extern class CSignMemoNewState data_ov030_020f1100;
 extern class CSignMemoOverwriteState data_ov030_020f1d9c;
 extern class CSignMemoRegisterState data_ov030_020f3678;
 
-void func_ov030_020d0644(s32 a0);
-void func_ov030_020d06d4(s32 a0, s32 a1, s32 a2);
-void func_ov030_020d06d8(s32 a0);
+void func_ov030_020d0644(CSignMemoContext *a0);
+void func_ov030_020d06d4(CSignMemoContext *a0, s32 a1, s32 a2);
+void func_ov030_020d06d8(CSignMemoContext *a0);
 void func_ov030_020d0958(struct Unkov030_020d55c4 **a0);
 void func_ov030_020d0a70(void);

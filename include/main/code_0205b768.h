@@ -51,6 +51,9 @@ struct Unk020bd320A {
     BOOL func_ov002_020d1cec_inline3(s32 a) {
         return (mUnk_1cec & (1 << a)) != 0;
     }
+    u8 *func_0205c3a4_inline9() {
+        return mUnk_1c96;
+    }
     u8 func_ov002_020d1cec_inline4() {
         return mUnk_3d ^ mUnk_1ded;
     }
@@ -134,7 +137,7 @@ struct Unk020bd320A {
         /* 1c8a */ s16 mUnk_1c8a[0x2f];
         struct {
             /* 1c8a */ u8 pad_1c8a[0xc];
-            /* 1c96 */ u8 mUnk_1c96[0x20];
+            /* 1c96 */ u8 mUnk_1c96[0x52];
         };
     };
     /* 1ce8 */ u32 mUnk_1ce8;

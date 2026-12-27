@@ -149,7 +149,7 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
             mUnk_c50[mUnk_1b1ec].mUnk_c28 = 0x2aa;
             CSignMemoListState_func_v0_inline(&mUnk_c50[mUnk_1b1ec], mUnk_1b1ec);
             Unk020bd320A *v4 = data_020bd32c.func_0205c3a4_inline();
-            mUnk_c50[mUnk_1b1ec].func_ov030_020d5038((struct UnkU8x2 *) v4->mUnk_1f0c[i], v4->mUnk_5d0c[i]);
+            mUnk_c50[mUnk_1b1ec].func_ov030_020d5038(v4->mUnk_1f0c[i], v4->mUnk_5d0c[i]);
             mUnk_c50[mUnk_1b1ec].func_ov030_020d5088();
             mUnk_c50[mUnk_1b1ec].mUnk_cc8 = v2;
             mUnk_c50[mUnk_1b1ec].func_ov030_020d5294(v3, v2, i);
@@ -580,15 +580,14 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
     }
 }
 
-static inline void LoadMemoImage(CSignMemoObject *view, s32 base, s32 slot, Unk020031ac pos) {
-    view->func_ov030_020d5038((UnkU8x2 *) (base + 0x1f0c + (slot << 9)), *(u8 *) (base + slot + 0x5d0c));
+static inline void LoadMemoImage(CSignMemoObject *view, Unk020bd320A *save, s32 slot, Unk020031ac pos) {
+    view->func_ov030_020d5038(save->mUnk_1f0c[slot], save->mUnk_5d0c[slot]);
 }
 
 void CSignMemoListState::func_ov030_020d21e8() {
     s32 v1;
     CSignMemoWindow *v2;
     s32 slot;
-    s32 base;
 
     v1 = mUnk_1b1f0;
     if (v1 >= mUnk_1b1ec) {
@@ -598,8 +597,7 @@ void CSignMemoListState::func_ov030_020d21e8() {
     slot = v2->mUnk_c3c;
     Unk020031ac pos = *&v2->mUnk_c34;
     mUnk_10.mUnk_c34 = pos;
-    base = (*(Unk020031ac *) &data_020bd32c).mUnk_00 + ((data_020bd32c).mUnk_04 << 2);
-    LoadMemoImage(&mUnk_10, base, slot, pos);
+    LoadMemoImage(&mUnk_10, data_020bd32c.func_0205c3a4_inline(), slot, pos);
 }
 
 const struct UnkS16x4 data_ov030_020d5738[12] = {

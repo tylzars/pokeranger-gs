@@ -269,16 +269,12 @@ void CDictionaryScene::func_ov009_020d0b1c(s32 a1, s32 a2) {
     mUnk_20.func_02016750(0, 0xa, pD->func_0200918c(0x10000e0, v1), 0, (a1 << 4) + 1, 1, 0, 0);
 }
 
-struct Q0bdc {
-    u8 pad[0x1c96];
-    u8 a[1];
-};
 void CDictionaryScene::func_ov009_020d0bdc(s32 a1, s32 a2) {
     s32 v1;
 
     v1 = mUnk_23ec[a2];
     if (mUnk_252c > a1) {
-        if (((Q0bdc *) ((*(Unk020031ac *) &data_020bd32c).mUnk_00 + ((data_020bd32c).mUnk_04 << 2)))->a[v1 - 1] == 1) {
+        if (data_020bd32c.func_0205c3a4_inline()->mUnk_1c96[v1 - 1] == 1) {
             mUnk_20.func_02016900(0, a1 + 0x10);
             return;
         }
@@ -316,7 +312,7 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
         case 0:
             for (i = 0; i < 0x50; i++) {
                 if (i + 1 <= 0x19 &&
-                    ((u8 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))[i + 0x1c96] != 0) {
+                    data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i] != 0) {
                     mUnk_23ec[mUnk_252c] = i + 1;
                     mUnk_252c++;
                 }
@@ -325,7 +321,7 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
         case 1:
             for (i = 0; i < 0x50; i++) {
                 if (i + 0x1a <= 0x2d &&
-                    ((u8 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))[i + 0x1caf] != 0) {
+                    data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i + 0x19] != 0) {
                     mUnk_23ec[mUnk_252c] = i + 0x1a;
                     mUnk_252c++;
                 }
@@ -334,7 +330,7 @@ void CDictionaryScene::func_ov009_020d0ca8(s32 a1) {
         case 2:
             for (i = 0; i < 0x50; i++) {
                 if (i + 0x2e <= 0x3d &&
-                    ((u8 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2)))[i + 0x1cc3] != 0) {
+                    data_020bd32c.func_0205c3a4_inline()->func_0205c3a4_inline9()[i + 0x2d] != 0) {
                     mUnk_23ec[mUnk_252c] = i + 0x2e;
                     mUnk_252c++;
                 }

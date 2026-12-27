@@ -273,7 +273,7 @@ void CMultiPlayQuestExperience::func_ov026_020df464() {
 
     v1 = (&data_020bd32c);
     v2 = &data_020bd4e8;
-    struct Unkov026_020df464 *b = (struct Unkov026_020df464 *) ((s32 *) v1->mUnk_00 + v1->mUnk_04);
+    Unk020bd320A *b = v1->func_0205c3a4_inline();
     v3 = b->mUnk_1af4 ^ b->mUnk_1dbc;
     v4 = b->mUnk_1af8 ^ b->mUnk_1db8;
     v5 = v2->func_0205f698(v4);
