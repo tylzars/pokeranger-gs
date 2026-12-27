@@ -9,7 +9,9 @@ struct Unk01ff8050B;
 struct Unkov003_0211e134;
 class CPokemonSkill;
 
-extern void (*data_020a9498[57])(void);
+typedef s32 (*Unk020c20cc)(s32 *a, s32 b);
+
+extern Unk020c20cc data_020a9498[57];
 extern struct UnkS32x3 data_ov003_0211a89c[];
 extern struct UnkS32x3 data_ov003_0211a8cc[];
 extern struct UnkS32x3 data_ov003_0211a914[];

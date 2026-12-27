@@ -60,7 +60,6 @@ CTutorialManage::~CTutorialManage() {
     func_02012868();
 }
 
-extern void (*data_020a9498[57])(void);
 
 void CTutorialManage::func_02012fe4() {
     u32 v1;

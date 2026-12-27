@@ -47,7 +47,6 @@
 #include "ov003/code_021018e4.h"
 #include "fx_mtx44.h"
 
-extern void (*data_020a9498[57])(void);
 
 CTutorialObject::CTutorialObject() {
     mUnk_25c = 0;

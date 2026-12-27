@@ -33,7 +33,7 @@ void func_020094dc(s32 a0) {
 }
 
 void func_020094f8(s32 a0, s32 a1) {
-    data_020a2144.mBgPriority[a0](a1, a1);
+    data_020a2144.mBgPriority[a0](a1);
 }
 
 void func_02009514(s32 a0) {
@@ -53,31 +53,19 @@ void func_02009540(s32 a0) {
 }
 
 struct Unk020a2144 data_020a2144 = {
-    {(s32(*)(...)) GX_LoadBGPltt, (s32(*)(...)) GXS_LoadBGPltt, (s32(*)(...)) func_020097f8,
-     (s32(*)(...)) func_020097e4},
-    {(s32(*)(...)) GX_LoadOBJPltt, (s32(*)(...)) GXS_LoadOBJPltt, (s32(*)(...)) func_02009820,
-     (s32(*)(...)) func_0200980c, (s32(*)(...)) func_0200967c, (s32(*)(...)) func_02009674},
-    {(s32(*)(...)) GX_LoadOBJ, (s32(*)(...)) GXS_LoadOBJ},
-    {(s32(*)(...)) GX_LoadOAM, (s32(*)(...)) GXS_LoadOAM},
-    {(s32(*)(...)) GX_LoadBG0Char, (s32(*)(...)) GX_LoadBG1Char, (s32(*)(...)) GX_LoadBG2Char,
-     (s32(*)(...)) GX_LoadBG3Char, (s32(*)(...)) GXS_LoadBG0Char, (s32(*)(...)) GXS_LoadBG1Char,
-     (s32(*)(...)) GXS_LoadBG2Char, (s32(*)(...)) GXS_LoadBG3Char, (s32(*)(...)) G2_GetBG0CharPtr,
-     (s32(*)(...)) G2_GetBG1CharPtr, (s32(*)(...)) G2_GetBG2CharPtr, (s32(*)(...)) G2_GetBG3CharPtr,
-     (s32(*)(...)) G2S_GetBG0CharPtr, (s32(*)(...)) G2S_GetBG1CharPtr, (s32(*)(...)) G2S_GetBG2CharPtr,
-     (s32(*)(...)) G2S_GetBG3CharPtr},
-    {(s32(*)(...)) GX_LoadBG0Scr, (s32(*)(...)) GX_LoadBG1Scr, (s32(*)(...)) GX_LoadBG2Scr,
-     (s32(*)(...)) GX_LoadBG3Scr, (s32(*)(...)) GXS_LoadBG0Scr, (s32(*)(...)) GXS_LoadBG1Scr,
-     (s32(*)(...)) GXS_LoadBG2Scr, (s32(*)(...)) GXS_LoadBG3Scr},
-    {(s32(*)(...)) func_0200979c, (s32(*)(...)) func_02009774, (s32(*)(...)) func_0200974c,
-     (s32(*)(...)) func_02009724, (s32(*)(...)) func_020096fc, (s32(*)(...)) WriteSubBg1Offset,
-     (s32(*)(...)) func_020096ac, (s32(*)(...)) func_02009684, (s32(*)(...)) G2_GetBG0ScrPtr,
-     (s32(*)(...)) G2_GetBG1ScrPtr, (s32(*)(...)) G2_GetBG2ScrPtr, (s32(*)(...)) G2_GetBG3ScrPtr,
-     (s32(*)(...)) G2S_GetBG0ScrPtr, (s32(*)(...)) G2S_GetBG1ScrPtr, (s32(*)(...)) G2S_GetBG2ScrPtr,
-     (s32(*)(...)) G2S_GetBG3ScrPtr, (s32(*)(...)) func_02009648, (s32(*)(...)) func_0200961c,
-     (s32(*)(...)) func_020095f0, (s32(*)(...)) func_020095c4, (s32(*)(...)) WriteSubBg0CntMosaic,
-     (s32(*)(...)) WriteSubBg1CntMosaic, (s32(*)(...)) func_02009540, (s32(*)(...)) func_02009514},
-    {(s32(*)(...)) func_020094dc, (s32(*)(...)) func_020094c0, (s32(*)(...)) func_020094a4,
-     (s32(*)(...)) func_02009488, (s32(*)(...)) WriteSubBg0CntBits, (s32(*)(...)) WriteSubBg1CntBits,
-     (s32(*)(...)) func_02009434, (s32(*)(...)) func_02009418, 0, 0, (s32(*)(...)) func_02009930,
-     (s32(*)(...)) func_02009924, 0, 0, (s32(*)(...)) func_02009918, (s32(*)(...)) func_0200990c},
+    {GX_LoadBGPltt, GXS_LoadBGPltt},
+    {func_020097f8, func_020097e4},
+    {GX_LoadOBJPltt, GXS_LoadOBJPltt},
+    {func_02009820, func_0200980c},
+    {func_0200967c, func_02009674},
+    {GX_LoadOBJ, GXS_LoadOBJ},
+    {GX_LoadOAM, GXS_LoadOAM},
+    {GX_LoadBG0Char, GX_LoadBG1Char, GX_LoadBG2Char, GX_LoadBG3Char, GXS_LoadBG0Char, GXS_LoadBG1Char, GXS_LoadBG2Char, GXS_LoadBG3Char},
+    {G2_GetBG0CharPtr, G2_GetBG1CharPtr, (void *(*)(void)) G2_GetBG2CharPtr, (void *(*)(void)) G2_GetBG3CharPtr, G2S_GetBG0CharPtr, G2S_GetBG1CharPtr, (void *(*)(void)) G2S_GetBG2CharPtr, (void *(*)(void)) G2S_GetBG3CharPtr},
+    {GX_LoadBG0Scr, GX_LoadBG1Scr, GX_LoadBG2Scr, GX_LoadBG3Scr, GXS_LoadBG0Scr, GXS_LoadBG1Scr, GXS_LoadBG2Scr, GXS_LoadBG3Scr},
+    {(s32 (*)(s32, s32)) func_0200979c, (s32 (*)(s32, s32)) func_02009774, (s32 (*)(s32, s32)) func_0200974c, (s32 (*)(s32, s32)) func_02009724, (s32 (*)(s32, s32)) func_020096fc, (s32 (*)(s32, s32)) WriteSubBg1Offset, (s32 (*)(s32, s32)) func_020096ac, (s32 (*)(s32, s32)) func_02009684},
+    {G2_GetBG0ScrPtr, G2_GetBG1ScrPtr, (void *(*)(void)) G2_GetBG2ScrPtr, (void *(*)(void)) G2_GetBG3ScrPtr, G2S_GetBG0ScrPtr, G2S_GetBG1ScrPtr, (void *(*)(void)) G2S_GetBG2ScrPtr, (void *(*)(void)) G2S_GetBG3ScrPtr},
+    {func_02009648, func_0200961c, func_020095f0, func_020095c4, WriteSubBg0CntMosaic, WriteSubBg1CntMosaic, func_02009540, func_02009514},
+    {func_020094dc, func_020094c0, func_020094a4, func_02009488, WriteSubBg0CntBits, WriteSubBg1CntBits, func_02009434, func_02009418},
+    {0, 0, func_02009930, func_02009924, 0, 0, func_02009918, func_0200990c},
 };

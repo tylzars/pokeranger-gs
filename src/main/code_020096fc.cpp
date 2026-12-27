@@ -44,7 +44,7 @@ void func_0200979c(s32 a0, s32 a1) {
 }
 
 s32 func_020097c4(s32 a0, s32 a1, s32 a2) {
-    return data_020a2144.mBgPtr[a0](a1, a2, a2);
+    return data_020a2144.mBgOffset[a0](a1, a2);
 }
 
 void func_020097e4(s32 a0, s32 a1) {
@@ -63,43 +63,43 @@ void func_02009820(s32 a0, s32 a1) {
     ((vu8 *) &reg_G2_MOSAIC)[1] = a0 | (a1 << 4);
 }
 
-void func_02009834(s32 a0, s32 a1, s32 a2, s32 a3) {
-    data_020a2144.mBgChar[a0](a1, a2, a3, a3);
+void func_02009834(s32 a0, const void *a1, s32 a2, s32 a3) {
+    data_020a2144.mBgChar[a0](a1, a2, a3);
 }
 
-void func_02009858(s32 a0, u16 *a1, s32 a2, s32 a3) {
-    data_020a2144.mBgScr[a0](a1, a2, a3, a3);
+void func_02009858(s32 a0, const void *a1, s32 a2, s32 a3) {
+    data_020a2144.mBgScr[a0](a1, a2, a3);
 }
 
-void func_0200987c(s32 a0, s32 a1, s32 a2, s32 a3) {
-    data_020a2144.mObj[a0](a1, a2, a3, a3);
+void func_0200987c(s32 a0, const void *a1, s32 a2, s32 a3) {
+    data_020a2144.mObj[a0](a1, a2, a3);
 }
 
 void func_020098a0(s32 a0, struct Unk0200b91c *a1, s32 a2, s32 a3) {
-    data_020a2144.mOam[a0](a1, a2, a3, a3);
+    data_020a2144.mOam[a0](a1, a2, a3);
 }
 
-void func_020098c4(s32 a0, s32 a1, s32 a2, s32 a3) {
-    data_020a2144.mBgPltt[a0](a1, a2, a3, a3);
+void func_020098c4(s32 a0, const void *a1, s32 a2, s32 a3) {
+    data_020a2144.mBgPltt[a0](a1, a2, a3);
 }
 
-void func_020098e8(s32 a0, s32 a1, s32 a2, s32 a3) {
-    data_020a2144.mObjPltt[a0](a1, a2, a3, a3);
+void func_020098e8(s32 a0, const void *a1, s32 a2, s32 a3) {
+    data_020a2144.mObjPltt[a0](a1, a2, a3);
 }
 
-void func_0200990c(void *a0, s32 a1, s32 a2) {
+void func_0200990c(const void *a0, u32 a1, u32 a2) {
     GXS_LoadBG3Scr(a0, a1, a2);
 }
 
-void func_02009918(void *a0, s32 a1, s32 a2) {
+void func_02009918(const void *a0, u32 a1, u32 a2) {
     GXS_LoadBG2Scr(a0, a1, a2);
 }
 
-void func_02009924(void *a0, s32 a1, s32 a2) {
+void func_02009924(const void *a0, u32 a1, u32 a2) {
     GX_LoadBG3Scr(a0, a1, a2);
 }
 
-void func_02009930(void *a0, s32 a1, s32 a2) {
+void func_02009930(const void *a0, u32 a1, u32 a2) {
     GX_LoadBG2Scr(a0, a1, a2);
 }
 

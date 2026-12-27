@@ -2,4 +2,6 @@
 
 #include "types.h"
 
-extern void (*gSyscallPage0[80])(void);
+typedef s32 (*Unk020c20cc)(s32 *a, s32 b);
+
+extern Unk020c20cc gSyscallPage0[80];

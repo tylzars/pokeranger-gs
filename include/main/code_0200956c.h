@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void WriteSubBg1CntMosaic(u32 bit6Value);
-void WriteSubBg0CntMosaic(u32 bit6Value);
+void WriteSubBg1CntMosaic(s32 bit6Value);
+void WriteSubBg0CntMosaic(s32 bit6Value);
 
 #ifdef __cplusplus
 }

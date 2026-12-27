@@ -412,8 +412,8 @@ void Unk020aa714::func_02008ea4(s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     v3 = v1->mUnk_18;
     if (a2 == 0) {
-        func_020098c4(a3, (s32) v3->mRawData, a4 << 5, 0x20);
+        func_020098c4(a3, v3->mRawData, a4 << 5, 0x20);
         return;
     }
-    func_020098e8(a3, (s32) v3->mRawData, a4 << 5, 0x20);
+    func_020098e8(a3, v3->mRawData, a4 << 5, 0x20);
 }

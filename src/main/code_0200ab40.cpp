@@ -61,7 +61,7 @@ s32 UnkStruct_0200ab40::func_0200ac1c(s32 a1, s32 a2, s32 a3, s32 a4) {
         if (a4 <= 0 || a4 > mUnk_00.func_0200d2f8() - a2) {
             a4 = mUnk_00.func_0200d2f8() - a2;
         }
-        func_0200987c(a1, a2 + (s32) mUnk_00.func_0200d2e4(), a3, a4);
+        func_0200987c(a1, (const void *) (a2 + (s32) mUnk_00.func_0200d2e4()), a3, a4);
         mUnk_70 = a3;
         return a4;
     }
@@ -80,7 +80,7 @@ s32 UnkStruct_0200ab40::func_0200aca8(s32 a1, s32 a2, s32 a3, s32 a4) {
         if (a4 <= 0 || a4 > mUnk_1c.func_0200d408() - a2) {
             a4 = mUnk_1c.func_0200d408() - a2;
         }
-        func_020098e8(a1, a2 + (s32) mUnk_1c.func_0200d3f4(), a3, a4);
+        func_020098e8(a1, (const void *) (a2 + (s32) mUnk_1c.func_0200d3f4()), a3, a4);
         mUnk_74 = a3;
         return a4;
     }
