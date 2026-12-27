@@ -115,7 +115,7 @@ void UnkStruct_020da2ac::func_ov028_020da564() {
     u32 v4;
     s32 v5;
     u32 v6;
-    s32 v7;
+    struct Unkov028_020d59a0Z *v7;
 
     v1 = (mUnk_00 & 4) != 0;
     if (v1 != 0) {
@@ -143,7 +143,7 @@ void UnkStruct_020da2ac::func_ov028_020da564() {
         return;
     }
     for (v6 = 0; v6 < 0xa; v6++) {
-        v7 = (s32) v3->mUnk_1b4.func_ov028_020d57d8(data_ov028_020dc948[v6]);
+        v7 = v3->mUnk_1b4.func_ov028_020d57d8(data_ov028_020dc948[v6]);
     }
 }
 

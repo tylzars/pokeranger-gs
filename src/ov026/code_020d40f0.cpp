@@ -657,7 +657,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
     Unk020bd32c *v1;
     s32 v2;
     s32 v3;
-    s32 v5;
+    const char *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -676,10 +676,10 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d56ac(s32 a1, s32 a2) {
         v2 = mUnk_23e0[a2];
         v3 = func_02062858(v2);
         if (v2 == 0x301) {
-            v5 = (s32) mUnk_2398->func_0200918c(0x10000fe, 0x26);
+            v5 = mUnk_2398->func_0200918c(0x10000fe, 0x26);
             v6 = 1;
         } else {
-            v5 = (s32) mUnk_2398->func_0200918c(0x10000fe, 7);
+            v5 = mUnk_2398->func_0200918c(0x10000fe, 7);
             v6 = v3 + 1;
         }
         OS_SPrintf(sp14, "%s%03d", v5, v6);
