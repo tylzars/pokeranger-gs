@@ -272,94 +272,94 @@ void CEnvEffectSnow::InitParticles(s32 a1) {
             mParticleCount = 0x60;
             break;
     }
-    struct Unk02034e8c *b = mUnk_3d4;
-    for (s32 i = 0; i < mParticleCount; i++, b++) {
+    struct Unk02034e8c *particle = mUnk_3d4;
+    for (s32 i = 0; i < mParticleCount; i++, particle++) {
         if (mEffectId == 0x13 || mEffectId == 0x19 || mEffectId == 0x1a || mEffectId == 0x1b || mEffectId == 0x1c ||
             mEffectId == 0x14) {
             mMaxAlpha = 0x1f;
-            mParamRecords[data_020c20bc_inline(3)]->func_02030fe4(&b->mUnk_28);
-            b->mUnk_00 = i % 8;
+            mParamRecords[data_020c20bc_inline(3)]->func_02030fe4(&particle->mUnk_28);
+            particle->mUnk_00 = i % 8;
         } else {
             mMaxAlpha = 0x10;
         }
-        b->mUnk_02 = mMaxAlpha;
-        b->mUnk_04 = 0x7fff;
-        b->mUnk_08 = i % 16 * 0x12 + ((data_020c20bc_inline(0) & 0x7fff) % 16 - 8);
+        particle->mUnk_02 = mMaxAlpha;
+        particle->mUnk_04 = 0x7fff;
+        particle->mUnk_08 = i % 16 * 0x12 + ((data_020c20bc_inline(0) & 0x7fff) % 16 - 8);
         if (mEffectId == 0x13 || mEffectId == 0x19) {
-            b->mUnk_0c = ((i & 0xfff0) >> 4) * 0x28;
+            particle->mUnk_0c = ((i & 0xfff0) >> 4) * 0x28;
         } else {
-            b->mUnk_0c = ((i & 0xfff0) >> 4) * 0x18;
+            particle->mUnk_0c = ((i & 0xfff0) >> 4) * 0x18;
         }
-        b->mUnk_18 = (b->mUnk_08 + mViewX) << 0xc;
-        b->mUnk_1c = (b->mUnk_0c + mViewY) << 0xc;
-        s32 c;
+        particle->mUnk_18 = (particle->mUnk_08 + mViewX) << 0xc;
+        particle->mUnk_1c = (particle->mUnk_0c + mViewY) << 0xc;
+        s32 speed;
         if (mEffectId == 0x14) {
-            c = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x4000;
+            speed = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x4000;
         } else if (mEffectId == 0x1a) {
-            c = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x1c00;
+            speed = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x1c00;
         } else if (mEffectId == 0x1b) {
-            c = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x2800;
+            speed = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x2800;
         } else if (mEffectId == 0x1c) {
-            c = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x3400;
+            speed = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x800 + 0x3400;
         } else if (mEffectId == 0x13 || mEffectId == 0x19) {
-            c = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x100 + 0x400;
+            speed = (data_020c20bc_inline(0) & 0x7fff) % 16 * 0x100 + 0x400;
         } else {
-            c = (data_020c20bc_inline(0) & 0x7fff) % 7 * 0x40 + 0x10;
+            speed = (data_020c20bc_inline(0) & 0x7fff) % 7 * 0x40 + 0x10;
         }
-        s32 d;
+        s32 angle;
         switch (mEffectId) {
             case 0x14:
-                d = 0x2000;
+                angle = 0x2000;
                 break;
             case 0x1a:
-                d = 0x3555;
+                angle = 0x3555;
                 break;
             case 0x1b:
-                d = 0x2ccd;
+                angle = 0x2ccd;
                 break;
             case 0x1c:
-                d = 0x2aab;
+                angle = 0x2aab;
                 break;
             default:
-                d = 0x4000;
+                angle = 0x4000;
                 break;
         }
-        b->mUnk_20 = FX_Mul(c, FX_SinCosTable_[(d >> 4) * 2 + 1]);
-        b->mUnk_24 = FX_Mul(c, FX_SinCosTable_[(d >> 4) * 2]);
+        particle->mUnk_20 = FX_Mul(speed, FX_SinCosTable_[(angle >> 4) * 2 + 1]);
+        particle->mUnk_24 = FX_Mul(speed, FX_SinCosTable_[(angle >> 4) * 2]);
         switch (mEffectId) {
             case 0x14:
-                d = 0x6aab;
+                angle = 0x6aab;
                 break;
             case 0x1a:
-                d = 0x6000;
+                angle = 0x6000;
                 break;
             case 0x1b:
-                d = 0x5b06;
+                angle = 0x5b06;
                 break;
             case 0x1c:
-                d = 0x5555;
+                angle = 0x5555;
                 break;
             default:
-                d = 0;
+                angle = 0;
                 break;
         }
-        b->mUnk_10 = FX_SinCosTable_[(d >> 4) * 2];
-        b->mUnk_14 = FX_SinCosTable_[(d >> 4) * 2 + 1];
+        particle->mUnk_10 = FX_SinCosTable_[(angle >> 4) * 2];
+        particle->mUnk_14 = FX_SinCosTable_[(angle >> 4) * 2 + 1];
     }
-    struct Unk02034e8cB *e = mUnk_3d0;
-    for (s32 i = 0; i < mUnk_3c8.mUnk_04; i++, e++) {
-        e->mUnk_00 = data_020c20bc_inline(0x40) * 0x3ff;
+    struct Unk02034e8cB *sway = mUnk_3d0;
+    for (s32 i = 0; i < mUnk_3c8.mUnk_04; i++, sway++) {
+        sway->mUnk_00 = data_020c20bc_inline(0x40) * 0x3ff;
         if (mEffectId == 0x14) {
-            e->mUnk_02 = 0x100;
+            sway->mUnk_02 = 0x100;
         } else if (mEffectId == 0x13 || mEffectId == 0x19) {
-            e->mUnk_02 = 0x200;
+            sway->mUnk_02 = 0x200;
         } else {
-            e->mUnk_02 = 0;
+            sway->mUnk_02 = 0;
         }
-        e->mUnk_04 = 0;
+        sway->mUnk_04 = 0;
     }
-    s32 f = data_020c20bc_inline(0x10) + 0x80;
-    for (s32 i = 0; i < f; i++) {
+    s32 stepCount = data_020c20bc_inline(0x10) + 0x80;
+    for (s32 i = 0; i < stepCount; i++) {
         Advance();
     }
     mIsPlaced = TRUE;

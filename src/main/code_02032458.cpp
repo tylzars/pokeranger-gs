@@ -38,8 +38,8 @@ CEnvEffectGimickStorm::CEnvEffectGimickStorm() {
     mParticleSprites = NULL;
 }
 
-void CEnvEffectGimickStorm::ResetWithEffectId(s32 a1) {
-    mEffectId = a1;
+void CEnvEffectGimickStorm::ResetWithEffectId(s32 effectId) {
+    mEffectId = effectId;
     Reset();
 }
 
