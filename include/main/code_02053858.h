@@ -4,9 +4,11 @@
 #include "main/code_02052d68.h"
 #include "types.h"
 
+struct Unk02010a20T;
 struct Unk02055da8C;
+struct Unk02056f20B;
 
-class UnkStruct_02053858 : public CActorEffect {
+class CActorEffectPokemonSkill : public CActorEffect {
 public:
     BOOL func_02053858_inline() {
         return mUnk_1e6 != 0 && mUnk_1e6 != 4;
@@ -17,6 +19,18 @@ public:
 
     void func_02056878(struct Unk02055da8C *a1);
     virtual void func_v2(s32 a1);
+    virtual void func_v19(struct Unk02010a20T *a1);
+    virtual void func_v20(struct Unk02010a20T *a1);
+    virtual void func_v24() {
+        func_020568f4();
+        func_02056a44();
+    }
+    virtual void func_v26();
+    virtual void func_v27();
+    void func_020568f4();
+    void func_02056a44();
+    void func_02056f20(struct Unk02056f20B *a1);
+    void func_02056fa4(Unk02056f20B *a1);
 
     /* 26c */ struct Unk02055da8C *mUnk_26c;
     /* 270 */ u8 mUnk_270;

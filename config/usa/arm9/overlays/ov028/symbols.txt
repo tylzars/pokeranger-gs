@@ -379,7 +379,7 @@ data_ov028_020dc9b0 kind:data(any) addr:0x020dc9b0 local
 @6985 kind:data(any) addr:0x020dc9e0 local
 __sinit_code_020d22f0.cpp kind:function(arm,size=0xf4) addr:0x020dca80 local
 __sinit_code_020d34e4.cpp kind:function(arm,size=0x60) addr:0x020dcb74 local
-__sinit_code_020d83c0.cpp kind:function(arm,size=0x2c) addr:0x020dcbd4
+__sinit_code_020d83c0.cpp kind:function(arm,size=0x2c) addr:0x020dcbd4 local
 __sinit_code_020d8864.cpp kind:function(arm,size=0x2c) addr:0x020dcc00 local
 __sinit_ov028_020dcc2c kind:function(arm,size=0x2c) addr:0x020dcc2c
 __sinit_code_020d8e68.cpp kind:function(arm,size=0x2c) addr:0x020dcc58 local

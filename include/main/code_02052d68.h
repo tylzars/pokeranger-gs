@@ -14,7 +14,7 @@ class CCaptureActorDataManage;
 class CActor;
 class CPokemonSkill;
 struct Unk02053168D;
-class UnkStruct_02053858;
+class CActorEffectPokemonSkill;
 
 struct Unk02010668;
 struct Unk020031ac;
@@ -56,9 +56,9 @@ public:
     CPokemonSkill();
     s32 func_02053fac();
     void func_02054900(s32 a1);
-    void func_02054710(class UnkStruct_02053858 *a1, void *a2);
+    void func_02054710(class CActorEffectPokemonSkill *a1, void *a2);
     void func_02054cbc(s32 a1);
-    void func_02054830(UnkStruct_02053858 *a1);
+    void func_02054830(CActorEffectPokemonSkill *a1);
     void func_02054fc4(s32 a1);
     void func_02055154(struct Unk020031ac *a1);
     void func_020551f0(struct Unk020031ac *a1, s32 a2, s32 a3);
@@ -100,7 +100,7 @@ public:
     virtual s32 func_v10(s32 a1);
     virtual s32 func_v11(s32 a1);
     virtual void func_v12();
-    virtual void func_v13(class UnkStruct_02053858 *a1);
+    virtual void func_v13(class CActorEffectPokemonSkill *a1);
     virtual struct Unk02053650 *func_v14(s32 a1);
     void func_02053038(s32 a1);
     void func_020530b4(s32 a1);
@@ -205,7 +205,7 @@ public:
     /* 072 */ u8 pad_72[0x2];
     /* 074 */ struct Unk020031ac mUnk_74;
     /* 07c */ s32 mUnk_7c;
-    /* 080 */ UnkStruct_02053858 **mUnk_80;
+    /* 080 */ CActorEffectPokemonSkill **mUnk_80;
     /* 084 */ u8 mUnk_84;
     /* 085 */ u8 mUnk_85;
     /* 086 */ u8 pad_86[0x2];
@@ -221,7 +221,7 @@ public:
     /* 18c */ s32 mUnk_18c;
     /* 190 */ s32 mUnk_190;
     /* 194 */ class CActorDataManage *mUnk_194;
-    /* 198 */ UnkStruct_02053858 *mUnk_198;
+    /* 198 */ CActorEffectPokemonSkill *mUnk_198;
     /* 19c */ CActor *mUnk_19c;
     /* 1a0 */ CActorEffect mUnk_1a0;
 };

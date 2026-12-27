@@ -5,7 +5,7 @@
 #include "fixed_arctangent.h"
 #include "main/code_02010000.h"
 
-class UnkStruct_02053858;
+class CActorEffectPokemonSkill;
 class CPokemonSkill;
 
 struct Unk0209c49c {

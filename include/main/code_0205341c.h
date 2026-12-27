@@ -5,7 +5,7 @@
 
 struct Unk02053650;
 struct Unk02055da8C;
-class UnkStruct_02053858;
+class CActorEffectPokemonSkill;
 struct Unk020b7c7c;
 class CPokemonSkill;
 

@@ -2085,9 +2085,9 @@ data_ov002_0211fbc4 kind:data(byte[5]) addr:0x0211fbc4 local
 @7668 kind:data(any) addr:0x0211fd2c local
 __sinit_code_020dad98.cpp kind:function(arm,size=0x70) addr:0x0211fd8c local
 __sinit_code_020dae90.cpp kind:function(arm,size=0x58) addr:0x0211fdfc local
-__sinit_code_020db3f4.cpp kind:function(arm,size=0x2c) addr:0x0211fe54
-__sinit_code_020dbab8.cpp kind:function(arm,size=0x2c) addr:0x0211fe80
-__sinit_code_020df740.cpp kind:function(arm,size=0x34) addr:0x0211feac
+__sinit_code_020db3f4.cpp kind:function(arm,size=0x2c) addr:0x0211fe54 local
+__sinit_code_020dbab8.cpp kind:function(arm,size=0x2c) addr:0x0211fe80 local
+__sinit_code_020df740.cpp kind:function(arm,size=0x34) addr:0x0211feac local
 __sinit_code_020dfaa8.cpp kind:function(arm,size=0x38) addr:0x0211fee0 local
 __sinit_code_020dfef0.cpp kind:function(arm,size=0x60) addr:0x0211ff18 local
 __sinit_code_020e0920.cpp kind:function(arm,size=0x64) addr:0x0211ff78 local
@@ -2097,7 +2097,7 @@ __sinit_code_020e34d4.cpp kind:function(arm,size=0x14) addr:0x02120068 local
 __sinit_code_020e35e4.cpp kind:function(arm,size=0x14) addr:0x0212007c local
 __sinit_code_020e36e8.cpp kind:function(arm,size=0x14) addr:0x02120090 local
 __sinit_code_020e3788.cpp kind:function(arm,size=0x14) addr:0x021200a4 local
-__sinit_code_020e37bc.cpp kind:function(arm,size=0x38) addr:0x021200b8
+__sinit_code_020e37bc.cpp kind:function(arm,size=0x38) addr:0x021200b8 local
 __sinit_code_020e38b4.cpp kind:function(arm,size=0x14) addr:0x021200f0 local
 __sinit_code_020e3978.cpp kind:function(arm,size=0x2c) addr:0x02120104 local
 __sinit_code_020e4224.cpp kind:function(arm,size=0x2c) addr:0x02120130 local
@@ -2110,7 +2110,7 @@ __sinit_code_020ea760.cpp kind:function(arm,size=0x58) addr:0x02120224 local
 __sinit_code_020eb434.cpp kind:function(arm,size=0x58) addr:0x0212027c local
 __sinit_code_020ebfe0.cpp kind:function(arm,size=0x2c) addr:0x021202d4 local
 __sinit_code_020ecc38.cpp kind:function(arm,size=0x2c) addr:0x02120300 local
-__sinit_code_020eccb0.cpp kind:function(arm,size=0x58) addr:0x0212032c
+__sinit_code_020eccb0.cpp kind:function(arm,size=0x58) addr:0x0212032c local
 __sinit_code_020f80d0.cpp kind:function(arm,size=0x2c) addr:0x02120384 local
 __sinit_code_020ffd74.cpp kind:function(arm,size=0x58) addr:0x021203b0 local
 __sinit_code_02105514.cpp kind:function(arm,size=0x2c) addr:0x02120408 local
@@ -2126,7 +2126,7 @@ __sinit_code_0211126c.cpp kind:function(arm,size=0x38) addr:0x02120630 local
 __sinit_code_0211164c.cpp kind:function(arm,size=0x38) addr:0x02120668 local
 __sinit_code_021119ac.cpp kind:function(arm,size=0x2c) addr:0x021206a0 local
 __sinit_code_02111b2c.cpp kind:function(arm,size=0x58) addr:0x021206cc local
-__sinit_code_02111c1c.cpp kind:function(arm,size=0x2c) addr:0x02120724
+__sinit_code_02111c1c.cpp kind:function(arm,size=0x2c) addr:0x02120724 local
 __sinit_code_021125c8.cpp kind:function(arm,size=0x38) addr:0x02120750 local
 __sinit_code_02115a64.cpp kind:function(arm,size=0x2c) addr:0x02120788 local
 .p__sinit_code_020dad98.cpp kind:data(word) addr:0x021207b4 local
@@ -2255,11 +2255,11 @@ _ZTS20CFieldToCaptureState kind:data(byte[23]) addr:0x02120fdc weak
 _ZTS21CFieldToCaptureStateP kind:data(any) addr:0x02120ff4 weak
 _ZTV20CFieldToCaptureState kind:data(any) addr:0x0212100c
 _ZTV21CFieldToCaptureStateP kind:data(any) addr:0x0212102c
-__FUNCTION__$7136 kind:data(byte[5]) addr:0x0212104c local
+__FUNCTION__$7139 kind:data(byte[5]) addr:0x0212104c local
 _ZTI18CFieldMapJumpState kind:data(any) addr:0x02121054 weak
 _ZTS18CFieldMapJumpState kind:data(byte[21]) addr:0x02121060 weak
 _ZTV18CFieldMapJumpState kind:data(any) addr:0x02121078
-@7325 kind:data(byte[22]) addr:0x02121098 local
+@7328 kind:data(byte[22]) addr:0x02121098 local
 _ZTI22CFieldRidePokemonState kind:data(any) addr:0x021210b0 weak
 _ZTS22CFieldRidePokemonState kind:data(byte[25]) addr:0x021210bc weak
 _ZTV22CFieldRidePokemonState kind:data(any) addr:0x021210d8
@@ -2631,7 +2631,7 @@ data_ov002_02126158 kind:bss(size=0x88) addr:0x02126158
 data_ov002_021261ec kind:bss(size=0x28f4) addr:0x021261ec
 data_ov002_02128ae0 kind:bss addr:0x02128ae0
 data_ov002_02128ae8 kind:bss(size=0x8) addr:0x02128ae8
-@7185 kind:bss addr:0x02128af0 local
+@7188 kind:bss addr:0x02128af0 local
 data_ov002_02128afc kind:bss(size=0x10) addr:0x02128afc
 @5719 kind:bss addr:0x02128b0c local
 data_ov002_02128b18 kind:bss(size=0x70) addr:0x02128b18

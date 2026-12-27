@@ -2,6 +2,7 @@
 
 #include "main/code_020646d4.h"
 #include "main/code_02052d68.h"
+#include "main/code_02053858.h"
 #include "types.h"
 #include "main/code_0200910c.h"
 #include "main/code_0200fbcc.h"
@@ -13,7 +14,6 @@ struct Unk0200e61cY;
 struct Unk02010a20T;
 struct ScriptBlock;
 struct Unk02054708;
-struct Unk02056a44Y;
 struct Unk02056c28;
 class ScriptRunner;
 class UnkStruct_020b617c;
@@ -28,45 +28,6 @@ struct Unk02054708 {
     /* 08 */ u8 pad_08[0x7d];
     /* 85 */ u8 mUnk_85;
     /* 86 */ u8 pad_86[0x386];
-};
-
-struct Unk02056a44Y {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 pad_19[0x1];
-    /* 1a */ s8 mUnk_1a;
-    /* 1b */ s8 mUnk_1b;
-    /* 1c */ s8 mUnk_1c;
-    /* 1d */ s8 mUnk_1d;
-};
-
-class CActorEffectPokemonSkill : public CActorEffect {
-public:
-    void func_020568f4();
-    virtual ~CActorEffectPokemonSkill();
-    virtual void func_v2(s32 a1);
-    virtual void func_v19(struct Unk02010a20T *a1);
-    virtual void func_v20(struct Unk02010a20T *a1);
-    virtual void func_v24();
-    virtual void func_v26();
-    virtual void func_v27();
-    void func_02056f20(struct Unk02056f20B *a1);
-    void func_02056fa4(Unk02056f20B *a1);
-    void func_02056a44();
-
-    /* 26c */ struct Unk02056a44Y *mUnk_26c;
-    /* 270 */ u8 mUnk_270;
-    /* 271 */ u8 mUnk_271;
 };
 
 class CSkyCapturePokemon : public CCapturePokemon {

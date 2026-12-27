@@ -15,7 +15,6 @@ struct Unk02056300;
 struct Unk01ff8050B;
 struct Unk02010a20T;
 struct Unk020031ac;
-class UnkStruct_02053858;
 class CActorEffectPokemonSkill;
 struct Unk02056f20;
 struct Unk02056f20B;

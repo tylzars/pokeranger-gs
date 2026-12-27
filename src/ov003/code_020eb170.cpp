@@ -182,7 +182,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
     s32 v7;
     s32 v9;
     s32 v8;
-    UnkStruct_02053858 *v11;
+    CActorEffectPokemonSkill *v11;
     s32 v13;
     s32 v14;
     CCaptureActor *v15;

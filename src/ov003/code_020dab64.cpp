@@ -617,7 +617,7 @@ void CCapturePichuSupport::func_ov003_020dbfcc() {
         if (mUnk_3d0[i].mUnk_0f != 0) {
             s32 n = mUnk_3d0[i].mUnk_18c;
             for (s32 j = 0; j < n; j++) {
-                UnkStruct_02053858 *v8 = j < mUnk_3d0[i].mUnk_18c ? &mUnk_3d0[i].mUnk_198[j] : 0;
+                CActorEffectPokemonSkill *v8 = j < mUnk_3d0[i].mUnk_18c ? &mUnk_3d0[i].mUnk_198[j] : 0;
                 s32 v7 = 0;
                 s32 v9 = v8->mUnk_1e6;
                 if (v9 != 0 && v9 != 4) {
