@@ -219,7 +219,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
             }
         }
     }
-    mUnk_04->mUnk_20c = (u16) -mUnk_0c;
+    mUnk_04->mAngle = (u16) -mUnk_0c;
     j->mAngles.z = c;
     if (func_ov003_0210e3a4_inline(b, 2) == TRUE) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {

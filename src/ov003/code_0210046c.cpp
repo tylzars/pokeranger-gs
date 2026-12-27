@@ -302,7 +302,7 @@ void CSkyContext::Init(CScene *scene) {
     CSkyShotObjectManage *shots;
     u32 index;
 
-    SetSyscallPage(7, data_ov003_0211c9c8);
+    SetSyscallPage(7, gSkySyscalls);
     gSoundManager.func_02021c8c();
     gSoundManager.StopSeq(0);
     mEnvEffectManage = &data_ov003_02126334;

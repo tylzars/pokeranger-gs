@@ -24,14 +24,14 @@ CSkyShadow::~CSkyShadow() {}
 
 void CSkyShadow::func_ov003_0210b448(CSkyActor *a1, struct SkyCamera *a2) {
     mUnk_258 = a1;
-    func_ov003_0210a90c(&gCurrentSkyContext->mActorDataManage, 0x18dd, -1, 5);
+    RequestData(&gCurrentSkyContext->mActorDataManage, 0x18dd, -1, 5);
     SetAnim(1, 0);
     mAlpha = 0x10;
     mDrawImp.mPolygonId = 6;
-    mUnk_1d8 = a2;
+    mCamera = a2;
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0;
-    mUnk_1e8 = mUnk_1e8 | 0x49;
+    mFlags = mFlags | (SKY_ACTOR_IN_WORLD | SKY_ACTOR_CAMERA_ROLL | SKY_ACTOR_PITCH_TILT);
     Enable();
 }
 
@@ -61,18 +61,18 @@ void CSkyShadow::Update(s32 a1) {
         return;
     }
     if (v1->mAlpha != 0) {
-        if ((mUnk_1e8 & 0x80000000) != 0) {
-            mUnk_1d8->ScreenToWorld(v1->GetPosition(), v1->mUnk_22c, &sp0);
+        if ((mFlags & 0x80000000) != 0) {
+            mCamera->ScreenToWorld(v1->GetPosition(), v1->mViewDepth, &sp0);
         } else {
-            sp0.x = v1->mUnk_1dc.x;
-            sp0.y = v1->mUnk_1dc.y;
-            sp0.z = v1->mUnk_1dc.z;
+            sp0.x = v1->mWorldPosition.x;
+            sp0.y = v1->mWorldPosition.y;
+            sp0.z = v1->mWorldPosition.z;
         }
         v2 = sp0.z;
-        mUnk_1dc.x = sp0.x;
-        mUnk_1dc.y = -0x50000;
-        mUnk_1dc.z = v2;
-        v3 = mUnk_1d8->GetFlatDepthFromTarget(&sp0);
+        mWorldPosition.x = sp0.x;
+        mWorldPosition.y = -0x50000;
+        mWorldPosition.z = v2;
+        v3 = mCamera->GetFlatDepthFromTarget(&sp0);
         if (v3 > 0x180000) {
             mAlpha = 0;
         } else if (v3 <= 0) {
@@ -91,7 +91,7 @@ void CSkyShadow::Update(s32 a1) {
         v6 = mUnk_25c;
         v7 = v5 * ((v6 >> 1) - v6);
         v8 = v6 + v7 / 0xc0;
-        v9 = mUnk_214;
+        v9 = mScale;
         v10 = FX_Mul(v8, v9);
         mDrawImp.mScaleX = v10;
         mDrawImp.mScaleY = v10;

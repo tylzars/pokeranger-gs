@@ -66,7 +66,7 @@ void CSkyEnemyObjectManage::func_ov003_0210f6e0(SkyCamera *a1) {
         if (v1 >= 0x20) {
             v1 = 7;
         }
-        v3->mUnk_1e8 |= 8;
+        v3->mFlags |= SKY_ACTOR_CAMERA_ROLL;
         v3->Disable();
         v3->mUnk_08 = v2 | 0x10000000;
     }
@@ -91,9 +91,9 @@ void CSkyEnemyObjectManage::UpdateActors(s32 a1) {
 }
 
 static inline void func_ov003_0210f810_inline_b(CSkyEnemyObject *a0, struct UnkS32x3 a1) {
-    a0->mUnk_1dc.x = a1.mUnk_00;
-    a0->mUnk_1dc.y = a1.mUnk_04;
-    a0->mUnk_1dc.z = a1.mUnk_08;
+    a0->mWorldPosition.x = a1.mUnk_00;
+    a0->mWorldPosition.y = a1.mUnk_04;
+    a0->mWorldPosition.z = a1.mUnk_08;
 }
 
 CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
@@ -115,9 +115,9 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
     v1 = (CSkyEnemyObject *) GetActor(a1);
     if (v1) {
         v2 = gCurrentSkyContext;
-        v1->func_ov003_0210a90c(&v2->mActorDataManage, a2, a7, 5);
-        v1->mUnk_1e8 = 0;
-        v1->mUnk_1e8 = v1->mUnk_1e8 | 0x88 | 0x2000000;
+        v1->RequestData(&v2->mActorDataManage, a2, a7, 5);
+        v1->mFlags = 0;
+        v1->mFlags = v1->mFlags | (SKY_ACTOR_CAMERA_ROLL | SKY_ACTOR_HAS_SHADOW) | 0x2000000;
         v1->SetAnim(1, 0);
         v1->Disable();
         v1->mUnk_76c = 0;
@@ -128,8 +128,8 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
             sp10.mUnk_04 = a4;
             sp10.mUnk_08 = v3 / 0xc0 - 0xcc0 << 0xc;
         } else {
-            v1->mUnk_a30.mUnk_1e8 = v1->mUnk_a30.mUnk_1e8 | 0x80000000;
-            v1->mUnk_1e8 = v1->mUnk_1e8 | 0x100;
+            v1->mUnk_a30.mFlags = v1->mUnk_a30.mFlags | 0x80000000;
+            v1->mFlags = v1->mFlags | SKY_ACTOR_DEPTH_FROM_Z;
             sp10.mUnk_00 = a3 - 0x80000;
             sp10.mUnk_04 = 0x60000 - a4;
             sp10.mUnk_08 = -a5;
@@ -138,61 +138,61 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
         v1->mUnk_740.y = sp10.mUnk_04;
         v1->mUnk_740.z = sp10.mUnk_08;
         func_ov003_0210f810_inline_b(v1, sp10);
-        v1->mUnk_22c = v1->mUnk_1d8->GetViewDepth((Vec3 *) &sp10);
+        v1->mViewDepth = v1->mCamera->GetViewDepth((Vec3 *) &sp10);
         switch (a6) {
             case 0:
-                v1->mUnk_1e8 = v1->mUnk_1e8 | 1;
-                v1->mUnk_1d4 = 8;
+                v1->mFlags = v1->mFlags | SKY_ACTOR_IN_WORLD;
+                v1->mState = 8;
                 break;
             case 1:
                 v1->mUnk_a00 = 0xc00;
-                v1->mUnk_1e8 = v1->mUnk_1e8 | 1;
-                v1->mUnk_1d4 = 9;
-                v1->mUnk_1e8 = (v1->mUnk_1e8 & ~0x80) | 4;
-                v1->mUnk_1f4 = 0x10000;
+                v1->mFlags = v1->mFlags | SKY_ACTOR_IN_WORLD;
+                v1->mState = 9;
+                v1->mFlags = (v1->mFlags & ~SKY_ACTOR_HAS_SHADOW) | 4;
+                v1->mHitRadius = 0x10000;
                 break;
             case 2:
                 v1->SetPositionXY(a3, a4);
                 if (a5 != 0) {
                     v5 = a5 + (0xa646e000 >> 0xc);
-                    v6 = v1->mUnk_230;
+                    v6 = v1->mBaseScale;
                     v7 = (0xa646e000 / (s64) v5);
                     v8 = FX_Mul(v6, v7);
-                    v1->mUnk_214 = v8;
+                    v1->mScale = v8;
                     v1->mDrawImp.mScaleX = v8;
                     v1->mDrawImp.mScaleY = v8;
                 }
-                v1->mUnk_1d4 = 1;
+                v1->mState = 1;
                 break;
             case 3:
                 v1->SetPositionXY(a3, a4);
                 if (a5 != 0) {
                     v9 = a5 + (0xa646e000 >> 0xc);
-                    v10 = v1->mUnk_230;
+                    v10 = v1->mBaseScale;
                     v11 = (0xa646e000 / (s64) v9);
                     v12 = FX_Mul(v10, v11);
-                    v1->mUnk_214 = v12;
+                    v1->mScale = v12;
                     v1->mDrawImp.mScaleX = v12;
                     v1->mDrawImp.mScaleY = v12;
                 }
-                v1->mUnk_1e8 = v1->mUnk_1e8 | 0x40000000;
-                v1->mUnk_1d4 = 0xb;
+                v1->mFlags = v1->mFlags | 0x40000000;
+                v1->mState = 0xb;
                 break;
             case 4:
-                v1->mUnk_1e8 = v1->mUnk_1e8 | 1;
-                v1->mUnk_1d4 = 0;
+                v1->mFlags = v1->mFlags | SKY_ACTOR_IN_WORLD;
+                v1->mState = 0;
                 break;
             case 5:
                 v1->Enable();
                 v1->SetAnim(1, 0);
                 v1->mUnk_a00 = 0xc00;
-                v1->mUnk_1e8 = 0;
-                v1->mUnk_1e8 = v1->mUnk_1e8 | 0x88 | 0x43000000;
-                v1->mUnk_1d4 = 0xd;
+                v1->mFlags = 0;
+                v1->mFlags = v1->mFlags | (SKY_ACTOR_CAMERA_ROLL | SKY_ACTOR_HAS_SHADOW) | 0x43000000;
+                v1->mState = 0xd;
                 break;
             case 6:
-                v1->mUnk_1e8 = v1->mUnk_1e8 | 1 | 0x8000;
-                v1->mUnk_1d4 = 0;
+                v1->mFlags = v1->mFlags | SKY_ACTOR_IN_WORLD | 0x8000;
+                v1->mState = 0;
                 break;
         }
     }
@@ -209,13 +209,13 @@ void func_ov003_0210fb5c(CSkyEnemyObjectManage *a0) {
     }
     do {
         v2 = (CSkyEnemyObject *) a0->mActors[v1];
-        if ((*(u32 *) &v2->mUnk_1e8 & 0x8000000) != 0) {
-            v2->mUnk_1e8 = (v2->mUnk_1e8 | 1 | 0x42000000) & 0xc79fffff;
-            v2->mUnk_1d4 = 0xd;
+        if ((*(u32 *) &v2->mFlags & 0x8000000) != 0) {
+            v2->mFlags = (v2->mFlags | SKY_ACTOR_IN_WORLD | 0x42000000) & 0xc79fffff;
+            v2->mState = 0xd;
             v2->mAlpha = 0x1f;
             v2->Enable();
         }
-        if ((v2->mUnk_1e8 & 0x4000) != 0) {
+        if ((v2->mFlags & 0x4000) != 0) {
             gEnvEffectManage.SetEffectAlpha(0xfb, 0, 0);
             gEnvEffectManage.SetEffectAlpha(0xfc, 0, 0);
             gEnvEffectManage.SetEffectAlpha(0xfa, 0, 0);

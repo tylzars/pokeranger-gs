@@ -61,9 +61,9 @@ s32 func_ov003_02104a44(s32 *a0) {
     v3->mPlayer.mUnk_280.y = b0.y;
     v3->mPlayer.mUnk_280.z = b0.z;
     struct Vec3 b1 = b0;
-    v3->mPlayer.mUnk_1dc.x = b1.x;
-    v3->mPlayer.mUnk_1dc.y = b1.y;
-    v3->mPlayer.mUnk_1dc.z = b1.z;
+    v3->mPlayer.mWorldPosition.x = b1.x;
+    v3->mPlayer.mWorldPosition.y = b1.y;
+    v3->mPlayer.mWorldPosition.z = b1.z;
     return 0;
 }
 

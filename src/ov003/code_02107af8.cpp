@@ -78,7 +78,7 @@ void CSkyCaptureAfterState::Enter(CStaffrollContext *param_1) {
     param_1->mCaptureContext->func_ov003_02117324();
     param_1->mCaptureContext->func_ov003_021173fc();
     UnkStruct_02113da0 *sub = &param_1->mAreaMessage;
-    param_1->mPlayer.mUnk_20c = 0;
+    param_1->mPlayer.mAngle = 0;
     CActor *actor = &sub->mUnk_1d4;
     sub->mUnk_1d4.SetPositionXY(actor->GetPosition()->mX, -0x12000);
     sub->mUnk_424 = -1;

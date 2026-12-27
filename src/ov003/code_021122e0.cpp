@@ -39,7 +39,7 @@ void CSkyShotObject::Update(s32 a1) {
     s32 v1;
     CSkyActor *v2;
 
-    v1 = mUnk_1d4;
+    v1 = mState;
     switch (v1) {
         case 2:
             func_ov003_02112390();
@@ -51,10 +51,10 @@ void CSkyShotObject::Update(s32 a1) {
             func_ov003_02112524();
             break;
     }
-    func_ov003_0210a6ac(0, 0);
+    UpdateHitPosition(0, 0);
     func_ov003_021125ec();
     CSkyActor::Update(a1);
-    if ((mUnk_1e8 & 0x80) == 0) {
+    if ((mFlags & SKY_ACTOR_HAS_SHADOW) == 0) {
         return;
     }
     v2 = &mUnk_2a4;
@@ -62,15 +62,15 @@ void CSkyShotObject::Update(s32 a1) {
 }
 
 void CSkyShotObject::func_ov003_02112390() {
-    struct Vec3 sp14 = mUnk_1dc;
+    struct Vec3 sp14 = mWorldPosition;
     VEC_MultAdd(mUnk_258, &mUnk_278, &sp14, &sp14);
     mUnk_258 += mUnk_274;
     struct Vec3 sp8 = sp14;
-    mUnk_1dc.x = sp8.x;
-    mUnk_1dc.y = sp8.y;
-    mUnk_1dc.z = sp8.z;
-    mUnk_22c = mUnk_1d8->GetViewDepth(&mUnk_1dc);
-    s32 v3 = 0xa646e000 / (s64) mUnk_22c;
+    mWorldPosition.x = sp8.x;
+    mWorldPosition.y = sp8.y;
+    mWorldPosition.z = sp8.z;
+    mViewDepth = mCamera->GetViewDepth(&mWorldPosition);
+    s32 v3 = 0xa646e000 / (s64) mViewDepth;
     if (mUnk_278.z > 0 && sp14.z < 0) {
         s32 v5 = mUnk_264.z;
         s32 v6 = sp14.z - v5;
@@ -82,21 +82,21 @@ void CSkyShotObject::func_ov003_02112390() {
         }
         s32 v7 = v6 / (v5 >> 0xc);
         v3 = FX_Mul(v3, v7);
-        mUnk_2a4.mUnk_214 = v3;
+        mUnk_2a4.mScale = v3;
     }
     mDrawImp.mScaleX = v3;
     mDrawImp.mScaleY = v3;
-    s32 v8 = mUnk_1d8->GetFlatDepthFromTarget(&sp14);
+    s32 v8 = mCamera->GetFlatDepthFromTarget(&sp14);
     mFixedSortKey = 0xc00 - (v8 >> 0xc);
     s32 sp4;
     s32 sp0;
-    mUnk_1d8->ProjectToScreen(&sp14, &sp4, &sp0);
+    mCamera->ProjectToScreen(&sp14, &sp4, &sp0);
     SetPositionXY(sp4 << 0xc, sp0 << 0xc);
     if (v3 >= 0) {
         if (v8 < 0) {
             v8 = -v8;
         }
-        if (v8 <= 0x400000 && func_ov003_021127bc(FX_Mul(v3, mUnk_1f4) + 0x20000) != 1) {
+        if (v8 <= 0x400000 && UpdateHasLeftScreen(FX_Mul(v3, mHitRadius) + 0x20000) != TRUE) {
             return;
         }
     }
@@ -114,7 +114,7 @@ void CSkyShotObject::func_ov003_02112524() {
     }
     CSkyContext *v3 = gCurrentSkyContext;
 
-    if (func_ov003_021126e8(&v3->mPlayer) != 1) {
+    if (IsHitting(&v3->mPlayer) != TRUE) {
         return;
     }
     v3->mPlayer.func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
@@ -123,12 +123,12 @@ void CSkyShotObject::func_ov003_02112524() {
 void func_ov003_0211259c(void) {}
 
 void CSkyShotObject::func_ov003_021125a0() {
-    mUnk_1d4 = 0;
-    mUnk_1e8 = 0;
-    mUnk_1e8 |= 0x100;
+    mState = 0;
+    mFlags = 0;
+    mFlags |= SKY_ACTOR_DEPTH_FROM_Z;
     mUnk_290 = 0;
     mUnk_2a4.func_ov003_0210b448(this, &gSkyCameras[1]);
-    mUnk_2a4.mUnk_1e8 = mUnk_2a4.mUnk_1e8 | 0x80000000;
+    mUnk_2a4.mFlags = mUnk_2a4.mFlags | 0x80000000;
     mUnk_2a4.func_ov003_0210b4e0(0x20);
 }
 
@@ -138,10 +138,10 @@ void CSkyShotObject::func_ov003_021125ec() {
     s32 sp8;
     s32 sp4;
 
-    if ((mUnk_1e8 & 0x80000000) != 0) {
+    if ((mFlags & 0x80000000) != 0) {
         return;
     }
-    struct Vec3 spc = mUnk_1dc;
+    struct Vec3 spc = mWorldPosition;
     v2 = spc.z;
     v3 = gCurrentSkyContext;
     if (v2 <= -0x5000) {
@@ -150,29 +150,29 @@ void CSkyShotObject::func_ov003_021125ec() {
     if (v2 >= 0x5000) {
         return;
     }
-    mUnk_1d8->ProjectToScreen(&spc, &sp8, &sp4);
+    mCamera->ProjectToScreen(&spc, &sp8, &sp4);
     SetPositionXY(sp8 << 0xc, sp4 << 0xc);
     if ((v3->mFlags & 0x80) == 0) {
         return;
     }
-    if (func_ov003_021126e8(&v3->mPlayer) != 1) {
+    if (IsHitting(&v3->mPlayer) != TRUE) {
         return;
     }
-    mUnk_1e8 = (mUnk_1e8 | 0x80000000) & ~2;
+    mFlags = (mFlags | 0x80000000) & ~2;
     v3->mPlayer.func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
     Disable();
 }
 
-s32 CSkyActor::func_ov003_021126e8(CSkyActor *a1) {
+BOOL CSkyActor::IsHitting(CSkyActor *a1) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;
-    s32 v4;
+    BOOL v4;
 
-    v1 = a1->mUnk_1ec - mUnk_1ec;
-    v2 = a1->mUnk_1f0 - mUnk_1f0;
-    v3 = a1->mUnk_1f4 + mUnk_1f4;
-    v4 = 0;
+    v1 = a1->mHitX - mHitX;
+    v2 = a1->mHitY - mHitY;
+    v3 = a1->mHitRadius + mHitRadius;
+    v4 = FALSE;
     if ((v1 < 0 ? -v1 : v1) > v3) {
         return v4;
     }
@@ -181,7 +181,7 @@ s32 CSkyActor::func_ov003_021126e8(CSkyActor *a1) {
     }
     if ((s32) (((s64) v1 * v1 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12) <=
         (s32) (((s64) v3 * v3 + 0x800) >> 12)) {
-        v4 = 1;
+        v4 = TRUE;
     }
     return v4;
 }
@@ -189,37 +189,37 @@ s32 CSkyActor::func_ov003_021126e8(CSkyActor *a1) {
 void CSkyShotObject::Draw() {
     CSkyActor *v1;
 
-    if ((mUnk_1e8 & 0x20000000) != 0) {
+    if ((mFlags & 0x20000000) != 0) {
         return;
     }
     CSkyActor::Draw();
-    if ((mUnk_1e8 & 0x80) == 0) {
+    if ((mFlags & SKY_ACTOR_HAS_SHADOW) == 0) {
         return;
     }
     v1 = &mUnk_2a4;
     v1->Draw();
 }
 
-static inline s32 func_ov003_021127bc_inline(Vec2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+static inline s32 UpdateHasLeftScreen_inline(Vec2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (a0->mX >= a1 && a0->mX < a1 + a3 && a0->mY >= a2 && a0->mY < a2 + a4) {
         return 1;
     }
     return 0;
 }
 
-s32 CSkyActor::func_ov003_021127bc(s32 a1) {
+BOOL CSkyActor::UpdateHasLeftScreen(s32 a1) {
     s32 v3 = a1 * 2 + 0x100000;
     s32 v4 = a1 * 2 + 0xc0000;
     s32 v2 = -a1;
 
-    if ((mUnk_1e8 & 0x40000000) != 0) {
-        if (!func_ov003_021127bc_inline(GetPosition(), v2, v2, v3, v4)) {
-            return 1;
+    if ((mFlags & 0x40000000) != 0) {
+        if (!UpdateHasLeftScreen_inline(GetPosition(), v2, v2, v3, v4)) {
+            return TRUE;
         }
-    } else if (func_ov003_021127bc_inline(GetPosition(), v2, v2, v3, v4)) {
-        mUnk_1e8 |= 0x40000000;
+    } else if (UpdateHasLeftScreen_inline(GetPosition(), v2, v2, v3, v4)) {
+        mFlags |= 0x40000000;
     }
-    return 0;
+    return FALSE;
 }
 
 CSkyShotObject::~CSkyShotObject() {}

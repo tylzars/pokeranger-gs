@@ -125,16 +125,16 @@ void CSkyActorIcon::func_v0(s32 a1) {
     mUnk_4cc = mUnk_4b4->GetPosition()->mX;
     mUnk_4d0 = mUnk_4b4->GetPosition()->mY;
     mUnk_4d4 = mUnk_4b4->mHeightMotion.mBaseHeight + mUnk_4b4->mHeightMotion.mOffset;
-    s32 flags = mUnk_4b4->mUnk_1e8 & 9;
+    s32 flags = mUnk_4b4->mFlags & (SKY_ACTOR_IN_WORLD | SKY_ACTOR_CAMERA_ROLL);
     for (s32 i = 0; i < 2; i++) {
-        struct Vec3 pos = mUnk_4b4->mUnk_1dc;
-        mUnk_04[i].mUnk_1dc.x = pos.x;
-        mUnk_04[i].mUnk_1dc.y = pos.y;
-        mUnk_04[i].mUnk_1dc.z = pos.z;
+        struct Vec3 pos = mUnk_4b4->mWorldPosition;
+        mUnk_04[i].mWorldPosition.x = pos.x;
+        mUnk_04[i].mWorldPosition.y = pos.y;
+        mUnk_04[i].mWorldPosition.z = pos.z;
         mUnk_04[i].SetPositionAndHeight(mUnk_4cc, mUnk_4d0, mUnk_4d4);
-        mUnk_04[i].mUnk_214 = mUnk_4b4->mUnk_214;
-        mUnk_04[i].mUnk_20c = mUnk_4b4->mUnk_20c;
-        mUnk_04[i].mUnk_1e8 |= flags;
+        mUnk_04[i].mScale = mUnk_4b4->mScale;
+        mUnk_04[i].mAngle = mUnk_4b4->mAngle;
+        mUnk_04[i].mFlags |= flags;
     }
     v14 = mUnk_4bc;
     switch (v14) {
@@ -172,9 +172,9 @@ void CSkyActorIcon::func_ov003_0210af2c(s32 a1) {
     s32 w = FX_SinCosTable_[((u16) (v2 << 0xa) >> 4) << 1];
     v4 = mUnk_4c4 - ((u32) ((v2 >> 3 << 0xc) << 16) >> 16);
     s32 z = mUnk_4c8;
-    mUnk_04[0].mUnk_200 = (w << 1) + mUnk_4c0;
-    mUnk_04[0].mUnk_204 = v4 - z;
-    v5 = mUnk_4b4->mUnk_214;
+    mUnk_04[0].mDrawOffsetX = (w << 1) + mUnk_4c0;
+    mUnk_04[0].mDrawOffsetY = v4 - z;
+    v5 = mUnk_4b4->mScale;
     if (v2 < 0x1e) {
         v6 = v5 * v2;
         v5 = v6 / 0x1e;
@@ -193,9 +193,9 @@ void CSkyActorIcon::func_ov003_0210afcc(s32 a1) {
     s32 y = mUnk_4c4;
     y -= (u32) ((v1 >> 1) << 0x1c) >> 0x10;
     y -= mUnk_4c8;
-    mUnk_04[0].mUnk_200 = (sine << 2) + x;
-    mUnk_04[0].mUnk_204 = y;
-    s32 scale = mUnk_4b4->mUnk_214;
+    mUnk_04[0].mDrawOffsetX = (sine << 2) + x;
+    mUnk_04[0].mDrawOffsetY = y;
+    s32 scale = mUnk_4b4->mScale;
     mUnk_04[0].mDrawImp.mScaleX = scale;
     mUnk_04[0].mDrawImp.mScaleY = scale;
 }
@@ -214,14 +214,14 @@ void CSkyActorIcon::func_ov003_0210b02c(s32 a1) {
 
     v1 = mUnk_4c4;
     v2 = mUnk_4c8;
-    mUnk_04[0].mUnk_200 = mUnk_4c0 - 0x4000;
-    mUnk_04[0].mUnk_204 = v1 - v2;
+    mUnk_04[0].mDrawOffsetX = mUnk_4c0 - 0x4000;
+    mUnk_04[0].mDrawOffsetY = v1 - v2;
     v3 = mUnk_4c4;
     v4 = mUnk_4c8;
-    mUnk_04[1].mUnk_200 = mUnk_4c0 + 0x4000;
-    mUnk_04[1].mUnk_204 = v3 - v4;
+    mUnk_04[1].mDrawOffsetX = mUnk_4c0 + 0x4000;
+    mUnk_04[1].mDrawOffsetY = v3 - v4;
     v6 = mUnk_4d8 + 0xa;
-    v7 = mUnk_4b4->mUnk_214;
+    v7 = mUnk_4b4->mScale;
     v8 = mUnk_4d8 % 0x14 * v7;
     v9 = v6 % 0x14 * v7;
     v10 = v8 / 0x14;
@@ -251,14 +251,14 @@ void CSkyActorIcon::func_ov003_0210b0e4(s32 a1) {
     v1 = mUnk_4d8;
     v2 = mUnk_4c4;
     v3 = mUnk_4c8 + ((v1 >> 1) % 0xa << 0xc);
-    mUnk_04[0].mUnk_200 = mUnk_4c0 - (v1 % 0x14 << 0xc);
-    mUnk_04[0].mUnk_204 = v2 - v3;
+    mUnk_04[0].mDrawOffsetX = mUnk_4c0 - (v1 % 0x14 << 0xc);
+    mUnk_04[0].mDrawOffsetY = v2 - v3;
     v4 = mUnk_4d8 + 0xa;
     v5 = v2 - (mUnk_4c8 + ((v4 >> 1) % 0xa << 0xc));
-    mUnk_04[1].mUnk_200 = mUnk_4c0 + (v4 % 0x14 << 0xc);
-    mUnk_04[1].mUnk_204 = v5;
+    mUnk_04[1].mDrawOffsetX = mUnk_4c0 + (v4 % 0x14 << 0xc);
+    mUnk_04[1].mDrawOffsetY = v5;
     v6 = mUnk_4d8;
-    v7 = mUnk_4b4->mUnk_214;
+    v7 = mUnk_4b4->mScale;
     v8 = v6 % 0x14 * v7;
     v9 = v8 / 0x14;
     mUnk_04[0].mDrawImp.mScaleX = v9;
@@ -288,8 +288,8 @@ void CSkyActorIcon::func_ov003_0210b238(s32 a1) {
     s64 v7;
 
     v1 = mUnk_4c4 - mUnk_4c8;
-    mUnk_04[0].mUnk_200 = mUnk_4c0;
-    mUnk_04[0].mUnk_204 = v1;
+    mUnk_04[0].mDrawOffsetX = mUnk_4c0;
+    mUnk_04[0].mDrawOffsetY = v1;
     v2 = mUnk_4d8;
     v3 = 0x1000;
     if (v2 < 0xa) {
@@ -299,7 +299,7 @@ void CSkyActorIcon::func_ov003_0210b238(s32 a1) {
         v4 = v2 - 0xa << 0xc;
         v3 = 0x2000 - v4 / 5;
     }
-    v6 = mUnk_4b4->mUnk_214;
+    v6 = mUnk_4b4->mScale;
     v7 = ((s64) v3 * v6 + 0x800);
     mUnk_04[0].mDrawImp.mScaleX = v6;
     mUnk_04[0].mDrawImp.mScaleY = v7 >> 12;
@@ -315,8 +315,8 @@ void CSkyActorIcon::func_ov003_0210b2c8(s32 a1) {
     s64 v7;
 
     v1 = mUnk_4c4 - mUnk_4c8;
-    mUnk_04[0].mUnk_200 = mUnk_4c0;
-    mUnk_04[0].mUnk_204 = v1;
+    mUnk_04[0].mDrawOffsetX = mUnk_4c0;
+    mUnk_04[0].mDrawOffsetY = v1;
     v2 = mUnk_4d8;
     v3 = 0x1000;
     if (v2 < 0xa) {
@@ -326,7 +326,7 @@ void CSkyActorIcon::func_ov003_0210b2c8(s32 a1) {
         v4 = v2 - 0xa << 0xc;
         v3 = 0x2000 - v4 / 5;
     }
-    v6 = mUnk_4b4->mUnk_214;
+    v6 = mUnk_4b4->mScale;
     v7 = ((s64) v3 * v6 + 0x800);
     mUnk_04[0].mDrawImp.mScaleX = v6;
     mUnk_04[0].mDrawImp.mScaleY = v7 >> 12;
@@ -345,7 +345,7 @@ void CSkyActorIcon::func_ov003_0210b358() {
 
 void CSkyActorIcon::func_ov003_0210b3a8(SkyCamera *a1) {
     for (s32 i = 0; i < 2; i++) {
-        mUnk_04[i].mUnk_1d8 = a1;
+        mUnk_04[i].mCamera = a1;
     }
 }
 

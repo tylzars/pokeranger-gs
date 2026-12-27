@@ -46,7 +46,8 @@
 #include "fx_mtx44.h"
 #include "main/scene_ids.h"
 
-ScriptSyscallFunc data_ov003_0211c9c8[241] = {
+// Syscall page 7 of the sky scene script.
+ScriptSyscallFunc gSkySyscalls[241] = {
     (ScriptSyscallFunc) GetRandomSyscallTwin,
     (ScriptSyscallFunc) StartSkyFadeInSyscall,
     (ScriptSyscallFunc) StartSkyFadeOutSyscall,
@@ -55,116 +56,116 @@ ScriptSyscallFunc data_ov003_0211c9c8[241] = {
     (ScriptSyscallFunc) IsColorFilterFadingSyscall,
     (ScriptSyscallFunc) SetUnusedStringSyscall,
     (ScriptSyscallFunc) RequestSkySceneSyscall,
-    (ScriptSyscallFunc) func_ov003_02102428,
-    (ScriptSyscallFunc) func_ov003_021024f0,
-    (ScriptSyscallFunc) func_ov003_02102524,
-    (ScriptSyscallFunc) func_ov003_02102548,
-    (ScriptSyscallFunc) func_ov003_02102570,
-    (ScriptSyscallFunc) func_ov003_02102598,
-    (ScriptSyscallFunc) func_ov003_021025fc,
-    (ScriptSyscallFunc) func_ov003_02102668,
-    (ScriptSyscallFunc) func_ov003_021026bc,
-    (ScriptSyscallFunc) func_ov003_021026d8,
-    (ScriptSyscallFunc) func_ov003_021026f8,
-    (ScriptSyscallFunc) func_ov003_02102758,
-    (ScriptSyscallFunc) func_ov003_02102794,
-    (ScriptSyscallFunc) func_ov003_021027bc,
-    (ScriptSyscallFunc) func_ov003_021027e4,
-    (ScriptSyscallFunc) func_ov003_02102814,
-    (ScriptSyscallFunc) func_ov003_02102850,
-    (ScriptSyscallFunc) func_ov003_0210287c,
-    (ScriptSyscallFunc) func_ov003_021028a4,
-    (ScriptSyscallFunc) func_ov003_021028cc,
-    (ScriptSyscallFunc) func_ov003_021028f4,
-    (ScriptSyscallFunc) func_ov003_0210291c,
-    (ScriptSyscallFunc) func_ov003_02102998,
-    (ScriptSyscallFunc) func_ov003_02102afc,
-    (ScriptSyscallFunc) func_ov003_02102b18,
-    (ScriptSyscallFunc) func_ov003_02102b2c,
-    (ScriptSyscallFunc) func_ov003_02102b44,
-    (ScriptSyscallFunc) func_ov003_02102b60,
-    (ScriptSyscallFunc) func_ov003_02102b7c,
-    (ScriptSyscallFunc) func_ov003_02102bec,
-    (ScriptSyscallFunc) func_ov003_02102c24,
-    (ScriptSyscallFunc) func_ov003_02102c3c,
-    (ScriptSyscallFunc) func_ov003_02102c5c,
-    (ScriptSyscallFunc) func_ov003_02102c7c,
-    (ScriptSyscallFunc) func_ov003_02102c9c,
-    (ScriptSyscallFunc) func_ov003_02102cbc,
-    (ScriptSyscallFunc) func_ov003_02102cdc,
-    (ScriptSyscallFunc) func_ov003_02102cfc,
-    (ScriptSyscallFunc) func_ov003_02102d28,
-    (ScriptSyscallFunc) func_ov003_02102d48,
-    (ScriptSyscallFunc) func_ov003_021029c4,
-    (ScriptSyscallFunc) func_ov003_021029f0,
-    (ScriptSyscallFunc) func_ov003_02102a88,
-    (ScriptSyscallFunc) func_ov003_02102dac,
-    (ScriptSyscallFunc) func_ov003_02102dcc,
-    (ScriptSyscallFunc) func_ov003_02102e28,
-    (ScriptSyscallFunc) func_ov003_02102e44,
-    (ScriptSyscallFunc) func_ov003_02102e78,
-    (ScriptSyscallFunc) func_ov003_02102e98,
-    (ScriptSyscallFunc) func_ov003_02102eb0,
-    (ScriptSyscallFunc) func_ov003_02102ed0,
-    (ScriptSyscallFunc) func_ov003_02102f1c,
-    (ScriptSyscallFunc) func_ov003_02102f64,
-    (ScriptSyscallFunc) func_ov003_02102f88,
-    (ScriptSyscallFunc) func_ov003_02102fe0,
-    (ScriptSyscallFunc) func_ov003_02103068,
-    (ScriptSyscallFunc) func_ov003_021030cc,
-    (ScriptSyscallFunc) func_ov003_02103138,
-    (ScriptSyscallFunc) func_ov003_02103158,
-    (ScriptSyscallFunc) func_ov003_02103188,
-    (ScriptSyscallFunc) func_ov003_021031a8,
-    (ScriptSyscallFunc) func_ov003_0210329c,
-    (ScriptSyscallFunc) func_ov003_021032ec,
-    (ScriptSyscallFunc) func_ov003_0210333c,
-    (ScriptSyscallFunc) func_ov003_02103380,
-    (ScriptSyscallFunc) func_ov003_021033c4,
-    (ScriptSyscallFunc) func_ov003_02103404,
-    (ScriptSyscallFunc) func_ov003_02103460,
-    (ScriptSyscallFunc) func_ov003_02103488,
-    (ScriptSyscallFunc) func_ov003_021034a0,
-    (ScriptSyscallFunc) func_ov003_021034c8,
-    (ScriptSyscallFunc) func_ov003_02103538,
-    (ScriptSyscallFunc) func_ov003_02103560,
-    (ScriptSyscallFunc) func_ov003_02103584,
-    (ScriptSyscallFunc) func_ov003_021035a8,
-    (ScriptSyscallFunc) func_ov003_021035d8,
-    (ScriptSyscallFunc) func_ov003_0210360c,
-    (ScriptSyscallFunc) func_ov003_02103694,
-    (ScriptSyscallFunc) func_ov003_021036bc,
-    (ScriptSyscallFunc) func_ov003_021036dc,
-    (ScriptSyscallFunc) func_ov003_02103708,
-    (ScriptSyscallFunc) func_ov003_02103730,
-    (ScriptSyscallFunc) func_ov003_02103758,
-    (ScriptSyscallFunc) func_ov003_02103800,
-    (ScriptSyscallFunc) func_ov003_02103828,
-    (ScriptSyscallFunc) func_ov003_02103860,
-    (ScriptSyscallFunc) func_ov003_02103884,
-    (ScriptSyscallFunc) func_ov003_021038b4,
-    (ScriptSyscallFunc) func_ov003_021038d4,
-    (ScriptSyscallFunc) func_ov003_021038f8,
-    (ScriptSyscallFunc) func_ov003_02103974,
+    (ScriptSyscallFunc) RequestSkyGameSceneSyscall,
+    (ScriptSyscallFunc) RequestSkyToFieldSceneSyscall,
+    (ScriptSyscallFunc) GetPlayerSexSyscallTwin,
+    (ScriptSyscallFunc) RunSkyScriptFunctionSyscall,
+    (ScriptSyscallFunc) StartSkyScriptFunctionSyscall,
+    (ScriptSyscallFunc) AddScaledSinSyscall,
+    (ScriptSyscallFunc) AddScaledCosSyscall,
+    (ScriptSyscallFunc) LoadSkyActorDataSyscall,
+    (ScriptSyscallFunc) RequestSkyCaptureSyscall,
+    (ScriptSyscallFunc) IsSkyCaptureRequestedSyscall,
+    (ScriptSyscallFunc) AddSkyCapturePokemonSyscall,
+    (ScriptSyscallFunc) PrintSkyCaptionSyscall,
+    (ScriptSyscallFunc) ShowSkyCaptionSyscall,
+    (ScriptSyscallFunc) HideSkyCaptionSyscall,
+    (ScriptSyscallFunc) FadeSkyCaptionSyscall,
+    (ScriptSyscallFunc) SwitchSkyFlyBoostSyscall,
+    (ScriptSyscallFunc) ChangeSkyEnvSpeedSyscall,
+    (ScriptSyscallFunc) SetSkyEnvSpawnYSyscall,
+    (ScriptSyscallFunc) SetSkyEnvSecondSpawnYSyscall,
+    (ScriptSyscallFunc) SetSkyEnvOffsetYSyscall,
+    (ScriptSyscallFunc) EnableSkyEnvSecondSpawnSyscall,
+    (ScriptSyscallFunc) AddSkyEncounterEffectSyscall,
+    (ScriptSyscallFunc) SetSkyGaugeShownSyscall,
+    (ScriptSyscallFunc) StartBannerSyscallTwin,
+    (ScriptSyscallFunc) GetBannerStateSyscallTwin,
+    (ScriptSyscallFunc) ReleaseBannerSyscallTwin,
+    (ScriptSyscallFunc) StartSkyCameraPitchChangeSyscall,
+    (ScriptSyscallFunc) IsSkyCameraPitchChangingSyscall,
+    (ScriptSyscallFunc) StartSkyPaletteFadeSyscall,
+    (ScriptSyscallFunc) StartSkyEnvOffsetYMoveSyscall,
+    (ScriptSyscallFunc) IsSkyEnvOffsetYMovingSyscall,
+    (ScriptSyscallFunc) DisableSkyAutoPitchSyscall,
+    (ScriptSyscallFunc) DisableSkyAutoYawSyscall,
+    (ScriptSyscallFunc) DisableSkyAutoRollSyscall,
+    (ScriptSyscallFunc) EnableSkyAutoPitchSyscall,
+    (ScriptSyscallFunc) EnableSkyAutoYawSyscall,
+    (ScriptSyscallFunc) EnableSkyAutoRollSyscall,
+    (ScriptSyscallFunc) StartSkyShakeSyscall,
+    (ScriptSyscallFunc) StopSkyShakeSyscall,
+    (ScriptSyscallFunc) SetSkyFirstMarkerPositionSyscall,
+    (ScriptSyscallFunc) SetSkyCaptureGroupSpawnLimitSyscall,
+    (ScriptSyscallFunc) SetSkyCameraAnglesSyscall,
+    (ScriptSyscallFunc) AddSkyEncounterEffectAtOrderSyscall,
+    (ScriptSyscallFunc) AddPokePortIdSyscall,
+    (ScriptSyscallFunc) HasPokePortIdSyscall,
+    (ScriptSyscallFunc) SetSkyCaptureMessageAndSeqSyscall,
+    (ScriptSyscallFunc) LoadSkyTutorialScriptSyscall,
+    (ScriptSyscallFunc) DisableSkyRatiButtonSyscall,
+    (ScriptSyscallFunc) SetSkyCaptureActorDataIdSyscall,
+    (ScriptSyscallFunc) IsSkyCaptureRunningSyscall,
+    (ScriptSyscallFunc) IsStylerLineDrawnSyscallTwin,
+    (ScriptSyscallFunc) SetSkyMarkerPositionSyscall,
+    (ScriptSyscallFunc) DeleteSkyActorDataSyscall,
+    (ScriptSyscallFunc) MoveSkyEnemySyscall,
+    (ScriptSyscallFunc) MoveSkyEnemyToDepthSyscall,
+    (ScriptSyscallFunc) MoveSkyEnemyInArcSyscall,
+    (ScriptSyscallFunc) MoveSkyEnemyInArcToDepthSyscall,
+    (ScriptSyscallFunc) StopSkyEnemySyscall,
+    (ScriptSyscallFunc) IsSkyEnemyBusySyscall,
+    (ScriptSyscallFunc) SetSkyEnemyDepthSpeedSyscall,
+    (ScriptSyscallFunc) SetSkyEnemyPositionSyscall,
+    (ScriptSyscallFunc) GetSkyEnemyXSyscall,
+    (ScriptSyscallFunc) GetSkyEnemyYSyscall,
+    (ScriptSyscallFunc) GetSkyEnemyZSyscall,
+    (ScriptSyscallFunc) SetSkyEnemyAnimSyscall,
+    (ScriptSyscallFunc) IsSkyEnemyAnimEndedSyscall,
+    (ScriptSyscallFunc) SpawnSkyEnemySyscall,
+    (ScriptSyscallFunc) StartSkyEnemyScriptFunctionSyscall,
+    (ScriptSyscallFunc) GetUpdatingSkyEnemyIdSyscall,
+    (ScriptSyscallFunc) EnableSkyEnemySyscall,
+    (ScriptSyscallFunc) GetSkyEnemyDistanceSyscall,
+    (ScriptSyscallFunc) DisableSkyEnemySyscall,
+    (ScriptSyscallFunc) ResumeSkyEnemyScriptSyscall,
+    (ScriptSyscallFunc) SuspendSkyEnemyScriptSyscall,
+    (ScriptSyscallFunc) SetSkyEnemyFacingAngleSyscall,
+    (ScriptSyscallFunc) SwitchSkyEnemyToScreenSyscall,
+    (ScriptSyscallFunc) AddSkyEnemyCapturePokemonSyscall,
+    (ScriptSyscallFunc) ShowSkyEnemyIconSyscall,
+    (ScriptSyscallFunc) HideSkyEnemyIconSyscall,
+    (ScriptSyscallFunc) SetSkyEnemyScaleSyscall,
+    (ScriptSyscallFunc) SetSkyEnemyAngleSyscall,
+    (ScriptSyscallFunc) IsSkyEnemyEnabledSyscall,
+    (ScriptSyscallFunc) SetSkyEnemyMapPositionSyscall,
+    (ScriptSyscallFunc) StartSkyEnemyScaleChangeSyscall,
+    (ScriptSyscallFunc) StartSkyEnemyAlphaChangeSyscall,
+    (ScriptSyscallFunc) EnableSkyEnemyDepthDisplaySyscall,
+    (ScriptSyscallFunc) StartSkyEnemyBobSyscall,
+    (ScriptSyscallFunc) RestartSkyEnemyBobSyscall,
+    (ScriptSyscallFunc) StopSkyEnemyBobSyscall,
+    (ScriptSyscallFunc) StartSkyEnemyBobSweepSyscall,
+    (ScriptSyscallFunc) ChangeSkyEnemyHeightSyscall,
     (ScriptSyscallFunc) func_ov003_021039a0,
-    (ScriptSyscallFunc) func_ov003_021039d0,
-    (ScriptSyscallFunc) func_ov003_02103a1c,
-    (ScriptSyscallFunc) func_ov003_02103a48,
-    (ScriptSyscallFunc) func_ov003_02103a68,
-    (ScriptSyscallFunc) func_ov003_02103a8c,
-    (ScriptSyscallFunc) func_ov003_02103ac0,
-    (ScriptSyscallFunc) func_ov003_02103ae4,
-    (ScriptSyscallFunc) func_ov003_02103b08,
-    (ScriptSyscallFunc) func_ov003_02103b40,
-    (ScriptSyscallFunc) func_ov003_02103b68,
-    (ScriptSyscallFunc) func_ov003_02103b8c,
-    (ScriptSyscallFunc) func_ov003_02103bc4,
-    (ScriptSyscallFunc) func_ov003_02103be8,
-    (ScriptSyscallFunc) func_ov003_02103c0c,
-    (ScriptSyscallFunc) func_ov003_02103c38,
-    (ScriptSyscallFunc) func_ov003_02103cb4,
-    (ScriptSyscallFunc) func_ov003_02103d10,
-    (ScriptSyscallFunc) func_ov003_02103d40,
+    (ScriptSyscallFunc) StartSkyEnemyRotationSyscall,
+    (ScriptSyscallFunc) GetSkyEnemyAngleSyscall,
+    (ScriptSyscallFunc) SetSkyEnemyAnimSpeedSyscall,
+    (ScriptSyscallFunc) EnableSkyEnemySwaySyscall,
+    (ScriptSyscallFunc) DisableSkyEnemySwaySyscall,
+    (ScriptSyscallFunc) ShowSkyEnemySyscall,
+    (ScriptSyscallFunc) HideSkyEnemySyscall,
+    (ScriptSyscallFunc) SetSkyEnemySolidColorSyscall,
+    (ScriptSyscallFunc) ClearSkyEnemySolidColorSyscall,
+    (ScriptSyscallFunc) DisableSkyEnemyCameraRollSyscall,
+    (ScriptSyscallFunc) PinSkyEnemyToScreenSyscall,
+    (ScriptSyscallFunc) ShowSkyEnemyShadowSyscall,
+    (ScriptSyscallFunc) HideSkyEnemyShadowSyscall,
+    (ScriptSyscallFunc) SetSkyEnemyShadowSizeSyscall,
+    (ScriptSyscallFunc) SetSkyEnemyViewPositionSyscall,
+    (ScriptSyscallFunc) SpawnSkyEnemyKindMaskSyscall,
+    (ScriptSyscallFunc) SetSkyEnemySortKeySyscall,
+    (ScriptSyscallFunc) AttachSkyEffectsToEnemySyscall,
     (ScriptSyscallFunc) func_ov003_02103d64,
     (ScriptSyscallFunc) func_ov003_02103e28,
     (ScriptSyscallFunc) func_ov003_02103e84,
@@ -290,161 +291,161 @@ ScriptSyscallFunc data_ov003_0211c9c8[241] = {
     NULL,
 };
 
-struct Unkov003_02102428Z {
+struct SkyTargetWords {
     /* 00 */ s32 pad_00[3];
 };
 
-struct Unkov003_02102428Y {
-    /* 00 */ struct Unkov003_02102428Z mUnk_00;
+struct SkyTargetCopy {
+    /* 00 */ struct SkyTargetWords mWords;
 };
 
-s32 data_ov003_0211c9c0[2] = {0xf3, 0xf4};
+s32 gSkyEncounterEffectIds[2] = {0xf3, 0xf4};
 
-s32 func_ov003_02102428(s32 *a0) {
-    class CSkyContext *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Unkov003_02102428Y sp0;
+s32 RequestSkyGameSceneSyscall(s32 *args) {
+    class CSkyContext *context;
+    s32 scriptIndex;
+    s32 startZ;
+    s32 startX;
+    s32 playerKind;
+    struct SkyTargetCopy target;
 
-    v2 = a0[0];
-    v1 = gCurrentSkyContext;
-    v1->mExitSceneId = SCENE_ID_SKY_GAME;
-    sp0.mUnk_00 = ((Unkov003_02102428Y *) gSkyCameras[0].mTarget)->mUnk_00;
-    v4 = *(s32 *) (&sp0) + 0x1100000;
-    v3 = *(s32 *) ((u8 *) &sp0 + 8) + 0xcc0000;
-    v5 = gSkyStartParams.mPlayerKind;
-    gSkyStartParams.mScriptIndex = v2;
-    gSkyStartParams.mPlayerKind = v5;
-    gSkyStartParams.mStartX = v4 / 0x2200 << 8 >> 0xc;
-    *(s32 *) (&sp0) = v4;
-    *(s32 *) ((u8 *) &sp0 + 8) = v3;
-    gSkyStartParams.mStartY = v3 / 0x1980 * 0xc0 >> 0xc;
+    scriptIndex = args[0];
+    context = gCurrentSkyContext;
+    context->mExitSceneId = SCENE_ID_SKY_GAME;
+    target.mWords = ((SkyTargetCopy *) gSkyCameras[0].mTarget)->mWords;
+    startX = *(s32 *) (&target) + 0x1100000;
+    startZ = *(s32 *) ((u8 *) &target + 8) + 0xcc0000;
+    playerKind = gSkyStartParams.mPlayerKind;
+    gSkyStartParams.mScriptIndex = scriptIndex;
+    gSkyStartParams.mPlayerKind = playerKind;
+    gSkyStartParams.mStartX = startX / 0x2200 << 8 >> 0xc;
+    *(s32 *) (&target) = startX;
+    *(s32 *) ((u8 *) &target + 8) = startZ;
+    gSkyStartParams.mStartY = startZ / 0x1980 * 0xc0 >> 0xc;
     gSkyStartParams.mRunsStartFunction = 1;
-    v1->mNextState = SKY_STATE_EXIT;
+    context->mNextState = SKY_STATE_EXIT;
     return 0;
 }
 
-s32 func_ov003_021024f0(s32 *a0) {
-    s32 v1;
-    CSkyContext *v2;
+s32 RequestSkyToFieldSceneSyscall(s32 *args) {
+    s32 toFieldIndex;
+    CSkyContext *context;
 
-    v1 = *a0;
-    v2 = (gCurrentSkyContext);
-    v2->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
-    gSkyToFieldIndex = v1;
-    v2->mNextState = SKY_STATE_EXIT;
+    toFieldIndex = *args;
+    context = (gCurrentSkyContext);
+    context->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
+    gSkyToFieldIndex = toFieldIndex;
+    context->mNextState = SKY_STATE_EXIT;
     return 0;
 }
 
-s32 func_ov003_02102524(void) {
+s32 GetPlayerSexSyscallTwin(void) {
     return gSaveData.GetSaveValue_inline()->mPlayerSex & 0xff;
 }
 
-s32 func_ov003_02102548(UnkS32x7 *a0) {
-    gCurrentSkyContext->mScriptPlayer.func_ov003_0210579c((const char *) a0->mUnk_00);
+s32 RunSkyScriptFunctionSyscall(UnkS32x7 *args) {
+    gCurrentSkyContext->mScriptPlayer.func_ov003_0210579c((const char *) args->mUnk_00);
     return 0;
 }
 
-s32 func_ov003_02102570(UnkS32x7 *a0) {
-    gCurrentSkyContext->mScriptPlayer.func_ov003_021057f0((const char *) a0->mUnk_00);
+s32 StartSkyScriptFunctionSyscall(UnkS32x7 *args) {
+    gCurrentSkyContext->mScriptPlayer.func_ov003_021057f0((const char *) args->mUnk_00);
     return 0;
 }
 
-s32 func_ov003_02102598(UnkS32x7 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 AddScaledSinSyscall(UnkS32x7 *args) {
+    s32 degrees;
+    s32 sine;
+    s32 radius;
 
-    v1 = a0->mUnk_08;
-    v2 = FX_SinCosTable_[((u16) ((v1 << 0x10) / 0x168) >> 4) * 2];
-    v3 = a0->mUnk_04;
-    return a0->mUnk_00 + FX_Mul(v2, v3);
+    degrees = args->mUnk_08;
+    sine = FX_SinCosTable_[((u16) ((degrees << 0x10) / 0x168) >> 4) * 2];
+    radius = args->mUnk_04;
+    return args->mUnk_00 + FX_Mul(sine, radius);
 }
 
-s32 func_ov003_021025fc(UnkS32x7 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 AddScaledCosSyscall(UnkS32x7 *args) {
+    s32 degrees;
+    s32 cosine;
+    s32 radius;
 
-    v1 = a0->mUnk_08;
-    v2 = FX_SinCosTable_[((u16) ((v1 << 0x10) / 0x168) >> 4 << 1) + 1];
-    v3 = a0->mUnk_04;
-    return a0->mUnk_00 + FX_Mul(v2, v3);
+    degrees = args->mUnk_08;
+    cosine = FX_SinCosTable_[((u16) ((degrees << 0x10) / 0x168) >> 4 << 1) + 1];
+    radius = args->mUnk_04;
+    return args->mUnk_00 + FX_Mul(cosine, radius);
 }
 
-s32 func_ov003_02102668(UnkS32x7 *a0) {
-    gCurrentSkyContext->mActorDataManage.FindOrLoadData(a0->mUnk_00, -1, 5, 0, 0, 0, 0, 0, 0);
+s32 LoadSkyActorDataSyscall(UnkS32x7 *args) {
+    gCurrentSkyContext->mActorDataManage.FindOrLoadData(args->mUnk_00, -1, 5, 0, 0, 0, 0, 0, 0);
     return 0;
 }
 
-s32 func_ov003_021026bc(void) {
+s32 RequestSkyCaptureSyscall(void) {
     gCurrentSkyContext->mNextState = SKY_STATE_CAPTURE_BEFORE;
     return 0;
 }
 
-s32 func_ov003_021026d8(void) {
+BOOL IsSkyCaptureRequestedSyscall(void) {
     return gCurrentSkyContext->mNextState == SKY_STATE_CAPTURE_BEFORE;
 }
 
-s32 func_ov003_021026f8(UnkS32x5 *a0) {
-    Vec2 p;
+s32 AddSkyCapturePokemonSyscall(UnkS32x5 *args) {
+    Vec2 position;
 
-    p.mX = a0->mUnk_0c << 0xc;
-    p.mY = a0->mUnk_10 << 0xc;
-    data_ov003_02126550.func_ov003_02116774((u16) a0->mUnk_00, -1, (u16) a0->mUnk_04, a0->mUnk_08, p);
+    position.mX = args->mUnk_0c << 0xc;
+    position.mY = args->mUnk_10 << 0xc;
+    data_ov003_02126550.func_ov003_02116774((u16) args->mUnk_00, -1, (u16) args->mUnk_04, args->mUnk_08, position);
     return 0;
 }
 
-s32 func_ov003_02102758(UnkS32x7 *a0) {
-    u32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    Unkov003_02115698 *v5;
+s32 PrintSkyCaptionSyscall(UnkS32x7 *args) {
+    u32 msgFile;
+    s32 msgIndex;
+    s32 posX;
+    s32 style;
+    Unkov003_02115698 *caption;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = a0->mUnk_08;
-    v4 = a0->mUnk_0c;
-    v5 = &gCurrentSkyContext->mCaption;
-    if (v5 != 0) {
-        v5->func_ov003_02115828(v1, v2, v3, v4);
+    msgFile = args->mUnk_00;
+    msgIndex = args->mUnk_04;
+    posX = args->mUnk_08;
+    style = args->mUnk_0c;
+    caption = &gCurrentSkyContext->mCaption;
+    if (caption != NULL) {
+        caption->func_ov003_02115828(msgFile, msgIndex, posX, style);
     }
     return 0;
 }
 
-s32 func_ov003_02102794(void) {
-    if (&gCurrentSkyContext->mCaption != 0) {
+s32 ShowSkyCaptionSyscall(void) {
+    if (&gCurrentSkyContext->mCaption != NULL) {
         func_ov003_02115914();
     }
     return 0;
 }
 
-s32 func_ov003_021027bc(void) {
-    if (&gCurrentSkyContext->mCaption != 0) {
+s32 HideSkyCaptionSyscall(void) {
+    if (&gCurrentSkyContext->mCaption != NULL) {
         func_ov003_02115958();
     }
     return 0;
 }
 
-s32 func_ov003_021027e4(UnkS32x7 *a0) {
-    s32 v1;
-    s32 v2;
-    Unkov003_02115698 *v3;
+s32 FadeSkyCaptionSyscall(UnkS32x7 *args) {
+    s32 alpha;
+    s32 frames;
+    Unkov003_02115698 *caption;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = &gCurrentSkyContext->mCaption;
-    if (v3 != 0) {
-        v3->func_ov003_02115754(v1, v2);
+    alpha = args->mUnk_00;
+    frames = args->mUnk_04;
+    caption = &gCurrentSkyContext->mCaption;
+    if (caption != NULL) {
+        caption->func_ov003_02115754(alpha, frames);
     }
     return 0;
 }
 
-s32 func_ov003_02102814(s32 *a0) {
-    if (*a0 != 0) {
+s32 SwitchSkyFlyBoostSyscall(s32 *args) {
+    if (*args != 0) {
         gEnvEffectManage.StartEffect(0xef, -1);
     } else {
         gEnvEffectManage.StopEffect(0xef, -1);
@@ -452,441 +453,441 @@ s32 func_ov003_02102814(s32 *a0) {
     return 0;
 }
 
-s32 func_ov003_02102850(UnkS32x7 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    class CSkyEnvEffectManage *v4;
+s32 ChangeSkyEnvSpeedSyscall(UnkS32x7 *args) {
+    s32 startSpeed;
+    s32 goalSpeed;
+    s32 frames;
+    class CSkyEnvEffectManage *envEffects;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = a0->mUnk_08;
-    v4 = gCurrentSkyContext->mEnvEffectManage;
-    if (v4 != 0) {
-        v4->func_ov003_0210f194(v1, v2, v3);
+    startSpeed = args->mUnk_00;
+    goalSpeed = args->mUnk_04;
+    frames = args->mUnk_08;
+    envEffects = gCurrentSkyContext->mEnvEffectManage;
+    if (envEffects != NULL) {
+        envEffects->func_ov003_0210f194(startSpeed, goalSpeed, frames);
     }
     return 0;
 }
 
-s32 func_ov003_0210287c(UnkS32x7 *a0) {
-    s32 v1;
-    class CSkyEnvEffectManage *v2;
+s32 SetSkyEnvSpawnYSyscall(UnkS32x7 *args) {
+    s32 spawnY;
+    class CSkyEnvEffectManage *envEffects;
 
-    v1 = a0->mUnk_00 << 0xc;
-    v2 = gCurrentSkyContext->mEnvEffectManage;
-    if (v2 != 0) {
-        v2->mSpawnY = v1;
+    spawnY = args->mUnk_00 << 0xc;
+    envEffects = gCurrentSkyContext->mEnvEffectManage;
+    if (envEffects != NULL) {
+        envEffects->mSpawnY = spawnY;
     }
     return 0;
 }
 
-s32 func_ov003_021028a4(UnkS32x7 *a0) {
-    s32 v1;
-    class CSkyEnvEffectManage *v2;
+s32 SetSkyEnvSecondSpawnYSyscall(UnkS32x7 *args) {
+    s32 spawnY;
+    class CSkyEnvEffectManage *envEffects;
 
-    v1 = a0->mUnk_00 << 0xc;
-    v2 = gCurrentSkyContext->mEnvEffectManage;
-    if (v2 != 0) {
-        v2->mSecondSpawnY = v1;
+    spawnY = args->mUnk_00 << 0xc;
+    envEffects = gCurrentSkyContext->mEnvEffectManage;
+    if (envEffects != NULL) {
+        envEffects->mSecondSpawnY = spawnY;
     }
     return 0;
 }
 
-s32 func_ov003_021028cc(UnkS32x7 *a0) {
-    s32 v1;
-    class CSkyEnvEffectManage *v2;
+s32 SetSkyEnvOffsetYSyscall(UnkS32x7 *args) {
+    s32 offsetY;
+    class CSkyEnvEffectManage *envEffects;
 
-    v1 = a0->mUnk_00 << 0xc;
-    v2 = gCurrentSkyContext->mEnvEffectManage;
-    if (v2 != 0) {
-        v2->mOffsetY = v1;
+    offsetY = args->mUnk_00 << 0xc;
+    envEffects = gCurrentSkyContext->mEnvEffectManage;
+    if (envEffects != NULL) {
+        envEffects->mOffsetY = offsetY;
     }
     return 0;
 }
 
-s32 func_ov003_021028f4(void) {
-    class CSkyEnvEffectManage *v1;
+s32 EnableSkyEnvSecondSpawnSyscall(void) {
+    class CSkyEnvEffectManage *envEffects;
 
-    v1 = gCurrentSkyContext->mEnvEffectManage;
-    if (v1 != 0) {
-        v1->mFlags |= SKY_ENV_SECOND_SPAWN;
+    envEffects = gCurrentSkyContext->mEnvEffectManage;
+    if (envEffects != NULL) {
+        envEffects->mFlags |= SKY_ENV_SECOND_SPAWN;
     }
     return 0;
 }
 
-s32 func_ov003_0210291c(UnkS32x7 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct Vec2 b0;
+s32 AddSkyEncounterEffectSyscall(UnkS32x7 *args) {
+    s32 effectId;
+    s32 slot;
+    s32 y;
+    struct Vec2 position;
 
-    v1 = data_ov003_0211c9c0[a0->mUnk_00];
-    v2 = gEnvEffectManage.AddEffect(v1);
-    v3 = a0->mUnk_08 << 0xc;
-    b0.mX = a0->mUnk_04 << 0xc;
-    b0.mY = v3;
-    gEnvEffectManage.SetSlotPosition(v1, v2, &b0);
-    gEnvEffectManage.SetSlotDrawOrder(v1, v2, 0xb01);
+    effectId = gSkyEncounterEffectIds[args->mUnk_00];
+    slot = gEnvEffectManage.AddEffect(effectId);
+    y = args->mUnk_08 << 0xc;
+    position.mX = args->mUnk_04 << 0xc;
+    position.mY = y;
+    gEnvEffectManage.SetSlotPosition(effectId, slot, &position);
+    gEnvEffectManage.SetSlotDrawOrder(effectId, slot, 0xb01);
     return 0;
 }
 
-s32 func_ov003_02102998(s32 *a0) {
-    CSkyContext *v1;
-    s32 v3;
+s32 SetSkyGaugeShownSyscall(s32 *args) {
+    CSkyContext *context;
+    s32 flags;
 
-    v1 = (gCurrentSkyContext);
-    v3 = *a0 != 0 ? v1->mFlags | 4 : v1->mFlags & ~4;
-    v1->mFlags = v3;
+    context = (gCurrentSkyContext);
+    flags = *args != 0 ? context->mFlags | 4 : context->mFlags & ~4;
+    context->mFlags = flags;
     return 0;
 }
 
-s32 func_ov003_021029c4(UnkS32x7 *a0) {
-    s32 v1;
-    s32 v2;
+s32 SetSkyCaptureGroupSpawnLimitSyscall(UnkS32x7 *args) {
+    s32 group;
+    s32 spawnLimit;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    if (v1 < 0xa) {
-        data_ov003_02126550.mUnk_14[v1].mUnk_04 = v2;
+    group = args->mUnk_00;
+    spawnLimit = args->mUnk_04;
+    if (group < 0xa) {
+        data_ov003_02126550.mUnk_14[group].mUnk_04 = spawnLimit;
     }
     return 0;
 }
 
-s32 func_ov003_021029f0(s32 *a0) {
-    s32 v2 = (a0[1] << 0x10) / 0x168;
-    s32 v3 = (a0[2] << 0x10) / 0x168;
-    struct SkyCamera *p = &gSkyCameras[1];
-    s32 v1 = (a0[0] << 0x10) / 0x168;
+s32 SetSkyCameraAnglesSyscall(s32 *args) {
+    s32 yaw = (args[1] << 0x10) / 0x168;
+    s32 roll = (args[2] << 0x10) / 0x168;
+    struct SkyCamera *camera1 = &gSkyCameras[1];
+    s32 pitch = (args[0] << 0x10) / 0x168;
 
-    p->mFlags &= ~(SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_YAW | SKY_CAMERA_FOLLOW_ROLL);
-    p->mAngles.x = v1;
-    p->mAngles.y = v2;
-    p->mAngles.z = v3;
-    struct SkyCamera *q = &gSkyCameras[3];
-    q->mAngles.x = v1;
-    q->mAngles.y = 0;
-    q->mAngles.z = v3;
-    q->mFlags &= ~(SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_YAW | SKY_CAMERA_FOLLOW_ROLL);
+    camera1->mFlags &= ~(SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_YAW | SKY_CAMERA_FOLLOW_ROLL);
+    camera1->mAngles.x = pitch;
+    camera1->mAngles.y = yaw;
+    camera1->mAngles.z = roll;
+    struct SkyCamera *camera3 = &gSkyCameras[3];
+    camera3->mAngles.x = pitch;
+    camera3->mAngles.y = 0;
+    camera3->mAngles.z = roll;
+    camera3->mFlags &= ~(SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_YAW | SKY_CAMERA_FOLLOW_ROLL);
     return 0;
 }
 
-s32 func_ov003_02102a88(UnkS32x7 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Vec2 b0;
+s32 AddSkyEncounterEffectAtOrderSyscall(UnkS32x7 *args) {
+    s32 kind;
+    s32 y;
+    s32 drawOrder;
+    s32 slot;
+    struct Vec2 position;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08 << 0xc;
-    b0.mX = a0->mUnk_04 << 0xc;
-    b0.mY = v2;
-    v3 = a0->mUnk_0c;
-    if (v1 == 0) {
-        v4 = gEnvEffectManage.AddEffect(0xf3);
-        gEnvEffectManage.SetSlotPosition(0xf3, v4, &b0);
-        gEnvEffectManage.SetSlotDrawOrder(0xf3, v4, v3);
+    kind = args->mUnk_00;
+    y = args->mUnk_08 << 0xc;
+    position.mX = args->mUnk_04 << 0xc;
+    position.mY = y;
+    drawOrder = args->mUnk_0c;
+    if (kind == 0) {
+        slot = gEnvEffectManage.AddEffect(0xf3);
+        gEnvEffectManage.SetSlotPosition(0xf3, slot, &position);
+        gEnvEffectManage.SetSlotDrawOrder(0xf3, slot, drawOrder);
     }
     return 0;
 }
 
-s32 func_ov003_02102afc(s32 *a0) {
-    gMessageWindow.func_0201df40(*a0);
+s32 StartBannerSyscallTwin(s32 *args) {
+    gMessageWindow.func_0201df40(*args);
     return 0;
 }
 
-void func_ov003_02102b18(void) {
+void GetBannerStateSyscallTwin(void) {
     gMessageWindow.func_0201df68();
 }
 
-s32 func_ov003_02102b2c(void) {
+s32 ReleaseBannerSyscallTwin(void) {
     gMessageWindow.func_0201df70();
     return 0;
 }
 
-s32 func_ov003_02102b44(UnkS32x7 *a0) {
-    gSkyCameras->StartPitchChange(a0->mUnk_00, a0->mUnk_04);
+s32 StartSkyCameraPitchChangeSyscall(UnkS32x7 *args) {
+    gSkyCameras->StartPitchChange(args->mUnk_00, args->mUnk_04);
     return 0;
 }
 
-s32 func_ov003_02102b60(void) {
+BOOL IsSkyCameraPitchChangingSyscall(void) {
     return gSkyCameras[0].mPitchFrameCount != 0;
 }
 
-s32 func_ov003_02102b7c(UnkS32x7 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CSkyContext *v4;
-    struct Unkov003_0210baec *v5;
-    class CSkyEnvEffectManage *v6;
+s32 StartSkyPaletteFadeSyscall(UnkS32x7 *args) {
+    s32 fromIndex;
+    s32 toIndex;
+    s32 frames;
+    CSkyContext *context;
+    struct Unkov003_0210baec *background;
+    class CSkyEnvEffectManage *envEffects;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    v3 = a0->mUnk_08;
-    v4 = gCurrentSkyContext;
-    v5 = &v4->mBackground;
-    if (v5 != 0) {
-        v5->mUnk_5c.StartFade(v1, v2, v3);
+    fromIndex = args->mUnk_00;
+    toIndex = args->mUnk_04;
+    frames = args->mUnk_08;
+    context = gCurrentSkyContext;
+    background = &context->mBackground;
+    if (background != NULL) {
+        background->mUnk_5c.StartFade(fromIndex, toIndex, frames);
     }
-    v6 = v4->mEnvEffectManage;
-    if (v6 != 0) {
-        v6->mPaletteFade.StartFade(v1, v2, v3);
+    envEffects = context->mEnvEffectManage;
+    if (envEffects != NULL) {
+        envEffects->mPaletteFade.StartFade(fromIndex, toIndex, frames);
     }
-    gEnvEffectManage.SetLensFlareKind(v2, v3);
+    gEnvEffectManage.SetLensFlareKind(toIndex, frames);
     return 0;
 }
 
-s32 func_ov003_02102bec(Vec2 *a0) {
-    s32 to = a0->mX << 0xc;
-    s32 frames = a0->mY;
-    CSkyEnvEffectManage *v1 = gCurrentSkyContext->mEnvEffectManage;
-    v1->mOffsetYFrames = 0;
-    v1->mOffsetYFrameCount = frames;
-    v1->mStartOffsetY = v1->mOffsetY;
-    v1->mGoalOffsetY = to;
+s32 StartSkyEnvOffsetYMoveSyscall(Vec2 *args) {
+    s32 to = args->mX << 0xc;
+    s32 frames = args->mY;
+    CSkyEnvEffectManage *envEffects = gCurrentSkyContext->mEnvEffectManage;
+    envEffects->mOffsetYFrames = 0;
+    envEffects->mOffsetYFrameCount = frames;
+    envEffects->mStartOffsetY = envEffects->mOffsetY;
+    envEffects->mGoalOffsetY = to;
     return 0;
 }
 
-s32 func_ov003_02102c24(void) {
+s32 IsSkyEnvOffsetYMovingSyscall(void) {
     return gCurrentSkyContext->mEnvEffectManage->mOffsetYFrameCount;
 }
 
-s32 func_ov003_02102c3c(void) {
-    CSkyContext *v1;
+s32 DisableSkyAutoPitchSyscall(void) {
+    CSkyContext *context;
 
-    v1 = (gCurrentSkyContext);
-    v1->mFlags = v1->mFlags & ~8;
+    context = (gCurrentSkyContext);
+    context->mFlags = context->mFlags & ~8;
     return 0;
 }
 
-s32 func_ov003_02102c5c(void) {
-    CSkyContext *v1;
+s32 DisableSkyAutoYawSyscall(void) {
+    CSkyContext *context;
 
-    v1 = (gCurrentSkyContext);
-    v1->mFlags = v1->mFlags & ~0x10;
+    context = (gCurrentSkyContext);
+    context->mFlags = context->mFlags & ~0x10;
     return 0;
 }
 
-s32 func_ov003_02102c7c(void) {
-    CSkyContext *v1;
+s32 DisableSkyAutoRollSyscall(void) {
+    CSkyContext *context;
 
-    v1 = (gCurrentSkyContext);
-    v1->mFlags = v1->mFlags & ~0x20;
+    context = (gCurrentSkyContext);
+    context->mFlags = context->mFlags & ~0x20;
     return 0;
 }
 
-s32 func_ov003_02102c9c(void) {
-    CSkyContext *v1;
+s32 EnableSkyAutoPitchSyscall(void) {
+    CSkyContext *context;
 
-    v1 = (gCurrentSkyContext);
-    v1->mFlags = v1->mFlags | 8;
+    context = (gCurrentSkyContext);
+    context->mFlags = context->mFlags | 8;
     return 0;
 }
 
-s32 func_ov003_02102cbc(void) {
-    CSkyContext *v1;
+s32 EnableSkyAutoYawSyscall(void) {
+    CSkyContext *context;
 
-    v1 = (gCurrentSkyContext);
-    v1->mFlags = v1->mFlags | 0x10;
+    context = (gCurrentSkyContext);
+    context->mFlags = context->mFlags | 0x10;
     return 0;
 }
 
-s32 func_ov003_02102cdc(void) {
-    CSkyContext *v1;
+s32 EnableSkyAutoRollSyscall(void) {
+    CSkyContext *context;
 
-    v1 = (gCurrentSkyContext);
-    v1->mFlags = v1->mFlags | 0x20;
+    context = (gCurrentSkyContext);
+    context->mFlags = context->mFlags | 0x20;
     return 0;
 }
 
-s32 func_ov003_02102cfc(s32 *a0) {
-    CSkyContext *v1;
-    s32 v2;
+s32 StartSkyShakeSyscall(s32 *args) {
+    CSkyContext *context;
+    s32 range;
 
-    v2 = *a0;
-    v1 = (gCurrentSkyContext);
-    v1->mFlags = v1->mFlags | 0x40;
-    v1->mShakeRange = v2;
+    range = *args;
+    context = (gCurrentSkyContext);
+    context->mFlags = context->mFlags | 0x40;
+    context->mShakeRange = range;
     return 0;
 }
 
-s32 func_ov003_02102d28(void) {
-    CSkyContext *v1;
+s32 StopSkyShakeSyscall(void) {
+    CSkyContext *context;
 
-    v1 = (gCurrentSkyContext);
-    v1->mFlags = v1->mFlags & ~0x40;
+    context = (gCurrentSkyContext);
+    context->mFlags = context->mFlags & ~0x40;
     return 0;
 }
 
-s32 func_ov003_02102d48(Vec2 *a0) {
-    s32 v1;
-    s32 v2;
-    CSkyContext *v7;
+s32 SetSkyFirstMarkerPositionSyscall(Vec2 *args) {
+    s32 x;
+    s32 y;
+    CSkyContext *context;
 
-    v1 = a0->mX << 0xc;
-    v2 = a0->mY << 0xc;
-    if (v1 < 0) {
-        Vec2 rp = *(Vec2 *) &gSkyStartParams.mStartX;
-        v1 = rp.mX << 0xc;
-        v2 = rp.mY << 0xc;
+    x = args->mX << 0xc;
+    y = args->mY << 0xc;
+    if (x < 0) {
+        Vec2 startPosition = *(Vec2 *) &gSkyStartParams.mStartX;
+        x = startPosition.mX << 0xc;
+        y = startPosition.mY << 0xc;
     }
-    v7 = gCurrentSkyContext;
-    v7->mFirstMarkerPos.mX = v1 - 0x8000;
-    v7->mFirstMarkerPos.mY = v2 - 0x8000;
+    context = gCurrentSkyContext;
+    context->mFirstMarkerPos.mX = x - 0x8000;
+    context->mFirstMarkerPos.mY = y - 0x8000;
     return 0;
 }
 
-s32 func_ov003_02102dac(s32 *a0) {
-    gSaveData.AddPokePortId(*a0 & 0xff);
+s32 AddPokePortIdSyscall(s32 *args) {
+    gSaveData.AddPokePortId(*args & 0xff);
     return 0;
 }
 
-s32 func_ov003_02102dcc(s32 *a0) {
-    s32 v1;
-    SaveData *v2;
-    s32 v3;
+BOOL HasPokePortIdSyscall(s32 *args) {
+    s32 portId;
+    SaveData *saveData;
+    s32 i;
 
-    v1 = *a0 & 0xff;
-    v2 = &gSaveData;
-    for (v3 = 0; v3 < v2->GetAllPokePortIdCount(); v3++) {
-        if (v1 == v2->GetAllPokePortId(v3)) {
-            return 1;
+    portId = *args & 0xff;
+    saveData = &gSaveData;
+    for (i = 0; i < saveData->GetAllPokePortIdCount(); i++) {
+        if (portId == saveData->GetAllPokePortId(i)) {
+            return TRUE;
         }
     }
+    return FALSE;
+}
+
+s32 SetSkyCaptureMessageAndSeqSyscall(UnkS32x7 *args) {
+    s32 seqKind;
+
+    seqKind = args->mUnk_04;
+    data_ov003_02126550.mUnk_08 = args->mUnk_00;
+    data_ov003_02126550.mUnk_0c = seqKind;
     return 0;
 }
 
-s32 func_ov003_02102e28(UnkS32x7 *a0) {
-    s32 v1;
+s32 LoadSkyTutorialScriptSyscall(s32 *args) {
+    CSkyContext *context;
 
-    v1 = a0->mUnk_04;
-    data_ov003_02126550.mUnk_08 = a0->mUnk_00;
-    data_ov003_02126550.mUnk_0c = v1;
+    gTutorialManage.LoadScript(*args);
+    context = gCurrentSkyContext;
+    context->mFlags = context->mFlags | 0x800;
     return 0;
 }
 
-s32 func_ov003_02102e44(s32 *a0) {
-    CSkyContext *v1;
+s32 DisableSkyRatiButtonSyscall(void) {
+    CSkyContext *context;
 
-    gTutorialManage.LoadScript(*a0);
-    v1 = gCurrentSkyContext;
-    v1->mFlags = v1->mFlags | 0x800;
+    context = (gCurrentSkyContext);
+    context->mFlags = context->mFlags & ~0x400;
     return 0;
 }
 
-s32 func_ov003_02102e78(void) {
-    CSkyContext *v1;
-
-    v1 = (gCurrentSkyContext);
-    v1->mFlags = v1->mFlags & ~0x400;
+s32 SetSkyCaptureActorDataIdSyscall(s32 *args) {
+    data_ov003_02126550.mUnk_10 = *args;
     return 0;
 }
 
-s32 func_ov003_02102e98(s32 *a0) {
-    data_ov003_02126550.mUnk_10 = *a0;
-    return 0;
-}
-
-s32 func_ov003_02102eb0(void) {
+BOOL IsSkyCaptureRunningSyscall(void) {
     return (gCurrentSkyContext->mFlags & 0x2000) != 0;
 }
 
-s32 func_ov003_02102ed0(void) {
-    CCapturePlayer *v3;
-    s32 v1;
-    CapturePlayerManage *v2;
+BOOL IsStylerLineDrawnSyscallTwin(void) {
+    CCapturePlayer *player;
+    s32 i;
+    CapturePlayerManage *players;
 
-    v1 = 0;
-    v2 = (gCapturePlayerManage);
+    i = 0;
+    players = (gCapturePlayerManage);
     while (TRUE) {
-        v3 = v2->mPlayers[v1];
-        if (!v3 || v3->mKind != 1) {
-            v1++;
-            if (v1 < 4) {
+        player = players->mPlayers[i];
+        if (!player || player->mKind != 1) {
+            i++;
+            if (i < 4) {
                 continue;
             }
-            v3 = 0;
+            player = NULL;
             break;
         }
         break;
     }
-    return v3->mStylerLine.CLineBase::mUnk_08 != 0;
+    return player->mStylerLine.CLineBase::mUnk_08 != 0;
 }
 
-s32 func_ov003_02102f1c(UnkS32x7 *a0) {
-    u32 v1;
-    s32 v2;
-    s32 v3;
-    CSkyContext *v4;
+s32 SetSkyMarkerPositionSyscall(UnkS32x7 *args) {
+    u32 index;
+    s32 x;
+    s32 y;
+    CSkyContext *context;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04 - 5 << 0xc;
-    v3 = a0->mUnk_08 - 5 << 0xc;
-    v4 = gCurrentSkyContext;
-    if (v1 < 4) {
-        v4->mMarkerPositions[v1].mX = v2;
-        v4->mMarkerPositions[v1].mY = v3;
+    index = args->mUnk_00;
+    x = args->mUnk_04 - 5 << 0xc;
+    y = args->mUnk_08 - 5 << 0xc;
+    context = gCurrentSkyContext;
+    if (index < 4) {
+        context->mMarkerPositions[index].mX = x;
+        context->mMarkerPositions[index].mY = y;
     }
     return 0;
 }
 
-s32 func_ov003_02102f64(UnkS32x7 *a0) {
-    gCurrentSkyContext->DeleteActorData(a0->mUnk_00);
+s32 DeleteSkyActorDataSyscall(UnkS32x7 *args) {
+    gCurrentSkyContext->DeleteActorData(args->mUnk_00);
     return 0;
 }
 
-s32 func_ov003_02102f88(UnkS32x7 *a0) {
-    s32 v1;
-    CSkyEnemyObject *v2;
-    struct Vec3 b0;
+s32 MoveSkyEnemySyscall(UnkS32x7 *args) {
+    s32 frames;
+    CSkyEnemyObject *enemy;
+    struct Vec3 goal;
 
-    v1 = a0->mUnk_0c;
-    v2 = FindSkyEnemyObject(a0->mUnk_00);
-    if (v2) {
-        b0.x = a0->mUnk_04 << 0xc;
-        b0.y = a0->mUnk_08 << 0xc;
-        b0.z = v2->mUnk_1dc.z;
-        v2->func_ov003_02111408(&b0, v1);
+    frames = args->mUnk_0c;
+    enemy = FindSkyEnemyObject(args->mUnk_00);
+    if (enemy) {
+        goal.x = args->mUnk_04 << 0xc;
+        goal.y = args->mUnk_08 << 0xc;
+        goal.z = enemy->mWorldPosition.z;
+        enemy->func_ov003_02111408(&goal, frames);
     }
     return 0;
 }
 
-s32 func_ov003_02102fe0(UnkS32x5 *a0) {
-    s32 v1;
-    CSkyEnemyObject *v2;
-    struct UnkS32x3 sp0;
+s32 MoveSkyEnemyToDepthSyscall(UnkS32x5 *args) {
+    s32 frames;
+    CSkyEnemyObject *enemy;
+    struct UnkS32x3 goal;
 
-    v1 = a0->mUnk_10;
-    v2 = FindSkyEnemyObject(a0->mUnk_00);
-    if (v2) {
-        if ((v2->mUnk_1e8 & 1) != 0) {
-            sp0.mUnk_00 = (a0->mUnk_04 << 0xc) - 0x80000;
-            sp0.mUnk_04 = 0x60000 - (a0->mUnk_08 << 0xc);
+    frames = args->mUnk_10;
+    enemy = FindSkyEnemyObject(args->mUnk_00);
+    if (enemy) {
+        if ((enemy->mFlags & SKY_ACTOR_IN_WORLD) != 0) {
+            goal.mUnk_00 = (args->mUnk_04 << 0xc) - 0x80000;
+            goal.mUnk_04 = 0x60000 - (args->mUnk_08 << 0xc);
         } else {
-            sp0.mUnk_00 = (a0->mUnk_04 << 0xc);
-            sp0.mUnk_04 = a0->mUnk_08 << 0xc;
+            goal.mUnk_00 = (args->mUnk_04 << 0xc);
+            goal.mUnk_04 = args->mUnk_08 << 0xc;
         }
-        sp0.mUnk_08 = -(a0->mUnk_0c << 0xc);
-        v2->func_ov003_02111408((Vec3 *) &sp0, v1);
+        goal.mUnk_08 = -(args->mUnk_0c << 0xc);
+        enemy->func_ov003_02111408((Vec3 *) &goal, frames);
     }
     return 0;
 }
 
-s32 func_ov003_02103068(UnkS32x7 *a0) {
-    s32 v1;
-    s32 v2;
-    CSkyEnemyObject *v3;
-    struct Vec3 b0;
+s32 MoveSkyEnemyInArcSyscall(UnkS32x7 *args) {
+    s32 arcHeight;
+    s32 frames;
+    CSkyEnemyObject *enemy;
+    struct Vec3 goal;
 
-    v1 = a0->mUnk_0c << 0xc;
-    v2 = a0->mUnk_10;
-    v3 = FindSkyEnemyObject(a0->mUnk_00);
-    if (v3) {
-        b0.x = a0->mUnk_04 << 0xc;
-        b0.y = a0->mUnk_08 << 0xc;
-        b0.z = v3->mUnk_1dc.z;
-        v3->func_ov003_02111480(&b0, v1, v2);
+    arcHeight = args->mUnk_0c << 0xc;
+    frames = args->mUnk_10;
+    enemy = FindSkyEnemyObject(args->mUnk_00);
+    if (enemy) {
+        goal.x = args->mUnk_04 << 0xc;
+        goal.y = args->mUnk_08 << 0xc;
+        goal.z = enemy->mWorldPosition.z;
+        enemy->func_ov003_02111480(&goal, arcHeight, frames);
     }
     return 0;
 }

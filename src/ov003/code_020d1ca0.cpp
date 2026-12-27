@@ -145,7 +145,7 @@ void CCaptureContext::InitResources() {
     s32 hasGauge;
 
     SetSyscallPage(8, gCapturePokemonPlayerSyscalls);
-    SetSyscallPage(7, data_ov003_0211c9c8);
+    SetSyscallPage(7, gSkySyscalls);
     SetSyscallPage(0xf, gCaptureSyscalls);
     SetSyscallPage(0xd, gTutorialSyscalls);
     RegisterPokemonSkillSyscalls();

@@ -26,16 +26,16 @@ class CSkyEnvEffect : public CActor {
 public:
     class CDrawPers : public CDrawable {
     public:
-        CDrawPers(CActor *a1) : mUnk_0c(a1) {}
+        CDrawPers(CActor *a1) : mActor(a1) {}
         void func_ov003_0210f5f0(s32 a1, s32 a2, s32 a3, s32 a4, class CActorDLCell *a5, s32 a6);
         virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
-        /* 0c */ CActor *mUnk_0c;
-        /* 10 */ s32 mUnk_10;
-        /* 14 */ s32 mUnk_14;
-        /* 18 */ class CActorDLCell *mUnk_18;
-        /* 1c */ s32 mUnk_1c;
+        /* 0c */ CActor *mActor;
+        /* 10 */ s32 mX;
+        /* 14 */ s32 mY;
+        /* 18 */ class CActorDLCell *mCell;
+        /* 1c */ s32 mScale;
     };
 
     CSkyEnvEffect() : mUnk_1e0(0), mUnk_1f0(0), mUnk_1f4(this) {}

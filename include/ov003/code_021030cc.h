@@ -9,123 +9,138 @@
 class IDrawableListener;
 struct Unk01ff8050B;
 class CActorDLCell;
-struct Unkov003_02103460;
+struct SkyEnemyScriptSyscallArgs;
+// CSkyActor.mFlags: placed by the world position and projected by the camera
+#define SKY_ACTOR_IN_WORLD 1
+// CSkyActor.mFlags: the camera roll is taken off the draw angle
+#define SKY_ACTOR_CAMERA_ROLL 8
+// CSkyActor.mFlags: drawn tilted by the camera pitch
+#define SKY_ACTOR_PITCH_TILT 0x40
+// CSkyActor.mFlags: the shadow is updated and drawn
+#define SKY_ACTOR_HAS_SHADOW 0x80
+// CSkyActor.mFlags: view depth comes from z alone, not from the camera
+#define SKY_ACTOR_DEPTH_FROM_Z 0x100
+// CSkyActor.mFlags: Update does not look the actor data up again
+#define SKY_ACTOR_SKIPS_DATA_LOOKUP 0x200
+// CSkyActor.mFlags: the scale does not follow the depth
+#define SKY_ACTOR_FIXED_SCALE 0x10000
 class CActorDataManage;
+// Base of the sky game actors; one placed by its world position is projected by its sky camera.
 
 class CSkyActor : public CActor {
 public:
     class CDrawPers : public CDrawable {
     public:
-        CDrawPers(CActor *a1) : mUnk_0c(a1) {}
+        CDrawPers(CActor *actor) : mActor(actor) {}
         virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
-        void func_ov003_0210a974(s32 a1, s32 a2, s32 a3, s32 a4, class CActorDLCell *a5, s32 a6);
+        void UpdateDrawParams(s32 a1, s32 a2, s32 a3, s32 a4, class CActorDLCell *a5, s32 a6);
 
-        /* 0c */ CActor *mUnk_0c;
-        /* 10 */ s32 mUnk_10;
-        /* 14 */ s32 mUnk_14;
-        /* 18 */ class CActorDLCell *mUnk_18;
-        /* 1c */ s32 mUnk_1c;
+        /* 0c */ CActor *mActor;
+        /* 10 */ s32 mX;
+        /* 14 */ s32 mY;
+        /* 18 */ class CActorDLCell *mCell;
+        /* 1c */ s32 mScale;
     };
 
     CSkyActor();
     virtual void Update(s32 a1);
     virtual void Draw();
     virtual void SetAnim(s32 a1, s32 a2);
-    s32 func_ov003_0210a634(struct Vec3 *a1);
-    void func_ov003_0210a90c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4);
-    s32 func_ov003_0210a67c(struct Vec3 *a1);
-    void func_ov003_0210a6ac(s32 a1, s32 a2);
-    void func_ov003_0210a704();
-    s32 func_ov003_021126e8(CSkyActor *a1);
-    s32 func_ov003_021127bc(s32 a1);
-    void func_ov003_021113a4();
-    void func_ov003_0210a74c(struct Vec2 *a1, Vec2 *a2);
-    Vec3 func_ov003_021031a8_pos(s32 a1, s32 a2, s32 a3);
-    void func_ov003_021031a8_setPos(Vec3 a1);
+    s32 GetPerspectiveScale(struct Vec3 *a1);
+    void RequestData(CActorDataManage *a1, s32 a2, s32 a3, s32 a4);
+    s32 GetViewDepth(struct Vec3 *a1);
+    void UpdateHitPosition(s32 a1, s32 a2);
+    void UpdateScreenPosition();
+    BOOL IsHitting(CSkyActor *a1);
+    BOOL UpdateHasLeftScreen(s32 a1);
+    void SwitchToScreenPosition();
+    void GetPointOnScreen(struct Vec2 *a1, Vec2 *a2);
+    Vec3 MakeWorldPosition(s32 a1, s32 a2, s32 a3);
+    void SetWorldPosition(Vec3 a1);
 
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ struct SkyCamera *mUnk_1d8;
-    /* 1dc */ struct Vec3 mUnk_1dc;
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 mUnk_1ec;
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ s32 mUnk_1f8;
-    /* 1fc */ s32 mUnk_1fc;
-    /* 200 */ s32 mUnk_200;
-    /* 204 */ s32 mUnk_204;
-    /* 208 */ s32 mUnk_208;
-    /* 20c */ s32 mUnk_20c;
-    /* 210 */ s32 mUnk_210;
-    /* 214 */ s32 mUnk_214;
-    /* 218 */ s32 mUnk_218;
-    /* 21c */ s32 mUnk_21c;
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ CActorDataManage *mUnk_224;
-    /* 228 */ s32 mUnk_228;
-    /* 22c */ s32 mUnk_22c;
-    /* 230 */ s32 mUnk_230;
-    /* 234 */ struct CDrawPers mUnk_234;
+    /* 1d4 */ s32 mState;
+    /* 1d8 */ struct SkyCamera *mCamera;
+    /* 1dc */ struct Vec3 mWorldPosition;
+    /* 1e8 */ s32 mFlags;
+    /* 1ec */ s32 mHitX;
+    /* 1f0 */ s32 mHitY;
+    /* 1f4 */ s32 mHitRadius;
+    /* 1f8 */ s32 mUnused1F8;
+    /* 1fc */ s32 mUnused1FC;
+    /* 200 */ s32 mDrawOffsetX;
+    /* 204 */ s32 mDrawOffsetY;
+    /* 208 */ s32 mUnused208;
+    /* 20c */ s32 mAngle;
+    /* 210 */ s32 mUnused210;
+    /* 214 */ s32 mScale;
+    /* 218 */ s32 mDataFileId;
+    /* 21c */ s32 mDataKindMask;
+    /* 220 */ s32 mDataLoadFlags;
+    /* 224 */ CActorDataManage *mActorDataManage;
+    /* 228 */ s32 mRequestedAnimId;
+    /* 22c */ s32 mViewDepth;
+    /* 230 */ s32 mBaseScale;
+    /* 234 */ struct CDrawPers mDrawPers;
     /* 254 */ u8 pad_254[0x4];
 };
 
-struct Unkov003_02103460 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
+struct SkyEnemyScriptSyscallArgs {
+    /* 0 */ s32 mEnemyId;
+    /* 4 */ void *mFunctionName;
 };
 
-s32 func_ov003_021030cc(struct UnkS32x7 *a0);
-s32 func_ov003_02103138(s32 *a0);
-s32 func_ov003_02103158(s32 *a0);
-s32 func_ov003_02103188(struct UnkS32x7 *a0);
-s32 func_ov003_0210329c(s32 *a0);
-s32 func_ov003_021032ec(s32 *a0);
-s32 func_ov003_021033c4(s32 *a0);
-s32 func_ov003_02103404(struct UnkS32x7 *a0);
-s32 func_ov003_02103460(struct Unkov003_02103460 *a0);
-s32 func_ov003_02103488(void);
-s32 func_ov003_021034a0(s32 *a0);
-s32 func_ov003_02103758(struct UnkS32x7 *a0);
-s32 func_ov003_021034c8(struct UnkS32x7 *a0, s32 a1);
-s32 func_ov003_02103538(s32 *a0);
-s32 func_ov003_02103560(s32 *a0);
-s32 func_ov003_02103584(s32 *a0);
-s32 func_ov003_021035a8(struct Vec2 *a0);
-s32 func_ov003_021035d8(s32 *a0);
-s32 func_ov003_02103694(struct Vec2 *a0);
-s32 func_ov003_021036bc(s32 *a0);
-s32 func_ov003_021036dc(struct UnkS32x7 *a0);
-s32 func_ov003_02103708(struct UnkS32x7 *a0);
-s32 func_ov003_02103730(s32 *a0);
-s32 func_ov003_02103800(struct UnkS32x7 *a0);
-s32 func_ov003_02103828(struct UnkS32x7 *a0);
-s32 func_ov003_02103860(s32 *a0);
-s32 func_ov003_02103884(struct UnkS32x7 *a0);
-s32 func_ov003_021038b4(s32 *a0);
-s32 func_ov003_021038d4(s32 *a0);
-s32 func_ov003_021038f8(struct UnkS32x7 *a0);
-s32 func_ov003_02103974(struct UnkS32x7 *a0);
-s32 func_ov003_021039a0(s32 *a0);
-s32 func_ov003_021039d0(struct UnkS32x7 *a0);
-s32 func_ov003_02103a1c(s32 *a0);
-s32 func_ov003_02103a48(struct UnkS32x7 *a0);
-s32 func_ov003_02103a68(s32 *a0);
-s32 func_ov003_02103a8c(s32 *a0);
-s32 func_ov003_02103ac0(s32 *a0);
-s32 func_ov003_02103ae4(s32 *a0);
-s32 func_ov003_02103b08(struct UnkS32x7 *a0);
-s32 func_ov003_02103b40(s32 *a0);
-s32 func_ov003_02103b68(s32 *a0);
-s32 func_ov003_02103b8c(s32 *a0);
-s32 func_ov003_02103bc4(s32 *a0);
-s32 func_ov003_02103be8(s32 *a0);
-s32 func_ov003_02103c0c(struct UnkS32x7 *a0);
-s32 func_ov003_02103cb4(struct UnkS32x7 *a0);
-s32 func_ov003_02103d10(struct UnkS32x7 *a0);
-s32 func_ov003_02103d40(s32 *a0);
-s32 func_ov003_021031a8(struct UnkS32x7 *a0);
-s32 func_ov003_0210333c(s32 *a0);
-s32 func_ov003_02103380(struct Vec2 *a0);
-s32 func_ov003_0210360c(struct UnkS32x3 *a0);
-s32 func_ov003_02103c38(struct UnkS32x7 *a0);
+s32 MoveSkyEnemyInArcToDepthSyscall(struct UnkS32x7 *args);
+s32 StopSkyEnemySyscall(s32 *args);
+s32 IsSkyEnemyBusySyscall(s32 *args);
+s32 SetSkyEnemyDepthSpeedSyscall(struct UnkS32x7 *args);
+s32 GetSkyEnemyXSyscall(s32 *args);
+s32 GetSkyEnemyYSyscall(s32 *args);
+BOOL IsSkyEnemyAnimEndedSyscall(s32 *args);
+s32 SpawnSkyEnemySyscall(struct UnkS32x7 *args);
+s32 StartSkyEnemyScriptFunctionSyscall(struct SkyEnemyScriptSyscallArgs *args);
+s32 GetUpdatingSkyEnemyIdSyscall(void);
+s32 EnableSkyEnemySyscall(s32 *args);
+s32 SetSkyEnemyMapPositionSyscall(struct UnkS32x7 *args);
+s32 GetSkyEnemyDistanceSyscall(struct UnkS32x7 *args, s32 argCount);
+s32 DisableSkyEnemySyscall(s32 *args);
+s32 ResumeSkyEnemyScriptSyscall(s32 *args);
+s32 SuspendSkyEnemyScriptSyscall(s32 *args);
+s32 SetSkyEnemyFacingAngleSyscall(struct Vec2 *args);
+s32 SwitchSkyEnemyToScreenSyscall(s32 *args);
+s32 ShowSkyEnemyIconSyscall(struct Vec2 *args);
+s32 HideSkyEnemyIconSyscall(s32 *args);
+s32 SetSkyEnemyScaleSyscall(struct UnkS32x7 *args);
+s32 SetSkyEnemyAngleSyscall(struct UnkS32x7 *args);
+BOOL IsSkyEnemyEnabledSyscall(s32 *args);
+s32 StartSkyEnemyScaleChangeSyscall(struct UnkS32x7 *args);
+s32 StartSkyEnemyAlphaChangeSyscall(struct UnkS32x7 *args);
+s32 EnableSkyEnemyDepthDisplaySyscall(s32 *args);
+s32 StartSkyEnemyBobSyscall(struct UnkS32x7 *args);
+s32 RestartSkyEnemyBobSyscall(s32 *args);
+s32 StopSkyEnemyBobSyscall(s32 *args);
+s32 StartSkyEnemyBobSweepSyscall(struct UnkS32x7 *args);
+s32 ChangeSkyEnemyHeightSyscall(struct UnkS32x7 *args);
+BOOL func_ov003_021039a0(s32 *args);
+s32 StartSkyEnemyRotationSyscall(struct UnkS32x7 *args);
+s32 GetSkyEnemyAngleSyscall(s32 *args);
+s32 SetSkyEnemyAnimSpeedSyscall(struct UnkS32x7 *args);
+s32 EnableSkyEnemySwaySyscall(s32 *args);
+s32 DisableSkyEnemySwaySyscall(s32 *args);
+s32 ShowSkyEnemySyscall(s32 *args);
+s32 HideSkyEnemySyscall(s32 *args);
+s32 SetSkyEnemySolidColorSyscall(struct UnkS32x7 *args);
+s32 ClearSkyEnemySolidColorSyscall(s32 *args);
+s32 DisableSkyEnemyCameraRollSyscall(s32 *args);
+s32 PinSkyEnemyToScreenSyscall(s32 *args);
+s32 ShowSkyEnemyShadowSyscall(s32 *args);
+s32 HideSkyEnemyShadowSyscall(s32 *args);
+s32 SetSkyEnemyShadowSizeSyscall(struct UnkS32x7 *args);
+s32 SpawnSkyEnemyKindMaskSyscall(struct UnkS32x7 *args);
+s32 SetSkyEnemySortKeySyscall(struct UnkS32x7 *args);
+s32 AttachSkyEffectsToEnemySyscall(s32 *args);
+s32 SetSkyEnemyPositionSyscall(struct UnkS32x7 *args);
+s32 GetSkyEnemyZSyscall(s32 *args);
+s32 SetSkyEnemyAnimSyscall(struct Vec2 *args);
+s32 AddSkyEnemyCapturePokemonSyscall(struct UnkS32x3 *args);
+s32 SetSkyEnemyViewPositionSyscall(struct UnkS32x7 *args);

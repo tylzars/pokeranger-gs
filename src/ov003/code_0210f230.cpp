@@ -157,10 +157,10 @@ s32 CSkyEnvEffect::func_ov003_0210f5c8(Vec3 *a1) {
 
 void CSkyEnvEffect::CDrawPers::func_ov003_0210f5f0(s32 a1, s32 a2, s32 a3, s32 a4, CActorDLCell *a5, s32 a6) {
     mUnk_04 = a4;
-    mUnk_10 = a1;
-    mUnk_14 = a2;
-    mUnk_1c = a3;
-    mUnk_18 = a5;
+    mX = a1;
+    mY = a2;
+    mScale = a3;
+    mCell = a5;
 }
 
 s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, Vec2 *a2) {
@@ -169,10 +169,10 @@ s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, Vec2 *a2) {
     s32 v3;
 
     G3_RestoreMtx(0);
-    v1 = mUnk_18->mOamCount;
-    v2 = mUnk_14;
-    G3_Translate(mUnk_10, v2, a1 + v1);
-    v3 = mUnk_1c;
+    v1 = mCell->mOamCount;
+    v2 = mY;
+    G3_Translate(mX, v2, a1 + v1);
+    v3 = mScale;
     G3_Scale(v3, v3, 0x1000);
     return v1;
 }
@@ -180,6 +180,6 @@ s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, Vec2 *a2) {
 void CSkyEnvEffect::CDrawPers::func_v3(IDrawableListener *a1) {
     CActor::CDrawImp *v1;
 
-    v1 = &mUnk_0c->mDrawImp;
+    v1 = &mActor->mDrawImp;
     v1->func_v3(a1);
 }

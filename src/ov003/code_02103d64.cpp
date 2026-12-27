@@ -93,8 +93,8 @@ s32 func_ov003_02103ed0(UnkS32x7 *a0, s32 a1) {
     if (!v1) {
         return 0;
     }
-    return (s16) (FX_Atan2Idx(-(v1->mUnk_1dc.x - gSkyCameras[0].mPosition.x),
-                              -(v1->mUnk_1dc.z - gSkyCameras[0].mPosition.z)) -
+    return (s16) (FX_Atan2Idx(-(v1->mWorldPosition.x - gSkyCameras[0].mPosition.x),
+                              -(v1->mWorldPosition.z - gSkyCameras[0].mPosition.z)) -
                   gSkyCameras[0].mAngles.y) *
                0x168 >>
            0x10;
@@ -109,7 +109,8 @@ s32 func_ov003_02103f30(UnkS32x7 *a0, s32 a1) {
         return 0;
     }
     v2 = gSkyCameras[0].mTarget;
-    return (s16) (FX_Atan2Idx(-(v1->mUnk_1dc.x - v2->x), -(v1->mUnk_1dc.z - v2->z)) - gSkyCameras[0].mAngles.y) *
+    return (s16) (FX_Atan2Idx(-(v1->mWorldPosition.x - v2->x), -(v1->mWorldPosition.z - v2->z)) -
+                  gSkyCameras[0].mAngles.y) *
                0x168 >>
            0x10;
 }
@@ -118,7 +119,7 @@ s32 func_ov003_02103f94(s32 *a0) {
     CSkyEnemyObject *v1;
 
     v1 = FindSkyEnemyObject(*a0);
-    return v1 ? v1->mUnk_1e8 & 0x400000 : 0;
+    return v1 ? v1->mFlags & 0x400000 : 0;
 }
 
 s32 func_ov003_02103fb4(s32 *a0) {
@@ -138,7 +139,7 @@ s32 func_ov003_02103fd4(UnkS32x7 *a0, s32 a1) {
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08;
-    if (FindSkyEnemyObject(a0->mUnk_00) && func_ov003_021034c8(a0, a1) < v2) {
+    if (FindSkyEnemyObject(a0->mUnk_00) && GetSkyEnemyDistanceSyscall(a0, a1) < v2) {
         v3 = func_ov003_02103f30(a0, a1);
         if (v3 < 0) {
             v3 = -v3;
@@ -157,7 +158,7 @@ s32 func_ov003_0210402c(UnkS32x7 *a0, s32 a1) {
 
     v1 = a0->mUnk_04;
     v2 = a0->mUnk_08;
-    if (FindSkyEnemyObject(a0->mUnk_00) && func_ov003_021034c8(a0, a1) < v2) {
+    if (FindSkyEnemyObject(a0->mUnk_00) && GetSkyEnemyDistanceSyscall(a0, a1) < v2) {
         v3 = func_ov003_02103ed0(a0, a1);
         if (v3 < 0) {
             v3 = -v3;
@@ -174,10 +175,10 @@ s32 func_ov003_02104084(UnkS32x7 *a0) {
     CSkyEnemyObject *v2;
 
     v1 = a0->mUnk_00;
-    func_ov003_02103758(a0);
+    SetSkyEnemyMapPositionSyscall(a0);
     v2 = FindSkyEnemyObject(v1);
     if (v2) {
-        struct Vec3 b0 = v2->mUnk_1dc;
+        struct Vec3 b0 = v2->mWorldPosition;
 
         v2->mUnk_740.x = b0.x;
         v2->mUnk_740.y = b0.y;
@@ -201,7 +202,7 @@ s32 func_ov003_021040f8(s32 *a0) {
 
     v1 = FindSkyEnemyObject(*a0);
     if (v1) {
-        return (v1->mUnk_1e8 & 0x10000000) != 0;
+        return (v1->mFlags & 0x10000000) != 0;
     }
     return 0;
 }
@@ -211,7 +212,7 @@ s32 func_ov003_02104128(s32 *a0) {
 
     v1 = FindSkyEnemyObject(*a0);
     if (v1) {
-        v1->mUnk_1e8 = v1->mUnk_1e8 | 0x2000;
+        v1->mFlags = v1->mFlags | 0x2000;
     }
     return 0;
 }
@@ -343,8 +344,8 @@ s32 func_ov003_021044a0(Vec2 *a0) {
     v1 = gCurrentSkyContext;
     v2 = &v1->mPlayer;
     v2->SetPositionXY(a0->mX << 0xc, a0->mY << 0xc);
-    v1->mPlayer.mUnk_214 = 0x1000;
-    v1->mPlayer.mUnk_22c = 0xa646e;
+    v1->mPlayer.mScale = 0x1000;
+    v1->mPlayer.mViewDepth = 0xa646e;
     return 0;
 }
 
@@ -395,7 +396,7 @@ s32 func_ov003_021045a0(UnkS32x3 *a0) {
     sp0.x = a0->mUnk_00 << 0xc;
     sp0.y = a0->mUnk_04 << 0xc;
     v2 = gCurrentSkyContext;
-    sp0.z = v2->mPlayer.mUnk_22c;
+    sp0.z = v2->mPlayer.mViewDepth;
     v2->mPlayer.func_ov003_0210d198((UnkS32x3 *) &sp0, v1);
     return 0;
 }
@@ -530,7 +531,7 @@ s32 func_ov003_021048c8(s32 *args) {
 }
 
 s32 func_ov003_0210490c(void) {
-    return gCurrentSkyContext->mPlayer.mUnk_20c * 0x168 >> 0x10;
+    return gCurrentSkyContext->mPlayer.mAngle * 0x168 >> 0x10;
 }
 
 s32 func_ov003_0210492c(s32 *args) {
@@ -568,7 +569,7 @@ s32 func_ov003_02104994(void) {
     CSkyContext *v1;
 
     v1 = gCurrentSkyContext;
-    v1->mPlayer.mUnk_1e8 = v1->mPlayer.mUnk_1e8 | 0x80;
+    v1->mPlayer.mFlags = v1->mPlayer.mFlags | SKY_ACTOR_HAS_SHADOW;
     return 0;
 }
 
@@ -576,7 +577,7 @@ s32 func_ov003_021049b4(void) {
     CSkyContext *v1;
 
     v1 = gCurrentSkyContext;
-    v1->mPlayer.mUnk_1e8 = v1->mPlayer.mUnk_1e8 & ~0x80;
+    v1->mPlayer.mFlags = v1->mPlayer.mFlags & ~SKY_ACTOR_HAS_SHADOW;
     return 0;
 }
 
@@ -594,6 +595,6 @@ s32 func_ov003_02104a24(void) {
     CSkyContext *v1;
 
     v1 = gCurrentSkyContext;
-    v1->mPlayer.mUnk_1e8 = v1->mPlayer.mUnk_1e8 | 0x400000;
+    v1->mPlayer.mFlags = v1->mPlayer.mFlags | 0x400000;
     return 0;
 }

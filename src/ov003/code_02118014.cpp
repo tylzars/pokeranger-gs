@@ -123,7 +123,7 @@ void CSkyGamePlayerControl::func_ov003_02118014(CSkyPlayer *a1, SkyCamera *a2) {
     mUnk_2c = 0;
     mUnk_24 = 0;
     v1 = mUnk_04;
-    v1->mUnk_1e8 |= 2;
+    v1->mFlags |= 2;
     mUnk_04->mUnk_258 = 0;
     mUnk_30 = 0;
     mUnk_34 = 0x3999;
@@ -135,7 +135,7 @@ void CSkyGamePlayerControl::func_v0(CSkyContext *a1) {
 
     v1 = 0;
     if (a1->mPlayer.mUnk_258 == 0xc) {
-        if ((mUnk_04->mUnk_1e8 & 0x4000000) == 0) {
+        if ((mUnk_04->mFlags & 0x4000000) == 0) {
             v1 = func_ov003_021184d4();
             if (v1 == 0) {
                 v1 = func_ov003_02118410();

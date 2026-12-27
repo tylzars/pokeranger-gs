@@ -92,10 +92,10 @@ s32 CSkyShotObjectManage::func_ov003_02111d68() {
         v4->mUsesFixedSortKey = 1;
         v4->mFixedSortKey = 0xb80;
         v4->mDrawImp.mPolygonId = 2;
-        v4->mUnk_1e8 = v4->mUnk_1e8 | 2;
+        v4->mFlags = v4->mFlags | 2;
         v4->Disable();
         v4->mUnk_08 = v3 | 0x20000000;
-        v4->mUnk_1d8 = &gSkyCameras[2];
+        v4->mCamera = &gSkyCameras[2];
         v5 = mCapacity;
         v3++;
     } while (v3 < v5);
@@ -120,7 +120,7 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e08() {
 }
 
 static inline void set1dc_(CSkyShotObject *o, Vec3 v) {
-    o->mUnk_1dc = v;
+    o->mWorldPosition = v;
 }
 static inline void set264_(CSkyShotObject *o, Vec3 v) {
     o->mUnk_264 = v;
@@ -155,19 +155,19 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Vec2 a1, Vec2 a2, s32 
             v5 = (CSkyShotObject *) mActors[v4];
             if (v5 && !v5->mEnabled) {
                 v6 = &mUnk_18[a4];
-                v5->func_ov003_0210a90c(&gCurrentSkyContext->mActorDataManage, v6->mUnk_08, -1, 5);
+                v5->RequestData(&gCurrentSkyContext->mActorDataManage, v6->mUnk_08, -1, 5);
                 v5->SetAnim(1, 0);
                 v5->func_ov003_021125a0();
-                v5->mUnk_1e8 = v5->mUnk_1e8 | 0x80;
-                v5->mUnk_1f4 = v6->mUnk_10;
+                v5->mFlags = v5->mFlags | SKY_ACTOR_HAS_SHADOW;
+                v5->mHitRadius = v6->mUnk_10;
                 v5->mUnk_258 = v6->mUnk_14;
                 v5->mUnk_274 = v6->mUnk_18;
                 v5->mUnk_25c = v6->mUnk_1c;
                 v5->SetPosition(&a1);
-                v5->mUnk_1d4 = 2;
+                v5->mState = 2;
                 v5->Enable();
                 gSkyCameras[2].ScreenToWorld(&a1, a3, &sp4c);
-                v5->mUnk_22c = a3;
+                v5->mViewDepth = a3;
                 s32 v8 = 0x60000 - a2.mY;
                 s32 v9 = a2.mX - 0x80000;
                 set1dc_(v5, sp4c);
@@ -232,26 +232,26 @@ void CSkyShotObjectManage::func_ov003_02112160(s32 a1, struct Vec2 a2, struct Ve
         return;
     }
     v1->func_ov003_021125a0();
-    v1->mUnk_1d4 = 6;
+    v1->mState = 6;
     v1->SetPosition(&a3);
     v1->mUnk_294 = a7 + 0x3c;
     v1->mUnk_298 = a4 + a7;
     v1->mUnk_25c = a5;
-    v1->mUnk_1e8 = v1->mUnk_1e8 | 0x200 | 0xa0000000;
+    v1->mFlags = v1->mFlags | SKY_ACTOR_SKIPS_DATA_LOOKUP | 0xa0000000;
     v1->Enable();
     EnvEffectParams sp0;
     switch (a1) {
         case 0:
             sp0.mEffectId = 0x24;
-            v1->mUnk_1f4 = 0x60000;
+            v1->mHitRadius = 0x60000;
             break;
         case 1:
             sp0.mEffectId = 0x25;
-            v1->mUnk_1f4 = 0x68000;
+            v1->mHitRadius = 0x68000;
             break;
         case 2:
             sp0.mEffectId = 0x26;
-            v1->mUnk_1f4 = 0x70000;
+            v1->mHitRadius = 0x70000;
             break;
     }
     sp0.mPosition = *(struct EnvEffectPoint *) &a2;

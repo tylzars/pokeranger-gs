@@ -140,7 +140,7 @@ public:
     /* 0e44 */ s32 mNextState;
 // Bits: 1 parts update, 2 own player not loaded yet, 4 gauge shown, 0x40 shake, 0x200 next normal state keeps the
     // sounds 8 / 0x10 the sky game control moves the camera pitch / yaw, 0x20 it also rolls in a turn, 0x80 player can
-// be hit
+    // be hit
     /* 0e48 */ s32 mFlags;
     /* 0e4c */ s32 mNextSceneId;
     /* 0e50 */ s32 mExitSceneId;
@@ -152,8 +152,8 @@ public:
     /* 1f70 */ struct Unkov003_02115698 mCaption;
     /* 1fd0 */ struct Unkov003_0210566c mScriptPlayer;
     /* 2228 */ struct Unkov003_0211617c *mAreaTriggers;
-// Bits, update / draw: 1 / 2 player, 0x10 / 0x20 enemies, 4 / 8 shots, 0x40 / 0x80 effects, 0x100 / 0x200 gauge,
-// 0x1000 / 0x2000 area message, 0x4000 / 0x8000 controls; update only: 0x10000 caption, 0x80000000 area triggers
+    // Bits, update / draw: 1 / 2 player, 0x10 / 0x20 enemies, 4 / 8 shots, 0x40 / 0x80 effects, 0x100 / 0x200 gauge,
+    // 0x1000 / 0x2000 area message, 0x4000 / 0x8000 controls; update only: 0x10000 caption, 0x80000000 area triggers
     /* 222c */ s32 mEnableFlags;
     /* 2230 */ u8 mUnusedString[0x20];
     /* 2250 */ s32 mMode;
