@@ -26,12 +26,12 @@ void CTextureBase::func_0200bb78(NNSG2dCharacterData *a1, s32 a2) {
 
     if (a1) {
         mUnk_04 = a1->mPixelFmt;
-        mUnk_10 = (int) (a1->mRawData);
+        mUnk_10 = a1->mRawData;
         v1 = (u8 *) (a1->mSzByte);
     } else {
         v1 = 0;
         mUnk_04 = (int) v1;
-        mUnk_10 = (int) v1;
+        mUnk_10 = v1;
     }
     mUnk_14 = (int) v1;
     mUnk_08 = 1;
@@ -110,12 +110,12 @@ void CTexture::func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4) {
         a0->mUnk_1c = 1;
     }
     if (a3 != 0) {
-        DC_StoreRange((const void *) a0->mUnk_10, a0->mUnk_14);
+        DC_StoreRange(a0->mUnk_10, a0->mUnk_14);
         if (a2 != 0) {
-            NNS_GfdRegisterNewVramTransferTask(0, (u16) a3 << 3, (void *) a0->mUnk_10, a0->mUnk_14);
+            NNS_GfdRegisterNewVramTransferTask(0, (u16) a3 << 3, a0->mUnk_10, a0->mUnk_14);
         } else {
             GX_BeginLoadTex();
-            GX_LoadTex((const void *) a0->mUnk_10, (u16) a3 << 3, a0->mUnk_14);
+            GX_LoadTex(a0->mUnk_10, (u16) a3 << 3, a0->mUnk_14);
             GX_EndLoadTex();
         }
     } else {
@@ -143,12 +143,12 @@ void CTexture1D::func_v2(struct Unk0200c6a8 *a1, s32 a2, s32 a3, s32 a4) {
         a0->mUnk_1c = 1;
     }
     if (v1 != 0) {
-        DC_StoreRange((const void *) a0->mUnk_10, a0->mUnk_14);
+        DC_StoreRange(a0->mUnk_10, a0->mUnk_14);
         if (a2 != 0) {
-            NNS_GfdRegisterNewVramTransferTask(0, (u16) v1 << 3, (void *) a0->mUnk_10, a0->mUnk_14);
+            NNS_GfdRegisterNewVramTransferTask(0, (u16) v1 << 3, a0->mUnk_10, a0->mUnk_14);
         } else {
             GX_BeginLoadTex();
-            GX_LoadTex((const void *) a0->mUnk_10, (u16) v1 << 3, a0->mUnk_14);
+            GX_LoadTex(a0->mUnk_10, (u16) v1 << 3, a0->mUnk_14);
             GX_EndLoadTex();
         }
     }

@@ -38,11 +38,11 @@ public:
     /* 32e4 */ s32 mUnk_32e4;
     /* 32e8 */ PrototypePatternSet mUnk_32e8;
     /* 3330 */ InputPattern mUnk_3330;
-    /* 3370 */ s32 mUnk_3370;
+    /* 3370 */ void *mUnk_3370;
     /* 3374 */ void *mUnk_3374;
-    /* 3378 */ s32 mUnk_3378;
+    /* 3378 */ void *mUnk_3378;
     /* 337c */ OSThread mUnk_337c;
-    /* 343c */ s32 mUnk_343c;
+    /* 343c */ u8 *mUnk_343c;
     /* 3440 */ OSMessageQueue mUnk_3440;
     /* 3460 */ OSMessage mUnk_3460[2];
     /* 3468 */ s32 mUnk_3468;

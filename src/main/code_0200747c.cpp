@@ -111,7 +111,7 @@ void func_020076f8(struct Unk0200747c *a0) {
     a0->mUnk_00++;
     a0->mUnk_00++;
     a0->mUnk_04 = a0->mUnk_00;
-    a0->mUnk_00 = (u8 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4);
+    a0->mUnk_00 = (u8 *) func_0205c3a4_inline7()->mUnk_04;
     a0->mUnk_08 = 1;
 }
 

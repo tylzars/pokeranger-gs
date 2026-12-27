@@ -116,7 +116,7 @@ void CCommuScene::LoadResource() {
     data_020b99f8->func_v19();
     data_020b874c.mUnk_0a = 1;
     data_020b874c.mUnk_126b = 0;
-    func_0204463c((s32) data_020b99f8, (s8 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4));
+    func_0204463c((s32) data_020b99f8, (s8 *) func_0205c3a4_inline7()->mUnk_04);
     v4 = func_02001154();
     func_0200113c(1);
     data_020bcf0c.func_0204b820(0x24e6);
@@ -330,7 +330,7 @@ void CCommuScene::func_020459d8() {
     data_020b99f8->func_v19();
     data_020b874c.mUnk_0a = 1;
     data_020b874c.mUnk_126b = 0;
-    func_0204463c((s32) data_020b99f8, (s8 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4));
+    func_0204463c((s32) data_020b99f8, (s8 *) func_0205c3a4_inline7()->mUnk_04);
 }
 
 s32 CCommuScene::func_02045a3c(s32 a1) {

@@ -96,7 +96,7 @@ CTexture *Unk020ab014::func_0200bff4(NNSG2dCharacterData *a1, s32 a2, s32 a3) {
     void *p;
 
     v1 = 0;
-    if (a1 != 0 && (p = (void *) func_0200c1f8((s32) a1, a2, a3))) {
+    if (a1 != 0 && (p = func_0200c1f8((s32) a1, a2, a3))) {
         v2 = new (p) CTexture;
         v1 = v2;
         func_0200bbbc(v2, a1, a2);
@@ -113,7 +113,7 @@ CTexture1D *Unk020ab014::func_0200c0a4(NNSG2dCharacterData *a1, s32 a2, s32 a3) 
     void *p;
 
     v1 = 0;
-    if (a1 != 0 && (p = (void *) func_0200c1f8((s32) a1, a2, a3))) {
+    if (a1 != 0 && (p = func_0200c1f8((s32) a1, a2, a3))) {
         v2 = new (p) CTexture1D;
         v1 = v2;
         func_0200bd90(v2, a1, a2);
@@ -130,7 +130,7 @@ s32 Unk020ab014::func_0200c14c(s32 a1, s32 a2, s32 a3) {
     void *p;
 
     v1 = 0;
-    if (a1 != 0 && (p = (void *) func_0200c1f8(a1, a2, a3)) != 0) {
+    if (a1 != 0 && (p = func_0200c1f8(a1, a2, a3)) != 0) {
         v2 = new (p) CTextureVramBlock;
         v1 = (s32) v2;
         v2->func_0200be4c(a1, a2);
@@ -141,7 +141,7 @@ s32 Unk020ab014::func_0200c14c(s32 a1, s32 a2, s32 a3) {
     return v1;
 }
 
-static inline s32 func_0200c1f8_inline(struct Unk0200c638 *b) {
+static inline void *func_0200c1f8_inline(struct Unk0200c638 *b) {
     for (s32 i = 0; i < 2; i++) {
         u32 free = ~b->mUnk_a08[i];
         if (free != 0) {
@@ -150,7 +150,7 @@ static inline s32 func_0200c1f8_inline(struct Unk0200c638 *b) {
             while (free != 0) {
                 if ((free & 1) != 0) {
                     b->mUnk_a08[i] |= bit;
-                    return (s32) p;
+                    return p;
                 }
                 free >>= 1;
                 bit <<= 1;
@@ -171,8 +171,8 @@ static inline struct Unk0200c638 *func_0200c1f8_inline2(struct Unk020ab014 *a0) 
     }
     return n;
 }
-s32 Unk020ab014::func_0200c1f8(s32 a1, s32 a2, s32 a3) {
-    s32 r = 0;
+void *Unk020ab014::func_0200c1f8(s32 a1, s32 a2, s32 a3) {
+    void *r = 0;
     for (struct Unk0200c638 *b = mUnk_00; b != 0; b = b->mUnk_a00) {
         r = func_0200c1f8_inline(b);
         if (r != 0) {

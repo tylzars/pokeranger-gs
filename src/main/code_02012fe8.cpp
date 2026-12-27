@@ -267,18 +267,18 @@ s32 Unk020136c4::func_020136c4(CTextureBase *a1, struct Unk0200beb4 *a2) {
     s32 v1;
     s32 v5;
     s32 v6;
-    u32 v4;
+    u8 *v4;
     u32 v2;
 
     v1 = 0;
     v2 = 0;
     v3 = mUnk_08;
-    v4 = a1->mUnk_10;
+    v4 = (u8 *) a1->mUnk_10;
     for (; v2 < mUnk_04; v2++) {
         v5 = *v3;
         v3++;
         v6 = (v5 >> 0xc) + 5;
-        a2->func_0200beb4((void *) (v4 + ((u32) (v5 << 0x14) >> 0xf)), 1 << v6, v1);
+        a2->func_0200beb4(v4 + ((u32) (v5 << 0x14) >> 0xf), 1 << v6, v1);
         v1 += 1 << v6;
     }
     return 1;

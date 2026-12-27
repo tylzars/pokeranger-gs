@@ -81,7 +81,7 @@ struct Unk020ab014 {
     void func_0200bfb4();
     class CTexture *func_0200bff4(NNSG2dCharacterData *a1, s32 a2, s32 a3);
     class CTexture1D *func_0200c0a4(NNSG2dCharacterData *a1, s32 a2, s32 a3);
-    s32 func_0200c1f8(s32 a1, s32 a2, s32 a3);
+    void *func_0200c1f8(s32 a1, s32 a2, s32 a3);
     /* 0 */ struct Unk0200c638 *mUnk_00;
     /* 4 */ struct Unk0200c638 *mUnk_04;
     /* 8 */ u32 mUnk_08;

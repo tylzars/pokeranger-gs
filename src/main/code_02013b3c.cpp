@@ -498,9 +498,8 @@ void CLargeBmpMapBase::func_02014748() {
 
     mUnk_3c = 0;
     mUnk_24.func_02002150();
-    v1 = (s32) mUnk_10f8;
-    if (v1 != 0) {
-        func_02001124((void *) v1);
+    if (mUnk_10f8 != 0) {
+        func_02001124(mUnk_10f8);
         mUnk_10f8 = 0;
     }
     data_020aa2d4->func_02002330(2);
@@ -516,14 +515,12 @@ void CLargeBmpMapBase::func_02014748() {
     }
     mUnk_1158 = -1;
     mUnk_115c = -1;
-    v4 = (s32) mUnk_116c;
-    if (v4 != 0) {
-        func_02001124((void *) v4);
+    if (mUnk_116c != 0) {
+        func_02001124(mUnk_116c);
         mUnk_116c = 0;
     }
-    v5 = (s32) mUnk_1170;
-    if (v5 != 0) {
-        func_02001124((void *) v5);
+    if (mUnk_1170 != 0) {
+        func_02001124(mUnk_1170);
         mUnk_1170 = 0;
     }
     if (mUnk_40 != 0) {

@@ -494,7 +494,7 @@ s32 Unk02007b08::func_02008368() {
     mUnk_74++;
     mUnk_74++;
     mUnk_78 = mUnk_74;
-    mUnk_74 = (u8 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4);
+    mUnk_74 = (u8 *) func_0205c3a4_inline7()->mUnk_04;
     mUnk_7c = 1;
     return 0;
 }

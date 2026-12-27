@@ -262,13 +262,13 @@ void CFieldCaptureLine::func_0203f0f0(s32 a1, s32 a2) {
         return;
     }
     if (a2 == 0) {
-        v2 = *(u8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 * 0x4) + 0x5d0c + a1) != 0;
+        v2 = func_0205c3a4_inline7()->mUnk_5d0c.mUnk_00[a1] != 0;
         if (v2 == 1) {
             return;
         }
     }
     v3 = 0;
-    *(u8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 * 0x4) + 0x5d0c + a1) = v1 - 1;
+    func_0205c3a4_inline7()->mUnk_5d0c.mUnk_00[a1] = v1 - 1;
     if (v3 >= mUnk_c08) {
         return;
     }

@@ -119,9 +119,8 @@ void CEnvEffectBase::func_v9() {
     s32 v2;
     s32 v3;
 
-    v1 = (s32) mUnk_1c;
-    if (v1 != 0) {
-        func_02001124((void *) v1);
+    if (mUnk_1c != 0) {
+        func_02001124(mUnk_1c);
         mUnk_1c = 0;
     }
     v2 = 0;
@@ -129,9 +128,8 @@ void CEnvEffectBase::func_v9() {
     mUnk_50 = v2;
     mUnk_10 = v2;
     do {
-        v3 = (s32) mUnk_28[v2];
-        if (v3 != 0) {
-            func_02001124((void *) v3);
+        if (mUnk_28[v2] != 0) {
+            func_02001124(mUnk_28[v2]);
             mUnk_28[v2] = 0;
         }
         mUnk_3c[v2] = 0;
