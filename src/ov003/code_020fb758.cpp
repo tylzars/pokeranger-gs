@@ -47,11 +47,6 @@
 
 CCaptureAddBrowserState data_ov003_02122680;
 
-struct Unkov003_020fb6d0Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 static inline s32 GetObjCharVramMode(void) {
     return (s32) (reg_GX_DISPCNT & 0x300010);
 }
@@ -222,7 +217,7 @@ s32 CCaptureAddBrowserState::func_v2() {
 }
 
 void CCaptureAddBrowserState::func_v3() {
-    struct Unkov003_020fb6d0Z sp0;
+    Unk020031ac sp0;
     struct OamBuffer *pD = gScreenOamBuffers;
 
     if (mUnk_04 < 3) {

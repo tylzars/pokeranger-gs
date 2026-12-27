@@ -316,6 +316,3 @@ void CTutorialObject::func_02064434(s32 a1, s32 a2) {
     SetAnimation(mUnk_2a8, 0x1000, 0);
 }
 
-struct Unk02063a30 : public Unk02057ec8D {
-    /* 1d4 */ struct Unk02057ec8D mUnk_1d4;
-};

@@ -384,6 +384,3 @@ void CTutorialManage::func_02063a0c() {
     v1->mUnk_260 = v1->mUnk_260 & -0x80000001;
 }
 
-struct Unk02063a30 : public Unk02057ec8D {
-    /* 1d4 */ struct Unk02057ec8D mUnk_1d4;
-};

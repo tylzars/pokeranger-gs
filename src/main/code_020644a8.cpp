@@ -46,10 +46,6 @@
 #include "main/code_020096fc.h"
 #include "ov003/code_021018e4.h"
 
-struct Unk02063a30 : public Unk02057ec8D {
-    /* 1d4 */ struct Unk02057ec8D mUnk_1d4;
-};
-
 CTouchEmulation::CTouchEmulation() {}
 
 void CTouchEmulation::func_v2(s32 a1) {

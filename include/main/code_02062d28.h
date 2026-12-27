@@ -430,3 +430,7 @@ s32 func_02064610(void);
 s32 func_02064628(void);
 s32 func_02064684(struct UnkS32x3 *a0);
 s32 func_02064640(struct Unk020031ac *a0);
+
+struct Unk02063a30 : public Unk02057ec8D {
+    /* 1d4 */ struct Unk02057ec8D mUnk_1d4;
+};
