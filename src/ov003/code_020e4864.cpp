@@ -339,8 +339,8 @@ void Unkov003_020e45d8::func_ov003_020e4cf4(s32 a1) {
     mUnk_1a = 0x154;
 }
 
-s32 Unkov003_020e45d8::func_ov003_020e4d48(s32 a1) {
-    return mUnk_20->func_ov003_020e8eb8((Unk020031ac *) a1);
+s32 Unkov003_020e45d8::func_ov003_020e4d48(Unk020031ac *a1) {
+    return mUnk_20->func_ov003_020e8eb8(a1);
 }
 
 s32 Unkov003_020e45d8::func_ov003_020e4d58() {

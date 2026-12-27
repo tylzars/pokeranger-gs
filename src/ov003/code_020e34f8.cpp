@@ -20,7 +20,7 @@ s32 CCapturePlayer::func_ov003_020e34f8() {
     s32 v4;
     Unkov003_020d11d4C *v5;
     s32 v6;
-    s32 v7;
+    struct Unkov003_020eb7c4 *v7;
     s32 v8;
 
     v1 = data_ov003_0211e234;
@@ -51,8 +51,8 @@ s32 CCapturePlayer::func_ov003_020e34f8() {
     v5->mUnk_02 = v6;
     v5->mUnk_02 = (v6 & 0xff) | (mUnk_1c << 3);
     v5->mUnk_01 = v5->mUnk_01 & ~0x20;
-    v7 = (s32) mUnk_33ac;
-    if (v7 != 0 && ((Unkov003_020eb7c4 *) v7)->func_ov003_020ec94c() == 2) {
+    v7 = mUnk_33ac;
+    if (v7 != 0 && v7->func_ov003_020ec94c() == 2) {
         v5->mUnk_01 = v5->mUnk_01 | 0x20;
     }
     v8 = mUnk_1a;

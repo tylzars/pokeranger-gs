@@ -92,7 +92,7 @@ struct Unkov003_0211e228 {
 };
 
 struct Unkov003_020e45d8 {
-    s32 func_ov003_020e4d48(s32 a1);
+    s32 func_ov003_020e4d48(struct Unk020031ac *a1);
     Unkov003_020e45d8();
     ~Unkov003_020e45d8();
     s32 func_ov003_020e4d58();

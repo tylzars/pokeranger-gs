@@ -2960,7 +2960,7 @@ s32 CCapturePlayer::func_ov003_020e25d4() {
         v5 = v4->mUnk_1ea != 0;
         if (v5 != 0) {
             v6 = v4;
-            if (mUnk_44c0->func_ov003_020e4d48((s32) v6->func_v11()) != 0) {
+            if (mUnk_44c0->func_ov003_020e4d48(v6->func_v11()) != 0) {
                 v2 = (v2 | (1 << (v4->mUnk_08 & 0xff))) & 0xff;
                 v1 = (v1 + 1) & 0xff;
             }
@@ -3103,7 +3103,7 @@ s32 CCapturePlayer::func_ov003_020e29a8(s32 a1, s32 a2) {
         if (a1 < 1) {
             a1 = 1;
         }
-    } else if ((*((u8 *) this + 0x1a) & 2) != 0) {
+    } else if ((mUnk_1a & 2) != 0) {
         s32 v1 = a1 * 0x19 / 0xa;
         s32 v2 = v1 % 0xa;
         if (v2 > 0) {
