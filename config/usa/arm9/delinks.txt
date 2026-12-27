@@ -39,6 +39,7 @@ src/main/cp15_init.s:
 
 // provisional: file name and boundaries
 src/main/code_02000b98.cpp:
+    complete
     .text       start:0x02000b98 end:0x02000d58
     .init       start:0x020959ec end:0x02095a10
     .ctor       start:0x020a1b6c end:0x020a1b70
@@ -2806,6 +2807,7 @@ libs/NitroSDK/card/src/code_02083aa8.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_02083c0c.c:
+    complete
     .text       start:0x02083c0c end:0x02084300
     .data       start:0x020a9b50 end:0x020a9b54
     .bss        start:0x020c8cc0 end:0x020c8f00
