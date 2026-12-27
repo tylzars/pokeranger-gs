@@ -66,22 +66,18 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
     v8 = data_ov003_0211e234;
     spc.func_02012f04(data_ov003_0211e22c);
     v9 = CCapturePokemonManage::func_02012f54(&spc);
-    switch ((s32) v9) {
-        case 0:
-            break;
-        default:
-            do {
-                v10 = v9->mUnk_08 & 0xff;
-                if ((args[2] & (1 << v10)) != 0) {
-                    v11 = func_ov003_020e2afc(v9, v3, v2);
-                    if (args[1] != 0) {
-                        v11 = (s16) v11 * 0x1334 << 4 >> 0x10;
-                    }
-                    v8->func_v4(v10, 1, v11, 0, p->mUnk_92 & 0xff, p->mUnk_170.mUnk_48);
+    if (v9 != 0) {
+        do {
+            v10 = v9->mUnk_08 & 0xff;
+            if ((args[2] & (1 << v10)) != 0) {
+                v11 = func_ov003_020e2afc(v9, v3, v2);
+                if (args[1] != 0) {
+                    v11 = (s16) v11 * 0x1334 << 4 >> 0x10;
                 }
-                v9 = CCapturePokemonManage::func_02012f54(&spc);
-            } while (v9 != 0);
-            break;
+                v8->func_v4(v10, 1, v11, 0, p->mUnk_92 & 0xff, p->mUnk_170.mUnk_48);
+            }
+            v9 = CCapturePokemonManage::func_02012f54(&spc);
+        } while (v9 != 0);
     }
     return 1;
 }
