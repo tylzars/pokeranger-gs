@@ -65,7 +65,7 @@
 #include "main/code_02028e3c.h"
 #include "main/code_02022000.h"
 #include "main/code_020422a4.h"
-#include "ov002/code_020f489c.h"
+#include "ov002/code_020ed988.h"
 #include "ov002/code_0210bb3c_ov002.h"
 #include "ov002/code_0210e584.h"
 #include "main/code_0204d88c.h"

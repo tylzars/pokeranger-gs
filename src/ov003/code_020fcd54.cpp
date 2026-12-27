@@ -29,7 +29,7 @@
 #include "ov003/code_020f8eac.h"
 #include "ov003/code_020fc174.h"
 #include "registers.h"
-#include "ov002/code_020f489c.h"
+#include "ov002/code_020ed988.h"
 #include "ov003/code_020e2908.h"
 #include "ov003/code_020f37b8.h"
 #include "ov003/code_020e4864.h"

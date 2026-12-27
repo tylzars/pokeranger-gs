@@ -29,6 +29,7 @@ public:
     virtual s32 SetState(s32 a1, s32 a2);
     virtual s32 OpenByMatchingFieldMove(s32 a1);
     void StartTreasureEffect(s32 a1);
+    void UpdateContents();
     void UpdateState(class CFieldContext *a1);
 
     /* 924 */ BOOL mHasNothingToTake;

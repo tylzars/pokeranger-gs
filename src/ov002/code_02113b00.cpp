@@ -62,7 +62,7 @@
 #include "main/code_02043bdc.h"
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020da1d0.h"
-#include "ov002/code_020f489c.h"
+#include "ov002/code_020ed988.h"
 #include "ov002/code_0210f3c8.h"
 #include "ov002/code_02114a78.h"
 #include "main/code_02028e3c.h"

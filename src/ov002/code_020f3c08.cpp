@@ -25,7 +25,6 @@
 #include "main/code_02023108.h"
 #include "code_02070df0.h"
 #include "ov002/code_020ee594.h"
-#include "ov002/code_020f489c.h"
 #include "main/code_020422a4.h"
 #include "main/code_02044308.h"
 #include "main/code_02012314.h"
@@ -103,7 +102,7 @@ struct SpoutPoint {
     ~SpoutPoint() {}
 };
 
-static inline BOOL CheckPlayerHit_inline(const s32 *r, const SpoutPoint &p) {
+static inline BOOL IsInsideSpoutArea_inline(const s32 *r, const SpoutPoint &p) {
     if (p.x >= r[0] && p.x < r[0] + r[2] && p.y >= r[1] && p.y < r[1] + r[3]) {
         return TRUE;
     }
@@ -135,7 +134,7 @@ BOOL CFieldTargetObjectSpout::CheckPlayerHit(CFieldContext *context) {
     SpoutPoint rotated;
     rotated.x = origin->mX + (FX_Mul(mRotationXX, diffX) + FX_Mul(mRotationYX, diffY));
     rotated.y = origin->mY + (FX_Mul(mRotationXY, diffX) + FX_Mul(mRotationYY, diffY));
-    BOOL isInside = CheckPlayerHit_inline(&mAreaShape.mUnk_08.mUnk_00, rotated);
+    BOOL isInside = IsInsideSpoutArea_inline(&mAreaShape.mUnk_08.mUnk_00, rotated);
     if (isInside != FALSE) {
         ownPosition = GetPosition();
         hitPlayerPosition = player->GetPosition();

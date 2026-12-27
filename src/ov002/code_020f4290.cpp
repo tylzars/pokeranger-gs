@@ -25,7 +25,6 @@
 #include "main/code_02023108.h"
 #include "code_02070df0.h"
 #include "ov002/code_020ee594.h"
-#include "ov002/code_020f489c.h"
 #include "main/code_020422a4.h"
 #include "main/code_02044308.h"
 #include "main/code_02012314.h"
@@ -596,7 +595,7 @@ static inline u8 UpdateContents_inline2(s32 a1) {
     return v2[1];
 }
 
-void UnkStruct_020f51d0::UpdateContents() {
+void CFieldTargetObjectTreasureBox::UpdateContents() {
     u32 boxId;
     CCommuContext *context;
     u64 boxBit;

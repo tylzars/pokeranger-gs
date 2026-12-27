@@ -768,7 +768,7 @@ _ZN29CFieldTargetObjectTreasureBox11UpdateStateEP13CFieldContext kind:function(a
 _ZN29CFieldTargetObjectTreasureBox8SetStateEii kind:function(arm,size=0x268) addr:0x020f4a64
 _ZN29CFieldTargetObjectTreasureBox13GetCommuStateEv kind:function(arm,size=0x54) addr:0x020f4ccc
 _ZN29CFieldTargetObjectTreasureBox11CheckPickUpEv kind:function(arm,size=0x4b0) addr:0x020f4d20
-_ZN18UnkStruct_020f51d014UpdateContentsEv kind:function(arm,size=0x374) addr:0x020f51d0
+_ZN29CFieldTargetObjectTreasureBox14UpdateContentsEv kind:function(arm,size=0x374) addr:0x020f51d0
 _ZN6CActor23FindClearingCommuPlayerEv kind:function(arm,size=0x84) addr:0x020f5544
 _ZN29CFieldTargetObjectTreasureBox14OnTouchPressedEP13CFieldContextii kind:function(arm,size=0x8) addr:0x020f55c8
 _ZN29CFieldTargetObjectTreasureBoxD1Ev kind:function(arm,size=0x28) addr:0x020f55d0
@@ -2061,7 +2061,7 @@ data_ov002_0211fae8 kind:data(any) addr:0x0211fae8
 @7897 kind:data(any) addr:0x0211fb4c local
 @7987 kind:data(any) addr:0x0211fb68 local
 data_ov002_0211fb88 kind:data(any) addr:0x0211fb88
-@8491 kind:data(any) addr:0x0211fb94 local
+@8559 kind:data(any) addr:0x0211fb94 local
 data_ov002_0211fbc4 kind:data(byte[5]) addr:0x0211fbc4 local
 @7608 kind:data(any) addr:0x0211fbcc local
 @7724 kind:data(any) addr:0x0211fbfc local
@@ -2548,8 +2548,8 @@ _ZTV19CCommuPokemonManage kind:data(any) addr:0x02124f88
 _ZTI13CCommuContext kind:data(any) addr:0x02124fb8 weak
 _ZTS13CCommuContext kind:data(any) addr:0x02124fc4 weak
 _ZTV13CCommuContext kind:data(any) addr:0x02124fd4
-@10648 kind:data(byte[9]) addr:0x02125088 local
-@10649 kind:data(byte[5]) addr:0x02125094 local
+@10716 kind:data(byte[9]) addr:0x02125088 local
+@10717 kind:data(byte[5]) addr:0x02125094 local
 _ZTI18CCommuPlayerManage kind:data(any) addr:0x0212509c weak
 _ZTS18CCommuPlayerManage kind:data(byte[21]) addr:0x021250a8 weak
 _ZTV18CCommuPlayerManage kind:data(any) addr:0x021250c0

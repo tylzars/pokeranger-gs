@@ -45,7 +45,7 @@
 #include "ov002/code_020d4f3c.h"
 #include "ov003/code_021018e4.h"
 #include "ov002/code_0210dccc.h"
-#include "ov002/code_020f489c.h"
+#include "ov002/code_020f3c80_ov002.h"
 #include "ov002/code_020ebfe0.h"
 #include "main/code_02010000.h"
 #include "main/code_02013b3c.h"
@@ -421,7 +421,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
             for (; i < mTargetObjectManage->mActorCount; i++) {
                 CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
                 if (p->mKind == 26) {
-                    ((UnkStruct_020f51d0 *) p)->UpdateContents();
+                    ((CFieldTargetObjectTreasureBox *) p)->UpdateContents();
                 }
                 u16 k = p->mUnk_08;
                 b->SetActorState(k, (u8) p->GetCommuState());
@@ -431,7 +431,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
             for (; i < mTargetObjectManage->mActorCount; i++) {
                 CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
                 if (p->mKind == 26) {
-                    ((UnkStruct_020f51d0 *) p)->UpdateContents();
+                    ((CFieldTargetObjectTreasureBox *) p)->UpdateContents();
                 }
             }
         }
@@ -821,7 +821,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *a1) {
             p->mParamIndex = 0x10c;
             p->SetFacingAngle(0);
             p->SetPlacementData(26, 0, 0, 0, 0, 7);
-            ((UnkStruct_020f51d0 *) p)->mPokemonId = gCommuData.mAreaObjects[i].mUnk_04;
+            ((CFieldTargetObjectTreasureBox *) p)->mPokemonId = gCommuData.mAreaObjects[i].mUnk_04;
         }
     }
     func_ov002_0210dc4c(g);
