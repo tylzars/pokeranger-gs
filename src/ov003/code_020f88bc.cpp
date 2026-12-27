@@ -111,9 +111,9 @@ s32 CCaptureActor::func_v25(Unk020031ac *a1, Unkov003_020eb170D *a2, s32 a3) {
 }
 
 void CCaptureActor::func_ov003_020f8dd4(s32 a1, s32 a2) {
-    Unk020031ac *v1 = func_v11();
+    Unk020031ac *v1 = GetPosition();
     mUnk_1d4.mUnk_00 = v1->mUnk_00;
     mUnk_1d4.mUnk_04 = v1->mUnk_04;
     mUnk_1d4.mUnk_00 = mUnk_1d4.mUnk_00 + a1;
-    mUnk_1d4.mUnk_04 = mUnk_1d4.mUnk_04 + (a2 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08));
+    mUnk_1d4.mUnk_04 = mUnk_1d4.mUnk_04 + (a2 - (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08));
 }

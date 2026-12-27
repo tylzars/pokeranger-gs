@@ -94,7 +94,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             }
             v3 = mUnk_08;
             if (v3) {
-                v4 = v3->func_v11();
+                v4 = v3->GetPosition();
                 mUnk_10.mUnk_0c = v4->mUnk_00;
                 mUnk_10.mUnk_10 = v4->mUnk_04;
                 mUnk_10.mUnk_04 = v4->mUnk_00;
@@ -107,16 +107,16 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
                 mUnk_10.mUnk_70.mUnk_0c = 1;
                 v5 = mUnk_10.mUnk_28;
                 if (v5) {
-                    v5->func_v6();
+                    v5->Enable();
                     v6 = mUnk_10.mUnk_28;
-                    v6->func_v9(v4->mUnk_00, v4->mUnk_04);
+                    v6->SetPositionXY(v4->mUnk_00, v4->mUnk_04);
                 }
                 for (v7 = 0; v7 < 0x11; v7++) {
                     v8 = mUnk_10.mUnk_2c[v7];
                     if (v8) {
-                        v8->func_v6();
+                        v8->Enable();
                         v9 = mUnk_10.mUnk_2c[v7];
-                        v9->func_v9(v4->mUnk_00, v4->mUnk_04);
+                        v9->SetPositionXY(v4->mUnk_00, v4->mUnk_04);
                     }
                 }
             }
@@ -124,7 +124,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
         case 1:
             v10 = mUnk_08;
             if (v10) {
-                v11 = v10->func_v11();
+                v11 = v10->GetPosition();
                 mUnk_10.mUnk_04 = v11->mUnk_00;
                 mUnk_10.mUnk_08 = v11->mUnk_04;
             }
@@ -163,7 +163,7 @@ void CCommuFieldTargetClearState::func_v3() {
     if (v1 == 0) {
         return;
     }
-    mUnk_10.func_ov002_020d3c7c(v1->func_v11());
+    mUnk_10.func_ov002_020d3c7c(v1->GetPosition());
 }
 
 void CCommuFieldTargetClearState::func_v2(CFieldContext *a1, s32 a2) {
@@ -207,14 +207,14 @@ void CCommuFieldTargetClearState::func_ov002_021120a0() {
 
     v1 = mUnk_08;
     if (v1 != 0) {
-        v1->mUnk_148.func_02011558();
+        v1->mDrawImp.ClearOutline();
         mUnk_08->mUnk_1d8.func_0204f508();
     }
     v2 = mUnk_0c;
     if (v2 == 0) {
         return;
     }
-    v2->mUnk_148.func_02011558();
+    v2->mDrawImp.ClearOutline();
 }
 
 void CCommuFieldTargetClearState::func_ov002_021120e0() {
@@ -248,23 +248,23 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
                 v3->mUnk_860_0 = 1;
             }
             v5 = mUnk_08;
-            v6 = v5->func_v11();
+            v6 = v5->GetPosition();
             v7 = mUnk_0c;
-            v8 = v7->func_v11();
+            v8 = v7->GetPosition();
             s32 y1 = v8->mUnk_04;
             s32 x1 = v8->mUnk_00;
             s32 dy = y1 - v6->mUnk_04;
             s32 dx = x1 - v6->mUnk_00;
             v10 = FX_Atan2Idx(dy, dx);
             mUnk_08->func_v5(0x10, 0);
-            mUnk_08->func_02010968(v10);
+            mUnk_08->SetFacingAngle(v10);
             ((CCommuPlayer *) a1->func_v11(-1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
             mUnk_2cc = 2;
             break;
         case 2:
             ((CCommuPlayer *) a1->func_v11(v2 - 1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
             v11 = mUnk_0c;
-            if (v11->func_v37() != 0 || mUnk_0c->mUnk_04_0 == 0) {
+            if (v11->func_v37() != 0 || mUnk_0c->mEnabled == 0) {
                 mUnk_2cc = 5;
                 v12 = mUnk_08;
                 v12->mUnk_860_0 = 0;
@@ -308,12 +308,12 @@ void CCommuFieldTargetClearState::func_v0(s32 a1, void *a2) {
             mUnk_10.mUnk_70.mUnk_0c = 0;
             v1 = mUnk_10.mUnk_28;
             if (v1) {
-                v1->func_v7();
+                v1->Disable();
             }
             for (v2 = 0; v2 < 0x11; v2++) {
                 if (mUnk_10.mUnk_2c[v2] != 0) {
                     v3 = mUnk_10.mUnk_28;
-                    v3->func_v7();
+                    v3->Disable();
                 }
             }
             break;
@@ -331,7 +331,7 @@ void CCommuFieldTargetClearState::func_ov002_0211234c() {
     }
     v1 = mUnk_08;
     if (v1 != 0) {
-        v1->mUnk_148.func_02011558();
+        v1->mDrawImp.ClearOutline();
         mUnk_08->mUnk_1d8.func_0204f508();
     }
     func_ov002_021124c8();
@@ -353,17 +353,17 @@ void CCommuFieldTargetClearState::func_ov002_021123ac() {
 
 void CCommuFieldTargetClearState::func_ov002_021123dc() {
     UnkStruct_020287f4 *v1;
-    Unk02010668 *v3;
+    ActorData *v3;
     s32 v4;
     s32 v2;
     CActor *v6;
 
     v1 = &data_020b6468;
-    v3 = (Unk02010668 *) v1->func_02024c78(0x10d);
+    v3 = (ActorData *) v1->func_02024c78(0x10d);
     v4 = 0xf00;
     for (v2 = 0; v2 < 0x11; v2++) {
         v6 = v1->mUnk_4e8.func_0202a30c();
-        v6->func_02010668(v3, 0);
+        v6->SetData(v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
             v6->func_v5(1, 0);
@@ -371,9 +371,9 @@ void CCommuFieldTargetClearState::func_ov002_021123dc() {
         } else {
             v6->func_v5(2, 0);
         }
-        v6->mUnk_128 = 1;
-        v6->mUnk_130 = v4;
-        v6->func_v7();
+        v6->mUsesFixedSortKey = 1;
+        v6->mFixedSortKey = v4;
+        v6->Disable();
         if (mUnk_10.mUnk_24 == 0) {
             (&mUnk_10.mUnk_28)[0] = v6;
         } else {
@@ -404,12 +404,12 @@ void CCommuFieldTargetClearState::func_ov002_021124c8() {
     mUnk_10.mUnk_70.mUnk_0c = 0;
     v1 = mUnk_10.mUnk_28;
     if (v1) {
-        v1->func_v7();
+        v1->Disable();
     }
     for (v2 = 0; v2 < 0x11; v2++) {
         if (mUnk_10.mUnk_2c[v2]) {
             v3 = mUnk_10.mUnk_28;
-            v3->func_v7();
+            v3->Disable();
         }
     }
     mUnk_2d0 = 0;

@@ -220,13 +220,13 @@ void Unkov003_02126550::func_ov003_02116774(s32 a1, s32 a2, s32 a3, s32 a4, Unk0
     if (b->mUnk_00 >= 8) {
         return;
     }
-    struct Unk0200da64C *c = &b->mUnk_08[b->mUnk_00++];
+    struct ActorAnim *c = &b->mUnk_08[b->mUnk_00++];
 
-    c->mUnk_00 = a2;
-    c->mUnk_04 = a1;
-    c->mUnk_06 = a3;
-    c->mUnk_08 = a5.mUnk_00;
-    c->mUnk_0c = a5.mUnk_04;
+    c->mId = a2;
+    c->mDirectionKind = a1;
+    c->mLoops = a3;
+    c->mCellBankIndex = a5.mUnk_00;
+    c->mCommands = a5.mUnk_04;
 }
 
 void CSkyCapturePlayer::func_v10(s32 a1) {

@@ -270,7 +270,7 @@ s32 CSkyGamePlayerControl::func_ov003_02118410() {
     v1 = gTouchInput.GetTouchPanel();
     if (v1->mDown != 0) {
         v2 = mUnk_04;
-        Unk020031ac pos __attribute__((aligned(4))) = *v2->func_v11();
+        Unk020031ac pos __attribute__((aligned(4))) = *v2->GetPosition();
         y = v1->mY << 0xc;
         x = v1->mX << 0xc;
         dx = x - pos.mUnk_00;
@@ -293,8 +293,8 @@ s32 CSkyGamePlayerControl::func_ov003_021184d4() {
 
     v1 = gKeyInput.GetPadKey()->mDown & 0xf0;
     if (v1 != 0) {
-        Unk020031ac pos = *mUnk_04->func_v11();
-        Unk020031ac to = *mUnk_04->func_v11();
+        Unk020031ac pos = *mUnk_04->GetPosition();
+        Unk020031ac to = *mUnk_04->GetPosition();
         if ((v1 & 0x10) != 0) {
             to.mUnk_00 += 0xa000;
         } else if ((v1 & 0x20) != 0) {

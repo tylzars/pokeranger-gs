@@ -6,7 +6,7 @@
 struct Unkov003_02126564 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk0200da64C mUnk_08[8];
+    /* 08 */ struct ActorAnim mUnk_08[8];
 };
 
 struct Unk020031ac;

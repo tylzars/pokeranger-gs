@@ -52,7 +52,7 @@ public:
     virtual ~CCapturePichuSupportBigIcon();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual void func_v7();
+    virtual void Disable();
 
     BOOL func_ov003_020dc3b0_inline() {
         return mUnk_1e8 != 0;
@@ -81,7 +81,7 @@ public:
     virtual ~CCapturePichuSupport();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual void func_v7();
+    virtual void Disable();
     void func_ov003_020daef8();
     void func_ov003_020daff8();
     void func_ov003_020db394(s32 a1, s32 a2);

@@ -374,7 +374,7 @@ s32 func_ov003_021025fc(UnkS32x7 *a0) {
 }
 
 s32 func_ov003_02102668(UnkS32x7 *a0) {
-    data_ov003_02123148->mUnk_e08.func_0200e724(a0->mUnk_00, -1, 5, 0, 0, 0, 0, 0, 0);
+    data_ov003_02123148->mUnk_e08.FindOrLoadData(a0->mUnk_00, -1, 5, 0, 0, 0, 0, 0, 0);
     return 0;
 }
 

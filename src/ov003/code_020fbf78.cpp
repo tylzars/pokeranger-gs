@@ -79,7 +79,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     class CCaptureCheckReleaseState *a1 = (CCaptureCheckReleaseState *) p1;
     s32 v4;
     CActorDataManage *v6;
-    Unk02010668 *v7;
+    ActorData *v7;
     s32 v3;
     struct Unkov003_020f26f4B *v2;
     CActorManage *v1;
@@ -90,8 +90,8 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     data_020bd32c.func_0205c4b0(2, 3);
     p1->mUnk_08->func_ov003_020d5c00(5);
     data_ov003_0211e228->func_ov003_020f833c();
-    data_ov003_0211e46c.func_0200e588();
-    data_ov003_0211e4a4.func_0200e588();
+    data_ov003_0211e46c.Release();
+    data_ov003_0211e4a4.Release();
     v1 = &mUnk_1c;
     v1->func_v3(2);
     mUnk_30 = mUnk_1c.func_02012934(0, 1);
@@ -106,11 +106,11 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
         }
     }
     v6 = &data_ov003_0211e4dc;
-    v7 = v6->func_0200e61c(v2->mUnk_0c + 0x6b7, -1, v3);
+    v7 = v6->FindData(v2->mUnk_0c + 0x6b7, -1, v3);
     if (v7 != 0) {
-        v6->func_0200e920(v7);
+        v6->DeleteData(v7);
     }
-    func_0200e9cc(v6, mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc, 0, 0, 0, 0, 0, 0);
+    RequestActorData(v6, mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc, 0, 0, 0, 0, 0, 0);
     mUnk_16 = 0;
     mUnk_10 = 0;
 }
@@ -147,10 +147,10 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
     switch (mUnk_16) {
         case 0:
             if (a1->mUnk_08->mUnk_10 == 0) {
-                mUnk_30->func_02010668((data_ov003_0211e4dc.func_0200e61c(mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc)), 0);
+                mUnk_30->SetData((data_ov003_0211e4dc.FindData(mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc)), 0);
                 mUnk_30->func_v5(1, 1);
-                mUnk_30->func_v9(0x80000, 0x60000);
-                mUnk_30->func_v7();
+                mUnk_30->SetPositionXY(0x80000, 0x60000);
+                mUnk_30->Disable();
                 data_020b617c.func_02021c8c();
                 data_020b617c.func_02021d6c(0x87);
                 data_020bd31c->func_0205a3a4(2);
@@ -170,7 +170,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                     SetBgOffset(1, 0, 0);
                 }
                 data_020b4da4.func_0201cccc(0x10000e9, 0x24, 0, 1, 0, 0, 1, 0);
-                mUnk_30->func_v6();
+                mUnk_30->Enable();
                 mUnk_10 = 0;
                 mUnk_16 = 2;
             }
@@ -189,7 +189,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                 }
                 data_020b4da4.func_0201cec8();
                 if (b && a->func_v2() < (u32) a->func_v4()) {
-                    func_0200e9cc(&data_ov003_0211e4dc, 0x1940, 1, 0x45, 0, 0, 0, 0, 0, 0);
+                    RequestActorData(&data_ov003_0211e4dc, 0x1940, 1, 0x45, 0, 0, 0, 0, 0, 0);
                     mUnk_10 = 0;
                     mUnk_16 = 4;
                 } else {
@@ -284,7 +284,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
             mUnk_10++;
             if (mUnk_10 == 1) {
                 mUnk_34 = mUnk_1c.func_02012934(0, 1);
-                mUnk_34->func_02010668(data_ov003_0211e4dc.func_0200e61c(0x1940, 1, 0x45), 0);
+                mUnk_34->SetData(data_ov003_0211e4dc.FindData(0x1940, 1, 0x45), 0);
             }
             if (mUnk_10 == 5) {
                 v9 = v3->func_v2();
@@ -295,9 +295,9 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 }
                 mUnk_30->func_v5(0x10, 0);
                 mUnk_34->func_v5(1, 0);
-                v17 = mUnk_30->func_v11();
-                mUnk_34->func_v9(v17->mUnk_00, mUnk_30->func_v11()->mUnk_04);
-                mUnk_34->func_v6();
+                v17 = mUnk_30->GetPosition();
+                mUnk_34->SetPositionXY(v17->mUnk_00, mUnk_30->GetPosition()->mUnk_04);
+                mUnk_34->Enable();
                 v3->func_v3(v11 & 0xff);
                 data_020bd32c.func_0205d3ac(v11);
                 data_020bd31c->func_0205a3b0(0, v11);
@@ -315,7 +315,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                     v22 = mUnk_30;
                     v22->func_v5(1, 0);
                     v23 = mUnk_34;
-                    v23->func_v7();
+                    v23->Disable();
                     data_020b617c.func_020220ac(0x11c, 0);
                     v24 = (*&data_020bd31c);
                     if (v24->func_0205ae88() == 0) {
@@ -360,36 +360,36 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
     v1 = mUnk_18;
     if (v1 == 0) {
         v2 = mUnk_30;
-        v2->func_v11();
+        v2->GetPosition();
         v3 = mUnk_30;
-        sp4.mUnk_04 = v3->func_v11()->mUnk_04;
+        sp4.mUnk_04 = v3->GetPosition()->mUnk_04;
         sp4.mUnk_00 = -0x40000;
         v4 = mUnk_30;
-        v4->func_v12(&sp4, 0x3000);
-        mUnk_30->func_02010968(0x6000);
+        v4->StartMoveBySpeed(&sp4, 0x3000);
+        mUnk_30->SetFacingAngle(0x6000);
         v5 = mUnk_30;
         v5->func_v5(2, 0);
-        mUnk_30->mUnk_148.func_020114d4(3, 8, 0x7fff, 0);
+        mUnk_30->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
         pD->func_020220cc(mUnk_3c->mUnk_2e, 0x40);
         mUnk_18 = 1;
     } else {
         switch (v1) {
             case 1:
                 v6 = mUnk_30;
-                if (AbsValue(v6->func_v11()->mUnk_00 - 0x80000) >= 0x60000) {
-                    mUnk_30->mUnk_f0.func_02013d90(0x40000, 0x20, 0x40000);
+                if (AbsValue(v6->GetPosition()->mUnk_00 - 0x80000) >= 0x60000) {
+                    mUnk_30->mHeightMotion.func_02013d90(0x40000, 0x20, 0x40000);
                     mUnk_18 = 2;
                 }
                 break;
             case 2:
                 v7 = mUnk_30;
-                if (v7->func_v13() == 0) {
-                    mUnk_30->mUnk_148.func_02011514(1);
+                if (v7->IsMoving() == 0) {
+                    mUnk_30->mDrawImp.StopAfterimages(1);
                     v8 = mUnk_30;
-                    v8->mUnk_f0.mUnk_08 = 0;
-                    v8->mUnk_f0.mUnk_00 = v8->mUnk_f0.mUnk_00 & -0x80000001;
-                    mUnk_30->mUnk_130 = 0;
-                    mUnk_30->mUnk_128 = 0;
+                    v8->mHeightMotion.mUnk_08 = 0;
+                    v8->mHeightMotion.mUnk_00 = v8->mHeightMotion.mUnk_00 & -0x80000001;
+                    mUnk_30->mFixedSortKey = 0;
+                    mUnk_30->mUsesFixedSortKey = 0;
                     mUnk_18 = 3;
                     return 0;
                 }

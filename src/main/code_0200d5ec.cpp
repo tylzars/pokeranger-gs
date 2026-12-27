@@ -69,20 +69,20 @@
 #include "main/code_0200fbcc.h"
 #include "code_02076810.h"
 
-void *data_020ab4b8;
+void *gVramThreadStack;
 
 CGameSystem::CGameSystem() {
-    mUnk_97f4 = -1;
-    *(s32 *) &mUnk_97fc = ((*(s32 *) &mUnk_97fc & ~1) | 3) & ~4;
+    mNextSceneId = -1;
+    *(s32 *) &mFlags = ((*(s32 *) &mFlags & ~1) | 3) & ~4;
 }
 
 CGameSystem::~CGameSystem() {}
 
-void CGameSystem::InitSystem(struct GameSystemParams *a1) {
-    char v1[64];
-    u32 v2;
-    s32 v3;
-    void *v4;
+void CGameSystem::InitSystem(struct GameSystemParams *params) {
+    char path[64];
+    u32 i;
+    s32 checkValue;
+    void *unusedPointer;
 
     OS_Init();
     NopSystemInit();
@@ -90,21 +90,24 @@ void CGameSystem::InitSystem(struct GameSystemParams *a1) {
     FS_Init(3);
     RTC_Init();
     InitRandom();
-    v3 = 0x2d67901;
+    checkValue = 0x2d67901;
     FS_LoadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
-    v3 += (~(u32) func_02022be4 == func_ov000_020d058c((void (*)()) func_0200d5d4, func_02022be4, 0)) * 0x8c294;
-    v3 += (~(u32) func_02022be4 == func_ov000_020d0514((void (*)()) func_0200d5d4, func_02022be4, 0)) * 0x1a47bc;
-    v3 += (~(u32) func_02022bfc == func_ov000_020d0460((void (*)()) func_0200d5d4, func_02022bfc, 0)) * 0x244d;
+    checkValue +=
+        (~(u32) func_02022be4 == func_ov000_020d058c((void (*)()) CallAndComplement, func_02022be4, 0)) * 0x8c294;
+    checkValue +=
+        (~(u32) func_02022be4 == func_ov000_020d0514((void (*)()) CallAndComplement, func_02022be4, 0)) * 0x1a47bc;
+    checkValue +=
+        (~(u32) func_02022bfc == func_ov000_020d0460((void (*)()) CallAndComplement, func_02022bfc, 0)) * 0x244d;
     FS_UnloadOverlay(0, (u32) SDK_OVERLAY_OV000_ID);
-    func_0200da64(a1->mFirstHeapSize, a1->mSecondHeapSize, v3);
+    InitRandomAndHeaps(params->mFirstHeapSize, params->mSecondHeapSize, checkValue);
     gHeaps.SetCurrent(0);
-    mUnk_97f0 = new CSceneManage();
+    mSceneManage = new CSceneManage();
     EnableDtcm();
-    data_020ab4b8 = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
+    gVramThreadStack = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
     gHeaps.SetCurrent(0);
     gDisplaySystem.Init();
     gIrqControl.Init();
-    gIrqControl.SetVBlankHandler(func_0200de38);
+    gIrqControl.SetVBlankHandler(OnVBlank);
     gDisplaySystem.ResetDisplay();
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
@@ -112,12 +115,12 @@ void CGameSystem::InitSystem(struct GameSystemParams *a1) {
     gScreenOamBuffers[1].Init(1);
     gTouchInput.Init(1);
     func_02021678(&data_020b6160);
-    mUnk_97f8 = 0;
-    mUnk_04.Init();
-    for (v2 = 0; v2 < a1->mArchiveCount; v2++) {
-        if (a1->mArchiveNames[v2] != 0) {
-            OS_SPrintf(v1, "%s/%s.acf", a1->mArchiveDir, a1->mArchiveNames[v2]);
-            mUnk_04.OpenArchive(v2, v1, 0);
+    mIsSceneStopped = FALSE;
+    mBinaryFileLoadManage.Init();
+    for (i = 0; i < params->mArchiveCount; i++) {
+        if (params->mArchiveNames[i] != NULL) {
+            OS_SPrintf(path, "%s/%s.acf", params->mArchiveDir, params->mArchiveNames[i]);
+            mBinaryFileLoadManage.OpenArchive(i, path, 0);
         }
     }
     gBinaryFileLoadManage->SetAsync(0, "GameSystem.cpp", 0x145, __FUNCTION__);
@@ -140,178 +143,178 @@ void CGameSystem::InitSystem(struct GameSystemParams *a1) {
     data_020b61b0.func_020225d8(1);
     InitPowerManage();
     SetPowerManageMode(POWER_MANAGE_SLEEP);
-    SetPowerManageWakeCallback(func_0200da20);
-    OS_CreateThread(&data_020ab4c8, (void (*)(void *)) func_0200dec4, &data_020ab588, (u8 *) data_020ab4b8 + 0x200,
-                    0x200, 2);
-    OS_SetThreadStackWarningOffset(&data_020ab4c8, 0x40);
+    SetPowerManageWakeCallback(ReapplyScreenFades);
+    OS_CreateThread(&gVramThread, (void (*)(void *)) WorkerVramTransferLoop, &gGameSystem,
+                    (u8 *) gVramThreadStack + 0x200, 0x200, 2);
+    OS_SetThreadStackWarningOffset(&gVramThread, 0x40);
 }
 
-void func_0200da20(void) {
-    s32 v1;
-    s32 v2;
+void ReapplyScreenFades(void) {
+    s32 mainBrightness;
+    s32 subBrightness;
 
-    v1 = data_020b61b0.mUnk_00.mUnk_1c;
-    data_020b61b0.mUnk_00.mUnk_1c = v1;
+    mainBrightness = data_020b61b0.mUnk_00.mUnk_1c;
+    data_020b61b0.mUnk_00.mUnk_1c = mainBrightness;
     CFaderBase *main = &data_020b61b0.mUnk_00;
-    main->func_v3(v1);
-    v2 = data_020b61b0.mUnk_24.mUnk_1c;
-    data_020b61b0.mUnk_24.mUnk_1c = v2;
+    main->func_v3(mainBrightness);
+    subBrightness = data_020b61b0.mUnk_24.mUnk_1c;
+    data_020b61b0.mUnk_24.mUnk_1c = subBrightness;
     CFaderBase *sub = &data_020b61b0.mUnk_24;
-    sub->func_v3(v2);
+    sub->func_v3(subBrightness);
 }
 
-OSThread data_020ab4c8;
+OSThread gVramThread;
 
-CGameSystem data_020ab588;
+CGameSystem gGameSystem;
 
-void CGameSystem::func_0200da64(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    u32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    CHeap *v12;
-    s32 v14;
-    s32 v15;
-    u8 sp4[0x20];
+void CGameSystem::InitRandomAndHeaps(s32 firstHeapSize, s32 secondHeapSize, s32 checkValue) {
+    s32 secondSize;
+    s32 entropySum;
+    u32 i;
+    s32 byteValue;
+    s32 stepCount;
+    s32 heapId;
+    s32 hasCheckValue;
+    s32 isDivisible;
+    s32 usesPlainHeap;
+    CHeap *heap;
+    s32 size;
+    s32 arenaStart;
+    u8 entropy[0x20];
 
-    v1 = a2;
-    OS_GetLowEntropyData(sp4);
-    v2 = 0;
-    u8 *v3 = sp4;
-    v4 = 0;
-    for (; v4 < 0x20; v3++) {
-        v5 = *v3;
-        v4++;
-        v2 += v5;
+    secondSize = secondHeapSize;
+    OS_GetLowEntropyData(entropy);
+    entropySum = 0;
+    u8 *entropyPos = entropy;
+    i = 0;
+    for (; i < 0x20; entropyPos++) {
+        byteValue = *entropyPos;
+        i++;
+        entropySum += byteValue;
     }
-    v6 = 0;
-    while (v6 < v2) {
-        v6++;
+    stepCount = 0;
+    while (stepCount < entropySum) {
+        stepCount++;
         gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     }
     AllocFromArenaHi(0, RandomBelow(0x20) << 4, 0x10);
-    if (a1 != 0) {
-        gHeaps.CreateHeap(0, AllocFromArenaHi(0, a1, 0x10), a1);
+    if (firstHeapSize != 0) {
+        gHeaps.CreateHeap(0, AllocFromArenaHi(0, firstHeapSize, 0x10), firstHeapSize);
         SetCurrentHeap(0);
-        v7 = 1;
-        v8 = a3 != 0;
-        v9 = a3 % 0x21f5 == 0;
+        heapId = 1;
+        hasCheckValue = checkValue != 0;
+        isDivisible = checkValue % 0x21f5 == 0;
         do {
-            v10 = v8;
-            if (v8 != 0) {
-                v10 = v9;
+            usesPlainHeap = hasCheckValue;
+            if (hasCheckValue != 0) {
+                usesPlainHeap = isDivisible;
             }
-            if (v10 != 0) {
-                v12 = new CHeap;
+            if (usesPlainHeap != 0) {
+                heap = new CHeap;
             } else {
-                v12 = new CHeapP;
+                heap = new CHeapP;
             }
-            gHeaps.SetHeap(v7, v12);
-            v7++;
-        } while (v7 < 4);
+            gHeaps.SetHeap(heapId, heap);
+            heapId++;
+        } while (heapId < 4);
     }
-    v14 = v1;
-    if (v14 != 0) {
-        gHeaps.CreateHeap(1, AllocFromArenaHi(0, v14, 0x10), v1);
+    size = secondSize;
+    if (size != 0) {
+        gHeaps.CreateHeap(1, AllocFromArenaHi(0, size, 0x10), secondSize);
     }
-    v15 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
-    gHeaps.CreateHeap(2, v15, ((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - v15);
+    arenaStart = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
+    gHeaps.CreateHeap(2, arenaStart, ((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - arenaStart);
 }
 
-void CGameSystem::func_0200dc38(CScene *(*a1)(s32), s32 a2) {
-    func_0200e3c0(mUnk_97f0, a1);
-    mUnk_97f4 = a2;
+void CGameSystem::SetSceneCreatorAndFirstScene(CScene *(*creator)(s32), s32 sceneId) {
+    SetSceneCreator(mSceneManage, creator);
+    mNextSceneId = sceneId;
 }
 
-void CGameSystem::func_0200dc5c(s32 (*a1)(s32, void **, void **)) {
-    func_0200e418(mUnk_97f0, a1);
+void CGameSystem::SetSceneHeapCallback(s32 (*callback)(s32, void **, void **)) {
+    StoreSceneHeapCallback(mSceneManage, callback);
 }
 
-void CGameSystem::func_0200dc70() {
+void CGameSystem::Update() {
     CGameSystem *self = this;
-    s32 v2;
-    s32 v5;
+    s32 nextSceneId;
+    s32 isStopped;
 
     UpdatePowerManage();
-    if (self->mUnk_97f8 == 0) {
-        if (self->mUnk_97fc.mUnk_00_0) {
+    if (self->mIsSceneStopped == 0) {
+        if (self->mFlags.mUpdatesInput) {
             gKeyInput.Update();
             gTouchInput.Update();
         } else {
-            self->mUnk_97fc.mUnk_00_0 = 1;
+            self->mFlags.mUpdatesInput = 1;
         }
-        v2 = self->mUnk_97f4;
-        if (v2 != -2 && v2 != -1) {
+        nextSceneId = self->mNextSceneId;
+        if (nextSceneId != -2 && nextSceneId != -1) {
             gTouchInput.mDirect.Reset(-1);
-            self->mUnk_97f0->func_0200e018(self->mUnk_97f4);
-            self->mUnk_97f4 = -2;
+            self->mSceneManage->ChangeScene(self->mNextSceneId);
+            self->mNextSceneId = -2;
         }
-        self->mUnk_97f0->func_0200e270();
-        self->mUnk_97f4 = self->mUnk_97f0->func_0200e2a4();
-        self->mUnk_97f0->func_0200e2d0();
-        self->mUnk_97f0->func_0200e2f8();
-        self->mUnk_97f0->func_0200e320();
+        self->mSceneManage->LoadScene();
+        self->mNextSceneId = self->mSceneManage->Update();
+        self->mSceneManage->Draw();
+        self->mSceneManage->UpdateAfterDraw();
+        self->mSceneManage->func_0200e320();
     }
     data_020b61b0.func_020224ac(1);
     gScreenOamBuffers->StoreCache();
     gScreenOamBuffers[1].StoreCache();
-    self->mUnk_97f0->func_0200e348();
-    if (self->mUnk_97fc.mUnk_00_1) {
-        self->mUnk_97fc.mUnk_00_2 = 1;
+    self->mSceneManage->UpdateBeforeVBlank();
+    if (self->mFlags.mUseVramThread) {
+        self->mFlags.mIsVramTransferPending = 1;
     }
     gBinaryFileLoadManage->StartLoadThread();
     OS_WaitVBlankIntr();
     UpdateTouchPoints();
     data_020b61b0.func_020224d8();
-    if (!self->mUnk_97fc.mUnk_00_1) {
+    if (!self->mFlags.mUseVramThread) {
         NNS_GfdDoVramTransfer();
         NNS_GfdInitVramTransferManager(gDisplaySystem.mVramTransferTasks, 0xc0);
         gScreenOamBuffers->Upload();
         gScreenOamBuffers[1].Upload();
     }
-    v5 = self->mUnk_97f8;
-    if (v5 == 0) {
-        self->mUnk_97f0->func_0200e370(v5);
-        self->mUnk_97f0->func_0200e398();
+    isStopped = self->mIsSceneStopped;
+    if (isStopped == 0) {
+        self->mSceneManage->UpdateAfterVBlank(isStopped);
+        self->mSceneManage->UpdateAtLoopEnd();
         gScreenOamBuffers->Clear(0);
         gScreenOamBuffers[1].Clear(0);
     }
     data_020b617c.func_02021840();
 }
 
-extern void func_0200de38(void) {
-    s32 *v1;
+extern void OnVBlank(void) {
+    s32 *flags;
 
     gBinaryFileLoadManage->NopOnVBlank();
-    v1 = (s32 *) &data_020ab588.mUnk_97fc;
-    if (*v1 << 0x1d >> 0x1f != 0) {
-        OS_WakeupThreadDirect(&data_020ab4c8);
-        *v1 = *v1 & ~4;
+    flags = (s32 *) &gGameSystem.mFlags;
+    if (*flags << 0x1d >> 0x1f != 0) {
+        OS_WakeupThreadDirect(&gVramThread);
+        *flags = *flags & ~4;
     }
     (*(struct DtcmIrqFlags *) &SDK_AUTOLOAD_DTCM_START).mIrqFlags |= 1;
 }
 
-s32 CGameSystem::func_0200de98() {
-    CScene *v1;
+s32 CGameSystem::GetSceneId() {
+    CScene *scene;
 
-    v1 = mUnk_97f0->mUnk_04;
-    if (!v1) {
+    scene = mSceneManage->mScene;
+    if (!scene) {
         return -1;
     }
-    return v1->func_v13();
+    return scene->func_v13();
 }
 
-void func_0200dec4(void) {
+void WorkerVramTransferLoop(void) {
     while (TRUE) {
         NNS_GfdDoVramTransfer();
         NNS_GfdInitVramTransferManager(gDisplaySystem.mVramTransferTasks, 0xc0);
         gScreenOamBuffers->Upload();
         gScreenOamBuffers[1].Upload();
-        OS_SleepThread(0);
+        OS_SleepThread(NULL);
     }
 }

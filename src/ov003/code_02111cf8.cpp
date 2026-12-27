@@ -89,11 +89,11 @@ s32 CSkyShotObjectManage::func_ov003_02111d68() {
     }
     do {
         v4 = (CSkyShotObject *) func_02012934(0, 1);
-        v4->mUnk_128 = 1;
-        v4->mUnk_130 = 0xb80;
-        v4->mUnk_148.mUnk_8a = 2;
+        v4->mUsesFixedSortKey = 1;
+        v4->mFixedSortKey = 0xb80;
+        v4->mDrawImp.mPolygonId = 2;
         v4->mUnk_1e8 = v4->mUnk_1e8 | 2;
-        v4->func_v7();
+        v4->Disable();
         v4->mUnk_08 = v3 | 0x20000000;
         v4->mUnk_1d8 = &data_ov003_02122cd8[2];
         v5 = mUnk_04;
@@ -112,7 +112,7 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e08() {
 
     for (v2 = 0; v2 < mUnk_04; v2++) {
         v4 = (CSkyShotObject *) mUnk_08[v2];
-        if (v4 && !v4->mUnk_04_0) {
+        if (v4 && !v4->mEnabled) {
             return v4;
         }
     }
@@ -153,7 +153,7 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020
     if (mUnk_08) {
         for (v4 = 0; v4 < mUnk_04; v4++) {
             v5 = (CSkyShotObject *) mUnk_08[v4];
-            if (v5 && !v5->mUnk_04_0) {
+            if (v5 && !v5->mEnabled) {
                 v6 = &mUnk_18[a4];
                 v5->func_ov003_0210a90c(&data_ov003_02123148->mUnk_e08, v6->mUnk_08, -1, 5);
                 v5->func_v5(1, 0);
@@ -163,9 +163,9 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020
                 v5->mUnk_258 = v6->mUnk_14;
                 v5->mUnk_274 = v6->mUnk_18;
                 v5->mUnk_25c = v6->mUnk_1c;
-                v5->func_v10(&a1);
+                v5->SetPosition(&a1);
                 v5->mUnk_1d4 = 2;
-                v5->func_v6();
+                v5->Enable();
                 data_ov003_02122cd8[2].func_ov003_021008d8(&a1, a3, &sp4c);
                 v5->mUnk_22c = a3;
                 s32 v8 = 0x60000 - a2.mUnk_04;
@@ -181,7 +181,7 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020
                 Vec3 n;
                 VEC_Normalize(&d, &n);
                 set278_(v5, n);
-                v5->mUnk_130 = 0xb80;
+                v5->mFixedSortKey = 0xb80;
                 data_020b617c.func_0202208c(0x53);
                 return v5;
             }
@@ -234,12 +234,12 @@ void CSkyShotObjectManage::func_ov003_02112160(s32 a1, struct Unk020031ac a2, st
     }
     v1->func_ov003_021125a0();
     v1->mUnk_1d4 = 6;
-    v1->func_v10(&a3);
+    v1->SetPosition(&a3);
     v1->mUnk_294 = a7 + 0x3c;
     v1->mUnk_298 = a4 + a7;
     v1->mUnk_25c = a5;
     v1->mUnk_1e8 = v1->mUnk_1e8 | 0x200 | 0xa0000000;
-    v1->func_v6();
+    v1->Enable();
     UnkStruct_02023088 sp0;
     switch (a1) {
         case 0:

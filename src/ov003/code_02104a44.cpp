@@ -316,7 +316,7 @@ s32 func_ov003_021050b0(UnkS32x7 *a0) {
 
     v1 = func_ov003_0210227c(a0->mUnk_00);
     if (v1 != 0) {
-        v1->mUnk_148.func_02011544(0x3f9);
+        v1->mDrawImp.SetOutline(0x3f9);
     }
     data_020b4da4.func_0201cccc(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 1, 0, 1, 1, 0);
     return 0;
@@ -336,7 +336,7 @@ s32 func_ov003_0210513c(s32 *a0) {
 
     v1 = func_ov003_0210227c(*a0);
     if (v1 != 0) {
-        v1->mUnk_148.func_02011558();
+        v1->mDrawImp.ClearOutline();
     }
     data_020b4da4.func_0201cec8();
     return 0;

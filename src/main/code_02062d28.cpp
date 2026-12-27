@@ -82,7 +82,7 @@ void CTutorialManage::func_02012fe4() {
     }
     v3 = new CActorDataManage;
     mUnk_28 = v3;
-    v3->func_0200e4f0(8);
+    v3->Init(8);
     func_020639d0();
     mUnk_42c = 0;
     mUnk_430 = 0;
@@ -187,13 +187,13 @@ void CTutorialManage::func_02063360() {
     gTouchInput.mSourceKind = TOUCH_SOURCE_EMULATOR;
     gKeyInput.mSourceKind = KEY_SOURCE_NONE;
     mUnk_14->func_02064558();
-    mUnk_14->func_v6();
+    mUnk_14->Enable();
     mUnk_20 = mUnk_20 | 1;
 }
 
 void CTutorialManage::func_020633b4() {
     mUnk_14->func_02064558();
-    mUnk_14->func_v7();
+    mUnk_14->Disable();
     func_02063410();
     mUnk_20 = mUnk_20 & ~1;
 }
@@ -215,11 +215,11 @@ void CTutorialManage::func_02063434(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     v1 = func_020639a4(a1);
     v1->func_0206435c(mUnk_28, a2, 0xff, 5);
     v1->func_v5(1, 0);
-    v1->func_v9(a3, a4);
-    v1->mUnk_128 = 1;
-    v1->mUnk_130 = a5;
-    v1->func_02010a04(0, 0);
-    v1->func_v6();
+    v1->SetPositionXY(a3, a4);
+    v1->mUsesFixedSortKey = 1;
+    v1->mFixedSortKey = a5;
+    v1->SetFacingMode(0, 0);
+    v1->Enable();
     func_020639d0();
 }
 
@@ -235,9 +235,9 @@ void CTutorialManage::func_020634f4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     v1 = func_020639a4(a1);
     v1->mUnk_260 = v1->mUnk_260 | 4;
     v1->mPriority = a5;
-    v1->func_v9(a3, a4);
+    v1->SetPositionXY(a3, a4);
     v1->func_020643f0(a2);
-    v1->func_v6();
+    v1->Enable();
     func_020639d0();
 }
 
@@ -267,7 +267,7 @@ struct ObjFiles *CTutorialManage::func_02063570(s32 a1) {
 }
 
 static inline s32 isBusy(CActorDataManage *v1) {
-    return v1->mUnk_14 != 0 || v1->mUnk_34 != 0;
+    return v1->mRequestCount != 0 || v1->mPendingFreeData != 0;
 }
 
 static inline s32 isDone(CBinaryFile &a0) {
@@ -278,7 +278,7 @@ void CTutorialManage::func_02063620() {
     CTutorialManage *p = this;
     CActorDataManage *v1 = p->mUnk_28;
     if (v1 != 0 && isBusy(v1) == 1) {
-        v1->func_0200eb58();
+        v1->UpdateRequests();
     }
     for (u32 i = 0; i < 8; i++) {
         if (p->mUnk_2c[i].mUnk_7c == 1 && isDone(p->mUnk_2c[i].mUnk_00.mCharFile) &&

@@ -34,16 +34,16 @@ UnkStruct_020126e4::UnkStruct_020126e4() {
     mUnk_8c = 0;
 }
 
-void UnkStruct_020126e4::func_02011884(Unk0200da64C *a1) {
+void UnkStruct_020126e4::func_02011884(ActorAnim *a1) {
     s32 v1;
     s32 v2;
 
     if (a1) {
-        v1 = a1->mUnk_0c;
+        v1 = a1->mCommands;
         mUnk_04 = (u16 *) v1;
         mUnk_00 = (u16 *) v1;
-        mUnk_08 = a1->mUnk_04;
-        v2 = a1->mUnk_06 != 0;
+        mUnk_08 = a1->mDirectionKind;
+        v2 = a1->mLoops != 0;
         mUnk_0c = v2;
     } else {
         mUnk_04 = 0;
@@ -807,7 +807,7 @@ void CActorManage::func_v6(s32 a1) {
     }
     for (i = 0; i < mUnk_04; i++) {
         v1 = mUnk_08[i];
-        if (v1 && v1->mUnk_04_0) {
+        if (v1 && v1->mEnabled) {
             v1->func_v2(a1);
         }
     }
@@ -822,7 +822,7 @@ void CActorManage::func_v3() {
     }
     for (i = 0; i < mUnk_04; i++) {
         v1 = mUnk_08[i];
-        if (v1 && v1->mUnk_04_0) {
+        if (v1 && v1->mEnabled) {
             v1->func_v3();
         }
     }
@@ -882,7 +882,7 @@ s32 func_02012eb4(CActorManage *a0, void *a1) {
 
     if (a0->mUnk_08 && a1) {
         for (i = 0; i < a0->mUnk_04; i++) {
-            if (a0->mUnk_08[i] && a0->mUnk_08[i]->mUnk_1c == a1) {
+            if (a0->mUnk_08[i] && a0->mUnk_08[i]->mData == a1) {
                 return 1;
             }
         }

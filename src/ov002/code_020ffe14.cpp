@@ -67,15 +67,15 @@ void CFieldPlayer::func_v2(s32 a1) {
     CMapPlacementDataLayerFloorAttribute *v2;
 
     func_ov002_02100188(a1);
-    v1 = mUnk_1c->mUnk_00;
+    v1 = mData->mFileId;
     if (v1 == 0x6a1 || v1 == 0x6ac) {
-        if (mUnk_0c == 1) {
+        if (mAnimId == 1) {
             mUnk_830 += a1;
             if (mUnk_830 >= 0x1e0) {
                 func_v5(8, 0);
                 mUnk_830 = 0;
             }
-        } else if (mUnk_0c == 8 && func_ov002_020fffb4_inline_j(mUnk_20.mUnk_04)) {
+        } else if (mAnimId == 8 && func_ov002_020fffb4_inline_j(mAnimPlayer.mUnk_04)) {
             func_v5(1, 0);
         } else {
             mUnk_830 = 0;
@@ -94,14 +94,14 @@ void CFieldPlayer::func_v2(s32 a1) {
     if (!v2) {
         return;
     }
-    if (v2->func_02040d1c(v2->func_02040df8(func_v11())) == 2) {
-        if (mUnk_5e0.mUnk_1c != mUnk_824) {
-            mUnk_5e0.func_02010668(mUnk_824, 0);
+    if (v2->func_02040d1c(v2->func_02040df8(GetPosition())) == 2) {
+        if (mUnk_5e0.mData != mUnk_824) {
+            mUnk_5e0.SetData(mUnk_824, 0);
             mUnk_5e0.func_v5(1, 1);
         }
     } else {
-        if (mUnk_5e0.mUnk_1c != data_ov002_021260f0.mUnk_38) {
-            mUnk_5e0.func_02010668(data_ov002_021260f0.mUnk_38, 0);
+        if (mUnk_5e0.mData != data_ov002_021260f0.mUnk_38) {
+            mUnk_5e0.SetData(data_ov002_021260f0.mUnk_38, 0);
             mUnk_5e0.func_v5(1, 1);
         }
     }
@@ -120,11 +120,11 @@ void CFieldPlayer::func_ov002_02100188(s32 a1) {
             func_ov002_021005e0();
             mUnk_1d8.func_0204f508();
             mUnk_82c = 0;
-            func_v16();
+            ClearSolidColor();
         } else if ((v1 & 4) != 0) {
-            func_v15(0x1f);
+            SetSolidColor(0x1f);
         } else {
-            func_v16();
+            ClearSolidColor();
         }
     }
     v2 = mUnk_848;
@@ -137,12 +137,12 @@ void CFieldPlayer::func_ov002_02100188(s32 a1) {
         v4 = mUnk_848;
         if (v4 > 0 && mUnk_7f4 != 3) {
             if ((v4 & 4) != 0) {
-                mUnk_13c = 0x10;
+                mAlpha = 0x10;
             } else {
-                mUnk_13c = 0x1f;
+                mAlpha = 0x1f;
             }
         } else {
-            mUnk_13c = 0x1f;
+            mAlpha = 0x1f;
         }
     }
     CFieldActor::func_v2(a1);
@@ -152,9 +152,9 @@ static inline s32 abs0210026c(s32 a) {
     return a < 0 ? -a : a;
 }
 inline void CFieldPlayer::func_ov002_0210026c_set(s32 a1, s32 a2) {
-    mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14.mUnk_00 = a1;
-    mUnk_b0.mUnk_14.mUnk_04 = a2;
+    mMover.mUnk_00 = 1;
+    mMover.mUnk_14.mUnk_00 = a1;
+    mMover.mUnk_14.mUnk_04 = a2;
 }
 
 void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, s32 a3, s32 a4, s32 a5) {
@@ -170,7 +170,7 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
     s32 angle;
 
     v1 = 0;
-    v2 = func_v11();
+    v2 = GetPosition();
     delta.mUnk_00 = a2->mUnk_00 - v2->mUnk_00;
     delta.mUnk_04 = a2->mUnk_04 - v2->mUnk_04;
     v5 = FX_Atan2Idx(delta.mUnk_04, delta.mUnk_00);
@@ -219,15 +219,15 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
     }
     if (abs0210026c(delta.mUnk_00) < 0xcc && abs0210026c(delta.mUnk_04) < 0xcc) {
         if (a5 != 0) {
-            func_02010968(v5);
+            SetFacingAngle(v5);
         }
-        Unk020031ac *pos = func_v11();
+        Unk020031ac *pos = GetPosition();
         func_ov002_0210026c_set(pos->mUnk_00, pos->mUnk_04);
         return;
     }
     if (mUnk_7f4 != 3) {
         if (a5 != 0) {
-            func_02010968(v5);
+            SetFacingAngle(v5);
         }
     }
     func_ov002_0210026c_set(target.mUnk_00, target.mUnk_04);
@@ -242,7 +242,7 @@ s32 CFieldPlayer::func_ov002_021005e0() {
     v1 = (CMapPlacementDataLayerFloorAttribute *) data_ov002_021260e0->mUnk_1f74.func_0203fdd8(8);
     v2 = 1;
     if (v1) {
-        v3 = v1->func_02040d1c(v1->func_02040df8(func_v11()));
+        v3 = v1->func_02040d1c(v1->func_02040df8(GetPosition()));
         if (v3 == 0xe || v3 == 0x1f) {
             v2 = 0;
         }
@@ -270,10 +270,10 @@ s32 CFieldPlayer::func_v0(s32 a1, s32 a2) {
     s32 x;
     s32 y;
     s32 d;
-    Unk020031ac *p = func_v11();
+    Unk020031ac *p = GetPosition();
 
     d = mUnk_83c;
-    y = p->mUnk_04 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08);
+    y = p->mUnk_04 - (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08);
     x = p->mUnk_00;
     switch (d) {
         case 0:
@@ -354,16 +354,16 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
         if (d > 0) {
             mUnk_1d8.func_0204f3a8(d + 100);
         }
-        mUnk_f0.mUnk_04 = 0;
+        mHeightMotion.mUnk_04 = 0;
         CMapPlacementDataLayerFloorAttribute *m =
             (CMapPlacementDataLayerFloorAttribute *) g->mUnk_1f74.func_0203fdd8(8);
         s32 n = 0;
         if (m != NULL) {
-            n = m->func_02040d1c(m->func_02040df8(func_v11()));
+            n = m->func_02040d1c(m->func_02040df8(GetPosition()));
         }
         if (n == 14 || n == 31) {
             func_ov002_02100c6c(0x4000, 0, -0x2000, 0x333, 0x3000, 0, 0x10000, 0x10, 2);
-            mUnk_14 = 0x1000;
+            mAnimSpeed = 0x1000;
         } else {
             mUnk_7f4 = 3;
             mUnk_82c = c;
@@ -434,17 +434,17 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
     if (v8) {
         v10 = v8->mUnk_10;
         if (a2 != 0) {
-            v11 = (s32 *) func_v11();
-            v7 = (v10 * ((v7 + *v11 >> 0xc) / v10) + v10 / 2 << 0xc) - func_v11()->mUnk_00;
+            v11 = (s32 *) GetPosition();
+            v7 = (v10 * ((v7 + *v11 >> 0xc) / v10) + v10 / 2 << 0xc) - GetPosition()->mUnk_00;
             a6 = v7 >= 0 ? v7 : -v7;
         }
-        v12 = func_v11();
-        v13 = func_v11();
+        v12 = GetPosition();
+        v13 = GetPosition();
         a7 = (v10 * ((a7 + v12->mUnk_04 >> 0xc) / v10) + v10 / 2 << 0xc) - v13->mUnk_04;
     }
     mUnk_850 = v1;
     mUnk_7f4 = 6;
-    func_02010968((u16) v1);
+    SetFacingAngle((u16) v1);
     if (a9 == 2) {
         mUnk_854 = 3;
         mUnk_874 = 0;
@@ -463,7 +463,7 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
     mUnk_868 = a5;
     mUnk_86c = a8;
     mUnk_85c = 0;
-    v14 = (func_v11());
+    v14 = (GetPosition());
     v15 = v14->mUnk_00 + v7;
     sp1c.mUnk_04 = v14->mUnk_04 + a7;
     sp1c.mUnk_00 = v15;
@@ -485,8 +485,8 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
             }
         }
     }
-    func_v9(func_v11()->mUnk_00, sp1c.mUnk_04);
-    mUnk_f0.mUnk_04 = a7;
+    SetPositionXY(GetPosition()->mUnk_00, sp1c.mUnk_04);
+    mHeightMotion.mUnk_04 = a7;
     sp14.mUnk_00 = 0;
     sp14.mUnk_04 = -a7;
     v4->mUnk_b0.func_ov002_020d3bb0(sp14, 0x200000);
@@ -498,20 +498,20 @@ void CFieldPlayer::func_v35() {
     mUnk_840 = 0;
     mUnk_848 = 0;
     mUnk_880 = 0;
-    func_v17(0x7fff);
-    mUnk_13c = 0x1f;
+    SetColor(0x7fff);
+    mAlpha = 0x1f;
     mUnk_1d8.func_0204f508();
-    func_v16();
+    ClearSolidColor();
     func_ov002_021005e0();
 }
 
 void CFieldPlayer::func_v36() {
     mUnk_82c = 0;
     mUnk_848 = 0;
-    func_v17(0x7fff);
-    mUnk_13c = 0x1f;
+    SetColor(0x7fff);
+    mAlpha = 0x1f;
     mUnk_1d8.func_0204f508();
-    func_v16();
+    ClearSolidColor();
 }
 
 s32 CFieldPlayer::func_ov002_02101068() {
@@ -519,10 +519,10 @@ s32 CFieldPlayer::func_ov002_02101068() {
 }
 
 void CFieldPlayer::func_ov002_0210107c() {
-    Unk02010668 *v1;
+    ActorData *v1;
     CActor *v2;
 
-    func_02010668(mUnk_81c, mUnk_888);
+    SetData(mUnk_81c, mUnk_888);
     mUnk_7c4 = 0x4cc;
     mUnk_7c8 = 0x4cc;
     mUnk_7ba = 0;
@@ -530,7 +530,7 @@ void CFieldPlayer::func_ov002_0210107c() {
     if (v1 == 0) {
         return;
     }
-    mUnk_5e0.func_02010668(v1, 0);
+    mUnk_5e0.SetData(v1, 0);
     v2 = &mUnk_5e0;
     v2->func_v5(1, 0);
 }
@@ -540,11 +540,11 @@ void CFieldPlayer::func_ov002_021010e4() {
     Unk0205f25c *v2;
     s32 v3;
     s32 v4;
-    Unk02010668 *v5;
+    ActorData *v5;
     CActor *v6;
 
-    func_02010668(mUnk_820, mUnk_88c);
-    v1 = mUnk_820->mUnk_00;
+    SetData(mUnk_820, mUnk_88c);
+    v1 = mUnk_820->mFileId;
     switch (v1) {
         case 0x6a3:
         case 0x6ae:
@@ -569,20 +569,20 @@ void CFieldPlayer::func_ov002_021010e4() {
     if (v5 == 0) {
         return;
     }
-    mUnk_5e0.func_02010668(v5, 0);
+    mUnk_5e0.SetData(v5, 0);
     v6 = &mUnk_5e0;
     v6->func_v5(1, 0);
 }
 
 s32 CFieldPlayer::func_v24() {
-    Unk02010668 *v1;
+    ActorData *v1;
     s32 v2;
     s32 v3;
 
-    v1 = mUnk_1c;
+    v1 = mData;
     v2 = 2;
     if (v1) {
-        v3 = v1->mUnk_00;
+        v3 = v1->mFileId;
         switch (v3) {
             case 0x6a1:
             case 0x6ac:
@@ -594,13 +594,13 @@ s32 CFieldPlayer::func_v24() {
                 break;
         }
     }
-    return (v2 & mUnk_0c) != 0;
+    return (v2 & mAnimId) != 0;
 }
 
 s32 CFieldPlayer::func_v25() {
     s32 v1;
 
-    v1 = mUnk_0c;
+    v1 = mAnimId;
     if (v1 == 0x40000) {
         return 0xc;
     }

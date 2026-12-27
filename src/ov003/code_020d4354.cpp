@@ -118,7 +118,7 @@ void UnkStruct_020d4908::func_ov003_020d4774() {
     CActorDataManage *ge4dc = &data_ov003_0211e4dc;
     s32 v1 __attribute__((aligned(4)));
     UnkStruct_0205aec4 *v2;
-    Unk02010668 *v3;
+    ActorData *v3;
     class CActor *v4;
     class CActor *v5;
 
@@ -135,18 +135,18 @@ void UnkStruct_020d4908::func_ov003_020d4774() {
     mUnk_00[1].func_0205b424(0x28, 1);
     mUnk_00[2].func_0205b424(0x28, 1);
     mUnk_00[2].func_0205b46c(0x7fff);
-    v3 = ge4dc->func_0200e61c(0x1000160, -1, 0x45);
+    v3 = ge4dc->FindData(0x1000160, -1, 0x45);
     if (v3 != 0) {
-        mUnk_117c.func_02010668(v3, 0);
+        mUnk_117c.SetData(v3, 0);
         v4 = &mUnk_117c;
         v4->func_v5(0x400, 1);
-        mUnk_117c.mUnk_128 = 1;
-        mUnk_117c.mUnk_130 = 0x8ab;
-        mUnk_1350.func_02010668(v3, 0);
+        mUnk_117c.mUsesFixedSortKey = 1;
+        mUnk_117c.mFixedSortKey = 0x8ab;
+        mUnk_1350.SetData(v3, 0);
         v5 = &mUnk_1350;
         v5->func_v5(0x800, 1);
-        mUnk_1350.mUnk_128 = 1;
-        mUnk_1350.mUnk_130 = 0x8a8;
+        mUnk_1350.mUsesFixedSortKey = 1;
+        mUnk_1350.mFixedSortKey = 0x8a8;
     }
     mUnk_152c = 0;
     data_ov003_0211e514 = 2;

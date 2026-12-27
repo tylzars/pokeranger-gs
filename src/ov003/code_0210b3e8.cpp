@@ -26,13 +26,13 @@ void CSkyShadow::func_ov003_0210b448(CSkyActor *a1, struct Unkov003_02122cd8 *a2
     mUnk_258 = a1;
     func_ov003_0210a90c(&data_ov003_02123148->mUnk_e08, 0x18dd, -1, 5);
     func_v5(1, 0);
-    mUnk_13c = 0x10;
-    mUnk_148.mUnk_8a = 6;
+    mAlpha = 0x10;
+    mDrawImp.mPolygonId = 6;
     mUnk_1d8 = a2;
-    mUnk_128 = 1;
-    mUnk_130 = 0;
+    mUsesFixedSortKey = 1;
+    mFixedSortKey = 0;
     mUnk_1e8 = mUnk_1e8 | 0x49;
-    func_v6();
+    Enable();
 }
 
 void CSkyShadow::func_ov003_0210b4e0(s32 a1) {
@@ -60,9 +60,9 @@ void CSkyShadow::func_v2(s32 a1) {
     if (!v1) {
         return;
     }
-    if (v1->mUnk_13c != 0) {
+    if (v1->mAlpha != 0) {
         if ((mUnk_1e8 & 0x80000000) != 0) {
-            mUnk_1d8->func_ov003_021008d8(v1->func_v11(), v1->mUnk_22c, &sp0);
+            mUnk_1d8->func_ov003_021008d8(v1->GetPosition(), v1->mUnk_22c, &sp0);
         } else {
             sp0.x = v1->mUnk_1dc.x;
             sp0.y = v1->mUnk_1dc.y;
@@ -74,18 +74,18 @@ void CSkyShadow::func_v2(s32 a1) {
         mUnk_1dc.z = v2;
         v3 = mUnk_1d8->func_ov003_02100998(&sp0);
         if (v3 > 0x180000) {
-            mUnk_13c = 0;
+            mAlpha = 0;
         } else if (v3 <= 0) {
-            mUnk_13c = 6;
+            mAlpha = 6;
         } else {
             v4 = v3 * -6;
-            mUnk_13c = v4 / 0x180000 + 6;
+            mAlpha = v4 / 0x180000 + 6;
         }
         v5 = (sp0.y >> 0xc) + 0x50;
         if (v5 < 0) {
             v5 = 0;
         } else if (v5 > 0xc0) {
-            mUnk_13c = 0;
+            mAlpha = 0;
             v5 = 0xc0;
         }
         v6 = mUnk_25c;
@@ -93,15 +93,15 @@ void CSkyShadow::func_v2(s32 a1) {
         v8 = v6 + v7 / 0xc0;
         v9 = mUnk_214;
         v10 = FX_Mul(v8, v9);
-        mUnk_148.mUnk_18 = v10;
-        mUnk_148.mUnk_1c = v10;
+        mDrawImp.mScaleX = v10;
+        mDrawImp.mScaleY = v10;
         v11 = data_ov003_02123148->mUnk_e54->mUnk_18;
         if (v11 > 0x1000) {
             v11 = 0x1000;
         }
-        mUnk_14 = v11;
+        mAnimSpeed = v11;
     } else {
-        mUnk_13c = 0;
+        mAlpha = 0;
     }
     CActor::func_v2(1);
 }

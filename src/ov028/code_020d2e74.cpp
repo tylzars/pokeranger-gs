@@ -234,7 +234,7 @@ s32 func_ov028_020d3438(s32 *a0) {
     v3 = a0[3];
     v4 = func_ov028_020d3228(v1);
     if (v4) {
-        v4->mUnk_b0.func_020139a0(&b0, v3);
+        v4->mMover.func_020139a0(&b0, v3);
         v4->mUnk_1d4 = 4;
     }
     return 0;
@@ -254,7 +254,7 @@ s32 func_ov028_020d3490(s32 *a0) {
     v3 = a0[3];
     v4 = func_ov028_020d3228(v1);
     if (v4) {
-        v4->func_v12(&sp0, v3);
+        v4->StartMoveBySpeed(&sp0, v3);
     }
     return 0;
 }

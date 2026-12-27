@@ -121,7 +121,7 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
         }
     }
     mUnk_17c.func_02065940(mUnk_1a0, 0x80);
-    a1->func_v11(-1)->func_02010a04(1, 0);
+    a1->func_v11(-1)->SetFacingMode(1, 0);
     a1->mUnk_1f44->func_ov002_02105c3c();
     mUnk_178 = 0;
     mUnk_3a0 &= ~1;
@@ -183,7 +183,7 @@ static inline void func_ov002_020e18b4_inline9(s32 a, s32 *b, s32 *c) {
 
 // non-matching: regs, order
 void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
-    struct Unk020031ac v = *a1->func_v11(-1)->func_v11();
+    struct Unk020031ac v = *a1->func_v11(-1)->GetPosition();
 
     if (mUnk_cc >= 4 && mUnk_cc < 8 && mUnk_17c.ExecInstructions(0xfffff) == 2 && mUnk_cc != 12 && mUnk_cc != 3) {
         if (!mUnk_174) {
@@ -204,19 +204,19 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 return;
             }
             mUnk_cc = 10;
-            a1->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
-            a1->func_v11(-1)->mUnk_13c = 0x1f;
-            a1->func_v11(-1)->func_v17(0x7fff);
-            a1->func_v11(-1)->func_v16();
+            a1->func_v11(-1)->mHeightMotion.mUnk_04 = 0;
+            a1->func_v11(-1)->mAlpha = 0x1f;
+            a1->func_v11(-1)->SetColor(0x7fff);
+            a1->func_v11(-1)->ClearSolidColor();
             if (mUnk_174) {
                 a1->mUnk_1f64 = 0xcb2cf;
             }
             if (a1->mUnk_21b0) {
                 (a1->func_v11(-1))->func_ov002_0210107c();
                 a1->func_v11(-1)->func_v5(1, 1);
-                a1->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
-                data_ov002_0212981c.func_ov002_020ea78c(a1->func_v11(-1)->func_v11());
-                data_ov002_02129858.func_ov002_020eb454(a1->func_v11(-1)->func_v11());
+                a1->func_v11(-1)->mHeightMotion.mUnk_04 = 0;
+                data_ov002_0212981c.func_ov002_020ea78c(a1->func_v11(-1)->GetPosition());
+                data_ov002_02129858.func_ov002_020eb454(a1->func_v11(-1)->GetPosition());
                 data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
                 *&a1->func_v11(-1)->mUnk_83c = -1;
             }
@@ -243,10 +243,10 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_cc = 2;
         }
         case 2:
-            a1->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
-            a1->func_v11(-1)->mUnk_13c = 0x1f;
-            a1->func_v11(-1)->func_v17(0x7fff);
-            a1->func_v11(-1)->func_v16();
+            a1->func_v11(-1)->mHeightMotion.mUnk_04 = 0;
+            a1->func_v11(-1)->mAlpha = 0x1f;
+            a1->func_v11(-1)->SetColor(0x7fff);
+            a1->func_v11(-1)->ClearSolidColor();
         case 3: {
             struct ScriptBlock *p;
             data_ov002_02128bfc.mUnk_00 = 0;
@@ -291,23 +291,23 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             d = func_ov002_020e18b4_inline2(&data_020bd32c) == 0 ? 0x6ac : 0x6a1;
                             c = 3;
                         }
-                        struct Unk02010668 *r = a1->mUnk_1e34.func_0200e724(d, c, 12, a1->func_ov002_020da150(i),
-                                                                            a1->func_ov002_020da180(i), 0, 0, 0, 0);
+                        struct ActorData *r = a1->mUnk_1e34.FindOrLoadData(d, c, 12, a1->func_ov002_020da150(i),
+                                                                           a1->func_ov002_020da180(i), 0, 0, 0, 0);
                         data_020bd32c.func_0205cd84(i, mUnk_d0[i], mUnk_118[i], mUnk_d8[i]);
                         CFieldActor *s = a1->func_ov002_020da1b0(i);
                         s->func_v4();
                         s = (CFieldActor *) data_ov002_02129858.func_02012934(s, 0);
-                        s->func_v10(&v);
-                        s->func_02010668(r, a1->func_ov002_020da418(i));
+                        s->SetPosition(&v);
+                        s->SetData(r, a1->func_ov002_020da418(i));
                         s->mUnk_08 = mUnk_118[i];
-                        s->func_v6();
+                        s->Enable();
                         s->func_v5(1, 0);
-                        s->func_02010968(0);
-                        s->func_02010a04(1, 0);
+                        s->SetFacingAngle(0);
+                        s->SetFacingMode(1, 0);
                         s->func_ov002_020ebef0((char *) mUnk_d8[i]);
-                        s->mUnk_148.mUnk_8a = 3;
+                        s->mDrawImp.mPolygonId = 3;
                         if (a1->mUnk_22b8 == 1) {
-                            s->mUnk_5e0.func_v7();
+                            s->mUnk_5e0.Disable();
                         } else {
                             s->func_ov002_020f6cf8();
                         }
@@ -319,9 +319,9 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     if (mUnk_120[i] != -1) {
                         s32 n = a1->func_ov002_020da32c();
                         Unk0205f25c *d = data_020bd37c.func_0205f25c(mUnk_120[i]);
-                        struct Unk02010668 *r =
-                            a1->mUnk_1e34.func_0200e724(d->mUnk_00 + 0x6b7, 3, 12, a1->func_ov002_020da130(n),
-                                                        a1->func_ov002_020da178(), 0, 0, 0, 0);
+                        struct ActorData *r =
+                            a1->mUnk_1e34.FindOrLoadData(d->mUnk_00 + 0x6b7, 3, 12, a1->func_ov002_020da130(n),
+                                                         a1->func_ov002_020da178(), 0, 0, 0, 0);
                         data_020bd32c.func_0205c790(mUnk_120[i], mUnk_148[i], -1);
                         CFieldPokemon *s = (CFieldPokemon *) (&data_ov002_0212981c)
                                                ->CActorManage::func_02012934(a1->func_ov002_020da190(n), 0);
@@ -335,17 +335,17 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         if (((u32) mUnk_148[i] >> 16 & 0xfff) == 0x803) {
                             func_ov002_020e18b4_inline8(&data_020bd32c, data_020bd2ac.func_0204eff4() == 1000);
                         }
-                        s->func_02010668(r, a1->func_ov002_020da3fc(n));
-                        s->func_v6();
-                        s->func_v10(a1->func_v11(-1)->func_v11());
-                        s->mUnk_f0.mUnk_04 = d->mUnk_53 << 12;
+                        s->SetData(r, a1->func_ov002_020da3fc(n));
+                        s->Enable();
+                        s->SetPosition(a1->func_v11(-1)->GetPosition());
+                        s->mHeightMotion.mUnk_04 = d->mUnk_53 << 12;
                         s->func_v5(1, 0);
-                        s->func_02010a04(1, 0);
+                        s->SetFacingMode(1, 0);
                         s->func_ov002_020f9d0c(d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
-                        s->mUnk_148.mUnk_8a = 4;
+                        s->mDrawImp.mPolygonId = 4;
                         a1->func_v13(-1)->func_ov002_020ea39c(s);
                         if (a1->mUnk_22b8 == 1) {
-                            s->mUnk_5e0.func_v7();
+                            s->mUnk_5e0.Disable();
                         } else {
                             func_ov002_020e18b4_inline6(s, (d->mUnk_4e << 12) / 64);
                             s->func_ov002_020f6cf8();
@@ -355,18 +355,17 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 }
                 for (s32 i = 0; i < 16; i++) {
                     if (mUnk_48[i] != -1) {
-                        struct Unk02010668 *r =
-                            a1->mUnk_1ea4.func_0200e724(mUnk_48[i], mUnk_88[i], 5, 0, 0, 0, 0, 0, 0);
+                        struct ActorData *r = a1->mUnk_1ea4.FindOrLoadData(mUnk_48[i], mUnk_88[i], 5, 0, 0, 0, 0, 0, 0);
                         CActor *s = data_ov002_02126138.func_02012934(NULL, 1);
-                        s->func_v10(&v);
-                        s->func_02010668(r, 0);
+                        s->SetPosition(&v);
+                        s->SetData(r, 0);
                         s->mUnk_08 = i | 0x40000000;
                         s->func_v5(1, 0);
-                        s->func_02010968(0);
-                        s->func_02010a04(1, 0);
-                        s->mUnk_148.mUnk_8a = 8;
+                        s->SetFacingAngle(0);
+                        s->SetFacingMode(1, 0);
+                        s->mDrawImp.mPolygonId = 8;
                         if (a1->mUnk_22b8 == 1) {
-                            ((CFieldActor *) s)->mUnk_5e0.func_v7();
+                            ((CFieldActor *) s)->mUnk_5e0.Disable();
                         }
                         mUnk_48[i] = -1;
                         mUnk_88[i] = 0;
@@ -451,23 +450,23 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 return;
             }
             s32 k = mUnk_170;
-            struct Unk02010668 *r = mUnk_04.mUnk_24;
+            struct ActorData *r = mUnk_04.mUnk_24;
             switch (k >> 12 & 0xf) {
                 case 2: {
                     CFieldPokemon *s =
                         (CFieldPokemon *) (&data_ov002_0212981c)->CActorManage::func_02012e2c(mUnk_148[k & 0xf]);
                     Unk0205f25c *d = s->mUnk_838;
-                    s->func_02010668(r, a1->func_ov002_020da3fc(k >> 4 & 0xf));
-                    s->func_v6();
-                    s->func_v10(a1->func_v11(-1)->func_v11());
-                    s->mUnk_f0.mUnk_04 = d->mUnk_53 << 12;
+                    s->SetData(r, a1->func_ov002_020da3fc(k >> 4 & 0xf));
+                    s->Enable();
+                    s->SetPosition(a1->func_v11(-1)->GetPosition());
+                    s->mHeightMotion.mUnk_04 = d->mUnk_53 << 12;
                     s->func_v5(1, 0);
-                    s->func_02010a04(1, 0);
+                    s->SetFacingMode(1, 0);
                     s->func_ov002_020f9d0c(d->mUnk_4a, d->mUnk_4b, d->mUnk_4c, d->mUnk_4d);
-                    s->mUnk_148.mUnk_8a = 4;
+                    s->mDrawImp.mPolygonId = 4;
                     a1->func_v13(-1)->func_ov002_020ea39c(s);
                     if (a1->mUnk_22b8 == 1) {
-                        s->mUnk_5e0.func_v7();
+                        s->mUnk_5e0.Disable();
                     } else {
                         func_ov002_020e18b4_inline6(s, (d->mUnk_4e << 12) / 64);
                         s->func_ov002_020f6cf8();
@@ -480,18 +479,18 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     CFieldActor *s = a1->func_ov002_020da1b0(i);
                     s->func_v4();
                     s = (CFieldActor *) data_ov002_02129858.func_02012934(s, 0);
-                    s->func_v10(&v);
-                    s->func_02010668(r, a1->func_ov002_020da418(i));
+                    s->SetPosition(&v);
+                    s->SetData(r, a1->func_ov002_020da418(i));
                     s->mUnk_08 = mUnk_118[i];
-                    s->func_v6();
+                    s->Enable();
                     s->func_v5(1, 0);
-                    s->func_02010968(0);
-                    s->func_02010a04(1, 0);
+                    s->SetFacingAngle(0);
+                    s->SetFacingMode(1, 0);
                     s->func_ov002_020ebef0((char *) mUnk_d8[i]);
-                    s->mUnk_148.mUnk_8a = 3;
+                    s->mDrawImp.mPolygonId = 3;
                     mUnk_cc = 4;
                     if (a1->mUnk_22b8 == 1) {
-                        s->mUnk_5e0.func_v7();
+                        s->mUnk_5e0.Disable();
                     } else {
                         s->func_ov002_020f6cf8();
                     }
@@ -499,17 +498,17 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 }
                 default: {
                     CActor *s = data_ov002_02126138.func_02012934(NULL, 1);
-                    s->func_v10(&v);
-                    s->func_02010668(r, 0);
+                    s->SetPosition(&v);
+                    s->SetData(r, 0);
                     s->mUnk_08 = mUnk_170 | 0x40000000;
                     s->func_v5(1, 0);
-                    s->func_02010968(0);
-                    s->func_02010a04(1, 0);
-                    s->mUnk_148.mUnk_8a = 8;
+                    s->SetFacingAngle(0);
+                    s->SetFacingMode(1, 0);
+                    s->mDrawImp.mPolygonId = 8;
                     mUnk_cc = 4;
                     data_ov002_02128bfc.mUnk_04++;
                     if (a1->mUnk_22b8 == 1) {
-                        ((CFieldActor *) s)->mUnk_5e0.func_v7();
+                        ((CFieldActor *) s)->mUnk_5e0.Disable();
                     }
                     return;
                 }
@@ -553,14 +552,14 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     }
 }
 
-void CFieldActor::func_v17(s32 a1) {
+void CFieldActor::SetColor(s32 a1) {
     mUnk_7da = a1;
 }
 
-void CFieldActor::func_v16() {
+void CFieldActor::ClearSolidColor() {
     CFieldActor *a0 = this;
-    (&a0->mUnk_148)->func_0201157c();
-    a0->func_v17(0x7fff);
+    (&a0->mDrawImp)->ClearSolidColor();
+    a0->SetColor(0x7fff);
 }
 
 void CFieldAuthoringEventState::func_v3() {}
@@ -589,8 +588,8 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
         mUnk_88[v1] = 0;
     }
     data_ov002_02126138.func_02012ae0();
-    a1->mUnk_1ea4.func_0200e978();
-    (a1->func_v11(-1))->func_02010a04(0, 0);
+    a1->mUnk_1ea4.DeleteAllData();
+    (a1->func_v11(-1))->SetFacingMode(0, 0);
     a1->mUnk_1f44->func_ov002_02105cac();
     if ((data_020bd32c.func_0205c3a4(0xb) != 0 || data_020bd32c.func_0205c3a4(0x12) != 0 ||
          data_020bd32c.func_0205c3a4(0x13) != 0) &&

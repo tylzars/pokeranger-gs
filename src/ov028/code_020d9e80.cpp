@@ -87,7 +87,7 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     s32 v3;
     s32 v4;
 
-    param_1->mUnk_17c.func_0200e978();
+    param_1->mUnk_17c.DeleteAllData();
     param_1->mUnk_1b4.func_ov028_020d59fc();
     param_1->mUnk_1d8->func_ov028_020d42a8();
     param_1->mUnk_178->func_ov028_020da7e0();
@@ -209,7 +209,7 @@ void CDemoErrorState::func_v4() {
 }
 
 void CDemoErrorState::func_ov028_020da254(CDemoContext *a1) {
-    a1->mUnk_17c.func_0200e978();
+    a1->mUnk_17c.DeleteAllData();
     a1->mUnk_1b4.func_ov028_020d59fc();
     a1->mUnk_1d8->func_ov028_020d42a8();
     a1->mUnk_178->func_ov028_020da7e0();

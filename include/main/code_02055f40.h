@@ -21,7 +21,7 @@ struct Unk02056f20B;
 struct Unk020b7c7c;
 struct Unkov002_020fe7dcC;
 struct Unkov002_020fe91cU;
-struct Unk02010668;
+struct ActorData;
 struct CFieldPokemonScriptManage;
 
 struct Unk02056f20 {
@@ -84,9 +84,9 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v12(struct Unk020031ac *a1, s32 a2);
-    virtual void func_v19(struct Unk02010a20T *a1);
-    virtual void func_v20(struct Unk02010a20T *a1);
+    virtual void StartMoveBySpeed(struct Unk020031ac *a1, s32 a2);
+    virtual void SaveState(struct Unk02010a20T *a1);
+    virtual void RestoreState(struct Unk02010a20T *a1);
     virtual void func_v36(s32 a1);
     virtual s32 func_v38();
     virtual void func_v48(s32 a1);
@@ -184,10 +184,10 @@ public:
     CCommuPokemon() : mUnk_1028(0x14000) {}
     virtual ~CCommuPokemon() {}
     virtual void func_v2(s32 a1);
-    virtual void func_v12(struct Unk020031ac *a1, s32 a2);
+    virtual void StartMoveBySpeed(struct Unk020031ac *a1, s32 a2);
     virtual void func_v50(s32 a1);
     virtual void func_v51(s32 a1);
-    virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7);
+    virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7);
     virtual void func_v35(s32 a1);
     virtual void func_v39() {}
     virtual void func_v48(s32 a1);

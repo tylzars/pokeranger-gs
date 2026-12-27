@@ -41,312 +41,318 @@
 
 struct Unk0200fbcc {
     /* 00 */ u8 pad_00[0x24];
-    /* 24 */ struct Unk0200fbccF *mUnk_24;
+    /* 24 */ struct Unk0200fbccF *mCellBanks;
     /* 28 */ u8 pad_28[0x8];
-    /* 30 */ s32 mUnk_30;
+    /* 30 */ s32 mOwnsMemory;
     /* 34 */ u8 pad_34[0x4];
-    /* 38 */ CActorG2dCell *mUnk_38;
+    /* 38 */ CActorG2dCell *mCellBuffer;
 };
 
 struct Unk0200fbccF {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ s32 mCharsIndex;
+    /* 04 */ s32 mCellCount;
+    /* 08 */ s32 mCells;
+    /* 0c */ s32 mPlainCells;
     /* 10 */ u8 pad_10[0x4];
 };
 
-static inline void func_0200fbcc_inline(struct Unk0200fbccF *f, s32 value, s32 count, s32 addr, BOOL half) {
-    f->mUnk_00 = value;
-    f->mUnk_04 = count;
-    f->mUnk_08 = addr;
+static inline void CreateG2dCells_inline(struct Unk0200fbccF *f, s32 value, s32 count, s32 addr, BOOL half) {
+    f->mCharsIndex = value;
+    f->mCellCount = count;
+    f->mCells = addr;
     if (half) {
-        f->mUnk_0c = f->mUnk_08 + (count << 2);
+        f->mPlainCells = f->mCells + (count << 2);
     } else {
-        f->mUnk_0c = 0;
+        f->mPlainCells = 0;
     }
 }
 
-s32 func_0200fbcc(struct Unk0200fbcc *a0, struct AcfHeader **a1, struct Unk0200ee10 *a2, s32 a3, s32 a4, s32 a5,
-                  s32 *a6, s32 *a7, CActorG2dCell *a8, s32 a9) {
-    struct Unk0200f4a8X *entries = a2->mUnk_1c;
-    s32 base = a2->mUnk_18;
+s32 CreateG2dCells(struct Unk0200fbcc *actorData, struct AcfHeader **archive, struct ActorFileHeader *header,
+                   s32 cellArray, s32 kindMask, s32 loadFlags, s32 *charsSlots, s32 *bankSlots,
+                   CActorG2dCell *cellBuffer, s32 a9) {
+    struct ActorCellBankInfo *entries = header->mCellBankInfos;
+    s32 base = header->mFirstCellFileIndex;
     s32 size = 0;
-    for (unsigned long i = 0; i < a2->mUnk_0a; i++) {
-        if (a4 & entries[i].mUnk_00) {
-            size += entries[i].mUnk_08 * sizeof(CActorG2dCell);
-            size += GetAcfFileSize(a1, base + (s32) i);
+    for (unsigned long i = 0; i < header->mCellBankCount; i++) {
+        if (kindMask & entries[i].mKindMask) {
+            size += entries[i].mCellCount * sizeof(CActorG2dCell);
+            size += GetAcfFileSize(archive, base + (s32) i);
         }
     }
-    if (a8) {
-        a0->mUnk_38 = a8;
+    if (cellBuffer) {
+        actorData->mCellBuffer = cellBuffer;
     } else {
-        a0->mUnk_38 = (CActorG2dCell *) AllocMemory(size, 4);
-        a0->mUnk_30 |= 1;
+        actorData->mCellBuffer = (CActorG2dCell *) AllocMemory(size, 4);
+        actorData->mOwnsMemory |= 1;
     }
     s32 n = 0;
-    CActorG2dCell *cells = a0->mUnk_38;
-    for (unsigned long i = 0; i < a2->mUnk_0a; i++) {
-        a7[i] = -1;
-        if (a4 & entries[i].mUnk_00) {
+    CActorG2dCell *cells = actorData->mCellBuffer;
+    for (unsigned long i = 0; i < header->mCellBankCount; i++) {
+        bankSlots[i] = -1;
+        if (kindMask & entries[i].mKindMask) {
             CActorG2dCell *cell = cells;
-            cells = cells + entries[i].mUnk_08;
-            s32 *data = (s32 *) func_0201025c(a1, base + (s32) i);
-            if (data != 0) {
+            cells = cells + entries[i].mCellCount;
+            s32 *data = (s32 *) FindAcfFileData(archive, base + (s32) i);
+            if (data != NULL) {
                 u16 *bank;
-                ((struct Unk02010668 *) a0)->func_0200edb8(data, (struct Unk0200bb78 **) cells);
+                ((struct ActorData *) actorData)->Uncompress(data, (struct Unk0200bb78 **) cells);
                 UnpackCellBankFile(cells, (NNSG2dCellDataBank **) &bank);
-                func_0200fbcc_inline(&a0->mUnk_24[n], a6[entries[n].mUnk_04], *bank, a3, (a5 & 0x40) != 0);
-                if (a5 & 0x40) {
-                    a3 += *bank << 2;
+                CreateG2dCells_inline(&actorData->mCellBanks[n], charsSlots[entries[n].mCharsIndex], *bank, cellArray,
+                                      (loadFlags & 0x40) != 0);
+                if (loadFlags & 0x40) {
+                    cellArray += *bank << 2;
                 } else {
-                    a3 += *bank << 3;
+                    cellArray += *bank << 3;
                 }
                 for (u32 j = 0; j < *bank; j++) {
                     NNSG2dCellDataWithBR *data = NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) bank, (u16) j);
                     new (cell) CActorG2dCell(data);
                     cell++;
                 }
-                cells = (CActorG2dCell *) ((u8 *) cells + GetAcfFileSize(a1, base + (s32) i));
-                a7[i] = n;
+                cells = (CActorG2dCell *) ((u8 *) cells + GetAcfFileSize(archive, base + (s32) i));
+                bankSlots[i] = n;
                 n++;
             }
         }
     }
-    return a3;
+    return cellArray;
 }
 
-struct Unk0200fe58C *Unk02010668::func_0200fe58(struct Unk0200da64C *a1) {
-    return &mUnk_24[a1->mUnk_08];
+struct ActorCellBank *ActorData::GetCellBank(struct ActorAnim *anim) {
+    return &mCellBanks[anim->mCellBankIndex];
 }
 
-Unk0200da64C *Unk02010668::func_0200fe6c(s32 a1) {
-    u32 v1 __attribute__((aligned(4)));
-    Unk0200da64C *v2;
+ActorAnim *ActorData::FindAnim(s32 animId) {
+    u32 i __attribute__((aligned(4)));
+    ActorAnim *anims;
 
-    v1 = 0;
-    if (v1 < mUnk_14) {
-        v2 = mUnk_28;
+    i = 0;
+    if (i < mAnimCount) {
+        anims = mAnims;
         do {
-            if (a1 == v2[v1].mUnk_00) {
-                return &mUnk_28[v1];
+            if (animId == anims[i].mId) {
+                return &mAnims[i];
             }
-            v1++;
-        } while (v1 < mUnk_14);
+            i++;
+        } while (i < mAnimCount);
     }
-    return 0;
+    return NULL;
 }
 
-struct Unk02010668 *func_0200feac(NNSG2dBinaryFileHeader *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                                  s32 a8, s32 a9) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    struct Unk0200ee10 *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    u32 v9;
-    s32 *v10;
-    s32 v11;
-    u32 v13;
-    struct Unk0200f4a8X *v14;
-    s32 v15;
-    u32 v17;
-    struct Unk020031ac *v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    struct Unk02010668 *v22;
-    s32 v23;
-    struct AcfHeader *sp20;
+struct ActorData *CreateActorData(NNSG2dBinaryFileHeader *file, s32 fileId, s32 kindMask, s32 loadFlags, s32 buffer,
+                                  s32 bufferSize, s32 charAddress, s32 charArg, s32 paletteAddress, s32 paletteArg) {
+    s32 idCopy __attribute__((aligned(4)));
+    s32 charsCount;
+    struct ActorFileHeader *header;
+    s32 cellBankCount;
+    s32 animCount;
+    s32 ownsMemory;
+    u32 i;
+    s32 *kindMasks;
+    s32 charsMask;
+    u32 j;
+    struct ActorCellBankInfo *infos;
+    s32 bankMask;
+    u32 k;
+    struct Unk020031ac *animInfos;
+    s32 animMask;
+    s32 size;
+    s32 alignedSize;
+    struct ActorData *actorData;
+    s32 arrays;
+    struct AcfHeader *archive;
 
-    v1 = a1;
-    v2 = 0;
-    sp20 = 0;
-    s32 v3 = a4;
-    SetAcfHeader(&sp20, (struct AcfHeader *) a0);
-    v4 = (struct Unk0200ee10 *) GetAcfFileData(&sp20, v2);
-    v4->mUnk_14 = (s32 *) ((s32) v4 + (s32) v4->mUnk_14);
-    v5 = v2;
-    v4->mUnk_1c = (struct Unk0200f4a8X *) ((s32) v4 + (s32) v4->mUnk_1c);
-    v6 = v2;
-    v4->mUnk_24 = (struct Unk020031ac *) ((s32) v4 + (s32) v4->mUnk_24);
-    v7 = v2;
-    u32 v8 = v4->mUnk_09;
-    v9 = 0;
-    if (v9 < v8) {
-        v10 = v4->mUnk_14;
+    idCopy = fileId;
+    charsCount = 0;
+    archive = NULL;
+    s32 freeBuffer = buffer;
+    SetAcfHeader(&archive, (struct AcfHeader *) file);
+    header = (struct ActorFileHeader *) GetAcfFileData(&archive, charsCount);
+    header->mCharsKindMasks = (s32 *) ((s32) header + (s32) header->mCharsKindMasks);
+    cellBankCount = charsCount;
+    header->mCellBankInfos = (struct ActorCellBankInfo *) ((s32) header + (s32) header->mCellBankInfos);
+    animCount = charsCount;
+    header->mAnimInfos = (struct Unk020031ac *) ((s32) header + (s32) header->mAnimInfos);
+    ownsMemory = charsCount;
+    u32 charsTotal = header->mCharsCount;
+    i = 0;
+    if (i < charsTotal) {
+        kindMasks = header->mCharsKindMasks;
         do {
-            v11 = v10[v9];
-            v9++;
-            if ((a2 & v11) != 0) {
-                v2++;
+            charsMask = kindMasks[i];
+            i++;
+            if ((kindMask & charsMask) != 0) {
+                charsCount++;
             }
-        } while (v9 < v8);
+        } while (i < charsTotal);
     }
-    u32 v12 = v4->mUnk_0a;
-    v13 = 0;
-    if (v13 < v12) {
-        v14 = v4->mUnk_1c;
+    u32 banksTotal = header->mCellBankCount;
+    j = 0;
+    if (j < banksTotal) {
+        infos = header->mCellBankInfos;
         do {
-            v15 = v14[v13].mUnk_00;
-            v13++;
-            if ((a2 & v15) != 0) {
-                v5++;
+            bankMask = infos[j].mKindMask;
+            j++;
+            if ((kindMask & bankMask) != 0) {
+                cellBankCount++;
             }
-        } while (v13 < v12);
+        } while (j < banksTotal);
     }
-    u32 v16 = v4->mUnk_0b;
-    v17 = 0;
-    if (v17 < v16) {
-        v18 = v4->mUnk_24;
+    u32 animsTotal = header->mAnimCount;
+    k = 0;
+    if (k < animsTotal) {
+        animInfos = header->mAnimInfos;
         do {
-            v19 = v18[v17].mUnk_00;
-            v17++;
-            if ((a2 & v19) != 0) {
-                v6++;
+            animMask = animInfos[k].mUnk_00;
+            k++;
+            if ((kindMask & animMask) != 0) {
+                animCount++;
             }
-        } while (v17 < v16);
+        } while (k < animsTotal);
     }
-    v20 = func_0201009c(&sp20, v2, v5, v6, a2, a3);
-    if (v3 != 0) {
-        v21 = (v20 + 3) & ~3;
-        v22 = (struct Unk02010668 *) v3;
-        a5 -= v21;
-        v3 += v21;
+    size = MeasureActorData(&archive, charsCount, cellBankCount, animCount, kindMask, loadFlags);
+    if (freeBuffer != 0) {
+        alignedSize = (size + 3) & ~3;
+        actorData = (struct ActorData *) freeBuffer;
+        bufferSize -= alignedSize;
+        freeBuffer += alignedSize;
     } else {
-        v22 = (struct Unk02010668 *) AllocMemory(v20, 4);
-        v7 = 1;
+        actorData = (struct ActorData *) AllocMemory(size, 4);
+        ownsMemory = 1;
     }
-    v23 = (s32) v22 + 0x3c;
-    if (v22 != 0) {
-        v22 = func_0200ed48(v22, v2, v5, v6, v23, v7);
+    arrays = (s32) actorData + 0x3c;
+    if (actorData != NULL) {
+        actorData = ConstructActorData(actorData, charsCount, cellBankCount, animCount, arrays, ownsMemory);
     }
-    v22->func_0200ee10(&sp20, v1, a2, a3, v3, a5, a6, a7, a8, a9);
-    return v22;
+    actorData->LoadData(&archive, idCopy, kindMask, loadFlags, freeBuffer, bufferSize, charAddress, charArg,
+                        paletteAddress, paletteArg);
+    return actorData;
 }
 
-void Unk02010668::func_0201006c() {
+void ActorData::Delete() {
     s32 v1;
 
-    if (this == 0) {
+    if (this == NULL) {
         return;
     }
-    v1 = func_0200ed34();
-    func_0200eda4();
+    v1 = IsMemoryOwned();
+    Release();
     if (v1 == 0) {
         return;
     }
     FreeMemory(this);
 }
 
-s32 func_0201009c(struct AcfHeader **a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Unk0200ee10 *v1 __attribute__((aligned(4)));
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    u32 v8;
-    struct Unk0200f4a8X *v10;
+s32 MeasureActorData(struct AcfHeader **archive, s32 charsCount, s32 cellBankCount, s32 animCount, s32 kindMask,
+                     s32 loadFlags) {
+    struct ActorFileHeader *header __attribute__((aligned(4)));
+    u32 plainFlag;
+    s32 omitsPlain;
+    s32 size;
+    s32 paletteFile;
+    u32 charsIndex;
+    struct ActorCellBankInfo *infos;
 
-    v1 = (struct Unk0200ee10 *) GetAcfFileData(a0, 0);
-    s32 v2 = (a1 << 3) + 0x3c + (a3 << 2);
-    v3 = a5 & 0x40;
-    v4 = v3;
-    if (v3 != 0) {
-        v5 = v2 + (a2 << 2);
+    header = (struct ActorFileHeader *) GetAcfFileData(archive, 0);
+    s32 fixedSize = (charsCount << 3) + 0x3c + (animCount << 2);
+    plainFlag = loadFlags & 0x40;
+    omitsPlain = plainFlag;
+    if (plainFlag != 0) {
+        size = fixedSize + (cellBankCount << 2);
     } else {
-        v5 = v2 + (a2 << 3);
+        size = fixedSize + (cellBankCount << 3);
     }
-    v6 = v1->mUnk_0c;
-    if ((a5 & 2) != 0 && func_0201025c(a0, v6) != 0) {
-        v5 += GetAcfFileSize(a0, v6);
+    paletteFile = header->mPaletteFileIndex;
+    if ((loadFlags & 2) != 0 && FindAcfFileData(archive, paletteFile) != NULL) {
+        size += GetAcfFileSize(archive, paletteFile);
     }
-    s32 v7 = v1->mUnk_10;
-    if ((a5 & 0xa) != 0) {
-        v8 = 0;
-        if (v8 < v1->mUnk_09) {
+    s32 firstCharsFile = header->mFirstCharsFileIndex;
+    if ((loadFlags & 0xa) != 0) {
+        charsIndex = 0;
+        if (charsIndex < header->mCharsCount) {
             do {
-                if ((a4 & v1->mUnk_14[v8]) != 0 && func_0201025c(a0, v7 + v8) != 0) {
-                    v5 += GetAcfFileSize(a0, v7 + v8);
+                if ((kindMask & header->mCharsKindMasks[charsIndex]) != 0 &&
+                    FindAcfFileData(archive, firstCharsFile + charsIndex) != NULL) {
+                    size += GetAcfFileSize(archive, firstCharsFile + charsIndex);
                 }
-                v8++;
-            } while (v8 < v1->mUnk_09);
+                charsIndex++;
+            } while (charsIndex < header->mCharsCount);
         }
     }
-    v10 = v1->mUnk_1c;
-    if (v4 != 0) {
+    infos = header->mCellBankInfos;
+    if (omitsPlain != 0) {
         u32 i = 0;
-        u32 n = v1->mUnk_0a;
-        v5 = v5 + a2 * 0x14;
-        if (i < n) {
+        u32 bankTotal = header->mCellBankCount;
+        size = size + cellBankCount * 0x14;
+        if (i < bankTotal) {
             do {
-                if ((a4 & v10[i].mUnk_00) != 0) {
-                    v5 += v10[i].mUnk_08 << 2;
+                if ((kindMask & infos[i].mKindMask) != 0) {
+                    size += infos[i].mCellCount << 2;
                 }
                 i++;
-            } while (i < n);
+            } while (i < bankTotal);
         }
     } else {
         u32 i = 0;
-        u32 n = v1->mUnk_0a;
-        v5 = v5 + a2 * 0x28;
-        if (i < n) {
+        u32 bankTotal = header->mCellBankCount;
+        size = size + cellBankCount * 0x28;
+        if (i < bankTotal) {
             do {
-                if ((a4 & v10[i].mUnk_00) != 0) {
-                    v5 += v10[i].mUnk_08 << 3;
+                if ((kindMask & infos[i].mKindMask) != 0) {
+                    size += infos[i].mCellCount << 3;
                 }
                 i++;
-            } while (i < n);
+            } while (i < bankTotal);
         }
     }
-    v5 = v5 + (a3 << 4);
-    u32 v16 = 0;
-    s32 v15 = v1->mUnk_20;
-    if (v16 < v1->mUnk_0b) {
+    size = size + (animCount << 4);
+    u32 animIndex = 0;
+    s32 firstAnimFile = header->mFirstAnimFileIndex;
+    if (animIndex < header->mAnimCount) {
         do {
-            if ((a4 & v1->mUnk_24[v16].mUnk_00) != 0 && func_0201025c(a0, v15 + v16) != 0) {
-                v5 += GetAcfFileSize(a0, v15 + v16);
+            if ((kindMask & header->mAnimInfos[animIndex].mUnk_00) != 0 &&
+                FindAcfFileData(archive, firstAnimFile + animIndex) != NULL) {
+                size += GetAcfFileSize(archive, firstAnimFile + animIndex);
             }
-            v16++;
-        } while (v16 < v1->mUnk_0b);
+            animIndex++;
+        } while (animIndex < header->mAnimCount);
     }
-    return v5;
+    return size;
 }
 
-void *func_0201025c(struct AcfHeader **a0, u32 a1) {
-    if (a1 >= (*a0)->mUnk_0c) {
-        return 0;
+void *FindAcfFileData(struct AcfHeader **archive, u32 fileIndex) {
+    if (fileIndex >= (*archive)->mUnk_0c) {
+        return NULL;
     }
-    return GetAcfFileData(a0, a1);
+    return GetAcfFileData(archive, fileIndex);
 }
 
-void func_0201027c(CTextureBase **a0, NNSG2dCharacterData *a1, s32 a2) {
-    *a0 = gTexturePool.CreateTexture1D(a1, a2, 0);
+void CreateCharsTexture(CTextureBase **texture, NNSG2dCharacterData *charData, s32 format) {
+    *texture = gTexturePool.CreateTexture1D(charData, format, 0);
 }
 
-void func_0201029c(CTextureBase **a0) {
-    CTextureBase *v1;
+void DeleteCharsTexture(CTextureBase **texture) {
+    CTextureBase *old;
 
-    v1 = *a0;
-    if (v1 == 0) {
+    old = *texture;
+    if (old == NULL) {
         return;
     }
-    gTexturePool.DeleteTexture(v1);
-    *a0 = 0;
+    gTexturePool.DeleteTexture(old);
+    *texture = NULL;
 }
 
-void func_020102c8(struct Unk0200f478 *a0, NNSG2dPaletteData *a1) {
-    a0->mUnk_00 = gPalettePool.CreatePalette(a1, 0);
+void CreateActorPalette(struct ActorPalette *palette, NNSG2dPaletteData *paletteData) {
+    palette->mPalette = gPalettePool.CreatePalette(paletteData, 0);
 }
 
-void Unk0200f478::func_020102e8() {
-    struct TexturePalette *v1;
+void ActorPalette::Release() {
+    struct TexturePalette *palette;
 
-    v1 = mUnk_00;
-    if (v1 == 0) {
+    palette = mPalette;
+    if (palette == NULL) {
         return;
     }
-    gPalettePool.DeletePalette(v1);
-    mUnk_00 = 0;
+    gPalettePool.DeletePalette(palette);
+    mPalette = NULL;
 }

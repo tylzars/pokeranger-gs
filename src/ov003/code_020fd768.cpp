@@ -214,17 +214,17 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             break;
         }
         case 25:
-            return v1->func_v11()->mUnk_00;
+            return v1->GetPosition()->mUnk_00;
         case 26:
-            return v1->func_v11()->mUnk_04;
+            return v1->GetPosition()->mUnk_04;
         case 27:
-            return v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08;
+            return v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08;
         case 28:
-            return v1->func_v11()->mUnk_00;
+            return v1->GetPosition()->mUnk_00;
         case 29:
-            return v1->func_v11()->mUnk_04;
+            return v1->GetPosition()->mUnk_04;
         case 30:
-            return v1->mUnk_124;
+            return v1->mFacingAngle;
         case 31:
             return v1->mUnk_1ea;
         case 32: {
@@ -293,22 +293,22 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
             s32 p3 = a0->mUnk_10;
-            v1->func_v9(p1, p2);
-            v1->mUnk_f0.mUnk_04 = p3;
+            v1->SetPositionXY(p1, p2);
+            v1->mHeightMotion.mUnk_04 = p3;
             break;
         }
         case 56: {
             s32 p1 = a0->mUnk_08;
-            s32 v10 = v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08;
-            v1->mUnk_f0.mUnk_04 = 0;
-            v1->mUnk_f0.func_02013e58(v10, p1);
+            s32 v10 = v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08;
+            v1->mHeightMotion.mUnk_04 = 0;
+            v1->mHeightMotion.func_02013e58(v10, p1);
             v1->CActor::func_v2(0);
             break;
         }
         case 57: {
             s32 p1 = a0->mUnk_08;
             s32 p2 = a0->mUnk_0c;
-            v1->mUnk_f0.func_02013d90(p1, p2, 0);
+            v1->mHeightMotion.func_02013d90(p1, p2, 0);
             break;
         }
     }

@@ -45,7 +45,7 @@
 static inline BOOL func_ov002_020e0920_inline(CFieldContext *a0, Unk020031ac *a1) {
     CFieldPlayer *v1 = a0->func_v11(-1);
     UnkStruct_020f8854 *v2 = a0->mUnk_1df4;
-    return v2->func_ov002_020f88ac(a0->func_v11(-1)->func_v11(), a1, v1->mUnk_800, 6, NULL, NULL, NULL, 1);
+    return v2->func_ov002_020f88ac(a0->func_v11(-1)->GetPosition(), a1, v1->mUnk_800, 6, NULL, NULL, NULL, 1);
 }
 
 void CFieldGetoffPokemonState::func_v0(CFieldContext *a1) {
@@ -83,19 +83,19 @@ void CFieldGetoffPokemonState::func_v0(CFieldContext *a1) {
     data_020bd32c.func_0205c3a4_inline()->mUnk_2e = -1;
     a1->func_v11(-1)->mUnk_83c = -1;
     mUnk_64 = 0;
-    Unk020031ac b20 = *a1->func_v11(-1)->func_v11();
+    Unk020031ac b20 = *a1->func_v11(-1)->GetPosition();
     b20.mUnk_00 += 0xa000;
     b20.mUnk_04 -= 0xa000;
     if (func_ov002_020e0920_inline(a1, &b20)) {
-        b20 = *a1->func_v11(-1)->func_v11();
+        b20 = *a1->func_v11(-1)->GetPosition();
         b20.mUnk_00 -= 0xa000;
         b20.mUnk_04 -= 0xa000;
         if (func_ov002_020e0920_inline(a1, &b20)) {
-            b20 = *a1->func_v11(-1)->func_v11();
+            b20 = *a1->func_v11(-1)->GetPosition();
             b20.mUnk_00 += 0xc000;
             b20.mUnk_04 += 0x10000;
             if (func_ov002_020e0920_inline(a1, &b20)) {
-                b20 = *a1->func_v11(-1)->func_v11();
+                b20 = *a1->func_v11(-1)->GetPosition();
                 b20.mUnk_00 -= 0xc000;
                 b20.mUnk_04 += 0x10000;
                 if (func_ov002_020e0920_inline(a1, &b20)) {
@@ -155,12 +155,12 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             break;
         case 3:
             mUnk_10 = data_ov002_02126138.func_02012934(NULL, 1);
-            mUnk_10->func_v10(a->func_v11(-1)->func_v11());
-            mUnk_10->func_02010668(mUnk_0c, 0);
+            mUnk_10->SetPosition(a->func_v11(-1)->GetPosition());
+            mUnk_10->SetData(mUnk_0c, 0);
             mUnk_10->func_ov002_020e71a8_inline(mUnk_60);
             mUnk_10->func_v5(1, 0);
-            mUnk_10->func_02010968(0);
-            mUnk_10->func_02010a04(1, 0);
+            mUnk_10->SetFacingAngle(0);
+            mUnk_10->SetFacingMode(1, 0);
             mUnk_04 = 4;
             break;
         case 4:
@@ -169,8 +169,8 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             }
             break;
         case 5: {
-            mUnk_10->func_v6();
-            struct Unk020031ac w = *mUnk_10->func_v11();
+            mUnk_10->Enable();
+            struct Unk020031ac w = *mUnk_10->GetPosition();
             switch (mUnk_64) {
                 case 0:
                 default:
@@ -190,30 +190,30 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
                     w.mUnk_04 += 0x10000;
                     break;
             }
-            mUnk_10->func_v12(&w, 0x2000);
+            mUnk_10->StartMoveBySpeed(&w, 0x2000);
             mUnk_10->func_v5(2, 0);
             (a->func_v11(-1))->func_ov002_0210107c();
             a->func_v11(-1)->func_v5(1, 1);
-            a->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
-            a->func_v11(-1)->func_02010968(0x4000);
-            data_ov002_0212981c.func_ov002_020ea78c(a->func_v11(-1)->func_v11());
-            data_ov002_02129858.func_ov002_020eb454(a->func_v11(-1)->func_v11());
+            a->func_v11(-1)->mHeightMotion.mUnk_04 = 0;
+            a->func_v11(-1)->SetFacingAngle(0x4000);
+            data_ov002_0212981c.func_ov002_020ea78c(a->func_v11(-1)->GetPosition());
+            data_ov002_02129858.func_ov002_020eb454(a->func_v11(-1)->GetPosition());
             CActor *c = a->mUnk_12c;
             if (c != NULL) {
-                c->func_v10(a->func_v11(-1)->func_v11());
+                c->SetPosition(a->func_v11(-1)->GetPosition());
             }
             a->mUnk_2184->func_0205a4f4(0);
-            a->func_v11(-1)->mUnk_148.func_02011524();
-            a->func_v11(-1)->mUnk_148.func_02011558();
-            a->func_v11(-1)->mUnk_f0.func_02013e78(0x1a000, 0, -0x3000, 0x333);
+            a->func_v11(-1)->mDrawImp.ClearAfterimages();
+            a->func_v11(-1)->mDrawImp.ClearOutline();
+            a->func_v11(-1)->mHeightMotion.func_02013e78(0x1a000, 0, -0x3000, 0x333);
             a->func_v11(-1)->func_v5(0x100, 0);
             data_020b617c.func_0202208c(8);
             CFieldPlayer *v1 = a->func_v11(-1);
-            a->mUnk_1dfc.func_0200e920(v1->mUnk_820);
+            a->mUnk_1dfc.DeleteData(v1->mUnk_820);
             CFieldPlayer *v2 = a->func_v11(-1);
             v2->mUnk_820 = NULL;
             CFieldPlayer *v3 = a->func_v11(-1);
-            a->mUnk_1dfc.func_0200e920(v3->mUnk_824);
+            a->mUnk_1dfc.DeleteData(v3->mUnk_824);
             CFieldPlayer *v4 = a->func_v11(-1);
             v4->mUnk_824 = NULL;
             a->func_ov002_020da258();
@@ -221,17 +221,17 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             break;
         }
         case 6:
-            if (mUnk_10->func_v13() != 0) {
+            if (mUnk_10->IsMoving() != 0) {
                 return;
             }
             mUnk_10->func_v5(1, 0);
-            mUnk_10->func_02010968((u16) ((mUnk_64 & 1) != 0 ? 0x6000 : 0x2000));
+            mUnk_10->SetFacingAngle((u16) ((mUnk_64 & 1) != 0 ? 0x6000 : 0x2000));
             mUnk_04 = 7;
         case 7:
-            if (a->func_v11(-1)->mUnk_f0.func_ov002_020e71a8_inline()) {
+            if (a->func_v11(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
                 return;
             }
-            a->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
+            a->func_v11(-1)->mHeightMotion.mUnk_04 = 0;
             a->func_v11(-1)->func_v5(0x200, 0);
             mUnk_08 = 0;
             mUnk_04 = 8;
@@ -267,7 +267,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             break;
         case 12:
             func_ov002_020e0dc4_inline2(&data_ov002_02126138, mUnk_10);
-            a->mUnk_1ea4.func_0200e978();
+            a->mUnk_1ea4.DeleteAllData();
             mUnk_04 = 13;
             break;
         case 13:

@@ -125,8 +125,8 @@ void CFieldNpc::func_v2(s32 a1) {
     CFieldContext *v2;
 
     CFieldActor::func_v2(a1);
-    v1 = func_v11()->mUnk_04;
-    mUnk_81c.mUnk_08.mUnk_00 = func_v11()->mUnk_00 - 0x8000;
+    v1 = GetPosition()->mUnk_04;
+    mUnk_81c.mUnk_08.mUnk_00 = GetPosition()->mUnk_00 - 0x8000;
     mUnk_81c.mUnk_08.mUnk_04 = v1 - 0x8000;
     mUnk_81c.mUnk_08.mUnk_08 = 0x10000;
     mUnk_81c.mUnk_08.mUnk_0c = 0x10000;
@@ -136,10 +136,10 @@ void CFieldNpc::func_v2(s32 a1) {
         return;
     }
     Unk020031ac p = v2->mUnk_b0.mUnk_70;
-    if (AbsValue(p.mUnk_00 - func_v11()->mUnk_00) >= 0xc0000) {
+    if (AbsValue(p.mUnk_00 - GetPosition()->mUnk_00) >= 0xc0000) {
         return;
     }
-    if (AbsValue(p.mUnk_04 - func_v11()->mUnk_04) >= 0xa0000) {
+    if (AbsValue(p.mUnk_04 - GetPosition()->mUnk_04) >= 0xa0000) {
         return;
     }
     data_ov002_021298b0.func_ov002_020ec880(&mUnk_808, 1);
@@ -173,9 +173,9 @@ s32 CFieldNpc::func_v0(s32 a1, s32 a2) {
     s32 v3;
     s32 v4;
 
-    func_v11();
-    v1 = func_v11()->mUnk_00 + (mUnk_7fc << 0xc);
-    v2 = func_v11()->mUnk_04 + (mUnk_7fe << 0xc);
+    GetPosition();
+    v1 = GetPosition()->mUnk_00 + (mUnk_7fc << 0xc);
+    v2 = GetPosition()->mUnk_04 + (mUnk_7fe << 0xc);
     v3 = mUnk_800 << 0xc;
     v4 = mUnk_802 << 0xc;
     return func_ov002_021061a4_inline(v1, v2, v3, v4, Unk020031acB(a1, a2));
@@ -189,7 +189,7 @@ s32 CFieldNpc::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
             struct UnkS32x4 v3;
             struct UnkS32x4 v2;
 
-            WorldToScreen(&a1->mUnk_b0.mUnk_00.mPos, func_v11(), &v1);
+            WorldToScreen(&a1->mUnk_b0.mUnk_00.mPos, GetPosition(), &v1);
             v3.mUnk_00 = v1.mUnk_00 + (mUnk_7fc << 0xc);
             v3.mUnk_04 = v1.mUnk_04 + (mUnk_7fe << 0xc);
             v3.mUnk_08 = mUnk_800 << 0xc;

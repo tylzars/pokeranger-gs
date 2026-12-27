@@ -14,7 +14,7 @@ void CSignMemoContext::func_ov030_020d05e0() {
     data_ov030_020d5e20 = this;
     mUnk_04.mPos.mUnk_00 = 0x80000;
     mUnk_04.mPos.mUnk_04 = 0x60000;
-    mUnk_18.func_0200e4f0(0x10);
+    mUnk_18.Init(0x10);
     mUnk_60 = -1;
     mUnk_58 = 0;
     mUnk_68 = 3;
@@ -34,7 +34,7 @@ void func_ov030_020d0644(CSignMemoContext *a0) {
     if (v1 != 0) {
         v1->func_v5(a0);
     }
-    a0->mUnk_18.func_0200e588();
+    a0->mUnk_18.Release();
     data_ov030_020d5e20 = 0;
     for (v2 = 0; v2 < a0->mUnk_8c; v2++) {
         gMessageFiles.Unload(a0->mUnk_6c[v2]);

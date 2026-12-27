@@ -86,9 +86,9 @@ void CWaterPlayer::func_v2(s32 a1) {
     }
     func_ov023_020d6c0c();
     CWaterActor::func_v2(a1);
-    mUnk_1dc.mUnk_00 = mUnk_1e8 + func_v11()->mUnk_00;
-    v4 = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08;
-    s32 ty = mUnk_1ec + func_v11()->mUnk_04;
+    mUnk_1dc.mUnk_00 = mUnk_1e8 + GetPosition()->mUnk_00;
+    v4 = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08;
+    s32 ty = mUnk_1ec + GetPosition()->mUnk_04;
     mUnk_1dc.mUnk_04 = ty + v4;
     func_ov023_020d7030();
     v1 = &mUnk_340;
@@ -97,17 +97,17 @@ void CWaterPlayer::func_v2(s32 a1) {
         *&mUnk_1d8 = (*(volatile u32 *) &mUnk_1d8 & ~0x4000000) | 0x8000000;
     }
     v2 = &mUnk_740;
-    if (v2->mUnk_04_0) {
+    if (v2->mEnabled) {
         v2->func_v2(a1);
-        if (v2->mUnk_20.func_ov003_020efebc_inline() == 1) {
-            v2->func_v7();
+        if (v2->mAnimPlayer.func_ov003_020efebc_inline() == 1) {
+            v2->Disable();
         }
     }
     if (mUnk_1d8 & 0x2000000) {
         mUnk_918.func_ov023_020d75f4(1);
     }
     if (mUnk_1d8 & 0x400000) {
-        Unk020031ac v3 = *func_v11();
+        Unk020031ac v3 = *GetPosition();
         data_020b6468.func_02025dfc(0x1e, mUnk_950, &v3);
     }
 }
@@ -117,7 +117,7 @@ void CWaterPlayer::func_v3() {
     if ((mUnk_1d8 & 0x8000000) != 0) {
         mUnk_340.func_0204f71c();
     }
-    if (mUnk_740.mUnk_04_0) {
+    if (mUnk_740.mEnabled) {
         mUnk_740.func_v3();
     }
     if ((mUnk_1d8 & 0x2000000) == 0) {
@@ -131,9 +131,9 @@ static inline s32 func_ov023_020d69ec_distance(const struct Unk020031ac *a, cons
 }
 
 static inline void func_ov023_020d69ec_setPosition(CWaterPlayer *a0, s32 x, s32 y) {
-    a0->mUnk_b0.mUnk_00 = 1;
-    a0->mUnk_b0.mUnk_14.mUnk_00 = x;
-    a0->mUnk_b0.mUnk_14.mUnk_04 = y;
+    a0->mMover.mUnk_00 = 1;
+    a0->mMover.mUnk_14.mUnk_00 = x;
+    a0->mMover.mUnk_14.mUnk_04 = y;
 }
 
 void CWaterPlayer::func_ov023_020d69ec(struct Unk020031ac *a1) {
@@ -144,7 +144,7 @@ void CWaterPlayer::func_ov023_020d69ec(struct Unk020031ac *a1) {
     s32 v2;
     s32 v7;
 
-    v1 = func_v11();
+    v1 = GetPosition();
     v2 = func_ov023_020d69ec_distance(a1, v1);
     if (mUnk_1d8 & 0x800000) {
         v3 = mUnk_738;
@@ -187,9 +187,9 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         func_v5(1, v1);
         v3 = mUnk_728;
         v4 = FX_SinIdx(v3);
-        mUnk_148.mUnk_22 = v3;
-        mUnk_148.mUnk_24 = v4;
-        mUnk_148.mUnk_28 = FX_CosIdx(mUnk_148.mUnk_22);
+        mDrawImp.mAngle = v3;
+        mDrawImp.mSin = v4;
+        mDrawImp.mCos = FX_CosIdx(mDrawImp.mAngle);
         v5 = mUnk_738 + mUnk_73c;
         mUnk_738 = v5;
         d = &data_ov023_020d9470;
@@ -207,10 +207,10 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         }
         mUnk_718 = 0;
         v7 = mUnk_738;
-        v8 = func_v11()->mUnk_00;
-        mUnk_b0.mUnk_00 = 1;
-        mUnk_b0.mUnk_14.mUnk_00 = v8;
-        mUnk_b0.mUnk_14.mUnk_04 = v7;
+        v8 = GetPosition()->mUnk_00;
+        mMover.mUnk_00 = 1;
+        mMover.mUnk_14.mUnk_00 = v8;
+        mMover.mUnk_14.mUnk_04 = v7;
     } else {
         v9 = v2 << 0xe;
         v10 = FX_CosIdx((u16) (v9 / 0x14));
@@ -218,28 +218,28 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         v12 = (s64) v10 * v11;
         mUnk_718 = (v12 + 0x800) >> 12;
         v14 = mUnk_738 + (mUnk_718);
-        v15 = func_v11()->mUnk_00;
-        mUnk_b0.mUnk_00 = 1;
-        mUnk_b0.mUnk_14.mUnk_00 = v15;
-        mUnk_b0.mUnk_14.mUnk_04 = v14;
+        v15 = GetPosition()->mUnk_00;
+        mMover.mUnk_00 = 1;
+        mMover.mUnk_14.mUnk_00 = v15;
+        mMover.mUnk_14.mUnk_04 = v14;
     }
     return v1;
 }
 
 void CWaterPlayer::func_ov023_020d6c0c() {
-    Unk020031ac v1 = *func_v11();
-    Unk020031ac v2 = mUnk_b0.mUnk_14;
+    Unk020031ac v1 = *GetPosition();
+    Unk020031ac v2 = mMover.mUnk_14;
     if (data_ov023_020d9470.mUnk_1860 != 0) {
         if (v2.mUnk_00 > v1.mUnk_00) {
-            func_02010968(0xe000);
+            SetFacingAngle(0xe000);
         } else if (v2.mUnk_00 < v1.mUnk_00) {
-            func_02010968(0xa000);
+            SetFacingAngle(0xa000);
         }
     } else {
         if (v2.mUnk_00 > v1.mUnk_00) {
-            func_02010968(0x2000);
+            SetFacingAngle(0x2000);
         } else if (v2.mUnk_00 < v1.mUnk_00) {
-            func_02010968(0x6000);
+            SetFacingAngle(0x6000);
         }
     }
 }
@@ -258,13 +258,13 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
     if (mUnk_33c == 0) {
         v1 = mUnk_1d8;
         if ((v1 & 0x40000000) != 0 && mUnk_72c > 0 && (v1 & 0x10000000) == 0) {
-            mUnk_148.mUnk_22 = mUnk_728 + 0x8000;
-            mUnk_148.mUnk_24 = FX_SinIdx(mUnk_148.mUnk_22);
-            mUnk_148.mUnk_28 = FX_CosIdx(mUnk_148.mUnk_22);
+            mDrawImp.mAngle = mUnk_728 + 0x8000;
+            mDrawImp.mSin = FX_SinIdx(mDrawImp.mAngle);
+            mDrawImp.mCos = FX_CosIdx(mDrawImp.mAngle);
             mUnk_33c = 2;
             mUnk_724 = 0x14;
             mUnk_718 = 0;
-            mUnk_738 = func_v11()->mUnk_04;
+            mUnk_738 = GetPosition()->mUnk_04;
             mUnk_1d8 |= 0x11800000;
             mUnk_914 = 0x46;
             func_ov023_020d70bc();
@@ -310,26 +310,26 @@ static inline CActor *Get_(CActor *p, s32 i) {
     return i < 2 ? &p[i] : 0;
 }
 void CWaterPlayer::func_ov023_020d6eec(s32 a1, s32 a2) {
-    func_v6();
+    Enable();
     mUnk_33c = 0;
     func_v5(1, 0);
-    func_02010968(0x2000);
-    func_v9(a1, a2);
+    SetFacingAngle(0x2000);
+    SetPositionXY(a1, a2);
     mUnk_728 = 0;
     mUnk_72c = data_020bd32c.func_0205c3a4_inline4() & 0xff;
     mUnk_730 = data_020bd32c.func_0205d7a0();
-    mUnk_148.mUnk_8a = 1;
+    mDrawImp.mPolygonId = 1;
     mUnk_1dc.mUnk_08 = 0x7000;
-    mUnk_128 = 1;
-    mUnk_130 = 0x100;
+    mUsesFixedSortKey = 1;
+    mFixedSortKey = 0x100;
     mUnk_340.func_0204f230(&data_ov023_020d9470.mUnk_1814, this, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
         CActor *p = Get_(mUnk_340.mUnk_04, i);
-        p->mUnk_128 = 1;
-        p->mUnk_130 = 0x102;
+        p->mUsesFixedSortKey = 1;
+        p->mFixedSortKey = 0x102;
     }
-    mUnk_740.mUnk_128 = 1;
-    mUnk_740.mUnk_130 = 0x101;
+    mUnk_740.mUsesFixedSortKey = 1;
+    mUnk_740.mFixedSortKey = 0x101;
     mUnk_918.func_ov023_020d765c(this, 0x101);
 }
 
@@ -339,14 +339,14 @@ void CWaterPlayer::func_ov023_020d7030() {
     if (mUnk_914 == 0) {
         return;
     }
-    mUnk_148.func_02011558();
+    mDrawImp.ClearOutline();
     v1 = mUnk_914 - 1;
     mUnk_914 = v1;
     if (v1 >= 0xa) {
         if (v1 % 4 < 2) {
-            mUnk_13c = 6;
+            mAlpha = 6;
         } else {
-            mUnk_13c = 0x10;
+            mAlpha = 0x10;
         }
     } else {
         mUnk_1d8 = mUnk_1d8 & ~0x1000000;
@@ -355,27 +355,27 @@ void CWaterPlayer::func_ov023_020d7030() {
         }
         mUnk_1d8 = mUnk_1d8 & ~0x10000000;
         func_ov023_020d71b0();
-        mUnk_13c = 0x1f;
+        mAlpha = 0x1f;
     }
 }
 
 void CWaterPlayer::func_ov023_020d70bc() {
-    struct Unk02010668 *v1;
+    struct ActorData *v1;
     CActor *v2;
     CActor *v3;
     CActor *v4;
 
-    v1 = data_ov023_020d9470.mUnk_1814.func_0200e61c(0x18d6, -1, 5);
+    v1 = data_ov023_020d9470.mUnk_1814.FindData(0x18d6, -1, 5);
     if (!v1) {
         return;
     }
-    mUnk_740.func_02010668(v1, 0);
+    mUnk_740.SetData(v1, 0);
     v2 = &mUnk_740;
     v2->func_v5(1, 1);
     v3 = &mUnk_740;
-    v3->func_v10(func_v11());
+    v3->SetPosition(GetPosition());
     v4 = &mUnk_740;
-    v4->func_v6();
+    v4->Enable();
 }
 
 void CWaterPlayer::func_ov023_020d7144(s32 a1) {
@@ -384,7 +384,7 @@ void CWaterPlayer::func_ov023_020d7144(s32 a1) {
     if ((mUnk_1d8 & 0x8000000) != 0) {
         return;
     }
-    v1 = mUnk_20.func_020126e4(0);
+    v1 = mAnimPlayer.func_020126e4(0);
     if (v1) {
         mUnk_340.func_0204f2c4(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }
@@ -404,7 +404,7 @@ void CWaterPlayer::func_ov023_020d71d8(s32 a1, s32 a2) {
     struct UnkS16x3 *v1;
 
     if ((mUnk_1d8 & 0x2000000) == 0) {
-        v1 = mUnk_20.func_020126e4(0);
+        v1 = mAnimPlayer.func_020126e4(0);
         if (v1 != 0) {
             mUnk_918.func_ov023_020d7668(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
         }
@@ -430,7 +430,7 @@ void CWaterPlayer::func_ov023_020d7280() {
     mUnk_1d8 |= 0x400000;
     UnkStruct_02023088 sp0;
     sp0.mUnk_02 = 0x1e;
-    v2 = (func_v11());
+    v2 = (GetPosition());
     sp0.mUnk_34.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_34.mUnk_04 = v2->mUnk_04;
     mUnk_950 = data_020b6468.func_020237f0(&sp0);

@@ -139,7 +139,7 @@ void CCommuWaitingRoom::ReleaseResource() {
     data_020b617c.func_02021c30(0x14);
     data_020b4da4.func_0201da34();
     func_ov002_020d3fac();
-    data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
+    gGameSystem.mFlags.mUpdatesInput = 1;
     for (v4 = 0; v4 < 4; v4++) {
         data_020b874c_inline3(v4)->mUnk_08 = 0x4000;
     }
@@ -200,7 +200,7 @@ void CCommuWaitingRoom::LoadResource() {
 
 BOOL CCommuWaitingRoom::func_v11() {
     LoadResource();
-    mUnk_08 = 1;
+    mIsLoaded = TRUE;
     mUnk_20->mUnk_20 = 1;
     return TRUE;
 }

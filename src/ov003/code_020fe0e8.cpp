@@ -169,7 +169,7 @@ s32 func_ov003_020fe310(UnkS32x3 *a0) {
     CActor *v1 = data_ov003_0211e22c->func_ov003_020f3408(a0->mUnk_00);
 
     if (v1 != NULL) {
-        v1->func_v9(a0->mUnk_04 << 12, a0->mUnk_08 << 12);
+        v1->SetPositionXY(a0->mUnk_04 << 12, a0->mUnk_08 << 12);
     }
     return 0;
 }

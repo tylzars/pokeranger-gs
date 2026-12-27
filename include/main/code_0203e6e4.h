@@ -39,7 +39,7 @@ struct BgFiles;
 struct CG2DCell;
 class CRenderer;
 struct Camera;
-struct Unk02010668;
+struct ActorData;
 struct Unk0201620cY;
 struct Unk02016538;
 struct ObjFiles;
@@ -1016,7 +1016,7 @@ public:
     virtual void ReleaseResource();
     virtual s32 func_v13();
     void func_ov002_02117438(s32 a1, s32 a2, Unk0205f25c *a3);
-    struct Unk02010668 *func_ov002_02117598(s32 a1, s32 a2);
+    struct ActorData *func_ov002_02117598(s32 a1, s32 a2);
     void func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4);
     s32 func_ov002_02117e00(s32 a1);
     s32 func_ov002_02117f20(s32 a1);
@@ -1034,7 +1034,7 @@ public:
     /* 2554 */ s32 mUnk_2554[8];
     /* 2574 */ struct Unk020031ac mUnk_2574;
     /* 257c */ CActorDataManage mUnk_257c;
-    /* 25b4 */ struct Unk02010668 *mUnk_25b4[13];
+    /* 25b4 */ struct ActorData *mUnk_25b4[13];
     /* 25e8 */ CActorManage mUnk_25e8;
     /* 25fc */ struct Unkov002_02117a58Y mUnk_25fc[28];
 };

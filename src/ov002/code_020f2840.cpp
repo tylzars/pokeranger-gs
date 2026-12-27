@@ -60,13 +60,13 @@ void CFieldTargetObjectFlyingPlate::func_ov002_020f28bc(CFieldContext *a1) {
             func_v53(1, 0x1e3);
             break;
         case 1:
-            v2 = !mUnk_20.mUnk_04;
+            v2 = !mAnimPlayer.mUnk_04;
             if (v2 == 0) {
                 return;
             }
             v3 = a1->func_v11(-1);
-            v4 = v3->func_v11();
-            mUnk_b0.func_02013a88(FX_Atan2Idx(v4->mUnk_04 - mUnk_92c, v4->mUnk_00 - mUnk_928), mUnk_860 << 0xc);
+            v4 = v3->GetPosition();
+            mMover.func_02013a88(FX_Atan2Idx(v4->mUnk_04 - mUnk_92c, v4->mUnk_00 - mUnk_928), mUnk_860 << 0xc);
             func_v53(2, -1);
             break;
         case 2:
@@ -76,15 +76,15 @@ void CFieldTargetObjectFlyingPlate::func_ov002_020f28bc(CFieldContext *a1) {
             func_v53(3, 0x1e4);
             break;
         case 3:
-            v5 = !mUnk_20.mUnk_04;
+            v5 = !mAnimPlayer.mUnk_04;
             if (v5 == 0) {
                 return;
             }
             func_v53(4, -1);
-            func_v7();
+            Disable();
             break;
         case 4:
-            func_v7();
+            Disable();
             break;
     }
 }
@@ -95,9 +95,9 @@ s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a0c(CFieldContext *a1) {
     Unk020031ac *v5;
 
     v1 = a1->func_v11(-1);
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     Unk020031ac w = *v2;
-    v5 = func_v11();
+    v5 = GetPosition();
     w.mUnk_00 -= v5->mUnk_00;
     w.mUnk_04 -= v5->mUnk_04;
     return ComputeApproxLength(w.mUnk_00, w.mUnk_04) <= mUnk_85c << 0xc;
@@ -114,21 +114,21 @@ s32 CFieldTargetObjectFlyingPlate::func_ov002_020f2a98(CFieldContext *a1) {
     s32 v8;
     s32 v9;
 
-    v1 = func_v11();
+    v1 = GetPosition();
     s32 y = mUnk_92c;
     y -= v1->mUnk_04;
     if (ComputeApproxLength(mUnk_928 - v1->mUnk_00, y) > mUnk_85c << 0xc) {
         return 1;
     }
     v2 = a1->func_v11(-1);
-    v3 = func_v11();
-    v4 = v2->func_v11();
+    v3 = GetPosition();
+    v4 = v2->GetPosition();
     v5 = mUnk_818.mUnk_08.mUnk_08;
     v6 = v4->mUnk_00 - v3->mUnk_00;
     v7 = v4->mUnk_04 - v3->mUnk_04;
     v8 = v2->mUnk_800 + v5 / 2;
     if (ComputeApproxLength(v6, v7) <= v8) {
-        mUnk_b0.func_020139a0_inline();
+        mMover.func_020139a0_inline();
         if (v2->mUnk_7f4 != 3) {
             v9 = mUnk_864;
             if (v2->func_v34(v6, v7, 0x14, v9, 0x1e, 0x10) != 0) {
@@ -144,7 +144,7 @@ void CFieldTargetObjectFlyingPlate::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16
     Unk020031ac *v1;
 
     CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
-    v1 = func_v11();
+    v1 = GetPosition();
     mUnk_928 = v1->mUnk_00;
     mUnk_92c = v1->mUnk_04;
     mUnk_7c4 = 0x333;

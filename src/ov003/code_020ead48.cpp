@@ -28,8 +28,8 @@ void Unkov003_020ea56cV::func_ov003_020ead48(struct Unkov003_020eb7c4 *a1, s32 a
     mUnk_08 = a1->mUnk_00;
     mUnk_0c = a1->mUnk_04;
     mUnk_10 = a2;
-    mUnk_f8.func_v9(mUnk_08, mUnk_0c);
-    mUnk_f8.func_02010968(mUnk_10);
+    mUnk_f8.SetPositionXY(mUnk_08, mUnk_0c);
+    mUnk_f8.SetFacingAngle(mUnk_10);
 }
 
 void Unkov003_020ea56cV::func_ov003_020ead8c() {
@@ -48,18 +48,18 @@ void Unkov003_020ea56cV::func_ov003_020eadec(struct Unkov003_020eb7c4 *a1, s32 a
     mUnk_08 = a1->mUnk_00;
     mUnk_0c = a1->mUnk_04;
     mUnk_10 = a2;
-    mUnk_f8.func_v9(mUnk_08, mUnk_0c);
-    mUnk_f8.func_02010968(mUnk_10);
+    mUnk_f8.SetPositionXY(mUnk_08, mUnk_0c);
+    mUnk_f8.SetFacingAngle(mUnk_10);
     mUnk_f8.func_ov003_020f8dd4(0, 0);
     mUnk_f8.mUnk_1e0 = 1;
     func_ov003_020eae54();
 }
 
 void Unkov003_020ea56cV::func_ov003_020eae54() {
-    mUnk_2dc->mUnk_13c = 0x1f;
+    mUnk_2dc->mAlpha = 0x1f;
     mUnk_f8.func_v5(8, 1);
-    mUnk_f8.func_02010968(mUnk_10);
-    mUnk_f8.mUnk_13c = 0x1f;
+    mUnk_f8.SetFacingAngle(mUnk_10);
+    mUnk_f8.mAlpha = 0x1f;
     data_020b617c.func_020220cc(mUnk_4f0->mUnk_2e, 0x40);
     mUnk_26 = 1;
     mUnk_24 = 0x3c;
@@ -76,7 +76,7 @@ void Unkov003_020ea56cV::func_ov003_020eaed4() {
     }
     mUnk_24 = 0x32;
     data_020b617c.func_020220cc(mUnk_4f0->mUnk_2e, 0x40);
-    mUnk_2dc->mUnk_f0.func_02013d90(0x14000, 0x1e, 0);
+    mUnk_2dc->mHeightMotion.func_02013d90(0x14000, 0x1e, 0);
     mUnk_2e0.func_v5(1, 1);
     mUnk_26 = 5;
     mUnk_28 = 1;
@@ -90,13 +90,13 @@ void Unkov003_020ea56cV::func_ov003_020eaed4() {
 void Unkov003_020ea56cV::func_ov003_020eaf6c() {
     mUnk_28 = 0;
     mUnk_2dc = 0;
-    mUnk_f8.func_v9(0, 0xf0000);
+    mUnk_f8.SetPositionXY(0, 0xf0000);
     mUnk_22 = 0;
 }
 
 void Unkov003_020ea56cV::func_ov003_020eafa0() {
     mUnk_2dc = 0;
-    mUnk_f8.func_v9(0, 0xf0000);
+    mUnk_f8.SetPositionXY(0, 0xf0000);
     if (data_ov003_0211e224->func_ov003_020d40cc()) {
         func_ov003_020ea4ec();
         gHeaps.NopHeapSet(3);

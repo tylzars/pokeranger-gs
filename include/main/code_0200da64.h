@@ -16,60 +16,60 @@ class CActorDataManage;
 class CActorDataManage;
 struct Unk020a1e78;
 struct Unk01ff8050B;
-struct Unk0200e3c0Z;
+struct SceneCallbacks;
 class CScene;
 struct GameSystemParams;
 struct Unk0200e61cY;
 class CActorDataManage;
-struct Unk0200e9ccZ;
-struct Unk02010668;
-struct Unk0200f448;
-struct Unk0200f478;
-struct Unk0200fe58C;
+struct ActorDataRequest;
+struct ActorData;
+struct ActorChars;
+struct ActorPalette;
+struct ActorCellBank;
 struct Unk020aa7d4;
 
-struct Unk0200e3c0Z {
+struct SceneCallbacks {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 (**mUnk_08)(s32, void **, void **);
-    /* c */ CScene *(**mUnk_0c)(s32);
+    /* 8 */ s32 (**mHeapCallback)(s32, void **, void **);
+    /* c */ CScene *(**mSceneCreator)(s32);
 };
 
-struct Unk0200e9ccZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct ActorDataRequest {
+    /* 00 */ s32 mFileId;
+    /* 04 */ s32 mKindMask;
+    /* 08 */ s32 mLoadFlags;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 10 */ s32 mBuffer;
+    /* 14 */ s32 mBufferSize;
+    /* 18 */ s32 mCharVramAddress;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mPaletteVramAddress;
     /* 24 */ s32 mUnk_24;
 };
 
 struct AcfHeader;
-struct Unk0200d5ecB {
-    /* 0:0 */ s32 mUnk_00_0 : 1;
-    /* 0:1 */ s32 mUnk_00_1 : 1;
-    /* 0:2 */ s32 mUnk_00_2 : 1;
+struct GameSystemFlags {
+    /* 0:0 */ s32 mUpdatesInput : 1;
+    /* 0:1 */ s32 mUseVramThread : 1;
+    /* 0:2 */ s32 mIsVramTransferPending : 1;
 };
 
 class CGameSystem {
 public:
     CGameSystem();
     void InitSystem(struct GameSystemParams *a1);
-    void func_0200dc38(CScene *(*a1)(s32), s32 a2);
-    void func_0200dc5c(s32 (*a1)(s32, void **, void **));
-    void func_0200dc70();
-    void func_0200da64(s32 a1, s32 a2, s32 a3);
-    s32 func_0200de98();
+    void SetSceneCreatorAndFirstScene(CScene *(*a1)(s32), s32 a2);
+    void SetSceneHeapCallback(s32 (*a1)(s32, void **, void **));
+    void Update();
+    void InitRandomAndHeaps(s32 a1, s32 a2, s32 a3);
+    s32 GetSceneId();
     virtual ~CGameSystem();
 
-    /* 0004 */ CBinaryFileLoadManage mUnk_04;
-    /* 97f0 */ class CSceneManage *mUnk_97f0;
-    /* 97f4 */ s32 mUnk_97f4;
-    /* 97f8 */ s32 mUnk_97f8;
-    /* 97fc */ struct Unk0200d5ecB mUnk_97fc;
+    /* 0004 */ CBinaryFileLoadManage mBinaryFileLoadManage;
+    /* 97f0 */ class CSceneManage *mSceneManage;
+    /* 97f4 */ s32 mNextSceneId;
+    /* 97f8 */ BOOL mIsSceneStopped;
+    /* 97fc */ struct GameSystemFlags mFlags;
 };
 
 class CScene {
@@ -89,15 +89,15 @@ public:
     virtual void LoadResource() {}
     virtual BOOL func_v11() {
         LoadResource();
-        mUnk_08 = 1;
+        mIsLoaded = TRUE;
         return TRUE;
     }
 
     virtual void ReleaseResource() {}
     virtual s32 func_v13() = 0;
 
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 4 */ s32 mPrevSceneId;
+    /* 8 */ BOOL mIsLoaded;
     /* c */ s32 mUnk_0c;
 };
 
@@ -106,23 +106,23 @@ public:
     CSceneManage();
     virtual ~CSceneManage();
 
-    CScene *func_0200e018(s32 a1);
-    void func_0200e218();
-    s32 func_0200e270();
-    void func_0200e370(s32 a1);
-    s32 func_0200e2a4();
-    void func_0200e2d0();
-    void func_0200e2f8();
+    CScene *ChangeScene(s32 a1);
+    void ReleaseScene();
+    BOOL LoadScene();
+    void UpdateAfterVBlank(s32 a1);
+    s32 Update();
+    void Draw();
+    void UpdateAfterDraw();
     void func_0200e320();
-    void func_0200e348();
-    void func_0200e398();
+    void UpdateBeforeVBlank();
+    void UpdateAtLoopEnd();
 
-    /* 4 */ CScene *mUnk_04;
+    /* 4 */ CScene *mScene;
 };
 
-extern struct Unk0200e3c0Z data_020b4d88;
+extern struct SceneCallbacks gSceneCallbacks;
 
-void func_0200de38(void);
-void func_0200dec4(void);
+void OnVBlank(void);
+void WorkerVramTransferLoop(void);
 extern struct Unk02009dfc data_020aa7b0;
 void **func_0200e470(void **a0);

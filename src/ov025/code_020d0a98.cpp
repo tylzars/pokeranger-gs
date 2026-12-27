@@ -83,7 +83,7 @@ s32 func_ov025_020d0bf4(s32 *a0) {
     v1 = *a0;
     v2 = &data_ov025_020d2b10.mUnk_f4;
     if (v2) {
-        v2->func_0200e724(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
+        v2->FindOrLoadData(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }
@@ -123,7 +123,7 @@ s32 func_ov025_020d0c84(UnkS32x5 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_ov025_020d0a98(v1);
     if (v4) {
-        v4->mUnk_b0.func_020139a0(&b0, v3);
+        v4->mMover.func_020139a0(&b0, v3);
         v4->mUnk_1d4 = 4;
     }
     return 0;
@@ -143,7 +143,7 @@ s32 func_ov025_020d0cdc(UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_ov025_020d0a98(v1);
     if (v4) {
-        v4->func_v12(&sp0, v3);
+        v4->StartMoveBySpeed(&sp0, v3);
     }
     return 0;
 }

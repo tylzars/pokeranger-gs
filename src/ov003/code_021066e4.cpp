@@ -133,8 +133,8 @@ static inline void func_ov003_02106744_inline(struct Unkov003_020d1d38W *p) {
     p->mUnk_18 = 1;
 }
 #pragma opt_loop_invariants off
-static inline Unk0200da64C *CSkyCaptureBeforeState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
-    Unk0200da64C *v1 = a0->mUnk_14[a1].mUnk_08;
+static inline ActorAnim *CSkyCaptureBeforeState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
+    ActorAnim *v1 = a0->mUnk_14[a1].mUnk_08;
     return &v1[a2];
 }
 
@@ -145,25 +145,25 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     a->mUnk_e54->mUnk_18 = 0x1000;
     CActorManage::func_v3(4);
     CActorDataManage *o = &a->mUnk_e08;
-    Unk02010668 *b = o->func_0200e61c(0x100011b, -1, 5);
+    ActorData *b = o->FindData(0x100011b, -1, 5);
     for (s32 i = 0; i < 4; i++) {
         CSkyDirectionActor *c = new CSkyDirectionActor;
         (&(CActorManage &) *this)->func_02012934(c, 1);
-        c->func_02010668(b, 0);
+        c->SetData(b, 0);
         c->func_v5(1, 0);
-        c->mUnk_128 = 1;
-        c->mUnk_130 = i + 0x10000;
-        c->mUnk_148.mUnk_8a = 5;
-        c->func_v9(0x80000, 0x60000);
-        c->mUnk_148.mUnk_18 = 0x1000;
-        c->mUnk_148.mUnk_1c = 0x1000;
-        c->mUnk_13c = 31;
-        c->func_v7();
+        c->mUsesFixedSortKey = 1;
+        c->mFixedSortKey = i + 0x10000;
+        c->mDrawImp.mPolygonId = 5;
+        c->SetPositionXY(0x80000, 0x60000);
+        c->mDrawImp.mScaleX = 0x1000;
+        c->mDrawImp.mScaleY = 0x1000;
+        c->mAlpha = 31;
+        c->Disable();
     }
     CActor *d = func_02012dd0(1);
-    d->mUnk_148.mUnk_18 = 0x3000;
-    d->mUnk_148.mUnk_1c = 0x3000;
-    func_02012dd0(0)->func_v15(0x7fff);
+    d->mDrawImp.mScaleX = 0x3000;
+    d->mDrawImp.mScaleY = 0x3000;
+    func_02012dd0(0)->SetSolidColor(0x7fff);
 
     Unk020bd32c *h = &data_020bd32c;
     struct Unk020418d4Z *e = data_020b797c.mUnk_6c;
@@ -186,12 +186,13 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     for (s32 k = 0; k < 10; k++) {
         for (s32 l = 0; l < table->mUnk_14[k].mUnk_00; l++) {
             a->mUnk_23b0->func_ov003_02117388(
-                (data_020b7c78.func_02041f5c(CSkyCaptureBeforeState_func_v0_entry(table, k, l)->mUnk_04))->mUnk_0c +
+                (data_020b7c78.func_02041f5c(CSkyCaptureBeforeState_func_v0_entry(table, k, l)->mDirectionKind))
+                        ->mUnk_0c +
                     0x6b7,
                 0x4c);
         }
     }
-    struct Unkov003_020f26f4B *f = data_020b7c78.func_02041f5c(table->mUnk_14[0].mUnk_08[0].mUnk_04);
+    struct Unkov003_020f26f4B *f = data_020b7c78.func_02041f5c(table->mUnk_14[0].mUnk_08[0].mDirectionKind);
     mUnk_278 = 0;
     a->mUnk_e48 &= ~0x1000;
     struct Unkov003_020d1d38W *q = &data_020b797c.mUnk_13c;
@@ -292,7 +293,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             if (data_020b61b0.func_02022664(0) == 0) {
                 CSkyPlayer *q = &a->mUnk_18;
 
-                Unk020031acB v(*q->func_v11());
+                Unk020031acB v(*q->GetPosition());
                 Unk020031acB w(q->mUnk_6a0);
 
                 q->func_ov003_0210cff4(v, w, 30);
@@ -315,7 +316,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
 
             func_ov003_021075b4();
             p = &mUnk_2c;
-            s32 v1 = p->func_v11()->mUnk_04;
+            s32 v1 = p->GetPosition()->mUnk_04;
             v.mUnk_00 = 0x80000;
             v.mUnk_04 = v1;
             mUnk_2c.func_ov003_02115eac(&v, 10, 1);
@@ -326,7 +327,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
         }
         case 13:
             p = &mUnk_2c;
-            if (p->func_v13() == 0) {
+            if (p->IsMoving() == 0) {
                 mUnk_1c = 0;
                 mUnk_18 = 14;
             }
@@ -335,10 +336,10 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             if (mUnk_1c >= 60) {
                 struct Unk020031ac v;
 
-                CActorManage::func_02012dd0(1)->func_v6();
+                CActorManage::func_02012dd0(1)->Enable();
                 func_ov003_02106bbc_inline(1)->func_ov003_0210b998(0x1000, 10);
                 p = &mUnk_2c;
-                v.mUnk_04 = p->func_v11()->mUnk_04;
+                v.mUnk_04 = p->GetPosition()->mUnk_04;
                 v.mUnk_00 = -0x80000;
                 mUnk_2c.func_ov003_02115eac(&v, 10, 1);
                 data_020b617c.func_020220dc(0x21a, 64);
@@ -347,7 +348,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             break;
         case 10:
             if (!func_ov003_02106bbc_inline(1)->func_ov003_02106bbc_inline()) {
-                CActorManage::func_02012dd0(0)->func_v6();
+                CActorManage::func_02012dd0(0)->Enable();
                 func_ov003_02106bbc_inline(0)->func_ov003_0210b998(0x2000, 10);
                 func_ov003_02106bbc_inline(0)->func_ov003_0210ba24(0, 10);
                 mUnk_1c = 0;
@@ -369,25 +370,25 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             break;
         case 15:
             if (data_020b61b0.func_02022664(0) == 0) {
-                struct Unk02010668 *k;
+                struct ActorData *k;
 
                 data_020b617c.func_02021d6c(0x150);
                 data_020b617c.func_02021d6c(0x151);
                 data_020b617c.func_0202208c(0x75);
                 data_020b61b0.func_020224f0(0, 1, 0);
                 a->mUnk_cfc.func_ov003_02101e2c(31, 31, 0, 0x10000);
-                k = data_ov003_0211e4dc.func_0200e61c(data_ov003_02126550.mUnk_10, 0xffff, 5);
+                k = data_ov003_0211e4dc.FindData(data_ov003_02126550.mUnk_10, 0xffff, 5);
                 for (s32 i = 2; i < 4; i++) {
                     CActor *q = CActorManage::func_02012dd0(i);
 
-                    q->func_02010668(k, 0);
+                    q->SetData(k, 0);
                     q->func_v5(1, 0);
-                    q->func_v9(0x80000, 0x40000);
+                    q->SetPositionXY(0x80000, 0x40000);
                 }
-                CActorManage::func_02012dd0(2)->mUnk_148.mUnk_8a = 2;
-                CActorManage::func_02012dd0(2)->func_v15(0x7fff);
-                CActorManage::func_02012dd0(2)->func_v6();
-                CActorManage::func_02012dd0(2)->func_v9(0x80000, 0x120000);
+                CActorManage::func_02012dd0(2)->mDrawImp.mPolygonId = 2;
+                CActorManage::func_02012dd0(2)->SetSolidColor(0x7fff);
+                CActorManage::func_02012dd0(2)->Enable();
+                CActorManage::func_02012dd0(2)->SetPositionXY(0x80000, 0x120000);
                 mUnk_1c = 0;
                 mUnk_27c = 0x9000;
                 mUnk_18 = 16;
@@ -402,9 +403,9 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
                 mUnk_1c = 0;
                 func_ov003_02106bbc_inline(2)->func_ov003_0210b998(0x4000, 30);
                 func_ov003_02106bbc_inline(2)->func_ov003_0210ba24(0, 30);
-                CActorManage::func_02012dd0(3)->mUnk_13c = 0;
+                CActorManage::func_02012dd0(3)->mAlpha = 0;
                 func_ov003_02106bbc_inline(3)->func_ov003_0210ba24(31, 30);
-                CActorManage::func_02012dd0(3)->func_v6();
+                CActorManage::func_02012dd0(3)->Enable();
                 mUnk_18 = 17;
             }
             break;
@@ -420,7 +421,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
         case 18:
             if (mUnk_1c == 60) {
                 data_020b617c.func_020220cc(
-                    data_020bd37c.func_0205f25c(data_ov003_02126550.mUnk_14[0].mUnk_08[0].mUnk_04)->mUnk_2e, 64);
+                    data_020bd37c.func_0205f25c(data_ov003_02126550.mUnk_14[0].mUnk_08[0].mDirectionKind)->mUnk_2e, 64);
             }
             if (mUnk_1c >= 120) {
                 a->mUnk_cfc.func_ov003_02101e2c(31, 0, 16, 0x10000);
@@ -452,18 +453,18 @@ void CSkyCaptureBeforeState::func_ov003_02107494(CSkyContext *a1) {
     s32 num = data->mUnk_14[0].mUnk_00;
 
     for (s32 i = 0; i < num; i++) {
-        struct Unk0200da64C *entry = &data->mUnk_14[0].mUnk_08[i];
+        struct ActorAnim *entry = &data->mUnk_14[0].mUnk_08[i];
         struct Unkov003_020f3968Z sp8;
-        sp8.mUnk_04 = entry->mUnk_04;
-        sp8.mUnk_06 = entry->mUnk_06;
+        sp8.mUnk_04 = entry->mDirectionKind;
+        sp8.mUnk_06 = entry->mLoops;
         sp8.mUnk_08 = 0;
         CSkyCapturePokemon *pokemon = new CSkyCapturePokemon;
         CCapturePokemonNormalState *state = new CCapturePokemonNormalState;
         context->func_ov003_020f3968(i, num, &sp8, state, pokemon);
-        pokemon->func_v10((Unk020031ac *) &entry->mUnk_08);
-        CActor *found = a1->mUnk_e58->func_02012e2c(entry->mUnk_00 | 0x10000000);
+        pokemon->SetPosition((Unk020031ac *) &entry->mCellBankIndex);
+        CActor *found = a1->mUnk_e58->func_02012e2c(entry->mId | 0x10000000);
         if (found) {
-            pokemon->func_02010968(found->mUnk_124);
+            pokemon->SetFacingAngle(found->mFacingAngle);
             pokemon->mUnk_4000 |= 4;
         }
     }
@@ -478,7 +479,7 @@ void CSkyCaptureBeforeState::func_ov003_021075b4() {
     const char *v6;
     char b12[128];
 
-    v2 = data_020bd37c.func_0205f25c(v1->mUnk_14[0].mUnk_08[0].mUnk_04)->mUnk_2e;
+    v2 = data_020bd37c.func_0205f25c(v1->mUnk_14[0].mUnk_08[0].mDirectionKind)->mUnk_2e;
     v3 = &gMessageFiles;
     v4 = v3->GetMessage(0x1000000, v1->mUnk_08);
     if (v1->mUnk_14[0].mUnk_00 > 1) {
@@ -540,16 +541,16 @@ void CSkyCaptureBeforeState::func_ov003_021075b4() {
     mUnk_2c.mUnk_224 |= 7;
     mUnk_2c.func_ov003_02115d64((const u8 *) b12, 1);
     mUnk_2c.func_ov003_02115e28(0x100000, 0xa8000, 0);
-    mUnk_2c.func_v6();
+    mUnk_2c.Enable();
 }
 
-void CSkyObjMessage::func_v6() {
+void CSkyObjMessage::Enable() {
     mUnk_224 |= 1;
 }
 
 s32 CSkyCaptureBeforeState::func_ov003_02107998() {
     s32 r = 1;
-    Unk020031ac *src = CActorManage::func_02012dd0(2)->func_v11();
+    Unk020031ac *src = CActorManage::func_02012dd0(2)->GetPosition();
     Unk020031ac p;
     p.mUnk_00 = src->mUnk_00;
     p.mUnk_04 = src->mUnk_04 - mUnk_27c;
@@ -558,7 +559,7 @@ s32 CSkyCaptureBeforeState::func_ov003_02107998() {
         p.mUnk_04 = 0x40000;
         r = 0;
     }
-    CActorManage::func_02012dd0(2)->func_v9(*(volatile s32 *) &p.mUnk_00, p.mUnk_04);
+    CActorManage::func_02012dd0(2)->SetPositionXY(*(volatile s32 *) &p.mUnk_00, p.mUnk_04);
     return r;
 }
 

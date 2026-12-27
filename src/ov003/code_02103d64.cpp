@@ -256,14 +256,14 @@ s32 func_ov003_021041f8(UnkS32x4 *a0) {
     v2 = 0xb80;
     v3 = (func_ov003_0210227c(a0->mUnk_00));
     if (v3) {
-        v2 = v3->func_v21() + 1;
+        v2 = v3->GetSortKey() + 1;
     }
     data_ov003_02123148->mUnk_e5c->func_ov003_021120fc(sp4, v1, v2);
     return 0;
 }
 
-s32 CSkyEnemyObject::func_v21() {
-    CActor::func_v21();
+s32 CSkyEnemyObject::GetSortKey() {
+    CActor::GetSortKey();
 }
 
 void func_ov003_02112160(CSkyShotObjectManage *a0, s32 a1, struct Unk020031ac a2, struct Unk020031ac a3, s32 a4, s32 a5,
@@ -288,7 +288,7 @@ s32 func_ov003_02104284(UnkS32x8 *a0) {
     v6 = 0xb80;
     v7 = (func_ov003_0210227c(a0->mUnk_00));
     if (v7) {
-        v6 = v7->func_v21() + 1;
+        v6 = v7->GetSortKey() + 1;
     }
     data_ov003_02123148->mUnk_e5c->func_ov003_02112160(v1, sp20, sp18, v5, v2, v6, 0);
     return 0;
@@ -316,7 +316,7 @@ s32 func_ov003_02104340(UnkS32x9 *a0) {
     v7 = 0xb80;
     v8 = (func_ov003_0210227c(a0->mUnk_00));
     if (v8) {
-        v7 = v8->func_v21() + 1;
+        v7 = v8->GetSortKey() + 1;
     }
     v10 = data_ov003_02123148->mUnk_e5c;
     v10->func_ov003_021120fc(sp20, v6, v7);
@@ -343,7 +343,7 @@ s32 func_ov003_021044a0(Unk020031ac *a0) {
 
     v1 = data_ov003_02123148;
     v2 = &v1->mUnk_18;
-    v2->func_v9(a0->mUnk_00 << 0xc, a0->mUnk_04 << 0xc);
+    v2->SetPositionXY(a0->mUnk_00 << 0xc, a0->mUnk_04 << 0xc);
     v1->mUnk_18.mUnk_214 = 0x1000;
     v1->mUnk_18.mUnk_22c = 0xa646e;
     return 0;
@@ -355,7 +355,7 @@ s32 func_ov003_021044ec(void) {
 
     v1 = data_ov003_02123148;
     v2 = &v1->mUnk_18;
-    return v2->func_v11()->mUnk_00 >> 0xc;
+    return v2->GetPosition()->mUnk_00 >> 0xc;
 }
 
 s32 func_ov003_02104514(void) {
@@ -364,7 +364,7 @@ s32 func_ov003_02104514(void) {
 
     v1 = data_ov003_02123148;
     v2 = &v1->mUnk_18;
-    return v2->func_v11()->mUnk_04 >> 0xc;
+    return v2->GetPosition()->mUnk_04 >> 0xc;
 }
 
 s32 func_ov003_0210453c(void) {

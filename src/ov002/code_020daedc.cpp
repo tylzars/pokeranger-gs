@@ -88,7 +88,7 @@ void CFieldActorEffectManage::func_v6(s32 a1) {
         v3 = mUnk_08[v2];
         v4 = v2 / 0x20;
         v5 = v2 % 0x20;
-        if (v3 && v3->mUnk_04_0 != 0 && ((mUnk_14[v4] | mUnk_1c[v4]) & (1 << v5)) != 0) {
+        if (v3 && v3->mEnabled != 0 && ((mUnk_14[v4] | mUnk_1c[v4]) & (1 << v5)) != 0) {
             v3->func_v2(1);
         }
         v1 = mUnk_04;
@@ -119,7 +119,7 @@ void CFieldActorEffectManage::func_v3() {
         v3 = mUnk_08[v2];
         v4 = v2 / 0x20;
         v5 = v2 % 0x20;
-        if (v3 && v3->mUnk_04_0 != 0 && ((mUnk_18[v4] | mUnk_20[v4]) & (1 << v5)) != 0) {
+        if (v3 && v3->mEnabled != 0 && ((mUnk_18[v4] | mUnk_20[v4]) & (1 << v5)) != 0) {
             v3->func_v3();
         }
         v1 = mUnk_04;

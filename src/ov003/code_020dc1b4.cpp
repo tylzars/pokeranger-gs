@@ -79,9 +79,9 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc34c() {
 void func_ov003_020dc360(CCapturePichuSupportBigIcon *a0) {}
 
 void CCapturePichuSupportBigIcon::func_ov003_020dc364() {
-    func_02010668(data_ov003_0211e4dc.func_0200e61c(0x1aae, 0xff, 0x4c), 0);
-    mUnk_128 = 1;
-    mUnk_130 = 0x1028;
+    SetData(data_ov003_0211e4dc.FindData(0x1aae, 0xff, 0x4c), 0);
+    mUsesFixedSortKey = 1;
+    mFixedSortKey = 0x1028;
 }
 
 void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
@@ -95,34 +95,34 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
     mUnk_1d8 &= ~2;
     switch (mUnk_1dc) {
         case 2:
-            if (func_v13() == 0) {
+            if (IsMoving() == 0) {
                 func_ov003_020dca10();
                 data_020b617c.func_0202208c(0x170);
                 mUnk_1dc = 3;
             }
             break;
         case 3:
-            if (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 >= 0x28000) {
+            if (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 >= 0x28000) {
                 func_v5(2, 0);
             }
             if (!func_ov003_020dc3b0_inline()) {
-                b8.mUnk_00 = func_v11()->mUnk_00;
+                b8.mUnk_00 = GetPosition()->mUnk_00;
                 b8.mUnk_04 = 0xb0000;
-                mUnk_b0.func_020139a0(&b8, 0xa);
+                mMover.func_020139a0(&b8, 0xa);
                 mUnk_1dc = 0xc;
             }
             break;
         case 0xc:
-            if (func_v13() == 0) {
+            if (IsMoving() == 0) {
                 func_v5(4, 0);
                 mUnk_1e0 = 0;
                 mUnk_1dc = 4;
             }
             break;
         case 4:
-            if (func_ov003_020dc96c(func_v11()) == 1) {
+            if (func_ov003_020dc96c(GetPosition()) == 1) {
                 func_v5(1, 0);
-                mUnk_f0.func_02013d90(0x8000, 0x14, 0);
+                mHeightMotion.func_02013d90(0x8000, 0x14, 0);
                 data_020b617c.func_020220cc(0xac, 0x40);
                 mUnk_1d8 |= 2;
                 mUnk_1e0 = 0;
@@ -133,20 +133,20 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
             }
             break;
         case 0xa:
-            if (func_v13() == 0 && func_ov003_020dca70() == 0) {
+            if (IsMoving() == 0 && func_ov003_020dca70() == 0) {
                 func_ov003_020dc808(0xb0000);
                 mUnk_1dc = 0xb;
             }
             break;
         case 0xb:
-            if (func_v13() == 0) {
+            if (IsMoving() == 0) {
                 func_v5(4, 0);
                 mUnk_1e0 = 0;
                 mUnk_1dc = 4;
             }
             break;
         case 5:
-            if (!mUnk_f0.func_ov002_020e71a8_inline()) {
+            if (!mHeightMotion.func_ov002_020e71a8_inline()) {
                 func_v5(4, 0);
                 mUnk_1e0 = 0;
                 mUnk_1dc = 6;
@@ -160,12 +160,12 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
             }
             break;
         case 7:
-            if (mUnk_20.func_ov003_020efebc_inline() == 1) {
+            if (mAnimPlayer.func_ov003_020efebc_inline() == 1) {
                 b0.mUnk_00 = 0x80000;
                 b0.mUnk_04 = 0x60000;
-                mUnk_b0.func_020139a0(&b0, 0x2d);
+                mMover.func_020139a0(&b0, 0x2d);
                 data_020b617c.func_0202208c(0x171);
-                mUnk_f0.func_02013d90(0x40000, 0x2d, 0);
+                mHeightMotion.func_02013d90(0x40000, 0x2d, 0);
                 mUnk_1e0 = 0;
                 mUnk_1dc = 8;
             }
@@ -173,16 +173,16 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
         case 8:
             mUnk_1e0++;
             v1 = 0x1000 - mUnk_1e0 * 0x999 / 0x2d;
-            mUnk_148.mUnk_18 = v1;
-            mUnk_148.mUnk_1c = v1;
-            if (func_v13() == 0) {
-                func_v9(0xc0000, 0xf0000);
+            mDrawImp.mScaleX = v1;
+            mDrawImp.mScaleY = v1;
+            if (IsMoving() == 0) {
+                SetPositionXY(0xc0000, 0xf0000);
                 mUnk_1d8 &= ~1;
                 mUnk_1dc = 0;
             }
             break;
         case 9:
-            if (func_v13() == 0) {
+            if (IsMoving() == 0) {
                 mUnk_1d8 &= ~1;
                 mUnk_1dc = 0;
             }
@@ -203,12 +203,12 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc808(s32 a1) {
     CCapturePichuSupportBigIcon *icon = this;
     Unk020031ac sp0;
 
-    icon->func_v9(0xc0000, 0xf0000);
-    icon->mUnk_148.mUnk_18 = 0x1000;
-    icon->mUnk_148.mUnk_1c = 0x1000;
+    icon->SetPositionXY(0xc0000, 0xf0000);
+    icon->mDrawImp.mScaleX = 0x1000;
+    icon->mDrawImp.mScaleY = 0x1000;
     sp0.mUnk_00 = 0xc0000;
     sp0.mUnk_04 = a1;
-    icon->func_v12(&sp0, 0x8000);
+    icon->StartMoveBySpeed(&sp0, 0x8000);
     icon->func_v5(1, 0);
     icon->mUnk_1e0 = 0;
 }
@@ -223,9 +223,9 @@ void CCapturePichuSupportBigIcon::func_ov003_020dc8ac() {
     Unk020031ac sp0;
 
     func_v5(1, 0);
-    sp0.mUnk_00 = func_v11()->mUnk_00;
+    sp0.mUnk_00 = GetPosition()->mUnk_00;
     sp0.mUnk_04 = 0xf0000;
-    func_v12(&sp0, 0x8000);
+    StartMoveBySpeed(&sp0, 0x8000);
 }
 
 void CCapturePichuSupportBigIcon::func_ov003_020dc90c() {

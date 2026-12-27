@@ -197,7 +197,7 @@ void CSignMemoInputState::func_v5(CSignMemoContext *a1) {
     data_020b7b38.func_02041adc();
     v2 = &mUnk_10;
     v2->func_02012868();
-    a1->mUnk_18.func_0200e920(mUnk_c80);
+    a1->mUnk_18.DeleteData(mUnk_c80);
     data_020b4da4.func_0201da34();
     data_020bd32c.func_0205c43c(0xf, mUnk_c88);
 }
@@ -288,7 +288,7 @@ s32 CSignMemoInputState::func_v9() {
 
     v1 = 0;
     v2 = mUnk_10.func_02012dd0(1);
-    if (v2->mUnk_04_0 != 0) {
+    if (v2->mEnabled != 0) {
         v3 = gTouchInput.GetTouchPanel();
         v4 = gKeyInput.GetPadKey();
         if (v3->mPressed != 0) {
@@ -328,13 +328,13 @@ void CSignMemoInputState::func_v10(CSignMemoContext *a1, s32 a2) {
     }
     v3 = mUnk_10.func_02012dd0(0);
     if (v3) {
-        v3->func_02010668((a1->mUnk_18.func_0200e724(0x2338, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
+        v3->SetData((a1->mUnk_18.FindOrLoadData(0x2338, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
         v3->func_v5(1, 0);
-        v3->func_v9(0x80000, 0x60000);
-        v3->func_v6();
-        v3->mUnk_128 = 1;
-        v3->mUnk_130 = 0;
-        v3->mUnk_13c = 4;
+        v3->SetPositionXY(0x80000, 0x60000);
+        v3->Enable();
+        v3->mUsesFixedSortKey = 1;
+        v3->mFixedSortKey = 0;
+        v3->mAlpha = 4;
     }
     mUnk_28 = 0;
     mUnk_2c = 0;
@@ -342,18 +342,18 @@ void CSignMemoInputState::func_v10(CSignMemoContext *a1, s32 a2) {
     if (!v4) {
         return;
     }
-    v4->func_02010668((a1->mUnk_18.func_0200e724(0x18ef, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
+    v4->SetData((a1->mUnk_18.FindOrLoadData(0x18ef, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
     v4->func_v5(1, 0);
-    v4->func_v9(0xe6000, 0x2000);
-    v4->func_v6();
-    v4->mUnk_128 = 1;
-    v4->mUnk_130 = 0x5000;
+    v4->SetPositionXY(0xe6000, 0x2000);
+    v4->Enable();
+    v4->mUsesFixedSortKey = 1;
+    v4->mFixedSortKey = 0x5000;
 }
 
 void CSignMemoInputState::func_v11(CSignMemoContext *a1) {
-    struct Unk02010668 *v1;
+    struct ActorData *v1;
 
-    v1 = a1->mUnk_18.func_0200e724(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    v1 = a1->mUnk_18.FindOrLoadData(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
     mUnk_40.func_ov030_020d4fa0();
     mUnk_40.func_0203ead4(v1);
     mUnk_40.mUnk_c28 = 0x1000;
@@ -373,7 +373,7 @@ void CSignMemoInputState::func_v12() {
         return;
     }
     v2 = mUnk_10.func_02012dd0(0);
-    v3 = v2->mUnk_13c;
+    v3 = v2->mAlpha;
     if (mUnk_28 == 0) {
         v4 = v3 + 1;
         if (v4 > 0xa) {
@@ -387,7 +387,7 @@ void CSignMemoInputState::func_v12() {
             v4 = 4;
         }
     }
-    v2->mUnk_13c = v4;
+    v2->mAlpha = v4;
 }
 
 // Red, green and blue of each colour the line cycles through; the last row is not used.
@@ -445,7 +445,7 @@ void CSignMemoInputState::func_v14() {
     s32 v2;
     struct Unk0205f25c *v3;
     CActor *v4;
-    Unk02010668 *v5;
+    ActorData *v5;
 
     v1 = &data_ov030_020d5e30;
     v2 = data_ov030_020d5ed0.func_ov030_020d0968(v1->mUnk_9c);
@@ -460,14 +460,14 @@ void CSignMemoInputState::func_v14() {
     if (!v4) {
         return;
     }
-    v5 = v1->mUnk_18.func_0200e724(v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    v5 = v1->mUnk_18.FindOrLoadData(v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     mUnk_c80 = v5;
-    v4->func_02010668(mUnk_c80, 0);
+    v4->SetData(mUnk_c80, 0);
     v4->func_v5(1, 0);
-    v4->func_v9(0x80000, 0x60000);
-    v4->func_v6();
-    v4->mUnk_128 = 1;
-    v4->mUnk_130 = 0x100;
+    v4->SetPositionXY(0x80000, 0x60000);
+    v4->Enable();
+    v4->mUsesFixedSortKey = 1;
+    v4->mFixedSortKey = 0x100;
 }
 
 void CSignMemoInputState::func_v15() {
@@ -479,13 +479,13 @@ void CSignMemoInputState::func_v15() {
     Unk020031ac sp0;
 
     v1 = mUnk_10.func_02012dd0(2);
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     v3 = v2->mUnk_00;
     v4 = v2->mUnk_04;
     sp0.mUnk_00 = v3;
     sp0.mUnk_04 = v4;
-    sp0.mUnk_00 = v3 + v1->mUnk_20.mUnk_24.mUnk_00;
-    sp0.mUnk_04 = v4 + v1->mUnk_20.mUnk_24.mUnk_04;
+    sp0.mUnk_00 = v3 + v1->mAnimPlayer.mUnk_24.mUnk_00;
+    sp0.mUnk_04 = v4 + v1->mAnimPlayer.mUnk_24.mUnk_04;
     v5 = mUnk_10.func_02012dd0(3);
-    v5->func_v10(&sp0);
+    v5->SetPosition(&sp0);
 }

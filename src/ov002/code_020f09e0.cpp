@@ -22,8 +22,8 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
     d = g->mUnk_21bc;
     t = g->func_v30();
     s = &data_020b617c;
-    p = g->func_v11(-1)->func_v11();
-    q = func_v11();
+    p = g->func_v11(-1)->GetPosition();
+    q = GetPosition();
     s32 k = ComputeApproxLength(q->mUnk_00 - p->mUnk_00, q->mUnk_04 - p->mUnk_04);
     n = FALSE;
     if (k < 0x100000) {
@@ -31,10 +31,10 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
     }
     if (mUnk_928 == 0 && (t - mUnk_85c) % mUnk_860 == 0) {
         mUnk_928 = 1;
-        mUnk_f0.mUnk_04 = mUnk_864 << 12;
+        mHeightMotion.mUnk_04 = mUnk_864 << 12;
         func_v35(-1);
         if (mUnk_930 != 0) {
-            func_v10(g->func_v11(-1)->func_v11());
+            SetPosition(g->func_v11(-1)->GetPosition());
         }
         if (n) {
             s->func_0202208c(0x1c2);
@@ -47,14 +47,14 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
         return;
     }
 
-    s32 h = ((mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08) >> 12) - mUnk_868 * d;
+    s32 h = ((mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08) >> 12) - mUnk_868 * d;
 
     if (mUnk_92c != 0 && h <= 0) {
-        mUnk_f0.mUnk_04 = 0;
+        mHeightMotion.mUnk_04 = 0;
         func_v33(-1);
         return;
     }
-    mUnk_f0.mUnk_04 = h << 12;
+    mHeightMotion.mUnk_04 = h << 12;
     if (h > -24 && h < 48) {
         CFieldPlayer *e = g->func_v11(-1);
 
@@ -62,8 +62,8 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
             return;
         }
 
-        struct Unk020031ac v = *g->func_v11(-1)->func_v11();
-        struct Unk020031ac *r = func_v11();
+        struct Unk020031ac v = *g->func_v11(-1)->GetPosition();
+        struct Unk020031ac *r = GetPosition();
 
         v.mUnk_00 -= r->mUnk_00;
         v.mUnk_04 -= r->mUnk_04;
@@ -83,7 +83,7 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
             func_ov002_020ee218(29);
         }
         g->func_ov002_020f09e0_inline(g->mUnk_1f30, -1, g->func_ov002_020d8b50(), g->func_ov002_020d8b70(),
-                                      g->func_v11(-1)->mUnk_124);
+                                      g->func_v11(-1)->mFacingAngle);
         g->mUnk_1f18 = 4;
         g->mUnk_1f1c = 30;
     } else if (h < -128) {
@@ -140,14 +140,14 @@ s32 CFieldTargetObjectFallRock::func_v53(s32 a1, s32 a2) {
             case 0:
                 if ((mUnk_875 & 8) == 0) {
                     v3 = &mUnk_5e0;
-                    v3->func_v6();
+                    v3->Enable();
                 }
                 break;
             case 1:
             case 2:
                 if ((mUnk_875 & 8) == 0) {
                     v4 = &mUnk_5e0;
-                    v4->func_v7();
+                    v4->Disable();
                 }
                 break;
             case 4:

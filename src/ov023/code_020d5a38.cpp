@@ -44,9 +44,9 @@ void CWaterActor::func_v2(s32 a1) {
 void CWaterEnemyObject::func_ov023_020d5a44(s32 a1) {
     s32 v1;
 
-    v1 = mUnk_124;
+    v1 = mFacingAngle;
     func_v5(a1, 0);
-    func_02010968(v1);
+    SetFacingAngle(v1);
     mUnk_1d4 = 1;
 }
 
@@ -78,7 +78,7 @@ s32 CWaterActor::func_ov023_020d5b18(s32 a1) {
     Unk020031ac *v2;
 
     v1 = 0;
-    v2 = (func_v11());
+    v2 = (GetPosition());
     struct Unk020031ac w = *v2;
     if (mUnk_1f0 > 0) {
         if (w.mUnk_04 - mUnk_1dc.mUnk_08 > a1 + 0x100000) {
@@ -91,12 +91,12 @@ s32 CWaterActor::func_ov023_020d5b18(s32 a1) {
 }
 
 static inline s32 func_ov023_020d5b84_inline(CWaterActor *a0) {
-    return a0->mUnk_20.mUnk_2c;
+    return a0->mAnimPlayer.mUnk_2c;
 }
 
 void CWaterActor::func_v3() {
     CWaterActor *a0 = this;
-    struct Unk0200fe58C *v1;
+    struct ActorCellBank *v1;
     s32 v2;
     CActorDLCell *v4;
     CActorDLCell *v5;
@@ -108,22 +108,22 @@ void CWaterActor::func_v3() {
     if ((a0->mUnk_1d8 & 4) == 0) {
         return;
     }
-    v1 = a0->mUnk_1c->func_0200fe58(a0->mUnk_10);
+    v1 = a0->mData->GetCellBank(a0->mAnim);
     if (!v1) {
         return;
     }
-    v2 = a0->mUnk_20.mUnk_22;
-    v4 = v1->mUnk_08[v2];
-    v5 = v1->mUnk_0c ? v1->mUnk_0c[v2] : 0;
+    v2 = a0->mAnimPlayer.mUnk_22;
+    v4 = v1->mCells[v2];
+    v5 = v1->mPlainCells ? v1->mPlainCells[v2] : 0;
     if (!v4) {
         return;
     }
-    v6 = a0->func_v11();
-    v7 = v6->mUnk_00 + a0->mUnk_20.mUnk_24.mUnk_00 >> 0xc;
-    v8 = v6->mUnk_04 + a0->mUnk_20.mUnk_24.mUnk_04 -
-             (a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08 + func_ov023_020d5b84_inline(a0)) >>
+    v6 = a0->GetPosition();
+    v7 = v6->mUnk_00 + a0->mAnimPlayer.mUnk_24.mUnk_00 >> 0xc;
+    v8 = v6->mUnk_04 + a0->mAnimPlayer.mUnk_24.mUnk_04 -
+             (a0->mHeightMotion.mUnk_04 + a0->mHeightMotion.mUnk_08 + func_ov023_020d5b84_inline(a0)) >>
          0xc;
-    func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, a0->CActor::func_v21(), v5);
+    func_ov023_020d5ca0(&a0->mUnk_214, v7, v8, a0->CActor::GetSortKey(), v5);
     gRenderer.AddDrawable(&a0->mUnk_214);
 }
 
@@ -177,7 +177,7 @@ s32 CWaterActor::CDrawBlur::func_v2(s32 a1, Unk020031ac *a2) {
     s32 v3;
 
     G3_RestoreMtx(0);
-    v2 = mUnk_10[0].mUnk_08->mUnk_04;
+    v2 = mUnk_10[0].mUnk_08->mOamCount;
     v1 = v2;
     v1 += v2 * mUnk_118;
     v3 = mUnk_10[0].mUnk_04;
@@ -207,7 +207,7 @@ void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
     for (i = 1; i < mUnk_118; i++) {
         if (mUnk_10[i].mUnk_0c != 0) {
             G3_RestoreMtx(0);
-            s32 v1 = mUnk_10[i].mUnk_08->mUnk_04;
+            s32 v1 = mUnk_10[i].mUnk_08->mOamCount;
             G3_Translate(mUnk_10[i].mUnk_00, mUnk_10[i].mUnk_04, -i * v1);
             v2 = gWhitePalette;
             if (v2 != NULL) {
@@ -215,7 +215,7 @@ void CWaterActor::CDrawBlur::func_v3(IDrawableListener *a1) {
             }
             G3_PolygonAttr(0, 0, 3, i + 4, mUnk_10[i].mUnk_0c, 0);
             G3_Color(0x774c);
-            mUnk_10[i].mUnk_08->func_v2(a1, 1);
+            mUnk_10[i].mUnk_08->Draw(a1, 1);
         }
     }
 }

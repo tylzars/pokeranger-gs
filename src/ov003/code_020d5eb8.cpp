@@ -151,8 +151,8 @@ s32 CCaptureUpperNormalScreen::func_v5() {
                 s32 c;
                 s32 i;
 
-                b = mUnk_23e8.mScreenFile.func_0200d540();
-                func_ov003_020d5e8c(mUnk_23e8.mScreenFile.func_0200d52c(), b, 0, 1);
+                b = mUnk_23e8.mScreenFile.GetDataSize();
+                func_ov003_020d5e8c(mUnk_23e8.mScreenFile.GetRawData(), b, 0, 1);
                 DC_StoreAll();
                 mUnk_2390.UploadChars(0, 0, 0);
                 mUnk_2390.UploadScreenMap(0, 0, 0);

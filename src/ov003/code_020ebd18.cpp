@@ -76,8 +76,8 @@ void Unkov003_020eb7c4::func_ov003_020ebd18(s32 a1) {
                 v10 = mUnk_ed0->mUnk_23 == 2;
                 if (v10 != 0) {
                     v11 = mUnk_ec0;
-                    v11->mUnk_148.mUnk_18 = 0x1000;
-                    v11->mUnk_148.mUnk_1c = 0x1000;
+                    v11->mDrawImp.mScaleX = 0x1000;
+                    v11->mDrawImp.mScaleY = 0x1000;
                     mUnk_ed0->func_ov003_020eadec(this, mUnk_10, mUnk_ec0);
                     mUnk_ed9 = 3;
                 }
@@ -98,7 +98,7 @@ void Unkov003_020eb7c4::func_ov003_020ebd18(s32 a1) {
 }
 
 static inline s32 func_ov003_020ebe90_inline(CActor *a0) {
-    return a0->mUnk_20.mUnk_2c;
+    return a0->mAnimPlayer.mUnk_2c;
 }
 
 void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
@@ -140,31 +140,31 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
         }
     }
     v5 = v4;
-    v5->func_v11();
-    if (v4->mUnk_f0.mUnk_04 + v4->mUnk_f0.mUnk_08 + func_ov003_020ebe90_inline(v4) < 0x60000) {
+    v5->GetPosition();
+    if (v4->mHeightMotion.mUnk_04 + v4->mHeightMotion.mUnk_08 + func_ov003_020ebe90_inline(v4) < 0x60000) {
         v6 = v4;
-        v7 = v6->func_v11();
+        v7 = v6->GetPosition();
         v8 = v7->mUnk_00;
         v9 = v7->mUnk_04;
         sp0.mUnk_00 = v8;
         sp0.mUnk_04 = v9;
-        sp0.mUnk_00 = v8 + v4->mUnk_20.mUnk_24.mUnk_00;
-        sp0.mUnk_04 = v9 + v4->mUnk_20.mUnk_24.mUnk_04;
+        sp0.mUnk_00 = v8 + v4->mAnimPlayer.mUnk_24.mUnk_00;
+        sp0.mUnk_04 = v9 + v4->mAnimPlayer.mUnk_24.mUnk_04;
         v10 = mUnk_ec4;
-        v10->func_v10(&sp0);
-        v11 = 0x60000 - (v4->mUnk_f0.mUnk_04 + v4->mUnk_f0.mUnk_08 + func_ov003_020ebe90_inline(v4));
+        v10->SetPosition(&sp0);
+        v11 = 0x60000 - (v4->mHeightMotion.mUnk_04 + v4->mHeightMotion.mUnk_08 + func_ov003_020ebe90_inline(v4));
         v13 = mUnk_ed0->mUnk_4f0->mUnk_4e * 0x1000 >> 6;
         v14 = (((s64) v11 * 0x1000) / 0x60000);
         v15 = FX_Mul(v13, v14);
         v12 = mUnk_ec4;
-        v12->mUnk_148.mUnk_18 = v15;
-        v12->mUnk_148.mUnk_1c = v15;
+        v12->mDrawImp.mScaleX = v15;
+        v12->mDrawImp.mScaleY = v15;
         v16 = mUnk_ec4;
         v16->func_v2(a1);
         return;
     }
     v17 = mUnk_ec4;
-    v17->func_v9(0x200000, 0);
+    v17->SetPositionXY(0x200000, 0);
 }
 
 void Unkov003_020eb7c4::func_ov003_020ec010(s32 a1, s32 a2) {
@@ -180,7 +180,7 @@ void Unkov003_020eb7c4::func_ov003_020ec010(s32 a1, s32 a2) {
     v1 = 0;
     v2 = func_ov003_020ec980(this, this);
     if (v2) {
-        v3 = v2->func_v11();
+        v3 = v2->GetPosition();
         mUnk_08 = v3->mUnk_00;
         mUnk_0c = v3->mUnk_04;
     }
@@ -194,14 +194,14 @@ void Unkov003_020eb7c4::func_ov003_020ec010(s32 a1, s32 a2) {
         return;
     }
     v6 = mUnk_ec0;
-    v6->func_v9(mUnk_00, mUnk_04);
-    mUnk_ec0->func_02010968(mUnk_10);
+    v6->SetPositionXY(mUnk_00, mUnk_04);
+    mUnk_ec0->SetFacingAngle(mUnk_10);
     mUnk_ed0->func_ov003_020ead48(this, mUnk_10);
 }
 
 void Unkov003_020eb7c4::func_ov003_020ec0c0() {
     mUnk_eda = 0x1e;
-    mUnk_ec0->mUnk_f0.mUnk_04 = 0x100000;
+    mUnk_ec0->mHeightMotion.mUnk_04 = 0x100000;
     data_020b617c.func_0202208c(0x124);
 }
 
@@ -211,14 +211,14 @@ void Unkov003_020eb7c4::func_ov003_020ec0f0(s32 a1) {
     s32 v1;
 
     v1 = mUnk_eda;
-    mUnk_ec0->mUnk_f0.mUnk_04 = v1 * (v1 * v1) * 0x333;
+    mUnk_ec0->mHeightMotion.mUnk_04 = v1 * (v1 * v1) * 0x333;
     v2 = mUnk_ec0;
     v3 = 0xa - mUnk_eda;
     if (v3 < 0) {
         v3 = 0;
     }
-    v2->mUnk_148.mUnk_18 = _ffix(_fmul(0x45800000, _fmul(0x3dcccccd, _fflt(v3))));
-    v2->mUnk_148.mUnk_1c = _ffix(_fmul(0x45800000, _fadd(0x3f800000, _fmul(0x3dcccccd, _fflt(0xa - v3)))));
+    v2->mDrawImp.mScaleX = _ffix(_fmul(0x45800000, _fmul(0x3dcccccd, _fflt(v3))));
+    v2->mDrawImp.mScaleY = _ffix(_fmul(0x45800000, _fadd(0x3f800000, _fmul(0x3dcccccd, _fflt(0xa - v3)))));
 }
 
 void Unkov003_020eb7c4::func_ov003_020ec190() {
@@ -276,8 +276,8 @@ s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
     struct Unkov003_0211e14c *v4;
     s32 v5;
     s32 v6;
-    struct Unk02010668 *v7;
-    struct Unk02010668 *v8;
+    struct ActorData *v7;
+    struct ActorData *v8;
     CActor *v9;
 
     v1 = mUnk_ed5;
@@ -291,11 +291,11 @@ s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
     v4 = &data_ov003_0211e134.mUnk_18[mUnk_ed5];
     v5 = v4->mUnk_04;
     v6 = v5 != 0;
-    v7 = v6 != 0 ? func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, (s32) v4->mUnk_00, v5, 0, 0, 0, 0)
-                 : func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    v7 = v6 != 0 ? RequestActorData(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, (s32) v4->mUnk_00, v5, 0, 0, 0, 0)
+                 : RequestActorData(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     v8 = v7;
     if (v8 != 0) {
-        mUnk_ebc[mUnk_ed5].func_02010668(v8, 0);
+        mUnk_ebc[mUnk_ed5].SetData(v8, 0);
         v9 = &mUnk_ebc[mUnk_ed5];
         v9->func_v5(1, 1);
     }
@@ -310,8 +310,8 @@ s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
     struct Unkov003_0211e14c *v4;
     s32 v5;
     s32 v6;
-    struct Unk02010668 *v7;
-    struct Unk02010668 *v8;
+    struct ActorData *v7;
+    struct ActorData *v8;
     CActor *v9;
 
     v1 = mUnk_ed5;
@@ -325,11 +325,11 @@ s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
     v4 = &data_ov003_0211e134.mUnk_18[mUnk_ed5];
     v5 = v4->mUnk_04;
     v6 = v5 != 0;
-    v7 = v6 != 0 ? func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, (s32) v4->mUnk_00, v5, 0, 0, 0, 0)
-                 : func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    v7 = v6 != 0 ? RequestActorData(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, (s32) v4->mUnk_00, v5, 0, 0, 0, 0)
+                 : RequestActorData(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     v8 = v7;
     if (v8 != 0) {
-        mUnk_ebc[mUnk_ed5].func_02010668(v8, 0);
+        mUnk_ebc[mUnk_ed5].SetData(v8, 0);
         v9 = &mUnk_ebc[mUnk_ed5];
         v9->func_v5(1, 1);
     }
@@ -341,7 +341,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec528(s32 a1, s32 a2, s32 a3) {
     s32 v1;
     Unkov003_020ea56cV *v2;
     Unk0205f25c *v3;
-    Unk02010668 *v4;
+    ActorData *v4;
     CActor *v5;
 
     v1 = mUnk_ed5;
@@ -352,9 +352,9 @@ s32 Unkov003_020eb7c4::func_ov003_020ec528(s32 a1, s32 a2, s32 a3) {
     v3 = data_020bd37c.func_0205f25c(a1);
     data_020b7c78.func_02041f5c(a1);
     v2->func_ov003_020ea02c(a1, a2, a3, 1);
-    v4 = func_0200e9cc(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    v4 = RequestActorData(mUnk_eb8, v3->mUnk_00 + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     if (v4 != 0) {
-        mUnk_ebc[mUnk_ed5].func_02010668(v4, 0);
+        mUnk_ebc[mUnk_ed5].SetData(v4, 0);
         v5 = &mUnk_ebc[mUnk_ed5];
         v5->func_v5(1, 1);
     }
@@ -386,11 +386,11 @@ s32 Unkov003_020eb7c4::func_ov003_020ec630(s32 a1) {
     v4->func_ov003_020ead8c();
     v5 = &mUnk_ebc[mUnk_ed6];
     mUnk_ec0 = v5;
-    v5->mUnk_148.mUnk_18 = 0x1000;
-    v5->mUnk_148.mUnk_1c = 0x1000;
-    mUnk_ec0->mUnk_f0.mUnk_04 = 0;
-    mUnk_ec0->mUnk_148.mUnk_8a = 0x25;
-    mUnk_ec0->mUnk_13c = 0x10;
+    v5->mDrawImp.mScaleX = 0x1000;
+    v5->mDrawImp.mScaleY = 0x1000;
+    mUnk_ec0->mHeightMotion.mUnk_04 = 0;
+    mUnk_ec0->mDrawImp.mPolygonId = 0x25;
+    mUnk_ec0->mAlpha = 0x10;
     mUnk_ed9 = 1;
     return 1;
 }
@@ -434,12 +434,12 @@ void Unkov003_020eb7c4::func_ov003_020ec748(struct Unkov003_020eb7c4 *a1, s32 a2
     if (v1) {
         v1->func_ov003_020ead48(a1, a2);
         v2 = mUnk_ec0;
-        v2->func_v9(mUnk_00, mUnk_04);
-        mUnk_ec0->func_02010968(a2);
+        v2->SetPositionXY(mUnk_00, mUnk_04);
+        mUnk_ec0->SetFacingAngle(a2);
     }
     v3 = mUnk_ec4;
     if (v3) {
-        v3->func_v9(0x200000, 0);
+        v3->SetPositionXY(0x200000, 0);
     }
     func_ov003_020ec7c4();
 }
@@ -466,10 +466,10 @@ s32 Unkov003_020eb7c4::func_ov003_020ec814() {
         return 0;
     }
     if (mUnk_ed9 != 3) {
-        mUnk_ec0->mUnk_f0.mUnk_04 = 0;
+        mUnk_ec0->mHeightMotion.mUnk_04 = 0;
         v1 = mUnk_ec0;
-        v1->mUnk_148.mUnk_18 = 0x1000;
-        v1->mUnk_148.mUnk_1c = 0x1000;
+        v1->mDrawImp.mScaleX = 0x1000;
+        v1->mDrawImp.mScaleY = 0x1000;
         mUnk_ed0->func_ov003_020eadec(this, mUnk_10, mUnk_ec0);
         mUnk_ed9 = 3;
     }
@@ -504,7 +504,7 @@ void Unkov003_020eb7c4::func_ov003_020ec8dc(struct Unk020031ac *a1) {
     s32 v4;
 
     v1 = &mUnk_14[mUnk_ed7];
-    v1->func_v9(a1->mUnk_00, a1->mUnk_04);
+    v1->SetPositionXY(a1->mUnk_00, a1->mUnk_04);
     v2 = &mUnk_14[mUnk_ed7];
     v2->func_v5(1, 1);
     v3 = mUnk_ed7 + 1;

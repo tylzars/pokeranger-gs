@@ -73,8 +73,8 @@ public:
     virtual s32 OnLoad();
 
     /* 18 */ struct ScreenMapData *mScreenData;
-    u16 *func_0200d52c();
-    s32 func_0200d540();
+    u16 *GetRawData();
+    s32 GetDataSize();
 };
 
 struct BgFiles {

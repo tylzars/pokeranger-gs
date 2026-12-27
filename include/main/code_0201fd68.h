@@ -7,7 +7,7 @@
 #include "main/code_02010000.h"
 #include "ov002/code_020d6408_types.h"
 
-struct Unk02010668;
+struct ActorData;
 
 class Unk0201fd68 {
 public:

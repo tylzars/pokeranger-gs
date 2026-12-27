@@ -102,12 +102,12 @@ s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
     if (v1->mUnk_7f4 == 3) {
         return 0;
     }
-    v2 = mUnk_7f4.mUnk_00 - func_v11()->mUnk_00;
-    v4 = mUnk_7f4.mUnk_04 - func_v11()->mUnk_04;
+    v2 = mUnk_7f4.mUnk_00 - GetPosition()->mUnk_00;
+    v4 = mUnk_7f4.mUnk_04 - GetPosition()->mUnk_04;
     v3 = (0x168 - mUnk_924) % 0x168;
     u16 angle = v3 * 0xffff / 0x168;
-    v5 = func_v11();
-    v6 = v1->func_v11();
+    v5 = GetPosition();
+    v6 = v1->GetPosition();
     v8 = v6->mUnk_00 - v5->mUnk_00;
     v9 = v6->mUnk_04 - v5->mUnk_04;
     struct UnkS32x3 sp24 = {0, 0, 0};
@@ -152,7 +152,7 @@ s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
         spc.mUnk_04 = v15;
         spc.mUnk_08 = 0;
     }
-    v17 = mUnk_148.mUnk_22 >> 4 << 1;
+    v17 = mDrawImp.mAngle >> 4 << 1;
     MTX_RotZ33_(&sp30, FX_SinCosTable_[v17], FX_SinCosTable_[v17 + 1]);
     MTX_MultVec33((const Vec3 *) &spc, &sp30, (Vec3 *) &sp18);
     if (v1->func_v34(sp18.mUnk_00, sp18.mUnk_04, 0x14, 3, 0x1e, 0x10) != 0) {

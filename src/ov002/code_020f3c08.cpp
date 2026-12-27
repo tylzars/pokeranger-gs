@@ -126,18 +126,18 @@ s32 CFieldTargetObjectSpout::func_ov002_020f3dc4(CFieldContext *a1) {
     if (v1->mUnk_7f4 == 3) {
         return 0;
     }
-    v2 = func_v11();
-    v3 = v1->func_v11();
+    v2 = GetPosition();
+    v3 = v1->GetPosition();
     v4 = v3->mUnk_00 - v2->mUnk_00;
     v5 = v3->mUnk_04 - v2->mUnk_04;
-    v6 = func_v11();
+    v6 = GetPosition();
     Unkov002_020f3dc4Pt q;
     q.x = v6->mUnk_00 + (FX_Mul(mUnk_934, v4) + FX_Mul(mUnk_93c, v5));
     q.y = v6->mUnk_04 + (FX_Mul(mUnk_938, v4) + FX_Mul(mUnk_940, v5));
     s32 v13 = func_ov002_020f3dc4_inline(&mUnk_818.mUnk_08.mUnk_00, q);
     if (v13 != 0) {
-        v14 = func_v11();
-        v15 = v1->func_v11();
+        v14 = GetPosition();
+        v15 = v1->GetPosition();
         v16 = v15->mUnk_00 - v14->mUnk_00;
         v17 = v15->mUnk_04 - v14->mUnk_04;
         if (v16 == 0 && v17 == 0) {
@@ -199,7 +199,7 @@ void CFieldTargetObjectSpout::func_ov002_020f40bc(s32 a1) {
             sp0.mUnk_02 = 0x2a;
             break;
     }
-    v2 = func_v11();
+    v2 = GetPosition();
     sp0.mUnk_34.mUnk_00 = v2->mUnk_00;
     v3 = v2->mUnk_04;
     sp0.mUnk_04 = a1;

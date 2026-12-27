@@ -2523,7 +2523,7 @@ UnkStruct_ov027_020e1754::~UnkStruct_ov027_020e1754() {
 
 void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, MenuManager *a2) {
     s32 v1;
-    struct Unk02010668 *v2;
+    struct ActorData *v2;
 
     mUnk_00 = a1;
     mUnk_04 = a2;
@@ -2531,14 +2531,15 @@ void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, MenuMana
     mUnk_08.mPos.mUnk_04 = 0;
     gRenderer.SetCamera(&mUnk_08);
     func_ov027_020e2194();
-    mUnk_1c.func_0200e4f0(8);
-    v2 = mUnk_1c.func_0200e724(data_020bd32c.func_0205c3a4_inline2() == 0 ? 0x6a1 : 0x6ac, 0x22, 0xc, 0, 0, 0, 0, 0, 0);
+    mUnk_1c.Init(8);
+    v2 =
+        mUnk_1c.FindOrLoadData(data_020bd32c.func_0205c3a4_inline2() == 0 ? 0x6a1 : 0x6ac, 0x22, 0xc, 0, 0, 0, 0, 0, 0);
     mUnk_54 = new CActor();
-    mUnk_54->func_02010668(v2, 0);
+    mUnk_54->SetData(v2, 0);
     for (v1 = 0; v1 < 7; v1++) {
-        struct Unk02010668 *v3 = mUnk_1c.func_0200e724(data_ov027_020e9fe8[v1], 1, 0xd, 0, 0, 0, 0, 0, 0);
+        struct ActorData *v3 = mUnk_1c.FindOrLoadData(data_ov027_020e9fe8[v1], 1, 0xd, 0, 0, 0, 0, 0, 0);
         mUnk_5c[v1] = new CActor();
-        mUnk_5c[v1]->func_02010668(v3, 0);
+        mUnk_5c[v1]->SetData(v3, 0);
     }
     mUnk_04->SetButtonPriority(0, 0x2f, 3);
     mUnk_04->SetButtonVisible(0, 0x2f, 0);
@@ -2547,7 +2548,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e17ec(CRangerNetScene *a1, MenuMana
 void UnkStruct_ov027_020e1754::func_ov027_020e1bd4() {
     s32 v1;
 
-    mUnk_1c.func_0200e588();
+    mUnk_1c.Release();
     for (v1 = 0; v1 < 7; v1++) {
         if (mUnk_5c[v1] != 0) {
             delete mUnk_5c[v1];
@@ -2568,12 +2569,12 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
     if (func_ov027_020e24ac(1)) {
         if (func_ov027_020e24ac(2)) {
             v1 = 140 - mUnk_58 * 280 / 240;
-            mUnk_54->func_v9(v1 << 12, 0);
+            mUnk_54->SetPositionXY(v1 << 12, 0);
             if (func_ov027_020e24ac(4) && v1 >= -100 && v1 <= 0) {
                 func_ov027_020e2498(6);
                 mUnk_00->func_ov027_020de150(0x9d);
                 mUnk_54->func_v5(0x20, 0);
-                mUnk_54->func_02010968(0x4000);
+                mUnk_54->SetFacingAngle(0x4000);
             }
             if (++mUnk_58 >= 240) {
                 mUnk_58 = 0;
@@ -2640,9 +2641,9 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
         }
     }
     if (func_ov027_020e24ac(0x10)) {
-        mUnk_78->func_v9(0, -(mUnk_7c * 128 / 120) << 12);
+        mUnk_78->SetPositionXY(0, -(mUnk_7c * 128 / 120) << 12);
         if (++mUnk_7c >= 120) {
-            mUnk_78->func_v9(0, -0x80000);
+            mUnk_78->SetPositionXY(0, -0x80000);
             func_ov027_020e2498(0x310);
             func_ov027_020e2488(0x400);
             mUnk_7c = 0;
@@ -2650,9 +2651,9 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
         }
     }
     if (func_ov027_020e24ac(0x20)) {
-        mUnk_78->func_v9(0, (mUnk_7c * 128 / 120 - 128) << 12);
+        mUnk_78->SetPositionXY(0, (mUnk_7c * 128 / 120 - 128) << 12);
         if (++mUnk_7c >= 120) {
-            mUnk_78->func_v9(0, 0);
+            mUnk_78->SetPositionXY(0, 0);
             func_ov027_020e2498(0x320);
             func_ov027_020e2488(0x400);
             mUnk_7c = 0;
@@ -2690,7 +2691,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e21cc() {
 void UnkStruct_ov027_020e1754::func_ov027_020e2260() {
     func_ov027_020e2488(3);
     mUnk_54->func_v5(2, 0);
-    mUnk_54->func_02010968(0x8000);
+    mUnk_54->SetFacingAngle(0x8000);
     mUnk_58 = 0;
 }
 
@@ -2699,7 +2700,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e22a0() {
 }
 
 s32 UnkStruct_ov027_020e1754::func_ov027_020e22b0() {
-    return mUnk_54->mUnk_20.mUnk_04 == 0;
+    return mUnk_54->mAnimPlayer.mUnk_04 == 0;
 }
 
 void UnkStruct_ov027_020e1754::func_ov027_020e22c8() {
@@ -2721,7 +2722,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e22e4(s32 a1) {
     mUnk_78 = v2;
     v2->func_v5(1, 0);
     v3 = mUnk_78;
-    v3->func_v9(0, 0);
+    v3->SetPositionXY(0, 0);
     mUnk_7c = 0;
     mUnk_80 = 1;
     mUnk_04->SetButtonVisible(0, 0x2f, 1);
@@ -2743,7 +2744,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e2388(s32 a1) {
     mUnk_78 = v2;
     v2->func_v5(1, 0);
     v3 = mUnk_78;
-    v3->func_v9(0, -0x80000);
+    v3->SetPositionXY(0, -0x80000);
     mUnk_7c = 0;
     mUnk_80 = 0;
     mUnk_04->SetButtonVisible(0, 0x2f, 1);

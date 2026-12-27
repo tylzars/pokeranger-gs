@@ -153,7 +153,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_0211
     v3 = data_020b7c78.func_02041f5c(a1->mUnk_04);
     v1 = 0;
     for (v4 = 0; v4 < data_ov003_02122160; v4++) {
-        if ((data_ov003_02122164[v4].mUnk_04_0) == 0) {
+        if ((data_ov003_02122164[v4].mEnabled) == 0) {
             v1 = &data_ov003_02122164[v4];
             break;
         }
@@ -166,11 +166,11 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct Unkov003_0211
     v7->func_ov003_020f125c();
     a2->func_v0();
     v7->func_ov003_020f158c(a2);
-    v7->func_v9(a1->mUnk_08 << 0xc, a1->mUnk_0a << 0xc);
-    v7->func_02010968(0x6000);
+    v7->SetPositionXY(a1->mUnk_08 << 0xc, a1->mUnk_0a << 0xc);
+    v7->SetFacingAngle(0x6000);
     v7->mUnk_1ea = a1->mUnk_06;
     v7->func_ov003_020f217c(a1->mUnk_01, 0);
-    v7->func_v6();
+    v7->Enable();
     if (v3->mUnk_48 == 3) {
         v8 = v7->mUnk_1ea;
         v7->mUnk_720.func_ov003_020f4504(3, v8, v7->func_ov003_020f1e60());
@@ -206,7 +206,7 @@ static inline CCapturePokemon *func_ov003_020f37b8_inline() {
     CCapturePokemon *found = 0;
 
     for (s32 i = 0; i < data_ov003_02122160; i++) {
-        if ((data_ov003_02122164[i].mUnk_04_0) == 0) {
+        if ((data_ov003_02122164[i].mEnabled) == 0) {
             found = &data_ov003_02122164[i];
             break;
         }
@@ -237,7 +237,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk0
     v6->func_ov003_020f158c(a4);
     v6->mUnk_1ea = v6->func_ov003_020f1e60();
     v6->func_ov003_020f217c(0, 0);
-    v6->func_v6();
+    v6->Enable();
     v8 = v6->mUnk_1ea;
     v6->mUnk_720.func_ov003_020f4504(v7->mUnk_48, v8, v6->func_ov003_020f1e60());
     v9 = 0;
@@ -246,8 +246,8 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Unk0
     }
     v11 = v9 + a1;
     Unk020031ac p = data_ov003_02122194[v11];
-    v6->func_v9(p.mUnk_00, p.mUnk_04);
-    v6->func_02010968(0x6000);
+    v6->SetPositionXY(p.mUnk_00, p.mUnk_04);
+    v6->SetFacingAngle(0x6000);
     if (data_ov003_0211e224->func_ov003_020d40e0() != 0) {
         v6->mUnk_212 = v6->mUnk_212 & ~1;
     }
@@ -275,7 +275,7 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f3968(s32 a1, s32 a2, Unko
     v1->func_ov003_020f158c(a4);
     v1->mUnk_1ea = v1->func_ov003_020f1e60();
     v1->func_ov003_020f217c(0, 0);
-    v1->func_v6();
+    v1->Enable();
     v3 = v1->mUnk_1ea;
     v1->mUnk_720.func_ov003_020f4504(v2->mUnk_48, v3, v1->func_ov003_020f1e60());
     v1->mUnk_212 = v1->mUnk_212 | 4;
@@ -285,8 +285,8 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f3968(s32 a1, s32 a2, Unko
     }
     v6 = v4 + a1;
     Unk020031ac p = data_ov003_02122194[v6];
-    v1->func_v9(p.mUnk_00, p.mUnk_04);
-    v1->func_02010968(0x6000);
+    v1->SetPositionXY(p.mUnk_00, p.mUnk_04);
+    v1->SetFacingAngle(0x6000);
     v1->mUnk_212 = v1->mUnk_212 | 1;
     return v1;
 }

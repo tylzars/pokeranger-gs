@@ -167,9 +167,9 @@ void CFieldFollowTrail::func_ov002_020ec3c4(struct Unk020031ac *a1, struct Unk02
 Unk020031ac *CFieldFollowTrail::func_ov002_020ec5a4(CFieldActor *a1) {
     switch ((((u32) a1->mUnk_08 >> 0x1c) & 0xf)) {
         case 1:
-            return &a1->mUnk_b0.mUnk_04;
+            return &a1->mMover.mUnk_04;
     }
-    return a1->func_v11();
+    return a1->GetPosition();
 }
 
 static inline Unk020031acB func_ov002_020ec5d8_inline(const Unk020031ac &a, const Unk020031ac &b) {
@@ -202,7 +202,7 @@ s32 CFieldFollowTrail::func_ov002_020ec5d8(CFieldActor *a1, s32 a2) {
             }
         }
     }
-    a1->func_v12(&v3, a2);
+    a1->StartMoveBySpeed(&v3, a2);
     return 0;
 }
 
@@ -214,9 +214,9 @@ s32 CFieldFollowTrail::func_ov002_020ec788() {
 
     v1 = mUnk_108;
     v2 = 1;
-    v3 = v1->mUnk_134.mUnk_00;
+    v3 = v1->mMoveDirection.mUnk_00;
     if (v3 == 0) {
-        v4 = v1->mUnk_134.mUnk_04;
+        v4 = v1->mMoveDirection.mUnk_04;
         if (v4 == 0) {
             v2 = 0;
         }

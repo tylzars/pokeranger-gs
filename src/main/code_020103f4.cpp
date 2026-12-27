@@ -41,394 +41,394 @@
 #include "code_02079d64.h"
 
 CActor::~CActor() {
-    mUnk_148.func_02011480();
+    mDrawImp.ReleaseTexture();
 }
 
-void CActor::func_v2(s32 a1) {
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    CActor *v11;
-    s32 v12;
-    s32 v13;
+void CActor::func_v2(s32 frames) {
+    s32 deltaY;
+    s32 deltaX;
+    s32 angle;
+    s32 sin;
+    s32 facing;
+    s32 facingSector;
+    s32 facingRest;
+    s32 angleRest;
+    CActor *target;
+    s32 animSpeed;
+    s32 framesFx;
 
-    struct Unk020031ac w = mUnk_b0.mUnk_04;
-    if (mUnk_b0.mUnk_00 != 0) {
-        mUnk_b0.func_02013794(a1);
+    struct Unk020031ac oldPosition = mMover.mUnk_04;
+    if (mMover.mUnk_00 != 0) {
+        mMover.func_02013794(frames);
     }
-    v4 = mUnk_b0.mUnk_04.mUnk_00 - w.mUnk_00;
-    v3 = mUnk_b0.mUnk_04.mUnk_04 - w.mUnk_04;
-    if (v4 != 0 || v3 != 0) {
-        v5 = FX_Atan2Idx(v3, v4);
-        mUnk_134.mUnk_00 = FX_SinCosTable_[(v5 >> 4 << 1) + 1];
-        v6 = FX_SinCosTable_[v5 >> 4 << 1];
-        mUnk_134.mUnk_04 = v6;
-        if (mUnk_120 == 1) {
-            v7 = mUnk_124;
-            if (v5 != v7) {
-                if (mUnk_04_1) {
-                    v9 = v7 & 0xfff;
-                    v8 = v7 >> 0xc;
-                    v10 = v5 & 0xfff;
-                    if (((v5 >> 0xc) - v8 & 0xf) == 1 && v9 > 0xf80 && v10 < 0x80) {
-                        v5 = (u16) (0xfff | (v8 << 0xc));
-                    } else if (((v8 - (v5 >> 0xc)) & 0xf) == 1 && v9 < 0x80 && v10 > 0xf80) {
-                        v5 = (u16) ((v8 << 0xc) | 1);
+    deltaX = mMover.mUnk_04.mUnk_00 - oldPosition.mUnk_00;
+    deltaY = mMover.mUnk_04.mUnk_04 - oldPosition.mUnk_04;
+    if (deltaX != 0 || deltaY != 0) {
+        angle = FX_Atan2Idx(deltaY, deltaX);
+        mMoveDirection.mUnk_00 = FX_SinCosTable_[(angle >> 4 << 1) + 1];
+        sin = FX_SinCosTable_[angle >> 4 << 1];
+        mMoveDirection.mUnk_04 = sin;
+        if (mFacingMode == 1) {
+            facing = mFacingAngle;
+            if (angle != facing) {
+                if (mUsesAngleSnap) {
+                    facingRest = facing & 0xfff;
+                    facingSector = facing >> 0xc;
+                    angleRest = angle & 0xfff;
+                    if (((angle >> 0xc) - facingSector & 0xf) == 1 && facingRest > 0xf80 && angleRest < 0x80) {
+                        angle = (u16) (0xfff | (facingSector << 0xc));
+                    } else if (((facingSector - (angle >> 0xc)) & 0xf) == 1 && facingRest < 0x80 && angleRest > 0xf80) {
+                        angle = (u16) ((facingSector << 0xc) | 1);
                     }
-                    if ((u32) v5 >= 0xfff0) {
-                        v5 = 0;
-                    } else if ((u32) v5 > 0x7ff0 && (u32) v5 < 0x8010) {
-                        v5 = 0x7ff0;
+                    if ((u32) angle >= 0xfff0) {
+                        angle = 0;
+                    } else if ((u32) angle > 0x7ff0 && (u32) angle < 0x8010) {
+                        angle = 0x7ff0;
                     }
                 }
-                mUnk_20.func_02012214(v5);
-                mUnk_124 = v5;
+                mAnimPlayer.func_02012214(angle);
+                mFacingAngle = angle;
             }
         }
     } else {
-        mUnk_134.mUnk_00 = mUnk_134.mUnk_04 = 0;
+        mMoveDirection.mUnk_00 = mMoveDirection.mUnk_04 = 0;
     }
-    if (mUnk_120 == 2 && (v11 = mUnk_140)) {
-        func_02010980(v11->func_v11());
+    if (mFacingMode == 2 && (target = mFacingTarget)) {
+        SetFacingToPoint(target->GetPosition());
     }
-    if ((mUnk_f0.mUnk_00 & 0x80000000) != 0) {
-        mUnk_f0.func_02013b3c(a1);
+    if ((mHeightMotion.mUnk_00 & 0x80000000) != 0) {
+        mHeightMotion.func_02013b3c(frames);
     }
-    v13 = a1 << 0xc;
-    v12 = mUnk_14;
-    mUnk_20.func_02011948(FX_Mul(v12, v13), 0);
-    mUnk_144 = a1;
+    framesFx = frames << 0xc;
+    animSpeed = mAnimSpeed;
+    mAnimPlayer.func_02011948(FX_Mul(animSpeed, framesFx), 0);
+    mElapsedFrames = frames;
 }
 
-Unk020031ac *CActor::func_v11() {
-    return &mUnk_b0.mUnk_04;
+Unk020031ac *CActor::GetPosition() {
+    return &mMover.mUnk_04;
 }
 
-void CActor::func_02010668(Unk02010668 *a1, CTextureVramBlock *a2) {
-    CDrawImp *v1;
-    Unk02010668 *v2;
-    u32 v3;
+void CActor::SetData(ActorData *data, CTextureVramBlock *vramBlock) {
+    CDrawImp *drawImp;
+    ActorData *curData;
+    u32 blockSize;
 
-    mUnk_1c = a1;
-    v1 = &mUnk_148;
-    if (a1 && (v3 = a1->mUnk_2c)) {
-        v1->func_02011414(v3, a2);
+    mData = data;
+    drawImp = &mDrawImp;
+    if (data && (blockSize = data->mVramBlockSize)) {
+        drawImp->SetupTexture(blockSize, vramBlock);
     } else {
-        v1->func_02011480();
-        if (!mUnk_1c) {
-            mUnk_0c = 0;
+        drawImp->ReleaseTexture();
+        if (!mData) {
+            mAnimId = 0;
         }
     }
     func_v5(0, 1);
-    v2 = mUnk_1c;
-    if (v2 && (v2->mUnk_08 & 0x20) != 0) {
-        mUnk_148.mUnk_21 = 0;
+    curData = mData;
+    if (curData && (curData->mLoadFlags & 0x20) != 0) {
+        mDrawImp.mPaletteNumber = 0;
         return;
     }
-    mUnk_148.mUnk_21 = -1;
+    mDrawImp.mPaletteNumber = -1;
 }
 
-s32 CActor::func_v21() {
-    if (mUnk_128 != 0) {
-        return mUnk_130;
+s32 CActor::GetSortKey() {
+    if (mUsesFixedSortKey != 0) {
+        return mFixedSortKey;
     }
-    return mUnk_12c + (func_v11()->mUnk_04 >> 0xc);
+    return mSortOffsetY + (GetPosition()->mUnk_04 >> 0xc);
 }
 
-static inline CActorDLCell *GetFrame(struct Unk0200fe58C *a, s32 i) {
-    return a->mUnk_0c ? a->mUnk_0c[i] : 0;
+static inline CActorDLCell *GetFrame(struct ActorCellBank *a, s32 i) {
+    return a->mPlainCells ? a->mPlainCells[i] : NULL;
 }
 
-static inline CActorDLCell *GetCell(struct Unk0200fe58C *a, s32 i) {
-    return a->mUnk_08[i];
+static inline CActorDLCell *GetCell(struct ActorCellBank *a, s32 i) {
+    return a->mCells[i];
 }
 
 static inline s32 func_0201071c_inline(CActor *a0) {
-    return a0->mUnk_20.mUnk_2c;
+    return a0->mAnimPlayer.mUnk_2c;
 }
 
 void CActor::func_v3() {
-    struct Unk0200fe58C *v3;
-    Unk020031ac *v8;
-    s32 v4;
-    CActorDLCell *v6;
-    Unk02010668 *v1;
-    struct Unk0200da64C *v2;
-    CActorDLCell *v7;
-    u32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    Unk02010668 *v15;
-    u32 v16;
-    Unk0200f448 *v17;
-    CTextureBase *v18;
+    struct ActorCellBank *bank;
+    Unk020031ac *position;
+    s32 cellIndex;
+    CActorDLCell *cell;
+    ActorData *data;
+    struct ActorAnim *anim;
+    CActorDLCell *plainCell;
+    u32 alpha;
+    s32 drawAlpha;
+    s32 scaledAlpha;
+    s32 hasTransfers;
+    ActorData *curData;
+    u32 charsIndex;
+    ActorChars *chars;
+    CTextureBase *texture;
 
-    v1 = mUnk_1c;
-    if (!v1) {
+    data = mData;
+    if (!data) {
         return;
     }
-    v2 = mUnk_10;
-    if (v2 != 0) {
-        v3 = v1->func_0200fe58(v2);
-        if (v3) {
-            v4 = mUnk_20.mUnk_22;
-            v6 = GetCell(v3, v4);
-            v7 = GetFrame(v3, v4);
-            if (!v6) {
+    anim = mAnim;
+    if (anim != NULL) {
+        bank = data->GetCellBank(anim);
+        if (bank) {
+            cellIndex = mAnimPlayer.mUnk_22;
+            cell = GetCell(bank, cellIndex);
+            plainCell = GetFrame(bank, cellIndex);
+            if (!cell) {
                 return;
             }
-            v8 = (func_v11());
-            s32 x = (v8->mUnk_00 + mUnk_20.mUnk_24.mUnk_00) >> 0xc;
-            s32 y = (v8->mUnk_04 + mUnk_20.mUnk_24.mUnk_04 -
-                     (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 + func_0201071c_inline(this))) >>
+            position = (GetPosition());
+            s32 x = (position->mUnk_00 + mAnimPlayer.mUnk_24.mUnk_00) >> 0xc;
+            s32 y = (position->mUnk_04 + mAnimPlayer.mUnk_24.mUnk_04 -
+                     (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 + func_0201071c_inline(this))) >>
                     0xc;
-            mUnk_148.func_02011598(x, y, func_v21(), v6, v7, mUnk_144);
-            v11 = mUnk_13c;
-            v12 = mUnk_20.mUnk_48;
-            if (v11 < 0x1f) {
-                v13 = v12 * v11;
-                v12 = v13 / 0x1f;
+            mDrawImp.UpdateDrawParams(x, y, GetSortKey(), cell, plainCell, mElapsedFrames);
+            alpha = mAlpha;
+            drawAlpha = mAnimPlayer.mUnk_48;
+            if (alpha < 0x1f) {
+                scaledAlpha = drawAlpha * alpha;
+                drawAlpha = scaledAlpha / 0x1f;
             }
-            mUnk_148.mUnk_20 = v12 >> 0xc;
-            if (v12 < 0x1000) {
+            mDrawImp.mAlpha = drawAlpha >> 0xc;
+            if (drawAlpha < 0x1000) {
                 return;
             }
-            gRenderer.AddDrawable(&mUnk_148);
-            if (v4 != mUnk_18) {
-                v14 = v6->mUnk_08 != 0;
-                if (v14 != 0) {
-                    v15 = mUnk_1c;
-                    v16 = v3->mUnk_00;
-                    v17 = v15->mUnk_20;
-                    v18 = (v17 && v16 < v15->mUnk_0c) ? v17[v16].mUnk_00 : 0;
-                    if (mUnk_148.func_020114b8(v6, v18) != 0) {
-                        mUnk_18 = v4;
+            gRenderer.AddDrawable(&mDrawImp);
+            if (cellIndex != mTransferredCellIndex) {
+                hasTransfers = cell->mCharTransfers != NULL;
+                if (hasTransfers != 0) {
+                    curData = mData;
+                    charsIndex = bank->mCharsIndex;
+                    chars = curData->mChars;
+                    texture = (chars && charsIndex < curData->mCharsCount) ? chars[charsIndex].mTexture : NULL;
+                    if (mDrawImp.TransferCellChars(cell, texture) != 0) {
+                        mTransferredCellIndex = cellIndex;
                     }
                 } else {
-                    mUnk_18 = v4;
+                    mTransferredCellIndex = cellIndex;
                 }
             }
         }
     }
-    mUnk_144 = 1;
+    mElapsedFrames = 1;
 }
 
-void CActor::func_v5(s32 a1, s32 a2) {
+void CActor::func_v5(s32 animId, s32 restart) {
     CActor *a0 = this;
-    Unk02010668 *v1;
-    Unk0200da64C *v2;
+    ActorData *data;
+    ActorAnim *anim;
 
-    if (a0->mUnk_0c == a1 && a2 == 0) {
+    if (a0->mAnimId == animId && restart == 0) {
         return;
     }
-    v1 = a0->mUnk_1c;
-    if (v1) {
-        a0->mUnk_10 = v1->func_0200fe6c(a1);
-        v2 = a0->mUnk_10;
-        if (v2) {
-            a0->mUnk_20.func_02011884(v2);
-            a0->mUnk_18 = -1;
+    data = a0->mData;
+    if (data) {
+        a0->mAnim = data->FindAnim(animId);
+        anim = a0->mAnim;
+        if (anim) {
+            a0->mAnimPlayer.func_02011884(anim);
+            a0->mTransferredCellIndex = -1;
         }
     } else {
-        a0->mUnk_10 = 0;
+        a0->mAnim = NULL;
     }
-    if (!a0->mUnk_10) {
-        a0->mUnk_20.func_02011884(0);
-        a0->mUnk_18 = -1;
+    if (!a0->mAnim) {
+        a0->mAnimPlayer.func_02011884(NULL);
+        a0->mTransferredCellIndex = -1;
     }
-    a0->mUnk_0c = a1;
+    a0->mAnimId = animId;
 }
 
-void CActor::func_02010938() {
-    struct Unk0200da64C *v2;
+void CActor::RestartAnim() {
+    struct ActorAnim *v2;
 
-    if (mUnk_1c == 0 || (v2 = mUnk_10) == 0) {
+    if (mData == NULL || (v2 = mAnim) == NULL) {
         return;
     }
-    mUnk_20.func_02011884(v2);
-    mUnk_18 = -1;
+    mAnimPlayer.func_02011884(v2);
+    mTransferredCellIndex = -1;
 }
 
-void CActor::func_02010968(s32 a1) {
-    mUnk_124 = a1;
-    mUnk_20.func_02012214(a1);
+void CActor::SetFacingAngle(s32 angle) {
+    mFacingAngle = angle;
+    mAnimPlayer.func_02012214(angle);
 }
 
-void CActor::func_02010980(Unk020031ac *a1) {
-    Unk020031ac *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CActor::SetFacingToPoint(Unk020031ac *point) {
+    Unk020031ac *position;
+    s32 deltaX;
+    s32 deltaY;
+    s32 angle;
 
-    v1 = func_v11();
-    v2 = a1->mUnk_00 - v1->mUnk_00;
-    v3 = a1->mUnk_04 - v1->mUnk_04;
-    if (v2 == 0 && v3 == 0) {
+    position = GetPosition();
+    deltaX = point->mUnk_00 - position->mUnk_00;
+    deltaY = point->mUnk_04 - position->mUnk_04;
+    if (deltaX == 0 && deltaY == 0) {
         return;
     }
-    v4 = FX_Atan2Idx(v3, v2);
-    mUnk_20.func_02012214(v4);
-    mUnk_124 = v4;
+    angle = FX_Atan2Idx(deltaY, deltaX);
+    mAnimPlayer.func_02012214(angle);
+    mFacingAngle = angle;
 }
 
-BOOL CActor::func_020109d8(u32 a1) {
-    struct Unk02010668 *v1;
+BOOL CActor::HasAnim(u32 animId) {
+    struct ActorData *data;
 
-    v1 = mUnk_1c;
-    if (v1 != 0) {
-        return v1->func_0200fe6c(a1) != 0;
+    data = mData;
+    if (data != NULL) {
+        return data->FindAnim(animId) != NULL;
     }
-    return 0;
+    return FALSE;
 }
 
-void CActor::func_02010a04(s32 a1, CActor *a2) {
-    mUnk_120 = a1;
-    if (!(a1 == 0 || a1 == 1)) {
-        if (a1 == 2) {
-            mUnk_140 = a2;
+void CActor::SetFacingMode(s32 mode, CActor *target) {
+    mFacingMode = mode;
+    if (!(mode == 0 || mode == 1)) {
+        if (mode == 2) {
+            mFacingTarget = target;
         }
     }
 }
 
-void CActor::func_v19(struct Unk02010a20T *a1) {
-    a1->mUnk_7c = mUnk_20.mUnk_88;
-    a1->mUnk_78 = mUnk_0c;
-    a1->mUnk_74 = mUnk_124;
-    a1->mUnk_70 = mUnk_120;
-    a1->mUnk_40 = mUnk_f0.mUnk_00;
-    a1->mUnk_44 = mUnk_f0.mUnk_04;
-    a1->mUnk_48 = mUnk_f0.mUnk_08;
-    a1->mUnk_4c = mUnk_f0.mUnk_0c;
-    a1->mUnk_50 = mUnk_f0.mUnk_10;
-    a1->mUnk_54 = mUnk_f0.mUnk_14;
-    a1->mUnk_58 = mUnk_f0.mUnk_18;
-    a1->mUnk_5c = mUnk_f0.mUnk_1c;
-    a1->mUnk_60 = mUnk_f0.mUnk_20;
-    a1->mUnk_64 = mUnk_f0.mUnk_24;
-    a1->mUnk_68 = mUnk_f0.mUnk_28;
-    a1->mUnk_6c = mUnk_f0.mUnk_2c;
-    a1->mUnk_00 = mUnk_b0.mUnk_00;
-    a1->mUnk_04 = *(struct Unk02010a20Z *) &mUnk_b0.mUnk_04;
-    a1->mUnk_0c = *(struct Unk02010a20Y *) &mUnk_b0.mUnk_0c;
-    a1->mUnk_14 = *(struct Unk02010a20X *) &mUnk_b0.mUnk_14;
-    a1->mUnk_1c = *(struct Unk02010a20W *) &mUnk_b0.mUnk_1c;
-    a1->mUnk_24 = *(struct Unk02010a20V *) &mUnk_b0.mUnk_24;
-    a1->mUnk_38 = mUnk_b0.mUnk_38;
-    a1->mUnk_3c = mUnk_b0.mUnk_3c;
-    a1->mUnk_80 = mUnk_04_0;
-    a1->mUnk_84 = mUnk_13c;
+void CActor::SaveState(struct Unk02010a20T *state) {
+    state->mUnk_7c = mAnimPlayer.mUnk_88;
+    state->mUnk_78 = mAnimId;
+    state->mUnk_74 = mFacingAngle;
+    state->mUnk_70 = mFacingMode;
+    state->mUnk_40 = mHeightMotion.mUnk_00;
+    state->mUnk_44 = mHeightMotion.mUnk_04;
+    state->mUnk_48 = mHeightMotion.mUnk_08;
+    state->mUnk_4c = mHeightMotion.mUnk_0c;
+    state->mUnk_50 = mHeightMotion.mUnk_10;
+    state->mUnk_54 = mHeightMotion.mUnk_14;
+    state->mUnk_58 = mHeightMotion.mUnk_18;
+    state->mUnk_5c = mHeightMotion.mUnk_1c;
+    state->mUnk_60 = mHeightMotion.mUnk_20;
+    state->mUnk_64 = mHeightMotion.mUnk_24;
+    state->mUnk_68 = mHeightMotion.mUnk_28;
+    state->mUnk_6c = mHeightMotion.mUnk_2c;
+    state->mUnk_00 = mMover.mUnk_00;
+    state->mUnk_04 = *(struct Unk02010a20Z *) &mMover.mUnk_04;
+    state->mUnk_0c = *(struct Unk02010a20Y *) &mMover.mUnk_0c;
+    state->mUnk_14 = *(struct Unk02010a20X *) &mMover.mUnk_14;
+    state->mUnk_1c = *(struct Unk02010a20W *) &mMover.mUnk_1c;
+    state->mUnk_24 = *(struct Unk02010a20V *) &mMover.mUnk_24;
+    state->mUnk_38 = mMover.mUnk_38;
+    state->mUnk_3c = mMover.mUnk_3c;
+    state->mUnk_80 = mEnabled;
+    state->mUnk_84 = mAlpha;
 }
 
-void CActor::func_v20(struct Unk02010a20T *a1) {
-    s32 v1;
-    s32 v2;
+void CActor::RestoreState(struct Unk02010a20T *state) {
+    s32 elapsedTime;
+    s32 step;
 
-    func_v5(a1->mUnk_78, 1);
-    func_02010968(a1->mUnk_74);
-    func_02010a04(a1->mUnk_70, 0);
-    mUnk_f0.mUnk_00 = a1->mUnk_40;
-    mUnk_f0.mUnk_04 = a1->mUnk_44;
-    mUnk_f0.mUnk_08 = a1->mUnk_48;
-    mUnk_f0.mUnk_0c = a1->mUnk_4c;
-    mUnk_f0.mUnk_10 = a1->mUnk_50;
-    mUnk_f0.mUnk_14 = a1->mUnk_54;
-    mUnk_f0.mUnk_18 = a1->mUnk_58;
-    mUnk_f0.mUnk_1c = a1->mUnk_5c;
-    mUnk_f0.mUnk_20 = a1->mUnk_60;
-    mUnk_f0.mUnk_24 = a1->mUnk_64;
-    mUnk_f0.mUnk_28 = a1->mUnk_68;
-    mUnk_f0.mUnk_2c = a1->mUnk_6c;
-    mUnk_b0.mUnk_00 = a1->mUnk_00;
-    *(struct Unk02010a20Z *) &mUnk_b0.mUnk_04 = a1->mUnk_04;
-    *(struct Unk02010a20Y *) &mUnk_b0.mUnk_0c = a1->mUnk_0c;
-    *(struct Unk02010a20X *) &mUnk_b0.mUnk_14 = a1->mUnk_14;
-    *(struct Unk02010a20W *) &mUnk_b0.mUnk_1c = a1->mUnk_1c;
-    *(struct Unk02010a20V *) &mUnk_b0.mUnk_24 = a1->mUnk_24;
-    mUnk_b0.mUnk_38 = a1->mUnk_38;
-    mUnk_b0.mUnk_3c = a1->mUnk_3c;
-    v1 = a1->mUnk_7c;
+    func_v5(state->mUnk_78, 1);
+    SetFacingAngle(state->mUnk_74);
+    SetFacingMode(state->mUnk_70, NULL);
+    mHeightMotion.mUnk_00 = state->mUnk_40;
+    mHeightMotion.mUnk_04 = state->mUnk_44;
+    mHeightMotion.mUnk_08 = state->mUnk_48;
+    mHeightMotion.mUnk_0c = state->mUnk_4c;
+    mHeightMotion.mUnk_10 = state->mUnk_50;
+    mHeightMotion.mUnk_14 = state->mUnk_54;
+    mHeightMotion.mUnk_18 = state->mUnk_58;
+    mHeightMotion.mUnk_1c = state->mUnk_5c;
+    mHeightMotion.mUnk_20 = state->mUnk_60;
+    mHeightMotion.mUnk_24 = state->mUnk_64;
+    mHeightMotion.mUnk_28 = state->mUnk_68;
+    mHeightMotion.mUnk_2c = state->mUnk_6c;
+    mMover.mUnk_00 = state->mUnk_00;
+    *(struct Unk02010a20Z *) &mMover.mUnk_04 = state->mUnk_04;
+    *(struct Unk02010a20Y *) &mMover.mUnk_0c = state->mUnk_0c;
+    *(struct Unk02010a20X *) &mMover.mUnk_14 = state->mUnk_14;
+    *(struct Unk02010a20W *) &mMover.mUnk_1c = state->mUnk_1c;
+    *(struct Unk02010a20V *) &mMover.mUnk_24 = state->mUnk_24;
+    mMover.mUnk_38 = state->mUnk_38;
+    mMover.mUnk_3c = state->mUnk_3c;
+    elapsedTime = state->mUnk_7c;
     while (TRUE) {
-        if (v1 <= 0) {
+        if (elapsedTime <= 0) {
             break;
         }
-        v2 = v1;
-        if (v1 >= 0x1000) {
-            v2 = 0x1000;
+        step = elapsedTime;
+        if (elapsedTime >= 0x1000) {
+            step = 0x1000;
         }
-        mUnk_20.func_02011948(v2, 1);
-        v1 -= v2;
+        mAnimPlayer.func_02011948(step, 1);
+        elapsedTime -= step;
     }
-    mUnk_13c = a1->mUnk_84;
-    if (a1->mUnk_80 != 0) {
-        func_v6();
+    mAlpha = state->mUnk_84;
+    if (state->mUnk_80 != 0) {
+        Enable();
     } else {
-        func_v7();
+        Disable();
     }
 }
 
-void CActor::func_v6() {
-    mUnk_04_0 = 1;
+void CActor::Enable() {
+    mEnabled = 1;
 }
 
-void CActor::func_v7() {
-    mUnk_04_0 = 0;
+void CActor::Disable() {
+    mEnabled = 0;
 }
 
-s32 CActor::CDrawImp::func_v2(s32 a1, struct Unk020031ac *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    CTextureVramBlock *v5;
-    CActorDLCell *v6;
-    CActorDLCell *v7;
+s32 CActor::CDrawImp::func_v2(s32 depth, struct Unk020031ac *unused) {
+    s32 flags;
+    s32 oamCount;
+    s32 depthCount;
+    s32 y;
+    CTextureVramBlock *vramBlock;
+    CActorDLCell *plainCell;
+    CActorDLCell *cell;
 
-    v1 = mUnk_3c;
-    v2 = mUnk_2c->mUnk_04;
-    v3 = v2;
-    if ((v1 & 1) != 0) {
-        v3 += v2;
+    flags = mDrawFlags;
+    oamCount = mCell->mOamCount;
+    depthCount = oamCount;
+    if ((flags & 1) != 0) {
+        depthCount += oamCount;
     }
-    if ((v1 & 4) != 0) {
-        v3 += v2 << 3;
+    if ((flags & 4) != 0) {
+        depthCount += oamCount << 3;
     }
-    if ((v1 & 2) != 0) {
-        v3 += v2 << 3;
+    if ((flags & 2) != 0) {
+        depthCount += oamCount << 3;
     }
     G3_RestoreMtx(0);
-    v4 = mUnk_14;
-    G3_Translate(mUnk_10, v4, a1 + v3);
-    v5 = mUnk_34;
-    if (v5 != 0) {
-        v6 = mUnk_30;
-        if (v6) {
-            v6->func_v3(v5);
+    y = mY;
+    G3_Translate(mX, y, depth + depthCount);
+    vramBlock = mVramBlock;
+    if (vramBlock != 0) {
+        plainCell = mPlainCell;
+        if (plainCell) {
+            plainCell->SetTextureAddress(vramBlock);
         }
-        v7 = mUnk_2c;
-        if (v7) {
-            v7->func_v3(mUnk_34);
+        cell = mCell;
+        if (cell) {
+            cell->SetTextureAddress(mVramBlock);
         }
     }
-    return v3;
+    return depthCount;
 }
 
-u8 data_020a2878[1] = {0xe};
-u8 data_020a287c[2] = {0x10, 8};
-u8 data_020a2880[3] = {0x14, 0x10, 6};
-u8 data_020a2884[4] = {0x16, 0x14, 0xc, 6};
-u8 data_020a2888[5] = {0x16, 0x14, 0x10, 0xc, 5};
-u8 data_020a2890[6] = {0x18, 0x16, 0x10, 0xe, 0xa, 4};
-u8 data_020a2898[7] = {0x1a, 0x18, 0x12, 0x10, 0x0c, 0x08, 0x04};
-u8 data_020a28b0[8] = {0x1c, 0x1a, 0x12, 0x11, 0x0f, 0x0a, 0x06, 0x02};
+u8 gAfterimageAlphas1[1] = {0xe};
+u8 gAfterimageAlphas2[2] = {0x10, 8};
+u8 gAfterimageAlphas3[3] = {0x14, 0x10, 6};
+u8 gAfterimageAlphas4[4] = {0x16, 0x14, 0xc, 6};
+u8 gAfterimageAlphas5[5] = {0x16, 0x14, 0x10, 0xc, 5};
+u8 gAfterimageAlphas6[6] = {0x18, 0x16, 0x10, 0xe, 0xa, 4};
+u8 gAfterimageAlphas7[7] = {0x1a, 0x18, 0x12, 0x10, 0x0c, 0x08, 0x04};
+u8 gAfterimageAlphas8[8] = {0x1c, 0x1a, 0x12, 0x11, 0x0f, 0x0a, 0x06, 0x02};
 
-u8 *data_020a2904[8] = {data_020a2878, data_020a287c, data_020a2880, data_020a2884,
-                        data_020a2888, data_020a2890, data_020a2898, data_020a28b0};
+u8 *gAfterimageAlphaTables[8] = {gAfterimageAlphas1, gAfterimageAlphas2, gAfterimageAlphas3, gAfterimageAlphas4,
+                                 gAfterimageAlphas5, gAfterimageAlphas6, gAfterimageAlphas7, gAfterimageAlphas8};
 
 static inline u32 func_v3_inline5(struct TexturePalette *a) {
     return (a->mVramKey & 0xffff) << 3;
@@ -451,345 +451,346 @@ static inline void func_v3_inline4(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
 }
 
 static inline s32 func_v3_inline8(CActorDLCell *a) {
-    return a->mUnk_04;
+    return a->mOamCount;
 }
 
 void CActor::CDrawImp::func_v3(IDrawableListener *a1) {
     s32 i;
-    BOOL v1 = (mUnk_3c & 2) != 0;
-    BOOL b1 = (mUnk_3c & 1) != 0;
-    s32 v2 = v1 + 1;
-    s32 v3 = v1 + 1 + b1;
+    BOOL hasTint = (mDrawFlags & 2) != 0;
+    BOOL hasOutline = (mDrawFlags & 1) != 0;
+    s32 outlineDepth = hasTint + 1;
+    s32 trailDepth = hasTint + 1 + hasOutline;
     G3_PushMtx();
-    if ((mUnk_3c & 0x10) && mUnk_30 != 0) {
-        struct TexturePalette *p1 = gWhitePalette;
-        if (p1 != 0) {
-            func_v3_inline(p1);
+    if ((mDrawFlags & 0x10) && mPlainCell != NULL) {
+        struct TexturePalette *solidPalette = gWhitePalette;
+        if (solidPalette != NULL) {
+            func_v3_inline(solidPalette);
         }
     } else {
-        if (mUnk_21 >= 0) {
-            struct TexturePalette *p2 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
-            if (p2 != 0) {
-                func_v3_inline6(p2, mUnk_21);
+        if (mPaletteNumber >= 0) {
+            struct TexturePalette *palette = mActor->mData->mPalette.mPalette;
+            if (palette != NULL) {
+                func_v3_inline6(palette, mPaletteNumber);
             }
         }
     }
-    BOOL v4 =
-        mUnk_20 != 31 || mUnk_18 != 0x1000 || mUnk_1c != 0x1000 || mUnk_8a != 0 || mUnk_38 != 0x7fff || mUnk_22 != 0;
-    if (v4) {
-        G3_RotZ(mUnk_24, mUnk_28);
-        G3_Scale(mUnk_18, mUnk_1c, 0x1000);
-        func_v3_inline4(0, 0, 3, mUnk_8a, mUnk_20, 0);
-        G3_Color(mUnk_38);
+    BOOL hasOwnAttr =
+        mAlpha != 31 || mScaleX != 0x1000 || mScaleY != 0x1000 || mPolygonId != 0 || mColor != 0x7fff || mAngle != 0;
+    if (hasOwnAttr) {
+        G3_RotZ(mSin, mCos);
+        G3_Scale(mScaleX, mScaleY, 0x1000);
+        func_v3_inline4(0, 0, 3, mPolygonId, mAlpha, 0);
+        G3_Color(mColor);
     }
-    G3_Translate(0, 0, -(v1 * func_v3_inline8(mUnk_2c)));
-    if (((mUnk_3c & 0x10) && mUnk_30 != 0) || (mUnk_21 >= 0 && !(mUnk_0c->mUnk_1c->mUnk_08 & 0x20))) {
-        mUnk_30->func_v2(a1, v4);
+    G3_Translate(0, 0, -(hasTint * func_v3_inline8(mCell)));
+    if (((mDrawFlags & 0x10) && mPlainCell != NULL) || (mPaletteNumber >= 0 && !(mActor->mData->mLoadFlags & 0x20))) {
+        mPlainCell->Draw(a1, hasOwnAttr);
     } else {
-        mUnk_2c->func_v2(a1, v4);
+        mCell->Draw(a1, hasOwnAttr);
     }
     G3_PopMtx(1);
-    if ((mUnk_3c & 1) && mUnk_30 != 0) {
-        struct TexturePalette *p3 = gWhitePalette;
-        if (p3 != 0) {
-            func_v3_inline(p3);
+    if ((mDrawFlags & 1) && mPlainCell != NULL) {
+        struct TexturePalette *outlinePalette = gWhitePalette;
+        if (outlinePalette != NULL) {
+            func_v3_inline(outlinePalette);
         }
         for (i = 0; i < 4; i++) {
             G3_PushMtx();
             switch (i) {
                 case 0:
-                    G3_Translate(-2, 0, -(v2 * func_v3_inline8(mUnk_2c)));
+                    G3_Translate(-2, 0, -(outlineDepth * func_v3_inline8(mCell)));
                     break;
                 case 1:
-                    G3_Translate(2, 0, -(v2 * func_v3_inline8(mUnk_2c)));
+                    G3_Translate(2, 0, -(outlineDepth * func_v3_inline8(mCell)));
                     break;
                 case 2:
-                    G3_Translate(0, -2, -(v2 * func_v3_inline8(mUnk_2c)));
+                    G3_Translate(0, -2, -(outlineDepth * func_v3_inline8(mCell)));
                     break;
                 case 3:
-                    G3_Translate(0, 2, -(v2 * func_v3_inline8(mUnk_2c)));
+                    G3_Translate(0, 2, -(outlineDepth * func_v3_inline8(mCell)));
                     break;
             }
-            G3_RotZ(mUnk_24, mUnk_28);
-            G3_Scale(mUnk_18, mUnk_1c, 0x1000);
-            func_v3_inline4(0, 0, 3, mUnk_8a, mUnk_20, 0);
-            G3_Color(mUnk_3a);
-            mUnk_30->func_v2(a1, 1);
+            G3_RotZ(mSin, mCos);
+            G3_Scale(mScaleX, mScaleY, 0x1000);
+            func_v3_inline4(0, 0, 3, mPolygonId, mAlpha, 0);
+            G3_Color(mOutlineColor);
+            mPlainCell->Draw(a1, 1);
             G3_PopMtx(1);
         }
     }
-    if (mUnk_3c & 4) {
-        if ((mUnk_3c & 8) && mUnk_30 != 0) {
-            struct TexturePalette *p4 = gWhitePalette;
-            if (p4 != 0) {
-                func_v3_inline(p4);
+    if (mDrawFlags & 4) {
+        if ((mDrawFlags & 8) && mPlainCell != NULL) {
+            struct TexturePalette *flatPalette = gWhitePalette;
+            if (flatPalette != NULL) {
+                func_v3_inline(flatPalette);
             }
         } else {
-            if (mUnk_21 >= 0) {
-                struct TexturePalette *p5 = mUnk_0c->mUnk_1c->mUnk_18.mUnk_00;
-                if (p5 != 0) {
-                    func_v3_inline6(p5, mUnk_21);
+            if (mPaletteNumber >= 0) {
+                struct TexturePalette *trailPalette = mActor->mData->mPalette.mPalette;
+                if (trailPalette != NULL) {
+                    func_v3_inline6(trailPalette, mPaletteNumber);
                 }
             }
         }
-        for (i = 0; i < mUnk_82; i++) {
+        for (i = 0; i < mAfterimageCount; i++) {
             G3_PushMtx();
-            struct TexturePalette *p6 = gWhitePalette;
-            if (p6 != 0) {
-                func_v3_inline(p6);
+            struct TexturePalette *whitePalette = gWhitePalette;
+            if (whitePalette != NULL) {
+                func_v3_inline(whitePalette);
             }
-            G3_Translate(mUnk_40[i] - mUnk_10, mUnk_60[i] - mUnk_14, -((i + v3) * func_v3_inline8(mUnk_2c)));
-            G3_RotZ(mUnk_24, mUnk_28);
-            G3_Scale(mUnk_18, mUnk_1c, 0x1000);
-            func_v3_inline4(0, 0, 3, mUnk_8a, data_020a2904[mUnk_82 - 1][i], 0);
-            G3_Color(mUnk_84);
-            if ((mUnk_3c & 8) && mUnk_30 != 0) {
-                mUnk_30->func_v2(a1, 1);
+            G3_Translate(mAfterimageX[i] - mX, mAfterimageY[i] - mY, -((i + trailDepth) * func_v3_inline8(mCell)));
+            G3_RotZ(mSin, mCos);
+            G3_Scale(mScaleX, mScaleY, 0x1000);
+            func_v3_inline4(0, 0, 3, mPolygonId, gAfterimageAlphaTables[mAfterimageCount - 1][i], 0);
+            G3_Color(mAfterimageColor);
+            if ((mDrawFlags & 8) && mPlainCell != NULL) {
+                mPlainCell->Draw(a1, 1);
             } else {
-                mUnk_2c->func_v2(a1, 1);
+                mCell->Draw(a1, 1);
             }
             G3_PopMtx(1);
         }
     }
-    if ((mUnk_3c & 2) && mUnk_30 != 0) {
+    if ((mDrawFlags & 2) && mPlainCell != NULL) {
         G3_PushMtx();
-        struct TexturePalette *p7 = gWhitePalette;
-        if (p7 != 0) {
-            func_v3_inline(p7);
+        struct TexturePalette *tintPalette = gWhitePalette;
+        if (tintPalette != NULL) {
+            func_v3_inline(tintPalette);
         }
-        G3_RotZ(mUnk_24, mUnk_28);
-        G3_Scale(mUnk_18, mUnk_1c, 0x1000);
-        func_v3_inline4(0, 0, 3, mUnk_8a, mUnk_88, 0);
-        G3_Color(mUnk_86);
-        mUnk_30->func_v2(a1, 1);
+        G3_RotZ(mSin, mCos);
+        G3_Scale(mScaleX, mScaleY, 0x1000);
+        func_v3_inline4(0, 0, 3, mPolygonId, mTintAlpha, 0);
+        G3_Color(mTintColor);
+        mPlainCell->Draw(a1, 1);
         G3_PopMtx(1);
     }
 }
 
-void CActor::CDrawImp::func_02011414(u32 a1, CTextureVramBlock *a2) {
-    u32 v1;
+void CActor::CDrawImp::SetupTexture(u32 a1, CTextureVramBlock *vramBlock) {
+    u32 size;
     s32 v2;
-    TexturePool *v3;
+    TexturePool *pool;
 
-    v1 = a1;
-    v2 = mUnk_89;
-    v3 = &gTexturePool;
+    size = a1;
+    v2 = mOwnsTexture;
+    pool = &gTexturePool;
     CTextureVramBlock *v4;
-    if (v2 != 0 && (v4 = mUnk_34)) {
-        v3->DeleteTexture(v4);
+    if (v2 != 0 && (v4 = mVramBlock)) {
+        pool->DeleteTexture(v4);
     }
-    mUnk_89 = 0;
-    if (a2) {
-        mUnk_34 = a2;
-        mUnk_89 = 0;
+    mOwnsTexture = 0;
+    if (vramBlock) {
+        mVramBlock = vramBlock;
+        mOwnsTexture = 0;
         return;
     }
-    mUnk_34 = (v3->CreateVramBlock(v1, 0, 1));
-    mUnk_89 = 1;
+    mVramBlock = (pool->CreateVramBlock(size, 0, 1));
+    mOwnsTexture = 1;
 }
 
-void CActor::CDrawImp::func_02011480() {
+void CActor::CDrawImp::ReleaseTexture() {
     CTextureVramBlock *v1;
 
-    struct TexturePool *pD = &gTexturePool;
+    struct TexturePool *pool = &gTexturePool;
 
-    if (mUnk_89 != 0 && (v1 = mUnk_34) != 0) {
-        pD->DeleteTexture(v1);
+    if (mOwnsTexture != 0 && (v1 = mVramBlock) != 0) {
+        pool->DeleteTexture(v1);
     }
-    mUnk_34 = 0;
-    mUnk_89 = 0;
+    mVramBlock = 0;
+    mOwnsTexture = 0;
 }
 
-s32 CActor::CDrawImp::func_020114b8(void *a1, CTextureBase *a2) {
-    return ((struct Unk020136c4 *) a1)->func_020136c4(a2, (struct Unk0200beb4 *) mUnk_34);
+s32 CActor::CDrawImp::TransferCellChars(void *cell, CTextureBase *texture) {
+    return ((struct Unk020136c4 *) cell)->func_020136c4(texture, (struct Unk0200beb4 *) mVramBlock);
 }
 
-void CActor::CDrawImp::func_020114d4(s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v2;
+void CActor::CDrawImp::StartAfterimages(s32 interval, s32 count, s32 color, s32 isFlat) {
+    s32 flags;
 
-    mUnk_3c = mUnk_3c | 4;
-    v2 = a4 != 0 ? mUnk_3c | 8 : mUnk_3c & ~8;
-    mUnk_3c = v2;
-    mUnk_84 = a3;
-    mUnk_80 = a1;
-    if (a2 >= 8) {
-        a2 = 8;
+    mDrawFlags = mDrawFlags | 4;
+    flags = isFlat != 0 ? mDrawFlags | 8 : mDrawFlags & ~8;
+    mDrawFlags = flags;
+    mAfterimageColor = color;
+    mAfterimageInterval = interval;
+    if (count >= 8) {
+        count = 8;
     }
-    mUnk_83 = a2;
+    mAfterimageGoalCount = count;
 }
 
-void CActor::CDrawImp::func_02011514(s32 a1) {
-    mUnk_80 = a1;
-    mUnk_83 = 0;
+void CActor::CDrawImp::StopAfterimages(s32 interval) {
+    mAfterimageInterval = interval;
+    mAfterimageGoalCount = 0;
 }
 
-void CActor::CDrawImp::func_02011524() {
-    mUnk_3c = mUnk_3c & ~4;
-    mUnk_80 = 0;
-    mUnk_81 = 0;
-    mUnk_82 = 0;
+void CActor::CDrawImp::ClearAfterimages() {
+    mDrawFlags = mDrawFlags & ~4;
+    mAfterimageInterval = 0;
+    mAfterimageIntervalFrames = 0;
+    mAfterimageCount = 0;
 }
 
-void CActor::CDrawImp::func_02011544(s32 a1) {
-    mUnk_3c = mUnk_3c | 1;
-    mUnk_3a = a1;
+void CActor::CDrawImp::SetOutline(s32 color) {
+    mDrawFlags = mDrawFlags | 1;
+    mOutlineColor = color;
 }
 
-void CActor::CDrawImp::func_02011558() {
-    mUnk_3c = mUnk_3c & ~1;
+void CActor::CDrawImp::ClearOutline() {
+    mDrawFlags = mDrawFlags & ~1;
 }
 
-void CActor::CDrawImp::func_02011568(s32 a1) {
-    mUnk_3c = mUnk_3c | 0x10;
-    mUnk_38 = a1;
+void CActor::CDrawImp::SetSolidColor(s32 color) {
+    mDrawFlags = mDrawFlags | 0x10;
+    mColor = color;
 }
 
-void CActor::CDrawImp::func_0201157c() {
-    mUnk_3c = mUnk_3c & ~0x10;
-    mUnk_38 = 0x7fff;
+void CActor::CDrawImp::ClearSolidColor() {
+    mDrawFlags = mDrawFlags & ~0x10;
+    mColor = 0x7fff;
 }
 
-void CActor::CDrawImp::func_02011598(s32 a1, s32 a2, s32 a3, CActorDLCell *a4, CActorDLCell *a5, s32 a6) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CActor::CDrawImp::UpdateDrawParams(s32 x, s32 y, s32 sortKey, CActorDLCell *cell, CActorDLCell *plainCell,
+                                        s32 frames) {
+    s32 goalCount;
+    s32 copyCount;
+    s32 i;
 
-    if ((mUnk_3c & 4) != 0) {
-        mUnk_81 = mUnk_81 + a6;
-        if (mUnk_81 >= mUnk_80) {
-            mUnk_81 = 0;
-            v2 = mUnk_83;
-            if (mUnk_82 < v2) {
-                mUnk_82 = mUnk_82 + 1;
-            } else if (mUnk_82 > v2) {
-                mUnk_82 = mUnk_82 - 1;
+    if ((mDrawFlags & 4) != 0) {
+        mAfterimageIntervalFrames = mAfterimageIntervalFrames + frames;
+        if (mAfterimageIntervalFrames >= mAfterimageInterval) {
+            mAfterimageIntervalFrames = 0;
+            goalCount = mAfterimageGoalCount;
+            if (mAfterimageCount < goalCount) {
+                mAfterimageCount = mAfterimageCount + 1;
+            } else if (mAfterimageCount > goalCount) {
+                mAfterimageCount = mAfterimageCount - 1;
             }
-            v3 = mUnk_82;
-            if (v3 > 0) {
-                v4 = v3 - 1;
-                while (v4 > 0) {
-                    mUnk_40[v4] = mUnk_40[v4 - 1];
-                    mUnk_60[v4] = mUnk_60[v4 - 1];
-                    v4--;
+            copyCount = mAfterimageCount;
+            if (copyCount > 0) {
+                i = copyCount - 1;
+                while (i > 0) {
+                    mAfterimageX[i] = mAfterimageX[i - 1];
+                    mAfterimageY[i] = mAfterimageY[i - 1];
+                    i--;
                 }
-                mUnk_40[0] = mUnk_10;
-                mUnk_60[0] = mUnk_14;
+                mAfterimageX[0] = mX;
+                mAfterimageY[0] = mY;
             } else {
-                mUnk_3c = mUnk_3c & ~4;
+                mDrawFlags = mDrawFlags & ~4;
             }
         }
     }
-    mUnk_10 = a1;
-    mUnk_14 = a2;
-    mUnk_2c = a4;
-    mUnk_30 = a5;
-    mUnk_04 = a3;
+    mX = x;
+    mY = y;
+    mCell = cell;
+    mPlainCell = plainCell;
+    mUnk_04 = sortKey;
 }
 
 void CActor::func_v4() {
-    CActor *p = this;
+    CActor *actor = this;
 
-    p->mUnk_04_0 = 0;
-    p->mUnk_08 = -1;
-    p->mUnk_0c = 0;
-    p->mUnk_10 = 0;
-    p->mUnk_14 = 0x1000;
-    p->mUnk_18 = -1;
-    p->mUnk_1c = 0;
-    p->mUnk_120 = 0;
-    p->mUnk_124 = 0;
-    p->mUnk_128 = 0;
-    p->mUnk_12c = 0;
-    p->mUnk_130 = 0;
-    p->mUnk_13c = 0x1f;
-    p->mUnk_144 = 1;
-    p->mUnk_04_1 = 0;
-    p->mUnk_148.mUnk_10 = 0;
-    p->mUnk_148.mUnk_14 = 0;
-    p->mUnk_148.mUnk_20 = 0x1f;
-    p->mUnk_148.mUnk_18 = 0x1000;
-    p->mUnk_148.mUnk_1c = 0x1000;
-    p->mUnk_148.mUnk_2c = 0;
-    p->mUnk_148.mUnk_30 = 0;
-    p->mUnk_148.mUnk_34 = 0;
-    p->mUnk_148.mUnk_21 = -1;
-    p->mUnk_148.mUnk_3c = 0;
-    p->mUnk_148.mUnk_8a = 0;
-    p->mUnk_148.mUnk_38 = 0x7fff;
-    p->mUnk_148.mUnk_3a = 0x7fff;
-    p->mUnk_148.mUnk_89 = 0;
-    p->mUnk_148.mUnk_22 = 0;
-    p->mUnk_148.mUnk_24 = FX_SinCosTable_[(p->mUnk_148.mUnk_22 >> 4) * 2];
-    p->mUnk_148.mUnk_28 = FX_SinCosTable_[(p->mUnk_148.mUnk_22 >> 4) * 2 + 1];
+    actor->mEnabled = 0;
+    actor->mUnk_08 = -1;
+    actor->mAnimId = 0;
+    actor->mAnim = NULL;
+    actor->mAnimSpeed = 0x1000;
+    actor->mTransferredCellIndex = -1;
+    actor->mData = NULL;
+    actor->mFacingMode = 0;
+    actor->mFacingAngle = 0;
+    actor->mUsesFixedSortKey = FALSE;
+    actor->mSortOffsetY = 0;
+    actor->mFixedSortKey = 0;
+    actor->mAlpha = 0x1f;
+    actor->mElapsedFrames = 1;
+    actor->mUsesAngleSnap = 0;
+    actor->mDrawImp.mX = 0;
+    actor->mDrawImp.mY = 0;
+    actor->mDrawImp.mAlpha = 0x1f;
+    actor->mDrawImp.mScaleX = 0x1000;
+    actor->mDrawImp.mScaleY = 0x1000;
+    actor->mDrawImp.mCell = NULL;
+    actor->mDrawImp.mPlainCell = NULL;
+    actor->mDrawImp.mVramBlock = 0;
+    actor->mDrawImp.mPaletteNumber = -1;
+    actor->mDrawImp.mDrawFlags = 0;
+    actor->mDrawImp.mPolygonId = 0;
+    actor->mDrawImp.mColor = 0x7fff;
+    actor->mDrawImp.mOutlineColor = 0x7fff;
+    actor->mDrawImp.mOwnsTexture = 0;
+    actor->mDrawImp.mAngle = 0;
+    actor->mDrawImp.mSin = FX_SinCosTable_[(actor->mDrawImp.mAngle >> 4) * 2];
+    actor->mDrawImp.mCos = FX_SinCosTable_[(actor->mDrawImp.mAngle >> 4) * 2 + 1];
     for (s32 i = 0; i < 8; i++) {
-        p->mUnk_148.mUnk_40[i] = 0;
-        p->mUnk_148.mUnk_60[i] = 0;
+        actor->mDrawImp.mAfterimageX[i] = 0;
+        actor->mDrawImp.mAfterimageY[i] = 0;
     }
-    p->mUnk_148.func_02011524();
+    actor->mDrawImp.ClearAfterimages();
 }
 
-s32 CActor::func_v18() {
-    return mUnk_148.mUnk_38;
+s32 CActor::GetColor() {
+    return mDrawImp.mColor;
 }
 
-void CActor::func_v17(s32 a1) {
-    mUnk_148.mUnk_38 = a1;
+void CActor::SetColor(s32 color) {
+    mDrawImp.mColor = color;
 }
 
-void CActor::func_v16() {
-    mUnk_148.func_0201157c();
+void CActor::ClearSolidColor() {
+    mDrawImp.ClearSolidColor();
 }
 
-void CActor::func_v15(s32 a1) {
-    mUnk_148.func_02011568(a1);
+void CActor::SetSolidColor(s32 color) {
+    mDrawImp.SetSolidColor(color);
 }
 
-s32 CActor::func_v14() {
-    return mUnk_b0.mUnk_3c >= mUnk_b0.mUnk_38;
+s32 CActor::IsMoveDone() {
+    return mMover.mUnk_3c >= mMover.mUnk_38;
 }
 
-s32 CActor::func_v13() {
+s32 CActor::IsMoving() {
     CActor *a0 = this;
-    s32 v2;
+    s32 moving;
 
-    v2 = 0;
-    if (a0->mUnk_b0.mUnk_00 != 0 && a0->mUnk_b0.mUnk_00 != 6) {
-        v2 = 1;
+    moving = 0;
+    if (a0->mMover.mUnk_00 != 0 && a0->mMover.mUnk_00 != 6) {
+        moving = 1;
     }
-    return v2;
+    return moving;
 }
 
-void CActor::func_v12(struct Unk020031ac *a1, s32 a2) {
-    mUnk_b0.func_020139d8(a1, a2);
+void CActor::StartMoveBySpeed(struct Unk020031ac *goal, s32 speed) {
+    mMover.func_020139d8(goal, speed);
 }
 
-void CActor::func_v8(s32 a1, s32 a2, s32 a3) {
-    mUnk_b0.mUnk_00 = 0;
-    mUnk_b0.mUnk_04.mUnk_00 = a1;
-    mUnk_b0.mUnk_04.mUnk_04 = a2;
-    mUnk_b0.mUnk_3c = 0;
-    mUnk_b0.mUnk_38 = 0;
-    mUnk_f0.mUnk_04 = a3;
+void CActor::SetPositionAndHeight(s32 x, s32 y, s32 height) {
+    mMover.mUnk_00 = 0;
+    mMover.mUnk_04.mUnk_00 = x;
+    mMover.mUnk_04.mUnk_04 = y;
+    mMover.mUnk_3c = 0;
+    mMover.mUnk_38 = 0;
+    mHeightMotion.mUnk_04 = height;
 }
 
-void CActor::func_v9(s32 a1, s32 a2) {
-    mUnk_b0.mUnk_00 = 0;
-    mUnk_b0.mUnk_04.mUnk_00 = a1;
-    mUnk_b0.mUnk_04.mUnk_04 = a2;
-    mUnk_b0.mUnk_3c = 0;
-    mUnk_b0.mUnk_38 = 0;
+void CActor::SetPositionXY(s32 x, s32 y) {
+    mMover.mUnk_00 = 0;
+    mMover.mUnk_04.mUnk_00 = x;
+    mMover.mUnk_04.mUnk_04 = y;
+    mMover.mUnk_3c = 0;
+    mMover.mUnk_38 = 0;
 }
 
-void CActor::func_v10(Unk020031ac *a1) {
+void CActor::SetPosition(Unk020031ac *position) {
     CActor *a0 = this;
-    s32 v1;
-    s32 v2;
+    s32 x;
+    s32 y;
 
-    v2 = a1->mUnk_04;
-    v1 = a1->mUnk_00;
-    a0->mUnk_b0.mUnk_00 = 0;
-    a0->mUnk_b0.mUnk_04.mUnk_00 = v1;
-    a0->mUnk_b0.mUnk_04.mUnk_04 = v2;
-    a0->mUnk_b0.mUnk_3c = 0;
-    a0->mUnk_b0.mUnk_38 = 0;
+    y = position->mUnk_04;
+    x = position->mUnk_00;
+    a0->mMover.mUnk_00 = 0;
+    a0->mMover.mUnk_04.mUnk_00 = x;
+    a0->mMover.mUnk_04.mUnk_04 = y;
+    a0->mMover.mUnk_3c = 0;
+    a0->mMover.mUnk_38 = 0;
 }

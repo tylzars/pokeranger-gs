@@ -34,7 +34,7 @@ void CFieldTargetObjectStayRock::func_v49(CFieldContext *a1, CCommuDataManager *
     if (v1->mUnk_83c != 1) {
         return;
     }
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
     sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
@@ -52,14 +52,14 @@ s32 CFieldTargetObjectStayRock::func_v53(s32 a1, s32 a2) {
     }
     switch (mUnk_858) {
         case 0:
-            if (mUnk_04_0 != 0) {
+            if (mEnabled != 0) {
                 mUnk_838.mUnk_18 |= 2;
             }
             mUnk_874_1 = 1;
             return r;
         case 1:
         case 2:
-            if (mUnk_04_0 != 0) {
+            if (mEnabled != 0) {
                 mUnk_838.mUnk_18 &= ~2;
             }
             mUnk_874_1 = 0;
@@ -88,7 +88,7 @@ void CFieldTargetObjectStayRockForAction::func_v49(CFieldContext *a1, CCommuData
     if (v1->mUnk_840 == 0) {
         return;
     }
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
     sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
@@ -116,7 +116,7 @@ void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, CCommuData
     if (v1->mUnk_840 == 0) {
         return;
     }
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     sp0.mUnk_00 = v2->mUnk_00;
     sp0.mUnk_04 = v2->mUnk_04;
     sp0.mUnk_08 = FX_Mul(v1->mUnk_828 != 0 ? 0xe000 : 0x7000, 0x1666);
@@ -125,7 +125,7 @@ void CFieldTargetObjectStayRockExplosion::func_v49(CFieldContext *a1, CCommuData
         return;
     }
     func_v33(0xc);
-    v3 = v1->func_v11();
+    v3 = v1->GetPosition();
     Unk020031ac rp = *v3;
     rp.mUnk_00 -= ((mUnk_838.mUnk_08.mUnk_00 + (mUnk_838.mUnk_08.mUnk_08 >> 1)));
     rp.mUnk_04 -= ((mUnk_838.mUnk_08.mUnk_04 + (mUnk_838.mUnk_08.mUnk_0c >> 1)));

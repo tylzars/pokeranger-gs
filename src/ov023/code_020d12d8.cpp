@@ -96,7 +96,7 @@ s32 func_ov023_020d1478(s32 *a0) {
     v1 = *a0;
     v2 = &data_ov023_020d9470.mUnk_1814;
     if (v2) {
-        v2->func_0200e724(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
+        v2->FindOrLoadData(v1, 0xff, 5, 0, 0, 0, 0, 0, 0);
     }
     return 0;
 }
@@ -144,7 +144,7 @@ s32 func_ov023_020d1544(UnkS32x3 *a0) {
 s32 func_ov023_020d1570(void) {
     CWaterObjTitle *v1 = &data_ov023_020d9470.mUnk_1638;
     if (v1) {
-        v1->func_v7();
+        v1->Disable();
     }
     return 0;
 }
@@ -200,7 +200,7 @@ s32 func_ov023_020d163c(UnkS32x3 *a0) {
     s32 v2 = a0->mUnk_04 << 0xc;
     v3 = func_ov023_020d12d8(a0->mUnk_00);
     if (v3) {
-        v4 = v3->func_v11();
+        v4 = v3->GetPosition();
         v6 = v5;
         struct Unk020031ac w = *v4;
         if (v2 == w.mUnk_00) {
@@ -230,7 +230,7 @@ s32 func_ov023_020d16a4(UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_ov023_020d12d8(v1);
     if (v4) {
-        v4->mUnk_b0.func_020139a0(&b0, v3);
+        v4->mMover.func_020139a0(&b0, v3);
         v4->mUnk_1d4 = 4;
     }
     return 0;
@@ -315,10 +315,10 @@ s32 func_ov023_020d17fc(UnkS32x3 *a0) {
     v2 = a0->mUnk_08 << 0xc;
     v3 = func_ov023_020d12d8(a0->mUnk_00);
     if (v3) {
-        v3->func_v9(v1, v2);
-        v3->mUnk_b0.mUnk_00 = 1;
-        v3->mUnk_b0.mUnk_14.mUnk_00 = v1;
-        v3->mUnk_b0.mUnk_14.mUnk_04 = v2;
+        v3->SetPositionXY(v1, v2);
+        v3->mMover.mUnk_00 = 1;
+        v3->mMover.mUnk_14.mUnk_00 = v1;
+        v3->mMover.mUnk_14.mUnk_04 = v2;
     }
     return 0;
 }
@@ -331,7 +331,7 @@ s32 func_ov023_020d184c(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     struct Unk020031ac w = *v2;
     return w.mUnk_00 >> 0xc;
 }
@@ -344,7 +344,7 @@ s32 func_ov023_020d1894(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     struct Unk020031ac w = *v2;
     return w.mUnk_04 >> 0xc;
 }
@@ -367,7 +367,7 @@ s32 func_ov023_020d1910(s32 *a0) {
 
     v1 = func_ov023_020d12d8(*a0);
     if (v1) {
-        v2 = !v1->mUnk_20.mUnk_04;
+        v2 = !v1->mAnimPlayer.mUnk_04;
         return v2 != 1;
     }
     return 0;

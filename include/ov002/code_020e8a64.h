@@ -43,9 +43,9 @@ public:
     /* 08 */ s32 mUnk_08;
     /* 0c */ struct UnkStruct_020f6224 mUnk_0c;
     /* 50 */ s32 mUnk_50;
-    /* 54 */ struct Unk02010668 *mUnk_54;
+    /* 54 */ struct ActorData *mUnk_54;
     /* 58 */ CFieldActor *mUnk_58;
-    /* 5c */ struct Unk02010668 *mUnk_5c;
+    /* 5c */ struct ActorData *mUnk_5c;
     /* 60 */ CFieldActor *mUnk_60;
     /* 64 */ s32 mUnk_64;
     /* 68 */ struct Unk020031ac mUnk_68;

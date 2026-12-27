@@ -48,7 +48,7 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-CNSCRFile::CNSCRFile() : mScreenData(0) {}
+CNSCRFile::CNSCRFile() : mScreenData(NULL) {}
 
 CNSCRFile::~CNSCRFile() {}
 
@@ -56,21 +56,21 @@ s32 CNSCRFile::OnLoad() {
     if (NNS_G2dGetUnpackedScreenData(mUnk_0c, (NNSG2dBinaryBlockHeader **) &mScreenData) != 0) {
         return 1;
     }
-    mScreenData = 0;
+    mScreenData = NULL;
     Unload();
     return 0;
 }
 
-u16 *CNSCRFile::func_0200d52c() {
-    struct ScreenMapData *v1;
+u16 *CNSCRFile::GetRawData() {
+    struct ScreenMapData *screenData;
 
-    v1 = mScreenData;
-    return v1 ? &v1->mData : 0;
+    screenData = mScreenData;
+    return screenData ? &screenData->mData : NULL;
 }
 
-s32 CNSCRFile::func_0200d540() {
-    struct ScreenMapData *v1;
+s32 CNSCRFile::GetDataSize() {
+    struct ScreenMapData *screenData;
 
-    v1 = mScreenData;
-    return v1 ? v1->mDataSize : 0;
+    screenData = mScreenData;
+    return screenData ? screenData->mDataSize : 0;
 }

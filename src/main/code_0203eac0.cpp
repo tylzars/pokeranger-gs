@@ -70,7 +70,7 @@ void CFieldCaptureLine::func_0203eac0() {
     mUnk_c0c = 0;
 }
 
-void CFieldCaptureLine::func_0203ead4(struct Unk02010668 *a1) {
+void CFieldCaptureLine::func_0203ead4(struct ActorData *a1) {
     mUnk_c20 = a1;
 }
 
@@ -164,9 +164,9 @@ s32 CFieldCaptureLine::func_v2(s32 a1, struct Unk020031ac *a2) {
     return v1;
 }
 
-static inline CTextureBase *func_0203ed84_inline(struct Unk02010668 *a0, u32 a1) {
-    if (a0->mUnk_20 != 0 && a1 < a0->mUnk_0c) {
-        return a0->mUnk_20[a1].mUnk_00;
+static inline CTextureBase *func_0203ed84_inline(struct ActorData *a0, u32 a1) {
+    if (a0->mChars != 0 && a1 < a0->mCharsCount) {
+        return a0->mChars[a1].mTexture;
     }
     return 0;
 }
@@ -189,7 +189,7 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
     u32 v4;
     u16 v5;
     s32 v6;
-    struct Unk02010668 *v7;
+    struct ActorData *v7;
     s32 v8;
     s32 v9;
 
@@ -203,7 +203,7 @@ void CFieldCaptureLine::func_v3(IDrawableListener *a1) {
         v1[mUnk_c08 - 1] = v1[mUnk_c08 - 2];
         v7 = mUnk_c20;
         v3 = func_0203ed84_inline(v7, 0);
-        struct TexturePalette *palette = v7->mUnk_18.mUnk_00;
+        struct TexturePalette *palette = v7->mPalette.mPalette;
         reg_G3_TEXIMAGE_PARAM = ((u16) v3->mVramKey & ~0xe0000000) | (v3->mFormat << 0x1a) | 0x230000 | 0x61000000;
         func_0203ed84_inline5(func_0203ed84_inline2(palette) + (mUnk_c24 << 5), palette->mFormat);
         G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);

@@ -103,9 +103,9 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     mUnk_04 = 0;
     mUnk_10 = 0;
     mUnk_14 = 0;
-    data_ov003_0211e4dc.func_0200e4f0(0x80);
+    data_ov003_0211e4dc.Init(0x80);
     data_ov003_0211e234->func_ov003_020d0958(this);
-    mUnk_564.func_0200e4f0(0x10);
+    mUnk_564.Init(0x10);
     data_ov003_0211e228->func_ov003_020f8228(&mUnk_564);
     data_ov003_0211e22c->func_v3(8);
     data_ov003_0211e230->func_ov003_020e461c(1, 1, this);
@@ -122,9 +122,9 @@ void CSkyCaptureContext::Term() {
     data_ov003_0211e228->func_ov003_020f82d4();
     data_ov003_0211e22c->func_02012868();
     data_020b7c78.func_02041f4c();
-    data_ov003_0211e4dc.func_0200e588();
+    data_ov003_0211e4dc.Release();
     mUnk_388.func_ov003_021176f4();
-    mUnk_564.func_0200e588();
+    mUnk_564.Release();
 }
 
 static inline void Clr_(u32 *p, u32 m) {
@@ -163,18 +163,18 @@ void CSkyCaptureContext::func_v5(s32 a1) {
         mUnk_1c = mUnk_1c + 1;
         data_ov003_0211e234->func_ov003_020d0bac();
     }
-    v8 = data_ov003_0211e4dc.mUnk_14 != 0 || data_ov003_0211e4dc.mUnk_34 != 0;
+    v8 = data_ov003_0211e4dc.mRequestCount != 0 || data_ov003_0211e4dc.mPendingFreeData != 0;
     if (v8 != 0) {
-        data_ov003_0211e4dc.func_0200eb58();
+        data_ov003_0211e4dc.UpdateRequests();
     } else if ((v1->mUnk_e48 & 2) != 0) {
         Clr_((u32 *) &v1->mUnk_e48, 2);
         func_ov003_02117248();
     }
-    v11 = mUnk_564.mUnk_14 != 0 || mUnk_564.mUnk_34 != 0;
+    v11 = mUnk_564.mRequestCount != 0 || mUnk_564.mPendingFreeData != 0;
     if (v11 == 0) {
         return;
     }
-    mUnk_564.func_0200eb58();
+    mUnk_564.UpdateRequests();
 }
 
 void CSkyCaptureContext::func_v8() {
@@ -241,8 +241,8 @@ void LoadCapturePokemon(CSkyCaptureContext *a0) {
     v1->SetAsync(1, "SkyCaptureContext.cpp", 0x11a, __FUNCTION__);
     ge4dc = &data_ov003_0211e4dc;
     for (v3 = 0; v3 < a0->mUnk_204; v3++) {
-        func_0200e9cc(ge4dc, a0->mUnk_208[v3].mUnk_00, a0->mUnk_208[v3].mUnk_04, a0->mUnk_208[v3].mUnk_08, 0, 0, 0, 0,
-                      0, 0);
+        RequestActorData(ge4dc, a0->mUnk_208[v3].mUnk_00, a0->mUnk_208[v3].mUnk_04, a0->mUnk_208[v3].mUnk_08, 0, 0, 0,
+                         0, 0, 0);
     }
     gBinaryFileLoadManage->SetAsync(v2, "SkyCaptureContext.cpp", 0x123, __FUNCTION__);
 }
@@ -252,7 +252,7 @@ void CSkyCaptureContext::func_ov003_02117324() {
     s32 v1;
 
     for (v1 = 0; v1 < mUnk_204; v1++) {
-        ge4dc->func_0200e920(ge4dc->func_0200e61c(mUnk_208[v1].mUnk_00, mUnk_208[v1].mUnk_04, mUnk_208[v1].mUnk_08));
+        ge4dc->DeleteData(ge4dc->FindData(mUnk_208[v1].mUnk_00, mUnk_208[v1].mUnk_04, mUnk_208[v1].mUnk_08));
     }
     mUnk_204 = 0;
 }
@@ -274,7 +274,7 @@ void CSkyCaptureContext::func_ov003_02117388(s32 a1, s32 a2) {
 }
 
 void CSkyCaptureContext::func_ov003_021173fc() {
-    mUnk_564.func_0200e978();
+    mUnk_564.DeleteAllData();
     data_ov003_0211e228->func_ov003_020f82d4();
     data_ov003_0211e228->func_ov003_020f8228(&mUnk_564);
 }

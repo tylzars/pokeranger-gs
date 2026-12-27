@@ -225,9 +225,9 @@ void CCapturePlayer::func_ov003_020e43ec() {
         case 1:
             v2 = 0x2000 - mUnk_44ba * 0x333;
             v3 = &mUnk_3764;
-            v3->mUnk_148.mUnk_18 = v2;
-            v3->mUnk_148.mUnk_1c = v2;
-            mUnk_3590.mUnk_13c = 1;
+            v3->mDrawImp.mScaleX = v2;
+            v3->mDrawImp.mScaleY = v2;
+            mUnk_3590.mAlpha = 1;
             v4 = mUnk_44ba;
             if (v4 < 8) {
                 mUnk_44ba = v4 + 1;
@@ -235,14 +235,14 @@ void CCapturePlayer::func_ov003_020e43ec() {
                 mUnk_44b9 = 2;
                 mUnk_44ba = 0;
                 mUnk_3590.func_v5(1, 1);
-                mUnk_3590.mUnk_13c = 0x1f;
+                mUnk_3590.mAlpha = 0x1f;
             }
             break;
         case 2:
             v6 = &mUnk_3764;
-            v6->mUnk_148.mUnk_18 = 0x1000;
-            v6->mUnk_148.mUnk_1c = 0x1000;
-            v7 = mUnk_3590.mUnk_20.mUnk_04 == 0;
+            v6->mDrawImp.mScaleX = 0x1000;
+            v6->mDrawImp.mScaleY = 0x1000;
+            v7 = mUnk_3590.mAnimPlayer.mUnk_04 == 0;
             if (v7 != 0) {
                 mUnk_44b9 = 3;
                 mUnk_44ba = 0;
@@ -251,8 +251,8 @@ void CCapturePlayer::func_ov003_020e43ec() {
         case 3:
             v8 = 0x1666 - mUnk_44ba * 0x266;
             v9 = &mUnk_3764;
-            v9->mUnk_148.mUnk_18 = v8;
-            v9->mUnk_148.mUnk_1c = v8;
+            v9->mDrawImp.mScaleX = v8;
+            v9->mDrawImp.mScaleY = v8;
             v10 = mUnk_44ba;
             if (v10 < 8) {
                 mUnk_44ba = v10 + 1;
@@ -264,14 +264,14 @@ void CCapturePlayer::func_ov003_020e43ec() {
             break;
     }
     if (mUnk_44b9 == 2) {
-        mUnk_3590.func_v9(mUnk_134.mUnk_00 << 0xc, mUnk_134.mUnk_04 - 0x18 << 0xc);
+        mUnk_3590.SetPositionXY(mUnk_134.mUnk_00 << 0xc, mUnk_134.mUnk_04 - 0x18 << 0xc);
         mUnk_3590.func_v3();
     }
     if (mUnk_44b9 == 0) {
         return;
     }
     v13 = &mUnk_3764;
-    v13->func_v9(mUnk_134.mUnk_00 << 0xc, mUnk_134.mUnk_04 - 0x18 << 0xc);
+    v13->SetPositionXY(mUnk_134.mUnk_00 << 0xc, mUnk_134.mUnk_04 - 0x18 << 0xc);
     v14 = &mUnk_3764;
     v14->func_v3();
     mUnk_3eb4.func_v3();

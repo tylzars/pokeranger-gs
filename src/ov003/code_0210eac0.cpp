@@ -35,7 +35,7 @@ CActor *CSkyEnvEffectManage::func_v8() {
 }
 
 void CSkyEnvEffectManage::func_ov003_0210ec64(CActorDataManage *a1) {
-    struct Unk02010668 *v1;
+    struct ActorData *v1;
     u32 v2;
     CSkyEnvEffect *v3;
 
@@ -51,21 +51,21 @@ void CSkyEnvEffectManage::func_ov003_0210ec64(CActorDataManage *a1) {
     if (!mUnk_08) {
         return;
     }
-    v1 = a1->func_0200e724(0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
-    mUnk_4c.func_ov003_02102218((Unkov003_02102218B *) v1->mUnk_18.mUnk_00, 0);
+    v1 = a1->FindOrLoadData(0x2534, -1, 7, 0, 0, 0, 0, 0, 0);
+    mUnk_4c.func_ov003_02102218((Unkov003_02102218B *) v1->mPalette.mPalette, 0);
     v2 = 0;
     for (; v2 < mUnk_04; v2++) {
         func_02012934(0, 1);
         v3 = (CSkyEnvEffect *) mUnk_08[v2];
-        v3->func_02010668(v1, 0);
-        v3->mUnk_128 = 1;
+        v3->SetData(v1, 0);
+        v3->mUsesFixedSortKey = 1;
         v3->func_v5(1, 0);
-        v3->mUnk_148.mUnk_8a = 3;
-        v3->func_v7();
+        v3->mDrawImp.mPolygonId = 3;
+        v3->Disable();
         v3->mUnk_08 = v2 | 0x30000000;
         v3->mUnk_1e0 = &data_ov003_02122cd8[1];
-        v3->mUnk_148.mUnk_18 = 0x2000;
-        v3->mUnk_148.mUnk_1c = 0x2000;
+        v3->mDrawImp.mScaleX = 0x2000;
+        v3->mDrawImp.mScaleY = 0x2000;
     }
 }
 
@@ -134,7 +134,7 @@ CSkyEnvEffect *CSkyEnvEffectManage::func_ov003_0210eee4() {
     u32 v2;
 
     for (v2 = 0; v2 < mUnk_04; v2++) {
-        if (mUnk_08[v2]->mUnk_04_0 == 0) {
+        if (mUnk_08[v2]->mEnabled == 0) {
             return (((CSkyEnvEffect **) mUnk_08)[v2]);
         }
     }
@@ -166,7 +166,7 @@ void CSkyEnvEffectManage::func_ov003_0210ef20() {
     if (v2) {
         func_ov003_0210ef20_inline_a(v2, pos);
         func_ov003_0210ef20_inline_b(v2, pos);
-        v2->func_v6();
+        v2->Enable();
         v2->func_ov003_0210f230();
     }
     if (mUnk_48 & 1) {
@@ -181,7 +181,7 @@ void CSkyEnvEffectManage::func_ov003_0210ef20() {
             pos.mUnk_08 = z2;
             func_ov003_0210ef20_inline_a(v12, pos);
             func_ov003_0210ef20_inline_b(v12, pos);
-            v12->func_v6();
+            v12->Enable();
             v12->func_ov003_0210f230();
         }
     }

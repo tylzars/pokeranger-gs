@@ -37,7 +37,7 @@ s32 CFieldTargetObjectFallIcicle::func_v30(s32 a1) {
 void CFieldTargetObjectFallIcicle::func_v50(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
 
 static inline void sub020f5834(Unk020031ac &p, CActor *a) {
-    Unk020031ac *q = a->func_v11();
+    Unk020031ac *q = a->GetPosition();
     p.mUnk_00 -= q->mUnk_00;
     p.mUnk_04 -= q->mUnk_04;
 }
@@ -75,13 +75,13 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
             if (v4 < mUnk_860) {
                 mUnk_924 = v4 + 1;
             } else {
-                v5 = func_v11();
+                v5 = GetPosition();
                 v6 = p1->func_v11(-1);
-                v7 = v6->func_v11();
+                v7 = v6->GetPosition();
                 if (ComputeApproxLength(v7->mUnk_00 - v5->mUnk_00, v7->mUnk_04 - v5->mUnk_04) <= mUnk_86c << 0xc) {
                     mUnk_924 = 0;
                     mUnk_928 = 1;
-                    mUnk_f0.mUnk_04 = mUnk_864 << 0xc;
+                    mHeightMotion.mUnk_04 = mUnk_864 << 0xc;
                     func_v35(-1);
                     pD->func_0202208c(0x1c2);
                 }
@@ -94,13 +94,13 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
     if (func_v38() != 0) {
         return;
     }
-    v8 = (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 >> 0xc) - mUnk_868 * v2;
+    v8 = (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 >> 0xc) - mUnk_868 * v2;
     if (v8 <= 0) {
-        mUnk_f0.mUnk_04 = 0;
+        mHeightMotion.mUnk_04 = 0;
         func_v33(0x1e5);
         return;
     }
-    mUnk_f0.mUnk_04 = v8 << 0xc;
+    mHeightMotion.mUnk_04 = v8 << 0xc;
     if (v8 >= 0x20) {
         return;
     }
@@ -108,7 +108,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
     if (v9->mUnk_83c == 1 && v9->mUnk_840 != 0) {
         return;
     }
-    Unk020031ac p = *p1->func_v11(-1)->func_v11();
+    Unk020031ac p = *p1->func_v11(-1)->GetPosition();
     sub020f5834(p, this);
     v19 = ComputeApproxLength(p.mUnk_00, p.mUnk_04);
     struct UnkS32x4 r = mUnk_818.mUnk_08;
@@ -170,14 +170,14 @@ s32 CFieldTargetObjectFallIcicle::func_v53(s32 a1, s32 a2) {
             case 0:
                 if ((mUnk_875 & 8) == 0) {
                     v3 = &mUnk_5e0;
-                    v3->func_v6();
+                    v3->Enable();
                 }
                 break;
             case 1:
             case 2:
                 if ((mUnk_875 & 8) == 0) {
                     v4 = &mUnk_5e0;
-                    v4->func_v7();
+                    v4->Disable();
                 }
                 break;
             case 4:

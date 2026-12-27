@@ -142,12 +142,12 @@ s32 func_ov002_0211db4c(CFieldWildPokemon **a0) {
 }
 
 s32 func_ov002_0211db60(struct Unkov002_0211db60Z *a0) {
-    a0->mUnk_00->func_02010968((u16) a0->mUnk_04);
+    a0->mUnk_00->SetFacingAngle((u16) a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_0211db80(CFieldWildPokemon **a0) {
-    return (*a0)->mUnk_124;
+    return (*a0)->mFacingAngle;
 }
 
 s32 func_ov002_0211db90(struct Unkov002_0211de58 *a0) {
@@ -169,7 +169,7 @@ s32 func_ov002_0211dbb0(struct Unkov002_0211dbb0 *a0) {
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = tV4;
     if (v1) {
-        v1->func_02010a04(1, 0);
+        v1->SetFacingMode(1, 0);
         v1->func_v5(2, 0);
         v1->func_ov002_020febf0(&sp0, v2);
     }
@@ -198,9 +198,9 @@ s32 func_ov002_0211dc44(struct Unkov002_0211dc44 *a0) {
 
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
-    v3 = (v2 << 0xc) - (v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08);
+    v3 = (v2 << 0xc) - (v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08);
     v4 = v1->mUnk_838->mUnk_38;
-    v1->mUnk_f0.func_02013e58(v2 << 0xc, FX_Sqrt((((s64) v3 << 0xc) / v4)) >> 0xc);
+    v1->mHeightMotion.func_02013e58(v2 << 0xc, FX_Sqrt((((s64) v3 << 0xc) / v4)) >> 0xc);
     v1->func_v48(0xc);
     return 0;
 }
@@ -215,7 +215,7 @@ s32 func_ov002_0211dcb4(struct Unkov002_0211dcb4 *a0) {
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = v2;
     if (v1) {
-        v1->func_02010a04(1, 0);
+        v1->SetFacingMode(1, 0);
         v1->func_v5(2, 0);
         v1->func_ov002_020fecac(&sp0);
     }
@@ -233,7 +233,7 @@ s32 func_ov002_0211dd18(struct Unkov002_0211dbb0 *a0) {
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = tV4;
     if (v1) {
-        v1->func_02010a04(1, 0);
+        v1->SetFacingMode(1, 0);
         v1->func_v49(&sp0, v2);
     }
     return 0;
@@ -277,9 +277,9 @@ s32 func_ov002_0211ddd0(struct Unkov002_0211ddd0 *a0) {
         return 0;
     }
     v3 = func_ov002_0211da90(v2);
-    if (v3 && v3->mUnk_04_0 != 0) {
-        v4 = v1->func_v11();
-        v5 = v3->func_v11();
+    if (v3 && v3->mEnabled != 0) {
+        v4 = v1->GetPosition();
+        v5 = v3->GetPosition();
         v1->func_v51(FX_Atan2Idx(v5->mUnk_04 - v4->mUnk_04, v5->mUnk_00 - v4->mUnk_00));
     }
     return 0;
@@ -309,10 +309,10 @@ s32 func_ov002_0211de84(CFieldWildPokemon **a0, s32 a1) {
         sp0.mUnk_00 += (MATH_Rand16_i(&gRandContext, v5 << 1) - v5) << 0xc;
         sp0.mUnk_04 += (MATH_Rand16_i(&gRandContext, v5 << 1) - v5) << 0xc;
     }
-    v14 = v1->func_v11();
+    v14 = v1->GetPosition();
     v15 = FX_Atan2Idx(sp0.mUnk_04 - v14->mUnk_04, sp0.mUnk_00 - v14->mUnk_00);
     v1->mUnk_bb6 = v15;
-    v1->func_02010968(v15);
+    v1->SetFacingAngle(v15);
     v1->func_v49(&sp0, v1->mUnk_838->mUnk_04);
     return 0;
 }
@@ -411,7 +411,7 @@ s32 func_ov002_0211e168(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->mUnk_b0.func_020139a0_inline();
+    v1->mMover.func_020139a0_inline();
     v1->func_v59(v1->mUnk_bc4);
     return 0;
 }
@@ -420,7 +420,7 @@ s32 func_ov002_0211e1a0(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->mUnk_b0.func_020139a0_inline();
+    v1->mMover.func_020139a0_inline();
     v1->func_v62(v1->mUnk_bc4);
     return 0;
 }
@@ -430,7 +430,7 @@ s32 func_ov002_0211e1d8(struct Unkov002_0211dcb4 *a0) {
     Unk020031ac sp0;
 
     v1 = a0->mUnk_00;
-    v1->mUnk_b0.func_020139a0_inline();
+    v1->mMover.func_020139a0_inline();
     s32 tV6 = a0->mUnk_08;
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = tV6;
@@ -443,7 +443,7 @@ s32 func_ov002_0211e224(struct Unkov002_0211dcb4 *a0) {
     Unk020031ac sp0;
 
     v1 = a0->mUnk_00;
-    v1->mUnk_b0.func_020139a0_inline();
+    v1->mMover.func_020139a0_inline();
     s32 tV6 = a0->mUnk_08;
     sp0.mUnk_00 = a0->mUnk_04;
     sp0.mUnk_04 = tV6;
@@ -455,7 +455,7 @@ s32 func_ov002_0211e270(struct Unkov002_0211de58 *a0) {
     CFieldWildPokemon *v1;
 
     v1 = a0->mUnk_00;
-    v1->mUnk_b0.func_020139a0_inline();
+    v1->mMover.func_020139a0_inline();
     v1->func_v61((u16) a0->mUnk_04);
     return 0;
 }
@@ -464,7 +464,7 @@ s32 func_ov002_0211e2b0(struct Unkov002_0211de58 *a0) {
     CFieldWildPokemon *v1;
 
     v1 = a0->mUnk_00;
-    v1->mUnk_b0.func_020139a0_inline();
+    v1->mMover.func_020139a0_inline();
     v1->func_v64((u16) a0->mUnk_04);
     return 0;
 }
@@ -473,7 +473,7 @@ s32 func_ov002_0211e2f0(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    v1->mUnk_b0.func_020139a0_inline();
+    v1->mMover.func_020139a0_inline();
     v1->func_v48(0xd);
     return 0;
 }
@@ -486,7 +486,7 @@ void func_ov002_0211e324(struct Unkov002_0211dcb4 *a0) {
     v1 = a0->mUnk_00;
     v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
-    v4 = v1->func_v11();
+    v4 = v1->GetPosition();
     ComputeApproxLength(v4->mUnk_00 - v2, v4->mUnk_04 - v3);
 }
 
@@ -508,7 +508,7 @@ void func_ov002_0211e384(CFieldWildPokemon **a0) {
     Unk0205f25c *v2 = v1->mUnk_838;
     v3 = v2->mUnk_12;
     v4 = v2->mUnk_10;
-    v1->func_ov002_020ff014(v4 << 0xc, v3, v1->func_v11(), v2->mUnk_16 << 0xc);
+    v1->func_ov002_020ff014(v4 << 0xc, v3, v1->GetPosition(), v2->mUnk_16 << 0xc);
 }
 
 void func_ov002_0211e3cc(CFieldWildPokemon **a0) {
@@ -519,7 +519,7 @@ void func_ov002_0211e3cc(CFieldWildPokemon **a0) {
     v1 = *a0;
     v3 = v1->mUnk_838->mUnk_12;
     v4 = v1->mUnk_838->mUnk_10;
-    v1->func_ov002_020ff078(v4 << 0xc, v3, v1->func_v11(), v1->mUnk_838->mUnk_16 << 0xc);
+    v1->func_ov002_020ff078(v4 << 0xc, v3, v1->GetPosition(), v1->mUnk_838->mUnk_16 << 0xc);
 }
 
 void func_ov002_0211e414(CFieldWildPokemon **a0) {
@@ -574,8 +574,8 @@ void func_ov002_0211e4e8(struct Unkov002_0211e4e8 *a0) {
 
     v1 = a0->mUnk_00;
     v2 = func_ov002_0211da90(a0->mUnk_04);
-    v3 = v1->func_v11();
-    v4 = v2->func_v11();
+    v3 = v1->GetPosition();
+    v4 = v2->GetPosition();
     ComputeApproxLength(v4->mUnk_00 - v3->mUnk_00, v4->mUnk_04 - v3->mUnk_04);
 }
 
@@ -592,8 +592,8 @@ void func_ov002_0211e540(struct Unkov002_0211e540 *a0) {
 
     v1 = a0->mUnk_00;
     v2 = func_ov002_0211da90(a0->mUnk_04);
-    v3 = v1->func_v11();
-    v4 = v2->func_v11();
+    v3 = v1->GetPosition();
+    v4 = v2->GetPosition();
     FX_Atan2Idx(v4->mUnk_04 - v3->mUnk_04, v4->mUnk_00 - v3->mUnk_00);
 }
 
@@ -601,28 +601,28 @@ s32 func_ov002_0211e590(s32 *a0) {
     CActor *v1;
 
     v1 = func_ov002_0211da90(*a0);
-    return v1->func_v11()->mUnk_00;
+    return v1->GetPosition()->mUnk_00;
 }
 
 s32 func_ov002_0211e5b0(s32 *a0) {
     CActor *v1;
 
     v1 = func_ov002_0211da90(*a0);
-    return v1->func_v11()->mUnk_04;
+    return v1->GetPosition()->mUnk_04;
 }
 
 s32 func_ov002_0211e5d0(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    return v1->func_v11()->mUnk_00;
+    return v1->GetPosition()->mUnk_00;
 }
 
 s32 func_ov002_0211e5ec(CFieldWildPokemon **a0) {
     CFieldWildPokemon *v1;
 
     v1 = *a0;
-    return v1->func_v11()->mUnk_04;
+    return v1->GetPosition()->mUnk_04;
 }
 
 s32 func_ov002_0211e608(struct Unkov002_0211e608Y *a0) {

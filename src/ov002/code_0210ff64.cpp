@@ -119,7 +119,7 @@ static inline BOOL func_ov002_021100d8_inline5(CActor *a, s32 x, s32 y, s32 w, s
     b.mUnk_04 = y - h / 2;
     b.mUnk_08 = w;
     b.mUnk_0c = h;
-    return func_ov002_021100d8_inline(b, *a->func_v11());
+    return func_ov002_021100d8_inline(b, *a->GetPosition());
 }
 
 static inline BOOL func_ov002_021100d8_inline2(s32 a) {
@@ -171,7 +171,8 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
         h = (UnkStruct_021100d8 *) d.func_02012f54();
         switch (h->mUnk_7f0) {
             case 0xfe:
-                if (func_ov002_021100d8_inline5(e, h->func_v11()->mUnk_00, h->func_v11()->mUnk_04, 0x20000, 0x18000)) {
+                if (func_ov002_021100d8_inline5(e, h->GetPosition()->mUnk_00, h->GetPosition()->mUnk_04, 0x20000,
+                                                0x18000)) {
                     g = TRUE;
                     s32 i = mUnk_23a8 + a1;
                     if (i >= 60) {
@@ -186,7 +187,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
             case 0xfd:
                 if (c == 0) {
                     s32 k = func_ov002_021100d8_inline6(data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20)->mUnk_69);
-                    if (func_ov002_0211050c(*h->func_v11(), 0xa8000, k)) {
+                    if (func_ov002_0211050c(*h->GetPosition(), 0xa8000, k)) {
                         data_020b874c.mUnk_f90 = 0;
                         data_020b874c_inline9(c)->mUnk_04 |= 1ULL << 49;
                     }
@@ -194,7 +195,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                 break;
             case 0xfc:
                 if (func_ov002_021100d8_inline3(c, 1ULL << 48)) {
-                    if (func_ov002_021100d8_inline5(e, h->func_v11()->mUnk_00, h->func_v11()->mUnk_04, 0x20000,
+                    if (func_ov002_021100d8_inline5(e, h->GetPosition()->mUnk_00, h->GetPosition()->mUnk_04, 0x20000,
                                                     0x20000)) {
                         g = TRUE;
                         if (func_ov002_021100d8_inline4(mUnk_23a0)) {
@@ -205,7 +206,8 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                 }
                 break;
             default:
-                if (func_ov002_021100d8_inline5(e, h->func_v11()->mUnk_00, h->func_v11()->mUnk_04, 0x20000, 0x18000)) {
+                if (func_ov002_021100d8_inline5(e, h->GetPosition()->mUnk_00, h->GetPosition()->mUnk_04, 0x20000,
+                                                0x18000)) {
                     g = TRUE;
                     if (func_ov002_021100d8_inline4(mUnk_23a0)) {
                         b->func_02044060(h->mUnk_7f0, h->mUnk_7f1);
@@ -303,7 +305,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
 
     for (u32 i = 0; i < 4; i++) {
         CCommuPlayer *d = (CCommuPlayer *) func_02012dd0(i);
-        if (d != NULL && d->mUnk_04_0) {
+        if (d != NULL && d->mEnabled) {
             if (!func_ov002_02110668_inline2() || func_ov002_02110668_inline3()) {
                 if (i != b) {
                     if (func_ov002_02110668_inline4() && c) {
@@ -319,16 +321,16 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             d->func_ov002_0210b950();
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
-                            d->func_02010a04(1, 0);
-                            d->mUnk_b0.func_020139a0(&h, (s16) data_020b874c.mUnk_0a);
+                            d->SetFacingMode(1, 0);
+                            d->mMover.func_020139a0(&h, (s16) data_020b874c.mUnk_0a);
                             d->func_v5(2, 0);
                             break;
                         }
                         case 10: {
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
-                            d->func_02010a04(1, 0);
-                            d->mUnk_b0.func_020139a0(&h, (s16) data_020b874c.mUnk_0a);
+                            d->SetFacingMode(1, 0);
+                            d->mMover.func_020139a0(&h, (s16) data_020b874c.mUnk_0a);
                             d->func_v5(2, 0);
                             break;
                         }
@@ -336,10 +338,10 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             d->func_ov002_0210b950();
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
-                            d->func_02010a04(0, 0);
+                            d->SetFacingMode(0, 0);
                             d->mUnk_894 = h;
-                            d->func_v10(&h);
-                            d->func_02010968(func_ov002_02110668_inline6(i));
+                            d->SetPosition(&h);
+                            d->SetFacingAngle(func_ov002_02110668_inline6(i));
                             d->func_ov002_021005e0();
                             break;
                         }
@@ -347,24 +349,24 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             d->func_ov002_0210b950();
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
-                            d->func_02010a04(0, 0);
+                            d->SetFacingMode(0, 0);
                             d->mUnk_894 = h;
-                            d->func_v10(&h);
-                            d->func_02010968(func_ov002_02110668_inline6(i));
+                            d->SetPosition(&h);
+                            d->SetFacingAngle(func_ov002_02110668_inline6(i));
                             d->func_ov002_02100678();
                             break;
                         }
                         case 3: {
                             if (e != 3) {
                                 CFieldContext *context = data_ov002_021260e0;
-                                data_020b617c.func_0202209c(29,
-                                                            context->func_ov002_020d8a9c(d->func_v11(), 48, 96, 0x260));
+                                data_020b617c.func_0202209c(
+                                    29, context->func_ov002_020d8a9c(d->GetPosition(), 48, 96, 0x260));
                             }
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
-                            d->func_02010a04(0, 0);
-                            d->mUnk_b0.func_020139a0(&h, (s16) data_020b874c.mUnk_0a);
-                            d->func_02010968(func_ov002_02110668_inline6(i));
+                            d->SetFacingMode(0, 0);
+                            d->mMover.func_020139a0(&h, (s16) data_020b874c.mUnk_0a);
+                            d->SetFacingAngle(func_ov002_02110668_inline6(i));
                             d->mUnk_82c = 10;
                             d->func_ov002_0210069c();
                             break;
@@ -373,11 +375,11 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             d->func_ov002_0210b950();
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
-                            d->func_02010a04(0, 0);
+                            d->SetFacingMode(0, 0);
                             d->mUnk_894 = h;
-                            d->func_v10(&h);
+                            d->SetPosition(&h);
                             d->func_v5(64, 0);
-                            d->func_02010968(func_ov002_02110668_inline6(i));
+                            d->SetFacingAngle(func_ov002_02110668_inline6(i));
                             break;
                         }
                         case 9: {
@@ -385,16 +387,16 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             Unk020031ac h;
                             func_ov002_02110668_inline(h, i);
                             d->mUnk_894 = h;
-                            d->func_v10(&h);
-                            d->func_02010a04(1, 0);
+                            d->SetPosition(&h);
+                            d->SetFacingMode(1, 0);
                             d->func_ov002_021005e0();
                             (d)->func_ov002_0210b774(func_ov002_02110668_inline6(i) + 0x20000000);
                             break;
                         }
                     }
                     d->func_v2(a1);
-                    func_ov002_02110668_inline5(d->mUnk_89c, d->func_v11()->mUnk_00, d->func_v11()->mUnk_04);
-                    d->mUnk_8a8 = d->mUnk_124;
+                    func_ov002_02110668_inline5(d->mUnk_89c, d->GetPosition()->mUnk_00, d->GetPosition()->mUnk_04);
+                    d->mUnk_8a8 = d->mFacingAngle;
                     continue;
                 }
             } else {

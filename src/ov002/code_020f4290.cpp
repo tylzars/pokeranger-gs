@@ -55,7 +55,7 @@
 #include "ov003/code_021018e4.h"
 
 CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
-    if (mUnk_04_0) {
+    if (mEnabled) {
         mUnk_818.mUnk_18 &= ~2;
     }
     mUnk_874_0 = 0;
@@ -104,19 +104,19 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     v1 = mUnk_858;
     switch (v1) {
         case 1:
-            v2 = mUnk_20.mUnk_04 == 0;
+            v2 = mAnimPlayer.mUnk_04 == 0;
             if (v2 != 0) {
                 func_v53(2, -1);
             }
             break;
         case 3:
-            v3 = mUnk_20.mUnk_04 == 0;
+            v3 = mAnimPlayer.mUnk_04 == 0;
             if (v3 != 0) {
                 func_v53(4, -1);
             }
             break;
         case 5:
-            v4 = mUnk_20.mUnk_04 == 0;
+            v4 = mAnimPlayer.mUnk_04 == 0;
             if (v4 != 0) {
                 func_v53(6, -1);
             }
@@ -131,9 +131,9 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     struct Unk0205f2b4 *s2;
     h = size->mUnk_11 << 0xc;
     w = size->mUnk_10 << 0xc;
-    y = func_v11()->mUnk_04 + (size->mUnk_0f << 0xc) - (size->mUnk_11 << 0xc) / 2;
+    y = GetPosition()->mUnk_04 + (size->mUnk_0f << 0xc) - (size->mUnk_11 << 0xc) / 2;
     s2 = mUnk_920;
-    x = func_v11()->mUnk_00 + (s2->mUnk_0e << 0xc) - (s2->mUnk_10 << 0xc) / 2;
+    x = GetPosition()->mUnk_00 + (s2->mUnk_0e << 0xc) - (s2->mUnk_10 << 0xc) / 2;
     box.x = x;
     box.y = y;
     box.w = w;
@@ -141,17 +141,17 @@ s32 CFieldTargetObjectTreasureBox::func_v30(s32 a1) {
     setArea020f4380(&mUnk_818.mUnk_08, &mUnk_818.mUnk_1c, box, s2->mUnk_0d);
     setArea020f4380(&mUnk_838.mUnk_08, &mUnk_838.mUnk_1c, box, mUnk_920->mUnk_0d);
     struct Unk020031ac pos = data_ov002_021260e0->mUnk_b0.mUnk_70;
-    if (AbsValue(pos.mUnk_00 - func_v11()->mUnk_00) < 0xc0000) {
-        if (AbsValue(pos.mUnk_04 - func_v11()->mUnk_04) < 0xa0000) {
+    if (AbsValue(pos.mUnk_00 - GetPosition()->mUnk_00) < 0xc0000) {
+        if (AbsValue(pos.mUnk_04 - GetPosition()->mUnk_04) < 0xa0000) {
             data_ov002_021298b0.func_ov002_020ec880(&mUnk_804, 1);
         }
     }
     if (v1 != mUnk_858) {
-        if (mUnk_04_0 != 0) {
+        if (mEnabled != 0) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
         }
         mUnk_874_0 = 0;
-        if (mUnk_04_0 != 0) {
+        if (mEnabled != 0) {
             mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
         }
         mUnk_874_1 = 0;
@@ -201,13 +201,13 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
     }
     v5 = ((CCommuContext *) v2)->mUnk_5698;
     v7 = v5->func_02012dd0(v1->func_v29());
-    v7->func_v10(func_v11());
+    v7->SetPosition(GetPosition());
     v7->func_v33(v3);
-    if (mUnk_04_0 != 0) {
+    if (mEnabled != 0) {
         mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
     }
     mUnk_874_0 = 0;
-    if (mUnk_04_0 != 0) {
+    if (mEnabled != 0) {
         mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
     }
     mUnk_874_1 = 0;
@@ -241,11 +241,11 @@ s32 CFieldTargetObjectTreasureBox::func_v38() {
 
 s32 CFieldTargetObjectTreasureBox::func_v34(s32 a1) {
     if (CFieldTargetObject::func_v34(-1) != 0) {
-        if (mUnk_04_0 != 0) {
+        if (mEnabled != 0) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
         }
         mUnk_874_0 = 0;
-        if (mUnk_04_0 != 0) {
+        if (mEnabled != 0) {
             mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
         }
         mUnk_874_1 = 0;
@@ -256,11 +256,11 @@ s32 CFieldTargetObjectTreasureBox::func_v34(s32 a1) {
 
 s32 CFieldTargetObjectTreasureBox::func_v35(s32 a1) {
     if (CFieldTargetObject::func_v35(-1) != 0) {
-        if (mUnk_04_0 != 0) {
+        if (mEnabled != 0) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
         }
         mUnk_874_0 = 0;
-        if (mUnk_04_0 != 0) {
+        if (mEnabled != 0) {
             mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
         }
         mUnk_874_1 = 0;
@@ -349,7 +349,7 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
     s32 v10;
 
     if (mUnk_858 != a1) {
-        func_02010968(0);
+        SetFacingAngle(0);
         switch (a1) {
             case 0:
                 v1 = mUnk_868;
@@ -360,13 +360,13 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
                 break;
             case 1:
             case 5:
-                if (func_020109d8(0x2000) != 0) {
+                if (HasAnim(0x2000) != 0) {
                     func_v5(0x2000, 0);
                     v4 = mUnk_868;
                     if (v4 == -1) {
                         v4 = 0;
                     }
-                    func_02010968((u16) ((((u32) (v4 * 0x2d + 0x5a) % 360) << 16) / 360u));
+                    SetFacingAngle((u16) ((((u32) (v4 * 0x2d + 0x5a) % 360) << 16) / 360u));
                 } else {
                     func_v5(0, 0);
                 }
@@ -414,18 +414,18 @@ s32 CFieldTargetObjectTreasureBox::func_v53(s32 a1, s32 a2) {
                 } else {
                     func_v5(v10, 0);
                     if (a1 != 2 && a1 == 6) {
-                        func_02010968(0);
+                        SetFacingAngle(0);
                     } else {
-                        func_02010968(0x6000);
+                        SetFacingAngle(0x6000);
                     }
                     mUnk_924 = 0;
                 }
                 break;
             case 3:
-                func_v7();
+                Disable();
                 break;
             case 4:
-                func_v7();
+                Disable();
                 break;
         }
         mUnk_858 = a1;
@@ -491,9 +491,9 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
         for (i = 0; i < f; i++) {
             s32 j = (i + g) % f;
             CActor *k = e->func_02012de8(j);
-            if (k != NULL && k->mUnk_04_0) {
-                Unk020031ac l = *k->func_v11();
-                func_ov002_020f4d20_inline(l, *func_v11());
+            if (k != NULL && k->mEnabled) {
+                Unk020031ac l = *k->GetPosition();
+                func_ov002_020f4d20_inline(l, *GetPosition());
                 if (ComputeApproxLength(l.mUnk_00, l.mUnk_04) <= 0xc000) {
                     c = k;
                     mUnk_92c = 1;
@@ -504,15 +504,15 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
             }
         }
     } else {
-        Unk020031ac l = *b->func_v11(-1)->func_v11();
-        func_ov002_020f4d20_inline(l, *func_v11());
+        Unk020031ac l = *b->func_v11(-1)->GetPosition();
+        func_ov002_020f4d20_inline(l, *GetPosition());
         if (ComputeApproxLength(l.mUnk_00, l.mUnk_04) <= 0xc000) {
             mUnk_92c = 1;
         } else {
             CActor *k = b->func_v13(-1)->mUnk_04[0];
-            if (k != NULL && k->mUnk_04_0) {
-                Unk020031ac m = *k->func_v11();
-                func_ov002_020f4d20_inline(m, *func_v11());
+            if (k != NULL && k->mEnabled) {
+                Unk020031ac m = *k->GetPosition();
+                func_ov002_020f4d20_inline(m, *GetPosition());
                 if (ComputeApproxLength(m.mUnk_00, m.mUnk_04) <= 0xc000) {
                     mUnk_92c = 1;
                 }
@@ -705,7 +705,7 @@ s32 CActor::func_ov002_020f5544() {
     v2 = data_ov002_021260e0->mUnk_1f40;
     for (; v1 < v2->mUnk_0c; v1++) {
         v3 = (CCommuPlayer *) v2->func_02012dd0(v1);
-        if (v3 && v3->mUnk_04_0 != 0) {
+        if (v3 && v3->mEnabled != 0) {
             v4 = v3->mUnk_7f4;
             if (v4 == 9) {
                 v5 = v3->mUnk_8a4;

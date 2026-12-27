@@ -280,7 +280,7 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
     mUnk_24a4.mPos.mUnk_00 = 0;
     mUnk_24a4.mPos.mUnk_04 = 0;
     gRenderer.SetCamera(&mUnk_24a4);
-    mUnk_24b8.func_0200e4f0(4);
+    mUnk_24b8.Init(4);
     v2 = mUnk_246c;
     if (mUnk_2458 == 2) {
         v2 = mUnk_2470;
@@ -290,17 +290,17 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
         v2 = mUnk_2484;
     }
     for (v1 = 0; v1 < mUnk_2458; v1++) {
-        struct Unk02010668 *v3;
+        struct ActorData *v3;
         s32 v4;
 
-        v3 = mUnk_24b8.func_0200e724(mUnk_2494.mUnk_00.mUnk_00[mUnk_245c[v1]] == 0 ? 0x6a1 : 0x6ac, 0x40, 0x2c, 0, 0, 0,
-                                     0, 0, 0);
+        v3 = mUnk_24b8.FindOrLoadData(mUnk_2494.mUnk_00.mUnk_00[mUnk_245c[v1]] == 0 ? 0x6a1 : 0x6ac, 0x40, 0x2c, 0, 0,
+                                      0, 0, 0, 0);
         mUnk_24f0[v1] = new CActor();
-        mUnk_24f0[v1]->func_02010668(v3, 0);
+        mUnk_24f0[v1]->SetData(v3, 0);
         mUnk_24f0[v1]->func_v5(0x40, 0);
         v4 = v2[v1];
-        mUnk_24f0[v1]->func_v9(v4 << 12, 0x10000);
-        mUnk_24f0[v1]->mUnk_148.mUnk_21 = mUnk_245c[v1];
+        mUnk_24f0[v1]->SetPositionXY(v4 << 12, 0x10000);
+        mUnk_24f0[v1]->mDrawImp.mPaletteNumber = mUnk_245c[v1];
         mUnk_23c4->SetButtonVisible(0, v1 + 3, 1);
         mUnk_23c4->StartComponentMove(0, v1 + 3, v4 + 0x68, 0x66, 1);
     }
@@ -313,7 +313,7 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
 void CMultiPlayQuestFailureScene::func_v23() {
     s32 v1;
 
-    mUnk_24b8.func_0200e588();
+    mUnk_24b8.Release();
     for (v1 = 0; v1 < 4; v1++) {
         if (mUnk_24f0[v1] != NULL) {
             delete mUnk_24f0[v1];
@@ -430,7 +430,7 @@ void CMultiPlayQuestFailureScene::func_v3() {
     v1->SetupMatrices();
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_24f0[i]) {
-            mUnk_24f0[i]->mUnk_13c = mUnk_2500;
+            mUnk_24f0[i]->mAlpha = mUnk_2500;
             mUnk_24f0[i]->func_v3();
         }
     }

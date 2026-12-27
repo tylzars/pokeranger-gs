@@ -149,9 +149,9 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
     mUnk_237c->func_v3(9);
     s32 v4 = a->mUnk_80;
     struct CActorDataManage *v5 = &mUnk_1dfc;
-    struct Unk02010668 *v6 = v5->func_0200e724(0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
-    struct Unk02010668 *v7 = v5->func_0200e724(0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
-    struct Unk02010668 *v8 = v5->func_0200e724(0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
+    struct ActorData *v6 = v5->FindOrLoadData(0x99e, 0xfe0, 5, 0, 0, 0, 0, 0, 0);
+    struct ActorData *v7 = v5->FindOrLoadData(0x6a1, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
+    struct ActorData *v8 = v5->FindOrLoadData(0x6ac, 0x73, 0x2c, 0, 0, 0, 0, 0, 0);
     struct CActorDataManage *v9 = &mUnk_1e6c;
     *v5 = *v9;
     s32 *v10 = &data_020b874c.mUnk_1178;
@@ -164,26 +164,26 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
         p->func_ov002_0210b994(i);
         if (mUnk_5698 != NULL) {
             CFieldTargetObject *o = mUnk_5698->func_ov002_020ed510(27);
-            o->func_02010668(v6, 0);
-            o->func_v7();
-            o->func_02010968(0);
+            o->SetData(v6, 0);
+            o->Disable();
+            o->SetFacingAngle(0);
         }
         if (!b->func_v18(i) && (*v10 != 2 || !(*v11 & (1 << i)))) {
-            p->func_v7();
+            p->Disable();
             p->func_ov002_0210ba04();
             continue;
         }
-        p->func_v10(&a->mUnk_00_a[i].mUnk_08);
+        p->SetPosition(&a->mUnk_00_a[i].mUnk_08);
         p->mUnk_894 = a->mUnk_00_a[i].mUnk_08;
-        p->func_02010968(data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_08);
+        p->SetFacingAngle(data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_08);
         data_020b874c.mUnk_12c[i].mUnk_214 = 0xff;
         if (func_ov002_0210d3ec_inline(i) == 0) {
-            p->func_02010668(v7, 0);
+            p->SetData(v7, 0);
         } else {
-            p->func_02010668(v8, 0);
+            p->SetData(v8, 0);
         }
         if (a->mUnk_00_a[i].mUnk_00 != 0) {
-            p->func_v6();
+            p->Enable();
             p->mUnk_7fc = 0x1800;
             if (func_ov002_0210d3ec_inline2(v12)) {
                 p->func_ov002_0210b9f4();
@@ -191,20 +191,20 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
                 p->func_ov002_0210ba04();
             }
         } else {
-            p->func_v7();
+            p->Disable();
             p->func_ov002_0210ba04();
         }
         p->func_ov002_021005e0();
-        s32 y = p->func_v11()->mUnk_04;
-        s32 x = p->func_v11()->mUnk_00;
+        s32 y = p->GetPosition()->mUnk_04;
+        s32 x = p->GetPosition()->mUnk_00;
         p->mUnk_89c.mUnk_00 = x;
         p->mUnk_89c.mUnk_04 = y;
-        p->mUnk_8a8 = p->mUnk_124;
-        p->mUnk_148.mUnk_21 = i;
+        p->mUnk_8a8 = p->mFacingAngle;
+        p->mDrawImp.mPaletteNumber = i;
         if (v4 == i) {
             mUnk_128 = p;
             p->mUnk_7c0 = &mUnk_b0;
-            if (data_020b99fc != NULL && *v10 == 0 && data_020b99fc->mUnk_04 == 4) {
+            if (data_020b99fc != NULL && *v10 == 0 && data_020b99fc->mPrevSceneId == 4) {
                 p->mUnk_848 = 120;
             }
         } else {
@@ -221,7 +221,7 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
         CFieldActor *p = func_v11(-1);
         mUnk_2434->func_0204c1c8();
         mUnk_2434->func_0204c244();
-        mUnk_2434->func_0204c16c(p->func_v11()->mUnk_00 >> 12, p->func_v11()->mUnk_04 >> 12);
+        mUnk_2434->func_0204c16c(p->GetPosition()->mUnk_00 >> 12, p->GetPosition()->mUnk_04 >> 12);
         gHeaps.SetCurrent(v13);
     }
     func_02052d50();
@@ -324,14 +324,14 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
                     q->mUnk_00 = (q->mUnk_00 & 0x80) | 4;
                 }
                 if ((q->mUnk_01 & 0xf) == mUnk_1f30) {
-                    BOOL v5 = p->mUnk_04_0;
-                    p->func_v6();
+                    BOOL v5 = p->mEnabled;
+                    p->Enable();
                     if ((q->mUnk_00 & 0x7f) == 4) {
                         if (mUnk_2388 > 60) {
                             p->func_ov002_02100678();
-                            p->func_v9(data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[0] << 12,
-                                       data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[1] << 12);
-                            p->func_02010968(data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_08);
+                            p->SetPositionXY(data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[0] << 12,
+                                             data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[1] << 12);
+                            p->SetFacingAngle(data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_08);
                             p->func_ov002_0210b72c();
                         }
                     } else if (p->mUnk_7f4 != 3 && p->mUnk_7f4 != 5 && p->mUnk_1d8.mUnk_3b4 == 4) {
@@ -339,16 +339,16 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
                     }
                     if (!v5 || func_ov002_0210dccc_inline2(i, q)) {
                         p->func_ov002_021005e0();
-                        p->func_v9(data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[0] << 12,
-                                   data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[1] << 12);
-                        p->func_02010968(data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_08);
-                        func_v39(i)->func_ov002_020ea78c(func_v11(i)->func_v11());
+                        p->SetPositionXY(data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[0] << 12,
+                                         data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_04[1] << 12);
+                        p->SetFacingAngle(data_020b874c.mUnk_12c[i].mUnk_21a.mUnk_08);
+                        func_v39(i)->func_ov002_020ea78c(func_v11(i)->GetPosition());
                     }
                     continue;
                 }
             }
             if (*v3 == 0) {
-                p->func_v7();
+                p->Disable();
             }
         }
         CCommuPlayer *o = (CCommuPlayer *) data_ov002_0212c838.func_02012dd0(v1);
@@ -373,14 +373,14 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
         }
         u16 k = p->mUnk_08;
         if (func_ov002_0210dccc_inline3(v7, k) && !func_ov002_0210dccc_inline3(v8, k)) {
-            if (!p->mUnk_04_0) {
-                p->mUnk_13c = 0;
+            if (!p->mEnabled) {
+                p->mAlpha = 0;
                 p->func_ov002_020f79e4(31, 30);
             }
-            p->func_v6();
+            p->Enable();
             ((CFieldWildPokemon *) p)->mUnk_bd1 = 1;
         } else {
-            p->func_v7();
+            p->Disable();
             ((CFieldWildPokemon *) p)->mUnk_bd1 = 0;
         }
     }
@@ -395,7 +395,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
         }
         for (u8 i = 0; i < 4; i++) {
             CFieldActor *p = func_v11(i);
-            if (p != NULL && p->mUnk_04_0) {
+            if (p != NULL && p->mEnabled) {
                 func_v39(i)->func_ov002_020eab1c(a);
             }
         }
@@ -406,7 +406,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
                 for (; i < data_020b874c.mUnk_f88; i++) {
                     if (data_020b874c.mUnk_f58[i].mUnk_00 == func_ov002_0210dccc_inline(q)) {
                         if (!func_ov002_0210dccc_inline8(data_020b874c.mUnk_f58[i].mUnk_01)) {
-                            mUnk_1f3c->func_02012dd0(data_020b874c.mUnk_f58[i].mUnk_02)->func_v7();
+                            mUnk_1f3c->func_02012dd0(data_020b874c.mUnk_f58[i].mUnk_02)->Disable();
                         } else if (b->func_02043e98(data_020b874c.mUnk_f58[i].mUnk_03) != 2) {
                             func_ov002_0210f8fc(i, 1);
                         }
@@ -491,7 +491,7 @@ void CCommuContext::func_v5() {
     data_ov002_0212c838.func_v3();
     for (v1 = 0; v1 < 4; v1 = (v1 + 1) & 0xff) {
         v2 = func_v11(v1);
-        if (v2 && v2->mUnk_04_0 != 0) {
+        if (v2 && v2->mEnabled != 0) {
             v3 = func_v39(v1);
             v3->func_v3();
         }
@@ -535,40 +535,40 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
     v4 = v2->mUnk_00 & 0x7f;
     switch (v4) {
         case 9:
-            v2->mUnk_04[0] = v1->func_v11()->mUnk_00 >> 0xc;
-            v2->mUnk_04[1] = v1->func_v11()->mUnk_04 >> 0xc;
+            v2->mUnk_04[0] = v1->GetPosition()->mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->GetPosition()->mUnk_04 >> 0xc;
             v2->mUnk_08 = ((CCommuPlayer *) v1)->mUnk_8a4;
             break;
         case 3:
-            v2->mUnk_08 = v1->mUnk_124;
-            v2->mUnk_04[0] = v1->mUnk_b0.mUnk_14.mUnk_00 >> 0xc;
-            v2->mUnk_04[1] = v1->mUnk_b0.mUnk_14.mUnk_04 >> 0xc;
+            v2->mUnk_08 = v1->mFacingAngle;
+            v2->mUnk_04[0] = v1->mMover.mUnk_14.mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->mMover.mUnk_14.mUnk_04 >> 0xc;
             break;
         case 1:
-            v2->mUnk_08 = v1->mUnk_124;
-            v2->mUnk_04[0] = v1->mUnk_b0.mUnk_14.mUnk_00 >> 0xc;
-            v2->mUnk_04[1] = v1->mUnk_b0.mUnk_14.mUnk_04 >> 0xc;
+            v2->mUnk_08 = v1->mFacingAngle;
+            v2->mUnk_04[0] = v1->mMover.mUnk_14.mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->mMover.mUnk_14.mUnk_04 >> 0xc;
             break;
         case 0xa:
-            v2->mUnk_08 = v1->mUnk_124;
-            v2->mUnk_04[0] = v1->func_v11()->mUnk_00 >> 0xc;
-            v2->mUnk_04[1] = v1->func_v11()->mUnk_04 >> 0xc;
+            v2->mUnk_08 = v1->mFacingAngle;
+            v2->mUnk_04[0] = v1->GetPosition()->mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->GetPosition()->mUnk_04 >> 0xc;
             break;
         case 0:
         case 4:
         case 5:
-            v2->mUnk_08 = v1->mUnk_124;
-            v2->mUnk_04[0] = v1->func_v11()->mUnk_00 >> 0xc;
-            v2->mUnk_04[1] = v1->func_v11()->mUnk_04 >> 0xc;
+            v2->mUnk_08 = v1->mFacingAngle;
+            v2->mUnk_04[0] = v1->GetPosition()->mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->GetPosition()->mUnk_04 >> 0xc;
             break;
         case 2:
         case 6:
         case 7:
         case 8:
         default:
-            v2->mUnk_08 = v1->mUnk_124;
-            data_020b874c_inline3(a2)->mUnk_04[0] = v1->mUnk_b0.mUnk_14.mUnk_00 >> 0xc;
-            data_020b874c_inline3(a2)->mUnk_04[1] = v1->mUnk_b0.mUnk_14.mUnk_04 >> 0xc;
+            v2->mUnk_08 = v1->mFacingAngle;
+            data_020b874c_inline3(a2)->mUnk_04[0] = v1->mMover.mUnk_14.mUnk_00 >> 0xc;
+            data_020b874c_inline3(a2)->mUnk_04[1] = v1->mMover.mUnk_14.mUnk_04 >> 0xc;
             break;
     }
     for (u8 i = 0; i < 4; i++) {
@@ -628,7 +628,7 @@ void CCommuContext::func_v7(s32 a1, s32 a2, CCommuDataManager *a3) {
         if (a3->func_v18(v5) != 0) {
             v6 = func_v39(v5);
             v7 = func_v11(v5);
-            v6->func_ov002_020ea78c(v7->func_v11());
+            v6->func_ov002_020ea78c(v7->GetPosition());
         }
     }
 }
@@ -722,9 +722,9 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
     q->mUnk_01 = (q->mUnk_01 & 0xf0) | (k & 0xf);
 
     if (l != NULL) {
-        struct Unk02010668 *r1 = data_ov002_021260f0.func_0200e61c(0x8a4, -1, 5);
-        struct Unk02010668 *r2 = data_ov002_021260f0.func_0200e61c(0x8a5, -1, 5);
-        struct Unk02010668 *r3 = data_ov002_021260f0.func_0200e61c(0x8a6, -1, 5);
+        struct ActorData *r1 = data_ov002_021260f0.FindData(0x8a4, -1, 5);
+        struct ActorData *r2 = data_ov002_021260f0.FindData(0x8a5, -1, 5);
+        struct ActorData *r3 = data_ov002_021260f0.FindData(0x8a6, -1, 5);
 
         if (mUnk_2434 != NULL) {
             mUnk_2434->func_0204c1e4();
@@ -732,7 +732,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
         s32 n = 0;
         for (s32 i = 0; i < 9; i++) {
             struct UnkS16x2 *t = &(g->mUnk_fc.func_0204b7cc(mUnk_1f30, -1))[i];
-            struct Unk02010668 *r;
+            struct ActorData *r;
             s32 type;
 
             switch (t->mUnk_00) {
@@ -769,12 +769,12 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
             }
             CActor *p = mUnk_237c->func_02012934(NULL, 1);
             ((UnkStruct_021100d8 *) p)->mUnk_7f4 = type;
-            p->func_v9(u->mUnk_00 << 12, u->mUnk_02 << 12);
-            p->func_02010668(r, 0);
+            p->SetPositionXY(u->mUnk_00 << 12, u->mUnk_02 << 12);
+            p->SetData(r, 0);
             if (type != 3) {
-                p->func_v6();
+                p->Enable();
             } else {
-                p->func_v7();
+                p->Disable();
             }
             p->func_v5(4, 0);
             ((UnkStruct_021100d8 *) p)->func_ov002_0210ec20_inline(t->mUnk_00, t->mUnk_02);
@@ -791,7 +791,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
     s32 m;
     s32 x;
     CFieldTargetObjectManage *o = func_v9_inline();
-    struct Unk02010668 *r = mUnk_1e6c.func_0200e724(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
+    struct ActorData *r = mUnk_1e6c.FindOrLoadData(0x99d, 0x1fffff, 5, 0, 0, 0, 0, 0, 0);
     m = data_020b874c.mUnk_f88;
     x = a->mUnk_48 + o->mUnk_0c;
     Unk0205f2b4 *d = data_020bd3a4.func_0205f2b4(0x10c);
@@ -801,12 +801,12 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
             CFieldTargetObject *p = o->func_ov002_020ed510(26);
             p->mUnk_08 = x;
             x++;
-            p->func_02010668(r, 0);
-            p->func_v9(0, 0);
-            p->func_v6();
+            p->SetData(r, 0);
+            p->SetPositionXY(0, 0);
+            p->Enable();
             p->func_v5(1, 0);
-            p->func_02010968(0);
-            p->mUnk_148.mUnk_8a = 7;
+            p->SetFacingAngle(0);
+            p->mDrawImp.mPolygonId = 7;
             p->func_v32(d->mUnk_09, d->mUnk_0a, d->mUnk_0b, d->mUnk_0c);
             p->func_ov002_020f7794(d->mUnk_19, d->mUnk_1a);
             s32 y1 = d->mUnk_18 << 12;
@@ -818,7 +818,7 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
             p->mUnk_920 = d;
             p->func_ov002_020edf6c(d->mUnk_0e, d->mUnk_0f, d->mUnk_10, d->mUnk_11, d->mUnk_0d);
             p->mUnk_870 = 0x10c;
-            p->func_02010968(0);
+            p->SetFacingAngle(0);
             p->func_v48(26, 0, 0, 0, 0, 7);
             ((UnkStruct_020f51d0 *) p)->mUnk_928 = data_020b874c.mUnk_f58[i].mUnk_04;
         }
@@ -837,10 +837,10 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
         }
         u16 k = p->mUnk_08;
         if (func_ov002_0210ec20_inline3(v7, k) && !func_ov002_0210ec20_inline3(v8, k)) {
-            p->func_v6();
+            p->Enable();
             p->mUnk_bd1 = 1;
         } else {
-            p->func_v7();
+            p->Disable();
             p->mUnk_bd1 = 0;
         }
     }
@@ -946,17 +946,17 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     if (f == NULL) {
         return;
     }
-    f->func_02010668(func_ov002_0210f864(a2, b, c), 0);
-    f->func_v6();
-    f->func_v10(q->func_v11());
+    f->SetData(func_ov002_0210f864(a2, b, c), 0);
+    f->Enable();
+    f->SetPosition(q->GetPosition());
     f->func_v5(1, 0);
-    f->func_02010a04(1, 0);
+    f->SetFacingMode(1, 0);
 
     struct Unk0205f25c *h = g->func_0205f25c(a2);
 
     f->func_ov002_020f9d0c(h->mUnk_4a, h->mUnk_4b, h->mUnk_4c, h->mUnk_4d);
     f->mUnk_838 = h;
-    f->mUnk_f0.mUnk_04 = h->mUnk_53 << 12;
+    f->mHeightMotion.mUnk_04 = h->mUnk_53 << 12;
     f->func_ov002_020e71a8_inline((h->mUnk_4e << 12) / 64);
     f->mUnk_85c = a2;
 
@@ -991,7 +991,7 @@ CActor *CCommuContext::func_v12(s32 a1) {
     }
     for (v4 = 0; v4 < v1->mUnk_0c; v4++) {
         v5 = v1->func_02012dd0(v4);
-        if (v5 && v5->mUnk_04_0 != 0) {
+        if (v5 && v5->mEnabled != 0) {
             if (v3 == v2) {
                 return v5;
             }
@@ -1022,7 +1022,7 @@ CActor *CCommuContext::func_v32(s32 a1) {
     v5 = 0;
     for (v6 = 0; v6 < v2->mUnk_0c; v6++) {
         v7 = v2->func_02012dd0(v6);
-        if (v7 && v7->mUnk_04_0 != 0) {
+        if (v7 && v7->mEnabled != 0) {
             if (v3 == v1) {
                 v5 = func_v39(v6)->func_02012dd0(0);
                 break;
@@ -1045,8 +1045,8 @@ CCommuFieldPartnerPokemonState *CCommuContext::func_v41(s32 a1) {
     return &mUnk_5168[func_ov002_0210f358(a1)];
 }
 
-struct Unk02010668 *CCommuContext::func_ov002_0210f864(s32 a1, s32 a2, s32 a3) {
-    return mUnk_1e34.func_0200e724(data_020bd37c.func_0205f25c(a1)->mUnk_00 + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
+struct ActorData *CCommuContext::func_ov002_0210f864(s32 a1, s32 a2, s32 a3) {
+    return mUnk_1e34.FindOrLoadData(data_020bd37c.func_0205f25c(a1)->mUnk_00 + 0x6b7, a2, a3, 0, 0, 0, 0, 0, 0);
 }
 
 s32 CCommuContext::func_v33() {
@@ -1085,16 +1085,16 @@ void CCommuContext::func_ov002_0210f8fc(s32 a1, s32 a2) {
     v2 = e->mUnk_01;
     v3 = v1->mUnk_08 & 0xff;
     u32 v4 = v2 / 3;
-    v1->func_v9((u16) (func_ov002_0210f8fc_inline2(v2 / 3, v2 % 3)->mUnk_04 & 0x3fff) << 12,
-                (u16) (func_ov002_0210f8fc_inline2(v4, v2 % 3)->mUnk_06 & 0x3fff) << 12);
+    v1->SetPositionXY((u16) (func_ov002_0210f8fc_inline2(v2 / 3, v2 % 3)->mUnk_04 & 0x3fff) << 12,
+                      (u16) (func_ov002_0210f8fc_inline2(v4, v2 % 3)->mUnk_06 & 0x3fff) << 12);
     if (!func_ov002_0210f8fc_inline(v3)) {
         if (a2 == 0) {
             return;
         }
-        v1->func_v6();
+        v1->Enable();
         return;
     }
-    v1->func_v7();
+    v1->Disable();
 }
 
 static inline BOOL Has64_(u64 *p, u64 m) {
@@ -1146,10 +1146,10 @@ void CCommuContext::func_ov002_0210fa18() {
     }
     v11 = v7->func_02012dd0(v1->mUnk_fc.mUnk_04);
     if (Has64_(&v6->mUnk_04, 1ULL << 48)) {
-        v11->func_v6();
+        v11->Enable();
         v11->func_v5(4, 0);
     } else {
-        v11->func_v6();
+        v11->Enable();
         v11->func_v5(1, 0);
     }
 }

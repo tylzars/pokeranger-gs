@@ -30,7 +30,7 @@ public:
     virtual void ReleaseResource();
     virtual s32 func_v13();
     void func_ov007_020d238c(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
-    struct Unk02010668 *func_ov007_020d1d9c(s32 a1, s32 a2);
+    struct ActorData *func_ov007_020d1d9c(s32 a1, s32 a2);
 
     /* 0010 */ UnkStruct_0201fa34 mUnk_10;
     /* 3558 */ MenuManager mUnk_3558;
@@ -53,9 +53,9 @@ public:
     /* 59d8 */ s32 mUnk_59d8;
     /* 59dc */ s32 mUnk_59dc;
     /* 59e0 */ CActorDataManage mUnk_59e0;
-    /* 5a18 */ struct Unk02010668 *mUnk_5a18;
-    /* 5a1c */ struct Unk02010668 *mUnk_5a1c;
-    /* 5a20 */ struct Unk02010668 *mUnk_5a20;
+    /* 5a18 */ struct ActorData *mUnk_5a18;
+    /* 5a1c */ struct ActorData *mUnk_5a1c;
+    /* 5a20 */ struct ActorData *mUnk_5a20;
     /* 5a24 */ CActorManage mUnk_5a24;
     /* 5a38 */ CActor *mUnk_5a38;
     /* 5a3c */ s32 mUnk_5a3c;

@@ -20,11 +20,11 @@ public:
     s32 func_ov002_020ee93c(CFieldContext *a1);
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8(s32 a1, s32 a2, s32 a3);
-    virtual void func_v9(s32 a1, s32 a2);
-    virtual void func_v10(struct Unk020031ac *a1);
+    virtual void Enable();
+    virtual void Disable();
+    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
+    virtual void SetPositionXY(s32 a1, s32 a2);
+    virtual void SetPosition(struct Unk020031ac *a1);
     virtual void func_v29(s32 a1);
     virtual s32 func_v30(s32 a1);
     virtual void func_v31(s32 a1, s32 a2, s32 a3);

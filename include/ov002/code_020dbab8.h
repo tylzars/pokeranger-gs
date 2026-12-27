@@ -176,13 +176,13 @@ public:
         mUnk_7b0.mUnk_70.mUnk_1c = a->mUnk_04;
         mUnk_7b0.mUnk_70.mUnk_0c = 1;
         if (mUnk_7b0.mUnk_28 != 0) {
-            mUnk_7b0.mUnk_28->func_v6();
-            mUnk_7b0.mUnk_28->func_v9(a->mUnk_00, a->mUnk_04);
+            mUnk_7b0.mUnk_28->Enable();
+            mUnk_7b0.mUnk_28->SetPositionXY(a->mUnk_00, a->mUnk_04);
         }
         for (s32 i = 0; i < 17; i++) {
             if (mUnk_7b0.mUnk_2c[i] != 0) {
-                mUnk_7b0.mUnk_2c[i]->func_v6();
-                mUnk_7b0.mUnk_2c[i]->func_v9(a->mUnk_00, a->mUnk_04);
+                mUnk_7b0.mUnk_2c[i]->Enable();
+                mUnk_7b0.mUnk_2c[i]->SetPositionXY(a->mUnk_00, a->mUnk_04);
             }
         }
     }

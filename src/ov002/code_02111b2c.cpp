@@ -54,9 +54,9 @@ CActor *CCommuWarpPointManage::func_v8() {
 CCommuWarpPoint::CCommuWarpPoint() {
     CActor *v1;
 
-    mUnk_12c = -0x200;
+    mSortOffsetY = -0x200;
     v1 = &mUnk_5e0;
-    v1->func_v7();
+    v1->Disable();
 }
 
 CCommuWarpPointManage data_ov002_0212c968;

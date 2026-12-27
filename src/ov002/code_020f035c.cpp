@@ -36,13 +36,13 @@ s32 CFieldTargetObjectMine::func_v30(s32 a1) {
     v1 = mUnk_858;
     switch (v1) {
         case 1:
-            v2 = mUnk_20.mUnk_04 == 0;
+            v2 = mAnimPlayer.mUnk_04 == 0;
             if (v2 != 0) {
                 func_v34(0);
             }
             break;
         case 3:
-            v3 = mUnk_20.mUnk_04 == 0;
+            v3 = mAnimPlayer.mUnk_04 == 0;
             if (v3 != 0) {
                 func_v5(0x10, 0);
                 mUnk_858 = 4;
@@ -156,8 +156,8 @@ void CFieldTargetObjectMine::func_ov002_020f0680(CFieldContext *a1) {
     if (func_ov002_020f07b4(a1, (v2 = a1->func_v11(-1))->mUnk_800 + (mUnk_7f4.mUnk_08 << 0xc), v2) == 0) {
         return;
     }
-    v3 = func_v11();
-    v4 = v2->func_v11();
+    v3 = GetPosition();
+    v4 = v2->GetPosition();
     spc.mUnk_00 = v4->mUnk_00 - v3->mUnk_00;
     spc.mUnk_04 = v4->mUnk_04 - v3->mUnk_04;
     NormalizeVector(&spc);
@@ -177,11 +177,11 @@ s32 CFieldTargetObjectMine::func_ov002_020f07b4(CFieldContext *a1, s32 a2, CFiel
     if (a3->mUnk_7f4 == 3) {
         return 0;
     }
-    if (a3->mUnk_04_0 == 0) {
+    if (a3->mEnabled == 0) {
         return 0;
     }
-    v1 = func_v11();
-    v2 = a3->func_v11();
+    v1 = GetPosition();
+    v2 = a3->GetPosition();
     v3 = v2->mUnk_00 - v1->mUnk_00;
     sp0.mUnk_00 = v3;
     sp0.mUnk_04 = v2->mUnk_04 - v1->mUnk_04;

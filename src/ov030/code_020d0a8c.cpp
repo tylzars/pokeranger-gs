@@ -115,7 +115,7 @@ static inline BOOL CSignMemoListState_func_v0_inline2(CSignMemoContext *a) {
 }
 
 void CSignMemoListState::func_v0(CSignMemoContext *a1) {
-    struct Unk02010668 *v1;
+    struct ActorData *v1;
     s32 v2;
     s32 v3;
 
@@ -137,7 +137,7 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
     mUnk_1b204 = -1;
     CSignMemoListState_func_v0_inline3(&mUnk_1b1ac, 0, 0, mUnk_1b1fc * -0x38000);
     a1->mUnk_58 |= 4;
-    v1 = a1->mUnk_18.func_0200e724(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    v1 = a1->mUnk_18.FindOrLoadData(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
     mUnk_1b1ec = 0;
     v2 = 3;
     v3 = 0x2000;
@@ -897,7 +897,7 @@ void CSignMemoListState::func_ov030_020d2ad0(s32 a1, s32 a2, s32 a3, s32 a4, s32
     s32 v3;
     s32 v4;
 
-    v1 = &mUnk_1ad58.mScreenFile.func_0200d52c()[a2 + (a3 << 5)];
+    v1 = &mUnk_1ad58.mScreenFile.GetRawData()[a2 + (a3 << 5)];
     v2 = (a5 << 5) + a4 << 1;
     v3 = 0;
     if (a7 <= 0) {
@@ -912,7 +912,7 @@ void CSignMemoListState::func_ov030_020d2ad0(s32 a1, s32 a2, s32 a3, s32 a4, s32
 }
 
 void CSignMemoListState::func_ov030_020d2b4c(struct BgFiles *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    u16 *base = a1->mScreenFile.func_0200d52c();
+    u16 *base = a1->mScreenFile.GetRawData();
     u16 *s = base + (a2 + (a3 << 5));
     u16 *d = base + ((a5 << 5) + a4);
     for (s32 i = 0; i < a7; i++) {

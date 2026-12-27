@@ -39,7 +39,7 @@ void CCommuPokemon::func_v2(s32 a1) {
     s32 v4;
 
     v1 = data_020b874c.mUnk_01;
-    if (mUnk_04_0 == 0) {
+    if (mEnabled == 0) {
         return;
     }
     v2 = mUnk_08;
@@ -69,17 +69,17 @@ void CCommuPokemon::func_v35(s32 a1) {
     v3->mUnk_0c = a1;
 }
 
-void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7) {
+void CCommuPokemon::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7) {
     Unk020031ac sp0;
 
-    func_v9(a1, a2);
+    SetPositionXY(a1, a2);
     mUnk_bac.mUnk_00 = a1;
     mUnk_bac.mUnk_04 = a2;
-    (this)->func_02010668(a6, 0);
-    func_v6();
+    (this)->SetData(a6, 0);
+    Enable();
     func_v5(a7, 0);
-    (this)->func_02010968(a3);
-    mUnk_bb6 = mUnk_124;
+    (this)->SetFacingAngle(a3);
+    mUnk_bb6 = mFacingAngle;
     sp0.mUnk_00 = a4;
     sp0.mUnk_04 = a5;
     func_v37(&sp0, 0x10000);
@@ -89,10 +89,10 @@ void CCommuPokemon::func_v48(s32 a1) {
     (this)->CFieldWildPokemon::func_v48(a1);
 }
 
-void CCommuPokemon::func_v12(struct Unk020031ac *a1, s32 a2) {
-    CFieldWildPokemon::func_v12(a1, a2);
+void CCommuPokemon::StartMoveBySpeed(struct Unk020031ac *a1, s32 a2) {
+    CFieldWildPokemon::StartMoveBySpeed(a1, a2);
     mUnk_bb8 = a2;
-    func_02010a04(1, 0);
+    SetFacingMode(1, 0);
 }
 
 void CCommuPokemon::func_v50(s32 a1) {

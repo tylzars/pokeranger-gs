@@ -34,11 +34,11 @@ void func_ov028_020db38c(Unkov028_020db374 *a0) {
     b0.LoadFile(&b0.mPaletteFile, 0x2570, 0);
     b0.LoadFile(&b0.mScreenFile, 0x2571, 0);
     DC_StoreAll();
-    v3 = b0.mScreenFile.func_0200d52c();
+    v3 = b0.mScreenFile.GetRawData();
     for (i = 0; i < 0x300; i++) {
         v3[i] += 0x9000;
     }
-    DC_FlushRange(v3, b0.mScreenFile.func_0200d540());
+    DC_FlushRange(v3, b0.mScreenFile.GetDataSize());
     b0.UploadChars(0, 0, 0);
     b0.UploadScreenMap(0, 0, 0);
     b0.UploadScreenMap(0, 0x800, 0);

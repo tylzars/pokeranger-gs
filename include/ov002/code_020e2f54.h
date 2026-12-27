@@ -16,7 +16,7 @@ public:
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unk02010668 *mUnk_0c;
+    /* 0c */ struct ActorData *mUnk_0c;
     /* 10 */ CFieldActor *mUnk_10;
     /* 14 */ struct UnkStruct_020f6224 mUnk_14;
 };

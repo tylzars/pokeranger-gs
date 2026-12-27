@@ -56,7 +56,7 @@ void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
     mUnk_48 = 1;
     a1->mUnk_1f64 = 0xcb2cf;
     mUnk_58.func_02065940(mUnk_7c, 0x80);
-    a1->func_v11(-1)->func_02010a04(1, 0);
+    a1->func_v11(-1)->SetFacingMode(1, 0);
     mUnk_54 = 0;
     v2 = &data_020b874c.mUnk_12c[(u8) data_020b99f8->func_v29()].mUnk_21a;
     v2->mUnk_00 &= 0x7f;
@@ -74,7 +74,7 @@ static inline void func_ov002_02112670_inline2(u8 a) {
 void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
     CCommuContext *b = (CCommuContext *) a1;
 
-    b->func_v11(-1)->func_v11();
+    b->func_v11(-1)->GetPosition();
     if (mUnk_48 >= 2 && mUnk_48 < 6 && mUnk_58.ExecInstructions(0xfffff) == 2) {
         if (mUnk_48 != 9) {
             mUnk_48 = 8;
@@ -94,7 +94,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 return;
             }
             mUnk_48 = 1;
-            b->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
+            b->func_v11(-1)->mHeightMotion.mUnk_04 = 0;
             if (mUnk_50 == 0) {
                 return;
             }
@@ -120,7 +120,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     return;
                 }
             }
-            b->func_v11(-1)->mUnk_f0.mUnk_04 = 0;
+            b->func_v11(-1)->mHeightMotion.mUnk_04 = 0;
             data_ov002_0212cc64[0] = 0;
             data_ov002_0212cc64[1] = 0;
             struct ScriptBlock *e = b->mUnk_56a0.func_02021700();
@@ -196,6 +196,6 @@ void CCommuFieldAuthoringEventState::func_v3() {}
 
 void CCommuFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     data_ov002_02126138.func_02012ae0();
-    param_1->mUnk_1ea4.func_0200e978();
-    (param_1->func_v11(-1))->func_02010a04(0, 0);
+    param_1->mUnk_1ea4.DeleteAllData();
+    (param_1->func_v11(-1))->SetFacingMode(0, 0);
 }

@@ -56,13 +56,13 @@ void CDemoObject::func_ov028_020d4788() {
     mUnk_464 = 0;
     mUnk_472 = 0;
     mUnk_480 = 0;
-    mUnk_148.mUnk_18 = 0x1000;
-    mUnk_148.mUnk_1c = 0x1000;
-    mUnk_13c = 0x1f;
+    mDrawImp.mScaleX = 0x1000;
+    mDrawImp.mScaleY = 0x1000;
+    mAlpha = 0x1f;
     mUnk_478 = 0;
-    mUnk_148.mUnk_22 = 0;
-    mUnk_148.mUnk_24 = FX_SinCosTable_[mUnk_148.mUnk_22 >> 4 << 1];
-    mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
+    mDrawImp.mAngle = 0;
+    mDrawImp.mSin = FX_SinCosTable_[mDrawImp.mAngle >> 4 << 1];
+    mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4 << 1) + 1];
     mUnk_1d8 = 0;
     mUnk_49c.mUnk_18 = 0;
 }
@@ -79,7 +79,7 @@ void CDemoObject::func_v2(s32 a1) {
     switch (v1) {
         case 4:
             v2 = 0;
-            v3 = mUnk_b0.mUnk_00;
+            v3 = mMover.mUnk_00;
             if (v3 != 0 && v3 != 6) {
                 v2 = 1;
             }
@@ -108,9 +108,9 @@ void CDemoObject::func_v2(s32 a1) {
 }
 
 static inline void CDemoObject_SetPosition(CDemoObject *a, s32 x, s32 y) {
-    a->mUnk_b0.mUnk_00 = 1;
-    a->mUnk_b0.mUnk_14.mUnk_00 = x;
-    a->mUnk_b0.mUnk_14.mUnk_04 = y;
+    a->mMover.mUnk_00 = 1;
+    a->mMover.mUnk_14.mUnk_00 = x;
+    a->mMover.mUnk_14.mUnk_04 = y;
 }
 
 void CDemoObject::func_ov028_020d48e4() {
@@ -162,7 +162,7 @@ static inline s32 func_ov028_020d4a50_inline2(Unk020031ac v) {
 
 #pragma opt_propagation off
 void CDemoObject::func_ov028_020d4a50() {
-    Unk020031ac pos = *func_v11();
+    Unk020031ac pos = *GetPosition();
     Unk020031ac d;
     d = func_ov028_020d4a50_inline(*&mUnk_1e4, pos);
     if (func_ov028_020d4a50_inline2(d) <= mUnk_1dc) {
@@ -173,20 +173,20 @@ void CDemoObject::func_ov028_020d4a50() {
         pos.mUnk_00 += MUL_FIXED12_ROUNDED(mUnk_1dc, FX_SinCosTable_[idx + 1]);
         pos.mUnk_04 += MUL_FIXED12_ROUNDED(mUnk_1dc, FX_SinCosTable_[idx]);
     }
-    mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14.mUnk_00 = pos.mUnk_00;
-    mUnk_b0.mUnk_14.mUnk_04 = pos.mUnk_04;
+    mMover.mUnk_00 = 1;
+    mMover.mUnk_14.mUnk_00 = pos.mUnk_00;
+    mMover.mUnk_14.mUnk_04 = pos.mUnk_04;
 }
 
 void CDemoObject::func_ov028_020d4b58() {
-    Unk020031ac v = *func_v11();
+    Unk020031ac v = *GetPosition();
 
     mUnk_228 += mUnk_22a;
     v.mUnk_00 = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_220, FX_SinCosTable_[(mUnk_228 >> 4) << 1]);
     v.mUnk_04 += mUnk_1dc;
-    mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14.mUnk_00 = v.mUnk_00;
-    mUnk_b0.mUnk_14.mUnk_04 = v.mUnk_04;
+    mMover.mUnk_00 = 1;
+    mMover.mUnk_14.mUnk_00 = v.mUnk_00;
+    mMover.mUnk_14.mUnk_04 = v.mUnk_04;
 }
 
 void CDemoObject::func_v3() {
@@ -196,14 +196,14 @@ void CDemoObject::func_v3() {
     s32 v2;
 
     if ((mUnk_1d8 & 0x40000000) != 0) {
-        if (mUnk_13c == 0) {
+        if (mAlpha == 0) {
             return;
         }
-        v1 = func_v11();
-        v2 = mUnk_148.mUnk_18;
+        v1 = GetPosition();
+        v2 = mDrawImp.mScaleX;
         v3 = v1->mUnk_00 >> 0xc;
-        v4 = v1->mUnk_04 - (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08) >> 0xc;
-        func_ov028_020d5238(&mUnk_49c, v3, v4, v2, func_v21());
+        v4 = v1->mUnk_04 - (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08) >> 0xc;
+        func_ov028_020d5238(&mUnk_49c, v3, v4, v2, GetSortKey());
         gRenderer.AddDrawable(&mUnk_49c);
         return;
     }
@@ -215,11 +215,11 @@ void CDemoObject::func_ov028_020d4c90(Unk020031ac *a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
 
-    v1 = func_v11();
+    v1 = GetPosition();
     v2 = a1->mUnk_00 - v1->mUnk_00;
     v3 = a1->mUnk_04 - v1->mUnk_04;
-    mUnk_1f0 = func_v11()->mUnk_00 + (v2 >> 1);
-    mUnk_1f4 = func_v11()->mUnk_04 + (v3 >> 1);
+    mUnk_1f0 = GetPosition()->mUnk_00 + (v2 >> 1);
+    mUnk_1f4 = GetPosition()->mUnk_04 + (v3 >> 1);
     mUnk_220 = -ComputeApproxLength(v2, v3) >> 1;
     mUnk_224 = -a2;
     mUnk_1f8 = a1->mUnk_00;
@@ -229,16 +229,16 @@ void CDemoObject::func_ov028_020d4c90(Unk020031ac *a1, s32 a2, s32 a3) {
     mUnk_1d4 = 7;
 }
 
-void CDemoObject::func_v12(Unk020031ac *a1, s32 a2) {
+void CDemoObject::StartMoveBySpeed(Unk020031ac *a1, s32 a2) {
     Unk020031ac *v1;
     u16 v2;
 
     mUnk_1e4.mUnk_00 = a1->mUnk_00;
     mUnk_1e4.mUnk_04 = a1->mUnk_04;
-    v1 = func_v11();
+    v1 = GetPosition();
     v2 = FX_Atan2Idx(a1->mUnk_04 - v1->mUnk_04, a1->mUnk_00 - v1->mUnk_00);
     mUnk_1dc = a2;
-    mUnk_b0.func_02013a88(v2, a2);
+    mMover.func_02013a88(v2, a2);
     mUnk_1d4 = 9;
 }
 
@@ -248,7 +248,7 @@ void CDemoObject::func_ov028_020d4da8(s32 a1, s32 a2) {
     mUnk_228 = 0;
     mUnk_22a = a1;
     mUnk_220 = a2;
-    v1 = func_v11();
+    v1 = GetPosition();
     mUnk_1f0 = v1->mUnk_00;
     mUnk_1f4 = v1->mUnk_04;
     mUnk_1d4 = 8;
@@ -290,13 +290,13 @@ void CDemoObject::func_ov028_020d4e14() {
 
 void CDemoObject::func_ov028_020d4e70(s32 a1, s32 a2) {
     if (a2 == 0) {
-        mUnk_148.mUnk_18 = a1;
-        mUnk_148.mUnk_1c = a1;
+        mDrawImp.mScaleX = a1;
+        mDrawImp.mScaleY = a1;
         return;
     }
     mUnk_460 = 0;
     mUnk_464 = a2;
-    mUnk_468 = mUnk_148.mUnk_18;
+    mUnk_468 = mDrawImp.mScaleX;
     mUnk_46c = a1;
 }
 
@@ -319,18 +319,18 @@ void CDemoObject::func_ov028_020d4e9c() {
         v4 = mUnk_468;
         v3 = v4 + v1 * (mUnk_46c - v4) / v2;
     }
-    mUnk_148.mUnk_18 = v3;
-    mUnk_148.mUnk_1c = v3;
+    mDrawImp.mScaleX = v3;
+    mDrawImp.mScaleY = v3;
 }
 
 void CDemoObject::func_ov028_020d4efc(s32 a1, s32 a2) {
     if (a2 == 0) {
-        mUnk_13c = a1;
+        mAlpha = a1;
         return;
     }
     mUnk_470 = 0;
     mUnk_472 = a2;
-    mUnk_474 = mUnk_13c;
+    mUnk_474 = mAlpha;
     mUnk_476 = a1;
 }
 
@@ -353,7 +353,7 @@ void CDemoObject::func_ov028_020d4f28() {
         v4 = mUnk_474;
         v3 = v4 + v2 * (mUnk_476 - v4) / v1;
     }
-    mUnk_13c = v3;
+    mAlpha = v3;
 }
 
 void CDemoObject::func_ov028_020d4f94(s32 a1, s32 a2) {
@@ -365,9 +365,9 @@ void CDemoObject::func_ov028_020d4f94(s32 a1, s32 a2) {
         return;
     }
     mUnk_478 = a1;
-    mUnk_148.mUnk_22 = a1;
-    mUnk_148.mUnk_24 = FX_SinCosTable_[mUnk_148.mUnk_22 >> 4 << 1];
-    mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
+    mDrawImp.mAngle = a1;
+    mDrawImp.mSin = FX_SinCosTable_[mDrawImp.mAngle >> 4 << 1];
+    mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4 << 1) + 1];
 }
 
 void CDemoObject::func_ov028_020d5000() {
@@ -390,15 +390,15 @@ void CDemoObject::func_ov028_020d5000() {
         v3 = v4 < 0 ? -(-v4 / v2) : v4 / v2;
     }
     mUnk_478 = v3;
-    mUnk_148.mUnk_22 = v3;
-    mUnk_148.mUnk_24 = FX_SinCosTable_[mUnk_148.mUnk_22 >> 4 << 1];
-    mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
+    mDrawImp.mAngle = v3;
+    mDrawImp.mSin = FX_SinCosTable_[mDrawImp.mAngle >> 4 << 1];
+    mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4 << 1) + 1];
 }
 
 static inline void Unk_SetPos(CActor *o, s32 x, s32 y) {
-    o->mUnk_b0.mUnk_00 = 1;
-    o->mUnk_b0.mUnk_14.mUnk_00 = x;
-    o->mUnk_b0.mUnk_14.mUnk_04 = y;
+    o->mMover.mUnk_00 = 1;
+    o->mMover.mUnk_14.mUnk_00 = x;
+    o->mMover.mUnk_14.mUnk_04 = y;
 }
 static inline s32 Unk_Sin(u16 a) {
     return (FX_SinCosTable_)[(a >> 4) * 2];
@@ -431,12 +431,12 @@ void CDemoObject::func_ov028_020d5168(s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 idx = (u16) a2 >> 4;
     s32 i = idx * 2;
     s32 r = mUnk_220;
-    Unk020031ac *v3 = func_v11();
+    Unk020031ac *v3 = GetPosition();
     s32 sin = (FX_SinCosTable_)[i];
     s32 cos = (FX_SinCosTable_)[i + 1];
     Unk_Set1f0(this, v3->mUnk_00 - FX_Mul(cos, r), v3->mUnk_04 - FX_Mul(sin, r));
     mUnk_1d4 = 0xa;
-    Unk020031ac *p = func_v11();
+    Unk020031ac *p = GetPosition();
     Unk_SetPos(this, p->mUnk_00, p->mUnk_04);
 }
 
@@ -486,7 +486,7 @@ void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     v5 = mUnk_18->mUnk_3c;
     reg_G3_TEXIMAGE_PARAM = (u16) v5->mVramKey & -0xe0000001 | (v5->mFormat << 0x1a) | 0x40000000 |
                             (v5->mWidthCode << 0x14) | (v5->mHeightCode << 0x17) | 0x30000;
-    G3_PolygonAttr(0, 0, 3, mUnk_20, mUnk_0c->mUnk_13c, 0);
+    G3_PolygonAttr(0, 0, 3, mUnk_20, mUnk_0c->mAlpha, 0);
     G3_Color(0x7fff);
     v6 = mUnk_18->mUnk_3c;
     v7 = 8 << v6->mWidthCode;

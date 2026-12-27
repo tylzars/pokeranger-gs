@@ -9,15 +9,15 @@
 class CActor;
 
 struct Unkov023_020d41e0B;
-struct Unk02010668;
+struct ActorData;
 UnkStruct_020139a0;
 struct Unk020a1e78;
 struct Unk02057ec8D;
 struct Unk02057ec8E;
 
 struct Unkov023_020d5214 {
-    /* 00 */ struct Unk02010668 *mUnk_00;
-    /* 04 */ struct Unk02010668 *mUnk_04;
+    /* 00 */ struct ActorData *mUnk_00;
+    /* 04 */ struct ActorData *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;

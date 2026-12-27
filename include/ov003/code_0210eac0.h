@@ -17,7 +17,7 @@ class CActorDataManage;
 class IDrawableListener;
 struct Unkov003_02122cd8;
 struct Unk01ff8050B;
-struct Unk02010668;
+struct ActorData;
 class CActorDLCell;
 class CSkyEnvEffectManage;
 class CSkyEnvEffect;

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "main/code_02013730.h"
 
-struct Unk0200da64C;
+struct ActorAnim;
 
 struct Unk020126e4Z {
     /* 0 */ s32 mUnk_00;
@@ -14,7 +14,7 @@ struct Unk020126e4Z {
 
 struct UnkStruct_020126e4 {
     UnkStruct_020126e4();
-    void func_02011884(Unk0200da64C *a1);
+    void func_02011884(ActorAnim *a1);
     s32 func_02011948(s32 a1, s32 a2);
     void func_02012214(u32 a1);
     s32 func_02012314(u32 a1);

@@ -27,7 +27,7 @@
 #include "ov003/code_0210eac0_types.h"
 
 void CSkyEnvEffect::func_ov003_0210f230() {
-    mUnk_13c = 1;
+    mAlpha = 1;
 }
 
 void CSkyEnvEffect::func_v2(s32 a1) {
@@ -71,14 +71,14 @@ void CSkyEnvEffect::func_ov003_0210f248() {
     pos.mUnk_04 = mUnk_1d8 + v2->mUnk_30;
     func_ov003_0210f248_inline(this, pos);
     if (func_ov003_0210f248_flag(v1) && pos.mUnk_08 > 0x80000) {
-        func_v7();
+        Disable();
         return;
     }
     v14 = mUnk_1e0->func_ov003_02100968(&mUnk_1e4);
     if (v14 > 0x40000) {
         s32 v15;
 
-        mUnk_130 = (v14 >> 0xc) - 0x400;
+        mFixedSortKey = (v14 >> 0xc) - 0x400;
         v15 = v14 - 0x140000;
         if (v15 > 0) {
             s32 v17 = (v15 << 5) / 0xc0000;
@@ -88,9 +88,9 @@ void CSkyEnvEffect::func_ov003_0210f248() {
             } else if (v17 < 1) {
                 v17 = 1;
             }
-            mUnk_13c = 0x1f - v17;
+            mAlpha = 0x1f - v17;
         } else {
-            mUnk_13c = 0x1e;
+            mAlpha = 0x1e;
         }
         if (v1->mUnk_2250 != 0 && !func_ov003_0210f248_flag(v1)) {
             return;
@@ -102,11 +102,11 @@ void CSkyEnvEffect::func_ov003_0210f248() {
         mUnk_1f0 = mUnk_1f0 & ~0x80000000;
         return;
     }
-    func_v7();
+    Disable();
 }
 
 void CSkyEnvEffect::func_v3() {
-    Unk0200fe58C *v1;
+    ActorCellBank *v1;
     s32 v2;
     CActorDLCell **v3;
     CActorDLCell *v4;
@@ -119,32 +119,32 @@ void CSkyEnvEffect::func_v3() {
     if ((mUnk_1f0 & 0x80000000) != 0) {
         return;
     }
-    v1 = mUnk_1c->func_0200fe58(mUnk_10);
+    v1 = mData->GetCellBank(mAnim);
     if (!v1) {
         return;
     }
-    v2 = mUnk_20.mUnk_22;
-    v4 = v1->mUnk_08[v2];
-    v3 = v1->mUnk_0c;
+    v2 = mAnimPlayer.mUnk_22;
+    v4 = v1->mCells[v2];
+    v3 = v1->mPlainCells;
     v5 = v3 != 0 ? v3[v2] : 0;
     if (v4 == 0) {
         return;
     }
-    v6 = mUnk_13c;
+    v6 = mAlpha;
     if (v6 < 1) {
         return;
     }
-    mUnk_148.mUnk_20 = v6;
+    mDrawImp.mAlpha = v6;
     v7 = func_ov003_0210f5c8(&mUnk_1e4);
     if (v7 <= 0) {
         return;
     }
-    mUnk_148.mUnk_22 = -mUnk_1e0->mUnk_58.z;
-    mUnk_148.mUnk_24 = FX_SinCosTable_[mUnk_148.mUnk_22 >> 4 << 1];
-    mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4 << 1) + 1];
+    mDrawImp.mAngle = -mUnk_1e0->mUnk_58.z;
+    mDrawImp.mSin = FX_SinCosTable_[mDrawImp.mAngle >> 4 << 1];
+    mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4 << 1) + 1];
     mUnk_1e0->func_ov003_021007a8(&mUnk_1e4, &sp10, &spc);
-    mUnk_148.func_02011598(sp10, spc, CActor::func_v21(), v4, v5, 1);
-    mUnk_1f4.func_ov003_0210f5f0(sp10, spc, v7, CActor::func_v21(), v4, 0);
+    mDrawImp.UpdateDrawParams(sp10, spc, CActor::GetSortKey(), v4, v5, 1);
+    mUnk_1f4.func_ov003_0210f5f0(sp10, spc, v7, CActor::GetSortKey(), v4, 0);
     gRenderer.AddDrawable(&mUnk_1f4);
 }
 
@@ -169,7 +169,7 @@ s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, Unk020031ac *a2) {
     s32 v3;
 
     G3_RestoreMtx(0);
-    v1 = mUnk_18->mUnk_04;
+    v1 = mUnk_18->mOamCount;
     v2 = mUnk_14;
     G3_Translate(mUnk_10, v2, a1 + v1);
     v3 = mUnk_1c;
@@ -180,6 +180,6 @@ s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, Unk020031ac *a2) {
 void CSkyEnvEffect::CDrawPers::func_v3(IDrawableListener *a1) {
     CActor::CDrawImp *v1;
 
-    v1 = &mUnk_0c->mUnk_148;
+    v1 = &mUnk_0c->mDrawImp;
     v1->func_v3(a1);
 }

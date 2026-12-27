@@ -46,9 +46,9 @@ CWaterGauge::~CWaterGauge() {
 void func_ov023_020d75f0(void) {}
 
 static inline void func_ov023_020d75f4_inline(CWaterGauge *a0) {
-    a0->mUnk_20 = a0->mUnk_14 + a0->mUnk_10->func_v11()->mUnk_00;
-    a0->mUnk_24 = a0->mUnk_18 + a0->mUnk_10->func_v11()->mUnk_04;
-    a0->mUnk_28 = a0->mUnk_1c + (a0->mUnk_10->mUnk_f0.mUnk_04 + a0->mUnk_10->mUnk_f0.mUnk_08);
+    a0->mUnk_20 = a0->mUnk_14 + a0->mUnk_10->GetPosition()->mUnk_00;
+    a0->mUnk_24 = a0->mUnk_18 + a0->mUnk_10->GetPosition()->mUnk_04;
+    a0->mUnk_28 = a0->mUnk_1c + (a0->mUnk_10->mHeightMotion.mUnk_04 + a0->mUnk_10->mHeightMotion.mUnk_08);
 }
 
 void CWaterGauge::func_ov023_020d75f4(s32 a1) {

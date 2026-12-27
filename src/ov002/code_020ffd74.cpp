@@ -56,7 +56,7 @@ void CFieldWildPokemonManage::func_v3() {
     v1 = 0;
     for (; v1 < mUnk_04; v1++) {
         v2 = (CFieldWildPokemon *) mUnk_08[v1];
-        if (v2 && v2->mUnk_04_0 != 0) {
+        if (v2 && v2->mEnabled != 0) {
             v2->mUnk_c08.func_v12();
         }
     }

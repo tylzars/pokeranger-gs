@@ -106,11 +106,11 @@ struct Unkov003_020f4274 *func_ov003_020f4274(s32 a0) {
 }
 
 void UnkStruct_ov003_020ee51c::func_ov003_020f4288() {
-    struct Unk02010668 *v3 = data_ov003_0211e4dc.func_0200e61c(0x18f9, 0x3ff, 0x65);
+    struct ActorData *v3 = data_ov003_0211e4dc.FindData(0x18f9, 0x3ff, 0x65);
     for (s32 v2 = 0; v2 < 4; v2++) {
-        mUnk_10[v2].func_02010668(v3, 0);
-        mUnk_10[v2].func_v7();
-        mUnk_10[v2].mUnk_128 = 1;
+        mUnk_10[v2].SetData(v3, 0);
+        mUnk_10[v2].Disable();
+        mUnk_10[v2].mUsesFixedSortKey = 1;
     }
 }
 
@@ -138,10 +138,10 @@ void UnkStruct_ov003_020ee51c::func_ov003_020f4354() {
     }
     for (s32 v3 = 0; v3 < 4; v3++) {
         CActor *p = &mUnk_10[v3];
-        if (p->mUnk_04_0) {
-            p->func_v9(mUnk_04 + 0x9000 + (v2 << 0xc) - v3 * 0x8000, mUnk_08 - 0x2000);
-            mUnk_10[v3].mUnk_13c = v4;
-            mUnk_10[v3].mUnk_148.mUnk_8a = 0x25;
+        if (p->mEnabled) {
+            p->SetPositionXY(mUnk_04 + 0x9000 + (v2 << 0xc) - v3 * 0x8000, mUnk_08 - 0x2000);
+            mUnk_10[v3].mAlpha = v4;
+            mUnk_10[v3].mDrawImp.mPolygonId = 0x25;
             p->func_v3();
         }
     }
@@ -150,7 +150,7 @@ void UnkStruct_ov003_020ee51c::func_ov003_020f4354() {
 void UnkStruct_ov003_020ee51c::func_ov003_020f4404(s32 a1) {
 
     for (s32 v1 = 0; v1 < 4; v1++) {
-        mUnk_10[v1].mUnk_130 = a1;
+        mUnk_10[v1].mFixedSortKey = a1;
     }
 }
 
@@ -176,14 +176,14 @@ void UnkStruct_ov003_020ee51c::func_ov003_020f4420(s32 a1, s32 a2) {
     for (; v3 < 4; v3++) {
         if (!(v3 != 0 && v1 == 0)) {
             v5 = v2;
-            v5->func_v6();
+            v5->Enable();
             v6 = v2;
             v6->func_v5(1 << (u16) (v1 % 0xa), 1);
-            v2->mUnk_f0.func_02013d90(0xf000, 0xf, 0);
+            v2->mHeightMotion.func_02013d90(0xf000, 0xf, 0);
             v1 = (u16) (v1 / 0xa);
         } else {
             v4 = v2;
-            v4->func_v7();
+            v4->Disable();
         }
         v2++;
     }
@@ -221,21 +221,21 @@ void UnkStruct_020edb9cB::func_ov003_020f457c() {
 
     v1 = &data_ov003_0211e4dc;
     if (mUnk_00 < 3) {
-        mUnk_44.func_02010668(v1->func_0200e61c(0x18f3, 7, 0x45), 0);
+        mUnk_44.SetData(v1->FindData(0x18f3, 7, 0x45), 0);
         v2 = &mUnk_44;
-        v2->func_v6();
+        v2->Enable();
         v3 = &mUnk_44;
         v3->func_v5(1 << mUnk_00, 1);
     } else {
-        mUnk_44.func_02010668(v1->func_0200e61c(0x100016d, 3, 0x45), 0);
+        mUnk_44.SetData(v1->FindData(0x100016d, 3, 0x45), 0);
         v4 = &mUnk_44;
-        v4->func_v6();
+        v4->Enable();
         v5 = &mUnk_44;
         v5->func_v5(1 << mUnk_00 - 3, 1);
     }
-    mUnk_44.mUnk_128 = 1;
-    mUnk_44.mUnk_130 = 0x849;
-    v1->func_0200e61c(0x18f9, 0x3ff, 0x65);
+    mUnk_44.mUsesFixedSortKey = 1;
+    mUnk_44.mFixedSortKey = 0x849;
+    v1->FindData(0x18f9, 0x3ff, 0x65);
     UnkStruct_ov003_020ee51c *v6 = mUnk_794;
     v7 = 0;
     do {
@@ -262,7 +262,7 @@ void UnkStruct_020edb9cB::func_ov003_020f4698(s32 a1) {
 
 void UnkStruct_020edb9cB::func_ov003_020f46e0() {
     if (mUnk_04 != 0) {
-        mUnk_44.func_v9(mUnk_18, mUnk_1c);
+        mUnk_44.SetPositionXY(mUnk_18, mUnk_1c);
         mUnk_44.func_v3();
         func_ov003_020f4768();
     }

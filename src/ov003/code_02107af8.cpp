@@ -65,8 +65,8 @@ CSkyCaptureAfterState::CSkyCaptureAfterState() {
 
 CSkyCaptureAfterState data_ov003_02125858;
 
-static inline Unk0200da64C *CSkyCaptureAfterState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
-    Unk0200da64C *v1 = a0->mUnk_14[a1].mUnk_08;
+static inline ActorAnim *CSkyCaptureAfterState_func_v0_entry(Unkov003_02126550 *a0, s32 a1, s32 a2) {
+    ActorAnim *v1 = a0->mUnk_14[a1].mUnk_08;
     return &v1[a2];
 }
 
@@ -80,7 +80,7 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     UnkStruct_02113da0 *sub = &param_1->mUnk_e60;
     param_1->mUnk_18.mUnk_20c = 0;
     CActor *actor = &sub->mUnk_1d4;
-    sub->mUnk_1d4.func_v9(actor->func_v11()->mUnk_00, -0x12000);
+    sub->mUnk_1d4.SetPositionXY(actor->GetPosition()->mUnk_00, -0x12000);
     sub->mUnk_424 = -1;
     param_1->mUnk_e48 |= 0x400;
     param_1->mUnk_e48 &= ~0x2000;
@@ -91,7 +91,7 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
                 Unk0205f25c *pokemon =
-                    data_020bd37c.func_0205f25c(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mUnk_04);
+                    data_020bd37c.func_0205f25c(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mDirectionKind);
                 player->func_0205da58(pokemon->mUnk_2e, 1);
                 if (save->mUnk_28.mUnk_09 == 6 && player->func_0205dac4(pokemon->mUnk_2e) != 6) {
                     player->func_0205d4d0(1);
@@ -104,7 +104,7 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
         player->func_0205db34(save->mUnk_28.mUnk_0a);
         if (param_1->mUnk_2250 == 0) {
             CSkyEnemyObject *partner = param_1->mUnk_18.mUnk_2bc;
-            partner->func_v7();
+            partner->Disable();
             player->func_0205db50(partner->mUnk_9c4 & 0xff);
         }
     } else {
@@ -112,8 +112,9 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
                 player->func_0205daf4(
-                    data_020bd37c.func_0205f25c(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mUnk_04)->mUnk_2e, 2,
-                    0);
+                    data_020bd37c.func_0205f25c(CSkyCaptureAfterState_func_v0_entry(table, i, j)->mDirectionKind)
+                        ->mUnk_2e,
+                    2, 0);
             }
         }
     }

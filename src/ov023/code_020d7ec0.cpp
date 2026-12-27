@@ -119,14 +119,14 @@ CWaterObjTitle::CWaterObjTitle() {}
 CWaterObjTitle::~CWaterObjTitle() {}
 
 void CWaterObjTitle::func_v2(s32 a1) {
-    if (mUnk_04_0 == 0) {
+    if (mEnabled == 0) {
         return;
     }
     CActor::func_v2(1);
 }
 
 void CWaterObjTitle::func_v3() {
-    if (mUnk_04_0 == 0) {
+    if (mEnabled == 0) {
         return;
     }
     CActor::func_v3();
@@ -134,14 +134,14 @@ void CWaterObjTitle::func_v3() {
 
 void CWaterObjTitle::func_ov023_020d82f8(s32 a1, s32 a2, s32 a3) {
     mUnk_1d4 = a1;
-    func_v7();
-    func_02010668(data_ov023_020d9470.mUnk_1814.func_0200e724(mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+    Disable();
+    SetData(data_ov023_020d9470.mUnk_1814.FindOrLoadData(mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0), 0);
     func_v5(1, 0);
-    mUnk_128 = 1;
-    mUnk_130 = 0x10001;
-    mUnk_148.mUnk_8a = 3;
-    func_v9(a2, a3);
-    func_v6();
+    mUsesFixedSortKey = 1;
+    mFixedSortKey = 0x10001;
+    mDrawImp.mPolygonId = 3;
+    SetPositionXY(a2, a3);
+    Enable();
 }
 
 Unkov023_020d83c0::Unkov023_020d83c0() {}
@@ -149,7 +149,7 @@ Unkov023_020d83c0::Unkov023_020d83c0() {}
 Unkov023_020d83c0::~Unkov023_020d83c0() {}
 
 static inline u16 *func_ov023_020d83c8_inline(CNSCRFile *a0) {
-    return a0->func_0200d52c();
+    return a0->GetRawData();
 }
 
 void func_ov023_020d83c8(s32 *a0) {
@@ -182,7 +182,7 @@ void func_ov023_020d83c8(s32 *a0) {
         v8++;
         *(u16 *) ((u8 *) v7 + v9) |= 0x8000;
     } while (v8 < 0x300);
-    DC_FlushRange(v7, b0.mScreenFile.func_0200d540());
+    DC_FlushRange(v7, b0.mScreenFile.GetDataSize());
     b0.UploadChars(0, 0, 0);
     b0.UploadScreenMap(0, 0, 0);
     b0.UploadPalette(0, 0x100, 0);

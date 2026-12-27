@@ -5,48 +5,48 @@
 
 struct AcfHeader;
 struct Unk0200bb78;
-struct Unk0200da64C;
-struct Unk0200fe58C;
+struct ActorAnim;
+struct ActorCellBank;
 class CTextureBase;
 
-struct Unk0200f448 {
-    /* 0 */ CTextureBase *mUnk_00;
-    /* 4 */ void *mUnk_04;
+struct ActorChars {
+    /* 0 */ CTextureBase *mTexture;
+    /* 4 */ void *mData;
 };
 
-struct Unk0200f478 {
-    void func_020102e8();
-    /* 0 */ struct TexturePalette *mUnk_00;
-    /* 4 */ void *mUnk_04;
+struct ActorPalette {
+    void Release();
+    /* 0 */ struct TexturePalette *mPalette;
+    /* 4 */ void *mData;
 };
 
-struct Unk02010668 {
-    s32 func_0200ed34();
-    struct Unk0200da64C *func_0200fe6c(s32 a1);
-    struct Unk02010668 *func_0200eda4();
-    void func_0200edb8(s32 *a1, struct Unk0200bb78 **a2);
-    void func_0201006c();
-    s32 func_0200ee10(struct AcfHeader **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
-    struct Unk0200fe58C *func_0200fe58(struct Unk0200da64C *a1);
+struct ActorData {
+    BOOL IsMemoryOwned();
+    struct ActorAnim *FindAnim(s32 a1);
+    struct ActorData *Release();
+    void Uncompress(s32 *a1, struct Unk0200bb78 **a2);
+    void Delete();
+    s32 LoadData(struct AcfHeader **a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
+    struct ActorCellBank *GetCellBank(struct ActorAnim *a1);
     CTextureBase *func_ov003_0210a200_inline(u32 a1) {
-        if (mUnk_20 != 0 && a1 < mUnk_0c) {
-            return mUnk_20[a1].mUnk_00;
+        if (mChars != 0 && a1 < mCharsCount) {
+            return mChars[a1].mTexture;
         }
         return 0;
     }
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ struct Unk0200f478 mUnk_18;
-    /* 20 */ struct Unk0200f448 *mUnk_20;
-    /* 24 */ struct Unk0200fe58C *mUnk_24;
-    /* 28 */ struct Unk0200da64C *mUnk_28;
-    /* 2c */ u32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
+    /* 00 */ s32 mFileId;
+    /* 04 */ s32 mKindMask;
+    /* 08 */ s32 mLoadFlags;
+    /* 0c */ u32 mCharsCount;
+    /* 10 */ u32 mCellBankCount;
+    /* 14 */ u32 mAnimCount;
+    /* 18 */ struct ActorPalette mPalette;
+    /* 20 */ struct ActorChars *mChars;
+    /* 24 */ struct ActorCellBank *mCellBanks;
+    /* 28 */ struct ActorAnim *mAnims;
+    /* 2c */ u32 mVramBlockSize;
+    /* 30 */ s32 mOwnsMemory;
+    /* 34 */ s32 mArrayBuffer;
+    /* 38 */ s32 mCellBuffer;
 };

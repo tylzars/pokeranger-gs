@@ -28,7 +28,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_v2(s32 a1) {
 s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v30(s32 a1) {
     CFieldTargetObject *obj = this;
     if (obj->CFieldTargetObject::func_v30(a1) != 0) {
-        if (obj->mUnk_04_0 != 0) {
+        if (obj->mEnabled != 0) {
             obj->mUnk_838.mUnk_18 = obj->mUnk_838.mUnk_18 & ~2;
         }
         obj->mUnk_874_1 = 0;
@@ -149,22 +149,22 @@ void CFieldTargetObjectDoorCoupledWithSwitch::func_v48(s32 a1, s32 a2, s32 a3, u
     CActor *v2;
 
     obj->CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
-    if (obj->mUnk_04_0 != 0) {
+    if (obj->mEnabled != 0) {
         obj->mUnk_838.mUnk_18 = obj->mUnk_838.mUnk_18 | 2;
     }
     obj->mUnk_874_1 = 1;
-    if (obj->mUnk_04_0 != 0) {
+    if (obj->mEnabled != 0) {
         obj->mUnk_818.mUnk_18 = obj->mUnk_818.mUnk_18 & ~2;
     }
     obj->mUnk_874_0 = 0;
     if (a1 != 0x21) {
-        obj->mUnk_12c = -0x200;
+        obj->mSortOffsetY = -0x200;
         v1 = &obj->mUnk_5e0;
-        v1->func_v7();
+        v1->Disable();
         return;
     }
     v2 = &obj->mUnk_5e0;
-    v2->func_v7();
+    v2->Disable();
 }
 
 s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v53(s32 a1, s32 a2) {
@@ -176,26 +176,26 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::func_v53(s32 a1, s32 a2) {
     if (CFieldTargetObject::func_v53(a1, a2) != 0) {
         v1 = mUnk_858;
         if (v1 == 2 || v1 == 4) {
-            if (mUnk_04_0 != 0) {
+            if (mEnabled != 0) {
                 mUnk_838.mUnk_18 = mUnk_838.mUnk_18 & ~2;
             }
             mUnk_874_1 = 0;
             if (mUnk_876 == 0x21) {
-                mUnk_12c = -0x200;
+                mSortOffsetY = -0x200;
                 v3 = &mUnk_5e0;
-                v3->func_v7();
+                v3->Disable();
             }
         } else {
-            if (mUnk_04_0 != 0) {
+            if (mEnabled != 0) {
                 mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
             }
             mUnk_874_1 = 1;
             if (mUnk_876 == 0x21) {
-                mUnk_12c = 0;
+                mSortOffsetY = 0;
                 v4 = &mUnk_5e0;
-                v4->func_v6();
+                v4->Enable();
                 v5 = &mUnk_5e0;
-                v5->func_v7();
+                v5->Disable();
             }
         }
         return 1;

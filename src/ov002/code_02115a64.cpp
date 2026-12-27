@@ -102,7 +102,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
         }
         a1->mUnk_57c8 = 0;
     }
-    if (!func_ov002_02115b1c_inline((Vec3 *) v2->func_v11())) {
+    if (!func_ov002_02115b1c_inline((Vec3 *) v2->GetPosition())) {
         return 0;
     }
     func_ov002_02116240(0x2d);
@@ -301,8 +301,8 @@ s32 CCommuWaitingRoomState::func_ov002_0211635c(CCommuContext *a1) {
     if (v1 != 0) {
         do {
             v3 = sp4.func_02012f54();
-            if (v3->mUnk_04_0 != 0) {
-                v4 = v3->func_v11();
+            if (v3->mEnabled != 0) {
+                v4 = v3->GetPosition();
                 if (func_ov002_02116294(*v4, 0x18000, 0x10000) != 0) {
                     return 1;
                 }

@@ -128,9 +128,9 @@ UnkS32x3 data_ov003_0211a914[23] = {
 void CCaptureContext::Init(struct Unk01ff8050B **a1) {
     mUnk_50 = a1;
     func_v10();
-    data_ov003_0211e4dc.func_0200e4f0(0x80);
-    data_ov003_0211e4a4.func_0200e4f0(0x40);
-    data_ov003_0211e46c.func_0200e4f0(8);
+    data_ov003_0211e4dc.Init(0x80);
+    data_ov003_0211e4a4.Init(0x40);
+    data_ov003_0211e46c.Init(8);
     func_ov003_020d1d38();
     func_v11();
     gBinaryFileLoadManage->SetAsync(1, "CaptureContext.cpp", 0xbb, __FUNCTION__);
@@ -342,13 +342,13 @@ void CCaptureContext::func_ov003_020d2320() {
     {
         CActorDataManage *v2 = &data_ov003_0211e4dc;
 
-        func_0200e9cc(v2, 0x2342, -1, 5, 0, 0, 0, 0, 0, 0);
-        func_0200e9cc(v2, 0x2343, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(v2, 0x2342, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(v2, 0x2343, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     func_ov003_020d3ff8(data_ov003_0211a914, 0x17);
     if (func_ov003_020d40cc() != 0) {
         func_ov003_020d3ff8(data_ov003_0211a89c, 4);
-        func_0200e9cc(&data_ov003_0211e46c, 0x2538, 1, 0x45, 0, 0, 0, 0, 0, 0);
+        RequestActorData(&data_ov003_0211e46c, 0x2538, 1, 0x45, 0, 0, 0, 0, 0, 0);
         (&mUnk_cc)->func_020419e8(0x1aac, 0x1aad);
         return;
     }
@@ -460,9 +460,9 @@ void CCaptureContext::Term() {
         data_ov003_02122160 = 0;
     }
     data_ov003_0211e228->func_ov003_020f82d4();
-    data_ov003_0211e46c.func_0200e588();
-    data_ov003_0211e4a4.func_0200e588();
-    data_ov003_0211e4dc.func_0200e588();
+    data_ov003_0211e46c.Release();
+    data_ov003_0211e4a4.Release();
+    data_ov003_0211e4dc.Release();
     gBinaryFileLoadManage->SetAsync(0, "CaptureContext.cpp", 0x2f3, __FUNCTION__);
     mUnk_1c = 0;
     data_020bd31c->func_02058584();
@@ -819,9 +819,9 @@ void CCaptureContext::func_v7() {
     if (func_ov003_020d40cc()) {
         mUnk_08->func_v8();
         data_020b4da4.func_0201d6b4();
-        data_ov003_0211e4a4.func_0200eb58();
+        data_ov003_0211e4a4.UpdateRequests();
     }
-    data_ov003_0211e4dc.func_0200eb58();
+    data_ov003_0211e4dc.UpdateRequests();
     v2 = 0;
     v3 = data_ov003_0211e230;
     while (TRUE) {
@@ -1324,7 +1324,7 @@ void CCaptureContext::func_ov003_020d3ff8(struct UnkS32x3 *a1, s32 a2) {
     }
     do {
         gHeaps.GetFreeSize(2);
-        func_0200e9cc(ge4dc, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, 0, 0, 0, 0, 0, 0);
+        RequestActorData(ge4dc, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, 0, 0, 0, 0, 0, 0);
         gHeaps.GetFreeSize(2);
         v1++;
         v2++;

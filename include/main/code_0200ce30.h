@@ -89,9 +89,9 @@ public:
 extern "C" char SDK_OVERLAY_OV000_ID[];
 
 extern struct CameraHolder gDefaultCamera;
-extern void *data_020ab4b8;
-extern OSThread data_020ab4c8;
-extern CGameSystem data_020ab588;
+extern void *gVramThreadStack;
+extern OSThread gVramThread;
+extern CGameSystem gGameSystem;
 class UnkStruct_02021694;
 extern UnkStruct_02021694 data_020b6160;
 void NopReleaseRenderer(void *renderer);

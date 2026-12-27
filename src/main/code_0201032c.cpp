@@ -38,27 +38,27 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "code_02079d64.h"
 
-CActorDLCell::CActorDLCell(void *a1, s32 a2, u16 a3) {
-    mUnk_10.mBuffer = (u32 *) a1;
-    mUnk_10.mBufferSize = a2;
-    mUnk_10.mListSize = 0;
-    mUnk_34 = 0;
-    mUnk_04 = a3;
+CActorDLCell::CActorDLCell(void *list, s32 listSize, u16 oamCount) {
+    mCommandList.mBuffer = (u32 *) list;
+    mCommandList.mBufferSize = listSize;
+    mCommandList.mListSize = 0;
+    mOmitsPalette = FALSE;
+    mOamCount = oamCount;
 }
 
 CActorDLCell::~CActorDLCell() {}
 
-void CActorDLCell::func_v2(IDrawableListener *a1, s32 a2) {
-    s32 v1;
+void CActorDLCell::Draw(IDrawableListener *listener, s32 ownAttr) {
+    s32 startWord;
 
-    v1 = a2 != 0 ? mUnk_30 : 0;
-    if (a1 != 0) {
-        SendDisplayList(&mUnk_10, (s32) a1, v1, 1);
+    startWord = ownAttr != 0 ? mOamStartWord : 0;
+    if (listener != NULL) {
+        SendDisplayList(&mCommandList, (s32) listener, startWord, 1);
         return;
     }
-    mUnk_10.Send(v1);
+    mCommandList.Send(startWord);
 }
 
-void CActorDLCell::func_v3(CTextureVramBlock *a1) {
-    mUnk_10.func_02013568((struct Unk02013568Y *) a1, this, mUnk_34);
+void CActorDLCell::SetTextureAddress(CTextureVramBlock *texture) {
+    mCommandList.func_02013568((struct Unk02013568Y *) texture, this, mOmitsPalette);
 }

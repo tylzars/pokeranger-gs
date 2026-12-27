@@ -250,7 +250,7 @@ void CEnvEfParamPrim::func_v8(u32 a1) {
         }
         if (mUnk_f4 == 1) {
             if (mUnk_124) {
-                Unk020031ac *e = mUnk_124->func_v11();
+                Unk020031ac *e = mUnk_124->GetPosition();
                 Unk020031ac j __attribute__((aligned(4)));
                 Unk020031ac *k = &j;
                 s32 l = e->mUnk_00;

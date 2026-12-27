@@ -26,10 +26,10 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
-    virtual void func_v7() {
+    virtual void Disable() {
         CActorEffect *v2;
 
-        mUnk_04_0 = 0;
+        mEnabled = 0;
         for (s32 v1 = 0; v1 < 4; v1++) {
             v2 = mUnk_5b0[v1];
             if (v2) {
@@ -37,19 +37,19 @@ public:
             }
         }
     }
-    virtual void func_v8(s32 a1, s32 a2, s32 a3);
-    virtual void func_v9(s32 a1, s32 a2);
-    virtual void func_v10(struct Unk020031ac *a1);
-    virtual s32 func_v18() {
+    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
+    virtual void SetPositionXY(s32 a1, s32 a2);
+    virtual void SetPosition(struct Unk020031ac *a1);
+    virtual s32 GetColor() {
         return mUnk_7da;
     }
-    virtual void func_v15(s32 a1) {
-        mUnk_148.func_02011568(a1);
-        func_v17(a1);
+    virtual void SetSolidColor(s32 a1) {
+        mDrawImp.SetSolidColor(a1);
+        SetColor(a1);
     }
-    virtual void func_v16();
-    virtual void func_v17(s32 a1);
-    virtual void func_v20(struct Unk02010a20T *a1);
+    virtual void ClearSolidColor();
+    virtual void SetColor(s32 a1);
+    virtual void RestoreState(struct Unk02010a20T *a1);
     virtual s32 func_v22(struct Unk020031ac a1);
     virtual void func_v23() {}
     virtual s32 func_v24();
@@ -73,7 +73,7 @@ public:
         mUnk_7c8 = a1;
     }
     s32 func_ov002_020f7514_inline() {
-        return mUnk_20.mUnk_2c;
+        return mAnimPlayer.mUnk_2c;
     }
     void func_ov002_020f7fdc();
     void func_ov002_020f6cf8();

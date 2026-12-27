@@ -219,9 +219,9 @@ void CommandListBuffer::func_02013568(Unk02013568Y *a1, CCellData *a2, s32 a3) {
 
     v1 = mBuffer + 4;
     v2 = 0;
-    v3 = a2->mUnk_08;
+    v3 = a2->mCharTransfers;
     v4 = a1->mUnk_0c << 0x10;
-    v5 = a2->mUnk_04;
+    v5 = a2->mOamCount;
     if (a3 != 0) {
         for (u32 v6 = 0; v6 < v5; v6++, v3++) {
             *v1 = (*v1 & ~0xffff) | (v2 + (v4 >> 0xd)) >> 3;
@@ -243,22 +243,22 @@ CCellData *CCellData::func_0201366c(u16 *a1) {
     u16 *v2;
     u32 v1;
 
-    mUnk_08 = a1;
+    mCharTransfers = a1;
     v1 = 0;
-    mUnk_0c = v1;
-    v2 = mUnk_08;
+    mCharSize = v1;
+    v2 = mCharTransfers;
     if (!v2) {
         return this;
     }
-    if (v1 >= mUnk_04) {
+    if (v1 >= mOamCount) {
         return this;
     }
     do {
         v3 = *v2;
         v2++;
         v1++;
-        mUnk_0c = mUnk_0c + (1 << (v3 >> 0xc) + 5);
-    } while (v1 < mUnk_04);
+        mCharSize = mCharSize + (1 << (v3 >> 0xc) + 5);
+    } while (v1 < mOamCount);
     return this;
 }
 

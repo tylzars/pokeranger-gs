@@ -39,8 +39,8 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
 
     a1->mUnk_1874 = 0;
     GXS_SetVisiblePlane(1);
-    mUnk_08.func_02010668(a1->mUnk_1814.func_0200e724(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), 0);
-    mUnk_08.func_v6();
+    mUnk_08.SetData(a1->mUnk_1814.FindOrLoadData(0x2511, 0xffff, 5, 0, 0, 0, 0, 0, 0), 0);
+    mUnk_08.Enable();
     a1->mUnk_994.func_ov023_020d5f00();
     a1->func_ov023_020d0f40(0x100010f);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
@@ -60,7 +60,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
         func_ov023_020d2f58(1, 0x60, 5);
         func_ov023_020d2f58(1, 0x50, 6);
         mUnk_08.func_v5(2, 0);
-        mUnk_08.func_v9(0x50000, 0x80000);
+        mUnk_08.SetPositionXY(0x50000, 0x80000);
         GX_SetVisiblePlane(3);
         mUnk_278 = 5;
     } else {
@@ -71,7 +71,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
         func_ov023_020d2f58(1, 0x20, 3);
         func_ov023_020d2f58(1, 0x10, 4);
         mUnk_08.func_v5(1, 0);
-        mUnk_08.func_v9(0x60000, 0x70000);
+        mUnk_08.SetPositionXY(0x60000, 0x70000);
         GX_SetVisiblePlane(5);
         mUnk_278 = 3;
     }
@@ -105,7 +105,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
             mUnk_274 = v3;
             if (v3 > 0x78) {
                 v4 = &mUnk_08;
-                v4->func_v7();
+                v4->Disable();
                 GX_SetVisiblePlane(mUnk_278);
                 mUnk_04 = 3;
             }
@@ -161,7 +161,7 @@ void CWaterInfoState::func_v4(CWaterContext *a1) {
 void CWaterInfoState::func_v3() {
     CActor *v1;
 
-    if (mUnk_08.mUnk_04_0 == 0) {
+    if (mUnk_08.mEnabled == 0) {
         return;
     }
     v1 = &mUnk_08;

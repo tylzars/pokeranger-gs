@@ -94,7 +94,7 @@ public:
     /* 038 */ s32 mUnk_38;
     /* 03c */ s32 mUnk_3c;
     /* 040 */ CSignMemoObject mUnk_40;
-    /* c80 */ struct Unk02010668 *mUnk_c80;
+    /* c80 */ struct ActorData *mUnk_c80;
     /* c84 */ s32 mUnk_c84;
     /* c88 */ u8 mUnk_c88;
     /* c89 */ u8 pad_c89[0x3];

@@ -35,7 +35,7 @@ void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, CPokemonSkill *a1);
 
 struct Unk01ff8050B;
 struct CG2DCell;
-struct Unk02010668;
+struct ActorData;
 struct Unk020a1e78;
 struct Unk020bd31c;
 class CPokemonSkill;

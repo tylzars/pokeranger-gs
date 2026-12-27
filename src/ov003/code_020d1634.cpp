@@ -117,7 +117,7 @@ struct Unk020031ac *func_ov003_020d17c8(s32 a0) {
     if (!v1) {
         return 0;
     }
-    return v1->func_v11();
+    return v1->GetPosition();
 }
 
 s32 func_ov003_020d17f8(s32 a0) {

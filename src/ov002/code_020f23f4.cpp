@@ -97,10 +97,10 @@ s32 CFieldTargetObjectSplinterFloor::func_ov002_020f2584(CFieldContext *a1) {
     if (v1->mUnk_7f4 == 3) {
         return 0;
     }
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     if (func_ov002_020f2584_inline(this, v2)) {
-        Unk020031ac d = *v1->func_v11();
-        v14 = func_v11();
+        Unk020031ac d = *v1->GetPosition();
+        v14 = GetPosition();
         d.mUnk_00 -= v14->mUnk_00;
         d.mUnk_04 -= v14->mUnk_04;
         if (d.mUnk_00 == 0 && d.mUnk_04 == 0) {

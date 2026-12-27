@@ -39,7 +39,7 @@ struct UnkStruct_020dce30 {
     }
     void func_ov003_020e6f9c(s32 a1);
     void func_ov003_020e6fa8(s32 a1, s32 a2);
-    void func_ov003_020e6f5c(struct Unk02010668 *a1);
+    void func_ov003_020e6f5c(struct ActorData *a1);
     void func_ov003_020e6fb0(s32 a1);
     void func_ov003_020e6fc4(s32 a1);
 

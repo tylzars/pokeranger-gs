@@ -55,7 +55,7 @@ void CSignMemoScene::func_v15() {
     data_020b617c.func_02021d6c(0x1fc);
     data_020b617c.func_02021d6c(0x1fb);
     mUnk_14->func_ov030_020d05e0();
-    mUnk_14->mUnk_64 = mUnk_04;
+    mUnk_14->mUnk_64 = mPrevSceneId;
     mUnk_14->mUnk_58 |= 8;
     mUnk_10->func_v0(mUnk_14);
     mUnk_14->mUnk_54 = 0;

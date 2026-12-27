@@ -43,15 +43,15 @@ s32 UnkStruct_020f6224::func_ov002_020f6258(CActorDataManage *a1, s32 a2, s32 a3
 s32 UnkStruct_020f6224::func_ov002_020f62f8() {
     s32 v1;
     s32 v2;
-    struct Unk02010668 *v3;
+    struct ActorData *v3;
 
     v1 = mUnk_00;
     switch (v1) {
         case 1:
             v2 = mUnk_0c.mUnk_14 == 5;
             if (v2 != 0) {
-                mUnk_24 = mUnk_40->func_0200e688(&mUnk_0c, mUnk_04, mUnk_08 | 0x10, mUnk_28, mUnk_2c, mUnk_30, mUnk_34,
-                                                 mUnk_38, mUnk_3c);
+                mUnk_24 = mUnk_40->CreateData(&mUnk_0c, mUnk_04, mUnk_08 | 0x10, mUnk_28, mUnk_2c, mUnk_30, mUnk_34,
+                                              mUnk_38, mUnk_3c);
                 mUnk_0c.Unload();
                 mUnk_00 = 2;
             }
@@ -59,7 +59,7 @@ s32 UnkStruct_020f6224::func_ov002_020f62f8() {
         case 2:
             v3 = mUnk_24;
             if (v3 != 0) {
-                func_0200f35c(v3);
+                FreeActorSourceData(v3);
             }
             mUnk_00 = 0;
             return 1;
@@ -71,7 +71,7 @@ s32 UnkStruct_020f6224::func_ov002_020f62f8() {
 
 CFieldActor::CFieldActor() {
     mUnk_7dc = 0;
-    mUnk_04_1 = 1;
+    mUsesAngleSnap = 1;
     mUnk_7da = 0x7fff;
     mUnk_1d8.func_0204f230(&data_ov002_021260f0, this, 0, 0, 0x20000);
     mUnk_7b6 = 0;
@@ -83,13 +83,13 @@ CFieldActor::CFieldActor() {
     mUnk_7cc.mUnk_00 = 0;
     mUnk_7cc.mUnk_04 = 0;
     if (data_ov002_021260f0.mUnk_38 != 0) {
-        mUnk_5e0.func_02010668(data_ov002_021260f0.mUnk_38, 0);
-        mUnk_5e0.func_v6();
+        mUnk_5e0.SetData(data_ov002_021260f0.mUnk_38, 0);
+        mUnk_5e0.Enable();
         mUnk_5e0.func_v5(1, 0);
-        mUnk_5e0.mUnk_12c = -0x100;
+        mUnk_5e0.mSortOffsetY = -0x100;
         mUnk_5e0.func_ov002_020f63c8_inline(mUnk_7c4, mUnk_7c8);
-        mUnk_5e0.mUnk_13c = 0x10;
-        mUnk_5e0.mUnk_148.mUnk_8a = 1;
+        mUnk_5e0.mAlpha = 0x10;
+        mUnk_5e0.mDrawImp.mPolygonId = 1;
     }
     mUnk_7dc |= 8;
     for (s32 i = 0; i < 4; i++) {
@@ -107,10 +107,10 @@ CFieldActor::CFieldActor() {
 }
 
 void CFieldActor::func_v4() {
-    Unk02010668 *v1;
+    ActorData *v1;
 
     CActor::func_v4();
-    mUnk_04_1 = 1;
+    mUsesAngleSnap = 1;
     mUnk_7dc = 0;
     mUnk_7da = 0x7fff;
     mUnk_7b6 = 0;
@@ -123,13 +123,13 @@ void CFieldActor::func_v4() {
     mUnk_7cc.mUnk_04 = 0;
     v1 = data_ov002_021260f0.mUnk_38;
     if (v1 != 0) {
-        mUnk_5e0.func_02010668(v1, 0);
-        mUnk_5e0.func_v6();
+        mUnk_5e0.SetData(v1, 0);
+        mUnk_5e0.Enable();
         mUnk_5e0.func_v5(1, 0);
-        mUnk_5e0.mUnk_12c = -0x100;
+        mUnk_5e0.mSortOffsetY = -0x100;
         mUnk_5e0.func_ov002_020f63c8_inline(mUnk_7c4, mUnk_7c8);
-        mUnk_5e0.mUnk_13c = 0x10;
-        mUnk_5e0.mUnk_148.mUnk_8a = 1;
+        mUnk_5e0.mAlpha = 0x10;
+        mUnk_5e0.mDrawImp.mPolygonId = 1;
     }
     mUnk_7dc = mUnk_7dc | 8;
     for (s32 v5 = 0; v5 < 4; v5++) {
@@ -152,21 +152,21 @@ static inline void func_ov002_020f6cf8_inline(Unk020031ac &c, const Unk020031ac 
 }
 
 void CFieldActor::func_ov002_020f6cf8() {
-    if (mUnk_5e0.mUnk_1c == 0 && data_ov002_021260f0.mUnk_38 != 0) {
-        mUnk_5e0.func_02010668(data_ov002_021260f0.mUnk_38, 0);
+    if (mUnk_5e0.mData == 0 && data_ov002_021260f0.mUnk_38 != 0) {
+        mUnk_5e0.SetData(data_ov002_021260f0.mUnk_38, 0);
         mUnk_5e0.func_v5(1, 0);
-        mUnk_5e0.mUnk_12c = -0x100;
+        mUnk_5e0.mSortOffsetY = -0x100;
         mUnk_5e0.func_ov002_020f63c8_inline(mUnk_7c4, mUnk_7c8);
-        mUnk_5e0.mUnk_13c = 0x10;
-        mUnk_5e0.mUnk_148.mUnk_8a = 1;
+        mUnk_5e0.mAlpha = 0x10;
+        mUnk_5e0.mDrawImp.mPolygonId = 1;
     }
-    Unk020031ac b1 = *func_v11();
-    b1.mUnk_00 += mUnk_20.mUnk_24.mUnk_00;
-    b1.mUnk_04 += mUnk_20.mUnk_24.mUnk_04;
+    Unk020031ac b1 = *GetPosition();
+    b1.mUnk_00 += mAnimPlayer.mUnk_24.mUnk_00;
+    b1.mUnk_04 += mAnimPlayer.mUnk_24.mUnk_04;
     Unk020031ac b0;
     func_ov002_020f6cf8_inline(b0, b1, mUnk_7cc);
-    mUnk_5e0.func_v10(&b0);
-    mUnk_5e0.func_v6();
+    mUnk_5e0.SetPosition(&b0);
+    mUnk_5e0.Enable();
 }
 
 static inline Unk020031acB func_v2_inline(const Unk020031ac &a0, const Unk020031ac &a1) {
@@ -182,7 +182,7 @@ static inline void func_v2_inline5(CActor *a0, const Unk020031ac &a1, const Unk0
 
     v1.mUnk_00 = a1.mUnk_00 + a2.mUnk_00;
     v1.mUnk_04 = a1.mUnk_04 + a2.mUnk_04;
-    a0->func_v10(&v1);
+    a0->SetPosition(&v1);
 }
 
 static inline BOOL func_v2_inline2(s32 a0, s32 a1) {
@@ -204,25 +204,25 @@ void CFieldActor::func_v2(s32 a1) {
     s32 v9;
     s32 i;
 
-    Unk020031acB v1(mUnk_b0.mUnk_04);
+    Unk020031acB v1(mMover.mUnk_04);
     v6 = data_ov002_021260e0;
     switch (mUnk_7e0) {
         case 1:
-            if ((mUnk_134.mUnk_00 > 0 && func_v11()->mUnk_00 - mUnk_7e4.mUnk_00 >= 0x60000) ||
-                (mUnk_134.mUnk_00 < 0 && mUnk_7e4.mUnk_00 - func_v11()->mUnk_00 >= 0x60000)) {
-                mUnk_f0.func_02013d90(0x40000, 0x20, 0x40000);
+            if ((mMoveDirection.mUnk_00 > 0 && GetPosition()->mUnk_00 - mUnk_7e4.mUnk_00 >= 0x60000) ||
+                (mMoveDirection.mUnk_00 < 0 && mUnk_7e4.mUnk_00 - GetPosition()->mUnk_00 >= 0x60000)) {
+                mHeightMotion.func_02013d90(0x40000, 0x20, 0x40000);
                 func_v23();
                 mUnk_7e0 = 2;
             }
             break;
         case 2:
-            if (!func_v13()) {
-                mUnk_148.func_02011514(1);
-                mUnk_f0.mUnk_08 = 0;
-                mUnk_f0.mUnk_00 &= ~0x80000000;
-                mUnk_f0.mUnk_04 = 0;
-                mUnk_130 = 0;
-                mUnk_128 = 0;
+            if (!IsMoving()) {
+                mDrawImp.StopAfterimages(1);
+                mHeightMotion.mUnk_08 = 0;
+                mHeightMotion.mUnk_00 &= ~0x80000000;
+                mHeightMotion.mUnk_04 = 0;
+                mFixedSortKey = 0;
+                mUsesFixedSortKey = 0;
                 mUnk_7e0 = 0;
             }
             break;
@@ -238,26 +238,26 @@ void CFieldActor::func_v2(s32 a1) {
             mUnk_7ec = 0;
             mUnk_7ee = 0;
         }
-        mUnk_13c = v9;
+        mAlpha = v9;
     }
     CActor::func_v2(a1);
     mUnk_7dc &= ~0x10;
     if (func_ov002_020e9be0_inline(2) && v6->mUnk_1df4 != 0) {
         Unk020031ac v2;
-        if ((v6->mUnk_1df4)->func_ov002_020f88ac(&v1, &mUnk_b0.mUnk_04, 0x7000, 0, &v2, 0, 0, 1)) {
-            func_v10(&v2);
+        if ((v6->mUnk_1df4)->func_ov002_020f88ac(&v1, &mMover.mUnk_04, 0x7000, 0, &v2, 0, 0, 1)) {
+            SetPosition(&v2);
             mUnk_7dc |= 0x10;
         }
     }
     if (func_ov002_020e9be0_inline(8) && v6->mUnk_1f14 == 7 && !func_ov002_020e9be0_inline(4)) {
-        if (func_v13()) {
+        if (IsMoving()) {
             func_v5(2, 0);
         } else {
             func_v5(1, 0);
         }
     }
     if (func_v2_inline2(mUnk_1d8.mUnk_3b4, -1)) {
-        v7 = mUnk_20.func_020126e4(0);
+        v7 = mAnimPlayer.func_020126e4(0);
         if (v7) {
             mUnk_1d8.func_0204f2c4(v7->mUnk_00 << 4, 0, (v7->mUnk_04 - v7->mUnk_02) << 4);
         } else {
@@ -265,13 +265,13 @@ void CFieldActor::func_v2(s32 a1) {
         }
         mUnk_1d8.func_v0(a1);
     }
-    if (mUnk_5e0.mUnk_04_0) {
-        Unk020031acB v4 = func_v2_inline(*func_v11(), mUnk_20.mUnk_24);
+    if (mUnk_5e0.mEnabled) {
+        Unk020031acB v4 = func_v2_inline(*GetPosition(), mAnimPlayer.mUnk_24);
         func_v2_inline5(&mUnk_5e0, v4, mUnk_7cc);
         mUnk_5e0.func_v2(a1);
     }
     if (func_ov002_020e9be0_inline(1) && func_v24()) {
-        s32 k = mUnk_20.mUnk_88;
+        s32 k = mAnimPlayer.mUnk_88;
         v9 = (k >> 12) % func_v25();
         if (mUnk_7b9 != 0 && v9 == 0) {
             func_ov002_020f7a40(1, 1);
@@ -280,9 +280,9 @@ void CFieldActor::func_v2(s32 a1) {
     } else {
         mUnk_7b9 = -1;
     }
-    if (func_v2_inline3(mUnk_148.mUnk_3c, 1)) {
+    if (func_v2_inline3(mDrawImp.mDrawFlags, 1)) {
         if (mUnk_7d8 > 0 && mUnk_7d6 >= mUnk_7d8) {
-            mUnk_148.func_02011558();
+            mDrawImp.ClearOutline();
             mUnk_7d8 = -1;
             mUnk_7d6 = 0;
         } else {
@@ -295,7 +295,7 @@ void CFieldActor::func_v2(s32 a1) {
             r = ((0x1f - r) * k + (r << 5)) / 32;
             g = ((0x1f - g) * k + (g << 5)) / 32;
             b = ((0x1f - b) * k + (b << 5)) / 32;
-            mUnk_148.mUnk_3a = r | (g << 5) | (b << 10);
+            mDrawImp.mOutlineColor = r | (g << 5) | (b << 10);
         }
     }
     v9 = RandomBelow(0x20);
@@ -303,15 +303,15 @@ void CFieldActor::func_v2(s32 a1) {
         if (mUnk_5b0[i] == 0) {
             continue;
         }
-        Unk020031ac v5 = *func_v11();
+        Unk020031ac v5 = *GetPosition();
         if (mUnk_5c0[i] >= 0) {
-            v7 = mUnk_20.func_020126e4(mUnk_5c0[i]);
+            v7 = mAnimPlayer.func_020126e4(mUnk_5c0[i]);
             if (v7) {
                 v5.mUnk_00 += v7->mUnk_00 << 4;
                 v5.mUnk_04 += v7->mUnk_02 << 4;
             }
         }
-        mUnk_5b0[i]->func_v10(&v5);
+        mUnk_5b0[i]->SetPosition(&v5);
         v6->mUnk_22fc.func_ov002_020db2ac(mUnk_5b0[i], 1);
         switch (mUnk_5d0[i]) {
             case 1:
@@ -327,7 +327,7 @@ void CFieldActor::func_v2(s32 a1) {
                 break;
             case 0:
             default:
-                func_020517e8(mUnk_5b0[i], (u16) (mUnk_124 + mUnk_7bc));
+                func_020517e8(mUnk_5b0[i], (u16) (mFacingAngle + mUnk_7bc));
                 break;
         }
         mUnk_5b0[i]->func_v2(a1);
@@ -336,7 +336,7 @@ void CFieldActor::func_v2(s32 a1) {
     if (func_ov002_020e9be0_inline(0x80) && !func_v2_inline2(mUnk_7e0, 0)) {
         v8 = (CMapPlacementDataLayerWallAttribute *) v6->mUnk_1f74.func_0203fdd8(10);
         if (v8) {
-            v9 = v8->func_02040834(v8->func_02040910(func_v11()));
+            v9 = v8->func_02040834(v8->func_02040910(GetPosition()));
             if (v9 >= 1 && v9 <= 50) {
                 i = 1;
             }
@@ -362,18 +362,18 @@ void CFieldActor::func_v3() {
         s32 g = ((c & 0x3e0) >> 5) * 0x1a;
         s32 b = ((c & 0x7c00) >> 0xa) * 0x1a;
         s32 r = (c & 0x1f) * 0x1a;
-        mUnk_148.mUnk_38 = (r / 0x20) | (g / 0x20 << 5) | (b / 0x20 << 0xa);
+        mDrawImp.mColor = (r / 0x20) | (g / 0x20 << 5) | (b / 0x20 << 0xa);
     } else {
-        mUnk_148.mUnk_38 = mUnk_7da;
+        mDrawImp.mColor = mUnk_7da;
     }
     CActor::func_v3();
     mUnk_1d8.func_0204f71c();
-    if (mUnk_5e0.mUnk_04_0) {
+    if (mUnk_5e0.mEnabled) {
         s32 show = 1;
         CMapPlacementDataLayerFloorAttribute *v8 =
             (CMapPlacementDataLayerFloorAttribute *) v1->mUnk_1f74.func_0203fdd8(8);
         if (v8) {
-            s32 v9 = v8->func_02040d1c(v8->func_02040df8(func_v11()));
+            s32 v9 = v8->func_02040d1c(v8->func_02040df8(GetPosition()));
             if (v9 == 0xe || v9 == 0x1f) {
                 show = 0;
             }
@@ -381,7 +381,7 @@ void CFieldActor::func_v3() {
         if (show) {
             s32 x;
             s32 y;
-            s32 h = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 + func_ov002_020f7514_inline();
+            s32 h = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 + func_ov002_020f7514_inline();
             if (h > 0x100000 || h < 0) {
                 x = 0;
                 y = 0;
@@ -393,8 +393,8 @@ void CFieldActor::func_v3() {
                 x = (((s64) FX_Mul(mUnk_7c4, d) << 0xc) / 0xe0000);
                 y = (((s64) FX_Mul(mUnk_7c8, d) << 0xc) / 0xe0000);
             }
-            mUnk_5e0.mUnk_148.mUnk_18 = x;
-            mUnk_5e0.mUnk_148.mUnk_1c = y;
+            mUnk_5e0.mDrawImp.mScaleX = x;
+            mUnk_5e0.mDrawImp.mScaleY = y;
             mUnk_5e0.func_v3();
         }
     }
@@ -419,7 +419,7 @@ void CFieldActor::func_ov002_020f7740() {
 
 void CFieldActor::func_ov002_020f7764(s32 a1, s32 a2) {
     mUnk_7d4 = a1;
-    mUnk_148.func_02011544(a1);
+    mDrawImp.SetOutline(a1);
     mUnk_7d6 = 0;
     mUnk_7d8 = a2;
 }
@@ -442,10 +442,10 @@ void CFieldActorManage::func_v3() {
     }
     for (u32 i = 0; i < mUnk_04; i++) {
         CFieldActor *v9 = ((CFieldActor **) mUnk_08)[i];
-        if (v9 && v9->mUnk_04_0) {
+        if (v9 && v9->mEnabled) {
             s32 v10 = (v9->mUnk_7dc & 0x20) != 0;
-            if (v10 || (AbsValue(pos.mUnk_00 - v9->func_v11()->mUnk_00) < 0xc0000 &&
-                        AbsValue(pos.mUnk_04 - v9->func_v11()->mUnk_04) < 0xa0000)) {
+            if (v10 || (AbsValue(pos.mUnk_00 - v9->GetPosition()->mUnk_00) < 0xc0000 &&
+                        AbsValue(pos.mUnk_04 - v9->GetPosition()->mUnk_04) < 0xa0000)) {
                 v9->func_v3();
             }
         }
@@ -462,29 +462,29 @@ s32 CFieldActor::func_v22(struct Unk020031ac a1) {
 
     mUnk_7e4.mUnk_00 = a1.mUnk_00;
     mUnk_7e4.mUnk_04 = a1.mUnk_04;
-    v2 = func_v11()->mUnk_00 - a1.mUnk_00;
+    v2 = GetPosition()->mUnk_00 - a1.mUnk_00;
     v3 = AbsValue(v2) < 0x1000 ? RandomBelow(2) : v2 <= 0;
     mUnk_7e0 = 1;
     if (v3 == 0) {
         v5 = a1.mUnk_00;
-        spc.mUnk_04 = func_v11()->mUnk_04;
+        spc.mUnk_04 = GetPosition()->mUnk_04;
         spc.mUnk_00 = v5 - 0xc0000;
-        func_v12(&spc, 0x3000);
+        StartMoveBySpeed(&spc, 0x3000);
     } else {
         v6 = a1.mUnk_00;
-        sp4.mUnk_04 = func_v11()->mUnk_04;
+        sp4.mUnk_04 = GetPosition()->mUnk_04;
         sp4.mUnk_00 = v6 + 0xc0000;
-        func_v12(&sp4, 0x3000);
+        StartMoveBySpeed(&sp4, 0x3000);
     }
-    mUnk_148.func_020114d4(3, 8, 0x7fff, 0);
-    mUnk_128 = 1;
-    mUnk_130 = 0x802;
+    mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
+    mUsesFixedSortKey = 1;
+    mFixedSortKey = 0x802;
     return 1;
 }
 
 void CFieldActor::func_ov002_020f79e4(s32 a1, s32 a2) {
     if (a2 > 1) {
-        mUnk_7be = mUnk_13c;
+        mUnk_7be = mAlpha;
         mUnk_7bf = a1;
         mUnk_7ec = 0;
         mUnk_7ee = a2;
@@ -494,11 +494,11 @@ void CFieldActor::func_ov002_020f79e4(s32 a1, s32 a2) {
     mUnk_7bf = 0;
     mUnk_7ec = 0;
     mUnk_7ee = 0;
-    mUnk_13c = a1;
+    mAlpha = a1;
 }
 
 s32 CFieldActor::func_v24() {
-    return mUnk_0c == 2;
+    return mAnimId == 2;
 }
 
 void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
@@ -523,7 +523,7 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     if (v4 == 0) {
         v7 = data_020b7954.func_0203f478(data_ov002_021260e0->mUnk_1f30);
         if (v3 != 0) {
-            v2 = v3->func_02040d1c(v3->func_02040df8(func_v11()));
+            v2 = v3->func_02040d1c(v3->func_02040df8(GetPosition()));
         }
         switch (v2) {
             case 0:
@@ -620,7 +620,7 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
         if (mUnk_7c0 == 0) {
             data_020b617c.func_0202208c(v5);
         } else {
-            v9 = v1->func_ov002_020d8a9c(func_v11(), 0, 0x60, 0x15e);
+            v9 = v1->func_ov002_020d8a9c(GetPosition(), 0, 0x60, 0x15e);
             if (v9 > 0) {
                 data_020b617c.func_0202209c(v5, v9);
             }
@@ -634,99 +634,99 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     }
     UnkStruct_02023088 sp4;
     sp4.mUnk_02 = v6 + 0x190 + mUnk_7ba;
-    v10 = (func_v11());
+    v10 = (GetPosition());
     v11 = v10->mUnk_00;
     sp4.mUnk_34.mUnk_00 = v11;
     v12 = v10->mUnk_04;
     sp4.mUnk_34.mUnk_04 = v12;
     sp4.mUnk_34.mUnk_00 = v11 + (mUnk_7b4 << 0xc);
     sp4.mUnk_34.mUnk_04 = v12 + (mUnk_7b5 << 0xc);
-    sp4.mUnk_0a = mUnk_124;
+    sp4.mUnk_0a = mFacingAngle;
     sp4.mUnk_24 = v1->func_v11(-1)->mUnk_7f8;
     data_020b6468.func_020237f0(&sp4);
 }
 
-void CFieldActor::func_v20(struct Unk02010a20T *param_1) {
+void CFieldActor::RestoreState(struct Unk02010a20T *param_1) {
 
-    CActor::func_v20(param_1);
-    if (!mUnk_5e0.mUnk_04_0) {
+    CActor::RestoreState(param_1);
+    if (!mUnk_5e0.mEnabled) {
         return;
     }
-    Unk020031ac off = *func_v11();
+    Unk020031ac off = *GetPosition();
     Unk020031ac pos;
-    off.mUnk_00 += mUnk_20.mUnk_24.mUnk_00;
-    off.mUnk_04 += mUnk_20.mUnk_24.mUnk_04;
+    off.mUnk_00 += mAnimPlayer.mUnk_24.mUnk_00;
+    off.mUnk_04 += mAnimPlayer.mUnk_24.mUnk_04;
     pos.mUnk_00 = off.mUnk_00 + mUnk_7cc.mUnk_00;
     pos.mUnk_04 = off.mUnk_04 + mUnk_7cc.mUnk_04;
-    mUnk_5e0.func_v10(&pos);
+    mUnk_5e0.SetPosition(&pos);
 }
 
-void CFieldActor::func_v8(s32 a1, s32 a2, s32 a3) {
+void CFieldActor::SetPositionAndHeight(s32 a1, s32 a2, s32 a3) {
 
-    mUnk_b0.mUnk_00 = 0;
-    mUnk_b0.mUnk_04.mUnk_00 = a1;
-    mUnk_b0.mUnk_04.mUnk_04 = a2;
-    mUnk_b0.mUnk_3c = 0;
-    mUnk_b0.mUnk_38 = 0;
-    mUnk_f0.mUnk_04 = a3;
-    if (!mUnk_5e0.mUnk_04_0) {
+    mMover.mUnk_00 = 0;
+    mMover.mUnk_04.mUnk_00 = a1;
+    mMover.mUnk_04.mUnk_04 = a2;
+    mMover.mUnk_3c = 0;
+    mMover.mUnk_38 = 0;
+    mHeightMotion.mUnk_04 = a3;
+    if (!mUnk_5e0.mEnabled) {
         return;
     }
-    Unk020031ac off = *func_v11();
+    Unk020031ac off = *GetPosition();
     Unk020031ac pos;
-    off.mUnk_00 += mUnk_20.mUnk_24.mUnk_00;
-    off.mUnk_04 += mUnk_20.mUnk_24.mUnk_04;
+    off.mUnk_00 += mAnimPlayer.mUnk_24.mUnk_00;
+    off.mUnk_04 += mAnimPlayer.mUnk_24.mUnk_04;
     pos.mUnk_00 = off.mUnk_00 + mUnk_7cc.mUnk_00;
     pos.mUnk_04 = off.mUnk_04 + mUnk_7cc.mUnk_04;
-    mUnk_5e0.func_v10(&pos);
+    mUnk_5e0.SetPosition(&pos);
 }
 
-void CFieldActor::func_v9(s32 a1, s32 a2) {
+void CFieldActor::SetPositionXY(s32 a1, s32 a2) {
 
-    mUnk_b0.mUnk_00 = 0;
-    mUnk_b0.mUnk_04.mUnk_00 = a1;
-    mUnk_b0.mUnk_04.mUnk_04 = a2;
-    mUnk_b0.mUnk_3c = 0;
-    mUnk_b0.mUnk_38 = 0;
-    if (!mUnk_5e0.mUnk_04_0) {
+    mMover.mUnk_00 = 0;
+    mMover.mUnk_04.mUnk_00 = a1;
+    mMover.mUnk_04.mUnk_04 = a2;
+    mMover.mUnk_3c = 0;
+    mMover.mUnk_38 = 0;
+    if (!mUnk_5e0.mEnabled) {
         return;
     }
-    Unk020031ac off = *func_v11();
+    Unk020031ac off = *GetPosition();
     Unk020031ac pos;
-    off.mUnk_00 += mUnk_20.mUnk_24.mUnk_00;
-    off.mUnk_04 += mUnk_20.mUnk_24.mUnk_04;
+    off.mUnk_00 += mAnimPlayer.mUnk_24.mUnk_00;
+    off.mUnk_04 += mAnimPlayer.mUnk_24.mUnk_04;
     pos.mUnk_00 = off.mUnk_00 + mUnk_7cc.mUnk_00;
     pos.mUnk_04 = off.mUnk_04 + mUnk_7cc.mUnk_04;
-    mUnk_5e0.func_v10(&pos);
+    mUnk_5e0.SetPosition(&pos);
 }
 
-void CFieldActor::func_v10(struct Unk020031ac *param_1) {
+void CFieldActor::SetPosition(struct Unk020031ac *param_1) {
     s32 v1;
     s32 v2;
 
     v2 = param_1->mUnk_04;
     v1 = param_1->mUnk_00;
-    mUnk_b0.mUnk_00 = 0;
-    mUnk_b0.mUnk_04.mUnk_00 = v1;
-    mUnk_b0.mUnk_04.mUnk_04 = v2;
-    mUnk_b0.mUnk_3c = 0;
-    mUnk_b0.mUnk_38 = 0;
-    if (!mUnk_5e0.mUnk_04_0) {
+    mMover.mUnk_00 = 0;
+    mMover.mUnk_04.mUnk_00 = v1;
+    mMover.mUnk_04.mUnk_04 = v2;
+    mMover.mUnk_3c = 0;
+    mMover.mUnk_38 = 0;
+    if (!mUnk_5e0.mEnabled) {
         return;
     }
-    Unk020031ac off = *func_v11();
+    Unk020031ac off = *GetPosition();
     Unk020031ac pos;
-    off.mUnk_00 += mUnk_20.mUnk_24.mUnk_00;
-    off.mUnk_04 += mUnk_20.mUnk_24.mUnk_04;
+    off.mUnk_00 += mAnimPlayer.mUnk_24.mUnk_00;
+    off.mUnk_04 += mAnimPlayer.mUnk_24.mUnk_04;
     pos.mUnk_00 = off.mUnk_00 + mUnk_7cc.mUnk_00;
     pos.mUnk_04 = off.mUnk_04 + mUnk_7cc.mUnk_04;
-    mUnk_5e0.func_v10(&pos);
+    mUnk_5e0.SetPosition(&pos);
 }
 
 void CFieldActor::func_ov002_020f7fdc() {
     struct UnkS16x3 *v1;
 
-    v1 = mUnk_20.func_020126e4(0);
+    v1 = mAnimPlayer.func_020126e4(0);
     if (v1) {
         mUnk_1d8.func_0204f2c4(v1->mUnk_00 << 4, 0, (v1->mUnk_04 - v1->mUnk_02) << 4);
     } else {

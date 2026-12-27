@@ -23,7 +23,7 @@ struct Unk02001fa4;
 struct Unk020064c4;
 struct CG2DCell;
 struct Unk0200bb78;
-struct Unk02010668;
+struct ActorData;
 struct Unk020114d4;
 struct Unk02012934;
 struct Unk020161dc;
@@ -293,7 +293,7 @@ struct Unkov026_020d1d9c {
 };
 
 struct Unkov002_02126138 {
-    /* 00 */ struct Unk02010668 *mUnk_00;
+    /* 00 */ struct ActorData *mUnk_00;
     /* 04 */ s32 *mUnk_04;
     /* 08 */ struct Unk02012934 **mUnk_08;
     /* 0c */ struct Unkov007_020d0a70C *mUnk_0c;

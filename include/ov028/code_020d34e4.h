@@ -95,8 +95,8 @@ public:
     void func_ov028_020d50ac();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual void func_v12(struct Unk020031ac *a1, s32 a2);
-    virtual s32 func_v21();
+    virtual void StartMoveBySpeed(struct Unk020031ac *a1, s32 a2);
+    virtual s32 GetSortKey();
     void func_ov028_020d4e70(s32 a1, s32 a2);
     void func_ov028_020d4efc(s32 a1, s32 a2);
     void func_ov028_020d4f94(s32 a1, s32 a2);

@@ -114,17 +114,17 @@ void CCommuPlayer::func_v2(s32 a1) {
     Unk020031ac *v1;
 
     func_ov002_02100188(a1);
-    if (!mUnk_04_0) {
+    if (!mEnabled) {
         return;
     }
-    v1 = func_v11();
+    v1 = GetPosition();
     mUnk_1248.func_v9(*(Unk020031ac *) &v1->mUnk_00);
     mUnk_1248.func_v5(a1);
 }
 
 void CCommuPlayer::func_v3() {
     CFieldActor::func_v3();
-    if (!mUnk_04_0) {
+    if (!mEnabled) {
         return;
     }
     mUnk_1248.func_ov002_02113020();
@@ -200,9 +200,9 @@ s32 CCommuPlayer::func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     return 0;
 }
 
-void CCommuPlayer::func_v12(struct Unk020031ac *param_1, s32 a2) {
+void CCommuPlayer::StartMoveBySpeed(struct Unk020031ac *param_1, s32 a2) {
     CCommuPlayer *a0 = this;
-    a0->mUnk_b0.func_020139d8(param_1, a2);
+    a0->mMover.func_020139d8(param_1, a2);
     a0->func_v5(2, 0);
     a0->mUnk_7f4 = 0xa;
 }
@@ -210,9 +210,9 @@ void CCommuPlayer::func_v12(struct Unk020031ac *param_1, s32 a2) {
 void CCommuPlayer::func_ov002_0210b950() {
     mUnk_82c = 0;
     mUnk_848 = 0;
-    func_v17(0x7fff);
-    mUnk_13c = 0x1f;
-    func_v16();
+    SetColor(0x7fff);
+    mAlpha = 0x1f;
+    ClearSolidColor();
 }
 
 void CCommuPlayer::func_ov002_0210b994(s32 a1) {
@@ -261,10 +261,10 @@ void CCommuPlayer::func_v35() {
 
     a0->mUnk_82c = 0;
     a0->mUnk_848 = 0;
-    a0->func_v17(0x7fff);
-    a0->mUnk_13c = 0x1f;
+    a0->SetColor(0x7fff);
+    a0->mAlpha = 0x1f;
     a0->mUnk_1d8.func_0204f508();
-    a0->func_v16();
+    a0->ClearSolidColor();
     v1 = a0->mUnk_7f4;
     if (v1 == 3 || v1 == 8) {
         a0->mUnk_7f4 = 0;

@@ -66,15 +66,15 @@ void CFieldPartyNpc::func_v2(s32 a1) {
     v2 = 0;
     if (mUnk_a1c == 1) {
         mUnk_a20 = mUnk_a20 & ~4;
-        v3 = func_v11();
+        v3 = GetPosition();
         v4 = mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_108);
         v5 = a1 + (a1 << 1);
         v6 = v3->mUnk_04 - v4->mUnk_04;
         if (AbsValue(v3->mUnk_00 - v4->mUnk_00) < (u32) (v5 << 0xc) && AbsValue(v6) < (u32) (v5 << 0xc)) {
-            func_v7();
+            Disable();
             mUnk_a20 = mUnk_a20 | 2;
         } else {
-            func_v12(v4, 0x3000);
+            StartMoveBySpeed(v4, 0x3000);
         }
     } else {
         if (v1 && v1->mUnk_1f14 != 7) {
@@ -90,7 +90,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                         mUnk_a20 = mUnk_a20 & ~4;
                         v9 = v1->func_v11(v2 - 2);
                         if (v9) {
-                            func_02010968(v9->mUnk_124);
+                            SetFacingAngle(v9->mFacingAngle);
                         }
                     }
                 } else {
@@ -98,7 +98,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                 }
             } else {
                 mUnk_a20 = mUnk_a20 & ~4;
-                Unk020031acB sp14 = *func_v11();
+                Unk020031acB sp14 = *GetPosition();
                 Unk020031ac spc;
                 v12 = mUnk_904.func_ov002_020ec5a4(mUnk_904.mUnk_10c);
                 mUnk_904.func_ov002_020ec2b4(v12);
@@ -111,7 +111,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                     mUnk_904.func_ov002_020ebfe0(&sp14, v12, &spc, 0x20000, (v14 + 0x800) * a1, 1);
                     Unk020031acB delta = CFieldPartyNpc_func_v2_delta(spc, sp14);
                     if (delta.mUnk_00 != 0 || delta.mUnk_04 != 0) {
-                        mUnk_b0.CFieldPartyNpc_func_v2_inline(spc.mUnk_00, spc.mUnk_04);
+                        mMover.CFieldPartyNpc_func_v2_inline(spc.mUnk_00, spc.mUnk_04);
                     }
                     func_v5(2, 0);
                 } else {
@@ -132,11 +132,11 @@ void CFieldPartyNpc::func_v2(s32 a1) {
     data_ov002_021298b0.func_ov002_020ec880(&mUnk_808, 1);
 }
 
-void CFieldNpc::func_v7() {
+void CFieldNpc::Disable() {
     CActorEffect *v2;
 
     mUnk_81c.mUnk_18 = mUnk_81c.mUnk_18 & ~2;
-    mUnk_04_0 = 0;
+    mEnabled = 0;
     for (s32 v1 = 0; v1 < 4; v1++) {
         v2 = mUnk_5b0[v1];
         if (v2) {

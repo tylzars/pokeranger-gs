@@ -619,7 +619,7 @@ void CCaptureStylerLine::func_v3() {
     CLineBase::func_v3();
 }
 
-void CCaptureStylerLine::func_ov003_020e53e0(Unk02010668 *a1) {
+void CCaptureStylerLine::func_ov003_020e53e0(ActorData *a1) {
     mUnk_5c = a1;
 }
 

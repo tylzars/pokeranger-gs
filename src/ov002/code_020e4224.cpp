@@ -132,16 +132,16 @@ void CFieldTeleportState::func_v0(CFieldContext *a1) {
 
 void CFieldTeleportState::func_v4(CFieldContext *a1) {
     if (mUnk_58 && mUnk_08 != 0) {
-        Unk02010668 *v3 = mUnk_58->mUnk_1c;
+        ActorData *v3 = mUnk_58->mData;
         a1->func_v13(-1)->func_ov002_020ea54c(mUnk_58);
         data_020bd32c.func_0205ca38(mUnk_58->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5(mUnk_58);
-        a1->mUnk_1e34.func_0200e920(v3);
+        a1->mUnk_1e34.DeleteData(v3);
     }
     mUnk_58 = 0;
     data_ov002_02126138.func_02012ae0();
-    a1->mUnk_1ea4.func_0200e978();
+    a1->mUnk_1ea4.DeleteAllData();
     if (mUnk_6c != 0) {
         data_020b6468.func_02028fb4(0x7e);
         mUnk_6c = 0;
@@ -164,7 +164,7 @@ static inline void func_ov002_020e457c_inline2(CFieldActor *a, struct Unk020031a
 static inline s32 func_ov002_020e457c_inline3(CFieldContext *a, struct Unk020031ac *b) {
     CFieldPlayer *c = a->func_v11(-1);
     UnkStruct_020f8854 *d = a->mUnk_1df4;
-    return d->func_ov002_020f88ac(a->func_v11(-1)->func_v11(), b, c->mUnk_800, 6, NULL, NULL, NULL, 1);
+    return d->func_ov002_020f88ac(a->func_v11(-1)->GetPosition(), b, c->mUnk_800, 6, NULL, NULL, NULL, 1);
 }
 
 static inline s32 func_ov002_020e457c_inline4(s32 a) {
@@ -175,7 +175,7 @@ static inline s32 func_ov002_020e457c_inline4(s32 a) {
 }
 
 static inline BOOL func_ov002_020e457c_inline5(CFieldActor *a) {
-    return a->mUnk_20.mUnk_04 == 0;
+    return a->mAnimPlayer.mUnk_04 == 0;
 }
 
 static inline BOOL func_ov002_020e457c_inline6(CFieldActor *a) {
@@ -204,7 +204,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             }
             p->func_0201cec8();
             mUnk_04 = 21;
-            mUnk_58->mUnk_148.func_02011558();
+            mUnk_58->mDrawImp.ClearOutline();
             break;
         case 1:
             if (p->func_0201ceac() != 0) {
@@ -219,17 +219,17 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
                 mUnk_04 = 21;
             }
             p->func_0201cec8();
-            mUnk_58->mUnk_148.func_02011558();
+            mUnk_58->mDrawImp.ClearOutline();
             break;
         case 2:
             func_ov002_020e457c_inline(1);
             data_020b6468.SetupEffectTexture(0x7e, 1);
             func_ov002_020f6224(&mUnk_0c);
-            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, mUnk_58->mUnk_1c->mUnk_00, 0x3b, 5, 0, 0, 0, 0, 0, 0) != 0) {
+            if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, mUnk_58->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0, 0) != 0) {
                 mUnk_04 = 3;
             }
             data_020b617c.func_02021d6c(0x152);
-            a->func_v11(-1)->func_02010968(0x4000);
+            a->func_v11(-1)->SetFacingAngle(0x4000);
             break;
         case 3:
             if (mUnk_0c.func_ov002_020f62f8() == 0) {
@@ -240,12 +240,12 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             break;
         case 4:
             mUnk_54 = data_ov002_02126138.func_02012934(NULL, 1);
-            mUnk_54->func_v10(a->func_v11(-1)->func_v11());
-            mUnk_54->mUnk_f0.mUnk_04 = mUnk_58->mUnk_f0.mUnk_04 + mUnk_58->mUnk_f0.mUnk_08;
-            mUnk_54->func_02010668(mUnk_50, 0);
+            mUnk_54->SetPosition(a->func_v11(-1)->GetPosition());
+            mUnk_54->mHeightMotion.mUnk_04 = mUnk_58->mHeightMotion.mUnk_04 + mUnk_58->mHeightMotion.mUnk_08;
+            mUnk_54->SetData(mUnk_50, 0);
             mUnk_54->func_v5(1, 0);
-            mUnk_54->func_02010968(0x6000);
-            mUnk_54->func_02010a04(1, 0);
+            mUnk_54->SetFacingAngle(0x6000);
+            mUnk_54->SetFacingMode(1, 0);
             func_ov002_020e457c_inline2(mUnk_54, mUnk_58->mUnk_7cc);
             func_ov002_020e457c_inline7(mUnk_54, mUnk_58->mUnk_7c4);
             mUnk_04 = 5;
@@ -259,54 +259,54 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             if (data_ov002_0212981c.func_ov002_020eb1e8() != 0) {
                 return;
             }
-            v = a->func_v11(-1)->func_v11();
+            v = a->func_v11(-1)->GetPosition();
             y = v->mUnk_04 + 0x10000;
             x = v->mUnk_00 + 0x18000;
             w.mUnk_04 = y;
             w.mUnk_00 = x;
-            mUnk_54->func_02010968(0x6000);
+            mUnk_54->SetFacingAngle(0x6000);
             mUnk_68 = 0;
             if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                w = *a->func_v11(-1)->func_v11();
+                w = *a->func_v11(-1)->GetPosition();
                 w.mUnk_00 -= 0x18000;
                 w.mUnk_04 += 0x10000;
-                mUnk_54->func_02010968(0x2000);
+                mUnk_54->SetFacingAngle(0x2000);
                 mUnk_68 = 1;
                 if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                    w = *a->func_v11(-1)->func_v11();
+                    w = *a->func_v11(-1)->GetPosition();
                     w.mUnk_00 += 0x18000;
                     w.mUnk_04 -= 0x10000;
-                    mUnk_54->func_02010968(0x6000);
+                    mUnk_54->SetFacingAngle(0x6000);
                     mUnk_68 = 2;
                     if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                        w = *a->func_v11(-1)->func_v11();
+                        w = *a->func_v11(-1)->GetPosition();
                         w.mUnk_00 -= 0x18000;
                         w.mUnk_04 -= 0x10000;
-                        mUnk_54->func_02010968(0x2000);
+                        mUnk_54->SetFacingAngle(0x2000);
                         mUnk_68 = 3;
                         if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                            w = *a->func_v11(-1)->func_v11();
+                            w = *a->func_v11(-1)->GetPosition();
                             w.mUnk_00 += 0x18000;
                             w.mUnk_04 += 0x10000;
-                            mUnk_54->func_02010968(0x6000);
+                            mUnk_54->SetFacingAngle(0x6000);
                             mUnk_68 = 0;
                         }
                     }
                 }
             }
-            mUnk_54->func_v6();
-            mUnk_54->func_v12(&w, 0x2000);
+            mUnk_54->Enable();
+            mUnk_54->StartMoveBySpeed(&w, 0x2000);
             mUnk_04 = 6;
             break;
         }
         case 6:
-            if (mUnk_54->func_v13() != 0) {
+            if (mUnk_54->IsMoving() != 0) {
                 return;
             }
             if ((mUnk_68 & 1) != 0) {
-                mUnk_54->func_02010968(0x2000);
+                mUnk_54->SetFacingAngle(0x2000);
             } else {
-                mUnk_54->func_02010968(0x6000);
+                mUnk_54->SetFacingAngle(0x6000);
             }
             if (func_ov002_020e457c_inline4(data_020b6468.func_02028e3c(0x7e)) != 1) {
                 return;
@@ -315,7 +315,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 7;
             break;
         case 7:
-            if (!func_ov002_020e457c_inline5(mUnk_54) && mUnk_54->mUnk_20.mUnk_8c == 0) {
+            if (!func_ov002_020e457c_inline5(mUnk_54) && mUnk_54->mAnimPlayer.mUnk_8c == 0) {
                 return;
             }
             mUnk_54->func_v5(0x10, 0);
@@ -330,8 +330,8 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             break;
         case 9:
             data_020b617c.func_0202208c(0x77);
-            data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->func_v11()->mUnk_00 >> 12,
-                                        a->func_v11(-1)->func_v11()->mUnk_04 >> 12, 0);
+            data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->GetPosition()->mUnk_00 >> 12,
+                                        a->func_v11(-1)->GetPosition()->mUnk_04 >> 12, 0);
             data_020b6468.func_020260d0(0x7e, 0x802, 0);
             mUnk_64 = 0;
             mUnk_04 = 10;
@@ -366,59 +366,59 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             gBinaryFileLoadManage->CancelAllLoads();
             gBinaryFileLoadManage->SetAsync(0, "FieldTeleportState.cpp", 0x1f3, __FUNCTION__);
             data_ov002_02126138.func_02012ae0();
-            a->mUnk_1ea4.func_0200e978();
+            a->mUnk_1ea4.DeleteAllData();
             a->func_v7(mUnk_5c, mUnk_60, 0);
-            mUnk_50 = a->mUnk_1ea4.func_0200e724(mUnk_58->mUnk_1c->mUnk_00, 0x3b, 5, 0, 0, 0, 0, 0, 0);
+            mUnk_50 = a->mUnk_1ea4.FindOrLoadData(mUnk_58->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0, 0);
             mUnk_54 = data_ov002_02126138.func_02012934(NULL, 1);
-            mUnk_54->mUnk_f0.mUnk_04 = mUnk_58->mUnk_f0.mUnk_04 + mUnk_58->mUnk_f0.mUnk_08;
-            mUnk_54->func_02010668(mUnk_50, 0);
+            mUnk_54->mHeightMotion.mUnk_04 = mUnk_58->mHeightMotion.mUnk_04 + mUnk_58->mHeightMotion.mUnk_08;
+            mUnk_54->SetData(mUnk_50, 0);
             mUnk_54->func_v5(0x10, 0);
-            mUnk_54->func_02010a04(1, 0);
+            mUnk_54->SetFacingMode(1, 0);
             func_ov002_020e457c_inline2(mUnk_54, mUnk_58->mUnk_7cc);
             func_ov002_020e457c_inline7(mUnk_54, mUnk_58->mUnk_7c4);
-            v = a->func_v11(-1)->func_v11();
+            v = a->func_v11(-1)->GetPosition();
             y = v->mUnk_04 + 0x10000;
             x = v->mUnk_00 + 0x18000;
             w.mUnk_04 = y;
             w.mUnk_00 = x;
-            mUnk_54->func_02010968(0x6000);
+            mUnk_54->SetFacingAngle(0x6000);
             mUnk_68 = 0;
             if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                w = *a->func_v11(-1)->func_v11();
+                w = *a->func_v11(-1)->GetPosition();
                 w.mUnk_00 -= 0x18000;
                 w.mUnk_04 += 0x10000;
-                mUnk_54->func_02010968(0x2000);
+                mUnk_54->SetFacingAngle(0x2000);
                 mUnk_68 = 1;
                 if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                    w = *a->func_v11(-1)->func_v11();
+                    w = *a->func_v11(-1)->GetPosition();
                     w.mUnk_00 += 0x18000;
                     w.mUnk_04 -= 0x10000;
-                    mUnk_54->func_02010968(0x6000);
+                    mUnk_54->SetFacingAngle(0x6000);
                     mUnk_68 = 2;
                     if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                        w = *a->func_v11(-1)->func_v11();
+                        w = *a->func_v11(-1)->GetPosition();
                         w.mUnk_00 -= 0x18000;
                         w.mUnk_04 -= 0x10000;
-                        mUnk_54->func_02010968(0x2000);
+                        mUnk_54->SetFacingAngle(0x2000);
                         mUnk_68 = 3;
                         if (func_ov002_020e457c_inline3(a, &w) != 0) {
-                            w = *a->func_v11(-1)->func_v11();
+                            w = *a->func_v11(-1)->GetPosition();
                             w.mUnk_00 += 0x18000;
                             w.mUnk_04 += 0x10000;
-                            mUnk_54->func_02010968(0x6000);
+                            mUnk_54->SetFacingAngle(0x6000);
                             mUnk_68 = 0;
                         }
                     }
                 }
             }
-            mUnk_54->func_v10(&w);
-            mUnk_54->func_v6();
+            mUnk_54->SetPosition(&w);
+            mUnk_54->Enable();
             if (data_020b6468.func_02028f20(0x7e) == 0) {
                 data_020b6468.SetupEffectTexture(0x7e, 0);
                 mUnk_6c = 1;
             }
-            data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->func_v11()->mUnk_00 >> 12,
-                                        a->func_v11(-1)->func_v11()->mUnk_04 >> 12, 0);
+            data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->GetPosition()->mUnk_00 >> 12,
+                                        a->func_v11(-1)->GetPosition()->mUnk_04 >> 12, 0);
             data_020b6468.func_020260d0(0x7e, 0x802, 0);
             data_020b617c.func_02021d6c(0x152);
             gBinaryFileLoadManage->SetAsync(1, "FieldTeleportState.cpp", 0x251, __FUNCTION__);
@@ -448,7 +448,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             if (mUnk_64++ <= 60) {
                 return;
             }
-            if (mUnk_54->func_020109d8(0x20) != 0) {
+            if (mUnk_54->HasAnim(0x20) != 0) {
                 mUnk_54->func_v5(0x20, 0);
                 mUnk_04 = 17;
             } else {

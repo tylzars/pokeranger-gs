@@ -115,11 +115,11 @@ void CSkyRatiButton::func_ov003_021176f8() {
         return;
     }
     s32 v3 = v2 == 0 ? 0x1ab0 : 0x1aaf;
-    func_02010668(data_ov003_0211e4dc.func_0200e61c(v3, 1, 0x45), 0);
+    SetData(data_ov003_0211e4dc.FindData(v3, 1, 0x45), 0);
     func_v5(1, 0);
-    func_v9(0x100000, 0xc0000);
-    mUnk_128 = 1;
-    mUnk_130 = 0x2010;
+    SetPositionXY(0x100000, 0xc0000);
+    mUsesFixedSortKey = 1;
+    mFixedSortKey = 0x2010;
     mUnk_1d4 = mUnk_1d4 | 1;
 }
 
@@ -132,13 +132,13 @@ void CSkyRatiButton::func_v2(s32 a1) {
     v1 = mUnk_1d8;
     switch (v1) {
         case 1:
-            if (func_v13() == 0) {
+            if (IsMoving() == 0) {
                 mUnk_1d4 = mUnk_1d4 | 2;
                 mUnk_1d8 = 0;
             }
             break;
         case 3:
-            if (func_v13() == 0) {
+            if (IsMoving() == 0) {
                 mUnk_1d4 = mUnk_1d4 & ~4;
                 mUnk_1d8 = 0;
             }
@@ -165,12 +165,12 @@ void CSkyRatiButton::func_ov003_0211784c() {
     if ((v1 & 8) == 0) {
         return;
     }
-    if (func_v11()->mUnk_04 <= 0x80000) {
+    if (GetPosition()->mUnk_04 <= 0x80000) {
         return;
     }
     sp0.mUnk_00 = 0xc0000;
     sp0.mUnk_04 = 0x80000;
-    func_v12(&sp0, 0xc000);
+    StartMoveBySpeed(&sp0, 0xc000);
     mUnk_1d4 = mUnk_1d4 | 4;
     mUnk_1d8 = 1;
 }
@@ -183,7 +183,7 @@ void CSkyRatiButton::func_ov003_021178d4() {
     }
     sp0.mUnk_00 = 0x100000;
     sp0.mUnk_04 = 0xc0000;
-    func_v12(&sp0, 0xc000);
+    StartMoveBySpeed(&sp0, 0xc000);
     mUnk_1d4 = mUnk_1d4 & ~2;
     mUnk_1d8 = 3;
 }

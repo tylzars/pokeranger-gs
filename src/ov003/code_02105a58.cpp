@@ -323,7 +323,7 @@ struct V02106360 {
     s32 x, y;
 };
 
-static inline struct Unk0200da64C *func_ov003_02106360_entry(s32 a, s32 b) {
+static inline struct ActorAnim *func_ov003_02106360_entry(s32 a, s32 b) {
     return &data_ov003_02126550.mUnk_14[a].mUnk_08[b];
 }
 
@@ -333,7 +333,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     CCapturePokemonManage *v5;
     s32 v6;
     CActor *v7;
-    struct Unk0200da64C *v1;
+    struct ActorAnim *v1;
     s32 v9;
     CCapturePokemonState *v10;
     s32 v11;
@@ -359,8 +359,8 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
 
     mUnk_10 = 0x14;
     v1 = func_ov003_02106360_entry(mUnk_0c, mUnk_14);
-    sp1c.mUnk_04 = v1->mUnk_04;
-    sp1c.mUnk_06 = v1->mUnk_06;
+    sp1c.mUnk_04 = v1->mDirectionKind;
+    sp1c.mUnk_06 = v1->mLoops;
     sp1c.mUnk_08 = 0;
     v3 = &data_ov003_02126550;
     CSkyCapturePokemon *v4 = new CSkyCapturePokemon;
@@ -382,7 +382,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     }
     v10 = new CCapturePokemonNormalState;
     v5->func_ov003_020f3968(v9, mUnk_18, &sp1c, v10, v4);
-    V02106360 pos = *(V02106360 *) &v1->mUnk_08;
+    V02106360 pos = *(V02106360 *) &v1->mCellBankIndex;
     if (pos.x < 0) {
         pos.y >>= 0xc;
         v22 = data_020c20bc_inline(pos.y + 1);
@@ -391,7 +391,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
         pos.x = v22 * v23[v24 >> 4 << 1] + 0x80000;
         pos.y = v22 * v23[(v24 >> 4 << 1) + 1] + 0x60000;
     }
-    v4->func_v9(pos.x + 0x100000, pos.y);
+    v4->SetPositionXY(pos.x + 0x100000, pos.y);
     v4->mUnk_21a = 1;
     v4->mUnk_4000 = v4->mUnk_4000 | 2;
     v26 = mUnk_14 + 1;

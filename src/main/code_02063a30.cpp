@@ -56,17 +56,17 @@ void CTutorialObject::func_v2(s32 a1) {
     s32 b1 = a1;
     CActorDataManage *v1;
     s32 v2;
-    struct Unk02010668 *v3;
+    struct ActorData *v3;
     s32 v4;
     struct ObjFiles *v5;
     s32 v6;
 
     if ((mUnk_260 & 2) != 0) {
         v1 = mUnk_298;
-        v2 = v1->mUnk_14;
-        v4 = v2 != 0 || (v3 = v1->mUnk_34) != 0;
+        v2 = v1->mRequestCount;
+        v4 = v2 != 0 || (v3 = v1->mPendingFreeData) != 0;
         if (v4 == 0) {
-            func_02010668(v1->func_0200e61c(mUnk_29c, mUnk_2a0, mUnk_2a4), 0);
+            SetData(v1->FindData(mUnk_29c, mUnk_2a0, mUnk_2a4), 0);
             func_v5(mUnk_264, 1);
             mUnk_260 = mUnk_260 & ~2;
         }
@@ -88,7 +88,7 @@ void CTutorialObject::func_v2(s32 a1) {
         case 1:
             break;
         case 2:
-            if (func_v13() == 0) {
+            if (IsMoving() == 0) {
                 mUnk_25c = 1;
             }
             break;
@@ -118,7 +118,7 @@ void CTutorialObject::func_v3() {
     if ((v1 & 0x20) == 0) {
         return;
     }
-    struct Unk020031ac sp0 = *func_v11();
+    struct Unk020031ac sp0 = *GetPosition();
     DrawOamsToOamBuffer(&this->CG2DCell::mFiles, GetObjCharVramMode(), gScreenOamBuffers, &sp0);
 }
 
@@ -160,9 +160,9 @@ void CTutorialObject::func_02063f00() {
     v15 = mUnk_26c;
     v14 += MUL_FIXED12_ROUNDED(v10, v7) + MUL_FIXED12_ROUNDED(v11, v8);
     v15 += MUL_FIXED12_ROUNDED(v12, v7) + MUL_FIXED12_ROUNDED(v13, v8);
-    mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14.mUnk_00 = v14;
-    mUnk_b0.mUnk_14.mUnk_04 = v15;
+    mMover.mUnk_00 = 1;
+    mMover.mUnk_14.mUnk_00 = v14;
+    mMover.mUnk_14.mUnk_04 = v15;
     v16 = mUnk_284;
     if (mUnk_280 >= v16) {
         mUnk_280 = v16;
@@ -176,10 +176,10 @@ void CTutorialObject::func_02064068(struct Unk020031ac *a1, s32 a2, s32 a3) {
     s32 v4;
     s32 v5;
 
-    s32 v1 = a1->mUnk_04 - func_v11()->mUnk_04;
-    v2 = a1->mUnk_00 - func_v11()->mUnk_00;
-    mUnk_268 = func_v11()->mUnk_00 + (v2 >> 1);
-    mUnk_26c = func_v11()->mUnk_04 + (v1 >> 1);
+    s32 v1 = a1->mUnk_04 - GetPosition()->mUnk_04;
+    v2 = a1->mUnk_00 - GetPosition()->mUnk_00;
+    mUnk_268 = GetPosition()->mUnk_00 + (v2 >> 1);
+    mUnk_26c = GetPosition()->mUnk_04 + (v1 >> 1);
     mUnk_278 = -ComputeApproxLength(v2, v1) >> 1;
     mUnk_27c = -a2;
     mUnk_270 = a1->mUnk_00;
@@ -187,18 +187,18 @@ void CTutorialObject::func_02064068(struct Unk020031ac *a1, s32 a2, s32 a3) {
     mUnk_284 = a3;
     mUnk_280 = 0;
     mUnk_25c = 3;
-    v3 = func_v11();
+    v3 = GetPosition();
     v5 = v3->mUnk_04;
     v4 = v3->mUnk_00;
-    mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14.mUnk_00 = v4;
-    mUnk_b0.mUnk_14.mUnk_04 = v5;
+    mMover.mUnk_00 = 1;
+    mMover.mUnk_14.mUnk_00 = v4;
+    mMover.mUnk_14.mUnk_04 = v5;
 }
 
 static inline void SetTarget(CTutorialObject *a0, s32 x, s32 y) {
-    a0->mUnk_b0.mUnk_00 = 1;
-    a0->mUnk_b0.mUnk_14.mUnk_00 = x;
-    a0->mUnk_b0.mUnk_14.mUnk_04 = y;
+    a0->mMover.mUnk_00 = 1;
+    a0->mMover.mUnk_14.mUnk_00 = x;
+    a0->mMover.mUnk_14.mUnk_04 = y;
 }
 
 static inline s32 SinIdx(u16 angle) {
@@ -234,25 +234,25 @@ void CTutorialObject::func_02064210(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_280 = 0;
     v1 = ((u16) a2 >> 4) << 1;
     v2 = mUnk_278;
-    v3 = func_v11();
+    v3 = GetPosition();
     Unk020031ac pos;
     pos.mUnk_04 = v3->mUnk_04 - FX_Mul(FX_SinCosTable_[v1], v2);
     pos.mUnk_00 = v3->mUnk_00 - FX_Mul(FX_SinCosTable_[v1 + 1], v2);
     mUnk_268 = pos.mUnk_00;
     mUnk_26c = pos.mUnk_04;
     mUnk_25c = 4;
-    v6 = func_v11();
+    v6 = GetPosition();
     SetTarget(this, v6->mUnk_00, v6->mUnk_04);
 }
 
 void CTutorialObject::func_020642e0(s32 a1, s32 a2) {
     if (a2 == 0) {
-        mUnk_13c = a1;
+        mAlpha = a1;
         return;
     }
     mUnk_288 = 0;
     mUnk_28c = a2;
-    mUnk_290 = mUnk_13c;
+    mUnk_290 = mAlpha;
     mUnk_294 = a1;
 }
 
@@ -273,19 +273,19 @@ void CTutorialObject::func_02064308() {
     } else {
         v3 = (mUnk_290 * (v2 - v1) + v3 * v1) / v2;
     }
-    mUnk_13c = v3;
+    mAlpha = v3;
 }
 
 void CTutorialObject::func_0206435c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4) {
     CTutorialObject *self = this;
-    struct Unk02010668 *v1;
+    struct ActorData *v1;
 
     mUnk_298 = a1;
     mUnk_29c = a2;
     mUnk_2a0 = a3;
     mUnk_2a4 = a4;
-    v1 = func_0200e9cc(mUnk_298, mUnk_29c, mUnk_2a0, mUnk_2a4, 0, 0, 0, 0, 0, 0);
-    func_02010668(v1, 0);
+    v1 = RequestActorData(mUnk_298, mUnk_29c, mUnk_2a0, mUnk_2a4, 0, 0, 0, 0, 0, 0);
+    SetData(v1, 0);
     func_v5(1, 1);
     if (v1 == 0) {
         mUnk_260 = mUnk_260 | 2;

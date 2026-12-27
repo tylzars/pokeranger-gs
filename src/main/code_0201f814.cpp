@@ -175,8 +175,8 @@ void UnkStruct_0201fa34::func_0201fad4(s32 a1, s32 a2) {
     SumTexVramBlockSizes();
     func_0201fd58();
     func_02021070();
-    mUnk_352c[0] = mUnk_34a4.func_0200e724(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
-    mUnk_352c[1] = mUnk_34a4.func_0200e724(0x1901, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    mUnk_352c[0] = mUnk_34a4.FindOrLoadData(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    mUnk_352c[1] = mUnk_34a4.FindOrLoadData(0x1901, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
     func_02020d10(0);
     mUnk_3534 = 0;
     mUnk_3538 = 0;
@@ -188,7 +188,7 @@ void UnkStruct_0201fa34::func_0201fcec() {
     func_02020ed0();
     NopReleaseRenderer(&gRenderer);
     mUnk_34e8.func_02012868();
-    mUnk_34a4.func_0200e588();
+    mUnk_34a4.Release();
 }
 
 void UnkStruct_0201fa34::func_0201fd40() {

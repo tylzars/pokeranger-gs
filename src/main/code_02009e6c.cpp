@@ -529,10 +529,10 @@ void BgFiles::UploadScreenMap(s32 srcOffset, s32 destOffset, s32 size) {
     if (isLoaded == 0) {
         return;
     }
-    if (copySize <= 0 || copySize > mScreenFile.func_0200d540() - srcOffset) {
-        copySize = mScreenFile.func_0200d540() - srcOffset;
+    if (copySize <= 0 || copySize > mScreenFile.GetDataSize() - srcOffset) {
+        copySize = mScreenFile.GetDataSize() - srcOffset;
     }
-    UploadBgScr(mBg, (const void *) (srcOffset + (s32) mScreenFile.func_0200d52c()), destOffset, copySize);
+    UploadBgScr(mBg, (const void *) (srcOffset + (s32) mScreenFile.GetRawData()), destOffset, copySize);
 }
 
 void BgFiles::UploadPalette(s32 srcOffset, s32 destOffset, s32 size) {

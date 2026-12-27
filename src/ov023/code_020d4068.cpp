@@ -54,10 +54,10 @@ void CWaterShotObjectManage::func_ov023_020d40b8() {
             v5 = new CWaterShotObject;
             v5->mUnk_08 = v3 | 0x20000000;
         }
-        v5->mUnk_128 = 1;
+        v5->mUsesFixedSortKey = 1;
         v7 = v5;
-        v5->mUnk_130 = 0x200;
-        v7->func_v7();
+        v5->mFixedSortKey = 0x200;
+        v7->Disable();
         mUnk_08[v3] = v5;
         v3++;
         mUnk_0c = mUnk_0c + 1;
@@ -76,7 +76,7 @@ CActor *CWaterShotObjectManage::func_ov023_020d4184(s32 a1) {
         v2 = mUnk_04;
         for (v3 = 0; v3 < v2; v3++) {
             v4 = v1[v3];
-            if (v4->mUnk_04_0 == 0) {
+            if (v4->mEnabled == 0) {
                 if (a1 == (0xfff & ((u32) v4->mUnk_08 >> 0x10))) {
                     return v4;
                 }
@@ -106,7 +106,7 @@ static inline void SetSpeed41e0(CWaterShotObject *o, Unk020031ac v) {
 }
 static inline void Place41e0(CWaterShotObject *v, Unk020031ac p) {
     v->mUnk_284 = p;
-    v->func_v10(&p);
+    v->SetPosition(&p);
 }
 
 s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_020d41e0B a2) {
@@ -114,7 +114,7 @@ s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_
     CWaterLaser *v2;
     s32 v3;
     CWaterShotObject *v4;
-    Unk02010668 *v5;
+    ActorData *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -155,7 +155,7 @@ s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_
                 v4->mUnk_220 = v1->mUnk_08;
                 v4->mUnk_290 = v1->mUnk_0c;
                 v4->mUnk_27c = v1->mUnk_14;
-                Unk020031ac pos = Add41e0(*a1->func_v11(), *(Unk020031ac *) &a2);
+                Unk020031ac pos = Add41e0(*a1->GetPosition(), *(Unk020031ac *) &a2);
                 Place41e0(v4, pos);
                 SetSpeed41e0(v4, *(Unk020031ac *) &a2.w);
                 v4->mUnk_26c = 3;
@@ -199,9 +199,9 @@ void CWaterShotObjectManage::func_ov023_020d449c(s32 a1, s32 a2, s32 a3, s32 a4,
         return;
     }
     v2 = &data_ov023_020d9470.mUnk_1814;
-    v1->mUnk_00 = v2->func_0200e724(a2, -1, 5, 0, 0, 0, 0, 0, 0);
+    v1->mUnk_00 = v2->FindOrLoadData(a2, -1, 5, 0, 0, 0, 0, 0, 0);
     if (a3 != 0) {
-        v1->mUnk_04 = v2->func_0200e724(a3, -1, 5, 0, 0, 0, 0, 0, 0);
+        v1->mUnk_04 = v2->FindOrLoadData(a3, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     v1->mUnk_08 = a4;
     v1->mUnk_0c = a5;

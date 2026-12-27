@@ -31,7 +31,7 @@ void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
     v3 = sp4 * 0x1000;
     sp8.mUnk_00 = sp6 * 0x1000;
     sp8.mUnk_04 = v3;
-    func_02010a04(1, 0);
+    SetFacingMode(1, 0);
     v4 = (mUnk_7dc & 4) != 0;
     if (v4 == 0) {
         func_v5(2, 0);

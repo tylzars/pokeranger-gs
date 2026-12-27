@@ -94,7 +94,7 @@ CFieldUpperNormal::~CFieldUpperNormal() {
 void CFieldUpperNormal::func_v2() {
     Unk020031ac *v3;
 
-    v3 = data_ov002_021260e0->func_v11(-1)->func_v11();
+    v3 = data_ov002_021260e0->func_v11(-1)->GetPosition();
     func_v17(v3->mUnk_00 >> 0xf, v3->mUnk_04 >> 0xf);
 }
 
@@ -291,7 +291,7 @@ s32 CFieldUpperNormal::func_v7() {
 
     v1 = data_ov002_021260e0;
     if (mUnk_2404 != 0) {
-        v3 = v1->func_v11(-1)->func_v11();
+        v3 = v1->func_v11(-1)->GetPosition();
         v4 = func_ov002_02108184();
         func_ov002_021075b0((v3->mUnk_00 >> 0xc) / v4, (v3->mUnk_04 >> 0xc) / v4, v4);
     }
@@ -609,11 +609,11 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
     }
     count = v5->mUnk_0c;
     v7 = func_ov002_02108184();
-    v1->func_v11(-1)->func_v11();
+    v1->func_v11(-1)->GetPosition();
     v10 = 0;
     for (i = 0; i < count; i++) {
         v12 = (CFieldActor *) v5->func_02012dd0(i);
-        if (v12 != 0 && v12->mUnk_04_0 != 0) {
+        if (v12 != 0 && v12->mEnabled != 0) {
             v13 = v12->mUnk_1d8.mUnk_3b4;
             switch (v13) {
                 case 7:
@@ -626,8 +626,8 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
                     continue;
             }
             v15 = (CMenuButton *) v2->FindComponent(sp10[v10]);
-            s32 x = v12->func_v11()->mUnk_00;
-            s32 y = v12->func_v11()->mUnk_04;
+            s32 x = v12->GetPosition()->mUnk_00;
+            s32 y = v12->GetPosition()->mUnk_04;
             v17 = (x >> 0xc) / v7 + 8 - mUnk_23ec;
             v17 += v3->mX;
             v18 = (y >> 0xc) / v7 + 8 - mUnk_23f0;

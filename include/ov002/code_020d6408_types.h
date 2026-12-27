@@ -78,34 +78,34 @@ public:
     ScriptBlock *func_02021700();
 };
 
-struct Unk0200e9ccZ;
-struct Unk02010668;
+struct ActorDataRequest;
+struct ActorData;
 class CActorDataManage {
 public:
-    CActorDataManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_18(0), mUnk_34(0) {}
+    CActorDataManage() : mActorData(0), mDataCount(0), mRequests(0), mState(0), mPendingFreeData(0) {}
     virtual ~CActorDataManage();
-    void func_0200e4f0(s32 a1);
-    s32 func_0200e5d8(struct Unk02010668 *a1, s32 a2, s32 a3, s32 a4);
-    void func_0200e920(struct Unk02010668 *a1);
-    void func_0200e978();
-    void func_0200ecd8();
-    s32 func_0200eb58();
-    void func_0200e588();
-    struct Unk02010668 *func_0200e688(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-    struct Unk02010668 *func_0200e61c(s32 a1, s32 a2, s32 a3);
-    struct Unk02010668 *func_0200e724(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+    void Init(s32 a1);
+    BOOL DoesDataMatch(struct ActorData *a1, s32 a2, s32 a3, s32 a4);
+    void DeleteData(struct ActorData *a1);
+    void DeleteAllData();
+    void CancelRequests();
+    BOOL UpdateRequests();
+    void Release();
+    struct ActorData *CreateData(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+    struct ActorData *FindData(s32 a1, s32 a2, s32 a3);
+    struct ActorData *FindOrLoadData(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
     BOOL func_ov002_02115438_inline() {
-        return mUnk_14 != 0 || mUnk_34 != 0;
+        return mRequestCount != 0 || mPendingFreeData != 0;
     }
 
-    /* 04 */ struct Unk02010668 **mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ struct Unk0200e9ccZ *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ CBinaryFile mUnk_1c;
-    /* 34 */ struct Unk02010668 *mUnk_34;
+    /* 04 */ struct ActorData **mActorData;
+    /* 08 */ u32 mDataCount;
+    /* 0c */ struct ActorDataRequest *mRequests;
+    /* 10 */ s32 mRequestIndex;
+    /* 14 */ s32 mRequestCount;
+    /* 18 */ s32 mState;
+    /* 1c */ CBinaryFile mFile;
+    /* 34 */ struct ActorData *mPendingFreeData;
 };
 
 class CFieldStationedActorDataManage : public CActorDataManage {
@@ -113,12 +113,12 @@ public:
     virtual ~CFieldStationedActorDataManage();
     void func_ov002_020dad98(s32 a1);
 
-    /* 38 */ Unk02010668 *mUnk_38;
+    /* 38 */ ActorData *mUnk_38;
 };
 
 struct TexVramManagerWork;
 struct UnkStruct_020f8854;
-struct Unk02010668;
+struct ActorData;
 
 struct LoadedMessageFile;
 class CTextureVramBlock;
@@ -178,9 +178,9 @@ public:
     /* 800 */ s32 mUnk_800;
     /* 804 */ s32 mUnk_804;
     /* 808 */ CFieldTouchable mUnk_808;
-    /* 81c */ struct Unk02010668 *mUnk_81c;
-    /* 820 */ struct Unk02010668 *mUnk_820;
-    /* 824 */ struct Unk02010668 *mUnk_824;
+    /* 81c */ struct ActorData *mUnk_81c;
+    /* 820 */ struct ActorData *mUnk_820;
+    /* 824 */ struct ActorData *mUnk_824;
     /* 828 */ s32 mUnk_828;
     /* 82c */ s32 mUnk_82c;
     /* 830 */ s32 mUnk_830;
@@ -220,8 +220,8 @@ public:
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual void func_v2(s32 a1);
     virtual void func_v4();
-    virtual void func_v6();
-    virtual void func_v7();
+    virtual void Enable();
+    virtual void Disable();
     virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
     virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
     virtual ~CFieldNpc() {}
@@ -312,14 +312,14 @@ public:
     virtual void func_v2(s32 a1);
     virtual void func_v4();
     virtual void func_v5(s32 a1, s32 a2);
-    virtual void func_v8(s32 a1, s32 a2, s32 a3);
-    virtual void func_v9(s32 a1, s32 a2);
-    virtual void func_v10(struct Unk020031ac *a1);
-    virtual Unk020031ac *func_v11();
-    virtual s32 func_v13();
-    virtual s32 func_v14();
-    virtual void func_v19(struct Unk02010a20T *a1);
-    virtual void func_v20(struct Unk02010a20T *a1);
+    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
+    virtual void SetPositionXY(s32 a1, s32 a2);
+    virtual void SetPosition(struct Unk020031ac *a1);
+    virtual Unk020031ac *GetPosition();
+    virtual s32 IsMoving();
+    virtual s32 IsMoveDone();
+    virtual void SaveState(struct Unk02010a20T *a1);
+    virtual void RestoreState(struct Unk02010a20T *a1);
     virtual s32 func_v22(struct Unk020031ac a1);
     virtual void func_v23();
     virtual s32 func_v0(s32 a1, s32 a2);
@@ -327,7 +327,7 @@ public:
     virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);
     virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
     virtual void func_v0(CFieldActor *a1, s32 a2);
-    virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct Unk02010668 *a6, s32 a7);
+    virtual void func_v34(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, struct ActorData *a6, s32 a7);
     virtual void func_v35(s32 a1);
     virtual void func_v36(s32 a1);
     virtual void func_v37(struct Unk020031ac *a1, s32 a2);
@@ -704,7 +704,7 @@ struct UnkStruct_020f6224 {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ CBinaryFile mUnk_0c;
-    /* 24 */ struct Unk02010668 *mUnk_24;
+    /* 24 */ struct ActorData *mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;

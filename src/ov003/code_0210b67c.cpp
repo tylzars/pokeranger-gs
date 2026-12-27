@@ -40,7 +40,7 @@ CSkyDirectionActor::CSkyDirectionActor() {
 }
 
 void CSkyDirectionActor::func_v2(s32 a1) {
-    if (mUnk_04_0 == 0) {
+    if (mEnabled == 0) {
         return;
     }
     CActor::func_v2(a1);
@@ -51,11 +51,11 @@ void CSkyDirectionActor::func_v2(s32 a1) {
 extern "C" s32 SetScaleMatrix2x2(void *a0, s32 a1, s32 a2);
 
 static inline s32 func_ov003_0210b824_inline(CActor *a0) {
-    return a0->mUnk_20.mUnk_2c;
+    return a0->mAnimPlayer.mUnk_2c;
 }
 
 void CSkyDirectionActor::func_v3() {
-    struct Unk0200fe58C *v1;
+    struct ActorCellBank *v1;
     s32 v2;
     CActorDLCell *v5;
     u32 v6;
@@ -69,23 +69,23 @@ void CSkyDirectionActor::func_v3() {
     s32 v14;
     s32 v15;
     s32 spc[4];
-    struct Unk0200da64C *a1;
+    struct ActorAnim *a1;
 
-    if (mUnk_04_0 == 0 || (a1 = mUnk_10) == 0) {
+    if (mEnabled == 0 || (a1 = mAnim) == 0) {
         return;
     }
-    v1 = mUnk_1c->func_0200fe58(a1);
+    v1 = mData->GetCellBank(a1);
     if (!v1) {
         return;
     }
-    v2 = mUnk_20.mUnk_22;
-    CActorDLCell *v4 = v1->mUnk_08[v2];
-    v5 = v1->mUnk_0c ? v1->mUnk_0c[v2] : 0;
+    v2 = mAnimPlayer.mUnk_22;
+    CActorDLCell *v4 = v1->mCells[v2];
+    v5 = v1->mPlainCells ? v1->mPlainCells[v2] : 0;
     if (!v4) {
         return;
     }
-    v6 = mUnk_13c;
-    v7 = mUnk_20.mUnk_48;
+    v6 = mAlpha;
+    v7 = mAnimPlayer.mUnk_48;
     if (v6 < 0x1f) {
         v8 = v7 * v6;
         v7 = v8 / 0x1f;
@@ -93,31 +93,31 @@ void CSkyDirectionActor::func_v3() {
     if (v7 < 0x1000) {
         return;
     }
-    mUnk_148.mUnk_20 = v7 >> 0xc;
-    v9 = func_v11();
-    v10 = v9->mUnk_00 + mUnk_20.mUnk_24.mUnk_00 >> 0xc;
-    v11 = v9->mUnk_04 + mUnk_20.mUnk_24.mUnk_04 -
-              (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08 + func_ov003_0210b824_inline(this)) >>
+    mDrawImp.mAlpha = v7 >> 0xc;
+    v9 = GetPosition();
+    v10 = v9->mUnk_00 + mAnimPlayer.mUnk_24.mUnk_00 >> 0xc;
+    v11 = v9->mUnk_04 + mAnimPlayer.mUnk_24.mUnk_04 -
+              (mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08 + func_ov003_0210b824_inline(this)) >>
           0xc;
-    SetScaleMatrix2x2(spc, mUnk_148.mUnk_18, mUnk_148.mUnk_1c);
+    SetScaleMatrix2x2(spc, mDrawImp.mScaleX, mDrawImp.mScaleY);
     v12 = v11 - 0x60;
     v13 = v10 - 0x80;
     v14 = spc[0] * v13 + spc[2] * v12 >> 0xc;
     v15 = spc[1] * v13 + spc[3] * v12 >> 0xc;
     s32 y = v15 + 0x60;
-    mUnk_148.func_02011598(v14 + 0x80, y, func_v21(), v4, v5, mUnk_144);
-    gRenderer.AddDrawable(&mUnk_148);
+    mDrawImp.UpdateDrawParams(v14 + 0x80, y, GetSortKey(), v4, v5, mElapsedFrames);
+    gRenderer.AddDrawable(&mDrawImp);
 }
 
 void CSkyDirectionActor::func_ov003_0210b998(s32 a1, s32 a2) {
     if (a2 == 0) {
-        mUnk_148.mUnk_18 = a1;
-        mUnk_148.mUnk_1c = a1;
+        mDrawImp.mScaleX = a1;
+        mDrawImp.mScaleY = a1;
         return;
     }
     mUnk_1d4 = 0;
     mUnk_1d8 = a2;
-    mUnk_1dc = mUnk_148.mUnk_18;
+    mUnk_1dc = mDrawImp.mScaleX;
     mUnk_1e0 = a1;
 }
 
@@ -140,18 +140,18 @@ void CSkyDirectionActor::func_ov003_0210b9c4() {
         v4 = mUnk_1dc;
         v3 = v4 + v1 * (mUnk_1e0 - v4) / v2;
     }
-    mUnk_148.mUnk_18 = v3;
-    mUnk_148.mUnk_1c = v3;
+    mDrawImp.mScaleX = v3;
+    mDrawImp.mScaleY = v3;
 }
 
 void CSkyDirectionActor::func_ov003_0210ba24(s32 a1, s32 a2) {
     if (a2 == 0) {
-        mUnk_13c = a1;
+        mAlpha = a1;
         return;
     }
     mUnk_1e4 = 0;
     mUnk_1e6 = a2;
-    mUnk_1e8 = mUnk_13c;
+    mUnk_1e8 = mAlpha;
     mUnk_1ea = a1;
 }
 
@@ -174,7 +174,7 @@ void CSkyDirectionActor::func_ov003_0210ba50() {
         v4 = mUnk_1e8;
         v3 = v4 + v2 * (mUnk_1ea - v4) / v1;
     }
-    mUnk_13c = v3;
+    mAlpha = v3;
 }
 
 CSkyDirectionActor::~CSkyDirectionActor() {}

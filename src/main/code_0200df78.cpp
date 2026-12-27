@@ -39,58 +39,58 @@
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"
 
-struct Unk0200e3c0Z data_020b4d88;
+struct SceneCallbacks gSceneCallbacks;
 
-CSceneManage::CSceneManage() : mUnk_04(0) {}
+CSceneManage::CSceneManage() : mScene(NULL) {}
 
 CSceneManage::~CSceneManage() {
-    if (mUnk_04) {
-        delete mUnk_04;
-        mUnk_04 = 0;
+    if (mScene) {
+        delete mScene;
+        mScene = NULL;
     }
 }
 
-CScene *CSceneManage::func_0200e018(s32 a1) {
-    s32 v1;
-    CScene *v2;
+CScene *CSceneManage::ChangeScene(s32 sceneId) {
+    s32 prevSceneId;
+    CScene *scene;
     void *lo;
     void *hi;
 
-    v1 = -1;
-    if (mUnk_04) {
+    prevSceneId = -1;
+    if (mScene) {
         gTexturePool.DeleteRampTexture();
         gPalettePool.DeleteWhitePalette();
         gTexturePool.Release();
         gPalettePool.Release();
-        if (a1 == -3) {
-            a1 = mUnk_04->mUnk_04;
+        if (sceneId == -3) {
+            sceneId = mScene->mPrevSceneId;
         }
-        v1 = mUnk_04->func_v13();
-        mUnk_04->ReleaseResource();
-        if (mUnk_04) {
-            delete mUnk_04;
-            mUnk_04 = 0;
+        prevSceneId = mScene->func_v13();
+        mScene->ReleaseResource();
+        if (mScene) {
+            delete mScene;
+            mScene = NULL;
         }
-        if (a1 < 0) {
-            a1 = v1;
+        if (sceneId < 0) {
+            sceneId = prevSceneId;
         }
     }
-    if (mUnk_04) {
-        v1 = mUnk_04->func_v13();
-        mUnk_04->ReleaseResource();
-        if (mUnk_04) {
-            delete mUnk_04;
-            mUnk_04 = 0;
+    if (mScene) {
+        prevSceneId = mScene->func_v13();
+        mScene->ReleaseResource();
+        if (mScene) {
+            delete mScene;
+            mScene = NULL;
         }
     }
     gHeaps.ReleaseHeap(2);
     gScreenOamBuffers->Reset();
     gScreenOamBuffers[1].Reset();
-    lo = 0;
-    s32 (**arenaHook)(s32, void **, void **) = data_020b4d88.mUnk_08;
-    hi = 0;
+    lo = NULL;
+    s32 (**arenaHook)(s32, void **, void **) = gSceneCallbacks.mHeapCallback;
+    hi = NULL;
     if (arenaHook && *arenaHook) {
-        (*arenaHook)(a1, &lo, &hi);
+        (*arenaHook)(sceneId, &lo, &hi);
     } else {
         OS_GetArenaLo((OSArenaId) 0);
         lo = (void *) (((u32) OS_GetArenaLo((OSArenaId) 0) + 15) & ~15);
@@ -99,139 +99,139 @@ CScene *CSceneManage::func_0200e018(s32 a1) {
     gHeaps.CreateHeap(2, (s32) lo, (u8 *) hi - lo);
     gHeaps.SetCurrent(2);
     data_020aa7b0.Reset();
-    v2 = (*data_020b4d88.mUnk_0c)(a1);
-    mUnk_04 = v2;
-    v2->mUnk_04 = v1;
-    mUnk_04->InitGraphics();
-    v2 = mUnk_04;
-    v2->mUnk_08 = 0;
-    v2->mUnk_0c = 0;
-    return mUnk_04;
+    scene = (*gSceneCallbacks.mSceneCreator)(sceneId);
+    mScene = scene;
+    scene->mPrevSceneId = prevSceneId;
+    mScene->InitGraphics();
+    scene = mScene;
+    scene->mIsLoaded = FALSE;
+    scene->mUnk_0c = 0;
+    return mScene;
 }
 
-void CSceneManage::func_0200e218() {
-    if (!mUnk_04) {
+void CSceneManage::ReleaseScene() {
+    if (!mScene) {
         return;
     }
-    mUnk_04->func_v13();
-    mUnk_04->ReleaseResource();
-    if (!mUnk_04) {
+    mScene->func_v13();
+    mScene->ReleaseResource();
+    if (!mScene) {
         return;
     }
-    delete mUnk_04;
-    mUnk_04 = 0;
+    delete mScene;
+    mScene = NULL;
 }
 
-s32 CSceneManage::func_0200e270() {
-    CScene *v1;
+BOOL CSceneManage::LoadScene() {
+    CScene *scene;
 
-    v1 = mUnk_04;
-    if (v1 && v1->mUnk_08 == 0) {
-        return v1->func_v11();
+    scene = mScene;
+    if (scene && scene->mIsLoaded == 0) {
+        return scene->func_v11();
     }
-    return 1;
+    return TRUE;
 }
 
-s32 CSceneManage::func_0200e2a4() {
-    CScene *v1;
-    s32 v2;
+s32 CSceneManage::Update() {
+    CScene *scene;
+    s32 isLoaded;
 
-    v1 = mUnk_04;
-    if (v1) {
-        v2 = v1->mUnk_08;
-        if (v2 != 0) {
-            return v1->func_v2();
+    scene = mScene;
+    if (scene) {
+        isLoaded = scene->mIsLoaded;
+        if (isLoaded != 0) {
+            return scene->func_v2();
         }
     }
     return -2;
 }
 
-void CSceneManage::func_0200e2d0() {
-    CScene *v1;
-    s32 v2;
+void CSceneManage::Draw() {
+    CScene *scene;
+    s32 isLoaded;
 
-    v1 = mUnk_04;
-    if (!v1 || (v2 = v1->mUnk_08) == 0) {
+    scene = mScene;
+    if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
         return;
     }
-    v1->func_v3();
+    scene->func_v3();
 }
 
-void CSceneManage::func_0200e2f8() {
-    CScene *v1;
-    s32 v2;
+void CSceneManage::UpdateAfterDraw() {
+    CScene *scene;
+    s32 isLoaded;
 
-    v1 = mUnk_04;
-    if (!v1 || (v2 = v1->mUnk_08) == 0) {
+    scene = mScene;
+    if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
         return;
     }
-    v1->func_v4();
+    scene->func_v4();
 }
 
 void CSceneManage::func_0200e320() {
-    CScene *v1;
-    s32 v2;
+    CScene *scene;
+    s32 isLoaded;
 
-    v1 = mUnk_04;
-    if (!v1 || (v2 = v1->mUnk_08) == 0) {
+    scene = mScene;
+    if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
         return;
     }
-    v1->func_v5();
+    scene->func_v5();
 }
 
-void CSceneManage::func_0200e348() {
-    CScene *v1;
-    s32 v2;
+void CSceneManage::UpdateBeforeVBlank() {
+    CScene *scene;
+    s32 isLoaded;
 
-    v1 = mUnk_04;
-    if (!v1 || (v2 = v1->mUnk_08) == 0) {
+    scene = mScene;
+    if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
         return;
     }
-    v1->func_v6();
+    scene->func_v6();
 }
 
-void CSceneManage::func_0200e370(s32 a1) {
-    CScene *v1;
-    s32 v2;
+void CSceneManage::UpdateAfterVBlank(s32 unused) {
+    CScene *scene;
+    s32 isLoaded;
 
-    v1 = mUnk_04;
-    if (!v1 || (v2 = v1->mUnk_08) == 0) {
+    scene = mScene;
+    if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
         return;
     }
-    (*(struct Unk01ff8050B **) v1)->mUnk_1c(v1);
+    (*(struct Unk01ff8050B **) scene)->mUnk_1c(scene);
 }
 
-void CSceneManage::func_0200e398() {
-    CScene *v1;
-    s32 v2;
+void CSceneManage::UpdateAtLoopEnd() {
+    CScene *scene;
+    s32 isLoaded;
 
-    v1 = mUnk_04;
-    if (!v1 || (v2 = v1->mUnk_08) == 0) {
+    scene = mScene;
+    if (!scene || (isLoaded = scene->mIsLoaded) == 0) {
         return;
     }
-    v1->func_v8();
+    scene->func_v8();
 }
 
-void func_0200e3c0(CSceneManage *a0, CScene *(*a1)(s32)) {
-    s32 v1;
+void SetSceneCreator(CSceneManage *manage, CScene *(*creator)(s32)) {
+    s32 prevHeap;
 
-    if (!data_020b4d88.mUnk_0c) {
-        v1 = GetCurrentHeap();
+    if (!gSceneCallbacks.mSceneCreator) {
+        prevHeap = GetCurrentHeap();
         SetCurrentHeap(0);
-        data_020b4d88.mUnk_0c = (CScene * (**) (s32)) AllocMemory(4, 4);
-        SetCurrentHeap(v1);
+        gSceneCallbacks.mSceneCreator = (CScene * (**) (s32)) AllocMemory(4, 4);
+        SetCurrentHeap(prevHeap);
     }
-    *data_020b4d88.mUnk_0c = a1;
+    *gSceneCallbacks.mSceneCreator = creator;
 }
 
-void func_0200e418(CSceneManage *a0, s32 (*a1)(s32, void **, void **)) {
-    s32 v1;
+void StoreSceneHeapCallback(CSceneManage *manage, s32 (*callback)(s32, void **, void **)) {
+    s32 prevHeap;
 
-    if (!data_020b4d88.mUnk_08) {
-        v1 = GetCurrentHeap();
+    if (!gSceneCallbacks.mHeapCallback) {
+        prevHeap = GetCurrentHeap();
         SetCurrentHeap(0);
-        data_020b4d88.mUnk_08 = (s32(**)(s32, void **, void **)) AllocMemory(4, 4);
-        SetCurrentHeap(v1);
+        gSceneCallbacks.mHeapCallback = (s32(**)(s32, void **, void **)) AllocMemory(4, 4);
+        SetCurrentHeap(prevHeap);
     }
-    *data_020b4d88.mUnk_08 = a1;
+    *gSceneCallbacks.mHeapCallback = callback;
 }

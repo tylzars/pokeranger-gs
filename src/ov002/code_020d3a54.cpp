@@ -112,7 +112,7 @@ s32 CFieldTargetLineHandle::func_v2(CFieldContext *a1, s32 a2, s32 a3) {
     mUnk_70.mUnk_18 = a2;
     mUnk_70.mUnk_1c = a3;
     if (mUnk_28) {
-        mUnk_28->func_v9(a2, a3);
+        mUnk_28->SetPositionXY(a2, a3);
     }
     mUnk_a8 = 1;
     return TRUE;
@@ -137,7 +137,7 @@ void CFieldTargetLineHandle::func_ov002_020d3c7c(Unk020031ac *a1) {
     }
     for (v2 = 0; v2 < 0x11; v2++) {
         v3 = mUnk_2c[v2];
-        if (v3 && v3->mUnk_04_0 == 1) {
+        if (v3 && v3->mEnabled == 1) {
             v3->func_v3();
         }
     }
@@ -152,7 +152,7 @@ void CFieldTargetLineHandle::func_ov002_020d3d10() {
 
     for (s32 i = 0; i < 0x11; i++) {
         if (line->mUnk_2c[i]) {
-            line->mUnk_2c[i]->func_v7();
+            line->mUnk_2c[i]->Disable();
         }
     }
     Unk020031ac diff;
@@ -180,8 +180,8 @@ void CFieldTargetLineHandle::func_ov002_020d3d10() {
             line->mUnk_18 += line->mUnk_08;
             radius += 0x10000;
             if (line->mUnk_2c[i]) {
-                line->mUnk_2c[i]->func_v9(line->mUnk_14, line->mUnk_18);
-                line->mUnk_2c[i]->func_v6();
+                line->mUnk_2c[i]->SetPositionXY(line->mUnk_14, line->mUnk_18);
+                line->mUnk_2c[i]->Enable();
             }
         }
     }

@@ -84,14 +84,14 @@ void CSkyShotObject::func_ov003_02112390() {
         v3 = FX_Mul(v3, v7);
         mUnk_2a4.mUnk_214 = v3;
     }
-    mUnk_148.mUnk_18 = v3;
-    mUnk_148.mUnk_1c = v3;
+    mDrawImp.mScaleX = v3;
+    mDrawImp.mScaleY = v3;
     s32 v8 = mUnk_1d8->func_ov003_02100998(&sp14);
-    mUnk_130 = 0xc00 - (v8 >> 0xc);
+    mFixedSortKey = 0xc00 - (v8 >> 0xc);
     s32 sp4;
     s32 sp0;
     mUnk_1d8->func_ov003_021007a8(&sp14, &sp4, &sp0);
-    func_v9(sp4 << 0xc, sp0 << 0xc);
+    SetPositionXY(sp4 << 0xc, sp0 << 0xc);
     if (v3 >= 0) {
         if (v8 < 0) {
             v8 = -v8;
@@ -100,13 +100,13 @@ void CSkyShotObject::func_ov003_02112390() {
             return;
         }
     }
-    func_v7();
+    Disable();
 }
 
 void CSkyShotObject::func_ov003_02112524() {
     s32 v2 = ++mUnk_290;
     if (v2 >= mUnk_298) {
-        func_v7();
+        Disable();
         return;
     }
     if (v2 <= mUnk_294) {
@@ -151,7 +151,7 @@ void CSkyShotObject::func_ov003_021125ec() {
         return;
     }
     mUnk_1d8->func_ov003_021007a8(&spc, &sp8, &sp4);
-    func_v9(sp8 << 0xc, sp4 << 0xc);
+    SetPositionXY(sp8 << 0xc, sp4 << 0xc);
     if ((v3->mUnk_e48 & 0x80) == 0) {
         return;
     }
@@ -160,7 +160,7 @@ void CSkyShotObject::func_ov003_021125ec() {
     }
     mUnk_1e8 = (mUnk_1e8 | 0x80000000) & ~2;
     v3->mUnk_18.func_ov003_0210d4b4(0, 0, 0x3c, mUnk_25c);
-    func_v7();
+    Disable();
 }
 
 s32 CSkyActor::func_ov003_021126e8(CSkyActor *a1) {
@@ -213,10 +213,10 @@ s32 CSkyActor::func_ov003_021127bc(s32 a1) {
     s32 v2 = -a1;
 
     if ((mUnk_1e8 & 0x40000000) != 0) {
-        if (!func_ov003_021127bc_inline(func_v11(), v2, v2, v3, v4)) {
+        if (!func_ov003_021127bc_inline(GetPosition(), v2, v2, v3, v4)) {
             return 1;
         }
-    } else if (func_ov003_021127bc_inline(func_v11(), v2, v2, v3, v4)) {
+    } else if (func_ov003_021127bc_inline(GetPosition(), v2, v2, v3, v4)) {
         mUnk_1e8 |= 0x40000000;
     }
     return 0;

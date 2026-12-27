@@ -62,7 +62,7 @@ void CFieldActorManage::func_ov002_02105c3c() {
     v1 = 0;
     for (; v1 < mUnk_04; v1++) {
         v2 = (CFieldNpc *) mUnk_08[v1];
-        if (v2 && v2->mUnk_04_0 != 0) {
+        if (v2 && v2->mEnabled != 0) {
             switch (v2->mUnk_1d8.mUnk_3b4) {
                 case 7:
                 case 8:

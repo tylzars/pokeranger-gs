@@ -95,7 +95,7 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
                 return;
             }
             GX_SetBankForSubBG(4);
-            (mUnk_10.func_02012dd0(1))->func_v7();
+            (mUnk_10.func_02012dd0(1))->Disable();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x4);
             data_020b6d20.mUnk_c14 = 0x7fff;
@@ -140,7 +140,7 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
             }
             GXS_SetVisiblePlane(0x10);
             mUnk_0c->func_02020abc();
-            (mUnk_10.func_02012dd0(1))->func_v6();
+            (mUnk_10.func_02012dd0(1))->Enable();
             v1->func_020224f0(0, 0xf, 1);
             v1->func_020224f0(1, 0xf, 1);
             mUnk_04 = 1;
@@ -169,10 +169,10 @@ void CSignMemoOverwriteState::func_v3() {
 }
 
 void CSignMemoOverwriteState::func_v11(CSignMemoContext *a1) {
-    struct Unk02010668 *v1;
+    struct ActorData *v1;
     s32 v2;
 
-    v1 = a1->mUnk_18.func_0200e724(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
+    v1 = a1->mUnk_18.FindOrLoadData(0x1900, 0xff, 5, 0, 0, 0, 0, 0, 0);
     mUnk_c90.func_ov030_020d4fa0();
     mUnk_c90.func_0203ead4(v1);
     mUnk_c90.mUnk_c28 = 0x666;

@@ -89,19 +89,19 @@ public:
     BOOL func_02020f50(Unk0201fd68D *a1);
     void func_02020f70(s32 a1);
     void func_02021070();
-    struct Unk02010668 *func_020212f8(s32 a1, s32 a2);
+    struct ActorData *func_020212f8(s32 a1, s32 a2);
     s32 func_02021394(s32 a1);
     void func_020215a8(s32 a1);
 
     /* 34a4 */ CActorDataManage mUnk_34a4;
-    /* 34dc */ struct Unk02010668 *mUnk_34dc;
-    /* 34e0 */ struct Unk02010668 *mUnk_34e0;
-    /* 34e4 */ struct Unk02010668 *mUnk_34e4;
+    /* 34dc */ struct ActorData *mUnk_34dc;
+    /* 34e0 */ struct ActorData *mUnk_34e0;
+    /* 34e4 */ struct ActorData *mUnk_34e4;
     /* 34e8 */ CActorManage mUnk_34e8;
     /* 34fc */ Unk0201fd68C mUnk_34fc;
     /* 350c */ Unk0201fd68C mUnk_350c;
     /* 351c */ Unk0201fd68C mUnk_351c;
-    /* 352c */ struct Unk02010668 *mUnk_352c[2];
+    /* 352c */ struct ActorData *mUnk_352c[2];
     /* 3534 */ s32 mUnk_3534;
     /* 3538 */ s32 mUnk_3538;
     /* 353c */ s16 mUnk_353c;

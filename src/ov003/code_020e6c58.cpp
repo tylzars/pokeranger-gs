@@ -163,16 +163,16 @@ void CCaptureDeltaChargePoint::func_v3(IDrawableListener *a1) {
     a1->OnDrawDone();
 }
 
-void UnkStruct_020dce30::func_ov003_020e6f5c(Unk02010668 *a1) {
-    mUnk_10.func_02010668(a1, 0);
+void UnkStruct_020dce30::func_ov003_020e6f5c(ActorData *a1) {
+    mUnk_10.SetData(a1, 0);
     mUnk_10.func_v5(2, 1);
-    mUnk_10.mUnk_128 = 1;
-    mUnk_10.mUnk_130 = 0x801;
+    mUnk_10.mUsesFixedSortKey = 1;
+    mUnk_10.mFixedSortKey = 0x801;
 }
 
 void UnkStruct_020dce30::func_ov003_020e6f9c(s32 a1) {
     mUnk_0c = a1;
-    mUnk_10.mUnk_148.mUnk_21 = a1;
+    mUnk_10.mDrawImp.mPaletteNumber = a1;
 }
 
 void UnkStruct_020dce30::func_ov003_020e6fa8(s32 a1, s32 a2) {
@@ -192,8 +192,8 @@ void UnkStruct_020dce30::func_ov003_020e6fc4(s32 a1) {
     s32 v7;
 
     v1 = mUnk_00;
-    mUnk_10.mUnk_148.mUnk_18 = v1;
-    mUnk_10.mUnk_148.mUnk_1c = v1;
+    mUnk_10.mDrawImp.mScaleX = v1;
+    mUnk_10.mDrawImp.mScaleY = v1;
     v2 = a1;
     mUnk_1e4.mUnk_14 = mUnk_00;
     if (!data_ov003_0211e224->func_ov003_020d40cc()) {
@@ -201,7 +201,7 @@ void UnkStruct_020dce30::func_ov003_020e6fc4(s32 a1) {
     }
     switch (v2) {
         case 0:
-            mUnk_10.func_v9(mUnk_04, mUnk_08);
+            mUnk_10.SetPositionXY(mUnk_04, mUnk_08);
             mUnk_10.func_v3();
             break;
         case 1:

@@ -198,18 +198,18 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
             if (!v19) {
                 return 0;
             }
-            return v19->func_v11()->mUnk_00;
+            return v19->GetPosition()->mUnk_00;
         case 9:
             v20 = v2->mUnk_188;
             if (!v20) {
                 return 0;
             }
-            return v20->func_v11()->mUnk_04;
+            return v20->GetPosition()->mUnk_04;
         case 0xa:
-            return v2->mUnk_188->mUnk_124;
+            return v2->mUnk_188->mFacingAngle;
         case 0xb:
             v21 = v2->mUnk_188;
-            return v21->mUnk_f0.mUnk_04 + v21->mUnk_f0.mUnk_08;
+            return v21->mHeightMotion.mUnk_04 + v21->mHeightMotion.mUnk_08;
         case 0x11:
             return v2->mUnk_180->mUnk_1a[a0->mUnk_08];
         case 0x15:

@@ -83,7 +83,7 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
 
     switch (mUnk_04) {
         case 0:
-            a1->func_v11(-1)->func_02010968(0x4000);
+            a1->func_v11(-1)->SetFacingAngle(0x4000);
             if (!data_020bd32c.func_0205c3a4_inline2()) {
                 mUnk_14.func_ov002_020f6258(&a1->mUnk_1ea4, 0x6ab, 0x6001, 5, 0, 0, 0, 0, 0, 0);
             } else {
@@ -101,14 +101,14 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
         case 2: {
             mUnk_10 = data_ov002_02126138.func_02012934(NULL, 1);
 
-            struct Unk020031ac *p = a1->func_v11(-1)->func_v11();
+            struct Unk020031ac *p = a1->func_v11(-1)->GetPosition();
 
-            mUnk_10->func_v9(p->mUnk_00, a1->func_v11(-1)->func_v11()->mUnk_04);
-            mUnk_10->func_02010668(mUnk_0c, 0);
+            mUnk_10->SetPositionXY(p->mUnk_00, a1->func_v11(-1)->GetPosition()->mUnk_04);
+            mUnk_10->SetData(mUnk_0c, 0);
             mUnk_10->func_v5(1, 0);
-            mUnk_10->func_02010968(0x4000);
-            mUnk_10->func_v6();
-            a1->func_v11(-1)->func_v7();
+            mUnk_10->SetFacingAngle(0x4000);
+            mUnk_10->Enable();
+            a1->func_v11(-1)->Disable();
             data_020b617c.func_02021d6c(0xea);
             data_020b617c.func_0202208c(0x23);
             mUnk_08 = !data_020bd32c.func_0205c3a4_inline2() ? 13 : 10;
@@ -124,11 +124,11 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_04 = 4;
             break;
         case 4:
-            if (!mUnk_10->mUnk_20.func_ov003_020efebc_inline()) {
+            if (!mUnk_10->mAnimPlayer.func_ov003_020efebc_inline()) {
                 break;
             }
             mUnk_10->func_v5(0x4000, 0);
-            mUnk_10->mUnk_f0.func_02013d90(0x100000, 90, 0);
+            mUnk_10->mHeightMotion.func_02013d90(0x100000, 90, 0);
             data_020b617c.func_02021d6c(0xe9);
             data_020b617c.func_0202208c(0x22);
             data_020b61b0.func_02022538(0, 15, 2);
@@ -140,7 +140,7 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
                 break;
             }
             data_ov002_02126138.func_v5(mUnk_10);
-            a1->mUnk_1ea4.func_0200e978();
+            a1->mUnk_1ea4.DeleteAllData();
             if (a1->mUnk_1f2c < 0) {
                 a1->mUnk_1f2c = 7;
             }

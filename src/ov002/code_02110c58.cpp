@@ -75,17 +75,17 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             a1->func_v7(a1->mUnk_1f68, a1->mUnk_1f6a, v2);
             mUnk_10 = 3;
             a1->func_ov002_0210dc4c(v2);
-            v5 = (v1->func_v11());
+            v5 = (v1->GetPosition());
             v1->mUnk_894.mUnk_00 = v5->mUnk_00;
             v1->mUnk_894.mUnk_04 = v5->mUnk_04;
-            v6 = (v1->func_v11());
-            v1->mUnk_b0.mUnk_14.mUnk_00 = v6->mUnk_00;
-            v1->mUnk_b0.mUnk_14.mUnk_04 = v6->mUnk_04;
+            v6 = (v1->GetPosition());
+            v1->mMover.mUnk_14.mUnk_00 = v6->mUnk_00;
+            v1->mMover.mUnk_14.mUnk_04 = v6->mUnk_04;
             v7 = ((CCommuContext *) a1)->mUnk_2434;
             if (v7 != 0) {
                 v7->func_0204c1c8();
-                v8 = (int *) (v1->func_v11());
-                v7->func_0204c16c(*v8 >> 0xc, v1->func_v11()->mUnk_04 >> 0xc);
+                v8 = (int *) (v1->GetPosition());
+                v7->func_0204c16c(*v8 >> 0xc, v1->GetPosition()->mUnk_04 >> 0xc);
             }
             gBinaryFileLoadManage->SetAsync(1, "CommuFieldMapJumpState.cpp", 0x6c, __FUNCTION__);
             mUnk_10 = 3;

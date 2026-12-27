@@ -19,8 +19,8 @@ public:
 
     void func_02056878(struct Unk02055da8C *a1);
     virtual void func_v2(s32 a1);
-    virtual void func_v19(struct Unk02010a20T *a1);
-    virtual void func_v20(struct Unk02010a20T *a1);
+    virtual void SaveState(struct Unk02010a20T *a1);
+    virtual void RestoreState(struct Unk02010a20T *a1);
     virtual void func_v24() {
         func_020568f4();
         func_02056a44();

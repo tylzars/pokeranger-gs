@@ -59,7 +59,7 @@ static inline BOOL func_0201fd68_inline3(StrokePointList *a0) {
 }
 
 static inline BOOL func_0201fd68_inline4(CActor *a0) {
-    return a0->mUnk_20.mUnk_04 == 0;
+    return a0->mAnimPlayer.mUnk_04 == 0;
 }
 
 void UnkStruct_0201fa34::func_0201fd68() {
@@ -76,8 +76,8 @@ void UnkStruct_0201fa34::func_0201fd68() {
     mUnk_346c = 0;
     if (v1->mPressed != 0 && mUnk_3470 == 1) {
         if (mUnk_3540 == 0) {
-            mUnk_34fc.mUnk_00->func_v6();
-            mUnk_350c.mUnk_00->func_v6();
+            mUnk_34fc.mUnk_00->Enable();
+            mUnk_350c.mUnk_00->Enable();
         }
         mUnk_3544 = 1;
         mUnk_3474 = -1;
@@ -94,9 +94,9 @@ void UnkStruct_0201fa34::func_0201fd68() {
         mUnk_1148.mCount = 0;
         data_020b6d20.func_0203eb9c(v1->mX << 12, v1->mY << 12);
         func_0201fd68_inline(&mUnk_1148, v1->mX, v1->mY);
-        mUnk_34fc.mUnk_00->func_v9(v1->mX << 12, v1->mY << 12);
-        mUnk_350c.mUnk_00->func_v9(v1->mX << 12, v1->mY << 12);
-        mUnk_351c.mUnk_00->func_v9(v1->mX << 12, v1->mY << 12);
+        mUnk_34fc.mUnk_00->SetPositionXY(v1->mX << 12, v1->mY << 12);
+        mUnk_350c.mUnk_00->SetPositionXY(v1->mX << 12, v1->mY << 12);
+        mUnk_351c.mUnk_00->SetPositionXY(v1->mX << 12, v1->mY << 12);
         mUnk_3488 = v1->mX;
         mUnk_348a = v1->mY;
         mUnk_353c = v1->mX;
@@ -146,7 +146,7 @@ void UnkStruct_0201fa34::func_0201fd68() {
             mUnk_3470 = 2;
             v2 = data_020b6d20.mUnk_c08;
             if (data_020b6d20.func_0203eb9c(v1->mX << 12, v1->mY << 12) == 1) {
-                mUnk_34fc.mUnk_00->func_v9(v1->mX << 12, v1->mY << 12);
+                mUnk_34fc.mUnk_00->SetPositionXY(v1->mX << 12, v1->mY << 12);
                 if (v2 != data_020b6d20.mUnk_c08) {
                     s32 v6;
                     s32 v7;
@@ -218,9 +218,9 @@ void UnkStruct_0201fa34::func_0201fd68() {
         data_020b617c.func_020220ac(0xf3, 0);
         mUnk_34fc.func_0201fd68_inline(0);
         func_02020d30(0);
-        mUnk_34fc.mUnk_00->func_v7();
-        mUnk_350c.mUnk_00->func_v7();
-        mUnk_351c.mUnk_00->func_v7();
+        mUnk_34fc.mUnk_00->Disable();
+        mUnk_350c.mUnk_00->Disable();
+        mUnk_351c.mUnk_00->Disable();
         mUnk_3544 = 0;
         v12 = mUnk_1154[mUnk_32dc].mUnk_1010;
         v13 = mUnk_1154[mUnk_32dc].mUnk_1014;
@@ -414,11 +414,11 @@ void UnkStruct_0201fa34::func_02020abc() {
     func_02020d10(0);
     func_02020d30(0);
     v2 = mUnk_34fc.mUnk_00;
-    v2->func_v7();
+    v2->Disable();
     v3 = mUnk_350c.mUnk_00;
-    v3->func_v7();
+    v3->Disable();
     v4 = mUnk_351c.mUnk_00;
-    v4->func_v7();
+    v4->Disable();
     mUnk_3544 = 0;
     mUnk_3484 = 1;
     mUnk_3470 = 4;
@@ -509,12 +509,12 @@ void UnkStruct_0201fa34::func_02020d30(s32 a1) {
         return;
     }
     if (a1 == 0) {
-        mUnk_350c.mUnk_00->func_v6();
-        mUnk_351c.mUnk_00->func_v7();
+        mUnk_350c.mUnk_00->Enable();
+        mUnk_351c.mUnk_00->Disable();
         return;
     }
-    mUnk_350c.mUnk_00->func_v7();
-    mUnk_351c.mUnk_00->func_v6();
+    mUnk_350c.mUnk_00->Disable();
+    mUnk_351c.mUnk_00->Enable();
 }
 
 void UnkStruct_0201fa34::func_02020d98() {
@@ -586,51 +586,51 @@ void UnkStruct_0201fa34::func_02021070() {
     CActor *v7;
 
     mUnk_34e8.func_02012868();
-    mUnk_34a4.func_0200e588();
-    mUnk_34a4.func_0200e4f0(0x20);
+    mUnk_34a4.Release();
+    mUnk_34a4.Init(0x20);
     mUnk_34e8.func_v3(0x20);
     MI_CpuFill8(&mUnk_34dc, 0, 0xc);
     MI_CpuFill8(&mUnk_34fc, 0, 0x30);
     mUnk_34dc = func_020212f8(0x18fc, 0xf);
     v3 = mUnk_34e8.func_02012934(0, 1);
     if (v3) {
-        v3->func_02010668(mUnk_34dc, 0);
-        v3->func_v9(0x80000, 0x60000);
-        v3->mUnk_14 = 0x1000;
-        v3->func_v7();
-        v3->mUnk_128 = 1;
-        v3->mUnk_130 = 0x3000;
+        v3->SetData(mUnk_34dc, 0);
+        v3->SetPositionXY(0x80000, 0x60000);
+        v3->mAnimSpeed = 0x1000;
+        v3->Disable();
+        v3->mUsesFixedSortKey = 1;
+        v3->mFixedSortKey = 0x3000;
     }
     mUnk_34fc.mUnk_00 = v3;
     mUnk_34fc.func_0201fd68_inline(0);
     mUnk_34e0 = func_020212f8(0x1900, 0xf);
     v5 = mUnk_34e8.func_02012934(0, 1);
     if (v5) {
-        v5->func_02010668(mUnk_34e0, 0);
-        v5->func_v9(0x80000, 0x60000);
-        v5->mUnk_14 = 0x1000;
-        v5->func_v7();
-        v5->mUnk_128 = 1;
-        v5->mUnk_130 = 0x2000;
+        v5->SetData(mUnk_34e0, 0);
+        v5->SetPositionXY(0x80000, 0x60000);
+        v5->mAnimSpeed = 0x1000;
+        v5->Disable();
+        v5->mUsesFixedSortKey = 1;
+        v5->mFixedSortKey = 0x2000;
     }
     mUnk_350c.mUnk_00 = v5;
     mUnk_350c.func_0201fd68_inline(1);
     mUnk_34e4 = func_020212f8(0x1901, 0xf);
     v7 = mUnk_34e8.func_02012934(0, 1);
     if (v7) {
-        v7->func_02010668(mUnk_34e4, 0);
-        v7->func_v9(0x80000, 0x60000);
-        v7->mUnk_14 = 0x1000;
-        v7->func_v7();
-        v7->mUnk_128 = 1;
-        v7->mUnk_130 = 0x2000;
+        v7->SetData(mUnk_34e4, 0);
+        v7->SetPositionXY(0x80000, 0x60000);
+        v7->mAnimSpeed = 0x1000;
+        v7->Disable();
+        v7->mUsesFixedSortKey = 1;
+        v7->mFixedSortKey = 0x2000;
     }
     mUnk_351c.mUnk_00 = v7;
     mUnk_351c.func_0201fd68_inline(1);
 }
 
-struct Unk02010668 *UnkStruct_0201fa34::func_020212f8(s32 a1, s32 a2) {
-    return mUnk_34a4.func_0200e724(a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
+struct ActorData *UnkStruct_0201fa34::func_020212f8(s32 a1, s32 a2) {
+    return mUnk_34a4.FindOrLoadData(a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
 }
 
 UnkStruct_02021334::UnkStruct_02021334() {}

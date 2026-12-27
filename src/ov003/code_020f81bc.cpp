@@ -227,15 +227,15 @@ void UnkStruct_020edb9cC::func_ov003_020f85d8() {
 }
 
 void UnkStruct_020edb9cC::func_ov003_020f85e4(CCaptureActorDataManage *a1) {
-    Unk02010668 *v2;
+    ActorData *v2;
     s32 v1;
     CActor *v3;
     CActor *v4;
 
-    v2 = a1->func_0200e61c(0x18df, 0xff, 0x45);
+    v2 = a1->FindData(0x18df, 0xff, 0x45);
     v3 = mUnk_00;
     for (v1 = 0; v1 < 2; v1++) {
-        v3->func_02010668(v2, 0);
+        v3->SetData(v2, 0);
         v3++;
     }
     mUnk_00[0].func_v5(1, 0);
@@ -267,8 +267,8 @@ void UnkStruct_020edb9cC::func_ov003_020f8668(s32 a1) {
                 v7 = (((s64) v4 << 0xc) / v5);
                 v8 = FX_Mul(v6, v7) >> 4;
                 mUnk_52c = v8;
-                mUnk_00[1].mUnk_148.mUnk_18 = v8;
-                mUnk_00[1].mUnk_148.mUnk_1c = v8;
+                mUnk_00[1].mDrawImp.mScaleX = v8;
+                mUnk_00[1].mDrawImp.mScaleY = v8;
                 mUnk_530 = mUnk_530 - 1;
             }
             mUnk_00[0].func_v2(a1);
@@ -303,27 +303,27 @@ static inline struct Unk020031ac func_ov003_020f8770_xy(Unkov003_020e16d0V v) {
     return v;
 }
 static inline void func_ov003_020f8770_put(CActor *a, struct Unk020031ac p) {
-    a->func_v9(p.mUnk_00, p.mUnk_04);
+    a->SetPositionXY(p.mUnk_00, p.mUnk_04);
 }
 // non-matching: frame, sched
 void UnkStruct_020edb9cC::func_ov003_020f8770(CCapturePokemon *a1, u16 a2) {
     mUnk_534 = 1;
     mUnk_530 = a2;
     mUnk_532 = a2;
-    Unk020031ac *v1 = a1->func_v11();
-    mUnk_00[0].func_v9(v1->mUnk_00, a1->func_v11()->mUnk_04);
+    Unk020031ac *v1 = a1->GetPosition();
+    mUnk_00[0].SetPositionXY(v1->mUnk_00, a1->GetPosition()->mUnk_04);
     Unkov003_020e16d0V v = func_ov003_020f8770_pos(a1);
     mUnk_528 = v.mUnk_08 + 0x8000;
     Unkov003_020e16d0V w = func_ov003_020f8770_pos(a1);
     func_ov003_020f8770_put(&mUnk_00[1], func_ov003_020f8770_xy(w));
-    mUnk_00[1].func_v9(a1->func_v11()->mUnk_00, a1->func_v11()->mUnk_04 + 0x199);
-    mUnk_00[1].mUnk_12c = 0x10;
-    mUnk_00[1].mUnk_f0.mUnk_04 = a1->mUnk_f0.mUnk_04 + a1->mUnk_f0.mUnk_08 + 0x8000;
-    mUnk_00[1].mUnk_148.mUnk_8a = 0x26;
-    mUnk_00[1].mUnk_13c = 0x10;
+    mUnk_00[1].SetPositionXY(a1->GetPosition()->mUnk_00, a1->GetPosition()->mUnk_04 + 0x199);
+    mUnk_00[1].mSortOffsetY = 0x10;
+    mUnk_00[1].mHeightMotion.mUnk_04 = a1->mHeightMotion.mUnk_04 + a1->mHeightMotion.mUnk_08 + 0x8000;
+    mUnk_00[1].mDrawImp.mPolygonId = 0x26;
+    mUnk_00[1].mAlpha = 0x10;
     mUnk_52c = 0;
-    mUnk_00[1].mUnk_148.mUnk_18 = 0;
-    mUnk_00[1].mUnk_148.mUnk_1c = 0;
+    mUnk_00[1].mDrawImp.mScaleX = 0;
+    mUnk_00[1].mDrawImp.mScaleY = 0;
 }
 void UnkStruct_020edb9cC::func_ov003_020f88b0() {
     mUnk_534 = 2;

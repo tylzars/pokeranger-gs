@@ -232,7 +232,7 @@ void CCommuWirelessScene::func_02047974() {
         }
         p->mUnk_00.mUnk_05 = data_020b99f8->func_v17();
     }
-    if (mUnk_334.mUnk_04 != NULL && mUnk_334.mUnk_04->mUnk_08 == 0) {
+    if (mUnk_334.mScene != NULL && mUnk_334.mScene->mIsLoaded == 0) {
         return;
     }
     s32 t = data_020b99f8->func_02043d20(m);

@@ -221,7 +221,7 @@ s32 func_ov002_02118e14(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        v1->mUnk_148.func_02011558();
+        v1->mDrawImp.ClearOutline();
     }
     data_020b4da4.func_0201cec8();
     return 0;
@@ -364,7 +364,7 @@ s32 func_ov002_02119120(struct UnkS32x3 *a0) {
     if (v1) {
         sp0.mUnk_00 = v2;
         sp0.mUnk_04 = v3;
-        v1->func_v12(&sp0, 0x1000);
+        v1->StartMoveBySpeed(&sp0, 0x1000);
     }
     return 0;
 }
@@ -381,7 +381,7 @@ s32 func_ov002_02119178(struct UnkS32x3 *a0) {
     if (v1) {
         sp0.mUnk_00 = v2;
         sp0.mUnk_04 = v3;
-        v1->func_v12(&sp0, 0x1ccc);
+        v1->StartMoveBySpeed(&sp0, 0x1ccc);
     }
     return 0;
 }
@@ -398,7 +398,7 @@ s32 func_ov002_021191d4(struct UnkS32x3 *a0) {
     if (v1) {
         sp0.mUnk_00 = v2;
         sp0.mUnk_04 = v3;
-        v1->func_v12(&sp0, 0x800);
+        v1->StartMoveBySpeed(&sp0, 0x800);
     }
     return 0;
 }
@@ -417,7 +417,7 @@ s32 func_ov002_0211922c(struct Unkov002_02119644 *a0) {
     if (v1) {
         b0.mUnk_04 = v3;
         b0.mUnk_00 = v2;
-        v1->func_v12(&b0, v4);
+        v1->StartMoveBySpeed(&b0, v4);
     }
     return 0;
 }
@@ -427,9 +427,9 @@ s32 func_ov002_02119284(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
-        v1->mUnk_b0.mUnk_00 = 6;
-        v1->mUnk_b0.mUnk_3c = 0;
-        v1->mUnk_b0.mUnk_38 = 0;
+        v1->mMover.mUnk_00 = 6;
+        v1->mMover.mUnk_3c = 0;
+        v1->mMover.mUnk_38 = 0;
     }
     return 0;
 }
@@ -443,7 +443,7 @@ s32 func_ov002_021192b8(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
-        if (v1->func_v13() != 0 || func_ov002_021192b8_inline(v1)) {
+        if (v1->IsMoving() != 0 || func_ov002_021192b8_inline(v1)) {
             return 1;
         }
         return 0;
@@ -460,7 +460,7 @@ s32 func_ov002_02119314(struct Unkov002_02119644 *a0) {
     v2 = a0->mUnk_04 << 0xc;
     v3 = a0->mUnk_08 << 0xc;
     if (v1) {
-        v1->func_v9(v2, v3);
+        v1->SetPositionXY(v2, v3);
     }
     return 0;
 }
@@ -472,7 +472,7 @@ s32 func_ov002_02119350(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->func_v11()->mUnk_00 >> 0xc;
+    return v1->GetPosition()->mUnk_00 >> 0xc;
 }
 
 s32 func_ov002_02119384(s32 *a0) {
@@ -482,7 +482,7 @@ s32 func_ov002_02119384(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->func_v11()->mUnk_04 >> 0xc;
+    return v1->GetPosition()->mUnk_04 >> 0xc;
 }
 
 s32 func_ov002_021193b8(struct Unk020031ac *a0) {
@@ -490,7 +490,7 @@ s32 func_ov002_021193b8(struct Unk020031ac *a0) {
 
     v1 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v1 != 0) {
-        v1->func_02010968((u16) a0->mUnk_04);
+        v1->SetFacingAngle((u16) a0->mUnk_04);
     }
     return 0;
 }
@@ -501,7 +501,7 @@ s32 func_ov002_021193ec(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
-        v2 = v1->mUnk_124;
+        v2 = v1->mFacingAngle;
         if (v2 > 0xf000 || v2 <= 0x1000) {
             return 0;
         }
@@ -530,7 +530,7 @@ s32 func_ov002_02119478(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        v1->func_02010a04(0, 0);
+        v1->SetFacingMode(0, 0);
     }
     return 0;
 }
@@ -540,7 +540,7 @@ s32 func_ov002_021194a4(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        v1->func_02010a04(1, 0);
+        v1->SetFacingMode(1, 0);
     }
     return 0;
 }
@@ -554,7 +554,7 @@ s32 func_ov002_021194d0(struct Unkov002_02119644 *a0) {
     v2 = func_ov002_02118414(a0->mUnk_00, 1);
     v3 = func_ov002_02118414(v1, 1);
     if (v2 && v3) {
-        v2->func_02010980(v3->func_v11());
+        v2->SetFacingToPoint(v3->GetPosition());
     }
     return 0;
 }
@@ -568,7 +568,7 @@ s32 func_ov002_02119520(struct Unk020031ac *a0) {
     v2 = func_ov002_02118414(a0->mUnk_00, 1);
     v3 = func_ov002_02118414(v1, 1);
     if (v2 != 0 && v3 != 0) {
-        v2->func_02010a04(2, v3);
+        v2->SetFacingMode(2, v3);
     }
     return 0;
 }
@@ -578,7 +578,7 @@ s32 func_ov002_02119568(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        v1->func_02010a04(1, 0);
+        v1->SetFacingMode(1, 0);
     }
     return 0;
 }
@@ -592,8 +592,8 @@ s32 func_ov002_02119594(struct Unk020031ac *a0) {
     v2 = func_ov002_02118414(a0->mUnk_00, 1);
     v3 = func_ov002_02118414(v1, 1);
     if (v2 && v3) {
-        v2->func_02010980(v3->func_v11());
-        v3->func_02010980(v2->func_v11());
+        v2->SetFacingToPoint(v3->GetPosition());
+        v3->SetFacingToPoint(v2->GetPosition());
     }
     return 0;
 }
@@ -610,7 +610,7 @@ s32 func_ov002_02119604(struct Unkov002_02119644 *a0) {
     if (v3) {
         b0.mUnk_00 = v1 << 0xc;
         b0.mUnk_04 = v2 << 0xc;
-        v3->func_02010980(&b0);
+        v3->SetFacingToPoint(&b0);
     }
     return 0;
 }
@@ -622,9 +622,9 @@ s32 func_ov002_02119644(struct Unkov002_02119644 *a0) {
     v1 = func_ov002_02118414(a0->mUnk_00, 1);
     v2 = a0->mUnk_04 << 0xc;
     if (v1) {
-        v1->mUnk_f0.mUnk_08 = 0;
-        v1->mUnk_f0.mUnk_00 = v1->mUnk_f0.mUnk_00 & -0x80000001;
-        v1->mUnk_f0.mUnk_04 = v2;
+        v1->mHeightMotion.mUnk_08 = 0;
+        v1->mHeightMotion.mUnk_00 = v1->mHeightMotion.mUnk_00 & -0x80000001;
+        v1->mHeightMotion.mUnk_04 = v2;
     }
     return 0;
 }
@@ -636,7 +636,7 @@ s32 func_ov002_02119688(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08 >> 0xc;
+    return v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08 >> 0xc;
 }
 
 s32 func_ov002_021196b8(s32 *a0) {
@@ -644,7 +644,7 @@ s32 func_ov002_021196b8(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 0);
     if (v1) {
-        v1->func_v6();
+        v1->Enable();
     }
     return 0;
 }
@@ -654,7 +654,7 @@ s32 func_ov002_021196e4(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 0);
     if (v1) {
-        v1->func_v7();
+        v1->Disable();
     }
     return 0;
 }
@@ -666,7 +666,7 @@ s32 func_ov002_02119710(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->mUnk_04_0;
+    return v1->mEnabled;
 }
 
 s32 func_ov002_0211973c(struct Unk020031ac *a0) {
@@ -709,7 +709,7 @@ s32 func_ov002_02119794(struct UnkS32x7 *a0) {
     if (v1) {
         sp8.mUnk_00 = v2 << 0xc;
         sp8.mUnk_04 = v3 << 0xc;
-        v1->mUnk_b0.func_02013af8(&sp8, v4 << 0xc, v5 << 0xc, v6, v7);
+        v1->mMover.func_02013af8(&sp8, v4 << 0xc, v5 << 0xc, v6, v7);
     }
     return 0;
 }
@@ -727,8 +727,8 @@ s32 func_ov002_02119814(struct UnkS32x3 *a0) {
     v3 = func_ov002_02118414(a0->mUnk_00, 1);
     v4 = func_ov002_02118414(v1, 1);
     if (v3 && v1 != 0) {
-        v5 = (v4->func_v11());
-        v6 = (v3->func_v11());
+        v5 = (v4->GetPosition());
+        v6 = (v3->GetPosition());
         if (ComputeApproxLength(v6->mUnk_00 - v5->mUnk_00, v6->mUnk_04 - v5->mUnk_04) <= v2 << 0xc) {
             return 1;
         }
@@ -742,7 +742,7 @@ s32 func_ov002_02119898(s32 *a0) {
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
         v1->func_v5(1, 0);
-        v1->mUnk_14 = 0;
+        v1->mAnimSpeed = 0;
     }
     return 0;
 }
@@ -752,7 +752,7 @@ s32 func_ov002_021198d4(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
-        v1->mUnk_14 = 0x1000;
+        v1->mAnimSpeed = 0x1000;
     }
     return 0;
 }
@@ -774,7 +774,7 @@ s32 func_ov002_0211993c(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
-        v2 = v1->mUnk_20.mUnk_04 == 0;
+        v2 = v1->mAnimPlayer.mUnk_04 == 0;
         return v2 == 0;
     }
     return 0;
@@ -798,7 +798,7 @@ s32 func_ov002_021199bc(struct Unkov002_02119644 *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v2) {
-        v2->mUnk_14 = v1;
+        v2->mAnimSpeed = v1;
     }
     return 0;
 }
@@ -811,9 +811,9 @@ s32 func_ov002_021199e0(struct Unkov002_02119644 *a0) {
     v1 = func_ov002_02118414(a0->mUnk_00, 1);
     v2 = a0->mUnk_04;
     if (v1) {
-        v3 = v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08;
-        v1->mUnk_f0.mUnk_04 = 0;
-        v1->mUnk_f0.func_02013e24(v3, 0, AbsValue((s32) ((((s64) v3 << 0xc) / v2)) >> 0xc));
+        v3 = v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08;
+        v1->mHeightMotion.mUnk_04 = 0;
+        v1->mHeightMotion.func_02013e24(v3, 0, AbsValue((s32) ((((s64) v3 << 0xc) / v2)) >> 0xc));
     }
     return 0;
 }
@@ -829,9 +829,9 @@ s32 func_ov002_02119a50(struct Unkov002_02119644 *a0) {
     v2 = a0->mUnk_04 << 0xc;
     v3 = a0->mUnk_08;
     if (v1) {
-        v4 = v1->mUnk_f0.mUnk_04 + v1->mUnk_f0.mUnk_08;
+        v4 = v1->mHeightMotion.mUnk_04 + v1->mHeightMotion.mUnk_08;
         v5 = v2 - v4;
-        v1->mUnk_f0.func_02013e24(v4, v2, AbsValue((s32) ((((s64) v5 << 0xc) / v3)) >> 0xc));
+        v1->mHeightMotion.func_02013e24(v4, v2, AbsValue((s32) ((((s64) v5 << 0xc) / v3)) >> 0xc));
     }
     return 0;
 }
@@ -847,7 +847,7 @@ s32 func_ov002_02119ac4(struct Unkov002_02119644 *a0) {
     v3 = a0->mUnk_04 << 0xc;
     v4 = a0->mUnk_08 << 0xc;
     if (v1) {
-        v1->mUnk_f0.func_02013ea8(v3, v4, v2);
+        v1->mHeightMotion.func_02013ea8(v3, v4, v2);
     }
     return 0;
 }
@@ -868,8 +868,8 @@ s32 func_ov002_02119afc(struct Unkov002_02119644 *a0) {
     if (v5) {
         b0.mUnk_00 = v1 << 0xc;
         b0.mUnk_04 = v2 << 0xc;
-        v5->mUnk_b0.func_020139a0(&b0, v3);
-        v5->mUnk_f0.func_02013d90(v4 << 0xc, v3, 0);
+        v5->mMover.func_020139a0(&b0, v3);
+        v5->mHeightMotion.func_02013d90(v4 << 0xc, v3, 0);
     }
     return 0;
 }
@@ -882,8 +882,8 @@ s32 func_ov002_02119b58(s32 *a0) {
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
         v2 = 1;
-        v3 = (v1->mUnk_f0.mUnk_00 & 0x80000000) != 0;
-        if (v3 == 0 && v1->func_v13() == 0) {
+        v3 = (v1->mHeightMotion.mUnk_00 & 0x80000000) != 0;
+        if (v3 == 0 && v1->IsMoving() == 0) {
             v2 = 0;
         }
         return v2;
@@ -913,17 +913,17 @@ s32 func_ov002_02119bec(s32 *a0) {
     s32 v1;
     CFieldPartyNpcManage *v2;
     CActor *v3;
-    Unk02010668 *v4;
+    ActorData *v4;
     CFieldContext *v5;
 
     v1 = *a0;
     v2 = &data_ov002_02129858;
     v3 = v2->func_02012e2c(v1);
     if (v3) {
-        v4 = v3->mUnk_1c;
+        v4 = v3->mData;
         v2->func_v5(v3);
         if (v4 && func_02012eb4(v2, v4) == 0 && (v5 = data_ov002_021260e0)) {
-            v5->mUnk_1e34.func_0200e920(v4);
+            v5->mUnk_1e34.DeleteData(v4);
         }
     }
     func_0205ce7c(&data_020bd32c, v1);
@@ -951,7 +951,7 @@ s32 func_ov002_02119cb4(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        v1->mUnk_148.func_02011558();
+        v1->mDrawImp.ClearOutline();
     }
     return 0;
 }
@@ -967,7 +967,7 @@ s32 func_ov002_02119ce4(s32 *a0) {
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
         v2 = &v1->mUnk_5e0;
-        v2->func_v7();
+        v2->Disable();
     }
     return 0;
 }
@@ -1034,10 +1034,10 @@ s32 func_ov002_02119dd8(struct Unkov002_02119644 *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v2) {
-        v3 = v2->mUnk_f0.mUnk_04;
-        v4 = v2->mUnk_f0.mUnk_08;
-        v2->mUnk_f0.mUnk_04 = 0;
-        v2->mUnk_f0.func_02013e78(v3 + v4, 0, 0, v1);
+        v3 = v2->mHeightMotion.mUnk_04;
+        v4 = v2->mHeightMotion.mUnk_08;
+        v2->mHeightMotion.mUnk_04 = 0;
+        v2->mHeightMotion.func_02013e78(v3 + v4, 0, 0, v1);
     }
     return 0;
 }
@@ -1060,8 +1060,8 @@ s32 func_ov002_02119e28(struct Unkov002_02119644 *a0) {
     if (v6) {
         b0.mUnk_00 = v1 << 0xc;
         b0.mUnk_04 = v2 << 0xc;
-        v6->mUnk_b0.func_020139a0(&b0, v4);
-        v6->mUnk_f0.func_02013d90(v5 << 0xc, v4, v3 << 0xc);
+        v6->mMover.func_020139a0(&b0, v4);
+        v6->mHeightMotion.func_02013d90(v5 << 0xc, v4, v3 << 0xc);
     }
     return 0;
 }
@@ -1116,8 +1116,8 @@ s32 func_ov002_02119f40(s32 *a0) {
     v2 = v1;
     if (((v1 >> 0x1c) & 0xf) == 1 && (v3 = func_ov002_02118414(v1, 0)) != 0) {
         data_020bd32c.func_0205c3a4_inline()->mUnk_1ce8 &= ~(1 << v2);
-        if (v3->mUnk_04_0 == 0) {
-            v3->func_v6();
+        if (v3->mEnabled == 0) {
+            v3->Enable();
         }
     }
     return 0;
@@ -1342,7 +1342,7 @@ s32 func_ov002_0211a3c8(void) {
     if (v4 > 0) {
         do {
             v5 = v3->mUnk_1f38->func_02012dd0(v2);
-            if (v5 && v5->mUnk_04_0) {
+            if (v5 && v5->mEnabled) {
                 v1++;
             }
             v2++;
@@ -1656,7 +1656,7 @@ s32 func_ov002_0211aafc(void) {
 s32 func_ov002_0211ab24(void) {
     CFieldPlayer *v2;
     CFieldContext *v1;
-    Unk02010668 *v3;
+    ActorData *v3;
     CFieldPokemon *v4;
     CFieldPlayer *v5;
 
@@ -1667,23 +1667,23 @@ s32 func_ov002_0211ab24(void) {
         v2->mUnk_83c = -1;
         v2->func_ov002_0210107c();
         v2->func_v5(1, 1);
-        v2->mUnk_f0.mUnk_04 = 0;
-        v1->mUnk_1dfc.func_0200e920(v2->mUnk_820);
+        v2->mHeightMotion.mUnk_04 = 0;
+        v1->mUnk_1dfc.DeleteData(v2->mUnk_820);
         v2->mUnk_820 = 0;
         v3 = v2->mUnk_824;
         if (v3 != 0) {
-            v1->mUnk_1dfc.func_0200e920(v3);
+            v1->mUnk_1dfc.DeleteData(v3);
             v2->mUnk_824 = 0;
         }
-        v2->mUnk_148.func_02011524();
-        v2->mUnk_148.func_02011558();
+        v2->mDrawImp.ClearAfterimages();
+        v2->mDrawImp.ClearOutline();
         v1->func_ov002_020da1d0();
-        data_ov002_0212981c.func_ov002_020ea78c(v2->func_v11());
-        data_ov002_02129858.func_ov002_020eb454(v2->func_v11());
+        data_ov002_0212981c.func_ov002_020ea78c(v2->GetPosition());
+        data_ov002_02129858.func_ov002_020eb454(v2->GetPosition());
         v4 = v1->mUnk_12c;
         if (v4) {
             v5 = v1->func_v11(-1);
-            v4->func_v10(v5->func_v11());
+            v4->SetPosition(v5->GetPosition());
         }
         v2->mUnk_828 = 0;
         data_020b617c.func_02021bb4();
@@ -1711,7 +1711,7 @@ static inline BOOL func_ov002_0211ad20_inline(CBinaryFileLoadManage *p) {
 
 s32 func_ov002_0211ad20(void) {
     CFieldPlayer *v2;
-    Unk02010668 *v3;
+    ActorData *v3;
     CBinaryFileLoadManage *v6;
     s32 v7;
     CFieldPokemon *v8;
@@ -1724,27 +1724,27 @@ s32 func_ov002_0211ad20(void) {
         v2->mUnk_83c = -1;
         v2->func_ov002_0210107c();
         v2->func_v5(1, 1);
-        v2->mUnk_f0.mUnk_04 = 0;
-        v1->mUnk_1dfc.func_0200e920(v2->mUnk_820);
+        v2->mHeightMotion.mUnk_04 = 0;
+        v1->mUnk_1dfc.DeleteData(v2->mUnk_820);
         v2->mUnk_820 = 0;
         v3 = v2->mUnk_824;
         if (v3 != 0) {
-            v1->mUnk_1dfc.func_0200e920(v3);
+            v1->mUnk_1dfc.DeleteData(v3);
             v2->mUnk_824 = 0;
         }
-        v2->mUnk_148.func_02011524();
-        v2->mUnk_148.func_02011558();
+        v2->mDrawImp.ClearAfterimages();
+        v2->mDrawImp.ClearOutline();
         if (data_020b61b0.func_02022580(0) == 1 && !func_ov002_0211ad20_inline(*&gBinaryFileLoadManage)) {
             v6 = gBinaryFileLoadManage;
             v7 = v6->mIsAsync;
             v6->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
             v1->func_ov002_020da1d0();
-            data_ov002_0212981c.func_ov002_020ea78c(v2->func_v11());
-            data_ov002_02129858.func_ov002_020eb454(v2->func_v11());
+            data_ov002_0212981c.func_ov002_020ea78c(v2->GetPosition());
+            data_ov002_02129858.func_ov002_020eb454(v2->GetPosition());
             v8 = v1->mUnk_12c;
             if (v8) {
                 v9 = v1->func_v11(-1);
-                v8->func_v10(v9->func_v11());
+                v8->SetPosition(v9->GetPosition());
             }
             gBinaryFileLoadManage->SetAsync(v7, "BinaryFileLoadManage.h", 0x18a, "");
         } else {
@@ -1780,12 +1780,12 @@ s32 func_ov002_0211afcc(void) {
     if (v1 == 0 && (*&data_ov002_0212cfa0) != 0) {
         v2 = data_ov002_021260e0;
         v3 = v2->func_v11(-1);
-        data_ov002_0212981c.func_ov002_020ea78c(v3->func_v11());
-        data_ov002_02129858.func_ov002_020eb454(v3->func_v11());
+        data_ov002_0212981c.func_ov002_020ea78c(v3->GetPosition());
+        data_ov002_02129858.func_ov002_020eb454(v3->GetPosition());
         v4 = v2->mUnk_12c;
         if (v4) {
             v5 = v2->func_v11(-1);
-            v4->func_v10(v5->func_v11());
+            v4->SetPosition(v5->GetPosition());
         }
         (*&data_ov002_0212cfa0) = 0;
     }
@@ -2100,11 +2100,11 @@ s32 func_ov002_0211b88c(void) {
     CFieldContext *v1 = data_ov002_021260e0;
     v1->mUnk_1f64 = v1->mUnk_1f64 | 0x30;
     v2 = v1->func_v11(-1);
-    data_ov002_0212981c.func_ov002_020ea78c(v2->func_v11());
+    data_ov002_0212981c.func_ov002_020ea78c(v2->GetPosition());
     v3 = v1->mUnk_12c;
     if (v3) {
         v4 = v1->func_v11(-1);
-        v3->func_v10(v4->func_v11());
+        v3->SetPosition(v4->GetPosition());
     }
     data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 = 0;
     data_ov002_02128c10.mUnk_3a0 = data_ov002_02128c10.mUnk_3a0 & ~1;
@@ -2414,7 +2414,7 @@ s32 func_ov002_0211bfe4(struct Unk020031ac *a0) {
     s32 v4;
     CFieldPokemon *v5;
     CFieldContext *v6;
-    struct Unk02010668 *v7;
+    struct ActorData *v7;
     s32 v8;
 
     CFieldPartyManage *v1 = &data_ov002_0212981c;
@@ -2424,11 +2424,11 @@ s32 func_ov002_0211bfe4(struct Unk020031ac *a0) {
         v4 = v1->func_ov002_020ea8c0(v2, v3);
         if (v4 != -1 && (v5 = v1->func_02012e2c(v4))) {
             v6 = data_ov002_021260e0;
-            v7 = v5->mUnk_1c;
+            v7 = v5->mData;
             v6->func_v13(-1)->func_ov002_020ea54c(v5);
             data_020bd32c.func_0205ca38(v4);
             v1->func_v5(v5);
-            data_ov002_021260e0->mUnk_1e34.func_0200e920(v7);
+            data_ov002_021260e0->mUnk_1e34.DeleteData(v7);
             return 1;
         }
     } else {
@@ -2449,7 +2449,7 @@ s32 func_ov002_0211c11c(s32 *a0) {
     CFieldPartyManage *v2;
     CFieldPokemon *v3;
     CFieldContext *v4;
-    struct Unk02010668 *v5;
+    struct ActorData *v5;
 
     s32 v1 = *a0;
     v2 = &data_ov002_0212981c;
@@ -2458,11 +2458,11 @@ s32 func_ov002_0211c11c(s32 *a0) {
             v3 = v2->func_02012e2c(v1);
             if (v3) {
                 v4 = data_ov002_021260e0;
-                v5 = v3->mUnk_1c;
+                v5 = v3->mData;
                 v4->func_v13(-1)->func_ov002_020ea54c(v3);
                 data_020bd32c.func_0205ca38(v1);
                 v2->func_v5(v3);
-                data_ov002_021260e0->mUnk_1e34.func_0200e920(v5);
+                data_ov002_021260e0->mUnk_1e34.DeleteData(v5);
                 return 1;
             }
         } else if (data_020bd32c.func_0205cbb4(-1) != 0) {
@@ -2699,7 +2699,7 @@ s32 func_ov002_0211c754(struct UnkS32x7 *a0) {
     s32 v6 = a0->mUnk_18;
     CFieldActor *v7 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v7) {
-        struct Unk020031ac *pos = v7->func_v11();
+        struct Unk020031ac *pos = v7->GetPosition();
         struct Unk020031ac start = *pos;
         struct Unk020031ac end;
         start.mUnk_00 += v2 << 0xc;
@@ -2740,7 +2740,7 @@ s32 func_ov002_0211c870(struct UnkS32x5 *a0) {
     s32 v4 = a0->mUnk_10;
     CActor *v5 = func_ov002_021183fc(a0->mUnk_00);
     if (v5) {
-        Unk020031ac pos = *v5->func_v11();
+        Unk020031ac pos = *v5->GetPosition();
         Unk020031ac start;
         Unk020031ac end;
         start.mUnk_00 = pos.mUnk_00 + (v1 << 0xc);

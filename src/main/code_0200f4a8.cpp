@@ -14,153 +14,161 @@
 #include "main/code_0200e724.h"
 #include "main/code_02012fe8.h"
 
-static inline void func_0200f4a8_inline(struct Unk0200fe58C *a0, s32 a1, u32 a2, CActorDLCell **a3, s32 a4) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 = a2;
-    a0->mUnk_08 = a3;
+static inline void CreateDLCells_inline(struct ActorCellBank *a0, s32 a1, u32 a2, CActorDLCell **a3, s32 a4) {
+    a0->mCharsIndex = a1;
+    a0->mCellCount = a2;
+    a0->mCells = a3;
     if (a4 != 0) {
-        a0->mUnk_0c = a0->mUnk_08 + a2;
+        a0->mPlainCells = a0->mCells + a2;
     } else {
-        a0->mUnk_0c = 0;
+        a0->mPlainCells = NULL;
     }
 }
 
-CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct AcfHeader **a1, struct Unk0200ee10 *a2, CActorDLCell **a3,
-                             s32 a4, s32 a5, s32 *a6, s32 *a7, s32 a8, s32 a9) {
-    unsigned long b = a2->mUnk_18;
-    struct Unk0200f4a8X *c = a2->mUnk_1c;
-    s32 d = 0;
-    NNSG2dCellDataBank *q;
+CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive, struct ActorFileHeader *header,
+                             CActorDLCell **cellArray, s32 kindMask, s32 loadFlags, s32 *charsSlots, s32 *bankSlots,
+                             s32 cellBuffer, s32 a9) {
+    unsigned long firstCellFile = header->mFirstCellFileIndex;
+    struct ActorCellBankInfo *infos = header->mCellBankInfos;
+    s32 workSize = 0;
+    NNSG2dCellDataBank *bank;
 
-    d += a2->mUnk_0a * 4;
-    d += a2->mUnk_0a * 4;
-    for (u32 i = 0; i < a2->mUnk_0a; i++) {
-        if (a4 & a2->mUnk_1c[i].mUnk_00) {
-            d += GetAcfFileSize(a1, b + i);
+    workSize += header->mCellBankCount * 4;
+    workSize += header->mCellBankCount * 4;
+    for (u32 i = 0; i < header->mCellBankCount; i++) {
+        if (kindMask & header->mCellBankInfos[i].mKindMask) {
+            workSize += GetAcfFileSize(archive, firstCellFile + i);
         }
     }
-    NNSG2dCellDataBank **e = (NNSG2dCellDataBank **) AllocMemory(d, -4);
-    NNSG2dBinaryBlockHeader **f = (NNSG2dBinaryBlockHeader **) (e + a0->mUnk_10);
-    u8 *g = (u8 *) (f + a0->mUnk_10);
-    u32 h = 0;
-    long k = 0;
-    for (unsigned long i = 0; i < a2->mUnk_0a; i++) {
-        a7[i] = -1;
-        if (a4 & a2->mUnk_1c[i].mUnk_00) {
-            s32 *l = (s32 *) func_0201025c(a1, b + i);
-            if (l != 0) {
-                a0->func_0200edb8(l, (struct Unk0200bb78 **) g);
-                UnpackCellBankFile(g, &q);
-                e[k] = q;
-                f[k] = 0;
-                s32 m = a6[c[i].mUnk_04];
-                func_0200f4a8_inline(&a0->mUnk_24[k], m, q->mNumCells, a3, (a5 & 0x40) == 0);
-                if (a5 & 0x40) {
-                    a3 += q->mNumCells;
+    NNSG2dCellDataBank **banks = (NNSG2dCellDataBank **) AllocMemory(workSize, -4);
+    NNSG2dBinaryBlockHeader **extBlocks = (NNSG2dBinaryBlockHeader **) (banks + data->mCellBankCount);
+    u8 *fileBuffer = (u8 *) (extBlocks + data->mCellBankCount);
+    u32 cellBytes = 0;
+    long bankCount = 0;
+    for (unsigned long i = 0; i < header->mCellBankCount; i++) {
+        bankSlots[i] = -1;
+        if (kindMask & header->mCellBankInfos[i].mKindMask) {
+            s32 *cellFile = (s32 *) FindAcfFileData(archive, firstCellFile + i);
+            if (cellFile != NULL) {
+                data->Uncompress(cellFile, (struct Unk0200bb78 **) fileBuffer);
+                UnpackCellBankFile(fileBuffer, &bank);
+                banks[bankCount] = bank;
+                extBlocks[bankCount] = NULL;
+                s32 charsSlot = charsSlots[infos[i].mCharsIndex];
+                CreateDLCells_inline(&data->mCellBanks[bankCount], charsSlot, bank->mNumCells, cellArray,
+                                     (loadFlags & 0x40) == 0);
+                if (loadFlags & 0x40) {
+                    cellArray += bank->mNumCells;
                 } else {
-                    a3 += q->mNumCells * 2;
+                    cellArray += bank->mNumCells * 2;
                 }
-                for (unsigned long j = 0; j < q->mNumCells; j++) {
-                    NNSG2dCellDataWithBR *n = NNS_G2dGetCellDataByIdx(q, (u16) j);
-                    u32 o = func_02012fe8(n->mNumOAMAttrs, 1, (a5 & 0x20) != 0);
-                    if (!(a5 & 0x40)) {
-                        o += func_02012fe8(n->mNumOAMAttrs, 1, 0);
+                for (unsigned long j = 0; j < bank->mNumCells; j++) {
+                    NNSG2dCellDataWithBR *cellData = NNS_G2dGetCellDataByIdx(bank, (u16) j);
+                    u32 listSize = func_02012fe8(cellData->mNumOAMAttrs, 1, (loadFlags & 0x20) != 0);
+                    if (!(loadFlags & 0x40)) {
+                        listSize += func_02012fe8(cellData->mNumOAMAttrs, 1, 0);
                     }
-                    if (a5 & 0x40) {
-                        h += sizeof(CActorDLCell);
+                    if (loadFlags & 0x40) {
+                        cellBytes += sizeof(CActorDLCell);
                     } else {
-                        h += sizeof(CActorDLCell) * 2;
+                        cellBytes += sizeof(CActorDLCell) * 2;
                     }
-                    h += o;
+                    cellBytes += listSize;
                 }
-                if (a5 & 8) {
-                    NNSG2dBinaryBlockHeader *p = FindPartByTag((NNSG2dBinaryFileHeader *) g, 0x55455854);
-                    if (p != 0 && (p->mSize != 0xc || ((u32 *) p)[2] != 0)) {
-                        f[k] = p;
-                        h += p->mSize;
-                        if (((u32 *) p)[2] > a0->mUnk_2c) {
-                            a0->mUnk_2c = ((u32 *) p)[2];
+                if (loadFlags & 8) {
+                    NNSG2dBinaryBlockHeader *extBlock =
+                        FindPartByTag((NNSG2dBinaryFileHeader *) fileBuffer, 0x55455854);
+                    if (extBlock != NULL && (extBlock->mSize != 0xc || ((u32 *) extBlock)[2] != 0)) {
+                        extBlocks[bankCount] = extBlock;
+                        cellBytes += extBlock->mSize;
+                        if (((u32 *) extBlock)[2] > data->mVramBlockSize) {
+                            data->mVramBlockSize = ((u32 *) extBlock)[2];
                         }
                     } else {
-                        gTexturePool.SetupTextureVram(a0->mUnk_20[m].mUnk_00, (a5 & 0x10) != 0, 0, 0);
+                        gTexturePool.SetupTextureVram(data->mChars[charsSlot].mTexture, (loadFlags & 0x10) != 0, 0, 0);
                     }
                 }
-                g += GetAcfFileSize(a1, b + i);
-                a7[i] = k;
-                k++;
+                fileBuffer += GetAcfFileSize(archive, firstCellFile + i);
+                bankSlots[i] = bankCount;
+                bankCount++;
             }
         }
     }
-    if (a8 != 0) {
-        a0->mUnk_38 = a8;
+    if (cellBuffer != 0) {
+        data->mCellBuffer = cellBuffer;
     } else {
-        a0->mUnk_38 = (s32) AllocMemory(h, 4);
-        a0->mUnk_30 |= 1;
+        data->mCellBuffer = (s32) AllocMemory(cellBytes, 4);
+        data->mOwnsMemory |= 1;
     }
-    u8 *r = (u8 *) a0->mUnk_38;
-    u32 k2 = 0;
-    for (u32 i = 0; i < a2->mUnk_0a; i++) {
-        if (a4 & a2->mUnk_1c[i].mUnk_00) {
-            NNSG2dCellDataBank *s = e[k2];
-            for (unsigned long j = 0; j < s->mNumCells; j++) {
-                NNSG2dCellDataWithBR *n = NNS_G2dGetCellDataByIdx(s, (u16) j);
-                s32 t;
-                s32 u = func_02012fe8(n->mNumOAMAttrs, 1, (a5 & 0x20) != 0);
-                CActorDLCell *v = new (r) CActorDLCell(r + sizeof(CActorDLCell), u, n->mNumOAMAttrs);
-                a0->mUnk_24[k2].mUnk_08[j] = v;
-                s32 m = a6[c[i].mUnk_04];
-                s32 w = 0;
-                if ((a5 & 8) && f[k2] != 0) {
-                    w = 1;
+    u8 *cursor = (u8 *) data->mCellBuffer;
+    u32 bankIndex = 0;
+    for (u32 i = 0; i < header->mCellBankCount; i++) {
+        if (kindMask & header->mCellBankInfos[i].mKindMask) {
+            NNSG2dCellDataBank *cellBank = banks[bankIndex];
+            for (unsigned long j = 0; j < cellBank->mNumCells; j++) {
+                NNSG2dCellDataWithBR *cellData = NNS_G2dGetCellDataByIdx(cellBank, (u16) j);
+                s32 startWord;
+                s32 size = func_02012fe8(cellData->mNumOAMAttrs, 1, (loadFlags & 0x20) != 0);
+                CActorDLCell *cell =
+                    new (cursor) CActorDLCell(cursor + sizeof(CActorDLCell), size, cellData->mNumOAMAttrs);
+                data->mCellBanks[bankIndex].mCells[j] = cell;
+                s32 charsSlot = charsSlots[infos[i].mCharsIndex];
+                s32 usesExtBlock = 0;
+                if ((loadFlags & 8) && extBlocks[bankIndex] != NULL) {
+                    usesExtBlock = 1;
                 }
-                func_02013018(n, a0->mUnk_20[m].mUnk_00, (a5 & 0x20) == 0 ? a0->mUnk_18.mUnk_00 : 0, &v->mUnk_10, w,
-                              &t);
-                r += u + sizeof(CActorDLCell);
-                v->mUnk_30 = t;
-                v->mUnk_34 = (a5 & 0x20) != 0;
-                if (!(a5 & 0x40)) {
-                    u = func_02012fe8(n->mNumOAMAttrs, 1, 1);
-                    v = new (r) CActorDLCell(r + sizeof(CActorDLCell), u, n->mNumOAMAttrs);
-                    struct Unk0200fe58C *z = &a0->mUnk_24[k2];
-                    if (z->mUnk_0c != 0) {
-                        z->mUnk_0c[j] = v;
+                func_02013018(cellData, data->mChars[charsSlot].mTexture,
+                              (loadFlags & 0x20) == 0 ? data->mPalette.mPalette : NULL, &cell->mCommandList,
+                              usesExtBlock, &startWord);
+                cursor += size + sizeof(CActorDLCell);
+                cell->mOamStartWord = startWord;
+                cell->mOmitsPalette = (loadFlags & 0x20) != 0;
+                if (!(loadFlags & 0x40)) {
+                    size = func_02012fe8(cellData->mNumOAMAttrs, 1, 1);
+                    cell = new (cursor) CActorDLCell(cursor + sizeof(CActorDLCell), size, cellData->mNumOAMAttrs);
+                    struct ActorCellBank *z = &data->mCellBanks[bankIndex];
+                    if (z->mPlainCells != NULL) {
+                        z->mPlainCells[j] = cell;
                     }
-                    m = a6[c[i].mUnk_04];
-                    func_02013018(n, a0->mUnk_20[m].mUnk_00, 0, &v->mUnk_10, (a5 & 8) && f[k2] != 0, &t);
-                    r += u + sizeof(CActorDLCell);
-                    v->mUnk_30 = t;
-                    v->mUnk_34 = 1;
+                    charsSlot = charsSlots[infos[i].mCharsIndex];
+                    func_02013018(cellData, data->mChars[charsSlot].mTexture, NULL, &cell->mCommandList,
+                                  (loadFlags & 8) && extBlocks[bankIndex] != NULL, &startWord);
+                    cursor += size + sizeof(CActorDLCell);
+                    cell->mOamStartWord = startWord;
+                    cell->mOmitsPalette = TRUE;
                 }
             }
-            if (a5 & 8) {
-                NNSG2dBinaryBlockHeader *p = f[k2];
-                if (p != 0) {
-                    MI_CpuCopy8(p, r, p->mSize);
-                    a0->mUnk_24[k2].mUnk_10 = ((s32 *) r)[2];
-                    u16 *x = (u16 *) (r + 0xc);
-                    for (s32 j = 0; j < s->mNumCells; j++) {
-                        CActorDLCell *v = a0->mUnk_24[k2].mUnk_08[j];
-                        CActorDLCell *w = a0->mUnk_24[k2].mUnk_0c != 0 ? a0->mUnk_24[k2].mUnk_0c[j] : 0;
-                        s32 t = 0;
-                        u16 *y = x;
-                        if (v != 0) {
-                            v->func_0201366c(x);
-                            x += v->mUnk_04;
-                            t = 1;
+            if (loadFlags & 8) {
+                NNSG2dBinaryBlockHeader *extBlock = extBlocks[bankIndex];
+                if (extBlock != NULL) {
+                    MI_CpuCopy8(extBlock, cursor, extBlock->mSize);
+                    data->mCellBanks[bankIndex].mVramBlockSize = ((s32 *) cursor)[2];
+                    u16 *charTransfers = (u16 *) (cursor + 0xc);
+                    for (s32 j = 0; j < cellBank->mNumCells; j++) {
+                        CActorDLCell *cell = data->mCellBanks[bankIndex].mCells[j];
+                        CActorDLCell *plainCell = data->mCellBanks[bankIndex].mPlainCells != NULL
+                                                      ? data->mCellBanks[bankIndex].mPlainCells[j]
+                                                      : NULL;
+                        s32 isFirstUsed = 0;
+                        u16 *firstTransfers = charTransfers;
+                        if (cell != NULL) {
+                            cell->func_0201366c(charTransfers);
+                            charTransfers += cell->mOamCount;
+                            isFirstUsed = 1;
                         }
-                        if (w != 0) {
-                            w->func_0201366c(y);
-                            if (t == 0) {
-                                x += v->mUnk_04;
+                        if (plainCell != NULL) {
+                            plainCell->func_0201366c(firstTransfers);
+                            if (isFirstUsed == 0) {
+                                charTransfers += cell->mOamCount;
                             }
                         }
                     }
-                    r += p->mSize;
+                    cursor += extBlock->mSize;
                 }
             }
-            k2++;
+            bankIndex++;
         }
     }
-    FreeMemory(e);
-    return a3;
+    FreeMemory(banks);
+    return cellArray;
 }

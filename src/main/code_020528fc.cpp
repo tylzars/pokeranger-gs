@@ -299,7 +299,7 @@ void CPokemonSkill::func_02052e78(u32 a1, CActorDataManage *a2) {
     mUnk_17 = 0;
     mUnk_08 = 0;
     mUnk_18 = 0;
-    mUnk_1a0.func_02010668(0, 0);
+    mUnk_1a0.SetData(0, 0);
     mUnk_90 = 0;
     mUnk_94.func_02065940(mUnk_b8, 0x30);
     mUnk_88.func_02052a7c();
@@ -404,15 +404,15 @@ void CPokemonSkill::func_02053168(class CTextureVramBlock *a1, class CTextureVra
     mUnk_88.func_02052bbc(0, mUnk_178);
     v2 = mUnk_184->mUnk_0e;
     if (v2 != 0) {
-        func_0200e9cc(mUnk_194, v2 + 0x190d, 1, 0x65, 0, 0, a2->mVramKey, a2->mBlockSize, 0, 0);
+        RequestActorData(mUnk_194, v2 + 0x190d, 1, 0x65, 0, 0, a2->mVramKey, a2->mBlockSize, 0, 0);
     }
     v3 = mUnk_184->mUnk_0c;
     if (v3 != 0) {
-        func_0200e9cc(mUnk_194, v3 + 0x190d, 1, 0x65, 0, 0, a1->mVramKey, a1->mBlockSize, 0, 0);
+        RequestActorData(mUnk_194, v3 + 0x190d, 1, 0x65, 0, 0, a1->mVramKey, a1->mBlockSize, 0, 0);
     }
     v4 = mUnk_184->mUnk_10;
     if (v4 != 0) {
-        func_0200e9cc(mUnk_194, v4 + 0x190d, 1, 0x65, 0, 0, a3->mVramKey, a3->mBlockSize, 0, 0);
+        RequestActorData(mUnk_194, v4 + 0x190d, 1, 0x65, 0, 0, a3->mVramKey, a3->mBlockSize, 0, 0);
     }
     mUnk_0e = 1;
 }
@@ -420,32 +420,32 @@ void CPokemonSkill::func_02053168(class CTextureVramBlock *a1, class CTextureVra
 void CPokemonSkill::func_020532f0() {
     struct Unk02055da8C *v1;
     s32 v2;
-    Unk02010668 *v3;
+    ActorData *v3;
     s32 v4;
-    Unk02010668 *v5;
+    ActorData *v5;
     s32 v6;
-    Unk02010668 *v7;
+    ActorData *v7;
     s32 v8;
-    Unk02010668 *v9;
+    ActorData *v9;
     CActor *v10;
 
     v1 = mUnk_184;
     if (v1) {
         v2 = v1->mUnk_0e;
-        if (v2 != 0 && (v3 = mUnk_194->func_0200e61c(v2 + 0x190d, 1, 0x65))) {
-            mUnk_194->func_0200e920(v3);
+        if (v2 != 0 && (v3 = mUnk_194->FindData(v2 + 0x190d, 1, 0x65))) {
+            mUnk_194->DeleteData(v3);
         }
         v4 = mUnk_184->mUnk_0c;
-        if (v4 != 0 && (v5 = mUnk_194->func_0200e61c(v4 + 0x190d, 1, 0x65))) {
-            mUnk_194->func_0200e920(v5);
+        if (v4 != 0 && (v5 = mUnk_194->FindData(v4 + 0x190d, 1, 0x65))) {
+            mUnk_194->DeleteData(v5);
         }
         v6 = mUnk_184->mUnk_10;
-        if (v6 != 0 && (v7 = mUnk_194->func_0200e61c(v6 + 0x190d, 1, 0x65))) {
-            mUnk_194->func_0200e920(v7);
+        if (v6 != 0 && (v7 = mUnk_194->FindData(v6 + 0x190d, 1, 0x65))) {
+            mUnk_194->DeleteData(v7);
         }
         v8 = mUnk_184->mUnk_12;
-        if (v8 != 0 && (v9 = mUnk_194->func_0200e61c(v8 + 0x190d, 1, 0x65))) {
-            mUnk_194->func_0200e920(v9);
+        if (v8 != 0 && (v9 = mUnk_194->FindData(v8 + 0x190d, 1, 0x65))) {
+            mUnk_194->DeleteData(v9);
         }
     }
     mUnk_88.func_02052c50();
@@ -469,7 +469,7 @@ void CPokemonSkill::func_0205341c(struct Unk02053650 *a1, s32 a2) {
     mUnk_0f = 0;
     mUnk_184 = data_020bd2c4.func_020567c0(mUnk_180->mUnk_06);
     for (v1 = 0; v1 < mUnk_18c; v1++) {
-        mUnk_198[v1].func_02010668(0, 0);
+        mUnk_198[v1].SetData(0, 0);
         mUnk_198[v1].func_02056878(mUnk_184);
     }
     mUnk_0e = 1;
@@ -488,24 +488,24 @@ void CPokemonSkill::func_0205341c(struct Unk02053650 *a1, s32 a2) {
     mUnk_88.func_02052bbc(0, (mUnk_178));
     v3 = mUnk_184->mUnk_0e;
     if (v3 != 0) {
-        func_0200e9cc(mUnk_194, v3 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+        RequestActorData(mUnk_194, v3 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
     }
     v4 = mUnk_184->mUnk_0c;
     if (v4 != 0) {
-        func_0200e9cc(mUnk_194, v4 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+        RequestActorData(mUnk_194, v4 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
     }
     v5 = mUnk_184->mUnk_10;
     if (v5 != 0) {
-        func_0200e9cc(mUnk_194, v5 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+        RequestActorData(mUnk_194, v5 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
     }
     v6 = mUnk_184;
     if (v6 == 0 || v6->mUnk_12 == 0) {
         return;
     }
-    func_0200e9cc(mUnk_194, v6->mUnk_12 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mUnk_194, v6->mUnk_12 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
 }
 
-void CPokemonSkill::func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3) {
+void CPokemonSkill::func_02053650(struct ActorData *a1, s32 a2, s32 a3) {
     struct Unk02053650 *v1;
     s32 v2;
     s32 v3;
@@ -524,11 +524,11 @@ void CPokemonSkill::func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3) {
     v2 = a3 == 0 ? 0x40 : ((0x1000000 / (s64) a3));
     mUnk_20 = v2;
     for (v3 = 0; v3 < mUnk_18c; v3++) {
-        mUnk_19c[v3].func_02010668(a1, 0);
+        mUnk_19c[v3].SetData(a1, 0);
         mUnk_19c[v3].func_v5(1, 0);
-        mUnk_19c[v3].mUnk_13c = 0x10;
-        mUnk_19c[v3].mUnk_12c = -0x120;
-        *&mUnk_19c[v3].mUnk_148.mUnk_8a = a2;
+        mUnk_19c[v3].mAlpha = 0x10;
+        mUnk_19c[v3].mSortOffsetY = -0x120;
+        *&mUnk_19c[v3].mDrawImp.mPolygonId = a2;
     }
 }
 
@@ -551,13 +551,13 @@ s32 CPokemonSkill::func_02053768(s32 a1) {
         return 0;
     }
     v4 = v2->mUnk_0e;
-    if (v4 != 0 && v3->func_0200e61c(v4 + 0x190d, 1, 0x65) == 0) {
+    if (v4 != 0 && v3->FindData(v4 + 0x190d, 1, 0x65) == 0) {
         return 0;
     }
-    if (mUnk_184->mUnk_0c != 0 && mUnk_194->func_0200e61c(v2->mUnk_0c + 0x190d, 1, 0x65) == 0) {
+    if (mUnk_184->mUnk_0c != 0 && mUnk_194->FindData(v2->mUnk_0c + 0x190d, 1, 0x65) == 0) {
         return 0;
     }
-    if (mUnk_184->mUnk_10 != 0 && mUnk_194->func_0200e61c(v2->mUnk_10 + 0x190d, 1, 0x65) == 0) {
+    if (mUnk_184->mUnk_10 != 0 && mUnk_194->FindData(v2->mUnk_10 + 0x190d, 1, 0x65) == 0) {
         return 0;
     }
     return 1;
@@ -583,14 +583,14 @@ s32 CPokemonSkill::func_v10(s32 a1) {
         BOOL b = mUnk_198[i].func_02053858_inline();
         if (mUnk_16 == 1) {
             BOOL c = FALSE;
-            if (mUnk_198[i].func_v13()) {
+            if (mUnk_198[i].IsMoving()) {
                 c = TRUE;
             }
             mUnk_198[i].func_v2(a1);
             if (mUnk_198[i].mUnk_1e7 != 5) {
                 func_v13(&mUnk_198[i]);
             }
-            if (c && !mUnk_198[i].func_v13()) {
+            if (c && !mUnk_198[i].IsMoving()) {
                 mUnk_80[mUnk_84++] = &mUnk_198[i];
             }
         } else {
@@ -626,13 +626,13 @@ s32 CPokemonSkill::func_v10(s32 a1) {
                 if (mUnk_19c && mUnk_198[i].mUnk_1e6 == 1) {
                     mUnk_19c[i].func_v2(a1);
                     s32 d = FX_Mul(mUnk_184->mUnk_00, mUnk_184->mUnk_23 << 12);
-                    Unk020031ac *p = mUnk_198[i].func_v11();
-                    Unk020031ac *q = mUnk_198[i].func_v11();
-                    mUnk_19c[i].func_v9(p->mUnk_00, q->mUnk_04 + d);
-                    s32 e = mUnk_198[i].mUnk_f0.mUnk_04 + mUnk_198[i].mUnk_f0.mUnk_08;
+                    Unk020031ac *p = mUnk_198[i].GetPosition();
+                    Unk020031ac *q = mUnk_198[i].GetPosition();
+                    mUnk_19c[i].SetPositionXY(p->mUnk_00, q->mUnk_04 + d);
+                    s32 e = mUnk_198[i].mHeightMotion.mUnk_04 + mUnk_198[i].mHeightMotion.mUnk_08;
                     if (e <= 0x60000) {
                         s32 f = ((s64) (0x60000 - e) << 12) / 0x60000;
-                        s32 g = FX_Mul(FX_Mul(mUnk_20 * (mUnk_184->mUnk_23 << 1), f), mUnk_198[i].mUnk_148.mUnk_18);
+                        s32 g = FX_Mul(FX_Mul(mUnk_20 * (mUnk_184->mUnk_23 << 1), f), mUnk_198[i].mDrawImp.mScaleX);
                         mUnk_19c[i].func_02053858_inline4(g, g);
                     } else {
                         mUnk_19c[i].func_02053858_inline4(0, 0);
@@ -646,52 +646,52 @@ s32 CPokemonSkill::func_v10(s32 a1) {
                 switch (mUnk_18) {
                     case 0: {
                         Unk020031ac r;
-                        Unk020031ac *k = mUnk_188->func_v11();
+                        Unk020031ac *k = mUnk_188->GetPosition();
                         r.mUnk_00 = k->mUnk_00;
-                        r.mUnk_04 = k->mUnk_04 - mUnk_188->mUnk_20.mUnk_2c;
+                        r.mUnk_04 = k->mUnk_04 - mUnk_188->mAnimPlayer.mUnk_2c;
                         h = r;
                         break;
                     }
                     case 1: {
                         Unk020031ac r;
-                        struct UnkS16x3 *l = mUnk_188->mUnk_20.func_020126e4(1);
+                        struct UnkS16x3 *l = mUnk_188->mAnimPlayer.func_020126e4(1);
                         if (l) {
                             r.mUnk_00 = l->mUnk_00;
                             h.mUnk_04 = l->mUnk_02;
-                            r.mUnk_00 = mUnk_188->func_v11()->mUnk_00 + (r.mUnk_00 << 4);
+                            r.mUnk_00 = mUnk_188->GetPosition()->mUnk_00 + (r.mUnk_00 << 4);
                             CActor *o = mUnk_188;
-                            r.mUnk_04 = o->func_v11()->mUnk_04 + (h.mUnk_04 << 4);
-                            r.mUnk_04 = r.mUnk_04 + o->mUnk_20.mUnk_24.mUnk_04 - o->mUnk_20.mUnk_2c;
+                            r.mUnk_04 = o->GetPosition()->mUnk_04 + (h.mUnk_04 << 4);
+                            r.mUnk_04 = r.mUnk_04 + o->mAnimPlayer.mUnk_24.mUnk_04 - o->mAnimPlayer.mUnk_2c;
                             h = r;
                         } else {
-                            Unk020031ac *k = mUnk_188->func_v11();
+                            Unk020031ac *k = mUnk_188->GetPosition();
                             r.mUnk_00 = k->mUnk_00;
-                            r.mUnk_04 = k->mUnk_04 - mUnk_188->mUnk_20.mUnk_2c;
+                            r.mUnk_04 = k->mUnk_04 - mUnk_188->mAnimPlayer.mUnk_2c;
                             h = r;
                         }
                         break;
                     }
                     case 2: {
                         Unk020031ac r;
-                        struct UnkS16x3 *l = mUnk_188->mUnk_20.func_020126e4(2);
+                        struct UnkS16x3 *l = mUnk_188->mAnimPlayer.func_020126e4(2);
                         if (l) {
                             h.mUnk_00 = l->mUnk_00;
                             h.mUnk_04 = l->mUnk_02;
-                            r.mUnk_00 = mUnk_188->func_v11()->mUnk_00 + (h.mUnk_00 << 4);
+                            r.mUnk_00 = mUnk_188->GetPosition()->mUnk_00 + (h.mUnk_00 << 4);
                             CActor *o = mUnk_188;
-                            r.mUnk_04 = o->func_v11()->mUnk_04 + (h.mUnk_04 << 4);
-                            r.mUnk_04 = r.mUnk_04 + o->mUnk_20.mUnk_24.mUnk_04 - o->mUnk_20.mUnk_2c;
+                            r.mUnk_04 = o->GetPosition()->mUnk_04 + (h.mUnk_04 << 4);
+                            r.mUnk_04 = r.mUnk_04 + o->mAnimPlayer.mUnk_24.mUnk_04 - o->mAnimPlayer.mUnk_2c;
                         } else {
-                            Unk020031ac *k = mUnk_188->func_v11();
+                            Unk020031ac *k = mUnk_188->GetPosition();
                             r.mUnk_00 = k->mUnk_00;
-                            r.mUnk_04 = k->mUnk_04 - mUnk_188->mUnk_20.mUnk_2c;
+                            r.mUnk_04 = k->mUnk_04 - mUnk_188->mAnimPlayer.mUnk_2c;
                         }
                         h = r;
                         break;
                     }
                 }
                 mUnk_198[i].func_02053858_inline5(h.mUnk_00, h.mUnk_04);
-                mUnk_198[i].mUnk_f0.mUnk_04 = mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
+                mUnk_198[i].mHeightMotion.mUnk_04 = mUnk_188->mHeightMotion.mUnk_04 + mUnk_188->mHeightMotion.mUnk_08;
             }
         }
     }
@@ -699,12 +699,12 @@ s32 CPokemonSkill::func_v10(s32 a1) {
         mUnk_1a0.func_v2(a1);
     }
     if (!(mUnk_17 & 1)) {
-        if (mUnk_188 && mUnk_188->mUnk_20.func_020126e4(1)) {
+        if (mUnk_188 && mUnk_188->mAnimPlayer.func_020126e4(1)) {
             mUnk_17 |= 1;
         }
     } else if (!func_v11(a1)) {
         for (s32 i = 0; i < mUnk_18c; i++) {
-            if (mUnk_198[i].mUnk_04_0) {
+            if (mUnk_198[i].mEnabled) {
                 mUnk_1c = 1;
                 return 1;
             }
@@ -724,15 +724,15 @@ s32 CPokemonSkill::func_v10(s32 a1) {
 
 s32 CPokemonSkill::func_02053fac() {
     s32 v1;
-    Unk02010668 *v2;
+    ActorData *v2;
     s32 v3;
-    Unk02010668 *v4;
+    ActorData *v4;
     s32 v5;
-    Unk02010668 *v6;
+    ActorData *v6;
     s32 v7;
     struct Unk02055da8C *v8;
     s32 v9;
-    Unk02010668 *v10;
+    ActorData *v10;
     struct ScriptBlock *v11;
     s32 v12;
     CActorEffectPokemonSkill *v13;
@@ -746,17 +746,17 @@ s32 CPokemonSkill::func_02053fac() {
         case 1:
             v2 = 0;
             v3 = mUnk_184->mUnk_0e;
-            if (v3 != 0 && (v2 = mUnk_194->func_0200e61c(v3 + 0x190d, 1, 0x65)) == 0) {
+            if (v3 != 0 && (v2 = mUnk_194->FindData(v3 + 0x190d, 1, 0x65)) == 0) {
                 return 0;
             }
             v4 = 0;
             v5 = mUnk_184->mUnk_0c;
-            if (v5 != 0 && (v4 = mUnk_194->func_0200e61c(v5 + 0x190d, 1, 0x65)) == 0) {
+            if (v5 != 0 && (v4 = mUnk_194->FindData(v5 + 0x190d, 1, 0x65)) == 0) {
                 return 0;
             }
             v6 = 0;
             v7 = mUnk_184->mUnk_10;
-            if (v7 != 0 && (v6 = mUnk_194->func_0200e61c(v7 + 0x190d, 1, 0x65)) == 0) {
+            if (v7 != 0 && (v6 = mUnk_194->FindData(v7 + 0x190d, 1, 0x65)) == 0) {
                 return 0;
             }
             v8 = mUnk_184;
@@ -765,7 +765,7 @@ s32 CPokemonSkill::func_02053fac() {
             if (v8) {
                 v9 = v8->mUnk_12;
                 if (v9 != 0) {
-                    v10 = mUnk_194->func_0200e61c(v9 + 0x190d, 1, 0x65);
+                    v10 = mUnk_194->FindData(v9 + 0x190d, 1, 0x65);
                 }
             }
             v11 = mUnk_88.func_02052cc4(mUnk_178);
@@ -782,9 +782,9 @@ s32 CPokemonSkill::func_02053fac() {
                     mUnk_198[v12].mUnk_220 = mUnk_184->mUnk_14 << 0xc;
                     v13 = &mUnk_198[v12];
                     v12++;
-                    v13->mUnk_148.mUnk_22 = 0;
-                    v13->mUnk_148.mUnk_24 = FX_SinCosTable_[(v13->mUnk_148.mUnk_22 >> 4) * 2];
-                    v13->mUnk_148.mUnk_28 = FX_SinCosTable_[(v13->mUnk_148.mUnk_22 >> 4) * 2 + 1];
+                    v13->mDrawImp.mAngle = 0;
+                    v13->mDrawImp.mSin = FX_SinCosTable_[(v13->mDrawImp.mAngle >> 4) * 2];
+                    v13->mDrawImp.mCos = FX_SinCosTable_[(v13->mDrawImp.mAngle >> 4) * 2 + 1];
                 } while (v12 < mUnk_18c);
             }
             v14 = mUnk_184;
@@ -792,9 +792,9 @@ s32 CPokemonSkill::func_02053fac() {
                 v15 = v14->mUnk_12;
                 if (v15 != 0) {
                     mUnk_1a0.func_02051784(1, v10);
-                    mUnk_1a0.mUnk_148.mUnk_21 = mUnk_184->mUnk_19;
-                    mUnk_1a0.mUnk_128 = 1;
-                    mUnk_1a0.mUnk_130 = mUnk_08 + 0x401;
+                    mUnk_1a0.mDrawImp.mPaletteNumber = mUnk_184->mUnk_19;
+                    mUnk_1a0.mUsesFixedSortKey = 1;
+                    mUnk_1a0.mFixedSortKey = mUnk_08 + 0x401;
                 }
             }
             func_020546c4();
@@ -828,7 +828,7 @@ void CPokemonSkill::func_v12() {
     for (v1 = 0; v1 < mUnk_18c; v1++) {
         mUnk_198[v1].func_v3();
         if (mUnk_19c && mUnk_198[v1].mUnk_1e6 == 1) {
-            if (mUnk_19c[v1].mUnk_148.mUnk_18 > 0) {
+            if (mUnk_19c[v1].mDrawImp.mScaleX > 0) {
                 mUnk_19c[v1].func_v3();
             }
         }
@@ -1049,7 +1049,7 @@ void CPokemonSkill::func_02054710(CActorEffectPokemonSkill *a1, Unk020031ac *a2)
             v4 = entry->mUnk_12;
             if (v4 != 0) {
                 v5 = &mUnk_1a0;
-                v5->func_v9(a2->mUnk_00, a2->mUnk_04);
+                v5->SetPositionXY(a2->mUnk_00, a2->mUnk_04);
                 v6 = &mUnk_1a0;
                 v6->func_v22(0, 0xa, 0);
             }
@@ -1081,9 +1081,9 @@ void CPokemonSkill::func_02054830(CActorEffectPokemonSkill *a1) {
     if ((mUnk_6c & 0x40) != 0) {
         v1 = mUnk_6e;
         v2 = FX_SinCosTable_[v1 >> 4 << 1];
-        a1->mUnk_148.mUnk_22 = v1;
-        a1->mUnk_148.mUnk_24 = v2;
-        a1->mUnk_148.mUnk_28 = FX_SinCosTable_[(a1->mUnk_148.mUnk_22 >> 4 << 1) + 1];
+        a1->mDrawImp.mAngle = v1;
+        a1->mDrawImp.mSin = v2;
+        a1->mDrawImp.mCos = FX_SinCosTable_[(a1->mDrawImp.mAngle >> 4 << 1) + 1];
     }
     v3 = mUnk_6c;
     v4 = v3 & 0x20;
@@ -1101,12 +1101,12 @@ void CPokemonSkill::func_02054900(s32 a1) {
     CActorEffectPokemonSkill *v3 = &mUnk_198[mUnk_190];
 
     func_02055f40(&v2);
-    v3->func_v9(v2.mUnk_00, v2.mUnk_04);
+    v3->SetPositionXY(v2.mUnk_00, v2.mUnk_04);
     switch (mUnk_16) {
         case 0: {
-            s32 v4 = v1.mUnk_00[mUnk_188->mUnk_124 >> 14];
+            s32 v4 = v1.mUnk_00[mUnk_188->mFacingAngle >> 14];
             a1 = (u16) (v4 + (u16) ((a1 << 16) / 0x168));
-            v3->func_02010968(mUnk_188->mUnk_124);
+            v3->SetFacingAngle(mUnk_188->mFacingAngle);
             func_02054900_inline(mUnk_180->mUnk_00, a1, mUnk_180->mUnk_18 == 3);
             break;
         }
@@ -1119,13 +1119,13 @@ void CPokemonSkill::func_02054900(s32 a1) {
                 v8 = FX_Atan2Idx(v7, v6);
             }
             a1 = v8 + (u16) ((a1 << 16) / 0x168);
-            v3->func_02010968(mUnk_188->mUnk_124);
+            v3->SetFacingAngle(mUnk_188->mFacingAngle);
             func_02054900_inline(mUnk_180->mUnk_00, a1, v5);
             break;
         }
         case 3: {
             a1 = (u16) ((u16) mUnk_04 + (u16) ((a1 << 16) / 0x168));
-            v3->func_02010968(mUnk_188->mUnk_124);
+            v3->SetFacingAngle(mUnk_188->mFacingAngle);
             func_02054900_inline(mUnk_180->mUnk_00, a1, mUnk_180->mUnk_18 == 3);
             break;
         }
@@ -1137,7 +1137,7 @@ void CPokemonSkill::func_02054900(s32 a1) {
                 v8 = FX_Atan2Idx(v7, v6);
             }
             v8 += (u16) ((a1 << 16) / 0x168);
-            v3->func_02010968(mUnk_188->mUnk_124);
+            v3->SetFacingAngle(mUnk_188->mFacingAngle);
             func_02054900_inline(mUnk_180->mUnk_00, v8, mUnk_180->mUnk_18 == 3);
             break;
         }
@@ -1145,7 +1145,7 @@ void CPokemonSkill::func_02054900(s32 a1) {
             func_02054900_inline2(mUnk_180->mUnk_00, v2, mUnk_74, mUnk_180->mUnk_18 == 3);
             break;
         case 5:
-            v3->func_02010968((u16) a1);
+            v3->SetFacingAngle((u16) a1);
             func_02054900_inline(mUnk_180->mUnk_00, a1, mUnk_180->mUnk_18 == 3);
             break;
     }
@@ -1170,8 +1170,8 @@ void CPokemonSkill::func_02054cbc(u16 a1) {
     v2 = mUnk_198;
     func_02055f40((&b0));
     v3 = (CActorEffectPokemonSkill *) ((u8 *) v2 + v1);
-    v3->func_v9(b0.mUnk_00, b0.mUnk_04);
-    ((CActor *) ((u8 *) v2 + v1))->func_02010968(a1);
+    v3->SetPositionXY(b0.mUnk_00, b0.mUnk_04);
+    ((CActor *) ((u8 *) v2 + v1))->SetFacingAngle(a1);
     v4 = mUnk_180;
     v7 = v4->mUnk_18 == 3;
     v5 = v4->mUnk_00;
@@ -1213,7 +1213,7 @@ void CPokemonSkill::func_02054d8c(s32 a1) {
     v2 = mUnk_198;
     func_02055f40(&sp10);
     v3 = (CActorEffectPokemonSkill *) ((u8 *) v2 + v1);
-    v3->func_v9(sp10.mUnk_00, sp10.mUnk_04);
+    v3->SetPositionXY(sp10.mUnk_00, sp10.mUnk_04);
     v4 = mUnk_180;
     SetMoveState(this, v4->mUnk_00, *&sp10, *&mUnk_74, v4->mUnk_18 == 3);
     func_02054830((CActorEffectPokemonSkill *) ((u8 *) v2 + v1));
@@ -1236,13 +1236,13 @@ void CPokemonSkill::func_02054e98(s32 a1) {
     Unk0209c49c angles = data_0209c49c.mUnk_00[3];
     Unk020031ac pos;
     CActorEffectPokemonSkill *actor = &mUnk_198[mUnk_190];
-    s32 dir = mUnk_188->mUnk_124;
+    s32 dir = mUnk_188->mFacingAngle;
     s32 base = angles.mUnk_00[dir >> 0xe];
     u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
-    actor->func_02010968(dir);
+    actor->SetFacingAngle(dir);
     func_02054e98_move(mUnk_180->mUnk_00, angle);
     func_02055f40(&pos);
-    actor->func_v9(pos.mUnk_00, pos.mUnk_04);
+    actor->SetPositionXY(pos.mUnk_00, pos.mUnk_04);
     func_02054830(actor);
     struct Unk02053650 *data = mUnk_180;
     actor->func_v22(data->mUnk_10, data->mUnk_12, data->mUnk_14);
@@ -1264,16 +1264,16 @@ void CPokemonSkill::func_02054fe4(s32 a1, s32 a2, s32 a3, s32 a4) {
     CActorEffectPokemonSkill *actor = &mUnk_198[n];
     if (shadows) {
         CActor *shadow = &shadows[n];
-        shadow->mUnk_148.mUnk_18 = 0;
-        shadow->mUnk_148.mUnk_1c = 0;
+        shadow->mDrawImp.mScaleX = 0;
+        shadow->mDrawImp.mScaleY = 0;
     }
-    s32 dir = mUnk_188->mUnk_124;
+    s32 dir = mUnk_188->mFacingAngle;
     s32 base = angles.mUnk_00[dir >> 0xe];
     u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
-    actor->func_02010968(dir);
+    actor->SetFacingAngle(dir);
     s32 done = mUnk_180->mUnk_18 == 3;
     func_020560d4(&pos);
-    actor->func_v9(pos.mUnk_00, pos.mUnk_04);
+    actor->SetPositionXY(pos.mUnk_00, pos.mUnk_04);
     mUnk_42 = 5;
     mUnk_24 = a2;
     mUnk_2ch[0] = angle;
@@ -1298,7 +1298,7 @@ void CPokemonSkill::func_02055154(struct Unk020031ac *a1) {
     v1 = mUnk_190;
     v2 = mUnk_198;
     v3 = &v2[v1];
-    v3->func_v9(a1->mUnk_00, a1->mUnk_04);
+    v3->SetPositionXY(a1->mUnk_00, a1->mUnk_04);
     mUnk_42 = 1;
     mUnk_24 = 0;
     mUnk_28h = 0;
@@ -1327,11 +1327,11 @@ void CPokemonSkill::func_020551f0(struct Unk020031ac *a1, s32 a2, s32 a3) {
     CActorEffectPokemonSkill *q = (CActorEffectPokemonSkill *) ((u8 *) v3 + o);
     if (v2) {
         v4 = &v2[v1];
-        v4->mUnk_148.mUnk_18 = 0;
-        v4->mUnk_148.mUnk_1c = 0;
+        v4->mDrawImp.mScaleX = 0;
+        v4->mDrawImp.mScaleY = 0;
     }
     v5 = q;
-    v5->func_v9(a1->mUnk_00, a1->mUnk_04);
+    v5->SetPositionXY(a1->mUnk_00, a1->mUnk_04);
     mUnk_42 = 6;
     mUnk_24 = a2;
     mUnk_28h = a3;
@@ -1349,8 +1349,8 @@ void CPokemonSkill::func_020552ac(struct Unk020031ac *a1, s32 a2, s32 a3, s32 a4
     CActorEffectPokemonSkill *actor = &mUnk_198[n];
     if (shadows) {
         CActor *shadow = &shadows[n];
-        shadow->mUnk_148.mUnk_18 = 0;
-        shadow->mUnk_148.mUnk_1c = 0;
+        shadow->mDrawImp.mScaleX = 0;
+        shadow->mDrawImp.mScaleY = 0;
     }
     Unk020031ac pos = *a1;
     mUnk_42 = 8;
@@ -1385,13 +1385,13 @@ Unk02055da8C *CPokemonSkill::func_02055370(s32 a1) {
     v2 = (u8 *) mUnk_198;
     sp8 = *(const struct Unk0205ba6cY *) &data_0209c49c.mUnk_00[5];
     func_02055f40(&sp0);
-    ((CActorEffectPokemonSkill *) (v2 + v1))->func_v9(sp0.mUnk_00, sp0.mUnk_04);
+    ((CActorEffectPokemonSkill *) (v2 + v1))->SetPositionXY(sp0.mUnk_00, sp0.mUnk_04);
     v4 = mUnk_16;
     switch (v4) {
         case 0:
-            t5 = sp8.mUnk_00[mUnk_188->mUnk_124 >> 0xe];
+            t5 = sp8.mUnk_00[mUnk_188->mFacingAngle >> 0xe];
             v5 = t5 + (u16) ((a1 << 0x10) / 0x168);
-            ((CActorEffectPokemonSkill *) (v2 + v1))->func_02010968(v5);
+            ((CActorEffectPokemonSkill *) (v2 + v1))->SetFacingAngle(v5);
             mUnk_42 = 7;
             mUnk_24 = sp0.mUnk_00;
             mUnk_28 = sp0.mUnk_04;
@@ -1403,9 +1403,9 @@ Unk02055da8C *CPokemonSkill::func_02055370(s32 a1) {
             mUnk_40 = 1;
             break;
         case 3:
-            t5 = sp8.mUnk_00[mUnk_188->mUnk_124 >> 0xe];
+            t5 = sp8.mUnk_00[mUnk_188->mFacingAngle >> 0xe];
             v6 = t5 + (u16) ((a1 << 0x10) / 0x168);
-            ((CActorEffectPokemonSkill *) (v2 + v1))->func_02010968(v6);
+            ((CActorEffectPokemonSkill *) (v2 + v1))->SetFacingAngle(v6);
             mUnk_42 = 7;
             mUnk_24 = sp0.mUnk_00;
             mUnk_28 = sp0.mUnk_04;
@@ -1432,7 +1432,7 @@ Unk02055da8C *CPokemonSkill::func_02055370(s32 a1) {
         return v9;
     }
     v10 = &mUnk_1a0;
-    v10->func_v9(sp0.mUnk_00, sp0.mUnk_04);
+    v10->SetPositionXY(sp0.mUnk_00, sp0.mUnk_04);
     v11 = mUnk_180;
     v12 = &mUnk_1a0;
     return (Unk02055da8C *) (v12->func_v22(v11->mUnk_10, v11->mUnk_12, 0));
@@ -1443,12 +1443,12 @@ s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
     Unk020031ac pos;
     CActorEffectPokemonSkill *actor = &mUnk_198[mUnk_190];
     func_02055f40(&pos);
-    actor->func_v9(pos.mUnk_00, pos.mUnk_04);
+    actor->SetPositionXY(pos.mUnk_00, pos.mUnk_04);
     switch (mUnk_16) {
         case 0: {
-            s32 base = angles.mUnk_00[mUnk_188->mUnk_124 >> 0xe];
+            s32 base = angles.mUnk_00[mUnk_188->mFacingAngle >> 0xe];
             u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
-            actor->func_02010968(angle);
+            actor->SetFacingAngle(angle);
             mUnk_42 = 7;
             mUnk_24 = pos.mUnk_00;
             mUnk_28 = pos.mUnk_04;
@@ -1466,9 +1466,9 @@ s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
         case 5:
             break;
         case 3: {
-            s32 base = angles.mUnk_00[mUnk_188->mUnk_124 >> 0xe];
+            s32 base = angles.mUnk_00[mUnk_188->mFacingAngle >> 0xe];
             u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
-            actor->func_02010968(angle);
+            actor->SetFacingAngle(angle);
             mUnk_42 = 7;
             mUnk_24 = pos.mUnk_00;
             mUnk_28 = pos.mUnk_04;
@@ -1490,7 +1490,7 @@ s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
     if (!extra || !(extra = (Unk02055da8C *) extra->mUnk_12)) {
         return (s32) extra;
     }
-    mUnk_1a0.func_v9(pos.mUnk_00, pos.mUnk_04);
+    mUnk_1a0.SetPositionXY(pos.mUnk_00, pos.mUnk_04);
     data = mUnk_180;
     return mUnk_1a0.func_v22(data->mUnk_10, data->mUnk_12, 0);
 }
@@ -1509,11 +1509,11 @@ Unk02055da8C *CPokemonSkill::func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a
 
     v2 = o->mUnk_198;
     v1 = o->mUnk_190;
-    v2[v1].func_v9(a1, a2);
+    v2[v1].SetPositionXY(a1, a2);
     v4 = o->mUnk_16;
     switch (v4) {
         case 0:
-            v2[v1].func_02010968(a3);
+            v2[v1].SetFacingAngle(a3);
             o->mUnk_42 = 7;
             o->mUnk_24 = a1;
             o->mUnk_28 = a2;
@@ -1530,7 +1530,7 @@ Unk02055da8C *CPokemonSkill::func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a
         case 5:
             break;
         case 3:
-            v2[v1].func_02010968(a3);
+            v2[v1].SetFacingAngle(a3);
             o->mUnk_42 = 7;
             o->mUnk_24 = a1;
             o->mUnk_28 = a2;
@@ -1552,7 +1552,7 @@ Unk02055da8C *CPokemonSkill::func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a
         return v7;
     }
     v8 = &o->mUnk_1a0;
-    v8->func_v9(a1, a2);
+    v8->SetPositionXY(a1, a2);
     v9 = o->mUnk_180;
     v10 = &o->mUnk_1a0;
     return (Unk02055da8C *) (v10->func_v22(v9->mUnk_10, v9->mUnk_12, 0));
@@ -1564,11 +1564,11 @@ void CPokemonSkill::func_020559c0(s32 a1, s16 a2) {
     Unk020031ac pos;
     CActorEffectPokemonSkill *actor = &mUnk_198[mUnk_190];
     func_02055f40(&pos);
-    actor->func_v9(pos.mUnk_00, pos.mUnk_04);
-    s32 dir = mUnk_188->mUnk_124;
+    actor->SetPositionXY(pos.mUnk_00, pos.mUnk_04);
+    s32 dir = mUnk_188->mFacingAngle;
     s32 base = angles.mUnk_00[dir >> 0xe];
     u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
-    actor->func_02010968(dir);
+    actor->SetFacingAngle(dir);
     s32 done = mUnk_180->mUnk_18 == 3;
     s32 anim = mUnk_180->mUnk_00;
     mUnk_42 = 4;
@@ -1593,10 +1593,10 @@ void CPokemonSkill::func_02055b04(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6
     struct Unk02053650 *v10;
 
     actor = &o->mUnk_198[o->mUnk_190];
-    v4 = o->mUnk_188->func_v11();
+    v4 = o->mUnk_188->GetPosition();
     struct Unk020031ac w = *v4;
     v8 = w.mUnk_00;
-    actor->func_v9(w.mUnk_00, w.mUnk_04);
+    actor->SetPositionXY(w.mUnk_00, w.mUnk_04);
     o->mUnk_42 = 9;
     o->mUnk_24 = v8;
     o->mUnk_28 = w.mUnk_04;
@@ -1626,9 +1626,9 @@ void CPokemonSkill::func_02055bec(s32 a1, s32 a2, s32 a3, u16 a4) {
     CActorEffectPokemonSkill *actor = &mUnk_198[mUnk_190];
     CActor *owner = mUnk_188;
     Unk0209c49c angles = data_0209c49c.mUnk_00[7];
-    Unk020031ac pos = *owner->func_v11();
-    actor->func_v9(pos.mUnk_00, pos.mUnk_04);
-    u16 base = angles.mUnk_00[mUnk_188->mUnk_124 >> 0xe];
+    Unk020031ac pos = *owner->GetPosition();
+    actor->SetPositionXY(pos.mUnk_00, pos.mUnk_04);
+    u16 base = angles.mUnk_00[mUnk_188->mFacingAngle >> 0xe];
     u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
     func_02055bec_move(mUnk_180->mUnk_00, a2, a3, angle, a4, mUnk_180->mUnk_18 == 3);
     func_02054830(actor);
@@ -1653,20 +1653,20 @@ void CPokemonSkill::func_v13(CActorEffectPokemonSkill *a1) {
     v2 = a1->mUnk_1e6 != 1;
     switch (mUnk_184->mUnk_1e[v2]) {
         case 2:
-            a1->mUnk_128 = 1;
-            a1->mUnk_130 = mUnk_08 + 0x400 + mUnk_6d;
+            a1->mUsesFixedSortKey = 1;
+            a1->mFixedSortKey = mUnk_08 + 0x400 + mUnk_6d;
             break;
         case 0:
-            a1->mUnk_128 = 0;
-            a1->mUnk_12c = mUnk_08;
+            a1->mUsesFixedSortKey = 0;
+            a1->mSortOffsetY = mUnk_08;
             break;
         case 1:
-            a1->mUnk_128 = 0;
+            a1->mUsesFixedSortKey = 0;
             v1 = mUnk_08;
             if ((mUnk_17 & 0x10) != 0) {
-                a1->mUnk_12c = v1 - 0x140;
+                a1->mSortOffsetY = v1 - 0x140;
             } else {
-                a1->mUnk_12c = v1 - 0x100;
+                a1->mSortOffsetY = v1 - 0x100;
             }
             break;
     }
@@ -1693,12 +1693,12 @@ static inline BOOL func_02055e5c_inline(struct UnkS32x4 *a, struct Unk020031ac *
 void CPokemonSkill::func_02055e5c(struct UnkS32x4 *a1) {
     for (s32 i = 0; i < mUnk_18c; i++) {
         CActorEffectPokemonSkill *v2 = &mUnk_198[i];
-        if (v2->mUnk_04_0 != 0 && v2->mUnk_1e6 != 1) {
-            struct Unk020031ac *v4 = v2->func_v11();
+        if (v2->mEnabled != 0 && v2->mUnk_1e6 != 1) {
+            struct Unk020031ac *v4 = v2->GetPosition();
             s32 v9 = func_02055e5c_inline(a1, v4);
             if (v9 == 0) {
                 mUnk_198[i].func_v23(0);
-                mUnk_198[i].func_v7();
+                mUnk_198[i].Disable();
             }
         }
     }
@@ -1712,29 +1712,29 @@ s32 CPokemonSkill::func_02055f40(Unk020031ac *a1) {
         if ((mUnk_6c & 8) != 0) {
             v1 = 2;
         }
-        v2 = mUnk_188->mUnk_20.func_020126e4(v1);
+        v2 = mUnk_188->mAnimPlayer.func_020126e4(v1);
         if (v2) {
             {
-                s32 dx = FX_Mul(v2->mUnk_00 << 4, mUnk_188->mUnk_148.mUnk_18);
-                s32 dy = FX_Mul(v2->mUnk_02 << 4, mUnk_188->mUnk_148.mUnk_1c);
-                a1->mUnk_00 = mUnk_188->func_v11()->mUnk_00 + dx;
-                s32 h = mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
-                a1->mUnk_04 = mUnk_188->func_v11()->mUnk_04 - h + dy;
+                s32 dx = FX_Mul(v2->mUnk_00 << 4, mUnk_188->mDrawImp.mScaleX);
+                s32 dy = FX_Mul(v2->mUnk_02 << 4, mUnk_188->mDrawImp.mScaleY);
+                a1->mUnk_00 = mUnk_188->GetPosition()->mUnk_00 + dx;
+                s32 h = mUnk_188->mHeightMotion.mUnk_04 + mUnk_188->mHeightMotion.mUnk_08;
+                a1->mUnk_04 = mUnk_188->GetPosition()->mUnk_04 - h + dy;
             }
         } else {
             {
-                Unk020031ac *p = mUnk_188->func_v11();
+                Unk020031ac *p = mUnk_188->GetPosition();
                 a1->mUnk_00 = p->mUnk_00;
                 a1->mUnk_04 = p->mUnk_04;
-                a1->mUnk_04 -= mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
+                a1->mUnk_04 -= mUnk_188->mHeightMotion.mUnk_04 + mUnk_188->mHeightMotion.mUnk_08;
             }
         }
     } else {
         {
-            Unk020031ac *p = mUnk_188->func_v11();
+            Unk020031ac *p = mUnk_188->GetPosition();
             a1->mUnk_00 = p->mUnk_00;
             a1->mUnk_04 = p->mUnk_04;
-            a1->mUnk_04 -= mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
+            a1->mUnk_04 -= mUnk_188->mHeightMotion.mUnk_04 + mUnk_188->mHeightMotion.mUnk_08;
         }
     }
     if ((mUnk_6c & 2) != 0) {
@@ -1752,40 +1752,40 @@ s32 CPokemonSkill::func_020560d4(Unk020031ac *a1) {
     struct UnkS16x3 *v10;
 
     if (mUnk_180->mUnk_19 == 0) {
-        v2 = mUnk_188->mUnk_20.func_020126e4(3);
+        v2 = mUnk_188->mAnimPlayer.func_020126e4(3);
         if (v2) {
             {
-                s32 dx = FX_Mul(v2->mUnk_00 << 4, mUnk_188->mUnk_148.mUnk_18);
-                s32 dy = FX_Mul(v2->mUnk_02 << 4, mUnk_188->mUnk_148.mUnk_1c);
-                a1->mUnk_00 = mUnk_188->func_v11()->mUnk_00 + dx;
-                s32 h = mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
-                a1->mUnk_04 = mUnk_188->func_v11()->mUnk_04 - h + dy;
+                s32 dx = FX_Mul(v2->mUnk_00 << 4, mUnk_188->mDrawImp.mScaleX);
+                s32 dy = FX_Mul(v2->mUnk_02 << 4, mUnk_188->mDrawImp.mScaleY);
+                a1->mUnk_00 = mUnk_188->GetPosition()->mUnk_00 + dx;
+                s32 h = mUnk_188->mHeightMotion.mUnk_04 + mUnk_188->mHeightMotion.mUnk_08;
+                a1->mUnk_04 = mUnk_188->GetPosition()->mUnk_04 - h + dy;
             }
         } else {
-            v10 = mUnk_188->mUnk_20.func_020126e4(1);
+            v10 = mUnk_188->mAnimPlayer.func_020126e4(1);
             if (v10) {
                 {
-                    s32 dx = FX_Mul(v10->mUnk_00 << 4, mUnk_188->mUnk_148.mUnk_18);
-                    s32 dy = FX_Mul(v10->mUnk_02 << 4, mUnk_188->mUnk_148.mUnk_1c);
-                    a1->mUnk_00 = mUnk_188->func_v11()->mUnk_00 + dx;
-                    s32 h = mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
-                    a1->mUnk_04 = mUnk_188->func_v11()->mUnk_04 - h + dy;
+                    s32 dx = FX_Mul(v10->mUnk_00 << 4, mUnk_188->mDrawImp.mScaleX);
+                    s32 dy = FX_Mul(v10->mUnk_02 << 4, mUnk_188->mDrawImp.mScaleY);
+                    a1->mUnk_00 = mUnk_188->GetPosition()->mUnk_00 + dx;
+                    s32 h = mUnk_188->mHeightMotion.mUnk_04 + mUnk_188->mHeightMotion.mUnk_08;
+                    a1->mUnk_04 = mUnk_188->GetPosition()->mUnk_04 - h + dy;
                 }
             } else {
                 {
-                    Unk020031ac *p = mUnk_188->func_v11();
+                    Unk020031ac *p = mUnk_188->GetPosition();
                     a1->mUnk_00 = p->mUnk_00;
                     a1->mUnk_04 = p->mUnk_04;
-                    a1->mUnk_04 -= mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
+                    a1->mUnk_04 -= mUnk_188->mHeightMotion.mUnk_04 + mUnk_188->mHeightMotion.mUnk_08;
                 }
             }
         }
     } else {
         {
-            Unk020031ac *p = mUnk_188->func_v11();
+            Unk020031ac *p = mUnk_188->GetPosition();
             a1->mUnk_00 = p->mUnk_00;
             a1->mUnk_04 = p->mUnk_04;
-            a1->mUnk_04 -= mUnk_188->mUnk_f0.mUnk_04 + mUnk_188->mUnk_f0.mUnk_08;
+            a1->mUnk_04 -= mUnk_188->mHeightMotion.mUnk_04 + mUnk_188->mHeightMotion.mUnk_08;
         }
     }
     if ((mUnk_6c & 2) != 0) {
@@ -1867,7 +1867,7 @@ void CPokemonSkill::func_02056440(struct UnkU8x2 *a1) {
     if (!v1) {
         return;
     }
-    v1->func_v19((struct Unk02010a20T *) a1);
+    v1->SaveState((struct Unk02010a20T *) a1);
 }
 
 void CPokemonSkill::func_0205646c(UnkU8x2 *a1) {
@@ -1880,8 +1880,8 @@ void CPokemonSkill::func_0205646c(UnkU8x2 *a1) {
         return;
     }
     v2 = v1;
-    v2->func_v20((struct Unk02010a20T *) a1);
-    if (v1->mUnk_04_0 != 0) {
+    v2->RestoreState((struct Unk02010a20T *) a1);
+    if (v1->mEnabled != 0) {
         mUnk_0f = 1;
     }
 }
@@ -1929,7 +1929,7 @@ void CPokemonSkill::func_0205651c(UnkU8x2 *a1) {
             return;
         }
         v3->func_02056fa4(v4);
-        if (v3->mUnk_04_0 != 0) {
+        if (v3->mEnabled != 0) {
             func_v13(v3);
             mUnk_0f = 1;
         }
@@ -1958,22 +1958,22 @@ void func_020565c4(s32 a0, CCaptureActorDataManage *a1) {
     if (v2) {
         v1 = v2->mUnk_12;
         if (v1) {
-            func_0200e9cc(a1, v1 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+            RequestActorData(a1, v1 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
         }
     }
     v3 = v2->mUnk_0e;
     if (v3 != 0) {
-        func_0200e9cc(a1, v3 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+        RequestActorData(a1, v3 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
     }
     v4 = v2->mUnk_0c;
     if (v4 != 0) {
-        func_0200e9cc(a1, v4 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+        RequestActorData(a1, v4 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
     }
     v5 = v2->mUnk_10;
     if (v5 == 0) {
         return;
     }
-    func_0200e9cc(a1, v5 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    RequestActorData(a1, v5 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
 }
 
 CCapturePokemonSkill::~CCapturePokemonSkill() {}

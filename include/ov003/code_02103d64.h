@@ -24,7 +24,7 @@ public:
     virtual ~CSkyEnemyObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual s32 func_v21();
+    virtual s32 GetSortKey();
     s32 func_ov003_0210a658(struct Vec3 *a1);
     void func_ov003_021112fc(struct Unk020031ac *a1, s32 a2, s32 a3);
     s32 func_ov003_02111650();

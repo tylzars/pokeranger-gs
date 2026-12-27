@@ -9,7 +9,7 @@ class CActorEffect;
 #include "main/code_0200fbcc.h"
 #include "main/code_02010000.h"
 
-struct Unk0200da64C;
+struct ActorAnim;
 struct Unk0200bb78;
 class CFieldCompanionState;
 struct Unk0200beb4;

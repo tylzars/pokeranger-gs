@@ -75,12 +75,12 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager 
                 return;
             }
             func_v34(-1);
-            if (mUnk_04_0 != 0) {
+            if (mEnabled != 0) {
                 mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
             }
             mUnk_874_1 = 1;
             v4 = p1->func_v11(-1);
-            v5 = v4->func_v11();
+            v5 = v4->GetPosition();
             v10 = ((RRect_175 *) &mUnk_838.mUnk_08)->has((RPoint_175 *) v5);
             if (v10 == 0) {
                 return;
@@ -92,7 +92,7 @@ void CFieldTargetObjectFallFloor::func_v49(CFieldContext *a1, CCommuDataManager 
             p1->mUnk_1f1c = 0;
             break;
         case 4:
-            if (mUnk_04_0 != 0) {
+            if (mEnabled != 0) {
                 mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
             }
             mUnk_874_1 = 1;

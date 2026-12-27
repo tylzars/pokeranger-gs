@@ -96,7 +96,7 @@ s32 func_ov002_0211e6b8(struct Unkov002_0211e6b8 *a0) {
     CFieldPokemon *v1 = a0->mUnk_00;
     CActor *target = func_ov002_0211da90(a0->mUnk_04);
     Unk020031ac *pos = &v1->mUnk_7f4;
-    Unk020031ac *to = target->func_v11();
+    Unk020031ac *to = target->GetPosition();
     s32 dist = ComputeApproxLength(to->mUnk_00 - pos->mUnk_00, to->mUnk_04 - pos->mUnk_04);
     return dist < v1->mUnk_838->mUnk_16 << 0xc;
 }
@@ -111,8 +111,8 @@ s32 func_ov002_0211e70c(struct Unkov002_0211e6b8 *a0) {
 
     v1 = a0->mUnk_00;
     v2 = func_ov002_0211da90(a0->mUnk_04);
-    v3 = v1->func_v11();
-    v4 = v2->func_v11();
+    v3 = v1->GetPosition();
+    v4 = v2->GetPosition();
     v5 = ComputeApproxLength(v4->mUnk_00 - v3->mUnk_00, v4->mUnk_04 - v3->mUnk_04);
     v6 = v1->mUnk_838->mUnk_16;
     return v5 < v6 << 0xc;
@@ -168,8 +168,8 @@ s32 func_ov002_0211e80c(struct Unkov002_0211e80c *a0) {
     v3 = a0->mUnk_04;
     Unk020031ac *pos = &v1->mUnk_7f4;
     v1->func_v5(2, 0);
-    v1->func_02010a04(1, 0);
-    v1->func_v12(pos, v3);
+    v1->SetFacingMode(1, 0);
+    v1->StartMoveBySpeed(pos, v3);
     v1->mUnk_bac.mUnk_00 = pos->mUnk_00;
     v1->mUnk_bac.mUnk_04 = pos->mUnk_04;
     v1->mUnk_80c = 2;
@@ -195,7 +195,7 @@ s32 func_ov002_0211e8e8(struct Unkov002_0211e8e8Y *a0) {
 }
 
 s32 func_ov002_0211e8f8(CActor **a0) {
-    (*a0)->func_v7();
+    (*a0)->Disable();
     return 0;
 }
 
@@ -220,7 +220,7 @@ s32 func_ov002_0211e924(struct Unkov002_0211e924 *a0) {
 }
 
 s32 func_ov002_0211e948(struct Unkov002_0211e948Y *a0) {
-    a0->mUnk_00->mUnk_13c = a0->mUnk_04;
+    a0->mUnk_00->mAlpha = a0->mUnk_04;
     return 0;
 }
 
@@ -251,23 +251,23 @@ void func_ov002_0211e9c8(CFieldPokemon **a0) {
     CFieldContext *v2;
 
     v2 = data_ov002_021260e0;
-    IsSquareOnScreen(&v2->mUnk_b0.mUnk_00.mPos, (*a0)->func_v11(), (*a0)->mUnk_838->mUnk_19);
+    IsSquareOnScreen(&v2->mUnk_b0.mUnk_00.mPos, (*a0)->GetPosition(), (*a0)->mUnk_838->mUnk_19);
 }
 
 s32 func_ov002_0211ea04(struct Unkov002_0211e80c *a0) {
     CFieldWildPokemon *v1;
 
     v1 = a0->mUnk_00;
-    v1->mUnk_b0.mUnk_00 = 6;
-    v1->mUnk_b0.mUnk_3c = 0;
-    v1->mUnk_b0.mUnk_38 = 0;
+    v1->mMover.mUnk_00 = 6;
+    v1->mMover.mUnk_3c = 0;
+    v1->mMover.mUnk_38 = 0;
     v1->func_v48(0);
     v1->func_v5(a0->mUnk_04, 0);
     return 0;
 }
 
 s32 func_ov002_0211ea54(CActor **a0) {
-    return (*a0)->mUnk_20.mUnk_04 == 0;
+    return (*a0)->mAnimPlayer.mUnk_04 == 0;
 }
 
 s32 func_ov002_0211ea6c(struct Unkov002_0211e80c *a0) {
@@ -501,7 +501,7 @@ s32 func_ov002_0211ee90(struct UnkS32x4 *a0) {
     s32 v4 = a0->mUnk_0c;
     CFieldTargetClearState *p = &data_ov002_021261ec;
     struct Unk020031ac b0;
-    struct Unk020031ac *v6 = p->mUnk_7ac->func_v11();
+    struct Unk020031ac *v6 = p->mUnk_7ac->GetPosition();
     s32 x, y;
 
     b0.mUnk_00 = v6->mUnk_00;
@@ -559,7 +559,7 @@ s32 func_ov002_0211efac(struct UnkS32x4 *a0) {
     v4 = a0->mUnk_08;
     s32 v2 = a0->mUnk_0c;
     v5 = func_ov002_0211ec84();
-    v6 = v5->func_v11();
+    v6 = v5->GetPosition();
     struct Unk020031ac w = *v6;
     v11 = w.mUnk_00 + (v3 << 0xc);
     v12 = w.mUnk_04 + (v4 << 0xc);
@@ -590,7 +590,7 @@ s32 func_ov002_0211f078(struct UnkS32x3 *a0) {
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
     CActor *v4 = func_ov002_0211ec84();
-    struct Unk020031ac pos = *v4->func_v11();
+    struct Unk020031ac pos = *v4->GetPosition();
     s32 x = pos.mUnk_00 + (v2 << 0xc);
     s32 y = pos.mUnk_04 + (v3 << 0xc);
     if (v1 > 3 || v1 < 0) {
@@ -605,7 +605,7 @@ s32 func_ov002_0211f0ec(struct UnkS32x3 *a0) {
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
     CActor *v4 = func_ov002_0211ec84();
-    struct Unk020031ac pos = *v4->func_v11();
+    struct Unk020031ac pos = *v4->GetPosition();
     s32 x = pos.mUnk_00 + (v2 << 0xc);
     s32 y = pos.mUnk_04 + (v3 << 0xc);
     if (v1 > 3 || v1 < 0) {
@@ -620,7 +620,7 @@ s32 func_ov002_0211f160(struct UnkS32x3 *a0) {
     s32 v2 = a0->mUnk_04;
     s32 v3 = a0->mUnk_08;
     CActor *v4 = func_ov002_0211ec84();
-    struct Unk020031ac pos = *v4->func_v11();
+    struct Unk020031ac pos = *v4->GetPosition();
     s32 x = pos.mUnk_00 + (v2 << 0xc);
     s32 y = pos.mUnk_04 + (v3 << 0xc);
     if (v1 > 3 || v1 < 0) {

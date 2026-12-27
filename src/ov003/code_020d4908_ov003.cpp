@@ -38,15 +38,15 @@ void UnkStruct_020d4908::func_ov003_020d4908(s32 a1) {
         mUnk_1524--;
         if (mUnk_1524 <= 17) {
             if (mUnk_1524 <= 17 && mUnk_1524 >= 13) {
-                mUnk_117c.mUnk_13c = (17 - mUnk_1524) * 31 / 5;
+                mUnk_117c.mAlpha = (17 - mUnk_1524) * 31 / 5;
             } else {
-                mUnk_117c.mUnk_13c = 31;
+                mUnk_117c.mAlpha = 31;
             }
         }
         if (mUnk_1524 <= 3 && mUnk_1524 > 1) {
-            mUnk_117c.func_v9(0x1f000, 0xc000);
+            mUnk_117c.SetPositionXY(0x1f000, 0xc000);
         } else {
-            mUnk_117c.func_v9(0x1f000, 0xb000);
+            mUnk_117c.SetPositionXY(0x1f000, 0xb000);
         }
         if (mUnk_1524 > 4) {
             mUnk_00[0].func_0205b1f8(0xc000, (14 - (mUnk_1524 - 4) * 24 / 6) << 12, 13);
@@ -78,10 +78,10 @@ void UnkStruct_020d4908::func_ov003_020d4908(s32 a1) {
             mUnk_00[0].func_0205b270(v, 10);
             w.mUnk_00 = -0x2b000;
             w.mUnk_04 = 0xb000;
-            mUnk_117c.mUnk_b0.func_020139a0(&w, 10);
+            mUnk_117c.mMover.func_020139a0(&w, 10);
             x.mUnk_00 = -0x4a000;
             x.mUnk_04 = 0x18000;
-            mUnk_1350.mUnk_b0.func_020139a0(&x, 10);
+            mUnk_1350.mMover.func_020139a0(&x, 10);
             mUnk_1528 = 0;
         }
     }
@@ -117,16 +117,16 @@ void UnkStruct_020d4908::func_ov003_020d4d38(s32 a1, s32 a2) {
     mUnk_152c = 0;
     if (a1 == 2) {
         v1 = &mUnk_1350;
-        v1->func_v9(-0x4a000, 0x18000);
+        v1->SetPositionXY(-0x4a000, 0x18000);
         sp0.mUnk_00 = 0;
         sp0.mUnk_04 = 0x18000;
-        mUnk_1350.mUnk_b0.func_020139a0(&sp0, 7);
-        mUnk_117c.mUnk_13c = 0;
+        mUnk_1350.mMover.func_020139a0(&sp0, 7);
+        mUnk_117c.mAlpha = 0;
         mUnk_1524 = 0x18;
         mUnk_1530 = 0;
         mUnk_00[1].func_0205b3bc(0);
     } else {
-        mUnk_117c.mUnk_13c = 0x1f;
+        mUnk_117c.mAlpha = 0x1f;
         mUnk_1524 = 0xc;
         mUnk_00[1].func_0205b3bc(0x1f);
         mUnk_00[1].func_0205b2d0(a1 - 1, a2);

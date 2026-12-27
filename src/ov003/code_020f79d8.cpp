@@ -262,7 +262,7 @@ void Unkov003_020f7d70::func_ov003_020f7ebc() {
 
 void Unkov003_020f7d70::func_ov003_020f7efc(s32 a1, u16 a2, s32 a3) {
     CPokemonSkill *v1;
-    Unk02010668 *v2;
+    ActorData *v2;
     CPokemonSkill *v4;
     CPokemonSkill *v5;
 
@@ -273,7 +273,7 @@ void Unkov003_020f7d70::func_ov003_020f7efc(s32 a1, u16 a2, s32 a3) {
     }
     mUnk_18[a1] = data_ov003_021222c0.func_ov003_020f8424();
     mUnk_00[a1] = a2;
-    v2 = data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45);
+    v2 = data_ov003_0211e4dc.FindData(0x18dc, 1, 0x45);
     if (a3 != 0) {
         mUnk_18[a1]->func_02053038(a2);
         v4 = mUnk_18[a1];
@@ -313,7 +313,7 @@ void Unkov003_020f7d70::func_ov003_020f803c(s32 a1, CCapturePokemon *a2, s32 a3,
     v1->mUnk_11 = a4;
     mUnk_30->mUnk_14 = a3;
     v2 = mUnk_30;
-    v2->func_v2(a2, a2->mUnk_124);
+    v2->func_v2(a2, a2->mFacingAngle);
 }
 
 void Unkov003_020f7d70::func_ov003_020f8084(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4) {
@@ -328,7 +328,7 @@ void Unkov003_020f7d70::func_ov003_020f8084(s32 a1, CCapturePokemon *a2, s32 a3,
     v1->mUnk_11 = a4;
     mUnk_30->mUnk_14 = a3;
     v2 = mUnk_30;
-    v2->func_v3(a2, a2->mUnk_124);
+    v2->func_v3(a2, a2->mFacingAngle);
 }
 
 void Unkov003_020f7d70::func_ov003_020f80cc(s32 a1, CCapturePokemon *a2, Unk020031ac *a3, s32 a4) {

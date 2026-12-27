@@ -5,6 +5,6 @@
 struct Unk01ff8050B;
 struct AcfHeader;
 class CActorDataManage;
-struct Unk0200e9ccZ;
+struct ActorDataRequest;
 struct Unk020108b8;
 class CFieldContext;

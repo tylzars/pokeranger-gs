@@ -36,7 +36,7 @@ void CWaterShotObject::func_v2(s32 a1) {
     s32 v3;
     s32 v4;
 
-    func_v11();
+    GetPosition();
     v1 = mUnk_26c;
     switch (v1) {
         case 2:
@@ -104,9 +104,9 @@ void CWaterShotObject::func_ov023_020d4798() {
         v10 = (s64) v4 * v8;
         v3 = mUnk_284.mUnk_04 + (s32) ((v10 / v6));
     }
-    mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14.mUnk_00 = v2;
-    mUnk_b0.mUnk_14.mUnk_04 = v3;
+    mMover.mUnk_00 = 1;
+    mMover.mUnk_14.mUnk_00 = v2;
+    mMover.mUnk_14.mUnk_04 = v3;
 }
 
 void CWaterShotObject::func_ov023_020d48bc() {
@@ -114,12 +114,12 @@ void CWaterShotObject::func_ov023_020d48bc() {
     s32 v2;
     Unk020031ac sp0;
 
-    v1 = func_v11();
+    v1 = GetPosition();
     v2 = v1->mUnk_04;
     sp0.mUnk_00 = v1->mUnk_00;
     sp0.mUnk_04 = v2;
     sp0.mUnk_04 = v2 + mUnk_290;
-    func_v10(&sp0);
+    SetPosition(&sp0);
     func_ov023_020d4bf4();
     if (func_ov023_020d4cf8() != 1) {
         return;
@@ -137,7 +137,7 @@ void CWaterShotObject::func_ov023_020d4968() {
     s32 t0;
     s32 t1;
 
-    v1 = func_v11();
+    v1 = GetPosition();
     v2 = v1->mUnk_04;
     t0 = v1->mUnk_00;
     t1 = v2;
@@ -146,7 +146,7 @@ void CWaterShotObject::func_ov023_020d4968() {
     mUnk_280 = mUnk_280 + mUnk_2a0->mUnk_24;
     sp0.mUnk_00 = mUnk_284.mUnk_00 + FX_Mul(mUnk_2a0->mUnk_20, FX_SinIdx(mUnk_280));
     sp0.mUnk_04 = sp0.mUnk_04 + mUnk_290;
-    func_v10(&sp0);
+    SetPosition(&sp0);
     func_ov023_020d4bf4();
     if (func_ov023_020d4cf8() != 1) {
         return;
@@ -167,12 +167,12 @@ void CWaterShotObject::func_ov023_020d4a74() {
     s32 v7;
     Unk020031ac sp0;
 
-    v1 = func_v11();
+    v1 = GetPosition();
     v2 = v1->mUnk_04;
     sp0.mUnk_00 = v1->mUnk_00;
     sp0.mUnk_04 = v2;
     sp0.mUnk_04 = v2 + mUnk_290;
-    func_v10(&sp0);
+    SetPosition(&sp0);
     func_ov023_020d4bf4();
     if ((mUnk_270 & 0x10) != 0) {
         v3 = mUnk_278;
@@ -185,9 +185,9 @@ void CWaterShotObject::func_ov023_020d4a74() {
                 func_v5(8, 0);
             }
         } else {
-            v5 = mUnk_20.mUnk_04 == 0;
+            v5 = mAnimPlayer.mUnk_04 == 0;
             if (v5 == 1) {
-                func_v7();
+                Disable();
             }
         }
     }
@@ -220,13 +220,13 @@ void CWaterShotObject::func_ov023_020d4bf4() {
     b = (h << 2) + 0x100000;
     t = -h;
     if ((mUnk_270 & 4) != 0) {
-        if (In4bf4(func_v11(), t, b)) {
+        if (In4bf4(GetPosition(), t, b)) {
             return;
         }
         func_v23(0);
         return;
     }
-    if (In4bf4(func_v11(), t, b)) {
+    if (In4bf4(GetPosition(), t, b)) {
         mUnk_270 |= 4;
     }
 }

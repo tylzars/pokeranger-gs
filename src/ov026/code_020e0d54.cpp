@@ -304,7 +304,7 @@ void CMultiPlayQuestResultScene::func_v23() {
         delete mUnk_25d4;
         mUnk_25d4 = NULL;
     }
-    mUnk_23f4.func_0200e588();
+    mUnk_23f4.Release();
     for (v1 = 0; v1 < 4; v1++) {
         if (mUnk_2430[v1] != NULL) {
             delete mUnk_2430[v1];
@@ -331,33 +331,33 @@ void CMultiPlayQuestResultScene::func_ov026_020e1730() {
     mUnk_2470.mPos.mUnk_00 = 0;
     mUnk_2470.mPos.mUnk_04 = 0;
     gRenderer.SetCamera(&mUnk_2470);
-    mUnk_23f4.func_0200e4f0(4);
+    mUnk_23f4.Init(4);
     func_ov026_020e17d4();
     func_ov026_020e19e8();
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e17d4() {
-    struct Unk02010668 *v1 =
-        mUnk_23f4.func_0200e724(data_020bd37c.func_0205f25c(mUnk_23e8)->mUnk_00 + 0x6b7, 1, 0xd, 0, 0, 0, 0, 0, 0);
+    struct ActorData *v1 =
+        mUnk_23f4.FindOrLoadData(data_020bd37c.func_0205f25c(mUnk_23e8)->mUnk_00 + 0x6b7, 1, 0xd, 0, 0, 0, 0, 0, 0);
     mUnk_242c = new CActor();
-    mUnk_242c->func_02010668(v1, 0);
+    mUnk_242c->SetData(v1, 0);
     mUnk_242c->func_v5(1, 0);
-    mUnk_242c->func_v9(0, -0x20000);
+    mUnk_242c->SetPositionXY(0, -0x20000);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e19e8() {
     s32 v1;
 
     for (v1 = 0; v1 < mUnk_23c8; v1++) {
-        struct Unk02010668 *v2;
+        struct ActorData *v2;
 
-        v2 = mUnk_23f4.func_0200e724(mUnk_23cc.mUnk_00.mUnk_00[mUnk_2460[v1]] == 0 ? 0x6a1 : 0x6ac, 0x20, 0x2c, 0, 0, 0,
-                                     0, 0, 0);
+        v2 = mUnk_23f4.FindOrLoadData(mUnk_23cc.mUnk_00.mUnk_00[mUnk_2460[v1]] == 0 ? 0x6a1 : 0x6ac, 0x20, 0x2c, 0, 0,
+                                      0, 0, 0, 0);
         mUnk_2430[v1] = new CActor();
-        mUnk_2430[v1]->func_02010668(v2, 0);
+        mUnk_2430[v1]->SetData(v2, 0);
         mUnk_2430[v1]->func_v5(0x20, 0);
-        mUnk_2430[v1]->func_v9(mUnk_2440[v1 * 2] << 0xc, mUnk_2440[v1 * 2 + 1] << 0xc);
-        mUnk_2430[v1]->mUnk_148.mUnk_21 = mUnk_2460[v1];
+        mUnk_2430[v1]->SetPositionXY(mUnk_2440[v1 * 2] << 0xc, mUnk_2440[v1 * 2 + 1] << 0xc);
+        mUnk_2430[v1]->mDrawImp.mPaletteNumber = mUnk_2460[v1];
         while (mUnk_2430[v1]->func_ov026_020e19e8_inline()) {
             mUnk_2430[v1]->func_v2(1);
         }

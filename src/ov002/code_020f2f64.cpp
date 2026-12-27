@@ -120,7 +120,7 @@ s32 CFieldTargetObjectElectricFloor::func_ov002_020f3188(CFieldContext *a1, s32 
     if (v2->mUnk_7f4 == 3) {
         return 0;
     }
-    v3 = v2->func_v11();
+    v3 = v2->GetPosition();
     v8 = ((RRect_150 *) &mUnk_818.mUnk_08)->has(v3);
     if (v8 != 0 && a1->mUnk_1f14 == 1) {
         if (v1 < 0x1e) {
@@ -159,7 +159,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f331c(s32 a1, s32 a2) {
     s32 v2;
 
     UnkStruct_02023088 sp0;
-    v1 = func_v11();
+    v1 = GetPosition();
     sp0.mUnk_34.mUnk_00 = v1->mUnk_00;
     v2 = v1->mUnk_04;
     sp0.mUnk_02 = a1;

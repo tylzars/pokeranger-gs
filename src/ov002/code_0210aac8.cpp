@@ -163,7 +163,7 @@ void CCommuField::ReleaseResource() {
     data_020b617c.func_02021c30(0x14);
     data_020b4da4.func_0201da34();
     func_ov002_020d3fac();
-    data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
+    gGameSystem.mFlags.mUpdatesInput = 1;
 }
 
 extern s32 data_ov002_0212c264;
@@ -240,7 +240,7 @@ CCommuFieldPartnerPokemonState::~CCommuFieldPartnerPokemonState() {}
 
 BOOL CCommuField::func_v11() {
     LoadResource();
-    mUnk_08 = 1;
+    mIsLoaded = TRUE;
     return TRUE;
 }
 

@@ -104,23 +104,23 @@ s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
         g->mUnk_17c.SetAnimation(0, 0x1000, 0);
         g->mUnk_204.mFiles = &mUnk_08;
         g->mUnk_204.SetAnimation(0, 0x1000, 0);
-        struct Unk02010668 *h = data_ov003_0211e4dc.func_0200e61c(0x1000162, 0xf, 0x45);
+        struct ActorData *h = data_ov003_0211e4dc.FindData(0x1000162, 0xf, 0x45);
         for (s32 j = 0; j < 2; j++) {
-            g->mUnk_2a4[j].func_02010668(h, 0);
+            g->mUnk_2a4[j].SetData(h, 0);
             if (j == 0) {
                 g->mUnk_2a4[j].func_v5(1, 0);
             } else {
                 g->mUnk_2a4[j].func_v5(2, 0);
             }
-            g->mUnk_2a4[j].mUnk_128 = 1;
-            g->mUnk_2a4[j].mUnk_130 = 0x102a;
+            g->mUnk_2a4[j].mUsesFixedSortKey = 1;
+            g->mUnk_2a4[j].mFixedSortKey = 0x102a;
         }
-        g->mUnk_64c.func_02010668(h, 0);
+        g->mUnk_64c.SetData(h, 0);
         g->mUnk_64c.func_v5(4, 0);
-        g->mUnk_64c.mUnk_13c = 0x1c;
-        g->mUnk_64c.mUnk_148.mUnk_8a = 9;
-        g->mUnk_64c.mUnk_128 = 1;
-        g->mUnk_64c.mUnk_130 = 0x1029;
+        g->mUnk_64c.mAlpha = 0x1c;
+        g->mUnk_64c.mDrawImp.mPolygonId = 9;
+        g->mUnk_64c.mUsesFixedSortKey = 1;
+        g->mUnk_64c.mFixedSortKey = 0x1029;
     }
     func_ov003_020ed9f4();
     return 1;

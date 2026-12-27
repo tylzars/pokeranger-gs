@@ -107,7 +107,7 @@ struct CPlayerGauge {
     s32 func_0205aab0(struct Unk020031ac *a1, s32 a2);
 
     /* 0004 */ class CActorDataManage *mUnk_04;
-    /* 0008 */ struct Unk02010668 *mUnk_08[3];
+    /* 0008 */ struct ActorData *mUnk_08[3];
     /* 0014 */ CActor mUnk_14[10];
     /* 125c */ CActor mUnk_125c;
     /* 1430 */ CActor mUnk_1430;
@@ -152,5 +152,5 @@ struct CPlayerGauge {
     /* 222c */ s32 mUnk_222c;
     /* 2230 */ CActor mUnk_2230[5];
     /* 2b54 */ CActorEffect mUnk_2b54;
-    /* 2dc0 */ struct Unk02010668 *mUnk_2dc0;
+    /* 2dc0 */ struct ActorData *mUnk_2dc0;
 };

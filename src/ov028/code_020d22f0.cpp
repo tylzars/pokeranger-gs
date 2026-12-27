@@ -12,12 +12,12 @@ CDemoContext *data_ov028_020dd700;
 CDemoContext data_ov028_020dd710;
 
 void func_ov028_020d22f0(void) {
-    func_0200e418(data_020ab588.mUnk_97f0, 0);
+    StoreSceneHeapCallback(gGameSystem.mSceneManage, 0);
 }
 
 void func_ov028_020d230c(s32 a0, s32 (*a1)(s32, void **, void **)) {
     a1 = data_020b4d90 ? *data_020b4d90 : 0;
-    func_0200e418(data_020ab588.mUnk_97f0, a1);
+    StoreSceneHeapCallback(gGameSystem.mSceneManage, a1);
 }
 
 void CDemoContext::func_ov028_020d233c() {
@@ -25,7 +25,7 @@ void CDemoContext::func_ov028_020d233c() {
     mUnk_178 = &data_ov028_020ecde8;
     data_ov028_020dd700 = this;
     func_ov028_020d2838();
-    mUnk_17c.func_0200e4f0(0x20);
+    mUnk_17c.Init(0x20);
     mUnk_1b4.func_ov028_020d576c(0x10);
     mUnk_1d8->func_v3(0x44);
     mUnk_1d0 = -1;
@@ -56,7 +56,7 @@ void CDemoContext::func_ov028_020d2410() {
     data_020b617c.func_020220ec(0);
     v2 = mUnk_1d8;
     v2->func_02012868();
-    mUnk_17c.func_0200e588();
+    mUnk_17c.Release();
     mUnk_1b4.func_ov028_020d57a4();
     mUnk_1e0.func_ov028_020d78b8();
     mUnk_168.func_ov028_020d5a68();

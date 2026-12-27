@@ -276,7 +276,7 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
 
 void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
     a1->mUnk_28 = a1->mUnk_28 | 4;
-    mUnk_28.func_0200e588();
+    mUnk_28.Release();
     CActorManage::func_02012868();
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -306,7 +306,7 @@ void CCaptureBeforeState::func_v4(CCaptureContext *a1) {
 }
 
 static inline s32 done967c(CActor *p) {
-    return p->mUnk_20.mUnk_04 == 0;
+    return p->mAnimPlayer.mUnk_04 == 0;
 }
 void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
     CCaptureContext *p1 = a1;
@@ -337,10 +337,10 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
                 mUnk_06 = mUnk_06 + 1;
                 if (mUnk_06 >= 0x28) {
                     v4 = func_02012dd0(2);
-                    v4->func_v6();
+                    v4->Enable();
                     sp8.mUnk_00 = 0x30000;
                     sp8.mUnk_04 = 0x90000;
-                    (func_02012dd0(2))->mUnk_b0.func_020139a0(&sp8, 0xf);
+                    (func_02012dd0(2))->mMover.func_020139a0(&sp8, 0xf);
                     mUnk_06 = 0;
                     CCaptureState::mUnk_04 = 2;
                     mUnk_06 = 0;
@@ -348,20 +348,20 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             }
             break;
         case 2:
-            if ((func_02012dd0(2))->mUnk_20.mUnk_88 >= 0x2c000) {
+            if ((func_02012dd0(2))->mAnimPlayer.mUnk_88 >= 0x2c000) {
                 data_020b617c.func_020220dc(0x21a, 0x40);
-                ((func_02012dd0(0)))->func_v6();
+                ((func_02012dd0(0)))->Enable();
                 sp0.mUnk_00 = 0xa8000;
                 sp0.mUnk_04 = 0x88000;
-                (func_02012dd0(0))->mUnk_b0.func_020139a0(&sp0, 3);
+                (func_02012dd0(0))->mMover.func_020139a0(&sp0, 3);
                 CCaptureState::mUnk_04 = 3;
                 mUnk_06 = 0;
             }
             break;
         case 3:
-            if (((func_02012dd0(0)))->func_v13() == 0) {
-                ((func_02012dd0(1)))->func_v6();
-                (func_02012dd0(1))->mUnk_13c = 0x1f;
+            if (((func_02012dd0(0)))->IsMoving() == 0) {
+                ((func_02012dd0(1)))->Enable();
+                (func_02012dd0(1))->mAlpha = 0x1f;
                 mUnk_06 = 0;
                 CCaptureState::mUnk_04 = 5;
                 mUnk_06 = 0;
@@ -373,11 +373,11 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             v10 = 0x1f - ((v8 << 5) - v8) / 8;
             if (v10 <= 0) {
                 v10 = 0;
-                ((func_02012dd0(1)))->func_v7();
+                ((func_02012dd0(1)))->Disable();
                 CCaptureState::mUnk_04 = 6;
                 mUnk_06 = v10;
             }
-            (func_02012dd0(1))->mUnk_13c = v10;
+            (func_02012dd0(1))->mAlpha = v10;
             break;
         case 6:
             if (done967c(func_02012dd0(2)) == 1) {
@@ -521,53 +521,53 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
 }
 
 static inline void func_ov003_020f9fd4_inline2(CActor *a0, s32 a1) {
-    a0->mUnk_148.mUnk_18 = a1;
-    a0->mUnk_148.mUnk_1c = a1;
+    a0->mDrawImp.mScaleX = a1;
+    a0->mDrawImp.mScaleY = a1;
 }
 
 static inline s32 func_ov003_020f9fd4_inline3(CActor *a0) {
-    return a0->mUnk_f0.mUnk_04 + a0->mUnk_f0.mUnk_08;
+    return a0->mHeightMotion.mUnk_04 + a0->mHeightMotion.mUnk_08;
 }
 
 void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
-    struct Unk02010668 *b;
-    struct Unk02010668 *b2;
+    struct ActorData *b;
+    struct ActorData *b2;
     CCapturePokemonManage *c;
     s32 d;
 
-    mUnk_28.func_0200e4f0(8);
+    mUnk_28.Init(8);
     CActorManage::func_v3(20);
     for (s32 i = 0; i < 20; i++) {
         ((&(CActorManage &) *this))->func_02012934(NULL, 1);
     }
-    b = mUnk_28.func_0200e724(0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    func_ov003_020f9fd4_inline(0)->func_02010668(b, 0);
+    b = mUnk_28.FindOrLoadData(0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    func_ov003_020f9fd4_inline(0)->SetData(b, 0);
     func_ov003_020f9fd4_inline(0)->func_v5(1, 0);
-    func_ov003_020f9fd4_inline(0)->mUnk_128 = 1;
-    func_ov003_020f9fd4_inline(0)->mUnk_130 = 0x200;
-    func_ov003_020f9fd4_inline(0)->func_v9(0x150000, 0x88000);
-    func_ov003_020f9fd4_inline(1)->func_02010668(b, 0);
+    func_ov003_020f9fd4_inline(0)->mUsesFixedSortKey = 1;
+    func_ov003_020f9fd4_inline(0)->mFixedSortKey = 0x200;
+    func_ov003_020f9fd4_inline(0)->SetPositionXY(0x150000, 0x88000);
+    func_ov003_020f9fd4_inline(1)->SetData(b, 0);
     func_ov003_020f9fd4_inline(1)->func_v5(1, 0);
-    func_ov003_020f9fd4_inline(1)->mUnk_128 = 1;
-    func_ov003_020f9fd4_inline(1)->mUnk_130 = 0x201;
-    func_ov003_020f9fd4_inline(1)->func_v9(0xa8000, 0x88000);
-    func_ov003_020f9fd4_inline(1)->func_v15(0x7fff);
+    func_ov003_020f9fd4_inline(1)->mUsesFixedSortKey = 1;
+    func_ov003_020f9fd4_inline(1)->mFixedSortKey = 0x201;
+    func_ov003_020f9fd4_inline(1)->SetPositionXY(0xa8000, 0x88000);
+    func_ov003_020f9fd4_inline(1)->SetSolidColor(0x7fff);
     if (a1->func_ov003_020d40e0() != 0) {
         d = !data_020bd32c.func_0205c3a4_inline2() ? 0x2559 : 0x255a;
     } else {
         d = !data_020bd32c.func_0205c3a4_inline2() ? 0x2557 : 0x2558;
     }
-    b = mUnk_28.func_0200e724(d, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    func_ov003_020f9fd4_inline(2)->func_02010668(b, 0);
+    b = mUnk_28.FindOrLoadData(d, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    func_ov003_020f9fd4_inline(2)->SetData(b, 0);
     func_ov003_020f9fd4_inline(2)->func_v5(1, 0);
-    func_ov003_020f9fd4_inline(2)->func_v9(0x120000, 0x90000);
-    b = mUnk_28.func_0200e724(0x18fb, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    func_ov003_020f9fd4_inline(3)->func_02010668(b, 0);
+    func_ov003_020f9fd4_inline(2)->SetPositionXY(0x120000, 0x90000);
+    b = mUnk_28.FindOrLoadData(0x18fb, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    func_ov003_020f9fd4_inline(3)->SetData(b, 0);
     func_ov003_020f9fd4_inline(3)->func_v5(1, 0);
     func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(3), 0x800);
-    func_ov003_020f9fd4_inline(3)->func_v9(0x48000, 0x88000);
-    func_ov003_020f9fd4_inline(3)->mUnk_128 = 1;
-    func_ov003_020f9fd4_inline(3)->mUnk_130 = 0x200;
+    func_ov003_020f9fd4_inline(3)->SetPositionXY(0x48000, 0x88000);
+    func_ov003_020f9fd4_inline(3)->mUsesFixedSortKey = 1;
+    func_ov003_020f9fd4_inline(3)->mFixedSortKey = 0x200;
     c = data_ov003_0211e22c;
     d = c->func_ov003_020f3c0c();
     s32 i = 0;
@@ -579,29 +579,29 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
             CActor *k;
             s32 h;
 
-            b2 = data_ov003_0211e4dc.func_0200e61c(f->mUnk_0c + 0x6b7, 1, e->mUnk_230);
-            func_ov003_020f9fd4_inline(i + 4)->func_02010668(b2, 0);
+            b2 = data_ov003_0211e4dc.FindData(f->mUnk_0c + 0x6b7, 1, e->mUnk_230);
+            func_ov003_020f9fd4_inline(i + 4)->SetData(b2, 0);
             func_ov003_020f9fd4_inline(i + 4)->func_v5(1, 1);
-            func_ov003_020f9fd4_inline(i + 4)->func_v9((0xd0 - i * 24) << 12, (0x54 - i) << 12);
+            func_ov003_020f9fd4_inline(i + 4)->SetPositionXY((0xd0 - i * 24) << 12, (0x54 - i) << 12);
             h = f->mUnk_4a << 12;
-            func_ov003_020f9fd4_inline(i + 4)->mUnk_f0.mUnk_04 = h;
-            func_ov003_020f9fd4_inline(i + 4)->func_v6();
+            func_ov003_020f9fd4_inline(i + 4)->mHeightMotion.mUnk_04 = h;
+            func_ov003_020f9fd4_inline(i + 4)->Enable();
             if (e->mUnk_1e6 == 0x68) {
                 func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(i + 4), 0x2000);
             }
-            b2 = data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45);
-            func_ov003_020f9fd4_inline(i + 12)->func_02010668(b2, 0);
+            b2 = data_ov003_0211e4dc.FindData(0x18dc, 1, 0x45);
+            func_ov003_020f9fd4_inline(i + 12)->SetData(b2, 0);
             func_ov003_020f9fd4_inline(i + 12)->func_v5(1, 1);
             k = func_ov003_020f9fd4_inline(i + 12);
-            k->func_v10(func_ov003_020f9fd4_inline(i + 4)->func_v11());
+            k->SetPosition(func_ov003_020f9fd4_inline(i + 4)->GetPosition());
             h = (g->mUnk_4e << 12) >> 6;
             h = MUL_FIXED12_ROUNDED(
                 h, (s32) (((s64) (0x60000 - func_ov003_020f9fd4_inline3(func_ov003_020f9fd4_inline(i + 4))) << 12) /
                           0x60000));
             func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(i + 12), h);
-            func_ov003_020f9fd4_inline(i + 12)->mUnk_13c = 0x10;
-            func_ov003_020f9fd4_inline(i + 12)->mUnk_12c = -0x100;
-            func_ov003_020f9fd4_inline(i + 12)->func_v6();
+            func_ov003_020f9fd4_inline(i + 12)->mAlpha = 0x10;
+            func_ov003_020f9fd4_inline(i + 12)->mSortOffsetY = -0x100;
+            func_ov003_020f9fd4_inline(i + 12)->Enable();
         }
     }
 }

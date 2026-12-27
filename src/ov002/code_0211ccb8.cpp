@@ -136,7 +136,7 @@ s32 func_ov002_0211cdd4(struct UnkS32x3 *a0) {
     v3 = a0->mUnk_08;
     v4 = data_ov002_021260e0;
     if (v4) {
-        v5 = v4->func_v11(-1)->mUnk_124;
+        v5 = v4->func_v11(-1)->mFacingAngle;
         v4->mUnk_1f68 = v1;
         v4->mUnk_1f6a = -1;
         v4->mUnk_1f6c = v2;
@@ -155,7 +155,7 @@ s32 func_ov002_0211ce44(void) {
 
     CFieldContext *v1 = data_ov002_021260e0;
     if (v1) {
-        v2 = v1->func_v11(-1)->mUnk_124;
+        v2 = v1->func_v11(-1)->mFacingAngle;
         v3 = v1->func_ov002_020d8b70();
         v4 = v1->func_ov002_020d8b50();
         v1->mUnk_1f68 = v1->mUnk_1f30;

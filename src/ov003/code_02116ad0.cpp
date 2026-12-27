@@ -70,15 +70,15 @@
 #include "ov003/code_020ef41c.h"
 
 void CSkyCapturePokemon::func_v2(s32 a1) {
-    struct Unk02010668 *v2;
+    struct ActorData *v2;
     s32 v3;
     s32 v4;
     s32 v7;
     s32 v1 __attribute__((aligned(4))) = mUnk_4000;
     if ((v1 & 4) != 0) {
-        v2 = mUnk_1c;
+        v2 = mData;
         if (v2 != 0) {
-            func_02010968(mUnk_124);
+            SetFacingAngle(mFacingAngle);
             mUnk_4000 &= ~4;
         }
     }
@@ -90,7 +90,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
         }
         if (mUnk_3ffc == 0) {
             v4 = data_020b6468.func_02023648(0xf2);
-            Unk020031ac *pos = func_v11();
+            Unk020031ac *pos = GetPosition();
             Unk020031ac from = *pos;
             from.mUnk_00 -= 0x100000;
             from.mUnk_04 += 0x18000;
@@ -102,14 +102,14 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
         if (v7 == 0xf) {
             data_020b617c.func_0202208c(0x167);
         } else if (v7 == 0x1e) {
-            Unk020031ac *pos = func_v11();
+            Unk020031ac *pos = GetPosition();
             s32 py = pos->mUnk_04;
             s32 px = pos->mUnk_00;
             Unk020031ac to;
             to.mUnk_00 = px - 0x100000;
             to.mUnk_04 = py;
-            func_v10(&to);
-            mUnk_f0.func_02013d90(0x8000, 0x1e, 0);
+            SetPosition(&to);
+            mHeightMotion.func_02013d90(0x8000, 0x1e, 0);
         } else if (v7 >= 0x3c) {
             mUnk_3ffc = 0;
             mUnk_21a = 0;
@@ -125,7 +125,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
     if (mUnk_21a != 0) {
         return;
     }
-    Unk020031ac *pos = func_v11();
+    Unk020031ac *pos = GetPosition();
     s32 v11 = pos->mUnk_00;
     s32 v12 = pos->mUnk_04;
     Unk020031ac to;
@@ -144,14 +144,14 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
         to.mUnk_00 = x;
         to.mUnk_04 = y;
     }
-    if (func_v14() == 0) {
+    if (IsMoveDone() == 0) {
         s32 y = to.mUnk_04;
         s32 x = to.mUnk_00;
-        mUnk_b0.mUnk_00 = 1;
-        mUnk_b0.mUnk_14.mUnk_00 = x;
-        mUnk_b0.mUnk_14.mUnk_04 = y;
+        mMover.mUnk_00 = 1;
+        mMover.mUnk_14.mUnk_00 = x;
+        mMover.mUnk_14.mUnk_04 = y;
     } else {
-        func_v10(&to);
+        SetPosition(&to);
     }
-    func_02010a04(0, 0);
+    SetFacingMode(0, 0);
 }

@@ -30,7 +30,7 @@ void CFieldTargetObjectRaikouJump::func_v3() {
 
 void CFieldTargetObjectRaikouJump::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
-    mUnk_13c = 0x16;
+    mAlpha = 0x16;
 }
 
 void CFieldTargetObjectSuikunJump::func_v3() {
@@ -44,7 +44,7 @@ void CFieldTargetObjectSuikunJump::func_v3() {
 
 void CFieldTargetObjectSuikunJump::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
     CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
-    mUnk_13c = 0x16;
+    mAlpha = 0x16;
 }
 
 CFieldTargetObjectRaikouJump::~CFieldTargetObjectRaikouJump() {}

@@ -34,7 +34,7 @@ s32 CFieldTargetObjectPokeSwitch::func_v30(s32 a1) {
     func_ov002_020f1cb8();
     if (CFieldTargetObject::func_v30(a1) != 0) {
         func_ov002_020ee218(0);
-        if (mUnk_04_0) {
+        if (mEnabled) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
         }
         mUnk_874_0 = 0;
@@ -53,7 +53,7 @@ s32 CFieldTargetObjectPokeSwitch::func_v34(s32 a1) {
 
 s32 CFieldTargetObjectPokeSwitch::func_v35(s32 a1) {
     if (CFieldTargetObject::func_v35(-1) != 0) {
-        if (mUnk_04_0) {
+        if (mEnabled) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
         }
         mUnk_874_0 = 1;
@@ -87,7 +87,7 @@ static inline s32 has020f1a(Unk02012f04_2 *p) {
     return p->mUnk_04 >= 0;
 }
 static inline void sub020f1a(Unk020031ac &p, CActor *a) {
-    Unk020031ac *q = a->func_v11();
+    Unk020031ac *q = a->GetPosition();
     p.mUnk_00 -= q->mUnk_00;
     p.mUnk_04 -= q->mUnk_04;
 }
@@ -102,8 +102,8 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
         sp18.func_02012f04(v1);
         while (has020f1a(&sp18)) {
             CActor *v5 = sp18.func_02012f54();
-            if (v5 && v5->mUnk_04_0 != 0) {
-                Unk020031ac p = *v5->func_v11();
+            if (v5 && v5->mEnabled != 0) {
+                Unk020031ac p = *v5->GetPosition();
                 sub020f1a(p, this);
                 if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
                     found = 1;
@@ -112,14 +112,14 @@ void CFieldTargetObject::func_ov002_020f1a90(CFieldContext *a1) {
             }
         }
     } else {
-        Unk020031ac p = *a1->func_v11(-1)->func_v11();
+        Unk020031ac p = *a1->func_v11(-1)->GetPosition();
         sub020f1a(p, this);
         if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
             found = 1;
         } else {
             CActor *v5 = a1->func_v13(-1)->mUnk_04[0];
-            if (v5 && v5->mUnk_04_0 != 0) {
-                Unk020031ac p2 = *v5->func_v11();
+            if (v5 && v5->mEnabled != 0) {
+                Unk020031ac p2 = *v5->GetPosition();
                 sub020f1a(p2, this);
                 if (ComputeApproxLength(p2.mUnk_00, p2.mUnk_04) <= 0xc000) {
                     found = 1;

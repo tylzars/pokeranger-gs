@@ -132,7 +132,7 @@ void CCommuScene::LoadResource() {
 void CCommuScene::ReleaseResource() {
     CCommuFieldUpper *v1;
 
-    gIrqControl.SetVBlankHandler(func_0200de38);
+    gIrqControl.SetVBlankHandler(OnVBlank);
     KillThread((OSThread *) &data_020b9a00, 0);
     data_020bcf0c.func_0204b814();
     v1 = data_020b99f4;
@@ -172,12 +172,12 @@ s32 CCommuScene::func_v2() {
         if (v6->func_v12() == 0) {
             return -2;
         }
-        mUnk_334.func_0200e218();
+        mUnk_334.ReleaseScene();
         func_020472ec();
         return 0x30;
     }
     if (func_02046444(v5) != -2) {
-        mUnk_334.func_0200e218();
+        mUnk_334.ReleaseScene();
         return 1;
     }
     func_020456b4();
@@ -208,10 +208,10 @@ s32 CCommuScene::func_020456b4() {
     s32 v9;
     CCommuDataManager *v10;
 
-    v1 = mUnk_334.mUnk_04;
-    if (v1 && v1->mUnk_08 == 0) {
+    v1 = mUnk_334.mScene;
+    if (v1 && v1->mIsLoaded == 0) {
         mUnk_88c = 1;
-        mUnk_334.func_0200e270();
+        mUnk_334.LoadScene();
         return -2;
     }
     v2 = mUnk_330;
@@ -221,9 +221,9 @@ s32 CCommuScene::func_020456b4() {
         mUnk_340 = 0;
         v3 = mUnk_330;
         if (v3 != -3) {
-            mUnk_334.func_0200e018(v3);
+            mUnk_334.ChangeScene(v3);
             v4 = mUnk_330;
-            v5 = mUnk_334.mUnk_04;
+            v5 = mUnk_334.mScene;
             switch (v4) {
                 case 5:
                     data_020b99fc = (CCommuField *) v5;
@@ -249,7 +249,7 @@ s32 CCommuScene::func_020456b4() {
                     break;
                 case 0x28:
                     if (func_02047264((CMultiPlayTradeScene *) v5) == 0) {
-                        mUnk_334.func_0200e218();
+                        mUnk_334.ReleaseScene();
                         func_020462dc();
                     }
                     break;
@@ -257,7 +257,7 @@ s32 CCommuScene::func_020456b4() {
                     v7 = data_020b99f8;
                     if (v7->func_020449d8() != 0 && v7->func_v29() != 0) {
                         data_020b874c.mUnk_1194 = 4;
-                        mUnk_334.func_0200e218();
+                        mUnk_334.ReleaseScene();
                         func_020462dc();
                         mUnk_340 = 0;
                     } else {
@@ -265,11 +265,11 @@ s32 CCommuScene::func_020456b4() {
                     }
                     break;
             }
-            mUnk_334.func_0200e270();
+            mUnk_334.LoadScene();
             mUnk_88c = 1;
             goto done;
         }
-        v8 = mUnk_334.mUnk_04;
+        v8 = mUnk_334.mScene;
         v9 = v8->func_v13();
         switch (v9) {
             case 0x27:
@@ -284,7 +284,7 @@ s32 CCommuScene::func_020456b4() {
                     v10 = data_020b99f8;
                     v10->func_v11();
                 }
-                mUnk_334.func_0200e218();
+                mUnk_334.ReleaseScene();
                 mUnk_330 = -4;
                 break;
         }
@@ -300,7 +300,7 @@ void CCommuScene::func_v3() {
     if (mUnk_88c != 0) {
         return;
     }
-    mUnk_334.func_0200e2d0();
+    mUnk_334.Draw();
     mUnk_334.func_0200e320();
 }
 
@@ -308,23 +308,23 @@ void CCommuScene::func_v4() {
     if (mUnk_88c != 0) {
         return;
     }
-    if (!mUnk_334.mUnk_04) {
+    if (!mUnk_334.mScene) {
         return;
     }
     if (mUnk_10 != 0) {
         return;
     }
-    mUnk_334.func_0200e2f8();
+    mUnk_334.UpdateAfterDraw();
 }
 
 void CCommuScene::func_v6() {
     if (mUnk_88c != 0) {
         return;
     }
-    if (!mUnk_334.mUnk_04) {
+    if (!mUnk_334.mScene) {
         return;
     }
-    mUnk_334.func_0200e348();
+    mUnk_334.UpdateBeforeVBlank();
 }
 
 void CCommuScene::func_020459d8() {
@@ -353,7 +353,7 @@ void CCommuScene::func_02045a74() {
         return;
     }
     data_020b874c.mUnk_04 = 1;
-    mUnk_330 = mUnk_334.func_0200e2a4();
+    mUnk_330 = mUnk_334.Update();
     if (mUnk_330 != 6) {
         if (mUnk_330 == 0x2d) {
             mUnk_330 = -3;
@@ -366,7 +366,7 @@ void CCommuScene::func_02045a74() {
 void CCommuScene::func_02045acc() {
     if (mUnk_894 != 0) {
         data_020b874c.mUnk_04 = 1;
-        mUnk_330 = mUnk_334.func_0200e2a4();
+        mUnk_330 = mUnk_334.Update();
     }
     func_020462dc();
 }
@@ -421,7 +421,7 @@ void CCommuScene::func_02045bb4(s32 a1) {
         return;
     }
     if (data_020b874c.mUnk_1178 == 2) {
-        v6 = mUnk_334.mUnk_04;
+        v6 = mUnk_334.mScene;
         if (v6) {
             v7 = v6->func_v13();
             if (v7 == 4) {
@@ -516,7 +516,7 @@ void CCommuScene::func_02045ea8(s32 a1) {
 }
 
 void CCommuScene::func_02045f44() {
-    mUnk_330 = mUnk_334.func_0200e2a4();
+    mUnk_330 = mUnk_334.Update();
 }
 
 void CCommuScene::func_02045f5c() {
@@ -525,7 +525,7 @@ void CCommuScene::func_02045f5c() {
     CCommuDataManager *v3;
     CCommuDataManager *v4;
 
-    v1 = mUnk_334.func_0200e2a4();
+    v1 = mUnk_334.Update();
     switch (v1) {
         default:
             if (v1 == 0x22) {
@@ -536,13 +536,13 @@ void CCommuScene::func_02045f5c() {
             func_02046a30();
             break;
         case -4:
-            v2 = (CMultiPlayQuestSelectScene *) mUnk_334.mUnk_04;
+            v2 = (CMultiPlayQuestSelectScene *) mUnk_334.mScene;
             if (!v2) {
                 func_02046a30();
                 return;
             }
             data_020b874c.mUnk_20 = v2->func_v28();
-            mUnk_334.func_0200e218();
+            mUnk_334.ReleaseScene();
             v3 = data_020b99f8;
             v3->func_v3();
             v4 = data_020b99f8;
@@ -560,7 +560,7 @@ struct Unk0204601cSrc {
 };
 
 void CCommuScene::func_0204601c() {
-    CMultiPlayQuestSelectMemberScene *v1 = (CMultiPlayQuestSelectMemberScene *) mUnk_334.mUnk_04;
+    CMultiPlayQuestSelectMemberScene *v1 = (CMultiPlayQuestSelectMemberScene *) mUnk_334.mScene;
     if (v1 == 0) {
         func_02046a30();
         return;
@@ -578,7 +578,7 @@ void CCommuScene::func_0204601c() {
         }
     }
     v1->func_ov026_020dc3b0(sp27);
-    switch (mUnk_334.func_0200e2a4()) {
+    switch (mUnk_334.Update()) {
         case -3:
             if (data_020b874c.mUnk_1028 != 0) {
                 data_020b99f8->func_v11();
@@ -587,7 +587,7 @@ void CCommuScene::func_0204601c() {
             break;
         case -4: {
             Unkov026_020d20e0Z sp0;
-            CMultiPlayQuestSelectMemberScene *v16 = (CMultiPlayQuestSelectMemberScene *) mUnk_334.mUnk_04;
+            CMultiPlayQuestSelectMemberScene *v16 = (CMultiPlayQuestSelectMemberScene *) mUnk_334.mScene;
             if (v16 == 0) {
                 func_02046a30();
                 return;
@@ -601,7 +601,7 @@ void CCommuScene::func_0204601c() {
             DC_FlushRange(v20, 0x68);
             func_0204b450();
             if (data_020b99f8->func_v8(sp0.mUnk_21) != 0) {
-                mUnk_334.func_0200e218();
+                mUnk_334.ReleaseScene();
                 func_02046b28();
                 return;
             }
@@ -615,7 +615,7 @@ void CCommuScene::func_0204601c() {
 s32 CCommuScene::func_0204625c() {
     s32 v1;
 
-    v1 = mUnk_334.func_0200e2a4();
+    v1 = mUnk_334.Update();
     switch (v1) {
         default:
             return v1;
@@ -731,7 +731,7 @@ s32 CCommuScene::func_02046444(s32 a1) {
 }
 
 void CCommuScene::func_02046500(s32 a1) {
-    mUnk_334.func_0200e370(a1);
+    mUnk_334.UpdateAfterVBlank(a1);
 }
 
 static inline void func_02046510_inline(u64 *a, u64 b) {
@@ -842,7 +842,7 @@ void func_02046510(void) {
         data_020b99f8->func_020422a4();
     }
     data_020b99f8->mUnk_20++;
-    func_0200de38();
+    OnVBlank();
 }
 
 s32 data_020a4e28 = -1;
@@ -866,8 +866,8 @@ void CCommuScene::func_02046a30() {
     data_020b874c.mUnk_20 = v1;
     data_020b874c.mUnk_1198 = v2->func_v17();
     mUnk_330 = 6;
-    mUnk_334.func_0200e018(6);
-    mUnk_334.func_0200e270();
+    mUnk_334.ChangeScene(6);
+    mUnk_334.LoadScene();
     func_02046cc4();
     v3 = data_020b99f4;
     if (v3) {

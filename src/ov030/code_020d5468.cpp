@@ -46,7 +46,7 @@ void CSignRegisterScene::func_v15() {
     data_020b617c.func_02021968(0x2f);
     data_020b617c.func_02021b1c(0x2e, 0);
     mUnk_14->func_ov030_020d05e0();
-    mUnk_14->mUnk_64 = mUnk_04;
+    mUnk_14->mUnk_64 = mPrevSceneId;
     mUnk_10->func_v0(mUnk_14);
     mUnk_14->mUnk_54 = 0;
 }

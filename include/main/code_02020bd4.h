@@ -5,7 +5,7 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_020023ac.h"
 
-struct Unk02010668;
+struct ActorData;
 struct ScriptBlock;
 
 class UnkStruct_02021694 {

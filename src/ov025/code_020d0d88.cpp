@@ -114,7 +114,7 @@ s32 func_ov025_020d0e30(Unkov025_020d0e30 *a0) {
     v2 = a0->mUnk_08 << 0xc;
     v3 = (func_ov025_020d0a98(a0->mUnk_00));
     if (v3) {
-        v3->func_v9(v1, v2);
+        v3->SetPositionXY(v1, v2);
     }
     return 0;
 }
@@ -127,7 +127,7 @@ s32 func_ov025_020d0e70(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     struct Unk020031ac w = *v2;
     return w.mUnk_00 >> 0xc;
 }
@@ -140,7 +140,7 @@ s32 func_ov025_020d0eb8(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     struct Unk020031ac w = *v2;
     return w.mUnk_04 >> 0xc;
 }
@@ -168,7 +168,7 @@ s32 func_ov025_020d0f34(s32 *a0) {
 
     v1 = (func_ov025_020d0a98(*a0));
     if (v1) {
-        v2 = v1->mUnk_20.mUnk_04 == 0;
+        v2 = v1->mAnimPlayer.mUnk_04 == 0;
         return v2 != 1;
     }
     return 0;
@@ -181,7 +181,7 @@ s32 func_ov025_020d0f70(UnkS32x5 *a0) {
     v1 = a0->mUnk_08;
     v2 = data_ov025_020d2b10.mUnk_12c.mUnk_1c->func_ov025_020d1520(a0->mUnk_00, a0->mUnk_04);
     if (v2 != 0) {
-        v2->mUnk_130 = v1;
+        v2->mFixedSortKey = v1;
     }
     return 0;
 }
@@ -231,7 +231,7 @@ s32 func_ov025_020d1060(s32 *a0) {
 
     v1 = func_ov025_020d0a98(*a0);
     if (v1) {
-        v1->func_v6();
+        v1->Enable();
     }
     return 0;
 }
@@ -241,7 +241,7 @@ s32 func_ov025_020d1088(s32 *a0) {
 
     v1 = func_ov025_020d0a98(*a0);
     if (v1) {
-        v1->func_v7();
+        v1->Disable();
     }
     return 0;
 }
@@ -253,7 +253,7 @@ s32 func_ov025_020d10b0(Unk020031ac *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov025_020d0a98(a0->mUnk_00);
     if (v2 != 0) {
-        v2->func_02010968(v1);
+        v2->SetFacingAngle(v1);
     }
     return 0;
 }
@@ -312,8 +312,8 @@ s32 func_ov025_020d117c(UnkS32x5 *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov025_020d0a98(a0->mUnk_00);
     if (v2) {
-        v2->mUnk_128 = 1;
-        v2->mUnk_130 = v1;
+        v2->mUsesFixedSortKey = 1;
+        v2->mFixedSortKey = v1;
     }
     return 0;
 }
@@ -325,7 +325,7 @@ s32 func_ov025_020d11a4(UnkS32x5 *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov025_020d0a98(a0->mUnk_00);
     if (v2) {
-        v2->func_v15(v1);
+        v2->SetSolidColor(v1);
     }
     return 0;
 }
@@ -335,7 +335,7 @@ s32 func_ov025_020d11dc(s32 *a0) {
 
     v1 = func_ov025_020d0a98(*a0);
     if (v1) {
-        v1->func_v16();
+        v1->ClearSolidColor();
     }
     return 0;
 }
@@ -347,7 +347,7 @@ s32 func_ov025_020d1204(UnkS32x5 *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov025_020d0a98(a0->mUnk_00);
     if (v2) {
-        v2->mUnk_14 = v1;
+        v2->mAnimSpeed = v1;
     }
     return 0;
 }
@@ -476,11 +476,11 @@ void CDoubleScreenObjectManage::func_ov025_020d1404() {
     while (v2 < mUnk_04) {
         v3 = (CDoubleScreenObject *) func_02012934(0, 1);
         v3->func_ov025_020d17a8();
-        v3->func_v7();
+        v3->Disable();
         v3->mUnk_08 = 0;
         v3->mUnk_08 |= v2 | 0x10000000;
-        v3->mUnk_148.mUnk_8a = v1;
-        v3->mUnk_128 = 1;
+        v3->mDrawImp.mPolygonId = v1;
+        v3->mUsesFixedSortKey = 1;
         v1++;
         v2++;
         if (v1 >= 0x20) {
@@ -497,7 +497,7 @@ void CDoubleScreenObjectManage::func_v6(s32 a1) {
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
             v2 = mUnk_08[v1];
-            if (v2 && v2->mUnk_04_0 != 0) {
+            if (v2 && v2->mEnabled != 0) {
                 mUnk_14 = (u16) v2->mUnk_08;
                 v3 = mUnk_08[v1];
                 v3->func_v2(1);
@@ -512,12 +512,12 @@ CDoubleScreenObject *CDoubleScreenObjectManage::func_ov025_020d1520(s32 a1, s32 
 
     v1 = (CDoubleScreenObject *) func_02012dd0(a1);
     if (v1) {
-        v1->func_02010668(data_ov025_020d2b10.mUnk_f4.func_0200e724(a2, -1, 5, 0, 0, 0, 0, 0, 0), 0);
-        v1->func_v6();
+        v1->SetData(data_ov025_020d2b10.mUnk_f4.FindOrLoadData(a2, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+        v1->Enable();
         v1->func_v5(1, 0);
         v1->mUnk_1d4 = 1;
         v1->mUnk_1d8 = 0;
-        v1->func_02010a04(0, 0);
+        v1->SetFacingMode(0, 0);
     }
     return v1;
 }

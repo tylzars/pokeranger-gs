@@ -232,7 +232,7 @@ s32 UnkStruct_02029a00::func_0202a09c(s32 a1) {
             v3 = mUnk_240;
             v3[v2].mUnk_00 = a1;
             v3 += v2;
-            v3->mUnk_04 = mUnk_260.func_0200e724(a1, 3, 5, 0, 0, 0, 0, 0, 0);
+            v3->mUnk_04 = mUnk_260.FindOrLoadData(a1, 3, 5, 0, 0, 0, 0, 0, 0);
         } else {
             v1 = 0;
         }
@@ -270,8 +270,8 @@ void UnkStruct_02029a00::func_0202a190(s32 a1) {
     func_0202a290(v1);
 }
 
-void UnkStruct_02029a00::func_0202a1c0(struct Unk02010668 *a1) {
-    mUnk_260.func_0200e920(a1);
+void UnkStruct_02029a00::func_0202a1c0(struct ActorData *a1) {
+    mUnk_260.DeleteData(a1);
 }
 
 void UnkStruct_02029a00::func_0202a1d0(s32 a1) {

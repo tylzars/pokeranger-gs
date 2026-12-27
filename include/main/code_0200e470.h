@@ -11,7 +11,7 @@ class CBinaryFile;
 class CActorDataManage;
 
 class CActorDataManage;
-struct Unk02010668;
+struct ActorData;
 class CActorDataManage;
 class CActorDataManage;
 class CCaptureActorDataManage;

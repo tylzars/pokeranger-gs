@@ -137,7 +137,7 @@ struct Unk02029a00D {
 
 struct Unk02029a00F {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk02010668 *mUnk_04;
+    /* 4 */ struct ActorData *mUnk_04;
 };
 
 struct Unk0202815cB {
@@ -368,7 +368,7 @@ public:
     void func_0202a23c(s32 a1);
     void func_0202a290(s32 a1);
     class CActor *func_0202a30c();
-    void func_0202a1c0(struct Unk02010668 *a1);
+    void func_0202a1c0(struct ActorData *a1);
 
     /* 000 */ CNCGRFile mUnk_00;
     /* 01c */ CNCLRFile mUnk_1c;

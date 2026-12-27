@@ -67,10 +67,10 @@ s32 CFieldTargetObjectMagmaFloor::func_ov002_020f39b0(CFieldContext *a1) {
     if (v1->mUnk_7f4 == 3) {
         return 0;
     }
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     if (in39b0(v2, (struct Unk020f4380 *) &mUnk_818.mUnk_08)) {
-        Unk020031ac pos = *v1->func_v11();
-        Unk020031ac *own = func_v11();
+        Unk020031ac pos = *v1->GetPosition();
+        Unk020031ac *own = GetPosition();
         pos.mUnk_00 -= own->mUnk_00;
         pos.mUnk_04 -= own->mUnk_04;
         if (pos.mUnk_00 == 0 && pos.mUnk_04 == 0) {
@@ -102,7 +102,7 @@ void CFieldTargetObjectMagmaFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 
     mUnk_838.mUnk_08.mUnk_08 = v3;
     mUnk_838.mUnk_08.mUnk_0c = v1;
     mUnk_838.mUnk_1c = 0;
-    if (mUnk_04_0 != 0) {
+    if (mEnabled != 0) {
         mUnk_838.mUnk_18 = mUnk_838.mUnk_18 | 2;
     }
     mUnk_874_1 = 1;

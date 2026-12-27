@@ -64,7 +64,7 @@ void CWaterPlayerControl::func_v0(CWaterContext *a1) {
     struct Unk020031ac b0;
 
     v1 = mUnk_04;
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     v3 = v2->mUnk_00;
     b0.mUnk_04 = v2->mUnk_04;
     b0.mUnk_00 = v3;
@@ -86,7 +86,7 @@ s32 CWaterPlayerControl::func_ov023_020d7408() {
     CTouchPanel *v1 __attribute__((aligned(4))) = gTouchInput.GetTouchPanel();
     s32 moved = 0;
     if (v1->mDown != 0) {
-        Unk020031ac pos = *mUnk_04->func_v11();
+        Unk020031ac pos = *mUnk_04->GetPosition();
         s32 dx = (v1->mY << 0xc) - pos.mUnk_00;
         s32 dy = pos.mUnk_04 - pos.mUnk_04;
         s32 dist = dx < 0 ? -dx : dx;

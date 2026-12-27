@@ -132,7 +132,7 @@ void CPlayerSelectScene::LoadResource() {
 void CPlayerSelectScene::func_ov024_020d05a4() {
     s32 v1;
     const struct UnkS32x5 *v2;
-    Unk02010668 *v3;
+    ActorData *v3;
     CActor *v4;
     CActor *v5;
     CActor *v6;
@@ -140,32 +140,32 @@ void CPlayerSelectScene::func_ov024_020d05a4() {
     s32 v8;
     CActor *v9;
 
-    mUnk_24.func_0200e4f0(8);
+    mUnk_24.Init(8);
     CActorManage::func_v3(9);
     v1 = 0;
     v2 = data_ov024_020d1118;
     for (; v1 < 9; v1++) {
-        v3 = mUnk_24.func_0200e724(v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+        v3 = mUnk_24.FindOrLoadData(v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
         v4 = func_02012934(0, 1);
-        v4->func_02010668(v3, 0);
+        v4->SetData(v3, 0);
         v4->func_v5(v2->mUnk_10, 0);
-        v4->mUnk_128 = 1;
-        v4->mUnk_130 = v2->mUnk_0c;
-        v4->func_v9(v2->mUnk_04, v2->mUnk_08);
+        v4->mUsesFixedSortKey = 1;
+        v4->mFixedSortKey = v2->mUnk_0c;
+        v4->SetPositionXY(v2->mUnk_04, v2->mUnk_08);
         v2++;
     }
     v5 = func_02012dd0(0);
-    v5->func_v6();
+    v5->Enable();
     v6 = func_02012dd0(1);
-    v6->func_v6();
+    v6->Enable();
     v7 = func_02012dd0(2);
-    v7->func_v15(0x7fff);
+    v7->SetSolidColor(0x7fff);
     v8 = 3;
     do {
         v9 = func_02012dd0(v8);
-        v9->func_v15(0x7f20);
+        v9->SetSolidColor(0x7f20);
         v8++;
-        v9->mUnk_13c = 0;
+        v9->mAlpha = 0;
     } while (v8 <= 6);
     data_020b4da4.func_0201cccc(0x10000e8, 1, 0, 1, 0, 1, 1, 0);
 }
@@ -178,7 +178,7 @@ const struct UnkS32x5 data_ov024_020d1118[9] = {
 
 void CPlayerSelectScene::ReleaseResource() {
     func_0206515c();
-    mUnk_24.func_0200e588();
+    mUnk_24.Release();
     gMessageFiles.Unload(0x10000e8);
     data_020b4da4.func_0201da34();
 }
@@ -202,7 +202,7 @@ s32 CPlayerSelectScene::func_v2() {
             break;
         case 2:
             if (func_ov024_020d0eb8() == 1 && data_020b4da4.func_0201ceac() == 0) {
-                func_02012dd0(mUnk_68)->mUnk_148.func_02011558();
+                func_02012dd0(mUnk_68)->mDrawImp.ClearOutline();
                 mUnk_6c = 3;
             }
             break;
@@ -237,16 +237,16 @@ s32 CPlayerSelectScene::func_v2() {
             s32 i = 2;
             s32 a = ++mUnk_70 * 31 / mUnk_74;
             for (; i < 6; i++) {
-                func_02012dd0(i)->mUnk_13c = a;
+                func_02012dd0(i)->mAlpha = a;
             }
             G2x_SetBlendBrightnessExt_(&reg_G2_BLDCNT, 0x16, 5, 0x1d, 2, -(mUnk_70 * 16) / mUnk_74);
             if (mUnk_70 >= mUnk_74) {
                 data_020b4da4.func_0201cec8();
-                func_02012dd0(2)->mUnk_148.func_02011544(0x7f20);
-                func_02012dd0(2)->mUnk_148.func_02011544(0x7f20);
+                func_02012dd0(2)->mDrawImp.SetOutline(0x7f20);
+                func_02012dd0(2)->mDrawImp.SetOutline(0x7f20);
                 for (s32 i = 0; i <= 6; i++) {
                     if (i != 2) {
-                        func_02012dd0(i)->func_v7();
+                        func_02012dd0(i)->Disable();
                     }
                 }
                 mUnk_70 = 0;
@@ -257,15 +257,15 @@ s32 CPlayerSelectScene::func_v2() {
         }
         case 6:
             if (++mUnk_70 >= mUnk_74) {
-                func_02012dd0(2)->func_v7();
-                func_02012dd0(mUnk_68 + 7)->func_v6();
+                func_02012dd0(2)->Disable();
+                func_02012dd0(mUnk_68 + 7)->Enable();
                 mUnk_70 = 0;
                 mUnk_6c = 11;
             } else {
                 s32 a = (((mUnk_74 - mUnk_70) << 0xc) + (mUnk_70 << 0xa)) / mUnk_74;
                 CActor *b = func_02012dd0(2);
-                b->mUnk_148.mUnk_18 = a;
-                b->mUnk_148.mUnk_1c = a;
+                b->mDrawImp.mScaleX = a;
+                b->mDrawImp.mScaleY = a;
             }
             break;
         case 11: {
@@ -290,7 +290,7 @@ s32 CPlayerSelectScene::func_v2() {
             }
             break;
         case 8:
-            if (func_02012dd0(mUnk_68 + 7)->mUnk_20.func_ov003_020efebc_inline() == TRUE) {
+            if (func_02012dd0(mUnk_68 + 7)->mAnimPlayer.func_ov003_020efebc_inline() == TRUE) {
                 data_020bd32c.func_0205c260((u8) mUnk_68);
                 mUnk_6c = 9;
             }
@@ -380,9 +380,9 @@ s32 CPlayerSelectScene::func_ov024_020d0d18() {
     }
     for (s32 i = 0; i <= 1; i++) {
         if (i == mUnk_68) {
-            func_02012dd0(i)->mUnk_148.func_02011544(0x7f20);
+            func_02012dd0(i)->mDrawImp.SetOutline(0x7f20);
         } else {
-            func_02012dd0(i)->mUnk_148.func_02011558();
+            func_02012dd0(i)->mDrawImp.ClearOutline();
         }
     }
     return v4;
@@ -411,11 +411,11 @@ s32 CPlayerSelectScene::func_ov024_020d0eb8() {
             v8 = (0x2c000 - v7) * 31 / 0x2c000;
             v4 = 0x2c000000 / (s64) (v7 + 0x2c000);
         }
-        v3->mUnk_13c = v8;
-        v3->func_v9(v6 + 0x80000, 0x54000);
-        v3->mUnk_130 = v4;
-        v3->mUnk_148.mUnk_18 = v4;
-        v3->mUnk_148.mUnk_1c = v4;
+        v3->mAlpha = v8;
+        v3->SetPositionXY(v6 + 0x80000, 0x54000);
+        v3->mFixedSortKey = v4;
+        v3->mDrawImp.mScaleX = v4;
+        v3->mDrawImp.mScaleY = v4;
     }
     return v1;
 }
@@ -427,12 +427,12 @@ void CPlayerSelectScene::func_ov024_020d1030() {
 
     v1 = func_02012dd0(2);
     v1->func_v5(1 << mUnk_68, 0);
-    v1->mUnk_13c = 0;
-    v1->func_v6();
+    v1->mAlpha = 0;
+    v1->Enable();
     for (v2 = 3; v2 <= 6; v2++) {
         v3 = func_02012dd0(v2);
         v3->func_v5(1 << mUnk_68, 0);
-        v3->mUnk_13c = 0;
-        v3->func_v6();
+        v3->mAlpha = 0;
+        v3->Enable();
     }
 }

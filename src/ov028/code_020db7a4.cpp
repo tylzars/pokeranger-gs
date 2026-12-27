@@ -248,7 +248,7 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
     }
     if (v2 == 1) {
         v3->func_0202208c(0xe3);
-        u16 *p = mUnk_234.mScreenFile.func_0200d52c();
+        u16 *p = mUnk_234.mScreenFile.GetRawData();
         const struct UnkS16x4 *r = mUnk_21c[mUnk_28c].mUnk_04;
         p += (func_ov028_020dbc7c_inline3(r) >> 3) + r->mUnk_02 * 4;
         for (s32 i = 0; i < mUnk_21c[mUnk_28c].mUnk_04->mUnk_06 >> 3; i++) {
@@ -257,9 +257,9 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
             }
             p += 0x20;
         }
-        s32 n = mUnk_234.mScreenFile.func_0200d540();
-        DC_FlushRange(mUnk_234.mScreenFile.func_0200d52c(), n);
-        NNS_GfdRegisterNewVramTransferTask(0xb, 0x800, mUnk_234.mScreenFile.func_0200d52c(), 0x600);
+        s32 n = mUnk_234.mScreenFile.GetDataSize();
+        DC_FlushRange(mUnk_234.mScreenFile.GetRawData(), n);
+        NNS_GfdRegisterNewVramTransferTask(0xb, 0x800, mUnk_234.mScreenFile.GetRawData(), 0x600);
     }
     return v2;
 }
@@ -348,13 +348,13 @@ void Unkov028_020db9d8::func_ov028_020dc1f0() {
     DC_StoreAll();
     v1 = mUnk_234.mPaletteFile.GetRawData();
     MIi_CpuCopy16(v1 + 0x60, v1 + 0x20, 0x20);
-    v2 = mUnk_234.mScreenFile.func_0200d52c();
+    v2 = mUnk_234.mScreenFile.GetRawData();
     for (v3 = 0; v3 < 0x300; v3++) {
         if (v2[v3] != 0) {
             v2[v3] = (v2[v3] & 0xfff) + 0xa020;
         }
     }
-    DC_FlushRange(v2, mUnk_234.mScreenFile.func_0200d540());
+    DC_FlushRange(v2, mUnk_234.mScreenFile.GetDataSize());
     mUnk_234.UploadChars(0, 0x400, 0);
     mUnk_234.UploadScreenMap(0, 0x800, 0);
     mUnk_234.UploadPalette(0, 0x140, 0x40);

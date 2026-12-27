@@ -4,10 +4,11 @@
 #include "main/code_0200fbcc.h"
 
 struct AcfHeader;
-struct Unk02010668;
+struct ActorData;
 #include "main/code_0200e724.h"
 
-struct Unk0200ee10;
+struct ActorFileHeader;
 
-CActorDLCell **func_0200f4a8(struct Unk02010668 *a0, struct AcfHeader **a1, struct Unk0200ee10 *a2, CActorDLCell **a3,
-                             s32 a4, s32 a5, s32 *a6, s32 *a7, s32 a8, s32 a9);
+CActorDLCell **CreateDLCells(struct ActorData *data, struct AcfHeader **archive, struct ActorFileHeader *header,
+                             CActorDLCell **cellArray, s32 kindMask, s32 loadFlags, s32 *charsSlots, s32 *bankSlots,
+                             s32 cellBuffer, s32 a9);

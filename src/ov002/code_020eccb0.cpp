@@ -277,15 +277,15 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(CCommuDataManager *a1) {
     CCommuFieldUpper *v3 = data_020b99f4;
     for (; v2 < mUnk_04; v2++) {
         v4 = (CFieldTargetObject *) mUnk_08[v2];
-        if (v4 && v4->mUnk_04_0 != 0) {
+        if (v4 && v4->mEnabled != 0) {
             v5 = v4->mUnk_08;
             v4->func_v29(a1->func_02043e98(v5));
             v6 = v4->mUnk_876;
             if (v6 == 3 || v6 == 0x20) {
                 v7 = v3->func_0204c220(v1);
-                v7->mUnk_00 = v4->func_v11()->mUnk_00 >> 0xc;
+                v7->mUnk_00 = v4->GetPosition()->mUnk_00 >> 0xc;
                 v8 = v3->func_0204c220(v1);
-                v8->mUnk_02 = v4->func_v11()->mUnk_04 >> 0xc;
+                v8->mUnk_02 = v4->GetPosition()->mUnk_04 >> 0xc;
                 v9 = v1;
                 if (v4->mUnk_876 == 0x20) {
                     v3->func_0204c220(v9)->mUnk_04 = 0x1000;
@@ -306,7 +306,7 @@ void CFieldTargetObjectManage::func_ov002_020ed6c0(s32 a1, CFieldContext *a2, CC
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
             v2 = GetUnk08(v1);
-            if (v2 && v2->mUnk_04_0 != 0) {
+            if (v2 && v2->mEnabled != 0) {
                 v2->func_v49(a2, a3);
             }
         }
@@ -323,7 +323,7 @@ void CFieldTargetObjectManage::func_ov002_020ed750(s32 a1, CFieldContext *a2, CC
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
             v2 = GetUnk08(v1);
-            if (v2 && v2->mUnk_04_0 != 0) {
+            if (v2 && v2->mEnabled != 0) {
                 v2->func_v50(a2, a3->func_02043e98((u16) v2->mUnk_08), a3);
             }
         }

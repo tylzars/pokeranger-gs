@@ -5,7 +5,7 @@
 #include "main/code_0203e6e4.h"
 
 struct Unk01ff8050B;
-struct Unk02010668;
+struct ActorData;
 struct Unk02016538;
 struct Unk02062474;
 class CMultiPlayQuestSelectMemberScene;
@@ -22,7 +22,7 @@ struct Unk02062474 {
     /* 25c4 */ s32 mUnk_25c4;
     /* 25c8 */ CDoubleDigitCounter *mUnk_25c8;
     /* 25cc */ struct Unkov026_020d099cA *mUnk_25cc;
-    /* 25d0 */ struct Unk02010668 *mUnk_25d0;
+    /* 25d0 */ struct ActorData *mUnk_25d0;
     /* 25d4 */ s32 mUnk_25d4;
     /* 25d8 */ s32 mUnk_25d8;
     /* 25dc */ s32 mUnk_25dc;

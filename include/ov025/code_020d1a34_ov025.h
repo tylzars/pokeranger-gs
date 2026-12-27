@@ -42,7 +42,7 @@ public:
     virtual ~CDoubleScreenObject();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual void func_v12(struct Unk020031ac *a1, s32 a2);
+    virtual void StartMoveBySpeed(struct Unk020031ac *a1, s32 a2);
     void func_ov025_020d17a8();
     void func_ov025_020d1d0c(s32 a1, s32 a2);
     void func_ov025_020d1d50(s32 a1, s32 a2);

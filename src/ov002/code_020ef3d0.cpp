@@ -18,8 +18,8 @@
 #include "main/code_02062d28.h"
 
 static inline s32 func_ov002_020ef150_dist(CActor *a0, CActor *obj) {
-    Unk020031ac d = *obj->func_v11();
-    Unk020031ac *o = a0->func_v11();
+    Unk020031ac d = *obj->GetPosition();
+    Unk020031ac *o = a0->GetPosition();
     d.mUnk_00 -= o->mUnk_00;
     d.mUnk_04 -= o->mUnk_04;
     return ComputeApproxLength(d.mUnk_00, d.mUnk_04);
@@ -39,7 +39,7 @@ void CFieldTargetObjectSwitchPress::func_v2(s32 a1) {
 
 s32 CFieldTargetObjectSwitchPress::func_v30(s32 a1) {
     if (CFieldTargetObject::func_v30(a1) != 0) {
-        if (mUnk_04_0 != 0) {
+        if (mEnabled != 0) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;
         }
         mUnk_874_0 = 0;
@@ -50,7 +50,7 @@ s32 CFieldTargetObjectSwitchPress::func_v30(s32 a1) {
 
 s32 CFieldTargetObjectSwitchPress::func_v33(s32 a1) {
     if (CFieldTargetObject::func_v33(0x1e8) != 0) {
-        if (mUnk_04_0 != 0) {
+        if (mEnabled != 0) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
         }
         mUnk_874_0 = 1;
@@ -61,7 +61,7 @@ s32 CFieldTargetObjectSwitchPress::func_v33(s32 a1) {
 
 s32 CFieldTargetObjectSwitchPress::func_v34(s32 a1) {
     if (CFieldTargetObject::func_v34(-1) != 0) {
-        if (mUnk_04_0 != 0) {
+        if (mEnabled != 0) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
         }
         mUnk_874_0 = 1;
@@ -72,7 +72,7 @@ s32 CFieldTargetObjectSwitchPress::func_v34(s32 a1) {
 
 s32 CFieldTargetObjectSwitchPress::func_v35(s32 a1) {
     if (CFieldTargetObject::func_v35(-1) != 0) {
-        if (mUnk_04_0 != 0) {
+        if (mEnabled != 0) {
             mUnk_818.mUnk_18 = mUnk_818.mUnk_18 | 2;
         }
         mUnk_874_0 = 1;
@@ -113,7 +113,7 @@ void CFieldTargetObjectSwitchPress::func_ov002_020ef5f8(CFieldContext *ctx) {
         sp18.func_02012f04(ctx->mUnk_1f40);
         while (func_ov002_020ef150_valid(&sp18)) {
             CActor *v5 = sp18.func_02012f54();
-            if (v5 && v5->mUnk_04_0 && func_ov002_020ef150_dist(obj, v5) <= 0xc000) {
+            if (v5 && v5->mEnabled && func_ov002_020ef150_dist(obj, v5) <= 0xc000) {
                 v2 = 1;
                 break;
             }
@@ -123,7 +123,7 @@ void CFieldTargetObjectSwitchPress::func_ov002_020ef5f8(CFieldContext *ctx) {
             v2 = 1;
         } else {
             CActor *v26 = ctx->func_v13(-1)->mUnk_04[0];
-            if (v26 && v26->mUnk_04_0 && func_ov002_020ef150_dist(obj, v26) <= 0xc000) {
+            if (v26 && v26->mEnabled && func_ov002_020ef150_dist(obj, v26) <= 0xc000) {
                 v2 = 1;
             }
         }

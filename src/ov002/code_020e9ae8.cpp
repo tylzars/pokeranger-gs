@@ -102,8 +102,8 @@ void CFieldPartnerPokemonState::func_v5(CFieldContext *a1, CFieldPokemon *a2) {
 }
 
 void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
-    if (mUnk_14.mUnk_108->mUnk_134.mUnk_00 == 0 && mUnk_14.mUnk_108->mUnk_134.mUnk_04 == 0) {
-        func_ov002_020e9fd8(mUnk_14.mUnk_108->func_v11());
+    if (mUnk_14.mUnk_108->mMoveDirection.mUnk_00 == 0 && mUnk_14.mUnk_108->mMoveDirection.mUnk_04 == 0) {
+        func_ov002_020e9fd8(mUnk_14.mUnk_108->GetPosition());
     }
     CFieldCompanionState::func_v1(a1, a2);
     if (a2->func_ov002_020e9be0_inline(4)) {
@@ -114,9 +114,9 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
             if (data_ov002_021260e0->mUnk_1f14 == 1) {
                 if (mUnk_134 < 0x1fa) {
                     mUnk_134 += a1;
-                } else if (a2->mUnk_0c != 0x80000) {
+                } else if (a2->mAnimId != 0x80000) {
                     a2->func_v5(0x80000, 0);
-                } else if (a2->mUnk_20.func_ov003_020efebc_inline()) {
+                } else if (a2->mAnimPlayer.func_ov003_020efebc_inline()) {
                     a2->func_v5(1, 0);
                     mUnk_134 = 0;
                 }
@@ -129,7 +129,7 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
                 case 0:
                     break;
                 case 1:
-                    if (a2->mUnk_838->mUnk_23 >= 0 && a2->func_020109d8(8 << a2->mUnk_838->mUnk_23)) {
+                    if (a2->mUnk_838->mUnk_23 >= 0 && a2->HasAnim(8 << a2->mUnk_838->mUnk_23)) {
                         a2->func_v5(8 << a2->mUnk_838->mUnk_23, 0);
                         mUnk_134 = 0;
                     } else {
@@ -139,11 +139,11 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
                 case 2:
                     mUnk_134 += a1;
                     if (mUnk_134 <= a2->mUnk_838->mUnk_26 ||
-                        !((a2->mUnk_20.mUnk_0c == 0 && a2->mUnk_20.func_ov003_020efebc_inline()) ||
-                          (a2->mUnk_20.mUnk_0c != 0 && a2->mUnk_20.mUnk_8c != 0))) {
+                        !((a2->mAnimPlayer.mUnk_0c == 0 && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
+                          (a2->mAnimPlayer.mUnk_0c != 0 && a2->mAnimPlayer.mUnk_8c != 0))) {
                         break;
                     }
-                    if (a2->mUnk_838->mUnk_24 >= 0 && a2->func_020109d8(8 << a2->mUnk_838->mUnk_24)) {
+                    if (a2->mUnk_838->mUnk_24 >= 0 && a2->HasAnim(8 << a2->mUnk_838->mUnk_24)) {
                         a2->func_v5(8 << a2->mUnk_838->mUnk_24, 0);
                         mUnk_134 = 0;
                     } else {
@@ -154,11 +154,11 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
                 case 3:
                     mUnk_134 += a1;
                     if (mUnk_134 <= a2->mUnk_838->mUnk_28 ||
-                        !((a2->mUnk_20.mUnk_0c == 0 && a2->mUnk_20.func_ov003_020efebc_inline()) ||
-                          (a2->mUnk_20.mUnk_0c != 0 && a2->mUnk_20.mUnk_8c != 0))) {
+                        !((a2->mAnimPlayer.mUnk_0c == 0 && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
+                          (a2->mAnimPlayer.mUnk_0c != 0 && a2->mAnimPlayer.mUnk_8c != 0))) {
                         break;
                     }
-                    if (a2->mUnk_838->mUnk_25 >= 0 && a2->func_020109d8(8 << a2->mUnk_838->mUnk_25)) {
+                    if (a2->mUnk_838->mUnk_25 >= 0 && a2->HasAnim(8 << a2->mUnk_838->mUnk_25)) {
                         a2->func_v5(8 << a2->mUnk_838->mUnk_25, 0);
                         mUnk_134 = 0;
                     } else {
@@ -168,8 +168,8 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
                 case 4:
                     mUnk_134 += a1;
                     if (mUnk_134 <= a2->mUnk_838->mUnk_2a ||
-                        !((a2->mUnk_20.mUnk_0c == 0 && a2->mUnk_20.func_ov003_020efebc_inline()) ||
-                          (a2->mUnk_20.mUnk_0c != 0 && a2->mUnk_20.mUnk_8c != 0))) {
+                        !((a2->mAnimPlayer.mUnk_0c == 0 && a2->mAnimPlayer.func_ov003_020efebc_inline()) ||
+                          (a2->mAnimPlayer.mUnk_0c != 0 && a2->mAnimPlayer.mUnk_8c != 0))) {
                         break;
                     }
                     a2->func_v5(1, 0);
@@ -181,8 +181,8 @@ void CFieldPartnerPokemonState::func_v1(s32 a1, CFieldPokemon *a2) {
         mUnk_134 = 0;
         mUnk_144 = 0;
     }
-    if (mUnk_14.mUnk_108->mUnk_134.mUnk_00 == 0 && mUnk_14.mUnk_108->mUnk_134.mUnk_04 == 0) {
-        a2->func_02010968(mUnk_14.mUnk_108->mUnk_124);
+    if (mUnk_14.mUnk_108->mMoveDirection.mUnk_00 == 0 && mUnk_14.mUnk_108->mMoveDirection.mUnk_04 == 0) {
+        a2->SetFacingAngle(mUnk_14.mUnk_108->mFacingAngle);
     }
 }
 

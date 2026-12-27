@@ -95,10 +95,10 @@ Unkov003_020ea56cV::~Unkov003_020ea56cV() {
 void Unkov003_020ea56cV::func_ov003_020e9e30(CCapturePlayer *a1, CPokemonSkill *a2) {
     func_ov003_020e9ebc();
     mUnk_06 = 0;
-    mUnk_4b4.func_0200e4f0(0xa);
+    mUnk_4b4.Init(0xa);
     mUnk_4ec = a1;
-    mUnk_2e0.mUnk_128 = 1;
-    mUnk_2e0.mUnk_130 = 0x849;
+    mUnk_2e0.mUsesFixedSortKey = 1;
+    mUnk_2e0.mFixedSortKey = 0x849;
     mUnk_f4 = a2;
     a2->func_02052e78(0x10, &mUnk_4b4);
     mUnk_2c = 0;

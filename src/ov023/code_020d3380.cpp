@@ -62,9 +62,9 @@ void CWaterEnemyObjectManage::func_ov023_020d33a0() {
     v2 = 0;
     while (v2 < mUnk_04) {
         v3 = func_02012934(0, 1);
-        v3->func_v7();
+        v3->Disable();
         v3->mUnk_08 = v2 | 0x10000000;
-        v3->mUnk_148.mUnk_8a = v1;
+        v3->mDrawImp.mPolygonId = v1;
         v1++;
         v2++;
         if (v1 >= 0x20) {
@@ -81,7 +81,7 @@ void CWaterEnemyObjectManage::func_v6(s32 a1) {
     if (mUnk_08) {
         for (v1 = 0; v1 < mUnk_04; v1++) {
             v2 = mUnk_08[v1];
-            if (v2 && v2->mUnk_04_0 != 0) {
+            if (v2 && v2->mEnabled != 0) {
                 mUnk_14 = (u16) v2->mUnk_08;
                 v3 = mUnk_08[v1];
                 v3->func_v2(1);
@@ -96,17 +96,17 @@ CWaterEnemyObject *CWaterEnemyObjectManage::func_ov023_020d34ac(s32 a1, s32 a2) 
 
     v1 = (CWaterEnemyObject *) func_02012dd0(a1);
     if (v1) {
-        v1->func_02010668(data_ov023_020d9470.mUnk_1814.func_0200e724(a2, 0xff, 5, 0, 0, 0, 0, 0, 0), 0);
-        v1->func_v6();
+        v1->SetData(data_ov023_020d9470.mUnk_1814.FindOrLoadData(a2, 0xff, 5, 0, 0, 0, 0, 0, 0), 0);
+        v1->Enable();
         v1->func_v5(2, 0);
         v1->mUnk_1d4 = 1;
         v1->mUnk_1d8 = 0;
         v1->mUnk_1d8 |= 2;
-        v1->mUnk_128 = 0;
+        v1->mUsesFixedSortKey = 0;
         if (a1 != 0) {
             v1->mUnk_1d8 = v1->mUnk_1d8 | 0x40000000;
         }
-        v1->func_02010a04(0, 0);
+        v1->SetFacingMode(0, 0);
     }
     return v1;
 }

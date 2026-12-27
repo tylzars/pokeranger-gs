@@ -56,8 +56,8 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
                     mUnk_924 = v4;
                     if (v4 >= mUnk_85c) {
                         v5 = p1->func_v11(-1);
-                        v6 = v5->func_v11();
-                        mUnk_b0.func_02013a88(
+                        v6 = v5->GetPosition();
+                        mMover.func_02013a88(
                             FX_Atan2Idx(v6->mUnk_04 - mUnk_92c.mUnk_04, v6->mUnk_00 - mUnk_92c.mUnk_00),
                             mUnk_860 << 0xc);
                         data_020b617c.func_0202208c(0x1c2);
@@ -74,10 +74,10 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
             }
             break;
         case 1:
-            v7 = mUnk_20.mUnk_04 == 0;
+            v7 = mAnimPlayer.mUnk_04 == 0;
             if (v7 != 0) {
                 func_v53(0, -1);
-                func_v10(&mUnk_92c);
+                SetPosition(&mUnk_92c);
             }
             break;
     }
@@ -103,22 +103,22 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
     v2 = mUnk_818.mUnk_08.mUnk_08;
     v3 = v2 / 2;
     if (v1 != 0) {
-        v4 = func_v11();
-        sp1c.mUnk_00 = v4->mUnk_00 + mUnk_134.mUnk_00;
-        sp1c.mUnk_04 = v4->mUnk_04 + mUnk_134.mUnk_04;
-        if (v1->func_ov002_020f88ac(func_v11(), &sp1c, v3, 0, &sp14, 0, 0, 1) != 0) {
-            func_v10(&sp14);
+        v4 = GetPosition();
+        sp1c.mUnk_00 = v4->mUnk_00 + mMoveDirection.mUnk_00;
+        sp1c.mUnk_04 = v4->mUnk_04 + mMoveDirection.mUnk_04;
+        if (v1->func_ov002_020f88ac(GetPosition(), &sp1c, v3, 0, &sp14, 0, 0, 1) != 0) {
+            SetPosition(&sp14);
             return 1;
         }
     }
     v5 = a1->func_v11(-1);
-    v6 = func_v11();
-    v7 = v5->func_v11();
+    v6 = GetPosition();
+    v7 = v5->GetPosition();
     v8 = v7->mUnk_00 - v6->mUnk_00;
     s32 v9 = v7->mUnk_04 - v6->mUnk_04;
     v10 = v3 + v5->mUnk_800;
     if (ComputeApproxLength(v8, v9) <= v10) {
-        mUnk_b0.func_020139a0_inline();
+        mMover.func_020139a0_inline();
         if (v5->mUnk_7f4 != 3) {
             v11 = mUnk_864;
             if (v5->func_v34(v8, v9, 0x14, v11, 0x1e, 0x10) != 0) {
@@ -127,7 +127,7 @@ s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
         }
         return 1;
     }
-    v12 = func_v11();
+    v12 = GetPosition();
     return ComputeApproxLength(v12->mUnk_00 - mUnk_92c.mUnk_00, v12->mUnk_04 - mUnk_92c.mUnk_04) > 0x200000;
 }
 
@@ -135,7 +135,7 @@ void CFieldTargetObjectThrowRock::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u16 a
     Unk020031ac *v1;
 
     CFieldTargetObject::func_v48(a1, a2, a3, a4, a5, a6);
-    v1 = func_v11();
+    v1 = GetPosition();
     mUnk_92c.mUnk_00 = v1->mUnk_00;
     mUnk_92c.mUnk_04 = v1->mUnk_04;
 }

@@ -196,7 +196,7 @@ void CReleaseScene::LoadResource() {
 
 void CReleaseScene::ReleaseResource() {
     mUnk_25e8.func_02012868();
-    mUnk_257c.func_0200e588();
+    mUnk_257c.Release();
     data_020b7b38.func_02041adc();
     data_020b4da4.func_0201da34();
     mUnk_64.Release();
@@ -235,7 +235,7 @@ s32 CReleaseScene::func_v2() {
             return -2;
         }
         if (func_ov002_02117838()) {
-            mUnk_25fc[16].mUnk_00->func_v7();
+            mUnk_25fc[16].mUnk_00->Disable();
             s32 a = 0;
             for (s32 i = 0; i < mUnk_18; i++) {
                 if (mUnk_24[i] > 0 && data_020bd37c.func_0205f25c(mUnk_44[i])->mUnk_32 == 17) {
@@ -267,7 +267,7 @@ s32 CReleaseScene::func_v2() {
                     if (p->mUnk_32 == 17) {
                         c += func_0205f3fc(p->mUnk_31);
                         mUnk_25fc[i].mUnk_00->func_v5(16, 0);
-                        mUnk_25fc[i + 20].mUnk_00->func_v6();
+                        mUnk_25fc[i + 20].mUnk_00->Enable();
                         t->func_0202208c(284);
                     }
                 }
@@ -279,7 +279,7 @@ s32 CReleaseScene::func_v2() {
             data_020bd32c.func_0205d3ac(a);
             data_020bd31c->func_0205a3b0(0, a);
             for (s32 i = 8; i < 16; i++) {
-                mUnk_25fc[i].mUnk_00->func_v7();
+                mUnk_25fc[i].mUnk_00->Disable();
             }
             mUnk_10 = 6;
         } else {
@@ -291,7 +291,7 @@ s32 CReleaseScene::func_v2() {
         for (s32 i = 0; i < mUnk_18; i++) {
             if (mUnk_24[i] > 0 && data_020bd37c.func_0205f25c(mUnk_44[i])->mUnk_32 == 17) {
                 mUnk_25fc[i].mUnk_00->func_v5(1, 0);
-                mUnk_25fc[i + 20].mUnk_00->func_v7();
+                mUnk_25fc[i + 20].mUnk_00->Disable();
             }
         }
         t->func_020220ac(284, 0);
@@ -302,9 +302,9 @@ s32 CReleaseScene::func_v2() {
     if (mUnk_10 == 3) {
         func_ov002_02118040();
         for (s32 i = 8; i < 16; i++) {
-            mUnk_25fc[i].mUnk_00->func_v7();
+            mUnk_25fc[i].mUnk_00->Disable();
         }
-        mUnk_25fc[16].mUnk_00->func_v7();
+        mUnk_25fc[16].mUnk_00->Disable();
         mUnk_10 = 4;
         if (mUnk_20 > 1) {
             data_020b4da4.func_0201cccc(0x010000e3, 5, 0, 1, 0, 0, 1, 0);
@@ -328,7 +328,7 @@ s32 CReleaseScene::func_v2() {
                     data_020bd32c.func_0205ca38(mUnk_24[i]);
                     mUnk_24[i] = -1;
                     mUnk_44[i] = -1;
-                    mUnk_25fc[i].mUnk_00->func_v7();
+                    mUnk_25fc[i].mUnk_00->Disable();
                     mUnk_23ec.func_02060044(i, 0);
                 }
             }
@@ -391,8 +391,8 @@ void CReleaseScene::func_ov002_021172d0() {
 
     v1 = &mUnk_25e8;
     v1->func_02012868();
-    mUnk_257c.func_0200e588();
-    mUnk_257c.func_0200e4f0(0x20);
+    mUnk_257c.Release();
+    mUnk_257c.Init(0x20);
     v2 = &mUnk_25e8;
     v2->func_v3(0x20);
     MI_CpuFill8(mUnk_25b4, 0, 0x34);
@@ -451,14 +451,14 @@ void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, Unk0205f25c *a3) {
     mUnk_25fc[a1].mUnk_0c = 0x6000;
     v2 = mUnk_25e8.func_02012934(0, 1);
     if (v2) {
-        v2->func_02010668(mUnk_25b4[a1], 0);
+        v2->SetData(mUnk_25b4[a1], 0);
         v3 = func_ov002_02117e00(a1);
-        v2->func_v9(v3 - a3->mUnk_4a << 0xc, func_ov002_02117f20(a1) - a3->mUnk_4b << 0xc);
-        v2->mUnk_14 = 0x1000;
-        v2->func_v6();
-        v2->func_02010968(mUnk_25fc[a1].mUnk_0c);
-        v2->mUnk_128 = 1;
-        v2->mUnk_130 = 0x4000;
+        v2->SetPositionXY(v3 - a3->mUnk_4a << 0xc, func_ov002_02117f20(a1) - a3->mUnk_4b << 0xc);
+        v2->mAnimSpeed = 0x1000;
+        v2->Enable();
+        v2->SetFacingAngle(mUnk_25fc[a1].mUnk_0c);
+        v2->mUsesFixedSortKey = 1;
+        v2->mFixedSortKey = 0x4000;
     }
     mUnk_25fc[a1].mUnk_00 = v2;
     mUnk_25fc[a1].mUnk_04 = 0;
@@ -466,11 +466,11 @@ void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, Unk0205f25c *a3) {
     mUnk_25fc[a1].mUnk_0e = a3->mUnk_2e;
     v4 = mUnk_25fc[a1].mUnk_00;
     v4->func_v5(1 << mUnk_25fc[a1].mUnk_04, 0);
-    mUnk_25fc[a1].mUnk_00->mUnk_14 = 0x1000;
+    mUnk_25fc[a1].mUnk_00->mAnimSpeed = 0x1000;
 }
 
-struct Unk02010668 *CReleaseScene::func_ov002_02117598(s32 a1, s32 a2) {
-    return mUnk_257c.func_0200e724(a1, a2, 5, 0, 0, 0, 0, 0, 0);
+struct ActorData *CReleaseScene::func_ov002_02117598(s32 a1, s32 a2) {
+    return mUnk_257c.FindOrLoadData(a1, a2, 5, 0, 0, 0, 0, 0, 0);
 }
 
 static inline void func_ov002_021175d4_inline(CReleaseScene *a0, s32 a1) {
@@ -518,8 +518,8 @@ void CReleaseScene::func_ov002_021175d4() {
                 func_ov002_021175d4_inline(this, mUnk_1c - mUnk_20);
                 b1->func_0202208c(0xde);
                 mUnk_24[v3] = data_020bd32c.func_0205ccf0(v5, -1);
-                mUnk_25fc[v3 + 8].mUnk_00->func_v6();
-                mUnk_25fc[16].mUnk_00->func_v6();
+                mUnk_25fc[v3 + 8].mUnk_00->Enable();
+                mUnk_25fc[16].mUnk_00->Enable();
                 func_ov002_02117838_inline(this, 0);
                 return;
             }
@@ -531,7 +531,7 @@ void CReleaseScene::func_ov002_021175d4() {
                 func_ov002_021175d4_inline(this, mUnk_1c - mUnk_20);
                 b1->func_0202208c(0xe2);
                 mUnk_24[v3] = 0;
-                mUnk_25fc[v3 + 8].mUnk_00->func_v7();
+                mUnk_25fc[v3 + 8].mUnk_00->Disable();
                 v10 = 0;
                 for (v11 = 0; v11 < mUnk_18; v11++) {
                     if (mUnk_24[v11] > 0) {
@@ -581,7 +581,7 @@ s32 CReleaseScene::func_ov002_0211791c() {
     CTouchPanel *v3;
     UnkStruct_020b617c *b1 = &data_020b617c;
 
-    if (mUnk_25fc[19].mUnk_00->mUnk_04_0 == 0) {
+    if (mUnk_25fc[19].mUnk_00->mEnabled == 0) {
         return 0;
     }
     v3 = gTouchInput.GetTouchPanel();
@@ -618,24 +618,24 @@ void CReleaseScene::func_ov002_02117a58() {
         func_ov002_02117c34(8, v1 + 8, 0, 0xc);
     }
     for (v2 = 8; v2 < 0x10; v2++) {
-        mUnk_25fc[v2].mUnk_00->func_v7();
+        mUnk_25fc[v2].mUnk_00->Disable();
     }
     mUnk_25b4[9] = func_ov002_02117598(0x100016e, 0xffff);
     func_ov002_02117c34(9, 0x10, 0, 0x1f);
-    mUnk_25fc[16].mUnk_00->func_v7();
+    mUnk_25fc[16].mUnk_00->Disable();
     mUnk_25b4[10] = func_ov002_02117598(0x18f7, 0xffff);
     func_ov002_02117c34(0xa, 0x11, mUnk_1c, 0x1f);
     mUnk_25b4[11] = func_ov002_02117598(0x18ef, 0xffff);
     func_ov002_02117c34(0xb, 0x13, 0, 0x1f);
     if (mUnk_1c == 8) {
-        mUnk_25fc[19].mUnk_00->func_v7();
+        mUnk_25fc[19].mUnk_00->Disable();
     }
     mUnk_25b4[12] = func_ov002_02117598(0x1940, 0xffff);
     for (v3 = 0; v3 < 8; v3++) {
         func_ov002_02117c34(0xc, v3 + 0x14, 0, 0x1f);
     }
     for (v4 = 0x14; v4 < 0x1c; v4++) {
-        mUnk_25fc[v4].mUnk_00->func_v7();
+        mUnk_25fc[v4].mUnk_00->Disable();
     }
 }
 
@@ -657,22 +657,22 @@ void CReleaseScene::func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     p = mUnk_25e8.func_02012934(0, 1);
     if (p != 0) {
-        p->func_02010668(mUnk_25b4[a1], 0);
+        p->SetData(mUnk_25b4[a1], 0);
         if (i > 7) {
-            p->func_v9(t.mUnk_00[i].mUnk_00 << 0xc, t.mUnk_00[i].mUnk_04 << 0xc);
+            p->SetPositionXY(t.mUnk_00[i].mUnk_00 << 0xc, t.mUnk_00[i].mUnk_04 << 0xc);
         } else {
-            p->func_v9(func_ov002_02117e00(i) << 0xc, func_ov002_02117f20(i) << 0xc);
+            p->SetPositionXY(func_ov002_02117e00(i) << 0xc, func_ov002_02117f20(i) << 0xc);
         }
-        p->func_v6();
-        p->mUnk_128 = 1;
-        p->mUnk_130 = 0x3000;
-        p->mUnk_13c = a4;
+        p->Enable();
+        p->mUsesFixedSortKey = 1;
+        p->mFixedSortKey = 0x3000;
+        p->mAlpha = a4;
     }
     mUnk_25fc[a2].mUnk_00 = p;
     mUnk_25fc[a2].mUnk_04 = a3;
     mUnk_25fc[a2].mUnk_08 = 0xa;
     mUnk_25fc[a2].mUnk_00->func_v5(1 << mUnk_25fc[a2].mUnk_04, 0);
-    mUnk_25fc[a2].mUnk_00->mUnk_14 = 0x1000;
+    mUnk_25fc[a2].mUnk_00->mAnimSpeed = 0x1000;
 }
 
 void CReleaseScene::func_ov002_02117d90() {
@@ -766,7 +766,7 @@ void CReleaseScene::func_ov002_021180a8() {
         }
         if (mUnk_2554[i] != 0) {
             if (--mUnk_2554[i] == 0) {
-                s32 d = mUnk_25fc[i].mUnk_00->func_v11()->mUnk_00 - pos.mUnk_00;
+                s32 d = mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_00 - pos.mUnk_00;
                 s32 r;
 
                 if (AbsValue(d) < 0x1000) {
@@ -777,43 +777,43 @@ void CReleaseScene::func_ov002_021180a8() {
                 if (r == 0) {
                     struct Unk020031ac t;
 
-                    t.mUnk_04 = mUnk_25fc[i].mUnk_00->func_v11()->mUnk_04;
+                    t.mUnk_04 = mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_04;
                     t.mUnk_00 = pos.mUnk_00 - 0xc0000;
-                    mUnk_25fc[i].mUnk_00->func_v12(&t, 0x3000);
-                    (mUnk_25fc[i].mUnk_00)->func_02010968(0x6000);
+                    mUnk_25fc[i].mUnk_00->StartMoveBySpeed(&t, 0x3000);
+                    (mUnk_25fc[i].mUnk_00)->SetFacingAngle(0x6000);
                     mUnk_25fc[i].mUnk_00->func_v5(2, 0);
                 } else {
                     struct Unk020031ac t;
 
-                    t.mUnk_04 = mUnk_25fc[i].mUnk_00->func_v11()->mUnk_04;
+                    t.mUnk_04 = mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_04;
                     t.mUnk_00 = pos.mUnk_00 + 0xc0000;
-                    mUnk_25fc[i].mUnk_00->func_v12(&t, 0x3000);
-                    (mUnk_25fc[i].mUnk_00)->func_02010968(0x2000);
+                    mUnk_25fc[i].mUnk_00->StartMoveBySpeed(&t, 0x3000);
+                    (mUnk_25fc[i].mUnk_00)->SetFacingAngle(0x2000);
                     mUnk_25fc[i].mUnk_00->func_v5(2, 0);
                 }
-                mUnk_25fc[i].mUnk_00->mUnk_148.func_020114d4(3, 8, 0x7fff, 0);
-                mUnk_25fc[i].mUnk_00->mUnk_128 = 1;
-                mUnk_25fc[i].mUnk_00->mUnk_130 = i + 1 + 0x4000;
+                mUnk_25fc[i].mUnk_00->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
+                mUnk_25fc[i].mUnk_00->mUsesFixedSortKey = 1;
+                mUnk_25fc[i].mUnk_00->mFixedSortKey = i + 1 + 0x4000;
                 data_020b617c.func_020220cc(mUnk_25fc[i].mUnk_0e, 0x40);
             }
         } else {
             switch (mUnk_2534[i]) {
                 case 1: {
-                    if ((mUnk_25fc[i].mUnk_00->mUnk_134.mUnk_00 > 0 &&
-                         mUnk_25fc[i].mUnk_00->func_v11()->mUnk_00 - mUnk_2574.mUnk_00 >= 0x60000) ||
-                        (mUnk_25fc[i].mUnk_00->mUnk_134.mUnk_00 < 0 &&
-                         mUnk_2574.mUnk_00 - mUnk_25fc[i].mUnk_00->func_v11()->mUnk_00 >= 0x60000)) {
-                        mUnk_25fc[i].mUnk_00->mUnk_f0.func_02013d90(0x40000, 0x20, 0x40000);
+                    if ((mUnk_25fc[i].mUnk_00->mMoveDirection.mUnk_00 > 0 &&
+                         mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_00 - mUnk_2574.mUnk_00 >= 0x60000) ||
+                        (mUnk_25fc[i].mUnk_00->mMoveDirection.mUnk_00 < 0 &&
+                         mUnk_2574.mUnk_00 - mUnk_25fc[i].mUnk_00->GetPosition()->mUnk_00 >= 0x60000)) {
+                        mUnk_25fc[i].mUnk_00->mHeightMotion.func_02013d90(0x40000, 0x20, 0x40000);
                         mUnk_2534[i] = 2;
                     }
                     break;
                 }
                 case 2:
-                    if (mUnk_25fc[i].mUnk_00->func_v13() == 0) {
-                        mUnk_25fc[i].mUnk_00->mUnk_148.func_02011514(1);
-                        func_ov002_021180a8_inline(&mUnk_25fc[i].mUnk_00->mUnk_f0);
-                        mUnk_25fc[i].mUnk_00->mUnk_130 = 0;
-                        mUnk_25fc[i].mUnk_00->mUnk_128 = 0;
+                    if (mUnk_25fc[i].mUnk_00->IsMoving() == 0) {
+                        mUnk_25fc[i].mUnk_00->mDrawImp.StopAfterimages(1);
+                        func_ov002_021180a8_inline(&mUnk_25fc[i].mUnk_00->mHeightMotion);
+                        mUnk_25fc[i].mUnk_00->mFixedSortKey = 0;
+                        mUnk_25fc[i].mUnk_00->mUsesFixedSortKey = 0;
                         mUnk_2534[i] = 0;
                         mUnk_14--;
                     }
@@ -914,7 +914,7 @@ s32 func_ov002_021186bc(s32 *a0) {
 
     v1 = func_ov002_021183fc((*a0));
     if (v1) {
-        v1->func_v6();
+        v1->Enable();
     }
     return 0;
 }
@@ -924,7 +924,7 @@ s32 func_ov002_021186e4(s32 *a0) {
 
     v1 = func_ov002_021183fc((*a0));
     if (v1) {
-        v1->func_v7();
+        v1->Disable();
     }
     return 0;
 }
@@ -938,7 +938,7 @@ s32 func_ov002_0211870c(struct UnkS32x3 *a0) {
     v2 = a0->mUnk_08 << 0xc;
     v3 = func_ov002_021183fc(a0->mUnk_00);
     if (v3) {
-        v3->func_v9(v1, v2);
+        v3->SetPositionXY(v1, v2);
     }
     return 0;
 }
@@ -957,7 +957,7 @@ s32 func_ov002_0211874c(struct Unkov002_02119644 *a0) {
     if (v4) {
         b0.mUnk_00 = v2;
         b0.mUnk_04 = v3;
-        v4->mUnk_b0.func_020139a0(&b0, v1);
+        v4->mMover.func_020139a0(&b0, v1);
     }
     return 0;
 }
@@ -981,7 +981,7 @@ s32 func_ov002_021187d0(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->func_v11()->mUnk_00 >> 0xc;
+    return v1->GetPosition()->mUnk_00 >> 0xc;
 }
 
 s32 func_ov002_02118800(s32 *a0) {
@@ -991,7 +991,7 @@ s32 func_ov002_02118800(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->func_v11()->mUnk_04 >> 0xc;
+    return v1->GetPosition()->mUnk_04 >> 0xc;
 }
 
 s32 func_ov002_02118830(struct Unk020031ac *a0) {
@@ -1004,7 +1004,7 @@ s32 func_ov002_02118830(struct Unk020031ac *a0) {
     v2 = a0->mUnk_00 << 0xc;
     v3 = a0->mUnk_04 << 0xc;
     v4 = v1->func_v11(-1);
-    v4->func_v9(v2, v3);
+    v4->SetPositionXY(v2, v3);
     return 0;
 }
 
@@ -1019,7 +1019,7 @@ s32 func_ov002_0211887c(struct UnkS32x3 *a0) {
     s32 v2 = a0->mUnk_08;
     v3 = a0->mUnk_00 << 0xc;
     v4 = a0->mUnk_04 << 0xc;
-    v5 = &v1->func_v11(-1)->mUnk_b0;
+    v5 = &v1->func_v11(-1)->mMover;
     sp0.mUnk_00 = v3;
     sp0.mUnk_04 = v4;
     v5->func_020139a0(&sp0, v2);
@@ -1044,7 +1044,7 @@ s32 func_ov002_02118914(void) {
 
     v1 = data_ov002_021260e0;
     v2 = v1->func_v11(-1);
-    return v2->func_v11()->mUnk_00 >> 0xc;
+    return v2->GetPosition()->mUnk_00 >> 0xc;
 }
 
 s32 func_ov002_0211894c(void) {
@@ -1053,7 +1053,7 @@ s32 func_ov002_0211894c(void) {
 
     v1 = data_ov002_021260e0;
     v2 = v1->func_v11(-1);
-    return v2->func_v11()->mUnk_04 >> 0xc;
+    return v2->GetPosition()->mUnk_04 >> 0xc;
 }
 
 s32 func_ov002_02118984(void) {

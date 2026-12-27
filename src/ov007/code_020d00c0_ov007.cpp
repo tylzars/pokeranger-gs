@@ -227,7 +227,7 @@ void CSignScene::LoadResource() {
     func_ov007_020d1dd8();
     data_020b4da4.Init(1, 1, 0);
     s32 c = data_020bd32c.func_0205c3a4(0xe);
-    s32 d = mUnk_04;
+    s32 d = mPrevSceneId;
     if (data_020bd32c.func_0205c3a4(0x1f) == 0) {
         mUnk_5a5c = d;
     } else {
@@ -255,7 +255,7 @@ void CSignScene::ReleaseResource() {
     mUnk_3558.Release();
     data_020b7b38.func_02041adc();
     (&mUnk_5a24)->func_02012868();
-    mUnk_59e0.func_0200e588();
+    mUnk_59e0.Release();
     data_020b4da4.func_0201da34();
     func_0206515c();
 }
@@ -271,7 +271,7 @@ s32 CSignScene::func_v2() {
     }
     mUnk_5a50++;
     if (mUnk_5a50 % 8 == 0) {
-        s32 a = mUnk_5a38->mUnk_13c;
+        s32 a = mUnk_5a38->mAlpha;
         if (mUnk_5a54 == 0) {
             a++;
             if (a > 10) {
@@ -285,7 +285,7 @@ s32 CSignScene::func_v2() {
                 a = 4;
             }
         }
-        mUnk_5a38->mUnk_13c = a;
+        mUnk_5a38->mAlpha = a;
     }
     mUnk_5a24.func_v6(1);
     if (mUnk_5900 == 0) {
@@ -675,8 +675,8 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     struct Unkov007_020d1ab4U sp0 = {9016, 6383, 6386, -1};
 
     mUnk_5a24.func_02012868();
-    mUnk_59e0.func_0200e588();
-    mUnk_59e0.func_0200e4f0(0x20);
+    mUnk_59e0.Release();
+    mUnk_59e0.Init(0x20);
     v2 = &mUnk_5a24;
     v2->func_v3(0x20);
     MI_CpuFill8(&mUnk_5a18, 0, 0xc);
@@ -687,14 +687,14 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     mUnk_5a3c = 0;
     v3 = mUnk_5a24.func_02012934(0, 1);
     if (v3) {
-        v3->func_02010668(mUnk_5a18, 0);
+        v3->SetData(mUnk_5a18, 0);
         v3->func_v5(1 << mUnk_5a3c, 0);
-        v3->func_v9(0x80000, 0x60000);
-        v3->mUnk_14 = 0;
-        v3->func_v6();
-        v3->mUnk_128 = 1;
-        v3->mUnk_130 = 0;
-        v3->mUnk_13c = 4;
+        v3->SetPositionXY(0x80000, 0x60000);
+        v3->mAnimSpeed = 0;
+        v3->Enable();
+        v3->mUsesFixedSortKey = 1;
+        v3->mFixedSortKey = 0;
+        v3->mAlpha = 4;
     }
     mUnk_5a38 = v3;
     mUnk_5a54 = 0;
@@ -702,34 +702,34 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     mUnk_5a44 = 0;
     v4 = mUnk_5a24.func_02012934(0, 1);
     if (v4) {
-        v4->func_02010668(mUnk_5a1c, 0);
+        v4->SetData(mUnk_5a1c, 0);
         v4->func_v5(1 << mUnk_5a44, 0);
-        v4->func_v9(0xe6000, 0x2000);
-        v4->mUnk_14 = 0;
-        v4->func_v6();
-        v4->mUnk_128 = 1;
-        v4->mUnk_130 = 0x5000;
+        v4->SetPositionXY(0xe6000, 0x2000);
+        v4->mAnimSpeed = 0;
+        v4->Enable();
+        v4->mUsesFixedSortKey = 1;
+        v4->mFixedSortKey = 0x5000;
         if ((u32) (mUnk_591c - 1) <= 1) {
-            v4->func_v7();
+            v4->Disable();
         }
     }
     mUnk_5a40 = v4;
     mUnk_5a4c = 0;
     v5 = mUnk_5a24.func_02012934(0, 1);
     if (v5) {
-        v5->func_02010668(mUnk_5a20, 0);
+        v5->SetData(mUnk_5a20, 0);
         v5->func_v5(1 << mUnk_5a4c, 0);
-        v5->func_v9(0x2000, 0x2000);
-        v5->mUnk_14 = 0;
-        v5->func_v6();
-        v5->mUnk_128 = 1;
-        v5->mUnk_130 = 0x5000;
+        v5->SetPositionXY(0x2000, 0x2000);
+        v5->mAnimSpeed = 0;
+        v5->Enable();
+        v5->mUsesFixedSortKey = 1;
+        v5->mFixedSortKey = 0x5000;
     }
     mUnk_5a48 = v5;
 }
 
-struct Unk02010668 *CSignScene::func_ov007_020d1d9c(s32 a1, s32 a2) {
-    return (mUnk_59e0).func_0200e724(a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
+struct ActorData *CSignScene::func_ov007_020d1d9c(s32 a1, s32 a2) {
+    return (mUnk_59e0).FindOrLoadData(a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
 }
 
 void CSignScene::func_ov007_020d1dd8() {

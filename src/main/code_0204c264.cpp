@@ -295,7 +295,7 @@ s32 CCommuFieldUpperNormal::func_v5() {
             if (mUnk_2f8->func_v9() == 0) {
                 break;
             }
-            Unk020031ac *pos = data_ov002_021260e0->func_v11(-1)->func_v11();
+            Unk020031ac *pos = data_ov002_021260e0->func_v11(-1)->GetPosition();
             func_v12(pos->mUnk_00 >> 15, pos->mUnk_04 >> 15);
             mUnk_304 = 6;
             gHeaps.SetCurrent(a);

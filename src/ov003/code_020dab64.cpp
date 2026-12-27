@@ -86,7 +86,7 @@ void CCapturePichuSupport::func_ov003_020daef8() {
     v1 = data_020bd37c.func_0205f25c(0x6b);
     mUnk_1f8 = v1;
     mUnk_1d4.mUnk_08 = v1->mUnk_4c >> 1 << 0xc;
-    func_02010a04(1, 0);
+    SetFacingMode(1, 0);
     mUnk_1e0 = 0;
     v2 = mUnk_1f8;
     func_ov003_020f8dd4(v2->mUnk_4a << 0xc, v2->mUnk_4b << 0xc);
@@ -111,30 +111,30 @@ void CCapturePichuSupport::func_ov003_020dafcc() {
 }
 
 void CCapturePichuSupport::func_ov003_020daff8() {
-    struct Unk02010668 *v1;
+    struct ActorData *v1;
     s32 v4;
 
-    v1 = data_ov003_0211e4dc.func_0200e61c(0x71a, 0x49b, 0x4c);
+    v1 = data_ov003_0211e4dc.FindData(0x71a, 0x49b, 0x4c);
     if (v1 != 0) {
-        func_02010668(v1, 0);
-        mUnk_14 = 0x1000;
+        SetData(v1, 0);
+        mAnimSpeed = 0x1000;
         func_v5(1, 0);
-        func_v9(0x80000, 0xf0000);
+        SetPositionXY(0x80000, 0xf0000);
     }
-    mUnk_1fc.func_02010668(data_ov003_0211e4dc.func_0200e61c(0x18d9, 0xff, 0x45), 0);
-    mUnk_1434.func_02010668(data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45), 0);
+    mUnk_1fc.SetData(data_ov003_0211e4dc.FindData(0x18d9, 0xff, 0x45), 0);
+    mUnk_1434.SetData(data_ov003_0211e4dc.FindData(0x18dc, 1, 0x45), 0);
     mUnk_1434.func_v5(1, 0);
-    mUnk_1434.mUnk_12c = -0x100;
-    mUnk_1434.mUnk_148.mUnk_8a = 0xb;
-    mUnk_1434.mUnk_13c = 0x10;
+    mUnk_1434.mSortOffsetY = -0x100;
+    mUnk_1434.mDrawImp.mPolygonId = 0xb;
+    mUnk_1434.mAlpha = 0x10;
     v4 = mUnk_1f8->mUnk_4e << 0xc >> 6;
-    mUnk_1434.mUnk_148.mUnk_18 = mUnk_1608 = v4;
-    mUnk_1434.mUnk_148.mUnk_1c = v4;
-    mUnk_1434.func_v9(-0x80000, -0x80000);
+    mUnk_1434.mDrawImp.mScaleX = mUnk_1608 = v4;
+    mUnk_1434.mDrawImp.mScaleY = v4;
+    mUnk_1434.SetPositionXY(-0x80000, -0x80000);
 }
 
 void CCapturePichuSupport::func_v2(s32 a1) {
-    data_ov003_0211e4dc.func_0200eb58();
+    data_ov003_0211e4dc.UpdateRequests();
     CCaptureActor::func_v2(a1);
     CActor *v2 = &mUnk_1fc;
     v2->func_v2(a1);
@@ -152,20 +152,20 @@ void CCapturePichuSupport::func_v2(s32 a1) {
             func_ov003_020db620();
             break;
     }
-    if (mUnk_20.mUnk_2c < 0x60000) {
-        Unk020031ac sp0 = *func_v11();
-        sp0.mUnk_00 += mUnk_20.mUnk_24.mUnk_00;
+    if (mAnimPlayer.mUnk_2c < 0x60000) {
+        Unk020031ac sp0 = *GetPosition();
+        sp0.mUnk_00 += mAnimPlayer.mUnk_24.mUnk_00;
         CActor *v9 = &mUnk_1434;
-        sp0.mUnk_04 += mUnk_20.mUnk_24.mUnk_04;
-        v9->func_v10(&sp0);
-        s32 v10 = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08;
-        v10 = 0x100000 - (v10 + mUnk_20.mUnk_2c);
+        sp0.mUnk_04 += mAnimPlayer.mUnk_24.mUnk_04;
+        v9->SetPosition(&sp0);
+        s32 v10 = mHeightMotion.mUnk_04 + mHeightMotion.mUnk_08;
+        v10 = 0x100000 - (v10 + mAnimPlayer.mUnk_2c);
         s32 v11 = mUnk_1608;
         s32 v12 = (((s64) v10 << 0xc) / 0x100000);
         s64 v13 = (s64) v11 * v12;
         s32 v14 = (v13 + 0x800) >> 12;
-        mUnk_1434.mUnk_148.mUnk_18 = v14;
-        mUnk_1434.mUnk_148.mUnk_1c = v14;
+        mUnk_1434.mDrawImp.mScaleX = v14;
+        mUnk_1434.mDrawImp.mScaleY = v14;
     }
     CActor *v15 = &mUnk_1434;
     v15->func_v2(a1);
@@ -201,10 +201,10 @@ void CCapturePichuSupport::func_v3() {
 }
 
 void CCapturePichuSupport::func_ov003_020db394(s32 a1, s32 a2) {
-    mUnk_14 = 0x1000;
+    mAnimSpeed = 0x1000;
     func_v5(8, 0);
-    func_02010968(0x6000);
-    func_v9(0x80000, 0x60000);
+    SetFacingAngle(0x6000);
+    SetPositionXY(0x80000, 0x60000);
     mUnk_1f0 = 0;
     mUnk_1ec = 0x1e;
     mUnk_1f4 = 1;
@@ -227,7 +227,7 @@ void CCapturePichuSupport::func_ov003_020db440() {
     v1 = mUnk_1f4;
     switch (v1) {
         case 1:
-            v2 = mUnk_20.mUnk_04 == 0;
+            v2 = mAnimPlayer.mUnk_04 == 0;
             if (v2 != 1) {
                 return;
             }
@@ -273,8 +273,8 @@ void CCapturePichuSupport::func_ov003_020db504() {
             func_ov003_020dbfcc();
             sp0.mUnk_00 = 0x40000;
             sp0.mUnk_04 = 0xe0000;
-            func_v12(&sp0, 0x2000);
-            mUnk_14 = 0x1000;
+            StartMoveBySpeed(&sp0, 0x2000);
+            mAnimSpeed = 0x1000;
             func_v5(2, 0);
             mUnk_1f4 = 6;
             mUnk_1e4 = 4;
@@ -288,14 +288,14 @@ void CCapturePichuSupport::func_ov003_020db620() {
     v1 = mUnk_1f4;
     switch (v1) {
         case 6:
-            if (func_v11()->mUnk_04 <= 0xa0000) {
+            if (GetPosition()->mUnk_04 <= 0xa0000) {
                 return;
             }
-            mUnk_f0.func_02013d90(0x20000, 0x1e, 0);
+            mHeightMotion.func_02013d90(0x20000, 0x1e, 0);
             mUnk_1f4 = 7;
             break;
         case 7:
-            if (func_v13() != 0) {
+            if (IsMoving() != 0) {
                 return;
             }
             mUnk_1e8 = mUnk_1e8 & ~0xb;
@@ -352,7 +352,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
     switch (v1) {
         case 1:
             data_020b617c.func_0202208c(0x1aa);
-            mUnk_14 = 0x1000;
+            mAnimSpeed = 0x1000;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
             v2->func_v6(this, 0);
@@ -364,7 +364,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
                 v5 = CCapturePokemonManage::func_02012f54(&sp0);
                 if (v5) {
                     do {
-                        v7 = func_v11();
+                        v7 = GetPosition();
                         Unkov003_020e16d0V pos = v5->mUnk_1d4;
                         v10 = pos.mUnk_00 - v7->mUnk_00;
                         v11 = pos.mUnk_04 - v7->mUnk_04;
@@ -396,7 +396,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
             break;
         }
         case 4:
-            mUnk_14 = 0x1000;
+            mAnimSpeed = 0x1000;
             func_v5(1, 0);
             v3 = mUnk_1424 - 1;
             mUnk_1424 = v3;
@@ -420,7 +420,7 @@ void CCapturePichuSupport::func_ov003_020db958() {
     switch (v1) {
         case 1:
             data_020b617c.func_0202208c(0x1ab);
-            mUnk_14 = 0x1800;
+            mAnimSpeed = 0x1800;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
             v2->func_v6(this, 0);
@@ -443,7 +443,7 @@ void CCapturePichuSupport::func_ov003_020db958() {
             break;
         }
         case 4:
-            mUnk_14 = 0x1000;
+            mAnimSpeed = 0x1000;
             func_v5(1, 0);
             v3 = mUnk_1424 - 1;
             mUnk_1424 = v3;
@@ -467,10 +467,10 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
     switch (v1) {
         case 1:
             data_020b617c.func_0202208c(0x1ac);
-            mUnk_14 = 0x2000;
+            mAnimSpeed = 0x2000;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
-            v2->func_v2(this, mUnk_124);
+            v2->func_v2(this, mFacingAngle);
             mUnk_1f4 = 2;
         case 2: {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
@@ -490,7 +490,7 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
             break;
         }
         case 4:
-            mUnk_14 = 0x1000;
+            mAnimSpeed = 0x1000;
             func_v5(1, 0);
             v3 = mUnk_1424 - 1;
             mUnk_1424 = v3;
@@ -511,7 +511,7 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
     switch (v1) {
         case 1:
             data_020b617c.func_0202208c(0x1ad);
-            mUnk_14 = 0x1000;
+            mAnimSpeed = 0x1000;
             func_v5(0x400, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
             v2->func_v6(this, 0);
@@ -525,7 +525,7 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
             mUnk_1f4 = 4;
             break;
         case 4:
-            mUnk_14 = 0x1000;
+            mAnimSpeed = 0x1000;
             func_v5(1, 0);
             v3 = mUnk_1424 - 1;
             mUnk_1424 = v3;
@@ -562,7 +562,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                     sp18.mUnk_08 = v9->mUnk_220;
                     if (i == 3) {
                         sp18.mUnk_04 -= 0x56000;
-                        sp18.mUnk_04 += FX_Mul(v9->mUnk_148.mUnk_18, 0x50000);
+                        sp18.mUnk_04 += FX_Mul(v9->mDrawImp.mScaleX, 0x50000);
                     }
                     s32 hit = v2->func_ov003_020f3c80(&sp18);
                     if (hit != 0) {
@@ -588,7 +588,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                             }
                         }
                         CActor *icon = &self->mUnk_1fc;
-                        icon->func_v9(sp18.mUnk_00, sp18.mUnk_04);
+                        icon->SetPositionXY(sp18.mUnk_00, sp18.mUnk_04);
                         icon->func_v5(1, 1);
                         return 1;
                     }
@@ -622,7 +622,7 @@ void CCapturePichuSupport::func_ov003_020dbfcc() {
     }
 }
 
-void CCapturePichuSupport::func_v7() {
+void CCapturePichuSupport::Disable() {
     if ((mUnk_1e8 & 1) != 0) {
         data_020b617c.func_020220ac(0x1aa, 0);
         data_020b617c.func_020220ac(0x1ab, 0);
@@ -637,8 +637,8 @@ void CCapturePichuSupport::func_v7() {
     }
     data_020b617c.func_02021c60(0x7f, 1);
     mUnk_1e8 = 0;
-    mUnk_f0.func_02013d90(0, 0, 0);
-    func_v8(0x40000, 0xe0000, 0);
+    mHeightMotion.func_02013d90(0, 0, 0);
+    SetPositionAndHeight(0x40000, 0xe0000, 0);
     this->CCaptureActor::func_v2(1);
     mUnk_1e4 = 0;
 }

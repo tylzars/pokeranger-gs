@@ -42,7 +42,7 @@ static inline s32 has020f1a(Unk02012f04_2 *p) {
     return p->mUnk_04 >= 0;
 }
 static inline void sub020f1a(Unk020031ac &p, CActor *a) {
-    Unk020031ac *q = a->func_v11();
+    Unk020031ac *q = a->GetPosition();
     p.mUnk_00 -= q->mUnk_00;
     p.mUnk_04 -= q->mUnk_04;
 }
@@ -59,8 +59,8 @@ void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, CCommuDataManager *
         sp18.func_02012f04(v1);
         while (has020f1a(&sp18)) {
             CActor *v5 = sp18.func_02012f54();
-            if (v5 && v5->mUnk_04_0 != 0) {
-                Unk020031ac p = *v5->func_v11();
+            if (v5 && v5->mEnabled != 0) {
+                Unk020031ac p = *v5->GetPosition();
                 sub020f1a(p, this);
                 if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
                     found = 1;
@@ -69,14 +69,14 @@ void CFieldTargetObjectDropItem::func_v49(CFieldContext *a1, CCommuDataManager *
             }
         }
     } else {
-        Unk020031ac p = *p1->func_v11(-1)->func_v11();
+        Unk020031ac p = *p1->func_v11(-1)->GetPosition();
         sub020f1a(p, this);
         if (ComputeApproxLength(p.mUnk_00, p.mUnk_04) <= 0xc000) {
             found = 1;
         } else {
             CActor *v5 = p1->func_v13(-1)->mUnk_04[0];
-            if (v5 && v5->mUnk_04_0 != 0) {
-                Unk020031ac p2 = *v5->func_v11();
+            if (v5 && v5->mEnabled != 0) {
+                Unk020031ac p2 = *v5->GetPosition();
                 sub020f1a(p2, this);
                 if (ComputeApproxLength(p2.mUnk_00, p2.mUnk_04) <= 0xc000) {
                     found = 1;
@@ -116,11 +116,11 @@ s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
     CCommuDataManager *v7;
 
     v1 = CFieldTargetObject::func_v33(0);
-    if (v1 != 0 && data_020ab588.func_0200de98() == 3 && (v2 = data_ov002_021260e0)) {
-        v3 = func_v11();
+    if (v1 != 0 && gGameSystem.GetSceneId() == 3 && (v2 = data_ov002_021260e0)) {
+        v3 = GetPosition();
         v4 = v2;
         v5 = v4->func_v11(-1);
-        v6 = v5->func_v11();
+        v6 = v5->GetPosition();
         if (ComputeApproxLength(v6->mUnk_00 - v3->mUnk_00, v6->mUnk_04 - v3->mUnk_04) < 0xc000 &&
             (v7 = data_020b99f8) != 0) {
             func_02044134(v7, mUnk_924, -1);

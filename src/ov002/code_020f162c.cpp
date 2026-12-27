@@ -49,7 +49,7 @@ void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, CCommuDataManag
     v2 = p1->mUnk_21bc;
     v3 = p1->func_v11(-1);
     if (v3->mUnk_83c != 0 || v3->mUnk_840 == 0) {
-        v4 = v3->func_v11();
+        v4 = v3->GetPosition();
         v5 = mUnk_838.mUnk_08.mUnk_00;
         v6 = v4->mUnk_00;
         v9 = func_ov002_020f162c_in(v4);
@@ -76,22 +76,22 @@ void CFieldTargetObjectClumbleFloor::func_v49(CFieldContext *a1, CCommuDataManag
                 p1->func_ov002_020d8568("sFallCrumbledFloor", 0, 0);
                 p1->mUnk_1f18 = 7;
                 p1->mUnk_1f1c = 0;
-                mUnk_14 = 0x1000;
+                mAnimSpeed = 0x1000;
                 return;
             }
             if (v11 > (v12 - 0x3c)) {
-                mUnk_14 = 0x1000;
+                mAnimSpeed = 0x1000;
                 return;
             }
-            mUnk_14 = 0;
+            mAnimSpeed = 0;
             return;
         }
     }
     mUnk_924 = 0;
     if (mUnk_858 == 2) {
-        mUnk_14 = 0;
+        mAnimSpeed = 0;
     } else {
-        mUnk_14 = 0x1000;
+        mAnimSpeed = 0x1000;
     }
 }
 

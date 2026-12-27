@@ -111,16 +111,16 @@ void CFieldChargeState::func_v4(CFieldContext *param_1) {
     s32 v3;
 
     if (mUnk_64 && mUnk_0c != 0) {
-        Unk02010668 *v3 = mUnk_64->mUnk_1c;
+        ActorData *v3 = mUnk_64->mData;
         param_1->func_v13(-1)->func_ov002_020ea54c(mUnk_64);
         data_020bd32c.func_0205ca38(mUnk_64->mUnk_08);
         CActorManage *manage = &data_ov002_0212981c;
         manage->func_v5(mUnk_64);
-        param_1->mUnk_1e34.func_0200e920(v3);
+        param_1->mUnk_1e34.DeleteData(v3);
     }
     mUnk_64 = 0;
     data_ov002_02126138.func_02012ae0();
-    param_1->mUnk_1ea4.func_0200e978();
+    param_1->mUnk_1ea4.DeleteAllData();
     param_1->mUnk_1f48->func_ov002_021068a8(1, 0, 1, 0);
 }
 
@@ -148,7 +148,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             }
             p->func_0201cec8();
             mUnk_04 = 13;
-            mUnk_64->mUnk_148.func_02011558();
+            mUnk_64->mDrawImp.ClearOutline();
             break;
         case 1:
             if (p->func_0201ceac() != 0) {
@@ -163,12 +163,11 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
                 mUnk_04 = 13;
             }
             p->func_0201cec8();
-            mUnk_64->mUnk_148.func_02011558();
+            mUnk_64->mDrawImp.ClearOutline();
             break;
         case 2:
             func_ov002_020f6224(&mUnk_14);
-            if (mUnk_14.func_ov002_020f6258(&a1->mUnk_1ea4, mUnk_64->mUnk_1c->mUnk_00, 0x38, 5, 0, 0, 0, 0, 0, 0) !=
-                0) {
+            if (mUnk_14.func_ov002_020f6258(&a1->mUnk_1ea4, mUnk_64->mData->mFileId, 0x38, 5, 0, 0, 0, 0, 0, 0) != 0) {
                 mUnk_04 = 3;
             }
             break;
@@ -181,21 +180,21 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             break;
         case 4:
             mUnk_5c = data_ov002_02126138.func_02012934(NULL, 1);
-            mUnk_5c->func_v10(mUnk_64->func_v11());
-            mUnk_5c->mUnk_f0.mUnk_04 = mUnk_64->mUnk_f0.mUnk_04 + mUnk_64->mUnk_f0.mUnk_08;
-            mUnk_5c->func_02010668(mUnk_58, 0);
+            mUnk_5c->SetPosition(mUnk_64->GetPosition());
+            mUnk_5c->mHeightMotion.mUnk_04 = mUnk_64->mHeightMotion.mUnk_04 + mUnk_64->mHeightMotion.mUnk_08;
+            mUnk_5c->SetData(mUnk_58, 0);
             mUnk_5c->func_v5(1, 0);
-            mUnk_5c->func_02010968(0x6000);
-            mUnk_5c->func_02010a04(1, 0);
+            mUnk_5c->SetFacingAngle(0x6000);
+            mUnk_5c->SetFacingMode(1, 0);
             if (a1->mUnk_22b8 == 1) {
-                mUnk_5c->mUnk_5e0.func_v7();
+                mUnk_5c->mUnk_5e0.Disable();
             } else {
                 func_ov002_020e3c00_inline(mUnk_5c, mUnk_64->mUnk_7cc);
                 mUnk_5c->func_ov002_020e71a8_inline(mUnk_64->mUnk_7c4);
             }
             a1->mUnk_b0.mUnk_14 = 0;
             a1->mUnk_b0.mUnk_34 = 0;
-            a1->mUnk_b0.func_ov002_020d3800(*mUnk_5c->func_v11(), 30);
+            a1->mUnk_b0.func_ov002_020d3800(*mUnk_5c->GetPosition(), 30);
             mUnk_04 = 5;
             break;
         case 5:
@@ -205,15 +204,15 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             break;
         case 6:
             mUnk_64->func_ov002_020fa110();
-            mUnk_64->func_v7();
-            mUnk_5c->func_v6();
+            mUnk_64->Disable();
+            mUnk_5c->Enable();
             mUnk_5c->func_v5(8, 0);
             mUnk_60 = 0;
             mUnk_04 = 7;
             break;
         case 7:
-            if (!mUnk_5c->mUnk_20.func_ov003_020efebc_inline()) {
-                if (mUnk_5c->mUnk_20.mUnk_0c == 0) {
+            if (!mUnk_5c->mAnimPlayer.func_ov003_020efebc_inline()) {
+                if (mUnk_5c->mAnimPlayer.mUnk_0c == 0) {
                     return;
                 }
                 if (mUnk_60++ <= 40) {
@@ -232,14 +231,14 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             }
             p->func_0201cccc(0x100010e, 0x19, 0, 1, 0, 1, 1, 0);
             a1->func_v26((u8) (mUnk_10 > 0xff ? 0xff : mUnk_10), -1);
-            mUnk_64->func_v6();
-            mUnk_5c->func_v7();
+            mUnk_64->Enable();
+            mUnk_5c->Disable();
             mUnk_64->func_v5(1, 0);
             data_020b617c.func_020220ac(27, 0);
             mUnk_04 = 9;
             break;
         case 9:
-            a1->mUnk_b0.func_ov002_020d3800(*a1->func_v11(-1)->func_v11(), 30);
+            a1->mUnk_b0.func_ov002_020d3800(*a1->func_v11(-1)->GetPosition(), 30);
             mUnk_04 = 10;
             break;
         case 10:
@@ -259,8 +258,8 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
                 mUnk_04 = 13;
                 return;
             }
-            mUnk_5c->func_v7();
-            mUnk_64->func_v6();
+            mUnk_5c->Disable();
+            mUnk_64->Enable();
             mUnk_64->func_v22(a1->mUnk_b0.mUnk_70);
             mUnk_04 = 12;
             break;

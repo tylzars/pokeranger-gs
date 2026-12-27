@@ -3842,15 +3842,15 @@ void UnkStruct_020287f4::func_020289b8(s32 a1) {
     UnkStruct_02023088 f;
     f.mUnk_02 = 0x5e;
     for (m = 1, i = 0; i < 4; m <<= 1, i++) {
-        UnkStruct_020126e4 *d = &p->mUnk_20;
+        UnkStruct_020126e4 *d = &p->mAnimPlayer;
         if (m & d->mUnk_84) {
             s16 *e = (s16 *) d->func_020126e4(i);
             if (e) {
                 x = e[0];
                 y = e[1];
-                v.mUnk_00 = p->func_v11()->mUnk_00 + (x << 4);
-                s32 h = p->mUnk_f0.mUnk_04 + p->mUnk_f0.mUnk_08;
-                v.mUnk_04 = p->func_v11()->mUnk_04 - h + (y << 4);
+                v.mUnk_00 = p->GetPosition()->mUnk_00 + (x << 4);
+                s32 h = p->mHeightMotion.mUnk_04 + p->mHeightMotion.mUnk_08;
+                v.mUnk_04 = p->GetPosition()->mUnk_04 - h + (y << 4);
                 f.mUnk_34.mUnk_00 = v.mUnk_00;
                 f.mUnk_34.mUnk_04 = v.mUnk_04;
                 f.mUnk_0a = q->mUnk_08;
@@ -3859,7 +3859,7 @@ void UnkStruct_020287f4::func_020289b8(s32 a1) {
             }
         }
     }
-    if (p->mUnk_20.func_ov003_020efebc_inline() == 1) {
+    if (p->mAnimPlayer.func_ov003_020efebc_inline() == 1) {
         func_02028980(q->mUnk_10);
     }
 }

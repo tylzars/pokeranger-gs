@@ -33,7 +33,7 @@ s32 func_ov023_020d1a58(s32 *a0) {
 
     v1 = func_ov023_020d12d8(*a0);
     if (v1) {
-        v1->func_v6();
+        v1->Enable();
     }
     return 0;
 }
@@ -43,7 +43,7 @@ s32 func_ov023_020d1a80(s32 *a0) {
 
     v1 = func_ov023_020d12d8(*a0);
     if (v1) {
-        v1->func_v7();
+        v1->Disable();
     }
     return 0;
 }
@@ -55,7 +55,7 @@ s32 func_ov023_020d1aa8(Unk020031ac *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov023_020d12d8(a0->mUnk_00);
     if (v2 != 0) {
-        v2->func_02010968(v1);
+        v2->SetFacingAngle(v1);
     }
     return 0;
 }
@@ -149,8 +149,8 @@ s32 func_ov023_020d1bfc(Unk020031ac *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov023_020d12d8(a0->mUnk_00);
     if (v2) {
-        v2->mUnk_128 = 1;
-        v2->mUnk_130 = v1;
+        v2->mUsesFixedSortKey = 1;
+        v2->mFixedSortKey = v1;
     }
     return 0;
 }
@@ -162,7 +162,7 @@ s32 func_ov023_020d1c24(Unk020031ac *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov023_020d12d8(a0->mUnk_00);
     if (v2) {
-        v2->func_v15(v1);
+        v2->SetSolidColor(v1);
     }
     return 0;
 }
@@ -172,7 +172,7 @@ s32 func_ov023_020d1c5c(s32 *a0) {
 
     v1 = func_ov023_020d12d8(*a0);
     if (v1) {
-        v1->func_v16();
+        v1->ClearSolidColor();
     }
     return 0;
 }
@@ -184,7 +184,7 @@ s32 func_ov023_020d1c84(Unk020031ac *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov023_020d12d8(a0->mUnk_00);
     if (v2) {
-        v2->mUnk_14 = v1;
+        v2->mAnimSpeed = v1;
     }
     return 0;
 }
@@ -225,8 +225,8 @@ s32 func_ov023_020d1cc8(UnkS32x5 *a0) {
     v7 = a0->mUnk_10;
     v4 = func_ov023_020d12d8(a0->mUnk_00);
     if (v4 != NULL && v5 != NULL) {
-        v4->func_v11();
-        v6 = v4->mUnk_20.func_020126e4(1);
+        v4->GetPosition();
+        v6 = v4->mAnimPlayer.func_020126e4(1);
         v2.mUnk_00 = 0;
         v2.mUnk_04 = 0;
         if (v6 != NULL) {
@@ -352,7 +352,7 @@ s32 func_ov023_020d1f04(s32 *a0) {
     v2 = a0[1] << 0xc;
     CWaterPlayer *v3 = &data_ov023_020d9470.mUnk_18;
     if (v3 != 0) {
-        v3->func_v9(v1, v2);
+        v3->SetPositionXY(v1, v2);
     }
     return 0;
 }
@@ -369,22 +369,22 @@ s32 func_ov023_020d1f38(UnkS32x3 *a0) {
     sp0.mUnk_04 = v2;
     v3 = a0->mUnk_08;
     if (v1) {
-        v1->mUnk_b0.func_020139a0(&sp0, v3);
+        v1->mMover.func_020139a0(&sp0, v3);
         v1->mUnk_33c = 4;
         v1->func_v5(1, 0);
-        v1->mUnk_14 = 0x1000;
+        v1->mAnimSpeed = 0x1000;
     }
     return 0;
 }
 
 s32 func_ov023_020d1fa8(void) {
     CWaterPlayer *v1 = &data_ov023_020d9470.mUnk_18;
-    return v1->func_v11()->mUnk_00 >> 0xc;
+    return v1->GetPosition()->mUnk_00 >> 0xc;
 }
 
 s32 func_ov023_020d1fcc(void) {
     CWaterPlayer *v1 = &data_ov023_020d9470.mUnk_18;
-    return v1->func_v11()->mUnk_04 >> 0xc;
+    return v1->GetPosition()->mUnk_04 >> 0xc;
 }
 
 s32 func_ov023_020d1ff0(void) {
@@ -400,17 +400,17 @@ s32 func_ov023_020d2018(void) {
 }
 
 s32 func_ov023_020d2044(s32 *a0) {
-    data_ov023_020d9470.mUnk_18.mUnk_14 = *a0;
+    data_ov023_020d9470.mUnk_18.mAnimSpeed = *a0;
     return 0;
 }
 
 s32 func_ov023_020d205c(s32 *a0) {
-    data_ov023_020d9470.mUnk_18.mUnk_148.func_02011544((u16) *a0);
+    data_ov023_020d9470.mUnk_18.mDrawImp.SetOutline((u16) *a0);
     return 0;
 }
 
 s32 func_ov023_020d2080(void) {
-    data_ov023_020d9470.mUnk_18.mUnk_148.func_02011558();
+    data_ov023_020d9470.mUnk_18.mDrawImp.ClearOutline();
     return 0;
 }
 
@@ -446,13 +446,13 @@ s32 func_ov023_020d2114(void) {
 
 s32 func_ov023_020d212c(s32 *a0) {
     CWaterPlayer *v1 = &data_ov023_020d9470.mUnk_18;
-    v1->func_v15((u16) *a0);
+    v1->SetSolidColor((u16) *a0);
     return 0;
 }
 
 s32 func_ov023_020d215c(void) {
     CWaterPlayer *v1 = &data_ov023_020d9470.mUnk_18;
-    v1->func_v16();
+    v1->ClearSolidColor();
     return 0;
 }
 

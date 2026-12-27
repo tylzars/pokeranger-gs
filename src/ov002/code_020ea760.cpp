@@ -103,7 +103,7 @@ s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
         v4 = (CFieldPokemon *) sp8.func_02012f54();
         v5 = (CFieldCompanionState *) v4->mUnk_804;
         v4->func_ov002_020fb074();
-        v4->func_v10(a1);
+        v4->SetPosition(a1);
         if (v5) {
             v5->mUnk_14.mUnk_100 = 0;
             v5->mUnk_14.func_ov002_020ec2b4(a1);
@@ -112,7 +112,7 @@ s32 CFieldPartyManage::func_ov002_020ea78c(struct Unk020031ac *a1) {
                 v5->mUnk_130 = v5->mUnk_130 | 8;
                 sp0.mUnk_00 = a1->mUnk_00 + v5->mUnk_14.mUnk_110.mUnk_00;
                 sp0.mUnk_04 = a1->mUnk_04 + v5->mUnk_14.mUnk_110.mUnk_04;
-                v4->func_v12((&sp0), 0x1ccc);
+                v4->StartMoveBySpeed((&sp0), 0x1ccc);
                 v4->func_v5(2, 0);
             }
         }
@@ -164,11 +164,11 @@ void CFieldPartyManage::func_ov002_020ea974() {
 
     v1 = data_ov002_021260e0;
     CFieldPlayer *v2 = v1->func_v11(-1);
-    v3 = v2->func_v11();
+    v3 = v2->GetPosition();
     if (mUnk_28 == 0) {
         func_ov002_020ea78c(v3);
     }
-    if (v2->mUnk_134.mUnk_00 == 0 && v2->mUnk_134.mUnk_04 == 0) {
+    if (v2->mMoveDirection.mUnk_00 == 0 && v2->mMoveDirection.mUnk_04 == 0) {
         if (mUnk_14 == 0) {
             func_ov002_020eab28(v3);
             mUnk_14 = 1;
@@ -206,14 +206,14 @@ s32 CFieldPartyManage::func_ov002_020eaa3c(s32 a1) {
     }
     do {
         v4 = ((CFieldPokemon **) mUnk_08)[v3];
-        if (v4 && v4->mUnk_04_0 != 0) {
+        if (v4 && v4->mEnabled != 0) {
             v5 = (CFieldCompanionState *) v4->mUnk_804;
             v6 = (v5->mUnk_130 & 0x10) != 0;
             if (v6 != 0) {
                 v5->mUnk_130 = v5->mUnk_130 & ~0x10;
-                v4->func_02010a04(0, 0);
+                v4->SetFacingMode(0, 0);
                 v4->func_v2(a1);
-                v4->func_02010a04(1, 0);
+                v4->SetFacingMode(1, 0);
             } else {
                 v4->func_v2(a1);
             }
@@ -433,9 +433,9 @@ void CFieldPartyManage::func_ov002_020eb058(s32 a1, s32 a2) {
                     v5->mUnk_130 = 0;
                     if (mUnk_18 == 0) {
                         v5->mUnk_14.mUnk_100 = 0;
-                        v4->func_v6();
+                        v4->Enable();
                         v6 = v5->mUnk_14.mUnk_108;
-                        v4->func_v10(v6->func_v11());
+                        v4->SetPosition(v6->GetPosition());
                         v4->func_ov002_020fb074();
                     }
                 }
@@ -462,9 +462,9 @@ void CFieldPartyManage::func_ov002_020eb058(s32 a1, s32 a2) {
     if (mUnk_18 != 0) {
         return;
     }
-    v8->func_v6();
+    v8->Enable();
     v10 = v9->mUnk_14.mUnk_108;
-    v8->func_v10(v10->func_v11());
+    v8->SetPosition(v10->GetPosition());
 }
 
 s32 CFieldPartyManage::func_ov002_020eb1e8() {

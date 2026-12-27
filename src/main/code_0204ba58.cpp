@@ -34,7 +34,7 @@ void CCommuIcon::func_0204bb00(s32 a1, s32 a2) {
 
 void CCommuIcon::func_0204bb14() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_08[i]->func_v9(mUnk_28 + ((i * 0x10 + 0x10) << 0xc), mUnk_2c + 0x10000);
+        mUnk_08[i]->SetPositionXY(mUnk_28 + ((i * 0x10 + 0x10) << 0xc), mUnk_2c + 0x10000);
     }
 }
 
@@ -45,7 +45,7 @@ void CCommuIcon::func_0204bb5c() {
         mUnk_18[i] = (*v1 & (1 << i)) != 0;
         if (mUnk_18[i] != 0) {
             mUnk_08[i]->func_v5(2, 0);
-            mUnk_08[i]->func_02010968(0);
+            mUnk_08[i]->SetFacingAngle(0);
         }
     }
 }
@@ -57,15 +57,15 @@ void CCommuIcon::func_0204bbf4() {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
-        struct Unk02010668 *v1 = mUnk_04->func_0200e724(data_020a7c74[i], -1, 5, 0, 0, 0, 0, 0, 0);
+        struct ActorData *v1 = mUnk_04->FindOrLoadData(data_020a7c74[i], -1, 5, 0, 0, 0, 0, 0, 0);
         if (mUnk_08[i] != 0) {
             delete mUnk_08[i];
             mUnk_08[i] = 0;
         }
         mUnk_08[i] = new CActor;
-        mUnk_08[i]->func_02010668(v1, 0);
-        mUnk_08[i]->mUnk_128 = 1;
-        mUnk_08[i]->mUnk_130 = 0x1400;
+        mUnk_08[i]->SetData(v1, 0);
+        mUnk_08[i]->mUsesFixedSortKey = 1;
+        mUnk_08[i]->mFixedSortKey = 0x1400;
     }
 }
 
@@ -94,7 +94,7 @@ void CCommuIcon::func_v0(s32 a1) {
                 v5->mUnk_04->mUnk_16c->func_0204ef0c(v4);
             }
             mUnk_08[i]->func_v5(1, 1);
-            mUnk_08[i]->func_02010968(0);
+            mUnk_08[i]->SetFacingAngle(0);
             mUnk_18[i] = 1;
         }
         mUnk_08[i]->func_v2(1);

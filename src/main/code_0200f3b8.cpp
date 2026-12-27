@@ -6,48 +6,48 @@
 #include "main/code_0200e724.h"
 #include "main/code_0200fbcc.h"
 
-void func_0200f3b8(struct Unk02010668 *a0) {
-    u32 v1;
+void ReleaseActorData(struct ActorData *data) {
+    u32 i;
 
-    a0->mUnk_18.func_020102e8();
-    func_0200f478(a0, &a0->mUnk_18);
-    if (a0->mUnk_20 != 0) {
-        for (v1 = 0; v1 < a0->mUnk_0c; v1++) {
-            func_0201029c(&a0->mUnk_20[v1].mUnk_00);
-            func_0200f448(a0, &a0->mUnk_20[v1]);
+    data->mPalette.Release();
+    FreePaletteData(data, &data->mPalette);
+    if (data->mChars != NULL) {
+        for (i = 0; i < data->mCharsCount; i++) {
+            DeleteCharsTexture(&data->mChars[i].mTexture);
+            FreeCharsData(data, &data->mChars[i]);
         }
     }
-    if ((a0->mUnk_30 & 1) == 0 || a0->mUnk_38 == 0) {
+    if ((data->mOwnsMemory & 1) == 0 || data->mCellBuffer == 0) {
         return;
     }
-    FreeMemory((void *) a0->mUnk_38);
-    a0->mUnk_38 = 0;
+    FreeMemory((void *) data->mCellBuffer);
+    data->mCellBuffer = 0;
 }
 
-void func_0200f448(struct Unk02010668 *a0, struct Unk0200f448 *a1) {
-    void *v1;
+void FreeCharsData(struct ActorData *data, struct ActorChars *chars) {
+    void *block;
 
-    if ((a0->mUnk_08 & 0xa) != 0) {
+    if ((data->mLoadFlags & 0xa) != 0) {
         return;
     }
-    v1 = a1->mUnk_04;
-    if (v1 == 0) {
+    block = chars->mData;
+    if (block == NULL) {
         return;
     }
-    FreeMemory(v1);
-    a1->mUnk_04 = 0;
+    FreeMemory(block);
+    chars->mData = NULL;
 }
 
-void func_0200f478(struct Unk02010668 *a0, struct Unk0200f478 *a1) {
-    void *v1;
+void FreePaletteData(struct ActorData *data, struct ActorPalette *palette) {
+    void *block;
 
-    if ((a0->mUnk_08 & 2) != 0) {
+    if ((data->mLoadFlags & 2) != 0) {
         return;
     }
-    v1 = a1->mUnk_04;
-    if (v1 == 0) {
+    block = palette->mData;
+    if (block == NULL) {
         return;
     }
-    FreeMemory(v1);
-    a1->mUnk_04 = 0;
+    FreeMemory(block);
+    palette->mData = NULL;
 }

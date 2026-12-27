@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-struct Unk0200da64C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+struct ActorAnim {
+    /* 0 */ s32 mId;
+    /* 4 */ u16 mDirectionKind;
+    /* 6 */ u16 mLoops;
+    /* 8 */ s32 mCellBankIndex;
+    /* c */ s32 mCommands;
 };
 
 struct Unk02010d78 {

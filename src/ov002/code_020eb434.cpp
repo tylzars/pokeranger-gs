@@ -49,8 +49,8 @@ void CFieldPartyNpcManage::func_ov002_020eb454(struct Unk020031ac *a1) {
         do {
             v3 = (CFieldPartyNpc *) sp0.func_02012f54();
             func_ov002_020eb798(v3);
-            v3->func_v10(a1);
-            v3->func_02010968(0x4000);
+            v3->SetPosition(a1);
+            v3->SetFacingAngle(0x4000);
             v3->mUnk_a20 = v3->mUnk_a20 | 4;
             v4 = sp0.mUnk_04 >= 0;
         } while (v4 != 0);
@@ -66,11 +66,11 @@ void CFieldPartyNpcManage::func_v6(s32 a1) {
 
     v1 = data_ov002_021260e0;
     v2 = v1->func_v11(-1);
-    v3 = v2->mUnk_134.mUnk_00;
+    v3 = v2->mMoveDirection.mUnk_00;
     if (v3 == 0) {
-        v4 = v2->mUnk_134.mUnk_04;
+        v4 = v2->mMoveDirection.mUnk_04;
         if (v4 == 0) {
-            func_ov002_020eb56c(v2->func_v11());
+            func_ov002_020eb56c(v2->GetPosition());
         }
     }
     CActorManage::func_v6(a1);
@@ -121,7 +121,7 @@ s32 CFieldPartyNpcManage::func_ov002_020eb56c(Unk020031ac *a1) {
         v17 = v14 - 1;
         do {
             if ((v10 & (1 << v14)) != 0) {
-                v18 = v15->func_v11();
+                v18 = v15->GetPosition();
                 v19 = ComputeApproxLength(a1->mUnk_00 + offsets[v14].mUnk_00 - v18->mUnk_00,
                                           a1->mUnk_04 + offsets[v14].mUnk_04 - v18->mUnk_04);
                 if (v17 < 0 || v19 < v23) {
@@ -171,13 +171,13 @@ s32 CFieldPartyNpcManage::func_ov002_020eb80c(s32 a1) {
         v3->mUnk_a1c = a1;
         v3->mUnk_a20 = 0;
         if (a1 == 0) {
-            v3->func_v6();
+            v3->Enable();
             if (!v3->mUnk_904.mUnk_108) {
                 func_ov002_020eb798(v3);
             }
             v4 = v3->mUnk_904.mUnk_108;
             if (v4) {
-                v3->func_v10(v4->func_v11());
+                v3->SetPosition(v4->GetPosition());
             }
         }
         v5 = sp0.mUnk_04 >= 0;

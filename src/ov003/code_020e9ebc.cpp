@@ -42,7 +42,7 @@ void Unkov003_020ea56cV::func_ov003_020e9ebc() {
         v1->func_02052f98();
         mUnk_f4 = 0;
     }
-    mUnk_4b4.func_0200e588();
+    mUnk_4b4.Release();
     mUnk_23 = 0;
     mUnk_2dc = 0;
 }
@@ -143,14 +143,14 @@ void Unkov003_020ea56cV::func_ov003_020ea0b8() {
 }
 
 void Unkov003_020ea56cV::func_ov003_020ea1c8() {
-    struct Unk02010668 *v1;
+    struct ActorData *v1;
     struct Unk02042074 *v2;
 
-    v1 = data_ov003_0211e4dc.func_0200e61c(0x18dc, 1, 0x45);
+    v1 = data_ov003_0211e4dc.FindData(0x18dc, 1, 0x45);
     if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
         data_020b617c.func_02022058();
         gHeaps.SetCurrent(3);
-        func_0200e9cc(&mUnk_4b4, mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
+        RequestActorData(&mUnk_4b4, mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         v2 = mUnk_4f8;
         if (v2) {
             mUnk_f4->func_020530b4(v2->mUnk_00);
@@ -159,7 +159,7 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
             mUnk_f4->func_02053650(v1, 0xb, 0);
         }
     } else {
-        func_0200e9cc(&mUnk_4b4, mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
+        RequestActorData(&mUnk_4b4, mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         v2 = mUnk_4f8;
         if (v2) {
             mUnk_f4->func_02053038(v2->mUnk_00);
@@ -175,19 +175,19 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
 
 s32 Unkov003_020ea56cV::func_ov003_020ea378() {
     s32 v1;
-    Unk02010668 *v2;
+    ActorData *v2;
     s32 v3;
     s32 v4;
     s32 v6;
-    Unk02010668 *v7;
+    ActorData *v7;
 
     v1 = mUnk_23;
     switch (v1) {
         case 1:
-            if (mUnk_4b4.func_0200eb58() == 0) {
+            if (mUnk_4b4.UpdateRequests() == 0) {
                 return 0;
             }
-            v2 = mUnk_4b4.func_0200e61c(mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c);
+            v2 = mUnk_4b4.FindData(mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c);
             if (v2 == 0) {
                 return 0;
             }
@@ -204,15 +204,15 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
                 v4++;
             } while (v4 < 1);
             if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
-                mUnk_f8.func_02010668(v2, data_ov003_0211e134.mUnk_0c.mUnk_08);
+                mUnk_f8.SetData(v2, data_ov003_0211e134.mUnk_0c.mUnk_08);
             } else {
-                mUnk_f8.func_02010668(v2, 0);
+                mUnk_f8.SetData(v2, 0);
             }
             mUnk_2c = mUnk_d8->func_02021700();
             mUnk_30.Reset();
-            v7 = data_ov003_0211e4dc.func_0200e61c(0x18e3, 1, 0x45);
+            v7 = data_ov003_0211e4dc.FindData(0x18e3, 1, 0x45);
             if (v7 != 0) {
-                mUnk_2e0.func_02010668(v7, 0);
+                mUnk_2e0.SetData(v7, 0);
             }
             mUnk_23 = 2;
             return 1;
@@ -225,22 +225,22 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
 }
 
 void Unkov003_020ea56cV::func_ov003_020ea4ec() {
-    struct Unk02010668 *v1;
+    struct ActorData *v1;
     CPokemonSkill *v2;
 
-    mUnk_4b4.func_0200ecd8();
+    mUnk_4b4.CancelRequests();
     mUnk_d8->Unload();
     mUnk_f0 = 0;
-    v1 = mUnk_f8.mUnk_1c;
+    v1 = mUnk_f8.mData;
     if (v1 != 0) {
-        mUnk_4b4.func_0200e920(v1);
-        mUnk_f8.func_02010668(0, 0);
+        mUnk_4b4.DeleteData(v1);
+        mUnk_f8.SetData(0, 0);
     }
     v2 = mUnk_f4;
     if (v2 && v2->mUnk_194 == &mUnk_4b4) {
         v2->func_020532f0();
     }
-    mUnk_4b4.func_0200e978();
+    mUnk_4b4.DeleteAllData();
 }
 
 void Unkov003_020ea56cV::func_ov003_020ea56c(s32 a1) {

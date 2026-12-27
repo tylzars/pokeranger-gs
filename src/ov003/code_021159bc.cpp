@@ -61,16 +61,16 @@ void CSkyObjMessage::func_ov003_02115c50() {
 }
 
 void CSkyObjMessage::func_ov003_02115c60(CActorDataManage *a1) {
-    func_02010668(a1->func_0200e61c(0x252c, -1, 5), 0);
-    mUnk_128 = 1;
-    mUnk_130 = 0x2000;
-    mUnk_148.mUnk_8a = 4;
+    SetData(a1->FindData(0x252c, -1, 5), 0);
+    mUsesFixedSortKey = 1;
+    mFixedSortKey = 0x2000;
+    mDrawImp.mPolygonId = 4;
     func_v5(1, 0);
 }
 
 void CSkyObjMessage::func_v2(s32 a1) {
     CActor::func_v2(a1);
-    Unk020031ac p = *func_v11();
+    Unk020031ac p = *GetPosition();
 
     func_ov003_02115e80(&p);
 }
@@ -106,7 +106,7 @@ void CSkyObjMessage::func_ov003_02115d64(const u8 *a1, s32 a2) {
     if (mUnk_224 & 2) {
         mUnk_22c = b + 0x20;
         mUnk_228 = 0x11;
-        func_ov003_02115e28((0x80 - (mUnk_22c >> 1)) << 0xc, func_v11()->mUnk_04, 0);
+        func_ov003_02115e28((0x80 - (mUnk_22c >> 1)) << 0xc, GetPosition()->mUnk_04, 0);
     } else {
         mUnk_228 = (mUnk_22c - b) >> 1;
     }
@@ -125,11 +125,11 @@ void CSkyObjMessage::func_ov003_02115e28(s32 a1, s32 a2, s32 a3) {
     }
     v1 = b0.mUnk_04;
     v2 = b0.mUnk_00;
-    mUnk_b0.mUnk_00 = 0;
-    mUnk_b0.mUnk_04.mUnk_00 = v2;
-    mUnk_b0.mUnk_04.mUnk_04 = v1;
-    mUnk_b0.mUnk_3c = 0;
-    mUnk_b0.mUnk_38 = 0;
+    mMover.mUnk_00 = 0;
+    mMover.mUnk_04.mUnk_00 = v2;
+    mMover.mUnk_04.mUnk_04 = v1;
+    mMover.mUnk_3c = 0;
+    mMover.mUnk_38 = 0;
     func_ov003_02115e80(&b0);
 }
 
@@ -149,7 +149,7 @@ void CSkyObjMessage::func_ov003_02115eac(Unk020031ac *a1, s32 a2, s32 a3) {
     if (a3 != 0) {
         b0.mUnk_00 = v1 - (mUnk_22c >> 1 << 0xc);
     }
-    mUnk_b0.func_020139a0(&b0, a2);
+    mMover.func_020139a0(&b0, a2);
 }
 
 s32 CSkyObjMessage::func_ov003_02115ef0(const u8 *a1) {
@@ -164,8 +164,8 @@ s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, Unk020031ac *a2) {
 
     G3_RestoreMtx(0);
     v1 = mUnk_0c;
-    v3 = v1->func_v11()->mUnk_04 >> 0xc;
-    G3_Translate((mUnk_0c->func_v11()->mUnk_00 >> 0xc) + 4, v3 + 8, a1 + 1);
+    v3 = v1->GetPosition()->mUnk_04 >> 0xc;
+    G3_Translate((mUnk_0c->GetPosition()->mUnk_00 >> 0xc) + 4, v3 + 8, a1 + 1);
     return 1;
 }
 
@@ -178,7 +178,7 @@ static inline void func_ov003_02115f94_inline3(s16 a0, s16 a1, s16 a2, s16 a3) {
 
 void CSkyObjMessage::CDrawWindow::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
-    reg_G3_POLYGON_ATTR = (mUnk_0c->mUnk_13c << 16) | 0xc0;
+    reg_G3_POLYGON_ATTR = (mUnk_0c->mAlpha << 16) | 0xc0;
     G3_Color(0);
     s16 w = ((CSkyObjMessage *) mUnk_0c)->mUnk_22c - 8;
 
@@ -205,6 +205,6 @@ void CSkyObjMessage::CDrawWindow::func_v3(IDrawableListener *a1) {
     G3_End();
 }
 
-void CSkyObjMessage::func_v7() {
+void CSkyObjMessage::Disable() {
     mUnk_224 = mUnk_224 & ~1;
 }

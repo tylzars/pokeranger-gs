@@ -15,7 +15,7 @@ class CActor;
 class CPokemonSkill;
 class CActorEffectPokemonSkill;
 
-struct Unk02010668;
+struct ActorData;
 struct Unk020031ac;
 struct CPokemonSkillScriptManage {
     CPokemonSkillScriptManage();
@@ -105,7 +105,7 @@ public:
     void func_020530b4(s32 a1);
     void func_02053128();
     void func_0205341c(struct Unk02053650 *a1, s32 a2);
-    void func_02053650(struct Unk02010668 *a1, s32 a2, s32 a3);
+    void func_02053650(struct ActorData *a1, s32 a2, s32 a3);
     s32 func_02053768(s32 a1);
     void func_020546c4();
     s32 func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4);

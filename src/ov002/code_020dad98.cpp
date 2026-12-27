@@ -151,7 +151,7 @@ void CFieldStationedActorDataManage::func_ov002_020dad98(s32 a1) {
     u32 v1;
     u32 v3;
     struct Unk020031ac *v4;
-    Unk02010668 *v5;
+    ActorData *v5;
     s32 v6;
 
     mUnk_38 = 0;
@@ -162,10 +162,10 @@ void CFieldStationedActorDataManage::func_ov002_020dad98(s32 a1) {
         return;
     }
     v1 = data_ov002_0211fa30[a1];
-    func_0200e4f0(v1 + 0x14);
+    Init(v1 + 0x14);
     for (u32 v2 = 0; v2 < data_ov002_0211fa30[a1]; v2++) {
-        v5 = func_0200e724(data_ov002_02120b84[a1][v2].mUnk_00, -1, data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0, 0,
-                           0);
+        v5 = FindOrLoadData(data_ov002_02120b84[a1][v2].mUnk_00, -1, data_ov002_02120b84[a1][v2].mUnk_04, 0, 0, 0, 0, 0,
+                            0);
         if (data_ov002_02120b84[a1][v2].mUnk_00 == 0x18dc) {
             mUnk_38 = v5;
         }

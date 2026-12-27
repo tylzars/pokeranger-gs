@@ -113,7 +113,7 @@ void CFieldNormalState::func_v4(CFieldContext *a1) {
     if (!v2) {
         return;
     }
-    if (v2->mUnk_04_0 && v2->mUnk_85c != 0x6b && v2->mUnk_804 != 0) {
+    if (v2->mEnabled && v2->mUnk_85c != 0x6b && v2->mUnk_804 != 0) {
         ((CFieldPartnerPokemonState *) v2->mUnk_804)->func_ov002_020ea140();
     }
 }

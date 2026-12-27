@@ -38,7 +38,7 @@ CActor *func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1) {
     v1 = 0;
     v2 = 0x400000;
     for (v3 = sp8.func_02012f54(); v3; v3 = sp8.func_02012f54()) {
-        Unk020031ac p = *v3->func_v11();
+        Unk020031ac p = *v3->GetPosition();
         if (InArea980(p)) {
             s32 dy = p.mUnk_04 - a1->mUnk_04;
             if (dy < 0) {
@@ -188,9 +188,9 @@ void Unkov003_020ecb40::func_ov003_020ecd08() {
 void Unkov003_020ecb40::func_ov003_020ece40(s32 a1, s32 a2) {
     mUnk_290 = a1;
     mUnk_294 = a2;
-    mUnk_2a4[0].func_v9(a1 + 0x3000, a2 - 0x7000);
-    mUnk_2a4[1].func_v9(a1 + 0x12000, a2 - 0x7000);
-    mUnk_64c.func_v9(a1, a2 - 0x7000);
+    mUnk_2a4[0].SetPositionXY(a1 + 0x3000, a2 - 0x7000);
+    mUnk_2a4[1].SetPositionXY(a1 + 0x12000, a2 - 0x7000);
+    mUnk_64c.SetPositionXY(a1, a2 - 0x7000);
 }
 
 Unkov003_020ecb40::Unkov003_020ecb40() {

@@ -5,7 +5,7 @@
 #include "main/code_02010000.h"
 
 class IDrawableListener;
-struct Unk02010668;
+struct ActorData;
 
 class CFieldCaptureLine : public CDrawable {
 public:
@@ -15,7 +15,7 @@ public:
     virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
     virtual void func_v3(IDrawableListener *a1);
     void func_0203eac0();
-    void func_0203ead4(struct Unk02010668 *a1);
+    void func_0203ead4(struct ActorData *a1);
     s32 func_0203eb9c(s32 a1, s32 a2);
     void func_0203f0f0(s32 a1, s32 a2);
     s32 func_0203eadc(s32 a1, s32 a2);
@@ -30,7 +30,7 @@ public:
     /* c10 */ s32 mUnk_c10;
     /* c14 */ u16 mUnk_c14;
     /* c18 */ u8 pad_c18[0x8];
-    /* c20 */ struct Unk02010668 *mUnk_c20;
+    /* c20 */ struct ActorData *mUnk_c20;
     /* c24 */ s32 mUnk_c24;
 };
 

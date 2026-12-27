@@ -173,7 +173,7 @@ void CFieldScene::LoadResource() {
         mUnk_14->func_ov002_020d8568(f, h, 0);
         func_ov002_020d1cec_inline(7);
         e->func_0205c5c8();
-    } else if (mUnk_04 == 7) {
+    } else if (mPrevSceneId == 7) {
         s32 v;
         switch (data_020bd2ac.func_0204efd4()) {
             case 0:
@@ -285,9 +285,9 @@ void CFieldScene::LoadResource() {
         e->mUnk_08_0 = 0;
     }
     if (data_020bd32c.func_0205c3a4_inline()->mUnk_00_3) {
-        mUnk_14->func_ov002_020d9f5c(mUnk_04 == 26);
+        mUnk_14->func_ov002_020d9f5c(mPrevSceneId == 26);
     }
-    if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_3 || mUnk_04 == 26 || mUnk_04 == 48 ||
+    if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_3 || mPrevSceneId == 26 || mPrevSceneId == 48 ||
         data_020bd32c.func_0205c3a4_inline()->mUnk_00_11) {
         e->func_0205c668();
         mUnk_14->mUnk_2048.func_ov002_02105abc();
@@ -308,16 +308,16 @@ void CFieldScene::LoadResource() {
             CActor *r = o->func_02012dd0(q);
             if (r != 0) {
                 if (data_020bd32c.func_0205c3a4_inline()->func_ov002_020d1cec_inline(q)) {
-                    r->func_v6();
+                    r->Enable();
                 } else {
-                    r->func_v7();
+                    r->Disable();
                 }
             }
         }
         for (q = 0; q < p->mUnk_0c; q++) {
             CActor *r = p->func_02012dd0(q);
             if (r != 0) {
-                r->func_v10(e->func_0205cffc(q));
+                r->SetPosition(e->func_0205cffc(q));
             }
         }
     }
@@ -325,7 +325,7 @@ void CFieldScene::LoadResource() {
         if (data_020bd32c.func_0205c3a4_inline()->func_ov002_020d1cec_inline2(q)) {
             CActor *r = n->func_02012dd0(q);
             if (r != 0) {
-                r->func_v7();
+                r->Disable();
             }
         }
         if (data_020bd32c.func_0205c3a4_inline()->func_ov002_020d1cec_inline3(q)) {
@@ -379,8 +379,8 @@ void CFieldScene::InitData(Unk02113de0 *a1, s32 a2) {
     v3->mUnk_1f18 = 0;
     v3->mUnk_1f1c = 0;
     v1->mUnk_59 = -1;
-    v1->mUnk_5a = mUnk_14->func_v11(-1)->func_v11()->mUnk_00 >> 0xc;
-    v1->mUnk_5c = mUnk_14->func_v11(-1)->func_v11()->mUnk_04 >> 0xc;
+    v1->mUnk_5a = mUnk_14->func_v11(-1)->GetPosition()->mUnk_00 >> 0xc;
+    v1->mUnk_5c = mUnk_14->func_v11(-1)->GetPosition()->mUnk_04 >> 0xc;
     mUnk_14->func_v9(v1);
     gBinaryFileLoadManage->SetAsync(1, "FieldScene.cpp", 0x2b5, __FUNCTION__);
 }
@@ -403,7 +403,7 @@ void CFieldScene::ReleaseResource() {
     data_020b4da4.func_0201da34();
     gMessageFiles.UnloadAll();
     func_ov002_020d3fac();
-    data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
+    gGameSystem.mFlags.mUpdatesInput = 1;
     data_020bd444.func_0205f410();
 }
 
@@ -422,21 +422,21 @@ s32 CFieldScene::func_v2() {
     mUnk_14->mUnk_21c0++;
     v = mUnk_14;
     if (v->mUnk_21bc == 1 || !(v->mUnk_21c0 & 1)) {
-        func_ov002_020d31d4_inline_j(*v->func_v11(-1)->func_v11());
-        t = mUnk_14->func_v11(-1)->mUnk_124 >> 8;
+        func_ov002_020d31d4_inline_j(*v->func_v11(-1)->GetPosition());
+        t = mUnk_14->func_v11(-1)->mFacingAngle >> 8;
         data_020bd32c.func_0205c3a4_inline()->mUnk_2f = t;
         c = mUnk_14->mUnk_1f30;
         data_020bd32c.func_0205c3a4_inline()->mUnk_2c = c;
         data_020b4da4.func_0201d5b4();
         r = func_ov002_020d337c(mUnk_14, 0);
     } else {
-        data_020ab588.mUnk_97fc.mUnk_00_0 = 0;
+        gGameSystem.mFlags.mUpdatesInput = 0;
     }
     q = mUnk_14->mUnk_1f3c;
     for (i = 0; i < q->mUnk_0c; i++) {
         e = q->func_02012dd0(i);
         if (e) {
-            func_0205cfc8(d, i, e->func_v11());
+            func_0205cfc8(d, i, e->GetPosition());
         }
     }
     if (r == 3) {
@@ -499,7 +499,7 @@ s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, CCommuDataManager *a2) {
     }
     v6 = a1->mUnk_1f18;
     if (v6 != 0) {
-        data_020ab588.mUnk_97fc.mUnk_00_0 = 1;
+        gGameSystem.mFlags.mUpdatesInput = 1;
         a1->mUnk_21bc = 1;
         a1->mUnk_21c0 = 0;
         v7 = (CFieldState *) a1->func_v14(v6);
@@ -620,12 +620,12 @@ void CFieldScene::func_v6() {
 }
 
 void func_ov002_020d3758(void) {
-    func_0200e3c0(data_020ab588.mUnk_97f0, (CScene * (*) (s32)) func_0203e6e4);
+    SetSceneCreator(gGameSystem.mSceneManage, (CScene * (*) (s32)) func_0203e6e4);
 }
 
 void func_ov002_020d3778(s32 a0, CScene *(*a1)(s32)) {
     a1 = (CScene * (*) (s32))(data_020b4d94 ? *data_020b4d94 : 0);
-    func_0200e3c0(data_020ab588.mUnk_97f0, a1);
+    SetSceneCreator(gGameSystem.mSceneManage, a1);
 }
 
 void UnkStruct_020d3894::func_ov002_020d37a8() {
@@ -688,7 +688,7 @@ void UnkStruct_020d3894::func_ov002_020d3894(s32 a1) {
         v4 = mUnk_3c - mUnk_40.mUnk_04;
         func_ov002_020d3894_approach(&q->mUnk_00, v3, mUnk_38, mUnk_48);
         func_ov002_020d3894_approach(&q->mUnk_04, v4, mUnk_3c, mUnk_48);
-        v7 = mUnk_14->func_v11();
+        v7 = mUnk_14->GetPosition();
         s32 x = v7->mUnk_00 + mUnk_40.mUnk_00;
         s32 y = v7->mUnk_04 + mUnk_40.mUnk_04;
         mUnk_18.mUnk_00 = x;

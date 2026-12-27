@@ -61,19 +61,19 @@ BuildInfoLayout BuildInfo = {
 
 int main(void) {
     if (!(gGameSystemSetup.mInitFlags & 1)) {
-        gGameSystemSetup.mGameSystem = &data_020ab588;
+        gGameSystemSetup.mGameSystem = &gGameSystem;
         gGameSystemSetup.mInitFlags |= 1;
     }
     InitGameSystemParams();
     gGameSystemSetup.mGameSystem->InitSystem(&gGameSystemSetup.mParams);
     SetCurrentHeap(0);
-    gGameSystemSetup.mGameSystem->func_0200dc38(func_0203dee0, 0);
-    gGameSystemSetup.mGameSystem->func_0200dc5c(func_0203d9bc);
+    gGameSystemSetup.mGameSystem->SetSceneCreatorAndFirstScene(func_0203dee0, 0);
+    gGameSystemSetup.mGameSystem->SetSceneHeapCallback(func_0203d9bc);
     func_0205f0d0(data_020bd36c);
     SetCurrentHeap(2);
     data_020bd32c.func_0205bd10();
     for (;;) {
-        gGameSystemSetup.mGameSystem->func_0200dc70();
+        gGameSystemSetup.mGameSystem->Update();
     }
 }
 

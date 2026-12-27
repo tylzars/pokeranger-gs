@@ -107,7 +107,7 @@ void CDemoLine::func_ov028_020d79e8() {
 
 void CDemoLine::func_ov028_020d7a1c() {
     mUnk_a38 =
-        (struct Unkov003_020e7934C *) data_ov028_020dd700->mUnk_17c.func_0200e724(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
+        (struct Unkov003_020e7934C *) data_ov028_020dd700->mUnk_17c.FindOrLoadData(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
 }
 
 void CDemoLine::func_ov028_020d7a74(s32 a1) {

@@ -55,7 +55,7 @@ void CDoubleScreenContext::func_ov025_020d0588() {
 
     mUnk_12c.mUnk_1c = &data_ov025_020d2f1c;
     (*&data_ov025_020d2b00) = this;
-    mUnk_f4.func_0200e4f0(0x40);
+    mUnk_f4.Init(0x40);
     v1 = mUnk_12c.mUnk_1c;
     v1->func_v3(0x80);
     mUnk_40.func_ov025_020d1ff0();
@@ -68,9 +68,9 @@ void CDoubleScreenContext::func_ov025_020d05e4() {
     s32 v1;
 
     for (v1 = 0; v1 <= 0xa; v1++) {
-        mUnk_f4.func_0200e724(v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+        mUnk_f4.FindOrLoadData(v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    mUnk_f4.func_0200e724(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
+    mUnk_f4.FindOrLoadData(0x18d6, -1, 5, 0, 0, 0, 0, 0, 0);
     mUnk_12c.mUnk_1c->func_ov025_020d1404();
     func_ov025_020d253c(&mUnk_150, data_020bd51c.mUnk_00 + 0x69a);
     mUnk_150.func_ov025_020d257c();
@@ -82,7 +82,7 @@ void CDoubleScreenContext::func_ov025_020d06a0() {
 
     v1 = mUnk_12c.mUnk_1c;
     v1->func_02012868();
-    mUnk_f4.func_0200e588();
+    mUnk_f4.Release();
     mUnk_150.func_ov025_020d2570();
     mUnk_40.func_ov025_020d2028();
     v2 = 0;

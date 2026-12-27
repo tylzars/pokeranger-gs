@@ -116,7 +116,7 @@ UnkStruct_02113da0::~UnkStruct_02113da0() {}
 
 void UnkStruct_02113da0::func_ov003_02113f38() {
     mUnk_1d4.func_ov003_02115bac(0x1000115, 0);
-    mUnk_1d4.mUnk_13c = 0x10;
+    mUnk_1d4.mAlpha = 0x10;
     mUnk_1d4.func_ov003_02115e28(0x40000, -0x12000, 0);
 }
 
@@ -134,13 +134,13 @@ static inline BOOL func_ov003_02113f94_inline(UnkStruct_02113da0 *a0) {
 
 void UnkStruct_02113da0::func_ov003_02113f94(s32 a1) {
     UnkStruct_ov003_02114138 *b = &data_ov003_02123148->mUnk_128c;
-    Unk020031ac p = *mUnk_1d4.func_v11();
+    Unk020031ac p = *mUnk_1d4.GetPosition();
 
     if (!func_ov003_02113f94_inline(this)) {
         b->mUnk_cdc = -1;
         b->mUnk_cd0 &= ~0x800;
         p.mUnk_04 = -0x12000;
-        mUnk_1d4.func_v12(&p, 0x1000);
+        mUnk_1d4.StartMoveBySpeed(&p, 0x1000);
         mUnk_424 = -1;
     } else {
         s32 c = mUnk_428;
@@ -150,7 +150,7 @@ void UnkStruct_02113da0::func_ov003_02113f94(s32 a1) {
             b->mUnk_cd0 |= 0x800;
         }
         p.mUnk_04 = 0;
-        mUnk_1d4.func_v12(&p, 0x1000);
+        mUnk_1d4.StartMoveBySpeed(&p, 0x1000);
     }
     mUnk_1d4.func_v2(a1);
     mUnk_420 &= ~3;
@@ -174,7 +174,7 @@ void UnkStruct_02113da0::func_ov003_021140b8(s32 a1, s32 a2) {
     }
     if (mUnk_424 < 0) {
         mUnk_1d4.func_ov003_02115d64((const u8 *) gMessageFiles.GetMessage(0x100010a, mUnk_424 = a1), 1);
-        mUnk_1d4.func_v6();
+        mUnk_1d4.Enable();
     }
     mUnk_420 |= 1;
     mUnk_428 = a2;

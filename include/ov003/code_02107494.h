@@ -40,8 +40,8 @@ public:
     virtual ~CSkyObjMessage();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual void func_v6();
-    virtual void func_v7();
+    virtual void Enable();
+    virtual void Disable();
 
     /* 1d4 */ COBJText mUnk_1d4;
     /* 21c */ s32 mUnk_21c;

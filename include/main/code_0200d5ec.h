@@ -7,4 +7,4 @@
 #include "main/code_0200df78.h"
 #include "main/code_02022000.h"
 
-void func_0200da20(void);
+void ReapplyScreenFades(void);

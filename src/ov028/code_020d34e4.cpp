@@ -121,7 +121,7 @@ s32 func_ov028_020d35e4(s32 *a0) {
     v2 = a0[2] << 0xc;
     v3 = func_ov028_020d3228(a0[0]);
     if (v3) {
-        v3->func_v9(v1, v2);
+        v3->SetPositionXY(v1, v2);
     }
     return 0;
 }
@@ -134,7 +134,7 @@ s32 func_ov028_020d3624(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     struct Unk020031ac w = *v2;
     return w.mUnk_00 >> 0xc;
 }
@@ -147,7 +147,7 @@ s32 func_ov028_020d366c(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    v2 = v1->func_v11();
+    v2 = v1->GetPosition();
     struct Unk020031ac w = *v2;
     return w.mUnk_04 >> 0xc;
 }
@@ -170,7 +170,7 @@ s32 func_ov028_020d36e8(s32 *a0) {
 
     v1 = func_ov028_020d3228(*a0);
     if (v1) {
-        v2 = v1->mUnk_20.mUnk_04 == 0;
+        v2 = v1->mAnimPlayer.mUnk_04 == 0;
         return v2 != 1;
     }
     return 0;
@@ -183,7 +183,7 @@ s32 func_ov028_020d3724(s32 *a0) {
     v1 = a0[2];
     v2 = data_ov028_020dd700->mUnk_1d8->func_ov028_020d41a8(a0[0], a0[1], -1, 5);
     if (v2 != 0) {
-        v2->mUnk_130 = v1;
+        v2->mFixedSortKey = v1;
     }
     return 0;
 }
@@ -195,7 +195,7 @@ s32 func_ov028_020d376c(s32 *a0) {
     v1 = a0[2];
     v2 = data_ov028_020dd700->mUnk_1d8->func_ov028_020d41a8(a0[0], a0[1], a0[3], 0xc);
     if (v2 != 0) {
-        v2->mUnk_130 = v1;
+        v2->mFixedSortKey = v1;
     }
     return 0;
 }
@@ -245,7 +245,7 @@ s32 func_ov028_020d3874(s32 *a0) {
 
     v1 = func_ov028_020d3228(*a0);
     if (v1) {
-        v1->func_v6();
+        v1->Enable();
     }
     return 0;
 }
@@ -255,7 +255,7 @@ s32 func_ov028_020d389c(s32 *a0) {
 
     v1 = func_ov028_020d3228(*a0);
     if (v1) {
-        v1->func_v7();
+        v1->Disable();
     }
     return 0;
 }
@@ -267,7 +267,7 @@ s32 func_ov028_020d38c4(Unk020031ac *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov028_020d3228(a0->mUnk_00);
     if (v2 != 0) {
-        v2->func_02010968(v1);
+        v2->SetFacingAngle(v1);
     }
     return 0;
 }
@@ -326,8 +326,8 @@ s32 func_ov028_020d3990(s32 *a0) {
     v1 = a0[1];
     v2 = func_ov028_020d3228(a0[0]);
     if (v2) {
-        v2->mUnk_128 = 1;
-        v2->mUnk_130 = v1;
+        v2->mUsesFixedSortKey = 1;
+        v2->mFixedSortKey = v1;
     }
     return 0;
 }
@@ -339,7 +339,7 @@ s32 func_ov028_020d39b8(s32 *a0) {
     v1 = a0[1];
     v2 = func_ov028_020d3228(a0[0]);
     if (v2) {
-        v2->func_v15(v1);
+        v2->SetSolidColor(v1);
     }
     return 0;
 }
@@ -349,7 +349,7 @@ s32 func_ov028_020d39f0(s32 *a0) {
 
     v1 = func_ov028_020d3228(*a0);
     if (v1) {
-        v1->func_v16();
+        v1->ClearSolidColor();
     }
     return 0;
 }
@@ -361,7 +361,7 @@ s32 func_ov028_020d3a18(s32 *a0) {
     v1 = a0[1];
     v2 = func_ov028_020d3228(a0[0]);
     if (v2) {
-        v2->mUnk_14 = v1;
+        v2->mAnimSpeed = v1;
     }
     return 0;
 }
@@ -373,7 +373,7 @@ s32 func_ov028_020d3a38(Unk020031ac *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov028_020d3228(a0->mUnk_00);
     if (v2 != 0) {
-        v2->func_02010a04(v1, 0);
+        v2->SetFacingMode(v1, 0);
     }
     return 0;
 }
@@ -410,7 +410,7 @@ s32 func_ov028_020d3b04(s32 *a0) {
     v1 = a0[2];
     v2 = data_ov028_020dd700->mUnk_1d8->func_ov028_020d44ec(a0[0], a0[1]);
     if (v2 != 0) {
-        v2->mUnk_130 = v1;
+        v2->mFixedSortKey = v1;
     }
     return 0;
 }
@@ -562,11 +562,11 @@ void CDemoObjectManage::func_ov028_020d3e2c() {
     do {
         v4 = (CDemoObject *) func_02012934(0, 1);
         v4->func_ov028_020d4788();
-        v4->func_v7();
+        v4->Disable();
         v4->mUnk_08 = v3 | 0x10000000;
         v4->mUnk_49c.mUnk_20 = 1;
-        v4->mUnk_148.mUnk_8a = 1;
-        v4->mUnk_128 = 1;
+        v4->mDrawImp.mPolygonId = 1;
+        v4->mUsesFixedSortKey = 1;
         v5 = mUnk_04;
         v3++;
     } while (v3 < v5);
@@ -576,7 +576,7 @@ void CDemoObjectManage::func_v6(s32 a1) {
     if (mUnk_08) {
         for (u32 v2 = 0; v2 < 0x20; v2++) {
             CActor *v3 = (mUnk_08)[v2];
-            if (v3 && v3->mUnk_04_0) {
+            if (v3 && v3->mEnabled) {
                 mUnk_14 = (u16) v3->mUnk_08;
                 (mUnk_08)[v2]->func_v2(1);
             }
@@ -586,20 +586,20 @@ void CDemoObjectManage::func_v6(s32 a1) {
         s32 limit = pos.mUnk_04 - 0x60000;
         for (u32 v5 = 0x20; v5 < 0x44; v5 += 6) {
             CActor *v11 = (mUnk_08)[v5];
-            if (v11 && v11->mUnk_04_0) {
+            if (v11 && v11->mEnabled) {
                 CActor *v12 = func_02012dd0(v5 + 5);
-                if (v12->func_v11()->mUnk_04 < limit) {
+                if (v12->GetPosition()->mUnk_04 < limit) {
                     s32 r = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
                     s32 x = pos.mUnk_00 + (r << 0xc);
-                    func_ov028_020d4300(x, pos.mUnk_04 + 0x120000, v12->func_v21(), v5);
+                    func_ov028_020d4300(x, pos.mUnk_04 + 0x120000, v12->GetSortKey(), v5);
                 } else {
                     for (s32 v17 = 0; v17 < 6; v17++) {
                         CActor *v18 = func_02012dd0(v5 + v17);
                         v18->func_v2(a1);
-                        if (v18->func_v11()->mUnk_04 < limit) {
+                        if (v18->GetPosition()->mUnk_04 < limit) {
                             s32 r = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
                             s32 x = pos.mUnk_00 + (r << 0xc);
-                            func_ov028_020d4300(x, pos.mUnk_04 + 0x120000, v18->func_v21(), -1);
+                            func_ov028_020d4300(x, pos.mUnk_04 + 0x120000, v18->GetSortKey(), -1);
                         }
                     }
                 }
@@ -609,8 +609,8 @@ void CDemoObjectManage::func_v6(s32 a1) {
     mUnk_14 = 0xffffffff;
 }
 
-s32 CDemoObject::func_v21() {
-    CActor::func_v21();
+s32 CDemoObject::GetSortKey() {
+    CActor::GetSortKey();
 }
 
 void CDemoObjectManage::func_v3() {
@@ -627,8 +627,8 @@ void CDemoObjectManage::func_v3() {
     struct Unk020031ac w = *&v1->mUnk_04.mUnk_04.mPos;
     for (v7 = 0; v7 < mUnk_04; v7++) {
         v8 = (mUnk_08)[v7];
-        if (v8 && v8->mUnk_04_0 && AbsValue(w.mUnk_00 - v8->func_v11()->mUnk_00) < 0xc0000) {
-            if (AbsValue(w.mUnk_04 - (mUnk_08)[v7]->func_v11()->mUnk_04) < 0xa0000) {
+        if (v8 && v8->mEnabled && AbsValue(w.mUnk_00 - v8->GetPosition()->mUnk_00) < 0xc0000) {
+            if (AbsValue(w.mUnk_04 - (mUnk_08)[v7]->GetPosition()->mUnk_04) < 0xa0000) {
                 (mUnk_08)[v7]->func_v3();
             }
         }
@@ -637,17 +637,17 @@ void CDemoObjectManage::func_v3() {
 
 CDemoObject *CDemoObjectManage::func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4) {
     CDemoObject *v1;
-    struct Unk02010668 *v2;
+    struct ActorData *v2;
 
     v1 = (CDemoObject *) func_02012dd0(a1);
     if (v1) {
-        v2 = data_ov028_020dd700->mUnk_17c.func_0200e724(a2, a3, a4, 0, 0, 0, 0, 0, 0);
+        v2 = data_ov028_020dd700->mUnk_17c.FindOrLoadData(a2, a3, a4, 0, 0, 0, 0, 0, 0);
         v1->func_ov028_020d4788();
-        v1->func_02010668(v2, 0);
-        v1->func_v6();
+        v1->SetData(v2, 0);
+        v1->Enable();
         v1->func_v5(1, 0);
         v1->mUnk_1d4 = 1;
-        v1->func_02010a04(0, 0);
+        v1->SetFacingMode(0, 0);
     }
     return v1;
 }
@@ -657,7 +657,7 @@ s32 CDemoObjectManage::func_ov028_020d4268() {
 
     v2 = 0;
     for (; v2 < mUnk_04; v2++) {
-        if (mUnk_08[v2]->mUnk_04_0 == 0) {
+        if (mUnk_08[v2]->mEnabled == 0) {
             return v2;
         }
     }
@@ -670,9 +670,9 @@ void CDemoObjectManage::func_ov028_020d42a8() {
 
     v1 = 0;
     for (; v1 < mUnk_04; v1++) {
-        (mUnk_08)[v1]->func_02010668(0, 0);
+        (mUnk_08)[v1]->SetData(0, 0);
         v2 = (mUnk_08)[v1];
-        v2->func_v7();
+        v2->Disable();
     }
 }
 
@@ -680,7 +680,7 @@ void CDemoObjectManage::func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4) {
     CDemoObjectManage *a0 = this;
     if (a4 < 0) {
         for (u32 i = 0x20; i < 0x44; i += 6) {
-            if (!(a0->mUnk_08)[i]->mUnk_04_0) {
+            if (!(a0->mUnk_08)[i]->mEnabled) {
                 a4 = i;
                 break;
             }
@@ -694,15 +694,15 @@ void CDemoObjectManage::func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4) {
     for (s32 i = 0; i < 6; i++) {
         CDemoObject *v2 = func_ov028_020d41a8(a4 + i, 0x24e9, v1 >> 12, 5);
 
-        v2->mUnk_130 = a3;
+        v2->mFixedSortKey = a3;
         a1 += (data_020c20bc_inline(17) - 8) << 12;
         a2 += (data_020c20bc_inline(8) + 8) << 12;
-        v2->func_v9(a1, a2);
+        v2->SetPositionXY(a1, a2);
         v2->func_v5(1 << data_020c20bc_inline(3), 0);
         u16 v3 = data_020c20bc_inline(5);
         u16 v4 = data_020c20bc_inline(9);
         v2->func_ov028_020d4da8((u16) ((v3 << 16) / 360), v4 << 12);
-        v2->mUnk_14 = data_020c20bc_inline(0x1000) + 0x800;
+        v2->mAnimSpeed = data_020c20bc_inline(0x1000) + 0x800;
         v2->mUnk_1dc = v1;
     }
 }
@@ -716,15 +716,15 @@ CDemoObject *CDemoObjectManage::func_ov028_020d44ec(s32 a1, s32 a2) {
     if (v1) {
         v2 = data_ov028_020dd700->mUnk_1b4.func_ov028_020d57d8(a2);
         v1->func_ov028_020d4788();
-        v1->func_02010668(0, 0);
+        v1->SetData(0, 0);
         v1->mUnk_49c.mUnk_18 = v2;
-        v1->func_v6();
+        v1->Enable();
         v1->mUnk_1d4 = 1;
-        v1->func_02010a04(0, 0);
+        v1->SetFacingMode(0, 0);
         v1->mUnk_1d8 = v1->mUnk_1d8 | 0x40000000;
         v3 = (a1 & 0xf) + 3;
         v1->mUnk_49c.mUnk_20 = v3;
-        v1->mUnk_148.mUnk_8a = v3;
+        v1->mDrawImp.mPolygonId = v3;
     }
     return v1;
 }

@@ -96,7 +96,7 @@ s32 func_02064640(struct Unk020031ac *a0) {
     sp0.mUnk_00 = a0->mUnk_00 << 0xc;
     v2 = data_020c15a8.mUnk_14;
     sp0.mUnk_04 = v1;
-    v2->func_v10(&sp0);
+    v2->SetPosition(&sp0);
     return 0;
 }
 
@@ -111,7 +111,7 @@ s32 func_02064684(struct UnkS32x3 *a0) {
     b0.mUnk_04 = v1;
     v2 = a0->mUnk_08;
     v3 = func_020645c8(0);
-    v3->mUnk_b0.func_020139a0((&b0), v2);
+    v3->mMover.func_020139a0((&b0), v2);
     v3->mUnk_25c = 2;
     return 0;
 }
@@ -127,7 +127,7 @@ s32 func_020646d4(struct UnkS32x3 *a0) {
     sp0.mUnk_04 = v1;
     v2 = a0->mUnk_08;
     v3 = func_020645c8(0);
-    v3->func_v12(&sp0, v2);
+    v3->StartMoveBySpeed(&sp0, v2);
     v3->mUnk_25c = 2;
     return 0;
 }
@@ -149,7 +149,7 @@ s32 func_02064774(void) {
     CTutorialObject *v1;
 
     v1 = func_020645c8(0);
-    v1->mUnk_b0.func_020139a0_inline();
+    v1->mMover.func_020139a0_inline();
     v1->mUnk_25c = 1;
     return 0;
 }
@@ -158,7 +158,7 @@ void func_020647a4(void) {
     CTutorialObject *v1;
 
     v1 = func_020645c8(0);
-    v1->func_v13();
+    v1->IsMoving();
 }
 
 s32 func_020647c0(struct UnkS32x4 *a0) {
@@ -240,7 +240,7 @@ s32 func_02064910(struct UnkS32x3 *a0) {
     b0.mUnk_04 = v2;
     v3 = func_020645c8(v1);
     if (v3) {
-        v3->func_v10(&b0);
+        v3->SetPosition(&b0);
     }
     return 0;
 }
@@ -259,7 +259,7 @@ s32 func_02064954(struct UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_020645c8(v1);
     if (v4) {
-        v4->mUnk_b0.func_020139a0((&b0), v3);
+        v4->mMover.func_020139a0((&b0), v3);
         v4->mUnk_25c = 2;
     }
     return 0;
@@ -279,7 +279,7 @@ s32 func_020649ac(struct UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_020645c8(v1);
     if (v4) {
-        v4->func_v12(&sp0, v3);
+        v4->StartMoveBySpeed(&sp0, v3);
         v4->mUnk_25c = 2;
     }
     return 0;
@@ -314,7 +314,7 @@ s32 func_02064a60(s32 *a0) {
 
     v1 = func_020645c8(*a0);
     if (v1) {
-        v1->mUnk_b0.func_020139a0_inline();
+        v1->mMover.func_020139a0_inline();
         v1->mUnk_25c = 1;
     }
     return 0;
@@ -327,7 +327,7 @@ s32 func_02064a98(s32 *a0) {
     if (!v1) {
         return 0;
     }
-    return v1->func_v13();
+    return v1->IsMoving();
 }
 
 s32 func_02064ac0(struct Unk020031ac *a0) {
@@ -337,7 +337,7 @@ s32 func_02064ac0(struct Unk020031ac *a0) {
     v1 = a0->mUnk_04;
     v2 = func_020645c8(a0->mUnk_00);
     if (v2 != 0) {
-        v2->func_02010968(v1);
+        v2->SetFacingAngle(v1);
     }
     return 0;
 }

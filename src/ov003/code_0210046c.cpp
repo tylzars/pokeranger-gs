@@ -311,7 +311,7 @@ void CSkyContext::func_v0(CScene *a1) {
     mUnk_2228 = &data_ov003_0212653c;
     func_ov003_021019cc();
     (*&data_ov003_02123148) = this;
-    mUnk_e08.func_0200e4f0(0x80);
+    mUnk_e08.Init(0x80);
     v1 = mUnk_e54;
     v1->func_v3(0x80);
     v2 = mUnk_e58;
@@ -361,7 +361,7 @@ void CSkyContext::func_v5() {
     mUnk_e54->func_02012868();
     mUnk_e58->func_02012868();
     mUnk_e5c->func_02012868();
-    mUnk_e08.func_0200e588();
+    mUnk_e08.Release();
     mUnk_d24.func_ov003_0210bc7c();
     v5 = &mUnk_df4;
     v5->func_v9();
@@ -393,7 +393,7 @@ void CSkyContext::func_v5() {
 }
 
 static inline BOOL func_ov003_02100de4_inline(CActorDataManage *a0) {
-    return a0->mUnk_14 || a0->mUnk_34;
+    return a0->mRequestCount || a0->mPendingFreeData;
 }
 
 void CSkyContext::func_v1(s32 a1) {
@@ -441,7 +441,7 @@ void CSkyContext::func_v1(s32 a1) {
     }
     CActorDataManage *v1 = &mUnk_e08;
     if (v1->func_ov002_02115438_inline()) {
-        mUnk_e08.func_0200eb58();
+        mUnk_e08.UpdateRequests();
     }
 }
 
@@ -533,7 +533,7 @@ void CSkyContext::InitBase(CScene *a1) {
     func_ov003_02101c00();
     func_ov003_0210be70(&data_ov003_02126308);
     for (u32 i = 0; i < 2; i++) {
-        v5->func_0200e724(data_ov003_02119788[i], -1, 5, 0, 0, 0, 0, 0, 0);
+        v5->FindOrLoadData(data_ov003_02119788[i], -1, 5, 0, 0, 0, 0, 0, 0);
     }
     if (mUnk_2250 == 0) {
         func_ov003_0210d70c(&mUnk_18, &data_ov003_02122cd8[0], &mUnk_e08);
@@ -585,13 +585,13 @@ void CSkyContext::InitBase(CScene *a1) {
     mUnk_d24.func_ov003_0210bb3c();
     gBinaryFileLoadManage->SetAsync(1, "SkyContext.cpp", 0x2a1, __FUNCTION__);
     for (s32 i = 0; i <= 10; i++) {
-        func_0200e9cc(v5, i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(v5, i + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
     for (u32 i = 0; i < 2; i++) {
         func_ov003_02101b48(data_ov003_02119790[i]);
     }
     for (s32 i = 0; i < mUnk_2304; i++) {
-        func_0200e9cc(v5, mUnk_2284[i], -1, 5, 0, 0, 0, 0, 0, 0);
+        RequestActorData(v5, mUnk_2284[i], -1, 5, 0, 0, 0, 0, 0, 0);
     }
     if (mUnk_23b0 != NULL) {
         mUnk_23b0->func_ov003_02117150();
@@ -740,13 +740,13 @@ void CStaffrollContext::func_ov003_02101ce0() {
 }
 
 void CSkyContext::func_ov003_02101d48(s32 a1) {
-    struct Unk02010668 *v1;
+    struct ActorData *v1;
 
-    v1 = mUnk_e08.func_0200e61c(a1, 0, 5);
+    v1 = mUnk_e08.FindData(a1, 0, 5);
     if (v1 == 0) {
         return;
     }
-    mUnk_e08.func_0200e920(v1);
+    mUnk_e08.DeleteData(v1);
 }
 
 inline CSkyContext::~CSkyContext() {}

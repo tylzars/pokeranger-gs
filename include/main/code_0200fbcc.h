@@ -15,12 +15,12 @@ struct Unk0200fbcc;
 class CActorDLCell;
 struct Unk01ff8050B;
 struct AcfHeader;
-struct Unk02010668;
-struct Unk0200ee10;
-struct Unk0200f478;
-struct Unk0200fe58C;
-struct Unk0200da64C;
-struct Unk0200f448;
+struct ActorData;
+struct ActorFileHeader;
+struct ActorPalette;
+struct ActorCellBank;
+struct ActorAnim;
+struct ActorChars;
 struct Unk02010a20T;
 struct Unk02010a20V;
 struct Unk02010a20W;
@@ -29,16 +29,16 @@ struct Unk020114d4;
 struct Unk0205f25c;
 struct Unk0205f2b4;
 
-struct Unk0200fe58C {
+struct ActorCellBank {
     CActorDLCell *func_ov003_0210a200_inline(s32 a1) {
-        return mUnk_0c != 0 ? mUnk_0c[a1] : 0;
+        return mPlainCells != 0 ? mPlainCells[a1] : 0;
     }
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ CActorDLCell **mUnk_08;
-    /* 0c */ CActorDLCell **mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 00 */ s32 mCharsIndex;
+    /* 04 */ u32 mCellCount;
+    /* 08 */ CActorDLCell **mCells;
+    /* 0c */ CActorDLCell **mPlainCells;
+    /* 10 */ s32 mVramBlockSize;
 };
 
 struct Unk02010a20V {
@@ -56,34 +56,34 @@ struct Unk02010a20Y {
 class CCellData {
 public:
     CCellData() {
-        mUnk_04 = 0;
-        mUnk_08 = 0;
-        mUnk_0c = 0;
+        mOamCount = 0;
+        mCharTransfers = 0;
+        mCharSize = 0;
     }
     virtual ~CCellData() {}
-    virtual void func_v2(class IDrawableListener *a1, s32 a2) = 0;
-    virtual void func_v3(class CTextureVramBlock *a1) = 0;
+    virtual void Draw(class IDrawableListener *a1, s32 a2) = 0;
+    virtual void SetTextureAddress(class CTextureVramBlock *a1) = 0;
     CCellData *func_0201366c(u16 *a1);
 
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u16 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 04 */ u32 mOamCount;
+    /* 08 */ u16 *mCharTransfers;
+    /* 0c */ s32 mCharSize;
 };
 
 class CActorG2dCell : public CCellData {
 public:
-    CActorG2dCell(NNSG2dCellDataWithBR *a1) : mUnk_10(a1) {
-        mUnk_04 = a1->mNumOAMAttrs;
+    CActorG2dCell(NNSG2dCellDataWithBR *a1) : mCellData(a1) {
+        mOamCount = a1->mNumOAMAttrs;
     }
     virtual ~CActorG2dCell();
-    virtual void func_v2(class IDrawableListener *a1, s32 a2);
-    virtual void func_v3(class CTextureVramBlock *a1);
+    virtual void Draw(class IDrawableListener *a1, s32 a2);
+    virtual void SetTextureAddress(class CTextureVramBlock *a1);
 
     void *operator new(unsigned long a, void *b) {
         return b;
     }
 
-    /* 10 */ NNSG2dCellDataWithBR *mUnk_10;
+    /* 10 */ NNSG2dCellDataWithBR *mCellData;
 };
 
 class CActorDLCell : public CCellData {
@@ -94,24 +94,26 @@ public:
 
     CActorDLCell(void *a1, s32 a2, u16 a3);
     virtual ~CActorDLCell();
-    virtual void func_v2(class IDrawableListener *a1, s32 a2);
-    virtual void func_v3(class CTextureVramBlock *a1);
+    virtual void Draw(class IDrawableListener *a1, s32 a2);
+    virtual void SetTextureAddress(class CTextureVramBlock *a1);
     BOOL func_ov003_0210a200_inline() {
-        return mUnk_08 != 0;
+        return mCharTransfers != 0;
     }
 
-    /* 10 */ struct CommandListBuffer mUnk_10;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 10 */ struct CommandListBuffer mCommandList;
+    /* 30 */ s32 mOamStartWord;
+    /* 34 */ BOOL mOmitsPalette;
 };
 
-s32 func_0200fbcc(struct Unk0200fbcc *a0, struct AcfHeader **a1, struct Unk0200ee10 *a2, s32 a3, s32 a4, s32 a5,
-                  s32 *a6, s32 *a7, CActorG2dCell *a8, s32 a9);
-struct Unk02010668 *func_0200feac(NNSG2dBinaryFileHeader *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7,
-                                  s32 a8, s32 a9);
-s32 func_0201009c(struct AcfHeader **a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-void *func_0201025c(struct AcfHeader **a0, u32 a1);
-void func_0201027c(CTextureBase **a0, NNSG2dCharacterData *a1, s32 a2);
-void func_0201029c(CTextureBase **a0);
-void func_020102c8(struct Unk0200f478 *a0, NNSG2dPaletteData *a1);
+s32 CreateG2dCells(struct Unk0200fbcc *actorData, struct AcfHeader **archive, struct ActorFileHeader *header,
+                   s32 cellArray, s32 kindMask, s32 loadFlags, s32 *charsSlots, s32 *bankSlots,
+                   CActorG2dCell *cellBuffer, s32 a9);
+struct ActorData *CreateActorData(NNSG2dBinaryFileHeader *file, s32 fileId, s32 kindMask, s32 loadFlags, s32 buffer,
+                                  s32 bufferSize, s32 charAddress, s32 charArg, s32 paletteAddress, s32 paletteArg);
+s32 MeasureActorData(struct AcfHeader **archive, s32 charsCount, s32 cellBankCount, s32 animCount, s32 kindMask,
+                     s32 loadFlags);
+void *FindAcfFileData(struct AcfHeader **archive, u32 fileIndex);
+void CreateCharsTexture(CTextureBase **texture, NNSG2dCharacterData *charData, s32 format);
+void DeleteCharsTexture(CTextureBase **texture);
+void CreateActorPalette(struct ActorPalette *palette, NNSG2dPaletteData *paletteData);
 void **func_02010448(void **a0);

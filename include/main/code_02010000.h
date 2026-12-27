@@ -18,8 +18,8 @@ struct Unk02056c88Y {
 };
 
 class CActor;
-struct Unk02010668;
-struct Unk0200da64C;
+struct ActorData;
+struct ActorAnim;
 
 #include "fx_sincos.h"
 
@@ -60,150 +60,151 @@ public:
     class CDrawImp : public CDrawable {
     public:
         CDrawImp(CActor *a1)
-            : mUnk_0c(a1), mUnk_10(0), mUnk_14(0), mUnk_18(0x1000), mUnk_1c(0x1000), mUnk_20(0x1f), mUnk_21(-1),
-              mUnk_2c(0), mUnk_30(0), mUnk_34(0), mUnk_38(0x7fff), mUnk_3a(0x7fff), mUnk_3c(0), mUnk_89(0), mUnk_8a(0) {
-            mUnk_22 = 0;
-            mUnk_24 = FX_SinCosTable_[(mUnk_22 >> 4) * 2];
-            mUnk_28 = FX_SinCosTable_[(mUnk_22 >> 4) * 2 + 1];
+            : mActor(a1), mX(0), mY(0), mScaleX(0x1000), mScaleY(0x1000), mAlpha(0x1f), mPaletteNumber(-1), mCell(0),
+              mPlainCell(0), mVramBlock(0), mColor(0x7fff), mOutlineColor(0x7fff), mDrawFlags(0), mOwnsTexture(0),
+              mPolygonId(0) {
+            mAngle = 0;
+            mSin = FX_SinCosTable_[(mAngle >> 4) * 2];
+            mCos = FX_SinCosTable_[(mAngle >> 4) * 2 + 1];
             for (s32 i = 0; i < 8; i++) {
-                mUnk_40[i] = 0;
-                mUnk_60[i] = 0;
+                mAfterimageX[i] = 0;
+                mAfterimageY[i] = 0;
             }
-            func_02011524();
+            ClearAfterimages();
         }
         virtual ~CDrawImp() {}
         virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
         virtual void func_v3(IDrawableListener *a1);
         void func_ov003_0210a200_inline(u16 a1) {
-            mUnk_22 = a1;
-            mUnk_24 = FX_SinCosTable_[(mUnk_22 >> 4) * 2];
-            mUnk_28 = FX_SinCosTable_[(mUnk_22 >> 4) * 2 + 1];
+            mAngle = a1;
+            mSin = FX_SinCosTable_[(mAngle >> 4) * 2];
+            mCos = FX_SinCosTable_[(mAngle >> 4) * 2 + 1];
         }
-        void func_02011414(u32 a1, class CTextureVramBlock *a2);
-        void func_02011480();
-        s32 func_020114b8(void *a1, CTextureBase *a2);
-        void func_020114d4(s32 a1, s32 a2, s32 a3, s32 a4);
-        void func_02011514(s32 a1);
-        void func_02011524();
-        void func_02011544(s32 a1);
-        void func_02011558();
-        void func_02011568(s32 a1);
-        void func_0201157c();
-        void func_02011598(s32 a1, s32 a2, s32 a3, class CActorDLCell *a4, class CActorDLCell *a5, s32 a6);
+        void SetupTexture(u32 a1, class CTextureVramBlock *a2);
+        void ReleaseTexture();
+        s32 TransferCellChars(void *a1, CTextureBase *a2);
+        void StartAfterimages(s32 a1, s32 a2, s32 a3, s32 a4);
+        void StopAfterimages(s32 a1);
+        void ClearAfterimages();
+        void SetOutline(s32 a1);
+        void ClearOutline();
+        void SetSolidColor(s32 a1);
+        void ClearSolidColor();
+        void UpdateDrawParams(s32 a1, s32 a2, s32 a3, class CActorDLCell *a4, class CActorDLCell *a5, s32 a6);
 
-        inline void func_02011524_inline(s32 a1) {
-            mUnk_22 = a1;
-            mUnk_24 = FX_SinCosTable_[(mUnk_22 >> 4) * 2];
-            mUnk_28 = FX_SinCosTable_[(mUnk_22 >> 4) * 2 + 1];
+        inline void ClearAfterimages_inline(s32 a1) {
+            mAngle = a1;
+            mSin = FX_SinCosTable_[(mAngle >> 4) * 2];
+            mCos = FX_SinCosTable_[(mAngle >> 4) * 2 + 1];
         }
 
-        /* 0c */ CActor *mUnk_0c;
-        /* 10 */ s32 mUnk_10;
-        /* 14 */ s32 mUnk_14;
-        /* 18 */ s32 mUnk_18;
-        /* 1c */ s32 mUnk_1c;
-        /* 20 */ u8 mUnk_20;
-        /* 21 */ s8 mUnk_21;
-        /* 22 */ u16 mUnk_22;
-        /* 24 */ s32 mUnk_24;
-        /* 28 */ s32 mUnk_28;
-        /* 2c */ class CActorDLCell *mUnk_2c;
-        /* 30 */ class CActorDLCell *mUnk_30;
-        /* 34 */ class CTextureVramBlock *mUnk_34;
-        /* 38 */ u16 mUnk_38;
-        /* 3a */ u16 mUnk_3a;
-        /* 3c */ s32 mUnk_3c;
-        /* 40 */ s32 mUnk_40[8];
-        /* 60 */ s32 mUnk_60[8];
-        /* 80 */ s8 mUnk_80;
-        /* 81 */ s8 mUnk_81;
-        /* 82 */ s8 mUnk_82;
-        /* 83 */ s8 mUnk_83;
-        /* 84 */ u16 mUnk_84;
-        /* 86 */ u16 mUnk_86;
-        /* 88 */ u8 mUnk_88;
-        /* 89 */ u8 mUnk_89;
-        /* 8a */ s8 mUnk_8a;
+        /* 0c */ CActor *mActor;
+        /* 10 */ s32 mX;
+        /* 14 */ s32 mY;
+        /* 18 */ s32 mScaleX;
+        /* 1c */ s32 mScaleY;
+        /* 20 */ u8 mAlpha;
+        /* 21 */ s8 mPaletteNumber;
+        /* 22 */ u16 mAngle;
+        /* 24 */ s32 mSin;
+        /* 28 */ s32 mCos;
+        /* 2c */ class CActorDLCell *mCell;
+        /* 30 */ class CActorDLCell *mPlainCell;
+        /* 34 */ class CTextureVramBlock *mVramBlock;
+        /* 38 */ u16 mColor;
+        /* 3a */ u16 mOutlineColor;
+        /* 3c */ s32 mDrawFlags;
+        /* 40 */ s32 mAfterimageX[8];
+        /* 60 */ s32 mAfterimageY[8];
+        /* 80 */ s8 mAfterimageInterval;
+        /* 81 */ s8 mAfterimageIntervalFrames;
+        /* 82 */ s8 mAfterimageCount;
+        /* 83 */ s8 mAfterimageGoalCount;
+        /* 84 */ u16 mAfterimageColor;
+        /* 86 */ u16 mTintColor;
+        /* 88 */ u8 mTintAlpha;
+        /* 89 */ u8 mOwnsTexture;
+        /* 8a */ s8 mPolygonId;
     };
 
     CActor()
-        : mUnk_04_0(0), mUnk_04_1(0), mUnk_08(-1), mUnk_0c(0), mUnk_10(0), mUnk_14(0x1000), mUnk_18(-1), mUnk_1c(0),
-          mUnk_120(0), mUnk_124(0), mUnk_128(0), mUnk_12c(0), mUnk_130(0), mUnk_13c(0x1f), mUnk_144(1), mUnk_148(this) {
-    }
+        : mEnabled(0), mUsesAngleSnap(0), mUnk_08(-1), mAnimId(0), mAnim(0), mAnimSpeed(0x1000),
+          mTransferredCellIndex(-1), mData(0), mFacingMode(0), mFacingAngle(0), mUsesFixedSortKey(0), mSortOffsetY(0),
+          mFixedSortKey(0), mAlpha(0x1f), mElapsedFrames(1), mDrawImp(this) {}
     virtual ~CActor();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
     virtual void func_v4();
     virtual void func_v5(s32 a1, s32 a2);
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8(s32 a1, s32 a2, s32 a3);
-    virtual void func_v9(s32 a1, s32 a2);
-    virtual void func_v10(Unk020031ac *a1);
-    virtual Unk020031ac *func_v11();
-    virtual void func_v12(Unk020031ac *a1, s32 a2);
-    virtual s32 func_v13();
-    virtual s32 func_v14();
-    virtual void func_v15(s32 a1);
-    virtual void func_v16();
-    virtual void func_v17(s32 a1);
-    virtual s32 func_v18();
-    virtual void func_v19(struct Unk02010a20T *a1);
-    virtual void func_v20(struct Unk02010a20T *a1);
-    virtual s32 func_v21();
-    void func_02010668(struct Unk02010668 *a1, class CTextureVramBlock *a2);
-    void func_02010938();
-    void func_02010968(s32 a1);
+    virtual void Enable();
+    virtual void Disable();
+    virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
+    virtual void SetPositionXY(s32 a1, s32 a2);
+    virtual void SetPosition(Unk020031ac *a1);
+    virtual Unk020031ac *GetPosition();
+    virtual void StartMoveBySpeed(Unk020031ac *a1, s32 a2);
+    virtual s32 IsMoving();
+    virtual s32 IsMoveDone();
+    virtual void SetSolidColor(s32 a1);
+    virtual void ClearSolidColor();
+    virtual void SetColor(s32 a1);
+    virtual s32 GetColor();
+    virtual void SaveState(struct Unk02010a20T *a1);
+    virtual void RestoreState(struct Unk02010a20T *a1);
+    virtual s32 GetSortKey();
+    void SetData(struct ActorData *a1, class CTextureVramBlock *a2);
+    void RestartAnim();
+    void SetFacingAngle(s32 a1);
     void func_02053858_inline2(u16 a1) {
-        mUnk_148.mUnk_22 = a1;
-        mUnk_148.mUnk_24 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4) * 2];
-        mUnk_148.mUnk_28 = FX_SinCosTable_[(mUnk_148.mUnk_22 >> 4) * 2 + 1];
+        mDrawImp.mAngle = a1;
+        mDrawImp.mSin = FX_SinCosTable_[(mDrawImp.mAngle >> 4) * 2];
+        mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4) * 2 + 1];
     }
     void func_02053858_inline5(s32 a1, s32 a2) {
-        mUnk_b0.mUnk_24 = a1;
-        mUnk_b0.mUnk_28 = a2;
+        mMover.mUnk_24 = a1;
+        mMover.mUnk_28 = a2;
     }
     void func_02053858_inline4(s32 a1, s32 a2) {
-        mUnk_148.mUnk_18 = a1;
-        mUnk_148.mUnk_1c = a2;
+        mDrawImp.mScaleX = a1;
+        mDrawImp.mScaleY = a2;
     }
-    BOOL func_020109d8(u32 a1);
-    void func_02010a04(s32 a1, CActor *a2);
+    BOOL HasAnim(u32 a1);
+    void SetFacingMode(s32 a1, CActor *a2);
 
     BOOL func_ov026_020e19e8_inline() {
-        return mUnk_20.mUnk_04 != 0;
+        return mAnimPlayer.mUnk_04 != 0;
     }
 
     void func_ov002_020f63c8_inline(s32 a1, s32 a2) {
-        mUnk_148.mUnk_18 = a1;
-        mUnk_148.mUnk_1c = a2;
+        mDrawImp.mScaleX = a1;
+        mDrawImp.mScaleY = a2;
     }
-    void func_02010980(Unk020031ac *a1);
+    void SetFacingToPoint(Unk020031ac *a1);
     void func_ov028_020db290();
     s32 func_ov002_020f5544();
 
-    /* 004 */ u32 mUnk_04_0 : 1;
-    /* 004 */ u32 mUnk_04_1 : 1;
+    /* 004 */ u32 mEnabled : 1;
+    /* 004 */ u32 mUsesAngleSnap : 1;
     /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct Unk0200da64C *mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ struct Unk02010668 *mUnk_1c;
-    /* 020 */ UnkStruct_020126e4 mUnk_20;
-    /* 0b0 */ UnkStruct_020139a0 mUnk_b0;
-    /* 0f0 */ UnkStruct_02013d90 mUnk_f0;
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ u16 mUnk_124;
+    /* 00c */ s32 mAnimId;
+    /* 010 */ struct ActorAnim *mAnim;
+    /* 014 */ s32 mAnimSpeed;
+    /* 018 */ s32 mTransferredCellIndex;
+    /* 01c */ struct ActorData *mData;
+    /* 020 */ UnkStruct_020126e4 mAnimPlayer;
+    /* 0b0 */ UnkStruct_020139a0 mMover;
+    /* 0f0 */ UnkStruct_02013d90 mHeightMotion;
+    /* 120 */ s32 mFacingMode;
+    /* 124 */ u16 mFacingAngle;
     /* 126 */ u8 pad_126[0x2];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ struct Unk020031ac mUnk_134;
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ class CActor *mUnk_140;
-    /* 144 */ s32 mUnk_144;
-    /* 148 */ CDrawImp mUnk_148;
+    /* 128 */ BOOL mUsesFixedSortKey;
+    /* 12c */ s32 mSortOffsetY;
+    /* 130 */ s32 mFixedSortKey;
+    /* 134 */ struct Unk020031ac mMoveDirection;
+    /* 13c */ s32 mAlpha;
+    /* 140 */ class CActor *mFacingTarget;
+    /* 144 */ s32 mElapsedFrames;
+    /* 148 */ CDrawImp mDrawImp;
 };
 
 struct UnkStruct_020507c0B {
@@ -313,7 +314,7 @@ public:
     virtual void func_v25(s32 a1);
     virtual void func_v26();
     virtual void func_v27();
-    s32 func_02051784(s32 a1, struct Unk02010668 *a2);
+    s32 func_02051784(s32 a1, struct ActorData *a2);
     void func_0205209c();
 
     /* 1d4 */ s32 mUnk_1d4;
@@ -349,7 +350,7 @@ public:
     /* 250 */ Unk02056c88Y mUnk_250;
     /* 25c */ u8 mUnk_25c;
     /* 25d */ u8 pad_25d[0x3];
-    /* 260 */ struct Unk02010668 *mUnk_260[3];
+    /* 260 */ struct ActorData *mUnk_260[3];
 };
 
 class CActorManage {

@@ -124,7 +124,7 @@ void UnkStruct_020da2ac::func_ov028_020da564() {
     mUnk_00 = mUnk_00 | 5;
     v3 = data_ov028_020dd700;
     for (u32 v2 = 0; v2 < 2; v2++) {
-        v3->mUnk_17c.func_0200e724(data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
+        v3->mUnk_17c.FindOrLoadData(data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
     }
     mUnk_19c8.func_ov028_020db290();
     for (v4 = 0; v4 < 2; v4++) {

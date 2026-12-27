@@ -48,7 +48,7 @@
 #include "code_020778d4.h"
 #include "g3_inlines.h"
 
-CNANRFile::CNANRFile() : mAnimBank(0) {}
+CNANRFile::CNANRFile() : mAnimBank(NULL) {}
 
 CNANRFile::~CNANRFile() {}
 
@@ -57,16 +57,16 @@ s32 CNANRFile::OnLoad() {
 
     if (UnpackAnimBankFileWrapper(mUnk_0c, &mAnimBank) == 0) {
         v1 = 0;
-        mAnimBank = 0;
+        mAnimBank = NULL;
     } else {
         v1 = 1;
     }
     return v1;
 }
 
-s32 func_0200d5d4(void (*a0)(void)) {
-    if (a0 != 0) {
-        a0();
+s32 CallAndComplement(void (*func)(void)) {
+    if (func != NULL) {
+        func();
     }
-    return ~(s32) a0;
+    return ~(s32) func;
 }

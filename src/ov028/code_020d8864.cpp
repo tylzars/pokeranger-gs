@@ -168,7 +168,7 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
 
 void CDemoSignState::func_v5(CDemoContext *a1) {
     data_020c15a8.func_02063264();
-    a1->mUnk_17c.func_0200e978();
+    a1->mUnk_17c.DeleteAllData();
     a1->mUnk_1d8->func_ov028_020d42a8();
 }
 

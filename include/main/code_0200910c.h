@@ -17,7 +17,7 @@ struct LoadedMessageFile;
 struct Unk0200925c;
 struct MessageFileData;
 struct Unk0200bb78;
-struct Unk02010668;
+struct ActorData;
 struct Unk020114d4;
 struct Unk0204f2c4;
 struct Unk0204f3a8;
@@ -50,7 +50,7 @@ struct MessageFileData {
     /* 8 */ s32 mMessages[1];
 };
 
-struct Unk0200fe58C;
+struct ActorCellBank;
 struct Unk020114d4 {
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ s32 mUnk_18;
@@ -372,8 +372,8 @@ struct Unk020bd31c {
     /* 0804 */ struct Unk01ff8050B **mUnk_804;
     /* 0808 */ struct Unkov002_020ec880B mUnk_808;
     /* 0818 */ u8 pad_818[0x4];
-    /* 081c */ struct Unk02010668 *mUnk_81c;
-    /* 0820 */ struct Unk02010668 *mUnk_820;
+    /* 081c */ struct ActorData *mUnk_81c;
+    /* 0820 */ struct ActorData *mUnk_820;
     /* 0824 */ struct Unkov002_020ec880B mUnk_824;
     /* 0834 */ s32 mUnk_834;
     /* 0838 */ struct Unkov002_020e9214B *mUnk_838;

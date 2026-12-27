@@ -111,7 +111,7 @@ void CFieldEnemyPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     if (v1 != 1 || (v2 = a1->mUnk_1f18) != 0) {
         return;
     }
-    if (!a2->mUnk_04_0) {
+    if (!a2->mEnabled) {
         return;
     }
     if (a2->func_v38() == 0) {
@@ -129,7 +129,7 @@ void CFieldEnemyPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
 }
 
 s32 CFieldPokemon::func_v38() {
-    return (s8) mUnk_04_0;
+    return (s8) mEnabled;
 }
 
 void CFieldEnemyPokemonState::func_v4(CFieldContext *a1, CFieldPokemon *a2) {
