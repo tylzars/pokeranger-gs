@@ -16,10 +16,6 @@ struct CPokemonSkillScriptManage;
 struct CapturePokemonSkillSet;
 struct Unkov003_020f8770;
 struct CaptureCommuNotice;
-struct NoticeOamCountView;
-struct NoticeOamCount;
-struct NoticeTextBoxView;
-struct NoticeTextBoxSize;
 struct CapturePokemonExtraSkill;
 struct CapturePokemonSkillManage;
 
@@ -44,27 +40,6 @@ struct CaptureCommuNotice {
     /* 258 */ u8 mUnused258;
     /* 259 */ u8 mAddedPlayerBits;
     /* 25a */ u8 mNewPlayerBits;
-};
-
-struct NoticeOamCount {
-    /* 0 */ s32 mOamCount;
-    /* 4 */ s32 pad_04[7];
-};
-
-struct NoticeOamCountView {
-    /* 0 */ s32 pad_00[3];
-    /* c */ struct NoticeOamCount mCounts[1];
-};
-
-struct NoticeTextBoxSize {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ s32 mWidth;
-    /* 34 */ s32 mHeight;
-    /* 38 */ s32 pad_38[1];
-};
-
-struct NoticeTextBoxView {
-    /* 0 */ struct NoticeTextBoxSize mBoxes[1];
 };
 
 // mPokemonId of the row that ends gCapturePokemonExtraSkills

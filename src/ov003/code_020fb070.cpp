@@ -117,13 +117,13 @@ void CCaptureResultState::Leave(CCaptureContext *context) {
 }
 
 void CCaptureResultState::Proc(CCaptureContext *context, s32 frames) {
-    u8 command[12];
+    struct CaptureCommand command;
 
-    ProcMain(context, frames, gCaptureCommandManage, (CaptureResultCommand *) command);
+    ProcMain(context, frames, gCaptureCommandManage, &command);
 }
 
 BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                                   CaptureResultCommand *command) {
+                                   CaptureCommand *command) {
     s32 state;
     u32 waitFrames;
     CCapturePlayer *player;

@@ -62,12 +62,13 @@ void CCapturePokemonNormalState::Reset() {
 }
 
 void CCapturePokemonNormalState::Update(s32 frames, CCapturePokemon *pokemon) {
-    u8 buffer[12];
+    struct CaptureCommand command;
 
-    RunCapturePokemonScripts(this, pokemon, gCaptureCommandManage, buffer);
+    RunCapturePokemonScripts(this, pokemon, gCaptureCommandManage, &command);
 }
 
-BOOL RunCapturePokemonScripts(void *state, CCapturePokemon *pokemon, CCaptureCommandManage *commandManage, u8 *buffer) {
+BOOL RunCapturePokemonScripts(void *state, CCapturePokemon *pokemon, CCaptureCommandManage *commandManage,
+                              CaptureCommand *command) {
     pokemon->RunScripts(1);
     return TRUE;
 }

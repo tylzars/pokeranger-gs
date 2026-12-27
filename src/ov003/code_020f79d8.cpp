@@ -90,7 +90,7 @@ void CCapturePokemonScriptManage::Init() {
 
 CapturePokemonScriptSlot::CapturePokemonScriptSlot() {}
 
-static inline s32 Release_inline(CapturePokemonScriptSlot *slot) {
+static inline s32 IsScriptLoadIdle_inline(CapturePokemonScriptSlot *slot) {
     return slot->mScriptData.mFileLoadState == 5 || slot->mScriptData.mFileLoadState == 0;
 }
 
@@ -102,7 +102,7 @@ BOOL CCapturePokemonScriptManage::Release() {
             if (mSlots[i].mIsRequested != FALSE) {
                 mSlots[i].mIsRequested = FALSE;
             }
-            if (!Release_inline(&mSlots[i])) {
+            if (!IsScriptLoadIdle_inline(&mSlots[i])) {
                 return FALSE;
             }
             mSlots[i].mScriptData.Unload();
@@ -116,7 +116,7 @@ BOOL CCapturePokemonScriptManage::Release() {
 }
 
 BOOL CCapturePokemonScriptManage::LoadScript(s32 index, s32 fileId) {
-    if (!Release_inline(&mSlots[index])) {
+    if (!IsScriptLoadIdle_inline(&mSlots[index])) {
         return FALSE;
     }
     mSlots[index].mScriptData.Unload();

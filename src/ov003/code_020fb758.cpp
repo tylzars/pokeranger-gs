@@ -76,9 +76,9 @@ void CCaptureAddBrowserState::Init(CCaptureContext *context) {
 }
 
 void CCaptureAddBrowserState::Proc(CCaptureContext *context, s32 frames) {
-    u8 command[12];
+    struct CaptureCommand command;
 
-    ProcMain(context, frames, gCaptureCommandManage, (CaptureBrowserCommand *) command);
+    ProcMain(context, frames, gCaptureCommandManage, &command);
 }
 
 static inline BOOL func_ov003_020fb8a8_inline(ObjFiles *a0) {
@@ -90,7 +90,7 @@ static inline BOOL func_ov003_020fb8a8_inline2(ObjFiles *a0) {
 }
 
 BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                                       CaptureBrowserCommand *command) {
+                                       CaptureCommand *command) {
     gTouchInput.GetTouchPanel();
     switch (mState) {
         case 0:

@@ -108,7 +108,7 @@ void CaptureCommuNotice::Init() {
     s32 boxY;
     COBJText *text;
     COBJText *boxText;
-    struct NoticeTextBoxSize *textBox;
+    struct TextBox *textBox;
 
     struct BgFiles bgFiles;
     bgFiles.Unload();
@@ -157,8 +157,8 @@ void CaptureCommuNotice::Init() {
     for (box = 0; box < 3; box++) {
         InitObjTextBox(&mText, box, 0, (oamStart << 3) + 0x7000000, 0x1c, 2, 0x10, boxY, charIndex, -1, 2, 0xf,
                        0x1000115, 0, 0);
-        oamStart += ((NoticeOamCountView *) mText.mObjBoxes)->mCounts[box].mOamCount;
-        textBox = &((NoticeTextBoxView *) mText.mBoxes)->mBoxes[box];
+        oamStart += mText.mObjBoxes[box].mOamCount;
+        textBox = &mText.mBoxes[box];
         boxText = &mText;
         charIndex += textBox->mWidth * textBox->mHeight;
         boxText->ClearBox(box, 0);

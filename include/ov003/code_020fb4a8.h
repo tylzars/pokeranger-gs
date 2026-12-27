@@ -14,7 +14,7 @@ struct Unk02057ec8E;
 class CCaptureResultState;
 class CCaptureAddBrowserState;
 class CCaptureContext;
-struct CaptureBrowserCommand;
+struct CaptureCommand;
 class CCaptureCommandManage;
 
 class CCaptureAddBrowserState : public CCaptureState {
@@ -31,7 +31,7 @@ public:
     virtual void Draw();
     virtual void Leave(class CCaptureContext *context);
     BOOL ProcMain(CCaptureContext *context, s32 frames, class CCaptureCommandManage *commandManage,
-                  struct CaptureBrowserCommand *command);
+                  struct CaptureCommand *command);
 
     /* 008 */ struct LoadedMessageFile *mMessageFile;
     /* 00c */ struct Unkov003_020fb8a8C *mAddList;
@@ -42,11 +42,6 @@ public:
     /* 01c */ ObjFiles mObjFiles;
     /* 094 */ CG2DCell mCell;
     /* 11c */ COBJText *mText;
-};
-
-struct CaptureBrowserCommand {
-    /* 0 */ u8 pad_00[0x1];
-    /* 1 */ u8 mCommand;
 };
 
 struct Unk02013730_21 {
@@ -68,4 +63,3 @@ struct Unk02013730_21 {
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
 };
-

@@ -5,6 +5,7 @@
 #include "main/code_0200910c.h"
 #include "ov003/code_020f3408.h"
 class CCapturePokemon;
+struct CaptureCommand;
 
 struct CapturePokemonParam;
 struct Unk020108b8;
@@ -13,6 +14,7 @@ struct Unk020a1e78;
 struct Unk02057ec8D;
 struct Unk02057ec8E;
 class CCapturePokemon;
+struct CaptureCommand;
 class CCaptureCommandManage;
 struct CapturePokemonScriptSlot;
 
@@ -30,5 +32,6 @@ public:
     /* 20 */ u8 pad_20[0x1c];
 };
 
-BOOL RunCapturePokemonScripts(void *state, CCapturePokemon *pokemon, CCaptureCommandManage *commandManage, u8 *buffer);
+BOOL RunCapturePokemonScripts(void *state, CCapturePokemon *pokemon, CCaptureCommandManage *commandManage,
+                              struct CaptureCommand *command);
 s32 GetScreenCorner(struct Vec2 *position);

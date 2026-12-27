@@ -7,7 +7,7 @@
 class CCaptureResultState;
 class CCaptureContext;
 struct Unk01ff8050B;
-struct CaptureResultCommand;
+struct CaptureCommand;
 class CCapturePlayer;
 class CCaptureCommandManage;
 
@@ -85,16 +85,11 @@ public:
     virtual void Draw();
     virtual void Leave(class CCaptureContext *context);
     BOOL ProcMain(CCaptureContext *context, s32 frames, CCaptureCommandManage *commandManage,
-                  struct CaptureResultCommand *command);
+                  struct CaptureCommand *command);
 
     /* 008 */ class CCapturePlayer *mPlayer;
     /* 00c */ BOOL mIsBlinkLit;
     /* 010 */ ObjFiles mObjFiles;
     /* 088 */ CG2DCell mCell;
     /* 110 */ class COBJText *mText;
-};
-
-struct CaptureResultCommand {
-    /* 0 */ u8 pad_00[0x1];
-    /* 1 */ u8 mCommand;
 };

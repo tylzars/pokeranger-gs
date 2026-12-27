@@ -89,7 +89,7 @@ void CCommuCapturePokemonNormalState::Update(s32 a1, CCapturePokemon *a2) {
     switch (v2) {
         case 5:
             sp0.mCommand = 0;
-            RunCapturePokemonScripts(this, a2, &data_ov003_02122ae0, (u8 *) &sp0);
+            RunCapturePokemonScripts(this, a2, &data_ov003_02122ae0, &sp0);
             break;
         case 10:
             break;
