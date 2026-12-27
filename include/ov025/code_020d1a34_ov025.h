@@ -99,4 +99,4 @@ struct Unkov025_020d25f8 : public TScriptPlayerData<0x80> {
     /* 258 */ u8 pad_258[0x10];
 };
 
-void func_ov025_020d253c(s32 a0, s32 a1);
+void func_ov025_020d253c(void *a0, s32 a1);

@@ -39,7 +39,7 @@ public:
     /* 18 */ CDraw mUnk_18[2];
 };
 
-s32 func_ov028_020d28c0(s32 a0, s32 a1);
+s32 func_ov028_020d28c0(CDemoContext *a0, s32 a1);
 
 void func_ov028_020d2d58(CDemoColorFilter *a0);
 void func_ov028_020d31b0(s32 a0);

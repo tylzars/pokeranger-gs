@@ -38,8 +38,8 @@ void CDemoContext::func_ov028_020d233c() {
 void CDemoContext::func_ov028_020d23c0() {
     mUnk_1d8->func_ov028_020d3e2c();
     mUnk_04.func_ov028_020d2e74(0x111, 0);
-    func_ov028_020db37c((struct Unk020031ac *) &mUnk_16c);
-    func_ov028_020db38c((s32) &mUnk_16c);
+    func_ov028_020db37c(&mUnk_16c);
+    func_ov028_020db38c(&mUnk_16c);
     mUnk_168.func_ov028_020d5a64();
     func_ov028_020d2854(0x10000e8);
 }
@@ -60,7 +60,7 @@ void CDemoContext::func_ov028_020d2410() {
     mUnk_1b4.func_ov028_020d57a4();
     mUnk_1e0.func_ov028_020d78b8();
     mUnk_168.func_ov028_020d5a68();
-    func_ov028_020db740((s32) &mUnk_16c);
+    func_ov028_020db740(&mUnk_16c);
     mUnk_178->func_ov028_020da7e0();
     v3 = 0;
     data_ov028_020dd700 = (CDemoContext *) v3;
@@ -212,7 +212,7 @@ s32 CDemoContext::func_ov028_020d2854(s32 a1) {
     return 0;
 }
 
-s32 func_ov028_020d28c0(s32 a0, s32 a1) {
+s32 func_ov028_020d28c0(CDemoContext *a0, s32 a1) {
     CTouchPanel *gp;
 
     gp = &gGameData.mUnk_00;

@@ -106,7 +106,7 @@ void Unkov023_020d8004::func_ov023_020d800c() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (pl0 | 1) << 8;
 }
 
-void func_ov023_020d8110(s32 a0) {
+void func_ov023_020d8110(Unkov023_020d8004 *a0) {
     func_ov023_020d811c();
 }
 
@@ -206,7 +206,7 @@ void func_ov023_020d83c8(s32 *a0) {
     *(vu16 *) HW_DB_BG_PLTT = 0;
 }
 
-void func_ov023_020d8718(s32 a0) {}
+void func_ov023_020d8718(Unkov023_020d83c0 *a0) {}
 
 s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     NNSG2dFont *v1;

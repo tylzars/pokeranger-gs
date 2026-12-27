@@ -151,7 +151,7 @@ s32 CDownloadMissionEndScene::func_v2() {
             func_ov032_020d0d84_inline()->mUnk_47 = mUnk_22;
             func_ov032_020d0d84_inline()->mUnk_48 = mUnk_23;
             for (v4 = 0; v4 < 0x1f4; v4++) {
-                func_0205da18((s32) v3, v4, mUnk_24[v4].mUnk_01);
+                func_0205da18(v3, v4, mUnk_24[v4].mUnk_01);
                 v3->func_0205daf4(v4, mUnk_24[v4].mUnk_00, 0);
             }
             for (s32 v6 = 0; v6 < 0x1f; v6++) {

@@ -68,7 +68,7 @@ void CFieldMenuSuspendScene::InitGraphics() {
     GX_SetBankForOBJ(0x10);
     GX_SetBankForBG(0x20);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
-    func_0205f6dc((s32) &mUnk_2398);
+    func_0205f6dc(&mUnk_2398);
     GX_SetVisiblePlane(0x12);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);

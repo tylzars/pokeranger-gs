@@ -126,7 +126,7 @@ void CDemoTitleState::func_v1(CDemoContext *param_1, s32 a2) {
                 a1->mUnk_1c4 = 2;
                 return;
             }
-            if (func_ov028_020d28c0((s32) a1, 9) != 1) {
+            if (func_ov028_020d28c0(a1, 9) != 1) {
                 return;
             }
             data_020b61b0.func_02022538(0, 8, 1);

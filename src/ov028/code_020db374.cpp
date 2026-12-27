@@ -6,12 +6,12 @@ Unkov028_020db374::Unkov028_020db374() {}
 
 Unkov028_020db374::~Unkov028_020db374() {}
 
-void func_ov028_020db37c(Unk020031ac *a0) {
+void func_ov028_020db37c(Unkov028_020db374 *a0) {
     a0->mUnk_04 = 0;
     a0->mUnk_00 = 0;
 }
 
-void func_ov028_020db38c(s32 a0) {
+void func_ov028_020db38c(Unkov028_020db374 *a0) {
     CBGText *v1;
     CBGText *v2;
     u16 *v3;
@@ -61,7 +61,7 @@ void func_ov028_020db38c(s32 a0) {
     delete v2;
 }
 
-void func_ov028_020db740(s32 a0) {}
+void func_ov028_020db740(Unkov028_020db374 *a0) {}
 
 void func_ov028_020db744(UnkS32x3 *a0, s32 a1) {
     s32 v1 __attribute__((aligned(4)));

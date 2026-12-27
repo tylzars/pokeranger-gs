@@ -225,7 +225,7 @@ void CMultiPlayTradeScene::func_v18() {
 
 void CMultiPlayTradeScene::func_v21() {
     GX_SetVisiblePlane(0x1f);
-    func_ov026_020e2c94((s32) &mUnk_23c8);
+    func_ov026_020e2c94(&mUnk_23c8);
 }
 
 void CMultiPlayTradeScene::func_v22() {

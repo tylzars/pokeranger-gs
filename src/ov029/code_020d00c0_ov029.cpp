@@ -166,8 +166,8 @@ void CMultiPlayToFieldScene::LoadResource() {
         if (v7->mUnk_00 <= 0) {
             v6 = 0;
         }
-        func_0205ea50((s32) v1, v6);
-        func_0205ea00((s32) v1, v5);
+        func_0205ea50(v1, v6);
+        func_0205ea00(v1, v5);
         if (v10->mUnk_04 == 2) {
             func_ov029_020d00c0_inline2(v1, data_ov029_020d0af0, v10->mUnk_00, &v2);
         } else if (v10->mUnk_04 >= 3) {

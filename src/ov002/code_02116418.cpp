@@ -137,7 +137,7 @@ void CReleaseScene::InitGraphics() {
     data_020ab4a0.func_0200ce64();
     data_020b4da4.Init(1, 1, 1);
     data_020aa7a0.func_02009db0();
-    func_0205f6dc((s32) &mUnk_23ec);
+    func_0205f6dc(&mUnk_23ec);
 }
 
 void CReleaseScene::LoadResource() {

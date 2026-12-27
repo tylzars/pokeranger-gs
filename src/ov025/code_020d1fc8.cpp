@@ -245,11 +245,11 @@ Unkov025_020d25f8::~Unkov025_020d25f8() {
     func_ov025_020d2570();
 }
 
-void func_ov025_020d253c(s32 a0, s32 a1) {
+void func_ov025_020d253c(void *a0, s32 a1) {
     CBinaryFileLoadManage *v1;
 
     v1 = *&data_020aa2d4;
-    v1->func_v0((void *) a0, a1, 0, 0);
+    v1->func_v0(a0, a1, 0, 0);
 }
 
 void Unkov025_020d25f8::func_ov025_020d2570() {

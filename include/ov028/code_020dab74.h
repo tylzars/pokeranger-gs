@@ -90,11 +90,11 @@ struct Unkov028_020db374 {
     s32 func_ov028_020db7a4();
 
     /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x4];
+    /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
 };
 
-void func_ov028_020db37c(struct Unk020031ac *a0);
-void func_ov028_020db38c(s32 a0);
-void func_ov028_020db740(s32 a0);
+void func_ov028_020db37c(struct Unkov028_020db374 *a0);
+void func_ov028_020db38c(Unkov028_020db374 *a0);
+void func_ov028_020db740(Unkov028_020db374 *a0);
 void func_ov028_020db744(struct UnkS32x3 *a0, s32 a1);

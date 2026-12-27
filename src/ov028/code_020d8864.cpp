@@ -150,7 +150,7 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
                 a1->mUnk_1c4 = 3;
                 return;
             }
-            if (func_ov028_020d28c0((s32) a1, 0x2fff) != 1) {
+            if (func_ov028_020d28c0(a1, 0x2fff) != 1) {
                 return;
             }
             data_020b617c.func_020220ac(0xed, 0);

@@ -297,7 +297,7 @@ _ZN17Unkov023_020d7dfc19func_ov023_020d7fc8Ev kind:function(arm,size=0x3c) addr:
 _ZN17Unkov023_020d8004C1Ev kind:function(arm,size=0x4) addr:0x020d8004
 _ZN17Unkov023_020d8004D1Ev kind:function(arm,size=0x4) addr:0x020d8008
 _ZN17Unkov023_020d800419func_ov023_020d800cEv kind:function(arm,size=0x104) addr:0x020d800c
-_Z19func_ov023_020d8110i kind:function(arm,size=0xc) addr:0x020d8110
+_Z19func_ov023_020d8110P17Unkov023_020d8004 kind:function(arm,size=0xc) addr:0x020d8110
 _Z19func_ov023_020d811cv kind:function(arm,size=0x4) addr:0x020d811c
 _Z19func_ov023_020d8120P17Unkov023_020d8004i kind:function(arm,size=0x4) addr:0x020d8120
 _ZN14CWaterObjTitleC1Ev kind:function(arm,size=0x168) addr:0x020d8124
@@ -309,7 +309,7 @@ _ZN14CWaterObjTitle19func_ov023_020d82f8Eiii kind:function(arm,size=0xc8) addr:0
 _ZN17Unkov023_020d83c0C1Ev kind:function(arm,size=0x4) addr:0x020d83c0
 _ZN17Unkov023_020d83c0D1Ev kind:function(arm,size=0x4) addr:0x020d83c4
 _Z19func_ov023_020d83c8Pi kind:function(arm,size=0x350) addr:0x020d83c8
-_Z19func_ov023_020d8718i kind:function(arm,size=0x4) addr:0x020d8718
+_Z19func_ov023_020d8718P17Unkov023_020d83c0 kind:function(arm,size=0x4) addr:0x020d8718
 _Z19func_ov023_020d871cPiP7CBGTextS1_iiii kind:function(arm,size=0x15c) addr:0x020d871c
 data_ov023_020d8878 kind:data(any) addr:0x020d8878 local
 data_ov023_020d8884 kind:data(any) addr:0x020d8884 local

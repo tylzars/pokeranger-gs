@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_0205f6dc(s32 a0);
+void func_0205f6dc(void *a0);

@@ -7,7 +7,7 @@
 #include "main/code_02009e6c.h"
 #include "gx_inlines.h"
 
-void func_0205f6dc(s32 a0) {
+void func_0205f6dc(void *a0) {
     UnkStruct_02009e34 b28;
     struct Unk02009e6c b0;
 

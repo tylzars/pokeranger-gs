@@ -107,7 +107,7 @@ void CFieldMenuScene::InitGraphics() {
     func_020094f8(2, 2);
     func_020094f8(3, 3);
     GX_SetVisiblePlane(0x1d);
-    func_0205f6dc((s32) this + 0x239c);
+    func_0205f6dc(&mUnk_239c);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     OS_WaitVBlankIntr();
     data_020aa7a0.func_02009db0();

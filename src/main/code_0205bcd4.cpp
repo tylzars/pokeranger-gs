@@ -819,7 +819,7 @@ s32 func_0205d9e8(s32 a0, u32 a1) {
     return func_0205c3a4_inline7()->mUnk_1445[a1].mUnk_01;
 }
 
-void func_0205da18(s32 a0, u32 a1, s32 a2) {
+void func_0205da18(Unk020bd32c *a0, u32 a1, s32 a2) {
     if (a1 >= 0x1f4) {
         return;
     }
@@ -1268,12 +1268,12 @@ struct Unk020628b4 *Unk020bd32c::func_0205e9f4() {
     return &data_020bd52c;
 }
 
-void func_0205ea00(s32 a0, s32 a1) {
+void func_0205ea00(Unk020bd32c *a0, s32 a1) {
     func_0205c3a4_inline7()->mUnk_1db8 = func_02003234(-1);
     func_0205c3a4_inline7()->mUnk_1af8 = a1 ^ func_0205c3a4_inline7()->mUnk_1db8;
 }
 
-void func_0205ea50(s32 a0, s32 a1) {
+void func_0205ea50(Unk020bd32c *a0, s32 a1) {
     func_0205c3a4_inline7()->mUnk_1dbc = func_02003234(-1);
     func_0205c3a4_inline7()->mUnk_1af4 = a1 ^ func_0205c3a4_inline7()->mUnk_1dbc;
 }

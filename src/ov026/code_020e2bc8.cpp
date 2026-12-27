@@ -100,7 +100,7 @@ CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
 
 CMultiPlaySealInfo::~CMultiPlaySealInfo() {}
 
-void func_ov026_020e2c94(s32 a0) {
+void func_ov026_020e2c94(void *a0) {
     GXS_SetVisiblePlane(0x1f);
 }
 

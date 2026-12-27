@@ -230,7 +230,7 @@ CCaptureUpperPartyScreen::~CCaptureUpperPartyScreen() {}
 void CCaptureUpperPartyScreen::func_v2() {}
 
 void CCaptureUpperPartyScreen::func_v3() {
-    func_0205f6dc((s32) &mUnk_08);
+    func_0205f6dc(&mUnk_08);
 }
 
 void CCaptureUpperPartyScreen::func_v4() {
