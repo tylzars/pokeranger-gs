@@ -79,46 +79,46 @@ void *NNS_G2dGetAnimCtrlCurrentElement(struct NNSG2dAnimController *animCtrl) {
     return animCtrl->mShownFrame->mPContent;
 }
 
-s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *a0, s32 a1) {
-    BOOL v1;
-    u16 v2;
-    NNSG2dCallBackFunctor *v3;
+s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *animCtrl, s32 frames) {
+    BOOL changedFrame;
+    u16 frameIdx;
+    NNSG2dCallBackFunctor *functor;
 
-    v1 = FALSE;
-    if (a0->mActive != 1) {
+    changedFrame = FALSE;
+    if (animCtrl->mActive != 1) {
         return FALSE;
     }
-    a0->mCurrentTime += Abs((s32) (((s64) a0->mSpeed * a1 + 0x800) >> 12));
-    while (NNS_G2dTickAnimCtrl_inline(a0)) {
-        v1 = TRUE;
-        a0->mCurrentTime -= a0->mPCurrent->mFrames << 12;
-        if (((a0->mSpeed > 0) ^ a0->mReverse) != 0) {
-            a0->mPCurrent++;
+    animCtrl->mCurrentTime += Abs((s32) (((s64) animCtrl->mSpeed * frames + 0x800) >> 12));
+    while (NNS_G2dTickAnimCtrl_inline(animCtrl)) {
+        changedFrame = TRUE;
+        animCtrl->mCurrentTime -= animCtrl->mPCurrent->mFrames << 12;
+        if (((animCtrl->mSpeed > 0) ^ animCtrl->mReverse) != 0) {
+            animCtrl->mPCurrent++;
         } else {
-            a0->mPCurrent--;
+            animCtrl->mPCurrent--;
         }
-        if (NNS_G2dTickAnimCtrl_inline2(a0)) {
-            SequenceEdgeHandle_(a0);
+        if (NNS_G2dTickAnimCtrl_inline2(animCtrl)) {
+            SequenceEdgeHandle_(animCtrl);
         }
-        if (a0->mPCurrent->mFrames != 0) {
-            a0->mShownFrame = a0->mPCurrent;
+        if (animCtrl->mPCurrent->mFrames != 0) {
+            animCtrl->mShownFrame = animCtrl->mPCurrent;
         }
-        v3 = &a0->mCallbackFunctor;
-        if (a0->mCallbackFunctor.mType != 0) {
-            v2 = ((u32) a0->mPCurrent - (u32) a0->mPAnimSequence->mPAnmFrameArray) >> 3;
-            switch (v3->mType) {
+        functor = &animCtrl->mCallbackFunctor;
+        if (animCtrl->mCallbackFunctor.mType != 0) {
+            frameIdx = ((u32) animCtrl->mPCurrent - (u32) animCtrl->mPAnimSequence->mPAnmFrameArray) >> 3;
+            switch (functor->mType) {
                 case 2:
-                    if (v2 == v3->mFrameIdx) {
-                        v3->mFunc(v3->mParam, v2);
+                    if (frameIdx == functor->mFrameIdx) {
+                        functor->mFunc(functor->mParam, frameIdx);
                     }
                     break;
                 case 3:
-                    v3->mFunc(v3->mParam, v2);
+                    functor->mFunc(functor->mParam, frameIdx);
                     break;
             }
         }
     }
-    return v1;
+    return changedFrame;
 }
 
 void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *animCtrl) {

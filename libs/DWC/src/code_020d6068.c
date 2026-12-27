@@ -5,11 +5,11 @@
 #include "code_020d6104.h"
 #include "code_020d61c4.h"
 
-s32 MeasureNextChannel(s32 a0) {
+s32 MeasureNextChannel(s32 channel) {
     u32 v1;
     s32 v2;
 
-    v1 = a0;
+    v1 = channel;
     v2 = WM_GetAllowedChannel();
     if (v2 == 0x8000) {
         WhSetError(3);

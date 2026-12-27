@@ -77,7 +77,7 @@ typedef struct UserGameInfo {
             /* 0e */ UserGameDetails mGameInfoPart;
         };
         struct {
-            /* 00 */ u16 mUnk_00_h;
+            /* 00 */ u16 mChecksum;
             /* 02 */ u16 mChunkIndex;
             /* 04 */ u32 mDataSize;
             /* 08 */ u8 mUnk_08_b[0x68];

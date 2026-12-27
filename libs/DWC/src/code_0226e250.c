@@ -6,10 +6,10 @@
 #include "code_0226e680.h"
 
 u32 SearchDifferChannel(ACWORK *work) {
-    if ((OS_GetTick() - work->mTimeOut) * 64 / 0x82ea >= 0x96 || work->mFindList[work->mSearchListNo].mUnk_03_7 == 1) {
-        work->mFindList[work->mSearchListNo].mUnk_03_7 = 1;
+    if ((OS_GetTick() - work->mTimeOut) * 64 / 0x82ea >= 0x96 || work->mFindList[work->mSearchListNo].mSkipSearch == 1) {
+        work->mFindList[work->mSearchListNo].mSkipSearch = 1;
         for (; work->mSearchListNo < work->mFindListNum; work->mSearchListNo++) {
-            if (!work->mFindList[work->mSearchListNo].mUnk_03_7) {
+            if (!work->mFindList[work->mSearchListNo].mSkipSearch) {
                 break;
             }
         }

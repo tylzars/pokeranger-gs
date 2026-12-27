@@ -46,7 +46,7 @@ static inline s32 fwide_inline(FILE *a0, s32 a1) {
 extern "C" {
 #endif
 
-s32 fwide(FILE *a0, s32 a1);
+s32 fwide(FILE *stream, s32 mode);
 
 #ifdef __cplusplus
 }
@@ -199,7 +199,7 @@ extern "C" {
 
 extern const u8 data_020a196c[];
 
-s32 func_02091ef8(u8 *a0, u8 *a1);
+s32 CompareStringsIgnoreCase(u8 *a0, u8 *a1);
 
 #ifdef __cplusplus
 }

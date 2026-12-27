@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-struct AidSyncWork *QueueFixedCommand(s32 a0, u8 *a1);
+struct AidSyncWork *QueueFixedCommand(s32 command, u8 *data);
 
 #ifdef __cplusplus
 }

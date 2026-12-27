@@ -364,13 +364,13 @@ void OS_DestroyThread(OSThread *thread) {
 OSIntrMode OS_DisableInterrupts(void);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);
 
-void func_020775fc();
+void KillThreadWithPriority();
 
-void func_020775d8(OSThread *a0, s32 a1) {
-    func_020775fc(a0, a1, ((s32(*)()) OS_GetThreadPriority)(a0));
+void KillThread(OSThread *a0, s32 a1) {
+    KillThreadWithPriority(a0, a1, ((s32(*)()) OS_GetThreadPriority)(a0));
 }
 
-void func_020775fc(OSThread *a0, void *a1, u32 a2) {
+void KillThreadWithPriority(OSThread *a0, void *a1, u32 a2) {
     OSIntrMode v1 = OS_DisableInterrupts();
     u32 v2;
 

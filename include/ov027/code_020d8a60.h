@@ -29,7 +29,7 @@ struct Unkov027_020d8b60Z {
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u16 mUnk_0e;
-    /* 10 */ u8 mUnk_10;
+    /* 10 */ u8 mBestChannel;
 };
 
 struct FoundParent {

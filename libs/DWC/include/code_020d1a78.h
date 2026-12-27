@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void UpdateLinkState(u32 a0);
+void UpdateLinkState(u32 connectedBitmap);
 
 #ifdef __cplusplus
 }

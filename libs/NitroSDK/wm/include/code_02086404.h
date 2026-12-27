@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 WM_StartDCF(WirelessMessageCallback a0, void *a1, u32 a2);
+s32 WM_StartDCF(WirelessMessageCallback callback, void *recvBuf, u32 recvBufSize);
 
 #ifdef __cplusplus
 }

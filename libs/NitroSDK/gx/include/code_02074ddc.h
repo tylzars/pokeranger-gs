@@ -7,11 +7,11 @@
 extern "C" {
 #endif
 
-void AddCommandListPolygonAttr(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void AddCommandListTexImage(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, u32 a8);
-void AddCommandListTexPalette(struct CommandListWriter *a0, u32 a1, s32 a2);
-void AddCommandListBegin(struct CommandListWriter *a0, s32 a1);
-void AddCommandListEnd(struct CommandListWriter *a0);
+void AddCommandListPolygonAttr(struct CommandListWriter *info, s32 lightMask, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha, s32 flags);
+void AddCommandListTexImage(struct CommandListWriter *info, s32 texFormat, s32 texGen, s32 sizeS, s32 sizeT, s32 repeatMode, s32 flipMode, s32 color0Mode, u32 address);
+void AddCommandListTexPalette(struct CommandListWriter *info, u32 address, s32 texFormat);
+void AddCommandListBegin(struct CommandListWriter *info, s32 primitive);
+void AddCommandListEnd(struct CommandListWriter *info);
 
 #ifdef __cplusplus
 }

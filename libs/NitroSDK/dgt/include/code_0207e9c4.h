@@ -16,7 +16,7 @@ typedef struct HmacHashFuncs {
 extern "C" {
 #endif
 
-void ComputeHmac(void *a0, const void *a1, s32 a2, const u8 *a3, s32 a4, HmacHashFuncs *a5);
+void ComputeHmac(void *digest, const void *binPtr, s32 binLen, const u8 *keyPtr, s32 keyLen, HmacHashFuncs *hashFuncs);
 
 #ifdef __cplusplus
 }

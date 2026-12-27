@@ -56,7 +56,7 @@ void ResetDisconnectedPlayerSlots(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct PlayerTable *data_ov027_020eac90;
+extern struct PlayerTable *gPlayerTable;
 #ifdef __cplusplus
 }
 #endif

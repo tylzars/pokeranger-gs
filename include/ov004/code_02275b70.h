@@ -13,12 +13,12 @@ extern "C" {
 #endif
 
 s32 GetApType(void);
-s32 func_ov004_0226c524(u8 *a0);
-s32 func_ov004_0226c5b8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-s32 func_ov004_0226f7c0(UsbApResult *a0, s32 a1);
-s32 func_ov004_0226f830(void);
-s32 DWC_Free(s32 a0, void *a1, s32 a2);
-s32 func_ov004_022a5314(void);
+s32 CopyApPostalCode(u8 *a0);
+s32 SetSpecifiedApWithPostalCode(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+s32 InitUsbApSearch(UsbApResult *a0, s32 a1);
+s32 UpdateUsbApSearch(void);
+s32 DWC_Free(s32 name, void *ptr, s32 size);
+s32 GetSslLowThreadPriority(void);
 
 void func_ov004_02275bc0(void);
 void func_ov004_02275c74(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);

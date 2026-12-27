@@ -8,7 +8,7 @@ struct GameInfoEntry;
 extern "C" {
 #endif
 
-void MB_AddGameInfo(struct GameInfoEntry *a0);
+void MB_AddGameInfo(struct GameInfoEntry *newEntry);
 void MB_InitSendGameInfoStatus(void);
 void MBi_ClearSendStatus(void);
 void MBi_InitSendFixedBeacon(void);

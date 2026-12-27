@@ -32,7 +32,7 @@ void ReceiveSyncedValue(s32 aid, s32 size, u8 *data);
 void RequestSync(s32 syncValue);
 void SendPendingSync(void);
 s32 IsSyncValueReached(s32 syncValue);
-void func_ov027_020d56cc(s32 a0, s32 a1, u8 *a2);
+void ReceiveSyncBytePair(s32 a0, s32 a1, u8 *a2);
 
 #ifdef __cplusplus
 }
@@ -41,7 +41,7 @@ void func_ov027_020d56cc(s32 a0, s32 a1, u8 *a2);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct AidSyncWork *data_ov027_020eacb0;
+extern struct AidSyncWork *gSyncWork;
 #ifdef __cplusplus
 }
 #endif

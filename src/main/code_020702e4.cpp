@@ -75,7 +75,7 @@ void ExecLoadCommand(LoadCommand *v1) {
     u32 v14;
 
     v2 = v1->mPlayer;
-    if (v2->mUnk_110_5) {
+    if (v2->mEndFlag) {
         if (v2->mFinishCounter > 0) {
             (*(u32 *) &v2->mFinishCounter)--;
         }
@@ -83,7 +83,7 @@ void ExecLoadCommand(LoadCommand *v1) {
     v5 = v1->mLength;
     v4 = 0;
     while (v5 != 0) {
-        if (v2->mUnk_110_5) {
+        if (v2->mEndFlag) {
             for (i = 0; i < v1->mChannelCount; i++) {
                 MI_CpuFill8(v1->mBuffers[i] + v4, 0, v5);
             }
@@ -102,9 +102,9 @@ void ExecLoadCommand(LoadCommand *v1) {
         if (v2->mSampleFormat != 0) {
             v9 = v5 >> 1;
         }
-        if (v2->mUnk_110_4) {
+        if (v2->mSkipPending) {
             if (v7 == 0) {
-                v2->mUnk_110_4 = 0;
+                v2->mSkipPending = 0;
             } else {
                 v9 = v7;
                 v7 = 0;
@@ -117,7 +117,7 @@ void ExecLoadCommand(LoadCommand *v1) {
                 if (v2->mLoopFlag != 0) {
                     v3 = 1;
                 } else {
-                    v2->mUnk_110_5 = 1;
+                    v2->mEndFlag = 1;
                 }
             }
         }
@@ -162,7 +162,7 @@ void ExecLoadCommand(LoadCommand *v1) {
                     v10 = 0;
                     v9 = 0;
                     v3 = 0;
-                    v2->mUnk_110_5 = 1;
+                    v2->mEndFlag = 1;
                     if (v2->mSampleFormat == 2) {
                         OS_UnlockMutex(&sDecodeMutex);
                     }
@@ -194,14 +194,14 @@ void ExecLoadCommand(LoadCommand *v1) {
                     }
                     OS_UnlockMutex(&sDecodeMutex);
                 }
-            } else if (v2->mUnk_110_6) {
+            } else if (v2->mMonoFlag) {
                 MI_CpuFill8(v16, 0, v10);
             } else {
                 MI_CpuCopy8(v1->mBuffers[0] + v4, v16, v10);
             }
         }
-        if (v2->mUnk_110_4) {
-            v2->mUnk_110_4 = 0;
+        if (v2->mSkipPending) {
+            v2->mSkipPending = 0;
         } else {
             if (v3 != 0) {
                 v2->mPlayPosition = v2->mLoopStart;
@@ -210,7 +210,7 @@ void ExecLoadCommand(LoadCommand *v1) {
             }
             v4 = v4 + v10;
             v5 = v5 - v10;
-            if (v2->mUnk_110_5) {
+            if (v2->mEndFlag) {
                 if (v2->mNextStrmCallback != 0) {
                     SwitchToNextStrm(v2);
                 }

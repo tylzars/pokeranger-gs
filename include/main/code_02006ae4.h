@@ -31,7 +31,7 @@ struct Unk0200726cZ {
     /* 0 */ s32 mUnk_00[3][4];
 };
 
-extern "C" s32 NNS_G2dArrangeOBJ1D(struct OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+extern "C" s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 areaHeight, s32 originX, s32 originY, s32 color, s32 charName, s32 vramMode);
 
 void func_02006c4c(OamEntry *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void **func_02006cf8(void **a0);

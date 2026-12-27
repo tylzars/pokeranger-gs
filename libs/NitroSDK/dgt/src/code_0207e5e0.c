@@ -152,7 +152,7 @@ const HmacHashFuncs data_020a18f4[3] = {{0x14, 0x40, NULL, NULL, NULL, NULL, NUL
                                         {0x14, 0x40, NULL, NULL, NULL, NULL, NULL},
                                         {0x14, 0x40, NULL, NULL, NULL, NULL, NULL}};
 
-void DGT_Hash2CalcHmac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void DGT_Hash2CalcHmac(s32 digest, s32 binPtr, s32 binLen, s32 keyPtr, s32 keyLen) {
     HmacHashFuncs *v1;
     u8 sp38[104];
     u8 sp24[20];
@@ -165,47 +165,47 @@ void DGT_Hash2CalcHmac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     sp8.mReset = (void (*)(void *)) DGT_Hash2Reset;
     sp8.mSetSource = (void (*)(void *, const void *, s32)) DGT_Hash2SetSource;
     sp8.mGetDigest = (void (*)(void *, void *)) DGT_Hash2GetDigest;
-    ComputeHmac((void *) a0, (const void *) a1, a2, (const u8 *) a3, a4, v1);
+    ComputeHmac((void *) digest, (const void *) binPtr, binLen, (const u8 *) keyPtr, keyLen, v1);
 }
 
-void ComputeHmac(void *a0, const void *a1, s32 a2, const u8 *a3, s32 a4, HmacHashFuncs *a5) {
-    s32 v1;
-    const u8 *v2;
-    s32 v3;
-    u8 b128[64];
-    u8 b64[64];
-    u8 b0[64];
+void ComputeHmac(void *digest, const void *binPtr, s32 binLen, const u8 *keyPtr, s32 keyLen, HmacHashFuncs *hashFuncs) {
+    s32 keyLength;
+    const u8 *key;
+    s32 keyIndex;
+    u8 hashedKey[64];
+    u8 innerKeyBlock[64];
+    u8 outerKeyBlock[64];
 
-    v1 = a4;
-    v2 = a3;
-    if (a0 == 0 || a1 == 0 || a2 == 0 || v2 == 0 || v1 == 0 || a5 == 0) {
+    keyLength = keyLen;
+    key = keyPtr;
+    if (digest == 0 || binPtr == 0 || binLen == 0 || key == 0 || keyLength == 0 || hashFuncs == 0) {
         return;
     }
-    if (v1 > a5->mBlockLength) {
-        a5->mReset(a5->mContext);
-        a5->mSetSource(a5->mContext, v2, v1);
-        a5->mGetDigest(a5->mContext, b128);
-        v1 = a5->mDigestLength;
-        v2 = b128;
+    if (keyLength > hashFuncs->mBlockLength) {
+        hashFuncs->mReset(hashFuncs->mContext);
+        hashFuncs->mSetSource(hashFuncs->mContext, key, keyLength);
+        hashFuncs->mGetDigest(hashFuncs->mContext, hashedKey);
+        keyLength = hashFuncs->mDigestLength;
+        key = hashedKey;
     }
-    for (v3 = 0; v3 < v1; v3++) {
-        b64[v3] = v2[v3] ^ 0x36;
+    for (keyIndex = 0; keyIndex < keyLength; keyIndex++) {
+        innerKeyBlock[keyIndex] = key[keyIndex] ^ 0x36;
     }
-    for (; v3 < a5->mBlockLength; v3++) {
-        b64[v3] = 0x36;
+    for (; keyIndex < hashFuncs->mBlockLength; keyIndex++) {
+        innerKeyBlock[keyIndex] = 0x36;
     }
-    a5->mReset(a5->mContext);
-    a5->mSetSource(a5->mContext, b64, a5->mBlockLength);
-    a5->mSetSource(a5->mContext, a1, a2);
-    a5->mGetDigest(a5->mContext, a5->mDigestBuffer);
-    for (v3 = 0; v3 < v1; v3++) {
-        b0[v3] = v2[v3] ^ 0x5c;
+    hashFuncs->mReset(hashFuncs->mContext);
+    hashFuncs->mSetSource(hashFuncs->mContext, innerKeyBlock, hashFuncs->mBlockLength);
+    hashFuncs->mSetSource(hashFuncs->mContext, binPtr, binLen);
+    hashFuncs->mGetDigest(hashFuncs->mContext, hashFuncs->mDigestBuffer);
+    for (keyIndex = 0; keyIndex < keyLength; keyIndex++) {
+        outerKeyBlock[keyIndex] = key[keyIndex] ^ 0x5c;
     }
-    for (; v3 < a5->mBlockLength; v3++) {
-        b0[v3] = 0x5c;
+    for (; keyIndex < hashFuncs->mBlockLength; keyIndex++) {
+        outerKeyBlock[keyIndex] = 0x5c;
     }
-    a5->mReset(a5->mContext);
-    a5->mSetSource(a5->mContext, b0, a5->mBlockLength);
-    a5->mSetSource(a5->mContext, a5->mDigestBuffer, a5->mDigestLength);
-    a5->mGetDigest(a5->mContext, a0);
+    hashFuncs->mReset(hashFuncs->mContext);
+    hashFuncs->mSetSource(hashFuncs->mContext, outerKeyBlock, hashFuncs->mBlockLength);
+    hashFuncs->mSetSource(hashFuncs->mContext, hashFuncs->mDigestBuffer, hashFuncs->mDigestLength);
+    hashFuncs->mGetDigest(hashFuncs->mContext, digest);
 }

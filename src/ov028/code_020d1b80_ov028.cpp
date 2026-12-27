@@ -56,7 +56,7 @@ void CDemoScene::InitGraphics() {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    if (func_0207331c(&reg_GX_MASTER_BRIGHT) > 0) {
+    if (GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT) > 0) {
         data_020b61b0.func_020225d8(0);
         data_020b61b0.func_020225d8(1);
         return;

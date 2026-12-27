@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-u8 MarkSkipSearchEntries(ACWORK *a0);
-u8 GetFirstSearchIndex(ACWORK *a0);
+u8 MarkSkipSearchEntries(ACWORK *work);
+u8 GetFirstSearchIndex(ACWORK *work);
 
 #ifdef __cplusplus
 }

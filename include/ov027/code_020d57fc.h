@@ -34,12 +34,12 @@ struct Unkov027_020d5cc4 {
 
 struct Unkov027_020d5d18 {
     /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
+    /* 2 */ u16 mResultCode;
 };
 
 struct Unkov027_020d6464 {
     /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
+    /* 2 */ u16 mResultCode;
 };
 
 s32 WhStartParent(void);
@@ -52,6 +52,6 @@ s32 WhEndChild(void);
 void WhEndChildCallback(struct Unkov027_020d5cc4 *message);
 s32 WhStartShutDown(void);
 void WhShutDownCallback(struct Unkov027_020d5d18 *message);
-s32 MeasureNextChannel(s32 a0);
+s32 MeasureNextChannel(s32 channel);
 s32 WhStartInitialize(void);
 void WhStartInitializeCallback(struct Unkov027_020d6464 *message);

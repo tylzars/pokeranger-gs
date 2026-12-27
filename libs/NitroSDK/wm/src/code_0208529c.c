@@ -6,36 +6,36 @@
 #include "multiboot_parent_state_machine_2.h"
 #include "code_02085380.h"
 
-WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1) {
-    s32 v2;
-    WMArm9Buf *v1;
-    WMMpRecvData *v4;
-    WMMpRecvData *b0[15];
+WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
+    s32 recordIndex;
+    WMArm9Buf *work;
+    WMMpRecvData *record;
+    WMMpRecvData *records[15];
 
-    v1 = GetSystemWork();
+    work = GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }
-    if (a1 < 1 || a1 > 0xf) {
+    if (aid < 1 || aid > 0xf) {
         return 0;
     }
-    DC_InvalidateRange(&v1->st->mConnectedChildren, 2);
-    if ((v1->st->mConnectedChildren & (1 << a1)) == 0) {
+    DC_InvalidateRange(&work->st->mConnectedChildren, 2);
+    if ((work->st->mConnectedChildren & (1 << aid)) == 0) {
         return 0;
     }
-    if (a0->mCount == 0) {
+    if (header->mCount == 0) {
         return 0;
     }
-    b0[0] = &a0->mData;
-    v2 = 0;
+    records[0] = &header->mData;
+    recordIndex = 0;
     do {
-        v4 = b0[v2];
-        if (a1 == v4->mAid) {
-            return v4;
+        record = records[recordIndex];
+        if (aid == record->mAid) {
+            return record;
         }
-        v2++;
-        b0[v2] = (WMMpRecvData *) ((u32) b0[v2 - 1] + a0->mLength);
-    } while (v2 < a0->mCount);
+        recordIndex++;
+        records[recordIndex] = (WMMpRecvData *) ((u32) records[recordIndex - 1] + header->mLength);
+    } while (recordIndex < header->mCount);
     return 0;
 }
 

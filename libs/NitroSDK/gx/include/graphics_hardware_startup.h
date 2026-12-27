@@ -208,7 +208,7 @@ u32 GX_DisableBankForSubBG(void);
 u32 GX_DisableBankForSubOBJ(void);
 u32 GX_DisableBankForSubBGExtPltt(void);
 u32 GX_DisableBankForSubOBJExtPltt(void);
-s32 func_02074474(void);
+s32 GetBgVramBanks(void);
 
 #ifdef __cplusplus
 }

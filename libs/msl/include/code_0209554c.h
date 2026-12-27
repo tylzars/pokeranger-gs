@@ -10,7 +10,7 @@ extern char __exception_table_end__[];
 extern "C" {
 #endif
 
-s32 __FindExceptionTable(struct UnwindInfo *a0, s32 a1);
+s32 __FindExceptionTable(struct UnwindInfo *info, s32 address);
 
 #ifdef __cplusplus
 }

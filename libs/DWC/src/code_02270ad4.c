@@ -94,7 +94,7 @@ s32 FillAuthPostData(struct AuthPostData *a0, DWCWiFiInfo *a1) {
         return 0;
     }
     MI_CpuCopy8(v12, a0->mSsid, 0x20);
-    func_ov004_0226c524((a0->mApinfo + 3));
+    CopyApPostalCode((a0->mApinfo + 3));
     OS_RestoreInterrupts(v7);
     return 1;
 }
@@ -104,55 +104,55 @@ s32 strlen();
 s32 wcslen();
 s32 DWC_Http_Add_HeaderItem();
 
-s32 AddAuthPostItems(struct Http *a0, struct AuthPostData *a1, s32 a2) {
+s32 AddAuthPostItems(struct Http *http, struct AuthPostData *postData, s32 addsSsid) {
     u8 sp4[36];
 
     OS_SNPrintf(sp4, 0x21, (u8 *) "%03d%03d", 3, 1);
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "sdkver", sp4, strlen(sp4)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "sdkver", sp4, strlen(sp4)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "userid", a1->mUserid, strlen(a1->mUserid)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "userid", postData->mUserid, strlen(postData->mUserid)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "passwd", a1->mPasswd, strlen(a1->mPasswd)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "passwd", postData->mPasswd, strlen(postData->mPasswd)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "bssid", a1->mBssid, strlen(a1->mBssid)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "bssid", postData->mBssid, strlen(postData->mBssid)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "apinfo", a1->mApinfo, strlen(a1->mApinfo)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "apinfo", postData->mApinfo, strlen(postData->mApinfo)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "gamecd", a1->mGamecd, strlen(a1->mGamecd)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "gamecd", postData->mGamecd, strlen(postData->mGamecd)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "makercd", a1->mMakercd, strlen(a1->mMakercd)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "makercd", postData->mMakercd, strlen(postData->mMakercd)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "unitcd", a1->mUnitcd, strlen(a1->mUnitcd)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "unitcd", postData->mUnitcd, strlen(postData->mUnitcd)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "macadr", a1->mMacadr, strlen(a1->mMacadr)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "macadr", postData->mMacadr, strlen(postData->mMacadr)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "lang", a1->mLang, strlen(a1->mLang)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "lang", postData->mLang, strlen(postData->mLang)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "birth", a1->mBirth, strlen(a1->mBirth)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "birth", postData->mBirth, strlen(postData->mBirth)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "devtime", a1->mDevtime, strlen(a1->mDevtime)) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "devtime", postData->mDevtime, strlen(postData->mDevtime)) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(a0, (u8 *) "devname", a1->mDevname, wcslen(a1->mDevname) << 1) != 0) {
+    if (DWC_Http_Add_PostBase64Item(http, (u8 *) "devname", postData->mDevname, wcslen(postData->mDevname) << 1) != 0) {
         return 0;
     }
-    if (a2 == 1 && DWC_Http_Add_PostBase64Item(a0, (u8 *) "ssid", a1->mSsid, strlen(a1->mSsid)) != 0) {
+    if (addsSsid == 1 && DWC_Http_Add_PostBase64Item(http, (u8 *) "ssid", postData->mSsid, strlen(postData->mSsid)) != 0) {
         return 0;
     }
     OS_SNPrintf(sp4, 0x21, (u8 *) "Nitro WiFi SDK/%d.%d", 3, 1);
-    if (DWC_Http_Add_HeaderItem(a0, (u8 *) "User-Agent", sp4) != 0) {
+    if (DWC_Http_Add_HeaderItem(http, (u8 *) "User-Agent", sp4) != 0) {
         return 0;
     }
-    return DWC_Http_Add_HeaderItem(a0, (u8 *) "HTTP_X_GAMECD", a1->mGamecd) == 0;
+    return DWC_Http_Add_HeaderItem(http, (u8 *) "HTTP_X_GAMECD", postData->mGamecd) == 0;
 }

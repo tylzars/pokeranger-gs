@@ -320,15 +320,15 @@ void WcmWmcbDisconnect(struct WirelessMessage *callback) {
     }
 }
 
-void WcmWmcbStartDCF(struct WirelessMessage *a0) {
-    s32 v1;
-    s32 v2;
+void WcmWmcbStartDCF(struct WirelessMessage *callback) {
+    s32 resultCode;
+    s32 state;
 
-    v1 = a0->mResultCode;
-    switch (v1) {
+    resultCode = callback->mResultCode;
+    switch (resultCode) {
         case 0:
-            v2 = a0->mState;
-            switch (v2) {
+            state = callback->mState;
+            switch (state) {
                 case 0xe:
                     if (gWcmWork->mPhase == 0xc) {
                         WcmSetPhase(8);
@@ -339,16 +339,16 @@ void WcmWmcbStartDCF(struct WirelessMessage *a0) {
                     WcmNotify(0, &gWcmWork->mBssDesc, 0, 0x872);
                     return;
                 case 0xf: {
-                    WMDcfRecvBuf *v3 = a0->mRecvBuf;
+                    WMDcfRecvBuf *v3 = callback->mRecvBuf;
 
                     WCMi_ShelterRssi((v3->mRssiWord >> 8) & 0xff);
-                    DC_InvalidateRange(a0->mRecvBuf, 0x620);
-                    WCMi_CpsifRecvCallback(a0->mRecvBuf);
+                    DC_InvalidateRange(callback->mRecvBuf, 0x620);
+                    WCMi_CpsifRecvCallback(callback->mRecvBuf);
                     return;
                 }
                 default:
                     WcmSetPhase(0xb);
-                    WcmNotify(7, &gWcmWork->mBssDesc, a0->mState, 0x881);
+                    WcmNotify(7, &gWcmWork->mBssDesc, callback->mState, 0x881);
                     return;
             }
             break;

@@ -79,7 +79,7 @@ UnwindEntry *FindRecordCoveringAddress(UnwindEntry *a, s32 b, u32 c) {
     return 0;
 }
 
-void FindExceptionRecordForAddress(u32 a0, UnwindInfo *a1) {
+void FindExceptionRecordForAddress(u32 address, UnwindInfo *info) {
     UnwindEntry *p;
     u8 *q;
     u32 c;
@@ -90,13 +90,13 @@ void FindExceptionRecordForAddress(u32 a0, UnwindInfo *a1) {
     s32 e2;
     UnwindInfo *v1;
 
-    v1 = a1;
+    v1 = info;
     v1->mFrameHeader = 0;
     v1->mAction = 0;
-    if (__FindExceptionTable(v1, a0) == 0) {
+    if (__FindExceptionTable(v1, address) == 0) {
         return;
     }
-    p = FindRecordCoveringAddress(v1->mTableStart, v1->mTableEnd - v1->mTableStart, a0);
+    p = FindRecordCoveringAddress(v1->mTableStart, v1->mTableEnd - v1->mTableStart, address);
     if (p == 0) {
         return;
     }
@@ -106,7 +106,7 @@ void FindExceptionRecordForAddress(u32 a0, UnwindInfo *a1) {
         v1->mFrameHeader = (u8 *) p->mData;
     }
     v1->mFunction = p->mFunction;
-    c = a0 - p->mFunction;
+    c = address - p->mFunction;
     q = SkipExceptionRecordHeader(v1->mFrameHeader);
     d = 0;
     for (;;) {

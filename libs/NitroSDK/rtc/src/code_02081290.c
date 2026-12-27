@@ -3,13 +3,13 @@
 
 s32 data_020c8608;
 
-void func_02081290(void) {
+void InitPatternRecognition(void) {
     if (data_020c8608 != 1) {
         data_020c8608 = 1;
     }
 }
 
-void func_020812ac(struct StrokePointList *a0, struct PrototypeList *a1, struct PrototypeEntry *a2) {
+void GetPrototypeStrokePoints(struct StrokePointList *a0, struct PrototypeList *a1, struct PrototypeEntry *a2) {
     if (a2) {
         a0->mPoints = &a1->mPoints[a2->mPointIndex];
         a0->mCount = a2->mPointCount;
@@ -21,7 +21,7 @@ void func_020812ac(struct StrokePointList *a0, struct PrototypeList *a1, struct 
     }
 }
 
-BOOL func_020812e8(struct StrokePointList *a0, struct StrokePointList *a1) {
+BOOL CopyStrokePointList(struct StrokePointList *a0, struct StrokePointList *a1) {
     s32 n;
     s32 i;
     struct StrokePoint *d;
@@ -42,29 +42,29 @@ BOOL func_020812e8(struct StrokePointList *a0, struct StrokePointList *a1) {
     return TRUE;
 }
 
-s32 func_02081344(struct PrototypeList *a0, s32 a1, s32 a2, s32 a3) {
+s32 GetPrototypeSetBufferSize(struct PrototypeList *a0, s32 a1, s32 a2, s32 a3) {
     s32 b32;
     s32 b28;
     s32 b24;
     u8 b20[4];
     u8 b16[4];
 
-    func_02081508(&b32, &b28, &b24, b20, b16, a0, a1, a2);
-    return func_020815d0(b32, b28, b24);
+    CountPrototypeListSizes(&b32, &b28, &b24, b20, b16, a0, a1, a2);
+    return CalcPrototypeSetBufferSize(b32, b28, b24);
 }
 
-s32 func_02081604();
-s32 func_02081684();
+s32 SetPrototypeSetArrays();
+s32 SetupPrototypePatterns();
 
-s32 func_02081384(struct PrototypePatternSet *a0, void *a1, struct PrototypeList *a2, s32 a3, s32 a4) {
+s32 InitPrototypePatternSet(struct PrototypePatternSet *a0, void *a1, struct PrototypeList *a2, s32 a3, s32 a4) {
     s32 *v1;
     s32 v2;
     struct PrototypePatternSetArrays sp10;
 
     v1 = &a0->mMaxStrokeCount;
-    ((s32(*)()) func_02081508)(&a0->mPointCount, &a0->mStrokeCount, &a0->mPatternCount, &a0->mMaxPointCount, v1, a2, a3,
+    ((s32(*)()) CountPrototypeListSizes)(&a0->mPointCount, &a0->mStrokeCount, &a0->mPatternCount, &a0->mMaxPointCount, v1, a2, a3,
                                a4);
-    v2 = func_02081604(&sp10, a1, a0->mPointCount, a0->mStrokeCount, a0->mPatternCount);
+    v2 = SetPrototypeSetArrays(&sp10, a1, a0->mPointCount, a0->mStrokeCount, a0->mPatternCount);
     a0->mPatterns = sp10.mPatterns;
     a0->mLineSegmentLengths = sp10.mLineSegmentLengths;
     a0->mLineSegmentRatios = sp10.mLineSegmentRatios;
@@ -78,19 +78,19 @@ s32 func_02081384(struct PrototypePatternSet *a0, void *a1, struct PrototypeList
     a0->mPrototypeList = a2;
     a0->mBuffer = a1;
     a0->mBufferSize = v2;
-    return func_02081684(a0, a3, a4);
+    return SetupPrototypePatterns(a0, a3, a4);
 }
 
-s32 func_02081454(s32 a0, s32 a1) {
-    return func_0208179c(a0, a1);
+s32 GetInputPatternBufferSize(s32 a0, s32 a1) {
+    return CalcInputPatternBufferSize(a0, a1);
 }
 
-s32 func_02081460(struct InputPattern *a0, void *a1, struct StrokePointList *a2, s32 a3, s32 a4,
+s32 InitInputPattern(struct InputPattern *a0, void *a1, struct StrokePointList *a2, s32 a3, s32 a4,
                   struct InputPatternParam *a5) {
     s32 v1;
     struct InputPatternArrays b4;
 
-    v1 = func_020817cc(&b4, a1, a3, a4);
+    v1 = SetInputPatternArrays(&b4, a1, a3, a4);
     a0->mData.mPoints = b4.mPoints;
     a0->mData.mStrokes = b4.mStrokes;
     a0->mData.mStrokeSizes = b4.mStrokeSizes;
@@ -102,15 +102,15 @@ s32 func_02081460(struct InputPattern *a0, void *a1, struct StrokePointList *a2,
     a0->mData.mStrokeBoxes = b4.mStrokeBoxes;
     a0->mBuffer = a1;
     a0->mBufferSize = v1;
-    return func_02081844(a0, a2, a3, a4, a5);
+    return BuildInputPattern(a0, a2, a3, a4, a5);
 }
 
-void func_020814fc(struct StrokePointList *a0, struct InputPattern *a1) {
-    func_02082174(a0, a1);
+void GetInputPatternStrokes(struct StrokePointList *a0, struct InputPattern *a1) {
+    SetStrokeListFromPattern(a0, a1);
 }
 
 // non-matching: size
-void func_02081508(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct PrototypeList *a5, s32 a6, s32 a7) {
+void CountPrototypeListSizes(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct PrototypeList *a5, s32 a6, s32 a7) {
     s32 i;
     s32 sum1;
     s32 sum2;
@@ -146,7 +146,7 @@ void func_02081508(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct Prototype
 }
 
 #pragma opt_propagation off
-s32 func_020815d0(s32 a0, s32 a1, s32 a2) {
+s32 CalcPrototypeSetBufferSize(s32 a0, s32 a1, s32 a2) {
     s32 v0;
     s32 v1;
     s32 v2;
@@ -172,7 +172,7 @@ static inline void *reserveAddress(u32 *size, u32 length, void *base) {
     return (u8 *) base + *size;
 }
 
-s32 func_02081604(struct PrototypePatternSetArrays *a0, void *a1, s32 a2, s32 a3, s32 a4) {
+s32 SetPrototypeSetArrays(struct PrototypePatternSetArrays *a0, void *a1, s32 a2, s32 a3, s32 a4) {
     u32 size = 0;
     void *address0;
     void *address1;
@@ -203,7 +203,7 @@ s32 func_02081604(struct PrototypePatternSetArrays *a0, void *a1, s32 a2, s32 a3
     return size + a3 * 2;
 }
 
-s32 func_02081684(struct PrototypePatternSet *a0, u32 a1, s32 a2) {
+s32 SetupPrototypePatterns(struct PrototypePatternSet *a0, u32 a1, s32 a2) {
     s32 i;
     s32 k;
     s32 j;
@@ -230,7 +230,7 @@ s32 func_02081684(struct PrototypePatternSet *a0, u32 a1, s32 a2) {
             d->mData.mLineSegmentLengths = a0->mLineSegmentLengths + k;
             d->mData.mLineSegmentRatios = a0->mLineSegmentRatios + k;
             d->mData.mLineSegmentAngles = a0->mLineSegmentAngles + k;
-            func_02081d64(&d->mData);
+            CalcPatternGeometry(&d->mData);
             k += p->mPointCount;
             j += p->mStrokeCount;
             d++;
@@ -239,7 +239,7 @@ s32 func_02081684(struct PrototypePatternSet *a0, u32 a1, s32 a2) {
     return 1;
 }
 
-s32 func_0208179c(s32 a0, s32 a1) {
+s32 CalcInputPatternBufferSize(s32 a0, s32 a1) {
     s32 n = 0;
     s32 v;
 
@@ -256,7 +256,7 @@ s32 func_0208179c(s32 a0, s32 a1) {
     return n;
 }
 
-s32 func_020817cc(struct InputPatternArrays *a0, void *a1, s32 a2, s32 a3) {
+s32 SetInputPatternArrays(struct InputPatternArrays *a0, void *a1, s32 a2, s32 a3) {
     u32 size = 0;
     void *address1;
     void *address2;

@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-s32 NNS_SndHeapClear(NNSSndHeap *a0);
+s32 NNS_SndHeapClear(NNSSndHeap *heap);
 
 #ifdef __cplusplus
 }

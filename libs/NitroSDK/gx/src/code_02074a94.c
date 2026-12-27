@@ -28,7 +28,7 @@ void WriteCommandListTwoParams(struct CommandListWriter *info, s32 command, s32 
     info->mNextWord[1] = secondParam;
 }
 
-void func_02074af8(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void WriteCommandListThreeParams(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     a0->mNeedsZeroParam = 0;
     *a0->mCurrent = a1;
     a0->mNextWord[0] = a2;
@@ -38,7 +38,7 @@ void func_02074af8(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4)
 
 s32 MI_Copy48B();
 
-void func_02074b2c(struct CommandListWriter *a0, s32 a1) {
+void WriteCommandListMultMtx43(struct CommandListWriter *a0, s32 a1) {
     a0->mNeedsZeroParam = 0;
     *a0->mCurrent = 0x19;
     MI_Copy48B(a1, a0->mNextWord);
@@ -60,92 +60,92 @@ void AdvanceCommandList(struct CommandListWriter *info, s32 paramCount) {
     info->mCurrent = (u8 *) info->mNextWord++;
 }
 
-void func_02074bb4(struct CommandListWriter *a0) {
+void AddCommandListNop(struct CommandListWriter *a0) {
     WriteCommandListCommand(a0, 0);
     AdvanceCommandList(a0, 0);
 }
 
-void func_02074bd4(struct CommandListWriter *a0, s32 a1) {
+void AddCommandListMtxMode(struct CommandListWriter *a0, s32 a1) {
     WriteCommandListParam(a0, 0x10, a1);
     AdvanceCommandList(a0, 1);
 }
 
-void func_02074bf8(struct CommandListWriter *a0, s32 a1) {
+void AddCommandListMtxPop(struct CommandListWriter *a0, s32 a1) {
     WriteCommandListParam(a0, 0x12, a1);
     AdvanceCommandList(a0, 1);
 }
 
-void func_02074c1c(struct CommandListWriter *a0) {
+void AddCommandListMtxIdentity(struct CommandListWriter *a0) {
     WriteCommandListCommand(a0, 0x15);
     AdvanceCommandList(a0, 0);
 }
 
-void func_02074c3c(struct CommandListWriter *a0, const void *a1) {
-    func_02074b2c(a0, a1);
+void AddCommandListMultMtx43(struct CommandListWriter *a0, const void *a1) {
+    WriteCommandListMultMtx43(a0, a1);
     AdvanceCommandList(a0, 0xc);
 }
 
-void func_02074c58(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3) {
-    func_02074af8(a0, 0x1b, a1, a2, a3);
+void AddCommandListScale(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3) {
+    WriteCommandListThreeParams(a0, 0x1b, a1, a2, a3);
     AdvanceCommandList(a0, 3);
 }
 
-void func_02074c90(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3) {
-    func_02074af8(a0, 0x1c, a1, a2, a3);
+void AddCommandListTranslate(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3) {
+    WriteCommandListThreeParams(a0, 0x1c, a1, a2, a3);
     AdvanceCommandList(a0, 3);
 }
 
-void AddCommandListColor(struct CommandListWriter *a0, s32 a1) {
-    WriteCommandListParam(a0, 0x20, a1);
-    AdvanceCommandList(a0, 1);
+void AddCommandListColor(struct CommandListWriter *info, s32 color) {
+    WriteCommandListParam(info, 0x20, color);
+    AdvanceCommandList(info, 1);
 }
 
-void AddCommandListTexCoord(struct CommandListWriter *a0, s32 a1, s32 a2) {
-    WriteCommandListParam(a0, 0x22, (u16) (s16) (a1 >> 8) | (u16) (s16) (a2 >> 8) << 0x10);
-    AdvanceCommandList(a0, 1);
+void AddCommandListTexCoord(struct CommandListWriter *info, s32 texS, s32 texT) {
+    WriteCommandListParam(info, 0x22, (u16) (s16) (texS >> 8) | (u16) (s16) (texT >> 8) << 0x10);
+    AdvanceCommandList(info, 1);
 }
 
-void AddCommandListVertex(struct CommandListWriter *a0, s32 a1, s16 a2, s32 a3) {
-    WriteCommandListTwoParams(a0, 0x23, (u16) a1 | (u16) a2 << 0x10, (u16) a3);
-    AdvanceCommandList(a0, 2);
+void AddCommandListVertex(struct CommandListWriter *info, s32 x, s16 y, s32 z) {
+    WriteCommandListTwoParams(info, 0x23, (u16) x | (u16) y << 0x10, (u16) z);
+    AdvanceCommandList(info, 2);
 }
 
-void AddCommandListVertexXy(struct CommandListWriter *a0, s16 a1, s16 a2) {
-    WriteCommandListParam(a0, 0x25, (u16) a1 | (u16) a2 << 0x10);
-    AdvanceCommandList(a0, 1);
+void AddCommandListVertexXy(struct CommandListWriter *info, s16 x, s16 y) {
+    WriteCommandListParam(info, 0x25, (u16) x | (u16) y << 0x10);
+    AdvanceCommandList(info, 1);
 }
 
-void func_02074da0(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3) {
+void AddCommandListVertexDiff(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3) {
     WriteCommandListParam(a0, 0x28, (a1 & 0x3ff) | (u32) (a2 << 0x16) >> 0xc | (u32) (a3 << 0x16) >> 2);
     AdvanceCommandList(a0, 1);
 }
 
-void AddCommandListPolygonAttr(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    WriteCommandListParam(a0, 0x29, a6 | (a1 | (a2 << 4) | (a3 << 6)) | (a4 << 0x18) | (a5 << 0x10));
-    AdvanceCommandList(a0, 1);
+void AddCommandListPolygonAttr(struct CommandListWriter *info, s32 lightMask, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha, s32 flags) {
+    WriteCommandListParam(info, 0x29, flags | (lightMask | (polygonMode << 4) | (cullMode << 6)) | (polygonId << 0x18) | (alpha << 0x10));
+    AdvanceCommandList(info, 1);
 }
 
-void AddCommandListTexImage(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, u32 a8) {
-    WriteCommandListParam(a0, 0x2a,
-                          (a8 >> 3) | (a1 << 0x1a) | (a2 << 0x1e) | (a3 << 0x14) | (a4 << 0x17) | (a5 << 0x10) |
-                              (a6 << 0x12) | (a7 << 0x1d));
-    AdvanceCommandList(a0, 1);
+void AddCommandListTexImage(struct CommandListWriter *info, s32 texFormat, s32 texGen, s32 sizeS, s32 sizeT, s32 repeatMode, s32 flipMode, s32 color0Mode, u32 address) {
+    WriteCommandListParam(info, 0x2a,
+                          (address >> 3) | (texFormat << 0x1a) | (texGen << 0x1e) | (sizeS << 0x14) | (sizeT << 0x17) | (repeatMode << 0x10) |
+                              (flipMode << 0x12) | (color0Mode << 0x1d));
+    AdvanceCommandList(info, 1);
 }
 
-void AddCommandListTexPalette(struct CommandListWriter *a0, u32 a1, s32 a2) {
-    s32 v1;
+void AddCommandListTexPalette(struct CommandListWriter *info, u32 address, s32 texFormat) {
+    s32 isFourColor;
 
-    v1 = a2 == 2;
-    WriteCommandListParam(a0, 0x2b, a1 >> 4 - v1);
-    AdvanceCommandList(a0, 1);
+    isFourColor = texFormat == 2;
+    WriteCommandListParam(info, 0x2b, address >> 4 - isFourColor);
+    AdvanceCommandList(info, 1);
 }
 
-void AddCommandListBegin(struct CommandListWriter *a0, s32 a1) {
-    WriteCommandListParam(a0, 0x40, a1);
-    AdvanceCommandList(a0, 1);
+void AddCommandListBegin(struct CommandListWriter *info, s32 primitive) {
+    WriteCommandListParam(info, 0x40, primitive);
+    AdvanceCommandList(info, 1);
 }
 
-void AddCommandListEnd(struct CommandListWriter *a0) {
-    WriteCommandListCommand(a0, 0x41);
-    AdvanceCommandList(a0, 0);
+void AddCommandListEnd(struct CommandListWriter *info) {
+    WriteCommandListCommand(info, 0x41);
+    AdvanceCommandList(info, 0);
 }

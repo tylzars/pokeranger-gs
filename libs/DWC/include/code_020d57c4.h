@@ -8,7 +8,7 @@ struct WirelessMessage;
 extern "C" {
 #endif
 
-void WhSetParentParamCallback(struct WirelessMessage *a0);
+void WhSetParentParamCallback(struct WirelessMessage *message);
 
 #ifdef __cplusplus
 }

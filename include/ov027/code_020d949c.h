@@ -5,12 +5,12 @@
 
 struct LinkTransfer;
 struct LinkParams;
-struct Unkov027_020da9fc;
+struct LinkPacket;
 
 struct LinkHeader {
     /* 00 */ u32 mMagic : 8;
     /* 01 */ u32 mVersion : 4;
-    /* 01 */ u32 mUnk_00_12 : 4;
+    /* 01 */ u32 mScrambled : 4;
     /* 02 */ u32 mMatchId : 16;
 };
 
@@ -28,8 +28,8 @@ struct LinkHeaderPair {
 struct LinkTransfer {
     /* 00 */ void *mBuffer;
     /* 04 */ void *mData;
-    /* 08 */ struct Unkov027_020da9fc *mSendPacket;
-    /* 0c */ struct Unkov027_020da9fc *mReceivePacket;
+    /* 08 */ struct LinkPacket *mSendPacket;
+    /* 0c */ struct LinkPacket *mReceivePacket;
     /* 10 */ s32 mSize;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u8 mDirection;
@@ -39,7 +39,7 @@ struct LinkTransfer {
     /* 1c */ u8 mPacketType;
 };
 
-struct Unkov027_020da9fc {
+struct LinkPacket {
     /* 00 */ struct LinkHeader mHeader;
     /* 04 */ struct LinkHeader mCallerHeader;
     /* 08 */ u32 mType : 8;

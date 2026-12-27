@@ -31,8 +31,8 @@ void ReceiveJoinReply(s32 aid, s32 size, u8 *data);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern u8 data_ov027_020ea9d8[6];
-extern u8 data_ov027_020ea9d0[6];
+extern u8 gJoinFullText[6];
+extern u8 gJoinAcceptText[6];
 #ifdef __cplusplus
 }
 #endif

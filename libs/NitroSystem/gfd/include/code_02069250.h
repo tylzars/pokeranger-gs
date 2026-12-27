@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void NNS_GfdInitVramTransferManager(void *a0, s32 a1);
+void NNS_GfdInitVramTransferManager(void *taskArray, s32 lengthOfArray);
 
 #ifdef __cplusplus
 }

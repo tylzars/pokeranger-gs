@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-int WM_SetMPDataToPortEx(WirelessMessageCallback a0, void *a1, void *a2, u16 a3, u16 a4, u16 a5, u16 a6);
+int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 destBitmap, u16 port, u16 prio);
 
 #ifdef __cplusplus
 }

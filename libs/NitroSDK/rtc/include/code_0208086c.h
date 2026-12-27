@@ -12,9 +12,9 @@
 extern "C" {
 #endif
 
-s32 RTC_GetDateAsync(RTCDate *date, s32 (*a1)(...), s32 a2);
-s32 RTC_GetTimeAsync(RTCTime *time, s32 (*a1)(...), s32 a2);
-s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, s32 (*a2)(...), s32 a3);
+s32 RTC_GetDateAsync(RTCDate *date, s32 (*callback)(...), s32 arg);
+s32 RTC_GetTimeAsync(RTCTime *time, s32 (*callback)(...), s32 arg);
+s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, s32 (*callback)(...), s32 callbackArg);
 s32 GetDateAndTime(RTCDate *date, RTCTime *time);
 
 #ifdef __cplusplus

@@ -24,7 +24,7 @@ static inline void AllocUsedBlockFromFreeBlock_inline2(NNSiFndHeapHead *a0, void
 extern "C" {
 #endif
 
-void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *a0, NNSiFndExpHeapMBlockHead *a1, void *a2, u32 a3, u16 a4);
+void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock, u32 size, u16 direction);
 
 #ifdef __cplusplus
 }

@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-extern const struct CommandHandler data_ov027_020e9e80[21];
-extern const struct CommandHandler data_ov027_020e9f7c[2];
+extern const struct CommandHandler gSystemCommands[21];
+extern const struct CommandHandler gShareCommands[2];
 
 s32 GetCommandBuffer(s32 command, s32 aid, s32 size);
 

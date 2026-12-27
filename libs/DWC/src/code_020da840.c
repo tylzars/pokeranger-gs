@@ -25,50 +25,50 @@ s32 MakeScrambleSeed();
 u32 GetCRC16();
 s32 GetPacketHeaderSize();
 void *MI_CpuCopy8();
-void _Z13NopLinkPacketP17Unkov027_020da9fc();
+void _Z13NopLinkPacketP10LinkPacket();
 s32 ScramblePacketWords(u32 a0, u32 a1, s32 *a2);
 
-void BuildPacket(struct Unkov027_020da9fc *a0, void *a1, s32 a2, s32 a3, s32 a4) {
-    struct LinkHeaderPair *v1;
-    u8 v2;
+void BuildPacket(struct LinkPacket *packet, void *data, s32 size, s32 status, s32 packetType) {
+    struct LinkHeaderPair *tags;
+    u8 typeByte;
 
-    v1 = GetBeaconTags();
-    a0->mHeader.mMagic = v1->mFixedHeader.mMagic;
-    a0->mHeader.mVersion = v1->mFixedHeader.mVersion;
-    a0->mHeader.mUnk_00_12 = v1->mFixedHeader.mUnk_00_12;
-    a0->mHeader.mMatchId = (u16) MakeScrambleSeed();
-    a0->mCallerHeader.mMagic = v1->mCallerHeader.mMagic;
-    a0->mCallerHeader.mVersion = v1->mCallerHeader.mVersion;
-    v2 = a4;
-    a0->mCallerHeader.mUnk_00_12 = v1->mCallerHeader.mUnk_00_12;
-    a0->mCallerHeader.mMatchId = 0;
-    a0->mType = v2;
-    a0->mStatus = a3;
-    a0->mCrc = GetCRC16(0, a1, a2);
-    a0->mHeaderSize = GetPacketHeaderSize();
-    a0->mDataSize = a2;
-    if (a2 != 0) {
-        MI_CpuCopy8(a1, (u8 *) a0 + a0->mHeaderSize, a2);
+    tags = GetBeaconTags();
+    packet->mHeader.mMagic = tags->mFixedHeader.mMagic;
+    packet->mHeader.mVersion = tags->mFixedHeader.mVersion;
+    packet->mHeader.mScrambled = tags->mFixedHeader.mScrambled;
+    packet->mHeader.mMatchId = (u16) MakeScrambleSeed();
+    packet->mCallerHeader.mMagic = tags->mCallerHeader.mMagic;
+    packet->mCallerHeader.mVersion = tags->mCallerHeader.mVersion;
+    typeByte = packetType;
+    packet->mCallerHeader.mScrambled = tags->mCallerHeader.mScrambled;
+    packet->mCallerHeader.mMatchId = 0;
+    packet->mType = typeByte;
+    packet->mStatus = status;
+    packet->mCrc = GetCRC16(0, data, size);
+    packet->mHeaderSize = GetPacketHeaderSize();
+    packet->mDataSize = size;
+    if (size != 0) {
+        MI_CpuCopy8(data, (u8 *) packet + packet->mHeaderSize, size);
     }
-    _Z13NopLinkPacketP17Unkov027_020da9fc(a0);
-    if (v1->mFixedHeader.mUnk_00_12 == 1) {
-        ScramblePacketWords(a0->mHeader.mMatchId, a2 + a0->mHeaderSize - 4, (s32 *) &a0->mCallerHeader);
+    _Z13NopLinkPacketP10LinkPacket(packet);
+    if (tags->mFixedHeader.mScrambled == 1) {
+        ScramblePacketWords(packet->mHeader.mMatchId, size + packet->mHeaderSize - 4, (s32 *) &packet->mCallerHeader);
     }
 }
 
-void UnscrambleWirelessPacket(struct Unkov027_020da9fc *a0) {
-    u32 v1;
+void UnscrambleWirelessPacket(struct LinkPacket *packet) {
+    u32 seed;
 
     GetBeaconTags();
-    if (a0->mHeader.mUnk_00_12 != 1) {
+    if (packet->mHeader.mScrambled != 1) {
         return;
     }
-    v1 = ScramblePacketWords(a0->mHeader.mMatchId, 0xc, (s32 *) &a0->mCallerHeader);
-    ScramblePacketWords(v1, a0->mHeaderSize + a0->mDataSize - 0x10, &a0->mBody);
+    seed = ScramblePacketWords(packet->mHeader.mMatchId, 0xc, (s32 *) &packet->mCallerHeader);
+    ScramblePacketWords(seed, packet->mHeaderSize + packet->mDataSize - 0x10, &packet->mBody);
 }
 
-s32 IsPacketCrcOk(struct Unkov027_020da9fc *a0) {
-    return GetCRC16(0, (u8 *) a0 + a0->mHeaderSize, a0->mDataSize) == a0->mCrc;
+s32 IsPacketCrcOk(struct LinkPacket *packet) {
+    return GetCRC16(0, (u8 *) packet + packet->mHeaderSize, packet->mDataSize) == packet->mCrc;
 }
 
 void _Z12NopLinkErrori() {}
@@ -89,7 +89,7 @@ s32 GetBeaconGameInfoSize();
 s32 _Z27LinkParentParameterCallbackP17Unkov027_020d8cc8();
 void _Z12NopLinkErrori();
 
-void _Z13NopLinkPacketP17Unkov027_020da9fc() {}
+void _Z13NopLinkPacketP10LinkPacket() {}
 
 s32 _Z19LinkSetDataCallbackP17Unkov027_020d8ca4();
 s32 _Z18EnableLinkCallbackP17Unkov027_020d8cc8();
@@ -138,7 +138,7 @@ s32 RequestLinkSetParentParameter(void) {
 
     v1 = _Z22GetLinkParentParameterv();
     v2 = (struct UserGameInfo *) GetBeaconTags();
-    v1->mChannel = GetChildTable()->mUnk_10;
+    v1->mChannel = GetChildTable()->mBestChannel;
     v1->mUserGameInfo = v2;
     v1->mUserGameInfoLength = GetBeaconGameInfoSize();
     if (WM_SetParentParameter((WirelessMessageCallback) _Z27LinkParentParameterCallbackP17Unkov027_020d8cc8, v1) == 2) {
@@ -198,9 +198,9 @@ s32 RequestLinkConnect(void) {
 
 s32 _Z30DisconnectLinkChildrenCallbackP15WirelessMessage();
 
-s32 RequestLinkDisconnectChildren(s32 a0) {
+s32 RequestLinkDisconnectChildren(s32 aidBitmap) {
     if (WM_DisconnectChildren((WirelessMessageCallback) _Z30DisconnectLinkChildrenCallbackP15WirelessMessage,
-                              a0) == 2) {
+                              aidBitmap) == 2) {
         return 1;
     }
     _Z12NopLinkErrori();

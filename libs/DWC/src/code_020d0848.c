@@ -38,7 +38,7 @@ void ResetBeaconDownload(UserGameInfo *info) {
 
     data_ov027_020eac80.mBeaconDownload->mHasInfoChunk = 0;
     data_ov027_020eac80.mBeaconDownload->mReceiveState = 3;
-    data_ov027_020eac80.mBeaconDownload->mChecksum = info->mUnk_00_h;
+    data_ov027_020eac80.mBeaconDownload->mChecksum = info->mChecksum;
     data_ov027_020eac80.mBeaconDownload->mDataSize = info->mDataSize;
     data_ov027_020eac80.mBeaconDownload->mChunkCount = (data_ov027_020eac80.mBeaconDownload->mDataSize - 1) / 0x68 + 1;
     data_ov027_020eac80.mBeaconDownload->mReceivedChunkCount = 0;
@@ -49,7 +49,7 @@ void ResetBeaconDownload(UserGameInfo *info) {
 }
 
 s32 StoreBeaconChunk(UserGameInfo *info) {
-    if (data_ov027_020eac80.mBeaconDownload->mChecksum != info->mUnk_00_h ||
+    if (data_ov027_020eac80.mBeaconDownload->mChecksum != info->mChecksum ||
         data_ov027_020eac80.mBeaconDownload->mDataSize != info->mDataSize) {
         if (data_ov027_020eac80.mBeaconDownload->mMismatchCount++ >= 0x10) {
             ResetBeaconDownload(info);

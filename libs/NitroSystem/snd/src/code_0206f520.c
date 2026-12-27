@@ -23,13 +23,13 @@ s32 StartStrmThread();
 LoadCommand sCommandPool[8];
 u8 sDecodeBufferStorage[512] __attribute__((aligned(32)));
 
-void InitStrmPlayers(s32 a0, s32 a1) {
+void InitStrmPlayers(s32 threadPrio, s32 heap) {
     s32 i;
     s32 j;
-    NNSSndStrmPlayer *v3;
+    NNSSndStrmPlayer *player;
 
     if (data_020c5630.mStrmInitialized != 0) {
-        SetupStrmPlayers(a1);
+        SetupStrmPlayers(heap);
         return;
     }
     data_020c5630.mStrmInitialized = 1;
@@ -40,18 +40,18 @@ void InitStrmPlayers(s32 a0, s32 a1) {
     OS_InitMutex(&sDecodeMutex);
     data_020c5630.mDecodeBuffer = sDecodeBufferStorage;
     for (j = 0; j < 4; j++) {
-        v3 = &sStrmPlayer[j];
-        v3->mActiveFlag = 0;
-        FS_InitFile(&v3->mFile);
-        InitStrm(v3);
-        v3->mPlayerNo = j;
-        v3->mChannelCapacity = 0;
-        v3->mBuffer = 0;
-        v3->mBufferSize = 0;
-        v3->mAllocChannelCount = 0;
+        player = &sStrmPlayer[j];
+        player->mActiveFlag = 0;
+        FS_InitFile(&player->mFile);
+        InitStrm(player);
+        player->mPlayerNo = j;
+        player->mChannelCapacity = 0;
+        player->mBuffer = 0;
+        player->mBufferSize = 0;
+        player->mAllocChannelCount = 0;
     }
-    SetupStrmPlayers(a1);
-    StartStrmThread(&sStrmThread, a0);
+    SetupStrmPlayers(heap);
+    StartStrmThread(&sStrmThread, threadPrio);
 }
 
 NNSSndStrmThread sStrmThread;

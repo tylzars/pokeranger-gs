@@ -11,41 +11,41 @@ void WhSetGgid(s32 a0);
 s32 WhAllocWorkAndInitialize(void);
 
 void LinkWmIndicationCallback(struct WirelessMessage *message) {
-    if (message->mState == 0x10 && data_ov027_020eac94.mWork != 0) {
-        data_ov027_020eac94.mWork->mUnk_d88 = 2;
+    if (message->mState == 0x10 && gLinkState.mWork != 0) {
+        gLinkState.mWork->mUnk_d88 = 2;
     }
 }
 
 void InitLinkWireless(void) {
-    data_ov027_020eac94.mWork->mUnk_d88 = 0;
+    gLinkState.mWork->mUnk_d88 = 0;
     WhAllocWorkAndInitialize();
     WM_SetIndCallback(LinkWmIndicationCallback);
-    WhSetGgid(data_ov027_020eac94.mWork->mGgid);
+    WhSetGgid(gLinkState.mWork->mGgid);
 }
 
 void SetLinkIncrementsTgid(s32 isTgidCounted) {
-    data_ov027_020eac94.mWork->mIncrementsTgid = (u8) isTgidCounted;
+    gLinkState.mWork->mIncrementsTgid = (u8) isTgidCounted;
 }
 
 void ResetLinkFlags(void) {
-    data_ov027_020eac94.mWork->mUnk_d8c = 0;
-    data_ov027_020eac94.mWork->mUnk_da1_0 = 0;
-    data_ov027_020eac94.mWork->mUnk_da1_2 = 0;
-    data_ov027_020eac94.mWork->mEndState = 0;
-    data_ov027_020eac94.mWork->mEndRequested = 0;
-    data_ov027_020eac94.mWork->mShutDownStep = 0;
-    data_ov027_020eac94.mWork->mPortCallbackSet = 0;
+    gLinkState.mWork->mUnk_d8c = 0;
+    gLinkState.mWork->mUnk_da1_0 = 0;
+    gLinkState.mWork->mUnk_da1_2 = 0;
+    gLinkState.mWork->mEndState = 0;
+    gLinkState.mWork->mEndRequested = 0;
+    gLinkState.mWork->mShutDownStep = 0;
+    gLinkState.mWork->mPortCallbackSet = 0;
 }
 
 s32 StartLinkConnection(s32 a0, s32 isTgidCounted, s32 entryFlag) {
     ResetLinkFlags();
     SetLinkIncrementsTgid(isTgidCounted);
     WhClearBeaconSentCount();
-    if (data_ov027_020eac94.mWork->mPortCallbackSet == 0) {
+    if (gLinkState.mWork->mPortCallbackSet == 0) {
         WhSetReceiveFunc(ReceiveChildPortData, 0xe);
-        data_ov027_020eac94.mWork->mPortCallbackSet = 1;
+        gLinkState.mWork->mPortCallbackSet = 1;
     }
-    data_ov027_020eac94.mWork->mEntryFlag = (u8) entryFlag;
+    gLinkState.mWork->mEntryFlag = (u8) entryFlag;
     if (WhGetSysState() == 1 && TryStartChannelMeasure() != 0) {
         return 1;
     }

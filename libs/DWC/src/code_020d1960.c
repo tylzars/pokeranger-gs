@@ -11,26 +11,26 @@
 #include "code_020d1600.h"
 
 void BuildLinkGameInfo(void) {
-    s32 v1;
+    s32 mode;
     struct SessionOpenData *v2;
     struct ConnectionWork *v3;
     struct ConnectionWork *v4;
 
-    v1 = GetSessionMode();
-    v2 = func_ov027_020d1e04();
-    if (v1 != 0xf) {
-        v3 = data_ov027_020eac94.mWork;
-        MI_CpuCopy8(v2, v3->mUnk_10, func_ov027_020d5498());
+    mode = GetSessionMode();
+    v2 = GetSessionOpenData();
+    if (mode != 0xf) {
+        v3 = gLinkState.mWork;
+        MI_CpuCopy8(v2, v3->mUnk_10, GetSessionOpenDataCopySize());
         v3->mUnk_00 = v2->mUnk_10;
         v3->mMode = GetSessionMode();
         v3->mUnk_54 = func_ov027_020d68a8();
     } else {
-        v4 = data_ov027_020eac94.mWork;
+        v4 = gLinkState.mWork;
         v4->mUnk_00 = v2->mUnk_10;
         v4->mMode = GetSessionMode();
         v4->mUnk_05 = func_ov027_020d2cc8();
-        MI_CpuCopy8(data_ov027_020eac94.mWork->mBeaconData, v4->mUnk_08, 0x54);
+        MI_CpuCopy8(gLinkState.mWork->mBeaconData, v4->mUnk_08, 0x54);
     }
-    DC_FlushRange(data_ov027_020eac94.mWork, 0x5c);
-    WhSetUserGameInfo(data_ov027_020eac94.mWork, 0x5c);
+    DC_FlushRange(gLinkState.mWork, 0x5c);
+    WhSetUserGameInfo(gLinkState.mWork, 0x5c);
 }

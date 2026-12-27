@@ -46,19 +46,19 @@ BOOL ReadNvramEntries(void *buffer) {
     return readNvram(data_ov004_022ef41c.mAddress, 0x400, buffer) != FALSE;
 }
 
-s32 WriteFlaggedNvramEntries(s32 a0, s32 *a1, s32 a2) {
+s32 WriteFlaggedNvramEntries(s32 data, s32 *flags, s32 verifyBuffer) {
     s32 v3;
     s32 v2;
     s32 v1;
 
     v1 = data_ov004_022ef41c.mAddress;
-    v2 = a0;
+    v2 = data;
     v3 = 0;
     do {
-        if (a1[v3] != 0) {
+        if (flags[v3] != 0) {
             do {
                 writeNvram(v1, 0x100, v2);
-            } while (verify(v2, v1, 0x100, a2) == 0);
+            } while (verify(v2, v1, 0x100, verifyBuffer) == 0);
         }
         v3++;
         v2 += 0x100;

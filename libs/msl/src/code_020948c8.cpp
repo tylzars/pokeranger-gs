@@ -7,14 +7,14 @@
 #include "code_02094ce4.h"
 #include "main/code_02093c98.h"
 
-struct CatchRecord *FindActiveCatch(ThrowState *a0, UnwindInfo *a1) {
+struct CatchRecord *FindActiveCatch(ThrowState *state, UnwindInfo *info) {
     UnwindWalk b4;
     s32 b0;
     struct CatchRecord *v1;
     s32 v2;
 
-    b4.mInfo = *a1;
-    b4.mState = *a0;
+    b4.mInfo = *info;
+    b4.mState = *state;
     for (v2 = GetCurrentCode(&b4);; v2 = StepUnwindWalk(&b4)) {
         switch (v2) {
             case 13:
@@ -45,24 +45,24 @@ struct CatchRecord *FindActiveCatch(ThrowState *a0, UnwindInfo *a1) {
     }
     ReadSignedVariableLengthValue(b4.mInfo.mAction + 1, &b0);
     v1 = (struct CatchRecord *) (b4.mState.mFramePointer + b0);
-    a0->mTypeName = v1->mTypeName;
-    a0->mObject = v1->mObject;
-    a0->mDestructor = NULL;
-    a0->mCatchRecord = v1;
+    state->mTypeName = v1->mTypeName;
+    state->mObject = v1->mObject;
+    state->mDestructor = NULL;
+    state->mCatchRecord = v1;
     return v1;
 }
 
-s32 IsTypeListed(u8 *a0, struct ExceptionSpec *a1) {
+s32 IsTypeListed(u8 *typeName, struct ExceptionSpec *spec) {
     struct TypeMatch b0;
-    struct PackedTypeName *v1;
+    struct PackedTypeName *cursor;
 
-    v1 = a1->mTypes;
-    for (u32 i = 0; i < a1->mTypeCount; i++) {
-        b0.mTypeName = (u8 *) (v1->mUnk_00 | (v1->mUnk_01 << 8) | (v1->mUnk_02 << 0x10) | (v1->mUnk_03 << 0x18));
-        if (MatchEncodedTypeStrings(a0, b0.mTypeName, &b0.mOffset)) {
+    cursor = spec->mTypes;
+    for (u32 i = 0; i < spec->mTypeCount; i++) {
+        b0.mTypeName = (u8 *) (cursor->mUnk_00 | (cursor->mUnk_01 << 8) | (cursor->mUnk_02 << 0x10) | (cursor->mUnk_03 << 0x18));
+        if (MatchEncodedTypeStrings(typeName, b0.mTypeName, &b0.mOffset)) {
             return TRUE;
         }
-        v1++;
+        cursor++;
     }
     return FALSE;
 }
@@ -80,15 +80,15 @@ void EnterUnexpectedBlock(ThrowState *state, UnwindInfo *info, struct ExceptionS
     func_0209559c(state, info, info->mFunction + spec->mCodeOffset);
 }
 
-u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
+u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset) {
     u8 *v1;
     struct CatchBlock b10;
     struct ExceptionSpec b0;
     UnwindWalk v3;
     s32 v2;
 
-    v3.mInfo = *a1;
-    v3.mState = *a0;
+    v3.mInfo = *info;
+    v3.mState = *state;
     for (v2 = GetCurrentCode(&v3);; v2 = StepUnwindWalk(&v3)) {
         switch (v2) {
             case 12:
@@ -96,7 +96,7 @@ u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
                 b10.mTypeName = v1[1] | (v1[2] << 8) | (v1[3] << 0x10) | (v1[4] << 0x18);
                 ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b10.mCodeOffset),
                                               &b10.mRecordOffset);
-                if (!MatchEncodedTypeStrings(a0->mTypeName, (const u8 *) b10.mTypeName, a2)) {
+                if (!MatchEncodedTypeStrings(state->mTypeName, (const u8 *) b10.mTypeName, baseOffset)) {
                     continue;
                 }
                 break;
@@ -105,8 +105,8 @@ u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2) {
                     ReadUnsignedVariableLengthValue(
                         ReadUnsignedVariableLengthValue(v3.mInfo.mAction + 1, &b0.mTypeCount), &b0.mCodeOffset),
                     &b0.mRecordOffset);
-                if (!IsTypeListed((u8 *) a0->mTypeName, &b0)) {
-                    EnterUnexpectedBlock(a0, a1, &b0, v3.mInfo.mAction);
+                if (!IsTypeListed((u8 *) state->mTypeName, &b0)) {
+                    EnterUnexpectedBlock(state, info, &b0, v3.mInfo.mAction);
                 }
                 continue;
             case 0:

@@ -11,9 +11,9 @@ void ReceiveCommandTableClearRequest(s32 aid) {
     if (GetOwnAid() != 0) {
         return;
     }
-    data_ov027_020eac8c->mReported[aid] = 1;
+    gCommandTable->mReported[aid] = 1;
     for (i = 0; i < 8; i++) {
-        if (IsAidConnected((u16) i) != 0 && data_ov027_020eac8c->mReported[i] == 0) {
+        if (IsAidConnected((u16) i) != 0 && gCommandTable->mReported[i] == 0) {
             return;
         }
     }
@@ -21,10 +21,10 @@ void ReceiveCommandTableClearRequest(s32 aid) {
 }
 
 void ReceiveCommandTableClearOrder(s32 aid, s32 size, u8 *data) {
-    data_ov027_020eac8c->mTable = 0;
-    data_ov027_020eac8c->mTableCount = 0;
-    data_ov027_020eac8c->mContext = 0;
-    data_ov027_020eac8c->mUnk_14 = 1;
+    gCommandTable->mTable = 0;
+    gCommandTable->mTableCount = 0;
+    gCommandTable->mContext = 0;
+    gCommandTable->mUnk_14 = 1;
     QueueFixedCommand(0xf, data);
 }
 
@@ -32,5 +32,5 @@ void ReceiveCommandTableClearReply(s32 aid) {
     if (GetOwnAid() != 0) {
         return;
     }
-    data_ov027_020eac8c->mReported[aid] = 0;
+    gCommandTable->mReported[aid] = 0;
 }

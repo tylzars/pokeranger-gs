@@ -13,12 +13,12 @@ struct AllocHeader {
 extern "C" {
 #endif
 
-void DWCi_SetError(s32 a0, s32 a1);
-void *GetDwcAllocHeader(struct AllocHeader *a0);
-void *WriteDwcAllocHeader(struct AllocHeader *a0, u32 a1);
-void DWC_SetMemFunc(void *(*a0)(u32, u32, s32), void (*a1)(u32, void *, u32));
-void *DWC_Alloc(u32 a0, u32 a1);
-void *DWC_AllocEx(u32 a0, u32 a1, s32 a2);
+void DWCi_SetError(s32 error, s32 errorCode);
+void *GetDwcAllocHeader(struct AllocHeader *block);
+void *WriteDwcAllocHeader(struct AllocHeader *header, u32 size);
+void DWC_SetMemFunc(void *(*alloc)(u32, u32, s32), void (*free)(u32, void *, u32));
+void *DWC_Alloc(u32 name, u32 size);
+void *DWC_AllocEx(u32 name, u32 size, s32 align);
 
 #ifdef __cplusplus
 }

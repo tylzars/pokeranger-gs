@@ -4,7 +4,7 @@
 
 s32 FX_Atan2Idx();
 
-s32 func_02082198(struct PrototypeEntry **a0, s32 *a1, s32 a2, s32 a3, struct PatternData *a4,
+s32 RecognizeStrokePattern(struct PrototypeEntry **a0, s32 *a1, s32 a2, s32 a3, struct PatternData *a4,
                   struct PrototypePatternSet *a5, s32 a6) {
     struct PrototypeEntry *v8;
     s32 v10;
@@ -150,7 +150,7 @@ s32 func_02082198(struct PrototypeEntry **a0, s32 *a1, s32 a2, s32 a3, struct Pa
     return v1;
 }
 
-s32 func_02082678(u16 *a0, s32 *a1, s32 a2, struct StrokePoint **a3) {
+s32 TerminateResampledStrokes(u16 *a0, s32 *a1, s32 a2, struct StrokePoint **a3) {
     s32 v1;
     struct StrokePoint *v2;
 
@@ -178,7 +178,7 @@ s32 func_02082678(u16 *a0, s32 *a1, s32 a2, struct StrokePoint **a3) {
     return 1;
 }
 
-s32 func_02082730(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
+s32 ResampleStrokesNone(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
     s32 v1;
     u16 i;
 
@@ -191,24 +191,24 @@ s32 func_02082730(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, 
         }
         *a1 = i;
         if (a4->mPoints[v1 - 1].mX != -1) {
-            func_02082678(a0, a1, a2, &a4->mPoints);
+            TerminateResampledStrokes(a0, a1, a2, &a4->mPoints);
         }
     }
     return *a1 > 0;
 }
 
-static inline BOOL func_020827bc_inline(const struct StrokePoint *a0) {
+static inline BOOL ResampleStrokesByDistance_inline(const struct StrokePoint *a0) {
     return a0->mX == -1;
 }
 
-static inline s32 func_020827bc_inline2(s32 v) {
+static inline s32 ResampleStrokesByDistance_inline2(s32 v) {
     if (v < 0) {
         v = -v;
     }
     return v;
 }
 
-s32 func_020827bc(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
+s32 ResampleStrokesByDistance(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
     s32 n;
     s32 penUps;
     s32 i;
@@ -225,15 +225,15 @@ s32 func_020827bc(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, 
     i = 0;
     isNew = 1;
     while (i < count && n < a2) {
-        if (!func_020827bc_inline(point)) {
+        if (!ResampleStrokesByDistance_inline(point)) {
             if (isNew) {
                 a0[n] = i;
                 n++;
                 length = 0;
                 isNew = 0;
             } else {
-                s32 dy = func_020827bc_inline2(point->mY - prev.mY);
-                s32 dx = func_020827bc_inline2(point->mX - prev.mX);
+                s32 dy = ResampleStrokesByDistance_inline2(point->mY - prev.mY);
+                s32 dx = ResampleStrokesByDistance_inline2(point->mX - prev.mX);
 
                 length += dx + dy;
                 if (length >= a5) {
@@ -269,16 +269,16 @@ s32 func_020827bc(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, 
             a0[*a1] = i - 1;
             (*a1)++;
         }
-        func_02082678(a0, a1, a2, &a4->mPoints);
+        TerminateResampledStrokes(a0, a1, a2, &a4->mPoints);
     }
     return *a1 > 0;
 }
 
-static inline s32 func_02082964_inline(struct StrokePoint *a0, s32 a1, s32 a2) {
+static inline s32 ResampleStrokesByAngle_inline(struct StrokePoint *a0, s32 a1, s32 a2) {
     return (a0->mX - a1 >= 0 ? a0->mX - a1 : -(a0->mX - a1)) + (a0->mY - a2 >= 0 ? a0->mY - a2 : -(a0->mY - a2));
 }
 
-s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
+s32 ResampleStrokesByAngle(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
     s32 n;
     s32 i;
     s32 count;
@@ -296,7 +296,7 @@ s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, 
     i = 0;
     isNew = 1;
     while (i < count && n < a2) {
-        if (!func_020827bc_inline(point)) {
+        if (!ResampleStrokesByDistance_inline(point)) {
             if (isNew) {
                 a0[n] = i;
                 n++;
@@ -310,12 +310,12 @@ s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, 
                 s16 x0 = prev.mX;
                 s16 y0 = prev.mY;
 
-                if (func_02082964_inline(point, x0, y0) >= 6) {
+                if (ResampleStrokesByAngle_inline(point, x0, y0) >= 6) {
                     if (isFirst) {
-                        if (i + 1 < count && !func_020827bc_inline(&point[1])) {
+                        if (i + 1 < count && !ResampleStrokesByDistance_inline(&point[1])) {
                             s16 turn =
                                 angle - FX_Atan2Idx(point[1].mY - point->mY << 0xc, point[1].mX - point->mX << 0xc);
-                            if (func_020827bc_inline2(turn) >= a5) {
+                            if (ResampleStrokesByDistance_inline2(turn) >= a5) {
                                 angle = FX_Atan2Idx(point->mY - y0 << 0xc, point->mX - x0 << 0xc);
                                 a0[n] = i;
                                 n++;
@@ -325,7 +325,7 @@ s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, 
                     } else {
                         s32 next = FX_Atan2Idx(point->mY - y0 << 0xc, point->mX - x0 << 0xc);
                         s16 turn = angle - next;
-                        if (func_020827bc_inline2(turn) >= a5) {
+                        if (ResampleStrokesByDistance_inline2(turn) >= a5) {
                             angle = next;
                             a0[n] = i;
                             n++;
@@ -360,7 +360,7 @@ s32 func_02082964(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, 
             a0[*a1] = i - 1;
             (*a1)++;
         }
-        func_02082678(a0, a1, a2, &a4->mPoints);
+        TerminateResampledStrokes(a0, a1, a2, &a4->mPoints);
     }
     return *a1 > 0;
 }

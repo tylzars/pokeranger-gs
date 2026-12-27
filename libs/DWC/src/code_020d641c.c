@@ -20,16 +20,16 @@ s32 WhStartInitialize(void) {
 }
 
 void WhStartInitializeCallback(struct Unkov027_020d6464 *message) {
-    s32 v1;
+    s32 result;
 
-    if (message->mUnk_02 != 0) {
-        WhSetError(message->mUnk_02);
+    if (message->mResultCode != 0) {
+        WhSetError(message->mResultCode);
         WhSetSysState(0xa);
         return;
     }
-    v1 = WM_SetIndCallback(WhWmIndicationCallback);
-    if (v1 != 0) {
-        WhSetError(v1);
+    result = WM_SetIndCallback(WhWmIndicationCallback);
+    if (result != 0) {
+        WhSetError(result);
         WhSetSysState(0xa);
         return;
     }

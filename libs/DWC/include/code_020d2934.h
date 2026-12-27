@@ -42,7 +42,7 @@ void SetSessionUpdateFunc(void (*updateFunc)(void), s32 waitTimer);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct SessionControlWork *data_ov027_020eaca4;
+extern struct SessionControlWork *gSessionWork;
 #ifdef __cplusplus
 }
 #endif

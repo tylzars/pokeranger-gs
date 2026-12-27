@@ -13,18 +13,18 @@
 
 struct AutoConnectMemoryBlocks data_ov004_022ef340;
 
-s32 UpdateInetConnect(struct InetConnect *a0) {
+s32 UpdateInetConnect(struct InetConnect *work) {
     struct ApInfo apInfo;
 
-    switch (a0->mState) {
+    switch (work->mState) {
         case 0:
-            if (func_ov004_0226c040(a0) == 3) {
+            if (func_ov004_0226c040(work) == 3) {
                 return 1;
             }
-            DWC_InitInet(&a0->mInetControl);
+            DWC_InitInet(&work->mInetControl);
             DWC_SetAuthServer(2);
             func_ov004_02275bc0();
-            a0->mState = 1;
+            work->mState = 1;
             break;
         case 1:
             func_ov004_02275d28();
@@ -32,7 +32,7 @@ s32 UpdateInetConnect(struct InetConnect *a0) {
             if (func_ov004_02275cd0() == 0) {
                 break;
             }
-            a0->mState = 2;
+            work->mState = 2;
         case 2:
             switch (func_ov004_02275e44()) {
                 case 7:
@@ -54,12 +54,12 @@ void *func_020010ec();
 void func_02001124();
 s32 RunMainLoop();
 
-void *AllocDwcMemory(s32 a0, s32 a1, s32 a2) {
+void *AllocDwcMemory(s32 name, s32 size, s32 align) {
     OSIntrMode v1;
     void *v2;
 
     v1 = OS_DisableInterrupts();
-    v2 = (void *) _ZN5CHeap7func_v1Eii(&data_ov004_022b32b8, a1, a2);
+    v2 = (void *) _ZN5CHeap7func_v1Eii(&data_ov004_022b32b8, size, align);
     OS_RestoreInterrupts(v1);
     return v2;
 }
@@ -72,11 +72,11 @@ void RunMainLoopWithBuffer(struct InetConnect *a0) {
     void *v1;
 
     v1 = func_020010ec(0x40000, 4);
-    RunMainLoop(v1, func_ov004_0226c208(), 0);
+    RunMainLoop(v1, GetMainLoopLanguageIndex(), 0);
     func_02001124(v1);
 }
 
-s32 func_ov004_0226c208(void) {
+s32 GetMainLoopLanguageIndex(void) {
     return 1;
 }
 

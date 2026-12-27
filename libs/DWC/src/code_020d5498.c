@@ -3,7 +3,7 @@
 #include "code_02079d64.h"
 #include "code_020d5524.h"
 
-s32 func_ov027_020d5498(void) {
+s32 GetSessionOpenDataCopySize(void) {
     return 0x20;
 }
 
@@ -13,17 +13,17 @@ void CreateSyncWork(s32 a0) {
     struct AidSyncWork *v1;
     s32 v2;
 
-    if (!data_ov027_020eacb0) {
+    if (!gSyncWork) {
         v1 = func_020010ec(0x253, 4);
-        data_ov027_020eacb0 = v1;
+        gSyncWork = v1;
         MI_CpuFill8(v1, 0, 0x253);
     }
     for (v2 = 0; v2 < 8; v2++) {
-        data_ov027_020eacb0->mAidSyncValue[v2] = 0xff;
+        gSyncWork->mAidSyncValue[v2] = 0xff;
     }
-    data_ov027_020eacb0->mSyncedValue = 0xff;
-    data_ov027_020eacb0->mSyncValue = 0xff;
-    data_ov027_020eacb0->mSyncPending = 0;
+    gSyncWork->mSyncedValue = 0xff;
+    gSyncWork->mSyncValue = 0xff;
+    gSyncWork->mSyncPending = 0;
 }
 
-struct AidSyncWork *data_ov027_020eacb0;
+struct AidSyncWork *gSyncWork;

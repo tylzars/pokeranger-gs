@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-s32 NNS_SndHeapLoadState(NNSSndHeap *a0, s32 a1);
+s32 NNS_SndHeapLoadState(NNSSndHeap *heap, s32 level);
 
 #ifdef __cplusplus
 }

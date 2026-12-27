@@ -37,7 +37,7 @@ void ReceiveCommandTableClearReply(s32 aid);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct CommandDispatcher *data_ov027_020eac8c;
+extern struct CommandDispatcher *gCommandTable;
 #ifdef __cplusplus
 }
 #endif

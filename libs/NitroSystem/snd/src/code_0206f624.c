@@ -14,34 +14,34 @@
 #include "code_020776b4.h"
 #include "code_02077ebc.h"
 
-BOOL SetupStrmPlayers(NNSSndHeap *v1) {
+BOOL SetupStrmPlayers(NNSSndHeap *heap) {
     s32 i;
     s32 j;
-    u32 v2;
-    StrmPlayerInfo *v3;
-    void *v4;
-    NNSSndStrmPlayer *v5 = sStrmPlayer;
+    u32 bytes;
+    StrmPlayerInfo *info;
+    void *memory;
+    NNSSndStrmPlayer *player = sStrmPlayer;
 
-    for (i = 0; i < 4; i++, v5++) {
-        v3 = GetStrmPlayerInfo(i);
-        if (v3 == 0) {
+    for (i = 0; i < 4; i++, player++) {
+        info = GetStrmPlayerInfo(i);
+        if (info == 0) {
             continue;
         }
-        v5->mChannelCapacity = v3->mChannelCount;
-        for (j = 0; j < v3->mChannelCount; j++) {
-            v5->mPlayerChannelNo[j] = v3->mChannelNo[j];
+        player->mChannelCapacity = info->mChannelCount;
+        for (j = 0; j < info->mChannelCount; j++) {
+            player->mPlayerChannelNo[j] = info->mChannelNo[j];
         }
-        if (v1 == 0) {
+        if (heap == 0) {
             continue;
         }
-        v2 = v5->mChannelCapacity << 11;
-        v4 = NNS_SndHeapAlloc(v1, v2, StrmBufferDisposeCallback, v5, 0);
-        if (v4 == 0) {
+        bytes = player->mChannelCapacity << 11;
+        memory = NNS_SndHeapAlloc(heap, bytes, StrmBufferDisposeCallback, player, 0);
+        if (memory == 0) {
             return FALSE;
         }
-        ForceStopStrm_(v5);
-        v5->mBuffer = v4;
-        v5->mBufferSize = v2;
+        ForceStopStrm_(player);
+        player->mBuffer = memory;
+        player->mBufferSize = bytes;
     }
     return TRUE;
 }
@@ -61,9 +61,9 @@ BOOL PrepareStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strm
     return PrepareStrmEx(handle, info, playerNo, priority, strmNo, offsetMs, 0, 0, 0, 0);
 }
 
-void StartPreparedStrm(NNSSndStrmPlayer **v1) {
-    if (GetStrmPlayPositionMs_inline(v1)) {
-        (*v1)->mStartFlag = 1;
+void StartPreparedStrm(NNSSndStrmPlayer **handle) {
+    if (GetStrmPlayPositionMs_inline(handle)) {
+        (*handle)->mStartFlag = 1;
     }
 }
 
@@ -75,15 +75,15 @@ BOOL StartStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo
     return TRUE;
 }
 
-void StopStrmHandle(NNSSndStrmPlayer **v1, s32 a1) {
-    if (GetStrmPlayPositionMs_inline(v1)) {
-        StopStrmPlayer(*v1, a1);
+void StopStrmHandle(NNSSndStrmPlayer **handle, s32 fadeSteps) {
+    if (GetStrmPlayPositionMs_inline(handle)) {
+        StopStrmPlayer(*handle, fadeSteps);
     }
 }
 
-void SetStrmHandleChannelPan(NNSSndStrmPlayer **v1, s32 a1, s32 a2) {
-    if (GetStrmPlayPositionMs_inline(v1)) {
-        SetStrmChannelPan(&(*v1)->mStream, a1, a2);
+void SetStrmHandleChannelPan(NNSSndStrmPlayer **handle, s32 channel, s32 pan) {
+    if (GetStrmPlayPositionMs_inline(handle)) {
+        SetStrmChannelPan(&(*handle)->mStream, channel, pan);
     }
 }
 
@@ -102,14 +102,14 @@ void ReleaseStrmHandle(NNSSndStrmPlayer **handle) {
     }
 }
 
-s32 GetStrmPlayPositionMs(NNSSndStrmPlayer **v1) {
+s32 GetStrmPlayPositionMs(NNSSndStrmPlayer **handle) {
     NNSSndStrmPlayer *v2;
     u64 v3;
 
-    if (!GetStrmPlayPositionMs_inline(v1)) {
+    if (!GetStrmPlayPositionMs_inline(handle)) {
         return 0;
     }
-    v2 = *v1;
+    v2 = *handle;
     v3 = v2->mPlayPosition;
     v3 *= 1000;
     return v3 / (u64) v2->mSampleRate;
@@ -188,76 +188,76 @@ void NNSi_SndFaderInit(NNSSndFader *fader);
 BOOL SetupStrm(NNSSndStrm *stream, u32 format, void *buffer, u32 bufferSize, s32 timer, s32 interval,
                NNSSndStrmCallback callback, void *callbackArg);
 
-BOOL PrepareStrmEx(NNSSndStrmPlayer **v1, StrmInfo *a1, s32 v2, s32 v3, s32 v4, u32 v5, void (*a6)(...), s32 a7,
-                   s32 (*a8)(s32 a, void *b, void *c, s32 d), s32 a9) {
-    NNSSndStrmPlayer *v6;
-    s32 v7;
-    s32 v8;
+BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 priority, s32 strmNo, u32 offsetMs, void (*callback)(...), s32 callbackArg,
+                   s32 (*nextCallback)(s32 a, void *b, void *c, s32 d), s32 nextArg) {
+    NNSSndStrmPlayer *player;
+    s32 format;
+    s32 channelCount;
 
-    v6 = AllocStrmPlayer(v1, v2, v3);
-    if (v6 == 0) {
+    player = AllocStrmPlayer(handle, playerNo, priority);
+    if (player == 0) {
         return FALSE;
     }
-    SetStrmSourceFuncs(v6, a1->mFileId);
-    if (!v6->mOpenFunc(v6, a1->mFileId)) {
-        FreePlayer(v6);
+    SetStrmSourceFuncs(player, info->mFileId);
+    if (!player->mOpenFunc(player, info->mFileId)) {
+        FreePlayer(player);
         return FALSE;
     }
-    v6->mPlayPosition = (u64) v6->mSampleRate * v5 / 1000;
-    if (v6->mPlayPosition != 0 && v6->mSampleFormat == 2) {
-        v6->mUnk_110_4 = 1;
+    player->mPlayPosition = (u64) player->mSampleRate * offsetMs / 1000;
+    if (player->mPlayPosition != 0 && player->mSampleFormat == 2) {
+        player->mSkipPending = 1;
     } else {
-        v6->mUnk_110_4 = 0;
+        player->mSkipPending = 0;
     }
-    v6->mFinishCounter = 4;
-    v6->mUnk_110_5 = 0;
-    v6->mPlayFlag = 0;
-    v6->mPrepareFlag = 0;
-    v6->mStartFlag = 0;
-    v6->mFadeOutFlag = 0;
-    v6->mCommandCount = 0;
-    v6->mDataCallback = (void (*)(s32, s32, u8 **, u32, s32, s32)) a6;
-    v6->mDataCallbackArg = a7;
-    v6->mNextStrmCallback = a8;
-    v6->mNextStrmArg = a9;
-    v6->mStrmNo = v4;
-    v6->mAppliedVolume = 0;
-    v6->mInitVolume = a1->mVolume;
-    v6->mVolume = 0x7f;
-    NNSi_SndFaderInit(&v6->mFader);
-    NNSi_SndFaderSet(&v6->mFader, 0x7f00, 1);
-    switch (v6->mSampleFormat) {
+    player->mFinishCounter = 4;
+    player->mEndFlag = 0;
+    player->mPlayFlag = 0;
+    player->mPrepareFlag = 0;
+    player->mStartFlag = 0;
+    player->mFadeOutFlag = 0;
+    player->mCommandCount = 0;
+    player->mDataCallback = (void (*)(s32, s32, u8 **, u32, s32, s32)) callback;
+    player->mDataCallbackArg = callbackArg;
+    player->mNextStrmCallback = nextCallback;
+    player->mNextStrmArg = nextArg;
+    player->mStrmNo = strmNo;
+    player->mAppliedVolume = 0;
+    player->mInitVolume = info->mVolume;
+    player->mVolume = 0x7f;
+    NNSi_SndFaderInit(&player->mFader);
+    NNSi_SndFaderSet(&player->mFader, 0x7f00, 1);
+    switch (player->mSampleFormat) {
         case 0:
-            v7 = 0;
+            format = 0;
             break;
         case 1:
         case 2:
-            v7 = 1;
+            format = 1;
             break;
     }
-    v8 = v6->mChannelCount;
-    if (a1->mFlags & 1) {
-        v8 = 2;
+    channelCount = player->mChannelCount;
+    if (info->mFlags & 1) {
+        channelCount = 2;
     }
-    if (v8 > v6->mChannelCapacity) {
-        v8 = v6->mChannelCapacity;
+    if (channelCount > player->mChannelCapacity) {
+        channelCount = player->mChannelCapacity;
     }
-    v6->mUnk_110_6 = v8 == 1;
-    if (!AllocStrmPlayerChannels(v6, v8, v6->mPlayerChannelNo)) {
-        v6->mCloseFunc(v6);
-        FreePlayer(v6);
+    player->mMonoFlag = channelCount == 1;
+    if (!AllocStrmPlayerChannels(player, channelCount, player->mPlayerChannelNo)) {
+        player->mCloseFunc(player);
+        FreePlayer(player);
         return FALSE;
     }
-    if (!SetupStrm(&v6->mStream, v7, v6->mBuffer, v6->mBufferSize * v8 / v6->mChannelCapacity, v6->mChannelTimer, 4,
-                   QueueLoadCommand, v6)) {
-        FreeChannel(v6);
-        v6->mCloseFunc(v6);
-        FreePlayer(v6);
+    if (!SetupStrm(&player->mStream, format, player->mBuffer, player->mBufferSize * channelCount / player->mChannelCapacity, player->mChannelTimer, 4,
+                   QueueLoadCommand, player)) {
+        FreeChannel(player);
+        player->mCloseFunc(player);
+        FreePlayer(player);
         return FALSE;
     }
-    if (v8 == 2) {
-        SetStrmChannelPan(&v6->mStream, 0, 0);
-        SetStrmChannelPan(&v6->mStream, 1, 0x7f);
+    if (channelCount == 2) {
+        SetStrmChannelPan(&player->mStream, 0, 0);
+        SetStrmChannelPan(&player->mStream, 1, 0x7f);
     }
     return TRUE;
 }

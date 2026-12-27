@@ -21,51 +21,51 @@
 u8 prev_fid = 0xff;
 
 s32 MBi_CommParentSendDLFileInfo(void) {
-    ParentMessage b0;
-    u8 b6[16];
-    u16 v1;
-    u8 v2;
-    u8 v3;
-    s8 v4;
-    u16 v5;
-    u8 *v6;
+    ParentMessage message;
+    u8 requestCounts[16];
+    u16 aid;
+    u8 fid;
+    u8 searchCount;
+    s8 candidateFile;
+    u16 childMask;
+    u8 *sendBlock;
 
-    v4 = -1;
-    v5 = 0;
-    MI_CpuFill8(b6, 0, sizeof(b6));
-    for (v1 = 1; v1 <= 15; v1++) {
-        if (mbc->mPCommState[v1 - 1] == 5) {
-            b6[mbc->mChildEntryIndex[v1 - 1]]++;
+    candidateFile = -1;
+    childMask = 0;
+    MI_CpuFill8(requestCounts, 0, sizeof(requestCounts));
+    for (aid = 1; aid <= 15; aid++) {
+        if (mbc->mPCommState[aid - 1] == 5) {
+            requestCounts[mbc->mChildEntryIndex[aid - 1]]++;
         }
     }
-    v2 = prev_fid;
-    for (v3 = 0; v3 < 16; v3++) {
-        v2 = (v2 + 1) % 16;
-        if (mbc->mFiles[v2].mEntryUsed != 0) {
-            if (b6[v2] != 0) {
-                v4 = v2;
+    fid = prev_fid;
+    for (searchCount = 0; searchCount < 16; searchCount++) {
+        fid = (fid + 1) % 16;
+        if (mbc->mFiles[fid].mEntryUsed != 0) {
+            if (requestCounts[fid] != 0) {
+                candidateFile = fid;
                 break;
             }
         }
     }
-    if (v4 == -1) {
+    if (candidateFile == -1) {
         return 0x15;
     }
-    prev_fid = v4;
-    for (v1 = 1; v1 <= 15; v1++) {
-        if (mbc->mPCommState[v1 - 1] == 5) {
-            if (v4 == mbc->mChildEntryIndex[v1 - 1]) {
-                v5 |= 1 << v1;
+    prev_fid = candidateFile;
+    for (aid = 1; aid <= 15; aid++) {
+        if (mbc->mPCommState[aid - 1] == 5) {
+            if (candidateFile == mbc->mChildEntryIndex[aid - 1]) {
+                childMask |= 1 << aid;
             }
         }
     }
-    b0.mKind = 3;
-    b0.mFid = v4;
-    v6 = MBi_MakeParentSendBuffer(&b0, mbc->mSendBuffer);
-    if (v6 != 0) {
-        MI_CpuCopy8(&mbc->mFiles[v4].mDownloadInfo, v6, 0xe4);
+    message.mKind = 3;
+    message.mFid = candidateFile;
+    sendBlock = MBi_MakeParentSendBuffer(&message, mbc->mSendBuffer);
+    if (sendBlock != 0) {
+        MI_CpuCopy8(&mbc->mFiles[candidateFile].mDownloadInfo, sendBlock, 0xe4);
     }
-    return MBi_BlockHeaderEnd(0xea, v5, mbc);
+    return MBi_BlockHeaderEnd(0xea, childMask, mbc);
 }
 
 void MBi_ReloadCache(DataRangeLoadJob *a0) {
@@ -73,7 +73,7 @@ void MBi_ReloadCache(DataRangeLoadJob *a0) {
     MBiCacheInfo *v2;
     FSArchive *v3;
     void *v4;
-    s32 v5;
+    s32 start;
     u8 sp4[72];
 
     v1 = a0->mDataRangeTable;
@@ -84,8 +84,8 @@ void MBi_ReloadCache(DataRangeLoadJob *a0) {
         v3 = v1->mArchive;
     }
     FS_InitFile(v4);
-    v5 = v2->mSrc;
-    if (FS_OpenFileDirect((FSFile *) sp4, v3, v5, v5 + v2->mLen, -1) != 0) {
+    start = v2->mSrc;
+    if (FS_OpenFileDirect((FSFile *) sp4, v3, start, start + v2->mLen, -1) != 0) {
         if (v2->mLen == FS_ReadFile((FSFile *) sp4, v2->mPtr, v2->mLen)) {
             v2->mState = 2;
         }

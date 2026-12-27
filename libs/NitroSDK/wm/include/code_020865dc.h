@@ -11,25 +11,25 @@
 
 // Buffer of 0x820 bytes handed to the data-sharing calls: four 0x200-byte sets, then the session state.
 typedef struct {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04[0x1fc];
+    /* 00 */ u16 mAidBitmap;
+    /* 02 */ u16 mArrivedMembers;
+    /* 04 */ u8 mData[0x1fc];
 } WMDataSet;
 
 typedef struct {
-    /* 000 */ WMDataSet mUnk_000[4];
-    /* 800 */ u16 mUnk_800[4];
-    /* 808 */ u16 mUnk_808;
-    /* 80a */ u16 mUnk_80a;
-    /* 80c */ u16 mUnk_80c;
-    /* 80e */ u16 mUnk_80e;
-    /* 810 */ u16 mUnk_810;
-    /* 812 */ u16 mUnk_812;
-    /* 814 */ u16 mUnk_814;
-    /* 816 */ u16 mUnk_816;
-    /* 818 */ u16 mUnk_818;
-    /* 81a */ u16 mUnk_81a;
-    /* 81c */ u16 mUnk_81c;
+    /* 000 */ WMDataSet mDs[4];
+    /* 800 */ u16 mSeqNum[4];
+    /* 808 */ u16 mWriteIndex;
+    /* 80a */ u16 mSendIndex;
+    /* 80c */ u16 mReadIndex;
+    /* 80e */ u16 mMemberMask;
+    /* 810 */ u16 mMemberDataSize;
+    /* 812 */ u16 mStationNumber;
+    /* 814 */ u16 mDataSetLength;
+    /* 816 */ u16 mPort;
+    /* 818 */ u16 mDoubleMode;
+    /* 81a */ u16 mCurrentSeqNum;
+    /* 81c */ u16 mStatus;
     /* 81e */ u16 mUnk_81e;
 } WMDataSharing;
 
@@ -79,13 +79,13 @@ int WM_StartDataSharing(WMDataSharing *dsInfo, u16 port, u16 aidBitmap, u16 data
 
 typedef struct {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mResultCode;
     /* 04 */ u8 pad_04[0x6];
-    /* 0a */ u16 mUnk_0a;
+    /* 0a */ u16 mPort;
     /* 0c */ u8 pad_0c[0xe];
     /* 1a */ u16 mUnk_1a;
     /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ void *mUnk_20;
+    /* 20 */ void *mArg;
 } Unk02086bc0;
 
 #ifdef __cplusplus

@@ -34,7 +34,7 @@ typedef struct ACFL {
     /* 01 */ u8 mApType;
     /* 02 */ u8 mRssi;
     /* 03 */ u8 mChannel : 7;
-    /* 03 */ u8 mUnk_03_7 : 1;
+    /* 03 */ u8 mSkipSearch : 1;
 } ACFL;
 
 // One saved connection entry: ISP login, SSIDs, WEP keys and the IP, gateway and DNS addresses.

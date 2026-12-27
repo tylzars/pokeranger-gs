@@ -14,7 +14,7 @@ extern "C" {
 extern NNSFndList sPrioList;
 
 void NNS_SndHandleInit(NNSSndSeqPlayer **handle);
-s32 func_0206cbc4(s32 a0);
+s32 CountSeqPlayersBySeqNo(s32 a0);
 
 #ifdef __cplusplus
 }

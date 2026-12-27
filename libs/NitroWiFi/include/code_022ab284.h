@@ -16,7 +16,7 @@ void WcmWmcbScanEx(WMStartScanExCallback *callback);
 void WcmWmcbEndScan(WirelessMessage *callback);
 void WcmWmcbConnect(WirelessMessage *callback);
 void WcmWmcbDisconnect(WirelessMessage *callback);
-void WcmWmcbStartDCF(WirelessMessage *a0);
+void WcmWmcbStartDCF(WirelessMessage *callback);
 void WcmWmcbEndDCF(WirelessMessage *callback);
 void WcmWmcbReset(WirelessMessage *callback);
 

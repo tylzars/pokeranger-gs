@@ -8,7 +8,7 @@ s32 InitBeaconRadio(void) {
     s32 v1;
 
     SetBeaconState(3);
-    v1 = ((s32(*)()) func_02085864)(data_ov027_020eac80.mBeaconDownload, ReceiveBeaconInitReply,
+    v1 = ((s32(*)()) InitializeWmWithFlags)(data_ov027_020eac80.mBeaconDownload, ReceiveBeaconInitReply,
                                     2, 0);
     if (v1 == 2) {
         return 1;

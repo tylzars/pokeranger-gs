@@ -8,7 +8,7 @@ struct CommandListWriter;
 extern "C" {
 #endif
 
-void func_02074b2c(struct CommandListWriter *a0, s32 a1);
+void WriteCommandListMultMtx43(struct CommandListWriter *a0, s32 a1);
 
 #ifdef __cplusplus
 }

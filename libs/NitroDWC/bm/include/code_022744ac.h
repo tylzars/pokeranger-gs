@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 WriteFlaggedNvramEntries(s32 a0, s32 *a1, s32 a2);
+s32 WriteFlaggedNvramEntries(s32 data, s32 *flags, s32 verifyBuffer);
 
 #ifdef __cplusplus
 }

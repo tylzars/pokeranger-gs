@@ -18,10 +18,10 @@ void Unk02002ea8Z::func_02002ea8(FSFile *a1, s32 a2, struct Unk0200bb78 **a3, s3
             MI_InitUncompContextLZ(&mContext.mLz, (u8 *) mUnk_04, &mHeader);
             break;
         case 0x20:
-            func_0207a2f0(&mContext.mHuffman, (u8 *) mUnk_04, &mHeader);
+            InitHuffmanUncompContext(&mContext.mHuffman, (u8 *) mUnk_04, &mHeader);
             break;
         case 0x30:
-            func_0207a280(&mContext.mRl, (u8 *) mUnk_04, &mHeader);
+            InitRunLengthUncompContext(&mContext.mRl, (u8 *) mUnk_04, &mHeader);
             break;
     }
     mUnk_230 = 1;
@@ -51,7 +51,7 @@ void Unk02002ea8Z::func_02002f8c() {
         mUnk_230 = 0;
         return;
     }
-    if (func_0207a570(&mContext.mHuffman, &data_020aa2e0, v1) == 0) {
+    if (ReadUncompHuffman(&mContext.mHuffman, &data_020aa2e0, v1) == 0) {
         mUnk_230 = 2;
     } else {
         mUnk_230 = 1;
@@ -69,7 +69,7 @@ void Unk02002ea8Z::func_02002fec() {
     if (v1 <= 0) {
         mUnk_230 = 0;
     }
-    if (func_0207a338(&mContext.mRl, &data_020aa2e0, v1) == 0) {
+    if (ReadUncompRunLength8(&mContext.mRl, &data_020aa2e0, v1) == 0) {
         mUnk_230 = 2;
     }
 }

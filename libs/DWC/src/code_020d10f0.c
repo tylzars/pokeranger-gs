@@ -10,11 +10,11 @@ s32 GetShareBufferSize();
 s32 GetShareBuffer();
 s32 func_ov027_020d20d8();
 
-const struct CommandHandler data_ov027_020e9f7c[2] = {
+const struct CommandHandler gShareCommands[2] = {
     {ReceiveShareData, GetShareBufferSize, GetShareBuffer}, {func_ov027_020d20d8, GetZeroCommandSize, 0}};
 
-void CreateShareCommandTable(s32 a0) {
-    CreateCommandTable(data_ov027_020e9f7c, 2, a0);
+void CreateShareCommandTable(s32 context) {
+    CreateCommandTable(gShareCommands, 2, context);
 }
 
 void *func_020010ec(s32 a0, s32 a1);
@@ -22,18 +22,18 @@ void *func_020010ec(s32 a0, s32 a1);
 void CreatePlayerTable(void) {
     s32 i;
 
-    if (data_ov027_020eac90 != 0) {
+    if (gPlayerTable != 0) {
         return;
     }
-    data_ov027_020eac90 = func_020010ec(sizeof(struct PlayerTable), 4);
-    MI_CpuFill8(data_ov027_020eac90, 0, sizeof(struct PlayerTable));
+    gPlayerTable = func_020010ec(sizeof(struct PlayerTable), 4);
+    MI_CpuFill8(gPlayerTable, 0, sizeof(struct PlayerTable));
     for (i = 0; i < 8; i++) {
-        data_ov027_020eac90->mPlayerData[i] = &data_ov027_020eac90->mPlayers[i].mData;
+        gPlayerTable->mPlayerData[i] = &gPlayerTable->mPlayers[i].mData;
         ResetPlayerSlot(i);
     }
-    data_ov027_020eac90->mUnk_398 = 0;
-    data_ov027_020eac90->mHasOtherPlayer = 0;
-    data_ov027_020eac90->mLastAid = 0;
+    gPlayerTable->mUnk_398 = 0;
+    gPlayerTable->mHasOtherPlayer = 0;
+    gPlayerTable->mLastAid = 0;
 }
 
-struct PlayerTable *data_ov027_020eac90;
+struct PlayerTable *gPlayerTable;

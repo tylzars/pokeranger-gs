@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void NNSi_G2dTextCanvasDrawText(TextCanvas *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 *a5, TextDirection a6);
+void NNSi_G2dTextCanvasDrawText(TextCanvas *txn, s32 drawX, s32 drawY, s32 color, u32 flags, u8 *txt, TextDirection direction);
 
 #ifdef __cplusplus
 }

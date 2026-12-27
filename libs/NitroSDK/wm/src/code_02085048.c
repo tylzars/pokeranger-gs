@@ -22,7 +22,7 @@ s32 WM_SetIndCallback(WirelessMessageCallback callback) {
         OS_RestoreInterrupts(e);
         return r;
     }
-    GetSystemWork()->mUnk_0c8 = callback;
+    GetSystemWork()->mIndicationCallback = callback;
     OS_RestoreInterrupts(e);
     return 0;
 }
@@ -35,15 +35,15 @@ int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg) {
     if (callback != 0) {
         MI_CpuFill8(&enabled, 0, sizeof(enabled));
         enabled.id = 0x82;
-        enabled.mUnk_02 = 0;
-        enabled.mUnk_04 = 0x19;
-        enabled.mUnk_06 = port;
-        enabled.mUnk_08 = 0;
-        enabled.mUnk_0c = 0;
-        enabled.mUnk_10 = 0;
-        enabled.mUnk_1a = 0xffff;
-        enabled.mUnk_1c = arg;
-        enabled.mUnk_12 = 0;
+        enabled.mResultCode = 0;
+        enabled.mState = 0x19;
+        enabled.mPort = port;
+        enabled.mRecvBuf = 0;
+        enabled.mData = 0;
+        enabled.mLength = 0;
+        enabled.mSeqNo = 0xffff;
+        enabled.mArg = arg;
+        enabled.mAid = 0;
         OS_GetMacAddress(enabled.mac);
     }
     e = OS_DisableInterrupts();
@@ -56,8 +56,8 @@ int WM_SetPortCallback(u32 port, WirelessMessageCallback callback, void *arg) {
     w->indCb[port] = callback;
     w->indArg[port] = arg;
     if (callback != 0) {
-        enabled.mUnk_22 = WM_GetConnectedAIDs();
-        enabled.mUnk_20 = WM_GetAID();
+        enabled.mConnectedBitmap = WM_GetConnectedAIDs();
+        enabled.mOwnIndex = WM_GetAID();
         callback((struct WirelessMessage *) &enabled);
     }
     OS_RestoreInterrupts(e);

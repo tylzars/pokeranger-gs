@@ -18,88 +18,88 @@ void NNSi_SndCaptureInit(void) {
 }
 
 void NNSi_SndCaptureMain(void) {
-    CaptureParam *v1;
-    s32 v2;
-    s32 v3;
+    CaptureParam *capture;
+    s32 isFinished;
+    s32 volume;
 
-    v1 = &data_020c503c.mParam;
+    capture = &data_020c503c.mParam;
     if (data_020c503c.mParam.mActiveFlag == 0) {
         return;
     }
-    if (v1->mType != 0) {
+    if (capture->mType != 0) {
         return;
     }
-    NNSi_SndFaderUpdate(&v1->mFader);
-    if (v1->mFadeOutFlag != 0 && (v2 = NNSi_SndFaderIsFinished(&v1->mFader)) != 0) {
+    NNSi_SndFaderUpdate(&capture->mFader);
+    if (capture->mFadeOutFlag != 0 && (isFinished = NNSi_SndFaderIsFinished(&capture->mFader)) != 0) {
         NNSi_SndCaptureStop();
         return;
     }
-    v3 = NNSi_SndFaderGet(&v1->mFader) >> 8;
-    if (v3 == v1->mVolume) {
+    volume = NNSi_SndFaderGet(&capture->mFader) >> 8;
+    if (volume == capture->mVolume) {
         return;
     }
-    SND_SetChannelVolume(v1->mPlayChBitMask, v3, 0);
-    v1->mVolume = v3;
+    SND_SetChannelVolume(capture->mPlayChBitMask, volume, 0);
+    capture->mVolume = volume;
 }
 
 void NNSi_SndCaptureStop(void) {
-    CaptureParam *v1;
-    s32 v2;
-    u32 v3;
+    CaptureParam *capture;
+    s32 hasAlarm;
+    u32 tag;
 
-    v1 = &data_020c503c.mParam;
+    capture = &data_020c503c.mParam;
     if (data_020c503c.mParam.mActiveFlag == 0) {
         return;
     }
-    v2 = v1->mAlarmNo >= 0;
-    SND_StopTimer(v1->mPlayChBitMask, v1->mCapBitMask, v2 != 0 ? 1 << v1->mAlarmNo : 0, 0);
-    if (v2 != 0) {
-        v3 = SND_GetCurrentCommandTag();
+    hasAlarm = capture->mAlarmNo >= 0;
+    SND_StopTimer(capture->mPlayChBitMask, capture->mCapBitMask, hasAlarm != 0 ? 1 << capture->mAlarmNo : 0, 0);
+    if (hasAlarm != 0) {
+        tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
-        SND_WaitForCommandProc(v3);
+        SND_WaitForCommandProc(tag);
         while (OS_ReceiveMessage(&data_020c4ffc.mQueue, 0, 0) != 0) {
         }
     }
-    if (v1->mCapBitMask != 0) {
-        NNS_SndUnlockCapture(v1->mCapBitMask);
+    if (capture->mCapBitMask != 0) {
+        NNS_SndUnlockCapture(capture->mCapBitMask);
     }
-    if (v1->mChBitMask != 0) {
-        NNS_SndUnlockChannel(v1->mChBitMask);
+    if (capture->mChBitMask != 0) {
+        NNS_SndUnlockChannel(capture->mChBitMask);
     }
-    if (v2 != 0) {
-        NNS_SndFreeAlarm(v1->mAlarmNo);
+    if (hasAlarm != 0) {
+        NNS_SndFreeAlarm(capture->mAlarmNo);
     }
-    if (v1->mType == 1) {
+    if (capture->mType == 1) {
         SND_SetOutputSelector(0, 0, 0, 0);
     }
-    v1->mActiveFlag = 0;
+    capture->mActiveFlag = 0;
 }
 
 void NNSi_SndCaptureBeginSleep(void) {
-    CaptureParam *v1;
-    u32 v2;
+    CaptureParam *capture;
+    u32 tag;
 
-    v1 = &data_020c503c.mParam;
+    capture = &data_020c503c.mParam;
     if (data_020c503c.mParam.mActiveFlag == 0) {
         return;
     }
-    SND_StopTimer(v1->mPlayChBitMask, v1->mCapBitMask, v1->mAlarmNo >= 0 ? 1 << v1->mAlarmNo : 0, 0);
-    v2 = SND_GetCurrentCommandTag();
+    SND_StopTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0, 0);
+    tag = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
-    SND_WaitForCommandProc(v2);
+    SND_WaitForCommandProc(tag);
 }
 
 void NNSi_SndCaptureEndSleep(void) {
-    CaptureParam *v1;
+    CaptureParam *capture;
 
-    v1 = &data_020c503c.mParam;
+    capture = &data_020c503c.mParam;
     if (data_020c503c.mParam.mActiveFlag == 0) {
         return;
     }
-    v1->mCurBuffer = 0;
-    MIi_CpuClear32(0, v1->mBufferL, v1->mBufLen);
-    MIi_CpuClear32(0, v1->mBufferR, v1->mBufLen);
-    DC_FlushRange(v1->mBufferL, v1->mBufLen);
-    DC_FlushRange(v1->mBufferR, v1->mBufLen);
-    SND_StartTimer(v1->mPlayChBitMask, v1->mCapBitMask, v1->mAlarmNo >= 0 ? 1 << v1->mAlarmNo : 0, 0);
+    capture->mCurBuffer = 0;
+    MIi_CpuClear32(0, capture->mBufferL, capture->mBufLen);
+    MIi_CpuClear32(0, capture->mBufferR, capture->mBufLen);
+    DC_FlushRange(capture->mBufferL, capture->mBufLen);
+    DC_FlushRange(capture->mBufferR, capture->mBufLen);
+    SND_StartTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0, 0);
 }

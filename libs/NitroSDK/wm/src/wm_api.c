@@ -9,7 +9,7 @@ u16 WM_GetAID(void) {
     WMArm9Buf *w = wmInitialized.work;
     u16 r;
     if (w != 0) {
-        r = w->mUnk_150;
+        r = w->mMyAid;
     } else {
         r = 0;
     }

@@ -9,7 +9,7 @@
 #include "code_020d5344.h"
 #include "code_020d261c.h"
 
-s32 func_ov027_020d2ce4(s32 a0) {
+s32 LoopForever(s32 a0) {
     while (TRUE) {
     }
 }
@@ -27,49 +27,49 @@ s32 CreateTransferWork(s32 a0, s32 a1) {
     s32 v8;
 
     v1 = 0;
-    data_ov027_020eaca8.mUpdated = v1;
+    gTransferState.mUpdated = v1;
     if (a0 != 0) {
         v2 = GetModeMaxEntry((u16) GetSessionMode()) + 1;
-        if (data_ov027_020eaca8.mWork) {
+        if (gTransferState.mWork) {
             return 1;
         }
         CreateSyncWork(v1);
         v3 = func_020010ec(0x688, 4);
-        data_ov027_020eaca8.mWork = v3;
+        gTransferState.mWork = v3;
         MI_CpuFill8(v3, v1, 0x688);
-        data_ov027_020eaca8.mWork->mRingSize = a1 + 0x40;
-        data_ov027_020eaca8.mWork->mRelayState = v1;
-        data_ov027_020eaca8.mWork->mUnk_67a = 0x1b;
-        data_ov027_020eaca8.mWork->mParentRecvRingData = func_020010ec(data_ov027_020eaca8.mWork->mRingSize << 1, 4);
-        data_ov027_020eaca8.mWork->mCommandBuf = func_020010ec(data_ov027_020eaca8.mWork->mRingSize, 4);
-        data_ov027_020eaca8.mWork->mRecvRingData = func_020010ec(v2 * data_ov027_020eaca8.mWork->mRingSize, 4);
-        data_ov027_020eaca8.mWork->mRelayRingData = func_020010ec(v2 * data_ov027_020eaca8.mWork->mRingSize, 4);
+        gTransferState.mWork->mRingSize = a1 + 0x40;
+        gTransferState.mWork->mRelayState = v1;
+        gTransferState.mWork->mUnk_67a = 0x1b;
+        gTransferState.mWork->mParentRecvRingData = func_020010ec(gTransferState.mWork->mRingSize << 1, 4);
+        gTransferState.mWork->mCommandBuf = func_020010ec(gTransferState.mWork->mRingSize, 4);
+        gTransferState.mWork->mRecvRingData = func_020010ec(v2 * gTransferState.mWork->mRingSize, 4);
+        gTransferState.mWork->mRelayRingData = func_020010ec(v2 * gTransferState.mWork->mRingSize, 4);
         if (GetSessionMode() == 0xa) {
-            v4 = data_ov027_020eaca8.mWork;
+            v4 = gTransferState.mWork;
             InitCommandQueue(&v4->mSendQueue, 0x64, &v4->mSendRing);
-            v5 = data_ov027_020eaca8.mWork;
+            v5 = gTransferState.mWork;
             InitCommandQueue(&v5->mParentSendQueue, 0x320, &v5->mParentSendRing);
         } else {
-            v6 = data_ov027_020eaca8.mWork;
+            v6 = gTransferState.mWork;
             InitCommandQueue(&v6->mSendQueue, 0x14, &v6->mSendRing);
-            v7 = data_ov027_020eaca8.mWork;
+            v7 = gTransferState.mWork;
             InitCommandQueue(&v7->mParentSendQueue, 0x118, &v7->mParentSendRing);
         }
     } else {
         v1 = 1;
     }
     v8 = 0;
-    data_ov027_020eaca8.mWork->mConnectedBitmap = v8;
+    gTransferState.mWork->mConnectedBitmap = v8;
     do {
-        data_ov027_020eaca8.mWork->mSkipFirst[8 + v8] = 0xff;
+        gTransferState.mWork->mSkipFirst[8 + v8] = 0xff;
         v8++;
     } while (v8 < 4);
     if (v1 == 0) {
         func_ov027_020d2f00();
     }
-    SeedRandomFromClock(&data_ov027_020eaca8.mWork->mRand);
-    data_ov027_020eaca8.mWork->mUnk_683 = 0;
+    SeedRandomFromClock(&gTransferState.mWork->mRand);
+    gTransferState.mWork->mUnk_683 = 0;
     return 1;
 }
 
-struct SessionCommGlobals data_ov027_020eaca8;
+struct SessionCommGlobals gTransferState;

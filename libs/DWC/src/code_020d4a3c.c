@@ -13,7 +13,7 @@ s32 QueueCommand(s32 command, u8 *data, s32 size) {
     if (IsAidConnected(GetOwnAid()) == 0 && IsAlone() == 0) {
         return 0;
     }
-    if (AddQueueCommand(&data_ov027_020eaca8.mWork->mSendQueue, command, data, size, 1, 0) != 0) {
+    if (AddQueueCommand(&gTransferState.mWork->mSendQueue, command, data, size, 1, 0) != 0) {
         return 1;
     }
     if (GetSessionMode() == 0xa) {
@@ -26,7 +26,7 @@ s32 QueueCommandCopy(s32 command, u8 *data, s32 size) {
     if (IsAidConnected(GetOwnAid()) == 0 && IsAlone() == 0) {
         return 0;
     }
-    if (AddQueueCommand(&data_ov027_020eaca8.mWork->mSendQueue, command, data, size, 1, 1) != 0) {
+    if (AddQueueCommand(&gTransferState.mWork->mSendQueue, command, data, size, 1, 1) != 0) {
         return 1;
     }
     if (GetSessionMode() == 0xa) {
@@ -45,7 +45,7 @@ s32 QueueParentCommand(s32 command, u8 *data, s32 size) {
     if (GetRelayState() == 1) {
         return QueueCommand(command, data, size);
     }
-    if (AddQueueCommand(&data_ov027_020eaca8.mWork->mParentSendQueue, command, data, size, 1, 0) != 0) {
+    if (AddQueueCommand(&gTransferState.mWork->mParentSendQueue, command, data, size, 1, 0) != 0) {
         return 1;
     }
     if (GetSessionMode() == 0xa) {
@@ -65,7 +65,7 @@ s32 QueueParentCommandCopy(s32 command, u8 *data, s32 size) {
     if (GetRelayState() == 1) {
         return QueueCommandCopy(command, data, size);
     }
-    if (AddQueueCommand(&data_ov027_020eaca8.mWork->mParentSendQueue, command, data, size, 1, 1) != 0) {
+    if (AddQueueCommand(&gTransferState.mWork->mParentSendQueue, command, data, size, 1, 1) != 0) {
         return 1;
     }
     if (GetSessionMode() == 0xa) {

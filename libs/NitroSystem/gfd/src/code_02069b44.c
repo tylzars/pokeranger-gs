@@ -67,5 +67,5 @@ void NNS_GfdResetLnkPlttVramState(void) {
         NNSi_GfdInitLnkVramBlockPool(gPlttVramManager.mWorkHead, gPlttVramManager.mSzByteManagementWork >> 4);
     NNSi_GfdInitLnkVramMan(&gPlttVramManager.mMgr);
     NNSi_GfdAddNewFreeBlock(&gPlttVramManager.mMgr, &gPlttVramManager.mBlockList, 0, gPlttVramManager.mSzByte);
-    func_0206969c(&gPlttVramManager.mMgr, &gPlttVramManager.mBlockList);
+    MergeFreeVramBlocks(&gPlttVramManager.mMgr, &gPlttVramManager.mBlockList);
 }

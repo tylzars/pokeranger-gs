@@ -3,14 +3,14 @@
 #include "code_020d11a0.h"
 
 struct PlayerProfile *GetPlayerData(s32 aid) {
-    if (data_ov027_020eac90 == 0) {
+    if (gPlayerTable == 0) {
         return 0;
     }
-    switch (data_ov027_020eac90->mPlayerState[aid]) {
+    switch (gPlayerTable->mPlayerState[aid]) {
         case 1:
         case 2:
         case 3:
-            return data_ov027_020eac90->mPlayerData[aid];
+            return gPlayerTable->mPlayerData[aid];
     }
     return 0;
 }

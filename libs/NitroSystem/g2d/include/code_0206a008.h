@@ -26,8 +26,8 @@ typedef struct NNSG2dPaletteData {
 extern "C" {
 #endif
 
-s32 UnpackBgCharsFile(NNSG2dBinaryFileHeader *a0, NNSG2dCharacterData **a1);
-s32 GetUnpackedPaletteData(NNSG2dBinaryFileHeader *a0, NNSG2dPaletteData **a1);
+s32 UnpackBgCharsFile(NNSG2dBinaryFileHeader *file, NNSG2dCharacterData **charData);
+s32 GetUnpackedPaletteData(NNSG2dBinaryFileHeader *file, NNSG2dPaletteData **data);
 
 #ifdef __cplusplus
 }

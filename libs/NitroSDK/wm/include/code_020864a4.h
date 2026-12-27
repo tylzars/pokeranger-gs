@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 WM_SetDCFData(WirelessMessageCallback a0, const void *a1, void *a2, u16 a3);
+s32 WM_SetDCFData(WirelessMessageCallback callback, const void *destAdr, void *sendData, u16 sendDataSize);
 
 #ifdef __cplusplus
 }
@@ -18,7 +18,7 @@ s32 WM_SetDCFData(WirelessMessageCallback a0, const void *a1, void *a2, u16 a3);
 extern "C" {
 #endif
 
-s32 WM_EndDCF(WirelessMessageCallback a0);
+s32 WM_EndDCF(WirelessMessageCallback callback);
 
 #ifdef __cplusplus
 }

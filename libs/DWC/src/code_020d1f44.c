@@ -9,31 +9,31 @@ s32 IsAidConnected(s32 a0);
 s32 GetOwnAid(void);
 
 void SetShareUpdateFunc(void (*updateFunc)(void), s32 a1) {
-    data_ov027_020eaca0->mUpdateFunc = updateFunc;
-    data_ov027_020eaca0->mUnk_20 = a1;
+    gShareWork->mUpdateFunc = updateFunc;
+    gShareWork->mUnk_20 = a1;
 }
 
 void UpdateShareConnect(void) {
-    s32 v1;
-    s32 v2;
+    s32 i;
+    s32 clearValue;
 
     if (IsAidConnected(GetOwnAid()) == 0) {
         return;
     }
-    v2 = 0;
-    for (v1 = 0; v1 < 0x10; v1++) {
-        data_ov027_020eaca0->mUnk_3bd[v1] = v2;
+    clearValue = 0;
+    for (i = 0; i < 0x10; i++) {
+        gShareWork->mUnk_3bd[i] = clearValue;
     }
     SendOwnPlayerRecord();
     SetShareUpdateFunc(UpdateSharePlayerData, 0);
 }
 
 void UpdateSharePlayerData(void) {
-    u16 v1;
+    u16 aid;
 
-    for (v1 = 0; v1 < 0x10; v1++) {
-        if (data_ov027_020eaca0->mPlayerData[v1] == 0 && IsAidConnected(v1) == 1) {
-            data_ov027_020eaca0->mPlayerData[v1] = GetPlayerData(v1);
+    for (aid = 0; aid < 0x10; aid++) {
+        if (gShareWork->mPlayerData[aid] == 0 && IsAidConnected(aid) == 1) {
+            gShareWork->mPlayerData[aid] = GetPlayerData(aid);
         }
     }
 }
@@ -42,7 +42,7 @@ void UpdateShare(void) {
     struct PlayerExchangeWork *v1;
     void (*v2)(void);
 
-    v1 = data_ov027_020eaca0;
+    v1 = gShareWork;
     if (v1 != 0 && (v2 = v1->mUpdateFunc) != 0 && v1->mUnk_22 == 0) {
         v2();
     }
@@ -62,28 +62,28 @@ void SendShareData(void *data, s32 size) {
 }
 
 void ReceiveShareData(s32 aid) {
-    if (data_ov027_020eaca0->mSenderAid != aid) {
+    if (gShareWork->mSenderAid != aid) {
         return;
     }
-    data_ov027_020eaca0->mReceived = 1;
+    gShareWork->mReceived = 1;
 }
 
 s32 GetShareBufferSize(void) {
-    return sizeof(data_ov027_020eaca0->mRecvBuf);
+    return sizeof(gShareWork->mRecvBuf);
 }
 
 u8 *GetShareBuffer(void) {
-    return data_ov027_020eaca0->mRecvBuf;
+    return gShareWork->mRecvBuf;
 }
 
 void func_ov027_020d20d8(s32 a0) {
-    data_ov027_020eaca0->mUnk_3bd[a0] = 1;
+    gShareWork->mUnk_3bd[a0] = 1;
 }
 
 void EndShare(void) {
-    if (data_ov027_020eaca0 != 0) {
-        func_02001124(data_ov027_020eaca0);
+    if (gShareWork != 0) {
+        func_02001124(gShareWork);
     }
-    data_ov027_020eaca0 = 0;
+    gShareWork = 0;
     EndSession();
 }

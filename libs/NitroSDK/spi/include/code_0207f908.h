@@ -36,9 +36,9 @@ extern "C" {
 s32 OS_GetCpsrIrqBits(void);
 u32 OS_GetProcMode(void);
 
-void func_0207f928(void);
-void func_0207f968(void);
-void func_0207f9b8(void);
+void WaitPowerLockInIrqMode(void);
+void WaitPowerLockWithIrqOff(void);
+void WaitPowerLockWithIrqOffOrIrqMode(void);
 
 #ifdef __cplusplus
 }
@@ -71,7 +71,7 @@ void PMi_CommonCallback(int tag, u32 data, BOOL err);
 extern "C" {
 #endif
 
-s32 func_0207fb7c(s32 *a0, s32 a1);
+s32 SendPmPxiWordsAndWait(s32 *a0, s32 a1);
 
 #ifdef __cplusplus
 }
@@ -93,8 +93,8 @@ extern "C" {
 
 extern s32 (*data_020a9b1c[])(...);
 
-int func_0207fcc8(u32 a0, u32 a1, u16 *a2, void (*a3)(u32, u32 *), u32 *a4);
-int func_0207fd4c(u32 a0, u32 a1, u16 *a2);
+int SendPmCommandAsync(u32 a0, u32 a1, u16 *a2, void (*a3)(u32, u32 *), u32 *a4);
+int SendPmCommand(u32 a0, u32 a1, u16 *a2);
 
 #ifdef __cplusplus
 }
@@ -126,9 +126,9 @@ int PM_SetBackLightAsync(u32 target, u32 sw, void (*cb)(u32, u32 *), u32 *arg);
 extern "C" {
 #endif
 
-int PM_SetBackLight(u32 a0, u32 a1);
-s32 PM_ForceToPowerOffAsync(s32 (*a0)(...), s32 *a1);
-s32 func_0207ff38(void);
+int PM_SetBackLight(u32 target, u32 backlightSwitch);
+s32 PM_ForceToPowerOffAsync(s32 (*callback)(...), s32 *arg);
+s32 ForceToPowerOffAndWait(void);
 
 #ifdef __cplusplus
 }

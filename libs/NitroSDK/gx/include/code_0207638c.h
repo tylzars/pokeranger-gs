@@ -15,8 +15,8 @@ void GX_BeginLoadClearImage(void);
 void GX_LoadClearImageColor(const void *src, u32 size);
 void GX_LoadClearImageDepth(const void *src, u32 size);
 void GX_EndLoadClearImage(void);
-void InitCommandList(struct CommandListWriter *a0, void *a1, s32 a2);
-s32 FinishCommandList(struct CommandListWriter *a0);
+void InitCommandList(struct CommandListWriter *info, void *buffer, s32 length);
+s32 FinishCommandList(struct CommandListWriter *info);
 
 #ifdef __cplusplus
 }

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 WhStartMeasureChannel(s32 a0, s32 a1);
+s32 WhStartMeasureChannel(s32 callback, s32 channel);
 
 #ifdef __cplusplus
 }

@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-s32 WM_StartScanEx(WirelessMessageCallback a0, ScanExParam *a1);
+s32 WM_StartScanEx(WirelessMessageCallback callback, ScanExParam *param);
 
 #ifdef __cplusplus
 }

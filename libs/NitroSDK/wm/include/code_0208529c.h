@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *a0, u32 a1);
+WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid);
 
 #ifdef __cplusplus
 }

@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void InitStrmPlayers(s32 a0, s32 a1);
+void InitStrmPlayers(s32 threadPrio, s32 heap);
 
 #ifdef __cplusplus
 }

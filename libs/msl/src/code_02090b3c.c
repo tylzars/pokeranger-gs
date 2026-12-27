@@ -206,11 +206,11 @@ long StrtolBase10(const char *string) {
     return strtol(string, 0, 10);
 }
 
-s32 fwide(FILE *a0, s32 a1) {
-    if (!a0 || a0->mKind == 0) {
+s32 fwide(FILE *stream, s32 mode) {
+    if (!stream || stream->mKind == 0) {
         return 0;
     }
-    return fwide_inline(a0, a1);
+    return fwide_inline(stream, mode);
 }
 
 // Number of u16 elements before the 0 terminator.
@@ -662,18 +662,18 @@ const u8 data_020a19ec[128] = {
     0x5f, 0x60, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x4b, 0x4c, 0x4d, 0x4e, 0x4f, 0x50, 0x51,
     0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5a, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f};
 
-static inline s32 func_02091ef8_inline(s32 c) {
+static inline s32 CompareStringsIgnoreCase_inline(s32 c) {
     return (c < 0 || c >= 0x80) ? c : data_020a196c[c];
 }
-s32 func_02091ef8(u8 *a0, u8 *a1) {
+s32 CompareStringsIgnoreCase(u8 *a0, u8 *a1) {
     s32 v1;
     s32 v2;
     u32 v3;
     u32 v4;
 
     do {
-        v3 = func_02091ef8_inline(*a0++) & 0xff;
-        v4 = func_02091ef8_inline(*a1++) & 0xff;
+        v3 = CompareStringsIgnoreCase_inline(*a0++) & 0xff;
+        v4 = CompareStringsIgnoreCase_inline(*a1++) & 0xff;
         if (v3 < v4) {
             return -1;
         }

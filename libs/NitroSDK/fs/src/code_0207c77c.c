@@ -228,34 +228,34 @@ BOOL FS_RegisterArchiveName(FSArchive *archive, const char *name, u32 nameLen) {
     return result;
 }
 
-void FS_ReleaseArchiveName(FSArchive *a0) {
-    s32 v1;
-    FSArchive *v2;
-    FSArchive *v3;
+void FS_ReleaseArchiveName(FSArchive *archive) {
+    s32 savedInterrupts;
+    FSArchive *next;
+    FSArchive *prev;
 
-    if (a0->mName == 0) {
+    if (archive->mName == 0) {
         return;
     }
-    v1 = OS_DisableInterrupts();
-    v2 = a0->mNext;
-    if (v2 != 0) {
-        v2->mPrev = a0->mPrev;
+    savedInterrupts = OS_DisableInterrupts();
+    next = archive->mNext;
+    if (next != 0) {
+        next->mPrev = archive->mPrev;
     }
-    v3 = a0->mPrev;
-    if (v3 != 0) {
-        v3->mNext = a0->mNext;
+    prev = archive->mPrev;
+    if (prev != 0) {
+        prev->mNext = archive->mNext;
     }
-    a0->mName = 0;
-    a0->mPrev = 0;
-    a0->mNext = 0;
-    a0->mFlag &= ~1;
-    if (current_dir_pos.h.mArc == a0) {
+    archive->mName = 0;
+    archive->mPrev = 0;
+    archive->mNext = 0;
+    archive->mFlag &= ~1;
+    if (current_dir_pos.h.mArc == archive) {
         current_dir_pos.h.mArc = arc_list;
         current_dir_pos.h.mPos = 0;
         current_dir_pos.h.mIndex = 0;
         current_dir_pos.h.mOwnId = 0;
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(savedInterrupts);
 }
 
 OSIntrMode OS_RestoreInterrupts(OSIntrMode old);

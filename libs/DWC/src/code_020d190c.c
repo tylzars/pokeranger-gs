@@ -4,12 +4,12 @@
 void func_02001124(void *a0);
 
 void ReleaseLinkWork(void) {
-    if (data_ov027_020eac94.mWork->mUnk_d84 != 0) {
-        func_02001124(data_ov027_020eac94.mWork->mUnk_d84);
-        data_ov027_020eac94.mWork->mUnk_d84 = 0;
+    if (gLinkState.mWork->mUnk_d84 != 0) {
+        func_02001124(gLinkState.mWork->mUnk_d84);
+        gLinkState.mWork->mUnk_d84 = 0;
     }
-    if (data_ov027_020eac94.mWork != 0) {
-        func_02001124(data_ov027_020eac94.mWork);
+    if (gLinkState.mWork != 0) {
+        func_02001124(gLinkState.mWork);
     }
-    data_ov027_020eac94.mWork = 0;
+    gLinkState.mWork = 0;
 }

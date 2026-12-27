@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 void *OS_AllocFromArenaLo(OSArenaId arenaId, u32 size, s32 align);
-void func_02078624(void);
+void EnableDtcm(void);
 
 #ifdef __cplusplus
 }

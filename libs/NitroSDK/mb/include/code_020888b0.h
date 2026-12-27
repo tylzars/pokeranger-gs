@@ -14,9 +14,9 @@ extern "C" {
 
 extern const SegmentRange data_020a1954[3];
 extern const SegmentRange *data_020a9b5c;
-extern u8 data_020a9b60[];
+extern u8 gSegmentRomArchiveName[];
 
-BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2);
+BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize);
 
 #ifdef __cplusplus
 }

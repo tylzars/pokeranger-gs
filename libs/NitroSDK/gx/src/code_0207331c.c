@@ -1,6 +1,6 @@
 #include "code_0207331c.h"
 
-s32 func_0207331c(vu16 *a0) {
+s32 GetMasterBrightnessValue(vu16 *a0) {
     s32 v = (u16) (*a0 & 0xc000);
     if (v == 0) {
         return 0;

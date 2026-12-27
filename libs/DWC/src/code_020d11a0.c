@@ -15,24 +15,24 @@ void func_02001124(void *a0);
 void ReleasePlayerTable(void) {
     s32 i;
 
-    if (data_ov027_020eac90 == 0) {
+    if (gPlayerTable == 0) {
         return;
     }
     for (i = 0; i < 8; i++) {
-        data_ov027_020eac90->mPlayerData[i] = 0;
+        gPlayerTable->mPlayerData[i] = 0;
     }
-    if (data_ov027_020eac90 != 0) {
-        func_02001124(data_ov027_020eac90);
+    if (gPlayerTable != 0) {
+        func_02001124(gPlayerTable);
     }
-    data_ov027_020eac90 = 0;
+    gPlayerTable = 0;
 }
 
 void SendOwnPlayerRecord(void) {
-    s32 v1;
+    s32 aid;
 
-    v1 = GetOwnAid();
-    OS_GetMacAddress(data_ov027_020eac90->mPlayers[v1].mMacAddress);
-    QueueCommandCopy(3, data_ov027_020eac90->mPlayers[v1].pad_00, sizeof(struct PlayerEntry));
+    aid = GetOwnAid();
+    OS_GetMacAddress(gPlayerTable->mPlayers[aid].mMacAddress);
+    QueueCommandCopy(3, gPlayerTable->mPlayers[aid].pad_00, sizeof(struct PlayerEntry));
 }
 
 s32 GetPlayerRecordSize(void) {
@@ -40,59 +40,59 @@ s32 GetPlayerRecordSize(void) {
 }
 
 void func_ov027_020d1248(void) {
-    if (data_ov027_020eac90 != 0) {
-        data_ov027_020eac90->mUnk_398 = 1;
+    if (gPlayerTable != 0) {
+        gPlayerTable->mUnk_398 = 1;
     }
 }
 
 void ReceivePlayerRecordForAid(s32 aid, s32 size, struct PlayerEntry *player) {
-    if (data_ov027_020eac90 == 0) {
+    if (gPlayerTable == 0) {
         return;
     }
     if (player->mData.mUnk_19 != 2) {
         WM_Disconnect(0, (u16) aid);
         return;
     }
-    MI_CpuCopy8(player, &data_ov027_020eac90->mPlayers[player->mAid], sizeof(struct PlayerEntry));
-    data_ov027_020eac90->mLastAid = player->mAid;
-    if (data_ov027_020eac90->mPlayerState[data_ov027_020eac90->mLastAid] < 2) {
-        data_ov027_020eac90->mPlayerState[data_ov027_020eac90->mLastAid] = 1;
-        if (data_ov027_020eac90->mLastAid == GetOwnAid()) {
-            data_ov027_020eac90->mPlayerState[data_ov027_020eac90->mLastAid] = 3;
+    MI_CpuCopy8(player, &gPlayerTable->mPlayers[player->mAid], sizeof(struct PlayerEntry));
+    gPlayerTable->mLastAid = player->mAid;
+    if (gPlayerTable->mPlayerState[gPlayerTable->mLastAid] < 2) {
+        gPlayerTable->mPlayerState[gPlayerTable->mLastAid] = 1;
+        if (gPlayerTable->mLastAid == GetOwnAid()) {
+            gPlayerTable->mPlayerState[gPlayerTable->mLastAid] = 3;
         }
     }
 }
 
 void ReceivePlayerRecord(s32 aid, s32 size, struct PlayerEntry *player) {
-    if (data_ov027_020eac90 == 0) {
+    if (gPlayerTable == 0) {
         return;
     }
     if (player->mData.mUnk_19 != 2) {
         WM_Disconnect(0, (u16) aid);
         return;
     }
-    MI_CpuCopy8(player, &data_ov027_020eac90->mPlayers[aid], sizeof(struct PlayerEntry));
-    SetLinkMacAddress(data_ov027_020eac90->mPlayers[aid].mMacAddress, aid);
-    data_ov027_020eac90->mPlayerState[aid] = 1;
+    MI_CpuCopy8(player, &gPlayerTable->mPlayers[aid], sizeof(struct PlayerEntry));
+    SetLinkMacAddress(gPlayerTable->mPlayers[aid].mMacAddress, aid);
+    gPlayerTable->mPlayerState[aid] = 1;
     if (aid == GetOwnAid()) {
-        data_ov027_020eac90->mPlayerState[aid] = 3;
+        gPlayerTable->mPlayerState[aid] = 3;
     } else {
-        data_ov027_020eac90->mHasOtherPlayer = 1;
+        gPlayerTable->mHasOtherPlayer = 1;
     }
 }
 
 void ResetPlayerSlot(s32 aid) {
-    InitPlayerData(data_ov027_020eac90->mPlayerData[aid]);
-    data_ov027_020eac90->mPlayerState[aid] = 0;
+    InitPlayerData(gPlayerTable->mPlayerData[aid]);
+    gPlayerTable->mPlayerState[aid] = 0;
 }
 
 void ResetDisconnectedPlayerSlots(void) {
     u16 i;
 
-    if (data_ov027_020eac90 != 0 && CountConnectedAids() != 0) {
+    if (gPlayerTable != 0 && CountConnectedAids() != 0) {
         for (i = 0; i < 8; i++) {
             if (IsAidConnected(i) == 0 && (i != 0 || IsAlone() == 0) &&
-                data_ov027_020eac90->mPlayerState[i] != 0) {
+                gPlayerTable->mPlayerState[i] != 0) {
                 ResetPlayerSlot(i);
             }
         }

@@ -10,16 +10,16 @@ s32 StartBeaconSearch(void);
 void SetBeaconError(s32 a0);
 
 void ReceiveBeaconInitReply(struct WirelessMessage *message) {
-    s32 v1;
+    s32 result;
 
     if (message->mResultCode != 0) {
         SetBeaconError(message->mResultCode);
         SetBeaconState(0xa);
         return;
     }
-    v1 = WM_SetIndCallback(ReceiveBeaconIndication);
-    if (v1 != 0) {
-        SetBeaconError(v1);
+    result = WM_SetIndCallback(ReceiveBeaconIndication);
+    if (result != 0) {
+        SetBeaconError(result);
         SetBeaconState(0xa);
         return;
     }

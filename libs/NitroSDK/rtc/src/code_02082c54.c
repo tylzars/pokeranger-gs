@@ -1,7 +1,7 @@
 #include "code_02082c54.h"
 #include "code_02081290.h"
 
-s32 func_02082c54(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, void *a6) {
+s32 ResampleStrokesBySplitting(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, void *a6) {
     s32 count;
     s32 read;
     s32 write;

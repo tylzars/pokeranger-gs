@@ -9,7 +9,7 @@
 #include "rtc.h"
 #include "code_020781a8.h"
 
-s32 GetDateAndTimeAsync(RTCDate *a0, RTCTime *a1, s32 (*a2)(...), s32 a3) {
+s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, s32 (*callback)(...), s32 callbackArg) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -21,22 +21,22 @@ s32 GetDateAndTimeAsync(RTCDate *a0, RTCTime *a1, s32 (*a2)(...), s32 a3) {
     OS_RestoreInterrupts(v1);
     gClockRequest.command = 2;
     gClockRequest.index = 0;
-    gClockRequest.buffer = a0;
-    gClockRequest.secondBuffer = a1;
-    gClockRequest.cb = (RTCCallback) a2;
-    gClockRequest.arg = a3;
+    gClockRequest.buffer = date;
+    gClockRequest.secondBuffer = time;
+    gClockRequest.cb = (RTCCallback) callback;
+    gClockRequest.arg = callbackArg;
     return SendReadDateTimeCommand() != 0 ? 0 : 3;
 }
 
-s32 GetDateAndTime(RTCDate *a0, RTCTime *a1) {
+s32 GetDateAndTime(RTCDate *date, RTCTime *time) {
     s32 v1;
 
-    v1 = GetDateAndTimeAsync(a0, a1, (s32(*)(...)) RtcGetResultCallback, 0);
-    gClockRequest.mUnk_2c = v1;
+    v1 = GetDateAndTimeAsync(date, time, (s32(*)(...)) RtcGetResultCallback, 0);
+    gClockRequest.mCommonResult = v1;
     if (v1 == 0) {
         MicWaitBusy();
     }
-    return gClockRequest.mUnk_2c;
+    return gClockRequest.mCommonResult;
 }
 
 void RtcCommonCallback(int tag, u32 data, BOOL err) {

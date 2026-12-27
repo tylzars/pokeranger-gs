@@ -17,7 +17,7 @@ struct Unk022a0224Z {
     /* 6 */ s16 mReturnedEvents;
 };
 
-s32 SOC_Poll(struct Unk022a0224Z *a0, u32 a1, s64 a2);
+s32 SOC_Poll(struct Unk022a0224Z *entries, u32 entryCount, s64 ticksLeft);
 
 #ifdef __cplusplus
 }

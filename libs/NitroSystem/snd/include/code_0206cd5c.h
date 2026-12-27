@@ -11,8 +11,8 @@ static inline BOOL NNS_SndPlayerSetSeqNo_inline(NNSSndSeqPlayer *const *a0) {
 extern "C" {
 #endif
 
-void NNS_SndPlayerSetSeqNo(NNSSndHandle *a0, s32 a1);
-void NNS_SndPlayerSetSeqArcNo(NNSSndHandle *a0, s32 a1, s32 a2);
+void NNS_SndPlayerSetSeqNo(NNSSndHandle *handle, s32 number);
+void NNS_SndPlayerSetSeqArcNo(NNSSndHandle *handle, s32 archive, s32 index);
 
 #ifdef __cplusplus
 }

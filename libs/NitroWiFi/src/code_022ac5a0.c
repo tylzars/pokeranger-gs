@@ -91,7 +91,7 @@ u32 WCM_SetRecvDCFCallback(WCMRecvInd callback) {
     return enabled;
 }
 
-s32 func_ov004_022ac748(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 SendDcfDataParts(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v3;
     u32 v1;
     s32 v4;
@@ -159,6 +159,6 @@ void WcmCpsifWmCallback(struct WirelessMessage *callback) {
     }
 }
 
-void WcmCpsifKACallback(s32 a0) {
+void WcmCpsifKACallback(s32 event) {
     WcmCpsifUnlockMutexInIRQ(&gWcmCpsifWork.mSendMutex);
 }

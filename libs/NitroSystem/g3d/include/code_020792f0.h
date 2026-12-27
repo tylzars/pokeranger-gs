@@ -98,7 +98,7 @@
 extern "C" {
 #endif
 
-void OS_GetLowEntropyData(void *a0);
+void OS_GetLowEntropyData(void *buffer);
 void OS_Terminate(void);
 
 #ifdef __cplusplus

@@ -7,64 +7,64 @@ s32 IsAidConnected(s32 a0);
 void func_02001124(void *a0);
 
 void ReleaseSyncWork(void) {
-    if (data_ov027_020eacb0 != 0) {
-        func_02001124(data_ov027_020eacb0);
+    if (gSyncWork != 0) {
+        func_02001124(gSyncWork);
     }
-    data_ov027_020eacb0 = 0;
+    gSyncWork = 0;
 }
 
 void ReceiveSyncRequest(s32 aid, s32 size, u8 *data) {
-    u8 b0;
-    u8 b1[2];
+    u8 syncValue;
+    u8 message[2];
     u16 i;
 
-    b0 = *data;
+    syncValue = *data;
     if (GetOwnAid() != 0) {
         return;
     }
-    b1[0] = aid;
-    b1[1] = b0;
-    QueueFixedParentCommand(0x12, b1);
-    data_ov027_020eacb0->mAidSyncValue[aid] = b0;
+    message[0] = aid;
+    message[1] = syncValue;
+    QueueFixedParentCommand(0x12, message);
+    gSyncWork->mAidSyncValue[aid] = syncValue;
     for (i = 0; i < 8; i++) {
-        if (IsAidConnected(i) != 0 && b0 != data_ov027_020eacb0->mAidSyncValue[i]) {
+        if (IsAidConnected(i) != 0 && syncValue != gSyncWork->mAidSyncValue[i]) {
             return;
         }
     }
-    QueueFixedParentCommand(0x11, &b0);
+    QueueFixedParentCommand(0x11, &syncValue);
 }
 
 void ReceiveAidSyncValue(s32 aid, s32 size, u8 *data) {
-    data_ov027_020eacb0->mAidSyncValue[data[0]] = data[1];
+    gSyncWork->mAidSyncValue[data[0]] = data[1];
 }
 
 void ReceiveSyncedValue(s32 aid, s32 size, u8 *data) {
-    data_ov027_020eacb0->mSyncedValue = *data;
+    gSyncWork->mSyncedValue = *data;
 }
 
 void RequestSync(s32 syncValue) {
-    data_ov027_020eacb0->mSyncValue = syncValue;
-    data_ov027_020eacb0->mSyncPending = 1;
+    gSyncWork->mSyncValue = syncValue;
+    gSyncWork->mSyncPending = 1;
 }
 
 void SendPendingSync(void) {
-    if (data_ov027_020eacb0 == 0 || data_ov027_020eacb0->mSyncPending == 0) {
+    if (gSyncWork == 0 || gSyncWork->mSyncPending == 0) {
         return;
     }
-    if (QueueFixedCommand(0x10, &data_ov027_020eacb0->mSyncValue) == 0) {
+    if (QueueFixedCommand(0x10, &gSyncWork->mSyncValue) == 0) {
         return;
     }
-    data_ov027_020eacb0->mSyncPending = 0;
+    gSyncWork->mSyncPending = 0;
 }
 
 s32 IsSyncValueReached(s32 syncValue) {
-    if (data_ov027_020eacb0 == 0) {
+    if (gSyncWork == 0) {
         return 1;
     }
-    return data_ov027_020eacb0->mSyncedValue == syncValue;
+    return gSyncWork->mSyncedValue == syncValue;
 }
 
-void func_ov027_020d56cc(s32 a0, s32 a1, u8 *a2) {
-    data_ov027_020eacb0->mUnk_00[a0][0] = a2[0];
-    data_ov027_020eacb0->mUnk_00[a0][1] = a2[1];
+void ReceiveSyncBytePair(s32 a0, s32 a1, u8 *a2) {
+    gSyncWork->mUnk_00[a0][0] = a2[0];
+    gSyncWork->mUnk_00[a0][1] = a2[1];
 }

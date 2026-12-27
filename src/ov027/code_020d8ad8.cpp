@@ -57,7 +57,7 @@ s32 InitLinkChannelSearch(void) {
         return 0;
     }
     v1->mUnk_0d = 0x66;
-    v1->mUnk_10 = 0;
+    v1->mBestChannel = 0;
     return 1;
 }
 
@@ -240,7 +240,7 @@ void MeasureLinkChannelCallback(Unkov027_020d8d78 *a0) {
         v4 = v2->mUnk_0d;
         if (v4 > v3) {
             v2->mUnk_0d = v3;
-            v2->mUnk_10 = a0->mUnk_08;
+            v2->mBestChannel = a0->mUnk_08;
         }
         v5 = TakeNextLinkChannel();
         if (v5 != 0) {

@@ -14,7 +14,7 @@ s32 GetBackupPageSize(void) {
 
 s32 CARDi_IdentifyBackupCore();
 
-s32 CARD_IdentifyBackup(s32 a0) {
+s32 CARD_IdentifyBackup(s32 type) {
     s32 v5;
     CARDiCommon *v1;
     s32 v4;
@@ -23,7 +23,7 @@ s32 CARD_IdentifyBackup(s32 a0) {
 
     v1 = &gAccessState;
     OSi_ReferSymbol(BuildInfo.mBackup);
-    if (a0 == 0) {
+    if (type == 0) {
         OS_Terminate();
     }
     CARD_CheckEnabled();
@@ -35,7 +35,7 @@ s32 CARD_IdentifyBackup(s32 a0) {
     v1->mCallback = 0;
     v1->mCallbackArg = 0;
     OS_RestoreInterrupts(v2);
-    CARDi_IdentifyBackupCore(a0);
+    CARDi_IdentifyBackupCore(type);
     gAccessState.mCurTh = OSi_ThreadInfo.mCurrentThread;
     CARDi_Request(v1, 2, 1);
     v1->mCmd->mUnk_0c = 0;

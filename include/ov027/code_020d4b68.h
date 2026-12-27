@@ -9,6 +9,6 @@
 
 struct RecvCommand;
 
-s32 func_ov027_020d5498(void);
+s32 GetSessionOpenDataCopySize(void);
 void CreateSyncWork(s32 a0);
-s32 func_ov027_020d56f4(void);
+s32 GetSyncBytePairSize(void);

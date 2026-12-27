@@ -5,20 +5,20 @@
 #include "sound_archive_load.h"
 #include "code_0206dc58.h"
 
-void NNS_SndArcInit(NNSSndArc *a0, void *a1, void *a2, s32 a3) {
-    a0->mInfo = 0;
-    a0->mFat = 0;
-    a0->mSymbol = 0;
-    a0->mLoadBlockSize = 0;
-    if (FS_ConvertPathToFileID(&a0->mFileId, a1) == 0) {
+void NNS_SndArcInit(NNSSndArc *arc, void *filePath, void *heap, s32 symbolLoadFlag) {
+    arc->mInfo = 0;
+    arc->mFat = 0;
+    arc->mSymbol = 0;
+    arc->mLoadBlockSize = 0;
+    if (FS_ConvertPathToFileID(&arc->mFileId, filePath) == 0) {
         return;
     }
-    FS_InitFile(&a0->mFile);
-    if (FS_OpenFileFast(&a0->mFile, a0->mFileId) == 0) {
+    FS_InitFile(&arc->mFile);
+    if (FS_OpenFileFast(&arc->mFile, arc->mFileId) == 0) {
         return;
     }
-    a0->mFileOpen = 1;
-    if (NNS_SndArcSetup(a0, a2, a3) != 0) {
-        sCurrent = a0;
+    arc->mFileOpen = 1;
+    if (NNS_SndArcSetup(arc, heap, symbolLoadFlag) != 0) {
+        sCurrent = arc;
     }
 }

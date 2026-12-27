@@ -107,16 +107,16 @@ struct Http {
 extern "C" {
 #endif
 
-u32 InitHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2);
-void FreeHttpBuffer(struct Http *a0, struct HttpBuffer *a1);
-s32 GrowHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2);
+u32 InitHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 size);
+void FreeHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer);
+s32 GrowHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 addedSize);
 s32 DWCi_Http_SetHostinfo(struct Http *a0, const char *a1);
-s32 DWCi_Http_AddResult(struct Http *a0, struct DWCHttpParseResult *a1, const char *a2, const char *a3);
-s32 DWC_Http_ParseResult(struct Http *a0, s32 a1);
-char *DWC_Http_GetResult(struct Http *a0, const char *a1);
-s32 DWC_Http_GetBase64DecodedResult(struct Http *a0, const char *a1, char *a2, u32 a3);
-s32 DWC_Http_GetRawResult(struct Http *a0, const char *a1, char *a2, s32 a3);
-void FreeHttpLabelValues(struct Http *a0, struct DWCHttpLabelValue *a1, s32 a2);
+s32 DWCi_Http_AddResult(struct Http *http, struct DWCHttpParseResult *list, const char *first, const char *second);
+s32 DWC_Http_ParseResult(struct Http *http, s32 noParseBody);
+char *DWC_Http_GetResult(struct Http *http, const char *label);
+s32 DWC_Http_GetBase64DecodedResult(struct Http *http, const char *label, char *buffer, u32 bufferSize);
+s32 DWC_Http_GetRawResult(struct Http *http, const char *label, char *buffer, s32 bufferSize);
+void FreeHttpLabelValues(struct Http *http, struct DWCHttpLabelValue *entries, s32 count);
 u32 DWC_Netcheck_Create(DWCNetcheckParam *a0);
 void DWC_Netcheck_Destroy(void);
 void DWC_Netcheck_Abort(void);

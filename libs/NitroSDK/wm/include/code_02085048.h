@@ -8,23 +8,23 @@
 // Indication block (0x44 bytes) handed to the indication callbacks.
 typedef struct {
     /* 00 */ u16 id;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u16 *mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+    /* 02 */ u16 mResultCode;
+    /* 04 */ u16 mState;
+    /* 06 */ u16 mPort;
+    /* 08 */ u32 mRecvBuf;
+    /* 0c */ u16 *mData;
+    /* 10 */ u16 mLength;
+    /* 12 */ u16 mAid;
     /* 14 */ u8 mac[6];
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ void *mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u8 mUnk_24[0x18];
+    /* 1a */ u16 mSeqNo;
+    /* 1c */ void *mArg;
+    /* 20 */ u16 mOwnIndex;
+    /* 22 */ u16 mConnectedBitmap;
+    /* 24 */ u8 mSsid[0x18];
     /* 3c */ u16 mUnk_3c;
     /* 3e */ u8 pad_3e[0x2];
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u16 mUnk_42;
+    /* 40 */ u16 mMaxSendDataSize;
+    /* 42 */ u16 mMaxRecvDataSize;
 } WMInd;
 
 #ifdef __cplusplus

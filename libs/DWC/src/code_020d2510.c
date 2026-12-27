@@ -23,27 +23,27 @@ void RemoveNextQueueItem(struct SendQueue *queue) {
 }
 
 s32 FillPacketFromQueue(struct SendQueue *queue, struct PacketCursor *writer, s32 allowSplitNext) {
-    struct SendItem *v1;
-    s32 v2;
+    struct SendItem *item;
+    s32 allowSplit;
     s32 i;
 
-    v2 = 1;
+    allowSplit = 1;
     while (writer->mRemaining > 0) {
-        v1 = GetNextQueueItem(queue);
-        if (v1 == 0) {
+        item = GetNextQueueItem(queue);
+        if (item == 0) {
             break;
         }
         RemoveNextQueueItem(queue);
-        if (WriteQueueItem(v1, writer, queue->mRing, v2) == 0) {
-            queue->mUnfinishedItem = v1;
+        if (WriteQueueItem(item, writer, queue->mRing, allowSplit) == 0) {
+            queue->mUnfinishedItem = item;
             break;
         }
         if (writer->mRemaining == -1) {
-            queue->mUnfinishedItem = v1;
+            queue->mUnfinishedItem = item;
             return 0;
         }
-        MI_CpuFill8(v1, 0, 0x10);
-        v2 = allowSplitNext;
+        MI_CpuFill8(item, 0, 0x10);
+        allowSplit = allowSplitNext;
     }
     for (i = 0; i < writer->mRemaining; i++) {
         *writer->mCursor = 0xee;

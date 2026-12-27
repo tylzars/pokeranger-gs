@@ -6,7 +6,7 @@
 u64 func_ov004_022a96e0(u16 *a0);
 void *memmove(void *dst, const void *src, u32 count);
 u64 func_ov004_022a9704(u16 *a0);
-u64 func_ov004_022a96d4(u16 *a0);
+u64 GetOneDigitTrialDivisor(u16 *a0);
 u64 func_ov004_022a96f0(u16 *a0);
 
 void CPSi_big_div(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s32 digitCount, u16 *work) {
@@ -33,7 +33,7 @@ void CPSi_big_div(u16 *quotient, u16 *dividend, u16 *divisor, u16 *remainder, s3
             } else if (b > 1) {
                 d = func_ov004_022a96e0(divisor + b - 1);
             } else {
-                d = func_ov004_022a96d4(divisor + b - 1);
+                d = GetOneDigitTrialDivisor(divisor + b - 1);
             }
             for (; i < digitCount; i++) {
                 memmove(q + 1, q, (digitCount * 2 - 1) * 2);

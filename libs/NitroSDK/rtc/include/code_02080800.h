@@ -19,7 +19,7 @@ typedef struct {
     /* 20 */ u32 command;
     /* 24 */ u32 index;
     /* 28 */ void (*alarmCb)(void);
-    /* 2c */ s32 mUnk_2c;
+    /* 2c */ s32 mCommonResult;
 } RTCWork;
 
 #ifdef __cplusplus

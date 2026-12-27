@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-RTCResult RTC_GetTime(RTCTime *a0);
+RTCResult RTC_GetTime(RTCTime *time);
 
 #ifdef __cplusplus
 }

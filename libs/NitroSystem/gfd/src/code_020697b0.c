@@ -148,6 +148,6 @@ void NNS_GfdResetLnkTexVramState(void) {
                                        t.mSlots[3].mSzByteNrm);
     NNS_GfdResetLnkTexVramState_inline(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList, h + 0x20000,
                                        t.mSlots[1].mSzByteNrm);
-    func_0206969c(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList);
-    func_0206969c(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList);
+    MergeFreeVramBlocks(&gTexVramManager.mMgrNrm, &gTexVramManager.mBlockList);
+    MergeFreeVramBlocks(&gTexVramManager.mMgr4x4, &gTexVramManager.mBlockList);
 }

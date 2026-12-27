@@ -214,54 +214,54 @@ s32 ResetHttpsState(CPSSoc *connection) {
     return 0;
 }
 
-void CPS_SetSsl(s32 a0) {
+void CPS_SetSsl(s32 useHttps) {
     CPSSoc *v1;
 
     OSi_ReferSymbol(BuildInfo.mSsl);
     v1 = OSi_ThreadInfo.mCurrentThread->mSpecific[0];
     if (v1) {
-        v1->mUseHttps = a0;
+        v1->mUseHttps = useHttps;
     }
 }
 
-void CPSi_SslPeriodical(s32 a0) {
-    s32 v1;
-    s32 v2;
-    struct HttpsEntry *v3;
-    OSThread *v4;
-    CPSSoc *v5;
-    s32 v6;
-    s32 v7;
+void CPSi_SslPeriodical(s32 now) {
+    s32 interruptState;
+    s32 sessionIndex;
+    struct HttpsEntry *session;
+    OSThread *thread;
+    CPSSoc *socket;
+    s32 socketThread;
+    s32 useHttps;
 
-    v1 = OS_DisableInterrupts();
-    v2 = 0;
-    v3 = gHttpsEntries;
+    interruptState = OS_DisableInterrupts();
+    sessionIndex = 0;
+    session = gHttpsEntries;
     do {
-        if (v3->mInUse != 0 && a0 - v3->mLastUseTime > 0x3bd) {
-            v3->mInUse = 0;
+        if (session->mInUse != 0 && now - session->mLastUseTime > 0x3bd) {
+            session->mInUse = 0;
         }
-        v2++;
-        v3++;
-    } while (v2 < 4);
-    OS_RestoreInterrupts(v1);
-    v4 = OSi_ThreadInfo.mListHead;
-    if (!v4) {
+        sessionIndex++;
+        session++;
+    } while (sessionIndex < 4);
+    OS_RestoreInterrupts(interruptState);
+    thread = OSi_ThreadInfo.mListHead;
+    if (!thread) {
         return;
     }
     do {
-        v5 = v4->mSpecific[0];
-        if (v5) {
-            v6 = v5->mThread;
-            if (v6 != 0) {
-                v7 = v5->mUseHttps;
-                if (v7 != 0 && v5->mState == 4 && v5->mHttpsState->mSetupState < 8 &&
-                    (s32) (a0 - v5->mHandshakeStartTime) > 0xef && v5->mBlockType == 2) {
-                    v5->mState = 0;
-                    v5->mBlockType = 0;
-                    OS_WakeupThreadDirect(v5->mThread);
+        socket = thread->mSpecific[0];
+        if (socket) {
+            socketThread = socket->mThread;
+            if (socketThread != 0) {
+                useHttps = socket->mUseHttps;
+                if (useHttps != 0 && socket->mState == 4 && socket->mHttpsState->mSetupState < 8 &&
+                    (s32) (now - socket->mHandshakeStartTime) > 0xef && socket->mBlockType == 2) {
+                    socket->mState = 0;
+                    socket->mBlockType = 0;
+                    OS_WakeupThreadDirect(socket->mThread);
                 }
             }
         }
-        v4 = v4->mNext;
-    } while (v4);
+        thread = thread->mNext;
+    } while (thread);
 }

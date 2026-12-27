@@ -80,7 +80,7 @@ fail:
     return 0;
 }
 
-void func_0206969c(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1) {
+void MergeFreeVramBlocks(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1) {
     VramRange *v2;
     NNSiGfdLnkVramBlock *v1;
     VramRange sp0;
@@ -93,7 +93,7 @@ void func_0206969c(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1) {
     do {
         sp0.mStart = v1->mAddr;
         sp0.mEnd = v1->mAddr + v1->mSzByte;
-        if (func_02069360(a0, a1, v2) == 0) {
+        if (MergeAdjacentVramBlocks(a0, a1, v2) == 0) {
             v1 = v1->mPBlkNext;
         } else {
             v1->mAddr = sp0.mStart;
@@ -110,15 +110,15 @@ static inline NNSiGfdLnkVramBlock *NNSi_GfdFreeLnkVram_inline(NNSiGfdLnkVramBloc
     }
     return v;
 }
-s32 NNSi_GfdFreeLnkVram(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 a2, u32 a3) {
+s32 NNSi_GfdFreeLnkVram(NNSiGfdLnkVramBlock **freeListHead, NNSiGfdLnkVramBlock **spareListHead, u32 a2, u32 a3) {
     NNSiGfdLnkVramBlock *v1;
     NNSiGfdLnkVramBlock *v2;
     VramRange sp0;
 
     sp0.mStart = a2;
     sp0.mEnd = a2 + a3;
-    func_02069360(a0, a1, &sp0);
-    v1 = NNSi_GfdFreeLnkVram_inline(a1);
+    MergeAdjacentVramBlocks(freeListHead, spareListHead, &sp0);
+    v1 = NNSi_GfdFreeLnkVram_inline(spareListHead);
     if (!v1) {
         return 0;
     }
@@ -126,12 +126,12 @@ s32 NNSi_GfdFreeLnkVram(NNSiGfdLnkVramBlock **a0, NNSiGfdLnkVramBlock **a1, u32 
     v1->mSzByte = sp0.mEnd - sp0.mStart;
     v1->mPBlkPrev = 0;
     v1->mPBlkNext = 0;
-    v2 = *a0;
+    v2 = *freeListHead;
     if (v2) {
         v2->mPBlkPrev = v1;
     }
-    v1->mPBlkNext = *a0;
+    v1->mPBlkNext = *freeListHead;
     v1->mPBlkPrev = 0;
-    *a0 = v1;
+    *freeListHead = v1;
     return 1;
 }

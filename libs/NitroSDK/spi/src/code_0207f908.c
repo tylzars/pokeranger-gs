@@ -24,7 +24,7 @@ BOOL PMi_Lock(void) {
     return 1;
 }
 
-void func_0207f928(void) {
+void WaitPowerLockInIrqMode(void) {
     vu32 *l = &gPowerCommand.lock;
 
     if (gPowerCommand.lock == 0) {
@@ -37,7 +37,7 @@ void func_0207f928(void) {
     } while (*l != 0);
 }
 
-void func_0207f968(void) {
+void WaitPowerLockWithIrqOff(void) {
     vu32 *l = &gPowerCommand.lock;
 
     if (gPowerCommand.lock == 0) {
@@ -50,7 +50,7 @@ void func_0207f968(void) {
     } while (*l != 0);
 }
 
-void func_0207f9b8(void) {
+void WaitPowerLockWithIrqOffOrIrqMode(void) {
     vu32 *l = &gPowerCommand.lock;
 
     if (gPowerCommand.lock == 0) {
@@ -144,7 +144,7 @@ void PMi_CommonCallback(int tag, u32 data, BOOL err) {
     PMi_CallCallbackAndUnlock(arg);
 }
 
-s32 func_0207fb7c(s32 *a0, s32 a1) {
+s32 SendPmPxiWordsAndWait(s32 *a0, s32 a1) {
     s32 v3;
     s32 v2;
     s32 v4;
@@ -184,16 +184,16 @@ s32 func_0207fb7c(s32 *a0, s32 a1) {
 int PMi_SendSleepStart(u32 trigger, u32 keyIntrData) {
     u32 cmd[2];
     cmd[0] = 0x3006000;
-    func_0207fb7c(cmd, 1);
+    SendPmPxiWordsAndWait(cmd, 1);
     while (PMi_SetLCDPower(0, 2, 0, 1) != 1) {
     }
     cmd[0] = (trigger & 0xff) | 0x6200 | 0x2000000;
     cmd[1] = 0x1010000 | (u16) keyIntrData;
-    func_0207fb7c(cmd, 2);
+    SendPmPxiWordsAndWait(cmd, 2);
     return 0;
 }
 
-int func_0207fcc8(u32 a0, u32 a1, u16 *a2, void (*a3)(u32, u32 *), u32 *a4) {
+int SendPmCommandAsync(u32 a0, u32 a1, u16 *a2, void (*a3)(u32, u32 *), u32 *a4) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -210,11 +210,11 @@ int func_0207fcc8(u32 a0, u32 a1, u16 *a2, void (*a3)(u32, u32 *), u32 *a4) {
     return 0;
 }
 
-int func_0207fd4c(u32 a0, u32 a1, u16 *a2) {
+int SendPmCommand(u32 a0, u32 a1, u16 *a2) {
     s32 v1;
     s32 b4;
 
-    v1 = func_0207fcc8(a0, a1, a2, (void (*)(u32, u32 *))((s32(*)(...)) PMi_DummyCallback), &b4);
+    v1 = SendPmCommandAsync(a0, a1, a2, (void (*)(u32, u32 *))((s32(*)(...)) PMi_DummyCallback), &b4);
     if (v1 != 0) {
         return v1;
     }
@@ -222,7 +222,7 @@ int func_0207fd4c(u32 a0, u32 a1, u16 *a2) {
     return b4;
 }
 
-int func_0207fcc8(u32 cmd, u32 data, u16 *res, void (*cb)(u32, u32 *), u32 *arg);
+int SendPmCommandAsync(u32 cmd, u32 data, u16 *res, void (*cb)(u32, u32 *), u32 *arg);
 
 // status 1, 2, 3 sends utility command 1, 3, 2; any other value returns 0xffff.
 int PMi_SetLEDAsync(u32 status, void (*cb)(u32, u32 *), u32 *arg) {
@@ -244,7 +244,7 @@ int PMi_SetLEDAsync(u32 status, void (*cb)(u32, u32 *), u32 *arg) {
     if (utilityCommand == 0) {
         return 0xffff;
     }
-    return func_0207fcc8(utilityCommand, 0, 0, cb, arg);
+    return SendPmCommandAsync(utilityCommand, 0, 0, cb, arg);
 }
 
 int PMi_SetLED(u32 status) {
@@ -257,7 +257,7 @@ int PMi_SetLED(u32 status) {
     return replyCode;
 }
 
-int func_0207fcc8(u32 cmd, u32 data, u16 *res, void (*cb)(u32, u32 *), u32 *arg);
+int SendPmCommandAsync(u32 cmd, u32 data, u16 *res, void (*cb)(u32, u32 *), u32 *arg);
 
 // Switches the light of screen 0, 1, or 2 for both; sw is 1 for on and 0 for off; sends utility command 6/7, 4/5 or
 // 8/9. Returns 0xffff for any other pair.
@@ -288,12 +288,12 @@ int PM_SetBackLightAsync(u32 target, u32 sw, void (*cb)(u32, u32 *), u32 *arg) {
     if (utilityCommand == 0) {
         return 0xffff;
     }
-    return func_0207fcc8(utilityCommand, 0, 0, cb, arg);
+    return SendPmCommandAsync(utilityCommand, 0, 0, cb, arg);
 }
 
-int PM_SetBackLight(u32 a0, u32 a1) {
+int PM_SetBackLight(u32 target, u32 backlightSwitch) {
     u32 replyCode;
-    int ret = PM_SetBackLightAsync(a0, a1, PMi_DummyCallback, &replyCode);
+    int ret = PM_SetBackLightAsync(target, backlightSwitch, PMi_DummyCallback, &replyCode);
     if (ret != 0) {
         return ret;
     }
@@ -301,17 +301,17 @@ int PM_SetBackLight(u32 a0, u32 a1) {
     return replyCode;
 }
 
-s32 PM_ForceToPowerOffAsync(s32 (*a0)(...), s32 *a1) {
+s32 PM_ForceToPowerOffAsync(s32 (*callback)(...), s32 *arg) {
     s32 (*v1)(...);
 
     v1 = data_020a9b1c[0];
-    data_020a9b1c[0] = (s32(*)(...)) func_0207f9b8;
-    func_02080774();
+    data_020a9b1c[0] = (s32(*)(...)) WaitPowerLockWithIrqOffOrIrqMode;
+    PrepareLcdForPowerOff();
     data_020a9b1c[0] = v1;
-    return func_0207fcc8(0xe, 0, 0, (void (*)(u32, u32 *)) a0, a1);
+    return SendPmCommandAsync(0xe, 0, 0, (void (*)(u32, u32 *)) callback, arg);
 }
 
-s32 func_0207ff38(void) {
+s32 ForceToPowerOffAndWait(void) {
     s32 r;
     s32 v;
 
@@ -319,20 +319,20 @@ s32 func_0207ff38(void) {
     if (r != 0) {
         return r;
     }
-    data_020a9b1c[0] = (s32(*)(...)) func_0207f968;
+    data_020a9b1c[0] = (s32(*)(...)) WaitPowerLockWithIrqOff;
     data_020a9b1c[0]();
-    data_020a9b1c[0] = (s32(*)(...)) func_0207f928;
+    data_020a9b1c[0] = (s32(*)(...)) WaitPowerLockInIrqMode;
     return v;
 }
 
 u32 PM_ForceToPowerOff(void) {
-    switch (func_0207ff38()) {
+    switch (ForceToPowerOffAndWait()) {
         case 0:
             break;
         default:
             do {
                 OS_SpinWait(0xa3a47);
-            } while (func_0207ff38() != 0);
+            } while (ForceToPowerOffAndWait() != 0);
             break;
     }
     OS_DisableInterrupts();
@@ -342,19 +342,19 @@ u32 PM_ForceToPowerOff(void) {
     }
 }
 
-s32 (*data_020a9b1c[1])(...) = {(s32(*)(...)) func_0207f928};
+s32 (*data_020a9b1c[1])(...) = {(s32(*)(...)) WaitPowerLockInIrqMode};
 
 int PMi_WriteRegister(u32 v) {
     if (!PM_GetLCDPower()) {
         return 0;
     }
-    return func_0207fd4c(0x10, (u16) v, 0);
+    return SendPmCommand(0x10, (u16) v, 0);
 }
 
 // Reads register 0 and stores bit 0x8 through top and bit 0x4 through bottom as 0 or 1. Returns the read result.
 int PM_GetBackLight(u32 *top, u32 *bottom) {
     u16 registerValue;
-    int ret = func_0207fd4c(0xf, 1, &registerValue);
+    int ret = SendPmCommand(0xf, 1, &registerValue);
     if (ret != 0) {
         return ret;
     }
@@ -544,17 +544,17 @@ BOOL PM_GetLCDPower(void) {
     return (reg_GX_POWCNT & 1) != 0;
 }
 
-u32 PMi_SendLEDPatternCommand(u32 a0) {
-    return func_0207fd4c(0x12, (u16) a0, 0);
+u32 PMi_SendLEDPatternCommand(u32 pattern) {
+    return SendPmCommand(0x12, (u16) pattern, 0);
 }
 
-u32 PM_GetLEDPattern(u32 *a0) {
+u32 PM_GetLEDPattern(u32 *patternBuf) {
     s32 v1;
     u16 b0;
     s32 *v2;
-    v2 = a0;
+    v2 = patternBuf;
 
-    v1 = func_0207fd4c(0xf, 6, &b0);
+    v1 = SendPmCommand(0xf, 6, &b0);
     if (v1 != 0) {
         return v1;
     }

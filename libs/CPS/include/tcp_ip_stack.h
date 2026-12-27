@@ -103,9 +103,9 @@ extern "C" {
 
 extern u8 CPSMyMac[];
 
-void send_packet(s32 a0, s32 a1, s32 a2, s32 a3);
-void CPSi_RecvCallbackFunc(void *a0, void *a1, void *a2, u16 a3);
-s32 receive_packet(s32 *a0);
+void send_packet(s32 a0, s32 headerLength, s32 body, s32 bodyLength);
+void CPSi_RecvCallbackFunc(void *sourceAddress, void *destAddress, void *buffer, u16 size);
+s32 receive_packet(s32 *length);
 
 #ifdef __cplusplus
 }
@@ -162,9 +162,9 @@ extern "C" {
 #endif
 
 void send_ping(void *pattern, u32 length, CPSSoc *socket);
-void send_udp(void *a0, s32 a1, CPSSoc *a2);
+void send_udp(void *data, s32 length, CPSSoc *socket);
 void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent);
-void dispatch_arp(struct ArpPacket *a0, u32 a1);
+void dispatch_arp(struct ArpPacket *packet, u32 length);
 
 #ifdef __cplusplus
 }
@@ -494,7 +494,7 @@ void tcp_write_do2(const u8 *buffer, s32 length, const u8 *secondBuffer, s32 sec
 extern "C" {
 #endif
 
-s32 CPSi_SocWrite2(const u8 *v2, s32 v3, const u8 *v4, s32 v5);
+s32 CPSi_SocWrite2(const u8 *buffer, s32 length, const u8 *secondBuffer, s32 secondLength);
 s32 CPS_SocWrite(const void *buffer, s32 length);
 s32 CPS_SocGetLength(void);
 void CPS_SocFlush(void);
@@ -569,7 +569,7 @@ u8 *dns_skipname(u8 *name);
 extern "C" {
 #endif
 
-s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4);
+s32 resolve_common(const u8 *name, u32 recordType, u16 queryId, void *nameOut, u32 nameOutSize);
 
 #ifdef __cplusplus
 }
@@ -590,7 +590,7 @@ s32 rawip(u8 *name, u32 *address);
 extern "C" {
 #endif
 
-s32 resolve_sub(const u8 *a0, s32 a1, s32 a2);
+s32 resolve_sub(const u8 *name, s32 dnsServer, s32 queryId);
 
 #ifdef __cplusplus
 }

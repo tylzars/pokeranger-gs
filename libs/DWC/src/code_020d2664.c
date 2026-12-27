@@ -29,55 +29,55 @@ void InitRingBuffer(struct RingBuffer *ring, u8 *buf, s32 size) {
 }
 
 void WriteRingBuffer(struct RingBuffer *ring, u8 *data, s32 size, s32 a3) {
-    s32 v1;
+    s32 pos;
     s32 i;
 
     if (GetRingFreeSize(ring) <= size) {
         SetTransferError();
         return;
     }
-    v1 = ring->mWritePos;
-    for (i = 0; v1 < ring->mWritePos + size; v1++, i++) {
-        ring->mData[WrapRingPosition(ring, v1)] = data[i];
+    pos = ring->mWritePos;
+    for (i = 0; pos < ring->mWritePos + size; pos++, i++) {
+        ring->mData[WrapRingPosition(ring, pos)] = data[i];
     }
-    ring->mWritePos = WrapRingPosition(ring, v1);
+    ring->mWritePos = WrapRingPosition(ring, pos);
 }
 
 s32 ReadRingBuffer(struct RingBuffer *ring, void *buf, s32 size) {
-    s32 v1;
+    s32 readSize;
 
-    v1 = PeekRingBuffer(ring, buf, size);
-    ring->mReadPos = WrapRingPosition(ring, ring->mReadPos + v1);
-    return v1;
+    readSize = PeekRingBuffer(ring, buf, size);
+    ring->mReadPos = WrapRingPosition(ring, ring->mReadPos + readSize);
+    return readSize;
 }
 
 s32 ReadRingByte(struct RingBuffer *ring) {
-    u8 v1;
+    u8 value;
 
-    ReadRingBuffer(ring, &v1, 1);
-    return v1;
+    ReadRingBuffer(ring, &value, 1);
+    return value;
 }
 
 s32 PeekRingBuffer(struct RingBuffer *ring, u8 *buf, s32 size) {
-    s32 v1;
+    s32 pos;
     s32 i;
 
-    for (v1 = ring->mReadPos, i = 0; v1 < ring->mReadPos + size; v1++, i++) {
-        if (ring->mReadEnd == WrapRingPosition(ring, v1)) {
+    for (pos = ring->mReadPos, i = 0; pos < ring->mReadPos + size; pos++, i++) {
+        if (ring->mReadEnd == WrapRingPosition(ring, pos)) {
             return i;
         }
-        buf[i] = ring->mData[WrapRingPosition(ring, v1)];
+        buf[i] = ring->mData[WrapRingPosition(ring, pos)];
     }
     return i;
 }
 
 s32 GetRingDataSize(struct RingBuffer *ring) {
-    s32 v1 = ring->mReadPos;
+    s32 readPos = ring->mReadPos;
 
-    if (v1 > ring->mReadEnd) {
-        return ring->mSize + ring->mReadEnd - v1;
+    if (readPos > ring->mReadEnd) {
+        return ring->mSize + ring->mReadEnd - readPos;
     }
-    return ring->mReadEnd - v1;
+    return ring->mReadEnd - readPos;
 }
 
 s32 GetRingFreeSize(struct RingBuffer *ring) {

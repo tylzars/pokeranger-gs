@@ -3,38 +3,38 @@
 
 struct MemFuncs data_ov004_022ef468;
 
-void DWCi_SetError(s32 a0, s32 a1) {
+void DWCi_SetError(s32 error, s32 errorCode) {
     if (data_ov004_022ef460.mError == 9) {
         return;
     }
-    data_ov004_022ef460.mError = a0;
-    data_ov004_022ef460.mErrorCode = a1;
+    data_ov004_022ef460.mError = error;
+    data_ov004_022ef460.mErrorCode = errorCode;
 }
 
-void *GetDwcAllocHeader(struct AllocHeader *a0) {
-    return a0 - 1;
+void *GetDwcAllocHeader(struct AllocHeader *block) {
+    return block - 1;
 }
 
-void *WriteDwcAllocHeader(struct AllocHeader *a0, u32 a1) {
-    a0->mMagic = 0x4457434d;
-    a0->mSize = a1;
-    return a0 + 1;
+void *WriteDwcAllocHeader(struct AllocHeader *header, u32 size) {
+    header->mMagic = 0x4457434d;
+    header->mSize = size;
+    return header + 1;
 }
 
-void DWC_SetMemFunc(void *(*a0)(u32, u32, s32), void (*a1)(u32, void *, u32)) {
-    data_ov004_022ef468.mAlloc = a0;
-    data_ov004_022ef468.mFree = a1;
+void DWC_SetMemFunc(void *(*alloc)(u32, u32, s32), void (*free)(u32, void *, u32)) {
+    data_ov004_022ef468.mAlloc = alloc;
+    data_ov004_022ef468.mFree = free;
 }
 
-void *DWC_Alloc(u32 a0, u32 a1) {
-    return DWC_AllocEx(a0, a1, 0x20);
+void *DWC_Alloc(u32 name, u32 size) {
+    return DWC_AllocEx(name, size, 0x20);
 }
 
-void *DWC_AllocEx(u32 a0, u32 a1, s32 a2) {
+void *DWC_AllocEx(u32 name, u32 size, s32 align) {
     void *p;
-    p = data_ov004_022ef468.mAlloc(a0, a1 + 0x20, a2);
+    p = data_ov004_022ef468.mAlloc(name, size + 0x20, align);
     if (p == NULL) {
         return NULL;
     }
-    return WriteDwcAllocHeader(p, a1);
+    return WriteDwcAllocHeader(p, size);
 }

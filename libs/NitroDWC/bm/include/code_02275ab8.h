@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void DWC_InitInetEx(DWCInetControl *inetCntl, s32 dmaNo, s32 a2, s32 sslThreadPriority);
+void DWC_InitInetEx(DWCInetControl *inetCntl, s32 dmaNo, s32 powerMode, s32 sslThreadPriority);
 
 #ifdef __cplusplus
 }

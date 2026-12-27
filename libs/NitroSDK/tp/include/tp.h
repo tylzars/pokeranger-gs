@@ -57,7 +57,7 @@ typedef struct {
     /* 04 */ void (*callback)(u32 cmd, u32 arg, u32 sampleIndex);
     /* 08 */ TPData raw;
     /* 10 */ u16 index;
-    /* 12 */ u16 mUnk_12;
+    /* 12 */ u16 mFrequence;
     /* 14 */ TPData *buf;
     /* 18 */ u16 bufSize;
     /* 1c */ struct TPiCalibrateParam {

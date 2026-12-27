@@ -19,7 +19,7 @@ s32 HasCommandBuffer(s32 command);
 s32 GetZeroCommandSize(void);
 s32 GetOneByteCommandSize(void);
 s32 GetTwoByteCommandSize(void);
-void CreateShareCommandTable(s32 a0);
+void CreateShareCommandTable(s32 context);
 void CreatePlayerTable(void);
 #ifdef __cplusplus
 extern "C" {

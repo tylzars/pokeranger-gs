@@ -35,11 +35,11 @@ extern "C" {
 void ClearChar(u8 *pChar, s32 startX, s32 startY, s32 width, s32 height, u32 cl8, s32 dstBpp);
 void LetterChar(struct LetterCharInfo *pInfo);
 void DrawGlyphLine(NNSG2dCharCanvas *pCanvas, NNSG2dFont *pFont, s32 drawX, s32 drawY, u32 color, NNSG2dGlyph *pGlyph);
-void DrawGlyph1D(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5);
+void DrawGlyph1D(NNSG2dCharCanvas *pCanvas, NNSG2dFont *pFont, s32 drawX, s32 drawY, u32 color, NNSG2dGlyph *pGlyph);
 void ClearContinuous(NNSG2dCharCanvas *pCanvas, u32 color);
 void FillCharCanvas(NNSG2dCharCanvas *pCanvas, u32 color);
 void ClearAreaLine(NNSG2dCharCanvas *pCanvas, u32 color, s32 areaX, s32 areaY, s32 areaWidth, s32 areaHeight);
-void ClearArea1D(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void ClearArea1D(NNSG2dCharCanvas *pCanvas, u32 color, s32 areaX, s32 areaY, s32 areaWidth, s32 areaHeight);
 void InitCharCanvas(NNSG2dCharCanvas *pCanvas, u8 *charBase, s32 areaWidth, s32 areaHeight, s32 dstBpp,
                     const struct CharCanvasVtable *vtable, u32 param);
 s32 NNS_G2dCharCanvasDrawChar(NNSG2dCharCanvas *pCanvas, NNSG2dFont *pFont, s32 drawX, s32 drawY, u32 color, s32 ccode);

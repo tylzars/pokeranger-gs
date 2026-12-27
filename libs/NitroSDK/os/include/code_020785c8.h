@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_020785c8(s32 a0, s32 a1, s32 a2);
+s32 AllocFromArenaHi(s32 a0, s32 a1, s32 a2);
 
 #ifdef __cplusplus
 }

@@ -45,7 +45,7 @@ void EndShare(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct PlayerExchangeWork *data_ov027_020eaca0;
+extern struct PlayerExchangeWork *gShareWork;
 #ifdef __cplusplus
 }
 #endif

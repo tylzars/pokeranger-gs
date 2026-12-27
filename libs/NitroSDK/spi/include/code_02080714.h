@@ -7,11 +7,11 @@
 extern "C" {
 #endif
 
-void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0);
-void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0);
-void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a0);
-void PM_DeletePostSleepCallback(PMSleepCallbackInfo *a0);
-void func_02080774(void);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info);
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info);
+void PrepareLcdForPowerOff(void);
 
 #ifdef __cplusplus
 }

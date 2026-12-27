@@ -52,7 +52,7 @@ void func_ov004_02275c74(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (func_ov004_02275e44() != 2) {
         return;
     }
-    func_ov004_0226c5b8(a0, a1, a2, a3, a4);
+    SetSpecifiedApWithPostalCode(a0, a1, a2, a3, a4);
 }
 
 s32 func_ov004_02275cd0(void) {
@@ -86,17 +86,17 @@ void func_ov004_02275d28(void) {
     switch (v2) {
         case 1:
             v1->mAcState = 0;
-            data_ov004_022ef470.mInetControl->mUnk_10 = func_ov004_0226f830();
+            data_ov004_022ef470.mInetControl->mUnk_10 = UpdateUsbApSearch();
             return;
         case 2:
-            func_ov004_0226fb84();
+            ReleaseUsbApSearch();
             v4 = data_ov004_022ef470.mInetControl;
             func_ov004_02275c74((s32) v4->mUsbAp.mSsid, (s32) v4->mUsbAp.mWepKey, v4->mUsbAp.mWepMode,
                                 (s32) v4->mUsbAp.mUnk_44, 8);
             data_ov004_022ef470.mInetControl->mUnk_10 = 0;
             return;
         case 3:
-            func_ov004_0226fb84();
+            ReleaseUsbApSearch();
             data_ov004_022ef470.mInetControl->mAcState = -1;
             data_ov004_022ef470.mInetControl->mUnk_0c = 1;
             return;
@@ -177,11 +177,11 @@ s32 func_ov004_02275e44(void) {
         v5 = data_ov004_022ef470.mInetControl;
         if ((data_ov004_022ef470.mInetControl)->mUnk_0c == 0) {
             v6 = v5->mDmaNo;
-            v7 = func_ov004_022a5314();
+            v7 = GetSslLowThreadPriority();
             data_ov004_022ef470.mErrorCode = v4;
             func_ov004_02276018();
             DWC_InitInetEx(v5, v6, 1, (u16) v7);
-            func_ov004_0226f7c0(&data_ov004_022ef470.mInetControl->mUsbAp, 1);
+            InitUsbApSearch(&data_ov004_022ef470.mInetControl->mUsbAp, 1);
             data_ov004_022ef470.mInetControl->mUnk_10 = 1;
             data_ov004_022ef470.mInetControl->mAcState = 0;
             return 2;
@@ -207,11 +207,11 @@ void func_ov004_02276018(void) {
     }
     if (v1->mState == 1) {
         if (v1->mUnk_10 == 1) {
-            func_ov004_0226fb68();
+            FinishUsbApScanWait();
             do {
-                v2 = func_ov004_0226f830() - 2;
+                v2 = UpdateUsbApSearch() - 2;
             } while (v2 > 2);
-            func_ov004_0226fb84();
+            ReleaseUsbApSearch();
         }
         data_ov004_022ef470.mInetControl = 0;
         return;
@@ -239,17 +239,17 @@ s32 func_ov004_022760a4(void) {
     if (v2 == 1) {
         v3 = v1->mUnk_10;
         if (v3 == 1) {
-            func_ov004_0226fb68();
+            FinishUsbApScanWait();
             data_ov004_022ef470.mInetControl->mUnk_10 = 5;
             return 0;
         }
         if (v3 == 5) {
-            v4 = func_ov004_0226f830();
+            v4 = UpdateUsbApSearch();
             if (v4 == 1) {
                 return 0;
             }
             if ((u32) (v4 - 2) <= 2) {
-                func_ov004_0226fb84();
+                ReleaseUsbApSearch();
             }
         }
         data_ov004_022ef470.mInetControl = 0;
@@ -318,7 +318,7 @@ BOOL ReadApInfo(struct ApInfo *apInfo) {
         MI_CpuCopy8(essid, apInfo->mEssid, essidLength);
     }
     OS_RestoreInterrupts(interrupts);
-    if (func_ov004_0226c524(postalCode) != 0) {
+    if (CopyApPostalCode(postalCode) != 0) {
         apInfo->mPostalCodeDigit = IsDigit(postalCode[0]) ? postalCode[0] - '0' : 0xff;
         MI_CpuCopy8(&postalCode[1], apInfo->mPostalCodeRest, 9);
     } else {

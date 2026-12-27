@@ -5,7 +5,7 @@
 #include "code_02084568.h"
 
 typedef struct {
-    /* 00 */ u32 mUnk_00;
+    /* 00 */ u32 mMask;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u8 pad_08[0x8];

@@ -14,23 +14,23 @@ void FreeDisused(void) {
 }
 
 s32 CheckDuplicate(void) {
-    u8 v4;
-    u32 v3;
-    ACWORK *v1;
-    u8 *v2;
-    u8 v5;
+    u8 index;
+    u32 connectNo;
+    ACWORK *work;
+    u8 *chosenBssid;
+    u8 findListNum;
 
-    v1 = data_ov004_022ef340.mWork;
-    v2 = v1->mBssDesc[0].mBssid;
-    v3 = v1->mConnectNo;
-    v2 += v3 * 0xc0;
-    if (v1->mConnectApType >= AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID) {
+    work = data_ov004_022ef340.mWork;
+    chosenBssid = work->mBssDesc[0].mBssid;
+    connectNo = work->mConnectNo;
+    chosenBssid += connectNo * 0xc0;
+    if (work->mConnectApType >= AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID) {
         return 1;
     }
-    for (v4 = 0, v5 = v1->mFindListNum; v4 < v5; v4++) {
-        if (v4 != v3) {
-            if (v1->mFindList[v4].mApType < AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID) {
-                if (strncmp(v2, v1->mBssDesc[v4].mBssid, v1->mBssDesc[v4].mSsidLength) == 0) {
+    for (index = 0, findListNum = work->mFindListNum; index < findListNum; index++) {
+        if (index != connectNo) {
+            if (work->mFindList[index].mApType < AUTO_CONNECT_AP_TYPE_NWCUSBAP_SSID) {
+                if (strncmp(chosenBssid, work->mBssDesc[index].mBssid, work->mBssDesc[index].mSsidLength) == 0) {
                     return 2;
                 }
             }
@@ -41,46 +41,46 @@ s32 CheckDuplicate(void) {
 
 s32 DWCi_AC_GetMemPtr();
 
-void DWCi_AC_GetBeacon(WMBssDesc *a0) {
-    s32 v3;
-    u8 v4;
-    ACHOLD *v2;
-    ACWORK *v1;
+void DWCi_AC_GetBeacon(WMBssDesc *bssdesc) {
+    s32 type;
+    u8 channel;
+    ACHOLD *hold;
+    ACWORK *work;
 
-    v3 = -1;
-    v1 = DWCi_AC_GetMemPtr(AC_MEM_WORK);
-    v2 = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
-    v2->mBeaconReceived = 1;
+    type = -1;
+    work = DWCi_AC_GetMemPtr(AC_MEM_WORK);
+    hold = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
+    hold->mBeaconReceived = 1;
     switch (DWCi_AC_GetPhase()) {
         case 3:
-            v4 = v1->mSearchChannel;
-            if (a0->mSsidLength == 0 || a0->mSsid[0] == 0) {
-                DWCi_AC_SetStealthChannel(a0->mChannel);
-            } else if (a0->mSsidLength == 1 && a0->mSsid[0] == 0x20) {
-                DWCi_AC_SetStealthChannel(a0->mChannel);
-                v3 = CompareList(a0, v1->mSearchListNum, v1->mSearchList);
+            channel = work->mSearchChannel;
+            if (bssdesc->mSsidLength == 0 || bssdesc->mSsid[0] == 0) {
+                DWCi_AC_SetStealthChannel(bssdesc->mChannel);
+            } else if (bssdesc->mSsidLength == 1 && bssdesc->mSsid[0] == 0x20) {
+                DWCi_AC_SetStealthChannel(bssdesc->mChannel);
+                type = CompareList(bssdesc, work->mSearchListNum, work->mSearchList);
             } else {
-                v3 = CompareList(a0, v1->mSearchListNum, v1->mSearchList);
+                type = CompareList(bssdesc, work->mSearchListNum, work->mSearchList);
             }
             break;
         case 4:
-            v4 = v1->mBssDesc[v1->mSearchListNo].mChannel - 1;
-            v3 = FindApTypeBySsid(a0, v1);
-            if (v3 >= 0) {
-                v1->mFindList[v1->mSearchListNo].mUnk_03_7 = 1;
+            channel = work->mBssDesc[work->mSearchListNo].mChannel - 1;
+            type = FindApTypeBySsid(bssdesc, work);
+            if (type >= 0) {
+                work->mFindList[work->mSearchListNo].mSkipSearch = 1;
             }
             break;
         case 5:
-            v4 = v1->mSearchChannel;
-            v3 = CompareList(a0, 1, v1->mSearchList + v1->mSearchListNo);
-            if (v3 >= 0) {
-                v1->mSearchList[v1->mSearchListNo].mBeaconReceived = 1;
+            channel = work->mSearchChannel;
+            type = CompareList(bssdesc, 1, work->mSearchList + work->mSearchListNo);
+            if (type >= 0) {
+                work->mSearchList[work->mSearchListNo].mBeaconReceived = 1;
             }
             break;
         default:
             return;
     }
-    if (v3 >= 0) {
-        SortList(AddList(v3, a0, v4, v1), v1);
+    if (type >= 0) {
+        SortList(AddList(type, bssdesc, channel, work), work);
     }
 }

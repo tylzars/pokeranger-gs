@@ -5,7 +5,7 @@
 #include "types.h"
 #include "code_020858dc.h"
 
-struct Unkov027_020da9fc;
+struct LinkPacket;
 struct WirelessLink;
 
 #ifdef __cplusplus
@@ -17,7 +17,7 @@ extern "C" {
 
 s32 NopLinkError(s32 a0);
 void NopLinkState(s32 a0);
-void NopLinkPacket(struct Unkov027_020da9fc *a0);
+void NopLinkPacket(struct LinkPacket *a0);
 s32 RequestLinkSetData(void *a0, s32 a1, u16 a2);
 s32 RequestLinkEnable(void);
 s32 RequestLinkDisable(void);

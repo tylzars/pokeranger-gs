@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_0207331c(vu16 *a0);
+s32 GetMasterBrightnessValue(vu16 *a0);
 
 #ifdef __cplusplus
 }

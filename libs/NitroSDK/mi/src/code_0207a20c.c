@@ -20,7 +20,7 @@ void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
                      1 | (MI_DMA_ENABLE | MI_DMA_START_CARD | MI_DMA_REPEAT | MI_DMA_32BIT | MI_DMA_SRC_FIXED));
 }
 
-void func_0207a280(RunLengthDecompressionState *context, u8 *dest, const MICompressionHeader *header) {
+void InitRunLengthUncompContext(RunLengthDecompressionState *context, u8 *dest, const MICompressionHeader *header) {
     context->mDestp = dest;
     context->mDestCount = header->mDestSize;
     context->mFlags = 0;
@@ -47,7 +47,7 @@ void MI_InitUncompContextLZ(MIUncompContextLZ *context, u8 *dest, const MICompre
     context->mExFormat = v1;
 }
 
-void func_0207a2f0(HuffmanDecompressionState *context, u8 *dest, const MICompressionHeader *header) {
+void InitHuffmanUncompContext(HuffmanDecompressionState *context, u8 *dest, const MICompressionHeader *header) {
     context->mDestp = dest;
     context->mDestCount = header->mDestSize;
     context->mBitSize = header->mCompParam;
@@ -62,7 +62,7 @@ void func_0207a2f0(HuffmanDecompressionState *context, u8 *dest, const MICompres
 // clang-format off
 // Unpacks the next r2 bytes of run-length data at r1. r0 = the state: 0x0 the target, 0x4 bytes left, 0xb the flag byte,
 // 0xc the length left of the run. Returns the bytes left.
-asm s32 func_0207a338(RunLengthDecompressionState *context, struct Unk020aa2e0 *data, s32 len) {
+asm s32 ReadUncompRunLength8(RunLengthDecompressionState *context, struct Unk020aa2e0 *data, s32 len) {
     stmfd sp!, {r4, r5, r6, r7, r8}
     ldr r3, [r0]
     ldr r4, [r0, #4]
@@ -238,7 +238,7 @@ save:
 // Unpacks the next r2 bytes of Huffman data at r1. r0 = the state: 0x0 the target, 0x4 bytes left, 0x8 the tree node,
 // 0xc the bit stream, 0x10 the output word, 0x14 tree bytes left, 0x16 stream bits, 0x17 output bits, 0x18 bits per
 // value, 0x1c the tree. Returns the bytes left.
-asm s32 func_0207a570(HuffmanDecompressionState *context, void *data, s32 len) {
+asm s32 ReadUncompHuffman(HuffmanDecompressionState *context, void *data, s32 len) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, r12, lr}
     ldr r3, [r0]
     ldr r4, [r0, #4]

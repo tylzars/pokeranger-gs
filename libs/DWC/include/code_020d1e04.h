@@ -8,7 +8,7 @@ struct SessionOpenData;
 extern "C" {
 #endif
 
-struct SessionOpenData *func_ov027_020d1e04(void);
+struct SessionOpenData *GetSessionOpenData(void);
 
 #ifdef __cplusplus
 }

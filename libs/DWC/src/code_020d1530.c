@@ -9,15 +9,15 @@ s32 WhGetWorkSize(void);
 void InitLinkWireless(void);
 
 void func_ov027_020d1530(struct SessionOpenData *a0) {
-    if (data_ov027_020eac94.mWork != 0) {
+    if (gLinkState.mWork != 0) {
         return;
     }
-    data_ov027_020eac94.mWork = func_020010ec(sizeof(struct ConnectionWork), 0x20);
-    MI_CpuFill8(data_ov027_020eac94.mWork, 0, sizeof(struct ConnectionWork));
-    data_ov027_020eac94.mWork->mUnk_d84 = func_020010ec(WhGetWorkSize(), 0x20);
-    MI_CpuFill8(data_ov027_020eac94.mWork->mUnk_d84, 0, WhGetWorkSize());
-    data_ov027_020eac94.mWork->mGgid = 0x333;
-    data_ov027_020eac94.mWork->mUnk_d90 = a0;
+    gLinkState.mWork = func_020010ec(sizeof(struct ConnectionWork), 0x20);
+    MI_CpuFill8(gLinkState.mWork, 0, sizeof(struct ConnectionWork));
+    gLinkState.mWork->mUnk_d84 = func_020010ec(WhGetWorkSize(), 0x20);
+    MI_CpuFill8(gLinkState.mWork->mUnk_d84, 0, WhGetWorkSize());
+    gLinkState.mWork->mGgid = 0x333;
+    gLinkState.mWork->mUnk_d90 = a0;
     InitLinkWireless();
 }
 
@@ -25,7 +25,7 @@ void func_ov027_020d15c8(s32 a0, s32 a1) {
     if (a1 != 0) {
         OS_Terminate();
     }
-    data_ov027_020eac94.mWvrState = 2;
+    gLinkState.mWvrState = 2;
 }
 
-struct ConnectionGlobals data_ov027_020eac94;
+struct ConnectionGlobals gLinkState;

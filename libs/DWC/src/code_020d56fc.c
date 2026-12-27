@@ -5,8 +5,8 @@
 #include "code_020d5524.h"
 
 void ReceiveSyncPlayerData(s32 aid, s32 size, u8 *data) {
-    data_ov027_020eacb0->mHasPlayerData[aid] = 1;
-    MI_CpuCopy8(data, &data_ov027_020eacb0->mPlayerData[aid], sizeof(struct SyncPlayerData));
+    gSyncWork->mHasPlayerData[aid] = 1;
+    MI_CpuCopy8(data, &gSyncWork->mPlayerData[aid], sizeof(struct SyncPlayerData));
 }
 
 s32 GetSyncPlayerDataSize(void) {

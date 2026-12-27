@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void NNSi_G2dSrtcInitControl(struct NNSG2dSRTControl *a0, s32 a1);
+void NNSi_G2dSrtcInitControl(struct NNSG2dSRTControl *pCtrl, s32 type);
 
 #ifdef __cplusplus
 }

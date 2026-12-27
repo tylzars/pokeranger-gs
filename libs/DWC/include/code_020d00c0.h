@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void SetBeaconState(s32 a0);
+void SetBeaconState(s32 state);
 void SetBeaconError(s32 errorCode);
 
 #ifdef __cplusplus

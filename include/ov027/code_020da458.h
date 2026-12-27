@@ -12,7 +12,7 @@ struct LinkChildWork;
 struct Unkov027_020d8b60Z;
 struct Unkov027_020da5a8;
 struct LinkTransfer;
-struct Unkov027_020da9fc;
+struct LinkPacket;
 struct WirelessLink;
 
 extern "C" s32 GetCRC16(s32 a0, u8 *a1, s32 a2);
@@ -36,4 +36,4 @@ extern "C" void SplitPeerId(u32 peerId, s32 *lowPart, s32 *highPart);
 extern "C" void InvalidateLinkScanBuffer(void *scanBuffer);
 extern "C" void NopLinkScanResult(void);
 extern "C" void NopLinkParentEvent(void);
-extern "C" s32 RequestLinkDisconnectChildren(s32 a0);
+extern "C" s32 RequestLinkDisconnectChildren(s32 aidBitmap);

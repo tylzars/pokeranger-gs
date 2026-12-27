@@ -7,11 +7,11 @@
 
 extern vu64 gTickOverflowCount;
 
-void OS_GetLowEntropyData(void *a0) {
+void OS_GetLowEntropyData(void *buffer) {
     u16 v1;
     OSSystemWork *v2;
     u8 *v4;
-    LowEntropyData *v5 = a0;
+    LowEntropyData *v5 = buffer;
 
     v2 = SYSTEM_WORK_PTR;
     v4 = v2->mNvramUserInfo.mMacAddress;

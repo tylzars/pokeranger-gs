@@ -62,9 +62,9 @@ s32 WhStartShutDown(void) {
 }
 
 void WhShutDownCallback(struct Unkov027_020d5d18 *message) {
-    if (message->mUnk_02 != 0) {
+    if (message->mResultCode != 0) {
         WhSetSysState(9);
-        WhSetError(message->mUnk_02);
+        WhSetError(message->mResultCode);
         return;
     }
     WhSetSysState(1);

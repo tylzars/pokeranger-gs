@@ -18,15 +18,15 @@ s32 ReceiveEndRequest();
 s32 ReceiveSyncRequest();
 s32 ReceiveAidSyncValue();
 s32 ReceiveSyncedValue();
-s32 func_ov027_020d56cc();
-s32 func_ov027_020d56f4();
+s32 ReceiveSyncBytePair();
+s32 GetSyncBytePairSize();
 s32 ReceiveSyncPlayerData();
 s32 GetSyncPlayerDataSize();
 s32 GetZeroCommandSize(void);
 s32 GetOneByteCommandSize(void);
 s32 GetTwoByteCommandSize(void);
 
-const struct CommandHandler data_ov027_020e9e80[21] = {{0, GetZeroCommandSize, 0},
+const struct CommandHandler gSystemCommands[21] = {{0, GetZeroCommandSize, 0},
                                                           {0, GetZeroCommandSize, 0},
                                                           {ReceiveEndRequest, GetZeroCommandSize, 0},
                                                           {ReceivePlayerRecord, GetPlayerRecordSize, 0},
@@ -45,7 +45,7 @@ const struct CommandHandler data_ov027_020e9e80[21] = {{0, GetZeroCommandSize, 0
                                                           {ReceiveSyncRequest, GetOneByteCommandSize, 0},
                                                           {ReceiveSyncedValue, GetOneByteCommandSize, 0},
                                                           {ReceiveAidSyncValue, GetTwoByteCommandSize, 0},
-                                                          {func_ov027_020d56cc, func_ov027_020d56f4, 0},
+                                                          {ReceiveSyncBytePair, GetSyncBytePairSize, 0},
                                                           {ReceiveSyncPlayerData, GetSyncPlayerDataSize, 0}};
 
 void RunCommandHandler(s32 aid, s32 command, s32 size, void *data) {
@@ -54,9 +54,9 @@ void RunCommandHandler(s32 aid, s32 command, s32 size, void *data) {
     struct CommandDispatcher *v3;
 
     if (command < 0x16) {
-        v1 = data_ov027_020e9e80[command].mUnk_00;
+        v1 = gSystemCommands[command].mUnk_00;
     } else {
-        v2 = data_ov027_020eac8c;
+        v2 = gCommandTable;
         if (command > v2->mTableCount + 0x16) {
             SetTransferError();
             return;
@@ -66,7 +66,7 @@ void RunCommandHandler(s32 aid, s32 command, s32 size, void *data) {
     if (v1 == 0) {
         return;
     }
-    v3 = data_ov027_020eac8c;
+    v3 = gCommandTable;
     if (v3) {
         v1(aid, size, data, v3->mContext);
         return;
@@ -81,9 +81,9 @@ s32 GetCommandSize(s32 command) {
 
     v1 = 0;
     if (command < 0x16) {
-        v2 = data_ov027_020e9e80[command].mUnk_04;
+        v2 = gSystemCommands[command].mUnk_04;
     } else {
-        v3 = data_ov027_020eac8c;
+        v3 = gCommandTable;
         if (!v3) {
             SetTransferError();
             return 0;
@@ -102,18 +102,18 @@ s32 GetCommandSize(s32 command) {
 
 s32 HasCommandBuffer(s32 command) {
     if (command < 0x16) {
-        return data_ov027_020e9e80[command].mUnk_08 != 0;
+        return gSystemCommands[command].mUnk_08 != 0;
     }
-    return data_ov027_020eac8c->mTable[command - 0x16].mUnk_08 != 0;
+    return gCommandTable->mTable[command - 0x16].mUnk_08 != 0;
 }
 
 s32 GetCommandBuffer(s32 command, s32 aid, s32 size) {
     struct CommandDispatcher *v1;
 
     if (command < 0x16) {
-        return data_ov027_020e9e80[command].mUnk_08(aid, 0, size);
+        return gSystemCommands[command].mUnk_08(aid, 0, size);
     }
-    v1 = data_ov027_020eac8c;
+    v1 = gCommandTable;
     return v1->mTable[command - 0x16].mUnk_08(aid, v1->mContext, size);
 }
 

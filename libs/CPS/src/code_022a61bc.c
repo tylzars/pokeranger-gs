@@ -44,7 +44,7 @@ void ParseOfferMessage(HttpsState *httpsState, u8 *message) {
 
 void CPSi_big_montpower(u16 *a0, u16 *a1, u16 *a2, s32 a3, u16 *a4);
 
-void decrypt_premaster_secret(u8 *a0, u8 *a1, CPSPrivateKey *a2) {
+void decrypt_premaster_secret(u8 *secret, u8 *encrypted, CPSPrivateKey *privateKey) {
     s32 n;
     u16 *p0;
     u16 *p1;
@@ -55,10 +55,10 @@ void decrypt_premaster_secret(u8 *a0, u8 *a1, CPSPrivateKey *a2) {
     u16 *p6;
     u16 *p7;
 
-    if (a2 == NULL || a2->mModulusLength == 0) {
+    if (privateKey == NULL || privateKey->mModulusLength == 0) {
         return;
     }
-    n = a2->mModulusLength * 2 / 2 + 1;
+    n = privateKey->mModulusLength * 2 / 2 + 1;
     p0 = data_ov004_022f2c90(n * 0x14);
     if (p0 == NULL) {
         return;
@@ -70,25 +70,25 @@ void decrypt_premaster_secret(u8 *a0, u8 *a1, CPSPrivateKey *a2) {
     p5 = p4 + n;
     p6 = p5 + n;
     p7 = p6 + n;
-    CPSi_big_from_char(p0, a1, a2->mModulusLength, n);
-    CPSi_big_from_char(p1, a2->mExponent1, a2->mExponent1Length, n);
-    CPSi_big_from_char(p5, a2->mPrime1, a2->mPrime1Length, n);
+    CPSi_big_from_char(p0, encrypted, privateKey->mModulusLength, n);
+    CPSi_big_from_char(p1, privateKey->mExponent1, privateKey->mExponent1Length, n);
+    CPSi_big_from_char(p5, privateKey->mPrime1, privateKey->mPrime1Length, n);
     {
         s32 v = LowerSslThreadPriority();
 
         CPSi_big_montpower(p3, p0, p1, n, p5);
-        CPSi_big_from_char(p1, a2->mExponent2, a2->mExponent2Length, n);
-        CPSi_big_from_char(p5, a2->mPrime2, a2->mPrime2Length, n);
+        CPSi_big_from_char(p1, privateKey->mExponent2, privateKey->mExponent2Length, n);
+        CPSi_big_from_char(p5, privateKey->mPrime2, privateKey->mPrime2Length, n);
         CPSi_big_montpower(p4, p0, p1, n, p5);
         RestoreSslThreadPriority(v);
     }
     CPSi_big_sub(p0, p3, p4, n);
-    CPSi_big_from_char(p1, a2->mCoefficient, a2->mCoefficientLength, n);
+    CPSi_big_from_char(p1, privateKey->mCoefficient, privateKey->mCoefficientLength, n);
     CPSi_big_mult(p2, p0, p1, n);
-    CPSi_big_from_char(p1, a2->mPrime2, a2->mPrime2Length, n);
+    CPSi_big_from_char(p1, privateKey->mPrime2, privateKey->mPrime2Length, n);
     CPSi_big_mult(p0, p2, p1, n);
     CPSi_big_add(p2, p0, p4, n);
-    CPSi_big_from_char(p1, a2->mModulus, a2->mModulusLength, n);
+    CPSi_big_from_char(p1, privateKey->mModulus, privateKey->mModulusLength, n);
     if (CPSi_big_sign(p2, n) < 0) {
         CPSi_big_negate(p2, n);
         CPSi_big_div(NULL, p2, p1, p6, n, p7);
@@ -96,7 +96,7 @@ void decrypt_premaster_secret(u8 *a0, u8 *a1, CPSPrivateKey *a2) {
     } else {
         CPSi_big_div(NULL, p2, p1, p6, n, p7);
     }
-    CPSi_char_from_big(a0, p6, 0x30, n);
+    CPSi_char_from_big(secret, p6, 0x30, n);
     data_ov004_022f2cbc(p0);
 }
 
@@ -188,52 +188,52 @@ void DeriveBytesAndInitKeyStreamStates(HttpsState *httpsState) {
     CPSi_rc4_init(httpsState->mSendKeyStreamState, httpsState->mSendKeyStreamBytes, 0x10);
 }
 
-void rcv_client_key_exchange(HttpsState *a0, u8 *a1) {
-    decrypt_premaster_secret(a0->mMasterSecret, a1, a0->mPrivateKey);
-    DeriveMasterSecret(a0);
-    AddEntryOrReplaceLongestUnused(a0, 0, 0);
-    DeriveBytesAndInitKeyStreamStates(a0);
-    a0->mSetupState = 5;
+void rcv_client_key_exchange(HttpsState *httpsState, u8 *encryptedSecret) {
+    decrypt_premaster_secret(httpsState->mMasterSecret, encryptedSecret, httpsState->mPrivateKey);
+    DeriveMasterSecret(httpsState);
+    AddEntryOrReplaceLongestUnused(httpsState, 0, 0);
+    DeriveBytesAndInitKeyStreamStates(httpsState);
+    httpsState->mSetupState = 5;
 }
 
-void ComputeLabeledMessageDigest16(HttpsState *a0, u8 *a1, u32 a2) {
+void ComputeLabeledMessageDigest16(HttpsState *httpsState, u8 *digest, u32 fromOtherSide) {
     u8 b0[0x30];
 
-    if ((a0->mReceivesOfferRecord ^ a2) != 0) {
-        CPSi_md5_calc(&a0->mMessageHash16, "SRVR", 4);
+    if ((httpsState->mReceivesOfferRecord ^ fromOtherSide) != 0) {
+        CPSi_md5_calc(&httpsState->mMessageHash16, "SRVR", 4);
     } else {
-        CPSi_md5_calc(&a0->mMessageHash16, "CLNT", 4);
+        CPSi_md5_calc(&httpsState->mMessageHash16, "CLNT", 4);
     }
-    CPSi_md5_calc(&a0->mMessageHash16, a0->mMasterSecret, 0x30);
+    CPSi_md5_calc(&httpsState->mMessageHash16, httpsState->mMasterSecret, 0x30);
     MI_CpuFill8(b0, 0x36, 0x30);
-    CPSi_md5_calc(&a0->mMessageHash16, b0, 0x30);
-    CPSi_md5_result(&a0->mMessageHash16, a1);
-    CPSi_md5_init(&a0->mMessageHash16);
-    CPSi_md5_calc(&a0->mMessageHash16, a0->mMasterSecret, 0x30);
+    CPSi_md5_calc(&httpsState->mMessageHash16, b0, 0x30);
+    CPSi_md5_result(&httpsState->mMessageHash16, digest);
+    CPSi_md5_init(&httpsState->mMessageHash16);
+    CPSi_md5_calc(&httpsState->mMessageHash16, httpsState->mMasterSecret, 0x30);
     MI_CpuFill8(b0, 0x5c, 0x30);
-    CPSi_md5_calc(&a0->mMessageHash16, b0, 0x30);
-    CPSi_md5_calc(&a0->mMessageHash16, a1, 0x10);
-    CPSi_md5_result(&a0->mMessageHash16, a1);
+    CPSi_md5_calc(&httpsState->mMessageHash16, b0, 0x30);
+    CPSi_md5_calc(&httpsState->mMessageHash16, digest, 0x10);
+    CPSi_md5_result(&httpsState->mMessageHash16, digest);
 }
 
-void ComputeLabeledMessageDigest20(HttpsState *a0, u8 *a1, u32 a2) {
+void ComputeLabeledMessageDigest20(HttpsState *httpsState, u8 *digest, u32 fromOtherSide) {
     u8 b0[0x28];
 
-    if ((a0->mReceivesOfferRecord ^ a2) != 0) {
-        CPSi_sha1_calc(&a0->mMessageHash20, "SRVR", 4);
+    if ((httpsState->mReceivesOfferRecord ^ fromOtherSide) != 0) {
+        CPSi_sha1_calc(&httpsState->mMessageHash20, "SRVR", 4);
     } else {
-        CPSi_sha1_calc(&a0->mMessageHash20, "CLNT", 4);
+        CPSi_sha1_calc(&httpsState->mMessageHash20, "CLNT", 4);
     }
-    CPSi_sha1_calc(&a0->mMessageHash20, a0->mMasterSecret, 0x30);
+    CPSi_sha1_calc(&httpsState->mMessageHash20, httpsState->mMasterSecret, 0x30);
     MI_CpuFill8(b0, 0x36, 0x28);
-    CPSi_sha1_calc(&a0->mMessageHash20, b0, 0x28);
-    CPSi_sha1_result(&a0->mMessageHash20, a1);
-    CPSi_sha1_init(&a0->mMessageHash20);
-    CPSi_sha1_calc(&a0->mMessageHash20, a0->mMasterSecret, 0x30);
+    CPSi_sha1_calc(&httpsState->mMessageHash20, b0, 0x28);
+    CPSi_sha1_result(&httpsState->mMessageHash20, digest);
+    CPSi_sha1_init(&httpsState->mMessageHash20);
+    CPSi_sha1_calc(&httpsState->mMessageHash20, httpsState->mMasterSecret, 0x30);
     MI_CpuFill8(b0, 0x5c, 0x28);
-    CPSi_sha1_calc(&a0->mMessageHash20, b0, 0x28);
-    CPSi_sha1_calc(&a0->mMessageHash20, a1, 0x14);
-    CPSi_sha1_result(&a0->mMessageHash20, a1);
+    CPSi_sha1_calc(&httpsState->mMessageHash20, b0, 0x28);
+    CPSi_sha1_calc(&httpsState->mMessageHash20, digest, 0x14);
+    CPSi_sha1_result(&httpsState->mMessageHash20, digest);
 }
 
 void CheckMessageDigestsAndSetState(HttpsState *httpsState, u8 *receivedDigests) {

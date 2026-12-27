@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-LoadCommand *PopLoadCommand(struct NNSFndList *a0);
+LoadCommand *PopLoadCommand(struct NNSFndList *list);
 
 #ifdef __cplusplus
 }

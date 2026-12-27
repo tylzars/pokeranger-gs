@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_020775d8(OSThread *a0, s32 a1);
+void KillThread(OSThread *a0, s32 a1);
 
 #ifdef __cplusplus
 }

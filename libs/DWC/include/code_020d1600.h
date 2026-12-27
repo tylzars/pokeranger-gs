@@ -69,7 +69,7 @@ s32 IsWvrStarted(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct ConnectionGlobals data_ov027_020eac94;
+extern struct ConnectionGlobals gLinkState;
 #ifdef __cplusplus
 }
 #endif

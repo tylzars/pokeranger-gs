@@ -4,8 +4,8 @@
 
 NNSGfdVramTransferTaskQueue s_VramTransferManager;
 
-void NNS_GfdInitVramTransferManager(void *a0, s32 a1) {
-    s_VramTransferManager.mPTaskArray = a0;
-    s_VramTransferManager.mLengthOfArray = a1;
+void NNS_GfdInitVramTransferManager(void *taskArray, s32 lengthOfArray) {
+    s_VramTransferManager.mPTaskArray = taskArray;
+    s_VramTransferManager.mLengthOfArray = lengthOfArray;
     ResetTaskQueue_(&s_VramTransferManager);
 }

@@ -39,14 +39,14 @@ s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
 
 extern struct UsbApSearchGlobals data_ov004_022ef358;
 
-void func_ov004_0226fc14();
-s32 func_ov004_0226f580();
-void func_ov004_0226fc28();
+void UsbApInitCallback();
+s32 StartUsbApScan();
+void UsbApScanResultCallback();
 s64 _ll_udiv();
-void func_ov004_0226fc3c();
-s32 func_ov004_0226fbe0();
-void func_ov004_0226fc50();
-void func_ov004_0226fc64();
+void UsbApScanStopCallback();
+s32 IsPrintablePostalCode();
+void UsbApEndCallback();
+void UsbApErrorEndCallback();
 
 s32 DWC_Free();
 
@@ -54,13 +54,13 @@ void DWC_Auth_SetCustomNas(char *nasAddress) {
     gAuthHttpParam.mUrl = nasAddress;
 }
 
-char *func_ov004_0226fc88(void) {
+char *GetAuthNasUrl(void) {
     return gAuthHttpParam.mUrl;
 }
 
 struct AuthGlobals data_ov004_022ef364;
 
-s32 DWCi_Auth_Start(s32 a0);
+s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash);
 
 s32 DWC_Auth_Create(struct AuthCreateParams *createParams, struct Http *http) {
     void *(*alloc)(char *, s32);
@@ -168,7 +168,7 @@ void DWC_Auth_GetResult(s32 *result) {
 
 struct DWCHttpParam gAuthHttpParam = {"https://nas.test.nintendowifi.net/ac", 0, 0x1000, 0, 0, 0, 0x4e20};
 
-s32 DWCi_Auth_Start(s32 a0) {
+s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash) {
     struct DWCAuth *v1;
     struct DWCAuth *v2;
     struct DWCAuth *v3;
@@ -182,7 +182,7 @@ s32 DWCi_Auth_Start(s32 a0) {
     if (((s32(*)()) DWC_Http_Create)(v1->mHttp, &gAuthHttpParam) != 0) {
         return 4;
     }
-    if (a0 == 1) {
+    if (getWiFiInfoFromFlash == 1) {
         ((s32(*)()) DWCi_BM_GetWiFiInfo)(&data_ov004_022ef364.mWiFiInfo);
     }
     v2 = data_ov004_022ef364.mAuth;
@@ -200,10 +200,10 @@ s32 DWCi_Auth_Start(s32 a0) {
 }
 
 BOOL DWCi_AUTH_RemakeWiFiID(DWCWiFiInfo *a0);
-s32 DWCi_Auth_Start(s32 a0);
+s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash);
 void ReleaseHttp(struct Http *a0);
 
-void DWCi_Auth_Thread(void *a0) {
+void DWCi_Auth_Thread(void *authAddress) {
     s32 n = 0;
     s32 x;
     s32 r;
@@ -422,15 +422,15 @@ s32 DWCi_Auth_Prepare_FirstPost(struct Http *a0, char *a1, u16 *a2) {
     return 0;
 }
 
-void DWCi_Auth_SetError(s32 a0) {
+void DWCi_Auth_SetError(s32 error) {
     OS_LockMutex(&data_ov004_022ef364.mAuth->mMutex);
-    data_ov004_022ef364.mAuth->mError = a0;
+    data_ov004_022ef364.mAuth->mError = error;
     OS_UnlockMutex(&data_ov004_022ef364.mAuth->mMutex);
 }
 
-s32 GetWiFiInfoAndFillAuthPostData(struct AuthPostData *a0) {
-    DWCWiFiInfo b0;
+s32 GetWiFiInfoAndFillAuthPostData(struct AuthPostData *postData) {
+    DWCWiFiInfo wiFiInfo;
 
-    DWCi_BM_GetWiFiInfo(&b0);
-    return FillAuthPostData(a0, &b0);
+    DWCi_BM_GetWiFiInfo(&wiFiInfo);
+    return FillAuthPostData(postData, &wiFiInfo);
 }

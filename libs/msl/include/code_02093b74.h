@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void FindExceptionRecordForAddress(u32 a0, UnwindInfo *a1);
+void FindExceptionRecordForAddress(u32 address, UnwindInfo *info);
 
 #ifdef __cplusplus
 }

@@ -24,7 +24,7 @@ GetBeaconDownloadWorkSize kind:function(arm,size=0x8) addr:0x020d0c48
 GetBeaconInfoChunk kind:function(arm,size=0x24) addr:0x020d0c50
 IsBeaconRadioInitialized kind:function(arm,size=0x10) addr:0x020d0c74
 DecryptBeaconData kind:function(arm,size=0xc8) addr:0x020d0c84
-func_ov027_020d0d4c kind:function(arm,size=0xc) addr:0x020d0d4c
+GetBeaconGgid kind:function(arm,size=0xc) addr:0x020d0d4c
 CreateCommandTable kind:function(arm,size=0x84) addr:0x020d0d58
 ReleaseCommandTable kind:function(arm,size=0x30) addr:0x020d0ddc
 RunCommandHandler kind:function(arm,size=0x94) addr:0x020d0e0c
@@ -73,7 +73,7 @@ CountLinkConnectedAids kind:function(arm,size=0x40) addr:0x020d1d48
 IsLinkWorkCreated kind:function(arm,size=0x1c) addr:0x020d1d88
 GetLinkChildAidBits kind:function(arm,size=0x30) addr:0x020d1da4
 GetBeaconPeriodForMode kind:function(arm,size=0x30) addr:0x020d1dd4
-func_ov027_020d1e04 kind:function(arm,size=0x14) addr:0x020d1e04
+GetSessionOpenData kind:function(arm,size=0x14) addr:0x020d1e04
 SetLinkMacAddress kind:function(arm,size=0x30) addr:0x020d1e18
 IsLinkWorkEndRequested kind:function(arm,size=0x28) addr:0x020d1e48
 RequestLinkWorkEnd kind:function(arm,size=0x20) addr:0x020d1e70
@@ -129,7 +129,7 @@ WaitSessionDisconnection kind:function(arm,size=0x24) addr:0x020d2c2c
 UpdateSessionStart kind:function(arm,size=0x5c) addr:0x020d2c50
 GetSessionMode kind:function(arm,size=0x1c) addr:0x020d2cac
 func_ov027_020d2cc8 kind:function(arm,size=0x1c) addr:0x020d2cc8
-func_ov027_020d2ce4 kind:function(arm,size=0x4) addr:0x020d2ce4
+LoopForever kind:function(arm,size=0x4) addr:0x020d2ce4
 CreateTransferWork kind:function(arm,size=0x218) addr:0x020d2ce8
 func_ov027_020d2f00 kind:function(arm,size=0x35c) addr:0x020d2f00
 func_ov027_020d325c kind:function(arm,size=0x324) addr:0x020d325c
@@ -182,7 +182,7 @@ IsAlone kind:function(arm,size=0x1c) addr:0x020d536c
 ReceiveEndRequest kind:function(arm,size=0x30) addr:0x020d5388
 SeedRandomFromClock kind:function(arm,size=0xc8) addr:0x020d53b8
 SetTransferError kind:function(arm,size=0x18) addr:0x020d5480
-func_ov027_020d5498 kind:function(arm,size=0x8) addr:0x020d5498
+GetSessionOpenDataCopySize kind:function(arm,size=0x8) addr:0x020d5498
 CreateSyncWork kind:function(arm,size=0x84) addr:0x020d54a0
 ReleaseSyncWork kind:function(arm,size=0x2c) addr:0x020d5524
 ReceiveSyncRequest kind:function(arm,size=0xac) addr:0x020d5550
@@ -191,8 +191,8 @@ ReceiveSyncedValue kind:function(arm,size=0x18) addr:0x020d561c
 RequestSync kind:function(arm,size=0x20) addr:0x020d5634
 SendPendingSync kind:function(arm,size=0x4c) addr:0x020d5654
 IsSyncValueReached kind:function(arm,size=0x2c) addr:0x020d56a0
-func_ov027_020d56cc kind:function(arm,size=0x28) addr:0x020d56cc
-func_ov027_020d56f4 kind:function(arm,size=0x8) addr:0x020d56f4
+ReceiveSyncBytePair kind:function(arm,size=0x28) addr:0x020d56cc
+GetSyncBytePairSize kind:function(arm,size=0x8) addr:0x020d56f4
 ReceiveSyncPlayerData kind:function(arm,size=0x3c) addr:0x020d56fc
 GetSyncPlayerDataSize kind:function(arm,size=0x8) addr:0x020d5738
 WhSetSysState kind:function(arm,size=0x18) addr:0x020d5740
@@ -411,7 +411,7 @@ _Z12NopLinkStatei kind:function(arm,size=0x4) addr:0x020daa84
 InvalidateLinkScanBuffer kind:function(arm,size=0x10) addr:0x020daa88
 NopLinkScanResult kind:function(arm,size=0x4) addr:0x020daa98
 NopLinkParentEvent kind:function(arm,size=0x4) addr:0x020daa9c
-_Z13NopLinkPacketP17Unkov027_020da9fc kind:function(arm,size=0x4) addr:0x020daaa0
+_Z13NopLinkPacketP10LinkPacket kind:function(arm,size=0x4) addr:0x020daaa0
 _Z18RequestLinkSetDataPvit kind:function(arm,size=0x6c) addr:0x020daaa4
 _Z17RequestLinkEnablev kind:function(arm,size=0x28) addr:0x020dab10
 _Z18RequestLinkDisablev kind:function(arm,size=0x2c) addr:0x020dab38
@@ -727,8 +727,8 @@ _ZN24UnkStruct_ov027_020e8de019func_ov027_020e9db8Ev kind:function(arm,size=0x8)
 _ZN24UnkStruct_ov027_020e8de019func_ov027_020e9dc0Ev kind:function(arm,size=0x4) addr:0x020e9dc0
 _ZN24UnkStruct_ov027_020e8de08HasErrorEv kind:function(arm,size=0x6c) addr:0x020e9dc4
 _ZN24UnkStruct_ov027_020e8de019func_ov027_020e9e30Ev kind:function(arm,size=0x50) addr:0x020e9e30
-data_ov027_020e9e80 kind:data(any) addr:0x020e9e80
-data_ov027_020e9f7c kind:data(any) addr:0x020e9f7c
+gSystemCommands kind:data(any) addr:0x020e9e80
+gShareCommands kind:data(any) addr:0x020e9f7c
 gModeMaxEntries kind:data(any) addr:0x020e9f94
 data_ov027_020e9fc8 kind:data(word) addr:0x020e9fc8
 data_ov027_020e9fcc kind:data(any) addr:0x020e9fcc
@@ -765,9 +765,9 @@ data_ov027_020ea954 kind:data(any) addr:0x020ea954
 data_ov027_020ea988 kind:data(byte[31]) addr:0x020ea988
 data_ov027_020ea9a8 kind:data(any) addr:0x020ea9a8
 data_ov027_020ea9c8 kind:data(byte[6]) addr:0x020ea9c8
-data_ov027_020ea9d0 kind:data(byte[6]) addr:0x020ea9d0
-data_ov027_020ea9d8 kind:data(byte[6]) addr:0x020ea9d8
-data_ov027_020ea9e0 kind:data(byte[2]) addr:0x020ea9e0
+gJoinAcceptText kind:data(byte[6]) addr:0x020ea9d0
+gJoinFullText kind:data(byte[6]) addr:0x020ea9d8
+gSendStates kind:data(byte[2]) addr:0x020ea9e0
 @228 kind:data(byte[3]) addr:0x020ea9e4 local
 @5395 kind:data(byte[11]) addr:0x020ea9e8 local
 @5424 kind:data(byte[11]) addr:0x020ea9f4 local
@@ -803,13 +803,13 @@ data_ov027_020eac38 kind:data(any) addr:0x020eac38
 @6668 kind:data(byte[25]) addr:0x020eac58 local
 @6685 kind:data(byte[1]) addr:0x020eac74 local
 data_ov027_020eac80 kind:bss(size=0xc) addr:0x020eac80
-data_ov027_020eac8c kind:bss(size=0x4) addr:0x020eac8c
-data_ov027_020eac90 kind:bss(size=0x4) addr:0x020eac90
-data_ov027_020eac94 kind:bss(size=0xc) addr:0x020eac94
-data_ov027_020eaca0 kind:bss(size=0x4) addr:0x020eaca0
-data_ov027_020eaca4 kind:bss(size=0x4) addr:0x020eaca4
-data_ov027_020eaca8 kind:bss(size=0x8) addr:0x020eaca8
-data_ov027_020eacb0 kind:bss(size=0x4) addr:0x020eacb0
+gCommandTable kind:bss(size=0x4) addr:0x020eac8c
+gPlayerTable kind:bss(size=0x4) addr:0x020eac90
+gLinkState kind:bss(size=0xc) addr:0x020eac94
+gShareWork kind:bss(size=0x4) addr:0x020eaca0
+gSessionWork kind:bss(size=0x4) addr:0x020eaca4
+gTransferState kind:bss(size=0x8) addr:0x020eaca8
+gSyncWork kind:bss(size=0x4) addr:0x020eacb0
 data_ov027_020eacb4 kind:bss(size=0x8) addr:0x020eacb4
 data_ov027_020eacbc kind:bss(size=0x8) addr:0x020eacbc
 data_ov027_020eacc4 kind:bss(size=0x4) addr:0x020eacc4

@@ -14,7 +14,7 @@
 
 CCaptureBG data_020b7b38;
 
-extern "C" void func_02074c58(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3);
+extern "C" void AddCommandListScale(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3);
 
 s32 CCaptureBG::func_020419e8(s32 a1, s32 a2) {
     CBinaryFileLoadManage *v2;
@@ -80,10 +80,10 @@ void CCaptureBG::func_02041b64() {
     struct CommandListWriter b20;
 
     InitCommandList(&b20, mUnk_54, 0x50);
-    func_02074c58(&b20, 0x1000000, 0x1000000, 0x1000);
-    func_02074bd4(&b20, 3);
-    func_02074c1c(&b20);
-    func_02074bd4(&b20, 1);
+    AddCommandListScale(&b20, 0x1000000, 0x1000000, 0x1000);
+    AddCommandListMtxMode(&b20, 3);
+    AddCommandListMtxIdentity(&b20);
+    AddCommandListMtxMode(&b20, 1);
     AddCommandListPolygonAttr(&b20, 0, 0, 3, mUnk_130, mUnk_12f, 0);
     mUnk_124 = FinishCommandList(&b20);
     DC_StoreRange(mUnk_54, mUnk_124);

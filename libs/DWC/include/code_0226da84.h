@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 DWCi_AC_CheckFreespot(s32 a0);
+s32 DWCi_AC_CheckFreespot(s32 bssDesc);
 
 #ifdef __cplusplus
 }

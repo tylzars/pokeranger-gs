@@ -74,7 +74,7 @@ NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(s32 waveArcNo) {
     return func_0205d034_inline(arc->mInfo, table->mOffset[waveArcNo]);
 }
 
-StrmInfo *GetStrmInfo(s32 a0) {
+StrmInfo *GetStrmInfo(s32 strmNo) {
     NNSSndArc *a = sCurrent;
     NNSSndArcOffsetTable *t;
 
@@ -82,13 +82,13 @@ StrmInfo *GetStrmInfo(s32 a0) {
     if (t == 0) {
         return 0;
     }
-    if (a0 < 0) {
+    if (strmNo < 0) {
         return 0;
     }
-    if (a0 >= t->mCount) {
+    if (strmNo >= t->mCount) {
         return 0;
     }
-    return func_0205d034_inline(a->mInfo, t->mOffset[a0]);
+    return func_0205d034_inline(a->mInfo, t->mOffset[strmNo]);
 }
 
 NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo) {
@@ -108,21 +108,21 @@ NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo) {
     return func_0205d034_inline(arc->mInfo, table->mOffset[playerNo]);
 }
 
-void *GetStrmPlayerInfo(s32 a0) {
-    NNSSndArc *v1 = sCurrent;
+void *GetStrmPlayerInfo(s32 playerNo) {
+    NNSSndArc *arc = sCurrent;
     NNSSndArcOffsetTable *v2;
 
-    v2 = func_0205d034_inline(v1->mInfo, v1->mInfo->mStrmPlayerInfoOffset);
+    v2 = func_0205d034_inline(arc->mInfo, arc->mInfo->mStrmPlayerInfoOffset);
     if (v2 == 0) {
         return 0;
     }
-    if (a0 < 0) {
+    if (playerNo < 0) {
         return 0;
     }
-    if (a0 >= v2->mCount) {
+    if (playerNo >= v2->mCount) {
         return 0;
     }
-    return func_0205d034_inline(v1->mInfo, v2->mOffset[a0]);
+    return func_0205d034_inline(arc->mInfo, v2->mOffset[playerNo]);
 }
 
 NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(s32 groupNo) {
@@ -157,8 +157,8 @@ u32 NNS_SndArcGetFileSize(u32 fileId) {
     return fileId >= fat->mCount ? 0 : fat->mFiles[fileId].mSize;
 }
 
-s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3) {
-    NNSSndArc *v1;
+s32 NNS_SndArcReadFile(u32 a0, void *buffer, s32 size, s32 offset) {
+    NNSSndArc *arc;
     s32 v2;
     s32 v8;
     NNSSndArcFat *v3;
@@ -171,24 +171,24 @@ s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3) {
     u32 v11;
     s32 v12;
 
-    v1 = sCurrent;
-    v2 = ((s32) a1);
+    arc = sCurrent;
+    v2 = ((s32) buffer);
     v3 = sCurrent->mFat;
-    v4 = a3;
+    v4 = offset;
     if (a0 >= v3->mCount) {
         return -1;
     }
-    v5 = v1->mLoadBlockSize;
+    v5 = arc->mLoadBlockSize;
     v6 = v3->mFiles;
     v7 = &v6[a0];
     if (v5 == 0) {
-        v5 = a2;
+        v5 = size;
     }
     v8 = 0;
-    if (a2 > 0) {
+    if (size > 0) {
         do {
             v9 = v7->mSize;
-            v10 = a2 - v8;
+            v10 = size - v8;
             if (v10 > v5) {
                 v10 = v5;
             }
@@ -197,10 +197,10 @@ s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3) {
                 v10 = v11;
             }
             if (v10 != 0) {
-                if (FS_SeekFile(&v1->mFile, v7->mOffset + v4, 0) == 0) {
+                if (FS_SeekFile(&arc->mFile, v7->mOffset + v4, 0) == 0) {
                     return -1;
                 }
-                v12 = FS_ReadFile(&v1->mFile, (void *) v2, v10);
+                v12 = FS_ReadFile(&arc->mFile, (void *) v2, v10);
                 if (v12 < 0) {
                     return v12;
                 }
@@ -210,7 +210,7 @@ s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3) {
             v8 += v12;
             v4 += v12;
             v2 += v12;
-        } while (v8 < a2);
+        } while (v8 < size);
     }
     return v8;
 }

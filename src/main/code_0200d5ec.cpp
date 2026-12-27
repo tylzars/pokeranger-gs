@@ -99,7 +99,7 @@ void CGameSystem::InitSystem(struct Unk020aa0a8 *a1) {
     func_0200da64(a1->mUnk_00, a1->mUnk_04, v3);
     data_020aa0c8.func_02000ff0(0);
     mUnk_97f0 = new CSceneManage();
-    func_02078624();
+    EnableDtcm();
     data_020ab4b8 = OS_AllocFromArenaLo((OSArenaId) 4, 0x200, 8);
     data_020aa0c8.func_02000ff0(0);
     data_020aa7a0.func_0200998c();
@@ -194,9 +194,9 @@ void CGameSystem::func_0200da64(s32 a1, s32 a2, s32 a3) {
         v6++;
         gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     }
-    func_020785c8(0, func_02003234(0x20) << 4, 0x10);
+    AllocFromArenaHi(0, func_02003234(0x20) << 4, 0x10);
     if (a1 != 0) {
-        data_020aa0c8.func_02000f64(0, func_020785c8(0, a1, 0x10), a1);
+        data_020aa0c8.func_02000f64(0, AllocFromArenaHi(0, a1, 0x10), a1);
         func_0200113c(0);
         v7 = 1;
         v8 = a3 != 0;
@@ -217,7 +217,7 @@ void CGameSystem::func_0200da64(s32 a1, s32 a2, s32 a3) {
     }
     v14 = v1;
     if (v14 != 0) {
-        data_020aa0c8.func_02000f64(1, func_020785c8(0, v14, 0x10), v1);
+        data_020aa0c8.func_02000f64(1, AllocFromArenaHi(0, v14, 0x10), v1);
     }
     v15 = ((s32) OS_GetArenaLo((OSArenaId) 0) + 0xf) & ~0xf;
     data_020aa0c8.func_02000f64(2, v15, ((s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf) - v15);

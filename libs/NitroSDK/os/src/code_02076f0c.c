@@ -10,6 +10,6 @@ int OS_SNPrintf(void *dst, size_t len, const char *fmt, ...) {
     return VSNPrintfWrapper(dst, len, fmt, args);
 }
 
-int VSNPrintfWrapper(char *a0, size_t a1, const char *a2, char *a3) {
-    return OS_VSNPrintf(a0, a1, a2, a3);
+int VSNPrintfWrapper(char *dst, size_t len, const char *fmt, char *args) {
+    return OS_VSNPrintf(dst, len, fmt, args);
 }

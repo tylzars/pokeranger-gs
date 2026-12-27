@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 GetNotFoundInet(ACHOLD *a0);
+s32 GetNotFoundInet(ACHOLD *hold);
 
 #ifdef __cplusplus
 }

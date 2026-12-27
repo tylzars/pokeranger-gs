@@ -93,7 +93,7 @@ void CDemoLogoState::func_v0(CDemoContext *param_1) {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetVisiblePlane(0x3);
     param_1->func_ov028_020d2924(1, 0, 1);
-    v1 = func_0207331c(&reg_GX_MASTER_BRIGHT) > 0 ? 2 : 1;
+    v1 = GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT) > 0 ? 2 : 1;
     data_020b61b0.func_020224f0(0, 0x1e, v1);
     data_020b61b0.func_020224f0(1, 0x1e, v1);
     mUnk_04 = 1;
@@ -174,7 +174,7 @@ void CDemoLogoState::func_v1(CDemoContext *param_1, s32 a2) {
             }
             break;
         case 6:
-            v6 = func_0207331c(&reg_GX_MASTER_BRIGHT);
+            v6 = GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT);
             if (v6 < 0) {
                 v6 = -v6;
             }

@@ -8,44 +8,44 @@
 #include "code_02094020.h"
 #include "code_020948c8.h"
 
-void StoreCaughtException(ThrowState *a0, s32 a1, s32 a2) {
+void StoreCaughtException(ThrowState *state, s32 recordOffset, s32 baseOffset) {
     struct CatchRecord *v1;
 
-    v1 = (struct CatchRecord *) (a0->mFramePointer + a1);
-    v1->mObject = a0->mObject;
-    v1->mTypeName = a0->mTypeName;
-    v1->mDestructor = a0->mDestructor;
-    if (*a0->mTypeName == 0x2a) {
+    v1 = (struct CatchRecord *) (state->mFramePointer + recordOffset);
+    v1->mObject = state->mObject;
+    v1->mTypeName = state->mTypeName;
+    v1->mDestructor = state->mDestructor;
+    if (*state->mTypeName == 0x2a) {
         v1->mObjectPointer = &v1->mAdjustedPointer;
-        v1->mAdjustedPointer = *(s32 *) a0->mObject + a2;
+        v1->mAdjustedPointer = *(s32 *) state->mObject + baseOffset;
     } else {
-        v1->mObjectPointer = (s32 *) (a0->mObject + a2);
+        v1->mObjectPointer = (s32 *) (state->mObject + baseOffset);
     }
 }
 
-void DispatchThrow(ThrowState *a0) {
+void DispatchThrow(ThrowState *state) {
     u8 *v1;
     UnwindInfo b16;
     struct CatchBlock b4;
     u32 b0;
 
-    FindExceptionRecordForAddress(a0->mReturnAddress, &b16);
+    FindExceptionRecordForAddress(state->mReturnAddress, &b16);
     if (b16.mFrameHeader == NULL) {
         CallTerminateHandler();
     }
-    ParseExceptionFrameRecord(a0, &b16);
-    if (a0->mTypeName != NULL) {
-        a0->mCatchRecord = NULL;
+    ParseExceptionFrameRecord(state, &b16);
+    if (state->mTypeName != NULL) {
+        state->mCatchRecord = NULL;
     } else {
-        a0->mCatchRecord = FindActiveCatch(a0, &b16);
-        if (a0->mCatchRecord == NULL) {
+        state->mCatchRecord = FindActiveCatch(state, &b16);
+        if (state->mCatchRecord == NULL) {
             CallTerminateHandler();
         }
     }
-    v1 = FindMatchingCatch(a0, &b16, &b0);
+    v1 = FindMatchingCatch(state, &b16, &b0);
     b4.mTypeName = v1[1] | (v1[2] << 8) | (v1[3] << 0x10) | (v1[4] << 0x18);
     ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(v1 + 5, &b4.mCodeOffset), &b4.mRecordOffset);
-    RunUnwindActions(a0, &b16, v1);
-    StoreCaughtException(a0, b4.mRecordOffset, b0);
-    func_0209559c(a0, &b16, b16.mFunction + b4.mCodeOffset);
+    RunUnwindActions(state, &b16, v1);
+    StoreCaughtException(state, b4.mRecordOffset, b0);
+    func_0209559c(state, &b16, b16.mFunction + b4.mCodeOffset);
 }

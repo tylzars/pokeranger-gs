@@ -5,7 +5,7 @@
 struct LinkChildWork;
 struct Unkov027_020d8b60Z;
 struct LinkTransfer;
-struct Unkov027_020da9fc;
+struct LinkPacket;
 struct WirelessLink;
 
 #ifdef __cplusplus
@@ -27,8 +27,8 @@ struct LinkTransfer *ClearTransferMode(void);
 s32 GetLinkTagProtocolId(void);
 s32 GetLinkTagVersion(void);
 s32 GetPacketHeaderSize(void);
-void BuildPacket(struct Unkov027_020da9fc *a0, void *a1, s32 a2, s32 a3, s32 a4);
-void UnscrambleWirelessPacket(struct Unkov027_020da9fc *a0);
+void BuildPacket(struct LinkPacket *packet, void *data, s32 size, s32 status, s32 packetType);
+void UnscrambleWirelessPacket(struct LinkPacket *packet);
 
 #ifdef __cplusplus
 }

@@ -62,68 +62,68 @@ s32 DWC_Auth_Base64Encode(const char *src, u32 srcLength, char *dst, u32 dstLeng
     return dstCursor - dst;
 }
 
-s32 DWC_Auth_Base64Decode(const s8 *a0, u32 a1, char *a2, u32 a3) {
-    s32 v1;
+s32 DWC_Auth_Base64Decode(const s8 *src, u32 srcLength, char *dst, u32 dstLength) {
+    s32 decodedLength;
     s32 v2;
-    u32 v3;
-    s32 v4;
-    char *v5;
-    s8 v6[4];
-    s8 v7;
+    u32 index;
+    s32 outputLength;
+    char *dstCursor;
+    s8 sextets[4];
+    s8 character;
 
-    if ((a1 & 3) != 0) {
+    if ((srcLength & 3) != 0) {
         return -1;
     }
     v2 = 0;
-    for (v3 = 0; v3 < a1; v3++) {
-        if (a0[v3] != '*') {
+    for (index = 0; index < srcLength; index++) {
+        if (src[index] != '*') {
             v2 += 6;
         }
     }
-    v1 = v2 / 8;
-    if (a2 == NULL) {
-        return v1;
+    decodedLength = v2 / 8;
+    if (dst == NULL) {
+        return decodedLength;
     }
-    if (a3 < v1) {
+    if (dstLength < decodedLength) {
         return -1;
     }
-    if (a1 == 0) {
+    if (srcLength == 0) {
         return 0;
     }
-    v5 = a2;
+    dstCursor = dst;
     do {
         for (v2 = 0; v2 < 4; v2++) {
-            v7 = a0[v2];
-            if (v7 >= 'A' && v7 <= 'Z') {
-                v6[v2] = v7 - 'A';
-            } else if (v7 >= 'a' && v7 <= 'z') {
-                v6[v2] = v7 - 'a' + 26;
-            } else if (v7 >= '0' && v7 <= '9') {
-                v6[v2] = v7 - '0' + 52;
-            } else if (v7 == '.') {
-                v6[v2] = 62;
-            } else if (v7 == '-') {
-                v6[v2] = 63;
+            character = src[v2];
+            if (character >= 'A' && character <= 'Z') {
+                sextets[v2] = character - 'A';
+            } else if (character >= 'a' && character <= 'z') {
+                sextets[v2] = character - 'a' + 26;
+            } else if (character >= '0' && character <= '9') {
+                sextets[v2] = character - '0' + 52;
+            } else if (character == '.') {
+                sextets[v2] = 62;
+            } else if (character == '-') {
+                sextets[v2] = 63;
             } else {
-                v6[v2] = 0;
+                sextets[v2] = 0;
             }
         }
-        a0 += 4;
-        *v5++ = v6[0] << 2 | v6[1] >> 4;
-        v4 = v5 - a2;
-        if (v4 >= v1) {
+        src += 4;
+        *dstCursor++ = sextets[0] << 2 | sextets[1] >> 4;
+        outputLength = dstCursor - dst;
+        if (outputLength >= decodedLength) {
             break;
         }
-        *v5++ = v6[1] << 4 | v6[2] >> 2;
-        v4 = v5 - a2;
-        if (v4 >= v1) {
+        *dstCursor++ = sextets[1] << 4 | sextets[2] >> 2;
+        outputLength = dstCursor - dst;
+        if (outputLength >= decodedLength) {
             break;
         }
-        *v5 = v6[2] << 6 | v6[3];
-        v5++;
-        v4 = v5 - a2;
-    } while (v4 < v1);
-    return v4;
+        *dstCursor = sextets[2] << 6 | sextets[3];
+        dstCursor++;
+        outputLength = dstCursor - dst;
+    } while (outputLength < decodedLength);
+    return outputLength;
 }
 
 s32 ReadNvramFirstThreeEntries(DWCMemPage *buffer) {

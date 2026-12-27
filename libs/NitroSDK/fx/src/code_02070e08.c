@@ -1,6 +1,6 @@
 #include "code_02070e08.h"
 
-void func_02070e08(MtxFx22 *a0, MtxFx22 *a1, s32 a2, s32 a3) {
+void ScaleApplyMatrix2x2(MtxFx22 *a0, MtxFx22 *a1, s32 a2, s32 a3) {
     s32 v1;
     s64 v2;
     s32 v3;

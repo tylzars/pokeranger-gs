@@ -210,33 +210,33 @@ void GX_EndLoadClearImage(void) {
     data_020c64dc->mClearImageLoadBase = 0;
 }
 
-void InitCommandList(struct CommandListWriter *a0, void *a1, s32 a2) {
-    a0->mLength = a2;
-    a0->mStart = a1;
-    a0->mCurrent = a1;
-    a0->mNextWord = (u32 *) a1 + 1;
-    a0->mNeedsZeroParam = FALSE;
+void InitCommandList(struct CommandListWriter *info, void *buffer, s32 length) {
+    info->mLength = length;
+    info->mStart = buffer;
+    info->mCurrent = buffer;
+    info->mNextWord = (u32 *) buffer + 1;
+    info->mNeedsZeroParam = FALSE;
 }
 
-s32 FinishCommandList(struct CommandListWriter *a0) {
-    if (a0->mStart == a0->mCurrent) {
+s32 FinishCommandList(struct CommandListWriter *info) {
+    if (info->mStart == info->mCurrent) {
         return 0;
     }
-    switch ((u32) a0->mCurrent & 3) {
+    switch ((u32) info->mCurrent & 3) {
         case 0:
-            return a0->mCurrent - a0->mStart;
+            return info->mCurrent - info->mStart;
         case 1:
-            *a0->mCurrent++ = 0;
+            *info->mCurrent++ = 0;
         case 2:
-            *a0->mCurrent++ = 0;
+            *info->mCurrent++ = 0;
         case 3:
-            *a0->mCurrent++ = 0;
+            *info->mCurrent++ = 0;
             break;
     }
-    if (a0->mNeedsZeroParam != 0) {
-        *a0->mNextWord++ = 0;
-        a0->mNeedsZeroParam = FALSE;
+    if (info->mNeedsZeroParam != 0) {
+        *info->mNextWord++ = 0;
+        info->mNeedsZeroParam = FALSE;
     }
-    a0->mCurrent = a0->mNextWord;
-    return a0->mCurrent - a0->mStart;
+    info->mCurrent = info->mNextWord;
+    return info->mCurrent - info->mStart;
 }

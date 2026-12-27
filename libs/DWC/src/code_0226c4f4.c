@@ -16,7 +16,7 @@ s32 GetApType(void) {
     return v1;
 }
 
-s32 func_ov004_0226c524(u8 *a0) {
+s32 CopyApPostalCode(u8 *a0) {
     s32 v1;
     u32 v2;
     ACHOLD *v3;

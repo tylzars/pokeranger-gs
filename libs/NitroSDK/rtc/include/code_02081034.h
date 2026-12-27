@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void RtcGetResultCallback(s32 a0);
+void RtcGetResultCallback(s32 result);
 
 #ifdef __cplusplus
 }

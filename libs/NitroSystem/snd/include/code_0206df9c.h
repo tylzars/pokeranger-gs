@@ -65,7 +65,7 @@ u32 GetArcFileOffset(u32 a0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3);
+s32 NNS_SndArcReadFile(u32 a0, void *buffer, s32 size, s32 offset);
 #ifdef __cplusplus
 }
 #endif
@@ -76,7 +76,7 @@ s32 NNS_SndArcReadFile(u32 a0, void *a1, s32 a2, s32 a3);
 extern "C" {
 #endif
 
-StrmInfo *GetStrmInfo(s32 a0);
+StrmInfo *GetStrmInfo(s32 strmNo);
 
 #ifdef __cplusplus
 }
@@ -103,7 +103,7 @@ NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(s32 playerNo);
 extern "C" {
 #endif
 
-void *GetStrmPlayerInfo(s32 a0);
+void *GetStrmPlayerInfo(s32 playerNo);
 
 #ifdef __cplusplus
 }

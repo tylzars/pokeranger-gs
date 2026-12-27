@@ -23,8 +23,8 @@ struct ChildMessage;
 extern "C" {
 #endif
 
-u8 *MBi_SetRecvBufferFromChild(u8 *a0, struct ChildMessage *a1, u32 a2);
-u8 *MBi_ReceiveRequestDataPiece(struct ChildMessage *a0, s32 a1);
+u8 *MBi_SetRecvBufferFromChild(u8 *bytes, struct ChildMessage *message, u32 child);
+u8 *MBi_ReceiveRequestDataPiece(struct ChildMessage *message, s32 child);
 s32 IsGetAllRequestData(s32 child);
 
 #ifdef __cplusplus

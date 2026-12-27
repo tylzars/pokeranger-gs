@@ -14,13 +14,13 @@ u32 GetModeMaxEntry(u16 a0);
 #pragma opt_propagation off
 s32 BuildChildPacket(u8 *sendBuf) {
     struct PacketCursor v1;
-    s32 v2;
+    s32 dataSize;
     struct SendQueue *v3;
     struct SessionCommGlobals *work;
 
-    v2 = GetChildDataSize(GetSessionMode());
+    dataSize = GetChildDataSize(GetSessionMode());
     GetModeMaxEntry(GetSessionMode());
-    if (data_ov027_020eaca8.mWork->mSendSplit == 0) {
+    if (gTransferState.mWork->mSendSplit == 0) {
         *sendBuf = 0;
     } else {
         *sendBuf = 1;
@@ -28,23 +28,23 @@ s32 BuildChildPacket(u8 *sendBuf) {
     if (GetRelayState() == 0) {
         WritePacketHeaderBits(sendBuf);
     }
-    data_ov027_020eaca8.mWork->mSendSplit = 0;
-    if (IsQueueEmpty(&data_ov027_020eaca8.mWork->mSendQueue) != 0) {
+    gTransferState.mWork->mSendSplit = 0;
+    if (IsQueueEmpty(&gTransferState.mWork->mSendQueue) != 0) {
         *sendBuf |= 2;
         if (*sendBuf == 2) {
             return 0;
         }
     } else {
-        work = &data_ov027_020eaca8;
+        work = &gTransferState;
         v3 = &work->mWork->mSendQueue;
-        v1.mRemaining = v2 - 1;
+        v1.mRemaining = dataSize - 1;
         v1.mCursor = sendBuf + 1;
         if (FillPacketFromQueue(v3, &v1, 1) == 0) {
-            data_ov027_020eaca8.mWork->mSendSplit = 1;
+            gTransferState.mWork->mSendSplit = 1;
         }
         if (GetRelayState() == 1) {
-            data_ov027_020eaca8.mWork->mSendCount++;
-            *sendBuf |= (data_ov027_020eaca8.mWork->mSendCount << 4) & 0xf0;
+            gTransferState.mWork->mSendCount++;
+            *sendBuf |= (gTransferState.mWork->mSendCount << 4) & 0xf0;
         }
     }
     return 1;
@@ -55,26 +55,26 @@ s32 BuildChildPacket(u8 *sendBuf) {
 #pragma opt_propagation off
 void BuildParentPacket(struct ParentPacket *packet) {
     struct PacketCursor v1;
-    s32 v2;
-    struct SendQueue *v3;
+    s32 aidBits;
+    struct SendQueue *queue;
 
     packet->mKind = 0xb;
-    if (data_ov027_020eaca8.mWork->mParentSendSplit == 0) {
+    if (gTransferState.mWork->mParentSendSplit == 0) {
         packet->mIsSplit = 0;
     } else {
         packet->mIsSplit = 1;
     }
-    v2 = WhGetAidBits();
-    packet->mAidBitmapHigh = v2 >> 8;
-    packet->mAidBitmapLow = v2;
-    v3 = &data_ov027_020eaca8.mWork->mParentSendQueue;
+    aidBits = WhGetAidBits();
+    packet->mAidBitmapHigh = aidBits >> 8;
+    packet->mAidBitmapLow = aidBits;
+    queue = &gTransferState.mWork->mParentSendQueue;
     v1.mRemaining = 0xbb;
     v1.mCursor = packet->mData;
-    if (FillPacketFromQueue(v3, &v1, 0) != 0) {
-        data_ov027_020eaca8.mWork->mParentSendSplit = 0;
+    if (FillPacketFromQueue(queue, &v1, 0) != 0) {
+        gTransferState.mWork->mParentSendSplit = 0;
         packet->mSize = 0xbb - v1.mRemaining;
     } else {
-        data_ov027_020eaca8.mWork->mParentSendSplit = 1;
+        gTransferState.mWork->mParentSendSplit = 1;
         packet->mSize = 0xbb;
     }
 }

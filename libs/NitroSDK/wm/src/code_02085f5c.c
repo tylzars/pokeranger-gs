@@ -2,24 +2,24 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
 
-s32 WM_DisconnectChildren(WirelessMessageCallback a0, s32 a1) {
-    WMArm9Buf *v1;
-    s32 v2;
-    s32 v3;
+s32 WM_DisconnectChildren(WirelessMessageCallback callback, s32 aidBitmap) {
+    WMArm9Buf *work;
+    s32 result;
+    s32 sendResult;
 
-    v1 = GetSystemWork();
-    v2 = WMi_CheckStateEx(2, 7, 9);
-    if (v2 != 0) {
-        return v2;
+    work = GetSystemWork();
+    result = WMi_CheckStateEx(2, 7, 9);
+    if (result != 0) {
+        return result;
     }
-    DC_InvalidateRange(&v1->st->mConnectedChildren, 2);
-    if ((v1->st->mConnectedChildren & a1 & 0xfffe) == 0) {
+    DC_InvalidateRange(&work->st->mConnectedChildren, 2);
+    if ((work->st->mConnectedChildren & aidBitmap & 0xfffe) == 0) {
         return 7;
     }
-    WMi_SetCallbackTable(0xd, a0);
-    v3 = WMi_SendCommand(0xd, 1, a1);
-    if (v3 == 0) {
-        v3 = 2;
+    WMi_SetCallbackTable(0xd, callback);
+    sendResult = WMi_SendCommand(0xd, 1, aidBitmap);
+    if (sendResult == 0) {
+        sendResult = 2;
     }
-    return v3;
+    return sendResult;
 }

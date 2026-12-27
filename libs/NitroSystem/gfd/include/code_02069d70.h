@@ -19,7 +19,7 @@ typedef struct ExtendedAnimAttrBank {
 extern "C" {
 #endif
 
-void NNS_G2dUnpackNAN(AnimBank *v1);
+void NNS_G2dUnpackNAN(AnimBank *bank);
 
 #ifdef __cplusplus
 }

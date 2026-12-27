@@ -6,12 +6,12 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_02085794.h"
 
-void WhSetParentParamCallback(struct WirelessMessage *a0) {
-    s32 v1;
+void WhSetParentParamCallback(struct WirelessMessage *message) {
+    s32 resultCode;
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        WhSetError(v1);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetError(resultCode);
         WhSetSysState(9);
         return;
     }

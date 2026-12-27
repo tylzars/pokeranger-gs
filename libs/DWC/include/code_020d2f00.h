@@ -26,7 +26,7 @@ struct RecvCommand {
 struct SessionCommWork {
     /* 000 */ u8 mSendBuf[2][38];
     /* 04c */ u8 mSendRingData[0x108];
-    /* 154 */ u8 mUnk_154[2][192];
+    /* 154 */ u8 mParentSendBuf[2][192];
     /* 2d4 */ u8 mParentSendRingData[0x180];
     /* 454 */ u8 *mRelayRingData;
     /* 458 */ u8 *mRecvRingData;
@@ -108,7 +108,7 @@ void func_ov027_020d3794(s32 a0);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct SessionCommGlobals data_ov027_020eaca8;
+extern struct SessionCommGlobals gTransferState;
 #ifdef __cplusplus
 }
 #endif
@@ -116,7 +116,7 @@ extern struct SessionCommGlobals data_ov027_020eaca8;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct SendStates data_ov027_020ea9e0;
+extern struct SendStates gSendStates;
 #ifdef __cplusplus
 }
 #endif

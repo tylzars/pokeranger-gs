@@ -7,19 +7,19 @@
 #include "code_02079d64.h"
 #include "code_0226da84.h"
 
-s32 GetNotFoundInet(ACHOLD *a0) {
+s32 GetNotFoundInet(ACHOLD *hold) {
     s32 v1 __attribute__((aligned(4)));
     u32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = a0->mUnk_22;
-    v2 = a0->mEndSequence;
+    v1 = hold->mUnk_22;
+    v2 = hold->mEndSequence;
     if (v1 == 0) {
-        v1 = a0->mEndType;
+        v1 = hold->mEndType;
     }
     if (v2 < 0xa) {
-        v3 = a0->mEndState;
+        v3 = hold->mEndState;
         if (v3 == 3) {
             return 0xffff3864 - v1;
         }
@@ -31,7 +31,7 @@ s32 GetNotFoundInet(ACHOLD *a0) {
     if (v2 < 0xd) {
         return 0xffff34e0 - v1;
     }
-    v4 = a0->mNetcheckReturnCode;
+    v4 = hold->mNetcheckReturnCode;
     if (v4 == 0) {
         return 0xffff3cb0 - v1;
     }
@@ -94,11 +94,11 @@ const u8 data_ov004_022acb38[8] = {0x46, 0x52, 0x45, 0x45, 0x53, 0x50, 0x4f, 0x5
 const u8 data_ov004_022acb40[12] = "NINTENDOWFC";
 u8 data_ov004_022b0160[9] = "NWCUSBAP";
 
-s32 DWCi_AC_CheckFreespot(s32 a0) {
+s32 DWCi_AC_CheckFreespot(s32 bssDesc) {
     s32 v1;
 
     v1 = ((ACWORK *) DWCi_AC_GetMemPtr(AC_MEM_WORK))->mConnectType;
-    if ((v1 == 0 || v1 == 6) && strncmp(a0 + 0xc, data_ov004_022acb38, 8) == 0) {
+    if ((v1 == 0 || v1 == 6) && strncmp(bssDesc + 0xc, data_ov004_022acb38, 8) == 0) {
         return 8;
     }
     return 0;

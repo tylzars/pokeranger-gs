@@ -5,35 +5,35 @@
 #include "code_0206e728.h"
 #include "code_0206e734.h"
 
-s32 NNS_SndHeapLoadState(NNSSndHeap *a0, s32 a1) {
-    NNSSndHeapDisposeCallback v4;
-    NNSSndHeapSection *v3;
-    s32 v2;
-    NNSSndHeapBlock *v1;
+s32 NNS_SndHeapLoadState(NNSSndHeap *heap, s32 level) {
+    NNSSndHeapDisposeCallback callback;
+    NNSSndHeapSection *heapSection;
+    s32 calledBack;
+    NNSSndHeapBlock *heapBlock;
 
-    v1 = 0;
-    v2 = 0;
-    if (a1 == 0) {
-        return NNS_SndHeapClear(a0);
+    heapBlock = 0;
+    calledBack = 0;
+    if (level == 0) {
+        return NNS_SndHeapClear(heap);
     }
-    while (a1 < a0->mSectionList.mCount) {
-        v3 = NNS_FndGetPrevListObject(&a0->mSectionList, 0);
-        for (v1 = NNS_FndGetPrevListObject(&v3->mBlockList, v1); v1;
-             v1 = NNS_FndGetPrevListObject(&v3->mBlockList, v1)) {
-            v4 = v1->mCallback;
-            if (v4 != 0) {
-                v4(v1->mData, v1->mSize, v1->mData1, v1->mData2);
-                v2 = 1;
+    while (level < heap->mSectionList.mCount) {
+        heapSection = NNS_FndGetPrevListObject(&heap->mSectionList, 0);
+        for (heapBlock = NNS_FndGetPrevListObject(&heapSection->mBlockList, heapBlock); heapBlock;
+             heapBlock = NNS_FndGetPrevListObject(&heapSection->mBlockList, heapBlock)) {
+            callback = heapBlock->mCallback;
+            if (callback != 0) {
+                callback(heapBlock->mData, heapBlock->mSize, heapBlock->mData1, heapBlock->mData2);
+                calledBack = 1;
             }
         }
-        NNS_FndRemoveListObject(&a0->mSectionList, v3);
+        NNS_FndRemoveListObject(&heap->mSectionList, heapSection);
     }
-    NNS_FndFreeByStateToFrmHeap(a0->mHandle, a1);
-    if (v2 != 0) {
+    NNS_FndFreeByStateToFrmHeap(heap->mHandle, level);
+    if (calledBack != 0) {
         EraseSync();
     }
-    NNS_FndRecordStateForFrmHeap(a0->mHandle, a0->mSectionList.mCount);
-    return NewSection(a0);
+    NNS_FndRecordStateForFrmHeap(heap->mHandle, heap->mSectionList.mCount);
+    return NewSection(heap);
 }
 
 s32 NNS_SndHeapGetCurrentLevel(NNSSndHeap *heap) {
@@ -47,7 +47,7 @@ s32 GetSndHeapSize(s32 heap) {
     return *(s32 *) ((u8 *) v1 + 0x1c) - v1;
 }
 
-s32 func_0206e744(s32 a0) {
+s32 GetSndHeapFreeSize(s32 a0) {
     u32 v1;
 
     v1 = NNS_FndGetAllocatableSizeForFrmHeapEx(*(s32 *) (a0), 0x20);

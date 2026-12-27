@@ -4,13 +4,13 @@
 #include "code_020d5b78.h"
 
 s32 WhEndParentMp(void) {
-    s32 v1;
+    s32 result;
 
     WhSetSysState(3);
-    v1 = WM_EndMP(WhEndParentMpCallback);
-    if (v1 == 2) {
+    result = WM_EndMP(WhEndParentMpCallback);
+    if (result == 2) {
         return 1;
     }
-    WhSetError(v1);
+    WhSetError(result);
     return 0;
 }

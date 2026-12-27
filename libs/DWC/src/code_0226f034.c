@@ -64,7 +64,7 @@ s32 DecodeBase64(const u8 *encoded, u8 *decoded, s32 encodedLength, u32 capacity
 const u8 data_ov004_022acc14[4] = {0x21, 0x53, 0x44, 0x57};
 u8 data_ov004_022ef354[4];
 
-s32 func_ov004_0226f19c(s32 a0) {
+s32 CalcUsbApLinkLevel(s32 a0) {
     s32 v1;
 
     v1 = a0 >> 2;
@@ -82,7 +82,7 @@ s32 MI_CpuCopy8();
 s32 _Z16InitRc4ByteStateP12Rc4ByteStatePhj();
 s32 MI_CpuFill8();
 
-static inline BOOL func_ov004_0226f1b0_inline(WMBssDesc *entry) {
+static inline BOOL UsbApScanCallback_inline(WMBssDesc *entry) {
     volatile struct UsbApScanWork *work = *(struct UsbApScanWork *volatile *) data_ov004_022ef354;
     u16 id;
     BOOL found = 0;
@@ -106,7 +106,7 @@ static inline BOOL func_ov004_0226f1b0_inline(WMBssDesc *entry) {
 
 #define WORK (*(struct UsbApScanWork **) data_ov004_022ef354)
 
-void func_ov004_0226f1b0(WMStartScanExCallback *a0) {
+void UsbApScanCallback(WMStartScanExCallback *a0) {
     u32 i;
 
     DC_InvalidateRange(WORK->mScanBuf, 0x400);
@@ -115,7 +115,7 @@ void func_ov004_0226f1b0(WMStartScanExCallback *a0) {
             WMBssDesc *entry = a0->mBssDesc[i];
 
             if (entry->mGameInfo.mMagicNumber == 1 && entry->mGameInfo.mGgid == 0x857 &&
-                func_ov004_0226f1b0_inline(entry) != 1) {
+                UsbApScanCallback_inline(entry) != 1) {
                 u8 mac[4];
                 u8 key[4];
                 u16 *data;
@@ -133,7 +133,7 @@ void func_ov004_0226f1b0(WMStartScanExCallback *a0) {
                 if (crc != WORK->mRecords[WORK->mNextRecord].mCrc && WORK->mRecords[WORK->mNextRecord].mCrc != 0) {
                     MI_CpuFill8(&WORK->mRecords[WORK->mNextRecord], 0, 0x70);
                 } else {
-                    WORK->mLinkLevels[WORK->mNextRecord] = func_ov004_0226f19c(a0->mBssDesc[i]->mRssi & 0xff);
+                    WORK->mLinkLevels[WORK->mNextRecord] = CalcUsbApLinkLevel(a0->mBssDesc[i]->mRssi & 0xff);
                     WORK->mTgids[WORK->mNextRecord] = a0->mBssDesc[i]->mGameInfo.mTgid;
                     WORK->mNextRecord = (WORK->mNextRecord + 1) % 0x10;
                     WORK->mRecordCount++;
@@ -150,29 +150,29 @@ void func_ov004_0226f1b0(WMStartScanExCallback *a0) {
     }
 }
 
-s32 func_ov004_0226f49c(void) {
+s32 GetUsbApScanWorkSize(void) {
     return 0x1da0;
 }
 
-s32 func_ov004_0226f4a8(struct UsbApScanWork *a0, void (*a1)(), u16 a2, s32 a3) {
+s32 StartUsbApScanWireless(struct UsbApScanWork *a0, void (*a1)(), u16 a2, s32 a3) {
     s32 v1;
 
     if (a1 == 0) {
         return -1;
     }
     WORK = a0;
-    MI_CpuFill8(WORK, 0, func_ov004_0226f49c());
+    MI_CpuFill8(WORK, 0, GetUsbApScanWorkSize());
     WORK->mState = 0;
     WORK->mUnk_1a94 = 0;
     MATHi_CRC16InitTableRev(&WORK->mUnk_1a96, 0xa001);
-    v1 = func_02085864(WORK, (void (*)(...)) a1, a2, a3);
+    v1 = InitializeWmWithFlags(WORK, (void (*)(...)) a1, a2, a3);
     if (v1 == 2) {
         v1 = 0;
     }
     return v1;
 }
 
-s32 func_ov004_0226f540(s32 a0) {
+s32 EndUsbApScanWireless(s32 a0) {
     s32 v1;
 
     if (a0 == 0) {
@@ -187,7 +187,7 @@ s32 func_ov004_0226f540(s32 a0) {
     return v1;
 }
 
-s32 func_ov004_0226f580(void (*a0)()) {
+s32 StartUsbApScan(void (*a0)()) {
     s32 v1;
 
     if (a0 == 0) {
@@ -201,14 +201,14 @@ s32 func_ov004_0226f580(void (*a0)()) {
     MI_CpuFill8(WORK->mScanExParam.mBssid, 0xff, 6);
     WORK->mScanCallback = (s32(*)()) a0;
     WORK->mState = 1;
-    v1 = WM_StartScanEx((WirelessMessageCallback) func_ov004_0226f1b0, &WORK->mScanExParam);
+    v1 = WM_StartScanEx((WirelessMessageCallback) UsbApScanCallback, &WORK->mScanExParam);
     if (v1 == 2) {
         v1 = 0;
     }
     return v1;
 }
 
-s32 func_ov004_0226f648(s32 a0) {
+s32 StopUsbApScan(s32 a0) {
     s32 v1;
 
     if (a0 == 0) {
@@ -222,7 +222,7 @@ s32 func_ov004_0226f648(s32 a0) {
     return v1;
 }
 
-s32 func_ov004_0226f680(s32 a0, struct UsbApEntry *a1) {
+s32 GetUsbApEntry(s32 a0, struct UsbApEntry *a1) {
     if (WORK->mState != 2) {
         return -1;
     }
@@ -236,7 +236,7 @@ s32 func_ov004_0226f680(s32 a0, struct UsbApEntry *a1) {
     return 0;
 }
 
-s32 func_ov004_0226f71c(struct UsbApEntry *a0) {
+s32 GetAllUsbApEntries(struct UsbApEntry *a0) {
     s32 i;
 
     if (WORK->mState != 2) {
@@ -247,7 +247,7 @@ s32 func_ov004_0226f71c(struct UsbApEntry *a0) {
         a0[i].mIsValid = 0;
     }
     for (i = 0; i < WORK->mRecordCount; i++) {
-        if (func_ov004_0226f680(i, &a0[i]) == -1) {
+        if (GetUsbApEntry(i, &a0[i]) == -1) {
             break;
         }
     }
@@ -256,10 +256,10 @@ s32 func_ov004_0226f71c(struct UsbApEntry *a0) {
 
 struct UsbApSearchGlobals data_ov004_022ef358;
 
-s32 func_ov004_0226f7c0(struct UsbApResult *a0, s32 a1) {
+s32 InitUsbApSearch(struct UsbApResult *a0, s32 a1) {
     struct UsbApSearchWork *v1;
 
-    data_ov004_022ef358.mScanWork = DWC_Alloc(1, func_ov004_0226f49c());
+    data_ov004_022ef358.mScanWork = DWC_Alloc(1, GetUsbApScanWorkSize());
     v1 = DWC_Alloc(1, 0x794);
     data_ov004_022ef358.mWork = v1;
     MI_CpuFill8(v1, 0, 0x794);
@@ -269,16 +269,16 @@ s32 func_ov004_0226f7c0(struct UsbApResult *a0, s32 a1) {
     return 1;
 }
 
-void func_ov004_0226fc14();
-s32 func_ov004_0226f580();
-void func_ov004_0226fc28();
+void UsbApInitCallback();
+s32 StartUsbApScan();
+void UsbApScanResultCallback();
 s64 _ll_udiv();
-void func_ov004_0226fc3c();
-s32 func_ov004_0226fbe0();
-void func_ov004_0226fc50();
-void func_ov004_0226fc64();
+void UsbApScanStopCallback();
+s32 IsPrintablePostalCode();
+void UsbApEndCallback();
+void UsbApErrorEndCallback();
 
-s32 func_ov004_0226f830(void) {
+s32 UpdateUsbApSearch(void) {
     struct UsbApScanWork *v1;
     struct UsbApSearchWork *v2;
     s32 v3;
@@ -298,13 +298,13 @@ s32 func_ov004_0226f830(void) {
     switch (v3) {
         case 0:
             data_ov004_022ef358.mState = v4;
-            if (func_ov004_0226f4a8(v1, func_ov004_0226fc14, 0, v2->mUnk_790) != 0) {
+            if (StartUsbApScanWireless(v1, UsbApInitCallback, 0, v2->mUnk_790) != 0) {
                 data_ov004_022ef358.mState = 0xb;
             }
             break;
         case 2:
             data_ov004_022ef358.mState = 3;
-            if (func_ov004_0226f580(func_ov004_0226fc28) == 0) {
+            if (StartUsbApScan(UsbApScanResultCallback) == 0) {
                 if (data_ov004_022ef358.mWork->mStartTick == 0) {
                     v6 = OS_GetTick();
                     data_ov004_022ef358.mWork->mStartTick = v6;
@@ -323,12 +323,12 @@ s32 func_ov004_0226f830(void) {
             break;
         case 5:
             data_ov004_022ef358.mState = 6;
-            if (((s32(*)()) func_ov004_0226f648)(func_ov004_0226fc3c) != 0) {
+            if (((s32(*)()) StopUsbApScan)(UsbApScanStopCallback) != 0) {
                 data_ov004_022ef358.mState = 0xa;
             }
             break;
         case 7:
-            if (func_ov004_0226f71c(v2->mEntries) != 0) {
+            if (GetAllUsbApEntries(v2->mEntries) != 0) {
                 data_ov004_022ef358.mState = 0xa;
             }
             v12 = 0;
@@ -338,7 +338,7 @@ s32 func_ov004_0226f830(void) {
                 if (data_ov004_022ef358.mWork->mEntries[v12].mIsValid != 0 &&
                     (data_ov004_022ef358.mWork->mEntries[v12].mRecord.mFlags & 2) != 0 &&
                     data_ov004_022ef358.mWork->mEntries[v12].mRecord.mWepMode <= 3 &&
-                    func_ov004_0226fbe0(data_ov004_022ef358.mWork->mEntries[v12].mRecord.mUnk_20) != 0) {
+                    IsPrintablePostalCode(data_ov004_022ef358.mWork->mEntries[v12].mRecord.mUnk_20) != 0) {
                     if (data_ov004_022ef358.mWork->mEntries[v12].mLinkLevel >= v13) {
                         data_ov004_022ef358.mWork->mBestIndex = v12;
                         v13 = data_ov004_022ef358.mWork->mEntries[v12].mLinkLevel;
@@ -346,7 +346,7 @@ s32 func_ov004_0226f830(void) {
                 }
             }
             data_ov004_022ef358.mState = 8;
-            if (((s32(*)()) func_ov004_0226f540)(func_ov004_0226fc50) != 0) {
+            if (((s32(*)()) EndUsbApScanWireless)(UsbApEndCallback) != 0) {
                 data_ov004_022ef358.mState = 0xb;
             }
             break;
@@ -367,7 +367,7 @@ s32 func_ov004_0226f830(void) {
             break;
         case 0xa:
             data_ov004_022ef358.mState = 8;
-            if (((s32(*)()) func_ov004_0226f540)(func_ov004_0226fc64) != 0) {
+            if (((s32(*)()) EndUsbApScanWireless)(UsbApErrorEndCallback) != 0) {
                 data_ov004_022ef358.mState = 0xb;
             }
             break;
@@ -378,7 +378,7 @@ s32 func_ov004_0226f830(void) {
     return v4;
 }
 
-void func_ov004_0226fb68(void) {
+void FinishUsbApScanWait(void) {
     if (data_ov004_022ef358.mState == 4) {
         data_ov004_022ef358.mState = 5;
     }
@@ -386,7 +386,7 @@ void func_ov004_0226fb68(void) {
 
 s32 DWC_Free();
 
-void func_ov004_0226fb84(void) {
+void ReleaseUsbApSearch(void) {
     struct UsbApScanWork *v1;
     struct UsbApSearchWork *v2;
 
@@ -403,7 +403,7 @@ void func_ov004_0226fb84(void) {
     data_ov004_022ef358.mWork = 0;
 }
 
-s32 func_ov004_0226fbe0(u8 *a0) {
+s32 IsPrintablePostalCode(u8 *a0) {
     s32 v1;
     u32 v2;
 
@@ -416,22 +416,22 @@ s32 func_ov004_0226fbe0(u8 *a0) {
     return 1;
 }
 
-void func_ov004_0226fc14(void) {
+void UsbApInitCallback(void) {
     data_ov004_022ef358.mState = 2;
 }
 
-void func_ov004_0226fc28(void) {
+void UsbApScanResultCallback(void) {
     data_ov004_022ef358.mState = 4;
 }
 
-void func_ov004_0226fc3c(void) {
+void UsbApScanStopCallback(void) {
     data_ov004_022ef358.mState = 7;
 }
 
-void func_ov004_0226fc50(void) {
+void UsbApEndCallback(void) {
     data_ov004_022ef358.mState = 9;
 }
 
-void func_ov004_0226fc64(void) {
+void UsbApErrorEndCallback(void) {
     data_ov004_022ef358.mState = 0xb;
 }

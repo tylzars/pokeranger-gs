@@ -35,76 +35,76 @@ void DWCi_Netcheck_SetError(s32 error) {
     OS_UnlockMutex(&data_ov004_022ef388.mNetcheck->mMutex);
 }
 
-s32 ParseServerDate(char *a0) {
-    RTCDate v3;
-    RTCTime v2;
-    char v1[0x20];
-    s64 v4;
-    s64 v5;
+s32 ParseServerDate(char *dateText) {
+    RTCDate date;
+    RTCTime time;
+    char dateCopy[0x20];
+    s64 localSecond;
+    s64 serverSecond;
     char **t;
     s32 i;
 
-    if (strlen(a0) != strlen("Fri, 03 Mar 2006 01:28:13 GMT") || a0[7] != ' ' || a0[11] != ' ' || a0[16] != ' ' ||
-        a0[19] != ':' || a0[22] != ':' || a0[25] != ' ') {
+    if (strlen(dateText) != strlen("Fri, 03 Mar 2006 01:28:13 GMT") || dateText[7] != ' ' || dateText[11] != ' ' || dateText[16] != ' ' ||
+        dateText[19] != ':' || dateText[22] != ':' || dateText[25] != ' ') {
         goto fail;
     }
-    if (GetDateAndTime(&v3, &v2) != 0) {
+    if (GetDateAndTime(&date, &time) != 0) {
         goto fail;
     }
-    v4 = RTC_ConvertDateTimeToSecond(&v3, &v2);
-    if (v4 == -1) {
+    localSecond = RTC_ConvertDateTimeToSecond(&date, &time);
+    if (localSecond == -1) {
         goto fail;
     }
-    strcpy(v1, a0);
-    v1[7] = 0;
-    v1[11] = 0;
-    v1[16] = 0;
-    v1[19] = 0;
-    v1[22] = 0;
-    v1[25] = 0;
+    strcpy(dateCopy, dateText);
+    dateCopy[7] = 0;
+    dateCopy[11] = 0;
+    dateCopy[16] = 0;
+    dateCopy[19] = 0;
+    dateCopy[22] = 0;
+    dateCopy[25] = 0;
     gLibErrorCode = 0;
-    v3.year = StrtolBase10(v1 + 12);
+    date.year = StrtolBase10(dateCopy + 12);
     if (gLibErrorCode == 0x22) {
         goto fail;
     }
-    v3.year -= 2000;
-    v3.month = 13;
+    date.year -= 2000;
+    date.month = 13;
     t = gHttpMonthNames;
     for (i = 0; i < 12; i++) {
-        if (strcmp(t[i], v1 + 8) == 0) {
-            v3.month = i + 1;
+        if (strcmp(t[i], dateCopy + 8) == 0) {
+            date.month = i + 1;
             break;
         }
     }
-    if (v3.month > 12) {
+    if (date.month > 12) {
         goto fail;
     }
     gLibErrorCode = 0;
-    v3.day = StrtolBase10(v1 + 5);
+    date.day = StrtolBase10(dateCopy + 5);
     if (gLibErrorCode == 0x22) {
         goto fail;
     }
     gLibErrorCode = 0;
-    v2.mHour = StrtolBase10(v1 + 17);
+    time.mHour = StrtolBase10(dateCopy + 17);
     if (gLibErrorCode == 0x22) {
         goto fail;
     }
     gLibErrorCode = 0;
-    v2.mMinute = StrtolBase10(v1 + 20);
+    time.mMinute = StrtolBase10(dateCopy + 20);
     if (gLibErrorCode == 0x22) {
         goto fail;
     }
     gLibErrorCode = 0;
-    v2.mSecond = StrtolBase10(v1 + 23);
+    time.mSecond = StrtolBase10(dateCopy + 23);
     if (gLibErrorCode == 0x22) {
         goto fail;
     }
-    v5 = RTC_ConvertDateTimeToSecond(&v3, &v2);
-    if (v5 == -1) {
+    serverSecond = RTC_ConvertDateTimeToSecond(&date, &time);
+    if (serverSecond == -1) {
         goto fail;
     }
-    gServerOffset = v4 - v5;
-    gLocalSecond = v4;
+    gServerOffset = localSecond - serverSecond;
+    gLocalSecond = localSecond;
     gHasServerTime = 1;
     return 1;
 fail:
@@ -136,29 +136,29 @@ void ReleaseSvcLoc(void) {
     gSvcLocWork = NULL;
 }
 
-s32 StartSvcLocRequest(const char *a0, void *a1) {
+s32 StartSvcLocRequest(const char *service, void *result) {
     struct DWCHttpParam v1;
     struct AuthPostData v2;
-    struct SvcLocWork *v3;
+    struct SvcLocWork *work;
 
-    gSvcLocWork->mResult = a1;
-    MI_CpuFill8(a1, 0, 0x174);
+    gSvcLocWork->mResult = result;
+    MI_CpuFill8(result, 0, 0x174);
     if (gSvcLocWork->mHttp.mThread.mId != 0 && OS_IsThreadTerminated(&gSvcLocWork->mHttp.mThread) == 0) {
         OS_Terminate();
     }
-    v3 = gSvcLocWork;
+    work = gSvcLocWork;
     v1.mUrl = gAuthHttpParam.mUrl;
     v1.mAction = 0;
     v1.mReceiveBufferSize = 0x1000;
-    v1.mAlloc = v3->mAlloc;
-    v1.mFree = v3->mFree;
+    v1.mAlloc = work->mAlloc;
+    v1.mFree = work->mFree;
     if (strcmp(gAuthHttpParam.mUrl, "https://nas.nintendowifi.net/ac") != 0) {
         v1.mIgnoreCa = 1;
     } else {
         v1.mIgnoreCa = 0;
     }
     v1.mTimeoutMillis = 20000;
-    if (DWC_Http_Create(&v3->mHttp, &v1) != 0) {
+    if (DWC_Http_Create(&work->mHttp, &v1) != 0) {
         DWCi_SetError(9, 0xffffa1dc);
         return 0;
     }
@@ -168,7 +168,7 @@ s32 StartSvcLocRequest(const char *a0, void *a1) {
         return 0;
     }
     if (DWC_Http_Add_PostBase64Item(&gSvcLocWork->mHttp, "action", "SVCLOC", 6) != 0 ||
-        DWC_Http_Add_PostBase64Item(&gSvcLocWork->mHttp, "svc", a0, 4) != 0) {
+        DWC_Http_Add_PostBase64Item(&gSvcLocWork->mHttp, "svc", service, 4) != 0) {
         ReleaseHttp(&gSvcLocWork->mHttp);
         DWCi_SetError(9, 0xffffa1dc);
         return 0;

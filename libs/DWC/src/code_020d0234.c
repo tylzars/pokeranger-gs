@@ -15,7 +15,7 @@ s32 WM_StartScan();
 u8 data_ov027_020ea988[31] = "not my parent ggid (%d != %d)\n";
 
 s32 StartBeaconScan(void) {
-    u16 v1;
+    u16 allowed;
     s32 v2;
     s32 i;
 
@@ -28,12 +28,12 @@ s32 StartBeaconScan(void) {
             }
         }
     }
-    v1 = WM_GetAllowedChannel();
-    if (v1 == 0x8000) {
+    allowed = WM_GetAllowedChannel();
+    if (allowed == 0x8000) {
         SetBeaconError(3);
         return 0;
     }
-    if (v1 == 0) {
+    if (allowed == 0) {
         SetBeaconError(0x16);
         return 0;
     }
@@ -41,7 +41,7 @@ s32 StartBeaconScan(void) {
         v2 = data_ov027_020eac80.mBeaconDownload->mChannelCursor - 0x10;
         for (i = 0; i < 13; i++) {
             v2 = (v2 + 1) % 13;
-            if (v1 & (1 << v2)) {
+            if (allowed & (1 << v2)) {
                 break;
             }
         }
@@ -68,12 +68,12 @@ s32 StartBeaconScan(void) {
 }
 #pragma pop
 
-void ReceiveBeaconScanReply(struct WirelessMessage *a0) {
+void ReceiveBeaconScanReply(struct WirelessMessage *message) {
     s32 v1;
     s32 v2;
 
-    if (a0->mResultCode != 0) {
-        SetBeaconError(a0->mResultCode);
+    if (message->mResultCode != 0) {
+        SetBeaconError(message->mResultCode);
         SetBeaconState(9);
         if (data_ov027_020eac80.mBeaconDownload->mEventCallback != 0) {
             data_ov027_020eac80.mBeaconDownload->mEventCallback(4);
@@ -90,7 +90,7 @@ void ReceiveBeaconScanReply(struct WirelessMessage *a0) {
         }
         return;
     }
-    switch (a0->mUnk_08_h[0]) {
+    switch (message->mUnk_08_h[0]) {
         case 3:
             return;
         case 4:
@@ -98,25 +98,25 @@ void ReceiveBeaconScanReply(struct WirelessMessage *a0) {
             break;
         case 5:
             DC_InvalidateRange(data_ov027_020eac80.mBeaconDownload->mBeaconBuffer, 0xc0);
-            v1 = func_ov027_020d0d4c();
-            if (a0->mGameInfoLength < 8 || a0->mGameInfo.mGgid != v1) {
+            v1 = GetBeaconGgid();
+            if (message->mGameInfoLength < 8 || message->mGameInfo.mGgid != v1) {
                 if (data_ov027_020eac80.mLog != 0) {
-                    data_ov027_020eac80.mLog(data_ov027_020ea988, a0->mGameInfo.mGgid, v1);
+                    data_ov027_020eac80.mLog(data_ov027_020ea988, message->mGameInfo.mGgid, v1);
                 }
                 break;
             }
-            data_ov027_020eac80.mBeaconDownload->mLinkLevel = a0->mLinkLevel;
+            data_ov027_020eac80.mBeaconDownload->mLinkLevel = message->mLinkLevel;
             if (data_ov027_020eac80.mBeaconDownload->mReceiveState == 2) {
-                ResetBeaconDownload(&a0->mGameInfo.mUserGameInfo);
+                ResetBeaconDownload(&message->mGameInfo.mUserGameInfo);
                 for (v2 = 0; v2 < 6; v2++) {
-                    data_ov027_020eac80.mBeaconDownload->mParentMacAddress[v2] = a0->mMacAddress[v2];
+                    data_ov027_020eac80.mBeaconDownload->mParentMacAddress[v2] = message->mMacAddress[v2];
                 }
                 data_ov027_020eac80.mBeaconDownload->mChannelCursor -= 0xf;
                 if (data_ov027_020eac80.mBeaconDownload->mEventCallback != 0) {
                     data_ov027_020eac80.mBeaconDownload->mEventCallback(1);
                 }
             }
-            if (StoreBeaconChunk(&a0->mGameInfo.mUserGameInfo) != 0) {
+            if (StoreBeaconChunk(&message->mGameInfo.mUserGameInfo) != 0) {
                 data_ov027_020eac80.mBeaconDownload->mReceiveState = 4;
                 return;
             }
@@ -134,13 +134,13 @@ void ReceiveBeaconScanReply(struct WirelessMessage *a0) {
 s32 WM_EndScan();
 
 s32 StopBeaconScan(void) {
-    s32 v1;
+    s32 result;
 
-    v1 = WM_EndScan(ReceiveBeaconScanEndReply);
-    if (v1 == 2) {
+    result = WM_EndScan(ReceiveBeaconScanEndReply);
+    if (result == 2) {
         return 1;
     }
-    SetBeaconError(v1);
+    SetBeaconError(result);
     return 0;
 }
 

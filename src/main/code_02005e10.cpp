@@ -229,7 +229,7 @@ void Unk02005fc4Z::func_020061e4(s32 a1, s32 a2) {
 }
 
 s32 Unk02005fc4Z::func_020061f4(s32 a1) {
-    return func_0206cbc4(a1) != 0;
+    return CountSeqPlayersBySeqNo(a1) != 0;
 }
 
 s32 Unk02005fc4Z::func_02006210(s32 a1) {
@@ -304,12 +304,12 @@ void Unk02005fc4Z::func_0200635c(s32 a1) {
 
 void Unk02005fc4Z::func_02006390() {
     GetSndHeapSize((s32) mUnk_a4);
-    func_0206e744((s32) mUnk_a4);
+    GetSndHeapFreeSize((s32) mUnk_a4);
 }
 
 void Unk02005fc4Z::func_020063ac() {
     GetSndHeapSize((s32) mUnk_a0);
-    func_0206e744((s32) mUnk_a0);
+    GetSndHeapFreeSize((s32) mUnk_a0);
 }
 
 void Unk02005fc4Z::func_020063c8(s32 a1) {

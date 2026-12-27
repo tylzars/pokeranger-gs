@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void FS_ReleaseArchiveName(FSArchive *a0);
+void FS_ReleaseArchiveName(FSArchive *archive);
 u32 FS_LoadArchiveTables(FSArchive *archive, void *mem, u32 maxSize);
 s32 FS_UnloadArchiveTables(FSArchive *archive);
 

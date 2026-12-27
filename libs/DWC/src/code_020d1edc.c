@@ -10,16 +10,16 @@ struct PlayerExchangeWork *func_020010ec();
 void CreateShareWork(s32 a0) {
     struct PlayerExchangeWork *v1;
 
-    if (data_ov027_020eaca0) {
+    if (gShareWork) {
         return;
     }
     CreateShareCommandTable(a0);
     v1 = func_020010ec(0x3d0, 4);
-    data_ov027_020eaca0 = v1;
+    gShareWork = v1;
     MI_CpuFill8(v1, 0, 0x3d0);
-    data_ov027_020eaca0->mUnk_20 = 0x32;
-    data_ov027_020eaca0->mContext = a0;
-    ((s32(*)()) SeedRandomFromClock)(&data_ov027_020eaca0->mRand);
+    gShareWork->mUnk_20 = 0x32;
+    gShareWork->mContext = a0;
+    ((s32(*)()) SeedRandomFromClock)(&gShareWork->mRand);
 }
 
-struct PlayerExchangeWork *data_ov027_020eaca0;
+struct PlayerExchangeWork *gShareWork;

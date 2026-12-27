@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-s32 WM_Enable(WirelessMessageCallback a0);
-s32 func_02085730(s32 (*a0)(...), s32 a1);
+s32 WM_Enable(WirelessMessageCallback callback);
+s32 SendWmEnableRequest(s32 (*a0)(...), s32 a1);
 
 #ifdef __cplusplus
 }

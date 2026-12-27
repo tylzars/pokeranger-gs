@@ -2,11 +2,11 @@
 
 extern struct BeaconDownloadControl data_ov027_020eac80;
 
-void SetBeaconState(s32 a0) {
+void SetBeaconState(s32 state) {
     if (data_ov027_020eac80.mLog != NULL) {
         data_ov027_020eac80.mLog("%s -> ", data_ov027_020ea954[data_ov027_020eac80.mBeaconDownload->mState]);
     }
-    data_ov027_020eac80.mBeaconDownload->mState = a0;
+    data_ov027_020eac80.mBeaconDownload->mState = state;
     if (data_ov027_020eac80.mLog != NULL) {
         data_ov027_020eac80.mLog("%s\n", data_ov027_020ea954[data_ov027_020eac80.mBeaconDownload->mState]);
     }

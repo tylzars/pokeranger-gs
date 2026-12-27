@@ -4,13 +4,13 @@
 #include "code_020d0848.h"
 
 s32 ResetBeaconRadio(void) {
-    s32 v1;
+    s32 result;
 
     SetBeaconState(3);
-    v1 = WM_Reset(ReceiveBeaconResetReply);
-    if (v1 == 2) {
+    result = WM_Reset(ReceiveBeaconResetReply);
+    if (result == 2) {
         return 1;
     }
-    SetBeaconError(v1);
+    SetBeaconError(result);
     return 0;
 }

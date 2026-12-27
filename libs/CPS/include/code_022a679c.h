@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void ComputeLabeledMessageDigest16(HttpsState *a0, u8 *a1, u32 a2);
-void ComputeLabeledMessageDigest20(HttpsState *a0, u8 *a1, u32 a2);
+void ComputeLabeledMessageDigest16(HttpsState *httpsState, u8 *digest, u32 fromOtherSide);
+void ComputeLabeledMessageDigest20(HttpsState *httpsState, u8 *digest, u32 fromOtherSide);
 void CheckMessageDigestsAndSetState(HttpsState *httpsState, u8 *receivedDigests);
 void IncrementBigEndianBytes(u8 *bytes);
 s32 XorReceivedBytesWithKeyStream(HttpsState *httpsState, u8 *bytes, s32 count);

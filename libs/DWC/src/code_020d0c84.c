@@ -11,19 +11,19 @@ void DecryptBeaconData(void *source, void *dest) {
     } b0;
     s32 i;
     s32 j;
-    u16 v1;
-    u8 *v2;
+    u16 chain;
+    u8 *cursor;
 
-    v2 = b0.b;
+    cursor = b0.b;
     for (i = 0; i < 6; i++) {
-        *v2++ = data_ov027_020eac80.mBeaconDownload->mParentMacAddress[i];
+        *cursor++ = data_ov027_020eac80.mBeaconDownload->mParentMacAddress[i];
     }
-    v1 = 0x5fa2;
+    chain = 0x5fa2;
     b0.h[3] = b0.h[1];
     b0.h[1] = data_ov027_020eac80.mBeaconDownload->mChecksum;
     for (j = 0; j < 4; j++) {
-        b0.h[j] = v1 ^ b0.h[j];
-        v1 = b0.h[j];
+        b0.h[j] = chain ^ b0.h[j];
+        chain = b0.h[j];
     }
     _Z16InitRc4ByteStateP12Rc4ByteStatePhj(&data_ov027_020eac80.mBeaconDownload->mRc4State, b0.b, 8);
     CryptRc4Bytes(&data_ov027_020eac80.mBeaconDownload->mRc4State, source, data_ov027_020eac80.mBeaconDownload->mDataSize,

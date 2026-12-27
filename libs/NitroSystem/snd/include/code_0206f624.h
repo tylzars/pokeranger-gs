@@ -49,7 +49,7 @@ typedef struct StrmPlayerInfo {
 extern "C" {
 #endif
 
-BOOL SetupStrmPlayers(NNSSndHeap *v1);
+BOOL SetupStrmPlayers(NNSSndHeap *heap);
 
 #ifdef __cplusplus
 }

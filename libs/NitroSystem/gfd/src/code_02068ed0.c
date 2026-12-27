@@ -171,12 +171,12 @@ void DoTransfer2dObjCharSub(void *source, s32 offset, s32 byteCount) {
     GXS_LoadOBJ(source, offset, byteCount);
 }
 
-void DoTransfer_(NNSGfdVramTransferTask *a0) {
+void DoTransfer_(NNSGfdVramTransferTask *task) {
     void (*v1)(void *source, s32 offset, s32 byteCount);
 
-    v1 = gTransferFunctions[a0->mType];
-    DC_FlushRange(a0->mPSrc, a0->mSzByte);
-    v1((void *) a0->mPSrc, a0->mDstAddr, a0->mSzByte);
+    v1 = gTransferFunctions[task->mType];
+    DC_FlushRange(task->mPSrc, task->mSzByte);
+    v1((void *) task->mPSrc, task->mDstAddr, task->mSzByte);
 }
 
 void (*const gTransferFunctions[36])(void *source, s32 offset, s32 byteCount) = {DoTransfer3dTex,

@@ -5,17 +5,17 @@ s32 WhEndParent(void);
 s32 WhSetError(s32 a0);
 
 void WhEndParentMpCallback(struct WirelessMessage *message) {
-    s32 v1;
-    s32 v2;
+    s32 resultCode;
+    s32 result;
 
-    v1 = message->mResultCode;
-    if (v1 != 0) {
-        WhSetError(v1);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetError(resultCode);
         WhShutDownOrFail();
         return;
     }
-    v2 = WhEndParent();
-    if (v2 != 0) {
+    result = WhEndParent();
+    if (result != 0) {
         return;
     }
     WhShutDownOrFail();

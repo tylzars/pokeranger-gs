@@ -55,7 +55,7 @@ s32 SOCL_WriteTo(u32 socketHandle, void *buffer, u32 length, u16 remotePort, u32
     return result;
 }
 
-s32 SOCLi_AllocWriteBuffer(SOCLSocket *a0, s32 a1, s32 a2, u32 *a3, s32 a4);
+s32 SOCLi_AllocWriteBuffer(SOCLSocket *socket, s32 maxSize, s32 lowestSize, u32 *ringInPtr, s32 isBlocking);
 
 s32 SOCLi_WriteBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 remotePort, u32 peerAddr, s32 isBlocking) {
     s32 chunkLimit;
@@ -96,24 +96,24 @@ s32 SOCLi_WriteBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 remotePort
     return copiedLength;
 }
 
-s32 SOCLi_AllocWriteBuffer(SOCLSocket *a0, s32 a1, s32 a2, u32 *a3, s32 a4) {
-    SOCLiSocketSendCommandPipe *v3 = a0->mSendBlock;
+s32 SOCLi_AllocWriteBuffer(SOCLSocket *socket, s32 maxSize, s32 lowestSize, u32 *ringInPtr, s32 isBlocking) {
+    SOCLiSocketSendCommandPipe *v3 = socket->mSendBlock;
     s32 v1;
     u32 v2;
-    if (a2 > a1) {
-        a2 = a1;
+    if (lowestSize > maxSize) {
+        lowestSize = maxSize;
     }
     v2 = OS_DisableInterrupts();
     for (;;) {
-        v1 = ((s32(*)(SOCLSocket *)) SOCLi_GetWriteBufferFreeSize)(a0);
-        if (v1 >= a2) {
-            if (v1 >= a1) {
-                v1 = a1;
+        v1 = ((s32(*)(SOCLSocket *)) SOCLi_GetWriteBufferFreeSize)(socket);
+        if (v1 >= lowestSize) {
+            if (v1 >= maxSize) {
+                v1 = maxSize;
             }
-            *a3 = v3->mBufferIn;
+            *ringInPtr = v3->mBufferIn;
             break;
         }
-        if ((a4 & 1) == 0) {
+        if ((isBlocking & 1) == 0) {
             v1 = 0;
             break;
         }
@@ -134,7 +134,7 @@ s32 SOCLi_GetWriteBufferFreeSize(SOCLSocket *socket) {
     return freeSize;
 }
 
-s32 SOCLi_WriteCallBack(SOCLiCommandPacket *a0);
+s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet);
 s32 CPS_SocGetEport(void);
 SOCLiCommandPacket *SOCLi_CreateCommandPacket(SOCLiCommandHandler handler, SOCLSocket *socket, s32 flag);
 
@@ -209,8 +209,8 @@ static inline s32 SOCLi_WriteCallBack_inline(SOCLSocket *a0) {
     return v1;
 }
 
-s32 SOCLi_WriteCallBack(SOCLiCommandPacket *a0) {
-    SOCLiCommandWrite *v1 = (SOCLiCommandWrite *) a0;
+s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet) {
+    SOCLiCommandWrite *v1 = (SOCLiCommandWrite *) packet;
     SOCLSocket *v2 = v1->mSocket;
     SOCLiSocketSendCommandPipe *v8 = v2->mSendBlock;
     s32 v3;

@@ -26,55 +26,55 @@ void FinishRecvCommand(s32 aid, s32 command, s32 size, void *data, struct RecvCo
 }
 
 void ReadRecvCommands(struct RingBuffer *ring, s32 aid, void *buf, s32 a3, struct RecvCommand *recvCommand) {
-    s32 v4;
-    s32 v3;
-    s32 v1;
-    s32 v5;
-    s32 v7;
+    s32 size;
+    s32 readPos;
+    s32 command;
+    s32 sizeHigh;
+    s32 readSize;
 
     if (GetRingDataSize(ring) == 0) {
         return;
     }
     do {
-        v1 = recvCommand->mCommand;
-        if (v1 != 0xee || (v1 = ReadRingByte(ring)) != 0xee) {
-            v3 = ring->mReadPos;
-            recvCommand->mCommand = v1;
-            v4 = recvCommand->mSize;
-            if (v4 == 0xffff) {
-                v4 = GetCommandSize(v1);
-                if (data_ov027_020eaca8.mWork->mHasError != 0) {
+        command = recvCommand->mCommand;
+        if (command != 0xee || (command = ReadRingByte(ring)) != 0xee) {
+            readPos = ring->mReadPos;
+            recvCommand->mCommand = command;
+            size = recvCommand->mSize;
+            if (size == 0xffff) {
+                size = GetCommandSize(command);
+                if (gTransferState.mWork->mHasError != 0) {
                     return;
                 }
-                if (v4 == 0xffff) {
+                if (size == 0xffff) {
                     if (GetRingDataSize(ring) < 1) {
-                        ring->mReadPos = v3;
+                        ring->mReadPos = readPos;
                         return;
                     }
-                    v5 = ReadRingByte(ring);
-                    v4 = ReadRingByte(ring) + (v5 << 8);
-                    v3 = ring->mReadPos;
+                    sizeHigh = ReadRingByte(ring);
+                    size = ReadRingByte(ring) + (sizeHigh << 8);
+                    readPos = ring->mReadPos;
                 }
-                recvCommand->mSize = v4;
+                recvCommand->mSize = size;
             }
-            if (HasCommandBuffer(v1) != 0) {
+            if (HasCommandBuffer(command) != 0) {
                 if (recvCommand->mBuf == 0) {
-                    recvCommand->mBuf = GetCommandBuffer(v1, aid, recvCommand->mSize);
+                    recvCommand->mBuf = GetCommandBuffer(command, aid, recvCommand->mSize);
                 }
-                v7 = ReadRingBuffer(ring, buf, v4 - recvCommand->mReceivedSize);
+                readSize = ReadRingBuffer(ring, buf, size - recvCommand->mReceivedSize);
                 if (recvCommand->mBuf != 0) {
-                    MI_CpuCopy8(buf, recvCommand->mBuf + recvCommand->mReceivedSize, v7);
+                    MI_CpuCopy8(buf, recvCommand->mBuf + recvCommand->mReceivedSize, readSize);
                 }
-                recvCommand->mReceivedSize += v7;
-                if (recvCommand->mReceivedSize >= v4) {
-                    FinishRecvCommand(aid, v1, v4, recvCommand->mBuf, recvCommand);
+                recvCommand->mReceivedSize += readSize;
+                if (recvCommand->mReceivedSize >= size) {
+                    FinishRecvCommand(aid, command, size, recvCommand->mBuf, recvCommand);
                 }
             } else {
-                if (GetRingDataSize(ring) >= v4) {
-                    ReadRingBuffer(ring, buf, v4);
-                    FinishRecvCommand(aid, v1, v4, buf, recvCommand);
+                if (GetRingDataSize(ring) >= size) {
+                    ReadRingBuffer(ring, buf, size);
+                    FinishRecvCommand(aid, command, size, buf, recvCommand);
                 } else {
-                    ring->mReadPos = v3;
+                    ring->mReadPos = readPos;
                     return;
                 }
             }
@@ -83,53 +83,53 @@ void ReadRecvCommands(struct RingBuffer *ring, s32 aid, void *buf, s32 a3, struc
 }
 
 void ReadParentRecvRing(void) {
-    struct SessionCommWork *v1;
+    struct SessionCommWork *work;
     s32 v2;
-    s32 v3;
+    s32 dataSize;
     struct SessionCommWork *v4;
 
-    v1 = data_ov027_020eaca8.mWork;
-    if (v1 == 0) {
+    work = gTransferState.mWork;
+    if (work == 0) {
         return;
     }
-    v2 = v1->mUnk_687;
+    v2 = work->mUnk_687;
     if (v2 != 0) {
         return;
     }
-    CommitRingWrite(&v1->mParentRecvRing);
-    v3 = GetRingDataSize(&data_ov027_020eaca8.mWork->mParentRecvRing);
-    if (v3 <= 0) {
+    CommitRingWrite(&work->mParentRecvRing);
+    dataSize = GetRingDataSize(&gTransferState.mWork->mParentRecvRing);
+    if (dataSize <= 0) {
         return;
     }
-    v4 = data_ov027_020eaca8.mWork;
+    v4 = gTransferState.mWork;
     ReadRecvCommands(&v4->mParentRecvRing, 0, v4->mCommandBuf, 1, &v4->mParentRecvCommand);
 }
 
 void ReadRecvRings(void) {
-    struct SessionCommWork *v1;
-    s32 v3;
-    s32 v2;
+    struct SessionCommWork *work;
+    s32 i;
+    s32 playerCount;
     struct SessionCommWork *v5;
 
-    v1 = data_ov027_020eaca8.mWork;
-    if (v1 == 0) {
+    work = gTransferState.mWork;
+    if (work == 0) {
         return;
     }
-    if (v1->mUnk_687 != 0) {
+    if (work->mUnk_687 != 0) {
         return;
     }
-    v2 = GetModeMaxEntry((u16) GetSessionMode()) + 1;
-    for (v3 = 0; v3 < v2; v3++) {
-        CommitRingWrite(&data_ov027_020eaca8.mWork->mRecvRing[v3]);
-        if (GetRingDataSize(&data_ov027_020eaca8.mWork->mRecvRing[v3]) > 0) {
-            v5 = data_ov027_020eaca8.mWork;
-            ReadRecvCommands(&v5->mRecvRing[v3], v3, v5->mCommandBuf, 0, &v5->mRecvCommand[v3]);
+    playerCount = GetModeMaxEntry((u16) GetSessionMode()) + 1;
+    for (i = 0; i < playerCount; i++) {
+        CommitRingWrite(&gTransferState.mWork->mRecvRing[i]);
+        if (GetRingDataSize(&gTransferState.mWork->mRecvRing[i]) > 0) {
+            v5 = gTransferState.mWork;
+            ReadRecvCommands(&v5->mRecvRing[i], i, v5->mCommandBuf, 0, &v5->mRecvCommand[i]);
         }
     }
 }
 
 s32 IsAidConnected(s32 aid) {
-    if (!data_ov027_020eaca8.mWork) {
+    if (!gTransferState.mWork) {
         return 0;
     }
     if (GetSessionMode() >= 0x13) {
@@ -148,27 +148,27 @@ s32 IsAidConnected(s32 aid) {
         if ((WhGetAidBits() & (1 << aid)) != 0) {
             return 1;
         }
-    } else if ((data_ov027_020eaca8.mWork->mConnectedBitmap & (1 << aid)) != 0) {
+    } else if ((gTransferState.mWork->mConnectedBitmap & (1 << aid)) != 0) {
         return 1;
     }
     return 0;
 }
 
 s32 CountConnectedAids(void) {
-    s32 v1;
+    s32 count;
     s32 i;
 
-    v1 = 0;
+    count = 0;
     for (i = 0; i < 8; i++) {
         if (IsAidConnected((u16) i) != 0) {
-            v1++;
+            count++;
         }
     }
-    return v1;
+    return count;
 }
 
 s32 IsLinkActive(void) {
-    if (data_ov027_020eaca8.mWork != 0 && GetSessionMode() >= 0x13) {
+    if (gTransferState.mWork != 0 && GetSessionMode() >= 0x13) {
         return 1;
     }
     return IsLinkWorkCreated();
@@ -177,7 +177,7 @@ s32 IsLinkActive(void) {
 s32 func_ov027_020d5148(void) {
     struct SessionCommWork *v1;
 
-    v1 = data_ov027_020eaca8.mWork;
+    v1 = gTransferState.mWork;
     if (!v1) {
         return 1;
     }
@@ -189,7 +189,7 @@ void UpdateRelayRequest(void) {
     s32 v2;
     s32 v3;
 
-    v1 = data_ov027_020eaca8.mWork;
+    v1 = gTransferState.mWork;
     if (!v1) {
         return;
     }
@@ -199,19 +199,19 @@ void UpdateRelayRequest(void) {
             return;
         case 1:
             v3 = GetRelayState() == 1
-                     ? (s32) QueueFixedCommand(0xb, (u8 *) &data_ov027_020eaca8.mWork->mRequestedRelayMode)
-                     : QueueParentCommandCopy(0xb, &data_ov027_020eaca8.mWork->mRequestedRelayMode, 1);
+                     ? (s32) QueueFixedCommand(0xb, (u8 *) &gTransferState.mWork->mRequestedRelayMode)
+                     : QueueParentCommandCopy(0xb, &gTransferState.mWork->mRequestedRelayMode, 1);
             if (!v3) {
                 return;
             }
-            data_ov027_020eaca8.mWork->mRelayRequestState = 2;
+            gTransferState.mWork->mRelayRequestState = 2;
             return;
         case 3:
             if (!QueueFixedCommand(0xc, &v1->mRequestedRelayMode)) {
                 return;
             }
-            func_ov027_020d3794(data_ov027_020eaca8.mWork->mRequestedRelayMode);
-            data_ov027_020eaca8.mWork->mRelayRequestState = 0;
+            func_ov027_020d3794(gTransferState.mWork->mRequestedRelayMode);
+            gTransferState.mWork->mRelayRequestState = 0;
             return;
     }
 }
@@ -220,31 +220,31 @@ void ReceiveRelayRequest(s32 aid, s32 size, u8 *data) {
     if (GetOwnAid() != 0) {
         return;
     }
-    data_ov027_020eaca8.mWork->mRelayRequestState = 1;
-    data_ov027_020eaca8.mWork->mRequestedRelayMode = *data;
+    gTransferState.mWork->mRelayRequestState = 1;
+    gTransferState.mWork->mRequestedRelayMode = *data;
 }
 
 void ReceiveRelayOrder(s32 aid, s32 size, u8 *data) {
     if (GetOwnAid() == 0) {
         return;
     }
-    data_ov027_020eaca8.mWork->mRequestedRelayMode = *data;
-    data_ov027_020eaca8.mWork->mRelayRequestState = 3;
+    gTransferState.mWork->mRequestedRelayMode = *data;
+    gTransferState.mWork->mRelayRequestState = 3;
 }
 
 void ReceiveRelayReply(s32 aid, s32 size, u8 *data) {
     if (GetOwnAid() != 0) {
         return;
     }
-    if (data_ov027_020eaca8.mWork->mRelayRequestState != 2) {
+    if (gTransferState.mWork->mRelayRequestState != 2) {
         return;
     }
     func_ov027_020d3794(*data);
-    data_ov027_020eaca8.mWork->mRelayRequestState = 0;
+    gTransferState.mWork->mRelayRequestState = 0;
 }
 
 s32 GetOwnAid(void) {
-    if (data_ov027_020eaca8.mWork != 0 && GetSessionMode() < 0x13) {
+    if (gTransferState.mWork != 0 && GetSessionMode() < 0x13) {
         return IsAlone() != 0 ? 0 : WhGetAid();
     }
     return 0;

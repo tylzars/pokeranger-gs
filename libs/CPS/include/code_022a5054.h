@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-void ReuseHttpsEntryBySessionId(HttpsState *a0);
-void ReuseHttpsEntryByAddress(HttpsState *a0, s32 a1, s32 a2);
-void AddEntryOrReplaceLongestUnused(HttpsState *a0, s32 a1, s32 a2);
-s32 InvalidateHttpsEntry(HttpsState *a0);
+void ReuseHttpsEntryBySessionId(HttpsState *httpsState);
+void ReuseHttpsEntryByAddress(HttpsState *httpsState, s32 remoteIp, s32 remotePort);
+void AddEntryOrReplaceLongestUnused(HttpsState *httpsState, s32 remoteIp, s32 remotePort);
+s32 InvalidateHttpsEntry(HttpsState *httpsState);
 
 #ifdef __cplusplus
 }

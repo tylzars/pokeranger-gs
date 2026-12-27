@@ -22,9 +22,9 @@ BOOL DWC_AC_Destroy(void) {
 }
 
 void *DWCi_AC_GetMemPtr(u32 name);
-void func_ov004_0226c61c(const u8 *a0, const u8 *a1, s32 a2);
+void SetSpecifiedAp(const u8 *a0, const u8 *a1, s32 a2);
 
-s32 func_ov004_0226c5b8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 SetSpecifiedApWithPostalCode(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     ACHOLD *v1;
 
     v1 = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
@@ -34,10 +34,10 @@ s32 func_ov004_0226c5b8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         MI_CpuFill8(v1->mUnk_18, 0, 0xa);
     }
     v1->mUnk_22 = a4;
-    return ((s32(*)()) func_ov004_0226c61c)(a0, a1, a2);
+    return ((s32(*)()) SetSpecifiedAp)(a0, a1, a2);
 }
 
-void func_ov004_0226c61c(const u8 *a0, const u8 *a1, s32 a2) {
+void SetSpecifiedAp(const u8 *a0, const u8 *a1, s32 a2) {
     ACWORK *v1;
     s32 v2;
     s32 v3;

@@ -12,7 +12,7 @@ struct CellTransferStateManager {
 extern "C" {
 #endif
 
-NNSG2dCellTransferState *NNSi_G2dGetCellTransferState(u32 a0);
+NNSG2dCellTransferState *NNSi_G2dGetCellTransferState(u32 handle);
 
 #ifdef __cplusplus
 }

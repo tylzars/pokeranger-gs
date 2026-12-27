@@ -235,7 +235,7 @@ void func_02067708(struct MulFixedArgs *a0) {
 }
 
 void func_0206771c(struct MulFixedArgs *a0) {
-    func_02091ef8((u8 *) a0->mFirstFactor, (u8 *) a0->mSecondFactor);
+    CompareStringsIgnoreCase((u8 *) a0->mFirstFactor, (u8 *) a0->mSecondFactor);
 }
 
 s32 func_02067730(struct MulFixedArgs *a0) {

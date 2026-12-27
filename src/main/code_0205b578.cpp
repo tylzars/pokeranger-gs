@@ -141,7 +141,7 @@ void CPlayerMapLocation::func_0205b680() {
         }
     }
     mUnk_51f = 0;
-    func_02074bf8(&sp14, 0);
+    AddCommandListMtxPop(&sp14, 0);
     mUnk_50c = FinishCommandList(&sp14);
     DC_StoreRange(mUnk_0c, mUnk_50c);
 }

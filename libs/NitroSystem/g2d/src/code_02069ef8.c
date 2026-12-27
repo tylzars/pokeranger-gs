@@ -5,8 +5,8 @@
 #include "code_02069f08.h"
 #include "screen_data_unpack.h"
 
-void RelocateExtendedCellBlock(struct ExtendedCellBlock *a0) {
-    RelocateOffsetTable(&a0->mCellAttrBank);
+void RelocateExtendedCellBlock(struct ExtendedCellBlock *block) {
+    RelocateOffsetTable(&block->mCellAttrBank);
 }
 
 s32 UnpackCellBankFile(void *file, NNSG2dCellDataBank **bank) {

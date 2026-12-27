@@ -47,7 +47,7 @@ void string_put_string(dst_string *str, const char *src, int len) {
     str->mCur = str->mCur + len;
 }
 
-int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
+int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args) {
     int v5;
     int v6;
     int v7;
@@ -68,22 +68,22 @@ int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
     char v22[24];
     dst_string v23;
 
-    v23.mLen = v2;
-    v23.mBase = v1;
-    v23.mCur = v1;
-    while (*v3 != 0) {
-        v11 = *(const s8 *) v3;
+    v23.mLen = len;
+    v23.mBase = dst;
+    v23.mCur = dst;
+    while (*fmt != 0) {
+        v11 = *(const s8 *) fmt;
         if ((u32) (((u8) v11 ^ 0x20) - 0xa1) < 0x3c) {
             string_put_char(&v23, v11);
-            v11 = *++v3;
+            v11 = *++fmt;
             if (v11 != 0) {
-                v3++;
+                fmt++;
                 string_put_char(&v23, v11);
             }
             continue;
         }
         if (v11 != '%') {
-            v3++;
+            fmt++;
             string_put_char(&v23, v11);
             continue;
         }
@@ -92,12 +92,12 @@ int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
         v5 = 0;
         v12 = 10;
         v13 = 0x57;
-        v14 = v3;
+        v14 = fmt;
         for (;;) {
-            v15 = *++v3;
+            v15 = *++fmt;
             switch (v15) {
                 case '+':
-                    if (v3[-1] == ' ') {
+                    if (fmt[-1] == ' ') {
                         v8 |= 2;
                         continue;
                     }
@@ -115,52 +115,52 @@ int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
             break;
         }
         if (v15 == '*') {
-            v4 += 4;
-            v5 = *(int *) (v4 - 4);
-            v3++;
+            args += 4;
+            v5 = *(int *) (args - 4);
+            fmt++;
             if (v5 < 0) {
                 v5 = -v5;
                 v8 |= 8;
             }
         } else {
-            while (*v3 >= '0' && *v3 <= '9') {
-                v5 = v5 * 10 + *v3++ - '0';
+            while (*fmt >= '0' && *fmt <= '9') {
+                v5 = v5 * 10 + *fmt++ - '0';
             }
         }
-        if (*v3 == '.') {
+        if (*fmt == '.') {
             v9 = 0;
-            if (*++v3 == '*') {
-                v4 += 4;
-                v9 = *(int *) (v4 - 4);
-                v3++;
+            if (*++fmt == '*') {
+                args += 4;
+                v9 = *(int *) (args - 4);
+                fmt++;
                 if (v9 < 0) {
                     v9 = -1;
                 }
             } else {
-                while (*v3 >= '0' && *v3 <= '9') {
-                    v9 = v9 * 10 + *v3++ - '0';
+                while (*fmt >= '0' && *fmt <= '9') {
+                    v9 = v9 * 10 + *fmt++ - '0';
                 }
             }
         }
-        switch (*v3) {
+        switch (*fmt) {
             case 'h':
-                if (*++v3 != 'h') {
+                if (*++fmt != 'h') {
                     v8 |= 0x40;
                 } else {
-                    v3++;
+                    fmt++;
                     v8 |= 0x100;
                 }
                 break;
             case 'l':
-                if (*++v3 != 'l') {
+                if (*++fmt != 'l') {
                     v8 |= 0x20;
                 } else {
-                    v3++;
+                    fmt++;
                     v8 |= 0x80;
                 }
                 break;
         }
-        switch (*v3) {
+        switch (*fmt) {
             case 'd':
             case 'i':
                 goto label2;
@@ -184,8 +184,8 @@ int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
                 if (v9 >= 0) {
                     goto label3;
                 }
-                v4 += 4;
-                v19 = *(int *) (v4 - 4);
+                args += 4;
+                v19 = *(int *) (args - 4);
                 if (v8 & 8) {
                     string_put_char(&v23, v19);
                     string_fill_char(&v23, ' ', v5 - 1);
@@ -193,12 +193,12 @@ int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
                     string_fill_char(&v23, (v8 & 0x10) ? '0' : ' ', v5 - 1);
                     string_put_char(&v23, v19);
                 }
-                v3++;
+                fmt++;
                 continue;
             case 's':
-                v4 += 4;
+                args += 4;
                 v16 = 0;
-                v20 = *(const char **) (v4 - 4);
+                v20 = *(const char **) (args - 4);
                 if (v9 < 0) {
                     while (v20[v16] != 0) {
                         v16++;
@@ -216,32 +216,32 @@ int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
                     string_fill_char(&v23, (v8 & 0x10) ? '0' : ' ', v5);
                     string_put_string(&v23, v20, v16);
                 }
-                v3++;
+                fmt++;
                 continue;
             case 'n':
                 v17 = v23.mCur - v23.mBase;
                 if (!(v8 & 0x100)) {
                     if (v8 & 0x40) {
-                        v4 += 4;
-                        **(s16 **) (v4 - 4) = v17;
+                        args += 4;
+                        **(s16 **) (args - 4) = v17;
                     } else if (v8 & 0x80) {
-                        v4 += 4;
-                        **(s64 **) (v4 - 4) = v17;
+                        args += 4;
+                        **(s64 **) (args - 4) = v17;
                     } else {
-                        v4 += 4;
-                        **(int **) (v4 - 4) = v17;
+                        args += 4;
+                        **(int **) (args - 4) = v17;
                     }
                 }
-                v3++;
+                fmt++;
                 continue;
             case '%':
-                if (v14 + 1 == v3) {
-                    string_put_char(&v23, *v3++);
+                if (v14 + 1 == fmt) {
+                    string_put_char(&v23, *fmt++);
                     continue;
                 }
             default:
             label3:
-                string_put_string(&v23, v14, v3 - v14);
+                string_put_string(&v23, v14, fmt - v14);
                 continue;
         }
     label1:
@@ -259,17 +259,17 @@ int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
         }
         if (v8 & 0x1000) {
             if (v8 & 0x100) {
-                v4 += 4;
-                v18 = *(u8 *) (v4 - 4);
+                args += 4;
+                v18 = *(u8 *) (args - 4);
             } else if (v8 & 0x40) {
-                v4 += 4;
-                v18 = *(u16 *) (v4 - 4);
+                args += 4;
+                v18 = *(u16 *) (args - 4);
             } else if (v8 & 0x80) {
-                v4 += 8;
-                v18 = *(u64 *) (v4 - 8);
+                args += 8;
+                v18 = *(u64 *) (args - 8);
             } else {
-                v4 += 4;
-                v18 = *(u32 *) (v4 - 4);
+                args += 4;
+                v18 = *(u32 *) (args - 4);
             }
             v8 &= ~3;
             if (v8 & 4) {
@@ -286,17 +286,17 @@ int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
             }
         } else {
             if (v8 & 0x100) {
-                v4 += 4;
-                v18 = *(v4 - 4);
+                args += 4;
+                v18 = *(args - 4);
             } else if (v8 & 0x40) {
-                v4 += 4;
-                v18 = *(s16 *) (v4 - 4);
+                args += 4;
+                v18 = *(s16 *) (args - 4);
             } else if (v8 & 0x80) {
-                v4 += 8;
-                v18 = *(s64 *) (v4 - 8);
+                args += 8;
+                v18 = *(s64 *) (args - 8);
             } else {
-                v4 += 4;
-                v18 = *(int *) (v4 - 4);
+                args += 4;
+                v18 = *(int *) (args - 4);
             }
             if ((v18 >> 32) & 0x80000000) {
                 v18 = ~v18 + 1;
@@ -378,12 +378,12 @@ int OS_VSNPrintf(char *v1, size_t v2, const char *v3, char *v4) {
         if (v8 & 8) {
             string_fill_char(&v23, ' ', v5);
         }
-        v3++;
+        fmt++;
     }
     if (v23.mLen != 0) {
         *v23.mCur = 0;
-    } else if (v2 != 0) {
-        *(v23.mBase + v2 - 1) = 0;
+    } else if (len != 0) {
+        *(v23.mBase + len - 1) = 0;
     }
     return v23.mCur - v23.mBase;
 }

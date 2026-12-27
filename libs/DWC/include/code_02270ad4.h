@@ -11,7 +11,7 @@ extern "C" {
 #endif
 
 s32 FillAuthPostData(struct AuthPostData *a0, DWCWiFiInfo *a1);
-s32 AddAuthPostItems(struct Http *a0, struct AuthPostData *a1, s32 a2);
+s32 AddAuthPostItems(struct Http *http, struct AuthPostData *postData, s32 addsSsid);
 
 #ifdef __cplusplus
 }

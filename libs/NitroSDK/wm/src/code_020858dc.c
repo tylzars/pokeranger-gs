@@ -89,7 +89,7 @@ int WMi_StartParentEx(WirelessMessageCallback callback, BOOL powerSave) {
         return result;
     }
     w = GetSystemWork();
-    w->mUnk_150 = 0;
+    w->mMyAid = 0;
     w->bitmap = 0;
     WMi_SetCallbackTable(8, callback);
     result = WMi_SendCommand(8, 1, powerSave);

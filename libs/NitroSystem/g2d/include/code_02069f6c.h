@@ -23,7 +23,7 @@ struct ExtendedCellAttrBank;
 extern "C" {
 #endif
 
-void NNS_G2dUnpackNCE(NNSG2dCellDataBank *a0);
+void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank);
 
 #ifdef __cplusplus
 }

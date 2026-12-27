@@ -84,7 +84,7 @@ void NNS_SndHandleReleaseSeq(NNSSndHandle *handle) {
     handle->mPlayer = 0;
 }
 
-s32 func_0206cbc4(s32 a0) {
+s32 CountSeqPlayersBySeqNo(s32 a0) {
     s32 v1 __attribute__((aligned(4)));
     s32 v2;
     s32 v3;

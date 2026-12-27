@@ -14,23 +14,23 @@
 
 RTCWork gClockRequest;
 
-void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0) {
-    PMi_PrependList(&gPowerCommand.preList, a0);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info) {
+    PMi_PrependList(&gPowerCommand.preList, info);
 }
 
-void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0) {
-    PMi_AppendList(&gPowerCommand.postList, a0);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info) {
+    PMi_AppendList(&gPowerCommand.postList, info);
 }
 
-void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a0) {
-    PMi_DeleteList(&gPowerCommand.preList, a0);
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info) {
+    PMi_DeleteList(&gPowerCommand.preList, info);
 }
 
-void PM_DeletePostSleepCallback(PMSleepCallbackInfo *a0) {
-    PMi_DeleteList(&gPowerCommand.postList, a0);
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info) {
+    PMi_DeleteList(&gPowerCommand.postList, info);
 }
 
-void func_02080774(void) {
+void PrepareLcdForPowerOff(void) {
     OS_SpinWait(0x360000);
     if (PM_GetLCDPower() == 1) {
         return;
@@ -72,7 +72,7 @@ void RTC_Init(void) {
     PXI_SetFifoRecvCallback(RTC_PXI_TAG, RtcCommonCallback);
 }
 
-s32 RTC_GetDateAsync(RTCDate *a0, s32 (*a1)(...), s32 a2) {
+s32 RTC_GetDateAsync(RTCDate *date, s32 (*callback)(...), s32 arg) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -84,24 +84,24 @@ s32 RTC_GetDateAsync(RTCDate *a0, s32 (*a1)(...), s32 a2) {
     OS_RestoreInterrupts(v1);
     gClockRequest.command = 0;
     gClockRequest.index = 0;
-    gClockRequest.buffer = a0;
-    gClockRequest.cb = (RTCCallback) a1;
-    gClockRequest.arg = a2;
+    gClockRequest.buffer = date;
+    gClockRequest.cb = (RTCCallback) callback;
+    gClockRequest.arg = arg;
     return RTCi_ReadRawDateAsync() != 0 ? 0 : 3;
 }
 
-RTCResult RTC_GetDate(RTCDate *a0) {
+RTCResult RTC_GetDate(RTCDate *date) {
     s32 v1;
 
-    v1 = RTC_GetDateAsync(a0, (s32(*)(...)) RtcGetResultCallback, 0);
-    gClockRequest.mUnk_2c = v1;
+    v1 = RTC_GetDateAsync(date, (s32(*)(...)) RtcGetResultCallback, 0);
+    gClockRequest.mCommonResult = v1;
     if (v1 == 0) {
         MicWaitBusy();
     }
-    return gClockRequest.mUnk_2c;
+    return gClockRequest.mCommonResult;
 }
 
-s32 RTC_GetTimeAsync(RTCTime *a0, s32 (*a1)(...), s32 a2) {
+s32 RTC_GetTimeAsync(RTCTime *time, s32 (*callback)(...), s32 arg) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -113,19 +113,19 @@ s32 RTC_GetTimeAsync(RTCTime *a0, s32 (*a1)(...), s32 a2) {
     OS_RestoreInterrupts(v1);
     gClockRequest.command = 1;
     gClockRequest.index = 0;
-    gClockRequest.buffer = a0;
-    gClockRequest.cb = (RTCCallback) a1;
-    gClockRequest.arg = a2;
+    gClockRequest.buffer = time;
+    gClockRequest.cb = (RTCCallback) callback;
+    gClockRequest.arg = arg;
     return RTCi_ReadRawTimeAsync() != 0 ? 0 : 3;
 }
 
-RTCResult RTC_GetTime(RTCTime *a0) {
+RTCResult RTC_GetTime(RTCTime *time) {
     s32 v1;
 
-    v1 = RTC_GetTimeAsync(a0, (s32(*)(...)) RtcGetResultCallback, 0);
-    gClockRequest.mUnk_2c = v1;
+    v1 = RTC_GetTimeAsync(time, (s32(*)(...)) RtcGetResultCallback, 0);
+    gClockRequest.mCommonResult = v1;
     if (v1 == 0) {
         MicWaitBusy();
     }
-    return gClockRequest.mUnk_2c;
+    return gClockRequest.mCommonResult;
 }

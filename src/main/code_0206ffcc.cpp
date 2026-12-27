@@ -120,9 +120,9 @@ void SwitchToNextStrm(NNSSndStrmPlayer *a0) {
     a0->mStrmNo = b0.mUnk_00;
     a0->mPlayPosition = (u64) a0->mSampleRate * b0.mUnk_04 / 1000;
     if (a0->mPlayPosition != 0 && a0->mSampleFormat == 2) {
-        a0->mUnk_110_4 = TRUE;
+        a0->mSkipPending = TRUE;
     } else {
-        a0->mUnk_110_4 = FALSE;
+        a0->mSkipPending = FALSE;
     }
-    a0->mUnk_110_5 = FALSE;
+    a0->mEndFlag = FALSE;
 }

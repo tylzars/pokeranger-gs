@@ -40,7 +40,7 @@ struct CPSCaInfo *gCaInfoTable[12] = {
     &data_ov004_022b101c, &data_ov004_022b0efc, &data_ov004_022b15cc, &data_ov004_022b0e14,
 };
 void CPS_TcpClose(void);
-u32 DWCi_Http_CPSCallback(u32 a0, struct HttpsState *a1, s32 a2);
+u32 DWCi_Http_CPSCallback(u32 flags, struct HttpsState *httpsState, s32 itemIndex);
 s32 gHttpIgnoreCa;
 
 s32 DWC_Http_Create(struct Http *a0, struct DWCHttpParam *a1) {
@@ -92,20 +92,20 @@ s32 DWC_Http_FinishHeader(struct Http *http) {
     return 0;
 }
 
-void DWC_Http_StartThread(struct Http *a0, s32 a1) {
-    a0->mAbort = 0;
-    OS_InitMutex(&a0->mAbortMutex);
-    OS_InitMutex(&a0->mReceiveMutex);
-    if (a0->mUnk_1004.mIgnoreCa == 1) {
+void DWC_Http_StartThread(struct Http *http, s32 priority) {
+    http->mAbort = 0;
+    OS_InitMutex(&http->mAbortMutex);
+    OS_InitMutex(&http->mReceiveMutex);
+    if (http->mUnk_1004.mIgnoreCa == 1) {
         gHttpIgnoreCa = 1;
     } else {
         gHttpIgnoreCa = 0;
     }
-    if (a0->mThread.mId != 0 && !OS_IsThreadTerminated(&a0->mThread)) {
+    if (http->mThread.mId != 0 && !OS_IsThreadTerminated(&http->mThread)) {
         return;
     }
-    OS_CreateThread(&a0->mThread, DWCi_Http_Thread, a0, &a0->mInitFlag, 0x1000, a1);
-    OS_WakeupThreadDirect(&a0->mThread);
+    OS_CreateThread(&http->mThread, DWCi_Http_Thread, http, &http->mInitFlag, 0x1000, priority);
+    OS_WakeupThreadDirect(&http->mThread);
 }
 
 void DWC_Http_Abort(struct Http *http) {
@@ -135,13 +135,13 @@ s32 SleepUnlessHttpAborted(struct Http *http) {
     return 1;
 }
 
-void RegisterHttpSocket(struct Http *a0) {
-    MI_CpuFill8(&a0->mSoc, 0, sizeof(a0->mSoc));
-    a0->mSoc.mReceiveBuffer.mSize = 0xb68;
-    a0->mSoc.mReceiveBuffer.mStart = a0->mLowReceiveBuffer;
-    a0->mSoc.mSendBuffer.mSize = 0x5ea;
-    a0->mSoc.mSendBuffer.mStart = a0->mLowSendBuffer;
-    CPS_SocRegister(&a0->mSoc);
+void RegisterHttpSocket(struct Http *http) {
+    MI_CpuFill8(&http->mSoc, 0, sizeof(http->mSoc));
+    http->mSoc.mReceiveBuffer.mSize = 0xb68;
+    http->mSoc.mReceiveBuffer.mStart = http->mLowReceiveBuffer;
+    http->mSoc.mSendBuffer.mSize = 0x5ea;
+    http->mSoc.mSendBuffer.mStart = http->mLowSendBuffer;
+    CPS_SocRegister(&http->mSoc);
 }
 
 s32 ResolveHttpHostAddress(struct Http *http) {
@@ -178,104 +178,104 @@ s32 ParseHttpContentLength(struct Http *http) {
     return 1;
 }
 
-void DWCi_Http_Thread(void *a0) {
-    struct Http *v1 = a0;
-    s32 v2 = v1->mUnk_1004.mTimeoutMillis;
-    struct CPSSoc *v3 = &v1->mSoc;
-    struct HttpsState *v4 = &v1->mHttpsState;
-    struct HttpBuffer *v5 = &v1->mReceiveBuffer;
-    s32 v6 = 0;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+void DWCi_Http_Thread(void *argument) {
+    struct Http *http = argument;
+    s32 timeoutMillis = http->mUnk_1004.mTimeoutMillis;
+    struct CPSSoc *soc = &http->mSoc;
+    struct HttpsState *sslInfo = &http->mHttpsState;
+    struct HttpBuffer *receiveBuffer = &http->mReceiveBuffer;
+    s32 headerReceived = 0;
+    s32 ipAddress;
+    s32 byteCount;
+    s32 copyLength;
     const u8 *v10;
-    OSTick v11;
-    char *v12;
+    OSTick startTick;
+    char *sendText;
 
-    if (v2 <= 0) {
-        v2 = 60000;
+    if (timeoutMillis <= 0) {
+        timeoutMillis = 60000;
     }
-    RegisterHttpSocket(v1);
-    v7 = ResolveHttpHostAddress(v1);
-    if (v7 == 0) {
-        v1->mResult = 2;
+    RegisterHttpSocket(http);
+    ipAddress = ResolveHttpHostAddress(http);
+    if (ipAddress == 0) {
+        http->mResult = 2;
         return;
     }
-    v1->mIpAddress = v7;
+    http->mIpAddress = ipAddress;
     CPS_SocUse();
-    if (v1->mUseHttps == 1) {
-        MI_CpuFill8(v4, 0, sizeof(*v4));
-        v4->mCheckFlagsCallback = DWCi_Http_CPSCallback;
-        v4->mHost = v1->mHost;
-        v3->mHttpsState = v4;
+    if (http->mUseHttps == 1) {
+        MI_CpuFill8(sslInfo, 0, sizeof(*sslInfo));
+        sslInfo->mCheckFlagsCallback = DWCi_Http_CPSCallback;
+        sslInfo->mHost = http->mHost;
+        soc->mHttpsState = sslInfo;
         SetAuthorityTable(gCaInfoTable, 0xc);
         CPS_SetSsl(1);
     }
-    CPS_SocBind(0, v1->mPort, v7);
+    CPS_SocBind(0, http->mPort, ipAddress);
     if (CPS_TcpConnect() != 0) {
-        v1->mResult = 3;
+        http->mResult = 3;
         CPS_SocRelease();
         CPS_SocUnRegister();
         return;
     }
-    v12 = v1->mSendBuffer.mStart;
-    v8 = CPS_SocWrite(v12, strlen(v12));
-    if (v8 <= 0) {
-        v1->mResult = 5;
+    sendText = http->mSendBuffer.mStart;
+    byteCount = CPS_SocWrite(sendText, strlen(sendText));
+    if (byteCount <= 0) {
+        http->mResult = 5;
         goto end;
     }
     CPS_SocFlush();
-    if (!SleepUnlessHttpAborted(v1)) {
-        v1->mResult = 7;
+    if (!SleepUnlessHttpAborted(http)) {
+        http->mResult = 7;
         goto end;
     }
-    v5->mCursor = v5->mStart;
-    v5->mEnd = v5->mStart + v5->mSize;
-    v11 = OS_GetTick();
+    receiveBuffer->mCursor = receiveBuffer->mStart;
+    receiveBuffer->mEnd = receiveBuffer->mStart + receiveBuffer->mSize;
+    startTick = OS_GetTick();
     for (;;) {
         if (CPSMyIp == 0) {
-            v1->mResult = 5;
+            http->mResult = 5;
             goto end;
         }
-        v8 = CPS_SocGetLength();
-        if (v8 < 0) {
+        byteCount = CPS_SocGetLength();
+        if (byteCount < 0) {
             break;
         }
-        if (v8 > 0) {
-            v11 = OS_GetTick();
-            v10 = CPS_SocRead(&v8);
+        if (byteCount > 0) {
+            startTick = OS_GetTick();
+            v10 = CPS_SocRead(&byteCount);
             if (v10 == NULL) {
                 break;
             }
-            v9 = v8;
-            if (v9 >= v5->mEnd - 1 - v5->mCursor) {
-                v9 = v5->mEnd - 1 - v5->mCursor;
+            copyLength = byteCount;
+            if (copyLength >= receiveBuffer->mEnd - 1 - receiveBuffer->mCursor) {
+                copyLength = receiveBuffer->mEnd - 1 - receiveBuffer->mCursor;
             }
-            MI_CpuCopy8(v10, v5->mCursor, v9);
-            v5->mCursor += v9;
-            *v5->mCursor = 0;
-            if (v6 == 1) {
-                OS_LockMutex(&v1->mReceiveMutex);
-                v1->mReceivedBodyLength += v9;
-                OS_UnlockMutex(&v1->mReceiveMutex);
+            MI_CpuCopy8(v10, receiveBuffer->mCursor, copyLength);
+            receiveBuffer->mCursor += copyLength;
+            *receiveBuffer->mCursor = 0;
+            if (headerReceived == 1) {
+                OS_LockMutex(&http->mReceiveMutex);
+                http->mReceivedBodyLength += copyLength;
+                OS_UnlockMutex(&http->mReceiveMutex);
             } else {
-                v6 = ParseHttpContentLength(v1);
+                headerReceived = ParseHttpContentLength(http);
             }
-            if ((u32) v8 > v9) {
-                CPS_SocConsume(v8);
+            if ((u32) byteCount > copyLength) {
+                CPS_SocConsume(byteCount);
                 break;
             }
-            CPS_SocConsume(v9);
+            CPS_SocConsume(copyLength);
         }
-        if (v1->mContentLength >= 0 && v1->mReceivedBodyLength >= v1->mContentLength) {
+        if (http->mContentLength >= 0 && http->mReceivedBodyLength >= http->mContentLength) {
             break;
         }
-        if ((OS_GetTick() - v11) * 64 / 0x82ea > v2) {
-            v1->mResult = 6;
+        if ((OS_GetTick() - startTick) * 64 / 0x82ea > timeoutMillis) {
+            http->mResult = 6;
             goto end;
         }
-        if (!SleepUnlessHttpAborted(v1)) {
-            v1->mResult = 7;
+        if (!SleepUnlessHttpAborted(http)) {
+            http->mResult = 7;
             goto end;
         }
     }
@@ -283,7 +283,7 @@ void DWCi_Http_Thread(void *a0) {
     CPS_TcpClose();
     CPS_SocRelease();
     CPS_SocUnRegister();
-    v1->mResult = 8;
+    http->mResult = 8;
     return;
 end:
     CPS_TcpShutdown();
@@ -389,7 +389,7 @@ s32 DWC_Http_Add_PostBase64Item(struct Http *http, char *name, const void *data,
     return 0;
 }
 
-s32 GrowHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2);
+s32 GrowHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 addedSize);
 
 s32 DWC_Http_Add_Body(struct Http *http, char *body) {
     s32 bodyLength;
@@ -414,11 +414,11 @@ s32 DWC_Http_Add_Body(struct Http *http, char *body) {
     return 0;
 }
 
-u32 DWCi_Http_CPSCallback(u32 a0, struct HttpsState *a1, s32 a2) {
-    if ((a0 & 0x8000) != 0) {
-        a0 &= ~0x8000;
+u32 DWCi_Http_CPSCallback(u32 flags, struct HttpsState *httpsState, s32 itemIndex) {
+    if ((flags & 0x8000) != 0) {
+        flags &= ~0x8000;
     }
-    return a0;
+    return flags;
 }
 
 void DWCi_Netcheck_Thread(void *a0);
@@ -430,52 +430,52 @@ s32 strcmp(const char *a0, const char *a1);
 int strncmp(const char *left, const char *right, u32 count);
 char *strstr(const char *a0, const char *a1);
 
-u32 InitHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2) {
-    void *(*v1)(char *, s32) = a0->mUnk_1004.mAlloc;
+u32 InitHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 size) {
+    void *(*v1)(char *, s32) = http->mUnk_1004.mAlloc;
 
-    if (a2 == 0) {
+    if (size == 0) {
         return 0;
     }
-    a1->mStart = v1("ALLOC buf->buffer", a2);
-    if (a1->mStart == NULL) {
+    httpBuffer->mStart = v1("ALLOC buf->buffer", size);
+    if (httpBuffer->mStart == NULL) {
         return 0;
     }
-    a1->mCursor = a1->mStart;
-    a1->mSize = a2;
-    a1->mEnd = &a1->mStart[a1->mSize];
+    httpBuffer->mCursor = httpBuffer->mStart;
+    httpBuffer->mSize = size;
+    httpBuffer->mEnd = &httpBuffer->mStart[httpBuffer->mSize];
     return 1;
 }
 
-void FreeHttpBuffer(struct Http *a0, struct HttpBuffer *a1) {
-    void (*v1)(char *, void *, s32) = a0->mUnk_1004.mFree;
+void FreeHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer) {
+    void (*v1)(char *, void *, s32) = http->mUnk_1004.mFree;
 
-    if (a1->mStart != NULL) {
-        v1("FREE buf->buffer", a1->mStart, 0);
+    if (httpBuffer->mStart != NULL) {
+        v1("FREE buf->buffer", httpBuffer->mStart, 0);
     }
-    MI_CpuFill8(a1, 0, sizeof(*a1));
+    MI_CpuFill8(httpBuffer, 0, sizeof(*httpBuffer));
 }
 
-s32 GrowHttpBuffer(struct Http *a0, struct HttpBuffer *a1, s32 a2) {
-    void (*v1)(char *, void *, s32) = a0->mUnk_1004.mFree;
-    void *(*v2)(char *, s32) = a0->mUnk_1004.mAlloc;
+s32 GrowHttpBuffer(struct Http *http, struct HttpBuffer *httpBuffer, s32 addedSize) {
+    void (*v1)(char *, void *, s32) = http->mUnk_1004.mFree;
+    void *(*v2)(char *, s32) = http->mUnk_1004.mAlloc;
     char *v3;
 
-    if (a2 <= 0) {
+    if (addedSize <= 0) {
         return 0;
     }
-    v3 = v2("ALLOC newptr", a1->mSize + a2);
+    v3 = v2("ALLOC newptr", httpBuffer->mSize + addedSize);
     if (v3 == NULL) {
         return 0;
     }
-    MI_CpuCopy8(a1->mStart, v3, a1->mSize);
-    v1("FREE buf->buffer", a1->mStart, 0);
+    MI_CpuCopy8(httpBuffer->mStart, v3, httpBuffer->mSize);
+    v1("FREE buf->buffer", httpBuffer->mStart, 0);
     if (v3 == NULL) {
         return 0;
     }
-    a1->mCursor += v3 - a1->mStart;
-    a1->mSize += a2;
-    a1->mStart = v3;
-    a1->mEnd = v3 + a1->mSize;
+    httpBuffer->mCursor += v3 - httpBuffer->mStart;
+    httpBuffer->mSize += addedSize;
+    httpBuffer->mStart = v3;
+    httpBuffer->mEnd = v3 + httpBuffer->mSize;
     return 1;
 }
 
@@ -522,203 +522,203 @@ s32 DWCi_Http_SetHostinfo(struct Http *a0, const char *a1) {
     return 1;
 }
 
-s32 DWCi_Http_AddResult(struct Http *a0, struct DWCHttpParseResult *a1, const char *a2, const char *a3) {
-    void *(*v1)(char *, s32) = a0->mUnk_1004.mAlloc;
-    void (*v2)(char *, void *, s32) = a0->mUnk_1004.mFree;
+s32 DWCi_Http_AddResult(struct Http *http, struct DWCHttpParseResult *list, const char *first, const char *second) {
+    void *(*v1)(char *, s32) = http->mUnk_1004.mAlloc;
+    void (*v2)(char *, void *, s32) = http->mUnk_1004.mFree;
 
-    if (a1->mCount > a1->mCapacity) {
+    if (list->mCount > list->mCapacity) {
         return 0;
     }
-    a1->mEntries[a1->mCount].mLabel = v1("ALLOC result->entry[i].label", strlen(a2) + 1);
-    if (a1->mEntries[a1->mCount].mLabel != NULL) {
-        a1->mEntries[a1->mCount].mValue = v1("ALLOC result->entry[i].value", strlen(a3) + 1);
-        if (a1->mEntries[a1->mCount].mValue != NULL) {
-            strcpy(a1->mEntries[a1->mCount].mLabel, a2);
-            strcpy(a1->mEntries[a1->mCount].mValue, a3);
-            a1->mCount++;
+    list->mEntries[list->mCount].mLabel = v1("ALLOC result->entry[i].label", strlen(first) + 1);
+    if (list->mEntries[list->mCount].mLabel != NULL) {
+        list->mEntries[list->mCount].mValue = v1("ALLOC result->entry[i].value", strlen(second) + 1);
+        if (list->mEntries[list->mCount].mValue != NULL) {
+            strcpy(list->mEntries[list->mCount].mLabel, first);
+            strcpy(list->mEntries[list->mCount].mValue, second);
+            list->mCount++;
             return 1;
         }
     }
-    if (a1->mEntries[a1->mCount].mLabel != NULL) {
-        v2("FREE result->entry[i].label", a1->mEntries[a1->mCount].mLabel, 0);
-        a1->mEntries[a1->mCount].mLabel = NULL;
+    if (list->mEntries[list->mCount].mLabel != NULL) {
+        v2("FREE result->entry[i].label", list->mEntries[list->mCount].mLabel, 0);
+        list->mEntries[list->mCount].mLabel = NULL;
     }
-    if (a1->mEntries[a1->mCount].mValue != NULL) {
-        v2("FREE result->entry[i].value", a1->mEntries[a1->mCount].mValue, 0);
-        a1->mEntries[a1->mCount].mValue = NULL;
+    if (list->mEntries[list->mCount].mValue != NULL) {
+        v2("FREE result->entry[i].value", list->mEntries[list->mCount].mValue, 0);
+        list->mEntries[list->mCount].mValue = NULL;
     }
     return 0;
 }
 
-s32 DWC_Http_ParseResult(struct Http *a0, s32 a1) {
-    char *v1;
-    char *v2;
-    char *v3;
+s32 DWC_Http_ParseResult(struct Http *http, s32 noParseBody) {
+    char *reply;
+    char *headerEnd;
+    char *statusSpace;
     s8 c2;
-    char *v5;
+    char *colon;
     s8 c3;
-    char *v7;
-    char *v8;
-    char *v4;
-    char *v6;
+    char *lineEnd;
+    char *bodyEnd;
+    char *line;
+    char *value;
     s8 c1;
-    char *v10;
-    char *v11;
-    char *v12;
+    char *equals;
+    char *itemValue;
+    char *item;
     s8 c4;
-    struct DWCHttpParseResult v9;
+    struct DWCHttpParseResult results;
 
-    v9.mEntries = a0->mLabelValues;
-    v9.mCapacity = 32;
-    v9.mCount = 0;
-    MI_CpuFill8(a0->mLabelValues, 0, sizeof(a0->mLabelValues));
-    v1 = a0->mReceiveBuffer.mStart;
-    v2 = strstr(v1, "\r\n\r\n");
-    if (v2 == NULL) {
+    results.mEntries = http->mLabelValues;
+    results.mCapacity = 32;
+    results.mCount = 0;
+    MI_CpuFill8(http->mLabelValues, 0, sizeof(http->mLabelValues));
+    reply = http->mReceiveBuffer.mStart;
+    headerEnd = strstr(reply, "\r\n\r\n");
+    if (headerEnd == NULL) {
         return 0;
     }
-    v8 = v2 + 4 + strlen(v2 + 4);
-    v3 = strstr(v1, " ");
-    if (v3 == NULL) {
+    bodyEnd = headerEnd + 4 + strlen(headerEnd + 4);
+    statusSpace = strstr(reply, " ");
+    if (statusSpace == NULL) {
         return 0;
     }
-    c1 = v3[4];
-    v3[4] = 0;
-    if (DWCi_Http_AddResult(a0, &v9, "httpresult", v3 + 1) != 1) {
-        v3[4] = c1;
+    c1 = statusSpace[4];
+    statusSpace[4] = 0;
+    if (DWCi_Http_AddResult(http, &results, "httpresult", statusSpace + 1) != 1) {
+        statusSpace[4] = c1;
         return 0;
     }
-    v3[4] = c1;
-    if (a1 == 1 || strncmp(v3 + 1, "200", 3) != 0) {
+    statusSpace[4] = c1;
+    if (noParseBody == 1 || strncmp(statusSpace + 1, "200", 3) != 0) {
         return 1;
     }
-    v4 = strstr(v3 + 5, "\r\n");
-    if (v4 == NULL) {
+    line = strstr(statusSpace + 5, "\r\n");
+    if (line == NULL) {
         return 0;
     }
-    v4 += 2;
-    while (v4[0] != '\r' && v4[1] != '\n') {
-        v5 = strstr(v4, ": ");
-        if (v5 == NULL) {
+    line += 2;
+    while (line[0] != '\r' && line[1] != '\n') {
+        colon = strstr(line, ": ");
+        if (colon == NULL) {
             break;
         }
-        c2 = *v5;
-        *v5 = 0;
-        v6 = v5 + 2;
-        v7 = strstr(v6, "\r\n");
-        if (v7 == NULL) {
-            *v5 = c2;
+        c2 = *colon;
+        *colon = 0;
+        value = colon + 2;
+        lineEnd = strstr(value, "\r\n");
+        if (lineEnd == NULL) {
+            *colon = c2;
             break;
         }
-        c3 = *v7;
-        *v7 = 0;
-        if (DWCi_Http_AddResult(a0, &v9, v4, v6) != 1) {
-            *v5 = c2;
-            *v7 = c3;
+        c3 = *lineEnd;
+        *lineEnd = 0;
+        if (DWCi_Http_AddResult(http, &results, line, value) != 1) {
+            *colon = c2;
+            *lineEnd = c3;
             return 0;
         }
-        v4 = v6 + strlen(v6);
-        *v5 = c2;
-        *v7 = c3;
-        v4 += 2;
+        line = value + strlen(value);
+        *colon = c2;
+        *lineEnd = c3;
+        line += 2;
     }
-    for (v12 = v2 + 4; v12 < v8;) {
-        v10 = strstr(v12, "=");
-        if (v10 == NULL) {
+    for (item = headerEnd + 4; item < bodyEnd;) {
+        equals = strstr(item, "=");
+        if (equals == NULL) {
             break;
         }
-        c4 = *v10;
-        *v10 = 0;
-        v11 = v10 + 1;
-        v7 = strstr(v11, "&");
-        if (v7 == NULL) {
-            v7 = strstr(v11, "\r\n");
+        c4 = *equals;
+        *equals = 0;
+        itemValue = equals + 1;
+        lineEnd = strstr(itemValue, "&");
+        if (lineEnd == NULL) {
+            lineEnd = strstr(itemValue, "\r\n");
         }
-        if (v7 != NULL) {
-            c3 = *v7;
-            *v7 = 0;
+        if (lineEnd != NULL) {
+            c3 = *lineEnd;
+            *lineEnd = 0;
         }
-        if (DWCi_Http_AddResult(a0, &v9, v12, v11) != 1) {
-            *v10 = c4;
-            if (v7 != NULL) {
-                *v7 = c3;
+        if (DWCi_Http_AddResult(http, &results, item, itemValue) != 1) {
+            *equals = c4;
+            if (lineEnd != NULL) {
+                *lineEnd = c3;
             }
             return 0;
         }
-        v12 = v11 + strlen(v11);
-        *v10 = c4;
-        v12 += 1;
-        if (v7 != NULL) {
-            *v7 = c3;
+        item = itemValue + strlen(itemValue);
+        *equals = c4;
+        item += 1;
+        if (lineEnd != NULL) {
+            *lineEnd = c3;
         }
     }
     return 1;
 }
 
-char *DWC_Http_GetResult(struct Http *a0, const char *a1) {
+char *DWC_Http_GetResult(struct Http *http, const char *label) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
-        if (a0->mLabelValues[i].mLabel == NULL) {
+        if (http->mLabelValues[i].mLabel == NULL) {
             break;
         }
-        if (strcmp(a1, a0->mLabelValues[i].mLabel) == 0) {
-            return a0->mLabelValues[i].mValue;
+        if (strcmp(label, http->mLabelValues[i].mLabel) == 0) {
+            return http->mLabelValues[i].mValue;
         }
     }
     return NULL;
 }
 
-s32 DWC_Http_GetBase64DecodedResult(struct Http *a0, const char *a1, char *a2, u32 a3) {
-    char *v1;
-    s32 v2;
+s32 DWC_Http_GetBase64DecodedResult(struct Http *http, const char *label, char *buffer, u32 bufferSize) {
+    char *encodedText;
+    s32 decodedLength;
 
-    v1 = DWC_Http_GetResult(a0, a1);
-    if (v1 == NULL) {
+    encodedText = DWC_Http_GetResult(http, label);
+    if (encodedText == NULL) {
         return 0;
     }
-    v2 = DWC_Auth_Base64Decode(v1, strlen(v1), a2, a3);
-    if (v2 == -1 || v2 >= a3) {
-        return v2;
+    decodedLength = DWC_Auth_Base64Decode(encodedText, strlen(encodedText), buffer, bufferSize);
+    if (decodedLength == -1 || decodedLength >= bufferSize) {
+        return decodedLength;
     }
-    a2[v2] = 0;
-    return v2;
+    buffer[decodedLength] = 0;
+    return decodedLength;
 }
 
-s32 DWC_Http_GetRawResult(struct Http *a0, const char *a1, char *a2, s32 a3) {
-    char *v1;
+s32 DWC_Http_GetRawResult(struct Http *http, const char *label, char *buffer, s32 bufferSize) {
+    char *rawText;
 
-    v1 = DWC_Http_GetResult(a0, a1);
-    if (v1 == NULL) {
+    rawText = DWC_Http_GetResult(http, label);
+    if (rawText == NULL) {
         return 0;
     }
-    if ((s32) strlen(v1) >= a3) {
+    if ((s32) strlen(rawText) >= bufferSize) {
         return 0;
     }
-    strcpy(a2, v1);
+    strcpy(buffer, rawText);
     return 1;
 }
 
-void FreeHttpLabelValues(struct Http *a0, struct DWCHttpLabelValue *a1, s32 a2) {
-    void (*v1)(char *, void *, s32) = a0->mUnk_1004.mFree;
+void FreeHttpLabelValues(struct Http *http, struct DWCHttpLabelValue *entries, s32 count) {
+    void (*v1)(char *, void *, s32) = http->mUnk_1004.mFree;
     s32 i;
     char *n0;
     char *n1;
 
     i = 0;
-    if (i < a2) {
+    if (i < count) {
         n0 = "FREE array_entry[i].label";
         n1 = "FREE array_entry[i].value";
         do {
-            if (a1[i].mLabel != NULL) {
-                v1(n0, a1[i].mLabel, 0);
-                a1[i].mLabel = NULL;
+            if (entries[i].mLabel != NULL) {
+                v1(n0, entries[i].mLabel, 0);
+                entries[i].mLabel = NULL;
             }
-            if (a1[i].mValue != NULL) {
-                v1(n1, a1[i].mValue, 0);
-                a1[i].mValue = NULL;
+            if (entries[i].mValue != NULL) {
+                v1(n1, entries[i].mValue, 0);
+                entries[i].mValue = NULL;
             }
             i++;
-        } while (i < a2);
+        } while (i < count);
     }
 }

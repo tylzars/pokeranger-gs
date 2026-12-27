@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 QueueFixedParentCommand(s32 a0, void *a1);
+s32 QueueFixedParentCommand(s32 command, void *data);
 
 #ifdef __cplusplus
 }

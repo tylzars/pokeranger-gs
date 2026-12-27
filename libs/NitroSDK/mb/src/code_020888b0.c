@@ -25,29 +25,29 @@ const SegmentRange data_020a1954[3] = {{0x4000, 0x1000}, {0x7000, 0x1000}, {0, 0
 
 const SegmentRange *data_020a9b5c = data_020a1954;
 
-u8 data_020a9b60[4] = "rom";
+u8 gSegmentRomArchiveName[4] = "rom";
 
-BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2) {
+BOOL MB_ReadSegment(FSFile *file, SegmentBuffer *buffer, u32 bufferSize) {
     BOOL r = FALSE;
 
-    if (a2 >= 0x164) {
+    if (bufferSize >= 0x164) {
         FSFile f;
         BOOL o = FALSE;
         u32 b;
         u32 c;
-        u32 n = a2;
-        u8 *p = (u8 *) a1;
+        u32 n = bufferSize;
+        u8 *p = (u8 *) buffer;
         MBiCacheList *t = NULL;
         u32 *m = NULL;
 
         p += 0x160;
         n -= 0x160;
-        if (a0 != NULL) {
-            b = a0->mPosition - a0->mProp.w.mUnk_04;
-            if (FS_ReadFile(a0, a1, 0x160) < 0x160) {
+        if (file != NULL) {
+            b = file->mPosition - file->mProp.w.mUnk_04;
+            if (FS_ReadFile(file, buffer, 0x160) < 0x160) {
                 n = 0;
             }
-            c = a1->mUnk_080;
+            c = buffer->mUnk_080;
             if (c == 0) {
                 c = 0x1000000;
             }
@@ -60,17 +60,17 @@ BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2) {
             }
             o = TRUE;
             FS_InitFile(&f);
-            FS_OpenFileDirect(&f, FS_FindArchive(data_020a9b60, 3), 0, c + 0x88, -1);
-            a0 = &f;
+            FS_OpenFileDirect(&f, FS_FindArchive(gSegmentRomArchiveName, 3), 0, c + 0x88, -1);
+            file = &f;
             b = f.mPosition - f.mProp.w.mUnk_04;
-            MI_CpuCopy8(w, a1, 0x160);
-            a1->mUnk_060 |= 0x406000;
+            MI_CpuCopy8(w, buffer, 0x160);
+            buffer->mUnk_060 |= 0x406000;
         }
         if (n < 0x88) {
             n = 0;
         } else {
-            FS_SeekFile(a0, b + c, 0);
-            FS_ReadFile(a0, p, 0x88);
+            FS_SeekFile(file, b + c, 0);
+            FS_ReadFile(file, p, 0x88);
             p += 0x88;
             n -= 0x88;
         }
@@ -79,12 +79,12 @@ BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2) {
             MBi_InitCache(t);
             p += sizeof(MBiCacheList);
             n -= sizeof(MBiCacheList);
-            MBi_AttachCacheBuffer(t, 0, 0x160, (u8 *) a1, MULTIBOOT_CACHE_FIXED);
+            MBi_AttachCacheBuffer(t, 0, 0x160, (u8 *) buffer, MULTIBOOT_CACHE_FIXED);
             {
                 s32 i;
                 const char *v;
 
-                v = (const char *) a0->mArc;
+                v = (const char *) file->mArc;
                 i = 0;
                 while (i < 3 && v[i] != 0) {
                     i++;
@@ -101,60 +101,60 @@ BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2) {
         } else {
             m = p;
             m[0] = 0;
-            m[1] = a1->mUnk_020 + (b + a0->mProp.w.mUnk_04);
-            m[2] = a1->mUnk_030 + (b + a0->mProp.w.mUnk_04);
+            m[1] = buffer->mUnk_020 + (b + file->mProp.w.mUnk_04);
+            m[2] = buffer->mUnk_030 + (b + file->mProp.w.mUnk_04);
             p += 16;
             n -= 16;
         }
-        if (n >= a1->mMainRamRange[1] + a1->mSubRamRange[1]) {
-            u32 s = a0->mProp.w.mUnk_04;
+        if (n >= buffer->mMainRamRange[1] + buffer->mSubRamRange[1]) {
+            u32 s = file->mProp.w.mUnk_04;
 
-            FS_SeekFile(a0, m[1] - s, 0);
-            FS_ReadFile(a0, p, a1->mMainRamRange[1]);
-            MBi_AttachCacheBuffer(t, m[1], a1->mMainRamRange[1], p, MULTIBOOT_CACHE_FIXED);
-            p += a1->mMainRamRange[1];
-            FS_SeekFile(a0, m[2] - s, 0);
-            FS_ReadFile(a0, p, a1->mSubRamRange[1]);
-            MBi_AttachCacheBuffer(t, m[2], a1->mSubRamRange[1], p, MULTIBOOT_CACHE_FIXED);
+            FS_SeekFile(file, m[1] - s, 0);
+            FS_ReadFile(file, p, buffer->mMainRamRange[1]);
+            MBi_AttachCacheBuffer(t, m[1], buffer->mMainRamRange[1], p, MULTIBOOT_CACHE_FIXED);
+            p += buffer->mMainRamRange[1];
+            FS_SeekFile(file, m[2] - s, 0);
+            FS_ReadFile(file, p, buffer->mSubRamRange[1]);
+            MBi_AttachCacheBuffer(t, m[2], buffer->mSubRamRange[1], p, MULTIBOOT_CACHE_FIXED);
             r = TRUE;
         } else if (n >= 0x4400 * 3) {
             u32 v;
             u32 s;
 
-            s = a0->mProp.w.mUnk_04;
+            s = file->mProp.w.mUnk_04;
             v = m[1];
-            FS_SeekFile(a0, v - s, 0);
-            FS_ReadFile(a0, p, 0x4400);
+            FS_SeekFile(file, v - s, 0);
+            FS_ReadFile(file, p, 0x4400);
             MBi_AttachCacheBuffer(t, v, 0x4400, p, MULTIBOOT_CACHE_FIXED);
             v += 0x4400;
             p += 0x4400;
-            FS_SeekFile(a0, v - s, 0);
-            FS_ReadFile(a0, p, 0x4400);
+            FS_SeekFile(file, v - s, 0);
+            FS_ReadFile(file, p, 0x4400);
             MBi_AttachCacheBuffer(t, v, 0x4400, p, MULTIBOOT_CACHE_LOADED);
             v += 0x4400;
             p += 0x4400;
-            FS_SeekFile(a0, v - s, 0);
-            FS_ReadFile(a0, p, 0x4400);
+            FS_SeekFile(file, v - s, 0);
+            FS_ReadFile(file, p, 0x4400);
             MBi_AttachCacheBuffer(t, v, 0x4400, p, MULTIBOOT_CACHE_LOADED);
             r = TRUE;
         }
-        FS_SeekFile(a0, b, 0);
+        FS_SeekFile(file, b, 0);
         if (o) {
             FS_CloseFile(&f);
             if (r) {
                 u32 h[4];
                 const SegmentRange *q = data_020a9b5c;
 
-                h[0] = a1->mUnk_020;
-                h[1] = a1->mMainRamRange[0] - a1->mUnk_020;
-                h[2] = (u32) t->mList[1].mPtr - a1->mUnk_020;
-                h[3] = a2;
+                h[0] = buffer->mUnk_020;
+                h[1] = buffer->mMainRamRange[0] - buffer->mUnk_020;
+                h[2] = (u32) t->mList[1].mPtr - buffer->mUnk_020;
+                h[3] = bufferSize;
                 MBi_ReadSegmentHeader(h, 0x4000, 0x8000, 1);
                 for (; q->mSize != 0; q++) {
                     MBi_ReadSegmentHeader(h, q->mOffset, q->mOffset + q->mSize, 0);
                 }
                 {
-                    u32 v = a1->mMainRamRange[0];
+                    u32 v = buffer->mMainRamRange[0];
                     u32 w = (u32) AutoloadCallback;
                     u8 *z = t->mList[1].mPtr;
 
@@ -164,7 +164,7 @@ BOOL MB_ReadSegment(FSFile *a0, SegmentBuffer *a1, u32 a2) {
             }
         }
         if (r) {
-            DC_FlushRange(a1, a2);
+            DC_FlushRange(buffer, bufferSize);
         }
     }
     return r;
@@ -199,63 +199,63 @@ void MBi_ReadSegmentHeader(u32 *segmentHeader, u32 offsetStart, u32 offsetEnd, i
 
 u8 gNextSeqNoFixed;
 
-s32 MB_RegisterFile(MBGameRegistry *a0, SegmentBuffer *a1) {
-    u8 v1 = 0xff;
-    u32 v2;
+s32 MB_RegisterFile(MBGameRegistry *registry, SegmentBuffer *source) {
+    u8 fileNo = 0xff;
+    u32 savedInterrupts;
     u8 i;
-    u8 v4;
-    u8 v6;
-    struct RegisteredFile *v3;
+    u8 seqNo;
+    u8 nextSeqNo;
+    struct RegisteredFile *entry;
 
-    v2 = OS_DisableInterrupts();
+    savedInterrupts = OS_DisableInterrupts();
     if (MBi_IsStarted() == 0) {
-        OS_RestoreInterrupts(v2);
+        OS_RestoreInterrupts(savedInterrupts);
         return 0;
     }
     if (mbc->mEntryCount + 1 > 16) {
-        OS_RestoreInterrupts(v2);
+        OS_RestoreInterrupts(savedInterrupts);
         return 0;
     }
     for (i = 0; i < 16; i++) {
-        if (mbc->mFiles[i].mGameReg == a0) {
-            OS_RestoreInterrupts(v2);
+        if (mbc->mFiles[i].mGameReg == registry) {
+            OS_RestoreInterrupts(savedInterrupts);
             return 0;
         }
         if (mbc->mFiles[i].mEntryUsed == 0) {
-            v1 = i;
+            fileNo = i;
             break;
         }
     }
     if (i == 16) {
-        OS_RestoreInterrupts(v2);
+        OS_RestoreInterrupts(savedInterrupts);
         return 0;
     }
-    mbc->mFiles[v1].mGameReg = a0;
-    v3 = &mbc->mFiles[v1];
-    MBi_MakeDownloadFileInfo(&v3->mDownloadInfo, a1);
-    MI_CpuCopy8(a0->mUserParam, v3->mDownloadInfo.mReserved, 0x20);
-    if (MBi_MakeBlockInfoTable(&mbc->mFiles[v1].mBlockInfoTable, &v3->mDownloadInfo) == 0) {
-        OS_RestoreInterrupts(v2);
+    mbc->mFiles[fileNo].mGameReg = registry;
+    entry = &mbc->mFiles[fileNo];
+    MBi_MakeDownloadFileInfo(&entry->mDownloadInfo, source);
+    MI_CpuCopy8(registry->mUserParam, entry->mDownloadInfo.mReserved, 0x20);
+    if (MBi_MakeBlockInfoTable(&mbc->mFiles[fileNo].mBlockInfoTable, &entry->mDownloadInfo) == 0) {
+        OS_RestoreInterrupts(savedInterrupts);
         return 0;
     }
-    MBi_MakeGameInfo(&mbc->mFiles[v1].mGameInfo, a0, &mbc->mUser);
-    mbc->mFiles[v1].mGameInfo.mFileNo = v1;
-    MB_AddGameInfo(&mbc->mFiles[v1].mGameInfo);
-    v4 = gNextSeqNoFixed;
-    v6 = v4 + 1;
-    mbc->mFiles[v1].mGameInfo.mSeqNoFixed = v4;
-    mbc->mFiles[v1].mGameinfoChildBmp = 1;
-    mbc->mFiles[v1].mSrcAdr = a1;
-    mbc->mFiles[v1].mCacheList = &a1->mCacheList;
-    mbc->mFiles[v1].mCardMapping = a1->mCardMapping;
-    gNextSeqNoFixed = v6;
-    if (mbc->mFiles[v1].mCacheList->mList[3].mState != 0 && MBi_IsTaskAvailable() == 0) {
+    MBi_MakeGameInfo(&mbc->mFiles[fileNo].mGameInfo, registry, &mbc->mUser);
+    mbc->mFiles[fileNo].mGameInfo.mFileNo = fileNo;
+    MB_AddGameInfo(&mbc->mFiles[fileNo].mGameInfo);
+    seqNo = gNextSeqNoFixed;
+    nextSeqNo = seqNo + 1;
+    mbc->mFiles[fileNo].mGameInfo.mSeqNoFixed = seqNo;
+    mbc->mFiles[fileNo].mGameinfoChildBmp = 1;
+    mbc->mFiles[fileNo].mSrcAdr = source;
+    mbc->mFiles[fileNo].mCacheList = &source->mCacheList;
+    mbc->mFiles[fileNo].mCardMapping = source->mCardMapping;
+    gNextSeqNoFixed = nextSeqNo;
+    if (mbc->mFiles[fileNo].mCacheList->mList[3].mState != 0 && MBi_IsTaskAvailable() == 0) {
         MBi_InitTaskInfo(&mbc->mCurTask);
         MBi_InitTaskThread(&mbc->mTaskWork, 0x800);
     }
-    mbc->mFiles[v1].mEntryUsed = 1;
+    mbc->mFiles[fileNo].mEntryUsed = 1;
     mbc->mEntryCount++;
-    OS_RestoreInterrupts(v2);
+    OS_RestoreInterrupts(savedInterrupts);
     return 1;
 }
 

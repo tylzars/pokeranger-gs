@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void DGT_Hash2CalcHmac(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void DGT_Hash2CalcHmac(s32 digest, s32 binPtr, s32 binLen, s32 keyPtr, s32 keyLen);
 
 #ifdef __cplusplus
 }

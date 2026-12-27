@@ -139,54 +139,54 @@ s32 SOCLi_ReadBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remotePort
     return SOCLi_ExecReadCommand(socket, buffer, length, remotePort, peerAddr);
 }
 
-s32 SOCLi_CopyCPSBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4) {
-    u32 v1 = OS_DisableInterrupts();
-    u16 v2;
-    u16 v3;
-    s32 v4;
-    s32 v5;
-    u8 *v6;
-    s32 v7;
-    SOCLiSocketRecvCommandPipe *v8;
+s32 SOCLi_CopyCPSBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remotePort, u32 *peerAddr) {
+    u32 interruptState = OS_DisableInterrupts();
+    u16 localPort;
+    u16 peerPort;
+    s32 available;
+    s32 remoteAddress;
+    u8 *source;
+    s32 result;
+    SOCLiSocketRecvCommandPipe *inPipe;
 
-    v6 = SOCLi_ReadCPSBuffer(a0, &v4, &v2, &v3, &v5);
-    if (v6 != 0) {
-        s32 v9 = v4;
-        if (v9 == 0) {
-            v9 = -6;
+    source = SOCLi_ReadCPSBuffer(socket, &available, &localPort, &peerPort, &remoteAddress);
+    if (source != 0) {
+        s32 readSize = available;
+        if (readSize == 0) {
+            readSize = -6;
         } else {
-            if (a2 > v9) {
-                a2 = v9;
+            if (length > readSize) {
+                length = readSize;
             }
-            if (SOCLi_CopyCPSBuffer_inline(a0) != 0) {
-                v9 = a2;
+            if (SOCLi_CopyCPSBuffer_inline(socket) != 0) {
+                readSize = length;
             }
-            MI_CpuCopy8(v6, a1, a2);
-            v8 = a0->mReceiveBlock;
-            if (v8->mNoConsume == 0) {
-                v8->mConsumed += v9;
+            MI_CpuCopy8(source, buffer, length);
+            inPipe = socket->mReceiveBlock;
+            if (inPipe->mNoConsume == 0) {
+                inPipe->mConsumed += readSize;
             }
         }
-        v7 = v9;
+        result = readSize;
     } else {
-        if (v4 == 0) {
-            v7 = 0;
+        if (available == 0) {
+            result = 0;
         } else {
-            v7 = -0x1c;
+            result = -0x1c;
         }
-        a0->mStatusFlags &= ~6;
+        socket->mStatusFlags &= ~6;
     }
-    if (v7 >= 0) {
-        if (a3 != 0 && a4 != 0) {
-            *a3 = v3;
-            *a4 = v5;
+    if (result >= 0) {
+        if (remotePort != 0 && peerAddr != 0) {
+            *remotePort = peerPort;
+            *peerAddr = remoteAddress;
         }
-        if (a0->mLocalPort == 0) {
-            a0->mLocalPort = v2;
+        if (socket->mLocalPort == 0) {
+            socket->mLocalPort = localPort;
         }
     }
-    OS_RestoreInterrupts(v1);
-    return v7;
+    OS_RestoreInterrupts(interruptState);
+    return result;
 }
 
 void *SOCLi_ReadCPSBuffer(SOCLSocket *socket, s32 *lengthOut, u16 *localPortOut, u16 *remotePortOut, s32 *remoteIpOut) {

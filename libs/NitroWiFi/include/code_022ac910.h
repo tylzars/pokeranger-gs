@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void WcmCpsifKACallback(s32 a0);
+void WcmCpsifKACallback(s32 event);
 
 #ifdef __cplusplus
 }

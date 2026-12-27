@@ -16,15 +16,15 @@
 void WaitByLoop(u32 count);
 u32 PM_ForceToPowerOff(void);
 
-s32 WM_Init(void *a0, u16 a1) {
-    s32 v1;
+s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
+    s32 result;
 
-    v1 = InitWirelessCore(a0, a1, 0xf00);
-    if (v1 != 0) {
-        return v1;
+    result = InitWirelessCore(wmSysBuf, dmaNo, 0xf00);
+    if (result != 0) {
+        return result;
     }
-    wmInitialized.work->mUnk_016 = 0;
-    return v1;
+    wmInitialized.work->mScanOnlyFlag = 0;
+    return result;
 }
 
 WMState wmInitialized;
@@ -33,7 +33,7 @@ OSMessage gWirelessRequestSlots[10];
 WMInd gWirelessPortEvent;
 u16 gWirelessRequestBuffers[10][0x80] __attribute__((aligned(32)));
 
-s32 InitWirelessCore(WMArm9Buf *a0, u16 a1, u32 a2) {
+s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size) {
     u32 e;
     int j;
     int i;
@@ -43,15 +43,15 @@ s32 InitWirelessCore(WMArm9Buf *a0, u16 a1, u32 a2) {
         OS_RestoreInterrupts(e);
         return 3;
     }
-    if (a0 == 0) {
+    if (wmSysBuf == 0) {
         OS_RestoreInterrupts(e);
         return 6;
     }
-    if (a1 > 3) {
+    if (dmaNo > 3) {
         OS_RestoreInterrupts(e);
         return 6;
     }
-    if (((u32) a0 & 0x1f) != 0) {
+    if (((u32) wmSysBuf & 0x1f) != 0) {
         OS_RestoreInterrupts(e);
         return 6;
     }
@@ -60,17 +60,17 @@ s32 InitWirelessCore(WMArm9Buf *a0, u16 a1, u32 a2) {
         OS_RestoreInterrupts(e);
         return 4;
     }
-    DC_InvalidateRange(a0, a2);
-    MI_DmaFill32(a1, a0, 0, a2);
-    wmInitialized.work = a0;
-    a0->mUnk_000 = (u32) a0 + 0x200;
-    wmInitialized.work->st = (WMStatus *) (wmInitialized.work->mUnk_000 + 0x300);
-    wmInitialized.work->mUnk_00c = (u8 *) wmInitialized.work->st + 0x800;
-    wmInitialized.work->mUnk_010 = (u8 *) wmInitialized.work->mUnk_00c + 0x100;
+    DC_InvalidateRange(wmSysBuf, size);
+    MI_DmaFill32(dmaNo, wmSysBuf, 0, size);
+    wmInitialized.work = wmSysBuf;
+    wmSysBuf->mWM7 = (u32) wmSysBuf + 0x200;
+    wmInitialized.work->st = (WMStatus *) (wmInitialized.work->mWM7 + 0x300);
+    wmInitialized.work->mRequestArea = (u8 *) wmInitialized.work->st + 0x800;
+    wmInitialized.work->mMessageArea = (u8 *) wmInitialized.work->mRequestArea + 0x100;
     WmClearFifoRecvFlag();
-    wmInitialized.work->mUnk_014 = a1;
+    wmInitialized.work->mDmaNo = dmaNo;
     wmInitialized.work->bitmap = 0;
-    wmInitialized.work->mUnk_150 = 0;
+    wmInitialized.work->mMyAid = 0;
     for (i = 0; i < 16; i++) {
         wmInitialized.work->indCb[i] = 0;
         wmInitialized.work->indArg[i] = 0;
@@ -88,23 +88,23 @@ s32 InitWirelessCore(WMArm9Buf *a0, u16 a1, u32 a2) {
 }
 
 s32 WM_Finish(void) {
-    s32 v1;
-    s32 v2;
+    s32 savedInterrupts;
+    s32 result;
 
-    v1 = OS_DisableInterrupts();
+    savedInterrupts = OS_DisableInterrupts();
     if (WMi_CheckInitialized() != 0) {
-        OS_RestoreInterrupts(v1);
+        OS_RestoreInterrupts(savedInterrupts);
         return 3;
     }
-    v2 = WMi_CheckStateEx(1, 0);
-    if (v2 != 0) {
-        return v2;
+    result = WMi_CheckStateEx(1, 0);
+    if (result != 0) {
+        return result;
     }
     WmClearFifoRecvFlag();
     PXI_SetFifoRecvCallback(0xa, 0);
     wmInitialized.work = 0;
     wmInitialized.init = 0;
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(savedInterrupts);
     return 0;
 }
 
@@ -211,8 +211,8 @@ int WMi_CheckStateEx(int paramNum, ...) {
     return result;
 }
 
-void ReceiveWirelessFifo(int a0, u32 a1, int a2) {
-    struct WirelessMessage *v1 = (struct WirelessMessage *) a1;
+void ReceiveWirelessFifo(int tag, u32 address, int error) {
+    struct WirelessMessage *message = (struct WirelessMessage *) address;
     u32 l;
     WMArm9Buf *p = wmInitialized.work;
     u32 i;
@@ -226,86 +226,86 @@ void ReceiveWirelessFifo(int a0, u32 a1, int a2) {
     u32 h;
     WMInd *n;
 
-    if (a2 != 0) {
+    if (error != 0) {
         return;
     }
-    DC_InvalidateRange(p->mUnk_010, 0x100);
-    if (p->mUnk_016 == 0) {
+    DC_InvalidateRange(p->mMessageArea, 0x100);
+    if (p->mScanOnlyFlag == 0) {
         DC_InvalidateRange(p->st, 0x800);
     }
-    if (v1 != p->mUnk_010) {
-        DC_InvalidateRange(v1, 0x100);
+    if (message != p->mMessageArea) {
+        DC_InvalidateRange(message, 0x100);
     }
-    d = v1->mCommand;
+    d = message->mCommand;
     if (d >= 0x2c) {
         if (d == 0x80) {
-            if (v1->mResultCode == 0x13) {
+            if (message->mResultCode == 0x13) {
                 OS_Terminate();
             }
-            e = p->mUnk_0c8;
+            e = p->mIndicationCallback;
             if (e != 0) {
-                e(v1);
+                e(message);
             }
         } else if (d == 0x82) {
-            n = (WMInd *) v1;
-            if (p->indCb[v1->mPort] != 0) {
-                n->mUnk_1c = p->indArg[v1->mPort];
-                n->mUnk_22 = p->bitmap;
-                DC_InvalidateRange(v1->mRecvBuf, p->st->mUnk_072);
-                p->indCb[v1->mPort](v1);
+            n = (WMInd *) message;
+            if (p->indCb[message->mPort] != 0) {
+                n->mArg = p->indArg[message->mPort];
+                n->mConnectedBitmap = p->bitmap;
+                DC_InvalidateRange(message->mRecvBuf, p->st->mUnk_072);
+                p->indCb[message->mPort](message);
             }
         } else if (d == 0x81) {
-            n = (WMInd *) v1;
-            v1->mCommand = 0xf;
-            if (n->mUnk_1c != 0) {
-                ((WirelessMessageCallback) n->mUnk_1c)(v1);
+            n = (WMInd *) message;
+            message->mCommand = 0xf;
+            if (n->mArg != 0) {
+                ((WirelessMessageCallback) n->mArg)(message);
             }
         }
     } else {
         if (d == 14) {
-            if ((u16) (v1->mState + 0xfff5) <= 1) {
-                if (v1->mResultCode == 0) {
-                    DC_InvalidateRange(v1->mRecvBuf, p->st->mUnk_072);
+            if ((u16) (message->mState + 0xfff5) <= 1) {
+                if (message->mResultCode == 0) {
+                    DC_InvalidateRange(message->mRecvBuf, p->st->mUnk_072);
                 }
             }
         }
-        d = v1->mCommand;
-        if (d == 2 && v1->mResultCode == 0) {
+        d = message->mCommand;
+        if (d == 2 && message->mResultCode == 0) {
             e = p->cbTable[d];
             WM_Finish();
             if (e == 0) {
                 return;
             }
-            e(v1);
+            e(message);
             return;
         }
         e = p->cbTable[d];
         if (e != 0) {
-            e(v1);
+            e(message);
             if (wmInitialized.init == 0) {
                 return;
             }
         }
-        d = v1->mCommand;
+        d = message->mCommand;
         if (d == 8 || d == 12) {
             if (d == 8) {
-                g = v1->mMacAddress;
-                i = v1->mReplyState;
-                j = v1->mLength;
-                k = v1->mAid;
-                f = v1->mPeerBytes;
+                g = message->mMacAddress;
+                i = message->mReplyState;
+                j = message->mLength;
+                k = message->mAid;
+                f = message->mPeerBytes;
                 m = 0;
-                h = v1->mUnk_24_h[4];
-                l = v1->mUnk_24_h[5];
+                h = message->mUnk_24_h[4];
+                l = message->mUnk_24_h[5];
             } else if (d == 12) {
-                i = v1->mReplyState;
-                m = v1->mBusyRatio;
-                k = v1->mUnk_08_h[2];
+                i = message->mReplyState;
+                m = message->mBusyRatio;
+                k = message->mUnk_08_h[2];
                 j = 0;
                 f = 0;
-                g = v1->mUnk_10_b;
-                h = v1->mUnk_14_h[1];
-                l = v1->mUnk_14_h[2];
+                g = message->mUnk_10_b;
+                h = message->mUnk_14_h[1];
+                l = message->mUnk_14_h[2];
             }
             if (i == 7 || i == 9 || i == 0x1a) {
                 if (i == 7) {
@@ -313,44 +313,44 @@ void ReceiveWirelessFifo(int a0, u32 a1, int a2) {
                 } else {
                     p->bitmap &= ~(1 << j);
                 }
-                p->mUnk_150 = m;
+                p->mMyAid = m;
                 MI_CpuFill8(&gWirelessPortEvent, 0, sizeof(gWirelessPortEvent));
                 gWirelessPortEvent.id = 0x82;
-                gWirelessPortEvent.mUnk_02 = 0;
-                gWirelessPortEvent.mUnk_04 = i;
-                gWirelessPortEvent.mUnk_08 = 0;
-                gWirelessPortEvent.mUnk_0c = 0;
-                gWirelessPortEvent.mUnk_10 = 0;
-                gWirelessPortEvent.mUnk_12 = j;
-                gWirelessPortEvent.mUnk_20 = m;
-                gWirelessPortEvent.mUnk_22 = p->bitmap;
-                gWirelessPortEvent.mUnk_1a = 0xffff;
+                gWirelessPortEvent.mResultCode = 0;
+                gWirelessPortEvent.mState = i;
+                gWirelessPortEvent.mRecvBuf = 0;
+                gWirelessPortEvent.mData = 0;
+                gWirelessPortEvent.mLength = 0;
+                gWirelessPortEvent.mAid = j;
+                gWirelessPortEvent.mOwnIndex = m;
+                gWirelessPortEvent.mConnectedBitmap = p->bitmap;
+                gWirelessPortEvent.mSeqNo = 0xffff;
                 gWirelessPortEvent.mUnk_3c = k;
                 MI_CpuCopy8(g, gWirelessPortEvent.mac, 6);
                 if (f != 0) {
-                    MIi_CpuCopy16(f, gWirelessPortEvent.mUnk_24, 0x18);
+                    MIi_CpuCopy16(f, gWirelessPortEvent.mSsid, 0x18);
                 } else {
-                    MIi_CpuClear16(0, gWirelessPortEvent.mUnk_24, 0x18);
+                    MIi_CpuClear16(0, gWirelessPortEvent.mSsid, 0x18);
                 }
-                gWirelessPortEvent.mUnk_40 = m == 0 ? h : l;
-                gWirelessPortEvent.mUnk_42 = m == 0 ? l : h;
+                gWirelessPortEvent.mMaxSendDataSize = m == 0 ? h : l;
+                gWirelessPortEvent.mMaxRecvDataSize = m == 0 ? l : h;
                 for (d = 0; d < 16; d++) {
-                    gWirelessPortEvent.mUnk_06 = d;
+                    gWirelessPortEvent.mPort = d;
                     if (p->indCb[d] != 0) {
-                        gWirelessPortEvent.mUnk_1c = p->indArg[d];
+                        gWirelessPortEvent.mArg = p->indArg[d];
                         p->indCb[d](&gWirelessPortEvent);
                     }
                 }
             }
         }
     }
-    DC_InvalidateRange(p->mUnk_010, 0x100);
+    DC_InvalidateRange(p->mMessageArea, 0x100);
     WmClearFifoRecvFlag();
-    if (v1 == p->mUnk_010) {
+    if (message == p->mMessageArea) {
         return;
     }
-    v1->mCommand |= 0x8000;
-    DC_StoreRange(v1, 0x100);
+    message->mCommand |= 0x8000;
+    DC_StoreRange(message, 0x100);
 }
 
 void WmClearFifoRecvFlag(void) {

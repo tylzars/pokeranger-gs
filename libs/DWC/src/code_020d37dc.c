@@ -25,68 +25,68 @@ s32 EndLink(void);
 void ReleasePlayerTable(void);
 
 s32 GetRelayState(void) {
-    s32 v1;
+    s32 relayState;
 
-    v1 = data_ov027_020eaca8.mWork->mRelayState;
-    if (v1 == 2) {
+    relayState = gTransferState.mWork->mRelayState;
+    if (relayState == 2) {
         return 1;
     }
-    if (v1 == 3) {
-        v1 = 0;
+    if (relayState == 3) {
+        relayState = 0;
     }
-    return v1;
+    return relayState;
 }
 
 void ReleaseTransfer(void) {
-    s32 v1;
+    s32 shouldFree;
 
-    v1 = 0;
-    if (data_ov027_020eaca8.mWork != 0) {
+    shouldFree = 0;
+    if (gTransferState.mWork != 0) {
         if (GetSessionMode() >= 0x13) {
-            v1 = 1;
+            shouldFree = 1;
         } else if (EndLink() != 0) {
-            v1 = 1;
+            shouldFree = 1;
         }
     }
-    if (v1 == 0) {
+    if (shouldFree == 0) {
         return;
     }
     ReleaseSyncWork();
     ReleasePlayerTable();
-    data_ov027_020eaca8.mUpdated = 0;
-    if (data_ov027_020eaca8.mWork->mParentRecvRingData != 0) {
-        func_02001124(data_ov027_020eaca8.mWork->mParentRecvRingData);
-        data_ov027_020eaca8.mWork->mParentRecvRingData = 0;
+    gTransferState.mUpdated = 0;
+    if (gTransferState.mWork->mParentRecvRingData != 0) {
+        func_02001124(gTransferState.mWork->mParentRecvRingData);
+        gTransferState.mWork->mParentRecvRingData = 0;
     }
-    if (data_ov027_020eaca8.mWork->mCommandBuf != 0) {
-        func_02001124(data_ov027_020eaca8.mWork->mCommandBuf);
-        data_ov027_020eaca8.mWork->mCommandBuf = 0;
+    if (gTransferState.mWork->mCommandBuf != 0) {
+        func_02001124(gTransferState.mWork->mCommandBuf);
+        gTransferState.mWork->mCommandBuf = 0;
     }
-    if (data_ov027_020eaca8.mWork->mRecvRingData != 0) {
-        func_02001124(data_ov027_020eaca8.mWork->mRecvRingData);
-        data_ov027_020eaca8.mWork->mRecvRingData = 0;
+    if (gTransferState.mWork->mRecvRingData != 0) {
+        func_02001124(gTransferState.mWork->mRecvRingData);
+        gTransferState.mWork->mRecvRingData = 0;
     }
-    if (data_ov027_020eaca8.mWork->mRelayRingData != 0) {
-        func_02001124(data_ov027_020eaca8.mWork->mRelayRingData);
-        data_ov027_020eaca8.mWork->mRelayRingData = 0;
+    if (gTransferState.mWork->mRelayRingData != 0) {
+        func_02001124(gTransferState.mWork->mRelayRingData);
+        gTransferState.mWork->mRelayRingData = 0;
     }
-    ReleaseCommandQueue(&data_ov027_020eaca8.mWork->mParentSendQueue);
-    ReleaseCommandQueue(&data_ov027_020eaca8.mWork->mSendQueue);
-    if (data_ov027_020eaca8.mWork != 0) {
-        func_02001124(data_ov027_020eaca8.mWork);
+    ReleaseCommandQueue(&gTransferState.mWork->mParentSendQueue);
+    ReleaseCommandQueue(&gTransferState.mWork->mSendQueue);
+    if (gTransferState.mWork != 0) {
+        func_02001124(gTransferState.mWork);
     }
-    data_ov027_020eaca8.mWork = 0;
+    gTransferState.mWork = 0;
 }
 
 void SendTransferData(void) {
-    if (data_ov027_020eaca8.mWork == 0 || data_ov027_020eaca8.mUpdated == 0) {
+    if (gTransferState.mWork == 0 || gTransferState.mUpdated == 0) {
         return;
     }
     SendChildData();
     if (GetOwnAid() == 0 && IsAidConnected(0) != 0 || IsAlone() != 0) {
         SendParentData();
     }
-    data_ov027_020eaca8.mUpdated = 0;
+    gTransferState.mUpdated = 0;
 }
 
 void ReleaseTransferIfEndRequested(void) {
@@ -105,12 +105,12 @@ void ReleaseTransferIfEndRequested(void) {
 s32 UpdateCommunication(void) {
     UpdateShare();
     UpdateSession();
-    if (data_ov027_020eaca8.mWork != 0) {
-        if (data_ov027_020eaca8.mWork->mUnk_686 == 0) {
-            data_ov027_020eaca8.mUpdated = 0;
+    if (gTransferState.mWork != 0) {
+        if (gTransferState.mWork->mUnk_686 == 0) {
+            gTransferState.mUpdated = 0;
             func_ov027_020d370c();
             UpdateChildSend();
-            data_ov027_020eaca8.mWork->mUnk_624 &= 0x8000;
+            gTransferState.mWork->mUnk_624 &= 0x8000;
             if (GetRelayState() == 0) {
                 ReadParentRecvRing();
             }
@@ -120,9 +120,9 @@ s32 UpdateCommunication(void) {
             if (GetOwnAid() == 0 || GetRelayState() == 1 || IsAlone() != 0) {
                 ReadRecvRings();
             }
-            data_ov027_020eaca8.mUpdated = 1;
+            gTransferState.mUpdated = 1;
         }
-        UpdateLinkIfCreated(data_ov027_020eaca8.mWork->mConnectedBitmap);
+        UpdateLinkIfCreated(gTransferState.mWork->mConnectedBitmap);
         if (GetOwnAid() == 0) {
             func_ov027_020d3660();
         }
@@ -136,10 +136,10 @@ s32 UpdateCommunication(void) {
 }
 
 void UpdateChildSend(void) {
-    struct SessionCommWork *v1;
+    struct SessionCommWork *work;
     struct SessionCommWork *v2;
 
-    if (data_ov027_020eaca8.mWork->mFirstSend != 0) {
+    if (gTransferState.mWork->mFirstSend != 0) {
         if (GetSessionMode() >= 0x13) {
             return;
         }
@@ -147,12 +147,12 @@ void UpdateChildSend(void) {
             IsAlone() == 0) {
             return;
         }
-        data_ov027_020ea9e0.mSendState = 0;
+        gSendStates.mSendState = 0;
         SendChildData();
-        if (data_ov027_020ea9e0.mSendState == 0) {
+        if (gSendStates.mSendState == 0) {
             return;
         }
-        data_ov027_020eaca8.mWork->mFirstSend = 0;
+        gTransferState.mWork->mFirstSend = 0;
         return;
     }
     if (GetSessionMode() >= 0x13) {
@@ -161,17 +161,17 @@ void UpdateChildSend(void) {
     if ((WhGetSysState() != 4 || IsAidConnected(GetOwnAid()) == 0) && IsAlone() == 0) {
         return;
     }
-    if (data_ov027_020ea9e0.mSendState != 4) {
+    if (gSendStates.mSendState != 4) {
         return;
     }
-    v1 = data_ov027_020eaca8.mWork;
-    if (v1->mUnansweredSendCount > 3) {
+    work = gTransferState.mWork;
+    if (work->mUnansweredSendCount > 3) {
         return;
     }
-    BuildChildPacket(v1->mSendBuf[v1->mSendBufIndex]);
-    v2 = data_ov027_020eaca8.mWork;
+    BuildChildPacket(work->mSendBuf[work->mSendBufIndex]);
+    v2 = gTransferState.mWork;
     BuildChildPacket(v2->mSendBuf[1 - v2->mSendBufIndex]);
-    data_ov027_020ea9e0.mSendState = 0;
+    gSendStates.mSendState = 0;
     SendChildData();
 }
 
@@ -186,13 +186,13 @@ s32 BuildRelayParentPacket(s32 bufIndex) {
     v2 = GetChildDataSize(GetSessionMode());
     v3 = GetModeMaxEntry(GetSessionMode()) + 1;
     for (v4 = 0; v4 < v3; v4++) {
-        CommitRingWrite(&data_ov027_020eaca8.mWork->mRelayRing[v4]);
+        CommitRingWrite(&gTransferState.mWork->mRelayRing[v4]);
         if (IsAidConnected((u16) v4) != 0) {
-            data_ov027_020eaca8.mWork->mUnk_154[bufIndex][v4 * v2] = 0xe;
+            gTransferState.mWork->mParentSendBuf[bufIndex][v4 * v2] = 0xe;
         }
-        v6 = data_ov027_020eaca8.mWork;
-        ReadRingBuffer(&v6->mRelayRing[v4], &v6->mUnk_154[bufIndex][v4 * v2], v2);
-        if (data_ov027_020eaca8.mWork->mUnk_154[bufIndex][v4 * v2] == 0xe) {
+        v6 = gTransferState.mWork;
+        ReadRingBuffer(&v6->mRelayRing[v4], &v6->mParentSendBuf[bufIndex][v4 * v2], v2);
+        if (gTransferState.mWork->mParentSendBuf[bufIndex][v4 * v2] == 0xe) {
             v1++;
         }
     }
@@ -207,7 +207,7 @@ void SendParentData(void) {
     s32 m;
     s32 i;
 
-    if (!data_ov027_020eaca8.mWork) {
+    if (!gTransferState.mWork) {
         return;
     }
     if (GetSessionMode() >= 0x13) {
@@ -215,86 +215,86 @@ void SendParentData(void) {
     }
     n = GetChildDataSize(GetSessionMode());
     m = GetModeMaxEntry(GetSessionMode()) + 1;
-    if (data_ov027_020ea9e0.mParentSendState != 2 && data_ov027_020ea9e0.mParentSendState != 0) {
+    if (gSendStates.mParentSendState != 2 && gSendStates.mParentSendState != 0) {
         return;
     }
-    data_ov027_020ea9e0.mParentSendState++;
+    gSendStates.mParentSendState++;
     if (GetRelayState() == 1) {
-        BuildRelayParentPacket(data_ov027_020eaca8.mWork->mParentSendBufIndex);
+        BuildRelayParentPacket(gTransferState.mWork->mParentSendBufIndex);
     }
     if (WhGetSysState() == 4 && !IsAlone()) {
-        if (WhSendDataWrapper(data_ov027_020eaca8.mWork->mUnk_154[data_ov027_020eaca8.mWork->mParentSendBufIndex],
+        if (WhSendDataWrapper(gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex],
                                 (s32) 0xc0, (s32) 0xe, (s32) ParentSendDoneCallback) == 0) {
-            data_ov027_020ea9e0.mParentSendState--;
+            gSendStates.mParentSendState--;
         }
     }
-    if (data_ov027_020ea9e0.mParentSendState == 1 || data_ov027_020ea9e0.mParentSendState == 3) {
+    if (gSendStates.mParentSendState == 1 || gSendStates.mParentSendState == 3) {
         for (i = 0; i < m; i++) {
             if (IsAidConnected((u16) i) != 0) {
-                data_ov027_020eaca8.mWork->mUnansweredParentSendCount[i]++;
+                gTransferState.mWork->mUnansweredParentSendCount[i]++;
             } else if (IsAlone() && i == 0) {
-                data_ov027_020eaca8.mWork->mUnansweredParentSendCount[i]++;
+                gTransferState.mWork->mUnansweredParentSendCount[i]++;
             }
         }
-        ReceiveParentData(0, data_ov027_020eaca8.mWork->mUnk_154[data_ov027_020eaca8.mWork->mParentSendBufIndex],
+        ReceiveParentData(0, gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex],
                             0xc0);
-        data_ov027_020eaca8.mWork->mParentSendBufIndex = 1 - data_ov027_020eaca8.mWork->mParentSendBufIndex;
+        gTransferState.mWork->mParentSendBufIndex = 1 - gTransferState.mWork->mParentSendBufIndex;
     }
     for (i = 0; i < m; i++) {
         if (IsAidConnected((u16) i) == 0 && GetRelayState() == 1) {
-            data_ov027_020eaca8.mWork->mUnk_154[data_ov027_020eaca8.mWork->mParentSendBufIndex][i * n] = 0xff;
+            gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex][i * n] = 0xff;
         }
     }
     if (WhGetSysState() != 4 || IsAlone()) {
-        data_ov027_020ea9e0.mParentSendState++;
+        gSendStates.mParentSendState++;
     }
 }
 
 void UpdateParentSend(void) {
     s32 i;
 
-    if (data_ov027_020eaca8.mWork->mFirstSend != 0 && (WhGetSysState() == 4 || IsAlone())) {
+    if (gTransferState.mWork->mFirstSend != 0 && (WhGetSysState() == 4 || IsAlone())) {
         SendParentData();
-        if (data_ov027_020ea9e0.mParentSendState == 2) {
-            data_ov027_020eaca8.mWork->mFirstSend = 0;
+        if (gSendStates.mParentSendState == 2) {
+            gTransferState.mWork->mFirstSend = 0;
             return;
         }
     }
     if (WhGetSysState() != 4 && !IsAlone()) {
         return;
     }
-    if (data_ov027_020ea9e0.mParentSendState != 4) {
+    if (gSendStates.mParentSendState != 4) {
         return;
     }
     for (i = 1; i < 8; i++) {
         if (IsAidConnected((u16) i) != 0) {
-            if (data_ov027_020eaca8.mWork->mUnansweredParentSendCount[i] > 3) {
+            if (gTransferState.mWork->mUnansweredParentSendCount[i] > 3) {
                 return;
             }
         } else if (i == 0 && IsAlone()) {
-            if (data_ov027_020eaca8.mWork->mUnansweredParentSendCount[0] > 3) {
+            if (gTransferState.mWork->mUnansweredParentSendCount[0] > 3) {
                 return;
             }
         }
     }
     if (GetRelayState() == 0) {
         BuildParentPacket((struct ParentPacket *)
-                                data_ov027_020eaca8.mWork->mUnk_154[data_ov027_020eaca8.mWork->mParentSendBufIndex]);
-        BuildParentPacket((struct ParentPacket *) data_ov027_020eaca8.mWork
-                                ->mUnk_154[1 - data_ov027_020eaca8.mWork->mParentSendBufIndex]);
+                                gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex]);
+        BuildParentPacket((struct ParentPacket *) gTransferState.mWork
+                                ->mParentSendBuf[1 - gTransferState.mWork->mParentSendBufIndex]);
     }
-    data_ov027_020ea9e0.mParentSendState = 0;
+    gSendStates.mParentSendState = 0;
     SendParentData();
 }
 
 void ReceiveParentData(s32 aid, u8 *data, s32 size) {
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct SessionCommWork *v3;
+    s32 dataSize;
+    s32 playerCount;
+    s32 player;
+    struct SessionCommWork *work;
     struct SessionCommWork *v12;
 
-    data_ov027_020eaca8.mWork->mUnansweredSendCount--;
+    gTransferState.mWork->mUnansweredSendCount--;
     if (data == 0) {
         return;
     }
@@ -306,127 +306,127 @@ void ReceiveParentData(s32 aid, u8 *data, s32 size) {
     } else if (GetRelayState() == 0) {
         return;
     }
-    v3 = data_ov027_020eaca8.mWork;
-    if (v3->mAwaitingParentStart != 0 && (*data & 1) != 0) {
+    work = gTransferState.mWork;
+    if (work->mAwaitingParentStart != 0 && (*data & 1) != 0) {
         return;
     }
-    v3->mAwaitingParentStart = 0;
+    work->mAwaitingParentStart = 0;
     if (GetRelayState() == 1) {
-        v6 = GetChildDataSize(GetSessionMode());
-        v7 = GetModeMaxEntry(GetSessionMode()) + 1;
-        for (v8 = 0; v8 < v7; v8++) {
+        dataSize = GetChildDataSize(GetSessionMode());
+        playerCount = GetModeMaxEntry(GetSessionMode()) + 1;
+        for (player = 0; player < playerCount; player++) {
             if (*data == 0xff) {
-                data_ov027_020eaca8.mWork->mConnectedBitmap &= ~(1 << v8);
+                gTransferState.mWork->mConnectedBitmap &= ~(1 << player);
             } else {
-                data_ov027_020eaca8.mWork->mConnectedBitmap |= 1 << v8;
+                gTransferState.mWork->mConnectedBitmap |= 1 << player;
             }
             if (*data == 0xff) {
-                data += v6;
+                data += dataSize;
             } else if (*data == 0xe) {
-                data += v6;
+                data += dataSize;
             } else {
-                v12 = data_ov027_020eaca8.mWork;
-                if (v12->mAwaitingStart[v8] != 0 && (*data & 1) != 0) {
-                    data += v6;
+                v12 = gTransferState.mWork;
+                if (v12->mAwaitingStart[player] != 0 && (*data & 1) != 0) {
+                    data += dataSize;
                 } else {
                     data++;
-                    WriteRingBuffer(&v12->mRecvRing[v8], data, v6 - 1, 0x5e6);
-                    data += v6 - 1;
-                    data_ov027_020eaca8.mWork->mAwaitingStart[v8] = 0;
+                    WriteRingBuffer(&v12->mRecvRing[player], data, dataSize - 1, 0x5e6);
+                    data += dataSize - 1;
+                    gTransferState.mWork->mAwaitingStart[player] = 0;
                 }
             }
         }
         return;
     }
-    data_ov027_020eaca8.mWork->mConnectedBitmap = data[1];
-    data_ov027_020eaca8.mWork->mConnectedBitmap <<= 8;
-    data_ov027_020eaca8.mWork->mConnectedBitmap += data[2];
-    WriteRingBuffer(&data_ov027_020eaca8.mWork->mParentRecvRing, data + 4, data[3], 0x5ff);
+    gTransferState.mWork->mConnectedBitmap = data[1];
+    gTransferState.mWork->mConnectedBitmap <<= 8;
+    gTransferState.mWork->mConnectedBitmap += data[2];
+    WriteRingBuffer(&gTransferState.mWork->mParentRecvRing, data + 4, data[3], 0x5ff);
 }
 
 void ReceiveChildPortData(s32 aid, u8 *data, s32 size) {
-    if (data_ov027_020eaca8.mWork->mSkipFirst[aid] != 0) {
-        data_ov027_020eaca8.mWork->mUnansweredParentSendCount[aid]--;
-        data_ov027_020eaca8.mWork->mSkipFirst[aid] = 0;
+    if (gTransferState.mWork->mSkipFirst[aid] != 0) {
+        gTransferState.mWork->mUnansweredParentSendCount[aid]--;
+        gTransferState.mWork->mSkipFirst[aid] = 0;
         return;
     }
     ReceiveChildData(aid, data, size);
 }
 
 void ReceiveChildData(s32 aid, u8 *data, s32 size) {
-    s32 *v1;
-    u8 *v2;
-    s32 v3;
-    u8 *v4;
+    s32 *unansweredCounts;
+    u8 *isAwaitingStart;
+    s32 dataSize;
+    u8 *recvCounters;
 
-    v1 = data_ov027_020eaca8.mWork->mUnansweredParentSendCount;
-    v1[aid] = v1[aid] - 1;
+    unansweredCounts = gTransferState.mWork->mUnansweredParentSendCount;
+    unansweredCounts[aid] = unansweredCounts[aid] - 1;
     if (!data) {
         return;
     }
-    v2 = data_ov027_020eaca8.mWork->mAwaitingStart;
-    if (v2[aid] != 0 && (*data & 1) != 0) {
+    isAwaitingStart = gTransferState.mWork->mAwaitingStart;
+    if (isAwaitingStart[aid] != 0 && (*data & 1) != 0) {
         return;
     }
-    v2[aid] = 0;
+    isAwaitingStart[aid] = 0;
     if (GetRelayState() == 1) {
-        v3 = GetChildDataSize(GetSessionMode());
+        dataSize = GetChildDataSize(GetSessionMode());
         GetModeMaxEntry(GetSessionMode());
         if ((*data & 2) == 0) {
-            WriteRingBuffer(&data_ov027_020eaca8.mWork->mRelayRing[aid], data, v3, 0x65e);
+            WriteRingBuffer(&gTransferState.mWork->mRelayRing[aid], data, dataSize, 0x65e);
         }
-        v4 = data_ov027_020eaca8.mWork->mRecvCount;
-        v4[aid] = v4[aid] + 1;
+        recvCounters = gTransferState.mWork->mRecvCount;
+        recvCounters[aid] = recvCounters[aid] + 1;
         return;
     }
     ReadPacketHeaderBits(data, aid);
     if ((*data & 2) != 0) {
         return;
     }
-    if (GetRingFreeSize(&data_ov027_020eaca8.mWork->mRecvRing[aid]) < 0xb) {
+    if (GetRingFreeSize(&gTransferState.mWork->mRecvRing[aid]) < 0xb) {
         return;
     }
-    WriteRingBuffer(&data_ov027_020eaca8.mWork->mRecvRing[aid], data + 1, 0xb, 0x66e);
+    WriteRingBuffer(&gTransferState.mWork->mRecvRing[aid], data + 1, 0xb, 0x66e);
 }
 
 void ChildSendDoneCallback(s32 succeeded) {
     if (succeeded == 0) {
         return;
     }
-    data_ov027_020ea9e0.mSendState = data_ov027_020ea9e0.mSendState + 1;
+    gSendStates.mSendState = gSendStates.mSendState + 1;
 }
 
 void ParentSendDoneCallback(s32 succeeded) {
     if (succeeded == 0) {
         return;
     }
-    data_ov027_020ea9e0.mParentSendState = data_ov027_020ea9e0.mParentSendState + 1;
+    gSendStates.mParentSendState = gSendStates.mParentSendState + 1;
 }
 
 void SendChildData(void) {
-    s32 v3;
+    s32 dataSize;
     struct SessionCommWork *v6;
     struct SessionCommWork *v7;
-    struct SessionCommWork *v8;
+    struct SessionCommWork *countWork;
 
-    if (data_ov027_020eaca8.mWork == 0) {
+    if (gTransferState.mWork == 0) {
         return;
     }
     if (GetSessionMode() >= 0x13) {
         return;
     }
-    v3 = GetChildDataSize(GetSessionMode());
+    dataSize = GetChildDataSize(GetSessionMode());
     GetModeMaxEntry(GetSessionMode());
     if (IsAlone() != 0) {
-        if (data_ov027_020ea9e0.mSendState == 2 || data_ov027_020ea9e0.mSendState == 0) {
-            data_ov027_020ea9e0.mSendState++;
+        if (gSendStates.mSendState == 2 || gSendStates.mSendState == 0) {
+            gSendStates.mSendState++;
             ChildSendDoneCallback(1);
-            v6 = data_ov027_020eaca8.mWork;
-            ReceiveChildData(0, v6->mSendBuf[v6->mSendBufIndex], (u16) v3);
-            v7 = data_ov027_020eaca8.mWork;
+            v6 = gTransferState.mWork;
+            ReceiveChildData(0, v6->mSendBuf[v6->mSendBufIndex], (u16) dataSize);
+            v7 = gTransferState.mWork;
             v7->mSendBufIndex = 1 - v7->mSendBufIndex;
-            v8 = data_ov027_020eaca8.mWork;
-            v8->mUnansweredSendCount++;
+            countWork = gTransferState.mWork;
+            countWork->mUnansweredSendCount++;
             return;
         }
     }
@@ -437,88 +437,88 @@ void SendChildData(void) {
         GetOwnAid();
         return;
     }
-    if (data_ov027_020ea9e0.mSendState != 2 && data_ov027_020ea9e0.mSendState != 0) {
+    if (gSendStates.mSendState != 2 && gSendStates.mSendState != 0) {
         return;
     }
     if (GetOwnAid() != 0) {
-        u8 v4 = data_ov027_020ea9e0.mSendState;
-        v6 = data_ov027_020eaca8.mWork;
-        data_ov027_020ea9e0.mSendState = v4 + 1;
-        if (WhSendDataWrapper(v6->mSendBuf[v6->mSendBufIndex], (u16) v3, 0xe, (s32) ChildSendDoneCallback) == 0) {
-            data_ov027_020ea9e0.mSendState--;
+        u8 sendState = gSendStates.mSendState;
+        v6 = gTransferState.mWork;
+        gSendStates.mSendState = sendState + 1;
+        if (WhSendDataWrapper(v6->mSendBuf[v6->mSendBufIndex], (u16) dataSize, 0xe, (s32) ChildSendDoneCallback) == 0) {
+            gSendStates.mSendState--;
             return;
         }
-        v7 = data_ov027_020eaca8.mWork;
+        v7 = gTransferState.mWork;
         v7->mSendBufIndex = 1 - v7->mSendBufIndex;
-        v8 = data_ov027_020eaca8.mWork;
-        v8->mUnansweredSendCount++;
+        countWork = gTransferState.mWork;
+        countWork->mUnansweredSendCount++;
     } else {
         if ((WhGetAidBits() & 0xfffe) == 0) {
             return;
         }
-        data_ov027_020ea9e0.mSendState++;
+        gSendStates.mSendState++;
         ChildSendDoneCallback(1);
-        v6 = data_ov027_020eaca8.mWork;
-        ReceiveChildData(0, v6->mSendBuf[v6->mSendBufIndex], (u16) v3);
-        v7 = data_ov027_020eaca8.mWork;
+        v6 = gTransferState.mWork;
+        ReceiveChildData(0, v6->mSendBuf[v6->mSendBufIndex], (u16) dataSize);
+        v7 = gTransferState.mWork;
         v7->mSendBufIndex = 1 - v7->mSendBufIndex;
-        v8 = data_ov027_020eaca8.mWork;
-        v8->mUnansweredSendCount++;
+        countWork = gTransferState.mWork;
+        countWork->mUnansweredSendCount++;
     }
 }
 
 s32 ReadPacketHeaderBits(u8 *data, s32 aid) {
-    s32 v1;
-    s32 v2;
+    s32 header;
+    s32 keyCode;
 
-    data_ov027_020eaca8.mWork->mUnk_60c[aid] = 0;
-    v1 = *data;
-    if ((v1 & 0x10) == 0x10) {
-        v2 = (u8) (v1 & 0xc);
-        if (v2 == 0) {
-            data_ov027_020eaca8.mWork->mUnk_60c[aid] |= 0x40;
-        } else if (v2 == 4) {
-            data_ov027_020eaca8.mWork->mUnk_60c[aid] |= 0x80;
-        } else if (v2 == 8) {
-            data_ov027_020eaca8.mWork->mUnk_60c[aid] |= 0x20;
-        } else if (v2 == 0xc) {
-            data_ov027_020eaca8.mWork->mUnk_60c[aid] |= 0x10;
+    gTransferState.mWork->mUnk_60c[aid] = 0;
+    header = *data;
+    if ((header & 0x10) == 0x10) {
+        keyCode = (u8) (header & 0xc);
+        if (keyCode == 0) {
+            gTransferState.mWork->mUnk_60c[aid] |= 0x40;
+        } else if (keyCode == 4) {
+            gTransferState.mWork->mUnk_60c[aid] |= 0x80;
+        } else if (keyCode == 8) {
+            gTransferState.mWork->mUnk_60c[aid] |= 0x20;
+        } else if (keyCode == 0xc) {
+            gTransferState.mWork->mUnk_60c[aid] |= 0x10;
         }
-        data_ov027_020eaca8.mWork->mUnk_61c[aid] = (*data >> 5) & 7;
+        gTransferState.mWork->mUnk_61c[aid] = (*data >> 5) & 7;
     }
     return 1;
 }
 
 s32 WritePacketHeaderBits(u8 *header) {
-    struct SessionCommWork *v1;
-    s32 v2;
-    s32 v3;
+    struct SessionCommWork *work;
+    s32 timer;
+    s32 keys;
 
-    if (data_ov027_020eaca8.mWork->mUnk_626 != 0) {
+    if (gTransferState.mWork->mUnk_626 != 0) {
         return 0;
     }
     if (func_ov027_020d5148() == 0) {
         return 0;
     }
-    v1 = data_ov027_020eaca8.mWork;
-    v2 = v1->mUnk_67d;
-    if (v2 != 0) {
-        v1->mUnk_67d = v2 - 1;
+    work = gTransferState.mWork;
+    timer = work->mUnk_67d;
+    if (timer != 0) {
+        work->mUnk_67d = timer - 1;
     }
-    v3 = data_ov027_020eaca8.mWork->mUnk_624;
-    if ((v3 & 0x40) != 0) {
+    keys = gTransferState.mWork->mUnk_624;
+    if ((keys & 0x40) != 0) {
         header[0] = header[0] | 0x10;
-        data_ov027_020eaca8.mWork->mUnk_67d = 8;
-    } else if ((v3 & 0x80) != 0) {
+        gTransferState.mWork->mUnk_67d = 8;
+    } else if ((keys & 0x80) != 0) {
         header[0] = header[0] | 0x14;
-        data_ov027_020eaca8.mWork->mUnk_67d = 8;
-    } else if ((v3 & 0x20) != 0) {
+        gTransferState.mWork->mUnk_67d = 8;
+    } else if ((keys & 0x20) != 0) {
         header[0] = header[0] | 0x18;
-        data_ov027_020eaca8.mWork->mUnk_67d = 8;
-    } else if ((v3 & 0x10) != 0) {
+        gTransferState.mWork->mUnk_67d = 8;
+    } else if ((keys & 0x10) != 0) {
         header[0] = header[0] | 0x1c;
-        data_ov027_020eaca8.mWork->mUnk_67d = 8;
+        gTransferState.mWork->mUnk_67d = 8;
     }
-    header[0] = header[0] | (data_ov027_020eaca8.mWork->mUnk_627 << 5) & 0xff;
+    header[0] = header[0] | (gTransferState.mWork->mUnk_627 << 5) & 0xff;
     return 0;
 }

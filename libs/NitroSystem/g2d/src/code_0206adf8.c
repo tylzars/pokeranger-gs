@@ -18,68 +18,68 @@ const u32 gObjShapes[4][4] = {{0, 0x4000, 0x40004000, 0},
                               {0x40008000, 0x80008000, 0x80000000, 0xc0004000},
                               {0, 0, 0xc0008000, 0xc0000000}};
 
-s32 GetCharIndex1D(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    s32 v3;
+s32 GetCharIndex1D(u32 charX, u32 charY, s32 areaWidth, s32 areaHeight, s32 objWidthShift, s32 objHeightShift) {
+    s32 charIdx;
     s32 h;
     u32 v4;
     const u8 *p;
     u32 v2;
-    u32 v1;
+    u32 alignedHeight;
     s32 w;
     u32 m;
 
-    w = a4;
-    h = a5;
-    v3 = 0;
+    w = objWidthShift;
+    h = objHeightShift;
+    charIdx = 0;
     while (1) {
         v4 = -1;
-        v2 = a2 & (v4 << w);
-        v1 = a3 & (v4 << h);
-        if (v1 <= a1) {
-            v3 += a2 * v1;
-            if (v2 <= a0) {
-                v3 += v2 * (a3 - v1);
-                a0 -= v2;
-                a1 -= v1;
-                a2 -= v2;
-                a3 -= v1;
+        v2 = areaWidth & (v4 << w);
+        alignedHeight = areaHeight & (v4 << h);
+        if (alignedHeight <= charY) {
+            charIdx += areaWidth * alignedHeight;
+            if (v2 <= charX) {
+                charIdx += v2 * (areaHeight - alignedHeight);
+                charX -= v2;
+                charY -= alignedHeight;
+                areaWidth -= v2;
+                areaHeight -= alignedHeight;
             } else {
-                a2 = v2;
-                a1 -= v1;
-                a3 -= v1;
+                areaWidth = v2;
+                charY -= alignedHeight;
+                areaHeight -= alignedHeight;
             }
         } else {
             m = ~(v4 << h);
-            if (v2 <= a0) {
-                v3 += v2 * v1;
-                a3 = v1;
-                a0 -= v2;
-                a2 -= v2;
+            if (v2 <= charX) {
+                charIdx += v2 * alignedHeight;
+                areaHeight = alignedHeight;
+                charX -= v2;
+                areaWidth -= v2;
             } else {
-                v3 += v2 * (a1 & (v4 << h));
-                v2 = a0 & (v4 << w);
+                charIdx += v2 * (charY & (v4 << h));
+                v2 = charX & (v4 << w);
                 v4 = ~(v4 << w);
-                v2 = v3 + (v2 << h);
-                a1 &= m;
-                v2 += a1 << w;
-                a0 &= v4;
-                v2 += a0;
+                v2 = charIdx + (v2 << h);
+                charY &= m;
+                v2 += charY << w;
+                charX &= v4;
+                v2 += charX;
                 return v2;
             }
         }
-        if (a2 >= 8) {
+        if (areaWidth >= 8) {
             h = 3;
         } else {
-            h = 31 - GetCharIndex1D_inline(a2);
+            h = 31 - GetCharIndex1D_inline(areaWidth);
         }
-        if (a3 >= 8) {
+        if (areaHeight >= 8) {
             w = 3;
         } else {
-            w = 31 - GetCharIndex1D_inline(a3);
+            w = 31 - GetCharIndex1D_inline(areaHeight);
         }
         p = gObjSizes[w][h];
-        a4 = w = p[0];
-        a5 = h = p[1];
+        objWidthShift = w = p[0];
+        objHeightShift = h = p[1];
     }
 }
 
@@ -87,7 +87,7 @@ s32 OBJSizeToShape(const u8 *pSize) {
     return gObjShapes[pSize[1]][pSize[0]];
 }
 
-s32 GetCharIndex1D(u32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+s32 GetCharIndex1D(u32 charX, u32 charY, s32 areaWidth, s32 areaHeight, s32 objWidthShift, s32 objHeightShift);
 
 void ClearChar(u8 *pChar, s32 startX, s32 startY, s32 width, s32 height, u32 cl8, s32 dstBpp) {
     u32 color;
@@ -345,106 +345,106 @@ void DrawGlyphLine(NNSG2dCharCanvas *pCanvas, NNSG2dFont *pFont, s32 drawX, s32 
     }
 }
 
-void DrawGlyph1D(NNSG2dCharCanvas *a0, NNSG2dFont *a1, s32 a2, s32 a3, u32 a4, NNSG2dGlyph *a5) {
-    struct LetterCharInfo v1;
-    u32 v8;
-    u32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
-    s32 v2;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    u32 v16;
-    u32 v17;
-    union ObjSizeShifts v18;
-    u8 *v19;
-    s32 v20;
-    u32 v21;
-    u32 v22;
-    u32 v23;
-    u32 v24;
-    u32 v25;
+void DrawGlyph1D(NNSG2dCharCanvas *pCanvas, NNSG2dFont *pFont, s32 drawX, s32 drawY, u32 color, NNSG2dGlyph *pGlyph) {
+    struct LetterCharInfo info;
+    u32 endY;
+    u32 canvasW;
+    u32 canvasH;
+    u32 firstX;
+    u32 firstY;
+    u32 endX;
+    s32 inkWidth;
+    s32 numX;
+    s32 glyphHeight;
+    s32 numY;
+    s32 limitY;
+    s32 curX;
+    s32 limitX;
+    s32 curY;
+    u32 charX;
+    u32 charY;
+    union ObjSizeShifts objSizeWord;
+    u8 *pBase;
+    s32 bytesPerChar;
+    u32 objHeightShift;
+    u32 objWidthShift;
+    u32 charIdx;
+    u32 areaHeight;
+    u32 areaWidth;
 
-    v20 = (a0->mDstBpp * 0x40) / 8;
-    v2 = a5->mPWidths->mGlyphWidth;
-    v3 = a0->mAreaWidth;
-    v4 = a0->mAreaHeight;
-    v10 = a1->mPRes->mPGlyph->mCellHeight;
-    if (v2 == 0) {
+    bytesPerChar = (pCanvas->mDstBpp * 0x40) / 8;
+    inkWidth = pGlyph->mPWidths->mGlyphWidth;
+    canvasW = pCanvas->mAreaWidth;
+    canvasH = pCanvas->mAreaHeight;
+    glyphHeight = pFont->mPRes->mPGlyph->mCellHeight;
+    if (inkWidth == 0) {
         return;
     }
-    if (a2 + v2 < 0) {
+    if (drawX + inkWidth < 0) {
         return;
     }
-    if (a3 + v10 < 0) {
+    if (drawY + glyphHeight < 0) {
         return;
     }
-    if (a2 <= 0) {
-        v5 = 0;
+    if (drawX <= 0) {
+        firstX = 0;
     } else {
-        v5 = (u32) a2 >> 3;
+        firstX = (u32) drawX >> 3;
     }
-    if (a3 <= 0) {
-        v6 = 0;
+    if (drawY <= 0) {
+        firstY = 0;
     } else {
-        v6 = (u32) a3 >> 3;
+        firstY = (u32) drawY >> 3;
     }
-    v7 = (u32) (a2 + v2 + 7) >> 3;
-    if (v3 <= v7) {
-        v7 = v3;
+    endX = (u32) (drawX + inkWidth + 7) >> 3;
+    if (canvasW <= endX) {
+        endX = canvasW;
     }
-    v8 = (u32) (a3 + v10 + 7) >> 3;
-    if (v4 <= v8) {
-        v8 = v4;
+    endY = (u32) (drawY + glyphHeight + 7) >> 3;
+    if (canvasH <= endY) {
+        endY = canvasH;
     }
-    v9 = v7 - v5;
-    v11 = v8 - v6;
-    if (v9 < 0) {
+    numX = endX - firstX;
+    numY = endY - firstY;
+    if (numX < 0) {
         return;
     }
-    if (v11 < 0) {
+    if (numY < 0) {
         return;
     }
-    v19 = a0->mCharBase;
-    if (a2 >= 0) {
-        a2 &= 7;
+    pBase = pCanvas->mCharBase;
+    if (drawX >= 0) {
+        drawX &= 7;
     }
-    if (a3 >= 0) {
-        a3 &= 7;
+    if (drawY >= 0) {
+        drawY &= 7;
     }
-    v14 = a2 - v9 * 8;
-    v12 = a3 - v11 * 8;
-    v1.mSrc = a5->mImage;
-    v1.mCl = a4 - 1;
-    v1.mHeight = v10;
-    v1.mWidth = v2;
-    v1.mSrcBpp = a1->mPRes->mPGlyph->mBpp;
-    v1.mDstBpp = a0->mDstBpp;
-    v1.mDsrc = v1.mSrcBpp * a1->mPRes->mPGlyph->mCellWidth;
-    v18.mPacked = a0->mParam;
-    v25 = a0->mAreaWidth;
-    v24 = a0->mAreaHeight;
-    v22 = v18.mShifts.mWidthShift;
-    v21 = v18.mShifts.mHeightShift;
-    v17 = v6;
-    for (v15 = a3; v15 > v12; v15 -= 8) {
-        v1.mOfsY = v15;
-        v16 = v5;
-        for (v13 = a2; v13 > v14; v13 -= 8) {
-            v23 = GetCharIndex1D(v16, v17, v25, v24, v22, v21);
-            v1.mDst = v19 + v23 * v20;
-            v1.mOfsX = v13;
-            LetterChar(&v1);
-            v16++;
+    limitX = drawX - numX * 8;
+    limitY = drawY - numY * 8;
+    info.mSrc = pGlyph->mImage;
+    info.mCl = color - 1;
+    info.mHeight = glyphHeight;
+    info.mWidth = inkWidth;
+    info.mSrcBpp = pFont->mPRes->mPGlyph->mBpp;
+    info.mDstBpp = pCanvas->mDstBpp;
+    info.mDsrc = info.mSrcBpp * pFont->mPRes->mPGlyph->mCellWidth;
+    objSizeWord.mPacked = pCanvas->mParam;
+    areaWidth = pCanvas->mAreaWidth;
+    areaHeight = pCanvas->mAreaHeight;
+    objWidthShift = objSizeWord.mShifts.mWidthShift;
+    objHeightShift = objSizeWord.mShifts.mHeightShift;
+    charY = firstY;
+    for (curY = drawY; curY > limitY; curY -= 8) {
+        info.mOfsY = curY;
+        charX = firstX;
+        for (curX = drawX; curX > limitX; curX -= 8) {
+            charIdx = GetCharIndex1D(charX, charY, areaWidth, areaHeight, objWidthShift, objHeightShift);
+            info.mDst = pBase + charIdx * bytesPerChar;
+            info.mOfsX = curX;
+            LetterChar(&info);
+            charX++;
         }
-        v17++;
+        charY++;
     }
 }
 
@@ -555,83 +555,83 @@ void ClearAreaLine(NNSG2dCharCanvas *pCanvas, u32 color, s32 areaX, s32 areaY, s
     }
 }
 
-void ClearArea1D(NNSG2dCharCanvas *v12, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void ClearArea1D(NNSG2dCharCanvas *pCanvas, u32 color, s32 areaX, s32 areaY, s32 areaWidth, s32 areaHeight) {
     union ObjSizeShifts u1;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v24;
-    u8 *v5;
-    s32 v6;
-    s32 v4;
-    u32 v11;
-    u32 v10;
-    u32 v9;
-    u32 v8;
-    s32 v26;
-    s32 v21;
-    s32 v25;
-    s32 v17;
-    s32 v27;
-    s32 v16;
-    s32 v18;
-    s32 v13;
-    s32 v22;
-    s32 v19;
-    u32 v23;
-    u8 v7;
+    s32 pixelY;
+    s32 xEnd;
+    s32 yEnd;
+    s32 yEndAligned;
+    u8 *pBase;
+    s32 charX0;
+    s32 xAligned;
+    u32 objHeightShift;
+    u32 objWidthShift;
+    u32 canvasH;
+    u32 canvasW;
+    s32 bytesPerChar;
+    s32 pixelX;
+    s32 rows;
+    s32 charX;
+    s32 xEndAligned;
+    s32 charY;
+    s32 rowOffset;
+    s32 rowEnd;
+    s32 colOffset;
+    s32 colEnd;
+    u32 charIdx;
+    u8 dstBpp;
 
-    v7 = v12->mDstBpp;
-    v2 = a2 + a4;
-    v3 = a3 + a5;
-    if (v7 == 4) {
-        a1 = a1 | (a1 << 4);
-        a1 = a1 | (a1 << 8);
-        a1 = a1 | (a1 << 16);
+    dstBpp = pCanvas->mDstBpp;
+    xEnd = areaX + areaWidth;
+    yEnd = areaY + areaHeight;
+    if (dstBpp == 4) {
+        color = color | (color << 4);
+        color = color | (color << 8);
+        color = color | (color << 16);
     } else {
-        a1 = a1 | (a1 << 8);
-        a1 = a1 | (a1 << 16);
+        color = color | (color << 8);
+        color = color | (color << 16);
     }
-    v4 = a2 & ~7;
-    v1 = a3 & ~7;
-    u1.mPacked = v12->mParam;
-    v27 = (v2 + 7) & ~7;
-    v24 = (v3 + 7) & ~7;
-    v26 = (v12->mDstBpp * 0x40) / 8;
-    v6 = v4 / 8;
-    v16 = v1 / 8;
-    v8 = v12->mAreaWidth;
-    v9 = v12->mAreaHeight;
-    v5 = v12->mCharBase;
-    v10 = u1.mShifts.mWidthShift;
-    v11 = u1.mShifts.mHeightShift;
-    for (; v1 < v24; v1 += 8) {
-        if (v1 < a3) {
-            v18 = a3 - v1;
+    xAligned = areaX & ~7;
+    pixelY = areaY & ~7;
+    u1.mPacked = pCanvas->mParam;
+    xEndAligned = (xEnd + 7) & ~7;
+    yEndAligned = (yEnd + 7) & ~7;
+    bytesPerChar = (pCanvas->mDstBpp * 0x40) / 8;
+    charX0 = xAligned / 8;
+    charY = pixelY / 8;
+    canvasW = pCanvas->mAreaWidth;
+    canvasH = pCanvas->mAreaHeight;
+    pBase = pCanvas->mCharBase;
+    objWidthShift = u1.mShifts.mWidthShift;
+    objHeightShift = u1.mShifts.mHeightShift;
+    for (; pixelY < yEndAligned; pixelY += 8) {
+        if (pixelY < areaY) {
+            rowOffset = areaY - pixelY;
         } else {
-            v18 = 0;
+            rowOffset = 0;
         }
-        v17 = v6;
-        v13 = v3 - v1;
-        if (v13 > 8) {
-            v13 = 8;
+        charX = charX0;
+        rowEnd = yEnd - pixelY;
+        if (rowEnd > 8) {
+            rowEnd = 8;
         }
-        v25 = v13 - v18;
-        for (v21 = v4; v21 < v27; v21 += 8) {
-            v23 = GetCharIndex1D(v17, v16, v8, v9, v10, v11);
-            if (v21 < a2) {
-                v22 = a2 - v21;
+        rows = rowEnd - rowOffset;
+        for (pixelX = xAligned; pixelX < xEndAligned; pixelX += 8) {
+            charIdx = GetCharIndex1D(charX, charY, canvasW, canvasH, objWidthShift, objHeightShift);
+            if (pixelX < areaX) {
+                colOffset = areaX - pixelX;
             } else {
-                v22 = 0;
+                colOffset = 0;
             }
-            v19 = v2 - v21;
-            if (v19 > 8) {
-                v19 = 8;
+            colEnd = xEnd - pixelX;
+            if (colEnd > 8) {
+                colEnd = 8;
             }
-            ClearChar(v5 + v23 * v26, v22, v18, v19 - v22, v25, a1, v7);
-            v17++;
+            ClearChar(pBase + charIdx * bytesPerChar, colOffset, rowOffset, colEnd - colOffset, rows, color, dstBpp);
+            charX++;
         }
-        v16++;
+        charY++;
     }
 }
 
@@ -699,24 +699,24 @@ void NNS_G2dCharCanvasInitForBG(void *pCanvas, void *charBase, s32 areaWidth, s3
     InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &data_0209ca08, areaWidth);
 }
 
-void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *a0, void *a1, s32 a2, s32 a3, s32 a4) {
+void NNS_G2dCharCanvasInitForOBJ1D(NNSG2dCharCanvas *pCanvas, void *charBase, s32 areaWidth, s32 areaHeight, s32 colorMode) {
     union ObjSizeShifts v1;
     const u8 *v2;
     s32 v3;
     s32 v4;
 
-    if (a2 >= 8) {
+    if (areaWidth >= 8) {
         v4 = 3;
     } else {
-        v4 = 31 - GetCharIndex1D_inline(a2);
+        v4 = 31 - GetCharIndex1D_inline(areaWidth);
     }
-    if (a3 >= 8) {
+    if (areaHeight >= 8) {
         v3 = 3;
     } else {
-        v3 = 31 - GetCharIndex1D_inline(a3);
+        v3 = 31 - GetCharIndex1D_inline(areaHeight);
     }
     v2 = gObjSizes[v3][v4];
     v1.mShifts.mWidthShift = v2[0];
     v1.mShifts.mHeightShift = v2[1];
-    InitCharCanvas(a0, a1, a2, a3, a4, &data_0209ca14, v1.mPacked);
+    InitCharCanvas(pCanvas, charBase, areaWidth, areaHeight, colorMode, &data_0209ca14, v1.mPacked);
 }

@@ -3,28 +3,28 @@
 #include "code_02068b4c.h"
 #include "code_0206e778.h"
 
-s32 NNS_SndHeapClear(NNSSndHeap *a0) {
-    NNSSndHeapDisposeCallback v4;
-    NNSSndHeapSection *v2;
-    s32 v1;
-    NNSSndHeapBlock *v3;
+s32 NNS_SndHeapClear(NNSSndHeap *heap) {
+    NNSSndHeapDisposeCallback callback;
+    NNSSndHeapSection *heapSection;
+    s32 calledBack;
+    NNSSndHeapBlock *heapBlock;
 
-    v1 = 0;
-    for (v2 = NNS_FndGetPrevListObject(&a0->mSectionList, NULL); v2;
-         v2 = NNS_FndGetPrevListObject(&a0->mSectionList, 0)) {
-        for (v3 = NNS_FndGetPrevListObject(&v2->mBlockList, 0); v3;
-             v3 = NNS_FndGetPrevListObject(&v2->mBlockList, v3)) {
-            v4 = v3->mCallback;
-            if (v4 != 0) {
-                v4(v3->mData, v3->mSize, v3->mData1, v3->mData2);
-                v1 = 1;
+    calledBack = 0;
+    for (heapSection = NNS_FndGetPrevListObject(&heap->mSectionList, NULL); heapSection;
+         heapSection = NNS_FndGetPrevListObject(&heap->mSectionList, 0)) {
+        for (heapBlock = NNS_FndGetPrevListObject(&heapSection->mBlockList, 0); heapBlock;
+             heapBlock = NNS_FndGetPrevListObject(&heapSection->mBlockList, heapBlock)) {
+            callback = heapBlock->mCallback;
+            if (callback != 0) {
+                callback(heapBlock->mData, heapBlock->mSize, heapBlock->mData1, heapBlock->mData2);
+                calledBack = 1;
             }
         }
-        NNS_FndRemoveListObject(&a0->mSectionList, v2);
+        NNS_FndRemoveListObject(&heap->mSectionList, heapSection);
     }
-    NNS_FndFreeToFrmHeap(a0->mHandle, 3);
-    if (v1 != 0) {
+    NNS_FndFreeToFrmHeap(heap->mHandle, 3);
+    if (calledBack != 0) {
         EraseSync();
     }
-    return NewSection(a0);
+    return NewSection(heap);
 }

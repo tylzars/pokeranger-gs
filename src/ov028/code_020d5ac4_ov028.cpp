@@ -120,7 +120,7 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
     v4[1] = v3;
     FS_ReadFile(&b632, p, 4);
     v6 = func_020010ec(b20[0]->mUnk_00 >> 8, -4);
-    func_0207a2f0(&b92, (u8 *) v6, (MICompressionHeader *) b20[0]);
+    InitHuffmanUncompContext(&b92, (u8 *) v6, (MICompressionHeader *) b20[0]);
     readNext(&b632, b20, b12, v3, v12 - 4);
     while (TRUE) {
         v3 ^= 1;
@@ -134,7 +134,7 @@ void CDemoLargeBmpMap::func_ov028_020d5d20(void *a1) {
         if (v11 == -1) {
             OS_Terminate();
         }
-        if (func_0207a570(&b92, b20[v5], b12[v5]) != 0) {
+        if (ReadUncompHuffman(&b92, b20[v5], b12[v5]) != 0) {
             continue;
         }
         break;
@@ -657,16 +657,16 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *a2) {
     MTX_Identity43_(&mUnk_d130);
     if (p2->mUnk_10 != 0) {
         MTX_RotZ43_(spc, p2->mUnk_08, p2->mUnk_0c);
-        func_02070fdc(&mUnk_d130, &mUnk_d130, 0x80000, 0x60000, 0);
+        TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, 0x80000, 0x60000, 0);
         MTX_Concat43((const MtxFx43 *) spc, &mUnk_d130, &mUnk_d130);
-        func_02070fdc(&mUnk_d130, &mUnk_d130, -((rp.mUnk_00 >> 0xc) % 0x140 + 0x80 << 0xc),
+        TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, -((rp.mUnk_00 >> 0xc) % 0x140 + 0x80 << 0xc),
                       -((rp.mUnk_04 >> 0xc) % 0x200 + 0x60 << 0xc), a1 + 1);
     } else {
-        func_02070fdc(&mUnk_d130, &mUnk_d130, -((rp.mUnk_00 >> 0xc) % 0x140 << 0xc),
+        TranslateApplyMatrix4x3(&mUnk_d130, &mUnk_d130, -((rp.mUnk_00 >> 0xc) % 0x140 << 0xc),
                       -((rp.mUnk_04 >> 0xc) % 0x200 << 0xc), a1 + 1);
     }
     MTX_ScaleApply43(&mUnk_d130, &mUnk_d130, 0x1000000, 0x1000000, 0x1000);
-    func_02074b2c(&mUnk_c700, (s32) &mUnk_d130);
+    WriteCommandListMultMtx43(&mUnk_c700, (s32) &mUnk_d130);
     DC_StoreRange(mUnk_0c, mUnk_c6f0);
     return 1;
 }
@@ -698,19 +698,19 @@ void CDemoLargeBmpMapLayerPlane::func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32
     mUnk_c6f8 = 0;
     mUnk_c6fc = a2;
     InitCommandList(&v6, mUnk_0c, 0x60);
-    func_02074eec(&v6, 0, 0, 0xff, 0xbf);
-    func_02074bd4(&v6, 1);
-    func_02074c1c(&v6);
+    AddCommandListViewport(&v6, 0, 0, 0xff, 0xbf);
+    AddCommandListMtxMode(&v6, 1);
+    AddCommandListMtxIdentity(&v6);
     mUnk_c700 = v6;
     MTX_Identity43_(&mUnk_d130);
-    func_02074c3c(&v6, &mUnk_d130);
+    AddCommandListMultMtx43(&v6, &mUnk_d130);
     AddCommandListColor(&v6, 0x7fff);
     MTX_Identity44_(v7);
-    func_02074bd4(&v6, 3);
-    func_02074c1c(&v6);
+    AddCommandListMtxMode(&v6, 3);
+    AddCommandListMtxIdentity(&v6);
     mUnk_c714 = v6;
-    func_02074c90(&v6, 0, 0, 0);
-    func_02074bd4(&v6, 1);
+    AddCommandListTranslate(&v6, 0, 0, 0);
+    AddCommandListMtxMode(&v6, 1);
     AddCommandListPolygonAttr(&v6, 0, 0, 3, a4, a5, 0);
     mUnk_c6f0 = FinishCommandList(&v6);
     DC_StoreRange(mUnk_0c, mUnk_c6f0);
@@ -733,10 +733,10 @@ void CDemoLargeBmpMapLayerPlane::func_ov028_020d705c(s32 a1, s32 a2, s32 a3, s32
             AddCommandListTexCoord(&v6, 0x10000, 0);
             AddCommandListVertexXy(&v6, 0x10, 0);
             AddCommandListEnd(&v6);
-            func_02074bd4(&v6, 1);
-            func_02074c90(&v6, 0, 0x10, 0);
+            AddCommandListMtxMode(&v6, 1);
+            AddCommandListTranslate(&v6, 0, 0x10, 0);
         }
-        func_02074c90(&v6, 0x10, -0x200, 0);
+        AddCommandListTranslate(&v6, 0x10, -0x200, 0);
     }
     mUnk_c6f4 = FinishCommandList(&v6);
     DC_StoreRange(mUnk_6c, mUnk_c6f4);

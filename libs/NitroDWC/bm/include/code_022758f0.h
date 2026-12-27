@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 GetLastErrorAndType(s32 *a0, s32 *a1);
+s32 GetLastErrorAndType(s32 *errorCode, s32 *errorType);
 
 #ifdef __cplusplus
 }

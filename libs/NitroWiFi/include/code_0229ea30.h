@@ -19,7 +19,7 @@ static inline s32 SOCLi_ReadUdpBuffer_inline(SOCLSocket *a0) {
 extern "C" {
 #endif
 
-s32 SOCLi_ReadUdpBuffer(SOCLSocket *a0, u8 *a1, s32 a2, u16 *a3, u32 *a4, s32 a5);
+s32 SOCLi_ReadUdpBuffer(SOCLSocket *socket, u8 *buffer, s32 length, u16 *remotePort, u32 *peerAddr, s32 isBlocking);
 s32 SOCLi_UdpRecvCallback(void *data, u32 length, SOCLSocket *socket);
 
 #ifdef __cplusplus

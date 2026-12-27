@@ -11,8 +11,8 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-extern "C" void func_02074bb4(struct CommandListWriter *a0);
-extern "C" void func_02074da0(struct CommandListWriter *a0, s16 a1, s16 a2, s32 a3);
+extern "C" void AddCommandListNop(struct CommandListWriter *a0);
+extern "C" void AddCommandListVertexDiff(struct CommandListWriter *a0, s16 a1, s16 a2, s32 a3);
 
 void CActorManage::func_02012fe4() {}
 
@@ -102,11 +102,11 @@ static inline void func_02013018_inline6(struct CommandListWriter *a0) {
         case 0:
             break;
         case 1:
-            func_02074bb4(a0);
+            AddCommandListNop(a0);
         case 2:
-            func_02074bb4(a0);
+            AddCommandListNop(a0);
         case 3:
-            func_02074bb4(a0);
+            AddCommandListNop(a0);
     }
 }
 
@@ -183,7 +183,7 @@ s32 func_02013018(NNSG2dCellDataWithBR *a0, CTextureBase *a1, struct Unkov002_02
             if (i == 0) {
                 AddCommandListVertex(a3, (s16) x, y, 0);
             } else {
-                func_02074da0(a3, x - px, y - py, -0x1000 >> 12);
+                AddCommandListVertexDiff(a3, x - px, y - py, -0x1000 >> 12);
             }
             AddCommandListTexCoord(a3, s0, t1);
             AddCommandListVertexXy(a3, x, y + h);

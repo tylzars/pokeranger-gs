@@ -166,50 +166,50 @@ u8 ReadHttpsRecordAndSetState(CPSSoc *connection) {
     return httpsState->mSetupState;
 }
 
-void FillNonzeroRandomBytes(u8 *a0, s32 a1) {
-    u8 b4[20];
-    Hash20Context b24;
-    u32 b0;
-    s32 v5;
-    s32 v11;
-    u32 v10;
-    u8 *v12;
-    u8 *v9;
-    u32 v8;
-    s32 v4;
-    u32 v14;
+void FillNonzeroRandomBytes(u8 *out, s32 count) {
+    u8 digest[20];
+    Hash20Context hashState;
+    u32 randomWord;
+    s32 digestIndex;
+    s32 byteIndex;
+    u32 carry;
+    u8 *digestCursor;
+    u8 *stateCursor;
+    u32 interruptState;
+    s32 outputCount;
+    u32 sum;
 
     if (gRandomByteStateMixed == 0) {
-        b0 = MATH_Rand32(&data_ov004_022f2ce4, 0);
-        MixBytesIntoRandomState(&b0, 4);
+        randomWord = MATH_Rand32(&data_ov004_022f2ce4, 0);
+        MixBytesIntoRandomState(&randomWord, 4);
     }
-    v5 = 0x14;
-    v4 = 0;
-    while (v4 < a1) {
-        if (v5 == 0x14) {
-            CPSi_sha1_init(&b24);
-            v8 = OS_DisableInterrupts();
-            CPSi_sha1_calc(&b24, gRandomByteState, 0x14);
-            CPSi_sha1_result_prng(&b24, b4);
-            v10 = 1;
-            v11 = 0x13;
-            v12 = b4 + 0x13;
-            v9 = &gRandomByteState[0x13];
-            for (; v11 >= 0; v11--) {
-                v14 = *v9 + *v12 + v10;
-                *v9 = v14;
-                v10 = v14 >> 8;
-                v12--;
-                v9--;
+    digestIndex = 0x14;
+    outputCount = 0;
+    while (outputCount < count) {
+        if (digestIndex == 0x14) {
+            CPSi_sha1_init(&hashState);
+            interruptState = OS_DisableInterrupts();
+            CPSi_sha1_calc(&hashState, gRandomByteState, 0x14);
+            CPSi_sha1_result_prng(&hashState, digest);
+            carry = 1;
+            byteIndex = 0x13;
+            digestCursor = digest + 0x13;
+            stateCursor = &gRandomByteState[0x13];
+            for (; byteIndex >= 0; byteIndex--) {
+                sum = *stateCursor + *digestCursor + carry;
+                *stateCursor = sum;
+                carry = sum >> 8;
+                digestCursor--;
+                stateCursor--;
             }
-            b0 = v14;
-            OS_RestoreInterrupts(v8);
-            v5 = 0;
+            randomWord = sum;
+            OS_RestoreInterrupts(interruptState);
+            digestIndex = 0;
         }
-        if (b4[v5] != 0) {
-            a0[v4] = b4[v5];
-            v4++;
+        if (digest[digestIndex] != 0) {
+            out[outputCount] = digest[digestIndex];
+            outputCount++;
         }
-        v5++;
+        digestIndex++;
     }
 }

@@ -6,7 +6,7 @@
 void DC_InvalidateRange(void *addr, u32 size);
 void DC_StoreRange(const void *addr, u32 size);
 
-int WM_SetMPDataToPortEx(WirelessMessageCallback a0, void *a1, void *a2, u16 a3, u16 a4, u16 a5, u16 a6) {
+int WM_SetMPDataToPortEx(WirelessMessageCallback callback, void *arg, void *sendData, u16 size, u16 destBitmap, u16 port, u16 prio) {
     u16 ok = 1;
     WMStatus *st = GetSystemWork()->st;
     int r = WMi_CheckStateEx(2, 9, 10);
@@ -19,24 +19,24 @@ int WM_SetMPDataToPortEx(WirelessMessageCallback a0, void *a1, void *a2, u16 a3,
         ok = st->mConnectedChildren;
         DC_InvalidateRange(&st->mMpReadyBitmap, 2);
     }
-    if (a2 == 0) {
+    if (sendData == 0) {
         return 6;
     }
     if (ok == 0) {
         return 7;
     }
     DC_InvalidateRange(&st->mUnk_07c, 2);
-    if (a2 == st->mUnk_07c) {
+    if (sendData == st->mUnk_07c) {
         return 6;
     }
-    if (a3 > 0x200) {
+    if (size > 0x200) {
         return 6;
     }
-    if (a3 == 0) {
+    if (size == 0) {
         return 6;
     }
-    DC_StoreRange(a2, a3);
-    r = WMi_SendCommand(0xf, 7, a2, a3, a4, a5, a6, a0, a1);
+    DC_StoreRange(sendData, size);
+    r = WMi_SendCommand(0xf, 7, sendData, size, destBitmap, port, prio, callback, arg);
     if (r == 0) {
         r = 2;
     }

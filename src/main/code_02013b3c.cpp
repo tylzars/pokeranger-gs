@@ -179,7 +179,7 @@ void UnkStruct_02013d90::func_02013d90(s32 a1, s32 a2, s32 a3) {
         return;
     }
     v1 = (((s64) a3 << 0xc) / a1);
-    mUnk_1c = 0x8000 - func_02072fc0(v1, v1 >> 32);
+    mUnk_1c = 0x8000 - FindAsinIdx(v1, v1 >> 32);
 }
 
 void UnkStruct_02013d90::func_02013df8() {
@@ -286,7 +286,7 @@ void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
     p[1] = idx;
     FS_ReadFile(&file, data, 4);
     dest = func_020010ec(buf[0]->mUnk_00 >> 8, -4);
-    func_0207a2f0(&context, (u8 *) dest, (MICompressionHeader *) buf[0]);
+    InitHuffmanUncompContext(&context, (u8 *) dest, (MICompressionHeader *) buf[0]);
     result[idx] = FS_ReadFileAsync(&file, buf[idx], size - 4);
     for (;;) {
         idx ^= 1;
@@ -299,7 +299,7 @@ void CLargeBmpMapBase::func_0201406c(char *a1, s32 a2) {
         if (result[other] == -1) {
             OS_Terminate();
         }
-        if (func_0207a570(&context, buf[other], result[other]) == 0) {
+        if (ReadUncompHuffman(&context, buf[other], result[other]) == 0) {
             break;
         }
     }
@@ -975,19 +975,19 @@ s32 CLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *p2) {
     if (a2->mUnk_10 != 0) {
         MTX_RotZ43_(&spc, a2->mUnk_08, a2->mUnk_0c);
         v3 = &mUnk_b8;
-        func_02070fdc(v3, v3, 0x80000, 0x60000, 0);
+        TranslateApplyMatrix4x3(v3, v3, 0x80000, 0x60000, 0);
         v4 = &mUnk_b8;
         MTX_Concat43(&spc, v4, v4);
         v5 = &mUnk_b8;
-        func_02070fdc(v5, v5, -((rp.mUnk_00 >> 0xc) % mUnk_e8 + 0x80 << 0xc),
+        TranslateApplyMatrix4x3(v5, v5, -((rp.mUnk_00 >> 0xc) % mUnk_e8 + 0x80 << 0xc),
                       -((rp.mUnk_04 >> 0xc) % mUnk_ea + 0x60 << 0xc), a1 + 1);
     } else {
         v6 = &mUnk_b8;
-        func_02070fdc(v6, v6, -((rp.mUnk_00 >> 0xc) % mUnk_e8 << 0xc), -((rp.mUnk_04 >> 0xc) % mUnk_ea << 0xc), a1 + 1);
+        TranslateApplyMatrix4x3(v6, v6, -((rp.mUnk_00 >> 0xc) % mUnk_e8 << 0xc), -((rp.mUnk_04 >> 0xc) % mUnk_ea << 0xc), a1 + 1);
     }
     v7 = &mUnk_b8;
     MTX_ScaleApply43(v7, v7, 0x1000000, 0x1000000, 0x1000);
-    func_02074b2c(&mUnk_84, (s32) &mUnk_b8);
+    WriteCommandListMultMtx43(&mUnk_84, (s32) &mUnk_b8);
     DC_StoreRange(mUnk_0c, mUnk_74);
     return 1;
 }
@@ -1030,27 +1030,27 @@ void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     mUnk_7c = mUnk_78 = 0;
     mUnk_80 = v1;
     InitCommandList(&sp5c, mUnk_0c, 0x60);
-    func_02074eec(&sp5c, 0, 0, 0xff, 0xbf);
-    func_02074bd4(&sp5c, 1);
-    func_02074c1c(&sp5c);
+    AddCommandListViewport(&sp5c, 0, 0, 0xff, 0xbf);
+    AddCommandListMtxMode(&sp5c, 1);
+    AddCommandListMtxIdentity(&sp5c);
     mUnk_84.mCurrent = sp5c.mCurrent;
     mUnk_84.mNextWord = sp5c.mNextWord;
     mUnk_84.mStart = sp5c.mStart;
     mUnk_84.mLength = sp5c.mLength;
     mUnk_84.mNeedsZeroParam = sp5c.mNeedsZeroParam;
     MTX_Identity43_(&mUnk_b8);
-    func_02074c3c(&sp5c, &mUnk_b8);
+    AddCommandListMultMtx43(&sp5c, &mUnk_b8);
     AddCommandListColor(&sp5c, 0x7fff);
     MTX_Identity44_(sp1c);
-    func_02074bd4(&sp5c, 3);
-    func_02074c1c(&sp5c);
+    AddCommandListMtxMode(&sp5c, 3);
+    AddCommandListMtxIdentity(&sp5c);
     mUnk_98.mCurrent = sp5c.mCurrent;
     mUnk_98.mNextWord = sp5c.mNextWord;
     mUnk_98.mStart = sp5c.mStart;
     mUnk_98.mLength = sp5c.mLength;
     mUnk_98.mNeedsZeroParam = sp5c.mNeedsZeroParam;
-    func_02074c90(&sp5c, 0, 0, 0);
-    func_02074bd4(&sp5c, 1);
+    AddCommandListTranslate(&sp5c, 0, 0, 0);
+    AddCommandListMtxMode(&sp5c, 1);
     AddCommandListPolygonAttr(&sp5c, 0, 0, 3, a4, a5, 0);
     mUnk_74 = FinishCommandList(&sp5c);
     DC_StoreRange(mUnk_0c, mUnk_74);
@@ -1073,10 +1073,10 @@ void CLargeBmpMapLayerPlane::func_0201582c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a
             AddCommandListTexCoord(&sp5c, 0x10000, 0);
             AddCommandListVertexXy(&sp5c, 0x10, 0);
             AddCommandListEnd(&sp5c);
-            func_02074bd4(&sp5c, 1);
-            func_02074c90(&sp5c, 0, 0x10, 0);
+            AddCommandListMtxMode(&sp5c, 1);
+            AddCommandListTranslate(&sp5c, 0, 0x10, 0);
         }
-        func_02074c90(&sp5c, 0x10, -mUnk_ea, 0);
+        AddCommandListTranslate(&sp5c, 0x10, -mUnk_ea, 0);
     }
     mUnk_78 = FinishCommandList(&sp5c);
     DC_StoreRange(mUnk_6c, mUnk_78);

@@ -16,47 +16,47 @@ s32 UnpackAnimBankFile(NNSG2dBinaryFileHeader *file, AnimBank **bank) {
     return 1;
 }
 
-s32 UnpackAnimBankFileWrapper(NNSG2dBinaryFileHeader *a0, AnimBank **a1) {
-    return UnpackAnimBankFile(a0, a1);
+s32 UnpackAnimBankFileWrapper(NNSG2dBinaryFileHeader *file, AnimBank **bank) {
+    return UnpackAnimBankFile(file, bank);
 }
 
-void NNS_G2dUnpackNAN(AnimBank *v1) {
-    s32 v9;
+void NNS_G2dUnpackNAN(AnimBank *bank) {
+    s32 offset;
     u16 i;
     u16 j;
-    NNSG2dAnimSequenceData *v2;
-    NNSG2dAnimFrameData *v3;
-    u32 v8;
-    ExtendedAnimAttrBank *v5;
+    NNSG2dAnimSequenceData *sequences;
+    NNSG2dAnimFrameData *frames;
+    u32 contents;
+    ExtendedAnimAttrBank *extendedData;
     u32 k;
     u32 l;
 
-    v1->mPSequenceArrayHead = OFFSET_PTR(NNSG2dAnimSequenceData, v1->mPSequenceArrayHead, (u32) v1);
-    v1->mPFrameArrayHead = OFFSET_PTR(NNSG2dAnimFrameData, v1->mPFrameArrayHead, (u32) v1);
-    v1->mPAnimContents = OFFSET_PTR(NNSG2dAnimDataSRT, v1->mPAnimContents, (u32) v1);
-    v2 = v1->mPSequenceArrayHead;
-    v8 = (u32) v1->mPAnimContents;
-    v3 = v1->mPFrameArrayHead;
-    for (i = 0; i < v1->mNumSequences; i++) {
-        v9 = (s32) v2[i].mPAnmFrameArray;
-        v2[i].mPAnmFrameArray = OFFSET_PTR(NNSG2dAnimFrameData, v3, v9);
-        for (j = 0; j < v2[i].mNumFrames; j++) {
-            v2[i].mPAnmFrameArray[j].mPContent =
-                (u32) OFFSET_PTR(void, v8, (u32) v2[i].mPAnmFrameArray[(u32) j].mPContent);
+    bank->mPSequenceArrayHead = OFFSET_PTR(NNSG2dAnimSequenceData, bank->mPSequenceArrayHead, (u32) bank);
+    bank->mPFrameArrayHead = OFFSET_PTR(NNSG2dAnimFrameData, bank->mPFrameArrayHead, (u32) bank);
+    bank->mPAnimContents = OFFSET_PTR(NNSG2dAnimDataSRT, bank->mPAnimContents, (u32) bank);
+    sequences = bank->mPSequenceArrayHead;
+    contents = (u32) bank->mPAnimContents;
+    frames = bank->mPFrameArrayHead;
+    for (i = 0; i < bank->mNumSequences; i++) {
+        offset = (s32) sequences[i].mPAnmFrameArray;
+        sequences[i].mPAnmFrameArray = OFFSET_PTR(NNSG2dAnimFrameData, frames, offset);
+        for (j = 0; j < sequences[i].mNumFrames; j++) {
+            sequences[i].mPAnmFrameArray[j].mPContent =
+                (u32) OFFSET_PTR(void, contents, (u32) sequences[i].mPAnmFrameArray[(u32) j].mPContent);
         }
     }
-    if (v1->mExtendedData == NULL) {
+    if (bank->mExtendedData == NULL) {
         return;
     }
-    v1->mExtendedData = OFFSET_PTR(void, v1->mExtendedData, (u32) v1);
-    v5 = OFFSET_PTR(ExtendedAnimAttrBank, v1->mExtendedData, 8);
-    v5->mSequenceAttrs = OFFSET_PTR(ExtendedAnimSequenceAttr, v5->mSequenceAttrs, (u32) v5);
-    for (k = 0; k < v5->mNumSequences; k++) {
-        ExtendedAnimSequenceAttr *v7 = &v5->mSequenceAttrs[k];
-        v7->mAttributes = OFFSET_PTR(void, v7->mAttributes, (u32) v5);
-        v7->mFrameAttributes = OFFSET_PTR(u32, v7->mFrameAttributes, (u32) v5);
-        for (l = 0; l < v7->mNumFrames; l++) {
-            *(u32 *) ((u8 *) v7->mFrameAttributes + l * 4) += (u32) v5;
+    bank->mExtendedData = OFFSET_PTR(void, bank->mExtendedData, (u32) bank);
+    extendedData = OFFSET_PTR(ExtendedAnimAttrBank, bank->mExtendedData, 8);
+    extendedData->mSequenceAttrs = OFFSET_PTR(ExtendedAnimSequenceAttr, extendedData->mSequenceAttrs, (u32) extendedData);
+    for (k = 0; k < extendedData->mNumSequences; k++) {
+        ExtendedAnimSequenceAttr *sequenceAttr = &extendedData->mSequenceAttrs[k];
+        sequenceAttr->mAttributes = OFFSET_PTR(void, sequenceAttr->mAttributes, (u32) extendedData);
+        sequenceAttr->mFrameAttributes = OFFSET_PTR(u32, sequenceAttr->mFrameAttributes, (u32) extendedData);
+        for (l = 0; l < sequenceAttr->mNumFrames; l++) {
+            *(u32 *) ((u8 *) sequenceAttr->mFrameAttributes + l * 4) += (u32) extendedData;
         }
     }
 }

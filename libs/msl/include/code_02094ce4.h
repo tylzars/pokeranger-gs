@@ -16,8 +16,8 @@ struct CatchBlock {
 extern "C" {
 #endif
 
-void StoreCaughtException(ThrowState *a0, s32 a1, s32 a2);
-void DispatchThrow(ThrowState *a0);
+void StoreCaughtException(ThrowState *state, s32 recordOffset, s32 baseOffset);
+void DispatchThrow(ThrowState *state);
 
 #ifdef __cplusplus
 }

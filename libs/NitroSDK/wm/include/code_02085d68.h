@@ -5,13 +5,13 @@
 #include "code_02085794.h"
 
 typedef struct {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mApiid;
     /* 02 */ u8 mUnk_02[2];
-    /* 04 */ void *mUnk_04;
-    /* 08 */ u8 mUnk_08[0x18];
-    /* 20 */ u32 mUnk_20;
+    /* 04 */ void *mPInfo;
+    /* 08 */ u8 mSsid[0x18];
+    /* 20 */ u32 mPowerSave;
     /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
+    /* 26 */ u16 mAuthMode;
 } WMConnectMsg;
 
 #ifdef __cplusplus

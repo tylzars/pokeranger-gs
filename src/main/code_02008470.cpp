@@ -361,7 +361,7 @@ void LoadFontFile(struct Unk02008cdcZ *a0, s32 a1) {
     v2 = v1->mUnk_08;
     data_020aa2d4->func_02002960(0, "TextFont.cpp", 0x31, __FUNCTION__);
     v1->func_v0(&a0->mUnk_04, a0->mUnk_00, 0, 0);
-    func_0206ab68(&a0->mUnk_1c, a0->mUnk_04.mUnk_0c);
+    InitFontUtf8(&a0->mUnk_1c, a0->mUnk_04.mUnk_0c);
     data_020aa2d4->func_02002960(v2, "TextFont.cpp", 0x3f, __FUNCTION__);
 }
 

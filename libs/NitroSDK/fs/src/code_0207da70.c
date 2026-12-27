@@ -119,7 +119,7 @@ const u8 data_020a18b4[0x40] = {
 };
 DigestKey data_020a9834 = {data_020a18b4, sizeof(data_020a18b4)};
 
-u32 FSi_CompareDigest(const OverlayDigest *v1, const u8 *v2, u32 v3) {
+u32 FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size) {
     u8 d[0x14];
     u8 e[0x40];
     u32 f;
@@ -127,11 +127,11 @@ u32 FSi_CompareDigest(const OverlayDigest *v1, const u8 *v2, u32 v3) {
 
     MI_CpuFill8(d, 0, sizeof(d));
     MI_CpuCopy8(data_020a9834.mBytes, e, data_020a9834.mLength);
-    DGT_Hash2CalcHmac((s32) d, (s32) v2, (s32) v3, (s32) e, (s32) data_020a9834.mLength);
+    DGT_Hash2CalcHmac((s32) d, (s32) data, (s32) size, (s32) e, (s32) data_020a9834.mLength);
     f = 0;
     g = d;
     do {
-        if (*g != *((u32 *) ((u8 *) v1 + f))) {
+        if (*g != *((u32 *) ((u8 *) expected + f))) {
             break;
         }
         f = (u32) (f + 4);

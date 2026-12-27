@@ -29,7 +29,7 @@ static inline BOOL GetStrmPlayPositionMs_inline(NNSSndStrmPlayer *const *v1) {
 extern "C" {
 #endif
 
-void StartPreparedStrm(NNSSndStrmPlayer **v1);
+void StartPreparedStrm(NNSSndStrmPlayer **handle);
 
 #ifdef __cplusplus
 }
@@ -51,8 +51,8 @@ BOOL StartStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo
 extern "C" {
 #endif
 
-void StopStrmHandle(NNSSndStrmPlayer **v1, s32 a1);
-void SetStrmHandleChannelPan(NNSSndStrmPlayer **v1, s32 a1, s32 a2);
+void StopStrmHandle(NNSSndStrmPlayer **handle, s32 fadeSteps);
+void SetStrmHandleChannelPan(NNSSndStrmPlayer **handle, s32 channel, s32 pan);
 
 #ifdef __cplusplus
 }
@@ -65,7 +65,7 @@ extern "C" {
 #endif
 
 void ReleaseStrmHandle(NNSSndStrmPlayer **handle);
-s32 GetStrmPlayPositionMs(NNSSndStrmPlayer **v1);
+s32 GetStrmPlayPositionMs(NNSSndStrmPlayer **handle);
 void NNSi_SndArcStrmMain(void);
 NNSSndStrmPlayer *AllocStrmPlayer(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority);
 
@@ -91,8 +91,8 @@ void FreePlayer(NNSSndStrmPlayer *player);
 extern "C" {
 #endif
 
-BOOL PrepareStrmEx(NNSSndStrmPlayer **v1, StrmInfo *a1, s32 v2, s32 v3, s32 v4, u32 v5, void (*a6)(...), s32 a7,
-                   s32 (*a8)(s32 a, void *b, void *c, s32 d), s32 a9);
+BOOL PrepareStrmEx(NNSSndStrmPlayer **handle, StrmInfo *info, s32 playerNo, s32 priority, s32 strmNo, u32 offsetMs, void (*callback)(...), s32 callbackArg,
+                   s32 (*nextCallback)(s32 a, void *b, void *c, s32 d), s32 nextArg);
 void StopStrmPlayer(NNSSndStrmPlayer *player, s32 fadeSteps);
 void ForceStopStrm_(NNSSndStrmPlayer *player);
 void ShutdownPlayer_(NNSSndStrmPlayer *player);

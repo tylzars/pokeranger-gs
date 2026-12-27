@@ -96,7 +96,7 @@ enum func_ov027_020d95e0_inline_enum { func_ov027_020d95e0_inline_enum_0, func_o
 
 void ReceiveLinkReply(WirelessMessage *a0) {
     struct LinkTransfer *v1;
-    struct Unkov027_020da9fc *v2;
+    struct LinkPacket *v2;
     enum func_ov027_020d95e0_inline_enum a;
 
     v1 = GetTransfer();
@@ -131,7 +131,7 @@ void ReceiveLinkNotice(WirelessMessage *a0) {
     struct LinkMember *v5;
     s32 v4;
     struct LinkMember *v3;
-    struct Unkov027_020da9fc *v2;
+    struct LinkPacket *v2;
     struct LinkTransfer *v1;
 
     v1 = GetTransfer();
@@ -171,7 +171,7 @@ void ReceiveLinkNotice(WirelessMessage *a0) {
 
 void ReceiveLinkData(WirelessMessage *a0) {
     struct LinkTransfer *v1;
-    struct Unkov027_020da9fc *v4;
+    struct LinkPacket *v4;
 
     v1 = GetTransfer();
     if (v1->mPacketType == 0xfd) {
@@ -421,10 +421,10 @@ void InitWirelessLink(struct LinkParams *a0, void *a1) {
     v2->mEnded = v10;
     v2->mGameInfo.mFixedHeader.mMagic = 0xf;
     v2->mGameInfo.mFixedHeader.mVersion = 1;
-    v2->mGameInfo.mFixedHeader.mUnk_00_12 = 1;
+    v2->mGameInfo.mFixedHeader.mScrambled = 1;
     v2->mGameInfo.mCallerHeader.mMagic = a0->mHeader.mMagic;
     v2->mGameInfo.mCallerHeader.mVersion = a0->mHeader.mVersion;
-    v2->mGameInfo.mCallerHeader.mUnk_00_12 = a0->mHeader.mUnk_00_12;
+    v2->mGameInfo.mCallerHeader.mScrambled = a0->mHeader.mScrambled;
     v2->mGameInfo.mCallerHeader.mMatchId = a0->mHeader.mMatchId;
     v13 = a0->mFirstWords;
     v14 = a0->mSecondWords;
@@ -435,9 +435,9 @@ void InitWirelessLink(struct LinkParams *a0, void *a1) {
     }
     v2->mSsid = v2->mGameInfo;
     ClearTransferMode();
-    GetTransfer()->mSendPacket = (struct Unkov027_020da9fc *) v9;
+    GetTransfer()->mSendPacket = (struct LinkPacket *) v9;
     v9 += v2->mSendBufferSize;
-    GetTransfer()->mReceivePacket = (struct Unkov027_020da9fc *) v9;
+    GetTransfer()->mReceivePacket = (struct LinkPacket *) v9;
     WM_GetNextTgid();
 }
 

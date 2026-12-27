@@ -14,7 +14,7 @@ static inline BOOL IsBootedFromMultiboot(void) {
 }
 
 // Stops everything that runs, tells the other processor and starts the game again with a parameter.
-s32 StopDmaSendPxiThenWaitForReset(s32 a0) {
+s32 StopDmaSendPxiThenWaitForReset(s32 resetParameter) {
     if (IsBootedFromMultiboot()) {
         OS_Terminate();
     }
@@ -25,7 +25,7 @@ s32 StopDmaSendPxiThenWaitForReset(s32 a0) {
     MI_StopDma(1);
     MI_StopDma(2);
     MI_StopDma(3);
-    *(vu32 *) 0x027ffc20 = a0;
+    *(vu32 *) 0x027ffc20 = resetParameter;
     SendPxiWordUntilResultZero(0x10);
     // clang-format off
     asm {

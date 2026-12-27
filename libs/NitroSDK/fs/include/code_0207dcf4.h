@@ -17,7 +17,7 @@ typedef struct DigestKey {
 extern "C" {
 #endif
 
-u32 FSi_CompareDigest(const OverlayDigest *v1, const u8 *v2, u32 v3);
+u32 FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size);
 void FS_StartOverlay(FSOverlayInfo *info);
 
 #ifdef __cplusplus

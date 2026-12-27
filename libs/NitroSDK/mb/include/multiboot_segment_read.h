@@ -20,7 +20,7 @@ extern "C" {
 #endif
 
 void MBi_MakeDownloadFileInfo(MBDownloadFileInfo *record, SegmentBuffer *source);
-s32 MB_RegisterFile(MBGameRegistry *a0, SegmentBuffer *a1);
+s32 MB_RegisterFile(MBGameRegistry *registry, SegmentBuffer *source);
 
 #ifdef __cplusplus
 }

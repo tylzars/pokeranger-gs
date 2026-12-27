@@ -40,19 +40,19 @@ typedef struct {
 } WMStatus;
 
 typedef struct {
-    /* 000 */ u32 mUnk_000;
+    /* 000 */ u32 mWM7;
     /* 004 */ WMStatus *st;
     /* 008 */ u8 mUnk_008[4];
-    /* 00c */ void *mUnk_00c;
-    /* 010 */ void *mUnk_010;
-    /* 014 */ u16 mUnk_014;
-    /* 016 */ u16 mUnk_016;
+    /* 00c */ void *mRequestArea;
+    /* 010 */ void *mMessageArea;
+    /* 014 */ u16 mDmaNo;
+    /* 016 */ u16 mScanOnlyFlag;
     /* 018 */ WMCallback cbTable[0x2c];
-    /* 0c8 */ WMCallback mUnk_0c8;
+    /* 0c8 */ WMCallback mIndicationCallback;
     /* 0cc */ WMCallback indCb[16];
     /* 10c */ void *indArg[16];
     /* 14c */ u32 bitmap;
-    /* 150 */ u16 mUnk_150;
+    /* 150 */ u16 mMyAid;
 } WMArm9Buf;
 
 typedef struct {
@@ -68,7 +68,7 @@ extern WMState wmInitialized;
 void CARD_TerminateForPulledOut(void);
 void CARDi_CheckPulledOutCore(u32 id);
 void CARDi_SendtoPxi(u32 data, u32 wait);
-s32 WM_Init(void *a0, u16 a1);
+s32 WM_Init(void *wmSysBuf, u16 dmaNo);
 
 #ifdef __cplusplus
 }

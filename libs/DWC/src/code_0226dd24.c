@@ -1,28 +1,28 @@
 #include "code_0226dd24.h"
 
-u8 MarkSkipSearchEntries(ACWORK *a0) {
+u8 MarkSkipSearchEntries(ACWORK *work) {
     int i;
     u8 n;
 
     n = 0;
-    for (i = 0; i < a0->mFindListNum; i++) {
-        if (a0->mFindList[i].mState == 0 && a0->mBssDesc[i].mChannel - 1 != a0->mFindList[i].mChannel) {
-            a0->mFindList[i].mUnk_03_7 = 0;
+    for (i = 0; i < work->mFindListNum; i++) {
+        if (work->mFindList[i].mState == 0 && work->mBssDesc[i].mChannel - 1 != work->mFindList[i].mChannel) {
+            work->mFindList[i].mSkipSearch = 0;
             n++;
         } else {
-            a0->mFindList[i].mUnk_03_7 = 1;
+            work->mFindList[i].mSkipSearch = 1;
         }
     }
     return n;
 }
 
-u8 GetFirstSearchIndex(ACWORK *a0) {
+u8 GetFirstSearchIndex(ACWORK *work) {
     u8 i;
     u8 r;
 
     r = 0;
-    for (i = 0; i < a0->mFindListNum; i++) {
-        if (a0->mFindList[i].mUnk_03_7 == 0) {
+    for (i = 0; i < work->mFindListNum; i++) {
+        if (work->mFindList[i].mSkipSearch == 0) {
             r = i;
             break;
         }

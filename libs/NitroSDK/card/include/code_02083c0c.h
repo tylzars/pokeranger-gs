@@ -45,7 +45,7 @@ int CARDi_TryReadCardDma(CARDRomStat *romStat);
 void CARDi_ReadCard(CARDRomStat *romStat);
 u32 CARDi_ReadRomIDCore(void);
 void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon);
-void CARDi_ReadRom(u32 a0, u32 a1, void *a2, u32 a3, void (*a4)(void *), void *a5, int a6);
+void CARDi_ReadRom(u32 dma, u32 src, void *dst, u32 len, void (*callback)(void *), void *callbackArg, int isAsync);
 void CARD_Init(void);
 
 #ifdef __cplusplus

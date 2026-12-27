@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-u32 PMi_SendLEDPatternCommand(u32 a0);
-u32 PM_GetLEDPattern(u32 *a0);
+u32 PMi_SendLEDPatternCommand(u32 pattern);
+u32 PM_GetLEDPattern(u32 *patternBuf);
 
 #ifdef __cplusplus
 }

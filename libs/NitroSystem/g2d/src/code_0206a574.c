@@ -17,51 +17,51 @@ void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *ctrl) {
     ctrl->mScaleY = 0x1000;
 }
 
-void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *a0) {
-    union AnimContent *v1;
-    NNSG2dCellDataBank *v2;
-    s32 v3;
-    NNSG2dVramTransferData *v4;
-    u32 v5;
-    NNSG2dCellVramTransferData *v7;
+void ApplyCurrentAnimResult_(struct NNSG2dCellAnimation *cellAnim) {
+    union AnimContent *animResult;
+    NNSG2dCellDataBank *cellBank;
+    s32 animType;
+    NNSG2dVramTransferData *vramData;
+    u32 valid;
+    NNSG2dCellVramTransferData *transferData;
 
-    if (a0->mAnimCtrl.mShownFrame->mFrames == 0) {
+    if (cellAnim->mAnimCtrl.mShownFrame->mFrames == 0) {
         return;
     }
-    NNS_G2dGetAnimCtrlCurrentElement(&a0->mAnimCtrl);
-    v1 = NNS_G2dGetAnimCtrlCurrentElement(&a0->mAnimCtrl);
-    v2 = a0->mPCellDataBank;
-    a0->mPCurrentCell = NNS_G2dGetCellDataByIdx(v2, v1->mSrt.mIndex);
-    v3 = a0->mAnimCtrl.mPAnimSequence->mAnimType & 0xff;
-    NNSi_G2dSrtcInitControl(&a0->mSrtCtrl, 1);
-    if (v3 != 0) {
-        if (v3 == 2) {
-            NNSi_G2dSrtcSetTrans(&a0->mSrtCtrl, v1->mTrans.mPx, v1->mTrans.mPy);
+    NNS_G2dGetAnimCtrlCurrentElement(&cellAnim->mAnimCtrl);
+    animResult = NNS_G2dGetAnimCtrlCurrentElement(&cellAnim->mAnimCtrl);
+    cellBank = cellAnim->mPCellDataBank;
+    cellAnim->mPCurrentCell = NNS_G2dGetCellDataByIdx(cellBank, animResult->mSrt.mIndex);
+    animType = cellAnim->mAnimCtrl.mPAnimSequence->mAnimType & 0xff;
+    NNSi_G2dSrtcInitControl(&cellAnim->mSrtCtrl, 1);
+    if (animType != 0) {
+        if (animType == 2) {
+            NNSi_G2dSrtcSetTrans(&cellAnim->mSrtCtrl, animResult->mTrans.mPx, animResult->mTrans.mPy);
         } else {
-            NNSi_G2dSrtcSetSRTScale(&a0->mSrtCtrl, v1->mSrt.mSx, v1->mSrt.mSy);
-            NNSi_G2dSrtcSetSRTRotZ(&a0->mSrtCtrl, v1->mSrt.mRotZ);
-            NNSi_G2dSrtcSetTrans(&a0->mSrtCtrl, v1->mSrt.mPx, v1->mSrt.mPy);
+            NNSi_G2dSrtcSetSRTScale(&cellAnim->mSrtCtrl, animResult->mSrt.mSx, animResult->mSrt.mSy);
+            NNSi_G2dSrtcSetSRTRotZ(&cellAnim->mSrtCtrl, animResult->mSrt.mRotZ);
+            NNSi_G2dSrtcSetTrans(&cellAnim->mSrtCtrl, animResult->mSrt.mPx, animResult->mSrt.mPy);
         }
     }
-    v4 = v2->mPVramTransferData;
-    v5 = v4 != 0;
-    if (v5 == 0) {
+    vramData = cellBank->mPVramTransferData;
+    valid = vramData != 0;
+    if (valid == 0) {
         return;
     }
-    v5 = ApplyCurrentAnimResult__inline(a0);
-    if (v5 == 0) {
+    valid = ApplyCurrentAnimResult__inline(cellAnim);
+    if (valid == 0) {
         return;
     }
-    v7 = v4->mPCellTransferDataArray + v1->mSrt.mIndex;
-    NNS_G2dSetCellTransferStateRequested(a0->mCellTransferStateHandle, v7->mSrcDataOffset, v7->mSzByte);
+    transferData = vramData->mPCellTransferDataArray + animResult->mSrt.mIndex;
+    NNS_G2dSetCellTransferStateRequested(cellAnim->mCellTransferStateHandle, transferData->mSrcDataOffset, transferData->mSzByte);
 }
 
-void NNS_G2dInitCellAnimation(struct NNSG2dCellAnimation *a0, NNSG2dAnimSequenceData *a1, NNSG2dCellDataBank *a2) {
-    a0->mPCellDataBank = a2;
-    a0->mCellTransferStateHandle = -1;
-    NNSi_G2dSrtcInitControl(&a0->mSrtCtrl, 1);
-    NNS_G2dInitAnimCtrl(&a0->mAnimCtrl);
-    NNS_G2dSetCellAnimationSequence(a0, a1);
+void NNS_G2dInitCellAnimation(struct NNSG2dCellAnimation *cellAnim, NNSG2dAnimSequenceData *animSeq, NNSG2dCellDataBank *cellDataBank) {
+    cellAnim->mPCellDataBank = cellDataBank;
+    cellAnim->mCellTransferStateHandle = -1;
+    NNSi_G2dSrtcInitControl(&cellAnim->mSrtCtrl, 1);
+    NNS_G2dInitAnimCtrl(&cellAnim->mAnimCtrl);
+    NNS_G2dSetCellAnimationSequence(cellAnim, animSeq);
 }
 
 void NNS_G2dSetCellAnimationSequence(struct NNSG2dCellAnimation *cellAnim, NNSG2dAnimSequenceData *animSeq) {
@@ -182,6 +182,6 @@ u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDa
 
 struct CellTransferStateManager data_020c2230;
 
-NNSG2dCellTransferState *NNSi_G2dGetCellTransferState(u32 a0) {
-    return data_020c2230.mStates + a0;
+NNSG2dCellTransferState *NNSi_G2dGetCellTransferState(u32 handle) {
+    return data_020c2230.mStates + handle;
 }

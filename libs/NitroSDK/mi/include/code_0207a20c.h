@@ -26,7 +26,7 @@ typedef struct MICompressionHeader {
     /* 00 */ u32 mDestSize : 24;
 } MICompressionHeader;
 
-// State of a run-length expansion done in steps (func_0207a338).
+// State of a run-length expansion done in steps (ReadUncompRunLength8).
 typedef struct RunLengthDecompressionState {
     /* 00 */ u8 *mDestp;
     /* 04 */ s32 mDestCount;
@@ -49,7 +49,7 @@ typedef struct MIUncompContextLZ {
     /* 12 */ u8 mExFormat;
 } MIUncompContextLZ;
 
-// State of a Huffman expansion done in steps (func_0207a570).
+// State of a Huffman expansion done in steps (ReadUncompHuffman).
 typedef struct HuffmanDecompressionState {
     /* 00 */ u8 *mDestp;
     /* 04 */ s32 mDestCount;
@@ -70,12 +70,12 @@ struct Unk020aa2e0;
 extern "C" {
 #endif
 
-void func_0207a280(RunLengthDecompressionState *context, u8 *dest, const MICompressionHeader *header);
+void InitRunLengthUncompContext(RunLengthDecompressionState *context, u8 *dest, const MICompressionHeader *header);
 void MI_InitUncompContextLZ(MIUncompContextLZ *context, u8 *dest, const MICompressionHeader *header);
-void func_0207a2f0(HuffmanDecompressionState *context, u8 *dest, const MICompressionHeader *header);
-s32 func_0207a338(RunLengthDecompressionState *context, struct Unk020aa2e0 *data, s32 len);
+void InitHuffmanUncompContext(HuffmanDecompressionState *context, u8 *dest, const MICompressionHeader *header);
+s32 ReadUncompRunLength8(RunLengthDecompressionState *context, struct Unk020aa2e0 *data, s32 len);
 s32 MI_ReadUncompLZ8(MIUncompContextLZ *context, u8 *data, s32 len);
-s32 func_0207a570(HuffmanDecompressionState *context, void *data, s32 len);
+s32 ReadUncompHuffman(HuffmanDecompressionState *context, void *data, s32 len);
 
 #ifdef __cplusplus
 }

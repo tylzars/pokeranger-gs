@@ -257,7 +257,7 @@ void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
     }
 }
 
-void CARDi_ReadRom(u32 a0, u32 a1, void *a2, u32 a3, void (*a4)(void *), void *a5, int a6) {
+void CARDi_ReadRom(u32 dma, u32 src, void *dst, u32 len, void (*callback)(void *), void *callbackArg, int isAsync) {
     CARDRomStat *r = &gRomReadState;
     CARDiCommon *common = &gAccessState;
     u32 e;
@@ -267,24 +267,24 @@ void CARDi_ReadRom(u32 a0, u32 a1, void *a2, u32 a3, void (*a4)(void *), void *a
         OS_SleepThread(&common->mBusyQ);
     }
     common->mFlag |= ACCESS_FLAG_BUSY;
-    common->mCallback = a4;
-    common->mCallbackArg = a5;
+    common->mCallback = callback;
+    common->mCallbackArg = callbackArg;
     OS_RestoreInterrupts(e);
-    common->mDma = a0;
-    common->mDst = a2;
-    common->mSrc = a1 + *(u32 *) gRomBaseOffset;
-    common->mLen = a3;
-    if (a0 <= 3) {
-        MI_StopDma(a0);
+    common->mDma = dma;
+    common->mDst = dst;
+    common->mSrc = src + *(u32 *) gRomBaseOffset;
+    common->mLen = len;
+    if (dma <= 3) {
+        MI_StopDma(dma);
     }
     if (CARDi_TryReadCardDma(r)) {
-        if (a6) {
+        if (isAsync) {
             return;
         }
         CARD_WaitRomAsync();
         return;
     }
-    if (a6) {
+    if (isAsync) {
         CARDi_SetTask(CARDi_ReadRomSyncCore);
         return;
     }

@@ -568,7 +568,7 @@ u32 GX_DisableBankForSubOBJExtPltt(void) {
     return disableBankForX_(&gVramBankMasks.mSubObjExtPltt);
 }
 
-s32 func_02074474(void) {
+s32 GetBgVramBanks(void) {
     return gVramBankMasks.mBg;
 }
 

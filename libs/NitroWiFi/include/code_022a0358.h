@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 ExecSetSocketSslCommand(s32 a0, s32 a1);
+s32 ExecSetSocketSslCommand(s32 socket, s32 httpsState);
 void CPS_Startup(CPSConfig *config);
 void CPS_SetScavengerCallback(void (*callback)(void));
 

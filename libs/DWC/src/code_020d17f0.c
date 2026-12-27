@@ -9,23 +9,23 @@ s32 WhIsError(void);
 s32 WhEndScan(void);
 
 s32 UpdateLinkShutDown(void) {
-    if (data_ov027_020eac94.mWork == 0) {
+    if (gLinkState.mWork == 0) {
         return 1;
     }
-    switch (data_ov027_020eac94.mWork->mShutDownStep) {
+    switch (gLinkState.mWork->mShutDownStep) {
         case 0:
             if (WhIsScanning() != 0) {
                 WhEndScan();
-                data_ov027_020eac94.mWork->mShutDownStep = 1;
+                gLinkState.mWork->mShutDownStep = 1;
             } else if (WhIsBusy() == 0) {
                 WhFinalize();
-                data_ov027_020eac94.mWork->mShutDownStep = 2;
+                gLinkState.mWork->mShutDownStep = 2;
             }
             break;
         case 1:
             if (WhIsBusy() == 0) {
                 WhFinalize();
-                data_ov027_020eac94.mWork->mShutDownStep = 2;
+                gLinkState.mWork->mShutDownStep = 2;
             }
             break;
         case 2:
@@ -33,7 +33,7 @@ s32 UpdateLinkShutDown(void) {
                 return 1;
             }
             if (WhIsError() != 0) {
-                data_ov027_020eac94.mWork->mShutDownStep = 1;
+                gLinkState.mWork->mShutDownStep = 1;
             }
             break;
     }
@@ -41,11 +41,11 @@ s32 UpdateLinkShutDown(void) {
 }
 
 s32 EndLink(void) {
-    struct ConnectionWork *v1;
+    struct ConnectionWork *work;
 
-    v1 = data_ov027_020eac94.mWork;
-    if (v1 != 0 && v1->mEndState == 0) {
-        v1->mEndState = 1;
+    work = gLinkState.mWork;
+    if (work != 0 && work->mEndState == 0) {
+        work->mEndState = 1;
         WhFinalize();
         return 1;
     }

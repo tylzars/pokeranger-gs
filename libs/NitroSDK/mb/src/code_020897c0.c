@@ -49,13 +49,13 @@ struct GameInfoList data_020c9a60;
 struct GameInfoBlock gGameInfoBlock __attribute__((aligned(32)));
 u8 data_020c9b10[0x59f0];
 
-void MB_AddGameInfo(GameInfoEntry *a0) {
+void MB_AddGameInfo(GameInfoEntry *newEntry) {
     GameInfoEntry *v1;
     GameInfoEntry *v2;
 
     v1 = data_020c9a60.mFirst;
     if (v1 == 0) {
-        data_020c9a60.mFirst = a0;
+        data_020c9a60.mFirst = newEntry;
     } else {
         v2 = v1->mNext;
         if (v2 != 0) {
@@ -64,9 +64,9 @@ void MB_AddGameInfo(GameInfoEntry *a0) {
                 v2 = v1->mNext;
             } while (v2 != 0);
         }
-        v1->mNext = a0;
+        v1->mNext = newEntry;
     }
-    a0->mNext = 0;
+    newEntry->mNext = 0;
 }
 
 void MB_InitSendGameInfoStatus(void) {
@@ -85,11 +85,11 @@ void MBi_ClearSendStatus(void) {
     data_020c9a60.mNextSequence = 0;
 }
 
-void MBi_SendFixedBeacon(u32 a0, u16 a1, u8 a2);
-void MBi_SendVolatBeacon(u32 a0, u16 a1, u8 a2);
+void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u8 attr);
+void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u8 attr);
 s32 MBi_ReadyBeaconSendStatus();
 
-void MB_SendGameInfoBeacon(u32 a0, u16 a1, u8 a2) {
+void MB_SendGameInfoBeacon(u32 ggid, u16 tgid, u8 attr) {
     while (TRUE) {
         switch (data_020c9a60.mState) {
             case 0:
@@ -102,13 +102,13 @@ void MB_SendGameInfoBeacon(u32 a0, u16 a1, u8 a2) {
                 MBi_InitSendFixedBeacon();
                 break;
             case 3:
-                MBi_SendFixedBeacon(a0, a1, a2);
+                MBi_SendFixedBeacon(ggid, tgid, attr);
                 return;
             case 4:
                 MBi_InitSendVolatBeacon();
                 break;
             case 5:
-                MBi_SendVolatBeacon(a0, a1, a2);
+                MBi_SendVolatBeacon(ggid, tgid, attr);
                 return;
             case 6:
                 continue;
@@ -119,21 +119,21 @@ void MB_SendGameInfoBeacon(u32 a0, u16 a1, u8 a2) {
 }
 
 s32 MBi_ReadyBeaconSendStatus(void) {
-    GameInfoEntry *v1;
-    GameInfoEntry *v2;
-    s32 v3;
+    GameInfoEntry *entry;
+    GameInfoEntry *currentEntry;
+    s32 ggid;
 
-    v1 = data_020c9a60.mFirst;
-    if (v1 == 0) {
-        v3 = MBi_GetGgid();
-        WM_SetGameInfo(0, &gGameInfoBlock, sizeof(gGameInfoBlock), v3, MBi_GetTgid(), 8);
+    entry = data_020c9a60.mFirst;
+    if (entry == 0) {
+        ggid = MBi_GetGgid();
+        WM_SetGameInfo(0, &gGameInfoBlock, sizeof(gGameInfoBlock), ggid, MBi_GetTgid(), 8);
         return 0;
     }
-    v2 = data_020c9a60.mCurrent;
-    if (v2 == 0 || (v1 = v2->mNext) == 0) {
-        v1 = data_020c9a60.mFirst;
+    currentEntry = data_020c9a60.mCurrent;
+    if (currentEntry == 0 || (entry = currentEntry->mNext) == 0) {
+        entry = data_020c9a60.mFirst;
     }
-    data_020c9a60.mCurrent = v1;
+    data_020c9a60.mCurrent = entry;
     MBi_ClearSendStatus();
     data_020c9a60.mSeqNoVolat = data_020c9a60.mCurrent->mSeqNoVolat;
     data_020c9a60.mState = 2;
@@ -157,14 +157,14 @@ void MBi_InitSendFixedBeacon(void) {
     data_020c9a60.mState = 3;
 }
 
-void MBi_SendFixedBeacon(u32 a0, u16 a1, u8 a2) {
-    u8 *v1;
+void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u8 attr) {
+    u8 *dataEnd;
 
-    v1 = &data_020c9a60.mCurrent->mNowPlayerNum;
-    if (data_020c9a60.mSrcp + 0x62 <= v1) {
+    dataEnd = &data_020c9a60.mCurrent->mNowPlayerNum;
+    if (data_020c9a60.mSrcp + 0x62 <= dataEnd) {
         gGameInfoBlock.mSize = 0x62;
     } else {
-        gGameInfoBlock.mSize = v1 - data_020c9a60.mSrcp;
+        gGameInfoBlock.mSize = dataEnd - data_020c9a60.mSrcp;
         {
             u8 n = gGameInfoBlock.mSize;
             MIi_CpuClear16(0, gGameInfoBlock.mData + n, 0x62 - n);
@@ -187,7 +187,7 @@ void MBi_SendFixedBeacon(u32 a0, u16 a1, u8 a2) {
     } else {
         data_020c9a60.mState = 4;
     }
-    WM_SetGameInfo(0, &gGameInfoBlock, sizeof(gGameInfoBlock), a0, a1, a2 | 3);
+    WM_SetGameInfo(0, &gGameInfoBlock, sizeof(gGameInfoBlock), ggid, tgid, attr | 3);
 }
 
 void MBi_InitSendVolatBeacon(void) {
@@ -196,10 +196,10 @@ void MBi_InitSendVolatBeacon(void) {
     data_020c9a60.mState = 5;
 }
 
-void MBi_SendVolatBeacon(u32 a0, u16 a1, u8 a2) {
+void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u8 attr) {
     s32 i;
-    s32 v1;
-    u16 v2;
+    s32 recordCount;
+    u16 pendingMask;
 
     if (data_020c9a60.mSeqNoVolat != data_020c9a60.mCurrent->mSeqNoVolat) {
         MBi_InitSendVolatBeacon();
@@ -220,27 +220,27 @@ void MBi_SendVolatBeacon(u32 a0, u16 a1, u8 a2) {
         gGameInfoBlock.mUserVolatData[i] = data_020c9a60.mCurrent->mUserVolatData[i];
     }
     MIi_CpuClear16(0, gGameInfoBlock.mMember, 0x58);
-    v1 = 0;
-    v2 = data_020c9a60.mCurrent->mBroadcastedPlayerFlag ^ data_020c9a60.mCurrent->mNowPlayerFlag;
+    recordCount = 0;
+    pendingMask = data_020c9a60.mCurrent->mBroadcastedPlayerFlag ^ data_020c9a60.mCurrent->mNowPlayerFlag;
     for (i = 0; i < 15; i++) {
-        if (v2 & (2 << i)) {
-            MIi_CpuCopy16(&data_020c9a60.mCurrent->mMember[i], &gGameInfoBlock.mMember[v1], sizeof(MBUserInfo));
-            v1++;
+        if (pendingMask & (2 << i)) {
+            MIi_CpuCopy16(&data_020c9a60.mCurrent->mMember[i], &gGameInfoBlock.mMember[recordCount], sizeof(MBUserInfo));
+            recordCount++;
             data_020c9a60.mCurrent->mBroadcastedPlayerFlag |= 2U << i;
-            if (v1 == 4) {
+            if (recordCount == 4) {
                 break;
             }
         }
     }
-    if ((u32) v1 < 4) {
-        gGameInfoBlock.mMember[v1].mPlayerNo = 0;
+    if ((u32) recordCount < 4) {
+        gGameInfoBlock.mMember[recordCount].mPlayerNo = 0;
     }
     gGameInfoBlock.mChecksum = 0;
     gGameInfoBlock.mChecksum = MBi_calc_cksum(&gGameInfoBlock.mChecksum, 0x68);
     if (data_020c9a60.mCurrent->mBroadcastedPlayerFlag == data_020c9a60.mCurrent->mNowPlayerFlag) {
         data_020c9a60.mState = 1;
     }
-    WM_SetGameInfo(NULL, &gGameInfoBlock, sizeof(gGameInfoBlock), a0, a1, a2 | 3);
+    WM_SetGameInfo(NULL, &gGameInfoBlock, sizeof(gGameInfoBlock), ggid, tgid, attr | 3);
     if (data_020c9a60.mSendVolatCallbackTimming == 1 && data_020c9a60.mSendVolatCallback != NULL) {
         data_020c9a60.mSendVolatCallback(data_020c9a60.mCurrent->mGgid);
     }

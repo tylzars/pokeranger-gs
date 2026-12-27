@@ -1,6 +1,6 @@
 #include "code_02070fdc.h"
 
-void func_02070fdc(const MtxFx43 *a0, MtxFx43 *a1, s32 a2, s32 a3, s32 a4) {
+void TranslateApplyMatrix4x3(const MtxFx43 *a0, MtxFx43 *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     s32 v3;

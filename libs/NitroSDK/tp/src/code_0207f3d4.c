@@ -14,40 +14,40 @@ s32 TP_WaitRawResult(TPData *result) {
     return 0;
 }
 
-void TP_RequestAutoSamplingStartAsync(u16 a0, u16 a1, void *a2, u16 a3) {
-    u32 v1;
-    OSIntrMode v2;
-    u32 v3;
-    void (*v4)(u32 cmd, u32 arg, u32 sampleIndex);
+void TP_RequestAutoSamplingStartAsync(u16 vcount, u16 frequence, void *samplingBufs, u16 bufSize) {
+    u32 i;
+    OSIntrMode enabled;
+    u32 sent;
+    void (*callback)(u32 cmd, u32 arg, u32 sampleIndex);
 
-    gTouchPanelState.buf = a2;
+    gTouchPanelState.buf = samplingBufs;
     gTouchPanelState.index = 0;
-    gTouchPanelState.mUnk_12 = a1;
-    gTouchPanelState.bufSize = a3;
-    for (v1 = 0; v1 < a3; v1++) {
-        gTouchPanelState.buf[v1].touch = 0;
+    gTouchPanelState.mFrequence = frequence;
+    gTouchPanelState.bufSize = bufSize;
+    for (i = 0; i < bufSize; i++) {
+        gTouchPanelState.buf[i].touch = 0;
     }
-    v2 = OS_DisableInterrupts();
-    if (PXI_SendWordByFifo(6, (a1 & 0xff) | 0x2000100, 0) < 0) {
-        v3 = 0;
+    enabled = OS_DisableInterrupts();
+    if (PXI_SendWordByFifo(6, (frequence & 0xff) | 0x2000100, 0) < 0) {
+        sent = 0;
     } else {
-        if (PXI_SendWordByFifo(6, a0 | 0x1010000, 0) < 0) {
-            v3 = 0;
+        if (PXI_SendWordByFifo(6, vcount | 0x1010000, 0) < 0) {
+            sent = 0;
         } else {
-            v3 = 1;
+            sent = 1;
         }
     }
-    if ((u8) v3 == 0) {
-        OS_RestoreInterrupts(v2);
+    if ((u8) sent == 0) {
+        OS_RestoreInterrupts(enabled);
         gTouchPanelState.err |= 2;
-        v4 = gTouchPanelState.callback;
-        if (v4 != 0) {
-            v4(1, 4, 0);
+        callback = gTouchPanelState.callback;
+        if (callback != 0) {
+            callback(1, 4, 0);
         }
     } else {
         gTouchPanelState.busy |= 2;
         gTouchPanelState.err &= ~2;
-        OS_RestoreInterrupts(v2);
+        OS_RestoreInterrupts(enabled);
     }
 }
 

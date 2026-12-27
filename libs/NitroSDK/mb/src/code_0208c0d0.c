@@ -3,57 +3,57 @@
 
 extern struct PieceState data_020cf544;
 
-u8 *MBi_SetRecvBufferFromChild(u8 *a0, struct ChildMessage *a1, u32 a2) {
-    u8 *v1;
+u8 *MBi_SetRecvBufferFromChild(u8 *bytes, struct ChildMessage *message, u32 child) {
+    u8 *result;
 
-    a1->mKind = a0[0];
-    switch (a1->mKind) {
+    message->mKind = bytes[0];
+    switch (message->mKind) {
         case 7:
-            if (IsGetAllRequestData(a2) != 0) {
-                return data_020cf544.mPieceBuffer->mDataBuf + (a2 - 1) * 32;
+            if (IsGetAllRequestData(child) != 0) {
+                return data_020cf544.mPieceBuffer->mDataBuf + (child - 1) * 32;
             }
-            a1->mUnk_02_b = a0[1];
-            if (a1->mUnk_02_b > data_020cf544.mPieceCount) {
+            message->mUnk_02_b = bytes[1];
+            if (message->mUnk_02_b > data_020cf544.mPieceCount) {
                 return 0;
             }
-            MI_CpuCopy8(a0 + 2, a1->mPieceData, data_020cf544.mPieceSize);
-            v1 = MBi_ReceiveRequestDataPiece(a1, a2);
+            MI_CpuCopy8(bytes + 2, message->mPieceData, data_020cf544.mPieceSize);
+            result = MBi_ReceiveRequestDataPiece(message, child);
             break;
         case 8:
-            v1 = a0 + 3;
-            a1->mPieceRequest = a0[1];
-            a1->mPieceRequest = a1->mPieceRequest | ((a0[2] << 8) & 0xff00);
+            result = bytes + 3;
+            message->mPieceRequest = bytes[1];
+            message->mPieceRequest = message->mPieceRequest | ((bytes[2] << 8) & 0xff00);
             break;
         case 9:
-            v1 = a0 + 3;
-            a1->mPieceRequest = a0[1];
-            a1->mPieceRequest = a1->mPieceRequest | ((a0[2] << 8) & 0xff00);
-            MI_CpuCopy8(v1, a1->mData, data_020cf544.mPieceSize);
-            v1 += data_020cf544.mPieceSize;
+            result = bytes + 3;
+            message->mPieceRequest = bytes[1];
+            message->mPieceRequest = message->mPieceRequest | ((bytes[2] << 8) & 0xff00);
+            MI_CpuCopy8(result, message->mData, data_020cf544.mPieceSize);
+            result += data_020cf544.mPieceSize;
             break;
         default:
             return 0;
     }
-    return v1;
+    return result;
 }
 
-u8 *MBi_ReceiveRequestDataPiece(struct ChildMessage *a0, s32 a1) {
-    u8 v1;
-    s32 v2;
+u8 *MBi_ReceiveRequestDataPiece(struct ChildMessage *message, s32 child) {
+    u8 pieceIndex;
+    s32 childIndex;
 
     if (data_020cf544.mPieceBuffer == 0) {
         return 0;
     }
-    v1 = a0->mUnk_02_b;
-    if (v1 > data_020cf544.mPieceCount) {
+    pieceIndex = message->mUnk_02_b;
+    if (pieceIndex > data_020cf544.mPieceCount) {
         return 0;
     }
-    v2 = a1 - 1;
-    MI_CpuCopy8(a0->mPieceData, data_020cf544.mPieceBuffer->mDataBuf + v2 * 32 + v1 * data_020cf544.mPieceSize,
+    childIndex = child - 1;
+    MI_CpuCopy8(message->mPieceData, data_020cf544.mPieceBuffer->mDataBuf + childIndex * 32 + pieceIndex * data_020cf544.mPieceSize,
                 data_020cf544.mPieceSize);
-    data_020cf544.mPieceBuffer->mDataBmp[v2] |= 1 << v1;
-    if (IsGetAllRequestData(a1) != 0) {
-        return data_020cf544.mPieceBuffer->mDataBuf + v2 * 32;
+    data_020cf544.mPieceBuffer->mDataBmp[childIndex] |= 1 << pieceIndex;
+    if (IsGetAllRequestData(child) != 0) {
+        return data_020cf544.mPieceBuffer->mDataBuf + childIndex * 32;
     }
     return 0;
 }

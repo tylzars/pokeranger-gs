@@ -44,7 +44,7 @@ extern "C" {
 void RelocateOffsetTable(struct ExtendedCellAttrBank *table);
 void SequenceEdgeHandle_(struct NNSG2dAnimController *animCtrl);
 void *NNS_G2dGetAnimCtrlCurrentElement(struct NNSG2dAnimController *animCtrl);
-s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *a0, s32 a1);
+s32 NNS_G2dTickAnimCtrl(struct NNSG2dAnimController *animCtrl, s32 frames);
 void NNS_G2dInitAnimCtrl(struct NNSG2dAnimController *animCtrl);
 
 #ifdef __cplusplus

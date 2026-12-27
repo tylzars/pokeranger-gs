@@ -40,10 +40,10 @@ extern void (*data_020d0084[7])(int);
 
 void (*data_020d0084[7])(int);
 
-s32 raise(s32 a0) {
+s32 raise(s32 signalNumber) {
     void (*v1)(int);
 
-    if (a0 < 1 || a0 > 7) {
+    if (signalNumber < 1 || signalNumber > 7) {
         return -1;
     }
     if (OS_TryLockMutex(&gLockMutexes[7]) == 0) {
@@ -56,19 +56,19 @@ s32 raise(s32 a0) {
         gLockOwnerThreadIds[7] = OSi_ThreadInfo.mCurrentThread->mId;
         gLockHoldCounts[7] = 1;
     }
-    v1 = data_020d0084[a0 - 1];
+    v1 = data_020d0084[signalNumber - 1];
     if (v1 != (void (*)(int)) 1) {
-        data_020d0084[a0 - 1] = 0;
+        data_020d0084[signalNumber - 1] = 0;
     }
     if (--gLockHoldCounts[7] == 0) {
         OS_UnlockMutex(&gLockMutexes[7]);
     }
-    if (v1 == (void (*)(int)) 1 || (v1 == 0 && a0 == 1)) {
+    if (v1 == (void (*)(int)) 1 || (v1 == 0 && signalNumber == 1)) {
         return 0;
     }
     if (v1 == 0) {
         exit(0);
     }
-    v1(a0);
+    v1(signalNumber);
     return 0;
 }

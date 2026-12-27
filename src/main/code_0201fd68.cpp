@@ -198,7 +198,7 @@ void UnkStruct_0201fa34::func_0201fd68() {
         mUnk_3470 = 1;
     }
     if (mUnk_346c != 0 && !func_0201fd68_inline3(&mUnk_1148) && mUnk_32e4 < 2) {
-        func_020812e8(&mUnk_1148, &mUnk_1154[mUnk_32e0].mUnk_04);
+        CopyStrokePointList(&mUnk_1148, &mUnk_1154[mUnk_32e0].mUnk_04);
         mUnk_1154[mUnk_32e0].mUnk_00 = 0;
         if (func_02020f50(&mUnk_1154[mUnk_32e0])) {
             mUnk_32e0++;
@@ -228,7 +228,7 @@ void UnkStruct_0201fa34::func_0201fd68() {
             func_02020be0(&mUnk_1154[mUnk_32dc].mUnk_1018, 0, 0);
         }
         if (v12[0] != NULL) {
-            func_020812ac(&v11, &mUnk_1c, &mUnk_1c.mEntries[v12[0]->mUnk_0c]);
+            GetPrototypeStrokePoints(&v11, &mUnk_1c, &mUnk_1c.mEntries[v12[0]->mUnk_0c]);
         }
         v14 = mUnk_349c - mUnk_3494;
         v15 = mUnk_34a0 - mUnk_3498;
@@ -518,13 +518,13 @@ void UnkStruct_0201fa34::func_02020d30(s32 a1) {
 }
 
 void UnkStruct_0201fa34::func_02020d98() {
-    func_02081290();
-    mUnk_3370 = data_020aa0c8.func_02000edc(func_02081344(&mUnk_1c, -1, 0, 0), 4);
-    if (((s32(*)(...)) func_02081384)(&mUnk_32e8, mUnk_3370, &mUnk_1c, -1, 0, 0) == 0) {
+    InitPatternRecognition();
+    mUnk_3370 = data_020aa0c8.func_02000edc(GetPrototypeSetBufferSize(&mUnk_1c, -1, 0, 0), 4);
+    if (((s32(*)(...)) InitPrototypePatternSet)(&mUnk_32e8, mUnk_3370, &mUnk_1c, -1, 0, 0) == 0) {
         OS_Terminate();
     }
-    mUnk_3374 = data_020aa0c8.func_02000edc(func_02081454(0x28, 0x14), 4);
-    mUnk_3378 = data_020aa0c8.func_02000edc(func_02082190(0x28, 0x14, &mUnk_32e8, 0), 4);
+    mUnk_3374 = data_020aa0c8.func_02000edc(GetInputPatternBufferSize(0x28, 0x14), 4);
+    mUnk_3378 = data_020aa0c8.func_02000edc(GetRecognitionWorkBufferSize(0x28, 0x14, &mUnk_32e8, 0), 4);
     OS_InitMessageQueue(&mUnk_3440, mUnk_3460, 2);
     mUnk_343c = (u8 *) data_020aa0c8.func_02000edc(0x4000, 4);
     OS_CreateThread(&mUnk_337c, (void (*)(void *)) func_0201fa20, &data_020b6158, mUnk_343c + 0x4000, 0x4000,
@@ -567,10 +567,10 @@ void UnkStruct_0201fa34::func_02020f70(s32 a1) {
         if (!v5) {
             break;
         }
-        if (func_02081460(&mUnk_3330, mUnk_3374, &v5->mUnk_04, 0x28, 0x14, &sp20) != 0) {
-            ((s32(*)(...)) func_02082198)(v5->mUnk_1010, v5->mUnk_1014, 1, mUnk_3378, &mUnk_3330, &mUnk_32e8, -1, 0);
-            func_020814fc(&sp14, &mUnk_3330);
-            func_020812e8(&sp14, &v5->mUnk_1018);
+        if (InitInputPattern(&mUnk_3330, mUnk_3374, &v5->mUnk_04, 0x28, 0x14, &sp20) != 0) {
+            ((s32(*)(...)) RecognizeStrokePattern)(v5->mUnk_1010, v5->mUnk_1014, 1, mUnk_3378, &mUnk_3330, &mUnk_32e8, -1, 0);
+            GetInputPatternStrokes(&sp14, &mUnk_3330);
+            CopyStrokePointList(&sp14, &v5->mUnk_1018);
         } else {
             v5->mUnk_1018.mCount = 0;
             v5->mUnk_1010[0] = 0;

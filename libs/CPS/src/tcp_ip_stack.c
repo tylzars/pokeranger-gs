@@ -64,33 +64,33 @@ u8 data_ov004_022f34c0[0x800] __attribute__((aligned(32)));
 
 u32 data_ov004_022b3040 = 0x10;
 
-void reset_network_vars(u32 a0) {
-    BOOL v1;
-    OSThread *v2;
-    CPSSoc *v3;
+void reset_network_vars(u32 reason) {
+    BOOL hadAddress;
+    OSThread *thread;
+    CPSSoc *socket;
     s32 i;
 
-    v1 = CPSMyIp != 0;
-    data_ov004_022f2c88 = a0;
+    hadAddress = CPSMyIp != 0;
+    data_ov004_022f2c88 = reason;
     CPSMyIp = 0;
     CPSNetMask = 0;
     CPSGatewayIp = 0;
     CPSDnsIp[0] = 0;
     CPSDnsIp[1] = 0;
     data_ov004_022f2c9c = 0;
-    if (!v1) {
+    if (!hadAddress) {
         return;
     }
     MI_CpuFill8(data_ov004_022f2cfc, 0, 0x60);
-    for (v2 = OSi_ThreadInfo.mListHead; v2 != NULL; v2 = v2->mNext) {
-        v3 = v2->mSpecific[0];
-        if (v3 != NULL && v3->mThread != NULL) {
-            if (v3->mState != 10 && v3->mState != 11) {
-                v3->mState = 0;
+    for (thread = OSi_ThreadInfo.mListHead; thread != NULL; thread = thread->mNext) {
+        socket = thread->mSpecific[0];
+        if (socket != NULL && socket->mThread != NULL) {
+            if (socket->mState != 10 && socket->mState != 11) {
+                socket->mState = 0;
             }
-            if (v3->mBlockType != 0) {
-                v3->mBlockType = 0;
-                OS_WakeupThreadDirect(v3->mThread);
+            if (socket->mBlockType != 0) {
+                socket->mBlockType = 0;
+                OS_WakeupThreadDirect(socket->mThread);
             }
         }
     }
@@ -104,14 +104,14 @@ void reset_network_vars(u32 a0) {
 }
 
 void yield_thread(void) {
-    s32 v1;
+    s32 yieldWait;
 
-    v1 = data_ov004_022f2ca0;
-    if (v1 == 0) {
+    yieldWait = data_ov004_022f2ca0;
+    if (yieldWait == 0) {
         OS_YieldThread();
         return;
     }
-    OS_Sleep(v1);
+    OS_Sleep(yieldWait);
 }
 
 void empty_func(void) {}
@@ -168,21 +168,21 @@ void CPS_Startup(CPSConfig *config) {
 }
 
 s32 CPS_CalmDown(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    s32 interruptState;
+    s32 isTerminated;
+    s32 forceExit;
 
-    v1 = OS_DisableInterrupts();
-    v2 = OS_IsThreadTerminated(&data_ov004_022f2e24);
-    if (v2 == 0) {
-        v3 = data_ov004_022f2cc0;
-        if (v3 == 0) {
+    interruptState = OS_DisableInterrupts();
+    isTerminated = OS_IsThreadTerminated(&data_ov004_022f2e24);
+    if (isTerminated == 0) {
+        forceExit = data_ov004_022f2cc0;
+        if (forceExit == 0) {
             data_ov004_022f2cc0 = 1;
             OS_WakeupThreadDirect(&data_ov004_022f2e24);
         }
     }
-    OS_RestoreInterrupts(v1);
-    return v2;
+    OS_RestoreInterrupts(interruptState);
+    return isTerminated;
 }
 
 void CPS_SetScavengerCallback(void (*callback)(void)) {
@@ -313,8 +313,8 @@ BOOL is_multicast(u32 address) {
 
 s32 is_broadcast();
 
-s32 ip_isme(s32 a0) {
-    return CPSMyIp == 0 || a0 == CPSMyIp || a0 == 0x7f000001 || is_broadcast(a0) != 0 || is_multicast(a0) != 0;
+s32 ip_isme(s32 address) {
+    return CPSMyIp == 0 || address == CPSMyIp || address == 0x7f000001 || is_broadcast(address) != 0 || is_multicast(address) != 0;
 }
 
 BOOL maccmp(const u16 *first, const u16 *second) {
@@ -332,75 +332,75 @@ u8 gIpv4LlcSnapHeader[12] = {0xaa, 0xaa, 0x03, 0, 0, 0, 8, 0};
 
 s32 ip_islocal(s32 a0);
 
-s32 func_ov004_022ac748();
+s32 SendDcfDataParts();
 
 u8 data_ov004_022b3044[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
 
-void send_packet(s32 a0, s32 a1, s32 a2, s32 a3) {
+void send_packet(s32 a0, s32 headerLength, s32 body, s32 bodyLength) {
     MI_CpuCopy8(gIpv4LlcSnapHeader, a0 + 6, 6);
-    gSendFailed = func_ov004_022ac748(a0, a0 + 6, a1 - 6, a2, a3) < 0;
+    gSendFailed = SendDcfDataParts(a0, a0 + 6, headerLength - 6, body, bodyLength) < 0;
 }
 
-void put_in_buffer(const void *a0, const void *a1, u8 *a2, u32 a3, void *a4, u32 a5) {
-    u32 v5;
-    u32 v4;
-    u16 v3;
-    u32 v2;
-    u8 *v1;
+void put_in_buffer(const void *sourceAddress, const void *destAddress, u8 *firstBuffer, u32 firstSize, void *secondBuffer, u32 secondSize) {
+    u32 length;
+    u32 newPutPos;
+    u16 blockLength;
+    u32 ringSize;
+    u8 *ringBuffer;
 
-    v1 = data_ov004_022f2cd4;
-    if (v1 == 0) {
+    ringBuffer = data_ov004_022f2cd4;
+    if (ringBuffer == 0) {
         return;
     }
-    v2 = data_ov004_022f2cd8;
-    if (v2 == 0) {
+    ringSize = data_ov004_022f2cd8;
+    if (ringSize == 0) {
         return;
     }
-    v5 = a3 + a5;
-    if (v5 < 8 || v5 > 0x5e4) {
+    length = firstSize + secondSize;
+    if (length < 8 || length > 0x5e4) {
         return;
     }
-    if (a2[0] != gIpv4LlcSnapHeader[0] || a2[1] != gIpv4LlcSnapHeader[1] || a2[2] != gIpv4LlcSnapHeader[2] ||
-        a2[6] != 8) {
+    if (firstBuffer[0] != gIpv4LlcSnapHeader[0] || firstBuffer[1] != gIpv4LlcSnapHeader[1] || firstBuffer[2] != gIpv4LlcSnapHeader[2] ||
+        firstBuffer[6] != 8) {
         return;
     }
-    if (a2[7] != 0 && a2[7] != 6) {
+    if (firstBuffer[7] != 0 && firstBuffer[7] != 6) {
         return;
     }
-    v3 = (v5 + 9) & ~1;
-    v4 = data_ov004_022f2ca4 + v3;
-    if (data_ov004_022f2ca4 < data_ov004_022f2cac && data_ov004_022f2cac <= v4) {
+    blockLength = (length + 9) & ~1;
+    newPutPos = data_ov004_022f2ca4 + blockLength;
+    if (data_ov004_022f2ca4 < data_ov004_022f2cac && data_ov004_022f2cac <= newPutPos) {
         return;
     }
-    if (v4 == data_ov004_022f2cd8) {
-        v4 = 0;
+    if (newPutPos == data_ov004_022f2cd8) {
+        newPutPos = 0;
         if (data_ov004_022f2cac == 0) {
             return;
         }
-    } else if (v4 > data_ov004_022f2cd8) {
-        v4 = v3;
-        if (data_ov004_022f2cac <= v3) {
+    } else if (newPutPos > data_ov004_022f2cd8) {
+        newPutPos = blockLength;
+        if (data_ov004_022f2cac <= blockLength) {
             return;
         }
     }
-    if (data_ov004_022f2ca4 + v3 > data_ov004_022f2cd8) {
+    if (data_ov004_022f2ca4 + blockLength > data_ov004_022f2cd8) {
         if (data_ov004_022f2cd8 - data_ov004_022f2ca4 >= 2) {
-            *(u16 *) (v1 + data_ov004_022f2ca4) = 0;
+            *(u16 *) (ringBuffer + data_ov004_022f2ca4) = 0;
         }
         data_ov004_022f2ca4 = 0;
     }
-    *(u16 *) (data_ov004_022f2cd4 + data_ov004_022f2ca4) = v3;
-    MI_CpuCopy8(a1, data_ov004_022f2cd4 + data_ov004_022f2ca4 + 2, 6);
-    MI_CpuCopy8(a0, data_ov004_022f2cd4 + data_ov004_022f2ca4 + 8, 6);
-    MI_CpuCopy8(a2 + 6, data_ov004_022f2cd4 + data_ov004_022f2ca4 + 0xe, a3 - 6);
-    if (a4 != 0 && a5 != 0) {
-        MI_CpuCopy8(a4, data_ov004_022f2cd4 + data_ov004_022f2ca4 + 8 + a3, a5);
+    *(u16 *) (data_ov004_022f2cd4 + data_ov004_022f2ca4) = blockLength;
+    MI_CpuCopy8(destAddress, data_ov004_022f2cd4 + data_ov004_022f2ca4 + 2, 6);
+    MI_CpuCopy8(sourceAddress, data_ov004_022f2cd4 + data_ov004_022f2ca4 + 8, 6);
+    MI_CpuCopy8(firstBuffer + 6, data_ov004_022f2cd4 + data_ov004_022f2ca4 + 0xe, firstSize - 6);
+    if (secondBuffer != 0 && secondSize != 0) {
+        MI_CpuCopy8(secondBuffer, data_ov004_022f2cd4 + data_ov004_022f2ca4 + 8 + firstSize, secondSize);
     }
-    data_ov004_022f2ca4 = v4;
+    data_ov004_022f2ca4 = newPutPos;
 }
 
-void CPSi_RecvCallbackFunc(void *a0, void *a1, void *a2, u16 a3) {
-    put_in_buffer(a0, a1, a2, a3, 0, 0);
+void CPSi_RecvCallbackFunc(void *sourceAddress, void *destAddress, void *buffer, u16 size) {
+    put_in_buffer(sourceAddress, destAddress, buffer, size, 0, 0);
     if (data_ov004_022f2cd0 == 0) {
         return;
     }
@@ -409,7 +409,7 @@ void CPSi_RecvCallbackFunc(void *a0, void *a1, void *a2, u16 a3) {
     }
 }
 
-s32 receive_packet(s32 *a0) {
+s32 receive_packet(s32 *length) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -432,19 +432,19 @@ s32 receive_packet(s32 *a0) {
             continue;
         }
     } while (v3 == 0);
-    *a0 = v3 - 2;
+    *length = v3 - 2;
     return data_ov004_022f2cd4 + data_ov004_022f2cac + 2;
 }
 
 void throw_packet(void) {
-    u32 v1;
+    u32 interruptState;
 
-    v1 = OS_DisableInterrupts();
+    interruptState = OS_DisableInterrupts();
     data_ov004_022f2cac = data_ov004_022f2cac + *(u16 *) (data_ov004_022f2cd4 + data_ov004_022f2cac);
     if (data_ov004_022f2cac >= data_ov004_022f2cd8) {
         data_ov004_022f2cac = 0;
     }
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(interruptState);
 }
 
 extern u8 data_ov004_022b3044[];
@@ -496,25 +496,25 @@ struct ArpRequestFrame {
     /* 28 */ u16 mTargetIpLow;
 };
 
-void send_arprequest(u32 a0) {
-    struct ArpRequestFrame v1;
-    u32 v2;
+void send_arprequest(u32 address) {
+    struct ArpRequestFrame frame;
+    u32 myIp;
 
-    MI_CpuFill8(&v1, 0, sizeof(v1));
-    MI_CpuFill8(&v1, 0xff, 6);
-    MI_CpuCopy8(CPSMyMac, v1.mSourceMac, 6);
-    v1.mFrameType = 0x608;
-    v1.mHardwareType = 1;
-    v1.mProtocolType = 8;
-    v1.mAddressLengths = 0x406;
-    v1.mOpcode = 1;
-    MI_CpuCopy8(CPSMyMac, v1.mSenderMac, 6);
-    v2 = CPSMyIp;
-    v1.mSenderIpHigh = ((u16) (v2 >> 16) >> 8) | ((u16) (v2 >> 16) << 8);
-    v1.mSenderIpLow = ((u16) v2 >> 8) | ((u16) v2 << 8);
-    v1.mTargetIpHigh = ((u16) (a0 >> 16) >> 8) | ((u16) (a0 >> 16) << 8);
-    v1.mTargetIpLow = ((u16) a0 >> 8) | ((u16) a0 << 8);
-    send_packet(&v1, 0x2a, 0, 0);
+    MI_CpuFill8(&frame, 0, sizeof(frame));
+    MI_CpuFill8(&frame, 0xff, 6);
+    MI_CpuCopy8(CPSMyMac, frame.mSourceMac, 6);
+    frame.mFrameType = 0x608;
+    frame.mHardwareType = 1;
+    frame.mProtocolType = 8;
+    frame.mAddressLengths = 0x406;
+    frame.mOpcode = 1;
+    MI_CpuCopy8(CPSMyMac, frame.mSenderMac, 6);
+    myIp = CPSMyIp;
+    frame.mSenderIpHigh = ((u16) (myIp >> 16) >> 8) | ((u16) (myIp >> 16) << 8);
+    frame.mSenderIpLow = ((u16) myIp >> 8) | ((u16) myIp << 8);
+    frame.mTargetIpHigh = ((u16) (address >> 16) >> 8) | ((u16) (address >> 16) << 8);
+    frame.mTargetIpLow = ((u16) address >> 8) | ((u16) address << 8);
+    send_packet(&frame, 0x2a, 0, 0);
 }
 
 u8 *arprequest(u32 address) {
@@ -538,41 +538,41 @@ u8 *arprequest(u32 address) {
     return 0;
 }
 
-void reg_arpcache(u8 *a0, u32 a1, u32 a2) {
-    u16 v1;
-    u32 v3;
-    u16 v2;
-    u32 v4;
-    struct CPSArpCache *v5;
+void reg_arpcache(u8 *mac, u32 address, u32 allowNewEntry) {
+    u16 now;
+    u32 victimIndex;
+    u16 maxAge;
+    u32 index;
+    struct CPSArpCache *entry;
 
-    if (a1 == 0x7f000001 || a1 == CPSMyIp || ip_islocal(a1) == 0 || is_multicast(a1) != 0) {
+    if (address == 0x7f000001 || address == CPSMyIp || ip_islocal(address) == 0 || is_multicast(address) != 0) {
         return;
     }
-    v1 = OS_GetTick() >> 16;
-    for (v4 = 0; v4 < 8; v4++) {
-        if (a1 == data_ov004_022f2cfc[v4].mIp) {
-            data_ov004_022f2cfc[v4].mWhen = v1;
-            MI_CpuCopy8(a0, data_ov004_022f2cfc[v4].mMac, 6);
+    now = OS_GetTick() >> 16;
+    for (index = 0; index < 8; index++) {
+        if (address == data_ov004_022f2cfc[index].mIp) {
+            data_ov004_022f2cfc[index].mWhen = now;
+            MI_CpuCopy8(mac, data_ov004_022f2cfc[index].mMac, 6);
             return;
         }
     }
-    if (a2 != 0) {
-        v2 = 0;
-        v3 = 0;
-        for (v4 = 0, v5 = data_ov004_022f2cfc; v4 < 8; v4++) {
-            if (v5->mIp == 0) {
-                v3 = v4;
+    if (allowNewEntry != 0) {
+        maxAge = 0;
+        victimIndex = 0;
+        for (index = 0, entry = data_ov004_022f2cfc; index < 8; index++) {
+            if (entry->mIp == 0) {
+                victimIndex = index;
                 break;
             }
-            if ((s16) (v1 - v5->mWhen) > v2) {
-                v2 = v1 - v5->mWhen;
-                v3 = v4;
+            if ((s16) (now - entry->mWhen) > maxAge) {
+                maxAge = now - entry->mWhen;
+                victimIndex = index;
             }
-            v5++;
+            entry++;
         }
-        data_ov004_022f2cfc[v3].mIp = a1;
-        MI_CpuCopy8(a0, data_ov004_022f2cfc[v3].mMac, 6);
-        data_ov004_022f2cfc[v3].mWhen = v1;
+        data_ov004_022f2cfc[victimIndex].mIp = address;
+        MI_CpuCopy8(mac, data_ov004_022f2cfc[victimIndex].mMac, 6);
+        data_ov004_022f2cfc[victimIndex].mWhen = now;
     }
 }
 
@@ -608,9 +608,9 @@ void send_ether(u8 *header, u32 headerLength, void *body, u32 bodyLength, u32 ad
     send_packet(header - 0xe, headerLength + 0xe, body, bodyLength);
 }
 
-void reg_arpcache(u8 *a0, u32 a1, u32 a2);
+void reg_arpcache(u8 *mac, u32 address, u32 allowNewEntry);
 
-void put_in_buffer(const void *a0, const void *a1, u8 *a2, u32 a3, void *a4, u32 a5);
+void put_in_buffer(const void *sourceAddress, const void *destAddress, u8 *firstBuffer, u32 firstSize, void *secondBuffer, u32 secondSize);
 
 void send_ip_frag(void *header, s32 headerLength, void *body, s32 bodyLength, u32 addressTo, s32 offset) {
     IpHeader *ipHeader = header;
@@ -636,71 +636,71 @@ void send_ip_frag(void *header, s32 headerLength, void *body, s32 bodyLength, u3
     }
 }
 
-void send_ip(void *a0, s32 a1, void *a2, u32 a3, u32 a4, u8 a5) {
-    u16 v1;
-    s32 v2;
-    u16 v3;
-    u16 v4;
-    u16 v5;
-    u16 v6;
-    u32 v7;
-    u8 *v8;
-    u32 v9;
-    u8 *v10;
-    s32 v11;
-    IpHeader *v12 = a0;
+void send_ip(void *header, s32 headerLength, void *body, u32 bodyLength, u32 addressTo, u8 protocol) {
+    u16 offset;
+    s32 ipId;
+    u16 sourceHigh;
+    u16 destHigh;
+    u16 sourceLow;
+    u16 destLow;
+    u32 headerRemaining;
+    u8 *bodyCursor;
+    u32 bodyRemaining;
+    u8 *headerCursor;
+    s32 chunkLength;
+    IpHeader *ipHeader = header;
 
-    v12[-1].mVersionIhl = 0x45;
-    v1 = 0;
-    v12[-1].mTos = v1;
+    ipHeader[-1].mVersionIhl = 0x45;
+    offset = 0;
+    ipHeader[-1].mTos = offset;
     data_ov004_022f2c82 = data_ov004_022f2c82 + 1;
-    v2 = data_ov004_022f2c82;
-    v12[-1].mIdentifier = (v2 >> 8) | (v2 << 8);
-    v12[-1].mTtl = 0x80;
-    v12[-1].mProtocol = a5;
-    v3 = CPSMyIp >> 0x10;
-    v12[-1].mSourceAddressHigh = (v3 >> 8) | (v3 << 8);
-    v4 = a4 >> 0x10;
-    v5 = CPSMyIp;
-    v6 = a4;
-    v12[-1].mSourceAddressLow = (v5 >> 8) | (v5 << 8);
-    v7 = a1;
-    v12[-1].mDestAddressHigh = (v4 >> 8) | (v4 << 8);
-    v8 = a2;
-    v9 = a3;
-    v12[-1].mDestAddressLow = (v6 >> 8) | (v6 << 8);
-    if (v7 > 0x5c8) {
-        v10 = a0;
-        while (v7 > 0x5c8) {
-            send_ip_frag(a0, 0, v10, 0x5c8, a4, v1 | 0x2000);
-            v10 += 0x5c8;
-            v7 -= 0x5c8;
-            v1 += 0xb9;
+    ipId = data_ov004_022f2c82;
+    ipHeader[-1].mIdentifier = (ipId >> 8) | (ipId << 8);
+    ipHeader[-1].mTtl = 0x80;
+    ipHeader[-1].mProtocol = protocol;
+    sourceHigh = CPSMyIp >> 0x10;
+    ipHeader[-1].mSourceAddressHigh = (sourceHigh >> 8) | (sourceHigh << 8);
+    destHigh = addressTo >> 0x10;
+    sourceLow = CPSMyIp;
+    destLow = addressTo;
+    ipHeader[-1].mSourceAddressLow = (sourceLow >> 8) | (sourceLow << 8);
+    headerRemaining = headerLength;
+    ipHeader[-1].mDestAddressHigh = (destHigh >> 8) | (destHigh << 8);
+    bodyCursor = body;
+    bodyRemaining = bodyLength;
+    ipHeader[-1].mDestAddressLow = (destLow >> 8) | (destLow << 8);
+    if (headerRemaining > 0x5c8) {
+        headerCursor = header;
+        while (headerRemaining > 0x5c8) {
+            send_ip_frag(header, 0, headerCursor, 0x5c8, addressTo, offset | 0x2000);
+            headerCursor += 0x5c8;
+            headerRemaining -= 0x5c8;
+            offset += 0xb9;
         }
-        if (v7 != 0) {
-            if (v9 != 0) {
-                send_ip_frag(a0, 0, v10, v7, a4, v1 | 0x2000);
+        if (headerRemaining != 0) {
+            if (bodyRemaining != 0) {
+                send_ip_frag(header, 0, headerCursor, headerRemaining, addressTo, offset | 0x2000);
             } else {
-                send_ip_frag(a0, 0, v10, v7, a4, v1);
+                send_ip_frag(header, 0, headerCursor, headerRemaining, addressTo, offset);
             }
-            v1 += v7 >> 3;
-            v7 = 0;
+            offset += headerRemaining >> 3;
+            headerRemaining = 0;
         }
     }
-    if ((v7 + v9) > 0x5c8) {
+    if ((headerRemaining + bodyRemaining) > 0x5c8) {
         do {
-            v11 = 0x5c8 - v7;
-            send_ip_frag(a0, v7, v8, v11, a4, v1 | 0x2000);
-            v9 -= v11;
-            v7 = 0;
-            v8 += v11;
-            v1 += 0xb9;
-        } while (v9 > 0x5c8);
+            chunkLength = 0x5c8 - headerRemaining;
+            send_ip_frag(header, headerRemaining, bodyCursor, chunkLength, addressTo, offset | 0x2000);
+            bodyRemaining -= chunkLength;
+            headerRemaining = 0;
+            bodyCursor += chunkLength;
+            offset += 0xb9;
+        } while (bodyRemaining > 0x5c8);
     }
-    if (v7 + v9 == 0) {
+    if (headerRemaining + bodyRemaining == 0) {
         return;
     }
-    send_ip_frag(a0, v7, v8, v9, a4, v1);
+    send_ip_frag(header, headerRemaining, bodyCursor, bodyRemaining, addressTo, offset);
 }
 
 struct PingFrame {
@@ -748,11 +748,11 @@ struct IpPseudoHeader {
     /* a */ u16 mLength;
 };
 
-void send_udp(void *a0, s32 a1, struct CPSSoc *a2) {
+void send_udp(void *data, s32 length, struct CPSSoc *socket) {
     u16 v1;
     struct UdpFrame *v2;
     UdpHeader *v3;
-    u16 v4;
+    u16 sourceLow;
     u16 v5;
     u16 v6;
     u16 v7;
@@ -761,27 +761,27 @@ void send_udp(void *a0, s32 a1, struct CPSSoc *a2) {
     s32 v10;
 
     v1 = CPSMyIp >> 0x10;
-    v2 = (struct UdpFrame *) a2->mSendBuffer.mStart;
+    v2 = (struct UdpFrame *) socket->mSendBuffer.mStart;
     v3 = &v2->mUdp;
     ((struct IpPseudoHeader *) v3)[-1].mSourceIpHigh = (v1 >> 8) | (v1 << 8);
-    v4 = CPSMyIp;
-    ((struct IpPseudoHeader *) v3)[-1].mSourceIpLow = (v4 >> 8) | (v4 << 8);
-    v5 = a2->mRemoteIp >> 0x10;
+    sourceLow = CPSMyIp;
+    ((struct IpPseudoHeader *) v3)[-1].mSourceIpLow = (sourceLow >> 8) | (sourceLow << 8);
+    v5 = socket->mRemoteIp >> 0x10;
     ((struct IpPseudoHeader *) v3)[-1].mDestIpHigh = (v5 >> 8) | (v5 << 8);
-    v6 = a1 + 8;
-    v7 = a2->mRemoteIp;
+    v6 = length + 8;
+    v7 = socket->mRemoteIp;
     ((struct IpPseudoHeader *) v3)[-1].mDestIpLow = (v7 >> 8) | (v7 << 8);
     ((struct IpPseudoHeader *) v3)[-1].mProtocol = 0x1100;
     v3->mUnk_04 = (v6 >> 8) | (v6 << 8);
     ((struct IpPseudoHeader *) v3)[-1].mLength = v3->mUnk_04;
-    v8 = a2->mRemotePort;
+    v8 = socket->mRemotePort;
     v3->mDestPort = (v8 >> 8) | (v8 << 8);
-    v9 = a2->mLocalPort;
+    v9 = socket->mLocalPort;
     v2->mUdp.mSourcePort = (v9 >> 8) | (v9 << 8);
     v3->mChecksum = 0;
-    v10 = invert_checksum(calc_checksum_do(a0, a1, calc_checksum_do((struct IpPseudoHeader *) v3 - 1, 0x14, 0)));
+    v10 = invert_checksum(calc_checksum_do(data, length, calc_checksum_do((struct IpPseudoHeader *) v3 - 1, 0x14, 0)));
     v3->mChecksum = (v10 >> 8) | (v10 << 8);
-    send_ip(v3, 8, a0, a1, a2->mRemoteIp, 0x11);
+    send_ip(v3, 8, data, length, socket->mRemoteIp, 0x11);
 }
 
 static inline u16 send_tcp_inline(u16 a0) {
@@ -791,7 +791,7 @@ static inline u16 send_tcp_inline(u16 a0) {
 void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent) {
     TcpHeader *v1;
     u32 v2;
-    u32 v3;
+    u32 tcpLength;
     u16 v4;
     u32 v5;
 
@@ -804,13 +804,13 @@ void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent) 
         v1 = (TcpHeader *) (socket->mSendBuffer.mStart + 0x22);
     }
     v2 = flag & 2 ? 0x18 : 0x14;
-    v3 = v2 + length;
+    tcpLength = v2 + length;
     ((struct IpPseudoHeader *) v1)[-1].mSourceIpHigh = send_tcp_inline(CPSMyIp >> 16);
     ((struct IpPseudoHeader *) v1)[-1].mSourceIpLow = send_tcp_inline(CPSMyIp);
     ((struct IpPseudoHeader *) v1)[-1].mDestIpHigh = send_tcp_inline(socket->mRemoteIp >> 16);
     ((struct IpPseudoHeader *) v1)[-1].mDestIpLow = send_tcp_inline(socket->mRemoteIp);
     ((struct IpPseudoHeader *) v1)[-1].mProtocol = 0x600;
-    ((struct IpPseudoHeader *) v1)[-1].mLength = send_tcp_inline(v3);
+    ((struct IpPseudoHeader *) v1)[-1].mLength = send_tcp_inline(tcpLength);
     v1->mSourcePort = send_tcp_inline(socket->mLocalPort);
     v1->mDestPort = send_tcp_inline(socket->mRemotePort);
     v1->mSeqNoHigh = send_tcp_inline(socket->mSeqNo >> 16);
@@ -836,74 +836,74 @@ void send_tcp(const u8 *data, u32 length, CPSSoc *socket, u32 flag, u16 urgent) 
     }
 }
 
-void reply_arp(struct ArpPacket *a0) {
-    a0->mOperation = 0x200;
-    MI_CpuCopy8(a0->mSenderMac, a0->mTargetMac, 10);
-    MI_CpuCopy8(CPSMyMac, a0->mSenderMac, 6);
-    a0->mSenderAddressHigh = ((u16) (CPSMyIp >> 16) >> 8) | ((u16) (CPSMyIp >> 16) << 8);
-    a0->mSenderAddressLow = ((u16) CPSMyIp >> 8) | ((u16) CPSMyIp << 8);
-    MI_CpuCopy8(a0->mTargetMac, (u8 *) a0 - 0xe, 6);
-    MI_CpuCopy8(CPSMyMac, (u8 *) a0 - 8, 6);
-    send_packet((u8 *) a0 - 0xe, 0x2a, 0, 0);
+void reply_arp(struct ArpPacket *packet) {
+    packet->mOperation = 0x200;
+    MI_CpuCopy8(packet->mSenderMac, packet->mTargetMac, 10);
+    MI_CpuCopy8(CPSMyMac, packet->mSenderMac, 6);
+    packet->mSenderAddressHigh = ((u16) (CPSMyIp >> 16) >> 8) | ((u16) (CPSMyIp >> 16) << 8);
+    packet->mSenderAddressLow = ((u16) CPSMyIp >> 8) | ((u16) CPSMyIp << 8);
+    MI_CpuCopy8(packet->mTargetMac, (u8 *) packet - 0xe, 6);
+    MI_CpuCopy8(CPSMyMac, (u8 *) packet - 8, 6);
+    send_packet((u8 *) packet - 0xe, 0x2a, 0, 0);
 }
 
-void dispatch_arp(struct ArpPacket *a0, u32 a1) {
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
+void dispatch_arp(struct ArpPacket *packet, u32 length) {
+    u32 operation;
+    u32 fromUs;
+    u32 toUs;
+    u32 ownAddress;
+    u32 senderAddress;
 
-    if (a1 < 0x1c) {
+    if (length < 0x1c) {
         return;
     }
-    if (maccmp(a0->mSenderMac, CPSMyMac) == 0) {
+    if (maccmp(packet->mSenderMac, CPSMyMac) == 0) {
         return;
     }
     if (CPSMyIp == 0) {
         return;
     }
-    if (a0->mHardwareType != 0x100) {
+    if (packet->mHardwareType != 0x100) {
         return;
     }
-    if (a0->mProtocolType != 8) {
+    if (packet->mProtocolType != 8) {
         return;
     }
-    if (a0->mAddressLengths != 0x406) {
+    if (packet->mAddressLengths != 0x406) {
         return;
     }
-    v1 = (u16) ((a0->mOperation >> 8) | (a0->mOperation << 8));
-    if (v1 != 1 && v1 != 2) {
+    operation = (u16) ((packet->mOperation >> 8) | (packet->mOperation << 8));
+    if (operation != 1 && operation != 2) {
         return;
     }
-    v5 = ((u16) ((a0->mSenderAddressHigh >> 8) | (a0->mSenderAddressHigh << 8)) << 16) |
-         (u16) ((a0->mSenderAddressLow >> 8) | (a0->mSenderAddressLow << 8));
-    v4 = CPSMyIp;
-    if (v5 == v4) {
-        v2 = 1;
+    senderAddress = ((u16) ((packet->mSenderAddressHigh >> 8) | (packet->mSenderAddressHigh << 8)) << 16) |
+         (u16) ((packet->mSenderAddressLow >> 8) | (packet->mSenderAddressLow << 8));
+    ownAddress = CPSMyIp;
+    if (senderAddress == ownAddress) {
+        fromUs = 1;
     } else {
-        v2 = 0;
+        fromUs = 0;
     }
-    if (v4 == (((u16) ((a0->mTargetAddressHigh >> 8) | (a0->mTargetAddressHigh << 8)) << 16) |
-               (u16) ((a0->mTargetAddressLow >> 8) | (a0->mTargetAddressLow << 8)))) {
-        v3 = 1;
+    if (ownAddress == (((u16) ((packet->mTargetAddressHigh >> 8) | (packet->mTargetAddressHigh << 8)) << 16) |
+               (u16) ((packet->mTargetAddressLow >> 8) | (packet->mTargetAddressLow << 8)))) {
+        toUs = 1;
     } else {
-        v3 = 0;
+        toUs = 0;
     }
-    if (v2 == 0) {
-        reg_arpcache(a0->mSenderMac, v5, v3);
+    if (fromUs == 0) {
+        reg_arpcache(packet->mSenderMac, senderAddress, toUs);
     }
-    if (v1 == 1 && v3 != 0) {
-        reply_arp(a0);
+    if (operation == 1 && toUs != 0) {
+        reply_arp(packet);
         return;
     }
-    if (v1 == 2 && v3 != 0 && v2 != 0) {
+    if (operation == 2 && toUs != 0 && fromUs != 0) {
         data_ov004_022f2c7d = 1;
     }
 }
 
 u8 *inq_arpcache(u32 address);
-void send_ip(void *a0, s32 a1, void *a2, u32 a3, u32 a4, u8 a5);
+void send_ip(void *header, s32 headerLength, void *body, u32 bodyLength, u32 addressTo, u8 protocol);
 void send_arprequest(u32 address);
 
 void reply_icmp(IpHeader *ipHeader, IcmpHeader *icmp, u32 length) {
@@ -1577,52 +1577,52 @@ IpHeader *check_frag(IpHeader *packet, u32 *fragmented) {
     return rebuilt;
 }
 
-s32 ip_isme(s32 a0);
-void reg_arpcache(u8 *a0, u32 a1, u32 a2);
+s32 ip_isme(s32 address);
+void reg_arpcache(u8 *mac, u32 address, u32 allowNewEntry);
 
-void dispatch_ip(IpHeader *a0, u32 a1) {
+void dispatch_ip(IpHeader *packet, u32 length) {
     u32 b0;
 
-    if ((((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
-         (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8))) !=
-        (((u16) ((a0->mSourceAddressHigh >> 8) | (a0->mSourceAddressHigh << 8)) << 16) |
-         (u16) ((a0->mSourceAddressLow >> 8) | (a0->mSourceAddressLow << 8)))) {
-        if (ip_isme(((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
-                    (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8))) == 0) {
+    if ((((u16) ((packet->mDestAddressHigh >> 8) | (packet->mDestAddressHigh << 8)) << 16) |
+         (u16) ((packet->mDestAddressLow >> 8) | (packet->mDestAddressLow << 8))) !=
+        (((u16) ((packet->mSourceAddressHigh >> 8) | (packet->mSourceAddressHigh << 8)) << 16) |
+         (u16) ((packet->mSourceAddressLow >> 8) | (packet->mSourceAddressLow << 8)))) {
+        if (ip_isme(((u16) ((packet->mDestAddressHigh >> 8) | (packet->mDestAddressHigh << 8)) << 16) |
+                    (u16) ((packet->mDestAddressLow >> 8) | (packet->mDestAddressLow << 8))) == 0) {
             return;
         }
-        if (a1 < (u16) ((a0->mTotalLength >> 8) | (a0->mTotalLength << 8))) {
+        if (length < (u16) ((packet->mTotalLength >> 8) | (packet->mTotalLength << 8))) {
             return;
         }
-        if (calc_checksum(a0, (a0->mVersionIhl & 0xf) << 2) != 0xffff) {
+        if (calc_checksum(packet, (packet->mVersionIhl & 0xf) << 2) != 0xffff) {
             return;
         }
-        if (CPSMyIp == (((u16) ((a0->mDestAddressHigh >> 8) | (a0->mDestAddressHigh << 8)) << 16) |
-                        (u16) ((a0->mDestAddressLow >> 8) | (a0->mDestAddressLow << 8)))) {
-            reg_arpcache((u8 *) a0 - 8,
-                         ((u16) ((a0->mSourceAddressHigh >> 8) | (a0->mSourceAddressHigh << 8)) << 16) |
-                             (u16) ((a0->mSourceAddressLow >> 8) | (a0->mSourceAddressLow << 8)),
+        if (CPSMyIp == (((u16) ((packet->mDestAddressHigh >> 8) | (packet->mDestAddressHigh << 8)) << 16) |
+                        (u16) ((packet->mDestAddressLow >> 8) | (packet->mDestAddressLow << 8)))) {
+            reg_arpcache((u8 *) packet - 8,
+                         ((u16) ((packet->mSourceAddressHigh >> 8) | (packet->mSourceAddressHigh << 8)) << 16) |
+                             (u16) ((packet->mSourceAddressLow >> 8) | (packet->mSourceAddressLow << 8)),
                          1);
         }
     }
-    a0 = check_frag(a0, &b0);
-    if (a0 != NULL) {
-        u32 v1 = (a0->mVersionIhl & 0xf) << 2;
-        void *v2 = (u8 *) a0 + v1;
-        u32 v3 = (u16) ((a0->mTotalLength >> 8) | (a0->mTotalLength << 8)) - v1;
-        u32 v4 = a0->mProtocol;
+    packet = check_frag(packet, &b0);
+    if (packet != NULL) {
+        u32 v1 = (packet->mVersionIhl & 0xf) << 2;
+        void *v2 = (u8 *) packet + v1;
+        u32 v3 = (u16) ((packet->mTotalLength >> 8) | (packet->mTotalLength << 8)) - v1;
+        u32 v4 = packet->mProtocol;
 
         if (v4 == 0x11) {
-            dispatch_udp(a0, v2, v3);
+            dispatch_udp(packet, v2, v3);
         } else if (CPSMyIp != 0) {
             if (v4 == 1) {
-                dispatch_icmp(a0, v2, v3);
+                dispatch_icmp(packet, v2, v3);
             } else if (v4 == 6) {
-                dispatch_tcp(a0, v2, v3);
+                dispatch_tcp(packet, v2, v3);
             }
         }
         if (b0 != 0) {
-            data_ov004_022f2cbc((u8 *) a0 - 0xe);
+            data_ov004_022f2cbc((u8 *) packet - 0xe);
         }
     }
 }
@@ -1955,50 +1955,50 @@ void CPS_SocConsume(u32 length) {
     CPSi_SocConsumeRaw(length, socket);
 }
 
-s32 tcp_write_do(const u8 *a0, s32 a1, CPSSoc *a2, s32 a3) {
-    u32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+s32 tcp_write_do(const u8 *buffer, s32 length, CPSSoc *socket, s32 probeFlag) {
+    u32 segmentLength;
+    u32 window;
+    s32 ackCountSaved;
+    s32 sendBudget;
+    s32 sendBudgetNow;
 
-    if (a3 != 0) {
-        v2 = 1;
+    if (probeFlag != 0) {
+        window = 1;
     } else {
-        v2 = a2->mRemoteWin;
+        window = socket->mRemoteWin;
     }
-    v3 = a2->mAckrcvd;
-    v4 = v3 * 2 + 4;
-    while (a1 != 0 && a2->mState == 4) {
-        v1 = a2->mRemoteMss;
-        if (v1 >= v2) {
-            v1 = v2;
+    ackCountSaved = socket->mAckrcvd;
+    sendBudget = ackCountSaved * 2 + 4;
+    while (length != 0 && socket->mState == 4) {
+        segmentLength = socket->mRemoteMss;
+        if (segmentLength >= window) {
+            segmentLength = window;
         }
-        if (data_ov004_022f2c7e < v1) {
-            v1 = data_ov004_022f2c7e;
+        if (data_ov004_022f2c7e < segmentLength) {
+            segmentLength = data_ov004_022f2c7e;
         }
-        if (a3 == 0) {
-            v1 &= ~1;
+        if (probeFlag == 0) {
+            segmentLength &= ~1;
         }
-        if (a1 < v1) {
-            v1 = a1;
+        if (length < segmentLength) {
+            segmentLength = length;
         }
-        v5 = v4 + (a2->mAckrcvd - v3);
-        v3 = a2->mAckrcvd;
-        v4 = v5 - 1;
-        if (v5 == 0) {
-            v1 = 0;
+        sendBudgetNow = sendBudget + (socket->mAckrcvd - ackCountSaved);
+        ackCountSaved = socket->mAckrcvd;
+        sendBudget = sendBudgetNow - 1;
+        if (sendBudgetNow == 0) {
+            segmentLength = 0;
         }
-        if (v1 == 0) {
+        if (segmentLength == 0) {
             break;
         }
-        v2 -= v1;
-        send_tcp(a0, v1, a2, 0x18, 0);
+        window -= segmentLength;
+        send_tcp(buffer, segmentLength, socket, 0x18, 0);
         OS_YieldThread();
-        a0 += v1;
-        a1 -= v1;
+        buffer += segmentLength;
+        length -= segmentLength;
     }
-    return v1;
+    return segmentLength;
 }
 
 s32 tcp_write_do(const u8 *buffer, s32 length, CPSSoc *socket, s32 probeFlag);
@@ -2012,101 +2012,101 @@ void tcp_write_do2(const u8 *buffer, s32 length, const u8 *secondBuffer, s32 sec
 
 void yield_thread(void);
 
-s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4) {
-    s32 v1;
-    s32 v2;
-    u32 v3;
-    s32 v4;
-    u32 v5;
-    BOOL v6;
+s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 secondLength, CPSSoc *socket) {
+    s32 bytesWritten;
+    s32 seqNoBefore;
+    u32 startTime;
+    s32 ackedLength;
+    u32 retryTime;
+    BOOL probeFlag;
 
-    v1 = 0;
-    a4->mAckrcvd = 0;
-    v6 = FALSE;
-    v3 = OS_GetTick() >> 16;
-    while (data_ov004_022f2cc4() != 0 && a1 != 0 && a4->mState == 4 && (s32) ((u32) (OS_GetTick() >> 16) - v3) < 0x9f) {
-        v2 = a4->mSeqNo;
-        tcp_write_do2(a0, a1, a2, a3, a4, v6);
-        v5 = OS_GetTick() >> 16;
+    bytesWritten = 0;
+    socket->mAckrcvd = 0;
+    probeFlag = FALSE;
+    startTime = OS_GetTick() >> 16;
+    while (data_ov004_022f2cc4() != 0 && length != 0 && socket->mState == 4 && (s32) ((u32) (OS_GetTick() >> 16) - startTime) < 0x9f) {
+        seqNoBefore = socket->mSeqNo;
+        tcp_write_do2(buffer, length, secondBuffer, secondLength, socket, probeFlag);
+        retryTime = OS_GetTick() >> 16;
         do {
             yield_thread();
-        } while (data_ov004_022f2cc4() != 0 && a4->mState == 4 && a4->mSeqNo != a4->mRemoteAckNo &&
-                 (s32) ((u32) (OS_GetTick() >> 16) - v5) < 0xf && (v6 == FALSE || a4->mRemoteWin == 0));
-        v4 = a4->mRemoteAckNo - v2;
-        if (v4 > (a4->mSeqNo - v2)) {
-            v4 = 0;
+        } while (data_ov004_022f2cc4() != 0 && socket->mState == 4 && socket->mSeqNo != socket->mRemoteAckNo &&
+                 (s32) ((u32) (OS_GetTick() >> 16) - retryTime) < 0xf && (probeFlag == FALSE || socket->mRemoteWin == 0));
+        ackedLength = socket->mRemoteAckNo - seqNoBefore;
+        if (ackedLength > (socket->mSeqNo - seqNoBefore)) {
+            ackedLength = 0;
         }
-        v1 += v4;
-        if (v4 != 0) {
-            v3 = OS_GetTick() >> 16;
+        bytesWritten += ackedLength;
+        if (ackedLength != 0) {
+            startTime = OS_GetTick() >> 16;
         }
-        a4->mSeqNo = a4->mRemoteAckNo;
-        if (a4->mState == 4 && a4->mRemoteWin == 0 && v4 == 0) {
-            if (v6 == FALSE) {
-                v5 = OS_GetTick() >> 16;
-                while (data_ov004_022f2cc4() != 0 && (s32) ((u32) (OS_GetTick() >> 16) - v5) < 0xf) {
+        socket->mSeqNo = socket->mRemoteAckNo;
+        if (socket->mState == 4 && socket->mRemoteWin == 0 && ackedLength == 0) {
+            if (probeFlag == FALSE) {
+                retryTime = OS_GetTick() >> 16;
+                while (data_ov004_022f2cc4() != 0 && (s32) ((u32) (OS_GetTick() >> 16) - retryTime) < 0xf) {
                     yield_thread();
-                    if (a4->mRemoteWin != 0) {
+                    if (socket->mRemoteWin != 0) {
                         break;
                     }
                 }
-                if (a4->mRemoteWin == 0) {
-                    v6 = TRUE;
+                if (socket->mRemoteWin == 0) {
+                    probeFlag = TRUE;
                 }
             }
         } else {
-            v6 = FALSE;
+            probeFlag = FALSE;
         }
-        if (v4 >= a1) {
-            v4 -= a1;
-            a0 = a2 + v4;
-            a1 = a3 - v4;
-            a2 = NULL;
-            a3 = 0;
+        if (ackedLength >= length) {
+            ackedLength -= length;
+            buffer = secondBuffer + ackedLength;
+            length = secondLength - ackedLength;
+            secondBuffer = NULL;
+            secondLength = 0;
         } else {
-            a0 += v4;
-            a1 -= v4;
+            buffer += ackedLength;
+            length -= ackedLength;
         }
     }
-    return v1;
+    return bytesWritten;
 }
 
 s32 ReadHttpsRecordIfBufferedAndGetUnreadByteCount(CPSSoc *a0);
 void *memmove(void *dst, const void *src, u32 count);
-s32 CPSi_TcpWrite2Raw(const u8 *a0, u32 a1, const u8 *a2, s32 a3, CPSSoc *a4);
+s32 CPSi_TcpWrite2Raw(const u8 *buffer, u32 length, const u8 *secondBuffer, s32 secondLength, CPSSoc *socket);
 s32 SendHttpsBytesInChunks(const u8 *a0, u32 a1, const u8 *a2, u32 a3, CPSSoc *a4);
 
-s32 CPSi_SocWrite2(const u8 *v2, s32 v3, const u8 *v4, s32 v5) {
-    CPSSoc *v6;
-    u8 v7;
-    s32 v1;
+s32 CPSi_SocWrite2(const u8 *buffer, s32 length, const u8 *secondBuffer, s32 secondLength) {
+    CPSSoc *socket;
+    u8 state;
+    s32 bytesWritten;
 
-    v6 = *OSi_ThreadInfo.mCurrentThread->mSpecific;
-    if (v6 != NULL) {
-        v7 = v6->mState;
-        if (v7 == 10) {
-            if (v3 != 0) {
-                send_udp(v2, v3, v6);
+    socket = *OSi_ThreadInfo.mCurrentThread->mSpecific;
+    if (socket != NULL) {
+        state = socket->mState;
+        if (state == 10) {
+            if (length != 0) {
+                send_udp(buffer, length, socket);
             }
-            if (v5 != 0) {
-                send_udp(v4, v5, v6);
+            if (secondLength != 0) {
+                send_udp(secondBuffer, secondLength, socket);
             }
-            v1 = v3 + v5;
-        } else if (v7 == 11) {
-            if (v3 != 0) {
-                send_ping(v2, v3, v6);
+            bytesWritten = length + secondLength;
+        } else if (state == 11) {
+            if (length != 0) {
+                send_ping(buffer, length, socket);
             }
-            if (v5 != 0) {
-                send_ping(v4, v5, v6);
+            if (secondLength != 0) {
+                send_ping(secondBuffer, secondLength, socket);
             }
-            v1 = v3 + v5;
-        } else if (v6->mUseHttps != 0) {
-            v1 = SendHttpsBytesInChunks(v2, v3, v4, v5, v6);
+            bytesWritten = length + secondLength;
+        } else if (socket->mUseHttps != 0) {
+            bytesWritten = SendHttpsBytesInChunks(buffer, length, secondBuffer, secondLength, socket);
         } else {
-            v1 = CPSi_TcpWrite2Raw(v2, v3, v4, v5, v6);
+            bytesWritten = CPSi_TcpWrite2Raw(buffer, length, secondBuffer, secondLength, socket);
         }
         if (gSendFailed == 0) {
-            return v1;
+            return bytesWritten;
         }
     }
     return 0;
@@ -2164,8 +2164,8 @@ void CPS_SocFlush(void) {
     }
 }
 
-void send_arprequest(u32 a0);
-void reset_network_vars(u32 a0);
+void send_arprequest(u32 address);
+void reset_network_vars(u32 reason);
 
 void set_fixed_ip(void) {
     s32 v2;
@@ -2186,19 +2186,19 @@ void set_fixed_ip(void) {
     }
 }
 
-s32 dhcp_request_server(u32 *a0, s32 a1);
+s32 dhcp_request_server(u32 *sleep, s32 mode);
 
 void scavenger(void) {
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    BOOL v4;
-    s32 v5;
+    u32 dhcpDelay;
+    u32 dhcpState;
+    u32 now;
+    BOOL isFirstDiscover;
+    s32 gatewayArpDelay;
     s32 i;
-    OSThread *v8;
-    CPSSoc *v9;
-    struct CPSArpCache *v6;
-    struct CPSFragTable *v7;
+    OSThread *thread;
+    CPSSoc *socket;
+    struct CPSArpCache *arpEntry;
+    struct CPSFragTable *fragment;
 
     data_ov004_022f2cc0 = 0;
     MI_CpuFill8(&data_ov004_022f2d5c, 0, sizeof(data_ov004_022f2d5c));
@@ -2207,52 +2207,52 @@ void scavenger(void) {
     data_ov004_022f2d5c.mSendBuffer.mSize = 0x180;
     data_ov004_022f2d5c.mSendBuffer.mStart = data_ov004_022f31a8;
     CPS_SocRegister(&data_ov004_022f2d5c);
-    v5 = 1;
-    v4 = TRUE;
-    v1 = 1;
+    gatewayArpDelay = 1;
+    isFirstDiscover = TRUE;
+    dhcpDelay = 1;
     data_ov004_022f2c88 = 1;
-    v2 = 0;
+    dhcpState = 0;
     while (1) {
         OS_Sleep(1000);
         if (data_ov004_022f2cc0 != 0) {
             break;
         }
-        v3 = OS_GetTick() >> 16;
+        now = OS_GetTick() >> 16;
         if (data_ov004_022f2cc4() != 0) {
-            v1--;
-            if (v1 == 0) {
+            dhcpDelay--;
+            if (dhcpDelay == 0) {
                 if ((data_ov004_022f2c8c & 1) != 0) {
-                    if (v2 == 0) {
+                    if (dhcpState == 0) {
                         set_fixed_ip();
-                        v2 = 1;
+                        dhcpState = 1;
                     }
                 } else {
-                    switch (v2) {
+                    switch (dhcpState) {
                         case 0:
-                            if (v4 != FALSE) {
+                            if (isFirstDiscover != FALSE) {
                                 data_ov004_022f2c88 = 2;
-                                v4 = FALSE;
+                                isFirstDiscover = FALSE;
                             }
-                            if (dhcp_discover_server() == 0 || dhcp_request_server(&v1, 0) == FALSE) {
+                            if (dhcp_discover_server() == 0 || dhcp_request_server(&dhcpDelay, 0) == FALSE) {
                                 set_fixed_ip();
-                                v2 = 3;
+                                dhcpState = 3;
                             } else {
-                                v2 = 1;
+                                dhcpState = 1;
                             }
                             break;
                         case 1:
-                            if (dhcp_request_server(&v1, 1) == FALSE && v1 < 0x3c) {
-                                v2 = 2;
+                            if (dhcp_request_server(&dhcpDelay, 1) == FALSE && dhcpDelay < 0x3c) {
+                                dhcpState = 2;
                             }
                             break;
                         case 2:
-                            if (dhcp_request_server(&v1, 2) != FALSE) {
-                                v2 = 1;
-                            } else if (v1 < 0x3c) {
+                            if (dhcp_request_server(&dhcpDelay, 2) != FALSE) {
+                                dhcpState = 1;
+                            } else if (dhcpDelay < 0x3c) {
                                 reset_network_vars(3);
-                                v5 = 1;
-                                v1 = v5;
-                                v2 = 0;
+                                gatewayArpDelay = 1;
+                                dhcpDelay = gatewayArpDelay;
+                                dhcpState = 0;
                             }
                             break;
                         case 3:
@@ -2262,63 +2262,63 @@ void scavenger(void) {
             }
         } else {
             reset_network_vars(1);
-            v5 = 1;
-            v1 = v5;
-            v2 = 0;
+            gatewayArpDelay = 1;
+            dhcpDelay = gatewayArpDelay;
+            dhcpState = 0;
         }
         i = 0;
-        v6 = data_ov004_022f2cfc;
+        arpEntry = data_ov004_022f2cfc;
         for (; i < 8; i++) {
-            if (v6->mIp != 0 && (s16) (v3 - v6->mWhen) > 0x3bd) {
-                v6->mIp = 0;
+            if (arpEntry->mIp != 0 && (s16) (now - arpEntry->mWhen) > 0x3bd) {
+                arpEntry->mIp = 0;
             }
-            v6++;
+            arpEntry++;
         }
         if (CPSGatewayIp != 0) {
-            v5--;
-            if (v5 == 0) {
+            gatewayArpDelay--;
+            if (gatewayArpDelay == 0) {
                 send_arprequest(CPSGatewayIp);
-                v5 = 0x69;
+                gatewayArpDelay = 0x69;
             }
         }
-        v8 = OSi_ThreadInfo.mListHead;
-        if (v8 != NULL) {
+        thread = OSi_ThreadInfo.mListHead;
+        if (thread != NULL) {
             do {
-                v9 = v8->mSpecific[0];
-                if (v9 != NULL && v9->mThread != NULL) {
-                    if (v9->mState == 3 && (s32) (v3 - v9->mHandshakeStartTime) > 0x27) {
-                        v9->mState = 1;
-                        v9->mRemotePort = v9->mRemotePortBound;
-                        v9->mRemoteIp = v9->mRemoteIpBound;
-                    } else if (v9->mState == 2 && (s32) (v3 - v9->mHandshakeStartTime) > 0x27) {
-                        if (v9->mBlockType == 1) {
-                            v9->mState = 0;
-                            v9->mBlockType = 0;
-                            OS_WakeupThreadDirect(v9->mThread);
+                socket = thread->mSpecific[0];
+                if (socket != NULL && socket->mThread != NULL) {
+                    if (socket->mState == 3 && (s32) (now - socket->mHandshakeStartTime) > 0x27) {
+                        socket->mState = 1;
+                        socket->mRemotePort = socket->mRemotePortBound;
+                        socket->mRemoteIp = socket->mRemoteIpBound;
+                    } else if (socket->mState == 2 && (s32) (now - socket->mHandshakeStartTime) > 0x27) {
+                        if (socket->mBlockType == 1) {
+                            socket->mState = 0;
+                            socket->mBlockType = 0;
+                            OS_WakeupThreadDirect(socket->mThread);
                         }
-                    } else if (v9->mState != 4 && v9->mBlockType == 2) {
-                        v9->mBlockType = 0;
-                        OS_WakeupThreadDirect(v9->mThread);
+                    } else if (socket->mState != 4 && socket->mBlockType == 2) {
+                        socket->mBlockType = 0;
+                        OS_WakeupThreadDirect(socket->mThread);
                     }
                 }
-                v8 = v8->mNext;
-            } while (v8 != NULL);
+                thread = thread->mNext;
+            } while (thread != NULL);
         }
         i = 0;
-        v7 = data_ov004_022f2fa4;
+        fragment = data_ov004_022f2fa4;
         for (; i < 8; i++) {
-            if (v7->mFrags != 0 && (s32) (v3 - v7->mWhen) > 0xef) {
-                data_ov004_022f2cbc(v7->mBuf);
-                v7->mFrags = 0;
+            if (fragment->mFrags != 0 && (s32) (now - fragment->mWhen) > 0xef) {
+                data_ov004_022f2cbc(fragment->mBuf);
+                fragment->mFrags = 0;
             }
-            v7++;
+            fragment++;
         }
-        CPSi_SslPeriodical(v3);
+        CPSi_SslPeriodical(now);
         if (data_ov004_022f2cb8 != NULL) {
             data_ov004_022f2cb8();
         }
     }
-    if ((data_ov004_022f2c8c & 1) == 0 && v2 != 3) {
+    if ((data_ov004_022f2c8c & 1) == 0 && dhcpState != 3) {
         dhcp_release_server();
     }
     CPS_SocUnRegister();
@@ -2354,38 +2354,38 @@ struct DhcpRequestMessage {
     /* 10d */ u8 mMoreOptions[0x4];
 };
 
-u8 *dhcp_setcommon(struct DhcpRequestMessage *a0, s32 a1, s32 *a2) {
-    u32 v1;
+u8 *dhcp_setcommon(struct DhcpRequestMessage *buffer, s32 type, s32 *transactionIdOut) {
+    u32 transactionId;
 
-    MI_CpuFill8(a0, 0, 0xec);
-    a0->mOpAndHardwareType = 0x101;
-    a0->mHardwareAddressLength = 6;
-    v1 = MATH_Rand32(&data_ov004_022f2ce4, 0);
-    if (a2 != NULL) {
-        *a2 = v1;
+    MI_CpuFill8(buffer, 0, 0xec);
+    buffer->mOpAndHardwareType = 0x101;
+    buffer->mHardwareAddressLength = 6;
+    transactionId = MATH_Rand32(&data_ov004_022f2ce4, 0);
+    if (transactionIdOut != NULL) {
+        *transactionIdOut = transactionId;
     }
-    a0->mTransactionIdHigh = (u16) (v1 >> 16) >> 8 | (u16) (v1 >> 16) << 8;
-    a0->mTransactionIdLow = (u16) v1 >> 8 | (u16) v1 << 8;
-    a0->mMyAddressHigh = (u16) (CPSMyIp >> 16) >> 8 | (u16) (CPSMyIp >> 16) << 8;
-    a0->mMyAddressLow = (u16) CPSMyIp >> 8 | (u16) CPSMyIp << 8;
-    MI_CpuCopy8(CPSMyMac, a0->mMyMac, 6);
-    a0->mMagicHigh = 0x8263;
-    a0->mMagicLow = 0x6353;
-    a0->mMessageTypeCodeAndLength = 0x135;
-    a0->mMessageType = a1;
-    a0->mMacOptionCode = 0x3d;
-    a0->mMacOptionLength = 7;
-    a0->mMacOptionType = 1;
-    MI_CpuCopy8(CPSMyMac, a0->mMacOptionAddress, 6);
-    a0->mHostNameCode = 0xc;
-    a0->mHostNameLength = 10;
-    MI_CpuCopy8((u8 *) "NintendoDS", a0->mHostName, 10);
-    a0->mParameterListCode = 0x37;
-    a0->mParameterListLength = 3;
-    a0->mRequestedNetMask = 1;
-    a0->mRequestedGateway = 3;
-    a0->mRequestedDnsServer = 6;
-    return a0->mMoreOptions;
+    buffer->mTransactionIdHigh = (u16) (transactionId >> 16) >> 8 | (u16) (transactionId >> 16) << 8;
+    buffer->mTransactionIdLow = (u16) transactionId >> 8 | (u16) transactionId << 8;
+    buffer->mMyAddressHigh = (u16) (CPSMyIp >> 16) >> 8 | (u16) (CPSMyIp >> 16) << 8;
+    buffer->mMyAddressLow = (u16) CPSMyIp >> 8 | (u16) CPSMyIp << 8;
+    MI_CpuCopy8(CPSMyMac, buffer->mMyMac, 6);
+    buffer->mMagicHigh = 0x8263;
+    buffer->mMagicLow = 0x6353;
+    buffer->mMessageTypeCodeAndLength = 0x135;
+    buffer->mMessageType = type;
+    buffer->mMacOptionCode = 0x3d;
+    buffer->mMacOptionLength = 7;
+    buffer->mMacOptionType = 1;
+    MI_CpuCopy8(CPSMyMac, buffer->mMacOptionAddress, 6);
+    buffer->mHostNameCode = 0xc;
+    buffer->mHostNameLength = 10;
+    MI_CpuCopy8((u8 *) "NintendoDS", buffer->mHostName, 10);
+    buffer->mParameterListCode = 0x37;
+    buffer->mParameterListLength = 3;
+    buffer->mRequestedNetMask = 1;
+    buffer->mRequestedGateway = 3;
+    buffer->mRequestedDnsServer = 6;
+    return buffer->mMoreOptions;
 }
 
 u8 *pad_mem(u8 pattern, u32 minimum, u8 *position, u32 currentLength) {
@@ -2477,8 +2477,8 @@ static inline u32 func_ov004_022a4600_read32(const u8 *p) {
     return (u32) (func_ov004_022a4600_read16(p) << 16) | func_ov004_022a4600_read16(p + 2);
 }
 
-s32 dhcp_analyze_response(u32 a0, s32 a1) {
-    s32 limit = (a1 + 1) * 15;
+s32 dhcp_analyze_response(u32 queryId, s32 retry) {
+    s32 limit = (retry + 1) * 15;
     s32 start = OS_GetTick() >> 16;
     s32 state = 0;
     u32 len;
@@ -2492,7 +2492,7 @@ s32 dhcp_analyze_response(u32 a0, s32 a1) {
         }
         msg = (struct DhcpMessage *) CPS_SocRead(&len);
         if (len > 0xf0 && msg->mOp == 2 &&
-            a0 == func_ov004_022a4600_swap32(msg->mTransactionIdHigh, msg->mTransactionIdLow) &&
+            queryId == func_ov004_022a4600_swap32(msg->mTransactionIdHigh, msg->mTransactionIdLow) &&
             maccmp(msg->mClientMac, CPSMyMac) == 0) {
             u8 *end;
             u32 ip = func_ov004_022a4600_read32(msg->mYourAddress);
@@ -2579,7 +2579,7 @@ BOOL dhcp_discover_server(void) {
 s32 dhcp_analyze_response();
 s32 dhcp_send_request();
 
-s32 dhcp_request_server(u32 *a0, s32 a1) {
+s32 dhcp_request_server(u32 *sleep, s32 mode) {
     u32 v4;
     s32 v3;
     s32 v2;
@@ -2587,37 +2587,37 @@ s32 dhcp_request_server(u32 *a0, s32 a1) {
 
     CPS_SocUse();
     CPS_SocDatagramMode();
-    if (a1 == 1) {
+    if (mode == 1) {
         CPS_SocBind(0x44, 0x43, data_ov004_022f2c9c);
     } else {
         CPS_SocBind(0x44, 0x43, -1);
     }
     for (v1 = 0; v1 < 4; v1++) {
-        v2 = dhcp_analyze_response(dhcp_send_request(a1), v1);
+        v2 = dhcp_analyze_response(dhcp_send_request(mode), v1);
         if (v2 != 0) {
             break;
         }
     }
     CPS_SocRelease();
     if (v2 == 2) {
-        *a0 = data_ov004_022f2cc8 >> 1;
+        *sleep = data_ov004_022f2cc8 >> 1;
         v3 = data_ov004_022f2cc8;
         data_ov004_022f2cb4 = (u32) (v3 + (v3 << 1)) >> 3;
         return 1;
     }
     v4 = data_ov004_022f2cb4 >> 1;
     data_ov004_022f2cb4 = v4;
-    *a0 = v4;
-    switch (a1) {
+    *sleep = v4;
+    switch (mode) {
         case 1:
             if (v4 < 0x3c) {
-                *a0 = 1;
+                *sleep = 1;
                 data_ov004_022f2cb4 = data_ov004_022f2cc8 >> 3;
             }
             break;
         case 2:
             if (v4 < 0x3c) {
-                *a0 = 1;
+                *sleep = 1;
             }
             break;
     }
@@ -2679,7 +2679,7 @@ static inline u32 func_ov004_022a4b40_read32(const u8 *p) {
     return (func_ov004_022a4b40_read16(p) << 16) | func_ov004_022a4b40_read16(p + 2);
 }
 
-s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
+s32 resolve_common(const u8 *name, u32 recordType, u16 queryId, void *nameOut, u32 nameOutSize) {
     struct DnsQueryPacket packet;
     u32 len;
     u8 *label;
@@ -2689,8 +2689,8 @@ s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
     s32 state;
     s32 start;
 
-    packet.mId = func_ov004_022a4b40_swap16(a2);
-    if (a1 != 0x20) {
+    packet.mId = func_ov004_022a4b40_swap16(queryId);
+    if (recordType != 0x20) {
         packet.mFlags = 1;
     } else {
         packet.mFlags = 0x1001;
@@ -2702,7 +2702,7 @@ s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
     label = packet.mQuestion;
     p = label + 1;
     n = len = 0;
-    while ((c = *a0++) != 0) {
+    while ((c = *name++) != 0) {
         if (c != '.') {
             if (p - (u8 *) &packet >= 60) {
                 return -1;
@@ -2717,8 +2717,8 @@ s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
     }
     *label = len;
     *p++ = 0;
-    *p++ = a1 >> 8;
-    *p++ = a1;
+    *p++ = recordType >> 8;
+    *p++ = recordType;
     *p++ = 0;
     *p++ = 1;
     CPS_SocWrite(&packet, p - (u8 *) &packet);
@@ -2732,7 +2732,7 @@ s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
             continue;
         }
         msg = CPS_SocRead(&len);
-        if (len > 12 && a2 == func_ov004_022a4b40_swap16(*(u16 *) msg)) {
+        if (len > 12 && queryId == func_ov004_022a4b40_swap16(*(u16 *) msg)) {
             s32 code = msg[3] & 0xf;
 
             if (code == 3) {
@@ -2750,17 +2750,17 @@ s32 resolve_common(const u8 *a0, u32 a1, u16 a2, void *a3, u32 a4) {
 
                     q = dns_skipname(q);
                     size = func_ov004_022a4b40_read16(q + 8);
-                    if (a1 == func_ov004_022a4b40_read16(q)) {
-                        if (a1 != 12) {
+                    if (recordType == func_ov004_022a4b40_read16(q)) {
+                        if (recordType != 12) {
                             const u8 *hi = q + 6;
                             const u8 *lo = q + 8;
 
                             state =
                                 (func_ov004_022a4b40_read16(hi + size) << 16) | func_ov004_022a4b40_read16(lo + size);
-                        } else if (size > a4) {
+                        } else if (size > nameOutSize) {
                             state = 2;
                         } else {
-                            MI_CpuCopy8(q + 10, a3, size);
+                            MI_CpuCopy8(q + 10, nameOut, size);
                             state = 1;
                         }
                         break;
@@ -2816,16 +2816,16 @@ s32 rawip(u8 *name, u32 *address) {
     return TRUE;
 }
 
-s32 resolve_sub(const u8 *a0, s32 a1, s32 a2) {
+s32 resolve_sub(const u8 *name, s32 dnsServer, s32 queryId) {
     s32 v1;
 
-    if (a1 == 0) {
+    if (dnsServer == 0) {
         return -1;
     }
     CPS_SocUse();
     CPS_SocDatagramMode();
-    CPS_SocBind(0, 0x35, a1);
-    v1 = ((s32(*)()) resolve_common)(a0, 1, a2, 0, 0);
+    CPS_SocBind(0, 0x35, dnsServer);
+    v1 = ((s32(*)()) resolve_common)(name, 1, queryId, 0, 0);
     CPS_SocRelease();
     return v1;
 }

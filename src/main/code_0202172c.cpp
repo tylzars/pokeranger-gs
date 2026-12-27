@@ -765,11 +765,11 @@ s32 UnkStruct_020b61b0::func_02022610(s32 a1) {
 }
 
 s32 CFaderMain::func_v2() {
-    return func_0207331c((vu16 *) 0x400006c);
+    return GetMasterBrightnessValue((vu16 *) 0x400006c);
 }
 
 s32 CFaderSub::func_v2() {
-    return func_0207331c((vu16 *) 0x400106c);
+    return GetMasterBrightnessValue((vu16 *) 0x400106c);
 }
 
 s32 UnkStruct_020b61b0::func_02022664(s32 a1) {

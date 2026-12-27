@@ -39,18 +39,18 @@ int WM_StartConnectEx(WirelessMessageCallback callback, u16 *pInfo, void *ssid, 
     }
     DC_StoreRange(pInfo, pInfo[0] * 2);
     w = GetSystemWork();
-    w->mUnk_150 = 0;
+    w->mMyAid = 0;
     w->bitmap = 0;
     WMi_SetCallbackTable(12, callback);
-    m.mUnk_00 = 12;
-    m.mUnk_04 = pInfo;
+    m.mApiid = 12;
+    m.mPInfo = pInfo;
     if (ssid != 0) {
-        MI_CpuCopy8(ssid, m.mUnk_08, sizeof(m.mUnk_08));
+        MI_CpuCopy8(ssid, m.mSsid, sizeof(m.mSsid));
     } else {
-        MI_CpuFill8(m.mUnk_08, 0, sizeof(m.mUnk_08));
+        MI_CpuFill8(m.mSsid, 0, sizeof(m.mSsid));
     }
-    m.mUnk_20 = powerSave;
-    m.mUnk_26 = authMode;
+    m.mPowerSave = powerSave;
+    m.mAuthMode = authMode;
     r = WMi_SendCommandDirect(&m, 0x28);
     if (r == 0) {
         r = 2;

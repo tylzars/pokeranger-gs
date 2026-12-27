@@ -18,7 +18,7 @@ static inline void DWCi_Auth_Thread_inline(struct Http *a0) {
 extern "C" {
 #endif
 
-void DWCi_Auth_Thread(void *a0);
+void DWCi_Auth_Thread(void *authAddress);
 s32 ParseAuthHttpResult(void);
 
 #ifdef __cplusplus

@@ -30,10 +30,10 @@ struct TypeMatch {
 extern "C" {
 #endif
 
-struct CatchRecord *FindActiveCatch(ThrowState *a0, UnwindInfo *a1);
-s32 IsTypeListed(u8 *a0, struct ExceptionSpec *a1);
+struct CatchRecord *FindActiveCatch(ThrowState *state, UnwindInfo *info);
+s32 IsTypeListed(u8 *typeName, struct ExceptionSpec *spec);
 void EnterUnexpectedBlock(ThrowState *state, UnwindInfo *info, ExceptionSpec *spec, u8 *action);
-u8 *FindMatchingCatch(ThrowState *a0, UnwindInfo *a1, u32 *a2);
+u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset);
 
 #ifdef __cplusplus
 }

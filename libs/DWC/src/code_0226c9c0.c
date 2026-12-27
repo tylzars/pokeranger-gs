@@ -12,7 +12,7 @@ s32 DWCi_AC_GetError(void) {
     return data_ov004_022ef340.mHold->mError;
 }
 
-void SetAcHoldApType(s32 a0) {
+void SetAcHoldApType(s32 apType) {
     s32 v6;
     s32 v1;
     s32 v2;
@@ -22,7 +22,7 @@ void SetAcHoldApType(s32 a0) {
 
     v1 = data_ov004_022ef340.mHold->mUnk_22;
     if (v1 == 0) {
-        v1 = ((s32(*)()) DWCi_ConvConnectAPType)(a0);
+        v1 = ((s32(*)()) DWCi_ConvConnectAPType)(apType);
     }
     data_ov004_022ef340.mHold->mApType = v1;
     v2 = WCM_GetApEssid(0);

@@ -11,24 +11,24 @@ struct SessionControlWork *func_020010ec();
 u8 data_ov027_020ea9a8[32] = {0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
                               0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-void CreateSessionWork(s32 a0) {
+void CreateSessionWork(s32 mode) {
     struct SessionControlWork *v1;
 
-    if (data_ov027_020eaca4) {
+    if (gSessionWork) {
         return;
     }
     v1 = func_020010ec(0x44, 4);
-    data_ov027_020eaca4 = v1;
+    gSessionWork = v1;
     MI_CpuFill8(v1, 0, 0x44);
-    data_ov027_020eaca4->mWaitTimer = 0x32;
-    data_ov027_020eaca4->mUnk_37 = 1;
-    data_ov027_020eaca4->mUnk_24 = (struct SessionOpenData *) data_ov027_020ea9a8;
-    data_ov027_020eaca4->mUnk_30 = 2;
-    data_ov027_020eaca4->mParentReply = 0;
-    data_ov027_020eaca4->mUnk_3c = 0;
-    data_ov027_020eaca4->mMode = a0;
-    SeedRandomFromClock(&data_ov027_020eaca4->mRand);
+    gSessionWork->mWaitTimer = 0x32;
+    gSessionWork->mUnk_37 = 1;
+    gSessionWork->mUnk_24 = (struct SessionOpenData *) data_ov027_020ea9a8;
+    gSessionWork->mUnk_30 = 2;
+    gSessionWork->mParentReply = 0;
+    gSessionWork->mUnk_3c = 0;
+    gSessionWork->mMode = mode;
+    SeedRandomFromClock(&gSessionWork->mRand);
     CreateCommandTable(0, 0, 0);
 }
 
-struct SessionControlWork *data_ov027_020eaca4;
+struct SessionControlWork *gSessionWork;

@@ -6,11 +6,11 @@
 #include "fixed_arctangent.h"
 #include "fixed_vector_math.h"
 
-static inline BOOL func_02081844_inline(const struct StrokePoint *a0) {
+static inline BOOL BuildInputPattern_inline(const struct StrokePoint *a0) {
     return a0->mX == -1;
 }
 
-s32 func_02081844(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s32 a3, struct InputPatternParam *a4) {
+s32 BuildInputPattern(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s32 a3, struct InputPatternParam *a4) {
     u16 v10;
     s32 v7;
     s32 v2;
@@ -64,7 +64,7 @@ s32 func_02081844(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s
         v34 = a1->mCount;
         v24 = a1->mPoints;
         for (v25 = 0; v25 < v34; v25++, v24++) {
-            if (!func_02081844_inline(v24)) {
+            if (!BuildInputPattern_inline(v24)) {
                 v26 = v24->mX;
                 if (v26 < v20) {
                     v20 = v26;
@@ -91,7 +91,7 @@ s32 func_02081844(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s
     v19 = 0;
     b40 = 0;
     if (v2 == 0) {
-        if (!func_02082730(v12, &b40, a2, a3, a1, 0, a0->mData.mPoints)) {
+        if (!ResampleStrokesNone(v12, &b40, a2, a3, a1, 0, a0->mData.mPoints)) {
             b40 = 0;
         }
     } else {
@@ -103,13 +103,13 @@ s32 func_02081844(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s
         }
         switch (v2) {
             case 1:
-                v19 = func_020827bc(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
+                v19 = ResampleStrokesByDistance(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
                 break;
             case 2:
-                v19 = func_02082964(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
+                v19 = ResampleStrokesByAngle(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
                 break;
             case 3:
-                v19 = func_02082c54(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
+                v19 = ResampleStrokesBySplitting(v12, &b40, a2, a3, a1, v3, a0->mData.mPoints);
                 break;
         }
         if (v19 == 0) {
@@ -129,7 +129,7 @@ s32 func_02081844(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s
             for (i = 0; i < b40; i++) {
                 v16 = &v13[v12[i]];
 
-                if (v12[i] == 0xffff || func_02081844_inline(v16)) {
+                if (v12[i] == 0xffff || BuildInputPattern_inline(v16)) {
                     if (v11 >= 2) {
                         v14->mX = b36.mX = -1;
                         v14->mY = b36.mY = -1;
@@ -160,7 +160,7 @@ s32 func_02081844(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s
             for (v28 = 0; v28 < b40; v28++) {
                 v30 = &v13[v12[v28]];
 
-                if (v12[v28] == 0xffff || func_02081844_inline(v30)) {
+                if (v12[v28] == 0xffff || BuildInputPattern_inline(v30)) {
                     if (v11 >= 2) {
                         v14->mX = b36.mX = -1;
                         v14->mY = b36.mY = -1;
@@ -191,7 +191,7 @@ s32 func_02081844(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s
         a0->mNormalizeSize = v1 > 0 ? v1 : 1;
         return 0;
     }
-    func_02081d64(&a0->mData);
+    CalcPatternGeometry(&a0->mData);
     if (v1 > 0) {
         a0->mNormalizeSize = v1;
     } else {
@@ -203,7 +203,7 @@ s32 func_02081844(struct InputPattern *a0, struct StrokePointList *a1, s32 a2, s
     return 1;
 }
 
-void func_02081d64(struct PatternData *a0) {
+void CalcPatternGeometry(struct PatternData *a0) {
     s32 i;
     s32 v1;
     s32 v4;
@@ -351,12 +351,12 @@ void func_02081d64(struct PatternData *a0) {
     }
 }
 
-void func_02082174(struct StrokePointList *a0, struct InputPattern *a1) {
+void SetStrokeListFromPattern(struct StrokePointList *a0, struct InputPattern *a1) {
     a0->mCount = a1->mData.mPointCount;
     a0->mCapacity = a1->mData.mPointCount;
     a0->mPoints = a1->mData.mPoints;
 }
 
-s32 func_02082190(s32 a0, s32 a1, struct PrototypePatternSet *a2, s32 a3) {
+s32 GetRecognitionWorkBufferSize(s32 a0, s32 a1, struct PrototypePatternSet *a2, s32 a3) {
     return 1;
 }

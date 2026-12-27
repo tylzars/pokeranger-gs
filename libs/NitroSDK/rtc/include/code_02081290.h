@@ -53,19 +53,19 @@ struct InputPatternParam {
 
 extern s32 data_020c8608;
 
-void func_02081290(void);
-void func_020812ac(struct StrokePointList *a0, struct PrototypeList *a1, struct PrototypeEntry *a2);
-BOOL func_020812e8(struct StrokePointList *a0, struct StrokePointList *a1);
-s32 func_02081344(struct PrototypeList *a0, s32 a1, s32 a2, s32 a3);
-s32 func_02081384(struct PrototypePatternSet *a0, void *a1, struct PrototypeList *a2, s32 a3, s32 a4);
-s32 func_02081454(s32 a0, s32 a1);
-s32 func_02081460(struct InputPattern *a0, void *a1, struct StrokePointList *a2, s32 a3, s32 a4,
+void InitPatternRecognition(void);
+void GetPrototypeStrokePoints(struct StrokePointList *a0, struct PrototypeList *a1, struct PrototypeEntry *a2);
+BOOL CopyStrokePointList(struct StrokePointList *a0, struct StrokePointList *a1);
+s32 GetPrototypeSetBufferSize(struct PrototypeList *a0, s32 a1, s32 a2, s32 a3);
+s32 InitPrototypePatternSet(struct PrototypePatternSet *a0, void *a1, struct PrototypeList *a2, s32 a3, s32 a4);
+s32 GetInputPatternBufferSize(s32 a0, s32 a1);
+s32 InitInputPattern(struct InputPattern *a0, void *a1, struct StrokePointList *a2, s32 a3, s32 a4,
                   struct InputPatternParam *a5);
-void func_020814fc(struct StrokePointList *a0, struct InputPattern *a1);
-void func_02081508(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct PrototypeList *a5, s32 a6, s32 a7);
-s32 func_020815d0(s32 a0, s32 a1, s32 a2);
-s32 func_0208179c(s32 a0, s32 a1);
-s32 func_020817cc(struct InputPatternArrays *a0, void *a1, s32 a2, s32 a3);
+void GetInputPatternStrokes(struct StrokePointList *a0, struct InputPattern *a1);
+void CountPrototypeListSizes(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct PrototypeList *a5, s32 a6, s32 a7);
+s32 CalcPrototypeSetBufferSize(s32 a0, s32 a1, s32 a2);
+s32 CalcInputPatternBufferSize(s32 a0, s32 a1);
+s32 SetInputPatternArrays(struct InputPatternArrays *a0, void *a1, s32 a2, s32 a3);
 
 #ifdef __cplusplus
 }

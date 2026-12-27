@@ -2,6 +2,6 @@
 #include "code_020d5d4c.h"
 #include "code_020d665c.h"
 
-s32 WhSendDataWrapper(void *a0, s32 a1, s32 a2, s32 a3) {
-    return ((s32(*)()) WhSendData)(a0, a1, a2, a3);
+s32 WhSendDataWrapper(void *data, s32 size, s32 port, s32 sendCallback) {
+    return ((s32(*)()) WhSendData)(data, size, port, sendCallback);
 }

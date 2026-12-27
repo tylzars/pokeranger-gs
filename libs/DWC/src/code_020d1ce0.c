@@ -7,14 +7,14 @@ s32 WhGetAidBits(void);
 s32 WhGetSysState(void);
 
 void UpdateLinkIfCreated(u16 connectedBitmap) {
-    if (data_ov027_020eac94.mWork == 0) {
+    if (gLinkState.mWork == 0) {
         return;
     }
     UpdateLinkState(connectedBitmap);
 }
 
 s32 IsLinkAidConnected(s32 aid) {
-    if (data_ov027_020eac94.mWork == 0) {
+    if (gLinkState.mWork == 0) {
         return 0;
     }
     if (WhGetSysState() != 4) {
@@ -24,38 +24,38 @@ s32 IsLinkAidConnected(s32 aid) {
 }
 
 s32 CountLinkConnectedAids(void) {
-    u16 v1;
-    u16 v2;
+    u16 count;
+    u16 aid;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 8; v2++) {
-        if (IsLinkAidConnected(v2) != 0) {
-            v1++;
+    count = 0;
+    for (aid = 0; aid < 8; aid++) {
+        if (IsLinkAidConnected(aid) != 0) {
+            count++;
         }
     }
-    return v1;
+    return count;
 }
 
 s32 IsLinkWorkCreated(void) {
-    return data_ov027_020eac94.mWork != 0;
+    return gLinkState.mWork != 0;
 }
 
 s32 GetLinkChildAidBits(void) {
-    if (data_ov027_020eac94.mWork == 0) {
+    if (gLinkState.mWork == 0) {
         return 0;
     }
     return WhGetAidBits() & 0xfffe;
 }
 
 u16 GetBeaconPeriodForMode(u16 mode) {
-    u16 v1;
+    u16 beaconPeriod;
 
-    v1 = WM_GetDispersionBeaconPeriod();
+    beaconPeriod = WM_GetDispersionBeaconPeriod();
     if (mode == 0xa) {
-        return v1 >> 2;
+        return beaconPeriod >> 2;
     }
     if (mode == 9 || mode == 0xd) {
-        v1 >>= 2;
+        beaconPeriod >>= 2;
     }
-    return v1;
+    return beaconPeriod;
 }

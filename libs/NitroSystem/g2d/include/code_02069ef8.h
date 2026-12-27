@@ -8,7 +8,7 @@ struct ExtendedCellBlock;
 extern "C" {
 #endif
 
-void RelocateExtendedCellBlock(struct ExtendedCellBlock *a0);
+void RelocateExtendedCellBlock(struct ExtendedCellBlock *block);
 
 #ifdef __cplusplus
 }

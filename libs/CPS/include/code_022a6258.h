@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void decrypt_premaster_secret(u8 *a0, u8 *a1, CPSPrivateKey *a2);
+void decrypt_premaster_secret(u8 *secret, u8 *encrypted, CPSPrivateKey *privateKey);
 
 #ifdef __cplusplus
 }

@@ -27,7 +27,7 @@ void WaitSessionDisconnection(void) {
 
 void UpdateSessionStart(void) {
     if (IsWvrStarted() != 0) {
-        func_ov027_020d1530(data_ov027_020eaca4->mUnk_24);
+        func_ov027_020d1530(gSessionWork->mUnk_24);
         CreatePlayerTable();
         if (func_ov027_020d36c0(1, 1, 0x200, 1) != 0) {
             RequestRelayEnable();
@@ -37,9 +37,9 @@ void UpdateSessionStart(void) {
 }
 
 s32 GetSessionMode(void) {
-    return data_ov027_020eaca4 != 0 ? data_ov027_020eaca4->mMode : 1;
+    return gSessionWork != 0 ? gSessionWork->mMode : 1;
 }
 
 s32 func_ov027_020d2cc8(void) {
-    return data_ov027_020eaca4 != 0 ? data_ov027_020eaca4->mUnk_34 : 0;
+    return gSessionWork != 0 ? gSessionWork->mUnk_34 : 0;
 }

@@ -46,7 +46,7 @@ s32 RunMainLoop(void *memoryBlock, s32 languageIndex, s32 modeAndFlags) {
     if (InitLanguageAndMode(languageIndex, modeAndFlags) == FALSE) {
         return -1;
     }
-    previousNas = func_ov004_0226fc88();
+    previousNas = GetAuthNasUrl();
     DWC_Auth_SetCustomNas(gCustomNasUrl);
     gQuitFlag = 0;
     InitApplication();

@@ -38,15 +38,15 @@ void CTRDG_Init(void) {
 
 void CTRDGi_InitModuleInfo(void) {
     static BOOL isInitialized;
-    CTRDGLockByProc v1;
-    CTRDGLockByProc v2;
-    OSIrqMask v3;
-    u16 v4;
-    u32 v5;
-    s32 v6;
+    CTRDGLockByProc procLock;
+    CTRDGLockByProc savedAccessCycle;
+    OSIrqMask savedIrqMask;
+    u16 savedIme;
+    u32 currentIme;
+    s32 savedBit15;
     s32 i;
-    struct CartridgeHeaderCopy *v7;
-    CTRDGModuleInfo *v8;
+    struct CartridgeHeaderCopy *headerCopy;
+    CTRDGModuleInfo *moduleInfo;
 
     if (isInitialized) {
         return;
@@ -55,27 +55,27 @@ void CTRDGi_InitModuleInfo(void) {
     if (!((*(vu16 *) 0x4000300) & 1)) {
         return;
     }
-    v3 = OS_SetIrqMask(0x40000);
-    v4 = reg_OS_IME;
+    savedIrqMask = OS_SetIrqMask(0x40000);
+    savedIme = reg_OS_IME;
     reg_OS_IME = 1;
-    CTRDGi_LockByProcessor(gCartridgeWork.id, &v1);
-    v6 = (reg_MI_EXMEMCNT & 0x8000) >> 15;
-    CTRDGi_ChangeLatestAccessCycle(&v2);
+    CTRDGi_LockByProcessor(gCartridgeWork.id, &procLock);
+    savedBit15 = (reg_MI_EXMEMCNT & 0x8000) >> 15;
+    CTRDGi_ChangeLatestAccessCycle(&savedAccessCycle);
     reg_MI_EXMEMCNT &= ~0x8000;
     DC_InvalidateRange((u8 *) &gCartridgeHeaderCopy + 0x80, 0x40);
     MI_DmaCopy16(1, (const void *) 0x8000080, (u8 *) &gCartridgeHeaderCopy + 0x80, 0x40);
-    reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~0x8000) | (v6 << 15);
-    CTRDGi_RestoreAccessCycle(&v2);
-    CTRDGi_UnlockByProcessor(gCartridgeWork.id, &v1);
+    reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~0x8000) | (savedBit15 << 15);
+    CTRDGi_RestoreAccessCycle(&savedAccessCycle);
+    CTRDGi_UnlockByProcessor(gCartridgeWork.id, &procLock);
     if (SYSTEM_WORK_PTR->mUnk_39a[1] != 0 || SYSTEM_WORK_PTR->mUnk_39a[0] == 0) {
-        v8 = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
-        v7 = &gCartridgeHeaderCopy;
-        v8->mIdHalfword = v7->mModuleId;
+        moduleInfo = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
+        headerCopy = &gCartridgeHeaderCopy;
+        moduleInfo->mIdHalfword = headerCopy->mModuleId;
         for (i = 0; i < 3; i++) {
-            v8->mExLsiId[i] = v7->mExLsiId[i];
+            moduleInfo->mExLsiId[i] = headerCopy->mExLsiId[i];
         }
-        v8->mMakerCode = v7->mMakerCode;
-        v8->mIdWord = v7->mGameCode;
+        moduleInfo->mMakerCode = headerCopy->mMakerCode;
+        moduleInfo->mIdWord = headerCopy->mGameCode;
         SYSTEM_WORK_PTR->mUnk_39a[1] = CTRDG_IsExisting() ? 1 : 0;
         SYSTEM_WORK_PTR->mUnk_39a[0] = 1;
     }
@@ -85,9 +85,9 @@ void CTRDGi_InitModuleInfo(void) {
     while (gCartridgeWork.flag != 1) {
         WaitByLoop(1);
     }
-    v5 = reg_OS_IME;
-    reg_OS_IME = v4;
-    OS_SetIrqMask(v3);
+    currentIme = reg_OS_IME;
+    reg_OS_IME = savedIme;
+    OS_SetIrqMask(savedIrqMask);
 }
 
 void OS_Terminate(void);

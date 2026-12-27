@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-s32 WM_DisconnectChildren(WirelessMessageCallback a0, s32 a1);
+s32 WM_DisconnectChildren(WirelessMessageCallback callback, s32 aidBitmap);
 
 #ifdef __cplusplus
 }
