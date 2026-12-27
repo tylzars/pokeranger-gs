@@ -64,15 +64,15 @@ void CFieldNormalStateBase::Proc(CFieldContext *a1, s32 a2) {
     a1->mUnk_b0.mUnk_14 = a1->func_v11(-1);
     a1->mUnk_b0.mUnk_34 = 0;
     v8 = a1->mUnk_2184;
-    v9 = v8->mUnk_1614;
-    if (v9 == 1) {
+    v9 = v8->mState;
+    if (v9 == PLAYER_GAUGE_STATE_SHOWN) {
         return;
     }
-    if (v9 != 2) {
+    if (v9 != PLAYER_GAUGE_STATE_HIDDEN) {
         return;
     }
-    v8->mUnk_1618 = 0;
-    v8->func_0205a3a4(4);
+    v8->mStateFrames = 0;
+    v8->SetState(PLAYER_GAUGE_STATE_SHOWING);
 }
 
 void CFieldNormalStateBase::func_v4(CFieldContext *a1) {

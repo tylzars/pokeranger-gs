@@ -98,7 +98,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
             }
         case 1:
             if (a1->mUnk_df4.mUnk_10 == 0) {
-                data_020bd31c->func_0205a3a4(2);
+                gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                 mUnk_18.UploadChars(0, 0, 0x20, 0);
                 mUnk_18.UploadPalette(0, 0, 0, 0x20);
                 mUnk_18.UnloadCharFile();

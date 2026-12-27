@@ -27,295 +27,296 @@
 #include "unk_virtuals.h"
 #include "main/code_02050b60.h"
 
-s32 func_020570ec(struct Unk020570ecV *a0) {
-    s32 v1;
-    CPokemonSkill *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    CActor *v19;
-    CActor *v20;
-    CActor *v21;
-    struct Vec2 b28;
-    struct Vec2 b20;
-    struct Vec2 b12;
+s32 RunSkillCommandSyscall(struct SkillCommand *args) {
+    s32 command;
+    CPokemonSkill *skill;
+    s32 speedChange;
+    s32 speedLimit;
+    s32 onlySpeedChange;
+    s32 endScale;
+    s32 scaleChange;
+    s32 secondEndScale;
+    s32 secondScaleChange;
+    s32 offsetX;
+    s32 offsetY;
+    s32 positionX;
+    s32 positionY;
+    s32 flipsY;
+    s32 spriteAngle;
+    s32 shakeHeight;
+    s32 shakeFrames;
+    s32 effectIndex;
+    CActor *xOwner;
+    CActor *yOwner;
+    CActor *heightOwner;
+    struct Vec2 point;
+    struct Vec2 fallPoint;
+    struct Vec2 dropPoint;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    switch (v1) {
+    command = args->mCommand;
+    skill = args->mSkill;
+    switch (command) {
         case 1:
-            v2->LaunchEffect(a0->mUnk_08);
+            skill->LaunchEffect(args->mArg1);
             break;
         case 2:
-            v2->LaunchEffectAtAngle(a0->mUnk_08);
+            skill->LaunchEffectAtAngle(args->mArg1);
             break;
         case 3:
-            v2->LaunchEffectFromFacing(a0->mUnk_08);
+            skill->LaunchEffectFromFacing(args->mArg1);
             break;
         case 4:
-            v2->LaunchJumpingEffect(a0->mUnk_08);
+            skill->LaunchJumpingEffect(args->mArg1);
             break;
         case 0x14:
-            v2->LaunchJumpingEffectEx(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
+            skill->LaunchJumpingEffectEx(args->mArg1, args->mArg2, args->mArg3, args->mArg4);
             break;
         case 5:
-            b28.mX = a0->mUnk_08;
-            b28.mY = a0->mUnk_0c;
-            v2->LaunchEffectAt(&b28);
+            point.mX = args->mArg1;
+            point.mY = args->mArg2;
+            skill->LaunchEffectAt(&point);
             break;
         case 0xc:
-            v2->LaunchEffectAtTarget(a0->mUnk_08);
+            skill->LaunchEffectAtTarget(args->mArg1);
             break;
         case 0xd:
-            (void) v2->LaunchRayEffect(a0->mUnk_08);
+            (void) skill->LaunchRayEffect(args->mArg1);
             break;
         case 0x28:
-            (void) v2->LaunchRayEffectEx(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
+            (void) skill->LaunchRayEffectEx(args->mArg1, args->mArg2, args->mArg3, args->mArg4);
             break;
         case 0x29:
-            (void) v2->LaunchRayEffectAt(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18, a0->mUnk_1c);
+            (void) skill->LaunchRayEffectAt(args->mArg1, args->mArg2, args->mArg3, args->mArg4, args->mArg5,
+                                            args->mArg6);
             break;
         case 0xf:
-            v2->LaunchCurvingEffect(a0->mUnk_08, a0->mUnk_0c);
+            skill->LaunchCurvingEffect(args->mArg1, args->mArg2);
             break;
         case 0xe:
-            b20.mX = a0->mUnk_08;
-            b20.mY = a0->mUnk_0c;
-            v2->LaunchFallingEffect(&b20, a0->mUnk_10, a0->mUnk_14);
+            fallPoint.mX = args->mArg1;
+            fallPoint.mY = args->mArg2;
+            skill->LaunchFallingEffect(&fallPoint, args->mArg3, args->mArg4);
             break;
         case 0x16:
-            b12.mX = a0->mUnk_08;
-            b12.mY = a0->mUnk_0c;
-            v2->LaunchDroppingEffect(&b12, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18);
+            dropPoint.mX = args->mArg1;
+            dropPoint.mY = args->mArg2;
+            skill->LaunchDroppingEffect(&dropPoint, args->mArg3, args->mArg4, args->mArg5);
             break;
         case 0x10:
-            v2->LaunchOrbitEffect(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18, a0->mUnk_1c);
+            skill->LaunchOrbitEffect(args->mArg1, args->mArg2, args->mArg3, args->mArg4, args->mArg5, args->mArg6);
             break;
         case 0x27:
-            v2->LaunchWavingEffect(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
+            skill->LaunchWavingEffect(args->mArg1, args->mArg2, args->mArg3, args->mArg4);
             break;
         case 0x21:
-            v3 = a0->mUnk_08;
-            v4 = a0->mUnk_0c;
-            v2->mUseSpeedChange = TRUE;
-            v2->mSpeedChangePerCall = v3;
-            v2->mSpeedLimit = v4;
+            speedChange = args->mArg1;
+            speedLimit = args->mArg2;
+            skill->mUseSpeedChange = TRUE;
+            skill->mSpeedChangePerCall = speedChange;
+            skill->mSpeedLimit = speedLimit;
             break;
         case 0x22:
-            v5 = a0->mUnk_08;
-            v2->mUseSpeedChange = TRUE;
-            v2->mSpeedChangePerCall = v5;
-            v2->mSpeedLimit = 0;
+            onlySpeedChange = args->mArg1;
+            skill->mUseSpeedChange = TRUE;
+            skill->mSpeedChangePerCall = onlySpeedChange;
+            skill->mSpeedLimit = 0;
             break;
         case 0x24:
-            v6 = a0->mUnk_0c;
-            v7 = a0->mUnk_10;
-            v2->mStartScale = a0->mUnk_08;
-            v2->mEndScale = v6;
-            v2->mScaleChangePerCall = v7;
-            v2->mScaleAnimKind = EFFECT_SCALE_ANIM_PING_PONG;
+            endScale = args->mArg2;
+            scaleChange = args->mArg3;
+            skill->mStartScale = args->mArg1;
+            skill->mEndScale = endScale;
+            skill->mScaleChangePerCall = scaleChange;
+            skill->mScaleAnimKind = EFFECT_SCALE_ANIM_PING_PONG;
             break;
         case 0x25:
-            v8 = a0->mUnk_0c;
-            v9 = a0->mUnk_10;
-            v2->mStartScale = a0->mUnk_08;
-            v2->mEndScale = v8;
-            v2->mScaleChangePerCall = v9;
-            v2->mScaleAnimKind = EFFECT_SCALE_ANIM_ONCE;
+            secondEndScale = args->mArg2;
+            secondScaleChange = args->mArg3;
+            skill->mStartScale = args->mArg1;
+            skill->mEndScale = secondEndScale;
+            skill->mScaleChangePerCall = secondScaleChange;
+            skill->mScaleAnimKind = EFFECT_SCALE_ANIM_ONCE;
             break;
         case 0x23:
-            v2->mAnglePerCall = a0->mUnk_08;
+            skill->mAnglePerCall = args->mArg1;
             break;
         case 0x26:
-            v2->mFollowPointKind = a0->mUnk_08;
+            skill->mFollowPointKind = args->mArg1;
             break;
         case 0x1a:
-            v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_SHAKE_NO_HIT;
+            skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_SHAKE_NO_HIT;
             break;
         case 0x1b:
-            v10 = a0->mUnk_08;
-            v11 = a0->mUnk_0c;
-            v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_OFFSET;
-            v2->mLaunchX = v10;
-            v2->mLaunchY = v11;
+            offsetX = args->mArg1;
+            offsetY = args->mArg2;
+            skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_OFFSET;
+            skill->mLaunchX = offsetX;
+            skill->mLaunchY = offsetY;
             break;
         case 0x1c:
-            v12 = a0->mUnk_08;
-            v13 = a0->mUnk_0c;
-            v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_AT_POSITION;
-            v2->mLaunchX = v12;
-            v2->mLaunchY = v13;
+            positionX = args->mArg1;
+            positionY = args->mArg2;
+            skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_AT_POSITION;
+            skill->mLaunchX = positionX;
+            skill->mLaunchY = positionY;
             break;
         case 0x1d:
-            v14 = a0->mUnk_0c;
-            if (a0->mUnk_08 != 0) {
-                v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_FLIP_X;
+            flipsY = args->mArg2;
+            if (args->mArg1 != 0) {
+                skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_FLIP_X;
             }
-            if (v14 != 0) {
-                v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_FLIP_Y;
+            if (flipsY != 0) {
+                skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_FLIP_Y;
             }
             break;
         case 0x1e:
-            if (a0->mUnk_08 == 2) {
-                v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_SECOND_ANIM_POINT;
+            if (args->mArg1 == 2) {
+                skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_SECOND_ANIM_POINT;
             }
             break;
         case 0x1f:
-            v15 = a0->mUnk_08;
-            v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_SPRITE_ANGLE;
-            v2->mLaunchSpriteAngle = v15;
+            spriteAngle = args->mArg1;
+            skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_SPRITE_ANGLE;
+            skill->mLaunchSpriteAngle = spriteAngle;
             break;
         case 0x20:
-            v16 = a0->mUnk_08;
-            v17 = a0->mUnk_0c;
-            v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_SHAKE_NO_HIT;
-            v2->mShakeHeight = v16;
-            v2->mShakeFrames = v17;
+            shakeHeight = args->mArg1;
+            shakeFrames = args->mArg2;
+            skill->mLaunchFlags = skill->mLaunchFlags | SKILL_LAUNCH_SHAKE_NO_HIT;
+            skill->mShakeHeight = shakeHeight;
+            skill->mShakeFrames = shakeFrames;
             break;
         case 6:
-            return v2->mSkillData->mUnk_04;
+            return skill->mSkillData->mUnk_04;
         case 7:
-            v18 = a0->mUnk_08;
-            if (v18 < v2->mEffectCount) {
-                return (s32) &v2->mEffects[v18];
+            effectIndex = args->mArg1;
+            if (effectIndex < skill->mEffectCount) {
+                return (s32) &skill->mEffects[effectIndex];
             }
             return 0;
         case 8:
-            v19 = v2->mOwner;
-            if (!v19) {
+            xOwner = skill->mOwner;
+            if (!xOwner) {
                 return 0;
             }
-            return v19->GetPosition()->mX;
+            return xOwner->GetPosition()->mX;
         case 9:
-            v20 = v2->mOwner;
-            if (!v20) {
+            yOwner = skill->mOwner;
+            if (!yOwner) {
                 return 0;
             }
-            return v20->GetPosition()->mY;
+            return yOwner->GetPosition()->mY;
         case 0xa:
-            return v2->mOwner->mFacingAngle;
+            return skill->mOwner->mFacingAngle;
         case 0xb:
-            v21 = v2->mOwner;
-            return v21->mHeightMotion.mBaseHeight + v21->mHeightMotion.mOffset;
+            heightOwner = skill->mOwner;
+            return heightOwner->mHeightMotion.mBaseHeight + heightOwner->mHeightMotion.mOffset;
         case 0x11:
-            return v2->mSkillData->mScriptParams[a0->mUnk_08];
+            return skill->mSkillData->mScriptParams[args->mArg1];
         case 0x15:
-            return v2->mSkillData->mSpeed;
+            return skill->mSkillData->mSpeed;
         case 0x12:
-            return v2->mScriptArg;
+            return skill->mScriptArg;
         case 0x17:
-            return (&v2->mSecondScriptArg)[a0->mUnk_08];
+            return (&skill->mSecondScriptArg)[args->mArg1];
         case 0x18:
-            v2->mScriptValue = a0->mUnk_08;
+            skill->mScriptValue = args->mArg1;
             break;
         case 0x19:
-            return v2->mScriptValue;
+            return skill->mScriptValue;
         case 0x13:
-            return LookupShuffledByte((u8) a0->mUnk_04_1);
+            return LookupShuffledByte((u8) args->mIndex);
         case 0x2a:
-            return v2->mTargetPos.mX;
+            return skill->mTargetPos.mX;
         case 0x2b:
-            return v2->mTargetPos.mY;
+            return skill->mTargetPos.mY;
     }
     return 0;
 }
 
-s32 func_02057630(struct Unk02057630 *a0) {
-    s32 v1;
-    struct Unk01ff8050B **v2;
+s32 RunSkillEffectSyscall(struct SkillEffectCommand *args) {
+    s32 command;
+    struct Unk01ff8050B **effect;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
-    switch (v1) {
+    command = args->mCommand;
+    effect = args->mEffect;
+    switch (command) {
         case 0:
-            (*v2)->mUnk_24(v2, a0->mUnk_08, a0->mUnk_0c);
+            (*effect)->mUnk_24(effect, args->mX, args->mY);
             break;
         case 1:
-            (*v2)->mUnk_5c(v2, 0);
+            (*effect)->mUnk_5c(effect, 0);
             break;
     }
     return 0;
 }
 
-void func_02057684(s32 *a0) {
-    u32 v1;
+void StartSaveSyscall(s32 *args) {
+    u32 tableIndex;
 
-    v1 = *a0;
-    if (v1 <= 1) {
-        data_020bd32c.func_0205e43c(0, 0);
+    tableIndex = *args;
+    if (tableIndex <= 1) {
+        data_020bd32c.func_0205e43c(NULL, NULL);
     }
-    GetBackupScript()->StartSave(v1);
+    GetBackupScript()->StartSave(tableIndex);
 }
 
-void func_020576b8(s32 *a0) {
-    GetBackupScript()->StartFullLoad(*a0);
+void StartFullLoadSyscall(s32 *args) {
+    GetBackupScript()->StartFullLoad(*args);
 }
 
-void func_020576d0(s32 *a0) {
-    GetBackupScript()->StartHeaderCheck(*a0);
+void StartHeaderCheckSyscall(s32 *args) {
+    GetBackupScript()->StartHeaderCheck(*args);
 }
 
-void func_020576e8(void) {
+void UpdateBackupSyscall(void) {
     GetBackupScript()->UpdateBackup();
 }
 
-s32 func_020576f8(void) {
+s32 GetScriptArgSyscall(void) {
     return GetBackupScript()->mScriptArg;
 }
 
-void func_02057708(s32 *a0) {
-    u32 v1;
+void StartSaveScriptSyscall(s32 *args) {
+    u32 scriptArg;
 
-    v1 = *a0;
-    if (v1 <= 1) {
-        data_020bd32c.func_0205e43c(0, 0);
+    scriptArg = *args;
+    if (scriptArg <= 1) {
+        data_020bd32c.func_0205e43c(NULL, NULL);
     }
-    GetBackupScript()->StartSaveScript(v1);
+    GetBackupScript()->StartSaveScript(scriptArg);
 }
 
-void func_0205773c(s32 *a0) {
-    GetBackupScript()->StartLoadScript(*a0);
+void StartLoadScriptSyscall(s32 *args) {
+    GetBackupScript()->StartLoadScript(*args);
 }
 
-s32 func_02057754(void) {
+s32 DeleteBackupManagerSyscall(void) {
     GetBackupScript()->DeleteBackupManager();
     return 0;
 }
 
-s32 func_02057768(struct Vec2 *a0) {
-    gMessageWindow.SetName(a0->mX, a0->mY);
+s32 SetMessageNameSyscall(struct Vec2 *args) {
+    gMessageWindow.SetName(args->mX, args->mY);
     return 0;
 }
 
-s32 func_02057784(struct Unk02057784 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 0);
+s32 StartTopMessageSyscall(struct MessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 0, 1, 1, 0);
     return 0;
 }
 
-s32 func_020577c0(struct Unk02057784 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 0);
+s32 StartBottomMessageSyscall(struct MessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 1, 1, 1, 0);
     return 0;
 }
 
-s32 func_02057800(struct Unk02057784 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 0);
+s32 StartPosition2MessageSyscall(struct MessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 2, 1, 1, 0);
     return 0;
 }
 
-s32 func_02057840(struct Unk02057784 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 0, 1, 1, 1);
+s32 StartTopEndIconMessageSyscall(struct MessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 0, 1, 1, 1);
     return 0;
 }

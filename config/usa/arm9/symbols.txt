@@ -2683,108 +2683,108 @@ _ZN18UnkStruct_020bd2c421LoadCaptureSkillTableEv kind:function(arm,size=0x38) ad
 _ZN18UnkStruct_020bd2c422ReleaseExtraSkillTableEv kind:function(arm,size=0x10) addr:0x02056808
 _ZN18UnkStruct_020bd2c425LoadTargetClearSkillTableEv kind:function(arm,size=0x38) addr:0x02056818
 _ZN18UnkStruct_020bd2c4D1Ev kind:function(arm,size=0x28) addr:0x02056850
-_ZN24CActorEffectPokemonSkill13func_02056878EP22PokemonSkillEffectData kind:function(arm,size=0x30) addr:0x02056878
+_ZN24CActorEffectPokemonSkill13SetEffectDataEP22PokemonSkillEffectData kind:function(arm,size=0x30) addr:0x02056878
 _ZN24CActorEffectPokemonSkill7func_v2Ei kind:function(arm,size=0x4c) addr:0x020568a8
-_ZN24CActorEffectPokemonSkill13func_020568f4Ev kind:function(arm,size=0x150) addr:0x020568f4
-_ZN24CActorEffectPokemonSkill13func_02056a44Ev kind:function(arm,size=0x124) addr:0x02056a44
+_ZN24CActorEffectPokemonSkill16UpdateStateScaleEv kind:function(arm,size=0x150) addr:0x020568f4
+_ZN24CActorEffectPokemonSkill15UpdateHitCircleEv kind:function(arm,size=0x124) addr:0x02056a44
 _ZN24CActorEffectPokemonSkill14SetupStateAnimEv kind:function(arm,size=0x60) addr:0x02056b68
 _ZN24CActorEffectPokemonSkill14ApplyStateDataEv kind:function(arm,size=0x60) addr:0x02056bc8
-_ZN24CActorEffectPokemonSkill13func_02056c28Ei kind:function(arm,size=0x48) addr:0x02056c28
-_ZN24CActorEffectPokemonSkill13func_02056c70Ev kind:function(arm,size=0x18) addr:0x02056c70
+_ZN24CActorEffectPokemonSkill11IsHitActiveEi kind:function(arm,size=0x48) addr:0x02056c28
+_ZN24CActorEffectPokemonSkill16GetMainHitRadiusEv kind:function(arm,size=0x18) addr:0x02056c70
 _ZN24CActorEffectPokemonSkill9SaveStateEP12Unk02010a20T kind:function(arm,size=0x114) addr:0x02056c88
 _ZN24CActorEffectPokemonSkill12RestoreStateEP12Unk02010a20T kind:function(arm,size=0x184) addr:0x02056d9c
-_ZN24CActorEffectPokemonSkill13func_02056f20EP12Unk02056f20B kind:function(arm,size=0x84) addr:0x02056f20
-_ZN24CActorEffectPokemonSkill13func_02056fa4EP12Unk02056f20B kind:function(arm,size=0x12c) addr:0x02056fa4
+_ZN24CActorEffectPokemonSkill10SaveRecordEP12Unk02056f20B kind:function(arm,size=0x84) addr:0x02056f20
+_ZN24CActorEffectPokemonSkill13RestoreRecordEP12Unk02056f20B kind:function(arm,size=0x12c) addr:0x02056fa4
 _ZN24CActorEffectPokemonSkillD0Ev kind:function(arm,size=0x1c) addr:0x020570d0 weak
-_Z13func_020570ecP12Unk020570ecV kind:function(arm,size=0x544) addr:0x020570ec
-_Z13func_02057630P11Unk02057630 kind:function(arm,size=0x54) addr:0x02057630
-_Z13func_02057684Pi kind:function(arm,size=0x34) addr:0x02057684
-_Z13func_020576b8Pi kind:function(arm,size=0x18) addr:0x020576b8
-_Z13func_020576d0Pi kind:function(arm,size=0x18) addr:0x020576d0
-_Z13func_020576e8v kind:function(arm,size=0x10) addr:0x020576e8
-_Z13func_020576f8v kind:function(arm,size=0x10) addr:0x020576f8
-_Z13func_02057708Pi kind:function(arm,size=0x34) addr:0x02057708
-_Z13func_0205773cPi kind:function(arm,size=0x18) addr:0x0205773c
-_Z13func_02057754v kind:function(arm,size=0x14) addr:0x02057754
-_Z13func_02057768P4Vec2 kind:function(arm,size=0x1c) addr:0x02057768
-_Z13func_02057784P11Unk02057784 kind:function(arm,size=0x3c) addr:0x02057784
-_Z13func_020577c0P11Unk02057784 kind:function(arm,size=0x40) addr:0x020577c0
-_Z13func_02057800P11Unk02057784 kind:function(arm,size=0x40) addr:0x02057800
-_Z13func_02057840P11Unk02057784 kind:function(arm,size=0x3c) addr:0x02057840
-_Z13func_0205787cP11Unk02057784 kind:function(arm,size=0x3c) addr:0x0205787c
-_Z13func_020578b8P11Unk02057784 kind:function(arm,size=0x3c) addr:0x020578b8
-_Z13func_020578f4v kind:function(arm,size=0x14) addr:0x020578f4
-_Z13func_02057908v kind:function(arm,size=0x18) addr:0x02057908
-_Z13func_02057920P11Unk02057784 kind:function(arm,size=0x1c) addr:0x02057920
-_Z13func_0205793cv kind:function(arm,size=0x18) addr:0x0205793c
-_Z13func_02057954v kind:function(arm,size=0x18) addr:0x02057954
-_Z13func_0205796cPi kind:function(arm,size=0x1c) addr:0x0205796c
-_Z13func_02057988v kind:function(arm,size=0x18) addr:0x02057988
-_Z13func_020579a0Pi kind:function(arm,size=0x1c) addr:0x020579a0
-_Z13func_020579bcv kind:function(arm,size=0x18) addr:0x020579bc
-_Z13func_020579d4v kind:function(arm,size=0x8) addr:0x020579d4
-_Z13func_020579dcv kind:function(arm,size=0x14) addr:0x020579dc
-_Z13func_020579f0v kind:function(arm,size=0x14) addr:0x020579f0
-_Z13func_02057a04Pi kind:function(arm,size=0x1c) addr:0x02057a04
-_Z13func_02057a20Pi kind:function(arm,size=0x1c) addr:0x02057a20
-_Z13func_02057a3cPi kind:function(arm,size=0x1c) addr:0x02057a3c
-_Z13func_02057a58v kind:function(arm,size=0x18) addr:0x02057a58
-_Z13func_02057a70v kind:function(arm,size=0x24) addr:0x02057a70
-_Z13func_02057a94P12CPlayerGauge kind:function(arm,size=0x3c) addr:0x02057a94
-_Z13func_02057ad0v kind:function(arm,size=0x3c) addr:0x02057ad0
+_Z22RunSkillCommandSyscallP12SkillCommand kind:function(arm,size=0x544) addr:0x020570ec
+_Z21RunSkillEffectSyscallP18SkillEffectCommand kind:function(arm,size=0x54) addr:0x02057630
+_Z16StartSaveSyscallPi kind:function(arm,size=0x34) addr:0x02057684
+_Z20StartFullLoadSyscallPi kind:function(arm,size=0x18) addr:0x020576b8
+_Z23StartHeaderCheckSyscallPi kind:function(arm,size=0x18) addr:0x020576d0
+_Z19UpdateBackupSyscallv kind:function(arm,size=0x10) addr:0x020576e8
+_Z19GetScriptArgSyscallv kind:function(arm,size=0x10) addr:0x020576f8
+_Z22StartSaveScriptSyscallPi kind:function(arm,size=0x34) addr:0x02057708
+_Z22StartLoadScriptSyscallPi kind:function(arm,size=0x18) addr:0x0205773c
+_Z26DeleteBackupManagerSyscallv kind:function(arm,size=0x14) addr:0x02057754
+_Z21SetMessageNameSyscallP4Vec2 kind:function(arm,size=0x1c) addr:0x02057768
+_Z22StartTopMessageSyscallP18MessageSyscallArgs kind:function(arm,size=0x3c) addr:0x02057784
+_Z25StartBottomMessageSyscallP18MessageSyscallArgs kind:function(arm,size=0x40) addr:0x020577c0
+_Z28StartPosition2MessageSyscallP18MessageSyscallArgs kind:function(arm,size=0x40) addr:0x02057800
+_Z29StartTopEndIconMessageSyscallP18MessageSyscallArgs kind:function(arm,size=0x3c) addr:0x02057840
+_Z32StartBottomEndIconMessageSyscallP18MessageSyscallArgs kind:function(arm,size=0x3c) addr:0x0205787c
+_Z35StartPosition2EndIconMessageSyscallP18MessageSyscallArgs kind:function(arm,size=0x3c) addr:0x020578b8
+_Z22IsMessageActiveSyscallv kind:function(arm,size=0x14) addr:0x020578f4
+_Z25CloseMessageWindowSyscallv kind:function(arm,size=0x18) addr:0x02057908
+_Z22SetMessageParamSyscallP18MessageSyscallArgs kind:function(arm,size=0x1c) addr:0x02057920
+_Z24ForceCharIntervalSyscallv kind:function(arm,size=0x18) addr:0x0205793c
+_Z26UnforceCharIntervalSyscallv kind:function(arm,size=0x18) addr:0x02057954
+_Z21SetAutoAdvanceSyscallPi kind:function(arm,size=0x1c) addr:0x0205796c
+_Z23ClearAutoAdvanceSyscallv kind:function(arm,size=0x18) addr:0x02057988
+_Z19SetAutoCloseSyscallPi kind:function(arm,size=0x1c) addr:0x020579a0
+_Z21ClearAutoCloseSyscallv kind:function(arm,size=0x18) addr:0x020579bc
+_Z18NopBackupSyscall21v kind:function(arm,size=0x8) addr:0x020579d4
+_Z19UpdateChoiceSyscallv kind:function(arm,size=0x14) addr:0x020579dc
+_Z16GetChoiceSyscallv kind:function(arm,size=0x14) addr:0x020579f0
+_Z19LoadSeqGroupSyscallPi kind:function(arm,size=0x1c) addr:0x02057a04
+_Z15StartSeqSyscallPi kind:function(arm,size=0x1c) addr:0x02057a20
+_Z14StopSeqSyscallPi kind:function(arm,size=0x1c) addr:0x02057a3c
+_Z20StubStartSaveSyscallv kind:function(arm,size=0x18) addr:0x02057a58
+_Z23StubUpdateBackupSyscallv kind:function(arm,size=0x24) addr:0x02057a70
+_Z17CreatePlayerGaugeP12CPlayerGauge kind:function(arm,size=0x3c) addr:0x02057a94
+_Z17DeletePlayerGaugev kind:function(arm,size=0x3c) addr:0x02057ad0
 _ZN12CPlayerGaugeC2Ev kind:function(arm,size=0x394) addr:0x02057b0c
-_ZN18UnkStruct_0205aec4D1Ev kind:function(arm,size=0x28) addr:0x02057ea0 weak
+_ZN12NumberActorsD1Ev kind:function(arm,size=0x28) addr:0x02057ea0 weak
 _ZN12CPlayerGaugeC1Ev kind:function(arm,size=0x394) addr:0x02057ec8
 _ZN12CPlayerGaugeD1Ev kind:function(arm,size=0xa4) addr:0x0205825c
-_ZN12CPlayerGauge13func_02058300EiP16CActorDataManagei kind:function(arm,size=0x284) addr:0x02058300
-_ZN12CPlayerGauge13func_02058584Ev kind:function(arm,size=0x144) addr:0x02058584
-_ZN12CPlayerGauge13func_020586c8Ev kind:function(arm,size=0x78) addr:0x020586c8
-_ZN12CPlayerGauge13func_02058740Ev kind:function(arm,size=0x138) addr:0x02058740
-_ZN12CPlayerGauge13func_02058878Ev kind:function(arm,size=0xb0) addr:0x02058878
-_ZN12CPlayerGauge13func_02058928Ev kind:function(arm,size=0x7c) addr:0x02058928
-_ZN12CPlayerGauge13func_020589a4Ev kind:function(arm,size=0x7c) addr:0x020589a4
+_ZN12CPlayerGauge4InitEiP16CActorDataManagei kind:function(arm,size=0x284) addr:0x02058300
+_ZN12CPlayerGauge7ReleaseEv kind:function(arm,size=0x144) addr:0x02058584
+_ZN12CPlayerGauge9StartLoadEv kind:function(arm,size=0x78) addr:0x020586c8
+_ZN12CPlayerGauge12RequestFilesEv kind:function(arm,size=0x138) addr:0x02058740
+_ZN12CPlayerGauge17RequestKind0FilesEv kind:function(arm,size=0xb0) addr:0x02058878
+_ZN12CPlayerGauge17RequestKind1FilesEv kind:function(arm,size=0x7c) addr:0x02058928
+_ZN12CPlayerGauge17RequestKind2FilesEv kind:function(arm,size=0x7c) addr:0x020589a4
 _ZN12CPlayerGauge7func_v0Ei kind:function(arm,size=0x3bc) addr:0x02058a20
-_ZN12CPlayerGauge13func_02058ddcEv kind:function(arm,size=0x714) addr:0x02058ddc
-_ZN12CPlayerGauge13func_020594f0Ei kind:function(arm,size=0xb0) addr:0x020594f0
-_ZN12CPlayerGauge13func_020595a0Ei kind:function(arm,size=0x100) addr:0x020595a0
-_ZN12CPlayerGauge13func_020596a0Ev kind:function(arm,size=0x874) addr:0x020596a0
-_ZN12CPlayerGauge13func_02059f14Ev kind:function(arm,size=0x394) addr:0x02059f14
-_ZN12CPlayerGauge13func_0205a2a8Eii kind:function(arm,size=0xe4) addr:0x0205a2a8
-_Z13func_0205a38cP12CPlayerGaugei kind:function(arm,size=0x18) addr:0x0205a38c
-_ZN12CPlayerGauge13func_0205a3a4Ei kind:function(arm,size=0xc) addr:0x0205a3a4
-_ZN12CPlayerGauge13func_0205a3b0Eii kind:function(arm,size=0x50) addr:0x0205a3b0
-_ZN12CPlayerGauge13func_0205a400Ei kind:function(arm,size=0xdc) addr:0x0205a400
-_ZN12CPlayerGauge13func_0205a4dcEii kind:function(arm,size=0x18) addr:0x0205a4dc
-_ZN12CPlayerGauge13func_0205a4f4Eh kind:function(arm,size=0x198) addr:0x0205a4f4
-_ZN12CPlayerGauge13func_0205a68cEi kind:function(arm,size=0x18) addr:0x0205a68c
-_ZN12CPlayerGauge13func_0205a6a4Eii kind:function(arm,size=0x11c) addr:0x0205a6a4
-_ZN12CPlayerGauge13func_0205a7c0Ei kind:function(arm,size=0x68) addr:0x0205a7c0
-_ZN12CPlayerGauge13func_0205a828Ei kind:function(arm,size=0x40) addr:0x0205a828
-_ZN12CPlayerGauge13func_0205a868Ei kind:function(arm,size=0x170) addr:0x0205a868
-_ZN12CPlayerGauge13func_0205a9d8Ev kind:function(arm,size=0x28) addr:0x0205a9d8
-_ZN12CPlayerGauge13func_0205aa00Ev kind:function(arm,size=0xb0) addr:0x0205aa00
-_ZN12CPlayerGauge13func_0205aab0EP4Vec2i kind:function(arm,size=0x194) addr:0x0205aab0
-_ZN12CPlayerGauge13func_0205ac44EP4Vec2i kind:function(arm,size=0x170) addr:0x0205ac44
-_ZN12CPlayerGauge13func_0205adb4Eiii kind:function(arm,size=0x24) addr:0x0205adb4
-_ZN12CPlayerGauge13func_0205add8Ei kind:function(arm,size=0xb0) addr:0x0205add8
-_ZN12CPlayerGauge13func_0205ae88Ev kind:function(arm,size=0x1c) addr:0x0205ae88
-_ZN18UnkStruct_0205aec413func_0205aea4Ei kind:function(arm,size=0x20) addr:0x0205aea4
-_ZN18UnkStruct_0205aec413func_0205aec4Ev kind:function(arm,size=0x50) addr:0x0205aec4
-_ZN18UnkStruct_0205aec413func_0205af14EiP16CActorDataManagei kind:function(arm,size=0xd0) addr:0x0205af14
-_ZN18UnkStruct_0205aec413func_0205afe4EiP16CActorDataManagei kind:function(arm,size=0xa8) addr:0x0205afe4
-_ZN18UnkStruct_0205aec413func_0205b08cEi kind:function(arm,size=0xe0) addr:0x0205b08c
-_ZN18UnkStruct_0205aec413func_0205b16cEv kind:function(arm,size=0x8c) addr:0x0205b16c
-_ZN18UnkStruct_0205aec413func_0205b1f8Eiii kind:function(arm,size=0x78) addr:0x0205b1f8
-_ZN18UnkStruct_0205aec413func_0205b270E4Vec2i kind:function(arm,size=0x24) addr:0x0205b270
-_ZN18UnkStruct_0205aec413func_0205b294Ei kind:function(arm,size=0x3c) addr:0x0205b294
-_ZN18UnkStruct_0205aec413func_0205b2d0Eii kind:function(arm,size=0xe4) addr:0x0205b2d0
-_ZN18UnkStruct_0205aec413func_0205b3b4Ei kind:function(arm,size=0x8) addr:0x0205b3b4
-_ZN18UnkStruct_0205aec413func_0205b3bcEi kind:function(arm,size=0x30) addr:0x0205b3bc
-_ZN18UnkStruct_0205aec413func_0205b3ecEii kind:function(arm,size=0x38) addr:0x0205b3ec
-_ZN18UnkStruct_0205aec413func_0205b424Eii kind:function(arm,size=0x48) addr:0x0205b424
-_ZN18UnkStruct_0205aec413func_0205b46cEi kind:function(arm,size=0x4c) addr:0x0205b46c
-_ZN18UnkStruct_0205aec413func_0205b4b8Ei kind:function(arm,size=0x38) addr:0x0205b4b8
-_Z13func_0205b4f0P17CommandListWriterssss kind:function(arm,size=0x88) addr:0x0205b4f0
+_ZN12CPlayerGauge13TryFinishLoadEv kind:function(arm,size=0x714) addr:0x02058ddc
+_ZN12CPlayerGauge12UpdateHidingEi kind:function(arm,size=0xb0) addr:0x020594f0
+_ZN12CPlayerGauge13UpdateShowingEi kind:function(arm,size=0x100) addr:0x020595a0
+_ZN12CPlayerGauge12ArrangePartsEv kind:function(arm,size=0x874) addr:0x020596a0
+_ZN12CPlayerGauge4DrawEv kind:function(arm,size=0x394) addr:0x02059f14
+_ZN12CPlayerGauge13SetGaugeValueEii kind:function(arm,size=0xe4) addr:0x0205a2a8
+_Z19SetSecondGaugeValueP12CPlayerGaugei kind:function(arm,size=0x18) addr:0x0205a38c
+_ZN12CPlayerGauge8SetStateEi kind:function(arm,size=0xc) addr:0x0205a3a4
+_ZN12CPlayerGauge23SetGaugeValueWithEffectEii kind:function(arm,size=0x50) addr:0x0205a3b0
+_ZN12CPlayerGauge10SetSortKeyEi kind:function(arm,size=0xdc) addr:0x0205a400
+_ZN12CPlayerGauge11SetPositionEii kind:function(arm,size=0x18) addr:0x0205a4dc
+_ZN12CPlayerGauge16SetButtonVariantEh kind:function(arm,size=0x198) addr:0x0205a4f4
+_ZN12CPlayerGauge13SetButtonMaskEi kind:function(arm,size=0x18) addr:0x0205a68c
+_ZN12CPlayerGauge16SetButtonEnabledEii kind:function(arm,size=0x11c) addr:0x0205a6a4
+_ZN12CPlayerGauge15IsButtonEnabledEi kind:function(arm,size=0x68) addr:0x0205a7c0
+_ZN12CPlayerGauge8SetSmallEi kind:function(arm,size=0x40) addr:0x0205a828
+_ZN12CPlayerGauge11SetTimeLeftEi kind:function(arm,size=0x170) addr:0x0205a868
+_ZN12CPlayerGauge13StartTimeIconEv kind:function(arm,size=0x28) addr:0x0205a9d8
+_ZN12CPlayerGauge14UpdateTimeIconEv kind:function(arm,size=0xb0) addr:0x0205aa00
+_ZN12CPlayerGauge16CheckButtonTouchEP4Vec2i kind:function(arm,size=0x194) addr:0x0205aab0
+_ZN12CPlayerGauge23CheckEnabledButtonTouchEP4Vec2i kind:function(arm,size=0x170) addr:0x0205ac44
+_ZN12CPlayerGauge25CheckEnabledButtonTouchAtEiii kind:function(arm,size=0x24) addr:0x0205adb4
+_ZN12CPlayerGauge11PressButtonEi kind:function(arm,size=0xb0) addr:0x0205add8
+_ZN12CPlayerGauge20IsValueEffectPlayingEv kind:function(arm,size=0x1c) addr:0x0205ae88
+_ZN12NumberActors4InitEi kind:function(arm,size=0x20) addr:0x0205aea4
+_ZN12NumberActors7ReleaseEv kind:function(arm,size=0x50) addr:0x0205aec4
+_ZN12NumberActors4LoadEiP16CActorDataManagei kind:function(arm,size=0xd0) addr:0x0205af14
+_ZN12NumberActors13TryFinishLoadEiP16CActorDataManagei kind:function(arm,size=0xa8) addr:0x0205afe4
+_ZN12NumberActors6UpdateEi kind:function(arm,size=0xe0) addr:0x0205b08c
+_ZN12NumberActors4DrawEv kind:function(arm,size=0x8c) addr:0x0205b16c
+_ZN12NumberActors11SetPositionEiii kind:function(arm,size=0x78) addr:0x0205b1f8
+_ZN12NumberActors9StartMoveE4Vec2i kind:function(arm,size=0x24) addr:0x0205b270
+_ZN12NumberActors10SetSortKeyEi kind:function(arm,size=0x3c) addr:0x0205b294
+_ZN12NumberActors9SetNumberEii kind:function(arm,size=0xe4) addr:0x0205b2d0
+_ZN12NumberActors13SetDigitCountEi kind:function(arm,size=0x8) addr:0x0205b3b4
+_ZN12NumberActors8SetAlphaEi kind:function(arm,size=0x30) addr:0x0205b3bc
+_ZN12NumberActors8SetScaleEii kind:function(arm,size=0x38) addr:0x0205b3ec
+_ZN12NumberActors12SetPolygonIdEii kind:function(arm,size=0x48) addr:0x0205b424
+_ZN12NumberActors13SetSolidColorEi kind:function(arm,size=0x4c) addr:0x0205b46c
+_ZN12NumberActors16SetPaletteNumberEi kind:function(arm,size=0x38) addr:0x0205b4b8
+_Z18AddCommandListRectP17CommandListWriterssss kind:function(arm,size=0x88) addr:0x0205b4f0
 _ZN18CPlayerMapLocationC1Ev kind:function(arm,size=0x38) addr:0x0205b578
 _ZN18CPlayerMapLocationD1Ev kind:function(arm,size=0x20) addr:0x0205b5b0
 _ZN18CPlayerMapLocationD0Ev kind:function(arm,size=0x28) addr:0x0205b5d0
@@ -4896,9 +4896,9 @@ gScanBssid kind:data(any) addr:0x0209c3a4 local
 @5232 kind:data(any) addr:0x0209c44c local
 @5269 kind:data(any) addr:0x0209c474 local
 gSkillLaunchAngleTable kind:data(any) addr:0x0209c49c
-@6294 kind:data(any) addr:0x0209c4e4 local
-@6027 kind:data(any) addr:0x0209c50c local
-@6057 kind:data(any) addr:0x0209c514 local
+@6292 kind:data(any) addr:0x0209c4e4 local
+@6025 kind:data(any) addr:0x0209c50c local
+@6055 kind:data(any) addr:0x0209c514 local
 data_0209c51c kind:data(any) addr:0x0209c51c
 data_0209c524 kind:data(any) addr:0x0209c524
 data_0209c530 kind:data(any) addr:0x0209c530
@@ -5199,10 +5199,10 @@ _ZTS12CCsv2BinData kind:data(byte[15]) addr:0x020a2ffc weak
 _ZTV12CCsv2BinData kind:data(any) addr:0x020a300c
 gSaveFunctionName kind:data(byte[9]) addr:0x020a3020
 gLoadFunctionName kind:data(byte[9]) addr:0x020a302c
-__FUNCTION__$7592 kind:data(byte[19]) addr:0x020a3038 local
+__FUNCTION__$7590 kind:data(byte[19]) addr:0x020a3038 local
 gEmitterNumbers kind:data(any) addr:0x020a304c
 gMapTextureRows kind:data(any) addr:0x020a3090
-@10498 kind:data(any) addr:0x020a3270 local
+@10496 kind:data(any) addr:0x020a3270 local
 _ZTI14CEnvEffectBase kind:data(any) addr:0x020a3284 weak
 _ZTS14CEnvEffectBase kind:data(byte[17]) addr:0x020a3290 weak
 _ZTV14CEnvEffectBase kind:data(any) addr:0x020a32a4
@@ -5587,7 +5587,7 @@ gRepeatedSeqArcIndices kind:data(any) addr:0x020a833c
 gPokemonSkillScriptFileIds kind:data(any) addr:0x020a8360
 _ZTV20CCapturePokemonSkill kind:data(any) addr:0x020a8600
 _ZTV13CPokemonSkill kind:data(any) addr:0x020a8644
-@10332 kind:data(byte[5]) addr:0x020a8688 local
+@10330 kind:data(byte[5]) addr:0x020a8688 local
 _ZTI24CActorEffectPokemonSkill kind:data(any) addr:0x020a8690 weak
 _ZTS24CActorEffectPokemonSkill kind:data(byte[27]) addr:0x020a869c weak
 _ZTV24CActorEffectPokemonSkill kind:data(any) addr:0x020a86b8
@@ -5848,11 +5848,11 @@ data_020b6160 kind:bss addr:0x020b6160
 @5568 kind:bss(size=0xc) addr:0x020b6164 local
 @4980 kind:bss addr:0x020b6170 local
 gSoundManager kind:bss(size=0x28) addr:0x020b617c
-@6057 kind:bss addr:0x020b61a4 local
+@6055 kind:bss addr:0x020b61a4 local
 gScreenFaders kind:bss(size=0x4c) addr:0x020b61b0
-@3752 kind:bss addr:0x020b61fc local
+@3750 kind:bss addr:0x020b61fc local
 gBackupScript kind:bss(size=0x254) addr:0x020b6208
-@6205 kind:bss addr:0x020b645c local
+@6203 kind:bss addr:0x020b645c local
 gEnvEffectManage kind:bss(size=0x8a4) addr:0x020b6468
 gEnvAnimStepCount kind:bss(size=0x4) addr:0x020b6d0c
 gIsWifiOverlayLoaded kind:bss(size=0x4) addr:0x020b6d10
@@ -5930,10 +5930,10 @@ gCommuAreaObjectTable kind:bss(size=0x1c) addr:0x020bcf5c
 gCommuFieldUpperNormal kind:bss(size=0x31c) addr:0x020bcf84
 @2145 kind:bss addr:0x020bd2a0 local
 gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac
-@7705 kind:bss addr:0x020bd2b8 local
+@7703 kind:bss addr:0x020bd2b8 local
 data_020bd2c4 kind:bss(size=0x54) addr:0x020bd2c4
-data_020bd318 kind:bss(size=0x4) addr:0x020bd318
-data_020bd31c kind:bss(size=0x4) addr:0x020bd31c
+gStubSaveFrames kind:bss(size=0x4) addr:0x020bd318
+gPlayerGauge kind:bss(size=0x4) addr:0x020bd31c
 @4506 kind:bss addr:0x020bd320 local
 data_020bd32c kind:bss(size=0x2c) addr:0x020bd32c
 data_020bd358 kind:bss addr:0x020bd358

@@ -553,7 +553,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                 if (v10 != EFFECT_STATE_NONE && v10 != EFFECT_STATE_DONE) {
                     v8 = 1;
                 }
-                if (v8 != 0 && v9->func_02056c28(0) != 0 && v9->mUnk_270 == 0) {
+                if (v8 != 0 && v9->IsHitActive(0) != 0 && v9->mHitTimer == 0) {
                     Unkov003_020e16d0V sp18;
                     s32 y = v9->mHitY;
                     s32 x = v9->mHitX;
@@ -566,7 +566,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                     }
                     s32 hit = v2->func_ov003_020f3c80(&sp18);
                     if (hit != 0) {
-                        v9->mUnk_270 = 0x1e;
+                        v9->mHitTimer = 0x1e;
                         for (s32 k = 0; k < 8; k++) {
                             if ((hit & (1 << k)) != 0) {
                                 CCapturePokemon *v20 = v2->func_ov003_020f3408(k);
@@ -613,7 +613,7 @@ void CCapturePichuSupport::func_ov003_020dbfcc() {
                 if (v9 != EFFECT_STATE_NONE && v9 != EFFECT_STATE_DONE) {
                     v7 = 1;
                 }
-                if (v7 != 0 && v8->func_02056c28(0) != 0) {
+                if (v7 != 0 && v8->IsHitActive(0) != 0) {
                     v8->StopEffect(0);
                 }
             }

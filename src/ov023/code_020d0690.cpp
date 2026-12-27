@@ -50,18 +50,18 @@ void CWaterContext::func_ov023_020d0690() {
     mUnk_18.func_ov023_020d6eec(0, 0);
     v5 = new CPlayerGauge();
     mUnk_1870 = v5;
-    mUnk_1870->func_02058300(1, &mUnk_1814, 0);
-    mUnk_1870->func_020586c8();
+    mUnk_1870->Init(1, &mUnk_1814, 0);
+    mUnk_1870->StartLoad();
     v6 = mUnk_1870;
     v7 = mUnk_18.mUnk_730;
     v6->func_ov002_020d4140_inline(v7);
-    mUnk_1870->func_0205a2a8(mUnk_18.mUnk_72c, 0);
-    mUnk_1870->func_0205a4dc(0, -0xa8000);
-    func_0205a38c(mUnk_1870, data_020bd32c.mUnk_00->mUnk_3e[data_020bd32c.mUnk_04].mUnk_00);
+    mUnk_1870->SetGaugeValue(mUnk_18.mUnk_72c, FALSE);
+    mUnk_1870->SetPosition(0, -0xa8000);
+    SetSecondGaugeValue(mUnk_1870, data_020bd32c.mUnk_00->mUnk_3e[data_020bd32c.mUnk_04].mUnk_00);
     v8 = mUnk_1870;
-    v8->mUnk_1618 = 0;
-    v8->func_0205a3a4(1);
-    v8->func_0205a828(1);
+    v8->mStateFrames = 0;
+    v8->SetState(PLAYER_GAUGE_STATE_SHOWN);
+    v8->SetSmall(TRUE);
     gEnvEffectManage.LoadMapEffects(0);
     gEnvEffectManage.func_02022ffc();
 }
@@ -112,7 +112,7 @@ void CWaterContext::func_ov023_020d09d8() {
     func_ov023_020d8718(&mUnk_1810);
     v5 = mUnk_1870;
     if (v5 != 0) {
-        v5->func_02058584();
+        v5->Release();
         v6 = mUnk_1870;
         if (v6 != 0) {
             delete v6;
@@ -178,7 +178,7 @@ void CWaterContext::func_ov023_020d0ca8() {
         v1->func_v3();
     }
     if ((mUnk_1874 & 0x200) != 0 && (mUnk_1854 & 4) != 0) {
-        mUnk_1870->func_02059f14();
+        mUnk_1870->Draw();
     }
     if ((mUnk_1874 & 0x20) != 0) {
         v2 = mUnk_1864;

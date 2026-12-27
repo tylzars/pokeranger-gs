@@ -36,117 +36,117 @@
 #include "main/code_0205167c.h"
 #include "main/code_02012214.h"
 
-s32 data_020bd318;
+s32 gStubSaveFrames;
 
-s32 func_0205787c(struct Unk02057784 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 1, 1, 1, 1);
+s32 StartBottomEndIconMessageSyscall(struct MessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 1, 1, 1, 1);
     return 0;
 }
 
-s32 func_020578b8(struct Unk02057784 *a0) {
-    gMessageWindow.StartMessage(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08, 1, 2, 1, 1, 1);
+s32 StartPosition2EndIconMessageSyscall(struct MessageSyscallArgs *args) {
+    gMessageWindow.StartMessage(args->mFileIdOrParam, args->mIndexOrValue, args->mBoxIndex, 1, 2, 1, 1, 1);
     return 0;
 }
 
-void func_020578f4(void) {
+void IsMessageActiveSyscall(void) {
     gMessageWindow.IsMessageActive();
 }
 
-s32 func_02057908(void) {
+s32 CloseMessageWindowSyscall(void) {
     gMessageWindow.CloseMessageWindow();
     return 0;
 }
 
-s32 func_02057920(struct Unk02057784 *a0) {
-    gMessageWindow.SetMessageParam(a0->mUnk_00, a0->mUnk_04);
+s32 SetMessageParamSyscall(struct MessageSyscallArgs *args) {
+    gMessageWindow.SetMessageParam(args->mFileIdOrParam, args->mIndexOrValue);
     return 0;
 }
 
-s32 func_0205793c(void) {
+s32 ForceCharIntervalSyscall(void) {
     gMessageWindow.ForceCharInterval();
     return 0;
 }
 
-s32 func_02057954(void) {
+s32 UnforceCharIntervalSyscall(void) {
     gMessageWindow.UnforceCharInterval();
     return 0;
 }
 
-s32 func_0205796c(s32 *a0) {
-    gMessageWindow.SetAutoAdvance(*a0);
+s32 SetAutoAdvanceSyscall(s32 *args) {
+    gMessageWindow.SetAutoAdvance(*args);
     return 0;
 }
 
-s32 func_02057988(void) {
+s32 ClearAutoAdvanceSyscall(void) {
     gMessageWindow.ClearAutoAdvance();
     return 0;
 }
 
-s32 func_020579a0(s32 *a0) {
-    gMessageWindow.SetAutoClose(*a0);
+s32 SetAutoCloseSyscall(s32 *args) {
+    gMessageWindow.SetAutoClose(*args);
     return 0;
 }
 
-s32 func_020579bc(void) {
+s32 ClearAutoCloseSyscall(void) {
     gMessageWindow.ClearAutoClose();
     return 0;
 }
 
-s32 func_020579d4(void) {
+s32 NopBackupSyscall21(void) {
     return 0;
 }
 
-void func_020579dc(void) {
+void UpdateChoiceSyscall(void) {
     gMessageWindow.UpdateChoice();
 }
 
-void func_020579f0(void) {
+void GetChoiceSyscall(void) {
     gMessageWindow.GetChoice();
 }
 
-s32 func_02057a04(s32 *a0) {
-    gSoundManager.LoadSeqGroupTwin(a0[0]);
+s32 LoadSeqGroupSyscall(s32 *args) {
+    gSoundManager.LoadSeqGroupTwin(args[0]);
     return 0;
 }
 
-s32 func_02057a20(s32 *a0) {
-    gSoundManager.StartSeq(a0[0], a0[1]);
+s32 StartSeqSyscall(s32 *args) {
+    gSoundManager.StartSeq(args[0], args[1]);
     return 0;
 }
 
-s32 func_02057a3c(s32 *a0) {
-    gSoundManager.StopSeq(a0[0]);
+s32 StopSeqSyscall(s32 *args) {
+    gSoundManager.StopSeq(args[0]);
     return 0;
 }
 
-s32 func_02057a58(void) {
-    data_020bd318 = 0;
+s32 StubStartSaveSyscall(void) {
+    gStubSaveFrames = 0;
     return 1;
 }
 
-s32 func_02057a70(void) {
-    s32 v1;
+BOOL StubUpdateBackupSyscall(void) {
+    s32 frames;
 
-    v1 = data_020bd318;
-    data_020bd318 = v1 + 1;
-    return v1 >= 0x12c;
+    frames = gStubSaveFrames;
+    gStubSaveFrames = frames + 1;
+    return frames >= 0x12c;
 }
 
-void func_02057a94(CPlayerGauge *a0) {
-    if (a0 != 0) {
-        data_020bd31c = a0;
+void CreatePlayerGauge(CPlayerGauge *gauge) {
+    if (gauge != NULL) {
+        gPlayerGauge = gauge;
         return;
     }
-    data_020bd31c = new CPlayerGauge();
+    gPlayerGauge = new CPlayerGauge();
 }
 
-void func_02057ad0(void) {
-    CPlayerGauge *v1;
+void DeletePlayerGauge(void) {
+    CPlayerGauge *gauge;
 
-    v1 = data_020bd31c;
-    if (v1 == 0) {
+    gauge = gPlayerGauge;
+    if (gauge == NULL) {
         return;
     }
-    delete v1;
-    data_020bd31c = 0;
+    delete gauge;
+    gPlayerGauge = NULL;
 }

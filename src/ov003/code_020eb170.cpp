@@ -64,7 +64,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
             if (v6->mEffectState != EFFECT_STATE_NONE && v6->mEffectState != EFFECT_STATE_DONE) {
                 v8 = 1;
             }
-            if (v8 == 0 || v6->func_02056c28(0) == 0) {
+            if (v8 == 0 || v6->IsHitActive(0) == 0) {
                 continue;
             }
             if (v6->mMotionKind != EFFECT_MOTION_RAY) {
@@ -74,7 +74,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                     continue;
                 }
                 if (mUnk_4f8->mUnk_09 != 0) {
-                    v6->mUnk_270 = mUnk_4f8->mUnk_09 + 1;
+                    v6->mHitTimer = mUnk_4f8->mUnk_09 + 1;
                 } else {
                     v6->StopEffect(0);
                 }
@@ -116,12 +116,12 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 struct Vec2 b24[8];
 
                 b64 = *(struct Unkov003_020eb170D *) &v6->mRayStart;
-                v7 = v2->func_ov003_020f3d04(b24, &b64, v6->func_02056c70());
+                v7 = v2->func_ov003_020f3d04(b24, &b64, v6->GetMainHitRadius());
                 if (v7 == 0) {
                     continue;
                 }
                 if (mUnk_4f8->mUnk_09 != 0) {
-                    v6->mUnk_270 = mUnk_4f8->mUnk_09 + 1;
+                    v6->mHitTimer = mUnk_4f8->mUnk_09 + 1;
                 } else {
                     v6->StopEffect(0);
                 }
@@ -227,7 +227,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                         } else {
                             v11 = 0;
                         }
-                        if (v11->func_02053858_inline() && v11->func_02056c28(0) != 0) {
+                        if (v11->func_02053858_inline() && v11->IsHitActive(0) != 0) {
                             if (v11->mMotionKind != EFFECT_MOTION_RAY) {
                                 Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &v11->mHitX;
                                 if (pos.mUnk_08 != 0) {
@@ -241,7 +241,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                                 Quad_b4f4 sp1c;
                                 struct UnkS32x3 sp10;
                                 *&sp1c = *(struct Quad_b4f4 *) &v11->mRayStart;
-                                v20 = v11->func_02056c70();
+                                v20 = v11->GetMainHitRadius();
                                 set_xy_b4f4(&sp10, mUnk_f8.mUnk_1d4.mX, mUnk_f8.mUnk_1d4.mY);
                                 sp10.mUnk_08 = mUnk_f8.mUnk_1d4.mUnk_08 + v20;
                                 if (DoesCircleOverlapSegment(&sp1c, &sp10) != 0) {

@@ -225,11 +225,11 @@ s32 func_ov003_020fe410(s32 *args) {
 s32 func_ov003_020fe42c(void) {
     CPlayerGauge *v1;
 
-    v1 = data_020bd31c;
-    if (!v1->func_0205ae88()) {
-        v1->mUnk_1618 = 0;
-        v1->func_0205a3a4(5);
-        v1->mUnk_161c = 0;
+    v1 = gPlayerGauge;
+    if (!v1->IsValueEffectPlaying()) {
+        v1->mStateFrames = 0;
+        v1->SetState(PLAYER_GAUGE_STATE_HIDING);
+        v1->mSwapsWithSmall = FALSE;
     }
     data_ov003_0211e224->mUnk_c3 = 1;
     return 0;

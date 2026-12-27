@@ -595,9 +595,9 @@ void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
          data_020bd32c.func_0205c3a4(0x13) != 0) &&
         !data_020bd32c.func_0205c3a4_inline()->mUnk_00_5 && *&a1->mUnk_22b8 == 0 &&
         !data_020bd32c.func_0205c3a4_inline()->mUnk_00_7) {
-        a1->mUnk_2184->func_0205a6a4(1, 1);
+        a1->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
-        a1->mUnk_2184->func_0205a6a4(1, 0);
+        a1->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     if (mUnk_3a0_0 != 0) {
         data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 = 1;

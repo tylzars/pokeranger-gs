@@ -72,8 +72,8 @@ static inline ActorAnim *CSkyCaptureAfterState_func_v0_entry(Unkov003_02126550 *
 
 void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     param_1->mUnk_128c.func_ov003_02114a94();
-    data_020bd31c->func_0205a6a4(1, 0);
-    data_020bd31c->func_0205a6a4(2, 0);
+    gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
+    gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
     data_ov003_0211e22c->func_ov003_020f3e28();
     param_1->mUnk_23b0->func_ov003_02117324();
     param_1->mUnk_23b0->func_ov003_021173fc();
@@ -140,11 +140,11 @@ void CSkyCaptureAfterState::Proc(CSkyContext *param_1, s32 a2) {
     switch (v1) {
         case 0:
             gEnvEffectManage.StartEffect(5, -1);
-            v2 = data_020bd31c;
-            v2->mUnk_1618 = 0;
-            v2->func_0205a3a4(1);
-            v2->func_0205a828(1);
-            data_020bd31c->func_0205a3a4(2);
+            v2 = gPlayerGauge;
+            v2->mStateFrames = 0;
+            v2->SetState(PLAYER_GAUGE_STATE_SHOWN);
+            v2->SetSmall(TRUE);
+            gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
             ctx->mUnk_222c = 0xf3;
         case 1: {
             Unk020031acB pos(ctx->mUnk_18.mUnk_698);

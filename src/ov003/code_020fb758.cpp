@@ -98,7 +98,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
             }
         case 1:
             if (a1->mUnk_08->mUnk_10 == 0) {
-                data_020bd31c->func_0205a3a4(2);
+                gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                 gMessageWindow.ReleaseMessageWindow();
                 gMessageWindow.Init(1, 0, 1);
                 gBinaryFileLoadManage->SetAsync(1, "CaptureAddBrowserState.cpp", 0xb5, __FUNCTION__);

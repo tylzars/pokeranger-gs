@@ -145,7 +145,7 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
                         if (v4 > 0) {
                             gSoundManager.StartSeqArc(0x16f);
                             a1->mUnk_60.mUnk_28 = 1;
-                            data_020bd31c->func_0205a3a4(2);
+                            gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                             LoadBinaryFile((u8 *) &mUnk_10 + 0x38, 0xa55);
                             LoadBinaryFile((u8 *) &mUnk_10 + 0x54, 0xa56);
                             LoadBinaryFile(&mUnk_10, 0xa57);

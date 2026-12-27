@@ -205,10 +205,10 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     }
     data_ov002_021260f0.func_ov002_020dad98(0);
     mUnk_2184 = new CFieldPlayerGauge();
-    mUnk_2184->func_02058300(0, &data_ov002_021260f0, 0);
-    mUnk_2184->func_020586c8();
-    mUnk_2184->func_0205a400(0x1400);
-    mUnk_2184->func_0205a3a4(1);
+    mUnk_2184->Init(0, &data_ov002_021260f0, 0);
+    mUnk_2184->StartLoad();
+    mUnk_2184->SetSortKey(0x1400);
+    mUnk_2184->SetState(PLAYER_GAUGE_STATE_SHOWN);
     {
         s32 e = func_v21(-1);
 
@@ -217,7 +217,7 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     {
         s32 e = func_v22(-1);
 
-        mUnk_2184->func_0205a2a8(e, 0);
+        mUnk_2184->SetGaugeValue(e, FALSE);
     }
     if (mUnk_1f14 != 1) {
         q = mUnk_2184;
@@ -298,7 +298,7 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
                 mUnk_128->func_ov002_020f7724(b, c);
                 mUnk_128->func_ov002_020d4140_inline(0, 0);
             }
-            mUnk_2184->func_0205a4f4(1);
+            mUnk_2184->SetButtonVariant(1);
             mUnk_128->mUnk_7f8 = 0;
         } else {
             mUnk_128->func_ov002_0210107c();
@@ -310,13 +310,13 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     mUnk_128->func_ov002_021005e0();
     mUnk_128->mDrawImp.mPolygonId = 0;
     mUnk_130.func_ov002_020ea29c(mUnk_128, 0);
-    mUnk_2184->func_0205a6a4(2, 1);
+    mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, TRUE);
     if ((m->func_0205c3a4(11) || m->func_0205c3a4(18) || m->func_0205c3a4(19)) &&
         !data_020bd32c.func_0205c3a4_inline()->mUnk_00_5 && a->mUnk_72 == 0 &&
         !data_020bd32c.func_0205c3a4_inline()->mUnk_00_7) {
-        mUnk_2184->func_0205a6a4(1, 1);
+        mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
-        mUnk_2184->func_0205a6a4(1, 0);
+        mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     mUnk_22b8 = 0xffff;
     RegisterPokemonSkillSyscalls();
@@ -511,7 +511,7 @@ void CFieldContext::func_ov002_020d4f3c() {
     mUnk_1edc.Release();
     v6 = mUnk_2184;
     if (v6) {
-        v6->func_02058584();
+        v6->Release();
         v7 = mUnk_2184;
         if (v7) {
             delete v7;
@@ -693,7 +693,7 @@ void CFieldContext::func_ov002_020d5920(s32 a1) {
             gEnvEffectManage.Update(a1);
         }
         if (mUnk_22b8 != 0xa) {
-            mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mPos.mX - 0x80000, mUnk_b0.mUnk_00.mPos.mY - 0x60000);
+            mUnk_2184->SetPosition(mUnk_b0.mUnk_00.mPos.mX - 0x80000, mUnk_b0.mUnk_00.mPos.mY - 0x60000);
             v2 = mUnk_2184;
             v2->func_v0(a1);
         }
@@ -808,7 +808,7 @@ void CFieldContext::func_ov002_020d5b44() {
     if (mUnk_22b8 == 0xa) {
         return;
     }
-    mUnk_2184->func_02059f14();
+    mUnk_2184->Draw();
 }
 
 void CFieldContext::func_v17() {
@@ -1196,7 +1196,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     mUnk_b0.mUnk_14 = func_v11(-1);
     mUnk_b0.mUnk_34 = 0;
     mUnk_b0.func_ov002_020d3894(0);
-    mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mPos.mX - 0x80000, mUnk_b0.mUnk_00.mPos.mY - 0x60000);
+    mUnk_2184->SetPosition(mUnk_b0.mUnk_00.mPos.mX - 0x80000, mUnk_b0.mUnk_00.mPos.mY - 0x60000);
     if (a->mUnk_74 == 1) {
         gEnvEffectManage.AddEffectWrapper(4, 0);
         gEnvEffectManage.SetEffectVisible(0xe8, 1, 0);
@@ -1762,9 +1762,9 @@ void CFieldContext::func_ov002_020d7fd4() {
     if ((data_020bd32c.func_0205c3a4(11) || data_020bd32c.func_0205c3a4(18) || data_020bd32c.func_0205c3a4(19)) &&
         !data_020bd32c.func_0205c3a4_inline()->mUnk_00_5 && mUnk_22b8 == 0 &&
         !data_020bd32c.func_0205c3a4_inline()->mUnk_00_7) {
-        mUnk_2184->func_0205a6a4(1, 1);
+        mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
-        mUnk_2184->func_0205a6a4(1, 0);
+        mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     data_ov002_021298b0.func_ov002_020ec858();
     data_ov002_021298dc.func_ov002_020eccd4();
@@ -1989,7 +1989,7 @@ void CFieldContext::func_v25(s32 a1, s32 a2) {
 
 void CFieldContext::func_v26(s32 a1, s32 a2) {
     data_020bd32c.func_0205d3ac(a1);
-    mUnk_2184->func_0205a2a8(a1, 1);
+    mUnk_2184->SetGaugeValue(a1, TRUE);
 }
 
 void CFieldContext::func_v27(s32 a1) {

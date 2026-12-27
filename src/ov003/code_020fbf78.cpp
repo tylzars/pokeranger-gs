@@ -153,7 +153,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                 mUnk_30->Disable();
                 gSoundManager.func_02021c8c();
                 gSoundManager.LoadGroup(0x87);
-                data_020bd31c->func_0205a3a4(2);
+                gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                 gMessageWindow.ReleaseMessageWindow();
                 gMessageWindow.Init(1, 0, 1);
                 gMessageWindow.LoadReleaseButton();
@@ -214,11 +214,11 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
             if (gMessageWindow.IsMessageActive() == 0 && gMessageWindow.UpdateChoice() == 0) {
                 gMessageWindow.CloseMessageWindow();
                 if (gMessageWindow.GetChoice() == MESSAGE_CHOICE_LEFT) {
-                    CPlayerGauge *b = data_020bd31c;
+                    CPlayerGauge *b = gPlayerGauge;
 
-                    if (b->mUnk_1614 == 2) {
-                        b->mUnk_1618 = 0;
-                        b->func_0205a3a4(4);
+                    if (b->mState == PLAYER_GAUGE_STATE_HIDDEN) {
+                        b->mStateFrames = 0;
+                        b->SetState(PLAYER_GAUGE_STATE_SHOWING);
                     }
                     mUnk_16 = 6;
                     mUnk_17 = 0;
@@ -300,7 +300,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 mUnk_34->Enable();
                 v3->func_v3(v11 & 0xff);
                 data_020bd32c.func_0205d3ac(v11);
-                data_020bd31c->func_0205a3b0(0, v11);
+                gPlayerGauge->SetGaugeValueWithEffect(0, v11);
                 gMessageWindow.SetMessageParam(0, mUnk_3c->mUnk_2e);
                 gSoundManager.StartSeqArc(0x11c);
                 mUnk_17 = 1;
@@ -308,7 +308,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
             }
             break;
         case 1:
-            if ((((*&data_020bd31c)))->func_0205ae88() == 0) {
+            if ((((*&gPlayerGauge)))->IsValueEffectPlaying() == 0) {
                 v21 = mUnk_10 + 1;
                 mUnk_10 = v21;
                 if (v21 == 3) {
@@ -317,11 +317,11 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                     v23 = mUnk_34;
                     v23->Disable();
                     gSoundManager.StopSeqArc(0x11c, 0);
-                    v24 = (*&data_020bd31c);
-                    if (v24->func_0205ae88() == 0) {
-                        v24->mUnk_1618 = 0;
-                        v24->func_0205a3a4(5);
-                        v24->mUnk_161c = 0;
+                    v24 = (*&gPlayerGauge);
+                    if (v24->IsValueEffectPlaying() == 0) {
+                        v24->mStateFrames = 0;
+                        v24->SetState(PLAYER_GAUGE_STATE_HIDING);
+                        v24->mSwapsWithSmall = FALSE;
                     }
                 }
                 if (mUnk_10 == 0xa) {

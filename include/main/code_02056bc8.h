@@ -10,50 +10,50 @@ struct Unk01ff8050B;
 struct ScriptBlock;
 class CActorEffectPokemonSkill;
 struct Unk02056f20B;
-struct Unk020570ecV;
+struct SkillCommand;
 class CActor;
-struct Unk02057630;
-struct Unk02057784;
+struct SkillEffectCommand;
+struct MessageSyscallArgs;
 
-struct Unk020570ecV {
-    /* 00 */ s32 mUnk_00;
+struct SkillCommand {
+    /* 00 */ s32 mCommand;
     union {
-        /* 04 */ class CPokemonSkill *mUnk_04;
-        /* 04 */ s32 mUnk_04_1;
+        /* 04 */ class CPokemonSkill *mSkill;
+        /* 04 */ s32 mIndex;
     };
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 08 */ s32 mArg1;
+    /* 0c */ s32 mArg2;
+    /* 10 */ s32 mArg3;
+    /* 14 */ s32 mArg4;
+    /* 18 */ s32 mArg5;
+    /* 1c */ s32 mArg6;
 };
 
-struct Unk02057630 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk01ff8050B **mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+struct SkillEffectCommand {
+    /* 0 */ s32 mCommand;
+    /* 4 */ struct Unk01ff8050B **mEffect;
+    /* 8 */ s32 mX;
+    /* c */ s32 mY;
 };
 
-struct Unk02057784 {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct MessageSyscallArgs {
+    /* 0 */ u32 mFileIdOrParam;
+    /* 4 */ s32 mIndexOrValue;
+    /* 8 */ s32 mBoxIndex;
 };
 
-s32 func_020570ec(struct Unk020570ecV *a0);
-s32 func_02057630(struct Unk02057630 *a0);
-void func_02057684(s32 *a0);
-void func_020576b8(s32 *a0);
-void func_020576d0(s32 *a0);
-void func_020576e8(void);
-s32 func_020576f8(void);
-void func_02057708(s32 *a0);
-void func_0205773c(s32 *a0);
-s32 func_02057754(void);
-s32 func_02057768(struct Vec2 *a0);
-s32 func_02057784(struct Unk02057784 *a0);
-s32 func_020577c0(struct Unk02057784 *a0);
-s32 func_02057800(struct Unk02057784 *a0);
-s32 func_02057840(struct Unk02057784 *a0);
+s32 RunSkillCommandSyscall(struct SkillCommand *args);
+s32 RunSkillEffectSyscall(struct SkillEffectCommand *args);
+void StartSaveSyscall(s32 *args);
+void StartFullLoadSyscall(s32 *args);
+void StartHeaderCheckSyscall(s32 *args);
+void UpdateBackupSyscall(void);
+s32 GetScriptArgSyscall(void);
+void StartSaveScriptSyscall(s32 *args);
+void StartLoadScriptSyscall(s32 *args);
+s32 DeleteBackupManagerSyscall(void);
+s32 SetMessageNameSyscall(struct Vec2 *args);
+s32 StartTopMessageSyscall(struct MessageSyscallArgs *args);
+s32 StartBottomMessageSyscall(struct MessageSyscallArgs *args);
+s32 StartPosition2MessageSyscall(struct MessageSyscallArgs *args);
+s32 StartTopEndIconMessageSyscall(struct MessageSyscallArgs *args);

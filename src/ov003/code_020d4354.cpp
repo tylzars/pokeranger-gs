@@ -117,7 +117,7 @@ extern s32 data_ov003_0211e514;
 void UnkStruct_020d4908::func_ov003_020d4774() {
     CActorDataManage *ge4dc = &data_ov003_0211e4dc;
     s32 v1 __attribute__((aligned(4)));
-    UnkStruct_0205aec4 *v2;
+    NumberActors *v2;
     ActorData *v3;
     class CActor *v4;
     class CActor *v5;
@@ -125,16 +125,16 @@ void UnkStruct_020d4908::func_ov003_020d4774() {
     v1 = 0;
     v2 = mUnk_00;
     do {
-        v2->func_0205aea4(2);
-        v2->func_0205af14(0x1000160, ge4dc, 0);
-        v2->func_0205b294(0x8a8);
-        v2->func_0205b1f8(0, 0x2000, 0xd);
+        v2->Init(2);
+        v2->Load(0x1000160, ge4dc, 0);
+        v2->SetSortKey(0x8a8);
+        v2->SetPosition(0, 0x2000, 0xd);
         v2++;
         v1++;
     } while (v1 < 3);
-    mUnk_00[1].func_0205b424(0x28, 1);
-    mUnk_00[2].func_0205b424(0x28, 1);
-    mUnk_00[2].func_0205b46c(0x7fff);
+    mUnk_00[1].SetPolygonId(0x28, TRUE);
+    mUnk_00[2].SetPolygonId(0x28, TRUE);
+    mUnk_00[2].SetSolidColor(0x7fff);
     v3 = ge4dc->FindData(0x1000160, -1, 0x45);
     if (v3 != 0) {
         mUnk_117c.SetData(v3, 0);

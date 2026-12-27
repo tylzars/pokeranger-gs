@@ -245,9 +245,9 @@ s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
     v2.mX = a1;
     v2.mY = a2;
     WorldToScreen(&data_ov002_021260e0->mUnk_b0.mUnk_00.mPos, &v2, &v1);
-    mUnk_2de0.mUnk_10 = func_0205adb4(v1.mX >> 12, v1.mY >> 12, 0);
+    mUnk_2de0.mUnk_10 = CheckEnabledButtonTouchAt(v1.mX >> 12, v1.mY >> 12, FALSE);
     switch (mUnk_2de0.mUnk_10) {
-        case 2:
+        case PLAYER_GAUGE_BUTTON_RIGHT:
             return 1;
     }
     return 0;
@@ -255,13 +255,14 @@ s32 CCommuFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
 
 s32 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
 
-    if (mUnk_1614 == 1 && func_0205a7c0(2) != 0 && mUnk_2de0.mUnk_10 == 2) {
-        if (mUnk_160c == 0) {
+    if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 &&
+        mUnk_2de0.mUnk_10 == PLAYER_GAUGE_BUTTON_RIGHT) {
+        if (mButtonVariant == 0) {
             gCommuData.mUnk_1199 = 0;
         } else {
             gCommuData.mUnk_1199 = 1;
         }
-        func_0205add8(mUnk_2de0.mUnk_10);
+        PressButton(mUnk_2de0.mUnk_10);
     }
     return 1;
 }
@@ -281,13 +282,13 @@ u16 CCommuFieldPlayerGauge::func_v0(u16 a1) {
 }
 
 u16 CCommuFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
-    if (mUnk_1614 == 1 && func_0205a7c0(2) != 0 && (a2 & 0x100)) {
-        if (mUnk_160c == 0) {
+    if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 && (a2 & 0x100)) {
+        if (mButtonVariant == 0) {
             gCommuData.mUnk_1199 = 0;
         } else {
             gCommuData.mUnk_1199 = 1;
         }
-        func_0205add8(2);
+        PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
         return 0x100;
     }
     return 0;

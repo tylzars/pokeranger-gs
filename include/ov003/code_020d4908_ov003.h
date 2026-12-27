@@ -41,7 +41,7 @@ struct UnkStruct_020d4908 {
     void func_ov003_020d4e48(s32 a1);
     void func_ov003_020d4e5c();
 
-    /* 0000 */ struct UnkStruct_0205aec4 mUnk_00[3];
+    /* 0000 */ struct NumberActors mUnk_00[3];
     /* 117c */ CActor mUnk_117c;
     /* 1350 */ CActor mUnk_1350;
     /* 1524 */ u16 mUnk_1524;
@@ -62,7 +62,7 @@ struct UnkStruct_020d5304 {
 
     /* 000 */ CActor mUnk_00;
     /* 1d4 */ CActor mUnk_1d4;
-    /* 3a8 */ UnkStruct_0205aec4 mUnk_3a8;
+    /* 3a8 */ NumberActors mUnk_3a8;
     /* 97c */ u16 mUnk_97c;
     /* 97e */ u8 mUnk_97e;
     /* 97f */ u8 mUnk_97f;

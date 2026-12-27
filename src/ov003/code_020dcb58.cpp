@@ -113,7 +113,7 @@ void CCapturePlayer::func_ov003_020dd34c(s32 a1) {
     CCaptureStylerLine *v1;
     s32 v2;
     s32 v4;
-    struct UnkStruct_0205aec4 *v0;
+    struct NumberActors *v0;
     Unkov003_020eb7c4 *v5;
     Unkov003_020da348 *v6;
     struct UnkStruct_020d4908 *v7;
@@ -166,14 +166,14 @@ void CCapturePlayer::func_ov003_020dd34c(s32 a1) {
     mUnk_118 = 0;
     mUnk_11a = 0;
     mUnk_ec = mUnk_f0 = mUnk_f4 = 0;
-    mUnk_44bc = (*&data_020bd31c);
+    mUnk_44bc = (*&gPlayerGauge);
     mUnk_272c = 0;
     mUnk_2730 = 0;
     mUnk_44c0 = (*&data_ov003_0211e230);
     mUnk_44c4 = data_ov003_0211e234;
-    v0 = new UnkStruct_0205aec4;
+    v0 = new NumberActors;
     mUnk_44b0 = v0;
-    v0->func_0205aea4(2);
+    v0->Init(2);
     if (mUnk_44c8->func_ov003_020d4088() == 0) {
         if (mUnk_44c8->func_ov003_020d40cc() != 0) {
             func_ov003_020e0518(this)->func_ov003_020ed18c();
@@ -209,7 +209,7 @@ void CCapturePlayer::func_ov003_020dd640() {
     struct UnkStruct_020d4908 *v4;
     struct Unkov003_020da348 *v5;
     struct Unkov003_020eb7c4 *v6;
-    struct UnkStruct_0205aec4 *v7;
+    struct NumberActors *v7;
 
     mUnk_160 = 0;
     mUnk_210.func_ov003_020e78b8();
@@ -332,8 +332,8 @@ void CCapturePlayer::func_ov003_020dd8c8() {
     }
     mUnk_3938.mUsesFixedSortKey = 1;
     mUnk_3938.mFixedSortKey = 0x841;
-    mUnk_44b0->func_0205afe4(0x1000161, &data_ov003_0211e4dc, 0);
-    mUnk_44b0->func_0205b294(0x8a8);
+    mUnk_44b0->TryFinishLoad(0x1000161, &data_ov003_0211e4dc, 0);
+    mUnk_44b0->SetSortKey(0x8a8);
     mUnk_3ce0.SetData(v1->FindData(0x1000161, 0x3ff, 0x45), 0);
     mUnk_3ce0.mUsesFixedSortKey = 1;
     mUnk_3ce0.mFixedSortKey = 0x841;
@@ -416,12 +416,12 @@ void CCapturePlayer::func_v12(s32 a1, s32 a2) {
             } else {
                 func_ov003_020ddf6c();
             }
-            mUnk_44bc->mUnk_1650 = func_v8();
+            mUnk_44bc->mSecondGaugeMax = func_v8();
             v3 = func_v4();
             v2 = mUnk_44bc;
             v2->func_ov002_020d4140_inline(v3);
-            mUnk_44bc->func_0205a2a8(func_v2(), 0);
-            func_0205a38c(mUnk_44bc, func_v6());
+            mUnk_44bc->SetGaugeValue(func_v2(), FALSE);
+            SetSecondGaugeValue(mUnk_44bc, func_v6());
             if (mUnk_44c8->func_ov003_020d40cc() == 0) {
                 if (!func_ov003_020ddbf0_inline(func_ov003_020e0518(this))) {
                     if (func_ov003_020ddbf0_inline2(this)) {
@@ -623,11 +623,11 @@ void CCapturePlayer::func_ov003_020de234() {
     }
     if (p->mUnk_159 == 1) {
         if (v2 == 0 || !IsZero234(p->mUnk_33ac->mUnk_ed9) || !Ge2_234((func_ov003_020e0518(this))->mUnk_04)) {
-            if (data_020bd31c->func_0205a7c0(2) != 0) {
-                data_020bd31c->func_0205a6a4(2, 0);
+            if (gPlayerGauge->IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0) {
+                gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
             }
-        } else if (data_020bd31c->func_0205a7c0(2) == 0) {
-            data_020bd31c->func_0205a6a4(2, 1);
+        } else if (gPlayerGauge->IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) == 0) {
+            gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, TRUE);
         }
     }
     if (p->mUnk_44c8->func_ov003_020d40cc() == 0) {
@@ -640,16 +640,16 @@ void CCapturePlayer::func_ov003_020de234() {
         return;
     }
     if (data_ov003_0211e22c->func_ov003_020f3bb0() != 0) {
-        if (data_020bd31c->func_0205a7c0(1) == 0) {
+        if (gPlayerGauge->IsButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT) == 0) {
             return;
         }
-        data_020bd31c->func_0205a6a4(1, 0);
+        gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         return;
     }
-    if (data_020bd31c->func_0205a7c0(1) != 0) {
+    if (gPlayerGauge->IsButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT) != 0) {
         return;
     }
-    data_020bd31c->func_0205a6a4(1, 1);
+    gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
 }
 
 void CCapturePlayer::func_ov003_020de400() {
@@ -695,9 +695,9 @@ void CCapturePlayer::func_ov003_020de400() {
 }
 
 static inline void func_ov003_020de4d4_inline(CPlayerGauge *p) {
-    if (p->mUnk_1614 == 3) {
-        p->mUnk_1618 = 0;
-        p->func_0205a3a4(4);
+    if (p->mState == PLAYER_GAUGE_STATE_SMALL) {
+        p->mStateFrames = 0;
+        p->SetState(PLAYER_GAUGE_STATE_SHOWING);
     }
 }
 
@@ -706,11 +706,11 @@ s32 CCapturePlayer::func_v15() {
         if (!func_ov003_020e0bac()) {
             if (mUnk_144 >= 0xa) {
                 CPlayerGauge *p = mUnk_44bc;
-                if (p->mUnk_1614 == 3) {
+                if (p->mState == PLAYER_GAUGE_STATE_SMALL) {
                     func_ov003_020de4d4_inline(p);
-                } else if (p->mUnk_1614 == 2) {
-                    p->mUnk_1618 = 0;
-                    p->func_0205a3a4(4);
+                } else if (p->mState == PLAYER_GAUGE_STATE_HIDDEN) {
+                    p->mStateFrames = 0;
+                    p->SetState(PLAYER_GAUGE_STATE_SHOWING);
                 }
             }
         } else if (func_ov003_020e0b88()) {
@@ -724,10 +724,11 @@ s32 CCapturePlayer::func_v15() {
                 return 1;
             }
             CPlayerGauge *p = mUnk_44bc;
-            if (p->mUnk_1614 != 3 && p->mUnk_1614 != 2 && mUnk_44c8->mUnk_10 == 1) {
-                p->mUnk_1618 = 0;
-                p->func_0205a3a4(5);
-                p->mUnk_161c = 1;
+            if (p->mState != PLAYER_GAUGE_STATE_SMALL && p->mState != PLAYER_GAUGE_STATE_HIDDEN &&
+                mUnk_44c8->mUnk_10 == 1) {
+                p->mStateFrames = 0;
+                p->SetState(PLAYER_GAUGE_STATE_HIDING);
+                p->mSwapsWithSmall = TRUE;
             }
         }
     }
@@ -809,7 +810,7 @@ void CCapturePlayer::func_ov003_020de69c(s32 a1) {
     v7 = mUnk_44b8;
     if (v7 != 0) {
         mUnk_44b8 = v7 - 1;
-        mUnk_44b0->func_0205b08c(a1);
+        mUnk_44b0->Update(a1);
         v8 = &mUnk_3ce0;
         v8->func_v2(a1);
     }
@@ -1019,9 +1020,9 @@ s32 CCapturePlayer::func_ov003_020deddc(s32 a1) {
             func_ov003_020e2d90(0x173);
             func_ov003_020e0518(this)->func_ov003_020ed9f4();
             v3 = mUnk_44bc;
-            v3->mUnk_1618 = 0;
-            v3->func_0205a3a4(5);
-            v3->mUnk_161c = 1;
+            v3->mStateFrames = 0;
+            v3->SetState(PLAYER_GAUGE_STATE_HIDING);
+            v3->mSwapsWithSmall = TRUE;
             return 1;
         }
         if (v2 >= 0xa) {
@@ -1032,9 +1033,9 @@ s32 CCapturePlayer::func_ov003_020deddc(s32 a1) {
         mUnk_88 = mUnk_134.mY;
         mUnk_272c = 2;
         v4 = mUnk_44bc;
-        if (v4->mUnk_1614 == 2) {
-            v4->mUnk_1618 = 0;
-            v4->func_0205a3a4(4);
+        if (v4->mState == PLAYER_GAUGE_STATE_HIDDEN) {
+            v4->mStateFrames = 0;
+            v4->SetState(PLAYER_GAUGE_STATE_SHOWING);
         }
         func_ov003_020e0518(this)->func_ov003_020ed9f4();
         mUnk_33ac->func_ov003_020ec630(mUnk_1f);
@@ -1057,9 +1058,9 @@ s32 CCapturePlayer::func_ov003_020deddc(s32 a1) {
         if (v9 + v7 > 8 && v5 > 0x18) {
             mUnk_272c = 2;
             v10 = mUnk_44bc;
-            if (v10->mUnk_1614 == 2) {
-                v10->mUnk_1618 = 0;
-                v10->func_0205a3a4(4);
+            if (v10->mState == PLAYER_GAUGE_STATE_HIDDEN) {
+                v10->mStateFrames = 0;
+                v10->SetState(PLAYER_GAUGE_STATE_SHOWING);
             }
             func_ov003_020e0518(this)->func_ov003_020ed9f4();
             mUnk_33ac->func_ov003_020ec630(mUnk_1f);
@@ -1276,7 +1277,7 @@ typedef s32 (*FN)(...);
 
 void CCapturePlayer::func_ov003_020df718() {
     u32 v1;
-    UnkStruct_0205aec4 *v2;
+    NumberActors *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -1287,13 +1288,13 @@ void CCapturePlayer::func_ov003_020df718() {
     }
     v2 = mUnk_44b0;
     if (v1 >= 0x10) {
-        v2->func_0205b3bc(0x1f);
+        v2->SetAlpha(0x1f);
         mUnk_3ce0.mAlpha = 0x1f;
     } else {
-        v2->func_0205b3bc(v1 << 1);
+        v2->SetAlpha(v1 << 1);
         mUnk_3ce0.mAlpha = mUnk_44b8 << 1;
     }
-    mUnk_44b0->func_0205b16c();
+    mUnk_44b0->Draw();
     mUnk_3ce0.func_v3();
 }
 
@@ -1327,15 +1328,15 @@ void CCapturePlayer::func_ov003_020df7d4(s32 a1, s32 a2, s32 a3) {
         func_v3((u8) v);
     }
     if (a2 == 0) {
-        mUnk_44bc->func_0205a3b0(a3, func_v2());
+        mUnk_44bc->SetGaugeValueWithEffect(a3, func_v2());
     } else {
-        mUnk_44bc->func_0205a2a8(func_v2(), 0);
+        mUnk_44bc->SetGaugeValue(func_v2(), FALSE);
     }
 }
 
 void CCapturePlayer::func_ov003_020df8bc(s32 a1) {
     func_v3(a1);
-    mUnk_44bc->func_0205a2a8(a1, 0);
+    mUnk_44bc->SetGaugeValue(a1, FALSE);
 }
 
 struct CapturePlayerEntry *CCapturePlayer::func_ov003_020df8ec() {
@@ -1430,7 +1431,7 @@ void CCapturePlayer::func_ov003_020dfb58(s32 a1, s32 a2, s32 a3) {
     CActor *v5;
     CActor *v6;
     CActor *v7;
-    struct UnkStruct_0205aec4 *v8;
+    struct NumberActors *v8;
     CActor *v10;
 
     v1 = a2;
@@ -1463,11 +1464,11 @@ void CCapturePlayer::func_ov003_020dfb58(s32 a1, s32 a2, s32 a3) {
     if (v1 > 0xf0000) {
         v1 = 0xf0000;
     }
-    v8->func_0205b2d0(a1, 0);
+    v8->SetNumber(a1, FALSE);
     if (a1 < 0xa) {
-        mUnk_44b0->func_0205b1f8(v1 - 0xc000, v2 - 0x8000, 0xc);
+        mUnk_44b0->SetPosition(v1 - 0xc000, v2 - 0x8000, 0xc);
     } else {
-        mUnk_44b0->func_0205b1f8(v1 - 0x6000, v2 - 0x8000, 0xc);
+        mUnk_44b0->SetPosition(v1 - 0x6000, v2 - 0x8000, 0xc);
     }
     v10 = &mUnk_3ce0;
     v10->SetPositionXY(v1, v2 + 0x6000);
@@ -1752,8 +1753,8 @@ s32 CCapturePlayer::func_v16() {
     if (mUnk_44c8->mUnk_2a == 0) {
         return 0;
     }
-    v2 = mUnk_44bc->func_0205aab0(&mUnk_134, 0);
-    if (v2 == 2) {
+    v2 = mUnk_44bc->CheckButtonTouch(&mUnk_134, FALSE);
+    if (v2 == PLAYER_GAUGE_BUTTON_RIGHT) {
         if (mUnk_44c8->func_ov003_020d4088() == 0) {
             if (!func_ov003_020e02a8_isClear(mUnk_33ac)) {
                 return 0;
@@ -1767,14 +1768,14 @@ s32 CCapturePlayer::func_v16() {
                 v6->mUnk_29c = mUnk_20[v3].mUnk_0b != 0;
             }
             mUnk_1f = -1;
-            mUnk_44bc->func_0205add8(2);
+            mUnk_44bc->PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
             func_ov003_020e2d90(0x172);
             func_ov003_020e0518(this)->func_ov003_020ed968();
             v7 = mUnk_44bc;
             v7->func_ov002_020d4140_inline2();
             mUnk_272c = 1;
         } else {
-            mUnk_44bc->func_0205add8(2);
+            mUnk_44bc->PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
             func_ov003_020e2d90(0x172);
             sp0.mUnk_00 = mUnk_158;
             sp0.mUnk_01 = 0x86;
@@ -1785,7 +1786,7 @@ s32 CCapturePlayer::func_v16() {
         }
         return 1;
     }
-    if (v2 != -1) {
+    if (v2 != PLAYER_GAUGE_BUTTON_DISABLED) {
         return 0;
     }
     func_ov003_020e2d90(0x16e);
@@ -2024,16 +2025,16 @@ s32 CCapturePlayer::func_ov003_020e0aa8() {
     if (mUnk_44c8->mUnk_2a == 0) {
         return 0;
     }
-    v1 = mUnk_44bc->func_0205aab0(&mUnk_134, 0);
-    if (v1 == 1) {
+    v1 = mUnk_44bc->CheckButtonTouch(&mUnk_134, FALSE);
+    if (v1 == PLAYER_GAUGE_BUTTON_LEFT) {
         if (mUnk_44c8->func_ov003_020d40cc() != 0) {
-            mUnk_44bc->func_0205add8(1);
+            mUnk_44bc->PressButton(PLAYER_GAUGE_BUTTON_LEFT);
             func_ov003_020e2d90(0x172);
             mUnk_44c8->func_ov003_020d3fe8();
         }
         return 1;
     }
-    if (v1 != -1) {
+    if (v1 != PLAYER_GAUGE_BUTTON_DISABLED) {
         return 0;
     }
     func_ov003_020e2d90(0x16e);
@@ -2631,7 +2632,7 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
                     if (v11->mEffectState != EFFECT_STATE_NONE && v11->mEffectState != EFFECT_STATE_DONE) {
                         v13 = 1;
                     }
-                    if (v13 != 0 && v11->func_02056c28(0) != 0) {
+                    if (v13 != 0 && v11->IsHitActive(0) != 0) {
                         v7 = &b1c;
                         v8 = &b2c;
                         if (v11->mMotionKind != EFFECT_MOTION_RAY) {
@@ -2686,7 +2687,7 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
                             v15 = v11->mRayEnd.mY;
                             b1c.mEnd.mX = v14;
                             b1c.mEnd.mY = v15;
-                            v14 = v11->func_02056c70();
+                            v14 = v11->GetMainHitRadius();
                             if (func_ov003_020e1af8(v7, v14) != 0) {
                                 b38.mUnk_00 = mUnk_158;
                                 b38.mUnk_01 = 0x81;

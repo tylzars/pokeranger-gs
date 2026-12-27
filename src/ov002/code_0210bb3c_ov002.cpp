@@ -58,15 +58,15 @@ void CCommuFieldState::Proc(CFieldContext *param_1, s32 a2) {
     a1->mUnk_b0.mUnk_34 = 0;
     a1->func_ov002_021100d8(a2);
     CPlayerGauge *v4 = a1->mUnk_2184;
-    s32 v5 = v4->mUnk_1614;
-    if (v5 == 1) {
+    s32 v5 = v4->mState;
+    if (v5 == PLAYER_GAUGE_STATE_SHOWN) {
         return;
     }
-    if (v5 != 2) {
+    if (v5 != PLAYER_GAUGE_STATE_HIDDEN) {
         return;
     }
-    v4->mUnk_1618 = 0;
-    v4->func_0205a3a4(4);
+    v4->mStateFrames = 0;
+    v4->SetState(PLAYER_GAUGE_STATE_SHOWING);
 }
 
 void CCommuFieldState::func_v2(CFieldContext *a1, s32 a2) {

@@ -179,16 +179,16 @@ void CReleaseScene::LoadResource() {
     mUnk_23ec.func_0205f88c();
     v6 = data_020bd32c.func_0205c3a4_inline4();
     v7 = data_020bd32c.func_0205d7a0();
-    func_02057a94(0);
-    data_020bd31c->func_02058300(0, &mUnk_257c, 0);
-    data_020bd31c->func_020586c8();
-    data_020bd31c->func_0205a2a8(v6, 0);
-    data_020bd31c->func_ov002_020d4140_inline(v7);
-    v9 = data_020bd31c;
-    v9->mUnk_1618 = 0;
-    v9->func_0205a3a4(1);
-    v9->func_0205a828(0);
-    data_020bd31c->func_ov002_020d4140_inline2();
+    CreatePlayerGauge(NULL);
+    gPlayerGauge->Init(0, &mUnk_257c, 0);
+    gPlayerGauge->StartLoad();
+    gPlayerGauge->SetGaugeValue(v6, FALSE);
+    gPlayerGauge->func_ov002_020d4140_inline(v7);
+    v9 = gPlayerGauge;
+    v9->mStateFrames = 0;
+    v9->SetState(PLAYER_GAUGE_STATE_SHOWN);
+    v9->SetSmall(FALSE);
+    gPlayerGauge->func_ov002_020d4140_inline2();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
     gScreenFaders.StartFadeIn(0, 0x1e, 1);
@@ -203,8 +203,8 @@ void CReleaseScene::ReleaseResource() {
     mUnk_64.Release();
     func_02060010(&mUnk_23ec);
     gMessageFiles.UnloadAll();
-    data_020bd31c->func_02058584();
-    func_02057ad0();
+    gPlayerGauge->Release();
+    DeletePlayerGauge();
 }
 
 s32 CReleaseScene::func_v2() {
@@ -213,13 +213,13 @@ s32 CReleaseScene::func_v2() {
     SoundManager *t = &gSoundManager;
 
     if (mUnk_10 == 0 && gScreenFaders.IsFading(0)) {
-        data_020bd31c->func_v0(1);
+        gPlayerGauge->func_v0(1);
         mUnk_64.Update(0x1000);
         gMessageWindow.Update();
         mUnk_25e8.func_v6(1);
         return -2;
     }
-    data_020bd31c->func_v0(1);
+    gPlayerGauge->func_v0(1);
     mUnk_64.Update(0x1000);
     mUnk_23ec.func_0206003c();
     func_ov002_02117d90();
@@ -258,7 +258,7 @@ s32 CReleaseScene::func_v2() {
     if (mUnk_10 == 2 && !gMessageWindow.IsMessageActive() && !gMessageWindow.UpdateChoice()) {
         if (gMessageWindow.GetChoice() == MESSAGE_CHOICE_LEFT) {
             gMessageWindow.CloseMessageWindow();
-            data_020bd31c->func_ov002_02116a40_inline();
+            gPlayerGauge->func_ov002_02116a40_inline();
             s32 a = data_020bd32c.func_0205c3a4_inline4();
             s32 b = data_020bd32c.func_0205d7a0();
             s32 c = 0;
@@ -278,7 +278,7 @@ s32 CReleaseScene::func_v2() {
                 a = b;
             }
             data_020bd32c.func_0205d3ac(a);
-            data_020bd31c->func_0205a3b0(0, a);
+            gPlayerGauge->SetGaugeValueWithEffect(0, a);
             for (s32 i = 8; i < 16; i++) {
                 mUnk_25fc[i].mUnk_00->Disable();
             }
@@ -288,7 +288,7 @@ s32 CReleaseScene::func_v2() {
             mUnk_14 = 0;
         }
     }
-    if (mUnk_10 == 6 && !data_020bd31c->func_0205ae88()) {
+    if (mUnk_10 == 6 && !gPlayerGauge->IsValueEffectPlaying()) {
         for (s32 i = 0; i < mUnk_18; i++) {
             if (mUnk_24[i] > 0 && data_020bd37c.func_0205f25c(mUnk_44[i])->mUnk_32 == 17) {
                 mUnk_25fc[i].mUnk_00->func_v5(1, 0);
@@ -296,7 +296,7 @@ s32 CReleaseScene::func_v2() {
             }
         }
         t->StopSeqArc(284, 0);
-        data_020bd31c->func_ov002_020d4140_inline2();
+        gPlayerGauge->func_ov002_020d4140_inline2();
         mUnk_10 = 3;
         mUnk_14 = 0;
     }
@@ -369,7 +369,7 @@ void CReleaseScene::func_v3() {
     G3_PushMtx();
     v1 = &mUnk_25e8;
     v1->func_v3();
-    data_020bd31c->func_02059f14();
+    gPlayerGauge->Draw();
     gCaptureBG.Update();
     gRenderer.DrawWrapper();
     gRenderer.NopRenderer();

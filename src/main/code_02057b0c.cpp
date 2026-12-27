@@ -53,1411 +53,1421 @@
 #include "g3_inlines.h"
 #include "ov002/code_0210b420.h"
 
-// the gauge in use (see func_02057a94)
-CPlayerGauge *data_020bd31c;
+// the gauge in use (see CreatePlayerGauge)
+CPlayerGauge *gPlayerGauge;
 
-CPlayerGauge::CPlayerGauge() : mUnk_160c(0), mUnk_160d(3), mUnk_2218(NULL), mUnk_221c(NULL) {}
+CPlayerGauge::CPlayerGauge()
+    : mButtonVariant(0), mButtonMask(PLAYER_GAUGE_SHOW_RIGHT | PLAYER_GAUGE_SHOW_LEFT), mMapLocation(NULL),
+      mTimeIcon(NULL) {}
 
 CPlayerGauge::~CPlayerGauge() {
-    func_02058584();
+    Release();
 }
 
 typedef s32 (*FN)(...);
 
-void CPlayerGauge::func_02058300(s32 a, CActorDataManage *b, s32 c) {
-    mUnk_1604 = a;
-    mUnk_04 = b;
-    mUnk_1638 = 1;
-    mUnk_1650 = 1;
-    mUnk_1670.func_0205aea4(3);
-    mUnk_1c44.func_0205aea4(3);
-    mUnk_1658.mX = 0;
-    mUnk_1658.mY = 0;
+void CPlayerGauge::Init(s32 kind, CActorDataManage *actorDataManage, s32 createsExtras) {
+    mKind = kind;
+    mActorDataManage = actorDataManage;
+    mGaugeMax = 1;
+    mSecondGaugeMax = 1;
+    mValueDigits.Init(3);
+    mMaxDigits.Init(3);
+    mSlideOffset.mX = 0;
+    mSlideOffset.mY = 0;
     mUnk_1660 = 0;
     mUnk_1664 = 0;
-    mUnk_1668.mX = 0;
-    mUnk_1668.mY = 0;
-    mUnk_1614 = 0;
-    mUnk_1630 = 0;
-    mUnk_1631 = 0;
-    mUnk_1628 = 0;
-    mUnk_162c = 0;
-    mUnk_1624 = 0;
-    mUnk_1620 = 0;
-    mUnk_1610 = 0;
-    mUnk_1608 = 0;
+    mPosition.mX = 0;
+    mPosition.mY = 0;
+    mState = PLAYER_GAUGE_STATE_NONE;
+    mRightPressTimer = 0;
+    mLeftPressTimer = 0;
+    mLeftSeqArcIndex = 0;
+    mRightSeqArcIndex = 0;
+    mDisabledButtons = 0;
+    mLoadStatus = PLAYER_GAUGE_LOAD_NONE;
+    mIsSmall = FALSE;
+    mSortKey = 0;
     for (s32 i = 0; i < 3; i++) {
-        mUnk_08[i] = 0;
+        mButtonData[i] = NULL;
     }
-    mUnk_2228 = 0;
-    mUnk_1648 = 0;
-    if (c != 0) {
-        mUnk_2218 = new CPlayerMapLocation;
-        mUnk_221c = new CActor;
+    mShowsTime = FALSE;
+    mDrainTimer = 0;
+    if (createsExtras != 0) {
+        mMapLocation = new CPlayerMapLocation;
+        mTimeIcon = new CActor;
     }
     for (s32 i = 0; i < 10; i++) {
-        mUnk_14[i].SetPositionXY(mUnk_1668.mX + 0x100000, mUnk_1668.mY + 0xc0000 + mUnk_1658.mY);
+        mParts[i].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
     }
 }
 
-void CPlayerGauge::func_02058584() {
+void CPlayerGauge::Release() {
     for (s32 i = 0; i < 3; i++) {
-        mUnk_08[i] = 0;
+        mButtonData[i] = NULL;
     }
     for (s32 i = 0; i < 10; i++) {
-        mUnk_14[i].SetData(NULL, 0);
+        mParts[i].SetData(NULL, NULL);
     }
-    mUnk_125c.SetData(NULL, 0);
-    mUnk_1430.SetData(NULL, 0);
-    mUnk_2b54.SetData(NULL, 0);
+    mLeftButton.SetData(NULL, NULL);
+    mRightButton.SetData(NULL, NULL);
+    mValueEffect.SetData(NULL, NULL);
     for (s32 i = 0; i < 5; i++) {
-        mUnk_2230[i].SetData(NULL, 0);
+        mTimeDigits[i].SetData(NULL, NULL);
     }
-    mUnk_1670.func_0205aec4();
-    mUnk_1c44.func_0205aec4();
-    mUnk_04 = NULL;
-    mUnk_1614 = 0;
-    mUnk_1610 = 0;
-    mUnk_1608 = 0;
-    if (mUnk_221c != NULL) {
-        delete mUnk_221c;
-        mUnk_221c = NULL;
+    mValueDigits.Release();
+    mMaxDigits.Release();
+    mActorDataManage = NULL;
+    mState = PLAYER_GAUGE_STATE_NONE;
+    mIsSmall = FALSE;
+    mSortKey = 0;
+    if (mTimeIcon != NULL) {
+        delete mTimeIcon;
+        mTimeIcon = NULL;
     }
-    if (mUnk_2218 != NULL) {
-        delete mUnk_2218;
-        mUnk_2218 = NULL;
+    if (mMapLocation != NULL) {
+        delete mMapLocation;
+        mMapLocation = NULL;
     }
 }
 
-void CPlayerGauge::func_020586c8() {
+void CPlayerGauge::StartLoad() {
     s32 v1;
 
-    func_02058740();
-    v1 = mUnk_1604;
+    RequestFiles();
+    v1 = mKind;
     switch (v1) {
         case 0:
-            func_02058878();
+            RequestKind0Files();
             break;
         case 2:
-            func_020589a4();
+            RequestKind2Files();
             break;
         case 1:
-            func_02058928();
+            RequestKind1Files();
             break;
     }
-    func_0205a400(0x1000);
-    mUnk_1614 = 1;
-    mUnk_1620 = 1;
-    func_02058ddc();
+    SetSortKey(0x1000);
+    mState = PLAYER_GAUGE_STATE_SHOWN;
+    mLoadStatus = PLAYER_GAUGE_LOAD_REQUESTED;
+    TryFinishLoad();
 }
 
-void CPlayerGauge::func_02058740() {
-    RequestActorData(mUnk_04, 0x18f4, 0xffff, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mUnk_04, 0x18f5, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mUnk_04, 0x18f8, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    mUnk_2dc0 = RequestActorData(mUnk_04, 0x19d2, 1, 0x45, 0, 0, 0, 0, 0, 0);
-    if (mUnk_221c != 0) {
-        RequestActorData(mUnk_04, 0x1000164, 1, 0x45, 0, 0, 0, 0, 0, 0);
+void CPlayerGauge::RequestFiles() {
+    RequestActorData(mActorDataManage, 0x18f4, 0xffff, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, 0x18f5, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, 0x18f8, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    mValueEffectData = RequestActorData(mActorDataManage, 0x19d2, 1, 0x45, 0, 0, 0, 0, 0, 0);
+    if (mTimeIcon != NULL) {
+        RequestActorData(mActorDataManage, 0x1000164, 1, 0x45, 0, 0, 0, 0, 0, 0);
     }
-    func_020596a0();
+    ArrangeParts();
 }
 
-void CPlayerGauge::func_02058878() {
-    RequestActorData(mUnk_04, 0x18e8, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mUnk_04, 0x18ea, -1, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mUnk_04, 0x18eb, -1, 0x45, 0, 0, 0, 0, 0, 0);
+void CPlayerGauge::RequestKind0Files() {
+    RequestActorData(mActorDataManage, 0x18e8, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, 0x18ea, -1, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, 0x18eb, -1, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
-void CPlayerGauge::func_02058928() {
-    RequestActorData(mUnk_04, 0x18e9, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mUnk_04, 0x18ec, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+void CPlayerGauge::RequestKind1Files() {
+    RequestActorData(mActorDataManage, 0x18e9, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, 0x18ec, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
-void CPlayerGauge::func_020589a4() {
-    RequestActorData(mUnk_04, 0x18ed, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
-    RequestActorData(mUnk_04, 0x18ee, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+void CPlayerGauge::RequestKind2Files() {
+    RequestActorData(mActorDataManage, 0x18ed, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, 0x18ee, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
-void CPlayerGauge::func_v0(s32 a) {
-    if (mUnk_1620 != 2 && !func_02058ddc()) {
+void CPlayerGauge::func_v0(s32 frames) {
+    if (mLoadStatus != PLAYER_GAUGE_LOAD_DONE && !TryFinishLoad()) {
         return;
     }
-    if (mUnk_1614 == 0) {
+    if (mState == PLAYER_GAUGE_STATE_NONE) {
         return;
     }
-    switch (mUnk_1614) {
-        case 1:
-        case 2:
-        case 3:
+    switch (mState) {
+        case PLAYER_GAUGE_STATE_SHOWN:
+        case PLAYER_GAUGE_STATE_HIDDEN:
+        case PLAYER_GAUGE_STATE_SMALL:
             break;
-        case 4:
-            func_020595a0(a);
+        case PLAYER_GAUGE_STATE_SHOWING:
+            UpdateShowing(frames);
             break;
-        case 5:
-            func_020594f0(a);
+        case PLAYER_GAUGE_STATE_HIDING:
+            UpdateHiding(frames);
             break;
     }
     if (mUnk_1654 > 0) {
         mUnk_1654--;
     }
-    if (mUnk_1630 != 0) {
-        mUnk_1630--;
-        if (mUnk_1630 == 0) {
-            mUnk_1630 = 0;
-            if (mUnk_1604 == 2) {
-                func_0205a4f4(mUnk_160c == 0);
+    if (mRightPressTimer != 0) {
+        mRightPressTimer--;
+        if (mRightPressTimer == 0) {
+            mRightPressTimer = 0;
+            if (mKind == 2) {
+                SetButtonVariant(mButtonVariant == 0);
             }
-            mUnk_1430.func_v5(1, 0);
+            mRightButton.func_v5(1, 0);
         }
     }
-    if (mUnk_1631 != 0) {
-        mUnk_1631--;
-        if (mUnk_1631 == 0) {
-            mUnk_1631 = 0;
-            mUnk_125c.func_v5(1, 0);
+    if (mLeftPressTimer != 0) {
+        mLeftPressTimer--;
+        if (mLeftPressTimer == 0) {
+            mLeftPressTimer = 0;
+            mLeftButton.func_v5(1, 0);
         }
     }
-    mUnk_14[0].func_v2(a);
-    mUnk_14[1].func_v2(a);
-    mUnk_14[2].func_v2(a);
-    mUnk_14[3].func_v2(a);
-    mUnk_14[4].func_v2(a);
-    mUnk_14[5].func_v2(a);
-    mUnk_14[8].func_v2(a);
-    mUnk_14[6].func_v2(a);
-    mUnk_14[7].func_v2(a);
-    mUnk_1430.func_v2(a);
-    mUnk_125c.func_v2(a);
-    mUnk_14[9].func_v2(a);
-    if (mUnk_1648 > 0) {
-        mUnk_1648--;
-        if (mUnk_1648 == 0) {
-            mUnk_1644 = mUnk_1634;
+    mParts[0].func_v2(frames);
+    mParts[1].func_v2(frames);
+    mParts[2].func_v2(frames);
+    mParts[3].func_v2(frames);
+    mParts[4].func_v2(frames);
+    mParts[5].func_v2(frames);
+    mParts[8].func_v2(frames);
+    mParts[6].func_v2(frames);
+    mParts[7].func_v2(frames);
+    mRightButton.func_v2(frames);
+    mLeftButton.func_v2(frames);
+    mParts[9].func_v2(frames);
+    if (mDrainTimer > 0) {
+        mDrainTimer--;
+        if (mDrainTimer == 0) {
+            mShownValue = mGaugeValue;
         } else {
-            s32 v1 = mUnk_1638 * ((mUnk_1648 << 12) / 0x84);
-            mUnk_1644 = mUnk_1634 + (v1 >> 12) + ((v1 & 0xfff) ? 1 : 0);
+            s32 drainedPart = mGaugeMax * ((mDrainTimer << 12) / 0x84);
+            mShownValue = mGaugeValue + (drainedPart >> 12) + ((drainedPart & 0xfff) ? 1 : 0);
         }
     } else {
-        mUnk_1644 = mUnk_1634;
-        mUnk_1648 = 0;
+        mShownValue = mGaugeValue;
+        mDrainTimer = 0;
     }
-    mUnk_1640 += a;
-    mUnk_1640 &= 0x3f;
-    mUnk_1670.func_0205b2d0(mUnk_1644, 1);
-    mUnk_1c44.func_0205b2d0(mUnk_1638, 1);
-    mUnk_1670.func_0205b08c(a);
-    mUnk_1c44.func_0205b08c(a);
-    mUnk_2b54.func_v2(a);
+    mBlinkFrames += frames;
+    mBlinkFrames &= 0x3f;
+    mValueDigits.SetNumber(mShownValue, TRUE);
+    mMaxDigits.SetNumber(mGaugeMax, TRUE);
+    mValueDigits.Update(frames);
+    mMaxDigits.Update(frames);
+    mValueEffect.func_v2(frames);
     for (s32 i = 0; i < 5; i++) {
-        mUnk_2230[i].func_v2(a);
+        mTimeDigits[i].func_v2(frames);
     }
-    if (mUnk_221c != NULL) {
-        func_0205aa00();
-        mUnk_221c->func_v2(a);
+    if (mTimeIcon != NULL) {
+        UpdateTimeIcon();
+        mTimeIcon->func_v2(frames);
     }
-    if (mUnk_2218 != NULL) {
-        mUnk_2218->func_0205b620(a);
+    if (mMapLocation != NULL) {
+        mMapLocation->func_0205b620(frames);
     }
-    func_020596a0();
+    ArrangeParts();
 }
 
-BOOL CPlayerGauge::func_02058ddc() {
+BOOL CPlayerGauge::TryFinishLoad() {
     s32 i;
 
-    if (mUnk_1620 == 0) {
+    if (mLoadStatus == PLAYER_GAUGE_LOAD_NONE) {
         return FALSE;
     }
-    if (mUnk_1620 == 2) {
+    if (mLoadStatus == PLAYER_GAUGE_LOAD_DONE) {
         return TRUE;
     }
-    if (mUnk_1670.mUnk_0c == 0 && !mUnk_1670.func_0205afe4(0x18f5, mUnk_04, 0)) {
+    if (mValueDigits.mIsLoaded == FALSE && !mValueDigits.TryFinishLoad(0x18f5, mActorDataManage, 0)) {
         return FALSE;
     }
-    if (mUnk_1c44.mUnk_0c == 0 && !mUnk_1c44.func_0205afe4(0x18f5, mUnk_04, 0)) {
+    if (mMaxDigits.mIsLoaded == FALSE && !mMaxDigits.TryFinishLoad(0x18f5, mActorDataManage, 0)) {
         return FALSE;
     }
-    if (mUnk_221c != NULL) {
-        ActorData *v1 = RequestActorData(mUnk_04, 0x1000164, 1, 0x45, 0, 0, 0, 0, 0, 0);
-        if (v1 == NULL) {
+    if (mTimeIcon != NULL) {
+        ActorData *timeIconData = RequestActorData(mActorDataManage, 0x1000164, 1, 0x45, 0, 0, 0, 0, 0, 0);
+        if (timeIconData == NULL) {
             return FALSE;
         }
-        mUnk_221c->SetData(v1, 0);
-        mUnk_221c->func_v5(1, 0);
-        mUnk_221c->mUsesFixedSortKey = 1;
-        mUnk_221c->mDrawImp.mPolygonId = 0x26;
+        mTimeIcon->SetData(timeIconData, NULL);
+        mTimeIcon->func_v5(1, 0);
+        mTimeIcon->mUsesFixedSortKey = 1;
+        mTimeIcon->mDrawImp.mPolygonId = 0x26;
     }
-    ActorData *v2 = mUnk_04->FindData(0x18f4, 0xffff, 0x45);
-    if (v2 == NULL) {
+    ActorData *frameData = mActorDataManage->FindData(0x18f4, 0xffff, 0x45);
+    if (frameData == NULL) {
         return FALSE;
     }
-    switch (mUnk_1604) {
+    switch (mKind) {
         case 0:
-            mUnk_08[0] = mUnk_04->FindData(0x18e8, 0xff, 0x45);
-            if (mUnk_08[0] == NULL) {
+            mButtonData[0] = mActorDataManage->FindData(0x18e8, 0xff, 0x45);
+            if (mButtonData[0] == NULL) {
                 return FALSE;
             }
-            mUnk_08[1] = mUnk_04->FindData(0x18ea, 0xff, 0x45);
-            if (mUnk_08[1] == NULL) {
+            mButtonData[1] = mActorDataManage->FindData(0x18ea, 0xff, 0x45);
+            if (mButtonData[1] == NULL) {
                 return FALSE;
             }
-            mUnk_08[2] = mUnk_04->FindData(0x18eb, 0xff, 0x45);
-            if (mUnk_08[2] == NULL) {
+            mButtonData[2] = mActorDataManage->FindData(0x18eb, 0xff, 0x45);
+            if (mButtonData[2] == NULL) {
                 return FALSE;
             }
             break;
         case 2:
-            mUnk_08[0] = mUnk_04->FindData(0x18ed, 0xff, 0x45);
-            if (mUnk_08[0] == NULL) {
+            mButtonData[0] = mActorDataManage->FindData(0x18ed, 0xff, 0x45);
+            if (mButtonData[0] == NULL) {
                 return FALSE;
             }
-            mUnk_08[1] = mUnk_04->FindData(0x18ee, 0xff, 0x45);
-            if (mUnk_08[1] == NULL) {
+            mButtonData[1] = mActorDataManage->FindData(0x18ee, 0xff, 0x45);
+            if (mButtonData[1] == NULL) {
                 return FALSE;
             }
             break;
         case 1:
-            mUnk_08[0] = mUnk_04->FindData(0x18e9, 0xff, 0x45);
-            if (mUnk_08[0] == NULL) {
+            mButtonData[0] = mActorDataManage->FindData(0x18e9, 0xff, 0x45);
+            if (mButtonData[0] == NULL) {
                 return FALSE;
             }
-            mUnk_08[1] = mUnk_04->FindData(0x18ec, 0xff, 0x45);
-            if (mUnk_08[1] == NULL) {
+            mButtonData[1] = mActorDataManage->FindData(0x18ec, 0xff, 0x45);
+            if (mButtonData[1] == NULL) {
                 return FALSE;
             }
             break;
     }
-    ActorData *v3 = mUnk_04->FindData(0x18f5, -1, 0x45);
-    if (v3 == NULL) {
+    ActorData *separatorData = mActorDataManage->FindData(0x18f5, -1, 0x45);
+    if (separatorData == NULL) {
         return FALSE;
     }
-    ActorData *v4 = mUnk_04->FindData(0x18f8, -1, 0x45);
-    if (v4 == NULL) {
+    ActorData *timeDigitData = mActorDataManage->FindData(0x18f8, -1, 0x45);
+    if (timeDigitData == NULL) {
         return FALSE;
     }
-    mUnk_14[0].SetData(v2, 0);
-    mUnk_14[0].mUsesFixedSortKey = 1;
-    mUnk_14[1].SetData(v2, 0);
-    mUnk_14[1].func_v5(4, 0);
-    mUnk_14[1].mUsesFixedSortKey = 1;
-    mUnk_14[2].SetData(v2, 0);
-    mUnk_14[2].func_v5(2, 0);
-    mUnk_14[2].mUsesFixedSortKey = 1;
-    mUnk_14[2].mAlpha = 0x18;
-    mUnk_14[2].mDrawImp.mPolygonId = 0x27;
-    mUnk_14[3].SetData(v2, 0);
-    mUnk_14[3].func_v5(0x200, 0);
-    mUnk_14[3].mUsesFixedSortKey = 1;
-    mUnk_14[3].mDrawImp.mPolygonId = 0x26;
-    mUnk_14[4].SetData(v2, 0);
-    mUnk_14[4].func_v5(8, 0);
-    mUnk_14[4].mUsesFixedSortKey = 1;
-    mUnk_14[5].SetData(v2, 0);
-    mUnk_14[5].func_v5(0x20, 0);
-    mUnk_14[5].mUsesFixedSortKey = 1;
-    mUnk_14[5].mDrawImp.mPolygonId = 0x27;
-    mUnk_14[5].mAlpha = 0x18;
-    mUnk_14[8].SetData(v2, 0);
-    mUnk_14[8].func_v5(0x400, 0);
-    mUnk_14[8].mUsesFixedSortKey = 1;
-    mUnk_14[8].mDrawImp.mPolygonId = 0x26;
-    mUnk_14[6].SetData(v2, 0);
-    mUnk_14[6].func_v5(0x40, 0);
-    mUnk_14[6].mUsesFixedSortKey = 1;
-    mUnk_14[7].SetData(v2, 0);
-    mUnk_14[7].func_v5(0x40, 0);
-    mUnk_14[7].mUsesFixedSortKey = 1;
-    switch (mUnk_1604) {
+    mParts[0].SetData(frameData, NULL);
+    mParts[0].mUsesFixedSortKey = 1;
+    mParts[1].SetData(frameData, NULL);
+    mParts[1].func_v5(4, 0);
+    mParts[1].mUsesFixedSortKey = 1;
+    mParts[2].SetData(frameData, NULL);
+    mParts[2].func_v5(2, 0);
+    mParts[2].mUsesFixedSortKey = 1;
+    mParts[2].mAlpha = 0x18;
+    mParts[2].mDrawImp.mPolygonId = 0x27;
+    mParts[3].SetData(frameData, NULL);
+    mParts[3].func_v5(0x200, 0);
+    mParts[3].mUsesFixedSortKey = 1;
+    mParts[3].mDrawImp.mPolygonId = 0x26;
+    mParts[4].SetData(frameData, NULL);
+    mParts[4].func_v5(8, 0);
+    mParts[4].mUsesFixedSortKey = 1;
+    mParts[5].SetData(frameData, NULL);
+    mParts[5].func_v5(0x20, 0);
+    mParts[5].mUsesFixedSortKey = 1;
+    mParts[5].mDrawImp.mPolygonId = 0x27;
+    mParts[5].mAlpha = 0x18;
+    mParts[8].SetData(frameData, NULL);
+    mParts[8].func_v5(0x400, 0);
+    mParts[8].mUsesFixedSortKey = 1;
+    mParts[8].mDrawImp.mPolygonId = 0x26;
+    mParts[6].SetData(frameData, NULL);
+    mParts[6].func_v5(0x40, 0);
+    mParts[6].mUsesFixedSortKey = 1;
+    mParts[7].SetData(frameData, NULL);
+    mParts[7].func_v5(0x40, 0);
+    mParts[7].mUsesFixedSortKey = 1;
+    switch (mKind) {
         case 0:
-            if (mUnk_160c == 0) {
-                mUnk_125c.SetData(mUnk_08[1], 0);
+            if (mButtonVariant == 0) {
+                mLeftButton.SetData(mButtonData[1], NULL);
             } else {
-                mUnk_125c.SetData(mUnk_08[2], 0);
+                mLeftButton.SetData(mButtonData[2], NULL);
             }
-            mUnk_1430.SetData(mUnk_08[0], 0);
+            mRightButton.SetData(mButtonData[0], NULL);
             break;
         case 1:
-            mUnk_1430.SetData(mUnk_08[0], 0);
-            mUnk_125c.SetData(mUnk_08[1], 0);
+            mRightButton.SetData(mButtonData[0], NULL);
+            mLeftButton.SetData(mButtonData[1], NULL);
             break;
         case 2:
-            if (mUnk_160c == 0) {
-                mUnk_1430.SetData(mUnk_08[0], 0);
+            if (mButtonVariant == 0) {
+                mRightButton.SetData(mButtonData[0], NULL);
             } else {
-                mUnk_1430.SetData(mUnk_08[1], 0);
+                mRightButton.SetData(mButtonData[1], NULL);
             }
             break;
     }
-    mUnk_125c.func_v5(1, 1);
-    mUnk_125c.mUsesFixedSortKey = 1;
-    mUnk_1430.func_v5(1, 1);
-    mUnk_1430.mUsesFixedSortKey = 1;
-    mUnk_2b54.mUsesFixedSortKey = 1;
-    func_0205a828(0);
-    func_0205a400(mUnk_1608);
-    mUnk_14[9].SetData(v3, 0);
-    mUnk_14[9].func_v5(0x400, 0);
-    mUnk_14[9].mUsesFixedSortKey = 1;
-    mUnk_1670.mUnk_50 = 0;
-    mUnk_1c44.mUnk_50 = 0xb;
+    mLeftButton.func_v5(1, 1);
+    mLeftButton.mUsesFixedSortKey = 1;
+    mRightButton.func_v5(1, 1);
+    mRightButton.mUsesFixedSortKey = 1;
+    mValueEffect.mUsesFixedSortKey = 1;
+    SetSmall(FALSE);
+    SetSortKey(mSortKey);
+    mParts[9].SetData(separatorData, NULL);
+    mParts[9].func_v5(0x400, 0);
+    mParts[9].mUsesFixedSortKey = 1;
+    mValueDigits.mFirstDigitAnim = 0;
+    mMaxDigits.mFirstDigitAnim = 0xb;
     for (i = 0; i < 5; i++) {
-        mUnk_2230[i].SetData(v4, 0);
-        mUnk_2230[i].mUsesFixedSortKey = 1;
-        mUnk_2230[i].func_v5(1, 1);
+        mTimeDigits[i].SetData(timeDigitData, NULL);
+        mTimeDigits[i].mUsesFixedSortKey = 1;
+        mTimeDigits[i].func_v5(1, 1);
     }
-    mUnk_2230[2].func_v5(0x800, 0);
-    mUnk_1620 = 2;
+    mTimeDigits[2].func_v5(0x800, 0);
+    mLoadStatus = PLAYER_GAUGE_LOAD_DONE;
     return TRUE;
 }
 
-void CPlayerGauge::func_020594f0(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CPlayerGauge::UpdateHiding(s32 frames) {
+    s32 stateFrames;
+    s32 loweredY;
+    s32 raisedY;
 
-    v1 = mUnk_1618 + 1;
-    mUnk_1618 = v1;
-    if (v1 < 5) {
-        v2 = mUnk_1658.mY + 0x8000;
-        mUnk_1658.mY = v2;
-        if (v2 > 0x20000) {
-            mUnk_1658.mY = 0x20000;
+    stateFrames = mStateFrames + 1;
+    mStateFrames = stateFrames;
+    if (stateFrames < 5) {
+        loweredY = mSlideOffset.mY + 0x8000;
+        mSlideOffset.mY = loweredY;
+        if (loweredY > 0x20000) {
+            mSlideOffset.mY = 0x20000;
         }
         return;
     }
-    if (v1 == 5) {
-        mUnk_1658.mY = 0x20000;
-        if (mUnk_161c != 0) {
-            func_0205a828(1);
+    if (stateFrames == 5) {
+        mSlideOffset.mY = 0x20000;
+        if (mSwapsWithSmall != FALSE) {
+            SetSmall(TRUE);
             return;
         }
-        func_0205a3a4(2);
+        SetState(PLAYER_GAUGE_STATE_HIDDEN);
         return;
     }
-    if (v1 > 0xa && v1 < 0xe) {
-        v3 = mUnk_1658.mY - 0x8000;
-        mUnk_1658.mY = v3;
-        if (v3 < 0) {
-            mUnk_1658.mY = 0;
+    if (stateFrames > 0xa && stateFrames < 0xe) {
+        raisedY = mSlideOffset.mY - 0x8000;
+        mSlideOffset.mY = raisedY;
+        if (raisedY < 0) {
+            mSlideOffset.mY = 0;
         }
         return;
     }
-    if (v1 != 0xe) {
+    if (stateFrames != 0xe) {
         return;
     }
-    mUnk_1658.mY = 0;
-    func_0205a3a4(3);
+    mSlideOffset.mY = 0;
+    SetState(PLAYER_GAUGE_STATE_SMALL);
 }
 
-void CPlayerGauge::func_020595a0(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CPlayerGauge::UpdateShowing(s32 frames) {
+    s32 stateFrames;
+    s32 loweredY;
+    s32 raisedY;
 
-    if (mUnk_161c != 0) {
-        mUnk_1618++;
-        v1 = mUnk_1618;
-        if (v1 < 5) {
-            v2 = mUnk_1658.mY + 0x8000;
-            mUnk_1658.mY = v2;
-            if (v2 > 0x20000) {
-                mUnk_1658.mY = 0x20000;
+    if (mSwapsWithSmall != FALSE) {
+        mStateFrames++;
+        stateFrames = mStateFrames;
+        if (stateFrames < 5) {
+            loweredY = mSlideOffset.mY + 0x8000;
+            mSlideOffset.mY = loweredY;
+            if (loweredY > 0x20000) {
+                mSlideOffset.mY = 0x20000;
             }
             return;
         }
-        if (v1 == 5) {
-            mUnk_1658.mY = 0x20000;
-            func_0205a828(0);
+        if (stateFrames == 5) {
+            mSlideOffset.mY = 0x20000;
+            SetSmall(FALSE);
             return;
         }
-        if (v1 >= 0xa && v1 < 0xe) {
-            mUnk_1658.mY = mUnk_1658.mY - 0x8000;
+        if (stateFrames >= 0xa && stateFrames < 0xe) {
+            mSlideOffset.mY = mSlideOffset.mY - 0x8000;
             return;
         }
-        if (v1 != 0xe) {
+        if (stateFrames != 0xe) {
             return;
         }
-        mUnk_1658.mY = 0;
-        func_0205a3a4(1);
+        mSlideOffset.mY = 0;
+        SetState(PLAYER_GAUGE_STATE_SHOWN);
         return;
     }
-    mUnk_1618++;
-    v1 = mUnk_1618;
-    if (v1 == 1) {
-        mUnk_1658.mY = 0x20000;
-        func_0205a828(0);
+    mStateFrames++;
+    stateFrames = mStateFrames;
+    if (stateFrames == 1) {
+        mSlideOffset.mY = 0x20000;
+        SetSmall(FALSE);
         return;
     }
-    if (v1 >= 1 && v1 < 5) {
-        v3 = mUnk_1658.mY - 0x8000;
-        mUnk_1658.mY = v3;
-        if (v3 < 0) {
-            mUnk_1658.mY = 0;
+    if (stateFrames >= 1 && stateFrames < 5) {
+        raisedY = mSlideOffset.mY - 0x8000;
+        mSlideOffset.mY = raisedY;
+        if (raisedY < 0) {
+            mSlideOffset.mY = 0;
         }
         return;
     }
-    if (v1 != 5) {
+    if (stateFrames != 5) {
         return;
     }
-    mUnk_1658.mY = 0;
-    func_0205a3a4(1);
+    mSlideOffset.mY = 0;
+    SetState(PLAYER_GAUGE_STATE_SHOWN);
 }
 
-void CPlayerGauge::func_020596a0() {
-    if (mUnk_1610 == 0) {
-        mUnk_14[0].SetPositionXY(mUnk_1668.mX + mUnk_1658.mX, mUnk_1668.mY + 0xa0000 + mUnk_1658.mY);
-        mUnk_14[1].SetPositionXY(mUnk_1668.mX + 0x58000 + mUnk_1658.mX, mUnk_1668.mY + 0xb0000 + mUnk_1658.mY);
-        mUnk_14[1].mDrawImp.mScaleX = 0x10800;
-        mUnk_14[1].mDrawImp.mScaleY = 0x1000;
-        if (mUnk_163c < 0x1000) {
-            s32 a = ((0x1000 - mUnk_163c) * 0x84) & ~0xfff;
-            mUnk_14[2].SetPositionXY(mUnk_1668.mX + 0xdc000 + mUnk_1658.mX - a, mUnk_1668.mY + 0xb0000 + mUnk_1658.mY);
-            s32 b = a >> 3;
-            mUnk_14[2].mDrawImp.mScaleX = b;
-            mUnk_14[2].mDrawImp.mScaleY = 0x1000;
-            mUnk_14[3].SetPositionXY(mUnk_1668.mX + 0xdc000 + mUnk_1658.mX - a, mUnk_1668.mY + 0xb0000 + mUnk_1658.mY);
-            mUnk_14[3].mDrawImp.mScaleX = b;
-            mUnk_14[3].mDrawImp.mScaleY = 0x1000;
+void CPlayerGauge::ArrangeParts() {
+    if (mIsSmall == FALSE) {
+        mParts[0].SetPositionXY(mPosition.mX + mSlideOffset.mX, mPosition.mY + 0xa0000 + mSlideOffset.mY);
+        mParts[1].SetPositionXY(mPosition.mX + 0x58000 + mSlideOffset.mX, mPosition.mY + 0xb0000 + mSlideOffset.mY);
+        mParts[1].mDrawImp.mScaleX = 0x10800;
+        mParts[1].mDrawImp.mScaleY = 0x1000;
+        if (mGaugeRatio < 0x1000) {
+            s32 missingWidth = ((0x1000 - mGaugeRatio) * 0x84) & ~0xfff;
+            mParts[2].SetPositionXY(mPosition.mX + 0xdc000 + mSlideOffset.mX - missingWidth,
+                                    mPosition.mY + 0xb0000 + mSlideOffset.mY);
+            s32 missingScale = missingWidth >> 3;
+            mParts[2].mDrawImp.mScaleX = missingScale;
+            mParts[2].mDrawImp.mScaleY = 0x1000;
+            mParts[3].SetPositionXY(mPosition.mX + 0xdc000 + mSlideOffset.mX - missingWidth,
+                                    mPosition.mY + 0xb0000 + mSlideOffset.mY);
+            mParts[3].mDrawImp.mScaleX = missingScale;
+            mParts[3].mDrawImp.mScaleY = 0x1000;
         } else {
-            mUnk_14[2].SetPositionXY(mUnk_1668.mX + 0x100000, mUnk_1668.mY + 0xc0000 + mUnk_1658.mY);
-            mUnk_14[3].SetPositionXY(mUnk_1668.mX + 0x100000, mUnk_1668.mY + 0xc0000 + mUnk_1658.mY);
+            mParts[2].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
+            mParts[3].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
         }
-        s32 c = mUnk_1648;
-        if (c > 0) {
-            mUnk_14[4].SetPositionXY(mUnk_1668.mX + 0xdc000 + mUnk_1658.mX - (((0x1000 - mUnk_163c) * 0x84) & ~0xfff),
-                                     mUnk_1668.mY + 0xb0000 + mUnk_1658.mY);
-            mUnk_14[4].mDrawImp.mScaleX = (c << 12) >> 3;
-            mUnk_14[4].mDrawImp.mScaleY = 0x1000;
+        s32 drainFrames = mDrainTimer;
+        if (drainFrames > 0) {
+            mParts[4].SetPositionXY(mPosition.mX + 0xdc000 + mSlideOffset.mX -
+                                        (((0x1000 - mGaugeRatio) * 0x84) & ~0xfff),
+                                    mPosition.mY + 0xb0000 + mSlideOffset.mY);
+            mParts[4].mDrawImp.mScaleX = (drainFrames << 12) >> 3;
+            mParts[4].mDrawImp.mScaleY = 0x1000;
         } else {
-            mUnk_14[4].SetPositionXY(mUnk_1668.mX + 0x100000, mUnk_1668.mY + 0xc0000 + mUnk_1658.mY);
+            mParts[4].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
         }
-        mUnk_14[9].SetPositionXY(mUnk_1668.mX + 0x3d000 + mUnk_1658.mX, mUnk_1668.mY + 0xaf000 + mUnk_1658.mY);
-        mUnk_1670.func_0205b1f8(mUnk_1668.mX + 0x22000 + mUnk_1658.mX, mUnk_1668.mY + 0xaf000 + mUnk_1658.mY, 9);
-        mUnk_1c44.func_0205b1f8(mUnk_1668.mX + 0x43000 + mUnk_1658.mX, mUnk_1668.mY + 0xaf000 + mUnk_1658.mY, 6);
-        mUnk_125c.SetPositionXY(mUnk_1668.mX + 0x6000 + mUnk_1658.mX, mUnk_1668.mY + 0xa7000 + mUnk_1658.mY);
-        mUnk_1430.SetPositionXY(mUnk_1668.mX + 0xe1000 + mUnk_1658.mX, mUnk_1668.mY + 0xa7000 + mUnk_1658.mY);
-        mUnk_2b54.SetPositionXY(mUnk_1668.mX + 0x80000 + mUnk_1658.mX, mUnk_1668.mY + 0x5d000 + mUnk_1658.mY);
+        mParts[9].SetPositionXY(mPosition.mX + 0x3d000 + mSlideOffset.mX, mPosition.mY + 0xaf000 + mSlideOffset.mY);
+        mValueDigits.SetPosition(mPosition.mX + 0x22000 + mSlideOffset.mX, mPosition.mY + 0xaf000 + mSlideOffset.mY, 9);
+        mMaxDigits.SetPosition(mPosition.mX + 0x43000 + mSlideOffset.mX, mPosition.mY + 0xaf000 + mSlideOffset.mY, 6);
+        mLeftButton.SetPositionXY(mPosition.mX + 0x6000 + mSlideOffset.mX, mPosition.mY + 0xa7000 + mSlideOffset.mY);
+        mRightButton.SetPositionXY(mPosition.mX + 0xe1000 + mSlideOffset.mX, mPosition.mY + 0xa7000 + mSlideOffset.mY);
+        mValueEffect.SetPositionXY(mPosition.mX + 0x80000 + mSlideOffset.mX, mPosition.mY + 0x5d000 + mSlideOffset.mY);
     } else {
-        mUnk_14[0].SetPositionXY(mUnk_1668.mX + mUnk_1658.mX, mUnk_1668.mY + 0xa8000 + mUnk_1658.mY);
-        if (mUnk_163c < 0x1000) {
-            s32 a = ((0x1000 - mUnk_163c) * 0x32) & ~0xfff;
-            s32 b = a >> 3;
-            mUnk_14[5].SetPositionXY(mUnk_1668.mX + 0x37000 + mUnk_1658.mX - a, mUnk_1668.mY + 0xbb000 + mUnk_1658.mY);
-            mUnk_14[5].mDrawImp.mScaleX = b;
-            mUnk_14[5].mDrawImp.mScaleY = 0x800;
-            mUnk_14[8].SetPositionXY(mUnk_1668.mX + 0x37000 + mUnk_1658.mX - a, mUnk_1668.mY + 0xbb000 + mUnk_1658.mY);
-            mUnk_14[8].mDrawImp.mScaleX = b;
-            mUnk_14[8].mDrawImp.mScaleY = 0x1000;
-            s32 c = mUnk_1648;
-            if (c > 0) {
-                mUnk_14[6].SetPositionXY(mUnk_1668.mX + 0x37000 + mUnk_1658.mX - a,
-                                         mUnk_1668.mY + 0xbb000 + mUnk_1658.mY);
-                mUnk_14[6].mDrawImp.mScaleX = (c * 0x32000 / 0x84) >> 3;
-                mUnk_14[6].mDrawImp.mScaleY = 0x1000;
+        mParts[0].SetPositionXY(mPosition.mX + mSlideOffset.mX, mPosition.mY + 0xa8000 + mSlideOffset.mY);
+        if (mGaugeRatio < 0x1000) {
+            s32 missingWidth = ((0x1000 - mGaugeRatio) * 0x32) & ~0xfff;
+            s32 missingScale = missingWidth >> 3;
+            mParts[5].SetPositionXY(mPosition.mX + 0x37000 + mSlideOffset.mX - missingWidth,
+                                    mPosition.mY + 0xbb000 + mSlideOffset.mY);
+            mParts[5].mDrawImp.mScaleX = missingScale;
+            mParts[5].mDrawImp.mScaleY = 0x800;
+            mParts[8].SetPositionXY(mPosition.mX + 0x37000 + mSlideOffset.mX - missingWidth,
+                                    mPosition.mY + 0xbb000 + mSlideOffset.mY);
+            mParts[8].mDrawImp.mScaleX = missingScale;
+            mParts[8].mDrawImp.mScaleY = 0x1000;
+            s32 drainFrames = mDrainTimer;
+            if (drainFrames > 0) {
+                mParts[6].SetPositionXY(mPosition.mX + 0x37000 + mSlideOffset.mX - missingWidth,
+                                        mPosition.mY + 0xbb000 + mSlideOffset.mY);
+                mParts[6].mDrawImp.mScaleX = (drainFrames * 0x32000 / 0x84) >> 3;
+                mParts[6].mDrawImp.mScaleY = 0x1000;
             }
-            if (mUnk_163c <= 0x666) {
-                mUnk_14[7].SetPositionXY(mUnk_1668.mX + 0x5000 + mUnk_1658.mX, mUnk_1668.mY + 0xbb000 + mUnk_1658.mY);
-                mUnk_14[7].mDrawImp.mScaleX = 0x6400;
-                mUnk_14[7].mDrawImp.mScaleY = 0x1000;
+            if (mGaugeRatio <= 0x666) {
+                mParts[7].SetPositionXY(mPosition.mX + 0x5000 + mSlideOffset.mX,
+                                        mPosition.mY + 0xbb000 + mSlideOffset.mY);
+                mParts[7].mDrawImp.mScaleX = 0x6400;
+                mParts[7].mDrawImp.mScaleY = 0x1000;
             }
         } else {
-            mUnk_14[5].SetPositionXY(mUnk_1668.mX + 0x100000, mUnk_1668.mY + 0xc0000 + mUnk_1658.mY);
-            mUnk_14[8].SetPositionXY(mUnk_1668.mX + 0x100000, mUnk_1668.mY + 0xc0000 + mUnk_1658.mY);
-            mUnk_14[6].SetPositionXY(mUnk_1668.mX + 0x100000, mUnk_1668.mY + 0xc0000 + mUnk_1658.mY);
-            mUnk_14[7].SetPositionXY(mUnk_1668.mX + 0x100000, mUnk_1668.mY + 0xc0000 + mUnk_1658.mY);
+            mParts[5].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
+            mParts[8].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
+            mParts[6].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
+            mParts[7].SetPositionXY(mPosition.mX + 0x100000, mPosition.mY + 0xc0000 + mSlideOffset.mY);
         }
-        mUnk_14[9].SetPositionXY(mUnk_1668.mX + 0x1f000 + mUnk_1658.mX, mUnk_1668.mY + 0xaf000 + mUnk_1658.mY);
-        mUnk_1670.func_0205b1f8(mUnk_1668.mX + 0x4000 + mUnk_1658.mX, mUnk_1668.mY + 0xaf000 + mUnk_1658.mY, 9);
-        mUnk_1c44.func_0205b1f8(mUnk_1668.mX + 0x25000 + mUnk_1658.mX, mUnk_1668.mY + 0xaf000 + mUnk_1658.mY, 6);
-        mUnk_125c.SetPositionXY(mUnk_1668.mX + 0x6000 + mUnk_1658.mX, mUnk_1668.mY + 0xc0000 + mUnk_1658.mY);
-        mUnk_1430.SetPositionXY(mUnk_1668.mX + 0xe1000 + mUnk_1658.mX, mUnk_1668.mY + 0xc0000 + mUnk_1658.mY);
+        mParts[9].SetPositionXY(mPosition.mX + 0x1f000 + mSlideOffset.mX, mPosition.mY + 0xaf000 + mSlideOffset.mY);
+        mValueDigits.SetPosition(mPosition.mX + 0x4000 + mSlideOffset.mX, mPosition.mY + 0xaf000 + mSlideOffset.mY, 9);
+        mMaxDigits.SetPosition(mPosition.mX + 0x25000 + mSlideOffset.mX, mPosition.mY + 0xaf000 + mSlideOffset.mY, 6);
+        mLeftButton.SetPositionXY(mPosition.mX + 0x6000 + mSlideOffset.mX, mPosition.mY + 0xc0000 + mSlideOffset.mY);
+        mRightButton.SetPositionXY(mPosition.mX + 0xe1000 + mSlideOffset.mX, mPosition.mY + 0xc0000 + mSlideOffset.mY);
     }
-    mUnk_2230[0].SetPositionXY(mUnk_1668.mX + 0xc1000, mUnk_1668.mY + 0x10000);
-    mUnk_2230[1].SetPositionXY(mUnk_1668.mX + 0xd0000, mUnk_1668.mY + 0x10000);
-    mUnk_2230[2].SetPositionXY(mUnk_1668.mX + 0xd8000, mUnk_1668.mY + 0x8000);
-    mUnk_2230[3].SetPositionXY(mUnk_1668.mX + 0xe7000, mUnk_1668.mY + 0x10000);
-    mUnk_2230[4].SetPositionXY(mUnk_1668.mX + 0xf6000, mUnk_1668.mY + 0x10000);
-    if (mUnk_221c != NULL) {
-        mUnk_221c->SetPositionXY(mUnk_1668.mX + 0xb8000, mUnk_1668.mY + 0x1c000 + mUnk_2220);
+    mTimeDigits[0].SetPositionXY(mPosition.mX + 0xc1000, mPosition.mY + 0x10000);
+    mTimeDigits[1].SetPositionXY(mPosition.mX + 0xd0000, mPosition.mY + 0x10000);
+    mTimeDigits[2].SetPositionXY(mPosition.mX + 0xd8000, mPosition.mY + 0x8000);
+    mTimeDigits[3].SetPositionXY(mPosition.mX + 0xe7000, mPosition.mY + 0x10000);
+    mTimeDigits[4].SetPositionXY(mPosition.mX + 0xf6000, mPosition.mY + 0x10000);
+    if (mTimeIcon != NULL) {
+        mTimeIcon->SetPositionXY(mPosition.mX + 0xb8000, mPosition.mY + 0x1c000 + mTimeIconOffsetY);
     }
-    CPlayerMapLocation *p = mUnk_2218;
-    if (p != NULL) {
-        switch (mUnk_1604) {
+    CPlayerMapLocation *mapLocation = mMapLocation;
+    if (mapLocation != NULL) {
+        switch (mKind) {
             case 0:
             case 2: {
-                s32 x = mUnk_1668.mX;
-                s32 y = mUnk_1668.mY;
-                p->mUnk_510 = x;
-                p->mUnk_514 = y;
+                s32 x = mPosition.mX;
+                s32 y = mPosition.mY;
+                mapLocation->mUnk_510 = x;
+                mapLocation->mUnk_514 = y;
                 break;
             }
             case 1: {
-                s32 x = mUnk_1668.mX;
-                s32 y = mUnk_1668.mY - FX_Mul(mUnk_1658.mY, 0x1800);
-                p->mUnk_510 = x;
-                p->mUnk_514 = y;
+                s32 x = mPosition.mX;
+                s32 y = mPosition.mY - FX_Mul(mSlideOffset.mY, 0x1800);
+                mapLocation->mUnk_510 = x;
+                mapLocation->mUnk_514 = y;
                 break;
             }
         }
     }
 }
 
-void CPlayerGauge::func_02059f14() {
-    if (mUnk_1620 != 2 || mUnk_1614 == 0) {
+void CPlayerGauge::Draw() {
+    if (mLoadStatus != PLAYER_GAUGE_LOAD_DONE || mState == PLAYER_GAUGE_STATE_NONE) {
         return;
     }
-    if (mUnk_2228 != 0) {
-        for (s32 a = 0; a < 5; a++) {
-            mUnk_2230[a].func_v3();
+    if (mShowsTime != FALSE) {
+        for (s32 i = 0; i < 5; i++) {
+            mTimeDigits[i].func_v3();
         }
-        if (mUnk_221c != NULL && mUnk_2224 != 0) {
-            mUnk_221c->func_v3();
+        if (mTimeIcon != NULL && mTimeIconTimer != 0) {
+            mTimeIcon->func_v3();
         }
     }
-    if (mUnk_2218 != NULL && (mUnk_1604 == 0 || mUnk_1604 == 2)) {
-        mUnk_2218->func_0205b624();
+    if (mMapLocation != NULL && (mKind == 0 || mKind == 2)) {
+        mMapLocation->func_0205b624();
     }
-    if (mUnk_1614 == 2) {
+    if (mState == PLAYER_GAUGE_STATE_HIDDEN) {
         return;
     }
-    if (mUnk_1610 == 0) {
-        mUnk_14[0].func_v3();
-        if (mUnk_163c <= 0x333) {
-            mUnk_14[1].func_v5(8, 0);
-        } else if (mUnk_163c <= 0x666) {
-            mUnk_14[1].func_v5(0x80, 0);
+    if (mIsSmall == FALSE) {
+        mParts[0].func_v3();
+        if (mGaugeRatio <= 0x333) {
+            mParts[1].func_v5(8, 0);
+        } else if (mGaugeRatio <= 0x666) {
+            mParts[1].func_v5(0x80, 0);
         } else {
-            mUnk_14[1].func_v5(4, 0);
+            mParts[1].func_v5(4, 0);
         }
-        mUnk_14[1].func_v2(1);
-        mUnk_14[1].func_v3();
-        if (mUnk_1648 > 0) {
-            mUnk_14[4].func_v3();
+        mParts[1].func_v2(1);
+        mParts[1].func_v3();
+        if (mDrainTimer > 0) {
+            mParts[4].func_v3();
         }
-        if (mUnk_163c < 0x1000) {
-            mUnk_14[2].func_v3();
-            if (mUnk_163c <= 0x333) {
-                if (mUnk_1640 >= 0x20) {
-                    mUnk_14[3].mAlpha = 0x3f - mUnk_1640;
+        if (mGaugeRatio < 0x1000) {
+            mParts[2].func_v3();
+            if (mGaugeRatio <= 0x333) {
+                if (mBlinkFrames >= 0x20) {
+                    mParts[3].mAlpha = 0x3f - mBlinkFrames;
                 } else {
-                    mUnk_14[3].mAlpha = mUnk_1640;
+                    mParts[3].mAlpha = mBlinkFrames;
                 }
-                mUnk_14[3].func_v3();
+                mParts[3].func_v3();
             }
         }
-        if (mUnk_160d & 2) {
-            mUnk_125c.func_v3();
+        if (mButtonMask & PLAYER_GAUGE_SHOW_LEFT) {
+            mLeftButton.func_v3();
         }
-        if (mUnk_160d & 1) {
-            mUnk_1430.func_v3();
+        if (mButtonMask & PLAYER_GAUGE_SHOW_RIGHT) {
+            mRightButton.func_v3();
         }
-        mUnk_14[9].func_v3();
-        mUnk_1670.func_0205b16c();
-        mUnk_1c44.func_0205b16c();
-        if (mUnk_2218 != NULL && mUnk_1604 == 1) {
-            mUnk_2218->func_0205b624();
+        mParts[9].func_v3();
+        mValueDigits.Draw();
+        mMaxDigits.Draw();
+        if (mMapLocation != NULL && mKind == 1) {
+            mMapLocation->func_0205b624();
         }
     } else {
-        mUnk_14[0].func_v3();
-        if (mUnk_1648 > 0) {
-            mUnk_14[6].func_v3();
+        mParts[0].func_v3();
+        if (mDrainTimer > 0) {
+            mParts[6].func_v3();
         }
-        if (mUnk_163c < 0x1000) {
-            mUnk_14[5].func_v3();
-            if (mUnk_163c <= 0x333) {
-                if (mUnk_1640 >= 0x20) {
-                    mUnk_14[8].mAlpha = 0x3f - mUnk_1640;
+        if (mGaugeRatio < 0x1000) {
+            mParts[5].func_v3();
+            if (mGaugeRatio <= 0x333) {
+                if (mBlinkFrames >= 0x20) {
+                    mParts[8].mAlpha = 0x3f - mBlinkFrames;
                 } else {
-                    mUnk_14[8].mAlpha = mUnk_1640;
+                    mParts[8].mAlpha = mBlinkFrames;
                 }
-                mUnk_14[8].func_v3();
+                mParts[8].func_v3();
             }
         }
-        if (mUnk_163c <= 0x666) {
-            if (mUnk_163c <= 0x333) {
-                mUnk_14[7].func_v5(0x40, 0);
+        if (mGaugeRatio <= 0x666) {
+            if (mGaugeRatio <= 0x333) {
+                mParts[7].func_v5(0x40, 0);
             } else {
-                mUnk_14[7].func_v5(0x100, 0);
+                mParts[7].func_v5(0x100, 0);
             }
-            mUnk_14[7].func_v3();
+            mParts[7].func_v3();
         }
-        mUnk_14[9].func_v3();
-        mUnk_1670.func_0205b16c();
-        mUnk_1c44.func_0205b16c();
+        mParts[9].func_v3();
+        mValueDigits.Draw();
+        mMaxDigits.Draw();
     }
-    mUnk_2b54.func_v3();
+    mValueEffect.func_v3();
 }
 
-void CPlayerGauge::func_0205a2a8(s32 a1, s32 a2) {
-    s32 v4;
-    s32 v5;
+void CPlayerGauge::SetGaugeValue(s32 value, s32 drains) {
+    s32 maxValue;
+    s32 cappedValue;
 
-    if (mUnk_1634 == a1) {
+    if (mGaugeValue == value) {
         return;
     }
-    mUnk_1634 = a1;
-    if (a2 == 0) {
-        mUnk_1644 = mUnk_1634;
-        mUnk_1648 = 0;
+    mGaugeValue = value;
+    if (drains == FALSE) {
+        mShownValue = mGaugeValue;
+        mDrainTimer = 0;
     } else {
-        if (mUnk_1644 < mUnk_1634) {
-            mUnk_1644 = mUnk_1634;
-            mUnk_1648 = 0;
+        if (mShownValue < mGaugeValue) {
+            mShownValue = mGaugeValue;
+            mDrainTimer = 0;
         } else {
-            mUnk_1648 = (mUnk_1644 - mUnk_1634 << 0xc) / mUnk_1638 * 0x84 >> 0xc;
+            mDrainTimer = (mShownValue - mGaugeValue << 0xc) / mGaugeMax * 0x84 >> 0xc;
         }
     }
-    if (mUnk_1634 > mUnk_1638) {
-        mUnk_1634 = mUnk_1638;
+    if (mGaugeValue > mGaugeMax) {
+        mGaugeValue = mGaugeMax;
     }
-    v4 = mUnk_1638;
-    v5 = mUnk_1634;
-    if (v5 == v4) {
-        mUnk_163c = 0x1000;
-    } else if (v4 == 0) {
-        mUnk_163c = 0x1000;
+    maxValue = mGaugeMax;
+    cappedValue = mGaugeValue;
+    if (cappedValue == maxValue) {
+        mGaugeRatio = 0x1000;
+    } else if (maxValue == 0) {
+        mGaugeRatio = 0x1000;
     } else {
-        mUnk_163c = (v5 << 0xc) / v4;
+        mGaugeRatio = (cappedValue << 0xc) / maxValue;
     }
-    mUnk_1670.func_0205b2d0(mUnk_1644, 1);
+    mValueDigits.SetNumber(mShownValue, TRUE);
 }
 
-void func_0205a38c(CPlayerGauge *a0, s32 a1) {
-    s32 v1;
+void SetSecondGaugeValue(CPlayerGauge *gauge, s32 value) {
+    s32 maxValue;
 
-    a0->mUnk_164c = a1;
-    v1 = a0->mUnk_1650;
-    if (a1 > v1) {
-        a0->mUnk_164c = v1;
-    }
-}
-
-void CPlayerGauge::func_0205a3a4(s32 a1) {
-    mUnk_1614 = a1;
-}
-
-void CPlayerGauge::func_0205a3b0(s32 a1, s32 a2) {
-    func_0205a2a8(a2, 0);
-    mUnk_2b54.SetStateData(1, mUnk_2dc0);
-    mUnk_2b54.StartEffect(0, 0x78, 0);
-}
-
-void CPlayerGauge::func_0205a400(s32 a1) {
-    s32 v1;
-    s32 v5;
-    s32 v3;
-    s32 v2;
-    CActor *v6;
-    CPlayerMapLocation *v7;
-
-    mUnk_1608 = a1;
-    v1 = a1 + 5;
-    mUnk_14[0].mFixedSortKey = v1;
-    mUnk_14[1].mFixedSortKey = a1 + 1;
-    mUnk_14[2].mFixedSortKey = a1 + 2;
-    mUnk_14[3].mFixedSortKey = a1 + 3;
-    mUnk_14[4].mFixedSortKey = a1 + 4;
-    v2 = a1 + 6;
-    mUnk_14[7].mFixedSortKey = v2;
-    mUnk_14[5].mFixedSortKey = a1 + 7;
-    mUnk_14[8].mFixedSortKey = a1 + 8;
-    v3 = a1 + 0xa;
-    mUnk_14[6].mFixedSortKey = a1 + 9;
-    mUnk_14[9].mFixedSortKey = v3;
-    mUnk_1670.func_0205b294(v3);
-    mUnk_1c44.func_0205b294(a1 + 0xa);
-    mUnk_2b54.mFixedSortKey = v1;
-    mUnk_1430.mFixedSortKey = v3;
-    mUnk_125c.mFixedSortKey = v3;
-    for (v5 = 0; v5 < 5; v5++) {
-        mUnk_2230[v5].mFixedSortKey = v1;
-    }
-    v6 = mUnk_221c;
-    if (v6 != 0) {
-        v6->mFixedSortKey = v2;
-    }
-    v7 = mUnk_2218;
-    if (v7 != 0) {
-        v7->mUnk_04 = a1;
+    gauge->mSecondGaugeValue = value;
+    maxValue = gauge->mSecondGaugeMax;
+    if (value > maxValue) {
+        gauge->mSecondGaugeValue = maxValue;
     }
 }
 
-void CPlayerGauge::func_0205a4dc(s32 a1, s32 a2) {
-    mUnk_1668.mX = a1;
-    mUnk_1668.mY = a2;
-    func_020596a0();
+void CPlayerGauge::SetState(s32 state) {
+    mState = state;
 }
 
-void CPlayerGauge::func_0205a4f4(u8 a1) {
-    ActorData *v1;
-    ActorData *v3;
-    ActorData *v5;
-    CActor *v6;
-    ActorData *v7;
-    CActor *v8;
+void CPlayerGauge::SetGaugeValueWithEffect(s32 unused, s32 value) {
+    SetGaugeValue(value, FALSE);
+    mValueEffect.SetStateData(1, mValueEffectData);
+    mValueEffect.StartEffect(0, 0x78, 0);
+}
 
-    if (mUnk_1604 == 1) {
+void CPlayerGauge::SetSortKey(s32 sortKey) {
+    s32 frameKey;
+    s32 i;
+    s32 topKey;
+    s32 iconKey;
+    CActor *timeIcon;
+    CPlayerMapLocation *mapLocation;
+
+    mSortKey = sortKey;
+    frameKey = sortKey + 5;
+    mParts[0].mFixedSortKey = frameKey;
+    mParts[1].mFixedSortKey = sortKey + 1;
+    mParts[2].mFixedSortKey = sortKey + 2;
+    mParts[3].mFixedSortKey = sortKey + 3;
+    mParts[4].mFixedSortKey = sortKey + 4;
+    iconKey = sortKey + 6;
+    mParts[7].mFixedSortKey = iconKey;
+    mParts[5].mFixedSortKey = sortKey + 7;
+    mParts[8].mFixedSortKey = sortKey + 8;
+    topKey = sortKey + 0xa;
+    mParts[6].mFixedSortKey = sortKey + 9;
+    mParts[9].mFixedSortKey = topKey;
+    mValueDigits.SetSortKey(topKey);
+    mMaxDigits.SetSortKey(sortKey + 0xa);
+    mValueEffect.mFixedSortKey = frameKey;
+    mRightButton.mFixedSortKey = topKey;
+    mLeftButton.mFixedSortKey = topKey;
+    for (i = 0; i < 5; i++) {
+        mTimeDigits[i].mFixedSortKey = frameKey;
+    }
+    timeIcon = mTimeIcon;
+    if (timeIcon != NULL) {
+        timeIcon->mFixedSortKey = iconKey;
+    }
+    mapLocation = mMapLocation;
+    if (mapLocation != NULL) {
+        mapLocation->mUnk_04 = sortKey;
+    }
+}
+
+void CPlayerGauge::SetPosition(s32 x, s32 y) {
+    mPosition.mX = x;
+    mPosition.mY = y;
+    ArrangeParts();
+}
+
+void CPlayerGauge::SetButtonVariant(u8 variant) {
+    ActorData *leftData;
+    ActorData *otherLeftData;
+    ActorData *rightData;
+    CActor *rightButton;
+    ActorData *otherRightData;
+    CActor *otherRightButton;
+
+    if (mKind == 1) {
         return;
     }
-    mUnk_160c = a1;
-    if (mUnk_1604 == 0) {
-        switch (a1) {
+    mButtonVariant = variant;
+    if (mKind == 0) {
+        switch (variant) {
             case 0:
-                v1 = mUnk_08[1];
-                if (v1 == 0) {
+                leftData = mButtonData[1];
+                if (leftData == NULL) {
                     return;
                 }
-                mUnk_125c.SetData(v1, 0);
-                if (func_0205a7c0(1) != 0) {
-                    mUnk_125c.func_v5(1, 1);
+                mLeftButton.SetData(leftData, NULL);
+                if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT) != 0) {
+                    mLeftButton.func_v5(1, 1);
                     return;
                 }
-                mUnk_125c.func_v5(4, 1);
+                mLeftButton.func_v5(4, 1);
                 break;
             case 1:
-                v3 = mUnk_08[2];
-                if (v3 == 0) {
+                otherLeftData = mButtonData[2];
+                if (otherLeftData == NULL) {
                     return;
                 }
-                mUnk_125c.SetData(v3, 0);
-                if (func_0205a7c0(1) != 0) {
-                    mUnk_125c.func_v5(1, 1);
+                mLeftButton.SetData(otherLeftData, NULL);
+                if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT) != 0) {
+                    mLeftButton.func_v5(1, 1);
                     return;
                 }
-                mUnk_125c.func_v5(4, 1);
+                mLeftButton.func_v5(4, 1);
                 break;
         }
     } else {
-        switch (a1) {
+        switch (variant) {
             case 0:
-                v5 = mUnk_08[0];
-                if (!v5) {
+                rightData = mButtonData[0];
+                if (!rightData) {
                     return;
                 }
-                mUnk_1430.SetData(v5, 0);
-                v6 = &mUnk_1430;
-                v6->func_v5(1, 1);
+                mRightButton.SetData(rightData, NULL);
+                rightButton = &mRightButton;
+                rightButton->func_v5(1, 1);
                 break;
             case 1:
-                v7 = mUnk_08[1];
-                if (v7 == 0) {
+                otherRightData = mButtonData[1];
+                if (otherRightData == NULL) {
                     return;
                 }
-                mUnk_1430.SetData(v7, 0);
-                v8 = &mUnk_1430;
-                v8->func_v5(1, 1);
+                mRightButton.SetData(otherRightData, NULL);
+                otherRightButton = &mRightButton;
+                otherRightButton->func_v5(1, 1);
                 break;
         }
     }
 }
 
-void CPlayerGauge::func_0205a68c(s32 a1) {
-    mUnk_160d = a1;
-    func_0205a828(mUnk_1610);
+void CPlayerGauge::SetButtonMask(s32 mask) {
+    mButtonMask = mask;
+    SetSmall(mIsSmall);
 }
 
-void CPlayerGauge::func_0205a6a4(s32 a1, s32 a2) {
-    CActor *v1;
-    CActor *v2;
-    CActor *v3;
-    CActor *v4;
+void CPlayerGauge::SetButtonEnabled(s32 button, s32 enabled) {
+    CActor *leftButton;
+    CActor *disabledLeftButton;
+    CActor *rightButton;
+    CActor *disabledRightButton;
 
-    if (a1 == 1) {
-        if (a2 == 1) {
-            mUnk_1624 = mUnk_1624 & ~1;
-            v1 = &mUnk_125c;
-            v1->func_v5(1, 1);
+    if (button == PLAYER_GAUGE_BUTTON_LEFT) {
+        if (enabled == TRUE) {
+            mDisabledButtons = mDisabledButtons & ~PLAYER_GAUGE_DISABLE_LEFT;
+            leftButton = &mLeftButton;
+            leftButton->func_v5(1, 1);
         } else {
-            mUnk_1624 = mUnk_1624 | 1;
-            if (mUnk_125c.HasAnim(4) != 0) {
-                v2 = &mUnk_125c;
-                v2->func_v5(4, 1);
+            mDisabledButtons = mDisabledButtons | PLAYER_GAUGE_DISABLE_LEFT;
+            if (mLeftButton.HasAnim(4) != 0) {
+                disabledLeftButton = &mLeftButton;
+                disabledLeftButton->func_v5(4, 1);
             }
         }
     }
-    if (a1 != 2) {
+    if (button != PLAYER_GAUGE_BUTTON_RIGHT) {
         return;
     }
-    if (a2 == 1) {
-        mUnk_1624 = mUnk_1624 & ~2;
-        v3 = &mUnk_1430;
-        v3->func_v5(1, 1);
+    if (enabled == TRUE) {
+        mDisabledButtons = mDisabledButtons & ~PLAYER_GAUGE_DISABLE_RIGHT;
+        rightButton = &mRightButton;
+        rightButton->func_v5(1, 1);
         return;
     }
-    mUnk_1624 = mUnk_1624 | 2;
-    if (mUnk_1430.HasAnim(4) == 0) {
+    mDisabledButtons = mDisabledButtons | PLAYER_GAUGE_DISABLE_RIGHT;
+    if (mRightButton.HasAnim(4) == 0) {
         return;
     }
-    v4 = &mUnk_1430;
-    v4->func_v5(4, 1);
+    disabledRightButton = &mRightButton;
+    disabledRightButton->func_v5(4, 1);
 }
 
-s32 CPlayerGauge::func_0205a7c0(s32 a1) {
-    if (a1 == 1) {
-        if ((mUnk_1624 & 1) == 0 && (mUnk_160d & 2) != 0) {
-            return 1;
+BOOL CPlayerGauge::IsButtonEnabled(s32 button) {
+    if (button == PLAYER_GAUGE_BUTTON_LEFT) {
+        if ((mDisabledButtons & PLAYER_GAUGE_DISABLE_LEFT) == 0 && (mButtonMask & PLAYER_GAUGE_SHOW_LEFT) != 0) {
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    if (a1 == 2) {
-        if ((mUnk_1624 & 2) == 0 && (mUnk_160d & 1) != 0) {
-            return 1;
+    if (button == PLAYER_GAUGE_BUTTON_RIGHT) {
+        if ((mDisabledButtons & PLAYER_GAUGE_DISABLE_RIGHT) == 0 && (mButtonMask & PLAYER_GAUGE_SHOW_RIGHT) != 0) {
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
-void CPlayerGauge::func_0205a828(s32 a1) {
-    CActor *v1;
+void CPlayerGauge::SetSmall(s32 isSmall) {
+    CActor *frame;
 
-    mUnk_1610 = a1;
-    v1 = &mUnk_14[0];
-    if (a1 == 0) {
-        v1->func_v5(1, 1);
+    mIsSmall = isSmall;
+    frame = &mParts[0];
+    if (isSmall == 0) {
+        frame->func_v5(1, 1);
         return;
     }
-    v1->func_v5(0x10, 1);
+    frame->func_v5(0x10, 1);
 }
 
-void CPlayerGauge::func_0205a868(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CPlayerGauge::SetTimeLeft(s32 frames) {
+    s32 totalSeconds;
+    s32 seconds;
+    s32 minutes;
 
-    if (a1 < 0) {
-        a1 = 0;
+    if (frames < 0) {
+        frames = 0;
     }
-    mUnk_222c = a1 < 0 ? 0 : a1;
-    v1 = mUnk_222c / 60;
-    v2 = v1 % 60;
-    v3 = v1 / 60 % 60;
-    if (v3 > 99) {
-        v3 = 99;
-        v2 = 59;
+    mTimeLeft = frames < 0 ? 0 : frames;
+    totalSeconds = mTimeLeft / 60;
+    seconds = totalSeconds % 60;
+    minutes = totalSeconds / 60 % 60;
+    if (minutes > 99) {
+        minutes = 99;
+        seconds = 59;
     }
-    if (mUnk_2230[0].mData == 0) {
+    if (mTimeDigits[0].mData == NULL) {
         return;
     }
-    mUnk_2230[0].func_v5(1 << v3 / 10, 0);
-    mUnk_2230[1].func_v5(1 << v3 % 10, 0);
-    mUnk_2230[3].func_v5(1 << v2 / 10, 0);
-    mUnk_2230[4].func_v5(1 << v2 % 10, 0);
+    mTimeDigits[0].func_v5(1 << minutes / 10, 0);
+    mTimeDigits[1].func_v5(1 << minutes % 10, 0);
+    mTimeDigits[3].func_v5(1 << seconds / 10, 0);
+    mTimeDigits[4].func_v5(1 << seconds % 10, 0);
 }
 
-void CPlayerGauge::func_0205a9d8() {
-    CActor *v1;
+void CPlayerGauge::StartTimeIcon() {
+    CActor *icon;
 
-    mUnk_2224 = 0x78;
-    mUnk_2220 = 0;
-    v1 = mUnk_221c;
-    if (v1) {
-        v1->mAlpha = 0x1f;
+    mTimeIconTimer = 0x78;
+    mTimeIconOffsetY = 0;
+    icon = mTimeIcon;
+    if (icon) {
+        icon->mAlpha = 0x1f;
     }
 }
 
-struct Unk0205aa00Z {
-    /* 00 */ s32 mUnk_00[10];
+struct TimeIconBounce {
+    /* 00 */ s32 mOffsetsY[10];
 };
 
-void CPlayerGauge::func_0205aa00() {
-    s32 v1;
-    s32 v2;
-    u32 v3;
-    s32 v5;
-    CActor *v6;
+void CPlayerGauge::UpdateTimeIcon() {
+    s32 timer;
+    s32 nextTimer;
+    u32 remaining;
+    s32 rise;
+    CActor *icon;
 
-    v1 = mUnk_2224;
-    if (v1 == 0) {
+    timer = mTimeIconTimer;
+    if (timer == 0) {
         return;
     }
-    v2 = v1 - 1;
-    v3 = v2 & 0xff;
-    mUnk_2224 = v2;
-    if (v3 > 0x71) {
-        struct Unk0205aa00Z t = {4, 2, 0, -1, -2, -2, -1, 0, 0, 0};
-        mUnk_2220 = t.mUnk_00[0x78 - v3] << 0xc;
+    nextTimer = timer - 1;
+    remaining = nextTimer & 0xff;
+    mTimeIconTimer = nextTimer;
+    if (remaining > 0x71) {
+        struct TimeIconBounce bounce = {4, 2, 0, -1, -2, -2, -1, 0, 0, 0};
+        mTimeIconOffsetY = bounce.mOffsetsY[0x78 - remaining] << 0xc;
         return;
     }
-    if (v3 > 7) {
-        mUnk_2220 = 0;
+    if (remaining > 7) {
+        mTimeIconOffsetY = 0;
         return;
     }
-    v5 = v3 - 7;
-    mUnk_2220 = v5 + (v5 << 2) << 0xc;
-    v6 = mUnk_221c;
-    if (v6 != 0) {
-        v6->mAlpha = mUnk_2224 << 2;
+    rise = remaining - 7;
+    mTimeIconOffsetY = rise + (rise << 2) << 0xc;
+    icon = mTimeIcon;
+    if (icon != NULL) {
+        icon->mAlpha = mTimeIconTimer << 2;
     }
 }
 
-s32 CPlayerGauge::func_0205aab0(struct Vec2 *a1, s32 a2) {
-    SoundManager *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    CActor *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    CActor *v12;
+s32 CPlayerGauge::CheckButtonTouch(struct Vec2 *point, s32 press) {
+    SoundManager *sound;
+    s32 mask;
+    s32 leftX;
+    s32 leftY;
+    BOOL isOnLeft;
+    s32 leftSeqArc;
+    CActor *leftActor;
+    s32 rightX;
+    s32 rightY;
+    BOOL isOnRight;
+    s32 rightSeqArc;
+    CActor *rightActor;
 
-    v1 = &gSoundManager;
-    if (mUnk_1614 != 1) {
-        return 0;
+    sound = &gSoundManager;
+    if (mState != PLAYER_GAUGE_STATE_SHOWN) {
+        return PLAYER_GAUGE_BUTTON_NONE;
     }
-    v2 = mUnk_160d;
-    if ((v2 & 2) != 0) {
-        v3 = a1->mX;
-        if (v3 >= 0 && v3 < 0x1a && (v4 = a1->mY) >= 0xa8 && v4 < 0xc0) {
-            v5 = 1;
+    mask = mButtonMask;
+    if ((mask & 2) != 0) {
+        leftX = point->mX;
+        if (leftX >= 0 && leftX < 0x1a && (leftY = point->mY) >= 0xa8 && leftY < 0xc0) {
+            isOnLeft = TRUE;
         } else {
-            v5 = 0;
+            isOnLeft = FALSE;
         }
-        if (v5 != 0) {
-            if (func_0205a7c0(1) != 0) {
-                if (a2 != 0) {
-                    v6 = mUnk_1628;
-                    if (v6 != -1) {
-                        v1->StartSeqArc(v6);
+        if (isOnLeft != FALSE) {
+            if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT) != 0) {
+                if (press != FALSE) {
+                    leftSeqArc = mLeftSeqArcIndex;
+                    if (leftSeqArc != -1) {
+                        sound->StartSeqArc(leftSeqArc);
                     }
-                    v7 = &mUnk_125c;
-                    v7->func_v5(2, 1);
-                    mUnk_1631 = 0xa;
+                    leftActor = &mLeftButton;
+                    leftActor->func_v5(2, 1);
+                    mLeftPressTimer = 0xa;
                 }
-                return 1;
+                return PLAYER_GAUGE_BUTTON_LEFT;
             }
-            return -1;
+            return PLAYER_GAUGE_BUTTON_DISABLED;
         }
     }
-    if ((v2 & 1) != 0) {
-        v8 = a1->mX;
-        if (v8 >= 0xe6 && v8 < 0x100 && (v9 = a1->mY) >= 0xa8 && v9 < 0xc0) {
-            v10 = 1;
+    if ((mask & 1) != 0) {
+        rightX = point->mX;
+        if (rightX >= 0xe6 && rightX < 0x100 && (rightY = point->mY) >= 0xa8 && rightY < 0xc0) {
+            isOnRight = TRUE;
         } else {
-            v10 = 0;
+            isOnRight = FALSE;
         }
-        if (v10 != 0) {
-            if (func_0205a7c0(2) != 0) {
-                if (a2 != 0) {
-                    v11 = mUnk_162c;
-                    if (v11 != -1) {
-                        v1->StartSeqArc(v11);
+        if (isOnRight != FALSE) {
+            if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0) {
+                if (press != FALSE) {
+                    rightSeqArc = mRightSeqArcIndex;
+                    if (rightSeqArc != -1) {
+                        sound->StartSeqArc(rightSeqArc);
                     }
-                    v12 = &mUnk_1430;
-                    v12->func_v5(2, 1);
-                    mUnk_1630 = 0xa;
+                    rightActor = &mRightButton;
+                    rightActor->func_v5(2, 1);
+                    mRightPressTimer = 0xa;
                 }
-                return 2;
+                return PLAYER_GAUGE_BUTTON_RIGHT;
             }
-            return -1;
+            return PLAYER_GAUGE_BUTTON_DISABLED;
         }
     }
-    return 0;
+    return PLAYER_GAUGE_BUTTON_NONE;
 }
 
-s32 CPlayerGauge::func_0205ac44(struct Vec2 *a1, s32 a2) {
-    SoundManager *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    CActor *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    CActor *v11;
+s32 CPlayerGauge::CheckEnabledButtonTouch(struct Vec2 *point, s32 press) {
+    SoundManager *sound;
+    s32 leftX;
+    s32 leftY;
+    BOOL isOnLeft;
+    s32 leftSeqArc;
+    CActor *leftActor;
+    s32 rightX;
+    s32 rightY;
+    BOOL isOnRight;
+    s32 rightSeqArc;
+    CActor *rightActor;
 
-    v1 = &gSoundManager;
-    if (mUnk_1614 != 1) {
-        return 0;
+    sound = &gSoundManager;
+    if (mState != PLAYER_GAUGE_STATE_SHOWN) {
+        return PLAYER_GAUGE_BUTTON_NONE;
     }
-    if (func_0205a7c0(1) != 0) {
-        v2 = a1->mX;
-        if (v2 >= 0 && v2 < 0x1a && (v3 = a1->mY) >= 0xa8 && v3 < 0xc0) {
-            v4 = 1;
+    if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT) != 0) {
+        leftX = point->mX;
+        if (leftX >= 0 && leftX < 0x1a && (leftY = point->mY) >= 0xa8 && leftY < 0xc0) {
+            isOnLeft = TRUE;
         } else {
-            v4 = 0;
+            isOnLeft = FALSE;
         }
-        if (v4 != 0) {
-            if (a2 != 0) {
-                v5 = mUnk_1628;
-                if (v5 != -1) {
-                    v1->StartSeqArc(v5);
+        if (isOnLeft != FALSE) {
+            if (press != FALSE) {
+                leftSeqArc = mLeftSeqArcIndex;
+                if (leftSeqArc != -1) {
+                    sound->StartSeqArc(leftSeqArc);
                 }
-                v6 = &mUnk_125c;
-                v6->func_v5(2, 0);
-                mUnk_1631 = 0xa;
+                leftActor = &mLeftButton;
+                leftActor->func_v5(2, 0);
+                mLeftPressTimer = 0xa;
             }
-            return 1;
+            return PLAYER_GAUGE_BUTTON_LEFT;
         }
     }
-    if (func_0205a7c0(2) != 0) {
-        v7 = a1->mX;
-        if (v7 >= 0xe6 && v7 < 0x100 && (v8 = a1->mY) >= 0xa8 && v8 < 0xc0) {
-            v9 = 1;
+    if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0) {
+        rightX = point->mX;
+        if (rightX >= 0xe6 && rightX < 0x100 && (rightY = point->mY) >= 0xa8 && rightY < 0xc0) {
+            isOnRight = TRUE;
         } else {
-            v9 = 0;
+            isOnRight = FALSE;
         }
-        if (v9 != 0) {
-            if (a2 != 0) {
-                v10 = mUnk_162c;
-                if (v10 != -1) {
-                    v1->StartSeqArc(v10);
+        if (isOnRight != FALSE) {
+            if (press != FALSE) {
+                rightSeqArc = mRightSeqArcIndex;
+                if (rightSeqArc != -1) {
+                    sound->StartSeqArc(rightSeqArc);
                 }
-                v11 = &mUnk_1430;
-                v11->func_v5(2, 0);
-                mUnk_1630 = 0xa;
+                rightActor = &mRightButton;
+                rightActor->func_v5(2, 0);
+                mRightPressTimer = 0xa;
             }
-            return 2;
+            return PLAYER_GAUGE_BUTTON_RIGHT;
         }
     }
-    return 0;
+    return PLAYER_GAUGE_BUTTON_NONE;
 }
 
-s32 CPlayerGauge::func_0205adb4(s32 a1, s32 a2, s32 a3) {
-    struct Vec2 b0;
+s32 CPlayerGauge::CheckEnabledButtonTouchAt(s32 x, s32 y, s32 press) {
+    struct Vec2 point;
 
-    b0.mX = a1;
-    b0.mY = a2;
-    return func_0205ac44(&b0, a3);
+    point.mX = x;
+    point.mY = y;
+    return CheckEnabledButtonTouch(&point, press);
 }
 
-void CPlayerGauge::func_0205add8(s32 a1) {
-    SoundManager *v1;
-    s32 v2;
-    CActor *v3;
-    s32 v4;
-    CActor *v5;
+void CPlayerGauge::PressButton(s32 button) {
+    SoundManager *sound;
+    s32 leftSeqArc;
+    CActor *leftActor;
+    s32 rightSeqArc;
+    CActor *rightActor;
 
-    v1 = &gSoundManager;
-    if (a1 == 1) {
-        v2 = mUnk_1628;
-        if (v2 != -1) {
-            v1->StartSeqArc(v2);
+    sound = &gSoundManager;
+    if (button == PLAYER_GAUGE_BUTTON_LEFT) {
+        leftSeqArc = mLeftSeqArcIndex;
+        if (leftSeqArc != -1) {
+            sound->StartSeqArc(leftSeqArc);
         }
-        v3 = &mUnk_125c;
-        v3->func_v5(2, 0);
-        mUnk_1631 = 0xa;
+        leftActor = &mLeftButton;
+        leftActor->func_v5(2, 0);
+        mLeftPressTimer = 0xa;
     }
-    if (a1 != 2) {
+    if (button != PLAYER_GAUGE_BUTTON_RIGHT) {
         return;
     }
-    v4 = mUnk_162c;
-    if (v4 != -1) {
-        v1->StartSeqArc(v4);
+    rightSeqArc = mRightSeqArcIndex;
+    if (rightSeqArc != -1) {
+        sound->StartSeqArc(rightSeqArc);
     }
-    v5 = &mUnk_1430;
-    v5->func_v5(2, 0);
-    mUnk_1630 = 0xa;
+    rightActor = &mRightButton;
+    rightActor->func_v5(2, 0);
+    mRightPressTimer = 0xa;
 }
 
-s32 CPlayerGauge::func_0205ae88() {
-    s32 v2;
+BOOL CPlayerGauge::IsValueEffectPlaying() {
+    BOOL isPlaying;
 
-    v2 = 0;
-    if (mUnk_2b54.mEffectState != EFFECT_STATE_NONE && mUnk_2b54.mEffectState != EFFECT_STATE_DONE) {
-        v2 = 1;
+    isPlaying = FALSE;
+    if (mValueEffect.mEffectState != EFFECT_STATE_NONE && mValueEffect.mEffectState != EFFECT_STATE_DONE) {
+        isPlaying = TRUE;
     }
-    return v2;
+    return isPlaying;
 }
 
-void UnkStruct_0205aec4::func_0205aea4(s32 a1) {
-    mUnk_04 = a1;
-    mUnk_00 = 0;
-    mUnk_08 = 1;
-    mUnk_54 = 0;
-    mUnk_0c = 0;
+void NumberActors::Init(s32 digitCount) {
+    mDigitCount = digitCount;
+    mNumber = 0;
+    mShowsLeadingZeros = TRUE;
+    mDigitSpacing = 0;
+    mIsLoaded = FALSE;
 }
 
-void UnkStruct_0205aec4::func_0205aec4() {
-    s32 v1;
-    CActor *v2;
+void NumberActors::Release() {
+    s32 i;
+    CActor *digit;
 
-    v1 = 0;
-    if (mUnk_04 > 0) {
-        v2 = mUnk_58;
+    i = 0;
+    if (mDigitCount > 0) {
+        digit = mDigits;
         do {
-            v2->SetData(0, 0);
-            v1++;
-            v2++;
-        } while (v1 < mUnk_04);
+            digit->SetData(NULL, NULL);
+            i++;
+            digit++;
+        } while (i < mDigitCount);
     }
-    mUnk_0c = 0;
+    mIsLoaded = FALSE;
 }
 
-BOOL UnkStruct_0205aec4::func_0205af14(s32 a1, CActorDataManage *a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    ActorData *v7;
-    s32 v8;
+BOOL NumberActors::Load(s32 fileId, CActorDataManage *actorDataManage, s32 flags) {
+    s32 buffer;
+    s32 bufferSize;
+    s32 charAddress;
+    s32 charArg;
+    s32 paletteAddress;
+    s32 loadFlags;
+    ActorData *data;
+    s32 i;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = 0;
-    v4 = 0;
-    v5 = 0;
-    v6 = 0x45;
-    if (a3 != 0) {
-        v6 = a3;
+    buffer = 0;
+    bufferSize = 0;
+    charAddress = 0;
+    charArg = 0;
+    paletteAddress = 0;
+    loadFlags = 0x45;
+    if (flags != 0) {
+        loadFlags = flags;
     }
-    v7 = RequestActorData(a2, a1, -1, v6, v1, v2, v3, v4, v5, 0);
-    if (v7 == 0) {
-        return 0;
+    data = RequestActorData(actorDataManage, fileId, -1, loadFlags, buffer, bufferSize, charAddress, charArg,
+                            paletteAddress, 0);
+    if (data == NULL) {
+        return FALSE;
     }
-    for (v8 = 0; v8 < mUnk_04; v8++) {
-        mUnk_58[v8].SetData(v7, 0);
-        mUnk_58[v8].mUsesFixedSortKey = 1;
-        mUnk_58[v8].func_v5(1, 1);
+    for (i = 0; i < mDigitCount; i++) {
+        mDigits[i].SetData(data, NULL);
+        mDigits[i].mUsesFixedSortKey = 1;
+        mDigits[i].func_v5(1, 1);
     }
-    mUnk_0c = 1;
-    mUnk_54 = 0;
-    return 1;
+    mIsLoaded = TRUE;
+    mDigitSpacing = 0;
+    return TRUE;
 }
 
-BOOL UnkStruct_0205aec4::func_0205afe4(s32 a1, CActorDataManage *a2, s32 a3) {
-    s32 v1;
-    ActorData *v2;
-    s32 v3;
+BOOL NumberActors::TryFinishLoad(s32 fileId, CActorDataManage *actorDataManage, s32 flags) {
+    s32 loadFlags;
+    ActorData *data;
+    s32 i;
 
-    v1 = 0x45;
-    if (a3 != 0) {
-        v1 = a3;
+    loadFlags = 0x45;
+    if (flags != 0) {
+        loadFlags = flags;
     }
-    v2 = a2->FindData(a1, -1, v1);
-    if (v2 == 0) {
-        return 0;
+    data = actorDataManage->FindData(fileId, -1, loadFlags);
+    if (data == NULL) {
+        return FALSE;
     }
-    for (v3 = 0; v3 < mUnk_04; v3++) {
-        mUnk_58[v3].SetData(v2, 0);
-        mUnk_58[v3].mUsesFixedSortKey = 1;
-        mUnk_58[v3].func_v5(1, 1);
+    for (i = 0; i < mDigitCount; i++) {
+        mDigits[i].SetData(data, NULL);
+        mDigits[i].mUsesFixedSortKey = 1;
+        mDigits[i].func_v5(1, 1);
     }
-    mUnk_0c = 1;
-    mUnk_54 = 0;
-    return 1;
+    mIsLoaded = TRUE;
+    mDigitSpacing = 0;
+    return TRUE;
 }
 
-void UnkStruct_0205aec4::func_0205b08c(s32 a1) {
-    s32 v1;
-    CActor *v2;
-    CActor *v3;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    CActor *v8;
-    CActor *v9;
+void NumberActors::Update(s32 frames) {
+    s32 index;
+    CActor *updated;
+    CActor *updatedActor;
+    BOOL isMoving;
+    s32 count;
+    s32 place;
+    CActor *moved;
+    CActor *movedActor;
 
-    if (mUnk_0c == 0) {
+    if (mIsLoaded == FALSE) {
         return;
     }
-    v1 = 0;
-    if (mUnk_04 > 0) {
-        v2 = mUnk_58;
+    index = 0;
+    if (mDigitCount > 0) {
+        updated = mDigits;
         do {
-            v3 = v2;
-            v3->func_v2(a1);
-            v1++;
-            v2++;
-        } while (v1 < mUnk_04);
+            updatedActor = updated;
+            updatedActor->func_v2(frames);
+            index++;
+            updated++;
+        } while (index < mDigitCount);
     }
-    if (mUnk_10.mMoveKind != MOVER_KIND_NONE) {
-        mUnk_10.AdvanceMove(a1);
+    if (mMover.mMoveKind != MOVER_KIND_NONE) {
+        mMover.AdvanceMove(frames);
     }
-    v5 = 0;
-    if (mUnk_10.mMoveKind != MOVER_KIND_NONE && mUnk_10.mMoveKind != 6) {
-        v5 = 1;
+    isMoving = FALSE;
+    if (mMover.mMoveKind != MOVER_KIND_NONE && mMover.mMoveKind != 6) {
+        isMoving = TRUE;
     }
-    if (v5 == 0) {
+    if (isMoving == FALSE) {
         return;
     }
-    v6 = mUnk_04;
-    v7 = 0;
-    if (v6 <= 0) {
+    count = mDigitCount;
+    place = 0;
+    if (count <= 0) {
         return;
     }
-    v8 = mUnk_58;
+    moved = mDigits;
     do {
-        v9 = v8;
-        v9->SetPositionXY(mUnk_10.mPosition.mX + (mUnk_54 * (v6 - 1 - v7) << 0xc), mUnk_10.mPosition.mY);
-        v6 = mUnk_04;
-        v7++;
-        v8++;
-    } while (v7 < v6);
+        movedActor = moved;
+        movedActor->SetPositionXY(mMover.mPosition.mX + (mDigitSpacing * (count - 1 - place) << 0xc),
+                                  mMover.mPosition.mY);
+        count = mDigitCount;
+        place++;
+        moved++;
+    } while (place < count);
 }
 
 typedef s32 (*FN)(...);
 
-void UnkStruct_0205aec4::func_0205b16c() {
-    s32 v1;
-    s32 v2;
+void NumberActors::Draw() {
+    s32 drawCount;
+    s32 i;
 
-    if (mUnk_0c == 0) {
+    if (mIsLoaded == FALSE) {
         return;
     }
-    for (v1 = mUnk_04 - 1; v1 > 0; v1--) {
-        if (mUnk_08 != 0 || mUnk_58[v1].mAnimId != 1) {
-            v1++;
+    for (drawCount = mDigitCount - 1; drawCount > 0; drawCount--) {
+        if (mShowsLeadingZeros != FALSE || mDigits[drawCount].mAnimId != 1) {
+            drawCount++;
             break;
         }
     }
-    if (v1 == 0) {
-        v1 = 1;
+    if (drawCount == 0) {
+        drawCount = 1;
     }
-    for (v2 = 0; v2 < v1; v2++) {
-        mUnk_58[v2].func_v3();
+    for (i = 0; i < drawCount; i++) {
+        mDigits[i].func_v3();
     }
 }
 
-void UnkStruct_0205aec4::func_0205b1f8(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    CActor *v3;
-    CActor *v4;
+void NumberActors::SetPosition(s32 x, s32 y, s32 spacing) {
+    s32 index;
+    s32 count;
+    CActor *digit;
+    CActor *actor;
 
-    mUnk_54 = a3;
-    v1 = 0;
-    mUnk_10.mMoveKind = v1;
-    mUnk_10.mPosition.mX = a1;
-    mUnk_10.mPosition.mY = a2;
-    mUnk_10.mMoveFrames = v1;
-    mUnk_10.mMoveFrameCount = v1;
-    v2 = mUnk_04;
-    if (v2 <= 0) {
+    mDigitSpacing = spacing;
+    index = 0;
+    mMover.mMoveKind = index;
+    mMover.mPosition.mX = x;
+    mMover.mPosition.mY = y;
+    mMover.mMoveFrames = index;
+    mMover.mMoveFrameCount = index;
+    count = mDigitCount;
+    if (count <= 0) {
         return;
     }
-    v3 = mUnk_58;
+    digit = mDigits;
     do {
-        v4 = v3;
-        v4->SetPositionXY(mUnk_10.mPosition.mX + (mUnk_54 * (v2 - 1 - v1) << 0xc), mUnk_10.mPosition.mY);
-        v2 = mUnk_04;
-        v1++;
-        v3++;
-    } while (v1 < v2);
+        actor = digit;
+        actor->SetPositionXY(mMover.mPosition.mX + (mDigitSpacing * (count - 1 - index) << 0xc), mMover.mPosition.mY);
+        count = mDigitCount;
+        index++;
+        digit++;
+    } while (index < count);
 }
 
-void UnkStruct_0205aec4::func_0205b270(Vec2 a1, s32 a2) {
-    mUnk_10.StartMoveByFrames(&a1, a2);
+void NumberActors::StartMove(Vec2 goal, s32 frames) {
+    mMover.StartMoveByFrames(&goal, frames);
 }
 
-void UnkStruct_0205aec4::func_0205b294(s32 a1) {
-    for (s32 v2 = 0; v2 < mUnk_04; v2++) {
-        mUnk_58[v2].mFixedSortKey = a1 + mUnk_04 - v2 - 1;
+void NumberActors::SetSortKey(s32 sortKey) {
+    for (s32 i = 0; i < mDigitCount; i++) {
+        mDigits[i].mFixedSortKey = sortKey + mDigitCount - i - 1;
     }
 }
 
-void UnkStruct_0205aec4::func_0205b2d0(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CActor *v4;
-    CActor *v5;
-    s32 v6;
-    CActor *v7;
-    CActor *v8;
-    s32 v9;
+void NumberActors::SetNumber(s32 number, s32 showsZeros) {
+    s32 remaining;
+    s32 count;
+    s32 index;
+    CActor *zeroed;
+    CActor *zeroedActor;
+    s32 place;
+    CActor *digit;
+    CActor *digitActor;
+    s32 current;
 
-    v1 = a1;
-    mUnk_08 = a2;
-    mUnk_00 = v1;
-    v2 = mUnk_04;
-    v3 = 0;
-    if (v2 > 0) {
-        v4 = mUnk_58;
+    remaining = number;
+    mShowsLeadingZeros = showsZeros;
+    mNumber = remaining;
+    count = mDigitCount;
+    index = 0;
+    if (count > 0) {
+        zeroed = mDigits;
         do {
-            v5 = v4;
-            v5->func_v5(1 << mUnk_50, 0);
-            v2 = mUnk_04;
-            v3++;
-            v4++;
-        } while (v3 < v2);
+            zeroedActor = zeroed;
+            zeroedActor->func_v5(1 << mFirstDigitAnim, 0);
+            count = mDigitCount;
+            index++;
+            zeroed++;
+        } while (index < count);
     }
-    v6 = 0;
-    if (v2 <= 0) {
+    place = 0;
+    if (count <= 0) {
         return;
     }
-    v7 = mUnk_58;
+    digit = mDigits;
     do {
-        v8 = v7;
-        v8->func_v5(1 << v1 % 0xa + mUnk_50, 0);
-        v9 = v1;
-        v1 = v9 / 0xa;
-        if (v1 == 0) {
+        digitActor = digit;
+        digitActor->func_v5(1 << remaining % 0xa + mFirstDigitAnim, 0);
+        current = remaining;
+        remaining = current / 0xa;
+        if (remaining == 0) {
             return;
         }
-        v6++;
-        v7++;
-    } while (v6 < mUnk_04);
+        place++;
+        digit++;
+    } while (place < mDigitCount);
 }
 
-void UnkStruct_0205aec4::func_0205b3b4(s32 a1) {
-    mUnk_04 = a1;
+void NumberActors::SetDigitCount(s32 count) {
+    mDigitCount = count;
 }
 
-void UnkStruct_0205aec4::func_0205b3bc(s32 a1) {
-    for (s32 v1 = 0; v1 < mUnk_04; v1++) {
-        mUnk_58[v1].mAlpha = a1;
+void NumberActors::SetAlpha(s32 alpha) {
+    for (s32 i = 0; i < mDigitCount; i++) {
+        mDigits[i].mAlpha = alpha;
     }
 }
 
-void UnkStruct_0205aec4::func_0205b3ec(s32 a1, s32 a2) {
-    for (s32 v1 = 0; v1 < mUnk_04; v1++) {
-        mUnk_58[v1].mDrawImp.mScaleX = a1;
-        mUnk_58[v1].mDrawImp.mScaleY = a2;
+void NumberActors::SetScale(s32 scaleX, s32 scaleY) {
+    for (s32 i = 0; i < mDigitCount; i++) {
+        mDigits[i].mDrawImp.mScaleX = scaleX;
+        mDigits[i].mDrawImp.mScaleY = scaleY;
     }
 }
 
-void UnkStruct_0205aec4::func_0205b424(s32 a1, s32 a2) {
-    for (s32 v1 = 0; v1 < mUnk_04; v1++) {
-        if (a2 != 0) {
-            mUnk_58[v1].mDrawImp.mPolygonId = a1 + v1;
+void NumberActors::SetPolygonId(s32 polygonId, s32 counts) {
+    for (s32 i = 0; i < mDigitCount; i++) {
+        if (counts != FALSE) {
+            mDigits[i].mDrawImp.mPolygonId = polygonId + i;
         } else {
-            mUnk_58[v1].mDrawImp.mPolygonId = a1;
+            mDigits[i].mDrawImp.mPolygonId = polygonId;
         }
     }
 }
 
-void UnkStruct_0205aec4::func_0205b46c(s32 a1) {
-    s32 v1;
-    CActor *v2;
-    CActor *v3;
+void NumberActors::SetSolidColor(s32 color) {
+    s32 index;
+    CActor *digit;
+    CActor *actor;
 
-    v1 = 0;
-    if (mUnk_04 <= 0) {
+    index = 0;
+    if (mDigitCount <= 0) {
         return;
     }
-    v2 = mUnk_58;
+    digit = mDigits;
     do {
-        v3 = v2;
-        v3->SetSolidColor(a1);
-        v1++;
-        v2++;
-    } while (v1 < mUnk_04);
+        actor = digit;
+        actor->SetSolidColor(color);
+        index++;
+        digit++;
+    } while (index < mDigitCount);
 }
 
-void UnkStruct_0205aec4::func_0205b4b8(s32 a1) {
-    for (s32 v1 = 0; v1 < mUnk_04; v1++) {
-        mUnk_58[v1].mDrawImp.mPaletteNumber = a1;
+void NumberActors::SetPaletteNumber(s32 paletteNumber) {
+    for (s32 i = 0; i < mDigitCount; i++) {
+        mDigits[i].mDrawImp.mPaletteNumber = paletteNumber;
     }
 }
 
-void func_0205b4f0(struct CommandListWriter *a0, s16 a1, s16 a2, s16 a3, s16 a4) {
-    s32 v1;
-    s32 v2;
+void AddCommandListRect(struct CommandListWriter *writer, s16 x, s16 y, s16 width, s16 height) {
+    s32 right;
+    s32 bottom;
 
-    AddCommandListBegin(a0, 1);
-    AddCommandListVertex(a0, a1, a2, 0);
-    v1 = a1 + a3;
-    AddCommandListVertexXy(a0, v1, a2);
-    v2 = a2 + a4;
-    AddCommandListVertexXy(a0, v1, v2);
-    AddCommandListVertexXy(a0, a1, v2);
-    AddCommandListEnd(a0);
+    AddCommandListBegin(writer, 1);
+    AddCommandListVertex(writer, x, y, 0);
+    right = x + width;
+    AddCommandListVertexXy(writer, right, y);
+    bottom = y + height;
+    AddCommandListVertexXy(writer, right, bottom);
+    AddCommandListVertexXy(writer, x, bottom);
+    AddCommandListEnd(writer);
 }

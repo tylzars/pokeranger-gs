@@ -13,7 +13,7 @@ class CCaptureContext;
 class CCapturePokemon;
 struct Unk01ff8050B;
 struct ActorData;
-struct UnkStruct_0205aec4;
+struct NumberActors;
 struct UnkStruct_020d4908;
 struct Unk020a1e78;
 struct Unk020bd31c;
@@ -248,7 +248,7 @@ public:
     /* 4088 */ UnkStruct_020dce30 mUnk_4088;
     /* 428c */ UnkStruct_020dce30 mUnk_428c;
     /* 4490 */ CCaptureDeltaChargePoint mUnk_4490;
-    /* 44b0 */ struct UnkStruct_0205aec4 *mUnk_44b0;
+    /* 44b0 */ struct NumberActors *mUnk_44b0;
     /* 44b4 */ struct Unkov003_020e2fa4X *mUnk_44b4;
     /* 44b8 */ u8 mUnk_44b8;
     /* 44b9 */ u8 mUnk_44b9;

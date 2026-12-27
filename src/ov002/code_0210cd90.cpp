@@ -121,24 +121,24 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
     struct Unk020d4140B v1 = {4, 4, 0, 0, 64, 64, 34, 2, 32, 32, 5, 32};
     data_ov002_021260f0.func_ov002_020dad98(1);
     mUnk_2184 = new CCommuFieldPlayerGauge;
-    mUnk_2184->func_02058300(2, &data_ov002_021260f0, 1);
-    mUnk_2184->func_020586c8();
-    mUnk_2184->func_0205a400(0x1400);
-    mUnk_2184->func_0205a3a4(1);
+    mUnk_2184->Init(2, &data_ov002_021260f0, 1);
+    mUnk_2184->StartLoad();
+    mUnk_2184->SetSortKey(0x1400);
+    mUnk_2184->SetState(PLAYER_GAUGE_STATE_SHOWN);
     mUnk_2184->func_ov002_020d4140_inline(func_v21(-1));
     s32 v2 = func_v22(-1);
-    mUnk_2184->func_0205a2a8(v2, 0);
+    mUnk_2184->SetGaugeValue(v2, FALSE);
     if (b->CountConnected() > 1) {
-        mUnk_2184->func_0205a68c(1);
+        mUnk_2184->SetButtonMask(PLAYER_GAUGE_SHOW_RIGHT);
         if (func_ov002_0210d3ec_inline2(&gCommuData.mUnk_1199)) {
-            mUnk_2184->func_0205a4f4(0);
+            mUnk_2184->SetButtonVariant(0);
         } else {
-            mUnk_2184->func_0205a4f4(1);
+            mUnk_2184->SetButtonVariant(1);
         }
     } else {
-        mUnk_2184->func_0205a68c(0);
+        mUnk_2184->SetButtonMask(0);
     }
-    CPlayerMapLocation *v3 = mUnk_2184->mUnk_2218;
+    CPlayerMapLocation *v3 = mUnk_2184->mMapLocation;
     v3->mUnk_520 = 0;
     v3->mUnk_51c = b->mAreaMap.mAreaCount;
     v3->mUnk_51d = b->GetAid();
@@ -230,9 +230,9 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
     mUnk_569c->Init(&data_ov002_021260f0);
     mUnk_569c->CreateActors();
     mUnk_569c->RestoreShownIcons();
-    mUnk_2184->func_0205a6a4(1, 0);
+    mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     gHeaps.GetHeap(2)->SetGroupId(0);
-    mUnk_2184->mUnk_2228 = 1;
+    mUnk_2184->mShowsTime = TRUE;
     mUnk_23a0 = 1;
     mUnk_23a8 = 0;
     mUnk_23ac = b->GetTimeLeft();
@@ -449,16 +449,16 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
         }
     }
     struct CPlayerGauge *v11 = mUnk_2184;
-    v11->func_0205a868(b->GetTimeLeft());
+    v11->SetTimeLeft(b->GetTimeLeft());
     mUnk_2184->func_ov002_020d4140_inline(func_v21(-1));
     v11 = mUnk_2184;
-    v11->func_0205a2a8(func_v22(-1), 1);
+    v11->SetGaugeValue(func_v22(-1), TRUE);
     if (mUnk_23ac < b->GetTimeLeft()) {
-        mUnk_2184->func_0205a9d8();
+        mUnk_2184->StartTimeIcon();
     }
     mUnk_23ac = b->GetTimeLeft();
     s32 k;
-    CPlayerMapLocation *v10 = mUnk_2184->mUnk_2218;
+    CPlayerMapLocation *v10 = mUnk_2184->mMapLocation;
     if (!func_ov002_0210dccc_inline7((u64) 1 << 49)) {
         v10->mUnk_520 = 1;
         for (k = 0; k < 4; k++) {

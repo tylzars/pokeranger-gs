@@ -84,11 +84,11 @@ s32 CFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
     v2.mX = a1;
     v2.mY = a2;
     WorldToScreen(&data_ov002_021260e0->mUnk_b0.mUnk_00.mPos, &v2, &v1);
-    mUnk_2de0.mUnk_10 = func_0205adb4(v1.mX >> 12, v1.mY >> 12, 0);
+    mUnk_2de0.mUnk_10 = CheckEnabledButtonTouchAt(v1.mX >> 12, v1.mY >> 12, FALSE);
     switch (mUnk_2de0.mUnk_10) {
-        case 1:
+        case PLAYER_GAUGE_BUTTON_LEFT:
             return 1;
-        case 2:
+        case PLAYER_GAUGE_BUTTON_RIGHT:
             return 1;
     }
     return 0;
@@ -96,16 +96,16 @@ s32 CFieldPlayerGauge::func_v0(s32 a1, s32 a2) {
 
 s32 CFieldPlayerGauge::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
     if (func_ov002_021051b4_inline(a1)) {
-        func_0205add8(mUnk_2de0.mUnk_10);
+        PressButton(mUnk_2de0.mUnk_10);
         switch (mUnk_2de0.mUnk_10) {
-            case 1:
-                if (mUnk_160c == 0) {
+            case PLAYER_GAUGE_BUTTON_LEFT:
+                if (mButtonVariant == 0) {
                     a1->mUnk_2334.mUnk_00_3 = 1;
                 } else {
                     a1->mUnk_2334.mUnk_00_2 = 1;
                 }
                 break;
-            case 2:
+            case PLAYER_GAUGE_BUTTON_RIGHT:
                 a1->mUnk_2334.mUnk_00_1 = 1;
                 break;
         }
@@ -128,15 +128,15 @@ u16 CFieldPlayerGauge::func_v0(u16 a1) {
 }
 
 u16 CFieldPlayerGauge::func_v1(CFieldContext *a1, u16 a2) {
-    if (mUnk_1614 == 1 && func_ov002_021051b4_inline(a1)) {
-        if (func_0205a7c0(2) != 0 && (a2 & 0x100)) {
-            func_0205add8(2);
+    if (mState == PLAYER_GAUGE_STATE_SHOWN && func_ov002_021051b4_inline(a1)) {
+        if (IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 && (a2 & 0x100)) {
+            PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
             a1->mUnk_2334.mUnk_00_1 = 1;
             return 0x100;
         }
-        if (func_0205a7c0(1) != 0 && (a2 & 0x200)) {
-            func_0205add8(1);
-            if (mUnk_160c == 0) {
+        if (IsButtonEnabled(1) != 0 && (a2 & 0x200)) {
+            PressButton(PLAYER_GAUGE_BUTTON_LEFT);
+            if (mButtonVariant == 0) {
                 a1->mUnk_2334.mUnk_00_3 = 1;
             } else {
                 a1->mUnk_2334.mUnk_00_2 = 1;

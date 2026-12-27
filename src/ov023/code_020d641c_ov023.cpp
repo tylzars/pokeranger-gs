@@ -299,7 +299,7 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
                     gSoundManager.StartSeqArc(0x25);
                 }
             }
-            d->mUnk_1870->func_0205a2a8(mUnk_72c, 1);
+            d->mUnk_1870->SetGaugeValue(mUnk_72c, TRUE);
             return 1;
         }
     }

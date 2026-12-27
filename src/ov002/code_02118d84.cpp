@@ -1638,13 +1638,13 @@ s32 func_ov002_0211aa78(s32 *a0) {
     if (v1 == 0) {
         v1 = data_ov002_021260e0->func_v21(-1);
     }
-    data_ov002_021260e0->mUnk_2184->func_0205a3b0(1, v1);
+    data_ov002_021260e0->mUnk_2184->SetGaugeValueWithEffect(1, v1);
     data_020bd32c.func_0205d3ac(v1);
     return 0;
 }
 
 void func_ov002_0211aadc(void) {
-    data_ov002_021260e0->mUnk_2184->func_0205ae88();
+    data_ov002_021260e0->mUnk_2184->IsValueEffectPlaying();
 }
 
 s32 func_ov002_0211aafc(void) {
@@ -1699,7 +1699,7 @@ s32 func_ov002_0211ab24(void) {
         v1->mUnk_b0.func_ov002_020d3bc8();
         v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;
-        v1->mUnk_2184->func_0205a4f4(0);
+        v1->mUnk_2184->SetButtonVariant(0);
     }
     return 0;
 }
@@ -1765,7 +1765,7 @@ s32 func_ov002_0211ad20(void) {
         v1->mUnk_b0.func_ov002_020d3bc8();
         v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;
-        v1->mUnk_2184->func_0205a4f4(0);
+        v1->mUnk_2184->SetButtonVariant(0);
     }
     return 0;
 }

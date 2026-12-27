@@ -165,15 +165,15 @@ void CCaptureContext::func_ov003_020d1d38() {
             data_ov003_0211e134.func_ov003_020d1be4(0);
         }
     }
-    v1 = data_020bd31c != 0;
+    v1 = gPlayerGauge != 0;
     if (v1 == 0) {
-        func_02057a94(0);
+        CreatePlayerGauge(NULL);
     }
     if (func_ov003_020d40cc() == 0) {
-        data_020bd31c->func_02058300(1, &data_ov003_0211e4dc, 1);
-        data_020bd31c->func_0205a68c(1);
+        gPlayerGauge->Init(1, &data_ov003_0211e4dc, 1);
+        gPlayerGauge->SetButtonMask(PLAYER_GAUGE_SHOW_RIGHT);
     } else {
-        data_020bd31c->func_02058300(1, &data_ov003_0211e4dc, 0);
+        gPlayerGauge->Init(1, &data_ov003_0211e4dc, 0);
     }
     data_ov003_0211e234->func_ov003_020d0958(this);
     data_ov003_0211e228->func_ov003_020f8228(&data_ov003_0211e4a4);
@@ -305,20 +305,20 @@ static inline struct UnkU16x4 *func_ov003_020d2320_inline(s32 a) {
 void CCaptureContext::func_ov003_020d2320() {
     struct UnkU16x4 *p = func_ov003_020d2320_inline((s32) &gCaptureData);
 
-    data_020bd31c->func_020586c8();
-    data_020bd31c->func_0205a4dc(0, 0);
+    gPlayerGauge->StartLoad();
+    gPlayerGauge->SetPosition(0, 0);
     if (p->mUnk_06 & 2) {
-        data_020bd31c->func_0205a6a4(1, 0);
+        gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     {
-        struct CPlayerGauge *v1 = data_020bd31c;
+        struct CPlayerGauge *v1 = gPlayerGauge;
 
-        v1->mUnk_1618 = 0;
-        v1->func_0205a3a4(1);
-        v1->func_0205a828(0);
+        v1->mStateFrames = 0;
+        v1->SetState(PLAYER_GAUGE_STATE_SHOWN);
+        v1->SetSmall(FALSE);
     }
     if (func_ov003_020d40cc() == 0) {
-        data_020bd31c->mUnk_2228 = 1;
+        gPlayerGauge->mShowsTime = TRUE;
     }
     {
         CCaptureBG *v6 = (CCaptureBG *) &gCaptureBG;
@@ -465,8 +465,8 @@ void CCaptureContext::Term() {
     data_ov003_0211e4dc.Release();
     gBinaryFileLoadManage->SetAsync(0, "CaptureContext.cpp", 0x2f3, __FUNCTION__);
     mUnk_1c = 0;
-    data_020bd31c->func_02058584();
-    func_02057ad0();
+    gPlayerGauge->Release();
+    DeletePlayerGauge();
     data_ov003_0211e134.func_ov003_020d1ac4();
 }
 
@@ -521,7 +521,7 @@ void CCaptureContext::func_ov003_020d2a64(s32 a1) {
             data_ov003_0211e230->func_ov003_020e4864(a1);
             data_ov003_0211e22c->func_v6(a1);
             data_ov003_0211e228->func_ov003_020f8378(a1);
-            data_020bd31c->func_v0(a1);
+            gPlayerGauge->func_v0(a1);
             mUnk_1c++;
             if (mUnk_10 == 1 && func_ov003_020d3a14() != 0 && mUnk_04 < 0x57e40) {
                 mUnk_04++;
@@ -863,7 +863,7 @@ void CCaptureContext::func_v8() {
             data_ov003_0211e230->func_ov003_020e4948();
             data_ov003_0211e22c->func_v3();
             data_ov003_0211e228->func_ov003_020f83a8();
-            data_020bd31c->func_02059f14();
+            gPlayerGauge->Draw();
             v4 = mUnk_b0;
             if (v4 != 0) {
                 v4->func_ov003_020d5830();

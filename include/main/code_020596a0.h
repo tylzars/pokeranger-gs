@@ -5,152 +5,174 @@
 #include "types.h"
 #include "main/code_0205aab0.h"
 
-struct UnkStruct_0205aec4 {
-    UnkStruct_0205aec4() {}
-    ~UnkStruct_0205aec4() {}
-    void func_0205aea4(s32 a1);
-    void func_0205aec4();
-    BOOL func_0205af14(s32 a1, class CActorDataManage *a2, s32 a3);
-    void func_0205b294(s32 a1);
-    void func_0205b3b4(s32 a1);
-    void func_0205b3bc(s32 a1);
-    void func_0205b3ec(s32 a1, s32 a2);
-    void func_0205b424(s32 a1, s32 a2);
-    void func_0205b46c(s32 a1);
-    void func_0205b4b8(s32 a1);
-    BOOL func_0205afe4(s32 a1, class CActorDataManage *a2, s32 a3);
-    void func_0205b08c(s32 a);
-    void func_0205b16c();
-    void func_0205b1f8(s32 a, s32 b, s32 c);
-    void func_0205b270(struct Vec2 a, s32 b);
-    void func_0205b2d0(s32 a, s32 b);
+struct NumberActors {
+    NumberActors() {}
+    ~NumberActors() {}
+    void Init(s32 a1);
+    void Release();
+    BOOL Load(s32 a1, class CActorDataManage *a2, s32 a3);
+    void SetSortKey(s32 a1);
+    void SetDigitCount(s32 a1);
+    void SetAlpha(s32 a1);
+    void SetScale(s32 a1, s32 a2);
+    void SetPolygonId(s32 a1, s32 a2);
+    void SetSolidColor(s32 a1);
+    void SetPaletteNumber(s32 a1);
+    BOOL TryFinishLoad(s32 a1, class CActorDataManage *a2, s32 a3);
+    void Update(s32 a);
+    void Draw();
+    void SetPosition(s32 a, s32 b, s32 c);
+    void StartMove(struct Vec2 a, s32 b);
+    void SetNumber(s32 a, s32 b);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ Mover mUnk_10;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ CActor mUnk_58[3];
+    /* 00 */ s32 mNumber;
+    /* 04 */ s32 mDigitCount;
+    /* 08 */ BOOL mShowsLeadingZeros;
+    /* 0c */ BOOL mIsLoaded;
+    /* 10 */ Mover mMover;
+    /* 50 */ s32 mFirstDigitAnim;
+    /* 54 */ s32 mDigitSpacing;
+    /* 58 */ CActor mDigits[3];
 };
 
+// CPlayerGauge.mState
+#define PLAYER_GAUGE_STATE_NONE 0
+#define PLAYER_GAUGE_STATE_SHOWN 1
+#define PLAYER_GAUGE_STATE_HIDDEN 2
+#define PLAYER_GAUGE_STATE_SMALL 3
+#define PLAYER_GAUGE_STATE_SHOWING 4
+#define PLAYER_GAUGE_STATE_HIDING 5
+// CPlayerGauge.mLoadStatus
+#define PLAYER_GAUGE_LOAD_NONE 0
+#define PLAYER_GAUGE_LOAD_REQUESTED 1
+#define PLAYER_GAUGE_LOAD_DONE 2
+// the two buttons of CPlayerGauge, as returned by its touch checks
+#define PLAYER_GAUGE_BUTTON_NONE 0
+#define PLAYER_GAUGE_BUTTON_LEFT 1
+#define PLAYER_GAUGE_BUTTON_RIGHT 2
+#define PLAYER_GAUGE_BUTTON_DISABLED -1
+// CPlayerGauge.mButtonMask, the buttons drawn
+#define PLAYER_GAUGE_SHOW_RIGHT 1
+#define PLAYER_GAUGE_SHOW_LEFT 2
+// CPlayerGauge.mDisabledButtons
+#define PLAYER_GAUGE_DISABLE_LEFT 1
+#define PLAYER_GAUGE_DISABLE_RIGHT 2
 struct CPlayerGauge {
     CPlayerGauge();
     ~CPlayerGauge();
-    void func_02058584();
-    void func_020596a0();
-    void func_020594f0(s32 a);
-    void func_020595a0(s32 a);
-    void func_0205aa00();
-    void func_02058300(s32 a, class CActorDataManage *b, s32 c);
-    void func_020586c8();
-    void func_02059f14();
-    void func_0205a2a8(s32 a, s32 b);
-    void func_0205a3a4(s32 a);
-    void func_0205a3b0(s32 a, s32 b);
-    void func_0205a400(s32 a);
-    void func_0205a4f4(u8 a);
-    void func_0205a68c(s32 a);
-    void func_0205a6a4(s32 a, s32 b);
-    void func_0205a868(s32 a);
-    void func_0205a9d8();
-    BOOL func_0205ae88();
+    void Release();
+    void ArrangeParts();
+    void UpdateHiding(s32 a);
+    void UpdateShowing(s32 a);
+    void UpdateTimeIcon();
+    void Init(s32 a, class CActorDataManage *b, s32 c);
+    void StartLoad();
+    void Draw();
+    void SetGaugeValue(s32 a, s32 b);
+    void SetState(s32 a);
+    void SetGaugeValueWithEffect(s32 a, s32 b);
+    void SetSortKey(s32 a);
+    void SetButtonVariant(u8 a);
+    void SetButtonMask(s32 a);
+    void SetButtonEnabled(s32 a, s32 b);
+    void SetTimeLeft(s32 a);
+    void StartTimeIcon();
+    BOOL IsValueEffectPlaying();
 
     void func_ov002_020d4140_inline(s32 a) {
-        mUnk_1638 = a;
-        mUnk_1c44.func_0205b2d0(a, 1);
+        mGaugeMax = a;
+        mMaxDigits.SetNumber(a, TRUE);
     }
 
     void func_ov002_020d4140_inline2() {
-        if (!func_0205ae88()) {
-            mUnk_1618 = 0;
-            func_0205a3a4(5);
-            mUnk_161c = 0;
+        if (!IsValueEffectPlaying()) {
+            mStateFrames = 0;
+            SetState(PLAYER_GAUGE_STATE_HIDING);
+            mSwapsWithSmall = FALSE;
         }
     }
 
     void func_ov002_02116a40_inline() {
-        if (mUnk_1614 == 2) {
-            mUnk_1618 = 0;
-            func_0205a3a4(4);
+        if (mState == PLAYER_GAUGE_STATE_HIDDEN) {
+            mStateFrames = 0;
+            SetState(PLAYER_GAUGE_STATE_SHOWING);
         }
     }
 
     void func_ov002_02101bac_inline() {
-        if (mUnk_1614 == 1 && !func_0205ae88()) {
-            mUnk_1618 = 0;
-            func_0205a3a4(5);
-            mUnk_161c = 1;
+        if (mState == PLAYER_GAUGE_STATE_SHOWN && !IsValueEffectPlaying()) {
+            mStateFrames = 0;
+            SetState(PLAYER_GAUGE_STATE_HIDING);
+            mSwapsWithSmall = TRUE;
         }
     }
 
     void func_ov002_02101bac_inline2() {
-        if (mUnk_1614 == 3) {
-            mUnk_1618 = 0;
-            func_0205a3a4(4);
+        if (mState == PLAYER_GAUGE_STATE_SMALL) {
+            mStateFrames = 0;
+            SetState(PLAYER_GAUGE_STATE_SHOWING);
         }
     }
 
     virtual void func_v0(s32 a);
-    void func_02058740();
-    void func_0205a4dc(s32 a1, s32 a2);
-    s32 func_0205a7c0(s32 a1);
-    s32 func_0205adb4(s32 a1, s32 a2, s32 a3);
-    void func_0205add8(s32 a1);
-    void func_0205a828(s32 a1);
-    void func_02058878();
-    void func_02058928();
-    void func_020589a4();
-    BOOL func_02058ddc();
-    s32 func_0205ac44(struct Vec2 *a1, s32 a2);
-    s32 func_0205aab0(struct Vec2 *a1, s32 a2);
+    void RequestFiles();
+    void SetPosition(s32 a1, s32 a2);
+    BOOL IsButtonEnabled(s32 a1);
+    s32 CheckEnabledButtonTouchAt(s32 a1, s32 a2, s32 a3);
+    void PressButton(s32 a1);
+    void SetSmall(s32 a1);
+    void RequestKind0Files();
+    void RequestKind1Files();
+    void RequestKind2Files();
+    BOOL TryFinishLoad();
+    s32 CheckEnabledButtonTouch(struct Vec2 *a1, s32 a2);
+    s32 CheckButtonTouch(struct Vec2 *a1, s32 a2);
 
-    /* 0004 */ class CActorDataManage *mUnk_04;
-    /* 0008 */ struct ActorData *mUnk_08[3];
-    /* 0014 */ CActor mUnk_14[10];
-    /* 125c */ CActor mUnk_125c;
-    /* 1430 */ CActor mUnk_1430;
-    /* 1604 */ s32 mUnk_1604;
-    /* 1608 */ s32 mUnk_1608;
-    /* 160c */ u8 mUnk_160c;
-    /* 160d */ u8 mUnk_160d;
+    /* 0004 */ class CActorDataManage *mActorDataManage;
+    /* 0008 */ struct ActorData *mButtonData[3];
+    /* 0014 */ CActor mParts[10];
+    /* 125c */ CActor mLeftButton;
+    /* 1430 */ CActor mRightButton;
+    /* 1604 */ s32 mKind;
+    /* 1608 */ s32 mSortKey;
+    /* 160c */ u8 mButtonVariant;
+    /* 160d */ u8 mButtonMask;
     /* 160e */ u8 pad_160e[0x2];
-    /* 1610 */ s32 mUnk_1610;
-    /* 1614 */ s32 mUnk_1614;
-    /* 1618 */ s32 mUnk_1618;
-    /* 161c */ s32 mUnk_161c;
-    /* 1620 */ s32 mUnk_1620;
-    /* 1624 */ s32 mUnk_1624;
-    /* 1628 */ s32 mUnk_1628;
-    /* 162c */ s32 mUnk_162c;
-    /* 1630 */ u8 mUnk_1630;
-    /* 1631 */ u8 mUnk_1631;
+    /* 1610 */ BOOL mIsSmall;
+    /* 1614 */ s32 mState;
+    /* 1618 */ s32 mStateFrames;
+    /* 161c */ BOOL mSwapsWithSmall;
+    /* 1620 */ s32 mLoadStatus;
+    /* 1624 */ s32 mDisabledButtons;
+    /* 1628 */ s32 mLeftSeqArcIndex;
+    /* 162c */ s32 mRightSeqArcIndex;
+    /* 1630 */ u8 mRightPressTimer;
+    /* 1631 */ u8 mLeftPressTimer;
     /* 1632 */ u8 pad_1632[0x2];
-    /* 1634 */ s32 mUnk_1634;
-    /* 1638 */ s32 mUnk_1638;
-    /* 163c */ s32 mUnk_163c;
-    /* 1640 */ u8 mUnk_1640;
+    /* 1634 */ s32 mGaugeValue;
+    /* 1638 */ s32 mGaugeMax;
+    /* 163c */ s32 mGaugeRatio;
+    /* 1640 */ u8 mBlinkFrames;
     /* 1641 */ u8 pad_1641[0x3];
-    /* 1644 */ s32 mUnk_1644;
-    /* 1648 */ s32 mUnk_1648;
-    /* 164c */ s32 mUnk_164c;
-    /* 1650 */ s32 mUnk_1650;
+    /* 1644 */ s32 mShownValue;
+    /* 1648 */ s32 mDrainTimer;
+    /* 164c */ s32 mSecondGaugeValue;
+    /* 1650 */ s32 mSecondGaugeMax;
     /* 1654 */ s32 mUnk_1654;
-    /* 1658 */ Vec2 mUnk_1658;
+    /* 1658 */ Vec2 mSlideOffset;
     /* 1660 */ s32 mUnk_1660;
     /* 1664 */ s32 mUnk_1664;
-    /* 1668 */ Vec2 mUnk_1668;
-    /* 1670 */ UnkStruct_0205aec4 mUnk_1670;
-    /* 1c44 */ UnkStruct_0205aec4 mUnk_1c44;
-    /* 2218 */ CPlayerMapLocation *mUnk_2218;
-    /* 221c */ CActor *mUnk_221c;
-    /* 2220 */ s32 mUnk_2220;
-    /* 2224 */ u8 mUnk_2224;
+    /* 1668 */ Vec2 mPosition;
+    /* 1670 */ NumberActors mValueDigits;
+    /* 1c44 */ NumberActors mMaxDigits;
+    /* 2218 */ CPlayerMapLocation *mMapLocation;
+    /* 221c */ CActor *mTimeIcon;
+    /* 2220 */ s32 mTimeIconOffsetY;
+    /* 2224 */ u8 mTimeIconTimer;
     /* 2225 */ u8 pad_2225[0x3];
-    /* 2228 */ s32 mUnk_2228;
-    /* 222c */ s32 mUnk_222c;
-    /* 2230 */ CActor mUnk_2230[5];
-    /* 2b54 */ CActorEffect mUnk_2b54;
-    /* 2dc0 */ struct ActorData *mUnk_2dc0;
+    /* 2228 */ BOOL mShowsTime;
+    /* 222c */ s32 mTimeLeft;
+    /* 2230 */ CActor mTimeDigits[5];
+    /* 2b54 */ CActorEffect mValueEffect;
+    /* 2dc0 */ struct ActorData *mValueEffectData;
 };

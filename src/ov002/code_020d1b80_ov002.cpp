@@ -564,11 +564,11 @@ void CFieldScene::func_v3() {
             break;
     }
     if (v3 != 0) {
-        mUnk_14->mUnk_2184->mUnk_2228 = 1;
-        mUnk_14->mUnk_2184->func_0205a868(v4);
+        mUnk_14->mUnk_2184->mShowsTime = TRUE;
+        mUnk_14->mUnk_2184->SetTimeLeft(v4);
         return;
     }
-    mUnk_14->mUnk_2184->mUnk_2228 = 0;
+    mUnk_14->mUnk_2184->mShowsTime = FALSE;
 }
 
 void CFieldScene::func_ov002_020d3660() {

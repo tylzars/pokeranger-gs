@@ -368,8 +368,8 @@ void CSkyContext::func_v5() {
     func_ov003_02113f74(&mUnk_e60);
     func_ov003_02114aac(&mUnk_128c);
     func_ov003_021156d8(&mUnk_1f70);
-    data_020bd31c->func_02058584();
-    func_02057ad0();
+    gPlayerGauge->Release();
+    DeletePlayerGauge();
     data_020bd2c4.ReleaseExtraSkillTable();
     mUnk_1fd0.func_ov003_02105708();
     gEnvEffectManage.ReleaseAll();
@@ -432,7 +432,7 @@ void CSkyContext::func_v1(s32 a1) {
         mUnk_128c.func_ov003_02114dc4(a1);
     }
     if ((mUnk_222c & 0x100) && (mUnk_e48 & 4)) {
-        data_020bd31c->func_v0(a1);
+        gPlayerGauge->func_v0(a1);
     }
     mUnk_cfc.func_ov003_02101e64(a1);
     func_ov003_02101a88();
@@ -450,7 +450,7 @@ void CSkyContext::func_v2() {
         mUnk_18.func_v3();
     }
     if ((mUnk_222c & 0x200) && (mUnk_e48 & 4)) {
-        data_020bd31c->func_02059f14();
+        gPlayerGauge->Draw();
     }
     gEnvEffectManage.AddDrawables();
     ((CTutorialManage *) &data_020c15a8)->func_v3();
@@ -502,7 +502,7 @@ void CSkyContext::func_v4() {
 const s32 data_ov003_02119788[2] = {0x18dd, 0x252c};
 const s32 data_ov003_02119790[2] = {0x100011b, 0x18d7};
 void CSkyContext::InitBase(CScene *a1) {
-    func_02057a94(0);
+    CreatePlayerGauge(NULL);
     data_020bd2c4.LoadCaptureSkillTable();
     mUnk_23b0 = new CSkyCaptureContext();
     mUnk_23b0->Init((struct Unk01ff8050B **) a1);
@@ -511,24 +511,24 @@ void CSkyContext::InitBase(CScene *a1) {
     mUnk_d24.mUnk_00 = data_ov003_02122cd8;
     CActorDataManage *v5 = &mUnk_e08;
     mUnk_e54->func_ov003_0210ec64(v5);
-    data_020bd31c->func_02058300(1, &mUnk_e08, 0);
-    data_020bd31c->func_020586c8();
-    data_020bd31c->func_0205a4dc(0, 0);
-    data_020bd31c->func_0205a6a4(1, 0);
-    data_020bd31c->func_0205a6a4(2, 0);
-    CPlayerGauge *v2 = data_020bd31c;
+    gPlayerGauge->Init(1, &mUnk_e08, 0);
+    gPlayerGauge->StartLoad();
+    gPlayerGauge->SetPosition(0, 0);
+    gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
+    gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
+    CPlayerGauge *v2 = gPlayerGauge;
     s32 v4 = mUnk_18.mUnk_2b0;
-    v2->mUnk_1638 = v4;
-    v2->mUnk_1c44.func_0205b2d0(v4, 1);
-    data_020bd31c->func_0205a2a8(mUnk_18.mUnk_2ac, 0);
-    CPlayerGauge *v6 = data_020bd31c;
-    v6->mUnk_1650 = mUnk_18.mUnk_2b8;
-    func_0205a38c(data_020bd31c, mUnk_18.mUnk_2b4);
-    CPlayerGauge *v3 = data_020bd31c;
-    v3->mUnk_1618 = 0;
-    v3->func_0205a3a4(1);
-    v3->func_0205a828(1);
-    data_020bd31c->func_0205a400(0x2000);
+    v2->mGaugeMax = v4;
+    v2->mMaxDigits.SetNumber(v4, TRUE);
+    gPlayerGauge->SetGaugeValue(mUnk_18.mUnk_2ac, FALSE);
+    CPlayerGauge *v6 = gPlayerGauge;
+    v6->mSecondGaugeMax = mUnk_18.mUnk_2b8;
+    SetSecondGaugeValue(gPlayerGauge, mUnk_18.mUnk_2b4);
+    CPlayerGauge *v3 = gPlayerGauge;
+    v3->mStateFrames = 0;
+    v3->SetState(PLAYER_GAUGE_STATE_SHOWN);
+    v3->SetSmall(TRUE);
+    gPlayerGauge->SetSortKey(0x2000);
     func_ov003_02101bc8();
     func_ov003_02101c00();
     func_ov003_0210be70(&data_ov003_02126308);
@@ -715,13 +715,13 @@ void CSkyContext::func_ov003_02101c50() {
 void CStaffrollContext::func_ov003_02101c74() {
     CPlayerGauge *v1;
 
-    v1 = data_020bd31c;
-    if (v1->mUnk_1614 == 2) {
-        v1->mUnk_1658.mY = 0x20000;
-        v1->mUnk_1618 = 0xa;
-        v1->func_0205a828(1);
-        v1->func_0205a3a4(5);
-        v1->mUnk_161c = 1;
+    v1 = gPlayerGauge;
+    if (v1->mState == PLAYER_GAUGE_STATE_HIDDEN) {
+        v1->mSlideOffset.mY = 0x20000;
+        v1->mStateFrames = 0xa;
+        v1->SetSmall(TRUE);
+        v1->SetState(PLAYER_GAUGE_STATE_HIDING);
+        v1->mSwapsWithSmall = TRUE;
     }
     mUnk_128c.mUnk_cd0 |= 0x10000;
 }
@@ -729,11 +729,11 @@ void CStaffrollContext::func_ov003_02101c74() {
 void CStaffrollContext::func_ov003_02101ce0() {
     CPlayerGauge *v1;
 
-    v1 = data_020bd31c;
-    if (v1->func_0205ae88() == 0) {
-        v1->mUnk_1618 = 0;
-        v1->func_0205a3a4(5);
-        v1->mUnk_161c = 0;
+    v1 = gPlayerGauge;
+    if (v1->IsValueEffectPlaying() == 0) {
+        v1->mStateFrames = 0;
+        v1->SetState(PLAYER_GAUGE_STATE_HIDING);
+        v1->mSwapsWithSmall = FALSE;
     }
     mUnk_128c.mUnk_cd0 &= ~0x10800;
     mUnk_e60.mUnk_420 |= 2;

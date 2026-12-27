@@ -98,11 +98,11 @@ void CFieldChargeState::func_v0(CFieldContext *param_1) {
     a1->mUnk_1f48->mUnk_18 = 1;
     a1->mUnk_1f48->func_ov002_021068a8(3, 0, 1, 0);
     v9 = a1->mUnk_2184;
-    if (v9->mUnk_1614 != 3) {
+    if (v9->mState != PLAYER_GAUGE_STATE_SMALL) {
         return;
     }
-    v9->mUnk_1618 = 0;
-    v9->func_0205a3a4(4);
+    v9->mStateFrames = 0;
+    v9->SetState(PLAYER_GAUGE_STATE_SHOWING);
 }
 
 void CFieldChargeState::func_v4(CFieldContext *param_1) {
@@ -221,12 +221,12 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             }
             mUnk_5c->func_v5(16, 0);
             mUnk_10 = a1->func_v22(-1) + func_0205f3fc(mUnk_08);
-            a1->mUnk_2184->func_0205a3b0(mUnk_08, mUnk_10);
+            a1->mUnk_2184->SetGaugeValueWithEffect(mUnk_08, mUnk_10);
             gSoundManager.StartSeqArc(27);
             mUnk_04 = 8;
             break;
         case 8:
-            if (a1->mUnk_2184->func_0205ae88() != 0) {
+            if (a1->mUnk_2184->IsValueEffectPlaying() != 0) {
                 return;
             }
             p->StartMessage(0x100010e, 0x19, 0, 1, 0, 1, 1, 0);

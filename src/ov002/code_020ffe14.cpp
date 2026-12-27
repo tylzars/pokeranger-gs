@@ -334,7 +334,7 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
         if (mUnk_83c >= 0 && mUnk_840 != 0) {
             Unk020bd320A *h = data_020bd32c.func_0205c3a4_inline();
             if (!h->mUnk_00_5 && g->mUnk_22b8 == 0 && !h->mUnk_00_7) {
-                g->mUnk_2184->func_0205a6a4(1, 1);
+                g->mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
             }
         }
         mUnk_870 = 0;

@@ -60,10 +60,10 @@ void UnkStruct_020d5304::func_ov003_020d5610() {
     ActorData *v1;
     ActorData *v2;
 
-    mUnk_3a8.func_0205b3b4(3);
-    mUnk_3a8.func_0205afe4(0x18f9, &data_ov003_0211e4dc, 0x65);
-    mUnk_3a8.func_0205b4b8(1);
-    mUnk_3a8.func_0205b294(0x1001);
+    mUnk_3a8.SetDigitCount(3);
+    mUnk_3a8.TryFinishLoad(0x18f9, &data_ov003_0211e4dc, 0x65);
+    mUnk_3a8.SetPaletteNumber(1);
+    mUnk_3a8.SetSortKey(0x1001);
     v1 = data_ov003_0211e4dc.FindData(0x1000163, 1, 0x45);
     if (v1) {
         mUnk_00.SetData(v1, 0);
@@ -97,9 +97,9 @@ void UnkStruct_020d5304::func_ov003_020d56f4(s32 a1) {
     v2 = mUnk_00.mHeightMotion.mBaseHeight + mUnk_00.mHeightMotion.mOffset;
     v3 = &mUnk_1d4;
     v3->SetPositionXY(mUnk_97f << 0xc, v8->GetPosition()->mY - v2 + 0x6000);
-    mUnk_3a8.func_0205b08c(a1);
+    mUnk_3a8.Update(a1);
     v4 = mUnk_00.mHeightMotion.mBaseHeight + mUnk_00.mHeightMotion.mOffset;
-    mUnk_3a8.func_0205b1f8(mUnk_97e << 0xc, v8->GetPosition()->mY - v4 + 0x6000, 8);
+    mUnk_3a8.SetPosition(mUnk_97e << 0xc, v8->GetPosition()->mY - v4 + 0x6000, 8);
     v5 = mUnk_980;
     switch (v5) {
         case 2:
@@ -131,7 +131,7 @@ void UnkStruct_020d5304::func_ov003_020d5830() {
     v2->func_v3();
     v1 = &mUnk_1d4;
     v1->func_v3();
-    mUnk_3a8.func_0205b16c();
+    mUnk_3a8.Draw();
 }
 
 void UnkStruct_020d5304::func_ov003_020d5860(s32 a1) {
@@ -152,8 +152,8 @@ void UnkStruct_020d5304::func_ov003_020d5860(s32 a1) {
         mUnk_97e = 0x80;
         mUnk_97f = 0x86;
     }
-    mUnk_3a8.func_0205b2d0(a1, 0);
-    mUnk_3a8.func_0205b1f8(0x7c000, -0x40000, 8);
+    mUnk_3a8.SetNumber(a1, FALSE);
+    mUnk_3a8.SetPosition(0x7c000, -0x40000, 8);
     mUnk_00.SetPositionXY(0x60000, 0x5a000);
     mUnk_00.mHeightMotion.StartAccelerated(0x80000, 0, 0, 0xccc);
     mUnk_00.func_v5(1, 1);

@@ -126,7 +126,7 @@ s32 CCapturePichuSupportBigIcon::func_ov003_020dca70() {
 
     v1 = func_ov003_020d0fc4()->mUnk_00[0];
     v2 = v1->mUnk_170.CLineBase::mUnk_08 != 0;
-    if (v2 != 0 || (v1->mUnk_272c == 0) == 0 || data_020bd31c->mUnk_1614 != 1) {
+    if (v2 != 0 || (v1->mUnk_272c == 0) == 0 || gPlayerGauge->mState != PLAYER_GAUGE_STATE_SHOWN) {
         return 1;
     }
     return 0;

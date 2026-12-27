@@ -153,10 +153,10 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
     struct Unk020d4140B b18 = {4, 4, 0, 0, 0, 0, 8, 2, 2, 8, 4, 0};
     data_ov002_021260f0.func_ov002_020dad98(1);
     mUnk_2184 = new CCommuFieldPlayerGauge();
-    mUnk_2184->func_02058300(2, &data_ov002_021260f0, 0);
-    mUnk_2184->func_020586c8();
-    mUnk_2184->func_0205a3a4(1);
-    mUnk_2184->func_0205a68c(0);
+    mUnk_2184->Init(2, &data_ov002_021260f0, 0);
+    mUnk_2184->StartLoad();
+    mUnk_2184->SetState(PLAYER_GAUGE_STATE_SHOWN);
+    mUnk_2184->SetButtonMask(0);
     mUnk_1f30 = a1->mUnk_54;
     mUnk_1f34 = a1->mUnk_50;
     func_ov002_020d4ae8(&b18);
@@ -193,7 +193,7 @@ void CCommuWaitingRoomContext::func_v2(Unk0203f4a8 *a1) {
         mUnk_2434->ScrollMapTo(v5->GetPosition()->mX >> 0xc, v5->GetPosition()->mY >> 0xc);
         gHeaps.SetCurrent(v4);
     }
-    mUnk_2184->func_0205a6a4(1, 0);
+    mUnk_2184->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     mUnk_57a8 = 1;
     mUnk_57c8 = 0;
     for (v3 = 0; v3 < 4; v3++) {
@@ -281,7 +281,7 @@ void CCommuWaitingRoomContext::func_v4(s32 a1, CCommuDataManager *param_2) {
     v16 = mUnk_2184;
     v16->func_ov002_020d4140_inline(v17);
     v18 = mUnk_2184;
-    v18->func_0205a2a8(func_v22(-1), 1);
+    v18->SetGaugeValue(func_v22(-1), TRUE);
     func_v42(param_2, v3);
     param_2->ClearReceivedFlags();
 }

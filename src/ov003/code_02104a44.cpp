@@ -467,7 +467,7 @@ s32 func_ov003_0210542c(void) {
 }
 
 s32 func_ov003_02105448(void) {
-    data_020bd31c->func_ov002_020d4140_inline2();
+    gPlayerGauge->func_ov002_020d4140_inline2();
     data_ov003_0211e224->mUnk_c3 = 1;
     return 0;
 }

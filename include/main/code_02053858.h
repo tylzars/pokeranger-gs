@@ -7,6 +7,12 @@
 struct Unk02010a20T;
 struct PokemonSkillEffectData;
 struct Unk02056f20B;
+// CActorEffectPokemonSkill.mFlags
+#define SKILL_EFFECT_FLAG_SKIPS_STATE_SCALE 1
+#define SKILL_EFFECT_FLAG_CAN_HIT 2
+#define SKILL_EFFECT_FLAG_FLIP_X 4
+#define SKILL_EFFECT_FLAG_FLIP_Y 8
+#define SKILL_EFFECT_FLAG_SHAKES_ON_ARRIVAL 0x10
 
 class CActorEffectPokemonSkill : public CActorEffect {
 public:
@@ -14,35 +20,35 @@ public:
         return mEffectState != EFFECT_STATE_NONE && mEffectState != EFFECT_STATE_DONE;
     }
     BOOL func_02053858_inline3() {
-        return (mUnk_271 & 0x10) != 0;
+        return (mFlags & SKILL_EFFECT_FLAG_SHAKES_ON_ARRIVAL) != 0;
     }
 
-    void func_02056878(struct PokemonSkillEffectData *a1);
+    void SetEffectData(struct PokemonSkillEffectData *a1);
     virtual void func_v2(s32 a1);
     virtual void SaveState(struct Unk02010a20T *a1);
     virtual void RestoreState(struct Unk02010a20T *a1);
     virtual void RefreshHitCircle() {
-        func_020568f4();
-        func_02056a44();
+        UpdateStateScale();
+        UpdateHitCircle();
     }
     virtual void SetupStateAnim();
     virtual void ApplyStateData();
-    void func_020568f4();
-    void func_02056a44();
-    s32 func_02056c28(s32 a1);
-    s32 func_02056c70();
-    void func_02056f20(struct Unk02056f20B *a1);
-    void func_02056fa4(Unk02056f20B *a1);
+    void UpdateStateScale();
+    void UpdateHitCircle();
+    BOOL IsHitActive(s32 a1);
+    s32 GetMainHitRadius();
+    void SaveRecord(struct Unk02056f20B *a1);
+    void RestoreRecord(Unk02056f20B *a1);
 
-    /* 26c */ struct PokemonSkillEffectData *mUnk_26c;
-    /* 270 */ u8 mUnk_270;
+    /* 26c */ struct PokemonSkillEffectData *mEffectData;
+    /* 270 */ u8 mHitTimer;
     union {
-        /* 271 */ u8 mUnk_271;
+        /* 271 */ u8 mFlags;
         struct {
-            u8 mUnk_271_0 : 1;
-            u8 mUnk_271_1 : 1;
-            u8 mUnk_271_2 : 2;
-            u8 mUnk_271_4 : 1;
+            u8 mSkipsStateScale : 1;
+            u8 mCanHit : 1;
+            u8 mFlipBits : 2;
+            u8 mShakesOnArrival : 1;
         };
     };
     /* 272 */ u8 pad_272[0x2];

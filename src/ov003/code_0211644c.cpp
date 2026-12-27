@@ -257,15 +257,15 @@ s32 CSkyCapturePlayer::func_v15() {
         if (func_ov003_020e0bac() == 0) {
             if (mUnk_144 >= 0xa) {
                 v4 = mUnk_44bc;
-                v5 = v4->mUnk_1614;
-                if (v5 == 3) {
-                    if (v5 == 3) {
-                        v4->mUnk_1618 = 0;
-                        v4->func_0205a3a4(4);
+                v5 = v4->mState;
+                if (v5 == PLAYER_GAUGE_STATE_SMALL) {
+                    if (v5 == PLAYER_GAUGE_STATE_SMALL) {
+                        v4->mStateFrames = 0;
+                        v4->SetState(PLAYER_GAUGE_STATE_SHOWING);
                     }
-                } else if (v5 == 2) {
-                    v4->mUnk_1618 = 0;
-                    v4->func_0205a3a4(4);
+                } else if (v5 == PLAYER_GAUGE_STATE_HIDDEN) {
+                    v4->mStateFrames = 0;
+                    v4->SetState(PLAYER_GAUGE_STATE_SHOWING);
                 }
             }
             v1->mUnk_388.func_ov003_0211784c();
@@ -277,11 +277,12 @@ s32 CSkyCapturePlayer::func_v15() {
                 return 1;
             }
             v2 = mUnk_44bc;
-            v3 = v2->mUnk_1614;
-            if (v3 != 3 && v3 != 2 && mUnk_44c8->mUnk_10 == 1 && v2->func_0205ae88() == 0) {
-                v2->mUnk_1618 = 0;
-                v2->func_0205a3a4(5);
-                v2->mUnk_161c = 1;
+            v3 = v2->mState;
+            if (v3 != PLAYER_GAUGE_STATE_SMALL && v3 != PLAYER_GAUGE_STATE_HIDDEN && mUnk_44c8->mUnk_10 == 1 &&
+                v2->IsValueEffectPlaying() == 0) {
+                v2->mStateFrames = 0;
+                v2->SetState(PLAYER_GAUGE_STATE_HIDING);
+                v2->mSwapsWithSmall = TRUE;
             }
             if (mUnk_44c8->mUnk_10 == 1) {
                 v1->mUnk_388.func_ov003_021178d4();

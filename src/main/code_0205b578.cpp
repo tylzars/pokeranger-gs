@@ -164,12 +164,12 @@ void CPlayerMapLocation::func_0205b79c(struct CommandListWriter *a1) {
     AddCommandListPolygonAttr(a1, 0, 0, 3, 0x27, 0x12, 0);
     AddCommandListColor(a1, 0x421);
     x2 = x - 1;
-    func_0205b4f0(a1, x2, y, 1, 7);
-    func_0205b4f0(a1, x2, (y - 1), ((mUnk_51c - 1) * 0xa + 1), 1);
+    AddCommandListRect(a1, x2, y, 1, 7);
+    AddCommandListRect(a1, x2, (y - 1), ((mUnk_51c - 1) * 0xa + 1), 1);
     y2 = y + 7;
-    func_0205b4f0(a1, x2, y2, ((mUnk_51c - 1) * 0xa + 1), 1);
-    func_0205b4f0(a1, ((mUnk_51c - 1) * 0xa + x), (y - 2), 0xa, 2);
-    func_0205b4f0(a1, ((mUnk_51c - 1) * 0xa + x), y2, 0xa, 2);
+    AddCommandListRect(a1, x2, y2, ((mUnk_51c - 1) * 0xa + 1), 1);
+    AddCommandListRect(a1, ((mUnk_51c - 1) * 0xa + x), (y - 2), 0xa, 2);
+    AddCommandListRect(a1, ((mUnk_51c - 1) * 0xa + x), y2, 0xa, 2);
 }
 
 void CPlayerMapLocation::func_0205b924(struct CommandListWriter *a1, s32 a2) {
@@ -189,15 +189,15 @@ void CPlayerMapLocation::func_0205b924(struct CommandListWriter *a1, s32 a2) {
         AddCommandListPolygonAttr(a1, 0, 0, 3, 0x26, 0x12, 0);
         AddCommandListColor(a1, 0x2108);
     }
-    func_0205b4f0(a1, v3, v1, 9, 7);
+    AddCommandListRect(a1, v3, v1, 9, 7);
     AddCommandListPolygonAttr(a1, 0, 0, 3, 0x27, 0x12, 0);
     AddCommandListColor(a1, 0x421);
-    func_0205b4f0(a1, (v3 + 9), v1, 1, 7);
+    AddCommandListRect(a1, (v3 + 9), v1, 1, 7);
 }
 
 static inline void func_0205ba6c_inline(struct CommandListWriter *a0, s32 x, s32 y, s32 h) {
-    func_0205b4f0(a0, x - 1, y - h, 0xb, h);
-    func_0205b4f0(a0, x - 1, y + 7, 0xb, h);
+    AddCommandListRect(a0, x - 1, y - h, 0xb, h);
+    AddCommandListRect(a0, x - 1, y + 7, 0xb, h);
 }
 
 struct Unk0205ba6cPoint {
@@ -217,13 +217,13 @@ void CPlayerMapLocation::func_0205ba6c(struct CommandListWriter *a1, s32 a2) {
 
     AddCommandListPolygonAttr(a1, 0, 0, 3, 0x27, 0x1f, 0);
     AddCommandListColor(a1, colors[a2]);
-    func_0205b4f0(a1, pos[a2].x + x, pos[a2].y + y, 3, 2);
+    AddCommandListRect(a1, pos[a2].x + x, pos[a2].y + y, 3, 2);
     if (a2 != mUnk_51d) {
         return;
     }
     AddCommandListColor(a1, 0x77bd);
-    func_0205b4f0(a1, x - 1, y, 1, 7);
-    func_0205b4f0(a1, x + 9, y, 1, 7);
+    AddCommandListRect(a1, x - 1, y, 1, 7);
+    AddCommandListRect(a1, x + 9, y, 1, 7);
     if (mUnk_51c - 1 == v1[a2]) {
         func_0205ba6c_inline(a1, x, y, 2);
     } else {

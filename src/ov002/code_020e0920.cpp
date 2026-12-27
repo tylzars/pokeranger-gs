@@ -202,7 +202,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             if (c != NULL) {
                 c->SetPosition(a->func_v11(-1)->GetPosition());
             }
-            a->mUnk_2184->func_0205a4f4(0);
+            a->mUnk_2184->SetButtonVariant(0);
             a->func_v11(-1)->mDrawImp.ClearAfterimages();
             a->func_v11(-1)->mDrawImp.ClearOutline();
             a->func_v11(-1)->mHeightMotion.StartAccelerated(0x1a000, 0, -0x3000, 0x333);

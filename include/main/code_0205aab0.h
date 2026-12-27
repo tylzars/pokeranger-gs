@@ -45,5 +45,5 @@ public:
     /* 523 */ u8 pad_523[0x1];
 };
 
-void func_0205b4f0(struct CommandListWriter *a0, s16 a1, s16 a2, s16 a3, s16 a4);
+void AddCommandListRect(struct CommandListWriter *writer, s16 x, s16 y, s16 width, s16 height);
 void func_0205b61c(void);

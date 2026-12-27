@@ -74,23 +74,23 @@ void CSkyCaptureState::func_v0(CStaffrollContext *param_1) {
     CPlayerGauge *v2;
 
     if (a1->mUnk_2250 == 0) {
-        data_020bd31c->func_0205a6a4(1, 1);
+        gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     }
     if ((data_020bd508.mUnk_02 & 1) == 0) {
-        data_020bd31c->func_0205a6a4(2, 1);
+        gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, TRUE);
     }
-    v1 = data_020bd31c;
-    v1->mUnk_1618 = 0;
-    v1->func_0205a3a4(1);
-    v1->func_0205a828(0);
-    data_020bd31c->func_0205a3a4(2);
-    v2 = data_020bd31c;
-    if (v2->mUnk_1614 == 2) {
-        v2->mUnk_1618 = 0;
-        v2->func_0205a3a4(4);
+    v1 = gPlayerGauge;
+    v1->mStateFrames = 0;
+    v1->SetState(PLAYER_GAUGE_STATE_SHOWN);
+    v1->SetSmall(FALSE);
+    gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
+    v2 = gPlayerGauge;
+    if (v2->mState == PLAYER_GAUGE_STATE_HIDDEN) {
+        v2->mStateFrames = 0;
+        v2->SetState(PLAYER_GAUGE_STATE_SHOWING);
     }
-    data_020bd31c->func_0205a68c(2);
-    data_020bd31c->func_0205a6a4(2, 0);
+    gPlayerGauge->SetButtonMask(PLAYER_GAUGE_SHOW_LEFT);
+    gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
     a1->mUnk_23b0->mUnk_4e = 1;
     if ((a1->mUnk_e48 & 0x800) != 0) {
         *(u32 *) &a1->mUnk_e48 &= ~0x400;
@@ -201,7 +201,7 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
                         if (v5 > 0) {
                             gSoundManager.StartSeqArc(0x16f);
                             a1->mUnk_23b0->mUnk_60.mUnk_28 = 1;
-                            data_020bd31c->func_0205a3a4(2);
+                            gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                             mUnk_1c = 0;
                             mUnk_04 = 11;
                         } else {

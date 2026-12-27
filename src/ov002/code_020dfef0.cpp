@@ -248,7 +248,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             v25->func_v5(1, 1);
             param_1->func_v11(-1)->mHeightMotion.mBaseHeight = 0;
             param_1->func_v11(-1)->SetFacingAngle(0x2000);
-            param_1->mUnk_2184->func_0205a4f4(1);
+            param_1->mUnk_2184->SetButtonVariant(1);
             mUnk_68 = 0x10;
             break;
         case 0x10:

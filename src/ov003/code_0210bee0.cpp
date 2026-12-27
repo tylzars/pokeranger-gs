@@ -881,7 +881,7 @@ s32 CSkyPlayer::func_ov003_0210d4b4(s32 a1, s32 a2, s32 a3, s32 a4) {
                 gSoundManager.StartSeqArc(0x25);
             }
         }
-        ((data_020bd31c))->func_0205a2a8(mUnk_2ac, 1);
+        ((gPlayerGauge))->SetGaugeValue(mUnk_2ac, TRUE);
         return 1;
     }
     return 0;

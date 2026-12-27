@@ -219,8 +219,8 @@ void CCapturePlayer::func_ov003_020e3164() {
         func_v5((v1->mUnk_04 + mUnk_130) & 0xff);
         v3 = func_v4();
         v2 = mUnk_44bc;
-        v2->mUnk_1638 = v3;
-        v2->mUnk_1c44.func_0205b2d0(v3, 1);
+        v2->mGaugeMax = v3;
+        v2->mMaxDigits.SetNumber(v3, TRUE);
         func_ov003_020df8bc(func_v4());
     }
     mUnk_10e = (mUnk_f8 != 0) & 0xff;
@@ -284,8 +284,8 @@ s32 CCapturePlayer::func_ov003_020e3298() {
             func_v5((v10->mUnk_04 + mUnk_130) & 0xff);
             v11 = func_v4();
             v12 = mUnk_44bc;
-            v12->mUnk_1638 = v11;
-            v12->mUnk_1c44.func_0205b2d0(v11, v2);
+            v12->mGaugeMax = v11;
+            v12->mMaxDigits.SetNumber(v11, v2);
             func_ov003_020df8bc(func_v4());
             mUnk_10e = mUnk_10e + 1;
             mUnk_114 = v10->mUnk_00;
