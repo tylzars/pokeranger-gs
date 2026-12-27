@@ -41,7 +41,7 @@
 #include "ov002/code_020ffa8c.h"
 #include "main/scene_ids.h"
 
-void CCommuFieldClearState::func_v0(CFieldContext *a1) {
+void CCommuFieldClearState::Enter(CFieldContext *a1) {
     if (gCommuData.mExitKind == 2) {
         mUnk_10 = 6;
     } else {

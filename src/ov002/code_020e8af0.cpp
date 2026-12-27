@@ -42,7 +42,7 @@
 
 CFieldPartyAbsorbState::CFieldPartyAbsorbState() {}
 
-void CFieldPartyAbsorbState::func_v0(CFieldContext *param_1) {
+void CFieldPartyAbsorbState::Enter(CFieldContext *param_1) {
     Unkov026_020df464 *v1;
     s32 v2;
 

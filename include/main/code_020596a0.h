@@ -114,7 +114,7 @@ struct CPlayerGauge {
         }
     }
 
-    virtual void func_v0(s32 a);
+    virtual void UpdateGauge(s32 a);
     void RequestFiles();
     void SetPosition(s32 a1, s32 a2);
     BOOL IsButtonEnabled(s32 a1);

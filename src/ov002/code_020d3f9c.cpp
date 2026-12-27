@@ -691,7 +691,7 @@ void CFieldContext::func_ov002_020d5920(s32 a1) {
         if (mUnk_22b8 != 0xa) {
             mUnk_2184->SetPosition(mUnk_b0.mUnk_00.mPos.mX - 0x80000, mUnk_b0.mUnk_00.mPos.mY - 0x60000);
             v2 = mUnk_2184;
-            v2->func_v0(a1);
+            v2->UpdateGauge(a1);
         }
     }
     if ((mUnk_1dcc.mUnk_0c & 1) != 0) {

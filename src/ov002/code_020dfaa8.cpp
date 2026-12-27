@@ -93,7 +93,7 @@ extern u8 data_ov002_02120fa8[];
 
 typedef s32 (*FN)(...);
 
-void CFieldMapJumpState::func_v0(CFieldContext *context) {
+void CFieldMapJumpState::Enter(CFieldContext *context) {
     mState = 0;
     context->mUnk_1f64 = 0xcbbff;
     mTimer = context->mUnk_1f1c;

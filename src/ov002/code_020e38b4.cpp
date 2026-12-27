@@ -57,7 +57,7 @@ CFieldRestartState gFieldRestartState;
 
 CFieldRestartState::CFieldRestartState() {}
 
-void CFieldRestartState::func_v0(CFieldContext *context) {
+void CFieldRestartState::Enter(CFieldContext *context) {
     ScreenFaders *screenFaders = &gScreenFaders;
 
     if (screenFaders->IsFadedOut(0) != TRUE) {

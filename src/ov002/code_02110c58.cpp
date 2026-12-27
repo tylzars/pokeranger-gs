@@ -40,7 +40,7 @@
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
 
-void CCommuFieldMapJumpState::func_v0(CFieldContext *a1) {
+void CCommuFieldMapJumpState::Enter(CFieldContext *a1) {
     mUnk_10 = 0;
     a1->mUnk_1f64 = 0xcbaff;
 }

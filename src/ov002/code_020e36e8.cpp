@@ -57,7 +57,7 @@ CFieldToFreeSkyState gFieldToFreeSkyState;
 
 CFieldToFreeSkyState::CFieldToFreeSkyState() {}
 
-void CFieldToFreeSkyState::func_v0(CFieldContext *context) {}
+void CFieldToFreeSkyState::Enter(CFieldContext *context) {}
 
 void CFieldToFreeSkyState::Leave(CFieldContext *context) {}
 

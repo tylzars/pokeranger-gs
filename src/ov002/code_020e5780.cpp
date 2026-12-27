@@ -52,7 +52,7 @@ CFieldPokePortState data_ov002_02129140;
 
 CFieldPokePortState::CFieldPokePortState() {}
 
-void CFieldPokePortState::func_v0(CFieldContext *a1) {
+void CFieldPokePortState::Enter(CFieldContext *a1) {
     CFieldActor *v1;
     CFieldActor *v2;
     CFieldPlayer *v3;

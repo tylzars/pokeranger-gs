@@ -521,7 +521,7 @@ void CCaptureContext::func_ov003_020d2a64(s32 a1) {
             data_ov003_0211e230->func_ov003_020e4864(a1);
             data_ov003_0211e22c->func_v6(a1);
             data_ov003_0211e228->func_ov003_020f8378(a1);
-            gPlayerGauge->func_v0(a1);
+            gPlayerGauge->UpdateGauge(a1);
             mUnk_1c++;
             if (mUnk_10 == 1 && func_ov003_020d3a14() != 0 && mUnk_04 < 0x57e40) {
                 mUnk_04++;

@@ -48,7 +48,7 @@ s32 data_ov002_0212cc64[2];
 // Nothing reads this.
 u32 data_ov002_0212ccf8[0x7f];
 
-void CCommuFieldAuthoringEventState::func_v0(CFieldContext *param_1) {
+void CCommuFieldAuthoringEventState::Enter(CFieldContext *param_1) {
     CFieldContext *a1 = param_1;
     struct CommuPlayerState *v2;
 

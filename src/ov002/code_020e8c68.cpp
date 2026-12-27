@@ -42,7 +42,7 @@
 
 CFieldToGameOverState::CFieldToGameOverState() {}
 
-void CFieldToGameOverState::func_v0(CFieldContext *a1) {
+void CFieldToGameOverState::Enter(CFieldContext *a1) {
     class CFieldUpper *v1;
     ScreenFaders *fade = &gScreenFaders;
 

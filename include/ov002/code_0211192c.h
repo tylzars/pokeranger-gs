@@ -35,7 +35,7 @@ class CCommuFieldAreaChangeState : public CFieldState {
 public:
     CCommuFieldAreaChangeState();
     ~CCommuFieldAreaChangeState();
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -63,7 +63,7 @@ public:
     void func_ov002_021123ac();
     void func_ov002_021123dc();
     void func_ov002_021124c8();
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void UpdateAfterField(CFieldContext *a1, s32 a2);
     virtual void DrawState();

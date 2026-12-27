@@ -30,7 +30,7 @@
 
 CFieldRidePokemonState gFieldRidePokemonState;
 
-void CFieldRidePokemonState::func_v0(CFieldContext *context) {
+void CFieldRidePokemonState::Enter(CFieldContext *context) {
     s32 i;
     u16 rideScore;
     s32 kindZeroFileId;

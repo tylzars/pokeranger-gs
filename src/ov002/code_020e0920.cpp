@@ -48,7 +48,7 @@ static inline BOOL func_ov002_020e0920_inline(CFieldContext *a0, Vec2 *a1) {
     return v2->func_ov002_020f88ac(a0->func_v11(-1)->GetPosition(), a1, v1->mUnk_800, 6, NULL, NULL, NULL, 1);
 }
 
-void CFieldGetoffPokemonState::func_v0(CFieldContext *context) {
+void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
     SoundManager *soundManager;
     PokeParam *pokemonParam;
 

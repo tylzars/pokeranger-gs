@@ -12,7 +12,7 @@ struct Unk020bd31c;
 class CFieldPartyAbsorbState : public CFieldState {
 public:
     CFieldPartyAbsorbState();
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -25,7 +25,7 @@ public:
 class CFieldToGameOverState : public CFieldState {
 public:
     CFieldToGameOverState();
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -34,7 +34,7 @@ public:
 class CMultiPlayPartnerAddFieldPartyState : public CFieldState {
 public:
     ~CMultiPlayPartnerAddFieldPartyState() {}
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);

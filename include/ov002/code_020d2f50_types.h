@@ -6,7 +6,7 @@ class CFieldContext;
 
 class CFieldState {
 public:
-    virtual void func_v0(CFieldContext *a1) = 0;
+    virtual void Enter(CFieldContext *a1) = 0;
     virtual void Proc(CFieldContext *a1, s32 a2) = 0;
     virtual void UpdateAfterField(CFieldContext *a1, s32 a2) {}
     virtual void DrawState() = 0;

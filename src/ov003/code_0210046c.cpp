@@ -432,7 +432,7 @@ void CSkyContext::func_v1(s32 a1) {
         mUnk_128c.func_ov003_02114dc4(a1);
     }
     if ((mUnk_222c & 0x100) && (mUnk_e48 & 4)) {
-        gPlayerGauge->func_v0(a1);
+        gPlayerGauge->UpdateGauge(a1);
     }
     mUnk_cfc.func_ov003_02101e64(a1);
     func_ov003_02101a88();

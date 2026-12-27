@@ -19,7 +19,7 @@ struct UnkStruct_020d3894;
 class CFieldAuthoringEventState : public CFieldState {
 public:
     ~CFieldAuthoringEventState() {}
-    virtual void func_v0(CFieldContext *context);
+    virtual void Enter(CFieldContext *context);
     virtual void Proc(CFieldContext *context, s32 frameStep);
     virtual void DrawState();
     virtual void Leave(CFieldContext *context);

@@ -213,13 +213,13 @@ s32 CReleaseScene::func_v2() {
     SoundManager *t = &gSoundManager;
 
     if (mUnk_10 == 0 && gScreenFaders.IsFading(0)) {
-        gPlayerGauge->func_v0(1);
+        gPlayerGauge->UpdateGauge(1);
         mUnk_64.Update(0x1000);
         gMessageWindow.Update();
         mUnk_25e8.func_v6(1);
         return -2;
     }
-    gPlayerGauge->func_v0(1);
+    gPlayerGauge->UpdateGauge(1);
     mUnk_64.Update(0x1000);
     mUnk_23ec.NopPartyList();
     func_ov002_02117d90();

@@ -95,7 +95,7 @@ static inline BOOL func_ov002_020df760_inline2(u16 a0, s32 a1) {
     return a0 != a1;
 }
 
-void CFieldToCaptureState::func_v0(CFieldContext *contextArg) {
+void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     CFieldContext *context;
     SaveData *partySaveData;
     SaveData *saveData;
@@ -195,7 +195,7 @@ void CFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
 
 void CFieldToCaptureState::DrawState() {}
 
-void CFieldToCaptureStateP::func_v0(CFieldContext *context) {
-    CFieldToCaptureState::func_v0(context);
+void CFieldToCaptureStateP::Enter(CFieldContext *context) {
+    CFieldToCaptureState::Enter(context);
     gCaptureData.mPlayers[0].mUnk_04 = 0;
 }

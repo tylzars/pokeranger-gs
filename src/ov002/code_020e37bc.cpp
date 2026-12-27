@@ -55,7 +55,7 @@
 
 CFieldChapterJumpState gFieldChapterJumpState;
 
-void CFieldChapterJumpState::func_v0(CFieldContext *context) {}
+void CFieldChapterJumpState::Enter(CFieldContext *context) {}
 
 void CFieldChapterJumpState::Proc(CFieldContext *context, s32 frameStep) {
     s32 chapter;

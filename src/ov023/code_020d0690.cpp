@@ -142,7 +142,7 @@ void CWaterContext::func_ov023_020d0b34(s32 a1, s32 a2) {
             v18->func_v2(a1);
         }
         if ((mUnk_1874 & 0x100) && (mUnk_1854 & 4)) {
-            mUnk_1870->func_v0(a1);
+            mUnk_1870->UpdateGauge(a1);
         }
         if (mUnk_1874 & 0x10) {
             mUnk_1864->func_v6(a1);

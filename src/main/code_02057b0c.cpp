@@ -180,7 +180,7 @@ void CPlayerGauge::RequestKind2Files() {
     RequestActorData(mActorDataManage, 0x18ee, 0xff, 0x45, 0, 0, 0, 0, 0, 0);
 }
 
-void CPlayerGauge::func_v0(s32 frames) {
+void CPlayerGauge::UpdateGauge(s32 frames) {
     if (mLoadStatus != PLAYER_GAUGE_LOAD_DONE && !TryFinishLoad()) {
         return;
     }

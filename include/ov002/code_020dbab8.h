@@ -155,7 +155,7 @@ public:
     s32 func_ov002_020df3ac();
     struct Vec2 func_ov002_020df420();
     s32 func_ov002_020df634(s32 a1);
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);

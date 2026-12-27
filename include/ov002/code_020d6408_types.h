@@ -258,7 +258,7 @@ public:
 class CFieldPlayerGauge : public CPlayerGauge, public IFieldTouchInputListener, public IFieldButtonInputListener {
 public:
     CFieldPlayerGauge();
-    virtual void func_v0(s32 a1);
+    virtual void UpdateGauge(s32 a1);
     virtual s32 func_v0(s32 a1, s32 a2);
     virtual s32 func_v1(CFieldContext *a1, s32 a2, s32 a3);
     virtual s32 func_v3(CFieldContext *a1, s32 a2, s32 a3);

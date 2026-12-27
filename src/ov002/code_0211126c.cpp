@@ -41,7 +41,7 @@
 #include "ov002/code_020ffa8c.h"
 #include "main/scene_ids.h"
 
-void CCommuFieldGameOverState::func_v0(CFieldContext *a1) {
+void CCommuFieldGameOverState::Enter(CFieldContext *a1) {
     mUnk_10 = 0;
     mUnk_14 = 0;
     gCommuData.mIsTimerRunning = 0;

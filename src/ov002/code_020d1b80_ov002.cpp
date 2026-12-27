@@ -375,7 +375,7 @@ void CFieldScene::InitData(Unk02113de0 *a1, s32 a2) {
     gSoundManager.func_02021c8c();
     v1 = (Unk0203f4a8 *) a1;
     mUnk_14->func_v2(v1);
-    mUnk_10->func_v0(mUnk_14);
+    mUnk_10->Enter(mUnk_14);
     v3 = mUnk_14;
     v3->mUnk_1f18 = 0;
     v3->mUnk_1f1c = 0;
@@ -515,7 +515,7 @@ s32 CFieldScene::func_ov002_020d337c(CFieldContext *a1, CCommuDataManager *a2) {
                 a1->mUnk_1f14 = v6;
                 v9 = mUnk_10;
                 if (v9) {
-                    v9->func_v0(a1);
+                    v9->Enter(a1);
                 }
             }
         }

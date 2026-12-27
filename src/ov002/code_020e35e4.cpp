@@ -57,7 +57,7 @@ CFieldMenuState gFieldMenuState;
 
 CFieldMenuState::CFieldMenuState() {}
 
-void CFieldMenuState::func_v0(CFieldContext *context) {
+void CFieldMenuState::Enter(CFieldContext *context) {
     context->mUnk_1f48->mUnk_18 = FALSE;
     gScreenFaders.StartFadeOut(0, 0x1e, 1);
     if (gScreenFaders.IsFadedOut(1) != TRUE) {

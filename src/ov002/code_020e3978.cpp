@@ -58,7 +58,7 @@
 
 CFieldChargeState::CFieldChargeState() {}
 
-void CFieldChargeState::func_v0(CFieldContext *param_1) {
+void CFieldChargeState::Enter(CFieldContext *param_1) {
     CFieldContext *a1 = param_1;
     CFieldPokemon *v1;
     CFieldPokemon *v2;

@@ -57,7 +57,7 @@ CFieldToEventSkyState gFieldToEventSkyState;
 
 CFieldToEventSkyState::CFieldToEventSkyState() {}
 
-void CFieldToEventSkyState::func_v0(CFieldContext *context) {}
+void CFieldToEventSkyState::Enter(CFieldContext *context) {}
 
 void CFieldToEventSkyState::Leave(CFieldContext *context) {}
 

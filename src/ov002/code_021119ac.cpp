@@ -56,7 +56,7 @@ CCommuFieldAreaChangeState::CCommuFieldAreaChangeState() {
 
 CCommuFieldAreaChangeState::~CCommuFieldAreaChangeState() {}
 
-void CCommuFieldAreaChangeState::func_v0(CFieldContext *a1) {
+void CCommuFieldAreaChangeState::Enter(CFieldContext *a1) {
     mUnk_04 = 0;
     a1->mUnk_1f64 = 0xcbaff;
 }

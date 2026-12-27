@@ -91,7 +91,7 @@ CFieldTargetClearState::CFieldTargetClearState()
     : mUnk_54(0), mUnk_58(0), mUnk_5c(0), mUnk_60(0), mUnk_74(0), mUnk_298(0), mUnk_2c0(0), mUnk_2c4(0), mUnk_2dc(1),
       mUnk_7a8(0), mUnk_7ac(0) {}
 
-void CFieldTargetClearState::func_v0(CFieldContext *a1) {
+void CFieldTargetClearState::Enter(CFieldContext *a1) {
     func_ov002_020dd878();
     gPokemonSkillDataTables.LoadTargetClearSkillTable();
     mUnk_7a8 = a1->mUnk_1f20;

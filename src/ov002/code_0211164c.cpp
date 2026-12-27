@@ -68,7 +68,7 @@
 #include "main/code_02062d28.h"
 #include "main/scene_ids.h"
 
-void CCommuFieldToCaptureState::func_v0(CFieldContext *a1) {
+void CCommuFieldToCaptureState::Enter(CFieldContext *a1) {
     mUnk_10 = 0;
 }
 

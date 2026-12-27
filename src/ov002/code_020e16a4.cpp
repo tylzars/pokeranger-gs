@@ -73,7 +73,7 @@
 #include "main/code_02013b3c.h"
 #include "ov002/code_020d7cb4.h"
 
-void CFieldAuthoringEventState::func_v0(CFieldContext *context) {
+void CFieldAuthoringEventState::Enter(CFieldContext *context) {
     for (s32 i = 0; i < 0x10; i++) {
         mEventActorFileIds[i] = -1;
         mEventActorKindMasks[i] = 0;

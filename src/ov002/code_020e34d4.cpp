@@ -57,7 +57,7 @@ CFieldToTitleState gFieldToTitleState;
 
 CFieldToTitleState::CFieldToTitleState() {}
 
-void CFieldToTitleState::func_v0(CFieldContext *context) {
+void CFieldToTitleState::Enter(CFieldContext *context) {
     ScreenFaders *screenFaders = &gScreenFaders;
 
     if (screenFaders->IsFadedOut(0) != TRUE && screenFaders->IsFading(0) == 0) {

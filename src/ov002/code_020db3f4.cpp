@@ -4,7 +4,7 @@
 
 CFieldNormalStateBase::CFieldNormalStateBase() {}
 
-void CFieldNormalStateBase::func_v0(CFieldContext *a1) {
+void CFieldNormalStateBase::Enter(CFieldContext *a1) {
     CFieldContext *v1;
     CFieldPlayerControl *v2;
     CFieldPlayer *v3;
@@ -87,8 +87,8 @@ CFieldNormalState::CFieldNormalState() {
     mPlayerControl = &mOwnPlayerControl;
 }
 
-void CFieldNormalState::func_v0(CFieldContext *a1) {
-    CFieldNormalStateBase::func_v0(a1);
+void CFieldNormalState::Enter(CFieldContext *a1) {
+    CFieldNormalStateBase::Enter(a1);
     a1->mUnk_1f64 = 0xffefcfff;
     a1->mUnk_21bc = 2;
     gTouchInput.mDirect.Reset(8);

@@ -68,7 +68,7 @@
 #include "ov002/code_020d8404_ov002.h"
 #include "ov002/code_021006d4.h"
 
-void CMultiPlayPartnerAddFieldPartyState::func_v0(CFieldContext *param_1) {
+void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *param_1) {
     SaveData *v1;
     s32 v2;
     s32 v3;

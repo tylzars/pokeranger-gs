@@ -87,7 +87,7 @@ struct UnkS16x3 data_ov002_02121444[10] = {{5, 0x19, 0},     {0xb, 0x45, 1},  {0
                                            {0x17, 0xb2, 1},  {0x1a, 0xec, 1}, {0x1e, 0xfb, 1}, {0x1f, 0x11f, 0},
                                            {0x21, 0x156, 1}, {0x21, 0x152, 0}};
 
-void CFieldTeleportState::func_v0(CFieldContext *a1) {
+void CFieldTeleportState::Enter(CFieldContext *a1) {
     CFieldPokemon *v1;
     struct UnkS16x3 *v2;
     s32 v3;

@@ -57,7 +57,7 @@ CFieldToSignState gFieldToSignState;
 
 CFieldToSignState::CFieldToSignState() {}
 
-void CFieldToSignState::func_v0(CFieldContext *context) {
+void CFieldToSignState::Enter(CFieldContext *context) {
     CFieldUpper *upper;
     CFieldPlayer *player;
 

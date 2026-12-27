@@ -9,7 +9,7 @@ class CFieldToSignState : public CFieldState {
 public:
     CFieldToSignState();
     ~CFieldToSignState() {}
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -24,7 +24,7 @@ public:
 class CFieldToTitleState : public CFieldState {
 public:
     CFieldToTitleState();
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -33,7 +33,7 @@ public:
 class CFieldMenuState : public CFieldState {
 public:
     CFieldMenuState();
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -42,7 +42,7 @@ public:
 class CFieldToFreeSkyState : public CFieldState {
 public:
     CFieldToFreeSkyState();
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -51,7 +51,7 @@ public:
 class CFieldToEventSkyState : public CFieldState {
 public:
     CFieldToEventSkyState();
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -60,7 +60,7 @@ public:
 class CFieldRestartState : public CFieldState {
 public:
     CFieldRestartState();
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -69,7 +69,7 @@ public:
 class CFieldChapterJumpState : public CFieldState {
 public:
     ~CFieldChapterJumpState() {}
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);

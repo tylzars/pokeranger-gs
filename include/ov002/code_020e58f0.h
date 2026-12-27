@@ -22,7 +22,7 @@ class CFieldPokePortState : public CFieldState {
 public:
     CFieldPokePortState();
     ~CFieldPokePortState() {}
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);

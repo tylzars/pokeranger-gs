@@ -6,7 +6,7 @@
 class CCommuFieldMapJumpState : public CFieldMapJumpState {
 public:
     ~CCommuFieldMapJumpState() {}
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -18,7 +18,7 @@ public:
 class CCommuFieldClearState : public CFieldMapJumpState {
 public:
     ~CCommuFieldClearState() {}
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -30,7 +30,7 @@ public:
 class CCommuFieldGameOverState : public CFieldMapJumpState {
 public:
     ~CCommuFieldGameOverState() {}
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
@@ -42,7 +42,7 @@ public:
 class CCommuFieldToCaptureState : public CFieldMapJumpState {
 public:
     ~CCommuFieldToCaptureState() {}
-    virtual void func_v0(CFieldContext *a1);
+    virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
