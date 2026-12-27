@@ -13,7 +13,7 @@ struct ScriptBlock;
 class IDrawableListener;
 class CLineBase;
 struct Unk02053168D;
-struct Unkov003_020e5758B;
+struct Segment;
 class CCaptureCircle;
 struct Unk01ff8050B;
 Vec2;
@@ -32,12 +32,12 @@ struct Unk02052b14 {
 
 class CCaptureStylerLine : public CLineBase, public CDrawable {
 public:
-    struct Unk020524c8C *func_ov003_020e5cec(struct Unkov003_020e5758B *a1, s32 a2);
+    struct LineSegment *func_ov003_020e5cec(struct Segment *a1, s32 a2);
     s32 func_ov003_020e5dec();
-    s32 func_02052954(struct Vec2 *a1);
+    BOOL GetFirstPoint(struct Vec2 *a1);
     void func_ov003_020e53e0(struct ActorData *a1);
-    s32 func_ov003_020e54e4(struct Unkov003_020e5758B *a1);
-    struct Unk020524c8C *func_ov003_020e5c58(struct Vec3 *a1);
+    s32 func_ov003_020e54e4(struct Segment *a1);
+    struct LineSegment *func_ov003_020e5c58(struct Vec3 *a1);
     void func_ov003_020e5580(CCaptureCircle *circle);
     void func_ov003_020e5758(CCaptureCircle *a1);
     s32 func_ov003_020e5e70(struct Vec2 *a1);
@@ -46,17 +46,17 @@ public:
     void func_ov003_020e6774();
     void func_ov003_020e53e8(s32 a1);
     CCaptureStylerLine();
-    virtual s32 func_v7();
+    virtual s32 GetLength();
     virtual ~CCaptureStylerLine();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual void func_v4(s32 a1, s32 a2);
-    virtual void func_v6();
+    virtual void AddPoint(s32 a1, s32 a2);
+    virtual void Clear();
     virtual s32 func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4);
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    s32 func_ov003_020e5ee8(struct Unkov003_020e5758B *a1, s32 a2);
-    void func_ov003_020e5f84(struct Unkov003_020e5758B *a1);
+    s32 func_ov003_020e5ee8(struct Segment *a1, s32 a2);
+    void func_ov003_020e5f84(struct Segment *a1);
     s32 func_ov003_020e5ff8(struct Vec2 *a1);
     s32 func_ov003_020e605c();
     s32 func_ov003_020e6070(struct Vec2 *a1);
@@ -77,9 +77,9 @@ public:
     /* 60 */ class CCaptureStylerLine *mUnk_60;
 };
 
-extern u16 data_020a833c[];
-extern s32 data_020a8360[];
+extern u16 gRepeatedSeqArcIndices[];
+extern s32 gPokemonSkillScriptFileIds[];
 
-s32 func_020529c4(s32 a0);
-s32 func_020529d4(s32 a0);
-void func_02052d50(void);
+s32 GetPokemonSkillScriptFileId(s32 scriptIndex);
+BOOL IsRepeatedSeqArc(s32 seqArcIndex);
+void RegisterPokemonSkillSyscalls(void);

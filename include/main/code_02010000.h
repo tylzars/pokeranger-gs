@@ -307,6 +307,12 @@ struct EffectDropParams {
 #define EFFECT_MOTION_DROP 8
 #define EFFECT_MOTION_ORBIT 9
 #define EFFECT_MOTION_WAVE 10
+// CActorEffect.mEffectKind, the class CreateActorEffect makes
+#define EFFECT_KIND_BASE 0
+#define EFFECT_KIND_BULLET 1
+#define EFFECT_KIND_DIRECT 2
+#define EFFECT_KIND_EXPLOSION 3
+#define EFFECT_KIND_LUMP 4
 union EffectMotionParams {
     s32 mSpeed;
     EffectAngleParams mAngle;

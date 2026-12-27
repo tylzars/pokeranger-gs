@@ -84,7 +84,7 @@ void Unkov003_020ea56cV::func_ov003_020eaed4() {
     if (!v1) {
         return;
     }
-    v1->func_v9();
+    v1->Stop();
 }
 
 void Unkov003_020ea56cV::func_ov003_020eaf6c() {
@@ -123,8 +123,8 @@ void Unkov003_020ea56cV::func_ov003_020eb00c() {
     v1->func_v3();
     v2 = mUnk_f4;
     if (v2) {
-        if (v2->mUnk_0f != 0) {
-            v2->func_v12();
+        if (v2->mIsRunning != FALSE) {
+            v2->Draw();
         }
     }
     if (mUnk_26 < 5) {
@@ -152,7 +152,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb088() {
     if (!v3) {
         return 0;
     }
-    if (v3->mUnk_0f != 0 && (v3->mUnk_19 & 1) != 0) {
+    if (v3->mIsRunning != FALSE && (v3->mEventBits & SKILL_EVENT_LAUNCHED) != 0) {
         v4 = 0;
         v5 = data_ov003_0211e230;
         while (TRUE) {

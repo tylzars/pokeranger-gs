@@ -147,9 +147,9 @@ void CCaptureContext::func_ov003_020d1d38() {
     SetSyscallPage(7, data_ov003_0211c9c8);
     SetSyscallPage(0xf, data_ov003_0211c610);
     SetSyscallPage(0xd, data_020a9498);
-    func_02052d50();
+    RegisterPokemonSkillSyscalls();
     if (!func_ov003_020d4088()) {
-        data_020bd2c4.func_020567d0();
+        data_020bd2c4.LoadCaptureSkillTable();
     }
     gCapturePokemonTable.Init();
     gCapturePokemonTable.Load(func_ov003_020d40cc());
@@ -445,7 +445,7 @@ void CCaptureContext::Term() {
     gPokemonSkillTable.Unload();
     gCapturePokemonTable.Unload();
     if (func_ov003_020d4088() == 0) {
-        data_020bd2c4.func_02056808();
+        data_020bd2c4.ReleaseExtraSkillTable();
     }
     gEnvEffectManage.ReleaseAll();
     gCaptureBG.Release();

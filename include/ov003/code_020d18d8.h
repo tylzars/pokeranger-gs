@@ -139,7 +139,7 @@ class CCaptureDeltaLine;
 struct Unkov003_020d32dcZ;
 struct Unk02057ec8D;
 struct Unk02057ec8E;
-struct Unk020524c8C;
+struct LineSegment;
 struct Unkov003_020e7934C;
 struct Unkov003_0211e228;
 
@@ -157,7 +157,7 @@ public:
     void func_ov003_020e7448();
 
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct Unk020524c8C *mUnk_10;
+    /* 10 */ struct LineSegment *mUnk_10;
     /* 14 */ struct Vec2 *mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1c */ u8 mUnk_1c;

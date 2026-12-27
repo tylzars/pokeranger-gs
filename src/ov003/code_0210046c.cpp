@@ -370,7 +370,7 @@ void CSkyContext::func_v5() {
     func_ov003_021156d8(&mUnk_1f70);
     data_020bd31c->func_02058584();
     func_02057ad0();
-    data_020bd2c4.func_02056808();
+    data_020bd2c4.ReleaseExtraSkillTable();
     mUnk_1fd0.func_ov003_02105708();
     gEnvEffectManage.ReleaseAll();
     mUnk_2228->func_ov003_0211621c();
@@ -503,7 +503,7 @@ const s32 data_ov003_02119788[2] = {0x18dd, 0x252c};
 const s32 data_ov003_02119790[2] = {0x100011b, 0x18d7};
 void CSkyContext::InitBase(CScene *a1) {
     func_02057a94(0);
-    data_020bd2c4.func_020567d0();
+    data_020bd2c4.LoadCaptureSkillTable();
     mUnk_23b0 = new CSkyCaptureContext();
     mUnk_23b0->Init((struct Unk01ff8050B **) a1);
     gEnvEffectManage.func_02022f5c();

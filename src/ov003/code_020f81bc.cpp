@@ -75,7 +75,7 @@ void Unkov003_0211e228::func_ov003_020f8228(CActorDataManage *a1) {
     mUnk_1c8 = 0x18;
     mUnk_1c0 = new CCapturePokemonSkill[mUnk_1c8];
     for (v2 = 0; v2 < mUnk_1c8; v2++) {
-        mUnk_1c0[v2].func_02052e78(0x10, a1);
+        mUnk_1c0[v2].Init(0x10, a1);
     }
     v3 = 0;
     mUnk_1c4 = v3;
@@ -170,7 +170,7 @@ void Unkov003_0211e228::func_ov003_020f8478(CPokemonSkill *a1) {
     }
     do {
         if (a1 == &mUnk_1c0[v1]) {
-            a1->func_02053128();
+            a1->ClearSkill();
             mUnk_1c4 = mUnk_1c4 & ~(1 << v1);
         }
         v1++;

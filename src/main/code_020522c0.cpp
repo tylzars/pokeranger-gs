@@ -28,38 +28,38 @@ CActor *CActorEffectManage::func_v8() {
     return new CActorEffect;
 }
 
-CActorEffect *CActorEffectManage::func_v9(s32 a1) {
+CActorEffect *CActorEffectManage::AddEffect(s32 kind) {
     u32 i;
-    CActorEffect *v1;
+    CActorEffect *effect;
 
-    v1 = 0;
+    effect = NULL;
     if (!mActors) {
-        return v1;
+        return effect;
     }
     for (i = 0; i < mCapacity; i++) {
         if (!mActors[i]) {
-            mActors[i] = func_020523b8(a1);
-            v1 = (CActorEffect *) mActors[i];
+            mActors[i] = CreateActorEffect(kind);
+            effect = (CActorEffect *) mActors[i];
             mActorCount++;
             break;
         }
     }
-    return v1;
+    return effect;
 }
 
-CActorEffect *func_020523b8(s32 a0) {
-    switch (a0) {
-        case 0:
+CActorEffect *CreateActorEffect(s32 kind) {
+    switch (kind) {
+        case EFFECT_KIND_BASE:
             return new CActorEffect;
-        case 1:
+        case EFFECT_KIND_BULLET:
             return new CActorEffectBullet;
-        case 2:
+        case EFFECT_KIND_DIRECT:
             return new CActorEffectDirect;
-        case 3:
+        case EFFECT_KIND_EXPLOSION:
             return new CActorEffectExplosion;
-        case 4:
+        case EFFECT_KIND_LUMP:
             return new CActorEffectLump;
         default:
-            return 0;
+            return NULL;
     }
 }

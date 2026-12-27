@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct Unk02010a20T;
-struct Unk02055da8C;
+struct PokemonSkillEffectData;
 struct Unk02056f20B;
 
 class CActorEffectPokemonSkill : public CActorEffect {
@@ -17,7 +17,7 @@ public:
         return (mUnk_271 & 0x10) != 0;
     }
 
-    void func_02056878(struct Unk02055da8C *a1);
+    void func_02056878(struct PokemonSkillEffectData *a1);
     virtual void func_v2(s32 a1);
     virtual void SaveState(struct Unk02010a20T *a1);
     virtual void RestoreState(struct Unk02010a20T *a1);
@@ -34,7 +34,7 @@ public:
     void func_02056f20(struct Unk02056f20B *a1);
     void func_02056fa4(Unk02056f20B *a1);
 
-    /* 26c */ struct Unk02055da8C *mUnk_26c;
+    /* 26c */ struct PokemonSkillEffectData *mUnk_26c;
     /* 270 */ u8 mUnk_270;
     union {
         /* 271 */ u8 mUnk_271;

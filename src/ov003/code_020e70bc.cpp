@@ -31,7 +31,7 @@
 #include "unk_virtuals.h"
 #include "fx_mtx44.h"
 
-s32 func_ov003_020e70bc(Unkov003_020e5758B a0, struct Vec2 a1) {
+s32 func_ov003_020e70bc(Segment a0, struct Vec2 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -40,12 +40,12 @@ s32 func_ov003_020e70bc(Unkov003_020e5758B a0, struct Vec2 a1) {
     s32 v6;
     s32 v7;
 
-    v1 = a0.mUnk_00.mY;
-    v2 = a0.mUnk_00.mX;
-    v3 = a0.mUnk_08.mX - v2;
+    v1 = a0.mStart.mY;
+    v2 = a0.mStart.mX;
+    v3 = a0.mEnd.mX - v2;
     v4 = a1.mY - v1;
     v5 = 0;
-    v6 = a0.mUnk_08.mY - v1;
+    v6 = a0.mEnd.mY - v1;
     v7 = a1.mX - v2;
     if (FX_Mul(v3, v4) - FX_Mul(v6, v7) <= 0) {
         v5 = 1;
@@ -53,8 +53,8 @@ s32 func_ov003_020e70bc(Unkov003_020e5758B a0, struct Vec2 a1) {
     return v5;
 }
 
-s32 func_ov003_020e7130(struct Vec2 a0, Unkov003_020e5758B a1) {
-    if ((a0.mY <= a1.mUnk_00.mY) != (a0.mY <= a1.mUnk_08.mY)) {
+s32 func_ov003_020e7130(struct Vec2 a0, Segment a1) {
+    if ((a0.mY <= a1.mStart.mY) != (a0.mY <= a1.mEnd.mY)) {
         struct Vec2 v1;
 
         v1.mX = a0.mX - 0x100000;

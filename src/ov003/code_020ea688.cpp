@@ -53,7 +53,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                         mUnk_29 = 0;
                     }
                 }
-                mUnk_f4->func_v6(&mUnk_f8, mUnk_f8.mFacingAngle);
+                mUnk_f4->StartAtAngle(&mUnk_f8, mUnk_f8.mFacingAngle);
                 mUnk_24 = 0x1e;
             }
             break;
@@ -61,7 +61,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
             if (mUnk_4f0->mUnk_54 != 0 || mUnk_29 != 0) {
                 if (mUnk_24 != 0) {
                     mUnk_24--;
-                } else if (mUnk_f4->mUnk_0f == 0) {
+                } else if (mUnk_f4->mIsRunning == FALSE) {
                     if (mUnk_f8.mAnimPlayer.mLooped != FALSE || mUnk_f8.mAnimPlayer.func_ov003_020efebc_inline()) {
                         if (mUnk_f8.mAnimId == 0x10 && mUnk_f8.HasAnim(0x20)) {
                             mUnk_f8.func_v5(0x20, 1);
@@ -71,7 +71,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                     }
                 }
             } else {
-                if (mUnk_f4->mUnk_0f == 0) {
+                if (mUnk_f4->mIsRunning == FALSE) {
                     s32 v18 = 1;
                     if (mUnk_28 == 0) {
                         if (mUnk_f8.mAnimPlayer.mLooped != FALSE || mUnk_f8.mAnimPlayer.func_ov003_020efebc_inline()) {
@@ -130,11 +130,11 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                 CActor *v27 = mUnk_2dc;
                 s32 v28 = v27->mHeightMotion.mBaseHeight + v27->mHeightMotion.mOffset;
                 if (v27->GetPosition()->mY - v28 < 0) {
-                    mUnk_f4->func_v9();
+                    mUnk_f4->Stop();
                     mUnk_22 = 4;
                 }
             } else {
-                mUnk_f4->func_v9();
+                mUnk_f4->Stop();
                 mUnk_22 = 4;
             }
             break;
@@ -169,7 +169,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
             } else {
                 mUnk_26 = 7;
                 mUnk_22 = 4;
-                mUnk_f4->func_v9();
+                mUnk_f4->Stop();
             }
             break;
     }

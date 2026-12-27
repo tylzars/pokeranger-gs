@@ -533,7 +533,7 @@ void CCapturePlayer::func_ov003_020de054() {
         data_ov003_0211e234->func_ov003_020d1168(mUnk_158);
     }
     v1 = &mUnk_170;
-    v1->func_v6();
+    v1->Clear();
     mUnk_170.mUnk_48 = 0;
     mUnk_170.mUnk_4a = 0;
     mUnk_8e = 0;
@@ -869,7 +869,7 @@ void CCapturePlayer::func_ov003_020de920(s32 a1) {
         mUnk_94 = mUnk_94 | 4;
     }
     if (mUnk_23c == 2 && (v1 = mUnk_44c0->mUnk_20) != 0) {
-        mUnk_170.func_02052954(&sp0);
+        mUnk_170.GetFirstPoint(&sp0);
         v1->func_ov003_020e9164(mUnk_158, &sp0);
     }
     if (!mUnk_160) {
@@ -1176,7 +1176,7 @@ void CCapturePlayer::func_ov003_020df1a8() {
         if (mUnk_2730 != 1) {
             mUnk_33bc.func_v3();
         }
-        mUnk_170.func_02052954(&b0);
+        mUnk_170.GetFirstPoint(&b0);
         mUnk_3b0c.SetPositionXY(b0.mX, b0.mY);
         mUnk_4088.func_ov003_020e6fa8(b0.mX, b0.mY);
         mUnk_428c.func_ov003_020e6fa8(mUnk_134.mX << 0xc, mUnk_134.mY - 1 << 0xc);
@@ -1397,7 +1397,7 @@ void func_ov003_020dfa94(CCapturePlayer *a0) {
     CCaptureStylerLine *v1;
 
     v1 = &a0->mUnk_170;
-    v1->func_v6();
+    v1->Clear();
     a0->mUnk_170.mUnk_48 = 0;
     a0->mUnk_170.mUnk_4a = 0;
     a0->mUnk_8e = 0;
@@ -2068,7 +2068,7 @@ CCapturePlayer *CCapturePlayer::func_ov003_020e0be4(s32 a1) {
     if (mUnk_96 != 1) {
         return 0;
     }
-    mUnk_170.func_02052954(&v6);
+    mUnk_170.GetFirstPoint(&v6);
     for (v1 = 0; v1 < 4; v1++) {
         v3 = mUnk_44c0->mUnk_00[v1];
         if (v3 && v3 != this) {
@@ -2583,12 +2583,12 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
     CCaptureCommandManage *v4;
     CCapturePokemon *v5;
     CPokemonSkill *v6;
-    Unkov003_020e5758B *v7;
+    Segment *v7;
     struct Vec3 *v8;
     s32 v9;
     s32 v10;
     CActorEffectPokemonSkill *v11;
-    struct Unk020524c8C *v12;
+    struct LineSegment *v12;
     s32 v13;
     s32 v14;
     s32 v15;
@@ -2596,7 +2596,7 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
     ActorIterator b14;
     struct Unkov003_020d1578B b38;
     struct Vec3 b2c;
-    Unkov003_020e5758B b1c;
+    Segment b1c;
 
     if (func_ov003_020e20b8() != 0) {
         return 0;
@@ -2622,11 +2622,11 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
         }
         for (v3 = 0; v3 < 6; v3++) {
             v6 = v5->mUnk_2c38 ? v5->mUnk_2c38->mUnk_18[v3] : 0;
-            if (v6 != 0 && v6->mUnk_0f != 0) {
+            if (v6 != 0 && v6->mIsRunning != FALSE) {
                 b38.mUnk_04.mUnk_00_2[0] = func_ov003_020e29a8((s16) v5->mUnk_2c38->mUnk_0c[v3], v2);
-                v10 = v6->mUnk_18c;
+                v10 = v6->mEffectCount;
                 for (v9 = 0; v9 < v10; v9++) {
-                    v11 = v9 < v6->mUnk_18c ? &v6->mUnk_198[v9] : 0;
+                    v11 = v9 < v6->mEffectCount ? &v6->mEffects[v9] : 0;
                     v13 = 0;
                     if (v11->mEffectState != EFFECT_STATE_NONE && v11->mEffectState != EFFECT_STATE_DONE) {
                         v13 = 1;
@@ -2668,8 +2668,8 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
                                         if (v12 != 0) {
                                             b38.mUnk_00 = mUnk_158;
                                             b38.mUnk_01 = 0x81;
-                                            b38.mUnk_04.mUnk_00_2[1] = v12->mUnk_00.mX >> 0xc;
-                                            b38.mUnk_04.mUnk_00_2[2] = v12->mUnk_00.mY >> 0xc;
+                                            b38.mUnk_04.mUnk_00_2[1] = v12->mStart.mX >> 0xc;
+                                            b38.mUnk_04.mUnk_00_2[2] = v12->mStart.mY >> 0xc;
                                             v4->func_v2(&b38, 1);
                                             v1 = 1;
                                             break;
@@ -2680,12 +2680,12 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
                         } else {
                             v14 = v11->mRayStart.mX;
                             v15 = v11->mRayStart.mY;
-                            b1c.mUnk_00.mX = v14;
-                            b1c.mUnk_00.mY = v15;
+                            b1c.mStart.mX = v14;
+                            b1c.mStart.mY = v15;
                             v14 = v11->mRayEnd.mX;
                             v15 = v11->mRayEnd.mY;
-                            b1c.mUnk_08.mX = v14;
-                            b1c.mUnk_08.mY = v15;
+                            b1c.mEnd.mX = v14;
+                            b1c.mEnd.mY = v15;
                             v14 = v11->func_02056c70();
                             if (func_ov003_020e1af8(v7, v14) != 0) {
                                 b38.mUnk_00 = mUnk_158;
@@ -2701,8 +2701,8 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
                                 if (v12 != 0) {
                                     b38.mUnk_00 = mUnk_158;
                                     b38.mUnk_01 = 0x81;
-                                    b38.mUnk_04.mUnk_00_2[1] = v12->mUnk_00.mX >> 0xc;
-                                    b38.mUnk_04.mUnk_00_2[2] = v12->mUnk_00.mY >> 0xc;
+                                    b38.mUnk_04.mUnk_00_2[1] = v12->mStart.mX >> 0xc;
+                                    b38.mUnk_04.mUnk_00_2[2] = v12->mStart.mY >> 0xc;
                                     v4->func_v2(&b38, 1);
                                     v1 = 1;
                                     break;
@@ -2727,15 +2727,15 @@ void CCapturePlayer::func_ov003_020e20c0(Vec2 *a1, s32 a2, s32 a3, s32 a4, u8 a5
     CCapturePlayer *p = this;
 
     p->mUnk_23e = a5;
-    struct Unk020524c8C *points = p->mUnk_1d4.mUnk_10;
+    struct LineSegment *points = p->mUnk_1d4.mUnk_10;
     u32 n = p->mUnk_1d4.mUnk_18;
     s32 v5 = a3 << 0xc;
     for (s32 i = 0; i < 0x14; i++) {
         p->mUnk_240[i].mDrawImp.mScaleX = v5;
         p->mUnk_240[i].mDrawImp.mScaleY = v5;
         CActor *o = &p->mUnk_240[i];
-        struct Unk020524c8C *src = &points[i * n / 0x14];
-        o->SetPositionXY(src->mUnk_00.mX, src->mUnk_00.mY);
+        struct LineSegment *src = &points[i * n / 0x14];
+        o->SetPositionXY(src->mStart.mX, src->mStart.mY);
         Vec2 pos = *a1;
         Vec2 *cur = o->GetPosition();
         pos.mX -= cur->mX;
@@ -2749,15 +2749,15 @@ void CCapturePlayer::func_ov003_020e20c0(Vec2 *a1, s32 a2, s32 a3, s32 a4, u8 a5
 
 void CCapturePlayer::func_ov003_020e21c8(Vec2 *a1, CCaptureCircle *a2, s32 a3, u16 a4, s32 a5, u8 a6) {
     mUnk_23e = a6;
-    struct Unk020524c8C *points = a2->mUnk_10;
+    struct LineSegment *points = a2->mUnk_10;
     u32 count = a2->mUnk_18;
     s32 scale = a4 << 0xc;
     CCaptureLineParticle *actors = mUnk_240;
     for (s32 i = 0; i < 0x14; i++) {
-        struct Unk020524c8C *point = &points[i * count / 0x14];
+        struct LineSegment *point = &points[i * count / 0x14];
         mUnk_240[i].mDrawImp.mScaleX = scale;
         mUnk_240[i].mDrawImp.mScaleY = scale;
-        actors[i].SetPositionXY(point->mUnk_00.mX, point->mUnk_00.mY);
+        actors[i].SetPositionXY(point->mStart.mX, point->mStart.mY);
         Vec2 diff = *a1;
         Vec2 *pos = actors[i].GetPosition();
         diff.mX -= pos->mX;
@@ -2784,7 +2784,7 @@ void CCapturePlayer::func_ov003_020e22d4() {
     v4 = 0;
     do {
         v6 = v4 * v1;
-        if (p->mUnk_170.func_02052910(&sp0, v6 / 0x14) != 0) {
+        if (p->mUnk_170.GetPoint(&sp0, v6 / 0x14) != FALSE) {
             v3->SetPositionXY(sp0.mX, sp0.mY);
             sp0.mY -= 0x40000;
             v2->mUnk_240[0].mDrawImp.mScaleX = 0x1000;
@@ -2855,7 +2855,7 @@ s32 CCapturePlayer::func_ov003_020e23f4(s32 a1) {
     v6 = &mUnk_170;
     mUnk_94 = mUnk_94 | 4;
     mUnk_23c = 3;
-    v6->func_v6();
+    v6->Clear();
     mUnk_170.mUnk_48 = 0;
     mUnk_170.mUnk_4a = 0;
     mUnk_8e = 0;

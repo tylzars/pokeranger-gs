@@ -150,14 +150,14 @@ void Unkov003_020d18d8::func_ov003_020d19c8() {
 
 void func_ov003_020d1a14(struct Unkov003_020d18d8 *a0, CPokemonSkill *a1) {
     CPokemonSkill *v1;
-    struct Unk02055da8C *v2;
+    struct PokemonSkillEffectData *v2;
 
     v1 = a1;
-    if (!v1 || !((v2 = v1->mUnk_184))) {
+    if (!v1 || !((v2 = v1->mEffectData))) {
         return;
     }
-    a0->func_ov003_020d18d8(v2->mUnk_22);
-    v1->func_02053168(a0->mUnk_00[0], a0->mUnk_00[1], a0->mUnk_00[2]);
+    a0->func_ov003_020d18d8(v2->mVramLayout);
+    v1->LoadFilesIntoBlocks(a0->mUnk_00[0], a0->mUnk_00[1], a0->mUnk_00[2]);
 }
 
 Unkov003_0211e134::Unkov003_0211e134() {

@@ -8,8 +8,8 @@
 
 struct Unk01ff8050B;
 struct ScriptBlock;
-struct Unk02053650;
-struct Unk02055da8C;
+struct PokemonSkillData;
+struct PokemonSkillEffectData;
 class CCaptureActorDataManage;
 class CActor;
 class CPokemonSkill;
@@ -20,66 +20,102 @@ struct Vec2;
 struct CPokemonSkillScriptManage {
     CPokemonSkillScriptManage();
     virtual ~CPokemonSkillScriptManage();
-    void func_02052a7c();
-    s32 func_02052b14();
-    s32 func_02052c50();
-    struct ScriptBlock *func_02052cc4(s32 a1);
-    s32 func_02052bbc(s32 a1, s32 a2);
+    void Init();
+    BOOL Release();
+    BOOL UnloadScripts();
+    struct ScriptBlock *GetScriptBlock(s32 a1);
+    s32 LoadScript(s32 a1, s32 a2);
 
-    /* 4 */ struct Unk02052b14 *mUnk_04;
+    /* 4 */ struct Unk02052b14 *mSlots;
 };
 
-struct Unk02053650 {
-    /* 00 */ u16 mUnk_00;
+struct PokemonSkillData {
+    /* 00 */ u16 mSpeed;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a[1];
+    /* 06 */ u16 mEffectDataIndex;
+    /* 08 */ u16 mSoundGroup;
+    /* 0a */ u16 mSecondSoundGroup;
+    /* 0c */ u16 mStartSeqArcIndex;
+    /* 0e */ u16 mMainSeqArcIndex;
+    /* 10 */ s16 mStartDuration;
+    /* 12 */ s16 mMainDuration;
+    /* 14 */ s16 mEndDuration;
+    /* 16 */ u8 mFlags;
+    /* 17 */ u8 mScriptIndex;
+    /* 18 */ u8 mRotationKind;
+    /* 19 */ u8 mIgnoresAnimPoints;
+    /* 1a */ u8 mScriptParams[1];
 };
 
+// CPokemonSkill.mLoadState
+#define SKILL_LOAD_NONE 0
+#define SKILL_LOAD_REQUESTED 1
+#define SKILL_LOAD_READY 2
+// CPokemonSkill.mStartKind
+#define SKILL_START_FACING 0
+#define SKILL_START_TO_POINT 1
+#define SKILL_START_TOWARD_POINT 2
+#define SKILL_START_AT_ANGLE 3
+#define SKILL_START_TOWARD_POINT_TWIN 4
+#define SKILL_START_AT_SCRIPT_ANGLE 5
+// CPokemonSkill.mFlags bits
+#define SKILL_FLAG_EXEC_SCRIPT 1
+#define SKILL_FLAG_REPEAT_START_SEQ 4
+#define SKILL_FLAG_REPEAT_MAIN_SEQ 8
+#define SKILL_FLAG_SORT_LOWER 0x10
+// CPokemonSkill.mEventBits bits
+#define SKILL_EVENT_LAUNCHED 1
+#define SKILL_EVENT_ENDED 2
+#define SKILL_EVENT_SHAKE 4
+// CPokemonSkill.mLaunchFlags bits
+#define SKILL_LAUNCH_SHAKE_NO_HIT 1
+#define SKILL_LAUNCH_OFFSET 2
+#define SKILL_LAUNCH_AT_POSITION 4
+#define SKILL_LAUNCH_SECOND_ANIM_POINT 8
+#define SKILL_LAUNCH_FLIP_X 0x10
+#define SKILL_LAUNCH_FLIP_Y 0x20
+#define SKILL_LAUNCH_SPRITE_ANGLE 0x40
+// PokemonSkillEffectData.mSortKinds values
+#define SKILL_SORT_BY_OFFSET 0
+#define SKILL_SORT_OFFSET_DOWN 1
+#define SKILL_SORT_FIXED_KEY 2
+// PokemonSkillData.mFlags bit
+#define SKILL_DATA_HAS_SHADOW 2
+// PokemonSkillData.mRotationKind that rotates the sprite to the motion angle
+#define SKILL_ROTATION_TO_MOTION 3
 class CPokemonSkill {
 public:
-    void func_02054620();
-    void func_02054640();
+    void StopScript();
+    void DetachOwner();
     CPokemonSkill();
-    s32 func_02053fac();
-    void func_02054900(s32 a1);
-    void func_02054710(class CActorEffectPokemonSkill *a1, struct Vec2 *a2);
-    void func_02054cbc(u16 a1);
-    void func_02054830(CActorEffectPokemonSkill *a1);
-    void func_02054fc4(s32 a1);
-    void func_02055154(struct Vec2 *a1);
-    void func_020551f0(struct Vec2 *a1, s32 a2, s32 a3);
-    void func_020552ac(struct Vec2 *a1, s32 a2, s32 a3, s32 a4);
+    BOOL AdvanceLoad();
+    void LaunchEffect(s32 a1);
+    void FinishLaunch(class CActorEffectPokemonSkill *a1, struct Vec2 *a2);
+    void LaunchEffectAtAngle(u16 a1);
+    void SetEffectParams(CActorEffectPokemonSkill *a1);
+    void LaunchJumpingEffect(s32 a1);
+    void LaunchEffectAt(struct Vec2 *a1);
+    void LaunchFallingEffect(struct Vec2 *a1, s32 a2, s32 a3);
+    void LaunchDroppingEffect(struct Vec2 *a1, s32 a2, s32 a3, s32 a4);
 
-    void func_02054900_inline(s32 a1, u16 a2, s32 a3) {
-        mUnk_42 = 1;
+    void LaunchEffect_inline(s32 a1, u16 a2, s32 a3) {
+        mMotionKind = EFFECT_MOTION_ANGLE;
         mUnk_24 = a1;
         mUnk_28h = a2;
-        mUnk_40 = a3;
+        mIsRotatedToMotion = a3;
     }
 
-    void func_02054900_inline2(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4) {
-        mUnk_42 = 2;
+    void LaunchEffect_inline2(s32 a1, struct Vec2 a2, struct Vec2 a3, s32 a4) {
+        mMotionKind = EFFECT_MOTION_GOAL;
         mUnk_24 = a1;
         *(struct Vec2 *) &mUnk_28 = a3;
         mUnk_30h[0] = FX_Atan2Idx(a3.mY - a2.mY, a3.mX - a2.mX);
-        mUnk_40 = a4;
+        mIsRotatedToMotion = a4;
     }
 
-    void func_02054900_inline3(struct Vec2 a1, s32 a2, s32 a3, s32 a4) {
-        mUnk_42 = 8;
+    void LaunchEffect_inline3(struct Vec2 a1, s32 a2, s32 a3, s32 a4) {
+        mMotionKind = EFFECT_MOTION_DROP;
         mUnk_24 = a1.mX;
         mUnk_28 = a1.mY;
         mUnk_2c = a2;
@@ -88,69 +124,69 @@ public:
     }
 
     virtual ~CPokemonSkill();
-    virtual void func_v2(CActor *a1, s32 a2);
-    virtual void func_v3(CActor *a1, s32 a2);
-    virtual void func_v4(CActor *a1, struct Vec2 *a2);
-    virtual void func_v5(CActor *a1, struct Vec2 *a2);
-    virtual void func_v6(CActor *a1, s32 a2);
-    virtual void func_v7(CActor *a1, struct Vec2 *a2);
-    virtual void func_v8(CActor *a1, s32 a2);
-    virtual void func_v9();
-    virtual s32 func_v10(s32 a1);
-    virtual s32 func_v11(s32 a1);
-    virtual void func_v12();
-    virtual void func_v13(class CActorEffectPokemonSkill *a1);
-    virtual struct Unk02053650 *func_v14(s32 a1);
-    void func_02053038(s32 a1);
-    void func_020530b4(s32 a1);
-    void func_02053128();
-    void func_0205341c(struct Unk02053650 *a1, s32 a2);
-    void func_02053650(struct ActorData *a1, s32 a2, s32 a3);
-    s32 func_02053768(s32 a1);
-    void func_020546c4();
-    s32 func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4);
-    void func_02055bec(s32 a1, s32 a2, s32 a3, u16 a4);
-    void func_02055d44(CActor *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8);
-    void func_020542f0(CActor *a1);
-    void func_02054d8c(s32 a1);
-    Unk02055da8C *func_02055370(s32 a1);
-    void func_02052f98();
-    void func_02052e78(u32 a1, class CActorDataManage *a2);
-    void func_02053168(class CTextureVramBlock *a1, class CTextureVramBlock *a2, class CTextureVramBlock *a3);
-    void func_020532f0();
-    void func_02055e5c(struct UnkS32x4 *a1);
-    void func_02056440(struct UnkU8x2 *a1);
-    void func_0205646c(struct UnkU8x2 *a1);
-    void func_020564c0(struct UnkU8x2 *a1);
-    void func_02054e98(s32 a1);
-    void func_02054fe4(s32 a1, s32 a2, s32 a3, s32 a4);
-    Unk02055da8C *func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6);
-    void func_020559c0(s32 a1, s16 a2);
-    void func_02055b04(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6);
-    void func_0205651c(struct UnkU8x2 *a1);
-    s32 func_020560d4(Vec2 *a1);
-    s32 func_02055f40(Vec2 *a1);
-    void func_02054710(void *a1, void *a2);
+    virtual void Start(CActor *a1, s32 a2);
+    virtual void StartNow(CActor *a1, s32 a2);
+    virtual void StartTowardPoint(CActor *a1, struct Vec2 *a2);
+    virtual void StartToPoint(CActor *a1, struct Vec2 *a2);
+    virtual void StartAtAngle(CActor *a1, s32 a2);
+    virtual void StartTowardPointTwin(CActor *a1, struct Vec2 *a2);
+    virtual void StartAtScriptAngle(CActor *a1, s32 a2);
+    virtual void Stop();
+    virtual BOOL Update(s32 a1);
+    virtual BOOL ExecScript(s32 a1);
+    virtual void Draw();
+    virtual void SetEffectSortOrder(class CActorEffectPokemonSkill *a1);
+    virtual struct PokemonSkillData *GetSkillData(s32 a1);
+    void LoadSkill(s32 a1);
+    void SetSkill(s32 a1);
+    void ClearSkill();
+    void SetSkillData(struct PokemonSkillData *a1, s32 a2);
+    void CreateShadows(struct ActorData *a1, s32 a2, s32 a3);
+    BOOL HasSkillFiles(s32 a1);
+    void StartScript();
+    s32 LaunchRayEffectEx(s32 a1, s32 a2, s32 a3, u16 a4);
+    void LaunchWavingEffect(s32 a1, s32 a2, s32 a3, u16 a4);
+    void StartWithOrbitEffect(CActor *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8);
+    void ResetForStart(CActor *a1);
+    void LaunchEffectAtTarget(s32 a1);
+    PokemonSkillEffectData *LaunchRayEffect(s32 a1);
+    void Release();
+    void Init(u32 a1, class CActorDataManage *a2);
+    void LoadFilesIntoBlocks(class CTextureVramBlock *a1, class CTextureVramBlock *a2, class CTextureVramBlock *a3);
+    void DeleteSkillFiles();
+    void RemoveEffectsOutside(struct UnkS32x4 *a1);
+    void SaveFirstEffect(struct UnkU8x2 *a1);
+    void RestoreFirstEffect(struct UnkU8x2 *a1);
+    void SaveEffects(struct UnkU8x2 *a1);
+    void LaunchEffectFromFacing(s32 a1);
+    void LaunchJumpingEffectEx(s32 a1, s32 a2, s32 a3, s32 a4);
+    PokemonSkillEffectData *LaunchRayEffectAt(s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6);
+    void LaunchCurvingEffect(s32 a1, s16 a2);
+    void LaunchOrbitEffect(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6);
+    void RestoreEffects(struct UnkU8x2 *a1);
+    BOOL GetJumpLaunchPoint(Vec2 *a1);
+    BOOL GetLaunchPoint(Vec2 *a1);
+    void FinishLaunch(void *a1, void *a2);
     void func_02054e98_move(s32 a, u16 b);
     void func_02055bec_move(s32 a, s32 b, s32 c, u16 d, u16 e, s32 f);
 
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u16 mUnk_0c;
-    /* 00e */ u8 mUnk_0e;
-    /* 00f */ u8 mUnk_0f;
+    /* 004 */ s32 mAngle;
+    /* 008 */ s32 mSortOffsetY;
+    /* 00c */ u16 mSkillId;
+    /* 00e */ u8 mLoadState;
+    /* 00f */ u8 mIsRunning;
     /* 010 */ u8 pad_10[0x1];
-    /* 011 */ u8 mUnk_11;
-    /* 012 */ u16 mUnk_12;
-    /* 014 */ u8 mUnk_14;
+    /* 011 */ u8 mScriptArg;
+    /* 012 */ u16 mScriptValue;
+    /* 014 */ u8 mSecondScriptArg;
     /* 015 */ u8 pad_15[0x1];
-    /* 016 */ u8 mUnk_16;
-    /* 017 */ u8 mUnk_17;
-    /* 018 */ u8 mUnk_18;
-    /* 019 */ u8 mUnk_19;
+    /* 016 */ u8 mStartKind;
+    /* 017 */ u8 mFlags;
+    /* 018 */ u8 mFollowPointKind;
+    /* 019 */ u8 mEventBits;
     /* 01a */ u8 pad_1a[0x2];
     /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
+    /* 020 */ s32 mShadowScalePerPixel;
     /* 024 */ s32 mUnk_24;
     union {
         /* 028 */ s32 mUnk_28;
@@ -181,52 +217,52 @@ public:
     };
     /* 03c */ u16 mUnk_3c;
     /* 03e */ u16 mUnk_3e;
-    /* 040 */ u16 mUnk_40;
-    /* 042 */ u16 mUnk_42;
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ s32 mUnk_48;
-    /* 04c */ u8 mUnk_4c;
+    /* 040 */ u16 mIsRotatedToMotion;
+    /* 042 */ u16 mMotionKind;
+    /* 044 */ s32 mSpeedChangePerCall;
+    /* 048 */ s32 mSpeedLimit;
+    /* 04c */ u8 mUseSpeedChange;
     /* 04d */ u8 pad_4d[0x3];
-    /* 050 */ s32 mUnk_50;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
-    /* 05c */ u8 mUnk_5c;
+    /* 050 */ s32 mStartScale;
+    /* 054 */ s32 mEndScale;
+    /* 058 */ s32 mScaleChangePerCall;
+    /* 05c */ u8 mScaleAnimKind;
     /* 05d */ u8 pad_5d[0x3];
-    /* 060 */ u16 mUnk_60;
+    /* 060 */ u16 mAnglePerCall;
     /* 062 */ u8 pad_62[0x2];
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ u8 mUnk_6c;
-    /* 06d */ u8 mUnk_6d;
-    /* 06e */ u16 mUnk_6e;
-    /* 070 */ u8 mUnk_70;
-    /* 071 */ u8 mUnk_71;
+    /* 064 */ s32 mLaunchX;
+    /* 068 */ s32 mLaunchY;
+    /* 06c */ u8 mLaunchFlags;
+    /* 06d */ u8 mLaunchCount;
+    /* 06e */ u16 mLaunchSpriteAngle;
+    /* 070 */ u8 mShakeHeight;
+    /* 071 */ u8 mShakeFrames;
     /* 072 */ u8 pad_72[0x2];
-    /* 074 */ struct Vec2 mUnk_74;
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ CActorEffectPokemonSkill **mUnk_80;
-    /* 084 */ u8 mUnk_84;
-    /* 085 */ u8 mUnk_85;
+    /* 074 */ struct Vec2 mTargetPos;
+    /* 07c */ BOOL mHasTarget;
+    /* 080 */ CActorEffectPokemonSkill **mArrivedEffects;
+    /* 084 */ u8 mArrivedCount;
+    /* 085 */ u8 mIsScriptRunning;
     /* 086 */ u8 pad_86[0x2];
-    /* 088 */ struct CPokemonSkillScriptManage mUnk_88;
-    /* 090 */ struct ScriptBlock *mUnk_90;
-    /* 094 */ ScriptRunner mUnk_94;
-    /* 0b8 */ u8 mUnk_b8[0xc0];
-    /* 178 */ s32 mUnk_178;
-    /* 17c */ s32 mUnk_17c;
-    /* 180 */ struct Unk02053650 *mUnk_180;
-    /* 184 */ struct Unk02055da8C *mUnk_184;
-    /* 188 */ CActor *mUnk_188;
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ class CActorDataManage *mUnk_194;
-    /* 198 */ CActorEffectPokemonSkill *mUnk_198;
-    /* 19c */ CActor *mUnk_19c;
-    /* 1a0 */ CActorEffect mUnk_1a0;
+    /* 088 */ struct CPokemonSkillScriptManage mScriptManage;
+    /* 090 */ struct ScriptBlock *mScriptBlock;
+    /* 094 */ ScriptRunner mRunner;
+    /* 0b8 */ u8 mScriptStack[0xc0];
+    /* 178 */ s32 mScriptFileId;
+    /* 17c */ s32 mSeqArcTimer;
+    /* 180 */ struct PokemonSkillData *mSkillData;
+    /* 184 */ struct PokemonSkillEffectData *mEffectData;
+    /* 188 */ CActor *mOwner;
+    /* 18c */ s32 mEffectCount;
+    /* 190 */ s32 mNextEffectIndex;
+    /* 194 */ class CActorDataManage *mActorDataManage;
+    /* 198 */ CActorEffectPokemonSkill *mEffects;
+    /* 19c */ CActor *mShadows;
+    /* 1a0 */ CActorEffect mLaunchEffect;
 };
 
 class CCapturePokemonSkill : public CPokemonSkill {
 public:
     virtual ~CCapturePokemonSkill();
-    virtual struct Unk02053650 *func_v14(s32 a1);
+    virtual struct PokemonSkillData *GetSkillData(s32 a1);
 };

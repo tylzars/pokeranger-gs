@@ -22,47 +22,47 @@
 #include "fx_sincos.h"
 
 CLineBase::CLineBase() {
-    mUnk_18 = 0;
-    mUnk_1c = 0;
-    mUnk_20 = 0;
-    mUnk_24 = 0;
+    mUnk_18 = NULL;
+    mUnk_1c = NULL;
+    mUnk_20 = NULL;
+    mUnk_24 = NULL;
 }
 
 CLineBase::~CLineBase() {
     func_v3();
 }
 
-void CLineBase::func_v2(s32 a1) {
+void CLineBase::func_v2(s32 capacity) {
     func_v3();
-    mUnk_04 = a1;
+    mUnk_04 = capacity;
     mUnk_10 = 0;
     mUnk_14 = 0;
-    mUnk_18 = new Unk020524c8B[a1];
-    mUnk_1c = new s32[a1];
-    mUnk_20 = new Unk020524c8C[a1];
-    mUnk_24 = new Unk020524c8B[a1];
+    mUnk_18 = new LinePoint[capacity];
+    mUnk_1c = new s32[capacity];
+    mUnk_20 = new LineSegment[capacity];
+    mUnk_24 = new LinePoint[capacity];
 }
 
-Unk020524c8B::Unk020524c8B() {}
+LinePoint::LinePoint() {}
 
-Unk020524c8C::Unk020524c8C() {}
+LineSegment::LineSegment() {}
 
 void CLineBase::func_v3() {
-    if (mUnk_24 != 0) {
+    if (mUnk_24 != NULL) {
         delete[] mUnk_24;
-        mUnk_24 = 0;
+        mUnk_24 = NULL;
     }
-    if (mUnk_20 != 0) {
+    if (mUnk_20 != NULL) {
         delete[] mUnk_20;
-        mUnk_20 = 0;
+        mUnk_20 = NULL;
     }
-    if (mUnk_1c != 0) {
+    if (mUnk_1c != NULL) {
         delete[] mUnk_1c;
-        mUnk_1c = 0;
+        mUnk_1c = NULL;
     }
-    if (mUnk_18 != 0) {
+    if (mUnk_18 != NULL) {
         delete[] mUnk_18;
-        mUnk_18 = 0;
+        mUnk_18 = NULL;
     }
     mUnk_10 = 0;
     mUnk_14 = 0;
@@ -81,98 +81,98 @@ static inline u32 func_02052688_inline(CLineBase *a0, s32 a1) {
     return v1;
 }
 
-void CLineBase::func_v4(s32 a1, s32 a2) {
-    Vec2 v1;
+void CLineBase::AddPoint(s32 x, s32 y) {
+    Vec2 last;
     Vec2 *p1;
-    Unk020524c8C *p2;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    u32 v5;
-    s32 v6;
-    s32 v7;
+    LineSegment *segment;
+    s32 distanceX;
+    s32 distanceY;
+    s32 length;
+    u32 index;
+    s32 total;
+    s32 angleIndex;
 
     if (mUnk_08 == 0) {
-        v5 = mUnk_08++;
-        p1 = &mUnk_18[v5];
-        p1->mX = a1;
-        p1->mY = a2;
+        index = mUnk_08++;
+        p1 = &mUnk_18[index];
+        p1->mX = x;
+        p1->mY = y;
         return;
     }
-    func_02052988(&v1);
-    v2 = v1.mX - a1;
-    if (v2 < 0) {
-        v2 = -v2;
+    GetLastPoint(&last);
+    distanceX = last.mX - x;
+    if (distanceX < 0) {
+        distanceX = -distanceX;
     }
-    v3 = v1.mY - a2;
-    if (v3 < 0) {
-        v3 = -v3;
+    distanceY = last.mY - y;
+    if (distanceY < 0) {
+        distanceY = -distanceY;
     }
-    if (v2 == 0 && v3 == 0) {
-        v4 = 0;
+    if (distanceX == 0 && distanceY == 0) {
+        length = 0;
     } else {
-        v4 = ComputeApproxLength(v2, v3);
+        length = ComputeApproxLength(distanceX, distanceY);
     }
     if (mUnk_08 == mUnk_04) {
-        func_v5(1);
+        RemovePoints(1);
     }
-    v5 = func_02052688_inline(this, mUnk_08);
-    p1 = &mUnk_18[v5];
-    p1->mX = a1;
-    p1->mY = a2;
-    mUnk_1c[func_02052688_inline(this, mUnk_08 - 1)] = v4;
-    mUnk_10 += v4;
-    v6 = mUnk_14 + v4;
-    if (v6 >= 0) {
-        mUnk_14 = v6;
-        if (v6 >= 0x1869f000) {
+    index = func_02052688_inline(this, mUnk_08);
+    p1 = &mUnk_18[index];
+    p1->mX = x;
+    p1->mY = y;
+    mUnk_1c[func_02052688_inline(this, mUnk_08 - 1)] = length;
+    mUnk_10 += length;
+    total = mUnk_14 + length;
+    if (total >= 0) {
+        mUnk_14 = total;
+        if (total >= 0x1869f000) {
             mUnk_14 = 0x1869f000;
         }
     }
     mUnk_08++;
-    v5 = func_02052688_inline(this, mUnk_08 - 2);
-    p2 = &mUnk_20[v5];
-    p1 = &mUnk_18[v5];
-    p2->mUnk_00.mX = p1->mX;
-    p2->mUnk_00.mY = p1->mY;
-    p2->mUnk_08.mX = a1;
-    p2->mUnk_08.mY = a2;
-    v7 = FX_Atan2Idx(a2 - p2->mUnk_00.mY, p2->mUnk_08.mX - p2->mUnk_00.mX) >> 4;
-    p1 = &mUnk_24[v5];
-    p1->mX = FX_SinCosTable_[v7 << 1];
-    p1->mY = FX_SinCosTable_[(v7 << 1) + 1];
+    index = func_02052688_inline(this, mUnk_08 - 2);
+    segment = &mUnk_20[index];
+    p1 = &mUnk_18[index];
+    segment->mStart.mX = p1->mX;
+    segment->mStart.mY = p1->mY;
+    segment->mEnd.mX = x;
+    segment->mEnd.mY = y;
+    angleIndex = FX_Atan2Idx(y - segment->mStart.mY, segment->mEnd.mX - segment->mStart.mX) >> 4;
+    p1 = &mUnk_24[index];
+    p1->mX = FX_SinCosTable_[angleIndex << 1];
+    p1->mY = FX_SinCosTable_[(angleIndex << 1) + 1];
 }
 
-void CLineBase::func_v5(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
+void CLineBase::RemovePoints(s32 count) {
+    s32 removeCount;
+    BOOL fromOldest;
+    s32 pointCount;
+    s32 i;
+    s32 start;
 
-    v1 = a1;
-    v2 = v1 > 0;
-    v3 = mUnk_08;
-    if (v1 < 0) {
-        v1 = -v1;
+    removeCount = count;
+    fromOldest = removeCount > 0;
+    pointCount = mUnk_08;
+    if (removeCount < 0) {
+        removeCount = -removeCount;
     }
-    if (v3 < v1) {
-        func_v6();
+    if (pointCount < removeCount) {
+        Clear();
         return;
     }
-    v4 = 0;
-    while (v4 < v1) {
-        if (v2 == 0) {
-            mUnk_10 = mUnk_10 - func_v8(mUnk_08 - 2);
+    i = 0;
+    while (i < removeCount) {
+        if (fromOldest == FALSE) {
+            mUnk_10 = mUnk_10 - GetSegmentLength(mUnk_08 - 2);
         } else {
-            mUnk_10 = mUnk_10 - func_v8(0);
-            v6 = mUnk_0c + 1;
-            mUnk_0c = v6;
-            if (v6 >= mUnk_04) {
+            mUnk_10 = mUnk_10 - GetSegmentLength(0);
+            start = mUnk_0c + 1;
+            mUnk_0c = start;
+            if (start >= mUnk_04) {
                 mUnk_0c = 0;
             }
         }
-        v4++;
+        i++;
         mUnk_08 = mUnk_08 - 1;
     }
 }

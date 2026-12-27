@@ -6,4 +6,4 @@
 #include "main/code_02012314.h"
 
 class CActorEffect;
-CActorEffect *func_020523b8(s32 a0);
+CActorEffect *CreateActorEffect(s32 kind);

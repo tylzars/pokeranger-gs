@@ -225,7 +225,7 @@ void CCommuContext::func_v2(Unk0203f4a8 *a) {
         mUnk_2434->ScrollMapTo(p->GetPosition()->mX >> 12, p->GetPosition()->mY >> 12);
         gHeaps.SetCurrent(v13);
     }
-    func_02052d50();
+    RegisterPokemonSkillSyscalls();
     gBinaryFileLoadManage->Load(&mUnk_56a0, gCommuData.mQuestId + 0x464, 0, 0);
     mUnk_569c->Init(&data_ov002_021260f0);
     mUnk_569c->CreateActors();

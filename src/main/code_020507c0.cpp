@@ -61,7 +61,7 @@
 #include "main/code_02010668.h"
 
 CActorEffect::CActorEffect() {
-    mEffectKind = 0;
+    mEffectKind = EFFECT_KIND_BASE;
     for (s32 i = 0; i < 3; i++) {
         mStateData[i] = NULL;
     }

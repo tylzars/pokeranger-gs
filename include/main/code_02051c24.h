@@ -9,7 +9,7 @@
 Vec2;
 class CActorEffect;
 
-struct Unk020524c8C;
+struct LineSegment;
 
 class CLineBase {
 public:
@@ -17,13 +17,13 @@ public:
     virtual ~CLineBase();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual void func_v4(s32 a1, s32 a2);
-    virtual void func_v5(s32 a1);
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual s32 func_v8(s32 a1);
-    s32 func_02052910(Vec2 *a1, s32 a2);
-    void func_02052988(Vec2 *a1);
+    virtual void AddPoint(s32 a1, s32 a2);
+    virtual void RemovePoints(s32 a1);
+    virtual void Clear();
+    virtual s32 GetLength();
+    virtual s32 GetSegmentLength(s32 a1);
+    BOOL GetPoint(Vec2 *a1, s32 a2);
+    void GetLastPoint(Vec2 *a1);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -32,7 +32,7 @@ public:
     /* 14 */ s32 mUnk_14;
     /* 18 */ struct Vec2 *mUnk_18;
     /* 1c */ s32 *mUnk_1c;
-    /* 20 */ struct Unk020524c8C *mUnk_20;
+    /* 20 */ struct LineSegment *mUnk_20;
     /* 24 */ struct Vec2 *mUnk_24;
     /* 28 */ u8 pad_28[0x8];
 };
@@ -40,7 +40,7 @@ public:
 class CActorEffectBullet : public CActorEffect {
 public:
     CActorEffectBullet() {
-        mEffectKind = 1;
+        mEffectKind = EFFECT_KIND_BULLET;
         mMotionKind = EFFECT_MOTION_NONE;
     }
     virtual ~CActorEffectBullet() {}
@@ -54,7 +54,7 @@ public:
 class CActorEffectDirect : public CActorEffect {
 public:
     CActorEffectDirect() {
-        mEffectKind = 2;
+        mEffectKind = EFFECT_KIND_DIRECT;
     }
     virtual ~CActorEffectDirect();
     virtual void func_v2(s32 a1);
@@ -67,7 +67,7 @@ public:
 class CActorEffectExplosion : public CActorEffect {
 public:
     CActorEffectExplosion() {
-        mEffectKind = 3;
+        mEffectKind = EFFECT_KIND_EXPLOSION;
     }
     virtual ~CActorEffectExplosion();
     virtual void func_v2(s32 a1);
@@ -80,7 +80,7 @@ public:
 class CActorEffectLump : public CActorEffect {
 public:
     CActorEffectLump() {
-        mEffectKind = 4;
+        mEffectKind = EFFECT_KIND_LUMP;
     }
     virtual ~CActorEffectLump();
     virtual void func_v2(s32 a1);

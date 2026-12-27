@@ -97,7 +97,7 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             }
             if ((mUnk_94 & 1) && b != 0 && (b->mUnk_94 & 1)) {
                 Vec2 c;
-                mUnk_170.func_02052954(&c);
+                mUnk_170.GetFirstPoint(&c);
                 if (b->mUnk_170.func_ov003_020e5e70(&c) == 0) {
                     if (mUnk_159 == 1) {
                         func_ov003_020dfa94(this);

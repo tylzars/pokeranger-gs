@@ -125,10 +125,10 @@ void CFieldWildPokemon::func_ov002_020fb42c() {
         mUnk_c04 = 0;
     }
     mUnk_c04 = new CPokemonSkill;
-    mUnk_c04->func_02052e78(8, &v2->mUnk_1edc);
-    mUnk_c04->func_02053038(0x5c);
-    mUnk_c04->func_v3(this, 0);
-    mUnk_c04->mUnk_08 = -0x12c;
+    mUnk_c04->Init(8, &v2->mUnk_1edc);
+    mUnk_c04->LoadSkill(0x5c);
+    mUnk_c04->StartNow(this, 0);
+    mUnk_c04->mSortOffsetY = -0x12c;
 }
 
 s32 CFieldWildPokemon::func_ov002_020fb4dc(struct ScriptBlock *a1) {
@@ -164,7 +164,7 @@ void CFieldWildPokemon::func_v2(s32 a1) {
 
 void CFieldWildPokemon::func_v3() {
     if (mUnk_838->mUnk_3f == 1) {
-        mUnk_c04->func_v12();
+        mUnk_c04->Draw();
     }
     if (func_v38() == 0) {
         return;
@@ -256,10 +256,10 @@ void CFieldWildPokemon::func_ov002_020fb5a0(s32 a1) {
     }
     CFieldPokemon::func_v2(a1);
     if (mUnk_838->mUnk_3f == 1) {
-        mUnk_c04->func_v10(a1);
+        mUnk_c04->Update(a1);
     }
     v9 = &mUnk_c08;
-    v9->func_v10(a1);
+    v9->Update(a1);
     if ((v1->func_v16() & 0x100000) != 0) {
         return;
     }
@@ -283,11 +283,11 @@ void CFieldWildPokemon::func_ov002_020fb808() {
     sp14.mUnk_00 = v3->mX;
     sp14.mUnk_04 = v3->mY;
     sp14.mUnk_08 = v2->mUnk_800;
-    v4 = func_02056300(&mUnk_c08, &sp14);
+    v4 = FindHitSkillEffect(&mUnk_c08, &sp14);
     if (!v4) {
         v5 = mUnk_c04;
         if (v5 != 0) {
-            v4 = func_02056300(v5, &sp14);
+            v4 = FindHitSkillEffect(v5, &sp14);
         }
     }
     if (!v4) {
@@ -985,12 +985,12 @@ void CFieldWildPokemon::func_ov002_020fcc00(s32 a1) {
             if (v4 == v5 && v4 == 0) {
                 SetFacingAngle(mUnk_bb4);
                 CPokemonSkill *s0 = &mUnk_c08;
-                s0->func_v6(this, mFacingAngle);
+                s0->StartAtAngle(this, mFacingAngle);
             } else {
                 v6 = GetPosition();
                 SetFacingAngle(FX_Atan2Idx(sp0.mY - v6->mY, sp0.mX - v6->mX));
                 CPokemonSkill *s1 = &mUnk_c08;
-                s1->func_v7(this, &sp0);
+                s1->StartTowardPointTwin(this, &sp0);
             }
             mUnk_bc5 = 2;
             mUnk_bc8 = mUnk_838->mUnk_28;
@@ -1260,7 +1260,7 @@ void CFieldWildPokemon::func_ov002_020fd168(s32 a1) {
             } else if (mUnk_bc8 == 0) {
                 mUnk_bc8 = mUnk_838->mUnk_28;
                 mUnk_bc5 = 2;
-                mUnk_c08.func_v2(this, mFacingAngle);
+                mUnk_c08.Start(this, mFacingAngle);
                 if (mUnk_838->mUnk_24 >= 0) {
                     func_v5(8 << mUnk_838->mUnk_24, 0);
                 } else {

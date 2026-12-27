@@ -97,8 +97,8 @@ void CCapturePichuSupport::func_ov003_020daef8() {
     mUnk_1f2 = gCaptureData.mPlayers[0].mUnk_19;
     mUnk_1e4 = v3;
     do {
-        v4->func_02052e78(0x10, &data_ov003_0211e4dc);
-        v4->func_02053038(data_ov003_0211b044[v3]);
+        v4->Init(0x10, &data_ov003_0211e4dc);
+        v4->LoadSkill(data_ov003_0211b044[v3]);
         v4++;
         v3++;
     } while (v3 < 4);
@@ -106,7 +106,7 @@ void CCapturePichuSupport::func_ov003_020daef8() {
 
 void CCapturePichuSupport::func_ov003_020dafcc() {
     for (s32 v1 = 0; v1 < 4; v1++) {
-        mUnk_3d0[v1].func_02052f98();
+        mUnk_3d0[v1].Release();
     }
 }
 
@@ -170,15 +170,15 @@ void CCapturePichuSupport::func_v2(s32 a1) {
     CActor *v15 = &mUnk_1434;
     v15->func_v2(a1);
     for (s32 i = 0; i < 4; i++) {
-        if (mUnk_3d0[i].mUnk_0f != 0) {
-            mUnk_3d0[i].func_v10(a1);
+        if (mUnk_3d0[i].mIsRunning != FALSE) {
+            mUnk_3d0[i].Update(a1);
             if (i != 3) {
                 UnkS32x4 r;
                 r.mUnk_00 = 0;
                 r.mUnk_04 = 0;
                 r.mUnk_08 = 0x100000;
                 r.mUnk_0c = 0xc0000;
-                mUnk_3d0[i].func_02055e5c(&r);
+                mUnk_3d0[i].RemoveEffectsOutside(&r);
             }
         }
     }
@@ -196,7 +196,7 @@ void CCapturePichuSupport::func_v3() {
     CActor *v3 = &mUnk_1fc;
     v3->func_v3();
     for (s32 v5 = 0; v5 < 4; v5++) {
-        mUnk_3d0[v5].func_v12();
+        mUnk_3d0[v5].Draw();
     }
 }
 
@@ -355,10 +355,10 @@ void CCapturePichuSupport::func_ov003_020db71c() {
             mAnimSpeed = 0x1000;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
-            v2->func_v6(this, 0);
+            v2->StartAtAngle(this, 0);
             mUnk_1f4 = 2;
         case 2: {
-            if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
+            if (IsSkillScriptRunning((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != FALSE) {
                 v4 = 0x400000;
                 sp0.Init(data_ov003_0211e22c);
                 v5 = CCapturePokemonManage::Next(&sp0);
@@ -379,7 +379,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
                 if (v4 >= 0x400000) {
                     return;
                 }
-                mUnk_3d0[mUnk_1f0].mUnk_04 = mUnk_1f6;
+                mUnk_3d0[mUnk_1f0].mAngle = mUnk_1f6;
                 return;
             }
             gSoundManager.StopSeqArc(0x1aa, 0);
@@ -423,10 +423,10 @@ void CCapturePichuSupport::func_ov003_020db958() {
             mAnimSpeed = 0x1800;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
-            v2->func_v6(this, 0);
+            v2->StartAtAngle(this, 0);
             mUnk_1f4 = 2;
         case 2: {
-            if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
+            if (IsSkillScriptRunning((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != FALSE) {
                 return;
             }
             gSoundManager.StopSeqArc(0x1ab, 0);
@@ -470,10 +470,10 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
             mAnimSpeed = 0x2000;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
-            v2->func_v2(this, mFacingAngle);
+            v2->Start(this, mFacingAngle);
             mUnk_1f4 = 2;
         case 2: {
-            if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
+            if (IsSkillScriptRunning((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != FALSE) {
                 return;
             }
             gSoundManager.StopSeqArc(0x1ac, 0);
@@ -514,11 +514,11 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
             mAnimSpeed = 0x1000;
             func_v5(0x400, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
-            v2->func_v6(this, 0);
+            v2->StartAtAngle(this, 0);
             mUnk_1f4 = 2;
             break;
         case 2:
-            if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
+            if (IsSkillScriptRunning((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != FALSE) {
                 return;
             }
             mUnk_1424 = data_ov003_0211e538.mUnk_00[mUnk_1f0].mUnk_0c;
@@ -543,11 +543,11 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
     CCapturePokemonManage *v2 = data_ov003_0211e22c_inline();
     CCaptureCommandManage *v4 = data_ov003_0211e234;
     for (s32 i = 0; i < 4; i++) {
-        if (self->mUnk_3d0[i].mUnk_0f != 0) {
+        if (self->mUnk_3d0[i].mIsRunning != FALSE) {
             s32 j;
-            s32 n = self->mUnk_3d0[i].mUnk_18c;
+            s32 n = self->mUnk_3d0[i].mEffectCount;
             for (j = 0; j < n; j++) {
-                CActorEffectPokemonSkill *v9 = j < self->mUnk_3d0[i].mUnk_18c ? &self->mUnk_3d0[i].mUnk_198[j] : 0;
+                CActorEffectPokemonSkill *v9 = j < self->mUnk_3d0[i].mEffectCount ? &self->mUnk_3d0[i].mEffects[j] : 0;
                 s32 v8 = 0;
                 s32 v10 = v9->mEffectState;
                 if (v10 != EFFECT_STATE_NONE && v10 != EFFECT_STATE_DONE) {
@@ -582,7 +582,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                                 if (v27 < 1) {
                                     v27 = 1;
                                 }
-                                v4->func_ov003_020d15cc(0, (u8) self->mUnk_3d0[i].mUnk_0c, (u8) (1 << k), v27,
+                                v4->func_ov003_020d15cc(0, (u8) self->mUnk_3d0[i].mSkillId, (u8) (1 << k), v27,
                                                         data_ov003_0211e538.mUnk_00[i].mUnk_01,
                                                         data_ov003_0211e538.mUnk_00[i].mUnk_02);
                             }
@@ -601,13 +601,13 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
 
 void CCapturePichuSupport::func_ov003_020dbfcc() {
     for (s32 i = 0; i < 4; i++) {
-        mUnk_3d0[i].mUnk_74.mX = -0x100000;
-        mUnk_3d0[i].mUnk_74.mY = 0xf0000;
-        mUnk_3d0[i].mUnk_7c = 1;
-        if (mUnk_3d0[i].mUnk_0f != 0) {
-            s32 n = mUnk_3d0[i].mUnk_18c;
+        mUnk_3d0[i].mTargetPos.mX = -0x100000;
+        mUnk_3d0[i].mTargetPos.mY = 0xf0000;
+        mUnk_3d0[i].mHasTarget = TRUE;
+        if (mUnk_3d0[i].mIsRunning != FALSE) {
+            s32 n = mUnk_3d0[i].mEffectCount;
             for (s32 j = 0; j < n; j++) {
-                CActorEffectPokemonSkill *v8 = j < mUnk_3d0[i].mUnk_18c ? &mUnk_3d0[i].mUnk_198[j] : 0;
+                CActorEffectPokemonSkill *v8 = j < mUnk_3d0[i].mEffectCount ? &mUnk_3d0[i].mEffects[j] : 0;
                 s32 v7 = 0;
                 s32 v9 = v8->mEffectState;
                 if (v9 != EFFECT_STATE_NONE && v9 != EFFECT_STATE_DONE) {
@@ -617,7 +617,7 @@ void CCapturePichuSupport::func_ov003_020dbfcc() {
                     v8->StopEffect(0);
                 }
             }
-            mUnk_3d0[i].func_02054620();
+            mUnk_3d0[i].StopScript();
         }
     }
 }

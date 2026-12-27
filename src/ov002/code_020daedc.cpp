@@ -134,7 +134,7 @@ void CFieldActorEffectManage::func_v3() {
     } while (v6 < ((mCapacity + 0x1f) >> 5));
 }
 
-CActorEffect *CFieldActorEffectManage::func_v9(s32 a1) {
+CActorEffect *CFieldActorEffectManage::AddEffect(s32 a1) {
     CActorEffect *v1;
     s32 v2;
     s32 *v3;
@@ -142,7 +142,7 @@ CActorEffect *CFieldActorEffectManage::func_v9(s32 a1) {
     s32 v5;
     s32 *v6;
 
-    v1 = CActorEffectManage::func_v9(a1);
+    v1 = CActorEffectManage::AddEffect(a1);
     v2 = FindActorIndex(this, v1);
     if (v2 >= 0) {
         v3 = mUnk_14;

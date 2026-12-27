@@ -45,4 +45,4 @@ public:
     /* 4000 */ s32 mUnk_4000;
 };
 
-s32 func_02054708(struct Unk02054708 *a0);
+BOOL IsSkillScriptRunning(struct Unk02054708 *skill);

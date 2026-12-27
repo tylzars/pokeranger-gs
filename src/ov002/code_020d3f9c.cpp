@@ -319,7 +319,7 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
         mUnk_2184->func_0205a6a4(1, 0);
     }
     mUnk_22b8 = 0xffff;
-    func_02052d50();
+    RegisterPokemonSkillSyscalls();
     mUnk_21b8 = 0;
     mUnk_22fc.mUnk_24 = 0;
     mUnk_22fc.mUnk_28 = 0;
@@ -1293,7 +1293,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                     p->mUnk_5e0.Disable();
                 }
                 if (mUnk_22ba == 1 && (d->mUnk_12 & 0x10) != 0) {
-                    CActorEffect *t = mUnk_22fc.func_v9(0);
+                    CActorEffect *t = mUnk_22fc.AddEffect(EFFECT_KIND_BASE);
 
                     t->SetStateData(1, mUnk_22c4.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
                     p->mUnk_5b0[0] = t;
@@ -1362,8 +1362,8 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                 p->mUnk_a9c = &mUnk_22bc;
                 p->func_ov002_020fa070(0);
                 p->func_v36(k);
-                p->mUnk_c08.func_02052e78(1, &mUnk_1edc);
-                p->mUnk_c08.mUnk_17 |= 0x10;
+                p->mUnk_c08.Init(1, &mUnk_1edc);
+                p->mUnk_c08.mFlags |= SKILL_FLAG_SORT_LOWER;
                 p->mUnk_1014 = e->mUnk_0e;
                 p->mUnk_1016 = e->mUnk_10;
                 p->mUnk_1018 = e->mUnk_12;
@@ -1387,8 +1387,8 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                     case 3:
                     case 9:
                     case 16:
-                        p->mUnk_c08.func_02053038(d->mUnk_42);
-                        p->mUnk_c08.func_02053650(m, 1, 0);
+                        p->mUnk_c08.LoadSkill(d->mUnk_42);
+                        p->mUnk_c08.CreateShadows(m, 1, 0);
                     case 1:
                     case 2:
                     case 5:
@@ -1410,7 +1410,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                         if (p->mUnk_bc0 == 7) {
                             f++;
                         }
-                        t = mUnk_22fc.func_v9(0);
+                        t = mUnk_22fc.AddEffect(EFFECT_KIND_BASE);
                         t->SetStateData(1, mUnk_1edc.FindOrLoadData(f, 1, 5, 0, 0, 0, 0, 0, 0));
                         t->mUsesFixedSortKey = 1;
                         t->StartEffect(0, -1, 0);
@@ -1496,7 +1496,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                         case 0xf1:
                         case 0x17d: {
                             struct UnkS16x3 *w1;
-                            CActorEffect *t = mUnk_22fc.func_v9(0);
+                            CActorEffect *t = mUnk_22fc.AddEffect(EFFECT_KIND_BASE);
 
                             t->SetStateData(1, mUnk_22c4.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
                             p->mUnk_5b0[0] = t;
@@ -1521,7 +1521,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                         case 0x6a: {
                             for (s32 i1 = 0; i1 < 2; i1++) {
                                 struct UnkS16x3 *w1;
-                                CActorEffect *t = mUnk_22fc.func_v9(0);
+                                CActorEffect *t = mUnk_22fc.AddEffect(EFFECT_KIND_BASE);
 
                                 t->SetStateData(1, mUnk_22c4.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
                                 p->mUnk_5b0[i1] = t;

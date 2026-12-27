@@ -18,4 +18,4 @@ extern CFieldWildPokemonManage data_ov002_0212992c;
 extern CFieldNpcManage data_ov002_02129960;
 extern struct CFieldUpper data_ov002_02129980;
 
-void func_02052d50();
+void RegisterPokemonSkillSyscalls();

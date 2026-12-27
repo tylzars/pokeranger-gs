@@ -57,7 +57,7 @@ struct Unk02056f20B {
 
 class CFieldWildPokemon : public CFieldPokemon {
 public:
-    void func_0205646c(struct Unkov002_020fe91cU *a1);
+    void RestoreFirstEffect(struct Unkov002_020fe91cU *a1);
     void func_ov002_020fbb40(s32 a1);
     void func_ov002_020fc0fc(s32 a1);
     void func_ov002_020fc0fc_inline(s32 a1, s32 a2) {
@@ -208,6 +208,6 @@ public:
     /* 1028 */ s32 mUnk_1028;
 };
 
-CActorEffectPokemonSkill *func_02056300(CPokemonSkill *a0, struct UnkS32x3 *a1);
-void func_020565c4(s32 a0, CCaptureActorDataManage *a1);
+CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct UnkS32x3 *circle);
+void RequestCaptureSkillFiles(s32 skillId, CCaptureActorDataManage *manage);
 void **func_02056704(void **a0);

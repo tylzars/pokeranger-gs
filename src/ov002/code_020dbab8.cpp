@@ -93,7 +93,7 @@ CFieldTargetClearState::CFieldTargetClearState()
 
 void CFieldTargetClearState::func_v0(CFieldContext *a1) {
     func_ov002_020dd878();
-    data_020bd2c4.func_02056818();
+    data_020bd2c4.LoadTargetClearSkillTable();
     mUnk_7a8 = a1->mUnk_1f20;
     mUnk_574 = 0;
     a1->mUnk_1df8 = this;
@@ -295,9 +295,9 @@ void CFieldTargetClearState::func_v3() {
     s32 v5 = (s32) mUnk_85c;
     v6 = 0;
     do {
-        if (((CFieldTargetClearState *) v1)->mUnk_85c[0].mUnk_0f == 1) {
+        if (((CFieldTargetClearState *) v1)->mUnk_85c[0].mIsRunning == TRUE) {
             CPokemonSkill *v7 = (CCapturePokemonSkill *) v5;
-            v7->func_v12();
+            v7->Draw();
         }
         v1 += 0x40c;
         v5 += 0x40c;
@@ -318,7 +318,7 @@ void CFieldTargetClearState::func_v4(CFieldContext *a1) {
     mUnk_7b0.func_ov002_020d3f64();
     gEnvEffectManage.mCache.mUsedActorCount = 0;
     gEnvEffectManage.mCache.mActorManage.RemoveAllActors();
-    data_020bd2c4.func_02056808();
+    data_020bd2c4.ReleaseExtraSkillTable();
     mUnk_2e4.Unload();
 }
 
@@ -1189,8 +1189,8 @@ void CFieldTargetClearState::func_ov002_020ddd6c(s32 a1, s32 a2) {
                 v4->mUnk_f0[a1].mUnk_04 = data_ov002_0211fa38[v4->mUnk_f0[a1].mUnk_00];
             } else if (a2 == 0x10) {
                 Unk020031acB v3(mUnk_350.mUnk_50[a1].mUnk_20);
-                mUnk_85c[a1].mUnk_08 = mUnk_2cc;
-                mUnk_85c[a1].func_v5(v2, &v3);
+                mUnk_85c[a1].mSortOffsetY = mUnk_2cc;
+                mUnk_85c[a1].StartToPoint(v2, &v3);
             }
             mUnk_350.mUnk_f0[a1].mUnk_10 = 1;
             v2->SetPosition(v1->GetPosition());
@@ -1305,8 +1305,8 @@ void CFieldTargetClearState::func_ov002_020de014() {
             v1->mUnk_02++;
         }
         if (v4 == 1) {
-            if (func_02055e38(&mUnk_85c[i]) == 1) {
-                mUnk_85c[i].func_v9();
+            if (DoesSkillMoveUser(&mUnk_85c[i]) == TRUE) {
+                mUnk_85c[i].Stop();
             }
             func_ov002_020ddd6c(i, 1);
             v1->mUnk_10 = 0;
@@ -1316,9 +1316,9 @@ void CFieldTargetClearState::func_ov002_020de014() {
             v9.mY = (data_020c20bc_inline(0x14) - 10) << 0xc;
             v9.mX += mUnk_350.mUnk_50[i].mUnk_20.mX;
             v9.mY += mUnk_350.mUnk_50[i].mUnk_20.mY;
-            mUnk_85c[i].mUnk_74.mX = v9.mX;
-            mUnk_85c[i].mUnk_74.mY = v9.mY;
-            mUnk_85c[i].mUnk_7c = 1;
+            mUnk_85c[i].mTargetPos.mX = v9.mX;
+            mUnk_85c[i].mTargetPos.mY = v9.mY;
+            mUnk_85c[i].mHasTarget = TRUE;
         } else {
             v1->mUnk_0a++;
         }
@@ -1495,8 +1495,8 @@ void CFieldTargetClearState::func_ov002_020de6a4() {
     mUnk_28bc.Release();
     mUnk_28bc.Init(7);
     for (v2 = 0; v2 < 8; v2++) {
-        mUnk_85c[v2].func_02052e78(5, &mUnk_28bc);
-        mUnk_85c[v2].func_02053038((u16) mUnk_98[v2]);
+        mUnk_85c[v2].Init(5, &mUnk_28bc);
+        mUnk_85c[v2].LoadSkill((u16) mUnk_98[v2]);
     }
 }
 
@@ -1508,7 +1508,7 @@ void CFieldTargetClearState::func_ov002_020de71c() {
 
     CCapturePokemonSkill *v1 = mUnk_85c;
     for (v2 = 0; v2 < 8; v2++) {
-        v1->func_02052f98();
+        v1->Release();
         v1++;
     }
     mUnk_28bc.Release();
@@ -1540,17 +1540,17 @@ void CFieldTargetClearState::func_ov002_020de7f0() {
             struct Unkov002_020ddf3cB &v1 = mUnk_350.mUnk_f0[i];
             if (v1.mUnk_00 >= 1) {
                 CCapturePokemonSkill *b = &mUnk_85c[i];
-                b->func_v10(1);
+                b->Update(1);
                 s32 found = 0;
-                for (s32 j = 0; j < b->mUnk_84; j++) {
-                    if (b->mUnk_80[j]) {
+                for (s32 j = 0; j < b->mArrivedCount; j++) {
+                    if (b->mArrivedEffects[j]) {
                         found = 1;
-                        Unk020031acB pos __attribute__((aligned(4))) = *b->mUnk_80[j]->GetPosition();
+                        Unk020031acB pos __attribute__((aligned(4))) = *b->mArrivedEffects[j]->GetPosition();
                         func_ov002_020df450(i, &pos);
                     }
                 }
                 if (!found) {
-                    if (mUnk_350.mUnk_f0[i].mUnk_0c == 0 && (mUnk_85c[i].mUnk_19 & 2) != 0) {
+                    if (mUnk_350.mUnk_f0[i].mUnk_0c == 0 && (mUnk_85c[i].mEventBits & SKILL_EVENT_ENDED) != 0) {
                         func_ov002_020df450(i, 0);
                     }
                     if (v1.mUnk_00 == 1) {

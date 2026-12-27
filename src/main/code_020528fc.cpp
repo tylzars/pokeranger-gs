@@ -54,20 +54,20 @@
 
 UnkStruct_020bd2c4 data_020bd2c4;
 
-u16 data_020a833c[18] = {0x10d, 0x10e, 0x116, 0x119, 0x11e, 0x11f, 0x129, 0x136, 0x12f,
-                         0x132, 0x17a, 0x17d, 0x180, 0x186, 0x18f, 0x19e, 0x1a4, 0xffff};
+u16 gRepeatedSeqArcIndices[18] = {0x10d, 0x10e, 0x116, 0x119, 0x11e, 0x11f, 0x129, 0x136, 0x12f,
+                                  0x132, 0x17a, 0x17d, 0x180, 0x186, 0x18f, 0x19e, 0x1a4, 0xffff};
 
-const UnkStruct_0209c49c data_0209c49c = {{{3, 0x201, 3, 0x201},
-                                           {0x1800, 0x6800, 0x9800, 0xe800},
-                                           {0x1800, 0x6800, 0x9800, 0xe800},
-                                           {0x1800, 0x6800, 0x9800, 0xe800},
-                                           {0x1800, 0x6800, 0x9800, 0xe800},
-                                           {0x1800, 0x6800, 0x9800, 0xe800},
-                                           {0x1800, 0x6800, 0x9800, 0xe800},
-                                           {0x1800, 0x6800, 0x9800, 0xe800},
-                                           {0x1800, 0x6800, 0x9800, 0xe800}}};
+const UnkStruct_0209c49c gSkillLaunchAngleTable = {{{3, 0x201, 3, 0x201},
+                                                    {0x1800, 0x6800, 0x9800, 0xe800},
+                                                    {0x1800, 0x6800, 0x9800, 0xe800},
+                                                    {0x1800, 0x6800, 0x9800, 0xe800},
+                                                    {0x1800, 0x6800, 0x9800, 0xe800},
+                                                    {0x1800, 0x6800, 0x9800, 0xe800},
+                                                    {0x1800, 0x6800, 0x9800, 0xe800},
+                                                    {0x1800, 0x6800, 0x9800, 0xe800},
+                                                    {0x1800, 0x6800, 0x9800, 0xe800}}};
 
-s32 data_020a8360[168] = {
+s32 gPokemonSkillScriptFileIds[168] = {
     0x5e9, 0x5ea, 0x5eb, 0x5ec, 0x5ed, 0x5ee, 0x5ef, 0x5f0, 0x5f7, 0x5f1, 0x5f2, 0x5f3, 0x5f4, 0x5f5, 0x5f6, 0x5f8,
     0x5f9, 0x5fa, 0x5fb, 0x5fc, 0x5fd, 0x5fe, 0x5ff, 0x600, 0x601, 0x602, 0x603, 0x604, 0x605, 0x606, 0x607, 0x608,
     0x609, 0x60a, 0x60b, 0x60c, 0x60d, 0x60e, 0x60f, 0x610, 0x611, 0x612, 0x613, 0x614, 0x615, 0x616, 0x617, 0x618,
@@ -80,987 +80,995 @@ s32 data_020a8360[168] = {
     0x67b, 0x67c, 0x67d, 0x67e, 0x67f, 0x680, 0x681, 0x682, 0x683, 0x684, 0x685, 0x686, 0x687, 0x688, 0x689, 0x68a,
     0x68b, 0x68c, 0x68d, 0x68e, 0x690, 0x691, 0x692, 0x693};
 
-void CLineBase::func_v6() {
+void CLineBase::Clear() {
     mUnk_0c = 0;
     mUnk_08 = 0;
     mUnk_10 = 0;
 }
 
-s32 CLineBase::func_02052910(Vec2 *a1, s32 a2) {
-    u32 v1;
+BOOL CLineBase::GetPoint(Vec2 *out, s32 position) {
+    u32 index;
 
-    if (a2 >= mUnk_08) {
-        return 0;
+    if (position >= mUnk_08) {
+        return FALSE;
     }
-    v1 = a2 + mUnk_0c;
-    if (v1 >= mUnk_04) {
-        v1 -= mUnk_04;
+    index = position + mUnk_0c;
+    if (index >= mUnk_04) {
+        index -= mUnk_04;
     }
-    *a1 = mUnk_18[v1];
-    return 1;
+    *out = mUnk_18[index];
+    return TRUE;
 }
 
-s32 CCaptureStylerLine::func_02052954(struct Vec2 *a1) {
-    struct Vec2 *v1;
-    s32 v2;
+BOOL CCaptureStylerLine::GetFirstPoint(struct Vec2 *out) {
+    struct Vec2 *points;
+    s32 start;
 
     if (CLineBase::mUnk_08 == 0) {
-        return 0;
+        return FALSE;
     }
-    v1 = CLineBase::mUnk_18;
-    v2 = mUnk_0c;
+    points = CLineBase::mUnk_18;
+    start = mUnk_0c;
     struct P2s32 {
         s32 x, y;
     };
-    *(P2s32 *) a1 = *(P2s32 *) &v1[v2].mX;
-    return 1;
+    *(P2s32 *) out = *(P2s32 *) &points[start].mX;
+    return TRUE;
 }
 
-void CLineBase::func_02052988(Vec2 *a1) {
-    func_02052910(a1, mUnk_08 - 1);
+void CLineBase::GetLastPoint(Vec2 *out) {
+    GetPoint(out, mUnk_08 - 1);
 }
 
-s32 CLineBase::func_v7() {
+s32 CLineBase::GetLength() {
     return mUnk_10;
 }
 
-s32 CLineBase::func_v8(s32 a1) {
-    u32 v1;
-    u32 v2;
-    s32 *v3;
+s32 CLineBase::GetSegmentLength(s32 position) {
+    u32 index;
+    u32 capacity;
+    s32 *lengths;
 
-    v1 = a1 + mUnk_0c;
-    v2 = mUnk_04;
-    v3 = mUnk_1c;
-    if (v1 >= v2) {
-        v1 -= v2;
+    index = position + mUnk_0c;
+    capacity = mUnk_04;
+    lengths = mUnk_1c;
+    if (index >= capacity) {
+        index -= capacity;
     }
-    return v3[v1];
+    return lengths[index];
 }
 
-s32 func_020529c4(s32 a0) {
-    return data_020a8360[a0];
+s32 GetPokemonSkillScriptFileId(s32 scriptIndex) {
+    return gPokemonSkillScriptFileIds[scriptIndex];
 }
 
-s32 func_020529d4(s32 a0) {
-    s32 v1;
-    s32 v2;
+BOOL IsRepeatedSeqArc(s32 seqArcIndex) {
+    s32 i;
+    s32 entry;
 
-    for (v1 = 0; v1 < 0x18; v1++) {
-        v2 = data_020a833c[v1];
-        if (a0 == v2) {
-            return 1;
+    for (i = 0; i < 0x18; i++) {
+        entry = gRepeatedSeqArcIndices[i];
+        if (seqArcIndex == entry) {
+            return TRUE;
         }
-        if (v2 == 0xffff) {
-            return 0;
+        if (entry == 0xffff) {
+            return FALSE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-CPokemonSkillScriptManage::CPokemonSkillScriptManage() : mUnk_04(0) {}
+CPokemonSkillScriptManage::CPokemonSkillScriptManage() : mSlots(NULL) {}
 
 CPokemonSkillScriptManage::~CPokemonSkillScriptManage() {
-    func_02052b14();
+    Release();
 }
 
-void CPokemonSkillScriptManage::func_02052a7c() {
-    struct Unk02052b14 *v2;
+void CPokemonSkillScriptManage::Init() {
+    struct Unk02052b14 *slots;
 
-    if (mUnk_04 != 0) {
-        delete[] mUnk_04;
-        mUnk_04 = 0;
+    if (mSlots != NULL) {
+        delete[] mSlots;
+        mSlots = NULL;
     }
-    v2 = new Unk02052b14[1];
-    mUnk_04 = v2;
-    v2->mUnk_00 = 0;
+    slots = new Unk02052b14[1];
+    mSlots = slots;
+    slots->mUnk_00 = 0;
 }
 
 Unk02052b14::~Unk02052b14() {}
 
 Unk02052b14::Unk02052b14() {}
 
-s32 CPokemonSkillScriptManage::func_02052b14() {
-    s32 v1;
-    struct Unk02052b14 *v2;
-    s32 v3;
-    struct Unk02052b14 *v4;
-    s32 v5;
+BOOL CPokemonSkillScriptManage::Release() {
+    s32 i;
+    struct Unk02052b14 *slots;
+    BOOL isIdle;
+    struct Unk02052b14 *slot;
+    s32 state;
 
-    if (mUnk_04) {
-        for (v1 = 0; v1 < 1; v1++) {
-            v2 = mUnk_04;
-            if (v2[v1].mUnk_00 != 0) {
-                v2[v1].mUnk_00 = 0;
+    if (mSlots) {
+        for (i = 0; i < 1; i++) {
+            slots = mSlots;
+            if (slots[i].mUnk_00 != 0) {
+                slots[i].mUnk_00 = 0;
             }
-            v4 = &mUnk_04[v1];
-            v3 = 1;
-            v5 = v4->mUnk_04.mUnk_14;
-            if (v5 != 5 && v5 != 0) {
-                v3 = 0;
+            slot = &mSlots[i];
+            isIdle = TRUE;
+            state = slot->mUnk_04.mUnk_14;
+            if (state != 5 && state != 0) {
+                isIdle = FALSE;
             }
-            if (v3 == 0) {
-                return 0;
+            if (isIdle == FALSE) {
+                return FALSE;
             }
-            v4->mUnk_04.Unload();
+            slot->mUnk_04.Unload();
         }
-        if (mUnk_04 != 0) {
-            delete[] mUnk_04;
-            mUnk_04 = 0;
+        if (mSlots != NULL) {
+            delete[] mSlots;
+            mSlots = NULL;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 static inline BOOL Idle_i(struct Unk02052b14 *p) {
     return p->mUnk_04.mUnk_14 == 5 || p->mUnk_04.mUnk_14 == 0;
 }
 
-s32 CPokemonSkillScriptManage::func_02052bbc(s32 a1, s32 a2) {
-    struct Unk02052b14 *items = mUnk_04;
-    if (items[a1].mUnk_00 != 0) {
-        if (!Idle_i(&items[a1])) {
+s32 CPokemonSkillScriptManage::LoadScript(s32 index, s32 fileId) {
+    struct Unk02052b14 *items = mSlots;
+    if (items[index].mUnk_00 != 0) {
+        if (!Idle_i(&items[index])) {
             return 0;
         }
-        items[a1].mUnk_04.Unload();
+        items[index].mUnk_04.Unload();
     }
-    gBinaryFileLoadManage->Load(&mUnk_04[a1].mUnk_04, a2, 0, 0);
+    gBinaryFileLoadManage->Load(&mSlots[index].mUnk_04, fileId, NULL, 0);
     return 0;
 }
 
-s32 CPokemonSkillScriptManage::func_02052c50() {
-    s32 v1;
-    s32 v2;
-    struct Unk02052b14 *v3;
-    s32 v4;
+BOOL CPokemonSkillScriptManage::UnloadScripts() {
+    s32 i;
+    BOOL isIdle;
+    struct Unk02052b14 *slot;
+    s32 state;
 
-    if (mUnk_04) {
-        for (v1 = 0; v1 < 1; v1++) {
-            mUnk_04[v1].mUnk_00 = 0;
-            v2 = 1;
-            v3 = &mUnk_04[v1];
-            v4 = v3->mUnk_04.mUnk_14;
-            if (v4 != 5 && v4 != 0) {
-                v2 = 0;
+    if (mSlots) {
+        for (i = 0; i < 1; i++) {
+            mSlots[i].mUnk_00 = 0;
+            isIdle = TRUE;
+            slot = &mSlots[i];
+            state = slot->mUnk_04.mUnk_14;
+            if (state != 5 && state != 0) {
+                isIdle = FALSE;
             }
-            if (v2 == 0) {
-                return 0;
+            if (isIdle == FALSE) {
+                return FALSE;
             }
-            v3->mUnk_04.Unload();
+            slot->mUnk_04.Unload();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 static inline BOOL Done_i(struct Unk02052b14 *p) {
     return p->mUnk_04.mUnk_14 == 5;
 }
-ScriptBlock *CPokemonSkillScriptManage::func_02052cc4(s32 a1) {
+ScriptBlock *CPokemonSkillScriptManage::GetScriptBlock(s32 fileId) {
     for (s32 i = 0; i < 1; i++) {
-        if (a1 == mUnk_04[i].mUnk_04.mUnk_10) {
-            if (mUnk_04[i].mUnk_00 == 0 && Done_i(&mUnk_04[i])) {
-                mUnk_04[i].mUnk_00 = 1;
+        if (fileId == mSlots[i].mUnk_04.mUnk_10) {
+            if (mSlots[i].mUnk_00 == 0 && Done_i(&mSlots[i])) {
+                mSlots[i].mUnk_00 = 1;
             }
-            if (mUnk_04[i].mUnk_00 != 0) {
-                return (&mUnk_04[i].mUnk_04)->GetScriptBlock();
+            if (mSlots[i].mUnk_00 != 0) {
+                return (&mSlots[i].mUnk_04)->GetScriptBlock();
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
-void func_02052d50(void) {
+void RegisterPokemonSkillSyscalls(void) {
     SetSyscallPage(9, data_020a8730);
 }
 
-CPokemonSkill::CPokemonSkill() : mUnk_80(0), mUnk_19c(0) {}
+CPokemonSkill::CPokemonSkill() : mArrivedEffects(NULL), mShadows(NULL) {}
 
 CPokemonSkill::~CPokemonSkill() {
-    func_02052f98();
+    Release();
 }
 
-void CPokemonSkill::func_02052e78(u32 a1, CActorDataManage *a2) {
-    u32 v1;
+void CPokemonSkill::Init(u32 effectCount, CActorDataManage *actorDataManage) {
+    u32 i;
 
-    func_02052f98();
-    mUnk_18c = a1;
-    mUnk_190 = 0;
-    mUnk_198 = new CActorEffectPokemonSkill[a1];
-    mUnk_80 = new CActorEffectPokemonSkill *[a1];
-    v1 = 0;
-    mUnk_84 = v1;
-    for (; v1 < a1; v1++) {
-        mUnk_198[v1].mUnk_08 = v1;
-        mUnk_80[v1] = 0;
+    Release();
+    mEffectCount = effectCount;
+    mNextEffectIndex = 0;
+    mEffects = new CActorEffectPokemonSkill[effectCount];
+    mArrivedEffects = new CActorEffectPokemonSkill *[effectCount];
+    i = 0;
+    mArrivedCount = i;
+    for (; i < effectCount; i++) {
+        mEffects[i].mUnk_08 = i;
+        mArrivedEffects[i] = NULL;
     }
-    mUnk_194 = a2;
-    mUnk_0e = 0;
-    mUnk_19 = 0;
-    mUnk_17 = 0;
-    mUnk_08 = 0;
-    mUnk_18 = 0;
-    mUnk_1a0.SetData(0, 0);
-    mUnk_90 = 0;
-    mUnk_94.func_02065940(mUnk_b8, 0x30);
-    mUnk_88.func_02052a7c();
-    mUnk_85 = 0;
+    mActorDataManage = actorDataManage;
+    mLoadState = SKILL_LOAD_NONE;
+    mEventBits = 0;
+    mFlags = 0;
+    mSortOffsetY = 0;
+    mFollowPointKind = 0;
+    mLaunchEffect.SetData(NULL, NULL);
+    mScriptBlock = NULL;
+    mRunner.func_02065940(mScriptStack, 0x30);
+    mScriptManage.Init();
+    mIsScriptRunning = FALSE;
 }
 
-void CPokemonSkill::func_02052f98() {
-    CActor *v2;
+void CPokemonSkill::Release() {
+    CActor *shadows;
 
-    mUnk_42 = 0;
-    mUnk_40 = 1;
-    mUnk_44 = 0;
-    mUnk_48 = 0;
-    mUnk_4c = 0;
-    mUnk_5c = 0;
-    mUnk_60 = 0;
-    mUnk_88.func_02052b14();
-    if (mUnk_80 != 0) {
-        delete mUnk_80;
-        mUnk_80 = 0;
+    mMotionKind = EFFECT_MOTION_NONE;
+    mIsRotatedToMotion = TRUE;
+    mSpeedChangePerCall = 0;
+    mSpeedLimit = 0;
+    mUseSpeedChange = FALSE;
+    mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
+    mAnglePerCall = 0;
+    mScriptManage.Release();
+    if (mArrivedEffects != NULL) {
+        delete mArrivedEffects;
+        mArrivedEffects = NULL;
     }
-    v2 = mUnk_19c;
-    if (v2) {
-        delete[] v2;
-        mUnk_19c = 0;
+    shadows = mShadows;
+    if (shadows) {
+        delete[] shadows;
+        mShadows = NULL;
     }
-    if (mUnk_198 == 0) {
+    if (mEffects == NULL) {
         return;
     }
-    delete[] mUnk_198;
-    mUnk_198 = 0;
+    delete[] mEffects;
+    mEffects = NULL;
 }
 
-void CPokemonSkill::func_02053038(s32 a1) {
-    if (a1 == 0xffff) {
-        a1 = 1;
+void CPokemonSkill::LoadSkill(s32 skillId) {
+    if (skillId == 0xffff) {
+        skillId = 1;
     }
-    mUnk_42 = 0;
-    mUnk_40 = 1;
-    mUnk_44 = 0;
-    mUnk_48 = 0;
-    mUnk_4c = 0;
-    mUnk_5c = 0;
-    mUnk_60 = 0;
-    mUnk_0c = a1;
-    mUnk_180 = func_v14(a1);
-    mUnk_85 = 0;
-    if (mUnk_0c == 0) {
+    mMotionKind = EFFECT_MOTION_NONE;
+    mIsRotatedToMotion = TRUE;
+    mSpeedChangePerCall = 0;
+    mSpeedLimit = 0;
+    mUseSpeedChange = FALSE;
+    mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
+    mAnglePerCall = 0;
+    mSkillId = skillId;
+    mSkillData = GetSkillData(skillId);
+    mIsScriptRunning = FALSE;
+    if (mSkillId == 0) {
         return;
     }
-    func_0205341c(mUnk_180, 1);
+    SetSkillData(mSkillData, 1);
 }
 
-void CPokemonSkill::func_020530b4(s32 a1) {
-    if (a1 == 0xffff) {
-        a1 = 1;
+void CPokemonSkill::SetSkill(s32 skillId) {
+    if (skillId == 0xffff) {
+        skillId = 1;
     }
-    mUnk_42 = 0;
-    mUnk_40 = 1;
-    mUnk_44 = 0;
-    mUnk_48 = 0;
-    mUnk_4c = 0;
-    mUnk_5c = 0;
-    mUnk_60 = 0;
-    mUnk_0c = a1;
-    mUnk_180 = func_v14(a1);
-    if (mUnk_0c == 0) {
+    mMotionKind = EFFECT_MOTION_NONE;
+    mIsRotatedToMotion = TRUE;
+    mSpeedChangePerCall = 0;
+    mSpeedLimit = 0;
+    mUseSpeedChange = FALSE;
+    mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
+    mAnglePerCall = 0;
+    mSkillId = skillId;
+    mSkillData = GetSkillData(skillId);
+    if (mSkillId == 0) {
         return;
     }
-    func_0205341c(mUnk_180, 0);
+    SetSkillData(mSkillData, 0);
 }
 
-void CPokemonSkill::func_02053128() {
-    mUnk_42 = 0;
-    mUnk_40 = 1;
-    mUnk_44 = 0;
-    mUnk_48 = 0;
-    mUnk_4c = 0;
-    mUnk_5c = 0;
-    mUnk_60 = 0;
-    mUnk_0c = 0;
-    mUnk_180 = 0;
-    mUnk_184 = 0;
-    mUnk_88.func_02052c50();
+void CPokemonSkill::ClearSkill() {
+    mMotionKind = EFFECT_MOTION_NONE;
+    mIsRotatedToMotion = TRUE;
+    mSpeedChangePerCall = 0;
+    mSpeedLimit = 0;
+    mUseSpeedChange = FALSE;
+    mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
+    mAnglePerCall = 0;
+    mSkillId = 0;
+    mSkillData = NULL;
+    mEffectData = NULL;
+    mScriptManage.UnloadScripts();
 }
 
-void CPokemonSkill::func_02053168(class CTextureVramBlock *a1, class CTextureVramBlock *a2,
-                                  class CTextureVramBlock *a3) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CPokemonSkill::LoadFilesIntoBlocks(class CTextureVramBlock *startBlock, class CTextureVramBlock *mainBlock,
+                                        class CTextureVramBlock *endBlock) {
+    s32 mainNo;
+    s32 startNo;
+    s32 endNo;
 
-    gSoundManager.LoadGroup(mUnk_180->mUnk_08);
-    gSoundManager.LoadGroup(mUnk_180->mUnk_0a);
-    if (func_020529d4(mUnk_180->mUnk_0c) != 0) {
-        mUnk_17 = mUnk_17 | 4;
+    gSoundManager.LoadGroup(mSkillData->mSoundGroup);
+    gSoundManager.LoadGroup(mSkillData->mSecondSoundGroup);
+    if (IsRepeatedSeqArc(mSkillData->mStartSeqArcIndex) != FALSE) {
+        mFlags = mFlags | SKILL_FLAG_REPEAT_START_SEQ;
     }
-    if (func_020529d4(mUnk_180->mUnk_0e) != 0) {
-        mUnk_17 = mUnk_17 | 8;
+    if (IsRepeatedSeqArc(mSkillData->mMainSeqArcIndex) != FALSE) {
+        mFlags = mFlags | SKILL_FLAG_REPEAT_MAIN_SEQ;
     }
-    mUnk_178 = func_020529c4(mUnk_180->mUnk_17);
-    mUnk_88.func_02052bbc(0, mUnk_178);
-    v2 = mUnk_184->mUnk_0e;
-    if (v2 != 0) {
-        RequestActorData(mUnk_194, v2 + 0x190d, 1, 0x65, 0, 0, a2->mVramKey, a2->mBlockSize, 0, 0);
+    mScriptFileId = GetPokemonSkillScriptFileId(mSkillData->mScriptIndex);
+    mScriptManage.LoadScript(0, mScriptFileId);
+    mainNo = mEffectData->mMainGraphicNo;
+    if (mainNo != 0) {
+        RequestActorData(mActorDataManage, mainNo + 0x190d, 1, 0x65, 0, 0, mainBlock->mVramKey, mainBlock->mBlockSize,
+                         0, 0);
     }
-    v3 = mUnk_184->mUnk_0c;
-    if (v3 != 0) {
-        RequestActorData(mUnk_194, v3 + 0x190d, 1, 0x65, 0, 0, a1->mVramKey, a1->mBlockSize, 0, 0);
+    startNo = mEffectData->mStartGraphicNo;
+    if (startNo != 0) {
+        RequestActorData(mActorDataManage, startNo + 0x190d, 1, 0x65, 0, 0, startBlock->mVramKey,
+                         startBlock->mBlockSize, 0, 0);
     }
-    v4 = mUnk_184->mUnk_10;
-    if (v4 != 0) {
-        RequestActorData(mUnk_194, v4 + 0x190d, 1, 0x65, 0, 0, a3->mVramKey, a3->mBlockSize, 0, 0);
+    endNo = mEffectData->mEndGraphicNo;
+    if (endNo != 0) {
+        RequestActorData(mActorDataManage, endNo + 0x190d, 1, 0x65, 0, 0, endBlock->mVramKey, endBlock->mBlockSize, 0,
+                         0);
     }
-    mUnk_0e = 1;
+    mLoadState = SKILL_LOAD_REQUESTED;
 }
 
-void CPokemonSkill::func_020532f0() {
-    struct Unk02055da8C *v1;
-    s32 v2;
-    ActorData *v3;
-    s32 v4;
-    ActorData *v5;
-    s32 v6;
-    ActorData *v7;
-    s32 v8;
-    ActorData *v9;
-    CActor *v10;
+void CPokemonSkill::DeleteSkillFiles() {
+    struct PokemonSkillEffectData *effectData;
+    s32 mainNo;
+    ActorData *mainData;
+    s32 startNo;
+    ActorData *startData;
+    s32 endNo;
+    ActorData *endData;
+    s32 launchNo;
+    ActorData *launchData;
+    CActor *shadows;
 
-    v1 = mUnk_184;
-    if (v1) {
-        v2 = v1->mUnk_0e;
-        if (v2 != 0 && (v3 = mUnk_194->FindData(v2 + 0x190d, 1, 0x65))) {
-            mUnk_194->DeleteData(v3);
+    effectData = mEffectData;
+    if (effectData) {
+        mainNo = effectData->mMainGraphicNo;
+        if (mainNo != 0 && (mainData = mActorDataManage->FindData(mainNo + 0x190d, 1, 0x65))) {
+            mActorDataManage->DeleteData(mainData);
         }
-        v4 = mUnk_184->mUnk_0c;
-        if (v4 != 0 && (v5 = mUnk_194->FindData(v4 + 0x190d, 1, 0x65))) {
-            mUnk_194->DeleteData(v5);
+        startNo = mEffectData->mStartGraphicNo;
+        if (startNo != 0 && (startData = mActorDataManage->FindData(startNo + 0x190d, 1, 0x65))) {
+            mActorDataManage->DeleteData(startData);
         }
-        v6 = mUnk_184->mUnk_10;
-        if (v6 != 0 && (v7 = mUnk_194->FindData(v6 + 0x190d, 1, 0x65))) {
-            mUnk_194->DeleteData(v7);
+        endNo = mEffectData->mEndGraphicNo;
+        if (endNo != 0 && (endData = mActorDataManage->FindData(endNo + 0x190d, 1, 0x65))) {
+            mActorDataManage->DeleteData(endData);
         }
-        v8 = mUnk_184->mUnk_12;
-        if (v8 != 0 && (v9 = mUnk_194->FindData(v8 + 0x190d, 1, 0x65))) {
-            mUnk_194->DeleteData(v9);
+        launchNo = mEffectData->mLaunchGraphicNo;
+        if (launchNo != 0 && (launchData = mActorDataManage->FindData(launchNo + 0x190d, 1, 0x65))) {
+            mActorDataManage->DeleteData(launchData);
         }
     }
-    mUnk_88.func_02052c50();
-    mUnk_17 = 0;
-    v10 = mUnk_19c;
-    if (v10 == 0) {
+    mScriptManage.UnloadScripts();
+    mFlags = 0;
+    shadows = mShadows;
+    if (shadows == NULL) {
         return;
     }
-    delete[] v10;
-    mUnk_19c = 0;
+    delete[] shadows;
+    mShadows = NULL;
 }
 
-void CPokemonSkill::func_0205341c(struct Unk02053650 *a1, s32 a2) {
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Unk02055da8C *v6;
+void CPokemonSkill::SetSkillData(struct PokemonSkillData *skillData, s32 loadFiles) {
+    s32 i;
+    s32 mainNo;
+    s32 startNo;
+    s32 endNo;
+    struct PokemonSkillEffectData *effectData;
 
-    mUnk_180 = a1;
-    mUnk_0f = 0;
-    mUnk_184 = data_020bd2c4.func_020567c0(mUnk_180->mUnk_06);
-    for (v1 = 0; v1 < mUnk_18c; v1++) {
-        mUnk_198[v1].SetData(0, 0);
-        mUnk_198[v1].func_02056878(mUnk_184);
+    mSkillData = skillData;
+    mIsRunning = FALSE;
+    mEffectData = data_020bd2c4.GetEffectData(mSkillData->mEffectDataIndex);
+    for (i = 0; i < mEffectCount; i++) {
+        mEffects[i].SetData(NULL, NULL);
+        mEffects[i].func_02056878(mEffectData);
     }
-    mUnk_0e = 1;
-    if (a2 == 0) {
+    mLoadState = SKILL_LOAD_REQUESTED;
+    if (loadFiles == 0) {
         return;
     }
-    gSoundManager.LoadGroup(mUnk_180->mUnk_08);
-    gSoundManager.LoadGroup(mUnk_180->mUnk_0a);
-    if (func_020529d4(mUnk_180->mUnk_0c) != 0) {
-        mUnk_17 |= 4;
+    gSoundManager.LoadGroup(mSkillData->mSoundGroup);
+    gSoundManager.LoadGroup(mSkillData->mSecondSoundGroup);
+    if (IsRepeatedSeqArc(mSkillData->mStartSeqArcIndex) != FALSE) {
+        mFlags |= SKILL_FLAG_REPEAT_START_SEQ;
     }
-    if (func_020529d4(mUnk_180->mUnk_0e) != 0) {
-        mUnk_17 |= 8;
+    if (IsRepeatedSeqArc(mSkillData->mMainSeqArcIndex) != FALSE) {
+        mFlags |= SKILL_FLAG_REPEAT_MAIN_SEQ;
     }
-    mUnk_178 = func_020529c4(mUnk_180->mUnk_17);
-    mUnk_88.func_02052bbc(0, (mUnk_178));
-    v3 = mUnk_184->mUnk_0e;
-    if (v3 != 0) {
-        RequestActorData(mUnk_194, v3 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    mScriptFileId = GetPokemonSkillScriptFileId(mSkillData->mScriptIndex);
+    mScriptManage.LoadScript(0, (mScriptFileId));
+    mainNo = mEffectData->mMainGraphicNo;
+    if (mainNo != 0) {
+        RequestActorData(mActorDataManage, mainNo + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
     }
-    v4 = mUnk_184->mUnk_0c;
-    if (v4 != 0) {
-        RequestActorData(mUnk_194, v4 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    startNo = mEffectData->mStartGraphicNo;
+    if (startNo != 0) {
+        RequestActorData(mActorDataManage, startNo + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
     }
-    v5 = mUnk_184->mUnk_10;
-    if (v5 != 0) {
-        RequestActorData(mUnk_194, v5 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    endNo = mEffectData->mEndGraphicNo;
+    if (endNo != 0) {
+        RequestActorData(mActorDataManage, endNo + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
     }
-    v6 = mUnk_184;
-    if (v6 == 0 || v6->mUnk_12 == 0) {
+    effectData = mEffectData;
+    if (effectData == NULL || effectData->mLaunchGraphicNo == 0) {
         return;
     }
-    RequestActorData(mUnk_194, v6->mUnk_12 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    RequestActorData(mActorDataManage, effectData->mLaunchGraphicNo + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
 }
 
-void CPokemonSkill::func_02053650(struct ActorData *a1, s32 a2, s32 a3) {
-    struct Unk02053650 *v1;
-    s32 v2;
-    s32 v3;
+void CPokemonSkill::CreateShadows(struct ActorData *actorData, s32 polygonId, s32 graphicWidth) {
+    struct PokemonSkillData *skillData;
+    s32 scale;
+    s32 i;
     s8 v4;
 
-    v1 = mUnk_180;
-    if (!v1) {
+    skillData = mSkillData;
+    if (!skillData) {
         return;
     }
-    if ((v1->mUnk_16 & 2) == 0) {
+    if ((skillData->mFlags & SKILL_DATA_HAS_SHADOW) == 0) {
         return;
     }
-    if (!mUnk_19c) {
-        mUnk_19c = new CActor[mUnk_18c];
+    if (!mShadows) {
+        mShadows = new CActor[mEffectCount];
     }
-    v2 = a3 == 0 ? 0x40 : ((0x1000000 / (s64) a3));
-    mUnk_20 = v2;
-    for (v3 = 0; v3 < mUnk_18c; v3++) {
-        mUnk_19c[v3].SetData(a1, 0);
-        mUnk_19c[v3].func_v5(1, 0);
-        mUnk_19c[v3].mAlpha = 0x10;
-        mUnk_19c[v3].mSortOffsetY = -0x120;
-        *&mUnk_19c[v3].mDrawImp.mPolygonId = a2;
+    scale = graphicWidth == 0 ? 0x40 : ((0x1000000 / (s64) graphicWidth));
+    mShadowScalePerPixel = scale;
+    for (i = 0; i < mEffectCount; i++) {
+        mShadows[i].SetData(actorData, NULL);
+        mShadows[i].func_v5(1, 0);
+        mShadows[i].mAlpha = 0x10;
+        mShadows[i].mSortOffsetY = -0x120;
+        *&mShadows[i].mDrawImp.mPolygonId = polygonId;
     }
 }
 
-s32 CPokemonSkill::func_02053768(s32 a1) {
-    struct Unk02053650 *v1;
-    struct Unk02055da8C *v2;
-    class CActorDataManage *v3;
-    s32 v4;
+BOOL CPokemonSkill::HasSkillFiles(s32 skillId) {
+    struct PokemonSkillData *skillData;
+    struct PokemonSkillEffectData *effectData;
+    class CActorDataManage *manage;
+    s32 mainNo;
 
-    v1 = func_v14(a1);
-    if (!v1) {
-        return 0;
+    skillData = GetSkillData(skillId);
+    if (!skillData) {
+        return FALSE;
     }
-    v2 = data_020bd2c4.func_020567c0(v1->mUnk_06);
-    if (!v2) {
-        return 0;
+    effectData = data_020bd2c4.GetEffectData(skillData->mEffectDataIndex);
+    if (!effectData) {
+        return FALSE;
     }
-    v3 = mUnk_194;
-    if (v3 == 0) {
-        return 0;
+    manage = mActorDataManage;
+    if (manage == NULL) {
+        return FALSE;
     }
-    v4 = v2->mUnk_0e;
-    if (v4 != 0 && v3->FindData(v4 + 0x190d, 1, 0x65) == 0) {
-        return 0;
+    mainNo = effectData->mMainGraphicNo;
+    if (mainNo != 0 && manage->FindData(mainNo + 0x190d, 1, 0x65) == NULL) {
+        return FALSE;
     }
-    if (mUnk_184->mUnk_0c != 0 && mUnk_194->FindData(v2->mUnk_0c + 0x190d, 1, 0x65) == 0) {
-        return 0;
+    if (mEffectData->mStartGraphicNo != 0 &&
+        mActorDataManage->FindData(effectData->mStartGraphicNo + 0x190d, 1, 0x65) == NULL) {
+        return FALSE;
     }
-    if (mUnk_184->mUnk_10 != 0 && mUnk_194->FindData(v2->mUnk_10 + 0x190d, 1, 0x65) == 0) {
-        return 0;
+    if (mEffectData->mEndGraphicNo != 0 &&
+        mActorDataManage->FindData(effectData->mEndGraphicNo + 0x190d, 1, 0x65) == NULL) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 CPokemonSkill::func_v10(s32 a1) {
-    Vec2 h;
-    if (func_02053fac() == 0) {
-        return 1;
+BOOL CPokemonSkill::Update(s32 elapsedFrames) {
+    Vec2 followPoint;
+    if (AdvanceLoad() == FALSE) {
+        return TRUE;
     }
-    if (mUnk_0f == 0) {
-        return 0;
+    if (mIsRunning == FALSE) {
+        return FALSE;
     }
-    mUnk_19 = 0;
-    for (s32 i = 0; i < mUnk_18c; i++) {
-        mUnk_80[i] = 0;
+    mEventBits = 0;
+    for (s32 i = 0; i < mEffectCount; i++) {
+        mArrivedEffects[i] = NULL;
     }
-    mUnk_84 = 0;
-    if (mUnk_17c != 0) {
-        mUnk_17c--;
+    mArrivedCount = 0;
+    if (mSeqArcTimer != 0) {
+        mSeqArcTimer--;
     }
-    for (s32 i = 0; i < mUnk_18c; i++) {
-        BOOL b = mUnk_198[i].func_02053858_inline();
-        if (mUnk_16 == 1) {
-            BOOL c = FALSE;
-            if (mUnk_198[i].IsMoving()) {
-                c = TRUE;
+    for (s32 i = 0; i < mEffectCount; i++) {
+        BOOL wasLive = mEffects[i].func_02053858_inline();
+        if (mStartKind == SKILL_START_TO_POINT) {
+            BOOL wasMoving = FALSE;
+            if (mEffects[i].IsMoving()) {
+                wasMoving = TRUE;
             }
-            mUnk_198[i].func_v2(a1);
-            if (mUnk_198[i].mEnteredState != EFFECT_STATE_UNCHANGED) {
-                func_v13(&mUnk_198[i]);
+            mEffects[i].func_v2(elapsedFrames);
+            if (mEffects[i].mEnteredState != EFFECT_STATE_UNCHANGED) {
+                SetEffectSortOrder(&mEffects[i]);
             }
-            if (c && !mUnk_198[i].IsMoving()) {
-                mUnk_80[mUnk_84++] = &mUnk_198[i];
+            if (wasMoving && !mEffects[i].IsMoving()) {
+                mArrivedEffects[mArrivedCount++] = &mEffects[i];
             }
         } else {
-            mUnk_198[i].func_v2(a1);
-            if (mUnk_198[i].mEnteredState != EFFECT_STATE_UNCHANGED) {
-                func_v13(&mUnk_198[i]);
+            mEffects[i].func_v2(elapsedFrames);
+            if (mEffects[i].mEnteredState != EFFECT_STATE_UNCHANGED) {
+                SetEffectSortOrder(&mEffects[i]);
             }
         }
-        if (b == TRUE && !mUnk_198[i].func_02053858_inline()) {
-            mUnk_19 |= 2;
+        if (wasLive == TRUE && !mEffects[i].func_02053858_inline()) {
+            mEventBits |= SKILL_EVENT_ENDED;
         }
-        if (mUnk_198[i].func_02053858_inline()) {
-            if (mUnk_198[i].mMotionKind == EFFECT_MOTION_JUMP || mUnk_198[i].mMotionKind == EFFECT_MOTION_FALL ||
-                mUnk_198[i].mMotionKind == EFFECT_MOTION_DROP) {
-                if (mUnk_17c == 0) {
-                    if (mUnk_198[i].mEnteredState == EFFECT_STATE_MAIN) {
-                        if (mUnk_180->mUnk_0e) {
-                            gSoundManager.StartSeqArc(mUnk_180->mUnk_0e);
-                            mUnk_17c = 10;
+        if (mEffects[i].func_02053858_inline()) {
+            if (mEffects[i].mMotionKind == EFFECT_MOTION_JUMP || mEffects[i].mMotionKind == EFFECT_MOTION_FALL ||
+                mEffects[i].mMotionKind == EFFECT_MOTION_DROP) {
+                if (mSeqArcTimer == 0) {
+                    if (mEffects[i].mEnteredState == EFFECT_STATE_MAIN) {
+                        if (mSkillData->mMainSeqArcIndex) {
+                            gSoundManager.StartSeqArc(mSkillData->mMainSeqArcIndex);
+                            mSeqArcTimer = 10;
                         }
-                        if (mUnk_198[i].func_02053858_inline3()) {
-                            mUnk_19 |= 4;
+                        if (mEffects[i].func_02053858_inline3()) {
+                            mEventBits |= SKILL_EVENT_SHAKE;
                         }
-                        if (mUnk_198[i].mMotionKind == EFFECT_MOTION_DROP) {
-                            mUnk_198[i].func_02053858_inline2(0);
+                        if (mEffects[i].mMotionKind == EFFECT_MOTION_DROP) {
+                            mEffects[i].func_02053858_inline2(0);
                         }
-                    } else if ((mUnk_17 & 8) && mUnk_198[i].mEffectState == EFFECT_STATE_MAIN) {
-                        if (mUnk_180->mUnk_0e) {
-                            gSoundManager.StartSeqArc(mUnk_180->mUnk_0e);
-                            mUnk_17c = 10;
+                    } else if ((mFlags & SKILL_FLAG_REPEAT_MAIN_SEQ) && mEffects[i].mEffectState == EFFECT_STATE_MAIN) {
+                        if (mSkillData->mMainSeqArcIndex) {
+                            gSoundManager.StartSeqArc(mSkillData->mMainSeqArcIndex);
+                            mSeqArcTimer = 10;
                         }
                     }
                 }
-                if (mUnk_19c && mUnk_198[i].mEffectState == EFFECT_STATE_START) {
-                    mUnk_19c[i].func_v2(a1);
-                    s32 d = FX_Mul(mUnk_184->mUnk_00, mUnk_184->mUnk_23 << 12);
-                    Vec2 *p = mUnk_198[i].GetPosition();
-                    Vec2 *q = mUnk_198[i].GetPosition();
-                    mUnk_19c[i].SetPositionXY(p->mX, q->mY + d);
-                    s32 e = mUnk_198[i].mHeightMotion.mBaseHeight + mUnk_198[i].mHeightMotion.mOffset;
-                    if (e <= 0x60000) {
-                        s32 f = ((s64) (0x60000 - e) << 12) / 0x60000;
-                        s32 g = FX_Mul(FX_Mul(mUnk_20 * (mUnk_184->mUnk_23 << 1), f), mUnk_198[i].mDrawImp.mScaleX);
-                        mUnk_19c[i].func_02053858_inline4(g, g);
+                if (mShadows && mEffects[i].mEffectState == EFFECT_STATE_START) {
+                    mShadows[i].func_v2(elapsedFrames);
+                    s32 shadowOffsetY = FX_Mul(mEffectData->mStartScaleX, mEffectData->mShadowRadius << 12);
+                    Vec2 *position = mEffects[i].GetPosition();
+                    Vec2 *samePosition = mEffects[i].GetPosition();
+                    mShadows[i].SetPositionXY(position->mX, samePosition->mY + shadowOffsetY);
+                    s32 height = mEffects[i].mHeightMotion.mBaseHeight + mEffects[i].mHeightMotion.mOffset;
+                    if (height <= 0x60000) {
+                        s32 heightRatio = ((s64) (0x60000 - height) << 12) / 0x60000;
+                        s32 shadowScale =
+                            FX_Mul(FX_Mul(mShadowScalePerPixel * (mEffectData->mShadowRadius << 1), heightRatio),
+                                   mEffects[i].mDrawImp.mScaleX);
+                        mShadows[i].func_02053858_inline4(shadowScale, shadowScale);
                     } else {
-                        mUnk_19c[i].func_02053858_inline4(0, 0);
+                        mShadows[i].func_02053858_inline4(0, 0);
                     }
                 }
-            } else if (mUnk_17c == 0 && (mUnk_17 & 4) && (u32) (mUnk_198[i].mEffectState - 1) <= 1) {
-                gSoundManager.StartSeqArc(mUnk_180->mUnk_0c);
-                mUnk_17c = 10;
+            } else if (mSeqArcTimer == 0 && (mFlags & SKILL_FLAG_REPEAT_START_SEQ) &&
+                       (u32) (mEffects[i].mEffectState - 1) <= 1) {
+                gSoundManager.StartSeqArc(mSkillData->mStartSeqArcIndex);
+                mSeqArcTimer = 10;
             }
-            if (mUnk_198[i].mMotionKind == EFFECT_MOTION_ORBIT && mUnk_188) {
-                switch (mUnk_18) {
+            if (mEffects[i].mMotionKind == EFFECT_MOTION_ORBIT && mOwner) {
+                switch (mFollowPointKind) {
                     case 0: {
-                        Vec2 r;
-                        Vec2 *k = mUnk_188->GetPosition();
-                        r.mX = k->mX;
-                        r.mY = k->mY - mUnk_188->mAnimPlayer.mHeight;
-                        h = r;
+                        Vec2 point;
+                        Vec2 *ownerPos = mOwner->GetPosition();
+                        point.mX = ownerPos->mX;
+                        point.mY = ownerPos->mY - mOwner->mAnimPlayer.mHeight;
+                        followPoint = point;
                         break;
                     }
                     case 1: {
-                        Vec2 r;
-                        struct UnkS16x3 *l = mUnk_188->mAnimPlayer.GetPoint(1);
-                        if (l) {
-                            r.mX = l->mUnk_00;
-                            h.mY = l->mUnk_02;
-                            r.mX = mUnk_188->GetPosition()->mX + (r.mX << 4);
-                            CActor *o = mUnk_188;
-                            r.mY = o->GetPosition()->mY + (h.mY << 4);
-                            r.mY = r.mY + o->mAnimPlayer.mOffset.mY - o->mAnimPlayer.mHeight;
-                            h = r;
+                        Vec2 point;
+                        struct UnkS16x3 *animPoint = mOwner->mAnimPlayer.GetPoint(1);
+                        if (animPoint) {
+                            point.mX = animPoint->mUnk_00;
+                            followPoint.mY = animPoint->mUnk_02;
+                            point.mX = mOwner->GetPosition()->mX + (point.mX << 4);
+                            CActor *owner = mOwner;
+                            point.mY = owner->GetPosition()->mY + (followPoint.mY << 4);
+                            point.mY = point.mY + owner->mAnimPlayer.mOffset.mY - owner->mAnimPlayer.mHeight;
+                            followPoint = point;
                         } else {
-                            Vec2 *k = mUnk_188->GetPosition();
-                            r.mX = k->mX;
-                            r.mY = k->mY - mUnk_188->mAnimPlayer.mHeight;
-                            h = r;
+                            Vec2 *ownerPos = mOwner->GetPosition();
+                            point.mX = ownerPos->mX;
+                            point.mY = ownerPos->mY - mOwner->mAnimPlayer.mHeight;
+                            followPoint = point;
                         }
                         break;
                     }
                     case 2: {
-                        Vec2 r;
-                        struct UnkS16x3 *l = mUnk_188->mAnimPlayer.GetPoint(2);
-                        if (l) {
-                            h.mX = l->mUnk_00;
-                            h.mY = l->mUnk_02;
-                            r.mX = mUnk_188->GetPosition()->mX + (h.mX << 4);
-                            CActor *o = mUnk_188;
-                            r.mY = o->GetPosition()->mY + (h.mY << 4);
-                            r.mY = r.mY + o->mAnimPlayer.mOffset.mY - o->mAnimPlayer.mHeight;
+                        Vec2 point;
+                        struct UnkS16x3 *animPoint = mOwner->mAnimPlayer.GetPoint(2);
+                        if (animPoint) {
+                            followPoint.mX = animPoint->mUnk_00;
+                            followPoint.mY = animPoint->mUnk_02;
+                            point.mX = mOwner->GetPosition()->mX + (followPoint.mX << 4);
+                            CActor *owner = mOwner;
+                            point.mY = owner->GetPosition()->mY + (followPoint.mY << 4);
+                            point.mY = point.mY + owner->mAnimPlayer.mOffset.mY - owner->mAnimPlayer.mHeight;
                         } else {
-                            Vec2 *k = mUnk_188->GetPosition();
-                            r.mX = k->mX;
-                            r.mY = k->mY - mUnk_188->mAnimPlayer.mHeight;
+                            Vec2 *ownerPos = mOwner->GetPosition();
+                            point.mX = ownerPos->mX;
+                            point.mY = ownerPos->mY - mOwner->mAnimPlayer.mHeight;
                         }
-                        h = r;
+                        followPoint = point;
                         break;
                     }
                 }
-                mUnk_198[i].func_02053858_inline5(h.mX, h.mY);
-                mUnk_198[i].mHeightMotion.mBaseHeight =
-                    mUnk_188->mHeightMotion.mBaseHeight + mUnk_188->mHeightMotion.mOffset;
+                mEffects[i].func_02053858_inline5(followPoint.mX, followPoint.mY);
+                mEffects[i].mHeightMotion.mBaseHeight =
+                    mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
             }
         }
     }
-    if (mUnk_184 && mUnk_184->mUnk_12) {
-        mUnk_1a0.func_v2(a1);
+    if (mEffectData && mEffectData->mLaunchGraphicNo) {
+        mLaunchEffect.func_v2(elapsedFrames);
     }
-    if (!(mUnk_17 & 1)) {
-        if (mUnk_188 && mUnk_188->mAnimPlayer.GetPoint(1)) {
-            mUnk_17 |= 1;
+    if (!(mFlags & SKILL_FLAG_EXEC_SCRIPT)) {
+        if (mOwner && mOwner->mAnimPlayer.GetPoint(1)) {
+            mFlags |= SKILL_FLAG_EXEC_SCRIPT;
         }
-    } else if (!func_v11(a1)) {
-        for (s32 i = 0; i < mUnk_18c; i++) {
-            if (mUnk_198[i].mEnabled) {
+    } else if (!ExecScript(elapsedFrames)) {
+        for (s32 i = 0; i < mEffectCount; i++) {
+            if (mEffects[i].mEnabled) {
                 mUnk_1c = 1;
-                return 1;
+                return TRUE;
             }
         }
-        SoundManager *p = &gSoundManager;
-        if (mUnk_17 & 4) {
-            p->StopSeqArc(mUnk_180->mUnk_0c, 0);
+        SoundManager *sound = &gSoundManager;
+        if (mFlags & SKILL_FLAG_REPEAT_START_SEQ) {
+            sound->StopSeqArc(mSkillData->mStartSeqArcIndex, 0);
         }
-        if (mUnk_17 & 8) {
-            p->StopSeqArc(mUnk_180->mUnk_0e, 0);
+        if (mFlags & SKILL_FLAG_REPEAT_MAIN_SEQ) {
+            sound->StopSeqArc(mSkillData->mMainSeqArcIndex, 0);
         }
-        mUnk_0f = 0;
-        return 0;
+        mIsRunning = FALSE;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 CPokemonSkill::func_02053fac() {
-    s32 v1;
-    ActorData *v2;
-    s32 v3;
-    ActorData *v4;
-    s32 v5;
-    ActorData *v6;
-    s32 v7;
-    struct Unk02055da8C *v8;
-    s32 v9;
-    ActorData *v10;
-    struct ScriptBlock *v11;
-    s32 v12;
-    CActorEffectPokemonSkill *v13;
-    struct Unk02055da8C *v14;
-    s32 v15;
+BOOL CPokemonSkill::AdvanceLoad() {
+    s32 loadState;
+    ActorData *mainData;
+    s32 mainNo;
+    ActorData *startData;
+    s32 startNo;
+    ActorData *endData;
+    s32 endNo;
+    struct PokemonSkillEffectData *effectData;
+    s32 launchNo;
+    ActorData *launchData;
+    struct ScriptBlock *block;
+    s32 i;
+    CActorEffectPokemonSkill *effect;
+    struct PokemonSkillEffectData *effectDataAgain;
+    s32 launchNoAgain;
 
-    v1 = mUnk_0e;
-    switch (v1) {
-        case 0:
-            return 0;
-        case 1:
-            v2 = 0;
-            v3 = mUnk_184->mUnk_0e;
-            if (v3 != 0 && (v2 = mUnk_194->FindData(v3 + 0x190d, 1, 0x65)) == 0) {
-                return 0;
+    loadState = mLoadState;
+    switch (loadState) {
+        case SKILL_LOAD_NONE:
+            return FALSE;
+        case SKILL_LOAD_REQUESTED:
+            mainData = NULL;
+            mainNo = mEffectData->mMainGraphicNo;
+            if (mainNo != 0 && (mainData = mActorDataManage->FindData(mainNo + 0x190d, 1, 0x65)) == NULL) {
+                return FALSE;
             }
-            v4 = 0;
-            v5 = mUnk_184->mUnk_0c;
-            if (v5 != 0 && (v4 = mUnk_194->FindData(v5 + 0x190d, 1, 0x65)) == 0) {
-                return 0;
+            startData = NULL;
+            startNo = mEffectData->mStartGraphicNo;
+            if (startNo != 0 && (startData = mActorDataManage->FindData(startNo + 0x190d, 1, 0x65)) == NULL) {
+                return FALSE;
             }
-            v6 = 0;
-            v7 = mUnk_184->mUnk_10;
-            if (v7 != 0 && (v6 = mUnk_194->FindData(v7 + 0x190d, 1, 0x65)) == 0) {
-                return 0;
+            endData = NULL;
+            endNo = mEffectData->mEndGraphicNo;
+            if (endNo != 0 && (endData = mActorDataManage->FindData(endNo + 0x190d, 1, 0x65)) == NULL) {
+                return FALSE;
             }
-            v8 = mUnk_184;
-            v9 = 0;
-            v10 = 0;
-            if (v8) {
-                v9 = v8->mUnk_12;
-                if (v9 != 0) {
-                    v10 = mUnk_194->FindData(v9 + 0x190d, 1, 0x65);
+            effectData = mEffectData;
+            launchNo = 0;
+            launchData = NULL;
+            if (effectData) {
+                launchNo = effectData->mLaunchGraphicNo;
+                if (launchNo != 0) {
+                    launchData = mActorDataManage->FindData(launchNo + 0x190d, 1, 0x65);
                 }
             }
-            v11 = mUnk_88.func_02052cc4(mUnk_178);
-            if (v11 == 0) {
-                return 0;
+            block = mScriptManage.GetScriptBlock(mScriptFileId);
+            if (block == NULL) {
+                return FALSE;
             }
-            mUnk_90 = v11;
-            v12 = 0;
-            if (mUnk_18c > 0) {
+            mScriptBlock = block;
+            i = 0;
+            if (mEffectCount > 0) {
                 do {
-                    mUnk_198[v12].SetStateData(1, v2);
-                    mUnk_198[v12].SetStateData(0, v4);
-                    mUnk_198[v12].SetStateData(2, v6);
-                    mUnk_198[v12].mHitRadius = mUnk_184->mUnk_14 << 0xc;
-                    v13 = &mUnk_198[v12];
-                    v12++;
-                    v13->mDrawImp.mAngle = 0;
-                    v13->mDrawImp.mSin = FX_SinCosTable_[(v13->mDrawImp.mAngle >> 4) * 2];
-                    v13->mDrawImp.mCos = FX_SinCosTable_[(v13->mDrawImp.mAngle >> 4) * 2 + 1];
-                } while (v12 < mUnk_18c);
+                    mEffects[i].SetStateData(1, mainData);
+                    mEffects[i].SetStateData(0, startData);
+                    mEffects[i].SetStateData(2, endData);
+                    mEffects[i].mHitRadius = mEffectData->mStartHitRadius << 0xc;
+                    effect = &mEffects[i];
+                    i++;
+                    effect->mDrawImp.mAngle = 0;
+                    effect->mDrawImp.mSin = FX_SinCosTable_[(effect->mDrawImp.mAngle >> 4) * 2];
+                    effect->mDrawImp.mCos = FX_SinCosTable_[(effect->mDrawImp.mAngle >> 4) * 2 + 1];
+                } while (i < mEffectCount);
             }
-            v14 = mUnk_184;
-            if (v14) {
-                v15 = v14->mUnk_12;
-                if (v15 != 0) {
-                    mUnk_1a0.SetStateData(1, v10);
-                    mUnk_1a0.mDrawImp.mPaletteNumber = mUnk_184->mUnk_19;
-                    mUnk_1a0.mUsesFixedSortKey = 1;
-                    mUnk_1a0.mFixedSortKey = mUnk_08 + 0x401;
+            effectDataAgain = mEffectData;
+            if (effectDataAgain) {
+                launchNoAgain = effectDataAgain->mLaunchGraphicNo;
+                if (launchNoAgain != 0) {
+                    mLaunchEffect.SetStateData(1, launchData);
+                    mLaunchEffect.mDrawImp.mPaletteNumber = mEffectData->mLaunchPaletteNo;
+                    mLaunchEffect.mUsesFixedSortKey = TRUE;
+                    mLaunchEffect.mFixedSortKey = mSortOffsetY + 0x401;
                 }
             }
-            func_020546c4();
-            mUnk_0e = 2;
-            return 1;
-        case 2:
-            return 1;
+            StartScript();
+            mLoadState = SKILL_LOAD_READY;
+            return TRUE;
+        case SKILL_LOAD_READY:
+            return TRUE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
-s32 CPokemonSkill::func_v11(s32 a1) {
-    s32 v1;
+BOOL CPokemonSkill::ExecScript(s32 elapsedFrames) {
+    BOOL running;
 
-    if (mUnk_90 == 0) {
+    if (mScriptBlock == NULL) {
         return 0;
     }
-    if (mUnk_94.ExecInstructions(0xfffff) == 2) {
-        v1 = 0;
-        mUnk_85 = v1;
+    if (mRunner.ExecInstructions(0xfffff) == 2) {
+        running = FALSE;
+        mIsScriptRunning = running;
     } else {
-        v1 = 1;
+        running = TRUE;
     }
-    return v1;
+    return running;
 }
 
-void CPokemonSkill::func_v12() {
-    s32 v1;
+void CPokemonSkill::Draw() {
+    s32 i;
 
-    for (v1 = 0; v1 < mUnk_18c; v1++) {
-        mUnk_198[v1].func_v3();
-        if (mUnk_19c && mUnk_198[v1].mEffectState == EFFECT_STATE_START) {
-            if (mUnk_19c[v1].mDrawImp.mScaleX > 0) {
-                mUnk_19c[v1].func_v3();
+    for (i = 0; i < mEffectCount; i++) {
+        mEffects[i].func_v3();
+        if (mShadows && mEffects[i].mEffectState == EFFECT_STATE_START) {
+            if (mShadows[i].mDrawImp.mScaleX > 0) {
+                mShadows[i].func_v3();
             }
         }
     }
-    if (!mUnk_184 || !mUnk_184->mUnk_12) {
+    if (!mEffectData || !mEffectData->mLaunchGraphicNo) {
         return;
     }
-    mUnk_1a0.func_v3();
+    mLaunchEffect.func_v3();
 }
 
-void CPokemonSkill::func_020542f0(CActor *a1) {
-    s32 v1;
+void CPokemonSkill::ResetForStart(CActor *owner) {
+    s32 i;
     CActorEffectPokemonSkill *v2;
     CActorEffectPokemonSkill *v3;
-    SoundManager *v5;
-    s32 z9;
+    SoundManager *sound;
+    s32 zero;
 
-    mUnk_188 = a1;
-    mUnk_0f = 1;
-    mUnk_6d = 0;
-    mUnk_190 = 0;
-    mUnk_17 = mUnk_17 & ~1;
-    mUnk_6c = 0;
-    mUnk_84 = 0;
-    v1 = 0;
-    if (mUnk_18c > 0) {
+    mOwner = owner;
+    mIsRunning = TRUE;
+    mLaunchCount = 0;
+    mNextEffectIndex = 0;
+    mFlags = mFlags & ~SKILL_FLAG_EXEC_SCRIPT;
+    mLaunchFlags = 0;
+    mArrivedCount = 0;
+    i = 0;
+    if (mEffectCount > 0) {
         do {
-            z9 = 0;
-            v2 = mUnk_198;
-            v3 = &v2[v1];
+            zero = 0;
+            v2 = mEffects;
+            v3 = &v2[i];
             v3->StopEffect(0);
-            mUnk_198[v1].mUnk_270 = z9;
-            mUnk_80[v1] = (CActorEffectPokemonSkill *) z9;
-            v1++;
-        } while (v1 < mUnk_18c);
+            mEffects[i].mUnk_270 = zero;
+            mArrivedEffects[i] = (CActorEffectPokemonSkill *) zero;
+            i++;
+        } while (i < mEffectCount);
     }
-    v5 = &gSoundManager;
-    if ((mUnk_17 & 4) != 0) {
-        v5->StopSeqArc(mUnk_180->mUnk_0c, 0);
+    sound = &gSoundManager;
+    if ((mFlags & SKILL_FLAG_REPEAT_START_SEQ) != 0) {
+        sound->StopSeqArc(mSkillData->mStartSeqArcIndex, 0);
     }
-    if ((mUnk_17 & 8) != 0) {
-        v5->StopSeqArc(mUnk_180->mUnk_0e, 0);
+    if ((mFlags & SKILL_FLAG_REPEAT_MAIN_SEQ) != 0) {
+        sound->StopSeqArc(mSkillData->mMainSeqArcIndex, 0);
     }
-    mUnk_17c = 0;
-    mUnk_42 = 0;
-    mUnk_40 = 1;
-    mUnk_44 = 0;
-    mUnk_48 = 0;
-    mUnk_4c = 0;
-    mUnk_5c = 0;
+    mSeqArcTimer = 0;
+    mMotionKind = EFFECT_MOTION_NONE;
+    mIsRotatedToMotion = TRUE;
+    mSpeedChangePerCall = 0;
+    mSpeedLimit = 0;
+    mUseSpeedChange = FALSE;
+    mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
 }
 
-void CPokemonSkill::func_v2(CActor *a1, s32 a2) {
-    func_020542f0(a1);
-    mUnk_04 = a2;
+void CPokemonSkill::Start(CActor *owner, s32 angle) {
+    ResetForStart(owner);
+    mAngle = angle;
     mUnk_1c = 0x78;
-    mUnk_16 = 0;
-    if (func_02053fac() == 0) {
+    mStartKind = SKILL_START_FACING;
+    if (AdvanceLoad() == FALSE) {
         return;
     }
-    func_020546c4();
+    StartScript();
 }
 
-void CPokemonSkill::func_v3(CActor *a1, s32 a2) {
-    func_v2(a1, a2);
-    mUnk_17 = mUnk_17 | 1;
+void CPokemonSkill::StartNow(CActor *owner, s32 angle) {
+    Start(owner, angle);
+    mFlags = mFlags | SKILL_FLAG_EXEC_SCRIPT;
 }
 
-void CPokemonSkill::func_v4(CActor *a1, struct Vec2 *a2) {
-    func_020542f0(a1);
-    mUnk_16 = 2;
-    mUnk_74.mX = a2->mX;
-    mUnk_74.mY = a2->mY;
-    mUnk_7c = 1;
-    if (func_02053fac() == 0) {
+void CPokemonSkill::StartTowardPoint(CActor *owner, struct Vec2 *target) {
+    ResetForStart(owner);
+    mStartKind = SKILL_START_TOWARD_POINT;
+    mTargetPos.mX = target->mX;
+    mTargetPos.mY = target->mY;
+    mHasTarget = TRUE;
+    if (AdvanceLoad() == FALSE) {
         return;
     }
-    func_020546c4();
+    StartScript();
 }
 
-void CPokemonSkill::func_v5(CActor *a1, struct Vec2 *a2) {
-    func_020542f0(a1);
-    mUnk_16 = 1;
-    mUnk_74.mX = a2->mX;
-    mUnk_74.mY = a2->mY;
-    mUnk_7c = 1;
-    if (func_02053fac() == 0) {
+void CPokemonSkill::StartToPoint(CActor *owner, struct Vec2 *target) {
+    ResetForStart(owner);
+    mStartKind = SKILL_START_TO_POINT;
+    mTargetPos.mX = target->mX;
+    mTargetPos.mY = target->mY;
+    mHasTarget = TRUE;
+    if (AdvanceLoad() == FALSE) {
         return;
     }
-    func_020546c4();
+    StartScript();
 }
 
-void CPokemonSkill::func_v6(CActor *a1, s32 a2) {
-    func_020542f0(a1);
-    mUnk_04 = a2;
+void CPokemonSkill::StartAtAngle(CActor *owner, s32 angle) {
+    ResetForStart(owner);
+    mAngle = angle;
     mUnk_1c = 0x78;
-    mUnk_16 = 3;
-    if (func_02053fac() == 0) {
+    mStartKind = SKILL_START_AT_ANGLE;
+    if (AdvanceLoad() == FALSE) {
         return;
     }
-    func_020546c4();
+    StartScript();
 }
 
-void CPokemonSkill::func_v7(CActor *a1, struct Vec2 *a2) {
-    func_020542f0(a1);
+void CPokemonSkill::StartTowardPointTwin(CActor *owner, struct Vec2 *target) {
+    ResetForStart(owner);
     mUnk_1c = 0x78;
-    mUnk_16 = 4;
-    mUnk_74.mX = a2->mX;
-    mUnk_74.mY = a2->mY;
-    mUnk_7c = 1;
-    if (func_02053fac() == 0) {
+    mStartKind = SKILL_START_TOWARD_POINT_TWIN;
+    mTargetPos.mX = target->mX;
+    mTargetPos.mY = target->mY;
+    mHasTarget = TRUE;
+    if (AdvanceLoad() == FALSE) {
         return;
     }
-    func_020546c4();
+    StartScript();
 }
 
-void CPokemonSkill::func_v8(CActor *a1, s32 a2) {
-    func_020542f0(a1);
-    mUnk_04 = a2;
+void CPokemonSkill::StartAtScriptAngle(CActor *owner, s32 angle) {
+    ResetForStart(owner);
+    mAngle = angle;
     mUnk_1c = 0;
-    mUnk_16 = 5;
-    if (func_02053fac() == 0) {
+    mStartKind = SKILL_START_AT_SCRIPT_ANGLE;
+    if (AdvanceLoad() == FALSE) {
         return;
     }
-    func_020546c4();
+    StartScript();
 }
 
-void CPokemonSkill::func_v9() {
-    SoundManager *v1;
+void CPokemonSkill::Stop() {
+    SoundManager *sound;
 
-    v1 = &gSoundManager;
-    if ((mUnk_17 & 4) != 0) {
-        v1->StopSeqArc(mUnk_180->mUnk_0c, 0);
+    sound = &gSoundManager;
+    if ((mFlags & SKILL_FLAG_REPEAT_START_SEQ) != 0) {
+        sound->StopSeqArc(mSkillData->mStartSeqArcIndex, 0);
     }
-    if ((mUnk_17 & 8) != 0) {
-        v1->StopSeqArc(mUnk_180->mUnk_0e, 0);
+    if ((mFlags & SKILL_FLAG_REPEAT_MAIN_SEQ) != 0) {
+        sound->StopSeqArc(mSkillData->mMainSeqArcIndex, 0);
     }
-    mUnk_94.Reset();
-    mUnk_85 = 0;
+    mRunner.Reset();
+    mIsScriptRunning = FALSE;
     mUnk_1c = 0;
-    mUnk_0f = 0;
+    mIsRunning = FALSE;
 }
 
-void CPokemonSkill::func_02054620() {
-    mUnk_94.Reset();
-    mUnk_85 = 0;
+void CPokemonSkill::StopScript() {
+    mRunner.Reset();
+    mIsScriptRunning = FALSE;
     mUnk_1c = 0;
 }
-void CPokemonSkill::func_02054640() {
-    s32 v1;
-    CActorEffectPokemonSkill *v2;
+void CPokemonSkill::DetachOwner() {
+    s32 i;
+    CActorEffectPokemonSkill *effect;
 
-    mUnk_188 = 0;
-    func_02054620();
-    mUnk_88.func_02052c50();
-    if (mUnk_180->mUnk_12 != -1) {
+    mOwner = NULL;
+    StopScript();
+    mScriptManage.UnloadScripts();
+    if (mSkillData->mMainDuration != -1) {
         return;
     }
-    v1 = 0;
-    if (mUnk_18c <= 0) {
+    i = 0;
+    if (mEffectCount <= 0) {
         return;
     }
     do {
-        v2 = &mUnk_198[v1];
-        if (v2->mEffectState == EFFECT_STATE_MAIN) {
-            v2->StopEffect(mUnk_180->mUnk_14);
+        effect = &mEffects[i];
+        if (effect->mEffectState == EFFECT_STATE_MAIN) {
+            effect->StopEffect(mSkillData->mEndDuration);
         }
-        v1++;
-    } while (v1 < mUnk_18c);
+        i++;
+    } while (i < mEffectCount);
 }
 
 #pragma opt_propagation off
-void CPokemonSkill::func_020546c4() {
+void CPokemonSkill::StartScript() {
     u8 *d = (u8 *) "proc";
 
-    mUnk_94.Reset();
-    *--mUnk_94.mStackTop = (s32) this;
-    mUnk_94.StartNamedFunction(mUnk_90, d);
-    mUnk_85 = 1;
+    mRunner.Reset();
+    *--mRunner.mStackTop = (s32) this;
+    mRunner.StartNamedFunction(mScriptBlock, d);
+    mIsScriptRunning = TRUE;
 }
 #pragma opt_propagation reset
 
-s32 func_02054708(struct Unk02054708 *a0) {
-    return a0->mUnk_85;
+BOOL IsSkillScriptRunning(struct Unk02054708 *skill) {
+    return skill->mUnk_85;
 }
 
-void CPokemonSkill::func_02054710(CActorEffectPokemonSkill *a1, Vec2 *a2) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    CActor *v5;
-    CActorEffect *v6;
-    s32 v7;
+void CPokemonSkill::FinishLaunch(CActorEffectPokemonSkill *effect, Vec2 *position) {
+    s32 seqArcIndex;
+    s32 zero;
+    s32 launchNo;
+    CActor *actor;
+    CActorEffect *launchEffect;
+    s32 next;
 
-    a1->mUnk_271 = 0;
-    a1->mUnk_270 = 0;
-    if ((mUnk_6c & 1) != 0) {
-        a1->mUnk_271_1 = 0;
-        a1->RefreshHitCircle();
+    effect->mUnk_271 = 0;
+    effect->mUnk_270 = 0;
+    if ((mLaunchFlags & SKILL_LAUNCH_SHAKE_NO_HIT) != 0) {
+        effect->mUnk_271_1 = 0;
+        effect->RefreshHitCircle();
     } else {
-        a1->mUnk_271_1 = 1;
-        a1->RefreshHitCircle();
+        effect->mUnk_271_1 = 1;
+        effect->RefreshHitCircle();
     }
-    if ((mUnk_6c & 1) != 0) {
-        a1->mUnk_271_4 = 1;
+    if ((mLaunchFlags & SKILL_LAUNCH_SHAKE_NO_HIT) != 0) {
+        effect->mUnk_271_4 = 1;
     }
-    v2 = mUnk_180->mUnk_0c;
+    seqArcIndex = mSkillData->mStartSeqArcIndex;
     SoundManager *pD = &gSoundManager;
-    if (v2 != 0) {
-        pD->StartSeqArc(v2);
+    if (seqArcIndex != 0) {
+        pD->StartSeqArc(seqArcIndex);
     }
-    v3 = 0;
-    mUnk_19 |= 1;
-    mUnk_6c = v3;
-    if (a2) {
-        struct Unk02055da8C *entry = mUnk_184;
-        if (entry != 0) {
-            v4 = entry->mUnk_12;
-            if (v4 != 0) {
-                v5 = &mUnk_1a0;
-                v5->SetPositionXY(a2->mX, a2->mY);
-                v6 = &mUnk_1a0;
-                v6->StartEffect(0, 0xa, 0);
+    zero = 0;
+    mEventBits |= SKILL_EVENT_LAUNCHED;
+    mLaunchFlags = zero;
+    if (position) {
+        struct PokemonSkillEffectData *entry = mEffectData;
+        if (entry != NULL) {
+            launchNo = entry->mLaunchGraphicNo;
+            if (launchNo != 0) {
+                actor = &mLaunchEffect;
+                actor->SetPositionXY(position->mX, position->mY);
+                launchEffect = &mLaunchEffect;
+                launchEffect->StartEffect(0, 0xa, 0);
             }
         }
     }
-    v7 = mUnk_190 + 1;
-    mUnk_190 = v7;
-    if (v7 == mUnk_18c) {
-        mUnk_190 = 0;
+    next = mNextEffectIndex + 1;
+    mNextEffectIndex = next;
+    if (next == mEffectCount) {
+        mNextEffectIndex = 0;
     }
 }
 
@@ -1074,780 +1082,790 @@ static inline void SetBits0c(u8 *flags, BOOL set4, BOOL set8) {
     }
 }
 
-void CPokemonSkill::func_02054830(CActorEffectPokemonSkill *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CPokemonSkill::SetEffectParams(CActorEffectPokemonSkill *effect) {
+    s32 angle;
+    s32 sine;
+    s32 flags;
+    s32 flipY;
 
-    if ((mUnk_6c & 0x40) != 0) {
-        v1 = mUnk_6e;
-        v2 = FX_SinCosTable_[v1 >> 4 << 1];
-        a1->mDrawImp.mAngle = v1;
-        a1->mDrawImp.mSin = v2;
-        a1->mDrawImp.mCos = FX_SinCosTable_[(a1->mDrawImp.mAngle >> 4 << 1) + 1];
+    if ((mLaunchFlags & SKILL_LAUNCH_SPRITE_ANGLE) != 0) {
+        angle = mLaunchSpriteAngle;
+        sine = FX_SinCosTable_[angle >> 4 << 1];
+        effect->mDrawImp.mAngle = angle;
+        effect->mDrawImp.mSin = sine;
+        effect->mDrawImp.mCos = FX_SinCosTable_[(effect->mDrawImp.mAngle >> 4 << 1) + 1];
     }
-    v3 = mUnk_6c;
-    v4 = v3 & 0x20;
-    SetBits0c(&a1->mUnk_271, v3 & 0x10, v4);
-    a1->SetMotionParams(&mUnk_24);
-    a1->SetSpeedChangeParams(&mUnk_44);
-    a1->SetScaleAnimParams(&pad_4d[3]);
-    a1->mAnglePerCall = mUnk_60;
-    mUnk_6d++;
+    flags = mLaunchFlags;
+    flipY = flags & SKILL_LAUNCH_FLIP_Y;
+    SetBits0c(&effect->mUnk_271, flags & SKILL_LAUNCH_FLIP_X, flipY);
+    effect->SetMotionParams(&mUnk_24);
+    effect->SetSpeedChangeParams(&mSpeedChangePerCall);
+    effect->SetScaleAnimParams(&pad_4d[3]);
+    effect->mAnglePerCall = mAnglePerCall;
+    mLaunchCount++;
 }
 
-void CPokemonSkill::func_02054900(s32 a1) {
-    Unk0209c49c v1 = data_0209c49c.mUnk_00[4];
-    struct Vec2 v2;
-    CActorEffectPokemonSkill *v3 = &mUnk_198[mUnk_190];
+void CPokemonSkill::LaunchEffect(s32 angle) {
+    Unk0209c49c angles = gSkillLaunchAngleTable.mUnk_00[4];
+    struct Vec2 point;
+    CActorEffectPokemonSkill *effect = &mEffects[mNextEffectIndex];
 
-    func_02055f40(&v2);
-    v3->SetPositionXY(v2.mX, v2.mY);
-    switch (mUnk_16) {
-        case 0: {
-            s32 v4 = v1.mUnk_00[mUnk_188->mFacingAngle >> 14];
-            a1 = (u16) (v4 + (u16) ((a1 << 16) / 0x168));
-            v3->SetFacingAngle(mUnk_188->mFacingAngle);
-            func_02054900_inline(mUnk_180->mUnk_00, a1, mUnk_180->mUnk_18 == 3);
+    GetLaunchPoint(&point);
+    effect->SetPositionXY(point.mX, point.mY);
+    switch (mStartKind) {
+        case SKILL_START_FACING: {
+            s32 baseAngle = angles.mUnk_00[mOwner->mFacingAngle >> 14];
+            angle = (u16) (baseAngle + (u16) ((angle << 16) / 0x168));
+            effect->SetFacingAngle(mOwner->mFacingAngle);
+            LaunchEffect_inline(mSkillData->mSpeed, angle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
             break;
         }
-        case 2: {
-            s32 v5 = mUnk_180->mUnk_18 == 3;
-            s32 v6 = mUnk_74.mX - v2.mX;
-            s32 v7 = mUnk_74.mY - v2.mY;
-            s32 v8 = 0;
-            if (v6 != 0 || v7 != 0) {
-                v8 = FX_Atan2Idx(v7, v6);
+        case SKILL_START_TOWARD_POINT: {
+            BOOL rotates = mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION;
+            s32 distanceX = mTargetPos.mX - point.mX;
+            s32 distanceY = mTargetPos.mY - point.mY;
+            s32 targetAngle = 0;
+            if (distanceX != 0 || distanceY != 0) {
+                targetAngle = FX_Atan2Idx(distanceY, distanceX);
             }
-            a1 = v8 + (u16) ((a1 << 16) / 0x168);
-            v3->SetFacingAngle(mUnk_188->mFacingAngle);
-            func_02054900_inline(mUnk_180->mUnk_00, a1, v5);
+            angle = targetAngle + (u16) ((angle << 16) / 0x168);
+            effect->SetFacingAngle(mOwner->mFacingAngle);
+            LaunchEffect_inline(mSkillData->mSpeed, angle, rotates);
             break;
         }
-        case 3: {
-            a1 = (u16) ((u16) mUnk_04 + (u16) ((a1 << 16) / 0x168));
-            v3->SetFacingAngle(mUnk_188->mFacingAngle);
-            func_02054900_inline(mUnk_180->mUnk_00, a1, mUnk_180->mUnk_18 == 3);
+        case SKILL_START_AT_ANGLE: {
+            angle = (u16) ((u16) mAngle + (u16) ((angle << 16) / 0x168));
+            effect->SetFacingAngle(mOwner->mFacingAngle);
+            LaunchEffect_inline(mSkillData->mSpeed, angle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
             break;
         }
-        case 4: {
-            s32 v6 = mUnk_74.mX - v2.mX;
-            s32 v7 = mUnk_74.mY - v2.mY;
-            u16 v8 = 0;
-            if (v6 != 0 || v7 != 0) {
-                v8 = FX_Atan2Idx(v7, v6);
+        case SKILL_START_TOWARD_POINT_TWIN: {
+            s32 distanceX = mTargetPos.mX - point.mX;
+            s32 distanceY = mTargetPos.mY - point.mY;
+            u16 targetAngle = 0;
+            if (distanceX != 0 || distanceY != 0) {
+                targetAngle = FX_Atan2Idx(distanceY, distanceX);
             }
-            v8 += (u16) ((a1 << 16) / 0x168);
-            v3->SetFacingAngle(mUnk_188->mFacingAngle);
-            func_02054900_inline(mUnk_180->mUnk_00, v8, mUnk_180->mUnk_18 == 3);
+            targetAngle += (u16) ((angle << 16) / 0x168);
+            effect->SetFacingAngle(mOwner->mFacingAngle);
+            LaunchEffect_inline(mSkillData->mSpeed, targetAngle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
             break;
         }
-        case 1:
-            func_02054900_inline2(mUnk_180->mUnk_00, v2, mUnk_74, mUnk_180->mUnk_18 == 3);
+        case SKILL_START_TO_POINT:
+            LaunchEffect_inline2(mSkillData->mSpeed, point, mTargetPos,
+                                 mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
             break;
-        case 5:
-            v3->SetFacingAngle((u16) a1);
-            func_02054900_inline(mUnk_180->mUnk_00, a1, mUnk_180->mUnk_18 == 3);
+        case SKILL_START_AT_SCRIPT_ANGLE:
+            effect->SetFacingAngle((u16) angle);
+            LaunchEffect_inline(mSkillData->mSpeed, angle, mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
             break;
     }
-    func_02054830(v3);
-    v3->StartEffect(mUnk_180->mUnk_10, mUnk_16 != 1 ? mUnk_180->mUnk_12 : EFFECT_DURATION_UNTIL_MOVE_END,
-                    mUnk_180->mUnk_14);
-    func_v13(v3);
-    func_02054710(v3, &v2);
+    SetEffectParams(effect);
+    effect->StartEffect(mSkillData->mStartDuration,
+                        mStartKind != SKILL_START_TO_POINT ? mSkillData->mMainDuration : EFFECT_DURATION_UNTIL_MOVE_END,
+                        mSkillData->mEndDuration);
+    SetEffectSortOrder(effect);
+    FinishLaunch(effect, &point);
 }
 
-void CPokemonSkill::func_02054cbc(u16 a1) {
-    s32 v1;
-    void *v2;
-    CActorEffectPokemonSkill *v3;
-    struct Unk02053650 *v4;
-    s32 v5;
-    s32 v7;
-    struct Unk02053650 *v8;
-    CActorEffectPokemonSkill *v9;
-    struct Vec2 b0;
+void CPokemonSkill::LaunchEffectAtAngle(u16 angle) {
+    s32 offset;
+    void *effects;
+    CActorEffectPokemonSkill *effect;
+    struct PokemonSkillData *skillData;
+    s32 speed;
+    BOOL rotates;
+    struct PokemonSkillData *dataAgain;
+    CActorEffectPokemonSkill *launched;
+    struct Vec2 point;
 
-    v1 = mUnk_190 * 0x274;
-    v2 = mUnk_198;
-    func_02055f40((&b0));
-    v3 = (CActorEffectPokemonSkill *) ((u8 *) v2 + v1);
-    v3->SetPositionXY(b0.mX, b0.mY);
-    ((CActor *) ((u8 *) v2 + v1))->SetFacingAngle(a1);
-    v4 = mUnk_180;
-    v7 = v4->mUnk_18 == 3;
-    v5 = v4->mUnk_00;
-    mUnk_42 = 1;
-    mUnk_24 = v5;
-    mUnk_28h = a1;
-    mUnk_40 = v7;
-    func_02054830((CActorEffectPokemonSkill *) ((u8 *) v2 + v1));
-    v8 = mUnk_180;
-    v9 = (CActorEffectPokemonSkill *) ((u8 *) v2 + v1);
-    v9->StartEffect(v8->mUnk_10, v8->mUnk_12, v8->mUnk_14);
-    func_v13((CActorEffectPokemonSkill *) ((u8 *) v2 + v1));
-    func_02054710((CActorEffectPokemonSkill *) ((u8 *) v2 + v1), &b0);
+    offset = mNextEffectIndex * 0x274;
+    effects = mEffects;
+    GetLaunchPoint((&point));
+    effect = (CActorEffectPokemonSkill *) ((u8 *) effects + offset);
+    effect->SetPositionXY(point.mX, point.mY);
+    ((CActor *) ((u8 *) effects + offset))->SetFacingAngle(angle);
+    skillData = mSkillData;
+    rotates = skillData->mRotationKind == SKILL_ROTATION_TO_MOTION;
+    speed = skillData->mSpeed;
+    mMotionKind = EFFECT_MOTION_ANGLE;
+    mUnk_24 = speed;
+    mUnk_28h = angle;
+    mIsRotatedToMotion = rotates;
+    SetEffectParams((CActorEffectPokemonSkill *) ((u8 *) effects + offset));
+    dataAgain = mSkillData;
+    launched = (CActorEffectPokemonSkill *) ((u8 *) effects + offset);
+    launched->StartEffect(dataAgain->mStartDuration, dataAgain->mMainDuration, dataAgain->mEndDuration);
+    SetEffectSortOrder((CActorEffectPokemonSkill *) ((u8 *) effects + offset));
+    FinishLaunch((CActorEffectPokemonSkill *) ((u8 *) effects + offset), &point);
 }
 
 static inline void SetMoveState(CPokemonSkill *a0, s32 anim, struct Vec2 from, struct Vec2 to, BOOL loop) {
-    a0->mUnk_42 = 2;
+    a0->mMotionKind = EFFECT_MOTION_GOAL;
     a0->mUnk_24 = anim;
     *(struct Vec2 *) &a0->mUnk_28 = to;
     a0->mUnk_30h[0] = FX_Atan2Idx(to.mY - from.mY, to.mX - from.mX);
-    a0->mUnk_40 = loop;
+    a0->mIsRotatedToMotion = loop;
 }
 
-void CPokemonSkill::func_02054d8c(s32 a1) {
-    s32 v1;
-    void *v2;
-    CActorEffectPokemonSkill *v3;
-    Unk02053650 *v4;
-    Unk02053650 *v11;
-    CActorEffectPokemonSkill *v12;
-    Vec2 sp10;
+void CPokemonSkill::LaunchEffectAtTarget(s32 angle) {
+    s32 offset;
+    void *effects;
+    CActorEffectPokemonSkill *effect;
+    PokemonSkillData *skillData;
+    PokemonSkillData *dataAgain;
+    CActorEffectPokemonSkill *launched;
+    Vec2 point;
 
-    if (mUnk_7c == 0) {
-        func_02054900(a1);
+    if (mHasTarget == FALSE) {
+        LaunchEffect(angle);
         return;
     }
-    v1 = mUnk_190 * 0x274;
-    v2 = mUnk_198;
-    func_02055f40(&sp10);
-    v3 = (CActorEffectPokemonSkill *) ((u8 *) v2 + v1);
-    v3->SetPositionXY(sp10.mX, sp10.mY);
-    v4 = mUnk_180;
-    SetMoveState(this, v4->mUnk_00, *&sp10, *&mUnk_74, v4->mUnk_18 == 3);
-    func_02054830((CActorEffectPokemonSkill *) ((u8 *) v2 + v1));
-    v11 = mUnk_180;
-    v12 = (CActorEffectPokemonSkill *) ((u8 *) v2 + v1);
-    v12->StartEffect(v11->mUnk_10, v11->mUnk_12, v11->mUnk_14);
-    func_v13((CActorEffectPokemonSkill *) ((u8 *) v2 + v1));
-    func_02054710((CActorEffectPokemonSkill *) ((u8 *) v2 + v1), &sp10);
+    offset = mNextEffectIndex * 0x274;
+    effects = mEffects;
+    GetLaunchPoint(&point);
+    effect = (CActorEffectPokemonSkill *) ((u8 *) effects + offset);
+    effect->SetPositionXY(point.mX, point.mY);
+    skillData = mSkillData;
+    SetMoveState(this, skillData->mSpeed, *&point, *&mTargetPos, skillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
+    SetEffectParams((CActorEffectPokemonSkill *) ((u8 *) effects + offset));
+    dataAgain = mSkillData;
+    launched = (CActorEffectPokemonSkill *) ((u8 *) effects + offset);
+    launched->StartEffect(dataAgain->mStartDuration, dataAgain->mMainDuration, dataAgain->mEndDuration);
+    SetEffectSortOrder((CActorEffectPokemonSkill *) ((u8 *) effects + offset));
+    FinishLaunch((CActorEffectPokemonSkill *) ((u8 *) effects + offset), &point);
 }
 
 #pragma opt_propagation off
 
 inline void CPokemonSkill::func_02054e98_move(s32 a, u16 b) {
-    mUnk_42 = 1;
+    mMotionKind = EFFECT_MOTION_ANGLE;
     mUnk_24 = a;
     mUnk_28h = b;
-    mUnk_40 = 0;
+    mIsRotatedToMotion = FALSE;
 }
-void CPokemonSkill::func_02054e98(s32 a1) {
-    Unk0209c49c angles = data_0209c49c.mUnk_00[3];
+void CPokemonSkill::LaunchEffectFromFacing(s32 angleDegrees) {
+    Unk0209c49c angles = gSkillLaunchAngleTable.mUnk_00[3];
     Vec2 pos;
-    CActorEffectPokemonSkill *actor = &mUnk_198[mUnk_190];
-    s32 dir = mUnk_188->mFacingAngle;
+    CActorEffectPokemonSkill *actor = &mEffects[mNextEffectIndex];
+    s32 dir = mOwner->mFacingAngle;
     s32 base = angles.mUnk_00[dir >> 0xe];
-    u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
+    u16 angle = base + (u16) ((angleDegrees << 0x10) / 0x168);
     actor->SetFacingAngle(dir);
-    func_02054e98_move(mUnk_180->mUnk_00, angle);
-    func_02055f40(&pos);
+    func_02054e98_move(mSkillData->mSpeed, angle);
+    GetLaunchPoint(&pos);
     actor->SetPositionXY(pos.mX, pos.mY);
-    func_02054830(actor);
-    struct Unk02053650 *data = mUnk_180;
-    actor->StartEffect(data->mUnk_10, data->mUnk_12, data->mUnk_14);
-    func_v13(actor);
-    func_02054710(actor, &pos);
+    SetEffectParams(actor);
+    struct PokemonSkillData *data = mSkillData;
+    actor->StartEffect(data->mStartDuration, data->mMainDuration, data->mEndDuration);
+    SetEffectSortOrder(actor);
+    FinishLaunch(actor, &pos);
 }
 #pragma opt_propagation reset
 
-void CPokemonSkill::func_02054fc4(s32 a1) {
-    func_02054fe4(a1, mUnk_180->mUnk_00, 0x3c000, 0x1e);
+void CPokemonSkill::LaunchJumpingEffect(s32 angleDegrees) {
+    LaunchJumpingEffectEx(angleDegrees, mSkillData->mSpeed, 0x3c000, 0x1e);
 }
 
 #pragma opt_propagation off
-void CPokemonSkill::func_02054fe4(s32 a1, s32 a2, s32 a3, s32 a4) {
-    Unk0209c49c angles = data_0209c49c.mUnk_00[2];
+void CPokemonSkill::LaunchJumpingEffectEx(s32 angleDegrees, s32 speed, s32 jumpHeight, s32 jumpFrames) {
+    Unk0209c49c angles = gSkillLaunchAngleTable.mUnk_00[2];
     Vec2 pos;
-    s32 n = mUnk_190;
-    CActor *shadows = mUnk_19c;
-    CActorEffectPokemonSkill *actor = &mUnk_198[n];
+    s32 index = mNextEffectIndex;
+    CActor *shadows = mShadows;
+    CActorEffectPokemonSkill *actor = &mEffects[index];
     if (shadows) {
-        CActor *shadow = &shadows[n];
+        CActor *shadow = &shadows[index];
         shadow->mDrawImp.mScaleX = 0;
         shadow->mDrawImp.mScaleY = 0;
     }
-    s32 dir = mUnk_188->mFacingAngle;
+    s32 dir = mOwner->mFacingAngle;
     s32 base = angles.mUnk_00[dir >> 0xe];
-    u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
+    u16 angle = base + (u16) ((angleDegrees << 0x10) / 0x168);
     actor->SetFacingAngle(dir);
-    s32 done = mUnk_180->mUnk_18 == 3;
-    func_020560d4(&pos);
+    BOOL rotates = mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION;
+    GetJumpLaunchPoint(&pos);
     actor->SetPositionXY(pos.mX, pos.mY);
-    mUnk_42 = 5;
-    mUnk_24 = a2;
+    mMotionKind = EFFECT_MOTION_JUMP;
+    mUnk_24 = speed;
     mUnk_2ch[0] = angle;
-    mUnk_28 = a3;
-    mUnk_2ch[1] = a4;
-    mUnk_40 = done;
-    func_02054830(actor);
-    struct Unk02053650 *data = mUnk_180;
-    actor->StartEffect(data->mUnk_10, data->mUnk_12, data->mUnk_14);
-    func_v13(actor);
-    func_02054710(actor, &pos);
+    mUnk_28 = jumpHeight;
+    mUnk_2ch[1] = jumpFrames;
+    mIsRotatedToMotion = rotates;
+    SetEffectParams(actor);
+    struct PokemonSkillData *data = mSkillData;
+    actor->StartEffect(data->mStartDuration, data->mMainDuration, data->mEndDuration);
+    SetEffectSortOrder(actor);
+    FinishLaunch(actor, &pos);
 }
 #pragma opt_propagation reset
 
-void CPokemonSkill::func_02055154(struct Vec2 *a1) {
-    s32 v1;
-    CActorEffectPokemonSkill *v2;
-    CActorEffectPokemonSkill *v3;
-    struct Unk02053650 *v4;
-    CActorEffectPokemonSkill *v5;
+void CPokemonSkill::LaunchEffectAt(struct Vec2 *point) {
+    s32 index;
+    CActorEffectPokemonSkill *effects;
+    CActorEffectPokemonSkill *effect;
+    struct PokemonSkillData *skillData;
+    CActorEffectPokemonSkill *launched;
 
-    v1 = mUnk_190;
-    v2 = mUnk_198;
-    v3 = &v2[v1];
-    v3->SetPositionXY(a1->mX, a1->mY);
-    mUnk_42 = 1;
+    index = mNextEffectIndex;
+    effects = mEffects;
+    effect = &effects[index];
+    effect->SetPositionXY(point->mX, point->mY);
+    mMotionKind = EFFECT_MOTION_ANGLE;
     mUnk_24 = 0;
     mUnk_28h = 0;
-    mUnk_40 = 0;
-    func_02054830(&v2[v1]);
-    v4 = mUnk_180;
-    v5 = &v2[v1];
-    v5->StartEffect(v4->mUnk_10, v4->mUnk_12, v4->mUnk_14);
-    func_v13(&v2[v1]);
-    func_02054710(&v2[v1], 0);
+    mIsRotatedToMotion = FALSE;
+    SetEffectParams(&effects[index]);
+    skillData = mSkillData;
+    launched = &effects[index];
+    launched->StartEffect(skillData->mStartDuration, skillData->mMainDuration, skillData->mEndDuration);
+    SetEffectSortOrder(&effects[index]);
+    FinishLaunch(&effects[index], NULL);
 }
 
-void CPokemonSkill::func_020551f0(struct Vec2 *a1, s32 a2, s32 a3) {
-    s32 v1;
-    CActor *v2;
-    CActorEffectPokemonSkill *v3;
-    CActor *v4;
-    CActorEffectPokemonSkill *v5;
-    struct Unk02053650 *v6;
-    CActorEffectPokemonSkill *v7;
+void CPokemonSkill::LaunchFallingEffect(struct Vec2 *point, s32 height, s32 frames) {
+    s32 index;
+    CActor *shadows;
+    CActorEffectPokemonSkill *effects;
+    CActor *shadow;
+    CActorEffectPokemonSkill *placed;
+    struct PokemonSkillData *skillData;
+    CActorEffectPokemonSkill *launched;
 
-    v1 = mUnk_190;
-    s32 o = v1 * 0x274;
-    v2 = mUnk_19c;
-    v3 = mUnk_198;
-    CActorEffectPokemonSkill *q = (CActorEffectPokemonSkill *) ((u8 *) v3 + o);
-    if (v2) {
-        v4 = &v2[v1];
-        v4->mDrawImp.mScaleX = 0;
-        v4->mDrawImp.mScaleY = 0;
-    }
-    v5 = q;
-    v5->SetPositionXY(a1->mX, a1->mY);
-    mUnk_42 = 6;
-    mUnk_24 = a2;
-    mUnk_28h = a3;
-    func_02054830(q);
-    v6 = mUnk_180;
-    v7 = q;
-    v7->StartEffect(v6->mUnk_10, v6->mUnk_12, v6->mUnk_14);
-    func_v13(q);
-    func_02054710(q, 0);
-}
-
-void CPokemonSkill::func_020552ac(struct Vec2 *a1, s32 a2, s32 a3, s32 a4) {
-    s32 n = mUnk_190;
-    CActor *shadows = mUnk_19c;
-    CActorEffectPokemonSkill *actor = &mUnk_198[n];
+    index = mNextEffectIndex;
+    s32 offset = index * 0x274;
+    shadows = mShadows;
+    effects = mEffects;
+    CActorEffectPokemonSkill *effect = (CActorEffectPokemonSkill *) ((u8 *) effects + offset);
     if (shadows) {
-        CActor *shadow = &shadows[n];
+        shadow = &shadows[index];
         shadow->mDrawImp.mScaleX = 0;
         shadow->mDrawImp.mScaleY = 0;
     }
-    Vec2 pos = *a1;
-    mUnk_42 = 8;
+    placed = effect;
+    placed->SetPositionXY(point->mX, point->mY);
+    mMotionKind = EFFECT_MOTION_FALL;
+    mUnk_24 = height;
+    mUnk_28h = frames;
+    SetEffectParams(effect);
+    skillData = mSkillData;
+    launched = effect;
+    launched->StartEffect(skillData->mStartDuration, skillData->mMainDuration, skillData->mEndDuration);
+    SetEffectSortOrder(effect);
+    FinishLaunch(effect, NULL);
+}
+
+void CPokemonSkill::LaunchDroppingEffect(struct Vec2 *point, s32 offsetX, s32 height, s32 frames) {
+    s32 index = mNextEffectIndex;
+    CActor *shadows = mShadows;
+    CActorEffectPokemonSkill *actor = &mEffects[index];
+    if (shadows) {
+        CActor *shadow = &shadows[index];
+        shadow->mDrawImp.mScaleX = 0;
+        shadow->mDrawImp.mScaleY = 0;
+    }
+    Vec2 pos = *point;
+    mMotionKind = EFFECT_MOTION_DROP;
     mUnk_24 = pos.mX;
     mUnk_28 = pos.mY;
-    mUnk_2c = a2;
-    mUnk_30 = a3;
-    mUnk_34h = a4;
-    func_02054830(actor);
-    struct Unk02053650 *data = mUnk_180;
-    actor->StartEffect(a4, data->mUnk_12, data->mUnk_14);
-    func_v13(actor);
-    func_02054710(actor, 0);
+    mUnk_2c = offsetX;
+    mUnk_30 = height;
+    mUnk_34h = frames;
+    SetEffectParams(actor);
+    struct PokemonSkillData *data = mSkillData;
+    actor->StartEffect(frames, data->mMainDuration, data->mEndDuration);
+    SetEffectSortOrder(actor);
+    FinishLaunch(actor, NULL);
 }
 
-Unk02055da8C *CPokemonSkill::func_02055370(s32 a1) {
-    s32 v1;
-    u8 *v2;
-    s32 v4;
-    u16 v5;
-    u16 v6;
-    struct Unk02053650 *v7;
-    struct Unk02055da8C *v9;
-    struct Unk02053650 *v11;
-    struct Unk0205ba6cY sp8;
-    Vec2 sp0;
-    s32 t5;
-    CActorEffect *v10;
-    CActorEffect *v12;
+PokemonSkillEffectData *CPokemonSkill::LaunchRayEffect(s32 angleDegrees) {
+    s32 offset;
+    u8 *effects;
+    s32 startKind;
+    u16 angle;
+    u16 otherAngle;
+    struct PokemonSkillData *skillData;
+    struct PokemonSkillEffectData *effectData;
+    struct PokemonSkillData *dataAgain;
+    struct Unk0205ba6cY angles;
+    Vec2 point;
+    s32 baseAngle;
+    CActorEffect *launchEffect;
+    CActorEffect *launchEffectAgain;
 
-    v1 = mUnk_190 * sizeof(CActorEffectPokemonSkill);
-    v2 = (u8 *) mUnk_198;
-    sp8 = *(const struct Unk0205ba6cY *) &data_0209c49c.mUnk_00[5];
-    func_02055f40(&sp0);
-    ((CActorEffectPokemonSkill *) (v2 + v1))->SetPositionXY(sp0.mX, sp0.mY);
-    v4 = mUnk_16;
-    switch (v4) {
-        case 0:
-            t5 = sp8.mUnk_00[mUnk_188->mFacingAngle >> 0xe];
-            v5 = t5 + (u16) ((a1 << 0x10) / 0x168);
-            ((CActorEffectPokemonSkill *) (v2 + v1))->SetFacingAngle(v5);
-            mUnk_42 = 7;
-            mUnk_24 = sp0.mX;
-            mUnk_28 = sp0.mY;
+    offset = mNextEffectIndex * sizeof(CActorEffectPokemonSkill);
+    effects = (u8 *) mEffects;
+    angles = *(const struct Unk0205ba6cY *) &gSkillLaunchAngleTable.mUnk_00[5];
+    GetLaunchPoint(&point);
+    ((CActorEffectPokemonSkill *) (effects + offset))->SetPositionXY(point.mX, point.mY);
+    startKind = mStartKind;
+    switch (startKind) {
+        case SKILL_START_FACING:
+            baseAngle = angles.mUnk_00[mOwner->mFacingAngle >> 0xe];
+            angle = baseAngle + (u16) ((angleDegrees << 0x10) / 0x168);
+            ((CActorEffectPokemonSkill *) (effects + offset))->SetFacingAngle(angle);
+            mMotionKind = EFFECT_MOTION_RAY;
+            mUnk_24 = point.mX;
+            mUnk_28 = point.mY;
             mUnk_2c = 0;
-            mUnk_38 = v5;
+            mUnk_38 = angle;
             mUnk_30 = 0x199;
             mUnk_34 = 0x3800;
             mUnk_3a = 0;
-            mUnk_40 = 1;
+            mIsRotatedToMotion = TRUE;
             break;
-        case 3:
-            t5 = sp8.mUnk_00[mUnk_188->mFacingAngle >> 0xe];
-            v6 = t5 + (u16) ((a1 << 0x10) / 0x168);
-            ((CActorEffectPokemonSkill *) (v2 + v1))->SetFacingAngle(v6);
-            mUnk_42 = 7;
-            mUnk_24 = sp0.mX;
-            mUnk_28 = sp0.mY;
+        case SKILL_START_AT_ANGLE:
+            baseAngle = angles.mUnk_00[mOwner->mFacingAngle >> 0xe];
+            otherAngle = baseAngle + (u16) ((angleDegrees << 0x10) / 0x168);
+            ((CActorEffectPokemonSkill *) (effects + offset))->SetFacingAngle(otherAngle);
+            mMotionKind = EFFECT_MOTION_RAY;
+            mUnk_24 = point.mX;
+            mUnk_28 = point.mY;
             mUnk_2c = 0;
-            mUnk_38 = v6;
+            mUnk_38 = otherAngle;
             mUnk_30 = 0x199;
             mUnk_34 = 0x3800;
             mUnk_3a = 0;
-            mUnk_40 = 1;
+            mIsRotatedToMotion = TRUE;
             break;
-        case 1:
-        case 2:
-        case 4:
-        case 5:
+        case SKILL_START_TO_POINT:
+        case SKILL_START_TOWARD_POINT:
+        case SKILL_START_TOWARD_POINT_TWIN:
+        case SKILL_START_AT_SCRIPT_ANGLE:
             break;
     }
-    func_02054830((CActorEffectPokemonSkill *) (v2 + v1));
-    v7 = mUnk_180;
-    ((CActorEffectPokemonSkill *) (v2 + v1))->StartEffect(v7->mUnk_10, v7->mUnk_12, v7->mUnk_14);
-    func_v13((CActorEffectPokemonSkill *) (v2 + v1));
-    func_02054710((v2 + v1), 0);
-    v9 = mUnk_184;
-    if (!v9 || !(v9 = (Unk02055da8C *) (v9->mUnk_12))) {
-        return v9;
+    SetEffectParams((CActorEffectPokemonSkill *) (effects + offset));
+    skillData = mSkillData;
+    ((CActorEffectPokemonSkill *) (effects + offset))
+        ->StartEffect(skillData->mStartDuration, skillData->mMainDuration, skillData->mEndDuration);
+    SetEffectSortOrder((CActorEffectPokemonSkill *) (effects + offset));
+    FinishLaunch((effects + offset), NULL);
+    effectData = mEffectData;
+    if (!effectData || !(effectData = (PokemonSkillEffectData *) (effectData->mLaunchGraphicNo))) {
+        return effectData;
     }
-    v10 = &mUnk_1a0;
-    v10->SetPositionXY(sp0.mX, sp0.mY);
-    v11 = mUnk_180;
-    v12 = &mUnk_1a0;
-    return (Unk02055da8C *) (v12->StartEffect(v11->mUnk_10, v11->mUnk_12, 0));
+    launchEffect = &mLaunchEffect;
+    launchEffect->SetPositionXY(point.mX, point.mY);
+    dataAgain = mSkillData;
+    launchEffectAgain = &mLaunchEffect;
+    return (PokemonSkillEffectData *) (launchEffectAgain->StartEffect(dataAgain->mStartDuration,
+                                                                      dataAgain->mMainDuration, 0));
 }
 
-s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
-    Unk0209c49c angles = data_0209c49c.mUnk_00[6];
+s32 CPokemonSkill::LaunchRayEffectEx(s32 angleDegrees, s32 scalePerCall, s32 scaleLimit, u16 anglePerCall) {
+    Unk0209c49c angles = gSkillLaunchAngleTable.mUnk_00[6];
     Vec2 pos;
-    CActorEffectPokemonSkill *actor = &mUnk_198[mUnk_190];
-    func_02055f40(&pos);
+    CActorEffectPokemonSkill *actor = &mEffects[mNextEffectIndex];
+    GetLaunchPoint(&pos);
     actor->SetPositionXY(pos.mX, pos.mY);
-    switch (mUnk_16) {
-        case 0: {
-            s32 base = angles.mUnk_00[mUnk_188->mFacingAngle >> 0xe];
-            u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
+    switch (mStartKind) {
+        case SKILL_START_FACING: {
+            s32 base = angles.mUnk_00[mOwner->mFacingAngle >> 0xe];
+            u16 angle = base + (u16) ((angleDegrees << 0x10) / 0x168);
             actor->SetFacingAngle(angle);
-            mUnk_42 = 7;
+            mMotionKind = EFFECT_MOTION_RAY;
             mUnk_24 = pos.mX;
             mUnk_28 = pos.mY;
             mUnk_2c = 0;
             mUnk_38 = angle;
-            mUnk_30 = a2;
-            mUnk_34 = a3;
-            mUnk_3a = a4;
-            mUnk_40 = 1;
+            mUnk_30 = scalePerCall;
+            mUnk_34 = scaleLimit;
+            mUnk_3a = anglePerCall;
+            mIsRotatedToMotion = TRUE;
             break;
         }
-        case 1:
-        case 2:
-        case 4:
-        case 5:
+        case SKILL_START_TO_POINT:
+        case SKILL_START_TOWARD_POINT:
+        case SKILL_START_TOWARD_POINT_TWIN:
+        case SKILL_START_AT_SCRIPT_ANGLE:
             break;
-        case 3: {
-            s32 base = angles.mUnk_00[mUnk_188->mFacingAngle >> 0xe];
-            u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
+        case SKILL_START_AT_ANGLE: {
+            s32 base = angles.mUnk_00[mOwner->mFacingAngle >> 0xe];
+            u16 angle = base + (u16) ((angleDegrees << 0x10) / 0x168);
             actor->SetFacingAngle(angle);
-            mUnk_42 = 7;
+            mMotionKind = EFFECT_MOTION_RAY;
             mUnk_24 = pos.mX;
             mUnk_28 = pos.mY;
             mUnk_2c = 0;
             mUnk_38 = angle;
-            mUnk_30 = a2;
-            mUnk_34 = a3;
-            mUnk_3a = a4;
-            mUnk_40 = 1;
+            mUnk_30 = scalePerCall;
+            mUnk_34 = scaleLimit;
+            mUnk_3a = anglePerCall;
+            mIsRotatedToMotion = TRUE;
             break;
         }
     }
-    func_02054830(actor);
-    struct Unk02053650 *data = mUnk_180;
-    actor->StartEffect(data->mUnk_10, data->mUnk_12, data->mUnk_14);
-    func_v13(actor);
-    func_02054710(actor, 0);
-    Unk02055da8C *extra = mUnk_184;
-    if (!extra || !(extra = (Unk02055da8C *) extra->mUnk_12)) {
+    SetEffectParams(actor);
+    struct PokemonSkillData *data = mSkillData;
+    actor->StartEffect(data->mStartDuration, data->mMainDuration, data->mEndDuration);
+    SetEffectSortOrder(actor);
+    FinishLaunch(actor, NULL);
+    PokemonSkillEffectData *extra = mEffectData;
+    if (!extra || !(extra = (PokemonSkillEffectData *) extra->mLaunchGraphicNo)) {
         return (s32) extra;
     }
-    mUnk_1a0.SetPositionXY(pos.mX, pos.mY);
-    data = mUnk_180;
-    return mUnk_1a0.StartEffect(data->mUnk_10, data->mUnk_12, 0);
+    mLaunchEffect.SetPositionXY(pos.mX, pos.mY);
+    data = mSkillData;
+    return mLaunchEffect.StartEffect(data->mStartDuration, data->mMainDuration, 0);
 }
 
-Unk02055da8C *CPokemonSkill::func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6) {
-    CPokemonSkill *o = this;
-    s32 v1;
-    CActorEffectPokemonSkill *v2;
-    s32 v4;
-    struct Unk02053650 *v5;
-    struct Unk02055da8C *v7;
-    struct Unk02053650 *v9;
+PokemonSkillEffectData *CPokemonSkill::LaunchRayEffectAt(s32 x, s32 y, u16 angle, s32 scalePerCall, s32 scaleLimit,
+                                                         u16 anglePerCall) {
+    CPokemonSkill *self = this;
+    s32 index;
+    CActorEffectPokemonSkill *effects;
+    s32 startKind;
+    struct PokemonSkillData *skillData;
+    struct PokemonSkillEffectData *effectData;
+    struct PokemonSkillData *dataAgain;
 
-    CActorEffect *v8;
-    CActorEffect *v10;
+    CActorEffect *launchEffect;
+    CActorEffect *launchEffectAgain;
 
-    v2 = o->mUnk_198;
-    v1 = o->mUnk_190;
-    v2[v1].SetPositionXY(a1, a2);
-    v4 = o->mUnk_16;
-    switch (v4) {
-        case 0:
-            v2[v1].SetFacingAngle(a3);
-            o->mUnk_42 = 7;
-            o->mUnk_24 = a1;
-            o->mUnk_28 = a2;
-            o->mUnk_2c = 0;
-            o->mUnk_38 = a3;
-            o->mUnk_30 = a4;
-            o->mUnk_34 = a5;
-            o->mUnk_3a = a6;
-            o->mUnk_40 = 1;
+    effects = self->mEffects;
+    index = self->mNextEffectIndex;
+    effects[index].SetPositionXY(x, y);
+    startKind = self->mStartKind;
+    switch (startKind) {
+        case SKILL_START_FACING:
+            effects[index].SetFacingAngle(angle);
+            self->mMotionKind = EFFECT_MOTION_RAY;
+            self->mUnk_24 = x;
+            self->mUnk_28 = y;
+            self->mUnk_2c = 0;
+            self->mUnk_38 = angle;
+            self->mUnk_30 = scalePerCall;
+            self->mUnk_34 = scaleLimit;
+            self->mUnk_3a = anglePerCall;
+            self->mIsRotatedToMotion = TRUE;
             break;
-        case 1:
-        case 2:
-        case 4:
-        case 5:
+        case SKILL_START_TO_POINT:
+        case SKILL_START_TOWARD_POINT:
+        case SKILL_START_TOWARD_POINT_TWIN:
+        case SKILL_START_AT_SCRIPT_ANGLE:
             break;
-        case 3:
-            v2[v1].SetFacingAngle(a3);
-            o->mUnk_42 = 7;
-            o->mUnk_24 = a1;
-            o->mUnk_28 = a2;
-            o->mUnk_2c = 0;
-            o->mUnk_38 = a3;
-            o->mUnk_30 = a4;
-            o->mUnk_34 = a5;
-            o->mUnk_3a = a6;
-            o->mUnk_40 = 1;
+        case SKILL_START_AT_ANGLE:
+            effects[index].SetFacingAngle(angle);
+            self->mMotionKind = EFFECT_MOTION_RAY;
+            self->mUnk_24 = x;
+            self->mUnk_28 = y;
+            self->mUnk_2c = 0;
+            self->mUnk_38 = angle;
+            self->mUnk_30 = scalePerCall;
+            self->mUnk_34 = scaleLimit;
+            self->mUnk_3a = anglePerCall;
+            self->mIsRotatedToMotion = TRUE;
             break;
     }
-    func_02054830(&v2[v1]);
-    v5 = o->mUnk_180;
-    v2[v1].StartEffect(v5->mUnk_10, v5->mUnk_12, v5->mUnk_14);
-    o->func_v13(&v2[v1]);
-    func_02054710(&v2[v1], 0);
-    v7 = o->mUnk_184;
-    if (!v7 || !(v7 = (Unk02055da8C *) (v7->mUnk_12))) {
-        return v7;
+    SetEffectParams(&effects[index]);
+    skillData = self->mSkillData;
+    effects[index].StartEffect(skillData->mStartDuration, skillData->mMainDuration, skillData->mEndDuration);
+    self->SetEffectSortOrder(&effects[index]);
+    FinishLaunch(&effects[index], NULL);
+    effectData = self->mEffectData;
+    if (!effectData || !(effectData = (PokemonSkillEffectData *) (effectData->mLaunchGraphicNo))) {
+        return effectData;
     }
-    v8 = &o->mUnk_1a0;
-    v8->SetPositionXY(a1, a2);
-    v9 = o->mUnk_180;
-    v10 = &o->mUnk_1a0;
-    return (Unk02055da8C *) (v10->StartEffect(v9->mUnk_10, v9->mUnk_12, 0));
+    launchEffect = &self->mLaunchEffect;
+    launchEffect->SetPositionXY(x, y);
+    dataAgain = self->mSkillData;
+    launchEffectAgain = &self->mLaunchEffect;
+    return (PokemonSkillEffectData *) (launchEffectAgain->StartEffect(dataAgain->mStartDuration,
+                                                                      dataAgain->mMainDuration, 0));
 }
 
 #pragma opt_propagation off
-void CPokemonSkill::func_020559c0(s32 a1, s16 a2) {
-    Unk0209c49c angles = data_0209c49c.mUnk_00[8];
+void CPokemonSkill::LaunchCurvingEffect(s32 angleDegrees, s16 anglePerCall) {
+    Unk0209c49c angles = gSkillLaunchAngleTable.mUnk_00[8];
     Vec2 pos;
-    CActorEffectPokemonSkill *actor = &mUnk_198[mUnk_190];
-    func_02055f40(&pos);
+    CActorEffectPokemonSkill *actor = &mEffects[mNextEffectIndex];
+    GetLaunchPoint(&pos);
     actor->SetPositionXY(pos.mX, pos.mY);
-    s32 dir = mUnk_188->mFacingAngle;
+    s32 dir = mOwner->mFacingAngle;
     s32 base = angles.mUnk_00[dir >> 0xe];
-    u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
+    u16 angle = base + (u16) ((angleDegrees << 0x10) / 0x168);
     actor->SetFacingAngle(dir);
-    s32 done = mUnk_180->mUnk_18 == 3;
-    s32 anim = mUnk_180->mUnk_00;
-    mUnk_42 = 4;
-    mUnk_24 = anim;
+    BOOL rotates = mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION;
+    s32 speed = mSkillData->mSpeed;
+    mMotionKind = EFFECT_MOTION_CURVE;
+    mUnk_24 = speed;
     mUnk_28h = angle;
-    mUnk_2a = a2;
-    mUnk_40 = done;
-    func_02054830(actor);
-    struct Unk02053650 *data = mUnk_180;
-    actor->StartEffect(data->mUnk_10, data->mUnk_12, data->mUnk_14);
-    func_v13(actor);
-    func_02054710(actor, &pos);
+    mUnk_2a = anglePerCall;
+    mIsRotatedToMotion = rotates;
+    SetEffectParams(actor);
+    struct PokemonSkillData *data = mSkillData;
+    actor->StartEffect(data->mStartDuration, data->mMainDuration, data->mEndDuration);
+    SetEffectSortOrder(actor);
+    FinishLaunch(actor, &pos);
 }
 #pragma opt_propagation reset
 
-void CPokemonSkill::func_02055b04(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6) {
-    CPokemonSkill *o = this;
+void CPokemonSkill::LaunchOrbitEffect(s32 startRadius, s32 radiusLimit, s32 radiusPerCall, s32 radiusYScale, u16 angle,
+                                      u16 anglePerCall) {
+    CPokemonSkill *self = this;
     CActorEffectPokemonSkill *actor;
     s32 v2;
-    Vec2 *v4;
-    s32 v8;
-    struct Unk02053650 *v10;
+    Vec2 *ownerPosition;
+    s32 centerX;
+    struct PokemonSkillData *skillData;
 
-    actor = &o->mUnk_198[o->mUnk_190];
-    v4 = o->mUnk_188->GetPosition();
-    struct Vec2 w = *v4;
-    v8 = w.mX;
-    actor->SetPositionXY(w.mX, w.mY);
-    o->mUnk_42 = 9;
-    o->mUnk_24 = v8;
-    o->mUnk_28 = w.mY;
-    o->mUnk_2c = a1;
-    o->mUnk_30 = a2;
-    o->mUnk_34 = a3;
-    o->mUnk_38w = a4;
-    o->mUnk_3c = a5;
-    o->mUnk_3e = a6;
-    func_02054830(actor);
-    v10 = o->mUnk_180;
-    actor->StartEffect(v10->mUnk_10, v10->mUnk_12, v10->mUnk_14);
-    o->func_v13(actor);
-    func_02054710(actor, 0);
+    actor = &self->mEffects[self->mNextEffectIndex];
+    ownerPosition = self->mOwner->GetPosition();
+    struct Vec2 center = *ownerPosition;
+    centerX = center.mX;
+    actor->SetPositionXY(center.mX, center.mY);
+    self->mMotionKind = EFFECT_MOTION_ORBIT;
+    self->mUnk_24 = centerX;
+    self->mUnk_28 = center.mY;
+    self->mUnk_2c = startRadius;
+    self->mUnk_30 = radiusLimit;
+    self->mUnk_34 = radiusPerCall;
+    self->mUnk_38w = radiusYScale;
+    self->mUnk_3c = angle;
+    self->mUnk_3e = anglePerCall;
+    SetEffectParams(actor);
+    skillData = self->mSkillData;
+    actor->StartEffect(skillData->mStartDuration, skillData->mMainDuration, skillData->mEndDuration);
+    self->SetEffectSortOrder(actor);
+    FinishLaunch(actor, NULL);
 }
 
 inline void CPokemonSkill::func_02055bec_move(s32 a, s32 b, s32 c, u16 d, u16 e, s32 f) {
-    mUnk_42 = 0xa;
+    mMotionKind = EFFECT_MOTION_WAVE;
     mUnk_24 = a;
     mUnk_28 = b;
     mUnk_2c = c;
     mUnk_30h[0] = d;
     mUnk_30h[1] = e;
-    mUnk_40 = f;
+    mIsRotatedToMotion = f;
 }
-void CPokemonSkill::func_02055bec(s32 a1, s32 a2, s32 a3, u16 a4) {
-    CActorEffectPokemonSkill *actor = &mUnk_198[mUnk_190];
-    CActor *owner = mUnk_188;
-    Unk0209c49c angles = data_0209c49c.mUnk_00[7];
+void CPokemonSkill::LaunchWavingEffect(s32 angleDegrees, s32 amplitude, s32 amplitudePerCall, u16 waveAnglePerCall) {
+    CActorEffectPokemonSkill *actor = &mEffects[mNextEffectIndex];
+    CActor *owner = mOwner;
+    Unk0209c49c angles = gSkillLaunchAngleTable.mUnk_00[7];
     Vec2 pos = *owner->GetPosition();
     actor->SetPositionXY(pos.mX, pos.mY);
-    u16 base = angles.mUnk_00[mUnk_188->mFacingAngle >> 0xe];
-    u16 angle = base + (u16) ((a1 << 0x10) / 0x168);
-    func_02055bec_move(mUnk_180->mUnk_00, a2, a3, angle, a4, mUnk_180->mUnk_18 == 3);
-    func_02054830(actor);
-    struct Unk02053650 *data = mUnk_180;
-    actor->StartEffect(data->mUnk_10, data->mUnk_12, data->mUnk_14);
-    func_v13(actor);
-    func_02054710(actor, 0);
+    u16 base = angles.mUnk_00[mOwner->mFacingAngle >> 0xe];
+    u16 angle = base + (u16) ((angleDegrees << 0x10) / 0x168);
+    func_02055bec_move(mSkillData->mSpeed, amplitude, amplitudePerCall, angle, waveAnglePerCall,
+                       mSkillData->mRotationKind == SKILL_ROTATION_TO_MOTION);
+    SetEffectParams(actor);
+    struct PokemonSkillData *data = mSkillData;
+    actor->StartEffect(data->mStartDuration, data->mMainDuration, data->mEndDuration);
+    SetEffectSortOrder(actor);
+    FinishLaunch(actor, NULL);
 }
 
-void CPokemonSkill::func_02055d44(CActor *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8) {
-    mUnk_14 = a8;
-    func_020542f0(a1);
-    mUnk_16 = 0;
-    func_02053fac();
-    func_02055b04(a2, a3, a4, a5, a6, a7);
+void CPokemonSkill::StartWithOrbitEffect(CActor *owner, s32 startRadius, s32 radiusLimit, s32 radiusPerCall,
+                                         s32 radiusYScale, u16 angle, u16 anglePerCall, u8 secondScriptArg) {
+    mSecondScriptArg = secondScriptArg;
+    ResetForStart(owner);
+    mStartKind = SKILL_START_FACING;
+    AdvanceLoad();
+    LaunchOrbitEffect(startRadius, radiusLimit, radiusPerCall, radiusYScale, angle, anglePerCall);
 }
 
-void CPokemonSkill::func_v13(CActorEffectPokemonSkill *a1) {
-    s32 v1;
-    s32 v2;
+void CPokemonSkill::SetEffectSortOrder(CActorEffectPokemonSkill *effect) {
+    s32 sortOffsetY;
+    s32 isPastStart;
 
-    v2 = a1->mEffectState != EFFECT_STATE_START;
-    switch (mUnk_184->mUnk_1e[v2]) {
-        case 2:
-            a1->mUsesFixedSortKey = 1;
-            a1->mFixedSortKey = mUnk_08 + 0x400 + mUnk_6d;
+    isPastStart = effect->mEffectState != EFFECT_STATE_START;
+    switch (mEffectData->mSortKinds[isPastStart]) {
+        case SKILL_SORT_FIXED_KEY:
+            effect->mUsesFixedSortKey = TRUE;
+            effect->mFixedSortKey = mSortOffsetY + 0x400 + mLaunchCount;
             break;
-        case 0:
-            a1->mUsesFixedSortKey = 0;
-            a1->mSortOffsetY = mUnk_08;
+        case SKILL_SORT_BY_OFFSET:
+            effect->mUsesFixedSortKey = FALSE;
+            effect->mSortOffsetY = mSortOffsetY;
             break;
-        case 1:
-            a1->mUsesFixedSortKey = 0;
-            v1 = mUnk_08;
-            if ((mUnk_17 & 0x10) != 0) {
-                a1->mSortOffsetY = v1 - 0x140;
+        case SKILL_SORT_OFFSET_DOWN:
+            effect->mUsesFixedSortKey = FALSE;
+            sortOffsetY = mSortOffsetY;
+            if ((mFlags & SKILL_FLAG_SORT_LOWER) != 0) {
+                effect->mSortOffsetY = sortOffsetY - 0x140;
             } else {
-                a1->mSortOffsetY = v1 - 0x100;
+                effect->mSortOffsetY = sortOffsetY - 0x100;
             }
             break;
     }
 }
 
-s32 func_02055e38(CPokemonSkill *a0) {
-    struct Unk02053650 *v1;
+BOOL DoesSkillMoveUser(CPokemonSkill *skill) {
+    struct PokemonSkillData *skillData;
 
-    v1 = a0->mUnk_180;
-    if (v1 && v1->mUnk_17 == 0xa3) {
-        return 1;
+    skillData = skill->mSkillData;
+    if (skillData && skillData->mScriptIndex == 0xa3) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline BOOL func_02055e5c_inline(struct UnkS32x4 *a, struct Vec2 *p) {
+static inline BOOL RemoveEffectsOutside_inline(struct UnkS32x4 *a, struct Vec2 *p) {
     if (p->mX >= a->mUnk_00 && p->mX < a->mUnk_00 + a->mUnk_08 && p->mY >= a->mUnk_04 &&
         p->mY < a->mUnk_04 + a->mUnk_0c) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void CPokemonSkill::func_02055e5c(struct UnkS32x4 *a1) {
-    for (s32 i = 0; i < mUnk_18c; i++) {
-        CActorEffectPokemonSkill *v2 = &mUnk_198[i];
-        if (v2->mEnabled != 0 && v2->mEffectState != EFFECT_STATE_START) {
-            struct Vec2 *v4 = v2->GetPosition();
-            s32 v9 = func_02055e5c_inline(a1, v4);
-            if (v9 == 0) {
-                mUnk_198[i].StopEffect(0);
-                mUnk_198[i].Disable();
+void CPokemonSkill::RemoveEffectsOutside(struct UnkS32x4 *rect) {
+    for (s32 i = 0; i < mEffectCount; i++) {
+        CActorEffectPokemonSkill *effect = &mEffects[i];
+        if (effect->mEnabled != 0 && effect->mEffectState != EFFECT_STATE_START) {
+            struct Vec2 *position = effect->GetPosition();
+            BOOL isInside = RemoveEffectsOutside_inline(rect, position);
+            if (isInside == FALSE) {
+                mEffects[i].StopEffect(0);
+                mEffects[i].Disable();
             }
         }
     }
 }
 
-s32 CPokemonSkill::func_02055f40(Vec2 *a1) {
-    struct UnkS16x3 *v2;
+BOOL CPokemonSkill::GetLaunchPoint(Vec2 *out) {
+    struct UnkS16x3 *animPoint;
 
-    if (mUnk_180->mUnk_19 == 0) {
-        s32 v1 = 1;
-        if ((mUnk_6c & 8) != 0) {
-            v1 = 2;
+    if (mSkillData->mIgnoresAnimPoints == 0) {
+        s32 pointIndex = 1;
+        if ((mLaunchFlags & SKILL_LAUNCH_SECOND_ANIM_POINT) != 0) {
+            pointIndex = 2;
         }
-        v2 = mUnk_188->mAnimPlayer.GetPoint(v1);
-        if (v2) {
+        animPoint = mOwner->mAnimPlayer.GetPoint(pointIndex);
+        if (animPoint) {
             {
-                s32 dx = FX_Mul(v2->mUnk_00 << 4, mUnk_188->mDrawImp.mScaleX);
-                s32 dy = FX_Mul(v2->mUnk_02 << 4, mUnk_188->mDrawImp.mScaleY);
-                a1->mX = mUnk_188->GetPosition()->mX + dx;
-                s32 h = mUnk_188->mHeightMotion.mBaseHeight + mUnk_188->mHeightMotion.mOffset;
-                a1->mY = mUnk_188->GetPosition()->mY - h + dy;
+                s32 dx = FX_Mul(animPoint->mUnk_00 << 4, mOwner->mDrawImp.mScaleX);
+                s32 dy = FX_Mul(animPoint->mUnk_02 << 4, mOwner->mDrawImp.mScaleY);
+                out->mX = mOwner->GetPosition()->mX + dx;
+                s32 h = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
+                out->mY = mOwner->GetPosition()->mY - h + dy;
             }
         } else {
             {
-                Vec2 *p = mUnk_188->GetPosition();
-                a1->mX = p->mX;
-                a1->mY = p->mY;
-                a1->mY -= mUnk_188->mHeightMotion.mBaseHeight + mUnk_188->mHeightMotion.mOffset;
+                Vec2 *p = mOwner->GetPosition();
+                out->mX = p->mX;
+                out->mY = p->mY;
+                out->mY -= mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
             }
         }
     } else {
         {
-            Vec2 *p = mUnk_188->GetPosition();
-            a1->mX = p->mX;
-            a1->mY = p->mY;
-            a1->mY -= mUnk_188->mHeightMotion.mBaseHeight + mUnk_188->mHeightMotion.mOffset;
+            Vec2 *p = mOwner->GetPosition();
+            out->mX = p->mX;
+            out->mY = p->mY;
+            out->mY -= mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
         }
     }
-    if ((mUnk_6c & 2) != 0) {
-        a1->mX += mUnk_64;
-        a1->mY += mUnk_68;
-    } else if ((mUnk_6c & 4) != 0) {
-        a1->mX = mUnk_64;
-        a1->mY = mUnk_68;
+    if ((mLaunchFlags & SKILL_LAUNCH_OFFSET) != 0) {
+        out->mX += mLaunchX;
+        out->mY += mLaunchY;
+    } else if ((mLaunchFlags & SKILL_LAUNCH_AT_POSITION) != 0) {
+        out->mX = mLaunchX;
+        out->mY = mLaunchY;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 CPokemonSkill::func_020560d4(Vec2 *a1) {
-    struct UnkS16x3 *v2;
-    struct UnkS16x3 *v10;
+BOOL CPokemonSkill::GetJumpLaunchPoint(Vec2 *out) {
+    struct UnkS16x3 *animPoint;
+    struct UnkS16x3 *fallbackPoint;
 
-    if (mUnk_180->mUnk_19 == 0) {
-        v2 = mUnk_188->mAnimPlayer.GetPoint(3);
-        if (v2) {
+    if (mSkillData->mIgnoresAnimPoints == 0) {
+        animPoint = mOwner->mAnimPlayer.GetPoint(3);
+        if (animPoint) {
             {
-                s32 dx = FX_Mul(v2->mUnk_00 << 4, mUnk_188->mDrawImp.mScaleX);
-                s32 dy = FX_Mul(v2->mUnk_02 << 4, mUnk_188->mDrawImp.mScaleY);
-                a1->mX = mUnk_188->GetPosition()->mX + dx;
-                s32 h = mUnk_188->mHeightMotion.mBaseHeight + mUnk_188->mHeightMotion.mOffset;
-                a1->mY = mUnk_188->GetPosition()->mY - h + dy;
+                s32 dx = FX_Mul(animPoint->mUnk_00 << 4, mOwner->mDrawImp.mScaleX);
+                s32 dy = FX_Mul(animPoint->mUnk_02 << 4, mOwner->mDrawImp.mScaleY);
+                out->mX = mOwner->GetPosition()->mX + dx;
+                s32 h = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
+                out->mY = mOwner->GetPosition()->mY - h + dy;
             }
         } else {
-            v10 = mUnk_188->mAnimPlayer.GetPoint(1);
-            if (v10) {
+            fallbackPoint = mOwner->mAnimPlayer.GetPoint(1);
+            if (fallbackPoint) {
                 {
-                    s32 dx = FX_Mul(v10->mUnk_00 << 4, mUnk_188->mDrawImp.mScaleX);
-                    s32 dy = FX_Mul(v10->mUnk_02 << 4, mUnk_188->mDrawImp.mScaleY);
-                    a1->mX = mUnk_188->GetPosition()->mX + dx;
-                    s32 h = mUnk_188->mHeightMotion.mBaseHeight + mUnk_188->mHeightMotion.mOffset;
-                    a1->mY = mUnk_188->GetPosition()->mY - h + dy;
+                    s32 dx = FX_Mul(fallbackPoint->mUnk_00 << 4, mOwner->mDrawImp.mScaleX);
+                    s32 dy = FX_Mul(fallbackPoint->mUnk_02 << 4, mOwner->mDrawImp.mScaleY);
+                    out->mX = mOwner->GetPosition()->mX + dx;
+                    s32 h = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
+                    out->mY = mOwner->GetPosition()->mY - h + dy;
                 }
             } else {
                 {
-                    Vec2 *p = mUnk_188->GetPosition();
-                    a1->mX = p->mX;
-                    a1->mY = p->mY;
-                    a1->mY -= mUnk_188->mHeightMotion.mBaseHeight + mUnk_188->mHeightMotion.mOffset;
+                    Vec2 *p = mOwner->GetPosition();
+                    out->mX = p->mX;
+                    out->mY = p->mY;
+                    out->mY -= mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
                 }
             }
         }
     } else {
         {
-            Vec2 *p = mUnk_188->GetPosition();
-            a1->mX = p->mX;
-            a1->mY = p->mY;
-            a1->mY -= mUnk_188->mHeightMotion.mBaseHeight + mUnk_188->mHeightMotion.mOffset;
+            Vec2 *p = mOwner->GetPosition();
+            out->mX = p->mX;
+            out->mY = p->mY;
+            out->mY -= mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
         }
     }
-    if ((mUnk_6c & 2) != 0) {
-        a1->mX += mUnk_64;
-        a1->mY += mUnk_68;
-    } else if ((mUnk_6c & 4) != 0) {
-        a1->mX = mUnk_64;
-        a1->mY = mUnk_68;
+    if ((mLaunchFlags & SKILL_LAUNCH_OFFSET) != 0) {
+        out->mX += mLaunchX;
+        out->mY += mLaunchY;
+    } else if ((mLaunchFlags & SKILL_LAUNCH_AT_POSITION) != 0) {
+        out->mX = mLaunchX;
+        out->mY = mLaunchY;
     }
-    return 1;
+    return TRUE;
 }
 
-struct Unk02056300C {
-    /* 0 */ struct Vec2 mUnk_00;
-    /* 8 */ s32 mUnk_08;
+struct SkillHitCircle {
+    /* 0 */ struct Vec2 mCenter;
+    /* 8 */ s32 mRadius;
 };
 
-CActorEffectPokemonSkill *func_02056300(CPokemonSkill *a0, struct UnkS32x3 *a1) {
-    s32 v2;
-    s32 v1;
-    CActorEffectPokemonSkill *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct Vec2 sp0;
-    struct Unk02056300C sp8;
+CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct UnkS32x3 *circle) {
+    s32 i;
+    s32 effectCount;
+    CActorEffectPokemonSkill *effect;
+    BOOL isLive;
+    s32 state;
+    s32 canHit;
+    s32 motionKind;
+    s32 distanceX;
+    s32 distanceY;
+    s32 reach;
+    struct Vec2 difference;
+    struct SkillHitCircle hitCircle;
 
-    if (a0->mUnk_0f != 0) {
-        v1 = a0->mUnk_18c;
-        for (v2 = 0; v2 < v1; v2++) {
-            v3 = v2 < a0->mUnk_18c ? &a0->mUnk_198[v2] : 0;
-            v4 = 0;
-            v5 = v3->mEffectState;
-            if (v5 != EFFECT_STATE_NONE && v5 != EFFECT_STATE_DONE) {
-                v4 = 1;
+    if (skill->mIsRunning != FALSE) {
+        effectCount = skill->mEffectCount;
+        for (i = 0; i < effectCount; i++) {
+            effect = i < skill->mEffectCount ? &skill->mEffects[i] : NULL;
+            isLive = FALSE;
+            state = effect->mEffectState;
+            if (state != EFFECT_STATE_NONE && state != EFFECT_STATE_DONE) {
+                isLive = TRUE;
             }
-            if (v4 != 0) {
-                v6 = v3->func_02056c28(0);
-                if (v6 != 0) {
-                    v7 = v3->mMotionKind;
-                    if (v7 != EFFECT_MOTION_RAY) {
-                        sp8 = *(struct Unk02056300C *) &v3->mHitX;
-                        if (sp8.mUnk_08 != 0) {
-                            v10 = sp8.mUnk_00.mX - a1->mUnk_00;
-                            if (v10 < 0) {
-                                v10 = -v10;
+            if (isLive != FALSE) {
+                canHit = effect->func_02056c28(0);
+                if (canHit != 0) {
+                    motionKind = effect->mMotionKind;
+                    if (motionKind != EFFECT_MOTION_RAY) {
+                        hitCircle = *(struct SkillHitCircle *) &effect->mHitX;
+                        if (hitCircle.mRadius != 0) {
+                            distanceX = hitCircle.mCenter.mX - circle->mUnk_00;
+                            if (distanceX < 0) {
+                                distanceX = -distanceX;
                             }
-                            sp0.mX = v10;
-                            v11 = sp8.mUnk_00.mY - a1->mUnk_04;
-                            if (v11 < 0) {
-                                v11 = -v11;
+                            difference.mX = distanceX;
+                            distanceY = hitCircle.mCenter.mY - circle->mUnk_04;
+                            if (distanceY < 0) {
+                                distanceY = -distanceY;
                             }
-                            sp0.mY = v11;
-                            v12 = a1->mUnk_08 + sp8.mUnk_08;
-                            if (sp0.mX <= v12 && v11 <= v12 && sp0.LengthSquared() <= FX_Mul(v12, v12)) {
-                                return v3;
+                            difference.mY = distanceY;
+                            reach = circle->mUnk_08 + hitCircle.mRadius;
+                            if (difference.mX <= reach && distanceY <= reach &&
+                                difference.LengthSquared() <= FX_Mul(reach, reach)) {
+                                return effect;
                             }
                         }
                     }
@@ -1855,159 +1873,160 @@ CActorEffectPokemonSkill *func_02056300(CPokemonSkill *a0, struct UnkS32x3 *a1) 
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
-struct Unk02053650 *CPokemonSkill::func_v14(s32 a1) {
-    data_020bd2c4.func_020567a0(a1, 0);
+struct PokemonSkillData *CPokemonSkill::GetSkillData(s32 skillId) {
+    data_020bd2c4.GetSkillData(skillId, 0);
 }
 
-void CPokemonSkill::func_02056440(struct UnkU8x2 *a1) {
-    CActorEffectPokemonSkill *v1;
+void CPokemonSkill::SaveFirstEffect(struct UnkU8x2 *out) {
+    CActorEffectPokemonSkill *effect;
 
-    v1 = mUnk_18c > 0 ? mUnk_198 : 0;
-    if (!v1) {
+    effect = mEffectCount > 0 ? mEffects : NULL;
+    if (!effect) {
         return;
     }
-    v1->SaveState((struct Unk02010a20T *) a1);
+    effect->SaveState((struct Unk02010a20T *) out);
 }
 
-void CPokemonSkill::func_0205646c(UnkU8x2 *a1) {
-    CActorEffectPokemonSkill *v1;
-    CActorEffectPokemonSkill *v2;
+void CPokemonSkill::RestoreFirstEffect(UnkU8x2 *record) {
+    CActorEffectPokemonSkill *effect;
+    CActorEffectPokemonSkill *first;
 
-    func_02053fac();
-    v1 = mUnk_18c > 0 ? mUnk_198 : 0;
-    if (!v1) {
+    AdvanceLoad();
+    effect = mEffectCount > 0 ? mEffects : NULL;
+    if (!effect) {
         return;
     }
-    v2 = v1;
-    v2->RestoreState((struct Unk02010a20T *) a1);
-    if (v1->mEnabled != 0) {
-        mUnk_0f = 1;
+    first = effect;
+    first->RestoreState((struct Unk02010a20T *) record);
+    if (effect->mEnabled != 0) {
+        mIsRunning = TRUE;
     }
 }
 
-struct Unk020564c0E {
-    /* 000 */ struct Unk02056f20B mUnk_00[8];
-    /* 100 */ u8 mUnk_100;
+struct SkillEffectRecords {
+    /* 000 */ struct Unk02056f20B mEffectRecords[8];
+    /* 100 */ u8 mNextEffectIndex;
 };
 
-void CPokemonSkill::func_020564c0(struct UnkU8x2 *a1) {
-    s32 v1;
-    struct Unk020564c0E *v2;
-    struct Unk02056f20B *v4;
-    CActorEffectPokemonSkill *v3;
+void CPokemonSkill::SaveEffects(struct UnkU8x2 *out) {
+    s32 i;
+    struct SkillEffectRecords *records;
+    struct Unk02056f20B *record;
+    CActorEffectPokemonSkill *effect;
 
-    v1 = 0;
-    v2 = (struct Unk020564c0E *) a1;
-    v2->mUnk_100 = mUnk_190;
-    v4 = v2->mUnk_00;
+    i = 0;
+    records = (struct SkillEffectRecords *) out;
+    records->mNextEffectIndex = mNextEffectIndex;
+    record = records->mEffectRecords;
     do {
-        v3 = v1 < mUnk_18c ? &mUnk_198[v1] : 0;
-        if (v3 == 0) {
+        effect = i < mEffectCount ? &mEffects[i] : NULL;
+        if (effect == NULL) {
             return;
         }
-        v3->func_02056f20(v4);
-        v1++;
-        v4++;
-    } while (v1 < 8);
+        effect->func_02056f20(record);
+        i++;
+        record++;
+    } while (i < 8);
 }
 
-void CPokemonSkill::func_0205651c(UnkU8x2 *a1) {
-    struct Unk020564c0E *v1;
-    struct Unk02056f20B *v4;
-    s32 v2;
-    CActorEffectPokemonSkill *v3;
+void CPokemonSkill::RestoreEffects(UnkU8x2 *record) {
+    struct SkillEffectRecords *records;
+    struct Unk02056f20B *entry;
+    s32 i;
+    CActorEffectPokemonSkill *effect;
 
-    v1 = (struct Unk020564c0E *) a1;
-    func_02053fac();
-    v2 = 0;
-    mUnk_190 = v1->mUnk_100;
-    v4 = v1->mUnk_00;
+    records = (struct SkillEffectRecords *) record;
+    AdvanceLoad();
+    i = 0;
+    mNextEffectIndex = records->mNextEffectIndex;
+    entry = records->mEffectRecords;
     do {
-        v3 = v2 < mUnk_18c ? &mUnk_198[v2] : 0;
-        if (!v3) {
+        effect = i < mEffectCount ? &mEffects[i] : NULL;
+        if (!effect) {
             return;
         }
-        v3->func_02056fa4(v4);
-        if (v3->mEnabled != 0) {
-            func_v13(v3);
-            mUnk_0f = 1;
+        effect->func_02056fa4(entry);
+        if (effect->mEnabled != 0) {
+            SetEffectSortOrder(effect);
+            mIsRunning = TRUE;
         }
-        v2++;
-        v4++;
-    } while (v2 < 8);
+        i++;
+        entry++;
+    } while (i < 8);
 }
 
-struct Unk02053650 *CCapturePokemonSkill::func_v14(s32 a1) {
-    data_020bd2c4.func_020567a0(a1, 1);
+struct PokemonSkillData *CCapturePokemonSkill::GetSkillData(s32 skillId) {
+    data_020bd2c4.GetSkillData(skillId, 1);
 }
 
-struct Unk020567a0 {
+struct PokemonSkillDataView {
     /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mEffectDataIndex;
 };
 
-void func_020565c4(s32 a0, CCaptureActorDataManage *a1) {
-    s32 v1;
-    struct Unk02055da8C *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void RequestCaptureSkillFiles(s32 skillId, CCaptureActorDataManage *manage) {
+    s32 launchNo;
+    struct PokemonSkillEffectData *effectData;
+    s32 mainNo;
+    s32 startNo;
+    s32 endNo;
 
-    v2 = data_020bd2c4.func_020567c0(((struct Unk020567a0 *) data_020bd2c4.func_020567a0(a0, 1))->mUnk_06);
-    if (v2) {
-        v1 = v2->mUnk_12;
-        if (v1) {
-            RequestActorData(a1, v1 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    effectData = data_020bd2c4.GetEffectData(
+        ((struct PokemonSkillDataView *) data_020bd2c4.GetSkillData(skillId, 1))->mEffectDataIndex);
+    if (effectData) {
+        launchNo = effectData->mLaunchGraphicNo;
+        if (launchNo) {
+            RequestActorData(manage, launchNo + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
         }
     }
-    v3 = v2->mUnk_0e;
-    if (v3 != 0) {
-        RequestActorData(a1, v3 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    mainNo = effectData->mMainGraphicNo;
+    if (mainNo != 0) {
+        RequestActorData(manage, mainNo + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
     }
-    v4 = v2->mUnk_0c;
-    if (v4 != 0) {
-        RequestActorData(a1, v4 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    startNo = effectData->mStartGraphicNo;
+    if (startNo != 0) {
+        RequestActorData(manage, startNo + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
     }
-    v5 = v2->mUnk_10;
-    if (v5 == 0) {
+    endNo = effectData->mEndGraphicNo;
+    if (endNo == 0) {
         return;
     }
-    RequestActorData(a1, v5 + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
+    RequestActorData(manage, endNo + 0x190d, 1, 0x65, 0, 0, 0, 0, 0, 0);
 }
 
 CCapturePokemonSkill::~CCapturePokemonSkill() {}
 
-void UnkStruct_020bd2c4::func_02056734() {}
+void UnkStruct_020bd2c4::NopPokemonSkillTables() {}
 
-void UnkStruct_020bd2c4::func_02056738() {
-    gBinaryFileLoadManage->Load(&mUnk_00, 0x19f3, 0, 0);
-    gBinaryFileLoadManage->Load(&mUnk_38, 0x19f2, 0, 0);
+void UnkStruct_020bd2c4::LoadTables() {
+    gBinaryFileLoadManage->Load(&mUnk_00, 0x19f3, NULL, 0);
+    gBinaryFileLoadManage->Load(&mUnk_38, 0x19f2, NULL, 0);
 }
 
-void *UnkStruct_020bd2c4::func_020567a0(s32 a1, s32 a2) {
-    if (a2 == 0) {
-        return mUnk_00.GetRow(a1);
+void *UnkStruct_020bd2c4::GetSkillData(s32 skillId, s32 isExtraTable) {
+    if (isExtraTable == 0) {
+        return mUnk_00.GetRow(skillId);
     }
-    return mUnk_1c.GetRow(a1);
+    return mUnk_1c.GetRow(skillId);
 }
 
-struct Unk02055da8C *UnkStruct_020bd2c4::func_020567c0(s32 a1) {
-    return (struct Unk02055da8C *) mUnk_38.GetRow(a1);
+struct PokemonSkillEffectData *UnkStruct_020bd2c4::GetEffectData(s32 index) {
+    return (struct PokemonSkillEffectData *) mUnk_38.GetRow(index);
 }
 
-void UnkStruct_020bd2c4::func_020567d0() {
-    gBinaryFileLoadManage->Load(&mUnk_1c, 0x19f4, 0, 0);
+void UnkStruct_020bd2c4::LoadCaptureSkillTable() {
+    gBinaryFileLoadManage->Load(&mUnk_1c, 0x19f4, NULL, 0);
 }
 
-void UnkStruct_020bd2c4::func_02056808() {
+void UnkStruct_020bd2c4::ReleaseExtraSkillTable() {
     mUnk_1c.Unload();
 }
 
-void UnkStruct_020bd2c4::func_02056818() {
-    gBinaryFileLoadManage->Load(&mUnk_1c, 0x19f5, 0, 0);
+void UnkStruct_020bd2c4::LoadTargetClearSkillTable() {
+    gBinaryFileLoadManage->Load(&mUnk_1c, 0x19f5, NULL, 0);
 }
 
 UnkStruct_020bd2c4::~UnkStruct_020bd2c4() {}

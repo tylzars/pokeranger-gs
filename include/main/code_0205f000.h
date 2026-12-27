@@ -4,7 +4,7 @@
 #include "main/code_02022000.h"
 #include "types.h"
 
-struct Unk02055da8C;
+struct PokemonSkillEffectData;
 
 struct CommuAreaObjectEntry;
 struct Unk0205f2b4;
@@ -317,13 +317,13 @@ extern CapturePokemonTable gCapturePokemonTable;
 class UnkStruct_020bd2c4 {
 public:
     ~UnkStruct_020bd2c4();
-    void func_02056734();
-    void func_02056738();
-    void *func_020567a0(s32 a1, s32 a2);
-    struct Unk02055da8C *func_020567c0(s32 a1);
-    void func_020567d0();
-    void func_02056808();
-    void func_02056818();
+    void NopPokemonSkillTables();
+    void LoadTables();
+    void *GetSkillData(s32 a1, s32 a2);
+    struct PokemonSkillEffectData *GetEffectData(s32 a1);
+    void LoadCaptureSkillTable();
+    void ReleaseExtraSkillTable();
+    void LoadTargetClearSkillTable();
 
     /* 00 */ CCsv2BinData mUnk_00;
     /* 1c */ CCsv2BinData mUnk_1c;

@@ -417,7 +417,7 @@ void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
             if (v7 != 0) {
                 v8 = v6->mUnk_23c;
                 if (v8 == 2) {
-                    if (v6->mUnk_170.func_02052954(&sp0) != 0) {
+                    if (v6->mUnk_170.GetFirstPoint(&sp0) != FALSE) {
                         mUnk_13c[v4].mX = sp0.mX;
                         mUnk_13c[v4].mY = sp0.mY;
                     }
@@ -512,14 +512,14 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
         }
     }
     v6 = data_ov003_0211e230;
-    v6->mUnk_00[a1]->mUnk_170.func_02052954(&sp8);
+    v6->mUnk_00[a1]->mUnk_170.GetFirstPoint(&sp8);
     v7 = v6->mUnk_00[a2];
     if (v7->mUnk_23c == 3) {
         CCaptureDeltaLine *v8 = &mUnk_1c[a2];
         sp0.mX = v8->mUnk_0c.mX;
         sp0.mY = v8->mUnk_0c.mY;
     } else {
-        v7->mUnk_170.func_02052954(&sp0);
+        v7->mUnk_170.GetFirstPoint(&sp0);
     }
     func_ov003_020e78a0(&mUnk_1c[a1]);
     mUnk_1c[a1].mUnk_24 = 0;
@@ -651,7 +651,7 @@ void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
 }
 
 struct Unkov003_020e8eb8Y {
-    /* 00 */ Unkov003_020e5758B mUnk_00;
+    /* 00 */ Segment mUnk_00;
 };
 
 s32 Unkov003_020e461c::func_ov003_020e8eb8(Vec2 *a1) {
@@ -671,10 +671,10 @@ s32 Unkov003_020e461c::func_ov003_020e8eb8(Vec2 *a1) {
     v5 = mUnk_1c;
     for (; v4 < 4; v4++) {
         if ((mUnk_0b & (1 << v4)) != 0) {
-            sp8.mUnk_00.mUnk_00.mX = v5->mUnk_0c.mX;
-            sp8.mUnk_00.mUnk_00.mY = v5->mUnk_0c.mY;
-            sp8.mUnk_00.mUnk_08.mX = v5->mUnk_14;
-            sp8.mUnk_00.mUnk_08.mY = v5->mUnk_18;
+            sp8.mUnk_00.mStart.mX = v5->mUnk_0c.mX;
+            sp8.mUnk_00.mStart.mY = v5->mUnk_0c.mY;
+            sp8.mUnk_00.mEnd.mX = v5->mUnk_14;
+            sp8.mUnk_00.mEnd.mY = v5->mUnk_18;
             if (func_ov003_020e76a0(*a1, sp8.mUnk_00) != 0) {
                 v3++;
             }

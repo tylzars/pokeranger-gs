@@ -959,7 +959,7 @@ void CCapturePokemon::func_ov003_020f6bdc(u8 a1) {
         case 0:
             v1 = mUnk_2c38;
             v2 = v1 ? v1->mUnk_18[3] : 0;
-            v2->func_v9();
+            v2->Stop();
             v3 = mUnk_21b;
             switch (v3) {
                 case 1:
@@ -1052,8 +1052,8 @@ void CCapturePokemon::func_ov003_020f6d54(s32 a1) {
                     v4 = mUnk_6e8;
                     mUnk_21b = v4;
                     v8 = mUnk_2c38 ? mUnk_2c38->mUnk_18[3] : 0;
-                    v8->mUnk_18 = 1;
-                    (mUnk_2c38 ? mUnk_2c38->mUnk_18[3] : 0)->func_02055d44(this, 0, 0, 0x800, 0x1000, 0, 0, 0);
+                    v8->mFollowPointKind = 1;
+                    (mUnk_2c38 ? mUnk_2c38->mUnk_18[3] : 0)->StartWithOrbitEffect(this, 0, 0, 0x800, 0x1000, 0, 0, 0);
                     mUnk_700 = 2;
                     mUnk_6e4 = 0xa;
                     return;
@@ -1208,8 +1208,8 @@ void CCapturePokemon::func_ov003_020f727c(s32 a1, s32 a2) {
     b0.mX = a1;
     b0.mY = a2;
     v1 = mUnk_2c38 ? mUnk_2c38->mUnk_18[2] : 0;
-    v1->mUnk_0f = 1;
-    (mUnk_2c38 ? mUnk_2c38->mUnk_18[2] : 0)->func_02055154(&b0);
+    v1->mIsRunning = TRUE;
+    (mUnk_2c38 ? mUnk_2c38->mUnk_18[2] : 0)->LaunchEffectAt(&b0);
 }
 
 s32 CCapturePokemon::func_ov003_020f72cc() {

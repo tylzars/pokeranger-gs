@@ -203,8 +203,8 @@ void func_0205f0d0(u8 *a0) {
     data_020bd3f4.func_0205f330(0x9b3);
     data_020bd41c.func_0205f384();
     data_020bd41c.func_0205f390(0x9b4);
-    data_020bd2c4.func_02056734();
-    data_020bd2c4.func_02056738();
+    data_020bd2c4.NopPokemonSkillTables();
+    data_020bd2c4.LoadTables();
     data_020bd494.func_0205f4d0();
     data_020bd494.func_0205f4e0();
     data_020bd4c0.func_0205f540();

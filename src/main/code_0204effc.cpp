@@ -640,14 +640,14 @@ void CActorIcon::SetupNumberKind100(s32 unused) {
 }
 
 void CActorIcon::UpdateNumberKind100(s32 unused) {
-    struct Unk0209c3d4 tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
-    struct Unk0209c3d4 onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
+    struct IconHeightTable tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
+    struct IconHeightTable onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 tensHeight = 0;
     s32 onesHeight = tensHeight;
 
     if (mShownFrames < 0xa) {
-        tensHeight = tensHeights.mUnk_00[mShownFrames];
-        onesHeight = onesHeights.mUnk_00[mShownFrames];
+        tensHeight = tensHeights.mHeights[mShownFrames];
+        onesHeight = onesHeights.mHeights[mShownFrames];
     }
     if (mKind - 0x64 < 0xa) {
         mIcons[0].SetPositionAndHeight(mX, mY, mHeight + (onesHeight << 0xc));
@@ -699,14 +699,14 @@ void CActorIcon::SetupNumberKind200(s32 unused) {
 }
 
 void CActorIcon::UpdateNumberKind200(s32 unused) {
-    struct Unk0209c3d4 tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
-    struct Unk0209c3d4 onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
+    struct IconHeightTable tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
+    struct IconHeightTable onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 tensHeight = 0;
     s32 onesHeight = tensHeight;
 
     if (mShownFrames < 0xa) {
-        tensHeight = tensHeights.mUnk_00[mShownFrames];
-        onesHeight = onesHeights.mUnk_00[mShownFrames];
+        tensHeight = tensHeights.mHeights[mShownFrames];
+        onesHeight = onesHeights.mHeights[mShownFrames];
     }
     if (mKind - 0xc8 < 0xa) {
         mIcons[0].SetPositionAndHeight(mX, mY, mHeight + (onesHeight << 0xc));
@@ -758,14 +758,14 @@ void CActorIcon::SetupNumberKind300(s32 unused) {
 }
 
 void CActorIcon::UpdateNumberKind300(s32 unused) {
-    struct Unk0209c3d4 tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
-    struct Unk0209c3d4 onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
+    struct IconHeightTable tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
+    struct IconHeightTable onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
     s32 tensHeight = 0;
     s32 onesHeight = tensHeight;
 
     if (mShownFrames < 0xa) {
-        tensHeight = tensHeights.mUnk_00[mShownFrames];
-        onesHeight = onesHeights.mUnk_00[mShownFrames];
+        tensHeight = tensHeights.mHeights[mShownFrames];
+        onesHeight = onesHeights.mHeights[mShownFrames];
     }
     if (mKind - 0x12c < 0xa) {
         mIcons[0].SetPositionAndHeight(mX, mY, mHeight + (onesHeight << 0xc));

@@ -55,11 +55,11 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
     if (v3 == 0) {
         return 0;
     }
-    if (v3->mUnk_0f != 0) {
-        v4 = v3->mUnk_18c;
+    if (v3->mIsRunning != FALSE) {
+        v4 = v3->mEffectCount;
         for (v5 = 0; v5 < v4; v5++) {
             v3 = mUnk_f4;
-            v6 = v5 < v3->mUnk_18c ? &v3->mUnk_198[v5] : 0;
+            v6 = v5 < v3->mEffectCount ? &v3->mEffects[v5] : 0;
             s32 v8 = 0;
             if (v6->mEffectState != EFFECT_STATE_NONE && v6->mEffectState != EFFECT_STATE_DONE) {
                 v8 = 1;
@@ -218,12 +218,12 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                 v6 = v5->mUnk_18[v3];
             }
             if (v6) {
-                v7 = v6->mUnk_0f;
+                v7 = v6->mIsRunning;
                 if (v7 != 0) {
-                    v8 = v6->mUnk_18c;
+                    v8 = v6->mEffectCount;
                     for (v9 = 0; v9 < v8; v9++) {
-                        if (v9 < v6->mUnk_18c) {
-                            v11 = &v6->mUnk_198[v9];
+                        if (v9 < v6->mEffectCount) {
+                            v11 = &v6->mEffects[v9];
                         } else {
                             v11 = 0;
                         }
@@ -263,7 +263,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
 void Unkov003_020ea56cV::func_ov003_020eb748() {
     func_ov003_020eaf6c();
     if (mUnk_23 != 0) {
-        mUnk_f4->func_v9();
+        mUnk_f4->Stop();
     }
     if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
         func_ov003_020eafa0();

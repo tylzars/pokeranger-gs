@@ -39,7 +39,7 @@ void Unkov003_020ea56cV::func_ov003_020e9ebc() {
 
     v1 = mUnk_f4;
     if (v1 != 0) {
-        v1->func_02052f98();
+        v1->Release();
         mUnk_f4 = 0;
     }
     mUnk_4b4.Release();
@@ -124,11 +124,11 @@ void Unkov003_020ea56cV::func_ov003_020ea0b8() {
     if (!v6) {
         return;
     }
-    if (mUnk_f4->func_02053768(v6->mUnk_00) != 0) {
+    if (mUnk_f4->HasSkillFiles(v6->mUnk_00) != FALSE) {
         mUnk_02 = v5;
         mUnk_4f8 = v6;
-        mUnk_f4->func_02053128();
-        mUnk_f4->func_02053038(mUnk_4f8->mUnk_00);
+        mUnk_f4->ClearSkill();
+        mUnk_f4->LoadSkill(mUnk_4f8->mUnk_00);
         return;
     }
     if (v5 != 0x1cd) {
@@ -136,9 +136,9 @@ void Unkov003_020ea56cV::func_ov003_020ea0b8() {
     }
     mUnk_02 = v5;
     mUnk_4f8 = v6;
-    mUnk_f4->func_02053128();
-    mUnk_f4->mUnk_194 = &data_ov003_0211e4dc;
-    mUnk_f4->func_02053038(mUnk_4f8->mUnk_00);
+    mUnk_f4->ClearSkill();
+    mUnk_f4->mActorDataManage = &data_ov003_0211e4dc;
+    mUnk_f4->LoadSkill(mUnk_4f8->mUnk_00);
     mUnk_06 = mUnk_06 | 1;
 }
 
@@ -153,18 +153,18 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
         RequestActorData(&mUnk_4b4, mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         v2 = mUnk_4f8;
         if (v2) {
-            mUnk_f4->func_020530b4(v2->mUnk_00);
+            mUnk_f4->SetSkill(v2->mUnk_00);
             func_ov003_020d1a14(&data_ov003_0211e134.mUnk_6c, mUnk_f4);
-            mUnk_f4->mUnk_17 |= 0x10;
-            mUnk_f4->func_02053650(v1, 0xb, 0);
+            mUnk_f4->mFlags |= SKILL_FLAG_SORT_LOWER;
+            mUnk_f4->CreateShadows(v1, 0xb, 0);
         }
     } else {
         RequestActorData(&mUnk_4b4, mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         v2 = mUnk_4f8;
         if (v2) {
-            mUnk_f4->func_02053038(v2->mUnk_00);
-            mUnk_f4->mUnk_17 |= 0x10;
-            mUnk_f4->func_02053650(v1, 0xb, 0);
+            mUnk_f4->LoadSkill(v2->mUnk_00);
+            mUnk_f4->mFlags |= SKILL_FLAG_SORT_LOWER;
+            mUnk_f4->CreateShadows(v1, 0xb, 0);
         }
     }
     mUnk_d4 = 0x5e0;
@@ -191,7 +191,7 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
             if (v2 == 0) {
                 return 0;
             }
-            v3 = mUnk_f4->mUnk_0e == 2;
+            v3 = mUnk_f4->mLoadState == SKILL_LOAD_READY;
             if (v3 == 0) {
                 return 0;
             }
@@ -237,8 +237,8 @@ void Unkov003_020ea56cV::func_ov003_020ea4ec() {
         mUnk_f8.SetData(0, 0);
     }
     v2 = mUnk_f4;
-    if (v2 && v2->mUnk_194 == &mUnk_4b4) {
-        v2->func_020532f0();
+    if (v2 && v2->mActorDataManage == &mUnk_4b4) {
+        v2->DeleteSkillFiles();
     }
     mUnk_4b4.DeleteAllData();
 }
@@ -254,12 +254,12 @@ void Unkov003_020ea56cV::func_ov003_020ea56c(s32 a1) {
     }
     mUnk_f8.func_v2(a1);
     if (mUnk_f4) {
-        mUnk_f4->func_v10(a1);
+        mUnk_f4->Update(a1);
         v1.mUnk_00 = -0x40000;
         v1.mUnk_04 = -0x40000;
         v1.mUnk_08 = 0x180000;
         v1.mUnk_0c = 0x180000;
-        mUnk_f4->func_02055e5c(&v1);
+        mUnk_f4->RemoveEffectsOutside(&v1);
     }
     func_ov003_020eb088();
     gTouchInput.GetTouchPanel();

@@ -57,178 +57,178 @@ s32 func_020570ec(struct Unk020570ecV *a0) {
     v2 = a0->mUnk_04;
     switch (v1) {
         case 1:
-            v2->func_02054900(a0->mUnk_08);
+            v2->LaunchEffect(a0->mUnk_08);
             break;
         case 2:
-            v2->func_02054cbc(a0->mUnk_08);
+            v2->LaunchEffectAtAngle(a0->mUnk_08);
             break;
         case 3:
-            v2->func_02054e98(a0->mUnk_08);
+            v2->LaunchEffectFromFacing(a0->mUnk_08);
             break;
         case 4:
-            v2->func_02054fc4(a0->mUnk_08);
+            v2->LaunchJumpingEffect(a0->mUnk_08);
             break;
         case 0x14:
-            v2->func_02054fe4(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
+            v2->LaunchJumpingEffectEx(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
             break;
         case 5:
             b28.mX = a0->mUnk_08;
             b28.mY = a0->mUnk_0c;
-            v2->func_02055154(&b28);
+            v2->LaunchEffectAt(&b28);
             break;
         case 0xc:
-            v2->func_02054d8c(a0->mUnk_08);
+            v2->LaunchEffectAtTarget(a0->mUnk_08);
             break;
         case 0xd:
-            (void) v2->func_02055370(a0->mUnk_08);
+            (void) v2->LaunchRayEffect(a0->mUnk_08);
             break;
         case 0x28:
-            (void) v2->func_020555d0(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
+            (void) v2->LaunchRayEffectEx(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
             break;
         case 0x29:
-            (void) v2->func_02055830(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18, a0->mUnk_1c);
+            (void) v2->LaunchRayEffectAt(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18, a0->mUnk_1c);
             break;
         case 0xf:
-            v2->func_020559c0(a0->mUnk_08, a0->mUnk_0c);
+            v2->LaunchCurvingEffect(a0->mUnk_08, a0->mUnk_0c);
             break;
         case 0xe:
             b20.mX = a0->mUnk_08;
             b20.mY = a0->mUnk_0c;
-            v2->func_020551f0(&b20, a0->mUnk_10, a0->mUnk_14);
+            v2->LaunchFallingEffect(&b20, a0->mUnk_10, a0->mUnk_14);
             break;
         case 0x16:
             b12.mX = a0->mUnk_08;
             b12.mY = a0->mUnk_0c;
-            v2->func_020552ac(&b12, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18);
+            v2->LaunchDroppingEffect(&b12, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18);
             break;
         case 0x10:
-            v2->func_02055b04(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18, a0->mUnk_1c);
+            v2->LaunchOrbitEffect(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14, a0->mUnk_18, a0->mUnk_1c);
             break;
         case 0x27:
-            v2->func_02055bec(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
+            v2->LaunchWavingEffect(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_10, a0->mUnk_14);
             break;
         case 0x21:
             v3 = a0->mUnk_08;
             v4 = a0->mUnk_0c;
-            v2->mUnk_4c = 1;
-            v2->mUnk_44 = v3;
-            v2->mUnk_48 = v4;
+            v2->mUseSpeedChange = TRUE;
+            v2->mSpeedChangePerCall = v3;
+            v2->mSpeedLimit = v4;
             break;
         case 0x22:
             v5 = a0->mUnk_08;
-            v2->mUnk_4c = 1;
-            v2->mUnk_44 = v5;
-            v2->mUnk_48 = 0;
+            v2->mUseSpeedChange = TRUE;
+            v2->mSpeedChangePerCall = v5;
+            v2->mSpeedLimit = 0;
             break;
         case 0x24:
             v6 = a0->mUnk_0c;
             v7 = a0->mUnk_10;
-            v2->mUnk_50 = a0->mUnk_08;
-            v2->mUnk_54 = v6;
-            v2->mUnk_58 = v7;
-            v2->mUnk_5c = 1;
+            v2->mStartScale = a0->mUnk_08;
+            v2->mEndScale = v6;
+            v2->mScaleChangePerCall = v7;
+            v2->mScaleAnimKind = EFFECT_SCALE_ANIM_PING_PONG;
             break;
         case 0x25:
             v8 = a0->mUnk_0c;
             v9 = a0->mUnk_10;
-            v2->mUnk_50 = a0->mUnk_08;
-            v2->mUnk_54 = v8;
-            v2->mUnk_58 = v9;
-            v2->mUnk_5c = 2;
+            v2->mStartScale = a0->mUnk_08;
+            v2->mEndScale = v8;
+            v2->mScaleChangePerCall = v9;
+            v2->mScaleAnimKind = EFFECT_SCALE_ANIM_ONCE;
             break;
         case 0x23:
-            v2->mUnk_60 = a0->mUnk_08;
+            v2->mAnglePerCall = a0->mUnk_08;
             break;
         case 0x26:
-            v2->mUnk_18 = a0->mUnk_08;
+            v2->mFollowPointKind = a0->mUnk_08;
             break;
         case 0x1a:
-            v2->mUnk_6c = v2->mUnk_6c | 1;
+            v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_SHAKE_NO_HIT;
             break;
         case 0x1b:
             v10 = a0->mUnk_08;
             v11 = a0->mUnk_0c;
-            v2->mUnk_6c = v2->mUnk_6c | 2;
-            v2->mUnk_64 = v10;
-            v2->mUnk_68 = v11;
+            v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_OFFSET;
+            v2->mLaunchX = v10;
+            v2->mLaunchY = v11;
             break;
         case 0x1c:
             v12 = a0->mUnk_08;
             v13 = a0->mUnk_0c;
-            v2->mUnk_6c = v2->mUnk_6c | 4;
-            v2->mUnk_64 = v12;
-            v2->mUnk_68 = v13;
+            v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_AT_POSITION;
+            v2->mLaunchX = v12;
+            v2->mLaunchY = v13;
             break;
         case 0x1d:
             v14 = a0->mUnk_0c;
             if (a0->mUnk_08 != 0) {
-                v2->mUnk_6c = v2->mUnk_6c | 0x10;
+                v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_FLIP_X;
             }
             if (v14 != 0) {
-                v2->mUnk_6c = v2->mUnk_6c | 0x20;
+                v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_FLIP_Y;
             }
             break;
         case 0x1e:
             if (a0->mUnk_08 == 2) {
-                v2->mUnk_6c = v2->mUnk_6c | 8;
+                v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_SECOND_ANIM_POINT;
             }
             break;
         case 0x1f:
             v15 = a0->mUnk_08;
-            v2->mUnk_6c = v2->mUnk_6c | 0x40;
-            v2->mUnk_6e = v15;
+            v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_SPRITE_ANGLE;
+            v2->mLaunchSpriteAngle = v15;
             break;
         case 0x20:
             v16 = a0->mUnk_08;
             v17 = a0->mUnk_0c;
-            v2->mUnk_6c = v2->mUnk_6c | 1;
-            v2->mUnk_70 = v16;
-            v2->mUnk_71 = v17;
+            v2->mLaunchFlags = v2->mLaunchFlags | SKILL_LAUNCH_SHAKE_NO_HIT;
+            v2->mShakeHeight = v16;
+            v2->mShakeFrames = v17;
             break;
         case 6:
-            return v2->mUnk_180->mUnk_04;
+            return v2->mSkillData->mUnk_04;
         case 7:
             v18 = a0->mUnk_08;
-            if (v18 < v2->mUnk_18c) {
-                return (s32) &v2->mUnk_198[v18];
+            if (v18 < v2->mEffectCount) {
+                return (s32) &v2->mEffects[v18];
             }
             return 0;
         case 8:
-            v19 = v2->mUnk_188;
+            v19 = v2->mOwner;
             if (!v19) {
                 return 0;
             }
             return v19->GetPosition()->mX;
         case 9:
-            v20 = v2->mUnk_188;
+            v20 = v2->mOwner;
             if (!v20) {
                 return 0;
             }
             return v20->GetPosition()->mY;
         case 0xa:
-            return v2->mUnk_188->mFacingAngle;
+            return v2->mOwner->mFacingAngle;
         case 0xb:
-            v21 = v2->mUnk_188;
+            v21 = v2->mOwner;
             return v21->mHeightMotion.mBaseHeight + v21->mHeightMotion.mOffset;
         case 0x11:
-            return v2->mUnk_180->mUnk_1a[a0->mUnk_08];
+            return v2->mSkillData->mScriptParams[a0->mUnk_08];
         case 0x15:
-            return v2->mUnk_180->mUnk_00;
+            return v2->mSkillData->mSpeed;
         case 0x12:
-            return v2->mUnk_11;
+            return v2->mScriptArg;
         case 0x17:
-            return (&v2->mUnk_14)[a0->mUnk_08];
+            return (&v2->mSecondScriptArg)[a0->mUnk_08];
         case 0x18:
-            v2->mUnk_12 = a0->mUnk_08;
+            v2->mScriptValue = a0->mUnk_08;
             break;
         case 0x19:
-            return v2->mUnk_12;
+            return v2->mScriptValue;
         case 0x13:
             return LookupShuffledByte((u8) a0->mUnk_04_1);
         case 0x2a:
-            return v2->mUnk_74.mX;
+            return v2->mTargetPos.mX;
         case 0x2b:
-            return v2->mUnk_74.mY;
+            return v2->mTargetPos.mY;
     }
     return 0;
 }

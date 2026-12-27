@@ -3,8 +3,8 @@
 #include "types.h"
 #include "main/code_02008470.h"
 
-struct Unk02053650;
-struct Unk02055da8C;
+struct PokemonSkillData;
+struct PokemonSkillEffectData;
 class CActorEffectPokemonSkill;
 struct Unk020b7c7c;
 class CPokemonSkill;

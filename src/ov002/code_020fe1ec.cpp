@@ -254,10 +254,10 @@ void CFieldWildPokemon::SaveState(struct Unk02010a20T *a1) {
         if (v7 == 0) {
             return;
         }
-        v7->func_020564c0(p1->mUnk_b0);
+        v7->SaveEffects(p1->mUnk_b0);
         return;
     }
-    mUnk_c08.func_02056440(p1->mUnk_b0);
+    mUnk_c08.SaveFirstEffect(p1->mUnk_b0);
 }
 
 void CFieldWildPokemon::RestoreState(struct Unk02010a20T *a1) {
@@ -351,10 +351,10 @@ void CFieldWildPokemon::RestoreState(struct Unk02010a20T *a1) {
         if (v8 == 0) {
             return;
         }
-        v8->func_0205651c(p1->mUnk_b0);
+        v8->RestoreEffects(p1->mUnk_b0);
         return;
     }
-    mUnk_c08.func_0205646c(p1->mUnk_b0);
+    mUnk_c08.RestoreFirstEffect(p1->mUnk_b0);
 }
 
 s32 CFieldWildPokemon::func_ov002_020feb38() {

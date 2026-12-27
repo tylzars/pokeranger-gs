@@ -16,4 +16,4 @@ struct UnkStruct_0209c49c {
     /* 00 */ Unk0209c49c mUnk_00[9];
 };
 
-extern const UnkStruct_0209c49c data_0209c49c;
+extern const UnkStruct_0209c49c gSkillLaunchAngleTable;

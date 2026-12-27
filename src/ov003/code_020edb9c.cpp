@@ -576,7 +576,7 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
                         func_ov003_020f209c(mUnk_224);
                         mUnk_700 = 1;
                         CPokemonSkill *v3 = mUnk_2c38 ? mUnk_2c38->mUnk_30 : NULL;
-                        if (v3 && func_02055e38(v3)) {
+                        if (v3 && DoesSkillMoveUser(v3)) {
                             mUnk_2c38->func_ov003_020f8114();
                         }
                     }
@@ -588,7 +588,7 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
                 if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.func_ov003_020efebc_inline()) {
                     mUnk_6e4 = 0;
                     CPokemonSkill *v3 = mUnk_2c38 ? mUnk_2c38->mUnk_30 : NULL;
-                    if (v3 && func_02055e38(v3)) {
+                    if (v3 && DoesSkillMoveUser(v3)) {
                         mUnk_2c38->func_ov003_020f8114();
                     }
                 }
@@ -854,7 +854,7 @@ void CCapturePokemon::func_ov003_020f0a7c(s32 a1) {
         }
         v1 = mUnk_2c38;
         v2 = v1 ? v1->mUnk_30 : 0;
-        if (v2 && func_02055e38(v2) != 0) {
+        if (v2 && DoesSkillMoveUser(v2) != FALSE) {
             mUnk_2c38->func_ov003_020f8114();
         }
     }
@@ -1157,7 +1157,7 @@ void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1) {
     RequestActorData(a1, v1->mUnk_0c + 0x6b7, -1, color, 0, 0, 0, 0, 0, 0);
     for (s32 i = 0; i < 4; i++) {
         if (v1->mUnk_18[i] != 0) {
-            func_020565c4(v1->mUnk_18[i], a1);
+            RequestCaptureSkillFiles(v1->mUnk_18[i], a1);
         }
     }
 }
@@ -1184,10 +1184,10 @@ void CCapturePokemon::func_ov003_020f15b8(s32 a1, s32 a2, s32 a3) {
     if (skill == 0) {
         return;
     }
-    if (func_02055e38(skill) == 0) {
+    if (DoesSkillMoveUser(skill) == FALSE) {
         return;
     }
-    u16 m = skill->mUnk_180->mUnk_00;
+    u16 m = skill->mSkillData->mSpeed;
     u16 n = pokemon->mUnk_250[a1].mUnk_06;
     Vec2 pos = *pokemon->GetPosition();
     s32 r = m * n;
@@ -1224,10 +1224,10 @@ void CCapturePokemon::func_ov003_020f1798(s32 a1, Vec2 *a2, s32 a3) {
     if (skill == 0) {
         return;
     }
-    if (func_02055e38(skill) == 0) {
+    if (DoesSkillMoveUser(skill) == FALSE) {
         return;
     }
-    u16 m = skill->mUnk_180->mUnk_00;
+    u16 m = skill->mSkillData->mSpeed;
     u16 n = pokemon->mUnk_250[a1].mUnk_06;
     *pos = *pokemon->GetPosition();
     s32 r = m * n;

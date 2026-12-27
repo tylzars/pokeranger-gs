@@ -20,20 +20,20 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-void CActorEffectLump::func_v2(s32 a1) {
-    CActorEffect::func_v2(a1);
+void CActorEffectLump::func_v2(s32 elapsedFrames) {
+    CActorEffect::func_v2(elapsedFrames);
 }
 
 void CActorEffectLump::func_v3() {
     CActorEffect::func_v3();
 }
 
-s32 CActorEffectLump::StartEffect(s32 a1, s32 a2, s32 a3) {
-    CActorEffect::StartEffect(a1, a2, a3);
+s32 CActorEffectLump::StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration) {
+    CActorEffect::StartEffect(startDuration, mainDuration, endDuration);
 }
 
-s32 CActorEffectLump::StopEffect(s32 a1) {
-    CActorEffect::StopEffect(a1);
+s32 CActorEffectLump::StopEffect(s32 endDuration) {
+    CActorEffect::StopEffect(endDuration);
 }
 
 CActorEffectLump::~CActorEffectLump() {}

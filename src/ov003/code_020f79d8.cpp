@@ -216,21 +216,21 @@ void Unkov003_020f7d70::func_ov003_020f7dc4(s32 a1) {
     for (v1 = 0; v1 < 6; v1++) {
         v2 = mUnk_18[v1];
         if (v2) {
-            v2->func_02053fac();
+            v2->AdvanceLoad();
         }
     }
     for (s32 v3 = 0; v3 < 6; v3++) {
         v5 = mUnk_18[v3];
         if (v5) {
-            v6 = v5->mUnk_0f;
+            v6 = v5->mIsRunning;
             if (v6 != 0) {
-                v5->func_v10(a1);
-                mUnk_18[v3]->func_02055e5c(&sp0);
+                v5->Update(a1);
+                mUnk_18[v3]->RemoveEffectsOutside(&sp0);
                 v7 = mUnk_18[v3];
-                if ((v7->mUnk_19 & 4) != 0) {
+                if ((v7->mEventBits & SKILL_EVENT_SHAKE) != 0) {
                     v8 = data_ov003_0211e224;
-                    v8->mUnk_5c = v7->mUnk_71;
-                    v8->mUnk_58 = v7->mUnk_70 << 0xc;
+                    v8->mUnk_5c = v7->mShakeFrames;
+                    v8->mUnk_58 = v7->mShakeHeight << 0xc;
                 }
             }
         }
@@ -239,7 +239,7 @@ void Unkov003_020f7d70::func_ov003_020f7dc4(s32 a1) {
     if (!v9) {
         return;
     }
-    if (v9->mUnk_0f == 0) {
+    if (v9->mIsRunning == FALSE) {
         mUnk_30 = 0;
     }
 }
@@ -252,9 +252,9 @@ void Unkov003_020f7d70::func_ov003_020f7ebc() {
     for (v1 = 0; v1 < 6; v1++) {
         v2 = mUnk_18[v1];
         if (v2) {
-            v3 = v2->mUnk_0f;
+            v3 = v2->mIsRunning;
             if (v3 != 0) {
-                v2->func_v12();
+                v2->Draw();
             }
         }
     }
@@ -275,16 +275,16 @@ void Unkov003_020f7d70::func_ov003_020f7efc(s32 a1, u16 a2, s32 a3) {
     mUnk_00[a1] = a2;
     v2 = data_ov003_0211e4dc.FindData(0x18dc, 1, 0x45);
     if (a3 != 0) {
-        mUnk_18[a1]->func_02053038(a2);
+        mUnk_18[a1]->LoadSkill(a2);
         v4 = mUnk_18[a1];
-        v4->mUnk_17 = v4->mUnk_17 | 0x10;
-        mUnk_18[a1]->func_02053650(v2, 0xb, 0);
+        v4->mFlags = v4->mFlags | SKILL_FLAG_SORT_LOWER;
+        mUnk_18[a1]->CreateShadows(v2, 0xb, 0);
         return;
     }
-    mUnk_18[a1]->func_020530b4(a2);
+    mUnk_18[a1]->SetSkill(a2);
     v5 = mUnk_18[a1];
-    v5->mUnk_17 = v5->mUnk_17 | 0x10;
-    mUnk_18[a1]->func_02053650(v2, 0xb, 0);
+    v5->mFlags = v5->mFlags | SKILL_FLAG_SORT_LOWER;
+    mUnk_18[a1]->CreateShadows(v2, 0xb, 0);
 }
 
 void Unkov003_020f7d70::func_ov003_020f7fe8() {
@@ -294,7 +294,7 @@ void Unkov003_020f7d70::func_ov003_020f7fe8() {
     for (v1 = 0; v1 < 6; v1++) {
         v2 = mUnk_18[v1];
         if (v2) {
-            v2->func_020532f0();
+            v2->DeleteSkillFiles();
             data_ov003_021222c0.func_ov003_020f8478(mUnk_18[v1]);
             mUnk_18[v1] = 0;
         }
@@ -310,10 +310,10 @@ void Unkov003_020f7d70::func_ov003_020f803c(s32 a1, CCapturePokemon *a2, s32 a3,
     if (!v1) {
         return;
     }
-    v1->mUnk_11 = a4;
-    mUnk_30->mUnk_14 = a3;
+    v1->mScriptArg = a4;
+    mUnk_30->mSecondScriptArg = a3;
     v2 = mUnk_30;
-    v2->func_v2(a2, a2->mFacingAngle);
+    v2->Start(a2, a2->mFacingAngle);
 }
 
 void Unkov003_020f7d70::func_ov003_020f8084(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4) {
@@ -325,10 +325,10 @@ void Unkov003_020f7d70::func_ov003_020f8084(s32 a1, CCapturePokemon *a2, s32 a3,
     if (!v1) {
         return;
     }
-    v1->mUnk_11 = a4;
-    mUnk_30->mUnk_14 = a3;
+    v1->mScriptArg = a4;
+    mUnk_30->mSecondScriptArg = a3;
     v2 = mUnk_30;
-    v2->func_v3(a2, a2->mFacingAngle);
+    v2->StartNow(a2, a2->mFacingAngle);
 }
 
 void Unkov003_020f7d70::func_ov003_020f80cc(s32 a1, CCapturePokemon *a2, Vec2 *a3, s32 a4) {
@@ -340,10 +340,10 @@ void Unkov003_020f7d70::func_ov003_020f80cc(s32 a1, CCapturePokemon *a2, Vec2 *a
     if (!v1) {
         return;
     }
-    v1->mUnk_11 = a4;
-    mUnk_30->mUnk_14 = 0;
+    v1->mScriptArg = a4;
+    mUnk_30->mSecondScriptArg = 0;
     v2 = mUnk_30;
-    v2->func_v4(a2, a3);
+    v2->StartTowardPoint(a2, a3);
 }
 
 s32 Unkov003_020f7d70::func_ov003_020f8114() {
@@ -351,7 +351,7 @@ s32 Unkov003_020f7d70::func_ov003_020f8114() {
 
     v1 = mUnk_30;
     if (v1) {
-        v1->func_v9();
+        v1->Stop();
     }
     mUnk_30 = 0;
     return 0;
@@ -365,9 +365,9 @@ void Unkov003_020f7d70::func_ov003_020f8140() {
     for (v1 = 0; v1 < 6; v1++) {
         v2 = mUnk_18[v1];
         if (v2) {
-            v3 = v2->mUnk_0f;
+            v3 = v2->mIsRunning;
             if (v3 != 0) {
-                v2->func_v9();
+                v2->Stop();
             }
         }
     }
@@ -383,7 +383,7 @@ void Unkov003_020f7d70::func_ov003_020f8188() {
     do {
         v2 = mUnk_18[v1];
         if (v2 != 0) {
-            v2->func_02054640();
+            v2->DetachOwner();
         }
         v1++;
     } while (v1 < 6);

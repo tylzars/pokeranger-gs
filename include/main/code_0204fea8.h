@@ -9,8 +9,8 @@ class CActorEffect;
 
 struct Unk020a20ec;
 
-struct Unk0209c3d4 {
-    /* 00 */ s32 mUnk_00[10];
+struct IconHeightTable {
+    /* 00 */ s32 mHeights[10];
 };
 
 struct Unk0200e61cY {
