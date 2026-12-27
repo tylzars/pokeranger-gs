@@ -123,9 +123,9 @@ class CFieldWildPokemon;
 
 class CCommuPokemonManage : public CFieldWildPokemonManage {
 public:
-    void func_ov002_0210c334(s32 a1, s32 a2);
-    void func_ov002_0210c444(s32 a1, s32 a2);
-    void func_ov002_0210c978(s32 a1, CFieldWildPokemon *a2, s32 a3);
+    void func_ov002_0210c334(s32 a1, class CCommuDataManager *a2);
+    void func_ov002_0210c444(s32 a1, class CCommuDataManager *a2);
+    void func_ov002_0210c978(CCommuDataManager *a1, CFieldWildPokemon *a2, s32 a3);
     virtual ~CCommuPokemonManage() {}
     virtual void func_v6(s32 a1) {}
     virtual CActor *func_v8();

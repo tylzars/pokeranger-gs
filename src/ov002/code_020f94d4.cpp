@@ -58,7 +58,7 @@ s32 UnkStruct_020f8854::func_ov002_020f94d4(struct Unk020031ac *a1, struct Unk02
     v1 = -a4->mUnk_04;
     b12.mUnk_00 = -a4->mUnk_00;
     b12.mUnk_04 = v1;
-    if (func_ov002_020f95cc(this, a1, &b12, a2, a3, (s32) a5, 0) != 0) {
+    if (func_ov002_020f95cc(this, a1, &b12, a2, a3, a5, 0) != 0) {
         v2 = FX_Atan2Idx(a2->mUnk_04 - a1->mUnk_04, a2->mUnk_00 - a1->mUnk_00) >> 4 << 1;
         v3 = FX_SinCosTable_[v2 + 1];
         v4 = FX_SinCosTable_[v2];
@@ -90,7 +90,7 @@ static inline struct Unkov002_020f95cc func_ov002_020f95cc_inline(const struct U
 }
 
 s32 func_ov002_020f95cc(UnkStruct_020f8854 *a0, struct Unk020031ac *a1, struct Unk020031ac *a2, struct Unk020031ac *a3,
-                        s32 a4, s32 a5, struct Unk020031ac *a6) {
+                        s32 a4, s32 *a5, struct Unk020031ac *a6) {
     s32 v1 = a2->mUnk_00;
     s32 v2 = a2->mUnk_04;
     s32 v3 = a1->mUnk_00 - a3->mUnk_00;
@@ -107,7 +107,7 @@ s32 func_ov002_020f95cc(UnkStruct_020f8854 *a0, struct Unk020031ac *a1, struct U
             }
             if (v8 <= 0x1000) {
                 if (a5) {
-                    *(s32 *) a5 = v8;
+                    *a5 = v8;
                 }
                 if (a6) {
                     struct Unkov002_020f95cc v9 = func_ov002_020f95cc_inline(a2, v8);
