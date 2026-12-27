@@ -52,7 +52,7 @@ void CCommuFieldAuthoringEventState::Enter(CFieldContext *contextArg) {
     struct CommuPlayerState *state;
 
     mUsesFade = context->mScriptUsesFade;
-    mState = 1;
+    mState = COMMU_EVENT_STATE_WAIT_PLAYERS;
     context->mActiveFlags = 0xcb2cf;
     mScriptRunner.Init(mScriptStack, 0x80);
     context->GetPlayer(-1)->SetFacingMode(1, NULL);
@@ -74,13 +74,13 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
     CCommuContext *commuContext = (CCommuContext *) context;
 
     commuContext->GetPlayer(-1)->GetPosition();
-    if (mState >= 2 && mState < 6 && mScriptRunner.ExecInstructions(0xfffff) == 2) {
-        if (mState != 9) {
-            mState = 8;
+    if (mState >= 2 && mState < COMMU_EVENT_STATE_WAIT_FADE_OUT && mScriptRunner.ExecInstructions(0xfffff) == 2) {
+        if (mState != COMMU_EVENT_STATE_TO_CAPTURE) {
+            mState = COMMU_EVENT_STATE_FINISH;
         }
     }
     switch (mState) {
-        case 0: {
+        case COMMU_EVENT_STATE_RESET_CAMERA: {
             Vec2 cameraOffset = *&commuContext->mCamera.mOffset;
             if (cameraOffset.mX != 0 || cameraOffset.mY != 0) {
                 Vec2 zeroOffset;
@@ -92,7 +92,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
             if (gScreenFaders.IsFading(0)) {
                 return;
             }
-            mState = 1;
+            mState = COMMU_EVENT_STATE_WAIT_PLAYERS;
             commuContext->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             if (mUsesFade == FALSE) {
                 return;
@@ -100,12 +100,12 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
             commuContext->mActiveFlags = 0xcb2cf;
             return;
         }
-        case 4:
+        case COMMU_EVENT_STATE_WAIT_FADE:
             if (!gScreenFaders.IsFading(0)) {
-                mState = 5;
+                mState = COMMU_EVENT_STATE_RUN_SCRIPT;
             }
             return;
-        case 1: {
+        case COMMU_EVENT_STATE_WAIT_PLAYERS: {
             CCommuDataManager *dataManager = gCommuDataManager;
             if (!dataManager->IsIdle() && gCommuData.mQuestState != COMMU_QUEST_STATE_CLEARED) {
                 s32 ownAid = dataManager->GetAid();
@@ -128,23 +128,23 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
                 gScreenFaders.StartFadeIn(0, 16, 1);
             }
             commuContext->ClearScriptFunction();
-            mState = 5;
+            mState = COMMU_EVENT_STATE_RUN_SCRIPT;
             return;
         }
-        case 6:
+        case COMMU_EVENT_STATE_WAIT_FADE_OUT:
             if (gScreenFaders.IsFading(0)) {
                 return;
             }
-            mState = 7;
+            mState = COMMU_EVENT_STATE_WAIT_FADE_IN;
             gScreenFaders.StartFadeIn(0, 30, 1);
             commuContext->mActiveFlags = 0xc8aff;
             return;
-        case 7:
+        case COMMU_EVENT_STATE_WAIT_FADE_IN:
             if (!gScreenFaders.IsFading(0)) {
-                mState = 8;
+                mState = COMMU_EVENT_STATE_FINISH;
             }
             return;
-        case 8: {
+        case COMMU_EVENT_STATE_FINISH: {
             CCommuDataManager *manager = gCommuDataManager;
             s32 aid = manager->GetAid();
             ClearPlayerInEvent(aid);
@@ -177,7 +177,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
             }
             return;
         }
-        case 9: {
+        case COMMU_EVENT_STATE_TO_CAPTURE: {
             gSoundManager.LoadSeqGroup(GRP_FAN_ENCOUNT_01);
             gSoundManager.StartSeq(SEQ_FAN_ENCOUNT_01, 0);
             struct ScriptBlock *toCaptureBlock = commuContext->mCommonScript.GetScriptBlock();
@@ -185,7 +185,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
                 mScriptRunner.StartNamedFunction(toCaptureBlock, "sToCapture");
             }
             mUsesFade = FALSE;
-            mState = 5;
+            mState = COMMU_EVENT_STATE_RUN_SCRIPT;
             break;
         }
     }

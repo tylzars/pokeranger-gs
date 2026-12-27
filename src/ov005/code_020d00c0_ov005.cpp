@@ -30,6 +30,7 @@
 #include "ov002/code_0210e584.h"
 #include "ov005/code_020d0f4c_ov005.h"
 #include "main/scene_ids.h"
+#include "main/code_02055f40.h"
 
 CCommuAreaChangeScene::CCommuAreaChangeScene() {
     mState = COMMU_AREA_CHANGE_SCENE_STATE_WAIT_PLAYERS;
@@ -220,7 +221,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                         s32 kind;
 
                         packetPokemon->mArea = mAreaIndex;
-                        packetPokemon->mMoveCommand = 0;
+                        packetPokemon->mMoveCommand = POKEMON_ACTION_NONE;
                         packetPokemon->mActKind = 0;
                         packetPokemon->mSendArg = 0;
                         packetPokemon->mX = enemyEntry->mX;
@@ -256,15 +257,15 @@ s32 CCommuAreaChangeScene::FieldInit() {
                     for (k = 0; k < areaMap->mAreas[mAreaIndex].mActorCount; k++) {
                         struct PlacementEntryView *objectEntry = objectLayer->GetEntry(k);
                         struct TargetObjectParam *objectParam = gTargetObjectParamTable.GetEntry(objectEntry->mParamId);
-                        s8 boxContent = -1;
+                        s8 boxContent = TREASURE_CONTENTS_NONE;
 
-                        if (objectParam->mKind == 0x1a) {
+                        if (objectParam->mKind == TARGET_KIND_TREASURE_BOX) {
                             boxContent = objectEntry->mBoxContent;
                         }
                         gAreaBoxContents[mAreaIndex][k] = boxContent;
                     }
                     for (; k < 48; k++) {
-                        gAreaBoxContents[mAreaIndex][k] = -1;
+                        gAreaBoxContents[mAreaIndex][k] = TREASURE_CONTENTS_NONE;
                     }
                 }
                 if (mAreaIndex == party) {
@@ -308,14 +309,14 @@ s32 CCommuAreaChangeScene::FieldInit() {
                     s8 boxContent = gAreaBoxContents[i][j];
 
                     gCommuAreaPacket.mBoxContents[boxIndex] = boxContent;
-                    if (boxContent >= 1 && boxContent <= 3) {
+                    if (boxContent >= TREASURE_CONTENTS_TIME_30 && boxContent <= TREASURE_CONTENTS_TIME_90) {
                         gCommuAreaPacket.mTimeBoxes |= 1ull << boxIndex;
                     }
                 }
                 actorTotal += areaMap->mAreas[i].mActorCount;
             }
             for (; actorTotal < 48; actorTotal++) {
-                gCommuAreaPacket.mBoxContents[actorTotal] = -1;
+                gCommuAreaPacket.mBoxContents[actorTotal] = TREASURE_CONTENTS_NONE;
             }
             for (i = 0; i < mPickedCount; i++) {
                 s32 addedBoxIndex = areaMap->mAreas[gCommuAreaPacket.mAddedObjects[i].mArea].mFirstActorIndex;
@@ -323,7 +324,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 addedBoxIndex += addedActorIndices[i];
 
                 gCommuAreaPacket.mAddedObjects[i].mBoxIndex = addedBoxIndex;
-                gCommuAreaPacket.mBoxContents[addedBoxIndex] = 7;
+                gCommuAreaPacket.mBoxContents[addedBoxIndex] = TREASURE_CONTENTS_POKEMON;
             }
             MIi_CpuCopyFast(areaMap, &gCommuAreaPacket, 0xac);
             mState = COMMU_AREA_CHANGE_SCENE_STATE_START_SEND;

@@ -21,7 +21,7 @@
 #include "main/code_02055f40.h"
 
 CFieldTargetObjectPokeSwitch::CFieldTargetObjectPokeSwitch() {
-    mState = -1;
+    mState = TARGET_STATE_UNSET;
 }
 
 void CFieldTargetObjectPokeSwitch::Update(s32 frames) {
@@ -67,13 +67,13 @@ void CFieldTargetObjectPokeSwitch::UpdateFromCommuState(CFieldContext *context, 
         return;
     }
     switch (commuState) {
-        case 0:
+        case TARGET_COMMU_IDLE:
             ResetState(-1);
             break;
-        case 1:
+        case TARGET_COMMU_ON:
             TurnOn(-1);
             break;
-        case 2:
+        case TARGET_COMMU_OFF:
             TurnOff(-1);
             break;
     }
@@ -169,7 +169,7 @@ s32 CFieldTargetObjectPokeSwitch::SetState(s32 newState, s32 seqArcIndex) {
     s32 changed;
 
     changed = CFieldTargetObject::SetState(newState, seqArcIndex);
-    if (changed != 0 && (newState == 2 || newState == 4 || newState == 6)) {
+    if (changed != 0 && (newState == TARGET_STATE_ON || newState == TARGET_STATE_OFF || newState == 6)) {
         ShowLinkedPokemon();
     }
     return changed;

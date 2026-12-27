@@ -155,11 +155,11 @@ void CFieldScene::LoadResource() {
     SaveBlock *saveBlock = saveData->GetBlock();
     BOOL isScriptArg = saveBlock->mNextScriptUsesFade;
     if (saveBlock->GetGauge() == 0 && !saveData->mIsGameOverSkipped) {
-        if (mapRow->mMapKind == 1 || (saveBlock->mRideKind == 2 && saveBlock->mIsJumpPointNoButton)) {
+        if (mapRow->mMapKind == 1 || (saveBlock->mRideKind == PLAYER_RIDE_SUIKUN && saveBlock->mIsJumpPointNoButton)) {
             STD_CopyLStringZeroFill((u8 *) scriptName, (s8 *) "sGameOverSea", 32);
         } else {
             STD_CopyLStringZeroFill((u8 *) scriptName, (s8 *) "sGameOver", 32);
-            gSaveData.GetBlock()->mRideKind = -1;
+            gSaveData.GetBlock()->mRideKind = PLAYER_RIDE_NONE;
         }
         isScriptArg = TRUE;
         mContext->mIsGameOver = TRUE;
@@ -250,13 +250,13 @@ void CFieldScene::LoadResource() {
         }
     } else {
         switch (gSaveData.GetBlock()->mRideKind) {
-            case 0:
+            case PLAYER_RIDE_RAIKOU:
                 params->mRideFileId = gSaveData.GetPlayerSex() ? 0x6ae : 0x6a3;
                 break;
-            case 1:
+            case PLAYER_RIDE_ENTEI:
                 params->mRideFileId = gSaveData.GetPlayerSex() ? 0x6af : 0x6a4;
                 break;
-            case 2:
+            case PLAYER_RIDE_SUIKUN:
                 params->mRideFileId = gSaveData.GetPlayerSex() ? 0x6b0 : 0x6a5;
                 break;
             default:

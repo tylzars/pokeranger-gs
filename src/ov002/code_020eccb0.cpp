@@ -171,71 +171,71 @@ CActor *CFieldTargetObjectManage::CreateActor() {
 
 CFieldTargetObject *CFieldTargetObjectManage::CreateTargetObject(s32 kind) {
     switch (kind) {
-        case 0:
-        case 32:
+        case TARGET_KIND_PLAIN:
+        case TARGET_KIND_PLAIN_ON_MAP:
             return new CFieldTargetObject();
-        case 1:
+        case TARGET_KIND_SWITCH_PRESS:
             return (CFieldTargetObject *) new CFieldTargetObjectSwitchPress();
-        case 2:
+        case TARGET_KIND_SWITCH_ONCE:
             return (CFieldTargetObject *) new CFieldTargetObjectSwitchOnce();
-        case 3:
-        case 33:
+        case TARGET_KIND_COUPLED_DOOR:
+        case TARGET_KIND_COUPLED_DOOR_FLAT:
             return (CFieldTargetObject *) new CFieldTargetObjectDoorCoupledWithSwitch();
-        case 4:
+        case TARGET_KIND_BOSS_ZONE:
             return (CFieldTargetObject *) new CFieldTargetObjectBossZone();
-        case 5:
+        case TARGET_KIND_THUNDER_BAR:
             return (CFieldTargetObject *) new CFieldTargetObjectThunderBar();
-        case 6:
+        case TARGET_KIND_MINE:
             return (CFieldTargetObject *) new CFieldTargetObjectMine();
-        case 7:
+        case TARGET_KIND_FALL_ROCK:
             return (CFieldTargetObject *) new CFieldTargetObjectFallRock();
-        case 8:
+        case TARGET_KIND_FALL_ROCK_GROUND:
             return (CFieldTargetObject *) new CFieldTargetObjectFallRockGround();
-        case 9:
+        case TARGET_KIND_STAY_ROCK:
             return new CFieldTargetObjectStayRock();
-        case 10:
+        case TARGET_KIND_STAY_ROCK_FOR_ACTION:
             return new CFieldTargetObjectStayRockForAction();
-        case 11:
+        case TARGET_KIND_CLUMBLE_FLOOR:
             return (CFieldTargetObject *) new CFieldTargetObjectClumbleFloor();
-        case 12:
+        case TARGET_KIND_POKE_SWITCH:
             return (CFieldTargetObject *) new CFieldTargetObjectPokeSwitch();
-        case 13:
+        case TARGET_KIND_RAIKOU_JUMP:
             return new CFieldTargetObjectRaikouJump();
-        case 28:
+        case TARGET_KIND_SUIKUN_JUMP:
             return new CFieldTargetObjectSuikunJump();
-        case 14:
+        case TARGET_KIND_DROP_ITEM_1P:
             return new CFieldTargetObjectDropItem1P();
-        case 15:
+        case TARGET_KIND_DROP_ITEM_3P:
             return new CFieldTargetObjectDropItem3P();
-        case 16:
+        case TARGET_KIND_DROP_ITEM_5P:
             return new CFieldTargetObjectDropItem5P();
-        case 17:
+        case TARGET_KIND_SPLINTER_FLOOR:
             return new CFieldTargetObjectSplinterFloor();
-        case 18:
+        case TARGET_KIND_FLYING_PLATE:
             return new CFieldTargetObjectFlyingPlate();
-        case 19:
+        case TARGET_KIND_FALL_FLOOR:
             return new CFieldTargetObjectFallFloor();
-        case 20:
+        case TARGET_KIND_ELECTRIC_FLOOR:
             return new CFieldTargetObjectElectricFloor();
-        case 21:
+        case TARGET_KIND_STAY_ROCK_EXPLOSION:
             return new CFieldTargetObjectStayRockExplosion();
-        case 22:
+        case TARGET_KIND_FALL_ROCK_PLAYER:
             return (CFieldTargetObject *) new CFieldTargetObjectFallRockPlayer();
-        case 23:
+        case TARGET_KIND_THROW_ROCK:
             return new CFieldTargetObjectThrowRock();
-        case 24:
+        case TARGET_KIND_MAGMA_FLOOR:
             return new CFieldTargetObjectMagmaFloor();
-        case 25:
+        case TARGET_KIND_SPOUT:
             return new CFieldTargetObjectSpout();
-        case 26:
+        case TARGET_KIND_TREASURE_BOX:
             return (CFieldTargetObject *) new CFieldTargetObjectTreasureBox();
-        case 27:
+        case TARGET_KIND_TREASURE_EFFECT:
             return (CFieldTargetObject *) new CFieldTargetObjectTreasureEffect();
-        case 29:
+        case TARGET_KIND_FALL_ICICLE:
             return (CFieldTargetObject *) new CFieldTargetObjectFallIcicle();
-        case 30:
+        case TARGET_KIND_FALL_VERTICAL:
             return (CFieldTargetObject *) new CFieldTargetObjectFallVertical();
-        case 31:
+        case TARGET_KIND_WILD_POKEMON_LINK:
             return new CFieldTargetObject();
         default:
             return new CFieldTargetObject();
@@ -280,13 +280,13 @@ void CFieldTargetObjectManage::RestoreStatesAndMarkers(CCommuDataManager *commuD
             objectId = object->mObjectId;
             object->JumpToCommuState(commuData->GetActorState(objectId));
             kind = object->mKind;
-            if (kind == 3 || kind == 0x20) {
+            if (kind == TARGET_KIND_COUPLED_DOOR || kind == TARGET_KIND_PLAIN_ON_MAP) {
                 markerForX = upper->GetObjectMarker(markerCount);
                 markerForX->mX = object->GetPosition()->mX >> 0xc;
                 markerForY = upper->GetObjectMarker(markerCount);
                 markerForY->mY = object->GetPosition()->mY >> 0xc;
                 markerIndex = markerCount;
-                if (object->mKind == 0x20) {
+                if (object->mKind == TARGET_KIND_PLAIN_ON_MAP) {
                     upper->GetObjectMarker(markerIndex)->mKind = COMMU_MARKER_ALWAYS_SHOWN;
                 } else {
                     upper->GetObjectMarker(markerIndex)->mKind = objectId;

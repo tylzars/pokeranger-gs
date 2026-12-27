@@ -48,19 +48,19 @@ void MessageBanner::UpdateKind25() {
     s32 exitFrames;
 
     if (mIsLoaded == FALSE) {
-        areCharsLoaded = mObjFiles[0].mCharFile.mFileLoadState == 5;
+        areCharsLoaded = mObjFiles[0].mCharFile.mFileLoadState == FILE_LOAD_LOADED;
         if (areCharsLoaded == FALSE) {
             return;
         }
-        isPaletteLoaded = mObjFiles[0].mPaletteFile.mFileLoadState == 5;
+        isPaletteLoaded = mObjFiles[0].mPaletteFile.mFileLoadState == FILE_LOAD_LOADED;
         if (isPaletteLoaded == FALSE) {
             return;
         }
-        isCellLoaded = mObjFiles[0].mCellFile.mFileLoadState == 5;
+        isCellLoaded = mObjFiles[0].mCellFile.mFileLoadState == FILE_LOAD_LOADED;
         if (isCellLoaded == FALSE) {
             return;
         }
-        isAnimLoaded = mObjFiles[0].mAnimFile.mFileLoadState == 5;
+        isAnimLoaded = mObjFiles[0].mAnimFile.mFileLoadState == FILE_LOAD_LOADED;
         if (isAnimLoaded == FALSE) {
             return;
         }

@@ -54,13 +54,13 @@ void CFieldTargetObjectFlyingPlate::UpdateState(CFieldContext *context) {
 
     state = mState;
     switch (state) {
-        case 0:
+        case TARGET_STATE_IDLE:
             if (IsPlayerInRange(context) != TRUE) {
                 return;
             }
-            SetState(1, 0x1e3);
+            SetState(TARGET_STATE_TURNING_ON, 0x1e3);
             break;
-        case 1:
+        case TARGET_STATE_TURNING_ON:
             isAnimDone = !mAnimPlayer.mCommandPos;
             if (isAnimDone == FALSE) {
                 return;
@@ -69,23 +69,23 @@ void CFieldTargetObjectFlyingPlate::UpdateState(CFieldContext *context) {
             playerPosition = player->GetPosition();
             mMover.StartAngleMove(FX_Atan2Idx(playerPosition->mY - mStartY, playerPosition->mX - mStartX),
                                   mPlacementValue2 << 0xc);
-            SetState(2, -1);
+            SetState(TARGET_STATE_ON, -1);
             break;
-        case 2:
+        case TARGET_STATE_ON:
             if (CheckFlightEnd(context) != TRUE) {
                 return;
             }
-            SetState(3, 0x1e4);
+            SetState(TARGET_STATE_TURNING_OFF, 0x1e4);
             break;
-        case 3:
+        case TARGET_STATE_TURNING_OFF:
             isEndAnimDone = !mAnimPlayer.mCommandPos;
             if (isEndAnimDone == FALSE) {
                 return;
             }
-            SetState(4, -1);
+            SetState(TARGET_STATE_OFF, -1);
             Disable();
             break;
-        case 4:
+        case TARGET_STATE_OFF:
             Disable();
             break;
     }
@@ -131,7 +131,7 @@ BOOL CFieldTargetObjectFlyingPlate::CheckFlightEnd(CFieldContext *context) {
     reach = player->mCollisionRadius + plateWidth / 2;
     if (ComputeApproxLength(diffX, diffY) <= reach) {
         mMover.HoldPosition();
-        if (player->mMoveState != 3) {
+        if (player->mMoveState != PLAYER_MOVE_KNOCKBACK) {
             damage = mPlacementValue3;
             if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
                 StartSeqArcByDistance(SE_COM_DAMAGE_01);

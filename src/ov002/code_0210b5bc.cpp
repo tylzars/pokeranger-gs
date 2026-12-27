@@ -142,7 +142,7 @@ void CCommuPlayer::HideCapturingIcon() {
 }
 
 void CCommuPlayer::SetClearingObject(s32 objectId) {
-    mMoveState = 9;
+    mMoveState = PLAYER_MOVE_CLEAR_OBJECT;
     mClearingObjectId = objectId;
 }
 
@@ -167,9 +167,9 @@ s32 CCommuPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
     }
     moveState = player->mMoveState;
     switch (moveState) {
-        case 3:
-        case 4:
-        case 5:
+        case PLAYER_MOVE_KNOCKBACK:
+        case PLAYER_MOVE_CAPTURE:
+        case PLAYER_MOVE_GAME_OVER:
         case 8:
             return 0;
     }
@@ -202,7 +202,7 @@ void CCommuPlayer::StartMoveBySpeed(struct Vec2 *goal, s32 speed) {
     CCommuPlayer *player = this;
     player->mMover.StartMoveBySpeed(goal, speed);
     player->SetAnim(2, 0);
-    player->mMoveState = 0xa;
+    player->mMoveState = PLAYER_MOVE_BY_SPEED;
 }
 
 void CCommuPlayer::ResetColorAndTimers() {
@@ -234,16 +234,16 @@ void CCommuPlayer::PrintContentsMessage(s32 contentsKind) {
     s32 command;
 
     switch (contentsKind) {
-        case 0:
+        case CONTENTS_MESSAGE_SPEED_UP:
             command = COMMU_TEXT_FIRST_MESSAGE;
             break;
-        case 1:
+        case CONTENTS_MESSAGE_DAMAGE_CUT:
             command = COMMU_TEXT_FIRST_MESSAGE + 1;
             break;
-        case 2:
+        case CONTENTS_MESSAGE_POWER_UP:
             command = COMMU_TEXT_FIRST_MESSAGE + 2;
             break;
-        case 3:
+        case CONTENTS_MESSAGE_BOOST:
             command = COMMU_TEXT_FIRST_MESSAGE + 3;
             break;
         default:
@@ -264,8 +264,8 @@ void CCommuPlayer::ResetMoveState() {
     player->mIcon.Hide();
     player->ClearSolidColor();
     moveState = player->mMoveState;
-    if (moveState == 3 || moveState == 8) {
-        player->mMoveState = 0;
+    if (moveState == PLAYER_MOVE_KNOCKBACK || moveState == 8) {
+        player->mMoveState = PLAYER_MOVE_STOPPED;
     }
 }
 

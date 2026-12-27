@@ -1525,7 +1525,7 @@ CMenuComponent *MenuManager::CreateComponent(s32 componentId, s32 kind) {
 }
 
 static inline BOOL IsCellFileLoadedTwin(struct ObjFiles *files) {
-    return files->mCellFile.mFileLoadState == 5;
+    return files->mCellFile.mFileLoadState == FILE_LOAD_LOADED;
 }
 struct ObjFiles *MenuManager::LoadMenuObjFiles(s32 screen, s32 cellId, s32 animId, s32 charId, s32 paletteId,
                                                s32 paletteCount) {
@@ -1584,7 +1584,7 @@ struct ObjFiles *MenuManager::LoadMenuObjFiles(s32 screen, s32 cellId, s32 animI
         }
         nextFiles = asyncScreen->mMenuObjFiles;
         for (slot = 0; slot < 8; slot++, nextFiles++) {
-            if (nextFiles->mCellFile.mFileLoadState == 0) {
+            if (nextFiles->mCellFile.mFileLoadState == FILE_LOAD_NONE) {
                 LoadBinaryFile(&nextFiles->mCellFile, cellId);
                 LoadBinaryFile(&nextFiles->mAnimFile, animId);
                 LoadBinaryFile(nextFiles, charId);
@@ -1620,10 +1620,10 @@ BOOL MenuManager::AdvanceMenuObjLoads() {
             if (slot >= 0) {
                 menuScreen = &screens[mMenuObjLoadScreens[slot]];
                 files = &menuScreen->mMenuObjFiles[slot];
-                if ((isCharLoaded = files->mCharFile.mFileLoadState == 5) != 0 &&
-                    (isPaletteLoaded = files->mPaletteFile.mFileLoadState == 5) != 0 &&
-                    (isCellLoaded = files->mCellFile.mFileLoadState == 5) != 0 &&
-                    (isAnimLoaded = files->mAnimFile.mFileLoadState == 5) != 0) {
+                if ((isCharLoaded = files->mCharFile.mFileLoadState == FILE_LOAD_LOADED) != 0 &&
+                    (isPaletteLoaded = files->mPaletteFile.mFileLoadState == FILE_LOAD_LOADED) != 0 &&
+                    (isCellLoaded = files->mCellFile.mFileLoadState == FILE_LOAD_LOADED) != 0 &&
+                    (isAnimLoaded = files->mAnimFile.mFileLoadState == FILE_LOAD_LOADED) != 0) {
                     data = files->mCharFile.GetRawData();
                     DC_FlushRange(data, files->mCharFile.GetDataSize());
                     menuScreen->mNextCharOffset =
@@ -1684,7 +1684,7 @@ CBGText *MenuManager::AddBgTextBox(s32 screen, s32 boxIndex, struct RectS32 *rec
 }
 
 static inline BOOL IsCellFileLoaded(struct ObjFiles *files) {
-    return files->mCellFile.mFileLoadState == 5;
+    return files->mCellFile.mFileLoadState == FILE_LOAD_LOADED;
 }
 
 struct ObjFiles *MenuManager::LoadObjFiles(s32 screen, s32 cellId, s32 animId, s32 charId, s32 paletteId,
@@ -1746,7 +1746,7 @@ struct ObjFiles *MenuManager::LoadObjFiles(s32 screen, s32 cellId, s32 animId, s
             }
         }
         for (i = 0, asyncFiles = asyncScreen->mObjFiles; i < 0x18; i++, asyncFiles++) {
-            if (asyncFiles->mCellFile.mFileLoadState == 0) {
+            if (asyncFiles->mCellFile.mFileLoadState == FILE_LOAD_NONE) {
                 LoadBinaryFile(&asyncFiles->mCellFile, cellId);
                 LoadBinaryFile(&asyncFiles->mAnimFile, animId);
                 LoadBinaryFile(asyncFiles, charId);
@@ -1789,10 +1789,10 @@ BOOL MenuManager::AdvanceObjLoads() {
             if (slot >= 0) {
                 menuScreen = &screens[mObjLoadScreens[slot]];
                 files = &menuScreen->mObjFiles[slot];
-                if ((isCharLoaded = files->mCharFile.mFileLoadState == 5) != 0 &&
-                    (isPaletteLoaded = files->mPaletteFile.mFileLoadState == 5) != 0 &&
-                    (isCellLoaded = files->mCellFile.mFileLoadState == 5) != 0 &&
-                    (isAnimLoaded = files->mAnimFile.mFileLoadState == 5) != 0) {
+                if ((isCharLoaded = files->mCharFile.mFileLoadState == FILE_LOAD_LOADED) != 0 &&
+                    (isPaletteLoaded = files->mPaletteFile.mFileLoadState == FILE_LOAD_LOADED) != 0 &&
+                    (isCellLoaded = files->mCellFile.mFileLoadState == FILE_LOAD_LOADED) != 0 &&
+                    (isAnimLoaded = files->mAnimFile.mFileLoadState == FILE_LOAD_LOADED) != 0) {
                     menuScreen->mObjFilesCharOffsets[slot] = menuScreen->mNextCharOffset;
                     menuScreen->mObjFilesPaletteOffsets[slot] = menuScreen->mNextPaletteOffset;
                     data = files->mCharFile.GetRawData();

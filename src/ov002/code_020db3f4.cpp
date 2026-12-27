@@ -53,8 +53,8 @@ void CFieldNormalStateBase::Proc(CFieldContext *context, s32 frameStep) {
     fieldContext = gFieldContext;
     player = fieldContext->GetPlayer(-1);
     isInvincible = player->mInvincibleTimer != 0;
-    if (isInvincible == 0 && ((rideKind = player->mRideKind) != 2 || player->mIsDashing == FALSE)) {
-        if (rideKind != -1 || (moveState = player->mMoveState) != 6) {
+    if (isInvincible == 0 && ((rideKind = player->mRideKind) != PLAYER_RIDE_SUIKUN || player->mIsDashing == FALSE)) {
+        if (rideKind != PLAYER_RIDE_NONE || (moveState = player->mMoveState) != PLAYER_MOVE_JUMP) {
             wildPokemon = (CFieldPokemon *) fieldContext->FindWildPokemonAtPlayer();
             if (wildPokemon != NULL) {
                 fieldContext->SetContactPokemon(wildPokemon);
@@ -103,7 +103,7 @@ void CFieldNormalState::Leave(CFieldContext *context) {
     BOOL isBitClear __attribute__((aligned(4)));
     CFieldPokemon *pokemon;
 
-    isBitClear = (context->mUpdateFlags & 2) ? FALSE : TRUE;
+    isBitClear = (context->mUpdateFlags & FIELD_UPDATE_WORLD) ? FALSE : TRUE;
     if (isBitClear == FALSE && context->mNextStateId != 0x16) {
         mOwnPlayerControl.ResetMovement();
     }
@@ -124,8 +124,8 @@ void CFieldNormalState::UpdateAfterField(CFieldContext *context, s32 frameStep) 
 
     if (context->mNextStateId == 0) {
         if (context->GetGauge(-1) != 0) {
-            if (context->GetPlayer(-1)->mMoveState != 0) {
-                if (context->GetPlayer(-1)->mMoveState == 1) {
+            if (context->GetPlayer(-1)->mMoveState != PLAYER_MOVE_STOPPED) {
+                if (context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK) {
                     goto checkMenu;
                 }
             } else {

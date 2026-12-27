@@ -213,7 +213,7 @@ void CSkyUpperFreeFlight::LoadObjFileSet(s32 index, s32 firstFileId) {
 }
 
 static inline BOOL IsFileLoaded(s32 fileLoadState) {
-    return fileLoadState == 5;
+    return fileLoadState == FILE_LOAD_LOADED;
 }
 
 BOOL CSkyUpperFreeFlight::AreFilesLoaded() {

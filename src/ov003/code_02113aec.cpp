@@ -87,15 +87,15 @@ BOOL CSkyUpperFreeMap::AreFilesLoaded() {
     BOOL isScreenLoaded;
     BOOL isPaletteLoaded;
 
-    isCharLoaded = mBgFiles.mCharFile.mFileLoadState == 5;
+    isCharLoaded = mBgFiles.mCharFile.mFileLoadState == FILE_LOAD_LOADED;
     if (isCharLoaded == FALSE) {
         return FALSE;
     }
-    isScreenLoaded = mBgFiles.mScreenFile.mFileLoadState == 5;
+    isScreenLoaded = mBgFiles.mScreenFile.mFileLoadState == FILE_LOAD_LOADED;
     if (isScreenLoaded == FALSE) {
         return FALSE;
     }
-    isPaletteLoaded = mBgFiles.mPaletteFile.mFileLoadState == 5;
+    isPaletteLoaded = mBgFiles.mPaletteFile.mFileLoadState == FILE_LOAD_LOADED;
     return isPaletteLoaded != FALSE;
 }
 

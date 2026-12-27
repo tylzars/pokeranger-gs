@@ -6,6 +6,12 @@
 #include "ov002/code_021006d4.h"
 
 struct Vec2;
+// CCommuPlayer::PrintContentsMessage contentsKind
+#define CONTENTS_MESSAGE_SPEED_UP 0
+#define CONTENTS_MESSAGE_DAMAGE_CUT 1
+#define CONTENTS_MESSAGE_POWER_UP 2
+#define CONTENTS_MESSAGE_BOOST 3
+#define CONTENTS_MESSAGE_POKEMON 4
 
 class CCommuPlayer : public CFieldPlayer {
 public:

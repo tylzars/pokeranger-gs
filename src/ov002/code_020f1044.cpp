@@ -32,7 +32,7 @@ void CFieldTargetObjectStayRock::UpdateLocally(CFieldContext *context, CCommuDat
         return;
     }
     player = fieldContext->GetPlayer(-1);
-    if (player->mRideKind != 1) {
+    if (player->mRideKind != PLAYER_RIDE_ENTEI) {
         return;
     }
     playerPosition = player->GetPosition();
@@ -52,22 +52,22 @@ s32 CFieldTargetObjectStayRock::SetState(s32 newState, s32 seqArcIndex) {
         return changed;
     }
     switch (mState) {
-        case 0:
+        case TARGET_STATE_IDLE:
             if (mEnabled != 0) {
                 mBlockShape.mFlags |= FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = TRUE;
             return changed;
-        case 1:
-        case 2:
+        case TARGET_STATE_TURNING_ON:
+        case TARGET_STATE_ON:
             if (mEnabled != 0) {
                 mBlockShape.mFlags &= ~FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = FALSE;
             return changed;
-        case 3:
+        case TARGET_STATE_TURNING_OFF:
             return changed;
-        case 4:
+        case TARGET_STATE_OFF:
             return changed;
     }
     return changed;
@@ -83,7 +83,7 @@ void CFieldTargetObjectStayRockForAction::UpdateLocally(CFieldContext *context, 
         return;
     }
     player = fieldContext->GetPlayer(-1);
-    if (player->mRideKind != 1) {
+    if (player->mRideKind != PLAYER_RIDE_ENTEI) {
         return;
     }
     if (player->mIsDashing == FALSE) {
@@ -111,7 +111,7 @@ void CFieldTargetObjectStayRockExplosion::UpdateLocally(CFieldContext *context, 
         return;
     }
     player = fieldContext->GetPlayer(-1);
-    if (player->mRideKind != 1) {
+    if (player->mRideKind != PLAYER_RIDE_ENTEI) {
         return;
     }
     if (player->mIsDashing == FALSE) {

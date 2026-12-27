@@ -51,26 +51,26 @@ void CFieldTargetObjectSplinterFloor::UpdateCycle(CFieldContext *context) {
 
     state = mState;
     switch (state) {
-        case 0:
+        case TARGET_STATE_IDLE:
             mapFrames = gSaveData.GetBlock()->mMapFrames;
             if (mapFrames < mPlacementValue3) {
                 return;
             }
             mCycleStartFrame = mapFrames;
-            SetState(1, 0x1e0);
-        case 1:
+            SetState(TARGET_STATE_TURNING_ON, 0x1e0);
+        case TARGET_STATE_TURNING_ON:
             if (GetCycleFrames() < mHurtFrameCount) {
                 CheckPlayerHit(context);
                 return;
             }
-            SetState(2, 0x1e0);
+            SetState(TARGET_STATE_ON, 0x1e0);
             return;
-        case 2:
+        case TARGET_STATE_ON:
             if (GetCycleFrames() < mCycleFrameCount) {
                 return;
             }
             mCycleStartFrame = gSaveData.GetBlock()->mMapFrames;
-            SetState(1, 0x1e0);
+            SetState(TARGET_STATE_TURNING_ON, 0x1e0);
             return;
     }
 }
@@ -95,7 +95,7 @@ BOOL CFieldTargetObjectSplinterFloor::CheckPlayerHit(CFieldContext *context) {
     Vec2 *position;
 
     player = context->GetPlayer(-1);
-    if (player->mMoveState == 3) {
+    if (player->mMoveState == PLAYER_MOVE_KNOCKBACK) {
         return FALSE;
     }
     playerPosition = player->GetPosition();
@@ -138,13 +138,13 @@ s32 CFieldTargetObjectSplinterFloor::SyncCycle() {
         cycleFrame = (mapFrames - startFrame) % mCycleFrameCount;
         mCycleStartFrame = mapFrames - cycleFrame;
         if (cycleFrame < mHurtFrameCount) {
-            return SetState(1, -1);
+            return SetState(TARGET_STATE_TURNING_ON, -1);
         }
-        SetState(2, -1);
+        SetState(TARGET_STATE_ON, -1);
         SetAnim(1, 0);
         return 0;
     }
-    return SetState(0, -1);
+    return SetState(TARGET_STATE_IDLE, -1);
 }
 
 CFieldTargetObjectSplinterFloor::~CFieldTargetObjectSplinterFloor() {}

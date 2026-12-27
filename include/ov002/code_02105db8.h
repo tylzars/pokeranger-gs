@@ -24,6 +24,14 @@ struct FieldUpperUnusedGraphics {
     /* 00 */ struct BgFiles mUnusedBgFiles[2];
     /* b0 */ struct CG2DCell mUnusedCells[7];
 };
+// CFieldUpperNormal::mLoadStep
+#define NORMAL_SCREEN_LOAD_START 0
+#define NORMAL_SCREEN_LOAD_MENU 1
+#define NORMAL_SCREEN_LOAD_ICONS 0x65
+#define NORMAL_SCREEN_LOAD_AREA_NAMES 0x66
+#define NORMAL_SCREEN_LOAD_MAP 2
+#define NORMAL_SCREEN_LOAD_MAP_SCREEN 3
+#define NORMAL_SCREEN_LOAD_DONE 4
 
 class CFieldUpperNormal : public CUpperScreenBaseReload {
 public:
@@ -78,6 +86,11 @@ public:
     /* 2898 */ void *mFieldMoveIconFiles[7];
 };
 
+// CFieldUpperLobby::mLoadStep
+#define LOBBY_SCREEN_LOAD_START 0
+#define LOBBY_SCREEN_LOAD_MENU 1
+#define LOBBY_SCREEN_LOAD_OBJECTS 2
+#define LOBBY_SCREEN_LOAD_DONE 3
 struct MultiPartnerParam;
 class CFieldUpperLobby : public CUpperScreenBase {
 public:
@@ -126,6 +139,10 @@ class CFieldUpperNormal;
 extern struct Vec2 gPlayerIconPosition;
 
 class CFieldUpperNormal;
+// CFieldUpperSingle::mLoadStep
+#define SINGLE_SCREEN_LOAD_START 0
+#define SINGLE_SCREEN_LOAD_MENU 1
+#define SINGLE_SCREEN_LOAD_DONE 2
 
 class CFieldUpperSingle : public CUpperScreenBase {
 public:

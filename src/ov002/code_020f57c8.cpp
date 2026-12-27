@@ -27,7 +27,7 @@ s32 CFieldTargetObjectFallIcicle::UpdateTargetObject(s32 frames) {
     if (changed == 0) {
         return changed;
     }
-    if (mState == 2) {
+    if (mState == TARGET_STATE_ON) {
         mIsDropped = FALSE;
     }
     return changed;
@@ -106,7 +106,7 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
         return;
     }
     ridingPlayer = fieldContext->GetPlayer(-1);
-    if (ridingPlayer->mRideKind == 1 && ridingPlayer->mIsDashing != FALSE) {
+    if (ridingPlayer->mRideKind == PLAYER_RIDE_ENTEI && ridingPlayer->mIsDashing != FALSE) {
         return;
     }
     Vec2 diff = *fieldContext->GetPlayer(-1)->GetPosition();
@@ -169,20 +169,20 @@ s32 CFieldTargetObjectFallIcicle::SetState(s32 newState, s32 seqArcIndex) {
     if (changed != 0) {
         state = mState;
         switch (state) {
-            case 0:
-                if ((mParamFlags & 8) == 0) {
+            case TARGET_STATE_IDLE:
+                if ((mParamFlags & TARGET_PARAM_NO_SHADOW) == 0) {
                     shownShadow = &mShadow;
                     shownShadow->Enable();
                 }
                 break;
-            case 1:
-            case 2:
-                if ((mParamFlags & 8) == 0) {
+            case TARGET_STATE_TURNING_ON:
+            case TARGET_STATE_ON:
+                if ((mParamFlags & TARGET_PARAM_NO_SHADOW) == 0) {
                     hiddenShadow = &mShadow;
                     hiddenShadow->Disable();
                 }
                 break;
-            case 4:
+            case TARGET_STATE_OFF:
                 break;
         }
     }

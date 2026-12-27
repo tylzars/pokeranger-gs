@@ -212,7 +212,7 @@ s32 DemoScriptPlayer::Update() {
     BOOL isLoaded;
     s32 result;
 
-    isLoaded = mScript.mFileLoadState == 5;
+    isLoaded = mScript.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded == FALSE) {
         return 0;
     }

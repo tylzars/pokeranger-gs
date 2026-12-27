@@ -27,7 +27,7 @@ s32 CFieldTargetObjectFallVertical::UpdateTargetObject(s32 frames) {
     if (changed == 0) {
         return changed;
     }
-    if (mState == 2) {
+    if (mState == FALL_VERTICAL_STATE_FALL) {
         mIsDropped = FALSE;
     }
     return changed;
@@ -47,7 +47,7 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
         mRepeatTimer--;
     }
     switch (mState) {
-        case 0: {
+        case FALL_VERTICAL_STATE_WAIT: {
             if (mRepeatTimer > 0) {
                 return;
             }
@@ -59,17 +59,17 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             mDropTimer = mPlacementValue1;
             mRepeatTimer = mPlacementValue2;
             mDropHeight = mPlacementValue3 << 12;
-            SetState(4, -1);
+            SetState(FALL_VERTICAL_STATE_DELAY, -1);
             break;
         }
-        case 4: {
+        case FALL_VERTICAL_STATE_DELAY: {
             if (mDropTimer > 0) {
                 mDropTimer--;
                 return;
             }
             mIsDropped = TRUE;
             SetPositionXY(mStartPosition.mX, mStartPosition.mY - mDropHeight);
-            SetState(2, -1);
+            SetState(FALL_VERTICAL_STATE_FALL, -1);
             RectS32 area = mAreaShape.mRect;
             if (area.mWidth == 0) {
                 return;
@@ -78,21 +78,21 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CComm
             StartSeqArcByDistance(SE_EVE_FALL_02);
             break;
         }
-        case 2: {
+        case FALL_VERTICAL_STATE_FALL: {
             mDropHeight -= mPlacementValue4 * frames << 12;
             SetPositionXY(mStartPosition.mX, mStartPosition.mY - mDropHeight);
             Vec2 viewPosition = gFieldContext->mCamera.mCenter;
             if (GetPosition()->mY - viewPosition.mY > 0xa0000) {
                 mIsDropped = FALSE;
                 mAreaShape.mFlags &= ~FIELD_SHAPE_ENABLED;
-                SetState(0, -1);
+                SetState(FALL_VERTICAL_STATE_WAIT, -1);
                 return;
             }
             if (!IsShapeEnabled(mAreaShape.mFlags)) {
                 return;
             }
             CFieldPlayer *player = fieldContext->GetPlayer(-1);
-            if (player->mRideKind == 1 && player->mIsDashing != FALSE) {
+            if (player->mRideKind == PLAYER_RIDE_ENTEI && player->mIsDashing != FALSE) {
                 return;
             }
             Vec2 diff = *fieldContext->GetPlayer(-1)->GetPosition();
@@ -158,11 +158,11 @@ void CFieldTargetObjectFallVertical::Draw() {
 }
 
 void CFieldTargetObjectFallVertical::JumpToOn() {
-    SetState(0, -1);
+    SetState(FALL_VERTICAL_STATE_WAIT, -1);
 }
 
 void CFieldTargetObjectFallVertical::JumpToOff() {
-    SetState(0, -1);
+    SetState(FALL_VERTICAL_STATE_WAIT, -1);
 }
 
 s32 CFieldTargetObjectFallVertical::SetState(s32 newState, s32 seqArcIndex) {

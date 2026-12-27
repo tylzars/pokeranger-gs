@@ -67,10 +67,11 @@ static inline BOOL CanUsePlayerGauge(CFieldContext *context) {
     if (context->mStateId != 1 || context->mNextStateId != 0) {
         canUse = FALSE;
     } else if (context->GetPlayer(-1)->mRideKind < 0) {
-        if (context->GetPlayer(-1)->mMoveState != 0 && context->GetPlayer(-1)->mMoveState != 1) {
+        if (context->GetPlayer(-1)->mMoveState != PLAYER_MOVE_STOPPED &&
+            context->GetPlayer(-1)->mMoveState != PLAYER_MOVE_WALK) {
             canUse = FALSE;
         }
-    } else if (context->GetPlayer(-1)->mRideActionState != 0) {
+    } else if (context->GetPlayer(-1)->mRideActionState != RIDE_ACTION_NONE) {
         canUse = FALSE;
     }
     return canUse;

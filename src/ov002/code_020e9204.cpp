@@ -291,8 +291,8 @@ void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *p
                     break;
             }
             if (mapGroup != 3) {
-                if (context->GetPlayer(-1)->mMoveState != 0) {
-                    if (context->GetPlayer(-1)->mMoveState == 1) {
+                if (context->GetPlayer(-1)->mMoveState != PLAYER_MOVE_STOPPED) {
+                    if (context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK) {
                         goto checkRide;
                     }
                     if (context->GetPlayer(-1)->mMoveState == 2) {
@@ -301,7 +301,7 @@ void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *p
                 } else {
                 checkRide:;
                     if (context->GetPlayer(-1)->mRideKind >= 0) {
-                        if (context->GetPlayer(-1)->mRideActionState == 0) {
+                        if (context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE) {
                             goto checkFieldMove;
                         }
                     } else {
@@ -310,23 +310,23 @@ void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *p
                         switch (fieldMoveKind) {
                             case 9:
                                 chargeContext = context;
-                                *(s32 *) &chargeContext->mTouchFlags |= 0x10;
+                                *(s32 *) &chargeContext->mTouchFlags |= FIELD_TOUCH_CHARGE;
                                 chargeContext->mTouchedChargePokemon = (s32) pokemon;
                                 break;
                             case 0xa:
                                 teleportContext = context;
-                                *(s32 *) &teleportContext->mTouchFlags |= 0x20;
+                                *(s32 *) &teleportContext->mTouchFlags |= FIELD_TOUCH_TELEPORT;
                                 teleportContext->mTouchedTeleportPokemon = (s32) pokemon;
                                 break;
                             case 0xb:
                                 rideContext = context;
                                 objectId = pokemon->mObjectId;
-                                *(s32 *) &rideContext->mTouchFlags |= 0x40;
+                                *(s32 *) &rideContext->mTouchFlags |= FIELD_TOUCH_RIDE;
                                 rideContext->mTouchedRideObjectId = objectId;
                                 break;
                             default:
                                 otherContext = context;
-                                *(s32 *) &otherContext->mTouchFlags |= 0x80;
+                                *(s32 *) &otherContext->mTouchFlags |= FIELD_TOUCH_TARGET_CLEAR;
                                 otherContext->mTouchedPokemon = pokemon;
                                 break;
                         }
@@ -340,5 +340,5 @@ void CFieldCompanionState::OnTouchPress(CFieldContext *context, CFieldPokemon *p
         return;
     }
     targetClearContext->mTargetClearPokemon = pokemon;
-    ReportFieldEvent(&context->mEventListener, 0, this);
+    ReportFieldEvent(&context->mEventListener, FIELD_EVENT_POKEMON_TOUCHED, this);
 }

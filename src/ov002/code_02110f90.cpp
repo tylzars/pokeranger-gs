@@ -42,9 +42,9 @@
 
 void CCommuFieldClearState::Enter(CFieldContext *context) {
     if (gCommuData.mExitKind == COMMU_EXIT_KIND_LOST_AFTER_END) {
-        mClearStep = 6;
+        mClearStep = COMMU_CLEAR_STEP_DISCONNECT;
     } else {
-        mClearStep = 0;
+        mClearStep = COMMU_CLEAR_STEP_SYNC;
     }
     gCommuDataManager->SendFieldSignal(4);
     mUnused14 = 0;
@@ -66,14 +66,14 @@ void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
     context->GetPlayer(-1);
     dataManager = GetCommuDataManager();
     switch (mClearStep) {
-        case 0:
+        case COMMU_CLEAR_STEP_SYNC:
             gCommuData.mSyncSteps[dataManager->GetAid()] = COMMU_SYNC_STEP_SEND_LIST;
-            mClearStep = 5;
+            mClearStep = COMMU_CLEAR_STEP_WAIT_PLAYERS;
             break;
-        case 5:
+        case COMMU_CLEAR_STEP_WAIT_PLAYERS:
             canLeave = FALSE;
             if (dataManager->IsDisconnected() != 0) {
-                mClearStep = 6;
+                mClearStep = COMMU_CLEAR_STEP_DISCONNECT;
                 break;
             }
             if (dataManager->GetAid() == 0) {
@@ -107,12 +107,12 @@ void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->mNextSceneId < 0) {
                 context->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
             }
-            mClearStep = 8;
+            mClearStep = COMMU_CLEAR_STEP_END;
             break;
-        case 6:
+        case COMMU_CLEAR_STEP_DISCONNECT:
             dataManager->Disconnect();
-            mClearStep = 7;
-        case 7:
+            mClearStep = COMMU_CLEAR_STEP_WAIT_DISCONNECT;
+        case COMMU_CLEAR_STEP_WAIT_DISCONNECT:
             if (dataManager->IsIdle() == 0) {
                 break;
             }
@@ -123,13 +123,13 @@ void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
             if (context->mNextSceneId < 0) {
                 context->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
             }
-            mClearStep = 8;
+            mClearStep = COMMU_CLEAR_STEP_END;
             break;
         case 1:
         case 2:
         case 3:
         case 4:
-        case 8:
+        case COMMU_CLEAR_STEP_END:
             break;
     }
 }

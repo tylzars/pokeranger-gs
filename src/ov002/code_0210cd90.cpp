@@ -164,7 +164,7 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
         commuPlayer->mAid = i;
         commuPlayer->SetPlayerName(i);
         if (mTreasureEffectManage != NULL) {
-            CFieldTargetObject *treasureEffect = mTreasureEffectManage->AddTargetObject(27);
+            CFieldTargetObject *treasureEffect = mTreasureEffectManage->AddTargetObject(TARGET_KIND_TREASURE_EFFECT);
             treasureEffect->SetData(treasureEffectData, NULL);
             treasureEffect->Disable();
             treasureEffect->SetFacingAngle(0);
@@ -324,12 +324,12 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
             }
             if (commuData->IsConnected(i)) {
                 if (commuData->GetPlayerMode(i) == COMMU_MODE_CAPTURE) {
-                    playerState->mState = (playerState->mState & 0x80) | 4;
+                    playerState->mState = (playerState->mState & 0x80) | PLAYER_MOVE_CAPTURE;
                 }
                 if ((playerState->mAreaAndIcons & 0xf) == mMapId) {
                     BOOL wasEnabled = commuPlayer->mEnabled;
                     commuPlayer->Enable();
-                    if ((playerState->mState & 0x7f) == 4) {
+                    if ((playerState->mState & 0x7f) == PLAYER_MOVE_CAPTURE) {
                         if (mFieldFrames > 60) {
                             commuPlayer->SetCapturing();
                             commuPlayer->SetPositionXY(gCommuData.mPlayers[i].mPlayerState.mPosition[0] << 12,
@@ -337,8 +337,8 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                             commuPlayer->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
                             commuPlayer->SetCapturingAndShowIcon();
                         }
-                    } else if (commuPlayer->mMoveState != 3 && commuPlayer->mMoveState != 5 &&
-                               commuPlayer->mIcon.mKind == 4) {
+                    } else if (commuPlayer->mMoveState != PLAYER_MOVE_KNOCKBACK &&
+                               commuPlayer->mMoveState != PLAYER_MOVE_GAME_OVER && commuPlayer->mIcon.mKind == 4) {
                         commuPlayer->HideCapturingIcon();
                     }
                     if (!wasEnabled || HasShownAreaChanged(i, playerState)) {
@@ -388,10 +388,10 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
             ((CFieldWildPokemon *) pokemon)->mIsShown = FALSE;
         }
     }
-    if (mUpdateFlags & 1) {
+    if (mUpdateFlags & FIELD_UPDATE_TOUCH) {
         gFieldTouchManage.Update(this);
     }
-    if (mUpdateFlags & 2) {
+    if (mUpdateFlags & FIELD_UPDATE_WORLD) {
         UpdateCommuPlayersWrapper(&gCommuPlayerManage, elapsedFrames, commuData);
         UpdateCommuPokemonWrapper(&gCommuPokemonManage, elapsedFrames, commuData);
         if (mNpcManage != NULL) {
@@ -411,7 +411,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                     if (gCommuData.mAreaObjects[i].mArea == GetStateArea(ownState)) {
                         if (!IsCaughtBit(gCommuData.mAreaObjects[i].mPokemonIndex)) {
                             mTargetObjectManage->GetActor(gCommuData.mAreaObjects[i].mActorIndex)->Disable();
-                        } else if (commuData->GetActorState(gCommuData.mAreaObjects[i].mBoxIndex) != 2) {
+                        } else if (commuData->GetActorState(gCommuData.mAreaObjects[i].mBoxIndex) != TARGET_COMMU_OFF) {
                             PlaceTreasureBox(i, TRUE);
                         }
                     }
@@ -423,7 +423,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
             mTargetObjectManage->UpdateLocally(elapsedFrames, this, commuData);
             for (; i < mTargetObjectManage->mActorCount; i++) {
                 CFieldTargetObject *targetObject = mTargetObjectManage->GetActor(i);
-                if (targetObject->mKind == 26) {
+                if (targetObject->mKind == TARGET_KIND_TREASURE_BOX) {
                     ((CFieldTargetObjectTreasureBox *) targetObject)->UpdateContents();
                 }
                 u16 actorId = targetObject->mObjectId;
@@ -433,7 +433,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
             mTargetObjectManage->UpdateFromCommuStates(elapsedFrames, this, commuData);
             for (; i < mTargetObjectManage->mActorCount; i++) {
                 CFieldTargetObject *receivedObject = mTargetObjectManage->GetActor(i);
-                if (receivedObject->mKind == 26) {
+                if (receivedObject->mKind == TARGET_KIND_TREASURE_BOX) {
                     ((CFieldTargetObjectTreasureBox *) receivedObject)->UpdateContents();
                 }
             }
@@ -537,35 +537,35 @@ void CCommuContext::WritePlayerState(CCommuDataManager *commuData, s32 aid) {
     playerState->mState = state;
     moveState = playerState->mState & 0x7f;
     switch (moveState) {
-        case 9:
+        case PLAYER_MOVE_CLEAR_OBJECT:
             playerState->mPosition[0] = player->GetPosition()->mX >> 0xc;
             playerState->mPosition[1] = player->GetPosition()->mY >> 0xc;
             playerState->mAngle = ((CCommuPlayer *) player)->mClearingObjectId;
             break;
-        case 3:
+        case PLAYER_MOVE_KNOCKBACK:
             playerState->mAngle = player->mFacingAngle;
             playerState->mPosition[0] = player->mMover.mGoal.mX >> 0xc;
             playerState->mPosition[1] = player->mMover.mGoal.mY >> 0xc;
             break;
-        case 1:
+        case PLAYER_MOVE_WALK:
             playerState->mAngle = player->mFacingAngle;
             playerState->mPosition[0] = player->mMover.mGoal.mX >> 0xc;
             playerState->mPosition[1] = player->mMover.mGoal.mY >> 0xc;
             break;
-        case 0xa:
+        case PLAYER_MOVE_BY_SPEED:
             playerState->mAngle = player->mFacingAngle;
             playerState->mPosition[0] = player->GetPosition()->mX >> 0xc;
             playerState->mPosition[1] = player->GetPosition()->mY >> 0xc;
             break;
-        case 0:
-        case 4:
-        case 5:
+        case PLAYER_MOVE_STOPPED:
+        case PLAYER_MOVE_CAPTURE:
+        case PLAYER_MOVE_GAME_OVER:
             playerState->mAngle = player->mFacingAngle;
             playerState->mPosition[0] = player->GetPosition()->mX >> 0xc;
             playerState->mPosition[1] = player->GetPosition()->mY >> 0xc;
             break;
         case 2:
-        case 6:
+        case PLAYER_MOVE_JUMP:
         case 7:
         case 8:
         default:
@@ -801,7 +801,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
 
     for (s32 i = 0; i < objectCount; i++) {
         if (params->mMapId == gCommuData.mAreaObjects[i].mArea) {
-            CFieldTargetObject *box = targetObjects->AddTargetObject(26);
+            CFieldTargetObject *box = targetObjects->AddTargetObject(TARGET_KIND_TREASURE_BOX);
             box->mObjectId = nextObjectId;
             nextObjectId++;
             box->SetData(boxData, NULL);
@@ -823,7 +823,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
                                    boxParam->mIsEllipse);
             box->mParamIndex = 0x10c;
             box->SetFacingAngle(0);
-            box->SetPlacementData(26, 0, 0, 0, 0, 7);
+            box->SetPlacementData(TARGET_KIND_TREASURE_BOX, 0, 0, 0, 0, TREASURE_CONTENTS_POKEMON);
             ((CFieldTargetObjectTreasureBox *) box)->mPokemonId = gCommuData.mAreaObjects[i].mPokemonId;
         }
     }
@@ -1210,7 +1210,7 @@ void CCommuContext::CheckStateChange() {
         if (HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 2)) {
             return;
         }
-        if (GetPlayer(-1)->mMoveState != 5) {
+        if (GetPlayer(-1)->mMoveState != PLAYER_MOVE_GAME_OVER) {
             GetPlayer(-1)->StartGameOver();
         }
         if (aid == 0) {

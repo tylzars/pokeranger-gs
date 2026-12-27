@@ -77,11 +77,11 @@ void CSkyCaptureAddBrowserState::Proc(CSkyContext *context, s32 frames) {
 }
 
 static inline BOOL IsCharFileLoaded(ObjFiles *files) {
-    return files->mCharFile.mFileLoadState == 5;
+    return files->mCharFile.mFileLoadState == FILE_LOAD_LOADED;
 }
 
 static inline BOOL IsPaletteFileLoaded(ObjFiles *files) {
-    return files->mPaletteFile.mFileLoadState == 5;
+    return files->mPaletteFile.mFileLoadState == FILE_LOAD_LOADED;
 }
 
 BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCaptureCommandManage *commandManage,

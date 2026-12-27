@@ -35,7 +35,7 @@ struct EffectivenessRow gEffectivenessTable[18] = {
     {{1, 0, 0, 0, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 0, 1}}, {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}};
 
 static inline BOOL IsPaletteFileLoaded(struct ObjFiles *files) {
-    return files->mPaletteFile.mFileLoadState == 5;
+    return files->mPaletteFile.mFileLoadState == FILE_LOAD_LOADED;
 }
 
 static inline void FlushCharData(struct ObjFiles *files) {

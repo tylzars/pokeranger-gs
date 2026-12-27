@@ -70,6 +70,10 @@ struct TargetPointEffect {
     /* 04 */ Vec2 mSideOffset;
     /* 0c */ u8 pad_0c[0x8];
 };
+// TargetClearSkillState::mStep: the parts of the skill animation
+#define TARGET_SKILL_STEP_START 0
+#define TARGET_SKILL_STEP_USE 1
+#define TARGET_SKILL_STEP_END 2
 
 struct TargetClearSkillState {
     /* 00 */ u16 mStep;
@@ -102,6 +106,10 @@ struct TargetClearStreamQueue {
     /* 02 */ u16 mIndex;
     /* 04 */ u16 mBrowserNumbers[0x28];
 };
+// TargetHitScatter::mAxes: the axes a hit effect is scattered along
+#define TARGET_SCATTER_NONE 0
+#define TARGET_SCATTER_X_ONLY 2
+#define TARGET_SCATTER_Y_ONLY 3
 
 struct TargetHitScatter {
     /* 00 */ u8 mAxes;
@@ -112,6 +120,10 @@ struct TargetHitScatter {
 // set, never read
     /* 06 */ u16 mUnused06;
 };
+// TargetClearEffects::mShakeRequest: the shake of mShakes to start
+#define TARGET_SHAKE_REQUEST_NONE 0
+#define TARGET_SHAKE_REQUEST_SCRIPT 1
+#define TARGET_SHAKE_REQUEST_HIT 2
 
 struct TargetClearEffects {
     /* 00 */ struct TargetPointEffect mPointEffects[4];

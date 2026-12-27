@@ -59,7 +59,7 @@ CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
     mIsAreaShapeEnabled = 0;
     mHasNothingToTake = TRUE;
     mPokemonId = -1;
-    mState = -1;
+    mState = TARGET_STATE_UNSET;
     mIsReached = FALSE;
 }
 
@@ -67,18 +67,18 @@ void CFieldTargetObjectTreasureBox::JumpToCommuState(s32 commuState) {
     s32 newState;
 
     switch (commuState) {
-        case 0:
+        case TARGET_COMMU_IDLE:
         default:
-            newState = 0;
+            newState = TARGET_STATE_IDLE;
             break;
-        case 1:
-            newState = 2;
+        case TARGET_COMMU_ON:
+            newState = TARGET_STATE_ON;
             break;
-        case 2:
-            newState = 4;
+        case TARGET_COMMU_OFF:
+            newState = TARGET_STATE_OFF;
             break;
-        case 3:
-            newState = 6;
+        case TARGET_COMMU_MATCH_OPEN:
+            newState = TREASURE_BOX_STATE_MATCH_OPEN;
             break;
     }
     SetState(newState, -1);
@@ -101,22 +101,22 @@ s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 frames) {
 
     oldState = mState;
     switch (oldState) {
-        case 1:
+        case TARGET_STATE_TURNING_ON:
             isTurnOnDone = mAnimPlayer.mCommandPos == NULL;
             if (isTurnOnDone != FALSE) {
-                SetState(2, -1);
+                SetState(TARGET_STATE_ON, -1);
             }
             break;
-        case 3:
+        case TARGET_STATE_TURNING_OFF:
             isTurnOffDone = mAnimPlayer.mCommandPos == NULL;
             if (isTurnOffDone != FALSE) {
-                SetState(4, -1);
+                SetState(TARGET_STATE_OFF, -1);
             }
             break;
-        case 5:
+        case TREASURE_BOX_STATE_MATCH_OPENING:
             isMatchOpenDone = mAnimPlayer.mCommandPos == NULL;
             if (isMatchOpenDone != FALSE) {
-                SetState(6, -1);
+                SetState(TREASURE_BOX_STATE_MATCH_OPEN, -1);
             }
             break;
     }
@@ -171,14 +171,14 @@ s32 CFieldTargetObjectTreasureBox::OpenByMatchingFieldMove(s32 playerIndex) {
 
     state = mState;
     switch (state) {
-        case 3:
-        case 4:
-        case 5:
-        case 6:
+        case TARGET_STATE_TURNING_OFF:
+        case TARGET_STATE_OFF:
+        case TREASURE_BOX_STATE_MATCH_OPENING:
+        case TREASURE_BOX_STATE_MATCH_OPEN:
             return 0;
     }
     StartTreasureEffect(playerIndex);
-    SetState(5, -1);
+    SetState(TREASURE_BOX_STATE_MATCH_OPENING, -1);
     return 1;
 }
 
@@ -212,9 +212,9 @@ void CFieldTargetObjectTreasureBox::StartTreasureEffect(s32 playerIndex) {
 
 BOOL CFieldTargetObjectTreasureBox::IsOnState(s32 state) {
     switch (state) {
-        case 2:
-        case 4:
-        case 6:
+        case TARGET_STATE_ON:
+        case TARGET_STATE_OFF:
+        case TREASURE_BOX_STATE_MATCH_OPEN:
             return TRUE;
     }
     return FALSE;
@@ -225,12 +225,12 @@ BOOL CFieldTargetObjectTreasureBox::HasTurnedOn() {
 
     state = mState;
     switch (state) {
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
+        case TARGET_STATE_TURNING_ON:
+        case TARGET_STATE_ON:
+        case TARGET_STATE_TURNING_OFF:
+        case TARGET_STATE_OFF:
+        case TREASURE_BOX_STATE_MATCH_OPENING:
+        case TREASURE_BOX_STATE_MATCH_OPEN:
             return TRUE;
     }
     return FALSE;
@@ -271,27 +271,27 @@ void CFieldTargetObjectTreasureBox::UpdateFromCommuState(CFieldContext *context,
     s32 state;
 
     state = mState;
-    if (state == 2 || state == 6) {
+    if (state == TARGET_STATE_ON || state == TREASURE_BOX_STATE_MATCH_OPEN) {
         CheckPickUp();
     }
     if (commuState == GetCommuState()) {
         return;
     }
     switch (commuState) {
-        case 0:
+        case TARGET_COMMU_IDLE:
             ResetState(-1);
             break;
-        case 1:
-            if (GetCommuState() == 2) {
+        case TARGET_COMMU_ON:
+            if (GetCommuState() == TARGET_COMMU_OFF) {
                 return;
             }
             TurnOn(FindClearingCommuPlayer());
             break;
-        case 2:
+        case TARGET_COMMU_OFF:
             TurnOff(-1);
             break;
-        case 3:
-            if (GetCommuState() == 2) {
+        case TARGET_COMMU_MATCH_OPEN:
+            if (GetCommuState() == TARGET_COMMU_OFF) {
                 return;
             }
             OpenByMatchingFieldMove(FindClearingCommuPlayer());
@@ -311,7 +311,7 @@ void CFieldTargetObjectTreasureBox::UpdateState(CFieldContext *context) {
 
     state = mState;
     switch (state) {
-        case 0:
+        case TARGET_STATE_IDLE:
             if (context->mCommuPlayerManage == NULL) {
                 return;
             }
@@ -330,8 +330,8 @@ void CFieldTargetObjectTreasureBox::UpdateState(CFieldContext *context) {
             }
             TurnOn(playerIndex);
             break;
-        case 2:
-        case 6:
+        case TARGET_STATE_ON:
+        case TREASURE_BOX_STATE_MATCH_OPEN:
             CheckPickUp();
             break;
     }
@@ -350,15 +350,15 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
     if (mState != newState) {
         SetFacingAngle(0);
         switch (newState) {
-            case 0:
+            case TARGET_STATE_IDLE:
                 fieldMoveKind = mPlacementValue4;
                 if (fieldMoveKind == -1) {
                     fieldMoveKind = 0;
                 }
                 SetAnim(0x20 << fieldMoveKind, 0);
                 break;
-            case 1:
-            case 5:
+            case TARGET_STATE_TURNING_ON:
+            case TREASURE_BOX_STATE_MATCH_OPENING:
                 if (HasAnim(0x2000) != 0) {
                     SetAnim(0x2000, 0);
                     facingFieldMoveKind = mPlacementValue4;
@@ -370,40 +370,40 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
                     SetAnim(0, 0);
                 }
                 break;
-            case 2:
-            case 6:
+            case TARGET_STATE_ON:
+            case TREASURE_BOX_STATE_MATCH_OPEN:
                 contents = mPlacementValue5;
                 contentAnim = 0;
                 switch (contents) {
-                    case 1:
-                    case 2:
-                    case 3:
+                    case TREASURE_CONTENTS_TIME_30:
+                    case TREASURE_CONTENTS_TIME_60:
+                    case TREASURE_CONTENTS_TIME_90:
                         contentAnim = 0x4000;
                         break;
-                    case 4:
-                    case 5:
-                    case 6:
+                    case TREASURE_CONTENTS_GAUGE_20:
+                    case TREASURE_CONTENTS_GAUGE_40:
+                    case TREASURE_CONTENTS_GAUGE_60:
                         contentAnim = 0x8000;
                         break;
-                    case 7:
+                    case TREASURE_CONTENTS_POKEMON:
                         contentAnim = 0x10000;
                         break;
-                    case 8:
+                    case TREASURE_CONTENTS_POKEMON_2:
                         contentAnim = 0x10000;
                         break;
-                    case 9:
+                    case TREASURE_CONTENTS_POKEMON_3:
                         contentAnim = 0x10000;
                         break;
-                    case 0xa:
+                    case TREASURE_CONTENTS_SPEED_UP:
                         contentAnim = 0x20000;
                         break;
-                    case 0xb:
+                    case TREASURE_CONTENTS_DAMAGE_CUT:
                         contentAnim = 0x40000;
                         break;
-                    case 0xc:
+                    case TREASURE_CONTENTS_POWER_UP:
                         contentAnim = 0x80000;
                         break;
-                    case 0xd:
+                    case TREASURE_CONTENTS_BOOST:
                         contentAnim = 0x100000;
                         break;
                 }
@@ -412,7 +412,7 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
                     TurnOff(-1);
                 } else {
                     SetAnim(contentAnim, 0);
-                    if (newState != 2 && newState == 6) {
+                    if (newState != TARGET_STATE_ON && newState == TREASURE_BOX_STATE_MATCH_OPEN) {
                         SetFacingAngle(0);
                     } else {
                         SetFacingAngle(0x6000);
@@ -420,10 +420,10 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
                     mHasNothingToTake = FALSE;
                 }
                 break;
-            case 3:
+            case TARGET_STATE_TURNING_OFF:
                 Disable();
                 break;
-            case 4:
+            case TARGET_STATE_OFF:
                 Disable();
                 break;
         }
@@ -439,19 +439,19 @@ s32 CFieldTargetObjectTreasureBox::GetCommuState() {
 
     state = mState;
     switch (state) {
-        case 0:
-            return 0;
-        case 1:
-        case 2:
-            return 1;
-        case 3:
-        case 4:
-            return 2;
-        case 5:
-        case 6:
-            return 3;
+        case TARGET_STATE_IDLE:
+            return TARGET_COMMU_IDLE;
+        case TARGET_STATE_TURNING_ON:
+        case TARGET_STATE_ON:
+            return TARGET_COMMU_ON;
+        case TARGET_STATE_TURNING_OFF:
+        case TARGET_STATE_OFF:
+            return TARGET_COMMU_OFF;
+        case TREASURE_BOX_STATE_MATCH_OPENING:
+        case TREASURE_BOX_STATE_MATCH_OPEN:
+            return TARGET_COMMU_MATCH_OPEN;
         default:
-            return 0;
+            return TARGET_COMMU_IDLE;
     }
 }
 
@@ -523,9 +523,9 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
     }
     BOOL isOwnPlayer = taker == context->GetPlayer(-1);
     switch (mPlacementValue5) {
-        case 1:
-        case 2:
-        case 3:
+        case TREASURE_CONTENTS_TIME_30:
+        case TREASURE_CONTENTS_TIME_60:
+        case TREASURE_CONTENTS_TIME_90:
             if (mHasNothingToTake == FALSE) {
                 if (!isOwnPlayer) {
                     mIsReached = FALSE;
@@ -535,9 +535,9 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                 }
             }
             break;
-        case 4:
-        case 5:
-        case 6:
+        case TREASURE_CONTENTS_GAUGE_20:
+        case TREASURE_CONTENTS_GAUGE_40:
+        case TREASURE_CONTENTS_GAUGE_60:
             if (mHasNothingToTake == FALSE) {
                 if (!isOwnPlayer) {
                     mIsReached = FALSE;
@@ -547,9 +547,9 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                 }
             }
             break;
-        case 7:
-        case 8:
-        case 9:
+        case TREASURE_CONTENTS_POKEMON:
+        case TREASURE_CONTENTS_POKEMON_2:
+        case TREASURE_CONTENTS_POKEMON_3:
             if (mHasNothingToTake == FALSE) {
                 if (!isOwnPlayer) {
                     mIsReached = FALSE;
@@ -559,10 +559,10 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                 }
             }
             break;
-        case 10:
-        case 11:
-        case 12:
-        case 13:
+        case TREASURE_CONTENTS_SPEED_UP:
+        case TREASURE_CONTENTS_DAMAGE_CUT:
+        case TREASURE_CONTENTS_POWER_UP:
+        case TREASURE_CONTENTS_BOOST:
             if (mHasNothingToTake == FALSE) {
                 if (!isOwnPlayer) {
                     mIsReached = FALSE;
@@ -602,7 +602,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
     CCommuDataManager *commuData;
     boxId = mObjectId & 0xff;
     commuData = gCommuDataManager;
-    if (mState == 2 || mState == 6) {
+    if (mState == TARGET_STATE_ON || mState == TREASURE_BOX_STATE_MATCH_OPEN) {
         if (HasAnyBitLong(gCommuData.mTakenBoxes, (u64) 1 << boxId)) {
             TurnOff(-1);
         }
@@ -621,18 +621,18 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
     CFieldPlayer *player = context->GetPlayer(-1);
     s32 contents = gCommuData.mBoxContents[boxId];
     switch (contents) {
-        case 1:
-        case 2:
-        case 3:
+        case TREASURE_CONTENTS_TIME_30:
+        case TREASURE_CONTENTS_TIME_60:
+        case TREASURE_CONTENTS_TIME_90:
             player->mIcon.Show(contents * 30 + 300);
             if (context->mCommuUpper != NULL) {
                 context->mCommuUpper->mNormalScreen->mMessageBar->RequestMessage(15);
             }
             StartSeqArcByDistance(SE_FLD_FIND_ITEM);
             return;
-        case 4:
-        case 5:
-        case 6: {
+        case TREASURE_CONTENTS_GAUGE_20:
+        case TREASURE_CONTENTS_GAUGE_40:
+        case TREASURE_CONTENTS_GAUGE_60: {
             s32 amount = (contents - 3) * 20;
             player->mIcon.Show(amount + 200);
             s32 aid = commuData->GetAid();
@@ -649,42 +649,42 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
             StartSeqArcByDistance(SE_FLD_FIND_ITEM);
             return;
         }
-        case 7:
-        case 8:
-        case 9:
-            ((CCommuPlayer *) player)->PrintContentsMessage(4);
+        case TREASURE_CONTENTS_POKEMON:
+        case TREASURE_CONTENTS_POKEMON_2:
+        case TREASURE_CONTENTS_POKEMON_3:
+            ((CCommuPlayer *) player)->PrintContentsMessage(CONTENTS_MESSAGE_POKEMON);
             gCommuData.mOwnPokemonIds[gCommuData.mOwnPokemonCount] = mPokemonId;
             gCommuData.mOwnPokemonCount++;
             StartSeqArcByDistance(SE_FLD_FIND_ITEM);
             return;
-        case 10:
-        case 11:
-        case 12:
-        case 13: {
-            s32 iconKind = 0;
-            switch (contents - 10) {
+        case TREASURE_CONTENTS_SPEED_UP:
+        case TREASURE_CONTENTS_DAMAGE_CUT:
+        case TREASURE_CONTENTS_POWER_UP:
+        case TREASURE_CONTENTS_BOOST: {
+            s32 iconKind = CONTENTS_MESSAGE_SPEED_UP;
+            switch (contents - TREASURE_CONTENTS_SPEED_UP) {
                 case 0:
-                    iconKind = 0;
+                    iconKind = CONTENTS_MESSAGE_SPEED_UP;
                     break;
                 case 1:
-                    iconKind = 1;
+                    iconKind = CONTENTS_MESSAGE_DAMAGE_CUT;
                     break;
                 case 2:
-                    iconKind = 2;
+                    iconKind = CONTENTS_MESSAGE_POWER_UP;
                     break;
                 case 3:
-                    iconKind = 3;
+                    iconKind = CONTENTS_MESSAGE_BOOST;
                     break;
             }
             ((CCommuPlayer *) player)->PrintContentsMessage(iconKind);
-            s32 iconBit = 1 << (contents - 10);
+            s32 iconBit = 1 << (contents - TREASURE_CONTENTS_SPEED_UP);
             gCommuData.mIconBits |= (u8) iconBit;
-            if (GetCommuState() == 3) {
+            if (GetCommuState() == TARGET_COMMU_MATCH_OPEN) {
                 s32 ownAid = commuData->GetAid();
                 struct CommuPlayerState *playerState = &gCommuData.mPlayers[ownAid].mPlayerState;
                 u8 area = playerState->mAreaAndIcons & 0xf;
                 gCommuData.mPlayerIconBits[ownAid] |= (u8) iconBit;
-                gCommuData.mIconAreas[ownAid][contents - 10] = area;
+                gCommuData.mIconAreas[ownAid][contents - TREASURE_CONTENTS_SPEED_UP] = area;
             }
             StartSeqArcByDistance(SE_FLD_FIND_ITEM);
             return;
@@ -706,7 +706,7 @@ s32 CActor::FindClearingCommuPlayer() {
         player = (CCommuPlayer *) manage->GetActor(index);
         if (player && player->mEnabled != 0) {
             playerState = player->mMoveState;
-            if (playerState == 9) {
+            if (playerState == PLAYER_MOVE_CLEAR_OBJECT) {
                 targetId = player->mClearingObjectId;
                 objectId = mObjectId;
                 if (targetId == objectId) {

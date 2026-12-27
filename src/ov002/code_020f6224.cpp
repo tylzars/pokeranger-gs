@@ -9,7 +9,7 @@
 #include "fx_mtx44.h"
 
 void ResetActorDataLoader(struct ActorDataAsyncLoad *loader) {
-    loader->mState = 0;
+    loader->mState = ACTOR_LOAD_IDLE;
     loader->mKindMask = 0;
     loader->mLoadFlags = 0;
     loader->mData = NULL;
@@ -22,12 +22,12 @@ void ActorDataAsyncLoad::UnloadFile() {
 
 BOOL ActorDataAsyncLoad::StartLoad(CActorDataManage *dataManage, s32 fileId, s32 kindMask, s32 loadFlags, s32 buffer,
                                    s32 bufferSize, s32 charAddress, s32 charArg, s32 paletteAddress, s32 paletteArg) {
-    if (mState == 0) {
+    if (mState == ACTOR_LOAD_IDLE) {
         gBinaryFileLoadManage->Load(&mFile, fileId, NULL, 1);
         mDataManage = dataManage;
         mKindMask = kindMask;
         mLoadFlags = loadFlags;
-        mState = 1;
+        mState = ACTOR_LOAD_READING;
         mBuffer = buffer;
         mBufferSize = bufferSize;
         mCharAddress = charAddress;
@@ -46,23 +46,23 @@ BOOL ActorDataAsyncLoad::UpdateLoad() {
 
     state = mState;
     switch (state) {
-        case 1:
-            isLoaded = mFile.mFileLoadState == 5;
+        case ACTOR_LOAD_READING:
+            isLoaded = mFile.mFileLoadState == FILE_LOAD_LOADED;
             if (isLoaded != FALSE) {
                 mData = mDataManage->CreateData(&mFile, mKindMask, mLoadFlags | 0x10, mBuffer, mBufferSize,
                                                 mCharAddress, mCharArg, mPaletteAddress, mPaletteArg);
                 mFile.Unload();
-                mState = 2;
+                mState = ACTOR_LOAD_DONE;
             }
             break;
-        case 2:
+        case ACTOR_LOAD_DONE:
             data = mData;
             if (data != NULL) {
                 FreeActorSourceData(data);
             }
-            mState = 0;
+            mState = ACTOR_LOAD_IDLE;
             return TRUE;
-        case 0:
+        case ACTOR_LOAD_IDLE:
             break;
     }
     return FALSE;
@@ -374,7 +374,7 @@ void CFieldActor::Draw() {
             (CMapPlacementDataLayerFloorAttribute *) context->mPlacementData.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
         if (floorLayer) {
             s32 tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(GetPosition()));
-            if (tile == 0xe || tile == 0x1f) {
+            if (tile == FLOOR_TILE_CLIMB || tile == FLOOR_TILE_CLIMB_OTHER) {
                 show = FALSE;
             }
         }
@@ -575,7 +575,7 @@ void CFieldActor::PlayFootStep(BOOL playsSound, BOOL showsEffect) {
                 seqArcIndex = mapRow->mStepSeqArcs[11];
                 effectIndex = mapRow->mStepEffectNumbers[11];
                 break;
-            case 0xc:
+            case FLOOR_TILE_SLIPPERY:
                 seqArcIndex = mapRow->mStepSeqArcs[12];
                 effectIndex = mapRow->mStepEffectNumbers[12];
                 break;
@@ -583,30 +583,30 @@ void CFieldActor::PlayFootStep(BOOL playsSound, BOOL showsEffect) {
                 seqArcIndex = mapRow->mStepSeqArcs[13];
                 effectIndex = mapRow->mStepEffectNumbers[13];
                 break;
-            case 0xe:
-            case 0x1f:
+            case FLOOR_TILE_CLIMB:
+            case FLOOR_TILE_CLIMB_OTHER:
                 seqArcIndex = mapRow->mStepSeqArcs[14];
                 effectIndex = mapRow->mStepEffectNumbers[14];
                 break;
-            case 0xf:
-            case 0x10:
-            case 0x11:
-            case 0x12:
-            case 0x13:
-            case 0x14:
-            case 0x15:
-            case 0x16:
+            case FLOOR_TILE_PUSH_UP:
+            case FLOOR_TILE_PUSH_RIGHT:
+            case FLOOR_TILE_PUSH_DOWN:
+            case FLOOR_TILE_PUSH_LEFT:
+            case FLOOR_TILE_PUSH_UP_RIGHT:
+            case FLOOR_TILE_PUSH_DOWN_RIGHT:
+            case FLOOR_TILE_PUSH_DOWN_LEFT:
+            case FLOOR_TILE_PUSH_UP_LEFT:
                 seqArcIndex = mapRow->mStepSeqArcs[15];
                 effectIndex = mapRow->mStepEffectNumbers[15];
                 break;
-            case 0x17:
-            case 0x18:
-            case 0x19:
-            case 0x1a:
-            case 0x1b:
-            case 0x1c:
-            case 0x1d:
-            case 0x1e:
+            case FLOOR_TILE_CARRY_UP:
+            case FLOOR_TILE_CARRY_RIGHT:
+            case FLOOR_TILE_CARRY_DOWN:
+            case FLOOR_TILE_CARRY_LEFT:
+            case FLOOR_TILE_CARRY_UP_RIGHT:
+            case FLOOR_TILE_CARRY_DOWN_RIGHT:
+            case FLOOR_TILE_CARRY_DOWN_LEFT:
+            case FLOOR_TILE_CARRY_UP_LEFT:
                 seqArcIndex = mapRow->mStepSeqArcs[16];
                 effectIndex = mapRow->mStepEffectNumbers[16];
                 break;

@@ -90,7 +90,7 @@ void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
         } while (i < saveData->GetPartyCount(0));
     }
     context->mActiveFlags = 0x4bac7;
-    mState = 2;
+    mState = PARTNER_ADD_STATE_LOAD_PARTNER_ACTOR;
     if (isInParty != FALSE) {
         mAddResult = PARTNER_ADD_IN_PARTY;
     } else if (saveData->FindMarkedPartyObject() != 0) {
@@ -99,7 +99,7 @@ void CMultiPlayPartnerAddFieldPartyState::Enter(CFieldContext *context) {
         mAddResult = PARTNER_ADD_PARTY_FULL;
     } else {
         mAddResult = PARTNER_ADD_JOINS;
-        mState = 0;
+        mState = PARTNER_ADD_STATE_LOAD_PARTNER;
     }
     player = context->GetPlayer(-1);
     player->ResetMoveState();
@@ -133,7 +133,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
     PokeParam *secondParam = gPokeParamTable.GetEntry(0xc1);
 
     switch (mState) {
-        case 0:
+        case PARTNER_ADD_STATE_LOAD_PARTNER:
             mPartySlot = context->AllocPartySlot();
             if (mActorDataLoader.StartLoad(&context->mPartyDataManage, partnerParam->mActorNumber + 0x6b7, 3, 12,
                                            context->GetPartyActorBuffer(mPartySlot), context->GetPartyActorBufferSize(),
@@ -142,9 +142,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 BOOL hasFullScore = gSignSceneData.GetSignScore() == 1000;
                 gSaveData.GetBlock()->mHasFullSignScore = hasFullScore;
             }
-            mState = 1;
+            mState = PARTNER_ADD_STATE_ADD_PARTNER;
             return;
-        case 1: {
+        case PARTNER_ADD_STATE_ADD_PARTNER: {
             if (!mActorDataLoader.UpdateLoad()) {
                 return;
             }
@@ -167,16 +167,16 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             context->GetCompanions(-1)->AddFollower(partner);
             partner->SetUniformShadowScale(ToShadowScale(partnerParam->mShadowScale));
             partner->ShowShadow();
-            mState = 2;
+            mState = PARTNER_ADD_STATE_LOAD_PARTNER_ACTOR;
             return;
         }
-        case 2: {
+        case PARTNER_ADD_STATE_LOAD_PARTNER_ACTOR: {
             context->GetPlayer(-1)->SetAnim(0x100, 0);
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x78000;
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, partnerParam->mActorNumber + 0x6b7, 1, 5, 0, 0,
                                            0, 0, 0, 0)) {
-                mState = 3;
+                mState = PARTNER_ADD_STATE_ADD_PARTNER_ACTOR;
             }
             struct Vec2 besidePlayer = *context->GetPlayer(-1)->GetPosition();
             besidePlayer.mX += 0x10000;
@@ -207,7 +207,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
             return;
         }
-        case 3: {
+        case PARTNER_ADD_STATE_ADD_PARTNER_ACTOR: {
             if (!mActorDataLoader.UpdateLoad()) {
                 return;
             }
@@ -249,11 +249,11 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, secondParam->mActorNumber + 0x6b7, 1, 5, 0, 0, 0,
                                            0, 0, 0)) {
-                mState = 4;
+                mState = PARTNER_ADD_STATE_ADD_SECOND;
             }
             return;
         }
-        case 4: {
+        case PARTNER_ADD_STATE_ADD_SECOND: {
             if (!mActorDataLoader.UpdateLoad()) {
                 return;
             }
@@ -336,25 +336,25 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (!gEnvEffectManage.IsEffectTextureLoaded(0x7e)) {
                 gEnvEffectManage.SetupEffectTexture(0x7e, 1);
                 mFreesEffectTexture = TRUE;
-                mState = 5;
+                mState = PARTNER_ADD_STATE_WAIT_EFFECT;
                 return;
             }
             gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
             gScreenFaders.StartFadeIn(0, 30, 0);
             gScreenFaders.StartFadeIn(1, 30, 0);
-            mState = 6;
+            mState = PARTNER_ADD_STATE_WAIT_FADE_IN;
             return;
         }
-        case 5:
+        case PARTNER_ADD_STATE_WAIT_EFFECT:
             if (LoadAndFinishEffectFiles() != TRUE) {
                 return;
             }
             gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
             gScreenFaders.StartFadeIn(0, 30, 0);
             gScreenFaders.StartFadeIn(1, 30, 0);
-            mState = 6;
+            mState = PARTNER_ADD_STATE_WAIT_FADE_IN;
             return;
-        case 6:
+        case PARTNER_ADD_STATE_WAIT_FADE_IN:
             if (gScreenFaders.IsFading(0)) {
                 return;
             }
@@ -362,23 +362,23 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             context->GetPlayer(-1)->mHeightMotion.StartAccelerated(0x78000, 0, 0, 0x333);
             switch (mAddResult) {
                 case PARTNER_ADD_IN_PARTY:
-                    mState = 7;
+                    mState = PARTNER_ADD_STATE_IN_PARTY_FLASH;
                     return;
                 case PARTNER_ADD_PARTY_FULL:
                 case PARTNER_ADD_BLOCKED:
                 default:
-                    mState = 14;
+                    mState = PARTNER_ADD_STATE_REFUSE_FLASH;
                     return;
                 case PARTNER_ADD_JOINS:
-                    mState = 22;
+                    mState = PARTNER_ADD_STATE_JOIN_FLASH;
                     return;
             }
-        case 7:
+        case PARTNER_ADD_STATE_IN_PARTY_FLASH:
             gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
             gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
-            mState = 8;
-        case 8:
+            mState = PARTNER_ADD_STATE_IN_PARTY_LAND;
+        case PARTNER_ADD_STATE_IN_PARTY_LAND:
             if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
                 return;
             }
@@ -388,9 +388,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->StartAlphaFade(31, 30);
             mSecondActor->mShadow.Disable();
             mWaitFrames = 0;
-            mState = 9;
+            mState = PARTNER_ADD_STATE_IN_PARTY_APPEAR;
             return;
-        case 9:
+        case PARTNER_ADD_STATE_IN_PARTY_APPEAR:
             if (mWaitFrames++ <= 10) {
                 return;
             }
@@ -399,17 +399,17 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
             mSecondActor->ShowShadow();
             mWaitFrames = 0;
-            mState = 10;
+            mState = PARTNER_ADD_STATE_IN_PARTY_MESSAGE;
             return;
-        case 10:
+        case PARTNER_ADD_STATE_IN_PARTY_MESSAGE:
             if (mWaitFrames++ <= 60) {
                 return;
             }
             messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
             messageWindow->StartMessage(0x100010e, 42, 0, 1, 0, TRUE, 1, FALSE);
-            mState = 11;
+            mState = PARTNER_ADD_STATE_IN_PARTY_SECOND_LEAVE;
             return;
-        case 11: {
+        case PARTNER_ADD_STATE_IN_PARTY_SECOND_LEAVE: {
             if (messageWindow->IsMessageActive()) {
                 return;
             }
@@ -420,30 +420,30 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->StartMoveBySpeed(&exitGoal, 0x4000);
             mSecondActor->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
             gSoundManager.StartStreamTwin(secondParam->mBrowserNumber, 0x40);
-            mState = 12;
+            mState = PARTNER_ADD_STATE_WAIT_SECOND_LEAVE;
             return;
         }
-        case 12:
+        case PARTNER_ADD_STATE_WAIT_SECOND_LEAVE:
             if (mSecondActor->IsMoving()) {
                 return;
             }
             mPartnerActor->StartMoveBySpeed(context->GetPlayer(-1)->GetPosition(), 0x2000);
-            mState = 13;
+            mState = PARTNER_ADD_STATE_WAIT_PARTNER_RETURN;
             return;
-        case 13:
+        case PARTNER_ADD_STATE_WAIT_PARTNER_RETURN:
             if (!mPartnerActor->IsMoveDone()) {
                 return;
             }
             mPartnerActor->Disable();
-            mState = 30;
+            mState = PARTNER_ADD_STATE_END;
             return;
-        case 14:
+        case PARTNER_ADD_STATE_REFUSE_FLASH:
             gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
             gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
-            mState = 15;
+            mState = PARTNER_ADD_STATE_REFUSE_LAND;
             return;
-        case 15:
+        case PARTNER_ADD_STATE_REFUSE_LAND:
             if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
                 return;
             }
@@ -457,9 +457,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->StartAlphaFade(31, 30);
             mPartnerActor->mShadow.Disable();
             mSecondActor->mShadow.Disable();
-            mState = 16;
+            mState = PARTNER_ADD_STATE_REFUSE_APPEAR;
             return;
-        case 16:
+        case PARTNER_ADD_STATE_REFUSE_APPEAR:
             if (mWaitFrames++ <= 10) {
                 return;
             }
@@ -469,9 +469,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mPartnerActor->ShowShadow();
             mSecondActor->ShowShadow();
             mWaitFrames = 0;
-            mState = 17;
+            mState = PARTNER_ADD_STATE_REFUSE_MESSAGE;
             return;
-        case 17:
+        case PARTNER_ADD_STATE_REFUSE_MESSAGE:
             if (mWaitFrames++ <= 60) {
                 return;
             }
@@ -481,9 +481,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             } else {
                 messageWindow->StartMessage(0x100010e, 41, 0, 1, 0, TRUE, 1, FALSE);
             }
-            mState = 18;
+            mState = PARTNER_ADD_STATE_REFUSE_SECOND_FLASH;
             return;
-        case 18:
+        case PARTNER_ADD_STATE_REFUSE_SECOND_FLASH:
             if (messageWindow->IsMessageActive()) {
                 return;
             }
@@ -493,9 +493,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mWaitFrames = 0;
-            mState = 19;
+            mState = PARTNER_ADD_STATE_REFUSE_FADE_AWAY;
             return;
-        case 19:
+        case PARTNER_ADD_STATE_REFUSE_FADE_AWAY:
             if (mWaitFrames++ <= 60) {
                 return;
             }
@@ -504,30 +504,30 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mPartnerActor->mShadow.Disable();
             mSecondActor->mShadow.Disable();
             mWaitFrames = 0;
-            mState = 20;
+            mState = PARTNER_ADD_STATE_REFUSE_FLASH_END;
             return;
-        case 20:
+        case PARTNER_ADD_STATE_REFUSE_FLASH_END:
             if (mWaitFrames++ > 30) {
                 gEnvEffectManage.StopEffect(0x7e, 0);
                 gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
                 mWaitFrames = 0;
-                mState = 21;
+                mState = PARTNER_ADD_STATE_REFUSE_WAIT_END;
             }
-        case 21:
+        case PARTNER_ADD_STATE_REFUSE_WAIT_END:
             if (mWaitFrames++ <= 60) {
                 return;
             }
             mPartnerActor->Disable();
             mSecondActor->Disable();
-            mState = 30;
+            mState = PARTNER_ADD_STATE_END;
             return;
-        case 22:
+        case PARTNER_ADD_STATE_JOIN_FLASH:
             gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
             gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
-            mState = 24;
+            mState = PARTNER_ADD_STATE_JOIN_LAND;
             return;
-        case 24:
+        case PARTNER_ADD_STATE_JOIN_LAND:
             if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
                 return;
             }
@@ -541,9 +541,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->StartAlphaFade(31, 30);
             mPartnerActor->mShadow.Disable();
             mSecondActor->mShadow.Disable();
-            mState = 25;
+            mState = PARTNER_ADD_STATE_JOIN_APPEAR;
             return;
-        case 25:
+        case PARTNER_ADD_STATE_JOIN_APPEAR:
             if (mWaitFrames++ <= 10) {
                 return;
             }
@@ -553,17 +553,17 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mPartnerActor->ShowShadow();
             mSecondActor->ShowShadow();
             mWaitFrames = 0;
-            mState = 26;
+            mState = PARTNER_ADD_STATE_JOIN_MESSAGE;
             return;
-        case 26:
+        case PARTNER_ADD_STATE_JOIN_MESSAGE:
             if (mWaitFrames++ <= 60) {
                 return;
             }
             messageWindow->SetMessageParam(0, partnerParam->mBrowserNumber);
             messageWindow->StartMessage(0x100010e, 40, 0, 1, 0, TRUE, 1, FALSE);
-            mState = 27;
+            mState = PARTNER_ADD_STATE_JOIN_SECOND_LEAVE;
             return;
-        case 27: {
+        case PARTNER_ADD_STATE_JOIN_SECOND_LEAVE: {
             if (messageWindow->IsMessageActive()) {
                 return;
             }
@@ -574,25 +574,25 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->StartMoveBySpeed(&leaveGoal, 0x4000);
             mSecondActor->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
             gSoundManager.StartStreamTwin(secondParam->mBrowserNumber, 0x40);
-            mState = 28;
+            mState = PARTNER_ADD_STATE_WAIT_JOIN_SECOND;
             return;
         }
-        case 28:
+        case PARTNER_ADD_STATE_WAIT_JOIN_SECOND:
             if (mSecondActor->IsMoving()) {
                 return;
             }
             mPartnerActor->StartMoveBySpeed(context->GetPlayer(-1)->GetPosition(), 0x2000);
-            mState = 29;
+            mState = PARTNER_ADD_STATE_WAIT_JOIN_PARTNER;
             mWaitFrames = 0;
             return;
-        case 29:
+        case PARTNER_ADD_STATE_WAIT_JOIN_PARTNER:
             if (!mPartnerActor->IsMoveDone()) {
                 return;
             }
             mPartnerActor->Disable();
-            mState = 30;
+            mState = PARTNER_ADD_STATE_END;
             return;
-        case 30:
+        case PARTNER_ADD_STATE_END:
             context->mNextStateId = 1;
             context->mNextStateArg = 0;
             if (gSaveData.GetBlock()->mIsPartyAbsorbed) {

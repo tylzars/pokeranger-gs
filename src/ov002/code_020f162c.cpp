@@ -47,7 +47,7 @@ void CFieldTargetObjectClumbleFloor::UpdateLocally(CFieldContext *context, CComm
 
     frames = fieldContext->mFramesPerUpdate;
     player = fieldContext->GetPlayer(-1);
-    if (player->mRideKind != 0 || player->mIsDashing == FALSE) {
+    if (player->mRideKind != PLAYER_RIDE_RAIKOU || player->mIsDashing == FALSE) {
         playerPosition = player->GetPosition();
         areaLeft = mBlockShape.mRect.mX;
         playerX = playerPosition->mX;
@@ -60,9 +60,9 @@ void CFieldTargetObjectClumbleFloor::UpdateLocally(CFieldContext *context, CComm
                 return;
             }
             switch (mState) {
-                case 2:
+                case TARGET_STATE_ON:
                     break;
-                case 4:
+                case TARGET_STATE_OFF:
                     return;
                 default:
                     return;
@@ -87,7 +87,7 @@ void CFieldTargetObjectClumbleFloor::UpdateLocally(CFieldContext *context, CComm
         }
     }
     mStandFrames = 0;
-    if (mState == 2) {
+    if (mState == TARGET_STATE_ON) {
         mAnimSpeed = 0;
     } else {
         mAnimSpeed = 0x1000;
@@ -113,10 +113,10 @@ s32 CFieldTargetObjectClumbleFloor::SetState(s32 newState, s32 seqArcIndex) {
     if (changed != 0) {
         state = mState;
         switch (state) {
-            case 1:
+            case TARGET_STATE_TURNING_ON:
                 sound->StartStream(STRM_TGT_TREEBREAK1, 0x40);
                 break;
-            case 3:
+            case TARGET_STATE_TURNING_OFF:
                 sound->StartStream(STRM_TGT_TREEBREAK2, 0x40);
                 break;
         }

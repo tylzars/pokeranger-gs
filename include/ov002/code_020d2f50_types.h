@@ -13,6 +13,10 @@ public:
     virtual void Leave(CFieldContext *context) = 0;
     virtual void UpdateBeforeProc(CFieldContext *context, s32 frameStep) {}
 };
+// IFieldSystemEventListener::OnFieldEvent event (ReportFieldEvent)
+#define FIELD_EVENT_POKEMON_TOUCHED 0
+#define FIELD_EVENT_TARGET_TOUCHED 1
+#define FIELD_EVENT_LINE_RELEASED 3
 
 class IFieldSystemEventListener {
 public:

@@ -33,6 +33,10 @@ public:
     /* 924 */ s32 mWaitFrames;
     /* 928 */ BOOL mIsDropped;
 };
+// CFieldTargetObjectFallVertical::mState
+#define FALL_VERTICAL_STATE_WAIT 0
+#define FALL_VERTICAL_STATE_FALL 2
+#define FALL_VERTICAL_STATE_DELAY 4
 
 class CFieldTargetObjectFallVertical : private CFieldTargetObject {
 public:

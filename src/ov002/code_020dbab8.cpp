@@ -722,10 +722,10 @@ void CFieldTargetClearState::OnFieldEvent(s32 event, void *source) {
     switch (event) {
         case 2:
             break;
-        case 0:
+        case FIELD_EVENT_POKEMON_TOUCHED:
             mIsPokemonTouched = TRUE;
             break;
-        case 1:
+        case FIELD_EVENT_TARGET_TOUCHED:
             if (IsSelectionAllowed() != TRUE) {
                 return;
             }
@@ -795,7 +795,7 @@ void CFieldTargetClearState::OnFieldEvent(s32 event, void *source) {
                 }
             }
             break;
-        case 3:
+        case FIELD_EVENT_LINE_RELEASED:
             if (mState != TARGET_CLEAR_STATE_WAIT_RELEASE || source != &mLineHandle) {
                 return;
             }
@@ -824,7 +824,7 @@ BOOL CFieldTargetClearState::UpdateClearScript() {
     s32 fadedOut;
 
     isRunning = TRUE;
-    isLoaded = mScriptData.mFileLoadState == 5;
+    isLoaded = mScriptData.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded != 0) {
         if (mScriptRunner.ExecInstructions(0xfffff) == 2) {
             if (mScriptFuncIndex >= 4 && AreSkillsDone() == FALSE) {
@@ -1035,7 +1035,7 @@ void CFieldTargetClearState::ResetWork() {
     activeShake->mTimer = 8;
     activeShake->mFlipCount = 0;
     activeShake->mDirection = TARGET_SHAKE_BOTH_AXES;
-    mWork.mEffects.mShakeRequest = 0;
+    mWork.mEffects.mShakeRequest = TARGET_SHAKE_REQUEST_NONE;
 }
 
 static inline void SubVec2IntoPtr(Vec2 *result, const Vec2 *left, const Vec2 *right) {
@@ -1183,7 +1183,7 @@ void CFieldTargetClearState::SetPokemonAnim(s32 index, s32 anim) {
             eventActor->Enable();
             if (anim == 8) {
                 TargetClearWork *work = &mWork;
-                work->mSkillStates[index].mStep = 0;
+                work->mSkillStates[index].mStep = TARGET_SKILL_STEP_START;
                 work->mSkillStates[index].mHoldTimer = 0;
                 work->mSkillStates[index].mStepFrameCount = gClearSkillStepFrameCounts[work->mSkillStates[index].mStep];
             } else if (anim == 0x10) {
@@ -1221,7 +1221,7 @@ BOOL CFieldTargetClearState::UpdateSkillSettle(s32 index) {
     if (arrivals >= skillState->mArrivalLimit) {
         return TRUE;
     }
-    if (skillState->mStep < 1) {
+    if (skillState->mStep < TARGET_SKILL_STEP_USE) {
         return isSettled;
     }
     if (skillState->mIsSkillRunning != FALSE && arrivals == 0) {
@@ -1244,7 +1244,7 @@ BOOL CFieldTargetClearState::AreSkillsDone() {
     for (i = 0; i < 8; i++) {
         TargetClearSkillState *skillState = &mWork.mSkillStates[i];
 
-        if (mPokemon[i] && skillState->mStep >= 2 && !skillState->mIsSkillRunning) {
+        if (mPokemon[i] && skillState->mStep >= TARGET_SKILL_STEP_END && !skillState->mIsSkillRunning) {
             count++;
         }
     }
@@ -1272,7 +1272,7 @@ void CFieldTargetClearState::UpdateSkillStates() {
         isFinished = FALSE;
         isStepOver = FALSE;
 
-        if (skillState->mStep > 2) {
+        if (skillState->mStep > TARGET_SKILL_STEP_END) {
             isFinished = TRUE;
         }
         if (eventActor->mAnimPlayer.mLoops == TRUE) {
@@ -1294,7 +1294,7 @@ void CFieldTargetClearState::UpdateSkillStates() {
             u16 anim = gClearSkillStepAnims[skillState->mStep];
             if (anim != 0 && eventActor->HasAnim(anim)) {
                 SetPokemonAnim(i, anim);
-                if (skillState->mStep == 1 && eventActor->mAnimPlayer.mLoops == FALSE) {
+                if (skillState->mStep == TARGET_SKILL_STEP_USE && eventActor->mAnimPlayer.mLoops == FALSE) {
                     skillState->mHoldTimer = pokemon->mPokeParam->mSkillHoldFrameCount;
                 }
             } else {
@@ -1537,7 +1537,7 @@ void CFieldTargetClearState::UpdateSkills() {
     for (i = 0; i < 8; i++) {
         if (mPokemon[i] != NULL) {
             struct TargetClearSkillState &skillState = mWork.mSkillStates[i];
-            if (skillState.mStep >= 1) {
+            if (skillState.mStep >= TARGET_SKILL_STEP_USE) {
                 CCapturePokemonSkill *skill = &mSkills[i];
                 skill->Update(1);
                 BOOL hasArrival = FALSE;
@@ -1553,7 +1553,7 @@ void CFieldTargetClearState::UpdateSkills() {
                     if (mWork.mSkillStates[i].mArrivalCount == 0 && (mSkills[i].mEventBits & SKILL_EVENT_ENDED) != 0) {
                         AddSkillArrival(i, NULL);
                     }
-                    if (skillState.mStep == 1) {
+                    if (skillState.mStep == TARGET_SKILL_STEP_USE) {
                         Vec2 origin;
                         origin.mX = 0;
                         origin.mY = 0;
@@ -1831,9 +1831,9 @@ void CFieldTargetClearState::UpdateTargetEffects(CFieldContext *context) {
     UpdateExitViewPos(context);
     effects = &mWork.mEffects;
     request = effects->mShakeRequest;
-    if (request != 0) {
+    if (request != TARGET_SHAKE_REQUEST_NONE) {
         if (effects->mIsShaking == FALSE) {
-            if (request == 1) {
+            if (request == TARGET_SHAKE_REQUEST_SCRIPT) {
                 effects->mShakes[0].mState = effects->mShakes[1].mState;
                 effects->mShakes[0].mAmplitude = effects->mShakes[1].mAmplitude;
                 effects->mShakes[0].mTimer = effects->mShakes[1].mTimer;
@@ -1861,7 +1861,7 @@ void CFieldTargetClearState::UpdateTargetEffects(CFieldContext *context) {
             effects->mShakes[0].mTimer = effects->mShakes[2].mTimer;
             effects->mShakes[0].mDirection = effects->mShakes[2].mDirection;
         }
-        effects->mShakeRequest = 0;
+        effects->mShakeRequest = TARGET_SHAKE_REQUEST_NONE;
     }
     if (effects->mIsShaking == FALSE) {
         return;
@@ -2051,11 +2051,11 @@ void CFieldTargetClearState::AddSkillArrival(s32 index, struct Vec2 *position) {
                     if (scatter->mRange != 0 && work->mSkillStates[index].mArrivalCount == 0) {
                         s8 dx = GetRandomOffset(scatter->mRange);
                         s8 dy = GetRandomOffset(scatter->mRange);
-                        if (scatter->mAxes == 3) {
+                        if (scatter->mAxes == TARGET_SCATTER_Y_ONLY) {
                             dx = 0;
-                        } else if (scatter->mAxes == 2) {
+                        } else if (scatter->mAxes == TARGET_SCATTER_X_ONLY) {
                             dy = 0;
-                        } else if (scatter->mAxes == 0) {
+                        } else if (scatter->mAxes == TARGET_SCATTER_NONE) {
                             dx = dy = 0;
                         }
                         offset.mX = dx << 0xc;
@@ -2069,7 +2069,7 @@ void CFieldTargetClearState::AddSkillArrival(s32 index, struct Vec2 *position) {
                 SpawnClearEffect(gFieldMoveKindEffects[i].mEffectId, *(struct Vec2 *) &pos, 0);
             }
         }
-        work->mEffects.mShakeRequest = 2;
+        work->mEffects.mShakeRequest = TARGET_SHAKE_REQUEST_HIT;
         mWork.mEffects.mIsShaking = TRUE;
     } else if (work->mSkillStates[index].mStepFrameCount != 0x10) {
         work->mSkillStates[index].mStepFrames = 0;

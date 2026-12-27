@@ -65,7 +65,7 @@ void CFieldPartyNpc::Update(s32 frames) {
     mFollowFlags = mFollowFlags & ~3;
     isStanding = FALSE;
     if (mIsAbsorbing == TRUE) {
-        mFollowFlags = mFollowFlags & ~4;
+        mFollowFlags = mFollowFlags & ~PARTY_NPC_FOLLOW_TAKES_FACING;
         position = GetPosition();
         leaderPosition = mFollowTrail.GetActorPosition(mFollowTrail.mLeader);
         reach = frames + (frames << 1);
@@ -73,7 +73,7 @@ void CFieldPartyNpc::Update(s32 frames) {
         if (AbsValue(position->mX - leaderPosition->mX) < (u32) (reach << 0xc) &&
             AbsValue(distanceY) < (u32) (reach << 0xc)) {
             Disable();
-            mFollowFlags = mFollowFlags | 2;
+            mFollowFlags = mFollowFlags | PARTY_NPC_FOLLOW_ABSORBED;
         } else {
             StartMoveBySpeed(leaderPosition, 0x3000);
         }
@@ -85,10 +85,10 @@ void CFieldPartyNpc::Update(s32 frames) {
             if (mFollowTrail.IsLeaderMoving() == 0) {
                 if (mFollowTrail.MoveTowardLeader(this, 0x1ccc) == TRUE) {
                     isStanding = TRUE;
-                    flags = mFollowFlags | 1;
+                    flags = mFollowFlags | PARTY_NPC_FOLLOW_STANDING;
                     mFollowFlags = flags;
-                    if ((flags & 4) != 0) {
-                        mFollowFlags = mFollowFlags & ~4;
+                    if ((flags & PARTY_NPC_FOLLOW_TAKES_FACING) != 0) {
+                        mFollowFlags = mFollowFlags & ~PARTY_NPC_FOLLOW_TAKES_FACING;
                         player = context->GetPlayer(isStanding - 2);
                         if (player) {
                             SetFacingAngle(player->mFacingAngle);
@@ -98,7 +98,7 @@ void CFieldPartyNpc::Update(s32 frames) {
                     SetAnim(2, 0);
                 }
             } else {
-                mFollowFlags = mFollowFlags & ~4;
+                mFollowFlags = mFollowFlags & ~PARTY_NPC_FOLLOW_TAKES_FACING;
                 Vec2WithConstructors startPosition = *GetPosition();
                 Vec2 nextPosition;
                 followedPosition = mFollowTrail.GetActorPosition(mFollowTrail.mFollowedActor);
@@ -153,9 +153,9 @@ s32 CFieldPartyNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
         return 1;
     }
     if (context->mStateId == 1 && context->mNextStateId == 0) {
-        if (context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
-            context->GetPlayer(-1)->mMoveState == 2) {
-            if (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0) {
+        if (context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
+            context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) {
+            if (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE) {
                 context->SetScriptFunction(mTouchFunction, FALSE, 0);
                 context->mNextStateId = 7;
                 context->mNextStateArg = 0;

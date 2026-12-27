@@ -319,7 +319,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                 if (i != aid && gCommuData.mPlayers[(int) i].mIsReceived != FALSE) {
                     s32 moveState = player->mMoveState;
                     switch (GetStateKindOf(GetConstPlayerState(i))) {
-                        case 1: {
+                        case PLAYER_MOVE_WALK: {
                             player->ResetColorAndTimers();
                             Vec2 walkGoal;
                             GetPlayerStatePosition(walkGoal, i);
@@ -328,7 +328,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->SetAnim(2, 0);
                             break;
                         }
-                        case 10: {
+                        case PLAYER_MOVE_BY_SPEED: {
                             Vec2 moveGoal;
                             GetPlayerStatePosition(moveGoal, i);
                             player->SetFacingMode(1, NULL);
@@ -336,7 +336,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->SetAnim(2, 0);
                             break;
                         }
-                        case 0: {
+                        case PLAYER_MOVE_STOPPED: {
                             player->ResetColorAndTimers();
                             Vec2 position;
                             GetPlayerStatePosition(position, i);
@@ -347,7 +347,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->StopMoving();
                             break;
                         }
-                        case 4: {
+                        case PLAYER_MOVE_CAPTURE: {
                             player->ResetColorAndTimers();
                             Vec2 capturePosition;
                             GetPlayerStatePosition(capturePosition, i);
@@ -358,8 +358,8 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->SetCapturing();
                             break;
                         }
-                        case 3: {
-                            if (moveState != 3) {
+                        case PLAYER_MOVE_KNOCKBACK: {
+                            if (moveState != PLAYER_MOVE_KNOCKBACK) {
                                 CFieldContext *context = gFieldContext;
                                 gSoundManager.StartSeqArcWithVolume(
                                     SE_COM_DAMAGE_01,
@@ -374,7 +374,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->StartKnockBack();
                             break;
                         }
-                        case 5: {
+                        case PLAYER_MOVE_GAME_OVER: {
                             player->ResetColorAndTimers();
                             Vec2 gameOverPosition;
                             GetPlayerStatePosition(gameOverPosition, i);
@@ -385,7 +385,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             player->SetFacingAngle(GetPlayerStateAngle(i));
                             break;
                         }
-                        case 9: {
+                        case PLAYER_MOVE_CLEAR_OBJECT: {
                             player->ResetColorAndTimers();
                             Vec2 clearingPosition;
                             GetPlayerStatePosition(clearingPosition, i);

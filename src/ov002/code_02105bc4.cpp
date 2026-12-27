@@ -37,7 +37,7 @@ u8 gProcFunctionName[5] = "Proc";
 s32 FieldMapScript::RunProc() {
     BOOL isLoaded;
 
-    isLoaded = mScript.mFileLoadState == 5;
+    isLoaded = mScript.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded == FALSE) {
         return 1;
     }

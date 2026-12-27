@@ -4,6 +4,13 @@
 #include "ov002/code_020d2f50.h"
 
 class CFieldAuthoringEventState;
+// CFieldToSignState::mState
+#define TO_SIGN_STATE_LOAD 0
+#define TO_SIGN_STATE_WAIT_LOAD 1
+#define TO_SIGN_STATE_ADD_ACTOR 2
+#define TO_SIGN_STATE_POSE_DELAY 3
+#define TO_SIGN_STATE_WAIT_POSE 4
+#define TO_SIGN_STATE_WAIT_FADE 5
 
 class CFieldToSignState : public CFieldState {
 public:

@@ -260,10 +260,10 @@ void CCommuWaitingRoomContext::UpdateField(s32 frameStep, CCommuDataManager *dat
         }
     }
     UpdateRoomPlayers();
-    if ((mUpdateFlags & 1) != 0) {
+    if ((mUpdateFlags & FIELD_UPDATE_TOUCH) != 0) {
         gFieldTouchManage.Update(this);
     }
-    if ((mUpdateFlags & 2) != 0) {
+    if ((mUpdateFlags & FIELD_UPDATE_WORLD) != 0) {
         CCommuPlayerManage *manager = &gCommuPlayerManage;
         manager->UpdateCommu(frameStep, dataManager);
         for (i = 0; i < 4; i = (i + 1) & 0xff) {
@@ -333,12 +333,12 @@ void CCommuWaitingRoomContext::WritePlayerState(CCommuDataManager *dataManager, 
     state->mState = (state->mState & 0x80) | playerMoveState;
     moveState = state->mState & 0x7f;
     switch (moveState) {
-        case 1:
+        case PLAYER_MOVE_WALK:
             state->mAngle = player->mFacingAngle;
             state->mPosition[0] = player->mMover.mGoal.mX >> 0xc;
             state->mPosition[1] = player->mMover.mGoal.mY >> 0xc;
             break;
-        case 0:
+        case PLAYER_MOVE_STOPPED:
             state->mAngle = player->mFacingAngle;
             state->mPosition[0] = player->GetPosition()->mX >> 0xc;
             state->mPosition[1] = player->GetPosition()->mY >> 0xc;

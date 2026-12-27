@@ -69,7 +69,7 @@ void BackupScript::Release() {
     DeleteBackupManager();
     loadState = mScriptFile.mFileLoadState;
     isUnloadable = TRUE;
-    if (loadState != 5 && loadState != 0) {
+    if (loadState != FILE_LOAD_LOADED && loadState != FILE_LOAD_NONE) {
         isUnloadable = FALSE;
     }
     if (isUnloadable == FALSE) {

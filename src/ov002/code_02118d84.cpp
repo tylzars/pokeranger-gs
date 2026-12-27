@@ -1572,7 +1572,7 @@ s32 StartFieldFadeOutSyscall(s32 *args) {
 
     context = gFieldContext;
     frames = *args;
-    context->mEffectManage.mFadeState = 1;
+    context->mEffectManage.mFadeState = FIELD_FADE_OUT;
     context->mEffectManage.mFadeFrames = 0;
     context->mEffectManage.mFadeFrameCount = frames;
     return 0;
@@ -1584,7 +1584,7 @@ s32 StartFieldFadeInSyscall(s32 *args) {
 
     context = gFieldContext;
     frames = *args;
-    context->mEffectManage.mFadeState = 3;
+    context->mEffectManage.mFadeState = FIELD_FADE_IN;
     context->mEffectManage.mFadeFrames = 0;
     context->mEffectManage.mFadeFrameCount = frames;
     return 0;
@@ -1862,8 +1862,8 @@ s32 EndRideSyscall(void) {
     if (gSaveData.GetBlock()->mRideKind >= 0) {
         context = gFieldContext;
         player = context->GetPlayer(-1);
-        gSaveData.GetBlock()->mRideKind = -1;
-        player->mRideKind = -1;
+        gSaveData.GetBlock()->mRideKind = PLAYER_RIDE_NONE;
+        player->mRideKind = PLAYER_RIDE_NONE;
         player->ApplyPlayerData();
         player->SetAnim(1, 1);
         player->mHeightMotion.mBaseHeight = 0;
@@ -1919,8 +1919,8 @@ s32 EndRideStagedLoadSyscall(void) {
     if (gSaveData.GetBlock()->mRideKind >= 0) {
         CFieldContext *context = gFieldContext;
         player = context->GetPlayer(-1);
-        gSaveData.GetBlock()->mRideKind = -1;
-        player->mRideKind = -1;
+        gSaveData.GetBlock()->mRideKind = PLAYER_RIDE_NONE;
+        player->mRideKind = PLAYER_RIDE_NONE;
         player->ApplyPlayerData();
         player->SetAnim(1, 1);
         player->mHeightMotion.mBaseHeight = 0;

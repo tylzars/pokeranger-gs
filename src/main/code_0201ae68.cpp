@@ -186,7 +186,7 @@ void BgFileSet::Load(s32 screen, s32 bgNumber, s32 screenFileId, s32 charFileId,
 }
 
 static inline BOOL IsLoadStateLoaded(s32 loadState) {
-    return loadState == 5;
+    return loadState == FILE_LOAD_LOADED;
 }
 
 BOOL BgFileSet::AdvanceLoads() {

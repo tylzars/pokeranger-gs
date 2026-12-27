@@ -87,13 +87,13 @@ void CFieldTargetObjectSwitchPress::UpdateFromCommuState(CFieldContext *context,
         return;
     }
     switch (commuState) {
-        case 0:
+        case TARGET_COMMU_IDLE:
             ResetState(-1);
             break;
-        case 1:
+        case TARGET_COMMU_ON:
             TurnOn(-1);
             break;
-        case 2:
+        case TARGET_COMMU_OFF:
             TurnOff(-1);
             break;
     }
@@ -105,7 +105,7 @@ void CFieldTargetObjectSwitchPress::UpdateLocally(CFieldContext *context, CCommu
 
 void CFieldTargetObjectSwitchPress::UpdatePressed(CFieldContext *context) {
     CFieldTargetObject *obj = this;
-    if (obj->GetCommuState() == 2) {
+    if (obj->GetCommuState() == TARGET_COMMU_OFF) {
         return;
     }
     BOOL isPressed = FALSE;

@@ -116,10 +116,10 @@ void CFieldTeleportState::Enter(CFieldContext *context) {
     }
     if (mDestMapId >= 0) {
         messageWindow->StartMessage(0x100010e, 0x16, 0, 1, 0, TRUE, 1, FALSE);
-        mState = 1;
+        mState = TELEPORT_STATE_WAIT_CHOICE;
     } else {
         messageWindow->StartMessage(0x100010e, 0x11, 0, 1, 0, TRUE, 1, FALSE);
-        mState = 0;
+        mState = TELEPORT_STATE_WAIT_REFUSAL;
     }
     gSaveData.SetSceneArg(0, (s16) mPokemon->mPokemonId);
     gSaveData.SetSceneArg(1, 0);
@@ -199,15 +199,15 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
     ScreenFaders *screenFaders = &gScreenFaders;
 
     switch (mState) {
-        case 0:
+        case TELEPORT_STATE_WAIT_REFUSAL:
             if (messageWindow->IsMessageActive() != 0) {
                 return;
             }
             messageWindow->CloseMessageWindow();
-            mState = 21;
+            mState = TELEPORT_STATE_END;
             mPokemon->mDrawImp.ClearOutline();
             break;
-        case 1:
+        case TELEPORT_STATE_WAIT_CHOICE:
             if (messageWindow->IsMessageActive() != 0) {
                 return;
             }
@@ -215,32 +215,32 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                mState = 2;
+                mState = TELEPORT_STATE_LOAD;
             } else {
-                mState = 21;
+                mState = TELEPORT_STATE_END;
             }
             messageWindow->CloseMessageWindow();
             mPokemon->mDrawImp.ClearOutline();
             break;
-        case 2:
+        case TELEPORT_STATE_LOAD:
             SetPartyAbsorbing(TRUE);
             gEnvEffectManage.SetupEffectTexture(0x7e, 1);
             ResetActorDataLoader(&mActorDataLoader);
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0,
                                            0) != FALSE) {
-                mState = 3;
+                mState = TELEPORT_STATE_WAIT_LOAD;
             }
             gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             break;
-        case 3:
+        case TELEPORT_STATE_WAIT_LOAD:
             if (mActorDataLoader.UpdateLoad() == FALSE) {
                 return;
             }
             mActorData = mActorDataLoader.mData;
-            mState = 4;
+            mState = TELEPORT_STATE_ADD_ACTOR;
             break;
-        case 4:
+        case TELEPORT_STATE_ADD_ACTOR:
             mActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             mActor->SetPosition(context->GetPlayer(-1)->GetPosition());
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
@@ -250,9 +250,9 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetFacingMode(1, NULL);
             SetActorShadowOffset(mActor, mPokemon->mShadowOffset);
             SetActorShadowScale(mActor, mPokemon->mShadowScaleX);
-            mState = 5;
+            mState = TELEPORT_STATE_MOVE_BESIDE;
             break;
-        case 5: {
+        case TELEPORT_STATE_MOVE_BESIDE: {
             struct Vec2 goal;
             struct Vec2 *playerPosition;
             s32 y;
@@ -298,10 +298,10 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             }
             mActor->Enable();
             mActor->StartMoveBySpeed(&goal, 0x2000);
-            mState = 6;
+            mState = TELEPORT_STATE_WAIT_MOVE;
             break;
         }
-        case 6:
+        case TELEPORT_STATE_WAIT_MOVE:
             if (mActor->IsMoving() != 0) {
                 return;
             }
@@ -314,42 +314,42 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             mActor->SetAnim(8, 0);
-            mState = 7;
+            mState = TELEPORT_STATE_WAIT_ANIM;
             break;
-        case 7:
+        case TELEPORT_STATE_WAIT_ANIM:
             if (!IsFieldActorAnimEnded(mActor) && mActor->mAnimPlayer.mLooped == FALSE) {
                 return;
             }
             mActor->SetAnim(0x10, 0);
             mPokemon->StartPokemonStream();
             mWaitFrames = 0;
-            mState = 8;
+            mState = TELEPORT_STATE_STREAM_DELAY;
             break;
-        case 8:
+        case TELEPORT_STATE_STREAM_DELAY:
             if (mWaitFrames++ > 60) {
-                mState = 9;
+                mState = TELEPORT_STATE_FLASH;
             }
             break;
-        case 9:
+        case TELEPORT_STATE_FLASH:
             gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
             gEnvEffectManage.AddEffectAtWrapper(0x7e, context->GetPlayer(-1)->GetPosition()->mX >> 12,
                                                 context->GetPlayer(-1)->GetPosition()->mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mWaitFrames = 0;
-            mState = 10;
+            mState = TELEPORT_STATE_FLASH_DELAY;
             break;
-        case 10:
+        case TELEPORT_STATE_FLASH_DELAY:
             if (mWaitFrames++ > 60) {
-                mState = 11;
+                mState = TELEPORT_STATE_FADE_OUT;
             }
             break;
-        case 11:
+        case TELEPORT_STATE_FADE_OUT:
             context->mUpper->mUsesFade = FALSE;
             StartFadeOutIfNotDone(screenFaders, 0, 0x2d, 2);
             StartFadeOutIfNotDone(screenFaders, 1, 0x2d, 2);
-            mState = 12;
+            mState = TELEPORT_STATE_WAIT_FADE_OUT;
             break;
-        case 12:
+        case TELEPORT_STATE_WAIT_FADE_OUT:
             if (screenFaders->IsFading(0) != 0) {
                 return;
             }
@@ -357,9 +357,9 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             gEnvEffectManage.StopEffect(0x7e, 0);
-            mState = 13;
+            mState = TELEPORT_STATE_JUMP_MAP;
             break;
-        case 13: {
+        case TELEPORT_STATE_JUMP_MAP: {
             struct Vec2 startPosition;
             struct Vec2 *playerPosition;
             s32 y;
@@ -425,68 +425,68 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
             gBinaryFileLoadManage->SetAsync(1, "FieldTeleportState.cpp", 0x251, __FUNCTION__);
             mWaitFrames = 0;
-            mState = 14;
+            mState = TELEPORT_STATE_ARRIVE_DELAY;
             break;
         }
-        case 14:
+        case TELEPORT_STATE_ARRIVE_DELAY:
             if (mWaitFrames++ <= 30) {
                 return;
             }
             gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
             screenFaders->StartFadeIn(1, 0x3c, 2);
             screenFaders->StartFadeIn(0, 0x3c, 2);
-            mState = 15;
+            mState = TELEPORT_STATE_WAIT_FADE_IN;
             break;
-        case 15:
+        case TELEPORT_STATE_WAIT_FADE_IN:
             if (screenFaders->IsFading(0) != 0) {
                 return;
             }
             gEnvEffectManage.StopEffect(0x7e, 0);
             context->mUpper->mUsesFade = TRUE;
             mWaitFrames = 0;
-            mState = 16;
+            mState = TELEPORT_STATE_ARRIVED_DELAY;
             break;
-        case 16:
+        case TELEPORT_STATE_ARRIVED_DELAY:
             if (mWaitFrames++ <= 60) {
                 return;
             }
             if (mActor->HasAnim(0x20) != 0) {
                 mActor->SetAnim(0x20, 0);
-                mState = 17;
+                mState = TELEPORT_STATE_WAIT_ARRIVE_ANIM;
             } else {
                 mActor->SetAnim(1, 0);
-                mState = 18;
+                mState = TELEPORT_STATE_SHOW_MESSAGE;
             }
             break;
-        case 17:
+        case TELEPORT_STATE_WAIT_ARRIVE_ANIM:
             if (!IsFieldActorAnimEnded(mActor)) {
                 return;
             }
             mActor->SetAnim(1, 0);
-            mState = 18;
+            mState = TELEPORT_STATE_SHOW_MESSAGE;
             break;
-        case 18:
+        case TELEPORT_STATE_SHOW_MESSAGE:
             gMessageWindow.StartMessage(0x100010e, 0x19, 0, 1, 0, TRUE, 1, FALSE);
-            mState = 19;
+            mState = TELEPORT_STATE_WAIT_MESSAGE;
             break;
-        case 19:
+        case TELEPORT_STATE_WAIT_MESSAGE:
             if (messageWindow->IsMessageActive() != 0) {
                 return;
             }
             messageWindow->CloseMessageWindow();
             mActor->StartLeavingView(context->mCamera.mCenter);
             mPokemon->StartPokemonStream();
-            mState = 20;
+            mState = TELEPORT_STATE_WAIT_LEAVE;
             break;
-        case 20:
+        case TELEPORT_STATE_WAIT_LEAVE:
             if (IsActorLeaving(mActor)) {
                 return;
             }
             mRemovesPokemon = TRUE;
             SetPartyAbsorbing(FALSE);
-            mState = 21;
+            mState = TELEPORT_STATE_END;
             break;
-        case 21:
+        case TELEPORT_STATE_END:
             context->mNextStateId = 1;
             context->mNextStateArg = 0;
             break;

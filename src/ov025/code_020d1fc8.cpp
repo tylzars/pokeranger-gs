@@ -273,7 +273,7 @@ s32 DoubleScreenScriptPlayer::Update() {
     BOOL isLoaded;
     s32 status;
 
-    isLoaded = mScript.mFileLoadState == 5;
+    isLoaded = mScript.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded == FALSE) {
         return 0;
     }

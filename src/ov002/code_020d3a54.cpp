@@ -119,7 +119,7 @@ s32 CFieldTargetLineHandle::OnTouchHeld(CFieldContext *context, s32 x, s32 y) {
 
 s32 CFieldTargetLineHandle::OnTouchReleased(CFieldContext *context, s32 x, s32 y) {
     mIsDragging = FALSE;
-    ReportFieldEvent(&context->mEventListener, 3, this);
+    ReportFieldEvent(&context->mEventListener, FIELD_EVENT_LINE_RELEASED, this);
     return 1;
 }
 

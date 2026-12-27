@@ -24,6 +24,11 @@ public:
     /* 08 */ PokemonDetail mPokemonDetail;
     /* 40 */ MenuManager mMenuManager;
 };
+// CFieldUpperTarget::mLoadStep
+#define TARGET_SCREEN_LOAD_START 0
+#define TARGET_SCREEN_LOAD_MENU 1
+#define TARGET_SCREEN_LOAD_OBJECTS 2
+#define TARGET_SCREEN_LOAD_DONE 3
 
 class CFieldUpperTarget : public CUpperScreenBase {
 public:

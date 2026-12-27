@@ -44,7 +44,7 @@ void CFieldTargetObjectMagmaFloor::UpdateLocally(CFieldContext *context, CCommuD
 }
 
 void CFieldTargetObjectMagmaFloor::UpdateState(CFieldContext *context) {
-    if (mState != 0) {
+    if (mState != TARGET_STATE_IDLE) {
         return;
     }
     CheckPlayerHit(context);
@@ -65,7 +65,7 @@ BOOL CFieldTargetObjectMagmaFloor::CheckPlayerHit(CFieldContext *context) {
     s32 unusedSecond;
 
     player = context->GetPlayer(-1);
-    if (player->mMoveState == 3) {
+    if (player->mMoveState == PLAYER_MOVE_KNOCKBACK) {
         return FALSE;
     }
     playerPosition = player->GetPosition();

@@ -64,15 +64,15 @@ void CFieldTargetObjectSpout::UpdateCycle(CFieldContext *context) {
 
     state = mState;
     switch (state) {
-        case 0:
+        case SPOUT_STATE_WAIT:
             mapFrames = gSaveData.GetBlock()->mMapFrames;
             if (mapFrames < mPlacementValue3) {
                 return;
             }
             mCycleStartFrame = mapFrames;
             AddEffect(mSpoutFrameCount);
-            SetState(1, mSeqArcIndex);
-        case 1:
+            SetState(SPOUT_STATE_SPOUT, mSeqArcIndex);
+        case SPOUT_STATE_SPOUT:
             if (GetCycleFrames() < mSpoutFrameCount) {
                 if (GetCycleFrames() <= mHitDelayFrameCount) {
                     return;
@@ -80,15 +80,15 @@ void CFieldTargetObjectSpout::UpdateCycle(CFieldContext *context) {
                 CheckPlayerHit(context);
                 return;
             }
-            SetState(2, -1);
+            SetState(SPOUT_STATE_REST, -1);
             return;
-        case 2:
+        case SPOUT_STATE_REST:
             if (GetCycleFrames() < mCycleFrameCount) {
                 return;
             }
             mCycleStartFrame = gSaveData.GetBlock()->mMapFrames;
             AddEffect(mSpoutFrameCount);
-            SetState(1, mSeqArcIndex);
+            SetState(SPOUT_STATE_SPOUT, mSeqArcIndex);
             return;
     }
 }
@@ -123,7 +123,7 @@ BOOL CFieldTargetObjectSpout::CheckPlayerHit(CFieldContext *context) {
     s32 pushY;
 
     player = context->GetPlayer(-1);
-    if (player->mMoveState == 3) {
+    if (player->mMoveState == PLAYER_MOVE_KNOCKBACK) {
         return FALSE;
     }
     position = GetPosition();
@@ -231,13 +231,13 @@ void CFieldTargetObjectSpout::SyncCycle() {
         spoutFrames = mSpoutFrameCount;
         if (cycleFrame < spoutFrames) {
             AddEffect(spoutFrames - cycleFrame);
-            SetState(1, -1);
+            SetState(SPOUT_STATE_SPOUT, -1);
             return;
         }
-        SetState(2, -1);
+        SetState(SPOUT_STATE_REST, -1);
         return;
     }
-    SetState(0, -1);
+    SetState(SPOUT_STATE_WAIT, -1);
 }
 
 CFieldTargetObjectSpout::~CFieldTargetObjectSpout() {}

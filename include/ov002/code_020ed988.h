@@ -10,6 +10,23 @@
 
 struct Vec2;
 
+// CFieldTargetObject::mState (SetState, IsOnState), also of the derived classes that keep this SetState
+#define TARGET_STATE_UNSET -1
+#define TARGET_STATE_IDLE 0
+#define TARGET_STATE_TURNING_ON 1
+#define TARGET_STATE_ON 2
+#define TARGET_STATE_TURNING_OFF 3
+#define TARGET_STATE_OFF 4
+// CFieldTargetObjectTreasureBox::mState, after the states of CFieldTargetObject
+#define TREASURE_BOX_STATE_MATCH_OPENING 5
+#define TREASURE_BOX_STATE_MATCH_OPEN 6
+// Bits of CFieldTargetObject::mParamFlags, copied from TargetObjectParam::mFlags
+#define TARGET_PARAM_AREA_SHAPE 1
+#define TARGET_PARAM_FLOOR_OBJECT 2
+#define TARGET_PARAM_BLOCK_SHAPE 4
+#define TARGET_PARAM_NO_SHADOW 8
+#define TARGET_PARAM_DARK_SPOT 0x10
+#define TARGET_PARAM_SKIP_RESTORE 0x20
 class CFieldContext;
 class CFieldTargetObject : public CFieldActor, public IFieldTouchInputListener {
 public:

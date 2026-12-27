@@ -90,7 +90,7 @@ void CCapturePokemonScriptManage::Init() {
 CapturePokemonScriptSlot::CapturePokemonScriptSlot() {}
 
 static inline BOOL IsCaptureScriptLoadIdle(CapturePokemonScriptSlot *slot) {
-    return slot->mScriptData.mFileLoadState == 5 || slot->mScriptData.mFileLoadState == 0;
+    return slot->mScriptData.mFileLoadState == FILE_LOAD_LOADED || slot->mScriptData.mFileLoadState == FILE_LOAD_NONE;
 }
 
 BOOL CCapturePokemonScriptManage::Release() {
@@ -142,7 +142,7 @@ BOOL CCapturePokemonScriptManage::UnloadScripts() {
             slot = &mSlots[i];
             isIdle = TRUE;
             loadState = slot->mScriptData.mFileLoadState;
-            if (loadState != 5 && loadState != 0) {
+            if (loadState != FILE_LOAD_LOADED && loadState != FILE_LOAD_NONE) {
                 isIdle = FALSE;
             }
             if (isIdle == FALSE) {
@@ -155,7 +155,7 @@ BOOL CCapturePokemonScriptManage::UnloadScripts() {
 }
 
 static inline BOOL IsScriptLoaded(CapturePokemonScriptSlot *slot) {
-    return slot->mScriptData.mFileLoadState == 5;
+    return slot->mScriptData.mFileLoadState == FILE_LOAD_LOADED;
 }
 
 struct ScriptBlock *CCapturePokemonScriptManage::GetScriptBlock(s32 fileId) {

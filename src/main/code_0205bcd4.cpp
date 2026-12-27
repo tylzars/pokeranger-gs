@@ -78,7 +78,7 @@ void SaveData::ResetSaveData() {
     struct SaveBlock *record = GetSaveBlock();
     record->mFieldPosition.mX = 0x166000;
     record->mFieldPosition.mY = 0x164000;
-    GetSaveBlock()->mRideKind = -1;
+    GetSaveBlock()->mRideKind = PLAYER_RIDE_NONE;
     GetSaveBlock()->mChapter = 0;
     GetSaveBlock()->mLevelPoints = 0;
     GetSaveBlock()->mLevelPointsKey = 0;
@@ -1084,7 +1084,7 @@ BOOL SaveData::HasHighRideScore() {
     if (value < 0) {
         return FALSE;
     }
-    if (value > 3) {
+    if (value > PLAYER_RIDE_RATYS) {
         return FALSE;
     }
     return GetSaveBlock()->mRideScore >= 0x3e8;

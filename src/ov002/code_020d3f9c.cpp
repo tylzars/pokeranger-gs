@@ -275,19 +275,19 @@ void CFieldContext::InitField(FieldMapParams *params) {
             stepSeqArc = -1;
             stepInterval = 0;
             switch (rideKind) {
-                case 0:
+                case PLAYER_RIDE_RAIKOU:
                     stepSeqArc = 13;
                     stepInterval = 24;
                     break;
-                case 1:
+                case PLAYER_RIDE_ENTEI:
                     stepSeqArc = 13;
                     stepInterval = 24;
                     break;
-                case 2:
+                case PLAYER_RIDE_SUIKUN:
                     stepSeqArc = 13;
                     stepInterval = 24;
                     break;
-                case 3:
+                case PLAYER_RIDE_RATYS:
                     break;
             }
             mPlayer->ApplyRideData();
@@ -321,7 +321,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
     mMapKind = 0xffff;
     RegisterPokemonSkillSyscalls();
     mForcesPartyReload = 0;
-    mEffectManage.mFadeState = 0;
+    mEffectManage.mFadeState = FIELD_FADE_NONE;
     mEffectManage.mFadeFrames = 0;
     mEffectManage.mFadeFrameCount = 0;
     mUpdatesEnvEffects = TRUE;
@@ -534,7 +534,7 @@ void CFieldContext::ReleaseManagers() {
 }
 
 void CFieldContext::UpdateTouchManagers(s32 frames) {
-    if ((mUpdateFlags & 1) == 0) {
+    if ((mUpdateFlags & FIELD_UPDATE_TOUCH) == 0) {
         return;
     }
     gFieldTouchManage.Update(this);
@@ -543,7 +543,8 @@ void CFieldContext::UpdateTouchManagers(s32 frames) {
 
 static inline BOOL IsPlayerJumpingOrKnockedBack(CFieldContext *context) {
     BOOL ret = TRUE;
-    if (context->GetPlayer(-1)->mMoveState != 6 && context->GetPlayer(-1)->mMoveState != 3) {
+    if (context->GetPlayer(-1)->mMoveState != PLAYER_MOVE_JUMP &&
+        context->GetPlayer(-1)->mMoveState != PLAYER_MOVE_KNOCKBACK) {
         ret = FALSE;
     }
     return ret;
@@ -563,32 +564,33 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
     mIsRide2JumpPointsClear = FALSE;
     SaveData *saveData = &gSaveData;
     saveData->GetBlock()->mIsFrameFlagUpdated = 0;
-    if (mUpdateFlags & 2) {
-        if ((GetActiveFlags() & 1) && mPlayer->mEnabled) {
+    if (mUpdateFlags & FIELD_UPDATE_WORLD) {
+        if ((GetActiveFlags() & FIELD_ACTIVE_PLAYER_UPDATE) && mPlayer->mEnabled) {
             if (mStateId == 1) {
                 mPlayer->Update(frames);
             } else {
                 mPlayer->CFieldActor::Update(frames);
             }
         }
-        if ((GetActiveFlags() & 4) && mPartnerPokemon != NULL && mPartnerPokemon->mEnabled &&
+        if ((GetActiveFlags() & FIELD_ACTIVE_PARTNER_UPDATE) && mPartnerPokemon != NULL && mPartnerPokemon->mEnabled &&
             !gSaveData.GetBlock()->mIsPartnerHidden && isUpdatingCompanions) {
             mPartnerPokemon->mIsPartnerShown = gSaveData.GetBlock()->mShowsPartner;
             mPartnerPokemon->Update(frames);
         }
-        if ((GetActiveFlags() & 0x10) && mMapKind != 6 && mMapKind != 5 && mMapKind != 0xb &&
+        if ((GetActiveFlags() & FIELD_ACTIVE_PARTY_UPDATE) && mMapKind != 6 && mMapKind != 5 && mMapKind != 0xb &&
             !gSaveData.GetBlock()->mIsPartyAbsorbed && !gSaveData.GetBlock()->mIsPartyHidden && isUpdatingCompanions) {
             CActorManage *fieldPartyManage = &gFieldPartyManage;
             fieldPartyManage->UpdateActors(frames);
         }
-        if ((GetActiveFlags() & 0x40000) && !gSaveData.GetBlock()->mIsPartyNpcHidden && isUpdatingCompanions) {
+        if ((GetActiveFlags() & FIELD_ACTIVE_PARTY_NPC_UPDATE) && !gSaveData.GetBlock()->mIsPartyNpcHidden &&
+            isUpdatingCompanions) {
             CActorManage *fieldPartyNpcManage = &gFieldPartyNpcManage;
             fieldPartyNpcManage->UpdateActors(frames);
         }
-        if (GetActiveFlags() & 0x400) {
+        if (GetActiveFlags() & FIELD_ACTIVE_WILD_UPDATE) {
             mWildPokemonManage->UpdateActors(frames);
         }
-        if (GetActiveFlags() & 0x100) {
+        if (GetActiveFlags() & FIELD_ACTIVE_TARGET_LOGIC) {
             mTargetObjectManage->UpdateLocally(frames, this, NULL);
         } else {
             mTargetObjectManage->UpdateActors(frames);
@@ -602,7 +604,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
             }
         }
         SetMapStateStored(saveData, mMapId);
-        if (mNpcManage != NULL && (GetActiveFlags() & 0x40)) {
+        if (mNpcManage != NULL && (GetActiveFlags() & FIELD_ACTIVE_NPC_UPDATE)) {
             mNpcManage->UpdateActors(frames);
         }
         for (i = 0; i < mNpcManage->mActorCount; i++) {
@@ -616,13 +618,13 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
                 }
             }
         }
-        if (GetActiveFlags() & 0x1000) {
+        if (GetActiveFlags() & FIELD_ACTIVE_EVENT_ACTOR_UPDATE) {
             gFieldEventActorManage.UpdateActors(frames);
         }
-        if (GetActiveFlags() & 0x4000) {
+        if (GetActiveFlags() & FIELD_ACTIVE_EVENT_RECTS) {
             mEventRectManage.UpdateRects(this, GetPlayer(-1)->GetPosition());
         }
-        if (GetActiveFlags() & 0x10000) {
+        if (GetActiveFlags() & FIELD_ACTIVE_MAP_EVENT_SCRIPT) {
             mMapEventScript.RunProc();
         }
         if (mUpper != NULL) {
@@ -638,7 +640,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         gEnvEffectManage.SetEffectPosition(0xe8, &spotPosition, 0);
         gEnvEffectManage.SetEffectScale(0xe8, &spotScale, 0);
     }
-    if ((mUpdateFlags & 2) && mNextStateId == 0 && mStateId == 1 && GetGauge(-1) && mContactPokemon) {
+    if ((mUpdateFlags & FIELD_UPDATE_WORLD) && mNextStateId == 0 && mStateId == 1 && GetGauge(-1) && mContactPokemon) {
         struct CaptureData *captureData = &gCaptureData;
         CFieldPokemon *contactPokemon;
         s32 behaviorIndex;
@@ -684,7 +686,7 @@ void CFieldContext::UpdateFieldVisuals(s32 frames) {
     s32 fadeInFrames;
     s32 inBrightness;
 
-    if ((mUpdateFlags & 2) != 0) {
+    if ((mUpdateFlags & FIELD_UPDATE_WORLD) != 0) {
         effectManage = &mEffectManage;
         effectManage->UpdateActors(frames);
         mCamera.Update(frames);
@@ -702,10 +704,10 @@ void CFieldContext::UpdateFieldVisuals(s32 frames) {
     }
     fadeState = mEffectManage.mFadeState;
     switch (fadeState) {
-        case 0:
-        case 2:
+        case FIELD_FADE_NONE:
+        case FIELD_FADE_OUT_DONE:
             break;
-        case 1:
+        case FIELD_FADE_OUT:
             fadeOutFrame = mEffectManage.mFadeFrames + 1;
             mEffectManage.mFadeFrames = fadeOutFrame;
             fadeOutFrames = mEffectManage.mFadeFrameCount;
@@ -713,11 +715,11 @@ void CFieldContext::UpdateFieldVisuals(s32 frames) {
                 brightness = -(fadeOutFrame << 4) / fadeOutFrames;
             } else {
                 brightness = -16;
-                mEffectManage.mFadeState = 2;
+                mEffectManage.mFadeState = FIELD_FADE_OUT_DONE;
             }
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 1, brightness);
             break;
-        case 3:
+        case FIELD_FADE_IN:
             fadeInFrame = mEffectManage.mFadeFrames + 1;
             mEffectManage.mFadeFrames = fadeInFrame;
             fadeInFrames = mEffectManage.mFadeFrameCount;
@@ -736,13 +738,13 @@ void CFieldContext::UpdateFieldVisuals(s32 frames) {
 void CFieldContext::DrawField() {
     CActor *player;
 
-    if ((GetActiveFlags() & 2) != 0) {
+    if ((GetActiveFlags() & FIELD_ACTIVE_PLAYER_DRAW) != 0) {
         player = mPlayer;
         if (player->mEnabled != 0) {
             player->Draw();
         }
     }
-    if ((GetActiveFlags() & 0x2000) != 0) {
+    if ((GetActiveFlags() & FIELD_ACTIVE_EVENT_ACTOR_DRAW) != 0) {
         gFieldEventActorManage.Draw();
     }
     AddFieldDrawables();
@@ -767,7 +769,7 @@ void CFieldContext::AddFieldDrawables() {
     CFieldActorManage *npcs;
     CFieldActorEffectManage *effectManage;
 
-    if ((GetActiveFlags() & 8) != 0) {
+    if ((GetActiveFlags() & FIELD_ACTIVE_PARTNER_DRAW) != 0) {
         SaveBlock *saveBlock = gSaveData.GetBlock();
         if ((saveBlock->mShowsPartner != FALSE || mMapKind == 0xa) && (partner = mPartnerPokemon) &&
             partner->mEnabled != 0 && saveBlock->mIsPartnerHidden == FALSE) {
@@ -775,26 +777,26 @@ void CFieldContext::AddFieldDrawables() {
         }
     }
     flagsOrMapKind = GetActiveFlags();
-    if ((flagsOrMapKind & 0x20) != 0 && (flagsOrMapKind = mMapKind) != 6 && flagsOrMapKind != 5 &&
+    if ((flagsOrMapKind & FIELD_ACTIVE_PARTY_DRAW) != 0 && (flagsOrMapKind = mMapKind) != 6 && flagsOrMapKind != 5 &&
         flagsOrMapKind != 0xb) {
         SaveBlock *saveBlock = gSaveData.GetBlock();
         if (saveBlock->mIsPartyAbsorbed == FALSE && saveBlock->mIsPartyHidden == FALSE) {
             gFieldPartyManage.Draw();
         }
     }
-    if ((GetActiveFlags() & 0x80000) != 0 && gSaveData.GetBlock()->mIsPartyNpcHidden == FALSE) {
+    if ((GetActiveFlags() & FIELD_ACTIVE_PARTY_NPC_DRAW) != 0 && gSaveData.GetBlock()->mIsPartyNpcHidden == FALSE) {
         gFieldPartyNpcManage.Draw();
     }
-    if ((GetActiveFlags() & 0x800) != 0) {
+    if ((GetActiveFlags() & FIELD_ACTIVE_WILD_DRAW) != 0) {
         wildPokemons = mWildPokemonManage;
         wildPokemons->Draw();
     }
-    if ((GetActiveFlags() & 0x200) != 0) {
+    if ((GetActiveFlags() & FIELD_ACTIVE_TARGET_DRAW) != 0) {
         targetObjects = mTargetObjectManage;
         targetObjects->Draw();
     }
     if (mNpcManage) {
-        if ((GetActiveFlags() & 0x80) != 0) {
+        if ((GetActiveFlags() & FIELD_ACTIVE_NPC_DRAW) != 0) {
             npcs = mNpcManage;
             npcs->Draw();
         }
@@ -1010,13 +1012,13 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
     gSoundManager.LoadGroupOnThirdState(-1);
     rideKind = GetPlayer(-1)->mRideKind;
     switch (rideKind) {
-        case 0:
+        case PLAYER_RIDE_RAIKOU:
             gSoundManager.LoadGroupOnFourthState(GRP_COM_RAIKOU);
             break;
-        case 1:
+        case PLAYER_RIDE_ENTEI:
             gSoundManager.LoadGroupOnFourthState(GRP_COM_ENTEI);
             break;
-        case 2:
+        case PLAYER_RIDE_SUIKUN:
             gSoundManager.LoadGroupOnFourthState(GRP_COM_SUIKUN);
             break;
         default:
@@ -1026,7 +1028,7 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
             if (floorLayer) {
                 floorPlayer = mPlayer;
                 tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(floorPlayer->GetPosition()));
-                if (tile == 0xe || tile == 0x1f) {
+                if (tile == FLOOR_TILE_CLIMB || tile == FLOOR_TILE_CLIMB_OTHER) {
                     animatedPlayer = mPlayer;
                     animatedPlayer->SetAnim(0x40000, 0);
                     lockedPlayer = mPlayer;
@@ -1291,7 +1293,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 if (params->mMapKind == 1) {
                     targetObject->mShadow.Disable();
                 }
-                if (mWeather == 1 && (objectParam->mFlags & 0x10) != 0) {
+                if (mWeather == 1 && (objectParam->mFlags & TARGET_PARAM_DARK_SPOT) != 0) {
                     CActorEffect *spotEffect = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
                     spotEffect->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
@@ -2024,13 +2026,13 @@ s32 CFieldContext::GetCaptureBgIndex() {
             (floorLayer = (CMapPlacementDataLayerFloorAttribute *) placement->FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE))) {
             player = GetPlayer(-1);
             tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(player->GetPosition()));
-            if (tile >= 0 && tile <= 0xe) {
+            if (tile >= 0 && tile <= FLOOR_TILE_CLIMB) {
                 bgIndex = mapRow->mCaptureBgIndices[tile];
-            } else if (tile <= 0x16) {
+            } else if (tile <= FLOOR_TILE_PUSH_UP_LEFT) {
                 bgIndex = mapRow->mSecondCaptureBgIndex;
-            } else if (tile <= 0x1e) {
+            } else if (tile <= FLOOR_TILE_CARRY_UP_LEFT) {
                 bgIndex = mapRow->mThirdCaptureBgIndex;
-            } else if (tile == 0x1f) {
+            } else if (tile == FLOOR_TILE_CLIMB_OTHER) {
                 bgIndex = mapRow->mOtherCaptureBgIndex;
             }
         }
@@ -2258,9 +2260,9 @@ static inline void SetPartnerSpotDistance(CFieldPartnerPokemonState *state, s32 
 
 s32 CFieldContext::UpdatePartyLoad() {
     switch (mPartyLoadState) {
-        case 0:
+        case PARTY_LOAD_STATE_NONE:
             break;
-        case 1:
+        case PARTY_LOAD_STATE_PARTNER:
             mPartyLoadIndex = 0;
             ResetActorDataLoader(&mPartyLoader);
             if (mPartyLoadPartnerId >= 0) {
@@ -2287,12 +2289,12 @@ s32 CFieldContext::UpdatePartyLoad() {
                 }
                 mPartyLoader.StartLoad(&mPartyDataManage, partnerParam->mActorNumber + 0x6b7, loadFlags, 12,
                                        bufferAddress, bufferSize, 0, 0, 0, 0);
-                mPartyLoadState = 2;
+                mPartyLoadState = PARTY_LOAD_STATE_WAIT_PARTNER;
             } else {
-                mPartyLoadState = 3;
+                mPartyLoadState = PARTY_LOAD_STATE_MEMBER;
             }
             break;
-        case 2:
+        case PARTY_LOAD_STATE_WAIT_PARTNER:
             if (mPartyLoader.UpdateLoad()) {
                 PokeParam *partnerParam = gPokeParamTable.GetEntry(mPartyLoadPartnerId);
                 struct ActorData *partnerData = mPartyLoader.mData;
@@ -2330,25 +2332,25 @@ s32 CFieldContext::UpdatePartyLoad() {
                 partnerState->mFollowOffsetX = -followX;
                 partnerState->mFollowOffsetY = -followY;
                 partnerState->mCollisionRadius = partnerParam->mCollisionRadius / 2 << 12;
-                mPartyLoadState = 3;
+                mPartyLoadState = PARTY_LOAD_STATE_MEMBER;
             }
             break;
-        case 3:
+        case PARTY_LOAD_STATE_MEMBER:
             if (mPartyLoadIndex < gSaveData.GetPartyCount(mPartyLoadParty)) {
                 mPartyLoadSlot = AllocPartySlot();
                 PokeParam *memberParam =
                     gPokeParamTable.GetEntry(gSaveData.GetPartyPokemonId(mPartyLoadIndex, mPartyLoadParty));
                 mPartyLoader.StartLoad(&mPartyDataManage, memberParam->mActorNumber + 0x6b7, 3, 12,
                                        GetPartyActorBuffer(mPartyLoadSlot), 0xac00, 0, 0, 0, 0);
-                mPartyLoadState = 4;
+                mPartyLoadState = PARTY_LOAD_STATE_WAIT_MEMBER;
             } else if (mPartyLoadParty != 0) {
-                mPartyLoadState = 7;
+                mPartyLoadState = PARTY_LOAD_STATE_FINISH;
             } else {
                 mPartyLoadIndex = 0;
-                mPartyLoadState = 5;
+                mPartyLoadState = PARTY_LOAD_STATE_NPC;
             }
             break;
-        case 4:
+        case PARTY_LOAD_STATE_WAIT_MEMBER:
             if (mPartyLoader.UpdateLoad()) {
                 s32 pokemonId = gSaveData.GetPartyPokemonId(mPartyLoadIndex, mPartyLoadParty);
                 PokeParam *pokeParam = gPokeParamTable.GetEntry(pokemonId);
@@ -2378,10 +2380,10 @@ s32 CFieldContext::UpdatePartyLoad() {
                     member->ShowShadow();
                 }
                 mPartyLoadIndex++;
-                mPartyLoadState = 3;
+                mPartyLoadState = PARTY_LOAD_STATE_MEMBER;
             }
             break;
-        case 5: {
+        case PARTY_LOAD_STATE_NPC: {
             s32 npcIndex = mPartyLoadIndex;
             if (npcIndex < gSaveData.GetPartyNpcCount()) {
                 SaveBlock *saveBlock = gSaveData.GetBlock();
@@ -2396,13 +2398,13 @@ s32 CFieldContext::UpdatePartyLoad() {
                     mPartyLoader.StartLoad(&mPartyDataManage, fileId, 3, 12, playerBuffer,
                                            GetPartyNpcActorBufferSize(npcIndex), 0, 0, 0, 0);
                 }
-                mPartyLoadState = 6;
+                mPartyLoadState = PARTY_LOAD_STATE_WAIT_NPC;
             } else {
-                mPartyLoadState = 7;
+                mPartyLoadState = PARTY_LOAD_STATE_FINISH;
             }
             break;
         }
-        case 6:
+        case PARTY_LOAD_STATE_WAIT_NPC:
             if (mPartyLoader.UpdateLoad()) {
                 CFieldActor *npcActor =
                     (CFieldActor *) gFieldPartyNpcManage.AddActor(GetPartyNpc(mPartyLoadIndex), FALSE);
@@ -2419,10 +2421,10 @@ s32 CFieldContext::UpdatePartyLoad() {
                 npcActor->mDrawImp.mPolygonId = 3;
                 npcActor->ShowShadow();
                 mPartyLoadIndex++;
-                mPartyLoadState = 5;
+                mPartyLoadState = PARTY_LOAD_STATE_NPC;
             }
             break;
-        case 7:
+        case PARTY_LOAD_STATE_FINISH:
             mPartyLoader.UnloadFile();
             mPartnerPokemon->Enable();
             for (u32 partyIndex = 0; partyIndex < gFieldPartyManage.mActorCount; partyIndex++) {
@@ -2431,7 +2433,7 @@ s32 CFieldContext::UpdatePartyLoad() {
             for (u32 partyNpcIndex = 0; partyNpcIndex < gFieldPartyNpcManage.mActorCount; partyNpcIndex++) {
                 gFieldPartyNpcManage.GetActor(partyNpcIndex)->Enable();
             }
-            mPartyLoadState = 0;
+            mPartyLoadState = PARTY_LOAD_STATE_NONE;
             break;
     }
     return mPartyLoadState;
@@ -2477,17 +2479,17 @@ void CFieldContext::RestoreTargetObjects(BOOL skipsFlagged) {
     i = 0;
     for (; i < targetObjects->mActorCount; i++) {
         targetObject = targetObjects->GetActor(i);
-        if (targetObject && (skipsFlagged == 0 || (targetObject->mParam->mFlags & 0x20) == 0)) {
+        if (targetObject && (skipsFlagged == 0 || (targetObject->mParam->mFlags & TARGET_PARAM_SKIP_RESTORE) == 0)) {
             state = saveData->GetTargetObjectState(mMapId, i);
             switch (state) {
-                case 0:
+                case TARGET_COMMU_IDLE:
                 default:
                     targetObject->ResetState(-1);
                     break;
-                case 1:
+                case TARGET_COMMU_ON:
                     targetObject->JumpToOn();
                     break;
-                case 2:
+                case TARGET_COMMU_OFF:
                     targetObject->JumpToOff();
                     break;
             }
@@ -2621,7 +2623,7 @@ void CFieldContext::StartPartyLoad() {
     s32 party;
     s32 partyMapKind;
 
-    if (mPartyLoadState != 0) {
+    if (mPartyLoadState != PARTY_LOAD_STATE_NONE) {
         return;
     }
     mapKind = mMapKind;
@@ -2659,7 +2661,7 @@ void CFieldContext::StartPartyLoad() {
 }
 
 BOOL CFieldContext::IsPartyLoading() {
-    return mPartyLoadState != 0;
+    return mPartyLoadState != PARTY_LOAD_STATE_NONE;
 }
 
 void CFieldContext::ClearPartySlots() {

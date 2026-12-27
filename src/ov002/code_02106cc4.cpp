@@ -78,7 +78,7 @@ typedef s32 (*FN)(...);
 
 CFieldUpperNormal::CFieldUpperNormal() {
     mMap = NULL;
-    mLoadStep = 0;
+    mLoadStep = NORMAL_SCREEN_LOAD_START;
     mMenu = NULL;
     mFollowsPlayer = TRUE;
 }
@@ -170,13 +170,13 @@ void CFieldUpperNormal::SetupWindows() {
 }
 
 void CFieldUpperNormal::InitScreen() {
-    mLoadStep = 0;
+    mLoadStep = NORMAL_SCREEN_LOAD_START;
     mUnused240C = 0;
 }
 
 s32 CFieldUpperNormal::LoadScreen() {
     switch (mLoadStep) {
-        case 0: {
+        case NORMAL_SCREEN_LOAD_START: {
             DC_StoreAll();
             mMenuManager.Init(1, 0);
             CMenu *menu = mMenu;
@@ -186,16 +186,16 @@ s32 CFieldUpperNormal::LoadScreen() {
             }
             SetupWindows();
             mMenuManager.StartLoadMenu(1, 0x1358, 0, 0x1c00, 0xc, 0, 0);
-            mLoadStep = 1;
+            mLoadStep = NORMAL_SCREEN_LOAD_MENU;
             mUnused240C = 0;
         }
-        case 1:
+        case NORMAL_SCREEN_LOAD_MENU:
             if (mMenuManager.AdvanceMenuLoad() == 0) {
                 break;
             }
             LoadIconFiles();
-            mLoadStep = 0x65;
-        case 0x65:
+            mLoadStep = NORMAL_SCREEN_LOAD_ICONS;
+        case NORMAL_SCREEN_LOAD_ICONS:
             if (TryFinishIconLoads() == FALSE) {
                 break;
             }
@@ -210,26 +210,26 @@ s32 CFieldUpperNormal::LoadScreen() {
                 mMap = new CFieldUpperMap;
             }
             mMap->InitShownArea(0x65, 2, 0xa0, 0x90);
-            mLoadStep = 0x66;
-        case 0x66:
+            mLoadStep = NORMAL_SCREEN_LOAD_AREA_NAMES;
+        case NORMAL_SCREEN_LOAD_AREA_NAMES:
             mMenuManager.InitLabelTextBox(1, 0, 0, 0x1000115, -1, -1);
             mMenuManager.InitLabelTextBox(1, 1, 1, 0x1000115, -1, -1);
             ShowAreaNamesAndMarker();
-            mLoadStep = 2;
+            mLoadStep = NORMAL_SCREEN_LOAD_MAP;
             SetPlayerIconVisible(gSaveData.mUpperPlayerIconVisible);
-        case 2:
+        case NORMAL_SCREEN_LOAD_MAP:
             if (mMap->Load(1, 2, 8) == 0) {
                 break;
             }
             LoadMapScreenFile(gFieldContext->mMapScreenFileId);
-            mLoadStep = 3;
-        case 3:
+            mLoadStep = NORMAL_SCREEN_LOAD_MAP_SCREEN;
+        case NORMAL_SCREEN_LOAD_MAP_SCREEN:
             if (TryLocateMapScreen() == 0) {
                 break;
             }
             UpdateQuestMarkers();
-            mLoadStep = 4;
-        case 4:
+            mLoadStep = NORMAL_SCREEN_LOAD_DONE;
+        case NORMAL_SCREEN_LOAD_DONE:
             return 1;
     }
     return 0;
@@ -262,7 +262,7 @@ void CFieldUpperNormal::ReleaseScreen() {
         delete mMap;
         mMap = NULL;
     }
-    mLoadStep = 0;
+    mLoadStep = NORMAL_SCREEN_LOAD_START;
     mMenuManager.Release();
 }
 

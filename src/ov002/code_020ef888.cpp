@@ -56,13 +56,13 @@ void CFieldTargetObjectDoorCoupledWithSwitch::UpdateFromCommuState(CFieldContext
         return;
     }
     switch (commuState) {
-        case 0:
+        case TARGET_COMMU_IDLE:
             obj->ResetState(-1);
             break;
-        case 1:
+        case TARGET_COMMU_ON:
             obj->TurnOn(-1);
             break;
-        case 2:
+        case TARGET_COMMU_OFF:
             obj->TurnOff(-1);
             break;
     }
@@ -179,12 +179,12 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::SetState(s32 newState, s32 seqArcIn
 
     if (CFieldTargetObject::SetState(newState, seqArcIndex) != 0) {
         state = mState;
-        if (state == 2 || state == 4) {
+        if (state == TARGET_STATE_ON || state == TARGET_STATE_OFF) {
             if (mEnabled != 0) {
                 mBlockShape.mFlags = mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = FALSE;
-            if (mKind == 0x21) {
+            if (mKind == TARGET_KIND_COUPLED_DOOR_FLAT) {
                 mSortOffsetY = -0x200;
                 shadow = &mShadow;
                 shadow->Disable();
@@ -194,7 +194,7 @@ s32 CFieldTargetObjectDoorCoupledWithSwitch::SetState(s32 newState, s32 seqArcIn
                 mBlockShape.mFlags = mBlockShape.mFlags | FIELD_SHAPE_ENABLED;
             }
             mIsBlockShapeEnabled = TRUE;
-            if (mKind == 0x21) {
+            if (mKind == TARGET_KIND_COUPLED_DOOR_FLAT) {
                 mSortOffsetY = 0;
                 enabledShadow = &mShadow;
                 enabledShadow->Enable();

@@ -89,7 +89,7 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 void CFieldMapJumpState::Enter(CFieldContext *context) {
-    mState = 0;
+    mState = MAP_JUMP_STATE_DELAY;
     context->mActiveFlags = 0xcbbff;
     mTimer = context->mNextStateArg;
 }
@@ -98,12 +98,12 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
     ScreenFaders *screenFaders = &gScreenFaders;
 
     switch (mState) {
-        case 0:
+        case MAP_JUMP_STATE_DELAY:
             if (mTimer-- > 0) {
                 return;
             }
-            mState = 1;
-        case 1: {
+            mState = MAP_JUMP_STATE_START_FADE;
+        case MAP_JUMP_STATE_START_FADE: {
             mSavedUpperUsesFade = context->mUpper->mUsesFade;
             context->mUpper->mUsesFade = FALSE;
             if (screenFaders->IsFadedOut(0) != TRUE) {
@@ -118,15 +118,15 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             if (seqArcIndex >= 0) {
                 gSoundManager.StopSeqArc(seqArcIndex, 15);
             }
-            mState = 2;
+            mState = MAP_JUMP_STATE_WAIT_FADE;
             break;
         }
-        case 2:
+        case MAP_JUMP_STATE_WAIT_FADE:
             if (screenFaders->IsFading(0) == 0 && screenFaders->IsFading(1) == 0) {
-                mState = 3;
+                mState = MAP_JUMP_STATE_JUMP;
             }
             break;
-        case 3: {
+        case MAP_JUMP_STATE_JUMP: {
             gBinaryFileLoadManage->CancelAllLoads();
             gBinaryFileLoadManage->SetAsync(FALSE, "FieldMapJumpState.cpp", 0x6a, __FUNCTION__);
             if (mSavedUpperUsesFade != FALSE) {
@@ -156,7 +156,7 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             if (scriptName[0] != 0) {
                 context->SetScriptFunction(scriptName, gSaveData.GetBlock()->mNextScriptUsesFade, 0);
                 context->SetNextState(7, 0);
-                mState = 6;
+                mState = MAP_JUMP_STATE_SCRIPT;
                 gSaveData.ClearNextScriptFunction();
             } else {
                 context->mUpper->mUsesFade = TRUE;
@@ -166,15 +166,15 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         }
-        case 4:
+        case MAP_JUMP_STATE_WAIT_FADE_IN:
             if (screenFaders->IsFading(0) == 0) {
-                mState = 5;
+                mState = MAP_JUMP_STATE_END;
             }
             break;
-        case 5:
+        case MAP_JUMP_STATE_END:
             context->SetNextState(1, 0);
             break;
-        case 6:
+        case MAP_JUMP_STATE_SCRIPT:
             break;
     }
 }

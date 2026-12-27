@@ -15,6 +15,20 @@ class CFieldActor;
 struct CFieldActorManage;
 class CFieldUpper;
 struct FieldCamera;
+// CFieldAuthoringEventState::mState
+#define AUTHORING_STATE_RESET_CAMERA 0
+#define AUTHORING_STATE_WAIT_CAMERA 1
+#define AUTHORING_STATE_RESET_PLAYER 2
+#define AUTHORING_STATE_START_SCRIPT 3
+#define AUTHORING_STATE_LOAD_ACTORS 4
+#define AUTHORING_STATE_WAIT_LOAD 5
+#define AUTHORING_STATE_WAIT_FADE_IN 6
+#define AUTHORING_STATE_RUN_SCRIPT 7
+#define AUTHORING_STATE_WAIT_FADE_OUT 8
+#define AUTHORING_STATE_WAIT_RESTORE_FADE 9
+#define AUTHORING_STATE_WAIT_UPPER 10
+#define AUTHORING_STATE_END 11
+#define AUTHORING_STATE_TO_CAPTURE 12
 
 class CFieldAuthoringEventState : public CFieldState {
 public:

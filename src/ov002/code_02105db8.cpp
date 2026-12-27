@@ -182,9 +182,9 @@ BOOL CFieldNpc::IsTouchHit(s32 x, s32 y) {
 
 s32 CFieldNpc::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
     if (context->mStateId == 1 && context->mNextStateId == 0) {
-        if ((context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
-             context->GetPlayer(-1)->mMoveState == 2) &&
-            (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
+        if ((context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
+             context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) &&
+            (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE)) {
             struct Vec2 screenPosition;
             struct RectS32 touchRect;
             struct RectS32 screenArea;
@@ -217,9 +217,9 @@ s32 CFieldNpc::RunTouchScript(CFieldContext *context) {
     char functionName[0x20];
 
     if (context->mStateId == 1) {
-        if ((context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
-             context->GetPlayer(-1)->mMoveState == 2) &&
-            (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
+        if ((context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
+             context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) &&
+            (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE)) {
             block = context->mNpcScript.GetScriptBlock();
             if (block) {
                 *--mScriptRunner.mStackTop = mObjectId;

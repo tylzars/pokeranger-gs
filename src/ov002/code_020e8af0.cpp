@@ -54,8 +54,8 @@ void CFieldPartyAbsorbState::Enter(CFieldContext *context) {
     gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
     mIsReleasing = TRUE;
     gSaveData.GetBlock()->mIsPartyAbsorbed = FALSE;
-    context->mActiveFlags = context->GetActiveFlags() & ~0x20;
-    context->mActiveFlags = context->GetActiveFlags() | 0x10;
+    context->mActiveFlags = context->GetActiveFlags() & ~FIELD_ACTIVE_PARTY_DRAW;
+    context->mActiveFlags = context->GetActiveFlags() | FIELD_ACTIVE_PARTY_UPDATE;
 }
 
 void CFieldPartyAbsorbState::Proc(CFieldContext *context, s32 frameStep) {
@@ -64,7 +64,7 @@ void CFieldPartyAbsorbState::Proc(CFieldContext *context, s32 frameStep) {
     frames = mStateFrames + 1;
     mStateFrames = frames;
     if (frames == 2) {
-        context->mActiveFlags = context->GetActiveFlags() | 0x20;
+        context->mActiveFlags = context->GetActiveFlags() | FIELD_ACTIVE_PARTY_DRAW;
     }
     if (gFieldPartyManage.IsAbsorbChangePending() != FALSE) {
         return;

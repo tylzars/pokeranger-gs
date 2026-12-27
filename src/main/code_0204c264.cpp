@@ -136,7 +136,7 @@ void CCommuFieldUpperNormal::SetupWindows() {
 }
 
 static inline BOOL IsPaletteFileLoaded(ObjFiles *files) {
-    return files->mPaletteFile.mFileLoadState == 5;
+    return files->mPaletteFile.mFileLoadState == FILE_LOAD_LOADED;
 }
 
 s32 CCommuFieldUpperNormal::LoadScreen() {
@@ -533,10 +533,10 @@ void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, s32 o
             playerState = gCommuData.mPlayers[aid].mPlayerState.mState;
             state = playerState & 0x7f;
             if (data_020b974c_isFlag178()) {
-                state = 0;
+                state = PLAYER_MOVE_STOPPED;
             }
             if (manager->GetPlayerMode(((u8) aid)) == COMMU_MODE_CAPTURE) {
-                state = 4;
+                state = PLAYER_MOVE_CAPTURE;
             }
             UpdateStateIcon(slot, state, GetPlayer(aid & 0xff)->mPlayerSex);
             UpdateGauge(slot, GetPlayerGauge(aid)[0], GetPlayerGauge(aid)[1]);
@@ -580,7 +580,7 @@ void CCommuFieldUpperNormal::UpdatePlayerMapIcon(s32 slot, s32 state, s32 aid, s
     }
     button->mVisible = TRUE;
     button->mX = mapX;
-    if (state == 4) {
+    if (state == PLAYER_MOVE_CAPTURE) {
         aid += 4;
     }
     button->mY = mapY;
@@ -678,16 +678,16 @@ void CCommuFieldUpperNormal::UpdateStateIcon(s32 slot, s32 state, s32 sex) {
 
     animation = -1;
     switch (state) {
-        case 4:
+        case PLAYER_MOVE_CAPTURE:
             animation = 4;
             break;
-        case 0:
-        case 5:
+        case PLAYER_MOVE_STOPPED:
+        case PLAYER_MOVE_GAME_OVER:
             animation = 0;
             break;
-        case 1:
-        case 3:
-        case 0xa:
+        case PLAYER_MOVE_WALK:
+        case PLAYER_MOVE_KNOCKBACK:
+        case PLAYER_MOVE_BY_SPEED:
             animation = 2;
             break;
     }
@@ -1086,7 +1086,7 @@ void CCommuFieldUpperNormal::UpdateObjectMarkers(CCommuDataManager *manager) {
     }
     do {
         actorIndex = mObjectMarkers[i].mKind;
-        if (actorIndex == COMMU_MARKER_ALWAYS_SHOWN || (manager)->GetActorState(actorIndex) != 0) {
+        if (actorIndex == COMMU_MARKER_ALWAYS_SHOWN || (manager)->GetActorState(actorIndex) != TARGET_COMMU_IDLE) {
             mapX = gCommuMapCenterX + ((s16) mObjectMarkers[i].mX / scale - originX) - 4;
             mapY = gCommuMapCenterY + ((s16) mObjectMarkers[i].mY / scale - originY) - 4;
             if (!(mapX > gCommuMapLeft - 4 && mapX < gCommuMapRight && mapY > gCommuMapTop - 4 &&
@@ -1110,7 +1110,7 @@ void CCommuFieldUpperNormal::UpdateSharedCaptureMarks(CCommuDataManager *manager
         mMenuManager->SetButtonVisible(1, i + 0x2b, FALSE);
     }
     ownAid = manager->GetAid();
-    if ((gCommuData.mPlayers[ownAid].mPlayerState.mState & 0x7f) != 4) {
+    if ((gCommuData.mPlayers[ownAid].mPlayerState.mState & 0x7f) != PLAYER_MOVE_CAPTURE) {
         return;
     }
     target = manager->GetCaptureTarget(ownAid);

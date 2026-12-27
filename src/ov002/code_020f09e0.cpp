@@ -58,7 +58,7 @@ void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDat
     if (height > -24 && height < 48) {
         CFieldPlayer *player = fieldContext->GetPlayer(-1);
 
-        if (player->mRideKind == 1 && player->mIsDashing != FALSE) {
+        if (player->mRideKind == PLAYER_RIDE_ENTEI && player->mIsDashing != FALSE) {
             return;
         }
 
@@ -140,20 +140,20 @@ s32 CFieldTargetObjectFallRock::SetState(s32 newState, s32 seqArcIndex) {
     if (changed != 0) {
         state = mState;
         switch (state) {
-            case 0:
-                if ((mParamFlags & 8) == 0) {
+            case TARGET_STATE_IDLE:
+                if ((mParamFlags & TARGET_PARAM_NO_SHADOW) == 0) {
                     enabledSubActor = &mShadow;
                     enabledSubActor->Enable();
                 }
                 break;
-            case 1:
-            case 2:
-                if ((mParamFlags & 8) == 0) {
+            case TARGET_STATE_TURNING_ON:
+            case TARGET_STATE_ON:
+                if ((mParamFlags & TARGET_PARAM_NO_SHADOW) == 0) {
                     disabledSubActor = &mShadow;
                     disabledSubActor->Disable();
                 }
                 break;
-            case 4:
+            case TARGET_STATE_OFF:
                 break;
         }
     }

@@ -197,7 +197,7 @@ BOOL CapturePartyAssist::UpdateLoading() {
             }
             i = 0;
             do {
-                isLoaded = mScript[i].mFileLoadState == 5;
+                isLoaded = mScript[i].mFileLoadState == FILE_LOAD_LOADED;
                 if (isLoaded == FALSE) {
                     return FALSE;
                 }

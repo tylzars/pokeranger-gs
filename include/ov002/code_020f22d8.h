@@ -69,6 +69,11 @@ public:
 
     /* 924 */ s32 mCrumbleFrames;
 };
+// CFieldTargetObjectElectricFloor::mState
+#define ELECTRIC_FLOOR_STATE_WAIT 0
+#define ELECTRIC_FLOOR_STATE_WARN 1
+#define ELECTRIC_FLOOR_STATE_HURT 2
+#define ELECTRIC_FLOOR_STATE_REST 3
 
 class CFieldTargetObjectElectricFloor : public CFieldTargetObject {
 public:

@@ -61,7 +61,7 @@ void CFieldUpperMap::InitShownArea(s32 screenX, s32 screenY, s32 width, s32 heig
 }
 
 static inline s32 IsLoadStateLoaded(s32 loadState) {
-    return loadState == 5;
+    return loadState == FILE_LOAD_LOADED;
 }
 BOOL CFieldUpperMap::Load(s32 screen, s32 bgNo, s32 paletteNo) {
     s32 step;
@@ -108,7 +108,7 @@ void CFieldUpperMap::LoadScreenFile(s32 fileId) {
 BOOL CFieldUpperMap::TryLocateScreen() {
     BOOL isLoaded;
 
-    isLoaded = mBgFiles.mScreenFile.mFileLoadState == 5;
+    isLoaded = mBgFiles.mScreenFile.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded == FALSE) {
         return FALSE;
     }

@@ -45,14 +45,14 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
         mActorData[i] = NULL;
         mActors[i] = NULL;
     }
-    mState = 0;
+    mState = RIDE_POKEMON_STATE_START;
     context->mActiveFlags = 0xbacf;
     rideKind = gSignSceneData.GetSignIndex();
     rideScore = gSignSceneData.GetSignScore();
     mSeqArcIndex = -1;
     mSecondActorHeight = 0;
     switch (rideKind) {
-        case 0:
+        case PLAYER_RIDE_RAIKOU:
             gSoundManager.LoadGroupOnFourthState(GRP_COM_RAIKOU);
             mPokemonFileId = 0x761;
             kindZeroFileId = gSaveData.GetPlayerSex() != 0 ? 0x6ae : 0x6a3;
@@ -64,7 +64,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             mSecondActorHeight = 0x20;
             pokemonParam = gPokeParamTable.GetEntry(0xb5);
             break;
-        case 1:
+        case PLAYER_RIDE_ENTEI:
             gSoundManager.LoadGroupOnFourthState(GRP_COM_ENTEI);
             mPokemonFileId = 0x766;
             kindOneFileId = gSaveData.GetPlayerSex() != 0 ? 0x6af : 0x6a4;
@@ -75,7 +75,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             mSeqArcIndex = 9;
             pokemonParam = gPokeParamTable.GetEntry(0xba);
             break;
-        case 2:
+        case PLAYER_RIDE_SUIKUN:
             gSoundManager.LoadGroupOnFourthState(GRP_COM_SUIKUN);
             mPokemonFileId = 0x767;
             kindTwoFileId = gSaveData.GetPlayerSex() != 0 ? 0x6b0 : 0x6a5;
@@ -86,7 +86,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             mSeqArcIndex = 0x13;
             pokemonParam = gPokeParamTable.GetEntry(0xbb);
             break;
-        case 3:
+        case PLAYER_RIDE_RATYS:
             mPokemonFileId = 0x7a9;
             mRideFileId = 0x7a9;
             mSecondFileId = 0x9de;
@@ -131,28 +131,28 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
 
     state = mState;
     switch (state) {
-        case 0:
+        case RIDE_POKEMON_STATE_START:
             gSoundManager.SetRideSeqFlag();
             gSoundManager.StartRideSeq(0);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x80000;
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             hiddenPlayer = context->GetPlayer(-1);
             hiddenPlayer->Disable();
-            mState = 1;
+            mState = RIDE_POKEMON_STATE_LOAD_POKEMON;
             break;
-        case 1:
+        case RIDE_POKEMON_STATE_LOAD_POKEMON:
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemonFileId, 3, 5, 0, 0, 0, 0, 0, 0) !=
                 FALSE) {
-                mState = 2;
+                mState = RIDE_POKEMON_STATE_WAIT_POKEMON;
             }
             break;
-        case 2:
+        case RIDE_POKEMON_STATE_WAIT_POKEMON:
             if (mActorDataLoader.UpdateLoad() != FALSE) {
                 mActorData[0] = mActorDataLoader.mData;
-                mState = 3;
+                mState = RIDE_POKEMON_STATE_ADD_POKEMON;
             }
             break;
-        case 3:
+        case RIDE_POKEMON_STATE_ADD_POKEMON:
             mActors[0] = gFieldEventActorManage.AddActor(NULL, TRUE);
             player = context->GetPlayer(-1);
             position = player->GetPosition();
@@ -166,21 +166,21 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             animatedActor = mActors[0];
             animatedActor->SetAnim(1, 0);
             mActors[0]->SetFacingAngle(0x2000);
-            mState = 4;
+            mState = RIDE_POKEMON_STATE_LOAD_SECOND;
             break;
-        case 4:
+        case RIDE_POKEMON_STATE_LOAD_SECOND:
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, mSecondFileId, 1, 5, 0, 0, 0, 0, 0, 0) !=
                 FALSE) {
-                mState = 5;
+                mState = RIDE_POKEMON_STATE_WAIT_SECOND;
             }
             break;
-        case 5:
+        case RIDE_POKEMON_STATE_WAIT_SECOND:
             if (mActorDataLoader.UpdateLoad() != FALSE) {
                 mActorData[1] = mActorDataLoader.mData;
-                mState = 6;
+                mState = RIDE_POKEMON_STATE_ADD_SECOND;
             }
             break;
-        case 6:
+        case RIDE_POKEMON_STATE_ADD_SECOND:
             mActors[1] = gFieldEventActorManage.AddActor(NULL, TRUE);
             secondPlayer = context->GetPlayer(-1);
             secondPosition = secondPlayer->GetPosition();
@@ -190,76 +190,76 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mActors[1]->SetData(mActorData[1], NULL);
             mActors[1]->SetFacingAngle(0);
             mActors[1]->SetFacingMode(1, NULL);
-            mState = 7;
+            mState = RIDE_POKEMON_STATE_SHOW_SECOND;
             break;
-        case 7:
+        case RIDE_POKEMON_STATE_SHOW_SECOND:
             if (gScreenFaders.IsFading(0) == 0) {
                 enabledActor = mActors[1];
                 enabledActor->Enable();
                 fadedInActor = mActors[1];
                 fadedInActor->SetAnim(1, 1);
-                mState = 8;
+                mState = RIDE_POKEMON_STATE_SHOW_POKEMON;
                 seqArcIndex = mSeqArcIndex;
                 if (seqArcIndex >= 0) {
                     gSoundManager.StartSeqArc(seqArcIndex);
                 }
             }
             break;
-        case 8:
+        case RIDE_POKEMON_STATE_SHOW_POKEMON:
             mTimer = mTimer - 1;
             if (mTimer <= 0) {
                 enteringActor = mActors[0];
                 enteringActor->Enable();
-                mState = 9;
+                mState = RIDE_POKEMON_STATE_WAIT_ANIM;
             }
             break;
-        case 9:
+        case RIDE_POKEMON_STATE_WAIT_ANIM:
             secondActor = mActors[1];
             isAnimDone = secondActor->mAnimPlayer.mCommandPos == NULL;
             if (isAnimDone != FALSE) {
                 secondActor->Disable();
                 mTimer = 0x14;
                 gSoundManager.StartStreamTwin(mStreamIndex, 0x40);
-                mState = 0xa;
+                mState = RIDE_POKEMON_STATE_STREAM_DELAY;
             }
             break;
-        case 0xa:
+        case RIDE_POKEMON_STATE_STREAM_DELAY:
             mTimer = mTimer - 1;
             if (mTimer <= 0) {
-                mState = 0xb;
+                mState = RIDE_POKEMON_STATE_PLAYER_APPEAR;
             }
             break;
-        case 0xb:
+        case RIDE_POKEMON_STATE_PLAYER_APPEAR:
             shownPlayer = context->GetPlayer(-1);
             shownPlayer->Enable();
             animatedPlayer = context->GetPlayer(-1);
             animatedPlayer->SetAnim(0x100, 0);
-            mState = 0xc;
+            mState = RIDE_POKEMON_STATE_PLAYER_DESCEND;
             break;
-        case 0xc:
+        case RIDE_POKEMON_STATE_PLAYER_DESCEND:
             loweredPlayer = context->GetPlayer(-1);
             height = loweredPlayer->mHeightMotion.mBaseHeight + loweredPlayer->mHeightMotion.mOffset;
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = height - 0x4000;
             if (height - 0x4000 < 0x10000) {
-                mState = 0xf;
+                mState = RIDE_POKEMON_STATE_MOUNT;
             }
             break;
-        case 0xf:
+        case RIDE_POKEMON_STATE_MOUNT:
             context->GetPlayer(-1)->ApplyRideData();
             landedPlayer = context->GetPlayer(-1);
             landedPlayer->SetAnim(1, 1);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->SetFacingAngle(0x2000);
             context->mPlayerGauge->SetButtonVariant(1);
-            mState = 0x10;
+            mState = RIDE_POKEMON_STATE_REMOVE_ACTORS;
             break;
-        case 0x10:
+        case RIDE_POKEMON_STATE_REMOVE_ACTORS:
             gFieldEventActorManage.RemoveActor(mActors[0]);
             gFieldEventActorManage.RemoveActor(mActors[1]);
             context->mStateDataManage.DeleteAllData();
-            mState = 0x11;
+            mState = RIDE_POKEMON_STATE_END;
             break;
-        case 0x11:
+        case RIDE_POKEMON_STATE_END:
             context->GetPlayer(-1)->mIsRiding = TRUE;
             context->mNextStateId = 1;
             context->mNextStateArg = 0;

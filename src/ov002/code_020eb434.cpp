@@ -51,7 +51,7 @@ void CFieldPartyNpcManage::PlaceAt(struct Vec2 *position) {
             SetFollowTargets(npc);
             npc->SetPosition(position);
             npc->SetFacingAngle(0x4000);
-            npc->mFollowFlags = npc->mFollowFlags | 4;
+            npc->mFollowFlags = npc->mFollowFlags | PARTY_NPC_FOLLOW_TAKES_FACING;
             hasNext = iterator.mIndex >= 0;
         } while (hasNext != FALSE);
     }
@@ -195,7 +195,7 @@ BOOL CFieldPartyNpcManage::IsAbsorbPending() {
     hasMember = iterator.mIndex >= 0;
     if (hasMember != FALSE) {
         do {
-            if ((((CFieldPartyNpc *) iterator.Next())->mFollowFlags & 2) == 0) {
+            if ((((CFieldPartyNpc *) iterator.Next())->mFollowFlags & PARTY_NPC_FOLLOW_ABSORBED) == 0) {
                 return TRUE;
             }
             hasNext = iterator.mIndex >= 0;
@@ -213,7 +213,7 @@ BOOL CFieldPartyNpcManage::IsReleasePending() {
     hasMember = iterator.mIndex >= 0;
     if (hasMember != FALSE) {
         do {
-            if ((((CFieldPartyNpc *) iterator.Next())->mFollowFlags & 1) == 0) {
+            if ((((CFieldPartyNpc *) iterator.Next())->mFollowFlags & PARTY_NPC_FOLLOW_STANDING) == 0) {
                 return TRUE;
             }
             hasNext = iterator.mIndex >= 0;

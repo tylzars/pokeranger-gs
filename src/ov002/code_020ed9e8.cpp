@@ -8,7 +8,7 @@
 #include "ov002/code_020da1d0.h"
 #include "code_02076ecc.h"
 
-CFieldTargetObject::CFieldTargetObject() : mState(0), mParamFlags(0) {
+CFieldTargetObject::CFieldTargetObject() : mState(TARGET_STATE_IDLE), mParamFlags(0) {
     mTouchRect.mX = 0;
     mTouchRect.mY = 0;
     mTouchRect.mWidth = 0;
@@ -45,13 +45,13 @@ s32 CFieldTargetObject::UpdateTargetObject(s32 frames) {
     if (oldState == 1) {
         isOnAnimDone = mAnimPlayer.mCommandPos == NULL;
         if (isOnAnimDone != 0) {
-            SetState(2, -1);
+            SetState(TARGET_STATE_ON, -1);
         }
     }
-    if (mState == 3) {
+    if (mState == TARGET_STATE_TURNING_OFF) {
         isOffAnimDone = mAnimPlayer.mCommandPos == NULL;
         if (isOffAnimDone != 0) {
-            SetState(4, -1);
+            SetState(TARGET_STATE_OFF, -1);
         }
     }
     param = mParam;
@@ -86,44 +86,44 @@ void CFieldTargetObject::Draw() {
 }
 
 s32 CFieldTargetObject::TurnOn(s32 seqArcIndex) {
-    if (GetCommuState() == 1) {
+    if (GetCommuState() == TARGET_COMMU_ON) {
         return 0;
     }
-    return SetState(1, seqArcIndex);
+    return SetState(TARGET_STATE_TURNING_ON, seqArcIndex);
 }
 
 s32 CFieldTargetObject::TurnOff(s32 seqArcIndex) {
-    if (GetCommuState() == 2) {
+    if (GetCommuState() == TARGET_COMMU_OFF) {
         return 0;
     }
-    return SetState(3, seqArcIndex);
+    return SetState(TARGET_STATE_TURNING_OFF, seqArcIndex);
 }
 
 s32 CFieldTargetObject::ResetState(s32 seqArcIndex) {
-    return SetState(0, seqArcIndex);
+    return SetState(TARGET_STATE_IDLE, seqArcIndex);
 }
 
 void CFieldTargetObject::JumpToOn() {
-    SetState(2, -1);
+    SetState(TARGET_STATE_ON, -1);
 }
 
 void CFieldTargetObject::JumpToOff() {
-    SetState(4, -1);
+    SetState(TARGET_STATE_OFF, -1);
 }
 
 void CFieldTargetObject::JumpToCommuState(s32 commuState) {
     s32 state;
 
     switch (commuState) {
-        case 0:
+        case TARGET_COMMU_IDLE:
         default:
-            state = 0;
+            state = TARGET_STATE_IDLE;
             break;
-        case 1:
-            state = 2;
+        case TARGET_COMMU_ON:
+            state = TARGET_STATE_ON;
             break;
-        case 2:
-            state = 4;
+        case TARGET_COMMU_OFF:
+            state = TARGET_STATE_OFF;
             break;
     }
     SetState(state, -1);
@@ -173,7 +173,7 @@ void CFieldTargetObject::InitAreaCollision(s32 offsetX, s32 offsetY, s32 width, 
 }
 
 BOOL CFieldTargetObject::IsOnState(s32 state) {
-    return state == 2 || state == 4;
+    return state == TARGET_STATE_ON || state == TARGET_STATE_OFF;
 }
 
 BOOL CFieldTargetObject::IsOn() {
@@ -181,7 +181,7 @@ BOOL CFieldTargetObject::IsOn() {
 }
 
 BOOL CFieldTargetObject::HasTurnedOn() {
-    return (u32) (mState - 1) <= 3;
+    return (u32) (mState - TARGET_STATE_TURNING_ON) <= TARGET_STATE_OFF - TARGET_STATE_TURNING_ON;
 }
 
 s32 CFieldTargetObject::GetCommuState() {
@@ -189,16 +189,16 @@ s32 CFieldTargetObject::GetCommuState() {
 
     state = mState;
     switch (state) {
-        case 0:
-            return 0;
-        case 1:
-        case 2:
-            return 1;
-        case 3:
-        case 4:
-            return 2;
+        case TARGET_STATE_IDLE:
+            return TARGET_COMMU_IDLE;
+        case TARGET_STATE_TURNING_ON:
+        case TARGET_STATE_ON:
+            return TARGET_COMMU_ON;
+        case TARGET_STATE_TURNING_OFF:
+        case TARGET_STATE_OFF:
+            return TARGET_COMMU_OFF;
         default:
-            return 0;
+            return TARGET_COMMU_IDLE;
     }
 }
 
@@ -219,7 +219,7 @@ void CFieldTargetObject::SetPlacementData(s32 kind, s32 placementValue1OrFlag, s
     mPlacementValue3 = placementValue3;
     mPlacementValue4 = placementValue4;
     mPlacementValue5 = placementValue5;
-    placementValue1OrFlag = (mParamFlags & 1) != 0;
+    placementValue1OrFlag = (mParamFlags & TARGET_PARAM_AREA_SHAPE) != 0;
     if (mEnabled != 0) {
         flags = mAreaShape.mFlags;
         if (placementValue1OrFlag != 0) {
@@ -229,12 +229,12 @@ void CFieldTargetObject::SetPlacementData(s32 kind, s32 placementValue1OrFlag, s
         }
     }
     mIsAreaShapeEnabled = placementValue1OrFlag;
-    if ((mParamFlags & 2) != 0) {
+    if ((mParamFlags & TARGET_PARAM_FLOOR_OBJECT) != 0) {
         mSortOffsetY = -0x200;
         shadow = &mShadow;
         shadow->Disable();
     }
-    placementValue1OrFlag = (mParamFlags & 4) != 0;
+    placementValue1OrFlag = (mParamFlags & TARGET_PARAM_BLOCK_SHAPE) != 0;
     if (mEnabled != 0) {
         secondFlags = mBlockShape.mFlags;
         if (placementValue1OrFlag != 0) {
@@ -244,7 +244,7 @@ void CFieldTargetObject::SetPlacementData(s32 kind, s32 placementValue1OrFlag, s
         }
     }
     mIsBlockShapeEnabled = placementValue1OrFlag;
-    if ((mParamFlags & 8) == 0) {
+    if ((mParamFlags & TARGET_PARAM_NO_SHADOW) == 0) {
         return;
     }
     secondShadow = &mShadow;
@@ -273,37 +273,37 @@ void CFieldTargetObject::StartSeqArcByDistance(s32 seqArcIndex) {
 s32 CFieldTargetObject::SetState(s32 state, s32 seqArcIndex) {
     if (mState != state) {
         switch (state) {
-            case 0:
+            case TARGET_STATE_IDLE:
                 if (HasAnim(1) != 0) {
                     SetAnim(1, 0);
                 } else {
                     SetAnim(0, 0);
                 }
                 break;
-            case 1:
+            case TARGET_STATE_TURNING_ON:
                 if (HasAnim(2) != 0) {
                     SetAnim(2, 0);
                 } else {
                     SetAnim(0, 0);
                 }
                 break;
-            case 2:
+            case TARGET_STATE_ON:
                 if (HasAnim(4) != 0) {
                     SetAnim(4, 0);
                 } else {
                     SetAnim(0, 0);
                 }
                 break;
-            case 3:
+            case TARGET_STATE_TURNING_OFF:
                 if (HasAnim(8) != 0) {
                     SetAnim(8, 0);
-                } else if (HasAnim(0x10) == 0 && HasAnim(2) != 0 && mState == 0) {
+                } else if (HasAnim(0x10) == 0 && HasAnim(2) != 0 && mState == TARGET_STATE_IDLE) {
                     SetAnim(2, 0);
                 } else {
                     SetAnim(0, 0);
                 }
                 break;
-            case 4:
+            case TARGET_STATE_OFF:
                 if (HasAnim(0x10) != 0) {
                     SetAnim(0x10, 0);
                 } else if (HasAnim(8) == 0 && HasAnim(4) != 0) {
@@ -352,9 +352,9 @@ BOOL CFieldTargetObject::IsTouchHit(s32 x, s32 y) {
 
 s32 CFieldTargetObject::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
     if (context->mStateId == 1 && context->mNextStateId == 0 &&
-        (context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
-         context->GetPlayer(-1)->mMoveState == 2) &&
-        (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
+        (context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
+         context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) &&
+        (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE)) {
         struct Vec2 screenPosition;
 
         WorldToScreen(&context->mCamera.mCamera.mPos, GetPosition(), &screenPosition);
@@ -368,7 +368,7 @@ s32 CFieldTargetObject::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
         screenBounds.mHeight = 0x98000;
         if (DoRectsOverlap(&touchRect, &screenBounds) != 0) {
             if (mTouchScriptNumber == 0) {
-                if (mState == 0) {
+                if (mState == TARGET_STATE_IDLE) {
                     context->ClearActorOutlines();
                     gSaveData.SetSceneArg(0, (s16) mParamIndex);
                     context->mUpper->mUsesFade = TRUE;
@@ -398,7 +398,7 @@ s32 CFieldTargetObject::OnTouchHeld(CFieldContext *context, s32 x, s32 y) {
     CFieldPokemon *pokemon;
     struct PokeParam *pokeParam;
 
-    if (context->mStateId == 2 && mEnabled && mState != 2 && (param = mParam) != NULL &&
+    if (context->mStateId == 2 && mEnabled && mState != TARGET_STATE_ON && (param = mParam) != NULL &&
         (pokemon = gFieldTargetClearState.mSelectedPokemon) != NULL && (pokeParam = pokemon->mPokeParam) != NULL &&
         pokeParam->mFieldMoveKind == param->mFieldMoveKind && pokeParam->mFieldMoveLevel >= param->mFieldMoveLevel) {
         return 1;
@@ -410,10 +410,10 @@ void CFieldTargetObject::OnTouchEntered(CFieldContext *context, s32 x, s32 y) {
     s32 state;
 
     state = mState;
-    if (state == 2 || state == 6) {
+    if (state == TARGET_STATE_ON || state == TREASURE_BOX_STATE_MATCH_OPEN) {
         return;
     }
-    ReportFieldEvent(&context->mEventListener, 1, this);
+    ReportFieldEvent(&context->mEventListener, FIELD_EVENT_TARGET_TOUCHED, this);
 }
 
 void CFieldTargetObject::OnTouchExited(CFieldContext *context, s32 x, s32 y) {
@@ -455,11 +455,12 @@ BOOL CFieldTargetObject::TryStartTouch(CFieldContext *context) {
     if (stateId == 1) {
         nextStateId = context->mNextStateId;
         if (nextStateId == 0) {
-            if ((context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
-                 context->GetPlayer(-1)->mMoveState == 2) &&
-                (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
+            if ((context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
+                 context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) &&
+                (context->GetPlayer(-1)->mRideKind < 0 ||
+                 context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE)) {
                 if (mTouchScriptNumber == 0) {
-                    if (mState == 0) {
+                    if (mState == TARGET_STATE_IDLE) {
                         context->ClearActorOutlines();
                         gSaveData.SetSceneArg(0, (s16) mParamIndex);
                         context->mUpper->mUsesFade = TRUE;

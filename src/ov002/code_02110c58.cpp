@@ -40,7 +40,7 @@
 #include "ov002/code_020ffa8c.h"
 
 void CCommuFieldMapJumpState::Enter(CFieldContext *context) {
-    mJumpStep = 0;
+    mJumpStep = COMMU_JUMP_STEP_START;
     context->mActiveFlags = 0xcbaff;
 }
 
@@ -58,21 +58,21 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
     dataManager = gCommuDataManager;
     aid = dataManager->GetAid();
     switch (mJumpStep) {
-        case 0:
+        case COMMU_JUMP_STEP_START:
             faders->StartFadeOut(0, 0xf, 1);
             faders->StartFadeOut(1, 0xf, 1);
-            mJumpStep = 1;
+            mJumpStep = COMMU_JUMP_STEP_WAIT_FADE_OUT;
             break;
-        case 1:
+        case COMMU_JUMP_STEP_WAIT_FADE_OUT:
             if (faders->IsFading(0) == FALSE) {
-                mJumpStep = 2;
+                mJumpStep = COMMU_JUMP_STEP_JUMP;
             }
             break;
-        case 2:
+        case COMMU_JUMP_STEP_JUMP:
             gBinaryFileLoadManage->CancelAllLoads();
             gBinaryFileLoadManage->SetAsync(0, "CommuFieldMapJumpState.cpp", 0x55, __FUNCTION__);
             context->JumpToStartPoint(context->mJumpMapId, context->mJumpStartPoint, dataManager);
-            mJumpStep = 3;
+            mJumpStep = COMMU_JUMP_STEP_WAIT_PLAYERS;
             context->RestoreTargetStates(dataManager);
             position = (player->GetPosition());
             player->mPlacedPosition.mX = position->mX;
@@ -87,9 +87,9 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
                 upper->ScrollMapTo(*positionX >> 0xc, player->GetPosition()->mY >> 0xc);
             }
             gBinaryFileLoadManage->SetAsync(1, "CommuFieldMapJumpState.cpp", 0x6c, __FUNCTION__);
-            mJumpStep = 3;
+            mJumpStep = COMMU_JUMP_STEP_WAIT_PLAYERS;
             break;
-        case 3:
+        case COMMU_JUMP_STEP_WAIT_PLAYERS:
             if (dataManager->GetPlayerMode(aid) != COMMU_MODE_FIELD) {
                 SetRequest(COMMU_REQUEST_FIELD, 0);
                 gCommuData.mRequestArg = context->mJumpMapId & 0xff;
@@ -102,12 +102,12 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             }
             StartJumpFadeIn();
             break;
-        case 4:
+        case COMMU_JUMP_STEP_WAIT_FADE_IN:
             if (faders->IsFading(0) == FALSE) {
-                mJumpStep = 5;
+                mJumpStep = COMMU_JUMP_STEP_END;
             }
             break;
-        case 5:
+        case COMMU_JUMP_STEP_END:
             context->mNextStateId = 1;
             context->mNextStateArg = 0;
             break;
@@ -125,7 +125,7 @@ void CCommuFieldMapJumpState::Leave(CFieldContext *context) {
 void CCommuFieldMapJumpState::StartJumpFadeIn() {
     gScreenFaders.StartFadeIn(0, 0x10, 1);
     gScreenFaders.StartFadeIn(1, 0x10, 1);
-    mJumpStep = 4;
+    mJumpStep = COMMU_JUMP_STEP_WAIT_FADE_IN;
 }
 
 void CCommuFieldMapJumpState::DrawState() {}

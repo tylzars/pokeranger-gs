@@ -98,6 +98,15 @@ public:
     /* 1104 */ u16 mPaletteColors[1];
     /* 1106 */ u8 pad_1106[0x2];
 };
+// CCommuFieldAuthoringEventState::mState
+#define COMMU_EVENT_STATE_RESET_CAMERA 0
+#define COMMU_EVENT_STATE_WAIT_PLAYERS 1
+#define COMMU_EVENT_STATE_WAIT_FADE 4
+#define COMMU_EVENT_STATE_RUN_SCRIPT 5
+#define COMMU_EVENT_STATE_WAIT_FADE_OUT 6
+#define COMMU_EVENT_STATE_WAIT_FADE_IN 7
+#define COMMU_EVENT_STATE_FINISH 8
+#define COMMU_EVENT_STATE_TO_CAPTURE 9
 
 class CCommuFieldAuthoringEventState : public CFieldState {
 public:

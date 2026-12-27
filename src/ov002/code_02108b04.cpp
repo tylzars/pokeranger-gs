@@ -116,19 +116,19 @@ void CFieldUpperTarget::InitScreen() {
     mTargetFieldMoveKind = targetParam->mFieldMoveKind;
     mTargetFieldMoveLevel = targetParam->mFieldMoveLevel;
     mTargetPokemonCount = targetParam->mPokemonCount;
-    mLoadStep = 0;
+    mLoadStep = TARGET_SCREEN_LOAD_START;
 }
 
 s32 CFieldUpperTarget::LoadScreen() {
     MessageFiles *messages = &gMessageFiles;
 
     switch (mLoadStep) {
-        case 0:
+        case TARGET_SCREEN_LOAD_START:
             mMenuManager.Init(1, 0);
             mMenuManager.StartLoadMenu(1, 0x136c, 0x1000, 0x2000, 0, 1, 0);
-            mLoadStep = 1;
+            mLoadStep = TARGET_SCREEN_LOAD_MENU;
             return 0;
-        case 1:
+        case TARGET_SCREEN_LOAD_MENU:
             if (mMenuManager.AdvanceMenuLoad()) {
                 mIconFiles[0] = mMenuManager.LoadObjFiles(1, 0x143a, 0x1439, mTargetIconNumber * 2 + 0x16ab,
                                                           mTargetIconNumber * 2 + 0x16ac, 1, 1);
@@ -161,10 +161,10 @@ s32 CFieldUpperTarget::LoadScreen() {
                         1, mPartyIconNumbers[i] * 4 + 0xe7a, mPartyIconNumbers[i] * 4 + 0xe79,
                         mPartyIconNumbers[i] * 4 + 0xe7b, mPartyIconNumbers[i] * 4 + 0xe7c, 1, 1);
                 }
-                mLoadStep = 2;
+                mLoadStep = TARGET_SCREEN_LOAD_OBJECTS;
             }
             return 0;
-        case 2:
+        case TARGET_SCREEN_LOAD_OBJECTS:
             if (!mMenuManager.AdvanceObjLoads()) {
                 return 0;
             }
@@ -209,9 +209,9 @@ s32 CFieldUpperTarget::LoadScreen() {
                     }
                 }
             }
-            mLoadStep = 3;
+            mLoadStep = TARGET_SCREEN_LOAD_DONE;
             return 1;
-        case 3:
+        case TARGET_SCREEN_LOAD_DONE:
             return 1;
     }
     return 0;

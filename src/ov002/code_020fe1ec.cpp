@@ -371,7 +371,7 @@ void CFieldWildPokemon::StartMoveByFrames(Vec2 *goal, s32 frameCount) {
     mMover.StartMoveByFrames(goal, frameCount);
     mTargetPosition.mX = goal->mX;
     mTargetPosition.mY = goal->mY;
-    mMoveCommand = 2;
+    mMoveCommand = POKEMON_ACTION_MOVE;
     StartAction(POKEMON_ACTION_MOVE);
     mMoveAngle = mFacingAngle;
 }
@@ -403,7 +403,7 @@ void CFieldWildPokemon::MoveToPoint(struct Vec2 *goal) {
     StartMoveBySpeed(goal, mMoveSpeed);
     mTargetPosition.mX = goal->mX;
     mTargetPosition.mY = goal->mY;
-    mMoveCommand = 4;
+    mMoveCommand = POKEMON_ACTION_SPEED_MOVE;
     StartAction(POKEMON_ACTION_SPEED_MOVE);
     mMoveAngle = mFacingAngle;
 }
@@ -412,7 +412,7 @@ void CFieldWildPokemon::StartMoveBySpeed(struct Vec2 *goal, s32 speed) {
     mMover.StartMoveBySpeed(goal, speed);
     mTargetPosition.mX = goal->mX;
     mTargetPosition.mY = goal->mY;
-    mMoveCommand = 4;
+    mMoveCommand = POKEMON_ACTION_SPEED_MOVE;
 }
 
 const s32 gBehaviorScriptNumbers[18] = {0x41f, 0x422, 0x411, 0x423, 0x412, 0x418, 0x424, 0x424, 0x424,
@@ -668,7 +668,7 @@ CFieldTargetObject *CFieldWildPokemon::FindLinkedTarget() {
     CFieldTargetObjectManage *targetObjects = ctx->mTargetObjectManage;
     for (u32 i = 0; i < targetObjects->mActorCount; i++) {
         CFieldTargetObject *targetObject = targetObjects->GetActor(i);
-        if (targetObject->mKind == 0x1f && ownIndex == targetObject->mPlacementValue1) {
+        if (targetObject->mKind == TARGET_KIND_WILD_POKEMON_LINK && ownIndex == targetObject->mPlacementValue1) {
             return targetObject;
         }
     }
@@ -691,7 +691,7 @@ void CFieldWildPokemon::StartWait(s32 frameCount) {
     mMover.mMoveKind = 6;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = frameCount;
-    mMoveCommand = 1;
+    mMoveCommand = POKEMON_ACTION_WAIT;
     StartAction(POKEMON_ACTION_WAIT);
 }
 
@@ -706,7 +706,7 @@ void CFieldWildPokemon::StartWaitFacing(s32 angle) {
     mMover.mMoveKind = 6;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
-    mMoveCommand = 1;
+    mMoveCommand = POKEMON_ACTION_WAIT;
     StartAction(POKEMON_ACTION_WAIT);
 }
 
@@ -899,7 +899,7 @@ BOOL CFieldPokemonScriptManage::ReleaseSlots() {
                 canUnload = TRUE;
                 slot = &mSlots[index];
                 loadState = slot->mScript.mFileLoadState;
-                if (loadState != 5 && loadState != 0) {
+                if (loadState != FILE_LOAD_LOADED && loadState != FILE_LOAD_NONE) {
                     canUnload = FALSE;
                 }
                 if (canUnload != FALSE) {
@@ -918,7 +918,7 @@ BOOL CFieldPokemonScriptManage::ReleaseSlots() {
 
 static inline BOOL IsScriptLoadIdle(struct PokemonScriptSlot *slot) {
     BOOL isFree = TRUE;
-    if (slot->mScript.mFileLoadState != 5 && slot->mScript.mFileLoadState != 0) {
+    if (slot->mScript.mFileLoadState != FILE_LOAD_LOADED && slot->mScript.mFileLoadState != FILE_LOAD_NONE) {
         isFree = FALSE;
     }
     return isFree;

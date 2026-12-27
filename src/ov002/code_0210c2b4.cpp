@@ -129,7 +129,7 @@ void CCommuPokemonManage::StopPokemon(CFieldWildPokemon *pokemon) {
     pokemon->StartWait(0);
     pokemon->StartMoveByFrames(pokemon->GetPosition(), 1);
     pokemon->StartAction(POKEMON_ACTION_STOP);
-    pokemon->mMoveCommand = 3;
+    pokemon->mMoveCommand = POKEMON_ACTION_STOP;
     pokemon->mIcon.Show(4);
 }
 
@@ -257,7 +257,7 @@ void CCommuPokemonManage::ReadPokemonRecord(CCommuDataManager *commuData, CField
             timedGoal.mX = record->mTargetX << 12;
             timedGoal.mY = timedGoalY;
             pokemon->mMover.StartMoveByFrames(&timedGoal, 180);
-            pokemon->mMoveCommand = 2;
+            pokemon->mMoveCommand = POKEMON_ACTION_MOVE;
             pokemon->StartAction(POKEMON_ACTION_MOVE);
             break;
         }

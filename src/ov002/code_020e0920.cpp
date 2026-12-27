@@ -54,35 +54,35 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
 
     ResetActorDataLoader(&mActorDataLoader);
     mActorData = NULL;
-    mState = 0;
+    mState = GETOFF_STATE_START;
     context->mActiveFlags = 0xbacf;
     soundManager = &gSoundManager;
     switch (context->GetPlayer(-1)->mRideKind) {
-        case 0:
+        case PLAYER_RIDE_RAIKOU:
             mPokemonFileId = 0x761;
             mStreamIndex = 0xf3;
             pokemonParam = gPokeParamTable.GetEntry(0xb5);
             break;
-        case 1:
+        case PLAYER_RIDE_ENTEI:
             mPokemonFileId = 0x766;
             mStreamIndex = 0xf4;
             pokemonParam = gPokeParamTable.GetEntry(0xba);
             break;
-        case 2:
+        case PLAYER_RIDE_SUIKUN:
             mPokemonFileId = 0x767;
             mStreamIndex = 0xf5;
             pokemonParam = gPokeParamTable.GetEntry(0xbb);
             break;
-        case 3:
+        case PLAYER_RIDE_RATYS:
             mPokemonFileId = 0x7a9;
             soundManager->StartStreamTwin(STRM_PV_381, 0x40);
             pokemonParam = gPokeParamTable.GetEntry(0xfb);
             break;
     }
     mShadowScale = (pokemonParam->mShadowScale << 12) / 64;
-    gSaveData.GetBlock()->mRideKind = -1;
-    context->GetPlayer(-1)->mRideKind = -1;
-    mExitDirection = 0;
+    gSaveData.GetBlock()->mRideKind = PLAYER_RIDE_NONE;
+    context->GetPlayer(-1)->mRideKind = PLAYER_RIDE_NONE;
+    mExitDirection = GETOFF_EXIT_UP_RIGHT;
     Vec2 testPosition = *context->GetPlayer(-1)->GetPosition();
     testPosition.mX += 0xa000;
     testPosition.mY -= 0xa000;
@@ -99,18 +99,18 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
                 testPosition.mX -= 0xc000;
                 testPosition.mY += 0x10000;
                 if (IsPlayerPathBlocked(context, &testPosition)) {
-                    mExitDirection = 0;
+                    mExitDirection = GETOFF_EXIT_UP_RIGHT;
                 } else {
-                    mExitDirection = 3;
+                    mExitDirection = GETOFF_EXIT_DOWN_LEFT;
                 }
             } else {
-                mExitDirection = 2;
+                mExitDirection = GETOFF_EXIT_DOWN_RIGHT;
             }
         } else {
-            mExitDirection = 1;
+            mExitDirection = GETOFF_EXIT_UP_LEFT;
         }
     } else {
-        mExitDirection = 0;
+        mExitDirection = GETOFF_EXIT_UP_RIGHT;
     }
     context->GetPlayer(-1)->ResetMoveState();
 }
@@ -134,27 +134,27 @@ static inline void SetCameraGoalOffset(struct FieldCamera *camera, s32 x, s32 y,
 }
 
 void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
-    if (mState <= 4) {
+    if (mState <= GETOFF_STATE_WAIT_CAMERA) {
         SetCameraGoalOffset(&context->mCamera, 0, 0, 0x3000);
     }
     switch (mState) {
-        case 0:
-            mState = 1;
+        case GETOFF_STATE_START:
+            mState = GETOFF_STATE_LOAD;
             break;
-        case 1:
+        case GETOFF_STATE_LOAD:
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemonFileId, 3, 5, 0, 0, 0, 0, 0, 0) !=
                 FALSE) {
-                mState = 2;
+                mState = GETOFF_STATE_WAIT_LOAD;
             }
             break;
-        case 2:
+        case GETOFF_STATE_WAIT_LOAD:
             if (mActorDataLoader.UpdateLoad() == FALSE) {
                 return;
             }
             mActorData = mActorDataLoader.mData;
-            mState = 3;
+            mState = GETOFF_STATE_ADD_ACTOR;
             break;
-        case 3:
+        case GETOFF_STATE_ADD_ACTOR:
             mPokemonActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             mPokemonActor->SetPosition(context->GetPlayer(-1)->GetPosition());
             mPokemonActor->SetData(mActorData, NULL);
@@ -162,31 +162,31 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemonActor->SetAnim(1, 0);
             mPokemonActor->SetFacingAngle(0);
             mPokemonActor->SetFacingMode(1, NULL);
-            mState = 4;
+            mState = GETOFF_STATE_WAIT_CAMERA;
             break;
-        case 4:
+        case GETOFF_STATE_WAIT_CAMERA:
             if (context->mCamera.mOffset.mX == 0 && context->mCamera.mOffset.mY == 0) {
-                mState = 5;
+                mState = GETOFF_STATE_JUMP_OFF;
             }
             break;
-        case 5: {
+        case GETOFF_STATE_JUMP_OFF: {
             mPokemonActor->Enable();
             struct Vec2 goal = *mPokemonActor->GetPosition();
             switch (mExitDirection) {
-                case 0:
+                case GETOFF_EXIT_UP_RIGHT:
                 default:
                     goal.mX += 0xa000;
                     goal.mY -= 0xa000;
                     break;
-                case 1:
+                case GETOFF_EXIT_UP_LEFT:
                     goal.mX -= 0xa000;
                     goal.mY -= 0xa000;
                     break;
-                case 2:
+                case GETOFF_EXIT_DOWN_RIGHT:
                     goal.mX += 0xc000;
                     goal.mY += 0x10000;
                     break;
-                case 3:
+                case GETOFF_EXIT_DOWN_LEFT:
                     goal.mX -= 0xc000;
                     goal.mY += 0x10000;
                     break;
@@ -218,67 +218,67 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             CFieldPlayer *secondClearedPlayer = context->GetPlayer(-1);
             secondClearedPlayer->mRide2ShadowData = NULL;
             context->StartPartyLoad();
-            mState = 6;
+            mState = GETOFF_STATE_WAIT_MOVE;
             break;
         }
-        case 6:
+        case GETOFF_STATE_WAIT_MOVE:
             if (mPokemonActor->IsMoving() != 0) {
                 return;
             }
             mPokemonActor->SetAnim(1, 0);
             mPokemonActor->SetFacingAngle((u16) ((mExitDirection & 1) != 0 ? 0x6000 : 0x2000));
-            mState = 7;
-        case 7:
+            mState = GETOFF_STATE_WAIT_LAND;
+        case GETOFF_STATE_WAIT_LAND:
             if (context->GetPlayer(-1)->mHeightMotion.IsActive()) {
                 return;
             }
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->SetAnim(0x200, 0);
             mWaitFrames = 0;
-            mState = 8;
+            mState = GETOFF_STATE_LAND_DELAY;
             (context->GetPlayer(-1))->PlayFootStep(TRUE, FALSE);
             break;
-        case 8:
+        case GETOFF_STATE_LAND_DELAY:
             if (mWaitFrames++ <= 10) {
                 return;
             }
             context->GetPlayer(-1)->SetAnim(1, 0);
-            mState = 9;
+            mState = GETOFF_STATE_WAIT_MESSAGE;
             gMessageWindow.SetMessageParam(0, mStreamIndex);
             gMessageWindow.StartMessage(0x100010e, 25, 0, 1, 0, TRUE, 1, FALSE);
             break;
-        case 9:
+        case GETOFF_STATE_WAIT_MESSAGE:
             if (gMessageWindow.IsMessageActive() != 0) {
                 return;
             }
             gMessageWindow.CloseMessageWindow();
-            mState = 10;
+            mState = GETOFF_STATE_LEAVE;
             break;
-        case 10:
+        case GETOFF_STATE_LEAVE:
             mPokemonActor->SetAnim(2, 0);
             mPokemonActor->StartLeavingView(context->mCamera.mCenter);
             gSoundManager.StartStreamTwin(mStreamIndex, 0x40);
-            mState = 11;
+            mState = GETOFF_STATE_WAIT_LEAVE;
             gSoundManager.StopSeq(60);
             break;
-        case 11:
+        case GETOFF_STATE_WAIT_LEAVE:
             if (!IsActorLeaving(mPokemonActor)) {
-                mState = 12;
+                mState = GETOFF_STATE_REMOVE;
             }
             break;
-        case 12:
+        case GETOFF_STATE_REMOVE:
             RemoveActorFrom(&gFieldEventActorManage, mPokemonActor);
             context->mStateDataManage.DeleteAllData();
-            mState = 13;
+            mState = GETOFF_STATE_WAIT_PARTY;
             break;
-        case 13:
+        case GETOFF_STATE_WAIT_PARTY:
             if (context->IsPartyLoading() != 0) {
                 return;
             }
             context->mActiveFlags = context->GetActiveFlags() | 0x30 | 0xc0000;
-            mState = 14;
+            mState = GETOFF_STATE_END;
             break;
-        case 14:
+        case GETOFF_STATE_END:
             context->GetPlayer(-1)->mIsRiding = FALSE;
             context->mNextStateId = 1;
             context->mNextStateArg = 0;

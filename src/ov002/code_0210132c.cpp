@@ -69,10 +69,10 @@ BOOL CFieldPlayerControl::IsTouchHit(s32 touchX, s32 touchY) {
     y = position->mY - (player->mHeightMotion.mBaseHeight + player->mHeightMotion.mOffset);
     x = position->mX;
     switch (rideKind) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
+        case PLAYER_RIDE_RAIKOU:
+        case PLAYER_RIDE_ENTEI:
+        case PLAYER_RIDE_SUIKUN:
+        case PLAYER_RIDE_RATYS:
             return touchX >= x - 0x18000 && touchX < x + 0x18000 && touchY >= y - 0x28000 && touchY < y + 0x8000 ? 0
                                                                                                                  : 1;
         default:
@@ -92,7 +92,7 @@ s32 CFieldPlayerControl::OnTouchPressed(CFieldContext *context, s32 touchX, s32 
 
     gFieldTouchManage.SetExclusiveTouchable(&mTouchable);
     if (context->GetPlayer(-1)->mSpeed >= gPlayerControlParams->mDashSpeedThreshold) {
-        if (context->GetPlayer(-1)->mMoveState != 0) {
+        if (context->GetPlayer(-1)->mMoveState != PLAYER_MOVE_STOPPED) {
             offsetX = touchX - mPlayer->GetPosition()->mX;
             angleOrRide = FX_Atan2Idx(touchY - mPlayer->GetPosition()->mY, offsetX);
             facing = mPlayer->mFacingAngle;
@@ -102,13 +102,13 @@ s32 CFieldPlayerControl::OnTouchPressed(CFieldContext *context, s32 touchX, s32 
             }
             angleOrRide = mPlayer->mRideKind;
             switch (angleOrRide) {
-                case 0:
+                case PLAYER_RIDE_RAIKOU:
                     ride0Point = &context->mRide0JumpPoints[jumpDirection];
                     if (ride0Point != NULL && ride0Point->mIsSet != FALSE) {
                         mIsDashRequested = TRUE;
                     }
                     break;
-                case 2:
+                case PLAYER_RIDE_SUIKUN:
                     ride2Point = &context->mRide2JumpPoints[jumpDirection];
                     if (ride2Point != NULL && ride2Point->mIsSet != FALSE) {
                         mIsDashRequested = TRUE;
@@ -190,9 +190,9 @@ u16 CFieldPlayerControl::OnKeyHeld(CFieldContext *context, u16 heldKeys) {
 u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
     if (context->mStateId == 1 && context->mNextStateId == 0) {
         if ((pressedKeys & PAD_KEY_A) &&
-            (context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
-             context->GetPlayer(-1)->mMoveState == 2) &&
-            (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
+            (context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_STOPPED ||
+             context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_WALK || context->GetPlayer(-1)->mMoveState == 2) &&
+            (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == RIDE_ACTION_NONE)) {
             Vec2 position = *mPlayer->GetPosition();
             CFieldPlayer *player = mPlayer;
             s32 reach = player->mCollisionRadius + 0x20000;
@@ -248,20 +248,22 @@ u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
         if (pressedKeys & PAD_KEY_Y) {
             CFieldPlayer *player = mPlayer;
             if (player->mIsRiding != FALSE) {
-                if (player->mSpeed >= gPlayerControlParams->mDashSpeedThreshold && player->mMoveState != 0) {
+                if (player->mSpeed >= gPlayerControlParams->mDashSpeedThreshold &&
+                    player->mMoveState != PLAYER_MOVE_STOPPED) {
                     mIsDashRequested = TRUE;
                     return 0x800;
                 }
-                if (player->mRideActionState == 0 && player->mSpeed == 0 && player->mRideActionTimer == 0) {
-                    player->mRideActionState = 5;
+                if (player->mRideActionState == RIDE_ACTION_NONE && player->mSpeed == 0 &&
+                    player->mRideActionTimer == 0) {
+                    player->mRideActionState = RIDE_ACTION_POSE_START;
                     mPlayer->SetRideActionTimer(-1);
                     return 0x800;
                 }
             } else if (!gSaveData.GetBlock()->mIsPartyHidden && context->mMapKind != 6 && context->mMapKind != 5 &&
                        context->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {
                 switch (player->mMoveState) {
-                    case 0:
-                    case 1:
+                    case PLAYER_MOVE_STOPPED:
+                    case PLAYER_MOVE_WALK:
                         context->mTouchFlags.mStartsPartyAbsorb = 1;
                         return 0x800;
                 }
@@ -322,7 +324,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
     move.mX = 0;
     move.mY = 0;
     switch (context->GetPlayer(-1)->mMoveState) {
-        case 3:
+        case PLAYER_MOVE_KNOCKBACK:
             AddVec2Into(move, *mPlayer->GetPosition(), mPlayer->mMoveVelocity);
             if (mPlayer->mMoveVelocity.mX != 0 || mPlayer->mMoveVelocity.mY != 0) {
                 mPlayer->mSpeed = 0x3800;
@@ -332,16 +334,16 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
             } else {
                 mPlayer->MoveTowardPoint(context->mMapCollision, &move, 1, frames, 1);
             }
-            mPlayer->mMoveState = 3;
+            mPlayer->mMoveState = PLAYER_MOVE_KNOCKBACK;
             break;
-        case 5:
-            mPlayer->mMoveState = 5;
+        case PLAYER_MOVE_GAME_OVER:
+            mPlayer->mMoveState = PLAYER_MOVE_GAME_OVER;
             break;
-        case 6:
+        case PLAYER_MOVE_JUMP:
             UpdateJump(context);
             break;
-        case 9:
-            mPlayer->mMoveState = 9;
+        case PLAYER_MOVE_CLEAR_OBJECT:
+            mPlayer->mMoveState = PLAYER_MOVE_CLEAR_OBJECT;
             break;
         default: {
             move.mX = 0;
@@ -358,19 +360,19 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
             s32 length = GetVectorLengthTwin(move);
             s32 speed;
             switch (mPlayer->mRideKind) {
-                case 0:
+                case PLAYER_RIDE_RAIKOU:
                     speed = 0x2ccc;
                     break;
-                case 1:
+                case PLAYER_RIDE_ENTEI:
                     speed = 0x2ccc;
                     break;
-                case 2:
+                case PLAYER_RIDE_SUIKUN:
                     speed = 0x2ccc;
                     break;
                 default:
                     if (context->mMapKind == 1) {
                         speed = 0x1333;
-                    } else if (floorTile == 14 || floorTile == 31) {
+                    } else if (floorTile == FLOOR_TILE_CLIMB || floorTile == FLOOR_TILE_CLIMB_OTHER) {
                         speed = 0x1000;
                     } else {
                         speed = mPlayer->mMaxSpeed;
@@ -393,84 +395,84 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
             BOOL isJumping = FALSE;
             if (wallLayer != NULL) {
                 switch (wallLayer->GetTile(wallLayer->GetTileIndexAtPosition(mPlayer->GetPosition()))) {
-                    case 51:
+                    case WALL_TILE_JUMP_RIGHT:
                         if (direction == 0 || direction == 0xe000 || direction == 0x2000) {
                             mPlayer->StartJumpToTile(0, 0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x10000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
-                    case 52:
+                    case WALL_TILE_JUMP_LEFT:
                         if (direction == 0x8000 || direction == 0xa000 || direction == 0x6000) {
                             mPlayer->StartJumpToTile(0x8000, -0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x10000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
-                    case 53:
+                    case WALL_TILE_JUMP_DOWN:
                         if (direction == 0x4000 || direction == 0x6000 || direction == 0x2000) {
                             mPlayer->StartJumpToTile(0x4000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x28000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
-                    case 54:
+                    case WALL_TILE_JUMP_UP:
                         if (direction == 0xc000 || direction == 0xa000 || direction == 0xe000) {
                             mPlayer->StartJumpToTile(0xc000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x28000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
-                    case 55:
+                    case WALL_TILE_HIGH_JUMP_RIGHT:
                         if (direction == 0 || direction == 0xe000 || direction == 0x2000) {
                             mPlayer->StartJumpToTile(0, 0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x20000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
-                    case 56:
+                    case WALL_TILE_HIGH_JUMP_LEFT:
                         if (direction == 0x8000 || direction == 0xa000 || direction == 0x6000) {
                             mPlayer->StartJumpToTile(0x8000, -0x2000, -0x2000, 0x4cc, 0x2000, 0x20000, 0x20000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
-                    case 57:
+                    case WALL_TILE_HIGH_JUMP_DOWN:
                         if (direction == 0x4000 || direction == 0x6000 || direction == 0x2000) {
                             mPlayer->StartJumpToTile(0x4000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x38000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
-                    case 58:
+                    case WALL_TILE_HIGH_JUMP_UP:
                         if (direction == 0xc000 || direction == 0xa000 || direction == 0xe000) {
                             mPlayer->StartJumpToTile(0xc000, 0, -0x2000, 0x4cc, 0x2000, 0, 0x38000, 8,
                                                      PLAYER_JUMP_PLAIN);
                             isJumping = TRUE;
                         }
                         break;
-                    case 59:
+                    case WALL_TILE_SKIP_JUMP_RIGHT:
                         if (direction == 0 || direction == 0xe000 || direction == 0x2000) {
                             mPlayer->StartJumpToTile(0, 0x2000, -0x2000, 0x333, 0x3000, 0x20000, 0x10000, 16,
                                                      PLAYER_JUMP_SKIP_BLOCKED);
                             isJumping = TRUE;
                         }
                         break;
-                    case 60:
+                    case WALL_TILE_SKIP_JUMP_LEFT:
                         if (direction == 0x8000 || direction == 0xa000 || direction == 0x6000) {
                             mPlayer->StartJumpToTile(0x8000, -0x2000, -0x2000, 0x333, 0x3000, 0x20000, 0x10000, 16,
                                                      PLAYER_JUMP_SKIP_BLOCKED);
                             isJumping = TRUE;
                         }
                         break;
-                    case 61:
+                    case WALL_TILE_SKIP_JUMP_DOWN:
                         if (direction == 0x4000 || direction == 0x6000 || direction == 0x2000) {
                             mPlayer->StartJumpToTile(0x4000, 0, -0x2000, 0x333, 0x3000, 0, 0x20000, 16,
                                                      PLAYER_JUMP_SKIP_BLOCKED);
                             isJumping = TRUE;
                         }
                         break;
-                    case 62:
+                    case WALL_TILE_SKIP_JUMP_UP:
                         if (direction == 0xc000 || direction == 0xa000 || direction == 0xe000) {
                             mPlayer->StartJumpToTile(0xc000, 0, -0x2000, 0x333, 0x3000, 0, 0x20000, 16,
                                                      PLAYER_JUMP_SKIP_BLOCKED);
@@ -487,51 +489,51 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                 s32 carrySpeed = gSaveData.GetBlock()->mFloorCarrySpeed;
                 s32 pushSpeed = gSaveData.GetBlock()->mFloorPushSpeed;
                 switch (tile) {
-                    case 15:
+                    case FLOOR_TILE_PUSH_UP:
                         move.mY -= pushSpeed;
                         isMoving = TRUE;
                         break;
-                    case 16:
+                    case FLOOR_TILE_PUSH_RIGHT:
                         move.mX += pushSpeed;
                         isMoving = TRUE;
                         break;
-                    case 17:
+                    case FLOOR_TILE_PUSH_DOWN:
                         move.mY += pushSpeed;
                         isMoving = TRUE;
                         break;
-                    case 18:
+                    case FLOOR_TILE_PUSH_LEFT:
                         move.mX -= pushSpeed;
                         isMoving = TRUE;
                         break;
-                    case 19: {
+                    case FLOOR_TILE_PUSH_UP_RIGHT: {
                         s32 diagonal = MUL_FIXED12_ROUNDED(pushSpeed, 0xb33);
                         move.mX += diagonal;
                         move.mY -= diagonal;
                         isMoving = TRUE;
                         break;
                     }
-                    case 20: {
+                    case FLOOR_TILE_PUSH_DOWN_RIGHT: {
                         s32 diagonal = MUL_FIXED12_ROUNDED(pushSpeed, 0xb33);
                         move.mX += diagonal;
                         move.mY += diagonal;
                         isMoving = TRUE;
                         break;
                     }
-                    case 21: {
+                    case FLOOR_TILE_PUSH_DOWN_LEFT: {
                         s32 diagonal = MUL_FIXED12_ROUNDED(pushSpeed, 0xb33);
                         move.mX -= diagonal;
                         move.mY += diagonal;
                         isMoving = TRUE;
                         break;
                     }
-                    case 22: {
+                    case FLOOR_TILE_PUSH_UP_LEFT: {
                         s32 diagonal = -MUL_FIXED12_ROUNDED(pushSpeed, 0xb33);
                         move.mX += diagonal;
                         move.mY += diagonal;
                         isMoving = TRUE;
                         break;
                     }
-                    case 23: {
+                    case FLOOR_TILE_CARRY_UP: {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         isMoving = TRUE;
@@ -541,7 +543,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         speed = carrySpeed;
                         break;
                     }
-                    case 24: {
+                    case FLOOR_TILE_CARRY_RIGHT: {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         isMoving = TRUE;
@@ -551,7 +553,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         speed = carrySpeed;
                         break;
                     }
-                    case 25: {
+                    case FLOOR_TILE_CARRY_DOWN: {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         isMoving = TRUE;
@@ -561,7 +563,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         speed = carrySpeed;
                         break;
                     }
-                    case 26: {
+                    case FLOOR_TILE_CARRY_LEFT: {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         isMoving = TRUE;
@@ -571,7 +573,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         speed = carrySpeed;
                         break;
                     }
-                    case 27: {
+                    case FLOOR_TILE_CARRY_UP_RIGHT: {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
@@ -580,7 +582,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         isMoving = TRUE;
                         break;
                     }
-                    case 28: {
+                    case FLOOR_TILE_CARRY_DOWN_RIGHT: {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
@@ -589,7 +591,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         isMoving = TRUE;
                         break;
                     }
-                    case 29: {
+                    case FLOOR_TILE_CARRY_DOWN_LEFT: {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
@@ -598,7 +600,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         isMoving = TRUE;
                         break;
                     }
-                    case 30: {
+                    case FLOOR_TILE_CARRY_UP_LEFT: {
                         mHasKeyInput = FALSE;
                         mButtonable.mTouchState = 0;
                         s32 diagonal = MUL_FIXED12_ROUNDED(carrySpeed, 0xb33);
@@ -607,11 +609,11 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
                         isMoving = TRUE;
                         break;
                     }
-                    case 12:
+                    case FLOOR_TILE_SLIPPERY:
                         usesInertia = TRUE;
                         break;
-                    case 14:
-                    case 31:
+                    case FLOOR_TILE_CLIMB:
+                    case FLOOR_TILE_CLIMB_OTHER:
                         pausesAnim = 1;
                         break;
                 }
@@ -629,13 +631,13 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
             }
             mPlayer->mAnimSpeed = 0x1000;
             switch (mPlayer->mRideKind) {
-                case 0:
+                case PLAYER_RIDE_RAIKOU:
                     UpdateRide0(isMoving, context, &move, speed, 0);
                     break;
-                case 1:
+                case PLAYER_RIDE_ENTEI:
                     UpdateRide1(isMoving, context, &move, speed, 0);
                     break;
-                case 2:
+                case PLAYER_RIDE_SUIKUN:
                     UpdateRide2(isMoving, context, &move, speed, 0);
                     break;
                 default:
@@ -658,7 +660,7 @@ s32 CFieldPlayerControl::UpdateMovement(CFieldContext *context) {
         if (mHasKeyInput != FALSE || mButtonable.mTouchState != 0 || mIsDashRequested != FALSE) {
             gauge->SwapToSmall();
             mNoInputFrames = 0;
-        } else if (gauge->mState == PLAYER_GAUGE_STATE_SMALL && mPlayer->mRideActionState == 0) {
+        } else if (gauge->mState == PLAYER_GAUGE_STATE_SMALL && mPlayer->mRideActionState == RIDE_ACTION_NONE) {
             if (mNoInputFrames++ >= 13) {
                 context->mPlayerGauge->SwapFromSmall();
                 mNoInputFrames = 0;
@@ -699,7 +701,7 @@ void CFieldPlayerControl::UpdateWalk(BOOL isMoving, CFieldContext *context, Vec2
         mVelocity.mY = move->mY;
     } else {
         player = mPlayer;
-        if (player->mMoveState != 0) {
+        if (player->mMoveState != PLAYER_MOVE_STOPPED) {
             player->StopMoving();
             mVelocity.mX = 0;
             mVelocity.mY = 0;
@@ -780,8 +782,9 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
     SoundManager *soundManager = &gSoundManager;
 
     if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mDashSpeedThreshold &&
-        mPlayer->mMoveState != 0 && (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
-        mPlayer->mRideActionState = 1;
+        mPlayer->mMoveState != PLAYER_MOVE_STOPPED &&
+        (mPlayer->mRideActionState == RIDE_ACTION_NONE || mPlayer->mRideActionState == RIDE_ACTION_DASH_END)) {
+        mPlayer->mRideActionState = RIDE_ACTION_DASH_START;
         if (gSaveData.GetBlock()->mIsJumpPointNoButton == 0) {
             context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
@@ -789,10 +792,10 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
     delta.mX = 0;
     delta.mY = 0;
     switch (mPlayer->mRideActionState) {
-        case 0:
+        case RIDE_ACTION_NONE:
             delta = *mPlayer->GetPosition();
             MoveByInertia(isMoving, context, move, speed, 0x199, 0x147, 2, 0, 1);
-            if (isMoving != 0 || (mPlayer->mMoveState != 0 && mReleasedFrames <= 5)) {
+            if (isMoving != 0 || (mPlayer->mMoveState != PLAYER_MOVE_STOPPED && mReleasedFrames <= 5)) {
                 SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             } else {
                 delta.mX = 0;
@@ -807,17 +810,17 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                 mPlayer->mDrawImp.ClearAfterimages();
             }
             return;
-        case 1:
+        case RIDE_ACTION_DASH_START:
             mPlayer->ClearInvincibility();
-            mPlayer->mRideActionState = 2;
+            mPlayer->mRideActionState = RIDE_ACTION_DASH_WINDUP;
             mPlayer->SetAnim(0x2000, 0);
             mPlayer->mActionFrames = 0;
             mPlayer->mActionFrameCount = 0x1b;
             mPlayer->mIsDashing = TRUE;
-        case 2:
+        case RIDE_ACTION_DASH_WINDUP:
             if (!IsPlayerAnimEnded(mPlayer)) {
                 if (mPlayer->mAnimPlayer.mLoops != FALSE) {
-                    mPlayer->mRideActionState = 0;
+                    mPlayer->mRideActionState = RIDE_ACTION_NONE;
                 }
                 delta.mX = mLastMove.mX;
                 delta.mY = mLastMove.mY;
@@ -825,7 +828,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                 UpdateCameraOffset(context, &delta, 0x2ccc);
                 return;
             }
-            mPlayer->mRideActionState = 3;
+            mPlayer->mRideActionState = RIDE_ACTION_DASH;
             {
                 u16 jumpDirection = FX_Atan2Idx(mVelocity.mY, mVelocity.mX) - 0x3000;
                 struct RideJumpPoint *jumpPoint = GetRide0JumpPoint(context, jumpDirection);
@@ -871,7 +874,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
             }
             mPlayer->mDrawImp.StartAfterimages(6, 4, 0x7de1, 0);
             mPlayer->mSpeed = 0x4800;
-        case 3: {
+        case RIDE_ACTION_DASH: {
             mPlayer->mActionFrames += step;
             s32 frameCount = mPlayer->mActionFrameCount;
             s32 elapsed = mPlayer->mActionFrames;
@@ -880,7 +883,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
             s32 height = FX_Mul(DivFixed(FX_Mul(mDashJumpHeight * 4, now), end), 0x1000 - DivFixed(now, end));
 
             if (elapsed > frameCount) {
-                mPlayer->mRideActionState = 4;
+                mPlayer->mRideActionState = RIDE_ACTION_DASH_END;
                 mPlayer->mActionFrames = 0;
                 mPlayer->mHeightMotion.mBaseHeight = 0;
                 mPlayer->SetAnim(0x8000, 0);
@@ -901,9 +904,9 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                 return;
             }
         }
-        case 4:
+        case RIDE_ACTION_DASH_END:
             if (IsPlayerAnimEnded(mPlayer)) {
-                mPlayer->mRideActionState = 0;
+                mPlayer->mRideActionState = RIDE_ACTION_NONE;
                 mPlayer->mIsDashing = FALSE;
                 mPlayer->mDrawImp.StopAfterimages(1);
                 if (gSaveData.GetBlock()->mIsJumpPointNoButton == 0) {
@@ -915,12 +918,12 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
             SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             UpdateCameraOffset(context, &delta, gPlayerControlParams->mMovingCameraSpeed);
             return;
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
+        case RIDE_ACTION_POSE_START:
+        case RIDE_ACTION_POSE:
+        case RIDE_ACTION_CRY:
+        case RIDE_ACTION_SHAKE:
+        case RIDE_ACTION_FINISH:
+        case RIDE_ACTION_END:
             UpdateRideAction(context);
             return;
     }
@@ -932,17 +935,17 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
     Vec2 delta;
 
     if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mDashSpeedThreshold &&
-        mPlayer->mMoveState != 0 && mPlayer->mRideActionState == 0) {
-        mPlayer->mRideActionState = 1;
+        mPlayer->mMoveState != PLAYER_MOVE_STOPPED && mPlayer->mRideActionState == RIDE_ACTION_NONE) {
+        mPlayer->mRideActionState = RIDE_ACTION_DASH_START;
         context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     delta.mX = 0;
     delta.mY = 0;
     switch (mPlayer->mRideActionState) {
-        case 0:
+        case RIDE_ACTION_NONE:
             delta = *mPlayer->GetPosition();
             MoveByInertia(isMoving, context, move, speed, 0x199, 0x147, 2, 0, 1);
-            if (isMoving != 0 || (mPlayer->mMoveState != 0 && mReleasedFrames <= 5)) {
+            if (isMoving != 0 || (mPlayer->mMoveState != PLAYER_MOVE_STOPPED && mReleasedFrames <= 5)) {
                 SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             } else {
                 delta.mX = 0;
@@ -957,15 +960,15 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
                 mPlayer->mDrawImp.ClearAfterimages();
             }
             return;
-        case 1:
+        case RIDE_ACTION_DASH_START:
             mPlayer->ClearInvincibility();
-            mPlayer->mRideActionState = 2;
+            mPlayer->mRideActionState = RIDE_ACTION_DASH_WINDUP;
             mPlayer->SetAnim(0x2000, 0);
             mPlayer->mActionFrames = 0;
             mPlayer->mActionFrameCount = 0x19;
             mPlayer->mIsDashing = TRUE;
             soundManager->StartSeqArc(SE_COM_ENTEI_02);
-        case 2:
+        case RIDE_ACTION_DASH_WINDUP:
             if (!IsPlayerAnimEnded(mPlayer)) {
                 delta.mX = mLastMove.mX;
                 delta.mY = mLastMove.mY;
@@ -973,13 +976,13 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
                 UpdateCameraOffset(context, &delta, 0x2ccc);
                 return;
             }
-            mPlayer->mRideActionState = 3;
+            mPlayer->mRideActionState = RIDE_ACTION_DASH;
             mPlayer->mDrawImp.StartAfterimages(6, 4, 0x680f, 0);
             mPlayer->mSpeed = 0x4800;
-        case 3:
+        case RIDE_ACTION_DASH:
             mPlayer->mActionFrames += step;
             if (mPlayer->mActionFrames > mPlayer->mActionFrameCount) {
-                mPlayer->mRideActionState = 4;
+                mPlayer->mRideActionState = RIDE_ACTION_DASH_END;
                 mPlayer->mActionFrames = 0;
                 mPlayer->SetAnim(0x8000, 0);
             } else {
@@ -992,9 +995,9 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
                 UpdateCameraOffset(context, &cameraDelta, gPlayerControlParams->mDashCameraSpeed);
                 return;
             }
-        case 4:
+        case RIDE_ACTION_DASH_END:
             if (IsPlayerAnimEnded(mPlayer)) {
-                mPlayer->mRideActionState = 0;
+                mPlayer->mRideActionState = RIDE_ACTION_NONE;
                 mPlayer->mIsDashing = FALSE;
                 mPlayer->mDrawImp.StopAfterimages(1);
                 context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
@@ -1004,12 +1007,12 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
             SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             UpdateCameraOffset(context, &delta, gPlayerControlParams->mMovingCameraSpeed);
             return;
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
+        case RIDE_ACTION_POSE_START:
+        case RIDE_ACTION_POSE:
+        case RIDE_ACTION_CRY:
+        case RIDE_ACTION_SHAKE:
+        case RIDE_ACTION_FINISH:
+        case RIDE_ACTION_END:
             UpdateRideAction(context);
             return;
     }
@@ -1027,8 +1030,9 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
     SaveData *saveData = &gSaveData;
 
     if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mDashSpeedThreshold &&
-        mPlayer->mMoveState != 0 && (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
-        mPlayer->mRideActionState = 1;
+        mPlayer->mMoveState != PLAYER_MOVE_STOPPED &&
+        (mPlayer->mRideActionState == RIDE_ACTION_NONE || mPlayer->mRideActionState == RIDE_ACTION_DASH_END)) {
+        mPlayer->mRideActionState = RIDE_ACTION_DASH_START;
         if (saveData->GetBlock()->mIsJumpPointNoButton == 0) {
             context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
@@ -1036,10 +1040,10 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
     delta.mX = 0;
     delta.mY = 0;
     switch (mPlayer->mRideActionState) {
-        case 0:
+        case RIDE_ACTION_NONE:
             delta = *mPlayer->GetPosition();
             MoveByInertia(isMoving, context, move, speed, 0x199, 0x147, 2, 0, 1);
-            if (isMoving != 0 || (mPlayer->mMoveState != 0 && mReleasedFrames <= 5)) {
+            if (isMoving != 0 || (mPlayer->mMoveState != PLAYER_MOVE_STOPPED && mReleasedFrames <= 5)) {
                 SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             } else {
                 delta.mX = 0;
@@ -1054,17 +1058,17 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                 mPlayer->mDrawImp.ClearAfterimages();
             }
             return;
-        case 1:
+        case RIDE_ACTION_DASH_START:
             mPlayer->ClearInvincibility();
-            mPlayer->mRideActionState = 2;
+            mPlayer->mRideActionState = RIDE_ACTION_DASH_WINDUP;
             mPlayer->SetAnim(0x2000, 0);
             mPlayer->mActionFrames = 0;
             mPlayer->mActionFrameCount = 0x19;
             mPlayer->mIsDashing = TRUE;
-        case 2:
+        case RIDE_ACTION_DASH_WINDUP:
             if (!IsPlayerAnimEnded(mPlayer)) {
                 if (mPlayer->mAnimPlayer.mLoops != FALSE) {
-                    mPlayer->mRideActionState = 0;
+                    mPlayer->mRideActionState = RIDE_ACTION_NONE;
                 }
                 delta.mX = mLastMove.mX;
                 delta.mY = mLastMove.mY;
@@ -1072,7 +1076,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                 UpdateCameraOffset(context, &delta, 0x2ccc);
                 return;
             }
-            mPlayer->mRideActionState = 3;
+            mPlayer->mRideActionState = RIDE_ACTION_DASH;
             {
                 u16 jumpDirection = FX_Atan2Idx(mVelocity.mY, mVelocity.mX) - 0x3000;
                 struct RideJumpPoint *jumpPoint = GetRide2JumpPoint(context, jumpDirection);
@@ -1112,12 +1116,12 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
             gSoundManager.StartSeqArc(SE_COM_SUIKUN_02);
             mPlayer->mDrawImp.StartAfterimages(6, 4, 0x31e0, 0);
             mPlayer->mSpeed = 0x4000;
-        case 3: {
+        case RIDE_ACTION_DASH: {
             mPlayer->mActionFrames += step;
             s32 height = GetArcHeight(mDashJumpHeight, mPlayer->mActionFrames, mPlayer->mActionFrameCount);
 
             if (mPlayer->mActionFrames > mPlayer->mActionFrameCount) {
-                mPlayer->mRideActionState = 4;
+                mPlayer->mRideActionState = RIDE_ACTION_DASH_END;
                 mPlayer->mActionFrames = 0;
                 mPlayer->mHeightMotion.mBaseHeight = 0;
                 mPlayer->SetAnim(0x8000, 0);
@@ -1139,9 +1143,9 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                 return;
             }
         }
-        case 4:
+        case RIDE_ACTION_DASH_END:
             if (IsPlayerAnimEnded(mPlayer)) {
-                mPlayer->mRideActionState = 0;
+                mPlayer->mRideActionState = RIDE_ACTION_NONE;
                 mPlayer->mIsDashing = FALSE;
                 mPlayer->mDrawImp.StopAfterimages(1);
                 if (saveData->GetBlock()->mIsJumpPointNoButton == 0) {
@@ -1153,12 +1157,12 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
             SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             UpdateCameraOffset(context, &delta, gPlayerControlParams->mMovingCameraSpeed);
             return;
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
+        case RIDE_ACTION_POSE_START:
+        case RIDE_ACTION_POSE:
+        case RIDE_ACTION_CRY:
+        case RIDE_ACTION_SHAKE:
+        case RIDE_ACTION_FINISH:
+        case RIDE_ACTION_END:
             UpdateRideAction(context);
             return;
     }
@@ -1231,7 +1235,7 @@ void CFieldPlayerControl::MoveByInertia(BOOL isMoving, CFieldContext *context, V
             mLastMove.mX = player->mMover.mGoal.mX - position->mX;
             mLastMove.mY = y - positionY;
         }
-    } else if (mPlayer->mMoveState != 0) {
+    } else if (mPlayer->mMoveState != PLAYER_MOVE_STOPPED) {
         if (mReleasedFrames > 5) {
             speed -= friction * frames;
         }
@@ -1420,34 +1424,34 @@ void CFieldPlayerControl::UpdateRideAction(CFieldContext *context) {
     s32 frames = context->mFramesPerUpdate;
 
     switch (mPlayer->mRideActionState) {
-        case 5:
+        case RIDE_ACTION_POSE_START:
             mPlayer->SetFacingAngle((u16) (((mPlayer->mFacingAngle + 0x4000) & 0x8000) ? 0x6000 : 0x2000));
             mPlayer->SetAnim(0x200000, 0);
-            mPlayer->SetRideActionState(6);
+            mPlayer->SetRideActionState(RIDE_ACTION_POSE);
             mPlayer->SetActionFrameCount(0x14);
             mPlayer->SetActionFrames(0);
-        case 6:
+        case RIDE_ACTION_POSE:
             mPlayer->SetActionFrames(frames + mPlayer->GetActionFrames());
             if (mPlayer->GetActionFrames() < mPlayer->GetActionFrameCount()) {
                 return;
             }
             mPlayer->SetAnim(0x400000, 0);
-            mPlayer->SetRideActionState(7);
+            mPlayer->SetRideActionState(RIDE_ACTION_CRY);
             mPlayer->SetActionFrameCount(0x28);
             mPlayer->SetActionFrames(0);
-        case 7:
+        case RIDE_ACTION_CRY:
             if (mPlayer->mAnimPlayer.mNewPointMask & 2) {
                 switch (mPlayer->mRideKind) {
-                    case 0:
+                    case PLAYER_RIDE_RAIKOU:
                         gSoundManager.StartStreamTwin(STRM_PV_243, 0x40);
                         break;
-                    case 1:
+                    case PLAYER_RIDE_ENTEI:
                         gSoundManager.StartStreamTwin(STRM_PV_244, 0x40);
                         break;
-                    case 2:
+                    case PLAYER_RIDE_SUIKUN:
                         gSoundManager.StartStreamTwin(STRM_PV_245, 0x40);
                         break;
-                    case 3:
+                    case PLAYER_RIDE_RATYS:
                         gSoundManager.StartStreamTwin(STRM_PV_380, 0x40);
                         break;
                 }
@@ -1466,30 +1470,30 @@ void CFieldPlayerControl::UpdateRideAction(CFieldContext *context) {
                 context->mCamera.mShakeRange = 2;
                 mPlayer->ClearInvincibility();
                 mPlayer->SetInvincibleTimer(-1);
-                mPlayer->SetRideActionState(8);
+                mPlayer->SetRideActionState(RIDE_ACTION_SHAKE);
             }
-        case 8:
+        case RIDE_ACTION_SHAKE:
             mPlayer->SetActionFrames(frames + mPlayer->GetActionFrames());
             if (mPlayer->GetActionFrames() < mPlayer->GetActionFrameCount()) {
                 return;
             }
             mPlayer->SetActionFrameCount(0x14);
             mPlayer->SetActionFrames(0);
-            mPlayer->SetRideActionState(9);
-        case 9:
+            mPlayer->SetRideActionState(RIDE_ACTION_FINISH);
+        case RIDE_ACTION_FINISH:
             mPlayer->SetActionFrames(frames + mPlayer->GetActionFrames());
             if (mPlayer->GetActionFrames() < mPlayer->GetActionFrameCount()) {
                 return;
             }
             context->mCamera.mIsShaking = FALSE;
             mPlayer->SetInvincibleTimer(0);
-            mPlayer->SetRideActionState(0xa);
+            mPlayer->SetRideActionState(RIDE_ACTION_END);
             mPlayer->StopMoving();
-        case 10:
-            mPlayer->SetRideActionState(0);
+        case RIDE_ACTION_END:
+            mPlayer->SetRideActionState(RIDE_ACTION_NONE);
             return;
         default:
-            mPlayer->SetRideActionState(0);
+            mPlayer->SetRideActionState(RIDE_ACTION_NONE);
             break;
     }
 }

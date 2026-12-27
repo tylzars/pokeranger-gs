@@ -172,7 +172,7 @@ BOOL MapPlacementData::CreateLayers() {
     s32 magic;
 
     if (mIsCreated == FALSE) {
-        isLoaded = mFile.mFileLoadState == 5;
+        isLoaded = mFile.mFileLoadState == FILE_LOAD_LOADED;
         if (isLoaded != FALSE) {
             if (ArchiveLoadFromMemory(&mapArchive, "MPK", mFile.mData) != 0) {
                 layerData = NULL;

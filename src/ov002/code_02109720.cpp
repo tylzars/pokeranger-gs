@@ -127,7 +127,7 @@ void CFieldUpperLobby::InitDisplay() {
 }
 
 void CFieldUpperLobby::InitScreen() {
-    mLoadStep = 0;
+    mLoadStep = LOBBY_SCREEN_LOAD_START;
     ReadMultiPlayData();
 }
 
@@ -137,12 +137,12 @@ s32 CFieldUpperLobby::LoadScreen() {
     MessageFiles *messages = &gMessageFiles;
 
     switch (mLoadStep) {
-        case 0:
+        case LOBBY_SCREEN_LOAD_START:
             mMenuManager.Init(1, 0);
             mMenuManager.StartLoadMenu(1, 0x135a, 0x1000, 0x2000, 0, 1, 0);
-            mLoadStep = 1;
+            mLoadStep = LOBBY_SCREEN_LOAD_MENU;
             return 0;
-        case 1:
+        case LOBBY_SCREEN_LOAD_MENU:
             if (mMenuManager.AdvanceMenuLoad()) {
                 mPartnerImageFiles = mMenuManager.LoadObjFiles(1, 0x143a, 0x1439, mImageIndex * 2 + 0x143b,
                                                                mImageIndex * 2 + 0x143c, 1, 1);
@@ -151,10 +151,10 @@ s32 CFieldUpperLobby::LoadScreen() {
                 mFieldMoveIconFiles =
                     mMenuManager.LoadObjFiles(1, mFieldMoveKind * 4 + 0xe4a, mFieldMoveKind * 4 + 0xe49,
                                               mFieldMoveKind * 4 + 0xe4b, mFieldMoveKind * 4 + 0xe4c, 2, 1);
-                mLoadStep = 2;
+                mLoadStep = LOBBY_SCREEN_LOAD_OBJECTS;
             }
             return 0;
-        case 2: {
+        case LOBBY_SCREEN_LOAD_OBJECTS: {
             if (!mMenuManager.AdvanceObjLoads()) {
                 return 0;
             }
@@ -242,10 +242,10 @@ s32 CFieldUpperLobby::LoadScreen() {
             mMenuManager.QueueScreenCopy(1, mFirstLevel + 2);
             mMenuManager.QueueScreenCopy(1, mSecondLevel + 8);
             mMenuManager.QueueScreenCopy(1, mThirdLevel + 14);
-            mLoadStep = 3;
+            mLoadStep = LOBBY_SCREEN_LOAD_DONE;
             return 1;
         }
-        case 3:
+        case LOBBY_SCREEN_LOAD_DONE:
             return 1;
         default:
             return 0;

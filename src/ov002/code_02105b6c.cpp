@@ -36,7 +36,7 @@ u8 gLeaveFunctionName[6] = "Leave";
 s32 FieldMapScript::RunLeave() {
     BOOL isLoaded;
 
-    isLoaded = mScript.mFileLoadState == 5;
+    isLoaded = mScript.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded == FALSE) {
         return 1;
     }

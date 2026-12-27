@@ -42,6 +42,13 @@ public:
     /* 0c */ struct NNSG2dBinaryFileHeader *mData;
 };
 
+// CBinaryFile::mFileLoadState
+#define FILE_LOAD_NONE 0
+#define FILE_LOAD_QUEUED 1
+#define FILE_LOAD_UNCOMPRESSING 2
+#define FILE_LOAD_UNCOMPRESSED 3
+#define FILE_LOAD_READING 4
+#define FILE_LOAD_LOADED 5
 class CBinaryFile : public CBinaryFileBase {
 public:
     CBinaryFile();
@@ -134,6 +141,121 @@ struct FieldManageCapacities;
 #define PLAYER_JUMP_SKIP_BLOCKED 1
 #define PLAYER_JUMP_DROP_SKIP_BLOCKED 2
 
+// Tiles of the floor attribute layer (CMapPlacementDataLayerFloorAttribute::GetTile on MAP_LAYER_FLOOR_ATTRIBUTE)
+#define FLOOR_TILE_SLIPPERY 12
+#define FLOOR_TILE_CLIMB 14
+#define FLOOR_TILE_PUSH_UP 15
+#define FLOOR_TILE_PUSH_RIGHT 16
+#define FLOOR_TILE_PUSH_DOWN 17
+#define FLOOR_TILE_PUSH_LEFT 18
+#define FLOOR_TILE_PUSH_UP_RIGHT 19
+#define FLOOR_TILE_PUSH_DOWN_RIGHT 20
+#define FLOOR_TILE_PUSH_DOWN_LEFT 21
+#define FLOOR_TILE_PUSH_UP_LEFT 22
+#define FLOOR_TILE_CARRY_UP 23
+#define FLOOR_TILE_CARRY_RIGHT 24
+#define FLOOR_TILE_CARRY_DOWN 25
+#define FLOOR_TILE_CARRY_LEFT 26
+#define FLOOR_TILE_CARRY_UP_RIGHT 27
+#define FLOOR_TILE_CARRY_DOWN_RIGHT 28
+#define FLOOR_TILE_CARRY_DOWN_LEFT 29
+#define FLOOR_TILE_CARRY_UP_LEFT 30
+#define FLOOR_TILE_CLIMB_OTHER 31
+// Tiles of the wall attribute layer that the player jumps from (MAP_LAYER_WALL_ATTRIBUTE)
+#define WALL_TILE_JUMP_RIGHT 51
+#define WALL_TILE_JUMP_LEFT 52
+#define WALL_TILE_JUMP_DOWN 53
+#define WALL_TILE_JUMP_UP 54
+#define WALL_TILE_HIGH_JUMP_RIGHT 55
+#define WALL_TILE_HIGH_JUMP_LEFT 56
+#define WALL_TILE_HIGH_JUMP_DOWN 57
+#define WALL_TILE_HIGH_JUMP_UP 58
+#define WALL_TILE_SKIP_JUMP_RIGHT 59
+#define WALL_TILE_SKIP_JUMP_LEFT 60
+#define WALL_TILE_SKIP_JUMP_DOWN 61
+#define WALL_TILE_SKIP_JUMP_UP 62
+// CFieldPlayer::mMoveState (also CommuPlayerState::mState below bit 0x80)
+#define PLAYER_MOVE_STOPPED 0
+#define PLAYER_MOVE_WALK 1
+#define PLAYER_MOVE_KNOCKBACK 3
+#define PLAYER_MOVE_CAPTURE 4
+#define PLAYER_MOVE_GAME_OVER 5
+#define PLAYER_MOVE_JUMP 6
+#define PLAYER_MOVE_CLEAR_OBJECT 9
+#define PLAYER_MOVE_BY_SPEED 0xa
+// CFieldPlayer::mRideKind (also SaveBlock::mRideKind): the Pokemon ridden
+#define PLAYER_RIDE_NONE -1
+#define PLAYER_RIDE_RAIKOU 0
+#define PLAYER_RIDE_ENTEI 1
+#define PLAYER_RIDE_SUIKUN 2
+#define PLAYER_RIDE_RATYS 3
+// CFieldPlayer::mRideActionState (SetRideActionState): the dash and the pose of the ridden Pokemon
+#define RIDE_ACTION_NONE 0
+#define RIDE_ACTION_DASH_START 1
+#define RIDE_ACTION_DASH_WINDUP 2
+#define RIDE_ACTION_DASH 3
+#define RIDE_ACTION_DASH_END 4
+#define RIDE_ACTION_POSE_START 5
+#define RIDE_ACTION_POSE 6
+#define RIDE_ACTION_CRY 7
+#define RIDE_ACTION_SHAKE 8
+#define RIDE_ACTION_FINISH 9
+#define RIDE_ACTION_END 10
+// The state shared with the other players (GetCommuState, JumpToCommuState)
+#define TARGET_COMMU_IDLE 0
+#define TARGET_COMMU_ON 1
+#define TARGET_COMMU_OFF 2
+#define TARGET_COMMU_MATCH_OPEN 3
+// CFieldTargetObject::mKind (TargetObjectParam::mKind): the class CreateTargetObject builds
+#define TARGET_KIND_PLAIN 0
+#define TARGET_KIND_SWITCH_PRESS 1
+#define TARGET_KIND_SWITCH_ONCE 2
+#define TARGET_KIND_COUPLED_DOOR 3
+#define TARGET_KIND_BOSS_ZONE 4
+#define TARGET_KIND_THUNDER_BAR 5
+#define TARGET_KIND_MINE 6
+#define TARGET_KIND_FALL_ROCK 7
+#define TARGET_KIND_FALL_ROCK_GROUND 8
+#define TARGET_KIND_STAY_ROCK 9
+#define TARGET_KIND_STAY_ROCK_FOR_ACTION 10
+#define TARGET_KIND_CLUMBLE_FLOOR 11
+#define TARGET_KIND_POKE_SWITCH 12
+#define TARGET_KIND_RAIKOU_JUMP 13
+#define TARGET_KIND_DROP_ITEM_1P 14
+#define TARGET_KIND_DROP_ITEM_3P 15
+#define TARGET_KIND_DROP_ITEM_5P 16
+#define TARGET_KIND_SPLINTER_FLOOR 17
+#define TARGET_KIND_FLYING_PLATE 18
+#define TARGET_KIND_FALL_FLOOR 19
+#define TARGET_KIND_ELECTRIC_FLOOR 20
+#define TARGET_KIND_STAY_ROCK_EXPLOSION 21
+#define TARGET_KIND_FALL_ROCK_PLAYER 22
+#define TARGET_KIND_THROW_ROCK 23
+#define TARGET_KIND_MAGMA_FLOOR 24
+#define TARGET_KIND_SPOUT 25
+#define TARGET_KIND_TREASURE_BOX 26
+#define TARGET_KIND_TREASURE_EFFECT 27
+#define TARGET_KIND_SUIKUN_JUMP 28
+#define TARGET_KIND_FALL_ICICLE 29
+#define TARGET_KIND_FALL_VERTICAL 30
+#define TARGET_KIND_WILD_POKEMON_LINK 31
+#define TARGET_KIND_PLAIN_ON_MAP 32
+#define TARGET_KIND_COUPLED_DOOR_FLAT 33
+// What a box of CFieldTargetObjectTreasureBox holds (mPlacementValue5, gCommuData.mBoxContents)
+#define TREASURE_CONTENTS_NONE -1
+#define TREASURE_CONTENTS_TIME_30 1
+#define TREASURE_CONTENTS_TIME_60 2
+#define TREASURE_CONTENTS_TIME_90 3
+#define TREASURE_CONTENTS_GAUGE_20 4
+#define TREASURE_CONTENTS_GAUGE_40 5
+#define TREASURE_CONTENTS_GAUGE_60 6
+#define TREASURE_CONTENTS_POKEMON 7
+#define TREASURE_CONTENTS_POKEMON_2 8
+#define TREASURE_CONTENTS_POKEMON_3 9
+#define TREASURE_CONTENTS_SPEED_UP 10
+#define TREASURE_CONTENTS_DAMAGE_CUT 11
+#define TREASURE_CONTENTS_POWER_UP 12
+#define TREASURE_CONTENTS_BOOST 13
 class CFieldPlayer : public CFieldActor, public IFieldTouchInputListener {
 public:
     using CFieldActor::SetAnim;
@@ -250,6 +372,10 @@ public:
     /* 840 */ ScriptRunner mScriptRunner;
     /* 864 */ u8 mScriptStack[0x80];
 };
+// Bits of CFieldPartyNpc::mFollowFlags
+#define PARTY_NPC_FOLLOW_STANDING 1
+#define PARTY_NPC_FOLLOW_ABSORBED 2
+#define PARTY_NPC_FOLLOW_TAKES_FACING 4
 
 class CFieldPartyNpc : public CFieldNpc {
 public:
@@ -302,6 +428,12 @@ struct CFieldPokemonScriptManage {
 struct FieldPokemonScriptValues {
     /* 0 */ s32 mValues[0xa];
 };
+// CFieldPokemon::mShownMoveState: how the drawn Pokemon follows its mover. A hop uses OUT to jump and SWITCH to pause
+#define SHOWN_MOVE_IDLE 0
+#define SHOWN_MOVE_OUT 1
+#define SHOWN_MOVE_SWITCH 2
+#define SHOWN_MOVE_IN 3
+#define SHOWN_MOVE_END 4
 
 class CFieldPokemon : public CFieldActor, public IFieldTouchInputListener {
 public:
@@ -700,6 +832,11 @@ public:
     virtual CActor *CreateActor();
     virtual CActorEffect *AddEffect(s32 kind);
 };
+// CFieldActorEffectManage::mFadeState
+#define FIELD_FADE_NONE 0
+#define FIELD_FADE_OUT 1
+#define FIELD_FADE_OUT_DONE 2
+#define FIELD_FADE_IN 3
 
 class CFieldActorEffectManage : public CActorEffectManage {
 public:
@@ -727,6 +864,10 @@ public:
     /* 32 */ u8 pad_32[0x2];
     /* 34 */ s32 mRideObjectId;
 };
+// ActorDataAsyncLoad::mState
+#define ACTOR_LOAD_IDLE 0
+#define ACTOR_LOAD_READING 1
+#define ACTOR_LOAD_DONE 2
 
 struct ActorDataAsyncLoad {
     ActorDataAsyncLoad() : mState(0), mKindMask(0), mLoadFlags(0), mData(NULL) {}
@@ -759,6 +900,11 @@ extern class CFieldPartyNpcManage gFieldPartyNpcManage;
 struct FieldManageCapacities {
     /* 00 */ s32 mCapacities[12];
 };
+// Bits of CFieldContext::mTouchFlags, the values of the FieldTouchFlags fields of those names
+#define FIELD_TOUCH_CHARGE 0x10
+#define FIELD_TOUCH_TELEPORT 0x20
+#define FIELD_TOUCH_RIDE 0x40
+#define FIELD_TOUCH_TARGET_CLEAR 0x80
 
 struct FieldTouchFlags {
     FieldTouchFlags() {
@@ -789,6 +935,38 @@ struct RideJumpPoint {
     /* 4 */ u32 mIsSet : 1;
     /* 4 */ u32 mNoButton : 1;
 };
+// Bits of CFieldContext::mActiveFlags (GetActiveFlags): what is updated and drawn
+#define FIELD_ACTIVE_PLAYER_UPDATE 1
+#define FIELD_ACTIVE_PLAYER_DRAW 2
+#define FIELD_ACTIVE_PARTNER_UPDATE 4
+#define FIELD_ACTIVE_PARTNER_DRAW 8
+#define FIELD_ACTIVE_PARTY_UPDATE 0x10
+#define FIELD_ACTIVE_PARTY_DRAW 0x20
+#define FIELD_ACTIVE_NPC_UPDATE 0x40
+#define FIELD_ACTIVE_NPC_DRAW 0x80
+#define FIELD_ACTIVE_TARGET_LOGIC 0x100
+#define FIELD_ACTIVE_TARGET_DRAW 0x200
+#define FIELD_ACTIVE_WILD_UPDATE 0x400
+#define FIELD_ACTIVE_WILD_DRAW 0x800
+#define FIELD_ACTIVE_EVENT_ACTOR_UPDATE 0x1000
+#define FIELD_ACTIVE_EVENT_ACTOR_DRAW 0x2000
+#define FIELD_ACTIVE_EVENT_RECTS 0x4000
+#define FIELD_ACTIVE_MAP_EVENT_SCRIPT 0x10000
+#define FIELD_ACTIVE_PARTY_NPC_UPDATE 0x40000
+#define FIELD_ACTIVE_PARTY_NPC_DRAW 0x80000
+#define FIELD_ACTIVE_WILD_PAUSED 0x100000
+// Bits of CFieldContext::mUpdateFlags
+#define FIELD_UPDATE_TOUCH 1
+#define FIELD_UPDATE_WORLD 2
+// CFieldContext::mPartyLoadState
+#define PARTY_LOAD_STATE_NONE 0
+#define PARTY_LOAD_STATE_PARTNER 1
+#define PARTY_LOAD_STATE_WAIT_PARTNER 2
+#define PARTY_LOAD_STATE_MEMBER 3
+#define PARTY_LOAD_STATE_WAIT_MEMBER 4
+#define PARTY_LOAD_STATE_NPC 5
+#define PARTY_LOAD_STATE_WAIT_NPC 6
+#define PARTY_LOAD_STATE_FINISH 7
 
 class CFieldContext {
 public:

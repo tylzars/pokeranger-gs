@@ -67,7 +67,7 @@ static inline void AddPos(struct Vec2 *result, const struct Vec2 &position, cons
 void CFieldToGameOverState::Proc(CFieldContext *context, s32 frameStep) {
     Vec2 goal;
 
-    if (context->GetPlayer(-1)->mMoveState == 3) {
+    if (context->GetPlayer(-1)->mMoveState == PLAYER_MOVE_KNOCKBACK) {
         CFieldPlayer *player = (context->GetPlayer(-1));
         const Vec2 &offset = *(const Vec2 *) &player->mMoveVelocity.mX;
         Vec2 *playerPosition = (player->GetPosition());
@@ -80,7 +80,7 @@ void CFieldToGameOverState::Proc(CFieldContext *context, s32 frameStep) {
         } else {
             player->MoveTowardPoint(context->mMapCollision, &goal, 1, 1, 1);
         }
-        player->mMoveState = 3;
+        player->mMoveState = PLAYER_MOVE_KNOCKBACK;
     }
     if (gScreenFaders.IsFading(0) != 0) {
         return;
@@ -89,7 +89,7 @@ void CFieldToGameOverState::Proc(CFieldContext *context, s32 frameStep) {
         return;
     }
     if (context->mMapKind == 1 ||
-        (context->GetPlayer(-1)->mRideKind == 2 && gSaveData.GetBlock()->mIsJumpPointNoButton != 0)) {
+        (context->GetPlayer(-1)->mRideKind == PLAYER_RIDE_SUIKUN && gSaveData.GetBlock()->mIsJumpPointNoButton != 0)) {
         context->SetScriptFunction("sGameOverSea", TRUE, 0);
     } else {
         context->GetPlayer(-1)->ApplyPlayerData();

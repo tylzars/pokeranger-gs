@@ -35,17 +35,17 @@ s32 CFieldTargetObjectMine::UpdateTargetObject(s32 frames) {
 
     oldState = mState;
     switch (oldState) {
-        case 1:
+        case TARGET_STATE_TURNING_ON:
             isAnimDone = mAnimPlayer.mCommandPos == NULL;
             if (isAnimDone != FALSE) {
                 TurnOff(0);
             }
             break;
-        case 3:
+        case TARGET_STATE_TURNING_OFF:
             isEndAnimDone = mAnimPlayer.mCommandPos == NULL;
             if (isEndAnimDone != FALSE) {
                 SetAnim(0x10, 0);
-                mState = 4;
+                mState = TARGET_STATE_OFF;
             }
             break;
     }
@@ -84,13 +84,13 @@ void CFieldTargetObjectMine::UpdateFromCommuState(CFieldContext *context, s32 co
     CFieldContext *fieldContext = context;
     if (commuState != GetCommuState()) {
         switch (commuState) {
-            case 0:
+            case TARGET_COMMU_IDLE:
                 ResetState(-1);
                 break;
-            case 1:
+            case TARGET_COMMU_ON:
                 TurnOn(0x198);
                 break;
-            case 2:
+            case TARGET_COMMU_OFF:
                 TurnOff(0);
                 break;
         }
@@ -114,7 +114,7 @@ void CFieldTargetObjectMine::TurnOnIfPlayerNear(CFieldContext *context) {
 
     commuState = GetCommuState();
     switch (commuState) {
-        case 0:
+        case TARGET_COMMU_IDLE:
             manage = context->mCommuPlayerManage;
             if (manage == NULL) {
                 return;
@@ -132,7 +132,7 @@ void CFieldTargetObjectMine::TurnOnIfPlayerNear(CFieldContext *context) {
                 hasMore = iterator.mIndex >= 0;
             } while (hasMore != FALSE);
             break;
-        case 2:
+        case TARGET_COMMU_OFF:
             TurnOff(0);
             break;
     }
@@ -148,10 +148,10 @@ void CFieldTargetObjectMine::UpdateShownAndHit(CFieldContext *context) {
     if (context->IsHiddenMineShown() != 0) {
         mIsShown = TRUE;
     } else {
-        isShown = mState != 0;
+        isShown = mState != TARGET_STATE_IDLE;
         mIsShown = isShown;
     }
-    if (mState != 3) {
+    if (mState != TARGET_STATE_TURNING_OFF) {
         return;
     }
     if (IsPlayerInRange(context, (player = context->GetPlayer(-1))->mCollisionRadius + (mTouchRect.mWidth << 0xc),
@@ -176,7 +176,7 @@ BOOL CFieldTargetObjectMine::IsPlayerInRange(CFieldContext *context, s32 range, 
     BOOL isInRange;
     Vec2 offset;
 
-    if (player->mMoveState == 3) {
+    if (player->mMoveState == PLAYER_MOVE_KNOCKBACK) {
         return FALSE;
     }
     if (player->mEnabled == 0) {
@@ -220,7 +220,7 @@ s32 CFieldTargetObjectFallRock::UpdateTargetObject(s32 frames) {
     if (changed == 0) {
         return changed;
     }
-    if (mState == 2) {
+    if (mState == TARGET_STATE_ON) {
         mIsDropped = FALSE;
     }
     return changed;

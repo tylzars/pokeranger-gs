@@ -139,7 +139,7 @@ void CSkyMenuState::StartLoad() {
 }
 
 static inline BOOL IsFileLoaded(s32 fileLoadState) {
-    return fileLoadState == 5;
+    return fileLoadState == FILE_LOAD_LOADED;
 }
 
 BOOL CSkyMenuState::TryFinishLoad() {

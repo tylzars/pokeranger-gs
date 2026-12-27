@@ -78,17 +78,17 @@ void CBinaryFileBase::Release() {
     mIsDataExternal = FALSE;
 }
 
-CBinaryFile::CBinaryFile() : mFileId(0), mFileLoadState(0) {}
+CBinaryFile::CBinaryFile() : mFileId(0), mFileLoadState(FILE_LOAD_NONE) {}
 
 CBinaryFile::~CBinaryFile() {
     Unload();
 }
 
 void CBinaryFile::Unload() {
-    if ((u32) (mFileLoadState - 1) <= 3) {
+    if ((u32) (mFileLoadState - FILE_LOAD_QUEUED) <= FILE_LOAD_READING - FILE_LOAD_QUEUED) {
         gBinaryFileLoadManage->CancelLoad(this);
     }
-    mFileLoadState = 0;
+    mFileLoadState = FILE_LOAD_NONE;
     Release();
 }
 
@@ -244,7 +244,7 @@ BOOL CBinaryFileLoadManage::LoadNow(CBinaryFile *file, u32 fileId, void *buffer,
     file->SetData(data, entry.mSize, isExternal);
     loadedFile = file;
     loadedFile->OnLoad();
-    file->mFileLoadState = 5;
+    file->mFileLoadState = FILE_LOAD_LOADED;
     return TRUE;
 }
 
@@ -314,7 +314,7 @@ s32 CBinaryFileLoadManage::Load(void *object, s32 packedId, void *buffer, s32 fl
         request->mArchive = archive;
         request->mFile = file;
         MIi_CpuCopyFast(&archive->mFsFile, &request->mFsFile, 0x48);
-        file->mFileLoadState = 1;
+        file->mFileLoadState = FILE_LOAD_QUEUED;
         file->mFileId = fileId;
         mQueueWriteIndex = mQueueWriteIndex + 1;
         mQueueWriteIndex = mQueueWriteIndex & 0xff;
@@ -437,21 +437,21 @@ BOOL CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
     state = file->mFileLoadState;
     archive = request->mArchive;
     switch (state) {
-        case 1:
+        case FILE_LOAD_QUEUED:
             MIi_CpuCopyFast(request->mEntry, &mEntryOffset, 0xc);
             if (mEntryCompression != 0) {
                 FS_SeekFile(&request->mFsFile, archive->mDataOffset + mEntryOffset, 0);
                 mStream.Start(&request->mFsFile, mEntryCompression, file->mData, 0x80);
-                nextState = 2;
+                nextState = FILE_LOAD_UNCOMPRESSING;
             } else {
                 mReadRemaining = mEntrySize;
                 mReadDest = (u8 *) file->mData;
                 FS_SeekFile(&request->mFsFile, archive->mDataOffset + mEntryOffset, 0);
-                nextState = 4;
+                nextState = FILE_LOAD_READING;
             }
             file->mFileLoadState = nextState;
             return FALSE;
-        case 2:
+        case FILE_LOAD_UNCOMPRESSING:
             vcount = reg_GX_VCOUNT;
             if (vcount > 0xbc) {
                 return FALSE;
@@ -477,14 +477,14 @@ BOOL CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
                     return FALSE;
             }
             if (mStream.mStatus == UNCOMP_STATUS_DONE) {
-                file->mFileLoadState = 3;
+                file->mFileLoadState = FILE_LOAD_UNCOMPRESSED;
             }
             break;
-        case 3:
+        case FILE_LOAD_UNCOMPRESSED:
             file->OnLoad();
-            file->mFileLoadState = 5;
+            file->mFileLoadState = FILE_LOAD_LOADED;
             return TRUE;
-        case 4:
+        case FILE_LOAD_READING:
             readVcount = reg_GX_VCOUNT;
             if (readVcount > 0xbc) {
                 return FALSE;
@@ -504,7 +504,7 @@ BOOL CBinaryFileLoadManage::AdvanceRequest(LoadRequest *request) {
                     return FALSE;
                 }
                 file->OnLoad();
-                file->mFileLoadState = 5;
+                file->mFileLoadState = FILE_LOAD_LOADED;
                 return TRUE;
             }
             return FALSE;
@@ -523,20 +523,20 @@ BOOL CBinaryFileLoadManage::CancelRequest(LoadRequest *request) {
     request->mFile = NULL;
     state = file->mFileLoadState;
     switch (state) {
-        case 1:
-            file->mFileLoadState = 0;
+        case FILE_LOAD_QUEUED:
+            file->mFileLoadState = FILE_LOAD_NONE;
             file->Unload();
             return TRUE;
-        case 2:
-            file->mFileLoadState = 0;
+        case FILE_LOAD_UNCOMPRESSING:
+            file->mFileLoadState = FILE_LOAD_NONE;
             file->Unload();
             return TRUE;
-        case 3:
-            file->mFileLoadState = 0;
+        case FILE_LOAD_UNCOMPRESSED:
+            file->mFileLoadState = FILE_LOAD_NONE;
             file->Unload();
             return TRUE;
-        case 4:
-            file->mFileLoadState = 0;
+        case FILE_LOAD_READING:
+            file->mFileLoadState = FILE_LOAD_NONE;
             file->Unload();
             return TRUE;
     }

@@ -77,7 +77,7 @@ s32 BackupScript::StartSaveScript(s32 scriptArg) {
     BOOL isLoaded;
     BOOL isStarted;
 
-    isLoaded = mScriptFile.mFileLoadState == 5;
+    isLoaded = mScriptFile.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded == FALSE) {
         return 0;
     }
@@ -95,7 +95,7 @@ s32 BackupScript::StartLoadScript(s32 scriptArg) {
     BOOL isLoaded;
     BOOL isStarted;
 
-    isLoaded = mScriptFile.mFileLoadState == 5;
+    isLoaded = mScriptFile.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded == FALSE) {
         return 0;
     }

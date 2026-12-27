@@ -90,13 +90,13 @@ void CFieldAuthoringEventState::Enter(CFieldContext *context) {
     BOOL isFadedOut = gScreenFaders.IsFadedOut(0);
     if (isFadedOut == TRUE || mUsesFade == FALSE) {
         if (cameraOffset.mX == 0 && cameraOffset.mY == 0) {
-            mState = 2;
+            mState = AUTHORING_STATE_RESET_PLAYER;
         } else {
             Vec2 zero;
             zero.mX = 0;
             zero.mY = 0;
             context->mCamera.SetGoalOffset(zero, 0x3000);
-            mState = 1;
+            mState = AUTHORING_STATE_WAIT_CAMERA;
         }
         if (mUsesFade != FALSE) {
             context->mActiveFlags = 0xcb2cf;
@@ -110,7 +110,7 @@ void CFieldAuthoringEventState::Enter(CFieldContext *context) {
         context->mUpper->mUsesFade = FALSE;
         gScreenFaders.StartFadeOut(1, 0x1e, 1);
         gScreenFaders.StartFadeOut(0, 0x1e, 1);
-        mState = 0;
+        mState = AUTHORING_STATE_RESET_CAMERA;
         context->mActiveFlags = 0xcbaff;
         if (cameraOffset.mX != 0 || cameraOffset.mY != 0) {
             Vec2 zero;
@@ -184,16 +184,18 @@ static inline void GetPartyNpcActorFile(s32 npcId, s32 *fileId, s32 *kindMask) {
 void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
     struct Vec2 playerPosition = *context->GetPlayer(-1)->GetPosition();
 
-    if (mState >= 4 && mState < 8 && mScriptRunner.ExecInstructions(0xfffff) == 2 && mState != 12 && mState != 3) {
+    if (mState >= AUTHORING_STATE_LOAD_ACTORS && mState < AUTHORING_STATE_WAIT_FADE_OUT &&
+        mScriptRunner.ExecInstructions(0xfffff) == 2 && mState != AUTHORING_STATE_TO_CAPTURE &&
+        mState != AUTHORING_STATE_START_SCRIPT) {
         if (!mUsesFade) {
-            mState = 11;
+            mState = AUTHORING_STATE_END;
         } else {
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            mState = 8;
+            mState = AUTHORING_STATE_WAIT_FADE_OUT;
         }
     }
     switch (mState) {
-        case 0: {
+        case AUTHORING_STATE_RESET_CAMERA: {
             struct Vec2 cameraOffset = context->mCamera.mOffset;
             if (cameraOffset.mX != 0 || cameraOffset.mY != 0) {
                 context->mCamera.SetGoalOffset(Vec2WithConstructors(0, 0), 0x4000);
@@ -202,7 +204,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
             if (gScreenFaders.IsFading(0)) {
                 return;
             }
-            mState = 10;
+            mState = AUTHORING_STATE_WAIT_UPPER;
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->mAlpha = 0x1f;
             context->GetPlayer(-1)->SetColor(0x7fff);
@@ -216,37 +218,37 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                 context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
                 gFieldPartyManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
                 gFieldPartyNpcManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
-                gSaveData.GetBlock()->mRideKind = -1;
-                *&context->GetPlayer(-1)->mRideKind = -1;
+                gSaveData.GetBlock()->mRideKind = PLAYER_RIDE_NONE;
+                *&context->GetPlayer(-1)->mRideKind = PLAYER_RIDE_NONE;
             }
             context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
             return;
         }
-        case 10:
+        case AUTHORING_STATE_WAIT_UPPER:
             if (context->mUpper->IsScreenReady()) {
-                mState = 2;
+                mState = AUTHORING_STATE_RESET_PLAYER;
             }
             return;
-        case 6:
+        case AUTHORING_STATE_WAIT_FADE_IN:
             if (!gScreenFaders.IsFading(0)) {
-                mState = 7;
+                mState = AUTHORING_STATE_RUN_SCRIPT;
             }
             return;
-        case 1: {
+        case AUTHORING_STATE_WAIT_CAMERA: {
             struct Vec2 cameraOffset = context->mCamera.mOffset;
             if (cameraOffset.mX != 0 || cameraOffset.mY != 0) {
-                if (!AreUpdateFlagsClear(context, 2)) {
+                if (!AreUpdateFlagsClear(context, FIELD_UPDATE_WORLD)) {
                     return;
                 }
             }
-            mState = 2;
+            mState = AUTHORING_STATE_RESET_PLAYER;
         }
-        case 2:
+        case AUTHORING_STATE_RESET_PLAYER:
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->mAlpha = 0x1f;
             context->GetPlayer(-1)->SetColor(0x7fff);
             context->GetPlayer(-1)->ClearSolidColor();
-        case 3: {
+        case AUTHORING_STATE_START_SCRIPT: {
             struct ScriptBlock *scriptBlock;
             gUnusedActorLoadCount.mX = 0;
             gUnusedActorLoadCount.mY = 0;
@@ -270,10 +272,10 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                 }
             }
             context->ClearScriptFunction();
-            mState = 4;
+            mState = AUTHORING_STATE_LOAD_ACTORS;
             return;
         }
-        case 4: {
+        case AUTHORING_STATE_LOAD_ACTORS: {
             s32 isLoadStarted = 0;
             if (gScreenFaders.IsFadedOut(0) == TRUE && !HasQueuedLoad((*&gBinaryFileLoadManage))) {
                 CBinaryFileLoadManage *loadManager = gBinaryFileLoadManage;
@@ -386,7 +388,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                                                    context->GetPartyNpcActorBufferSize(i), 0, 0, 0, 0);
                         gSaveData.SetPartyNpc(i, mPartyNpcIds[i], mPartyNpcObjectIds[i], mPartyNpcNames[i]);
                         mPartyNpcIds[i] = -1;
-                        mState = 5;
+                        mState = AUTHORING_STATE_WAIT_LOAD;
                         mLoadingRequest = i | 0x1000;
                         isLoadStarted = 1;
                         mHasAddedPartyMember = TRUE;
@@ -411,7 +413,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                             partyPokemon->mPokeParam = pokeParam;
                             partyPokemon->mPokemonId = mPartyPokemonIds[i];
                             mPartyPokemonIds[i] = -1;
-                            mState = 5;
+                            mState = AUTHORING_STATE_WAIT_LOAD;
                             isLoadStarted = 1;
                             mLoadingRequest = partySlot << 4 | 0x2000 | i;
                             if (((u32) mPartyObjectIds[i] >> 16 & 0xfff) == 0x803) {
@@ -429,7 +431,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                                                        mEventActorKindMasks[i], 5, 0, 0, 0, 0, 0, 0);
                             mEventActorFileIds[i] = -1;
                             mEventActorKindMasks[i] = 0;
-                            mState = 5;
+                            mState = AUTHORING_STATE_WAIT_LOAD;
                             mLoadingRequest = i;
                             isLoadStarted = 1;
                             break;
@@ -445,13 +447,13 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                 if (mUsesFade) {
                     SetUpperPlayerIconVisible(FALSE);
                 }
-                mState = 6;
+                mState = AUTHORING_STATE_WAIT_FADE_IN;
                 return;
             }
-            mState = 7;
+            mState = AUTHORING_STATE_RUN_SCRIPT;
             return;
         }
-        case 5: {
+        case AUTHORING_STATE_WAIT_LOAD: {
             if (!mActorDataLoader.UpdateLoad()) {
                 return;
             }
@@ -478,7 +480,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                         SetActorShadowScale(partyPokemon, (pokeParam->mShadowScale << 12) / 64);
                         partyPokemon->ShowShadow();
                     }
-                    mState = 4;
+                    mState = AUTHORING_STATE_LOAD_ACTORS;
                     return;
                 }
                 case 1: {
@@ -495,7 +497,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     partyNpc->SetFacingMode(1, NULL);
                     partyNpc->SetTouchFunction((char *) mPartyNpcNames[i]);
                     partyNpc->mDrawImp.mPolygonId = 3;
-                    mState = 4;
+                    mState = AUTHORING_STATE_LOAD_ACTORS;
                     if (context->mMapKind == 1) {
                         partyNpc->mShadow.Disable();
                     } else {
@@ -512,7 +514,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                     eventActor->SetFacingAngle(0);
                     eventActor->SetFacingMode(1, NULL);
                     eventActor->mDrawImp.mPolygonId = 8;
-                    mState = 4;
+                    mState = AUTHORING_STATE_LOAD_ACTORS;
                     gUnusedActorLoadCount.mY++;
                     if (context->mMapKind == 1) {
                         ((CFieldActor *) eventActor)->mShadow.Disable();
@@ -521,11 +523,11 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                 }
             }
         }
-        case 8:
+        case AUTHORING_STATE_WAIT_FADE_OUT:
             if (gScreenFaders.IsFading(0)) {
                 return;
             }
-            mState = 9;
+            mState = AUTHORING_STATE_WAIT_RESTORE_FADE;
             gScreenFaders.StartFadeIn(1, 0x1e, 1);
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             context->mActiveFlags = 0xc8aff;
@@ -534,18 +536,18 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                 gFieldPartyManage.SetAbsorbing(FALSE, ABSORB_PARTY_POKEMON);
             }
             return;
-        case 9:
+        case AUTHORING_STATE_WAIT_RESTORE_FADE:
             if (!gScreenFaders.IsFading(0)) {
-                mState = 11;
+                mState = AUTHORING_STATE_END;
             }
             return;
-        case 11:
+        case AUTHORING_STATE_END:
             if (!context->mNextStateId) {
                 context->mNextStateId = 1;
                 context->mNextStateArg = 0;
             }
             return;
-        case 12: {
+        case AUTHORING_STATE_TO_CAPTURE: {
             gSoundManager.LoadSeqGroup(GRP_FAN_ENCOUNT_01);
             gSoundManager.StartSeq(SEQ_FAN_ENCOUNT_01, 0);
             struct ScriptBlock *scriptBlock = context->mCommonScript.GetScriptBlock();
@@ -553,7 +555,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
                 mScriptRunner.StartNamedFunction(scriptBlock, "sToCapture");
             }
             mUsesFade = FALSE;
-            mState = 7;
+            mState = AUTHORING_STATE_RUN_SCRIPT;
             return;
         }
     }
@@ -631,14 +633,14 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
 }
 
 BOOL CFieldAuthoringEventState::IsLoadPending() {
-    return mState <= 5;
+    return mState <= AUTHORING_STATE_WAIT_LOAD;
 }
 
 void CFieldAuthoringEventState::RequestEventActor(s32 slot, s32 fileId, s32 kindMask) {
     mEventActorFileIds[slot] = fileId;
     mEventActorKindMasks[slot] = kindMask;
     if (IsLoadPending() == FALSE) {
-        mState = 4;
+        mState = AUTHORING_STATE_LOAD_ACTORS;
     }
 }
 
@@ -657,7 +659,7 @@ void CFieldAuthoringEventState::RequestPartyNpc(s32 objectId, s32 partyNpcId, s8
         mPartyNpcNames[slot][0] = 0;
     }
     if (IsLoadPending() == FALSE) {
-        mState = 4;
+        mState = AUTHORING_STATE_LOAD_ACTORS;
     }
 }
 
@@ -681,15 +683,15 @@ void CFieldAuthoringEventState::RequestPartyPokemon(u32 objectId, s32 pokemonId)
     mPartyPokemonIds[slot] = pokemonId;
     mPartyObjectIds[slot] = objectId;
     if (IsLoadPending() == FALSE) {
-        mState = 4;
+        mState = AUTHORING_STATE_LOAD_ACTORS;
     }
 }
 
 void CFieldAuthoringEventState::RequestToCapture() {
-    mState = 0xc;
+    mState = AUTHORING_STATE_TO_CAPTURE;
 }
 
 void CFieldAuthoringEventState::RequestScriptFunction(char *functionName) {
-    mState = 3;
+    mState = AUTHORING_STATE_START_SCRIPT;
     gFieldContext->SetScriptFunction(functionName, TRUE, 0);
 }

@@ -52,7 +52,7 @@ void ObjFiles::UnloadAnimFile() {
 s32 ObjFiles::UploadChars(s32 screen, s32 srcOffset, s32 destOffset, s32 size) {
     BOOL isLoaded;
 
-    if (mCharFile.mFileLoadState == 5) {
+    if (mCharFile.mFileLoadState == FILE_LOAD_LOADED) {
         isLoaded = TRUE;
     } else {
         isLoaded = FALSE;
@@ -71,7 +71,7 @@ s32 ObjFiles::UploadChars(s32 screen, s32 srcOffset, s32 destOffset, s32 size) {
 s32 ObjFiles::UploadPalette(s32 screen, s32 srcOffset, s32 destOffset, s32 size) {
     BOOL isLoaded;
 
-    if (mPaletteFile.mFileLoadState == 5) {
+    if (mPaletteFile.mFileLoadState == FILE_LOAD_LOADED) {
         isLoaded = TRUE;
     } else {
         isLoaded = FALSE;
@@ -108,7 +108,7 @@ s32 ObjFiles::MakeCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams, s32 
     s32 modeLoop;
 
     made = 0;
-    if (mCellFile.mFileLoadState == 5) {
+    if (mCellFile.mFileLoadState == FILE_LOAD_LOADED) {
         isLoaded = 1;
     } else {
         isLoaded = 0;
@@ -205,7 +205,7 @@ s32 ObjFiles::MakeAffineCellOams(s32 objCharMode, s32 cellIndex, GXOamAttr *oams
     s32 modeLoop;
 
     made = 0;
-    if (mCellFile.mFileLoadState == 5) {
+    if (mCellFile.mFileLoadState == FILE_LOAD_LOADED) {
         isLoaded = 1;
     } else {
         isLoaded = 0;

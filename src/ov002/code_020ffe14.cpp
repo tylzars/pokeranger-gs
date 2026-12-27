@@ -52,8 +52,8 @@ static inline BOOL IsNullCommand(const u16 *commandPos) {
 }
 
 CFieldPlayer::CFieldPlayer()
-    : mMoveState(0), mSpeed(0x1ccc), mMaxSpeed(0x1ccc), mCollisionRadius(0x7000), mUnused804(0x14000), mIsRiding(FALSE),
-      mIdleFrames(0), mRideKind(-1), mIsDashing(FALSE) {
+    : mMoveState(PLAYER_MOVE_STOPPED), mSpeed(0x1ccc), mMaxSpeed(0x1ccc), mCollisionRadius(0x7000), mUnused804(0x14000),
+      mIsRiding(FALSE), mIdleFrames(0), mRideKind(-1), mIsDashing(FALSE) {
     mTouchable.mListener = this;
     mTouchable.mPriority = 0x8000;
     mFieldFlags |= (FIELD_ACTOR_CAN_BE_SHADED | FIELD_ACTOR_FOOTSTEPS);
@@ -87,7 +87,7 @@ void CFieldPlayer::Update(s32 frames) {
     if (mRideActionTimer > 0) {
         mRideActionTimer -= frames;
     }
-    if (mRideKind != 2) {
+    if (mRideKind != PLAYER_RIDE_SUIKUN) {
         return;
     }
     floorLayer =
@@ -114,7 +114,7 @@ void CFieldPlayer::UpdateActorAndTimers(s32 frames) {
     s32 invincibleLeft;
     s32 current;
 
-    if (mMoveState == 3) {
+    if (mMoveState == PLAYER_MOVE_KNOCKBACK) {
         stateTimer = mMoveStateTimer - frames;
         mMoveStateTimer = stateTimer;
         if (stateTimer <= 0) {
@@ -136,7 +136,7 @@ void CFieldPlayer::UpdateActorAndTimers(s32 frames) {
             mInvincibleTimer = 0;
         }
         current = mInvincibleTimer;
-        if (current > 0 && mMoveState != 3) {
+        if (current > 0 && mMoveState != PLAYER_MOVE_KNOCKBACK) {
             if ((current & 4) != 0) {
                 mAlpha = 0x10;
             } else {
@@ -217,7 +217,7 @@ void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 
         SetAnim(animId, 0);
     }
     if (animId == 2) {
-        mMoveState = 1;
+        mMoveState = PLAYER_MOVE_WALK;
     }
     if (AbsValueInline(delta.mX) < 0xcc && AbsValueInline(delta.mY) < 0xcc) {
         if (setsFacing != 0) {
@@ -227,7 +227,7 @@ void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 
         StartInstantMove(pos->mX, pos->mY);
         return;
     }
-    if (mMoveState != 3) {
+    if (mMoveState != PLAYER_MOVE_KNOCKBACK) {
         if (setsFacing != 0) {
             SetFacingAngle(direction);
         }
@@ -240,13 +240,13 @@ s32 CFieldPlayer::StopMoving() {
     s32 startsAnim;
     s32 tile;
 
-    mMoveState = 0;
+    mMoveState = PLAYER_MOVE_STOPPED;
     floorLayer =
         (CMapPlacementDataLayerFloorAttribute *) gFieldContext->mPlacementData.FindLayer(MAP_LAYER_FLOOR_ATTRIBUTE);
     startsAnim = 1;
     if (floorLayer) {
         tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(GetPosition()));
-        if (tile == 0xe || tile == 0x1f) {
+        if (tile == FLOOR_TILE_CLIMB || tile == FLOOR_TILE_CLIMB_OTHER) {
             startsAnim = 0;
         }
     }
@@ -258,12 +258,12 @@ s32 CFieldPlayer::StopMoving() {
 }
 
 void CCommuPlayer::SetCapturing() {
-    mMoveState = 4;
+    mMoveState = PLAYER_MOVE_CAPTURE;
     SetAnim(1, 0);
 }
 
 void CFieldPlayer::StartKnockBack() {
-    mMoveState = 3;
+    mMoveState = PLAYER_MOVE_KNOCKBACK;
     SetAnim(0x10, 0);
     mInvincibleTimer = 0;
     mKnockbackAnimId = 0x10;
@@ -279,10 +279,10 @@ BOOL CFieldPlayer::IsTouchHit(s32 touchX, s32 touchY) {
     y = position->mY - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
     x = position->mX;
     switch (rideKind) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
+        case PLAYER_RIDE_RAIKOU:
+        case PLAYER_RIDE_ENTEI:
+        case PLAYER_RIDE_SUIKUN:
+        case PLAYER_RIDE_RATYS:
             if (touchX >= x - 0x18000 && touchX < x + 0x18000 && touchY >= y - 0x28000 && touchY < y + 0x8000) {
                 return TRUE;
             }
@@ -301,14 +301,14 @@ s32 CFieldPlayer::OnTouchPressed(CFieldContext *context, s32 touchX, s32 touchY)
             if (!gSaveData.GetBlock()->mIsPartyHidden && context->mMapKind != 6 && context->mMapKind != 5 &&
                 context->mMapKind != 11 && gFieldPartyManage.mActorCount != 0) {
                 switch (mMoveState) {
-                    case 0:
-                    case 1:
+                    case PLAYER_MOVE_STOPPED:
+                    case PLAYER_MOVE_WALK:
                         context->mTouchFlags.mStartsPartyAbsorb = 1;
                         return 1;
                 }
             }
-        } else if (mRideActionState == 0 && mSpeed == 0 && mRideActionTimer == 0) {
-            mRideActionState = 5;
+        } else if (mRideActionState == RIDE_ACTION_NONE && mSpeed == 0 && mRideActionTimer == 0) {
+            mRideActionState = RIDE_ACTION_POSE_START;
             mRideActionTimer = 0x3c;
             return 1;
         }
@@ -332,15 +332,15 @@ static inline BOOL IsTimerRunning(s32 timer) {
 
 s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, s32 invincibleFrames, s32 animId) {
     CFieldContext *context = gFieldContext;
-    if (mMoveState != 3 && mMoveState != 6 && context->GetGauge(-1) != 0 && !IsTimerRunning(mInvincibleTimer) &&
-        (mRideKind != 2 || mIsDashing == FALSE)) {
+    if (mMoveState != PLAYER_MOVE_KNOCKBACK && mMoveState != PLAYER_MOVE_JUMP && context->GetGauge(-1) != 0 &&
+        !IsTimerRunning(mInvincibleTimer) && (mRideKind != PLAYER_RIDE_SUIKUN || mIsDashing == FALSE)) {
         if (mRideKind >= 0 && mIsDashing != FALSE) {
             SaveBlock *saveData = gSaveData.GetBlock();
             if (!saveData->mIsLeftButtonLocked && context->mMapKind == 0 && !saveData->mIsJumpPointNoButton) {
                 context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
             }
         }
-        mRideActionState = 0;
+        mRideActionState = RIDE_ACTION_NONE;
         mActionFrames = 0;
         mActionFrameCount = 0;
         mIsDashing = FALSE;
@@ -364,11 +364,11 @@ s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
         if (floorLayer != NULL) {
             tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(GetPosition()));
         }
-        if (tile == 14 || tile == 31) {
+        if (tile == FLOOR_TILE_CLIMB || tile == FLOOR_TILE_CLIMB_OTHER) {
             StartJumpToTile(0x4000, 0, -0x2000, 0x333, 0x3000, 0, 0x10000, 0x10, PLAYER_JUMP_DROP_SKIP_BLOCKED);
             mAnimSpeed = 0x1000;
         } else {
-            mMoveState = 3;
+            mMoveState = PLAYER_MOVE_KNOCKBACK;
             mMoveStateTimer = frameCount;
             if (speedX == 0 && speedY == 0) {
                 mMoveVelocity.mX = 0;
@@ -394,16 +394,16 @@ s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
 }
 
 BOOL CFieldPlayer::StartGameOver() {
-    if (mMoveState == 5) {
+    if (mMoveState == PLAYER_MOVE_GAME_OVER) {
         return FALSE;
     }
-    mMoveState = 5;
+    mMoveState = PLAYER_MOVE_GAME_OVER;
     SetAnim(0x40, 0);
     return TRUE;
 }
 
 void CFieldPlayer::ResetRideAction() {
-    mRideActionState = 0;
+    mRideActionState = RIDE_ACTION_NONE;
     mActionFrames = 0;
     mActionFrameCount = 0;
     mHasJumpPoint = FALSE;
@@ -448,7 +448,7 @@ BOOL CFieldPlayer::StartJumpToTile(s32 angle, s32 speedX, s32 speedY, s32 gravit
         landingHeight = (tileSize * ((landingHeight + first->mY >> 0xc) / tileSize) + tileSize / 2 << 0xc) - second->mY;
     }
     mLandingAngle = facing;
-    mMoveState = 6;
+    mMoveState = PLAYER_MOVE_JUMP;
     SetFacingAngle((u16) facing);
     if (jumpKind == PLAYER_JUMP_DROP_SKIP_BLOCKED) {
         mJumpStep = PLAYER_JUMP_STEP_DROP_WAIT;
@@ -480,8 +480,8 @@ BOOL CFieldPlayer::StartJumpToTile(s32 angle, s32 speedX, s32 speedY, s32 gravit
             floorTile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(&goal));
         }
         probe = &goal;
-        while (IsSolidTile(wallTile) != 0 || wallTile == 0x3d || floorTile == 0xe || floorTile == 0x1f ||
-               IsSolidTile(wallTile) != 0) {
+        while (IsSolidTile(wallTile) != 0 || wallTile == WALL_TILE_SKIP_JUMP_DOWN || floorTile == FLOOR_TILE_CLIMB ||
+               floorTile == FLOOR_TILE_CLIMB_OTHER || IsSolidTile(wallTile) != 0) {
             goal.mY = goal.mY + 0x10000;
             mLandingHeight = mLandingHeight + 0x10000;
             landingHeight += 0x10000;
@@ -521,7 +521,7 @@ void CFieldPlayer::ClearInvincibility() {
 }
 
 BOOL CFieldPlayer::IsRideActionFinishing() {
-    return mRideActionState == 9;
+    return mRideActionState == RIDE_ACTION_FINISH;
 }
 
 void CFieldPlayer::ApplyPlayerData() {

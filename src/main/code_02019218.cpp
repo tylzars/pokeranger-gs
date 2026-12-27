@@ -154,7 +154,7 @@ struct ObjFiles *MenuManager::LoadObjFilesAt(s32 screen, u32 slot, s32 cellId, s
     }
     menuScreen = &mScreens[screen];
     files = &menuScreen->mObjFiles[slot];
-    if (files->mCellFile.mFileLoadState != 0) {
+    if (files->mCellFile.mFileLoadState != FILE_LOAD_NONE) {
         return NULL;
     }
     if (mObjSlotStatuses[slot] == MENU_OBJ_SLOT_LOADED) {
@@ -185,7 +185,7 @@ struct ObjFiles *MenuManager::LoadObjFilesAt(s32 screen, u32 slot, s32 cellId, s
 }
 
 static inline BOOL IsLoadStateLoaded(s32 loadState) {
-    return loadState == 5;
+    return loadState == FILE_LOAD_LOADED;
 }
 
 BOOL MenuManager::AdvanceSlotObjLoads() {
@@ -468,7 +468,7 @@ BOOL CMenu::AdvanceLoad() {
 
     switch (mLoadState) {
         case MENU_FILE_WAIT:
-            isLoaded = mFile.mFileLoadState == 5;
+            isLoaded = mFile.mFileLoadState == FILE_LOAD_LOADED;
             if (isLoaded != FALSE) {
                 header = (struct MenuChunk *) mFile.mData;
                 mChunk = header;

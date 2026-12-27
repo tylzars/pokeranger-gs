@@ -86,10 +86,10 @@ void CFieldChargeState::Enter(CFieldContext *contextArg) {
     windowPosition = 1;
     if (gauge >= gaugeMax) {
         messageWindow->StartMessage(0x100010e, 0x18, 0, windowPosition, 0, TRUE, 1, FALSE);
-        nextState = 0;
+        nextState = CHARGE_STATE_WAIT_REFUSAL;
     } else {
         messageWindow->StartMessage(0x100010e, 0x17, 0, windowPosition, 0, TRUE, 1, FALSE);
-        nextState = 1;
+        nextState = CHARGE_STATE_WAIT_CHOICE;
     }
     mState = nextState;
     gSaveData.SetSceneArg(0, (s16) mPokemon->mPokemonId);
@@ -140,15 +140,15 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
     MessageWindow *messageWindow = &gMessageWindow;
 
     switch (mState) {
-        case 0:
+        case CHARGE_STATE_WAIT_REFUSAL:
             if (messageWindow->IsMessageActive() != 0) {
                 return;
             }
             messageWindow->CloseMessageWindow();
-            mState = 13;
+            mState = CHARGE_STATE_END;
             mPokemon->mDrawImp.ClearOutline();
             break;
-        case 1:
+        case CHARGE_STATE_WAIT_CHOICE:
             if (messageWindow->IsMessageActive() != 0) {
                 return;
             }
@@ -156,28 +156,28 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                mState = 2;
+                mState = CHARGE_STATE_LOAD;
             } else {
-                mState = 13;
+                mState = CHARGE_STATE_END;
             }
             messageWindow->CloseMessageWindow();
             mPokemon->mDrawImp.ClearOutline();
             break;
-        case 2:
+        case CHARGE_STATE_LOAD:
             ResetActorDataLoader(&mActorDataLoader);
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon->mData->mFileId, 0x38, 5, 0, 0, 0, 0, 0,
                                            0) != FALSE) {
-                mState = 3;
+                mState = CHARGE_STATE_WAIT_LOAD;
             }
             break;
-        case 3:
+        case CHARGE_STATE_WAIT_LOAD:
             if (mActorDataLoader.UpdateLoad() == FALSE) {
                 return;
             }
             mActorData = mActorDataLoader.mData;
-            mState = 4;
+            mState = CHARGE_STATE_ADD_ACTOR;
             break;
-        case 4:
+        case CHARGE_STATE_ADD_ACTOR:
             mActor = gFieldEventActorManage.AddActor(NULL, TRUE);
             mActor->SetPosition(mPokemon->GetPosition());
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
@@ -194,22 +194,22 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             context->mCamera.mTargetActor = NULL;
             context->mCamera.mMoveFrameCount = 0;
             context->mCamera.MoveTo(*mActor->GetPosition(), 30);
-            mState = 5;
+            mState = CHARGE_STATE_WAIT_CAMERA;
             break;
-        case 5:
+        case CHARGE_STATE_WAIT_CAMERA:
             if (IsCameraMoveDone(context)) {
-                mState = 6;
+                mState = CHARGE_STATE_POKEMON_APPEAR;
             }
             break;
-        case 6:
+        case CHARGE_STATE_POKEMON_APPEAR:
             mPokemon->StartPokemonStream();
             mPokemon->Disable();
             mActor->Enable();
             mActor->SetAnim(8, 0);
             mWaitFrames = 0;
-            mState = 7;
+            mState = CHARGE_STATE_WAIT_POSE;
             break;
-        case 7:
+        case CHARGE_STATE_WAIT_POSE:
             if (!mActor->mAnimPlayer.IsAnimEnded()) {
                 if (mActor->mAnimPlayer.mLoops == FALSE) {
                     return;
@@ -222,9 +222,9 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mNewGaugeValue = context->GetGauge(-1) + GetGaugeRecovery(mFieldMoveLevel);
             context->mPlayerGauge->SetGaugeValueWithEffect(mFieldMoveLevel, mNewGaugeValue);
             gSoundManager.StartSeqArc(SE_COM_CHARGE_01);
-            mState = 8;
+            mState = CHARGE_STATE_WAIT_GAUGE;
             break;
-        case 8:
+        case CHARGE_STATE_WAIT_GAUGE:
             if (context->mPlayerGauge->IsValueEffectPlaying() != 0) {
                 return;
             }
@@ -234,42 +234,42 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->Disable();
             mPokemon->SetAnim(1, 0);
             gSoundManager.StopSeqArc(SE_COM_CHARGE_01, 0);
-            mState = 9;
+            mState = CHARGE_STATE_CAMERA_BACK;
             break;
-        case 9:
+        case CHARGE_STATE_CAMERA_BACK:
             context->mCamera.MoveTo(*context->GetPlayer(-1)->GetPosition(), 30);
-            mState = 10;
+            mState = CHARGE_STATE_WAIT_CAMERA_BACK;
             break;
-        case 10:
+        case CHARGE_STATE_WAIT_CAMERA_BACK:
             if (!IsCameraMoveDone(context)) {
                 return;
             }
             context->mCamera.mTargetActor = context->GetPlayer(-1);
             context->mCamera.mMoveFrameCount = 0;
-            mState = 11;
+            mState = CHARGE_STATE_WAIT_MESSAGE;
             break;
-        case 11:
+        case CHARGE_STATE_WAIT_MESSAGE:
             if (messageWindow->IsMessageActive() != 0) {
                 return;
             }
             messageWindow->CloseMessageWindow();
             if (mPokemon == NULL) {
-                mState = 13;
+                mState = CHARGE_STATE_END;
                 return;
             }
             mActor->Disable();
             mPokemon->Enable();
             mPokemon->StartLeavingView(context->mCamera.mCenter);
-            mState = 12;
+            mState = CHARGE_STATE_WAIT_LEAVE;
             break;
-        case 12:
+        case CHARGE_STATE_WAIT_LEAVE:
             if (IsActorLeaving(mPokemon)) {
                 return;
             }
             mRemovesPokemon = TRUE;
-            mState = 13;
+            mState = CHARGE_STATE_END;
             break;
-        case 13:
+        case CHARGE_STATE_END:
             context->mNextStateId = 1;
             context->mNextStateArg = 0;
             break;

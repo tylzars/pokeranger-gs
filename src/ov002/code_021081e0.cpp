@@ -110,7 +110,7 @@ void CFieldUpperSingle::InitDisplay() {
 }
 
 void CFieldUpperSingle::InitScreen() {
-    mLoadStep = 0;
+    mLoadStep = SINGLE_SCREEN_LOAD_START;
     mMenuNumber = gSaveData.GetSceneArg(0);
     mNewButtonIndex = gSaveData.GetSceneArg(1) - 1;
     mNewButtonFrames = 0;
@@ -124,12 +124,12 @@ s32 CFieldUpperSingle::LoadScreen() {
     s32 markedMask;
 
     switch (mLoadStep) {
-        case 0:
+        case SINGLE_SCREEN_LOAD_START:
             mMenuManager.Init(1, 0);
             mMenuManager.StartLoadMenu(1, mMenuNumber + 0x135c, 0, 0, 0, 1, 0);
-            mLoadStep = 1;
+            mLoadStep = SINGLE_SCREEN_LOAD_MENU;
             return 0;
-        case 1:
+        case SINGLE_SCREEN_LOAD_MENU:
             if (mMenuManager.AdvanceMenuLoad() != FALSE) {
                 if (mMenuNumber == 6) {
                     mMarkedButtonMask = 0;
@@ -183,11 +183,11 @@ s32 CFieldUpperSingle::LoadScreen() {
                         mMenuManager.SetButtonAnimation(1, 5, 6);
                     }
                 }
-                mLoadStep = 2;
+                mLoadStep = SINGLE_SCREEN_LOAD_DONE;
                 return 1;
             }
             break;
-        case 2:
+        case SINGLE_SCREEN_LOAD_DONE:
             return 1;
     }
     return 0;

@@ -100,7 +100,7 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
     MtxFx33 rotation;
 
     player = context->GetPlayer(-1);
-    if (player->mMoveState == 3) {
+    if (player->mMoveState == PLAYER_MOVE_KNOCKBACK) {
         return FALSE;
     }
     barLength = mTouchRect.mX - GetPosition()->mX;

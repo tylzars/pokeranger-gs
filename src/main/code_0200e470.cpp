@@ -327,7 +327,7 @@ BOOL CActorDataManage::UpdateRequests() {
             mState = 1;
             break;
         case 1:
-            isLoaded = mFile.mFileLoadState == 5;
+            isLoaded = mFile.mFileLoadState == FILE_LOAD_LOADED;
             if (isLoaded != FALSE) {
                 mPendingFreeData = CreateData(&mFile, request->mKindMask, request->mLoadFlags | 0x10, request->mBuffer,
                                               request->mBufferSize, request->mCharVramAddress, request->mCharArg,

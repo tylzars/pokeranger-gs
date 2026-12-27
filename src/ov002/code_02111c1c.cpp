@@ -288,12 +288,12 @@ void CCommuFieldTargetClearState::OnFieldEvent(s32 event, void *source) {
     switch (event) {
         case 2:
             break;
-        case 3:
+        case FIELD_EVENT_LINE_RELEASED:
             break;
-        case 0:
+        case FIELD_EVENT_POKEMON_TOUCHED:
             mIsPokemonTouched = TRUE;
             break;
-        case 1:
+        case FIELD_EVENT_TARGET_TOUCHED:
             if (IsSelectionAllowed() != TRUE) {
                 return;
             }

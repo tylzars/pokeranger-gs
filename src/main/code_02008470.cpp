@@ -387,7 +387,7 @@ void PaletteFiles::UploadRowByFileId(BOOL isObj, s32 screen, s32 row, s32 fileId
     index = 0;
     file = mFiles;
     do {
-        isLoaded = file->mFileLoadState == 5;
+        isLoaded = file->mFileLoadState == FILE_LOAD_LOADED;
         if (isLoaded != FALSE && fileId == file->mFileId) {
             UploadFileRow(index, isObj, screen, row);
             return;
@@ -407,7 +407,7 @@ void PaletteFiles::UploadFileRow(s32 index, BOOL isObj, s32 screen, s32 row) {
     NNSG2dPaletteData *palette;
 
     file = &mFiles[index];
-    isLoaded = file->mFileLoadState == 5;
+    isLoaded = file->mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded == FALSE) {
         return;
     }

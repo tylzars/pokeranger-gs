@@ -44,7 +44,7 @@ static inline void setPosition(Vec2 *pos, s32 x, s32 y) {
 void CDownloadMissionStartScene::LoadResource() {
     SaveData *saveData = &gSaveData;
     mMissionIndex = gSaveData.GetBlock()->mChapter - 0x2d;
-    gSaveData.GetBlock()->mRideKind = -1;
+    gSaveData.GetBlock()->mRideKind = PLAYER_RIDE_NONE;
     for (s32 i = 0; i < 4; i++) {
         saveData->ClearParty(i);
     }

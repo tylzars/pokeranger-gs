@@ -210,7 +210,7 @@ s32 MovePokemonToRoamCenterSyscall(struct WildPokemonValueSyscallArgs *args) {
     pokemon->StartMoveBySpeed(center, speed);
     pokemon->mTargetPosition.mX = center->mX;
     pokemon->mTargetPosition.mY = center->mY;
-    pokemon->mMoveCommand = 2;
+    pokemon->mMoveCommand = POKEMON_ACTION_MOVE;
     pokemon->StartAction(POKEMON_ACTION_MOVE);
     return 0;
 }
@@ -477,7 +477,7 @@ s32 GetClearPokemonSpotDigitSyscall(s32 *args) {
 s32 StartTargetShakeSyscall(struct TargetShakeSyscallArgs *args) {
     TargetClearEffects *effects = &gFieldTargetClearState.mWork.mEffects;
 
-    effects->mShakeRequest = 1;
+    effects->mShakeRequest = TARGET_SHAKE_REQUEST_SCRIPT;
     effects->mIsShaking = FALSE;
     effects->mShakes[1].mState = TARGET_SHAKE_START;
     effects->mShakes[1].mAmplitude = args->mAmplitude;
@@ -489,7 +489,7 @@ s32 StartTargetShakeSyscall(struct TargetShakeSyscallArgs *args) {
 s32 StartTargetHitShakeSyscall(struct TargetShakeSyscallArgs *args) {
     TargetClearEffects *effects = &gFieldTargetClearState.mWork.mEffects;
 
-    effects->mShakeRequest = 2;
+    effects->mShakeRequest = TARGET_SHAKE_REQUEST_HIT;
     effects->mShakes[2].mAmplitude = args->mAmplitude;
     effects->mShakes[2].mTimer = args->mTimer;
     effects->mShakes[2].mDirection = args->mDirection;

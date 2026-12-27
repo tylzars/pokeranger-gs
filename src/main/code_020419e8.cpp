@@ -31,13 +31,13 @@ s32 CCaptureBG::Load(s32 charFileId, s32 paletteFileId) {
     mColor = 0x7fff;
     mLoadState = isCharDone;
     charState = mCharFile.mFileLoadState;
-    if (charState == 5) {
+    if (charState == FILE_LOAD_LOADED) {
         isCharDone = TRUE;
     }
     if (isCharDone == FALSE) {
         return charState;
     }
-    isPaletteDone = mPaletteFile.mFileLoadState == 5;
+    isPaletteDone = mPaletteFile.mFileLoadState == FILE_LOAD_LOADED;
     if (isPaletteDone == FALSE) {
         return isPaletteDone;
     }
@@ -117,11 +117,11 @@ void CCaptureBG::Update() {
         default:
             return;
         case CAPTURE_BG_STATE_LOADING:
-            isCharDone = mCharFile.mFileLoadState == 5;
+            isCharDone = mCharFile.mFileLoadState == FILE_LOAD_LOADED;
             if (!isCharDone) {
                 return;
             }
-            isPaletteDone = mPaletteFile.mFileLoadState == 5;
+            isPaletteDone = mPaletteFile.mFileLoadState == FILE_LOAD_LOADED;
             if (!isPaletteDone) {
                 return;
             }

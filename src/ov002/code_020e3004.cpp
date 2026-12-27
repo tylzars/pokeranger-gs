@@ -60,13 +60,13 @@ void CFieldToSignState::Enter(CFieldContext *context) {
     CFieldUpper *upper;
     CFieldPlayer *player;
 
-    mState = 0;
+    mState = TO_SIGN_STATE_LOAD;
     mTimer = 0;
     context->mActiveFlags = 0xcbaff;
     if (gSaveData.GetSaveValue(0xf) != 0) {
         gScreenFaders.StartFadeOut(0, 0x1e, 2);
         gScreenFaders.StartFadeOut(1, 0x1e, 2);
-        mState = 5;
+        mState = TO_SIGN_STATE_WAIT_FADE;
     }
     upper = context->mUpper;
     upper->mIsReturnTimed = FALSE;
@@ -82,23 +82,23 @@ void CFieldToSignState::Leave(CFieldContext *context) {
 void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
 
     switch (mState) {
-        case 0:
+        case TO_SIGN_STATE_LOAD:
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             if (!gSaveData.GetPlayerSex()) {
                 mActorDataLoader.StartLoad(&context->mStateDataManage, 0x6ab, 0x6001, 5, 0, 0, 0, 0, 0, 0);
             } else {
                 mActorDataLoader.StartLoad(&context->mStateDataManage, 0x6b6, 0x6001, 5, 0, 0, 0, 0, 0, 0);
             }
-            mState = 1;
+            mState = TO_SIGN_STATE_WAIT_LOAD;
             break;
-        case 1:
+        case TO_SIGN_STATE_WAIT_LOAD:
             if (mActorDataLoader.UpdateLoad() == FALSE) {
                 break;
             }
             mActorData = mActorDataLoader.mData;
-            mState = 2;
+            mState = TO_SIGN_STATE_ADD_ACTOR;
             break;
-        case 2: {
+        case TO_SIGN_STATE_ADD_ACTOR: {
             mActor = gFieldEventActorManage.AddActor(NULL, TRUE);
 
             struct Vec2 *position = context->GetPlayer(-1)->GetPosition();
@@ -112,18 +112,18 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             gSoundManager.LoadGroup(GRP_COM_SIGN_POSE_01);
             gSoundManager.StartSeqArc(SE_COM_SIGN_POSE_01);
             mTimer = !gSaveData.GetPlayerSex() ? 13 : 10;
-            mState = 3;
+            mState = TO_SIGN_STATE_POSE_DELAY;
             break;
         }
-        case 3:
+        case TO_SIGN_STATE_POSE_DELAY:
             if (--mTimer != 0) {
                 break;
             }
             mActor->SetAnim(0x2000, 0);
             mActor->mFieldFlags |= FIELD_ACTOR_ANIM_LOCKED;
-            mState = 4;
+            mState = TO_SIGN_STATE_WAIT_POSE;
             break;
-        case 4:
+        case TO_SIGN_STATE_WAIT_POSE:
             if (!mActor->mAnimPlayer.IsAnimEnded()) {
                 break;
             }
@@ -133,9 +133,9 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             gSoundManager.StartSeqArc(SE_COM_SIGN_JUMP_01);
             gScreenFaders.StartFadeOut(0, 15, 2);
             gScreenFaders.StartFadeOut(1, 15, 2);
-            mState = 5;
+            mState = TO_SIGN_STATE_WAIT_FADE;
             break;
-        case 5:
+        case TO_SIGN_STATE_WAIT_FADE:
             if (gScreenFaders.IsFading(0) != 0) {
                 break;
             }

@@ -61,12 +61,12 @@ void CFieldPokePortState::Enter(CFieldContext *context) {
     mNpcActor = npcActor;
     mSpeakerActor = npcActor;
     if (mPokemonCount != 0) {
-        mState = 0;
+        mState = POKE_PORT_STATE_WAIT_CAMERA;
         mPokemons = (struct PokePortPokemon *) AllocMemory(mPokemonCount * 0x1c, 4);
         speaker = mSpeakerActor;
         context->mCamera.MoveTo(*speaker->GetPosition(), 0x14);
     } else {
-        mState = 0x23;
+        mState = POKE_PORT_STATE_END;
         mPokemons = NULL;
     }
     mBackButton = NULL;
@@ -108,27 +108,27 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
     CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
 
     switch (mState) {
-        case 0:
+        case POKE_PORT_STATE_WAIT_CAMERA:
             if (IsCameraMoveDone(context)) {
-                mState = 1;
+                mState = POKE_PORT_STATE_GREET;
             }
             return;
-        case 1:
+        case POKE_PORT_STATE_GREET:
             messageWindow->SetName(0x100010b, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x60, 0, 1, 0, TRUE, 1, FALSE);
             mSpeakerActor->SetFacingAngle(0);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
-            mState = 2;
+            mState = POKE_PORT_STATE_WAIT_GREET;
             return;
-        case 2:
+        case POKE_PORT_STATE_WAIT_GREET:
             if (messageWindow->IsMessageActive()) {
                 return;
             }
             messageWindow->CloseMessageWindow();
             mSpeakerActor->mDrawImp.ClearOutline();
-            mState = 3;
+            mState = POKE_PORT_STATE_WAIT_STAND_IN;
             return;
-        case 3: {
+        case POKE_PORT_STATE_WAIT_STAND_IN: {
             if (!mActorDataLoader.UpdateLoad()) {
                 return;
             }
@@ -141,45 +141,45 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mSpeakerActor->Disable();
             mSpeakerActor = standIn;
             mTimer = 0x3c;
-            mState = 5;
+            mState = POKE_PORT_STATE_SIGNAL_ANIM;
             return;
         }
-        case 4:
+        case POKE_PORT_STATE_STAND_IN_DELAY:
             if (mTimer-- <= 0) {
-                mState = 5;
+                mState = POKE_PORT_STATE_SIGNAL_ANIM;
             }
             return;
-        case 5:
+        case POKE_PORT_STATE_SIGNAL_ANIM:
             mSpeakerActor->SetAnim(0x20, 0);
             mTimer = 0x58;
-            mState = 6;
+            mState = POKE_PORT_STATE_WAIT_SIGNAL;
             return;
-        case 6:
+        case POKE_PORT_STATE_WAIT_SIGNAL:
             if (mTimer-- > 0) {
                 return;
             }
             mTimer = 0x5a;
             gSoundManager.StartSeqArc(SE_EVE_TORINEESAN);
-            mState = 7;
+            mState = POKE_PORT_STATE_CALL_DELAY;
             return;
-        case 7:
+        case POKE_PORT_STATE_CALL_DELAY:
             if (mTimer-- <= 0) {
-                mState = 8;
+                mState = POKE_PORT_STATE_FADE_OUT;
             }
             return;
-        case 8:
+        case POKE_PORT_STATE_FADE_OUT:
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gSoundManager.StopSeqArc(SE_EVE_TORINEESAN, 0x1e);
-            mState = 9;
+            mState = POKE_PORT_STATE_WAIT_FADE_OUT;
             return;
-        case 9:
+        case POKE_PORT_STATE_WAIT_FADE_OUT:
             if (gScreenFaders.IsFading(0)) {
                 return;
             }
             mSpeakerActor->SetAnim(1, 0);
-            mState = 10;
+            mState = POKE_PORT_STATE_ADD_POKEMON;
             return;
-        case 10: {
+        case POKE_PORT_STATE_ADD_POKEMON: {
             gBinaryFileLoadManage->SetAsync(0, "FieldPokePortState.cpp", 0xdc, __FUNCTION__);
             for (s32 i = 0; i < mPokemonCount; i++) {
                 s32 portId = gSaveData.GetPokePortId(i);
@@ -220,17 +220,17 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             context->mActiveFlags = 0xcb2cf;
             context->mCamera.MoveTo(Vec2WithConstructors(0x19a000, 0x82000), 0x14);
             context->GetPlayer(-1)->mMover.StartMoveByFrames(&Vec2WithConstructors(0x140000, 0xaa000), 0x14);
-            mState = 11;
+            mState = POKE_PORT_STATE_WAIT_CAMERA_PORT;
             return;
         }
-        case 11:
+        case POKE_PORT_STATE_WAIT_CAMERA_PORT:
             if (!IsCameraMoveDone(context)) {
                 return;
             }
             context->GetPlayer(-1)->SetFacingAngle(0);
-            mState = 12;
+            mState = POKE_PORT_STATE_FADE_IN;
             return;
-        case 12:
+        case POKE_PORT_STATE_FADE_IN:
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
             for (s32 i = 0; i < mPokemonCount; i++) {
                 CFieldActor *movingActor = gFieldEventActorManage.FindActor(i + 0x80);
@@ -238,46 +238,46 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                     &Vec2WithConstructors((i / 2 * 0x34 + 0x154 + i % 2 * 0x1e) << 12, (i % 2 * 0x30 + 0x5c) << 12),
                     0x2000);
             }
-            mState = 13;
+            mState = POKE_PORT_STATE_WAIT_FADE_IN;
             return;
-        case 13:
+        case POKE_PORT_STATE_WAIT_FADE_IN:
             if (!gScreenFaders.IsFading(0)) {
-                mState = 14;
+                mState = POKE_PORT_STATE_WAIT_WALK_IN;
             }
             return;
-        case 14:
+        case POKE_PORT_STATE_WAIT_WALK_IN:
             for (s32 i = 0; i < mPokemonCount; i++) {
                 CFieldActor *walkingActor = gFieldEventActorManage.FindActor(i + 0x80);
                 if (!walkingActor->IsMoving()) {
                     walkingActor->SetAnim(1, 0);
                     if (i == mPokemonCount - 1) {
-                        mState = 15;
+                        mState = POKE_PORT_STATE_ASK_PICK;
                     }
                 }
             }
             return;
-        case 15:
+        case POKE_PORT_STATE_ASK_PICK:
             if (mTimer-- > 0) {
                 return;
             }
             messageWindow->SetName(0x100010b, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x61, 0, 1, 0, TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
-            mState = 16;
+            mState = POKE_PORT_STATE_WAIT_ASK;
             return;
-        case 16:
+        case POKE_PORT_STATE_WAIT_ASK:
             if (messageWindow->IsMessageActive()) {
                 return;
             }
             messageWindow->CloseMessageWindow();
             mSpeakerActor->mDrawImp.ClearOutline();
-            mState = 17;
+            mState = POKE_PORT_STATE_PICK;
             return;
-        case 17: {
+        case POKE_PORT_STATE_PICK: {
             if (gKeyInput.GetPadKey()->GetPressedKeys(2)) {
                 gSoundManager.StartSeqArc(SE_COM_CLOSE_01);
                 mBackButton->SetAnim(2, 0);
-                mState = 27;
+                mState = POKE_PORT_STATE_CLOSE;
                 return;
             }
             if (!touchPanel->mPressed) {
@@ -286,7 +286,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             if (touchPanel->mX > 0xe6 && touchPanel->mY < 0x1a) {
                 gSoundManager.StartSeqArc(SE_COM_CLOSE_01);
                 mBackButton->SetAnim(2, 0);
-                mState = 27;
+                mState = POKE_PORT_STATE_CLOSE;
                 return;
             }
             struct Vec2 worldPosition;
@@ -300,21 +300,21 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                     gSaveData.SetSceneArg(1, 0);
                     context->mUpper->mUsesFade = TRUE;
                     context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_POKEMON, 0, 1, 0);
-                    mState = 18;
+                    mState = POKE_PORT_STATE_ASK_TAKE;
                     return;
                 }
             }
             return;
         }
-        case 18:
+        case POKE_PORT_STATE_ASK_TAKE:
             messageWindow->SetName(0x100010b, 0x5a);
             messageWindow->SetMessageParam(0, mPokemons[mSelectedIndex].mBrowserNumber);
             messageWindow->StartMessage(0x10000ae, 0x62, 0, 1, 0, TRUE, 1, FALSE);
             mSelectedActor->StartOutlineFlash(0x7e08, -1);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
-            mState = 19;
+            mState = POKE_PORT_STATE_WAIT_ANSWER;
             return;
-        case 19:
+        case POKE_PORT_STATE_WAIT_ANSWER:
             if (messageWindow->IsMessageActive()) {
                 return;
             }
@@ -323,10 +323,10 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             }
             mTimer = 0x14;
             if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
-                mState = 20;
+                mState = POKE_PORT_STATE_TAKE_MESSAGE;
                 mHasTakenPokemon = TRUE;
             } else {
-                mState = 15;
+                mState = POKE_PORT_STATE_ASK_PICK;
             }
             messageWindow->CloseMessageWindow();
             mSelectedActor->mDrawImp.ClearOutline();
@@ -334,7 +334,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->mDrawImp.ClearOutline();
             context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_NORMAL, 0, 1, 0);
             return;
-        case 20:
+        case POKE_PORT_STATE_TAKE_MESSAGE:
             if (mTimer-- > 0) {
                 return;
             }
@@ -342,21 +342,21 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             messageWindow->SetMessageParam(0, mPokemons[mSelectedIndex].mBrowserNumber);
             messageWindow->StartMessage(0x10000ae, 0x63, 0, 1, 0, TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
-            mState = 21;
+            mState = POKE_PORT_STATE_WAIT_TAKE;
             return;
-        case 21:
+        case POKE_PORT_STATE_WAIT_TAKE:
             if (messageWindow->IsMessageActive()) {
                 return;
             }
             messageWindow->CloseMessageWindow();
-            mState = 22;
+            mState = POKE_PORT_STATE_WAIT_POKEMON_MOVE;
             mSpeakerActor->mDrawImp.ClearOutline();
             mSelectedActor->StartMoveBySpeed(&Vec2WithConstructors(0x10e000, 0x96000), 0x2000);
             mSelectedActor->SetFacingMode(1, NULL);
             mSelectedActor->SetAnim(2, 0);
             gSoundManager.StartStreamTwin(mPokemons[mSelectedIndex].mBrowserNumber, 0x40);
             return;
-        case 22:
+        case POKE_PORT_STATE_WAIT_POKEMON_MOVE:
             if (mSelectedActor->IsMoving()) {
                 return;
             }
@@ -364,57 +364,57 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mSelectedActor->Disable();
             mPokemons[mSelectedIndex].mPickOrder = mPokemonCount - mRemainingCount;
             if (--mRemainingCount == 0) {
-                mState = 25;
+                mState = POKE_PORT_STATE_NONE_LEFT;
                 return;
             }
             if (mPokemonCount - mRemainingCount + gSaveData.GetPartyCount(-1) >= 7) {
-                mState = 23;
+                mState = POKE_PORT_STATE_PARTY_FULL;
                 return;
             }
             mTimer = 0;
-            mState = 15;
+            mState = POKE_PORT_STATE_ASK_PICK;
             return;
-        case 23:
+        case POKE_PORT_STATE_PARTY_FULL:
             messageWindow->SetName(0x100010b, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x64, 0, 1, 0, TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
-            mState = 24;
+            mState = POKE_PORT_STATE_WAIT_PARTY_FULL;
             return;
-        case 24:
+        case POKE_PORT_STATE_WAIT_PARTY_FULL:
             if (messageWindow->IsMessageActive()) {
                 return;
             }
             messageWindow->CloseMessageWindow();
             mSpeakerActor->mDrawImp.ClearOutline();
-            mState = 27;
+            mState = POKE_PORT_STATE_CLOSE;
             return;
-        case 25:
+        case POKE_PORT_STATE_NONE_LEFT:
             messageWindow->SetName(0x100010b, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x5d, 0, 1, 0, TRUE, 1, FALSE);
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
-            mState = 26;
+            mState = POKE_PORT_STATE_WAIT_NONE_LEFT;
             return;
-        case 26:
+        case POKE_PORT_STATE_WAIT_NONE_LEFT:
             if (messageWindow->IsMessageActive()) {
                 return;
             }
             messageWindow->CloseMessageWindow();
             mSpeakerActor->mDrawImp.ClearOutline();
-            mState = 27;
+            mState = POKE_PORT_STATE_CLOSE;
             return;
-        case 27:
-            mState = 28;
+        case POKE_PORT_STATE_CLOSE:
+            mState = POKE_PORT_STATE_LEAVE_FADE_OUT;
             return;
-        case 28:
+        case POKE_PORT_STATE_LEAVE_FADE_OUT:
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            mState = 29;
+            mState = POKE_PORT_STATE_WAIT_LEAVE_FADE;
             return;
-        case 29:
+        case POKE_PORT_STATE_WAIT_LEAVE_FADE:
             if (!gScreenFaders.IsFading(0)) {
-                mState = 30;
+                mState = POKE_PORT_STATE_JOIN_PARTY;
             }
             return;
-        case 30:
+        case POKE_PORT_STATE_JOIN_PARTY:
             gFieldEventActorManage.RemoveAllActors();
             context->mStateDataManage.DeleteAllData();
             mSpeakerActor->SetFacingAngle(0x4000);
@@ -477,23 +477,23 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mSpeakerActor = mNpcActor;
             mSpeakerActor->SetFacingAngle(0x4000);
             mSpeakerActor->Enable();
-            mState = 31;
+            mState = POKE_PORT_STATE_WAIT_CAMERA_BACK;
             return;
-        case 31:
+        case POKE_PORT_STATE_WAIT_CAMERA_BACK:
             if (!IsCameraMoveDone(context)) {
                 return;
             }
             context->mCamera.mTargetActor = context->GetPlayer(-1);
             context->mCamera.mMoveFrameCount = 0;
             gScreenFaders.StartFadeIn(0, 0x1e, 1);
-            mState = 32;
+            mState = POKE_PORT_STATE_WAIT_RETURN_FADE;
             return;
-        case 32:
+        case POKE_PORT_STATE_WAIT_RETURN_FADE:
             if (!gScreenFaders.IsFading(0)) {
-                mState = 33;
+                mState = POKE_PORT_STATE_FAREWELL;
             }
             return;
-        case 33:
+        case POKE_PORT_STATE_FAREWELL:
             messageWindow->SetName(0x100010b, 0x5a);
             if (mHasTakenPokemon) {
                 messageWindow->StartMessage(0x10000ae, 0x65, 0, 1, 0, TRUE, 1, FALSE);
@@ -501,17 +501,17 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 messageWindow->StartMessage(0x10000ae, 0x66, 0, 1, 0, TRUE, 1, FALSE);
             }
             mSpeakerActor->StartOutlineFlash(0x3f9, -1);
-            mState = 34;
+            mState = POKE_PORT_STATE_WAIT_FAREWELL;
             return;
-        case 34:
+        case POKE_PORT_STATE_WAIT_FAREWELL:
             if (messageWindow->IsMessageActive()) {
                 return;
             }
             messageWindow->CloseMessageWindow();
             mSpeakerActor->mDrawImp.ClearOutline();
-            mState = 35;
+            mState = POKE_PORT_STATE_END;
             return;
-        case 35:
+        case POKE_PORT_STATE_END:
             context->mActiveFlags = 0xffefcfff;
             if (!gSaveData.GetBlock()->mIsPartyHidden && !gSaveData.GetBlock()->mIsPartyAbsorbed) {
                 gFieldPartyManage.SetAbsorbing(FALSE,

@@ -191,7 +191,7 @@ s32 LoadedMessageFile::GetMessageCount() {
 }
 
 static inline BOOL IsMessageFileLoaded(struct LoadedMessageFile *file) {
-    return file->mFile.mFileLoadState == 5;
+    return file->mFile.mFileLoadState == FILE_LOAD_LOADED;
 }
 
 BOOL LoadedMessageFile::TryFinishLoad() {

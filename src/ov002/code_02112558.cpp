@@ -53,7 +53,7 @@ void CCommuFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CField
         return;
     }
     player = context->GetPlayer(-1);
-    if (player && player->mMoveState == 3) {
+    if (player && player->mMoveState == PLAYER_MOVE_KNOCKBACK) {
         return;
     }
     if (context->mStateId != 1) {

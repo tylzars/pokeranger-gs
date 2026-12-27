@@ -49,7 +49,7 @@ void CFieldTargetObjectThrowRock::UpdateLocally(CFieldContext *context, CCommuDa
     state = mState;
     frames = fieldContext->mFramesPerUpdate;
     switch (state) {
-        case 0:
+        case TARGET_STATE_IDLE:
             step = mThrowStep;
             switch (step) {
                 case 0:
@@ -69,15 +69,15 @@ void CFieldTargetObjectThrowRock::UpdateLocally(CFieldContext *context, CCommuDa
                     if (CheckFlightEnd(fieldContext) == TRUE) {
                         mThrowStep = 0;
                         mWaitFrames = 0;
-                        SetState(1, 0x1c3);
+                        SetState(TARGET_STATE_TURNING_ON, 0x1c3);
                     }
                     break;
             }
             break;
-        case 1:
+        case TARGET_STATE_TURNING_ON:
             isAnimDone = mAnimPlayer.mCommandPos == NULL;
             if (isAnimDone != FALSE) {
-                SetState(0, -1);
+                SetState(TARGET_STATE_IDLE, -1);
                 SetPosition(&mStartPosition);
             }
             break;
@@ -120,7 +120,7 @@ BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {
     reach = radius + player->mCollisionRadius;
     if (ComputeApproxLength(diffX, diffY) <= reach) {
         mMover.HoldPosition();
-        if (player->mMoveState != 3) {
+        if (player->mMoveState != PLAYER_MOVE_KNOCKBACK) {
             damage = mPlacementValue3;
             if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
                 StartSeqArcByDistance(SE_COM_DAMAGE_01);

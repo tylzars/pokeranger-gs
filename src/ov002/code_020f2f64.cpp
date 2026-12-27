@@ -59,23 +59,23 @@ void CFieldTargetObjectElectricFloor::UpdateCycle(CFieldContext *context) {
 
     state = mState;
     switch (state) {
-        case 0:
+        case ELECTRIC_FLOOR_STATE_WAIT:
             mapFrames = gSaveData.GetBlock()->mMapFrames;
             if (mapFrames < mPlacementValue3) {
                 return;
             }
             mCycleStartFrame = mapFrames;
             AddEffect(0x2c, 0x1e);
-            SetState(1, -1);
+            SetState(ELECTRIC_FLOOR_STATE_WARN, -1);
             break;
-        case 1:
+        case ELECTRIC_FLOOR_STATE_WARN:
             if ((u32) GetCycleFrames() < 0x1e) {
                 return;
             }
             AddEffect(0x2d, mPlacementValue2);
-            SetState(2, -1);
+            SetState(ELECTRIC_FLOOR_STATE_HURT, -1);
             break;
-        case 2:
+        case ELECTRIC_FLOOR_STATE_HURT:
             if (GetCycleFrames() < mHurtEndFrame) {
                 CheckPlayerHit(context, mHurtEndFrame - GetCycleFrames());
                 return;
@@ -83,15 +83,15 @@ void CFieldTargetObjectElectricFloor::UpdateCycle(CFieldContext *context) {
             if (mIsHitSoundOn == TRUE) {
                 gSoundManager.StopSeqArc(SE_FLD_THUNDER_02, 0);
             }
-            SetState(3, -1);
+            SetState(ELECTRIC_FLOOR_STATE_REST, -1);
             break;
-        case 3:
+        case ELECTRIC_FLOOR_STATE_REST:
             if (GetCycleFrames() < mCycleFrameCount) {
                 return;
             }
             mCycleStartFrame = gSaveData.GetBlock()->mMapFrames;
             AddEffect(0x2c, 0x1e);
-            SetState(1, -1);
+            SetState(ELECTRIC_FLOOR_STATE_WARN, -1);
             break;
     }
 }
@@ -108,7 +108,7 @@ BOOL CFieldTargetObjectElectricFloor::CheckPlayerHit(CFieldContext *context, s32
 
     frames = hurtFrames;
     player = context->GetPlayer(-1);
-    if (player->mMoveState == 3) {
+    if (player->mMoveState == PLAYER_MOVE_KNOCKBACK) {
         return FALSE;
     }
     playerPosition = player->GetPosition();
@@ -186,19 +186,19 @@ void CFieldTargetObjectElectricFloor::SyncCycle() {
         mCycleStartFrame = mapFrames - cycleFrame;
         if (cycleFrame < 0x1e) {
             AddEffect(0x2c, 0x1e - cycleFrame);
-            SetState(1, -1);
+            SetState(ELECTRIC_FLOOR_STATE_WARN, -1);
             return;
         }
         hurtEndFrame = mHurtEndFrame;
         if (cycleFrame < hurtEndFrame) {
             AddEffect(0x2d, hurtEndFrame - cycleFrame);
-            SetState(2, -1);
+            SetState(ELECTRIC_FLOOR_STATE_HURT, -1);
             return;
         }
-        SetState(3, -1);
+        SetState(ELECTRIC_FLOOR_STATE_REST, -1);
         return;
     }
-    SetState(0, -1);
+    SetState(ELECTRIC_FLOOR_STATE_WAIT, -1);
 }
 
 CFieldTargetObjectElectricFloor::~CFieldTargetObjectElectricFloor() {}

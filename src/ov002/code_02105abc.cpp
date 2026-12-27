@@ -34,7 +34,7 @@
 s32 FieldMapScript::RunEnter() {
     BOOL isLoaded;
 
-    isLoaded = mScript.mFileLoadState == 5;
+    isLoaded = mScript.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded == FALSE) {
         return 1;
     }
@@ -45,7 +45,7 @@ s32 FieldMapScript::RunEnter() {
 s32 FieldMapScript::RunReturn() {
     BOOL isLoaded;
 
-    isLoaded = mScript.mFileLoadState == 5;
+    isLoaded = mScript.mFileLoadState == FILE_LOAD_LOADED;
     if (isLoaded == FALSE) {
         return 1;
     }

@@ -987,7 +987,7 @@ static inline s32 GetPlayerStateKind(s32 aid) {
 }
 
 void CCommuDataManager::SavePlayerPosition(s32 aid) {
-    if (GetPlayerStateKind(aid) != 9) {
+    if (GetPlayerStateKind(aid) != PLAYER_MOVE_CLEAR_OBJECT) {
         struct CommuPlayer *player = &gCommuData.mPlayers[aid];
 
         player->mSavedX = GetPlayerStateTwin(aid)->mPosition[0];
@@ -1162,7 +1162,7 @@ s32 CCommuDataManager::CheckGameOver() {
 
     for (aid = 0; aid < 4; aid++) {
         if (IsConnected(aid) != 0 && gCommuData.mPlayers[aid].mPlayerState.mGauge[0] == 0 &&
-            (GetPlayerMode(aid & 0xff) != COMMU_MODE_FIELD || GetPlayerStateKindTwin(aid) != 3)) {
+            (GetPlayerMode(aid & 0xff) != COMMU_MODE_FIELD || GetPlayerStateKindTwin(aid) != PLAYER_MOVE_KNOCKBACK)) {
             break;
         }
     }

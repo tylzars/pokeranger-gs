@@ -153,7 +153,7 @@ BOOL CFieldWildPokemon::SetHideScript(struct ScriptBlock *script) {
 }
 
 void CFieldWildPokemon::Update(s32 elapsedFrames) {
-    if ((gFieldContext->GetActiveFlags() & 0x100000) == 0) {
+    if ((gFieldContext->GetActiveFlags() & FIELD_ACTIVE_WILD_PAUSED) == 0) {
         CallActScript();
     }
     UpdateAction(elapsedFrames);
@@ -184,7 +184,7 @@ void CFieldWildPokemon::UpdateAction(s32 elapsedFrames) {
     CPokemonSkill *actionSkill;
 
     context = gFieldContext;
-    if ((context->GetActiveFlags() & 0x100000) != 0) {
+    if ((context->GetActiveFlags() & FIELD_ACTIVE_WILD_PAUSED) != 0) {
         ignoresPause = (mFieldFlags & FIELD_ACTOR_IGNORES_PAUSE) != 0;
         if (ignoresPause == 0) {
             return;
@@ -257,7 +257,7 @@ void CFieldWildPokemon::UpdateAction(s32 elapsedFrames) {
     }
     actionSkill = &mSkill;
     actionSkill->Update(elapsedFrames);
-    if ((context->GetActiveFlags() & 0x100000) != 0) {
+    if ((context->GetActiveFlags() & FIELD_ACTIVE_WILD_PAUSED) != 0) {
         return;
     }
     CheckSkillHitPlayer();
@@ -1221,7 +1221,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             Vec2 ahead;
             Vec2 *playerPosition;
 
-            distance = gSaveData.GetBlock()->mRideKind == -1 ? 0x64000 : 0x96000;
+            distance = gSaveData.GetBlock()->mRideKind == PLAYER_RIDE_NONE ? 0x64000 : 0x96000;
             angle = player->mFacingAngle;
             MTX_Rot22_(&rotation, FX_SinIdx(angle), FX_CosIdx(angle));
             ahead.mX = 0;

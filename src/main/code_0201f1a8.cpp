@@ -7,7 +7,7 @@
 #include "registers.h"
 
 static inline BOOL IsLoadStateLoaded(s32 loadState) {
-    return loadState == 5;
+    return loadState == FILE_LOAD_LOADED;
 }
 
 void MessageBanner::UpdateKind22() {
