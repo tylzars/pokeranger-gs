@@ -107,6 +107,5 @@ void DC_StoreRange(const void *, u32);
 s32 func_0200b91c(void *a0, s32 a1, struct Unk0200b91c *a2, void *a3);
 struct Unk0200b91c *func_0200b9bc(struct Unk0200b91c *a0);
 struct Unk0200b91c *func_0200b9e0(struct Unk0200b91c *a0);
-void func_0200bb50(void);
 void func_0200bbbc(CTexture *a0, NNSG2dCharacterData *a1, s32 a2);
 void func_0200bd90(CTextureBase *a0, NNSG2dCharacterData *a1, s32 a2);
