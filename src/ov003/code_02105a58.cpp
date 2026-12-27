@@ -348,7 +348,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
     s32 v20;
     u32 v21;
     u16 v22;
-    s16 *v23;
+    const s16 *v23;
     s32 v24;
     s32 v25;
     s32 v26;
@@ -387,7 +387,7 @@ void CSkyCaptureState::func_ov003_02106360(CSkyContext *a1) {
         pos.y >>= 0xc;
         v22 = data_020c20bc_inline(pos.y + 1);
         v24 = (u16) (0x7fff & data_020c20bc_inline(0));
-        v23 = ((s16 *) &FX_SinCosTable_);
+        v23 = FX_SinCosTable_;
         pos.x = v22 * v23[v24 >> 4 << 1] + 0x80000;
         pos.y = v22 * v23[(v24 >> 4 << 1) + 1] + 0x60000;
     }

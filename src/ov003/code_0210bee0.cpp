@@ -503,8 +503,8 @@ s32 CSkyPlayer::func_ov003_0210c9dc() {
     v1 = 0;
     v2 = (u16) mUnk_262 >> 4 << 1;
     v3 = mUnk_25c;
-    mUnk_280.x = mUnk_280.x - (s32) (((s64) v3 * (((s16 *) &FX_SinCosTable_)[v2]) + 0x800) >> 12);
-    mUnk_280.z = mUnk_280.z - (s32) ((((s64) v3 * (((s16 *) &FX_SinCosTable_)[v2 + 1])) + 0x800) >> 12);
+    mUnk_280.x = mUnk_280.x - (s32) (((s64) v3 * (FX_SinCosTable_[v2]) + 0x800) >> 12);
+    mUnk_280.z = mUnk_280.z - (s32) ((((s64) v3 * (FX_SinCosTable_[v2 + 1])) + 0x800) >> 12);
     v7 = mUnk_280.x;
     v8 = v1 - 0x1100000;
     if (v7 < v8) {
@@ -1346,7 +1346,7 @@ void CSkyPlayer::CDrawBlur::func_v3(IDrawableListener *a1) {
             mUnk_0c->mUnk_1d8->func_ov003_021007a8(&mUnk_10[i].mUnk_08, &sp4, &sp0);
             G3_Translate(sp4, sp0, mUnk_1a4);
             v8 = (u16) mUnk_10[i].mUnk_14 >> 4;
-            G3_RotZ(((s16 *) &FX_SinCosTable_)[v8 << 1], ((s16 *) &FX_SinCosTable_)[(v8 << 1) + 1]);
+            G3_RotZ(FX_SinCosTable_[v8 << 1], FX_SinCosTable_[(v8 << 1) + 1]);
             v9 = mUnk_0c->func_ov003_0210a634(&((CDrawBlur *) this)->mUnk_10[i].mUnk_08);
             G3_Scale(v9, v9, 0x1000);
             reg_G3_POLYGON_ATTR = 0x10000c0 | (mUnk_10[i].mUnk_04 << 0x10);

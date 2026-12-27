@@ -160,11 +160,6 @@ void CSkyActorIcon::func_v0(s32 a1) {
     mUnk_4d8 = mUnk_4d8 + a1;
 }
 
-struct Unk0209cb44_10 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02[1];
-};
-
 void CSkyActorIcon::func_ov003_0210af2c(s32 a1) {
     s32 v1;
     s32 v2;
@@ -174,7 +169,7 @@ void CSkyActorIcon::func_ov003_0210af2c(s32 a1) {
 
     v1 = mUnk_4d8;
     v2 = v1 % 0x78;
-    s32 w = ((struct Unk0209cb44_10 *) &FX_SinCosTable_)[(u16) (v2 << 0xa) >> 4].mUnk_00;
+    s32 w = FX_SinCosTable_[((u16) (v2 << 0xa) >> 4) << 1];
     v4 = mUnk_4c4 - ((u32) ((v2 >> 3 << 0xc) << 16) >> 16);
     s32 z = mUnk_4c8;
     mUnk_04[0].mUnk_200 = (w << 1) + mUnk_4c0;

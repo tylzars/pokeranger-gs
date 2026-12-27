@@ -253,10 +253,10 @@ void CSkyEnemyObject::func_ov003_0211019c() {
         mUnk_148.mUnk_1c = scale;
     }
     s32 phase = (u16) ((mUnk_768 << 0xf) / mUnk_764) >> 4 << 1;
-    fx32 x = -FX_Mul(((s16 *) &FX_SinCosTable_)[phase + 1], mUnk_794);
-    fx32 y = FX_Mul(((s16 *) &FX_SinCosTable_)[phase], mUnk_798);
+    fx32 x = -FX_Mul(FX_SinCosTable_[phase + 1], mUnk_794);
+    fx32 y = FX_Mul(FX_SinCosTable_[phase], mUnk_798);
     s32 angle = FX_Atan2Idx(mUnk_758.y - mUnk_74c.y, mUnk_758.x - mUnk_74c.x) >> 4 << 1;
-    func_02070dfc(&mtx, ((s16 *) &FX_SinCosTable_)[angle], ((s16 *) &FX_SinCosTable_)[angle + 1]);
+    func_02070dfc(&mtx, FX_SinCosTable_[angle], FX_SinCosTable_[angle + 1]);
     s32 dx = FX_Mul(mtx.mUnk_00, x) + FX_Mul(mtx.mUnk_08, y);
     s32 centreY = mUnk_74c.y;
     s32 centreX = mUnk_74c.x;
@@ -387,11 +387,6 @@ void CSkyEnemyObject::func_ov003_021105c4() {
     mUnk_1d4 = 0xf;
 }
 
-struct Unkov003_021106e4X {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-};
-
 void CSkyEnemyObject::func_ov003_021106e4() {
     s32 v1;
     s32 v2;
@@ -425,7 +420,7 @@ void CSkyEnemyObject::func_ov003_021106e4() {
         v4 = mUnk_74c.z;
         mUnk_1dc.z = v4 + mUnk_768 * (mUnk_758.z - v4) / mUnk_764;
         v5 = mUnk_74c.y +
-             (((Unkov003_021106e4X *) &FX_SinCosTable_)[(u16) ((mUnk_768 << 0xf) / mUnk_764 + 0x4000) >> 4].mUnk_00
+             (FX_SinCosTable_[((u16) ((mUnk_768 << 0xf) / mUnk_764 + 0x4000) >> 4) << 1]
               << 6);
         mUnk_1dc.y = v5;
         if (v5 < -0x20000) {
