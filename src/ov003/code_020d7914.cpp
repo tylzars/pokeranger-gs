@@ -250,12 +250,12 @@ struct CaptureResultRowComponents gCaptureResultRowComponents[8] = {
     {{7, 0xf, 0x1b, 0x23}}, {{6, 0xe, 0x1a, 0x22}}, {{5, 0xd, 0x19, 0x21}}, {{4, 0xc, 0x18, 0x20}},
     {{3, 0xb, 0x17, 0x1f}}, {{2, 0xa, 0x16, 0x1e}}, {{1, 9, 0x15, 0x1d}},   {{0, 8, 0x14, 0x1c}}};
 
-static inline struct CaptureResultBonus *SetupBonusRows_inline0(CCaptureUpperResultScreen *a0) {
-    return &a0->mContext->mResultBonus;
+static inline struct CaptureResultBonus *SetupBonusRows_inline0(CCaptureUpperResultScreen *screen) {
+    return &screen->mContext->mResultBonus;
 }
 
-static inline s32 SetupBonusRows_inline1(struct CaptureResultBonus *a0, s32 a1) {
-    return a0->mBonusIds[a1];
+static inline s32 SetupBonusRows_inline1(struct CaptureResultBonus *bonus, s32 index) {
+    return bonus->mBonusIds[index];
 }
 
 void CCaptureUpperResultScreen::SetupBonusRows() {
@@ -701,7 +701,7 @@ void CCaptureUpperResultScreen::RefreshLevelDisplay() {
     s32 powerTens;
     s32 gaugeGain;
     s32 gaugeTens;
-    s32 v14;
+    s32 barWidthOrScale;
     s32 barPixels;
     s32 piece;
     s32 pieceX;
@@ -780,8 +780,8 @@ void CCaptureUpperResultScreen::RefreshLevelDisplay() {
         mMenuManager.SetButtonVisible(0, 0x15, FALSE);
         mMenuManager.SetButtonVisible(0, 0x16, FALSE);
     }
-    v14 = mPointsBarRate * 0x98;
-    barPixels = v14 >> 0xc;
+    barWidthOrScale = mPointsBarRate * 0x98;
+    barPixels = barWidthOrScale >> 0xc;
     piece = 0;
     pieceX = 0x34;
     partPieceX = 0x33;
@@ -792,9 +792,9 @@ void CCaptureUpperResultScreen::RefreshLevelDisplay() {
             mMenuManager.SetButtonScale(0, piece + 0x19, 0x1000, 0x1000);
             mMenuManager.SetComponentPosition(0, piece + 0x19, pieceX, 0x78);
         } else if (barPixels > 0) {
-            v14 = (v14 & 0x7fff) >> 3;
+            barWidthOrScale = (barWidthOrScale & 0x7fff) >> 3;
             mMenuManager.SetButtonVisible(0, piece + 0x19, TRUE);
-            mMenuManager.SetButtonScale(0, piece + 0x19, v14, 0x1000);
+            mMenuManager.SetButtonScale(0, piece + 0x19, barWidthOrScale, 0x1000);
             mMenuManager.SetComponentPosition(0, piece + 0x19, partPieceX, 0x78);
             barPixels = 0;
         } else {

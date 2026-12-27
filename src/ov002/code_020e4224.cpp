@@ -90,10 +90,10 @@ struct TeleportDestination gTeleportDestinations[10] = {
 void CFieldTeleportState::Enter(CFieldContext *context) {
     CFieldPokemon *touchedPokemon;
     struct TeleportDestination *destination;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    s32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
+    s32 unusedFourth;
 
     mRemovesPokemon = FALSE;
     MessageWindow *messageWindow = &gMessageWindow;

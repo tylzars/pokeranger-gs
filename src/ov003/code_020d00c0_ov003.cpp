@@ -197,7 +197,7 @@ s32 CCaptureScene::UpdateCapture() {
 void CCaptureScene::ChangeState() {
     CCaptureContext *context;
     CCaptureState *nextState;
-    s32 v4;
+    s32 unused;
     CCaptureState *curState;
     CCaptureContext *changedContext;
     CCaptureState *newState;
@@ -293,7 +293,7 @@ void CCaptureScene::func_v5() {
     gCaptureContext->func_v6();
 }
 
-void CCaptureScene::UpdateAfterVBlank(s32 a1) {
+void CCaptureScene::UpdateAfterVBlank(s32 unused) {
     CCaptureState *state;
 
     state = mState;

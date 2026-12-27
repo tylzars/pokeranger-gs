@@ -183,7 +183,7 @@ void CRetryScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CRetryScene::UpdateAfterVBlank(s32 a1) {
+void CRetryScene::UpdateAfterVBlank(s32 unused) {
     gMessageWindow.ArrangeText();
 }
 

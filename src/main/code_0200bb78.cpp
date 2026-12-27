@@ -98,7 +98,7 @@ void SetTextureCharData(CTexture *texture, NNSG2dCharacterData *charData, s32 a2
     texture->mHeightCode = heightCode;
 }
 
-void CTexture::SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 a4) {
+void CTexture::SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 unused) {
     CTexture *texture = this;
     if (texture->mVramKey != 0) {
         return;
@@ -128,7 +128,7 @@ void SetTexture1DCharData(CTextureBase *texture, NNSG2dCharacterData *charData, 
     texture->SetCharData(charData, a2);
 }
 
-void CTexture1D::SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 a4) {
+void CTexture1D::SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 unused) {
     CTexture1D *texture = this;
     s32 key;
 
@@ -160,7 +160,7 @@ void CTextureVramBlock::SetSize(s32 size, s32 a2) {
     mBlockSize = size;
 }
 
-void CTextureVramBlock::SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 a4) {
+void CTextureVramBlock::SetupVram(struct TexVramManagerWork *work, s32 useTransferTask, s32 vramKey, s32 unused) {
     if (vramKey != 0) {
         mVramKey = vramKey;
         return;

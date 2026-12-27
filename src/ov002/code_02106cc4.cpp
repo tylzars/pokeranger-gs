@@ -431,8 +431,8 @@ struct PartyRowIds {
     /* 00 */ s32 mIds[7];
 };
 
-static inline CMenu *SetupPartyRow_inline(CFieldUpperNormal *a0) {
-    return a0->mMenuManager.mScreens[1].mCurrentMenu;
+static inline CMenu *SetupPartyRow_inline(CFieldUpperNormal *upperScreen) {
+    return upperScreen->mMenuManager.mScreens[1].mCurrentMenu;
 }
 
 void CFieldUpperNormal::SetupPartyRow(s32 row, s32 moveLevel, BOOL hasMarker) {

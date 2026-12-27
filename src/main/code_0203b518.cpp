@@ -42,33 +42,33 @@ CEnvEffectEmitPrim::CEnvEffectEmitPrim() {
 
 void CEnvEffectEmitPrim::Reset() {
     CEnvEffectEmitPrim *self = this;
-    s32 v1;
+    s32 zeroOrIndex;
 
-    v1 = 0;
-    self->mDrawSortKey = v1;
+    zeroOrIndex = 0;
+    self->mDrawSortKey = zeroOrIndex;
     self->mNext = 0;
     self->mDepthCount = 1;
-    self->mQuadListIndex = v1;
-    self->mVisible = v1;
-    self->mCounter = v1;
-    self->mTextureWidth = v1;
-    self->mTextureHeight = v1;
-    self->mUnk_e8 = v1;
-    self->mIsRotated = v1;
-    self->mHasEndPosition = v1;
+    self->mQuadListIndex = zeroOrIndex;
+    self->mVisible = zeroOrIndex;
+    self->mCounter = zeroOrIndex;
+    self->mTextureWidth = zeroOrIndex;
+    self->mTextureHeight = zeroOrIndex;
+    self->mUnk_e8 = zeroOrIndex;
+    self->mIsRotated = zeroOrIndex;
+    self->mHasEndPosition = zeroOrIndex;
     self->mIsStopped = TRUE;
-    self->mVelocityY = v1;
-    self->mVelocityX = v1;
-    self->mState = v1;
-    self->mShownFrames = v1;
-    self->mStartDelayTimer = v1;
+    self->mVelocityY = zeroOrIndex;
+    self->mVelocityX = zeroOrIndex;
+    self->mState = zeroOrIndex;
+    self->mShownFrames = zeroOrIndex;
+    self->mStartDelayTimer = zeroOrIndex;
     self->mViewX = -0x100;
     self->mViewY = -0x100;
-    self->mEndY = v1;
-    self->mEndX = v1;
-    self->mSortsByY = v1;
-    for (; v1 < 4; v1++) {
-        self->mExtraAnimRecords[v1] = NULL;
+    self->mEndY = zeroOrIndex;
+    self->mEndX = zeroOrIndex;
+    self->mSortsByY = zeroOrIndex;
+    for (; zeroOrIndex < 4; zeroOrIndex++) {
+        self->mExtraAnimRecords[zeroOrIndex] = NULL;
     }
     self->mFadeOutAnimRecord = NULL;
     SetRectAndPivot(0x40, 0x40, 0x80, 0x80, ENV_PIVOT_CENTER);
@@ -337,12 +337,12 @@ void CEnvEffectEmitPrim::Start() {
 }
 
 void CEnvEffectEmitPrim::Stop() {
-    s32 v1;
+    s32 effectId;
 
     CEnvEffectBase::SetVisible(FALSE, -1);
     mIsStopped = TRUE;
-    v1 = mEffectId;
-    if (v1 != 0x2e && v1 != 0x2f) {
+    effectId = mEffectId;
+    if (effectId != 0x2e && effectId != 0x2f) {
         mIsDone = TRUE;
     }
 }

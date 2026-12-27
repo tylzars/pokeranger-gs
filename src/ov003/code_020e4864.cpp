@@ -302,13 +302,13 @@ BOOL CapturePlayerManage::FindLinePairs() {
     return FALSE;
 }
 
-static inline CCapturePlayer *R6find(CapturePlayerManage *a0) {
-    s32 v1;
-    CCapturePlayer *v2;
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = a0->mPlayers[v1];
-        if (v2 && v2->mKind == 1) {
-            return v2;
+static inline CCapturePlayer *R6find(CapturePlayerManage *manage) {
+    s32 i;
+    CCapturePlayer *player;
+    for (i = 0; i < 4; i++) {
+        player = manage->mPlayers[i];
+        if (player && player->mKind == 1) {
+            return player;
         }
     }
     return NULL;
@@ -713,11 +713,11 @@ BOOL CCaptureStylerLine::FindSelfCrossing(struct Segment *segment) {
 
 inline u32 CCaptureStylerLine::GetLoopStartIndex() {
     u32 i = mCrossingPos + mStartIndex;
-    u32 r = i;
+    u32 wrappedIndex = i;
     if (i >= CLineBase::mCapacity) {
-        r = i - CLineBase::mCapacity;
+        wrappedIndex = i - CLineBase::mCapacity;
     }
-    return r;
+    return wrappedIndex;
 }
 
 static inline void SetVec2Values(struct Vec2 *vector, s32 x, s32 y) {
@@ -890,12 +890,12 @@ LineSegment *CCaptureStylerLine::FindSegmentInCircle(struct Vec3 *circle) {
     return NULL;
 }
 
-static inline u32 FindRayHit_inline(CCaptureStylerLine *r, u32 i) {
-    u32 n = i + r->mStartIndex;
-    if (n >= r->CLineBase::mCapacity) {
-        n -= r->CLineBase::mCapacity;
+static inline u32 FindRayHit_inline(CCaptureStylerLine *line, u32 offset) {
+    u32 index = offset + line->mStartIndex;
+    if (index >= line->CLineBase::mCapacity) {
+        index -= line->CLineBase::mCapacity;
     }
-    return n;
+    return index;
 }
 
 LineSegment *CCaptureStylerLine::FindRayHit(struct Segment *ray, s32 radius) {
@@ -1049,17 +1049,17 @@ void AddStylerLineToRenderer(CCaptureStylerLine *line) {
     gRenderer.AddDrawable(line);
 }
 
-s32 CCaptureStylerLine::SetupDraw(s32 a1, struct Vec2 *a2) {
-    s32 v1;
+s32 CCaptureStylerLine::SetupDraw(s32 depth, struct Vec2 *position) {
+    s32 count;
 
     G3_RestoreMtx(0);
-    G3_Translate(0, 0, a1 + 1);
+    G3_Translate(0, 0, depth + 1);
     if (mChargeLevel == 0) {
-        v1 = CLineBase::mPointCount - 1;
-        if (v1 <= 1) {
-            v1 = 1;
+        count = CLineBase::mPointCount - 1;
+        if (count <= 1) {
+            count = 1;
         }
-        return v1;
+        return count;
     }
     return 1;
 }
@@ -1067,20 +1067,20 @@ s32 CCaptureStylerLine::SetupDraw(s32 a1, struct Vec2 *a2) {
 const u16 gStylerLineColors[12] = {0x421f, 0x431f, 0x43ff, 0x43f8, 0x43f0, 0x63f0,
                                    0x7ff0, 0x7f10, 0x7e10, 0x7e18, 0x7e1f, 0x621f};
 
-void CCaptureStylerLine::SubmitDraw(IDrawableListener *a1) {
-    s32 v1;
+void CCaptureStylerLine::SubmitDraw(IDrawableListener *listener) {
+    s32 chargeLevel;
 
     if (CLineBase::mPointCount < 2) {
-        if (a1 != NULL) {
-            a1->OnDrawDone();
+        if (listener != NULL) {
+            listener->OnDrawDone();
         }
         return;
     }
-    v1 = mChargeLevel;
+    chargeLevel = mChargeLevel;
     if (!gCurrentCaptureContext->IsSinglePlay()) {
-        v1 = 0;
+        chargeLevel = 0;
     }
-    switch (v1) {
+    switch (chargeLevel) {
         case 0:
             DrawNormal();
             break;
@@ -1097,8 +1097,8 @@ void CCaptureStylerLine::SubmitDraw(IDrawableListener *a1) {
             DrawNormal();
             break;
     }
-    if (a1 != NULL) {
-        a1->OnDrawDone();
+    if (listener != NULL) {
+        listener->OnDrawDone();
     }
 }
 

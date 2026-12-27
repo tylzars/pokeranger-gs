@@ -10,9 +10,9 @@
 
 const u8 gListedMacInverted[8] = {0xff, 0xf6, 0x40, 0xff, 0xff, 0xce, 0, 0};
 
-static inline s32 GetListedConsoleValueBody_inline(u8 *a0) {
-    for (s32 v9 = 0; v9 < 6; v9++, a0++) {
-        if (*a0 != 0) {
+static inline s32 GetListedConsoleValueBody_inline(u8 *data) {
+    for (s32 i = 0; i < 6; i++, data++) {
+        if (*data != 0) {
             return 0xf1;
         }
     }
@@ -40,9 +40,9 @@ s32 GetListedConsoleValueBody(void) {
     return value * 0xad;
 }
 
-static inline s32 GetUnlistedConsoleValueBody_inline(u8 *a0) {
-    for (s32 v9 = 0; v9 < 6; v9++, a0++) {
-        if (*a0 != 0) {
+static inline s32 GetUnlistedConsoleValueBody_inline(u8 *data) {
+    for (s32 i = 0; i < 6; i++, data++) {
+        if (*data != 0) {
             return 0xfb;
         }
     }

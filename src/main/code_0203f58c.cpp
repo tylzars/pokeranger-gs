@@ -44,11 +44,11 @@
 #include "code_02070dfc.h"
 
 void CMapPlacementDataLayerActor::Release() {
-    void *v1;
+    void *entries;
 
-    v1 = mEntries;
-    if (v1 != NULL) {
-        FreeMemory(v1);
+    entries = mEntries;
+    if (entries != NULL) {
+        FreeMemory(entries);
         mEntries = NULL;
     }
     mEntryCount = 0;
@@ -58,7 +58,7 @@ BOOL CMapPlacementDataLayerActor::LoadEntries(u8 *data, const struct PlacementCo
     u8 *cursor = data;
     s32 i;
     s32 j;
-    u16 *v5;
+    u16 *unused;
     s32 size;
     s32 field;
     u16 halfValue;

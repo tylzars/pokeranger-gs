@@ -96,10 +96,10 @@ BOOL MessagePrinter::InsertNumber() {
     return FALSE;
 }
 
-static inline u8 ReadScriptNibble(u8 **p) {
-    u8 r = **p;
-    (*p)++;
-    return r & 0xf;
+static inline u8 ReadScriptNibble(u8 **cursor) {
+    u8 nextByte = **cursor;
+    (*cursor)++;
+    return nextByte & 0xf;
 }
 
 // non-matching: regs

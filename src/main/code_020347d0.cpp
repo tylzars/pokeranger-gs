@@ -248,7 +248,7 @@ void CEnvEffectSnow::SubmitDraw(IDrawableListener *listener) {
 
 typedef s32 (*FN)(...);
 
-void CEnvEffectSnow::InitParticles(s32 a1) {
+void CEnvEffectSnow::InitParticles(s32 unused) {
     switch (mEffectId) {
         case 0x19:
             mParticleCount = 0x28;

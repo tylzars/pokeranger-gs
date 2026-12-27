@@ -64,12 +64,12 @@ void CEnvEffectSpot::SetRectAndCenterPivot(s32 x, s32 y, s32 width, s32 height) 
     mPivotY = rectHeight / 2;
 }
 
-void CEnvEffectSpot::SetPosition(struct Vec2 *position, s32 a2) {
+void CEnvEffectSpot::SetPosition(struct Vec2 *position, s32 unused) {
     mX = position->mX >> 0xc;
     mY = position->mY >> 0xc;
 }
 
-void CEnvEffectSpot::SetScale(struct Vec2 *scale, s32 a2) {
+void CEnvEffectSpot::SetScale(struct Vec2 *scale, s32 unused) {
     s32 newScale;
 
     newScale = ((s64) scale->mX & -0x1000) / mWidth;
@@ -88,23 +88,23 @@ static inline void SetUnkF0_02034400(CEnvEffectSpot *spot, s32 x) {
 #pragma opt_propagation off
 void CEnvEffectSpot::Setup(void *data) {
     struct SpotSetup *setup = (struct SpotSetup *) data;
-    s32 v1;
+    s32 unused;
     CTexture *texture;
     struct TexturePalette *texturePalette;
     struct EnvEffectQuad quad;
-    s32 n;
+    s32 baseTextureSize;
 
     SetRectAndCenterPivot(setup->mX, setup->mY, setup->mWidth, setup->mHeight);
     SetUnkF0_02034400(this, setup->mUnk_18);
-    n = 8;
+    baseTextureSize = 8;
     texture = setup->mTexture;
     texturePalette = setup->mTexturePalette;
     mTextures[1] = texture;
     mTexturePalettes[1] = texturePalette;
     mTextures[0] = setup->mPulseTexture;
     mTexturePalettes[0] = setup->mPulseTexturePalette;
-    mTextureWidth = n << texture->mWidthCode;
-    mTextureHeight = n << texture->mHeightCode;
+    mTextureWidth = baseTextureSize << texture->mWidthCode;
+    mTextureHeight = baseTextureSize << texture->mHeightCode;
     mScale = 0x1000;
     mPulseScaleOffset = 0x800;
     mPolygonId = 0x3f;
@@ -124,7 +124,7 @@ void CEnvEffectSpot::Setup(void *data) {
     quad.mTexT = 0;
     quad.mUnused14 = 0;
     quad.mUnused18 = 0;
-    quad.mBufferSize = ((n * 2 + 3) & ~3) + n * 8 + 32;
+    quad.mBufferSize = ((baseTextureSize * 2 + 3) & ~3) + baseTextureSize * 8 + 32;
     quad.mWidth = mWidth;
     quad.mHeight = mWidth;
     quad.mTextureWidth = mTextureWidth;
@@ -141,7 +141,7 @@ void CEnvEffectSpot::Release() {
     mTextureHeight = 0;
 }
 
-void CEnvEffectSpot::Update(u32 a1) {
+void CEnvEffectSpot::Update(u32 frameCount) {
     mCounter = (u16) (++mCounter);
 }
 

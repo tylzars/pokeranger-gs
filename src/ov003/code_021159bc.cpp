@@ -158,7 +158,7 @@ s32 CSkyObjMessage::MeasureText(const u8 *message) {
     return NNSi_G2dFontGetStringWidth(gFonts.FindFont(mFontId), (charSpacing = mCharSpacing), message, NULL);
 }
 
-s32 CSkyObjMessage::CDrawWindow::SetupDraw(s32 depth, Vec2 *a2) {
+s32 CSkyObjMessage::CDrawWindow::SetupDraw(s32 depth, Vec2 *unused) {
     CActor *actor;
     s32 pixelY;
 

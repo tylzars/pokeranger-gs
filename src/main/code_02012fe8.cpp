@@ -137,10 +137,10 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
             s32 s0 = 0;
             s32 t0 = 0;
             u32 shape = GetOamShapeSize(&oam);
-            s32 w = GetOamWidth(shape);
-            s32 h = GetOamHeight(shape);
-            s32 s1 = w << 12;
-            s32 t1 = h << 12;
+            s32 width = GetOamWidth(shape);
+            s32 height = GetOamHeight(shape);
+            s32 s1 = width << 12;
+            s32 t1 = height << 12;
 
             if (oam.b.mFlipX) {
                 s0 = s1 - 0x1000;
@@ -161,7 +161,7 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
                 s32 base = texture->mVramKey;
 
                 if (usesCharTransfers != 0) {
-                    u32 size = w * h;
+                    u32 size = width * height;
 
                     addr = offset + ((u16) base << 3);
                     if (texture->mFormat == 3) {
@@ -172,7 +172,8 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
                     addr = (oam.b.mCharName + (oam.b.mUnk_04_10 << 10)) << 5;
                     addr += (u16) base << 3;
                 }
-                AddCommandListTexImage(list, texture->mFormat, 0, GetTexSizeCode(w), GetTexSizeCode(h), 0, 0, 1, addr);
+                AddCommandListTexImage(list, texture->mFormat, 0, GetTexSizeCode(width), GetTexSizeCode(height), 0, 0,
+                                       1, addr);
                 if (palette != NULL) {
                     AddCommandListTexPalette(list,
                                              (((oam.a.mAttr2 & 0xf000) >> 12) << 5) + ((u16) palette->mVramKey << 3),
@@ -187,14 +188,14 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
                 AddCommandListVertexDiff(list, x - px, y - py, -0x1000 >> 12);
             }
             AddCommandListTexCoord(list, s0, t1);
-            AddCommandListVertexXy(list, x, y + h);
+            AddCommandListVertexXy(list, x, y + height);
             AddCommandListTexCoord(list, s1, t1);
-            AddCommandListVertexXy(list, x + w, y + h);
+            AddCommandListVertexXy(list, x + width, y + height);
             AddCommandListTexCoord(list, s1, t0);
-            AddCommandListVertexXy(list, x + w, y);
+            AddCommandListVertexXy(list, x + width, y);
             AddCommandListEnd(list);
             PadCommandList(list);
-            px = x + w;
+            px = x + width;
             py = y;
         }
         list->Finish();

@@ -203,8 +203,8 @@ void CMultiPlayDeokisisCheckScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CMultiPlayDeokisisCheckScene::UpdateAfterVBlank(s32 a1) {
-    this->CMultiPlayMenuScene::UpdateAfterVBlank(a1);
+void CMultiPlayDeokisisCheckScene::UpdateAfterVBlank(s32 frames) {
+    this->CMultiPlayMenuScene::UpdateAfterVBlank(frames);
     gMessageWindow.ArrangeText();
 }
 

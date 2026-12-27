@@ -284,27 +284,27 @@ void EnvEffectParamRecord::InitFade(struct AlphaRamp *a1, s32 a2) {
     }
 }
 
-void CEnvEffectEmitPrim::InitPulseRamp(s32 a1, struct AlphaRamp *a2, s32 a3) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    u32 v8;
+void CEnvEffectEmitPrim::InitPulseRamp(s32 level, struct AlphaRamp *ramp, s32 unused) {
+    s32 fixedLevel __attribute__((aligned(4)));
+    s32 levelCopy;
+    s32 levelRatio;
+    u32 alpha;
 
-    v1 = a1 << 0xc;
-    s32 v4 = (((s64) v1 << 0xc) / 0x1f000);
-    v2 = a1;
-    a2->mMode = ALPHA_RAMP_PULSE_START_RISING;
-    a2->mUnused02 = 0;
-    a2->mLevel = 0x10;
-    v3 = (((s64) (v2 << 0xc) << 0xc) / 0x1f000);
-    a2->mLevelPerFrame = (((s64) v3 << 0xc) / (gPulseRampFrames[(s32) this] << 0xc));
-    a2->mGoalLevel = v4;
-    a2->mAlpha = (s32) (((s64) a2->mLevel * 0x1f000 + 0x800) >> 12) >> 0xc;
-    v8 = a2->mAlpha;
-    if (v8 <= 0x1f && v8 != 0) {
+    fixedLevel = level << 0xc;
+    s32 goalLevel = (((s64) fixedLevel << 0xc) / 0x1f000);
+    levelCopy = level;
+    ramp->mMode = ALPHA_RAMP_PULSE_START_RISING;
+    ramp->mUnused02 = 0;
+    ramp->mLevel = 0x10;
+    levelRatio = (((s64) (levelCopy << 0xc) << 0xc) / 0x1f000);
+    ramp->mLevelPerFrame = (((s64) levelRatio << 0xc) / (gPulseRampFrames[(s32) this] << 0xc));
+    ramp->mGoalLevel = goalLevel;
+    ramp->mAlpha = (s32) (((s64) ramp->mLevel * 0x1f000 + 0x800) >> 12) >> 0xc;
+    alpha = ramp->mAlpha;
+    if (alpha <= 0x1f && alpha != 0) {
         return;
     }
-    a2->mAlpha = 1;
+    ramp->mAlpha = 1;
 }
 
 void InitAlphaRampHold(s32 level, struct AlphaRamp *ramp) {

@@ -205,7 +205,7 @@ BOOL SkyCamera::ProjectToScreen(Vec3 *point, s32 *screenX, s32 *screenY) {
     s32 halfX;
     s64 scaledY;
     struct Vec3 viewPos;
-    s32 temp;
+    s32 intermediate;
 
     MTX_MultVec43(point, &mViewMtx, (Vec3 *) &viewPos);
     viewY = viewPos.y;
@@ -223,20 +223,20 @@ BOOL SkyCamera::ProjectToScreen(Vec3 *point, s32 *screenX, s32 *screenY) {
     camZ = viewPos.z;
     proj0 = mProjectionMtx._[0];
     proj8 = mProjectionMtx._[8];
-    temp = (s32) ((((s64) camX * proj0 + (s64) camY * proj4) + (s64) camZ * proj8) >> 12);
-    clipX = temp + mProjectionMtx._[12];
+    intermediate = (s32) ((((s64) camX * proj0 + (s64) camY * proj4) + (s64) camZ * proj8) >> 12);
+    clipX = intermediate + mProjectionMtx._[12];
     proj1 = mProjectionMtx._[1];
     proj9 = mProjectionMtx._[9];
-    temp = (s32) ((((s64) camX * proj1 + (s64) camY * proj5) + (s64) camZ * proj9) >> 12);
-    clipY = temp + mProjectionMtx._[13];
+    intermediate = (s32) ((((s64) camX * proj1 + (s64) camY * proj5) + (s64) camZ * proj9) >> 12);
+    clipY = intermediate + mProjectionMtx._[13];
     inverseW = FX_GetDivResultFx64c();
     scaledX = inverseW * clipX + 0x80000000;
-    temp = scaledX >> 32;
-    halfX = temp + 0x1000 >> 1;
+    intermediate = scaledX >> 32;
+    halfX = intermediate + 0x1000 >> 1;
     *screenX = (halfX << 8) - halfX + 0x800 >> 0xc;
     scaledY = (inverseW * clipY + 0x80000000);
-    temp = 0xbf;
-    *screenY = temp - (((s32) (scaledY >> 32) + 0x1000 >> 1) * 0xbf + 0x800 >> 0xc);
+    intermediate = 0xbf;
+    *screenY = intermediate - (((s32) (scaledY >> 32) + 0x1000 >> 1) * 0xbf + 0x800 >> 0xc);
     return TRUE;
 }
 
@@ -751,17 +751,17 @@ void CSkyContext::DeleteActorData(s32 dataId) {
 
 inline CSkyContext::~CSkyContext() {}
 
-static inline void RequestSkySceneSyscall_inline(u16 a1, s32 a3, s32 a4, s32 a5) {
-    struct SkyStartParams *p = &gSkyStartParams;
-    u16 v1 = p->mPlayerKind;
+static inline void RequestSkySceneSyscall_inline(u16 scriptIndex, s32 startX, s32 startY, s32 runsStartFunction) {
+    struct SkyStartParams *params = &gSkyStartParams;
+    u16 playerKind = params->mPlayerKind;
 
-    if (a3 < 0) {
-        a3 = p->mStartX;
-        a4 = p->mStartY;
+    if (startX < 0) {
+        startX = params->mStartX;
+        startY = params->mStartY;
     }
-    p->mScriptIndex = a1;
-    p->mPlayerKind = v1;
-    p->mStartX = a3;
-    p->mStartY = a4;
-    p->mRunsStartFunction = a5;
+    params->mScriptIndex = scriptIndex;
+    params->mPlayerKind = playerKind;
+    params->mStartX = startX;
+    params->mStartY = startY;
+    params->mRunsStartFunction = runsStartFunction;
 }

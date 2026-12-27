@@ -568,15 +568,15 @@ struct ObjFilesChunk {
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 void CMenu::LoadObjFilesChunk(struct ObjFilesChunk *chunk) {
-    u32 *p = (u32 *) chunk;
-    u32 count = *p++;
+    u32 *cursor = (u32 *) chunk;
+    u32 count = *cursor++;
     for (u32 i = 0; i < count; i++) {
         u16 charNumber, paletteNumber, paletteCount, cellNumber;
-        cellNumber = ((struct ObjFilesEntry *) p)->mCellNumber;
-        charNumber = ((struct ObjFilesEntry *) p)->mCharNumber;
-        paletteNumber = ((struct ObjFilesEntry *) p)->mPaletteNumber;
-        paletteCount = ((struct ObjFilesEntry *) p)->mPaletteCount;
-        p += 2;
+        cellNumber = ((struct ObjFilesEntry *) cursor)->mCellNumber;
+        charNumber = ((struct ObjFilesEntry *) cursor)->mCharNumber;
+        paletteNumber = ((struct ObjFilesEntry *) cursor)->mPaletteNumber;
+        paletteCount = ((struct ObjFilesEntry *) cursor)->mPaletteCount;
+        cursor += 2;
         s32 cellId = GetLocalizedObjFileId((cellNumber << 2) + 0x9e1);
         s32 animId = GetLocalizedObjFileId((cellNumber << 2) + 0x9e2);
         s32 charId = GetLocalizedObjFileId((charNumber << 2) + 0x9e3);
@@ -593,18 +593,18 @@ BOOL CMenu::AdvanceObjLoads() {
 }
 
 void CMenu::LoadComponentChunk(void *data) {
-    u16 *p = (u16 *) data;
-    u32 count = *(u32 *) p;
-    p += 2;
+    u16 *cursor = (u16 *) data;
+    u32 count = *(u32 *) cursor;
+    cursor += 2;
     InitComponents(count);
     for (u32 i = 0; i < count; i++) {
-        u16 kind = p[1];
-        u16 id = p[0];
-        u16 x = p[2];
-        u16 y = p[3];
-        u16 width = p[4];
-        u16 height = p[5];
-        p += 6;
+        u16 kind = cursor[1];
+        u16 id = cursor[0];
+        u16 x = cursor[2];
+        u16 y = cursor[3];
+        u16 width = cursor[4];
+        u16 height = cursor[5];
+        cursor += 6;
         switch (kind) {
             case MENU_KIND_BUTTON: {
                 CMenuButton *button = (CMenuButton *) CreateComponent(id, MENU_KIND_BUTTON);
@@ -616,10 +616,10 @@ void CMenu::LoadComponentChunk(void *data) {
                 button->mHeight = height;
                 button->mHomeX = x;
                 button->mHomeY = y;
-                button->InitCell(p[0], p[1]);
-                s32 touchable = p[2];
-                s32 drawLayer = p[3];
-                p += 4;
+                button->InitCell(cursor[0], cursor[1]);
+                s32 touchable = cursor[2];
+                s32 drawLayer = cursor[3];
+                cursor += 4;
                 button->SetTouchableAndDrawLayer(touchable, drawLayer);
                 break;
             }
@@ -632,14 +632,14 @@ void CMenu::LoadComponentChunk(void *data) {
                 label->mHeight = height;
                 label->mHomeX = x;
                 label->mHomeY = y;
-                s32 textKind = *p;
+                s32 textKind = *cursor;
                 label->SetTextKind(textKind);
                 if (textKind == MENU_TEXT_BG) {
                     mBgLabelCount++;
                 } else {
                     mObjLabelCount++;
                 }
-                p += 2;
+                cursor += 2;
                 break;
             }
             case MENU_KIND_EXT_OBJ: {
@@ -651,8 +651,8 @@ void CMenu::LoadComponentChunk(void *data) {
                 extObj->mHeight = height;
                 extObj->mHomeX = x;
                 extObj->mHomeY = y;
-                s32 extDrawLayer = *p;
-                p += 2;
+                s32 extDrawLayer = *cursor;
+                cursor += 2;
                 extObj->SetDrawLayer(extDrawLayer);
                 break;
             }

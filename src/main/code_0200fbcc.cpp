@@ -53,7 +53,7 @@ static inline void InitG2dCellBank(struct ActorCellBank *bank, s32 charsIndex, s
 
 s32 CreateG2dCells(struct ActorData *actorData, struct AcfHeader **archive, struct ActorFileHeader *header,
                    s32 cellArray, s32 kindMask, s32 loadFlags, s32 *charsSlots, s32 *bankSlots,
-                   CActorG2dCell *cellBuffer, s32 a9) {
+                   CActorG2dCell *cellBuffer, s32 unused) {
     struct ActorCellBankInfo *entries = header->mCellBankInfos;
     s32 base = header->mFirstCellFileIndex;
     s32 size = 0;
@@ -69,7 +69,7 @@ s32 CreateG2dCells(struct ActorData *actorData, struct AcfHeader **archive, stru
         actorData->mCellBuffer = (s32) AllocMemory(size, 4);
         actorData->mOwnsMemory |= 1;
     }
-    s32 n = 0;
+    s32 bankIndex = 0;
     CActorG2dCell *cells = (CActorG2dCell *) actorData->mCellBuffer;
     for (unsigned long i = 0; i < header->mCellBankCount; i++) {
         bankSlots[i] = -1;
@@ -81,8 +81,8 @@ s32 CreateG2dCells(struct ActorData *actorData, struct AcfHeader **archive, stru
                 u16 *bank;
                 actorData->Uncompress(data, (struct Unk0200bb78 **) cells);
                 UnpackCellBankFile(cells, (NNSG2dCellDataBank **) &bank);
-                InitG2dCellBank(&actorData->mCellBanks[n], charsSlots[entries[n].mCharsIndex], *bank, cellArray,
-                                (loadFlags & 0x40) != 0);
+                InitG2dCellBank(&actorData->mCellBanks[bankIndex], charsSlots[entries[bankIndex].mCharsIndex], *bank,
+                                cellArray, (loadFlags & 0x40) != 0);
                 if (loadFlags & 0x40) {
                     cellArray += *bank << 2;
                 } else {
@@ -94,8 +94,8 @@ s32 CreateG2dCells(struct ActorData *actorData, struct AcfHeader **archive, stru
                     cell++;
                 }
                 cells = (CActorG2dCell *) ((u8 *) cells + GetAcfFileSize(archive, base + (s32) i));
-                bankSlots[i] = n;
-                n++;
+                bankSlots[i] = bankIndex;
+                bankIndex++;
             }
         }
     }
@@ -214,14 +214,14 @@ struct ActorData *CreateActorData(NNSG2dBinaryFileHeader *file, s32 fileId, s32 
 }
 
 void ActorData::Delete() {
-    s32 v1;
+    s32 wasOwned;
 
     if (this == NULL) {
         return;
     }
-    v1 = IsMemoryOwned();
+    wasOwned = IsMemoryOwned();
     Release();
-    if (v1 == 0) {
+    if (wasOwned == 0) {
         return;
     }
     FreeMemory(this);

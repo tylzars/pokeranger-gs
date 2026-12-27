@@ -39,17 +39,17 @@ const struct ScaleAnimPreset gTeleportScaleAnims[2] = {{0x1000, 0x1000, 0, 0xa, 
 CEnvEffectPokemonTeleport::CEnvEffectPokemonTeleport() {}
 
 void CEnvEffectPokemonTeleport::Reset() {
-    s32 v1;
+    s32 zeroOrIndex;
 
     CEnvEffectBase::Reset();
-    v1 = 0;
-    mInstanceIndex = v1;
-    mUnk_100 = v1;
+    zeroOrIndex = 0;
+    mInstanceIndex = zeroOrIndex;
+    mUnk_100 = zeroOrIndex;
     do {
-        mParamRecords[v1] = NULL;
-        mAnimRecords[v1] = NULL;
-        v1++;
-    } while (v1 < 4);
+        mParamRecords[zeroOrIndex] = NULL;
+        mAnimRecords[zeroOrIndex] = NULL;
+        zeroOrIndex++;
+    } while (zeroOrIndex < 4);
     mParticleCount = 2;
     mDepthCount = 2;
     mParticles = (struct EffectParticle *) AllocMemory(mParticleCount * 0x60, 4);
@@ -275,8 +275,8 @@ s32 CEnvEffectPokemonTeleport::SetupDraw(s32 depth, struct Vec2 *camera) {
 void CEnvEffectPokemonTeleport::func_v28() {}
 
 void CEnvEffectPokemonTeleport::Release() {
-    void *v1;
-    void *v2;
+    void *unused;
+    void *unusedSecond;
 
     CEnvEffectBase::Release();
     if (mParticles != NULL) {

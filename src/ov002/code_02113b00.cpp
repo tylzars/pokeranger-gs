@@ -225,7 +225,7 @@ void CCommuWaitingRoom::InitOwnPlayerState() {
     s32 aid;
     s32 offsetX;
     s32 offsetY;
-    struct CommuPlayerState *v5;
+    struct CommuPlayerState *unused;
     s32 gaugeMax;
 
     dataManager = mCommuDataManager;

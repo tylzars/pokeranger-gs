@@ -533,7 +533,7 @@ static inline void SetSpritePosition(struct MassEmitterSprite *sprite, Vec2 posi
     sprite->mY = position.mY >> 0xc;
 }
 
-void CEnvEffMassEmitter::InitParticles(s32 a1) {
+void CEnvEffMassEmitter::InitParticles(s32 unused) {
     struct MassEmitterSprite *sprite;
     struct MassEmitterParticle *particle;
     s32 i;
@@ -545,9 +545,9 @@ void CEnvEffMassEmitter::InitParticles(s32 a1) {
     s32 radiusY;
     s32 cosAngle;
     s32 offsetY;
-    s32 v12;
-    s32 v13;
-    s32 v14;
+    s32 unusedSecond;
+    s32 unusedThird;
+    s32 unusedFourth;
 
     rotationSin = FX_SinCosTable_[0];
     rotationCos = FX_SinCosTable_[1];
@@ -635,10 +635,10 @@ void CEnvEffMassEmitter::AdvanceOrbitParticle(struct MassEmitterParticle *partic
     s32 isAnimDone;
     s32 delay;
     s32 delayLeft;
-    s32 v19;
-    s32 v20;
-    u32 v21;
-    u32 v22;
+    s32 unused;
+    s32 unusedSecond;
+    u32 unusedThird;
+    u32 unusedFourth;
 
     index = particle->mAngle >> 4 << 1;
     radius = particle->mRadius;
@@ -1313,7 +1313,7 @@ void CEnvEffMassEmitter::AdvanceBurstParticle(struct MassEmitterParticle *partic
     sprite->mScaleAnim.AdvanceUniform(1);
 }
 
-void CEnvEffMassEmitter::SetPosition(struct Vec2 *position, s32 a2) {
+void CEnvEffMassEmitter::SetPosition(struct Vec2 *position, s32 unused) {
     struct MassEmitterParticle *particle;
     s32 i;
 

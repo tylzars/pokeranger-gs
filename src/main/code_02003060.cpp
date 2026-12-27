@@ -64,7 +64,7 @@ s32 GetAcfFileCompression(struct AcfHeader **acf, s32 index) {
 
 s32 ComputeApproxLength(s32 x, s32 y) {
     long major;
-    s32 temp;
+    s32 absoluteX;
     s64 minorSquared;
     s32 ratio;
 
@@ -72,13 +72,13 @@ s32 ComputeApproxLength(s32 x, s32 y) {
     if (major < 0) {
         major = -major;
     }
-    temp = major;
+    absoluteX = major;
     if (y < 0) {
         y = -y;
     }
-    if (temp < y) {
+    if (absoluteX < y) {
         major = y;
-        y = temp;
+        y = absoluteX;
     }
     minorSquared = (s64) y * y;
     ratio = (minorSquared / major);

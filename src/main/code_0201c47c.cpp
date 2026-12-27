@@ -209,22 +209,22 @@ void MessageWindow::StartMessage(u32 fileId, s32 messageIndex, s32 boxIndex, s32
     window->mTouchedChoice = 0;
     window->mChoiceTimer = 0;
     if (window->mSoundEnabled == TRUE) {
-        SoundManager &p = gSoundManager;
+        SoundManager &sound = gSoundManager;
         switch (window->mSoundSet) {
             case 0:
-                p.StartSeqArc(1);
+                sound.StartSeqArc(1);
                 break;
             case 1:
-                p.StartSeqArc(0xe6);
+                sound.StartSeqArc(0xe6);
                 break;
             case 2:
-                p.StartSeqArc(1);
+                sound.StartSeqArc(1);
                 break;
         }
     }
     message = gMessageFiles.GetMessage(fileId, messageIndex);
-    struct BoxPositionTable spc = {4, 4, 4, 156, 172, 156};
-    window->mMessageText.SetBoxPosition(window->mBoxIndex, 8, spc.mY[window->mPosition][window->mBoxIndex]);
+    struct BoxPositionTable boxPositions = {4, 4, 4, 156, 172, 156};
+    window->mMessageText.SetBoxPosition(window->mBoxIndex, 8, boxPositions.mY[window->mPosition][window->mBoxIndex]);
     if (window->mHasName == TRUE) {
         nameText = &window->mNameText;
         nameText->ClearBox(0, 0);
@@ -749,7 +749,7 @@ void MessageWindow::SetMessageParam(u32 index, s32 value) {
     window->mPrinters[2].SetMessageParam(index, value);
 }
 
-void MessageWindow::StartBanner(s32 a1) {
+void MessageWindow::StartBanner(s32 kind) {
     s32 isOpen;
     s32 isBusy;
 
@@ -757,7 +757,7 @@ void MessageWindow::StartBanner(s32 a1) {
     if (isOpen != 0 || (isBusy = mBanner.mStatus) != BANNER_STATUS_NONE) {
         return;
     }
-    mBanner.Start(a1);
+    mBanner.Start(kind);
 }
 
 s32 MessageWindow::GetBannerState() {

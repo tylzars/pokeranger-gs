@@ -136,7 +136,7 @@ void DisplaySystem::Init() {
 }
 
 s32 DisplaySystem::ResetDisplay() {
-    s32 v1;
+    s32 zeroOrScreen;
     s32 bgIndex;
     s32 lastResult;
 
@@ -157,23 +157,23 @@ s32 DisplaySystem::ResetDisplay() {
     GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (void *) 0x7000000, 0x400);
     MIi_CpuClearFast(0, (void *) 0x5000000, 0x400);
-    v1 = 0;
-    reg_G2S_DB_WIN0H = v1;
+    zeroOrScreen = 0;
+    reg_G2S_DB_WIN0H = zeroOrScreen;
     reg_G2S_DB_WIN0V = 0xc0;
-    reg_G2S_DB_WIN1H = v1;
+    reg_G2S_DB_WIN1H = zeroOrScreen;
     reg_G2S_DB_WIN1V = 0xc0;
     GXS_SetVisibleWnd(0);
-    reg_G2_WIN0H = v1;
+    reg_G2_WIN0H = zeroOrScreen;
     reg_G2_WIN0V = 0xc0;
-    reg_G2_WIN1H = v1;
+    reg_G2_WIN1H = zeroOrScreen;
     reg_G2_WIN1V = 0xc0;
     GX_SetVisibleWnd(0);
     do {
         for (bgIndex = 0; bgIndex < 4; bgIndex++) {
-            lastResult = SetBgOffset((v1 << 2) | bgIndex, 0, 0);
+            lastResult = SetBgOffset((zeroOrScreen << 2) | bgIndex, 0, 0);
         }
-        v1++;
-    } while (v1 < 2);
+        zeroOrScreen++;
+    } while (zeroOrScreen < 2);
     return lastResult;
 }
 

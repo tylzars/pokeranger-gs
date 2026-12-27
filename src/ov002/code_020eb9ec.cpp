@@ -44,8 +44,8 @@ CFieldPartyNpc::CFieldPartyNpc() {
     mUnusedA24 = 0;
 }
 
-static inline Vec2WithConstructors CFieldPartyNpc_func_v2_delta(const Vec2 &a0, const Vec2 &a1) {
-    return Vec2WithConstructors((a0.mX >> 0xc) - (a1.mX >> 0xc), (a0.mY >> 0xc) - (a1.mY >> 0xc));
+static inline Vec2WithConstructors CFieldPartyNpc_func_v2_delta(const Vec2 &end, const Vec2 &start) {
+    return Vec2WithConstructors((end.mX >> 0xc) - (start.mX >> 0xc), (end.mY >> 0xc) - (start.mY >> 0xc));
 }
 
 void CFieldPartyNpc::Update(s32 frames) {

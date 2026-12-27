@@ -169,32 +169,32 @@ void CFieldActor::ShowShadow() {
     mShadow.Enable();
 }
 
-static inline Vec2WithConstructors func_v2_inline(const Vec2 &a0, const Vec2 &a1) {
-    Vec2WithConstructors v1(a0);
+static inline Vec2WithConstructors func_v2_inline(const Vec2 &base, const Vec2 &offset) {
+    Vec2WithConstructors sum(base);
 
-    v1.mX += a1.mX;
-    v1.mY += a1.mY;
-    return v1;
+    sum.mX += offset.mX;
+    sum.mY += offset.mY;
+    return sum;
 }
 
-static inline void func_v2_inline5(CActor *a0, const Vec2 &a1, const Vec2 &a2) {
-    Vec2 v1;
+static inline void func_v2_inline5(CActor *actor, const Vec2 &base, const Vec2 &offset) {
+    Vec2 position;
 
-    v1.mX = a1.mX + a2.mX;
-    v1.mY = a1.mY + a2.mY;
-    a0->SetPosition(&v1);
+    position.mX = base.mX + offset.mX;
+    position.mY = base.mY + offset.mY;
+    actor->SetPosition(&position);
 }
 
-static inline BOOL func_v2_inline2(s32 a0, s32 a1) {
-    return a0 != a1;
+static inline BOOL func_v2_inline2(s32 first, s32 second) {
+    return first != second;
 }
 
-static inline BOOL func_v2_inline4(CActorEffect *a0) {
-    return a0->mEffectState != EFFECT_STATE_NONE && a0->mEffectState != EFFECT_STATE_DONE;
+static inline BOOL func_v2_inline4(CActorEffect *effect) {
+    return effect->mEffectState != EFFECT_STATE_NONE && effect->mEffectState != EFFECT_STATE_DONE;
 }
 
-static inline BOOL func_v2_inline3(u32 a0, u32 a1) {
-    return (a0 & a1) != 0;
+static inline BOOL func_v2_inline3(u32 flags, u32 mask) {
+    return (flags & mask) != 0;
 }
 
 void CFieldActor::Update(s32 frames) {

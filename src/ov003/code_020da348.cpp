@@ -104,11 +104,11 @@ void LoadPichuSupport(CapturePichuSupportControl *control) {
 }
 
 void CapturePichuSupportControl::Update(s32 frames) {
-    s32 v1;
+    s32 isLoaded;
     struct Vec2 center;
 
-    v1 = (mFlags & 1) != 0;
-    if (v1 != 1) {
+    isLoaded = (mFlags & 1) != 0;
+    if (isLoaded != 1) {
         return;
     }
     mSupport.Update(frames);
@@ -149,8 +149,8 @@ void CapturePichuSupportControl::Update(s32 frames) {
             break;
         }
         case 3: {
-            s32 v5 = (mBigIcon.mFlags & 1) != 0;
-            if (v5 == 0) {
+            s32 isIconShown = (mBigIcon.mFlags & 1) != 0;
+            if (isIconShown == 0) {
                 mFlags &= ~8;
                 mSupport.StartEnter(mBigIcon.GetPosition()->mX, 0);
                 mState = 4;
@@ -158,18 +158,18 @@ void CapturePichuSupportControl::Update(s32 frames) {
             break;
         }
         case 4: {
-            s32 v6 = mSupport.mState != PICHU_SUPPORT_STATE_IDLE;
-            if (v6 == 0) {
+            s32 isSupportBusy = mSupport.mState != PICHU_SUPPORT_STATE_IDLE;
+            if (isSupportBusy == 0) {
                 mFlags &= ~0x40;
                 mState = 1;
             }
             break;
         }
         case 8: {
-            s32 v7 = (mFlags & 8) != 0;
-            if (v7 == 1) {
-                s32 v8 = (mBigIcon.mFlags & 1) != 0;
-                if (v8 == 0) {
+            s32 isEnterPending = (mFlags & 8) != 0;
+            if (isEnterPending == 1) {
+                s32 isIconStillShown = (mBigIcon.mFlags & 1) != 0;
+                if (isIconStillShown == 0) {
                     mFlags &= ~8;
                     mSupport.StartEnter(mBigIcon.GetPosition()->mX, 0);
                     mSupport.RequestLeave();
@@ -179,12 +179,12 @@ void CapturePichuSupportControl::Update(s32 frames) {
             break;
         }
         case 9: {
-            s32 v9 = mSupport.mState != PICHU_SUPPORT_STATE_IDLE;
-            if (v9 == 0) {
-                s32 v10 = (mFlags & 0x20) != 0;
-                if (v10 != 0) {
-                    s32 v11 = (mFlags & 0x40) != 0;
-                    if (v11 != 0) {
+            s32 isSupportStillBusy = mSupport.mState != PICHU_SUPPORT_STATE_IDLE;
+            if (isSupportStillBusy == 0) {
+                s32 isResumed = (mFlags & 0x20) != 0;
+                if (isResumed != 0) {
+                    s32 isStarted = (mFlags & 0x40) != 0;
+                    if (isStarted != 0) {
                         mBigIcon.Reshow();
                         mState = 2;
                     } else {

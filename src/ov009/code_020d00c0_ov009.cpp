@@ -373,15 +373,15 @@ void CDictionaryScene::ShowListKind(s32 listKind) {
     }
 }
 
-static inline void UpdateListInput_inline(CDictionaryScene *a0) {
-    a0->BuildList(a0->mListKind);
-    a0->mMenuManager.ResetScrollList(a0->mListedCount);
+static inline void UpdateListInput_inline(CDictionaryScene *scene) {
+    scene->BuildList(scene->mListKind);
+    scene->mMenuManager.ResetScrollList(scene->mListedCount);
     for (s32 i = 0; i < 0x10; i++) {
-        a0->mRowListIndices[i] = 0;
+        scene->mRowListIndices[i] = 0;
     }
     for (s32 i = 0; i < 8; i++) {
-        a0->DrawRowName(i, i);
-        a0->DrawRowFrame(i, i);
+        scene->DrawRowName(i, i);
+        scene->DrawRowFrame(i, i);
     }
 }
 

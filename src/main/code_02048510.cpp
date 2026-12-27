@@ -307,7 +307,7 @@ s32 CCommuWireless::ConnectToBssid(u8 *bssid) {
     return 1;
 }
 
-void CCommuWireless::StartScan(s32 a1) {
+void CCommuWireless::StartScan(s32 unused) {
     s32 i;
     WMBssDesc *host;
 

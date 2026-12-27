@@ -282,12 +282,12 @@ void CEnvEffectGimickStorm::SubmitDraw(IDrawableListener *listener) {
     doneListener->OnDrawDone();
 }
 
-void CEnvEffectGimickStorm::InitParticles(s32 a1) {
+void CEnvEffectGimickStorm::InitParticles(s32 unused) {
     struct GimickStormSprite *sprite;
     struct GimickStormParticle *particle;
-    u32 v4;
+    u32 unusedSecond;
     s32 randomX;
-    u32 v6;
+    u32 unusedThird;
     s32 randomSpeed;
 
     s32 i __attribute__((aligned(4))) = 0;

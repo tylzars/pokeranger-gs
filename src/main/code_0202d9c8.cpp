@@ -379,8 +379,8 @@ s32 CEnvEffectBase::AdvanceScaleAnim(struct ScaleAnimState *anim) {
     s32 bothMaxY;
     s32 tallScaleY;
     s32 tallMaxY;
-    s32 v15;
-    s32 v16;
+    s32 unused;
+    s32 unusedSecond;
     s32 nextCount;
 
     reachedLimit = 0;

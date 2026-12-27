@@ -77,7 +77,7 @@ s32 CDownloadMissionStartScene::Update() {
 
 void CDownloadMissionStartScene::Draw() {}
 
-void CDownloadMissionStartScene::UpdateAfterVBlank(s32 a1) {}
+void CDownloadMissionStartScene::UpdateAfterVBlank(s32 unused) {}
 
 void CDownloadMissionStartScene::InitGraphics() {
     gDisplaySystem.ResetDisplay();

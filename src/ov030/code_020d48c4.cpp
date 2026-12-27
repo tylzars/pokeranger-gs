@@ -54,7 +54,7 @@ void CSignMemoRegisterState::Enter(CSignMemoContext *context) {
 
 void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
     class ScreenFaders *fader;
-    s32 v2;
+    s32 stepOrNextScene;
     s32 isFading;
     s32 pointCount;
     s32 newFlags;
@@ -71,8 +71,8 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
 
     fader = &gScreenFaders;
     CSignMemoInputState::Proc((context), elapsed);
-    v2 = mState;
-    switch (v2) {
+    stepOrNextScene = mState;
+    switch (stepOrNextScene) {
         case SIGN_MEMO_STEP_SHOW_RESULT:
             isFading = fader->IsFading(0);
             if (isFading != 0) {
@@ -141,9 +141,9 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
                 return;
             }
             gSoundManager.StopSeq(0x14);
-            v2 = context->mNextSceneId;
+            stepOrNextScene = context->mNextSceneId;
             prevSceneId = context->mPrevSceneId;
-            if (v2 < 0) {
+            if (stepOrNextScene < 0) {
                 context->mNextSceneId = prevSceneId;
             }
             break;

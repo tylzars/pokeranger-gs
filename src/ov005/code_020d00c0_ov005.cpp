@@ -77,16 +77,16 @@ struct PlacementLayerView {
     /* 8 */ struct PlacementEntryView *mEntries;
 };
 
-static inline struct CommuAreaPokemon *FieldInit_inline4(s32 a) {
-    struct CommuAreaPokemon *v1 = gCommuData.mAreaPokemonGroups[a / 3].mPokemon;
+static inline struct CommuAreaPokemon *FieldInit_inline4(s32 slot) {
+    struct CommuAreaPokemon *areaPokemon = gCommuData.mAreaPokemonGroups[slot / 3].mPokemon;
 
-    return &v1[a % 3];
+    return &areaPokemon[slot % 3];
 }
 
-static inline s32 *FieldInit_inline5(s32 a) {
-    s32 *v1 = gCommuData.mAreaPokemonGroups[a / 3].mPokemonIds;
+static inline s32 *FieldInit_inline5(s32 slot) {
+    s32 *pokemonIds = gCommuData.mAreaPokemonGroups[slot / 3].mPokemonIds;
 
-    return &v1[a % 3];
+    return &pokemonIds[slot % 3];
 }
 
 static inline s32 FieldInit_inline3(u16 a, u16 b) {

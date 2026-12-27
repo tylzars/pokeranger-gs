@@ -15,5 +15,5 @@ void func_020601cc(void *a0);
 void func_020601d0(s32 a0);
 class PokemonDetail;
 void SetPokemonDetailMenuManager(PokemonDetail *detail, MenuManager *menuManager);
-void InitPokemonDetailSubScreen(PokemonDetail *a0);
+void InitPokemonDetailSubScreen(PokemonDetail *unused);
 void NopPokemonDetail(PokemonDetail *detail, s32 a1);

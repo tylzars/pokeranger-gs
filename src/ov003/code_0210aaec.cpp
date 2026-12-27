@@ -337,9 +337,9 @@ void CSkyActorIcon::Draw() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        CSkyActor *e = &mIcons[i];
-        if (e->mEnabled && mIcons[i].mData) {
-            e->Draw();
+        CSkyActor *icon = &mIcons[i];
+        if (icon->mEnabled && mIcons[i].mData) {
+            icon->Draw();
         }
     }
 }

@@ -94,12 +94,12 @@ void CapturePartyAssist::SetMultiPlayPokemon(s32 pokemonId, s32 power, s32 skill
     mIsPartnerAssist = TRUE;
 }
 
-static inline BOOL BoostSkill_inline(s32 a1, s32 a2, s32 a3) {
-    BOOL r = 0;
-    if ((u32) a1 >= a2 && (u32) a1 < a3) {
-        r = 1;
+static inline BOOL BoostSkill_inline(s32 value, s32 low, s32 high) {
+    BOOL isInRange = 0;
+    if ((u32) value >= low && (u32) value < high) {
+        isInRange = 1;
     }
-    return r;
+    return isInRange;
 }
 
 void CapturePartyAssist::BoostSkill() {

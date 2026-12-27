@@ -82,41 +82,41 @@ void CCommuFieldUpperNormal::InitDisplay() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetOBJVRamModeChar(0x10);
-    BgControl sp1c;
-    struct BgControlParams sp0;
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    sp1c.SetBg(4);
-    sp0.SetDefaults();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 7;
-    sp0.mCharBase = 0;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(5);
-    sp0.SetDefaults();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 3;
-    sp0.mScreenBase = 12;
-    sp0.mCharBase = 0;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(6);
-    sp0.SetDefaults();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 14;
-    sp0.mCharBase = 1;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
-    sp1c.SetBg(7);
-    sp0.SetDefaults();
-    sp0.mKind = BG_KIND_TEXT;
-    sp0.mSizeCode = 2;
-    sp0.mScreenBase = 15;
-    sp0.mCharBase = 0;
-    sp0.mColorMode = 0;
-    sp1c.SetControl(&sp0);
+    bgControl.SetBg(4);
+    bgParams.SetDefaults();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 7;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(5);
+    bgParams.SetDefaults();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 3;
+    bgParams.mScreenBase = 12;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(6);
+    bgParams.SetDefaults();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 14;
+    bgParams.mCharBase = 1;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
+    bgControl.SetBg(7);
+    bgParams.SetDefaults();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 15;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     SetBgPriority(4, 0);
     SetBgPriority(5, 1);
     SetBgPriority(6, 2);
@@ -143,7 +143,7 @@ static inline BOOL IsPaletteFileLoaded(ObjFiles *files) {
 s32 CCommuFieldUpperNormal::LoadScreen() {
     s32 buttonId;
     CMenuButton *button;
-    class MenuManager *e;
+    class MenuManager *unused;
     ObjFiles *files;
     CCommuDataManager *manager;
 
@@ -509,9 +509,9 @@ void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, u16 o
     s32 mapOriginX;
     s32 mapOriginY;
     s32 playerState;
-    s32 v7;
+    s32 unused;
     s32 state;
-    s32 v9;
+    s32 unusedSecond;
 
     manager = mCommuDataManager;
     if (mMap == NULL || !manager) {
@@ -786,7 +786,7 @@ void CCommuFieldUpperNormal::SetSlotIcons(s32 slot, s32 aid) {
     MenuManager *menuManager;
     void *pokemonFiles;
     void *kindFiles;
-    s32 v4 = data_020a7d28[slot];
+    s32 unused = data_020a7d28[slot];
 
     menuManager = mMenuManager;
     if (aid < 0) {
@@ -831,7 +831,7 @@ BOOL CCommuFieldUpperNormal::TryShowTargetIcon() {
 }
 
 void CCommuFieldUpperNormal::LoadPlayerIcons(s32 aid) {
-    s32 v1;
+    s32 isPending;
     CCommuDataManager *manager;
     ObjFiles *kindFiles;
     s32 kindCellId;
@@ -847,13 +847,13 @@ void CCommuFieldUpperNormal::LoadPlayerIcons(s32 aid) {
     s32 paletteId;
     s32 paletteSpec;
 
-    v1 = 1;
-    s32 aidBit = v1 << aid;
+    isPending = 1;
+    s32 aidBit = isPending << aid;
     if ((aidBit & mPendingIconMask) == 0) {
-        v1 = 0;
+        isPending = 0;
     }
     manager = mCommuDataManager;
-    if (v1 != 0) {
+    if (isPending != 0) {
         return;
     }
     struct CommuPlayer *player = &gCommuData.mPlayers[aid];

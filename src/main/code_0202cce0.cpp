@@ -271,7 +271,7 @@ void CEnvEffectRain::SubmitDraw(IDrawableListener *listener) {
     doneListener->OnDrawDone();
 }
 
-void CEnvEffectRain::InitParticles(s32 a1) {
+void CEnvEffectRain::InitParticles(s32 unused) {
     struct RainSprite *sprite;
     s32 i;
     s32 j;
@@ -392,12 +392,12 @@ void CEnvEffectRain::AddSplash(s32 screenX, s32 screenY) {
     } while (i < splashCount);
 }
 
-void CEnvEffectRain::FadeOut(s32 a1) {
-    StartFade(0, a1);
+void CEnvEffectRain::FadeOut(s32 frameCount) {
+    StartFade(0, frameCount);
 }
 
-void CEnvEffectRain::FadeIn(s32 a1) {
-    StartFade(1, a1);
+void CEnvEffectRain::FadeIn(s32 frameCount) {
+    StartFade(1, frameCount);
 }
 
 CEnvEffectRain::~CEnvEffectRain() {}

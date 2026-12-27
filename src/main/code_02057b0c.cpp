@@ -132,11 +132,11 @@ void CPlayerGauge::Release() {
 }
 
 void CPlayerGauge::StartLoad() {
-    s32 v1;
+    s32 kind;
 
     RequestFiles();
-    v1 = mKind;
-    switch (v1) {
+    kind = mKind;
+    switch (kind) {
         case 0:
             RequestKind0Files();
             break;

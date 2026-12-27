@@ -99,12 +99,12 @@ void CEnvEffectEmitterBase::Setup(struct EnvEmitterSetup *a1) {
 void CEnvEffectEmitterBase::Release() {}
 
 void CEnvEffectEmitterBase::UpdateFrame() {
-    s32 v1;
+    s32 timer;
 
     if (mHasDuration == TRUE) {
-        v1 = mTimer;
-        if (v1 != 0) {
-            mTimer = v1 - 1;
+        timer = mTimer;
+        if (timer != 0) {
+            mTimer = timer - 1;
         } else {
             mIsActive = FALSE;
             mIsDone = TRUE;
@@ -113,17 +113,17 @@ void CEnvEffectEmitterBase::UpdateFrame() {
     mElapsedFrames = mElapsedFrames + 1;
 }
 
-void CEnvEffectEmitterBase::SetColor(s32 a1, s32 a2, s32 a3) {
-    if (a1 > 0x1f || a1 < 0) {
-        a1 = 0x1f;
+void CEnvEffectEmitterBase::SetColor(s32 red, s32 green, s32 blue) {
+    if (red > 0x1f || red < 0) {
+        red = 0x1f;
     }
-    if (a2 > 0x1f || a2 < 0) {
-        a2 = 0x1f;
+    if (green > 0x1f || green < 0) {
+        green = 0x1f;
     }
-    if (a3 > 0x1f || a3 < 0) {
-        a3 = 0x1f;
+    if (blue > 0x1f || blue < 0) {
+        blue = 0x1f;
     }
-    mColor = a1 | (a2 << 5) | (a3 << 0xa);
+    mColor = red | (green << 5) | (blue << 0xa);
 }
 
 s32 CEnvEffectEmitterBase::IsActive() {

@@ -61,8 +61,8 @@ static inline BOOL in39b0(Vec2 *point, struct RectS32 *rect) {
 BOOL CFieldTargetObjectMagmaFloor::CheckPlayerHit(CFieldContext *context) {
     CFieldPlayer *player;
     Vec2 *playerPosition;
-    s32 v3;
-    s32 v5;
+    s32 unused;
+    s32 unusedSecond;
 
     player = context->GetPlayer(-1);
     if (player->mMoveState == 3) {

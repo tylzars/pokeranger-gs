@@ -69,11 +69,11 @@ void CFieldFollowTrail::ComputeNextPosition(struct Vec2 *position, struct Vec2 *
     outPosition->mY = nextPoint.mY;
 }
 
-static inline void AddPoint_inline(CFieldFollowTrail *a0, struct Vec2 *p, s32 i) {
-    Vec2 *d = &a0->mPoints[i];
-    d->mX = p->mX;
-    d->mY = p->mY;
-    a0->mPointCount++;
+static inline void AddPoint_inline(CFieldFollowTrail *trail, struct Vec2 *point, s32 i) {
+    Vec2 *slot = &trail->mPoints[i];
+    slot->mX = point->mX;
+    slot->mY = point->mY;
+    trail->mPointCount++;
 }
 void CFieldFollowTrail::AddPoint(struct Vec2 *point) {
     s32 index;

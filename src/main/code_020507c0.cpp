@@ -213,7 +213,7 @@ void CActorEffect::UpdateEffect(s32 elapsedFrames) {
 s32 CActorEffect::UpdateFade() {
     s32 frames;
     s32 length;
-    s32 v7;
+    s32 result;
     s32 remaining;
     s32 endLength;
     s32 fadeScale;
@@ -237,9 +237,9 @@ s32 CActorEffect::UpdateFade() {
             }
         }
     }
-    v7 = mEffectState;
-    if (v7 != EFFECT_STATE_END || (v7 = (s32) mStateData[2]) != 0) {
-        return v7;
+    result = mEffectState;
+    if (result != EFFECT_STATE_END || (result = (s32) mStateData[2]) != 0) {
+        return result;
     }
     if (mEndFadeKind == EFFECT_FADE_BY_SCALE) {
         if (mStateFrames >= mEndDuration) {

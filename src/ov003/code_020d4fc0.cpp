@@ -33,9 +33,9 @@ s32 gResultBonusPoints[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8,
 
 static inline CCapturePlayer *ComputeBonus_inline() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *p = gCapturePlayerManage->mPlayers[i];
-        if (p != NULL && p->mKind == 1) {
-            return p;
+        CCapturePlayer *player = gCapturePlayerManage->mPlayers[i];
+        if (player != NULL && player->mKind == 1) {
+            return player;
         }
     }
     return NULL;

@@ -846,15 +846,15 @@ void CActorManage::UpdateActors(s32 elapsed) {
 
 void CActorManage::Draw() {
     u32 i;
-    CActor *v1;
+    CActor *actor;
 
     if (!mActors) {
         return;
     }
     for (i = 0; i < mCapacity; i++) {
-        v1 = mActors[i];
-        if (v1 && v1->mEnabled) {
-            v1->Draw();
+        actor = mActors[i];
+        if (actor && actor->mEnabled) {
+            actor->Draw();
         }
     }
 }

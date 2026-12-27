@@ -57,8 +57,8 @@ CFieldPlayerGauge::CFieldPlayerGauge() {
     mButtonable.mListener = this;
 }
 
-void CFieldPlayerGauge::UpdateGauge(s32 a1) {
-    CPlayerGauge::UpdateGauge(a1);
+void CFieldPlayerGauge::UpdateGauge(s32 frames) {
+    CPlayerGauge::UpdateGauge(frames);
     gFieldTouchManage.Add(&mTouchable, TRUE);
     gFieldButtonManage.Add(&mButtonable, TRUE);
 }

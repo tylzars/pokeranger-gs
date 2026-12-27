@@ -138,10 +138,10 @@ CActor *CCommuPokemonManage::CreateActor() {
     return new CCommuPokemon();
 }
 
-static inline struct CommuAreaPokemon *WritePokemonRecord_inline(s32 a) {
-    struct CommuAreaPokemon *v1 = gCommuData.mAreaPokemonGroups[a / 3].mPokemon;
+static inline struct CommuAreaPokemon *WritePokemonRecord_inline(s32 slot) {
+    struct CommuAreaPokemon *areaPokemon = gCommuData.mAreaPokemonGroups[slot / 3].mPokemon;
 
-    return &v1[a % 3];
+    return &areaPokemon[slot % 3];
 }
 
 void CCommuPokemonManage::WritePokemonRecord(CCommuDataManager *commuData, CCommuPokemon *pokemon, s32 recordIndex) {

@@ -64,11 +64,11 @@ SoundManager::SoundManager() {
 }
 
 SoundManager::~SoundManager() {
-    SoundSystem *v1;
+    SoundSystem *soundSystem;
 
-    v1 = mSoundSystem;
-    if (v1 != NULL) {
-        delete v1;
+    soundSystem = mSoundSystem;
+    if (soundSystem != NULL) {
+        delete soundSystem;
         mSoundSystem = NULL;
     }
 }
@@ -790,6 +790,6 @@ inline void CFaderSub::SetBrightness(s32 brightness) {
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, brightness);
 }
 
-inline void CFaderMain::SetBrightness(s32 a1) {
-    GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, a1);
+inline void CFaderMain::SetBrightness(s32 brightness) {
+    GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, brightness);
 }

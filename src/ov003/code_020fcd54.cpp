@@ -196,10 +196,10 @@ BOOL IsCaptureIntrusionIconFree(s32 *state) {
     return *state == CAPTURE_INTRUSION_ICON_HIDDEN;
 }
 
-static inline struct CommuPlayer *StartCaptureIntrusionIcon_inline(u8 a) {
-    s32 v1 = a;
+static inline struct CommuPlayer *StartCaptureIntrusionIcon_inline(u8 aid) {
+    s32 playerAid = aid;
 
-    return GetPlayer(v1);
+    return GetPlayer(playerAid);
 }
 
 void StartCaptureIntrusionIcon(CaptureIntrusionIcon *icon, s32 aid) {

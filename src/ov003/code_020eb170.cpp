@@ -39,8 +39,8 @@
 #include "unk_virtuals.h"
 #include "main/code_02010668.h"
 
-static inline CCaptureActor *CheckSkillHits_inline(s32 a0, s32 a1) {
-    return ((CCapturePokemonManage *) a0)->FindPokemon(a1);
+static inline CCaptureActor *CheckSkillHits_inline(s32 pokemonManage, s32 index) {
+    return ((CCapturePokemonManage *) pokemonManage)->FindPokemon(index);
 }
 
 BOOL CapturePartyAssist::CheckSkillHits() {
@@ -156,11 +156,11 @@ BOOL CapturePartyAssist::CheckSkillHits() {
     return FALSE;
 }
 
-static inline s32 dec_b4f4(CapturePartyAssist *a0) {
-    if (a0->mHitsLeft != 0) {
-        a0->mHitsLeft--;
+static inline s32 dec_b4f4(CapturePartyAssist *assist) {
+    if (assist->mHitsLeft != 0) {
+        assist->mHitsLeft--;
     }
-    return a0->mHitsLeft == 0;
+    return assist->mHitsLeft == 0;
 }
 struct V_b4f4 {
     s32 a, b;
@@ -183,17 +183,17 @@ BOOL CapturePartyAssist::CheckHitsTaken() {
     s32 i;
     s32 count;
     CActorEffectPokemonSkill *effect;
-    s32 v13;
-    s32 v14;
+    s32 unused;
+    s32 unusedSecond;
     CCaptureActor *assistActor;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
+    s32 unusedThird;
+    s32 unusedFourth;
+    s32 unusedFifth;
+    s32 unusedSixth;
     s32 radius;
-    s32 v21;
-    s32 v22;
-    s32 v23;
+    s32 unusedSeventh;
+    s32 unusedEighth;
+    s32 unusedNinth;
     s32 nextSlot;
     ActorIterator iterator;
 

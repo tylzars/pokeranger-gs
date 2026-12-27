@@ -1832,31 +1832,31 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
     return 0;
 }
 
-static inline BOOL UpdatePartyAssist_inline(CCapturePlayer *a0) {
-    return a0->mKind == 1;
+static inline BOOL UpdatePartyAssist_inline(CCapturePlayer *player) {
+    return player->mKind == 1;
 }
 
-static inline BOOL UpdatePartyAssist_inline2(struct CapturePartyAssistManage *a0) {
-    return a0->mState == ASSIST_MANAGE_STATE_NONE;
+static inline BOOL UpdatePartyAssist_inline2(struct CapturePartyAssistManage *assistManage) {
+    return assistManage->mState == ASSIST_MANAGE_STATE_NONE;
 }
 
-static inline BOOL UpdatePartyAssist_inline3(struct CapturePartyAssistManage *a0) {
-    return a0->mState == ASSIST_MANAGE_STATE_DONE;
+static inline BOOL UpdatePartyAssist_inline3(struct CapturePartyAssistManage *assistManage) {
+    return assistManage->mState == ASSIST_MANAGE_STATE_DONE;
 }
 
-static inline void UpdatePartyAssist_inline4(CCapturePlayer *a0, s32 a1) {
-    PartyAssistMenu *v1;
+static inline void UpdatePartyAssist_inline4(CCapturePlayer *player, s32 index) {
+    PartyAssistMenu *menu;
 
-    v1 = GetPartyMenu(a0);
-    v1->mItems[a1].mRechargeRatio = 0;
-    v1->mItems[a1].mIsRefilling = 0;
+    menu = GetPartyMenu(player);
+    menu->mItems[index].mRechargeRatio = 0;
+    menu->mItems[index].mIsRefilling = 0;
 }
 
-static inline void UpdatePartyAssist_inline5(CCapturePlayer *a0, s32 a1) {
-    a0->mParty[a0->mPartyIndex].mIsRefilling = TRUE;
-    a0->mParty[a0->mPartyIndex].mUsesLeft = a0->mParty[a0->mPartyIndex].mMaxUses;
-    a0->mParty[a0->mPartyIndex].mRechargeLength = a1;
-    a0->mParty[a0->mPartyIndex].mRechargeLeft = a0->mParty[a0->mPartyIndex].mRechargeLength;
+static inline void UpdatePartyAssist_inline5(CCapturePlayer *player, s32 rechargeLength) {
+    player->mParty[player->mPartyIndex].mIsRefilling = TRUE;
+    player->mParty[player->mPartyIndex].mUsesLeft = player->mParty[player->mPartyIndex].mMaxUses;
+    player->mParty[player->mPartyIndex].mRechargeLength = rechargeLength;
+    player->mParty[player->mPartyIndex].mRechargeLeft = player->mParty[player->mPartyIndex].mRechargeLength;
 }
 
 s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {

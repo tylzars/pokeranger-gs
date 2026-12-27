@@ -512,7 +512,7 @@ void CPokemonSkill::CreateShadows(struct ActorData *actorData, s32 polygonId, s3
     struct PokemonSkillData *skillData;
     s32 scale;
     s32 i;
-    s8 v4;
+    s8 unused;
 
     skillData = mSkillData;
     if (!skillData) {
@@ -851,8 +851,8 @@ void CPokemonSkill::Draw() {
 
 void CPokemonSkill::ResetForStart(CActor *owner) {
     s32 i;
-    CActorEffectPokemonSkill *v2;
-    CActorEffectPokemonSkill *v3;
+    CActorEffectPokemonSkill *effects;
+    CActorEffectPokemonSkill *effect;
     SoundManager *sound;
     s32 zero;
 
@@ -867,9 +867,9 @@ void CPokemonSkill::ResetForStart(CActor *owner) {
     if (mEffectCount > 0) {
         do {
             zero = 0;
-            v2 = mEffects;
-            v3 = &v2[i];
-            v3->StopEffect(0);
+            effects = mEffects;
+            effect = &effects[i];
+            effect->StopEffect(0);
             mEffects[i].mHitTimer = zero;
             mArrivedEffects[i] = (CActorEffectPokemonSkill *) zero;
             i++;
@@ -1012,11 +1012,11 @@ void CPokemonSkill::DetachOwner() {
 
 #pragma opt_propagation off
 void CPokemonSkill::StartScript() {
-    u8 *d = (u8 *) "proc";
+    u8 *functionName = (u8 *) "proc";
 
     mRunner.Reset();
     *--mRunner.mStackTop = (s32) this;
-    mRunner.StartNamedFunction(mScriptBlock, d);
+    mRunner.StartNamedFunction(mScriptBlock, functionName);
     mIsScriptRunning = TRUE;
 }
 #pragma opt_propagation reset
@@ -1199,12 +1199,12 @@ void CPokemonSkill::LaunchEffectAtAngle(u16 angle) {
     FinishLaunch((CActorEffectPokemonSkill *) ((u8 *) effects + offset), &point);
 }
 
-static inline void SetMoveState(CPokemonSkill *a0, s32 anim, struct Vec2 from, struct Vec2 to, BOOL loop) {
-    a0->mMotionKind = EFFECT_MOTION_GOAL;
-    a0->mUnk_24 = anim;
-    *(struct Vec2 *) &a0->mUnk_28 = to;
-    a0->mUnk_30h[0] = FX_Atan2Idx(to.mY - from.mY, to.mX - from.mX);
-    a0->mIsRotatedToMotion = loop;
+static inline void SetMoveState(CPokemonSkill *skill, s32 anim, struct Vec2 from, struct Vec2 to, BOOL loop) {
+    skill->mMotionKind = EFFECT_MOTION_GOAL;
+    skill->mUnk_24 = anim;
+    *(struct Vec2 *) &skill->mUnk_28 = to;
+    skill->mUnk_30h[0] = FX_Atan2Idx(to.mY - from.mY, to.mX - from.mX);
+    skill->mIsRotatedToMotion = loop;
 }
 
 void CPokemonSkill::LaunchEffectAtTarget(s32 angle) {
@@ -1603,7 +1603,7 @@ void CPokemonSkill::LaunchOrbitEffect(s32 startRadius, s32 radiusLimit, s32 radi
                                       u16 anglePerCall) {
     CPokemonSkill *self = this;
     CActorEffectPokemonSkill *actor;
-    s32 v2;
+    s32 unused;
     Vec2 *ownerPosition;
     s32 centerX;
     struct PokemonSkillData *skillData;
@@ -1737,22 +1737,22 @@ BOOL CPokemonSkill::GetLaunchPoint(Vec2 *out) {
                 s32 dx = FX_Mul(animPoint->mX << 4, mOwner->mDrawImp.mScaleX);
                 s32 dy = FX_Mul(animPoint->mY << 4, mOwner->mDrawImp.mScaleY);
                 out->mX = mOwner->GetPosition()->mX + dx;
-                s32 h = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
-                out->mY = mOwner->GetPosition()->mY - h + dy;
+                s32 height = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
+                out->mY = mOwner->GetPosition()->mY - height + dy;
             }
         } else {
             {
-                Vec2 *p = mOwner->GetPosition();
-                out->mX = p->mX;
-                out->mY = p->mY;
+                Vec2 *ownerPosition = mOwner->GetPosition();
+                out->mX = ownerPosition->mX;
+                out->mY = ownerPosition->mY;
                 out->mY -= mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
             }
         }
     } else {
         {
-            Vec2 *p = mOwner->GetPosition();
-            out->mX = p->mX;
-            out->mY = p->mY;
+            Vec2 *ownerPosition = mOwner->GetPosition();
+            out->mX = ownerPosition->mX;
+            out->mY = ownerPosition->mY;
             out->mY -= mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
         }
     }
@@ -1777,8 +1777,8 @@ BOOL CPokemonSkill::GetJumpLaunchPoint(Vec2 *out) {
                 s32 dx = FX_Mul(animPoint->mX << 4, mOwner->mDrawImp.mScaleX);
                 s32 dy = FX_Mul(animPoint->mY << 4, mOwner->mDrawImp.mScaleY);
                 out->mX = mOwner->GetPosition()->mX + dx;
-                s32 h = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
-                out->mY = mOwner->GetPosition()->mY - h + dy;
+                s32 height = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
+                out->mY = mOwner->GetPosition()->mY - height + dy;
             }
         } else {
             fallbackPoint = mOwner->mAnimPlayer.GetPoint(1);
@@ -1787,23 +1787,23 @@ BOOL CPokemonSkill::GetJumpLaunchPoint(Vec2 *out) {
                     s32 dx = FX_Mul(fallbackPoint->mX << 4, mOwner->mDrawImp.mScaleX);
                     s32 dy = FX_Mul(fallbackPoint->mY << 4, mOwner->mDrawImp.mScaleY);
                     out->mX = mOwner->GetPosition()->mX + dx;
-                    s32 h = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
-                    out->mY = mOwner->GetPosition()->mY - h + dy;
+                    s32 fallbackHeight = mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
+                    out->mY = mOwner->GetPosition()->mY - fallbackHeight + dy;
                 }
             } else {
                 {
-                    Vec2 *p = mOwner->GetPosition();
-                    out->mX = p->mX;
-                    out->mY = p->mY;
+                    Vec2 *ownerPosition = mOwner->GetPosition();
+                    out->mX = ownerPosition->mX;
+                    out->mY = ownerPosition->mY;
                     out->mY -= mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
                 }
             }
         }
     } else {
         {
-            Vec2 *p = mOwner->GetPosition();
-            out->mX = p->mX;
-            out->mY = p->mY;
+            Vec2 *ownerPosition = mOwner->GetPosition();
+            out->mX = ownerPosition->mX;
+            out->mY = ownerPosition->mY;
             out->mY -= mOwner->mHeightMotion.mBaseHeight + mOwner->mHeightMotion.mOffset;
         }
     }

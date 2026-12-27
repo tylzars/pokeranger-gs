@@ -230,9 +230,9 @@ void CCommuTextPrimitive::SubmitDraw(IDrawableListener *listener) {
     CCommuTextPrimitive *self = this;
     void *commands;
     s32 pivotX;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    s32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
     s32 pivotY;
 
     if (self->mIsShown == TRUE) {

@@ -95,11 +95,11 @@ struct WaterShotRequest {
     s32 mParamsIndex;
 };
 // The third argument is a struct passed by value: symbols.txt still has the u8* mangling.
-static inline Vec2 Add41e0(const Vec2 &a, const Vec2 &b) {
-    Vec2 r;
-    r.mX = a.mX + b.mX;
-    r.mY = a.mY + b.mY;
-    return r;
+static inline Vec2 Add41e0(const Vec2 &left, const Vec2 &right) {
+    Vec2 sum;
+    sum.mX = left.mX + right.mX;
+    sum.mY = left.mY + right.mY;
+    return sum;
 }
 static inline void SetSpeed41e0(CWaterShotObject *o, Vec2 v) {
     o->mGoalPosition = v;

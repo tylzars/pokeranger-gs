@@ -272,10 +272,10 @@ void CEnvEffectAvalanche::DrawTrails() {
         G3_PushMtx();
         if (sprite->mPresent == TRUE) {
             MI_SendGXCommand(3, mMaterialList, mMaterialListSize);
-            s32 w = 0x80000;
-            s32 h = 0x20000;
-            s32 x = MUL_FIXED12_ROUNDED(w, sprite->mScaleX) >> 0xc;
-            s32 y = MUL_FIXED12_ROUNDED(h, sprite->mScaleY) >> 0xc;
+            s32 halfWidth = 0x80000;
+            s32 halfHeight = 0x20000;
+            s32 x = MUL_FIXED12_ROUNDED(halfWidth, sprite->mScaleX) >> 0xc;
+            s32 y = MUL_FIXED12_ROUNDED(halfHeight, sprite->mScaleY) >> 0xc;
             G3_Translate(sprite->mX, sprite->mY, 0);
             G3_Translate(-x, -y, 0);
             G3_Scale(sprite->mScaleX, sprite->mScaleY, 0x1000);

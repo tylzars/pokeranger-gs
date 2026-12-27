@@ -74,16 +74,16 @@ static inline void FindFleeTarget_inline3(Vec2 &c, const Vec2 &a, const Vec2 &b)
     c.mY = a.mY - b.mY;
 }
 
-static inline void FindFleeTarget_inline5(Vec2 &c, s32 x, s32 y, s32 b) {
-    s32 d[4];
-    Vec3 e = {0, 0, 0};
+static inline void FindFleeTarget_inline5(Vec2 &result, s32 x, s32 y, s32 angle) {
+    s32 matrix[4];
+    Vec3 unused = {0, 0, 0};
 
-    e.x = x;
-    e.y = y;
-    b = (u16) ((b << 16) / 360);
-    func_02070dfc(d, FX_SinCosTable_[(b >> 4) * 2], FX_SinCosTable_[(b >> 4) * 2 + 1]);
-    c.mX = MUL_FIXED12_ROUNDED(x, d[0]) + MUL_FIXED12_ROUNDED(y, d[2]);
-    c.mY = MUL_FIXED12_ROUNDED(x, d[1]) + MUL_FIXED12_ROUNDED(y, d[3]);
+    unused.x = x;
+    unused.y = y;
+    angle = (u16) ((angle << 16) / 360);
+    func_02070dfc(matrix, FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
+    result.mX = MUL_FIXED12_ROUNDED(x, matrix[0]) + MUL_FIXED12_ROUNDED(y, matrix[2]);
+    result.mY = MUL_FIXED12_ROUNDED(x, matrix[1]) + MUL_FIXED12_ROUNDED(y, matrix[3]);
 }
 
 BOOL CFieldWildPokemon::FindFleeTarget(Vec2 *outTarget) {
@@ -664,16 +664,16 @@ static inline u32 IndexOf020ff450(CFieldActorManage *manage, CActor *actor) {
 }
 CFieldTargetObject *CFieldWildPokemon::FindLinkedTarget() {
     CFieldContext *ctx = gFieldContext;
-    CFieldActorManage *m = ctx->mWildPokemonManage;
-    u32 n = IndexOf020ff450(m, this);
-    if (n >= m->mActorCount) {
+    CFieldActorManage *wildPokemons = ctx->mWildPokemonManage;
+    u32 ownIndex = IndexOf020ff450(wildPokemons, this);
+    if (ownIndex >= wildPokemons->mActorCount) {
         return NULL;
     }
-    CFieldTargetObjectManage *v4 = ctx->mTargetObjectManage;
-    for (u32 i = 0; i < v4->mActorCount; i++) {
-        CFieldTargetObject *v6 = v4->GetActor(i);
-        if (v6->mKind == 0x1f && n == v6->mPlacementValue1) {
-            return v6;
+    CFieldTargetObjectManage *targetObjects = ctx->mTargetObjectManage;
+    for (u32 i = 0; i < targetObjects->mActorCount; i++) {
+        CFieldTargetObject *targetObject = targetObjects->GetActor(i);
+        if (targetObject->mKind == 0x1f && ownIndex == targetObject->mPlacementValue1) {
+            return targetObject;
         }
     }
     return NULL;

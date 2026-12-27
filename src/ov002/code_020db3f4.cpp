@@ -24,7 +24,7 @@ void CFieldNormalStateBase::Enter(CFieldContext *context) {
     fieldContext->mCamera.mIsShaking = FALSE;
 }
 
-void CFieldNormalStateBase::UpdateBeforeProc(CFieldContext *context, s32 a2) {
+void CFieldNormalStateBase::UpdateBeforeProc(CFieldContext *context, s32 frameStep) {
     CFieldPlayerControl *control;
 
     control = mPlayerControl;
@@ -35,13 +35,13 @@ void CFieldNormalStateBase::UpdateBeforeProc(CFieldContext *context, s32 a2) {
     mPlayerControl->AddButtonable(context);
 }
 
-void CFieldNormalStateBase::Proc(CFieldContext *context, s32 a2) {
+void CFieldNormalStateBase::Proc(CFieldContext *context, s32 frameStep) {
     CFieldPlayerControl *control;
     CFieldContext *fieldContext;
     CFieldPlayer *player;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    s32 isInvincible;
+    s32 rideKind;
+    s32 moveState;
     CFieldPokemon *wildPokemon;
     CPlayerGauge *gauge;
     s32 gaugeState;
@@ -52,9 +52,9 @@ void CFieldNormalStateBase::Proc(CFieldContext *context, s32 a2) {
     }
     fieldContext = gFieldContext;
     player = fieldContext->GetPlayer(-1);
-    v4 = player->mInvincibleTimer != 0;
-    if (v4 == 0 && ((v5 = player->mRideKind) != 2 || player->mIsDashing == FALSE)) {
-        if (v5 != -1 || (v6 = player->mMoveState) != 6) {
+    isInvincible = player->mInvincibleTimer != 0;
+    if (isInvincible == 0 && ((rideKind = player->mRideKind) != 2 || player->mIsDashing == FALSE)) {
+        if (rideKind != -1 || (moveState = player->mMoveState) != 6) {
             wildPokemon = (CFieldPokemon *) fieldContext->FindWildPokemonAtPlayer();
             if (wildPokemon != NULL) {
                 fieldContext->SetContactPokemon(wildPokemon);
@@ -95,8 +95,8 @@ void CFieldNormalState::Enter(CFieldContext *context) {
     gEnvEffectManage.mEmitsParticles = TRUE;
 }
 
-void CFieldNormalState::Proc(CFieldContext *context, s32 a2) {
-    CFieldNormalStateBase::Proc(context, a2);
+void CFieldNormalState::Proc(CFieldContext *context, s32 frameStep) {
+    CFieldNormalStateBase::Proc(context, frameStep);
 }
 
 void CFieldNormalState::Leave(CFieldContext *context) {
@@ -118,7 +118,7 @@ void CFieldNormalState::Leave(CFieldContext *context) {
     }
 }
 
-void CFieldNormalState::UpdateAfterField(CFieldContext *context, s32 a2) {
+void CFieldNormalState::UpdateAfterField(CFieldContext *context, s32 frameStep) {
     s32 otherStateArg;
     s32 stateArg;
 

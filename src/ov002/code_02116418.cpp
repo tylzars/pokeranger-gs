@@ -476,19 +476,19 @@ struct ActorData *CReleaseScene::FindOrLoadActorData(s32 fileId, s32 kindMask) {
     return mActorDataManage.FindOrLoadData(fileId, kindMask, 5, 0, 0, 0, 0, 0, 0);
 }
 
-static inline void UpdatePokemonTouch_inline(CReleaseScene *a0, s32 a1) {
-    a0->mActors[17].mAnimIndex = a1;
-    a0->mActors[17].mSlotActor->SetAnim(1 << a0->mActors[17].mAnimIndex, 0);
+static inline void UpdatePokemonTouch_inline(CReleaseScene *scene, s32 animIndex) {
+    scene->mActors[17].mAnimIndex = animIndex;
+    scene->mActors[17].mSlotActor->SetAnim(1 << scene->mActors[17].mAnimIndex, 0);
 }
 
-static inline void IsReleaseButtonPressed_inline(CReleaseScene *a0, s32 a1) {
-    a0->mActors[16].mAnimIndex = a1;
-    a0->mActors[16].mSlotActor->SetAnim(1 << a0->mActors[16].mAnimIndex, 0);
+static inline void IsReleaseButtonPressed_inline(CReleaseScene *scene, s32 animIndex) {
+    scene->mActors[16].mAnimIndex = animIndex;
+    scene->mActors[16].mSlotActor->SetAnim(1 << scene->mActors[16].mAnimIndex, 0);
 }
 
-static inline void IsBackPressed_inline(CReleaseScene *a0, s32 a1) {
-    a0->mActors[19].mAnimIndex = a1;
-    a0->mActors[19].mSlotActor->SetAnim(1 << a0->mActors[19].mAnimIndex, 0);
+static inline void IsBackPressed_inline(CReleaseScene *scene, s32 animIndex) {
+    scene->mActors[19].mAnimIndex = animIndex;
+    scene->mActors[19].mSlotActor->SetAnim(1 << scene->mActors[19].mAnimIndex, 0);
 }
 
 void CReleaseScene::UpdatePokemonTouch() {
@@ -753,9 +753,9 @@ void CReleaseScene::StartLeaving() {
     }
 }
 
-static inline void UpdateLeaving_inline(HeightMotion *a0) {
-    a0->mOffset = 0;
-    a0->mFlags &= ~0x80000000;
+static inline void UpdateLeaving_inline(HeightMotion *motion) {
+    motion->mOffset = 0;
+    motion->mFlags &= ~0x80000000;
 }
 
 void CReleaseScene::UpdateLeaving() {

@@ -290,11 +290,11 @@ s32 LoadBinaryFile(void *file, s32 fileId) {
 
 BOOL RemapOamCharNames(s32 mappingMode, s32 objCharMode, GXOamAttr *oams, s32 oamCount) {
     s32 vramShift;
-    s32 v3;
+    s32 unused;
     s32 shiftDiff;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    s32 unusedSecond;
+    s32 unusedThird;
+    s32 unusedFourth;
 
     vramShift = (objCharMode & 0x700000) >> 0x14;
     if ((objCharMode & 0x70) >> 4 == 1 && mappingMode >= 0 && mappingMode <= 3 && vramShift >= 0 && vramShift <= 3) {
@@ -357,17 +357,17 @@ void CG2DCell::AdvanceAnimation() {
 
 s32 CG2DCell::DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLimit, struct Vec2 *pos) {
     s32 made;
-    s32 v2;
-    s32 v3;
+    s32 unused;
+    s32 unusedSecond;
     s32 sourceKind;
     s32 cellIndex;
     GXOamAttr *oam;
     s32 tileCount;
     s32 i;
-    u32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+    u32 attrWord;
+    s32 unusedThird;
+    s32 unusedFourth;
+    s32 unusedFifth;
 
     made = 0;
     ClearDrawResults();
@@ -397,7 +397,7 @@ s32 CG2DCell::DrawOams(s32 objCharMode, GXOamAttr *oams, s32 firstOam, s32 oamLi
         i = 0;
         if (made > 0) {
             do {
-                v9 = oam->mAttr01;
+                attrWord = oam->mAttr01;
                 switch (oam->mShape) {
                     case 0:
                         switch (oam->mSize) {

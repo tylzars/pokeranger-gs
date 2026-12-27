@@ -220,7 +220,7 @@ void MessagePrinter::StopMessageText() {
 s32 MessagePrinter::UpdateMessage() {
     s32 oldState;
     s32 state;
-    s32 v3;
+    s32 scrollFramesOrIconX;
     s32 i;
     struct Vec2 *position;
     u32 y;
@@ -254,9 +254,9 @@ s32 MessagePrinter::UpdateMessage() {
             return state;
         case MESSAGE_STATE_SCROLL_LINE:
         case MESSAGE_STATE_SCROLL_PAGE:
-            v3 = mScrollFrames + 1;
-            mScrollFrames = v3;
-            if (v3 < 3) {
+            scrollFramesOrIconX = mScrollFrames + 1;
+            mScrollFrames = scrollFramesOrIconX;
+            if (scrollFramesOrIconX < 3) {
                 for (i = 0; i < 4; i++) {
                     if (mIconCells[i].mSourceKind != CELL_SOURCE_NONE) {
                         y = mIconPositions[i].mY;
@@ -264,9 +264,9 @@ s32 MessagePrinter::UpdateMessage() {
                             mIconCells[i].ClearCell();
                         } else {
                             y = (s32) y - 0x8000;
-                            v3 = mIconPositions[i].mX;
+                            scrollFramesOrIconX = mIconPositions[i].mX;
                             position = &mIconPositions[i];
-                            position->mX = v3;
+                            position->mX = scrollFramesOrIconX;
                             position->mY = y;
                         }
                     }

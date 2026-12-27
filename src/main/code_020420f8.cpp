@@ -32,10 +32,10 @@ CCommuDataManager::CCommuDataManager() {
 CCommuDataManager::~CCommuDataManager() {}
 
 void CCommuDataManager::Reset() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
+    s32 unusedFourth;
 
     MI_CpuFill8(&gCommuData, 0, 0x126c);
     for (s32 i = 0; i < 4; i++) {
@@ -1127,7 +1127,7 @@ void CCommuDataManager::ClearQuestMarks() {
 }
 
 void CCommuDataManager::SetQuestMark(s32 mark) {
-    s32 v1;
+    s32 unused;
 
     gCommuData.mQuestMarks[mark / 8] |= (u8) (1 << mark % 8);
 }

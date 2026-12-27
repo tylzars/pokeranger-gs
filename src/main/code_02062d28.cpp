@@ -89,7 +89,7 @@ void CTutorialManage::Setup() {
     mFlags = 0;
 }
 
-void CTutorialManage::UpdateActors(s32 a1) {
+void CTutorialManage::UpdateActors(s32 frames) {
     struct LoadedMessageFile *messageFile;
 
     UpdateScript();
@@ -98,7 +98,7 @@ void CTutorialManage::UpdateActors(s32 a1) {
     if (messageFile != NULL && messageFile->TryFinishLoad() == 1) {
         mLoadingMessageFile = NULL;
     }
-    CActorManage::UpdateActors(a1);
+    CActorManage::UpdateActors(frames);
 }
 
 s32 CTutorialManage::UpdateScript() {
@@ -223,9 +223,9 @@ void CTutorialManage::PlaceActorObject(s32 objectId, s32 fileId, s32 x, s32 y, s
     RestoreHeap();
 }
 
-void CTutorialObject::SetAnim(s32 animId, s32 a2) {
+void CTutorialObject::SetAnim(s32 animId, s32 restart) {
     mRequestedAnimId = animId;
-    CActor::SetAnim(animId, a2);
+    CActor::SetAnim(animId, restart);
 }
 
 void CTutorialManage::PlaceCellObject(s32 objectId, s32 fileId, s32 x, s32 y, s32 priority) {
@@ -270,8 +270,8 @@ static inline s32 isBusy(CActorDataManage *v1) {
     return v1->mRequestCount != 0 || v1->mPendingFreeData != NULL;
 }
 
-static inline s32 isDone(CBinaryFile &a0) {
-    return a0.mFileLoadState == 5;
+static inline s32 isDone(CBinaryFile &file) {
+    return file.mFileLoadState == 5;
 }
 
 void CTutorialManage::UpdateFileLoads() {

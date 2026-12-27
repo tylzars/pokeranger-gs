@@ -81,8 +81,8 @@ static inline BOOL IsCharFileLoaded(ObjFiles *files) {
     return files->mCharFile.mFileLoadState == 5;
 }
 
-static inline BOOL ProcMain_inline2(ObjFiles *a0) {
-    return a0->mPaletteFile.mFileLoadState == 5;
+static inline BOOL ProcMain_inline2(ObjFiles *files) {
+    return files->mPaletteFile.mFileLoadState == 5;
 }
 
 BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCaptureCommandManage *commandManage,

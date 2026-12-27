@@ -42,8 +42,8 @@ void CSkyPlayerControl::Update(CSkyContext *context) {
     UpdateByControls(context);
 }
 
-static inline BOOL UpdateByControls_inline(SkyControls *a0, s32 a1) {
-    return (a0->mFlags & a1) != 0;
+static inline BOOL UpdateByControls_inline(SkyControls *controls, s32 mask) {
+    return (controls->mFlags & mask) != 0;
 }
 
 void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {

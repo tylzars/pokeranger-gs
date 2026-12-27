@@ -65,9 +65,9 @@ void CFieldChargeState::Enter(CFieldContext *contextArg) {
     s32 level;
     u32 gauge;
     u32 gaugeMax;
-    s32 v6;
+    s32 windowPosition;
     s32 nextState;
-    s32 v8;
+    s32 unused;
     CPlayerGauge *playerGauge;
 
     class MessageWindow *messageWindow;
@@ -84,12 +84,12 @@ void CFieldChargeState::Enter(CFieldContext *contextArg) {
     messageWindow->SetMessageParam(0, ((CFieldPokemon *) context->mNextStateArg)->mPokeParam->mBrowserNumber);
     gauge = context->GetGauge(-1);
     gaugeMax = context->GetPlayerGaugeMax(-1);
-    v6 = 1;
+    windowPosition = 1;
     if (gauge >= gaugeMax) {
-        messageWindow->StartMessage(0x100010e, 0x18, 0, v6, 0, TRUE, 1, FALSE);
+        messageWindow->StartMessage(0x100010e, 0x18, 0, windowPosition, 0, TRUE, 1, FALSE);
         nextState = 0;
     } else {
-        messageWindow->StartMessage(0x100010e, 0x17, 0, v6, 0, TRUE, 1, FALSE);
+        messageWindow->StartMessage(0x100010e, 0x17, 0, windowPosition, 0, TRUE, 1, FALSE);
         nextState = 1;
     }
     mState = nextState;
@@ -106,8 +106,8 @@ void CFieldChargeState::Enter(CFieldContext *contextArg) {
 }
 
 void CFieldChargeState::Leave(CFieldContext *context) {
-    s32 v2;
-    s32 v3;
+    s32 unusedSecond;
+    s32 unusedThird;
 
     if (mPokemon && mRemovesPokemon != FALSE) {
         ActorData *actorData = mPokemon->mData;

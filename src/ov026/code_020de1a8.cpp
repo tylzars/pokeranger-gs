@@ -209,7 +209,7 @@ void CMultiPlayCaptureInfo::ShowCatches() {
     s32 iconOffset;
     s32 assistOffset;
     BOOL isUnlocked;
-    s32 v13;
+    s32 unused;
 
     firstRow = 0;
     s32 rowEnd = 8;

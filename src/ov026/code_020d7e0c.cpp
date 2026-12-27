@@ -146,7 +146,7 @@ void CMultiPlayLevelUpScene::LoadMenuResource() {
     CSingleDigitCounter *firstCounter;
     CSingleDigitCounter *secondCounter;
     CSingleDigitCounter *thirdCounter;
-    s32 v10;
+    s32 unused;
 
     gPartnerListTable.NopPartnerListTable();
     gPartnerListTable.Load(0x100011a);
@@ -205,7 +205,7 @@ void CMultiPlayLevelUpScene::LoadMenuResource() {
 void CMultiPlayLevelUpScene::ReleaseMenuResource() {
     CMultiPlayLevelUpScene *self = this;
     s32 i;
-    s32 v8;
+    s32 unused;
 
     if (self->mPointsCounter) {
         delete self->mPointsCounter;
@@ -766,9 +766,9 @@ void CMultiPlayLevelUpScene::InitLevelButtonRects() {
 
 void CMultiPlayLevelUpScene::UpdateButtonAnims() {
     s32 i;
-    s32 v2;
-    s32 *v3;
-    s32 v4;
+    s32 unused;
+    s32 *unusedSecond;
+    s32 unusedThird;
 
     for (i = 0; i < 6; i++) {
         if (mButtonPressTimers[i] <= 0) {
@@ -879,13 +879,13 @@ static inline BOOL IsInBottomButtonRect(struct Vec2 *pos, struct RectS32 *rect) 
 }
 s32 CMultiPlayLevelUpScene::GetTouchedBottomButton() {
     CTouchPanel *panel;
-    s32 v2;
-    s32 v3;
+    s32 unused;
+    s32 unusedSecond;
     s32 i;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+    s32 unusedThird;
+    s32 unusedFourth;
+    s32 unusedFifth;
+    s32 unusedSixth;
 
     if (HasSpentPoints() == FALSE) {
         return LEVEL_UP_BUTTON_NONE;
@@ -909,11 +909,11 @@ BOOL CMultiPlayLevelUpScene::HasSpentPoints() {
 }
 
 void CMultiPlayLevelUpScene::RefreshBottomButtons() {
-    s32 v1;
+    s32 unused;
     s32 resetTextY;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+    s32 unusedSecond;
+    s32 unusedThird;
+    s32 unusedFourth;
     s32 applyTextY;
     MenuManager *menuManager;
 

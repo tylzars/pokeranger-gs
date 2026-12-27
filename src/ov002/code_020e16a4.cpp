@@ -570,16 +570,16 @@ void CFieldAuthoringEventState::DrawState() {}
 
 void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     CFieldContext *context = contextArg;
-    SaveData *v3;
-    s32 v4;
-    SaveData *v6;
-    s32 v8;
-    SaveData *v9;
-    s32 v11;
-    SaveData *v12;
-    s32 v14;
-    SaveData *v16;
-    s32 v17;
+    SaveData *unusedSaveData;
+    s32 unusedValue;
+    SaveData *unusedSecondSaveData;
+    s32 unusedSecondValue;
+    SaveData *unusedThirdSaveData;
+    s32 unusedThirdValue;
+    SaveData *unusedFourthSaveData;
+    s32 unusedFourthValue;
+    SaveData *unusedFifthSaveData;
+    s32 unusedFifthValue;
     CUpperScreenBase *upperScreen;
 
     for (s32 i = 0; i < 0x10; i++) {

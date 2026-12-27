@@ -655,7 +655,7 @@ void CCaptureContext::CheckPlayStart() {
 }
 
 void CCaptureContext::FollowHostState() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 flags __attribute__((aligned(4)));
     s32 stateByte;
     s32 v3;
     s32 startState;
@@ -675,15 +675,15 @@ void CCaptureContext::FollowHostState() {
         return;
     }
     if (IsHostCapturing() == 0) {
-        v1 = mUnk_35 | 1;
+        flags = mUnk_35 | 1;
     } else {
         s32 i = gCapturePlayerManage->mHostPlayerIndex;
         stateByte = gCaptureCommandManage->mPlayerStates[i];
         mHostState = stateByte & 0xf;
         mHostStateArg = stateByte >> 4;
-        v1 = mUnk_35 & ~1;
+        flags = mUnk_35 & ~1;
     }
-    mUnk_35 = v1;
+    mUnk_35 = flags;
     if (mIsPlayStarted == FALSE) {
         if (IsHostInCapture() == 0) {
             RequestState(CAPTURE_STATE_REWARD);
@@ -1306,7 +1306,7 @@ BOOL CCaptureContext::HandleCommand(struct CaptureCommand *command) {
     }
 }
 
-void CCaptureContext::RequestRunaway(s32 a1) {
+void CCaptureContext::RequestRunaway(s32 unused) {
     RequestState(CAPTURE_STATE_RUNAWAY);
 }
 

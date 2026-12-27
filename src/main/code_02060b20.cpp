@@ -155,7 +155,7 @@ void SetSubMapMarkerMenuManager(SubMapMarkerScreen *screen, MenuManager *menuMan
     screen->mMenuManager = menuManager;
 }
 
-void InitSubMapMarkerSubScreen(SubMapMarkerScreen *a0) {
+void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused) {
     BgControl bgControl;
     struct BgControlParams bgParams;
 

@@ -136,10 +136,10 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
                 }
                 if (lineIndex == 0xffff) {
                     if (hitFraction != 0x7fffffff) {
-                        Vec2 u;
-                        SweepCircle_inline5(u, movement, hitFraction);
-                        SweepCircle_inline6(u, *start, u);
-                        endPosition = u;
+                        Vec2 partialMove;
+                        SweepCircle_inline5(partialMove, movement, hitFraction);
+                        SweepCircle_inline6(partialMove, *start, partialMove);
+                        endPosition = partialMove;
                     }
                     break;
                 }
@@ -247,12 +247,12 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
         move.mEnd = endPosition;
         if (gTargetBlockCollisions.CollideCircle(&move, radius, 0, &shapePosition, &shapeNormal, &shapeFraction)) {
             if (shapeFraction < hitFraction) {
-                Vec2 w;
-                Vec2 u;
-                SweepCircle_inline4(w, move.mEnd, move.mStart);
-                SweepCircle_inline5(u, w, shapeFraction);
-                SweepCircle_inline6(u, *start, u);
-                endPosition = u;
+                Vec2 shapeMove;
+                Vec2 shapeStop;
+                SweepCircle_inline4(shapeMove, move.mEnd, move.mStart);
+                SweepCircle_inline5(shapeStop, shapeMove, shapeFraction);
+                SweepCircle_inline6(shapeStop, *start, shapeStop);
+                endPosition = shapeStop;
                 hitFraction = shapeFraction;
                 SweepCircle_inline7(hitNormal, shapeNormal);
             }
@@ -261,12 +261,12 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
         if (sweepFlags & FIELD_SWEEP_NPC_SHAPES) {
             if (gNpcCollisions.CollideCircle(&move, radius, 0, &shapePosition, &shapeNormal, &shapeFraction)) {
                 if (shapeFraction < hitFraction) {
-                    Vec2 w;
-                    Vec2 u;
-                    SweepCircle_inline4(w, move.mEnd, move.mStart);
-                    SweepCircle_inline5(u, w, shapeFraction);
-                    SweepCircle_inline6(u, *start, u);
-                    endPosition = u;
+                    Vec2 npcMove;
+                    Vec2 npcStop;
+                    SweepCircle_inline4(npcMove, move.mEnd, move.mStart);
+                    SweepCircle_inline5(npcStop, npcMove, shapeFraction);
+                    SweepCircle_inline6(npcStop, *start, npcStop);
+                    endPosition = npcStop;
                     hitFraction = shapeFraction;
                     SweepCircle_inline7(hitNormal, shapeNormal);
                 }
@@ -281,9 +281,9 @@ BOOL FieldMapCollision::SweepCircle(const Vec2 *start, const Vec2 *target, s32 r
         if (slide == 0) {
             break;
         }
-        Vec2 w;
-        SweepCircle_inline3(w, FX_Mul(-hitNormal.mY, slide), FX_Mul(hitNormal.mX, slide));
-        SweepCircle_inline6(endPosition, *start, w);
+        Vec2 slideMove;
+        SweepCircle_inline3(slideMove, FX_Mul(-hitNormal.mY, slide), FX_Mul(hitNormal.mX, slide));
+        SweepCircle_inline6(endPosition, *start, slideMove);
         moveTarget = endPosition;
     }
     if (hasHit) {

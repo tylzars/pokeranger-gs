@@ -39,4 +39,4 @@ extern s32 *data_020b4d94;
 extern u8 data_ov002_02120880[];
 
 void SetCaptureToFieldPCreator(void);
-void RestoreSceneCreator(s32 a0, CScene *(*a1)(s32));
+void RestoreSceneCreator(s32 unused, CScene *(*creator)(s32));

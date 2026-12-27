@@ -153,10 +153,10 @@ void CSkyGamePlayerControl::Update(CSkyContext *context) {
 void CSkyGamePlayerControl::UpdateGameControl(CSkyContext *context, BOOL isMoving) {
     s32 cycleFrames;
     class CSkyPlayer *player;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+    s32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
+    s32 unusedFourth;
 
     if (mPlayer->mIsVariant != FALSE) {
         cycleFrames = mAnimCycleFrames + 1;

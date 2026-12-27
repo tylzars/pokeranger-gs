@@ -220,38 +220,38 @@ void CActor::Draw() {
 }
 
 void CActor::SetAnim(s32 animId, s32 restart) {
-    CActor *a0 = this;
+    CActor *actor = this;
     ActorData *data;
     ActorAnim *anim;
 
-    if (a0->mAnimId == animId && restart == 0) {
+    if (actor->mAnimId == animId && restart == 0) {
         return;
     }
-    data = a0->mData;
+    data = actor->mData;
     if (data) {
-        a0->mAnim = data->FindAnim(animId);
-        anim = a0->mAnim;
+        actor->mAnim = data->FindAnim(animId);
+        anim = actor->mAnim;
         if (anim) {
-            a0->mAnimPlayer.StartAnim(anim);
-            a0->mTransferredCellIndex = -1;
+            actor->mAnimPlayer.StartAnim(anim);
+            actor->mTransferredCellIndex = -1;
         }
     } else {
-        a0->mAnim = NULL;
+        actor->mAnim = NULL;
     }
-    if (!a0->mAnim) {
-        a0->mAnimPlayer.StartAnim(NULL);
-        a0->mTransferredCellIndex = -1;
+    if (!actor->mAnim) {
+        actor->mAnimPlayer.StartAnim(NULL);
+        actor->mTransferredCellIndex = -1;
     }
-    a0->mAnimId = animId;
+    actor->mAnimId = animId;
 }
 
 void CActor::RestartAnim() {
-    struct ActorAnim *v2;
+    struct ActorAnim *anim;
 
-    if (mData == NULL || (v2 = mAnim) == NULL) {
+    if (mData == NULL || (anim = mAnim) == NULL) {
         return;
     }
-    mAnimPlayer.StartAnim(v2);
+    mAnimPlayer.StartAnim(anim);
     mTransferredCellIndex = -1;
 }
 
@@ -454,7 +454,7 @@ static inline s32 GetCellOamCount(CActorDLCell *cell) {
     return cell->mOamCount;
 }
 
-void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
+void CActor::CDrawImp::SubmitDraw(IDrawableListener *listener) {
     s32 i;
     BOOL hasTint = (mDrawFlags & 2) != 0;
     BOOL hasOutline = (mDrawFlags & 1) != 0;
@@ -484,9 +484,9 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
     }
     G3_Translate(0, 0, -(hasTint * GetCellOamCount(mCell)));
     if (((mDrawFlags & 0x10) && mPlainCell != NULL) || (mPaletteNumber >= 0 && !(mActor->mData->mLoadFlags & 0x20))) {
-        mPlainCell->Draw(a1, hasOwnAttr);
+        mPlainCell->Draw(listener, hasOwnAttr);
     } else {
-        mCell->Draw(a1, hasOwnAttr);
+        mCell->Draw(listener, hasOwnAttr);
     }
     G3_PopMtx(1);
     if ((mDrawFlags & 1) && mPlainCell != NULL) {
@@ -514,7 +514,7 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
             G3_Scale(mScaleX, mScaleY, 0x1000);
             SetPolygonAttr(0, 0, 3, mPolygonId, mAlpha, 0);
             G3_Color(mOutlineColor);
-            mPlainCell->Draw(a1, 1);
+            mPlainCell->Draw(listener, 1);
             G3_PopMtx(1);
         }
     }
@@ -544,9 +544,9 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
             SetPolygonAttr(0, 0, 3, mPolygonId, gAfterimageAlphaTables[mAfterimageCount - 1][i], 0);
             G3_Color(mAfterimageColor);
             if ((mDrawFlags & 8) && mPlainCell != NULL) {
-                mPlainCell->Draw(a1, 1);
+                mPlainCell->Draw(listener, 1);
             } else {
-                mCell->Draw(a1, 1);
+                mCell->Draw(listener, 1);
             }
             G3_PopMtx(1);
         }
@@ -561,22 +561,22 @@ void CActor::CDrawImp::SubmitDraw(IDrawableListener *a1) {
         G3_Scale(mScaleX, mScaleY, 0x1000);
         SetPolygonAttr(0, 0, 3, mPolygonId, mTintAlpha, 0);
         G3_Color(mTintColor);
-        mPlainCell->Draw(a1, 1);
+        mPlainCell->Draw(listener, 1);
         G3_PopMtx(1);
     }
 }
 
-void CActor::CDrawImp::SetupTexture(u32 a1, CTextureVramBlock *vramBlock) {
+void CActor::CDrawImp::SetupTexture(u32 byteSize, CTextureVramBlock *vramBlock) {
     u32 size;
-    s32 v2;
+    s32 ownsTexture;
     TexturePool *pool;
 
-    size = a1;
-    v2 = mOwnsTexture;
+    size = byteSize;
+    ownsTexture = mOwnsTexture;
     pool = &gTexturePool;
-    CTextureVramBlock *v4;
-    if (v2 != 0 && (v4 = mVramBlock)) {
-        pool->DeleteTexture(v4);
+    CTextureVramBlock *oldBlock;
+    if (ownsTexture != 0 && (oldBlock = mVramBlock)) {
+        pool->DeleteTexture(oldBlock);
     }
     mOwnsTexture = 0;
     if (vramBlock) {
@@ -589,12 +589,12 @@ void CActor::CDrawImp::SetupTexture(u32 a1, CTextureVramBlock *vramBlock) {
 }
 
 void CActor::CDrawImp::ReleaseTexture() {
-    CTextureVramBlock *v1;
+    CTextureVramBlock *block;
 
     struct TexturePool *pool = &gTexturePool;
 
-    if (mOwnsTexture != 0 && (v1 = mVramBlock) != 0) {
-        pool->DeleteTexture(v1);
+    if (mOwnsTexture != 0 && (block = mVramBlock) != 0) {
+        pool->DeleteTexture(block);
     }
     mVramBlock = 0;
     mOwnsTexture = 0;
@@ -750,11 +750,11 @@ BOOL CActor::IsMoveDone() {
 }
 
 s32 CActor::IsMoving() {
-    CActor *a0 = this;
+    CActor *actor = this;
     s32 moving;
 
     moving = 0;
-    if (a0->mMover.mMoveKind != MOVER_KIND_NONE && a0->mMover.mMoveKind != 6) {
+    if (actor->mMover.mMoveKind != MOVER_KIND_NONE && actor->mMover.mMoveKind != 6) {
         moving = 1;
     }
     return moving;
@@ -782,15 +782,15 @@ void CActor::SetPositionXY(s32 x, s32 y) {
 }
 
 void CActor::SetPosition(Vec2 *position) {
-    CActor *a0 = this;
+    CActor *actor = this;
     s32 x;
     s32 y;
 
     y = position->mY;
     x = position->mX;
-    a0->mMover.mMoveKind = MOVER_KIND_NONE;
-    a0->mMover.mPosition.mX = x;
-    a0->mMover.mPosition.mY = y;
-    a0->mMover.mMoveFrames = 0;
-    a0->mMover.mMoveFrameCount = 0;
+    actor->mMover.mMoveKind = MOVER_KIND_NONE;
+    actor->mMover.mPosition.mX = x;
+    actor->mMover.mPosition.mY = y;
+    actor->mMover.mMoveFrames = 0;
+    actor->mMover.mMoveFrameCount = 0;
 }

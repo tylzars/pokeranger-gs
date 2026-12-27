@@ -152,6 +152,6 @@ void CSaveBetweenChaptersScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CSaveBetweenChaptersScene::UpdateAfterVBlank(s32 a1) {
+void CSaveBetweenChaptersScene::UpdateAfterVBlank(s32 unused) {
     gMessageWindow.ArrangeText();
 }

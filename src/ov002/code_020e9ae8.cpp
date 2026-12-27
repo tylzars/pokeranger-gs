@@ -330,8 +330,8 @@ void FieldCompanionManage::AddFollower(CFieldPokemon *pokemon) {
     gFieldPartyManage.mIsArranged = FALSE;
 }
 
-static inline CFieldCompanionState *RemoveFollower_inline(CFieldPokemon *a0) {
-    return (CFieldCompanionState *) a0->mState;
+static inline CFieldCompanionState *RemoveFollower_inline(CFieldPokemon *pokemon) {
+    return (CFieldCompanionState *) pokemon->mState;
 }
 
 void FieldCompanionManage::RemoveFollower(CFieldPokemon *pokemon) {

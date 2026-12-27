@@ -125,8 +125,8 @@ void CMultiPlayQuestFailureScene::func_v5() {
     mSecondMenuManager->NopMenuManager();
 }
 
-void CMultiPlayQuestFailureScene::UpdateAfterVBlank(s32 a1) {
-    this->CMultiPlayMenuScene::UpdateAfterVBlank(a1);
+void CMultiPlayQuestFailureScene::UpdateAfterVBlank(s32 frames) {
+    this->CMultiPlayMenuScene::UpdateAfterVBlank(frames);
     mSecondMenuManager->ArrangeText();
 }
 

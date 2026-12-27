@@ -15,8 +15,8 @@ s32 CommuQuestTable::PickRankPokemonId(s32 questId, s32 timeRank) {
     struct CommuQuest *quest;
     s32 i;
     s32 weight;
-    u16 v5;
-    s32 v7;
+    u16 unused;
+    s32 unusedSecond;
     s32 sum;
     u16 roll;
     s32 pick;

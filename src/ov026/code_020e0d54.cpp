@@ -439,21 +439,21 @@ void CMultiPlayQuestResultScene::InitStamperAndQuestText() {
 }
 
 s32 CMultiPlayQuestResultScene::Update() {
-    s32 v1;
+    s32 result;
 
-    v1 = CMultiPlayMenuScene::Update();
+    result = CMultiPlayMenuScene::Update();
     mSecondMenuManager->Update(0x1000);
-    return v1;
+    return result;
 }
 
 void CMultiPlayQuestResultScene::func_v5() {
-    CMultiPlayQuestResultScene *a0 = this;
-    a0->CMultiPlayMenuScene::func_v5();
-    a0->mSecondMenuManager->NopMenuManager();
+    CMultiPlayQuestResultScene *self = this;
+    self->CMultiPlayMenuScene::func_v5();
+    self->mSecondMenuManager->NopMenuManager();
 }
 
-void CMultiPlayQuestResultScene::UpdateAfterVBlank(s32 a1) {
-    this->CMultiPlayMenuScene::UpdateAfterVBlank(a1);
+void CMultiPlayQuestResultScene::UpdateAfterVBlank(s32 frames) {
+    this->CMultiPlayMenuScene::UpdateAfterVBlank(frames);
     mSecondMenuManager->ArrangeText();
 }
 

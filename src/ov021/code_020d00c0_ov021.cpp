@@ -396,7 +396,7 @@ void CNameEntryUsScene::Draw() {
 
 void CNameEntryUsScene::func_v5() {}
 
-void CNameEntryUsScene::UpdateAfterVBlank(s32 a1) {
+void CNameEntryUsScene::UpdateAfterVBlank(s32 unused) {
     mMenuManager.ArrangeText();
 }
 
@@ -405,10 +405,10 @@ void CNameEntryUsScene::UpdatePageSelect() {
     s32 pressTimer;
     s32 pressedId;
     s32 keys;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+    s32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
+    s32 unusedFourth;
     s32 buttonId;
 
     sound = &gSoundManager;
@@ -787,8 +787,8 @@ const struct LongDefaultName gLongDefaultName = {0, 1, 1, 1, 1, 1, 29, 31, 18, 1
 void CNameEntryUsScene::StoreName() {
     s32 shortIndex;
     s32 longIndex;
-    s32 v6;
-    s32 v7;
+    s32 unused;
+    s32 unusedSecond;
     s32 charIndex;
     s32 letter;
     struct ShortDefaultName shortName;

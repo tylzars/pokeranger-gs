@@ -639,9 +639,9 @@ struct ActorData *SignRecognizer::LoadMarkerData(s32 fileId, s32 kindMask) {
 SignRecognizerData::SignRecognizerData() {}
 
 SignRecognizerData::~SignRecognizerData() {
-    CBinaryFile *v1 = &mPatternFile;
+    CBinaryFile *patternFile = &mPatternFile;
 
-    v1->OnLoad();
+    patternFile->OnLoad();
     if (mPrototypeEntries != NULL) {
         FreeMemory(mPrototypeEntries);
         mPrototypeEntries = NULL;

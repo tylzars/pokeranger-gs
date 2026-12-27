@@ -137,9 +137,9 @@ void SkyBackground::UpdateAfterVBlank() {
     SkyCamera *camera;
     s32 yawScaled;
     s32 yawScroll;
-    u32 v4;
-    s32 v5;
-    s32 v6;
+    u32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
     CSkyContext *context;
     s32 scrollX;
     s32 scrollY;

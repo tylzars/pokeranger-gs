@@ -7,4 +7,4 @@ void func_020612dc(s32 a0);
 class SubMapMarkerScreen;
 class MenuManager;
 void SetSubMapMarkerMenuManager(SubMapMarkerScreen *screen, MenuManager *menuManager);
-void InitSubMapMarkerSubScreen(SubMapMarkerScreen *a0);
+void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused);

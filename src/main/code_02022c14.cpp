@@ -405,17 +405,17 @@ void EnvEffectManage::Update(s32 elapsed) {
     self->mLensFlareKind = 0;
 }
 
-void CEnvEffectBase::Update(u32 a1) {}
+void CEnvEffectBase::Update(u32 frameCount) {}
 
 s32 CEnvEffectBase::IsDone() {
     return mIsDone;
 }
 
-void CEnvEffectBase::FadeOut(s32 a1) {}
+void CEnvEffectBase::FadeOut(s32 frameCount) {}
 
-void CEnvEffectBase::FadeIn(s32 a1) {}
+void CEnvEffectBase::FadeIn(s32 frameCount) {}
 
-void CEnvEffectEmitterBase::Update(s32 a1) {}
+void CEnvEffectEmitterBase::Update(s32 frameCount) {}
 
 s32 CEnvEffectEmitterBase::IsDone() {
     return mIsDone;
@@ -753,7 +753,7 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
     return slot;
 }
 
-void CEnvEffectEmitterBase::SetupFromParams(EnvEffectParams *a1, struct ZeroedEnvParticleSetup *a2) {}
+void CEnvEffectEmitterBase::SetupFromParams(EnvEffectParams *params, struct ZeroedEnvParticleSetup *block) {}
 
 static inline u16 RandGlobalBelowTwin(u32 max) {
     gRandContext.mValue = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
@@ -824,54 +824,54 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             isHandled = TRUE;
             break;
         case 0x91: {
-            struct EnvEffectPoint f;
+            struct EnvEffectPoint spawnOffset;
             if (partIndex == 1) {
-                f.mX = (8 - RandGlobalBelowTwin(4)) << 12;
-                f.mY = 0x4000;
+                spawnOffset.mX = (8 - RandGlobalBelowTwin(4)) << 12;
+                spawnOffset.mY = 0x4000;
             } else {
-                f.mX = (8 - RandGlobalBelowTwin(4)) << 12;
-                f.mY = -0x1c000;
+                spawnOffset.mX = (8 - RandGlobalBelowTwin(4)) << 12;
+                spawnOffset.mY = -0x1c000;
             }
-            AddToPoint(&params->mPosition, &f);
+            AddToPoint(&params->mPosition, &spawnOffset);
             break;
         }
         case 0x8f:
             gSoundManager.StartSeqArc(0xa4);
             break;
         case 0x90: {
-            struct EnvEffectPoint f;
+            struct EnvEffectPoint secondSpawnOffset;
             if (partIndex == 1) {
-                f.mX = (12 - RandGlobalBelowTwin(4)) << 12;
-                f.mY = (RandGlobalBelowTwin(4) + 4) << 12;
+                secondSpawnOffset.mX = (12 - RandGlobalBelowTwin(4)) << 12;
+                secondSpawnOffset.mY = (RandGlobalBelowTwin(4) + 4) << 12;
             } else if (partIndex == 2) {
-                f.mX = (-12 - RandGlobalBelowTwin(8)) << 12;
-                f.mY = (-4 - RandGlobalBelowTwin(4)) << 12;
+                secondSpawnOffset.mX = (-12 - RandGlobalBelowTwin(8)) << 12;
+                secondSpawnOffset.mY = (-4 - RandGlobalBelowTwin(4)) << 12;
             } else {
-                f.mX = 0;
-                f.mY = 0x8000;
+                secondSpawnOffset.mX = 0;
+                secondSpawnOffset.mY = 0x8000;
                 gSoundManager.StartSeqArc(0xa4);
             }
-            AddToPoint(&params->mPosition, &f);
+            AddToPoint(&params->mPosition, &secondSpawnOffset);
             break;
         }
         case 0x193: {
-            EnvEffectParams f;
-            f.mParamIndex = 10;
-            f.mEffectId = params->mEffectId;
-            f.mPosition = params->mPosition;
-            f.mSortsByY = TRUE;
-            AddEmitter(f.mParamIndex, &f);
+            EnvEffectParams emitterParams;
+            emitterParams.mParamIndex = 10;
+            emitterParams.mEffectId = params->mEffectId;
+            emitterParams.mPosition = params->mPosition;
+            emitterParams.mSortsByY = TRUE;
+            AddEmitter(emitterParams.mParamIndex, &emitterParams);
             isHandled = TRUE;
             break;
         }
         case 0xe: {
-            struct EnvParticleSetup f;
-            FillEffectSetup(effectId, &f);
-            f.mX = params->mPosition.mX >> 12;
-            f.mY = params->mPosition.mY >> 12;
+            struct EnvParticleSetup roarSetup;
+            FillEffectSetup(effectId, &roarSetup);
+            roarSetup.mX = params->mPosition.mX >> 12;
+            roarSetup.mY = params->mPosition.mY >> 12;
             effect = new CEnvEffectRoar();
             effect->Reset();
-            effect->Setup(&f);
+            effect->Setup(&roarSetup);
             effect->mDrawSortKey = 0x809;
             break;
         }
@@ -886,15 +886,15 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0x7e:
         case 0x7f:
         case 0x80: {
-            struct EnvParticleSetup f;
-            FillEffectSetup(effectId, &f);
-            f.mX = params->mPosition.mX >> 12;
-            f.mY = params->mPosition.mY >> 12;
+            struct EnvParticleSetup teleportSetup;
+            FillEffectSetup(effectId, &teleportSetup);
+            teleportSetup.mX = params->mPosition.mX >> 12;
+            teleportSetup.mY = params->mPosition.mY >> 12;
             effect = new CEnvEffectPokemonTeleport();
             effect->Reset();
             effect->mInstanceIndex = params->mInstanceIndex;
-            effect->Setup(&f);
-            effect->mDrawSortKey = f.mDrawOrder;
+            effect->Setup(&teleportSetup);
+            effect->mDrawSortKey = teleportSetup.mDrawOrder;
             effect->SetEffectId(effectId);
             break;
         }
@@ -922,41 +922,41 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             break;
         case 0xf3:
         case 0xf5: {
-            struct EncounterSetup f;
-            f.mEffectId = effectId;
-            f.mX = params->mPosition.mX >> 12;
-            f.mY = params->mPosition.mY >> 12;
-            f.mPolygonIdOffset = 0x20;
-            f.mUnused1C = 0;
-            f.mUnused24 = 0x1f;
-            f.mWidth = 0x20;
-            f.mHeight = 0x40;
-            f.mTexture = mCache.GetTexture(0x2019);
-            f.mTexturePalette = mCache.GetPalette(0x201a);
-            f.mPolygonIdOffset = -1;
+            struct EncounterSetup encounterSetup;
+            encounterSetup.mEffectId = effectId;
+            encounterSetup.mX = params->mPosition.mX >> 12;
+            encounterSetup.mY = params->mPosition.mY >> 12;
+            encounterSetup.mPolygonIdOffset = 0x20;
+            encounterSetup.mUnused1C = 0;
+            encounterSetup.mUnused24 = 0x1f;
+            encounterSetup.mWidth = 0x20;
+            encounterSetup.mHeight = 0x40;
+            encounterSetup.mTexture = mCache.GetTexture(0x2019);
+            encounterSetup.mTexturePalette = mCache.GetPalette(0x201a);
+            encounterSetup.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
-            effect->Setup(&f);
+            effect->Setup(&encounterSetup);
             effect->mDrawSortKey = 0x100a;
             break;
         }
         case 0xf6:
         case 0xf7: {
-            struct EncounterSetup f;
-            f.mEffectId = effectId;
-            f.mX = params->mPosition.mX >> 12;
-            f.mY = params->mPosition.mY >> 12;
-            f.mPolygonIdOffset = 0x20;
-            f.mUnused1C = 0;
-            f.mUnused24 = 0x1f;
-            f.mWidth = 0x60;
-            f.mHeight = 0x20;
-            f.mTexture = mCache.GetTexture(0x2059);
-            f.mTexturePalette = mCache.GetPalette(0x205a);
-            f.mPolygonIdOffset = -1;
+            struct EncounterSetup secondEncounterSetup;
+            secondEncounterSetup.mEffectId = effectId;
+            secondEncounterSetup.mX = params->mPosition.mX >> 12;
+            secondEncounterSetup.mY = params->mPosition.mY >> 12;
+            secondEncounterSetup.mPolygonIdOffset = 0x20;
+            secondEncounterSetup.mUnused1C = 0;
+            secondEncounterSetup.mUnused24 = 0x1f;
+            secondEncounterSetup.mWidth = 0x60;
+            secondEncounterSetup.mHeight = 0x20;
+            secondEncounterSetup.mTexture = mCache.GetTexture(0x2059);
+            secondEncounterSetup.mTexturePalette = mCache.GetPalette(0x205a);
+            secondEncounterSetup.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
-            effect->Setup(&f);
+            effect->Setup(&secondEncounterSetup);
             effect->mDrawSortKey = 0x816;
             break;
         }
@@ -996,62 +996,62 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0x1a:
         case 0x1b:
         case 0x1c: {
-            struct EnvParticleSetup f;
-            FillEffectSetup(effectId, &f);
+            struct EnvParticleSetup snowSetup;
+            FillEffectSetup(effectId, &snowSetup);
             effect = new CEnvEffectSnow();
             effect->Reset();
             effect->SetEffectId(effectId);
-            effect->Setup(&f);
+            effect->Setup(&snowSetup);
             effect->mDrawSortKey = params->mDrawOrder;
             break;
         }
         case 0x18: {
-            struct EnvParticleSetup f;
-            FillEffectSetup(effectId, &f);
+            struct EnvParticleSetup volcanoSetup;
+            FillEffectSetup(effectId, &volcanoSetup);
             effect = new CEnvEffectVolcano();
             effect->Reset();
-            effect->Setup(&f);
+            effect->Setup(&volcanoSetup);
             effect->SetEffectId(effectId);
             effect->mDrawSortKey = params->mDrawOrder;
             break;
         }
         case 0x15:
         case 0x17: {
-            struct EnvParticleSetup f;
-            FillEffectSetup(effectId, &f);
-            f.mUnk_4e = params->mWeather;
+            struct EnvParticleSetup secondVolcanoSetup;
+            FillEffectSetup(effectId, &secondVolcanoSetup);
+            secondVolcanoSetup.mUnk_4e = params->mWeather;
             effect = new CEnvEffectVolcano();
             effect->Reset();
-            effect->Setup(&f);
+            effect->Setup(&secondVolcanoSetup);
             effect->SetEffectId(effectId);
             effect->mDrawSortKey = 0x1000;
             break;
         }
         case 0x12: {
-            struct EnvParticleSetup f;
-            FillEffectSetup(effectId, &f);
+            struct EnvParticleSetup rainSetup;
+            FillEffectSetup(effectId, &rainSetup);
             effect = new CEnvEffectRain();
             effect->Reset();
-            effect->Setup(&f);
+            effect->Setup(&rainSetup);
             effect->mDrawSortKey = params->mDrawOrder;
             break;
         }
         case 0x16: {
-            struct EnvParticleSetup f;
-            FillEffectSetup(effectId, &f);
-            CEnvEffectSnow *g = new CEnvEffectSnow();
-            g->Reset();
-            g->SetEffectId(0x16);
-            g->Setup(&f);
-            g->mDrawSortKey = params->mDrawOrder;
-            effect = g;
+            struct EnvParticleSetup secondSnowSetup;
+            FillEffectSetup(effectId, &secondSnowSetup);
+            CEnvEffectSnow *snow = new CEnvEffectSnow();
+            snow->Reset();
+            snow->SetEffectId(0x16);
+            snow->Setup(&secondSnowSetup);
+            snow->mDrawSortKey = params->mDrawOrder;
+            effect = snow;
             break;
         }
     }
     if (effect == 0 && !isHandled) {
-        s32 f = AddPresetParamPrim(effectId, params, partIndex, 0);
-        if (f != -1) {
-            effect = mEffects[f];
+        s32 slot = AddPresetParamPrim(effectId, params, partIndex, 0);
+        if (slot != -1) {
+            effect = mEffects[slot];
         }
     }
     return effect;
@@ -1077,35 +1077,35 @@ s32 EnvEffectManage::AddPresetParamPrimWrapper(s32 effectId, EnvEffectParams *pa
 }
 
 s32 EnvEffectManage::AddEffectInstance(s32 effectId, s32 instanceIndex) {
-    s32 v1;
-    class CEnvEffectBase *v3;
-    s32 v4;
-    s32 v5;
-    class CEnvEffectBase *v6;
+    s32 addedSlot;
+    class CEnvEffectBase *effect;
+    s32 baseId;
+    s32 nextId;
+    class CEnvEffectBase *hiddenEffect;
 
-    v1 = -1;
-    for (s32 v2 = 0; v2 < 0x20; v2++) {
-        if (mEffects[v2] == 0) {
-            v3 = CreateEffectInstance(effectId, instanceIndex);
-            mEffects[v2] = v3;
-            if (v3 != 0) {
-                v5 = -1;
-                mEffectIds[v2] = effectId;
+    addedSlot = -1;
+    for (s32 slot = 0; slot < 0x20; slot++) {
+        if (mEffects[slot] == 0) {
+            effect = CreateEffectInstance(effectId, instanceIndex);
+            mEffects[slot] = effect;
+            if (effect != 0) {
+                nextId = -1;
+                mEffectIds[slot] = effectId;
                 if (instanceIndex != -1) {
-                    mEffects[v2]->mInstanceIndex = instanceIndex;
+                    mEffects[slot]->mInstanceIndex = instanceIndex;
                 }
-                if (effectId != 0xe9 && effectId != 0x104 && effectId != (v4 = 0x105) && effectId != (v5 = v4 + 1) &&
-                    effectId != (v5 = v4 + 2) && effectId != 0xf0) {
-                    v6 = mEffects[v2];
-                    v6->SetVisible(FALSE, -1);
+                if (effectId != 0xe9 && effectId != 0x104 && effectId != (baseId = 0x105) &&
+                    effectId != (nextId = baseId + 1) && effectId != (nextId = baseId + 2) && effectId != 0xf0) {
+                    hiddenEffect = mEffects[slot];
+                    hiddenEffect->SetVisible(FALSE, -1);
                 }
-                v1 = v2;
-                mFollowerEffect = effectId == 0xf1 ? mEffects[v2] : 0;
+                addedSlot = slot;
+                mFollowerEffect = effectId == 0xf1 ? mEffects[slot] : 0;
             }
             break;
         }
     }
-    return v1;
+    return addedSlot;
 }
 
 void *EnvEffectManage::GetEffectActorData(s32 effectId) {
@@ -1126,148 +1126,148 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
 
     switch (effectId) {
         case 0xe8: {
-            SpotSetup v5;
-            v5.mTexture = mCache.GetTexture(0x1fca);
-            v5.mTexturePalette = mCache.GetPalette(0x1fcb);
-            v5.mPulseTexture = mCache.GetTexture(0x1fd0);
-            v5.mPulseTexturePalette = mCache.GetPalette(0x1fd1);
-            v5.mX = v5.mY = -64;
-            v5.mAlpha = 1;
-            v5.mUnk_18 = v5.mUnused1C = 0;
-            v5.mWidth = v5.mHeight = 64;
+            SpotSetup spotSetup;
+            spotSetup.mTexture = mCache.GetTexture(0x1fca);
+            spotSetup.mTexturePalette = mCache.GetPalette(0x1fcb);
+            spotSetup.mPulseTexture = mCache.GetTexture(0x1fd0);
+            spotSetup.mPulseTexturePalette = mCache.GetPalette(0x1fd1);
+            spotSetup.mX = spotSetup.mY = -64;
+            spotSetup.mAlpha = 1;
+            spotSetup.mUnk_18 = spotSetup.mUnused1C = 0;
+            spotSetup.mWidth = spotSetup.mHeight = 64;
             effect = new CEnvEffectSpot();
             effect->Reset();
-            effect->Setup(&v5);
+            effect->Setup(&spotSetup);
             effect->mDrawSortKey = 0x80c;
             break;
         }
         case 0xf2: {
-            EncounterSetup v5;
-            v5.mEffectId = effectId;
-            v5.mX = 128;
-            v5.mY = 128;
-            v5.mPolygonIdOffset = 32;
-            v5.mUnused1C = 0;
-            v5.mUnused24 = 31;
-            v5.mWidth = 32;
-            v5.mHeight = 64;
-            v5.mTexture = mCache.GetTexture(0x2019);
-            v5.mTexturePalette = mCache.GetPalette(0x201a);
-            v5.mPolygonIdOffset = -1;
+            EncounterSetup encounterSetup;
+            encounterSetup.mEffectId = effectId;
+            encounterSetup.mX = 128;
+            encounterSetup.mY = 128;
+            encounterSetup.mPolygonIdOffset = 32;
+            encounterSetup.mUnused1C = 0;
+            encounterSetup.mUnused24 = 31;
+            encounterSetup.mWidth = 32;
+            encounterSetup.mHeight = 64;
+            encounterSetup.mTexture = mCache.GetTexture(0x2019);
+            encounterSetup.mTexturePalette = mCache.GetPalette(0x201a);
+            encounterSetup.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
-            effect->Setup(&v5);
+            effect->Setup(&encounterSetup);
             effect->mDrawSortKey = 0x1080;
             break;
         }
         case 0xf3:
         case 0xf4: {
-            EncounterSetup v5;
-            v5.mEffectId = effectId;
-            v5.mX = 128;
-            v5.mY = 128;
-            v5.mPolygonIdOffset = 32;
-            v5.mUnused1C = 0;
-            v5.mUnused24 = 31;
-            v5.mWidth = 32;
-            v5.mHeight = 64;
-            v5.mTexture = mCache.GetTexture(0x2019);
-            v5.mTexturePalette = mCache.GetPalette(0x201a);
-            v5.mPolygonIdOffset = -1;
+            EncounterSetup secondEncounterSetup;
+            secondEncounterSetup.mEffectId = effectId;
+            secondEncounterSetup.mX = 128;
+            secondEncounterSetup.mY = 128;
+            secondEncounterSetup.mPolygonIdOffset = 32;
+            secondEncounterSetup.mUnused1C = 0;
+            secondEncounterSetup.mUnused24 = 31;
+            secondEncounterSetup.mWidth = 32;
+            secondEncounterSetup.mHeight = 64;
+            secondEncounterSetup.mTexture = mCache.GetTexture(0x2019);
+            secondEncounterSetup.mTexturePalette = mCache.GetPalette(0x201a);
+            secondEncounterSetup.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
-            effect->Setup(&v5);
+            effect->Setup(&secondEncounterSetup);
             effect->mDrawSortKey = 0x816;
             break;
         }
         case 0xf6:
         case 0xf7: {
-            EncounterSetup v5;
-            v5.mEffectId = effectId;
-            v5.mX = 128;
-            v5.mY = 128;
-            v5.mPolygonIdOffset = 32;
-            v5.mUnused1C = 0;
-            v5.mUnused24 = 31;
-            v5.mWidth = 96;
-            v5.mHeight = 32;
-            v5.mTexture = mCache.GetTexture(0x2059);
-            v5.mTexturePalette = mCache.GetPalette(0x205a);
-            v5.mPolygonIdOffset = -1;
+            EncounterSetup thirdEncounterSetup;
+            thirdEncounterSetup.mEffectId = effectId;
+            thirdEncounterSetup.mX = 128;
+            thirdEncounterSetup.mY = 128;
+            thirdEncounterSetup.mPolygonIdOffset = 32;
+            thirdEncounterSetup.mUnused1C = 0;
+            thirdEncounterSetup.mUnused24 = 31;
+            thirdEncounterSetup.mWidth = 96;
+            thirdEncounterSetup.mHeight = 32;
+            thirdEncounterSetup.mTexture = mCache.GetTexture(0x2059);
+            thirdEncounterSetup.mTexturePalette = mCache.GetPalette(0x205a);
+            thirdEncounterSetup.mPolygonIdOffset = -1;
             effect = new CEnvEffectEncounter();
             effect->Reset();
-            effect->Setup(&v5);
+            effect->Setup(&thirdEncounterSetup);
             effect->mDrawSortKey = 0x816;
             break;
         }
         case 0xef: {
-            CEnvEffectFlyBoost *v5 = new CEnvEffectFlyBoost();
-            effect = v5;
-            v5->ResetWithEffectId(0xef);
+            CEnvEffectFlyBoost *flyBoost = new CEnvEffectFlyBoost();
+            effect = flyBoost;
+            flyBoost->ResetWithEffectId(0xef);
             break;
         }
         case 0xf0: {
-            StormSetup v5;
-            v5.mTexture = mCache.GetTexture(0x2039);
-            v5.mTexturePalette = mCache.GetPalette(0x203a);
-            v5.mSecondTexture = mCache.GetTexture(0x2035);
-            v5.mSecondTexturePalette = mCache.GetPalette(0x2036);
-            v5.mX = 128;
-            v5.mY = 96;
-            v5.mPolygonIdOffset = 15;
-            v5.mUnused1C = 0;
-            v5.mUnused24 = 31;
-            v5.mWidth = 32;
-            v5.mHeight = 32;
+            StormSetup stormSetup;
+            stormSetup.mTexture = mCache.GetTexture(0x2039);
+            stormSetup.mTexturePalette = mCache.GetPalette(0x203a);
+            stormSetup.mSecondTexture = mCache.GetTexture(0x2035);
+            stormSetup.mSecondTexturePalette = mCache.GetPalette(0x2036);
+            stormSetup.mX = 128;
+            stormSetup.mY = 96;
+            stormSetup.mPolygonIdOffset = 15;
+            stormSetup.mUnused1C = 0;
+            stormSetup.mUnused24 = 31;
+            stormSetup.mWidth = 32;
+            stormSetup.mHeight = 32;
             effect = new CEnvEffectStorm();
             effect->Reset();
-            effect->Setup(&v5);
+            effect->Setup(&stormSetup);
             effect->mDrawSortKey = 0x80d;
             break;
         }
         case 0xff:
         case 0x101: {
-            StormSmokeSetup v5;
-            v5.mTexture = mCache.GetTexture(0x1fde);
-            v5.mTexturePalette = mCache.GetPalette(0x1fdf);
-            v5.mX = 128;
-            v5.mY = 96;
-            v5.mUnused24 = 15;
-            v5.mWidth = 32;
-            v5.mHeight = 32;
-            v5.mUnused20 = 0;
-            v5.mUnused28 = 31;
-            v5.mEffectId = effectId;
+            StormSmokeSetup smokeSetup;
+            smokeSetup.mTexture = mCache.GetTexture(0x1fde);
+            smokeSetup.mTexturePalette = mCache.GetPalette(0x1fdf);
+            smokeSetup.mX = 128;
+            smokeSetup.mY = 96;
+            smokeSetup.mUnused24 = 15;
+            smokeSetup.mWidth = 32;
+            smokeSetup.mHeight = 32;
+            smokeSetup.mUnused20 = 0;
+            smokeSetup.mUnused28 = 31;
+            smokeSetup.mEffectId = effectId;
             effect = new CEnvEffectStormSmoke();
             effect->Reset();
-            effect->Setup(&v5);
+            effect->Setup(&smokeSetup);
             effect->mDrawSortKey = -224;
             break;
         }
         case 0x100: {
-            StormEdgeSetup v5;
-            v5.mTexture = mCache.GetTexture(0x2035);
-            v5.mTexturePalette = mCache.GetPalette(0x2036);
-            v5.mPolygonId = 32;
-            v5.mUnused1C = 20;
-            v5.mPoints = mCache.GetFileData(0x211d);
-            v5.mPointCount = 48;
+            StormEdgeSetup edgeSetup;
+            edgeSetup.mTexture = mCache.GetTexture(0x2035);
+            edgeSetup.mTexturePalette = mCache.GetPalette(0x2036);
+            edgeSetup.mPolygonId = 32;
+            edgeSetup.mUnused1C = 20;
+            edgeSetup.mPoints = mCache.GetFileData(0x211d);
+            edgeSetup.mPointCount = 48;
             effect = new CEnvEffectStormEdge();
             effect->Reset();
-            effect->Setup(&v5);
+            effect->Setup(&edgeSetup);
             effect->mDrawSortKey = -256;
             effect->SetVisible(TRUE, -1);
             break;
         }
         case 0xea:
         case 0xeb: {
-            EnvParticleSetup v5;
-            FillEffectSetup(effectId, &v5);
-            v5.mEffectId = effectId;
+            EnvParticleSetup flareSetup;
+            FillEffectSetup(effectId, &flareSetup);
+            flareSetup.mEffectId = effectId;
             effect = new CEnvEffectLenzFlare();
             effect->Reset();
-            effect->Setup(&v5);
-            effect->mDrawSortKey = v5.mDrawOrder;
+            effect->Setup(&flareSetup);
+            effect->mDrawSortKey = flareSetup.mDrawOrder;
             break;
         }
         case 0xf8:
@@ -1288,45 +1288,45 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
     }
     switch (effectId) {
         case 55: {
-            EnvParticleSetup v5;
-            FillEffectSetup(effectId, &v5);
+            EnvParticleSetup gimmickSetup;
+            FillEffectSetup(effectId, &gimmickSetup);
             effect = new CEnvEffectGimickStorm();
             effect->Reset();
-            effect->Setup(&v5);
+            effect->Setup(&gimmickSetup);
             effect->mDrawSortKey = 0x809;
             break;
         }
         case 46:
         case 47: {
-            s32 v5 = AddPresetParamPrim(effectId, &params, 0, 1);
-            if (v5 != -1) {
-                CEnvEffectBase *v6 = mParamPrims[v5];
-                if (v6 != NULL) {
-                    v6->mInstanceIndex = instanceIndex;
+            s32 primSlot = AddPresetParamPrim(effectId, &params, 0, 1);
+            if (primSlot != -1) {
+                CEnvEffectBase *primEffect = mParamPrims[primSlot];
+                if (primEffect != NULL) {
+                    primEffect->mInstanceIndex = instanceIndex;
                 }
             }
             break;
         }
         case 50: {
-            AvalancheSetup v5;
-            s32 v7;
-            s32 v6;
-            v5.mTexture = mCache.GetTexture(0x2033);
-            v5.mTexturePalette = mCache.GetPalette(0x2034);
-            v5.mX = v5.mY = 0;
-            for (v6 = 0; v6 < 2; v6++) {
-                v5.mTextures[v6] = v5.mTexture;
-                v5.mTexturePalettes[v6] = v5.mTexturePalette;
+            AvalancheSetup avalancheSetup;
+            s32 recordIndex;
+            s32 textureIndex;
+            avalancheSetup.mTexture = mCache.GetTexture(0x2033);
+            avalancheSetup.mTexturePalette = mCache.GetPalette(0x2034);
+            avalancheSetup.mX = avalancheSetup.mY = 0;
+            for (textureIndex = 0; textureIndex < 2; textureIndex++) {
+                avalancheSetup.mTextures[textureIndex] = avalancheSetup.mTexture;
+                avalancheSetup.mTexturePalettes[textureIndex] = avalancheSetup.mTexturePalette;
             }
-            v7 = 73;
-            v5.mParamRecords[0] = &paramRecords->mRecords[v7];
-            v5.mAnimRecords[0] = &animRecords->mRecords[v5.mParamRecords[0]->mAnimIndex];
-            v7 = 86;
-            v5.mParamRecords[1] = &paramRecords->mRecords[v7];
-            v5.mAnimRecords[1] = &animRecords->mRecords[v5.mParamRecords[1]->mAnimIndex];
+            recordIndex = 73;
+            avalancheSetup.mParamRecords[0] = &paramRecords->mRecords[recordIndex];
+            avalancheSetup.mAnimRecords[0] = &animRecords->mRecords[avalancheSetup.mParamRecords[0]->mAnimIndex];
+            recordIndex = 86;
+            avalancheSetup.mParamRecords[1] = &paramRecords->mRecords[recordIndex];
+            avalancheSetup.mAnimRecords[1] = &animRecords->mRecords[avalancheSetup.mParamRecords[1]->mAnimIndex];
             effect = new CEnvEffectAvalanche();
             effect->Reset();
-            effect->Setup(&v5);
+            effect->Setup(&avalancheSetup);
             effect->mDrawSortKey = 0x800;
             effect->SetFollowsCamera(TRUE);
             break;
@@ -1334,30 +1334,30 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
     }
     switch (effectId) {
         case 67: {
-            EnvEffectParams v5;
-            s32 v6;
-            v5.mEffectId = effectId;
-            v5.mParamIndex = 60;
-            v5.mSortsByY = FALSE;
-            v5.mDrawOrder = 192;
-            v5.mPosition.mX = 0xe8000;
-            v5.mPosition.mY = 0xd0000;
-            v6 = AddParamPrim(&v5, 0);
-            if (v6 != -1) {
-                effect = mEffects[v6];
+            EnvEffectParams emitterParams;
+            s32 addedSlot;
+            emitterParams.mEffectId = effectId;
+            emitterParams.mParamIndex = 60;
+            emitterParams.mSortsByY = FALSE;
+            emitterParams.mDrawOrder = 192;
+            emitterParams.mPosition.mX = 0xe8000;
+            emitterParams.mPosition.mY = 0xd0000;
+            addedSlot = AddParamPrim(&emitterParams, 0);
+            if (addedSlot != -1) {
+                effect = mEffects[addedSlot];
             }
             break;
         }
         case 68: {
-            EnvEffectParams v5;
-            s32 v6;
-            v5.mEffectId = effectId;
-            v5.mParamIndex = 61;
-            v5.mPosition.mX = 0xe0000;
-            v5.mPosition.mY = 0x58000;
-            v6 = AddParamPrim(&v5, 0);
-            if (v6 != -1) {
-                effect = mEffects[v6];
+            EnvEffectParams secondParams;
+            s32 secondSlot;
+            secondParams.mEffectId = effectId;
+            secondParams.mParamIndex = 61;
+            secondParams.mPosition.mX = 0xe0000;
+            secondParams.mPosition.mY = 0x58000;
+            secondSlot = AddParamPrim(&secondParams, 0);
+            if (secondSlot != -1) {
+                effect = mEffects[secondSlot];
             }
             break;
         }
@@ -1385,12 +1385,12 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
         case 116:
         case 119:
         case 122: {
-            EnvParticleSetup v5;
-            FillEffectSetup(effectId, &v5);
+            EnvParticleSetup signSetup;
+            FillEffectSetup(effectId, &signSetup);
             effect = new CEnvEffectEventSign();
             effect->Reset();
-            effect->Setup(&v5);
-            effect->mDrawSortKey = v5.mDrawOrder;
+            effect->Setup(&signSetup);
+            effect->mDrawSortKey = signSetup.mDrawOrder;
             effect->SetEffectId(effectId);
             break;
         }
@@ -1509,20 +1509,20 @@ void EnvEffectManage::SetEffectPosition(s32 effectId, void *position, s32 instan
     }
 }
 
-void CEnvEffectBase::SetPosition(struct Vec2 *a1, s32 a2) {}
+void CEnvEffectBase::SetPosition(struct Vec2 *position, s32 unused) {}
 
 s32 CEnvEffectBase::GetEffectId() {
     return mEffectId;
 }
 
 void EnvEffectManage::SetSlotPosition(s32 effectId, s32 slot, void *position) {
-    EnvEffectManage *a0 = this;
+    EnvEffectManage *manager = this;
     CEnvEffectBase *effect;
 
     if (slot < 0) {
         return;
     }
-    effect = a0->mEffects[slot];
+    effect = manager->mEffects[slot];
     if (!effect) {
         return;
     }
@@ -1554,7 +1554,7 @@ void EnvEffectManage::SetSlotAlpha(s32 effectId, s32 slot, s32 alpha) {
     effect->SetAlpha(alpha, -1);
 }
 
-void CEnvEffectBase::SetAlpha(s32 a1, s32 a2) {}
+void CEnvEffectBase::SetAlpha(s32 alpha, s32 unused) {}
 
 s32 EnvEffectManage::IsSlotDone(s32 effectId, s32 slot) {
     CEnvEffectBase *effect;
@@ -1567,7 +1567,7 @@ s32 EnvEffectManage::IsSlotDone(s32 effectId, s32 slot) {
 
 void EnvEffectManage::SetSlotScale(s32 effectId, s32 slot, s32 scaleX, s32 scaleY) {
     CEnvEffectBase *effect;
-    struct Vec2 sp0;
+    struct Vec2 scaleVector;
 
     if (slot < 0) {
         return;
@@ -1576,12 +1576,12 @@ void EnvEffectManage::SetSlotScale(s32 effectId, s32 slot, s32 scaleX, s32 scale
     if (!effect) {
         return;
     }
-    sp0.mX = scaleX;
-    sp0.mY = scaleY;
-    effect->SetScale(&sp0, -1);
+    scaleVector.mX = scaleX;
+    scaleVector.mY = scaleY;
+    effect->SetScale(&scaleVector, -1);
 }
 
-void CEnvEffectBase::SetScale(struct Vec2 *a1, s32 a2) {}
+void CEnvEffectBase::SetScale(struct Vec2 *scale, s32 unused) {}
 
 void EnvEffectManage::SetEffectScale(s32 effectId, struct Vec2 *scale, s32 instanceIndex) {
     for (s32 i = 0; i < 0x20; i++) {
@@ -1618,8 +1618,8 @@ void EnvEffectManage::SetEffectAlpha(s32 effectId, s32 alpha, s32 instanceIndex)
     }
 }
 
-void CEnvEfParamPrim::SetAlpha(s32 a1, s32 a2) {
-    mAlpha = a1;
+void CEnvEfParamPrim::SetAlpha(s32 alpha, s32 unused) {
+    mAlpha = alpha;
 }
 
 void EnvEffectManage::SetEffectAngle(s32 effectId, s32 angle, s32 instanceIndex) {
@@ -1638,9 +1638,9 @@ void EnvEffectManage::SetEffectAngle(s32 effectId, s32 angle, s32 instanceIndex)
     }
 }
 
-void CEnvEfParamPrim::SetAngle(s32 a1, s32 a2) {
+void CEnvEfParamPrim::SetAngle(s32 angle, s32 unused) {
     mIsRotated = 1;
-    mRotationAngle = a1;
+    mRotationAngle = angle;
 }
 
 void EnvEffectManage::SetEffectDrawOrder(s32 effectId, s32 drawOrder, s32 instanceIndex) {
@@ -1693,103 +1693,104 @@ s32 CEnvEffectEmitterBase::GetEffectId() {
     return mEffectId;
 }
 
-void CEnvEffectEmitterBase::SetDrawOrder(s32 a1) {}
+void CEnvEffectEmitterBase::SetDrawOrder(s32 drawOrder) {}
 
 void EnvEffectManage::SetEffectVisible(s32 effectId, s32 visible, s32 instanceIndex) {
-    s32 v1;
+    s32 slot;
 
     if (effectId == 0xef) {
         instanceIndex = 0;
     }
-    for (v1 = 0; v1 < 0x20; v1++) {
-        CEnvEffectBase **v3 = mEffects;
+    for (slot = 0; slot < 0x20; slot++) {
+        CEnvEffectBase **effects = mEffects;
 
-        if (v3[v1] != 0 && effectId == v3[v1]->GetEffectId() && instanceIndex == v3[v1]->mInstanceIndex) {
-            v3[v1]->SetVisible(visible, 0);
+        if (effects[slot] != 0 && effectId == effects[slot]->GetEffectId() &&
+            instanceIndex == effects[slot]->mInstanceIndex) {
+            effects[slot]->SetVisible(visible, 0);
         }
     }
 }
 
 void EnvEffectManage::SetEffectAxisAngle(s32 axis, s32 effectId, s32 angle, s32 instanceIndex) {
     s32 searchId;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    CEnvEffectBase *v5;
-    CEnvEffectBase *v6;
-    CEnvEffectBase *v7;
-    s32 v8;
-    CEnvEffectBase *v9;
-    CEnvEffectBase *v10;
-    CEnvEffectBase *v11;
-    s32 v12;
-    CEnvEffectBase *v13;
-    CEnvEffectBase *v14;
-    CEnvEffectBase *v15;
+    s32 instanceCount;
+    s32 instance;
+    s32 slot;
+    CEnvEffectBase *effectZ;
+    CEnvEffectBase *effectY;
+    CEnvEffectBase *effectX;
+    s32 flareSlot;
+    CEnvEffectBase *flareEffectZ;
+    CEnvEffectBase *flareEffectY;
+    CEnvEffectBase *flareEffectX;
+    s32 secondSlot;
+    CEnvEffectBase *secondEffectX;
+    CEnvEffectBase *secondEffectY;
+    CEnvEffectBase *secondEffectZ;
 
     searchId = effectId;
-    v2 = 1;
+    instanceCount = 1;
     if (searchId == 5) {
-        v2 = 0xa;
+        instanceCount = 0xa;
         searchId = 0xeb;
     }
-    for (v3 = 0; v3 < v2; v3++) {
-        v4 = FindEffectSlot(searchId, v3, 0);
-        if (v4 != -1) {
+    for (instance = 0; instance < instanceCount; instance++) {
+        slot = FindEffectSlot(searchId, instance, 0);
+        if (slot != -1) {
             if (axis == 0) {
-                v7 = mEffects[v4];
-                v7->SetAngleX(angle);
+                effectX = mEffects[slot];
+                effectX->SetAngleX(angle);
             } else if (axis == 1) {
-                v6 = mEffects[v4];
-                v6->SetAngleY(angle);
+                effectY = mEffects[slot];
+                effectY->SetAngleY(angle);
             } else if (axis == 2) {
-                v5 = mEffects[v4];
-                v5->SetAngleZ(angle);
+                effectZ = mEffects[slot];
+                effectZ->SetAngleZ(angle);
             }
         }
     }
     if (searchId != 0xea) {
         return;
     }
-    v8 = FindEffectSlot(0xf8, 0, 1);
-    if (v8 != -1) {
+    flareSlot = FindEffectSlot(0xf8, 0, 1);
+    if (flareSlot != -1) {
         if (axis == 0) {
-            v11 = mEffects[v8];
-            v11->SetAngleX(angle);
+            flareEffectX = mEffects[flareSlot];
+            flareEffectX->SetAngleX(angle);
         } else if (axis == 1) {
-            v10 = mEffects[v8];
-            v10->SetAngleY(angle);
+            flareEffectY = mEffects[flareSlot];
+            flareEffectY->SetAngleY(angle);
         } else if (axis == 2) {
-            v9 = mEffects[v8];
-            v9->SetAngleZ(angle);
+            flareEffectZ = mEffects[flareSlot];
+            flareEffectZ->SetAngleZ(angle);
         }
     }
-    v12 = FindEffectSlot(0xf9, 0, 1);
-    if (v12 == -1) {
+    secondSlot = FindEffectSlot(0xf9, 0, 1);
+    if (secondSlot == -1) {
         return;
     }
     if (axis == 0) {
-        v13 = mEffects[v12];
-        v13->SetAngleX(angle);
+        secondEffectX = mEffects[secondSlot];
+        secondEffectX->SetAngleX(angle);
         return;
     }
     if (axis == 1) {
-        v14 = mEffects[v12];
-        v14->SetAngleY(angle);
+        secondEffectY = mEffects[secondSlot];
+        secondEffectY->SetAngleY(angle);
         return;
     }
     if (axis != 2) {
         return;
     }
-    v15 = mEffects[v12];
-    v15->SetAngleZ(angle);
+    secondEffectZ = mEffects[secondSlot];
+    secondEffectZ->SetAngleZ(angle);
 }
 
-void CEnvEffectBase::SetAngleX(s32 a1) {}
+void CEnvEffectBase::SetAngleX(s32 angle) {}
 
-void CEnvEffectBase::SetAngleY(s32 a1) {}
+void CEnvEffectBase::SetAngleY(s32 angle) {}
 
-void CEnvEffectBase::SetAngleZ(s32 a1) {}
+void CEnvEffectBase::SetAngleZ(s32 angle) {}
 
 void EnvEffectManage::SetEffectAngleX(s32 effectId, s32 angle, s32 instanceIndex) {
     SetEffectAxisAngle(0, effectId, angle, instanceIndex);
@@ -1804,24 +1805,24 @@ void EnvEffectManage::SetEffectAngleZ(s32 effectId, s32 angle, s32 instanceIndex
 }
 
 void EnvEffectManage::SetEffectRunning(s32 running, s32 effectId, s32 instanceIndex) {
-    s32 v1;
-    s32 v4;
-    CEnvEffectEmitterBase *v5;
-    s32 v7;
-    CEnvEffectBase *v8;
-    s32 v11;
-    CEnvEffectEmitterBase *v12;
-    s32 v14;
-    s32 v15;
+    s32 emitterSlot;
+    s32 presetSlot;
+    CEnvEffectEmitterBase *presetEmitter;
+    s32 effectSlot;
+    CEnvEffectBase *effect;
+    s32 mapSlot;
+    CEnvEffectEmitterBase *mapEmitter;
+    s32 instance;
+    s32 slot;
 
     if (effectId == 0x9c) {
-        for (v1 = 0; v1 < 0x14; v1++) {
-            if (effectId == mEmitterIds[v1]) {
-                if (instanceIndex == mEmitters[v1]->GetInstanceIndex()) {
+        for (emitterSlot = 0; emitterSlot < 0x14; emitterSlot++) {
+            if (effectId == mEmitterIds[emitterSlot]) {
+                if (instanceIndex == mEmitters[emitterSlot]->GetInstanceIndex()) {
                     if (running == 1) {
-                        mEmitters[v1]->Start();
+                        mEmitters[emitterSlot]->Start();
                     } else {
-                        mEmitters[v1]->Stop();
+                        mEmitters[emitterSlot]->Stop();
                     }
                 }
             }
@@ -1829,13 +1830,13 @@ void EnvEffectManage::SetEffectRunning(s32 running, s32 effectId, s32 instanceIn
         return;
     }
     if ((u32) (effectId - 0x59) <= 4) {
-        for (v4 = 0; v4 < 0x14; v4++) {
-            v5 = mEmitters[v4];
-            if (v5 && effectId == mEmitterIds[v4]) {
+        for (presetSlot = 0; presetSlot < 0x14; presetSlot++) {
+            presetEmitter = mEmitters[presetSlot];
+            if (presetEmitter && effectId == mEmitterIds[presetSlot]) {
                 if (running == 1) {
-                    v5->Start();
+                    presetEmitter->Start();
                 } else {
-                    v5->Stop();
+                    presetEmitter->Stop();
                 }
             }
         }
@@ -1847,35 +1848,35 @@ void EnvEffectManage::SetEffectRunning(s32 running, s32 effectId, s32 instanceIn
         SetParamPrimRunning(effectId, instanceIndex, running);
     }
     if (effectId >= 0xa5 && effectId <= 0xb7) {
-        for (v7 = 0; v7 < 0x20; v7++) {
-            v8 = mEffects[v7];
-            if (v8 && effectId == v8->GetEffectId()) {
+        for (effectSlot = 0; effectSlot < 0x20; effectSlot++) {
+            effect = mEffects[effectSlot];
+            if (effect && effectId == effect->GetEffectId()) {
                 if (running == 1) {
-                    mEffects[v7]->Start();
+                    mEffects[effectSlot]->Start();
                 } else {
-                    mEffects[v7]->Stop();
+                    mEffects[effectSlot]->Stop();
                 }
             }
         }
-        for (v11 = 0; v11 < 0x14; v11++) {
-            v12 = mMapEmitters[v11];
-            if (v12 && effectId == v12->GetEffectId()) {
+        for (mapSlot = 0; mapSlot < 0x14; mapSlot++) {
+            mapEmitter = mMapEmitters[mapSlot];
+            if (mapEmitter && effectId == mapEmitter->GetEffectId()) {
                 if (running == 1) {
-                    mMapEmitters[v11]->Start();
+                    mMapEmitters[mapSlot]->Start();
                 } else {
-                    mMapEmitters[v11]->Stop();
+                    mMapEmitters[mapSlot]->Stop();
                 }
             }
         }
         return;
     }
-    for (v14 = 0; v14 < 0xa; v14++) {
-        v15 = FindEffectSlot(effectId, v14, 0);
-        if (v15 != -1) {
+    for (instance = 0; instance < 0xa; instance++) {
+        slot = FindEffectSlot(effectId, instance, 0);
+        if (slot != -1) {
             if (running == 1) {
-                mEffects[v15]->Start();
+                mEffects[slot]->Start();
             } else {
-                mEffects[v15]->Stop();
+                mEffects[slot]->Stop();
             }
         }
     }
@@ -1927,7 +1928,7 @@ void EnvEffectManage::SetEffectParams(s32 effectId, u32 instanceIndex, EnvEffect
     }
 }
 
-void CEnvEffectBase::SetParams(EnvEffectParams *a1) {}
+void CEnvEffectBase::SetParams(EnvEffectParams *params) {}
 
 s32 EnvEffectManage::FindEffectSlot(s32 effectId, s32 instanceIndex, s32 anyIndex) {
     s32 result;
@@ -1982,7 +1983,7 @@ void EnvEffectManage::SetParamPrimRunning(s32 effectId, s32 instanceIndex, s32 r
 
 s32 EnvEffectManage::SetupEffectFiles(struct ZeroedEnvParticleSetup *block, s32 loads, s32 deferred) {
     s32 fileId;
-    s32 v4;
+    s32 textureIndex;
     struct EnvEffectParamRecord *record;
 
     fileId = GetTextureFileId(block->mParamRecord);
@@ -2002,10 +2003,10 @@ s32 EnvEffectManage::SetupEffectFiles(struct ZeroedEnvParticleSetup *block, s32 
         block->mTexture = 0;
         block->mTexturePalette = 0;
     }
-    for (v4 = 0; v4 < 4; v4++) {
-        block->mTextures[v4] = 0;
-        block->mTexturePalettes[v4] = 0;
-        record = block->mParamRecords[v4];
+    for (textureIndex = 0; textureIndex < 4; textureIndex++) {
+        block->mTextures[textureIndex] = 0;
+        block->mTexturePalettes[textureIndex] = 0;
+        record = block->mParamRecords[textureIndex];
         if (record != 0 && (fileId = GetTextureFileId(record)) != 0) {
             if (deferred == 0) {
                 mCache.LoadTexture(fileId);
@@ -2014,8 +2015,8 @@ s32 EnvEffectManage::SetupEffectFiles(struct ZeroedEnvParticleSetup *block, s32 
                 mCache.LoadTextureAsync(fileId);
                 mCache.LoadPaletteAsync(fileId + 1);
             }
-            block->mTextures[v4] = mCache.GetTexture(fileId);
-            block->mTexturePalettes[v4] = mCache.GetPalette(fileId + 1);
+            block->mTextures[textureIndex] = mCache.GetTexture(fileId);
+            block->mTexturePalettes[textureIndex] = mCache.GetPalette(fileId + 1);
         }
     }
     return fileId;
@@ -2034,16 +2035,16 @@ s32 EnvEffectManage::GetTextureFileId(struct EnvEffectParamRecord *record) {
 CEnvEffectPrimTri *EnvEffectManage::CreatePrimTri(struct PrimTriDescription *description) {
     struct EnvEffectModelFile *modelData;
     CEnvEffectPrimTri *effect;
-    CEnvEffectPrimTri *v4;
-    u32 v5;
-    CEnvEffectPrimTri *v7;
-    CEnvEffectPrimTri *v9;
-    struct EnvEffectModelFile *v10;
-    struct EnvEffectModelFile *v11;
-    s32 v12;
-    struct EnvEffectModelFile *v13;
-    CEnvEffectPrimTri *v14;
-    CEnvEffectPrimTri *v15;
+    CEnvEffectPrimTri *plainPrim;
+    u32 kind;
+    CEnvEffectPrimTri *waterPrim;
+    CEnvEffectPrimTri *morphPrim;
+    struct EnvEffectModelFile *goalData;
+    struct EnvEffectModelFile *weightData;
+    s32 scrollFileId;
+    struct EnvEffectModelFile *scrollData;
+    CEnvEffectPrimTri *setupPrim;
+    CEnvEffectPrimTri *shownPrim;
     struct PrimTriSetup setup;
 
     setup.mModelFile = (struct PrimTriModelFile *) mCache.GetFileData(description->mModelFileId);
@@ -2067,30 +2068,30 @@ CEnvEffectPrimTri *EnvEffectManage::CreatePrimTri(struct PrimTriDescription *des
     setup.mTriangleCount = modelData->mEntryCount;
     if (description->mKind == 0) {
         effect = new CEnvEffectPrimTri;
-        v4 = effect;
-        v4->Reset();
+        plainPrim = effect;
+        plainPrim->Reset();
     }
-    v5 = description->mKind;
-    if (v5 >= 3) {
+    kind = description->mKind;
+    if (kind >= 3) {
         effect = new CEnvEffectMorpthPrimTri;
-        v9 = effect;
-        v9->Reset();
-        v10 = mCache.GetFileData(description->mGoalFileId);
-        setup.mGoalFile = (struct MorphModelFile *) v10;
-        setup.mGoalTriangleCount = v10->mEntryCount;
+        morphPrim = effect;
+        morphPrim->Reset();
+        goalData = mCache.GetFileData(description->mGoalFileId);
+        setup.mGoalFile = (struct MorphModelFile *) goalData;
+        setup.mGoalTriangleCount = goalData->mEntryCount;
         setup.mEndFrame = description->mEndFrame;
         setup.mFadeOutFrame = description->mFadeOutFrame;
         setup.mUnk_64 = description->mUnk_34;
-        v11 = mCache.GetFileData(description->mWeightFileId);
-        setup.mWeightFile = (u8 *) v11;
-        setup.mWeightCount = v11->mEntryCount;
-        v12 = description->mScrollFileId;
-        if (v12 == 0) {
+        weightData = mCache.GetFileData(description->mWeightFileId);
+        setup.mWeightFile = (u8 *) weightData;
+        setup.mWeightCount = weightData->mEntryCount;
+        scrollFileId = description->mScrollFileId;
+        if (scrollFileId == 0) {
             setup.mHasScrollTable = FALSE;
         } else {
-            v13 = mCache.GetFileData(v12);
-            setup.mScrollFile = (u8 *) v13;
-            setup.mScrollCount = v13->mEntryCount;
+            scrollData = mCache.GetFileData(scrollFileId);
+            setup.mScrollFile = (u8 *) scrollData;
+            setup.mScrollCount = scrollData->mEntryCount;
             setup.mHasScrollTable = TRUE;
         }
         if (description->mKind == 3) {
@@ -2098,21 +2099,21 @@ CEnvEffectPrimTri *EnvEffectManage::CreatePrimTri(struct PrimTriDescription *des
         } else {
             setup.mFades = FALSE;
         }
-    } else if (v5 == 2) {
+    } else if (kind == 2) {
         effect = new CEnvEffectPrimTriSurfaceWater;
-        v7 = effect;
-        v7->Reset();
+        waterPrim = effect;
+        waterPrim->Reset();
     }
-    v14 = effect;
-    v14->Setup(&setup);
-    v15 = effect;
+    setupPrim = effect;
+    setupPrim->Setup(&setup);
+    shownPrim = effect;
     effect->mDrawSortKey = description->mDrawOrder;
-    v15->SetVisible(TRUE, -1);
+    shownPrim->SetVisible(TRUE, -1);
     return effect;
 }
 
 void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
-    EnvEffectParams sp0;
+    EnvEffectParams params;
 
     switch (weather) {
         case 3:
@@ -2123,33 +2124,33 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
             mCache.LoadPalette(0x2116);
             AddEffectInstance(0x106, -1);
             if (weather == 3) {
-                sp0.mEffectId = 0x14;
+                params.mEffectId = 0x14;
             } else if (weather == 0xf) {
-                sp0.mEffectId = 0x1a;
+                params.mEffectId = 0x1a;
             } else if (weather == 0xa) {
-                sp0.mEffectId = 0x1b;
+                params.mEffectId = 0x1b;
             } else if (weather == 0xb) {
-                sp0.mEffectId = 0x1c;
+                params.mEffectId = 0x1c;
             }
             break;
         case 9:
-            sp0.mEffectId = 0x17;
+            params.mEffectId = 0x17;
             break;
         case 0xe:
-            sp0.mEffectId = 0x19;
+            params.mEffectId = 0x19;
             break;
         case 2:
-            sp0.mEffectId = 0x13;
+            params.mEffectId = 0x13;
             break;
         case 8:
             mCache.LoadTexture(0x201b);
             mCache.LoadPalette(0x201c);
             mCache.LoadTexture(0x201d);
             mCache.LoadPalette(0x201e);
-            sp0.mEffectId = 0x108;
+            params.mEffectId = 0x108;
             break;
         case 4:
-            sp0.mEffectId = 0x12;
+            params.mEffectId = 0x12;
             break;
         case 5:
         case 0xc:
@@ -2158,28 +2159,28 @@ void EnvEffectManage::AddWeather(s32 weather, s32 drawOrder, s32 mapId) {
             if (weather == 0xc) {
                 AddEffectInstance(0x105, -1);
             }
-            sp0.mEffectId = 0x15;
-            sp0.mWeather = weather;
+            params.mEffectId = 0x15;
+            params.mWeather = weather;
             break;
         case 0xd:
             mCache.LoadTexture(0x2115);
             mCache.LoadPalette(0x2116);
-            sp0.mEffectId = 0x15;
+            params.mEffectId = 0x15;
             AddEffectInstance(0x104, -1);
             break;
         case 6:
-            sp0.mEffectId = 0x16;
+            params.mEffectId = 0x16;
             break;
         case 7:
-            sp0.mEffectId = 0x16;
+            params.mEffectId = 0x16;
             break;
     }
     if (drawOrder == 0) {
-        sp0.mDrawOrder = 0x809;
+        params.mDrawOrder = 0x809;
     } else {
-        sp0.mDrawOrder = drawOrder;
+        params.mDrawOrder = drawOrder;
     }
-    SpawnEffect(&sp0);
+    SpawnEffect(&params);
 }
 
 static inline BOOL HasQueuedLoad(const CBinaryFileLoadManage *manage) {
@@ -3113,7 +3114,7 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
     const struct MapEmitterPlacement *emitterPlacement;
     s32 emitterPositionFileId;
     struct EnvEffectModelFile *emitterPositionFile;
-    struct PrimTriDescription sp0;
+    struct PrimTriDescription description;
 
     for (i = 0; i < 0x1b4; i++) {
         if (mapId == gMapModelPlacements[i].mMapId) {
@@ -3122,55 +3123,55 @@ void EnvEffectManage::AddMapPlacements(s32 mapId) {
             if (rowIndex < modelFile->mRowCount) {
                 modelRow = &modelFile->mRows[rowIndex];
                 modelFileId = modelRow->mModelIndex + 0x21fd;
-                sp0.mModelFileId = modelFileId;
+                description.mModelFileId = modelFileId;
                 mCache.LoadBinaryFile(modelFileId);
                 secondRowIndex = gMapModelPlacements[i].mSecondModelRowIndex;
                 if (secondRowIndex != 0) {
-                    sp0.mGoalFileId = GetModelRow(modelFile, secondRowIndex)->mModelIndex + 0x21fd;
-                    mCache.LoadBinaryFile(sp0.mGoalFileId);
+                    description.mGoalFileId = GetModelRow(modelFile, secondRowIndex)->mModelIndex + 0x21fd;
+                    mCache.LoadBinaryFile(description.mGoalFileId);
                     animFileId = gMapModelPlacements[i].mAnimFileNo - 1;
                     animFileId += 0x22fc;
-                    sp0.mWeightFileId = animFileId;
+                    description.mWeightFileId = animFileId;
                     mCache.LoadBinaryFile(animFileId);
                     secondAnimFileNo = gMapModelPlacements[i].mSecondAnimFileNo;
                     if (secondAnimFileNo != 0) {
                         secondAnimFileId = secondAnimFileNo - 1;
                         secondAnimFileId += 0x22fc;
-                        sp0.mScrollFileId = secondAnimFileId;
+                        description.mScrollFileId = secondAnimFileId;
                         mCache.LoadBinaryFile(secondAnimFileId);
                     } else {
-                        sp0.mScrollFileId = 0;
+                        description.mScrollFileId = 0;
                     }
                 } else {
-                    sp0.mGoalFileId = 0;
+                    description.mGoalFileId = 0;
                 }
                 textureFileId = modelRow->mTextureIndex + 0x2126;
-                sp0.mTextureFileId = textureFileId;
+                description.mTextureFileId = textureFileId;
                 mCache.LoadTexture(textureFileId);
                 mCache.LoadPalette(textureFileId + 1);
-                modelData = mCache.GetFileData(sp0.mModelFileId);
-                sp0.mWidth = modelData->mRows[0].mWidth;
-                sp0.mHeight = modelData->mRows[0].mHeight;
+                modelData = mCache.GetFileData(description.mModelFileId);
+                description.mWidth = modelData->mRows[0].mWidth;
+                description.mHeight = modelData->mRows[0].mHeight;
                 slot = FindFreeSlot();
                 if (slot >= 0) {
                     baseOrder = gModelDrawOrderBases[modelRow->mDrawOrderBase];
-                    sp0.mDrawOrder = baseOrder;
+                    description.mDrawOrder = baseOrder;
                     orderOffset = modelRow->mDrawOrderOffset;
-                    sp0.mPolygonId = i % 0xa + 0x1e;
-                    sp0.mDrawOrder = baseOrder + orderOffset;
+                    description.mPolygonId = i % 0xa + 0x1e;
+                    description.mDrawOrder = baseOrder + orderOffset;
                     placement = &gMapModelPlacements[i];
-                    sp0.mKind = placement->mKind;
-                    sp0.mEffectId = placement->mEffectId;
-                    sp0.mScrollDelay = placement->mScrollDelay;
-                    sp0.mModelRow = (struct PrimTriRowView *) modelRow;
-                    sp0.mEndFrame = placement->mEndFrame;
-                    sp0.mFadeOutFrame = placement->mFadeOutFrame;
-                    sp0.mUnk_34 = placement->mUnused14;
-                    mEffects[slot] = CreatePrimTri(&sp0);
-                    mEffectIds[slot] = sp0.mEffectId;
+                    description.mKind = placement->mKind;
+                    description.mEffectId = placement->mEffectId;
+                    description.mScrollDelay = placement->mScrollDelay;
+                    description.mModelRow = (struct PrimTriRowView *) modelRow;
+                    description.mEndFrame = placement->mEndFrame;
+                    description.mFadeOutFrame = placement->mFadeOutFrame;
+                    description.mUnk_34 = placement->mUnused14;
+                    mEffects[slot] = CreatePrimTri(&description);
+                    mEffectIds[slot] = description.mEffectId;
                 }
-                mCache.FreeBinaryFile(sp0.mModelFileId);
-                mCache.FreeBinaryFile(sp0.mGoalFileId);
+                mCache.FreeBinaryFile(description.mModelFileId);
+                mCache.FreeBinaryFile(description.mGoalFileId);
             }
         }
     }
@@ -3263,9 +3264,9 @@ void EnvEffectManage::AddEmitPrim(const struct MapEmitPrimPlacement *placement, 
     position.mY = y << 0xc;
     emitPrim->SetPosition(&position, -1);
     if (placement->mDrawOrderOffset != 0xff) {
-        s32 k = gModelDrawOrderBases[placement->mDrawOrderBase];
-        k += placement->mDrawOrderOffset;
-        emitPrim->mDrawSortKey = k;
+        s32 drawOrder = gModelDrawOrderBases[placement->mDrawOrderBase];
+        drawOrder += placement->mDrawOrderOffset;
+        emitPrim->mDrawSortKey = drawOrder;
     }
     mEffects[slot] = emitPrim;
     mEffectIds[slot] = 3;
@@ -3275,7 +3276,7 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
     s32 slot;
     u16 paramIndex;
     s32 positionIndex;
-    s32 v8;
+    s32 orderOffset;
     CEnvEffectEmitterMap *emitter;
 
     for (slot = 0; slot < 20; slot++) {
@@ -3299,45 +3300,45 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
     block.mAnimRecord = &mMapAnimTable->mRecords[((u8 *) block.mParamRecord)[0x11]];
     SetupEffectFiles(&block, 1, 0);
 
-    EnvEffectParams v6;
-    Vec2 v7 __attribute__((aligned(4)));
+    EnvEffectParams params;
+    Vec2 position __attribute__((aligned(4)));
 
     positionIndex = placement->mPositionNo - 1;
     s32 y = positions[positionIndex].mY << 12;
-    v7.mX = positions[positionIndex].mX << 12;
-    v7.mY = y;
-    v6.mPosition.mX = v7.mX;
-    v6.mPosition.mY = v7.mY;
-    v6.mAngle = 0;
+    position.mX = positions[positionIndex].mX << 12;
+    position.mY = y;
+    params.mPosition.mX = position.mX;
+    params.mPosition.mY = position.mY;
+    params.mAngle = 0;
     if (!placement->mDuration) {
-        v6.mDuration = block.mParamRecord->mDuration;
+        params.mDuration = block.mParamRecord->mDuration;
     } else {
-        v6.mDuration = placement->mDuration;
+        params.mDuration = placement->mDuration;
     }
     if (placement->mInterval < 8) {
-        v6.mInterval = 8;
+        params.mInterval = 8;
     } else {
-        v6.mInterval = placement->mInterval;
+        params.mInterval = placement->mInterval;
     }
-    v6.mIntervalSpread = placement->mIntervalSpread & 0xff;
-    v6.mSpreadX = placement->mSpreadX;
-    v6.mSpreadY = placement->mSpreadY;
-    v6.mUnused72 = 0;
-    v6.mUnused74 = 0;
-    v6.mSpeed = 0;
-    v6.mParamIndex = paramIndex;
-    v8 = placement->mDrawOrderOffset;
-    if (v8 != 0xff) {
+    params.mIntervalSpread = placement->mIntervalSpread & 0xff;
+    params.mSpreadX = placement->mSpreadX;
+    params.mSpreadY = placement->mSpreadY;
+    params.mUnused72 = 0;
+    params.mUnused74 = 0;
+    params.mSpeed = 0;
+    params.mParamIndex = paramIndex;
+    orderOffset = placement->mDrawOrderOffset;
+    if (orderOffset != 0xff) {
         s32 speedIdx = placement->mDrawOrderBase;
-        v6.mSortsByY = FALSE;
-        v6.mDrawOrder = gModelDrawOrderBases[speedIdx];
-        v6.mDrawOrder += v8;
+        params.mSortsByY = FALSE;
+        params.mDrawOrder = gModelDrawOrderBases[speedIdx];
+        params.mDrawOrder += orderOffset;
     }
-    v6.mAngle = DEG_TO_ANGLE(placement->mAngleDegrees << 12);
-    v6.mEmitSpeed = placement->mEmitSpeed;
+    params.mAngle = DEG_TO_ANGLE(placement->mAngleDegrees << 12);
+    params.mEmitSpeed = placement->mEmitSpeed;
     emitter = new CEnvEffectEmitterMap;
     emitter->Setup(&emitterSetup);
-    emitter->SetupFromMapParams(&v6, &block);
+    emitter->SetupFromMapParams(&params, &block);
     if (placement->mEffectId != 0xa5) {
         emitter->SetEffectId(placement->mEffectId);
     }
@@ -3345,8 +3346,8 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
     mAddedMapEmitterCount++;
 }
 
-void CEnvEffectEmitterBase::SetEffectId(s32 a1) {
-    mEffectId = a1;
+void CEnvEffectEmitterBase::SetEffectId(s32 effectId) {
+    mEffectId = effectId;
 }
 
 void EnvEffectManage::LoadMapTextures(s32 mapId) {
@@ -3394,55 +3395,55 @@ extern const struct FilterRow gFilterRows[11];
 
 CEnvEffectBase *EnvEffectManage::CreateFilter(s32 effectId) {
     const struct FilterRow *row = gFilterRows;
-    struct FilterSetup sp0;
+    struct FilterSetup setup;
 
-    MIi_CpuClear16(0, &sp0, 0x40);
+    MIi_CpuClear16(0, &setup, 0x40);
     if (effectId == 0x21) {
-        sp0.mHeight = 0x200;
-        sp0.mWidth = 0x200;
-        sp0.mY = -0x80;
-        sp0.mX = -0x80;
+        setup.mHeight = 0x200;
+        setup.mWidth = 0x200;
+        setup.mY = -0x80;
+        setup.mX = -0x80;
     } else {
-        sp0.mHeight = 0x100;
-        sp0.mWidth = 0x100;
+        setup.mHeight = 0x100;
+        setup.mWidth = 0x100;
     }
     for (s32 i = 0; i < 11; i++, row++) {
         if (row->mEffectId == effectId) {
             break;
         }
     }
-    sp0.mTexture = mCache.GetTexture(row->mTextureFileId);
-    sp0.mTexturePalette = mCache.GetPalette(row->mTextureFileId + 1);
-    sp0.mSecondTexture = mCache.GetTexture(row->mSecondTextureFileId);
-    sp0.mSecondTexturePalette = mCache.GetPalette(row->mSecondTextureFileId + 1);
-    sp0.mAlpha = row->mAlpha;
-    sp0.mScaleX = row->mUnk_0c;
-    sp0.mScaleY = row->mUnk_10;
-    sp0.mColor = row->mColor;
-    sp0.mState = row->mKind;
-    sp0.mEffectId = effectId;
-    CEnvEffectBase *v12;
+    setup.mTexture = mCache.GetTexture(row->mTextureFileId);
+    setup.mTexturePalette = mCache.GetPalette(row->mTextureFileId + 1);
+    setup.mSecondTexture = mCache.GetTexture(row->mSecondTextureFileId);
+    setup.mSecondTexturePalette = mCache.GetPalette(row->mSecondTextureFileId + 1);
+    setup.mAlpha = row->mAlpha;
+    setup.mScaleX = row->mUnk_0c;
+    setup.mScaleY = row->mUnk_10;
+    setup.mColor = row->mColor;
+    setup.mState = row->mKind;
+    setup.mEffectId = effectId;
+    CEnvEffectBase *filter;
     if ((u32) (effectId - 0x106) <= 1) {
-        v12 = new CEnvEffectSnowFilter;
+        filter = new CEnvEffectSnowFilter;
     } else if ((u32) (effectId - 0x104) <= 1) {
-        v12 = new CEnvEffectVolcanoFilter;
+        filter = new CEnvEffectVolcanoFilter;
     } else if (effectId == 0x108) {
-        v12 = new CEnvEvRecollection;
+        filter = new CEnvEvRecollection;
     } else if (effectId == 0x1d) {
-        v12 = new CEnvEffectRuinThunderFilter;
+        filter = new CEnvEffectRuinThunderFilter;
     } else if (effectId == 0x1e) {
-        v12 = new CEnvEffectWaterGameFilter;
+        filter = new CEnvEffectWaterGameFilter;
     } else {
-        v12 = new CEnvEffectFilter;
+        filter = new CEnvEffectFilter;
     }
-    v12->Reset();
-    v12->Setup(&sp0);
-    v12->mDrawSortKey = row->mDrawOrder;
-    v12->SetFollowsCamera(TRUE);
-    return v12;
+    filter->Reset();
+    filter->Setup(&setup);
+    filter->mDrawSortKey = row->mDrawOrder;
+    filter->SetFollowsCamera(TRUE);
+    return filter;
 }
 
-void CEnvEffectBase::Setup(void *a1) {}
+void CEnvEffectBase::Setup(void *data) {}
 
 void EnvEffectManage::InitPools() {
     EnvParticleSetup setup;
@@ -3538,178 +3539,178 @@ static inline u16 RandGlobalBelow(u32 max) {
 }
 
 s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
-    struct MassEmitterSetup b __attribute__((aligned(4)));
+    struct MassEmitterSetup setup __attribute__((aligned(4)));
 
-    s32 e = FindFreeSlot();
-    if (e < 0) {
+    s32 slot = FindFreeSlot();
+    if (slot < 0) {
         return -1;
     }
     for (s32 i = 0; i < 4; i++) {
-        b.mParamRecords[i] = NULL;
-        b.mAnimRecords[i] = NULL;
-        b.mTextures[i] = NULL;
-        b.mTexturePalettes[i] = NULL;
+        setup.mParamRecords[i] = NULL;
+        setup.mAnimRecords[i] = NULL;
+        setup.mTextures[i] = NULL;
+        setup.mTexturePalettes[i] = NULL;
     }
-    b.mPolygonId = 0x30;
-    b.mUnk_bc = 0;
-    b.mX = screenX;
-    b.mY = screenY;
-    b.mTiltDegrees = 0x3c;
-    s32 f;
-    s32 g;
-    const struct MassEmitterRow *c = FillMassEmitterParams(effectId, &b);
-    if (c != NULL) {
-        f = c->mFirstParamIndex;
-        g = c->mParamCount;
+    setup.mPolygonId = 0x30;
+    setup.mUnk_bc = 0;
+    setup.mX = screenX;
+    setup.mY = screenY;
+    setup.mTiltDegrees = 0x3c;
+    s32 firstParamIndex;
+    s32 paramCount;
+    const struct MassEmitterRow *row = FillMassEmitterParams(effectId, &setup);
+    if (row != NULL) {
+        firstParamIndex = row->mFirstParamIndex;
+        paramCount = row->mParamCount;
     }
     switch (effectId) {
         case 0x3d:
-            b.mStartDelay = 0x10;
-            b.mRadiusPerCall = 0x800;
-            b.mVelocityAngle = 0xc000;
-            b.mSpeed = 0x2800;
-            b.mLifeFrameCount = 0x18;
-            b.mDelayMin = 8;
-            b.mDelayRange = 0x34;
+            setup.mStartDelay = 0x10;
+            setup.mRadiusPerCall = 0x800;
+            setup.mVelocityAngle = 0xc000;
+            setup.mSpeed = 0x2800;
+            setup.mLifeFrameCount = 0x18;
+            setup.mDelayMin = 8;
+            setup.mDelayRange = 0x34;
             break;
         case 0x41:
-            f = 0x50;
-            g = 4;
-            b.mPartParticleCount = 0xc;
-            b.mPartCapacity = 0x10;
-            b.mKind = 4;
-            b.mAreaOffsetX = -8;
-            b.mAreaOffsetY = 0;
-            b.mAreaWidth = 0x68;
-            b.mAreaHeight = 0x3c;
-            b.mX = 0xe8;
-            b.mY = 0xa0;
-            b.mDelayMin = 0x1c;
-            b.mDelayRange = 0x28;
+            firstParamIndex = 0x50;
+            paramCount = 4;
+            setup.mPartParticleCount = 0xc;
+            setup.mPartCapacity = 0x10;
+            setup.mKind = 4;
+            setup.mAreaOffsetX = -8;
+            setup.mAreaOffsetY = 0;
+            setup.mAreaWidth = 0x68;
+            setup.mAreaHeight = 0x3c;
+            setup.mX = 0xe8;
+            setup.mY = 0xa0;
+            setup.mDelayMin = 0x1c;
+            setup.mDelayRange = 0x28;
             break;
         case 0x42:
-            f = 0x50;
-            g = 4;
-            b.mPartParticleCount = 0xc;
-            b.mPartCapacity = 0x10;
-            b.mKind = 4;
-            b.mAreaOffsetX = -4;
-            b.mAreaOffsetY = 0;
-            b.mAreaWidth = 0x58;
-            b.mAreaHeight = 0x38;
-            b.mX = 0xe4;
-            b.mY = 0x80;
-            b.mEndAngle = 0;
-            b.mDelayMin = 0x20;
-            b.mDelayRange = 0x28;
+            firstParamIndex = 0x50;
+            paramCount = 4;
+            setup.mPartParticleCount = 0xc;
+            setup.mPartCapacity = 0x10;
+            setup.mKind = 4;
+            setup.mAreaOffsetX = -4;
+            setup.mAreaOffsetY = 0;
+            setup.mAreaWidth = 0x58;
+            setup.mAreaHeight = 0x38;
+            setup.mX = 0xe4;
+            setup.mY = 0x80;
+            setup.mEndAngle = 0;
+            setup.mDelayMin = 0x20;
+            setup.mDelayRange = 0x28;
             break;
         case 0x45:
-            b.mTiltDegrees = 0x3c;
-            b.mX = 0xec;
-            b.mY = 0xb0;
-            f = 0x40;
-            g = 3;
-            b.mPointFile = mCache.GetFileData(0x2123);
-            b.mKind = 5;
-            b.mPartParticleCount = 0x18;
-            b.mPartCapacity = 0x1c;
+            setup.mTiltDegrees = 0x3c;
+            setup.mX = 0xec;
+            setup.mY = 0xb0;
+            firstParamIndex = 0x40;
+            paramCount = 3;
+            setup.mPointFile = mCache.GetFileData(0x2123);
+            setup.mKind = 5;
+            setup.mPartParticleCount = 0x18;
+            setup.mPartCapacity = 0x1c;
             break;
         case 0x46:
-            b.mTiltDegrees = 0x3c;
-            b.mX = 0xf8;
-            b.mY = 0x8c;
-            f = 0x40;
-            g = 3;
-            b.mPointFile = mCache.GetFileData(0x2124);
-            b.mKind = 5;
-            b.mPartParticleCount = 0x14;
-            b.mPartCapacity = 0x16;
+            setup.mTiltDegrees = 0x3c;
+            setup.mX = 0xf8;
+            setup.mY = 0x8c;
+            firstParamIndex = 0x40;
+            paramCount = 3;
+            setup.mPointFile = mCache.GetFileData(0x2124);
+            setup.mKind = 5;
+            setup.mPartParticleCount = 0x14;
+            setup.mPartCapacity = 0x16;
             break;
         case 0x81:
-            b.mRadiusPerCall = 0;
-            b.mLifeFrameCount = 0x30;
-            b.mStartDelay = 0x10;
-            b.mDelayMin = 4;
-            b.mDelayRange = 0x20;
+            setup.mRadiusPerCall = 0;
+            setup.mLifeFrameCount = 0x30;
+            setup.mStartDelay = 0x10;
+            setup.mDelayMin = 4;
+            setup.mDelayRange = 0x20;
             break;
         case 0x82:
-            b.mRadiusPerCall = 0;
-            b.mSpeed = 0x1400;
-            b.mLifeFrameCount = 0x10;
-            b.mStartDelay = RandGlobalBelow(0x10);
-            b.mDelayMin = 0x30;
-            b.mDelayRange = 0x40;
+            setup.mRadiusPerCall = 0;
+            setup.mSpeed = 0x1400;
+            setup.mLifeFrameCount = 0x10;
+            setup.mStartDelay = RandGlobalBelow(0x10);
+            setup.mDelayMin = 0x30;
+            setup.mDelayRange = 0x40;
             break;
         case 0xa4:
-            b.mRadiusPerCall = 0;
-            b.mLifeFrameCount = 0x10;
-            b.mStartDelay = 0x10;
-            b.mDelayMin = 4;
-            b.mDelayRange = 0x20;
+            setup.mRadiusPerCall = 0;
+            setup.mLifeFrameCount = 0x10;
+            setup.mStartDelay = 0x10;
+            setup.mDelayMin = 4;
+            setup.mDelayRange = 0x20;
             break;
         case 0xa2:
         case 0xa3:
-            b.mRadiusPerCall = 0;
-            b.mLifeFrameCount = 8;
-            b.mStartDelay = 8;
-            b.mDelayMin = 4;
-            b.mDelayRange = 0xc;
+            setup.mRadiusPerCall = 0;
+            setup.mLifeFrameCount = 8;
+            setup.mStartDelay = 8;
+            setup.mDelayMin = 4;
+            setup.mDelayRange = 0xc;
             break;
         case 0x4b:
-            f = 0xe7;
-            g = 4;
-            b.mPartParticleCount = 6;
-            b.mPartCapacity = 8;
-            b.mKind = 4;
-            b.mAreaOffsetX = 0;
-            b.mAreaOffsetY = -0x10;
-            b.mAreaWidth = 0x64;
-            b.mAreaHeight = 0x2c;
-            b.mX = 0xe0;
-            b.mY = 0x88;
-            b.mEndAngle = 0x1c00;
-            b.mDelayMin = 0x30;
-            b.mDelayRange = 0x40;
+            firstParamIndex = 0xe7;
+            paramCount = 4;
+            setup.mPartParticleCount = 6;
+            setup.mPartCapacity = 8;
+            setup.mKind = 4;
+            setup.mAreaOffsetX = 0;
+            setup.mAreaOffsetY = -0x10;
+            setup.mAreaWidth = 0x64;
+            setup.mAreaHeight = 0x2c;
+            setup.mX = 0xe0;
+            setup.mY = 0x88;
+            setup.mEndAngle = 0x1c00;
+            setup.mDelayMin = 0x30;
+            setup.mDelayRange = 0x40;
             break;
         case 0x4e:
-            b.mDelayMin = 0x10;
-            b.mDelayRange = 0x20;
+            setup.mDelayMin = 0x10;
+            setup.mDelayRange = 0x20;
             break;
         case 0x4f:
-            b.mDelayMin = 0xc;
-            b.mDelayRange = 0x18;
+            setup.mDelayMin = 0xc;
+            setup.mDelayRange = 0x18;
             break;
     }
-    for (s32 i = 0; i < g; i++) {
-        b.mParamRecords[i] = &mParamTable->mRecords[f + i];
-        b.mAnimRecords[i] = &mAnimTable->mRecords[b.mParamRecords[i]->mAnimIndex];
+    for (s32 i = 0; i < paramCount; i++) {
+        setup.mParamRecords[i] = &mParamTable->mRecords[firstParamIndex + i];
+        setup.mAnimRecords[i] = &mAnimTable->mRecords[setup.mParamRecords[i]->mAnimIndex];
     }
-    for (s32 i = 0; i < g; i++) {
-        b.mTextures[i] = NULL;
-        b.mTexturePalettes[i] = NULL;
-        if (b.mParamRecords[i] != NULL) {
-            s32 h = GetTextureFileId(b.mParamRecords[i]);
-            if (h != 0) {
-                b.mTextures[i] = mCache.GetTexture(h);
-                b.mTexturePalettes[i] = mCache.GetPalette(h + 1);
+    for (s32 i = 0; i < paramCount; i++) {
+        setup.mTextures[i] = NULL;
+        setup.mTexturePalettes[i] = NULL;
+        if (setup.mParamRecords[i] != NULL) {
+            s32 fileId = GetTextureFileId(setup.mParamRecords[i]);
+            if (fileId != 0) {
+                setup.mTextures[i] = mCache.GetTexture(fileId);
+                setup.mTexturePalettes[i] = mCache.GetPalette(fileId + 1);
             }
         }
     }
-    b.mEffectId = effectId;
-    CEnvEffMassEmitter *d = new CEnvEffMassEmitter();
-    d->Reset();
-    d->Setup(&b);
-    d->mDrawSortKey = c != NULL          ? c->mDrawOrder
-                      : effectId == 0x41 ? 0x100
-                      : effectId == 0x42 ? 0x8c
-                      : effectId == 0x45 ? 0x100
-                      : effectId == 0x46 ? 0x8c
-                                         : 0x800;
-    mEffects[e] = d;
-    if (d != NULL) {
-        mEffectIds[e] = effectId;
+    setup.mEffectId = effectId;
+    CEnvEffMassEmitter *emitter = new CEnvEffMassEmitter();
+    emitter->Reset();
+    emitter->Setup(&setup);
+    emitter->mDrawSortKey = row != NULL        ? row->mDrawOrder
+                            : effectId == 0x41 ? 0x100
+                            : effectId == 0x42 ? 0x8c
+                            : effectId == 0x45 ? 0x100
+                            : effectId == 0x46 ? 0x8c
+                                               : 0x800;
+    mEffects[slot] = emitter;
+    if (emitter != NULL) {
+        mEffectIds[slot] = effectId;
     }
-    return e;
+    return slot;
 }
 
 const struct MassEmitterRow *EnvEffectManage::FillMassEmitterParams(s32 effectId, struct MassEmitterSetup *block) {
@@ -3797,7 +3798,7 @@ void EnvEffectManage::SetSpawnTiming(u32 interval, s32 duration) {
     mSpawnParams.mDuration = duration;
 }
 
-void EnvEffectManage::AddActorEmitter(CActor *actor, s32 a2, u16 angle, u16 a4, s32 speedPercent) {
+void EnvEffectManage::AddActorEmitter(CActor *actor, s32 unused, u16 angle, u16 unusedSecond, s32 speedPercent) {
     struct ActorEmitter *record __attribute__((aligned(4)));
     s32 i;
 
@@ -3806,9 +3807,9 @@ void EnvEffectManage::AddActorEmitter(CActor *actor, s32 a2, u16 angle, u16 a4, 
     while (i < 4) {
         if (record->mIsActive == FALSE) {
             record->mSpeed = (((s64) (speedPercent << 0xc) << 0xc) / 0x64000);
-            record->mUnused0A = a4;
+            record->mUnused0A = unusedSecond;
             record->mAngle = angle;
-            record->mUnused04 = a2;
+            record->mUnused04 = unused;
             record->mActor = actor;
             record->mIsActive = TRUE;
         }
@@ -3840,44 +3841,44 @@ void EnvEffectManage::RemoveActorEmitter(CActor *actor) {
 void EnvEffectManage::UpdateActorEmitter(s32 recordIndex) {
     s32 y;
     s32 x;
-    struct ActorEmitter *q;
-    CActor *p;
-    s32 m;
+    struct ActorEmitter *record;
+    CActor *actor;
+    s32 pointBit;
     s32 i;
-    struct Vec2 v __attribute__((aligned(4)));
+    struct Vec2 effectPosition __attribute__((aligned(4)));
 
-    q = mActorEmitters;
-    p = q->mActor;
-    v.mX = 0;
-    v.mY = 0;
+    record = mActorEmitters;
+    actor = record->mActor;
+    effectPosition.mX = 0;
+    effectPosition.mY = 0;
     if (recordIndex > 3) {
         return;
     }
-    if (!p) {
+    if (!actor) {
         return;
     }
-    EnvEffectParams f;
-    f.mEffectId = 0x5e;
-    for (m = 1, i = 0; i < 4; m <<= 1, i++) {
-        CellAnimPlayer *d = &p->mAnimPlayer;
-        if (m & d->mNewPointMask) {
-            s16 *e = (s16 *) d->GetPoint(i);
-            if (e) {
-                x = e[0];
-                y = e[1];
-                v.mX = p->GetPosition()->mX + (x << 4);
-                s32 h = p->mHeightMotion.mBaseHeight + p->mHeightMotion.mOffset;
-                v.mY = p->GetPosition()->mY - h + (y << 4);
-                f.mPosition.mX = v.mX;
-                f.mPosition.mY = v.mY;
-                f.mAngle = q->mAngle;
-                f.mSpeed = q->mSpeed;
-                gEnvEffectManage.SpawnEffect((&f));
+    EnvEffectParams params;
+    params.mEffectId = 0x5e;
+    for (pointBit = 1, i = 0; i < 4; pointBit <<= 1, i++) {
+        CellAnimPlayer *animPlayer = &actor->mAnimPlayer;
+        if (pointBit & animPlayer->mNewPointMask) {
+            s16 *point = (s16 *) animPlayer->GetPoint(i);
+            if (point) {
+                x = point[0];
+                y = point[1];
+                effectPosition.mX = actor->GetPosition()->mX + (x << 4);
+                s32 height = actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset;
+                effectPosition.mY = actor->GetPosition()->mY - height + (y << 4);
+                params.mPosition.mX = effectPosition.mX;
+                params.mPosition.mY = effectPosition.mY;
+                params.mAngle = record->mAngle;
+                params.mSpeed = record->mSpeed;
+                gEnvEffectManage.SpawnEffect((&params));
             }
         }
     }
-    if (p->mAnimPlayer.IsAnimEnded() == 1) {
-        RemoveActorEmitter(q->mActor);
+    if (actor->mAnimPlayer.IsAnimEnded() == 1) {
+        RemoveActorEmitter(record->mActor);
     }
 }
 
@@ -3897,7 +3898,7 @@ void EnvEffectManage::SetLensFlareKind(s32 kind, s32 value) {
     mLensFlareKind = kind;
 }
 
-s32 CEnvEffectBase::SetLensFlareKind(s32 a1, s32 a2) {}
+s32 CEnvEffectBase::SetLensFlareKind(s32 kind, s32 frames) {}
 
 void EnvEffectManage::AddEffectAt(s32 effectId, s32 screenX, s32 screenY, CSkyActor *actor, s32 instanceIndex) {
     s32 fxY;
@@ -3979,22 +3980,22 @@ void EnvEffectManage::SetEffectColor(u32 effectId, s32 instanceIndex, s32 red, s
 }
 
 s32 EnvEffectManage::LoadEffectTextureAsync(s32 effectId) {
-    s32 r __attribute__((aligned(4)));
-    const struct EffectTextureRow *e;
+    s32 fileId __attribute__((aligned(4)));
+    const struct EffectTextureRow *row;
     s32 i;
 
-    r = -1;
-    e = gEffectTextureRows;
-    for (i = 0; i < 0x81; e++, i++) {
-        if (e->mEffectId == effectId) {
-            ZeroedEnvParticleSetup f;
-            f.mParamRecord = &mParamTable->mRecords[e->mParamIndex];
-            f.mAnimRecord = &mAnimTable->mRecords[f.mParamRecord->mAnimIndex];
-            r = SetupEffectFiles(&f, 1, 1);
+    fileId = -1;
+    row = gEffectTextureRows;
+    for (i = 0; i < 0x81; row++, i++) {
+        if (row->mEffectId == effectId) {
+            ZeroedEnvParticleSetup block;
+            block.mParamRecord = &mParamTable->mRecords[row->mParamIndex];
+            block.mAnimRecord = &mAnimTable->mRecords[block.mParamRecord->mAnimIndex];
+            fileId = SetupEffectFiles(&block, 1, 1);
             break;
         }
     }
-    return r;
+    return fileId;
 }
 
 BOOL EnvEffectManage::IsEffectTextureLoaded(s32 effectId) {

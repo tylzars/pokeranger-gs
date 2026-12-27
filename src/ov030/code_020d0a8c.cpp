@@ -227,11 +227,11 @@ void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
                     mLabelText.PrintText(0, 0x28, 7, 1, messageFiles->GetMessage(0x1000104, 0x29), 1);
                 }
 // the next step (SIGN_MEMO_LIST_STEP_DECIDE) and the row count of the copied rectangle
-                s32 v8 = 3;
-                QueueScreenRect(0xb, 0xc, 0x18, 0xa, 0x14, 0xc, v8);
+                s32 nextStep = 3;
+                QueueScreenRect(0xb, 0xc, 0x18, 0xa, 0x14, 0xc, nextStep);
                 fader->StartFadeOut(0, 0xf, 1);
                 fader->StartFadeOut(1, 0xf, 1);
-                mState = v8;
+                mState = nextStep;
             }
             break;
         case SIGN_MEMO_LIST_STEP_DECIDE:
@@ -871,9 +871,9 @@ void CSignMemoListState::MoveSelection(s32 kind, s32 value, s32 cursorFrames, s3
         mScrollMover.StartMoveByFrames(&listTarget, scrollFrames);
         QueueIconPalettes(mScroll << 2);
         if (mScrollMax != 0) {
-            struct Vec2 *p = &mSprites[2].mMover.mPosition;
+            struct Vec2 *spritePosition = &mSprites[2].mMover.mPosition;
             listTarget.mX = mSprites[2].mMover.mPosition.mX;
-            listTarget.mY = p->mY;
+            listTarget.mY = spritePosition->mY;
             listTarget.mY = (s32) (((s64) (mScroll << 0x12) << 0xc) / (mScrollMax << 0xc)) + 0x38000;
             mSprites[2].mMover.StartMoveByFrames(&listTarget, scrollFrames);
         }

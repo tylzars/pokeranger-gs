@@ -316,6 +316,6 @@ void CMultiPlayToFieldScene::Draw() {
     gMessageWindow.Draw();
 }
 
-void CMultiPlayToFieldScene::UpdateAfterVBlank(s32 a1) {
+void CMultiPlayToFieldScene::UpdateAfterVBlank(s32 unused) {
     gMessageWindow.ArrangeText();
 }

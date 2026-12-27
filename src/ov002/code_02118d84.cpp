@@ -1398,7 +1398,7 @@ s32 FollowActorWithCameraSyscall(s32 *args) {
 
 s32 StopCameraFollowSyscall(void) {
     FieldCamera *camera;
-    s32 v2;
+    s32 unused;
 
     camera = &gFieldContext->mCamera;
     if (camera) {
@@ -1425,11 +1425,11 @@ s32 GetCameraYSyscall(void) {
 static inline s32 len(Vec2 v) {
     return ComputeApproxLength(v.mX, v.mY);
 }
-static inline Vec2 sub(const Vec2 &a, const Vec2 &b) {
-    Vec2 c;
-    c.mX = a.mX - b.mX;
-    c.mY = a.mY - b.mY;
-    return c;
+static inline Vec2 sub(const Vec2 &left, const Vec2 &right) {
+    Vec2 difference;
+    difference.mX = left.mX - right.mX;
+    difference.mY = left.mY - right.mY;
+    return difference;
 }
 s32 MoveCameraBySpeedSyscall(struct SpeedPositionSyscallArgs *args) {
     s32 pointX;
@@ -2298,8 +2298,8 @@ s32 ShowPartySyscall(void) {
     CFieldPlayer *player;
     CFieldPokemon *partner;
     CFieldPlayer *playerNow;
-    s32 *v5;
-    s32 v6;
+    s32 *unused;
+    s32 unusedSecond;
 
     CFieldContext *context = gFieldContext;
     context->mActiveFlags = context->mActiveFlags | 0x30;

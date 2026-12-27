@@ -106,7 +106,7 @@ public:
 
 s32 CreateG2dCells(struct ActorData *actorData, struct AcfHeader **archive, struct ActorFileHeader *header,
                    s32 cellArray, s32 kindMask, s32 loadFlags, s32 *charsSlots, s32 *bankSlots,
-                   CActorG2dCell *cellBuffer, s32 a9);
+                   CActorG2dCell *cellBuffer, s32 unused);
 struct ActorData *CreateActorData(NNSG2dBinaryFileHeader *file, s32 fileId, s32 kindMask, s32 loadFlags, s32 buffer,
                                   s32 bufferSize, s32 charAddress, s32 charArg, s32 paletteAddress, s32 paletteArg);
 s32 MeasureActorData(struct AcfHeader **archive, s32 charsCount, s32 cellBankCount, s32 animCount, s32 kindMask,

@@ -10,24 +10,24 @@ struct CommuAreaObjectEntry *CommuAreaObjectTable::GetEntry(s32 row) {
     return (struct CommuAreaObjectEntry *) mFile.GetRow(row);
 }
 
-static inline u32 data_020c20bc_inline_swapped(u16 m) {
-    u32 v = gRandContext.mValue * gRandContext.mMultiplier + gRandContext.mIncrement;
+static inline u32 data_020c20bc_inline_swapped(u16 range) {
+    u32 value = gRandContext.mValue * gRandContext.mMultiplier + gRandContext.mIncrement;
 
-    gRandContext.mValue = v;
-    v >>= 0x10;
-    if (m != 0) {
-        v = (v * m) >> 0x10;
+    gRandContext.mValue = value;
+    value >>= 0x10;
+    if (range != 0) {
+        value = (value * range) >> 0x10;
     }
-    return v;
+    return value;
 }
 s32 CommuAreaObjectTable::PickPokemonId(s32 row) {
     struct CommuAreaObjectEntry *entry;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    u16 v5;
+    s32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
+    u16 unusedFourth;
     s32 partialSum;
-    u16 v9;
+    u16 unusedFifth;
     s32 pick;
 
     entry = GetEntry(row);

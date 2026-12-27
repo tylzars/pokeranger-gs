@@ -169,7 +169,7 @@ static inline struct TexturePoolBlock *TakeFreeTextureBlock(struct TexturePool *
     }
     return n;
 }
-void *TexturePool::AllocSlot(s32 a1, s32 a2, s32 a3) {
+void *TexturePool::AllocSlot(s32 unused, s32 unusedSecond, s32 unusedThird) {
     void *slot = NULL;
     for (struct TexturePoolBlock *block = mFirstBlock; block != NULL; block = block->mNext) {
         slot = TakeFreeTextureSlot(block);
@@ -247,11 +247,11 @@ BOOL TexturePool::DeleteTexture(CTextureBase *handle) {
     return result;
 }
 
-void TexturePool::SetupTextureVram(CTextureBase *texture, s32 useTransferTask, s32 vramKey, s32 a4) {
+void TexturePool::SetupTextureVram(CTextureBase *texture, s32 useTransferTask, s32 vramKey, s32 unused) {
     if (!texture) {
         return;
     }
-    texture->SetupVram(&mVramManagerWork, useTransferTask, vramKey, a4);
+    texture->SetupVram(&mVramManagerWork, useTransferTask, vramKey, unused);
 }
 
 void TexturePool::FreeTextureVram(CTextureBase *texture) {

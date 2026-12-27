@@ -349,8 +349,8 @@ static inline void SetMainWnd0Position(int x1, int y1, int x2, int y2) {
     reg_G2_WIN0V = ((y1 << 8) & 0xff00) | (y2 & 0xff);
 }
 void CSkyMenuState::UpdateAfterVBlank() {
-    s32 v1;
-    s32 v2;
+    s32 unused;
+    s32 unusedSecond;
     s32 bufferIndex;
     u32 planesBeforeHide;
     u32 planesBeforeShow;
@@ -378,8 +378,8 @@ void CSkyMenuState::UpdateAfterVBlank() {
     }
 }
 
-static inline SkyAreaTrigger *ListPlaces_inline(SkyAreaTriggerList *a0, s32 a1) {
-    return a1 < a0->mCount ? a0->mTriggers + a1 : NULL;
+static inline SkyAreaTrigger *ListPlaces_inline(SkyAreaTriggerList *triggers, s32 index) {
+    return index < triggers->mCount ? triggers->mTriggers + index : NULL;
 }
 
 // An area index; as an enum its copy keeps its own load
@@ -414,15 +414,15 @@ void CSkyMenuState::ListPlaces() {
     }
 }
 
-static inline BOOL UpdateInput_inline(s16 a0, s16 a1, s32 a2, s32 a3, s16 a4, s16 a5) {
-    if (a0 >= a2 && a0 < (s16) (a2 + a4) && a1 >= a3 && a1 < (s16) (a3 + a5)) {
+static inline BOOL UpdateInput_inline(s16 touchX, s16 touchY, s32 left, s32 top, s16 width, s16 height) {
+    if (touchX >= left && touchX < (s16) (left + width) && touchY >= top && touchY < (s16) (top + height)) {
         return 1;
     }
     return 0;
 }
 
-static inline u16 UpdateInput_inline2(u16 a0, u16 a1) {
-    return a0 & a1;
+static inline u16 UpdateInput_inline2(u16 keys, u16 mask) {
+    return keys & mask;
 }
 
 s32 CSkyMenuState::UpdateInput() {

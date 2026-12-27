@@ -276,17 +276,17 @@ void CFieldUpperLobby::UpdateAfterVBlank() {
 void CFieldUpperLobby::ReadMultiPlayData() {
     s32 pokemonId;
     PokeParam *pokemonRow;
-    s32 v4;
+    s32 index;
     struct MultiPartnerState *partners;
     struct MultiPartnerParam *partnerParam;
 
     pokemonId = gSaveData.GetMultiPartnerPokemonId();
     pokemonRow = gPokeParamTable.GetEntry(pokemonId);
-    v4 = pokemonRow->mImageIndex;
-    if (v4 == 0xffff) {
-        v4 = 0;
+    index = pokemonRow->mImageIndex;
+    if (index == 0xffff) {
+        index = 0;
     }
-    mImageIndex = v4;
+    mImageIndex = index;
     mAssistKind = pokemonRow->mAssistKind;
     mFieldMoveKind = pokemonRow->mFieldMoveKind;
     mBrowserNumber = pokemonRow->mBrowserNumber;
@@ -305,11 +305,11 @@ void CFieldUpperLobby::ReadMultiPlayData() {
         mLevelPointsRemaining = 0;
     }
     mMultiPlayPoints = gSaveData.GetBlock()->mMultiPlayPoints ^ gSaveData.GetBlock()->mMultiPlayPointsKey;
-    v4 = gSaveData.GetMultiPartnerIndex();
+    index = gSaveData.GetMultiPartnerIndex();
     partners = gSaveData.GetBlock()->mMultiPartners;
-    mFirstLevel = partners[v4].mFirstLevel;
-    mSecondLevel = partners[v4].mSecondLevel;
-    mThirdLevel = partners[v4].mThirdLevel;
+    mFirstLevel = partners[index].mFirstLevel;
+    mSecondLevel = partners[index].mSecondLevel;
+    mThirdLevel = partners[index].mThirdLevel;
     partnerParam = gMultiPartnerTable.GetEntry(FindMultiPartnerIndex(pokemonId));
     mThirdValue = gSaveData.GetBlock()->mUnk_18c6;
     mSecondValue = GetSecondFramesTwin(partnerParam, mSecondLevel) * 100 / 60;

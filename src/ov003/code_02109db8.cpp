@@ -244,7 +244,7 @@ void CSkyActor::CDrawPers::UpdateDrawParams(s32 x, s32 y, s32 scale, s32 sortKey
 }
 
 s32 CSkyActor::CDrawPers::SetupDraw(s32 depth, Vec2 *unused) {
-    s32 v1;
+    s32 hasOutline;
     s32 oamCount;
     s32 drawFlags;
     s32 depthCount;
@@ -255,15 +255,15 @@ s32 CSkyActor::CDrawPers::SetupDraw(s32 depth, Vec2 *unused) {
     CSkyActor *actor;
     s32 tilt;
 
-    v1 = 0;
-    G3_RestoreMtx(v1);
+    hasOutline = 0;
+    G3_RestoreMtx(hasOutline);
     oamCount = mCell->mOamCount;
     drawFlags = mActor->mDrawImp.mDrawFlags;
     depthCount = oamCount;
     if ((drawFlags & 1) != 0) {
-        v1 = 1;
+        hasOutline = 1;
     }
-    if (v1 == 1) {
+    if (hasOutline == 1) {
         depthCount += oamCount;
     }
     hasAfterimages = (drawFlags & 4) != 0;

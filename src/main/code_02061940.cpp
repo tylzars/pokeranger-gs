@@ -84,8 +84,8 @@ s32 CCaptureToFieldScene::Update() {
                 if (objectId != 0) {
                     gSaveData.GetBlock()->mDisabledWildPokemonBits |= 1 << (u16) objectId;
                     if (mapKind != 0xff) {
-                        BOOL v8 = outcome->mAddsToParty;
-                        if (v8 != FALSE) {
+                        BOOL addsToParty = outcome->mAddsToParty;
+                        if (addsToParty != FALSE) {
                             saveData->AddPartyPokemon(GetCaptureEntry(captureData, pokemonIndex)->mPokemonId,
                                                       GetCaptureEntry(captureData, pokemonIndex)->mObjectId,
                                                       GetMapKindParty(mapKind));

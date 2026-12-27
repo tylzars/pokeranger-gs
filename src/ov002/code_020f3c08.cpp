@@ -115,8 +115,8 @@ BOOL CFieldTargetObjectSpout::CheckPlayerHit(CFieldContext *context) {
     s32 diffX;
     s32 diffY;
     Vec2 *origin;
-    s32 v7;
-    s32 v8;
+    s32 unused;
+    s32 unusedSecond;
     Vec2 *ownPosition;
     Vec2 *hitPlayerPosition;
     s32 pushX;

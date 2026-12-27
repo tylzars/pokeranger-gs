@@ -51,17 +51,17 @@
 CEnvEffectEventSign::CEnvEffectEventSign() {}
 
 void CEnvEffectEventSign::Reset() {
-    s32 v1;
+    s32 zeroOrIndex;
 
     CEnvEffectBase::Reset();
-    v1 = 0;
-    mInstanceIndex = v1;
-    mUnk_100 = v1;
+    zeroOrIndex = 0;
+    mInstanceIndex = zeroOrIndex;
+    mUnk_100 = zeroOrIndex;
     do {
-        mParamRecords[v1] = NULL;
-        mAnimRecords[v1] = NULL;
-        v1++;
-    } while (v1 < 4);
+        mParamRecords[zeroOrIndex] = NULL;
+        mAnimRecords[zeroOrIndex] = NULL;
+        zeroOrIndex++;
+    } while (zeroOrIndex < 4);
     mParticleCount = 1;
     mDepthCount = 1;
     mParticles = (struct EffectParticle *) (AllocMemory(mParticleCount * 0x60, 4));
@@ -111,7 +111,7 @@ void CEnvEffectEventSign::Advance() {
     s32 i __attribute__((aligned(4)));
     s32 state;
     s32 onceY;
-    s32 v5;
+    s32 unused;
     s32 onceEffectId;
     s32 onceX;
     s32 repeatEffectId;
@@ -256,8 +256,8 @@ s32 CEnvEffectEventSign::SetupDraw(s32 depth, struct Vec2 *camera) {
 void CEnvEffectEventSign::func_v28() {}
 
 void CEnvEffectEventSign::Release() {
-    void *v1;
-    void *v2;
+    void *unused;
+    void *unusedSecond;
 
     CEnvEffectBase::Release();
     if (mParticles != NULL) {

@@ -113,36 +113,36 @@ static inline BOOL UpdateWarpPoints_inline(const RectS32 &a, const Vec2 &b) {
     return FALSE;
 }
 
-static inline BOOL UpdateWarpPoints_inline5(CActor *a, s32 x, s32 y, s32 w, s32 h) {
-    RectS32 b;
-    b.mX = x - w / 2;
-    b.mY = y - h / 2;
-    b.mWidth = w;
-    b.mHeight = h;
-    return UpdateWarpPoints_inline(b, *a->GetPosition());
+static inline BOOL UpdateWarpPoints_inline5(CActor *actor, s32 x, s32 y, s32 width, s32 height) {
+    RectS32 bounds;
+    bounds.mX = x - width / 2;
+    bounds.mY = y - height / 2;
+    bounds.mWidth = width;
+    bounds.mHeight = height;
+    return UpdateWarpPoints_inline(bounds, *actor->GetPosition());
 }
 
-static inline BOOL UpdateWarpPoints_inline2(s32 a) {
-    u8 b = gCommuData.mPlayers[a].mPlayerState.mGauge[1];
-    u8 c = gCommuData.mPlayers[a].mPlayerState.mGauge[0];
-    if (c >= b) {
+static inline BOOL UpdateWarpPoints_inline2(s32 aid) {
+    u8 maxGauge = gCommuData.mPlayers[aid].mPlayerState.mGauge[1];
+    u8 gauge = gCommuData.mPlayers[aid].mPlayerState.mGauge[0];
+    if (gauge >= maxGauge) {
         return FALSE;
     }
-    s32 d = c + 1;
-    if (d > b) {
-        gCommuData.mPlayers[a].mPlayerState.mGauge[0] = b;
+    s32 nextGauge = gauge + 1;
+    if (nextGauge > maxGauge) {
+        gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = maxGauge;
     } else {
-        gCommuData.mPlayers[a].mPlayerState.mGauge[0] = d;
+        gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = nextGauge;
     }
     return TRUE;
 }
 
-static inline s32 UpdateWarpPoints_inline6(s32 a) {
-    s32 b = 0x30000;
-    if (a == 2) {
-        b = 0x30000;
+static inline s32 UpdateWarpPoints_inline6(s32 finalSeqKind) {
+    s32 rangeY = 0x30000;
+    if (finalSeqKind == 2) {
+        rangeY = 0x30000;
     }
-    return b;
+    return rangeY;
 }
 
 static inline BOOL UpdateWarpPoints_inline3(s32 a, u64 b) {

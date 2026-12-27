@@ -173,12 +173,12 @@ void CCapturePichuSupport::Update(s32 frames) {
         if (mSkills[i].mIsRunning != FALSE) {
             mSkills[i].Update(frames);
             if (i != 3) {
-                RectS32 r;
-                r.mX = 0;
-                r.mY = 0;
-                r.mWidth = 0x100000;
-                r.mHeight = 0xc0000;
-                mSkills[i].RemoveEffectsOutside(&r);
+                RectS32 bounds;
+                bounds.mX = 0;
+                bounds.mY = 0;
+                bounds.mWidth = 0x100000;
+                bounds.mHeight = 0xc0000;
+                mSkills[i].RemoveEffectsOutside(&bounds);
             }
         }
     }

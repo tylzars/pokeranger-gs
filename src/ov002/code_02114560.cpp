@@ -563,8 +563,8 @@ BOOL CCommuWaitingRoomContext::TrySetupPlayer(s32 aid) {
     return TRUE;
 }
 
-static inline s32 UpdateRoomPlayers_inline(CCommuWaitingRoomContext *a0, s32 a1) {
-    return (a0->mLoadingPlayerMask & (1 << a1)) != 0;
+static inline s32 UpdateRoomPlayers_inline(CCommuWaitingRoomContext *context, s32 aid) {
+    return (context->mLoadingPlayerMask & (1 << aid)) != 0;
 }
 
 void CCommuWaitingRoomContext::UpdateRoomPlayers() {

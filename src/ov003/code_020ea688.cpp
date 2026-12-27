@@ -9,24 +9,24 @@
 #include "ov003/code_020edb9c.h"
 #include "main/code_0201071c.h"
 
-static inline void UpdateAct_inline(struct CapturePartyAssist *a0) {
-    a0->mShowsEntryActor = TRUE;
-    a0->mActStep = CAPTURE_PARTY_ASSIST_ACT_WAIT;
-    a0->mTimer = a0->mCaptureParam->mAssistWaitFrameCount;
-    if (a0->mAttacksLeft != 0) {
-        a0->mAttacksLeft--;
+static inline void UpdateAct_inline(struct CapturePartyAssist *assist) {
+    assist->mShowsEntryActor = TRUE;
+    assist->mActStep = CAPTURE_PARTY_ASSIST_ACT_WAIT;
+    assist->mTimer = assist->mCaptureParam->mAssistWaitFrameCount;
+    if (assist->mAttacksLeft != 0) {
+        assist->mAttacksLeft--;
     }
-    if (a0->mAttacksLeft == 0) {
-        a0->mActStep = CAPTURE_PARTY_ASSIST_ACT_END_WAIT;
-        a0->mTimer = 0x1e;
+    if (assist->mAttacksLeft == 0) {
+        assist->mActStep = CAPTURE_PARTY_ASSIST_ACT_END_WAIT;
+        assist->mTimer = 0x1e;
     }
 }
 
-static inline void UpdateAct_inline2(struct CapturePartyAssist *a0, s32 y, s32 x) {
-    CActor *v33 = a0->mEntryActor;
-    s32 v36 = v33->mHeightMotion.mBaseHeight + v33->mHeightMotion.mOffset;
-    Vec2 *v37 = v33->GetPosition();
-    a0->mExitEffect.SetPositionXY(v37->mX + (x << 4), v33->GetPosition()->mY - v36 + (y << 4));
+static inline void UpdateAct_inline2(struct CapturePartyAssist *assist, s32 y, s32 x) {
+    CActor *actor = assist->mEntryActor;
+    s32 height = actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset;
+    Vec2 *position = actor->GetPosition();
+    assist->mExitEffect.SetPositionXY(position->mX + (x << 4), actor->GetPosition()->mY - height + (y << 4));
 }
 
 void CapturePartyAssist::UpdateAct(s32 frames) {

@@ -37,4 +37,4 @@ struct ScaleAnimPreset {
 
 extern const struct EnvEffectCorners gNarrowTopCorners[1];
 
-void InitScaleAnimFromPreset(const struct ScaleAnimPreset *a0, struct ScaleAnim *a1);
+void InitScaleAnimFromPreset(const struct ScaleAnimPreset *preset, struct ScaleAnim *scaleAnim);

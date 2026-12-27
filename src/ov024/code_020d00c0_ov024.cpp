@@ -327,7 +327,7 @@ void CPlayerSelectScene::Draw() {
 
 void CPlayerSelectScene::UpdateAfterDraw() {}
 
-void CPlayerSelectScene::UpdateAfterVBlank(s32 a1) {
+void CPlayerSelectScene::UpdateAfterVBlank(s32 unused) {
     gMessageWindow.ArrangeText();
 }
 

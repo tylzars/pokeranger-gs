@@ -230,8 +230,8 @@ void UpdateCaptureDeltaPolygon(CCaptureDeltaPolygon *polygon) {
     gRenderer.AddDrawable(polygon);
 }
 
-static inline void DrawTriangle_inline3(int a1, int a2, int a3, int a4, int a5, int a6) {
-    reg_G3_POLYGON_ATTR = a1 | (a2 << 4) | (a3 << 6) | (a4 << 0x18) | (a5 << 0x10) | a6;
+static inline void DrawTriangle_inline3(int light, int mode, int cull, int polygonId, int alpha, int misc) {
+    reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | (polygonId << 0x18) | (alpha << 0x10) | misc;
 }
 
 s32 CCaptureDeltaPolygon::SetupDraw(s32 depth, struct Vec2 *view) {
@@ -553,11 +553,11 @@ s32 CaptureDeltaManage::GetNextPlayer(s32 player) {
     return mNextPlayers[player];
 }
 
-static inline CCapturePlayer *find020e8c3c(CapturePlayerManage *v2, s32 v4) {
-    for (s32 v5 = 0; v5 < 4; v5++) {
-        CCapturePlayer *p = v2->mPlayers[v5];
-        if (p && p->mKind != 0 && v4 == p->mPlayerIndex) {
-            return p;
+static inline CCapturePlayer *find020e8c3c(CapturePlayerManage *manage, s32 playerIndex) {
+    for (s32 i = 0; i < 4; i++) {
+        CCapturePlayer *player = manage->mPlayers[i];
+        if (player && player->mKind != 0 && playerIndex == player->mPlayerIndex) {
+            return player;
         }
     }
     return NULL;
@@ -688,8 +688,8 @@ BOOL CaptureDeltaManage::ContainsPoint(Vec2 *point) {
     return (crossCount & 1) != 0;
 }
 
-static inline CCapturePlayer *FindJoinTarget_inline(CapturePlayerManage *a0, s32 a1) {
-    return a0->mPlayers[a1];
+static inline CCapturePlayer *FindJoinTarget_inline(CapturePlayerManage *manage, s32 index) {
+    return manage->mPlayers[index];
 }
 
 s32 CaptureDeltaManage::FindJoinTarget(s32 player, Vec2 *penPos) {

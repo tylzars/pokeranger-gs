@@ -200,8 +200,8 @@ void CSkyShotObject::Draw() {
     shadow->Draw();
 }
 
-static inline s32 UpdateHasLeftScreen_inline(Vec2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    if (a0->mX >= a1 && a0->mX < a1 + a3 && a0->mY >= a2 && a0->mY < a2 + a4) {
+static inline s32 UpdateHasLeftScreen_inline(Vec2 *point, s32 left, s32 top, s32 width, s32 height) {
+    if (point->mX >= left && point->mX < left + width && point->mY >= top && point->mY < top + height) {
         return 1;
     }
     return 0;

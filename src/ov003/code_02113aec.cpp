@@ -128,8 +128,8 @@ void SkyAreaMessage::SetupActor(CActorDataManage *dataManage) {
     mMessage.SetupActor(dataManage);
 }
 
-static inline BOOL Update_inline(SkyAreaMessage *a0) {
-    return (a0->mFlags & SKY_AREA_MESSAGE_REQUESTED) != 0;
+static inline BOOL Update_inline(SkyAreaMessage *message) {
+    return (message->mFlags & SKY_AREA_MESSAGE_REQUESTED) != 0;
 }
 
 void SkyAreaMessage::Update(s32 frames) {
@@ -164,8 +164,8 @@ void ArrangeSkyAreaMessage(SkyAreaMessage *message) {
     message->mMessage.ArrangeText();
 }
 
-static inline BOOL RequestShow_inline(SkyAreaMessage *a0) {
-    return (a0->mFlags & SKY_AREA_MESSAGE_BLOCKED) != 0;
+static inline BOOL RequestShow_inline(SkyAreaMessage *message) {
+    return (message->mFlags & SKY_AREA_MESSAGE_BLOCKED) != 0;
 }
 
 void SkyAreaMessage::RequestShow(s32 messageIndex, s32 fieldIndex) {

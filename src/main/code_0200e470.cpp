@@ -378,12 +378,12 @@ BOOL ActorData::IsMemoryOwned() {
 
 struct ActorData *ConstructActorData(struct ActorData *data, s32 charsCount, s32 cellBankCount, s32 animCount,
                                      s32 arrayBuffer, s32 ownsMemory) {
-    s32 v1;
+    s32 zeroOrOwnsMemory;
 
     data->mFileId = -1;
-    v1 = 0;
-    data->mKindMask = v1;
-    data->mLoadFlags = v1;
+    zeroOrOwnsMemory = 0;
+    data->mKindMask = zeroOrOwnsMemory;
+    data->mLoadFlags = zeroOrOwnsMemory;
     data->mCharsCount = charsCount;
     data->mCellBankCount = cellBankCount;
     data->mAnimCount = animCount;
@@ -392,14 +392,14 @@ struct ActorData *ConstructActorData(struct ActorData *data, s32 charsCount, s32
     data->mChars = NULL;
     data->mCellBanks = NULL;
     data->mAnims = NULL;
-    data->mVramBlockSize = v1;
-    data->mOwnsMemory = v1;
+    data->mVramBlockSize = zeroOrOwnsMemory;
+    data->mOwnsMemory = zeroOrOwnsMemory;
     data->mArrayBuffer = arrayBuffer;
-    data->mCellBuffer = v1;
+    data->mCellBuffer = zeroOrOwnsMemory;
     if (ownsMemory != 0) {
-        v1 = 1;
+        zeroOrOwnsMemory = 1;
     }
-    data->mOwnsMemory = v1;
+    data->mOwnsMemory = zeroOrOwnsMemory;
     return data;
 }
 

@@ -118,9 +118,9 @@ void FieldButtonManage::Update(CFieldContext *context) {
     FieldButtonManage *self __attribute__((aligned(4)));
     CPadKey *padKey;
     u16 pressedKeys;
-    u32 v4;
-    u32 v5;
-    u32 v6;
+    u32 unused;
+    u32 unusedSecond;
+    u32 unusedThird;
     u16 downKeys;
     u16 releasedKeys;
     u16 repeatKeys;

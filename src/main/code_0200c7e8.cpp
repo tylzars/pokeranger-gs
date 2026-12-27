@@ -206,11 +206,11 @@ BOOL PalettePool::DeletePalette(struct TexturePalette *palette) {
     return result;
 }
 
-void PalettePool::SetupPaletteVram(struct TexturePalette *palette, s32 useTransferTask, s32 vramKey, s32 a4) {
+void PalettePool::SetupPaletteVram(struct TexturePalette *palette, s32 useTransferTask, s32 vramKey, s32 unused) {
     if (palette == NULL) {
         return;
     }
-    LoadPaletteVram(palette, &mVramManagerWork, useTransferTask, vramKey, a4);
+    LoadPaletteVram(palette, &mVramManagerWork, useTransferTask, vramKey, unused);
 }
 
 s32 PalettePool::FreePaletteVram(struct TexturePalette *palette) {

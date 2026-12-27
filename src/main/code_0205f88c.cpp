@@ -187,7 +187,7 @@ void SetPokemonDetailMenuManager(PokemonDetail *detail, MenuManager *menuManager
     detail->mMenuManager = menuManager;
 }
 
-void InitPokemonDetailSubScreen(PokemonDetail *a0) {
+void InitPokemonDetailSubScreen(PokemonDetail *unused) {
     BgControl bgControl;
     struct BgControlParams bgParams;
 

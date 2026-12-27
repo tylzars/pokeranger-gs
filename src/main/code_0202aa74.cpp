@@ -279,10 +279,10 @@ void CEnvEffectStorm::BuildSpiralPoints() {
 #pragma opt_strength_reduction reset
 
 void CEnvEffectStorm::InitAnimParams(s32 rowIndex, struct ScaleAnimState *anim, s32 setsValues) {
-    u8 v1 = gStormAnimRows[rowIndex].mStepKind;
+    u8 stepKind = gStormAnimRows[rowIndex].mStepKind;
     u8 repeatLimit = gStormAnimRows[rowIndex].mCountLimit;
     anim->mIsPingPong = rowIndex;
-    anim->mStepKind = v1;
+    anim->mStepKind = stepKind;
     anim->mCountLimit = repeatLimit;
     anim->mCount = 0;
     if (setsValues == TRUE) {

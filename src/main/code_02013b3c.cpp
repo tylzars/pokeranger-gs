@@ -286,9 +286,9 @@ void CLargeBmpMapBase::LoadFile(char *name, s32 isTall) {
     buf[0] = data;
     size = 0x200;
     other = 1;
-    s32 *p = result;
-    p[0] = idx;
-    p[1] = idx;
+    s32 *results = result;
+    results[0] = idx;
+    results[1] = idx;
     FS_ReadFile(&file, data, 4);
     dest = AllocMemory(buf[0]->mHeaderWord >> 8, -4);
     InitHuffmanUncompContext(&context, (u8 *) dest, (MICompressionHeader *) buf[0]);

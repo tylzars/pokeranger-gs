@@ -53,15 +53,15 @@ CNANRFile::CNANRFile() : mAnimBank(NULL) {}
 CNANRFile::~CNANRFile() {}
 
 s32 CNANRFile::OnLoad() {
-    s32 v1;
+    s32 isLoaded;
 
     if (UnpackAnimBankFileWrapper(mData, &mAnimBank) == 0) {
-        v1 = 0;
+        isLoaded = 0;
         mAnimBank = NULL;
     } else {
-        v1 = 1;
+        isLoaded = 1;
     }
-    return v1;
+    return isLoaded;
 }
 
 s32 CallAndComplement(void (*func)(void)) {

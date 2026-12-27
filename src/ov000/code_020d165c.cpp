@@ -104,18 +104,18 @@ s32 EncryptCode(struct CipherState *state, u8 *source, u8 *dest, u32 size) {
     return 0;
 }
 
-static inline void DecryptCode_inline(struct CipherState *a0, u8 *a1, u8 *a2, u8 *a3) {
-    u32 v5 = a1[0];
-    u32 v6 = v5 ^ GetNextCipherByte(a0);
-    a0->mFeedback = v5;
-    a2[0] = v6;
-    u32 v7 = a1[1];
-    u32 v9 = v7 ^ GetNextCipherByte(a0);
-    a0->mFeedback = v7;
-    a2[1] = v9;
-    a0->mFeedback = a0->mFeedback * a1[2] - a1[3];
-    a2[2] = a3[a1[2]];
-    a2[3] = a1[3];
+static inline void DecryptCode_inline(struct CipherState *cipher, u8 *code, u8 *decrypted, u8 *table) {
+    u32 firstByte = code[0];
+    u32 firstPlain = firstByte ^ GetNextCipherByte(cipher);
+    cipher->mFeedback = firstByte;
+    decrypted[0] = firstPlain;
+    u32 secondByte = code[1];
+    u32 secondPlain = secondByte ^ GetNextCipherByte(cipher);
+    cipher->mFeedback = secondByte;
+    decrypted[1] = secondPlain;
+    cipher->mFeedback = cipher->mFeedback * code[2] - code[3];
+    decrypted[2] = table[code[2]];
+    decrypted[3] = code[3];
 }
 
 s32 DecryptCode(struct CipherState *state, u8 *source, u8 *dest, u32 size) {

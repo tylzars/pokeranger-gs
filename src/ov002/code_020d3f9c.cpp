@@ -139,13 +139,13 @@ void CFieldContext::SetFieldContext() {
 }
 
 void DeleteFieldContext(void) {
-    CFieldContext *v1;
+    CFieldContext *fieldContext;
 
-    v1 = gFieldContext;
-    if (v1 == NULL) {
+    fieldContext = gFieldContext;
+    if (fieldContext == NULL) {
         return;
     }
-    delete v1;
+    delete fieldContext;
     gFieldContext = NULL;
 }
 
@@ -171,14 +171,15 @@ void CFieldContext::InitField(FieldMapParams *params) {
     mSharedVramBlock = gTexturePool.CreateVramBlock(0x5400, 0, TRUE);
     mPartyVramBlocks = new CTextureVramBlock[7];
     {
-        u32 e = (mSharedVramBlock->mVramKey & 0xffff) << 3;
+        u32 vramAddress = (mSharedVramBlock->mVramKey & 0xffff) << 3;
 
         s32 i;
-        s32 f;
+        s32 vramOffset;
 
-        for (i = 0, f = 0; i < 7; f += 0xc00, i++) {
+        for (i = 0, vramOffset = 0; i < 7; vramOffset += 0xc00, i++) {
             mPartyVramBlocks[i].SetSize(0xc00, 0);
-            mPartyVramBlocks[i].SetupVram(&gTexturePool.mVramManagerWork, 0, (u16) ((f + e) >> 3) | 0xc00000, 0xc00);
+            mPartyVramBlocks[i].SetupVram(&gTexturePool.mVramManagerWork, 0,
+                                          (u16) ((vramOffset + vramAddress) >> 3) | 0xc00000, 0xc00);
         }
     }
     mPartyNpcVramBlocks = (CTextureVramBlock **) AllocMemory(8, 4);
@@ -189,12 +190,12 @@ void CFieldContext::InitField(FieldMapParams *params) {
     mChapterMessageBuffer = (struct Unk0200bb78 **) AllocMemory(0x9000, 4);
     mChapterMessageFile = new LoadedMessageFile();
     {
-        s32 e = gSaveData.GetBlock()->mChapter;
+        s32 chapter = gSaveData.GetBlock()->mChapter;
 
         if (gSaveData.GetBlock()->mIsDownloadMission) {
-            LoadDownloadedChapterFiles(e);
+            LoadDownloadedChapterFiles(chapter);
         } else {
-            LoadChapterFiles(e);
+            LoadChapterFiles(chapter);
         }
     }
     loadManage = gBinaryFileLoadManage;
@@ -210,14 +211,14 @@ void CFieldContext::InitField(FieldMapParams *params) {
     mPlayerGauge->SetSortKey(0x1400);
     mPlayerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
     {
-        s32 e = GetPlayerGaugeMax(-1);
+        s32 gaugeMax = GetPlayerGaugeMax(-1);
 
-        mPlayerGauge->SetGaugeMax(e);
+        mPlayerGauge->SetGaugeMax(gaugeMax);
     }
     {
-        s32 e = GetGauge(-1);
+        s32 gaugeValue = GetGauge(-1);
 
-        mPlayerGauge->SetGaugeValue(e, FALSE);
+        mPlayerGauge->SetGaugeValue(gaugeValue, FALSE);
     }
     if (mStateId != 1) {
         gauge = mPlayerGauge;
@@ -237,9 +238,9 @@ void CFieldContext::InitField(FieldMapParams *params) {
     mCommuPlayerManage = NULL;
     mNpcManage = &gFieldNpcManage;
     {
-        struct FieldManageCapacities e = {4, 8, 4, 16, 64, 64, 128, 32, 32, 32, 32, 64};
+        struct FieldManageCapacities capacities = {4, 8, 4, 16, 64, 64, 128, 32, 32, 32, 32, 64};
 
-        InitManagers(&e);
+        InitManagers(&capacities);
     }
     effects = &gFieldEventActorManage;
     effects->InitActors(16);
@@ -259,17 +260,17 @@ void CFieldContext::InitField(FieldMapParams *params) {
         mPlayer->mRideData = mPlayerDataManage.FindOrLoadData(params->mRideFileId, 0x60e003, 12, GetPartyActorBuffer(0),
                                                               0x40800, 0, 0, 0, 0);
         if (params->mRideFileId == 0x6a5 || params->mRideFileId == 0x6b0) {
-            CTextureVramBlock *e = GetPartyVramBlock(6);
+            CTextureVramBlock *rideVramBlock = GetPartyVramBlock(6);
 
             mPlayer->mRide2ShadowData = mPlayerDataManage.FindOrLoadData(0x18dd, 1, 5, GetPartyActorBuffer(6), 0x15800,
-                                                                         e->mVramKey, 0x1800, 0, 0);
+                                                                         rideVramBlock->mVramKey, 0x1800, 0, 0);
         }
     }
     {
-        u16 f;
+        u16 rideScore;
 
         rideKind = gSaveData.GetBlock()->mRideKind;
-        f = gSaveData.GetBlock()->mRideScore;
+        rideScore = gSaveData.GetBlock()->mRideScore;
 
         if (rideKind >= 0) {
             stepSeqArc = -1;
@@ -293,7 +294,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
             mPlayer->ApplyRideData();
             mPlayer->mRideKind = rideKind;
             mPlayer->mIsRiding = TRUE;
-            mPlayer->mRideScore = f;
+            mPlayer->mRideScore = rideScore;
             if (stepSeqArc >= 0 && stepInterval > 0) {
                 mPlayer->EnableFootSteps(stepSeqArc, stepInterval);
                 mPlayer->SetFootStepEffectPosition(0, 0);
@@ -577,12 +578,12 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         }
         if ((GetActiveFlags() & 0x10) && mMapKind != 6 && mMapKind != 5 && mMapKind != 0xb &&
             !gSaveData.GetBlock()->mIsPartyAbsorbed && !gSaveData.GetBlock()->mIsPartyHidden && isUpdatingCompanions) {
-            CActorManage *v1 = &gFieldPartyManage;
-            v1->UpdateActors(frames);
+            CActorManage *fieldPartyManage = &gFieldPartyManage;
+            fieldPartyManage->UpdateActors(frames);
         }
         if ((GetActiveFlags() & 0x40000) && !gSaveData.GetBlock()->mIsPartyNpcHidden && isUpdatingCompanions) {
-            CActorManage *v2 = &gFieldPartyNpcManage;
-            v2->UpdateActors(frames);
+            CActorManage *fieldPartyNpcManage = &gFieldPartyNpcManage;
+            fieldPartyNpcManage->UpdateActors(frames);
         }
         if (GetActiveFlags() & 0x400) {
             mWildPokemonManage->UpdateActors(frames);
@@ -593,11 +594,11 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
             mTargetObjectManage->UpdateActors(frames);
         }
         for (i = 0; i < mTargetObjectManage->mActorCount; i++) {
-            CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
+            CFieldTargetObject *targetObject = mTargetObjectManage->GetActor(i);
 
-            if (p != NULL) {
-                SetTargetObjectState(saveData, mMapId, i, p->GetCommuState());
-                saveData->SetTargetObjectDisabled(mMapId, i, !p->mEnabled);
+            if (targetObject != NULL) {
+                SetTargetObjectState(saveData, mMapId, i, targetObject->GetCommuState());
+                saveData->SetTargetObjectDisabled(mMapId, i, !targetObject->mEnabled);
             }
         }
         SetMapStateStored(saveData, mMapId);
@@ -605,10 +606,10 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
             mNpcManage->UpdateActors(frames);
         }
         for (i = 0; i < mNpcManage->mActorCount; i++) {
-            CActor *p = mNpcManage->GetActor(i);
+            CActor *npc = mNpcManage->GetActor(i);
 
-            if (p != NULL) {
-                if (p->mEnabled) {
+            if (npc != NULL) {
+                if (npc->mEnabled) {
                     gSaveData.GetBlock()->mEnabledNpcBits |= 1 << i;
                 } else {
                     gSaveData.GetBlock()->mEnabledNpcBits &= ~(1 << i);
@@ -630,25 +631,25 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
     }
     UpdateFieldVisuals(frames);
     if (mWeather == 1) {
-        Vec2 d = *mPlayer->GetPosition();
-        Vec2WithConstructors e(GetPlayerSpotSize() << 12, GetPlayerSpotSize() << 12);
+        Vec2 spotPosition = *mPlayer->GetPosition();
+        Vec2WithConstructors spotScale(GetPlayerSpotSize() << 12, GetPlayerSpotSize() << 12);
 
-        d.mY -= 0xc000;
-        gEnvEffectManage.SetEffectPosition(0xe8, &d, 0);
-        gEnvEffectManage.SetEffectScale(0xe8, &e, 0);
+        spotPosition.mY -= 0xc000;
+        gEnvEffectManage.SetEffectPosition(0xe8, &spotPosition, 0);
+        gEnvEffectManage.SetEffectScale(0xe8, &spotScale, 0);
     }
     if ((mUpdateFlags & 2) && mNextStateId == 0 && mStateId == 1 && GetGauge(-1) && mContactPokemon) {
-        struct CaptureData *q = &gCaptureData;
-        CFieldPokemon *p;
-        s32 n;
+        struct CaptureData *captureData = &gCaptureData;
+        CFieldPokemon *contactPokemon;
+        s32 behaviorIndex;
 
-        InitCaptureData(q);
-        n = mContactPokemon->mBehaviorIndex;
+        InitCaptureData(captureData);
+        behaviorIndex = mContactPokemon->mBehaviorIndex;
         if (gSaveData.HasHighRideScore()) {
-            n = 2;
+            behaviorIndex = 2;
         }
-        p = mContactPokemon;
-        q->AddPokemon(p->mPokemonId, p->mUnk_08, n, 0);
+        contactPokemon = mContactPokemon;
+        captureData->AddPokemon(contactPokemon->mPokemonId, contactPokemon->mUnk_08, behaviorIndex, 0);
         gSoundManager.LoadSeqGroup(0x55);
         gSoundManager.StartSeq(0x54, 0);
         SetScriptFunction("sToCapture", FALSE, 0);
@@ -667,8 +668,8 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         gSaveData.GetBlock()->mMapFrames += frames;
         saveData->AdvanceScriptTimer(frames);
     }
-    CActorManage *v3 = &gTutorialManage;
-    v3->UpdateActors(frames);
+    CActorManage *tutorialManage = &gTutorialManage;
+    tutorialManage->UpdateActors(frames);
     UpdatePartyLoad();
 }
 
@@ -758,25 +759,26 @@ void CFieldContext::UpdateAfterSwap() {
 }
 
 void CFieldContext::AddFieldDrawables() {
-    s32 v2;
-    CActor *v3;
-    s32 v4;
-    CFieldActorManage *v6;
-    CFieldActorManage *v7;
-    CFieldActorManage *v8;
-    CFieldActorEffectManage *v9;
+    s32 unused;
+    CActor *partner;
+    s32 flagsOrMapKind;
+    CFieldActorManage *wildPokemons;
+    CFieldActorManage *targetObjects;
+    CFieldActorManage *npcs;
+    CFieldActorEffectManage *effectManage;
 
     if ((GetActiveFlags() & 8) != 0) {
-        SaveBlock *k = gSaveData.GetBlock();
-        if ((k->mShowsPartner != FALSE || mMapKind == 0xa) && (v3 = mPartnerPokemon) && v3->mEnabled != 0 &&
-            k->mIsPartnerHidden == FALSE) {
-            v3->Draw();
+        SaveBlock *saveBlock = gSaveData.GetBlock();
+        if ((saveBlock->mShowsPartner != FALSE || mMapKind == 0xa) && (partner = mPartnerPokemon) &&
+            partner->mEnabled != 0 && saveBlock->mIsPartnerHidden == FALSE) {
+            partner->Draw();
         }
     }
-    v4 = GetActiveFlags();
-    if ((v4 & 0x20) != 0 && (v4 = mMapKind) != 6 && v4 != 5 && v4 != 0xb) {
-        SaveBlock *q = gSaveData.GetBlock();
-        if (q->mIsPartyAbsorbed == FALSE && q->mIsPartyHidden == FALSE) {
+    flagsOrMapKind = GetActiveFlags();
+    if ((flagsOrMapKind & 0x20) != 0 && (flagsOrMapKind = mMapKind) != 6 && flagsOrMapKind != 5 &&
+        flagsOrMapKind != 0xb) {
+        SaveBlock *saveBlock = gSaveData.GetBlock();
+        if (saveBlock->mIsPartyAbsorbed == FALSE && saveBlock->mIsPartyHidden == FALSE) {
             gFieldPartyManage.Draw();
         }
     }
@@ -784,22 +786,22 @@ void CFieldContext::AddFieldDrawables() {
         gFieldPartyNpcManage.Draw();
     }
     if ((GetActiveFlags() & 0x800) != 0) {
-        v6 = mWildPokemonManage;
-        v6->Draw();
+        wildPokemons = mWildPokemonManage;
+        wildPokemons->Draw();
     }
     if ((GetActiveFlags() & 0x200) != 0) {
-        v7 = mTargetObjectManage;
-        v7->Draw();
+        targetObjects = mTargetObjectManage;
+        targetObjects->Draw();
     }
     if (mNpcManage) {
         if ((GetActiveFlags() & 0x80) != 0) {
-            v8 = mNpcManage;
-            v8->Draw();
+            npcs = mNpcManage;
+            npcs->Draw();
         }
     }
     mColorFilter.AddFilterDrawable();
-    v9 = &mEffectManage;
-    v9->Draw();
+    effectManage = &mEffectManage;
+    effectManage->Draw();
     if (mUpdatesEnvEffects != 0) {
         gEnvEffectManage.AddDrawables();
     }
@@ -825,32 +827,32 @@ void CFieldContext::SetContactPokemon(CFieldPokemon *pokemon) {
 
 CFieldWildPokemon *CFieldContext::FindWildPokemonAtPlayer() {
     if (mWildPokemonManage != NULL) {
-        CFieldWildPokemon *e;
+        CFieldWildPokemon *wildPokemon;
         s32 dy;
         s32 dx;
-        s32 n;
+        s32 pokemonCount;
         s32 i;
-        n = mWildPokemonManage->mActorCount;
-        CFieldPlayer *o = GetPlayer(-1);
-        Vec2 p = *o->GetPosition();
-        for (i = 0; i < n; i++) {
-            e = mWildPokemonManage->GetActor(i);
-            if (e->CanContactPlayer() != 0 && (u32) e->mAlpha >= 0x1f) {
-                Vec2 q = *e->GetPosition();
-                dx = q.mX - p.mX;
-                dy = q.mY - p.mY;
-                CFieldPlayer *m = GetPlayer(-1);
-                s32 dz = m->mHeightMotion.mBaseHeight + m->mHeightMotion.mOffset -
-                         (e->mHeightMotion.mBaseHeight + e->mHeightMotion.mOffset);
-                u8 rx = e->mPokeParam->mCollisionRadius;
+        pokemonCount = mWildPokemonManage->mActorCount;
+        CFieldPlayer *player = GetPlayer(-1);
+        Vec2 playerPosition = *player->GetPosition();
+        for (i = 0; i < pokemonCount; i++) {
+            wildPokemon = mWildPokemonManage->GetActor(i);
+            if (wildPokemon->CanContactPlayer() != 0 && (u32) wildPokemon->mAlpha >= 0x1f) {
+                Vec2 pokemonPosition = *wildPokemon->GetPosition();
+                dx = pokemonPosition.mX - playerPosition.mX;
+                dy = pokemonPosition.mY - playerPosition.mY;
+                CFieldPlayer *playerForHeight = GetPlayer(-1);
+                s32 dz = playerForHeight->mHeightMotion.mBaseHeight + playerForHeight->mHeightMotion.mOffset -
+                         (wildPokemon->mHeightMotion.mBaseHeight + wildPokemon->mHeightMotion.mOffset);
+                u8 rx = wildPokemon->mPokeParam->mCollisionRadius;
                 if (AbsValue(dx) < rx << 0xc) {
-                    dx = q.mX - p.mX;
-                    u8 ry = e->mPokeParam->mCollisionRadius;
+                    dx = pokemonPosition.mX - playerPosition.mX;
+                    u8 ry = wildPokemon->mPokeParam->mCollisionRadius;
                     if (AbsValue(dy) < ry << 0xc && AbsValue(dz) < 0x20000) {
-                        dy = q.mY - p.mY;
-                        u8 r = e->mPokeParam->mCollisionRadius;
-                        if (ComputeApproxLength(dx, dy) < r << 0xc) {
-                            return e;
+                        dy = pokemonPosition.mY - playerPosition.mY;
+                        u8 collisionRadius = wildPokemon->mPokeParam->mCollisionRadius;
+                        if (ComputeApproxLength(dx, dy) < collisionRadius << 0xc) {
+                            return wildPokemon;
                         }
                     }
                 }
@@ -880,11 +882,11 @@ static inline s32 conv020d5f14(s32 v) {
 }
 void CFieldContext::SetupMap(FieldMapParams *params) {
     FieldMapDataRow *mapRow;
-    s32 v2;
+    s32 unused;
     s32 oldMapKind;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    s32 unusedSecond;
+    s32 unusedThird;
+    s32 unusedFourth;
     s32 newMapKind;
     s32 partnerId;
     s32 partyMapKind;
@@ -892,24 +894,24 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
     s32 playerFileId;
     ActorData *playerData;
     s32 oldFileId;
-    CFieldPlayer *v14;
-    CFieldPlayer *v15;
-    CFieldPlayer *v16;
-    CFieldPlayer *v17;
-    CFieldPlayer *v18;
+    CFieldPlayer *loadedPlayer;
+    CFieldPlayer *unusedPlayer;
+    CFieldPlayer *footStepPlayer;
+    CFieldPlayer *otherFootStepPlayer;
+    CFieldPlayer *unusedOtherPlayer;
     s32 seqArcNo;
     s32 seqGroup;
     s32 i;
     s32 otherSeqGroup;
     s32 rideKind;
     CMapPlacementDataLayerFloorAttribute *floorLayer;
-    CFieldPlayer *v26;
+    CFieldPlayer *floorPlayer;
     s32 tile;
-    CFieldPlayer *v28;
-    CFieldPlayer *v29;
+    CFieldPlayer *animatedPlayer;
+    CFieldPlayer *lockedPlayer;
 
     mapRow = params->mMapDataRow;
-    v2 = 0;
+    unused = 0;
     gTargetAreaCollisions.mFirst = NULL;
     gTargetBlockCollisions.mFirst = NULL;
     gNpcCollisions.mFirst = NULL;
@@ -962,18 +964,18 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
     if (!playerData) {
         mPlayer->mPlayerData = mPlayerDataManage.FindOrLoadData(playerFileId, 0x40b9b, 0xc, 0, 0, 0, 0, 0, 0);
         mPlayer->ApplyPlayerData();
-        v14 = mPlayer;
-        v14->SetAnim(1, 0);
+        loadedPlayer = mPlayer;
+        loadedPlayer->SetAnim(1, 0);
         if (params->mMapKind == 1) {
             mPlayer->EnableFootSteps(0x1cc, 0x40);
-            v16 = mPlayer;
-            v16->mFootStepEffectX = 0;
-            v16->mFootStepEffectY = -0x18;
+            footStepPlayer = mPlayer;
+            footStepPlayer->mFootStepEffectX = 0;
+            footStepPlayer->mFootStepEffectY = -0x18;
         } else {
             mPlayer->EnableFootSteps(0x1cc, 0x18);
-            v17 = mPlayer;
-            v17->mFootStepEffectX = 0;
-            v17->mFootStepEffectY = 0;
+            otherFootStepPlayer = mPlayer;
+            otherFootStepPlayer->mFootStepEffectX = 0;
+            otherFootStepPlayer->mFootStepEffectY = 0;
         }
     }
     if (params->mMapKind == 1) {
@@ -1021,13 +1023,13 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
             floorLayer = (CMapPlacementDataLayerFloorAttribute *) gFieldContext->mPlacementData.FindLayer(
                 MAP_LAYER_FLOOR_ATTRIBUTE);
             if (floorLayer) {
-                v26 = mPlayer;
-                tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(v26->GetPosition()));
+                floorPlayer = mPlayer;
+                tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(floorPlayer->GetPosition()));
                 if (tile == 0xe || tile == 0x1f) {
-                    v28 = mPlayer;
-                    v28->SetAnim(0x40000, 0);
-                    v29 = mPlayer;
-                    v29->mFieldFlags = v29->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
+                    animatedPlayer = mPlayer;
+                    animatedPlayer->SetAnim(0x40000, 0);
+                    lockedPlayer = mPlayer;
+                    lockedPlayer->mFieldFlags = lockedPlayer->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
                     gSaveData.GetBlock()->mIsPartyHidden = TRUE;
                     gSaveData.GetBlock()->mIsPartnerHidden = TRUE;
                     gSaveData.GetBlock()->mIsPartyNpcHidden = TRUE;
@@ -1071,17 +1073,17 @@ static inline s32 LoadMapContents_inline6(struct CLargeBmpMapBase *a) {
     return a->mHeader != NULL ? a->mHeader->mHeight : 0;
 }
 
-static inline struct RectS32 LoadMapContents_inline8(struct CLargeBmpMapBase *a) {
-    struct RectS32 b;
-    s32 *c = (s32 *) &b;
+static inline struct RectS32 LoadMapContents_inline8(struct CLargeBmpMapBase *map) {
+    struct RectS32 bounds;
+    s32 *words = (s32 *) &bounds;
 
-    c[0] = 0;
-    c[1] = 0;
-    c[2] = 0;
-    c[3] = 0;
-    b.mWidth = LoadMapContents_inline5(a) << 12;
-    b.mHeight = LoadMapContents_inline6(a) << 12;
-    return b;
+    words[0] = 0;
+    words[1] = 0;
+    words[2] = 0;
+    words[3] = 0;
+    bounds.mWidth = LoadMapContents_inline5(map) << 12;
+    bounds.mHeight = LoadMapContents_inline6(map) << 12;
+    return bounds;
 }
 
 static inline u16 LoadMapContents_inline7(struct Random32BitState *a, u16 b) {
@@ -1093,12 +1095,12 @@ static inline s32 LoadMapContents_inline9(s32 a) {
     return LoadMapContents_inline7(&gRandContext, a);
 }
 
-static inline void LoadMapContents_inline10(struct FieldMapCollision **a) {
-    struct FieldMapCollision *b = *a;
+static inline void LoadMapContents_inline10(struct FieldMapCollision **collisionSlot) {
+    struct FieldMapCollision *collision = *collisionSlot;
 
-    if (b != NULL) {
-        delete b;
-        *a = NULL;
+    if (collision != NULL) {
+        delete collision;
+        *collisionSlot = NULL;
     }
 }
 
@@ -1124,7 +1126,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     struct ActorData *shadowData;
     CBinaryFileLoadManage *loadManage;
     struct CActorDataManage *dataManage;
-    s32 k;
+    s32 behaviorOrHasRects;
     s32 x1;
     s32 y1;
 
@@ -1144,22 +1146,22 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     position.mX = x1;
     position.mY = y1;
     if (params->mStartPointNumber >= 0 && params->mStartPointNumber < 9) {
-        CMapPlacementDataLayerActor *l =
+        CMapPlacementDataLayerActor *startLayer =
             (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_START_POINT);
-        BOOL f = FALSE;
+        BOOL isStartFound = FALSE;
 
-        if (l != NULL) {
-            for (s32 i1 = 0; i1 < l->mEntryCount; i1++) {
-                struct MapActorPlacement *e = LoadMapContents_inline12(l, i1);
-                if (e != NULL && e->mId == params->mStartPointNumber) {
-                    position.mX += e->mX << 12;
-                    position.mY += e->mY << 12;
-                    f = TRUE;
+        if (startLayer != NULL) {
+            for (s32 i1 = 0; i1 < startLayer->mEntryCount; i1++) {
+                struct MapActorPlacement *startEntry = LoadMapContents_inline12(startLayer, i1);
+                if (startEntry != NULL && startEntry->mId == params->mStartPointNumber) {
+                    position.mX += startEntry->mX << 12;
+                    position.mY += startEntry->mY << 12;
+                    isStartFound = TRUE;
                     break;
                 }
             }
         }
-        if (!f) {
+        if (!isStartFound) {
             position.mX += 0x100000;
             position.mY += 0xc0000;
         }
@@ -1173,12 +1175,12 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                  (position.mY >> 12) - 8, params->mIsTallMap);
     mMap.SetSortKeys(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     {
-        struct RectS32 r = LoadMapContents_inline8(&mMap);
+        struct RectS32 mapBounds = LoadMapContents_inline8(&mMap);
 
-        mCamera.mBounds.mX = r.mX;
-        mCamera.mBounds.mY = r.mY;
-        mCamera.mBounds.mWidth = r.mWidth;
-        mCamera.mBounds.mHeight = r.mHeight;
+        mCamera.mBounds.mX = mapBounds.mX;
+        mCamera.mBounds.mY = mapBounds.mY;
+        mCamera.mBounds.mWidth = mapBounds.mWidth;
+        mCamera.mBounds.mHeight = mapBounds.mHeight;
     }
     shadowData = mEffectDataManage.FindOrLoadData(0x18dc, 1, 5, 0, 0, 0, 0, 0, 0);
     mCamera.mTargetActor = GetPlayer(-1);
@@ -1230,76 +1232,81 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
         mMapEventScript.Load(params->mEventScriptNumber + 0x1e6);
     }
     if (params->mCollisionFileNumber != 0xffff) {
-        struct FieldMapCollision *f;
+        struct FieldMapCollision *collision;
 
         loadManage->Load(&mUnk_1f4c, params->mCollisionFileNumber + (params->mMapLetterIndex == 0 ? 0x1ac0 : 0x1c2e),
                          NULL, 0);
-        f = CreateFieldMapCollision((s32) mUnk_1f4c.mData, mUnk_1f4c.mDataSize);
+        collision = CreateFieldMapCollision((s32) mUnk_1f4c.mData, mUnk_1f4c.mDataSize);
         LoadMapContents_inline10(&mMapCollision);
-        mMapCollision = f;
+        mMapCollision = collision;
     } else {
         LoadMapContents_inline10(&mMapCollision);
     }
     dataManage = &mMapActorDataManage;
     {
         CFieldTargetObjectManage *manage = LoadMapContents_inline13(this);
-        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_OBJECT);
+        CMapPlacementDataLayerActor *objectLayer =
+            (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_OBJECT);
 
-        if (l != NULL) {
+        if (objectLayer != NULL) {
             manage->mFirstObjectId = params->mFirstObjectId;
-            for (s32 i = 0; i < l->mEntryCount; i++) {
-                struct MapActorPlacement *e = LoadMapContents_inline2(l, i);
-                TargetObjectParam *d = gTargetObjectParamTable.GetEntry(e->mParamIndex);
-                struct ActorData *r;
-                CFieldTargetObject *p;
+            for (s32 i = 0; i < objectLayer->mEntryCount; i++) {
+                struct MapActorPlacement *objectEntry = LoadMapContents_inline2(objectLayer, i);
+                TargetObjectParam *objectParam = gTargetObjectParamTable.GetEntry(objectEntry->mParamIndex);
+                struct ActorData *objectData;
+                CFieldTargetObject *targetObject;
                 s32 loadFlags = 5;
 
-                if (d->mBodyWidth == 0 || d->mBodyHeight == 0) {
+                if (objectParam->mBodyWidth == 0 || objectParam->mBodyHeight == 0) {
                     loadFlags |= 0x40;
                 }
-                r = dataManage->FindOrLoadData(d->mActorNumber + 0x89a, kindMask | 0x1f, loadFlags, 0, 0, 0, 0, 0, 0);
-                p = manage->AddTargetObject(d->mKind);
-                p->SetPositionXY(e->mX << 12, e->mY << 12);
-                p->SetData(r, NULL);
-                p->Enable();
-                p->SetAnim(1, 0);
-                p->SetFacingAngle(0);
-                p->mDrawImp.mPolygonId = 7;
-                p->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
-                p->SetShadowScale(d->mShadowScaleX, d->mShadowScaleY);
-                y1 = d->mShadowY << 12;
-                x1 = d->mShadowX << 12;
-                p->mShadowOffset.mX = x1;
-                p->mShadowOffset.mY = y1;
-                p->mParamFlags = 0;
-                p->mParamFlags |= d->mFlags;
-                p->InitAreaCollision(d->mAreaX, d->mAreaY, d->mAreaWidth, d->mAreaHeight, d->mIsEllipse);
-                p->mParamIndex = e->mParamIndex;
-                p->SetPlacementData(d->mKind, e->mId, e->mFirstLinkId, e->mSecondLinkId, e->mThirdLinkId,
-                                    e->mFourthLinkId);
-                p->mParam = d;
-                p->mUnk_08 = params->mFirstObjectId + i;
-                p->mTouchScriptNumber = e->mTouchScriptNumber;
+                objectData = dataManage->FindOrLoadData(objectParam->mActorNumber + 0x89a, kindMask | 0x1f, loadFlags,
+                                                        0, 0, 0, 0, 0, 0);
+                targetObject = manage->AddTargetObject(objectParam->mKind);
+                targetObject->SetPositionXY(objectEntry->mX << 12, objectEntry->mY << 12);
+                targetObject->SetData(objectData, NULL);
+                targetObject->Enable();
+                targetObject->SetAnim(1, 0);
+                targetObject->SetFacingAngle(0);
+                targetObject->mDrawImp.mPolygonId = 7;
+                targetObject->SetTouchRect(objectParam->mBodyX, objectParam->mBodyY, objectParam->mBodyWidth,
+                                           objectParam->mBodyHeight);
+                targetObject->SetShadowScale(objectParam->mShadowScaleX, objectParam->mShadowScaleY);
+                y1 = objectParam->mShadowY << 12;
+                x1 = objectParam->mShadowX << 12;
+                targetObject->mShadowOffset.mX = x1;
+                targetObject->mShadowOffset.mY = y1;
+                targetObject->mParamFlags = 0;
+                targetObject->mParamFlags |= objectParam->mFlags;
+                targetObject->InitAreaCollision(objectParam->mAreaX, objectParam->mAreaY, objectParam->mAreaWidth,
+                                                objectParam->mAreaHeight, objectParam->mIsEllipse);
+                targetObject->mParamIndex = objectEntry->mParamIndex;
+                targetObject->SetPlacementData(objectParam->mKind, objectEntry->mId, objectEntry->mFirstLinkId,
+                                               objectEntry->mSecondLinkId, objectEntry->mThirdLinkId,
+                                               objectEntry->mFourthLinkId);
+                targetObject->mParam = objectParam;
+                targetObject->mUnk_08 = params->mFirstObjectId + i;
+                targetObject->mTouchScriptNumber = objectEntry->mTouchScriptNumber;
                 if (params->mMapKind == 1) {
-                    p->mShadow.Disable();
+                    targetObject->mShadow.Disable();
                 }
-                if (mWeather == 1 && (d->mFlags & 0x10) != 0) {
-                    CActorEffect *t = mEffectManage.AddEffect(EFFECT_KIND_BASE);
+                if (mWeather == 1 && (objectParam->mFlags & 0x10) != 0) {
+                    CActorEffect *spotEffect = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
-                    t->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
-                    p->mEffects[0] = t;
-                    p->mEffectKinds[0] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
-                    p->mEffectPointIndices[0] = -1;
-                    t->SetColor(0x1f);
-                    t->SetPosition(p->GetPosition());
-                    t->StartEffect(0, -1, 0);
-                    t->mFixedSortKey = 0x81f;
-                    t->mUsesFixedSortKey = TRUE;
-                    mEffectManage.SetUpdating(t, 0);
-                    mEffectManage.SetDrawing(t, 0);
+                    spotEffect->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
+                    targetObject->mEffects[0] = spotEffect;
+                    targetObject->mEffectKinds[0] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
+                    targetObject->mEffectPointIndices[0] = -1;
+                    spotEffect->SetColor(0x1f);
+                    spotEffect->SetPosition(targetObject->GetPosition());
+                    spotEffect->StartEffect(0, -1, 0);
+                    spotEffect->mFixedSortKey = 0x81f;
+                    spotEffect->mUsesFixedSortKey = TRUE;
+                    mEffectManage.SetUpdating(spotEffect, 0);
+                    mEffectManage.SetDrawing(spotEffect, 0);
                 }
-                if (e->mParamIndex == 0x94) {
-                    p->mFieldFlags |= FIELD_ACTOR_ALWAYS_DRAWN;
+                if (objectEntry->mParamIndex == 0x94) {
+                    targetObject->mFieldFlags |= FIELD_ACTOR_ALWAYS_DRAWN;
                 }
             }
         }
@@ -1307,230 +1314,237 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     {
         struct CFieldActorManage *manage = LoadMapContents_inline14(this);
         struct FieldPokemonPlacement *savedPlacements = params->mPokemonPlacements;
-        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_ENEMY);
+        CMapPlacementDataLayerActor *enemyLayer =
+            (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_ENEMY);
 
-        if (l != NULL) {
-            for (s32 i = 0; i < l->mEntryCount; i++) {
-                struct MapActorPlacement *e = LoadMapContents_inline2(l, i);
-                PokeParam *d = gPokeParamTable.GetEntry(e->mParamIndex);
-                CFieldWildPokemon *p = (CFieldWildPokemon *) manage->AddActor(CreateWildPokemon(), TRUE);
-                struct ActorData *r;
+        if (enemyLayer != NULL) {
+            for (s32 i = 0; i < enemyLayer->mEntryCount; i++) {
+                struct MapActorPlacement *enemyEntry = LoadMapContents_inline2(enemyLayer, i);
+                PokeParam *pokeParam = gPokeParamTable.GetEntry(enemyEntry->mParamIndex);
+                CFieldWildPokemon *wildPokemon = (CFieldWildPokemon *) manage->AddActor(CreateWildPokemon(), TRUE);
+                struct ActorData *pokemonData;
                 s32 loadFlags;
-                s32 j;
-                u32 s;
-                s32 u;
-                u16 w;
+                s32 animId;
+                u32 firstLimit;
+                s32 secondLimit;
+                u16 totalWeight;
                 s32 x;
                 s32 y;
-                s32 z;
-                s32 v2;
+                s32 angle;
+                s32 objectId;
 
-                p->ResetScriptAndParam();
+                wildPokemon->ResetScriptAndParam();
                 loadFlags = 3;
-                j = 1;
-                k = 0;
-                s = e->mFirstBehaviorWeight;
-                u = s + e->mSecondBehaviorWeight;
-                w = e->mThirdBehaviorWeight + u;
-                if (w == 0) {
-                    s = d->mFirstBehaviorWeight;
-                    u = s + d->mSecondBehaviorWeight;
-                    w = d->mThirdBehaviorWeight + u;
+                animId = 1;
+                behaviorOrHasRects = 0;
+                firstLimit = enemyEntry->mFirstBehaviorWeight;
+                secondLimit = firstLimit + enemyEntry->mSecondBehaviorWeight;
+                totalWeight = enemyEntry->mThirdBehaviorWeight + secondLimit;
+                if (totalWeight == 0) {
+                    firstLimit = pokeParam->mFirstBehaviorWeight;
+                    secondLimit = firstLimit + pokeParam->mSecondBehaviorWeight;
+                    totalWeight = pokeParam->mThirdBehaviorWeight + secondLimit;
                 }
-                if (w != 0) {
-                    u16 f = LoadMapContents_inline9(w);
-                    if (f < s) {
-                        k = 0;
-                    } else if (f < u) {
-                        k = 1;
+                if (totalWeight != 0) {
+                    u16 behaviorRoll = LoadMapContents_inline9(totalWeight);
+                    if (behaviorRoll < firstLimit) {
+                        behaviorOrHasRects = 0;
+                    } else if (behaviorRoll < secondLimit) {
+                        behaviorOrHasRects = 1;
                     } else {
-                        k = 2;
+                        behaviorOrHasRects = 2;
                     }
                 }
-                p->SetBehavior(0, d->mFirstBehavior);
-                p->SetBehavior(1, d->mSecondBehavior);
-                p->SetBehavior(2, d->mThirdBehavior);
-                p->mScriptManage = &mPokemonScriptManage;
-                p->ShowIconForCode(0);
-                p->SetBehaviorIndex(k);
-                p->mSkill.Init(1, &mSkillDataManage);
-                p->mSkill.mFlags |= SKILL_FLAG_SORT_LOWER;
-                p->mFirstPlacementValue = e->mId;
-                p->mSecondPlacementValue = e->mFirstLinkId;
-                p->mThirdPlacementValue = e->mSecondLinkId;
-                p->mFourthPlacementValue = e->mThirdLinkId;
-                p->mFifthPlacementValue = e->mFourthLinkId;
-                if (d->mFieldActorKind == 5) {
+                wildPokemon->SetBehavior(0, pokeParam->mFirstBehavior);
+                wildPokemon->SetBehavior(1, pokeParam->mSecondBehavior);
+                wildPokemon->SetBehavior(2, pokeParam->mThirdBehavior);
+                wildPokemon->mScriptManage = &mPokemonScriptManage;
+                wildPokemon->ShowIconForCode(0);
+                wildPokemon->SetBehaviorIndex(behaviorOrHasRects);
+                wildPokemon->mSkill.Init(1, &mSkillDataManage);
+                wildPokemon->mSkill.mFlags |= SKILL_FLAG_SORT_LOWER;
+                wildPokemon->mFirstPlacementValue = enemyEntry->mId;
+                wildPokemon->mSecondPlacementValue = enemyEntry->mFirstLinkId;
+                wildPokemon->mThirdPlacementValue = enemyEntry->mSecondLinkId;
+                wildPokemon->mFourthPlacementValue = enemyEntry->mThirdLinkId;
+                wildPokemon->mFifthPlacementValue = enemyEntry->mFourthLinkId;
+                if (pokeParam->mFieldActorKind == 5) {
                     loadFlags |= 0x7000000;
                 }
-                if (k == 1) {
-                    if (d->mStartAnim >= 0) {
-                        loadFlags |= 8 << d->mStartAnim;
+                if (behaviorOrHasRects == 1) {
+                    if (pokeParam->mStartAnim >= 0) {
+                        loadFlags |= 8 << pokeParam->mStartAnim;
                     }
-                    if (d->mMainAnim >= 0) {
-                        loadFlags |= 8 << d->mMainAnim;
+                    if (pokeParam->mMainAnim >= 0) {
+                        loadFlags |= 8 << pokeParam->mMainAnim;
                     }
-                    if (d->mEndAnim >= 0) {
-                        loadFlags |= 8 << d->mEndAnim;
+                    if (pokeParam->mEndAnim >= 0) {
+                        loadFlags |= 8 << pokeParam->mEndAnim;
                     }
                 }
-                switch (p->mBehavior) {
+                switch (wildPokemon->mBehavior) {
                     case 3:
                     case 9:
                     case 16:
-                        p->mSkill.LoadSkill(d->mSkillId);
-                        p->mSkill.CreateShadows(shadowData, 1, 0);
+                        wildPokemon->mSkill.LoadSkill(pokeParam->mSkillId);
+                        wildPokemon->mSkill.CreateShadows(shadowData, 1, 0);
                     case 1:
                     case 2:
                     case 5:
-                        if (d->mStartAnim >= 0) {
-                            loadFlags |= 8 << d->mStartAnim;
+                        if (pokeParam->mStartAnim >= 0) {
+                            loadFlags |= 8 << pokeParam->mStartAnim;
                         }
-                        if (d->mMainAnim >= 0) {
-                            loadFlags |= 8 << d->mMainAnim;
+                        if (pokeParam->mMainAnim >= 0) {
+                            loadFlags |= 8 << pokeParam->mMainAnim;
                         }
-                        if (d->mEndAnim >= 0) {
-                            loadFlags |= 8 << d->mEndAnim;
+                        if (pokeParam->mEndAnim >= 0) {
+                            loadFlags |= 8 << pokeParam->mEndAnim;
                         }
                         break;
                     case 6:
                     case 7: {
-                        s32 f = 0x18e6;
-                        CActorEffect *t;
+                        s32 effectFileId = 0x18e6;
+                        CActorEffect *skillEffect;
 
-                        if (p->mBehavior == 7) {
-                            f++;
+                        if (wildPokemon->mBehavior == 7) {
+                            effectFileId++;
                         }
-                        t = mEffectManage.AddEffect(EFFECT_KIND_BASE);
-                        t->SetStateData(1, mSkillDataManage.FindOrLoadData(f, 1, 5, 0, 0, 0, 0, 0, 0));
-                        t->mUsesFixedSortKey = TRUE;
-                        t->StartEffect(0, -1, 0);
-                        t->mAlpha = 0x10;
-                        mEffectManage.SetUpdating(t, 0);
-                        mEffectManage.SetDrawing(t, 0);
-                        p->mEffects[0] = t;
-                        if (p->mBehavior == 6) {
-                            p->mEffectAngleOffset = 0xe000;
-                            p->mEffectPointIndices[0] = 1;
-                            t->mFixedSortKey = 0x802;
+                        skillEffect = mEffectManage.AddEffect(EFFECT_KIND_BASE);
+                        skillEffect->SetStateData(
+                            1, mSkillDataManage.FindOrLoadData(effectFileId, 1, 5, 0, 0, 0, 0, 0, 0));
+                        skillEffect->mUsesFixedSortKey = TRUE;
+                        skillEffect->StartEffect(0, -1, 0);
+                        skillEffect->mAlpha = 0x10;
+                        mEffectManage.SetUpdating(skillEffect, 0);
+                        mEffectManage.SetDrawing(skillEffect, 0);
+                        wildPokemon->mEffects[0] = skillEffect;
+                        if (wildPokemon->mBehavior == 6) {
+                            wildPokemon->mEffectAngleOffset = 0xe000;
+                            wildPokemon->mEffectPointIndices[0] = 1;
+                            skillEffect->mFixedSortKey = 0x802;
                         } else {
-                            t->mFixedSortKey = 0x8000001e;
+                            skillEffect->mFixedSortKey = 0x8000001e;
                         }
                         break;
                     }
                     case 10:
-                        if (d->mStartAnim >= 0) {
-                            loadFlags |= 8 << d->mStartAnim;
+                        if (pokeParam->mStartAnim >= 0) {
+                            loadFlags |= 8 << pokeParam->mStartAnim;
                         }
-                        if (d->mMainAnim >= 0) {
-                            loadFlags |= 8 << d->mMainAnim;
+                        if (pokeParam->mMainAnim >= 0) {
+                            loadFlags |= 8 << pokeParam->mMainAnim;
                         }
-                        if (d->mEndAnim >= 0) {
-                            loadFlags |= 8 << d->mEndAnim;
+                        if (pokeParam->mEndAnim >= 0) {
+                            loadFlags |= 8 << pokeParam->mEndAnim;
                         }
                     case 11:
                         loadFlags |= 0x6000000;
-                        j = 0x2000000;
+                        animId = 0x2000000;
                         break;
                     case 12:
                         loadFlags |= 0x5000000;
                         break;
                 }
-                r = dataManage->FindOrLoadData(d->mActorNumber + 0x6b7, loadFlags, 5, 0, 0, 0, 0, 0, 0);
+                pokemonData =
+                    dataManage->FindOrLoadData(pokeParam->mActorNumber + 0x6b7, loadFlags, 5, 0, 0, 0, 0, 0, 0);
                 if (savedPlacements != NULL) {
                     x = savedPlacements[i].mX;
                     y = savedPlacements[i].mY;
-                    z = savedPlacements[i].mFacingAngle;
-                    v2 = savedPlacements[i].mObjectId;
+                    angle = savedPlacements[i].mFacingAngle;
+                    objectId = savedPlacements[i].mObjectId;
                 } else {
-                    x = e->mX << 12;
-                    y = e->mY << 12;
-                    z = 0;
-                    v2 = 0x10000000 | params->mMapId << 16 | i;
+                    x = enemyEntry->mX << 12;
+                    y = enemyEntry->mY << 12;
+                    angle = 0;
+                    objectId = 0x10000000 | params->mMapId << 16 | i;
                 }
-                p->SetupAtPosition(x, y, z, e->mX << 12, e->mY << 12, r, j);
-                p->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
-                p->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
-                p->mUnk_08 = v2;
-                p->mPokemonId = e->mParamIndex;
-                p->mPokeParam = d;
-                p->ClearIconCodeIfSet();
+                wildPokemon->SetupAtPosition(x, y, angle, enemyEntry->mX << 12, enemyEntry->mY << 12, pokemonData,
+                                             animId);
+                wildPokemon->mHeightMotion.mBaseHeight = pokeParam->mBaseHeight << 12;
+                wildPokemon->SetTouchRect(pokeParam->mBodyX, pokeParam->mBodyY, pokeParam->mBodyWidth,
+                                          pokeParam->mBodyHeight);
+                wildPokemon->mUnk_08 = objectId;
+                wildPokemon->mPokemonId = enemyEntry->mParamIndex;
+                wildPokemon->mPokeParam = pokeParam;
+                wildPokemon->ClearIconCodeIfSet();
                 if (params->mMapKind == 1) {
-                    p->mShadow.Disable();
+                    wildPokemon->mShadow.Disable();
                 } else {
-                    LoadMapContents_inline11(p, (d->mShadowScale << 12) / 64);
-                    p->ShowShadow();
+                    LoadMapContents_inline11(wildPokemon, (pokeParam->mShadowScale << 12) / 64);
+                    wildPokemon->ShowShadow();
                 }
-                p->mDrawImp.mPolygonId = 6;
-                p->CreateAttachedSkill();
-                p->ApplyPokeParam();
-                p->CallActScriptInit();
-                p->mStartActKind = p->mActKind;
-                x = gPokemonScriptNumbers[e->mScriptIndex];
+                wildPokemon->mDrawImp.mPolygonId = 6;
+                wildPokemon->CreateAttachedSkill();
+                wildPokemon->ApplyPokeParam();
+                wildPokemon->CallActScriptInit();
+                wildPokemon->mStartActKind = wildPokemon->mActKind;
+                x = gPokemonScriptNumbers[enemyEntry->mScriptIndex];
                 if (x < 0) {
-                    p->SetHideScript(p->mActScript);
-                    p->mIsShown = TRUE;
+                    wildPokemon->SetHideScript(wildPokemon->mActScript);
+                    wildPokemon->mIsShown = TRUE;
                 } else if (isMultiPlay != 0) {
-                    p->SetHideScript(p->mActScript);
-                    p->mIsShown = FALSE;
+                    wildPokemon->SetHideScript(wildPokemon->mActScript);
+                    wildPokemon->mIsShown = FALSE;
                 } else {
-                    p->SetHideScript(mPokemonScriptManage.GetScriptBlock(x));
-                    p->mIsShown = FALSE;
-                    p->CallHideScriptInit();
+                    wildPokemon->SetHideScript(mPokemonScriptManage.GetScriptBlock(x));
+                    wildPokemon->mIsShown = FALSE;
+                    wildPokemon->CallHideScriptInit();
                 }
                 if (mWeather == 1) {
-                    s32 f = RandomBelow(0x20);
+                    s32 startFrame = RandomBelow(0x20);
 
-                    switch (e->mParamIndex) {
+                    switch (enemyEntry->mParamIndex) {
                         case 0x25:
                         case 0xe1:
                         case 0xf1:
                         case 0x17d: {
-                            struct AnimPointPosition *w1;
-                            CActorEffect *t = mEffectManage.AddEffect(EFFECT_KIND_BASE);
+                            struct AnimPointPosition *firstPoint;
+                            CActorEffect *outsideEffect = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
-                            t->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
-                            p->mEffects[0] = t;
-                            p->mEffectKinds[0] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
-                            p->mEffectPointIndices[0] = 1;
-                            t->SetColor(0x1f);
-                            t->StartEffect(f, -1, 0);
-                            t->mFixedSortKey = 0x81f;
-                            t->mUsesFixedSortKey = TRUE;
-                            mEffectManage.SetUpdating(t, 1);
-                            mEffectManage.SetDrawing(t, 0);
-                            struct Vec2 v1 = *p->GetPosition();
-                            w1 = p->mAnimPlayer.GetPoint(1);
-                            if (w1 != NULL) {
-                                v1.mX += w1->mX << 4;
-                                v1.mY += w1->mY << 4;
+                            outsideEffect->SetStateData(
+                                1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
+                            wildPokemon->mEffects[0] = outsideEffect;
+                            wildPokemon->mEffectKinds[0] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
+                            wildPokemon->mEffectPointIndices[0] = 1;
+                            outsideEffect->SetColor(0x1f);
+                            outsideEffect->StartEffect(startFrame, -1, 0);
+                            outsideEffect->mFixedSortKey = 0x81f;
+                            outsideEffect->mUsesFixedSortKey = TRUE;
+                            mEffectManage.SetUpdating(outsideEffect, 1);
+                            mEffectManage.SetDrawing(outsideEffect, 0);
+                            struct Vec2 effectPosition = *wildPokemon->GetPosition();
+                            firstPoint = wildPokemon->mAnimPlayer.GetPoint(1);
+                            if (firstPoint != NULL) {
+                                effectPosition.mX += firstPoint->mX << 4;
+                                effectPosition.mY += firstPoint->mY << 4;
                             }
-                            t->SetPosition(&v1);
+                            outsideEffect->SetPosition(&effectPosition);
                             break;
                         }
                         case 0x69:
                         case 0x6a: {
                             for (s32 i1 = 0; i1 < 2; i1++) {
-                                struct AnimPointPosition *w1;
-                                CActorEffect *t = mEffectManage.AddEffect(EFFECT_KIND_BASE);
+                                struct AnimPointPosition *pairPoint;
+                                CActorEffect *pairEffect = mEffectManage.AddEffect(EFFECT_KIND_BASE);
 
-                                t->SetStateData(1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
-                                p->mEffects[i1] = t;
-                                p->mEffectKinds[i1] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
-                                p->mEffectPointIndices[i1] = i1 + 1;
-                                t->SetColor(0x3ff);
-                                t->StartEffect(f, -1, 0);
-                                t->mFixedSortKey = 0x81f;
-                                t->mUsesFixedSortKey = TRUE;
-                                mEffectManage.SetUpdating(t, 1);
-                                mEffectManage.SetDrawing(t, 0);
-                                struct Vec2 v1 = *p->GetPosition();
-                                w1 = p->mAnimPlayer.GetPoint(i1 + 1);
-                                if (w1 != NULL) {
-                                    v1.mX += w1->mX << 4;
-                                    v1.mY += w1->mY << 4;
+                                pairEffect->SetStateData(
+                                    1, mEffectDataManage.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
+                                wildPokemon->mEffects[i1] = pairEffect;
+                                wildPokemon->mEffectKinds[i1] = FIELD_EFFECT_KIND_OUTSIDE_SPOT;
+                                wildPokemon->mEffectPointIndices[i1] = i1 + 1;
+                                pairEffect->SetColor(0x3ff);
+                                pairEffect->StartEffect(startFrame, -1, 0);
+                                pairEffect->mFixedSortKey = 0x81f;
+                                pairEffect->mUsesFixedSortKey = TRUE;
+                                mEffectManage.SetUpdating(pairEffect, 1);
+                                mEffectManage.SetDrawing(pairEffect, 0);
+                                struct Vec2 pairPosition = *wildPokemon->GetPosition();
+                                pairPoint = wildPokemon->mAnimPlayer.GetPoint(i1 + 1);
+                                if (pairPoint != NULL) {
+                                    pairPosition.mX += pairPoint->mX << 4;
+                                    pairPosition.mY += pairPoint->mY << 4;
                                 }
-                                t->SetPosition(&v1);
+                                pairEffect->SetPosition(&pairPosition);
                             }
                             break;
                         }
@@ -1541,46 +1555,48 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     }
     {
         struct CFieldActorManage *manage = LoadMapContents_inline15(this);
-        CMapPlacementDataLayerActor *l = (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_NPC);
+        CMapPlacementDataLayerActor *npcLayer = (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_NPC);
 
-        if (l != NULL && manage != NULL) {
+        if (npcLayer != NULL && manage != NULL) {
             s32 loadFlags = 3;
-            s32 f = 3;
+            s32 pokemonLoadFlags = 3;
 
             if (isMultiPlay != 0) {
                 loadFlags |= 0x20;
-                f |= 0x1f8;
+                pokemonLoadFlags |= 0x1f8;
             }
-            for (s32 i = 0; i < l->mEntryCount; i++) {
-                struct MapActorPlacement *e = LoadMapContents_inline2(l, i);
-                struct ActorData *r;
-                CFieldNpc *p;
-                s32 x = 0x4cc;
-                s32 y = 0;
+            for (s32 i = 0; i < npcLayer->mEntryCount; i++) {
+                struct MapActorPlacement *npcEntry = LoadMapContents_inline2(npcLayer, i);
+                struct ActorData *npcData;
+                CFieldNpc *npc;
+                s32 shadowScale = 0x4cc;
+                s32 baseHeight = 0;
 
-                if (e->mIsPokemon == 0) {
-                    PartyNpcParam *d = gPartyNpcParamTable.GetEntry(e->mParamIndex);
-                    r = dataManage->FindOrLoadData(d->mActorNumber + 0x82c, loadFlags, 5, 0, 0, 0, 0, 0, 0);
+                if (npcEntry->mIsPokemon == 0) {
+                    PartyNpcParam *npcParam = gPartyNpcParamTable.GetEntry(npcEntry->mParamIndex);
+                    npcData =
+                        dataManage->FindOrLoadData(npcParam->mActorNumber + 0x82c, loadFlags, 5, 0, 0, 0, 0, 0, 0);
                 } else {
-                    PokeParam *d = gPokeParamTable.GetEntry(e->mParamIndex);
-                    r = dataManage->FindOrLoadData(d->mActorNumber + 0x6b7, f, 5, 0, 0, 0, 0, 0, 0);
-                    x = (d->mShadowScale << 12) / 64;
-                    y = d->mBaseHeight << 12;
+                    PokeParam *npcPokeParam = gPokeParamTable.GetEntry(npcEntry->mParamIndex);
+                    npcData = dataManage->FindOrLoadData(npcPokeParam->mActorNumber + 0x6b7, pokemonLoadFlags, 5, 0, 0,
+                                                         0, 0, 0, 0);
+                    shadowScale = (npcPokeParam->mShadowScale << 12) / 64;
+                    baseHeight = npcPokeParam->mBaseHeight << 12;
                 }
-                p = (CFieldNpc *) manage->AddActor(NULL, TRUE);
-                p->SetPositionAndHeight(e->mX << 12, e->mY << 12, y);
-                p->SetData(r, NULL);
-                p->Enable();
-                p->SetFacingMode(1, NULL);
-                p->SetAnim(1, 0);
-                LoadMapContents_inline11(p, x);
-                p->SetFacingAngle((u16) ((e->mFacingQuarter + 1) << 14));
-                p->mScriptNumber = e->mScriptNumber;
-                p->mUnk_08 = params->mFirstNpcId + i;
-                p->mDrawImp.mPolygonId = 5;
-                p->AddCollisionShape();
-                if (e->mIsPokemon == 0) {
-                    switch (e->mParamIndex) {
+                npc = (CFieldNpc *) manage->AddActor(NULL, TRUE);
+                npc->SetPositionAndHeight(npcEntry->mX << 12, npcEntry->mY << 12, baseHeight);
+                npc->SetData(npcData, NULL);
+                npc->Enable();
+                npc->SetFacingMode(1, NULL);
+                npc->SetAnim(1, 0);
+                LoadMapContents_inline11(npc, shadowScale);
+                npc->SetFacingAngle((u16) ((npcEntry->mFacingQuarter + 1) << 14));
+                npc->mScriptNumber = npcEntry->mScriptNumber;
+                npc->mUnk_08 = params->mFirstNpcId + i;
+                npc->mDrawImp.mPolygonId = 5;
+                npc->AddCollisionShape();
+                if (npcEntry->mIsPokemon == 0) {
+                    switch (npcEntry->mParamIndex) {
                         case 0x60:
                         case 0x67:
                         case 0x68:
@@ -1590,38 +1606,38 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                         case 0x6c:
                         case 0x6d:
                         case 0x6e:
-                            p->mSortOffsetY = -0x200;
-                            p->mShadow.Disable();
+                            npc->mSortOffsetY = -0x200;
+                            npc->mShadow.Disable();
                         case 0x61:
                         case 0x62:
                         case 0x63:
                         case 0x64:
                         case 0x65:
                         case 0x66:
-                            p->mFieldFlags |= FIELD_ACTOR_ALWAYS_DRAWN;
-                            p->mShadow.Disable();
+                            npc->mFieldFlags |= FIELD_ACTOR_ALWAYS_DRAWN;
+                            npc->mShadow.Disable();
                             break;
                     }
                 }
             }
         }
     }
-    k = 0;
+    behaviorOrHasRects = 0;
     if (params->mEventRectScriptNumber != 0xffff) {
-        CMapPlacementDataLayerEventRect *l =
+        CMapPlacementDataLayerEventRect *rectLayer =
             (CMapPlacementDataLayerEventRect *) mPlacementData.FindLayer(MAP_LAYER_EVENT_RECT);
 
-        if (l != NULL && l->mEntryCount > 0) {
-            mEventRectManage.CreateRects(l->mEntryCount);
-            for (s32 i = 0; i < l->mEntryCount; i++) {
-                struct MapEventRectPlacement *e = LoadMapContents_inline4(l, i);
-                mEventRectManage.SetRect(e->mX << 12, e->mY << 12, e->mWidth << 12, e->mHeight << 12, i,
-                                         e->mScriptNumber);
+        if (rectLayer != NULL && rectLayer->mEntryCount > 0) {
+            mEventRectManage.CreateRects(rectLayer->mEntryCount);
+            for (s32 i = 0; i < rectLayer->mEntryCount; i++) {
+                struct MapEventRectPlacement *rectEntry = LoadMapContents_inline4(rectLayer, i);
+                mEventRectManage.SetRect(rectEntry->mX << 12, rectEntry->mY << 12, rectEntry->mWidth << 12,
+                                         rectEntry->mHeight << 12, i, rectEntry->mScriptNumber);
             }
-            k = 1;
+            behaviorOrHasRects = 1;
         }
     }
-    if (k == 0) {
+    if (behaviorOrHasRects == 0) {
         mEventRectManage.ReleaseRects();
     }
     if (mMapKind != 10) {
@@ -1634,14 +1650,16 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
 }
 
 void CFieldTargetObject::Enable() {
-    s32 v2;
-    s32 v4;
+    s32 areaFlags;
+    s32 blockFlags;
 
     mEnabled = 1;
-    v2 = mIsAreaShapeEnabled ? mAreaShape.mFlags | FIELD_SHAPE_ENABLED : mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
-    mAreaShape.mFlags = v2;
-    v4 = mIsBlockShapeEnabled ? mBlockShape.mFlags | FIELD_SHAPE_ENABLED : mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
-    mBlockShape.mFlags = v4;
+    areaFlags =
+        mIsAreaShapeEnabled ? mAreaShape.mFlags | FIELD_SHAPE_ENABLED : mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
+    mAreaShape.mFlags = areaFlags;
+    blockFlags =
+        mIsBlockShapeEnabled ? mBlockShape.mFlags | FIELD_SHAPE_ENABLED : mBlockShape.mFlags & ~FIELD_SHAPE_ENABLED;
+    mBlockShape.mFlags = blockFlags;
 }
 
 void CFieldNpc::Enable() {
@@ -1659,9 +1677,9 @@ void CFieldContext::UnloadMap() {
     mSkillDataManage.DeleteAllData();
     mEffectManage.RemoveAllActors();
     mEffectDataManage.DeleteAllData();
-    CFieldUpper *u = mUpper;
-    if (u != NULL) {
-        u->ReleaseScreen();
+    CFieldUpper *upper = mUpper;
+    if (upper != NULL) {
+        upper->ReleaseScreen();
     }
     mEventRectManage.ReleaseRects();
     npcs = mNpcManage;
@@ -1767,8 +1785,8 @@ void CFieldContext::JumpToStartPoint(s32 mapId, s32 startPoint, CCommuDataManage
     PrepareMapChange(mapId);
     params = (GetMapParams());
     MIi_CpuClearFast(0, params, 0xac);
-    CFieldMapDataManage *m = &gFieldMapDataManage;
-    m->ReadMapData(mapId, startPoint, params);
+    CFieldMapDataManage *mapDataManage = &gFieldMapDataManage;
+    mapDataManage->ReadMapData(mapId, startPoint, params);
     objectIdBase = mapId << 0x10;
     params->mFirstObjectId = objectIdBase | 0x20000000;
     params->mFirstNpcId = objectIdBase | 0x30000000;
@@ -1777,12 +1795,12 @@ void CFieldContext::JumpToStartPoint(s32 mapId, s32 startPoint, CCommuDataManage
 }
 
 void CFieldContext::JumpToPosition(s32 mapId, s32 x, s32 y, u16 angle, s32 commuData) {
-    CFieldContext *a0 = this;
+    CFieldContext *fieldContext = this;
     FieldMapParams *params;
     s32 objectIdBase;
 
-    a0->PrepareMapChange(mapId);
-    params = (a0->GetMapParams());
+    fieldContext->PrepareMapChange(mapId);
+    params = (fieldContext->GetMapParams());
     MIi_CpuClearFast(0, params, 0xac);
     gFieldMapDataManage.ReadMapDataWrapper(mapId, params);
     params->mStartX = x;
@@ -1791,8 +1809,8 @@ void CFieldContext::JumpToPosition(s32 mapId, s32 x, s32 y, u16 angle, s32 commu
     params->mFacingAngle = angle;
     params->mFirstObjectId = objectIdBase | 0x20000000;
     params->mFirstNpcId = objectIdBase | 0x30000000;
-    a0->SetupMap(params);
-    a0->FinishMapChange();
+    fieldContext->SetupMap(params);
+    fieldContext->FinishMapChange();
 }
 
 extern class ChapterStartTable gChapterStartTable;
@@ -1961,23 +1979,23 @@ s32 CFieldContext::GetPlayerGaugeMax(s32 aid) {
     return gSaveData.GetGaugeMax() & 0xff;
 }
 
-s32 CFieldContext::GetGauge(s32 a1) {
+s32 CFieldContext::GetGauge(s32 playerIndex) {
     return (gSaveData.GetBlock()->mGauge ^ gSaveData.GetBlock()->mGaugeKey) & 0xff;
 }
 
-s32 CFieldContext::GetSecondGauge(s32 a) {
+s32 CFieldContext::GetSecondGauge(s32 playerIndex) {
     return gSaveData.GetBlock()->mSecondGauge;
 }
 
-s32 CFieldContext::GetPlayerSecondGaugeMax(s32 a) {
+s32 CFieldContext::GetPlayerSecondGaugeMax(s32 playerIndex) {
     return gSaveData.GetSecondGaugeMax() & 0xff;
 }
 
-void CFieldContext::SetGaugeMax(s32 gaugeMax, s32 a2) {
+void CFieldContext::SetGaugeMax(s32 gaugeMax, s32 playerIndex) {
     mPlayerGauge->SetGaugeMax(gaugeMax);
 }
 
-void CFieldContext::SetGauge(s32 gauge, s32 a2) {
+void CFieldContext::SetGauge(s32 gauge, s32 playerIndex) {
     gSaveData.SetGaugeValue(gauge);
     mPlayerGauge->SetGaugeValue(gauge, TRUE);
 }
@@ -2079,13 +2097,13 @@ CFieldWildPokemon *CFieldContext::CreateWildPokemon() {
 void CFieldContext::ReleaseParty() {
     ((GetCompanions(-1)))->ReleaseFollowers();
     {
-        CFieldPartyManage b1;
+        CFieldPartyManage unusedPartyManage;
         GetPartyManage()->RemoveAllActors();
     }
     mPartnerPokemon->Disable();
     mPartyDataManage.DeleteAllData();
     {
-        CFieldPartyNpcManage b0;
+        CFieldPartyNpcManage unusedPartyNpcManage;
         GetPartyNpcManage()->RemoveAllActors();
     }
     ClearPartySlots();
@@ -2106,125 +2124,130 @@ static inline void SetPartyShadow(CFieldActor *actor, s32 party, PokeParam *poke
 
 void CFieldContext::LoadParty(s32 party, s32 partnerId) {
     if (partnerId >= 0) {
-        CFieldPokemon *p = mPartnerPokemon;
+        CFieldPokemon *partner = mPartnerPokemon;
 
-        if (p != NULL) {
-            p->ResetPokemonFields();
-            GetCompanions(-1)->AddFollower(p);
-            GetCompanions(-1)->SetPartner(p);
+        if (partner != NULL) {
+            partner->ResetPokemonFields();
+            GetCompanions(-1)->AddFollower(partner);
+            GetCompanions(-1)->SetPartner(partner);
         }
-        if (p != NULL) {
-            PokeParam *c = gPokeParamTable.GetEntry(partnerId);
-            s32 f = 3;
-            s32 x;
-            s32 y;
+        if (partner != NULL) {
+            PokeParam *partnerParam = gPokeParamTable.GetEntry(partnerId);
+            s32 loadFlags = 3;
+            s32 bufferAddress;
+            s32 bufferSize;
 
             if (partnerId == 0x6b) {
-                f |= 0x1c0000;
-                x = GetPartnerActorBuffer();
-                y = 0xb400;
+                loadFlags |= 0x1c0000;
+                bufferAddress = GetPartnerActorBuffer();
+                bufferSize = 0xb400;
             } else {
-                if (c->mStartAnim >= 0) {
-                    f |= 8 << c->mStartAnim;
+                if (partnerParam->mStartAnim >= 0) {
+                    loadFlags |= 8 << partnerParam->mStartAnim;
                 }
-                if (c->mMainAnim >= 0) {
-                    f |= 8 << c->mMainAnim;
+                if (partnerParam->mMainAnim >= 0) {
+                    loadFlags |= 8 << partnerParam->mMainAnim;
                 }
-                if (c->mEndAnim >= 0) {
-                    f |= 8 << c->mEndAnim;
+                if (partnerParam->mEndAnim >= 0) {
+                    loadFlags |= 8 << partnerParam->mEndAnim;
                 }
-                x = GetPartyActorBuffer(0);
-                y = GetPartyActorBufferSize() * 4;
+                bufferAddress = GetPartyActorBuffer(0);
+                bufferSize = GetPartyActorBufferSize() * 4;
             }
-            struct ActorData *r = mPartyDataManage.FindOrLoadData(c->mActorNumber + 0x6b7, f, 12, x, y, 0, 0, 0, 0);
-            p->SetData(r, GetPartnerVramBlock());
-            p->mPokeParam = c;
-            p->Enable();
-            p->SetPosition(GetPlayer(-1)->GetPosition());
-            p->mHeightMotion.mBaseHeight = c->mBaseHeight << 12;
-            p->SetAnim(1, 0);
-            p->SetFacingMode(1, NULL);
-            p->SetFacingAngle(0x4000);
-            p->SetTouchRect(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
-            p->mPokemonId = partnerId;
-            p->mDrawImp.mPolygonId = 2;
-            p->mIsPartner = TRUE;
-            p->mTouchable.mPriority = 0x3000;
-            SetPartyShadow(p, party, c);
-            CFieldCompanionState *q = (CFieldCompanionState *) mPartnerPokemon->mState;
-            ((CFieldPartnerPokemonState *) q)
-                ->SetSpotDistance((c->mBodyWidth / 2 + 1) << 12, (c->mBodyHeight / 2 + 1) << 12);
-            q->SetFollowOffset(-((c->mBodyWidth / 2 + 10) << 12), -((c->mBodyHeight / 2 + 5) << 12));
-            ((CFieldPartnerPokemonState *) q)->mCollisionRadius = (c->mCollisionRadius / 2) << 12;
+            struct ActorData *partnerData = mPartyDataManage.FindOrLoadData(
+                partnerParam->mActorNumber + 0x6b7, loadFlags, 12, bufferAddress, bufferSize, 0, 0, 0, 0);
+            partner->SetData(partnerData, GetPartnerVramBlock());
+            partner->mPokeParam = partnerParam;
+            partner->Enable();
+            partner->SetPosition(GetPlayer(-1)->GetPosition());
+            partner->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
+            partner->SetAnim(1, 0);
+            partner->SetFacingMode(1, NULL);
+            partner->SetFacingAngle(0x4000);
+            partner->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
+                                  partnerParam->mBodyHeight);
+            partner->mPokemonId = partnerId;
+            partner->mDrawImp.mPolygonId = 2;
+            partner->mIsPartner = TRUE;
+            partner->mTouchable.mPriority = 0x3000;
+            SetPartyShadow(partner, party, partnerParam);
+            CFieldCompanionState *partnerState = (CFieldCompanionState *) mPartnerPokemon->mState;
+            ((CFieldPartnerPokemonState *) partnerState)
+                ->SetSpotDistance((partnerParam->mBodyWidth / 2 + 1) << 12, (partnerParam->mBodyHeight / 2 + 1) << 12);
+            partnerState->SetFollowOffset(-((partnerParam->mBodyWidth / 2 + 10) << 12),
+                                          -((partnerParam->mBodyHeight / 2 + 5) << 12));
+            ((CFieldPartnerPokemonState *) partnerState)->mCollisionRadius = (partnerParam->mCollisionRadius / 2) << 12;
         }
     }
 
-    CFieldPokemon *p;
-    s32 n = gSaveData.GetPartyCount(party);
-    for (s32 i = 0; i < n; i++) {
-        s32 k = AllocPartySlot();
-        p = (CFieldPokemon *) gFieldPartyManage.AddActor(GetPartyPokemon(k), FALSE);
+    CFieldPokemon *follower;
+    s32 memberCount = gSaveData.GetPartyCount(party);
+    for (s32 i = 0; i < memberCount; i++) {
+        s32 partySlot = AllocPartySlot();
+        follower = (CFieldPokemon *) gFieldPartyManage.AddActor(GetPartyPokemon(partySlot), FALSE);
 
-        if (p != NULL) {
-            s32 d = gSaveData.GetPartyPokemonId(i, party);
-            PokeParam *c = gPokeParamTable.GetEntry(d);
+        if (follower != NULL) {
+            s32 pokemonId = gSaveData.GetPartyPokemonId(i, party);
+            PokeParam *memberParam = gPokeParamTable.GetEntry(pokemonId);
 
-            p->ResetPokemonFields();
-            p->mIsPartyMember = TRUE;
-            struct ActorData *r = mPartyDataManage.FindOrLoadData(c->mActorNumber + 0x6b7, 3, 12,
-                                                                  GetPartyActorBuffer(k), 0xac00, 0, 0, 0, 0);
-            p->SetData(r, GetPartyVramBlock(k));
-            p->mUnk_08 = gSaveData.GetPartyObjectId(i, party);
-            p->mPokeParam = c;
-            p->Enable();
-            p->SetPosition(GetPlayer(-1)->GetPosition());
-            p->mHeightMotion.mBaseHeight = c->mBaseHeight << 12;
-            p->SetAnim(1, 0);
-            p->SetFacingMode(1, NULL);
-            p->SetFacingAngle(0x4000);
-            p->SetTouchRect(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
-            p->mPokemonId = d;
-            p->mDrawImp.mPolygonId = 4;
-            p->mTouchable.mPriority = 0x4000;
-            GetCompanions(-1)->AddFollower(p);
-            SetPartyShadow(p, party, c);
+            follower->ResetPokemonFields();
+            follower->mIsPartyMember = TRUE;
+            struct ActorData *memberData = mPartyDataManage.FindOrLoadData(
+                memberParam->mActorNumber + 0x6b7, 3, 12, GetPartyActorBuffer(partySlot), 0xac00, 0, 0, 0, 0);
+            follower->SetData(memberData, GetPartyVramBlock(partySlot));
+            follower->mUnk_08 = gSaveData.GetPartyObjectId(i, party);
+            follower->mPokeParam = memberParam;
+            follower->Enable();
+            follower->SetPosition(GetPlayer(-1)->GetPosition());
+            follower->mHeightMotion.mBaseHeight = memberParam->mBaseHeight << 12;
+            follower->SetAnim(1, 0);
+            follower->SetFacingMode(1, NULL);
+            follower->SetFacingAngle(0x4000);
+            follower->SetTouchRect(memberParam->mBodyX, memberParam->mBodyY, memberParam->mBodyWidth,
+                                   memberParam->mBodyHeight);
+            follower->mPokemonId = pokemonId;
+            follower->mDrawImp.mPolygonId = 4;
+            follower->mTouchable.mPriority = 0x4000;
+            GetCompanions(-1)->AddFollower(follower);
+            SetPartyShadow(follower, party, memberParam);
         }
     }
     if (party != 0) {
         return;
     }
 
-    n = gSaveData.GetPartyNpcCount();
-    for (s32 i = 0; i < n; i++) {
-        p = (CFieldPokemon *) gFieldPartyNpcManage.AddActor(GetPartyNpc(i), FALSE);
+    memberCount = gSaveData.GetPartyNpcCount();
+    for (s32 i = 0; i < memberCount; i++) {
+        follower = (CFieldPokemon *) gFieldPartyNpcManage.AddActor(GetPartyNpc(i), FALSE);
 
-        if (p != NULL) {
-            struct ActorData *r;
+        if (follower != NULL) {
+            struct ActorData *npcData;
 
             if (gSaveData.GetBlock()->mPartyNpcIds[i] != 0x7fff) {
-                PartyNpcParam *c = gPartyNpcParamTable.GetEntry(gSaveData.GetBlock()->mPartyNpcIds[i]);
-                r = mPartyDataManage.FindOrLoadData(c->mActorNumber + 0x82c, 3, 12, GetPartyNpcActorBuffer(i),
+                PartyNpcParam *npcParam = gPartyNpcParamTable.GetEntry(gSaveData.GetBlock()->mPartyNpcIds[i]);
+                npcData =
+                    mPartyDataManage.FindOrLoadData(npcParam->mActorNumber + 0x82c, 3, 12, GetPartyNpcActorBuffer(i),
                                                     GetPartyNpcActorBufferSize(i), 0, 0, 0, 0);
             } else {
-                s32 e = gSaveData.GetPlayerSex() == 0 ? 0x6ac : 0x6a1;
-                r = mPartyDataManage.FindOrLoadData(e, 3, 12, GetPartyNpcActorBuffer(i), GetPartyNpcActorBufferSize(i),
-                                                    0, 0, 0, 0);
+                s32 playerFileId = gSaveData.GetPlayerSex() == 0 ? 0x6ac : 0x6a1;
+                npcData = mPartyDataManage.FindOrLoadData(playerFileId, 3, 12, GetPartyNpcActorBuffer(i),
+                                                          GetPartyNpcActorBufferSize(i), 0, 0, 0, 0);
             }
-            p->SetData(r, GetPartyNpcVramBlock(i));
-            p->mUnk_08 = gSaveData.GetBlock()->mPartyNpcObjectIds[i];
-            p->SetTouchFunction(gSaveData.GetBlock()->mPartyNpcNames[i]);
-            p->Enable();
-            p->SetPosition(GetPlayer(-1)->GetPosition());
-            p->SetAnim(1, 0);
-            p->SetFacingMode(1, NULL);
-            p->SetFacingAngle(0x4000);
-            ((CFieldNpc *) p)->SetTouchRect(-0x10, -0x20, 0x20, 0x30);
-            p->mDrawImp.mPolygonId = 3;
-            p->mTouchRect.mX = 0x7000;
+            follower->SetData(npcData, GetPartyNpcVramBlock(i));
+            follower->mUnk_08 = gSaveData.GetBlock()->mPartyNpcObjectIds[i];
+            follower->SetTouchFunction(gSaveData.GetBlock()->mPartyNpcNames[i]);
+            follower->Enable();
+            follower->SetPosition(GetPlayer(-1)->GetPosition());
+            follower->SetAnim(1, 0);
+            follower->SetFacingMode(1, NULL);
+            follower->SetFacingAngle(0x4000);
+            ((CFieldNpc *) follower)->SetTouchRect(-0x10, -0x20, 0x20, 0x30);
+            follower->mDrawImp.mPolygonId = 3;
+            follower->mTouchRect.mX = 0x7000;
             if (party == 1) {
-                p->mShadow.Disable();
+                follower->mShadow.Disable();
             } else {
-                p->ShowShadow();
+                follower->ShowShadow();
             }
         }
     }
@@ -2244,28 +2267,29 @@ s32 CFieldContext::UpdatePartyLoad() {
             mPartyLoadIndex = 0;
             ResetActorDataLoader(&mPartyLoader);
             if (mPartyLoadPartnerId >= 0) {
-                PokeParam *a = gPokeParamTable.GetEntry(mPartyLoadPartnerId);
-                s32 b = 3;
-                s32 c;
-                s32 d;
+                PokeParam *partnerParam = gPokeParamTable.GetEntry(mPartyLoadPartnerId);
+                s32 loadFlags = 3;
+                s32 bufferAddress;
+                s32 bufferSize;
                 if (mPartyLoadPartnerId == 107) {
-                    b |= 0x1c0000;
-                    c = GetPartnerActorBuffer();
-                    d = 0xb400;
+                    loadFlags |= 0x1c0000;
+                    bufferAddress = GetPartnerActorBuffer();
+                    bufferSize = 0xb400;
                 } else {
-                    if (a->mStartAnim >= 0) {
-                        b |= 8 << a->mStartAnim;
+                    if (partnerParam->mStartAnim >= 0) {
+                        loadFlags |= 8 << partnerParam->mStartAnim;
                     }
-                    if (a->mMainAnim >= 0) {
-                        b |= 8 << a->mMainAnim;
+                    if (partnerParam->mMainAnim >= 0) {
+                        loadFlags |= 8 << partnerParam->mMainAnim;
                     }
-                    if (a->mEndAnim >= 0) {
-                        b |= 8 << a->mEndAnim;
+                    if (partnerParam->mEndAnim >= 0) {
+                        loadFlags |= 8 << partnerParam->mEndAnim;
                     }
-                    c = GetPartyActorBuffer(0);
-                    d = GetPartyActorBufferSize() * 4;
+                    bufferAddress = GetPartyActorBuffer(0);
+                    bufferSize = GetPartyActorBufferSize() * 4;
                 }
-                mPartyLoader.StartLoad(&mPartyDataManage, a->mActorNumber + 0x6b7, b, 12, c, d, 0, 0, 0, 0);
+                mPartyLoader.StartLoad(&mPartyDataManage, partnerParam->mActorNumber + 0x6b7, loadFlags, 12,
+                                       bufferAddress, bufferSize, 0, 0, 0, 0);
                 mPartyLoadState = 2;
             } else {
                 mPartyLoadState = 3;
@@ -2273,48 +2297,51 @@ s32 CFieldContext::UpdatePartyLoad() {
             break;
         case 2:
             if (mPartyLoader.UpdateLoad()) {
-                PokeParam *a = gPokeParamTable.GetEntry(mPartyLoadPartnerId);
-                struct ActorData *b = mPartyLoader.mData;
+                PokeParam *partnerParam = gPokeParamTable.GetEntry(mPartyLoadPartnerId);
+                struct ActorData *partnerData = mPartyLoader.mData;
                 mPartnerPokemon->ResetPokemonFields();
                 GetCompanions(-1)->AddFollower(mPartnerPokemon);
                 GetCompanions(-1)->SetPartner(mPartnerPokemon);
-                mPartnerPokemon->SetData(b, GetPartnerVramBlock());
-                mPartnerPokemon->mPokeParam = a;
+                mPartnerPokemon->SetData(partnerData, GetPartnerVramBlock());
+                mPartnerPokemon->mPokeParam = partnerParam;
                 mPartnerPokemon->SetPosition(GetPlayer(-1)->GetPosition());
-                mPartnerPokemon->mHeightMotion.mBaseHeight = a->mBaseHeight << 12;
+                mPartnerPokemon->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
                 mPartnerPokemon->SetAnim(1, 0);
                 mPartnerPokemon->SetFacingMode(1, NULL);
                 mPartnerPokemon->SetFacingAngle(0x4000);
-                mPartnerPokemon->SetTouchRect(a->mBodyX, a->mBodyY, a->mBodyWidth, a->mBodyHeight);
+                mPartnerPokemon->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
+                                              partnerParam->mBodyHeight);
                 mPartnerPokemon->mPokemonId = mPartyLoadPartnerId;
                 mPartnerPokemon->mDrawImp.mPolygonId = 2;
                 mPartnerPokemon->mIsPartner = TRUE;
                 if (mPartyLoadParty == 1) {
                     mPartnerPokemon->mShadow.Disable();
                 } else {
-                    s32 c = (a->mShadowScale << 12) / 64;
-                    CFieldPokemon *d = mPartnerPokemon;
-                    d->mShadowScaleX = c;
-                    d->mShadowScaleY = c;
+                    s32 shadowScale = (partnerParam->mShadowScale << 12) / 64;
+                    CFieldPokemon *partner = mPartnerPokemon;
+                    partner->mShadowScaleX = shadowScale;
+                    partner->mShadowScaleY = shadowScale;
                     mPartnerPokemon->ShowShadow();
                 }
-                s32 d = a->mBodyWidth / 2 + 1;
-                s32 e = a->mBodyHeight / 2 + 1;
-                CFieldPartnerPokemonState *f = (CFieldPartnerPokemonState *) mPartnerPokemon->mState;
-                UpdatePartyLoad_inline(f, a->mBodyWidth / 2 + 1, a->mBodyHeight / 2 + 1);
-                s32 g = (a->mBodyWidth / 2 + 10) << 12;
-                s32 h = (a->mBodyHeight / 2 + 5) << 12;
-                f->mFollowOffsetX = -g;
-                f->mFollowOffsetY = -h;
-                f->mCollisionRadius = a->mCollisionRadius / 2 << 12;
+                s32 spotWidth = partnerParam->mBodyWidth / 2 + 1;
+                s32 spotHeight = partnerParam->mBodyHeight / 2 + 1;
+                CFieldPartnerPokemonState *partnerState = (CFieldPartnerPokemonState *) mPartnerPokemon->mState;
+                UpdatePartyLoad_inline(partnerState, partnerParam->mBodyWidth / 2 + 1,
+                                       partnerParam->mBodyHeight / 2 + 1);
+                s32 followX = (partnerParam->mBodyWidth / 2 + 10) << 12;
+                s32 followY = (partnerParam->mBodyHeight / 2 + 5) << 12;
+                partnerState->mFollowOffsetX = -followX;
+                partnerState->mFollowOffsetY = -followY;
+                partnerState->mCollisionRadius = partnerParam->mCollisionRadius / 2 << 12;
                 mPartyLoadState = 3;
             }
             break;
         case 3:
             if (mPartyLoadIndex < gSaveData.GetPartyCount(mPartyLoadParty)) {
                 mPartyLoadSlot = AllocPartySlot();
-                PokeParam *a = gPokeParamTable.GetEntry(gSaveData.GetPartyPokemonId(mPartyLoadIndex, mPartyLoadParty));
-                mPartyLoader.StartLoad(&mPartyDataManage, a->mActorNumber + 0x6b7, 3, 12,
+                PokeParam *memberParam =
+                    gPokeParamTable.GetEntry(gSaveData.GetPartyPokemonId(mPartyLoadIndex, mPartyLoadParty));
+                mPartyLoader.StartLoad(&mPartyDataManage, memberParam->mActorNumber + 0x6b7, 3, 12,
                                        GetPartyActorBuffer(mPartyLoadSlot), 0xac00, 0, 0, 0, 0);
                 mPartyLoadState = 4;
             } else if (mPartyLoadParty != 0) {
@@ -2326,49 +2353,51 @@ s32 CFieldContext::UpdatePartyLoad() {
             break;
         case 4:
             if (mPartyLoader.UpdateLoad()) {
-                s32 a = gSaveData.GetPartyPokemonId(mPartyLoadIndex, mPartyLoadParty);
-                PokeParam *b = gPokeParamTable.GetEntry(a);
-                struct ActorData *c = mPartyLoader.mData;
-                CFieldPokemon *d = gFieldPartyManage.AddActor(GetPartyPokemon(mPartyLoadSlot), FALSE);
-                d->ResetPokemonFields();
-                d->mIsPartyMember = TRUE;
-                d->SetData(c, GetPartyVramBlock(mPartyLoadSlot));
-                d->mUnk_08 = gSaveData.GetPartyObjectId(mPartyLoadIndex, mPartyLoadParty);
-                d->mPokeParam = b;
-                d->SetPosition(GetPlayer(-1)->GetPosition());
-                d->mHeightMotion.mBaseHeight = b->mBaseHeight << 12;
-                d->SetAnim(1, 0);
-                d->SetFacingMode(1, NULL);
-                d->SetFacingAngle(0x4000);
-                d->SetTouchRect(b->mBodyX, b->mBodyY, b->mBodyWidth, b->mBodyHeight);
-                d->mPokemonId = a;
-                d->mDrawImp.mPolygonId = 4;
-                GetCompanions(-1)->AddFollower(d);
+                s32 pokemonId = gSaveData.GetPartyPokemonId(mPartyLoadIndex, mPartyLoadParty);
+                PokeParam *pokeParam = gPokeParamTable.GetEntry(pokemonId);
+                struct ActorData *memberData = mPartyLoader.mData;
+                CFieldPokemon *member = gFieldPartyManage.AddActor(GetPartyPokemon(mPartyLoadSlot), FALSE);
+                member->ResetPokemonFields();
+                member->mIsPartyMember = TRUE;
+                member->SetData(memberData, GetPartyVramBlock(mPartyLoadSlot));
+                member->mUnk_08 = gSaveData.GetPartyObjectId(mPartyLoadIndex, mPartyLoadParty);
+                member->mPokeParam = pokeParam;
+                member->SetPosition(GetPlayer(-1)->GetPosition());
+                member->mHeightMotion.mBaseHeight = pokeParam->mBaseHeight << 12;
+                member->SetAnim(1, 0);
+                member->SetFacingMode(1, NULL);
+                member->SetFacingAngle(0x4000);
+                member->SetTouchRect(pokeParam->mBodyX, pokeParam->mBodyY, pokeParam->mBodyWidth,
+                                     pokeParam->mBodyHeight);
+                member->mPokemonId = pokemonId;
+                member->mDrawImp.mPolygonId = 4;
+                GetCompanions(-1)->AddFollower(member);
                 if (mPartyLoadParty == 1) {
-                    d->mShadow.Disable();
+                    member->mShadow.Disable();
                 } else {
-                    s32 e = (b->mShadowScale << 12) / 64;
-                    d->mShadowScaleX = e;
-                    d->mShadowScaleY = e;
-                    d->ShowShadow();
+                    s32 memberScale = (pokeParam->mShadowScale << 12) / 64;
+                    member->mShadowScaleX = memberScale;
+                    member->mShadowScaleY = memberScale;
+                    member->ShowShadow();
                 }
                 mPartyLoadIndex++;
                 mPartyLoadState = 3;
             }
             break;
         case 5: {
-            s32 a = mPartyLoadIndex;
-            if (a < gSaveData.GetPartyNpcCount()) {
-                SaveBlock *b = gSaveData.GetBlock();
-                if (b->mPartyNpcIds[a] != 0x7fff) {
-                    PartyNpcParam *c = gPartyNpcParamTable.GetEntry(b->mPartyNpcIds[a]);
-                    s32 d = GetPartyNpcActorBuffer(mPartyLoadIndex);
-                    mPartyLoader.StartLoad(&mPartyDataManage, c->mActorNumber + 0x82c, 3, 12, d,
+            s32 npcIndex = mPartyLoadIndex;
+            if (npcIndex < gSaveData.GetPartyNpcCount()) {
+                SaveBlock *saveBlock = gSaveData.GetBlock();
+                if (saveBlock->mPartyNpcIds[npcIndex] != 0x7fff) {
+                    PartyNpcParam *npcParam = gPartyNpcParamTable.GetEntry(saveBlock->mPartyNpcIds[npcIndex]);
+                    s32 npcBuffer = GetPartyNpcActorBuffer(mPartyLoadIndex);
+                    mPartyLoader.StartLoad(&mPartyDataManage, npcParam->mActorNumber + 0x82c, 3, 12, npcBuffer,
                                            GetPartyNpcActorBufferSize(mPartyLoadIndex), 0, 0, 0, 0);
                 } else {
-                    s32 c = (u8) b->mPlayerSex == 0 ? 0x6ac : 0x6a1;
-                    s32 d = GetPartyNpcActorBuffer(mPartyLoadIndex);
-                    mPartyLoader.StartLoad(&mPartyDataManage, c, 3, 12, d, GetPartyNpcActorBufferSize(a), 0, 0, 0, 0);
+                    s32 fileId = (u8) saveBlock->mPlayerSex == 0 ? 0x6ac : 0x6a1;
+                    s32 playerBuffer = GetPartyNpcActorBuffer(mPartyLoadIndex);
+                    mPartyLoader.StartLoad(&mPartyDataManage, fileId, 3, 12, playerBuffer,
+                                           GetPartyNpcActorBufferSize(npcIndex), 0, 0, 0, 0);
                 }
                 mPartyLoadState = 6;
             } else {
@@ -2378,19 +2407,20 @@ s32 CFieldContext::UpdatePartyLoad() {
         }
         case 6:
             if (mPartyLoader.UpdateLoad()) {
-                CFieldActor *a = (CFieldActor *) gFieldPartyNpcManage.AddActor(GetPartyNpc(mPartyLoadIndex), FALSE);
-                struct ActorData *b = mPartyLoader.mData;
-                a->SetData(b, GetPartyNpcVramBlock(mPartyLoadIndex));
-                a->mUnk_08 = gSaveData.GetBlock()->mPartyNpcObjectIds[mPartyLoadIndex];
-                a->SetTouchFunction(gSaveData.GetBlock()->mPartyNpcNames[mPartyLoadIndex]);
-                CFieldPlayer *c = GetPlayer(-1);
-                a->SetPosition(c->GetPosition());
-                a->SetAnim(1, 0);
-                a->SetFacingMode(1, NULL);
-                a->SetFacingAngle(0x4000);
-                ((CFieldNpc *) a)->SetTouchRect(-16, -32, 32, 48);
-                a->mDrawImp.mPolygonId = 3;
-                a->ShowShadow();
+                CFieldActor *npcActor =
+                    (CFieldActor *) gFieldPartyNpcManage.AddActor(GetPartyNpc(mPartyLoadIndex), FALSE);
+                struct ActorData *npcData = mPartyLoader.mData;
+                npcActor->SetData(npcData, GetPartyNpcVramBlock(mPartyLoadIndex));
+                npcActor->mUnk_08 = gSaveData.GetBlock()->mPartyNpcObjectIds[mPartyLoadIndex];
+                npcActor->SetTouchFunction(gSaveData.GetBlock()->mPartyNpcNames[mPartyLoadIndex]);
+                CFieldPlayer *player = GetPlayer(-1);
+                npcActor->SetPosition(player->GetPosition());
+                npcActor->SetAnim(1, 0);
+                npcActor->SetFacingMode(1, NULL);
+                npcActor->SetFacingAngle(0x4000);
+                ((CFieldNpc *) npcActor)->SetTouchRect(-16, -32, 32, 48);
+                npcActor->mDrawImp.mPolygonId = 3;
+                npcActor->ShowShadow();
                 mPartyLoadIndex++;
                 mPartyLoadState = 5;
             }
@@ -2475,13 +2505,13 @@ void CFieldContext::RestoreTargetObjects(BOOL skipsFlagged) {
 }
 
 void CFieldTargetObject::Disable() {
-    CActorEffect *v2;
+    CActorEffect *effect;
 
     mEnabled = 0;
-    for (s32 v1 = 0; v1 < 4; v1++) {
-        v2 = mEffects[v1];
-        if (v2) {
-            v2->StopEffect(0);
+    for (s32 effectIndex = 0; effectIndex < 4; effectIndex++) {
+        effect = mEffects[effectIndex];
+        if (effect) {
+            effect->StopEffect(0);
         }
     }
     mAreaShape.mFlags = mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
@@ -2640,10 +2670,10 @@ void CFieldContext::ClearPartySlots() {
 }
 
 s32 CFieldContext::AllocPartySlot() {
-    CFieldContext *c = this;
+    CFieldContext *context = this;
     for (s32 i = 0; i < 7; i++) {
-        if ((c->mPartySlotBits & (1 << i)) == 0) {
-            c->mPartySlotBits |= 1 << i;
+        if ((context->mPartySlotBits & (1 << i)) == 0) {
+            context->mPartySlotBits |= 1 << i;
             return i;
         }
     }
@@ -2820,7 +2850,7 @@ s32 CFieldContext::GetFramesPerUpdate() {
     return (u16) mFramesPerUpdate;
 }
 
-CActor *CFieldContext::GetPartnerPokemon(s32 a1) {
+CActor *CFieldContext::GetPartnerPokemon(s32 index) {
     return mPartnerPokemon;
 }
 
@@ -2836,6 +2866,6 @@ s32 CFieldContext::GetPacketCounter() {
     return 0;
 }
 
-CActor *CFieldContext::GetPlayerActor(s32 a1) {
+CActor *CFieldContext::GetPlayerActor(s32 index) {
     return mPlayer;
 }

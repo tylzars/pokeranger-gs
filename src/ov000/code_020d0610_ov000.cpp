@@ -8,207 +8,207 @@ extern u8 GetRomDifferValue[];
 extern u8 GetRomMatchValue[];
 
 s32 CheckListedConsoleStubBody(void) {
-    u8 *p = (u8 *) ((u32) &GetListedConsoleValue[0x1600] - 0x2c00);
+    u8 *code = (u8 *) ((u32) &GetListedConsoleValue[0x1600] - 0x2c00);
 
-    if (p[0x1600] != 0xf) {
+    if (code[0x1600] != 0xf) {
         return 0xbd3b;
     }
-    if (p[0x1601] != 0xc0) {
+    if (code[0x1601] != 0xc0) {
         return 0xbd3b;
     }
-    if (p[0x1602] != 0x8f) {
+    if (code[0x1602] != 0x8f) {
         return 0xbd3b;
     }
-    if (p[0x1603] != 0xe1) {
+    if (code[0x1603] != 0xe1) {
         return 0xbd3b;
     }
-    if (p[0x1604] != 0xc) {
+    if (code[0x1604] != 0xc) {
         return 0xbd3b;
     }
-    if (p[0x1605] != 0xc0) {
+    if (code[0x1605] != 0xc0) {
         return 0xbd3b;
     }
-    if (p[0x1606] != 0x1c) {
+    if (code[0x1606] != 0x1c) {
         return 0xbd3b;
     }
-    if (p[0x1607] != 0xe0) {
+    if (code[0x1607] != 0xe0) {
         return 0xbd3b;
     }
-    if (p[0x1608] != 0) {
+    if (code[0x1608] != 0) {
         return 0xbd3b;
     }
-    if (p[0x1609] != 0xc0) {
+    if (code[0x1609] != 0xc0) {
         return 0xbd3b;
     }
-    if (p[0x160a] != 0xa0) {
+    if (code[0x160a] != 0xa0) {
         return 0xbd3b;
     }
-    if (p[0x160b] != 3) {
+    if (code[0x160b] != 3) {
         return 0xbd3b;
     }
-    if (p[0x160c] != 0x1c) {
+    if (code[0x160c] != 0x1c) {
         return 0xbd3b;
     }
-    if (p[0x160d] != 0xc0) {
+    if (code[0x160d] != 0xc0) {
         return 0xbd3b;
     }
-    if (p[0x160e] != 0x8c) {
+    if (code[0x160e] != 0x8c) {
         return 0xbd3b;
     }
-    return p[0x160f] != 0x12 ? 0xbd3b : 0xb5b1;
+    return code[0x160f] != 0x12 ? 0xbd3b : 0xb5b1;
 }
 
 s32 CheckUnlistedConsoleStubBody(void) {
-    u8 *p = (u8 *) ((u32) &GetUnlistedConsoleValue[0x1600] - 0x2c00);
+    u8 *code = (u8 *) ((u32) &GetUnlistedConsoleValue[0x1600] - 0x2c00);
 
-    if (p[0x1600] != 0xf) {
+    if (code[0x1600] != 0xf) {
         return 0xb5b1;
     }
-    if (p[0x1601] != 0xc0) {
+    if (code[0x1601] != 0xc0) {
         return 0xb5b1;
     }
-    if (p[0x1602] != 0x8f) {
+    if (code[0x1602] != 0x8f) {
         return 0xb5b1;
     }
-    if (p[0x1603] != 0xe1) {
+    if (code[0x1603] != 0xe1) {
         return 0xb5b1;
     }
-    if (p[0x1604] != 0xc) {
+    if (code[0x1604] != 0xc) {
         return 0xb5b1;
     }
-    if (p[0x1605] != 0xc0) {
+    if (code[0x1605] != 0xc0) {
         return 0xb5b1;
     }
-    if (p[0x1606] != 0x1c) {
+    if (code[0x1606] != 0x1c) {
         return 0xb5b1;
     }
-    if (p[0x1607] != 0xe0) {
+    if (code[0x1607] != 0xe0) {
         return 0xb5b1;
     }
-    if (p[0x1608] != 0) {
+    if (code[0x1608] != 0) {
         return 0xb5b1;
     }
-    if (p[0x1609] != 0xc0) {
+    if (code[0x1609] != 0xc0) {
         return 0xb5b1;
     }
-    if (p[0x160a] != 0xa0) {
+    if (code[0x160a] != 0xa0) {
         return 0xb5b1;
     }
-    if (p[0x160b] != 3) {
+    if (code[0x160b] != 3) {
         return 0xb5b1;
     }
-    if (p[0x160c] != 0x1c) {
+    if (code[0x160c] != 0x1c) {
         return 0xb5b1;
     }
-    if (p[0x160d] != 0xc0) {
+    if (code[0x160d] != 0xc0) {
         return 0xb5b1;
     }
-    if (p[0x160e] != 0x8c) {
+    if (code[0x160e] != 0x8c) {
         return 0xb5b1;
     }
-    return p[0x160f] != 0x12 ? 0xb5b1 : 0xbd3b;
+    return code[0x160f] != 0x12 ? 0xb5b1 : 0xbd3b;
 }
 
 s32 CheckRomDifferStubBody(void) {
-    u8 *p = (u8 *) ((u32) &GetRomDifferValue[0x1600] - 0x2c00);
+    u8 *code = (u8 *) ((u32) &GetRomDifferValue[0x1600] - 0x2c00);
 
-    if (p[0x1600] != 0xf) {
+    if (code[0x1600] != 0xf) {
         return 0xbd3b;
     }
-    if (p[0x1601] != 0xc0) {
+    if (code[0x1601] != 0xc0) {
         return 0xbd3b;
     }
-    if (p[0x1602] != 0x8f) {
+    if (code[0x1602] != 0x8f) {
         return 0xbd3b;
     }
-    if (p[0x1603] != 0xe1) {
+    if (code[0x1603] != 0xe1) {
         return 0xbd3b;
     }
-    if (p[0x1604] != 0xc) {
+    if (code[0x1604] != 0xc) {
         return 0xbd3b;
     }
-    if (p[0x1605] != 0xc0) {
+    if (code[0x1605] != 0xc0) {
         return 0xbd3b;
     }
-    if (p[0x1606] != 0x1c) {
+    if (code[0x1606] != 0x1c) {
         return 0xbd3b;
     }
-    if (p[0x1607] != 0xe0) {
+    if (code[0x1607] != 0xe0) {
         return 0xbd3b;
     }
-    if (p[0x1608] != 0) {
+    if (code[0x1608] != 0) {
         return 0xbd3b;
     }
-    if (p[0x1609] != 0xc0) {
+    if (code[0x1609] != 0xc0) {
         return 0xbd3b;
     }
-    if (p[0x160a] != 0xa0) {
+    if (code[0x160a] != 0xa0) {
         return 0xbd3b;
     }
-    if (p[0x160b] != 3) {
+    if (code[0x160b] != 3) {
         return 0xbd3b;
     }
-    if (p[0x160c] != 0x1c) {
+    if (code[0x160c] != 0x1c) {
         return 0xbd3b;
     }
-    if (p[0x160d] != 0xc0) {
+    if (code[0x160d] != 0xc0) {
         return 0xbd3b;
     }
-    if (p[0x160e] != 0x8c) {
+    if (code[0x160e] != 0x8c) {
         return 0xbd3b;
     }
-    return p[0x160f] != 0x12 ? 0xbd3b : 0xb5b1;
+    return code[0x160f] != 0x12 ? 0xbd3b : 0xb5b1;
 }
 
 s32 CheckRomMatchStubBody(void) {
-    u8 *p = (u8 *) ((u32) &GetRomMatchValue[0x1600] - 0x2c00);
+    u8 *code = (u8 *) ((u32) &GetRomMatchValue[0x1600] - 0x2c00);
 
-    if (p[0x1600] != 0xf) {
+    if (code[0x1600] != 0xf) {
         return 0xb5b1;
     }
-    if (p[0x1601] != 0xc0) {
+    if (code[0x1601] != 0xc0) {
         return 0xb5b1;
     }
-    if (p[0x1602] != 0x8f) {
+    if (code[0x1602] != 0x8f) {
         return 0xb5b1;
     }
-    if (p[0x1603] != 0xe1) {
+    if (code[0x1603] != 0xe1) {
         return 0xb5b1;
     }
-    if (p[0x1604] != 0xc) {
+    if (code[0x1604] != 0xc) {
         return 0xb5b1;
     }
-    if (p[0x1605] != 0xc0) {
+    if (code[0x1605] != 0xc0) {
         return 0xb5b1;
     }
-    if (p[0x1606] != 0x1c) {
+    if (code[0x1606] != 0x1c) {
         return 0xb5b1;
     }
-    if (p[0x1607] != 0xe0) {
+    if (code[0x1607] != 0xe0) {
         return 0xb5b1;
     }
-    if (p[0x1608] != 0) {
+    if (code[0x1608] != 0) {
         return 0xb5b1;
     }
-    if (p[0x1609] != 0xc0) {
+    if (code[0x1609] != 0xc0) {
         return 0xb5b1;
     }
-    if (p[0x160a] != 0xa0) {
+    if (code[0x160a] != 0xa0) {
         return 0xb5b1;
     }
-    if (p[0x160b] != 3) {
+    if (code[0x160b] != 3) {
         return 0xb5b1;
     }
-    if (p[0x160c] != 0x1c) {
+    if (code[0x160c] != 0x1c) {
         return 0xb5b1;
     }
-    if (p[0x160d] != 0xc0) {
+    if (code[0x160d] != 0xc0) {
         return 0xb5b1;
     }
-    if (p[0x160e] != 0x8c) {
+    if (code[0x160e] != 0x8c) {
         return 0xb5b1;
     }
-    return p[0x160f] != 0x12 ? 0xb5b1 : 0xbd3b;
+    return code[0x160f] != 0x12 ? 0xb5b1 : 0xbd3b;
 }
 
 // clang-format off

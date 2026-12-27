@@ -176,21 +176,21 @@ void CCaptureCommandManage::ProcessFrame() {
     CopyData();
 }
 
-static inline CCapturePlayer *HandleLinePairs_inline(CCapturePlayer **a) {
-    for (s32 b = 0; b < 4; b++) {
-        CCapturePlayer *c = a[b];
-        if (c != NULL && c->mKind == 1) {
-            return c;
+static inline CCapturePlayer *HandleLinePairs_inline(CCapturePlayer **players) {
+    for (s32 i = 0; i < 4; i++) {
+        CCapturePlayer *player = players[i];
+        if (player != NULL && player->mKind == 1) {
+            return player;
         }
     }
     return NULL;
 }
 
-static inline CCapturePlayer *HandleLinePairs_inline2(CCapturePlayer **a, u32 b) {
-    for (s32 c = 0; c < 4; c++) {
-        CCapturePlayer *d = a[c];
-        if (d != NULL && d->mKind != 0 && b == d->mPlayerIndex) {
-            return d;
+static inline CCapturePlayer *HandleLinePairs_inline2(CCapturePlayer **players, u32 playerIndex) {
+    for (s32 i = 0; i < 4; i++) {
+        CCapturePlayer *player = players[i];
+        if (player != NULL && player->mKind != 0 && playerIndex == player->mPlayerIndex) {
+            return player;
         }
     }
     return NULL;
@@ -204,22 +204,24 @@ static inline void HandleLinePairs_inline3(u8 a, u8 *b) {
     }
 }
 
-static inline void HandleLinePairs_inline4(CCaptureCommandManage *a, s32 e, s32 k, s32 l, s32 i, s32 j,
-                                           CCapturePlayer *g, CCapturePlayer *h) {
-    if (g->mLinkedPlayer == NULL && h->mLinkedPlayer == NULL) {
-        if (g->mStylerLine.CLineBase::mPointCount != 0 && h->mStylerLine.CLineBase::mPointCount != 0 &&
-            k == g->mLineSerial && l == h->mLineSerial) {
-            struct CaptureCommand v;
-            v.mCommand = 0x84;
-            v.mTarget = i;
-            v.mArgs.mBytes[0] = j;
-            a->DispatchCommand(&v, 1);
-        } else if (e == i) {
-            if (k == g->mLineSerial && g->mStylerLine.CLineBase::mPointCount != 0) {
-                ClearCaptureLine(g);
+static inline void HandleLinePairs_inline4(CCaptureCommandManage *commandManage, s32 playerIndex, s32 firstSerial,
+                                           s32 secondSerial, s32 firstIndex, s32 secondIndex, CCapturePlayer *first,
+                                           CCapturePlayer *second) {
+    if (first->mLinkedPlayer == NULL && second->mLinkedPlayer == NULL) {
+        if (first->mStylerLine.CLineBase::mPointCount != 0 && second->mStylerLine.CLineBase::mPointCount != 0 &&
+            firstSerial == first->mLineSerial && secondSerial == second->mLineSerial) {
+            struct CaptureCommand command;
+            command.mCommand = 0x84;
+            command.mTarget = firstIndex;
+            command.mArgs.mBytes[0] = secondIndex;
+            commandManage->DispatchCommand(&command, 1);
+        } else if (playerIndex == firstIndex) {
+            if (firstSerial == first->mLineSerial && first->mStylerLine.CLineBase::mPointCount != 0) {
+                ClearCaptureLine(first);
             }
-        } else if (e == j && l == h->mLineSerial && h->mStylerLine.CLineBase::mPointCount != 0) {
-            ClearCaptureLine(h);
+        } else if (playerIndex == secondIndex && secondSerial == second->mLineSerial &&
+                   second->mStylerLine.CLineBase::mPointCount != 0) {
+            ClearCaptureLine(second);
         }
     }
 }
@@ -371,7 +373,7 @@ BOOL CCaptureCommandManage::IsPlayerCommandTaken(s32 playerIndex) {
     return FALSE;
 }
 
-void CCaptureCommandManage::StoreCommand(void *message, s32 a2) {
+void CCaptureCommandManage::StoreCommand(void *message, s32 flag) {
     struct CaptureCommand *command = (CaptureCommand *) message;
     CapturePokemonRecord *pokemonRecord;
     s32 serial;
@@ -425,7 +427,8 @@ void CCaptureCommandManage::StoreCommand(void *message, s32 a2) {
     mPendingCommand = command->mCommand;
 }
 
-void CCaptureCommandManage::StoreLineHit(s32 pokemonIndex, s32 hitFlags, s32 power, s32 a4, u8 combo, u8 lineValue) {
+void CCaptureCommandManage::StoreLineHit(s32 pokemonIndex, s32 hitFlags, s32 power, s32 unused, u8 combo,
+                                         u8 lineValue) {
     CCapturePokemonManage *pokemonManage;
     CapturePokemonRecord *record;
     CCapturePokemon *pokemon;

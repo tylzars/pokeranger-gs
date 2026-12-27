@@ -175,7 +175,7 @@ void CFieldScene::LoadResource() {
         ChangeState(7);
         saveData->ClearNextScriptFunction();
     } else if (mPrevSceneId == SCENE_ID_SIGN) {
-        s32 v;
+        s32 signValue;
         switch (gSignSceneData.GetSignIndex()) {
             case 0:
             case 1:
@@ -184,8 +184,8 @@ void CFieldScene::LoadResource() {
                 isRideAfterSign = TRUE;
                 break;
             case 3:
-                v = gSignSceneData.GetSignScore();
-                gSaveData.GetBlock()->mRideScore = v;
+                signValue = gSignSceneData.GetSignScore();
+                gSaveData.GetBlock()->mRideScore = signValue;
                 mContext->SetScriptFunction("sRideRatys", FALSE, 0);
                 ChangeState(7);
                 break;
@@ -194,16 +194,16 @@ void CFieldScene::LoadResource() {
                 break;
             default:
                 if (gSignSceneData.GetSignIndex() >= 10) {
-                    char j[32];
-                    v = gSignSceneData.GetSignIndex() - 10;
-                    OS_SPrintf(j, "sSecSign%02d", v);
-                    mContext->SetScriptFunction(j, FALSE, 0);
+                    char functionName[32];
+                    signValue = gSignSceneData.GetSignIndex() - 10;
+                    OS_SPrintf(functionName, "sSecSign%02d", signValue);
+                    mContext->SetScriptFunction(functionName, FALSE, 0);
                     ChangeState(7);
                 } else if (gSignSceneData.GetSignIndex() >= 5) {
-                    char k[32];
-                    v = gSignSceneData.GetSignIndex() - 5;
-                    OS_SPrintf(k, "sLegSign%02d", v);
-                    mContext->SetScriptFunction(k, FALSE, 0);
+                    char functionName[32];
+                    signValue = gSignSceneData.GetSignIndex() - 5;
+                    OS_SPrintf(functionName, "sLegSign%02d", signValue);
+                    mContext->SetScriptFunction(functionName, FALSE, 0);
                     ChangeState(7);
                 } else {
                     mContext->SetScriptFunction("sRetNoSign", FALSE, 0);
@@ -276,7 +276,7 @@ void CFieldScene::LoadResource() {
 
     CFieldWildPokemonManage *wildPokemons;
     CFieldActorManage *targetObjects;
-    u32 q;
+    u32 index;
     CFieldActorManage *npcs;
     wildPokemons = mContext->mWildPokemonManage;
     npcs = mContext->mNpcManage;
@@ -293,11 +293,11 @@ void CFieldScene::LoadResource() {
         saveData->ResetMapState();
         mContext->mMapEventScript.RunEnter();
         gSaveData.GetBlock()->mHasMapState = TRUE;
-        for (s32 q = 0; q < 4; q++) {
-            for (s32 r = 0; r < saveData->GetPartyCount(q); r++) {
-                u32 s = saveData->GetPartyObjectId(r, q);
-                if (((s >> 16) & 0xfff) == gSaveData.GetBlock()->mMapId) {
-                    gSaveData.GetBlock()->mDisabledWildPokemonBits |= 1 << (s & 0xffff);
+        for (s32 index = 0; index < 4; index++) {
+            for (s32 r = 0; r < saveData->GetPartyCount(index); r++) {
+                u32 objectId = saveData->GetPartyObjectId(r, index);
+                if (((objectId >> 16) & 0xfff) == gSaveData.GetBlock()->mMapId) {
+                    gSaveData.GetBlock()->mDisabledWildPokemonBits |= 1 << (objectId & 0xffff);
                 }
             }
         }
@@ -305,34 +305,34 @@ void CFieldScene::LoadResource() {
     } else {
         mContext->mMapEventScript.RunReturn();
         mContext->RestoreWildPokemonStates();
-        for (q = 0; q < npcs->mActorCount; q++) {
-            CActor *r = npcs->GetActor(q);
-            if (r != NULL) {
-                if (gSaveData.GetBlock()->IsNpcEnabled(q)) {
-                    r->Enable();
+        for (index = 0; index < npcs->mActorCount; index++) {
+            CActor *actor = npcs->GetActor(index);
+            if (actor != NULL) {
+                if (gSaveData.GetBlock()->IsNpcEnabled(index)) {
+                    actor->Enable();
                 } else {
-                    r->Disable();
+                    actor->Disable();
                 }
             }
         }
-        for (q = 0; q < targetObjects->mActorCount; q++) {
-            CActor *r = targetObjects->GetActor(q);
-            if (r != NULL) {
-                r->SetPosition(saveData->GetStoredTargetObjectPosition(q));
+        for (index = 0; index < targetObjects->mActorCount; index++) {
+            CActor *actor = targetObjects->GetActor(index);
+            if (actor != NULL) {
+                actor->SetPosition(saveData->GetStoredTargetObjectPosition(index));
             }
         }
     }
-    for (s32 q = 0; q < 32; q++) {
-        if (gSaveData.GetBlock()->IsWildPokemonDisabled(q)) {
-            CActor *r = wildPokemons->GetActor(q);
-            if (r != NULL) {
-                r->Disable();
+    for (s32 index = 0; index < 32; index++) {
+        if (gSaveData.GetBlock()->IsWildPokemonDisabled(index)) {
+            CActor *actor = wildPokemons->GetActor(index);
+            if (actor != NULL) {
+                actor->Disable();
             }
         }
-        if (gSaveData.GetBlock()->IsWildPokemonIconCleared(q)) {
-            CActor *r = wildPokemons->GetActor(q);
-            if (r != NULL) {
-                ((CFieldPokemon *) r)->ClearIconCode();
+        if (gSaveData.GetBlock()->IsWildPokemonIconCleared(index)) {
+            CActor *actor = wildPokemons->GetActor(index);
+            if (actor != NULL) {
+                ((CFieldPokemon *) actor)->ClearIconCode();
             }
         }
     }
@@ -537,9 +537,9 @@ void CFieldScene::Draw() {
     BOOL showsTime;
     s32 time;
     s32 timerStatus;
-    CActorManage *v6 = &gTutorialManage;
+    CActorManage *tutorialManage = &gTutorialManage;
 
-    v6->Draw();
+    tutorialManage->Draw();
     context = mContext;
     if (context->mFramesPerUpdate != 1) {
         frameCount = context->mUpdateCount;
@@ -595,7 +595,7 @@ void CFieldScene::UpdateAfterDraw() {
     mContext->UpdateAfterSwap();
 }
 
-void CFieldScene::UpdateAfterVBlank(s32 a1) {
+void CFieldScene::UpdateAfterVBlank(s32 unused) {
     CFieldContext *context;
 
     gMessageWindow.ArrangeText();
@@ -624,9 +624,9 @@ void SetCaptureToFieldPCreator(void) {
     SetSceneCreator(gGameSystem.mSceneManage, (CScene * (*) (s32)) CreateSceneWithCaptureToFieldP);
 }
 
-void RestoreSceneCreator(s32 a0, CScene *(*a1)(s32)) {
-    a1 = (CScene * (*) (s32))(data_020b4d94 ? *data_020b4d94 : 0);
-    SetSceneCreator(gGameSystem.mSceneManage, a1);
+void RestoreSceneCreator(s32 unused, CScene *(*creator)(s32)) {
+    creator = (CScene * (*) (s32))(data_020b4d94 ? *data_020b4d94 : 0);
+    SetSceneCreator(gGameSystem.mSceneManage, creator);
 }
 
 void FieldCamera::Init() {

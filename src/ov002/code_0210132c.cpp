@@ -760,11 +760,11 @@ static inline s32 UpdateRide0_inline3(s32 a, s32 b) {
     return ((s64) a << 12) / b;
 }
 
-static inline void UpdateRide0_inline4(Vec2 &c, const Vec2 &a, const Vec2 &b) {
-    s32 d = a.mX - b.mX;
-    s32 e = a.mY - b.mY;
-    c.mX = d;
-    c.mY = e;
+static inline void UpdateRide0_inline4(Vec2 &result, const Vec2 &left, const Vec2 &right) {
+    s32 deltaX = left.mX - right.mX;
+    s32 deltaY = left.mY - right.mY;
+    result.mX = deltaX;
+    result.mY = deltaY;
 }
 
 static inline struct RideJumpPoint *UpdateRide0_inline5(CFieldContext *a, u16 b) {
@@ -1271,8 +1271,8 @@ void CFieldPlayerControl::MoveByInertia(BOOL a1, CFieldContext *a2, Vec2 *a3, s3
     }
 }
 
-static inline s32 UpdateCameraOffset_inline(s32 a0, s32 a1) {
-    return ((s64) a0 << 12) / (s64) a1;
+static inline s32 UpdateCameraOffset_inline(s32 numerator, s32 denominator) {
+    return ((s64) numerator << 12) / (s64) denominator;
 }
 
 void CFieldPlayerControl::UpdateCameraOffset(CFieldContext *context, struct Vec2 *move, s32 cameraSpeed) {

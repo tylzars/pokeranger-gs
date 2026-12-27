@@ -38,8 +38,8 @@ static inline BOOL IsPaletteFileLoaded(struct ObjFiles *files) {
     return files->mPaletteFile.mFileLoadState == 5;
 }
 
-static inline void UpdateSetup_inline2(struct ObjFiles *a0) {
-    DC_FlushRange(a0->mCharFile.GetRawData(), a0->mCharFile.GetDataSize());
+static inline void UpdateSetup_inline2(struct ObjFiles *files) {
+    DC_FlushRange(files->mCharFile.GetRawData(), files->mCharFile.GetDataSize());
 }
 
 BOOL PartyAssistMenu::UpdateSetup() {
@@ -229,11 +229,11 @@ void PartyAssistMenu::CloseIfOpen() {
     Close();
 }
 
-static inline BOOL GetTouchedItem_inline(PartyAssistMenuItem *a0, s32 a1, s32 a2) {
-    s32 x = a0->mX;
-    s32 y = a0->mY;
+static inline BOOL GetTouchedItem_inline(PartyAssistMenuItem *item, s32 touchX, s32 touchY) {
+    s32 x = item->mX;
+    s32 y = item->mY;
 
-    return a1 >= x && a1 < x + 0x1e000 && a2 >= y && a2 < y + 0x28000;
+    return touchX >= x && touchX < x + 0x1e000 && touchY >= y && touchY < y + 0x28000;
 }
 
 s32 PartyAssistMenu::GetTouchedItem(s32 touchX, s32 touchY) {

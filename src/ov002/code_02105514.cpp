@@ -65,18 +65,18 @@ static inline BOOL Contains(FieldEventRect *rect, Vec2 *point) {
     return FALSE;
 }
 BOOL UpdateEventRect(FieldEventRect *rect, CFieldContext *context, Vec2 *point) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
+    s32 unusedFourth;
     BOOL isInside;
     s32 state;
     struct ScriptBlock *block;
     s32 currentState;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+    s32 unusedFifth;
+    s32 unusedSixth;
+    s32 unusedSeventh;
+    s32 unusedEighth;
     BOOL isStillInside;
     char functionName[12];
 

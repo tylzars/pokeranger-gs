@@ -492,8 +492,8 @@ void CCaptureUpperNormalScreen::UpdateIntro() {
 void CCaptureUpperNormalScreen::UpdateNumbers() {
     CCapturePokemon *pokemon;
     s32 hundredths;
-    s32 v4;
-    s32 v3;
+    s32 lowPair;
+    s32 highPair;
     s32 value;
     ActorIterator iterator;
 
@@ -519,34 +519,34 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
     mCaptureFrames = mContext->mCaptureFrames;
     value = mCaptureFrames;
     hundredths = value % 60 * 100 / 60;
-    v4 = value / 60 % 60;
-    v3 = value / 60 / 60;
-    if (v3 > 99) {
-        v3 = 99;
-        v4 = 59;
+    lowPair = value / 60 % 60;
+    highPair = value / 60 / 60;
+    if (highPair > 99) {
+        highPair = 99;
+        lowPair = 59;
         hundredths = 99;
     }
     mMenuManager.SetButtonAnimation(1, 0x17, hundredths % 10 + 0xe);
     mMenuManager.SetButtonAnimation(1, 0x16, hundredths / 10 + 0xe);
-    mMenuManager.SetButtonAnimation(1, 0x15, v4 % 10);
-    mMenuManager.SetButtonAnimation(1, 0x14, v4 / 10);
-    mMenuManager.SetButtonAnimation(1, 0x13, v3 % 10);
-    mMenuManager.SetButtonAnimation(1, 0x12, v3 / 10);
+    mMenuManager.SetButtonAnimation(1, 0x15, lowPair % 10);
+    mMenuManager.SetButtonAnimation(1, 0x14, lowPair / 10);
+    mMenuManager.SetButtonAnimation(1, 0x13, highPair % 10);
+    mMenuManager.SetButtonAnimation(1, 0x12, highPair / 10);
     if (mUnk_24e4 == 0 && mPlayer->mStats.mTookDamage != FALSE) {
         mMenuManager.SetButtonVisible(1, 8, TRUE);
     }
     value = mPlayer->mStats.mShortestLoopFrames;
     mShortestLoopFrames = value;
-    v4 = value % 60 * 100 / 60;
-    v3 = value / 60;
-    if (v3 > 59) {
-        v3 = 59;
-        v4 = 99;
+    lowPair = value % 60 * 100 / 60;
+    highPair = value / 60;
+    if (highPair > 59) {
+        highPair = 59;
+        lowPair = 99;
     }
-    mMenuManager.SetButtonAnimation(1, 0x1f, v4 % 10 + 0xe);
-    mMenuManager.SetButtonAnimation(1, 0x1e, v4 / 10 + 0xe);
-    mMenuManager.SetButtonAnimation(1, 0x1d, v3 % 10);
-    mMenuManager.SetButtonAnimation(1, 0x1c, v3 / 10);
+    mMenuManager.SetButtonAnimation(1, 0x1f, lowPair % 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, 0x1e, lowPair / 10 + 0xe);
+    mMenuManager.SetButtonAnimation(1, 0x1d, highPair % 10);
+    mMenuManager.SetButtonAnimation(1, 0x1c, highPair / 10);
     mHighestComboCount = mPlayer->mStats.mHighestCombo;
     mMenuManager.SetButtonAnimation(1, 0x22, mHighestComboCount % 10);
     mMenuManager.SetButtonAnimation(1, 0x21, mHighestComboCount / 10);

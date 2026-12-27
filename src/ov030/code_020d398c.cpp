@@ -100,7 +100,7 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
     CSignMemoNewState *self = this;
     CSignMemoContext *memoContext = context;
     class ScreenFaders *fader;
-    s32 v2;
+    s32 stepOrNextState;
     s32 isFading;
     s32 pointCount;
     s32 unused5;
@@ -115,8 +115,8 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
 
     fader = &gScreenFaders;
     self->CSignMemoInputState::Proc(memoContext, elapsed);
-    v2 = self->mState;
-    switch (v2) {
+    stepOrNextState = self->mState;
+    switch (stepOrNextState) {
         case SIGN_MEMO_STEP_SHOW_RESULT:
             isFading = fader->IsFading(0);
             if (isFading != 0) {
@@ -183,10 +183,10 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
             self->mState = SIGN_MEMO_STEP_EXIT;
             return;
         case SIGN_MEMO_STEP_EXIT:
-            v2 = fader->IsFading(0);
-            if (v2 == 0) {
-                v2 = SIGN_MEMO_STATE_LIST;
-                memoContext->mNextState = v2;
+            stepOrNextState = fader->IsFading(0);
+            if (stepOrNextState == 0) {
+                stepOrNextState = SIGN_MEMO_STATE_LIST;
+                memoContext->mNextState = stepOrNextState;
             }
             break;
     }

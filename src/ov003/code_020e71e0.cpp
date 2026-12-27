@@ -87,8 +87,9 @@ void CCaptureCircle::ComputeBounds() {
     obj->mBoundsHeight = y1 - y0;
 }
 
-static inline BOOL ContainsPoint_inline(s32 *a0, struct Vec2 *a1) {
-    if (a1->mX >= a0[0] && a1->mX < a0[0] + a0[2] && a1->mY >= a0[1] && a1->mY < a0[1] + a0[3]) {
+static inline BOOL ContainsPoint_inline(s32 *bounds, struct Vec2 *point) {
+    if (point->mX >= bounds[0] && point->mX < bounds[0] + bounds[2] && point->mY >= bounds[1] &&
+        point->mY < bounds[1] + bounds[3]) {
         return 1;
     }
     return 0;
@@ -98,13 +99,13 @@ BOOL CCaptureCircle::ContainsPoint(struct Vec2 *point) {
     if (!ContainsPoint_inline(&mBoundsLeft, point)) {
         return FALSE;
     }
-    s32 n = 0;
+    s32 crossingCount = 0;
     for (u32 i = 0; i < mSegmentCount; i++) {
         if (DoesLeftRayIntersectSegment(*point, mSegments[i]) != FALSE) {
-            n++;
+            crossingCount++;
         }
     }
-    return (n & 1) != 0;
+    return (crossingCount & 1) != 0;
 }
 
 void CCaptureCircle::AddToRenderer() {
@@ -126,19 +127,19 @@ void CCaptureCircle::SubmitDraw(IDrawableListener *listener) {
     SetPolygonAttr(0, 0, 3, mPolygonId, mAlpha, 0);
     G3_Color(mColor);
     G3_Begin(2);
-    struct LineSegment *p = mSegments;
-    struct Vec2 *d = mSegmentSinCos;
-    s32 dy = d[0].mY;
-    s32 dx = d[0].mX;
-    G3_Vtx((p[0].mStart.mX + (dx << 1)) >> 0xc, (p[0].mStart.mY - (dy << 1)) >> 0xc, 0);
-    G3_VtxXY((p[0].mStart.mX - (dx << 1)) >> 0xc, (p[0].mStart.mY + (dy << 1)) >> 0xc);
+    struct LineSegment *segments = mSegments;
+    struct Vec2 *segmentSinCos = mSegmentSinCos;
+    s32 dy = segmentSinCos[0].mY;
+    s32 dx = segmentSinCos[0].mX;
+    G3_Vtx((segments[0].mStart.mX + (dx << 1)) >> 0xc, (segments[0].mStart.mY - (dy << 1)) >> 0xc, 0);
+    G3_VtxXY((segments[0].mStart.mX - (dx << 1)) >> 0xc, (segments[0].mStart.mY + (dy << 1)) >> 0xc);
     for (u32 i = 0; i < (dx = mSegmentCount); i++) {
-        struct LineSegment *q = &mSegments[i];
-        struct Vec2 *t = &mSegmentSinCos[i];
-        s32 ey = t->mY;
-        u32 ex = t->mX;
-        G3_VtxXY((q->mEnd.mX + (ex << 1)) >> 0xc, (q->mEnd.mY - (ey << 1)) >> 0xc);
-        G3_VtxXY((q->mEnd.mX - (ex * 2)) >> 0xc, (q->mEnd.mY + (ey << 1)) >> 0xc);
+        struct LineSegment *segment = &mSegments[i];
+        struct Vec2 *sinCos = &mSegmentSinCos[i];
+        s32 ey = sinCos->mY;
+        u32 ex = sinCos->mX;
+        G3_VtxXY((segment->mEnd.mX + (ex << 1)) >> 0xc, (segment->mEnd.mY - (ey << 1)) >> 0xc);
+        G3_VtxXY((segment->mEnd.mX - (ex * 2)) >> 0xc, (segment->mEnd.mY + (ey << 1)) >> 0xc);
     }
     G3_End();
     if (listener) {

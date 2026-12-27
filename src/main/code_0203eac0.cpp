@@ -116,7 +116,7 @@ BOOL CFieldCaptureLine::ExtendTo(s32 targetX, s32 targetY) {
     s32 dirY;
     s32 stepCount;
     s32 i;
-    s32 v9;
+    s32 unused;
 
     if (mPointCount == 0) {
         return AddPoint(targetX, targetY);

@@ -111,10 +111,10 @@ void CWaterEnemyObject::UpdateMoveByDistance() {
     mMover.mGoal.mY = position.mY;
 }
 
-static inline void s3a60(CWaterEnemyObject *a0, s32 x, s32 y) {
-    a0->mMover.mMoveKind = MOVER_KIND_INSTANT;
-    a0->mMover.mGoal.mX = x;
-    a0->mMover.mGoal.mY = y;
+static inline void s3a60(CWaterEnemyObject *object, s32 x, s32 y) {
+    object->mMover.mMoveKind = MOVER_KIND_INSTANT;
+    object->mMover.mGoal.mX = x;
+    object->mMover.mGoal.mY = y;
 }
 void CWaterEnemyObject::UpdateMoveToX() {
     s32 y;

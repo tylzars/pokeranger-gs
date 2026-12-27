@@ -206,43 +206,43 @@ void CFieldTargetObject::OnCollision(CFieldActor *other, s32 arg) {
     other->OnCollision(this, arg);
 }
 
-void CFieldTargetObject::SetPlacementData(s32 kind, s32 a2, s32 value2, u16 value3, u16 value4, u16 value5) {
+void CFieldTargetObject::SetPlacementData(s32 kind, s32 value1OrFlag, s32 value2, u16 value3, u16 value4, u16 value5) {
     s32 flags;
     CActor *shadow;
     s32 secondFlags;
     CActor *secondShadow;
 
     mKind = kind;
-    mPlacementValue1 = a2;
+    mPlacementValue1 = value1OrFlag;
     mPlacementValue2 = value2;
     mPlacementValue3 = value3;
     mPlacementValue4 = value4;
     mPlacementValue5 = value5;
-    a2 = (mParamFlags & 1) != 0;
+    value1OrFlag = (mParamFlags & 1) != 0;
     if (mEnabled != 0) {
         flags = mAreaShape.mFlags;
-        if (a2 != 0) {
+        if (value1OrFlag != 0) {
             mAreaShape.mFlags = flags | FIELD_SHAPE_ENABLED;
         } else {
             mAreaShape.mFlags = flags & ~FIELD_SHAPE_ENABLED;
         }
     }
-    mIsAreaShapeEnabled = a2;
+    mIsAreaShapeEnabled = value1OrFlag;
     if ((mParamFlags & 2) != 0) {
         mSortOffsetY = -0x200;
         shadow = &mShadow;
         shadow->Disable();
     }
-    a2 = (mParamFlags & 4) != 0;
+    value1OrFlag = (mParamFlags & 4) != 0;
     if (mEnabled != 0) {
         secondFlags = mBlockShape.mFlags;
-        if (a2 != 0) {
+        if (value1OrFlag != 0) {
             mBlockShape.mFlags = secondFlags | FIELD_SHAPE_ENABLED;
         } else {
             mBlockShape.mFlags = secondFlags & ~FIELD_SHAPE_ENABLED;
         }
     }
-    mIsBlockShapeEnabled = a2;
+    mIsBlockShapeEnabled = value1OrFlag;
     if ((mParamFlags & 8) == 0) {
         return;
     }
@@ -392,7 +392,7 @@ s32 CFieldTargetObject::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
     return 0;
 }
 
-s32 CFieldTargetObject::OnTouchHeld(CFieldContext *context, s32 a2, s32 a3) {
+s32 CFieldTargetObject::OnTouchHeld(CFieldContext *context, s32 x, s32 y) {
     struct TargetObjectParam *param;
     CFieldPokemon *pokemon;
     struct PokeParam *pokeParam;

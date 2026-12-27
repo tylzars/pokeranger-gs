@@ -149,10 +149,10 @@ const s32 gStationedFileCounts[2] = {0xd, 0xa};
 
 void CFieldStationedActorDataManage::LoadStationedData(s32 tableIndex) {
     u32 count;
-    u32 v3;
-    struct Vec2 *v4;
+    u32 unused;
+    struct Vec2 *unusedSecond;
     ActorData *data;
-    s32 v6;
+    s32 unusedThird;
 
     mShadowData = NULL;
     if (tableIndex < 0) {

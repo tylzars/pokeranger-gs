@@ -166,13 +166,14 @@ struct SkyCircleTriggerSyscallArgs {
     /* 14 */ s32 mFunctionName;
 };
 
-static inline void AddSkyCircleTriggerSyscall_inline(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Vec3 b0;
+static inline void AddSkyCircleTriggerSyscall_inline(s32 triggerId, s32 centerX, s32 centerY, s32 centerZ, s32 radius,
+                                                     s32 scriptIndex) {
+    struct Vec3 center;
 
-    b0.x = a1;
-    b0.y = a2;
-    b0.z = a3;
-    gCurrentSkyContext->mAreaTriggers->AddCircle(a0, b0, a4, a5);
+    center.x = centerX;
+    center.y = centerY;
+    center.z = centerZ;
+    gCurrentSkyContext->mAreaTriggers->AddCircle(triggerId, center, radius, scriptIndex);
 }
 
 static inline void AddAreaCircle(s32 index, s32 x, s32 y, s32 z, BOOL isInverted, s32 functionName) {

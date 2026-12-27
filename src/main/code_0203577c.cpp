@@ -240,18 +240,18 @@ void CEnvEffectVolcano::InitParticles(s32 isDelayed) {
     struct VolcanoParticle *particle;
     s32 index;
     s32 random;
-    u32 v5;
+    u32 unused;
     s32 speedRandom;
-    u32 v7;
-    s32 v8;
+    u32 unusedSecond;
+    s32 unusedThird;
     u16 variant;
-    u32 v10;
-    u16 v11;
-    s32 v12;
+    u32 unusedFourth;
+    u16 unusedFifth;
+    s32 unusedSixth;
     s32 velocityX;
-    s32 v14;
+    s32 unusedSeventh;
     s32 step;
-    u32 v16;
+    u32 unusedEighth;
     s32 stepTotal;
     s32 gridX;
 

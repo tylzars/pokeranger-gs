@@ -158,7 +158,7 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
     *playerDataManage = *mapDataManage;
     s32 *questState = &gCommuData.mQuestState;
     u8 *startMemberMask = &gCommuData.mStartMemberMask;
-    s8 *v12 = &gCommuData.mShowsPlayerText;
+    s8 *showsPlayerText = &gCommuData.mShowsPlayerText;
     for (s32 i = 0; i < 4; i++) {
         GetPlayerParty(i)->InitActors(1);
         CCommuPlayer *commuPlayer = (CCommuPlayer *) gCommuPlayerManage.AddActor(NULL, TRUE);
@@ -187,7 +187,7 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
         if (mapParams->mPlayers[i].mIsSet != FALSE) {
             commuPlayer->Enable();
             commuPlayer->mMaxSpeed = 0x1800;
-            if (IsPlayerTextFlagSet(v12)) {
+            if (IsPlayerTextFlagSet(showsPlayerText)) {
                 commuPlayer->ShowText();
             } else {
                 commuPlayer->HideText();
@@ -587,9 +587,9 @@ void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataMa
     CFieldPlayer *player;
     CFieldPartyManage *party;
     s32 playerIndex;
-    s32 v4;
-    s32 v3;
-    s32 v2;
+    s32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
     CommuArea *area;
     MapEnterParams mapParams;
 
@@ -636,16 +636,16 @@ void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataMa
     }
 }
 
-static inline struct CommuAreaPokemon *FillPokemonPlacements_inline(s32 a, s32 b) {
-    struct CommuAreaPokemon *v1 = gCommuData.mAreaPokemonGroups[a].mPokemon;
+static inline struct CommuAreaPokemon *FillPokemonPlacements_inline(s32 groupIndex, s32 index) {
+    struct CommuAreaPokemon *areaPokemon = gCommuData.mAreaPokemonGroups[groupIndex].mPokemon;
 
-    return &v1[b];
+    return &areaPokemon[index];
 }
 
-static inline s32 *FillPokemonPlacements_inline2(s32 a, s32 b) {
-    s32 *v1 = gCommuData.mAreaPokemonGroups[a].mPokemonIds;
+static inline s32 *FillPokemonPlacements_inline2(s32 groupIndex, s32 index) {
+    s32 *pokemonIds = gCommuData.mAreaPokemonGroups[groupIndex].mPokemonIds;
 
-    return &v1[b];
+    return &pokemonIds[index];
 }
 
 s32 CCommuContext::FillPokemonPlacements(s32 areaIndex, struct FieldPokemonPlacement *placements,
@@ -1011,7 +1011,7 @@ CActor *CCommuContext::GetPartnerPokemon(s32 index) {
     s32 found;
     CActor *partner;
     s32 wanted;
-    u32 v4;
+    u32 unused;
     CActorManage *players;
     u32 i;
     CActor *actor;
@@ -1068,15 +1068,15 @@ s32 CCommuContext::GetFramesPerUpdate() {
     return (u16) (frames * 0xa);
 }
 
-static inline struct CommuAreaPokemon *PlaceTreasureBox_inline2(s32 a, s32 b) {
-    struct CommuAreaPokemon *v1 = gCommuData.mAreaPokemonGroups[a].mPokemon;
+static inline struct CommuAreaPokemon *PlaceTreasureBox_inline2(s32 groupIndex, s32 index) {
+    struct CommuAreaPokemon *areaPokemon = gCommuData.mAreaPokemonGroups[groupIndex].mPokemon;
 
-    return &v1[b];
+    return &areaPokemon[index];
 }
 
-static inline BOOL PlaceTreasureBox_inline(u32 n) {
-    u64 v1 = (u64) 1 << n;
-    if (v1 & gCommuData.mTakenBoxes) {
+static inline BOOL PlaceTreasureBox_inline(u32 boxIndex) {
+    u64 boxBit = (u64) 1 << boxIndex;
+    if (boxBit & gCommuData.mTakenBoxes) {
         return TRUE;
     }
     return FALSE;
@@ -1176,7 +1176,7 @@ void CCommuContext::CheckStateChange() {
     s32 aid;
     CCommuDataManager *commuData;
     s32 arg;
-    struct CommuPlayerCommand *v5;
+    struct CommuPlayerCommand *unused;
     BOOL isFinalSignaled;
 
     commuData = gCommuDataManager;

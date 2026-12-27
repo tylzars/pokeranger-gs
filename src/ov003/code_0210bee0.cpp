@@ -648,14 +648,14 @@ void CSkyPlayer::UpdateWorldPosition() {
     if (mFlags & SKY_ACTOR_IN_WORLD) {
         return;
     }
-    Vec3 a;
+    Vec3 worldPosition;
 
-    mCamera->ScreenToWorld(GetPosition(), mViewDepth, &a);
-    Vec3 b = a;
+    mCamera->ScreenToWorld(GetPosition(), mViewDepth, &worldPosition);
+    Vec3 worldCopy = worldPosition;
 
-    mWorldPosition.x = b.x;
-    mWorldPosition.y = b.y;
-    mWorldPosition.z = b.z;
+    mWorldPosition.x = worldCopy.x;
+    mWorldPosition.y = worldCopy.y;
+    mWorldPosition.z = worldCopy.z;
     SetDrawScale(mScale, mScale);
     UpdateHitPosition(0, 0);
 }
@@ -705,11 +705,11 @@ void CSkyPlayer::StartFadeMove(Vec2WithConstructors endPos, Vec2WithConstructors
 
 BOOL CSkyPlayer::UpdateFadeMove() {
     BOOL isDone;
-    s32 v3;
+    s32 unused;
     s32 signedCount;
     s32 frameCount;
     s32 oldFrames;
-    s32 v7;
+    s32 unusedSecond;
     s32 frames;
     s32 baseX;
     s32 baseY;
@@ -955,10 +955,10 @@ void InitSkyPlayer(CSkyPlayer *actor, SkyCamera *camera, CActorDataManage *actor
     mode = context->mMode;
     actor->mMode = mode;
     if (mode == SKY_MODE_SKY) {
-        struct P2_ p = *(P2_ *) &gSkyStartParams.mStartX;
-        actor->mMapPosition.x = p.x * 0x2200 / 0x100 - 0x1100 << 0xc;
+        struct P2_ startPosition = *(P2_ *) &gSkyStartParams.mStartX;
+        actor->mMapPosition.x = startPosition.x * 0x2200 / 0x100 - 0x1100 << 0xc;
         actor->mMapPosition.y = 0;
-        actor->mMapPosition.z = p.y * 0x1980 / 0xc0 - 0xcc0 << 0xc;
+        actor->mMapPosition.z = startPosition.y * 0x1980 / 0xc0 - 0xcc0 << 0xc;
         actor->mShadow.Setup(actor, camera);
     } else {
         actor->mMapPosition.x = 0;
@@ -971,9 +971,9 @@ void InitSkyPlayer(CSkyPlayer *actor, SkyCamera *camera, CActorDataManage *actor
     actor->mFlags |= SKY_ACTOR_HAS_SHADOW;
     actor->mIcon.Setup(&context->mActorDataManage, actor, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
-        CActor *p = GetIconActor(&actor->mIcon, i);
-        p->mUsesFixedSortKey = TRUE;
-        p->mFixedSortKey = 0xc01;
+        CActor *iconActor = GetIconActor(&actor->mIcon, i);
+        iconActor->mUsesFixedSortKey = TRUE;
+        iconActor->mFixedSortKey = 0xc01;
     }
     Vec3 pos = actor->mMapPosition;
     actor->mWorldPosition = pos;

@@ -123,20 +123,20 @@ s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 frames) {
     }
     struct RectS32 box;
     struct TargetObjectParam *size = mParam;
-    s32 w;
-    s32 h;
+    s32 areaWidth;
+    s32 areaHeight;
     s32 y;
     s32 x;
     struct TargetObjectParam *areaParam;
-    h = size->mAreaHeight << 0xc;
-    w = size->mAreaWidth << 0xc;
+    areaHeight = size->mAreaHeight << 0xc;
+    areaWidth = size->mAreaWidth << 0xc;
     y = GetPosition()->mY + (size->mAreaY << 0xc) - (size->mAreaHeight << 0xc) / 2;
     areaParam = mParam;
     x = GetPosition()->mX + (areaParam->mAreaX << 0xc) - (areaParam->mAreaWidth << 0xc) / 2;
     box.mX = x;
     box.mY = y;
-    box.mWidth = w;
-    box.mHeight = h;
+    box.mWidth = areaWidth;
+    box.mHeight = areaHeight;
     setArea020f4380(&mAreaShape.mRect, &mAreaShape.mIsCapsule, box, areaParam->mIsEllipse);
     setArea020f4380(&mBlockShape.mRect, &mBlockShape.mIsCapsule, box, mParam->mIsEllipse);
     struct Vec2 pos = gFieldContext->mCamera.mCenter;
@@ -341,10 +341,10 @@ void CFieldTargetObjectTreasureBox::UpdateState(CFieldContext *context) {
 s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
     s32 fieldMoveKind;
     s32 facingFieldMoveKind;
-    u32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+    u32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
+    s32 unusedFourth;
     s32 contents;
     s32 contentAnim;
 
@@ -584,14 +584,14 @@ static inline BOOL UpdateContents_inline(u64 a, u64 b) {
     return FALSE;
 }
 
-static inline u8 UpdateContents_inline1(s32 a1) {
-    return gCommuData.mPlayers[a1].mPlayerState.mGauge[0];
+static inline u8 UpdateContents_inline1(s32 aid) {
+    return gCommuData.mPlayers[aid].mPlayerState.mGauge[0];
 }
 
-static inline u8 UpdateContents_inline2(s32 a1) {
-    u8 *v2 = gCommuData.mPlayers[a1].mPlayerState.mGauge;
+static inline u8 UpdateContents_inline2(s32 aid) {
+    u8 *gauge = gCommuData.mPlayers[aid].mPlayerState.mGauge;
 
-    return v2[1];
+    return gauge[1];
 }
 
 void CFieldTargetObjectTreasureBox::UpdateContents() {

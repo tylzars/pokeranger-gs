@@ -243,10 +243,10 @@ void CWaterLaser::UpdateLeave() {
 }
 
 static inline struct Vec2 mk_(s32 x, s32 y) {
-    struct Vec2 r;
-    r.mX = x;
-    r.mY = y;
-    return r;
+    struct Vec2 result;
+    result.mX = x;
+    result.mY = y;
+    return result;
 }
 
 inline void CWaterLaser::SetHitCircleCenter(struct Vec2 position) {

@@ -16,11 +16,11 @@
 #include "ov003/code_020f37b8.h"
 #include "main/code_0201071c.h"
 
-static inline CCapturePlayer *ExecCommand_inline(struct CapturePlayerManage *a0, s32 a1) {
+static inline CCapturePlayer *ExecCommand_inline(struct CapturePlayerManage *manage, s32 playerIndex) {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *b = a0->mPlayers[i];
-        if (b != NULL && b->mKind != 0 && a1 == b->mPlayerIndex) {
-            return b;
+        CCapturePlayer *player = manage->mPlayers[i];
+        if (player != NULL && player->mKind != 0 && playerIndex == player->mPlayerIndex) {
+            return player;
         }
     }
     return NULL;

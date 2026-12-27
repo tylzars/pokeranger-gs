@@ -363,15 +363,15 @@ void CCapturePokemon::UpdateShadow(s32 frames) {
 }
 
 void CCapturePokemon::UpdateGuardEffect(s32 frames) {
-    s32 v10;
-    s32 v9;
-    s32 v8;
-    s32 v7;
-    s32 v6;
+    s32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
+    s32 unusedFourth;
+    s32 unusedFifth;
     s32 timeRatio;
-    s32 v4;
-    s32 v3;
-    s32 v2;
+    s32 unusedSixth;
+    s32 unusedSeventh;
+    s32 unusedEighth;
     s32 timer;
 
     timer = mGuardEffectTimer;
@@ -749,20 +749,20 @@ BOOL CCapturePokemon::UpdateSetup() {
     ActorData *data;
     BOOL hasBuffer;
     struct ScriptBlock *script;
-    s32 v6;
+    s32 unused;
     ActorData *effectData;
-    s32 v8;
-    s32 v9;
+    s32 unusedSecond;
+    s32 unusedThird;
     ActorData *shadowData;
-    s32 v11;
-    s32 v12;
-    s32 v13;
+    s32 unusedFourth;
+    s32 unusedFifth;
+    s32 unusedSixth;
     s32 guardState;
     s32 status;
-    s32 v16;
-    s32 v17;
+    s32 unusedSeventh;
+    s32 unusedEighth;
     s32 pokemonId;
-    s32 v19;
+    s32 unusedNinth;
 
     step = pokemon->mSetupStep;
     context = gCurrentCaptureContext;
@@ -982,18 +982,18 @@ void CCapturePokemon::RequestPokemonActorData(s32 fileId) {
     RequestActorData(manage, fileId, -1, mLoadFlags, 0, 0, 0, 0, 0, 0);
 }
 
-static inline Vec2 ApplyCaptureParam_inline(s32 a0, s32 a1) {
-    Vec2 a;
+static inline Vec2 ApplyCaptureParam_inline(s32 x, s32 y) {
+    Vec2 result;
 
-    a.mX = a0;
-    a.mY = a1;
-    return a;
+    result.mX = x;
+    result.mY = y;
+    return result;
 }
 
-static inline void ApplyCaptureParam_inline2(CCapturePokemon *a0, Vec2 a1, s32 a2) {
-    a0->mHitCircle.mX = a1.mX;
-    a0->mHitCircle.mY = a1.mY;
-    a0->mHitCircle.mRadius = a2;
+static inline void ApplyCaptureParam_inline2(CCapturePokemon *pokemon, Vec2 center, s32 radius) {
+    pokemon->mHitCircle.mX = center.mX;
+    pokemon->mHitCircle.mY = center.mY;
+    pokemon->mHitCircle.mRadius = radius;
 }
 
 void CCapturePokemon::ApplyCaptureParam(CapturePokemonParam *captureParam) {
@@ -1343,10 +1343,10 @@ void CCapturePokemon::SpawnCaptureParticles() {
 
 static inline CCapturePlayer *FinishCapture_inline() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *a = gCapturePlayerManage->mPlayers[i];
+        CCapturePlayer *player = gCapturePlayerManage->mPlayers[i];
 
-        if (a != NULL && a->mKind == 1) {
-            return a;
+        if (player != NULL && player->mKind == 1) {
+            return player;
         }
     }
     return NULL;
@@ -1580,9 +1580,9 @@ s32 CCapturePokemon::TakeSkillDamage(s32 damage, s32 status, s32 duration) {
     s32 points;
     s32 amount;
     u16 thresholdPoints;
-    s32 v6;
-    s32 v8;
-    s32 c;
+    s32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
     s32 guardPoints;
 
     points = mPoints;

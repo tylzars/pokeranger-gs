@@ -319,13 +319,13 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
         state->SetLeaderOffset(0, 0);
         if (remaining != 0) {
             for (; (u32) (spotCursor >> 12) < 56; spotCursor += spotStep) {
-                s32 m = spotCursor >> 12;
+                s32 spotIndex = spotCursor >> 12;
 
-                if (isTaken[m] == 0) {
+                if (isTaken[spotIndex] == 0) {
                     isFound = TRUE;
-                    isTaken[m] = 1;
+                    isTaken[spotIndex] = 1;
                     const struct Vec2 *freeSpot = spots;
-                    freeSpot += m;
+                    freeSpot += spotIndex;
                     s32 y = freeSpot->mY;
                     s32 x = freeSpot->mX;
 
@@ -336,12 +336,12 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
             }
             if (!isFound) {
                 for (s32 i = 0; i < freeCount; i++) {
-                    s32 m = freeSpots[i];
+                    s32 spotIndex = freeSpots[i];
 
-                    if (isTaken[m] == 0) {
-                        isTaken[m] = 1;
+                    if (isTaken[spotIndex] == 0) {
+                        isTaken[spotIndex] = 1;
                         const struct Vec2 *otherSpot = spots;
-                        otherSpot += m;
+                        otherSpot += spotIndex;
                         s32 y = otherSpot->mY;
                         s32 x = otherSpot->mX;
 
@@ -352,11 +352,11 @@ void CFieldPartyManage::ArrangeAround(struct Vec2 *center) {
                 }
             }
         } else if (freeCount != 0) {
-            s32 m = freeSpots[freeCursor];
+            s32 spotIndex = freeSpots[freeCursor];
 
             freeCursor = (freeCursor + 1) % freeCount;
             const struct Vec2 *sharedSpot = spots;
-            sharedSpot += m;
+            sharedSpot += spotIndex;
             s32 y = sharedSpot->mY;
             s32 x = sharedSpot->mX;
 

@@ -73,74 +73,74 @@ CTouchPanel::CTouchPanel() {
 CTouchPanel::~CTouchPanel() {}
 
 void CTouchPanel::Update() {
-    CTouchPanel *a0 = this;
-    s32 v2;
-    s32 v1;
-    s32 v6;
-    s32 v7;
-    TPData sp0;
+    CTouchPanel *self = this;
+    s32 isTouching;
+    s32 wasDown;
+    s32 changedBits;
+    s32 validity;
+    TPData sample;
 
-    if (a0->ReadSample(&sp0) == 0) {
+    if (self->ReadSample(&sample) == 0) {
         return;
     }
-    v1 = a0->mDown;
-    v2 = sp0.touch & 0xff;
-    if (a0->mIsIgnoring) {
-        if (v2 != 0 && a0->mIgnoreTimer != 0) {
-            if (a0->mIgnoreTimer > 0) {
-                a0->mIgnoreTimer = a0->mIgnoreTimer - 1;
+    wasDown = self->mDown;
+    isTouching = sample.touch & 0xff;
+    if (self->mIsIgnoring) {
+        if (isTouching != 0 && self->mIgnoreTimer != 0) {
+            if (self->mIgnoreTimer > 0) {
+                self->mIgnoreTimer = self->mIgnoreTimer - 1;
             }
             return;
         }
-        a0->mIsIgnoring = FALSE;
-        a0->mIgnoreTimer = 0;
+        self->mIsIgnoring = FALSE;
+        self->mIgnoreTimer = 0;
     }
-    if (a0->mHeldSinceReset) {
-        a0->mHeldSinceReset = v2 != 0;
+    if (self->mHeldSinceReset) {
+        self->mHeldSinceReset = isTouching != 0;
     }
-    v6 = v2 ^ v1;
-    a0->mDown = v2;
-    a0->mPressed = v2 & v6;
-    a0->mReleased = v1 & v6;
-    a0->mRepeat = 0;
-    if (a0->mPressed != 0) {
-        a0->mRepeatTimer = a0->mRepeatDelay;
-        a0->mRepeat = sp0.touch;
-    } else if (a0->mDown != 0 && (a0->mRepeatTimer = a0->mRepeatTimer - 1) == 0) {
-        a0->mRepeatTimer = a0->mRepeatInterval;
-        a0->mRepeat = sp0.touch;
+    changedBits = isTouching ^ wasDown;
+    self->mDown = isTouching;
+    self->mPressed = isTouching & changedBits;
+    self->mReleased = wasDown & changedBits;
+    self->mRepeat = 0;
+    if (self->mPressed != 0) {
+        self->mRepeatTimer = self->mRepeatDelay;
+        self->mRepeat = sample.touch;
+    } else if (self->mDown != 0 && (self->mRepeatTimer = self->mRepeatTimer - 1) == 0) {
+        self->mRepeatTimer = self->mRepeatInterval;
+        self->mRepeat = sample.touch;
     }
-    if (sp0.touch != 0) {
-        a0->mX = sp0.x;
-        a0->mY = sp0.y;
-        v7 = sp0.validity;
-        if (v7 == 0) {
-            a0->mLastX = sp0.x;
-            a0->mLastY = sp0.y;
+    if (sample.touch != 0) {
+        self->mX = sample.x;
+        self->mY = sample.y;
+        validity = sample.validity;
+        if (validity == 0) {
+            self->mLastX = sample.x;
+            self->mLastY = sample.y;
             return;
         }
-        switch (v7) {
+        switch (validity) {
             case TOUCH_VALIDITY_INVALID_X:
-                a0->mX = a0->mLastX;
+                self->mX = self->mLastX;
                 break;
             case TOUCH_VALIDITY_INVALID_Y:
-                a0->mY = a0->mLastY;
+                self->mY = self->mLastY;
                 break;
             case TOUCH_VALIDITY_INVALID:
-                a0->mX = a0->mLastX;
-                a0->mY = a0->mLastY;
+                self->mX = self->mLastX;
+                self->mY = self->mLastY;
                 break;
         }
-        if (a0->mPressed == 0) {
+        if (self->mPressed == 0) {
             return;
         }
-        a0->mPressed = 0;
-        a0->mDown = 0;
-        a0->mRepeat = 0;
+        self->mPressed = 0;
+        self->mDown = 0;
+        self->mRepeat = 0;
         return;
     }
-    a0->mX = a0->mLastX;
-    a0->mY = a0->mLastY;
+    self->mX = self->mLastX;
+    self->mY = self->mLastY;
 }
 
 void CTouchPanel::ClearPoints(s32 index) {

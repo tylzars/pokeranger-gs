@@ -98,11 +98,11 @@ void FieldCamera::StartRotation(s32 isDecreasing, s32 goalAngle, s32 frames) {
     mRotationTimer = frames;
 }
 
-BOOL CFieldTargetLineHandle::IsTouchHit(s32 a1, s32 a2) {
+BOOL CFieldTargetLineHandle::IsTouchHit(s32 x, s32 y) {
     return TRUE;
 }
 
-s32 CFieldTargetLineHandle::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldTargetLineHandle::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
     return 0;
 }
 
@@ -118,7 +118,7 @@ s32 CFieldTargetLineHandle::OnTouchHeld(CFieldContext *context, s32 x, s32 y) {
     return TRUE;
 }
 
-s32 CFieldTargetLineHandle::OnTouchReleased(CFieldContext *context, s32 a2, s32 a3) {
+s32 CFieldTargetLineHandle::OnTouchReleased(CFieldContext *context, s32 x, s32 y) {
     mIsDragging = FALSE;
     ReportFieldEvent(&context->mEventListener, 3, this);
     return 1;

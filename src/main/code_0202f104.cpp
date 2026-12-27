@@ -46,55 +46,55 @@ CEnvEffectEmitter::~CEnvEffectEmitter() {
     Release();
 }
 
-void CEnvEffectEmitter::Setup(struct EnvEmitterSetup *a1) {
-    CEnvEffectEmitterBase::Setup(a1);
+void CEnvEffectEmitter::Setup(struct EnvEmitterSetup *setup) {
+    CEnvEffectEmitterBase::Setup(setup);
     mBurstCount = 0;
 }
 
-void CEnvEffectEmitter::SetupFromParams(EnvEffectParams *a1, ZeroedEnvParticleSetup *a2) {
-    EnvEmitterRecord *v1;
-    s32 v2 __attribute__((aligned(4)));
-    s32 v3;
+void CEnvEffectEmitter::SetupFromParams(EnvEffectParams *params, ZeroedEnvParticleSetup *block) {
+    EnvEmitterRecord *record;
+    s32 paramSlot __attribute__((aligned(4)));
+    s32 duration;
 
     Release();
     mHasDuration = TRUE;
     mIsActive = TRUE;
     mIsDone = FALSE;
-    mEffectId = a1->mEffectId;
-    mParamRecords[0] = a2->mParamRecord;
-    mAnimRecords[0] = a2->mAnimRecord;
-    mStartPositionX = a1->mPosition.mX;
-    mStartPositionY = a1->mPosition.mY;
-    mEndPosition.mX = a1->mEndPosition.mX;
-    mEndPosition.mY = a1->mEndPosition.mY;
+    mEffectId = params->mEffectId;
+    mParamRecords[0] = block->mParamRecord;
+    mAnimRecords[0] = block->mAnimRecord;
+    mStartPositionX = params->mPosition.mX;
+    mStartPositionY = params->mPosition.mY;
+    mEndPosition.mX = params->mEndPosition.mX;
+    mEndPosition.mY = params->mEndPosition.mY;
     mRecordCount = 1;
-    mTimer = a1->mDuration;
-    mScaleX = a1->mScaleX;
-    mScaleY = a1->mScaleY;
-    mSortsByY = a1->mSortsByY;
-    mDrawOrder = a1->mDrawOrder;
+    mTimer = params->mDuration;
+    mScaleX = params->mScaleX;
+    mScaleY = params->mScaleY;
+    mSortsByY = params->mSortsByY;
+    mDrawOrder = params->mDrawOrder;
     mPositionX = mStartPositionX;
     mPositionY = mStartPositionY;
-    mAngle = a1->mAngle;
+    mAngle = params->mAngle;
     if (mTimer == 0) {
         mHasDuration = FALSE;
-        v3 = a1->mTravelFrames;
+        duration = params->mTravelFrames;
     } else {
-        v3 = a1->mDuration;
+        duration = params->mDuration;
     }
-    mTimer = v3;
+    mTimer = duration;
     mEmitterRecords[0] = &mOwnEmitterRecord;
-    v1 = mEmitterRecords[0];
-    v1->mInterval = a1->mInterval;
-    v1->mSpeed = a1->mSpeed;
-    v2 = 0;
-    while (v2 < 3) {
-        ((u16 *) v1)[v2++] = a1->mParamIndex;
+    record = mEmitterRecords[0];
+    record->mInterval = params->mInterval;
+    record->mSpeed = params->mSpeed;
+    paramSlot = 0;
+    while (paramSlot < 3) {
+        ((u16 *) record)[paramSlot++] = params->mParamIndex;
     }
-    v1->mPrimsPerBurst = 1;
-    v1->mSpreadX = 0;
-    v1->mSpreadY = 0;
-    mSpeed = v1->mSpeed;
+    record->mPrimsPerBurst = 1;
+    record->mSpreadX = 0;
+    record->mSpreadY = 0;
+    mSpeed = record->mSpeed;
     mUnusedB8 = 0;
     mElapsedFrames = 0;
     mBurstCount = 1;
@@ -104,11 +104,11 @@ void CEnvEffectEmitter::SetupFromParams(EnvEffectParams *a1, ZeroedEnvParticleSe
 
 void CEnvEffectEmitter::Release() {}
 
-void CEnvEffectEmitter::Update(s32 a1) {
-    s32 v1;
+void CEnvEffectEmitter::Update(s32 frameCount) {
+    s32 frame;
 
-    for (v1 = 0;; v1++) {
-        if (v1 == a1) {
+    for (frame = 0;; frame++) {
+        if (frame == frameCount) {
             return;
         }
         CEnvEffectEmitter::UpdateFrame();
@@ -131,78 +131,78 @@ static inline void CopyPt_i(Vec2 *d, const Vec2 *s) {
     d->mY = s->mY;
 }
 void CEnvEffectEmitter::UpdateFrame() {
-    struct EnvEmitterRecord *v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    struct EnvEmitterRecord *record;
+    s32 primCount;
+    s32 halfSpreadX;
+    s32 halfSpreadY;
     s32 i;
-    s32 v6;
-    s32 v7;
+    s32 offsetX;
+    s32 offsetY;
 
     if (mIsActive == TRUE) {
-        v1 = mEmitterRecords[0];
-        if (mElapsedFrames % v1->mInterval == 0) {
-            EnvEffectParams v2 __attribute__((aligned(4)));
+        record = mEmitterRecords[0];
+        if (mElapsedFrames % record->mInterval == 0) {
+            EnvEffectParams params __attribute__((aligned(4)));
 
             if (mHasForcedDrawOrder == TRUE) {
-                v2.mSortsByY = FALSE;
-                v2.mDrawOrder = mForcedDrawOrder;
+                params.mSortsByY = FALSE;
+                params.mDrawOrder = mForcedDrawOrder;
             } else {
-                v2.mSortsByY = mSortsByY;
-                v2.mDrawOrder = mDrawOrder;
+                params.mSortsByY = mSortsByY;
+                params.mDrawOrder = mDrawOrder;
             }
-            v2.mAngle = mAngle;
-            v2.mUnused0C = mAngle;
-            v2.mSpeed = mSpeed;
-            if (v1->mPattern == ENV_EMIT_SPIRAL) {
-                EmitRing(mEmitterRecords[0], &v2);
+            params.mAngle = mAngle;
+            params.mUnused0C = mAngle;
+            params.mSpeed = mSpeed;
+            if (record->mPattern == ENV_EMIT_SPIRAL) {
+                EmitRing(mEmitterRecords[0], &params);
                 mSpeed -= 0x400;
                 mAngle += 0x1800;
-            } else if (v1->mPattern == ENV_EMIT_RING) {
-                EmitRing(mEmitterRecords[0], &v2);
+            } else if (record->mPattern == ENV_EMIT_RING) {
+                EmitRing(mEmitterRecords[0], &params);
             } else {
-                v2.mParamIndex = v1->mParamIndices[mBurstCount % 3];
+                params.mParamIndex = record->mParamIndices[mBurstCount % 3];
                 mBurstCount++;
-                v3 = v1->mPrimsPerBurst;
-                if (!v3) {
-                    v3 = 1;
+                primCount = record->mPrimsPerBurst;
+                if (!primCount) {
+                    primCount = 1;
                 }
-                if (v3 > 4) {
-                    v3 = 4;
+                if (primCount > 4) {
+                    primCount = 4;
                 }
-                v4 = v1->mSpreadX / 2;
-                v5 = v1->mSpreadY / 2;
-                for (i = 0; i < v3; i++) {
-                    v6 = 0;
-                    v7 = 0;
-                    if (v4) {
-                        v6 = (MATH_Rand16_i(&gRandContext, v1->mSpreadX) - v4) << 12;
+                halfSpreadX = record->mSpreadX / 2;
+                halfSpreadY = record->mSpreadY / 2;
+                for (i = 0; i < primCount; i++) {
+                    offsetX = 0;
+                    offsetY = 0;
+                    if (halfSpreadX) {
+                        offsetX = (MATH_Rand16_i(&gRandContext, record->mSpreadX) - halfSpreadX) << 12;
                     }
-                    if (v5) {
-                        v7 = (MATH_Rand16_i(&gRandContext, v1->mSpreadY) - v5) << 12;
+                    if (halfSpreadY) {
+                        offsetY = (MATH_Rand16_i(&gRandContext, record->mSpreadY) - halfSpreadY) << 12;
                     }
-                    v2.mPosition.mX = mPositionX + v6;
-                    v2.mPosition.mY = mPositionY + v7;
-                    if (v2.mParamIndex == 0x20) {
-                        v2.mEffectId = 45;
-                        v2.mDuration = mTimer + 2;
-                        v2.mDrawOrder = (v2.mPosition.mY >> 12) - 33;
-                        v2.mSortsByY = FALSE;
+                    params.mPosition.mX = mPositionX + offsetX;
+                    params.mPosition.mY = mPositionY + offsetY;
+                    if (params.mParamIndex == 0x20) {
+                        params.mEffectId = 45;
+                        params.mDuration = mTimer + 2;
+                        params.mDrawOrder = (params.mPosition.mY >> 12) - 33;
+                        params.mSortsByY = FALSE;
                     }
                     if (mEndPosition.mX != 0xffff) {
-                        CopyPt_i((Vec2 *) &v2.mEndPosition, &mEndPosition);
-                        v2.mTravelFrames = v2.mDuration = mTimer;
+                        CopyPt_i((Vec2 *) &params.mEndPosition, &mEndPosition);
+                        params.mTravelFrames = params.mDuration = mTimer;
                     }
-                    if (v2.mParamIndex == 0x59) {
-                        v2.mEffectId = 0x28;
+                    if (params.mParamIndex == 0x59) {
+                        params.mEffectId = 0x28;
                     }
                     if (mEffectId == 0x2a || mEffectId == 0x2d || mEffectId == 0x27) {
-                        v2.mEffectId = 0x10b;
+                        params.mEffectId = 0x10b;
                     }
-                    v2.mColor = mColor;
-                    gEnvEffectManage.AddParamPrim(&v2, 0);
+                    params.mColor = mColor;
+                    gEnvEffectManage.AddParamPrim(&params, 0);
                 }
-                if (v2.mParamIndex == 0x20) {
+                if (params.mParamIndex == 0x20) {
                     mTimer = (u16) (MATH_Rand16_i(&gRandContext, 4) + 4);
                 }
             }
@@ -211,31 +211,31 @@ void CEnvEffectEmitter::UpdateFrame() {
     CEnvEffectEmitterBase::UpdateFrame();
 }
 
-void CEnvEffectEmitter::EmitRing(EnvEmitterRecord *a1, EnvEffectParams *a2) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    u16 v4;
+void CEnvEffectEmitter::EmitRing(EnvEmitterRecord *record, EnvEffectParams *params) {
+    s32 primCount __attribute__((aligned(4)));
+    s32 angleStep;
+    s32 primIndex;
+    u16 angle;
 
-    a2->mParamIndex = a1->mParamIndices[0];
-    v1 = a1->mPrimsPerBurst;
-    if (v1 == 0) {
-        v2 = 0;
+    params->mParamIndex = record->mParamIndices[0];
+    primCount = record->mPrimsPerBurst;
+    if (primCount == 0) {
+        angleStep = 0;
     } else {
-        v2 = 0x10000 / v1;
+        angleStep = 0x10000 / primCount;
     }
-    v3 = 0;
-    while (v3 < v1) {
-        a2->mPosition.mX = mPositionX;
-        a2->mPosition.mY = mPositionY;
-        a2->mEffectId = GetEffectId();
-        a2->mDuration = 8;
-        a2->mTravelFrames = 8;
-        a2->mColor = mColor;
-        gEnvEffectManage.AddParamPrim(a2, 0);
-        v3++;
-        v4 = a2->mAngle + v2;
-        a2->mAngle = a2->mUnused0C = v4;
+    primIndex = 0;
+    while (primIndex < primCount) {
+        params->mPosition.mX = mPositionX;
+        params->mPosition.mY = mPositionY;
+        params->mEffectId = GetEffectId();
+        params->mDuration = 8;
+        params->mTravelFrames = 8;
+        params->mColor = mColor;
+        gEnvEffectManage.AddParamPrim(params, 0);
+        primIndex++;
+        angle = params->mAngle + angleStep;
+        params->mAngle = params->mUnused0C = angle;
     }
 }
 
@@ -243,9 +243,9 @@ s32 CEnvEffectEmitter::GetEffectId() {
     return mEffectId;
 }
 
-void CEnvEffectEmitter::SetDrawOrder(s32 a1) {
+void CEnvEffectEmitter::SetDrawOrder(s32 drawOrder) {
     mHasForcedDrawOrder = TRUE;
-    mForcedDrawOrder = a1;
+    mForcedDrawOrder = drawOrder;
 }
 
 void CEnvEffectEmitter::func_v10() {}

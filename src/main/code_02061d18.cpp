@@ -338,7 +338,7 @@ void CMultiPlayMenuScene::func_v5() {
     mMenuManager.NopMenuManager();
 }
 
-void CMultiPlayMenuScene::UpdateAfterVBlank(s32 a1) {
+void CMultiPlayMenuScene::UpdateAfterVBlank(s32 unused) {
     mMenuManager.ArrangeText();
 }
 

@@ -39,10 +39,10 @@ void CFieldTargetObjectClumbleFloor::UpdateLocally(CFieldContext *context, CComm
     Vec2 *playerPosition;
     s32 areaLeft;
     s32 playerX;
-    s32 v7;
-    s32 v8;
+    s32 unused;
+    s32 unusedSecond;
     BOOL isInArea;
-    s32 v10;
+    s32 unusedThird;
     u32 standFrames;
     u32 collapseFrames;
 

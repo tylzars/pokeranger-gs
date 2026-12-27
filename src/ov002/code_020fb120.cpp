@@ -179,7 +179,7 @@ s32 CFieldWildPokemon::IsShown() {
 
 void CFieldWildPokemon::UpdateAction(s32 elapsedFrames) {
     CFieldContext *context;
-    BOOL v2;
+    BOOL ignoresPause;
     s32 afterTimer;
     s32 actionState;
     BOOL keepsAnimMoving;
@@ -189,8 +189,8 @@ void CFieldWildPokemon::UpdateAction(s32 elapsedFrames) {
 
     context = gFieldContext;
     if ((context->GetActiveFlags() & 0x100000) != 0) {
-        v2 = (mFieldFlags & FIELD_ACTOR_IGNORES_PAUSE) != 0;
-        if (v2 == 0) {
+        ignoresPause = (mFieldFlags & FIELD_ACTOR_IGNORES_PAUSE) != 0;
+        if (ignoresPause == 0) {
             return;
         }
     }
@@ -542,15 +542,15 @@ void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
             if (mPokeParam->mSecondBehavior == 5) {
                 EnvEffectParams effectParams __attribute__((aligned(4)));
                 effectParams.mEffectId = 0xf;
-                Vec2 *p = GetPosition();
-                effectParams.mPosition.mX = p->mX;
-                effectParams.mPosition.mY = p->mY;
+                Vec2 *position = GetPosition();
+                effectParams.mPosition.mX = position->mX;
+                effectParams.mPosition.mY = position->mY;
                 gEnvEffectManage.SpawnEffect(&effectParams);
                 ShowShadow();
             }
-            s32 k = mPokeParam->mStartAnim;
-            if (k >= 0) {
-                SetAnim(8 << k, 0);
+            s32 startAnim = mPokeParam->mStartAnim;
+            if (startAnim >= 0) {
+                SetAnim(8 << startAnim, 0);
             } else {
                 SetAnim(2, 0);
             }
@@ -575,20 +575,20 @@ void CFieldWildPokemon::UpdateJumpToTarget(s32 elapsedFrames) {
             }
             Vec2 to;
             if (mTargetPlayerIndex < 0) {
-                Vec2 *p = &mTargetPosition;
-                to = *p;
+                Vec2 *targetPosition = &mTargetPosition;
+                to = *targetPosition;
             } else {
-                Vec2 *p = player->GetPosition();
-                to.mX = p->mX;
-                to.mY = p->mY;
+                Vec2 *playerPosition = player->GetPosition();
+                to.mX = playerPosition->mX;
+                to.mY = playerPosition->mY;
             }
             mStepTimer = mPokeParam->mMainFrameCount;
             mActionStep = 7;
             mHeightMotion.StartJump(FX_Mul(mStepTimer / 2 * (mStepTimer / 2) << 0xc, 0x199), mStepTimer, 0);
             mMover.StartMoveByFrames(&to, mStepTimer);
-            s32 k = mPokeParam->mMainAnim;
-            if (k >= 0) {
-                SetAnim(8 << k, 0);
+            s32 mainAnim = mPokeParam->mMainAnim;
+            if (mainAnim >= 0) {
+                SetAnim(8 << mainAnim, 0);
                 return;
             }
             SetAnim(2, 0);
@@ -644,9 +644,9 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
             if (mPokeParam->mSecondBehavior == 5) {
                 EnvEffectParams effectParams;
                 effectParams.mEffectId = 0xf;
-                Vec2 *p = GetPosition();
-                effectParams.mPosition.mX = p->mX;
-                effectParams.mPosition.mY = p->mY;
+                Vec2 *position = GetPosition();
+                effectParams.mPosition.mX = position->mX;
+                effectParams.mPosition.mY = position->mY;
                 gEnvEffectManage.SpawnEffect(&effectParams);
                 mShadow.Disable();
             }
@@ -664,9 +664,9 @@ void CFieldWildPokemon::UpdateJumpAttack(s32 elapsedFrames) {
             if (mPokeParam->mSecondBehavior == 5) {
                 EnvEffectParams effectParams __attribute__((aligned(4)));
                 effectParams.mEffectId = 0xf;
-                Vec2 *p = GetPosition();
-                effectParams.mPosition.mX = p->mX;
-                effectParams.mPosition.mY = p->mY;
+                Vec2 *landPosition = GetPosition();
+                effectParams.mPosition.mX = landPosition->mX;
+                effectParams.mPosition.mY = landPosition->mY;
                 gEnvEffectManage.SpawnEffect(&effectParams);
             }
             SetParamAnim(mPokeParam->mEndAnim, 1);
@@ -1194,10 +1194,10 @@ static inline s32 MulRounded(s32 value, s64 scale) {
     return MUL_FIXED12_ROUNDED(value, scale);
 }
 
-static inline s32 UpdateFlyByAttack_inline2(const struct MtxFx22 &a0, u32 a1, s32 a2) {
-    s32 v1 = MulRounded(a0._[3], a1);
-    s32 v2 = FX_Mul(a2, a0._[1]);
-    return v2 + v1;
+static inline s32 UpdateFlyByAttack_inline2(const struct MtxFx22 &matrix, u32 x, s32 y) {
+    s32 xTerm = MulRounded(matrix._[3], x);
+    s32 yTerm = FX_Mul(y, matrix._[1]);
+    return yTerm + xTerm;
 }
 
 static inline Vec2WithConstructors AddVec2(const Vec2 &first, const Vec2 &second) {
@@ -1323,12 +1323,12 @@ static inline void UpdateRunaway_inline3(CFieldWildPokemon *a, s32 b) {
     a->mMover.mMoveFrameCount = 0;
 }
 
-static inline s32 UpdateRunaway_inline5(Vec2 *a, Vec2 *b) {
-    s32 c = b->mX;
-    c -= a->mX;
-    s32 d = b->mY;
-    d -= a->mY;
-    return FX_Atan2Idx(d, c);
+static inline s32 UpdateRunaway_inline5(Vec2 *start, Vec2 *end) {
+    s32 deltaX = end->mX;
+    deltaX -= start->mX;
+    s32 deltaY = end->mY;
+    deltaY -= start->mY;
+    return FX_Atan2Idx(deltaY, deltaX);
 }
 
 static inline void UpdateRunaway_inline6(struct Vec2 *a, s32 b, s32 c) {

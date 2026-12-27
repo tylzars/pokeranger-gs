@@ -82,11 +82,11 @@ struct Vec2WithEmptyConstructor {
     /* 4 */ s32 mY;
 };
 
-static inline struct Vec2WithEmptyConstructor IntersectCircleFraction_inline(const struct Vec2 *a, s32 b) {
-    struct Vec2WithEmptyConstructor c;
-    c.mX = FX_Mul(a->mX, b);
-    c.mY = FX_Mul(a->mY, b);
-    return c;
+static inline struct Vec2WithEmptyConstructor IntersectCircleFraction_inline(const struct Vec2 *vector, s32 scale) {
+    struct Vec2WithEmptyConstructor result;
+    result.mX = FX_Mul(vector->mX, scale);
+    result.mY = FX_Mul(vector->mY, scale);
+    return result;
 }
 
 BOOL IntersectCircleFraction(FieldMapCollision *collision, struct Vec2 *origin, struct Vec2 *direction,
@@ -94,12 +94,12 @@ BOOL IntersectCircleFraction(FieldMapCollision *collision, struct Vec2 *origin, 
     s32 directionX = direction->mX;
     s32 directionY = direction->mY;
     s32 offsetX = origin->mX - center->mX;
-    s32 v4 = origin->mY - center->mY;
+    s32 offsetYOrTerm = origin->mY - center->mY;
     s32 lengthSquared = FX_Mul(directionX, directionX) + FX_Mul(directionY, directionY);
-    s32 projection = FX_Mul(offsetX, directionX) + FX_Mul(v4, directionY);
-    v4 = FX_Mul(offsetX, offsetX) + FX_Mul(v4, v4) - FX_Mul(radius, radius);
-    if (v4 <= 0 || projection <= 0) {
-        s32 discriminant = FX_Mul(projection, projection) - FX_Mul(lengthSquared, v4);
+    s32 projection = FX_Mul(offsetX, directionX) + FX_Mul(offsetYOrTerm, directionY);
+    offsetYOrTerm = FX_Mul(offsetX, offsetX) + FX_Mul(offsetYOrTerm, offsetYOrTerm) - FX_Mul(radius, radius);
+    if (offsetYOrTerm <= 0 || projection <= 0) {
+        s32 discriminant = FX_Mul(projection, projection) - FX_Mul(lengthSquared, offsetYOrTerm);
         if (discriminant >= 0) {
             s32 fraction = ((s64) (-projection - FX_Sqrt(discriminant)) << 12) / lengthSquared;
             if (fraction < 0) {
@@ -247,8 +247,9 @@ void CFieldPokemon::Update(s32 elapsedFrames) {
     }
     if (mIsPartnerShown != 0) {
         context = gFieldContext;
-        Vec2 p = *&context->mCamera.mCenter;
-        if (AbsValue(p.mX - GetPosition()->mX) < 0xc0000 && AbsValue(p.mY - GetPosition()->mY) < 0xa0000) {
+        Vec2 cameraCenter = *&context->mCamera.mCenter;
+        if (AbsValue(cameraCenter.mX - GetPosition()->mX) < 0xc0000 &&
+            AbsValue(cameraCenter.mY - GetPosition()->mY) < 0xa0000) {
             gFieldTouchManage.Add(&mTouchable, TRUE);
         }
     }
@@ -289,21 +290,21 @@ BOOL CFieldPokemon::IsTouchHit(s32 x, s32 y) {
     return IsPointInRect(touchRect, Vec2WithConstructors(x, y));
 }
 
-s32 CFieldPokemon::OnTouchPressed(CFieldContext *context, s32 a2, s32 a3) {
+s32 CFieldPokemon::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
     if (mState) {
         mState->OnTouchPress(context, this);
     }
     return 1;
 }
 
-s32 CFieldPokemon::OnTouchReleased(CFieldContext *context, s32 a2, s32 a3) {
+s32 CFieldPokemon::OnTouchReleased(CFieldContext *context, s32 x, s32 y) {
     if (mState) {
         mState->OnTouchRelease(context, this);
     }
     return 0;
 }
 
-void CFieldPokemon::OnTouchExited(CFieldContext *context, s32 a2, s32 a3) {
+void CFieldPokemon::OnTouchExited(CFieldContext *context, s32 x, s32 y) {
     if (mState) {
         mState->OnTouchLeave(context, this);
     }
@@ -345,7 +346,7 @@ void CFieldPokemon::SetRoamCenter(struct Vec2 *center, s32 radius) {
     mRoamRadiusSquared = radiusSquared >> 12;
 }
 
-void CFieldPokemon::func_v35(s32 a1) {
+void CFieldPokemon::func_v35(s32 unused) {
     Enable();
 }
 
@@ -368,22 +369,22 @@ BOOL CFieldPokemon::ClearIconCodeIfSet() {
 }
 
 BOOL CFieldPokemon::ClearIconCode() {
-    s32 v1;
-    CFieldPokemonState *v2;
+    s32 iconCode;
+    CFieldPokemonState *state;
 
-    v1 = mIconCode;
-    if (v1 != 0) {
+    iconCode = mIconCode;
+    if (iconCode != 0) {
         mIconCode = 0;
         ShowIconForCode(0);
-        v2 = mState;
-        if (v2) {
-            v2->Reset();
+        state = mState;
+        if (state) {
+            state->Reset();
         }
         SetAnim(1, 0);
         mMover.HoldPosition();
         return TRUE;
     }
-    ShowIconForCode(v1);
+    ShowIconForCode(iconCode);
     return FALSE;
 }
 
@@ -610,16 +611,16 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
     }
 }
 
-static inline void moveUnk020031ac(CFieldPokemon *a0, const struct Vec2 &a, const struct Vec2 &b) {
-    a0->mHopXPerFrame = (b.mX - a.mX) / 0x20;
-    a0->mHopYPerFrame = (b.mY - a.mY) / 0x20;
-    a0->mShownMoveState = 1;
-    a0->mShownMoveFrames = 0x20;
-    a0->mHeightMotion.StartJump(0x14000, 0x20, 0);
-    a0->SetFacingAngle(FX_Atan2Idx(a0->mHopYPerFrame, a0->mHopXPerFrame));
-    a0->SetFacingMode(0, NULL);
-    a0->mFieldFlags = a0->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
-    a0->CActor::SetAnim(2, 1);
+static inline void moveUnk020031ac(CFieldPokemon *pokemon, const struct Vec2 &start, const struct Vec2 &end) {
+    pokemon->mHopXPerFrame = (end.mX - start.mX) / 0x20;
+    pokemon->mHopYPerFrame = (end.mY - start.mY) / 0x20;
+    pokemon->mShownMoveState = 1;
+    pokemon->mShownMoveFrames = 0x20;
+    pokemon->mHeightMotion.StartJump(0x14000, 0x20, 0);
+    pokemon->SetFacingAngle(FX_Atan2Idx(pokemon->mHopYPerFrame, pokemon->mHopXPerFrame));
+    pokemon->SetFacingMode(0, NULL);
+    pokemon->mFieldFlags = pokemon->mFieldFlags | FIELD_ACTOR_ANIM_LOCKED;
+    pokemon->CActor::SetAnim(2, 1);
 }
 void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
     struct Vec2 cur = mShownPosition;
@@ -832,13 +833,13 @@ void CFieldPokemon::SpawnFloorEffect() {
     }
 }
 
-void CFieldPokemon::SetAnim(s32 animId, s32 a2) {
-    if (a2 == 0 && !mIsPartner && !mIsPartyMember && mPokeParam &&
+void CFieldPokemon::SetAnim(s32 animId, s32 restart) {
+    if (restart == 0 && !mIsPartner && !mIsPartyMember && mPokeParam &&
         (mPokeParam->mFieldActorKind == 5 || mPokeParam->mFieldActorKind == 2) && mShownMoveState != 0 &&
         (u32) (animId - 1) <= 1 && mAnimId != 0) {
         return;
     }
-    CActor::SetAnim(animId, a2);
+    CActor::SetAnim(animId, restart);
 }
 
 void CFieldPokemon::SetPositionAndHeight(s32 x, s32 y, s32 height) {

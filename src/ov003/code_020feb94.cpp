@@ -473,25 +473,25 @@ s32 CCommuCaptureContext::GetParentInfoSize() {
 }
 
 void CCommuCaptureContext::Draw() {
-    CCommuIcon *v1;
+    CCommuIcon *icon;
 
     CCaptureContext::Draw();
-    v1 = mCommuIcon;
-    if (v1 == NULL) {
+    icon = mCommuIcon;
+    if (icon == NULL) {
         return;
     }
-    DrawCommuIcons(v1);
+    DrawCommuIcons(icon);
 }
 
 void CCommuCaptureContext::InitManagers() {
-    s32 v2;
+    s32 playerIndex;
 
     gCapturePlayerManage = &gCapturePlayerManageObject;
     gCapturePokemonManage = &gCapturePokemonManageObject;
     gCapturePokemonSkillManage = &gCapturePokemonSkillManageObject;
     gCaptureCommandManage = &gCommuCaptureCommandManageObject;
-    for (v2 = 0; v2 < 4; v2++) {
-        gCapturePlayerManage->SetPlayer(v2, new CCommuCapturePlayer);
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        gCapturePlayerManage->SetPlayer(playerIndex, new CCommuCapturePlayer);
     }
     mIsCommu = TRUE;
     gCurrentCaptureContext = (this);

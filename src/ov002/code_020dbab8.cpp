@@ -102,7 +102,7 @@ void CFieldTargetClearState::Enter(CFieldContext *context) {
     context->mActiveFlags = 0x1cbeff;
 }
 
-void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
+void CFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
     mLineHandle.AddTouchable();
     mLineHandle.UpdateActors();
     if (mState >= TARGET_CLEAR_STATE_WAIT_RELEASE) {
@@ -890,8 +890,8 @@ BOOL IsFileLoadPending(void) {
     return loader->mQueueReadIndex != loader->mQueueWriteIndex;
 }
 
-static inline void StartClearFade_inline(CFieldActor *a0, s32 a1) {
-    a0->mSortOffsetY = a1;
+static inline void StartClearFade_inline(CFieldActor *actor, s32 sortOffsetY) {
+    actor->mSortOffsetY = sortOffsetY;
 }
 
 void CFieldTargetClearState::RemoveGatheredPokemon(CFieldContext *context) {

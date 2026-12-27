@@ -38,10 +38,10 @@ static inline BOOL IsRatiCaptureStarted(CSkyContext *context) {
     return (context->mFlags & 0x2000) != 0;
 }
 
-static inline void UpdatePositionAndAlpha_inline(CSkyEnvEffect *a0, struct Vec3 a1) {
-    a0->mWorldPosition.x = a1.x;
-    a0->mWorldPosition.y = a1.y;
-    a0->mWorldPosition.z = a1.z;
+static inline void UpdatePositionAndAlpha_inline(CSkyEnvEffect *effect, struct Vec3 position) {
+    effect->mWorldPosition.x = position.x;
+    effect->mWorldPosition.y = position.y;
+    effect->mWorldPosition.z = position.z;
 }
 
 void CSkyEnvEffect::UpdatePositionAndAlpha() {

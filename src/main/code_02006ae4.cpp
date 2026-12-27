@@ -105,7 +105,7 @@ void CBGText::GetInsertId(s32 slot) {
 
 void CBGText::ArrangeBox(s32 index) {}
 
-s32 CBGText::func_v9(s32 a1) {
+s32 CBGText::func_v9(s32 unused) {
     return 0;
 }
 
@@ -186,9 +186,9 @@ void InitObjTextBox(COBJText *objText, s32 index, s32 screen, s32 oam, s32 width
     objText->mObjBoxes[index].mPaletteIndex = paletteIndex;
     objText->mObjBoxes[index].mScreen = screen;
     if (objText->mObjBoxes[index].mScreen == 0) {
-        u32 v6 = (reg_GX_DISPCNT & 0x1f00) >> 8;
+        u32 visiblePlanes = (reg_GX_DISPCNT & 0x1f00) >> 8;
 
-        GX_SetVisiblePlane(v6 | 0x10);
+        GX_SetVisiblePlane(visiblePlanes | 0x10);
     } else {
         u32 planes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
 
@@ -288,7 +288,7 @@ void COBJText::SetBoxDoubleSize(s32 index, BOOL isDoubleSize) {
     }
 }
 
-s32 COBJText::func_v9(s32 a1) {
+s32 COBJText::func_v9(s32 unused) {
     return 0;
 }
 

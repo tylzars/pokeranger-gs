@@ -696,7 +696,7 @@ void CMultiPlayPartnerSelectScene::RequestInfoRedraw() {
 void CMultiPlayPartnerSelectScene::RefreshChoiceButtons() {
     BOOL hasEntries;
     BOOL canChoose;
-    class MenuManager *v4;
+    class MenuManager *unlockedOrManager;
 
     hasEntries = mListedCount > 0;
     if (mViewKind == PARTNER_VIEW_LIST && hasEntries) {
@@ -705,8 +705,9 @@ void CMultiPlayPartnerSelectScene::RefreshChoiceButtons() {
         canChoose = FALSE;
     }
     if (hasEntries) {
-        v4 = (MenuManager *) gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(mListedPokemonIds[mSelectedIndex]));
-        if (canChoose && v4) {
+        unlockedOrManager =
+            (MenuManager *) gSaveData.IsMultiPartnerUnlocked(FindMultiPartnerIndex(mListedPokemonIds[mSelectedIndex]));
+        if (canChoose && unlockedOrManager) {
             canChoose = TRUE;
         } else {
             canChoose = FALSE;
@@ -717,14 +718,14 @@ void CMultiPlayPartnerSelectScene::RefreshChoiceButtons() {
     }
     mMenuManager.ClearLabel(0, 0x10, 0);
     mMenuManager.ClearLabel(0, 0x11, 0);
-    v4 = &mMenuManager;
+    unlockedOrManager = &mMenuManager;
     if (canChoose != 0) {
-        v4->QueueScreenCopy(0, 0x4e);
+        unlockedOrManager->QueueScreenCopy(0, 0x4e);
         mMenuManager.QueueScreenCopy(0, 0x51);
         mMenuManager.PrintLabelText(0, 0x10, (mMessages->GetMessage(0x10000fe, 0x17)), 0x28, 0, 1, 1, FALSE);
         mMenuManager.PrintLabelText(0, 0x11, (mMessages->GetMessage(0x10000fe, 0x18)), 0x28, 0, 1, 1, FALSE);
     } else {
-        v4->QueueScreenCopy(0, 0x50);
+        unlockedOrManager->QueueScreenCopy(0, 0x50);
         mMenuManager.QueueScreenCopy(0, 0x53);
     }
     mCanChoose = canChoose;

@@ -232,7 +232,7 @@ BOOL CCommuFieldTargetClearState::UpdateTargetClear(CCommuContext *context) {
     Vec2 *position;
     CActor *target;
     Vec2 *targetPosition;
-    CFieldPokemon *v9;
+    CFieldPokemon *unused;
     s32 angle;
     CFieldTargetObject *object;
     CFieldPokemon *donePokemon;

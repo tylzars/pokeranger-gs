@@ -53,8 +53,8 @@ void CCommuWaitingRoomState::Proc(CFieldContext *context, s32 frames) {
     }
 }
 
-static inline s32 UpdateWalk_inline(Vec3 *a0) {
-    if (a0->x >= 0xf0000 && a0->x < 0x130000 && a0->y >= 0x1d8000 && a0->y < 0x1f0000) {
+static inline s32 UpdateWalk_inline(Vec3 *position) {
+    if (position->x >= 0xf0000 && position->x < 0x130000 && position->y >= 0x1d8000 && position->y < 0x1f0000) {
         return 1;
     }
     return 0;

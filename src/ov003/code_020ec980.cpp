@@ -28,7 +28,7 @@
 static inline s32 InArea980(const Vec2 &p) {
     return p.mX >= -0x40000 && p.mX < 0x140000 && p.mY >= -0x40000 && p.mY < 0x140000;
 }
-CActor *FindNearestPokemonActor(CapturePartyAssistManage *a0, CapturePartyAssistManage *origin) {
+CActor *FindNearestPokemonActor(CapturePartyAssistManage *unused, CapturePartyAssistManage *origin) {
     CActor *actor;
     CActor *nearest;
     s32 bestDistance;

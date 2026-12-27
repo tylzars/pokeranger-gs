@@ -42,10 +42,10 @@
 static inline s32 has020f1a(ActorIterator *p) {
     return p->mIndex >= 0;
 }
-static inline void sub020f1a(Vec2 &p, CActor *a) {
-    Vec2 *q = a->GetPosition();
-    p.mX -= q->mX;
-    p.mY -= q->mY;
+static inline void sub020f1a(Vec2 &offset, CActor *actor) {
+    Vec2 *position = actor->GetPosition();
+    offset.mX -= position->mX;
+    offset.mY -= position->mY;
 }
 
 void CFieldTargetObjectDropItem::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {

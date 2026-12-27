@@ -149,13 +149,13 @@ s32 GetCaptureScriptValueSyscall(void) {
 }
 
 static inline CCapturePlayer *Unk020fe2b8_Find(void) {
-    CapturePlayerManage *v1 = gCapturePlayerManage;
+    CapturePlayerManage *manage = gCapturePlayerManage;
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        CCapturePlayer *v = v1->mPlayers[i];
-        if (v && v->mKind == 1) {
-            return v;
+        CCapturePlayer *player = manage->mPlayers[i];
+        if (player && player->mKind == 1) {
+            return player;
         }
     }
     return NULL;

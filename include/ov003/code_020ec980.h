@@ -80,4 +80,4 @@ struct PartyAssistMenu {
     /* 3a74 */ COBJText mUnk_3a74;
 };
 
-class CActor *FindNearestPokemonActor(CapturePartyAssistManage *a0, CapturePartyAssistManage *origin);
+class CActor *FindNearestPokemonActor(CapturePartyAssistManage *unused, CapturePartyAssistManage *origin);
