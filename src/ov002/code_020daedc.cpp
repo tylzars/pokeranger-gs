@@ -89,7 +89,7 @@ void CFieldActorEffectManage::func_v6(s32 frames) {
         word = index / 0x20;
         bit = index % 0x20;
         if (actor && actor->mEnabled != 0 && ((mUpdateBits[word] | mUpdateOnceBits[word]) & (1 << bit)) != 0) {
-            actor->func_v2(1);
+            actor->Update(1);
         }
         capacity = mCapacity;
     }
@@ -120,7 +120,7 @@ void CFieldActorEffectManage::func_v3() {
         word = index / 0x20;
         bit = index % 0x20;
         if (actor && actor->mEnabled != 0 && ((mDrawBits[word] | mDrawOnceBits[word]) & (1 << bit)) != 0) {
-            actor->func_v3();
+            actor->Draw();
         }
         capacity = mCapacity;
     }

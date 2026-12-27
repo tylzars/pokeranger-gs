@@ -210,7 +210,7 @@ s32 SetTutorialActorObjectAnimSyscall(struct Vec2 *args) {
     animId = args->mY;
     object = GetTutorialObject(args->mX);
     if (object) {
-        object->func_v5(animId, 0);
+        object->SetAnim(animId, 0);
     }
     return 0;
 }

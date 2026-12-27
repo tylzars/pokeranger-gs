@@ -110,7 +110,7 @@ CCommuPlayer::CCommuPlayer() {
     mUnk_1248.func_v4();
 }
 
-void CCommuPlayer::func_v2(s32 a1) {
+void CCommuPlayer::Update(s32 a1) {
     Vec2 *v1;
 
     UpdateActorAndTimers(a1);
@@ -122,8 +122,8 @@ void CCommuPlayer::func_v2(s32 a1) {
     mUnk_1248.func_v5(a1);
 }
 
-void CCommuPlayer::func_v3() {
-    CFieldActor::func_v3();
+void CCommuPlayer::Draw() {
+    CFieldActor::Draw();
     if (!mEnabled) {
         return;
     }
@@ -203,7 +203,7 @@ s32 CCommuPlayer::KnockBack(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
 void CCommuPlayer::StartMoveBySpeed(struct Vec2 *param_1, s32 a2) {
     CCommuPlayer *a0 = this;
     a0->mMover.StartMoveBySpeed(param_1, a2);
-    a0->func_v5(2, 0);
+    a0->SetAnim(2, 0);
     a0->mMoveState = 0xa;
 }
 

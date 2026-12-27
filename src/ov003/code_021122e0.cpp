@@ -35,7 +35,7 @@
 
 CSkyShotObject::CSkyShotObject() {}
 
-void CSkyShotObject::func_v2(s32 a1) {
+void CSkyShotObject::Update(s32 a1) {
     s32 v1;
     CSkyActor *v2;
 
@@ -53,12 +53,12 @@ void CSkyShotObject::func_v2(s32 a1) {
     }
     func_ov003_0210a6ac(0, 0);
     func_ov003_021125ec();
-    CSkyActor::func_v2(a1);
+    CSkyActor::Update(a1);
     if ((mUnk_1e8 & 0x80) == 0) {
         return;
     }
     v2 = &mUnk_2a4;
-    v2->func_v2(a1);
+    v2->Update(a1);
 }
 
 void CSkyShotObject::func_ov003_02112390() {
@@ -186,18 +186,18 @@ s32 CSkyActor::func_ov003_021126e8(CSkyActor *a1) {
     return v4;
 }
 
-void CSkyShotObject::func_v3() {
+void CSkyShotObject::Draw() {
     CSkyActor *v1;
 
     if ((mUnk_1e8 & 0x20000000) != 0) {
         return;
     }
-    CSkyActor::func_v3();
+    CSkyActor::Draw();
     if ((mUnk_1e8 & 0x80) == 0) {
         return;
     }
     v1 = &mUnk_2a4;
-    v1->func_v3();
+    v1->Draw();
 }
 
 static inline s32 func_ov003_021127bc_inline(Vec2 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {

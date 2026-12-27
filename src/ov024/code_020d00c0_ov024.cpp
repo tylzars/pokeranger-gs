@@ -149,7 +149,7 @@ void CPlayerSelectScene::func_ov024_020d05a4() {
         v3 = mUnk_24.FindOrLoadData(v2->mUnk_00, 0xffff, 5, 0, 0, 0, 0, 0, 0);
         v4 = AddActor(0, 1);
         v4->SetData(v3, 0);
-        v4->func_v5(v2->mUnk_10, 0);
+        v4->SetAnim(v2->mUnk_10, 0);
         v4->mUsesFixedSortKey = 1;
         v4->mFixedSortKey = v2->mUnk_0c;
         v4->SetPositionXY(v2->mUnk_04, v2->mUnk_08);
@@ -286,7 +286,7 @@ s32 CPlayerSelectScene::func_v2() {
         }
         case 7:
             if (++mUnk_70 >= 30) {
-                GetActor(mUnk_68 + 7)->func_v5(0x20, 0);
+                GetActor(mUnk_68 + 7)->SetAnim(0x20, 0);
                 mUnk_6c = 8;
             }
             break;
@@ -427,12 +427,12 @@ void CPlayerSelectScene::func_ov024_020d1030() {
     CActor *v3;
 
     v1 = GetActor(2);
-    v1->func_v5(1 << mUnk_68, 0);
+    v1->SetAnim(1 << mUnk_68, 0);
     v1->mAlpha = 0;
     v1->Enable();
     for (v2 = 3; v2 <= 6; v2++) {
         v3 = GetActor(v2);
-        v3->func_v5(1 << mUnk_68, 0);
+        v3->SetAnim(1 << mUnk_68, 0);
         v3->mAlpha = 0;
         v3->Enable();
     }

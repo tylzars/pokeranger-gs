@@ -191,12 +191,12 @@ void CFieldPokemon::ResetPokemonFields() {
     mTouchable.mUnk_0c = 0x2000;
 }
 
-void CFieldPokemon::func_v4() {
-    CFieldActor::func_v4();
+void CFieldPokemon::Reset() {
+    CFieldActor::Reset();
     ResetPokemonFields();
 }
 
-void CFieldPokemon::func_v2(s32 elapsedFrames) {
+void CFieldPokemon::Update(s32 elapsedFrames) {
     CFieldPokemonState *state __attribute__((aligned(4)));
     struct PokeParam *pokeParam;
     s32 actorKind;
@@ -206,7 +206,7 @@ void CFieldPokemon::func_v2(s32 elapsedFrames) {
     if (state && mIsStateSuspended == 0 && (mUnk_7e0 != 0) == 0) {
         state->Update(elapsedFrames, this);
     }
-    CFieldActor::func_v2(elapsedFrames);
+    CFieldActor::Update(elapsedFrames);
     pokeParam = mPokeParam;
     if (pokeParam && (mUnk_7e0 != 0) == 0) {
         actorKind = pokeParam->mFieldActorKind;
@@ -326,7 +326,7 @@ void CFieldPokemon::SetupAtPosition(s32 x, s32 y, s32 angle, s32 roamX, s32 roam
     pokemon->SetPositionXY(x, y);
     pokemon->SetData(actorData, NULL);
     pokemon->Enable();
-    pokemon->func_v5(animId, 0);
+    pokemon->SetAnim(animId, 0);
     pokemon->SetFacingAngle(angle);
     roamCenter.mX = roamX;
     roamCenter.mY = roamY;
@@ -359,7 +359,7 @@ BOOL CFieldPokemon::func_ov002_020f9f84() {
         if (state) {
             state->Reset();
         }
-        pokemon->func_v5(1, 0);
+        pokemon->SetAnim(1, 0);
         pokemon->mMover.StartMoveByFrames_inline();
         return TRUE;
     }
@@ -378,7 +378,7 @@ BOOL CFieldPokemon::func_ov002_020f9ff8() {
         if (v2) {
             v2->Reset();
         }
-        func_v5(1, 0);
+        SetAnim(1, 0);
         mMover.StartMoveByFrames_inline();
         return TRUE;
     }
@@ -577,7 +577,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
                 return;
             }
             mUnk_7dc = mUnk_7dc | 4;
-            CActor::func_v5(0x1000000, 1);
+            CActor::SetAnim(0x1000000, 1);
             mShownMoveState = 1;
             break;
         case 1:
@@ -590,7 +590,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
         case 2:
             *&mShownPosition = mMover.mPosition;
             mUnk_7dc = mUnk_7dc | 4;
-            CActor::func_v5(0x4000000, 1);
+            CActor::SetAnim(0x4000000, 1);
             mShownMoveState = 3;
             break;
         case 3:
@@ -601,7 +601,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
             }
             break;
         case 4:
-            CActor::func_v5(1, 1);
+            CActor::SetAnim(1, 1);
             mShownMoveState = 0;
             break;
         case 5:
@@ -618,7 +618,7 @@ static inline void moveUnk020031ac(CFieldPokemon *a0, const struct Vec2 &a, cons
     a0->SetFacingAngle(FX_Atan2Idx(a0->mHopYPerFrame, a0->mHopXPerFrame));
     a0->SetFacingMode(0, NULL);
     a0->mUnk_7dc = a0->mUnk_7dc | 4;
-    a0->CActor::func_v5(2, 1);
+    a0->CActor::SetAnim(2, 1);
 }
 void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
     struct Vec2 cur = mShownPosition;
@@ -656,7 +656,7 @@ void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
                     mShownPosition = dst;
                     mShownMoveState = 0;
                     mUnk_7dc = mUnk_7dc & ~4;
-                    CActor::func_v5(1, 0);
+                    CActor::SetAnim(1, 0);
                 } else {
                     mShownMoveState = 2;
                     mShownMoveFrames = 0xa;
@@ -672,7 +672,7 @@ void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
                     mShownMoveFrames = 0xa;
                     mShownMoveState = 0;
                     mUnk_7dc = mUnk_7dc & ~4;
-                    CActor::func_v5(1, 0);
+                    CActor::SetAnim(1, 0);
                 }
             } else {
                 mShownMoveFrames -= elapsedFrames;
@@ -831,13 +831,13 @@ void CFieldPokemon::SpawnFloorEffect() {
     }
 }
 
-void CFieldPokemon::func_v5(s32 animId, s32 a2) {
+void CFieldPokemon::SetAnim(s32 animId, s32 a2) {
     if (a2 == 0 && !mIsPartner && !mIsPartyMember && mPokeParam &&
         (mPokeParam->mFieldActorKind == 5 || mPokeParam->mFieldActorKind == 2) && mShownMoveState != 0 &&
         (u32) (animId - 1) <= 1 && mAnimId != 0) {
         return;
     }
-    CActor::func_v5(animId, a2);
+    CActor::SetAnim(animId, a2);
 }
 
 void CFieldPokemon::SetPositionAndHeight(s32 x, s32 y, s32 height) {

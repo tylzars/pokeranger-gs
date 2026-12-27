@@ -23,8 +23,8 @@ class CSkyDirectionActor : public CActor {
 public:
     CSkyDirectionActor();
     virtual ~CSkyDirectionActor();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     void func_ov003_0210b998(s32 a1, s32 a2);
     void func_ov003_0210b9c4();
     void func_ov003_0210ba24(s32 a1, s32 a2);
@@ -100,8 +100,8 @@ public:
     void func_ov003_0210c6e4(s32 a1);
     void func_ov003_0210dc60();
     virtual ~CSkyPlayer();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     void func_ov003_0210cff4(Unk020031acB a1, Unk020031acB a2, s32 a3);
     s32 func_ov003_0210d054();
     void func_ov003_0210d198(struct UnkS32x3 *a1, s32 a2);

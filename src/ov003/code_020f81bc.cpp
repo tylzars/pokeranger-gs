@@ -238,8 +238,8 @@ void UnkStruct_020edb9cC::func_ov003_020f85e4(CCaptureActorDataManage *a1) {
         v3->SetData(v2, 0);
         v3++;
     }
-    mUnk_00[0].func_v5(1, 0);
-    mUnk_00[1].func_v5(2, 0);
+    mUnk_00[0].SetAnim(1, 0);
+    mUnk_00[1].SetAnim(2, 0);
 }
 
 void UnkStruct_020edb9cC::func_ov003_020f8668(s32 a1) {
@@ -271,8 +271,8 @@ void UnkStruct_020edb9cC::func_ov003_020f8668(s32 a1) {
                 mUnk_00[1].mDrawImp.mScaleY = v8;
                 mUnk_530 = mUnk_530 - 1;
             }
-            mUnk_00[0].func_v2(a1);
-            mUnk_00[1].func_v2(a1);
+            mUnk_00[0].Update(a1);
+            mUnk_00[1].Update(a1);
             break;
         case 2:
             break;
@@ -288,8 +288,8 @@ void UnkStruct_020edb9cC::func_ov003_020f872c() {
     }
     switch (v1) {
         case 1:
-            mUnk_00[0].func_v3();
-            mUnk_00[1].func_v3();
+            mUnk_00[0].Draw();
+            mUnk_00[1].Draw();
             break;
         case 2:
             break;

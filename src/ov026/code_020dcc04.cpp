@@ -234,7 +234,7 @@ void CMultiPlayQuestStartScene::func_v22() {
                                                         0x21, 0x2c, 0, 0, 0, 0, 0, 0);
         mUnk_2478[i] = new CActor();
         mUnk_2478[i]->SetData(v5, 0);
-        mUnk_2478[i]->func_v5(1, 0);
+        mUnk_2478[i]->SetAnim(1, 0);
         mUnk_2478[i]->SetPositionXY(v4[i] << 12, 0x30000);
         mUnk_2478[i]->mDrawImp.mPaletteNumber = mUnk_23d4[i];
     }
@@ -314,7 +314,7 @@ void CMultiPlayQuestStartScene::func_v24() {
             break;
         case 3:
             for (v3 = 0; v3 < mUnk_23d0; v3++) {
-                mUnk_2478[v3]->func_v5(0x20, 0);
+                mUnk_2478[v3]->SetAnim(0x20, 0);
             }
             func_ov026_020ddc28(4);
             break;
@@ -325,7 +325,7 @@ void CMultiPlayQuestStartScene::func_v24() {
             }
             for (v3 = 0; v3 < 4; v3++) {
                 if (mUnk_2478[v3] != NULL) {
-                    mUnk_2478[v3]->func_v2(1);
+                    mUnk_2478[v3]->Update(1);
                 }
             }
             if (mUnk_248c == 0x77) {
@@ -390,7 +390,7 @@ void CMultiPlayQuestStartScene::func_v3() {
     for (v2 = 0; v2 < 4; v2++) {
         v3 = a0->mUnk_2478[v2];
         if (v3) {
-            v3->func_v3();
+            v3->Draw();
         }
     }
     v1->Draw();

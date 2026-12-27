@@ -9,7 +9,7 @@ class CFieldTargetObjectThunderBar : private CFieldTargetObject {
 public:
     CFieldTargetObjectThunderBar();
     virtual ~CFieldTargetObjectThunderBar();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual s32 TurnOn(s32 a1);
     virtual s32 TurnOff(s32 a1);
@@ -27,8 +27,8 @@ class CFieldTargetObjectMine : private CFieldTargetObject {
 public:
     CFieldTargetObjectMine();
     virtual ~CFieldTargetObjectMine();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual s32 UpdateTargetObject(s32 a1);
     virtual void SetTouchSquare(s32 a1, s32 a2, s32 a3);
     virtual void SetTouchRect(s32 a1, s32 a2, s32 a3, s32 a4);

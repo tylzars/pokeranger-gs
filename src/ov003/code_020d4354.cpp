@@ -139,12 +139,12 @@ void UnkStruct_020d4908::func_ov003_020d4774() {
     if (v3 != 0) {
         mUnk_117c.SetData(v3, 0);
         v4 = &mUnk_117c;
-        v4->func_v5(0x400, 1);
+        v4->SetAnim(0x400, 1);
         mUnk_117c.mUsesFixedSortKey = 1;
         mUnk_117c.mFixedSortKey = 0x8ab;
         mUnk_1350.SetData(v3, 0);
         v5 = &mUnk_1350;
-        v5->func_v5(0x800, 1);
+        v5->SetAnim(0x800, 1);
         mUnk_1350.mUsesFixedSortKey = 1;
         mUnk_1350.mFixedSortKey = 0x8a8;
     }

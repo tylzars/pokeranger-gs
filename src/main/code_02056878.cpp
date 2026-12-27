@@ -38,7 +38,7 @@ void CActorEffectPokemonSkill::SetEffectData(struct PokemonSkillEffectData *effe
     mHitTimer = 0;
 }
 
-void CActorEffectPokemonSkill::func_v2(s32 frames) {
+void CActorEffectPokemonSkill::Update(s32 frames) {
     s32 hitTimer;
 
     if (mMotionKind == EFFECT_MOTION_RAY) {
@@ -48,7 +48,7 @@ void CActorEffectPokemonSkill::func_v2(s32 frames) {
     if (hitTimer != 0) {
         mHitTimer = hitTimer - 1;
     }
-    CActorEffect::func_v2(frames);
+    CActorEffect::Update(frames);
     UpdateStateScale();
     UpdateHitCircle();
 }
@@ -324,7 +324,7 @@ void CActorEffectPokemonSkill::RestoreRecord(Unk02056f20B *record) {
         Enable();
         ApplyStateData();
         StartScaleAnim();
-        func_v5(1, 0);
+        SetAnim(1, 0);
         time = record->mUnk_1c;
         while (time > 0) {
             if (time >= 0x1000) {

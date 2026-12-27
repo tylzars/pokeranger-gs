@@ -356,7 +356,7 @@ s32 func_ov023_020d18dc(Vec2 *a0) {
     v1 = a0->mY;
     v2 = func_ov023_020d12d8(a0->mX);
     if (v2) {
-        v2->func_v5(v1, 0);
+        v2->SetAnim(v1, 0);
     }
     return 0;
 }

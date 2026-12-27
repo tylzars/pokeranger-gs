@@ -57,7 +57,7 @@ void Unkov003_020ea56cV::func_ov003_020eadec(struct Unkov003_020eb7c4 *a1, s32 a
 
 void Unkov003_020ea56cV::func_ov003_020eae54() {
     mUnk_2dc->mAlpha = 0x1f;
-    mUnk_f8.func_v5(8, 1);
+    mUnk_f8.SetAnim(8, 1);
     mUnk_f8.SetFacingAngle(mUnk_10);
     mUnk_f8.mAlpha = 0x1f;
     gSoundManager.StartStreamTwin(mUnk_4f0->mBrowserNumber, 0x40);
@@ -77,7 +77,7 @@ void Unkov003_020ea56cV::func_ov003_020eaed4() {
     mUnk_24 = 0x32;
     gSoundManager.StartStreamTwin(mUnk_4f0->mBrowserNumber, 0x40);
     mUnk_2dc->mHeightMotion.StartJump(0x14000, 0x1e, 0);
-    mUnk_2e0.func_v5(1, 1);
+    mUnk_2e0.SetAnim(1, 1);
     mUnk_26 = 5;
     mUnk_28 = 1;
     v1 = mUnk_f4;
@@ -120,7 +120,7 @@ void Unkov003_020ea56cV::func_ov003_020eb00c() {
             v1 = &mUnk_f8;
         }
     }
-    v1->func_v3();
+    v1->Draw();
     v2 = mUnk_f4;
     if (v2) {
         if (v2->mIsRunning != FALSE) {
@@ -130,7 +130,7 @@ void Unkov003_020ea56cV::func_ov003_020eb00c() {
     if (mUnk_26 < 5) {
         return;
     }
-    mUnk_2e0.func_v3();
+    mUnk_2e0.Draw();
 }
 
 s32 Unkov003_020ea56cV::func_ov003_020eb088() {

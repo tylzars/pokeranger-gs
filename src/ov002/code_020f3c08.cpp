@@ -38,8 +38,8 @@
 
 CFieldTargetObjectSpout::CFieldTargetObjectSpout() {}
 
-void CFieldTargetObjectSpout::func_v2(s32 frames) {
-    CActor::func_v2(frames);
+void CFieldTargetObjectSpout::Update(s32 frames) {
+    CActor::Update(frames);
     UpdateTargetObject(frames);
 }
 

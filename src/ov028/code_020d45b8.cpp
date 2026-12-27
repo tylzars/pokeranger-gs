@@ -67,7 +67,7 @@ void CDemoObject::func_ov028_020d4788() {
     mUnk_49c.mUnk_18 = 0;
 }
 
-void CDemoObject::func_v2(s32 a1) {
+void CDemoObject::Update(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -100,7 +100,7 @@ void CDemoObject::func_v2(s32 a1) {
             func_ov028_020d50ac();
             break;
     }
-    CActor::func_v2(a1);
+    CActor::Update(a1);
     func_ov028_020d4e14();
     func_ov028_020d4e9c();
     func_ov028_020d4f28();
@@ -189,7 +189,7 @@ void CDemoObject::func_ov028_020d4b58() {
     mMover.mGoal.mY = v.mY;
 }
 
-void CDemoObject::func_v3() {
+void CDemoObject::Draw() {
     s32 v3;
     s32 v4;
     Vec2 *v1;
@@ -207,7 +207,7 @@ void CDemoObject::func_v3() {
         gRenderer.AddDrawable(&mUnk_49c);
         return;
     }
-    CDemoActor::func_v3();
+    CDemoActor::Draw();
 }
 
 void CDemoObject::func_ov028_020d4c90(Vec2 *a1, s32 a2, s32 a3) {

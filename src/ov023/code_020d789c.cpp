@@ -57,7 +57,7 @@ void CWaterEnvEffectManage::func_ov023_020d7a78(CActorDataManage *a1) {
         mActors[v2]->SetData(v1, 0);
         mActors[v2]->mUsesFixedSortKey = 1;
         mActors[v2]->mFixedSortKey = 0x300;
-        mActors[v2]->func_v5(1, 0);
+        mActors[v2]->SetAnim(1, 0);
         v4 = mActors[v2];
         v4->func_02053858_inline2(0xc000);
         mActors[v2]->mDrawImp.mPolygonId = 2;
@@ -83,7 +83,7 @@ void CWaterEnvEffectManage::func_v6(s32 a1) {
             v2->Enable();
             v2->SetPositionXY(x, y);
             v2->mUnk_1f0 = mUnk_18;
-            v2->func_v5(1 << MATH_Rand16_i(&gRandContext, 3), 0);
+            v2->SetAnim(1 << MATH_Rand16_i(&gRandContext, 3), 0);
             v2->mUnk_1dc.mUnk_08 = 0x4000;
         }
     }

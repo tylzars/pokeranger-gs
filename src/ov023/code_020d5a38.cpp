@@ -37,15 +37,15 @@
 #include "gx_inlines.h"
 #include "g3_inlines.h"
 
-void CWaterActor::func_v2(s32 a1) {
-    CActor::func_v2(a1);
+void CWaterActor::Update(s32 a1) {
+    CActor::Update(a1);
 }
 
 void CWaterEnemyObject::func_ov023_020d5a44(s32 a1) {
     s32 v1;
 
     v1 = mFacingAngle;
-    func_v5(a1, 0);
+    SetAnim(a1, 0);
     SetFacingAngle(v1);
     mUnk_1d4 = 1;
 }
@@ -94,7 +94,7 @@ static inline s32 func_ov023_020d5b84_inline(CWaterActor *a0) {
     return a0->mAnimPlayer.mHeight;
 }
 
-void CWaterActor::func_v3() {
+void CWaterActor::Draw() {
     CWaterActor *a0 = this;
     struct ActorCellBank *v1;
     s32 v2;
@@ -104,7 +104,7 @@ void CWaterActor::func_v3() {
     s32 v7;
     s32 v8;
 
-    a0->CActor::func_v3();
+    a0->CActor::Draw();
     if ((a0->mUnk_1d8 & 4) == 0) {
         return;
     }

@@ -106,7 +106,7 @@ static inline void func_ov003_0210fd6c_inline(CSkyEnemyObject *a0, Vec3 a1) {
     a0->mUnk_1dc.z = a1.z;
 }
 
-void CSkyEnemyObject::func_v2(s32 a1) {
+void CSkyEnemyObject::Update(s32 a1) {
     if ((mUnk_1e8 & 0x10000000) && !(mUnk_1e8 & 0x8200000)) {
         mUnk_7a0.ExecInstructions(0xfffff);
     }
@@ -165,7 +165,7 @@ void CSkyEnemyObject::func_v2(s32 a1) {
     func_ov003_02110ad4();
     func_ov003_02110d1c();
     func_ov003_0210a6ac(0, 0);
-    CSkyActor::func_v2(a1);
+    CSkyActor::Update(a1);
     if (mUnk_1e8 & 1) {
         func_ov003_0210a704();
         func_02053858_inline4(mUnk_230, mUnk_230);
@@ -176,7 +176,7 @@ void CSkyEnemyObject::func_v2(s32 a1) {
         func_ov003_021118c8();
     }
     if (mUnk_1e8 & 0x80) {
-        mUnk_a30.func_v2(a1);
+        mUnk_a30.Update(a1);
     }
 }
 
@@ -787,7 +787,7 @@ void CSkyEnemyObject::func_ov003_02110f5c() {
     mUnk_258.func_ov003_0210b3c4(GetSortKey() + 1);
 }
 
-void CSkyEnemyObject::func_v3() {
+void CSkyEnemyObject::Draw() {
     s32 v1;
     CSkyActor *v2;
 
@@ -798,12 +798,12 @@ void CSkyEnemyObject::func_v3() {
     if ((v1 & 0x80000000) != 0) {
         mUnk_258.func_ov003_0210b358();
     }
-    CSkyActor::func_v3();
+    CSkyActor::Draw();
     if ((mUnk_1e8 & 0x80) == 0) {
         return;
     }
     v2 = &mUnk_a30;
-    v2->func_v3();
+    v2->Draw();
 }
 
 void CSkyEnemyObject::func_ov003_02111268(s32 a1) {

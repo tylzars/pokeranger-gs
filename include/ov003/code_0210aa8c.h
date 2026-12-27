@@ -45,7 +45,7 @@ class CSkyShadow : public CSkyActor {
 public:
     CSkyShadow();
     virtual ~CSkyShadow();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     void func_ov003_0210b448(class CSkyActor *a1, struct Unkov003_02122cd8 *a2);
     void func_ov003_0210b4e0(s32 a1);
 

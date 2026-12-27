@@ -542,12 +542,12 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
     }
     b = mUnk_28.FindOrLoadData(0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_ov003_020f9fd4_inline(0)->SetData(b, 0);
-    func_ov003_020f9fd4_inline(0)->func_v5(1, 0);
+    func_ov003_020f9fd4_inline(0)->SetAnim(1, 0);
     func_ov003_020f9fd4_inline(0)->mUsesFixedSortKey = 1;
     func_ov003_020f9fd4_inline(0)->mFixedSortKey = 0x200;
     func_ov003_020f9fd4_inline(0)->SetPositionXY(0x150000, 0x88000);
     func_ov003_020f9fd4_inline(1)->SetData(b, 0);
-    func_ov003_020f9fd4_inline(1)->func_v5(1, 0);
+    func_ov003_020f9fd4_inline(1)->SetAnim(1, 0);
     func_ov003_020f9fd4_inline(1)->mUsesFixedSortKey = 1;
     func_ov003_020f9fd4_inline(1)->mFixedSortKey = 0x201;
     func_ov003_020f9fd4_inline(1)->SetPositionXY(0xa8000, 0x88000);
@@ -559,11 +559,11 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
     }
     b = mUnk_28.FindOrLoadData(d, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_ov003_020f9fd4_inline(2)->SetData(b, 0);
-    func_ov003_020f9fd4_inline(2)->func_v5(1, 0);
+    func_ov003_020f9fd4_inline(2)->SetAnim(1, 0);
     func_ov003_020f9fd4_inline(2)->SetPositionXY(0x120000, 0x90000);
     b = mUnk_28.FindOrLoadData(0x18fb, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     func_ov003_020f9fd4_inline(3)->SetData(b, 0);
-    func_ov003_020f9fd4_inline(3)->func_v5(1, 0);
+    func_ov003_020f9fd4_inline(3)->SetAnim(1, 0);
     func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(3), 0x800);
     func_ov003_020f9fd4_inline(3)->SetPositionXY(0x48000, 0x88000);
     func_ov003_020f9fd4_inline(3)->mUsesFixedSortKey = 1;
@@ -581,7 +581,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
 
             b2 = data_ov003_0211e4dc.FindData(f->mUnk_0c + 0x6b7, 1, e->mUnk_230);
             func_ov003_020f9fd4_inline(i + 4)->SetData(b2, 0);
-            func_ov003_020f9fd4_inline(i + 4)->func_v5(1, 1);
+            func_ov003_020f9fd4_inline(i + 4)->SetAnim(1, 1);
             func_ov003_020f9fd4_inline(i + 4)->SetPositionXY((0xd0 - i * 24) << 12, (0x54 - i) << 12);
             h = f->mUnk_4a << 12;
             func_ov003_020f9fd4_inline(i + 4)->mHeightMotion.mBaseHeight = h;
@@ -591,7 +591,7 @@ void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
             }
             b2 = data_ov003_0211e4dc.FindData(0x18dc, 1, 0x45);
             func_ov003_020f9fd4_inline(i + 12)->SetData(b2, 0);
-            func_ov003_020f9fd4_inline(i + 12)->func_v5(1, 1);
+            func_ov003_020f9fd4_inline(i + 12)->SetAnim(1, 1);
             k = func_ov003_020f9fd4_inline(i + 12);
             k->SetPosition(func_ov003_020f9fd4_inline(i + 4)->GetPosition());
             h = (g->mShadowScale << 12) >> 6;

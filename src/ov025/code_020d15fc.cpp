@@ -59,7 +59,7 @@ void CDoubleScreenObject::func_ov025_020d17a8() {
     mUnk_200.Setup(&data_ov025_020d2b00->mUnk_f4, this, 0, 0, 0x20000);
 }
 
-void CDoubleScreenObject::func_v2(s32 a1) {
+void CDoubleScreenObject::Update(s32 a1) {
     CActorIcon *v1;
     s32 v2;
     s32 v3;
@@ -88,7 +88,7 @@ void CDoubleScreenObject::func_v2(s32 a1) {
             func_ov025_020d1a34();
             break;
     }
-    CActor::func_v2(a1);
+    CActor::Update(a1);
     v1 = &mUnk_200;
     v1->Update(a1);
     func_ov025_020d1d78();
@@ -170,9 +170,9 @@ void CDoubleScreenObject::func_ov025_020d1ad0() {
 
 class ScriptRunner;
 
-void CDoubleScreenObject::func_v3() {
+void CDoubleScreenObject::Draw() {
     mUnk_200.Draw();
-    CActor::func_v3();
+    CActor::Draw();
 }
 
 void CDoubleScreenObject::func_ov025_020d1bf4(Vec2 *a1, s32 a2, s32 a3) {
@@ -322,15 +322,15 @@ void CDoubleScreenObject::func_ov025_020d1e8c() {
 
 CDoubleScreenObject::~CDoubleScreenObject() {}
 
-void CDoubleScreenActor::func_v2(s32 a1) {
-    CActor::func_v2(a1);
+void CDoubleScreenActor::Update(s32 a1) {
+    CActor::Update(a1);
 }
 
 void CDoubleScreenObject::func_ov025_020d1f4c(s32 a1) {
     s32 v1;
 
     v1 = mFacingAngle;
-    func_v5(a1, 0);
+    SetAnim(a1, 0);
     SetFacingAngle(v1);
     mMover.mMoveKind = 6;
     mMover.mMoveFrames = 0;

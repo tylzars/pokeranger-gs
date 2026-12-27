@@ -51,8 +51,8 @@ public:
     };
 
     CDemoActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0), mUnk_200(this) {}
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     void func_ov028_020d548c(s32 a1);
 
     /* 1d4 */ s32 mUnk_1d4;
@@ -93,8 +93,8 @@ public:
     void func_ov028_020d4f28();
     void func_ov028_020d5000();
     void func_ov028_020d50ac();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     virtual s32 GetSortKey();
     void func_ov028_020d4e70(s32 a1, s32 a2);

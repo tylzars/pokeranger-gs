@@ -9,8 +9,8 @@ class CSkyRatiButton : public CActor {
 public:
     CSkyRatiButton();
     virtual ~CSkyRatiButton();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     void func_ov003_021176e4();
     void func_ov003_021176f4();
     void func_ov003_021176f8();

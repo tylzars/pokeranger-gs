@@ -44,7 +44,7 @@ void CCommuIcon::RestoreShownIcons() {
     for (s32 i = 0; i < 4; i++) {
         mIsShown[i] = (*iconBits & (1 << i)) != 0;
         if (mIsShown[i] != FALSE) {
-            mActors[i]->func_v5(2, 0);
+            mActors[i]->SetAnim(2, 0);
             mActors[i]->SetFacingAngle(0);
         }
     }
@@ -93,18 +93,18 @@ void CCommuIcon::Update(s32 elapsedFrames) {
             if (fieldUpper) {
                 fieldUpper->mNormalScreen->mMessageBar->RequestMessage(messageId);
             }
-            mActors[i]->func_v5(1, 1);
+            mActors[i]->SetAnim(1, 1);
             mActors[i]->SetFacingAngle(0);
             mIsShown[i] = TRUE;
         }
-        mActors[i]->func_v2(1);
+        mActors[i]->Update(1);
     }
 }
 
 void DrawCommuIcons(CCommuIcon *icon) {
     for (s32 i = 0; i < 4; i++) {
         if (icon->mIsShown[i] != FALSE) {
-            icon->mActors[i]->func_v3();
+            icon->mActors[i]->Draw();
         }
     }
 }

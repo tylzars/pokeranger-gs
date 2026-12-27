@@ -40,12 +40,12 @@ CCaptureActor::CCaptureActor() {
 
 CCaptureActor::~CCaptureActor() {}
 
-void CCaptureActor::func_v2(s32 a1) {
-    CActor::func_v2(a1);
+void CCaptureActor::Update(s32 a1) {
+    CActor::Update(a1);
 }
 
-void CCaptureActor::func_v3() {
-    CActor::func_v3();
+void CCaptureActor::Draw() {
+    CActor::Draw();
 }
 
 s32 CCaptureActor::func_v22(Unkov003_020e16d0V *a1) {

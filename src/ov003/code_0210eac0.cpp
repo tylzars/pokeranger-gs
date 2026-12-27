@@ -59,7 +59,7 @@ void CSkyEnvEffectManage::func_ov003_0210ec64(CActorDataManage *a1) {
         v3 = (CSkyEnvEffect *) mActors[v2];
         v3->SetData(v1, 0);
         v3->mUsesFixedSortKey = 1;
-        v3->func_v5(1, 0);
+        v3->SetAnim(1, 0);
         v3->mDrawImp.mPolygonId = 3;
         v3->Disable();
         v3->mUnk_08 = v2 | 0x30000000;

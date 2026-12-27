@@ -55,7 +55,7 @@ void Unkov003_020eb7c4::func_ov003_020ebd18(s32 a1) {
     }
     for (s32 v3 = 0; v3 < 8; v3++) {
         v4 = &mUnk_14[v3];
-        v4->func_v2(a1);
+        v4->Update(a1);
     }
     v5 = mUnk_ed0;
     if (!v5) {
@@ -65,12 +65,12 @@ void Unkov003_020eb7c4::func_ov003_020ebd18(s32 a1) {
     switch (v6) {
         case 1:
             v7 = mUnk_ec0;
-            v7->func_v2(a1);
+            v7->Update(a1);
             break;
         case 2:
             func_ov003_020ec0f0(a1);
             v8 = mUnk_ec0;
-            v8->func_v2(a1);
+            v8->Update(a1);
             v9 = mUnk_eda;
             if (v9 == 0) {
                 v10 = mUnk_ed0->mUnk_23 == 2;
@@ -160,7 +160,7 @@ void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
         v12->mDrawImp.mScaleX = v15;
         v12->mDrawImp.mScaleY = v15;
         v16 = mUnk_ec4;
-        v16->func_v2(a1);
+        v16->Update(a1);
         return;
     }
     v17 = mUnk_ec4;
@@ -235,7 +235,7 @@ void Unkov003_020eb7c4::func_ov003_020ec190() {
     v2 = 0;
     do {
         v3 = v1;
-        v3->func_v3();
+        v3->Draw();
         v2++;
         v1++;
     } while (v2 < 8);
@@ -247,16 +247,16 @@ void Unkov003_020eb7c4::func_ov003_020ec190() {
     switch (v5) {
         case 1:
             v6 = mUnk_ec0;
-            v6->func_v3();
+            v6->Draw();
             break;
         case 2:
             v7 = mUnk_ec0;
-            v7->func_v3();
+            v7->Draw();
             v8 = mUnk_ec4;
             if (!v8) {
                 return;
             }
-            v8->func_v3();
+            v8->Draw();
             break;
         case 3:
             v4->func_ov003_020eb00c();
@@ -264,7 +264,7 @@ void Unkov003_020eb7c4::func_ov003_020ec190() {
             if (!v9) {
                 return;
             }
-            v9->func_v3();
+            v9->Draw();
             break;
     }
 }
@@ -297,7 +297,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
     if (v8 != 0) {
         mUnk_ebc[mUnk_ed5].SetData(v8, 0);
         v9 = &mUnk_ebc[mUnk_ed5];
-        v9->func_v5(1, 1);
+        v9->SetAnim(1, 1);
     }
     mUnk_ed5 = mUnk_ed5 + 1;
     return 1;
@@ -331,7 +331,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
     if (v8 != 0) {
         mUnk_ebc[mUnk_ed5].SetData(v8, 0);
         v9 = &mUnk_ebc[mUnk_ed5];
-        v9->func_v5(1, 1);
+        v9->SetAnim(1, 1);
     }
     mUnk_ed5 = mUnk_ed5 + 1;
     return 1;
@@ -356,7 +356,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ec528(s32 a1, s32 a2, s32 a3) {
     if (v4 != 0) {
         mUnk_ebc[mUnk_ed5].SetData(v4, 0);
         v5 = &mUnk_ebc[mUnk_ed5];
-        v5->func_v5(1, 1);
+        v5->SetAnim(1, 1);
     }
     mUnk_ed5 = mUnk_ed5 + 1;
     return 1;
@@ -506,7 +506,7 @@ void Unkov003_020eb7c4::func_ov003_020ec8dc(struct Vec2 *a1) {
     v1 = &mUnk_14[mUnk_ed7];
     v1->SetPositionXY(a1->mX, a1->mY);
     v2 = &mUnk_14[mUnk_ed7];
-    v2->func_v5(1, 1);
+    v2->SetAnim(1, 1);
     v3 = mUnk_ed7 + 1;
     v4 = v3 & 0xff;
     mUnk_ed7 = v3;

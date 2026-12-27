@@ -760,7 +760,7 @@ CActor *CActorManage::AddActor(CActor *actor, s32 isOwned) {
                 mActors[i] = func_v8();
             } else {
                 actors[i] = actor;
-                actor->func_v4();
+                actor->Reset();
             }
             if (isOwned != 0) {
                 mUnownedMask[i >> 5] &= ~(1 << (i & 0x1f));
@@ -788,7 +788,7 @@ void CActorManage::func_v5(CActor *actor) {
         if (current && current == actor) {
             word = i >> 5;
             if ((mUnownedMask[word] & (1 << (i & 0x1f))) != 0) {
-                (mActors[i])->func_v4();
+                (mActors[i])->Reset();
                 mActors[i] = NULL;
                 mUnownedMask[word] &= ~(1 << (i & 0x1f));
             } else if (current) {
@@ -814,7 +814,7 @@ void CActorManage::RemoveAllActors() {
         word = slot >> 5;
         bit = slot & 0x1f;
         if ((mUnownedMask[word] & (1 << bit)) != 0) {
-            (mActors[slot])->func_v4();
+            (mActors[slot])->Reset();
             mActors[slot] = NULL;
             mUnownedMask[word] = mUnownedMask[word] & ~(1 << bit);
         } else if (mActors[slot]) {
@@ -839,7 +839,7 @@ void CActorManage::func_v6(s32 elapsed) {
     for (i = 0; i < mCapacity; i++) {
         actor = mActors[i];
         if (actor && actor->mEnabled) {
-            actor->func_v2(elapsed);
+            actor->Update(elapsed);
         }
     }
 }
@@ -854,7 +854,7 @@ void CActorManage::func_v3() {
     for (i = 0; i < mCapacity; i++) {
         v1 = mActors[i];
         if (v1 && v1->mEnabled) {
-            v1->func_v3();
+            v1->Draw();
         }
     }
 }

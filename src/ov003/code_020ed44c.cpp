@@ -108,15 +108,15 @@ s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
         for (s32 j = 0; j < 2; j++) {
             g->mUnk_2a4[j].SetData(h, 0);
             if (j == 0) {
-                g->mUnk_2a4[j].func_v5(1, 0);
+                g->mUnk_2a4[j].SetAnim(1, 0);
             } else {
-                g->mUnk_2a4[j].func_v5(2, 0);
+                g->mUnk_2a4[j].SetAnim(2, 0);
             }
             g->mUnk_2a4[j].mUsesFixedSortKey = 1;
             g->mUnk_2a4[j].mFixedSortKey = 0x102a;
         }
         g->mUnk_64c.SetData(h, 0);
-        g->mUnk_64c.func_v5(4, 0);
+        g->mUnk_64c.SetAnim(4, 0);
         g->mUnk_64c.mAlpha = 0x1c;
         g->mUnk_64c.mDrawImp.mPolygonId = 9;
         g->mUnk_64c.mUsesFixedSortKey = 1;

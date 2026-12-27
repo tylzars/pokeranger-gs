@@ -528,7 +528,7 @@ void CPokemonSkill::CreateShadows(struct ActorData *actorData, s32 polygonId, s3
     mShadowScalePerPixel = scale;
     for (i = 0; i < mEffectCount; i++) {
         mShadows[i].SetData(actorData, NULL);
-        mShadows[i].func_v5(1, 0);
+        mShadows[i].SetAnim(1, 0);
         mShadows[i].mAlpha = 0x10;
         mShadows[i].mSortOffsetY = -0x120;
         *&mShadows[i].mDrawImp.mPolygonId = polygonId;
@@ -591,7 +591,7 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
             if (mEffects[i].IsMoving()) {
                 wasMoving = TRUE;
             }
-            mEffects[i].func_v2(elapsedFrames);
+            mEffects[i].Update(elapsedFrames);
             if (mEffects[i].mEnteredState != EFFECT_STATE_UNCHANGED) {
                 SetEffectSortOrder(&mEffects[i]);
             }
@@ -599,7 +599,7 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
                 mArrivedEffects[mArrivedCount++] = &mEffects[i];
             }
         } else {
-            mEffects[i].func_v2(elapsedFrames);
+            mEffects[i].Update(elapsedFrames);
             if (mEffects[i].mEnteredState != EFFECT_STATE_UNCHANGED) {
                 SetEffectSortOrder(&mEffects[i]);
             }
@@ -630,7 +630,7 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
                     }
                 }
                 if (mShadows && mEffects[i].mEffectState == EFFECT_STATE_START) {
-                    mShadows[i].func_v2(elapsedFrames);
+                    mShadows[i].Update(elapsedFrames);
                     s32 shadowOffsetY = FX_Mul(mEffectData->mStartScaleX, mEffectData->mShadowRadius << 12);
                     Vec2 *position = mEffects[i].GetPosition();
                     Vec2 *samePosition = mEffects[i].GetPosition();
@@ -706,7 +706,7 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
         }
     }
     if (mEffectData && mEffectData->mLaunchGraphicNo) {
-        mLaunchEffect.func_v2(elapsedFrames);
+        mLaunchEffect.Update(elapsedFrames);
     }
     if (!(mFlags & SKILL_FLAG_EXEC_SCRIPT)) {
         if (mOwner && mOwner->mAnimPlayer.GetPoint(1)) {
@@ -836,17 +836,17 @@ void CPokemonSkill::Draw() {
     s32 i;
 
     for (i = 0; i < mEffectCount; i++) {
-        mEffects[i].func_v3();
+        mEffects[i].Draw();
         if (mShadows && mEffects[i].mEffectState == EFFECT_STATE_START) {
             if (mShadows[i].mDrawImp.mScaleX > 0) {
-                mShadows[i].func_v3();
+                mShadows[i].Draw();
             }
         }
     }
     if (!mEffectData || !mEffectData->mLaunchGraphicNo) {
         return;
     }
-    mLaunchEffect.func_v3();
+    mLaunchEffect.Draw();
 }
 
 void CPokemonSkill::ResetForStart(CActor *owner) {

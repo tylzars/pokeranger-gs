@@ -16,7 +16,7 @@ struct Vec2;
 class CDoubleScreenActor : public CActor {
 public:
     CDoubleScreenActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0) {}
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
@@ -40,8 +40,8 @@ public:
     void func_ov025_020d1e00();
     void func_ov025_020d1e8c();
     virtual ~CDoubleScreenObject();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     void func_ov025_020d17a8();
     void func_ov025_020d1d0c(s32 a1, s32 a2);

@@ -23,10 +23,10 @@ s32 gTreasureEffectSeqArcs[7] = {0x1ee, 0x1f0, 0x1f1, 0x1ef, 0x1ec, 0x1ed, 0x1eb
 
 CFieldTargetObjectTreasureEffect::CFieldTargetObjectTreasureEffect() {}
 
-void CFieldTargetObjectTreasureEffect::func_v2(s32 frames) {
+void CFieldTargetObjectTreasureEffect::Update(s32 frames) {
     BOOL isAnimDone;
 
-    CActor::func_v2(frames);
+    CActor::Update(frames);
     isAnimDone = mAnimPlayer.mCommandPos == NULL;
     if (isAnimDone == FALSE) {
         return;
@@ -46,7 +46,7 @@ s32 CFieldTargetObjectTreasureEffect::TurnOn(s32 kind) {
 
     Enable();
     RestartAnim();
-    func_v5(0x20 << kind, 0);
+    SetAnim(0x20 << kind, 0);
     context = gFieldContext;
     volume = context->ComputeDistanceVolume(GetPosition(), 0x30, 0x60, 0x260);
     if (volume > 0) {

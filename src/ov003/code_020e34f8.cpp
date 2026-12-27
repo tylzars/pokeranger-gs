@@ -128,7 +128,7 @@ void CCapturePlayer::func_ov003_020e3610(Unkov003_020d11d4C *a1) {
                     func_ov003_020e2e08(0x218);
                     func_ov003_020df904(1);
                     v14 = &mUnk_3764;
-                    v14->func_v5(0x10, 1);
+                    v14->SetAnim(0x10, 1);
                 }
             }
         }

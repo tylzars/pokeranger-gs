@@ -111,8 +111,8 @@ void Unkov003_020da348::func_ov003_020da4c8(s32 a1) {
     if (v1 != 1) {
         return;
     }
-    mUnk_04.func_v2(a1);
-    mUnk_1610.func_v2(a1);
+    mUnk_04.Update(a1);
+    mUnk_1610.Update(a1);
     switch (mUnk_00) {
         case 1: {
             s32 v2 = (mUnk_17fc & 2) != 0;
@@ -209,9 +209,9 @@ s32 Unkov003_020da348::func_ov003_020da83c() {
         return v1;
     }
     v2 = &mUnk_04;
-    v2->func_v3();
+    v2->Draw();
     v3 = &mUnk_1610;
-    v3->func_v3();
+    v3->Draw();
 }
 
 void Unkov003_020da348::func_ov003_020da888(s32 a1) {

@@ -25,7 +25,7 @@
 
 CFieldTargetObjectThrowRock::CFieldTargetObjectThrowRock() : mWaitFrames(0), mThrowStep(0) {}
 
-void CFieldTargetObjectThrowRock::func_v2(s32 frames) {
+void CFieldTargetObjectThrowRock::Update(s32 frames) {
     UpdateTargetObject(frames);
 }
 
@@ -82,7 +82,7 @@ void CFieldTargetObjectThrowRock::UpdateLocally(CFieldContext *context, CCommuDa
             }
             break;
     }
-    CActor::func_v2(frames);
+    CActor::Update(frames);
 }
 
 BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {

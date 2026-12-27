@@ -56,7 +56,7 @@ public:
     void func_ov023_020d4cd4();
     s32 func_ov023_020d4cf8();
     virtual ~CWaterShotObject();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     void func_ov023_020d4bf4();
 
     /* 26c */ s32 mUnk_26c;

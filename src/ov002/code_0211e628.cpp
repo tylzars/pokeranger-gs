@@ -177,7 +177,7 @@ s32 func_ov002_0211e80c(struct Unkov002_0211e80c *a0) {
     v1 = a0->mUnk_00;
     v3 = a0->mUnk_04;
     Vec2 *pos = &v1->mRoamCenter;
-    v1->func_v5(2, 0);
+    v1->SetAnim(2, 0);
     v1->SetFacingMode(1, 0);
     v1->StartMoveBySpeed(pos, v3);
     v1->mUnk_bac.mX = pos->mX;
@@ -273,7 +273,7 @@ s32 func_ov002_0211ea04(struct Unkov002_0211e80c *a0) {
     v1->mMover.mMoveFrames = 0;
     v1->mMover.mMoveFrameCount = 0;
     v1->func_v48(0);
-    v1->func_v5(a0->mUnk_04, 0);
+    v1->SetAnim(a0->mUnk_04, 0);
     return 0;
 }
 

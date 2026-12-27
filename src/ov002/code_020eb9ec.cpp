@@ -48,7 +48,7 @@ static inline Unk020031acB CFieldPartyNpc_func_v2_delta(const Vec2 &a0, const Ve
     return Unk020031acB((a0.mX >> 0xc) - (a1.mX >> 0xc), (a0.mY >> 0xc) - (a1.mY >> 0xc));
 }
 
-void CFieldPartyNpc::func_v2(s32 frames) {
+void CFieldPartyNpc::Update(s32 frames) {
     CFieldContext *context;
     BOOL isStanding;
     Vec2 *position;
@@ -95,7 +95,7 @@ void CFieldPartyNpc::func_v2(s32 frames) {
                         }
                     }
                 } else {
-                    func_v5(2, 0);
+                    SetAnim(2, 0);
                 }
             } else {
                 mUnk_a20 = mUnk_a20 & ~4;
@@ -116,7 +116,7 @@ void CFieldPartyNpc::func_v2(s32 frames) {
                     if (delta.mX != 0 || delta.mY != 0) {
                         mMover.CFieldPartyNpc_func_v2_inline(nextPosition.mX, nextPosition.mY);
                     }
-                    func_v5(2, 0);
+                    SetAnim(2, 0);
                 } else {
                     isStanding = TRUE;
                 }
@@ -126,9 +126,9 @@ void CFieldPartyNpc::func_v2(s32 frames) {
         }
     }
     if (isStanding != 0) {
-        func_v5(1, 0);
+        SetAnim(1, 0);
     }
-    CFieldActor::func_v2(frames);
+    CFieldActor::Update(frames);
     if (gFieldContext->mStateId != 1) {
         return;
     }
@@ -169,8 +169,8 @@ void CFieldActor::SetTouchFunction(char *name) {
     CopyStringUpToSize((char *) this + 0x8e4, name, 0x20);
 }
 
-void CFieldPartyNpc::func_v4() {
-    CFieldNpc::func_v4();
+void CFieldPartyNpc::Reset() {
+    CFieldNpc::Reset();
     mUnk_a1c = 0;
     mUnk_a20 = 0;
 }

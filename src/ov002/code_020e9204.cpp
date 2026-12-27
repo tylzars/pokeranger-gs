@@ -235,7 +235,7 @@ void CFieldCompanionState::SetFollowAnim(CFieldPokemon *pokemon, s32 animKind) {
     if (isAnimLocked != 0) {
         return;
     }
-    pokemon->func_v5(animKind, 0);
+    pokemon->SetAnim(animKind, 0);
 }
 
 void CFieldCompanionState::UpdateFacing(CFieldPokemon *pokemon, Vec2 *start, Vec2 *destination) {

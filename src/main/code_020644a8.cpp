@@ -48,12 +48,12 @@
 
 CTouchEmulation::CTouchEmulation() {}
 
-void CTouchEmulation::func_v2(s32 frames) {
+void CTouchEmulation::Update(s32 frames) {
     TPData *sample;
     s32 flags;
     u32 coordinate;
 
-    CTutorialObject::func_v2(frames);
+    CTutorialObject::Update(frames);
     sample = (TPData *) &gTouchInput.mEmulator.mSampleX;
     sample->validity = TOUCH_VALIDITY_INVALID;
     sample->touch = 0;

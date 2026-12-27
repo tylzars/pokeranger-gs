@@ -139,7 +139,7 @@ void CWaterContext::func_ov023_020d0b34(s32 a1, s32 a2) {
     if (mUnk_1854 & 2) {
         if (mUnk_1874 & 1) {
             CActor *v18 = &mUnk_18;
-            v18->func_v2(a1);
+            v18->Update(a1);
         }
         if ((mUnk_1874 & 0x100) && (mUnk_1854 & 4)) {
             mUnk_1870->UpdateGauge(a1);
@@ -155,7 +155,7 @@ void CWaterContext::func_ov023_020d0b34(s32 a1, s32 a2) {
         }
         if (mUnk_1874 & 0x2000) {
             CActor *v1638 = &mUnk_1638;
-            v1638->func_v2(a1);
+            v1638->Update(a1);
         }
         if (mUnk_1874 & 0x800) {
             mUnk_994.func_ov023_020d5fcc();
@@ -175,7 +175,7 @@ void CWaterContext::func_ov023_020d0ca8() {
 
     if ((mUnk_1874 & 2) != 0) {
         v1 = &mUnk_18;
-        v1->func_v3();
+        v1->Draw();
     }
     if ((mUnk_1874 & 0x200) != 0 && (mUnk_1854 & 4) != 0) {
         mUnk_1870->Draw();
@@ -194,7 +194,7 @@ void CWaterContext::func_ov023_020d0ca8() {
     }
     if ((mUnk_1874 & 0x4000) != 0) {
         v5 = &mUnk_1638;
-        v5->func_v3();
+        v5->Draw();
     }
     mUnk_96c.func_ov023_020d11d4();
     gEnvEffectManage.AddDrawables();

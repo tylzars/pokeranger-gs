@@ -320,7 +320,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(1, 0);
                             d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
-                            d->func_v5(2, 0);
+                            d->SetAnim(2, 0);
                             break;
                         }
                         case 10: {
@@ -328,7 +328,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             func_ov002_02110668_inline(h, i);
                             d->SetFacingMode(1, 0);
                             d->mMover.StartMoveByFrames(&h, (s16) gCommuData.mMoveFrameCount);
-                            d->func_v5(2, 0);
+                            d->SetAnim(2, 0);
                             break;
                         }
                         case 0: {
@@ -375,7 +375,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             d->SetFacingMode(0, 0);
                             d->mUnk_894 = h;
                             d->SetPosition(&h);
-                            d->func_v5(64, 0);
+                            d->SetAnim(64, 0);
                             d->SetFacingAngle(func_ov002_02110668_inline6(i));
                             break;
                         }
@@ -391,7 +391,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                             break;
                         }
                     }
-                    d->func_v2(a1);
+                    d->Update(a1);
                     func_ov002_02110668_inline5(d->mUnk_89c, d->GetPosition()->mX, d->GetPosition()->mY);
                     d->mUnk_8a8 = d->mFacingAngle;
                     continue;
@@ -399,7 +399,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
             } else {
                 d->func_ov002_0210ba04();
             }
-            d->func_v2(a1);
+            d->Update(a1);
         }
     }
 }

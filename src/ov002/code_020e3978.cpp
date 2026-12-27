@@ -184,7 +184,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetPosition(mPokemon->GetPosition());
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
-            mActor->func_v5(1, 0);
+            mActor->SetAnim(1, 0);
             mActor->SetFacingAngle(0x6000);
             mActor->SetFacingMode(1, NULL);
             if (context->mMapKind == 1) {
@@ -207,7 +207,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemon->StartPokemonStream();
             mPokemon->Disable();
             mActor->Enable();
-            mActor->func_v5(8, 0);
+            mActor->SetAnim(8, 0);
             mWaitFrames = 0;
             mState = 7;
             break;
@@ -220,7 +220,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
                     return;
                 }
             }
-            mActor->func_v5(16, 0);
+            mActor->SetAnim(16, 0);
             mNewGaugeValue = context->GetGauge(-1) + GetGaugeRecovery(mFieldMoveLevel);
             context->mPlayerGauge->SetGaugeValueWithEffect(mFieldMoveLevel, mNewGaugeValue);
             gSoundManager.StartSeqArc(27);
@@ -234,7 +234,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             context->SetGauge((u8) (mNewGaugeValue > 0xff ? 0xff : mNewGaugeValue), -1);
             mPokemon->Enable();
             mActor->Disable();
-            mPokemon->func_v5(1, 0);
+            mPokemon->SetAnim(1, 0);
             gSoundManager.StopSeqArc(27, 0);
             mState = 9;
             break;

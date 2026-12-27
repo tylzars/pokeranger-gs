@@ -34,7 +34,7 @@ void CFieldWildPokemon::FleeToRunawaySpot(s32 areaIndex, s32 playsStream) {
     SetFacingMode(1, NULL);
     isAnimLocked = (mUnk_7dc & 4) != 0;
     if (isAnimLocked == 0) {
-        func_v5(2, 0);
+        SetAnim(2, 0);
     }
     func_v49(&goal, mPokeParam->mFleeSpeed);
     if (playsStream == 0) {

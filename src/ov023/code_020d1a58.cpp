@@ -371,7 +371,7 @@ s32 func_ov023_020d1f38(UnkS32x3 *a0) {
     if (v1) {
         v1->mMover.StartMoveByFrames(&sp0, v3);
         v1->mUnk_33c = 4;
-        v1->func_v5(1, 0);
+        v1->SetAnim(1, 0);
         v1->mAnimSpeed = 0x1000;
     }
     return 0;

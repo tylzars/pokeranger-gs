@@ -258,7 +258,7 @@ void CActorIcon::Update(s32 elapsedFrames) {
     i = 0;
     do {
         current = icon;
-        current->func_v2(elapsedFrames);
+        current->Update(elapsedFrames);
         i++;
         icon++;
     } while (i < 2);
@@ -274,7 +274,7 @@ void CActorIcon::Draw() {
     do {
         if (icon->mEnabled != 0) {
             current = icon;
-            current->func_v3();
+            current->Draw();
         }
         i++;
         icon++;
@@ -294,7 +294,7 @@ void CActorIcon::SetupKind0(s32 unused) {
     }
     mIcons[0].SetData(actorDataManage->FindData(0x2340, -1, 5), NULL);
     animIcon = &mIcons[0];
-    animIcon->func_v5(1, FALSE);
+    animIcon->SetAnim(1, FALSE);
     enabledIcon = &mIcons[0];
     enabledIcon->Enable();
     disabledIcon = &mIcons[1];
@@ -333,7 +333,7 @@ void CActorIcon::SetupKind1(s32 unused) {
     }
     mIcons[0].SetData(actorDataManage->FindData(0x2341, -1, 5), NULL);
     animIcon = &mIcons[0];
-    animIcon->func_v5(1, FALSE);
+    animIcon->SetAnim(1, FALSE);
     enabledIcon = &mIcons[0];
     enabledIcon->Enable();
     disabledIcon = &mIcons[1];
@@ -367,12 +367,12 @@ void CActorIcon::SetupKind2(s32 unused) {
     data = actorDataManage->FindData(0x2342, -1, 5);
     mIcons[0].SetData(data, NULL);
     firstAnimIcon = &mIcons[0];
-    firstAnimIcon->func_v5(1, FALSE);
+    firstAnimIcon->SetAnim(1, FALSE);
     firstIcon = &mIcons[0];
     firstIcon->Enable();
     mIcons[1].SetData(data, NULL);
     secondAnimIcon = &mIcons[1];
-    secondAnimIcon->func_v5(1, FALSE);
+    secondAnimIcon->SetAnim(1, FALSE);
     secondIcon = &mIcons[1];
     secondIcon->Enable();
 }
@@ -419,12 +419,12 @@ void CActorIcon::SetupKind3(s32 unused) {
     data = actorDataManage->FindData(0x2343, -1, 5);
     mIcons[0].SetData(data, NULL);
     firstAnimIcon = &mIcons[0];
-    firstAnimIcon->func_v5(1, FALSE);
+    firstAnimIcon->SetAnim(1, FALSE);
     firstIcon = &mIcons[0];
     firstIcon->Enable();
     mIcons[1].SetData(data, NULL);
     secondAnimIcon = &mIcons[1];
-    secondAnimIcon->func_v5(1, FALSE);
+    secondAnimIcon->SetAnim(1, FALSE);
     secondIcon = &mIcons[1];
     secondIcon->Enable();
 }
@@ -473,7 +473,7 @@ void CActorIcon::SetupKind4(s32 unused) {
     }
     mIcons[0].SetData(actorDataManage->FindData(0x2344, -1, 5), NULL);
     animIcon = &mIcons[0];
-    animIcon->func_v5(1, FALSE);
+    animIcon->SetAnim(1, FALSE);
     enabledIcon = &mIcons[0];
     enabledIcon->Enable();
     disabledIcon = &mIcons[1];
@@ -515,7 +515,7 @@ void CActorIcon::SetupKind5(s32 unused) {
     }
     mIcons[0].SetData(actorDataManage->FindData(0x2345, -1, 5), NULL);
     animIcon = &mIcons[0];
-    animIcon->func_v5(1, FALSE);
+    animIcon->SetAnim(1, FALSE);
     enabledIcon = &mIcons[0];
     enabledIcon->Enable();
     disabledIcon = &mIcons[1];
@@ -549,7 +549,7 @@ void CActorIcon::SetupKind6(s32 unused) {
         return;
     }
     mIcons[0].SetData(mActorDataManage->FindData(0x1000170, -1, 5), NULL);
-    mIcons[0].func_v5(1, FALSE);
+    mIcons[0].SetAnim(1, FALSE);
     mIcons[0].Enable();
     mIcons[1].Disable();
 }
@@ -568,7 +568,7 @@ void CActorIcon::SetupKind7(s32 unused) {
         return;
     }
     mIcons[0].SetData(mActorDataManage->FindData(0x2347, -1, 5), NULL);
-    mIcons[0].func_v5(1, FALSE);
+    mIcons[0].SetAnim(1, FALSE);
     mIcons[0].Enable();
     mIcons[1].Disable();
 }
@@ -587,7 +587,7 @@ void CActorIcon::SetupKind8(s32 unused) {
         return;
     }
     mIcons[0].SetData(mActorDataManage->FindData(0x2348, -1, 5), NULL);
-    mIcons[0].func_v5(1, FALSE);
+    mIcons[0].SetAnim(1, FALSE);
     mIcons[0].Enable();
     mIcons[1].Disable();
 }
@@ -615,11 +615,11 @@ void CActorIcon::SetupNumberKind100(s32 unused) {
     ones = number % 0xa;
     tens = number / 0xa;
     mIcons[0].SetData(data, NULL);
-    mIcons[0].func_v5(1 << ones, FALSE);
+    mIcons[0].SetAnim(1 << ones, FALSE);
     mIcons[0].Enable();
     if (tens > 0) {
         mIcons[1].SetData(data, NULL);
-        mIcons[1].func_v5(1 << tens, FALSE);
+        mIcons[1].SetAnim(1 << tens, FALSE);
         mIcons[1].Enable();
     } else {
         mIcons[1].Disable();
@@ -674,11 +674,11 @@ void CActorIcon::SetupNumberKind200(s32 unused) {
     ones = number % 0xa;
     tens = number / 0xa;
     mIcons[0].SetData(data, NULL);
-    mIcons[0].func_v5(1 << ones, FALSE);
+    mIcons[0].SetAnim(1 << ones, FALSE);
     mIcons[0].Enable();
     if (tens > 0) {
         mIcons[1].SetData(data, NULL);
-        mIcons[1].func_v5(1 << tens, FALSE);
+        mIcons[1].SetAnim(1 << tens, FALSE);
         mIcons[1].Enable();
     } else {
         mIcons[1].Disable();
@@ -733,11 +733,11 @@ void CActorIcon::SetupNumberKind300(s32 unused) {
     ones = number % 0xa;
     tens = number / 0xa;
     mIcons[0].SetData(data, NULL);
-    mIcons[0].func_v5(1 << ones, FALSE);
+    mIcons[0].SetAnim(1 << ones, FALSE);
     mIcons[0].Enable();
     if (tens > 0) {
         mIcons[1].SetData(data, NULL);
-        mIcons[1].func_v5(1 << tens, FALSE);
+        mIcons[1].SetAnim(1 << tens, FALSE);
         mIcons[1].Enable();
     } else {
         mIcons[1].Disable();

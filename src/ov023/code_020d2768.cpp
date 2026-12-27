@@ -60,7 +60,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
         mUnk_1dc[0].PrintText(0, 0x80, 0x50, 1, v2, 1);
         func_ov023_020d2f58(1, 0x60, 5);
         func_ov023_020d2f58(1, 0x50, 6);
-        mUnk_08.func_v5(2, 0);
+        mUnk_08.SetAnim(2, 0);
         mUnk_08.SetPositionXY(0x50000, 0x80000);
         GX_SetVisiblePlane(3);
         mUnk_278 = 5;
@@ -71,7 +71,7 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
         mUnk_1dc[0].PrintText(0, 0x80, 0x10, 1, v2, 1);
         func_ov023_020d2f58(1, 0x20, 3);
         func_ov023_020d2f58(1, 0x10, 4);
-        mUnk_08.func_v5(1, 0);
+        mUnk_08.SetAnim(1, 0);
         mUnk_08.SetPositionXY(0x60000, 0x70000);
         GX_SetVisiblePlane(5);
         mUnk_278 = 3;
@@ -151,7 +151,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
             break;
     }
     v6 = &mUnk_08;
-    v6->func_v2(1);
+    v6->Update(1);
 }
 
 void CWaterInfoState::func_v4(CWaterContext *a1) {
@@ -166,7 +166,7 @@ void CWaterInfoState::func_v3() {
         return;
     }
     v1 = &mUnk_08;
-    v1->func_v3();
+    v1->Draw();
 }
 
 s32 func_ov023_020d2f28(CWaterInfoState *a0, NNSG2dFont *a1, const char *a2) {

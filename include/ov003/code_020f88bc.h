@@ -16,8 +16,8 @@ class CCaptureActor : public CActor {
 public:
     CCaptureActor();
     virtual ~CCaptureActor();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual s32 func_v22(Unkov003_020e16d0V *a1);
     virtual s32 func_v23(class Vec2 *a1);
     virtual s32 func_v24(void *a1, s32 a2);

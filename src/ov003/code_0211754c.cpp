@@ -116,14 +116,14 @@ void CSkyRatiButton::func_ov003_021176f8() {
     }
     s32 v3 = v2 == 0 ? 0x1ab0 : 0x1aaf;
     SetData(data_ov003_0211e4dc.FindData(v3, 1, 0x45), 0);
-    func_v5(1, 0);
+    SetAnim(1, 0);
     SetPositionXY(0x100000, 0xc0000);
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0x2010;
     mUnk_1d4 = mUnk_1d4 | 1;
 }
 
-void CSkyRatiButton::func_v2(s32 a1) {
+void CSkyRatiButton::Update(s32 a1) {
     s32 v1;
 
     if ((mUnk_1d4 & 1) == 0) {
@@ -144,14 +144,14 @@ void CSkyRatiButton::func_v2(s32 a1) {
             }
             break;
     }
-    CActor::func_v2(a1);
+    CActor::Update(a1);
 }
 
-void CSkyRatiButton::func_v3() {
+void CSkyRatiButton::Draw() {
     if ((mUnk_1d4 & 4) == 0) {
         return;
     }
-    CActor::func_v3();
+    CActor::Draw();
 }
 
 void CSkyRatiButton::func_ov003_0211784c() {

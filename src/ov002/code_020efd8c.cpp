@@ -27,8 +27,8 @@
 
 CFieldTargetObjectBossZone::CFieldTargetObjectBossZone() {}
 
-void CFieldTargetObjectBossZone::func_v2(s32 frames) {
-    CActor::func_v2(frames);
+void CFieldTargetObjectBossZone::Update(s32 frames) {
+    CActor::Update(frames);
     gFieldTouchManage.Add(&mTouchable, TRUE);
 }
 

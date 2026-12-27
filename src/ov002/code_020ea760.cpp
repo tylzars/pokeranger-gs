@@ -113,7 +113,7 @@ s32 CFieldPartyManage::PlaceAt(struct Vec2 *position) {
                 spot.mX = position->mX + state->mFollowTrail.mLeaderOffset.mX;
                 spot.mY = position->mY + state->mFollowTrail.mLeaderOffset.mY;
                 pokemon->StartMoveBySpeed((&spot), 0x1ccc);
-                pokemon->func_v5(2, 0);
+                pokemon->SetAnim(2, 0);
             }
         }
         hasNext = iterator.mIndex >= 0;
@@ -212,10 +212,10 @@ s32 CFieldPartyManage::UpdatePartyActors(s32 frameStep) {
             if (setsFacing != 0) {
                 state->mFollowFlags = state->mFollowFlags & ~COMPANION_FLAG_SETS_FACING;
                 pokemon->SetFacingMode(0, NULL);
-                pokemon->func_v2(frameStep);
+                pokemon->Update(frameStep);
                 pokemon->SetFacingMode(1, NULL);
             } else {
-                pokemon->func_v2(frameStep);
+                pokemon->Update(frameStep);
             }
         }
         loopCapacity = mCapacity;

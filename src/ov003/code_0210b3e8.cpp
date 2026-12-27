@@ -25,7 +25,7 @@ CSkyShadow::~CSkyShadow() {}
 void CSkyShadow::func_ov003_0210b448(CSkyActor *a1, struct Unkov003_02122cd8 *a2) {
     mUnk_258 = a1;
     func_ov003_0210a90c(&data_ov003_02123148->mUnk_e08, 0x18dd, -1, 5);
-    func_v5(1, 0);
+    SetAnim(1, 0);
     mAlpha = 0x10;
     mDrawImp.mPolygonId = 6;
     mUnk_1d8 = a2;
@@ -42,7 +42,7 @@ void CSkyShadow::func_ov003_0210b4e0(s32 a1) {
     mUnk_25c = v1 / 0x40;
 }
 
-void CSkyShadow::func_v2(s32 a1) {
+void CSkyShadow::Update(s32 a1) {
     CSkyActor *v1;
     s32 v2;
     s32 v3;
@@ -103,5 +103,5 @@ void CSkyShadow::func_v2(s32 a1) {
     } else {
         mAlpha = 0;
     }
-    CActor::func_v2(1);
+    CActor::Update(1);
 }

@@ -187,7 +187,7 @@ void CCommuFieldTargetClearState::func_ov002_02112024() {
     if (v1 != 0) {
         v1->mIsStateSuspended = 0;
         v2 = mUnk_08;
-        v2->func_v5(1, 0);
+        v2->SetAnim(1, 0);
     }
     func_ov002_021120a0();
     v3 = 0;
@@ -256,7 +256,7 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
             s32 dy = y1 - v6->mY;
             s32 dx = x1 - v6->mX;
             v10 = FX_Atan2Idx(dy, dx);
-            mUnk_08->func_v5(0x10, 0);
+            mUnk_08->SetAnim(0x10, 0);
             mUnk_08->SetFacingAngle(v10);
             ((CCommuPlayer *) a1->GetPlayer(-1))->func_ov002_0210b774(mUnk_0c->mUnk_08);
             mUnk_2cc = 2;
@@ -269,7 +269,7 @@ s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
                 v12 = mUnk_08;
                 v12->mIsStateSuspended = 0;
                 v13 = mUnk_08;
-                v13->func_v5(1, 0);
+                v13->SetAnim(1, 0);
             }
             break;
         case 5:
@@ -366,10 +366,10 @@ void CCommuFieldTargetClearState::func_ov002_021123dc() {
         v6->SetData(v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
-            v6->func_v5(1, 0);
+            v6->SetAnim(1, 0);
             v4 += 0x60;
         } else {
-            v6->func_v5(2, 0);
+            v6->SetAnim(2, 0);
         }
         v6->mUsesFixedSortKey = 1;
         v6->mFixedSortKey = v4;

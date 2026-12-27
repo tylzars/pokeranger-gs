@@ -133,12 +133,12 @@ void CFieldTargetLineHandle::DrawFrom(Vec2 *start) {
     mUnk_70.mStartY = start->mY;
     head = mUnk_28;
     if (head) {
-        head->func_v3();
+        head->Draw();
     }
     for (i = 0; i < 0x11; i++) {
         segment = mUnk_2c[i];
         if (segment && segment->mEnabled == 1) {
-            segment->func_v3();
+            segment->Draw();
         }
     }
 }
@@ -186,11 +186,11 @@ void CFieldTargetLineHandle::UpdateActors() {
         }
     }
     if (line->mUnk_28) {
-        line->mUnk_28->func_v2(1);
+        line->mUnk_28->Update(1);
     }
     for (s32 i = 0; i < 0x11; i++) {
         if (line->mUnk_2c[i]) {
-            line->mUnk_2c[i]->func_v2(1);
+            line->mUnk_2c[i]->Update(1);
         }
     }
     line->mUnk_20 = (u16) (line->mUnk_20 + 0x400);

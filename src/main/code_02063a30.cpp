@@ -52,7 +52,7 @@ CTutorialObject::CTutorialObject() {
     mObjectFlags = 0;
 }
 
-void CTutorialObject::func_v2(s32 frames) {
+void CTutorialObject::Update(s32 frames) {
     s32 framesCopy = frames;
     CActorDataManage *dataManage;
     s32 requestCount;
@@ -67,7 +67,7 @@ void CTutorialObject::func_v2(s32 frames) {
         isBusy = requestCount != 0 || (pendingFreeData = dataManage->mPendingFreeData) != NULL;
         if (isBusy == FALSE) {
             SetData(dataManage->FindData(mActorDataFileId, mKindMask, mLoadFlags), NULL);
-            func_v5(mRequestedAnimId, 1);
+            SetAnim(mRequestedAnimId, 1);
             mObjectFlags = mObjectFlags & ~TUTORIAL_OBJECT_FLAG_DATA_PENDING;
         }
     }
@@ -77,7 +77,7 @@ void CTutorialObject::func_v2(s32 frames) {
         SetAnimation(mAnimIndex, 0x1000, 0);
         mObjectFlags = (mObjectFlags & ~TUTORIAL_OBJECT_FLAG_FILES_PENDING) | TUTORIAL_OBJECT_FLAG_FILES_READY;
     }
-    CActor::func_v2(framesCopy);
+    CActor::Update(framesCopy);
     UpdateAlphaFade();
     if ((mObjectFlags & TUTORIAL_OBJECT_FLAG_ANIMATE_CELL) != 0) {
         ((CG2DCell *) &this->CG2DCell::mFiles)->AdvanceAnimation();
@@ -106,11 +106,11 @@ static inline s32 GetObjCharVramMode(void) {
     return reg_GX_DISPCNT & 0x300010;
 }
 
-void CTutorialObject::func_v3() {
+void CTutorialObject::Draw() {
     s32 flags;
 
     if ((mObjectFlags & TUTORIAL_OBJECT_FLAG_DRAW_ACTOR) != 0) {
-        CActor::func_v3();
+        CActor::Draw();
     }
     flags = mObjectFlags;
     if ((flags & TUTORIAL_OBJECT_FLAG_SHOW_CELL) == 0) {
@@ -287,7 +287,7 @@ void CTutorialObject::InitActorData(CActorDataManage *actorDataManage, s32 fileI
     mLoadFlags = loadFlags;
     data = RequestActorData(mActorDataManage, mActorDataFileId, mKindMask, mLoadFlags, 0, 0, 0, 0, 0, 0);
     SetData(data, NULL);
-    func_v5(1, 1);
+    SetAnim(1, 1);
     if (data == NULL) {
         mObjectFlags = mObjectFlags | TUTORIAL_OBJECT_FLAG_DATA_PENDING;
     }

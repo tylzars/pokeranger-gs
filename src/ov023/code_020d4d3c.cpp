@@ -39,7 +39,7 @@
 
 CWaterLaser::CWaterLaser() {}
 
-void CWaterLaser::func_v2(s32 a1) {
+void CWaterLaser::Update(s32 a1) {
     CActor *v2;
     s32 v3;
     CActor *v5;
@@ -75,30 +75,30 @@ void CWaterLaser::func_v2(s32 a1) {
             break;
     }
     func_ov023_020d58a8();
-    CActor::func_v2(a1);
+    CActor::Update(a1);
     for (v10 = 0; v10 < 0x16; v10++) {
         CActor *p = &mUnk_33c[v10];
-        p->func_v2(a1);
+        p->Update(a1);
     }
     CActor *p = &mUnk_2b74;
-    p->func_v2(a1);
+    p->Update(a1);
     func_ov023_020d57e8();
 }
 
-void CWaterLaser::func_v3() {
+void CWaterLaser::Draw() {
     u32 v2;
     CActor *v3;
     CActor *v4;
 
     if (mEnabled != 0) {
-        CWaterActor::func_v3();
+        CWaterActor::Draw();
     }
     CActor *v1 = mUnk_33c;
     v2 = 0;
     do {
         if (v1->mEnabled != 0) {
             v3 = v1;
-            v3->func_v3();
+            v3->Draw();
         }
         v2++;
         v1++;
@@ -107,7 +107,7 @@ void CWaterLaser::func_v3() {
         return;
     }
     v4 = &mUnk_2b74;
-    v4->func_v3();
+    v4->Draw();
 }
 
 void func_ov023_020d5214(CWaterLaser *self, CActor *a1, struct Unkov023_020d5214 *a2, Vec2 a3) {
@@ -131,7 +131,7 @@ void func_ov023_020d5214(CWaterLaser *self, CActor *a1, struct Unkov023_020d5214
     self->func_02053858_inline2(angle);
     self->mUsesFixedSortKey = 1;
     self->mFixedSortKey = -0xff;
-    self->func_v5(1, 0);
+    self->SetAnim(1, 0);
     self->Enable();
     self->mUnk_1d8 |= 2;
     self->mUnk_2d50 = 0;
@@ -140,14 +140,14 @@ void func_ov023_020d5214(CWaterLaser *self, CActor *a1, struct Unkov023_020d5214
         self->mUnk_33c[i].func_02053858_inline2(angle);
         self->mUnk_33c[i].mUsesFixedSortKey = 1;
         self->mUnk_33c[i].mFixedSortKey = -0x100;
-        self->mUnk_33c[i].func_v5(2, 0);
+        self->mUnk_33c[i].SetAnim(2, 0);
         self->mUnk_33c[i].Disable();
     }
     self->mUnk_2b74.SetData(self->mUnk_2d48->mUnk_00, 0);
     self->mUnk_2b74.func_02053858_inline2(angle);
     self->mUnk_2b74.mUsesFixedSortKey = 1;
     self->mUnk_2b74.mFixedSortKey = -0x100;
-    self->mUnk_2b74.func_v5(4, 0);
+    self->mUnk_2b74.SetAnim(4, 0);
     self->mUnk_2b74.Enable();
     s32 x = self->mUnk_2d5c->mAnimPlayer.mOffset.mX;
     s32 px = self->mUnk_2d5c->GetPosition()->mX;

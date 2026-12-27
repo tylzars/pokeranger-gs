@@ -115,13 +115,13 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                 if (mAnimFrames < 0x1fa) {
                     mAnimFrames += frameStep;
                 } else if (pokemon->mAnimId != 0x80000) {
-                    pokemon->func_v5(0x80000, 0);
+                    pokemon->SetAnim(0x80000, 0);
                 } else if (pokemon->mAnimPlayer.func_ov003_020efebc_inline()) {
-                    pokemon->func_v5(1, 0);
+                    pokemon->SetAnim(1, 0);
                     mAnimFrames = 0;
                 }
             } else {
-                pokemon->func_v5(1, 0);
+                pokemon->SetAnim(1, 0);
                 mAnimFrames = 0;
             }
         } else {
@@ -131,7 +131,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                 case PARTNER_ANIM_STATE_REQUESTED:
                     if (pokemon->mPokeParam->mStartAnim >= 0 &&
                         pokemon->HasAnim(8 << pokemon->mPokeParam->mStartAnim)) {
-                        pokemon->func_v5(8 << pokemon->mPokeParam->mStartAnim, 0);
+                        pokemon->SetAnim(8 << pokemon->mPokeParam->mStartAnim, 0);
                         mAnimFrames = 0;
                     } else {
                         mAnimFrames = pokemon->mPokeParam->mStartFrameCount;
@@ -145,7 +145,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                         break;
                     }
                     if (pokemon->mPokeParam->mMainAnim >= 0 && pokemon->HasAnim(8 << pokemon->mPokeParam->mMainAnim)) {
-                        pokemon->func_v5(8 << pokemon->mPokeParam->mMainAnim, 0);
+                        pokemon->SetAnim(8 << pokemon->mPokeParam->mMainAnim, 0);
                         mAnimFrames = 0;
                     } else {
                         mAnimFrames = pokemon->mPokeParam->mMainFrameCount;
@@ -160,7 +160,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                         break;
                     }
                     if (pokemon->mPokeParam->mEndAnim >= 0 && pokemon->HasAnim(8 << pokemon->mPokeParam->mEndAnim)) {
-                        pokemon->func_v5(8 << pokemon->mPokeParam->mEndAnim, 0);
+                        pokemon->SetAnim(8 << pokemon->mPokeParam->mEndAnim, 0);
                         mAnimFrames = 0;
                     } else {
                         mAnimFrames = pokemon->mPokeParam->mEndFrameCount;
@@ -173,7 +173,7 @@ void CFieldPartnerPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {
                           (pokemon->mAnimPlayer.mLoops != FALSE && pokemon->mAnimPlayer.mLooped != FALSE))) {
                         break;
                     }
-                    pokemon->func_v5(1, 0);
+                    pokemon->SetAnim(1, 0);
                     mAnimState = PARTNER_ANIM_STATE_IDLE;
                     break;
             }

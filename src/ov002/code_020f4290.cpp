@@ -85,8 +85,8 @@ void CFieldTargetObjectTreasureBox::JumpToCommuState(s32 commuState) {
     SetState(newState, -1);
 }
 
-void CFieldTargetObjectTreasureBox::func_v2(s32 frames) {
-    CActor::func_v2(frames);
+void CFieldTargetObjectTreasureBox::Update(s32 frames) {
+    CActor::Update(frames);
     UpdateTargetObject(frames);
 }
 
@@ -357,19 +357,19 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
                 if (fieldMoveKind == -1) {
                     fieldMoveKind = 0;
                 }
-                func_v5(0x20 << fieldMoveKind, 0);
+                SetAnim(0x20 << fieldMoveKind, 0);
                 break;
             case 1:
             case 5:
                 if (HasAnim(0x2000) != 0) {
-                    func_v5(0x2000, 0);
+                    SetAnim(0x2000, 0);
                     facingFieldMoveKind = mUnk_868;
                     if (facingFieldMoveKind == -1) {
                         facingFieldMoveKind = 0;
                     }
                     SetFacingAngle((u16) ((((u32) (facingFieldMoveKind * 0x2d + 0x5a) % 360) << 16) / 360u));
                 } else {
-                    func_v5(0, 0);
+                    SetAnim(0, 0);
                 }
                 break;
             case 2:
@@ -413,7 +413,7 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
                     mHasNothingToTake = TRUE;
                     TurnOff(-1);
                 } else {
-                    func_v5(contentAnim, 0);
+                    SetAnim(contentAnim, 0);
                     if (newState != 2 && newState == 6) {
                         SetFacingAngle(0);
                     } else {

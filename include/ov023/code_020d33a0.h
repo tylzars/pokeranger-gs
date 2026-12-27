@@ -48,8 +48,8 @@ public:
         mUnk_1dc.mUnk_04 = 0;
         mUnk_1dc.mUnk_08 = 0;
     }
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     s32 func_ov023_020d5a7c(struct UnkS32x3 *a1);
     s32 func_ov023_020d5b18(s32 a1);
 
@@ -73,7 +73,7 @@ public:
 class CWaterEnvEffect : public CWaterActor {
 public:
     virtual ~CWaterEnvEffect();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
 };
 
 class CWaterEnemyObject : public CWaterActor {
@@ -88,8 +88,8 @@ public:
     void func_ov023_020d3f3c();
     void func_ov023_020d3fbc();
     virtual ~CWaterEnemyObject();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     void func_ov023_020d3d70();
     void func_ov023_020d3de0();
     void func_ov023_020d3e08(Vec2 *a1, s32 a2, s32 a3);

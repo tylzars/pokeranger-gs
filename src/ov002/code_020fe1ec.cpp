@@ -398,7 +398,7 @@ void CFieldWildPokemon::StartMoveByFrames(Vec2 *goal, s32 frameCount) {
     angle = FX_Atan2Idx(goal->mY - position->mY, goal->mX - position->mX);
     isAnimLocked = (mUnk_7dc & 4) != 0;
     if (isAnimLocked == 0) {
-        func_v5(2, 0);
+        SetAnim(2, 0);
     }
     SetFacingAngle(angle);
     mMover.StartMoveByFrames(goal, frameCount);
@@ -431,7 +431,7 @@ void CFieldWildPokemon::MoveToPoint(struct Vec2 *goal) {
     SetFacingAngle(FX_Atan2Idx(offsetY, offsetX));
     isAnimLocked = (mUnk_7dc & 4) != 0;
     if (isAnimLocked == 0) {
-        func_v5(2, 0);
+        SetAnim(2, 0);
     }
     StartMoveBySpeed(goal, mMoveSpeed);
     mUnk_bac.mX = goal->mX;
@@ -712,7 +712,7 @@ CFieldTargetObject *CFieldWildPokemon::FindLinkedTarget() {
 }
 
 void CFieldWildPokemon::func_v49(Vec2 *goal, s32 speed) {
-    func_v5(2, 0);
+    SetAnim(2, 0);
     StartMoveBySpeed(goal, speed);
     func_v48(4);
 }
@@ -722,7 +722,7 @@ void CFieldWildPokemon::func_v50(s32 frameCount) {
 
     isAnimLocked = (mUnk_7dc & 4) != 0;
     if (isAnimLocked == 0) {
-        func_v5(1, 0);
+        SetAnim(1, 0);
     }
     mMover.mMoveKind = 6;
     mMover.mMoveFrames = 0;
@@ -736,7 +736,7 @@ void CFieldWildPokemon::func_v51(s32 angle) {
 
     isAnimLocked = (mUnk_7dc & 4) != 0;
     if (isAnimLocked == 0) {
-        func_v5(1, 0);
+        SetAnim(1, 0);
     }
     SetFacingAngle(angle);
     mMover.mMoveKind = 6;

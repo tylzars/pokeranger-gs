@@ -164,7 +164,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             pokemonActor->mUnk_7c4 = shadowScale;
             pokemonActor->mUnk_7c8 = shadowScale;
             animatedActor = mActors[0];
-            animatedActor->func_v5(1, 0);
+            animatedActor->SetAnim(1, 0);
             mActors[0]->SetFacingAngle(0x2000);
             mState = 4;
             break;
@@ -197,7 +197,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
                 enabledActor = mActors[1];
                 enabledActor->Enable();
                 fadedInActor = mActors[1];
-                fadedInActor->func_v5(1, 1);
+                fadedInActor->SetAnim(1, 1);
                 mState = 8;
                 seqArcIndex = mSeqArcIndex;
                 if (seqArcIndex >= 0) {
@@ -233,7 +233,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             shownPlayer = context->GetPlayer(-1);
             shownPlayer->Enable();
             animatedPlayer = context->GetPlayer(-1);
-            animatedPlayer->func_v5(0x100, 0);
+            animatedPlayer->SetAnim(0x100, 0);
             mState = 0xc;
             break;
         case 0xc:
@@ -247,7 +247,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
         case 0xf:
             context->GetPlayer(-1)->ApplyRideData();
             landedPlayer = context->GetPlayer(-1);
-            landedPlayer->func_v5(1, 1);
+            landedPlayer->SetAnim(1, 1);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->SetFacingAngle(0x2000);
             context->mPlayerGauge->SetButtonVariant(1);

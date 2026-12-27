@@ -118,12 +118,12 @@ void CCapturePichuSupport::func_ov003_020daff8() {
     if (v1 != 0) {
         SetData(v1, 0);
         mAnimSpeed = 0x1000;
-        func_v5(1, 0);
+        SetAnim(1, 0);
         SetPositionXY(0x80000, 0xf0000);
     }
     mUnk_1fc.SetData(data_ov003_0211e4dc.FindData(0x18d9, 0xff, 0x45), 0);
     mUnk_1434.SetData(data_ov003_0211e4dc.FindData(0x18dc, 1, 0x45), 0);
-    mUnk_1434.func_v5(1, 0);
+    mUnk_1434.SetAnim(1, 0);
     mUnk_1434.mSortOffsetY = -0x100;
     mUnk_1434.mDrawImp.mPolygonId = 0xb;
     mUnk_1434.mAlpha = 0x10;
@@ -133,11 +133,11 @@ void CCapturePichuSupport::func_ov003_020daff8() {
     mUnk_1434.SetPositionXY(-0x80000, -0x80000);
 }
 
-void CCapturePichuSupport::func_v2(s32 a1) {
+void CCapturePichuSupport::Update(s32 a1) {
     data_ov003_0211e4dc.UpdateRequests();
-    CCaptureActor::func_v2(a1);
+    CCaptureActor::Update(a1);
     CActor *v2 = &mUnk_1fc;
-    v2->func_v2(a1);
+    v2->Update(a1);
     struct PokeParam *v3 = mUnk_1f8;
     func_ov003_020f8dd4(v3->mBodyX << 0xc, v3->mBodyY << 0xc);
     switch (mUnk_1e4) {
@@ -168,7 +168,7 @@ void CCapturePichuSupport::func_v2(s32 a1) {
         mUnk_1434.mDrawImp.mScaleY = v14;
     }
     CActor *v15 = &mUnk_1434;
-    v15->func_v2(a1);
+    v15->Update(a1);
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_3d0[i].mIsRunning != FALSE) {
             mUnk_3d0[i].Update(a1);
@@ -184,17 +184,17 @@ void CCapturePichuSupport::func_v2(s32 a1) {
     }
 }
 
-void CCapturePichuSupport::func_v3() {
+void CCapturePichuSupport::Draw() {
     s32 v1;
 
     v1 = (mUnk_1e8 & 0x10) != 0;
     if (v1 == 0) {
-        CCaptureActor::func_v3();
+        CCaptureActor::Draw();
     }
     CActor *v2 = &mUnk_1434;
-    v2->func_v3();
+    v2->Draw();
     CActor *v3 = &mUnk_1fc;
-    v3->func_v3();
+    v3->Draw();
     for (s32 v5 = 0; v5 < 4; v5++) {
         mUnk_3d0[v5].Draw();
     }
@@ -202,7 +202,7 @@ void CCapturePichuSupport::func_v3() {
 
 void CCapturePichuSupport::func_ov003_020db394(s32 a1, s32 a2) {
     mAnimSpeed = 0x1000;
-    func_v5(8, 0);
+    SetAnim(8, 0);
     SetFacingAngle(0x6000);
     SetPositionXY(0x80000, 0x60000);
     mUnk_1f0 = 0;
@@ -231,7 +231,7 @@ void CCapturePichuSupport::func_ov003_020db440() {
             if (v2 != 1) {
                 return;
             }
-            func_v5(0x10, 0);
+            SetAnim(0x10, 0);
             mUnk_1ec = 0x1e;
             mUnk_1f4 = 5;
             break;
@@ -275,7 +275,7 @@ void CCapturePichuSupport::func_ov003_020db504() {
             sp0.mY = 0xe0000;
             StartMoveBySpeed(&sp0, 0x2000);
             mAnimSpeed = 0x1000;
-            func_v5(2, 0);
+            SetAnim(2, 0);
             mUnk_1f4 = 6;
             mUnk_1e4 = 4;
             break;
@@ -353,7 +353,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
         case 1:
             gSoundManager.StartSeqArc(0x1aa);
             mAnimSpeed = 0x1000;
-            func_v5(0x80, 0);
+            SetAnim(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
             v2->StartAtAngle(this, 0);
             mUnk_1f4 = 2;
@@ -397,7 +397,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
         }
         case 4:
             mAnimSpeed = 0x1000;
-            func_v5(1, 0);
+            SetAnim(1, 0);
             v3 = mUnk_1424 - 1;
             mUnk_1424 = v3;
             if (v3 > 0) {
@@ -421,7 +421,7 @@ void CCapturePichuSupport::func_ov003_020db958() {
         case 1:
             gSoundManager.StartSeqArc(0x1ab);
             mAnimSpeed = 0x1800;
-            func_v5(0x80, 0);
+            SetAnim(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
             v2->StartAtAngle(this, 0);
             mUnk_1f4 = 2;
@@ -444,7 +444,7 @@ void CCapturePichuSupport::func_ov003_020db958() {
         }
         case 4:
             mAnimSpeed = 0x1000;
-            func_v5(1, 0);
+            SetAnim(1, 0);
             v3 = mUnk_1424 - 1;
             mUnk_1424 = v3;
             if (v3 > 0) {
@@ -468,7 +468,7 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
         case 1:
             gSoundManager.StartSeqArc(0x1ac);
             mAnimSpeed = 0x2000;
-            func_v5(0x80, 0);
+            SetAnim(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
             v2->Start(this, mFacingAngle);
             mUnk_1f4 = 2;
@@ -491,7 +491,7 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
         }
         case 4:
             mAnimSpeed = 0x1000;
-            func_v5(1, 0);
+            SetAnim(1, 0);
             v3 = mUnk_1424 - 1;
             mUnk_1424 = v3;
             if (v3 > 0) {
@@ -512,7 +512,7 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
         case 1:
             gSoundManager.StartSeqArc(0x1ad);
             mAnimSpeed = 0x1000;
-            func_v5(0x400, 0);
+            SetAnim(0x400, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
             v2->StartAtAngle(this, 0);
             mUnk_1f4 = 2;
@@ -526,7 +526,7 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
             break;
         case 4:
             mAnimSpeed = 0x1000;
-            func_v5(1, 0);
+            SetAnim(1, 0);
             v3 = mUnk_1424 - 1;
             mUnk_1424 = v3;
             if (v3 > 0) {
@@ -589,7 +589,7 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
                         }
                         CActor *icon = &self->mUnk_1fc;
                         icon->SetPositionXY(sp18.mX, sp18.mY);
-                        icon->func_v5(1, 1);
+                        icon->SetAnim(1, 1);
                         return 1;
                     }
                 }
@@ -639,6 +639,6 @@ void CCapturePichuSupport::Disable() {
     mUnk_1e8 = 0;
     mHeightMotion.StartJump(0, 0, 0);
     SetPositionAndHeight(0x40000, 0xe0000, 0);
-    this->CCaptureActor::func_v2(1);
+    this->CCaptureActor::Update(1);
     mUnk_1e4 = 0;
 }

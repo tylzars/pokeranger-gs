@@ -9,7 +9,7 @@ class CFieldTargetObjectTreasureEffect : private CFieldTargetObject {
 public:
     CFieldTargetObjectTreasureEffect();
     virtual ~CFieldTargetObjectTreasureEffect();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual s32 TurnOn(s32 a1);
     virtual s32 TurnOff(s32 a1);
@@ -23,7 +23,7 @@ class CFieldTargetObjectFallIcicle : private CFieldTargetObject {
 public:
     CFieldTargetObjectFallIcicle();
     virtual ~CFieldTargetObjectFallIcicle();
-    virtual void func_v3();
+    virtual void Draw();
     virtual s32 UpdateTargetObject(s32 a1);
     virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
@@ -38,7 +38,7 @@ class CFieldTargetObjectFallVertical : private CFieldTargetObject {
 public:
     CFieldTargetObjectFallVertical();
     virtual ~CFieldTargetObjectFallVertical();
-    virtual void func_v3();
+    virtual void Draw();
     virtual s32 UpdateTargetObject(s32 a1);
     virtual void JumpToOn();
     virtual void JumpToOff();

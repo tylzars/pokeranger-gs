@@ -23,8 +23,8 @@
 
 CFieldTargetObjectMine::CFieldTargetObjectMine() {}
 
-void CFieldTargetObjectMine::func_v2(s32 frames) {
-    CActor::func_v2(frames);
+void CFieldTargetObjectMine::Update(s32 frames) {
+    CActor::Update(frames);
     UpdateTargetObject(frames);
 }
 
@@ -44,7 +44,7 @@ s32 CFieldTargetObjectMine::UpdateTargetObject(s32 frames) {
         case 3:
             isEndAnimDone = mAnimPlayer.mCommandPos == NULL;
             if (isEndAnimDone != FALSE) {
-                func_v5(0x10, 0);
+                SetAnim(0x10, 0);
                 mState = 4;
             }
             break;
@@ -201,11 +201,11 @@ void CFieldTargetObjectMine::SetPlacementData(s32 kind, s32 value1, s32 value2, 
     mUnk_924 = 0;
 }
 
-void CFieldTargetObjectMine::func_v3() {
+void CFieldTargetObjectMine::Draw() {
     if (mIsShown == FALSE) {
         return;
     }
-    CFieldTargetObject::func_v3();
+    CFieldTargetObject::Draw();
 }
 
 CFieldTargetObjectMine::~CFieldTargetObjectMine() {}

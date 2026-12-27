@@ -56,13 +56,13 @@ void UnkStruct_ov003_02114138::func_ov003_02114ab0(s32 a1, CActorDataManage *a2)
         mUnk_00.mUsesFixedSortKey = 1;
         mUnk_00.mFixedSortKey = 0x2000;
         mUnk_00.SetPositionXY(0x74000, 0xc0000);
-        mUnk_00.func_v5(1, 0);
+        mUnk_00.SetAnim(1, 0);
         mUnk_00.Enable();
         mUnk_1d4.SetData(v2, 0);
         mUnk_1d4.mUsesFixedSortKey = 1;
         mUnk_1d4.mFixedSortKey = 0x2000;
         mUnk_1d4.SetPositionXY(0x6c000, 0xc8000);
-        mUnk_1d4.func_v5(4, 0);
+        mUnk_1d4.SetAnim(4, 0);
         mUnk_1d4.mAlpha = 0x10;
         mUnk_1d4.Enable();
     }
@@ -73,7 +73,7 @@ void UnkStruct_ov003_02114138::func_ov003_02114ab0(s32 a1, CActorDataManage *a2)
         mUnk_750.mFixedSortKey = 0x2000;
         mUnk_750.SetPositionXY(-0x20000, 0x40000);
         mUnk_750.mAlpha = 0x10;
-        mUnk_750.func_v5(1, 0);
+        mUnk_750.SetAnim(1, 0);
         mUnk_750.mDrawImp.mPolygonId = 4;
         mUnk_750.Enable();
         mUnk_924.SetData(v3, 0);
@@ -81,7 +81,7 @@ void UnkStruct_ov003_02114138::func_ov003_02114ab0(s32 a1, CActorDataManage *a2)
         mUnk_924.mFixedSortKey = 0x2000;
         mUnk_924.SetPositionXY(0x100000, 0x40000);
         mUnk_924.mAlpha = 0x10;
-        mUnk_924.func_v5(2, 0);
+        mUnk_924.SetAnim(2, 0);
         mUnk_924.mDrawImp.mPolygonId = 4;
         mUnk_924.Enable();
     }
@@ -92,7 +92,7 @@ void UnkStruct_ov003_02114138::func_ov003_02114ab0(s32 a1, CActorDataManage *a2)
     mUnk_af8.mUsesFixedSortKey = 1;
     mUnk_af8.mFixedSortKey = 0x2000;
     mUnk_af8.SetPositionXY(0xde000, 0xc0000);
-    mUnk_af8.func_v5(1, 0);
+    mUnk_af8.SetAnim(1, 0);
     mUnk_af8.Enable();
 }
 
@@ -120,7 +120,7 @@ void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
         }
         if (mUnk_00.IsMoving() == 0) {
             if (mUnk_00.GetPosition()->mY == 0xc0000) {
-                mUnk_00.func_v5(1, 0);
+                mUnk_00.SetAnim(1, 0);
             }
             if (v2.mY != mUnk_00.GetPosition()->mY) {
                 mUnk_00.mMover.StartMoveByFrames(&v2, 5);
@@ -129,8 +129,8 @@ void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
                 mUnk_1d4.mMover.StartMoveByFrames(&v2, 5);
             }
         }
-        mUnk_00.func_v2(a1);
-        mUnk_1d4.func_v2(a1);
+        mUnk_00.Update(a1);
+        mUnk_1d4.Update(a1);
     }
     if ((mUnk_cd4 & 4) != 0) {
         v3 = 0;
@@ -151,8 +151,8 @@ void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
                 mUnk_924.mMover.StartMoveByFrames(&v5, 5);
             }
         }
-        mUnk_750.func_v2(a1);
-        mUnk_924.func_v2(a1);
+        mUnk_750.Update(a1);
+        mUnk_924.Update(a1);
     }
     if ((mUnk_cd4 & 0x10) == 0) {
         return;
@@ -170,28 +170,28 @@ void UnkStruct_ov003_02114138::func_ov003_02114dc4(s32 a1) {
     }
     if (mUnk_af8.IsMoving() == 0) {
         if (mUnk_af8.GetPosition()->mY == 0xc0000) {
-            mUnk_af8.func_v5(1, 0);
+            mUnk_af8.SetAnim(1, 0);
         }
         if (v6.mY != mUnk_af8.GetPosition()->mY) {
             mUnk_af8.mMover.StartMoveByFrames(&v6, 5);
         }
     }
-    mUnk_af8.func_v2(a1);
+    mUnk_af8.Update(a1);
 }
 
 void UnkStruct_ov003_02114138::func_ov003_02115114() {
     if ((mUnk_cd4 & 2) != 0) {
-        mUnk_00.func_v3();
-        mUnk_1d4.func_v3();
+        mUnk_00.Draw();
+        mUnk_1d4.Draw();
     }
     if ((mUnk_cd4 & 4) != 0) {
-        mUnk_750.func_v3();
-        mUnk_924.func_v3();
+        mUnk_750.Draw();
+        mUnk_924.Draw();
     }
     if ((mUnk_cd4 & 0x10) == 0) {
         return;
     }
-    mUnk_af8.func_v3();
+    mUnk_af8.Draw();
 }
 
 static inline BOOL func_ov003_02115198_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
@@ -242,7 +242,7 @@ void UnkStruct_ov003_02114138::func_ov003_02115198() {
         }
         if (i == 1) {
             gSoundManager.StartSeqArc(4);
-            mUnk_00.func_v5(2, 0);
+            mUnk_00.SetAnim(2, 0);
             c = 0;
             d = 0;
             g = 0;
@@ -259,7 +259,7 @@ void UnkStruct_ov003_02114138::func_ov003_02115198() {
         }
         if (i == 1) {
             gSoundManager.StartSeqArc(4);
-            mUnk_af8.func_v5(2, 0);
+            mUnk_af8.SetAnim(2, 0);
             c = 0;
             d = 0;
             g = 0;

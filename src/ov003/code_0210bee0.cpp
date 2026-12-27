@@ -103,7 +103,7 @@ CSkyPlayer::CSkyPlayer()
 
 CSkyPlayer::~CSkyPlayer() {}
 
-void CSkyPlayer::func_v2(s32 a1) {
+void CSkyPlayer::Update(s32 a1) {
     CActorIcon *v1;
     CActor *v2;
     s32 v3;
@@ -118,7 +118,7 @@ void CSkyPlayer::func_v2(s32 a1) {
     }
     if (mUnk_6b8.mEnabled != 0) {
         v2 = &mUnk_6b8;
-        v2->func_v2(a1);
+        v2->Update(a1);
         v3 = mUnk_6b8.mAnimPlayer.mCommandPos == 0;
         if (v3 == 1) {
             v4 = &mUnk_6b8;
@@ -129,7 +129,7 @@ void CSkyPlayer::func_v2(s32 a1) {
         return;
     }
     v5 = &mUnk_8b4;
-    v5->func_v2(a1);
+    v5->Update(a1);
 }
 
 void CSkyPlayer::func_ov003_0210c2e8(s32 a1) {
@@ -139,7 +139,7 @@ void CSkyPlayer::func_ov003_0210c2e8(s32 a1) {
         func_ov003_0210c32c();
     }
     func_ov003_0210dc60();
-    CSkyActor::func_v2(a1);
+    CSkyActor::Update(a1);
     func_ov003_0210ce88();
 }
 
@@ -450,7 +450,7 @@ void CSkyPlayer::func_ov003_0210c870(const UnkU8x2 *v2) {
         v1->mUnk_8a8 = ((u32) (v2[0].mUnk_00 << 0x1b) >> 0x1b) - 1;
         v1->mUnk_1e8 |= 0x1000000;
     }
-    v1->func_v5(1 << ((u32) (v2[v1->mUnk_8a8 + 1].mUnk_00 << 0x1b) >> 0x1b), 0);
+    v1->SetAnim(1 << ((u32) (v2[v1->mUnk_8a8 + 1].mUnk_00 << 0x1b) >> 0x1b), 0);
     if (((u32) (v2[v1->mUnk_8a8 + 1].mUnk_01 << 0x1d) >> 0x1d & 2) != 0) {
         v1->SetFacingAngle(0);
     } else {
@@ -887,7 +887,7 @@ s32 CSkyPlayer::func_ov003_0210d4b4(s32 a1, s32 a2, s32 a3, s32 a4) {
     return 0;
 }
 
-void CSkyPlayer::func_v3() {
+void CSkyPlayer::Draw() {
     CActor *v1;
     CSkyShadow *v2;
 
@@ -898,13 +898,13 @@ void CSkyPlayer::func_v3() {
     }
     if (mUnk_6b8.mEnabled) {
         v1 = &mUnk_6b8;
-        v1->func_v3();
+        v1->Draw();
     }
     if ((mUnk_1e8 & 0x80) == 0) {
         return;
     }
     v2 = &mUnk_8b4;
-    v2->func_v3();
+    v2->Draw();
 }
 
 void CSkyPlayer::func_ov003_0210d69c() {
@@ -914,7 +914,7 @@ void CSkyPlayer::func_ov003_0210d69c() {
     ActorCellBank *v3;
     CActorDLCell *v4;
 
-    CSkyActor::func_v3();
+    CSkyActor::Draw();
     v1 = mUnk_1e8;
     if (!((v1 & 0x10) != 0) || !(!(!(!((v5 = mData) == 0 || (v2 = mAnim) == 0))))) {
         return;
@@ -1206,7 +1206,7 @@ void CSkyPlayer::func_ov003_0210de04() {
         return;
     }
     mUnk_6b8.SetData(v1, 0);
-    mUnk_6b8.func_v5(1, 1);
+    mUnk_6b8.SetAnim(1, 1);
     mUnk_6b8.SetPosition(GetPosition());
     mUnk_6b8.Enable();
 }

@@ -151,11 +151,11 @@ void CFieldTargetObjectFallVertical::SetPlacementData(s32 kind, s32 dropDelay, s
     mIsDropped = FALSE;
 }
 
-void CFieldTargetObjectFallVertical::func_v3() {
+void CFieldTargetObjectFallVertical::Draw() {
     if (mIsDropped == FALSE) {
         return;
     }
-    CFieldTargetObject::func_v3();
+    CFieldTargetObject::Draw();
 }
 
 void CFieldTargetObjectFallVertical::JumpToOn() {

@@ -388,7 +388,7 @@ s32 Unkov003_020eb7c4::func_ov003_020ebbd0() {
     if (v7) {
         v7->SetData(v2, 0);
         v8 = mUnk_ec4;
-        v8->func_v5(1, 0);
+        v8->SetAnim(1, 0);
         mUnk_ec4->mSortOffsetY = -0x100;
         mUnk_ec4->mDrawImp.mPolygonId = 0xb;
         mUnk_ec4->mAlpha = 0x10;

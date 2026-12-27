@@ -23,8 +23,8 @@ CFieldTargetObject::CFieldTargetObject() : mState(0), mParamFlags(0) {
     mIsBlockShapeEnabled = FALSE;
 }
 
-void CFieldTargetObject::func_v2(s32 frames) {
-    CFieldActor::func_v2(frames);
+void CFieldTargetObject::Update(s32 frames) {
+    CFieldActor::Update(frames);
     UpdateTargetObject(frames);
 }
 
@@ -81,8 +81,8 @@ s32 CFieldTargetObject::UpdateTargetObject(s32 frames) {
     return oldState != mState;
 }
 
-void CFieldTargetObject::func_v3() {
-    CFieldActor::func_v3();
+void CFieldTargetObject::Draw() {
+    CFieldActor::Draw();
 }
 
 s32 CFieldTargetObject::TurnOn(s32 seqArcIndex) {
@@ -274,41 +274,41 @@ s32 CFieldTargetObject::SetState(s32 state, s32 seqArcIndex) {
         switch (state) {
             case 0:
                 if (HasAnim(1) != 0) {
-                    func_v5(1, 0);
+                    SetAnim(1, 0);
                 } else {
-                    func_v5(0, 0);
+                    SetAnim(0, 0);
                 }
                 break;
             case 1:
                 if (HasAnim(2) != 0) {
-                    func_v5(2, 0);
+                    SetAnim(2, 0);
                 } else {
-                    func_v5(0, 0);
+                    SetAnim(0, 0);
                 }
                 break;
             case 2:
                 if (HasAnim(4) != 0) {
-                    func_v5(4, 0);
+                    SetAnim(4, 0);
                 } else {
-                    func_v5(0, 0);
+                    SetAnim(0, 0);
                 }
                 break;
             case 3:
                 if (HasAnim(8) != 0) {
-                    func_v5(8, 0);
+                    SetAnim(8, 0);
                 } else if (HasAnim(0x10) == 0 && HasAnim(2) != 0 && mState == 0) {
-                    func_v5(2, 0);
+                    SetAnim(2, 0);
                 } else {
-                    func_v5(0, 0);
+                    SetAnim(0, 0);
                 }
                 break;
             case 4:
                 if (HasAnim(0x10) != 0) {
-                    func_v5(0x10, 0);
+                    SetAnim(0x10, 0);
                 } else if (HasAnim(8) == 0 && HasAnim(4) != 0) {
-                    func_v5(4, 0);
+                    SetAnim(4, 0);
                 } else {
-                    func_v5(0, 0);
+                    SetAnim(0, 0);
                 }
                 break;
         }

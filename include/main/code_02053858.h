@@ -24,7 +24,7 @@ public:
     }
 
     void SetEffectData(struct PokemonSkillEffectData *a1);
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual void SaveState(struct ActorSaveState *a1);
     virtual void RestoreState(struct ActorSaveState *a1);
     virtual void RefreshHitCircle() {

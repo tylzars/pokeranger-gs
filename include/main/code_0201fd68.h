@@ -22,7 +22,7 @@ public:
 struct Unk0201fd68C {
     void SetAnim(s32 anim) {
         mUnk_04 = anim;
-        mUnk_00->func_v5(1 << mUnk_04, 0);
+        mUnk_00->SetAnim(1 << mUnk_04, 0);
     }
 
     /* 0 */ CActor *mUnk_00;

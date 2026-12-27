@@ -387,7 +387,7 @@ void CCommuWaitingRoomContext::SetupMap(Unk0203f4a8 *param_1) {
             v8->SetPositionXY(v7->mUnk_00 << 0xc, v7->mUnk_02 << 0xc);
             v8->SetData(v5, 0);
             v8->Enable();
-            v8->func_v5(4, 0);
+            v8->SetAnim(4, 0);
             v8->mUnk_7f0 = 0;
             v8->mUnk_7f1 = 0;
             v9 = mUnk_2434;
@@ -539,7 +539,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
     f->SetData(e, 0);
     f->Enable();
     f->SetPosition(q->GetPosition());
-    f->func_v5(1, 0);
+    f->SetAnim(1, 0);
     f->SetFacingMode(1, 0);
 
     struct PokeParam *h = gPokeParamTable.GetEntry(d);

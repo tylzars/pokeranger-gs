@@ -214,7 +214,7 @@ void CTutorialManage::PlaceActorObject(s32 objectId, s32 fileId, s32 x, s32 y, s
     SetHeap(1);
     object = GetObject(objectId);
     object->InitActorData(mActorDataManage, fileId, 0xff, 5);
-    object->func_v5(1, 0);
+    object->SetAnim(1, 0);
     object->SetPositionXY(x, y);
     object->mUsesFixedSortKey = 1;
     object->mFixedSortKey = sortKey;
@@ -223,9 +223,9 @@ void CTutorialManage::PlaceActorObject(s32 objectId, s32 fileId, s32 x, s32 y, s
     RestoreHeap();
 }
 
-void CTutorialObject::func_v5(s32 animId, s32 a2) {
+void CTutorialObject::SetAnim(s32 animId, s32 a2) {
     mRequestedAnimId = animId;
-    CActor::func_v5(animId, a2);
+    CActor::SetAnim(animId, a2);
 }
 
 void CTutorialManage::PlaceCellObject(s32 objectId, s32 fileId, s32 x, s32 y, s32 priority) {

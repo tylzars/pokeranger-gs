@@ -28,8 +28,8 @@
 
 CFieldTargetObjectSplinterFloor::CFieldTargetObjectSplinterFloor() {}
 
-void CFieldTargetObjectSplinterFloor::func_v2(s32 frames) {
-    CActor::func_v2(frames);
+void CFieldTargetObjectSplinterFloor::Update(s32 frames) {
+    CActor::Update(frames);
     UpdateTargetObject(frames);
 }
 
@@ -141,7 +141,7 @@ s32 CFieldTargetObjectSplinterFloor::SyncCycle() {
             return SetState(1, -1);
         }
         SetState(2, -1);
-        func_v5(1, 0);
+        SetAnim(1, 0);
         return 0;
     }
     return SetState(0, -1);

@@ -30,7 +30,7 @@ CWaterShotObject::CWaterShotObject() {
     func_ov023_020d4cd4();
 }
 
-void CWaterShotObject::func_v2(s32 a1) {
+void CWaterShotObject::Update(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -69,7 +69,7 @@ void CWaterShotObject::func_v2(s32 a1) {
         v4 = mUnk_2a8 * mUnk_2a0->mUnk_1c;
         mFadeScale = v4 / 0xa;
     }
-    CActorEffect::func_v2(a1);
+    CActorEffect::Update(a1);
 }
 
 void CWaterShotObject::func_ov023_020d4798() {
@@ -182,7 +182,7 @@ void CWaterShotObject::func_ov023_020d4a74() {
             if (v4 >= mUnk_2a0->mUnk_24) {
                 gSoundManager.StartSeqArc(0x1bf);
                 mUnk_270 = mUnk_270 | 2;
-                func_v5(8, 0);
+                SetAnim(8, 0);
             }
         } else {
             v5 = mAnimPlayer.mCommandPos == 0;
@@ -204,7 +204,7 @@ void CWaterShotObject::func_ov023_020d4a74() {
     mUnk_270 = v7 | 0x10;
     mHitRadius = mUnk_2a0->mUnk_08;
     mUnk_278 = 0;
-    func_v5(2, 0);
+    SetAnim(2, 0);
     gSoundManager.StartSeqArc(0x1be);
 }
 

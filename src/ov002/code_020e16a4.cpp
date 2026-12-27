@@ -213,7 +213,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             }
             if (a1->mUnk_21b0) {
                 (a1->GetPlayer(-1))->ApplyPlayerData();
-                a1->GetPlayer(-1)->func_v5(1, 1);
+                a1->GetPlayer(-1)->SetAnim(1, 1);
                 a1->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
                 gFieldPartyManage.PlaceAt(a1->GetPlayer(-1)->GetPosition());
                 gFieldPartyNpcManage.PlaceAt(a1->GetPlayer(-1)->GetPosition());
@@ -295,13 +295,13 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             d, c, 12, a1->GetPartyNpcActorBuffer(i), a1->GetPartyNpcActorBufferSize(i), 0, 0, 0, 0);
                         gSaveData.SetPartyNpc(i, mPartyNpcIds[i], mPartyNpcObjectIds[i], mPartyNpcNames[i]);
                         CFieldActor *s = a1->GetPartyNpc(i);
-                        s->func_v4();
+                        s->Reset();
                         s = (CFieldActor *) gFieldPartyNpcManage.AddActor(s, 0);
                         s->SetPosition(&v);
                         s->SetData(r, a1->GetPartyNpcVramBlock(i));
                         s->mUnk_08 = mPartyNpcObjectIds[i];
                         s->Enable();
-                        s->func_v5(1, 0);
+                        s->SetAnim(1, 0);
                         s->SetFacingAngle(0);
                         s->SetFacingMode(1, NULL);
                         s->SetTouchFunction((char *) mPartyNpcNames[i]);
@@ -339,7 +339,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s->Enable();
                         s->SetPosition(a1->GetPlayer(-1)->GetPosition());
                         s->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
-                        s->func_v5(1, 0);
+                        s->SetAnim(1, 0);
                         s->SetFacingMode(1, NULL);
                         s->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
                         s->mDrawImp.mPolygonId = 4;
@@ -361,7 +361,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s->SetPosition(&v);
                         s->SetData(r, NULL);
                         s->mUnk_08 = i | 0x40000000;
-                        s->func_v5(1, 0);
+                        s->SetAnim(1, 0);
                         s->SetFacingAngle(0);
                         s->SetFacingMode(1, NULL);
                         s->mDrawImp.mPolygonId = 8;
@@ -462,7 +462,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     s->Enable();
                     s->SetPosition(a1->GetPlayer(-1)->GetPosition());
                     s->mHeightMotion.mBaseHeight = d->mBaseHeight << 12;
-                    s->func_v5(1, 0);
+                    s->SetAnim(1, 0);
                     s->SetFacingMode(1, NULL);
                     s->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
                     s->mDrawImp.mPolygonId = 4;
@@ -479,13 +479,13 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 case 1: {
                     s32 i = k & ~0x1000;
                     CFieldActor *s = a1->GetPartyNpc(i);
-                    s->func_v4();
+                    s->Reset();
                     s = (CFieldActor *) gFieldPartyNpcManage.AddActor(s, 0);
                     s->SetPosition(&v);
                     s->SetData(r, a1->GetPartyNpcVramBlock(i));
                     s->mUnk_08 = mPartyNpcObjectIds[i];
                     s->Enable();
-                    s->func_v5(1, 0);
+                    s->SetAnim(1, 0);
                     s->SetFacingAngle(0);
                     s->SetFacingMode(1, NULL);
                     s->SetTouchFunction((char *) mPartyNpcNames[i]);
@@ -503,7 +503,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     s->SetPosition(&v);
                     s->SetData(r, NULL);
                     s->mUnk_08 = mLoadingRequest | 0x40000000;
-                    s->func_v5(1, 0);
+                    s->SetAnim(1, 0);
                     s->SetFacingAngle(0);
                     s->SetFacingMode(1, NULL);
                     s->mDrawImp.mPolygonId = 8;

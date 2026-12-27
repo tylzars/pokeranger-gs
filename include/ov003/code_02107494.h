@@ -38,8 +38,8 @@ public:
     void func_ov003_02115eac(Vec2 *a1, s32 a2, s32 a3);
     s32 func_ov003_02115ef0(const u8 *a1);
     virtual ~CSkyObjMessage();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual void Enable();
     virtual void Disable();
 

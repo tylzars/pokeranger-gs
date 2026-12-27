@@ -59,12 +59,12 @@
 #include "main/code_02003060.h"
 #include "fixed_arctangent.h"
 
-void CActorEffectBullet::func_v2(s32 elapsedFrames) {
-    CActorEffect::func_v2(elapsedFrames);
+void CActorEffectBullet::Update(s32 elapsedFrames) {
+    CActorEffect::Update(elapsedFrames);
 }
 
-void CActorEffectBullet::func_v3() {
-    CActorEffect::func_v3();
+void CActorEffectBullet::Draw() {
+    CActorEffect::Draw();
 }
 
 s32 CActorEffectBullet::StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration) {

@@ -160,7 +160,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemonActor->SetPosition(context->GetPlayer(-1)->GetPosition());
             mPokemonActor->SetData(mActorData, NULL);
             mPokemonActor->func_ov002_020e71a8_inline(mShadowScale);
-            mPokemonActor->func_v5(1, 0);
+            mPokemonActor->SetAnim(1, 0);
             mPokemonActor->SetFacingAngle(0);
             mPokemonActor->SetFacingMode(1, NULL);
             mState = 4;
@@ -193,9 +193,9 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
                     break;
             }
             mPokemonActor->StartMoveBySpeed(&goal, 0x2000);
-            mPokemonActor->func_v5(2, 0);
+            mPokemonActor->SetAnim(2, 0);
             (context->GetPlayer(-1))->ApplyPlayerData();
-            context->GetPlayer(-1)->func_v5(1, 1);
+            context->GetPlayer(-1)->SetAnim(1, 1);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             gFieldPartyManage.PlaceAt(context->GetPlayer(-1)->GetPosition());
@@ -208,7 +208,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->mDrawImp.ClearAfterimages();
             context->GetPlayer(-1)->mDrawImp.ClearOutline();
             context->GetPlayer(-1)->mHeightMotion.StartAccelerated(0x1a000, 0, -0x3000, 0x333);
-            context->GetPlayer(-1)->func_v5(0x100, 0);
+            context->GetPlayer(-1)->SetAnim(0x100, 0);
             gSoundManager.StartSeqArc(8);
             CFieldPlayer *player = context->GetPlayer(-1);
             context->mPlayerDataManage.DeleteData(player->mRideData);
@@ -226,7 +226,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             if (mPokemonActor->IsMoving() != 0) {
                 return;
             }
-            mPokemonActor->func_v5(1, 0);
+            mPokemonActor->SetAnim(1, 0);
             mPokemonActor->SetFacingAngle((u16) ((mExitDirection & 1) != 0 ? 0x6000 : 0x2000));
             mState = 7;
         case 7:
@@ -234,7 +234,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
-            context->GetPlayer(-1)->func_v5(0x200, 0);
+            context->GetPlayer(-1)->SetAnim(0x200, 0);
             mWaitFrames = 0;
             mState = 8;
             (context->GetPlayer(-1))->PlayFootStep(TRUE, FALSE);
@@ -243,7 +243,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             if (mWaitFrames++ <= 10) {
                 return;
             }
-            context->GetPlayer(-1)->func_v5(1, 0);
+            context->GetPlayer(-1)->SetAnim(1, 0);
             mState = 9;
             gMessageWindow.SetMessageParam(0, mStreamIndex);
             gMessageWindow.StartMessage(0x100010e, 25, 0, 1, 0, 1, 1, 0);
@@ -256,7 +256,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 10;
             break;
         case 10:
-            mPokemonActor->func_v5(2, 0);
+            mPokemonActor->SetAnim(2, 0);
             mPokemonActor->func_v22(context->mCamera.mCenter);
             gSoundManager.StartStreamTwin(mStreamIndex, 0x40);
             mState = 11;

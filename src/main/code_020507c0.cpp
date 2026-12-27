@@ -96,7 +96,7 @@ void CActorEffect::ResetParamsTwin() {
     mFadeScale = 0x1000;
 }
 
-void CActorEffect::func_v2(s32 elapsedFrames) {
+void CActorEffect::Update(s32 elapsedFrames) {
     if (mEffectState == EFFECT_STATE_DONE) {
         Disable();
         return;
@@ -192,7 +192,7 @@ void CActorEffect::UpdateEffect(s32 elapsedFrames) {
         mEnteredState = newState;
     }
     if ((u32) ((mEffectState + 0xff) & 0xff) <= 2) {
-        CActor::func_v2(elapsedFrames);
+        CActor::Update(elapsedFrames);
         mHitX = GetPosition()->mX;
         height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
         mHitY = GetPosition()->mY - height;
@@ -471,11 +471,11 @@ void CActorEffect::UpdateScaleAnim(s32 elapsedFrames) {
     }
 }
 
-void CActorEffect::func_v3() {
+void CActorEffect::Draw() {
     if ((u32) ((mEffectState + 0xff) & 0xff) > 2) {
         return;
     }
-    CActor::func_v3();
+    CActor::Draw();
 }
 
 BOOL CActorEffect::SetStateData(s32 stateIndex, struct ActorData *data) {
@@ -574,25 +574,25 @@ void CActorEffect::SetupStateAnim() {
         case EFFECT_STATE_START:
             if (mStateData[0]) {
                 SetData(mStateData[0], NULL);
-                func_v5(1, TRUE);
+                SetAnim(1, TRUE);
             } else if (mStateData[1]) {
                 SetData(mStateData[1], NULL);
-                func_v5(1, TRUE);
+                SetAnim(1, TRUE);
             }
             break;
         case EFFECT_STATE_MAIN:
             if (mData != mStateData[1] && mStateData[1]) {
                 SetData(mStateData[1], NULL);
-                func_v5(1, TRUE);
+                SetAnim(1, TRUE);
             }
             break;
         case EFFECT_STATE_END:
             if (mStateData[2]) {
                 SetData(mStateData[2], NULL);
-                func_v5(1, FALSE);
+                SetAnim(1, FALSE);
             } else if (mData != mStateData[1] && mStateData[1]) {
                 SetData(mStateData[1], NULL);
-                func_v5(1, TRUE);
+                SetAnim(1, TRUE);
             }
             break;
     }

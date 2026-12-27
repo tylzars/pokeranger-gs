@@ -91,9 +91,9 @@ void UnkStruct_020d5304::func_ov003_020d56f4(s32 a1) {
     s32 v7;
     CActor *v8 = &mUnk_00;
 
-    v8->func_v2(a1);
+    v8->Update(a1);
     v1 = &mUnk_1d4;
-    v1->func_v2(a1);
+    v1->Update(a1);
     v2 = mUnk_00.mHeightMotion.mBaseHeight + mUnk_00.mHeightMotion.mOffset;
     v3 = &mUnk_1d4;
     v3->SetPositionXY(mUnk_97f << 0xc, v8->GetPosition()->mY - v2 + 0x6000);
@@ -128,9 +128,9 @@ void UnkStruct_020d5304::func_ov003_020d5830() {
     CActor *v1;
     CActor *v2 = &mUnk_00;
 
-    v2->func_v3();
+    v2->Draw();
     v1 = &mUnk_1d4;
-    v1->func_v3();
+    v1->Draw();
     mUnk_3a8.Draw();
 }
 
@@ -156,11 +156,11 @@ void UnkStruct_020d5304::func_ov003_020d5860(s32 a1) {
     mUnk_3a8.SetPosition(0x7c000, -0x40000, 8);
     mUnk_00.SetPositionXY(0x60000, 0x5a000);
     mUnk_00.mHeightMotion.StartAccelerated(0x80000, 0, 0, 0xccc);
-    mUnk_00.func_v5(1, 1);
+    mUnk_00.SetAnim(1, 1);
     v2 = &mUnk_1d4;
     v2->SetPositionXY(mUnk_97e << 0xc, -0x40000);
     v3 = &mUnk_1d4;
-    v3->func_v5(0x400, 1);
+    v3->SetAnim(0x400, 1);
     mUnk_980 = 0;
 }
 

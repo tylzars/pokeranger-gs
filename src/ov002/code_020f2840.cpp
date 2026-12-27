@@ -28,7 +28,7 @@
 
 CFieldTargetObjectFlyingPlate::CFieldTargetObjectFlyingPlate() {}
 
-void CFieldTargetObjectFlyingPlate::func_v2(s32 frames) {
+void CFieldTargetObjectFlyingPlate::Update(s32 frames) {
     UpdateTargetObject(frames);
 }
 
@@ -42,7 +42,7 @@ void CFieldTargetObjectFlyingPlate::UpdateFromCommuState(CFieldContext *context,
 void CFieldTargetObjectFlyingPlate::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
     CFieldContext *fieldContext = context;
     UpdateState(fieldContext);
-    CFieldActor::func_v2(fieldContext->mFramesPerUpdate);
+    CFieldActor::Update(fieldContext->mFramesPerUpdate);
 }
 
 void CFieldTargetObjectFlyingPlate::UpdateState(CFieldContext *context) {

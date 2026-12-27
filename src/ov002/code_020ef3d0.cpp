@@ -31,9 +31,9 @@ static inline BOOL func_ov002_020ef150_valid(ActorIterator *it) {
 
 CFieldTargetObjectSwitchPress::CFieldTargetObjectSwitchPress() {}
 
-void CFieldTargetObjectSwitchPress::func_v2(s32 frames) {
+void CFieldTargetObjectSwitchPress::Update(s32 frames) {
     CFieldTargetObject *obj = this;
-    obj->CActor::func_v2(frames);
+    obj->CActor::Update(frames);
     obj->UpdateTargetObject(frames);
 }
 

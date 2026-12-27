@@ -2572,14 +2572,14 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
             if (func_ov027_020e24ac(4) && v1 >= -100 && v1 <= 0) {
                 func_ov027_020e2498(6);
                 mUnk_00->func_ov027_020de150(0x9d);
-                mUnk_54->func_v5(0x20, 0);
+                mUnk_54->SetAnim(0x20, 0);
                 mUnk_54->SetFacingAngle(0x4000);
             }
             if (++mUnk_58 >= 240) {
                 mUnk_58 = 0;
             }
         }
-        mUnk_54->func_v2(1);
+        mUnk_54->Update(1);
     }
     if (!func_ov027_020e24ac(8)) {
         return;
@@ -2659,7 +2659,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e1c48() {
             mUnk_84 = 0;
         }
     }
-    mUnk_78->func_v2(1);
+    mUnk_78->Update(1);
 }
 
 void UnkStruct_ov027_020e1754::func_ov027_020e2194() {
@@ -2678,10 +2678,10 @@ void UnkStruct_ov027_020e1754::func_ov027_020e21cc() {
     ((CRenderer *) ((s32) &gRenderer))->Reset();
     gRenderer.SetupMatrices();
     if (func_ov027_020e24ac(1)) {
-        mUnk_54->func_v3();
+        mUnk_54->Draw();
     }
     if (func_ov027_020e24ac(8)) {
-        mUnk_78->func_v3();
+        mUnk_78->Draw();
     }
     ((CRenderer *) ((s32) &gRenderer))->Draw();
     reg_G3_SWAP_BUFFERS = 1;
@@ -2689,7 +2689,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e21cc() {
 
 void UnkStruct_ov027_020e1754::func_ov027_020e2260() {
     func_ov027_020e2488(3);
-    mUnk_54->func_v5(2, 0);
+    mUnk_54->SetAnim(2, 0);
     mUnk_54->SetFacingAngle(0x8000);
     mUnk_58 = 0;
 }
@@ -2719,7 +2719,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e22e4(s32 a1) {
     }
     v2 = mUnk_5c[v1];
     mUnk_78 = v2;
-    v2->func_v5(1, 0);
+    v2->SetAnim(1, 0);
     v3 = mUnk_78;
     v3->SetPositionXY(0, 0);
     mUnk_7c = 0;
@@ -2741,7 +2741,7 @@ void UnkStruct_ov027_020e1754::func_ov027_020e2388(s32 a1) {
     }
     v2 = mUnk_5c[v1];
     mUnk_78 = v2;
-    v2->func_v5(1, 0);
+    v2->SetAnim(1, 0);
     v3 = mUnk_78;
     v3->SetPositionXY(0, -0x80000);
     mUnk_7c = 0;

@@ -26,8 +26,8 @@
 
 CFieldTargetObjectMagmaFloor::CFieldTargetObjectMagmaFloor() : mUnk_924(0) {}
 
-void CFieldTargetObjectMagmaFloor::func_v2(s32 frames) {
-    CActor::func_v2(frames);
+void CFieldTargetObjectMagmaFloor::Update(s32 frames) {
+    CActor::Update(frames);
     UpdateTargetObject(frames);
 }
 

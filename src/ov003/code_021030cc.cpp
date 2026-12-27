@@ -173,14 +173,14 @@ s32 func_ov003_02103380(Vec2 *a0) {
     v1 = a0->mY;
     v2 = (func_ov003_0210227c(a0->mX));
     if (v2) {
-        v2->func_v5(v1, 1);
+        v2->SetAnim(v1, 1);
     }
     return 0;
 }
 
-void CSkyActor::func_v5(s32 a1, s32 a2) {
+void CSkyActor::SetAnim(s32 a1, s32 a2) {
     mUnk_228 = a1;
-    CActor::func_v5(a1, a2);
+    CActor::SetAnim(a1, a2);
 }
 
 s32 func_ov003_021033c4(s32 *a0) {

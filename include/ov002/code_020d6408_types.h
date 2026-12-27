@@ -134,7 +134,7 @@ struct FieldManageCapacities;
 
 class CFieldPlayer : public CFieldActor, public IFieldTouchInputListener {
 public:
-    using CFieldActor::func_v5;
+    using CFieldActor::SetAnim;
     CFieldPlayer();
     s32 StopMoving();
     void StartKnockBack();
@@ -145,7 +145,7 @@ public:
     void ApplyRideData();
     void UpdateActorAndTimers(s32 a1);
     virtual s32 func_v24();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 func_v25();
     virtual s32 IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
@@ -219,14 +219,14 @@ public:
 
 class CFieldNpc : public CFieldActor, public IFieldTouchInputListener {
 public:
-    using CFieldActor::func_v5;
+    using CFieldActor::SetAnim;
     void SetTouchRect(s32 a1, s32 a2, s16 a3, s16 a4);
     CFieldNpc();
     s32 func_ov002_021063d8(CFieldContext *a1);
     virtual s32 IsTouchHit(s32 a1, s32 a2);
     virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
-    virtual void func_v2(s32 a1);
-    virtual void func_v4();
+    virtual void Update(s32 a1);
+    virtual void Reset();
     virtual void Enable();
     virtual void Disable();
     virtual s32 OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3);
@@ -251,8 +251,8 @@ class CFieldPartyNpc : public CFieldNpc {
 public:
     CFieldPartyNpc();
     virtual ~CFieldPartyNpc() {}
-    virtual void func_v2(s32 a1);
-    virtual void func_v4();
+    virtual void Update(s32 a1);
+    virtual void Reset();
     virtual s32 OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3);
 
     /* 8e4 */ char mTouchFunction[0x20];
@@ -316,9 +316,9 @@ public:
     s32 FindPlayerInSight(Vec2 pos, s32 angle, s32 range, u32 spread, Vec2 *center, s32 radius);
     s32 FindPlayerInSightFromSelf(s32 a1, s32 a2, Vec2 *a3, s32 a4);
     void FindPlayerInSightFromEffect(s32 a1, s32 a2, struct Vec2 *a3, s32 a4);
-    virtual void func_v2(s32 a1);
-    virtual void func_v4();
-    virtual void func_v5(s32 a1, s32 a2);
+    virtual void Update(s32 a1);
+    virtual void Reset();
+    virtual void SetAnim(s32 a1, s32 a2);
     virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
     virtual void SetPositionXY(s32 a1, s32 a2);
     virtual void SetPosition(struct Vec2 *a1);

@@ -158,7 +158,7 @@ void CSkyCaptureContext::func_v5(s32 a1) {
         data_ov003_0211e228->func_ov003_020f8378(a1);
     }
     v5 = &mUnk_388;
-    v5->func_v2(a1);
+    v5->Update(a1);
     if (v3 != 0) {
         mUnk_1c = mUnk_1c + 1;
         data_ov003_0211e234->func_ov003_020d0bac();
@@ -187,7 +187,7 @@ void CSkyCaptureContext::func_v8() {
         data_ov003_0211e22c->func_v3();
         data_ov003_0211e228->func_ov003_020f83a8();
     }
-    mUnk_388.func_v3();
+    mUnk_388.Draw();
 }
 
 struct UnkS32x3 data_ov003_0211da4c[18] = {

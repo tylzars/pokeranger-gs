@@ -94,7 +94,7 @@ CFieldNpc::CFieldNpc() {
     mUnk_81c.mUnk_04 = this;
 }
 
-void CFieldNpc::func_v4() {
+void CFieldNpc::Reset() {
     mTouchOffsetX = -0xe;
     mTouchOffsetY = -0x1e;
     mTouchWidth = 0x1c;
@@ -120,11 +120,11 @@ void CFieldActor::func_ov002_02106004() {
     gNpcCollisions.AddShape(&v2->mUnk_81c);
 }
 
-void CFieldNpc::func_v2(s32 a1) {
+void CFieldNpc::Update(s32 a1) {
     s32 v1;
     CFieldContext *v2;
 
-    CFieldActor::func_v2(a1);
+    CFieldActor::Update(a1);
     v1 = GetPosition()->mY;
     mUnk_81c.mUnk_08.mUnk_00 = GetPosition()->mX - 0x8000;
     mUnk_81c.mUnk_08.mUnk_04 = v1 - 0x8000;

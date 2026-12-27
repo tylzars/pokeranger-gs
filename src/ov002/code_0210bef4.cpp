@@ -32,7 +32,7 @@
 #include "ov002/code_0210d3ec.h"
 #include "main/code_02062d28.h"
 
-void CCommuPokemon::func_v2(s32 a1) {
+void CCommuPokemon::Update(s32 a1) {
     s32 v1;
     u32 v2;
     s32 v3;
@@ -47,11 +47,11 @@ void CCommuPokemon::func_v2(s32 a1) {
     if (v1 * 3 <= v3) {
         v4 = v1 + 1;
         if (v3 < v4 * 3) {
-            CFieldWildPokemon::func_v2(a1);
+            CFieldWildPokemon::Update(a1);
             return;
         }
     }
-    CFieldPokemon::func_v2(a1);
+    CFieldPokemon::Update(a1);
 }
 
 void CCommuPokemon::func_v35(s32 a1) {
@@ -77,7 +77,7 @@ void CCommuPokemon::SetupAtPosition(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, stru
     mUnk_bac.mY = a2;
     (this)->SetData(a6, 0);
     Enable();
-    func_v5(a7, 0);
+    SetAnim(a7, 0);
     (this)->SetFacingAngle(a3);
     mUnk_bb6 = mFacingAngle;
     sp0.mX = a4;
@@ -119,7 +119,7 @@ void CCommuPokemon::func_v56(s32 a1) {
 }
 
 void CCommuPokemon::func_v58(Vec2 *a1) {
-    func_v5(8 << mPokeParam->mMainAnim, 0);
+    SetAnim(8 << mPokeParam->mMainAnim, 0);
     CFieldWildPokemon::func_v58(a1);
     mUnk_1024 = 0x86;
 }
@@ -132,7 +132,7 @@ void CCommuPokemon::func_v52(s32 a1) {
 }
 
 void CCommuPokemon::func_v55(Vec2 *a1) {
-    func_v5(8 << mPokeParam->mMainAnim, 0);
+    SetAnim(8 << mPokeParam->mMainAnim, 0);
     CFieldWildPokemon::func_v55(a1);
     mUnk_1024 = 0x8b;
 }

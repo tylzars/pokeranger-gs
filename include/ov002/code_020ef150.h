@@ -10,7 +10,7 @@ class CFieldTargetObjectSwitchPress : private CFieldTargetObject {
 public:
     CFieldTargetObjectSwitchPress();
     virtual ~CFieldTargetObjectSwitchPress();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual s32 TurnOn(s32 a1);
     virtual s32 TurnOff(s32 a1);
@@ -24,7 +24,7 @@ class CFieldTargetObjectDoorCoupledWithSwitch : private CFieldTargetObject {
 public:
     CFieldTargetObjectDoorCoupledWithSwitch();
     virtual ~CFieldTargetObjectDoorCoupledWithSwitch();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual s32 TurnOn(s32 a1);
     virtual s32 TurnOff(s32 a1);
@@ -40,7 +40,7 @@ class CFieldTargetObjectBossZone : private CFieldTargetObject {
 public:
     CFieldTargetObjectBossZone();
     virtual ~CFieldTargetObjectBossZone();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual s32 TurnOn(s32 a1);
     virtual s32 TurnOff(s32 a1);

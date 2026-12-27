@@ -6,7 +6,7 @@
 class CFieldTargetObjectFallRock : private CFieldTargetObject {
 public:
     CFieldTargetObjectFallRock();
-    virtual void func_v3();
+    virtual void Draw();
     virtual s32 UpdateTargetObject(s32 a1);
     virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);

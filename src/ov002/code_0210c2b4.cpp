@@ -250,7 +250,7 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
         case 2: {
             struct Vec2 v;
 
-            a2->func_v5(2, 0);
+            a2->SetAnim(2, 0);
             a2->SetFacingAngle(q->mUnk_0c);
 
             s32 y = q->mUnk_0a << 12;

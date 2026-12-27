@@ -148,7 +148,7 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
         case 0:
             if (a1->mUnk_08->mUnk_10 == 0) {
                 mUnk_30->SetData((data_ov003_0211e4dc.FindData(mUnk_38->mUnk_0c + 0x6b7, 0xff, 0xc)), 0);
-                mUnk_30->func_v5(1, 1);
+                mUnk_30->SetAnim(1, 1);
                 mUnk_30->SetPositionXY(0x80000, 0x60000);
                 mUnk_30->Disable();
                 gSoundManager.func_02021c8c();
@@ -293,8 +293,8 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 if (v11 > v10) {
                     v11 = v10;
                 }
-                mUnk_30->func_v5(0x10, 0);
-                mUnk_34->func_v5(1, 0);
+                mUnk_30->SetAnim(0x10, 0);
+                mUnk_34->SetAnim(1, 0);
                 v17 = mUnk_30->GetPosition();
                 mUnk_34->SetPositionXY(v17->mX, mUnk_30->GetPosition()->mY);
                 mUnk_34->Enable();
@@ -313,7 +313,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 mUnk_10 = v21;
                 if (v21 == 3) {
                     v22 = mUnk_30;
-                    v22->func_v5(1, 0);
+                    v22->SetAnim(1, 0);
                     v23 = mUnk_34;
                     v23->Disable();
                     gSoundManager.StopSeqArc(0x11c, 0);
@@ -368,7 +368,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
         v4->StartMoveBySpeed(&sp4, 0x3000);
         mUnk_30->SetFacingAngle(0x6000);
         v5 = mUnk_30;
-        v5->func_v5(2, 0);
+        v5->SetAnim(2, 0);
         mUnk_30->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
         pD->StartStreamTwin(mUnk_3c->mBrowserNumber, 0x40);
         mUnk_18 = 1;

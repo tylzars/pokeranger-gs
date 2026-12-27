@@ -10,7 +10,7 @@ class CFieldTargetObjectThrowRock : public CFieldTargetObject {
 public:
     CFieldTargetObjectThrowRock();
     virtual ~CFieldTargetObjectThrowRock();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
@@ -26,7 +26,7 @@ class CFieldTargetObjectMagmaFloor : public CFieldTargetObject {
 public:
     CFieldTargetObjectMagmaFloor();
     virtual ~CFieldTargetObjectMagmaFloor();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
@@ -41,7 +41,7 @@ class CFieldTargetObjectSpout : public CFieldTargetObject {
 public:
     CFieldTargetObjectSpout();
     virtual ~CFieldTargetObjectSpout();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual s32 ResetState(s32 a1);
     virtual void JumpToOn();

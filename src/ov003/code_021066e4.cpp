@@ -150,7 +150,7 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
         CSkyDirectionActor *c = new CSkyDirectionActor;
         (&(CActorManage &) *this)->AddActor(c, 1);
         c->SetData(b, 0);
-        c->func_v5(1, 0);
+        c->SetAnim(1, 0);
         c->mUsesFixedSortKey = 1;
         c->mFixedSortKey = i + 0x10000;
         c->mDrawImp.mPolygonId = 5;
@@ -382,7 +382,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
                     CActor *q = CActorManage::GetActor(i);
 
                     q->SetData(k, 0);
-                    q->func_v5(1, 0);
+                    q->SetAnim(1, 0);
                     q->SetPositionXY(0x80000, 0x40000);
                 }
                 CActorManage::GetActor(2)->mDrawImp.mPolygonId = 2;
@@ -439,7 +439,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
     }
     CActorManage::func_v6(b);
     p = &mUnk_2c;
-    p->func_v2(b);
+    p->Update(b);
 }
 
 CSkyCaptureBeforeState data_ov003_021255cc;
@@ -572,7 +572,7 @@ void CSkyCaptureBeforeState::func_v5(CSkyContext *a1) {
 
 void CSkyCaptureBeforeState::func_v3() {
     CActorManage::func_v3();
-    mUnk_2c.func_v3();
+    mUnk_2c.Draw();
 }
 
 void CSkyCaptureBeforeState::func_v4() {

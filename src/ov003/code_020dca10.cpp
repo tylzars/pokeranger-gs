@@ -140,7 +140,7 @@ void CCapturePichuSupportBigIcon::Disable() {
     a0->mHeightMotion.StartJump(0, 0, 0);
     a0->mUnk_1e8 = 0;
     a0->mUnk_1d8 = 0;
-    a0->CActor::func_v2(1);
+    a0->CActor::Update(1);
 }
 
 typedef s32 (*FN)(...);

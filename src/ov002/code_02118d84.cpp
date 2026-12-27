@@ -791,7 +791,7 @@ s32 func_ov002_02119898(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
-        v1->func_v5(1, 0);
+        v1->SetAnim(1, 0);
         v1->mAnimSpeed = 0;
     }
     return 0;
@@ -812,7 +812,7 @@ s32 func_ov002_021198f8(struct Vec2 *a0) {
 
     v1 = func_ov002_02118414(a0->mX, 1);
     if (v1) {
-        v1->func_v5(a0->mY, 0);
+        v1->SetAnim(a0->mY, 0);
         v1->mUnk_7dc = v1->mUnk_7dc | 4;
     }
     return 0;
@@ -835,7 +835,7 @@ s32 func_ov002_0211997c(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
-        v1->func_v5(1, 0);
+        v1->SetAnim(1, 0);
         v1->mUnk_7dc = v1->mUnk_7dc & ~4;
     }
     return 0;
@@ -1716,7 +1716,7 @@ s32 func_ov002_0211ab24(void) {
         gSaveData.GetSaveValue_inline()->mRideKind = -1;
         v2->mRideKind = -1;
         v2->ApplyPlayerData();
-        v2->func_v5(1, 1);
+        v2->SetAnim(1, 1);
         v2->mHeightMotion.mBaseHeight = 0;
         v1->mPlayerDataManage.DeleteData(v2->mRideData);
         v2->mRideData = 0;
@@ -1773,7 +1773,7 @@ s32 func_ov002_0211ad20(void) {
         gSaveData.GetSaveValue_inline()->mRideKind = -1;
         v2->mRideKind = -1;
         v2->ApplyPlayerData();
-        v2->func_v5(1, 1);
+        v2->SetAnim(1, 1);
         v2->mHeightMotion.mBaseHeight = 0;
         v1->mPlayerDataManage.DeleteData(v2->mRideData);
         v2->mRideData = 0;

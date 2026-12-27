@@ -14,12 +14,12 @@ struct Vec2;
 class CFieldContext;
 class CFieldTargetObject : public CFieldActor, public IFieldTouchInputListener {
 public:
-    using CFieldActor::func_v5;
+    using CFieldActor::SetAnim;
     CFieldTargetObject();
     s32 GetTouchRadius();
     BOOL TryStartTouch(CFieldContext *a1);
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual void Enable();
     virtual void Disable();
     virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);

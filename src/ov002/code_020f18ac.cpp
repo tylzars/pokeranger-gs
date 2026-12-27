@@ -25,8 +25,8 @@ CFieldTargetObjectPokeSwitch::CFieldTargetObjectPokeSwitch() {
     mState = -1;
 }
 
-void CFieldTargetObjectPokeSwitch::func_v2(s32 frames) {
-    CActor::func_v2(frames);
+void CFieldTargetObjectPokeSwitch::Update(s32 frames) {
+    CActor::Update(frames);
     UpdateTargetObject(frames);
 }
 

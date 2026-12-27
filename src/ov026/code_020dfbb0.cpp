@@ -297,7 +297,7 @@ void CMultiPlayQuestFailureScene::func_ov026_020e0330() {
                                       0, 0, 0, 0);
         mUnk_24f0[v1] = new CActor();
         mUnk_24f0[v1]->SetData(v3, 0);
-        mUnk_24f0[v1]->func_v5(0x40, 0);
+        mUnk_24f0[v1]->SetAnim(0x40, 0);
         v4 = v2[v1];
         mUnk_24f0[v1]->SetPositionXY(v4 << 12, 0x10000);
         mUnk_24f0[v1]->mDrawImp.mPaletteNumber = mUnk_245c[v1];
@@ -332,7 +332,7 @@ void CMultiPlayQuestFailureScene::func_v24() {
 
     for (i = 0; i < 4; i++) {
         if (mUnk_24f0[i]) {
-            mUnk_24f0[i]->func_v2(1);
+            mUnk_24f0[i]->Update(1);
         }
     }
     if (mUnk_2504 != 0) {
@@ -431,7 +431,7 @@ void CMultiPlayQuestFailureScene::func_v3() {
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_24f0[i]) {
             mUnk_24f0[i]->mAlpha = mUnk_2500;
-            mUnk_24f0[i]->func_v3();
+            mUnk_24f0[i]->Draw();
         }
     }
     v1->Draw();

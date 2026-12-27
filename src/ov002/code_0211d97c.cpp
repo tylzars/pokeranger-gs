@@ -185,7 +185,7 @@ s32 func_ov002_0211dbb0(struct Unkov002_0211dbb0 *a0) {
     sp0.mY = tV4;
     if (v1) {
         v1->SetFacingMode(1, 0);
-        v1->func_v5(2, 0);
+        v1->SetAnim(2, 0);
         v1->StartMoveByFrames(&sp0, v2);
     }
     return 0;
@@ -231,7 +231,7 @@ s32 func_ov002_0211dcb4(struct Unkov002_0211dcb4 *a0) {
     sp0.mY = v2;
     if (v1) {
         v1->SetFacingMode(1, 0);
-        v1->func_v5(2, 0);
+        v1->SetAnim(2, 0);
         v1->MoveToPoint(&sp0);
     }
     return 0;
@@ -572,7 +572,7 @@ s32 func_ov002_0211e4c4(struct Unkov002_0211de58 *a0) {
     CFieldWildPokemon *v1;
 
     v1 = a0->mUnk_00;
-    v1->func_v5(a0->mUnk_04, 0);
+    v1->SetAnim(a0->mUnk_04, 0);
     return 0;
 }
 

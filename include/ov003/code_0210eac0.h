@@ -40,8 +40,8 @@ public:
 
     CSkyEnvEffect() : mUnk_1e0(0), mUnk_1f0(0), mUnk_1f4(this) {}
     virtual ~CSkyEnvEffect() {}
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     void func_ov003_0210f230();
     void func_ov003_0210f248();
     s32 func_ov003_0210f5c8(struct Vec3 *a1);

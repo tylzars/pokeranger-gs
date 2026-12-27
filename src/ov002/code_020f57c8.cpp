@@ -153,11 +153,11 @@ void CFieldTargetObjectFallIcicle::SetPlacementData(s32 kind, s32 startFrame, s3
     }
 }
 
-void CFieldTargetObjectFallIcicle::func_v3() {
+void CFieldTargetObjectFallIcicle::Draw() {
     if (mIsDropped == FALSE) {
         return;
     }
-    CFieldTargetObject::func_v3();
+    CFieldTargetObject::Draw();
 }
 
 s32 CFieldTargetObjectFallIcicle::SetState(s32 newState, s32 seqArcIndex) {

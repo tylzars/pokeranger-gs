@@ -38,7 +38,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                 mUnk_24 = 0x3c;
                 mUnk_26 = 1;
                 mUnk_28 = 0;
-                mUnk_f8.func_v5(8, 1);
+                mUnk_f8.SetAnim(8, 1);
                 gSoundManager.StartStreamTwin(mUnk_4f0->mBrowserNumber, 0x40);
             }
             break;
@@ -46,7 +46,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
             if (mUnk_f8.mAnimPlayer.mLooped != FALSE || mUnk_f8.mAnimPlayer.func_ov003_020efebc_inline()) {
                 mUnk_26 = 2;
                 if (mUnk_f8.HasAnim(0x10)) {
-                    mUnk_f8.func_v5(0x10, 1);
+                    mUnk_f8.SetAnim(0x10, 1);
                     if (mUnk_f8.mAnimPlayer.mLoops == TRUE) {
                         mUnk_29 = 1;
                     } else {
@@ -64,7 +64,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                 } else if (mUnk_f4->mIsRunning == FALSE) {
                     if (mUnk_f8.mAnimPlayer.mLooped != FALSE || mUnk_f8.mAnimPlayer.func_ov003_020efebc_inline()) {
                         if (mUnk_f8.mAnimId == 0x10 && mUnk_f8.HasAnim(0x20)) {
-                            mUnk_f8.func_v5(0x20, 1);
+                            mUnk_f8.SetAnim(0x20, 1);
                         } else {
                             func_ov003_020ea688_inline(this);
                         }
@@ -76,7 +76,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                     if (mUnk_28 == 0) {
                         if (mUnk_f8.mAnimPlayer.mLooped != FALSE || mUnk_f8.mAnimPlayer.func_ov003_020efebc_inline()) {
                             if (mUnk_f8.mAnimId == 0x10 && mUnk_f8.HasAnim(0x20)) {
-                                mUnk_f8.func_v5(0x20, 1);
+                                mUnk_f8.SetAnim(0x20, 1);
                                 v18 = 0;
                             }
                         } else {
@@ -94,7 +94,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                                 if (!mUnk_f8.HasAnim(0x20)) {
                                     mUnk_28 = 1;
                                 } else {
-                                    mUnk_f8.func_v5(0x20, 1);
+                                    mUnk_f8.SetAnim(0x20, 1);
                                 }
                             }
                             break;
@@ -145,7 +145,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                 if (v32) {
                     func_ov003_020ea688_inline2(this, v32->mUnk_02, v32->mUnk_00);
                 }
-                mUnk_2e0.func_v2(a1);
+                mUnk_2e0.Update(a1);
             } else {
                 if (mUnk_08 < 0x80000) {
                     mUnk_2dc->SetFacingAngle(0xb000);
@@ -165,7 +165,7 @@ void Unkov003_020ea56cV::func_ov003_020ea688(s32 a1) {
                 if (v42) {
                     func_ov003_020ea688_inline2(this, v42->mUnk_02, v42->mUnk_00);
                 }
-                mUnk_2e0.func_v2(a1);
+                mUnk_2e0.Update(a1);
             } else {
                 mUnk_26 = 7;
                 mUnk_22 = 4;

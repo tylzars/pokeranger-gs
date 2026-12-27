@@ -83,7 +83,7 @@ void CSkyEnemyObjectManage::func_v6(s32 a1) {
             if (v2 && v2->mEnabled) {
                 mUnk_14 = (u16) v2->mUnk_08;
                 v3 = mActors[v1];
-                v3->func_v2(1);
+                v3->Update(1);
             }
         }
     }
@@ -118,7 +118,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
         v1->func_ov003_0210a90c(&v2->mUnk_e08, a2, a7, 5);
         v1->mUnk_1e8 = 0;
         v1->mUnk_1e8 = v1->mUnk_1e8 | 0x88 | 0x2000000;
-        v1->func_v5(1, 0);
+        v1->SetAnim(1, 0);
         v1->Disable();
         v1->mUnk_76c = 0;
         v1->mUnk_a00 = 0xb00;
@@ -184,7 +184,7 @@ CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 
                 break;
             case 5:
                 v1->Enable();
-                v1->func_v5(1, 0);
+                v1->SetAnim(1, 0);
                 v1->mUnk_a00 = 0xc00;
                 v1->mUnk_1e8 = 0;
                 v1->mUnk_1e8 = v1->mUnk_1e8 | 0x88 | 0x43000000;

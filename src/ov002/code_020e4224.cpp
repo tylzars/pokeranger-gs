@@ -246,7 +246,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetPosition(context->GetPlayer(-1)->GetPosition());
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
-            mActor->func_v5(1, 0);
+            mActor->SetAnim(1, 0);
             mActor->SetFacingAngle(0x6000);
             mActor->SetFacingMode(1, NULL);
             func_ov002_020e457c_inline2(mActor, mPokemon->mUnk_7cc);
@@ -314,14 +314,14 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             if (func_ov002_020e457c_inline4(gEnvEffectManage.LoadEffectTextureAsync(0x7e)) != 1) {
                 return;
             }
-            mActor->func_v5(8, 0);
+            mActor->SetAnim(8, 0);
             mState = 7;
             break;
         case 7:
             if (!func_ov002_020e457c_inline5(mActor) && mActor->mAnimPlayer.mLooped == FALSE) {
                 return;
             }
-            mActor->func_v5(0x10, 0);
+            mActor->SetAnim(0x10, 0);
             mPokemon->StartPokemonStream();
             mWaitFrames = 0;
             mState = 8;
@@ -375,7 +375,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             mActor = gFieldEventActorManage.AddActor(NULL, 1);
             mActor->mHeightMotion.mBaseHeight = mPokemon->mHeightMotion.mBaseHeight + mPokemon->mHeightMotion.mOffset;
             mActor->SetData(mActorData, NULL);
-            mActor->func_v5(0x10, 0);
+            mActor->SetAnim(0x10, 0);
             mActor->SetFacingMode(1, NULL);
             func_ov002_020e457c_inline2(mActor, mPokemon->mUnk_7cc);
             func_ov002_020e457c_inline7(mActor, mPokemon->mUnk_7c4);
@@ -452,10 +452,10 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             if (mActor->HasAnim(0x20) != 0) {
-                mActor->func_v5(0x20, 0);
+                mActor->SetAnim(0x20, 0);
                 mState = 17;
             } else {
-                mActor->func_v5(1, 0);
+                mActor->SetAnim(1, 0);
                 mState = 18;
             }
             break;
@@ -463,7 +463,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             if (!func_ov002_020e457c_inline5(mActor)) {
                 return;
             }
-            mActor->func_v5(1, 0);
+            mActor->SetAnim(1, 0);
             mState = 18;
             break;
         case 18:

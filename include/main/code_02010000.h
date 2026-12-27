@@ -133,10 +133,10 @@ public:
           mTransferredCellIndex(-1), mData(0), mFacingMode(0), mFacingAngle(0), mUsesFixedSortKey(0), mSortOffsetY(0),
           mFixedSortKey(0), mAlpha(0x1f), mElapsedFrames(1), mDrawImp(this) {}
     virtual ~CActor();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5(s32 a1, s32 a2);
+    virtual void Update(s32 a1);
+    virtual void Draw();
+    virtual void Reset();
+    virtual void SetAnim(s32 a1, s32 a2);
     virtual void Enable();
     virtual void Disable();
     virtual void SetPositionAndHeight(s32 a1, s32 a2, s32 a3);
@@ -349,8 +349,8 @@ public:
     void SetScaleAnimParams(void *a1);
     CActorEffect();
     virtual ~CActorEffect();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual s32 StartEffect(s32 a1, s32 a2, s32 a3);
     virtual s32 StopEffect(s32 a1);
     virtual void RefreshHitCircle();

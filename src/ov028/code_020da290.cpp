@@ -192,7 +192,7 @@ void UnkStruct_020da2ac::func_ov028_020da81c() {
     v3 = &mUnk_8f0;
     v3->func_v5();
     v4 = &mUnk_19c8;
-    v4->func_v3();
+    v4->Draw();
     v5 = (mUnk_00 & 8) != 0;
     if (v5 != 1) {
         return;

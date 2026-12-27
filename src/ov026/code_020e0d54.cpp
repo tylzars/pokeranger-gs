@@ -342,7 +342,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e17d4() {
         mUnk_23f4.FindOrLoadData(gPokeParamTable.GetEntry(mUnk_23e8)->mActorNumber + 0x6b7, 1, 0xd, 0, 0, 0, 0, 0, 0);
     mUnk_242c = new CActor();
     mUnk_242c->SetData(v1, 0);
-    mUnk_242c->func_v5(1, 0);
+    mUnk_242c->SetAnim(1, 0);
     mUnk_242c->SetPositionXY(0, -0x20000);
 }
 
@@ -356,11 +356,11 @@ void CMultiPlayQuestResultScene::func_ov026_020e19e8() {
                                       0, 0, 0, 0);
         mUnk_2430[v1] = new CActor();
         mUnk_2430[v1]->SetData(v2, 0);
-        mUnk_2430[v1]->func_v5(0x20, 0);
+        mUnk_2430[v1]->SetAnim(0x20, 0);
         mUnk_2430[v1]->SetPositionXY(mUnk_2440[v1 * 2] << 0xc, mUnk_2440[v1 * 2 + 1] << 0xc);
         mUnk_2430[v1]->mDrawImp.mPaletteNumber = mUnk_2460[v1];
         while (mUnk_2430[v1]->func_ov026_020e19e8_inline()) {
-            mUnk_2430[v1]->func_v2(1);
+            mUnk_2430[v1]->Update(1);
         }
     }
 }
@@ -440,7 +440,7 @@ static inline MenuManager *func_ov026_020e1f38_inline2(CMultiPlayQuestResultScen
 
 void CMultiPlayQuestResultScene::func_v24() {
     if (mUnk_242c != NULL) {
-        mUnk_242c->func_v2(1);
+        mUnk_242c->Update(1);
     }
 
     if (mUnk_25e0 != 0) {
@@ -688,12 +688,12 @@ void CMultiPlayQuestResultScene::func_v3() {
     v1->SetupMatrices();
     v2 = mUnk_242c;
     if (v2) {
-        v2->func_v3();
+        v2->Draw();
     }
     for (v3 = 0; v3 < 4; v3++) {
         v4 = mUnk_2430[v3];
         if (v4) {
-            v4->func_v3();
+            v4->Draw();
         }
     }
     v1->Draw();

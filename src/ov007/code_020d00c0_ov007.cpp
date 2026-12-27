@@ -308,7 +308,7 @@ s32 CSignScene::func_v2() {
             } else {
                 gMessageWindow.CloseMessageWindow();
                 mUnk_5a44 = 1;
-                mUnk_5a40->func_v5(1 << mUnk_5a44, 0);
+                mUnk_5a40->SetAnim(1 << mUnk_5a44, 0);
                 mUnk_5900 = 3;
                 mUnk_5904 = 30;
                 q->StopSeq(30);
@@ -456,7 +456,7 @@ s32 CSignScene::func_ov007_020d12a4() {
             if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
                 mUnk_5a44 = 1;
                 v4 = mUnk_5a40;
-                v4->func_v5(1 << mUnk_5a44, 0);
+                v4->SetAnim(1 << mUnk_5a44, 0);
                 v2->StartSeqArc(0xe7);
                 mUnk_5900 = 3;
                 mUnk_5904 = 0x1e;
@@ -473,7 +473,7 @@ s32 CSignScene::func_ov007_020d12a4() {
                 if (v5 >= 0xe4 && v5 <= 0x100 && v6 >= 0 && v6 <= 0x1c) {
                     mUnk_5a44 = 1;
                     v7 = mUnk_5a40;
-                    v7->func_v5(1 << mUnk_5a44, 0);
+                    v7->SetAnim(1 << mUnk_5a44, 0);
                     v2->StartSeqArc(0xe7);
                     mUnk_5900 = 3;
                     mUnk_5904 = 0x1e;
@@ -492,7 +492,7 @@ s32 CSignScene::func_ov007_020d12a4() {
             if (v8 >= 0 && v8 <= 0x1c && v9 >= 0 && v9 <= 0x1c) {
                 mUnk_5a4c = 1;
                 v10 = mUnk_5a48;
-                v10->func_v5(1 << mUnk_5a4c, 0);
+                v10->SetAnim(1 << mUnk_5a4c, 0);
                 v2->StartSeqArc(0xe6);
                 mUnk_5900 = 3;
                 mUnk_5904 = 0x1e;
@@ -689,7 +689,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     v3 = mUnk_5a24.AddActor(0, 1);
     if (v3) {
         v3->SetData(mUnk_5a18, 0);
-        v3->func_v5(1 << mUnk_5a3c, 0);
+        v3->SetAnim(1 << mUnk_5a3c, 0);
         v3->SetPositionXY(0x80000, 0x60000);
         v3->mAnimSpeed = 0;
         v3->Enable();
@@ -704,7 +704,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     v4 = mUnk_5a24.AddActor(0, 1);
     if (v4) {
         v4->SetData(mUnk_5a1c, 0);
-        v4->func_v5(1 << mUnk_5a44, 0);
+        v4->SetAnim(1 << mUnk_5a44, 0);
         v4->SetPositionXY(0xe6000, 0x2000);
         v4->mAnimSpeed = 0;
         v4->Enable();
@@ -719,7 +719,7 @@ void CSignScene::func_ov007_020d1ab4(s32 a1) {
     v5 = mUnk_5a24.AddActor(0, 1);
     if (v5) {
         v5->SetData(mUnk_5a20, 0);
-        v5->func_v5(1 << mUnk_5a4c, 0);
+        v5->SetAnim(1 << mUnk_5a4c, 0);
         v5->SetPositionXY(0x2000, 0x2000);
         v5->mAnimSpeed = 0;
         v5->Enable();

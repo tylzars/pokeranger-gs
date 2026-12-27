@@ -368,9 +368,9 @@ public:
     void UpdateCircleMove();
     void UpdateAlphaFade();
     CTutorialObject();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
-    virtual void func_v5(s32 a1, s32 a2);
+    virtual void Update(s32 a1);
+    virtual void Draw();
+    virtual void SetAnim(s32 a1, s32 a2);
     void StartArcMove(struct Vec2 *a1, s32 a2, s32 a3);
     void StartCircleMove(s32 a1, s32 a2, s32 a3, s32 a4);
     void InitActorData(CActorDataManage *a1, s32 a2, s32 a3, s32 a4);
@@ -407,7 +407,7 @@ public:
 class CTouchEmulation : public CTutorialObject {
 public:
     CTouchEmulation();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
 };
 
 struct Unkov002_020ea6c4 {

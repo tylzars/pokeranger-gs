@@ -159,7 +159,7 @@ s32 func_ov028_020d36b4(Vec2 *a0) {
     v1 = a0->mY;
     v2 = func_ov028_020d3228(a0->mX);
     if (v2) {
-        v2->func_v5(v1, 0);
+        v2->SetAnim(v1, 0);
     }
     return 0;
 }
@@ -578,7 +578,7 @@ void CDemoObjectManage::func_v6(s32 a1) {
             CActor *v3 = (mActors)[v2];
             if (v3 && v3->mEnabled) {
                 mUnk_14 = (u16) v3->mUnk_08;
-                (mActors)[v2]->func_v2(1);
+                (mActors)[v2]->Update(1);
             }
         }
         CDemoContext *v6 = data_ov028_020dd700;
@@ -595,7 +595,7 @@ void CDemoObjectManage::func_v6(s32 a1) {
                 } else {
                     for (s32 v17 = 0; v17 < 6; v17++) {
                         CActor *v18 = GetActor(v5 + v17);
-                        v18->func_v2(a1);
+                        v18->Update(a1);
                         if (v18->GetPosition()->mY < limit) {
                             s32 r = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
                             s32 x = pos.mX + (r << 0xc);
@@ -629,7 +629,7 @@ void CDemoObjectManage::func_v3() {
         v8 = (mActors)[v7];
         if (v8 && v8->mEnabled && AbsValue(w.mX - v8->GetPosition()->mX) < 0xc0000) {
             if (AbsValue(w.mY - (mActors)[v7]->GetPosition()->mY) < 0xa0000) {
-                (mActors)[v7]->func_v3();
+                (mActors)[v7]->Draw();
             }
         }
     }
@@ -645,7 +645,7 @@ CDemoObject *CDemoObjectManage::func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 
         v1->func_ov028_020d4788();
         v1->SetData(v2, 0);
         v1->Enable();
-        v1->func_v5(1, 0);
+        v1->SetAnim(1, 0);
         v1->mUnk_1d4 = 1;
         v1->SetFacingMode(0, 0);
     }
@@ -698,7 +698,7 @@ void CDemoObjectManage::func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4) {
         a1 += (data_020c20bc_inline(17) - 8) << 12;
         a2 += (data_020c20bc_inline(8) + 8) << 12;
         v2->SetPositionXY(a1, a2);
-        v2->func_v5(1 << data_020c20bc_inline(3), 0);
+        v2->SetAnim(1 << data_020c20bc_inline(3), 0);
         u16 v3 = data_020c20bc_inline(5);
         u16 v4 = data_020c20bc_inline(9);
         v2->func_ov028_020d4da8((u16) ((v3 << 16) / 360), v4 << 12);

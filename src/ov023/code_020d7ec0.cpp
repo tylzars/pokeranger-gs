@@ -118,25 +118,25 @@ CWaterObjTitle::CWaterObjTitle() {}
 
 CWaterObjTitle::~CWaterObjTitle() {}
 
-void CWaterObjTitle::func_v2(s32 a1) {
+void CWaterObjTitle::Update(s32 a1) {
     if (mEnabled == 0) {
         return;
     }
-    CActor::func_v2(1);
+    CActor::Update(1);
 }
 
-void CWaterObjTitle::func_v3() {
+void CWaterObjTitle::Draw() {
     if (mEnabled == 0) {
         return;
     }
-    CActor::func_v3();
+    CActor::Draw();
 }
 
 void CWaterObjTitle::func_ov023_020d82f8(s32 a1, s32 a2, s32 a3) {
     mUnk_1d4 = a1;
     Disable();
     SetData(data_ov023_020d9470.mUnk_1814.FindOrLoadData(mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0), 0);
-    func_v5(1, 0);
+    SetAnim(1, 0);
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0x10001;
     mDrawImp.mPolygonId = 3;

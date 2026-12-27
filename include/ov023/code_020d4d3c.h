@@ -10,8 +10,8 @@ class CWaterLaser : public CWaterActor {
 public:
     CWaterLaser();
     virtual ~CWaterLaser();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     void func_ov023_020d54e8();
     void func_ov023_020d5680();
     void func_ov023_020d57e8();

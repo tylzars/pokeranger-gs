@@ -62,9 +62,9 @@ public:
     void UpdateJumpAttack(s32 a1);
     void UpdateJumpAttack_inline(s32 a1, s32 a2) {
         if (a1 >= 0) {
-            func_v5(8 << a1, 0);
+            SetAnim(8 << a1, 0);
         } else {
-            func_v5(a2, 0);
+            SetAnim(a2, 0);
         }
     }
     void UpdateAngleAnim(s32 a1);
@@ -81,9 +81,9 @@ public:
     class CFieldTargetObject *FindLinkedTarget();
     CFieldWildPokemon();
     virtual ~CFieldWildPokemon();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
-    virtual void func_v4();
+    virtual void Update(s32 a1);
+    virtual void Draw();
+    virtual void Reset();
     virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     virtual void SaveState(struct ActorSaveState *a1);
     virtual void RestoreState(struct ActorSaveState *a1);
@@ -183,7 +183,7 @@ class CCommuPokemon : public CFieldWildPokemon {
 public:
     CCommuPokemon() : mUnk_1028(0x14000) {}
     virtual ~CCommuPokemon() {}
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     virtual void func_v50(s32 a1);
     virtual void func_v51(s32 a1);

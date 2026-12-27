@@ -117,11 +117,11 @@ void CFieldTargetObjectFallRock::SetPlacementData(s32 kind, s32 startFrame, s32 
     mDropsOnPlayer = FALSE;
 }
 
-void CFieldTargetObjectFallRock::func_v3() {
+void CFieldTargetObjectFallRock::Draw() {
     if (mIsDropped == FALSE) {
         return;
     }
-    CFieldTargetObject::func_v3();
+    CFieldTargetObject::Draw();
 }
 
 void CFieldTargetObjectFallRockGround::SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4,

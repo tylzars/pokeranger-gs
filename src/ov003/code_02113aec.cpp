@@ -152,12 +152,12 @@ void UnkStruct_02113da0::func_ov003_02113f94(s32 a1) {
         p.mY = 0;
         mUnk_1d4.StartMoveBySpeed(&p, 0x1000);
     }
-    mUnk_1d4.func_v2(a1);
+    mUnk_1d4.Update(a1);
     mUnk_420 &= ~3;
 }
 
 void UnkStruct_02113da0::func_ov003_02114090() {
-    mUnk_1d4.func_v3();
+    mUnk_1d4.Draw();
 }
 
 void func_ov003_021140a8(UnkStruct_02113da0 *a0) {

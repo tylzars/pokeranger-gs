@@ -84,7 +84,7 @@ void CWaterEnemyObjectManage::func_v6(s32 a1) {
             if (v2 && v2->mEnabled != 0) {
                 mUnk_14 = (u16) v2->mUnk_08;
                 v3 = mActors[v1];
-                v3->func_v2(1);
+                v3->Update(1);
             }
         }
     }
@@ -98,7 +98,7 @@ CWaterEnemyObject *CWaterEnemyObjectManage::func_ov023_020d34ac(s32 a1, s32 a2) 
     if (v1) {
         v1->SetData(data_ov023_020d9470.mUnk_1814.FindOrLoadData(a2, 0xff, 5, 0, 0, 0, 0, 0, 0), 0);
         v1->Enable();
-        v1->func_v5(2, 0);
+        v1->SetAnim(2, 0);
         v1->mUnk_1d4 = 1;
         v1->mUnk_1d8 = 0;
         v1->mUnk_1d8 |= 2;

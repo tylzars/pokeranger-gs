@@ -299,11 +299,11 @@ s32 CSignMemoInputState::func_v9() {
                 v7 = 0;
             }
             if (v7 == 1) {
-                v2->func_v5(2, 0);
+                v2->SetAnim(2, 0);
                 v1 = -1;
             }
         } else if ((u16) (v4->mPressed & 2) != 0) {
-            v2->func_v5(2, v1);
+            v2->SetAnim(2, v1);
             v1 = -1;
         }
     }
@@ -329,7 +329,7 @@ void CSignMemoInputState::func_v10(CSignMemoContext *a1, s32 a2) {
     v3 = mUnk_10.GetActor(0);
     if (v3) {
         v3->SetData((a1->mUnk_18.FindOrLoadData(0x2338, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
-        v3->func_v5(1, 0);
+        v3->SetAnim(1, 0);
         v3->SetPositionXY(0x80000, 0x60000);
         v3->Enable();
         v3->mUsesFixedSortKey = 1;
@@ -343,7 +343,7 @@ void CSignMemoInputState::func_v10(CSignMemoContext *a1, s32 a2) {
         return;
     }
     v4->SetData((a1->mUnk_18.FindOrLoadData(0x18ef, 0xff, 5, 0, 0, 0, 0, 0, 0)), 0);
-    v4->func_v5(1, 0);
+    v4->SetAnim(1, 0);
     v4->SetPositionXY(0xe6000, 0x2000);
     v4->Enable();
     v4->mUsesFixedSortKey = 1;
@@ -463,7 +463,7 @@ void CSignMemoInputState::func_v14() {
     v5 = v1->mUnk_18.FindOrLoadData(v3->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
     mUnk_c80 = v5;
     v4->SetData(mUnk_c80, 0);
-    v4->func_v5(1, 0);
+    v4->SetAnim(1, 0);
     v4->SetPositionXY(0x80000, 0x60000);
     v4->Enable();
     v4->mUsesFixedSortKey = 1;

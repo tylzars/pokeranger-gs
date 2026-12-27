@@ -412,7 +412,7 @@ void SignRecognizer::DiscardStroke() {
 // Also sets the pen marker to animation 0.
     mPenMarker.mUnk_04 = mHoldStatus = 0;
     animMarker = mPenMarker.mUnk_00;
-    animMarker->func_v5(1 << mPenMarker.mUnk_04, 0);
+    animMarker->SetAnim(1 << mPenMarker.mUnk_04, 0);
     SetLineData(0);
     ShowStartMarker(0);
     penMarker = mPenMarker.mUnk_00;

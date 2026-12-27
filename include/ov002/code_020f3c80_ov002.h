@@ -14,7 +14,7 @@ public:
     CFieldTargetObjectTreasureBox();
     virtual ~CFieldTargetObjectTreasureBox();
     BOOL CheckPickUp();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual void JumpToCommuState(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual s32 TurnOn(s32 a1);

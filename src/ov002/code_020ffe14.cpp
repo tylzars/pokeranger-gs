@@ -62,7 +62,7 @@ CFieldPlayer::CFieldPlayer()
     mRide2ShadowData = NULL;
 }
 
-void CFieldPlayer::func_v2(s32 frames) {
+void CFieldPlayer::Update(s32 frames) {
     s32 fileId;
     CMapPlacementDataLayerFloorAttribute *floorLayer;
 
@@ -72,11 +72,11 @@ void CFieldPlayer::func_v2(s32 frames) {
         if (mAnimId == 1) {
             mIdleFrames += frames;
             if (mIdleFrames >= 0x1e0) {
-                func_v5(8, 0);
+                SetAnim(8, 0);
                 mIdleFrames = 0;
             }
         } else if (mAnimId == 8 && func_ov002_020fffb4_inline_j(mAnimPlayer.mCommandPos)) {
-            func_v5(1, 0);
+            SetAnim(1, 0);
         } else {
             mIdleFrames = 0;
         }
@@ -98,12 +98,12 @@ void CFieldPlayer::func_v2(s32 frames) {
     if (floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(GetPosition())) == 2) {
         if (mUnk_5e0.mData != mRide2ShadowData) {
             mUnk_5e0.SetData(mRide2ShadowData, NULL);
-            mUnk_5e0.func_v5(1, 1);
+            mUnk_5e0.SetAnim(1, 1);
         }
     } else {
         if (mUnk_5e0.mData != gFieldStationedActorDataManage.mShadowData) {
             mUnk_5e0.SetData(gFieldStationedActorDataManage.mShadowData, NULL);
-            mUnk_5e0.func_v5(1, 1);
+            mUnk_5e0.SetAnim(1, 1);
         }
     }
 }
@@ -146,7 +146,7 @@ void CFieldPlayer::UpdateActorAndTimers(s32 frames) {
             mAlpha = 0x1f;
         }
     }
-    CFieldActor::func_v2(frames);
+    CFieldActor::Update(frames);
 }
 
 static inline s32 abs0210026c(s32 value) {
@@ -214,7 +214,7 @@ void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 
         }
     }
     if (animId != 0) {
-        func_v5(animId, 0);
+        SetAnim(animId, 0);
     }
     if (animId == 2) {
         mMoveState = 1;
@@ -251,7 +251,7 @@ s32 CFieldPlayer::StopMoving() {
         }
     }
     if (startsAnim) {
-        func_v5(1, 0);
+        SetAnim(1, 0);
     }
     mSpeed = 0;
     return 0;
@@ -259,12 +259,12 @@ s32 CFieldPlayer::StopMoving() {
 
 void CCommuPlayer::SetCapturing() {
     mMoveState = 4;
-    func_v5(1, 0);
+    SetAnim(1, 0);
 }
 
 void CFieldPlayer::StartKnockBack() {
     mMoveState = 3;
-    func_v5(0x10, 0);
+    SetAnim(0x10, 0);
     mInvincibleTimer = 0;
     mKnockbackAnimId = 0x10;
 }
@@ -398,7 +398,7 @@ BOOL CFieldPlayer::StartGameOver() {
         return FALSE;
     }
     mMoveState = 5;
-    func_v5(0x40, 0);
+    SetAnim(0x40, 0);
     return TRUE;
 }
 
@@ -454,10 +454,10 @@ BOOL CFieldPlayer::StartJumpToTile(s32 angle, s32 speedX, s32 speedY, s32 gravit
         mJumpStep = PLAYER_JUMP_STEP_DROP_WAIT;
         mActionFrames = 0;
         mActionFrameCount = 0x1e;
-        func_v5(0x800, 0);
+        SetAnim(0x800, 0);
     } else {
         mJumpStep = PLAYER_JUMP_STEP_ARC;
-        func_v5(0x100, 0);
+        SetAnim(0x100, 0);
         gSoundManager.StartSeqArc(8);
     }
     mMoveVelocity.mX = speedX;
@@ -538,7 +538,7 @@ void CFieldPlayer::ApplyPlayerData() {
     }
     mUnk_5e0.SetData(shadowData, NULL);
     shadow = &mUnk_5e0;
-    shadow->func_v5(1, 0);
+    shadow->SetAnim(1, 0);
 }
 
 void CFieldPlayer::ApplyRideData() {
@@ -577,7 +577,7 @@ void CFieldPlayer::ApplyRideData() {
     }
     mUnk_5e0.SetData(shadowData, NULL);
     shadow = &mUnk_5e0;
-    shadow->func_v5(1, 0);
+    shadow->SetAnim(1, 0);
 }
 
 s32 CFieldPlayer::func_v24() {

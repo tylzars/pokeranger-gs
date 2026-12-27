@@ -141,12 +141,12 @@ void Unkov003_020ecb40::func_ov003_020ecba4(s32 a1) {
     mUnk_7c.AdvanceAnimation();
     mUnk_17c.AdvanceAnimation();
     if ((mUnk_2a1 & 1) != 0) {
-        mUnk_2a4[0].func_v2(a1);
+        mUnk_2a4[0].Update(a1);
     }
     if ((mUnk_2a1 & 2) != 0) {
-        mUnk_2a4[1].func_v2(a1);
+        mUnk_2a4[1].Update(a1);
     }
-    mUnk_64c.func_v2(a1);
+    mUnk_64c.Update(a1);
 }
 
 void Unkov003_020ecb40::func_ov003_020ecd08() {
@@ -177,12 +177,12 @@ void Unkov003_020ecb40::func_ov003_020ecd08() {
     mUnk_17c.DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp0);
     mUnk_204.DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp10);
     if ((mUnk_2a1 & 1) != 0) {
-        mUnk_2a4[0].func_v3();
+        mUnk_2a4[0].Draw();
     }
     if ((mUnk_2a1 & 2) != 0) {
-        mUnk_2a4[1].func_v3();
+        mUnk_2a4[1].Draw();
     }
-    mUnk_64c.func_v3();
+    mUnk_64c.Draw();
 }
 
 void Unkov003_020ecb40::func_ov003_020ece40(s32 a1, s32 a2) {

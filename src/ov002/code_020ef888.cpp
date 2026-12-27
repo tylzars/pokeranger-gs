@@ -19,9 +19,9 @@
 
 CFieldTargetObjectDoorCoupledWithSwitch::CFieldTargetObjectDoorCoupledWithSwitch() {}
 
-void CFieldTargetObjectDoorCoupledWithSwitch::func_v2(s32 frames) {
+void CFieldTargetObjectDoorCoupledWithSwitch::Update(s32 frames) {
     CFieldTargetObject *obj = this;
-    obj->CFieldActor::func_v2(frames);
+    obj->CFieldActor::Update(frames);
     obj->UpdateTargetObject(frames);
 }
 

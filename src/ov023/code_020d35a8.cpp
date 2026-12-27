@@ -41,7 +41,7 @@ static inline s32 func_ov023_020d37d4_inline2(s32 a, s32 b) {
     return a + b;
 }
 
-void CWaterEnemyObject::func_v2(s32 a1) {
+void CWaterEnemyObject::Update(s32 a1) {
     CActorIcon *v1;
     s32 v2;
     s32 v3;
@@ -79,7 +79,7 @@ void CWaterEnemyObject::func_v2(s32 a1) {
     } else if ((mUnk_1d8 & 0x10000000) == 0) {
         func_ov023_020d3ccc();
     }
-    CActor::func_v2(a1);
+    CActor::Update(a1);
     v1 = &mUnk_33c;
     v1->Update(a1);
     mUnk_1dc.mUnk_00 = mUnk_1e8 + GetPosition()->mX;
@@ -202,11 +202,11 @@ void CWaterEnemyObject::func_ov023_020d3bcc() {
     mMover.func_ov025_020d1a34_inline(&v1);
 }
 
-void CWaterEnemyObject::func_v3() {
+void CWaterEnemyObject::Draw() {
     if ((mUnk_1d8 & 0x2000000) == 0) {
         mUnk_33c.Draw();
     }
-    CWaterActor::func_v3();
+    CWaterActor::Draw();
 }
 
 void CWaterEnemyObject::func_ov023_020d3c90() {
@@ -229,7 +229,7 @@ void CWaterEnemyObject::func_ov023_020d3ccc() {
         return;
     }
     if ((mUnk_1d8 & 0x8000000) == 0) {
-        func_v5(2, 0);
+        SetAnim(2, 0);
     }
     if (data_ov023_020d9470.mUnk_1860 != 0) {
         if (v2 > v1) {

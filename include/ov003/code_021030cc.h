@@ -29,9 +29,9 @@ public:
     };
 
     CSkyActor();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
-    virtual void func_v5(s32 a1, s32 a2);
+    virtual void Update(s32 a1);
+    virtual void Draw();
+    virtual void SetAnim(s32 a1, s32 a2);
     s32 func_ov003_0210a634(struct Vec3 *a1);
     void func_ov003_0210a90c(CActorDataManage *a1, s32 a2, s32 a3, s32 a4);
     s32 func_ov003_0210a67c(struct Vec3 *a1);

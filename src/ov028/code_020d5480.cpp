@@ -2,15 +2,15 @@
 #include "ov028/code_020d1b80_ov028.h"
 #include "g3_inlines.h"
 
-void CDemoActor::func_v2(s32 a1) {
-    CActor::func_v2(a1);
+void CDemoActor::Update(s32 a1) {
+    CActor::Update(a1);
 }
 
 void CDemoActor::func_ov028_020d548c(s32 a1) {
     s32 v1;
 
     v1 = mFacingAngle;
-    func_v5(a1, 0);
+    SetAnim(a1, 0);
     SetFacingAngle(v1);
     mMover.mMoveKind = 6;
     mMover.mMoveFrames = 0;
@@ -26,7 +26,7 @@ static inline s32 func_ov028_020d54d8_inline(CDemoActor *a0) {
     return a0->mAnimPlayer.mHeight;
 }
 
-void CDemoActor::func_v3() {
+void CDemoActor::Draw() {
     struct ActorAnim *v1;
     struct ActorCellBank *v2;
     s32 v3;
@@ -79,7 +79,7 @@ void CDemoActor::func_v3() {
         gRenderer.AddDrawable(&mUnk_200);
         return;
     }
-    CActor::func_v3();
+    CActor::Draw();
 }
 
 void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, CActorDLCell *a4, s32 a5) {

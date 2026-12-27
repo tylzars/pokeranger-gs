@@ -122,20 +122,20 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 b->mUnk_170.mUnk_50 = 0x380000;
                 mUnk_3590.SetData(mUnk_33b4, 0);
                 mUnk_3590.RestartAnim();
-                mUnk_3590.func_v5(1, 1);
+                mUnk_3590.SetAnim(1, 1);
                 mUnk_3590.mUsesFixedSortKey = 1;
                 mUnk_3590.mFixedSortKey = 0x846;
                 func_ov003_020df904(0);
-                mUnk_33bc.func_v5(0x10, 0);
+                mUnk_33bc.SetAnim(0x10, 0);
                 b->mUnk_3590.SetData(mUnk_33b4, 0);
                 b->mUnk_3590.RestartAnim();
-                b->mUnk_3590.func_v5(1, 1);
+                b->mUnk_3590.SetAnim(1, 1);
                 b->mUnk_3590.mUsesFixedSortKey = 1;
                 b->mUnk_3590.mFixedSortKey = 0x846;
                 b->func_ov003_020df904(0);
-                b->mUnk_33bc.func_v5(0x10, 0);
+                b->mUnk_33bc.SetAnim(0x10, 0);
                 func_ov003_020e2d90(0x175);
-                mUnk_3b0c.func_v5(1, 1);
+                mUnk_3b0c.SetAnim(1, 1);
             }
             return 1;
         }

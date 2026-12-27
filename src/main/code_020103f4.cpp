@@ -44,7 +44,7 @@ CActor::~CActor() {
     mDrawImp.ReleaseTexture();
 }
 
-void CActor::func_v2(s32 frames) {
+void CActor::Update(s32 frames) {
     s32 deltaY;
     s32 deltaX;
     s32 angle;
@@ -124,7 +124,7 @@ void CActor::SetData(ActorData *data, CTextureVramBlock *vramBlock) {
             mAnimId = 0;
         }
     }
-    func_v5(0, 1);
+    SetAnim(0, 1);
     curData = mData;
     if (curData && (curData->mLoadFlags & 0x20) != 0) {
         mDrawImp.mPaletteNumber = 0;
@@ -152,7 +152,7 @@ static inline s32 func_0201071c_inline(CActor *a0) {
     return a0->mAnimPlayer.mHeight;
 }
 
-void CActor::func_v3() {
+void CActor::Draw() {
     struct ActorCellBank *bank;
     Vec2 *position;
     s32 cellIndex;
@@ -219,7 +219,7 @@ void CActor::func_v3() {
     mElapsedFrames = 1;
 }
 
-void CActor::func_v5(s32 animId, s32 restart) {
+void CActor::SetAnim(s32 animId, s32 restart) {
     CActor *a0 = this;
     ActorData *data;
     ActorAnim *anim;
@@ -329,7 +329,7 @@ void CActor::RestoreState(struct ActorSaveState *state) {
     s32 elapsedTime;
     s32 step;
 
-    func_v5(state->mAnimId, 1);
+    SetAnim(state->mAnimId, 1);
     SetFacingAngle(state->mFacingAngle);
     SetFacingMode(state->mFacingMode, NULL);
     mHeightMotion.mFlags = state->mHeightFlags;
@@ -687,7 +687,7 @@ void CActor::CDrawImp::UpdateDrawParams(s32 x, s32 y, s32 sortKey, CActorDLCell 
     mUnk_04 = sortKey;
 }
 
-void CActor::func_v4() {
+void CActor::Reset() {
     CActor *actor = this;
 
     actor->mEnabled = 0;

@@ -566,15 +566,15 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
     if (mUpdateFlags & 2) {
         if ((GetActiveFlags() & 1) && mPlayer->mEnabled) {
             if (mStateId == 1) {
-                mPlayer->func_v2(frames);
+                mPlayer->Update(frames);
             } else {
-                mPlayer->CFieldActor::func_v2(frames);
+                mPlayer->CFieldActor::Update(frames);
             }
         }
         if ((GetActiveFlags() & 4) && mPartnerPokemon != NULL && mPartnerPokemon->mEnabled &&
             !gSaveData.GetSaveValue_inline()->mIsPartnerHidden && isUpdatingCompanions) {
             mPartnerPokemon->mIsPartnerShown = gSaveData.GetSaveValue_inline()->mShowsPartner;
-            mPartnerPokemon->func_v2(frames);
+            mPartnerPokemon->Update(frames);
         }
         if ((GetActiveFlags() & 0x10) && mMapKind != 6 && mMapKind != 5 && mMapKind != 0xb &&
             !gSaveData.GetSaveValue_inline()->mIsPartyAbsorbed && !gSaveData.GetSaveValue_inline()->mIsPartyHidden &&
@@ -741,7 +741,7 @@ void CFieldContext::DrawField() {
     if ((GetActiveFlags() & 2) != 0) {
         player = mPlayer;
         if (player->mEnabled != 0) {
-            player->func_v3();
+            player->Draw();
         }
     }
     if ((GetActiveFlags() & 0x2000) != 0) {
@@ -774,7 +774,7 @@ void CFieldContext::AddFieldDrawables() {
         SaveBlock *k = gSaveData.GetSaveValue_inline();
         if ((k->mShowsPartner != 0 || mMapKind == 0xa) && (v3 = mPartnerPokemon) && v3->mEnabled != 0 &&
             k->mIsPartnerHidden == 0) {
-            v3->func_v3();
+            v3->Draw();
         }
     }
     v4 = GetActiveFlags();
@@ -973,7 +973,7 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
         mPlayer->mPlayerData = mPlayerDataManage.FindOrLoadData(playerFileId, 0x40b9b, 0xc, 0, 0, 0, 0, 0, 0);
         mPlayer->ApplyPlayerData();
         v14 = mPlayer;
-        v14->func_v5(1, 0);
+        v14->SetAnim(1, 0);
         if (params->mUnk_72 == 1) {
             mPlayer->EnableFootSteps(0x1cc, 0x40);
             v16 = mPlayer;
@@ -1035,7 +1035,7 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
                 tile = floorLayer->GetTile(floorLayer->GetTileIndexAtPosition(v26->GetPosition()));
                 if (tile == 0xe || tile == 0x1f) {
                     v28 = mPlayer;
-                    v28->func_v5(0x40000, 0);
+                    v28->SetAnim(0x40000, 0);
                     v29 = mPlayer;
                     v29->mUnk_7dc = v29->mUnk_7dc | 4;
                     v30 = gSaveData.mBlock;
@@ -1276,7 +1276,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                 p->SetPositionXY(e->mUnk_00 << 12, e->mUnk_02 << 12);
                 p->SetData(r, NULL);
                 p->Enable();
-                p->func_v5(1, 0);
+                p->SetAnim(1, 0);
                 p->SetFacingAngle(0);
                 p->mDrawImp.mPolygonId = 7;
                 p->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
@@ -1585,7 +1585,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                 p->SetData(r, NULL);
                 p->Enable();
                 p->SetFacingMode(1, NULL);
-                p->func_v5(1, 0);
+                p->SetAnim(1, 0);
                 LoadMapContents_inline11(p, x);
                 p->SetFacingAngle((u16) ((e->mUnk_04 + 1) << 14));
                 p->mUnk_83c = e->mUnk_08;
@@ -2156,7 +2156,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             p->Enable();
             p->SetPosition(GetPlayer(-1)->GetPosition());
             p->mHeightMotion.mBaseHeight = c->mBaseHeight << 12;
-            p->func_v5(1, 0);
+            p->SetAnim(1, 0);
             p->SetFacingMode(1, NULL);
             p->SetFacingAngle(0x4000);
             p->SetTouchRect(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
@@ -2193,7 +2193,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             p->Enable();
             p->SetPosition(GetPlayer(-1)->GetPosition());
             p->mHeightMotion.mBaseHeight = c->mBaseHeight << 12;
-            p->func_v5(1, 0);
+            p->SetAnim(1, 0);
             p->SetFacingMode(1, NULL);
             p->SetFacingAngle(0x4000);
             p->SetTouchRect(c->mBodyX, c->mBodyY, c->mBodyWidth, c->mBodyHeight);
@@ -2229,7 +2229,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             p->SetTouchFunction(gSaveData.GetSaveValue_inline()->mPartyNpcNames[i]);
             p->Enable();
             p->SetPosition(GetPlayer(-1)->GetPosition());
-            p->func_v5(1, 0);
+            p->SetAnim(1, 0);
             p->SetFacingMode(1, NULL);
             p->SetFacingAngle(0x4000);
             ((CFieldNpc *) p)->SetTouchRect(-0x10, -0x20, 0x20, 0x30);
@@ -2296,7 +2296,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 mPartnerPokemon->mPokeParam = a;
                 mPartnerPokemon->SetPosition(GetPlayer(-1)->GetPosition());
                 mPartnerPokemon->mHeightMotion.mBaseHeight = a->mBaseHeight << 12;
-                mPartnerPokemon->func_v5(1, 0);
+                mPartnerPokemon->SetAnim(1, 0);
                 mPartnerPokemon->SetFacingMode(1, NULL);
                 mPartnerPokemon->SetFacingAngle(0x4000);
                 mPartnerPokemon->SetTouchRect(a->mBodyX, a->mBodyY, a->mBodyWidth, a->mBodyHeight);
@@ -2351,7 +2351,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 d->mPokeParam = b;
                 d->SetPosition(GetPlayer(-1)->GetPosition());
                 d->mHeightMotion.mBaseHeight = b->mBaseHeight << 12;
-                d->func_v5(1, 0);
+                d->SetAnim(1, 0);
                 d->SetFacingMode(1, NULL);
                 d->SetFacingAngle(0x4000);
                 d->SetTouchRect(b->mBodyX, b->mBodyY, b->mBodyWidth, b->mBodyHeight);
@@ -2399,7 +2399,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 a->SetTouchFunction(gSaveData.GetSaveValue_inline()->mPartyNpcNames[mPartyLoadIndex]);
                 CFieldPlayer *c = GetPlayer(-1);
                 a->SetPosition(c->GetPosition());
-                a->func_v5(1, 0);
+                a->SetAnim(1, 0);
                 a->SetFacingMode(1, NULL);
                 a->SetFacingAngle(0x4000);
                 ((CFieldNpc *) a)->SetTouchRect(-16, -32, 32, 48);

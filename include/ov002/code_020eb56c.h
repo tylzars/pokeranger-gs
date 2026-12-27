@@ -23,9 +23,9 @@ public:
 class CFieldActor : public CActor, public IFieldCollisionListener {
 public:
     CFieldActor();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
-    virtual void func_v4();
+    virtual void Update(s32 a1);
+    virtual void Draw();
+    virtual void Reset();
     virtual void Disable() {
         CActorEffect *v2;
 

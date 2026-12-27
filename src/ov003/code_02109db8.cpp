@@ -48,18 +48,18 @@ static inline s32 func_ov003_0210a16c_inline(CActorDataManage *a0) {
     return a0->mRequestCount != 0 || a0->mPendingFreeData != 0;
 }
 
-void CSkyActor::func_v2(s32 a1) {
+void CSkyActor::Update(s32 a1) {
     if (mData == 0 && (mUnk_1e8 & 0x200) == 0 && !func_ov003_0210a16c_inline(mUnk_224)) {
         struct ActorData *v1 = mUnk_224->FindData(mUnk_218, mUnk_21c, mUnk_220);
         s32 v2 = mUnk_228;
 
         SetData(v1, 0);
-        func_v5(v2, 1);
+        SetAnim(v2, 1);
     }
-    CActor::func_v2(a1);
+    CActor::Update(a1);
 }
 
-void CSkyActor::func_v3() {
+void CSkyActor::Draw() {
     if (mData == 0 || mAnim == 0) {
         return;
     }

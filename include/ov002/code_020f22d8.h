@@ -22,7 +22,7 @@ class CFieldTargetObjectSplinterFloor : public CFieldTargetObject {
 public:
     CFieldTargetObjectSplinterFloor();
     virtual ~CFieldTargetObjectSplinterFloor();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual s32 ResetState(s32 a1);
     virtual void JumpToOn();
@@ -43,7 +43,7 @@ class CFieldTargetObjectFlyingPlate : public CFieldTargetObject {
 public:
     CFieldTargetObjectFlyingPlate();
     virtual ~CFieldTargetObjectFlyingPlate();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual void JumpToOn();
     virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
@@ -74,7 +74,7 @@ class CFieldTargetObjectElectricFloor : public CFieldTargetObject {
 public:
     CFieldTargetObjectElectricFloor();
     virtual ~CFieldTargetObjectElectricFloor();
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
     virtual s32 ResetState(s32 a1);
     virtual void JumpToOn();

@@ -54,7 +54,7 @@ CWaterPlayer::CWaterPlayer() : mUnk_33c(0) {
     mUnk_734 = 0;
 }
 
-void CWaterPlayer::func_v2(s32 a1) {
+void CWaterPlayer::Update(s32 a1) {
     CActorIcon *v1;
     CActor *v2;
     s32 v4;
@@ -85,7 +85,7 @@ void CWaterPlayer::func_v2(s32 a1) {
             break;
     }
     func_ov023_020d6c0c();
-    CWaterActor::func_v2(a1);
+    CWaterActor::Update(a1);
     mUnk_1dc.mUnk_00 = mUnk_1e8 + GetPosition()->mX;
     v4 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
     s32 ty = mUnk_1ec + GetPosition()->mY;
@@ -98,7 +98,7 @@ void CWaterPlayer::func_v2(s32 a1) {
     }
     v2 = &mUnk_740;
     if (v2->mEnabled) {
-        v2->func_v2(a1);
+        v2->Update(a1);
         if (v2->mAnimPlayer.func_ov003_020efebc_inline() == 1) {
             v2->Disable();
         }
@@ -112,13 +112,13 @@ void CWaterPlayer::func_v2(s32 a1) {
     }
 }
 
-void CWaterPlayer::func_v3() {
-    CWaterActor::func_v3();
+void CWaterPlayer::Draw() {
+    CWaterActor::Draw();
     if ((mUnk_1d8 & 0x8000000) != 0) {
         mUnk_340.Draw();
     }
     if (mUnk_740.mEnabled) {
-        mUnk_740.func_v3();
+        mUnk_740.Draw();
     }
     if ((mUnk_1d8 & 0x2000000) == 0) {
         return;
@@ -184,7 +184,7 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
     mUnk_724 = v2;
     if (v2 <= 0) {
         mUnk_724 = v1;
-        func_v5(1, v1);
+        SetAnim(1, v1);
         v3 = mUnk_728;
         v4 = FX_SinIdx(v3);
         mDrawImp.mAngle = v3;
@@ -274,10 +274,10 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
             d = &data_ov023_020d9470;
             if (data_ov023_020d9470.mUnk_1860 != 0) {
                 mUnk_73c = a1;
-                func_v5(2, 0);
+                SetAnim(2, 0);
             } else {
                 mUnk_73c = -a1;
-                func_v5(4, 0);
+                SetAnim(4, 0);
             }
             v2 = mUnk_72c;
             v3 = v2 - a2;
@@ -312,7 +312,7 @@ static inline CActor *Get_(CActor *p, s32 i) {
 void CWaterPlayer::func_ov023_020d6eec(s32 a1, s32 a2) {
     Enable();
     mUnk_33c = 0;
-    func_v5(1, 0);
+    SetAnim(1, 0);
     SetFacingAngle(0x2000);
     SetPositionXY(a1, a2);
     mUnk_728 = 0;
@@ -371,7 +371,7 @@ void CWaterPlayer::func_ov023_020d70bc() {
     }
     mUnk_740.SetData(v1, 0);
     v2 = &mUnk_740;
-    v2->func_v5(1, 1);
+    v2->SetAnim(1, 1);
     v3 = &mUnk_740;
     v3->SetPosition(GetPosition());
     v4 = &mUnk_740;

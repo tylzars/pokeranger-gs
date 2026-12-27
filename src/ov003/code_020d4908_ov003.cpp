@@ -32,8 +32,8 @@ void UnkStruct_020d4908::func_ov003_020d4908(s32 a1) {
     for (s32 i = 0; i < 3; i++) {
         mUnk_00[i].Update(a1);
     }
-    mUnk_117c.func_v2(a1);
-    mUnk_1350.func_v2(a1);
+    mUnk_117c.Update(a1);
+    mUnk_1350.Update(a1);
     if (mUnk_1524 != 0) {
         mUnk_1524--;
         if (mUnk_1524 <= 17) {
@@ -106,8 +106,8 @@ void UnkStruct_020d4908::func_ov003_020d4cd4() {
     for (s32 v2 = 0; v2 < 3; v2++) {
         mUnk_00[v2].Draw();
     }
-    mUnk_117c.func_v3();
-    mUnk_1350.func_v3();
+    mUnk_117c.Draw();
+    mUnk_1350.Draw();
 }
 
 void UnkStruct_020d4908::func_ov003_020d4d38(s32 a1, s32 a2) {

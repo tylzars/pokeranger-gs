@@ -777,7 +777,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *a1) {
             } else {
                 p->Disable();
             }
-            p->func_v5(4, 0);
+            p->SetAnim(4, 0);
             ((UnkStruct_021100d8 *) p)->func_ov002_0210ec20_inline(t->mUnk_00, t->mUnk_02);
             if (mUnk_2434 != NULL) {
                 mUnk_2434->GetExitMarker(n)->mX = u->mUnk_00;
@@ -805,7 +805,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *a1) {
             p->SetData(r, 0);
             p->SetPositionXY(0, 0);
             p->Enable();
-            p->func_v5(1, 0);
+            p->SetAnim(1, 0);
             p->SetFacingAngle(0);
             p->mDrawImp.mPolygonId = 7;
             p->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
@@ -950,7 +950,7 @@ void CCommuContext::func_v40(s32 a1, s32 a2) {
     f->SetData(func_ov002_0210f864(a2, b, c), 0);
     f->Enable();
     f->SetPosition(q->GetPosition());
-    f->func_v5(1, 0);
+    f->SetAnim(1, 0);
     f->SetFacingMode(1, 0);
 
     struct PokeParam *h = g->GetEntry(a2);
@@ -1149,10 +1149,10 @@ void CCommuContext::func_ov002_0210fa18() {
     v11 = v7->GetActor(v1->mAreaMap.mLockedExitIndex);
     if (Has64_(&v6->mFlags, 1ULL << 48)) {
         v11->Enable();
-        v11->func_v5(4, 0);
+        v11->SetAnim(4, 0);
     } else {
         v11->Enable();
-        v11->func_v5(1, 0);
+        v11->SetAnim(1, 0);
     }
 }
 

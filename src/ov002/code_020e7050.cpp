@@ -161,7 +161,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             partner->SetPositionXY(context->GetPlayer(-1)->GetPosition()->mX,
                                    context->GetPlayer(-1)->GetPosition()->mY);
             partner->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
-            partner->func_v5(1, 0);
+            partner->SetAnim(1, 0);
             partner->SetFacingMode(1, NULL);
             partner->SetTouchRect(partnerParam->mBodyX, partnerParam->mBodyY, partnerParam->mBodyWidth,
                                   partnerParam->mBodyHeight);
@@ -172,7 +172,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             return;
         }
         case 2: {
-            context->GetPlayer(-1)->func_v5(0x100, 0);
+            context->GetPlayer(-1)->SetAnim(0x100, 0);
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0x78000;
             if (mActorDataLoader.StartLoad(&context->mStateDataManage, partnerParam->mActorNumber + 0x6b7, 1, 5, 0, 0,
@@ -241,7 +241,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mPartnerActor->SetPosition(&partnerPosition);
             mPartnerActor->mHeightMotion.mBaseHeight = partnerParam->mBaseHeight << 12;
             mPartnerActor->SetData(mActorData, NULL);
-            mPartnerActor->func_v5(1, 0);
+            mPartnerActor->SetAnim(1, 0);
             mPartnerActor->SetFacingMode(1, NULL);
             mPartnerActor->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(partnerParam->mShadowScale));
             mPartnerActor->ShowShadow();
@@ -330,7 +330,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mSecondActor->SetPosition(&secondPosition);
             mSecondActor->mHeightMotion.mBaseHeight = secondParam->mBaseHeight << 12;
             mSecondActor->SetData(mSecondActorData, NULL);
-            mSecondActor->func_v5(1, 0);
+            mSecondActor->SetAnim(1, 0);
             mSecondActor->SetFacingMode(1, NULL);
             mSecondActor->func_ov002_020e71a8_inline(func_ov002_020e71a8_inline2(secondParam->mShadowScale));
             mSecondActor->ShowShadow();
@@ -383,7 +383,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (context->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
                 return;
             }
-            context->GetPlayer(-1)->func_v5(0x200, 0);
+            context->GetPlayer(-1)->SetAnim(0x200, 0);
             mSecondActor->Enable();
             mSecondActor->mAlpha = 0;
             mSecondActor->StartAlphaFade(31, 30);
@@ -395,7 +395,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (mWaitFrames++ <= 10) {
                 return;
             }
-            context->GetPlayer(-1)->func_v5(1, 0);
+            context->GetPlayer(-1)->SetAnim(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
             mSecondActor->ShowShadow();
@@ -448,7 +448,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (context->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
                 return;
             }
-            context->GetPlayer(-1)->func_v5(0x200, 0);
+            context->GetPlayer(-1)->SetAnim(0x200, 0);
             mWaitFrames = 0;
             mPartnerActor->Enable();
             mSecondActor->Enable();
@@ -464,7 +464,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (mWaitFrames++ <= 10) {
                 return;
             }
-            context->GetPlayer(-1)->func_v5(1, 0);
+            context->GetPlayer(-1)->SetAnim(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
             mPartnerActor->ShowShadow();
@@ -532,7 +532,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (context->GetPlayer(-1)->mHeightMotion.func_ov002_020e71a8_inline()) {
                 return;
             }
-            context->GetPlayer(-1)->func_v5(0x200, 0);
+            context->GetPlayer(-1)->SetAnim(0x200, 0);
             mWaitFrames = 0;
             mPartnerActor->Enable();
             mSecondActor->Enable();
@@ -548,7 +548,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (mWaitFrames++ <= 10) {
                 return;
             }
-            context->GetPlayer(-1)->func_v5(1, 0);
+            context->GetPlayer(-1)->SetAnim(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
             gSoundManager.StopSeqArc(0x77, 30);
             mPartnerActor->ShowShadow();

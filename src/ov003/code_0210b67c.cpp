@@ -39,11 +39,11 @@ CSkyDirectionActor::CSkyDirectionActor() {
     mUnk_1e6 = 0;
 }
 
-void CSkyDirectionActor::func_v2(s32 a1) {
+void CSkyDirectionActor::Update(s32 a1) {
     if (mEnabled == 0) {
         return;
     }
-    CActor::func_v2(a1);
+    CActor::Update(a1);
     func_ov003_0210b9c4();
     func_ov003_0210ba50();
 }
@@ -54,7 +54,7 @@ static inline s32 func_ov003_0210b824_inline(CActor *a0) {
     return a0->mAnimPlayer.mHeight;
 }
 
-void CSkyDirectionActor::func_v3() {
+void CSkyDirectionActor::Draw() {
     struct ActorCellBank *v1;
     s32 v2;
     CActorDLCell *v5;

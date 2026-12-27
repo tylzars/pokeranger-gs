@@ -30,7 +30,7 @@ void CSkyEnvEffect::func_ov003_0210f230() {
     mAlpha = 1;
 }
 
-void CSkyEnvEffect::func_v2(s32 a1) {
+void CSkyEnvEffect::Update(s32 a1) {
     func_ov003_0210f248();
 }
 
@@ -105,7 +105,7 @@ void CSkyEnvEffect::func_ov003_0210f248() {
     Disable();
 }
 
-void CSkyEnvEffect::func_v3() {
+void CSkyEnvEffect::Draw() {
     ActorCellBank *v1;
     s32 v2;
     CActorDLCell **v3;

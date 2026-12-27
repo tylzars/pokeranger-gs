@@ -29,7 +29,7 @@ public:
         mUnk_4000 = 0;
     }
     virtual ~CSkyCapturePokemon() {}
-    virtual void func_v2(s32 a1);
+    virtual void Update(s32 a1);
 
     /* 3ff8 */ s32 mUnk_3ff8;
     /* 3ffc */ s32 mUnk_3ffc;

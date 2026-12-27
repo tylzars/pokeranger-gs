@@ -117,10 +117,10 @@ void CSkyActorIcon::func_v0(s32 a1) {
     if (mUnk_04[0].mData == 0 && (v2 = mUnk_4b8->FindData(v1 + 0x2340, -1, 5)) != 0) {
         mUnk_04[0].SetData(v2, 0);
         v3 = &mUnk_04[0];
-        v3->func_v5(1, 0);
+        v3->SetAnim(1, 0);
         mUnk_04[1].SetData(v2, 0);
         v4 = &mUnk_04[1];
-        v4->func_v5(1, 0);
+        v4->SetAnim(1, 0);
     }
     mUnk_4cc = mUnk_4b4->GetPosition()->mX;
     mUnk_4d0 = mUnk_4b4->GetPosition()->mY;
@@ -272,7 +272,7 @@ void CSkyActorIcon::func_ov003_0210b0e4(s32 a1) {
     v14 = 0;
     do {
         v15 = v13;
-        v15->func_v2(a1);
+        v15->Update(a1);
         v14++;
         v13++;
     } while (v14 < 2);
@@ -338,7 +338,7 @@ void CSkyActorIcon::func_ov003_0210b358() {
     for (i = 0; i < 2; i++) {
         CSkyActor *e = &mUnk_04[i];
         if (e->mEnabled && mUnk_04[i].mData) {
-            e->func_v3();
+            e->Draw();
         }
     }
 }

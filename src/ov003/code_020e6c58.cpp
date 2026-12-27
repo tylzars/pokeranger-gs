@@ -165,7 +165,7 @@ void CCaptureDeltaChargePoint::func_v3(IDrawableListener *a1) {
 
 void UnkStruct_020dce30::func_ov003_020e6f5c(ActorData *a1) {
     mUnk_10.SetData(a1, 0);
-    mUnk_10.func_v5(2, 1);
+    mUnk_10.SetAnim(2, 1);
     mUnk_10.mUsesFixedSortKey = 1;
     mUnk_10.mFixedSortKey = 0x801;
 }
@@ -181,7 +181,7 @@ void UnkStruct_020dce30::func_ov003_020e6fa8(s32 a1, s32 a2) {
 }
 
 void UnkStruct_020dce30::func_ov003_020e6fb0(s32 a1) {
-    mUnk_10.func_v2(a1);
+    mUnk_10.Update(a1);
 }
 
 void UnkStruct_020dce30::func_ov003_020e6fc4(s32 a1) {
@@ -202,7 +202,7 @@ void UnkStruct_020dce30::func_ov003_020e6fc4(s32 a1) {
     switch (v2) {
         case 0:
             mUnk_10.SetPositionXY(mUnk_04, mUnk_08);
-            mUnk_10.func_v3();
+            mUnk_10.Draw();
             break;
         case 1:
             v5 = mUnk_08;

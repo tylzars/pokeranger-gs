@@ -85,7 +85,7 @@ CFieldActor::CFieldActor() {
     if (gFieldStationedActorDataManage.mShadowData != NULL) {
         mUnk_5e0.SetData(gFieldStationedActorDataManage.mShadowData, NULL);
         mUnk_5e0.Enable();
-        mUnk_5e0.func_v5(1, 0);
+        mUnk_5e0.SetAnim(1, 0);
         mUnk_5e0.mSortOffsetY = -0x100;
         mUnk_5e0.func_ov002_020f63c8_inline(mUnk_7c4, mUnk_7c8);
         mUnk_5e0.mAlpha = 0x10;
@@ -106,10 +106,10 @@ CFieldActor::CFieldActor() {
     mUnk_7b5 = 0;
 }
 
-void CFieldActor::func_v4() {
+void CFieldActor::Reset() {
     ActorData *shadowData;
 
-    CActor::func_v4();
+    CActor::Reset();
     mUsesAngleSnap = 1;
     mUnk_7dc = 0;
     mUnk_7da = 0x7fff;
@@ -125,7 +125,7 @@ void CFieldActor::func_v4() {
     if (shadowData != NULL) {
         mUnk_5e0.SetData(shadowData, NULL);
         mUnk_5e0.Enable();
-        mUnk_5e0.func_v5(1, 0);
+        mUnk_5e0.SetAnim(1, 0);
         mUnk_5e0.mSortOffsetY = -0x100;
         mUnk_5e0.func_ov002_020f63c8_inline(mUnk_7c4, mUnk_7c8);
         mUnk_5e0.mAlpha = 0x10;
@@ -154,7 +154,7 @@ static inline void ShowShadow_inline(Vec2 &c, const Vec2 &a, const Vec2 &b) {
 void CFieldActor::ShowShadow() {
     if (mUnk_5e0.mData == NULL && gFieldStationedActorDataManage.mShadowData != NULL) {
         mUnk_5e0.SetData(gFieldStationedActorDataManage.mShadowData, NULL);
-        mUnk_5e0.func_v5(1, 0);
+        mUnk_5e0.SetAnim(1, 0);
         mUnk_5e0.mSortOffsetY = -0x100;
         mUnk_5e0.func_ov002_020f63c8_inline(mUnk_7c4, mUnk_7c8);
         mUnk_5e0.mAlpha = 0x10;
@@ -197,7 +197,7 @@ static inline BOOL func_v2_inline3(u32 a0, u32 a1) {
     return (a0 & a1) != 0;
 }
 
-void CFieldActor::func_v2(s32 frames) {
+void CFieldActor::Update(s32 frames) {
     CFieldContext *context;
     struct UnkS16x3 *point;
     class CMapPlacementDataLayerWallAttribute *shadowLayer;
@@ -240,7 +240,7 @@ void CFieldActor::func_v2(s32 frames) {
         }
         mAlpha = value;
     }
-    CActor::func_v2(frames);
+    CActor::Update(frames);
     mUnk_7dc &= ~0x10;
     if (func_ov002_020e9be0_inline(2) && context->mMapCollision != NULL) {
         Vec2 hitPosition;
@@ -252,9 +252,9 @@ void CFieldActor::func_v2(s32 frames) {
     }
     if (func_ov002_020e9be0_inline(8) && context->mStateId == 7 && !func_ov002_020e9be0_inline(4)) {
         if (IsMoving()) {
-            func_v5(2, 0);
+            SetAnim(2, 0);
         } else {
-            func_v5(1, 0);
+            SetAnim(1, 0);
         }
     }
     if (func_v2_inline2(mUnk_1d8.mKind, -1)) {
@@ -269,7 +269,7 @@ void CFieldActor::func_v2(s32 frames) {
     if (mUnk_5e0.mEnabled) {
         Unk020031acB position = func_v2_inline(*GetPosition(), mAnimPlayer.mOffset);
         func_v2_inline5(&mUnk_5e0, position, mUnk_7cc);
-        mUnk_5e0.func_v2(frames);
+        mUnk_5e0.Update(frames);
     }
     if (func_ov002_020e9be0_inline(1) && func_v24()) {
         s32 elapsed = mAnimPlayer.mElapsedTime;
@@ -331,7 +331,7 @@ void CFieldActor::func_v2(s32 frames) {
                 SetEffectFacingAngle(mUnk_5b0[i], (u16) (mFacingAngle + mUnk_7bc));
                 break;
         }
-        mUnk_5b0[i]->func_v2(frames);
+        mUnk_5b0[i]->Update(frames);
     }
     i = 0;
     if (func_ov002_020e9be0_inline(0x80) && !func_v2_inline2(mUnk_7e0, 0)) {
@@ -354,7 +354,7 @@ static inline CFieldContext *GetData_020f7514() {
     return gFieldContext;
 }
 
-void CFieldActor::func_v3() {
+void CFieldActor::Draw() {
     CFieldContext *context = GetData_020f7514();
 
     BOOL isShaded = (mUnk_7dc & 0x100) != 0;
@@ -367,7 +367,7 @@ void CFieldActor::func_v3() {
     } else {
         mDrawImp.mColor = mUnk_7da;
     }
-    CActor::func_v3();
+    CActor::Draw();
     mUnk_1d8.Draw();
     if (mUnk_5e0.mEnabled) {
         BOOL show = TRUE;
@@ -396,7 +396,7 @@ void CFieldActor::func_v3() {
             }
             mUnk_5e0.mDrawImp.mScaleX = scaleX;
             mUnk_5e0.mDrawImp.mScaleY = scaleY;
-            mUnk_5e0.func_v3();
+            mUnk_5e0.Draw();
         }
     }
     for (s32 i = 0; i < 4; i++) {
@@ -447,7 +447,7 @@ void CFieldActorManage::func_v3() {
             BOOL isAlwaysDrawn = (actor->mUnk_7dc & 0x20) != 0;
             if (isAlwaysDrawn || (AbsValue(pos.mX - actor->GetPosition()->mX) < 0xc0000 &&
                                   AbsValue(pos.mY - actor->GetPosition()->mY) < 0xa0000)) {
-                actor->func_v3();
+                actor->Draw();
             }
         }
     }

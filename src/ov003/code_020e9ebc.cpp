@@ -250,9 +250,9 @@ void Unkov003_020ea56cV::func_ov003_020ea56c(s32 a1) {
         return;
     }
     if (mUnk_2dc) {
-        mUnk_2dc->func_v2(a1);
+        mUnk_2dc->Update(a1);
     }
-    mUnk_f8.func_v2(a1);
+    mUnk_f8.Update(a1);
     if (mUnk_f4) {
         mUnk_f4->Update(a1);
         v1.mUnk_00 = -0x40000;

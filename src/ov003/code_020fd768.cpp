@@ -302,7 +302,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             s32 v10 = v1->mHeightMotion.mBaseHeight + v1->mHeightMotion.mOffset;
             v1->mHeightMotion.mBaseHeight = 0;
             v1->mHeightMotion.StartFall(v10, p1);
-            v1->CActor::func_v2(0);
+            v1->CActor::Update(0);
             break;
         }
         case 57: {

@@ -50,8 +50,8 @@ public:
     void func_ov003_020dca10();
     void func_ov003_020dca24();
     virtual ~CCapturePichuSupportBigIcon();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual void Disable();
 
     BOOL func_ov003_020dc3b0_inline() {
@@ -79,8 +79,8 @@ class CCapturePichuSupport : public CCaptureActor {
 public:
     CCapturePichuSupport();
     virtual ~CCapturePichuSupport();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual void Disable();
     void func_ov003_020daef8();
     void func_ov003_020daff8();

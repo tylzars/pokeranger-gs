@@ -401,7 +401,7 @@ void CSkyContext::func_v1(s32 a1) {
         ((CTutorialManage *) &gTutorialManage)->func_v6(a1);
         data_ov003_02122cd8[0].func_ov003_02100394(a1);
         if (mUnk_222c & 1) {
-            mUnk_18.func_v2(a1);
+            mUnk_18.Update(a1);
         }
         if (mUnk_222c & 0x10) {
             mUnk_e58->func_v6(a1);
@@ -447,7 +447,7 @@ void CSkyContext::func_v1(s32 a1) {
 
 void CSkyContext::func_v2() {
     if (mUnk_222c & 2) {
-        mUnk_18.func_v3();
+        mUnk_18.Draw();
     }
     if ((mUnk_222c & 0x200) && (mUnk_e48 & 4)) {
         gPlayerGauge->Draw();

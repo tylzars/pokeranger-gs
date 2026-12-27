@@ -136,7 +136,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             CFieldActor *standIn = gFieldEventActorManage.AddActor(NULL, 1);
             standIn->SetData(mActorDataLoader.mData, NULL);
             standIn->SetPosition(mSpeakerActor->GetPosition());
-            standIn->func_v5(1, 0);
+            standIn->SetAnim(1, 0);
             standIn->SetFacingAngle(0);
             standIn->Enable();
             mSpeakerActor->Disable();
@@ -151,7 +151,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             }
             return;
         case 5:
-            mSpeakerActor->func_v5(0x20, 0);
+            mSpeakerActor->SetAnim(0x20, 0);
             mTimer = 0x58;
             mState = 6;
             return;
@@ -177,7 +177,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             if (gScreenFaders.IsFading(0)) {
                 return;
             }
-            mSpeakerActor->func_v5(1, 0);
+            mSpeakerActor->SetAnim(1, 0);
             mState = 10;
             return;
         case 10: {
@@ -193,7 +193,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 actor->SetData(actorData, NULL);
                 actor->SetPosition(&position);
                 actor->mHeightMotion.mBaseHeight = pokemonParam->mBaseHeight << 12;
-                actor->func_v5(2, 0);
+                actor->SetAnim(2, 0);
                 actor->SetFacingAngle(0x6000);
                 actor->Enable();
                 func_ov002_020e58f0_inline4(actor, (pokemonParam->mShadowScale << 12) / 64);
@@ -213,7 +213,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mBackButton = gFieldEventActorManage.AddActor(NULL, 1);
             mBackButton->SetData(backData, NULL);
             mBackButton->SetPositionXY(0x200000, 0x1c000);
-            mBackButton->func_v5(1, 0);
+            mBackButton->SetAnim(1, 0);
             mBackButton->SetFacingAngle(0);
             mBackButton->mUnk_5e0.Disable();
             mBackButton->Enable();
@@ -249,7 +249,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             for (s32 i = 0; i < mPokemonCount; i++) {
                 CFieldActor *walkingActor = gFieldEventActorManage.FindActor(i + 0x80);
                 if (!walkingActor->IsMoving()) {
-                    walkingActor->func_v5(1, 0);
+                    walkingActor->SetAnim(1, 0);
                     if (i == mPokemonCount - 1) {
                         mState = 15;
                     }
@@ -276,7 +276,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
         case 17: {
             if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(2)) {
                 gSoundManager.StartSeqArc(3);
-                mBackButton->func_v5(2, 0);
+                mBackButton->SetAnim(2, 0);
                 mState = 27;
                 return;
             }
@@ -285,7 +285,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             }
             if (touchPanel->mX > 0xe6 && touchPanel->mY < 0x1a) {
                 gSoundManager.StartSeqArc(3);
-                mBackButton->func_v5(2, 0);
+                mBackButton->SetAnim(2, 0);
                 mState = 27;
                 return;
             }
@@ -353,7 +353,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mSpeakerActor->mDrawImp.ClearOutline();
             mSelectedActor->StartMoveBySpeed(&Unk020031acB(0x10e000, 0x96000), 0x2000);
             mSelectedActor->SetFacingMode(1, NULL);
-            mSelectedActor->func_v5(2, 0);
+            mSelectedActor->SetAnim(2, 0);
             gSoundManager.StartStreamTwin(mPokemons[mSelectedIndex].mBrowserNumber, 0x40);
             return;
         case 22:
@@ -453,7 +453,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                                 pokemon->mPokeParam = joinParam;
                                 pokemon->SetPosition(context->GetPlayer(-1)->GetPosition());
                                 pokemon->mHeightMotion.mBaseHeight = joinParam->mBaseHeight << 12;
-                                pokemon->func_v5(1, 0);
+                                pokemon->SetAnim(1, 0);
                                 pokemon->SetFacingMode(1, NULL);
                                 pokemon->SetTouchRect(joinParam->mBodyX, joinParam->mBodyY, joinParam->mBodyWidth,
                                                       joinParam->mBodyHeight);

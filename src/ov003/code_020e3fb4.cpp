@@ -234,7 +234,7 @@ void CCapturePlayer::func_ov003_020e43ec() {
             } else {
                 mUnk_44b9 = 2;
                 mUnk_44ba = 0;
-                mUnk_3590.func_v5(1, 1);
+                mUnk_3590.SetAnim(1, 1);
                 mUnk_3590.mAlpha = 0x1f;
             }
             break;
@@ -265,7 +265,7 @@ void CCapturePlayer::func_ov003_020e43ec() {
     }
     if (mUnk_44b9 == 2) {
         mUnk_3590.SetPositionXY(mUnk_134.mX << 0xc, mUnk_134.mY - 0x18 << 0xc);
-        mUnk_3590.func_v3();
+        mUnk_3590.Draw();
     }
     if (mUnk_44b9 == 0) {
         return;
@@ -273,8 +273,8 @@ void CCapturePlayer::func_ov003_020e43ec() {
     v13 = &mUnk_3764;
     v13->SetPositionXY(mUnk_134.mX << 0xc, mUnk_134.mY - 0x18 << 0xc);
     v14 = &mUnk_3764;
-    v14->func_v3();
-    mUnk_3eb4.func_v3();
+    v14->Draw();
+    mUnk_3eb4.Draw();
 }
 
 Unkov003_020e45d8::Unkov003_020e45d8() {

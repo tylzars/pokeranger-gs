@@ -267,7 +267,7 @@ s32 CReleaseScene::func_v2() {
                     PokeParam *p = gPokeParamTable.GetEntry(mUnk_44[i]);
                     if (p->mAssistKind == POKE_ASSIST_RECOVER) {
                         c += GetGaugeRecovery(p->mFieldMoveLevel);
-                        mUnk_25fc[i].mUnk_00->func_v5(16, 0);
+                        mUnk_25fc[i].mUnk_00->SetAnim(16, 0);
                         mUnk_25fc[i + 20].mUnk_00->Enable();
                         t->StartSeqArc(284);
                     }
@@ -291,7 +291,7 @@ s32 CReleaseScene::func_v2() {
     if (mUnk_10 == 6 && !gPlayerGauge->IsValueEffectPlaying()) {
         for (s32 i = 0; i < mUnk_18; i++) {
             if (mUnk_24[i] > 0 && gPokeParamTable.GetEntry(mUnk_44[i])->mAssistKind == POKE_ASSIST_RECOVER) {
-                mUnk_25fc[i].mUnk_00->func_v5(1, 0);
+                mUnk_25fc[i].mUnk_00->SetAnim(1, 0);
                 mUnk_25fc[i + 20].mUnk_00->Disable();
             }
         }
@@ -337,7 +337,7 @@ s32 CReleaseScene::func_v2() {
             mUnk_20 = 0;
             s32 a = mUnk_1c;
             mUnk_25fc[17].mUnk_04 = a;
-            mUnk_25fc[17].mUnk_00->func_v5(1 << a, 0);
+            mUnk_25fc[17].mUnk_00->SetAnim(1 << a, 0);
             mUnk_10 = 0;
             if (mUnk_18 == 8) {
                 t->StopSeq(30);
@@ -466,7 +466,7 @@ void CReleaseScene::func_ov002_02117438(s32 a1, s32 a2, PokeParam *a3) {
     mUnk_25fc[a1].mUnk_08 = 0xa;
     mUnk_25fc[a1].mUnk_0e = a3->mBrowserNumber;
     v4 = mUnk_25fc[a1].mUnk_00;
-    v4->func_v5(1 << mUnk_25fc[a1].mUnk_04, 0);
+    v4->SetAnim(1 << mUnk_25fc[a1].mUnk_04, 0);
     mUnk_25fc[a1].mUnk_00->mAnimSpeed = 0x1000;
 }
 
@@ -476,17 +476,17 @@ struct ActorData *CReleaseScene::func_ov002_02117598(s32 a1, s32 a2) {
 
 static inline void func_ov002_021175d4_inline(CReleaseScene *a0, s32 a1) {
     a0->mUnk_25fc[17].mUnk_04 = a1;
-    a0->mUnk_25fc[17].mUnk_00->func_v5(1 << a0->mUnk_25fc[17].mUnk_04, 0);
+    a0->mUnk_25fc[17].mUnk_00->SetAnim(1 << a0->mUnk_25fc[17].mUnk_04, 0);
 }
 
 static inline void func_ov002_02117838_inline(CReleaseScene *a0, s32 a1) {
     a0->mUnk_25fc[16].mUnk_04 = a1;
-    a0->mUnk_25fc[16].mUnk_00->func_v5(1 << a0->mUnk_25fc[16].mUnk_04, 0);
+    a0->mUnk_25fc[16].mUnk_00->SetAnim(1 << a0->mUnk_25fc[16].mUnk_04, 0);
 }
 
 static inline void func_ov002_0211791c_inline(CReleaseScene *a0, s32 a1) {
     a0->mUnk_25fc[19].mUnk_04 = a1;
-    a0->mUnk_25fc[19].mUnk_00->func_v5(1 << a0->mUnk_25fc[19].mUnk_04, 0);
+    a0->mUnk_25fc[19].mUnk_00->SetAnim(1 << a0->mUnk_25fc[19].mUnk_04, 0);
 }
 
 void CReleaseScene::func_ov002_021175d4() {
@@ -672,7 +672,7 @@ void CReleaseScene::func_ov002_02117c34(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_25fc[a2].mUnk_00 = p;
     mUnk_25fc[a2].mUnk_04 = a3;
     mUnk_25fc[a2].mUnk_08 = 0xa;
-    mUnk_25fc[a2].mUnk_00->func_v5(1 << mUnk_25fc[a2].mUnk_04, 0);
+    mUnk_25fc[a2].mUnk_00->SetAnim(1 << mUnk_25fc[a2].mUnk_04, 0);
     mUnk_25fc[a2].mUnk_00->mAnimSpeed = 0x1000;
 }
 
@@ -782,7 +782,7 @@ void CReleaseScene::func_ov002_021180a8() {
                     t.mX = pos.mX - 0xc0000;
                     mUnk_25fc[i].mUnk_00->StartMoveBySpeed(&t, 0x3000);
                     (mUnk_25fc[i].mUnk_00)->SetFacingAngle(0x6000);
-                    mUnk_25fc[i].mUnk_00->func_v5(2, 0);
+                    mUnk_25fc[i].mUnk_00->SetAnim(2, 0);
                 } else {
                     struct Vec2 t;
 
@@ -790,7 +790,7 @@ void CReleaseScene::func_ov002_021180a8() {
                     t.mX = pos.mX + 0xc0000;
                     mUnk_25fc[i].mUnk_00->StartMoveBySpeed(&t, 0x3000);
                     (mUnk_25fc[i].mUnk_00)->SetFacingAngle(0x2000);
-                    mUnk_25fc[i].mUnk_00->func_v5(2, 0);
+                    mUnk_25fc[i].mUnk_00->SetAnim(2, 0);
                 }
                 mUnk_25fc[i].mUnk_00->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
                 mUnk_25fc[i].mUnk_00->mUsesFixedSortKey = 1;
@@ -970,7 +970,7 @@ s32 func_ov002_0211879c(struct Vec2 *a0) {
     v1 = a0->mY;
     v2 = func_ov002_021183fc(a0->mX);
     if (v2) {
-        v2->func_v5(v1, 1);
+        v2->SetAnim(v1, 1);
     }
     return 0;
 }
@@ -1035,7 +1035,7 @@ s32 func_ov002_021188d4(s32 *a0) {
     v1 = gFieldContext;
     v2 = *a0;
     v3 = v1->GetPlayer(-1);
-    v3->func_v5(v2, 1);
+    v3->SetAnim(v2, 1);
     return 0;
 }
 

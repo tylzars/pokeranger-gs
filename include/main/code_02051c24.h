@@ -44,8 +44,8 @@ public:
         mMotionKind = EFFECT_MOTION_NONE;
     }
     virtual ~CActorEffectBullet() {}
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual s32 StartEffect(s32 a1, s32 a2, s32 a3);
     virtual s32 StopEffect(s32 a1);
     virtual void SetMotionParamsTwin(void *a1);
@@ -57,8 +57,8 @@ public:
         mEffectKind = EFFECT_KIND_DIRECT;
     }
     virtual ~CActorEffectDirect();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual s32 StartEffect(s32 a1, s32 a2, s32 a3);
     virtual s32 StopEffect(s32 a1);
     virtual void func_v28();
@@ -70,8 +70,8 @@ public:
         mEffectKind = EFFECT_KIND_EXPLOSION;
     }
     virtual ~CActorEffectExplosion();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual s32 StartEffect(s32 a1, s32 a2, s32 a3);
     virtual s32 StopEffect(s32 a1);
     virtual void func_v28();
@@ -83,8 +83,8 @@ public:
         mEffectKind = EFFECT_KIND_LUMP;
     }
     virtual ~CActorEffectLump();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual s32 StartEffect(s32 a1, s32 a2, s32 a3);
     virtual s32 StopEffect(s32 a1);
 };

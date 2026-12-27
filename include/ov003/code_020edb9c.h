@@ -160,8 +160,8 @@ public:
     void func_ov003_020f727c(s32 a1, s32 a2);
     CCapturePokemon();
     virtual ~CCapturePokemon();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     virtual void func_v26();
     virtual void func_v27();
     virtual void func_v28();

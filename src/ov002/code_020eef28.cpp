@@ -62,8 +62,8 @@
 
 CFieldTargetObjectSwitchOnce::CFieldTargetObjectSwitchOnce() {}
 
-void CFieldTargetObjectSwitchOnce::func_v2(s32 frames) {
-    CActor::func_v2(frames);
+void CFieldTargetObjectSwitchOnce::Update(s32 frames) {
+    CActor::Update(frames);
     UpdateTargetObject(frames);
 }
 

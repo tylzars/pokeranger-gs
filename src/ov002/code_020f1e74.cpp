@@ -19,12 +19,12 @@
 #include "ov002/code_020f09e0.h"
 #include "ov002/code_020f22d8.h"
 
-void CFieldTargetObjectRaikouJump::func_v3() {
+void CFieldTargetObjectRaikouJump::Draw() {
     CFieldContext *context;
 
     context = gFieldContext;
     if (context->GetPlayer(-1)->mRideKind == 0 && context->mStateId == 1) {
-        CFieldTargetObject::func_v3();
+        CFieldTargetObject::Draw();
     }
 }
 
@@ -34,12 +34,12 @@ void CFieldTargetObjectRaikouJump::SetPlacementData(s32 kind, s32 value1, s32 va
     mAlpha = 0x16;
 }
 
-void CFieldTargetObjectSuikunJump::func_v3() {
+void CFieldTargetObjectSuikunJump::Draw() {
     CFieldContext *context;
 
     context = gFieldContext;
     if (context->GetPlayer(-1)->mRideKind == 2 && context->mStateId == 1) {
-        CFieldTargetObject::func_v3();
+        CFieldTargetObject::Draw();
     }
 }
 

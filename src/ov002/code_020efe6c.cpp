@@ -23,8 +23,8 @@
 
 CFieldTargetObjectThunderBar::CFieldTargetObjectThunderBar() {}
 
-void CFieldTargetObjectThunderBar::func_v2(s32 frames) {
-    CActor::func_v2(frames);
+void CFieldTargetObjectThunderBar::Update(s32 frames) {
+    CActor::Update(frames);
     UpdateTargetObject(frames);
 }
 

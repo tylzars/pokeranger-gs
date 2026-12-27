@@ -143,7 +143,7 @@ s32 func_ov002_0211f528(s32 *a0) {
     v1 = *a0;
     v2 = func_ov002_0211ec84();
     if (v2) {
-        v2->func_v5(v1, 0);
+        v2->SetAnim(v1, 0);
     }
     return 0;
 }
@@ -242,7 +242,7 @@ s32 func_ov002_0211f6c4(void) {
     v2 = gFieldContext->mWildPokemonManage->GetActor(v1->mUnk_85c);
     v2->SetPosition(v1->GetPosition());
     v2->func_v48(0);
-    v2->func_v5(0x4000000, 0);
+    v2->SetAnim(0x4000000, 0);
     v2->Enable();
     v2->mUnk_bd1 = 1;
     v2->mUnk_7dc = v2->mUnk_7dc | 0x40;

@@ -156,7 +156,7 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Vec2 a1, Vec2 a2, s32 
             if (v5 && !v5->mEnabled) {
                 v6 = &mUnk_18[a4];
                 v5->func_ov003_0210a90c(&data_ov003_02123148->mUnk_e08, v6->mUnk_08, -1, 5);
-                v5->func_v5(1, 0);
+                v5->SetAnim(1, 0);
                 v5->func_ov003_021125a0();
                 v5->mUnk_1e8 = v5->mUnk_1e8 | 0x80;
                 v5->mUnk_1f4 = v6->mUnk_10;

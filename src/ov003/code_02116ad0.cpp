@@ -69,7 +69,7 @@
 
 #include "ov003/code_020ef41c.h"
 
-void CSkyCapturePokemon::func_v2(s32 a1) {
+void CSkyCapturePokemon::Update(s32 a1) {
     struct ActorData *v2;
     s32 v3;
     s32 v4;
@@ -115,7 +115,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
             mUnk_21a = 0;
             mUnk_4000 &= ~2;
         }
-        CCaptureActor::func_v2(a1);
+        CCaptureActor::Update(a1);
         return;
     }
     func_ov003_020ef63c(a1);

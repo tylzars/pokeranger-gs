@@ -65,17 +65,17 @@ void CSkyObjMessage::func_ov003_02115c60(CActorDataManage *a1) {
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0x2000;
     mDrawImp.mPolygonId = 4;
-    func_v5(1, 0);
+    SetAnim(1, 0);
 }
 
-void CSkyObjMessage::func_v2(s32 a1) {
-    CActor::func_v2(a1);
+void CSkyObjMessage::Update(s32 a1) {
+    CActor::Update(a1);
     Vec2 p = *GetPosition();
 
     func_ov003_02115e80(&p);
 }
 
-void CSkyObjMessage::func_v3() {
+void CSkyObjMessage::Draw() {
     s32 v1;
 
     v1 = mUnk_224;
@@ -86,7 +86,7 @@ void CSkyObjMessage::func_v3() {
         gRenderer.AddDrawable(&mUnk_234);
         return;
     }
-    CActor::func_v3();
+    CActor::Draw();
 }
 
 void CSkyObjMessage::func_ov003_02115d3c() {

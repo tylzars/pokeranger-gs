@@ -155,8 +155,8 @@ class CSkyShotObject : public CSkyActor {
 public:
     CSkyShotObject();
     virtual ~CSkyShotObject();
-    virtual void func_v2(s32 a1);
-    virtual void func_v3();
+    virtual void Update(s32 a1);
+    virtual void Draw();
     void func_ov003_02112390();
     void func_ov003_02112524();
     void func_ov003_021125a0();
