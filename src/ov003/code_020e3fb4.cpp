@@ -18,11 +18,12 @@
 #include "ov003/code_020e2908.h"
 #include "ov003/code_020ed44c.h"
 #include "ov003/code_020edb9c.h"
+#include "ov003/code_020e3874.h"
 #include "ov003/code_020dd640.h"
 
 s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
     CCapturePlayer *p = this;
-    u8 *args = (u8 *) a1;
+    u8 *args = a1->mUnk_00_3;
     s32 v1;
     s32 v3;
     s32 v2;
@@ -132,7 +133,7 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
             v6 >>= 1;
         }
         if (mUnk_44c8->func_ov003_020d40cc()) {
-            v8 = a1->mUnk_04 != 0 ? func_ov003_020e27f8((s32) a1) : func_ov003_020e27c0((u16 *) a1);
+            v8 = a1->mUnk_04 != 0 ? func_ov003_020e27f8(a1) : func_ov003_020e27c0(a1);
             v9 = v8;
             v10 = mUnk_44c8;
             if ((v10->mUnk_2d & 1) != 0) {

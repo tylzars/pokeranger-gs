@@ -52,7 +52,7 @@ struct Unkov003_020e433c;
 struct Unk020418d4Z;
 class CCapturePlayer : public CCapturePlayerData {
 public:
-    s32 func_ov003_020e27c0(u16 *a1);
+    s32 func_ov003_020e27c0(struct Unkov003_020eb170B *a1);
     s32 func_ov003_020e2acc();
     void func_ov003_020dd34c(s32 a1);
     void func_ov003_020de234();
@@ -134,7 +134,7 @@ public:
     s32 func_ov003_020e23f4(s32 a1);
     s32 func_ov003_020e25d4();
     void func_ov003_020e2784();
-    s32 func_ov003_020e27f8(s32 a1);
+    s32 func_ov003_020e27f8(struct Unkov003_020eb170B *a1);
     void func_ov003_020e2dcc(s32 a1);
     void func_ov003_020e2e08(s32 a1);
     void func_ov003_020e2e48(s32 a1);

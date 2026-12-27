@@ -371,7 +371,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
                 v4 = 0x400000;
                 sp0.func_02012f04(data_ov003_0211e22c);
-                v5 = (CCaptureActor *) sp0.func_02012f54();
+                v5 = CCapturePokemonManage::func_02012f54(&sp0);
                 if (v5) {
                     do {
                         v7 = func_v11();
@@ -383,7 +383,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
                             v4 = v13;
                             mUnk_1f6 = FX_Atan2Idx(v11, v10);
                         }
-                        v5 = (CCaptureActor *) sp0.func_02012f54();
+                        v5 = CCapturePokemonManage::func_02012f54(&sp0);
                     } while (v5);
                 }
                 if (v4 >= 0x400000) {

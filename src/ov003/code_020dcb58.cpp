@@ -3010,11 +3010,11 @@ void CCapturePlayer::func_ov003_020e2784() {
     v1->func_v5(1, 1);
 }
 
-s32 CCapturePlayer::func_ov003_020e27c0(u16 *a1) {
-    return (u16) ((u16) mUnk_0e * ((data_020b7ca4.func_02042074(*a1))->mUnk_04 << 8) >> 0x10);
+s32 CCapturePlayer::func_ov003_020e27c0(Unkov003_020eb170B *a1) {
+    return (u16) ((u16) mUnk_0e * ((data_020b7ca4.func_02042074(a1->mUnk_00))->mUnk_04 << 8) >> 0x10);
 }
 
-s32 CCapturePlayer::func_ov003_020e27f8(s32 a1) {
+s32 CCapturePlayer::func_ov003_020e27f8(Unkov003_020eb170B *a1) {
     u32 v7;
     s32 v2;
     Unk020418d4Z *v3;
@@ -3026,12 +3026,12 @@ s32 CCapturePlayer::func_ov003_020e27f8(s32 a1) {
     s32 t5;
     s32 t1;
 
-    v1 = data_020b7ca4.func_02042074(*(u16 *) a1);
+    v1 = data_020b7ca4.func_02042074(a1->mUnk_00);
     v3 = func_ov003_020df8ec();
     v2 = v1->mUnk_07;
     v5 = data_020b7ca4.func_02042080(v1->mUnk_06, v2 / 0xa * 0xa + 1);
     s32 sp0[7] = {0, 8, 15, 25, 40, 70, 70};
-    v6 = ((u16 *) a1)[1];
+    v6 = a1->mUnk_02;
     v7 = (u16) (sp0[v6] + (mUnk_0e * 0xccd >> 0xc));
     if (v3->mUnk_1d != 0) {
         v7 = v7 + 0x14 << 0x10;
