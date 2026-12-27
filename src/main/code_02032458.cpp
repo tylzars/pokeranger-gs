@@ -524,5 +524,3 @@ void CEnvEffMassPrimBase::func_v9() {
 }
 
 void CEnvEffMassPrimBase::func_v27(s32 a1) {}
-
-CEnvEffMassPrimBase::~CEnvEffMassPrimBase() {}

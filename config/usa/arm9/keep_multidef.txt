@@ -1,1 +1,2 @@
 # <object path suffix> <symbol> [local]: stays multidef or becomes local, see tools/demote_multidef.py.
+src/ov002/code_020dbab8.o _ZN20CCapturePokemonSkillC1Ev local

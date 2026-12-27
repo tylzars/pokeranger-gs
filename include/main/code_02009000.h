@@ -24,7 +24,7 @@ struct Unk02009064 {
 };
 
 // the head node of the list of Unk02009064
-class UnkStruct_020aa770 : public Unk02009064 {
+class UnkStruct_020aa770 {
 public:
     UnkStruct_020aa770();
     ~UnkStruct_020aa770();
@@ -37,6 +37,8 @@ public:
     struct Unk02009064 *func_0200916c(struct Unk02009064 *a1);
     void func_020091ec(struct Unk02009064 *a1);
     void func_02009080();
+
+    /* 00 */ Unk02009064 mUnk_00;
 };
 
 extern UnkStruct_020aa770 data_020aa770;

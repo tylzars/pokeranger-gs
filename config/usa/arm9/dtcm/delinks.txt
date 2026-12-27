@@ -3,4 +3,5 @@
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/irq_thread_queue.c:
+    complete
     .bss        start:0x027e0060 end:0x027e0080

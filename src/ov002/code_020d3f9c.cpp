@@ -19,6 +19,7 @@
 #include "ov002/code_020e9be0.h"
 #include "unk_virtuals.h"
 #include "ov002/code_020d6408_types.h"
+#include "ov002/code_020df450.h"
 #include "unk_plain_types.h"
 #include "ov002/code_020d4140.h"
 #include "main/code_0200e724.h"
@@ -125,7 +126,6 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 #include "main/code_0204f230.h"
-#include "ov002/code_0211feac.h"
 #include "g3_inlines.h"
 #include "main/code_02016094.h"
 #include "main/code_02051c24.h"
@@ -695,7 +695,8 @@ void CFieldContext::func_ov002_020d5920(s32 a1) {
             data_020b6468.func_020232c8(a1);
         }
         if (mUnk_22b8 != 0xa) {
-            mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mUnk_04 - 0x60000);
+            mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mUnk_00.mUnk_00 - 0x80000,
+                                     mUnk_b0.mUnk_00.mUnk_00.mUnk_04 - 0x60000);
             v2 = mUnk_2184;
             v2->func_v0(a1);
         }
@@ -1199,7 +1200,7 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
     mUnk_b0.mUnk_14 = func_v11(-1);
     mUnk_b0.mUnk_34 = 0;
     mUnk_b0.func_ov002_020d3894(0);
-    mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mUnk_04 - 0x60000);
+    mUnk_2184->func_0205a4dc(mUnk_b0.mUnk_00.mUnk_00.mUnk_00 - 0x80000, mUnk_b0.mUnk_00.mUnk_00.mUnk_04 - 0x60000);
     if (a->mUnk_74 == 1) {
         data_020b6468.func_02023608(4, 0);
         data_020b6468.func_020261c8(0xe8, 1, 0);

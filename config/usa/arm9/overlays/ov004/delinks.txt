@@ -183,6 +183,7 @@ libs/DWC/src/code_0226eb0c.c:
 
 // provisional: file name and boundaries
 libs/DWC/src/access_point_keys.c:
+    complete
     .data       start:0x022b0178 end:0x022b01e0
 
 // provisional: file name and boundaries
@@ -303,6 +304,7 @@ libs/DWC/src/root_ca_verisign_class3.c:
     .data       start:0x022b1410 end:0x022b14ec
 
 libs/DWC/src/root_ca_rsa_secure_server.c:
+    complete
     .data       start:0x022b14ec end:0x022b15c8
 
 libs/DWC/src/root_ca_global_sign_r2.c:
@@ -911,9 +913,10 @@ src/ov004/multiboot_parent_download.cpp:
 
 // provisional: file name and boundaries
 src/ov004/code_022939c8.cpp:
+    complete
     .text       start:0x022939c8 end:0x02294b68
-    .bss        start:0x022f1aa4 end:0x022f1aac
     .data       start:0x022b2928 end:0x022b2c90
+    .bss        start:0x022f1aa4 end:0x022f1aac
 
 // provisional: file name and boundaries
 src/ov004/child_wait_session.c:
@@ -1606,6 +1609,7 @@ libs/NitroWiFi/src/code_022ac924.c:
 
 // provisional: file name and boundaries
 src/ov004/code_0226c000.cpp:
+    complete
     .text       start:0x0226c000 end:0x0226c0a4
     .init       start:0x022b00f8 end:0x022b0148
     .ctor       start:0x022b0148 end:0x022b014c

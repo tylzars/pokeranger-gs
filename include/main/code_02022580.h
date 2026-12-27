@@ -511,11 +511,20 @@ public:
 class CEnvEffMassPrimBase : public CEnvEffectBase {
 public:
     CEnvEffMassPrimBase();
-    virtual ~CEnvEffMassPrimBase();
-    virtual void func_v5(s32 a1);
+    virtual void func_v5(s32 a1) {
+        mUnk_7c = a1;
+    }
     virtual void func_v9();
-    virtual void func_v23(s32 a1);
-    virtual void func_v24(s32 a1);
+    virtual void func_v23(s32 a1) {
+        mUnk_9e = mUnk_9c;
+        CEnvEffectBase::func_v18(1, -1);
+        mUnk_e8 = 1;
+    }
+    virtual void func_v24(s32 a1) {
+        mUnk_9e = 1;
+        CEnvEffectBase::func_v18(0, -1);
+        mUnk_e8 = 0;
+    }
     virtual void func_v27(s32 a1);
     virtual void func_v28() = 0;
     virtual void func_v29() = 0;

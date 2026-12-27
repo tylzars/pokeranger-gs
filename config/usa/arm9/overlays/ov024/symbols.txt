@@ -17,8 +17,8 @@ _ZThn16_N18CPlayerSelectScene7func_v3Ev kind:function(arm,size=0x10) addr:0x020d
 _ZThn16_N18CPlayerSelectSceneD1Ev kind:function(arm,size=0x10) addr:0x020d10f8 weak
 data_ov024_020d1108 kind:data(any) addr:0x020d1108
 data_ov024_020d1118 kind:data(any) addr:0x020d1118
-__FUNCTION__$5488 kind:data(byte[13]) addr:0x020d11e0 local
+__FUNCTION__$5503 kind:data(byte[13]) addr:0x020d11e0 local
 _ZTS18CPlayerSelectScene kind:data(byte[21]) addr:0x020d11f0 weak
 _ZTI18CPlayerSelectScene kind:data(any) addr:0x020d1208 weak
 _ZTV18CPlayerSelectScene kind:data(any) addr:0x020d1228
-@5893 kind:data(byte[22]) addr:0x020d1294 local
+@5908 kind:data(byte[22]) addr:0x020d1294 local

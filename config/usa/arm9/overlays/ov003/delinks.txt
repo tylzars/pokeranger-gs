@@ -225,6 +225,7 @@ src/ov003/code_020e926c.cpp:
 
 // provisional: file name and boundaries
 src/ov003/code_020e9740.cpp:
+    complete
     .text       start:0x020e9740 end:0x020e99c8
     .init       start:0x02119bf8 end:0x02119c8c
     .ctor       start:0x0211a6d0 end:0x0211a6d4
@@ -390,19 +391,21 @@ src/ov003/code_020faf6c.cpp:
 
 // provisional: file name and boundaries
 src/ov003/code_020fb070.cpp:
+    complete
     .text       start:0x020fb070 end:0x020fb758
     .init       start:0x0211a010 end:0x0211a03c
     .ctor       start:0x0211a6f8 end:0x0211a6fc
-    .bss        start:0x02122554 end:0x02122674
     .data       start:0x0211c424 end:0x0211c494
+    .bss        start:0x02122554 end:0x02122674
 
 // provisional: file name and boundaries
 src/ov003/code_020fb758.cpp:
+    complete
     .text       start:0x020fb758 end:0x020fbf78
     .init       start:0x0211a03c end:0x0211a068
     .ctor       start:0x0211a6fc end:0x0211a700
-    .bss        start:0x02122674 end:0x021227a0
     .data       start:0x0211c494 end:0x0211c504
+    .bss        start:0x02122674 end:0x021227a0
 
 // provisional: file name and boundaries
 src/ov003/code_020fbf78.cpp:
@@ -464,6 +467,7 @@ src/ov003/code_020ffbb8.cpp:
 
 // provisional: file name and boundaries
 src/ov003/code_020ffc50.cpp:
+    complete
     .text       start:0x020ffc50 end:0x020ffca0
     .data       start:0x0211c7dc end:0x0211c828
     .init       start:0x0211a238 end:0x0211a264
@@ -484,6 +488,7 @@ src/ov003/code_020ffdb4.cpp:
 
 // provisional: file name and boundaries
 src/ov003/code_02100448.cpp:
+    complete
     .text       start:0x02100448 end:0x0210046c
     .init       start:0x0211a264 end:0x0211a2ac
     .ctor       start:0x0211a718 end:0x0211a71c
@@ -611,6 +616,7 @@ src/ov003/code_02109db8.cpp:
 
 // provisional: file name and boundaries
 src/ov003/code_0210aaec.cpp:
+    complete
     .text       start:0x0210aaec end:0x0210b3e8
     .data       start:0x0211d1a4 end:0x0211d1c8
 
@@ -790,6 +796,7 @@ src/ov003/code_02118c30.cpp:
 
 // provisional: file name and boundaries
 src/ov003/code_0211a0bc.cpp:
+    complete
     .init       start:0x0211a0bc end:0x0211a0e8
     .ctor       start:0x0211a70c end:0x0211a710
     .bss        start:0x0212281c end:0x02122898

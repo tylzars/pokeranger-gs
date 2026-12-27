@@ -7,11 +7,13 @@
 
 // provisional: file name and boundaries
 src/ov026/code_020d00c0_ov026.cpp:
+    complete
     .text       start:0x020d00c0 end:0x020d0264
     .data       start:0x020e60c0 end:0x020e6160
 
 // provisional: file name and boundaries
 src/ov026/code_020d0264.cpp:
+    complete
     .text       start:0x020d0264 end:0x020d0324
     .data       start:0x020e6160 end:0x020e6208
 
@@ -73,6 +75,7 @@ src/ov026/code_020daadc.cpp:
 
 // provisional: file name and boundaries
 src/ov026/code_020db0ec.cpp:
+    complete
     .text       start:0x020db0ec end:0x020dbd2c
     .data       start:0x020e6754 end:0x020e681c
 

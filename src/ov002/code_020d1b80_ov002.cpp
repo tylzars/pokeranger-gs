@@ -579,8 +579,8 @@ void CFieldScene::func_ov002_020d3660() {
     v2 = mUnk_14;
     G3X_Reset();
     v1->func_0200ce88();
-    v1->func_0200cee4(&v2->mUnk_b0);
-    v2->mUnk_c50.func_020153d4(&v2->mUnk_b0.mUnk_00);
+    v1->func_0200cee4(&v2->mUnk_b0.mUnk_00);
+    v2->mUnk_c50.func_020153d4(&v2->mUnk_b0.mUnk_00.mUnk_00);
     v2->func_v5();
     v3 = mUnk_10;
     if (v3) {
@@ -725,5 +725,5 @@ void UnkStruct_020d3894::func_ov002_020d3894(s32 a1) {
     } else {
         mUnk_64 = mUnk_66;
     }
-    func_0200d1d4(mUnk_64);
+    mUnk_00.func_0200d1d4(mUnk_64);
 }

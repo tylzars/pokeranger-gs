@@ -5,7 +5,6 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_02012314.h"
 #include "ov002/code_020d2f50.h"
-#include "ov002/code_0211feac.h"
 
 class CFieldContext;
 
@@ -69,6 +68,7 @@ public:
 
 class CFieldToCaptureState : public CFieldState {
 public:
+    CFieldToCaptureState();
     virtual void func_v0(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void func_v3();

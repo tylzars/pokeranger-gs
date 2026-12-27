@@ -51,6 +51,7 @@ src/ov030/code_020d2c44.cpp:
 
 // provisional: file name and boundaries
 src/ov030/code_020d398c.cpp:
+    complete
     .text       start:0x020d398c end:0x020d4054
     .init       start:0x020d58f0 end:0x020d591c
     .ctor       start:0x020d5980 end:0x020d5984
@@ -59,6 +60,7 @@ src/ov030/code_020d398c.cpp:
 
 // provisional: file name and boundaries
 src/ov030/code_020d4054.cpp:
+    complete
     .text       start:0x020d4054 end:0x020d48c4
     .init       start:0x020d591c end:0x020d5948
     .ctor       start:0x020d5984 end:0x020d5988
@@ -67,6 +69,7 @@ src/ov030/code_020d4054.cpp:
 
 // provisional: file name and boundaries
 src/ov030/code_020d48c4.cpp:
+    complete
     .text       start:0x020d48c4 end:0x020d4eb4
     .init       start:0x020d5948 end:0x020d5974
     .ctor       start:0x020d5988 end:0x020d598c

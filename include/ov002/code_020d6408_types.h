@@ -640,7 +640,7 @@ struct CLargeBmpMapBase : public CDrawable {
     /* 1178 */ s32 mUnk_1178;
 };
 
-struct UnkStruct_020d3894 : public Unk0200d080 {
+struct UnkStruct_020d3894 {
     void func_ov002_020d37a8();
     UnkStruct_020d3894() : mUnk_14(NULL), mUnk_38(0), mUnk_3c(0), mUnk_40(0, 0), mUnk_48(0x100000) {}
     void func_ov002_020d3800(const struct Unk020031ac &a1, s32 a2);
@@ -650,6 +650,7 @@ struct UnkStruct_020d3894 : public Unk0200d080 {
     void func_ov002_020d3bc8();
     void func_ov002_020d3be8(s32 a1, s32 a2, s32 a3);
 
+    /* 00 */ Unk0200d080 mUnk_00;
     /* 14 */ CActor *mUnk_14;
     /* 18 */ struct Unk020031ac mUnk_18;
     /* 20 */ s32 mUnk_20;

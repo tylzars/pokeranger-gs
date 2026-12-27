@@ -29,8 +29,8 @@
 UnkStruct_020aa770 data_020aa770;
 
 UnkStruct_020aa770::UnkStruct_020aa770() {
-    mUnk_28 = 0;
-    mUnk_2c = 0;
+    mUnk_00.mUnk_28 = 0;
+    mUnk_00.mUnk_2c = 0;
 }
 
 UnkStruct_020aa770::~UnkStruct_020aa770() {
@@ -38,9 +38,9 @@ UnkStruct_020aa770::~UnkStruct_020aa770() {
 }
 
 void UnkStruct_020aa770::func_02009080() {
-    if (!mUnk_28) {
-        mUnk_28 = this;
-        mUnk_2c = this;
+    if (!mUnk_00.mUnk_28) {
+        mUnk_00.mUnk_28 = &mUnk_00;
+        mUnk_00.mUnk_2c = &mUnk_00;
     }
 }
 
@@ -48,22 +48,22 @@ void UnkStruct_020aa770::func_02009094() {
     struct Unk02009064 *v1;
     struct Unk02009064 *v2;
 
-    v1 = mUnk_28;
-    while (v1 != this) {
+    v1 = mUnk_00.mUnk_28;
+    while (v1 != &mUnk_00) {
         v2 = v1;
         v1 = v1->mUnk_28;
         if (v2) {
             delete v2;
         }
     }
-    mUnk_28 = this;
-    mUnk_2c = this;
+    mUnk_00.mUnk_28 = &mUnk_00;
+    mUnk_00.mUnk_2c = &mUnk_00;
 }
 
 struct Unk02009064 *UnkStruct_020aa770::func_020090dc(s32 a1) {
     struct Unk02009064 *v1;
 
-    for (v1 = mUnk_28; v1 != this; v1 = v1->mUnk_28) {
+    for (v1 = mUnk_00.mUnk_28; v1 != &mUnk_00; v1 = v1->mUnk_28) {
         if (a1 == v1->mUnk_00) {
             return v1;
         }
@@ -85,18 +85,18 @@ struct Unk02009064 *UnkStruct_020aa770::func_0200910c(u32 a1) {
     }
     v3 = new Unk02009064;
     v3->func_0200925c(a1, 0);
-    v3->mUnk_28 = this;
-    v3->mUnk_2c = mUnk_2c;
-    mUnk_2c->mUnk_28 = v3;
-    mUnk_2c = v3;
+    v3->mUnk_28 = &mUnk_00;
+    v3->mUnk_2c = mUnk_00.mUnk_2c;
+    mUnk_00.mUnk_2c->mUnk_28 = v3;
+    mUnk_00.mUnk_2c = v3;
     return v3;
 }
 
 struct Unk02009064 *UnkStruct_020aa770::func_0200916c(struct Unk02009064 *a1) {
-    a1->mUnk_28 = this;
-    a1->mUnk_2c = mUnk_2c;
-    mUnk_2c->mUnk_28 = a1;
-    mUnk_2c = a1;
+    a1->mUnk_28 = &mUnk_00;
+    a1->mUnk_2c = mUnk_00.mUnk_2c;
+    mUnk_00.mUnk_2c->mUnk_28 = a1;
+    mUnk_00.mUnk_2c = a1;
     return a1;
 }
 

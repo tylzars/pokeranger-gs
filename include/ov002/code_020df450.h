@@ -4,12 +4,17 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d8404_ov002.h"
 
-class CFieldToCaptureState;
-
 class CFieldToCaptureStateP : public CFieldToCaptureState {
 public:
     virtual void func_v0(CFieldContext *a1);
 };
+
+struct Unkov002_02128ae0 {
+    /* 0 */ CFieldToCaptureState mUnk_00;
+    /* 8 */ CFieldToCaptureStateP mUnk_08;
+};
+
+extern struct Unkov002_02128ae0 data_ov002_02128ae0;
 
 class CFieldMapJumpState : public CFieldState {
 public:

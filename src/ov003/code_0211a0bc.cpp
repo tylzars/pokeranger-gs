@@ -15,7 +15,8 @@ struct Unkov003_0212282c {
 Unkov003_0212282c data_ov003_0212282c;
 
 /* the loader the initialiser makes, with 0x30 bytes behind it that nothing here reads */
-struct Unkov003_02122854 : public Unk0200d07c {
+struct Unkov003_02122854 {
+    Unk0200d07c mUnk_00;
     u8 pad_14[0x30];
 };
 Unkov003_02122854 data_ov003_02122854;

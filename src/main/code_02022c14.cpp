@@ -1027,11 +1027,12 @@ CEnvEffectBase *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 *b, 
         case 0x16: {
             struct Unk020270cc f;
             func_020270cc(a, &f);
-            e = new CEnvEffectSnow();
-            e->func_v6();
-            e->func_v5(0x16);
-            e->func_v7(&f);
-            e->mUnk_04 = b->mUnk_30;
+            CEnvEffectSnow *g = new CEnvEffectSnow();
+            g->func_v6();
+            g->func_v5(0x16);
+            g->func_v7(&f);
+            g->mUnk_04 = b->mUnk_30;
+            e = g;
             break;
         }
     }
@@ -1042,10 +1043,6 @@ CEnvEffectBase *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 *b, 
         }
     }
     return e;
-}
-
-void CEnvEffMassPrimBase::func_v5(s32 a1) {
-    mUnk_7c = a1;
 }
 
 s32 UnkStruct_020287f4::func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3) {
