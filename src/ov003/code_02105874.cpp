@@ -62,53 +62,53 @@
 #include "ov003/code_020d68d4.h"
 #include "ov003/code_021198c8.h"
 
-CSkyNormalState data_ov003_02125534;
+CSkyNormalState gSkyNormalState;
 
 CSkyNormalState::CSkyNormalState() {}
 
-void CSkyNormalState::Enter(CStaffrollContext *param_1) {
-    CSkyNormalState *a0 = this;
-    CStaffrollContext *a1 = param_1;
-    class SoundManager *v1;
+void CSkyNormalState::Enter(CStaffrollContext *context) {
+    CSkyNormalState *self = this;
+    CStaffrollContext *skyContext = context;
+    class SoundManager *soundManager;
 
-    a0->mUnk_08.func_ov003_0210e2d0(a1);
-    a1->mControls.func_ov003_02114a94();
+    self->mPlayerControl.func_ov003_0210e2d0(skyContext);
+    skyContext->mControls.func_ov003_02114a94();
     data_ov003_02126550.func_ov003_0211671c();
-    v1 = &gSoundManager;
-    if (a1->mPlayer.mUnk_2ac > 0 && v1->IsSeqPlaying(0x1b) == 0) {
-        v1->LoadSeqGroupOtherTwin(0x1c);
-        v1->StartSeq(0x1b, 0);
+    soundManager = &gSoundManager;
+    if (skyContext->mPlayer.mUnk_2ac > 0 && soundManager->IsSeqPlaying(0x1b) == FALSE) {
+        soundManager->LoadSeqGroupOtherTwin(0x1c);
+        soundManager->StartSeq(0x1b, 0);
     }
-    if ((a1->mFlags & 0x200) == 0) {
-        v1->func_02021c8c();
-        v1->LoadGroup(0x1a9);
-        v1->func_02021e8c();
+    if ((skyContext->mFlags & 0x200) == 0) {
+        soundManager->func_02021c8c();
+        soundManager->LoadGroup(0x1a9);
+        soundManager->func_02021e8c();
     }
-    a1->mFlags = a1->mFlags & ~0x200;
-    a0->mUnk_04 = 0;
+    skyContext->mFlags = skyContext->mFlags & ~0x200;
+    self->mState = SKY_NORMAL_STATE_START;
 }
 
-void CSkyNormalState::Proc(CSkyContext *param_1, s32 a2) {
-    CSkyContext *a1 = param_1;
-    switch (mUnk_04) {
-        case 0:
-            a1->mEnableFlags = 0x8000ffff;
-            mUnk_04 = 1;
-        case 1:
-            if (a1->mScriptPlayer.Update() == 2) {
-                a1->mNextState = SKY_STATE_EXIT;
+void CSkyNormalState::Proc(CSkyContext *context, s32 frames) {
+    CSkyContext *skyContext = context;
+    switch (mState) {
+        case SKY_NORMAL_STATE_START:
+            skyContext->mEnableFlags = 0x8000ffff;
+            mState = SKY_NORMAL_STATE_RUN;
+        case SKY_NORMAL_STATE_RUN:
+            if (skyContext->mScriptPlayer.Update() == 2) {
+                skyContext->mNextState = SKY_STATE_EXIT;
             }
             break;
     }
-    a1->mEnvEffectManage->mSpeed = a1->mPlayer.mUnk_25c * 5 + 0x199;
-    mUnk_08.func_v0(a1);
+    skyContext->mEnvEffectManage->mSpeed = skyContext->mPlayer.mUnk_25c * 5 + 0x199;
+    mPlayerControl.func_v0(skyContext);
 
-    struct Vec3 b0 = *(Vec3 *) &gSkyCameras[0].mAngles.x;
-    gEnvEffectManage.SetEffectAngleX(5, (u16) b0.x, -1);
-    gEnvEffectManage.SetEffectAngleY(5, (u16) b0.y, -1);
-    gEnvEffectManage.SetEffectAngleZ(5, (u16) b0.z, -1);
+    struct Vec3 angles = *(Vec3 *) &gSkyCameras[0].mAngles.x;
+    gEnvEffectManage.SetEffectAngleX(5, (u16) angles.x, -1);
+    gEnvEffectManage.SetEffectAngleY(5, (u16) angles.y, -1);
+    gEnvEffectManage.SetEffectAngleZ(5, (u16) angles.z, -1);
 }
 
-void CSkyNormalState::Leave(CSkyContext *a1) {}
+void CSkyNormalState::Leave(CSkyContext *context) {}
 
 void CSkyNormalState::Draw() {}

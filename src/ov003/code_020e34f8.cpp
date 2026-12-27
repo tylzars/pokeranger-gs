@@ -68,7 +68,7 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     s32 commandSerial;
     s32 assistSerial;
     struct CapturePartyAssistManage *assistManage;
-    union Unkov003_020e3874 *args;
+    union CapturePlayerCommandArgs *args;
     s32 assistCount;
     CapturePartyAssist *firstAssist;
     struct CapturePartyAssistManage *assistManage2;
@@ -83,13 +83,13 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     s32 assistCount3;
     CapturePartyAssist *checkedAssist;
     CapturePartyAssist *firstAssist3;
-    union Unkov003_020e3874 argData;
+    union CapturePlayerCommandArgs argData;
 
     if (record->mCommand != 0) {
         commandSerial = record->mSerialBits & 7;
         if (mCommandSerial != commandSerial) {
             mCommandSerial = commandSerial;
-            ExecCommand(record->mCommand, (union Unkov003_020e3874 *) record->mArgs);
+            ExecCommand(record->mCommand, (union CapturePlayerCommandArgs *) record->mArgs);
         }
     }
     if (!mContext->IsSinglePlay()) {
@@ -102,14 +102,14 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
             args = &argData;
             assistCount = assistManage->mAssistCount;
             firstAssist = assistCount <= 0 ? NULL : assistManage->mAssists;
-            argData.mUnk_00_2[0] = firstAssist->mSkillIndex;
+            argData.mHalves[0] = firstAssist->mSkillIndex;
             assistManage2 = mAssistManage;
             assistCount2 = assistManage2->mAssistCount;
             firstAssist2 = assistCount2 <= 0 ? NULL : assistManage2->mAssists;
-            argData.mUnk_00_2[1] = firstAssist2->mPower;
+            argData.mHalves[1] = firstAssist2->mPower;
             isPartnerAssist = (record->mAssistSerialBits & 4) != 0;
-            argData.mUnk_00_3[4] = isPartnerAssist;
-            argData.mUnk_00_3[5] = 1;
+            argData.mBytes[4] = isPartnerAssist;
+            argData.mBytes[5] = 1;
             ExecCommand(0x8d, args);
             mAssistCommandSerial = assistSerial;
         }

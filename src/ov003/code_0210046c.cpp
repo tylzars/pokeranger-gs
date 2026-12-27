@@ -603,17 +603,17 @@ void CSkyContext::InitBase(CScene *scene) {
 class CSkyState *CSkyContext::GetState(s32 stateId) {
     switch (stateId) {
         case SKY_STATE_NORMAL:
-            return &data_ov003_02125534;
+            return &gSkyNormalState;
         case SKY_STATE_EVENT_FLIGHT:
             return &data_ov003_02125870;
         case SKY_STATE_CAPTURE_BEFORE:
-            return &data_ov003_021255cc;
+            return &gSkyCaptureBeforeState;
         case SKY_STATE_CAPTURE_AFTER:
             mCaptureContext->StoreRecordUpdate();
             return &data_ov003_02125858;
         case SKY_STATE_CAPTURE:
             mCaptureContext->mUpdateFrames = 0;
-            return &data_ov003_02125564;
+            return &gSkyCaptureState;
         case SKY_STATE_EXIT:
             return &data_ov003_021258bc;
         case SKY_STATE_MENU:

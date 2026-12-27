@@ -44,7 +44,7 @@ void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
     s32 pokemonId;
     s32 count;
     struct CaptureUpperRow *rows;
-    struct Unkov003_0211ad9c *components;
+    struct CaptureUpperRowComponents *components;
     s32 shownIndex;
     s32 hiddenIndex;
     class MessageFiles *messages;
@@ -56,27 +56,27 @@ void CCaptureUpperNormalScreen::RefreshRow(s32 row) {
     components = &gCaptureUpperRowComponents[row];
     rows = mRows;
     rows[row].mIsShown = FALSE;
-    mMenuManager.ClearLabel(1, components->mUnk_0c[3], 0);
+    mMenuManager.ClearLabel(1, components->mRestComponentIds[3], 0);
     if (pokemonId != 0xffff && count > 0) {
-        mMenuManager.SetButtonAnimation(1, components->mUnk_08, count);
-        mMenuManager.SetButtonAnimation(1, components->mUnk_00[0], 1);
-        mMenuManager.SetButtonPriority(1, components->mUnk_00[0], 1);
+        mMenuManager.SetButtonAnimation(1, components->mCountId, count);
+        mMenuManager.SetButtonAnimation(1, components->mComponentIds[0], 1);
+        mMenuManager.SetButtonPriority(1, components->mComponentIds[0], 1);
         for (shownIndex = 1; shownIndex < 7; shownIndex++) {
-            mMenuManager.SetButtonVisible(1, components->mUnk_00[shownIndex], TRUE);
-            mMenuManager.SetExtObjVisible(1, components->mUnk_00[shownIndex], TRUE);
+            mMenuManager.SetButtonVisible(1, components->mComponentIds[shownIndex], TRUE);
+            mMenuManager.SetExtObjVisible(1, components->mComponentIds[shownIndex], TRUE);
         }
         mMenuManager.PrintLabelText(
-            1, components->mUnk_0c[3],
+            1, components->mRestComponentIds[3],
             (messages->GetMessage(0x100010c, (gPokeParamTable.GetEntry(mPokemonIds[row]))->mBrowserNumber)), 0x20, 1, 1,
             1, 1);
         rows[row].mIsShown = TRUE;
         return;
     }
     mPokemonIds[row] = 0xffff;
-    mMenuManager.SetButtonAnimation(1, components->mUnk_00[0], 2);
+    mMenuManager.SetButtonAnimation(1, components->mComponentIds[0], 2);
     for (hiddenIndex = 1; hiddenIndex < 7; hiddenIndex++) {
-        mMenuManager.SetButtonVisible(1, components->mUnk_00[hiddenIndex], FALSE);
-        mMenuManager.SetExtObjVisible(1, components->mUnk_00[hiddenIndex], FALSE);
+        mMenuManager.SetButtonVisible(1, components->mComponentIds[hiddenIndex], FALSE);
+        mMenuManager.SetExtObjVisible(1, components->mComponentIds[hiddenIndex], FALSE);
     }
 }
 
@@ -91,7 +91,7 @@ void CCaptureUpperNormalScreen::UpdateRows() {
 void CCaptureUpperNormalScreen::UpdateRow(s32 row) {
     CaptureUpperRow *rowState;
     s32 state;
-    struct Unkov003_0211ad9c *components;
+    struct CaptureUpperRowComponents *components;
     s32 delay;
     s32 slideFrames;
     s32 index;
@@ -120,16 +120,16 @@ void CCaptureUpperNormalScreen::UpdateRow(s32 row) {
             if (slideFrames != 0) {
                 for (index = 0; index < 7; index++) {
                     mMenuManager.SetComponentPosition(
-                        1, components->mUnk_00[index],
+                        1, components->mComponentIds[index],
                         mRowHomeXs[index] + (((framesLeft = rowState->mTimer) + 1 << 1) * framesLeft >> 1),
-                        mMenuManager.GetComponentY(1, components->mUnk_00[index]));
+                        mMenuManager.GetComponentY(1, components->mComponentIds[index]));
                 }
                 return;
             }
             for (index = 0; index < 7; index++) {
                 (&mMenuManager)
-                    ->SetComponentPosition(1, components->mUnk_00[index], mRowHomeXs[index],
-                                           mMenuManager.GetComponentY(1, components->mUnk_00[index]));
+                    ->SetComponentPosition(1, components->mComponentIds[index], mRowHomeXs[index],
+                                           mMenuManager.GetComponentY(1, components->mComponentIds[index]));
             }
             rowState->mState = CAPTURE_ROW_STATE_IDLE;
             break;
@@ -139,8 +139,9 @@ void CCaptureUpperNormalScreen::UpdateRow(s32 row) {
                     return;
                 }
                 for (outIndex = 0; outIndex < 7; outIndex++) {
-                    mMenuManager.StartComponentMove(1, components->mUnk_00[outIndex], mRowHomeXs[outIndex] + 0xf0,
-                                                    mMenuManager.GetComponentY(1, components->mUnk_00[outIndex]), 0xf);
+                    mMenuManager.StartComponentMove(1, components->mComponentIds[outIndex], mRowHomeXs[outIndex] + 0xf0,
+                                                    mMenuManager.GetComponentY(1, components->mComponentIds[outIndex]),
+                                                    0xf);
                 }
                 rowState->mState = CAPTURE_ROW_STATE_SLIDE_OUT;
                 rowState->mTimer = 0xb;
@@ -151,8 +152,8 @@ void CCaptureUpperNormalScreen::UpdateRow(s32 row) {
             }
             for (emptyOutIndex = 0; emptyOutIndex < 7; emptyOutIndex++) {
                 (&mMenuManager)
-                    ->StartComponentMove(1, components->mUnk_00[emptyOutIndex], mRowHomeXs[emptyOutIndex] + 0xf0,
-                                         mMenuManager.GetComponentY(1, components->mUnk_00[emptyOutIndex]), 0xf);
+                    ->StartComponentMove(1, components->mComponentIds[emptyOutIndex], mRowHomeXs[emptyOutIndex] + 0xf0,
+                                         mMenuManager.GetComponentY(1, components->mComponentIds[emptyOutIndex]), 0xf);
             }
             rowState->mState = CAPTURE_ROW_STATE_SLIDE_OUT;
             rowState->mTimer = 0xf;

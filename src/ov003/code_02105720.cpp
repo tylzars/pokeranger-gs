@@ -62,43 +62,43 @@
 #include "ov003/code_020d68d4.h"
 #include "ov003/code_021198c8.h"
 
-u8 data_ov003_0211cd98[5] = "init";
-char data_ov003_0211cda0[5] = "main";
+u8 gSkyInitFunctionName[5] = "init";
+char gSkyMainFunctionName[5] = "main";
 
 void SkyScriptPlayer::Start() {
     mUnk_30.Init(mUnk_54, 0x80);
-    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), data_ov003_0211cd98, 0);
-    StartFunction(data_ov003_0211cda0);
+    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), gSkyInitFunctionName, 0);
+    StartFunction(gSkyMainFunctionName);
 }
 
-void SkyScriptPlayer::StartFunction(const char *a1) {
+void SkyScriptPlayer::StartFunction(const char *name) {
     mUnk_30.Reset();
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
 }
 
-void SkyScriptPlayer::RunCommonOrOwnFunction(const char *a1) {
-    if (mUnk_30.RunNamedFunction(mUnk_18.GetScriptBlock(), a1, 0) != -1) {
+void SkyScriptPlayer::RunCommonOrOwnFunction(const char *name) {
+    if (mUnk_30.RunNamedFunction(mUnk_18.GetScriptBlock(), name, 0) != -1) {
         return;
     }
-    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), a1, 0);
+    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), name, 0);
 }
 
-void SkyScriptPlayer::StartCommonOrOwnFunction(const char *a1) {
-    if (mUnk_30.StartNamedFunction(mUnk_18.GetScriptBlock(), a1) != 0) {
+void SkyScriptPlayer::StartCommonOrOwnFunction(const char *name) {
+    if (mUnk_30.StartNamedFunction(mUnk_18.GetScriptBlock(), name) != FALSE) {
         return;
     }
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
 }
 
 s32 SkyScriptPlayer::Update() {
-    s32 v1;
-    s32 v2;
+    BOOL isLoaded;
+    s32 result;
 
-    v1 = mUnk_00.mFileLoadState == 5;
-    if (v1 == 0) {
+    isLoaded = mUnk_00.mFileLoadState == 5;
+    if (isLoaded == FALSE) {
         return 0;
     }
-    v2 = mUnk_30.ExecInstructions(0xfffff);
-    mUnk_254 = v2;
-    return v2;
+    result = mUnk_30.ExecInstructions(0xfffff);
+    mUnk_254 = result;
+    return result;
 }

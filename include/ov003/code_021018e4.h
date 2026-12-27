@@ -199,11 +199,11 @@ public:
 
 extern CSkyContext *gCurrentSkyContext;
 class CSkyNormalState;
-extern class CSkyNormalState data_ov003_02125534;
+extern class CSkyNormalState gSkyNormalState;
 class CSkyCaptureState;
-extern class CSkyCaptureState data_ov003_02125564;
+extern class CSkyCaptureState gSkyCaptureState;
 class CSkyCaptureBeforeState;
-extern class CSkyCaptureBeforeState data_ov003_021255cc;
+extern class CSkyCaptureBeforeState gSkyCaptureBeforeState;
 class CSkyCaptureAfterState;
 extern class CSkyCaptureAfterState data_ov003_02125858;
 class CSkyEventFlightState;

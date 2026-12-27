@@ -455,7 +455,7 @@ s32 EnableSkyRatiButtonSyscall(void) {
 }
 
 s32 RequestSkyRunawaySyscall(void) {
-    data_ov003_02125564.mUnk_08 = 6;
+    gSkyCaptureState.mNextState = SKY_CAPTURE_STATE_RUNAWAY;
     return 0;
 }
 

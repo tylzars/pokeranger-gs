@@ -285,7 +285,7 @@ void CCaptureUpperNormalScreen::func_v9() {
 }
 
 // Component ids of each row: [0] the row button, [2] its count, [6] its name box.
-struct Unkov003_0211ad9c gCaptureUpperRowComponents[4] = {
+struct CaptureUpperRowComponents gCaptureUpperRowComponents[4] = {
     {{1, 9}, 10, {35, 39, 43, 47}},
     {{2, 11}, 12, {36, 40, 44, 48}},
     {{3, 13}, 14, {37, 41, 45, 49}},
@@ -358,10 +358,10 @@ void CCaptureUpperNormalScreen::InitTextBoxes() {
     mMenuManager.InitLabelTextBox(1, 0x33, boxIndex++, 0x1000115, -1, -1);
     mMenuManager.PrintLabelText(1, 0x33, gMessageFiles.GetMessage(0x10000ea, 1), 0x28, 1, 3, 1, 0);
     mMenuManager.SetButtonPriority(1, 0, 1);
-    struct Unkov003_0211ad9c *components = gCaptureUpperRowComponents;
+    struct CaptureUpperRowComponents *components = gCaptureUpperRowComponents;
     row = 0;
     for (; row < 4; row++) {
-        mMenuManager.InitLabelTextBox(1, components->mUnk_0c[3], boxIndex, 0x1000115, -1, -1);
+        mMenuManager.InitLabelTextBox(1, components->mRestComponentIds[3], boxIndex, 0x1000115, -1, -1);
         boxIndex++;
         components++;
     }
@@ -375,14 +375,14 @@ void CCaptureUpperNormalScreen::PrintPokemonNames() {
     }
     class MessageFiles *messages = &gMessageFiles;
     s32 row;
-    struct Unkov003_0211ad9c *components = gCaptureUpperRowComponents;
+    struct CaptureUpperRowComponents *components = gCaptureUpperRowComponents;
     row = 0;
     for (; row < 4; row++) {
-        mMenuManager.ClearLabel(1, components->mUnk_0c[3], 0);
+        mMenuManager.ClearLabel(1, components->mRestComponentIds[3], 0);
         pokemonId = mPokemonIds[row];
         if (pokemonId != 0xffff) {
             mMenuManager.PrintLabelText(
-                1, components->mUnk_0c[3],
+                1, components->mRestComponentIds[3],
                 messages->GetMessage(0x100010c, (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber), 0x20, 1, 1, 1,
                 1);
         }
@@ -512,7 +512,7 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
     }
     for (s32 i = 0; i < 4; i++) {
         if (mPokemonIds[i] != 0xffff) {
-            mMenuManager.SetButtonAnimation(1, gCaptureUpperRowComponents[i].mUnk_08, mPokemonCounts[i]);
+            mMenuManager.SetButtonAnimation(1, gCaptureUpperRowComponents[i].mCountId, mPokemonCounts[i]);
         }
     }
     mCaptureFrames = mContext->mCaptureFrames;
@@ -552,15 +552,15 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
 }
 
 void CCaptureUpperNormalScreen::InitRow(s32 row) {
-    struct Unkov003_0211ad9c *components;
+    struct CaptureUpperRowComponents *components;
     s32 index;
     s32 homeX;
 
     components = &gCaptureUpperRowComponents[row];
     for (index = 0; index < 7; index++) {
-        homeX = mMenuManager.GetComponentX(1, components->mUnk_00[index]);
-        mMenuManager.SetComponentPosition(1, components->mUnk_00[index], homeX + 0xf0,
-                                          mMenuManager.GetComponentY(1, components->mUnk_00[index]));
+        homeX = mMenuManager.GetComponentX(1, components->mComponentIds[index]);
+        mMenuManager.SetComponentPosition(1, components->mComponentIds[index], homeX + 0xf0,
+                                          mMenuManager.GetComponentY(1, components->mComponentIds[index]));
         if (row == 0) {
             mRowHomeXs[index] = homeX;
         }

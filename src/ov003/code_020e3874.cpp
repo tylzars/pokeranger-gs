@@ -26,16 +26,16 @@ static inline CCapturePlayer *ExecCommand_inline(struct CapturePlayerManage *a0,
     return NULL;
 }
 
-BOOL CCapturePlayer::ExecCommand(s32 command, union Unkov003_020e3874 *args) {
+BOOL CCapturePlayer::ExecCommand(s32 command, union CapturePlayerCommandArgs *args) {
     if (mContext->mIsInputEnabled == FALSE && (command == 0x89 || command == 0x8a || command == 0x8d)) {
         return FALSE;
     }
     switch (command) {
         case 0x81:
         case 0x82: {
-            s8 damage = args->mUnk_00.mUnk_00;
-            s32 hitX = args->mUnk_00.mUnk_02;
-            s32 hitY = args->mUnk_00.mUnk_04;
+            s8 damage = args->mHit.mDamage;
+            s32 hitX = args->mHit.mX;
+            s32 hitY = args->mHit.mY;
             if (mLinkedPlayer != NULL) {
                 ClearCaptureLine(mLinkedPlayer);
             }
@@ -88,7 +88,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union Unkov003_020e3874 *args) {
             StartSeqArcIfOwn(0x163);
             return TRUE;
         case 0x84: {
-            CCapturePlayer *linkTarget = ExecCommand_inline(mPlayerManage, args->mUnk_00_3[0]);
+            CCapturePlayer *linkTarget = ExecCommand_inline(mPlayerManage, args->mBytes[0]);
             if (mLinkedPlayer != NULL) {
                 return FALSE;
             }
@@ -140,7 +140,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union Unkov003_020e3874 *args) {
             return TRUE;
         }
         case 0x85: {
-            s32 assistIndex = args->mUnk_00_3[0];
+            s32 assistIndex = args->mBytes[0];
             if (mPokeAssist.mAssistCount > assistIndex) {
                 mPokeAssist.StartAssist(assistIndex);
             } else {
@@ -150,10 +150,10 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union Unkov003_020e3874 *args) {
         }
         case 0x86: {
             s32 position[2];
-            mPartyIndex = args->mUnk_00_2[0];
-            position[0] = args->mUnk_00_2[1] << 0xc;
-            position[1] = args->mUnk_00_2[2] << 0xc;
-            s32 placeArg = args->mUnk_00_2[3];
+            mPartyIndex = args->mHalves[0];
+            position[0] = args->mHalves[1] << 0xc;
+            position[1] = args->mHalves[2] << 0xc;
+            s32 placeArg = args->mHalves[3];
             mAssistManage->SetCurrentAssist(mPartyIndex);
             mAssistManage->PlaceAssist((struct CapturePartyAssistManage *) position, placeArg);
             if (mContext->IsSinglePlay() != 0) {
@@ -174,8 +174,8 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union Unkov003_020e3874 *args) {
                 if (pokemonManage->HasPokemonLeft() == FALSE) {
                     return FALSE;
                 }
-                mPlayerManage->StartDelta(args->mUnk_00_3[3]);
-                if (args->mUnk_00_3[2] == 0) {
+                mPlayerManage->StartDelta(args->mBytes[3]);
+                if (args->mBytes[2] == 0) {
                     StartSeqArcIfOwn(0x148);
                     mPlayerManage->mLineBlockTimer = 0;
                     return FALSE;
@@ -190,14 +190,14 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union Unkov003_020e3874 *args) {
                 CActor *pokemon;
                 while ((pokemon = iterator.Next()) != NULL) {
                     s32 objectId = pokemon->mUnk_08 & 0xff;
-                    if (args->mUnk_00_3[2] & (1 << objectId)) {
+                    if (args->mBytes[2] & (1 << objectId)) {
                         commands->StartDelayedHit(objectId, mPlayerManage->mDeltaManage->mDamage);
                     }
                 }
             }
             break;
         case 0x8c:
-            RecoverAllGauges(mPlayerManage->mPlayers, args->mUnk_00_2[0], FALSE, args->mUnk_00_2[1]);
+            RecoverAllGauges(mPlayerManage->mPlayers, args->mHalves[0], FALSE, args->mHalves[1]);
             return TRUE;
         case 0x8d:
             ExecAssistCommand((Unkov003_020eb170B *) args);

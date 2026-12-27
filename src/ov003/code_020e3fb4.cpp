@@ -21,9 +21,9 @@
 #include "ov003/code_020e3874.h"
 #include "ov003/code_020dd640.h"
 
-BOOL CCapturePlayer::ExecCircleCommand(union Unkov003_020e3874 *command) {
+BOOL CCapturePlayer::ExecCircleCommand(union CapturePlayerCommandArgs *command) {
     CCapturePlayer *self = this;
-    u8 *args = command->mUnk_00_3;
+    u8 *args = command->mBytes;
     s32 packed;
     s32 hitKind;
     s32 otherIndex;

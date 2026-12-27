@@ -5,12 +5,13 @@
 class CCaptureUpperNormalScreen;
 
 class CCaptureUpperNormalScreen;
-struct Unkov003_0211ad9c;
+struct CaptureUpperRowComponents;
 
-struct Unkov003_0211ad9c {
-    /* 00 */ s32 mUnk_00[2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c[4];
+struct CaptureUpperRowComponents {
+// [0] the row button; indices 0 to 6 of mComponentIds reach all seven ids, mRestComponentIds[3] is the name
+    /* 00 */ s32 mComponentIds[2];
+    /* 08 */ s32 mCountId;
+    /* 0c */ s32 mRestComponentIds[4];
 };
 
-extern struct Unkov003_0211ad9c gCaptureUpperRowComponents[4];
+extern struct CaptureUpperRowComponents gCaptureUpperRowComponents[4];
