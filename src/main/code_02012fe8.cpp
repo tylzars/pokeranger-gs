@@ -11,9 +11,6 @@
 #include "fx_mtx44.h"
 #include "fx_sincos.h"
 
-extern "C" void AddCommandListNop(struct CommandListWriter *a0);
-extern "C" void AddCommandListVertexDiff(struct CommandListWriter *a0, s16 a1, s16 a2, s32 a3);
-
 void CActorManage::Setup() {}
 
 s32 MeasureCellCommandList(s32 oamCount, BOOL hasTexture, s32 omitsPalette) {

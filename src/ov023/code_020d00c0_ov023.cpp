@@ -130,8 +130,6 @@ void CWaterScene::Draw() {
     DrawWaterGraphics();
 }
 
-extern "C" s32 func_02071960(void *a0, s32 a1, s32 a2);
-
 void CWaterScene::DrawWaterGraphics() {
     CRenderer *renderer;
     CWaterContext *context;

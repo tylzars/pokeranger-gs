@@ -37,7 +37,6 @@
 #include "ov003/code_020e91e8_ov003.h"
 #include "ov003/code_020f06f8.h"
 #include "ov003/code_020f81fc.h"
-#include "ov003/code_020ee5d4.h"
 #include "ov003/code_020f8eac.h"
 #include "main/code_0200e724.h"
 #include "main/code_02022580.h"
@@ -94,8 +93,6 @@
 #include "main/code_0205aab0.h"
 #include "main/code_0200148c.h"
 #include "main/code_02010668.h"
-
-extern "C" s32 _ZN15CCapturePokemonD1Ev(...);
 
 s32 data_ov003_0211e514;
 

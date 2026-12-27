@@ -1,3 +1,4 @@
+#include "fx_mtx44.h"
 #include "unk_plain_types.h"
 #include "ov028/code_020d5ac4_ov028.h"
 #include "main/code_02000b98.h"
@@ -747,8 +748,6 @@ void CDemoLargeBmpMapLayerPlane::BuildCommandLists(s32 texAddress, s32 plttAddre
     mTileListSize = FinishCommandList(&writer);
     DC_StoreRange(mTileList, mTileListSize);
 }
-
-extern "C" void MTX_Identity44_(void *a0);
 
 CDemoLargeBmpMapLayerObjects::CDemoLargeBmpMapLayerObjects()
     : mFirstObject(NULL), mDepth(0), mScreenX(0), mScreenY(0) {}

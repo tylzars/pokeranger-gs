@@ -115,20 +115,23 @@ void AddCommandListVertexXy(struct CommandListWriter *info, s16 x, s16 y) {
     AdvanceCommandList(info, 1);
 }
 
-void AddCommandListVertexDiff(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3) {
+void AddCommandListVertexDiff(struct CommandListWriter *a0, s16 a1, s16 a2, s32 a3) {
     WriteCommandListParam(a0, 0x28, (a1 & 0x3ff) | (u32) (a2 << 0x16) >> 0xc | (u32) (a3 << 0x16) >> 2);
     AdvanceCommandList(a0, 1);
 }
 
-void AddCommandListPolygonAttr(struct CommandListWriter *info, s32 lightMask, s32 polygonMode, s32 cullMode, s32 polygonId, s32 alpha, s32 flags) {
-    WriteCommandListParam(info, 0x29, flags | (lightMask | (polygonMode << 4) | (cullMode << 6)) | (polygonId << 0x18) | (alpha << 0x10));
+void AddCommandListPolygonAttr(struct CommandListWriter *info, s32 lightMask, s32 polygonMode, s32 cullMode,
+                               s32 polygonId, s32 alpha, s32 flags) {
+    WriteCommandListParam(
+        info, 0x29, flags | (lightMask | (polygonMode << 4) | (cullMode << 6)) | (polygonId << 0x18) | (alpha << 0x10));
     AdvanceCommandList(info, 1);
 }
 
-void AddCommandListTexImage(struct CommandListWriter *info, s32 texFormat, s32 texGen, s32 sizeS, s32 sizeT, s32 repeatMode, s32 flipMode, s32 color0Mode, u32 address) {
+void AddCommandListTexImage(struct CommandListWriter *info, s32 texFormat, s32 texGen, s32 sizeS, s32 sizeT,
+                            s32 repeatMode, s32 flipMode, s32 color0Mode, u32 address) {
     WriteCommandListParam(info, 0x2a,
-                          (address >> 3) | (texFormat << 0x1a) | (texGen << 0x1e) | (sizeS << 0x14) | (sizeT << 0x17) | (repeatMode << 0x10) |
-                              (flipMode << 0x12) | (color0Mode << 0x1d));
+                          (address >> 3) | (texFormat << 0x1a) | (texGen << 0x1e) | (sizeS << 0x14) | (sizeT << 0x17) |
+                              (repeatMode << 0x10) | (flipMode << 0x12) | (color0Mode << 0x1d));
     AdvanceCommandList(info, 1);
 }
 

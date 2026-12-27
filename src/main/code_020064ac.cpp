@@ -42,8 +42,6 @@
 #include "code_0206cccc.h"
 #include "gx_inlines.h"
 
-extern "C" void InitStrmHandle(u8 *a0);
-
 CBGText::CBGText() : mBg(8) {}
 
 CBGText::~CBGText() {

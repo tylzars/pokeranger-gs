@@ -27,7 +27,7 @@
 
 MultiQuestResult gMultiQuestResult;
 
-MultiQuestResult::MultiQuestResult() {
+void MultiQuestResult::Reset() {
 
     mQuestId = -1;
     mQuestState = -1;

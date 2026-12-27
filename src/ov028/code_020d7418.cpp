@@ -1,3 +1,4 @@
+#include "fx_mtx44.h"
 #include "unk_plain_types.h"
 #include "ov028/code_020d7418.h"
 #include "g3_inlines.h"
@@ -47,8 +48,6 @@ static inline void SetDrawPositions(struct DemoLargeBmpMapObject *object, s16 le
         } while (object);
     }
 }
-
-extern "C" void MTX_Identity44_(void *a0);
 
 s32 CDemoLargeBmpMapLayerObjects::SetupDraw(s32 depth, struct Vec2 *position) {
     struct Camera *view = (struct Camera *) position;

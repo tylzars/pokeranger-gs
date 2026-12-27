@@ -269,8 +269,6 @@ void CMultiPlayQuestResultScene::SetDisplaySwap() {
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
 }
 
-extern "C" s32 _Znwm(...);
-
 void CMultiPlayQuestResultScene::LoadMenuResource() {
     CMultiPlayQuestResultScene *self = this;
     class MenuManager *menuManager;
@@ -698,15 +696,13 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
     StartSeqIfStopped(54, 53);
 }
 
-extern "C" s32 _ZN19CMultiPlayMenuScene4DrawEv(void *self);
-
 void CMultiPlayQuestResultScene::Draw() {
     CRenderer *renderer;
     CActor *finalActor;
     s32 i;
     CActor *actor;
 
-    _ZN19CMultiPlayMenuScene4DrawEv(this);
+    CMultiPlayMenuScene::Draw();
     mSecondMenuManager->Draw();
     G3X_Reset();
     renderer = &gRenderer;

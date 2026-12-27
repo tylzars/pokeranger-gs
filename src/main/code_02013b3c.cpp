@@ -1019,8 +1019,6 @@ void CLargeBmpMapLayerPlane::SubmitDraw(IDrawableListener *listener) {
     listener->OnDrawDone();
 }
 
-extern "C" void MTX_Identity44_(void *a0);
-
 void CLargeBmpMapLayerPlane::BuildCommandLists(s32 texAddress, s32 plttAddress, s32 texFormat, s32 polygonId, s32 alpha,
                                                s32 isColor0Transparent) {
     s32 pltt;

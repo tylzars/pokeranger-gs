@@ -25,8 +25,6 @@ void InetConnect::func_ov004_0226c034() {
     mDwcWork = 0;
 }
 
-extern "C" s32 _ZN5CHeap6CreateEPhi(void *a0, void *a1, s32 a2);
-
 s32 func_ov004_0226c040(void *a0) {
     void *v1;
     s32 v2;
@@ -37,7 +35,7 @@ s32 func_ov004_0226c040(void *a0) {
     if (v1 != 0) {
         FreeMemory(v1);
     }
-    _ZN5CHeap6CreateEPhi(&data_ov004_022b32b8, &data_ov004_022b3340, 0x3c000);
+    data_ov004_022b32b8.CHeap::Create(data_ov004_022b3340, 0x3c000);
     DWC_SetMemFunc((void *(*) (u32, u32, s32)) AllocDwcMemory, (void (*)(u32, void *, u32)) FreeDwcMemory);
     return v2;
 }

@@ -1,3 +1,4 @@
+#include "fx_mtx44.h"
 #include "ov003/code_0211a514.h"
 #include "unk_plain_types.h"
 #include "ov003/code_0210b67c.h"
@@ -47,8 +48,6 @@ void CSkyDirectionActor::Update(s32 frames) {
     UpdateScaleChange();
     UpdateAlphaChange();
 }
-
-extern "C" s32 SetScaleMatrix2x2(void *a0, s32 a1, s32 a2);
 
 static inline s32 GetAnimHeight(CActor *actor) {
     return actor->mAnimPlayer.mHeight;

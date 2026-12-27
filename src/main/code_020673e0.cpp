@@ -86,9 +86,6 @@ s32 CosSyscall(s32 *args) {
     return FX_CosIdx((u16) *args);
 }
 
-extern "C" s32 LookUpArctan(s32 a0);
-extern "C" s32 FX_Atan2(s32 a0, s32 a1);
-
 struct NameTable *gNameTable;
 
 s32 SinRadiansSyscall(s32 *args, s32 argCount, s32 extra, s32 secondExtra) {

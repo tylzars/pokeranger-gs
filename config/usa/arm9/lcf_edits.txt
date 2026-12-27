@@ -3051,7 +3051,7 @@ alias func_020644a8 _ZN15CTouchEmulationC1Ev 0
 alias func_020644c8 _ZN15CTouchEmulation6UpdateEi 0
 alias func_02064580 _ZN15CTouchEmulationD1Ev 0
 alias func_020645a0 _ZN15CTouchEmulationD0Ev 0
-alias func_02064f0c _ZN16MultiQuestResultC1Ev 0
+alias func_02064f0c _ZN16MultiQuestResult5ResetEv 0
 alias func_02067780 _Z13func_02067780PP19ScriptSyscallObjecti 0
 alias func_020677d8 _Z13func_020677d8P20ScriptObjectCallArgsi 0
 alias func_ov001_020d00c0 _ZN11CStartSceneC1Ev 0

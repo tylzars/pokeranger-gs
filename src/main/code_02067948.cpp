@@ -18,8 +18,6 @@
 #include "registers.h"
 #include "fx_mtx44.h"
 
-extern "C" s32 LookUpArctan(s32 a0);
-extern "C" s32 FX_Atan2(s32 a0, s32 a1);
 // the command in the upper half of a message to and from the other processor
 #define WIRELESS_COMMAND_START_UP 0x10000
 #define WIRELESS_COMMAND_TERMINATE 0x20000

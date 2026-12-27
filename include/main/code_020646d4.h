@@ -47,8 +47,11 @@ struct ScriptTables {
 
 // what a multi play quest leaves for the scene that goes back to the field
 struct MultiQuestResult {
-    MultiQuestResult();
+    MultiQuestResult() {
+        Reset();
+    }
     ~MultiQuestResult() {}
+    void Reset();
     BOOL AddPartnerPokemonId(s32 pokemonId);
     /* 00 */ s32 mQuestId;
     /* 04 */ s32 mQuestState;

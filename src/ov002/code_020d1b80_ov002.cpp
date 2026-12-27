@@ -70,8 +70,6 @@
 #include "ov002/code_0211f2f8.h"
 #include "main/scene_ids.h"
 
-extern "C" void _ZN16MultiQuestResultC1Ev(void *self);
-
 s32 RunAndInvert(s32 func) {
     if (func != 0) {
         ((s32(*)(...)) func)();
@@ -440,7 +438,7 @@ s32 CFieldScene::Update() {
         }
     }
     if (nextSceneId == SCENE_ID_COMMU_WIRELESS) {
-        _ZN16MultiQuestResultC1Ev(&gMultiQuestResult);
+        gMultiQuestResult.Reset();
     }
     if (nextSceneId != -2) {
         mContext->SaveWildPokemonStates();

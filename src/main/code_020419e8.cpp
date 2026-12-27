@@ -1,3 +1,4 @@
+#include "code_02074a94.h"
 #include "unk_plain_types.h"
 #include "code_0206a008.h"
 #include "main/code_0204123c.h"
@@ -13,8 +14,6 @@
 #include "g3_inlines.h"
 
 CCaptureBG gCaptureBG;
-
-extern "C" void AddCommandListScale(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3);
 
 s32 CCaptureBG::Load(s32 charFileId, s32 paletteFileId) {
     CBinaryFileLoadManage *fileManager;
