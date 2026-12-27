@@ -326,7 +326,7 @@ void CFieldActor::func_v2(s32 a1) {
                 break;
             case 0:
             default:
-                func_020517e8(mUnk_5b0[i], (u16) (mUnk_124 + *(u16 *) &mUnk_7bc));
+                func_020517e8(mUnk_5b0[i], (u16) (mUnk_124 + mUnk_7bc));
                 break;
         }
         mUnk_5b0[i]->func_v2(a1);
@@ -360,7 +360,7 @@ void CFieldActor::func_v3() {
         s32 c = mUnk_7da;
         s32 g = ((c & 0x3e0) >> 5) * 0x1a;
         s32 b = ((c & 0x7c00) >> 0xa) * 0x1a;
-        s32 r = (s16) (c & 0x1f) * 0x1a;
+        s32 r = (c & 0x1f) * 0x1a;
         mUnk_148.mUnk_38 = (r / 0x20) | (g / 0x20 << 5) | (b / 0x20 << 0xa);
     } else {
         mUnk_148.mUnk_38 = mUnk_7da;

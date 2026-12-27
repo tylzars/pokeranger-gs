@@ -166,14 +166,14 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
             a1->mUnk_b0.mUnk_00 = 1;
             a1->mUnk_b0.mUnk_14 = x;
             a1->mUnk_b0.mUnk_18 = y;
-            func_ov002_020e986c(a1, (s32) 2);
+            func_ov002_020e986c(a1, 2);
             func_ov002_020e98a4(a1, &a1->mUnk_b0.mUnk_04, &sp10);
             return;
         }
-        func_ov002_020e986c(a1, (s32) 1);
+        func_ov002_020e986c(a1, 1);
         return;
     }
-    func_ov002_020e986c(a1, (s32) 1);
+    func_ov002_020e986c(a1, 1);
 }
 
 void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
@@ -192,7 +192,7 @@ void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
     if (a1->mUnk_0c == 1) {
         v3 = mUnk_14.func_ov002_020ec5a4(mUnk_14.mUnk_108);
         if (func_02003108(v3->mUnk_00 - a1->mUnk_b0.mUnk_04.mUnk_00, v3->mUnk_04 - a1->mUnk_b0.mUnk_04.mUnk_04) < v2) {
-            func_ov002_020e986c(a1, (s32) 1);
+            func_ov002_020e986c(a1, 1);
             return;
         }
     }
@@ -212,14 +212,14 @@ void CFieldCompanionState::func_ov002_020e96cc(CFieldPokemon *a1, s32 a2) {
             a1->mUnk_b0.mUnk_00 = 1;
             a1->mUnk_b0.mUnk_14 = v8;
             a1->mUnk_b0.mUnk_18 = v7;
-            func_ov002_020e986c(a1, (s32) 2);
+            func_ov002_020e986c(a1, 2);
             func_ov002_020e98a4(a1, &a1->mUnk_b0.mUnk_04, &spc);
             return;
         }
-        func_ov002_020e986c(a1, (s32) 1);
+        func_ov002_020e986c(a1, 1);
         return;
     }
-    func_ov002_020e986c(a1, (s32) 1);
+    func_ov002_020e986c(a1, 1);
 }
 
 void CFieldCompanionState::func_ov002_020e986c(CFieldPokemon *a1, s32 a2) {

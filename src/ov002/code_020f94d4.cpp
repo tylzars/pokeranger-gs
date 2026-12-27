@@ -101,7 +101,7 @@ s32 func_ov002_020f95cc(UnkStruct_020f8854 *a0, struct Unk020031ac *a1, struct U
     if (v4 <= 0 || v6 <= 0) {
         s32 v7 = FX_Mul(v6, v6) - FX_Mul(v5, v4);
         if (v7 >= 0) {
-            s32 v8 = (s32) (((s64) (-v6 - FX_Sqrt(v7)) << 12) / v5);
+            s32 v8 = ((s64) (-v6 - FX_Sqrt(v7)) << 12) / v5;
             if (v8 < 0) {
                 v8 = 0;
             }
@@ -128,7 +128,7 @@ s32 UnkStruct_020f8854::func_ov002_020f97a4(s32 a1, s32 a2) {
     s32 v2;
 
     v1 = mUnk_10;
-    v2 = (u32) (mUnk_14 * a1 + mUnk_18 * a2) % v1;
+    v2 = (mUnk_14 * a1 + mUnk_18 * a2) % v1;
     if (v2 < 0) {
         v2 += v1;
     }
@@ -342,7 +342,7 @@ void CFieldPokemon::func_v37(struct Unk020031ac *a1, s32 a2) {
     mUnk_7f4 = a1->mUnk_00;
     mUnk_7f8 = a1->mUnk_04;
     mUnk_7fc = a2;
-    mUnk_800 = (s32) (v1 >> 12);
+    mUnk_800 = v1 >> 12;
 }
 
 void CFieldPokemon::func_v35(s32 a1) {
@@ -518,8 +518,8 @@ void CFieldPokemon::func_ov002_020fa338(s32 a1) {
                 return;
             }
             {
-                s32 y = (s32) (4096.0f * (1.0f + 0.05f * (float) mUnk_848));
-                s32 x = (s32) (4096.0f * (0.05f * (float) (0x14 - mUnk_848)));
+                s32 y = 4096.0f * (1.0f + 0.05f * mUnk_848);
+                s32 x = 4096.0f * (0.05f * (0x14 - mUnk_848));
                 mUnk_148.mUnk_18 = x;
                 mUnk_148.mUnk_1c = y;
             }
@@ -541,8 +541,8 @@ void CFieldPokemon::func_ov002_020fa338(s32 a1) {
                 return;
             }
             {
-                s32 y = (s32) (4096.0f * (1.0f + 0.05f * (float) (0x14 - mUnk_848)));
-                s32 x = (s32) (4096.0f * (0.05f * (float) mUnk_848));
+                s32 y = 4096.0f * (1.0f + 0.05f * (0x14 - mUnk_848));
+                s32 x = 4096.0f * (0.05f * mUnk_848);
                 mUnk_148.mUnk_18 = x;
                 mUnk_148.mUnk_1c = y;
             }

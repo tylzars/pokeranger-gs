@@ -603,16 +603,16 @@ void CCommuScene::func_0204601c() {
         do {
             v7 = data_020b99f8;
             v8 = (struct Unk0204601cSrc *) v7->func_v22(v4);
-            *(u8 *) ((u8 *) v6) = v8->mUnk_1f;
-            *(u8 *) ((u8 *) v6 + 1) = v8->mUnk_20;
-            CopyString((void *) (v6 + 2), (const void *) v8);
+            *((u8 *) v6) = v8->mUnk_1f;
+            *((u8 *) v6 + 1) = v8->mUnk_20;
+            CopyString((void *) (v6 + 2), v8);
             v9 = (s32) func_0204467c(data_020b99f8, v4);
             v10 = 0;
             do {
                 v11 = *(s8 *) ((u8 *) v9 + v10);
                 v12 = v6 + v10;
                 v10++;
-                *(u8 *) ((u8 *) v12 + 0x21) = v11;
+                *((u8 *) v12 + 0x21) = v11;
             } while (v10 < 6);
             v13 = data_020b99f8;
             v4++;

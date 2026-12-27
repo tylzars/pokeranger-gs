@@ -250,12 +250,12 @@ void CEnvEffectBase::func_02029424(struct Unk020293ecB *a1, s32 a2) {
         v12 = mUnk_20;
         AddCommandListVertexXy(&sp0, v12->mUnk_00, v12->mUnk_02);
         AddCommandListTexCoord(&sp0, s0, t1);
-        AddCommandListVertexXy(&sp0, mUnk_20->mUnk_04, (s16) (mUnk_20->mUnk_06 + a1->mUnk_0e));
+        AddCommandListVertexXy(&sp0, mUnk_20->mUnk_04, mUnk_20->mUnk_06 + a1->mUnk_0e);
         AddCommandListTexCoord(&sp0, s1, t1);
-        AddCommandListVertexXy(&sp0, (s16) (mUnk_20->mUnk_08 + a1->mUnk_0c), (s16) (mUnk_20->mUnk_0a + a1->mUnk_0e));
+        AddCommandListVertexXy(&sp0, mUnk_20->mUnk_08 + a1->mUnk_0c, mUnk_20->mUnk_0a + a1->mUnk_0e);
         AddCommandListTexCoord(&sp0, s1, t0);
         v15 = mUnk_20;
-        AddCommandListVertexXy(&sp0, (s16) (v15->mUnk_0c + a1->mUnk_0c), v15->mUnk_0e);
+        AddCommandListVertexXy(&sp0, v15->mUnk_0c + a1->mUnk_0c, v15->mUnk_0e);
     }
     AddCommandListEnd(&sp0);
     mUnk_3c[a2] = FinishCommandList(&sp0);

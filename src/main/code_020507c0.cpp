@@ -227,7 +227,7 @@ s32 CActorEffect::func_02050f2c() {
             } else {
                 v3 = mUnk_1e0 << 0xc;
                 v4 = mUnk_1d4 << 0xc;
-                mUnk_1f4 = (s32) ((((s64) v3 << 0xc) / (s64) v4));
+                mUnk_1f4 = (((s64) v3 << 0xc) / v4);
             }
         } else {
             if (mUnk_1e0 >= mUnk_1d4) {
@@ -248,7 +248,7 @@ s32 CActorEffect::func_02050f2c() {
         }
         v10 = mUnk_1dc - mUnk_1e0 << 0xc;
         v11 = mUnk_1dc << 0xc;
-        v12 = (s32) ((((s64) v10 << 0xc) / (s64) v11));
+        v12 = (((s64) v10 << 0xc) / v11);
         mUnk_1f4 = v12;
         return v12;
     }

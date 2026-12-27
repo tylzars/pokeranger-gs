@@ -270,7 +270,7 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         v10 = FX_CosIdx((u16) (v9 / 0x14));
         v11 = mUnk_73c;
         v12 = (s64) v10 * v11;
-        mUnk_718 = (s32) ((v12 + 0x800) >> 12);
+        mUnk_718 = (v12 + 0x800) >> 12;
         v14 = mUnk_738 + (mUnk_718);
         v15 = func_v11()->mUnk_00;
         mUnk_b0.mUnk_00 = 1;
@@ -376,7 +376,7 @@ void CWaterPlayer::func_ov023_020d6eec(s32 a1, s32 a2) {
     mUnk_1e4 = 0x7000;
     mUnk_128 = 1;
     mUnk_130 = 0x100;
-    mUnk_340.func_0204f230(&data_ov023_020d9470.mUnk_1814, this, (s32) 0, (s32) 0, (s32) 0x20000);
+    mUnk_340.func_0204f230(&data_ov023_020d9470.mUnk_1814, this, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
         CActor *p = Get_(mUnk_340.mUnk_04, i);
         p->mUnk_128 = 1;

@@ -96,7 +96,7 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
             Unk020031ac z;
             z.mUnk_00 = 0;
             z.mUnk_04 = 0;
-            a1->mUnk_b0.func_ov002_020d3bb0(*(const struct Unk020031ac *) &z, (s32) 0x3000);
+            a1->mUnk_b0.func_ov002_020d3bb0(z, 0x3000);
             mUnk_cc = 1;
         }
         if (mUnk_174 != 0) {
@@ -117,7 +117,7 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
             Unk020031ac z;
             z.mUnk_00 = 0;
             z.mUnk_04 = 0;
-            a1->mUnk_b0.func_ov002_020d3bb0(*(const struct Unk020031ac *) &z, (s32) 0x3000);
+            a1->mUnk_b0.func_ov002_020d3bb0(z, 0x3000);
         }
     }
     mUnk_17c.func_02065940(mUnk_1a0, 0x80);
@@ -559,7 +559,7 @@ void CFieldActor::func_v17(s32 a1) {
 
 void CFieldActor::func_v16() {
     CFieldActor *a0 = this;
-    ((CActor::CDrawImp *) &a0->mUnk_148)->func_0201157c();
+    (&a0->mUnk_148)->func_0201157c();
     a0->func_v17(0x7fff);
 }
 

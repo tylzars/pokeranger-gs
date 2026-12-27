@@ -147,14 +147,14 @@ void Unkov002_020ecc38::func_ov002_020ecd9c(CFieldContext *a1) {
                         v3 &= ~v12->func_v1(a1, v3);
                     }
                     if ((v7 & v13) != 0) {
-                        v7 = (u16) (v7 & ~v12->func_v2(a1, v7));
+                        v7 = (v7 & ~v12->func_v2(a1, v7));
                     }
                     if ((v8 & v13) != 0) {
                         v12->func_v3(a1, v7);
-                        v8 = (u16) (v8 & ~v13);
+                        v8 = v8 & ~v13;
                     }
                     if ((v9 & v13) != 0) {
-                        v9 = (u16) (v9 & ~v12->func_v4(a1, v7));
+                        v9 = (v9 & ~v12->func_v4(a1, v7));
                     }
                 }
                 v10 = v3 | v7 | v8 | v9;

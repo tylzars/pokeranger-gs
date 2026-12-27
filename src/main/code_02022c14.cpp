@@ -159,7 +159,7 @@ void UnkStruct_020287f4::func_02022d24(Unk0203f4a8 *a1) {
     if (!a1) {
         return;
     }
-    func_02026cac(a1->mUnk_74, (s32) 0, a1->mUnk_54);
+    func_02026cac(a1->mUnk_74, 0, a1->mUnk_54);
     func_02027504(a1->mUnk_54);
     func_02027cac(a1->mUnk_54);
     for (v2 = 0; v2 < 0xb; v2++) {
@@ -3296,7 +3296,7 @@ void UnkStruct_020287f4::func_02027a38(const struct Unk02027a38B *a1, struct Unk
     UnkStruct_02023088 v6;
     Unk020031ac v7 __attribute__((aligned(4)));
 
-    v2 = (u8) a1->mUnk_04 - 1;
+    v2 = a1->mUnk_04 - 1;
     s32 y = a2[v2].mUnk_02 << 12;
     v7.mUnk_00 = a2[v2].mUnk_00 << 12;
     v7.mUnk_04 = y;
@@ -3747,8 +3747,8 @@ void UnkStruct_020287f4::func_020287a0(s32 a1, s32 a2) {
 
     v1 = a1 << 0xc;
     v2 = a2 << 0xc;
-    mUnk_7f8.mUnk_1c = (s32) ((((s64) v1 << 0xc) / 0x64000));
-    mUnk_7f8.mUnk_20 = (s32) ((((s64) v2 << 0xc) / 0x64000));
+    mUnk_7f8.mUnk_1c = (((s64) v1 << 0xc) / 0x64000);
+    mUnk_7f8.mUnk_20 = (((s64) v2 << 0xc) / 0x64000);
 }
 
 void UnkStruct_020287f4::func_020287f4(struct Unk020031ac a1, struct Unk020031ac a2) {
@@ -3787,7 +3787,7 @@ void UnkStruct_020287f4::func_02028880(s32 a1, struct Unk020031ac a2, struct Unk
 }
 
 void UnkStruct_020287f4::func_020288e4(u32 a1, s32 a2) {
-    mUnk_7f8.mUnk_64 = (u16) a1;
+    mUnk_7f8.mUnk_64 = a1;
     mUnk_7f8.mUnk_04 = a2;
 }
 
@@ -3799,7 +3799,7 @@ void UnkStruct_020287f4::func_020288f8(CActor *a1, s32 a2, u16 a3, u16 a4, s32 a
     v3 = 0;
     while (v3 < 4) {
         if (v1->mUnk_00 == 0) {
-            v1->mUnk_0c = (s32) ((((s64) (a5 << 0xc) << 0xc) / 0x64000));
+            v1->mUnk_0c = (((s64) (a5 << 0xc) << 0xc) / 0x64000);
             v1->mUnk_0a = a4;
             v1->mUnk_08 = a3;
             v1->mUnk_04 = a2;

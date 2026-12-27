@@ -2080,7 +2080,7 @@ void CFieldTargetClearState::func_ov002_020df450(s32 a1, s32 a2) {
     struct func_ov002_020df450_sub *sub = (struct func_ov002_020df450_sub *) ((s32) this + 0x350);
 
     if (sub->mUnk_f0[a1].mUnk_0c < sub->mUnk_f0[a1].mUnk_0d) {
-        u8 id = *(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) this + 0x7ac) + 0x920) + 0x13);
+        u8 id = *((u8 *) *(s32 *) (*(s32 *) ((u8 *) this + 0x7ac) + 0x920) + 0x13);
         s32 i;
         for (i = 0; i < 6; i++) {
             if (id == data_ov002_0211fa48[i].mUnk_00) {
@@ -2113,7 +2113,7 @@ void CFieldTargetClearState::func_ov002_020df450(s32 a1, s32 a2) {
             }
         }
         sub->mUnk_1b3 = 2;
-        *(u8 *) ((u8 *) this + 0x502) = 1;
+        *((u8 *) this + 0x502) = 1;
     } else if (sub->mUnk_f0[a1].mUnk_04 != 0x10) {
         sub->mUnk_f0[a1].mUnk_02 = 0;
         sub->mUnk_f0[a1].mUnk_04 = 0x10;

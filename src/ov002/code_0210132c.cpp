@@ -1344,7 +1344,7 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
             }
             Unk020031ac d;
             func_ov002_0210496c_inline2(d, 0, -func_ov002_0210496c_inline(mUnk_08->mUnk_f0));
-            a->mUnk_b0.func_ov002_020d3bb0(*&d, (s32) 0x200000);
+            a->mUnk_b0.func_ov002_020d3bb0(*&d, 0x200000);
             return;
         }
         case 3:
@@ -1372,7 +1372,7 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
                 }
                 Unk020031ac e;
                 func_ov002_0210496c_inline2(e, 0, -func_ov002_0210496c_inline(mUnk_08->mUnk_f0));
-                a->mUnk_b0.func_ov002_020d3bb0(*&e, (s32) 0x200000);
+                a->mUnk_b0.func_ov002_020d3bb0(*&e, 0x200000);
                 return;
             }
         }

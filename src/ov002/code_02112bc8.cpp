@@ -175,7 +175,7 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
             } else {
                 v4 = 0;
                 if (v3 == 3) {
-                    v1->mUnk_16 = (short) v4;
+                    v1->mUnk_16 = v4;
                     if (mUnk_74 != 0) {
                         v4 = (s32) mUnk_78;
                     }
@@ -205,7 +205,7 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
     if (!v8) {
         return;
     }
-    v1->mUnk_16 = (short) (v8 - 1);
+    v1->mUnk_16 = v8 - 1;
     if (v1->mUnk_16) {
         return;
     }

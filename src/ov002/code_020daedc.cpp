@@ -94,13 +94,13 @@ void CFieldActorEffectManage::func_v6(s32 a1) {
         v1 = mUnk_04;
     }
     v6 = 0;
-    if ((u32) (v1 + 0x1f) >> 5 == 0) {
+    if ((v1 + 0x1f) >> 5 == 0) {
         return;
     }
     do {
         mUnk_1c[v6] = 0;
         v6++;
-    } while (v6 < (u32) ((u32) (mUnk_04 + 0x1f) >> 5));
+    } while (v6 < ((mUnk_04 + 0x1f) >> 5));
 }
 
 void CFieldActorEffectManage::func_v3() {
@@ -125,13 +125,13 @@ void CFieldActorEffectManage::func_v3() {
         v1 = mUnk_04;
     }
     v6 = 0;
-    if ((u32) (v1 + 0x1f) >> 5 == 0) {
+    if ((v1 + 0x1f) >> 5 == 0) {
         return;
     }
     do {
         mUnk_20[v6] = 0;
         v6++;
-    } while (v6 < (u32) ((u32) (mUnk_04 + 0x1f) >> 5));
+    } while (v6 < ((mUnk_04 + 0x1f) >> 5));
 }
 
 CActorEffect *CFieldActorEffectManage::func_v9(s32 a1) {

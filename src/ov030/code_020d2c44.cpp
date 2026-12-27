@@ -110,7 +110,7 @@ void CSignMemoInputState::func_v0(CSignMemoContext *a1) {
     mUnk_0c->func_0201fad4(0x230f, 0x2310);
     mUnk_0c->func_02020b70();
     func_v10(a1, 4);
-    func_v11((CSignMemoContext *) a1);
+    func_v11(a1);
     a1->func_ov030_020d08a8(0x1000104);
     data_020b4da4.func_0201cccc(0x1000104, 0x21, 0, 1, 0, 1, 1, 0);
     mUnk_c8c = 1;

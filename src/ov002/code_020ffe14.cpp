@@ -184,8 +184,8 @@ void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, 
         Unk020031ac d = delta;
         v16 = func_02003108(d.mUnk_00, d.mUnk_04);
         if (v16 > 0x1000) {
-            s32 dx = FX_Mul((s32) (((s64) delta.mUnk_00 << 0xc) / v16), 0x1000);
-            s32 dy = FX_Mul((s32) (((s64) delta.mUnk_04 << 0xc) / v16), 0x1000);
+            s32 dx = FX_Mul(((s64) delta.mUnk_00 << 0xc) / v16, 0x1000);
+            s32 dy = FX_Mul(((s64) delta.mUnk_04 << 0xc) / v16, 0x1000);
             s32 hitX = v2->mUnk_00 + dx;
             s32 hitY = v2->mUnk_04 + dy;
             delta.mUnk_00 = dx;
@@ -489,7 +489,7 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
     mUnk_f0.mUnk_04 = a7;
     sp14.mUnk_00 = 0;
     sp14.mUnk_04 = -a7;
-    v4->mUnk_b0.func_ov002_020d3bb0(sp14, (s32) 0x200000);
+    v4->mUnk_b0.func_ov002_020d3bb0(sp14, 0x200000);
     return 1;
 }
 
@@ -544,7 +544,7 @@ void CFieldPlayer::func_ov002_021010e4() {
     CActor *v6;
 
     func_02010668(mUnk_820, (s32) mUnk_88c);
-    v1 = (int) (mUnk_820->mUnk_00);
+    v1 = mUnk_820->mUnk_00;
     switch (v1) {
         case 0x6a3:
         case 0x6ae:

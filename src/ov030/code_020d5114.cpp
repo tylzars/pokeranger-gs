@@ -77,5 +77,5 @@ void func_ov030_020d51f0(CSignMemoWindow *a0, Unk020031ac *a1) {
     a0->func_0203ed2c();
     set020d51f0(&sp0, v2 + 0xc000, v1 + 0x3000);
     CG2DCell &cell = *a0;
-    func_0200b91c(&cell, mode020d51f0(), (Unk0200b91c *) (&data_020aa7d4), (void *) &sp0);
+    func_0200b91c(&cell, mode020d51f0(), (Unk0200b91c *) (&data_020aa7d4), &sp0);
 }

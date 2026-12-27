@@ -133,7 +133,7 @@ s32 CFieldTargetObjectSplinterFloor::func_ov002_020f2734() {
     v1 = mUnk_864;
     v2 = ((Unk020bd320A *) ((data_020bd32c.mUnk_04 << 2) + (s32) data_020bd32c.mUnk_00))->mUnk_1df4;
     if (v2 > v1) {
-        v3 = (u32) (v2 - v1) % mUnk_92c;
+        v3 = (v2 - v1) % mUnk_92c;
         mUnk_924 = v2 - v3;
         if (v3 < mUnk_928) {
             return func_v53(1, -1);

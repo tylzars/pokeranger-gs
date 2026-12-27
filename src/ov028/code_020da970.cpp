@@ -129,7 +129,7 @@ void CDemoWave::func_v3(IDrawableListener *a1) {
         return;
     }
     struct Unkov002_02113460Y *v2 = v1->mUnk_40;
-    reg_G3_TEXPLTT_BASE = (u32) ((u32) (v2->mUnk_04 << 0x10) >> 0xd) >> 4 - (v2->mUnk_00 == 2);
+    reg_G3_TEXPLTT_BASE = ((u32) (v2->mUnk_04 << 0x10) >> 0xd) >> 4 - (v2->mUnk_00 == 2);
     CTexture *v4 = mUnk_8dc->mUnk_3c;
     reg_G3_TEXIMAGE_PARAM = (u16) v4->mUnk_0c & -0xe0000001 | (v4->mUnk_04 << 0x1a) | 0x40000000 |
                             (v4->mUnk_20 << 0x14) | (v4->mUnk_24 << 0x17) | 0x30000;

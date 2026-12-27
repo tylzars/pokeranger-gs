@@ -166,9 +166,9 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     mUnk_2348 = func_020010ec(0x67800, 4);
     mUnk_234c = new CFieldPokemon[7];
     mUnk_2350 = new CFieldPartyNpc[2];
-    mUnk_235c = (CTextureVramBlock *) data_020ab014.func_0200c14c((s32) 0xc00, (s32) 0, (s32) 1);
-    mUnk_2360 = (CTextureVramBlock *) data_020ab014.func_0200c14c((s32) 0xc00, (s32) 0, (s32) 1);
-    mUnk_2364 = (CTextureVramBlock *) data_020ab014.func_0200c14c((s32) 0x5400, (s32) 0, (s32) 1);
+    mUnk_235c = (CTextureVramBlock *) data_020ab014.func_0200c14c(0xc00, 0, 1);
+    mUnk_2360 = (CTextureVramBlock *) data_020ab014.func_0200c14c(0xc00, 0, 1);
+    mUnk_2364 = (CTextureVramBlock *) data_020ab014.func_0200c14c(0x5400, 0, 1);
     mUnk_2368 = new CTextureVramBlock[7];
     {
         u32 e = (mUnk_2364->mUnk_0c & 0xffff) << 3;
@@ -183,7 +183,7 @@ void CFieldContext::func_v2(Unk0203f4a8 *a) {
     }
     mUnk_236c = (CTextureVramBlock **) func_020010ec(8, 4);
     for (s32 i = 0; i < 2; i++) {
-        mUnk_236c[i] = (CTextureVramBlock *) data_020ab014.func_0200c14c((s32) 0xc00, (s32) 0, (s32) 1);
+        mUnk_236c[i] = (CTextureVramBlock *) data_020ab014.func_0200c14c(0xc00, 0, 1);
     }
     mUnk_2370 = (struct Unk0200bb78 **) func_020010ec(0xf000, 4);
     mUnk_2374 = (struct Unk0200bb78 **) func_020010ec(0x9000, 4);

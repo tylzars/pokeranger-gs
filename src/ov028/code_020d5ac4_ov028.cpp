@@ -466,7 +466,7 @@ void CDemoLargeBmpMap::func_ov028_020d65e0(s32 a1, s32 a2) {
         return;
     }
     v18 = mUnk_e1c8;
-    func_ov028_020d6bec((s32) (v18 / 0x20), (s32) (v4 / 0x20), (s32) 0);
+    func_ov028_020d6bec(v18 / 0x20, v4 / 0x20, 0);
 }
 
 s32 CDemoLargeBmpMap::func_v2(s32 a1, struct Unk020031ac *a2) {

@@ -152,7 +152,7 @@ void Unkov002_02105590::func_ov002_0210575c() {
         mUnk_40 = (u8 *) func_020010ec(0x100, 4);
         return;
     }
-    MIi_CpuClear32(0, (void *) mUnk_40, 0x100);
+    MIi_CpuClear32(0, mUnk_40, 0x100);
 }
 
 void Unkov002_02105590::func_ov002_021057e0() {

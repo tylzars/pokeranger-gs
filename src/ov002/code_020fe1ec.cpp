@@ -61,7 +61,7 @@
 #include "fx_mtx44.h"
 
 static inline s32 func_ov002_020fe1ec_inline(s32 a, s32 b) {
-    return (s32) (((s64) a << 12) / b);
+    return ((s64) a << 12) / b;
 }
 
 static inline void func_ov002_020fe1ec_inline2(Unk020031ac &c, const Unk020031ac &a) {
@@ -496,7 +496,7 @@ s32 func_ov002_020feddc(s32 a0, Unk020031ac pos, s32 angle, s32 range, u32 sprea
                         sp20.mUnk_04 = (((s16 *) &FX_SinCosTable_)[angle >> 4 << 1]);
                         v26 = func_0200316c(&sp20, &sp28);
                         if (v26 != 0 &&
-                            (s32) ((((s64) v26 << 0xc) / (s64) v25)) >
+                            (s32) ((((s64) v26 << 0xc) / v25)) >
                                 (((s16 *) &FX_SinCosTable_)[((u16) ((s32) ((spread >> 1) << 0x10) / 0x168) >> 4 << 1) +
                                                             1]) &&
                             v25 < v9) {
@@ -785,8 +785,8 @@ void CFieldWildPokemon::func_v57(s32 a1) {
         v10 = (s32) (((s64) v8 * a0->mUnk_838->mUnk_1c + 0x800) >> 12);
         sp0.mUnk_00 = v10;
         sp0.mUnk_04 = (s32) (((s64) v9 * a0->mUnk_838->mUnk_1c + 0x800) >> 12);
-        sp0.mUnk_00 = (s32) ((((s64) v10 << 0xc) / (s64) v7));
-        sp0.mUnk_04 = (s32) ((((s64) sp0.mUnk_04 << 0xc) / (s64) v7));
+        sp0.mUnk_00 = (((s64) v10 << 0xc) / v7);
+        sp0.mUnk_04 = (((s64) sp0.mUnk_04 << 0xc) / v7);
     }
     v11 = a0->func_v11();
     v12 = sp0.mUnk_04 + v11->mUnk_04;

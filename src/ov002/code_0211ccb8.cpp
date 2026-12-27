@@ -731,5 +731,5 @@ s32 func_ov002_0211d91c(s32 *a0) {
 }
 
 s32 func_ov002_0211d95c(void) {
-    return *(u8 *) ((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x1dfe);
+    return *((u8 *) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x1dfe);
 }
