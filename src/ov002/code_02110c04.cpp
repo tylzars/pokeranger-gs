@@ -40,22 +40,22 @@
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
 
-s32 CCommuPlayerControl::UpdateMovement(CFieldContext *a1) {
-    return CFieldPlayerControl::UpdateMovement(a1);
+s32 CCommuPlayerControl::UpdateMovement(CFieldContext *context) {
+    return CFieldPlayerControl::UpdateMovement(context);
 }
 
-u16 CCommuPlayerControl::GetWantedKeys(u16 a1) {
-    return a1 & 0xf0;
+u16 CCommuPlayerControl::GetWantedKeys(u16 keys) {
+    return keys & 0xf0;
 }
 
-u16 CCommuPlayerControl::OnKeyPressed(CFieldContext *a1, u16 a2) {
+u16 CCommuPlayerControl::OnKeyPressed(CFieldContext *context, u16 keys) {
     return 0;
 }
 
-s32 CCommuPlayerControl::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CCommuPlayerControl::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
     return 0;
 }
 
-s32 CCommuPlayerControl::OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CCommuPlayerControl::OnTouchReleased(CFieldContext *context, s32 x, s32 y) {
     return 0;
 }

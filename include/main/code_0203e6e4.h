@@ -979,7 +979,7 @@ public:
 class CCommuWaitingRoom : public CCommuField {
 public:
     CCommuWaitingRoom();
-    void func_ov002_02114490();
+    void InitOwnPlayerState();
     virtual ~CCommuWaitingRoom();
     virtual s32 func_v2();
     virtual void func_v3();

@@ -1345,7 +1345,7 @@ _ZThn4_N19CCommuPlayerControl13GetWantedKeysEt kind:function(arm,size=0x10) addr
 _ZN23CCommuFieldMapJumpState5EnterEP13CFieldContext kind:function(arm,size=0x1c) addr:0x02110c58
 _ZN23CCommuFieldMapJumpState4ProcEP13CFieldContexti kind:function(arm,size=0x29c) addr:0x02110c74
 _ZN23CCommuFieldMapJumpState5LeaveEP13CFieldContext kind:function(arm,size=0x38) addr:0x02110f10
-_ZN23CCommuFieldMapJumpState19func_ov002_02110f48Ev kind:function(arm,size=0x40) addr:0x02110f48
+_ZN23CCommuFieldMapJumpState15StartJumpFadeInEv kind:function(arm,size=0x40) addr:0x02110f48
 _ZN23CCommuFieldMapJumpState9DrawStateEv kind:function(arm,size=0x4) addr:0x02110f88
 _ZN23CCommuFieldMapJumpStateD1Ev kind:function(arm,size=0x4) addr:0x02110f8c weak
 _ZN21CCommuFieldClearState5EnterEP13CFieldContext kind:function(arm,size=0x44) addr:0x02110f90
@@ -1361,7 +1361,7 @@ _ZN24CCommuFieldGameOverStateD1Ev kind:function(arm,size=0x4) addr:0x02111648 we
 _ZN25CCommuFieldToCaptureState5EnterEP13CFieldContext kind:function(arm,size=0xc) addr:0x0211164c
 _ZN25CCommuFieldToCaptureState4ProcEP13CFieldContexti kind:function(arm,size=0x2d4) addr:0x02111658
 _ZN25CCommuFieldToCaptureState5LeaveEP13CFieldContext kind:function(arm,size=0x24) addr:0x0211192c
-_ZN25CCommuFieldToCaptureState19func_ov002_02111950Ev kind:function(arm,size=0x54) addr:0x02111950
+_ZN25CCommuFieldToCaptureState19StartCaptureFadeOutEv kind:function(arm,size=0x54) addr:0x02111950
 _ZN25CCommuFieldToCaptureState9DrawStateEv kind:function(arm,size=0x4) addr:0x021119a4
 _ZN25CCommuFieldToCaptureStateD1Ev kind:function(arm,size=0x4) addr:0x021119a8 weak
 _ZN26CCommuFieldAreaChangeStateC1Ev kind:function(arm,size=0x34) addr:0x021119ac
@@ -1382,16 +1382,16 @@ _ZN27CCommuFieldTargetClearState4ProcEP13CFieldContexti kind:function(arm,size=0
 _ZN27CCommuFieldTargetClearState9DrawStateEv kind:function(arm,size=0x3c) addr:0x02111fa0
 _ZN27CCommuFieldTargetClearState16UpdateAfterFieldEP13CFieldContexti kind:function(arm,size=0x10) addr:0x02111fdc
 _ZN27CCommuFieldTargetClearState5LeaveEP13CFieldContext kind:function(arm,size=0x38) addr:0x02111fec
-_ZN27CCommuFieldTargetClearState19func_ov002_02112024Ev kind:function(arm,size=0x7c) addr:0x02112024
-_ZN27CCommuFieldTargetClearState19func_ov002_021120a0Ev kind:function(arm,size=0x40) addr:0x021120a0
-_ZN27CCommuFieldTargetClearState19func_ov002_021120e0Ev kind:function(arm,size=0x1c) addr:0x021120e0
-_ZN27CCommuFieldTargetClearState19func_ov002_021120fcEP13CCommuContext kind:function(arm,size=0x184) addr:0x021120fc
+_ZN27CCommuFieldTargetClearState14ClearSelectionEv kind:function(arm,size=0x7c) addr:0x02112024
+_ZN27CCommuFieldTargetClearState13ClearOutlinesEv kind:function(arm,size=0x40) addr:0x021120a0
+_ZN27CCommuFieldTargetClearState16StartTargetClearEv kind:function(arm,size=0x1c) addr:0x021120e0
+_ZN27CCommuFieldTargetClearState17UpdateTargetClearEP13CCommuContext kind:function(arm,size=0x184) addr:0x021120fc
 _ZN27CCommuFieldTargetClearState7func_v0EiPv kind:function(arm,size=0xcc) addr:0x02112280
-_ZN27CCommuFieldTargetClearState19func_ov002_0211234cEv kind:function(arm,size=0x60) addr:0x0211234c
-_ZN27CCommuFieldTargetClearState19func_ov002_021123acEv kind:function(arm,size=0x30) addr:0x021123ac
-_ZN27CCommuFieldTargetClearState19func_ov002_021123dcEv kind:function(arm,size=0xd4) addr:0x021123dc
-_ZN27CCommuFieldTargetClearState19func_ov002_021124b0Ev kind:function(arm,size=0x18) addr:0x021124b0
-_ZN27CCommuFieldTargetClearState19func_ov002_021124c8Ev kind:function(arm,size=0x68) addr:0x021124c8
+_ZN27CCommuFieldTargetClearState17CheckTouchReleaseEv kind:function(arm,size=0x60) addr:0x0211234c
+_ZN27CCommuFieldTargetClearState9ResetWorkEv kind:function(arm,size=0x30) addr:0x021123ac
+_ZN27CCommuFieldTargetClearState16CreateLineActorsEv kind:function(arm,size=0xd4) addr:0x021123dc
+_ZN27CCommuFieldTargetClearState18IsSelectionAllowedEv kind:function(arm,size=0x18) addr:0x021124b0
+_ZN27CCommuFieldTargetClearState10CancelLineEv kind:function(arm,size=0x68) addr:0x021124c8
 _ZN27CCommuFieldTargetClearStateD0Ev kind:function(arm,size=0x14) addr:0x02112530 weak
 _ZN27CCommuFieldTargetClearStateD1Ev kind:function(arm,size=0x4) addr:0x02112544 weak
 _ZThn4_N27CCommuFieldTargetClearState7func_v0EiPv kind:function(arm,size=0x10) addr:0x02112548 weak
@@ -1406,23 +1406,23 @@ _ZN30CCommuFieldAuthoringEventStateD1Ev kind:function(arm,size=0x4) addr:0x02112
 _ZN19CCommuTextPrimitiveC1Ev kind:function(arm,size=0x80) addr:0x02112bc8
 _ZN19CCommuTextPrimitiveD1Ev kind:function(arm,size=0x28) addr:0x02112c48
 _ZN19CCommuTextPrimitiveD0Ev kind:function(arm,size=0x30) addr:0x02112c70
-_ZN19CCommuTextPrimitive7func_v4Ev kind:function(arm,size=0x158) addr:0x02112ca0
-_ZN19CCommuTextPrimitive7func_v6Ev kind:function(arm,size=0xb0) addr:0x02112df8
-_ZN19CCommuTextPrimitive7func_v5Ei kind:function(arm,size=0x14c) addr:0x02112ea8
+_ZN19CCommuTextPrimitive4InitEv kind:function(arm,size=0x158) addr:0x02112ca0
+_ZN19CCommuTextPrimitive7ReleaseEv kind:function(arm,size=0xb0) addr:0x02112df8
+_ZN19CCommuTextPrimitive6UpdateEi kind:function(arm,size=0x14c) addr:0x02112ea8
 _ZN19CCommuTextPrimitive7func_v2EiP4Vec2 kind:function(arm,size=0x2c) addr:0x02112ff4
-_ZN19CCommuTextPrimitive19func_ov002_02113020Ev kind:function(arm,size=0x18) addr:0x02113020
+_ZN19CCommuTextPrimitive13AddToRendererEv kind:function(arm,size=0x18) addr:0x02113020
 _ZN19CCommuTextPrimitive7func_v3EP17IDrawableListener kind:function(arm,size=0x110) addr:0x02113038
-_ZN19CCommuTextPrimitive7func_v7Eii kind:function(arm,size=0x2c) addr:0x02113148
-_ZN19CCommuTextPrimitive7func_v8Eii kind:function(arm,size=0xc) addr:0x02113174
-_ZN19CCommuTextPrimitive7func_v9E4Vec2 kind:function(arm,size=0x30) addr:0x02113180
-_ZN19CCommuTextPrimitive19func_ov002_021131b0EP17EnvEffectMaterial kind:function(arm,size=0x2c) addr:0x021131b0
-_ZN19CCommuTextPrimitive19func_ov002_021131dcEP17EnvEffectMaterial kind:function(arm,size=0x128) addr:0x021131dc
-_ZN19CCommuTextPrimitive19func_ov002_02113304EP17Unkov002_02113304 kind:function(arm,size=0x104) addr:0x02113304
-_ZN19CCommuTextPrimitive19func_ov002_02113408Ev kind:function(arm,size=0x58) addr:0x02113408
-_ZN19CCommuTextPrimitive19func_ov002_02113460Ev kind:function(arm,size=0x1c8) addr:0x02113460
-_ZN19CCommuTextPrimitive19func_ov002_02113628EPKv kind:function(arm,size=0x150) addr:0x02113628
-_ZN19CCommuTextPrimitive19func_ov002_02113778Ev kind:function(arm,size=0x2c) addr:0x02113778
-_ZN19CCommuTextPrimitive8func_v10E4Vec2 kind:function(arm,size=0x1c) addr:0x021137a4
+_ZN19CCommuTextPrimitive12QueueCommandEii kind:function(arm,size=0x2c) addr:0x02113148
+_ZN19CCommuTextPrimitive11SetPositionEii kind:function(arm,size=0xc) addr:0x02113174
+_ZN19CCommuTextPrimitive13SetPositionFxE4Vec2 kind:function(arm,size=0x30) addr:0x02113180
+_ZN19CCommuTextPrimitive22CreateMaterialCommandsEP17EnvEffectMaterial kind:function(arm,size=0x2c) addr:0x021131b0
+_ZN19CCommuTextPrimitive21BuildMaterialCommandsEP17EnvEffectMaterial kind:function(arm,size=0x128) addr:0x021131dc
+_ZN19CCommuTextPrimitive18CreateQuadCommandsEP13CommuTextQuad kind:function(arm,size=0x104) addr:0x02113304
+_ZN19CCommuTextPrimitive14InitTextCanvasEv kind:function(arm,size=0x58) addr:0x02113408
+_ZN19CCommuTextPrimitive13CreateTextureEv kind:function(arm,size=0x1c8) addr:0x02113460
+_ZN19CCommuTextPrimitive8DrawTextEPKv kind:function(arm,size=0x150) addr:0x02113628
+_ZN19CCommuTextPrimitive20QueueTextureTransferEv kind:function(arm,size=0x2c) addr:0x02113778
+_ZN19CCommuTextPrimitive8SetScaleE4Vec2 kind:function(arm,size=0x1c) addr:0x021137a4
 _ZN22CCommuFieldPlayerGaugeC1Ev kind:function(arm,size=0xc8) addr:0x021137c0
 _ZN22CCommuFieldPlayerGauge11UpdateGaugeEi kind:function(arm,size=0x40) addr:0x02113888
 _ZN22CCommuFieldPlayerGauge10IsTouchHitEii kind:function(arm,size=0x74) addr:0x021138c8
@@ -1456,7 +1456,7 @@ _ZN17CCommuWaitingRoom8func_v11Ev kind:function(arm,size=0x28) addr:0x02114418
 _ZN17CCommuWaitingRoom7func_v2Ev kind:function(arm,size=0x2c) addr:0x02114440
 _ZN17CCommuWaitingRoom7func_v3Ev kind:function(arm,size=0x18) addr:0x0211446c
 _ZN17CCommuWaitingRoom7func_v4Ev kind:function(arm,size=0xc) addr:0x02114484
-_ZN17CCommuWaitingRoom19func_ov002_02114490Ev kind:function(arm,size=0xcc) addr:0x02114490
+_ZN17CCommuWaitingRoom18InitOwnPlayerStateEv kind:function(arm,size=0xcc) addr:0x02114490
 _ZN17CCommuWaitingRoom8func_v14Ev kind:function(arm,size=0x4) addr:0x0211455c
 _ZN24CCommuWaitingRoomContextD1Ev kind:function(arm,size=0x34) addr:0x02114560
 _ZN24CCommuWaitingRoomContextD0Ev kind:function(arm,size=0x3c) addr:0x02114594
@@ -1468,10 +1468,10 @@ _ZN24CCommuWaitingRoomContext23UpdateFieldBeforeVBlankEv kind:function(arm,size=
 _ZN24CCommuWaitingRoomContext16WritePlayerStateEP17CCommuDataManageri kind:function(arm,size=0x13c) addr:0x02114e48
 _ZN24CCommuWaitingRoomContext8SetupMapEP11Unk0203f4a8 kind:function(arm,size=0x208) addr:0x02114f84
 _ZN24CCommuWaitingRoomContext17InitPlayerPartnerEii kind:function(arm,size=0x17c) addr:0x0211518c
-_ZN24CCommuWaitingRoomContext19func_ov002_02115308Eiii kind:function(arm,size=0x130) addr:0x02115308
-_ZN24CCommuWaitingRoomContext19func_ov002_02115438Ei kind:function(arm,size=0x3c0) addr:0x02115438
-_ZN24CCommuWaitingRoomContext19func_ov002_021157f8Ev kind:function(arm,size=0x178) addr:0x021157f8
-_ZN24CCommuWaitingRoomContext19func_ov002_02115970Ev kind:function(arm,size=0xf4) addr:0x02115970
+_ZN24CCommuWaitingRoomContext15LoadPartnerDataEiii kind:function(arm,size=0x130) addr:0x02115308
+_ZN24CCommuWaitingRoomContext14TrySetupPlayerEi kind:function(arm,size=0x3c0) addr:0x02115438
+_ZN24CCommuWaitingRoomContext17UpdateRoomPlayersEv kind:function(arm,size=0x178) addr:0x021157f8
+_ZN24CCommuWaitingRoomContext19CheckPresentPlayersEv kind:function(arm,size=0xf4) addr:0x02115970
 _ZN22CCommuWaitingRoomStateC1Ev kind:function(arm,size=0x40) addr:0x02115a64
 _ZN22CCommuWaitingRoomState4ProcEP13CFieldContexti kind:function(arm,size=0x78) addr:0x02115aa4
 _ZN22CCommuWaitingRoomState19func_ov002_02115b1cEP24CCommuWaitingRoomContextP17CCommuDataManager kind:function(arm,size=0x224) addr:0x02115b1c
@@ -2061,28 +2061,28 @@ gBehaviorScriptNumbers kind:data(any) addr:0x0211fae8
 @7897 kind:data(any) addr:0x0211fb4c local
 @7987 kind:data(any) addr:0x0211fb68 local
 gLevelPointsBarLayout kind:data(any) addr:0x0211fb88
-@8559 kind:data(any) addr:0x0211fb94 local
-data_ov002_0211fbc4 kind:data(byte[5]) addr:0x0211fbc4 local
-@7608 kind:data(any) addr:0x0211fbcc local
-@7724 kind:data(any) addr:0x0211fbfc local
-@7749 kind:data(any) addr:0x0211fc00 local
-@7751 kind:data(any) addr:0x0211fc04 local
-@7726 kind:data(any) addr:0x0211fc0c local
-@7630 kind:data(any) addr:0x0211fc14 local
-@7606 kind:data(any) addr:0x0211fc1c local
-@7753 kind:data(any) addr:0x0211fc24 local
-@7728 kind:data(any) addr:0x0211fc30 local
-@7755 kind:data(any) addr:0x0211fc3c local
-@7730 kind:data(any) addr:0x0211fc4c local
-@7757 kind:data(any) addr:0x0211fc5c local
-@7732 kind:data(any) addr:0x0211fc70 local
-@7759 kind:data(any) addr:0x0211fc84 local
-@7734 kind:data(any) addr:0x0211fc9c local
-@7736 kind:data(any) addr:0x0211fcb4 local
-@7761 kind:data(any) addr:0x0211fcd0 local
-@7738 kind:data(any) addr:0x0211fcec local
-@7763 kind:data(any) addr:0x0211fd0c local
-@7689 kind:data(any) addr:0x0211fd2c local
+@8553 kind:data(any) addr:0x0211fb94 local
+gCommuPlayerTextMessageNumbers kind:data(byte[5]) addr:0x0211fbc4 local
+@7602 kind:data(any) addr:0x0211fbcc local
+@7718 kind:data(any) addr:0x0211fbfc local
+@7743 kind:data(any) addr:0x0211fc00 local
+@7745 kind:data(any) addr:0x0211fc04 local
+@7720 kind:data(any) addr:0x0211fc0c local
+@7624 kind:data(any) addr:0x0211fc14 local
+@7600 kind:data(any) addr:0x0211fc1c local
+@7747 kind:data(any) addr:0x0211fc24 local
+@7722 kind:data(any) addr:0x0211fc30 local
+@7749 kind:data(any) addr:0x0211fc3c local
+@7724 kind:data(any) addr:0x0211fc4c local
+@7751 kind:data(any) addr:0x0211fc5c local
+@7726 kind:data(any) addr:0x0211fc70 local
+@7753 kind:data(any) addr:0x0211fc84 local
+@7728 kind:data(any) addr:0x0211fc9c local
+@7730 kind:data(any) addr:0x0211fcb4 local
+@7755 kind:data(any) addr:0x0211fcd0 local
+@7732 kind:data(any) addr:0x0211fcec local
+@7757 kind:data(any) addr:0x0211fd0c local
+@7683 kind:data(any) addr:0x0211fd2c local
 __sinit_code_020dad98.cpp kind:function(arm,size=0x70) addr:0x0211fd8c local
 __sinit_code_020dae90.cpp kind:function(arm,size=0x58) addr:0x0211fdfc local
 __sinit_code_020db3f4.cpp kind:function(arm,size=0x2c) addr:0x0211fe54 local
@@ -2530,9 +2530,9 @@ _ZTS16CFieldUpperLobby kind:data(byte[19]) addr:0x02124c50 weak
 _ZTV16CFieldUpperLobby kind:data(any) addr:0x02124c64
 _ZTI11CCommuField kind:data(any) addr:0x02124ca4 weak
 _ZTS11CCommuField kind:data(byte[14]) addr:0x02124cb0 weak
-__FUNCTION__$6933 kind:data(any) addr:0x02124cc0 local
+__FUNCTION__$6927 kind:data(any) addr:0x02124cc0 local
 _ZTV11CCommuField kind:data(any) addr:0x02124cd0
-@7154 kind:data(byte[15]) addr:0x02124d14 local
+@7148 kind:data(byte[15]) addr:0x02124d14 local
 _ZTI12CCommuPlayer kind:data(any) addr:0x02124d24 weak
 _ZTS12CCommuPlayer kind:data(byte[15]) addr:0x02124d30 weak
 _ZTV12CCommuPlayer kind:data(any) addr:0x02124d40
@@ -2548,19 +2548,19 @@ _ZTV19CCommuPokemonManage kind:data(any) addr:0x02124f88
 _ZTI13CCommuContext kind:data(any) addr:0x02124fb8 weak
 _ZTS13CCommuContext kind:data(any) addr:0x02124fc4 weak
 _ZTV13CCommuContext kind:data(any) addr:0x02124fd4
-@10716 kind:data(byte[9]) addr:0x02125088 local
-@10717 kind:data(byte[5]) addr:0x02125094 local
+@10710 kind:data(byte[9]) addr:0x02125088 local
+@10711 kind:data(byte[5]) addr:0x02125094 local
 _ZTI18CCommuPlayerManage kind:data(any) addr:0x0212509c weak
 _ZTS18CCommuPlayerManage kind:data(byte[21]) addr:0x021250a8 weak
 _ZTV18CCommuPlayerManage kind:data(any) addr:0x021250c0
 _ZTI19CCommuPlayerControl kind:data(any) addr:0x021250f0 weak
 _ZTS19CCommuPlayerControl kind:data(byte[22]) addr:0x021250fc weak
 _ZTV19CCommuPlayerControl kind:data(any) addr:0x02125114
-__FUNCTION__$6725 kind:data(byte[5]) addr:0x02125160 local
+__FUNCTION__$6719 kind:data(byte[5]) addr:0x02125160 local
 _ZTI23CCommuFieldMapJumpState kind:data(any) addr:0x02125168 weak
 _ZTS23CCommuFieldMapJumpState kind:data(byte[26]) addr:0x02125174 weak
 _ZTV23CCommuFieldMapJumpState kind:data(any) addr:0x02125190
-@6817 kind:data(byte[27]) addr:0x021251b0 local
+@6811 kind:data(byte[27]) addr:0x021251b0 local
 _ZTI21CCommuFieldClearState kind:data(any) addr:0x021251cc weak
 _ZTS21CCommuFieldClearState kind:data(any) addr:0x021251d8 weak
 _ZTV21CCommuFieldClearState kind:data(any) addr:0x021251f0
@@ -2588,7 +2588,7 @@ _ZTV30CCommuFieldPartnerPokemonState kind:data(any) addr:0x02125480
 _ZTI30CCommuFieldAuthoringEventState kind:data(any) addr:0x021254ac weak
 _ZTV30CCommuFieldAuthoringEventState kind:data(any) addr:0x021254b8
 _ZTS30CCommuFieldAuthoringEventState kind:data(byte[33]) addr:0x021254d8 weak
-@6726 kind:data(byte[11]) addr:0x021254fc local
+@6720 kind:data(byte[11]) addr:0x021254fc local
 _ZTI19CCommuTextPrimitive kind:data(any) addr:0x02125508 weak
 _ZTS19CCommuTextPrimitive kind:data(byte[22]) addr:0x02125514 weak
 _ZTV19CCommuTextPrimitive kind:data(any) addr:0x0212552c
@@ -2596,10 +2596,10 @@ _ZTS22CCommuFieldPlayerGauge kind:data(byte[25]) addr:0x02125560 weak
 _ZTI22CCommuFieldPlayerGauge kind:data(any) addr:0x0212557c weak
 _ZTV22CCommuFieldPlayerGauge kind:data(any) addr:0x021255a4
 _ZTI17CCommuWaitingRoom kind:data(any) addr:0x02125614 weak
-__FUNCTION__$7168 kind:data(any) addr:0x02125620 local
+__FUNCTION__$7162 kind:data(any) addr:0x02125620 local
 _ZTS17CCommuWaitingRoom kind:data(any) addr:0x02125630 weak
 _ZTV17CCommuWaitingRoom kind:data(any) addr:0x02125644
-@7439 kind:data(byte[21]) addr:0x02125688 local
+@7433 kind:data(byte[21]) addr:0x02125688 local
 _ZTI24CCommuWaitingRoomContext kind:data(any) addr:0x021256a0 weak
 _ZTS24CCommuWaitingRoomContext kind:data(byte[27]) addr:0x021256ac weak
 _ZTV24CCommuWaitingRoomContext kind:data(any) addr:0x021256c8
@@ -2607,10 +2607,10 @@ _ZTI22CCommuWaitingRoomState kind:data(any) addr:0x0212577c weak
 _ZTS22CCommuWaitingRoomState kind:data(byte[25]) addr:0x02125788 weak
 _ZTV22CCommuWaitingRoomState kind:data(any) addr:0x021257a4
 _ZTI13CReleaseScene kind:data(any) addr:0x021257c4 weak
-__FUNCTION__$7328 kind:data(byte[13]) addr:0x021257d0 local
+__FUNCTION__$7322 kind:data(byte[13]) addr:0x021257d0 local
 _ZTS13CReleaseScene kind:data(any) addr:0x021257e0 weak
 _ZTV13CReleaseScene kind:data(any) addr:0x021257f0
-@8536 kind:data(byte[17]) addr:0x02125830 local
+@8530 kind:data(byte[17]) addr:0x02125830 local
 __FUNCTION__$9937 kind:data(any) addr:0x02125844 local
 data_ov002_02125860 kind:data(any) addr:0x02125860
 @11091 kind:data(byte[23]) addr:0x02125d00 local
@@ -2690,32 +2690,32 @@ data_ov002_021299a0 kind:bss(size=0x4) addr:0x021299a0
 data_ov002_021299b0 kind:bss(size=0x28b4) addr:0x021299b0
 gCommuFieldPokemonPlacementsGuard kind:bss addr:0x0212c264
 gCommuFieldPokemonPlacements kind:bss(size=0x280) addr:0x0212c268
-@7046 kind:bss addr:0x0212c4e8 local
+@7040 kind:bss addr:0x0212c4e8 local
 gCommuFieldState kind:bss(size=0x90) addr:0x0212c4f4
-@7217 kind:bss addr:0x0212c584 local
+@7211 kind:bss addr:0x0212c584 local
 gCommuPokemonManage kind:bss(size=0x14) addr:0x0212c590
 data_ov002_0212c5a4 kind:bss addr:0x0212c5a4
 gCommuJumpPokemonPlacementsGuard kind:bss addr:0x0212c5a8
 gCommuJumpPokemonPlacements kind:bss(size=0x280) addr:0x0212c5ac
-@6982 kind:bss addr:0x0212c82c local
+@6976 kind:bss addr:0x0212c82c local
 gCommuPlayerManage kind:bss(size=0x14) addr:0x0212c838
-@6765 kind:bss addr:0x0212c84c local
-data_ov002_0212c858 kind:bss(size=0x14) addr:0x0212c858
-@6795 kind:bss addr:0x0212c86c local
-data_ov002_0212c878 kind:bss(size=0x18) addr:0x0212c878
-@6801 kind:bss addr:0x0212c890 local
-data_ov002_0212c89c kind:bss(size=0x18) addr:0x0212c89c
-@7114 kind:bss addr:0x0212c8b4 local
-data_ov002_0212c8c0 kind:bss(size=0x14) addr:0x0212c8c0
-@6435 kind:bss addr:0x0212c8d4 local
-data_ov002_0212c8e0 kind:bss(size=0x7c) addr:0x0212c8e0
-@6445 kind:bss addr:0x0212c95c local
-data_ov002_0212c968 kind:bss(size=0x14) addr:0x0212c968
-@6726 kind:bss addr:0x0212c97c local
-data_ov002_0212c988 kind:bss(size=0x2dc) addr:0x0212c988
+@6759 kind:bss addr:0x0212c84c local
+gCommuFieldMapJumpState kind:bss(size=0x14) addr:0x0212c858
+@6789 kind:bss addr:0x0212c86c local
+gCommuFieldClearState kind:bss(size=0x18) addr:0x0212c878
+@6795 kind:bss addr:0x0212c890 local
+gCommuFieldGameOverState kind:bss(size=0x18) addr:0x0212c89c
+@7108 kind:bss addr:0x0212c8b4 local
+gCommuFieldToCaptureState kind:bss(size=0x14) addr:0x0212c8c0
+@6429 kind:bss addr:0x0212c8d4 local
+gCommuFieldAreaChangeState kind:bss(size=0x7c) addr:0x0212c8e0
+@6439 kind:bss addr:0x0212c95c local
+gCommuWarpPointManage kind:bss(size=0x14) addr:0x0212c968
+@6720 kind:bss addr:0x0212c97c local
+gCommuFieldTargetClearState kind:bss(size=0x2dc) addr:0x0212c988
 data_ov002_0212cc64 kind:bss addr:0x0212cc64
-@6350 kind:bss addr:0x0212cc6c local
-data_ov002_0212cc78 kind:bss addr:0x0212cc78
+@6344 kind:bss addr:0x0212cc6c local
+gCommuFieldAuthoringEventState kind:bss addr:0x0212cc78
 data_ov002_0212ccf8 kind:bss(size=0x1fc) addr:0x0212ccf8
 @6363 kind:bss addr:0x0212cef4 local
 data_ov002_0212cf00 kind:bss(size=0xa0) addr:0x0212cf00

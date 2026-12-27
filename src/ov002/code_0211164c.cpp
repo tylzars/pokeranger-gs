@@ -68,85 +68,85 @@
 #include "main/code_02062d28.h"
 #include "main/scene_ids.h"
 
-void CCommuFieldToCaptureState::Enter(CFieldContext *a1) {
+void CCommuFieldToCaptureState::Enter(CFieldContext *context) {
     mUnk_10 = 0;
 }
 
-void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
-    ScreenFaders *v0 = &gScreenFaders;
-    CCommuDataManager *v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
+    ScreenFaders *faders = &gScreenFaders;
+    CCommuDataManager *dataManager;
+    s32 captureTarget;
+    s32 pokemonId;
+    s32 aid;
 
-    a1->GetPlayer(-1);
-    v1 = gCommuDataManager;
-    v5 = v1->GetAid();
-    v3 = ((CCommuContext *) a1)->mCaptureTarget;
-    v4 = ((CCommuContext *) a1)->mCapturePokemonId;
+    context->GetPlayer(-1);
+    dataManager = gCommuDataManager;
+    aid = dataManager->GetAid();
+    captureTarget = ((CCommuContext *) context)->mCaptureTarget;
+    pokemonId = ((CCommuContext *) context)->mCapturePokemonId;
     switch (mUnk_10) {
         case 0:
-            struct CommuPlayerStatus *q = &gCommuData.mPlayerStatuses[v5];
-            q->mKindAndTime = q->mKindAndTime & ~0xff000000 | 0x7000000;
-            q->mArg = v3;
-            func_ov002_02111950();
+            struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
+            status->mKindAndTime = status->mKindAndTime & ~0xff000000 | 0x7000000;
+            status->mArg = captureTarget;
+            StartCaptureFadeOut();
             break;
         case 1:
-            if (v0->IsFading(0) != 0) {
+            if (faders->IsFading(0) != FALSE) {
                 break;
             }
             mUnk_10 = 2;
         case 2:
-            if (v1->GetPlayerMode(v5) != 2) {
-                v1->RequestCapture(v3);
-                struct CaptureData *d = &gCaptureData;
-                InitCaptureData(d);
-                gCaptureData.AddPokemon((u16) v4, 0, 0, 0);
-                struct CaptureSetup *f = &gCaptureData.mSetup;
-                if (((CCommuContext *) a1)->mIsFinalCapture != FALSE) {
-                    f->mFlags |= 1;
+            if (dataManager->GetPlayerMode(aid) != 2) {
+                dataManager->RequestCapture(captureTarget);
+                struct CaptureData *captureData = &gCaptureData;
+                InitCaptureData(captureData);
+                gCaptureData.AddPokemon((u16) pokemonId, 0, 0, 0);
+                struct CaptureSetup *setup = &gCaptureData.mSetup;
+                if (((CCommuContext *) context)->mIsFinalCapture != FALSE) {
+                    setup->mFlags |= 1;
                 }
-                s32 x = 0;
-                if (v4 == 3) {
-                    x = 1;
+                s32 seqKind = 0;
+                if (pokemonId == 3) {
+                    seqKind = 1;
                 }
-                d->mSetup.mSeqKind = x;
-                d->mPlayerCount = v1->CountConnected();
-                d->mOwnAid = v5;
+                captureData->mSetup.mSeqKind = seqKind;
+                captureData->mPlayerCount = dataManager->CountConnected();
+                captureData->mOwnAid = aid;
                 for (u32 i = 0; i < 4; i++) {
-                    if (v1->IsConnected(i) != 0) {
+                    if (dataManager->IsConnected(i) != 0) {
                         s32 j = i;
-                        d->mPlayers[j].mPartyCount = 1;
-                        d->mPlayers[j].mPartyPokemonIds[0] = gCommuData.mPlayers[j].mPokemonId;
+                        captureData->mPlayers[j].mPartyCount = 1;
+                        captureData->mPlayers[j].mPartyPokemonIds[0] = gCommuData.mPlayers[j].mPokemonId;
                     }
                 }
-                struct CapturePlayerEntry *e = &d->mPlayers[v5];
-                e->mGaugeValue = a1->GetGauge(-1);
-                e->mGaugeMax = a1->GetPlayerGaugeMax(-1);
-                e->mSecondGaugeValue = a1->GetSecondGauge(-1);
-                e->mSecondGaugeMax = a1->GetPlayerSecondGaugeMax(-1);
-                struct CaptureSetup *g = &d->mSetup;
-                g->mUnk_02 = a1->GetCaptureBgIndex();
-                g->mSeqKind = ((CCommuContext *) a1)->GetCaptureSeqKind();
-                ((CCommuPlayer *) a1->GetPlayer(-1))->SetCapturing();
+                struct CapturePlayerEntry *entry = &captureData->mPlayers[aid];
+                entry->mGaugeValue = context->GetGauge(-1);
+                entry->mGaugeMax = context->GetPlayerGaugeMax(-1);
+                entry->mSecondGaugeValue = context->GetSecondGauge(-1);
+                entry->mSecondGaugeMax = context->GetPlayerSecondGaugeMax(-1);
+                struct CaptureSetup *captureSetup = &captureData->mSetup;
+                captureSetup->mUnk_02 = context->GetCaptureBgIndex();
+                captureSetup->mSeqKind = ((CCommuContext *) context)->GetCaptureSeqKind();
+                ((CCommuPlayer *) context->GetPlayer(-1))->SetCapturing();
                 break;
             }
-            if (a1->mNextSceneId < 0) {
-                a1->mNextSceneId = SCENE_ID_COMMU_CAPTURE;
+            if (context->mNextSceneId < 0) {
+                context->mNextSceneId = SCENE_ID_COMMU_CAPTURE;
             }
             mUnk_10 = 5;
             break;
         case 3:
-            if (v1->GetPlayerMode(v5) != 2) {
+            if (dataManager->GetPlayerMode(aid) != 2) {
                 break;
             }
-            if (a1->mNextSceneId < 0) {
-                a1->mNextSceneId = SCENE_ID_COMMU_CAPTURE;
+            if (context->mNextSceneId < 0) {
+                context->mNextSceneId = SCENE_ID_COMMU_CAPTURE;
             }
             mUnk_10 = 5;
             break;
         case 4:
-            if (v0->IsFading(0) == 0) {
+            if (faders->IsFading(0) == FALSE) {
                 mUnk_10 = 5;
             }
             break;
@@ -155,14 +155,14 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
     }
 }
 
-void CCommuFieldToCaptureState::Leave(CFieldContext *a1) {
-    a1->mJumpMapId = 0xffff;
-    a1->mJumpStartPoint = 0;
-    a1->mJumpX = 0;
-    a1->mJumpY = 0;
+void CCommuFieldToCaptureState::Leave(CFieldContext *context) {
+    context->mJumpMapId = 0xffff;
+    context->mJumpStartPoint = 0;
+    context->mJumpX = 0;
+    context->mJumpY = 0;
 }
 
-void CCommuFieldToCaptureState::func_ov002_02111950() {
+void CCommuFieldToCaptureState::StartCaptureFadeOut() {
     gScreenFaders.StartFadeOut(0, 0xf, 1);
     gScreenFaders.StartFadeOut(1, 0xf, 1);
     gSoundManager.StartSeqArc(0x1f9);
@@ -171,4 +171,4 @@ void CCommuFieldToCaptureState::func_ov002_02111950() {
 
 void CCommuFieldToCaptureState::DrawState() {}
 
-CCommuFieldToCaptureState data_ov002_0212c8c0;
+CCommuFieldToCaptureState gCommuFieldToCaptureState;

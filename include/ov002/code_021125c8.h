@@ -8,82 +8,92 @@
 #include "main/code_020646d4.h"
 
 class IDrawableListener;
-struct Unkov002_02113304;
+struct CommuTextQuad;
 
-struct Unkov002_02113304 {
+// The textured quad the player text is drawn on.
+struct CommuTextQuad {
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s16 mUnk_04;
+    /* 4 */ s16 mBufferSize;
     /* 6 */ u8 pad_06[0x2];
-    /* 8 */ s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
-    /* c */ s16 mUnk_0c;
-    /* e */ s16 mUnk_0e;
+    /* 8 */ s16 mTexT;
+    /* a */ s16 mTexS;
+    /* c */ s16 mWidth;
+    /* e */ s16 mHeight;
 };
 
-struct Unkov002_02112ea8C {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02[16];
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
+// CommuTextQueue::mState
+#define COMMU_TEXT_STATE_IDLE 0
+#define COMMU_TEXT_STATE_READ 1
+#define COMMU_TEXT_STATE_WAIT 2
+// CCommuTextPrimitive::QueueCommand; FIRST_MESSAGE and the four after it show a message
+#define COMMU_TEXT_HIDE 1
+#define COMMU_TEXT_SHOW 2
+#define COMMU_TEXT_PLAYER_NAME 3
+#define COMMU_TEXT_FIRST_MESSAGE 4
+struct CommuTextQueue {
+    /* 00 */ u8 mReadIndex;
+    /* 01 */ u8 mWriteIndex;
+    /* 02 */ u8 mCommands[16];
+    /* 12 */ u16 mState;
+    /* 14 */ s16 mWaitTimer;
+    /* 16 */ s16 mMessageTimer;
 };
 
 class CTexture;
 struct TexturePalette;
 
+// The text above a wireless player: the name or a short message, drawn into a texture.
 class CCommuTextPrimitive : public CDrawable {
 public:
     CCommuTextPrimitive();
-    void NNSi_G2dTextCanvasDrawText(s32 a1, s32 a2, s32 a3, s32 a4, u8 *a5, s32 a6);
-    void func_ov002_021131b0(struct EnvEffectMaterial *a1);
-    void func_ov002_021131dc(struct EnvEffectMaterial *a1);
-    void func_ov002_02113304(struct Unkov002_02113304 *a1);
-    void func_ov002_02113628(const void *a1);
-    void func_ov002_02113778();
+    void CreateMaterialCommands(struct EnvEffectMaterial *a1);
+    void BuildMaterialCommands(struct EnvEffectMaterial *a1);
+    void CreateQuadCommands(struct CommuTextQuad *a1);
+    void DrawText(const void *a1);
+    void QueueTextureTransfer();
     virtual ~CCommuTextPrimitive();
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    virtual void func_v4();
-    virtual void func_v5(s32 a1);
-    virtual void func_v6();
-    virtual void func_v7(s32 a1, s32 a2);
-    virtual void func_v8(s32 a1, s32 a2);
-    virtual void func_v9(struct Vec2 a1);
-    virtual void func_v10(struct Vec2 a1);
-    void func_ov002_02113408();
-    void func_ov002_02113460();
-    void func_ov002_02113020();
+    virtual void Init();
+    virtual void Update(s32 a1);
+    virtual void Release();
+    virtual void QueueCommand(s32 a1, s32 a2);
+    virtual void SetPosition(s32 a1, s32 a2);
+    virtual void SetPositionFx(struct Vec2 a1);
+    virtual void SetScale(struct Vec2 a1);
+    void InitTextCanvas();
+    void CreateTexture();
+    void AddToRenderer();
 
-    /* 000c */ s32 mUnk_0c;
-    /* 0010 */ void *mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ void *mUnk_18;
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ s32 mUnk_20;
-    /* 0024 */ s32 mUnk_24;
-    /* 0028 */ s32 mUnk_28;
-    /* 002c */ s16 mUnk_2c;
-    /* 002e */ s16 mUnk_2e;
-    /* 0030 */ s32 mUnk_30;
-    /* 0034 */ s32 mUnk_34;
-    /* 0038 */ u16 mUnk_38;
+    /* 000c */ BOOL mIsShown;
+    /* 0010 */ void *mMaterialCommands;
+    /* 0014 */ s32 mMaterialCommandsSize;
+    /* 0018 */ void *mQuadCommands;
+    /* 001c */ s32 mQuadCommandsSize;
+    /* 0020 */ s32 mDepthCount;
+    /* 0024 */ s32 mPositionX;
+    /* 0028 */ s32 mPositionY;
+    /* 002c */ s16 mPivotX;
+    /* 002e */ s16 mPivotY;
+    /* 0030 */ s32 mScaleX;
+    /* 0034 */ s32 mScaleY;
+    /* 0038 */ u16 mAlpha;
     /* 003a */ u8 pad_3a[0x2];
-    /* 003c */ struct EnvEffectMaterial mUnk_3c;
-    /* 0060 */ struct Unkov002_02113304 mUnk_60;
+    /* 003c */ struct EnvEffectMaterial mMaterial;
+    /* 0060 */ struct CommuTextQuad mQuad;
     /* 0070 */ u16 mUnk_70;
     /* 0072 */ u16 mUnk_72;
-    /* 0074 */ s32 mUnk_74;
-    /* 0078 */ u8 mUnk_78[0x40];
-    /* 00b8 */ struct Unkov002_02112ea8C mUnk_b8;
-    /* 00d0 */ NNSG2dFont *mUnk_d0;
-    /* 00d4 */ NNSG2dCharCanvas mUnk_d4;
-    /* 00ec */ TextCanvas mUnk_ec;
-    /* 00fc */ CTexture *mUnk_fc;
-    /* 0100 */ struct TexturePalette *mUnk_100;
-    /* 0104 */ u8 mUnk_104[0x800];
-    /* 0904 */ u8 mUnk_904[0x800];
-    /* 1104 */ u16 mUnk_1104[1];
+    /* 0074 */ s32 mPlayerNameLength;
+    /* 0078 */ u8 mPlayerName[0x40];
+    /* 00b8 */ struct CommuTextQueue mQueue;
+    /* 00d0 */ NNSG2dFont *mFont;
+    /* 00d4 */ NNSG2dCharCanvas mCharCanvas;
+    /* 00ec */ TextCanvas mTextCanvas;
+    /* 00fc */ CTexture *mTexture;
+    /* 0100 */ struct TexturePalette *mTexturePalette;
+    /* 0104 */ u8 mCharData[0x800];
+    /* 0904 */ u8 mTextureData[0x800];
+    /* 1104 */ u16 mPaletteColors[1];
     /* 1106 */ u8 pad_1106[0x2];
 };
 
@@ -96,12 +106,12 @@ public:
     virtual void Leave(CFieldContext *a1);
 
     /* 04 */ u8 pad_04[0x44];
-    /* 48 */ s32 mUnk_48;
+    /* 48 */ s32 mState;
     /* 4c */ u8 pad_4c[0x4];
-    /* 50 */ s32 mUnk_50;
+    /* 50 */ BOOL mUsesFade;
     /* 54 */ s32 mUnk_54;
-    /* 58 */ class ScriptRunner mUnk_58;
-    /* 7c */ u8 mUnk_7c[0x4];
+    /* 58 */ class ScriptRunner mScriptRunner;
+    /* 7c */ u8 mScriptStack[0x4];
 };
 
 extern s32 data_ov002_0212cc64[];

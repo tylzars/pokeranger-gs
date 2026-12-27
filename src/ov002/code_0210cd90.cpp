@@ -107,7 +107,7 @@ void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
     mWildPokemonManage = &gCommuPokemonManage;
     mTargetObjectManage = &gFieldTargetObjectManage;
     mCommuPlayerManage = &gCommuPlayerManage;
-    mWarpPointManage = &data_ov002_0212c968;
+    mWarpPointManage = &gCommuWarpPointManage;
     mNpcManage = &gFieldNpcManage;
     if (mTreasureEffectManage != NULL) {
         delete mTreasureEffectManage;
@@ -480,7 +480,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
 s32 data_ov002_0212c5a4;
 
 s32 gCommuJumpPokemonPlacementsGuard;
-extern class CCommuFieldMapJumpState data_ov002_0212c858;
+extern class CCommuFieldMapJumpState gCommuFieldMapJumpState;
 
 void CCommuContext::DrawField() {
     u32 i;
@@ -684,19 +684,19 @@ void *CCommuContext::GetState(s32 stateId) {
         case 1:
             return &gCommuFieldState;
         case 4:
-            return &data_ov002_0212c858;
+            return &gCommuFieldMapJumpState;
         case 0xa:
-            return &data_ov002_0212c878;
+            return &gCommuFieldClearState;
         case 0xb:
-            return &data_ov002_0212c89c;
+            return &gCommuFieldGameOverState;
         case 3:
-            return &data_ov002_0212c8c0;
+            return &gCommuFieldToCaptureState;
         case 0xc:
-            return &data_ov002_0212c8e0;
+            return &gCommuFieldAreaChangeState;
         case 0x18:
-            return &data_ov002_0212c988;
+            return &gCommuFieldTargetClearState;
         case 0x19:
-            return &data_ov002_0212cc78;
+            return &gCommuFieldAuthoringEventState;
         case 0x1a:
             return &data_ov002_0212cf00;
         default:
@@ -931,7 +931,7 @@ void CCommuContext::InitPlayerPartner(s32 playerIndex, s32 pokemonId) {
     PokeParamTable *paramTable = &gPokeParamTable;
     CFieldPlayer *player = GetPlayer(playerIndex);
     BOOL isOwn = playerIndex == commuData->GetAid();
-    GetPartnerState(playerIndex)->mUnk_148 = isOwn;
+    GetPartnerState(playerIndex)->mCanStartTargetClear = isOwn;
     (GetCompanions(playerIndex))->Init(player, GetPartnerState(playerIndex));
 
     CFieldActorManage *party = (CFieldActorManage *) GetPlayerParty(playerIndex);

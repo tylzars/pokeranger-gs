@@ -106,7 +106,7 @@
 CCommuPlayer::CCommuPlayer() {
     EnableFootSteps(0x1cc, 0x18);
     mUnk_7dc |= 0x200;
-    mTextPrimitive.func_v4();
+    mTextPrimitive.Init();
 }
 
 void CCommuPlayer::Update(s32 frames) {
@@ -117,8 +117,8 @@ void CCommuPlayer::Update(s32 frames) {
         return;
     }
     position = GetPosition();
-    mTextPrimitive.func_v9(*(Vec2 *) &position->mX);
-    mTextPrimitive.func_v5(frames);
+    mTextPrimitive.SetPositionFx(*(Vec2 *) &position->mX);
+    mTextPrimitive.Update(frames);
 }
 
 void CCommuPlayer::Draw() {
@@ -126,7 +126,7 @@ void CCommuPlayer::Draw() {
     if (!mEnabled) {
         return;
     }
-    mTextPrimitive.func_ov002_02113020();
+    mTextPrimitive.AddToRenderer();
 }
 
 void CCommuPlayer::SetCapturingAndShowIcon() {
@@ -215,20 +215,20 @@ void CCommuPlayer::ResetColorAndTimers() {
 }
 
 void CCommuPlayer::SetPlayerName(s32 aid) {
-    CopyStringUpToSize((char *) mTextPrimitive.mUnk_78, gCommuDataManager->GetPlayerName(aid), 0x1f);
-    mTextPrimitive.mUnk_74 = GetStringLength(mTextPrimitive.mUnk_78);
+    CopyStringUpToSize((char *) mTextPrimitive.mPlayerName, gCommuDataManager->GetPlayerName(aid), 0x1f);
+    mTextPrimitive.mPlayerNameLength = GetStringLength(mTextPrimitive.mPlayerName);
 }
 
 void CCommuPlayer::PrintPlayerName() {
-    mTextPrimitive.func_v7(3, 0);
+    mTextPrimitive.QueueCommand(COMMU_TEXT_PLAYER_NAME, 0);
 }
 
 void CCommuPlayer::ShowText() {
-    mTextPrimitive.mUnk_0c = 1;
+    mTextPrimitive.mIsShown = TRUE;
 }
 
 void CCommuPlayer::HideText() {
-    mTextPrimitive.mUnk_0c = 0;
+    mTextPrimitive.mIsShown = FALSE;
 }
 
 void CCommuPlayer::PrintContentsMessage(s32 contentsKind) {
@@ -236,22 +236,22 @@ void CCommuPlayer::PrintContentsMessage(s32 contentsKind) {
 
     switch (contentsKind) {
         case 0:
-            command = 4;
+            command = COMMU_TEXT_FIRST_MESSAGE;
             break;
         case 1:
-            command = 5;
+            command = COMMU_TEXT_FIRST_MESSAGE + 1;
             break;
         case 2:
-            command = 6;
+            command = COMMU_TEXT_FIRST_MESSAGE + 2;
             break;
         case 3:
-            command = 7;
+            command = COMMU_TEXT_FIRST_MESSAGE + 3;
             break;
         default:
-            command = 8;
+            command = COMMU_TEXT_FIRST_MESSAGE + 4;
             break;
     }
-    mTextPrimitive.func_v7(command, 0);
+    mTextPrimitive.QueueCommand(command, 0);
 }
 
 void CCommuPlayer::ResetMoveState() {

@@ -40,90 +40,90 @@
 #include "main/code_02041f08.h"
 #include "ov002/code_020ffa8c.h"
 
-void CCommuFieldMapJumpState::Enter(CFieldContext *a1) {
+void CCommuFieldMapJumpState::Enter(CFieldContext *context) {
     mUnk_10 = 0;
-    a1->mActiveFlags = 0xcbaff;
+    context->mActiveFlags = 0xcbaff;
 }
 
-void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
-    ScreenFaders *v0 = &gScreenFaders;
-    CCommuPlayer *v1;
-    CCommuDataManager *v2;
-    s32 v4;
-    struct Vec2 *v5;
-    struct Vec2 *v6;
-    class CCommuFieldUpper *v7;
-    s32 *v8;
+void CCommuFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
+    ScreenFaders *faders = &gScreenFaders;
+    CCommuPlayer *player;
+    CCommuDataManager *dataManager;
+    s32 aid;
+    struct Vec2 *position;
+    struct Vec2 *goalPosition;
+    class CCommuFieldUpper *upper;
+    s32 *positionX;
 
-    v1 = (CCommuPlayer *) a1->GetPlayer(-1);
-    v2 = gCommuDataManager;
-    v4 = v2->GetAid();
+    player = (CCommuPlayer *) context->GetPlayer(-1);
+    dataManager = gCommuDataManager;
+    aid = dataManager->GetAid();
     switch (mUnk_10) {
         case 0:
-            v0->StartFadeOut(0, 0xf, 1);
-            v0->StartFadeOut(1, 0xf, 1);
+            faders->StartFadeOut(0, 0xf, 1);
+            faders->StartFadeOut(1, 0xf, 1);
             mUnk_10 = 1;
             break;
         case 1:
-            if (v0->IsFading(0) == 0) {
+            if (faders->IsFading(0) == FALSE) {
                 mUnk_10 = 2;
             }
             break;
         case 2:
             gBinaryFileLoadManage->CancelAllLoads();
             gBinaryFileLoadManage->SetAsync(0, "CommuFieldMapJumpState.cpp", 0x55, __FUNCTION__);
-            a1->JumpToStartPoint(a1->mJumpMapId, a1->mJumpStartPoint, v2);
+            context->JumpToStartPoint(context->mJumpMapId, context->mJumpStartPoint, dataManager);
             mUnk_10 = 3;
-            a1->RestoreTargetStates(v2);
-            v5 = (v1->GetPosition());
-            v1->mUnk_894.mX = v5->mX;
-            v1->mUnk_894.mY = v5->mY;
-            v6 = (v1->GetPosition());
-            v1->mMover.mGoal.mX = v6->mX;
-            v1->mMover.mGoal.mY = v6->mY;
-            v7 = ((CCommuContext *) a1)->mCommuUpper;
-            if (v7 != 0) {
-                v7->ReloadMapScreen();
-                v8 = (int *) (v1->GetPosition());
-                v7->ScrollMapTo(*v8 >> 0xc, v1->GetPosition()->mY >> 0xc);
+            context->RestoreTargetStates(dataManager);
+            position = (player->GetPosition());
+            player->mUnk_894.mX = position->mX;
+            player->mUnk_894.mY = position->mY;
+            goalPosition = (player->GetPosition());
+            player->mMover.mGoal.mX = goalPosition->mX;
+            player->mMover.mGoal.mY = goalPosition->mY;
+            upper = ((CCommuContext *) context)->mCommuUpper;
+            if (upper != NULL) {
+                upper->ReloadMapScreen();
+                positionX = (int *) (player->GetPosition());
+                upper->ScrollMapTo(*positionX >> 0xc, player->GetPosition()->mY >> 0xc);
             }
             gBinaryFileLoadManage->SetAsync(1, "CommuFieldMapJumpState.cpp", 0x6c, __FUNCTION__);
             mUnk_10 = 3;
             break;
         case 3:
-            if (v2->GetPlayerMode(v4) != 1) {
+            if (dataManager->GetPlayerMode(aid) != 1) {
                 SetRequest(1, 0);
-                gCommuData.mRequestArg = a1->mJumpMapId & 0xff;
-                if (v4 == 0) {
+                gCommuData.mRequestArg = context->mJumpMapId & 0xff;
+                if (aid == 0) {
                     return;
                 }
-                gCommuData.mPlayerCommands[v4].mCommand = 0;
-                SetLocalCommand(v4, 0, 0);
+                gCommuData.mPlayerCommands[aid].mCommand = 0;
+                SetLocalCommand(aid, 0, 0);
                 return;
             }
-            func_ov002_02110f48();
+            StartJumpFadeIn();
             break;
         case 4:
-            if (v0->IsFading(0) == 0) {
+            if (faders->IsFading(0) == FALSE) {
                 mUnk_10 = 5;
             }
             break;
         case 5:
-            a1->mNextStateId = 1;
-            a1->mNextStateArg = 0;
+            context->mNextStateId = 1;
+            context->mNextStateArg = 0;
             break;
     }
 }
 
-void CCommuFieldMapJumpState::Leave(CFieldContext *a1) {
-    a1->mJumpMapId = 0xffff;
-    a1->mJumpStartPoint = 0;
-    a1->mJumpX = 0;
-    a1->mJumpY = 0;
+void CCommuFieldMapJumpState::Leave(CFieldContext *context) {
+    context->mJumpMapId = 0xffff;
+    context->mJumpStartPoint = 0;
+    context->mJumpX = 0;
+    context->mJumpY = 0;
     gCommuDataManager->mElapsedFrames = 1;
 }
 
-void CCommuFieldMapJumpState::func_ov002_02110f48() {
+void CCommuFieldMapJumpState::StartJumpFadeIn() {
     gScreenFaders.StartFadeIn(0, 0x10, 1);
     gScreenFaders.StartFadeIn(1, 0x10, 1);
     mUnk_10 = 4;
@@ -131,4 +131,4 @@ void CCommuFieldMapJumpState::func_ov002_02110f48() {
 
 void CCommuFieldMapJumpState::DrawState() {}
 
-CCommuFieldMapJumpState data_ov002_0212c858;
+CCommuFieldMapJumpState gCommuFieldMapJumpState;

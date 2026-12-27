@@ -15,10 +15,6 @@ struct Unk020114d4;
 struct CommuChunkTransfer;
 struct Unk0204f2c4;
 class CCommuWarpPoint;
-struct Unkov002_020dd0dcB;
-struct Unkov002_020dd0dcD;
-struct Unkov002_020dd0dcE;
-struct Unkov002_020ee594;
 
 class CCommuFieldPartnerPokemonState : public CFieldPartnerPokemonState {
 public:
@@ -28,9 +24,14 @@ public:
     virtual void OnTouchRelease(class CFieldContext *a1, class CFieldPokemon *a2);
     virtual void OnTouchLeave(class CFieldContext *a1, class CFieldPokemon *a2);
 
-    /* 148 */ s32 mUnk_148;
+    /* 148 */ BOOL mCanStartTargetClear;
 };
 
+// CCommuFieldAreaChangeState::mState
+#define COMMU_AREA_CHANGE_STATE_START_FADE 0
+#define COMMU_AREA_CHANGE_STATE_WAIT_FADE 1
+#define COMMU_AREA_CHANGE_STATE_REQUEST 7
+#define COMMU_AREA_CHANGE_STATE_CHANGE 8
 class CCommuFieldAreaChangeState : public CFieldState {
 public:
     CCommuFieldAreaChangeState();
@@ -40,7 +41,7 @@ public:
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mState;
     /* 08 */ u8 pad_08[0x10];
     /* 18 */ struct MapPlacementData mUnk_18;
     /* 3c */ struct CommuChunkTransfer mUnk_3c;
@@ -52,17 +53,28 @@ public:
 
     /* 7f0 */ u8 pad_7f0[0x8];
 };
+// CCommuFieldTargetClearState::mState
+#define COMMU_TARGET_CLEAR_STATE_WAIT_LINE 0
+#define COMMU_TARGET_CLEAR_STATE_WAIT_RELEASE 1
+#define COMMU_TARGET_CLEAR_STATE_CLEARING 6
+#define COMMU_TARGET_CLEAR_STATE_END 0xb
+// CCommuFieldTargetClearState::mClearStep
+#define COMMU_TARGET_CLEAR_STEP_NONE 0
+#define COMMU_TARGET_CLEAR_STEP_START 1
+#define COMMU_TARGET_CLEAR_STEP_WAIT_OBJECT 2
+#define COMMU_TARGET_CLEAR_STEP_DONE 5
 
+// Field state of a wireless player who is clearing a target object with the partner Pokemon.
 class CCommuFieldTargetClearState : public CFieldState, public IFieldSystemEventListener {
 public:
     CCommuFieldTargetClearState();
-    void func_ov002_02112024();
-    void func_ov002_021120a0();
-    s32 func_ov002_021120fc(CCommuContext *a1);
-    void func_ov002_0211234c();
-    void func_ov002_021123ac();
-    void func_ov002_021123dc();
-    void func_ov002_021124c8();
+    void ClearSelection();
+    void ClearOutlines();
+    BOOL UpdateTargetClear(CCommuContext *a1);
+    void CheckTouchRelease();
+    void ResetWork();
+    void CreateLineActors();
+    void CancelLine();
     virtual void Enter(CFieldContext *a1);
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void UpdateAfterField(CFieldContext *a1, s32 a2);
@@ -70,22 +82,22 @@ public:
     virtual void Leave(CFieldContext *a1);
     virtual void func_v0(s32 a1, void *a2);
     virtual ~CCommuFieldTargetClearState() {}
-    void func_ov002_021120e0();
-    s32 func_ov002_021124b0();
+    void StartTargetClear();
+    BOOL IsSelectionAllowed();
 
-    /* 008 */ class CFieldPokemon *mUnk_08;
-    /* 00c */ class CFieldTargetObject *mUnk_0c;
-    /* 010 */ CFieldTargetLineHandle mUnk_10;
-    /* 0bc */ s32 mUnk_bc;
-    /* 0c0 */ s32 mUnk_c0;
+    /* 008 */ class CFieldPokemon *mSelectedPokemon;
+    /* 00c */ class CFieldTargetObject *mTargetObject;
+    /* 010 */ CFieldTargetLineHandle mLineHandle;
+    /* 0bc */ s32 mState;
+    /* 0c0 */ s32 mPokemonCount;
     /* 0c4 */ s32 mUnk_c4[1];
     /* 0c8 */ u8 pad_c8[0x1fc];
     /* 2c4 */ s32 mUnk_2c4;
     /* 2c8 */ s32 mUnk_2c8;
-    /* 2cc */ s32 mUnk_2cc;
-    /* 2d0 */ s32 mUnk_2d0;
+    /* 2cc */ s32 mClearStep;
+    /* 2d0 */ BOOL mIsPokemonTouched;
     /* 2d4 */ s32 mUnk_2d4;
-    /* 2d8 */ s32 mUnk_2d8;
+    /* 2d8 */ s32 mNoDragFrames;
 };
 
 class CCommuWarpPointManage : public CActorManage {
@@ -94,62 +106,3 @@ public:
     virtual CActor *func_v8();
 };
 
-struct Unkov002_020ee594 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ struct Unkov002_020dd0dcB *mUnk_08;
-    /* c */ struct Unkov002_020dd0dcB *mUnk_0c;
-};
-
-struct Unkov002_020dd0dcB {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x13c];
-    /* 148 */ struct Unk020114d4 mUnk_148;
-    /* 1d0 */ u8 pad_1d0[0x8];
-    /* 1d8 */ struct Unk0204f2c4 mUnk_1d8;
-    /* 5b0 */ u8 pad_5b0[0x224];
-    /* 7d4 */ u16 mUnk_7d4;
-    /* 7d6 */ u16 mUnk_7d6;
-    /* 7d8 */ u16 mUnk_7d8;
-    /* 7da */ u8 pad_7da[0x1a];
-    /* 7f4 */ struct Unkov002_020ee594 mUnk_7f4;
-    /* 804 */ s32 mUnk_804;
-    /* 808 */ u8 pad_808[0x1c];
-    /* 824 */ u8 mUnk_824[0x14];
-    /* 838 */ struct Unkov002_020dd0dcD *mUnk_838;
-    /* 83c */ u16 mUnk_83c;
-    /* 83e */ u8 pad_83e[0x2];
-    /* 840 */ u8 mUnk_840[0x4];
-    /* 844 */ s32 *mUnk_844;
-    /* 848 */ u8 pad_848[0x10];
-    /* 858 */ s32 mUnk_858;
-    /* 85c */ s16 mUnk_85c;
-    /* 85e */ u8 pad_85e[0x2];
-    /* 860 */ s32 mUnk_860;
-    /* 864 */ u8 pad_864[0xc];
-    /* 870 */ s32 mUnk_870;
-    /* 874 */ u8 pad_874[0x4];
-    /* 878 */ u16 mUnk_878;
-    /* 87a */ u8 pad_87a[0x2];
-    /* 87c */ u8 mUnk_87c[0x4];
-    /* 880 */ s32 *mUnk_880;
-    /* 884 */ u8 pad_884[0x9c];
-    /* 920 */ struct Unkov002_020dd0dcE *mUnk_920;
-};
-
-struct Unkov002_020dd0dcD {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 mUnk_31;
-    /* 32 */ u8 pad_32[0x24];
-    /* 56 */ u16 mUnk_56;
-};
-
-struct Unkov002_020dd0dcE {
-    /* 00 */ u8 pad_00[0x13];
-    /* 13 */ u8 mUnk_13;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-};

@@ -1534,7 +1534,7 @@ void CFieldTargetClearState::FinishTargetClear() {
 void CFieldTargetClearState::UpdateSkills() {
     s32 i;
 
-    if (mSkillActorDataManage.func_ov002_02115438_inline()) {
+    if (mSkillActorDataManage.TrySetupPlayer_inline()) {
         mSkillActorDataManage.UpdateRequests();
         return;
     }

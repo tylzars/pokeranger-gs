@@ -52,11 +52,11 @@ CActor *CCommuWarpPointManage::func_v8() {
 }
 
 CCommuWarpPoint::CCommuWarpPoint() {
-    CActor *v1;
+    CActor *shadow;
 
     mSortOffsetY = -0x200;
-    v1 = &mUnk_5e0;
-    v1->Disable();
+    shadow = &mUnk_5e0;
+    shadow->Disable();
 }
 
-CCommuWarpPointManage data_ov002_0212c968;
+CCommuWarpPointManage gCommuWarpPointManage;

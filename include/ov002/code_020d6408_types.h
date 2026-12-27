@@ -94,7 +94,7 @@ public:
     struct ActorData *CreateData(CBinaryFile *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
     struct ActorData *FindData(s32 a1, s32 a2, s32 a3);
     struct ActorData *FindOrLoadData(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-    BOOL func_ov002_02115438_inline() {
+    BOOL TrySetupPlayer_inline() {
         return mRequestCount != 0 || mPendingFreeData != 0;
     }
 

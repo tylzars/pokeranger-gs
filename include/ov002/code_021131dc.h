@@ -6,7 +6,7 @@
 #include "ov002/code_020eccb0.h"
 
 class CCommuTextPrimitive;
-struct Unkov002_02113304;
+struct CommuTextQuad;
 
 class CCommuFieldPlayerGauge : public CPlayerGauge, public IFieldTouchInputListener, public IFieldButtonInputListener {
 public:

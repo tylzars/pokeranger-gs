@@ -12,7 +12,7 @@ class CCommuWaitingRoom;
 
 extern class CFieldTargetObjectManage gFieldTargetObjectManage;
 extern CFieldNpcManage gFieldNpcManage;
-extern CCommuWarpPointManage data_ov002_0212c968;
+extern CCommuWarpPointManage gCommuWarpPointManage;
 
 #ifdef __cplusplus
 extern "C" {

@@ -16,6 +16,6 @@
 extern CFieldTargetObjectManage gFieldTargetObjectManage;
 extern CFieldNpcManage gFieldNpcManage;
 extern CCommuPokemonManage gCommuPokemonManage;
-extern CCommuWarpPointManage data_ov002_0212c968;
+extern CCommuWarpPointManage gCommuWarpPointManage;
 
 void RegisterPokemonSkillSyscalls(void);

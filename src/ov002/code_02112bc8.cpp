@@ -44,240 +44,240 @@
 #include "g3_inlines.h"
 #include "fx_mtx44.h"
 
-const u8 data_ov002_0211fbc4[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
+const u8 gCommuPlayerTextMessageNumbers[5] = {0x11, 0x12, 0x13, 0x14, 0x15};
 
 CCommuTextPrimitive::CCommuTextPrimitive() {
-    mUnk_1c = 0;
-    mUnk_14 = 0;
-    mUnk_10 = 0;
-    mUnk_18 = 0;
-    mUnk_20 = 1;
-    mUnk_28 = 0;
-    mUnk_24 = 0;
-    mUnk_2e = 0;
-    mUnk_2c = 0;
-    mUnk_38 = 0x1f;
-    MIi_CpuClear16(0, mUnk_78, 0x40);
-    MIi_CpuClear16(0, &mUnk_b8, 0x18);
+    mQuadCommandsSize = 0;
+    mMaterialCommandsSize = 0;
+    mMaterialCommands = NULL;
+    mQuadCommands = NULL;
+    mDepthCount = 1;
+    mPositionY = 0;
+    mPositionX = 0;
+    mPivotY = 0;
+    mPivotX = 0;
+    mAlpha = 0x1f;
+    MIi_CpuClear16(0, mPlayerName, 0x40);
+    MIi_CpuClear16(0, &mQueue, 0x18);
 }
 
 CCommuTextPrimitive::~CCommuTextPrimitive() {
-    func_v6();
+    Release();
 }
 
-extern const u8 data_ov002_0211fbc4[5];
+extern const u8 gCommuPlayerTextMessageNumbers[5];
 
-void CCommuTextPrimitive::func_v4() {
-    s32 v1 __attribute__((aligned(4)));
-    u32 v2;
+void CCommuTextPrimitive::Init() {
+    s32 messageNumber __attribute__((aligned(4)));
+    u32 random;
 
-    mUnk_20 = 1;
-    mUnk_0c = 0;
-    mUnk_24 = 0;
-    mUnk_28 = -0x20;
-    mUnk_2c = 0x40;
-    mUnk_2e = 8;
-    mUnk_34 = 0x1000;
-    v1 = data_ov002_0211fbc4[0];
-    mUnk_30 = 0x1000;
-    CopyString(mUnk_78, gMessageFiles.GetMessage(0x1000112, v1));
-    mUnk_d0 = gFonts.FindFont(0x1000115);
-    func_ov002_02113408();
-    func_ov002_02113460();
-    func_ov002_02113628(0);
-    mUnk_3c.mTexture = mUnk_fc;
-    mUnk_3c.mTexturePalette = mUnk_100;
-    v2 = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
-    gRandContext.mValue = v2;
-    mUnk_3c.mPolygonId = (u16) ((v2 >> 0x10) * 0x8 >> 0x10) + 0x30;
-    mUnk_3c.mRepeatMode = 0;
-    mUnk_3c.mFlipMode = 0;
-    mUnk_3c.mPaletteIndex = 0;
-    mUnk_3c.mAlpha = mUnk_38;
-    mUnk_3c.mPolygonFlags = 0;
-    mUnk_3c.mColor = 0x7fff;
-    func_ov002_021131b0(&mUnk_3c);
-    mUnk_60.mUnk_04 = 0x40;
-    mUnk_60.mUnk_08 = mUnk_60.mUnk_0a = 0;
-    mUnk_60.mUnk_0c = 0x80;
-    mUnk_60.mUnk_0e = 0x10;
+    mDepthCount = 1;
+    mIsShown = FALSE;
+    mPositionX = 0;
+    mPositionY = -0x20;
+    mPivotX = 0x40;
+    mPivotY = 8;
+    mScaleY = 0x1000;
+    messageNumber = gCommuPlayerTextMessageNumbers[0];
+    mScaleX = 0x1000;
+    CopyString(mPlayerName, gMessageFiles.GetMessage(0x1000112, messageNumber));
+    mFont = gFonts.FindFont(0x1000115);
+    InitTextCanvas();
+    CreateTexture();
+    DrawText(NULL);
+    mMaterial.mTexture = mTexture;
+    mMaterial.mTexturePalette = mTexturePalette;
+    random = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
+    gRandContext.mValue = random;
+    mMaterial.mPolygonId = (u16) ((random >> 0x10) * 0x8 >> 0x10) + 0x30;
+    mMaterial.mRepeatMode = 0;
+    mMaterial.mFlipMode = 0;
+    mMaterial.mPaletteIndex = 0;
+    mMaterial.mAlpha = mAlpha;
+    mMaterial.mPolygonFlags = 0;
+    mMaterial.mColor = 0x7fff;
+    CreateMaterialCommands(&mMaterial);
+    mQuad.mBufferSize = 0x40;
+    mQuad.mTexT = mQuad.mTexS = 0;
+    mQuad.mWidth = 0x80;
+    mQuad.mHeight = 0x10;
     mUnk_70 = 0x80;
     mUnk_72 = 0x10;
-    func_ov002_02113304(&mUnk_60);
+    CreateQuadCommands(&mQuad);
     mUnk_04 = 0xf80;
 }
 
-void CCommuTextPrimitive::func_v6() {
-    s32 v1;
-    s32 v2;
-    void *v3;
-    void *v4;
-    void *v5;
-    void *v6;
+void CCommuTextPrimitive::Release() {
+    s32 textureKey;
+    s32 paletteKey;
+    void *texture;
+    void *palette;
+    void *materialCommands;
+    void *quadCommands;
 
-    v1 = mUnk_fc->mVramKey;
-    if (v1 != 0) {
-        NNS_GfdDefaultFuncFreeTexVram(v1);
+    textureKey = mTexture->mVramKey;
+    if (textureKey != 0) {
+        NNS_GfdDefaultFuncFreeTexVram(textureKey);
     }
-    v2 = mUnk_100->mVramKey;
-    if (v2 != 0) {
-        NNS_GfdFreeLnkPlttVram(v2);
+    paletteKey = mTexturePalette->mVramKey;
+    if (paletteKey != 0) {
+        NNS_GfdFreeLnkPlttVram(paletteKey);
     }
-    v3 = mUnk_fc;
-    if (v3 != 0) {
-        FreeMemory(v3);
-        mUnk_fc = 0;
+    texture = mTexture;
+    if (texture != NULL) {
+        FreeMemory(texture);
+        mTexture = NULL;
     }
-    v4 = mUnk_100;
-    if (v4 != 0) {
-        FreeMemory(v4);
-        mUnk_100 = 0;
+    palette = mTexturePalette;
+    if (palette != NULL) {
+        FreeMemory(palette);
+        mTexturePalette = NULL;
     }
-    v5 = mUnk_10;
-    if (v5 != 0) {
-        FreeMemory(v5);
-        mUnk_10 = 0;
+    materialCommands = mMaterialCommands;
+    if (materialCommands != NULL) {
+        FreeMemory(materialCommands);
+        mMaterialCommands = NULL;
     }
-    v6 = mUnk_18;
-    if (v6 != 0) {
-        FreeMemory(v6);
-        mUnk_18 = 0;
+    quadCommands = mQuadCommands;
+    if (quadCommands != NULL) {
+        FreeMemory(quadCommands);
+        mQuadCommands = NULL;
     }
-    mUnk_14 = 0;
-    mUnk_1c = 0;
-    mUnk_0c = 0;
+    mMaterialCommandsSize = 0;
+    mQuadCommandsSize = 0;
+    mIsShown = FALSE;
 }
 
-void CCommuTextPrimitive::func_v5(s32 a1) {
-    struct Unkov002_02112ea8C *v1;
-    s32 v2;
-    s32 v3;
-    const void *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void CCommuTextPrimitive::Update(s32 frameStep) {
+    struct CommuTextQueue *queue;
+    s32 state;
+    s32 command;
+    const void *text;
+    s32 messageNumber;
+    s32 nextIndex;
+    s32 waitTimer;
+    s32 messageTimer;
 
-    v1 = &mUnk_b8;
-    v2 = v1->mUnk_12;
-    switch (v2) {
-        case 0:
-            if (v1->mUnk_01 != v1->mUnk_00) {
-                v1->mUnk_12 = 1;
+    queue = &mQueue;
+    state = queue->mState;
+    switch (state) {
+        case COMMU_TEXT_STATE_IDLE:
+            if (queue->mWriteIndex != queue->mReadIndex) {
+                queue->mState = COMMU_TEXT_STATE_READ;
             }
             break;
-        case 1:
-            v3 = v1->mUnk_02[v1->mUnk_00];
-            if (v3 == 1) {
-                mUnk_0c = 0;
-            } else if (v3 == 2) {
-                mUnk_0c = 1;
+        case COMMU_TEXT_STATE_READ:
+            command = queue->mCommands[queue->mReadIndex];
+            if (command == COMMU_TEXT_HIDE) {
+                mIsShown = FALSE;
+            } else if (command == COMMU_TEXT_SHOW) {
+                mIsShown = TRUE;
             } else {
-                v4 = NULL;
-                if (v3 == 3) {
-                    v1->mUnk_16 = 0;
-                    if (mUnk_74 != 0) {
-                        v4 = mUnk_78;
+                text = NULL;
+                if (command == COMMU_TEXT_PLAYER_NAME) {
+                    queue->mMessageTimer = 0;
+                    if (mPlayerNameLength != 0) {
+                        text = mPlayerName;
                     }
                 } else {
-                    v5 = data_ov002_0211fbc4[v3 - 4];
-                    v1->mUnk_16 = 0x3c;
-                    v4 = gMessageFiles.GetMessage(0x1000112, v5);
+                    messageNumber = gCommuPlayerTextMessageNumbers[command - COMMU_TEXT_FIRST_MESSAGE];
+                    queue->mMessageTimer = 0x3c;
+                    text = gMessageFiles.GetMessage(0x1000112, messageNumber);
                 }
-                func_ov002_02113628(v4);
-                func_ov002_02113778();
+                DrawText(text);
+                QueueTextureTransfer();
             }
-            v6 = v1->mUnk_00 + 1;
-            v1->mUnk_00 = v6 % 0x10;
-            v1->mUnk_14 = 4;
-            v1->mUnk_12 = 2;
+            nextIndex = queue->mReadIndex + 1;
+            queue->mReadIndex = nextIndex % 0x10;
+            queue->mWaitTimer = 4;
+            queue->mState = COMMU_TEXT_STATE_WAIT;
             break;
-        case 2:
-            v7 = v1->mUnk_14;
-            if (v7 != 0) {
-                v1->mUnk_14 = v7 - 1;
+        case COMMU_TEXT_STATE_WAIT:
+            waitTimer = queue->mWaitTimer;
+            if (waitTimer != 0) {
+                queue->mWaitTimer = waitTimer - 1;
             } else {
-                v1->mUnk_12 = 0;
+                queue->mState = COMMU_TEXT_STATE_IDLE;
             }
             break;
     }
-    v8 = v1->mUnk_16;
-    if (!v8) {
+    messageTimer = queue->mMessageTimer;
+    if (!messageTimer) {
         return;
     }
-    v1->mUnk_16 = v8 - 1;
-    if (v1->mUnk_16) {
+    queue->mMessageTimer = messageTimer - 1;
+    if (queue->mMessageTimer) {
         return;
     }
-    func_ov002_02113628(0);
-    func_ov002_02113778();
+    DrawText(NULL);
+    QueueTextureTransfer();
 }
 
-s32 CCommuTextPrimitive::func_v2(s32 a1, struct Vec2 *a2) {
-    s32 v1;
+s32 CCommuTextPrimitive::func_v2(s32 matrixIndex, struct Vec2 *camera) {
+    s32 depth;
 
     G3_RestoreMtx(0);
-    v1 = mUnk_20;
-    G3_Translate(0, 0, a1 + v1);
-    return mUnk_20;
+    depth = mDepthCount;
+    G3_Translate(0, 0, matrixIndex + depth);
+    return mDepthCount;
 }
 
-void CCommuTextPrimitive::func_ov002_02113020() {
+void CCommuTextPrimitive::AddToRenderer() {
     gRenderer.AddDrawable(this);
 }
 
-void CCommuTextPrimitive::func_v3(IDrawableListener *a1) {
-    CCommuTextPrimitive *a0 = this;
-    void *v1;
-    s32 v2;
+void CCommuTextPrimitive::func_v3(IDrawableListener *listener) {
+    CCommuTextPrimitive *self = this;
+    void *commands;
+    s32 pivotX;
     s32 v3;
     s32 v4;
     s32 v5;
-    s32 v6;
+    s32 pivotY;
 
-    if (a0->mUnk_0c == 1) {
-        v1 = a0->mUnk_10;
-        if (v1 != 0) {
-            MI_SendGXCommand(3, v1, a0->mUnk_14);
+    if (self->mIsShown == TRUE) {
+        commands = self->mMaterialCommands;
+        if (commands != NULL) {
+            MI_SendGXCommand(3, commands, self->mMaterialCommandsSize);
         }
-        if (a0->mUnk_1c != 0) {
+        if (self->mQuadCommandsSize != 0) {
             G3_MtxMode(3);
             G3_Identity();
             G3_MtxMode(1);
-            v2 = FX_Mul(a0->mUnk_2c << 0xc, a0->mUnk_30) >> 0xc;
-            v6 = FX_Mul(a0->mUnk_2e << 0xc, a0->mUnk_34) >> 0xc;
-            G3_Translate(a0->mUnk_24, a0->mUnk_28 - 0x26, 0);
-            G3_Translate(-v2, -v6, 0);
-            G3_Scale(a0->mUnk_30, a0->mUnk_34, 0x1000);
-            MI_SendGXCommand(3, a0->mUnk_18, a0->mUnk_1c);
+            pivotX = FX_Mul(self->mPivotX << 0xc, self->mScaleX) >> 0xc;
+            pivotY = FX_Mul(self->mPivotY << 0xc, self->mScaleY) >> 0xc;
+            G3_Translate(self->mPositionX, self->mPositionY - 0x26, 0);
+            G3_Translate(-pivotX, -pivotY, 0);
+            G3_Scale(self->mScaleX, self->mScaleY, 0x1000);
+            MI_SendGXCommand(3, self->mQuadCommands, self->mQuadCommandsSize);
         }
     }
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CCommuTextPrimitive::func_v7(s32 a1, s32 a2) {
-    struct Unkov002_02112ea8C *v1;
-    s32 v2;
+void CCommuTextPrimitive::QueueCommand(s32 command, s32 arg) {
+    struct CommuTextQueue *queue;
+    s32 nextIndex;
 
-    v1 = &mUnk_b8;
-    v1->mUnk_02[v1->mUnk_01] = a1;
-    v2 = v1->mUnk_01 + 1;
-    v1->mUnk_01 = v2 % 0x10;
+    queue = &mQueue;
+    queue->mCommands[queue->mWriteIndex] = command;
+    nextIndex = queue->mWriteIndex + 1;
+    queue->mWriteIndex = nextIndex % 0x10;
 }
 
-void CCommuTextPrimitive::func_v8(s32 a1, s32 a2) {
-    mUnk_24 = a1;
-    mUnk_28 = a2;
+void CCommuTextPrimitive::SetPosition(s32 x, s32 y) {
+    mPositionX = x;
+    mPositionY = y;
 }
 
-void CCommuTextPrimitive::func_v9(struct Vec2 a1) {
-    func_v8(a1.mX >> 0xc, a1.mY >> 0xc);
+void CCommuTextPrimitive::SetPositionFx(struct Vec2 position) {
+    SetPosition(position.mX >> 0xc, position.mY >> 0xc);
 }
 
-void CCommuTextPrimitive::func_ov002_021131b0(struct EnvEffectMaterial *a1) {
-    mUnk_10 = AllocMemory(0x40, 4);
-    func_ov002_021131dc(a1);
+void CCommuTextPrimitive::CreateMaterialCommands(struct EnvEffectMaterial *material) {
+    mMaterialCommands = AllocMemory(0x40, 4);
+    BuildMaterialCommands(material);
 }

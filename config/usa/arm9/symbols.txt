@@ -4896,9 +4896,9 @@ gScanBssid kind:data(any) addr:0x0209c3a4 local
 @5232 kind:data(any) addr:0x0209c44c local
 @5269 kind:data(any) addr:0x0209c474 local
 gSkillLaunchAngleTable kind:data(any) addr:0x0209c49c
-@6292 kind:data(any) addr:0x0209c4e4 local
-@6025 kind:data(any) addr:0x0209c50c local
-@6055 kind:data(any) addr:0x0209c514 local
+@6286 kind:data(any) addr:0x0209c4e4 local
+@6019 kind:data(any) addr:0x0209c50c local
+@6049 kind:data(any) addr:0x0209c514 local
 gCustomUpgradeLimits kind:data(any) addr:0x0209c51c
 gDefaultNameNatsumi kind:data(any) addr:0x0209c524
 gDefaultNameNatsuya kind:data(any) addr:0x0209c530
@@ -5385,9 +5385,9 @@ _ZTV11CCommuScene kind:data(any) addr:0x020a4e58
 _ZTI19CCommuWirelessScene kind:data(any) addr:0x020a4ebc weak
 _ZTS19CCommuWirelessScene kind:data(byte[22]) addr:0x020a4ec8 weak
 _ZTV19CCommuWirelessScene kind:data(any) addr:0x020a4ee0
-@6387 kind:data(byte[42]) addr:0x020a4f24 local
-@6388 kind:data(any) addr:0x020a4f50 local
-@6389 kind:data(byte[14]) addr:0x020a4f60 local
+@6381 kind:data(byte[42]) addr:0x020a4f24 local
+@6382 kind:data(any) addr:0x020a4f50 local
+@6383 kind:data(byte[14]) addr:0x020a4f60 local
 _ZTI14CCommuWireless kind:data(any) addr:0x020a4f70 weak
 _ZTS14CCommuWireless kind:data(byte[17]) addr:0x020a4f7c weak
 _ZTV14CCommuWireless kind:data(any) addr:0x020a4f90
@@ -5820,10 +5820,10 @@ gDisplaySystem kind:bss addr:0x020aa7a0
 @2575 kind:bss(size=0xc) addr:0x020aa7a4 local
 data_020aa7b0 kind:bss(size=0x9) addr:0x020aa7b0
 @2575 kind:bss(size=0xc) addr:0x020aa7bc local
-@5571 kind:bss addr:0x020aa7c8 local
+@5565 kind:bss addr:0x020aa7c8 local
 gScreenOamBuffers kind:bss(size=0x830) addr:0x020aa7d4
 gRampTexture kind:bss addr:0x020ab004
-@5463 kind:bss addr:0x020ab008 local
+@5457 kind:bss addr:0x020ab008 local
 gTexturePool kind:bss(size=0x210) addr:0x020ab014
 gWhitePalette kind:bss addr:0x020ab224
 @2488 kind:bss addr:0x020ab228 local

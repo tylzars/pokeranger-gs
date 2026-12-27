@@ -57,115 +57,117 @@
 #include "gx_inlines.h"
 #include "main/code_02062d28.h"
 
-void CCommuTextPrimitive::func_ov002_021131dc(struct EnvEffectMaterial *a1) {
-    CTexture *v1 __attribute__((aligned(4)));
-    struct TexturePalette *v2;
-    struct CommandListWriter sp14;
+void CCommuTextPrimitive::BuildMaterialCommands(struct EnvEffectMaterial *material) {
+    CTexture *texture __attribute__((aligned(4)));
+    struct TexturePalette *palette;
+    struct CommandListWriter writer;
 
-    InitCommandList(&sp14, mUnk_10, 0x20);
-    AddCommandListColor(&sp14, a1->mColor);
-    v1 = a1->mTexture;
-    if (v1) {
-        u32 format = (u32) (v1->mVramKey << 0x10) >> 0x10;
-        s32 height = v1->mHeightCode;
-        s32 width = v1->mWidthCode;
-        s32 address = v1->mFormat;
-        AddCommandListTexImage(&sp14, address, 1, width, height, a1->mRepeatMode, a1->mFlipMode, 1, format << 3);
-        v2 = a1->mTexturePalette;
-        AddCommandListTexPalette(&sp14, (a1->mPaletteIndex * 0x10) + (((u32) (v2->mVramKey << 0x10) >> 0x10) << 3),
-                                 v2->mFormat);
+    InitCommandList(&writer, mMaterialCommands, 0x20);
+    AddCommandListColor(&writer, material->mColor);
+    texture = material->mTexture;
+    if (texture) {
+        u32 format = (u32) (texture->mVramKey << 0x10) >> 0x10;
+        s32 height = texture->mHeightCode;
+        s32 width = texture->mWidthCode;
+        s32 address = texture->mFormat;
+        AddCommandListTexImage(&writer, address, 1, width, height, material->mRepeatMode, material->mFlipMode, 1,
+                               format << 3);
+        palette = material->mTexturePalette;
+        AddCommandListTexPalette(&writer,
+                                 (material->mPaletteIndex * 0x10) + (((u32) (palette->mVramKey << 0x10) >> 0x10) << 3),
+                                 palette->mFormat);
     } else {
-        AddCommandListTexImage(&sp14, 0, 0, 0, 0, 0, 0, 0, 0);
+        AddCommandListTexImage(&writer, 0, 0, 0, 0, 0, 0, 0, 0);
     }
-    AddCommandListPolygonAttr(&sp14, 0, 0, 3, a1->mPolygonId, a1->mAlpha, a1->mPolygonFlags);
-    AddCommandListColor(&sp14, a1->mColor);
-    AddCommandListEnd(&sp14);
-    mUnk_14 = FinishCommandList(&sp14);
-    DC_FlushRange(mUnk_10, 0x20);
+    AddCommandListPolygonAttr(&writer, 0, 0, 3, material->mPolygonId, material->mAlpha, material->mPolygonFlags);
+    AddCommandListColor(&writer, material->mColor);
+    AddCommandListEnd(&writer);
+    mMaterialCommandsSize = FinishCommandList(&writer);
+    DC_FlushRange(mMaterialCommands, 0x20);
 }
 
-void CCommuTextPrimitive::func_ov002_02113304(struct Unkov002_02113304 *a1) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct CommandListWriter sp0;
+void CCommuTextPrimitive::CreateQuadCommands(struct CommuTextQuad *quad) {
+    s32 texS;
+    s32 texT;
+    s32 left;
+    s32 right;
+    s32 top;
+    s32 bottom;
+    struct CommandListWriter writer;
 
-    mUnk_18 = AllocMemory(a1->mUnk_04, 4);
-    InitCommandList(&sp0, mUnk_18, a1->mUnk_04);
-    v2 = a1->mUnk_0a;
-    v3 = a1->mUnk_08;
-    v4 = v2 << 0xc;
-    v5 = v2 + a1->mUnk_0c << 0xc;
-    v6 = v3 << 0xc;
-    v7 = v3 + a1->mUnk_0e << 0xc;
-    AddCommandListBegin(&sp0, 1);
-    AddCommandListTexCoord(&sp0, v4, v6);
-    AddCommandListVertex(&sp0, 0, 0, 0);
-    AddCommandListTexCoord(&sp0, v4, v7);
-    AddCommandListVertexXy(&sp0, 0, a1->mUnk_0e);
-    AddCommandListTexCoord(&sp0, v5, v7);
-    AddCommandListVertexXy(&sp0, a1->mUnk_0c, a1->mUnk_0e);
-    AddCommandListTexCoord(&sp0, v5, v6);
-    AddCommandListVertexXy(&sp0, a1->mUnk_0c, 0);
-    AddCommandListEnd(&sp0);
-    mUnk_1c = FinishCommandList(&sp0);
+    mQuadCommands = AllocMemory(quad->mBufferSize, 4);
+    InitCommandList(&writer, mQuadCommands, quad->mBufferSize);
+    texS = quad->mTexS;
+    texT = quad->mTexT;
+    left = texS << 0xc;
+    right = texS + quad->mWidth << 0xc;
+    top = texT << 0xc;
+    bottom = texT + quad->mHeight << 0xc;
+    AddCommandListBegin(&writer, 1);
+    AddCommandListTexCoord(&writer, left, top);
+    AddCommandListVertex(&writer, 0, 0, 0);
+    AddCommandListTexCoord(&writer, left, bottom);
+    AddCommandListVertexXy(&writer, 0, quad->mHeight);
+    AddCommandListTexCoord(&writer, right, bottom);
+    AddCommandListVertexXy(&writer, quad->mWidth, quad->mHeight);
+    AddCommandListTexCoord(&writer, right, top);
+    AddCommandListVertexXy(&writer, quad->mWidth, 0);
+    AddCommandListEnd(&writer);
+    mQuadCommandsSize = FinishCommandList(&writer);
 }
 
-void CCommuTextPrimitive::func_ov002_02113408() {
-    NNSG2dCharCanvas *v1;
-    NNSG2dFont *v2;
+void CCommuTextPrimitive::InitTextCanvas() {
+    NNSG2dCharCanvas *canvas;
+    NNSG2dFont *font;
 
-    NNS_G2dCharCanvasInitForBG(&mUnk_d4, mUnk_104, 0x10, 2, 4);
-    v1 = &mUnk_d4;
-    v2 = mUnk_d0;
-    mUnk_ec.mCharCanvas = v1;
-    mUnk_ec.mFont = v2;
-    mUnk_ec.mCharSpacing = 0;
-    mUnk_ec.mLineSpacing = 0;
-    mUnk_d4.mVtable->mPClear(v1, 0);
+    NNS_G2dCharCanvasInitForBG(&mCharCanvas, mCharData, 0x10, 2, 4);
+    canvas = &mCharCanvas;
+    font = mFont;
+    mTextCanvas.mCharCanvas = canvas;
+    mTextCanvas.mFont = font;
+    mTextCanvas.mCharSpacing = 0;
+    mTextCanvas.mLineSpacing = 0;
+    mCharCanvas.mVtable->mPClear(canvas, 0);
 }
 
-void CCommuTextPrimitive::func_ov002_02113460() {
-    CTexture *v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    TexturePalette *v4;
-    NNSG2dCharacterData sp14;
-    NNSG2dPaletteData sp4;
+void CCommuTextPrimitive::CreateTexture() {
+    CTexture *texture __attribute__((aligned(4)));
+    s32 i;
+    s32 remainder;
+    TexturePalette *palette;
+    NNSG2dCharacterData charData;
+    NNSG2dPaletteData paletteData;
 
-    v1 = ::new CTexture;
-    sp14.mW = 0x10;
-    sp14.mH = 2;
-    sp14.mPixelFmt = 3;
-    sp14.mMappingType = 0;
-    sp14.mCharacterFmt = 0;
-    sp14.mSzByte = 0x400;
-    sp14.mRawData = mUnk_904;
-    SetTextureCharData(v1, &sp14, 0);
-    v1->SetupVram(&gTexturePool.mVramManagerWork, 0, 0, 0);
-    mUnk_fc = v1;
-    for (v2 = 1; v2 < 0x10; v2++) {
-        v3 = v2 % 3;
-        if (v3 == 0) {
-            mUnk_1104[v2] = 0;
-        } else if (v3 == 1) {
-            mUnk_1104[v2] = 0x7fff;
+    texture = ::new CTexture;
+    charData.mW = 0x10;
+    charData.mH = 2;
+    charData.mPixelFmt = 3;
+    charData.mMappingType = 0;
+    charData.mCharacterFmt = 0;
+    charData.mSzByte = 0x400;
+    charData.mRawData = mTextureData;
+    SetTextureCharData(texture, &charData, 0);
+    texture->SetupVram(&gTexturePool.mVramManagerWork, 0, 0, 0);
+    mTexture = texture;
+    for (i = 1; i < 0x10; i++) {
+        remainder = i % 3;
+        if (remainder == 0) {
+            mPaletteColors[i] = 0;
+        } else if (remainder == 1) {
+            mPaletteColors[i] = 0x7fff;
         } else {
-            mUnk_1104[v2] = 0;
+            mPaletteColors[i] = 0;
         }
     }
     DC_FlushAll();
-    v4 = new TexturePalette;
-    sp4.mFmt = 3;
-    sp4.mExtendedPlt = 0;
-    sp4.mSzByte = 0x20;
-    sp4.mRawData = mUnk_1104;
-    SetPaletteData(v4, &sp4);
-    LoadPaletteVram(v4, &gPalettePool.mVramManagerWork, 0, 0, 0);
-    mUnk_100 = v4;
+    palette = new TexturePalette;
+    paletteData.mFmt = 3;
+    paletteData.mExtendedPlt = 0;
+    paletteData.mSzByte = 0x20;
+    paletteData.mRawData = mPaletteColors;
+    SetPaletteData(palette, &paletteData);
+    LoadPaletteVram(palette, &gPalettePool.mVramManagerWork, 0, 0, 0);
+    mTexturePalette = palette;
     SumTexVramBlockSizes();
 }
 
@@ -174,56 +176,57 @@ struct Unk02113628 {
     s8 mUnk_01;
 };
 
-void CCommuTextPrimitive::func_ov002_02113628(const void *a1) {
-    s32 v7;
-    s32 v5;
-    s32 v6;
-    s32 v8;
-    s32 v9;
+void CCommuTextPrimitive::DrawText(const void *text) {
+    s32 address;
+    s32 block;
+    s32 i;
+    s32 line;
+    s32 tile;
 
-    mUnk_d4.mVtable->mPClear(&mUnk_d4, 0);
-    if (a1 != 0) {
-        NNSG2dFont *p = mUnk_ec.mFont;
-        Unk02113628 d = {0, 0};
-        switch (p->mPRes->mPGlyph->mFlags) {
+    mCharCanvas.mVtable->mPClear(&mCharCanvas, 0);
+    if (text != NULL) {
+        NNSG2dFont *font = mTextCanvas.mFont;
+        Unk02113628 direction = {0, 0};
+        switch (font->mPRes->mPGlyph->mFlags) {
             case 0:
             case 7:
-                d.mUnk_00 = 1;
+                direction.mUnk_00 = 1;
                 break;
             case 1:
             case 2:
-                d.mUnk_01 = 1;
+                direction.mUnk_01 = 1;
                 break;
             case 3:
             case 4:
-                d.mUnk_00 = -1;
+                direction.mUnk_00 = -1;
                 break;
             case 5:
             case 6:
-                d.mUnk_01 = -1;
+                direction.mUnk_01 = -1;
                 break;
         }
-        ((s32(*)(...))::NNSi_G2dTextCanvasDrawText)(&mUnk_ec, 0x40, 0, 1, 0x411, a1, d);
+        ((s32(*)(...))::NNSi_G2dTextCanvasDrawText)(&mTextCanvas, 0x40, 0, 1, 0x411, text, direction);
     }
-    for (v5 = 0; v5 < 2; v5++) {
-        for (v6 = 0; v6 < 0x80; v6++) {
-            v8 = v6 % 8;
-            v9 = v6 ? v6 / 8 : 0;
-            v7 = (s32) this;
-            v7 += v5 * 0x10 << 5;
-            *(s32 *) (v7 + (v8 << 6) + (v9 << 2) + 0x904) = *(s32 *) (v7 + (v9 << 5) + (v8 << 2) + 0x104);
+    for (block = 0; block < 2; block++) {
+        for (i = 0; i < 0x80; i++) {
+            line = i % 8;
+            tile = i ? i / 8 : 0;
+            address = (s32) this;
+            address += block * 0x10 << 5;
+            *(s32 *) (address + (line << 6) + (tile << 2) + 0x904) =
+                *(s32 *) (address + (tile << 5) + (line << 2) + 0x104);
         }
     }
     DC_FlushAll();
 }
 
-void CCommuTextPrimitive::func_ov002_02113778() {
-    NNS_GfdRegisterNewVramTransferTask(0, (u16) mUnk_fc->mVramKey << 3, &mUnk_904, 0x400);
+void CCommuTextPrimitive::QueueTextureTransfer() {
+    NNS_GfdRegisterNewVramTransferTask(0, (u16) mTexture->mVramKey << 3, &mTextureData, 0x400);
 }
 
-void CCommuTextPrimitive::func_v10(struct Vec2 a1) {
-    mUnk_30 = a1.mX;
-    mUnk_34 = a1.mY;
+void CCommuTextPrimitive::SetScale(struct Vec2 scale) {
+    mScaleX = scale.mX;
+    mScaleY = scale.mY;
 }
 
 CCommuFieldPlayerGauge::CCommuFieldPlayerGauge() {
@@ -232,20 +235,20 @@ CCommuFieldPlayerGauge::CCommuFieldPlayerGauge() {
     mUnk_2de0.mUnk_04 = this;
 }
 
-void CCommuFieldPlayerGauge::UpdateGauge(s32 a1) {
-    CPlayerGauge::UpdateGauge(a1);
+void CCommuFieldPlayerGauge::UpdateGauge(s32 frameStep) {
+    CPlayerGauge::UpdateGauge(frameStep);
     gFieldTouchManage.Add(&mUnk_2dcc, TRUE);
     gFieldButtonManage.Add(&mUnk_2de0, TRUE);
 }
 
-s32 CCommuFieldPlayerGauge::IsTouchHit(s32 a1, s32 a2) {
-    struct Vec2 v2;
-    struct Vec2 v1;
+s32 CCommuFieldPlayerGauge::IsTouchHit(s32 x, s32 y) {
+    struct Vec2 worldPos;
+    struct Vec2 screenPos;
 
-    v2.mX = a1;
-    v2.mY = a2;
-    WorldToScreen(&gFieldContext->mCamera.mCamera.mPos, &v2, &v1);
-    mUnk_2de0.mUnk_10 = CheckEnabledButtonTouchAt(v1.mX >> 12, v1.mY >> 12, FALSE);
+    worldPos.mX = x;
+    worldPos.mY = y;
+    WorldToScreen(&gFieldContext->mCamera.mCamera.mPos, &worldPos, &screenPos);
+    mUnk_2de0.mUnk_10 = CheckEnabledButtonTouchAt(screenPos.mX >> 12, screenPos.mY >> 12, FALSE);
     switch (mUnk_2de0.mUnk_10) {
         case PLAYER_GAUGE_BUTTON_RIGHT:
             return 1;
@@ -253,9 +256,9 @@ s32 CCommuFieldPlayerGauge::IsTouchHit(s32 a1, s32 a2) {
     return 0;
 }
 
-s32 CCommuFieldPlayerGauge::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CCommuFieldPlayerGauge::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
 
-    if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 &&
+    if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != FALSE &&
         mUnk_2de0.mUnk_10 == PLAYER_GAUGE_BUTTON_RIGHT) {
         if (mButtonVariant == 0) {
             gCommuData.mUnk_1199 = 0;
@@ -267,22 +270,22 @@ s32 CCommuFieldPlayerGauge::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
     return 1;
 }
 
-s32 CCommuFieldPlayerGauge::OnTouchReleased(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CCommuFieldPlayerGauge::OnTouchReleased(CFieldContext *context, s32 x, s32 y) {
     return 1;
 }
 
-void CCommuFieldPlayerGauge::OnTouchExited(CFieldContext *a1, s32 a2, s32 a3) {}
+void CCommuFieldPlayerGauge::OnTouchExited(CFieldContext *context, s32 x, s32 y) {}
 
-s32 CCommuFieldPlayerGauge::OnTouchHeld(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CCommuFieldPlayerGauge::OnTouchHeld(CFieldContext *context, s32 x, s32 y) {
     return 1;
 }
 
-u16 CCommuFieldPlayerGauge::GetWantedKeys(u16 a1) {
-    return a1 & 0x100;
+u16 CCommuFieldPlayerGauge::GetWantedKeys(u16 keys) {
+    return keys & 0x100;
 }
 
-u16 CCommuFieldPlayerGauge::OnKeyPressed(CFieldContext *a1, u16 a2) {
-    if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0 && (a2 & 0x100)) {
+u16 CCommuFieldPlayerGauge::OnKeyPressed(CFieldContext *context, u16 keys) {
+    if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != FALSE && (keys & 0x100)) {
         if (mButtonVariant == 0) {
             gCommuData.mUnk_1199 = 0;
         } else {
@@ -294,14 +297,14 @@ u16 CCommuFieldPlayerGauge::OnKeyPressed(CFieldContext *a1, u16 a2) {
     return 0;
 }
 
-u16 CCommuFieldPlayerGauge::OnKeyHeld(CFieldContext *a1, u16 a2) {
+u16 CCommuFieldPlayerGauge::OnKeyHeld(CFieldContext *context, u16 keys) {
     return 0;
 }
 
-u16 CCommuFieldPlayerGauge::OnKeyReleased(CFieldContext *a1, u16 a2) {
+u16 CCommuFieldPlayerGauge::OnKeyReleased(CFieldContext *context, u16 keys) {
     return 0;
 }
 
-u16 CCommuFieldPlayerGauge::OnKeyRepeated(CFieldContext *a1, u16 a2) {
+u16 CCommuFieldPlayerGauge::OnKeyRepeated(CFieldContext *context, u16 keys) {
     return 0;
 }

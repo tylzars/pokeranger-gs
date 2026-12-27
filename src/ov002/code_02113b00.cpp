@@ -85,13 +85,13 @@
 #include "ov002/code_0210dc4c.h"
 
 CCommuWaitingRoom::CCommuWaitingRoom() {
-    mPlayer = 0;
+    mPlayer = NULL;
 }
 
 CCommuWaitingRoom::~CCommuWaitingRoom() {}
 
 void CCommuWaitingRoom::InitGraphics() {
-    CCommuDataManager *v1;
+    CCommuDataManager *dataManager;
 
     InitRandom();
     gDisplaySystem.ResetDisplayPartial(0);
@@ -114,82 +114,82 @@ void CCommuWaitingRoom::InitGraphics() {
     gDisplaySystem.EnableDisplays();
     gScreenFaders.SetMinBrightness(0);
     gScreenFaders.SetMinBrightness(1);
-    v1 = gCommuDataManager;
-    v1->SetPlayerName(v1->GetAid(), gSaveData.GetSaveValue_inline()->mPlayerName);
+    dataManager = gCommuDataManager;
+    dataManager->SetPlayerName(dataManager->GetAid(), gSaveData.GetSaveValue_inline()->mPlayerName);
     gCommuData.mClearTimeLeft = -1;
 }
 
 void CCommuWaitingRoom::ReleaseResource() {
-    s32 v4;
-    CFieldContext *v2;
-    CFieldState *v1;
+    s32 i;
+    CFieldContext *context;
+    CFieldState *state;
 
     (gBinaryFileLoadManage)->CancelAllLoads();
     gBinaryFileLoadManage->SetAsync(0, "CommuWaitingRoom.cpp", 0xa5, __FUNCTION__);
-    v1 = mUnk_10;
-    if (v1) {
-        v1->Leave(mUnk_14);
+    state = mUnk_10;
+    if (state) {
+        state->Leave(mUnk_14);
     }
-    v2 = mUnk_14;
-    if (v2) {
-        v2->ReleaseField();
-        mUnk_14 = 0;
+    context = mUnk_14;
+    if (context) {
+        context->ReleaseField();
+        mUnk_14 = NULL;
     }
     NopRandom();
     gSoundManager.StopSeq(0x14);
     gMessageWindow.ReleaseMessageWindow();
     DeleteFieldContext();
     gGameSystem.mFlags.mUpdatesInput = 1;
-    for (v4 = 0; v4 < 4; v4++) {
-        GetPlayerState(v4)->mAngle = 0x4000;
+    for (i = 0; i < 4; i++) {
+        GetPlayerState(i)->mAngle = 0x4000;
     }
 }
 
 void CCommuWaitingRoom::LoadResource() {
-    CFieldContext *b = new CCommuWaitingRoomContext;
-    b->SetFieldContext();
+    CFieldContext *context = new CCommuWaitingRoomContext;
+    context->SetFieldContext();
     mCommuDataManager = gCommuDataManager;
     gCommuData.mUnk_1199 = 1;
     mUnk_14 = gFieldContext;
     mUnk_10 = (CFieldState *) &data_ov002_0212cf00;
     mUnk_14->mStateId = 26;
-    Unk02113de0 a;
-    MIi_CpuClearFast(0, &a, sizeof(a));
-    a.mUnk_7c = mCommuDataManager;
-    a.mUnk_54 = 0;
-    a.mUnk_56 = 1;
-    a.mUnk_57 = 5;
-    a.mUnk_58 = 0;
-    a.mUnk_60 = 0x76;
-    a.mUnk_62 = 0x18b;
-    a.mUnk_64 = -1;
-    a.mUnk_66 = -1;
-    a.mUnk_68 = -1;
-    a.mUnk_6a = -1;
-    a.mUnk_50 = 0x24c6;
-    a.mUnk_6c = -1;
-    a.mUnk_6e = -1;
-    a.mUnk_70 = -1;
-    a.mUnk_72 = 0;
-    a.mUnk_74 = 0;
-    a.mUnk_5e = 0x4000;
-    a.mUnk_80 = mCommuDataManager->GetAid();
-    func_ov002_02114490();
+    Unk02113de0 sceneData;
+    MIi_CpuClearFast(0, &sceneData, sizeof(sceneData));
+    sceneData.mUnk_7c = mCommuDataManager;
+    sceneData.mUnk_54 = 0;
+    sceneData.mUnk_56 = 1;
+    sceneData.mUnk_57 = 5;
+    sceneData.mUnk_58 = 0;
+    sceneData.mUnk_60 = 0x76;
+    sceneData.mUnk_62 = 0x18b;
+    sceneData.mUnk_64 = -1;
+    sceneData.mUnk_66 = -1;
+    sceneData.mUnk_68 = -1;
+    sceneData.mUnk_6a = -1;
+    sceneData.mUnk_50 = 0x24c6;
+    sceneData.mUnk_6c = -1;
+    sceneData.mUnk_6e = -1;
+    sceneData.mUnk_70 = -1;
+    sceneData.mUnk_72 = 0;
+    sceneData.mUnk_74 = 0;
+    sceneData.mUnk_5e = 0x4000;
+    sceneData.mUnk_80 = mCommuDataManager->GetAid();
+    InitOwnPlayerState();
     for (s32 i = 0; i < 4; i++) {
-        a.mUnk_00_a[i].mUnk_00 = 1;
+        sceneData.mUnk_00_a[i].mUnk_00 = 1;
         s32 x, y;
         x = GetPlayerState(i)->mPosition[0];
         y = GetPlayerState(i)->mPosition[1];
         x <<= 12;
         y = (s32) (y << 12);
-        a.mUnk_00_a[i].mUnk_08.mX = x;
-        a.mUnk_00_a[i].mUnk_08.mY = y;
-        a.mUnk_00_a[i].mUnk_04 = GetPlayer(i)->mPokemonId;
+        sceneData.mUnk_00_a[i].mUnk_08.mX = x;
+        sceneData.mUnk_00_a[i].mUnk_08.mY = y;
+        sceneData.mUnk_00_a[i].mUnk_04 = GetPlayer(i)->mPokemonId;
     }
-    a.mUnk_40 = NULL;
-    a.mUnk_44 = 0;
-    a.mUnk_48 = 0x20000000;
-    InitData(&a, TRUE);
+    sceneData.mUnk_40 = NULL;
+    sceneData.mUnk_44 = 0;
+    sceneData.mUnk_48 = 0x20000000;
+    InitData(&sceneData, TRUE);
     gSoundManager.LoadSeqGroupTwin(0x4a);
     gSoundManager.StartSeq(0x49, 0);
     mPlayer = mUnk_14->GetPlayer(-1);
@@ -220,32 +220,32 @@ void CCommuWaitingRoom::func_v4() {
     CFieldScene::func_v4();
 }
 
-void CCommuWaitingRoom::func_ov002_02114490() {
-    CCommuDataManager *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CCommuWaitingRoom::InitOwnPlayerState() {
+    CCommuDataManager *dataManager;
+    s32 aid;
+    s32 offsetX;
+    s32 offsetY;
     struct CommuPlayerState *v5;
-    s32 v6;
+    s32 gaugeMax;
 
-    v1 = mCommuDataManager;
-    v2 = v1->GetAid();
-    v3 = 0xa0;
-    GetPlayerState(v2)->mAreaAndIcons = GetPlayerState(v2)->mAreaAndIcons & 0xf0;
-    if ((v2 & 1) == 0) {
-        v3 = 0;
+    dataManager = mCommuDataManager;
+    aid = dataManager->GetAid();
+    offsetX = 0xa0;
+    GetPlayerState(aid)->mAreaAndIcons = GetPlayerState(aid)->mAreaAndIcons & 0xf0;
+    if ((aid & 1) == 0) {
+        offsetX = 0;
     }
-    v4 = 0x36;
-    if ((v2 & 2) == 0) {
-        v4 = 0;
+    offsetY = 0x36;
+    if ((aid & 2) == 0) {
+        offsetY = 0;
     }
-    GetPlayerState(v2)->mPosition[0] = v3 + 0xc0;
-    GetPlayerState(v2)->mPosition[1] = v4 + 0x14a;
-    GetPlayerState(v2)->mAngle = 0x4000;
-    v1->SavePlayerPosition(v2);
-    v6 = gMultiPlayLevelTable.GetGaugeMax(gCommuData.mUnk_10a0[v2].mUnk_02);
-    gCommuData.mPlayers[v2].mPlayerState.mGauge[0] = GetPlayerGauge(v2)[1] = v6;
-    gCommuData.mSharedMasks.mCaptureTargets[v2] = -1;
+    GetPlayerState(aid)->mPosition[0] = offsetX + 0xc0;
+    GetPlayerState(aid)->mPosition[1] = offsetY + 0x14a;
+    GetPlayerState(aid)->mAngle = 0x4000;
+    dataManager->SavePlayerPosition(aid);
+    gaugeMax = gMultiPlayLevelTable.GetGaugeMax(gCommuData.mUnk_10a0[aid].mUnk_02);
+    gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = GetPlayerGauge(aid)[1] = gaugeMax;
+    gCommuData.mSharedMasks.mCaptureTargets[aid] = -1;
 }
 
 void CCommuWaitingRoom::func_v14() {}

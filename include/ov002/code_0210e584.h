@@ -6,11 +6,11 @@
 class CCommuContext;
 
 extern class CCommuFieldState gCommuFieldState;
-extern class CCommuFieldMapJumpState data_ov002_0212c858;
-extern class CCommuFieldClearState data_ov002_0212c878;
-extern class CCommuFieldGameOverState data_ov002_0212c89c;
-extern class CCommuFieldToCaptureState data_ov002_0212c8c0;
-extern class CCommuFieldAreaChangeState data_ov002_0212c8e0;
-extern class CCommuFieldTargetClearState data_ov002_0212c988;
-extern class CCommuFieldAuthoringEventState data_ov002_0212cc78;
+extern class CCommuFieldMapJumpState gCommuFieldMapJumpState;
+extern class CCommuFieldClearState gCommuFieldClearState;
+extern class CCommuFieldGameOverState gCommuFieldGameOverState;
+extern class CCommuFieldToCaptureState gCommuFieldToCaptureState;
+extern class CCommuFieldAreaChangeState gCommuFieldAreaChangeState;
+extern class CCommuFieldTargetClearState gCommuFieldTargetClearState;
+extern class CCommuFieldAuthoringEventState gCommuFieldAuthoringEventState;
 extern class CCommuWaitingRoomState data_ov002_0212cf00;

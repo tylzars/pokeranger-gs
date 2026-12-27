@@ -48,47 +48,47 @@
 #include "main/code_02062d28.h"
 #include "main/scene_ids.h"
 
-CCommuFieldAreaChangeState data_ov002_0212c8e0;
+CCommuFieldAreaChangeState gCommuFieldAreaChangeState;
 
 CCommuFieldAreaChangeState::CCommuFieldAreaChangeState() {
-    mUnk_04 = 0;
+    mState = COMMU_AREA_CHANGE_STATE_START_FADE;
 }
 
 CCommuFieldAreaChangeState::~CCommuFieldAreaChangeState() {}
 
-void CCommuFieldAreaChangeState::Enter(CFieldContext *a1) {
-    mUnk_04 = 0;
-    a1->mActiveFlags = 0xcbaff;
+void CCommuFieldAreaChangeState::Enter(CFieldContext *context) {
+    mState = COMMU_AREA_CHANGE_STATE_START_FADE;
+    context->mActiveFlags = 0xcbaff;
 }
 
-void CCommuFieldAreaChangeState::Leave(CFieldContext *a1) {}
+void CCommuFieldAreaChangeState::Leave(CFieldContext *context) {}
 
-void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
-    CCommuDataManager *v1 = gCommuDataManager;
-    ScreenFaders *p = &gScreenFaders;
-    s32 v3 = v1->GetAid();
+void CCommuFieldAreaChangeState::Proc(CFieldContext *context, s32 frameStep) {
+    CCommuDataManager *dataManager = gCommuDataManager;
+    ScreenFaders *faders = &gScreenFaders;
+    s32 aid = dataManager->GetAid();
 
-    switch (mUnk_04) {
-        case 0:
-            (p)->StartFadeOut(0, 0xf, 1);
-            (p)->StartFadeOut(1, 0xf, 1);
-            mUnk_04 = 1;
+    switch (mState) {
+        case COMMU_AREA_CHANGE_STATE_START_FADE:
+            (faders)->StartFadeOut(0, 0xf, 1);
+            (faders)->StartFadeOut(1, 0xf, 1);
+            mState = COMMU_AREA_CHANGE_STATE_WAIT_FADE;
             break;
-        case 1:
-            if (p->IsFading(0) == 0) {
-                mUnk_04 = 7;
+        case COMMU_AREA_CHANGE_STATE_WAIT_FADE:
+            if (faders->IsFading(0) == FALSE) {
+                mState = COMMU_AREA_CHANGE_STATE_REQUEST;
             }
             break;
-        case 7:
-            if (gCommuDataManager->GetPlayerMode(v3) != 7) {
+        case COMMU_AREA_CHANGE_STATE_REQUEST:
+            if (gCommuDataManager->GetPlayerMode(aid) != 7) {
                 SetRequest(7, 0);
                 SetRequestArg(1);
                 break;
             }
-            mUnk_04 = 8;
-        case 8:
-            if (a1->mNextSceneId < 0) {
-                a1->mNextSceneId = SCENE_ID_COMMU_AREA_CHANGE;
+            mState = COMMU_AREA_CHANGE_STATE_CHANGE;
+        case COMMU_AREA_CHANGE_STATE_CHANGE:
+            if (context->mNextSceneId < 0) {
+                context->mNextSceneId = SCENE_ID_COMMU_AREA_CHANGE;
             }
             break;
     }

@@ -440,7 +440,7 @@ void CSkyContext::func_v1(s32 a1) {
         mUnk_2278 = 0;
     }
     CActorDataManage *v1 = &mUnk_e08;
-    if (v1->func_ov002_02115438_inline()) {
+    if (v1->TrySetupPlayer_inline()) {
         mUnk_e08.UpdateRequests();
     }
 }

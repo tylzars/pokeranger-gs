@@ -235,7 +235,7 @@ void CCommuField::LoadResource() {
 
 extern Unk020a1e78 data_ov002_02121764;
 
-CCommuFieldPartnerPokemonState::CCommuFieldPartnerPokemonState() : mUnk_148(0) {}
+CCommuFieldPartnerPokemonState::CCommuFieldPartnerPokemonState() : mCanStartTargetClear(FALSE) {}
 
 CCommuFieldPartnerPokemonState::~CCommuFieldPartnerPokemonState() {}
 

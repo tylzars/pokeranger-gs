@@ -47,24 +47,24 @@
 #include "main/code_02012fcc.h"
 #include "main/code_02062d28.h"
 
-void CCommuFieldPartnerPokemonState::OnTouchPress(CFieldContext *a1, CFieldPokemon *a2) {
-    CFieldPlayer *v1;
+void CCommuFieldPartnerPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon *pokemon) {
+    CFieldPlayer *player;
 
-    if (mUnk_148 == 0) {
+    if (mCanStartTargetClear == FALSE) {
         return;
     }
-    v1 = a1->GetPlayer(-1);
-    if (v1 && v1->mMoveState == 3) {
+    player = context->GetPlayer(-1);
+    if (player && player->mMoveState == 3) {
         return;
     }
-    if (a1->mStateId != 1) {
+    if (context->mStateId != 1) {
         return;
     }
-    a1->mTargetClearPokemon = a2;
-    a1->mNextStateId = 0x18;
-    a1->mNextStateArg = 0;
+    context->mTargetClearPokemon = pokemon;
+    context->mNextStateId = 0x18;
+    context->mNextStateArg = 0;
 }
 
-void CCommuFieldPartnerPokemonState::OnTouchRelease(CFieldContext *a1, CFieldPokemon *a2) {}
+void CCommuFieldPartnerPokemonState::OnTouchRelease(CFieldContext *context, CFieldPokemon *pokemon) {}
 
-void CCommuFieldPartnerPokemonState::OnTouchLeave(CFieldContext *a1, CFieldPokemon *a2) {}
+void CCommuFieldPartnerPokemonState::OnTouchLeave(CFieldContext *context, CFieldPokemon *pokemon) {}

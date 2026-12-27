@@ -51,368 +51,368 @@
 
 CCommuFieldTargetClearState::CCommuFieldTargetClearState() {}
 
-void CCommuFieldTargetClearState::Enter(CFieldContext *a1) {
-    func_ov002_021123ac();
-    mUnk_08 = a1->mTargetClearPokemon;
-    a1->mEventListener = this;
-    func_ov002_021123dc();
+void CCommuFieldTargetClearState::Enter(CFieldContext *context) {
+    ResetWork();
+    mSelectedPokemon = context->mTargetClearPokemon;
+    context->mEventListener = this;
+    CreateLineActors();
 }
 
-void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
-    CCommuContext *p1 = (CCommuContext *) a1;
-    s32 v1;
-    s32 v2;
-    CFieldPokemon *v3;
-    Vec2 *v4;
-    CActor *v5;
-    CActor *v6;
-    s32 v7;
-    CActor *v8;
-    CActor *v9;
-    CFieldPokemon *v10;
-    Vec2 *v11;
-    CCommuDataManager *v12;
-    s32 v13;
+void CCommuFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
+    CCommuContext *commuContext = (CCommuContext *) context;
+    s32 state;
+    s32 noDragFrames;
+    CFieldPokemon *pokemon;
+    Vec2 *position;
+    CActor *headActor;
+    CActor *head;
+    s32 i;
+    CActor *segment;
+    CActor *segmentActor;
+    CFieldPokemon *selected;
+    Vec2 *selectedPosition;
+    CCommuDataManager *dataManager;
+    s32 aid;
 
-    this->mUnk_10.AddTouchable();
-    mUnk_10.UpdateActors();
-    v1 = mUnk_bc;
-    switch (v1) {
-        case 0:
-            if (mUnk_10.mUnk_a8 == 1) {
+    this->mLineHandle.AddTouchable();
+    mLineHandle.UpdateActors();
+    state = mState;
+    switch (state) {
+        case COMMU_TARGET_CLEAR_STATE_WAIT_LINE:
+            if (mLineHandle.mUnk_a8 == 1) {
                 gSoundManager.StartSeqArc(4);
-                mUnk_08->StartOutlineFlash(0x7fca, -1);
-                mUnk_bc = 1;
-                mUnk_2d8 = 0;
+                mSelectedPokemon->StartOutlineFlash(0x7fca, -1);
+                mState = COMMU_TARGET_CLEAR_STATE_WAIT_RELEASE;
+                mNoDragFrames = 0;
             } else {
-                v2 = mUnk_2d8;
-                if (v2 >= 4) {
-                    mUnk_bc = 0xb;
+                noDragFrames = mNoDragFrames;
+                if (noDragFrames >= 4) {
+                    mState = COMMU_TARGET_CLEAR_STATE_END;
                 } else {
-                    mUnk_2d8 = v2 + 1;
+                    mNoDragFrames = noDragFrames + 1;
                 }
             }
-            v3 = mUnk_08;
-            if (v3) {
-                v4 = v3->GetPosition();
-                mUnk_10.mUnk_0c = v4->mX;
-                mUnk_10.mUnk_10 = v4->mY;
-                mUnk_10.mUnk_04 = v4->mX;
-                mUnk_10.mUnk_08 = v4->mY;
-                mUnk_10.mUnk_04 = mUnk_10.mUnk_04 + 0x1000;
-                mUnk_10.mUnk_70.mStartX = v4->mX;
-                mUnk_10.mUnk_70.mStartY = v4->mY;
-                mUnk_10.mUnk_70.mEndX = v4->mX;
-                mUnk_10.mUnk_70.mEndY = v4->mY;
-                mUnk_10.mUnk_70.mUnk_0c = 1;
-                v5 = mUnk_10.mUnk_28;
-                if (v5) {
-                    v5->Enable();
-                    v6 = mUnk_10.mUnk_28;
-                    v6->SetPositionXY(v4->mX, v4->mY);
+            pokemon = mSelectedPokemon;
+            if (pokemon) {
+                position = pokemon->GetPosition();
+                mLineHandle.mUnk_0c = position->mX;
+                mLineHandle.mUnk_10 = position->mY;
+                mLineHandle.mUnk_04 = position->mX;
+                mLineHandle.mUnk_08 = position->mY;
+                mLineHandle.mUnk_04 = mLineHandle.mUnk_04 + 0x1000;
+                mLineHandle.mUnk_70.mStartX = position->mX;
+                mLineHandle.mUnk_70.mStartY = position->mY;
+                mLineHandle.mUnk_70.mEndX = position->mX;
+                mLineHandle.mUnk_70.mEndY = position->mY;
+                mLineHandle.mUnk_70.mUnk_0c = 1;
+                headActor = mLineHandle.mUnk_28;
+                if (headActor) {
+                    headActor->Enable();
+                    head = mLineHandle.mUnk_28;
+                    head->SetPositionXY(position->mX, position->mY);
                 }
-                for (v7 = 0; v7 < 0x11; v7++) {
-                    v8 = mUnk_10.mUnk_2c[v7];
-                    if (v8) {
-                        v8->Enable();
-                        v9 = mUnk_10.mUnk_2c[v7];
-                        v9->SetPositionXY(v4->mX, v4->mY);
+                for (i = 0; i < 0x11; i++) {
+                    segment = mLineHandle.mUnk_2c[i];
+                    if (segment) {
+                        segment->Enable();
+                        segmentActor = mLineHandle.mUnk_2c[i];
+                        segmentActor->SetPositionXY(position->mX, position->mY);
                     }
                 }
             }
             break;
-        case 1:
-            v10 = mUnk_08;
-            if (v10) {
-                v11 = v10->GetPosition();
-                mUnk_10.mUnk_04 = v11->mX;
-                mUnk_10.mUnk_08 = v11->mY;
+        case COMMU_TARGET_CLEAR_STATE_WAIT_RELEASE:
+            selected = mSelectedPokemon;
+            if (selected) {
+                selectedPosition = selected->GetPosition();
+                mLineHandle.mUnk_04 = selectedPosition->mX;
+                mLineHandle.mUnk_08 = selectedPosition->mY;
             }
-            func_ov002_0211234c();
+            CheckTouchRelease();
             break;
-        case 6:
-            if (func_ov002_021120fc(p1) == 1) {
-                mUnk_bc = 0xb;
+        case COMMU_TARGET_CLEAR_STATE_CLEARING:
+            if (UpdateTargetClear(commuContext) == TRUE) {
+                mState = COMMU_TARGET_CLEAR_STATE_END;
             }
             break;
-        case 0xb:
-            CCommuFieldTargetClearState::Leave(p1);
-            (p1->GetPlayer(-1))->StopMoving();
-            p1->mNextStateId = 1;
-            p1->mNextStateArg = 0;
+        case COMMU_TARGET_CLEAR_STATE_END:
+            CCommuFieldTargetClearState::Leave(commuContext);
+            (commuContext->GetPlayer(-1))->StopMoving();
+            commuContext->mNextStateId = 1;
+            commuContext->mNextStateArg = 0;
             break;
     }
-    v12 = gCommuDataManager;
-    v13 = v12->GetAid();
-    if (v13 != 0) {
+    dataManager = gCommuDataManager;
+    aid = dataManager->GetAid();
+    if (aid != 0) {
         return;
     }
-    if (v12->mAreaMap.mGoalArea != (GetPlayerState(v13)->mAreaAndIcons & 0xf)) {
+    if (dataManager->mAreaMap.mGoalArea != (GetPlayerState(aid)->mAreaAndIcons & 0xf)) {
         return;
     }
-    p1->UpdateWarpPoints(a2);
+    commuContext->UpdateWarpPoints(frameStep);
 }
 
 void CCommuFieldTargetClearState::DrawState() {
-    CFieldPokemon *v1;
+    CFieldPokemon *pokemon;
 
-    if (mUnk_bc != 1) {
+    if (mState != COMMU_TARGET_CLEAR_STATE_WAIT_RELEASE) {
         return;
     }
-    v1 = mUnk_08;
-    if (v1 == 0) {
+    pokemon = mSelectedPokemon;
+    if (pokemon == NULL) {
         return;
     }
-    mUnk_10.DrawFrom(v1->GetPosition());
+    mLineHandle.DrawFrom(pokemon->GetPosition());
 }
 
-void CCommuFieldTargetClearState::UpdateAfterField(CFieldContext *a1, s32 a2) {
-    ((CCommuContext *) a1)->CheckStateChange();
+void CCommuFieldTargetClearState::UpdateAfterField(CFieldContext *context, s32 frameStep) {
+    ((CCommuContext *) context)->CheckStateChange();
 }
 
-void CCommuFieldTargetClearState::Leave(CFieldContext *a1) {
-    func_ov002_02112024();
-    a1->mEventListener = 0;
-    mUnk_0c = 0;
+void CCommuFieldTargetClearState::Leave(CFieldContext *context) {
+    ClearSelection();
+    context->mEventListener = NULL;
+    mTargetObject = NULL;
     gEnvEffectManage.mCache.mUsedActorCount = 0;
-    mUnk_10.ClearActors();
+    mLineHandle.ClearActors();
 }
 
-void CCommuFieldTargetClearState::func_ov002_02112024() {
-    CFieldPokemon *v1;
-    CFieldPokemon *v2;
-    s32 v3;
+void CCommuFieldTargetClearState::ClearSelection() {
+    CFieldPokemon *pokemon;
+    CFieldPokemon *resumed;
+    s32 i;
 
-    v1 = mUnk_08;
-    if (v1 != 0) {
-        v1->mIsStateSuspended = 0;
-        v2 = mUnk_08;
-        v2->SetAnim(1, 0);
+    pokemon = mSelectedPokemon;
+    if (pokemon != NULL) {
+        pokemon->mIsStateSuspended = 0;
+        resumed = mSelectedPokemon;
+        resumed->SetAnim(1, 0);
     }
-    func_ov002_021120a0();
-    v3 = 0;
-    mUnk_08 = (CFieldPokemon *) v3;
-    if (mUnk_c0 > 0) {
+    ClearOutlines();
+    i = 0;
+    mSelectedPokemon = (CFieldPokemon *) i;
+    if (mPokemonCount > 0) {
         do {
-            mUnk_c4[v3] = 0;
-            v3++;
-        } while (v3 < mUnk_c0);
+            mUnk_c4[i] = 0;
+            i++;
+        } while (i < mPokemonCount);
     }
-    mUnk_c0 = 0;
+    mPokemonCount = 0;
 }
 
-void CCommuFieldTargetClearState::func_ov002_021120a0() {
-    CFieldPokemon *v1;
-    CActor *v2;
+void CCommuFieldTargetClearState::ClearOutlines() {
+    CFieldPokemon *pokemon;
+    CActor *target;
 
-    v1 = mUnk_08;
-    if (v1 != 0) {
-        v1->mDrawImp.ClearOutline();
-        mUnk_08->mUnk_1d8.Hide();
+    pokemon = mSelectedPokemon;
+    if (pokemon != NULL) {
+        pokemon->mDrawImp.ClearOutline();
+        mSelectedPokemon->mUnk_1d8.Hide();
     }
-    v2 = mUnk_0c;
-    if (v2 == 0) {
+    target = mTargetObject;
+    if (target == NULL) {
         return;
     }
-    v2->mDrawImp.ClearOutline();
+    target->mDrawImp.ClearOutline();
 }
 
-void CCommuFieldTargetClearState::func_ov002_021120e0() {
-    mUnk_2cc = 1;
-    mUnk_bc = 6;
-    func_ov002_021120a0();
+void CCommuFieldTargetClearState::StartTargetClear() {
+    mClearStep = COMMU_TARGET_CLEAR_STEP_START;
+    mState = COMMU_TARGET_CLEAR_STATE_CLEARING;
+    ClearOutlines();
 }
 
-s32 CCommuFieldTargetClearState::func_ov002_021120fc(CCommuContext *a1) {
-    s32 v1;
-    s32 v2;
-    CFieldPokemon *v3;
-    s32 v4;
-    CFieldPokemon *v5;
-    Vec2 *v6;
-    CActor *v7;
-    Vec2 *v8;
+BOOL CCommuFieldTargetClearState::UpdateTargetClear(CCommuContext *context) {
+    s32 step;
+    BOOL isDone;
+    CFieldPokemon *pokemon;
+    BOOL isRunning;
+    CFieldPokemon *turningPokemon;
+    Vec2 *position;
+    CActor *target;
+    Vec2 *targetPosition;
     CFieldPokemon *v9;
-    s32 v10;
-    CFieldTargetObject *v11;
-    CFieldPokemon *v12;
-    CFieldPokemon *v13;
+    s32 angle;
+    CFieldTargetObject *object;
+    CFieldPokemon *donePokemon;
+    CFieldPokemon *animPokemon;
 
-    v1 = mUnk_2cc;
-    v2 = 0;
-    switch (v1) {
-        case 1:
-            v3 = mUnk_08;
-            v4 = v3->mIsStateSuspended == 0;
-            if (v4 == 1) {
-                v3->mIsStateSuspended = 1;
+    step = mClearStep;
+    isDone = FALSE;
+    switch (step) {
+        case COMMU_TARGET_CLEAR_STEP_START:
+            pokemon = mSelectedPokemon;
+            isRunning = pokemon->mIsStateSuspended == 0;
+            if (isRunning == TRUE) {
+                pokemon->mIsStateSuspended = 1;
             }
-            v5 = mUnk_08;
-            v6 = v5->GetPosition();
-            v7 = mUnk_0c;
-            v8 = v7->GetPosition();
-            s32 y1 = v8->mY;
-            s32 x1 = v8->mX;
-            s32 dy = y1 - v6->mY;
-            s32 dx = x1 - v6->mX;
-            v10 = FX_Atan2Idx(dy, dx);
-            mUnk_08->SetAnim(0x10, 0);
-            mUnk_08->SetFacingAngle(v10);
-            ((CCommuPlayer *) a1->GetPlayer(-1))->SetClearingObject(mUnk_0c->mUnk_08);
-            mUnk_2cc = 2;
+            turningPokemon = mSelectedPokemon;
+            position = turningPokemon->GetPosition();
+            target = mTargetObject;
+            targetPosition = target->GetPosition();
+            s32 targetY = targetPosition->mY;
+            s32 targetX = targetPosition->mX;
+            s32 dy = targetY - position->mY;
+            s32 dx = targetX - position->mX;
+            angle = FX_Atan2Idx(dy, dx);
+            mSelectedPokemon->SetAnim(0x10, 0);
+            mSelectedPokemon->SetFacingAngle(angle);
+            ((CCommuPlayer *) context->GetPlayer(-1))->SetClearingObject(mTargetObject->mUnk_08);
+            mClearStep = COMMU_TARGET_CLEAR_STEP_WAIT_OBJECT;
             break;
-        case 2:
-            ((CCommuPlayer *) a1->GetPlayer(v2 - 1))->SetClearingObject(mUnk_0c->mUnk_08);
-            v11 = mUnk_0c;
-            if (v11->IsOn() != 0 || mUnk_0c->mEnabled == 0) {
-                mUnk_2cc = 5;
-                v12 = mUnk_08;
-                v12->mIsStateSuspended = 0;
-                v13 = mUnk_08;
-                v13->SetAnim(1, 0);
+        case COMMU_TARGET_CLEAR_STEP_WAIT_OBJECT:
+            ((CCommuPlayer *) context->GetPlayer(isDone - 1))->SetClearingObject(mTargetObject->mUnk_08);
+            object = mTargetObject;
+            if (object->IsOn() != 0 || mTargetObject->mEnabled == 0) {
+                mClearStep = COMMU_TARGET_CLEAR_STEP_DONE;
+                donePokemon = mSelectedPokemon;
+                donePokemon->mIsStateSuspended = 0;
+                animPokemon = mSelectedPokemon;
+                animPokemon->SetAnim(1, 0);
             }
             break;
-        case 5:
-            v2 = 1;
+        case COMMU_TARGET_CLEAR_STEP_DONE:
+            isDone = TRUE;
             break;
-        case 0:
+        case COMMU_TARGET_CLEAR_STEP_NONE:
             break;
     }
-    return v2;
+    return isDone;
 }
 
-void CCommuFieldTargetClearState::func_v0(s32 a1, void *a2) {
-    CActor *v1;
-    s32 v2;
-    CActor *v3;
+void CCommuFieldTargetClearState::func_v0(s32 event, void *source) {
+    CActor *headActor;
+    s32 i;
+    CActor *head;
 
-    switch (a1) {
+    switch (event) {
         case 2:
             break;
         case 3:
             break;
         case 0:
-            mUnk_2d0 = 1;
+            mIsPokemonTouched = TRUE;
             break;
         case 1:
-            if (func_ov002_021124b0() != 1) {
+            if (IsSelectionAllowed() != TRUE) {
                 return;
             }
-            if (!mUnk_08) {
+            if (!mSelectedPokemon) {
                 return;
             }
-            mUnk_0c = (CFieldTargetObject *) a2;
+            mTargetObject = (CFieldTargetObject *) source;
             mUnk_2d4 = 0x801;
-            func_ov002_021120e0();
-            mUnk_08->StartOutlineFlash(0x21f, -1);
-            mUnk_10.mUnk_70.mUnk_0c = 0;
-            v1 = mUnk_10.mUnk_28;
-            if (v1) {
-                v1->Disable();
+            StartTargetClear();
+            mSelectedPokemon->StartOutlineFlash(0x21f, -1);
+            mLineHandle.mUnk_70.mUnk_0c = 0;
+            headActor = mLineHandle.mUnk_28;
+            if (headActor) {
+                headActor->Disable();
             }
-            for (v2 = 0; v2 < 0x11; v2++) {
-                if (mUnk_10.mUnk_2c[v2] != 0) {
-                    v3 = mUnk_10.mUnk_28;
-                    v3->Disable();
+            for (i = 0; i < 0x11; i++) {
+                if (mLineHandle.mUnk_2c[i] != NULL) {
+                    head = mLineHandle.mUnk_28;
+                    head->Disable();
                 }
             }
             break;
     }
 }
 
-void CCommuFieldTargetClearState::func_ov002_0211234c() {
-    CFieldPokemon *v1;
+void CCommuFieldTargetClearState::CheckTouchRelease() {
+    CFieldPokemon *pokemon;
 
-    if (mUnk_bc != 1) {
+    if (mState != COMMU_TARGET_CLEAR_STATE_WAIT_RELEASE) {
         return;
     }
     if (gTouchInput.GetTouchPanel()->mDown == 1) {
         return;
     }
-    v1 = mUnk_08;
-    if (v1 != 0) {
-        v1->mDrawImp.ClearOutline();
-        mUnk_08->mUnk_1d8.Hide();
+    pokemon = mSelectedPokemon;
+    if (pokemon != NULL) {
+        pokemon->mDrawImp.ClearOutline();
+        mSelectedPokemon->mUnk_1d8.Hide();
     }
-    func_ov002_021124c8();
-    mUnk_bc = 0xb;
+    CancelLine();
+    mState = COMMU_TARGET_CLEAR_STATE_END;
 }
 
-void CCommuFieldTargetClearState::func_ov002_021123ac() {
+void CCommuFieldTargetClearState::ResetWork() {
     mUnk_2c8 = 0;
     mUnk_c4[0] = 0;
-    mUnk_0c = 0;
-    mUnk_2d0 = 0;
+    mTargetObject = NULL;
+    mIsPokemonTouched = FALSE;
     mUnk_2d4 = 0;
     mUnk_2c4 = 0;
-    mUnk_c0 = 0;
-    mUnk_bc = 0;
-    mUnk_2cc = 0;
-    mUnk_2d8 = 0;
+    mPokemonCount = 0;
+    mState = COMMU_TARGET_CLEAR_STATE_WAIT_LINE;
+    mClearStep = COMMU_TARGET_CLEAR_STEP_NONE;
+    mNoDragFrames = 0;
 }
 
-void CCommuFieldTargetClearState::func_ov002_021123dc() {
-    EnvEffectManage *v1;
-    ActorData *v3;
-    s32 v4;
-    s32 v2;
-    CActor *v6;
+void CCommuFieldTargetClearState::CreateLineActors() {
+    EnvEffectManage *effects;
+    ActorData *data;
+    s32 sortKey;
+    s32 i;
+    CActor *actor;
 
-    v1 = &gEnvEffectManage;
-    v3 = (ActorData *) v1->GetEffectActorData(0x10d);
-    v4 = 0xf00;
-    for (v2 = 0; v2 < 0x11; v2++) {
-        v6 = v1->mCache.TakeActor();
-        v6->SetData(v3, 0);
-        v6->mUnk_08 = v2 | 0x40000000;
-        if (v2 == 0) {
-            v6->SetAnim(1, 0);
-            v4 += 0x60;
+    effects = &gEnvEffectManage;
+    data = (ActorData *) effects->GetEffectActorData(0x10d);
+    sortKey = 0xf00;
+    for (i = 0; i < 0x11; i++) {
+        actor = effects->mCache.TakeActor();
+        actor->SetData(data, NULL);
+        actor->mUnk_08 = i | 0x40000000;
+        if (i == 0) {
+            actor->SetAnim(1, 0);
+            sortKey += 0x60;
         } else {
-            v6->SetAnim(2, 0);
+            actor->SetAnim(2, 0);
         }
-        v6->mUsesFixedSortKey = 1;
-        v6->mFixedSortKey = v4;
-        v6->Disable();
-        if (mUnk_10.mUnk_24 == 0) {
-            (&mUnk_10.mUnk_28)[0] = v6;
+        actor->mUsesFixedSortKey = TRUE;
+        actor->mFixedSortKey = sortKey;
+        actor->Disable();
+        if (mLineHandle.mUnk_24 == 0) {
+            (&mLineHandle.mUnk_28)[0] = actor;
         } else {
-            (&mUnk_10.mUnk_28)[mUnk_10.mUnk_24] = v6;
+            (&mLineHandle.mUnk_28)[mLineHandle.mUnk_24] = actor;
         }
-        mUnk_10.mUnk_24 = mUnk_10.mUnk_24 + 1;
+        mLineHandle.mUnk_24 = mLineHandle.mUnk_24 + 1;
     }
 }
 
-s32 CCommuFieldTargetClearState::func_ov002_021124b0() {
-    s32 v1;
-    s32 v2;
+BOOL CCommuFieldTargetClearState::IsSelectionAllowed() {
+    s32 state;
+    BOOL isAllowed;
 
-    v1 = mUnk_bc;
-    v2 = 1;
-    if (v1 == 6 || v1 == 0xb) {
-        v2 = 0;
+    state = mState;
+    isAllowed = TRUE;
+    if (state == COMMU_TARGET_CLEAR_STATE_CLEARING || state == COMMU_TARGET_CLEAR_STATE_END) {
+        isAllowed = FALSE;
     }
-    return v2;
+    return isAllowed;
 }
 
-void CCommuFieldTargetClearState::func_ov002_021124c8() {
-    CActor *v1;
-    s32 v2;
-    CActor *v3;
+void CCommuFieldTargetClearState::CancelLine() {
+    CActor *headActor;
+    s32 i;
+    CActor *head;
 
-    mUnk_08 = 0;
-    mUnk_10.mUnk_70.mUnk_0c = 0;
-    v1 = mUnk_10.mUnk_28;
-    if (v1) {
-        v1->Disable();
+    mSelectedPokemon = NULL;
+    mLineHandle.mUnk_70.mUnk_0c = 0;
+    headActor = mLineHandle.mUnk_28;
+    if (headActor) {
+        headActor->Disable();
     }
-    for (v2 = 0; v2 < 0x11; v2++) {
-        if (mUnk_10.mUnk_2c[v2]) {
-            v3 = mUnk_10.mUnk_28;
-            v3->Disable();
+    for (i = 0; i < 0x11; i++) {
+        if (mLineHandle.mUnk_2c[i]) {
+            head = mLineHandle.mUnk_28;
+            head->Disable();
         }
     }
-    mUnk_2d0 = 0;
+    mIsPokemonTouched = FALSE;
 }
 
-CCommuFieldTargetClearState data_ov002_0212c988;
+CCommuFieldTargetClearState gCommuFieldTargetClearState;

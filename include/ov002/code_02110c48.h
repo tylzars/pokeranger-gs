@@ -10,7 +10,7 @@ public:
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
-    void func_ov002_02110f48();
+    void StartJumpFadeIn();
 
     /* 10 */ s32 mUnk_10;
 };
@@ -46,7 +46,7 @@ public:
     virtual void Proc(CFieldContext *a1, s32 a2);
     virtual void DrawState();
     virtual void Leave(CFieldContext *a1);
-    void func_ov002_02111950();
+    void StartCaptureFadeOut();
 
     /* 10 */ s32 mUnk_10;
 };

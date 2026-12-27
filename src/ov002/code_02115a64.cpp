@@ -92,8 +92,8 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
     }
     if (!v1 && !gCommuData.mIsPlayerReady[0]) {
         if (func_ov002_0211635c(a1)) {
-            if (!a1->mUnk_57c8) {
-                a1->mUnk_57c8 = 1;
+            if (!a1->mIsStartAsked) {
+                a1->mIsStartAsked = TRUE;
                 mUnk_98 = 1;
                 mUnk_9c = a2->GetConnectedMask();
                 *v4 = 1;
@@ -101,7 +101,7 @@ s32 CCommuWaitingRoomState::func_ov002_02115b1c(CCommuWaitingRoomContext *a1, CC
             }
             return 0;
         }
-        a1->mUnk_57c8 = 0;
+        a1->mIsStartAsked = FALSE;
     }
     if (!func_ov002_02115b1c_inline((Vec3 *) v2->GetPosition())) {
         return 0;
