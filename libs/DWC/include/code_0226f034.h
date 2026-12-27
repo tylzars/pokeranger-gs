@@ -3,10 +3,6 @@
 #include "types.h"
 #include "code_022ab20c.h"
 #include "ov004/code_0226c000.h"
-#include "code_02085854.h"
-#include "code_02085554.h"
-#include "code_022a9fb4.h"
-#include "internet_connection.h"
 #include "main/code_02067d74.h"
 
 #ifdef __cplusplus

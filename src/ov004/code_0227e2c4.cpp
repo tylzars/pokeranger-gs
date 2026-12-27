@@ -19,7 +19,6 @@
 #include "ov004/sound_data.h"
 #include "ov004/edit_keyboard_touch.h"
 #include "ov004/code_0227fe90.h"
-#include "types.h"
 #include "code_020724c8.h"
 
 const struct ObjectPosition gEditKeyboardRow4KeyPositions[2] = {{4, 0xaa}, {0x84, 0xaa}};

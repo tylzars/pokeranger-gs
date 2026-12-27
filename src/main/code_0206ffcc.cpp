@@ -3,15 +3,11 @@
 #include "main/code_0206ffcc.h"
 #include "code_0206df9c.h"
 #include "main/code_020702e4.h"
-#include "code_0206ff10.h"
-#include "types.h"
 #include "code_02079d64.h"
 #include "code_020776b4.h"
-#include "code_02077e40.h"
-#include "code_020680f0.h"
 #include "code_0206ffa0.h"
-#include "sound_archive_stream.h"
-#include "sound_stream_control.h"
+#include "code_02077ebc.h"
+#include "code_0206ff60.h"
 
 static inline void LockLoadMutexes(void) {
     OS_LockMutex(&sStrmThread.mLoadMutex);

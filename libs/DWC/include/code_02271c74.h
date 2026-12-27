@@ -3,8 +3,6 @@
 #include "types.h"
 #include "code_02274d3c_types.h"
 #include "code_0226e88c.h"
-#include "formatted_text_to_buffer.h"
-#include "code_02068e10.h"
 
 struct AuthCreateParams;
 

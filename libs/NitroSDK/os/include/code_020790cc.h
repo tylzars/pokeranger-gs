@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_020781a8.h"
 
 // Owner information from the firmware settings.
 typedef struct {

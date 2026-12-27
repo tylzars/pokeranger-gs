@@ -7,11 +7,13 @@
 #include "code_02070d74.h"
 #include "code_0207a6f4.h"
 #include "code_0207aaf8.h"
-#include "code_0207b2f4.h"
 #include "sound_fader.h"
 #include "code_0206cfc4.h"
 #include "code_0206d05c.h"
 #include "code_0206cdac.h"
+#include "data_020a0dbc.h"
+#include "snd_work.h"
+#include "code_0206cba4.h"
 
 void NNSi_SndPlayerMain(void) {
     u32 status;

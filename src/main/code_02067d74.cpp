@@ -1,5 +1,4 @@
 #include "main/code_02067d74.h"
-#include "types.h"
 
 void InitRc4ByteState(struct Rc4ByteState *state, u8 *key, u32 keyLength) {
     s32 i;

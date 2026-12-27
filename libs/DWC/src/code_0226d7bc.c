@@ -1,6 +1,7 @@
 #include "types.h"
 #include "code_0229f8c8.h"
-#include "code_022a0034.h"
+#include "code_0229ffdc.h"
+#include "code_022a01a8.h"
 #include "code_0226d7bc.h"
 
 s32 CleanupSocketApi(void) {

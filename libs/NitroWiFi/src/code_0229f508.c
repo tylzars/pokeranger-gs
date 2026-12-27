@@ -7,6 +7,7 @@
 #include "code_0229dccc.h"
 #include "code_0229f6a0.h"
 #include "tcp_ip_stack.h"
+#include "code_0229e1f4.h"
 
 s32 SOCLi_CloseCallBack(SOCLiCommandPacket *command) {
     SOCLSocket *sockObj = command->mSocket;

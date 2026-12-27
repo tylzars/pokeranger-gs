@@ -3,6 +3,8 @@
 #include "code_0206e4e4.h"
 #include "code_0206e778.h"
 #include "heap_frame_allocator.h"
+#include "code_02068e10.h"
+#include "sound_archive_open_and_lookup.h"
 
 void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     NNSSndArc *arc = data1;

@@ -5,7 +5,6 @@
 #include "code_02068e10.h"
 #include "code_0206ca58.h"
 #include "sound_stream_control.h"
-#include "code_0206ef2c.h"
 
 struct DecoderState {
     /* 0 */ s16 mSample;

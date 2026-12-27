@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206ef2c.h"
 #include "code_02274d3c_types.h"
-#include "code_0229db68.h"
 
 #define SOCKET_STATUS_CLOSE_REQUESTED 0x0010
 

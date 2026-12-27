@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_020793dc.h"
 
 #define MI_DMA_START_CARD 0x28000000
 

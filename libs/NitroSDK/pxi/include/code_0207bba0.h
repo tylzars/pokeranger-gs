@@ -15,16 +15,7 @@ FSResult FSi_TranslateCommand(FSFile *file, FSCommandType command);
 }
 #endif
 
-#include "fs_archive.h"
 #include "code_0207c77c.h"
-#include "code_0207d19c.h"
-#include "code_0207d4d8.h"
-#include "code_0207b834.h"
-#include "code_0206ef2c.h"
-
-#define ARCHIVE_NAME_SINGLE_CHAR_MAX 0xff
-#define ARCHIVE_NAME_DOUBLE_CHAR_MAX 0xff00
-#define FILE_DIR_ID_MASK 0xfff
 
 #define FS_NAME_MAX 0x7f
 

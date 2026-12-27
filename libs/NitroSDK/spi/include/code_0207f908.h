@@ -44,11 +44,6 @@ void WaitPowerLockWithIrqOffOrIrqMode(void);
 }
 #endif
 
-#include "os_reset.h"
-
-#define MICROPHONE_BUFFER_ALIGNMENT_MASK 0x1f
-#define MICROPHONE_MIN_SAMPLING_RATE 0x400
-
 #define PM_PXI_TAG 8
 
 // Words in shared memory: a frame counter the other processor advances, and a status word.
@@ -120,8 +115,6 @@ int PM_SetBackLightAsync(u32 target, u32 sw, void (*cb)(u32, u32 *), u32 *arg);
 }
 #endif
 
-#include "code_0207ff84.h"
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -156,9 +149,6 @@ void PMi_SendPxiData(u32 data);
 #endif
 
 #include "registers.h"
-#include "code_020766f0.h"
-#include "code_0207699c.h"
-#include "code_0206ef2c.h"
 
 #define REG_IF (*(vu32 *) 0x4000214)
 
@@ -191,9 +181,6 @@ BOOL PMi_SetLCDPower(int sw, int led, int skip, int isSync);
 #ifdef __cplusplus
 }
 #endif
-
-#define POWER_SWITCH_ARG_OFF 0
-#define POWER_SWITCH_ARG_ON 1
 
 // Values of the sw argument of the power and backlight commands.
 #define POWER_SWITCH_OFF 0

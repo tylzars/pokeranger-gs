@@ -13,7 +13,6 @@
 #include "ov004/ap_screen.h"
 #include "ov004/usb.h"
 #include "ov004/code_022969a4.h"
-#include "types.h"
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"

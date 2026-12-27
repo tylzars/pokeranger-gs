@@ -1,6 +1,5 @@
 #include "registers.h"
 #include "ov004/task_input.h"
-#include "types.h"
 #include "code_0207f908.h"
 
 void UpdateLcdPower(void) {

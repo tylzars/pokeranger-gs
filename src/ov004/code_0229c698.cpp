@@ -2,13 +2,9 @@
 #include "ov004/code_0229c4e8.h"
 #include "ov004/code_02285ce0_types.h"
 #include "ov004/code_0229c288.h"
-#include "ov004/code_02298b10.h"
-#include "ov004/code_02299604.h"
 #include "ov004/code_0229a2b4.h"
 #include "ov004/code_0229b970.h"
 #include "ov004/code_0229d610.h"
-#include "types.h"
-#include "code_02274d3c_types.h"
 
 CPSCaInfo *gDownloadAuthorities[1] = {&gDownloadAuthority};
 u8 gDownloadEncodedRhGameCode[0xc];

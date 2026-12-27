@@ -3,8 +3,6 @@
 #include "types.h"
 #include "code_02068e10.h"
 
-#define DIR_ID_LOW12_MASK 0xfff
-
 // The info of one overlay: its id, RAM address and sizes, static initializers, file id, compressed size with its flags,
 // the table selector and the file offset and length.
 typedef struct FSOverlayInfo {

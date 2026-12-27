@@ -1,21 +1,8 @@
 #include "unk_plain_types.h"
 #include "ov003/code_0210aa8c.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200910c.h"
-#include "ov003/code_021030cc.h"
 #include "ov003/code_02109db8.h"
-#include "code_02094ec4.h"
 #include "ov003/code_021018e4.h"
-#include "ov003/code_0210046c.h"
-#include "ov003/code_02102428.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0200d5ec.h"
-#include "main/code_0200d554.h"
-#include "main/code_0200d49c.h"
-#include "main/code_0200d31c.h"
-#include "main/code_0200d218.h"
 #include "fx_mtx44.h"
-#include "fx_sincos.h"
 
 CSkyShadow::CSkyShadow() : mOwner(NULL), mSizeScale(0x1000) {}
 

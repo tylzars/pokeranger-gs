@@ -1,7 +1,6 @@
 #pragma once
 
 #include "registers.h"
-#include "types.h"
 
 enum G3TexFormat { G3_TEX_FORMAT_NONE, G3_TEX_FORMAT_DIRECT = 7 };
 enum G3TexGen { G3_TEX_GEN_NONE, G3_TEX_GEN_TEXCOORD, G3_TEX_GEN_VERTEX = 3 };

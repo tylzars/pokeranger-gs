@@ -12,8 +12,6 @@
 #include "ov004/menu_pair_loading.h"
 #include "ov004/selection_objects.h"
 #include "ov004/sub_screen_message.h"
-#include "registers.h"
-#include "types.h"
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"

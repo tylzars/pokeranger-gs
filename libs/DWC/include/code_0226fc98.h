@@ -3,7 +3,6 @@
 #include "types.h"
 #include "code_02271c74.h"
 #include "wifi_settings_nvram_backup.h"
-#include "code_02068e10.h"
 
 struct DWCAuth {
     /* 0000 */ u8 mStack[0x1004];
@@ -38,8 +37,6 @@ void DWC_Auth_GetResult(s32 *result);
 #ifdef __cplusplus
 }
 #endif
-
-struct DWCAuth;
 
 struct AuthGlobals {
     /* 000 */ s32 mAuthState;

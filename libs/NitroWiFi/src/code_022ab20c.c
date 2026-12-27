@@ -2,6 +2,7 @@
 #include "code_022aad80.h"
 #include "code_022aaf18.h"
 #include "code_022ab1b0.h"
+#include "code_0226d6a4.h"
 
 void WcmWmcbIndication(struct WirelessMessage *callback) {
     if (callback->mResultCode == WIRELESS_RESULT_PIPE_ERROR && callback->mState == WIRELESS_STATE_EVENT_FATAL &&

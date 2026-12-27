@@ -1,5 +1,4 @@
 #include "main/code_02067d74.h"
-#include "types.h"
 
 // clang-format off
 // Encrypts or decrypts r2 bytes from r1 to r3 with a table of words whose value is the top byte, eight bytes a round.

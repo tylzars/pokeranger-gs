@@ -1,11 +1,8 @@
 #include "ov004/code_02288a84_types.h"
-#include "types.h"
 #include "ov004/code_02275b70.h"
 #include "code_02079d64.h"
-#include "code_02275a28.h"
 #include "ov004/code_0226c000.h"
 #include "code_022a9fb4.h"
-#include "code_0226c57c.h"
 #include "code_020779a0.h"
 #include "code_022ac924.h"
 #include "processor_interrupt_flags_and_halt.h"
@@ -13,7 +10,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "string.h"
 #include "code_0226f19c.h"
-#include "code_02275ab8.h"
+#include "access_point_manager.h"
 
 void DWC_ConnectInetAsync(void) {
     DWCInetControl *control;

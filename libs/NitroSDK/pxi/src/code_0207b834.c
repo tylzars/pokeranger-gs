@@ -4,6 +4,7 @@
 #include "code_020776b4.h"
 #include "os_interrupt.h"
 #include "processor_interrupt_flags_and_halt.h"
+#include "registers.h"
 
 PXIFifoCallback pxiCallback[PXI_TAG_COUNT];
 vu16 pxiInitialized;

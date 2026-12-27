@@ -1,8 +1,6 @@
 #include "unk_plain_types.h"
 #include "main/code_02007794.h"
-#include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
-#include "main/code_02008470.h"
 #include "main/code_0200910c.h"
 #include "code_0206af0c.h"
 #include "main/code_0200b4c0.h"

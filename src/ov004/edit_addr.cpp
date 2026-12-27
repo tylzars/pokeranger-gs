@@ -20,8 +20,6 @@
 #include "ov004/jb3_list.h"
 #include "ov004/sub_screen_message.h"
 #include "ov004/message_box.h"
-#include "registers.h"
-#include "types.h"
 #include "code_022746e0.h"
 #include "code_020757a8.h"
 #include "code_02075988.h"

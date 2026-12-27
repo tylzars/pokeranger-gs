@@ -2,9 +2,6 @@
 
 #include "types.h"
 #include "code_0207c77c.h"
-#include "fs_rom.h"
-#include "code_0207d82c.h"
-#include "code_02068e10.h"
 
 // With this value in the mode halfword the archive gets no tables and refuses every command.
 #define FS_MODE_NO_TABLES 2

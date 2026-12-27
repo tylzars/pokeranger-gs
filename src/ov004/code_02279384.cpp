@@ -1,17 +1,11 @@
 #include "ov004/code_02279384.h"
-#include "types.h"
 #include "code_0226d0e0.h"
 #include "code_02079c48.h"
 #include "code_02079d64.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_02085554.h"
-#include "code_0206ef2c.h"
 #include "code_022a9fb4.h"
-#include "code_022aa5b0.h"
 #include "code_022aad80.h"
-#include "code_022ab20c.h"
 #include "code_022ac120.h"
-#include "wireless_connection_manager.h"
 
 WCMWork *gEssidWcmWork;
 WCMWepDesc *gEssidConnectBlock;

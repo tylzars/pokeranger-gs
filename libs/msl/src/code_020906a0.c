@@ -1,10 +1,11 @@
 #include "code_020906a0.h"
-#include "types.h"
 #include "code_0208dc20.h"
 #include "code_02077ebc.h"
 #include "code_02077ff0.h"
 #include "code_0208da10.h"
 #include "code_02076f40.h"
+#include "code_0208e190.h"
+#include "code_02090ba8.h"
 
 int ScanStringSourceOp(void *context, int character, int operation) {
     const char *text;

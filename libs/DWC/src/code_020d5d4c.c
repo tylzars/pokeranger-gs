@@ -4,8 +4,9 @@
 #include "code_020790cc.h"
 #include "main/code_020674b8.h"
 #include "main/code_02067948.h"
-#include "code_020d56fc.h"
 #include "ov027/code_020d57fc.h"
+#include "code_020781a8.h"
+#include "code_02068e10.h"
 
 s32 WhSendData(void *data, u16 size, s32 port, void *sendCallback) {
     struct WirelessHelperWork *work;

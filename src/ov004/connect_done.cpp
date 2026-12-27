@@ -9,9 +9,6 @@
 #include "ov004/main_menu.h"
 #include "ov004/menu_pair_objects.h"
 #include "ov004/sub_screen_message.h"
-#include "ov004/code_022969a4.h"
-#include "registers.h"
-#include "types.h"
 #include "code_020757a8.h"
 
 char gConnectDoneXb4MultiNscName[20] = "char/xb4Multi.nsc.l";

@@ -8,8 +8,6 @@
 #include "ov004/sub_screen_message.h"
 #include "ov004/connect_message.h"
 #include "ov004/code_022969a4.h"
-#include "registers.h"
-#include "types.h"
 #include "code_020757a8.h"
 
 char gUsbNextXb4MultiNscName[20] = "char/xb4Multi.nsc.l";

@@ -2,12 +2,6 @@
 
 #include "types.h"
 #include "code_02271c74.h"
-#include "code_02076f40.h"
-#include "formatted_text_to_buffer.h"
-#include "code_0208105c.h"
-#include "code_02081170.h"
-#include "code_02085554.h"
-#include "code_02068e10.h"
 
 struct AuthPostData;
 
@@ -26,12 +20,6 @@ struct AuthPostData {
     /* 6f */ char mApinfo[15];
     /* 7e */ u16 mDevname[10];
     /* 92 */ u8 pad_92[0x2];
-};
-
-struct ServerTime {
-    /* 00 */ s32 mIsSet;
-    /* 04 */ s64 mReceivedSecond;
-    /* 0c */ s64 mDifference;
 };
 
 struct SvcLocWork;
@@ -59,8 +47,6 @@ s32 UpdateSvcLoc(void);
 }
 #endif
 
-struct SvcLocResult;
-
 struct SvcLocWork {
     /* 000 */ void *(*mAlloc)(char *, s32);
     /* 004 */ void (*mFree)(char *, void *, s32);
@@ -75,4 +61,3 @@ extern struct SvcLocWork *gSvcLocWork;
 #ifdef __cplusplus
 }
 #endif
-

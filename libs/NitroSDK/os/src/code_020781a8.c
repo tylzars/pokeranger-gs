@@ -1,5 +1,4 @@
 #include "code_020783a8.h"
-#include "code_020781a8.h"
 #include "code_02076810.h"
 #include "code_02076ae4.h"
 #include "code_02076b18.h"
@@ -14,7 +13,6 @@
 #include "code_0208c5e4.h"
 #include "os_reset.h"
 #include "vram_lock_init_and_release.h"
-#include "code_02076f40.h"
 
 ArenaState sArenaState;
 

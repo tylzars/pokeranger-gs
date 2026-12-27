@@ -1,11 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_020766f0.h"
-#include "os_irqtable.h"
-#include "code_02068e10.h"
-
-#define DTCM_STACKS_END OFFSET_PTR(u8, &OSi_IrqThreadQueue, 0x3f80)
 
 #ifdef __cplusplus
 extern "C" {

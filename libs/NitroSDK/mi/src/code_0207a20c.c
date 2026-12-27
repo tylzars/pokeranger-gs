@@ -1,7 +1,7 @@
 #include "code_0207a20c.h"
-#include "types.h"
 #include "code_020797b0.h"
 #include "mi_dma_itcm.h"
+#include "code_020793dc.h"
 
 // Starts a 32-bit card DMA transfer of size bytes from src to dest on channel dmaNo; the source address stays fixed.
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {

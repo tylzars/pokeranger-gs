@@ -11,6 +11,7 @@
 #include "code_020d4d18.h"
 #include "code_020d5524.h"
 #include "code_020d5d4c.h"
+#include "code_020d2934.h"
 
 s32 GetRelayState(void) {
     s32 relayState;

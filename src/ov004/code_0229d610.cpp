@@ -1,14 +1,11 @@
 #include "ov004/code_0229d610.h"
 #include "ov004/code_0229b970.h"
-#include "types.h"
-#include "code_020846d0.h"
 #include "code_02079d64.h"
 #include "code_02077c6c.h"
 #include "code_02077ebc.h"
 #include "code_020790cc.h"
 #include "code_0208d024.h"
 #include "code_0208d04c.h"
-#include "code_02068e10.h"
 
 const u64 gDecimalPlaceValues[16] = {0x2386f26fc10000, 0x38d7ea4c68000, 0x5af3107a4000, 0x9184e72a000,
                                      0xe8d4a51000,     0x174876e800,    0x2540be400,    0x3b9aca00,

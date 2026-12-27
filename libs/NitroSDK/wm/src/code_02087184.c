@@ -2,6 +2,7 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
 #include "mi_memory.h"
+#include "code_020858dc.h"
 
 u8 tmpUserGameInfoBuf[0x80];
 

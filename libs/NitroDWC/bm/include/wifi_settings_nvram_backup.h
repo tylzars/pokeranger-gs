@@ -13,7 +13,6 @@ typedef struct DWCWiFiInfo {
 extern "C" {
 #endif
 
-
 #ifdef __cplusplus
 }
 #endif

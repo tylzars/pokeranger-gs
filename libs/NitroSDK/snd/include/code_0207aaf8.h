@@ -1,15 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "os_reset.h"
-#include "code_0207a7c0.h"
 #include "sound_main_init_and_channel_locks.h"
 #include "code_0206ef2c.h"
-#include "code_0207b230.h"
-
-#define SOUND_COMMAND_ID_PASS_WORK_POINTER 0x1d
-#define SND_PXI_PROC 1
-#define SND_COMMAND_POOL_SIZE 256
 
 #define SND_FIFO_TAG 7
 
@@ -39,9 +32,6 @@ BOOL IsCommandAvailable(void);
 #ifdef __cplusplus
 }
 #endif
-
-#include "code_02068e10.h"
-#include "snd_work.h"
 
 #ifdef __cplusplus
 extern "C" {

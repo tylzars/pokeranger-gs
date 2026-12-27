@@ -17,8 +17,6 @@ struct ChildMessage {
     };
 };
 
-struct ChildMessage;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

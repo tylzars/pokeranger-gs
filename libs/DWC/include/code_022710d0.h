@@ -2,10 +2,6 @@
 
 #include "types.h"
 #include "code_02271c74.h"
-#include "code_020788a0.h"
-#include "formatted_text_to_buffer.h"
-#include "code_02068e10.h"
-#include "code_02274d3c_types.h"
 
 #ifdef __cplusplus
 extern "C" {

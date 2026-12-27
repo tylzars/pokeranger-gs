@@ -2,19 +2,8 @@
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020e3874.h"
 #include "ov003/code_020e8508.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02012314.h"
-#include "main/code_02059f14.h"
-#include "ov003/code_020d00c0_ov003.h"
-#include "ov003/code_020d0c58.h"
-#include "ov003/code_020d18d8.h"
 #include "ov003/code_020dfa94.h"
-#include "ov003/code_020e2908.h"
 #include "ov003/code_020e4864.h"
-#include "ov003/code_020e91e8_ov003.h"
-#include "ov003/code_020ebd18.h"
-#include "ov003/code_020f37b8.h"
-#include "main/code_0201071c.h"
 
 static inline CCapturePlayer *FindPlayerByIndex(struct CapturePlayerManage *manage, s32 playerIndex) {
     for (s32 i = 0; i < 4; i++) {

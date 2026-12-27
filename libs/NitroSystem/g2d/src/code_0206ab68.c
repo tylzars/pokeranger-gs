@@ -1,8 +1,5 @@
 #include "code_0206ab68.h"
-#include "code_0206c0ec.h"
 #include "code_0206c42c.h"
-#include "code_0206c660.h"
-#include "screen_data_unpack.h"
 
 void InitFontUtf8(NNSG2dFont *font, NNSG2dBinaryFileHeader *file) {
     NNSi_G2dGetUnpackedFont(file, &font->mPRes);

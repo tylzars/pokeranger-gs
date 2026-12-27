@@ -1,7 +1,6 @@
 #pragma once
 
 #include "code_022ab20c.h"
-#include "types.h"
 
 typedef struct WCMConfig {
     /* 00 */ u32 mDmaNo;
@@ -13,7 +12,6 @@ typedef struct WCMConfig {
 #ifdef __cplusplus
 extern "C" {
 #endif
-
 
 #ifdef __cplusplus
 }

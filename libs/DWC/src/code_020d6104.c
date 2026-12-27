@@ -1,5 +1,4 @@
 #include "code_020d6104.h"
-#include "code_020d56fc.h"
 #include "ov027/code_020d57fc.h"
 
 void MeasureChannelCallback(struct WirelessMessage *message) {

@@ -3,6 +3,7 @@
 #include "code_02075988.h"
 #include "code_02075da8.h"
 #include "code_020793dc.h"
+#include "code_02079c48.h"
 
 void GXS_BeginLoadBGExtPltt(void) {
     gSubBgExtPaletteLoadBankMask.mSubBgExtPaletteLoadBankMask = GX_ResetBankForSubBGExtPltt();

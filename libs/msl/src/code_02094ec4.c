@@ -3,7 +3,6 @@
 
 #pragma cplusplus on
 #pragma exceptions on
-#include "types.h"
 #include "code_02094ec4.h"
 #include "code_02095268.h"
 #include "main/code_02000b98.h"

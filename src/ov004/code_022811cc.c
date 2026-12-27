@@ -7,7 +7,6 @@
 #include "ov004/code_022969a4.h"
 #include "ov004/code_02298698.h"
 #include "ov004/exp_heap.h"
-#include "types.h"
 void SetEditAddrKeyboardRowY(int row, u32 yPos);
 
 const u8 gEditAddrKeyboardDigitInputs[] = "7894561230";

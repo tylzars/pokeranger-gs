@@ -3,8 +3,6 @@
 #include "code_02079d64.h"
 #include "code_022a60e4.h"
 #include "tcp_ip_stack.h"
-#include "types.h"
-#include "code_022a6ef0.h"
 #include "code_022a9f14.h"
 #include "code_022a5324.h"
 #include "code_022a8ee4.h"

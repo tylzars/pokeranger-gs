@@ -7,7 +7,6 @@
 #include "ov004/code_02298698.h"
 #include "ov004/sound_data.h"
 #include "ov004/task_input.h"
-#include "types.h"
 #include "code_020724c8.h"
 
 ScrollBar *gScrollBar;

@@ -13,7 +13,6 @@ void MBi_ReadSegmentHeader(u32 *segmentHeader, u32 offsetStart, u32 offsetEnd, i
 #endif
 
 #include "code_02087454.h"
-#include "multiboot_parent_callback_and_block_info.h"
 
 #ifdef __cplusplus
 extern "C" {

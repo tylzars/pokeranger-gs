@@ -3,10 +3,6 @@
 #include "types.h"
 #include "fs_archive.h"
 #include "code_0207b834.h"
-#include "code_02068e10.h"
-#include "code_0206ef2c.h"
-
-#define ARCHIVE_SYNC_COMMAND_BITS_MASK 0x1fc
 
 #define FS_ARCHIVE_REGISTERED 0x001
 

@@ -7,12 +7,10 @@
 #include "ov004/nce_oam.h"
 #include "ov004/pointer_stack.h"
 #include "ov004/exp_heap.h"
-#include "types.h"
 #include "code_02079c48.h"
 #include "mi_memory.h"
 #include "code_0207699c.h"
 #include "os_interrupt.h"
-#include "code_020680f0.h"
 #include "code_020792f0.h"
 
 extern "C" {

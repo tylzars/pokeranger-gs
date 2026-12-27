@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02085554.h"
 
 typedef struct WCMWepDesc {
     /* 00 */ u8 mMode;
@@ -12,7 +11,6 @@ typedef struct WCMWepDesc {
 #ifdef __cplusplus
 extern "C" {
 #endif
-
 
 #ifdef __cplusplus
 }

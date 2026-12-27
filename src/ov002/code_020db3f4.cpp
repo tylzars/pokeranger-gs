@@ -1,5 +1,4 @@
 #include "ov002/code_020da1d0.h"
-#include "ov002/code_02104334.h"
 #include "ov002/code_020e9be0.h"
 
 CFieldNormalStateBase::CFieldNormalStateBase() {}

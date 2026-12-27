@@ -13,7 +13,6 @@
 #include "ov004/nce_oam.h"
 #include "ov004/code_022969a4.h"
 #include "ov004/code_02298698.h"
-#include "types.h"
 #include "code_020744a4.h"
 #include "display_blend_affine_setup.h"
 

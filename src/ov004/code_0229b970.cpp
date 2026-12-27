@@ -1,7 +1,6 @@
 #include "ov004/code_0229b970.h"
 #include "ov004/code_0229d610.h"
 #include "ov004/code_0229c288.h"
-#include "types.h"
 
 const char gDownloadBase64Chars[68] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
 

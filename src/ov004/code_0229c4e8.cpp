@@ -2,11 +2,8 @@
 #include "ov004/code_02288a84_types.h"
 #include "ov004/code_0229b970.h"
 #include "ov004/code_0229d610.h"
-#include "types.h"
 #include "code_02274288.h"
-#include "wifi_settings_nvram_backup.h"
 #include "code_02076f0c.h"
-#include "code_02274d3c_types.h"
 
 u8 gDownloadAuthorityExponent[4] = {0x01, 0x00, 0x01, 0x00};
 u8 gDownloadAuthorityModulus[0x80] = {

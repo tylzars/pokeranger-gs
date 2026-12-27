@@ -1,6 +1,5 @@
 #include "code_02069250.h"
 #include "code_020691a0.h"
-#include "code_02069274.h"
 
 NNSGfdVramTransferTaskQueue s_VramTransferManager;
 

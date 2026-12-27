@@ -1,6 +1,5 @@
 #include "ov004/code_02276b58.h"
 #include "ov004/essid_wifi_session.h"
-#include "types.h"
 
 #pragma thumb on
 

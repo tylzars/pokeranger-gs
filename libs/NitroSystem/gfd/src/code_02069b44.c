@@ -1,12 +1,10 @@
 #include "code_02069b44.h"
-#include "types.h"
 #include "code_0206969c.h"
 #include "code_020697b0.h"
 #include "code_020694a0.h"
-#include "code_0206933c.h"
-#include "linked_vram_block_pool.h"
-#include "code_02069548.h"
 #include "code_02069494.h"
+#include "code_02069444.h"
+#include "code_0206955c.h"
 
 void SumPlttVramBlockSizes(void) {
     SumVramBlockSizes(gPlttVramManager.mMgr, gPlttVramManager.mSzByte);

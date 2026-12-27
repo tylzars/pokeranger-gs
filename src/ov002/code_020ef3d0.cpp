@@ -1,21 +1,7 @@
 #include "ov002/code_020ef3d0.h"
 #include "ov002/code_020ef150.h"
-#include "ov002/code_020ef888.h"
-#include "ov002/code_020d6408_types.h"
-#include "ov002/code_020ea39c.h"
-#include "main/code_02000b98.h"
-#include "main/code_0200910c.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02011414.h"
-#include "ov002/code_020d3a54.h"
-#include "ov002/code_020ebfe0.h"
-#include "ov002/code_020ed988.h"
-#include "ov002/code_020ee594.h"
-#include "main/code_02012314.h"
 #include "ov002/code_02101bac.h"
-#include "main/code_0204e55c.h"
 #include "main/code_02003060.h"
-#include "main/code_02062d28.h"
 
 static inline s32 GetActorDistance(CActor *actor, CActor *obj) {
     Vec2 delta = *obj->GetPosition();

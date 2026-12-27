@@ -1,10 +1,8 @@
 #include "code_02069f6c.h"
-#include "code_02069ec0.h"
 #include "code_02069f44.h"
 #include "code_02069ef8.h"
-#include "types.h"
-#include "screen_data_unpack.h"
 #include "code_0206a008.h"
+#include "code_020680f0.h"
 
 void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank) {
     s32 oamHead;

@@ -1,8 +1,6 @@
 #include "code_0207f3d4.h"
-#include "code_0207b834.h"
 #include "code_0207f5cc.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "tp.h"
 
 s32 TP_WaitRawResult(TPData *result) {
     TP_WaitBusy(1);

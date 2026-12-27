@@ -1,9 +1,6 @@
 #pragma once
 
 #include "ov004/code_02298b10.h"
-#include "types.h"
-
-struct HttpRequest;
 
 #ifdef __cplusplus
 extern "C" {

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "formatted_text_to_buffer.h"
-#include "types.h"
 
 // Output cursor of the formatter: room left, next write position, start of the output.
 typedef struct dst_string {

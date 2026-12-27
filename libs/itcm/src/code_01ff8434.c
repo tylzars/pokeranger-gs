@@ -1,6 +1,7 @@
 #include "code_01ff8434.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "cache_flush_and_invalidate.h"
+#include "code_020781a8.h"
 
 void ReadHeaderAndTwoRegionsFromCard(void) {
     u32 romOffset;

@@ -5,7 +5,6 @@
 #include "ov004/nce_oam.h"
 #include "ov004/exp_heap.h"
 #include "ov004/code_02298698.h"
-#include "types.h"
 #include "code_020724c8.h"
 
 const u8 gAnimatedIconPalettes[3] = {0xe, 4, 5};

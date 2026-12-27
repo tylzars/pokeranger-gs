@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_020680f0.h"
 #include "code_02069ec0.h"
 #include "code_02069f6c.h"
 #include "sprite_animation_control.h"

@@ -1,10 +1,8 @@
 #include "ov027/code_020d8ad8.h"
-#include "code_02085794.h"
 #include "code_02085380.h"
 #include "ov027/code_020da458.h"
 #include "ov027/code_020da180.h"
 #include "code_020854c0.h"
-#include "code_020da4ec.h"
 #include "code_020da500.h"
 #include "code_020846d0.h"
 #include "code_020792f0.h"
@@ -12,7 +10,6 @@
 #include "cache_flush_and_invalidate.h"
 #include "code_020da840.h"
 #include "ov027/code_020da640.h"
-#include "main/code_02049d54.h"
 
 struct LinkMember *DisconnectLinkMember(s32 aid) {
     struct LinkMember *member = GetChildTable()->mMembers;

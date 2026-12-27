@@ -9,7 +9,6 @@
 #include "fs_file_seek.h"
 #include "multiboot_segment_read.h"
 #include "main/code_02000aac.h"
-#include "types.h"
 #include "code_020892e8.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02089e44.h"

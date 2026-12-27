@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "multiboot_parent_callback_and_block_info.h"
 
 typedef struct WMMpRecvData {
     /* 00 */ u8 mLength[4];

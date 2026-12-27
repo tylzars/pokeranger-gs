@@ -5,7 +5,6 @@
 #include "ov004/code_02298698.h"
 #include "ov004/exp_heap.h"
 #include "ov004/pointer_stack.h"
-#include "types.h"
 #include "cache_flush_and_invalidate.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02079c48.h"

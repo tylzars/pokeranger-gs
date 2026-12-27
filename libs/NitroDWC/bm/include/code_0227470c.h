@@ -13,13 +13,6 @@ BOOL NVRAMm_ExecuteCommand(u32 nv_state, u32 addr, u16 size, u8 *srcp);
 }
 #endif
 
-#include "os_reset.h"
-
-#define NVRAM_STATE_PAGE_WRITE 3
-#define NVRAM_STATE_CHECK_WRITE_ENABLED 4
-#define NVRAM_STATE_WAIT_WRITE_DONE 5
-#define NVRAM_STATE_WRITE_FAILED 6
-
 #define NVRAM_STATE_READ 1
 
 #define NVRAM_STATE_WRITE_ENABLE 2

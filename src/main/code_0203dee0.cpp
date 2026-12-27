@@ -1,11 +1,8 @@
 #include "main/code_0203dee0.h"
 #include "ov007/code_020d0b1c.h"
-#include "main/code_02000b98.h"
 #include "main/code_020179ac.h"
-#include "main/code_0201f814.h"
 #include "main/code_0203e6e4.h"
 #include "main/code_02047974.h"
-#include "ov016/code_020d00c0_ov016.h"
 #include "ov020/code_020d11f0.h"
 #include "main/scene_ids.h"
 

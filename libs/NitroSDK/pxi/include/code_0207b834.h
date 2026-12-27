@@ -4,11 +4,6 @@
 #include "code_020766f0.h"
 #include "code_020781a8.h"
 #include "os_reset.h"
-#include "code_02068e10.h"
-#include "code_0206ef2c.h"
-#include "registers.h"
-
-#define TEST_BIT(v, n) (((1 << (n)) & (v)) != 0)
 
 #define FILE_STAT_BUSY 0x01
 

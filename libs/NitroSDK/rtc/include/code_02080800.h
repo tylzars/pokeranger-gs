@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "os_reset.h"
 
 typedef void (*RTCCallback)(u32 result, void *arg);
 

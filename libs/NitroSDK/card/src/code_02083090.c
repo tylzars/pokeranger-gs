@@ -1,7 +1,7 @@
 #include "code_02083090.h"
-#include "code_02083370.h"
 #include "code_020776b4.h"
 #include "code_020778f0.h"
+#include "code_02083c0c.h"
 
 // Makes the worker thread run the task: sets its priority, CARDiCommon.mCurTh and CARDiCommon.mTaskFunc, sets the task
 // bit of CARDiCommon.mFlag and wakes the thread.

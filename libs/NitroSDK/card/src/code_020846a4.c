@@ -1,7 +1,5 @@
 #include "code_020846d0.h"
-#include "code_02084568.h"
 #include "code_020846d0.h"
-#include "types.h"
 #include "code_0207b834.h"
 #include "code_0207b828.h"
 #include "code_02077c2c.h"
@@ -13,6 +11,7 @@
 #include "code_02079d64.h"
 #include "mi_memory.h"
 #include "code_02084f80.h"
+#include "code_02085048.h"
 
 s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     s32 result;

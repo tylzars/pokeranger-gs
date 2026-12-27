@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02078ce0.h"
-#include "code_02078b38.h"
 
-struct VAlarmState;
 #ifdef __cplusplus
 extern "C" {
 #endif

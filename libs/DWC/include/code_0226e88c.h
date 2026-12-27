@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "access_point_manager.h"
 #include "code_0226c57c.h"
-#include "code_0226d0e0.h"
-#include "code_020788a0.h"
 
 // The allocator (mAlloc, called with a name and a size) and the release function (mFree, called with a name, the block
 // and 0) a network check is created with; mBmworkarea is only ever set to 0.

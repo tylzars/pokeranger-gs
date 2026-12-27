@@ -20,10 +20,7 @@ void CTRDGi_InitCommon(void);
 }
 #endif
 
-#include "registers.h"
 #include "code_02076c40.h"
-#include "code_020781a8.h"
-#include "code_0206ef2c.h"
 
 typedef struct CTRDGLockByProc {
     /* 00 */ u32 mCycle1;

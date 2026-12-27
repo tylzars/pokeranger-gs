@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "code_020d11a0.h"
 
 #ifdef __cplusplus

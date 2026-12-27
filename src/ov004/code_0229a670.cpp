@@ -3,8 +3,6 @@
 #include "ov004/code_0229a670.h"
 #include "ov004/code_0229a2b4.h"
 #include "ov004/code_0229b970.h"
-#include "types.h"
-#include "code_02274d3c_types.h"
 #include "code_022a0224.h"
 
 const char gHttpFormDataHeader[] = "Content-Disposition: form-data; name=\"";

@@ -2,6 +2,7 @@
 #include "code_020792f0.h"
 #include "code_020d00c0.h"
 #include "code_020d0234.h"
+#include "code_020d05fc.h"
 
 struct BeaconDownloadControl gBeaconDownloadControl;
 

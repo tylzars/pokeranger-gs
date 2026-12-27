@@ -2,16 +2,6 @@
 
 #include "types.h"
 
-#define EXP_HEAP_MIN_FREE_BLOCK_SIZE 0x10
-#define BIG_NUMBER_STRUCT_ALLOCATED 1
-#define BIG_NUMBER_WORDS_FIXED 2
-#define BIG_NUMBER_FREED 0x8000
-#define BIG_NUMBER_POOL_ALLOCATED 1
-#define BIG_NUMBER_POOL_ABORT 0x4000
-#define ARCHIVE_SIGNATURE 0x4352414e
-#define ARCHIVE_BYTE_ORDER 0xfffe
-#define ARCHIVE_VERSION 0x100
-
 typedef struct NNSiFndExpHeapHead NNSiFndExpHeapHead;
 
 typedef struct NNSiFndExpHeapMBlockHead NNSiFndExpHeapMBlockHead;

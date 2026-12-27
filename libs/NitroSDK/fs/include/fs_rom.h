@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "fs_archive.h"
-#include "code_0207c77c.h"
-#include "code_02068e10.h"
 #include "code_020781a8.h"
 
 #define FS_RESULT_ERROR 5

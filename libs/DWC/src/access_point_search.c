@@ -2,14 +2,15 @@
 #include "code_0226c99c.h"
 #include "code_0226d0e0.h"
 #include "code_022a9fb4.h"
-#include "code_022a0034.h"
 #include "code_0226c980.h"
 #include "code_0226d9f0.h"
 #include "code_0226e88c.h"
 #include "code_0226e9c8.h"
 #include "code_0226e9f8.h"
 #include "code_02271c74.h"
-#include "code_0226c57c.h"
+#include "access_point_manager.h"
+#include "code_0226d6a4.h"
+#include "code_0226e114.h"
 
 u8 DWCi_AC_Start(void) {
     u32 linkPhase;

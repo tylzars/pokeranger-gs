@@ -1,5 +1,4 @@
 #include "types.h"
-#include "code_02070df0.h"
 #include "code_02070dfc.h"
 
 #pragma thumb on

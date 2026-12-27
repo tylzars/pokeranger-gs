@@ -4,7 +4,6 @@
 #include "main/code_0203f8f4.h"
 #include "main/code_02003060.h"
 #include "main/code_0204e55c.h"
-#include "ov002/code_020d8404_ov002.h"
 #include "main/code_0203f000.h"
 #include "fx_mtx44.h"
 

@@ -2,8 +2,6 @@
 #include "main/code_02022000.h"
 #include "main/code_0201ef60.h"
 #include "main/code_0201e2f0.h"
-#include "main/code_0200910c.h"
-#include "main/code_02062d28.h"
 
 void MessageBanner::UpdateDefaultKind() {
     BOOL areCharsLoaded;

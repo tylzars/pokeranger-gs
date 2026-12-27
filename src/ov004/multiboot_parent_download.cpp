@@ -2,10 +2,8 @@
 #include "ov004/child_wait_session.h"
 #include "ov004/multiboot_parent_download.h"
 #include "ov004/message_box.h"
-#include "types.h"
 #include "code_0207d19c.h"
 #include "code_0207d4d8.h"
-#include "code_02087454.h"
 #include "code_02088830.h"
 #include "code_020888b0.h"
 #include "code_02089e44.h"
@@ -14,9 +12,7 @@
 #include "code_02079d64.h"
 #include "code_020790cc.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_02068e10.h"
 #include "code_020792f0.h"
-#include "code_0206ef2c.h"
 
 void InitMultiBootParent(u8 *parent) {
     gMultiBootParent = (struct MultiBootParent *) parent;

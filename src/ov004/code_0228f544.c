@@ -4,7 +4,6 @@
 #include "ov004/bg2_scr_buffer.h"
 #include "ov004/code_02298698.h"
 #include "ov004/exp_heap.h"
-#include "types.h"
 #include "code_02079c48.h"
 
 void CreateBg2ScrBuffer(const void *scr) {

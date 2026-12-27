@@ -22,7 +22,6 @@
 #include "ov004/code_02280b84.h"
 #include "ov004/code_02281094.h"
 #include "ov004/sound_data.h"
-#include "types.h"
 
 const u16 gEditAddrKeyboardRow4KeySize[2] = {0x78, 0x12};
 const u16 gEditAddrKeyboardDigitKeySize[2] = {0x1c, 0x14};

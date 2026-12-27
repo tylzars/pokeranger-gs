@@ -4,14 +4,10 @@
 #include "ov004/message_box.h"
 #include "ov004/multiboot_parent_download.h"
 #include "ov004/ap_store.h"
-#include "types.h"
 #include "code_02274480.h"
-#include "code_02087454.h"
 #include "code_02089e44.h"
 #include "code_02079d64.h"
 #include "code_02078944.h"
-#include "code_02085554.h"
-#include "code_02085794.h"
 #include "code_020792f0.h"
 
 ChildWaitSessionView *gChildWaitSessionView;

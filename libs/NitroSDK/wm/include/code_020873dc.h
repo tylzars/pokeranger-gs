@@ -1,8 +1,6 @@
 #pragma once
 
 #include "code_02085794.h"
-#include "types.h"
-#include "code_02084568.h"
 
 // The request block of WM_MeasureChannel.
 typedef struct MeasureChannelRequest {

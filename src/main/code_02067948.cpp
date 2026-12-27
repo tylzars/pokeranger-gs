@@ -1,22 +1,11 @@
 #include "main/code_02067948.h"
 #include "main/code_020674b8.h"
-#include "code_0207233c.h"
-#include "code_020728ac.h"
-#include "code_02090988.h"
-#include "code_02090ba8.h"
 #include "fixed_divide_and_square_root.h"
-#include "fixed_vector_math.h"
-#include "main/code_02000b98.h"
-#include "main/code_020667e0.h"
-#include "string.h"
-#include "main/code_02023f64.h"
 #include "code_0207b828.h"
 #include "code_0207b834.h"
 #include "main/code_02274d3c_types.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "model_texture_bind.h"
-#include "registers.h"
-#include "fx_mtx44.h"
 
 // the command in the upper half of a message to and from the other processor
 #define WIRELESS_COMMAND_START_UP 0x10000

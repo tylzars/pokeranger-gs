@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "code_02274d3c_types.h"
-#include "code_0229db68.h"
-#include "code_0229de9c.h"
 
 #define SOCKET_STATUS_CLOSING 0x0008
 

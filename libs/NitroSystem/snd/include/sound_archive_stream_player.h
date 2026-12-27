@@ -45,8 +45,6 @@ BOOL StartStrm(NNSSndStrmPlayer **handle, s32 playerNo, s32 priority, s32 strmNo
 }
 #endif
 
-#include "sound_stream_control.h"
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -57,8 +55,6 @@ void SetStrmHandleChannelPan(NNSSndStrmPlayer **handle, s32 channel, s32 pan);
 #ifdef __cplusplus
 }
 #endif
-
-#include "code_0206ca58.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -82,10 +78,6 @@ void FreePlayer(NNSSndStrmPlayer *player);
 #ifdef __cplusplus
 }
 #endif
-
-#include "code_020680f0.h"
-#include "code_02068e10.h"
-#include "code_0206f624.h"
 
 #ifdef __cplusplus
 extern "C" {

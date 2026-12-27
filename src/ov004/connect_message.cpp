@@ -10,8 +10,6 @@
 #include "ov004/hl_scr.h"
 #include "ov004/message_box.h"
 #include "ov004/sound_data.h"
-#include "registers.h"
-#include "types.h"
 #include "code_020757a8.h"
 
 char gConnectMessageXb4NoneNscName[20] = "char/xb4None.nsc.l";

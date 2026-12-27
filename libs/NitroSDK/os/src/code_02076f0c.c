@@ -1,6 +1,5 @@
 #include "code_02076f0c.h"
 #include "code_0208d0b8.h"
-#include "formatted_text_to_buffer.h"
 #include "code_020846d0.h"
 
 int OS_SNPrintf(void *dst, size_t len, const char *fmt, ...) {

@@ -3,7 +3,6 @@
 #include "ov004/code_0228f5a4.h"
 #include "ov004/code_02298698.h"
 #include "registers.h"
-#include "types.h"
 #include "mi_memory.h"
 
 void RequestBgPaletteCopy(void *palette) {

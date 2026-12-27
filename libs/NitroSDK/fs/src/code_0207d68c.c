@@ -3,7 +3,6 @@
 #include "file_archive_access_7.h"
 #include "code_0207d19c.h"
 #include "code_0207d6e4.h"
-#include "code_02068e10.h"
 
 void FS_CancelFile(FSFile *file) {
     s32 savedInterrupts;

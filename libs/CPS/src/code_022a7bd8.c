@@ -1,5 +1,4 @@
 #include "code_022a7bd8.h"
-#include "types.h"
 #include "code_022a6ef0.h"
 #include "code_022a6e84.h"
 #include "tcp_ip_stack.h"
@@ -10,7 +9,6 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_020776b4.h"
 #include "code_022a8074.h"
-#include "code_02076f40.h"
 #include "https_session_upkeep.h"
 #include "card_rom_backup_access.h"
 

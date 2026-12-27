@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_022ac3f8.h"
 
 typedef struct WMDcfRecvBuf {
     /* 00 */ u8 mUnk_00[6];

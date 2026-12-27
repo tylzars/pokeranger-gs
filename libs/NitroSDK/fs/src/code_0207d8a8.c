@@ -5,6 +5,8 @@
 #include "code_02083c0c.h"
 #include "code_0207d898.h"
 #include "code_0207d19c.h"
+#include "code_0207d82c.h"
+#include "fs_rom.h"
 
 FSArchive fsi_arc_rom;
 char gRomArchiveLabel[] = "rom";

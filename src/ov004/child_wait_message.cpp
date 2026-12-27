@@ -13,7 +13,6 @@
 #include "ov004/opt_menu.h"
 #include "ov004/code_022969a4.h"
 #include "ov004/sub_screen_message.h"
-#include "types.h"
 #include "code_020757a8.h"
 
 void SetupChildWaitMessage(void) {

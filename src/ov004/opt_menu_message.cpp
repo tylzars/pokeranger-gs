@@ -12,7 +12,6 @@
 #include "ov004/code_022969a4.h"
 #include "ov004/sound_data.h"
 #include "ov004/sub_screen_message.h"
-#include "types.h"
 #include "code_020757a8.h"
 
 void SetupOptMenuMessage(void) {

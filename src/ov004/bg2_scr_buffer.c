@@ -1,7 +1,6 @@
 #include "ov004/edit_keyboard_create.h"
 #include "ov004/bg2_scr_buffer.h"
 #include "ov004/code_0228f5a4.h"
-#include "types.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020757a8.h"
 #include "mi_memory.h"

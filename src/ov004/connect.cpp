@@ -18,16 +18,12 @@
 #include "ov004/jb4_error.h"
 #include "ov004/code_02274d3c.h"
 #include "ov004/code_022969a4.h"
-#include "registers.h"
-#include "types.h"
 #include "access_point_manager.h"
-#include "code_0226c57c.h"
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"
 #include "code_02079c48.h"
 #include "code_02079d64.h"
-#include "code_020792f0.h"
 
 u8 gConnectSucceeded;
 s32 gConnectCreated;

@@ -1,6 +1,5 @@
 #include "types.h"
 #include "ov004/code_0226c000.h"
-#include "code_0226c57c.h"
 #include "code_0226ca7c.h"
 #include "wifi_stack_bridge.h"
 #include "cache_flush_and_invalidate.h"

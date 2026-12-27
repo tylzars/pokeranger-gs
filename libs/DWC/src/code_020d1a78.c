@@ -1,18 +1,13 @@
 #include "types.h"
 #include "ov027/code_020d0d58.h"
 #include "code_020d5d4c.h"
-#include "code_020d11a0.h"
 #include "code_020d1a14.h"
 #include "code_020d6668.h"
 #include "code_020d1ce0.h"
 #include "ov027/code_020d26dc.h"
-#include "code_020d190c.h"
 #include "code_020d61e4.h"
-#include "code_02085554.h"
-#include "code_020d2c04.h"
 #include "code_020d64b4.h"
 #include "code_020d1a78.h"
-#include "code_020d1600.h"
 
 void UpdateLinkState(u32 connectedBitmap) {
     s32 sysState;

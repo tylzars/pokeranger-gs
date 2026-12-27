@@ -3,8 +3,6 @@
 #include "types.h"
 
 struct NvramPages;
-#include "code_02274480.h"
-#include "code_0227425c.h"
 #include "wifi_settings_nvram_backup.h"
 
 #ifdef __cplusplus

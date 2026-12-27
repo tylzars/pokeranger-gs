@@ -3,7 +3,6 @@
 #include "ov004/exp_heap.h"
 #include "ov004/essid_wifi_session.h"
 #include "ov004/ap_store.h"
-#include "types.h"
 #include "code_02079d64.h"
 #include "mi_memory.h"
 #include "code_020790cc.h"

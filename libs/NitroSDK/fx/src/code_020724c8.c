@@ -1,4 +1,5 @@
 #include "code_020724c8.h"
+#include "fx_cp.h"
 
 // Waits for the square root unit and returns the result rounded to 20.12.
 s32 FX_GetSqrtResult(void) {

@@ -2,8 +2,6 @@
 #include "code_0207b828.h"
 #include "code_0207b834.h"
 #include "code_0208c2cc.h"
-#include "code_0208c93c.h"
-#include "os_reset.h"
 #include "code_0207699c.h"
 #include "code_020793dc.h"
 #include "code_020792f0.h"

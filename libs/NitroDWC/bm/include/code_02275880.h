@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "wifi_settings_nvram_backup.h"
 
 #ifdef __cplusplus
 extern "C" {

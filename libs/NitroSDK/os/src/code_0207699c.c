@@ -1,5 +1,4 @@
 #include "code_0207699c.h"
-#include "os_irqtable.h"
 
 // Registers callback with arg for DMA channel dmaNo and enables its interrupt; the interrupt is only disabled again
 // after the callback when it was not already enabled.

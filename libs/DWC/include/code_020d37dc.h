@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d2664.h"
-#include "code_020d2f00.h"
 
 // The packet that the parent of a session sends to its children.
 struct ParentPacket {

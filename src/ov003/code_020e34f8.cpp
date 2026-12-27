@@ -1,18 +1,10 @@
 #include "unk_plain_types.h"
 #include "ov003/code_020d0c58.h"
-#include "types.h"
-#include "ov003/code_020d00c0_ov003.h"
-#include "ov003/code_020e34f8.h"
 #include "ov003/code_020d18d8.h"
-#include "ov003/code_020ebd18.h"
 #include "ov003/code_020dd640.h"
-#include "ov003/code_020e2908.h"
-#include "ov003/code_020deddc.h"
 #include "ov003/code_020e1c74.h"
 #include "ov003/code_020dfa94.h"
 #include "ov003/code_020e9ebc.h"
-#include "ov003/code_020de234.h"
-#include "ov003/code_020e3874.h"
 
 s32 CCapturePlayer::WritePlayerRecord() {
     CCaptureCommandManage *commands;

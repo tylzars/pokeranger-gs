@@ -1,19 +1,9 @@
 #pragma once
 
 #include "registers.h"
-#include "types.h"
-#include "code_020781a8.h"
-#include "os_reset.h"
-#include "code_0206ef2c.h"
 #include "code_0207b834.h"
 
 #define TOUCH_VALIDITY_INVALID 3
-#define TOUCH_FLAG_AUTO_ON (1 << TP_REQUEST_COMMAND_AUTO_ON)
-#define TOUCH_FLAG_AUTO_OFF (1 << TP_REQUEST_COMMAND_AUTO_OFF)
-#define TOUCH_SCREEN_MAX_X 0xff
-#define TOUCH_SCREEN_MAX_Y 0xbf
-#define TP_USER_DATA 0x027ffc80
-
 // A touch sample: coordinates, whether the pen is down, and a validity code.
 typedef struct {
     /* 00 */ u16 x;

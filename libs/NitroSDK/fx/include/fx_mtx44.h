@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "fx_cp.h"
 #include "g3_util.h"
 
 static inline fx32 FX_Mul(fx32 multiplicand, fx32 multiplier) {

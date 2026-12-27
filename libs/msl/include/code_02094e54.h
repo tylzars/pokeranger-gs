@@ -1,8 +1,5 @@
 #pragma once
 
-#include "types.h"
-#include "code_0207de7c.h"
-
 extern void (*gStaticInitializers[])(void);
 
 #ifdef __cplusplus

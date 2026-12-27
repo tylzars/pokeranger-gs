@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206933c.h"
 #include "linked_vram_block_pool.h"
-#include "code_0206955c.h"
-#include "code_020697b0.h"
 
 #ifdef __cplusplus
 extern "C" {

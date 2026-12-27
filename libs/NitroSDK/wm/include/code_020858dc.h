@@ -1,14 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02084568.h"
 #include "code_02085554.h"
 #include "code_02085794.h"
-
-#define GAME_INFO_LENGTH_LIMIT 0x70
-#define BEACON_PERIOD_MIN 10
-#define BEACON_PERIOD_MAX 0x3e8
-#define CHANNEL_NUMBER_LIMIT 0xe
 
 #define WIRELESS_PARENT_GAME_INFO_MAX_LENGTH 0x70
 

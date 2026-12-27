@@ -2,10 +2,7 @@
 #include "main/code_02010000.h"
 #include "main/code_02003060.h"
 #include "main/code_020023ac.h"
-#include "fixed_arctangent.h"
 #include "main/code_02023f64.h"
-#include "ov002/code_020ed988.h"
-#include "ov002/code_020f80d0.h"
 #include "fx_mtx44.h"
 
 const s32 gShuffledBytes[256] = {

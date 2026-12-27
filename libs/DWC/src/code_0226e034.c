@@ -3,6 +3,7 @@
 #include "code_0226e680.h"
 #include "code_022aad80.h"
 #include "code_0226c57c.h"
+#include "access_point_manager.h"
 
 void DWCi_AC_SearchReStart(u32 phase) {
     ACWORK *work;

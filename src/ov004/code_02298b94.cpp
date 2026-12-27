@@ -3,16 +3,12 @@
 #include "ov004/code_0229a2b4.h"
 #include "ov004/code_0229a670.h"
 #include "ov004/code_0229b970.h"
-#include "types.h"
-#include "code_020846d0.h"
 #include "code_02077340.h"
 #include "code_02077350.h"
 #include "code_020776b4.h"
 #include "code_02077c2c.h"
 #include "code_02077c6c.h"
 #include "code_02077ebc.h"
-#include "code_02068e10.h"
-#include "code_02274d3c_types.h"
 
 void *gHttpMessages[1];
 OSMutex gHttpMutex;

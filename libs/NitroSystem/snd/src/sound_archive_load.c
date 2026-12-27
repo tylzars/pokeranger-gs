@@ -5,7 +5,6 @@
 #include "fs_file_seek.h"
 #include "code_0206deb0.h"
 #include "code_02079c48.h"
-#include "code_0206df8c.h"
 #include "code_0206df9c.h"
 
 s32 NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeap *heap, s32 symbolLoadFlag) {

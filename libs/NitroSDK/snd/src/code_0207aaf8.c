@@ -1,12 +1,11 @@
 #include "code_0207aaf8.h"
-#include "code_02068e10.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "snd_work.h"
-#include "sound_main_init_and_channel_locks.h"
 #include "code_02077ebc.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02077c24.h"
 #include "code_0207b834.h"
+#include "code_0207b230.h"
 
 u32 sFinishedTag;
 u32 sCurrentTag;

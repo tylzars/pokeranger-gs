@@ -15,7 +15,6 @@
 #include "ov004/code_022969a4.h"
 #include "ov004/sub_screen_message.h"
 #include "ov004/message_box.h"
-#include "types.h"
 #include "code_020757a8.h"
 #include "code_020779a0.h"
 

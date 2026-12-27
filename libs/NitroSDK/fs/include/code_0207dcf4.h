@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "overlay_rom_loader.h"
-#include "code_020781a8.h"
 
 typedef struct OverlayDigest {
     /* 00 */ u8 mDigest[0x14];

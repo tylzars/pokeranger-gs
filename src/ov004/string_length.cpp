@@ -1,5 +1,4 @@
 #include "ov004/string_length.h"
-#include "types.h"
 
 extern "C" {
 

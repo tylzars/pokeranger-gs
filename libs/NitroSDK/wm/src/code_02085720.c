@@ -1,7 +1,6 @@
 #include "code_02085720.h"
 #include "code_02084568.h"
 #include "code_020846d0.h"
-#include "code_02085794.h"
 
 s32 WM_Enable(WirelessMessageCallback callback) {
     return SendWmEnableRequest((s32(*)(...))((void (*)(...)) callback), 0);

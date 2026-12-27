@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_020d2934.h"
 
 static inline s32 IsSameSixBytes(u8 *first, u8 *second) {
     s32 isSame = 1;

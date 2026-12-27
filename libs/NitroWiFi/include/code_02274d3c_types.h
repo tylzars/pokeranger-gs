@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "code_020846d0.h"
-#include "code_02068e10.h"
 
 typedef struct HttpsState HttpsState;
 
@@ -130,16 +129,10 @@ struct HttpsState {
     /* 82c */ s32 mReceivedBlockOffset;
 };
 
-struct SOCLSocket;
-
-struct SOCLiSocketUdpData;
-
 typedef struct SizedBuffer {
     /* 00 */ s32 mSize;
     /* 04 */ u8 *mStart;
 } SizedBuffer;
-
-struct CPSSoc;
 
 typedef s32 (*ConnectionReceiveFn)(void *data, u32 length, struct CPSSoc *socket);
 

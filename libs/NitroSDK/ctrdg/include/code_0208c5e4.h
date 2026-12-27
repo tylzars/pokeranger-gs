@@ -1,8 +1,6 @@
 #pragma once
 
 #include "code_0208c93c.h"
-#include "types.h"
-#include "code_0208c2cc.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,9 +11,6 @@ void CTRDGi_CallbackForInitModuleInfo(int tag, u32 data, BOOL err);
 #ifdef __cplusplus
 }
 #endif
-
-#define CARTRIDGE_NO_ID_HALFWORD 0xffff
-#define CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD 0x96
 
 typedef struct CTRDGWork {
     /* 00 */ u32 mUnk_00;

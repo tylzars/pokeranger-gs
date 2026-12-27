@@ -2,7 +2,7 @@
 #include "code_0226c9c0.h"
 #include "code_0226d8e0.h"
 #include "code_0226d6a4.h"
-#include "code_0226c57c.h"
+#include "access_point_manager.h"
 
 u8 DWCi_AC_Error(void) {
     ACHOLD *hold;

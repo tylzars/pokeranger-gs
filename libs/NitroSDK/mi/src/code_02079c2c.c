@@ -1,4 +1,5 @@
-#include "code_02079c2c.h"
+#include "types.h"
+#include "mi_memory.h"
 
 // Fills size bytes at dest with the word data, one word at a time.
 // clang-format off

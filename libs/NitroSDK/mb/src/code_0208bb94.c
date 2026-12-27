@@ -7,8 +7,6 @@
 #include "code_020778f0.h"
 #include "code_0208bd44.h"
 #include "code_0208bdc4.h"
-#include "code_02087454.h"
-#include "types.h"
 
 s32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount) {
     s32 result;

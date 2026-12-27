@@ -16,7 +16,6 @@
 #include "ov004/menu_pair_loading.h"
 #include "ov004/sound_data.h"
 #include "ov004/sub_screen_message.h"
-#include "types.h"
 #include "code_020757a8.h"
 #include "code_020779a0.h"
 

@@ -1,19 +1,17 @@
 #include "code_022a5324.h"
 #include "code_020778f0.h"
-#include "code_02076f40.h"
 #include "code_022a5418.h"
 #include "code_022a5554.h"
 #include "code_02079d64.h"
 #include "code_0208e2f0.h"
 #include "string.h"
-#include "types.h"
-#include "code_022a6ef0.h"
 #include "code_022a9f14.h"
 #include "code_022a9900.h"
 #include "code_022a5bec.h"
 #include "code_022a8624.h"
 #include "code_022a8ee4.h"
 #include "code_02090988.h"
+#include "tcp_ip_stack.h"
 
 struct SslSettings gSslSettings = {{4, 5}, 0xffffffff};
 

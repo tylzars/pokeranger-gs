@@ -6,7 +6,6 @@
 #include "ov004/code_02298698.h"
 #include "ov004/menu_pair_loading.h"
 #include "ov004/code_02295cb8.h"
-#include "types.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020757a8.h"
 #include "code_02075988.h"

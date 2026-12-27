@@ -7,6 +7,7 @@
 #include "code_0229fbac.h"
 #include "code_0229fcb8.h"
 #include "code_0229f740.h"
+#include "code_0229e1f4.h"
 
 s32 SOCL_InetAtoH(const char *hostname) {
     u32 interruptState = OS_DisableInterrupts();

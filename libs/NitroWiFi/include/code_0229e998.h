@@ -24,8 +24,6 @@ void SOCLi_ConsumeCallBack(SOCLiCommandPacket *command);
 }
 #endif
 
-#include "code_0206ef2c.h"
-
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -6,19 +6,14 @@
 #include "graphics_hardware_startup.h"
 #include "main/code_020096fc.h"
 #include "main/code_02009488.h"
-#include "os_reset.h"
 #include "gx_inlines.h"
-#include "cache_flush_and_invalidate.h"
 #include "main/code_02016d6c.h"
 #include "main/code_02019e94.h"
-#include "main/code_0201a78c.h"
 #include "ov002/code_020d2f50.h"
-#include "main/code_0205ea50.h"
-#include "main/code_0204ccf0.h"
 #include "main/code_02041f14.h"
 #include "code_02069274.h"
 #include "main/code_02044308.h"
-#include "main/code_02019218.h"
+#include "code_02073038.h"
 
 s32 gCommuMapRight = 254;
 s32 gCommuMapLeft = 105;

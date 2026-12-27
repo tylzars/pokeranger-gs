@@ -1,10 +1,7 @@
 #pragma once
 
 #include "registers.h"
-#include "types.h"
 #include "code_02084300.h"
-#include "code_020781a8.h"
-#include "code_0206ef2c.h"
 
 // Callback of a command or an indication; called with a pointer to the message block.
 typedef void (*WMCallback)();

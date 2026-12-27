@@ -9,15 +9,10 @@
 #include "code_02077ebc.h"
 #include "code_0208086c.h"
 #include "code_02270ad4.h"
-#include "code_02076f40.h"
 #include "code_022705fc.h"
-#include "types.h"
 #include "ov004/code_02272790.h"
-#include "code_02271c74.h"
 #include "code_02275a28.h"
-#include "code_02273d24.h"
 #include "code_02090988.h"
-#include "code_02273c50.h"
 
 static s64 gServerOffset = 0;
 static s64 gLocalSecond = 0;

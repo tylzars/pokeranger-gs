@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "formatted_text_to_buffer.h"
 
 #ifdef __cplusplus

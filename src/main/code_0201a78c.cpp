@@ -1,22 +1,9 @@
 #include "main/code_0201a78c.h"
 #include "main/code_02019e94.h"
-#include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
-#include "main/code_0200910c.h"
-#include "main/code_02009e6c.h"
-#include "main/code_0200ab40.h"
 #include "main/code_020096fc.h"
-#include "main/code_0200b4c0.h"
 #include "main/code_02013b3c.h"
-#include "main/code_02016094.h"
 #include "main/code_020179ac.h"
-#include "main/code_02018650.h"
-#include "main/code_0201ab68.h"
-#include "main/code_02019218.h"
-#include "code_02094ec4.h"
-#include "main/code_0200191c.h"
-#include "main/code_02001de8.h"
-#include "registers.h"
 
 #pragma optimization_level 3
 

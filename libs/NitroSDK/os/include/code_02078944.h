@@ -1,17 +1,8 @@
 #pragma once
 
 #include "registers.h"
-#include "types.h"
 #include "code_020766f0.h"
 #include "code_020788a0.h"
-#include "code_0206ef2c.h"
-
-#define MEM_REGION_MAIN_RAM 0
-#define MEM_REGION_MAIN_RAM_EXTRA 2
-#define MEM_REGION_ITCM 3
-#define MEM_REGION_DTCM 4
-#define MEM_REGION_SHARED 5
-#define MEM_REGION_WRAM 6
 
 typedef struct OSAlarm OSAlarm;
 

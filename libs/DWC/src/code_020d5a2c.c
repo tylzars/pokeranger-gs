@@ -1,6 +1,5 @@
 #include "code_020d5a2c.h"
 #include "code_020861fc.h"
-#include "code_020d56fc.h"
 
 s32 WhStartParentMp(void) {
     struct WirelessHelperWork *work;

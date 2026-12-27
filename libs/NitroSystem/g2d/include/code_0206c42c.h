@@ -4,7 +4,6 @@
 #include "code_0206abb0.h"
 #include "code_0206c0ec.h"
 #include "code_0206c660.h"
-#include "screen_data_unpack.h"
 
 static inline BOOL IsBinFileSignatureValid(NNSG2dBinaryFileHeader *file, u32 signature) {
     if (file != 0 && file->mSignature == signature) {

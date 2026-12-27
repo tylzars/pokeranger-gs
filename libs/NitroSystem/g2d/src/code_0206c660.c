@@ -1,4 +1,5 @@
 #include "code_0206c660.h"
+#include "code_020680f0.h"
 
 void NNSi_G2dUnpackNFT(NNSG2dBinaryFileHeader *file) {
     NNSG2dBinaryBlockHeader *block;

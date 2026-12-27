@@ -1,17 +1,15 @@
 #include "registers.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "graphics_hardware_startup.h"
-#include "ov028/code_020db7a4.h"
 #include "main/code_020096fc.h"
 #include "code_020744a4.h"
 #include "code_0207331c.h"
 #include "ov028/code_020dc33c.h"
-#include "ov028/code_020d7418.h"
 #include "ov002/code_020d1cec.h"
 #include "gx_inlines.h"
-#include "code_02094ec4.h"
-#include "main/code_0206149c.h"
 #include "main/scene_ids.h"
+#include "code_02073038.h"
+#include "code_02074f54.h"
 
 s32 RunAndInvertTwin(s32 (*func)()) {
     if (func != NULL) {

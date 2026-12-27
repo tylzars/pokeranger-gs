@@ -6,7 +6,6 @@
 #include "ov004/nce_oam.h"
 #include "ov004/code_02298698.h"
 #include "registers.h"
-#include "types.h"
 #include "code_02085380.h"
 
 const struct LinkLevelImageRow gLinkLevelImages[2] = {{{0x18, 0x17, 0x16, 0x15}}, {{0x5f, 0x5e, 0x5d, 0x5c}}};
@@ -63,4 +62,3 @@ void UpdateLinkLevel(TaskEntry *task, void *arg) {
     priorityEntry = gLinkLevel->mOamEntry;
     priorityEntry->mAttr2 = (priorityEntry->mAttr2 & ~0xc00) | 0x800;
 }
-

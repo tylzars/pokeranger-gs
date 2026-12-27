@@ -1,4 +1,3 @@
-#include "unk_plain_types.h"
 #include "ov002/code_0210132c.h"
 
 struct PlayerControlParams gPlayerControlParams[1] = {

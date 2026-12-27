@@ -4,8 +4,6 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_020776b4.h"
 #include "code_02084300.h"
-#include "code_02076f40.h"
-#include "code_02083370.h"
 #include "card_rom_backup_access.h"
 #include "code_02083aa8.h"
 #include "code_02083410.h"

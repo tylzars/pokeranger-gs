@@ -1,22 +1,10 @@
 #include "code_02273c50.h"
 #include "code_022736a4.h"
 #include "code_020776b4.h"
-#include "code_020778f0.h"
-#include "code_020792f0.h"
-#include "code_02079d64.h"
-#include "code_02081170.h"
 #include "code_02090ba8.h"
-#include "string.h"
-#include "code_02077ebc.h"
-#include "code_0208086c.h"
-#include "code_02270ad4.h"
-#include "code_02076f40.h"
 #include "code_022705fc.h"
-#include "types.h"
 #include "ov004/code_02272790.h"
-#include "code_02271c74.h"
 #include "code_02275a28.h"
-#include "code_02273d24.h"
 
 struct SvcLocWork *gSvcLocWork;
 

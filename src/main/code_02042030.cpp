@@ -2,7 +2,6 @@
 #include "main/code_02041f14.h"
 #include "main/code_02001de8.h"
 #include "main/code_0202271c.h"
-#include "main/code_0205f000.h"
 
 void PokemonSkillTable::NopPokemonSkillTable() {}
 

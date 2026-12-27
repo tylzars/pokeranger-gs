@@ -1,11 +1,9 @@
 #include "code_0206f624.h"
 #include "main/code_020702e4.h"
 #include "main/code_0206ffcc.h"
-#include "types.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_02079d64.h"
-#include "code_02077e40.h"
-#include "sound_archive_stream.h"
+#include "code_02077ebc.h"
 
 const s8 sStepIndexDeltas[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
 const s16 sStepSizes[90] = {

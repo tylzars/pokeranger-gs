@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "multiboot_parent_callback_and_block_info.h"
 
 #ifdef __cplusplus
 extern "C" {

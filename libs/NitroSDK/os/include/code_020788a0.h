@@ -1,7 +1,6 @@
 #pragma once
 
 #include "registers.h"
-#include "types.h"
 #include "code_020766f0.h"
 
 typedef u64 OSTick;

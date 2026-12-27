@@ -12,6 +12,7 @@
 #include "code_0207a7c0.h"
 #include "code_0207b600.h"
 #include "sound_bank_wave_archive.h"
+#include "code_0206ef2c.h"
 
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     DisposeCallback(mem, data1, data2);

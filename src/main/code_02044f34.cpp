@@ -14,14 +14,13 @@
 #include "ov026/code_020dbe04.h"
 #include "main/code_02046510.h"
 #include "code_0208cf44.h"
-#include "cache_flush_and_invalidate.h"
 #include "main/code_0204a018.h"
 #include "ov026/code_020dfd28.h"
 #include "ov026/code_020e08a0.h"
 #include "gx_inlines.h"
-#include "main/code_02005e20.h"
 #include "main/code_02049d20.h"
 #include "main/scene_ids.h"
+#include "code_02073038.h"
 
 CCommuFieldUpper *gCommuFieldUpper;
 CCommuDataManager *gCommuDataManager;

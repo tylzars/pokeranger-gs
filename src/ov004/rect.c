@@ -1,5 +1,4 @@
 #include "ov004/rect.h"
-#include "types.h"
 
 const Rect gTouchScreenRect = {0, 0, 0x100, 0xc0};
 

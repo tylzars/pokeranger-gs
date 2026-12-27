@@ -1,7 +1,5 @@
 #include "types.h"
 #include "code_0229dc6c.h"
-#include "code_0229ddb4.h"
-#include "code_02077ebc.h"
 #include "code_02079d64.h"
 #include "code_020776b4.h"
 #include "https_session_upkeep.h"
@@ -15,18 +13,15 @@
 #include "code_020790cc.h"
 #include "card_rom_backup_access.h"
 #include "tcp_ip_stack.h"
-#include "code_02076f40.h"
-#include "code_022a6ef0.h"
 #include "code_020778f0.h"
-#include "code_02274d3c_types.h"
 #include "code_022a7bd8.h"
 #include "code_022a8074.h"
-#include "code_0208e2f0.h"
 #include "code_0208e290.h"
 #include "code_022a7ab8.h"
 #include "code_022a7e44.h"
 #include "code_022a7ff4.h"
 #include "code_022ac5a0.h"
+#include "code_0229f9f4.h"
 
 u16 gEport;
 u8 gSendFailed;

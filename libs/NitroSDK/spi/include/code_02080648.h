@@ -12,8 +12,6 @@ void PMi_AppendList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info);
 }
 #endif
 
-#include "types.h"
-
 #ifdef __cplusplus
 extern "C" {
 #endif

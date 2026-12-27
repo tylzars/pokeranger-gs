@@ -1,13 +1,7 @@
 #include "itcm/code_01ff8000.h"
 #include "code_020798e8.h"
-#include "code_02079a8c.h"
 #include "main/code_0200c14c.h"
 #include "main/code_0200ce30.h"
-#include "main/code_0200d5ec.h"
-#include "main/code_0200d554.h"
-#include "main/code_0200d49c.h"
-#include "main/code_0200d31c.h"
-#include "main/code_0200d218.h"
 #include "dma_copy_fill_wait.h"
 
 CDLChainProcessor gDLChainProcessor;

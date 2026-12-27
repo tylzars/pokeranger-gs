@@ -1,6 +1,5 @@
 #include "code_0206abf8.h"
 #include "code_0206ac44.h"
-#include "code_0206abb0.h"
 
 NNSG2dCharWidths *NNS_G2dFontGetCharWidthsFromIndex(NNSG2dFont *font, u32 idx) {
     NNSG2dFontWidth *range;

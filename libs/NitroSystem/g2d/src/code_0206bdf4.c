@@ -1,17 +1,13 @@
 #include "code_0206bdf4.h"
 #include "code_0206bbd8.h"
 #include "main/oam_entry.h"
-#include "types.h"
 #include "count_leading_zeros.h"
 #include "code_0206adf8.h"
-#include "code_0206c0ec.h"
 #include "code_0206ac44.h"
 #include "code_0206acf0.h"
 #include "code_0206c308.h"
 #include "code_0206c42c.h"
-#include "code_0206c660.h"
 #include "code_020792f0.h"
-#include "screen_data_unpack.h"
 #include "code_0206af0c.h"
 
 struct OamEntry;

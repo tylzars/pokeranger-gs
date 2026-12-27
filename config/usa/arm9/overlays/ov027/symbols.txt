@@ -732,7 +732,7 @@ gShareCommands kind:data(any) addr:0x020e9f7c
 gModeMaxEntries kind:data(any) addr:0x020e9f94
 gUnusedRangerNetWord kind:data(word) addr:0x020e9fc8
 gRangerNetLinkParams kind:data(any) addr:0x020e9fcc
-@4907 kind:data(any) addr:0x020e9fd8 local
+@4812 kind:data(any) addr:0x020e9fd8 local
 gRangerNetBannerActorIds kind:data(any) addr:0x020e9fe8
 gRangerNetTitleMessages kind:data(any) addr:0x020ea004
 gRangerNetWindowCopyStarts kind:data(any) addr:0x020ea01c
@@ -749,29 +749,29 @@ gRangerNetSendGuideMessages kind:data(any) addr:0x020ea524
 gRangerNetSendConfirmMessages kind:data(any) addr:0x020ea55c
 gRangerNetSlotObjFileIds kind:data(any) addr:0x020ea594
 gRangerNetErrorCodeRanges kind:data(any) addr:0x020ea5f8
-@158 kind:data(byte[19]) addr:0x020ea860 local
-@157 kind:data(byte[19]) addr:0x020ea874 local
-@160 kind:data(byte[19]) addr:0x020ea888 local
-@166 kind:data(any) addr:0x020ea89c local
-@159 kind:data(byte[23]) addr:0x020ea8b0 local
-@161 kind:data(any) addr:0x020ea8c8 local
-@163 kind:data(byte[25]) addr:0x020ea8e0 local
-@162 kind:data(byte[26]) addr:0x020ea8fc local
-@165 kind:data(byte[27]) addr:0x020ea918 local
-@164 kind:data(byte[29]) addr:0x020ea934 local
+@139 kind:data(byte[19]) addr:0x020ea860 local
+@138 kind:data(byte[19]) addr:0x020ea874 local
+@141 kind:data(byte[19]) addr:0x020ea888 local
+@147 kind:data(any) addr:0x020ea89c local
+@140 kind:data(byte[23]) addr:0x020ea8b0 local
+@142 kind:data(any) addr:0x020ea8c8 local
+@144 kind:data(byte[25]) addr:0x020ea8e0 local
+@143 kind:data(byte[26]) addr:0x020ea8fc local
+@146 kind:data(byte[27]) addr:0x020ea918 local
+@145 kind:data(byte[29]) addr:0x020ea934 local
 gBeaconDownloadStateNames kind:data(any) addr:0x020ea954
-@180 kind:data(byte[7]) addr:0x020ea97c local
-@181 kind:data(any) addr:0x020ea984 local
+@161 kind:data(byte[7]) addr:0x020ea97c local
+@162 kind:data(any) addr:0x020ea984 local
 gParentGgidMismatchFormat kind:data(byte[31]) addr:0x020ea988
 gDefaultSessionOpenData kind:data(any) addr:0x020ea9a8
 gJoinRequestText kind:data(byte[6]) addr:0x020ea9c8
 gJoinAcceptText kind:data(byte[6]) addr:0x020ea9d0
 gJoinFullText kind:data(byte[6]) addr:0x020ea9d8
 gSendStates kind:data(byte[2]) addr:0x020ea9e0
-@257 kind:data(byte[3]) addr:0x020ea9e4 local
-@5479 kind:data(byte[11]) addr:0x020ea9e8 local
-@5508 kind:data(byte[11]) addr:0x020ea9f4 local
-@5561 kind:data(byte[25]) addr:0x020eaa00 local
+@209 kind:data(byte[3]) addr:0x020ea9e4 local
+@5372 kind:data(byte[11]) addr:0x020ea9e8 local
+@5401 kind:data(byte[11]) addr:0x020ea9f4 local
+@5454 kind:data(byte[25]) addr:0x020eaa00 local
 gSendBinFileIds kind:data(any) addr:0x020eaa1c
 gRangerNetCharCodeRanges kind:data(any) addr:0x020eaa34
 gLinkParentParameter kind:data(any) addr:0x020eaa60
@@ -783,25 +783,25 @@ _ZTS15CRangerNetScene kind:data(byte[18]) addr:0x020eaab8 weak
 _ZZ13NewDequeBlockvEs kind:data(byte[26]) addr:0x020eaacc weak
 _ZZ13NewBlockArrayjEs kind:data(byte[26]) addr:0x020eaae8 weak
 _ZTV15CRangerNetScene kind:data(any) addr:0x020eab04
-@11026 kind:data(byte[21]) addr:0x020eab7c local
-@11221 kind:data(any) addr:0x020eab94 local
-@4847 kind:data(byte[13]) addr:0x020eaba8 local
-@4221 kind:data(byte[13]) addr:0x020eabb8 local
-@4222 kind:data(byte[2]) addr:0x020eabc8 local
-@4227 kind:data(byte[6]) addr:0x020eabcc local
-@4241 kind:data(any) addr:0x020eabd4 local
+@10784 kind:data(byte[21]) addr:0x020eab7c local
+@10979 kind:data(any) addr:0x020eab94 local
+@4676 kind:data(byte[13]) addr:0x020eaba8 local
+@4041 kind:data(byte[13]) addr:0x020eabb8 local
+@4042 kind:data(byte[2]) addr:0x020eabc8 local
+@4047 kind:data(byte[6]) addr:0x020eabcc local
+@4061 kind:data(any) addr:0x020eabd4 local
 gCommandDequeMaxSize kind:data(any) addr:0x020eabdc
 _ZZ15NewCommandBlockvEs kind:data(byte[26]) addr:0x020eabe0 weak
-@5926 kind:data(byte[21]) addr:0x020eabfc local
-@8042 kind:data(byte[14]) addr:0x020eac14 local
-@8043 kind:data(byte[2]) addr:0x020eac24 local
-@8048 kind:data(byte[6]) addr:0x020eac28 local
-@8055 kind:data(any) addr:0x020eac30 local
+@5861 kind:data(byte[21]) addr:0x020eabfc local
+@7827 kind:data(byte[14]) addr:0x020eac14 local
+@7828 kind:data(byte[2]) addr:0x020eac24 local
+@7833 kind:data(byte[6]) addr:0x020eac28 local
+@7840 kind:data(any) addr:0x020eac30 local
 gMissionDownloadResult kind:data(any) addr:0x020eac38
-@6606 kind:data(byte[5]) addr:0x020eac3c local
-@6607 kind:data(byte[17]) addr:0x020eac44 local
-@6608 kind:data(byte[25]) addr:0x020eac58 local
-@6625 kind:data(byte[1]) addr:0x020eac74 local
+@6434 kind:data(byte[5]) addr:0x020eac3c local
+@6435 kind:data(byte[17]) addr:0x020eac44 local
+@6436 kind:data(byte[25]) addr:0x020eac58 local
+@6453 kind:data(byte[1]) addr:0x020eac74 local
 gBeaconDownloadControl kind:bss(size=0xc) addr:0x020eac80
 gCommandTable kind:bss(size=0x4) addr:0x020eac8c
 gPlayerTable kind:bss(size=0x4) addr:0x020eac90

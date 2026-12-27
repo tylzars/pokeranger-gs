@@ -2,16 +2,9 @@
 #include "main/code_0200b4c0.h"
 #include "main/code_0200f4a8.h"
 #include "code_02069f08.h"
-#include "code_02069f44.h"
 #include "code_02079d64.h"
-#include "main/code_02000b98.h"
 #include "main/code_02003060.h"
 #include "main/code_020096fc.h"
-#include "main/code_0200c14c.h"
-#include "main/code_0200da64.h"
-#include "main/code_0200e470.h"
-#include "main/code_0200df78.h"
-#include "main/code_0200e724.h"
 #include "main/code_02012fe8.h"
 
 static inline void InitCellBank(struct ActorCellBank *bank, s32 charsIndex, u32 cellCount, CActorDLCell **cells,

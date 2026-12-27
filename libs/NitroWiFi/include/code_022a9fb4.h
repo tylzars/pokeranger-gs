@@ -2,13 +2,6 @@
 
 #include "types.h"
 #include "code_0226d0e0.h"
-#include "code_0226d6a4.h"
-#include "code_02084568.h"
-#include "code_02078944.h"
-#include "code_02085554.h"
-#include "code_02085794.h"
-#include "code_0206ef2c.h"
-#include "code_022aa5b0.h"
 #include "code_022ab20c.h"
 #include "wireless_connection_manager.h"
 

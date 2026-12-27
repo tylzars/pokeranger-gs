@@ -4,7 +4,6 @@
 #include "code_020680f0.h"
 #include "code_02068e10.h"
 #include "sound_archive_stream.h"
-#include "code_0206ca58.h"
 
 typedef struct NNSSndStrmThread {
     /* 000 */ OSThread mThread;

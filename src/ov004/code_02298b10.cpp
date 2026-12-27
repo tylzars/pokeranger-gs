@@ -1,10 +1,8 @@
 #include "ov004/code_02298b10.h"
 #include "ov004/code_02298698.h"
 #include "ov004/code_02299604.h"
-#include "types.h"
 #include "code_02077350.h"
 #include "code_020776b4.h"
-#include "code_02068e10.h"
 
 BOOL gHttpClientInitialized;
 struct HttpQueueEntry *gHttpQueue;

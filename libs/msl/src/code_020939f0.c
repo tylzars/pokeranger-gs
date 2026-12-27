@@ -3,7 +3,6 @@
 #include "code_02093b74.h"
 #include "code_0209554c.h"
 #include "exception_record_header_skip.h"
-#include "code_02094020.h"
 
 s32 SwiCloseFile(void) {
     return 0;

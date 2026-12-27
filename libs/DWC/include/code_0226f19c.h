@@ -1,9 +1,5 @@
 #pragma once
 
-#include "types.h"
-
-struct UsbApSearchGlobals;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

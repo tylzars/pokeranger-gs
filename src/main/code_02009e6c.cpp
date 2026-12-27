@@ -1,16 +1,6 @@
 #include "unk_plain_types.h"
 #include "main/code_02009e6c.h"
-#include "main/code_0200191c.h"
-#include "main/code_02001de8.h"
-#include "main/code_020023ac.h"
 #include "main/code_020096fc.h"
-#include "main/code_0200ce30.h"
-#include "main/code_0200d5ec.h"
-#include "main/code_0200d554.h"
-#include "main/code_0200d49c.h"
-#include "main/code_0200d31c.h"
-#include "main/code_0200d218.h"
-#include "registers.h"
 
 const u16 gBgControlOffsets[14] = {8, 0xa, 0, 0, 0x1008, 0x100a, 0, 0, 1, 0, 0, 0, 1, 0};
 

@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02068e10.h"
-#include "code_0206ef2c.h"
 #include "code_02274d3c_types.h"
-#include "code_0229db68.h"
 
 static inline s32 SOCL_SocketIsCreated(SOCLSocket *socket) {
     s32 isCreated = 0;

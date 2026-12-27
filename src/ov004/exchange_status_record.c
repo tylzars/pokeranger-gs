@@ -3,7 +3,6 @@
 #include "ov004/code_02282364.h"
 #include "ov004/ap_store.h"
 #include "ov004/exp_heap.h"
-#include "types.h"
 #include "code_020779a0.h"
 #include "code_020792f0.h"
 

@@ -3,15 +3,14 @@
 #include "code_02079d64.h"
 #include "code_0229e998.h"
 #include "code_0229ddb4.h"
-#include "types.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_0229db68.h"
 #include "code_0229ea30.h"
 #include "code_020776b4.h"
 #include "code_0229fcb8.h"
 #include "code_0229dc6c.h"
 #include "code_0229e60c.h"
 #include "tcp_ip_stack.h"
+#include "socket_runtime.h"
 
 s32 SOCLi_ReadCallBack(SOCLiCommandPacket *packet) {
     SOCLiCommandRead *command = (SOCLiCommandRead *) packet;

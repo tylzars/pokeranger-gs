@@ -6,7 +6,6 @@
 #include "code_0208e2f0.h"
 #include "ov004/code_02274d3c_2.h"
 #include "ov004/ap_store.h"
-#include "wifi_settings_nvram_backup.h"
 #include "code_02274360.h"
 #include "code_022745c8.h"
 #include "code_02274624.h"
@@ -14,12 +13,12 @@
 #include "code_0227467c.h"
 #include "code_022746e0.h"
 #include "ov004/code_022752ec_ov004.h"
-#include "types.h"
 #include "code_0208cacc.h"
 #include "code_02079d64.h"
 #include "mi_memory.h"
 #include "code_0227443c.h"
 #include "code_02076b18.h"
+#include "code_02274480.h"
 
 u8 gNvramStatusBuffer[32] __attribute__((aligned(32)));
 

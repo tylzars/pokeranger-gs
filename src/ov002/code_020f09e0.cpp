@@ -1,15 +1,7 @@
 #include "ov002/code_020f09e0.h"
-#include "main/code_0200910c.h"
-#include "main/code_0200fbcc.h"
 #include "main/code_02003060.h"
-#include "main/code_02011414.h"
-#include "ov002/code_020d6408_types.h"
 #include "ov002/code_020d8404_ov002.h"
-#include "ov002/code_020ed988.h"
-#include "main/code_0204e55c.h"
 #include "main/code_0205ea50.h"
-#include "main/code_02000b98.h"
-#include "main/code_02062d28.h"
 
 void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
     CFieldContext *fieldContext = context;

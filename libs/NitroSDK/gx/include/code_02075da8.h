@@ -1,8 +1,6 @@
 #pragma once
 
 #include "registers.h"
-#include "types.h"
-#include "code_02075ff8.h"
 
 struct ExtPlttLoadState;
 

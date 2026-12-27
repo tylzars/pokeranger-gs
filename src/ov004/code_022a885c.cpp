@@ -1,8 +1,6 @@
 #include "ov004/code_022a885c.h"
-#include "types.h"
 #include "code_022a8624.h"
 #include "code_022a8814.h"
-#include "code_02274d3c_types.h"
 
 void CPSi_sha1_block(Hash20Context *context, const u8 *block) {
     u32 words[16];

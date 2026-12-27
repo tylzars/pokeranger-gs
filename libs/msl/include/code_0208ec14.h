@@ -12,11 +12,7 @@ void RoundDigitText(DecDigits *record, int keepCount);
 }
 #endif
 
-#include "types.h"
 #include "formatted_text_to_buffer.h"
-#include "print_memory_multibyte_write.h"
-#include "code_0208e190.h"
-#include "code_02090620.h"
 
 typedef struct FmtSpec {
     /* 00 */ unsigned char justify;   /* 0 left, 1 right, 2 right with zero fill */

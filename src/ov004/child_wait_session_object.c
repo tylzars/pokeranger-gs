@@ -6,8 +6,6 @@
 #include "ov004/messages.h"
 #include "ov004/code_02298698.h"
 #include "ov004/main_menu.h"
-#include "types.h"
-#include "code_02087454.h"
 #include "mi_memory.h"
 #include "code_020792f0.h"
 

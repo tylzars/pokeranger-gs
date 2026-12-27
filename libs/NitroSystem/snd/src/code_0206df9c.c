@@ -1,8 +1,4 @@
 #include "code_0206df9c.h"
-#include "sound_archive_open_and_lookup.h"
-#include "types.h"
-#include "code_02068e10.h"
-#include "code_0206df8c.h"
 #include "code_0207d6e4.h"
 #include "fs_file_seek.h"
 

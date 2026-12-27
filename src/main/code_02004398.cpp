@@ -1,18 +1,8 @@
 #include "main/code_02004398.h"
 #include "main/code_02003ca0.h"
-#include "code_02083370.h"
-#include "card_rom_backup_access.h"
-#include "code_02076e84.h"
-#include "code_02083a6c.h"
-#include "code_02083a80.h"
 #include "code_02083aa8.h"
-#include "code_02083c0c.h"
-#include "main/code_02000b98.h"
-#include "main/code_02003060.h"
 #include "main/code_02004774.h"
 #include "main/code_02005188.h"
-#include "main/code_02274d3c_types.h"
-#include "main/code_020620e8.h"
 
 struct BackupRegion gSlotBackupRegions[2] = {{GetBackupSlotData, 0x4000}, {0, 1}};
 

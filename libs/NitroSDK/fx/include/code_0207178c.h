@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "matrix_4x3_basic_2.h"
-#include "vector_by_matrix_multiply.h"
 
 #ifdef __cplusplus
 extern "C" {

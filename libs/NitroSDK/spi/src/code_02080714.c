@@ -3,16 +3,15 @@
 #include "code_02080634.h"
 #include "code_02080648.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "sound_stream_control.h"
 #include "code_02080800.h"
 #include "code_0207b834.h"
 #include "code_0208086c.h"
 #include "code_02081034.h"
-#include "code_0208105c.h"
-#include "code_02081170.h"
 #include "code_02085554.h"
 #include "code_0207b828.h"
 #include "code_02080a74.h"
+#include "ov004/code_020808dc.h"
+#include "mic.h"
 
 RTCWork gClockRequest;
 

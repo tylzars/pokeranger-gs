@@ -1,14 +1,13 @@
 #include "code_020830cc.h"
-#include "code_02068e10.h"
 #include "code_020776b4.h"
-#include "code_0207781c.h"
 #include "code_020792f0.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "code_02083370.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_0207b834.h"
 #include "code_02079d64.h"
 #include "code_02079c48.h"
+#include "code_02084300.h"
+#include "code_02077350.h"
 
 void CARDi_LockResource(u32 id, u32 target) {
     CARDiCommon *common = (CARDiCommon *) (u8 *) &gAccessState;

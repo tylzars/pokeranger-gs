@@ -6,7 +6,6 @@ struct ConnectionGlobals;
 
 struct ConnectionWork;
 
-// What the game gives to open a session.
 struct SessionOpenData {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mUnk_10;

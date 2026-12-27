@@ -2,18 +2,11 @@
 #include "ov027/code_020e30fc.h"
 #include "ov027/code_020e28a4.h"
 #include "code_02076ecc.h"
-#include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
-#include "main/code_0200910c.h"
-#include "main/code_0200ab40.h"
-#include "main/code_02016094.h"
-#include "main/code_02016d6c.h"
 #include "ov027/code_020de078.h"
 #include "ov027/code_020e3550_ov027.h"
 #include "ov027/code_020e7c50.h"
-#include "string.h"
 #include "ov027/code_020db65c_types.h"
-#include "ov002/code_02108724.h"
 
 void RangerNetMessageWindow::PrintPeerIdForm() {
     s32 headerY;

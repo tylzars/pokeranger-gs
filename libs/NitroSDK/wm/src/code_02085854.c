@@ -1,7 +1,6 @@
 #include "code_02085854.h"
 #include "code_02084568.h"
 #include "code_020846d0.h"
-#include "code_02085720.h"
 
 s32 WM_Initialize(void *workBuffer, WirelessMessageCallback callback, u16 dmaNo) {
     return SendWmInitializeRequest(workBuffer, (s32(*)(...)) callback, dmaNo, 0);

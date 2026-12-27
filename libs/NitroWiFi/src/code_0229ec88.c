@@ -1,20 +1,17 @@
 #include "code_0229ec88.h"
-#include "code_02077e40.h"
-#include "types.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_020776b4.h"
-#include "code_02274d3c_types.h"
 #include "code_0229ef48.h"
 #include "code_02079d64.h"
 #include "code_0229ddb4.h"
 #include "code_0229f1ec.h"
 #include "code_0229f290.h"
 #include "tcp_ip_stack.h"
-#include "code_02076f40.h"
 #include "code_0229f740.h"
 #include "code_02077ff0.h"
 #include "code_0229dc6c.h"
 #include "code_0229fcb8.h"
+#include "code_0229e1f4.h"
 
 s32 SOCL_WriteTo(u32 socketHandle, void *buffer, u32 length, u16 remotePort, u32 peerAddr, u32 flags) {
     volatile SOCLSocket *volatileSocket;

@@ -2,9 +2,8 @@
 #include "code_02084568.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020846d0.h"
-#include "code_02085004.h"
-#include "multiboot_parent_state_machine_2.h"
 #include "code_02085380.h"
+#include "code_020781a8.h"
 
 WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
     s32 recordIndex;

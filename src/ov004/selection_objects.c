@@ -2,7 +2,6 @@
 #include "ov004/selection_objects.h"
 #include "ov004/nce_oam.h"
 #include "ov004/exp_heap.h"
-#include "types.h"
 
 const u8 gSelectionPairImages[6][2] = {{0xa, 0xb}, {4, 5}, {2, 3}, {0xc, 0xd}, {0xe5, 0}, {0x26, 0}};
 OamRange **gSelectionObjects;

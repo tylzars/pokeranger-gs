@@ -1,5 +1,4 @@
 #include "code_0226d8e0.h"
-#include "types.h"
 #include "code_0226d9f0.h"
 #include "mi_memory.h"
 #include "code_02090988.h"
@@ -7,7 +6,7 @@
 #include "code_02079d64.h"
 #include "code_0226da84.h"
 #include "code_0226dd24.h"
-#include "code_0226c57c.h"
+#include "code_0226ccd0.h"
 
 s32 GetNotFoundInet(ACHOLD *hold) {
     s32 typeOffset __attribute__((aligned(4)));

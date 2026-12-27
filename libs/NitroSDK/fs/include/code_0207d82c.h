@@ -1,10 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "fs_archive.h"
-#include "code_0207c77c.h"
-#include "fs_rom.h"
-#include "code_02068e10.h"
 
 #define FS_COMMAND_WRITE 1
 

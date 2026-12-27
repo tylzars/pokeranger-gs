@@ -1,16 +1,11 @@
 #include "ov004/code_022752ec_ov004.h"
 #include "ov004/code_020808dc.h"
-#include "types.h"
 #include "code_02274288.h"
-#include "wifi_settings_nvram_backup.h"
 #include "code_02079d64.h"
 #include "code_02078934.h"
 #include "code_02078944.h"
 #include "code_020790cc.h"
 #include "code_02080800.h"
-#include "code_0208105c.h"
-#include "code_02081170.h"
-#include "code_02080988.h"
 
 const u8 DWCi_util_wifiid_exctable[8] = {1, 2, 0, 4, 3, 5, 6, 7};
 const u8 DWCi_util_wifiid_ttable[16] = {5, 9, 1, 0xe, 0xc, 2, 0xa, 0, 0xb, 0xd, 3, 4, 8, 6, 0xf, 7};

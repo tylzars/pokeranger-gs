@@ -2,11 +2,9 @@
 #include "ov004/sound_data.h"
 #include "ov004/code_02295cb8.h"
 #include "ov004/code_02298698.h"
-#include "ov004/edit_keyboard_create.h"
 #include "ov004/exp_heap.h"
 #include "ov004/menu_pair_loading.h"
 #include "ov004/nce_oam.h"
-#include "types.h"
 #include "cache_flush_and_invalidate.h"
 #include "code_020757a8.h"
 

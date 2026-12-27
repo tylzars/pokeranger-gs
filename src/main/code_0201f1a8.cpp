@@ -1,10 +1,8 @@
 #include "main/code_0201f1a8.h"
 #include "main/code_02008470.h"
-#include "main/code_0200b4c0.h"
 #include "main/code_0201e2f0.h"
 #include "main/code_02022000.h"
 #include "code_020744a4.h"
-#include "registers.h"
 
 static inline BOOL IsLoadStateLoaded(s32 loadState) {
     return loadState == FILE_LOAD_LOADED;

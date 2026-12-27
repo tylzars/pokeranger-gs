@@ -1,11 +1,11 @@
 #include "code_0226c57c.h"
 #include "code_0226c980.h"
-#include "types.h"
 #include "code_02079d64.h"
 #include "code_02079c48.h"
 #include "ov004/code_0226c000.h"
 #include "access_point_state.h"
 #include "code_0226d6a4.h"
+#include "access_point_manager.h"
 
 BOOL DWC_AC_Destroy(void) {
     u8 phase;

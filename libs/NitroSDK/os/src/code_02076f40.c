@@ -1,19 +1,15 @@
 #include "code_020776b4.h"
-#include "code_02076f40.h"
 #include "code_020771f8.h"
-#include "code_020783a8.h"
 #include "code_02077a68.h"
 #include "code_02077350.h"
 #include "code_02077a90.h"
 #include "code_02076810.h"
-#include "code_020781a8.h"
 #include "os_thread.h"
 #include "code_0207755c.h"
 #include "code_020776b4.h"
 #include "code_02077aa0.h"
 #include "code_02077fb4.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "types.h"
 #include "code_020778f0.h"
 #include "code_0207769c.h"
 #include "code_020775d8.h"
@@ -27,6 +23,7 @@
 #include "mi_memory.h"
 #include "thread_context_save_and_load.h"
 #include "stack_sizes.h"
+#include "code_02077340.h"
 
 // Adds 1 to the thread id counter and returns the new value.
 u32 OSi_GetUnusedThreadId(void) {

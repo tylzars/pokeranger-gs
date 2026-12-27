@@ -1,7 +1,6 @@
 #pragma once
 
 #include "code_020680f0.h"
-#include "types.h"
 #include "sound_archive_open_and_lookup.h"
 
 #ifdef __cplusplus

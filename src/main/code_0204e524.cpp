@@ -3,13 +3,9 @@
 #include "code_0206ac44.h"
 #include "code_02076ecc.h"
 #include "main/code_02003ca0.h"
-#include "main/code_02016094.h"
 #include "main/code_020179ac.h"
-#include "main/code_0204ccf0.h"
-#include "main/code_02016d6c.h"
 #include "code_0208cf44.h"
 #include "main/code_02045bb4.h"
-#include "main/code_02096684.h"
 
 CCommuFieldUpperMap::CCommuFieldUpperMap() {
     mUnused2924 = -1;

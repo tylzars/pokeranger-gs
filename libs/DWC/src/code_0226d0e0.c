@@ -4,8 +4,9 @@
 #include "access_point_connect.h"
 #include "code_0226d2a8.h"
 #include "code_0226ca8c.h"
-#include "code_0226c57c.h"
 #include "code_0226d5b8.h"
+#include "access_point_manager.h"
+#include "code_0226ccd0.h"
 
 void DWCi_AC_CallBackWCM(WifiReportArgument *notice) {
     ACWORK *work;

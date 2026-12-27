@@ -1,5 +1,4 @@
 #include "code_020728ac.h"
-#include "types.h"
 #include "code_0207233c.h"
 
 u64 SinePolynomial(u64 x) {

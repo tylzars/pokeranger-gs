@@ -1,14 +1,10 @@
 #include "code_022a9fb4.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_020788a0.h"
 #include "code_02078934.h"
-#include "code_02078944.h"
 #include "code_02078b38.h"
 #include "code_02079d64.h"
-#include "code_02084568.h"
 #include "code_02085048.h"
 #include "code_02085380.h"
-#include "code_02085794.h"
 #include "code_020858dc.h"
 #include "code_02085c18.h"
 #include "code_020864a4.h"
@@ -21,6 +17,8 @@
 #include "code_02085720.h"
 #include "code_022aac60.h"
 #include "code_022aaf18.h"
+#include "code_0226d6a4.h"
+#include "code_022ac3f8.h"
 
 WCMWork *gWcmWork;
 

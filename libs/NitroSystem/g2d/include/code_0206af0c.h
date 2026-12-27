@@ -3,7 +3,6 @@
 #include "types.h"
 #include "code_0206abb0.h"
 #include "code_0206c0ec.h"
-#include "code_0206c660.h"
 
 struct LetterCharInfo;
 

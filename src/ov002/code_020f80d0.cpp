@@ -3,15 +3,9 @@
 #include "ov002/code_020f7514.h"
 #include "ov002/code_020d6408_types.h"
 #include "ov002/code_020f80d0.h"
-#include "ov002/code_020f88ac.h"
-#include "code_02094ec4.h"
-#include "fixed_arctangent.h"
 #include "fixed_vector_math.h"
-#include "main/code_02000b98.h"
 #include "main/code_02003060.h"
 #include "main/code_02004774.h"
-#include "main/code_02012fe8.h"
-#include "ov002/code_020ed988.h"
 
 FieldCollisionList::FieldCollisionList() {
     mFirst = NULL;

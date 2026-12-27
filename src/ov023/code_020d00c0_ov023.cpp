@@ -11,6 +11,8 @@
 #include "g3_inlines.h"
 #include "gx_inlines.h"
 #include "ov002/code_020e6f90.h"
+#include "code_02073038.h"
+#include "code_02074f54.h"
 
 CWaterScene::CWaterScene() {}
 

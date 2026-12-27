@@ -1,5 +1,6 @@
 #include "code_02076ecc.h"
 #include "formatted_text_to_buffer.h"
+#include "types.h"
 
 int OS_SPrintf(char *dst, const char *fmt, ...) {
     char *c = (char *) (((u32) &fmt) & ~3) + 4;

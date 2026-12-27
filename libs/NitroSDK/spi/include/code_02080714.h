@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "sound_stream_control.h"
 
 #ifdef __cplusplus

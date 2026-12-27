@@ -5,7 +5,6 @@
 #include "ov004/exp_heap.h"
 #include "ov004/task_input.h"
 #include "ov004/code_02298698.h"
-#include "types.h"
 
 const u16 gSlideButtonsPosition[2] = {0, 0xa8};
 const u16 gSlideButtonSize[2] = {0x78, 0x10};

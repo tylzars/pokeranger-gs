@@ -1,17 +1,15 @@
 #include "code_0226d5b8.h"
 #include "code_0226d5b8.h"
-#include "types.h"
 #include "code_02079d64.h"
 #include "code_0226ebe8.h"
 #include "code_0226c57c.h"
 #include "code_0226ccd0.h"
 #include "code_0226d6a4.h"
-#include "code_022aa5b0.h"
-#include "wireless_connection_manager.h"
 #include "code_022a9fb4.h"
 #include "code_0226c99c.h"
 #include "code_02271c74.h"
 #include "code_0226d7bc.h"
+#include "access_point_manager.h"
 
 u32 FillApWepKey(struct ACWORK *work, u32 type, WCMWepDesc *wepKey) {
     DWCMemPage *userInfo;

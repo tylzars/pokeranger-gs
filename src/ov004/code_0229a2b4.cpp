@@ -1,10 +1,8 @@
 #include "ov004/code_02298b10.h"
 #include "ov004/code_02299604.h"
 #include "ov004/code_0229a2b4.h"
-#include "types.h"
 #include "code_02079d64.h"
 #include "code_0208d024.h"
-#include "code_02274d3c_types.h"
 
 struct HttpClosingSocket gHttpClosingSockets[8];
 

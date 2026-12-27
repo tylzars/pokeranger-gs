@@ -1,4 +1,3 @@
-#include "unk_plain_types.h"
 #include "main/code_0205f6dc.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"

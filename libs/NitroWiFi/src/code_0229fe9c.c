@@ -1,5 +1,6 @@
 #include "code_0229fe9c.h"
 #include "code_0229ec88.h"
+#include "code_0229fcb8.h"
 
 s32 SOC_SendTo(s32 sockObj, void *buffer, s32 length, s32 flags, void *sockTo) {
     SOCSockAddrIn *addr = sockTo;

@@ -13,7 +13,6 @@
 #include "ov004/sound_data.h"
 #include "ov004/sub_screen_message.h"
 #include "ov004/yb5_multi_next.h"
-#include "types.h"
 #include "code_020757a8.h"
 
 u8 gYb5MultiShowNext;

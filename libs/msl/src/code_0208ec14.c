@@ -1,11 +1,12 @@
 #include "code_0208ec14.h"
-#include "code_02090ba8.h"
 #include "code_0208e2f0.h"
 #include "code_0208e438.h"
 #include "code_0208ddf8.h"
 #include "code_02090b00.h"
 #include "printf.h"
 #include "string.h"
+#include "code_0208e190.h"
+#include "code_02090620.h"
 
 /* the same for 64-bit values */
 char *FormatLongLong(long long val, char *end, FmtSpec spec) {

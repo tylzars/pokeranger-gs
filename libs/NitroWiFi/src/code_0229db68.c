@@ -1,7 +1,7 @@
 #include "code_0229db68.h"
-#include "code_02077c2c.h"
 #include "code_02077c6c.h"
 #include "code_0229dcac.h"
+#include "code_020680f0.h"
 
 OSMessageQueue SOCLiCommandPacketQueue;
 void *SOCLiCommandPackets;

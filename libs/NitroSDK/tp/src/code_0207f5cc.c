@@ -1,6 +1,5 @@
 #include "code_0207f5cc.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "tp.h"
 
 int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
                           u16 dx2, u16 dy2) {

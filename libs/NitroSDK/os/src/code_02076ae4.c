@@ -1,5 +1,8 @@
 #include "code_02076ae4.h"
 #include "stack_sizes.h"
+#include "types.h"
+#include "code_020766f0.h"
+#include "code_02077350.h"
 
 // Writes the check values at both ends of the interrupt stack.
 void OS_SetIrqStackChecker(void) {

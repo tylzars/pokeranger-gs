@@ -6,7 +6,8 @@
 #include "code_0226eb0c.h"
 #include "code_02271c74.h"
 #include "code_0229ff38.h"
-#include "code_0226c57c.h"
+#include "access_point_manager.h"
+#include "code_0226d0e0.h"
 
 u32 GetIPAddress(ACWORK *work) {
     if (SOC_GetHostID() != 0) {

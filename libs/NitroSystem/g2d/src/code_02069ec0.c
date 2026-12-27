@@ -1,4 +1,5 @@
 #include "code_02069ec0.h"
+#include "code_020680f0.h"
 
 NNSG2dAnimSequenceData *NNS_G2dGetAnimSequenceByIdx(AnimBank *bank, u32 idx) {
     if (bank->mNumSequences > idx) {

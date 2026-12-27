@@ -1,6 +1,5 @@
 #include "main/code_0204b960.h"
 #include "main/code_0201071c.h"
-#include "main/code_0200e724.h"
 #include "main/code_0204e55c.h"
 
 CCommuIcon::CCommuIcon() {

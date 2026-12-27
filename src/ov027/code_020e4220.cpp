@@ -2,21 +2,13 @@
 #include "main/code_02013b3c.h"
 #include "ov027/code_020e4220.h"
 #include "code_0208da10.h"
-#include "code_02090508.h"
 #include "code_02090620.h"
-#include "main/code_02000b98.h"
 #include "main/code_02006ae4.h"
-#include "main/code_0200910c.h"
-#include "main/code_02016094.h"
-#include "ov027/code_020df458.h"
 #include "ov027/code_020e03e4.h"
 #include "ov027/code_020e1048_ov027.h"
 #include "ov027/code_020e3550_ov027.h"
 #include "ov027/code_020e4ac4.h"
-#include "main/code_02016d6c.h"
-#include "ov027/code_020df994.h"
 #include "ov002/code_020d2f50.h"
-#include "ov027/code_020db65c_types.h"
 
 s32 gCommandDequeMaxSizeGuard;
 

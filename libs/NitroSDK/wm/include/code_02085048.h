@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02084568.h"
-#include "code_0206ef2c.h"
 #include "code_02085794.h"
 
 // Indication block (0x44 bytes) handed to the indication callbacks.

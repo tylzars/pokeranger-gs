@@ -1,22 +1,9 @@
 #include "unk_plain_types.h"
 #include "ov002/code_020f5544.h"
-#include "ov002/code_020f3c80_ov002.h"
 #include "main/code_02003060.h"
-#include "main/code_0200910c.h"
-#include "main/code_0200fbcc.h"
-#include "main/code_02011414.h"
 #include "ov002/code_020d1cec.h"
-#include "ov002/code_020ed988.h"
-#include "main/code_02012314.h"
-#include "main/code_0204e55c.h"
-#include "ov002/code_02101bac.h"
 #include "ov002/code_020d8404_ov002.h"
-#include "main/code_0201071c.h"
-#include "main/code_02062d28.h"
 #include "ov003/code_021018e4.h"
-#include "main/code_02003ca0.h"
-#include "main/code_02004398.h"
-#include "main/code_0205c000.h"
 
 CFieldTargetObjectFallIcicle::CFieldTargetObjectFallIcicle() : mWaitFrames(0) {}
 

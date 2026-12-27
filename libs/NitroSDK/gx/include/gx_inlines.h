@@ -1,7 +1,6 @@
 #pragma once
 
 #include "registers.h"
-#include "types.h"
 
 static inline void GX_SetVisiblePlane(s32 plane) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (plane << 8);

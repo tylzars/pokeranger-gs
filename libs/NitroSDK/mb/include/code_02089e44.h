@@ -5,7 +5,6 @@
 #include "code_02085794.h"
 #include "code_020858dc.h"
 #include "code_02087454.h"
-#include "multiboot_communication.h"
 
 struct ScanEntry {
     /* 000 */ u8 pad_00[0xc0];

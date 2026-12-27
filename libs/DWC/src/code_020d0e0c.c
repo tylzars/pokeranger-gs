@@ -1,14 +1,10 @@
 #include "types.h"
 #include "ov027/code_020d0e0c.h"
-#include "code_020d1004.h"
 #include "code_020d11a0.h"
 #include "code_020d2a3c.h"
 #include "ov027/code_020d26dc.h"
 #include "code_020d4d18.h"
 #include "ov027/code_020d4b68.h"
-#include "code_020d5344.h"
-#include "code_020d5524.h"
-#include "code_020d56fc.h"
 #include "ov027/code_020d0d58.h"
 
 const struct CommandHandler gSystemCommands[21] = {{0, GetZeroCommandSize, 0},

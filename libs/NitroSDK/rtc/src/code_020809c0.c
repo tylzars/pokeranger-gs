@@ -1,13 +1,11 @@
 #include "code_0208086c.h"
 #include "code_02081034.h"
-#include "code_0208105c.h"
-#include "code_02081170.h"
-#include "code_02085554.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_02080800.h"
 #include "code_02080a74.h"
 #include "rtc.h"
 #include "code_020781a8.h"
+#include "mic.h"
 
 s32 GetDateAndTimeAsync(RTCDate *date, RTCTime *time, s32 (*callback)(...), s32 callbackArg) {
     s32 interruptState;

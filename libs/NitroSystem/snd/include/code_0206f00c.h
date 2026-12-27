@@ -1,10 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020680f0.h"
 #include "code_0206ca58.h"
 #include "code_0206d068.h"
-#include "sound_archive_open_and_lookup.h"
 #include "code_0206df9c.h"
 #include "code_0206e820.h"
 

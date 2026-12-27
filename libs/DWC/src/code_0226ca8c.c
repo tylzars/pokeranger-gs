@@ -6,7 +6,6 @@
 #include "code_0226cde0.h"
 #include "code_0226c980.h"
 #include "code_0226ca8c.h"
-#include "code_0226c57c.h"
 
 void FreeDisused(void) {
     DWCi_AC_Free(8, gAutoConnectMemoryBlocks.mNetcheckParam, 0xc);

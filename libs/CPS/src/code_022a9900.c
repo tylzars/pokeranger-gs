@@ -4,6 +4,7 @@
 #include "code_022a9448.h"
 #include "code_022a95a0.h"
 #include "code_022a9720.h"
+#include "tcp_ip_stack.h"
 
 void CPSi_big_power(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u16 *modulus) {
     u16 *scratch;

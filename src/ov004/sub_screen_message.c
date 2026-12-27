@@ -3,8 +3,6 @@
 #include "ov004/code_022969a4.h"
 #include "ov004/main_menu.h"
 #include "ov004/menu_pair_loading.h"
-#include "registers.h"
-#include "types.h"
 #include "code_020757a8.h"
 
 u8 gSubScreenMessageShown;

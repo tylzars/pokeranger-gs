@@ -2,13 +2,6 @@
 
 #include "types.h"
 #include "code_02085048.h"
-#include "code_02085794.h"
-#include "code_0206ef2c.h"
-
-#define WIRELESS_DATA_SHARING_MAX_SET_LENGTH 0x1fc
-#define WIRELESS_DATA_SHARING_RING_LAST_INDEX 3
-#define WIRELESS_SEQ_NO_NONE 0xffff
-#define DATA_SET_BYTES_LIMIT 0x1fc
 
 // Buffer of 0x820 bytes handed to the data-sharing calls: four 0x200-byte sets, then the session state.
 typedef struct {
@@ -45,8 +38,6 @@ void WmDataSharingReceiveData(WMDataSharing *dsInfo, u32 aid, const void *data);
 #ifdef __cplusplus
 }
 #endif
-
-#include "code_02084568.h"
 
 #ifdef __cplusplus
 extern "C" {

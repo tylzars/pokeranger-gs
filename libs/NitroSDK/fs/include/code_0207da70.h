@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "overlay_rom_loader.h"
-#include "code_02068e10.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,8 +14,6 @@ u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArch
 #ifdef __cplusplus
 }
 #endif
-
-#include "code_020781a8.h"
 
 #ifdef __cplusplus
 extern "C" {

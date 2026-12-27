@@ -1,5 +1,4 @@
 #include "code_02068510.h"
-#include "code_020680f0.h"
 
 void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock,
                                   u32 size, u16 direction) {

@@ -1,7 +1,6 @@
 #include "code_02069d28.h"
-#include "screen_data_unpack.h"
-#include "types.h"
 #include "code_02069d70.h"
+#include "code_020680f0.h"
 
 s32 UnpackAnimBankFile(NNSG2dBinaryFileHeader *file, AnimBank **bank) {
     NNSG2dBinaryBlockHeader *block;
@@ -50,7 +49,8 @@ void NNS_G2dUnpackNAN(AnimBank *bank) {
     }
     bank->mExtendedData = OFFSET_PTR(void, bank->mExtendedData, (u32) bank);
     extendedData = OFFSET_PTR(ExtendedAnimAttrBank, bank->mExtendedData, 8);
-    extendedData->mSequenceAttrs = OFFSET_PTR(ExtendedAnimSequenceAttr, extendedData->mSequenceAttrs, (u32) extendedData);
+    extendedData->mSequenceAttrs =
+        OFFSET_PTR(ExtendedAnimSequenceAttr, extendedData->mSequenceAttrs, (u32) extendedData);
     for (k = 0; k < extendedData->mNumSequences; k++) {
         ExtendedAnimSequenceAttr *sequenceAttr = &extendedData->mSequenceAttrs[k];
         sequenceAttr->mAttributes = OFFSET_PTR(void, sequenceAttr->mAttributes, (u32) extendedData);

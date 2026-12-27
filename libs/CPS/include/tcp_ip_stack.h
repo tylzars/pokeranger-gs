@@ -62,12 +62,6 @@ BOOL check_tcpudpsum(const void *buffer, u32 length, const IpHeader *header, u32
 #include "code_02068e10.h"
 #include "code_02274d3c_types.h"
 
-#define HEAP_FLAG_ALLOC_HOOK 0x400
-#define HEAP_FLAG_FREE_HOOK 0x800
-#define HEAP_FLAG_LOCK_ANY_PROC_MODE 0x2000
-#define HEAP_FLAG_HALT_ON_ZERO_RESULT 0x4000
-#define RES (mgr->mRenderStateEmitter->mResource->mEmitterSettings)
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -206,9 +200,6 @@ void dispatch_icmp(IpHeader *ipHeader, IcmpHeader *icmp, s32 length);
 }
 #endif
 
-#include "code_02076f40.h"
-#include "code_0229f9f4.h"
-
 #define TCP_DEFAULT_MSS 0x218
 
 #define DATA_OFFSET_FIELD_MASK 0xf0
@@ -263,8 +254,6 @@ void tcp_send_rst(IpHeader *ipHeader, TcpHeader *tcpHeader, u32 length, u16 urge
 }
 #endif
 
-#include "code_020788a0.h"
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -304,8 +293,6 @@ void dt_rst(const IpHeader *ipHeader, const TcpHeader *tcpHeader);
 #ifdef __cplusplus
 }
 #endif
-
-#include "code_0206ef2c.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -594,7 +581,6 @@ s32 resolve_sub(const u8 *name, s32 dnsServer, u16 queryId);
 }
 #endif
 
-#include "code_022a0358.h"
 #include "code_02274d3c_types.h"
 
 #ifdef __cplusplus

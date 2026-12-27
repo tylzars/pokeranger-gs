@@ -1,14 +1,6 @@
 #include "g3_inlines.h"
-#include "background_pointer_getters.h"
-#include "geometry_matrix_commands.h"
 #include "main/code_0206149c.h"
 #include "ov028/code_020d1b80_ov028.h"
-#include "ov028/code_020d7418.h"
-#include "fx_mtx44.h"
-#include "code_0207182c.h"
-#include "fixed_vector_operations.h"
-#include "fx_vec.h"
-#include "code_0207112c.h"
 
 CDemoColorFilter::CDraw::CDraw() {}
 

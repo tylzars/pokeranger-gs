@@ -1,7 +1,6 @@
 #pragma once
 
 #include "registers.h"
-#include "types.h"
 
 enum {
     VRAM_BANK_NONE = 0,

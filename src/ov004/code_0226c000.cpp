@@ -1,7 +1,5 @@
 #include "ov004/code_0226c000.h"
-#include "types.h"
 #include "main/code_02000b98.h"
-#include "code_020d0ddc.h"
 #include "ov004/code_02298698.h"
 
 InetConnect gInetConnect;

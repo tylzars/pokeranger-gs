@@ -1,10 +1,6 @@
 #pragma once
 
 #include "code_022ab20c.h"
-#include "types.h"
-#include "code_02085794.h"
-#include "code_02084568.h"
-#include "code_02085554.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -2,7 +2,6 @@
 #include "fixed_divide_and_square_root.h"
 #include "fx_cp.h"
 
-
 s32 ComputeInverseSqrt(s32 radicand) {
     s64 inverse;
 

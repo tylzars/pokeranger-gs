@@ -1,5 +1,6 @@
 #include "code_0206e5a0.h"
 #include "code_02068b4c.h"
+#include "code_0206e778.h"
 
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2) {
     NNSSndHeapBlock *p = NNS_FndAllocFromFrmHeapEx(heap->mHandle, ((size + 31) & ~31) + 32, 32);

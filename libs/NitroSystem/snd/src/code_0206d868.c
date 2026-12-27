@@ -1,10 +1,8 @@
 #include "code_0206d868.h"
 #include "code_0206d878.h"
-#include "sound_stream_control.h"
 #include "code_0207a7c0.h"
 #include "code_0207aaf8.h"
 #include "processor_interrupt_flags_and_halt.h"
-#include "integer_multiply_and_divide.h"
 
 void StrmAlarmCallback(void *stream) {
     FillStrmBuffer(stream, 1);

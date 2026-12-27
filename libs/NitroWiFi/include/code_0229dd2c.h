@@ -1,8 +1,5 @@
 #pragma once
 
-#include "types.h"
-#include "code_0229db68.h"
-
 struct SOCLSocket;
 struct SOCLiCommandPacket;
 

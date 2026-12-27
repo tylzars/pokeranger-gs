@@ -8,7 +8,6 @@
 #include "main/code_020179ac.h"
 #include "main/code_02022000.h"
 #include "ov016/code_020d0b0c.h"
-#include "main/code_0200148c.h"
 
 void ScrollList::Reset(s32 itemCount) {
     s32 visibleCount;

@@ -6,13 +6,13 @@
 #include "code_020864a4.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022ac910.h"
-#include "types.h"
 #include "code_02079d64.h"
 #include "code_022ac8d0.h"
 #include "code_020776b4.h"
 #include "code_022aaf18.h"
 #include "code_022ac924.h"
 #include "code_022ac5a0.h"
+#include "code_0226d6a4.h"
 
 WCMCpsifWork gWcmCpsifWork;
 

@@ -1,5 +1,4 @@
 #include "code_0207c77c.h"
-#include "code_0207cd2c.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_0207cdb0.h"
 #include "archive_register_load_and_command_queue.h"
@@ -10,6 +9,7 @@
 #include "code_0207d6e4.h"
 #include "code_0207d490.h"
 #include "code_0207bba0.h"
+#include "code_0207b834.h"
 
 // the registered archives
 FSArchive *arc_list;

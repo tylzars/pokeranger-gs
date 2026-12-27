@@ -6,7 +6,6 @@
 #include "ov004/connect_message.h"
 #include "ov004/code_022969a4.h"
 #include "ov004/sub_screen_message.h"
-#include "types.h"
 
 void UpdateValueRecordsNextRelease(void) {
     if (IsBlendBrightnessFadeSlotBusy(BLEND_FADE_SCREEN_SUB) != 0) {

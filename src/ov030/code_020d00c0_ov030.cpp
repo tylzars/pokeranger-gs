@@ -4,6 +4,7 @@
 #include "code_02074f54.h"
 #include "ov030/code_020d4eb4.h"
 #include "gx_inlines.h"
+#include "code_02073038.h"
 
 CSignMemoScene::CSignMemoScene() {}
 

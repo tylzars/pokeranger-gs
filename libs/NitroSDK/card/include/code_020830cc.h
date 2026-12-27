@@ -1,7 +1,6 @@
 #pragma once
 
 #include "code_02083370.h"
-#include "types.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,11 +12,7 @@ void CARDi_LockResource(u32 id, u32 target);
 }
 #endif
 
-#include "code_02084300.h"
 #include "code_020781a8.h"
-#include "os_reset.h"
-#include "code_02068e10.h"
-#include "code_0206ef2c.h"
 
 #define CARD_OWNER_NONE (-3)
 

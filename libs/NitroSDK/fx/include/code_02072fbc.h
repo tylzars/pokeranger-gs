@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02073038.h"
 
 #ifdef __cplusplus
 extern "C" {

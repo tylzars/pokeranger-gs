@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "formatted_text_to_buffer.h"
 #include "code_02274d3c_types.h"
 
 #ifdef __cplusplus

@@ -1,6 +1,5 @@
 #include "unk_plain_types.h"
 #include "ov027/code_020d68c0.h"
-#include "types.h"
 #include "code_020d0848.h"
 #include "code_020d070c.h"
 #include "mi_memory.h"
@@ -9,15 +8,11 @@
 #include "ov027/code_020d7130.h"
 #include "ov027/code_020db65c_types.h"
 #include "ov027/code_020da180_ov027.h"
-#include "code_02085854.h"
 #include "ov027/code_020d00c0_ov027.h"
-#include "ov027/code_020d64b4.h"
-#include "ov027/code_020d949c.h"
 #include "code_02076ecc.h"
 #include "code_02090988.h"
 #include "code_020d0c84.h"
 #include "ov027/code_020db65c.h"
-#include "main/code_020620e8.h"
 #include "main/code_02005188.h"
 
 RangerNetWireless::RangerNetWireless(CRangerNetScene *scene) {

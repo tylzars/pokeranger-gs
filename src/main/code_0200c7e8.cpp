@@ -1,22 +1,12 @@
 #include "main/code_0200c14c.h"
-#include "code_0206a008.h"
 #include "cache_flush_and_invalidate.h"
-#include "code_02069548.h"
 #include "code_020697b0.h"
-#include "code_02076130.h"
 #include "code_02069b44.h"
 #include "main/code_02000b98.h"
-#include "main/code_0200191c.h"
-#include "main/code_02001de8.h"
 #include "main/code_02004774.h"
 #include "main/code_020096fc.h"
-#include "main/code_0200b4c0.h"
 #include "mi_dma_itcm.h"
-#include "code_0207638c.h"
 #include "graphics_hardware_startup.h"
-#include "code_02094ec4.h"
-#include "code_02069274.h"
-#include "code_02076170.h"
 
 struct TexturePalette *gWhitePalette;
 PalettePool gPalettePool;

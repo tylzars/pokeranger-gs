@@ -2,7 +2,6 @@
 #include "code_02085380.h"
 #include "code_020d56fc.h"
 #include "ov027/code_020d57fc.h"
-#include "code_020d6104.h"
 #include "code_020d61c4.h"
 
 s32 MeasureNextChannel(s32 channel) {

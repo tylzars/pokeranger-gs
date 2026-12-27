@@ -31,9 +31,6 @@ extern struct TexLoadState gTexLoadState[1];
 }
 #endif
 
-#include "code_02075ff8.h"
-#include "code_0207638c.h"
-
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -2,7 +2,6 @@
 #include "code_0207d19c.h"
 #include "code_0207d4d8.h"
 #include "code_0207d6e4.h"
-#include "overlay_rom_loader.h"
 #include "code_0207d490.h"
 #include "fs_rom.h"
 #include "code_0207dcf4.h"

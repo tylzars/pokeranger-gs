@@ -36,10 +36,6 @@ struct SendItem {
     /* f */ u8 mInRing : 1;
 };
 
-struct RingBuffer;
-
-struct SendQueue;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

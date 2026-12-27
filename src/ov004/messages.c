@@ -2,8 +2,6 @@
 #include "ov004/exp_heap.h"
 #include "ov004/code_02295cb8.h"
 #include "ov004/pointer_stack.h"
-#include "types.h"
-#include "code_020680f0.h"
 
 void InitMessagesPool(void) {
     gMessagesPool = AllocZeroedExpHeapBlock(sizeof(MessagesPool), 4);

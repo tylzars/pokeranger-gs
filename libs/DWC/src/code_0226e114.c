@@ -4,6 +4,7 @@
 #include "code_0226e498.h"
 #include "code_0226e680.h"
 #include "code_022aad80.h"
+#include "access_point_manager.h"
 
 u32 SearchStart(ACWORK *work) {
     work->mTimeOut = OS_GetTick();

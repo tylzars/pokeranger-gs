@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "access_point_manager.h"
 
 enum {
     WIFI_LINK_PHASE_NONE = 0,

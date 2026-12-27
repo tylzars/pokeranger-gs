@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "code_02075ff8.h"
-#include "code_0206ef2c.h"
-#include "registers.h"
 
 #define MI_DMA_IF_ENABLE 0x40000000
 

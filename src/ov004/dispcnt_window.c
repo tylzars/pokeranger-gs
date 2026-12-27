@@ -1,7 +1,6 @@
 #include "ov004/dispcnt_window.h"
 #include "ov004/rect.h"
 #include "registers.h"
-#include "types.h"
 
 void CombineDispcntBits(int screen, u32 bits) {
     vu32 *dispcnt;

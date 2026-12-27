@@ -4,6 +4,8 @@
 #include "processor_interrupt_flags_and_halt.h"
 #include "code_022ab16c.h"
 #include "code_022aad80.h"
+#include "code_0226d0e0.h"
+#include "code_0226d6a4.h"
 
 void WcmInitOption(void) {
     gWcmWork->mOption = WIFI_LINK_OPTION_SCAN_ROUND_NO_NOTICE | WIFI_LINK_OPTION_SCAN_TYPE_1 |

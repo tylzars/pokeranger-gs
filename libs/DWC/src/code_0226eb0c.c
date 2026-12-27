@@ -2,6 +2,7 @@
 #include "address_convert.h"
 #include "code_0226ca7c.h"
 #include "code_0229ff38.h"
+#include "code_0226ccd0.h"
 
 s32 ConvNetMask(s32 prefixLength) {
     s32 shiftCount;

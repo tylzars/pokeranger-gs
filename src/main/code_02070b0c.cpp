@@ -4,17 +4,13 @@
 #include "code_0206df9c.h"
 #include "code_0207d68c.h"
 #include "code_0206ff10.h"
-#include "types.h"
-#include "code_020680f0.h"
 #include "code_0207d4d8.h"
 #include "code_0207d6e4.h"
 #include "fs_file_seek.h"
 #include "code_02079d64.h"
 #include "code_020776b4.h"
-#include "code_02077e40.h"
-#include "code_02068e10.h"
 #include "code_0206ffa0.h"
-#include "sound_archive_stream.h"
+#include "code_02077ebc.h"
 
 void SetStrmSourceFuncs(NNSSndStrmPlayer *player, s32 fileId) {
     if (!NNS_SndArcGetFileAddress(fileId)) {

@@ -1,8 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "overlay_rom_loader.h"
-#include "code_0206ef2c.h"
 
 // Node of the list at gGlobalDestructorChain that FS_EndOverlay walks.
 typedef struct MWiDestructorChain {

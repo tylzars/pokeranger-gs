@@ -2,6 +2,7 @@
 #include "code_02075988.h"
 #include "code_020793dc.h"
 #include "mi_memory.h"
+#include "code_02079c48.h"
 
 void GX_LoadBGPltt(const void *src, u32 offset, u32 size) {
     if (GXi_DmaId != -1 && size > 0x1c) {

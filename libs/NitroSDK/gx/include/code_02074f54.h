@@ -1,7 +1,6 @@
 #pragma once
 
 #include "registers.h"
-#include "types.h"
 
 #define G3X_GXSTAT_BUSY 0x08000000
 

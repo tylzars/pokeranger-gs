@@ -2,12 +2,6 @@
 #include "code_02083370.h"
 #include "card_rom_backup_access.h"
 #include "code_02083a6c.h"
-#include "code_02083aa8.h"
-#include "main/code_02003ca0.h"
-#include "main/code_02004398.h"
-#include "main/code_02004774.h"
-#include "main/code_02000b98.h"
-#include "code_02083a80.h"
 
 CBackupSync::CBackupSync() {
     mSizeRemaining = 0;

@@ -1,11 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "access_point_manager.h"
 #include "code_0226c57c.h"
-#include "code_0226ccd0.h"
-#include "code_02085554.h"
-#include "code_022aa5b0.h"
 
 // Values of WifiReportArgument.mReportCode that DWCi_AC_CallBackWCM turns into a connect result when a connect request
 // did not succeed.
@@ -38,11 +34,7 @@ enum {
     AUTO_CONNECT_RESULT_OTHER,
 };
 
-enum {
-    WIFI_REPORT_SUCCEEDED = 0,
-    WIFI_REPORT_DECLINED = 1,
-    WIFI_REPORT_UNRECOVERABLE = 7
-};
+enum { WIFI_REPORT_SUCCEEDED = 0, WIFI_REPORT_DECLINED = 1, WIFI_REPORT_UNRECOVERABLE = 7 };
 
 enum {
     WIFI_NOTIFY_NONE = 0,

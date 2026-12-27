@@ -1,12 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_0226d0e0.h"
-#include "code_0226d6a4.h"
-#include "code_020788a0.h"
-#include "code_02078944.h"
-#include "code_0206ef2c.h"
-#include "code_022ab20c.h"
 
 #define WIFI_LINK_OPTION_SETS_CHANNELS 0x00008000
 
@@ -16,7 +10,7 @@
 
 #define WIFI_LINK_OPTION_CHANNEL_13 (WIFI_LINK_OPTION_SETS_CHANNELS | 0x00002000)
 
-#define WIFI_LINK_OPTION_CHANNELS_1_7_13 \
+#define WIFI_LINK_OPTION_CHANNELS_1_7_13                                                                               \
     (WIFI_LINK_OPTION_CHANNEL_1 | WIFI_LINK_OPTION_CHANNEL_7 | WIFI_LINK_OPTION_CHANNEL_13)
 
 #define WIFI_LINK_OPTION_SETS_POWER 0x00020000

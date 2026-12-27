@@ -1,7 +1,6 @@
 #include "ov027/code_020da180_ov027.h"
 #include "ov027/code_020d949c.h"
 #include "ov027/code_020da458.h"
-#include "ov027/code_020da180.h"
 
 void DisconnectOtherLinkMembers(s32 keptMacTail) {
     struct LinkMember *member;

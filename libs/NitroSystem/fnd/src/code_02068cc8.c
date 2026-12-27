@@ -1,7 +1,6 @@
 #include "code_02068cc8.h"
 #include "code_02068b4c.h"
 #include "code_0207c77c.h"
-#include "code_0207cc78.h"
 #include "code_0207cdb0.h"
 #include "string.h"
 
@@ -46,8 +45,8 @@ u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const char *name, void *header
     if (!FS_RegisterArchiveName(&archive->mFsArchive, name, strlen(name))) {
         return 0;
     }
-    if (FS_LoadArchive(&archive->mFsArchive, f, (u8 *) d->mEntries - f, d->mSize - 12, (u8 *) e + 8 - f, e->mSize - 8, 0,
-                       0)) {
+    if (FS_LoadArchive(&archive->mFsArchive, f, (u8 *) d->mEntries - f, d->mSize - 12, (u8 *) e + 8 - f, e->mSize - 8,
+                       0, 0)) {
         return 1;
     }
     FS_ReleaseArchiveName(&archive->mFsArchive);

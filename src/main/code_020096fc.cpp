@@ -1,6 +1,5 @@
 #include "unk_plain_types.h"
 #include "main/code_020096fc.h"
-#include "registers.h"
 #include "code_02079c48.h"
 #include "code_02073038.h"
 #include "graphics_hardware_startup.h"
@@ -8,18 +7,13 @@
 #include "code_02075988.h"
 #include "code_02075ff8.h"
 #include "main/code_02000b98.h"
-#include "main/code_0200c14c.h"
 #include "code_02074f54.h"
 #include "memory_arena_bounds_and_init.h"
 #include "code_02069250.h"
-#include "main/code_0200b4c0.h"
 #include "code_020744a4.h"
-#include "vram_load_2d_graphics.h"
-#include "main/code_020095c4.h"
-#include "main/code_020096d4.h"
-#include "main/code_0200956c.h"
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
+#include "code_02075da8.h"
 
 DisplaySystem gDisplaySystem;
 

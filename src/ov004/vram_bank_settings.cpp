@@ -1,10 +1,8 @@
 #include "ov004/edit.h"
 #include "ov004/vram_bank_settings.h"
 #include "registers.h"
-#include "types.h"
 #include "graphics_hardware_startup.h"
 #include "code_02079c48.h"
-#include "code_0207f908.h"
 
 extern "C" {
 

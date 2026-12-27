@@ -4,6 +4,8 @@
 #include "code_0226ddf8.h"
 #include "code_0226e034.h"
 #include "code_022a9fb4.h"
+#include "access_point_manager.h"
+#include "code_0226e114.h"
 
 u32 NextSearchCheck(ACWORK *work, u32 phase) {
     switch (phase) {

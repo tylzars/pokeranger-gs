@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_020680f0.h"
 #include "screen_data_unpack.h"
 
 // Bit reader: a pointer to the next byte, the number of unread bits of the current byte at 4 and the byte at 5.

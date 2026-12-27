@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "sound_archive_open_and_lookup.h"
-#include "code_02068e10.h"
 
 // Table in the info block: mCount offsets from the start of the block.
 typedef struct NNSSndArcOffsetTable {

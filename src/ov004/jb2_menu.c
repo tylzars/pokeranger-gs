@@ -17,7 +17,6 @@
 #include "ov004/slide_buttons.h"
 #include "ov004/sound_data.h"
 #include "ov004/sub_screen_message.h"
-#include "types.h"
 #include "code_020757a8.h"
 #include "code_02075988.h"
 #include "vram_load_2d_graphics.h"

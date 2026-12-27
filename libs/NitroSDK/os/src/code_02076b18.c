@@ -1,8 +1,7 @@
 #include "code_02076b18.h"
 #include "code_02076c30.h"
-#include "code_02076c40.h"
 #include "code_02076cb4.h"
-#include "code_02079c2c.h"
+#include "mi_memory.h"
 #include "registers.h"
 
 void OS_InitLock(void) {

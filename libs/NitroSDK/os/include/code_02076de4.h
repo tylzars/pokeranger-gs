@@ -1,10 +1,8 @@
 #pragma once
 
 #include "registers.h"
-#include "types.h"
 #include "code_02076c40.h"
 
-#define OS_LOCKWORD_BUF ((OSLockWord *) 0x27ffff0)
 #define OS_CARD_LOCK ((OSLockWord *) 0x27fffe0)
 
 #ifdef __cplusplus

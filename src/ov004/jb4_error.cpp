@@ -6,19 +6,13 @@
 #include "ov004/application.h"
 #include "ov004/blend_brightness_fade.h"
 #include "ov004/dispcnt_window.h"
-#include "ov004/edit_keyboard_create.h"
 #include "ov004/jb3_list.h"
 #include "ov004/main_menu.h"
 #include "ov004/menu_pair_loading.h"
-#include "ov004/messages.h"
 #include "ov004/slide_buttons.h"
 #include "ov004/sound_data.h"
 #include "ov004/sub_screen_message.h"
-#include "ov004/task_input.h"
-#include "registers.h"
-#include "types.h"
 #include "code_020757a8.h"
-#include "wide_format.h"
 
 s32 gJb4ErrorCode;
 

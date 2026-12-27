@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "tcp_ip_stack.h"
 
 #ifdef __cplusplus
 extern "C" {

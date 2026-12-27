@@ -2,10 +2,8 @@
 #include "code_0206cb24.h"
 #include "code_0206d068.h"
 #include "sound_player_control.h"
-#include "types.h"
 #include "code_0206cb98.h"
 #include "code_0206cba4.h"
-#include "code_020680f0.h"
 #include "code_0206cc18.h"
 #include "code_02070cf4.h"
 #include "code_0207a6f4.h"
@@ -18,6 +16,7 @@
 #include "code_0206d368.h"
 #include "sound_command_requests.h"
 #include "code_0206cdac.h"
+#include "data_020a0dbc.h"
 
 // Sets NNSSndPlayer.mPlayableSeqCount.
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount) {

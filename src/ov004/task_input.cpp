@@ -1,13 +1,10 @@
 #include "ov004/rect.h"
 #include "ov004/exp_heap.h"
 #include "ov004/task_input.h"
-#include "registers.h"
-#include "types.h"
 #include "code_020724c8.h"
 #include "code_0207f3d4.h"
 #include "code_0207f5cc.h"
 #include "code_0207f8f4.h"
-#include "tp.h"
 #include "code_020792f0.h"
 
 static inline BOOL IsLidClosed(void) {

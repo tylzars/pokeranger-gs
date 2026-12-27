@@ -1,11 +1,9 @@
 #include "code_020697b0.h"
-#include "types.h"
 #include "code_0206969c.h"
 #include "code_02069548.h"
-#include "code_0206933c.h"
 #include "code_020694a0.h"
-#include "linked_vram_block_pool.h"
 #include "code_02069494.h"
+#include "code_02069444.h"
 
 void SumTexVramBlockSizes(void) {
     SumVramBlockSizes(gTexVramManager.mMgrNrm, gTexVramManager.mSzByte);

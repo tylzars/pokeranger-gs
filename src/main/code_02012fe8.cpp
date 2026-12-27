@@ -9,7 +9,6 @@
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
 #include "fx_mtx44.h"
-#include "fx_sincos.h"
 
 void CActorManage::Setup() {}
 

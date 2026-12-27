@@ -1,7 +1,6 @@
 #include "code_0226ebe8.h"
 #include "code_02079d64.h"
 #include "code_0208e2f0.h"
-#include "types.h"
 #include "code_0226f034.h"
 #include "ssid_wep_decode.h"
 #include "code_0226ee18.h"

@@ -1,9 +1,7 @@
 #pragma once
 
 #include "code_02085794.h"
-#include "types.h"
 #include "code_02084568.h"
-#include "os_reset.h"
 #include "code_0206ef2c.h"
 
 #ifdef __cplusplus
@@ -25,8 +23,6 @@ s32 InitWirelessCore(WMArm9Buf *wmSysBuf, u16 dmaNo, u32 size);
 #ifdef __cplusplus
 }
 #endif
-
-#include "code_02068e10.h"
 
 typedef struct {
     /* 00 */ OSThreadQueue queueSend;
@@ -78,7 +74,6 @@ int WMi_CheckStateEx(int paramNum, ...);
 }
 #endif
 
-#include "code_02085048.h"
 #include "code_02085794.h"
 
 #ifdef __cplusplus
@@ -90,8 +85,6 @@ void ReceiveWirelessFifo(int tag, u32 address, int error);
 #ifdef __cplusplus
 }
 #endif
-
-#include "code_020781a8.h"
 
 #ifdef __cplusplus
 extern "C" {

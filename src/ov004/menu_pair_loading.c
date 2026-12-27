@@ -7,7 +7,6 @@
 #include "ov004/code_022969a4.h"
 #include "ov004/main_menu.h"
 #include "ov004/slide_buttons.h"
-#include "types.h"
 #include "cache_flush_and_invalidate.h"
 #include "string.h"
 

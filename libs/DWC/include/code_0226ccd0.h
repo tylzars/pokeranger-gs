@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "code_0226c57c.h"
-#include "code_02085554.h"
 
 // Values of ACSL.mApType, ACFL.mApType and ACWORK.mConnectApType: the first three are the saved access point slots by
 // their first SSID, the next three by their second SSID.

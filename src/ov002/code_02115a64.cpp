@@ -1,9 +1,7 @@
 #include "ov002/code_02115438.h"
 #include "ov002/code_02114a78.h"
 #include "main/code_0201c47c.h"
-#include "ov002/code_020db61c.h"
 #include "main/code_02003060.h"
-#include "main/code_02005e20.h"
 #include "main/scene_ids.h"
 
 typedef s32 (*FN)(...);

@@ -1,5 +1,7 @@
 #include "code_0207d82c.h"
 #include "code_02083370.h"
+#include "code_0207c77c.h"
+#include "fs_rom.h"
 
 // ROM archive callback: locks and unlocks the card.
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command) {

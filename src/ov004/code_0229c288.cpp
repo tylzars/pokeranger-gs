@@ -4,7 +4,6 @@
 #include "ov004/code_0229b970.h"
 #include "ov004/code_0229d610.h"
 #include "ov004/code_0229c4e8.h"
-#include "types.h"
 
 u8 *gDownloadEncodedToken;
 char *gDownloadUrl;

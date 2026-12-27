@@ -6,8 +6,6 @@
 #include "ov004/menu_pair_loading.h"
 #include "ov004/application.h"
 #include "ov004/sound_data.h"
-#include "registers.h"
-#include "types.h"
 #include "code_020757a8.h"
 
 char gValueRecordsNextXb4MultiNscName[20] = "char/xb4Multi.nsc.l";
