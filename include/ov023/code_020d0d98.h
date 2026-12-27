@@ -50,6 +50,9 @@ public:
 
 class CWaterContext {
 public:
+    void func_ov023_020d0e44(const char *a1);
+    s8 *func_ov023_020d0e74();
+    void func_ov023_020d0e80();
     CWaterContext()
         : mUnk_184c(0), mUnk_1850(0), mUnk_1854(7), mUnk_1858(-1), mUnk_185c(0), mUnk_1864(0), mUnk_1868(0),
           mUnk_1870(0), mUnk_1ad8(0x40000), mUnk_1b00(0) {}
@@ -93,7 +96,7 @@ public:
     /* 1adc */ s32 mUnk_1adc;
     /* 1ae0 */ s32 mUnk_1ae0[8];
     /* 1b00 */ s32 mUnk_1b00;
-    /* 1b04 */ u8 pad_1b04[0x20];
+    /* 1b04 */ s8 mUnk_1b04[0x20];
 };
 
 struct Unkov023_020d19b4Z {
@@ -109,9 +112,6 @@ extern class CWaterEventState data_ov023_020dafcc;
 extern class CWaterInfoState data_ov023_020dafe8;
 extern class CWaterGameOverState data_ov023_020db270;
 
-void func_ov023_020d0e44(s32 a0, const char *a1);
-s8 *func_ov023_020d0e74(s32 a0);
-void func_ov023_020d0e80(s32 a0);
 class CWaterEnemyObject *func_ov023_020d12d8(s32 a0);
 s32 func_ov023_020d1330(struct UnkS32x3 *a0);
 s32 func_ov023_020d134c(struct UnkS32x3 *a0);

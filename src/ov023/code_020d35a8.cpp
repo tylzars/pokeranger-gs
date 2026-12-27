@@ -82,8 +82,8 @@ void CWaterEnemyObject::func_v2(s32 a1) {
     CActor::func_v2(a1);
     v1 = &mUnk_33c;
     v1->func_v0(a1);
-    mUnk_1dc = mUnk_1e8 + func_v11()->mUnk_00;
-    mUnk_1e0 = func_ov023_020d37d4_inline2(mUnk_1ec + func_v11()->mUnk_04, mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08);
+    mUnk_1dc.mUnk_00 = mUnk_1e8 + func_v11()->mUnk_00;
+    mUnk_1dc.mUnk_04 = func_ov023_020d37d4_inline2(mUnk_1ec + func_v11()->mUnk_04, mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08);
     func_ov023_020d3c90();
     func_ov023_020d3f3c();
     func_ov023_020d3fbc();

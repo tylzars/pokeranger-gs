@@ -65,7 +65,7 @@ s32 func_ov023_020d13bc(void) {
 }
 
 s32 func_ov023_020d13e8(s32 *a0) {
-    func_ov023_020d0e44((s32) &data_ov023_020d9470, (const char *) *a0);
+    data_ov023_020d9470.func_ov023_020d0e44((const char *) *a0);
     return 0;
 }
 
@@ -156,7 +156,7 @@ s32 func_ov023_020d1598(void) {
 s32 func_ov023_020d15b4(void) {
     s32 v1;
 
-    v1 = (func_ov023_020d12d8(0))->mUnk_1e0 - data_ov023_020d9470.mUnk_18.mUnk_1e0;
+    v1 = (func_ov023_020d12d8(0))->mUnk_1dc.mUnk_04 - data_ov023_020d9470.mUnk_18.mUnk_1dc.mUnk_04;
     if (v1 < 0) {
         v1 = -v1;
     }
@@ -384,7 +384,7 @@ s32 func_ov023_020d194c(s32 *a0) {
     v3 = a0[3] << 0xc;
     v4 = data_ov023_020d9470.mUnk_1864->func_ov023_020d34ac(a0[0], a0[1]);
     if (v4 != 0) {
-        v4->mUnk_1e4 = v2;
+        v4->mUnk_1dc.mUnk_08 = v2;
         v4->mUnk_1e8 = 0;
         v4->mUnk_1ec = v3;
     }

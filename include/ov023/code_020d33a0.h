@@ -44,9 +44,9 @@ public:
 
     CWaterActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1e8(0), mUnk_1ec(0), mUnk_214(this), mUnk_338(0) {
         MI_CpuFill8(mUnk_214.mUnk_10, 0, sizeof(mUnk_214.mUnk_10));
-        mUnk_1dc = 0;
-        mUnk_1e0 = 0;
-        mUnk_1e4 = 0;
+        mUnk_1dc.mUnk_00 = 0;
+        mUnk_1dc.mUnk_04 = 0;
+        mUnk_1dc.mUnk_08 = 0;
     }
     virtual void func_v2(s32 a1);
     virtual void func_v3();
@@ -55,9 +55,7 @@ public:
 
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ s32 mUnk_1e4;
+    /* 1dc */ UnkS32x3 mUnk_1dc;
     /* 1e8 */ s32 mUnk_1e8;
     /* 1ec */ s32 mUnk_1ec;
     /* 1f0 */ s32 mUnk_1f0;

@@ -198,11 +198,11 @@ void CWaterLaser::func_ov023_020d54e8() {
     mUnk_2d54.mUnk_00 = v9.mUnk_00;
     mUnk_2d54.mUnk_04 = v9.mUnk_04 + v3 * -0x8000;
     if (v3 < 0) {
-        if (mUnk_2d54.mUnk_04 < g->mUnk_1e0) {
+        if (mUnk_2d54.mUnk_04 < g->mUnk_1dc.mUnk_04) {
             mUnk_1d8 |= 0x80000000;
         }
     } else {
-        if (mUnk_2d54.mUnk_04 > g->mUnk_1e0) {
+        if (mUnk_2d54.mUnk_04 > g->mUnk_1dc.mUnk_04) {
             mUnk_1d8 |= 0x80000000;
         }
     }
@@ -232,11 +232,11 @@ void CWaterLaser::func_ov023_020d5680() {
     CWaterPlayer *limits = &data_ov023_020d9470.mUnk_18;
     s32 y = mUnk_2d54.mUnk_04;
     if (mUnk_2d48->mUnk_0c < 0) {
-        if (y < limits->mUnk_1e0) {
+        if (y < limits->mUnk_1dc.mUnk_04) {
             *(volatile s32 *) &mUnk_1d8 &= ~0x80000000;
         }
     } else {
-        if (y > limits->mUnk_1e0) {
+        if (y > limits->mUnk_1dc.mUnk_04) {
             *(volatile s32 *) &mUnk_1d8 &= ~0x80000000;
         }
     }
@@ -250,8 +250,8 @@ static inline struct Unk020031ac mk_(s32 x, s32 y) {
 }
 
 inline void CWaterLaser::func_ov023_020d57e8_put(struct Unk020031ac q) {
-    mUnk_1dc = q.mUnk_00;
-    mUnk_1e0 = q.mUnk_04 + (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08);
+    mUnk_1dc.mUnk_00 = q.mUnk_00;
+    mUnk_1dc.mUnk_04 = q.mUnk_04 + (mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08);
 }
 
 void CWaterLaser::func_ov023_020d57e8() {
@@ -260,12 +260,12 @@ void CWaterLaser::func_ov023_020d57e8() {
 
     g = &data_ov023_020d9470.mUnk_18;
     if ((mUnk_1d8 & 0x80000000) != 0) {
-        y = g->mUnk_1e0;
+        y = g->mUnk_1dc.mUnk_04;
         func_ov023_020d57e8_put(mk_(func_v11()->mUnk_00, y));
     } else {
         func_ov023_020d57e8_put(mUnk_2d54);
     }
-    if (func_ov023_020d5a7c((struct UnkS32x3 *) &g->mUnk_1dc) != 1) {
+    if (func_ov023_020d5a7c(&g->mUnk_1dc) != 1) {
         return;
     }
     g->func_ov023_020d6cc8(mUnk_2d48->mUnk_28, mUnk_2d4c);

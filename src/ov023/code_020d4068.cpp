@@ -232,7 +232,7 @@ s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_
         if (v1->mUnk_18 == 3) {
             v2 = (CWaterLaser *) a0->func_ov023_020d4184(1);
             if (v2) {
-                v2->mUnk_1e4 = v1->mUnk_08;
+                v2->mUnk_1dc.mUnk_08 = v1->mUnk_08;
                 v2->mUnk_1f0 = v1->mUnk_0c;
                 v2->mUnk_2d4c = v1->mUnk_14;
                 func_ov023_020d5214(v2, a1, v1, *(Unk020031ac *) &a2);

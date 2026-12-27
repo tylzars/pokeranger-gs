@@ -28,7 +28,7 @@ void CWaterContext::func_ov023_020d0690() {
     mUnk_1864 = &data_ov023_020db2d4;
     mUnk_1868 = &data_ov023_020db2f8;
     mUnk_186c = &data_ov023_020db480;
-    func_ov023_020d0e80((s32) this);
+    func_ov023_020d0e80();
     data_ov023_020d9460 = this;
     mUnk_1814.func_0200e4f0(0x40);
     v1 = mUnk_1864;
@@ -230,22 +230,22 @@ void *CWaterContext::func_v1(s32 a1) {
     return 0;
 }
 
-void func_ov023_020d0e44(s32 a0, const char *a1) {
-    func_ov023_020d0e80(a0);
-    MI_CpuCopy8(a1, (void *) (a0 + 0x1b04), GetStringLength(a1));
+void CWaterContext::func_ov023_020d0e44(const char *a1) {
+    func_ov023_020d0e80();
+    MI_CpuCopy8(a1, mUnk_1b04, GetStringLength(a1));
 }
 
-s8 *func_ov023_020d0e74(s32 a0) {
-    return (s8 *) (a0 + 0x1b04);
+s8 *CWaterContext::func_ov023_020d0e74() {
+    return mUnk_1b04;
 }
 
-void func_ov023_020d0e80(s32 a0) {
-    MI_CpuFill8((void *) (a0 + 0x1b04), 0, 0x20);
+void CWaterContext::func_ov023_020d0e80() {
+    MI_CpuFill8(mUnk_1b04, 0, 0x20);
 }
 
 void CWaterContext::func_ov023_020d0e9c() {
     data_020bd504.mUnk_02 = 0;
-    func_ov023_020d0e44((s32) this, "clear");
+    func_ov023_020d0e44("clear");
     mUnk_185c = 2;
     mUnk_1850 = 2;
     mUnk_18.mUnk_1d8 = mUnk_18.mUnk_1d8 & ~0x40000000;
@@ -254,7 +254,7 @@ void CWaterContext::func_ov023_020d0e9c() {
 
 void CWaterContext::func_ov023_020d0eec() {
     data_020bd504.mUnk_02 = 1;
-    func_ov023_020d0e44((s32) this, "gameover");
+    func_ov023_020d0e44("gameover");
     mUnk_185c = 3;
     mUnk_1850 = 2;
     mUnk_18.mUnk_1d8 = mUnk_18.mUnk_1d8 | 0x80000000;

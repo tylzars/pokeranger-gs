@@ -84,7 +84,7 @@ void CWaterEnvEffectManage::func_v6(s32 a1) {
             v2->func_v9(x, y);
             v2->mUnk_1f0 = mUnk_18;
             v2->func_v5(1 << MATH_Rand16_i(&gRandContext, 3), 0);
-            v2->mUnk_1e4 = 0x4000;
+            v2->mUnk_1dc.mUnk_08 = 0x4000;
         }
     }
     CActorManage::func_v6(a1);

@@ -86,10 +86,10 @@ void CWaterPlayer::func_v2(s32 a1) {
     }
     func_ov023_020d6c0c();
     CWaterActor::func_v2(a1);
-    mUnk_1dc = mUnk_1e8 + func_v11()->mUnk_00;
+    mUnk_1dc.mUnk_00 = mUnk_1e8 + func_v11()->mUnk_00;
     v4 = mUnk_f0.mUnk_04 + mUnk_f0.mUnk_08;
     s32 ty = mUnk_1ec + func_v11()->mUnk_04;
-    mUnk_1e0 = ty + v4;
+    mUnk_1dc.mUnk_04 = ty + v4;
     func_ov023_020d7030();
     v1 = &mUnk_340;
     v1->func_v0(a1);
@@ -373,7 +373,7 @@ void CWaterPlayer::func_ov023_020d6eec(s32 a1, s32 a2) {
     mUnk_72c = data_020bd32c.func_0205c3a4_inline4() & 0xff;
     mUnk_730 = data_020bd32c.func_0205d7a0();
     mUnk_148.mUnk_8a = 1;
-    mUnk_1e4 = 0x7000;
+    mUnk_1dc.mUnk_08 = 0x7000;
     mUnk_128 = 1;
     mUnk_130 = 0x100;
     mUnk_340.func_0204f230(&data_ov023_020d9470.mUnk_1814, this, 0, 0, 0x20000);
