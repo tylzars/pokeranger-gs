@@ -434,12 +434,11 @@ void CPlayerStatusScene::func_v7(s32 a1) {
 }
 
 void CPlayerStatusScene::func_ov017_020d17c8(u16 ba1, u16 ba2, u16 ba3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8) {
-    s32 a0 = (s32) this;
     s32 a1 = ba1;
     s32 a2 = ba2;
     s32 a3 = ba3;
-    ((Unk0201b440 *) (a0 + 0x239c))->func_0201b470(a1, a2, a3, a4, a5, a6, a7, a8);
-    ((Unk0201b440 *) (a0 + 0x239c))->func_0201b5a8();
+    mUnk_239c.func_0201b470(a1, a2, a3, a4, a5, a6, a7, a8);
+    mUnk_239c.func_0201b5a8();
 }
 
 void CPlayerStatusScene::func_ov017_020d181c() {

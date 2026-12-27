@@ -780,14 +780,9 @@ void CBrowserScene::func_v7(s32 a1) {
     mUnk_2c.func_02018320();
 }
 
-struct Unkov008_020d260cY {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};
-
 s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
     class UnkStruct_020aa770 *v2;
-    struct Unkov008_020d260cY *v7;
+    Unk0205f25c *v7;
     s32 v4;
     s32 v1;
     s32 v5;
@@ -814,7 +809,7 @@ s32 CBrowserScene::func_ov008_020d260c(s32 a1, s32 a2) {
     }
     OS_SPrintf((char *) v3, "%03d", v5);
     mUnk_2c.func_02016750(0, 0x1d, v3, 0x13, v6, 1, 0, 0);
-    v7 = (struct Unkov008_020d260cY *) data_020bd37c.func_0205f25c(v1);
+    v7 = data_020bd37c.func_0205f25c(v1);
     s32 v8 = *(u8 *) data_020bd32c.func_0205d9b8(v7->mUnk_2e);
     v8 > 0 ? mUnk_2c.func_02016750(0, 0x1e, v2->func_0200918c(0x100010c, v7->mUnk_2e), 3, v6, 1, 0, 1)
            : mUnk_2c.func_02016750(0, 0x1e, v2->func_0200918c(0x100010c, 0), 3, v6, 1, 0, 0);
@@ -1273,14 +1268,9 @@ void CBrowserScene::func_ov008_020d3e74() {
     mUnk_2c.func_02016900(0, 0x9e);
 }
 
-struct Unkov008_020d3f9cX {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
-};
-
 s32 CBrowserScene::func_ov008_020d3f9c() {
     CTouchPanel *v1;
-    struct Unkov008_020d3f9cX *v2;
+    CPadKey *v2;
     UnkStruct_020b617c *v3;
     s32 v4;
     s32 v5;
@@ -1292,7 +1282,7 @@ s32 CBrowserScene::func_ov008_020d3f9c() {
         return 0;
     }
     v1 = gGameData.func_02001d9c();
-    v2 = (struct Unkov008_020d3f9cX *) gChapterProgress.func_0200148c();
+    v2 = gChapterProgress.func_0200148c();
     v3 = &data_020b617c;
     if (mUnk_2bd0 == 1) {
         if (v1->mUnk_0c != 0) {

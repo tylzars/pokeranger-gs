@@ -799,7 +799,7 @@ public:
     void func_ov026_020e2d60();
 
     /* 004 */ UnkStruct_02016094 *mUnk_04;
-    /* 008 */ struct Unk020bd31c *mUnk_08;
+    /* 008 */ class UnkStruct_020aa770 *mUnk_08;
     /* 00c */ struct Unk0201b440 mUnk_0c;
     /* 020 */ struct Unk020031ac mUnk_20[8];
     /* 060 */ s32 mUnk_60[3];

@@ -95,7 +95,7 @@ CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
     MI_CpuFill8(v2, 0, 0xc);
     MI_CpuFill8(mUnk_70, 0, 0x20);
     MI_CpuFill8(mUnk_90, 0, 0x20);
-    mUnk_08 = (Unk020bd31c *) &data_020aa770;
+    mUnk_08 = &data_020aa770;
 }
 
 CMultiPlaySealInfo::~CMultiPlaySealInfo() {}
@@ -264,7 +264,7 @@ void CMultiPlaySealInfo::func_ov026_020e335c() {
 }
 
 void CMultiPlaySealInfo::func_ov026_020e34a8() {
-    mUnk_04->func_02016750(1, 0, ((UnkStruct_020aa770 *) mUnk_08)->func_0200918c(0x10000f6, 6), 0x38, 6, 3, 1, 0);
+    mUnk_04->func_02016750(1, 0, mUnk_08->func_0200918c(0x10000f6, 6), 0x38, 6, 3, 1, 0);
 }
 
 void CMultiPlaySealInfo::func_ov026_020e3504() {
@@ -283,10 +283,9 @@ void CMultiPlaySealInfo::func_ov026_020e3504() {
 }
 
 void CMultiPlaySealInfo::func_ov026_020e3550(s32 a1, u16 a2, u16 a3) {
-    s32 a0 = (s32) this;
     u16 v1;
 
     v1 = ((a1 << 1) + 0x18);
-    ((Unk0201b440 *) (a0 + 0xc))->func_0201b470(1, 3, 0, v1, 6, 2, a2, a3);
-    ((Unk0201b440 *) (a0 + 0xc))->func_0201b5a8();
+    mUnk_0c.func_0201b470(1, 3, 0, v1, 6, 2, a2, a3);
+    mUnk_0c.func_0201b5a8();
 }

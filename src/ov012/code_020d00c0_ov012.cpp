@@ -304,18 +304,6 @@ struct Unkov012_020d0e58T {
     struct Unkov012_020d0e58E mUnk_00[7];
 };
 
-struct Unkov012_020d0e58W {
-    /* 0000 */ u8 pad_00[0x14];
-    /* 14 */ class UnkStruct_02016094 mUnk_14;
-    /* 239c */ u8 mUnk_239c[0x14];
-    /* 23b0 */ s32 mUnk_23b0;
-    /* 23b4 */ s32 mUnk_23b4;
-    /* 23b8 */ s32 mUnk_23b8;
-    /* 23bc */ u8 pad_23bc[0xc];
-    /* 23c8 */ s32 mUnk_23c8[36];
-    /* 2458 */ s32 mUnk_2458[15];
-};
-
 /* per button: message, animations and position */
 const struct Unkov012_020d0e58T data_ov012_020d10f4 = {{
     {78, 4, -1, 2, -1, 8},
@@ -328,37 +316,36 @@ const struct Unkov012_020d0e58T data_ov012_020d10f4 = {{
 }};
 
 void CSubMap002Scene::func_ov012_020d0e58() {
-    struct Unkov012_020d0e58W *p = (Unkov012_020d0e58W *) this;
-    u8 *snd = (u8 *) &data_020b617c;
-    u8 *msg = (u8 *) &data_020aa770;
-    s32 v2 = p->mUnk_14.func_0201692c(1);
+    UnkStruct_020b617c *snd = &data_020b617c;
+    UnkStruct_020aa770 *msg = &data_020aa770;
+    s32 v2 = mUnk_14.func_0201692c(1);
     s32 v3 = -1;
     struct Unkov012_020d0e58T tbl = data_ov012_020d10f4;
     if (v2 >= 4 && v2 <= 0xa) {
         s32 v5 = v2 - 4;
-        if (p->mUnk_23c8[v5 + 0xf] == 1 && p->mUnk_23b0 != v5) {
-            ((UnkStruct_020b617c *) snd)->func_0202208c(0xf2);
-            p->mUnk_23b4 = v5;
+        if (mUnk_23c8[v5 + 0xf] == 1 && mUnk_23b0 != v5) {
+            snd->func_0202208c(0xf2);
+            mUnk_23b4 = v5;
             v3 = tbl.mUnk_00[v5].mUnk_00[0];
         }
     }
-    if (p->mUnk_23b0 != p->mUnk_23b4 && p->mUnk_23b4 >= 0) {
-        if (p->mUnk_23b0 >= 0) {
-            p->mUnk_14.func_02016c84(0, tbl.mUnk_00[p->mUnk_23b0].mUnk_00[1], p->mUnk_2458[p->mUnk_23b0]);
+    if (mUnk_23b0 != mUnk_23b4 && mUnk_23b4 >= 0) {
+        if (mUnk_23b0 >= 0) {
+            (&mUnk_14)->func_02016c84(0, tbl.mUnk_00[mUnk_23b0].mUnk_00[1], mUnk_2458[mUnk_23b0]);
         }
-        p->mUnk_14.func_02016c84(0, tbl.mUnk_00[p->mUnk_23b4].mUnk_00[1], tbl.mUnk_00[p->mUnk_23b4].mUnk_00[5]);
-        p->mUnk_23b0 = p->mUnk_23b4;
+        (&mUnk_14)->func_02016c84(0, tbl.mUnk_00[mUnk_23b4].mUnk_00[1], tbl.mUnk_00[mUnk_23b4].mUnk_00[5]);
+        mUnk_23b0 = mUnk_23b4;
     }
     if (v3 < 0) {
         return;
     }
     s32 v9 = data_020b7954.func_0203f478(v3)->mUnk_1c;
     s32 v10 = data_020b7954.func_0203f478(v3)->mUnk_1a;
-    p->mUnk_14.func_02016878(0, 0xc, 0);
-    p->mUnk_14.func_02016878(0, 0xd, 0);
-    (&p->mUnk_14)
-        ->func_02016750(0, 0xc, (void *) (s32) ((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v10), 0x34, 6, 7,
+    mUnk_14.func_02016878(0, 0xc, 0);
+    mUnk_14.func_02016878(0, 0xd, 0);
+    (&mUnk_14)
+        ->func_02016750(0, 0xc, (void *) (s32) msg->func_0200918c(0x100010a, v10), 0x34, 6, 7,
                         1, 0);
-    (&p->mUnk_14)
-        ->func_02016750(0, 0xd, (((UnkStruct_020aa770 *) msg)->func_0200918c(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
+    (&mUnk_14)
+        ->func_02016750(0, 0xd, (msg->func_0200918c(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
 }
