@@ -233,11 +233,11 @@ void UnkStruct_02016094::func_02016750(s32 a1, s32 a2, const void *a3, s32 a4, s
     (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2)->func_0201ac14(a3, a4, a5, a6, a7, a8);
 }
 
-void UnkStruct_02016094::func_020167ac(s32 a1, s32 a2, void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+void UnkStruct_02016094::func_020167ac(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2)->func_0201acb0(a3, a4, a5, a6, a7, a8);
 }
 
-u8 *UnkStruct_02016094::func_02016808(s32 a1, s32 a2, void *a3, s32 a4) {
+u8 *UnkStruct_02016094::func_02016808(s32 a1, s32 a2, const void *a3, s32 a4) {
     return (*mUnk_27c[a1].mUnk_fdc)->func_0201a694(a2)->func_0201acf4(a3, a4);
 }
 

@@ -171,8 +171,8 @@ public:
     virtual ~CMenuLabel();
     void func_0201ab94(s32 a1, s32 a2, s32 a3, s32 a4);
     void func_0201ac14(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    void func_0201acb0(void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    u8 *func_0201acf4(void *a1, s32 a2);
+    void func_0201acb0(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    u8 *func_0201acf4(const void *a1, s32 a2);
     void func_0201ad20(s32 a1);
     void func_0201ad44(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     CMenuLabel *func_0201ad8c(s32 a1);
@@ -410,8 +410,8 @@ public:
     s32 func_02016538();
     void func_020165d8(s32 a1);
     s32 func_02016660();
-    void func_020167ac(s32 a1, s32 a2, void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-    u8 *func_02016808(s32 a1, s32 a2, void *a3, s32 a4);
+    void func_020167ac(s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+    u8 *func_02016808(s32 a1, s32 a2, const void *a3, s32 a4);
     void func_020168ac(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     s32 func_020169a8();
     s32 func_02016a28(class Unk020031ac *a1, s32 a2);

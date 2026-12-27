@@ -399,6 +399,6 @@ void CSubMap001Scene::func_ov011_020d1154() {
     s32 v10 = data_020b7954.func_0203f478(v3)->mUnk_1a;
     mUnk_14.func_02016878(0, 0x19, 0);
     mUnk_14.func_02016878(0, 0x1a, 0);
-    (&mUnk_14)->func_02016750(0, 0x19, (void *) (s32) msg->func_0200918c(0x100010a, v10), 0x34, 6, 7, 1, 0);
+    (&mUnk_14)->func_02016750(0, 0x19, msg->func_0200918c(0x100010a, v10), 0x34, 6, 7, 1, 0);
     (&mUnk_14)->func_02016750(0, 0x1a, (msg->func_0200918c(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
 }
