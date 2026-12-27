@@ -326,7 +326,7 @@ void EndLinkCallback(WirelessMessage *a0) {
 }
 
 s32 SetLinkIndicationCallback(void) {
-    if (WM_SetIndCallback((void (*)(WirelessMessage *)) LinkIndicationCallback) == 0) {
+    if (WM_SetIndCallback(LinkIndicationCallback) == 0) {
         return 1;
     }
     SetWirelessState(4);

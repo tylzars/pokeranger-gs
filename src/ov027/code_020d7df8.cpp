@@ -52,7 +52,7 @@ s32 UnkStruct_ov027_020d7db4::func_ov027_020d7e38() {
             StartWvr();
             break;
         case 1:
-            if (StartBeaconDownload(mUnk_08, (void (*)(s32)) func_ov027_020d7f98, (u32) mUnk_04) == 0) {
+            if (StartBeaconDownload(mUnk_08, func_ov027_020d7f98, (u32) mUnk_04) == 0) {
                 mUnk_0c = 0x19;
             } else {
                 mUnk_0c = 3;
