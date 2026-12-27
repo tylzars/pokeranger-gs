@@ -81,7 +81,7 @@ void WaterBackground::Release() {
 
 void WaterBackground::NopWaterBackground() {}
 
-static inline s32 Update_inline(long x, s32 sine, s32 amplitude) {
+static inline s32 GetWaveScrollX(long x, s32 sine, s32 amplitude) {
     return x + FX_Mul(sine, amplitude);
 }
 
@@ -110,7 +110,7 @@ void WaterBackground::Update() {
         s32 column = (i - 2) * 2;
         for (line = 0; line < 0xc0; line++) {
             mLineScrolls[mLineScrollIndex][line][column] =
-                Update_inline(x, FX_SinCosTable_[(angle >> 4) * 2], amplitude) >> 12;
+                GetWaveScrollX(x, FX_SinCosTable_[(angle >> 4) * 2], amplitude) >> 12;
             angle += wave->mAnglePerLine;
         }
     }
