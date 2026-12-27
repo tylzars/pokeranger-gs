@@ -18,4 +18,4 @@ public:
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
-s32 func_ov026_020d9bbc(void *a0);
+s32 func_ov026_020d9bbc(CMultiPlayLevelUpScene *a0);

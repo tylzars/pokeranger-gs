@@ -69,8 +69,8 @@ void CMultiPlayQuestSelectScene::func_ov026_020d0204() {
     } while (v1);
 }
 
-s32 func_ov026_020d023c(s32 a0) {
-    return ((UnkStruct_02016094 *) (a0 + 0x10))->func_02017a6c(0);
+s32 func_ov026_020d023c(CMultiPlayMenuScene *a0) {
+    return a0->mUnk_10.func_02017a6c(0);
 }
 
 void CMultiPlayScrollMenuScene::func_v25() {

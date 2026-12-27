@@ -262,7 +262,7 @@ void CMultiPlayQuestResultScene::func_v22() {
     a0->mUnk_10.func_02018354(0, func_02062760(a0->mUnk_23e4) + 0x138d, 0x4500, 0x4800, 0, 1, 0);
     a0->mUnk_253c.func_ov026_020ded98(a0, a0->mUnk_23c4, 1);
     a0->func_ov026_020e1730();
-    func_ov026_020e1d1c((s32) a0);
+    func_ov026_020e1d1c(a0);
     func_ov026_020e1dcc(a0);
     a0->func_ov026_020e1dd0();
     v2 = new CAnimatedDoubleDigitCounter(&a0->mUnk_10, 0, 0x14, 0x15, 0, a0->mUnk_23e0, 0x3c);
@@ -380,11 +380,11 @@ void CMultiPlayQuestResultScene::func_ov026_020e1cc4(s32 a1, s32 a2, s32 a3) {
     mUnk_25d8 = 0;
 }
 
-void func_ov026_020e1d1c(s32 a0) {
-    ((UnkStruct_02016094 *) (a0 + 0x10))->func_02016704(0, 1, 0, 0x1000115, -1, -1);
-    ((UnkStruct_02016094 *) (a0 + 0x10))->func_02016704(0, 6, 1, 0x1000115, -1, -1);
-    ((UnkStruct_02016094 *) (a0 + 0x10))->func_02016704(0, 7, 2, 0x1000115, -1, -1);
-    ((UnkStruct_02016094 *) (a0 + 0x10))->func_02016704(0, 8, 3, 0x1000115, -1, -1);
+void func_ov026_020e1d1c(CMultiPlayMenuScene *a0) {
+    a0->mUnk_10.func_02016704(0, 1, 0, 0x1000115, -1, -1);
+    a0->mUnk_10.func_02016704(0, 6, 1, 0x1000115, -1, -1);
+    a0->mUnk_10.func_02016704(0, 7, 2, 0x1000115, -1, -1);
+    a0->mUnk_10.func_02016704(0, 8, 3, 0x1000115, -1, -1);
 }
 
 void func_ov026_020e1dcc(void *a0) {}

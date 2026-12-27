@@ -166,7 +166,7 @@ void CMultiPlayQuestSelectScene::func_v24() {
         p->mUnk_00 = -1;
         p->mUnk_04 = -1;
     }
-    if (func_ov026_020d023c((s32) this) != 0) {
+    if (func_ov026_020d023c(this) != 0) {
         return;
     }
     if (func_v35() != 0) {

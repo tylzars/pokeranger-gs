@@ -397,7 +397,7 @@ void CMultiPlayQuestDictionaryScene::func_v24() {
         mUnk_2410 = 0;
     }
     func_ov026_020d3334();
-    if (func_ov026_020d023c((s32) this) == 0 && func_ov026_020d33d4() == 0) {
+    if (func_ov026_020d023c(this) == 0 && func_ov026_020d33d4() == 0) {
         func_ov026_020d3530(mUnk_10.func_0201692c(1));
     }
     func_ov026_020d3c94();

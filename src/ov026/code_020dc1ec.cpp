@@ -143,7 +143,7 @@ void CMultiPlayQuestSelectMemberScene::func_ov026_020dc3b0(struct Unkov026_020d2
     if (func_02062524() != 0) {
         return;
     }
-    if (func_ov026_020d023c((s32) this) != 0) {
+    if (func_ov026_020d023c(this) != 0) {
         return;
     }
     if (a1 == 0) {
