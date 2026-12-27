@@ -353,8 +353,8 @@ _ZN21CMultiPlayCaptureInfo19func_ov026_020de274EP18UnkStruct_02016094i kind:func
 _ZN21CMultiPlayCaptureInfo19func_ov026_020de358Ev kind:function(arm,size=0x4) addr:0x020de358
 _ZN21CMultiPlayCaptureInfo19func_ov026_020de35cE18Unkov026_020de35cX kind:function(arm,size=0x3c) addr:0x020de35c
 _ZN21CMultiPlayCaptureInfo19func_ov026_020de398Ei kind:function(arm,size=0x14) addr:0x020de398
-_ZN17Unkov026_020de3ac19func_ov026_020de3acEi kind:function(arm,size=0x8) addr:0x020de3ac
-_Z19func_ov026_020de3b4i kind:function(arm,size=0x1c) addr:0x020de3b4
+_ZN21CMultiPlayCaptureInfo19func_ov026_020de3acEi kind:function(arm,size=0x8) addr:0x020de3ac
+_ZN21CMultiPlayCaptureInfo19func_ov026_020de3b4Ev kind:function(arm,size=0x1c) addr:0x020de3b4
 _ZN21CMultiPlayCaptureInfo19func_ov026_020de3d0Ev kind:function(arm,size=0x1c) addr:0x020de3d0
 _ZN21CMultiPlayCaptureInfo19func_ov026_020de3ecEv kind:function(arm,size=0xd4) addr:0x020de3ec
 _ZN21CMultiPlayCaptureInfo19func_ov026_020de4c0Ev kind:function(arm,size=0x14c) addr:0x020de4c0

@@ -84,7 +84,7 @@ CMultiPlaySealInfo::CMultiPlaySealInfo() : mUnk_04(0) {
     struct Unk020031ac *v1;
 
     v1 = mUnk_20.mUnk_00;
-    v2 = (Unk020031ac *) mUnk_60;
+    v2 = mUnk_20.mUnk_00 + 8;
     do {
         func_ov026_020d1f9c(v1);
         v1++;

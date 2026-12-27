@@ -127,12 +127,12 @@ void CMultiPlayCaptureInfo::func_ov026_020de398(s32 a1) {
     }
 }
 
-void Unkov026_020de3ac::func_ov026_020de3ac(s32 a1) {
+void CMultiPlayCaptureInfo::func_ov026_020de3ac(s32 a1) {
     mUnk_64 = a1;
 }
 
-s32 func_ov026_020de3b4(s32 a0) {
-    return func_ov026_020d1ff0((struct Unk020031ac *) (a0 + 0x1c)) > 0;
+s32 CMultiPlayCaptureInfo::func_ov026_020de3b4() {
+    return func_ov026_020d1ff0(mUnk_1c.mUnk_00) > 0;
 }
 
 void CMultiPlayCaptureInfo::func_ov026_020de3d0() {

@@ -588,6 +588,8 @@ public:
     void func_ov026_020de358();
     void func_ov026_020de35c(struct Unkov026_020de35cX a1);
     void func_ov026_020de398(s32 a1);
+    void func_ov026_020de3ac(s32 a1);
+    s32 func_ov026_020de3b4();
 
     /* 04 */ class UnkStruct_02016094 *mUnk_04;
     /* 08 */ class UnkStruct_020aa770 *mUnk_08;

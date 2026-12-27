@@ -120,7 +120,7 @@ void CMultiPlayQuestResultScene::func_ov026_020e0f3c(s32 a1, s32 a2) {
         }
     }
     mUnk_23c8 = v1;
-    ((Unkov026_020de3ac *) &mUnk_2484)->func_ov026_020de3ac(a2);
+    mUnk_2484.func_ov026_020de3ac(a2);
 }
 
 void CMultiPlayQuestResultScene::func_ov026_020e0f8c(struct Unkov026_020d201c a1) {
@@ -725,7 +725,7 @@ s32 CMultiPlayQuestResultScene::func_ov026_020e2b70() {
     CCommuDataManager *v1;
 
     v1 = (*&data_020b99f8);
-    if (mUnk_23c8 > 1 && func_ov026_020de3b4((s32) &mUnk_2484) != 0 && v1 && data_020b874c.mUnk_1194 == 0) {
+    if (mUnk_23c8 > 1 && mUnk_2484.func_ov026_020de3b4() != 0 && v1 && data_020b874c.mUnk_1194 == 0) {
         return 1;
     }
     return 0;

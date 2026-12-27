@@ -39,11 +39,11 @@ class CDemoActor : public CActor {
 public:
     class CDraw : public CDrawable {
     public:
-        CDraw(CActor *a1) : mUnk_0c((struct Unkov028_020d56c4B *) a1) {}
+        CDraw(CActor *a1) : mUnk_0c(a1) {}
         virtual s32 func_v2(s32 a1, struct Unk020031ac *a2);
         virtual void func_v3(IDrawableListener *a1);
 
-        /* 0c */ struct Unkov028_020d56c4B *mUnk_0c;
+        /* 0c */ CActor *mUnk_0c;
         /* 10 */ s32 mUnk_10;
         /* 14 */ s32 mUnk_14;
         /* 18 */ class CActorDLCell *mUnk_18;

@@ -106,6 +106,6 @@ s32 CDemoActor::CDraw::func_v2(s32 a1, struct Unk020031ac *a2) {
 void CDemoActor::CDraw::func_v3(IDrawableListener *a1) {
     CActor::CDrawImp *v1;
 
-    v1 = &((CActor *) mUnk_0c)->mUnk_148;
+    v1 = &mUnk_0c->mUnk_148;
     v1->func_v3(a1);
 }

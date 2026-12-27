@@ -142,14 +142,14 @@ void CDoubleScreenScene::func_ov025_020d03f4() {
     v1->func_0200ce88();
     v1->func_0200cee4(&v2->mUnk_04);
     v2->func_ov025_020d0788();
-    Unk020031ac old = *((Unk020031ac *) &v2->mUnk_04);
+    Unk020031ac old = v2->mUnk_04.mUnk_00;
     Unk020031ac tmp = old;
     if (mUnk_18 != 0) {
         tmp.mUnk_04 -= 0xc0000;
     }
-    *((Unk020031ac *) &v2->mUnk_04) = tmp;
+    v2->mUnk_04.mUnk_00 = tmp;
     v1->func_0200cf88();
-    *((Unk020031ac *) &v2->mUnk_04) = old;
+    v2->mUnk_04.mUnk_00 = old;
     v1->func_0200cef8();
     reg_G3_SWAP_BUFFERS = 1;
 }
