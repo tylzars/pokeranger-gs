@@ -24,49 +24,49 @@
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 
-Unk02008f0c data_020aa750;
+Fonts data_020aa750;
 
-Unk02008f0c::Unk02008f0c() : mUnk_00(0), mUnk_04(0) {}
+Fonts::Fonts() : mFontCount(0), mFonts(0) {}
 
-Unk02008f0c::~Unk02008f0c() {
-    if (mUnk_04) {
-        delete[] mUnk_04;
-        mUnk_04 = 0;
+Fonts::~Fonts() {
+    if (mFonts) {
+        delete[] mFonts;
+        mFonts = 0;
     }
 }
 
-void Unk02008f0c::func_02008f54(s32 a1) {
-    if (mUnk_04 != 0) {
+void Fonts::func_02008f54(s32 a1) {
+    if (mFonts != 0) {
         return;
     }
-    mUnk_04 = new Unk02008cdcZ[a1];
-    mUnk_00 = a1;
+    mFonts = new Unk02008cdcZ[a1];
+    mFontCount = a1;
 }
 
-void Unk02008f0c::func_02008f9c(s32 a1, s32 a2) {
-    LoadFontFile(&mUnk_04[a1], a2);
+void Fonts::func_02008f9c(s32 a1, s32 a2) {
+    LoadFontFile(&mFonts[a1], a2);
 }
 
-NNSG2dFont *Unk02008f0c::func_02008fb8(s32 a1) {
+NNSG2dFont *Fonts::func_02008fb8(s32 a1) {
     s32 v2;
 
-    for (v2 = 0; v2 < mUnk_00; v2++) {
-        if (a1 == mUnk_04[v2].mUnk_00) {
-            return &mUnk_04[v2].mUnk_1c;
+    for (v2 = 0; v2 < mFontCount; v2++) {
+        if (a1 == mFonts[v2].mUnk_00) {
+            return &mFonts[v2].mUnk_1c;
         }
     }
     return 0;
 }
 
-s32 Unk02008f0c::func_02009008(s32 a1) {
+s32 Fonts::func_02009008(s32 a1) {
     s32 v2;
     struct Unk02008cdcZ *v3;
     s32 v1;
 
-    v1 = mUnk_00;
+    v1 = mFontCount;
     v2 = 0;
     if (v1 > 0) {
-        v3 = mUnk_04;
+        v3 = mFonts;
         do {
             if (a1 == v3->mUnk_00) {
                 return v2;

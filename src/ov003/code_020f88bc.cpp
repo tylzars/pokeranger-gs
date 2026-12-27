@@ -107,7 +107,7 @@ s32 CCaptureActor::func_v25(Unk020031ac *a1, Unkov003_020eb170D *a2, s32 a3) {
     }
     Unkov003_020e16d0V sp0((const Unk020031ac &) mUnk_1d4);
     sp0.mUnk_08 = mUnk_1d4.mUnk_08;
-    return func_02003ca0(a1, (s32) a2, a3, (UnkS32x4 *) &sp0);
+    return IntersectSegmentCircle(a1, (s32) a2, a3, (UnkS32x4 *) &sp0);
 }
 
 void CCaptureActor::func_ov003_020f8dd4(s32 a1, s32 a2) {

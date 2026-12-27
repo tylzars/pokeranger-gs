@@ -172,17 +172,17 @@ void Unkov003_02119264::func_ov003_0211929c(Unk02009064 *a1) {
     mUnk_a8 = a1->func_02009370();
     data_020aa714.func_02008e30(0, 0, 0xc, 0x1000117);
     data_020aa714.func_02008e30(0, 1, 0xc, 0x1000117);
-    mUnk_00.func_02006544(3, 5, 1);
-    mUnk_00.func_v2(1);
-    mUnk_00.func_02006818(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
-    mUnk_4c.func_02006544(7, 5, 1);
-    mUnk_4c.func_v2(1);
-    mUnk_4c.func_02006818(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
+    mUnk_00.SetupBg(3, 5, 1);
+    mUnk_00.InitBoxes(1);
+    mUnk_00.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
+    mUnk_4c.SetupBg(7, 5, 1);
+    mUnk_4c.InitBoxes(1);
+    mUnk_4c.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
 }
 
 void Unkov003_02119264::func_ov003_021193dc() {
-    mUnk_00.func_0200650c();
-    mUnk_4c.func_0200650c();
+    mUnk_00.Release();
+    mUnk_4c.Release();
 }
 
 extern u8 data_ov003_0211dd6c[];
@@ -219,12 +219,12 @@ void Unkov003_02119264::func_ov003_021193f4(s32 a1) {
             return;
         }
         v8 = (mUnk_9c + 0xd0) & 0xf0;
-        mUnk_00.func_v8(0, 0, 0, v8, 0xf0, 0x10);
+        mUnk_00.ClearBoxArea(0, 0, 0, v8, 0xf0, 0x10);
         if (v7 >= mUnk_a4) {
             return;
         }
         v9 = mUnk_98->func_02009354(v7);
-        mUnk_00.func_v3(0, 0x80, v8, 1, v9, 1);
+        mUnk_00.PrintText(0, 0x80, v8, 1, v9, 1);
         return;
     }
     if (v4 >> 3 == v2 >> 3) {
@@ -236,13 +236,13 @@ void Unkov003_02119264::func_ov003_021193f4(s32 a1) {
     }
     v11 = (mUnk_9c + 0xd0) & 0xf0;
     v12 = &mUnk_4c;
-    v12->func_v8(0, 0, 0, v11, 0xf0, 0x10);
+    v12->ClearBoxArea(0, 0, 0, v11, 0xf0, 0x10);
     if (v10 >= mUnk_a4) {
         return;
     }
     v13 = mUnk_98->func_02009354(v10);
     v14 = &mUnk_4c;
-    v14->func_v3(0, 0x80, v11, 1, v13, 1);
+    v14->PrintText(0, 0x80, v11, 1, v13, 1);
 }
 
 void Unkov003_02119264::func_ov003_02119588() {

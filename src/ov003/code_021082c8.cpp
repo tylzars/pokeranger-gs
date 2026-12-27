@@ -120,10 +120,10 @@ void CSkyMenuState::func_ov003_02108424() {
     CSkyMenuState *menu = this;
     CBGText *v1;
 
-    menu->mUnk_b0.func_02006544(3, 5, 1);
+    menu->mUnk_b0.SetupBg(3, 5, 1);
     v1 = &menu->mUnk_b0;
-    v1->func_v2(1);
-    menu->mUnk_b0.func_02006818(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
+    v1->InitBoxes(1);
+    menu->mUnk_b0.InitBox(0, 0xd, 0x14, 0xb, 2, 0x1a, -1, 0, 0xc, 0x1000115, 0);
     menu->mUnk_300.mUnk_00 = 3;
     menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_04, 0x2519, 0);
     menu->mUnk_300.func_0200a8b8(&menu->mUnk_300.mUnk_3c, 0x251a, 0);
@@ -181,7 +181,7 @@ s32 CSkyMenuState::func_ov003_02108580() {
     d = &data_020aa770;
     a = mUnk_10;
     for (s32 i = 0; i < mUnk_0c; i++) {
-        mUnk_b0.func_v3(0, 0, i * 16 + 1, 1, d->func_0200918c(0x100010a, a[i].mUnk_04), 0);
+        mUnk_b0.PrintText(0, 0, i * 16 + 1, 1, d->func_0200918c(0x100010a, a[i].mUnk_04), 0);
     }
     b = 0x2000;
     c = 0x100;
@@ -224,8 +224,8 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
             b = mUnk_fc;
             switch (func_ov003_02109000()) {
                 case 1:
-                    mUnk_b0.func_v3(0, 0, mUnk_fc * 16 + 1, 5,
-                                    data_020aa770.func_0200918c(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
+                    mUnk_b0.PrintText(0, 0, mUnk_fc * 16 + 1, 5,
+                                      data_020aa770.func_0200918c(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
                     mUnk_978 = 20;
                     mUnk_04 = 7;
                     break;
@@ -251,7 +251,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
             break;
         case 6:
             if (func_ov003_0210919c(mUnk_0c << 4, 0, 10) == 1) {
-                mUnk_b0.func_v7(0, 0);
+                mUnk_b0.ClearBox(0, 0);
                 mUnk_08 &= ~6;
                 p1->mUnk_23b4 = -1;
                 mUnk_04 = 3;
@@ -287,8 +287,8 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
                     p1->mUnk_1fd0.func_ov003_0210576c("descent");
                     mUnk_04 = 4;
                 } else {
-                    mUnk_b0.func_v3(0, 0, mUnk_fc * 16 + 1, 1,
-                                    data_020aa770.func_0200918c(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
+                    mUnk_b0.PrintText(0, 0, mUnk_fc * 16 + 1, 1,
+                                      data_020aa770.func_0200918c(0x100010a, mUnk_10[mUnk_fc].mUnk_04), 0);
                     mUnk_968 = 0;
                     mUnk_04 = 9;
                 }
@@ -323,7 +323,7 @@ void CSkyMenuState::func_v5(CSkyContext *a1) {
     reg_G2_BG3OFS = 0;
     GX_SetVisibleWnd(0);
     GX_SetVisiblePlane(func_ov003_02108c90_inline() & ~8);
-    mUnk_b0.func_0200650c();
+    mUnk_b0.Release();
     mUnk_300.func_0200a8f0();
     for (s32 i = 0; i < 2; i++) {
         mUnk_100[i].func_0200abfc();

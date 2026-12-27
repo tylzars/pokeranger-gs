@@ -18,6 +18,7 @@
 #include "code_020d0c84.h"
 #include "ov027/code_020db65c.h"
 #include "main/code_020620e8.h"
+#include "main/code_02005188.h"
 
 UnkStruct_ov027_020d68c0::UnkStruct_ov027_020d68c0(CRangerNetScene *a1) {
     mUnk_00 = a1;
@@ -450,7 +451,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
             break;
         }
         case 4:
-            if ((mUnk_00->func_ov027_020de128() & 0x80) != 0) {
+            if ((mUnk_00->func_ov027_020de128() & BACKUP_RESULT_ERROR) != 0) {
                 mUnk_11e = 0x16;
                 return;
             }
@@ -468,7 +469,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
             mUnk_11e = 0x14;
             break;
         case 0xd:
-            if ((mUnk_00->func_ov027_020de128() & 0x80) != 0) {
+            if ((mUnk_00->func_ov027_020de128() & BACKUP_RESULT_ERROR) != 0) {
                 mUnk_11e = 0x16;
             } else {
                 mUnk_11e = 0x10;
@@ -479,11 +480,11 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
             if (v1 == 0) {
                 return;
             }
-            if (v1 == 2) {
+            if (v1 == BACKUP_RESULT_PAUSED) {
                 StartLinkSend(mUnk_30, 4, 2);
                 mUnk_11e = 0x11;
                 mUnk_110 = 0xe10;
-            } else if ((v1 & 0x80) != 0) {
+            } else if ((v1 & BACKUP_RESULT_ERROR) != 0) {
                 mUnk_11e = 0x16;
             }
             break;
@@ -510,7 +511,7 @@ void UnkStruct_ov027_020d68c0::func_ov027_020d7130() {
             if (v1 == 0) {
                 return;
             }
-            if ((v1 & 0x80) != 0) {
+            if ((v1 & BACKUP_RESULT_ERROR) != 0) {
                 mUnk_11e = 0x16;
                 return;
             }

@@ -77,7 +77,7 @@ public:
     void func_02021840();
     void func_0201cfa4_se(s32 a1, s32 a2, s32 a3, s32 a4);
 
-    /* 00 */ struct Unk02005fc4Z *mUnk_00;
+    /* 00 */ struct SoundSystem *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;

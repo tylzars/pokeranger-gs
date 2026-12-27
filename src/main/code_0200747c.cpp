@@ -20,7 +20,7 @@
 #include "main/code_0201e2f0.h"
 #include "main/code_0201d73c.h"
 
-void func_0200747c(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7) {
+void func_0200747c(struct TextPrinter *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -31,19 +31,19 @@ void func_0200747c(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 
 
     v1 = a1->mUnk_08;
     v2 = a3;
-    a0->mUnk_20 = a5;
-    a0->mUnk_00 = a6;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = a1->mUnk_0c + a1->mUnk_04->mPRes->mLinefeed - 4;
+    a0->mColor = a5;
+    a0->mText = a6;
+    a0->mIsInserting = 0;
+    a0->mLineHeight = a1->mUnk_0c + a1->mUnk_04->mPRes->mLinefeed - 4;
     if (a7 != 0) {
-        v2 -= (v3 = NNSi_G2dFontGetStringWidth(a1->mUnk_04, a1->mUnk_08, a0->mUnk_00, 0)) % 2 + v3 / 2;
+        v2 -= (v3 = NNSi_G2dFontGetStringWidth(a1->mUnk_04, a1->mUnk_08, a0->mText, 0)) % 2 + v3 / 2;
     }
-    a0->mUnk_10 = v2;
-    a0->mUnk_14 = a4;
+    a0->mStartX = v2;
+    a0->mStartY = a4;
     v4 = a1->mUnk_04;
     v5 = v4->mCbCharSpliter;
-    a0->mUnk_18 = a0->mUnk_10;
-    a0->mUnk_1c = a0->mUnk_14;
+    a0->mPenX = a0->mStartX;
+    a0->mPenY = a0->mStartY;
     while (TRUE) {
         v6 = v5(a0);
         if (v6 != 0) {
@@ -70,59 +70,59 @@ void func_0200747c(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 
                         break;
                 }
             } else {
-                a0->mUnk_18 += NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v4, a0->mUnk_18, a0->mUnk_1c, a0->mUnk_20, v6);
-                a0->mUnk_18 += v1;
+                a0->mPenX += NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v4, a0->mPenX, a0->mPenY, a0->mColor, v6);
+                a0->mPenX += v1;
             }
             continue;
         }
-        if (a0->mUnk_08 == 0) {
+        if (a0->mIsInserting == 0) {
             break;
         }
-        a0->mUnk_08 = 0;
-        a0->mUnk_00 = a0->mUnk_04;
+        a0->mIsInserting = 0;
+        a0->mText = a0->mReturnText;
     }
 }
 
-void func_02007638(struct Unk0200747c *a0) {
-    a0->mUnk_18 = a0->mUnk_10;
-    a0->mUnk_1c = a0->mUnk_1c + a0->mUnk_0c;
-    a0->mUnk_00 = a0->mUnk_00 + 1;
+void func_02007638(struct TextPrinter *a0) {
+    a0->mPenX = a0->mStartX;
+    a0->mPenY = a0->mPenY + a0->mLineHeight;
+    a0->mText = a0->mText + 1;
 }
 
-void func_02007660(struct Unk0200747c *a0) {
+void func_02007660(struct TextPrinter *a0) {
     s32 v1;
 
-    a0->mUnk_18 = a0->mUnk_10;
-    v1 = a0->mUnk_1c + a0->mUnk_0c;
-    a0->mUnk_1c = v1;
-    a0->mUnk_1c = v1 + a0->mUnk_0c;
-    a0->mUnk_00 = a0->mUnk_00 + 1;
+    a0->mPenX = a0->mStartX;
+    v1 = a0->mPenY + a0->mLineHeight;
+    a0->mPenY = v1;
+    a0->mPenY = v1 + a0->mLineHeight;
+    a0->mText = a0->mText + 1;
 }
 
-void func_02007694(struct Unk0200747c *a0) {
-    a0->mUnk_00++;
+void func_02007694(struct TextPrinter *a0) {
+    a0->mText++;
     s32 b0[7] = {1, 3, 5, 7, 9, 11, 13};
-    a0->mUnk_20 = b0[*a0->mUnk_00 & 0xf];
-    a0->mUnk_00++;
-    a0->mUnk_00++;
+    a0->mColor = b0[*a0->mText & 0xf];
+    a0->mText++;
+    a0->mText++;
 }
 
-void func_020076f8(struct Unk0200747c *a0) {
-    a0->mUnk_00++;
-    a0->mUnk_00++;
-    a0->mUnk_04 = a0->mUnk_00;
-    a0->mUnk_00 = (u8 *) func_0205c3a4_inline7()->mUnk_04;
-    a0->mUnk_08 = 1;
+void func_020076f8(struct TextPrinter *a0) {
+    a0->mText++;
+    a0->mText++;
+    a0->mReturnText = a0->mText;
+    a0->mText = (u8 *) func_0205c3a4_inline7()->mUnk_04;
+    a0->mIsInserting = 1;
 }
 
-void func_02007734(struct Unk0200747c *a0) {
+void func_02007734(struct TextPrinter *a0) {
     s32 v1;
 
-    a0->mUnk_00++;
-    v1 = a0->func_02007af4(*a0->mUnk_00 & 0xf);
-    a0->mUnk_00++;
-    a0->mUnk_00++;
-    a0->mUnk_04 = a0->mUnk_00;
-    a0->mUnk_00 = (u8 *) data_020aa770.func_0200918c(0x100010c, v1);
-    a0->mUnk_08 = 1;
+    a0->mText++;
+    v1 = a0->func_02007af4(*a0->mText & 0xf);
+    a0->mText++;
+    a0->mText++;
+    a0->mReturnText = a0->mText;
+    a0->mText = (u8 *) data_020aa770.func_0200918c(0x100010c, v1);
+    a0->mIsInserting = 1;
 }

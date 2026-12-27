@@ -19,6 +19,7 @@
 #include "ov026/code_020dfd28.h"
 #include "ov026/code_020e08a0.h"
 #include "gx_inlines.h"
+#include "main/code_02005e20.h"
 
 struct Unk020b9a00 {
     /* 00 */ s32 mUnk_00;
@@ -107,7 +108,7 @@ void CCommuScene::LoadResource() {
     s32 v2;
     s32 v4;
 
-    func_02005f88(1);
+    SetPowerManageMode(POWER_MANAGE_LCD_OFF);
     v1 = gBinaryFileLoadManage;
     v2 = v1->mIsAsync;
     v1->SetAsync(0, "CommuScene.cpp", 0xf3, __FUNCTION__);
@@ -138,7 +139,7 @@ void CCommuScene::ReleaseResource() {
     if (v1) {
         v1->func_v4();
     }
-    func_02005f88(0);
+    SetPowerManageMode(POWER_MANAGE_SLEEP);
 }
 
 s32 CCommuScene::func_v2() {

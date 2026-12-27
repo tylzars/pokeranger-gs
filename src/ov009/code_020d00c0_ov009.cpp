@@ -177,7 +177,7 @@ void CDictionaryScene::LoadResource() {
     mUnk_20.func_02016d6c(0, 9, 0);
     mUnk_20.func_02016e40(0, 4, 0xe0, 0x12);
     mUnk_25a0 = new COBJText();
-    mUnk_25a0->func_v2(0xa);
+    mUnk_25a0->InitBoxes(0xa);
     func_ov009_020d29cc(0x13b3);
     mUnk_20.func_02017c64(0);
     data_020b61b0.func_020225a0(0);
@@ -245,7 +245,7 @@ s32 CDictionaryScene::func_v2() {
 
 void CDictionaryScene::func_v3() {
     for (s32 i = 0; i < mUnk_259c; i++) {
-        mUnk_25a0->func_v10(i);
+        mUnk_25a0->ArrangeBox(i);
     }
     mUnk_20.func_020182e8();
 }
@@ -1020,7 +1020,7 @@ void CDictionaryScene::func_ov009_020d2a44() {
 }
 
 void CDictionaryScene::func_ov009_020d2ae8(s32 a1, s32 a2, const char *a3, s32 a4, s32 a5) {
-    s32 b = mUnk_25a0->func_v6(0x1000115, (void *) a3);
+    s32 b = mUnk_25a0->GetStringWidth(0x1000115, (void *) a3);
     s32 e = b / 8 + 2;
     s32 d;
     s32 c = mUnk_259c;
@@ -1028,20 +1028,20 @@ void CDictionaryScene::func_ov009_020d2ae8(s32 a1, s32 a2, const char *a3, s32 a
 
     func_02006de4(mUnk_25a0, c, 1, mUnk_2594, e, 3, a1, a2, mUnk_2598, -1, 0, 0xe, 0x1000115, 0, 0);
     mUnk_2594 += mUnk_25a0->mUnk_0c[c].mUnk_0c << 3;
-    struct Unk0200696cB *f = &mUnk_25a0->mUnk_08[c];
-    mUnk_2598 += f->mUnk_30 * f->mUnk_34;
+    struct TextBox *f = &mUnk_25a0->mUnk_08[c];
+    mUnk_2598 += f->mWidth * f->mHeight;
     mUnk_259c++;
-    mUnk_25a0->func_v7(c, 0);
-    mUnk_25a0->func_v3(c, b / 2 + 5, 3, a4, a3, 1);
+    mUnk_25a0->ClearBox(c, 0);
+    mUnk_25a0->PrintText(c, b / 2 + 5, 3, a4, a3, 1);
     if (a5 == 0) {
         return;
     }
     func_02006de4(mUnk_25a0, d, 1, mUnk_2594, e, 3, a1, a2, mUnk_2598, -1, 0, 0xe, 0x1000115, 0, 0);
     mUnk_2594 += mUnk_25a0->mUnk_0c[d].mUnk_0c << 3;
     f = &mUnk_25a0->mUnk_08[d];
-    mUnk_2598 += f->mUnk_30 * f->mUnk_34;
+    mUnk_2598 += f->mWidth * f->mHeight;
     mUnk_259c++;
-    mUnk_25a0->func_v7(d, 0);
-    mUnk_25a0->func_v8(d, 2, 0, 0, b + 8, 0x14);
-    mUnk_25a0->func_v8(d, 1, 2, 2, b + 4, 0x10);
+    mUnk_25a0->ClearBox(d, 0);
+    mUnk_25a0->ClearBoxArea(d, 2, 0, 0, b + 8, 0x14);
+    mUnk_25a0->ClearBoxArea(d, 1, 2, 2, b + 4, 0x10);
 }

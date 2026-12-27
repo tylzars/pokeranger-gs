@@ -29,6 +29,7 @@
 #include "ov027/code_020db65c.h"
 #include "code_020d1654.h"
 #include "code_0208e2dc.h"
+#include "main/code_02005188.h"
 
 UnkStruct_ov027_020d7db4::~UnkStruct_ov027_020d7db4() {
     if (mUnk_04 != 0) {
@@ -229,7 +230,7 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
             mUnk_00->mUnk_1ac4 = 0xb;
             break;
         case 5:
-            if (mUnk_3b8->func_ov027_020de128() & 0x80) {
+            if (mUnk_3b8->func_ov027_020de128() & BACKUP_RESULT_ERROR) {
                 mUnk_00->mUnk_1ac4 = 0xd;
                 EndShare();
             } else if (IsAidConnected(0) != 0 && mUnk_3c8 == 0) {
@@ -243,10 +244,10 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
         case 6:
             if (IsAidConnected(0) != 0) {
                 v2 = mUnk_3b8->func_ov027_020de128();
-                if (v2 == 2) {
+                if (v2 == BACKUP_RESULT_PAUSED) {
                     RequestSync(0x93);
                     mUnk_00->mUnk_1ac4 = 7;
-                } else if (v2 & 0x80) {
+                } else if (v2 & BACKUP_RESULT_ERROR) {
                     mUnk_00->mUnk_1ac4 = 0xd;
                     EndShare();
                 }
@@ -263,7 +264,7 @@ s32 UnkStruct_ov027_020d801c::func_ov027_020d8110() {
         case 8:
             v2 = mUnk_3b8->func_ov027_020de128();
             if (v2 != 0) {
-                if (v2 & 0x80) {
+                if (v2 & BACKUP_RESULT_ERROR) {
                     mUnk_00->mUnk_1ac4 = 0xd;
                     EndShare();
                 } else {

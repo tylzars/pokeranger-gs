@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02022000.h"
 #include "mi_memory.h"
-struct UnkStruct_02004304;
+struct BackupManager;
 
 class CMultiPlayMenuScene;
 struct Unk020628b4;
@@ -50,7 +50,7 @@ struct Unk020628b4 {
     /* 0034 */ u8 pad_34[0x3fcc];
     /* 4000 */ u16 mUnk_4000;
     /* 4002 */ u8 pad_4002[0x2];
-    /* 4004 */ struct UnkStruct_02004304 *mUnk_4004;
+    /* 4004 */ struct BackupManager *mUnk_4004;
 };
 
 extern Unk020628b4 data_020bd52c;

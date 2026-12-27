@@ -67,7 +67,7 @@ Unk020628b4::Unk020628b4() {
 }
 
 Unk020628b4::~Unk020628b4() {
-    struct UnkStruct_02004304 *v1;
+    struct BackupManager *v1;
 
     v1 = mUnk_4004;
     if (v1 != 0) {
@@ -77,8 +77,8 @@ Unk020628b4::~Unk020628b4() {
 }
 
 void Unk020628b4::func_02062904() {
-    struct UnkStruct_02004304 *v1;
-    struct UnkStruct_02004304 *v2;
+    struct BackupManager *v1;
+    struct BackupManager *v2;
 
     MI_CpuFill8(&data_020bd52c, 0, 0x4000);
     v1 = mUnk_4004;
@@ -86,13 +86,13 @@ void Unk020628b4::func_02062904() {
         delete v1;
         mUnk_4004 = 0;
     }
-    v2 = new UnkStruct_02004304(1);
+    v2 = new BackupManager(1);
     mUnk_4004 = v2;
     func_020629b8();
 }
 
 void Unk020628b4::func_0206297c() {
-    struct UnkStruct_02004304 *v1;
+    struct BackupManager *v1;
 
     v1 = mUnk_4004;
     if (v1 == 0) {
@@ -113,13 +113,13 @@ s32 Unk020628b4::func_020629c8(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            mUnk_4004->func_02004560((a1 + 2));
+            mUnk_4004->StartSave((a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:
-            v2 = mUnk_4004->func_0200472c();
+            v2 = mUnk_4004->Update();
             if (v2 != 0) {
-                if ((v2 & 0x80) == 0) {
+                if ((v2 & BACKUP_RESULT_ERROR) == 0) {
                     mUnk_4000 = 2;
                     return 1;
                 }
@@ -139,23 +139,23 @@ s32 Unk020628b4::func_02062a58(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            mUnk_4004->func_020045e8((a1 + 2));
+            mUnk_4004->StartFullLoad((a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:
-            v2 = mUnk_4004->func_0200472c();
+            v2 = mUnk_4004->Update();
             if (v2 != 0) {
-                if ((v2 & 0x80) == 0) {
+                if ((v2 & BACKUP_RESULT_ERROR) == 0) {
                     func_020629b8();
                     return 1;
                 }
                 func_020629b8();
-                v3 = v2 & ~0x80;
+                v3 = v2 & ~BACKUP_RESULT_ERROR;
                 switch (v3) {
                     case 0:
-                    case 1:
-                    case 2:
-                    case 3:
+                    case BACKUP_ERROR_OPEN:
+                    case BACKUP_ERROR_HEADER_READ_START:
+                    case BACKUP_ERROR_HEADER_READ:
                         return -2;
                     default:
                         return -1;
@@ -173,13 +173,13 @@ s32 Unk020628b4::func_02062b04(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            mUnk_4004->func_0200468c((a1 + 2));
+            mUnk_4004->StartErase((a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:
-            v2 = mUnk_4004->func_0200472c();
+            v2 = mUnk_4004->Update();
             if (v2 != 0) {
-                if ((v2 & 0x80) == 0) {
+                if ((v2 & BACKUP_RESULT_ERROR) == 0) {
                     func_020629b8();
                     return 1;
                 }
@@ -199,25 +199,25 @@ s32 Unk020628b4::func_02062b88(s32 a1) {
     v1 = mUnk_4000;
     switch (v1) {
         case 0:
-            mUnk_4004->func_02004718((a1 + 2));
+            mUnk_4004->StartHeaderCheck((a1 + 2));
             mUnk_4000 = 1;
             break;
         case 1:
-            v2 = mUnk_4004->func_0200472c();
+            v2 = mUnk_4004->Update();
             if (v2 != 0) {
-                if ((v2 & 0x80) == 0) {
+                if ((v2 & BACKUP_RESULT_ERROR) == 0) {
                     func_020629b8();
                     return 1;
                 }
                 func_020629b8();
-                v3 = v2 & ~0x80;
+                v3 = v2 & ~BACKUP_RESULT_ERROR;
                 switch (v3) {
                     case 0:
-                    case 1:
-                    case 2:
-                    case 3:
+                    case BACKUP_ERROR_OPEN:
+                    case BACKUP_ERROR_HEADER_READ_START:
+                    case BACKUP_ERROR_HEADER_READ:
                         return -2;
-                    case 0xb:
+                    case BACKUP_ERROR_DATA_CHECKSUM:
                         return -3;
                 }
                 return -1;

@@ -406,7 +406,7 @@ void CMultiPlayMenuScene::func_020626e8(s32 a1) {
     MIi_CpuCopy16(&b0, (void *) HW_DB_BG_PLTT, 2);
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
-    func_02005f88(0);
+    SetPowerManageMode(POWER_MANAGE_SLEEP);
     StopDmaSendPxiThenWaitForReset(0);
 }
 

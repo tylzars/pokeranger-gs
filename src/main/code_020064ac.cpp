@@ -44,164 +44,165 @@
 
 extern "C" void InitStrmHandle(u8 *a0);
 
-CBGText::CBGText() : mUnk_08(8) {}
+CBGText::CBGText() : mBg(8) {}
 
 CBGText::~CBGText() {
-    func_0200650c();
+    Release();
 }
 
-void CBGText::func_0200650c() {
-    struct Unk0200696cB *v1;
+void CBGText::Release() {
+    struct TextBox *boxes;
 
-    v1 = mUnk_04;
-    if (!v1) {
+    boxes = mBoxes;
+    if (!boxes) {
         return;
     }
-    delete[] v1;
-    mUnk_04 = 0;
+    delete[] boxes;
+    mBoxes = NULL;
 }
 
-void CBGText::func_02006544(s32 a1, s32 a2, s32 a3) {
-    void *v1;
-    u16 *v2;
-    u32 pl0;
-    u32 pl1;
-    u32 pl2;
-    u32 pl3;
-    u32 pl4;
-    u32 pl5;
-    u32 pl6;
-    u32 pl7;
+void CBGText::SetupBg(s32 bgNumber, s32 screenBase, s32 charBase) {
+    void *chars;
+    u16 *screen;
+    u32 planes0;
+    u32 planes1;
+    u32 planes2;
+    u32 planes3;
+    u32 planes4;
+    u32 planes5;
+    u32 planes6;
+    u32 planes7;
 
-    mUnk_08 = a1;
-    switch (a1) {
+    mBg = bgNumber;
+    switch (bgNumber) {
         case 0:
-            reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | (a2 << 8) | (a3 << 2);
-            pl0 = GX_GetVisiblePlane();
-            GX_SetVisiblePlane(pl0 | 1);
+            reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | (screenBase << 8) | (charBase << 2);
+            planes0 = GX_GetVisiblePlane();
+            GX_SetVisiblePlane(planes0 | 1);
             break;
         case 1:
-            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (a2 << 8) | (a3 << 2);
-            pl1 = GX_GetVisiblePlane();
-            GX_SetVisiblePlane(pl1 | 2);
+            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (screenBase << 8) | (charBase << 2);
+            planes1 = GX_GetVisiblePlane();
+            GX_SetVisiblePlane(planes1 | 2);
             break;
         case 2:
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (a2 << 8) | (a3 << 2);
-            pl2 = GX_GetVisiblePlane();
-            GX_SetVisiblePlane(pl2 | 4);
+            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (screenBase << 8) | (charBase << 2);
+            planes2 = GX_GetVisiblePlane();
+            GX_SetVisiblePlane(planes2 | 4);
             break;
         case 3:
-            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (a2 << 8) | (a3 << 2);
-            pl3 = GX_GetVisiblePlane();
-            GX_SetVisiblePlane(pl3 | 8);
+            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (screenBase << 8) | (charBase << 2);
+            planes3 = GX_GetVisiblePlane();
+            GX_SetVisiblePlane(planes3 | 8);
             break;
         case 4:
-            reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | (a2 << 8) | (a3 << 2);
-            pl4 = GXS_GetVisiblePlane();
-            GXS_SetVisiblePlane(pl4 | 1);
+            reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | (screenBase << 8) | (charBase << 2);
+            planes4 = GXS_GetVisiblePlane();
+            GXS_SetVisiblePlane(planes4 | 1);
             break;
         case 5:
-            reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | (a2 << 8) | (a3 << 2);
-            pl5 = GXS_GetVisiblePlane();
-            GXS_SetVisiblePlane(pl5 | 2);
+            reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | (screenBase << 8) | (charBase << 2);
+            planes5 = GXS_GetVisiblePlane();
+            GXS_SetVisiblePlane(planes5 | 2);
             break;
         case 6:
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (a2 << 8) | (a3 << 2);
-            pl6 = GXS_GetVisiblePlane();
-            GXS_SetVisiblePlane(pl6 | 4);
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (screenBase << 8) | (charBase << 2);
+            planes6 = GXS_GetVisiblePlane();
+            GXS_SetVisiblePlane(planes6 | 4);
             break;
         case 7:
-            reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | (a2 << 8) | (a3 << 2);
-            pl7 = GXS_GetVisiblePlane();
-            GXS_SetVisiblePlane(pl7 | 8);
+            reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | (screenBase << 8) | (charBase << 2);
+            planes7 = GXS_GetVisiblePlane();
+            GXS_SetVisiblePlane(planes7 | 8);
             break;
     }
-    v1 = func_02006b38(mUnk_08);
-    v2 = func_02006bac(mUnk_08);
-    MIi_CpuClearFast(0, v1, 0x20);
-    MIi_CpuClearFast(0, v2, 0x800);
+    chars = func_02006b38(mBg);
+    screen = func_02006bac(mBg);
+    MIi_CpuClearFast(0, chars, 0x20);
+    MIi_CpuClearFast(0, screen, 0x800);
 }
 
-void CBGText::func_v2(s32 a1) {
-    if (mUnk_04 != 0) {
+void CBGText::InitBoxes(s32 count) {
+    if (mBoxes != NULL) {
         return;
     }
-    mUnk_04 = new struct Unk0200696cB[a1];
-    mUnk_14 = a1;
+    mBoxes = new struct TextBox[count];
+    mBoxCount = count;
 }
 
-static inline void func_02006818_inline0(struct Unk0200696cB *e, s32 x, s32 y) {
-    e->mUnk_30 = x;
-    e->mUnk_34 = y;
+static inline void InitBox_inline0(struct TextBox *e, s32 x, s32 y) {
+    e->mWidth = x;
+    e->mHeight = y;
 }
 
-static inline void func_02006818_inline1(struct Unk0200696cB *e, s32 x, s32 y) {
-    e->mUnk_28 = x;
-    e->mUnk_2c = y;
+static inline void InitBox_inline1(struct TextBox *e, s32 x, s32 y) {
+    e->mX = x;
+    e->mY = y;
 }
 
-static inline void func_02006818_inline2(struct Unk0200696cB *e, NNSG2dFont *font, s32 a, s32 b) {
-    e->mUnk_18.mUnk_00 = &e->mUnk_00;
-    e->mUnk_18.mUnk_04 = font;
-    e->mUnk_18.mUnk_08 = a;
-    e->mUnk_18.mUnk_0c = b;
+static inline void InitBox_inline2(struct TextBox *e, NNSG2dFont *font, s32 a, s32 b) {
+    e->mTextCanvas.mUnk_00 = &e->mCharCanvas;
+    e->mTextCanvas.mUnk_04 = font;
+    e->mTextCanvas.mUnk_08 = a;
+    e->mTextCanvas.mUnk_0c = b;
 }
 
-void CBGText::func_02006818(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
-    if (a1 >= mUnk_14) {
+void CBGText::InitBox(s32 index, s32 width, s32 height, s32 x, s32 y, s32 charNo, s32 charSpacing, s32 lineSpacing,
+                      s32 palette, s32 fontId, s32 color) {
+    if (index >= mBoxCount) {
         return;
     }
-    __typeof__(data_020aa750) *d = &data_020aa750;
-    if (d->func_02009008(a10) < 2) {
-        mUnk_04[a1].mUnk_38 = 0;
+    __typeof__(data_020aa750) *fonts = &data_020aa750;
+    if (fonts->func_02009008(fontId) < 2) {
+        mBoxes[index].mVertical = FALSE;
     } else {
-        mUnk_04[a1].mUnk_38 = 1;
+        mBoxes[index].mVertical = TRUE;
     }
-    u8 *v5 = (u8 *) func_02006b38(mUnk_08);
-    func_02006818_inline0(&mUnk_04[a1], a2, a3);
-    func_02006818_inline1(&mUnk_04[a1], a4, a5);
-    NNS_G2dCharCanvasInitForBG(&mUnk_04[a1], v5 + (a6 << 5), mUnk_04[a1].mUnk_30, mUnk_04[a1].mUnk_34, 4);
-    func_02006818_inline2(&mUnk_04[a1], d->func_02008fb8(a10), a7, a8);
-    struct Unk0200696cB *e = &mUnk_04[a1];
-    NNS_G2dMapScrToCharText(func_02006bac(mUnk_08), e->mUnk_30, e->mUnk_34, e->mUnk_28, e->mUnk_2c, 0x20, a6, a9);
-    func_v7(a1, a11);
+    u8 *chars = (u8 *) func_02006b38(mBg);
+    InitBox_inline0(&mBoxes[index], width, height);
+    InitBox_inline1(&mBoxes[index], x, y);
+    NNS_G2dCharCanvasInitForBG(&mBoxes[index], chars + (charNo << 5), mBoxes[index].mWidth, mBoxes[index].mHeight, 4);
+    InitBox_inline2(&mBoxes[index], fonts->func_02008fb8(fontId), charSpacing, lineSpacing);
+    struct TextBox *box = &mBoxes[index];
+    NNS_G2dMapScrToCharText(func_02006bac(mBg), box->mWidth, box->mHeight, box->mX, box->mY, 0x20, charNo, palette);
+    ClearBox(index, color);
 }
 
-void CBGText::func_v3(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6) {
-    Unk0200696cB *v1;
+void CBGText::PrintText(s32 index, s32 left, s32 top, s32 color, const void *text, s32 centered) {
+    TextBox *box;
 
-    if (a1 >= mUnk_14) {
+    if (index >= mBoxCount) {
         return;
     }
-    v1 = &mUnk_04[a1];
-    if (v1->mUnk_38 == 0) {
-        func_0200747c(&mUnk_18, &v1->mUnk_18, v1->mUnk_30 << 3, a2, a3, a4, (u8 *) a5, a6);
+    box = &mBoxes[index];
+    if (box->mVertical == FALSE) {
+        func_0200747c(&mPrinter, &box->mTextCanvas, box->mWidth << 3, left, top, color, (u8 *) text, centered);
         return;
     }
-    func_020077f4(&mUnk_18, &v1->mUnk_18, v1->mUnk_34 << 3, a2, a3, a4, (u8 *) a5, a6);
+    func_020077f4(&mPrinter, &box->mTextCanvas, box->mHeight << 3, left, top, color, (u8 *) text, centered);
 }
 
-void CBGText::func_v4(s32 a1, s32 a2, s32 a3, s32 a4, const void *a5, s32 a6, s32 a7) {
-    if (a1 >= mUnk_14) {
+void CBGText::PrintChar(s32 index, s32 left, s32 top, s32 color, const void *text, s32 charIndex, s32 centered) {
+    if (index >= mBoxCount) {
         return;
     }
-    mUnk_18.func_020078f0(&mUnk_04[a1].mUnk_18, a2, a3, a4, (const s8 *) a5, a6, a7);
+    mPrinter.func_020078f0(&mBoxes[index].mTextCanvas, left, top, color, (const s8 *) text, charIndex, centered);
 }
 
-u8 *CBGText::func_v5(s32 a1, const void *a2, s32 a3) {
-    return mUnk_18.func_02007a30(&mUnk_04[a1].mUnk_18, (const s8 *) a2, a3);
+u8 *CBGText::GetChar(s32 index, const void *text, s32 charIndex) {
+    return mPrinter.func_02007a30(&mBoxes[index].mTextCanvas, (const s8 *) text, charIndex);
 }
 
-s32 CBGText::func_v6(s32 a1, void *a2) {
-    return NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(a1), 0, (u8 *) a2, 0);
+s32 CBGText::GetStringWidth(s32 fontId, void *text) {
+    return NNSi_G2dFontGetStringWidth(data_020aa750.func_02008fb8(fontId), 0, (u8 *) text, NULL);
 }
 
-void CBGText::func_v7(s32 a1, s32 a2) {
-    struct Unk0200696cB *v1;
+void CBGText::ClearBox(s32 index, s32 color) {
+    struct TextBox *box;
 
-    if (a1 >= mUnk_14) {
+    if (index >= mBoxCount) {
         return;
     }
-    v1 = &mUnk_04[a1];
-    v1->mUnk_00.mVtable->mPClear(&v1->mUnk_00, a2);
+    box = &mBoxes[index];
+    box->mCharCanvas.mVtable->mPClear(&box->mCharCanvas, color);
 }

@@ -131,7 +131,7 @@ void CMultiPlayQuestDictionaryScene::func_v22() {
     mUnk_10.func_02018354(0, 0x1389, 0x3000, 0x800, 0, 1, 0);
     v1 = new COBJText();
     mUnk_2474 = v1;
-    mUnk_2474->func_v2(0xa);
+    mUnk_2474->InitBoxes(0xa);
     data_020aa714.func_02008e30(1, 1, 0xe, 0x1000117);
     data_020aa714.func_02008e30(1, 1, 0xf, 0x1000116);
     func_ov026_020d289c();
@@ -376,7 +376,7 @@ void CMultiPlayQuestDictionaryScene::func_v3() {
     s32 v1;
 
     for (v1 = 0; v1 < mUnk_2480; v1++) {
-        mUnk_2474->func_v10(v1);
+        mUnk_2474->ArrangeBox(v1);
     }
     CMultiPlayMenuScene::func_v3();
 }
@@ -759,10 +759,10 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3e60(s32 a1, s32 a2, s32 a3,
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk0200696cB *v7;
+    struct TextBox *v7;
     COBJText *v8;
     COBJText *v9;
-    struct Unk0200696cB *v10;
+    struct TextBox *v10;
     COBJText *v11;
     s32 v12;
     COBJText *v13;
@@ -770,7 +770,7 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3e60(s32 a1, s32 a2, s32 a3,
     COBJText *v15;
 
     v1 = mUnk_2474;
-    v2 = v1->func_v6(0x1000115, (void *) a3);
+    v2 = v1->GetStringWidth(0x1000115, (void *) a3);
     s32 v3 = mUnk_2480;
     v4 = v2 / 8 + 2;
     v5 = mUnk_247c;
@@ -778,26 +778,26 @@ void CMultiPlayQuestDictionaryScene::func_ov026_020d3e60(s32 a1, s32 a2, s32 a3,
     func_02006de4(mUnk_2474, v3, 1, mUnk_2478, v4, 3, a1, a2, v5, -1, 0, 0xe, 0x1000115, 0, 0);
     mUnk_2478 = mUnk_2478 + (mUnk_2474->mUnk_0c[v3].mUnk_0c << 3);
     v7 = &mUnk_2474->mUnk_08[v3];
-    mUnk_247c = v7->mUnk_30 * v7->mUnk_34 + mUnk_247c;
+    mUnk_247c = v7->mWidth * v7->mHeight + mUnk_247c;
     mUnk_2480 = mUnk_2480 + 1;
     v8 = mUnk_2474;
-    v8->func_v7(v3, 0);
+    v8->ClearBox(v3, 0);
     v9 = mUnk_2474;
-    v9->func_v3(v3, v2 / 2 + 5, 3, a4, (void *) a3, 1);
+    v9->PrintText(v3, v2 / 2 + 5, 3, a4, (void *) a3, 1);
     if (a5 == 0) {
         return;
     }
     func_02006de4(mUnk_2474, v6, 1, mUnk_2478, v4, 3, a1, a2, mUnk_247c, -1, 0, 0xe, 0x1000115, 0, 0);
     mUnk_2478 = mUnk_2478 + (mUnk_2474->mUnk_0c[v6].mUnk_0c << 3);
     v10 = &mUnk_2474->mUnk_08[v6];
-    mUnk_247c = v10->mUnk_30 * v10->mUnk_34 + mUnk_247c;
+    mUnk_247c = v10->mWidth * v10->mHeight + mUnk_247c;
     mUnk_2480 = mUnk_2480 + 1;
     v11 = mUnk_2474;
-    v11->func_v7(v6, 0);
+    v11->ClearBox(v6, 0);
     v12 = v2 + 8;
     v13 = mUnk_2474;
-    v13->func_v8(v6, 2, 0, 0, v12, 0x14);
+    v13->ClearBoxArea(v6, 2, 0, 0, v12, 0x14);
     v14 = v2 + 4;
     v15 = mUnk_2474;
-    v15->func_v8(v6, 1, 2, 2, v14, 0x10);
+    v15->ClearBoxArea(v6, 1, 2, 2, v14, 0x10);
 }

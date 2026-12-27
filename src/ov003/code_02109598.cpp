@@ -64,7 +64,7 @@ void CSkyCaptureAddBrowserState::func_v0(CStaffrollContext *p1) {
     mUnk_90 = v2;
     v3 = new COBJText;
     mUnk_94 = v3;
-    v3->func_v2(1);
+    v3->InitBoxes(1);
     mUnk_0c = 0;
     mUnk_16 = 1;
     mUnk_17 = 0;
@@ -117,7 +117,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
                 }
                 data_020b4da4.func_0201cccc(0x10000e9, 0x26, 0, 1, 0, 0, 1, 0);
                 func_02006de4(mUnk_94, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-                mUnk_94->func_v3(0, 0x40, 0, 9, data_020aa770.func_0200918c(0x10000e9, 0x23), 1);
+                mUnk_94->PrintText(0, 0x40, 0, 9, data_020aa770.func_0200918c(0x10000e9, 0x23), 1);
                 func_ov003_02109744_inline(3);
                 a1->mUnk_23b0->func_ov003_020d41c8(2);
             }
@@ -204,7 +204,7 @@ void CSkyCaptureAddBrowserState::func_v4() {
     if (mUnk_10 == 0) {
         return;
     }
-    mUnk_94->func_v10(0);
+    mUnk_94->ArrangeBox(0);
 }
 
 void CSkyCaptureAddBrowserState::func_v3() {
@@ -219,7 +219,7 @@ void CSkyCaptureAddBrowserState::func_v3() {
     sp0.mUnk_04 = 0x10000;
     mUnk_90->func_0200b95c(reg_GX_DISPCNT & 0x300010, pD, &sp0);
     v1 = mUnk_94;
-    v1->func_v10(0);
+    v1->ArrangeBox(0);
 }
 
 CSkyCaptureAddBrowserState data_ov003_02126264;

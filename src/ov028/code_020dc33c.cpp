@@ -48,8 +48,8 @@ void Unkov028_020db9d8::func_ov028_020dc33c() {
     data_020aa714.func_02008e30(0, 1, 0xe, 0x1000117);
     data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
     v2 = new CBGText();
-    v2->func_02006544(2, 4, 1);
-    v2->func_v2(1);
+    v2->SetupBg(2, 4, 1);
+    v2->InitBoxes(1);
     struct Unkov028_020db9d8 *o = this;
     if ((o->mUnk_00 & 4) != 0) {
         v4 = data_ov028_020dc980;
@@ -63,9 +63,9 @@ void Unkov028_020db9d8::func_ov028_020dc33c() {
         } while (v5 < 3);
         v7 = func_ov028_020dc530(this, v2, data_ov028_020dc9b0, 6, 0xe0);
         func_ov028_020dbf40(sp20);
-        v2->func_02006818(0, 9, 3, 0x10, 9, v7, -1, 0, 0xe, 0x1000115, 0);
+        v2->InitBox(0, 9, 3, 0x10, 9, v7, -1, 0, 0xe, 0x1000115, 0);
         v8 = sp20;
-        v2->func_v3(0, 4, 3, 1, v8, 0);
+        v2->PrintText(0, 4, 3, 1, v8, 0);
     } else {
         func_ov028_020dc530(this, v2, data_ov028_020dc998, 3, 0xe0);
     }
@@ -124,11 +124,11 @@ s32 func_ov028_020dc530(Unkov028_020db9d8 *a0, CBGText *a1, const func_ov028_020
               << 1;
         v15 = (e[v8].mUnk_02 & 7) > 4 ? 3 : 2;
         if (e[v8].mUnk_00 == 0) {
-            (a1)->func_02006818(0, v12, v15, 0x10 - (v12 >> 1), e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
-            a1->func_v3(0, v12 << 2, e[v8].mUnk_02 & 7, e[v8].mUnk_06, v11, 1);
+            (a1)->InitBox(0, v12, v15, 0x10 - (v12 >> 1), e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
+            a1->PrintText(0, v12 << 2, e[v8].mUnk_02 & 7, e[v8].mUnk_06, v11, 1);
         } else {
-            (a1)->func_02006818(0, v12, v15, e[v8].mUnk_00 >> 3, e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
-            a1->func_v3(0, e[v8].mUnk_00 & 7, e[v8].mUnk_02 & 7, e[v8].mUnk_06, v11, 0);
+            (a1)->InitBox(0, v12, v15, e[v8].mUnk_00 >> 3, e[v8].mUnk_02 >> 3, a4, -1, 0, 0xe, 0x1000115, 0);
+            a1->PrintText(0, e[v8].mUnk_00 & 7, e[v8].mUnk_02 & 7, e[v8].mUnk_06, v11, 0);
         }
         a4 += v12 + (v12 << 1);
     }

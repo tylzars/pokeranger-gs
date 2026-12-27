@@ -13,7 +13,7 @@ struct UnkStruct_0200ab40;
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 #include "ov002/code_020d6408_types.h"
-struct UnkStruct_02004304;
+struct BackupManager;
 
 class CActor;
 class CRangerNetScene;
@@ -518,7 +518,7 @@ public:
     void func_ov027_020de13c();
     void func_ov027_020dec10();
 
-    /* 23c4 */ struct UnkStruct_02004304 *mUnk_23c4;
+    /* 23c4 */ struct BackupManager *mUnk_23c4;
     /* 23c8 */ s32 mUnk_23c8;
     /* 23cc */ s32 mUnk_23cc;
     /* 23d0 */ struct Unkov027_020dfef4 mUnk_23d0;

@@ -19,125 +19,126 @@ CBackupSync::CBackupSync() {
 
 CBackupSync::~CBackupSync() {}
 
-s32 CBackupSync::func_v2() {
+s32 CBackupSync::Open() {
     mUnk_14 = 0;
     mBackupPos = 0;
     mUnk_10 = 0;
     mRequest = 0;
-    CBackupBase::func_v2();
+    CBackupBase::Open();
 }
 
-s32 CBackupSync::func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) {
-    s32 p2 = (s32) a2;
-    if (mIsOpen == 0 && func_v2() == 0) {
+s32 CBackupSync::Write(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
+    s32 source = (s32) buffer;
+    if (mIsOpen == FALSE && Open() == 0) {
         return 0;
     }
     if (mRequest != 0) {
         return 0;
     }
-    mRequest = 2;
-    mUnk_14 = p2;
-    mBackupPos = a1;
-    mUnk_10 = a3;
+    mRequest = BACKUP_REQUEST_WRITE;
+    mUnk_14 = source;
+    mBackupPos = backupOffset;
+    mUnk_10 = size;
     return 1;
 }
 
-s32 CBackupSync::func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) {
-    s32 p2 = (s32) a2;
-    if (mIsOpen == 0 && func_v2() == 0) {
+s32 CBackupSync::Read(s32 backupOffset, u8 *buffer, s32 size, s32 callback) {
+    s32 dest = (s32) buffer;
+    if (mIsOpen == FALSE && Open() == 0) {
         return 0;
     }
     if (mRequest != 0) {
         return 0;
     }
-    mRequest = 1;
-    mUnk_14 = p2;
-    mBackupPos = a1;
-    mUnk_10 = a3;
+    mRequest = BACKUP_REQUEST_READ;
+    mUnk_14 = dest;
+    mBackupPos = backupOffset;
+    mUnk_10 = size;
     return 1;
 }
 
-s32 CBackupSync::func_v6(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    u32 v4;
-    u16 v5;
-    s32 v6;
-    s32 v7;
-    u32 v8;
-    u16 v9;
-    s32 v10;
-    s32 v11;
+s32 CBackupSync::AdvanceRequest(s32 wait) {
+    s32 request;
+    s32 done;
+    s32 result;
+    u32 readSize;
+    u16 readLockId;
+    s32 isReadType1;
+    s32 isReadType2;
+    u32 writeSize;
+    u16 writeLockId;
+    s32 isWriteType1;
+    s32 isWriteType2;
 
-    v1 = mRequest;
-    v2 = 0;
-    v3 = 0;
-    switch (v1) {
-        case 1:
-            v4 = mUnk_10;
-            v5 = mLockId;
-            if (v4 >= 0x800) {
-                v4 = 0x800;
+    request = mRequest;
+    done = 0;
+    result = 0;
+    switch (request) {
+        case BACKUP_REQUEST_READ:
+            readSize = mUnk_10;
+            readLockId = mLockId;
+            if (readSize >= 0x800) {
+                readSize = 0x800;
             }
-            CARD_LockBackup(v5);
-            v6 = (GetCardCommandType() & 0xff) == 1;
-            if (v6 != 0) {
-                v3 = CARDi_RequestStreamCommand(mBackupPos, (u8 *) mUnk_14, v4, 0, 0, 0, 6, 1, 0);
+            CARD_LockBackup(readLockId);
+            isReadType1 = (GetCardCommandType() & 0xff) == 1;
+            if (isReadType1 != 0) {
+                result = CARDi_RequestStreamCommand(mBackupPos, (u8 *) mUnk_14, readSize, NULL, NULL, 0, 6, 1, 0);
             } else {
-                v7 = (GetCardCommandType() & 0xff) == 2;
-                if (v7 != 0) {
-                    v3 = CARDi_RequestStreamCommand(mBackupPos, (u8 *) mUnk_14, v4, 0, 0, 0, 6, 1, 0);
+                isReadType2 = (GetCardCommandType() & 0xff) == 2;
+                if (isReadType2 != 0) {
+                    result = CARDi_RequestStreamCommand(mBackupPos, (u8 *) mUnk_14, readSize, NULL, NULL, 0, 6, 1, 0);
                 }
             }
             mResultCode = CARD_GetResultCode();
             CARD_UnlockBackup(mLockId);
-            if (v3 != 0) {
-                mUnk_10 = mUnk_10 - v4;
-                mBackupPos = mBackupPos + v4;
-                mUnk_14 = mUnk_14 + v4;
+            if (result != 0) {
+                mUnk_10 = mUnk_10 - readSize;
+                mBackupPos = mBackupPos + readSize;
+                mUnk_14 = mUnk_14 + readSize;
                 if (mUnk_10 == 0) {
-                    v2 = 1;
+                    done = 1;
                 }
             } else {
-                v2 = 1;
+                done = 1;
             }
             break;
-        case 2:
-            v8 = mUnk_10;
-            v9 = mLockId;
-            if (v8 >= 0x800) {
-                v8 = 0x800;
+        case BACKUP_REQUEST_WRITE:
+            writeSize = mUnk_10;
+            writeLockId = mLockId;
+            if (writeSize >= 0x800) {
+                writeSize = 0x800;
             }
-            CARD_LockBackup(v9);
-            v10 = (GetCardCommandType() & 0xff) == 1;
-            if (v10 != 0) {
-                v3 = CARDi_RequestStreamCommand(mUnk_14, (u8 *) mBackupPos, v8, 0, 0, 0, 8, 0xa, 1);
+            CARD_LockBackup(writeLockId);
+            isWriteType1 = (GetCardCommandType() & 0xff) == 1;
+            if (isWriteType1 != 0) {
+                result = CARDi_RequestStreamCommand(mUnk_14, (u8 *) mBackupPos, writeSize, NULL, NULL, 0, 8, 0xa, 1);
             } else {
-                v11 = (GetCardCommandType() & 0xff) == 2;
-                if (v11 != 0) {
-                    v3 = CARDi_RequestStreamCommand(mUnk_14, (u8 *) mBackupPos, v8, 0, 0, 0, 7, 0xa, 1);
+                isWriteType2 = (GetCardCommandType() & 0xff) == 2;
+                if (isWriteType2 != 0) {
+                    result =
+                        CARDi_RequestStreamCommand(mUnk_14, (u8 *) mBackupPos, writeSize, NULL, NULL, 0, 7, 0xa, 1);
                 }
             }
             mResultCode = CARD_GetResultCode();
             CARD_UnlockBackup(mLockId);
-            if (v3 != 0) {
-                mUnk_10 = mUnk_10 - v8;
-                mBackupPos = mBackupPos + v8;
-                mUnk_14 = mUnk_14 + v8;
+            if (result != 0) {
+                mUnk_10 = mUnk_10 - writeSize;
+                mBackupPos = mBackupPos + writeSize;
+                mUnk_14 = mUnk_14 + writeSize;
                 if (mUnk_10 == 0) {
-                    v2 = 1;
+                    done = 1;
                 }
             } else {
-                v2 = 1;
+                done = 1;
             }
             break;
         default:
-            v2 = 1;
+            done = 1;
             break;
     }
-    if (v2 != 0) {
+    if (done != 0) {
         mRequest = 0;
     }
-    return v2;
+    return done;
 }

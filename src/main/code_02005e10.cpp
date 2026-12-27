@@ -50,49 +50,49 @@
 #include "code_0206cccc.h"
 #include "gx_inlines.h"
 
-void CPowerManage::func_v0() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
+void CPowerManage::Init() {
+    mBlockFlags = 0;
+    mMode = 0;
 }
 
 extern "C" void InitStrmHandle(u8 *a0);
 
-u8 data_020a2048[28] = "/data/sound/sound_data.sdat";
+u8 gSoundDataPath[28] = "/data/sound/sound_data.sdat";
 
-void CPowerManage::func_v1() {
-    s32 v1;
-    s32 v2;
-    void (*v3)(void);
-    void (*v4)(void);
-    RTCTime b16;
-    RTCDate b0;
+void CPowerManage::Update() {
+    s32 unblocked;
+    s32 mode;
+    void (*sleepCallback)(void);
+    void (*lidCallback)(void);
+    RTCTime time;
+    RTCDate date;
 
-    v1 = mUnk_04 == 0;
-    if (v1 == 0) {
+    unblocked = mBlockFlags == 0;
+    if (unblocked == 0) {
         return;
     }
     if ((*(vu16 *) HW_BUTTON_XY_BUF & 0x8000) >> 0xf != 0) {
-        v2 = mUnk_08;
-        switch (v2) {
-            case 0:
-                data_020bd32c.func_0205e43c(0, 0);
+        mode = mMode;
+        switch (mode) {
+            case POWER_MANAGE_SLEEP:
+                data_020bd32c.func_0205e43c(NULL, NULL);
                 PM_GoSleepMode(0xc, 0, 0);
-                RTC_GetTime(&b16);
-                RTC_GetDate(&b0);
-                data_020bd32c.mUnk_20 = b16.mHour;
-                data_020bd32c.mUnk_24 = b16.mMinute;
-                data_020bd32c.mUnk_28 = b16.mSecond;
-                data_020bd32c.mUnk_10 = b0.year;
-                data_020bd32c.mUnk_14 = b0.month;
-                data_020bd32c.mUnk_18 = b0.day;
-                data_020bd32c.mUnk_1c = b0.week;
-                v3 = mUnk_0c;
-                if (v3 == 0) {
+                RTC_GetTime(&time);
+                RTC_GetDate(&date);
+                data_020bd32c.mUnk_20 = time.mHour;
+                data_020bd32c.mUnk_24 = time.mMinute;
+                data_020bd32c.mUnk_28 = time.mSecond;
+                data_020bd32c.mUnk_10 = date.year;
+                data_020bd32c.mUnk_14 = date.month;
+                data_020bd32c.mUnk_18 = date.day;
+                data_020bd32c.mUnk_1c = date.week;
+                sleepCallback = mWakeCallback;
+                if (sleepCallback == NULL) {
                     return;
                 }
-                v3();
+                sleepCallback();
                 break;
-            case 1:
+            case POWER_MANAGE_LCD_OFF:
                 if (PM_GetLCDPower() != 1) {
                     return;
                 }
@@ -104,258 +104,258 @@ void CPowerManage::func_v1() {
             return;
         }
         PM_SetLCDPower(1);
-        v4 = mUnk_0c;
-        if (v4 == 0) {
+        lidCallback = mWakeCallback;
+        if (lidCallback == NULL) {
             return;
         }
-        v4();
+        lidCallback();
     }
 }
 
-s32 func_02005f5c(void) {
-    data_020aa6f8.CPowerManage::func_v0();
-    return 1;
+BOOL InitPowerManage(void) {
+    gPowerManage.CPowerManage::Init();
+    return TRUE;
 }
 
-void func_02005f74(void) {
-    data_020aa6f8.CPowerManage::func_v1();
+void UpdatePowerManage(void) {
+    gPowerManage.CPowerManage::Update();
 }
 
-void func_02005f88(u32 a0) {
-    data_020aa6f8.mUnk_08 = a0;
+void SetPowerManageMode(u32 mode) {
+    gPowerManage.mMode = mode;
 }
 
-void func_02005f98(void (*a0)(void)) {
-    data_020aa6f8.mUnk_0c = a0;
+void SetPowerManageWakeCallback(void (*callback)(void)) {
+    gPowerManage.mWakeCallback = callback;
 }
 
 CPowerManage::~CPowerManage() {}
 
-Unk02005fc4Z::Unk02005fc4Z() {}
+SoundSystem::SoundSystem() {}
 
-Unk02005fc4Z::~Unk02005fc4Z() {
-    func_02006094();
+SoundSystem::~SoundSystem() {
+    Release();
 }
 
-void Unk02005fc4Z::func_02005fc4() {
+void SoundSystem::Init() {
     NNS_SndInit();
-    mUnk_00 = AllocMemory(0x50000, 4);
-    mUnk_04 = AllocMemory(0x1b800, 4);
-    mUnk_08 = AllocMemory(0xf000, 4);
-    mUnk_a0 = NNS_SndHeapCreate(mUnk_00, 0x50000);
-    mUnk_a4 = NNS_SndHeapCreate(mUnk_04, 0x1b800);
-    mUnk_a8 = NNS_SndHeapCreate(mUnk_08, 0xf000);
-    NNS_SndArcInit((NNSSndArc *) mUnk_0c, data_020a2048, mUnk_a8, 0);
-    InitStrmPlayers(0xa, (s32) mUnk_a8);
-    InitStrmHandle((u8 *) &mUnk_ac);
-    NNS_SndHandleInit(&mUnk_b0);
-    NNS_SndHandleInit(&mUnk_b4);
-    NNS_SndHandleInit(&mUnk_cc);
-    func_020060c4();
-    func_020060fc();
-    mUnk_c8 = 0;
-    mUnk_d4 = 0;
+    mHeapMemory = AllocMemory(0x50000, 4);
+    mSeqHeapMemory = AllocMemory(0x1b800, 4);
+    mArchiveHeapMemory = AllocMemory(0xf000, 4);
+    mHeap = NNS_SndHeapCreate(mHeapMemory, 0x50000);
+    mSeqHeap = NNS_SndHeapCreate(mSeqHeapMemory, 0x1b800);
+    mArchiveHeap = NNS_SndHeapCreate(mArchiveHeapMemory, 0xf000);
+    NNS_SndArcInit((NNSSndArc *) mArchive, gSoundDataPath, mArchiveHeap, 0);
+    InitStrmPlayers(0xa, (s32) mArchiveHeap);
+    InitStrmHandle((u8 *) &mStreamHandle);
+    NNS_SndHandleInit(&mSeqHandle);
+    NNS_SndHandleInit(&mSeqArcHandle);
+    NNS_SndHandleInit(&mPitchedSeqArcHandle);
+    ClearSeqHeap();
+    ResetHeap();
+    mStreamIndex = 0;
+    mSeqArcPitch = 0;
 }
 
-void Unk02005fc4Z::func_02006094() {
-    FreeMemory(mUnk_a0);
-    FreeMemory(mUnk_a4);
-    FreeMemory(mUnk_a8);
+void SoundSystem::Release() {
+    FreeMemory(mHeap);
+    FreeMemory(mSeqHeap);
+    FreeMemory(mArchiveHeap);
 }
 
-void Unk02005fc4Z::func_020060b8() {
+void SoundSystem::Update() {
     NNS_SndMain();
 }
 
-void Unk02005fc4Z::func_020060c4() {
-    NNS_SndHeapClear((mUnk_a4));
-    func_02006390();
-    mUnk_b8 = -1;
-    mUnk_bc = -1;
-    mUnk_c0 = 0x100;
-    mUnk_c4 = 0x7f;
+void SoundSystem::ClearSeqHeap() {
+    NNS_SndHeapClear((mSeqHeap));
+    MeasureSeqHeap();
+    mSeqGroup = -1;
+    mSeqNumber = -1;
+    mSeqTempoRatio = 0x100;
+    mSeqVolume = 0x7f;
 }
 
-void Unk02005fc4Z::func_020060fc() {
-    NNS_SndHeapClear((mUnk_a0));
-    func_02006210(0);
+void SoundSystem::ResetHeap() {
+    NNS_SndHeapClear((mHeap));
+    LoadGroup(0);
 }
 
-s32 Unk02005fc4Z::func_0200611c(s32 a1) {
-    s32 v1;
+s32 SoundSystem::LoadSeqGroup(s32 group) {
+    s32 result;
 
-    v1 = NNS_SndArcLoadGroup(a1, mUnk_a4);
-    if (v1 == 0) {
-        mUnk_b8 = -1;
+    result = NNS_SndArcLoadGroup(group, mSeqHeap);
+    if (result == 0) {
+        mSeqGroup = -1;
     } else {
-        mUnk_b8 = a1;
+        mSeqGroup = group;
     }
-    func_02006390();
-    return v1;
+    MeasureSeqHeap();
+    return result;
 }
 
-s32 Unk02005fc4Z::func_02006154(s32 a1, s32 a2) {
-    s32 v1;
+s32 SoundSystem::StartSeq(s32 seqNo, s32 fadeFrames) {
+    s32 result;
 
-    v1 = NNS_SndArcPlayerStartSeq(&mUnk_b0, a1);
-    if (v1 == 0) {
-        mUnk_bc = -1;
+    result = NNS_SndArcPlayerStartSeq(&mSeqHandle, seqNo);
+    if (result == 0) {
+        mSeqNumber = -1;
     } else {
-        if (a2 != 0) {
-            NNS_SndPlayerMoveVolume(&mUnk_b0, 0x7f, a2);
+        if (fadeFrames != 0) {
+            NNS_SndPlayerMoveVolume(&mSeqHandle, 0x7f, fadeFrames);
         }
-        mUnk_bc = a1;
+        mSeqNumber = seqNo;
     }
-    return v1;
+    return result;
 }
 
-void Unk02005fc4Z::func_020061a0(s32 a1) {
-    NNS_SndPlayerStopSeq(&mUnk_b0, a1);
-    mUnk_bc = -1;
+void SoundSystem::StopSeq(s32 fadeFrames) {
+    NNS_SndPlayerStopSeq(&mSeqHandle, fadeFrames);
+    mSeqNumber = -1;
 }
 
-void Unk02005fc4Z::func_020061bc(s32 a1) {
-    mUnk_c0 = a1;
-    NNS_SndPlayerSetTempoRatio(&mUnk_b0, a1);
+void SoundSystem::SetSeqTempoRatio(s32 ratio) {
+    mSeqTempoRatio = ratio;
+    NNS_SndPlayerSetTempoRatio(&mSeqHandle, ratio);
 }
 
-void Unk02005fc4Z::func_020061d0(s32 a1) {
-    mUnk_c4 = a1;
-    NNS_SndPlayerSetVolume(&mUnk_b0, a1);
+void SoundSystem::SetSeqVolume(s32 volume) {
+    mSeqVolume = volume;
+    NNS_SndPlayerSetVolume(&mSeqHandle, volume);
 }
 
-void Unk02005fc4Z::func_020061e4(s32 a1, s32 a2) {
-    NNS_SndPlayerMoveVolume(&mUnk_b0, a1, a2);
+void SoundSystem::MoveSeqVolume(s32 volume, s32 frames) {
+    NNS_SndPlayerMoveVolume(&mSeqHandle, volume, frames);
 }
 
-s32 Unk02005fc4Z::func_020061f4(s32 a1) {
-    return CountSeqPlayersBySeqNo(a1) != 0;
+BOOL SoundSystem::IsSeqPlaying(s32 seqNo) {
+    return CountSeqPlayersBySeqNo(seqNo) != 0;
 }
 
-s32 Unk02005fc4Z::func_02006210(s32 a1) {
-    s32 v1;
+s32 SoundSystem::LoadGroup(s32 group) {
+    s32 result;
 
-    v1 = NNS_SndArcLoadGroup(a1, mUnk_a0);
-    func_020063ac();
-    return v1;
+    result = NNS_SndArcLoadGroup(group, mHeap);
+    MeasureHeap();
+    return result;
 }
 
-void Unk02005fc4Z::func_02006238(s32 a1) {
-    NNS_SndArcPlayerStartSeqArc(&mUnk_b4, 0, a1);
+void SoundSystem::StartSeqArc(s32 index) {
+    NNS_SndArcPlayerStartSeqArc(&mSeqArcHandle, 0, index);
 }
 
-s32 Unk02005fc4Z::func_02006250(s32 a1, s32 a2) {
-    s32 v1;
+s32 SoundSystem::StartSeqArcWithVolume(s32 index, s32 volume) {
+    s32 result;
 
-    v1 = NNS_SndArcPlayerStartSeqArc(&mUnk_b4, 0, a1);
-    NNS_SndPlayerSetVolume(&mUnk_b4, a2);
-    return v1;
+    result = NNS_SndArcPlayerStartSeqArc(&mSeqArcHandle, 0, index);
+    NNS_SndPlayerSetVolume(&mSeqArcHandle, volume);
+    return result;
 }
 
-void Unk02005fc4Z::func_02006284(s32 a1, s32 a2) {
-    StopSeqPlayersBySeqNoAndArc(0, a1, a2);
+void SoundSystem::StopSeqArc(s32 index, s32 fadeFrames) {
+    StopSeqPlayersBySeqNoAndArc(0, index, fadeFrames);
 }
 
-void Unk02005fc4Z::func_02006294(s32 a1) {
-    s32 v1;
+void SoundSystem::SetSeqArcVolume(s32 volume) {
+    s32 clamped;
 
-    v1 = a1;
-    if (v1 < 0) {
-        v1 = 0;
+    clamped = volume;
+    if (clamped < 0) {
+        clamped = 0;
     }
-    if (v1 > 0x7f) {
-        v1 = 0x7f;
+    if (clamped > 0x7f) {
+        clamped = 0x7f;
     }
-    NNS_SndPlayerSetTrackVolume(&mUnk_b4, 0xffff, v1);
+    NNS_SndPlayerSetTrackVolume(&mSeqArcHandle, 0xffff, clamped);
 }
 
-void Unk02005fc4Z::func_020062bc(s32 a1, s32 a2) {
-    s32 v1;
+void SoundSystem::StartStream(s32 streamNo, s32 pan) {
+    s32 nextIndex;
 
-    StartStrm(&mUnk_ac, mUnk_c8, -1, a1, 0);
-    SetStrmHandleChannelPan(&mUnk_ac, 0, a2);
-    v1 = mUnk_c8 == 0;
-    mUnk_c8 = v1;
+    StartStrm(&mStreamHandle, mStreamIndex, -1, streamNo, 0);
+    SetStrmHandleChannelPan(&mStreamHandle, 0, pan);
+    nextIndex = mStreamIndex == 0;
+    mStreamIndex = nextIndex;
 }
 
-void Unk02005fc4Z::func_0200630c(s32 a1) {
-    StopStrmHandle(&mUnk_ac, a1);
+void SoundSystem::StopStream(s32 fadeFrames) {
+    StopStrmHandle(&mStreamHandle, fadeFrames);
 }
 
-s32 Unk02005fc4Z::func_0200631c() {
-    return GetStrmPlayPositionMs(&mUnk_ac) != 0;
+BOOL SoundSystem::IsStreamPlaying() {
+    return GetStrmPlayPositionMs(&mStreamHandle) != 0;
 }
 
-s32 Unk02005fc4Z::func_02006338() {
-    s32 v1;
+s32 SoundSystem::SaveHeapState() {
+    s32 level;
 
-    v1 = NNS_SndHeapSaveState(mUnk_a0);
-    func_020063ac();
-    return v1;
+    level = NNS_SndHeapSaveState(mHeap);
+    MeasureHeap();
+    return level;
 }
 
-void Unk02005fc4Z::func_0200635c(s32 a1) {
-    if (NNS_SndHeapGetCurrentLevel(mUnk_a0) < a1) {
+void SoundSystem::LoadHeapState(s32 level) {
+    if (NNS_SndHeapGetCurrentLevel(mHeap) < level) {
         return;
     }
-    NNS_SndHeapLoadState(mUnk_a0, a1);
-    func_020063ac();
+    NNS_SndHeapLoadState(mHeap, level);
+    MeasureHeap();
 }
 
-void Unk02005fc4Z::func_02006390() {
-    GetSndHeapSize((s32) mUnk_a4);
-    GetSndHeapFreeSize((s32) mUnk_a4);
+void SoundSystem::MeasureSeqHeap() {
+    GetSndHeapSize((s32) mSeqHeap);
+    GetSndHeapFreeSize((s32) mSeqHeap);
 }
 
-void Unk02005fc4Z::func_020063ac() {
-    GetSndHeapSize((s32) mUnk_a0);
-    GetSndHeapFreeSize((s32) mUnk_a0);
+void SoundSystem::MeasureHeap() {
+    GetSndHeapSize((s32) mHeap);
+    GetSndHeapFreeSize((s32) mHeap);
 }
 
-void Unk02005fc4Z::func_020063c8(s32 a1) {
-    NNS_SndArcPlayerStartSeqArc(&mUnk_cc, 0, a1);
-    mUnk_d0 = a1;
-    func_020063f8(0);
+void SoundSystem::StartPitchedSeqArc(s32 index) {
+    NNS_SndArcPlayerStartSeqArc(&mPitchedSeqArcHandle, 0, index);
+    mPitchedSeqArcIndex = index;
+    SetPitchedSeqArcPitch(0);
 }
 
-void Unk02005fc4Z::func_020063f8(s32 a1) {
-    if (a1 >= 0x3ff) {
-        a1 = 0x3ff;
-    } else if (a1 < 0) {
-        a1 = 0;
+void SoundSystem::SetPitchedSeqArcPitch(s32 pitch) {
+    if (pitch >= 0x3ff) {
+        pitch = 0x3ff;
+    } else if (pitch < 0) {
+        pitch = 0;
     }
-    mUnk_d4 = a1;
-    NNS_SndPlayerSetTrackPitch(&mUnk_cc, 0xffff, mUnk_d4);
+    mSeqArcPitch = pitch;
+    NNS_SndPlayerSetTrackPitch(&mPitchedSeqArcHandle, 0xffff, mSeqArcPitch);
 }
 
-void Unk02005fc4Z::func_02006434() {
-    NNS_SndPlayerStopSeq(&mUnk_cc, 0);
+void SoundSystem::StopPitchedSeqArc() {
+    NNS_SndPlayerStopSeq(&mPitchedSeqArcHandle, 0);
 }
 
-s32 func_02006448(s8 *a0, u8 *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 CopyUppercase(s8 *src, u8 *dest, s32 size) {
+    s32 length;
+    s32 i;
+    s32 character;
 
-    v1 = 0;
-    if (a0 && a1 && a2 != 0) {
-        v2 = 0;
-        while (a2 < 0 || v2 < a2) {
-            v3 = *a0;
-            a0++;
-            a1[v2] = v3;
-            if (v3 >= 0x61 && v3 <= 0x7a) {
-                a1[v2] = v3 - 0x20;
+    length = 0;
+    if (src && dest && size != 0) {
+        i = 0;
+        while (size < 0 || i < size) {
+            character = *src;
+            src++;
+            dest[i] = character;
+            if (character >= 0x61 && character <= 0x7a) {
+                dest[i] = character - 0x20;
             }
-            if ((s8) a1[v2] != 0) {
-                v1++;
-                v2++;
+            if ((s8) dest[i] != 0) {
+                length++;
+                i++;
                 continue;
             }
             break;
         }
     }
-    return v1;
+    return length;
 }
 
-CPowerManage data_020aa6f8;
+CPowerManage gPowerManage;

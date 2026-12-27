@@ -65,8 +65,8 @@ UnkStruct_0201c520::UnkStruct_0201c520() {}
 
 UnkStruct_0201c520::~UnkStruct_0201c520() {}
 
-static inline s32 func_0201c65c_area(struct Unk0200696cB *p) {
-    return p->mUnk_30 * p->mUnk_34;
+static inline s32 func_0201c65c_area(struct TextBox *p) {
+    return p->mWidth * p->mHeight;
 }
 
 void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
@@ -83,7 +83,7 @@ void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
     data_020aa714.func_02008e30(1, 0, 0xf, 0x1000116);
     gBinaryFileLoadManage->SetAsync(v2, "MessageWindow.cpp", 0x5a, __FUNCTION__);
     v1 = &a0->mUnk_50;
-    v1->func_v2(3);
+    v1->InitBoxes(3);
     func_02006de4(&a0->mUnk_50, 0, 0, -0xf8fffd00, 0x1e, 4, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
     func_02006de4(&a0->mUnk_50, 1, 0, -0xf8fffd00, 0x1e, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
     func_02006de4(&a0->mUnk_50, 2, 0, -0xf8fffd00, 0xf, 2, 8, 0xc0, 0x300, 0, 4, 0xf, 0x1000113, 0, 0);
@@ -105,7 +105,7 @@ void UnkStruct_0201c520::Init(s32 a1, s32 a2, s32 a3) {
                                      a0->mUnk_50.mUnk_0c[i].mUnk_18);
     }
     v1 = &a0->mUnk_00;
-    v1->func_v2(1);
+    v1->InitBoxes(1);
     func_02006de4(&a0->mUnk_00, 0, 0, (v4 << 3) + 0x7000300, 9, 2, 8, 0xc0, v5 + 0x300, -1, 0, 0xe, 0x1000115, 0, 0);
     a0->mUnk_3d4 = 0;
     a0->WindowInit();
@@ -225,10 +225,10 @@ void UnkStruct_0201c520::func_0201cccc(u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
     a0->mUnk_50.func_02007228(a0->mUnk_3b0, 8, spc.mUnk_00[a0->mUnk_3b4][a0->mUnk_3b0]);
     if (a0->mUnk_3c4 == 1) {
         v1 = &a0->mUnk_00;
-        v1->func_v7(0, 0);
+        v1->ClearBox(0, 0);
         a0->mUnk_00.func_02007228(0, 8, 0x8a);
         v5 = data_020aa770.func_0200918c(a0->mUnk_48, a0->mUnk_4c);
-        v1->func_v3(0, 0x24, 0, 1, v5, 1);
+        v1->PrintText(0, 0x24, 0, 1, v5, 1);
     } else {
         a0->mUnk_00.func_02007228(0, 8, 0xc0);
     }
@@ -498,9 +498,9 @@ void UnkStruct_0201c520::func_0201d6b4() {
         return;
     }
     v1 = &v0->mUnk_50;
-    v1->func_v10(v0->mUnk_3b0);
+    v1->ArrangeBox(v0->mUnk_3b0);
     v1 = &v0->mUnk_00;
-    v1->func_v10(0);
+    v1->ArrangeBox(0);
 }
 
 void UnkStruct_0201c520::func_0201d6f4() {

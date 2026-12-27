@@ -87,8 +87,7 @@ void func_ov003_020e69f0(void) {
     CBinaryFileLoadManage *v1 = gBinaryFileLoadManage;
     v1->Load(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
     v1->Load(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
-    data_ov003_0211e57c.mUnk_04 =
-        (&data_020ab014)->func_0200bff4(data_ov003_0211e5bc.mUnk_18, 0, 1);
+    data_ov003_0211e57c.mUnk_04 = (&data_020ab014)->func_0200bff4(data_ov003_0211e5bc.mUnk_18, 0, 1);
     data_ov003_0211e57c.mUnk_08 = data_020ab234.func_0200c9e4(data_ov003_0211e5a0.mUnk_18, 1);
     InitCommandList(&sp14, data_ov003_0211e5d8, 0x80);
     v2 = data_ov003_0211e57c.mUnk_04;

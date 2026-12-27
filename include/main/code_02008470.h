@@ -13,7 +13,7 @@
 struct Unk01ff8050B;
 struct Unk02007b08;
 struct Unk02008cdcZ;
-struct Unk02008f0c;
+struct Fonts;
 struct Unk02009354B;
 struct CG2DCell;
 struct Unk0200bb78;

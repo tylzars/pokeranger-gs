@@ -114,79 +114,79 @@ s32 Unk020b6208::func_02022944(s32 a1) {
 }
 
 void Unk020b6208::func_0202299c(s32 a1) {
-    struct UnkStruct_02004304 *v1;
-    struct UnkStruct_02004304 *v2;
+    struct BackupManager *v1;
+    struct BackupManager *v2;
 
-    func_02005f88(1);
+    SetPowerManageMode(POWER_MANAGE_LCD_OFF);
     v1 = mUnk_04;
     if (v1) {
         delete v1;
         mUnk_04 = 0;
     }
-    v2 = new UnkStruct_02004304(mUnk_24c);
+    v2 = new BackupManager(mUnk_24c);
     mUnk_04 = v2;
-    v2->func_02004560(a1);
+    v2->StartSave(a1);
 }
 
 void Unk020b6208::func_02022a04(s32 a1) {
-    struct UnkStruct_02004304 *v1;
-    struct UnkStruct_02004304 *v2;
+    struct BackupManager *v1;
+    struct BackupManager *v2;
 
-    func_02005f88(1);
+    SetPowerManageMode(POWER_MANAGE_LCD_OFF);
     v1 = mUnk_04;
     if (v1) {
         delete v1;
         mUnk_04 = 0;
     }
-    v2 = new UnkStruct_02004304(mUnk_24c);
+    v2 = new BackupManager(mUnk_24c);
     mUnk_04 = v2;
-    v2->func_020045e8(a1);
+    v2->StartFullLoad(a1);
 }
 
 void Unk020b6208::func_02022a6c(s32 a1) {
-    struct UnkStruct_02004304 *v1;
-    struct UnkStruct_02004304 *v2;
+    struct BackupManager *v1;
+    struct BackupManager *v2;
 
-    func_02005f88(1);
+    SetPowerManageMode(POWER_MANAGE_LCD_OFF);
     v1 = mUnk_04;
     if (v1) {
         delete v1;
         mUnk_04 = 0;
     }
-    v2 = new UnkStruct_02004304(mUnk_24c);
+    v2 = new BackupManager(mUnk_24c);
     mUnk_04 = v2;
-    v2->func_0200468c(a1);
+    v2->StartErase(a1);
 }
 
 void Unk020b6208::func_02022ad4(s32 a1) {
-    struct UnkStruct_02004304 *v1;
-    struct UnkStruct_02004304 *v2;
+    struct BackupManager *v1;
+    struct BackupManager *v2;
 
-    func_02005f88(1);
+    SetPowerManageMode(POWER_MANAGE_LCD_OFF);
     v1 = mUnk_04;
     if (v1) {
         delete v1;
         mUnk_04 = 0;
     }
-    v2 = new UnkStruct_02004304(mUnk_24c);
+    v2 = new BackupManager(mUnk_24c);
     mUnk_04 = v2;
-    v2->func_02004718(a1);
+    v2->StartHeaderCheck(a1);
 }
 
 s32 Unk020b6208::func_02022b3c() {
-    struct UnkStruct_02004304 *v1;
+    struct BackupManager *v1;
     s32 v2;
 
     v1 = mUnk_04;
     if (v1 != 0) {
-        v2 = v1->func_0200472c();
+        v2 = v1->Update();
         if (v2 != 0) {
-            if ((v2 & 0x80) != 0) {
+            if ((v2 & BACKUP_RESULT_ERROR) != 0) {
                 mUnk_250 = 2;
             } else {
                 mUnk_250 = 1;
             }
-            func_02005f88(0);
+            SetPowerManageMode(POWER_MANAGE_SLEEP);
         }
         return v2;
     }
@@ -194,7 +194,7 @@ s32 Unk020b6208::func_02022b3c() {
 }
 
 void Unk020b6208::func_02022b84() {
-    struct UnkStruct_02004304 *v1;
+    struct BackupManager *v1;
 
     v1 = mUnk_04;
     if (v1 == 0) {

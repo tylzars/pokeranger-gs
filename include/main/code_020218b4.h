@@ -4,7 +4,7 @@
 #include "main/code_02022000.h"
 
 struct Unk01ff8050B;
-struct Unk02005fc4Z;
+struct SoundSystem;
 class UnkStruct_020b61b0;
 
 class CFaderBase {

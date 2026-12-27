@@ -350,13 +350,13 @@ Unkov003_02115698::Unkov003_02115698() {
 Unkov003_02115698::~Unkov003_02115698() {}
 
 void func_ov003_021156d8(Unkov003_02115698 *a0) {
-    a0->mUnk_10.func_0200650c();
+    a0->mUnk_10.Release();
 }
 
 void func_ov003_021156e8(Unkov003_02115698 *a0) {
     data_020aa714.func_02008e30(0, 0, 0xc, 0x1000116);
-    a0->mUnk_10.func_02006544(3, 5, 1);
-    a0->mUnk_10.func_v2(1);
+    a0->mUnk_10.SetupBg(3, 5, 1);
+    a0->mUnk_10.InitBoxes(1);
 }
 
 void func_ov003_02115748(Unkov003_02115698 *a0, s32 a1) {
@@ -406,14 +406,14 @@ void Unkov003_02115698::func_ov003_02115828(u32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v3;
 
     v1 = a3;
-    mUnk_10.func_02006818(0, 0x20, 2, 0, a4 >> 3, mUnk_5c, 0, 2, 0xc, 0x1000113, 0);
+    mUnk_10.InitBox(0, 0x20, 2, 0, a4 >> 3, mUnk_5c, 0, 2, 0xc, 0x1000113, 0);
     v2 = data_020aa770.func_0200918c(a1, a2);
     v3 = 0;
     if (v1 == 0) {
         v3 = 1;
         v1 = 0x80;
     }
-    mUnk_10.func_v3(0, v1, a4 & 7, 1, v2, v3);
+    mUnk_10.PrintText(0, v1, a4 & 7, 1, v2, v3);
     GX_SetVisiblePlane(func_ov003_02115828_inline() & ~8);
     mUnk_5c = mUnk_5c + 0x40;
 }

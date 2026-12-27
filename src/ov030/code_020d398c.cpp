@@ -227,11 +227,11 @@ void CSignMemoNewState::func_v17() {
     data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
     data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
     v2 = new CBGText();
-    v2->func_02006544(2, 6, 3);
-    v2->func_v2(1);
-    v2->func_02006818(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
+    v2->SetupBg(2, 6, 3);
+    v2->InitBoxes(1);
+    v2->InitBox(0, 0x20, 2, 0, 0x16, 1, -1, 0, 0xe, 0x1000115, 0);
     v4 = msg->func_0200918c(0x1000104, data_ov030_020d5ed0.func_ov030_020d09ac(data_ov030_020d5e30.mUnk_9c));
-    v2->func_v3(0, 0x80, 0, 1, v4, 1);
+    v2->PrintText(0, 0x80, 0, 1, v4, 1);
     delete v2;
 }
 

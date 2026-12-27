@@ -101,7 +101,7 @@ void CCaptureResultState::Init(CCaptureContext *a1) {
     }
     v4 = new COBJText;
     mUnk_110 = v4;
-    v4->func_v2(1);
+    v4->InitBoxes(1);
     mUnk_04 = 0;
     mUnk_06 = 0;
 }
@@ -212,7 +212,7 @@ void CCaptureResultState::func_ov003_020fb4a8() {
     func_02006de4(mUnk_110, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
     v1 = data_020aa770.func_0200918c(0x10000e9, 0x23);
     v2 = mUnk_110;
-    v2->func_v3(0, 0x40, 0, 9, v1, 1);
+    v2->PrintText(0, 0x40, 0, 9, v1, 1);
 }
 
 void CCaptureResultState::func_ov003_020fb5f8(CCaptureContext *a1) {
@@ -242,7 +242,7 @@ s32 CCaptureResultState::func_v2() {
         return;
     }
     v1 = mUnk_110;
-    v1->func_v10(0);
+    v1->ArrangeBox(0);
 }
 
 struct Unkov003_020fb6d0Z {

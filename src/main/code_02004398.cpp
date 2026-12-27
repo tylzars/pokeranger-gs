@@ -15,536 +15,539 @@
 #include "main/code_020620e8.h"
 #include "unk_virtuals.h"
 
-struct Unk02005054Z data_020a1f14[2] = {{func_020042f8, 0x4000}, {0, 1}};
+struct BackupRegion gSlotBackupRegions[2] = {{func_020042f8, 0x4000}, {0, 1}};
 
-struct Unk02005054Z data_020a1f48[5] = {
+struct BackupRegion gSingleCopyBackupRegions[5] = {
     {func_020042e8, 0x8b9c}, {func_020042dc, 4}, {func_020042cc, 0x88}, {func_020042c0, 4}, {0, 1}};
 
-struct Unk02005054Z data_020a1f70[5] = {
+struct BackupRegion gTwoCopyBackupRegions[5] = {
     {func_020042e8, 0x8b9c}, {func_020042dc, 4}, {func_020042cc, 0x88}, {func_020042c0, 4}, {0, 2}};
 
-struct Unk02005054Z *data_020a1f24[9] = {data_020a1f70, data_020a1f48, data_020a1f14, data_020a1f14, data_020a1f14,
-                                         data_020a1f14, data_020a1f14, data_020a1f14, data_020a1f14};
+struct BackupRegion *gBackupRegionTables[9] = {gTwoCopyBackupRegions, gSingleCopyBackupRegions, gSlotBackupRegions,
+                                               gSlotBackupRegions,    gSlotBackupRegions,       gSlotBackupRegions,
+                                               gSlotBackupRegions,    gSlotBackupRegions,       gSlotBackupRegions};
 
-u32 func_02004398(void *a0, s32 a1) {
-    struct Unk02005054Z *v1;
+u32 GetCopyCount(void *manager, s32 tableIndex) {
+    struct BackupRegion *region;
 
-    for (v1 = data_020a1f24[a1]; v1->mUnk_00 != 0; v1++) {
+    for (region = gBackupRegionTables[tableIndex]; region->mGetData != NULL; region++) {
     }
-    return v1->mUnk_04;
+    return region->mSizeOrCopyCount;
 }
 
-s32 UnkStruct_02004304::func_020043c4(s32 a1) {
-    s32 v1;
-    struct Unk02005054Z *v2;
-    s32 v3;
-    void *(*v4)(void);
+s32 BackupManager::GetDataSize(s32 tableIndex) {
+    s32 total;
+    struct BackupRegion *region;
+    s32 size;
+    void *(*getData)(void);
 
-    v1 = 0;
-    v2 = data_020a1f24[a1];
-    if (v2->mUnk_00 == 0) {
-        return v1;
+    total = 0;
+    region = gBackupRegionTables[tableIndex];
+    if (region->mGetData == NULL) {
+        return total;
     }
     do {
-        v3 = v2->mUnk_04;
-        v2++;
-        v4 = v2->mUnk_00;
-        v1 += v3;
-    } while (v4 != 0);
-    return v1;
+        size = region->mSizeOrCopyCount;
+        region++;
+        getData = region->mGetData;
+        total += size;
+    } while (getData != NULL);
+    return total;
 }
 
-s32 UnkStruct_02004304::func_020043f8(s32 a1) {
-    return func_02004404(a1);
+s32 BackupManager::ComputeTableOffsetWrapper(s32 tableIndex) {
+    return ComputeTableOffset(tableIndex);
 }
 
-s32 UnkStruct_02004304::func_02004404(u32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    u32 v5;
+s32 BackupManager::ComputeTableOffset(u32 tableIndex) {
+    s32 offset;
+    s32 i;
+    s32 pageSize;
+    s32 tableSize;
+    u32 nextShifted;
 
-    v1 = 0;
-    v2 = 0;
-    if (a1 != 0) {
+    offset = 0;
+    i = 0;
+    if (tableIndex != 0) {
         do {
-            v3 = GetBackupPageSize();
-            v4 = func_020044a8(v2);
-            v5 = v2 + 1 << 0x10;
-            v1 += ~(v3 - 1) & (v4 + (GetBackupPageSize() - 1));
-            v2 = v5 >> 0x10;
-        } while (a1 > (v5 >> 0x10));
+            pageSize = GetBackupPageSize();
+            tableSize = GetTableSize(i);
+            nextShifted = i + 1 << 0x10;
+            offset += ~(pageSize - 1) & (tableSize + (GetBackupPageSize() - 1));
+            i = nextShifted >> 0x10;
+        } while (tableIndex > (nextShifted >> 0x10));
     }
-    return v1;
+    return offset;
 }
 
-s32 UnkStruct_02004304::func_0200446c(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 BackupManager::GetCopyOffset(s32 copyIndex) {
+    s32 pageSize;
+    s32 pageRound;
+    s32 pageMask;
 
-    v1 = GetBackupPageSize();
-    v2 = v1 - 1;
-    v3 = ~v2;
-    return mUnk_64 + ((v1 + 0x1b) & v3) + (v3 & (v2 + a1 * mUnk_60));
+    pageSize = GetBackupPageSize();
+    pageRound = pageSize - 1;
+    pageMask = ~pageRound;
+    return mHeaderOffset + ((pageSize + 0x1b) & pageMask) + (pageMask & (pageRound + copyIndex * mDataSize));
 }
 
-s32 UnkStruct_02004304::func_020044a8(s32 a1) {
-    s32 v3;
-    s32 v2;
-    s32 v1;
+s32 BackupManager::GetTableSize(s32 tableIndex) {
+    s32 dataSize;
+    s32 pageMask;
+    s32 pageSize;
 
-    v1 = GetBackupPageSize();
-    v2 = ~(v1 - 1);
-    v3 = v2 & (v1 - 1 + func_020043c4(a1));
-    return v3 * func_02004398(this, a1) + ((v1 + 0x1b) & v2);
+    pageSize = GetBackupPageSize();
+    pageMask = ~(pageSize - 1);
+    dataSize = pageMask & (pageSize - 1 + GetDataSize(tableIndex));
+    return dataSize * GetCopyCount(this, tableIndex) + ((pageSize + 0x1b) & pageMask);
 }
 
-void UnkStruct_02004304::func_020044f8(s32 a1) {
-    s32 v1;
-    void *v2;
+void BackupManager::SetupTable(s32 tableIndex) {
+    s32 dataSize;
+    void *oldBuffer;
 
-    mUnk_6c = data_020a1f24[a1];
-    v1 = func_020043c4(a1);
-    v2 = mUnk_5c;
-    if (v2 != 0) {
-        FreeMemory(v2);
-        mUnk_5c = 0;
+    mTable = gBackupRegionTables[tableIndex];
+    dataSize = GetDataSize(tableIndex);
+    oldBuffer = mBuffer;
+    if (oldBuffer != NULL) {
+        FreeMemory(oldBuffer);
+        mBuffer = NULL;
     }
-    mUnk_5c = (u8 *) AllocMemory(v1, 4);
-    mUnk_60 = v1;
-    mUnk_64 = func_020043f8(a1);
-    mUnk_6a = a1;
+    mBuffer = (u8 *) AllocMemory(dataSize, 4);
+    mDataSize = dataSize;
+    mHeaderOffset = ComputeTableOffsetWrapper(tableIndex);
+    mTableIndex = tableIndex;
 }
 
-s32 UnkStruct_02004304::func_02004560(u16 a1) {
-    s32 v1;
+BOOL BackupManager::StartSave(u16 tableIndex) {
+    s32 state;
 
-    func_020044f8(a1);
-    v1 = mUnk_58;
-    switch (v1) {
-        case 0:
-        case 0xb:
-        case 0xd:
-        case 0x14:
-        case 0x15:
+    SetupTable(tableIndex);
+    state = mState;
+    switch (state) {
+        case BACKUP_STATE_IDLE:
+        case BACKUP_STATE_SAVE_DONE:
+        case BACKUP_STATE_SAVE_FAILED:
+        case BACKUP_STATE_LOAD_DONE:
+        case BACKUP_STATE_LOAD_FAILED:
         case 0x18:
         case 0x19:
-            mUnk_69 = 1;
-            mUnk_68 = 0;
-            mUnk_58 = 1;
-            mUnk_68 = 0;
-            return 1;
+            mMode = BACKUP_MODE_SAVE;
+            mErrorCode = BACKUP_ERROR_NONE;
+            mState = BACKUP_STATE_SAVE_OPEN;
+            mErrorCode = BACKUP_ERROR_NONE;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void UnkStruct_02004304::func_020045e8(u16 a1) {
-    mUnk_70 = 0;
-    func_020045fc(a1);
+void BackupManager::StartFullLoad(u16 tableIndex) {
+    mHeaderOnly = FALSE;
+    StartLoad(tableIndex);
 }
 
-s32 UnkStruct_02004304::func_020045fc(s32 a1) {
-    s32 v1;
+BOOL BackupManager::StartLoad(s32 tableIndex) {
+    s32 state;
 
-    func_020044f8(a1);
-    v1 = mUnk_58;
-    switch (v1) {
-        case 0:
-        case 0xb:
-        case 0xd:
-        case 0x14:
-        case 0x15:
+    SetupTable(tableIndex);
+    state = mState;
+    switch (state) {
+        case BACKUP_STATE_IDLE:
+        case BACKUP_STATE_SAVE_DONE:
+        case BACKUP_STATE_SAVE_FAILED:
+        case BACKUP_STATE_LOAD_DONE:
+        case BACKUP_STATE_LOAD_FAILED:
         case 0x18:
         case 0x19:
-            mUnk_69 = 2;
-            mUnk_68 = 0;
-            mUnk_58 = 0xe;
-            mUnk_68 = 0;
-            return 1;
+            mMode = BACKUP_MODE_LOAD;
+            mErrorCode = BACKUP_ERROR_NONE;
+            mState = BACKUP_STATE_LOAD_OPEN;
+            mErrorCode = BACKUP_ERROR_NONE;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 UnkStruct_02004304::func_0200468c(u16 a1) {
-    s32 v1;
+BOOL BackupManager::StartErase(u16 tableIndex) {
+    s32 state;
 
-    func_020044f8(a1);
-    v1 = mUnk_58;
-    switch (v1) {
-        case 0:
-        case 0xb:
-        case 0xd:
-        case 0x14:
-        case 0x15:
+    SetupTable(tableIndex);
+    state = mState;
+    switch (state) {
+        case BACKUP_STATE_IDLE:
+        case BACKUP_STATE_SAVE_DONE:
+        case BACKUP_STATE_SAVE_FAILED:
+        case BACKUP_STATE_LOAD_DONE:
+        case BACKUP_STATE_LOAD_FAILED:
         case 0x18:
         case 0x19:
-            mUnk_69 = 3;
-            mUnk_68 = 0;
-            mUnk_58 = 1;
-            mUnk_68 = 0;
-            return 1;
+            mMode = BACKUP_MODE_ERASE;
+            mErrorCode = BACKUP_ERROR_NONE;
+            mState = BACKUP_STATE_SAVE_OPEN;
+            mErrorCode = BACKUP_ERROR_NONE;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void UnkStruct_02004304::func_02004718(u16 a1) {
-    mUnk_70 = 1;
-    func_020045fc(a1);
+void BackupManager::StartHeaderCheck(u16 tableIndex) {
+    mHeaderOnly = TRUE;
+    StartLoad(tableIndex);
 }
 
-s32 UnkStruct_02004304::func_0200472c() {
-    s32 v1;
+s32 BackupManager::Update() {
+    s32 mode;
 
-    v1 = mUnk_69;
-    switch (v1) {
-        case 1:
-            return func_02004774(0);
-        case 2:
-            return func_02004cf0();
-        case 3:
-            return func_02005044();
+    mode = mMode;
+    switch (mode) {
+        case BACKUP_MODE_SAVE:
+            return UpdateSave(0);
+        case BACKUP_MODE_LOAD:
+            return UpdateLoad();
+        case BACKUP_MODE_ERASE:
+            return UpdateErase();
         default:
             return 0x80;
     }
 }
 
-s8 *data_020a1f10 = (s8 *) "DSRASA\0\0";
+s8 *gBackupMagic = (s8 *) "DSRASA\0\0";
 
-s32 UnkStruct_02004304::func_02004774(s32 a1) {
-    s32 v1 = 0;
+s32 BackupManager::UpdateSave(s32 erase) {
+    s32 result = BACKUP_RESULT_BUSY;
 
-    switch (mUnk_58) {
-        case 1: {
-            if (mUnk_00->func_v2() == 0) {
-                mUnk_58 = 13;
-                mUnk_68 = 1;
+    switch (mState) {
+        case BACKUP_STATE_SAVE_OPEN: {
+            if (mCurrentBackup->Open() == 0) {
+                mState = BACKUP_STATE_SAVE_FAILED;
+                mErrorCode = BACKUP_ERROR_OPEN;
                 break;
             }
-            s32 a = GetBackupPageSize();
-            if (((a + 0x1b) & ~(a - 1)) + ((mUnk_60 + (a - 1)) & ~(a - 1)) > data_020aa6e8) {
-                mUnk_58 = 13;
-                mUnk_68 = 0;
+            s32 pageSize = GetBackupPageSize();
+            if (((pageSize + 0x1b) & ~(pageSize - 1)) + ((mDataSize + (pageSize - 1)) & ~(pageSize - 1)) >
+                gBackupTotalSize) {
+                mState = BACKUP_STATE_SAVE_FAILED;
+                mErrorCode = 0;
                 break;
             }
-            if (mUnk_00->func_v5(mUnk_64, mUnk_3c, 0x1c, 0) == 0) {
-                mUnk_58 = 13;
-                mUnk_68 = 2;
+            if (mCurrentBackup->Read(mHeaderOffset, mMagic, 0x1c, 0) == 0) {
+                mState = BACKUP_STATE_SAVE_FAILED;
+                mErrorCode = BACKUP_ERROR_HEADER_READ_START;
                 break;
             }
-            mUnk_58 = 2;
-            mUnk_68 = 0;
+            mState = BACKUP_STATE_WAIT_HEADER_READ;
+            mErrorCode = BACKUP_ERROR_NONE;
         }
-        case 2:
-            if (mUnk_00->func_v6(0) == 0) {
+        case BACKUP_STATE_WAIT_HEADER_READ:
+            if (mCurrentBackup->AdvanceRequest(0) == 0) {
                 break;
             }
-            if (mUnk_00->mResultCode == 0) {
-                s32 c = 0;
-                if (func_020050fc() != 0) {
-                    if (func_0200516c(this, mUnk_3c, 0x18, mUnk_54) == 0) {
-                        c = 1;
+            if (mCurrentBackup->mResultCode == 0) {
+                s32 needsNewHeader = 0;
+                if (IsMagicValid() != 0) {
+                    if (IsChecksumValid(this, mMagic, 0x18, mHeaderChecksum) == 0) {
+                        needsNewHeader = 1;
                     } else {
-                        mUnk_44[0] = mUnk_64 + ((GetBackupPageSize() + 0x1b) & ~(GetBackupPageSize() - 1));
+                        mCopyOffsets[0] = mHeaderOffset + ((GetBackupPageSize() + 0x1b) & ~(GetBackupPageSize() - 1));
                     }
-                    if (a1 == 0 && c == 0) {
-                        mUnk_50 = (mUnk_50 + 1) % func_02004398(this, mUnk_6a);
+                    if (erase == 0 && needsNewHeader == 0) {
+                        mCopyIndex = (mCopyIndex + 1) % GetCopyCount(this, mTableIndex);
                     }
                 } else {
-                    c = 1;
+                    needsNewHeader = 1;
                 }
-                if (c != 0) {
-                    MI_CpuFill8(mUnk_3c, 0, 0x1c);
+                if (needsNewHeader != 0) {
+                    MI_CpuFill8(mMagic, 0, 0x1c);
                     for (s32 i = 0; i < 8; i++) {
-                        mUnk_3c[i] = data_020a1f10[i];
+                        mMagic[i] = gBackupMagic[i];
                     }
-                    u32 d = func_02004398(this, mUnk_6a);
-                    for (u32 j = 0; j < d; j++) {
-                        mUnk_44[j] = -2;
-                        mUnk_4c[j] = 0;
+                    u32 copyCount = GetCopyCount(this, mTableIndex);
+                    for (u32 j = 0; j < copyCount; j++) {
+                        mCopyOffsets[j] = BACKUP_COPY_EMPTY;
+                        mCopyChecksums[j] = 0;
                     }
-                    mUnk_50 = 0;
+                    mCopyIndex = 0;
                     mUnk_52 = 0;
                     mUnk_56 = 0;
                 }
-                if (c == 0) {
-                    u32 g = data_020aa6e8;
-                    if (mUnk_60 + func_0200446c(mUnk_50) > g) {
-                        mUnk_58 = 13;
-                        mUnk_68 = 0;
+                if (needsNewHeader == 0) {
+                    u32 totalSize = gBackupTotalSize;
+                    if (mDataSize + GetCopyOffset(mCopyIndex) > totalSize) {
+                        mState = BACKUP_STATE_SAVE_FAILED;
+                        mErrorCode = 0;
                         break;
                     }
                 }
-                if (a1 != 0) {
-                    mUnk_58 = 7;
-                    mUnk_68 = 0;
+                if (erase != 0) {
+                    mState = BACKUP_STATE_PREPARE_HEADER;
+                    mErrorCode = BACKUP_ERROR_NONE;
                 } else {
-                    mUnk_58 = 3;
-                    mUnk_68 = 0;
+                    mState = BACKUP_STATE_WRITE_DATA;
+                    mErrorCode = BACKUP_ERROR_NONE;
                 }
             } else {
-                mUnk_58 = 13;
-                mUnk_68 = 3;
+                mState = BACKUP_STATE_SAVE_FAILED;
+                mErrorCode = BACKUP_ERROR_HEADER_READ;
             }
             break;
-        case 3:
-            func_02005054(a1);
-            if (mUnk_00->func_v4(func_0200446c(mUnk_50), mUnk_5c, mUnk_60, 0) == 0) {
-                mUnk_58 = 13;
-                mUnk_68 = 4;
+        case BACKUP_STATE_WRITE_DATA:
+            FillBuffer(erase);
+            if (mCurrentBackup->Write(GetCopyOffset(mCopyIndex), mBuffer, mDataSize, 0) == 0) {
+                mState = BACKUP_STATE_SAVE_FAILED;
+                mErrorCode = BACKUP_ERROR_DATA_WRITE_START;
                 break;
             }
-            mUnk_58 = 4;
-            mUnk_68 = 0;
-        case 4:
-            if (mUnk_00->func_v6(0) == 0) {
+            mState = BACKUP_STATE_WAIT_DATA_WRITE;
+            mErrorCode = BACKUP_ERROR_NONE;
+        case BACKUP_STATE_WAIT_DATA_WRITE:
+            if (mCurrentBackup->AdvanceRequest(0) == 0) {
                 break;
             }
-            if (mUnk_00->mResultCode == 0) {
-                mUnk_58 = 7;
-                mUnk_68 = 0;
+            if (mCurrentBackup->mResultCode == 0) {
+                mState = BACKUP_STATE_PREPARE_HEADER;
+                mErrorCode = BACKUP_ERROR_NONE;
             } else {
-                mUnk_58 = 13;
-                mUnk_68 = 5;
+                mState = BACKUP_STATE_SAVE_FAILED;
+                mErrorCode = BACKUP_ERROR_DATA_WRITE;
             }
             break;
-        case 7:
-            if (a1 != 0) {
-                mUnk_4c[mUnk_50] = 0;
-                mUnk_44[mUnk_50] = -2;
-                s32 e = func_02004398(this, mUnk_6a);
-                if (e < 1) {
-                    e = 1;
+        case BACKUP_STATE_PREPARE_HEADER:
+            if (erase != 0) {
+                mCopyChecksums[mCopyIndex] = 0;
+                mCopyOffsets[mCopyIndex] = BACKUP_COPY_EMPTY;
+                s32 eraseCopyCount = GetCopyCount(this, mTableIndex);
+                if (eraseCopyCount < 1) {
+                    eraseCopyCount = 1;
                 }
-                s32 f;
-                for (f = 0; f < e; f++) {
-                    if (mUnk_44[f] != -2) {
+                s32 copy;
+                for (copy = 0; copy < eraseCopyCount; copy++) {
+                    if (mCopyOffsets[copy] != BACKUP_COPY_EMPTY) {
                         break;
                     }
                 }
-                if (f >= e) {
-                    MI_CpuFill8(mUnk_3c, 0, 0x1c);
+                if (copy >= eraseCopyCount) {
+                    MI_CpuFill8(mMagic, 0, 0x1c);
                 } else {
-                    mUnk_50 = (mUnk_50 + (e - 1)) % e;
-                    mUnk_54 = func_0200513c(this, mUnk_3c, 0x18);
+                    mCopyIndex = (mCopyIndex + (eraseCopyCount - 1)) % eraseCopyCount;
+                    mHeaderChecksum = ComputeChecksum(this, mMagic, 0x18);
                 }
             } else {
-                mUnk_44[mUnk_50] = func_0200446c(mUnk_50);
-                mUnk_4c[mUnk_50] = func_0200513c(this, mUnk_5c, mUnk_60);
-                mUnk_54 = func_0200513c(this, mUnk_3c, 0x18);
+                mCopyOffsets[mCopyIndex] = GetCopyOffset(mCopyIndex);
+                mCopyChecksums[mCopyIndex] = ComputeChecksum(this, mBuffer, mDataSize);
+                mHeaderChecksum = ComputeChecksum(this, mMagic, 0x18);
             }
-            if (mUnk_00->func_v4(mUnk_64, mUnk_3c, 0x1c, 0) == 0) {
-                mUnk_58 = 13;
-                mUnk_68 = 6;
+            if (mCurrentBackup->Write(mHeaderOffset, mMagic, 0x1c, 0) == 0) {
+                mState = BACKUP_STATE_SAVE_FAILED;
+                mErrorCode = BACKUP_ERROR_HEADER_WRITE_START;
                 break;
             }
-            mUnk_58 = 9;
-            mUnk_68 = 0;
-        case 9:
-            if (mUnk_00->func_v6(0) == 0) {
+            mState = BACKUP_STATE_WAIT_HEADER_WRITE;
+            mErrorCode = BACKUP_ERROR_NONE;
+        case BACKUP_STATE_WAIT_HEADER_WRITE:
+            if (mCurrentBackup->AdvanceRequest(0) == 0) {
                 break;
             }
-            if (mUnk_00->mResultCode == 0) {
-                mUnk_58 = 11;
-                mUnk_68 = 0;
+            if (mCurrentBackup->mResultCode == 0) {
+                mState = BACKUP_STATE_SAVE_DONE;
+                mErrorCode = BACKUP_ERROR_NONE;
             } else {
-                mUnk_58 = 13;
-                mUnk_68 = 7;
+                mState = BACKUP_STATE_SAVE_FAILED;
+                mErrorCode = BACKUP_ERROR_HEADER_WRITE;
             }
             break;
-        case 11:
-            mUnk_00->Close();
-            v1 = 1;
+        case BACKUP_STATE_SAVE_DONE:
+            mCurrentBackup->Close();
+            result = BACKUP_RESULT_DONE;
             break;
-        case 13:
-            mUnk_00->Close();
-            v1 = (mUnk_68 | 0x80) & 0xff;
+        case BACKUP_STATE_SAVE_FAILED:
+            mCurrentBackup->Close();
+            result = (mErrorCode | BACKUP_RESULT_ERROR) & 0xff;
             break;
         default:
-            v1 = 0x80;
+            result = BACKUP_RESULT_ERROR;
             break;
     }
-    return v1;
+    return result;
 }
 
-s32 UnkStruct_02004304::func_02004cf0() {
-    s32 v1 = 0;
+s32 BackupManager::UpdateLoad() {
+    s32 result = BACKUP_RESULT_BUSY;
 
-    switch (mUnk_58) {
-        case 14: {
-            if (mUnk_00->func_v2() == 0) {
-                mUnk_58 = 21;
-                mUnk_68 = 1;
+    switch (mState) {
+        case BACKUP_STATE_LOAD_OPEN: {
+            if (mCurrentBackup->Open() == 0) {
+                mState = BACKUP_STATE_LOAD_FAILED;
+                mErrorCode = BACKUP_ERROR_OPEN;
                 break;
             }
-            s32 a = GetBackupPageSize();
-            s32 b = a - 1;
-            if (mUnk_64 + ((a + 0x1b) & ~b) + ((mUnk_60 + b) & ~b) > data_020aa6e8) {
-                mUnk_58 = 13;
-                mUnk_68 = 0;
+            s32 pageSize = GetBackupPageSize();
+            s32 pageRound = pageSize - 1;
+            if (mHeaderOffset + ((pageSize + 0x1b) & ~pageRound) + ((mDataSize + pageRound) & ~pageRound) >
+                gBackupTotalSize) {
+                mState = BACKUP_STATE_SAVE_FAILED;
+                mErrorCode = 0;
                 break;
             }
-            if (mUnk_00->func_v5(mUnk_64, mUnk_3c, 0x1c, 0) == 0) {
-                mUnk_58 = 21;
-                mUnk_68 = 2;
+            if (mCurrentBackup->Read(mHeaderOffset, mMagic, 0x1c, 0) == 0) {
+                mState = BACKUP_STATE_LOAD_FAILED;
+                mErrorCode = BACKUP_ERROR_HEADER_READ_START;
                 break;
             }
-            mUnk_58 = 15;
-            mUnk_68 = 0;
+            mState = BACKUP_STATE_WAIT_LOAD_HEADER;
+            mErrorCode = BACKUP_ERROR_NONE;
         }
-        case 15:
-            if (mUnk_00->func_v6(0) == 0) {
+        case BACKUP_STATE_WAIT_LOAD_HEADER:
+            if (mCurrentBackup->AdvanceRequest(0) == 0) {
                 break;
             }
-            if (mUnk_00->mResultCode == 0) {
-                if (func_020050fc() != 0) {
-                    if (func_0200516c(this, mUnk_3c, 0x18, mUnk_54) != 0) {
-                        if (mUnk_70 != 0) {
-                            mUnk_70 = 0;
-                            mUnk_58 = 20;
-                            mUnk_68 = 0;
+            if (mCurrentBackup->mResultCode == 0) {
+                if (IsMagicValid() != 0) {
+                    if (IsChecksumValid(this, mMagic, 0x18, mHeaderChecksum) != 0) {
+                        if (mHeaderOnly != FALSE) {
+                            mHeaderOnly = FALSE;
+                            mState = BACKUP_STATE_LOAD_DONE;
+                            mErrorCode = BACKUP_ERROR_NONE;
                         } else {
-                            mUnk_58 = 16;
-                            mUnk_68 = 0;
+                            mState = BACKUP_STATE_READ_DATA;
+                            mErrorCode = BACKUP_ERROR_NONE;
                         }
                     } else {
-                        mUnk_58 = 21;
-                        mUnk_68 = 11;
+                        mState = BACKUP_STATE_LOAD_FAILED;
+                        mErrorCode = BACKUP_ERROR_DATA_CHECKSUM;
                     }
                 } else {
-                    mUnk_58 = 21;
-                    mUnk_68 = 10;
+                    mState = BACKUP_STATE_LOAD_FAILED;
+                    mErrorCode = BACKUP_ERROR_NO_SAVE;
                 }
             } else {
-                mUnk_58 = 21;
-                mUnk_68 = 3;
+                mState = BACKUP_STATE_LOAD_FAILED;
+                mErrorCode = BACKUP_ERROR_HEADER_READ;
             }
             break;
-        case 16:
-            if (mUnk_74 != 0) {
-                mUnk_50 = (mUnk_50 + (func_02004398(this, mUnk_6a) - 1)) % func_02004398(this, mUnk_6a);
-                mUnk_74 = 0;
+        case BACKUP_STATE_READ_DATA:
+            if (mPrevCopyRequested != FALSE) {
+                mCopyIndex = (mCopyIndex + (GetCopyCount(this, mTableIndex) - 1)) % GetCopyCount(this, mTableIndex);
+                mPrevCopyRequested = FALSE;
             }
-            if (mUnk_00->func_v5(mUnk_44[mUnk_50], mUnk_5c, mUnk_60, 0) == 0) {
-                mUnk_58 = 21;
-                mUnk_68 = 8;
+            if (mCurrentBackup->Read(mCopyOffsets[mCopyIndex], mBuffer, mDataSize, 0) == 0) {
+                mState = BACKUP_STATE_LOAD_FAILED;
+                mErrorCode = BACKUP_ERROR_DATA_READ_START;
                 break;
             }
-            mUnk_58 = 17;
-            mUnk_68 = 0;
-        case 17:
-            if (mUnk_00->func_v6(0) == 0) {
+            mState = BACKUP_STATE_WAIT_DATA_READ;
+            mErrorCode = BACKUP_ERROR_NONE;
+        case BACKUP_STATE_WAIT_DATA_READ:
+            if (mCurrentBackup->AdvanceRequest(0) == 0) {
                 break;
             }
-            if (mUnk_00->mResultCode == 0) {
-                if (func_0200516c(this, mUnk_5c, mUnk_60, mUnk_4c[mUnk_50]) != 0) {
-                    func_020050b8();
-                    mUnk_58 = 20;
-                    mUnk_68 = 0;
+            if (mCurrentBackup->mResultCode == 0) {
+                if (IsChecksumValid(this, mBuffer, mDataSize, mCopyChecksums[mCopyIndex]) != 0) {
+                    CopyBufferToRegions();
+                    mState = BACKUP_STATE_LOAD_DONE;
+                    mErrorCode = BACKUP_ERROR_NONE;
                 } else {
-                    mUnk_58 = 21;
-                    mUnk_68 = 11;
+                    mState = BACKUP_STATE_LOAD_FAILED;
+                    mErrorCode = BACKUP_ERROR_DATA_CHECKSUM;
                 }
             } else {
-                mUnk_58 = 21;
-                mUnk_68 = 9;
+                mState = BACKUP_STATE_LOAD_FAILED;
+                mErrorCode = BACKUP_ERROR_DATA_READ;
             }
             break;
-        case 20:
-            mUnk_00->Close();
-            v1 = 1;
+        case BACKUP_STATE_LOAD_DONE:
+            mCurrentBackup->Close();
+            result = BACKUP_RESULT_DONE;
             break;
-        case 21:
-            mUnk_00->Close();
-            v1 = (mUnk_68 | 0x80) & 0xff;
+        case BACKUP_STATE_LOAD_FAILED:
+            mCurrentBackup->Close();
+            result = (mErrorCode | BACKUP_RESULT_ERROR) & 0xff;
             break;
         default:
-            v1 = 0x80;
+            result = BACKUP_RESULT_ERROR;
             break;
     }
-    return v1;
+    return result;
 }
 
-s32 UnkStruct_02004304::func_02005044() {
-    return func_02004774(1);
+s32 BackupManager::UpdateErase() {
+    return UpdateSave(1);
 }
 
-void UnkStruct_02004304::func_02005054(s32 a1) {
-    struct Unk02005054Z *v1;
-    void *(*v2)(void);
-    u8 *v3;
-    s32 v4;
+void BackupManager::FillBuffer(s32 erase) {
+    struct BackupRegion *region;
+    void *(*getData)(void);
+    u8 *dest;
+    s32 size;
 
-    v1 = mUnk_6c;
-    v2 = v1->mUnk_00;
-    v3 = mUnk_5c;
-    if (v2 == 0) {
+    region = mTable;
+    getData = region->mGetData;
+    dest = mBuffer;
+    if (getData == NULL) {
         return;
     }
     do {
-        if (a1 != 0) {
-            MI_CpuFill8(v3, 0, v1->mUnk_04);
+        if (erase != 0) {
+            MI_CpuFill8(dest, 0, region->mSizeOrCopyCount);
         } else {
-            MI_CpuCopy8(v2(), v3, v1->mUnk_04);
+            MI_CpuCopy8(getData(), dest, region->mSizeOrCopyCount);
         }
-        v4 = v1->mUnk_04;
-        v1++;
-        v2 = v1->mUnk_00;
-        v3 += v4;
-    } while (v2 != 0);
+        size = region->mSizeOrCopyCount;
+        region++;
+        getData = region->mGetData;
+        dest += size;
+    } while (getData != NULL);
 }
 
-void UnkStruct_02004304::func_020050b8() {
-    struct Unk02005054Z *v1;
-    u8 *v2;
-    void *(*v3)(void);
-    s32 v4;
+void BackupManager::CopyBufferToRegions() {
+    struct BackupRegion *region;
+    u8 *src;
+    void *(*getData)(void);
+    s32 size;
 
-    v1 = mUnk_6c;
-    v2 = mUnk_5c;
-    v3 = v1->mUnk_00;
-    if (v3 == 0) {
+    region = mTable;
+    src = mBuffer;
+    getData = region->mGetData;
+    if (getData == NULL) {
         return;
     }
     do {
-        MI_CpuCopy8(v2, v3(), v1->mUnk_04);
-        v4 = v1->mUnk_04;
-        v1++;
-        v3 = v1->mUnk_00;
-        v2 += v4;
-    } while (v3 != 0);
+        MI_CpuCopy8(src, getData(), region->mSizeOrCopyCount);
+        size = region->mSizeOrCopyCount;
+        region++;
+        getData = region->mGetData;
+        src += size;
+    } while (getData != NULL);
 }
 
-s32 UnkStruct_02004304::func_020050fc() {
+BOOL BackupManager::IsMagicValid() {
 
-    for (s32 v1 = 0; v1 < 8; v1++) {
-        if ((s8) mUnk_3c[v1] != data_020a1f10[v1]) {
-            return 0;
+    for (s32 i = 0; i < 8; i++) {
+        if ((s8) mMagic[i] != gBackupMagic[i]) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_0200513c(void *a0, u8 *a1, s32 a2) {
-    u16 v1;
-    s32 v2;
-    s32 v3;
+s32 ComputeChecksum(void *manager, u8 *data, s32 size) {
+    u16 sum;
+    s32 i;
+    s32 byte;
 
-    v1 = 0;
-    v2 = 0;
-    if (a2 <= 0) {
-        return v1;
+    sum = 0;
+    i = 0;
+    if (size <= 0) {
+        return sum;
     }
     do {
-        v3 = *a1;
-        a1++;
-        v2++;
-        v1 += v3;
-    } while (v2 < a2);
-    return v1;
+        byte = *data;
+        data++;
+        i++;
+        sum += byte;
+    } while (i < size);
+    return sum;
 }
 
-s32 func_0200516c(void *a0, u8 *a1, s32 a2, s32 a3) {
-    return a3 == func_0200513c(a0, a1, a2);
+BOOL IsChecksumValid(void *manager, u8 *data, s32 size, s32 checksum) {
+    return checksum == ComputeChecksum(manager, data, size);
 }

@@ -151,7 +151,7 @@ void CCaptureDeltaPolygon::func_ov003_020e7bac(Unk020031ac *a1, s32 a2) {
         v3.mUnk_04 = mUnk_1c[2].mUnk_04;
         v3.mUnk_08 = mUnk_1c[3].mUnk_00;
         v3.mUnk_0c = mUnk_1c[3].mUnk_04;
-        if (func_02003e50(&v2, &v3, &mUnk_14) != 0) {
+        if (IntersectSegments(&v2, &v3, &mUnk_14) != 0) {
             mUnk_44 = mUnk_44 | 2;
         }
         if (mUnk_44 == 0) {
@@ -163,7 +163,7 @@ void CCaptureDeltaPolygon::func_ov003_020e7bac(Unk020031ac *a1, s32 a2) {
             v3.mUnk_04 = mUnk_1c[3].mUnk_04;
             v3.mUnk_08 = mUnk_1c[0].mUnk_00;
             v3.mUnk_0c = mUnk_1c[0].mUnk_04;
-            if (func_02003e50(&v2, &v3, &mUnk_14) != 0) {
+            if (IntersectSegments(&v2, &v3, &mUnk_14) != 0) {
                 mUnk_44 = mUnk_44 | 4;
             }
         }
@@ -176,7 +176,7 @@ void CCaptureDeltaPolygon::func_ov003_020e7bac(Unk020031ac *a1, s32 a2) {
             v3.mUnk_04 = mUnk_1c[1].mUnk_04;
             v3.mUnk_08 = mUnk_1c[3].mUnk_00;
             v3.mUnk_0c = mUnk_1c[3].mUnk_04;
-            if (func_02003e50(&v2, &v3, 0) == 0) {
+            if (IntersectSegments(&v2, &v3, 0) == 0) {
                 mUnk_44 = mUnk_44 | 1;
                 mUnk_40 = func_ov003_020e7838(mUnk_1c);
             }

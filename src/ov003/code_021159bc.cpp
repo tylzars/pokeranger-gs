@@ -50,7 +50,7 @@ void CSkyObjMessage::func_ov003_02115bac(s32 a1, s32 a2) {
     mUnk_21c = a2;
     mUnk_230 = -1;
     v1 = &mUnk_1d4;
-    v1->func_v2(1);
+    v1->InitBoxes(1);
     v2 = mUnk_220;
     func_02006de4(&mUnk_1d4, 0, 0, -0xf8fffd80, 0x20, 2, 0, 0, 0x280, mUnk_230, 4, v2 == 0x1000115 ? 0xe : 0xf, v2,
                   mUnk_21c, 0);
@@ -96,11 +96,11 @@ void CSkyObjMessage::func_ov003_02115d3c() {
         return;
     }
     v1 = &mUnk_1d4;
-    v1->func_v10(0);
+    v1->ArrangeBox(0);
 }
 
 void CSkyObjMessage::func_ov003_02115d64(const u8 *a1, s32 a2) {
-    mUnk_1d4.func_v7(0, mUnk_21c);
+    mUnk_1d4.ClearBox(0, mUnk_21c);
     s32 b = func_ov003_02115ef0(a1);
 
     if (mUnk_224 & 2) {
@@ -110,7 +110,7 @@ void CSkyObjMessage::func_ov003_02115d64(const u8 *a1, s32 a2) {
     } else {
         mUnk_228 = (mUnk_22c - b) >> 1;
     }
-    mUnk_1d4.func_v3(0, 0, 0, a2, a1, 0);
+    mUnk_1d4.PrintText(0, 0, 0, a2, a1, 0);
 }
 
 void CSkyObjMessage::func_ov003_02115e28(s32 a1, s32 a2, s32 a3) {

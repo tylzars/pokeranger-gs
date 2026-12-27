@@ -4,95 +4,141 @@
 #include "main/code_02003ca0.h"
 #include "main/code_02004398.h"
 
-struct Unk020059fc;
+// BackupManager state: the step a save, load or two stage save is at.
+#define BACKUP_STATE_IDLE 0
+#define BACKUP_STATE_SAVE_OPEN 1
+#define BACKUP_STATE_WAIT_HEADER_READ 2
+#define BACKUP_STATE_WRITE_DATA 3
+#define BACKUP_STATE_WAIT_DATA_WRITE 4
+#define BACKUP_STATE_PREPARE_HEADER 7
+#define BACKUP_STATE_RESUME_SAVE 8
+#define BACKUP_STATE_WAIT_HEADER_WRITE 9
+// Error code: which step failed. A save or load that does not fit the backup fails with 0.
+#define BACKUP_ERROR_NONE 0
+#define BACKUP_ERROR_OPEN 1
+#define BACKUP_ERROR_HEADER_READ_START 2
+#define BACKUP_ERROR_HEADER_READ 3
+#define BACKUP_ERROR_DATA_WRITE_START 4
+#define BACKUP_ERROR_DATA_WRITE 5
+#define BACKUP_ERROR_HEADER_WRITE_START 6
+#define BACKUP_ERROR_HEADER_WRITE 7
+#define BACKUP_ERROR_DATA_READ_START 8
+#define BACKUP_ERROR_DATA_READ 9
+#define BACKUP_ERROR_NO_SAVE 10
+// Results of the step functions; a failure is BACKUP_RESULT_ERROR or-ed with the error code.
+#define BACKUP_RESULT_BUSY 0
+#define BACKUP_RESULT_DONE 1
+#define BACKUP_RESULT_PAUSED 2
+#define BACKUP_RESULT_ERROR 0x80
+// BackupManager mode: the operation last started.
+#define BACKUP_MODE_SAVE 1
+#define BACKUP_MODE_LOAD 2
+#define BACKUP_MODE_ERASE 3
+// Entry of mCopyOffsets for a copy that is not written.
+#define BACKUP_COPY_EMPTY -2
+// Pending request of CBackupSync.
+#define BACKUP_REQUEST_READ 1
+#define BACKUP_REQUEST_WRITE 2
+#define BACKUP_STATE_WAIT_RESUME 10
+#define BACKUP_STATE_SAVE_DONE 11
+#define BACKUP_STATE_CLOSED 12
+#define BACKUP_STATE_SAVE_FAILED 13
+#define BACKUP_STATE_LOAD_OPEN 14
+#define BACKUP_STATE_WAIT_LOAD_HEADER 15
+#define BACKUP_STATE_READ_DATA 16
+#define BACKUP_STATE_WAIT_DATA_READ 17
+#define BACKUP_STATE_LOAD_DONE 20
+#define BACKUP_STATE_LOAD_FAILED 21
+#define BACKUP_ERROR_DATA_CHECKSUM 11
+struct BackupView;
 
-struct Unk020059fc {
+struct BackupView {
     /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 (*mUnk_10)(...);
-    /* 14 */ s32 mUnk_14;
+    /* 08 */ s32 mLockId;
+    /* 0c */ s32 mResultCode;
+    /* 10 */ s32 (*mCallback)(...);
+    /* 14 */ BOOL mRequestPending;
 };
 
 class CBackup : public CBackupBase {
 public:
     CBackup();
     virtual ~CBackup();
-    virtual s32 func_v4(s32 a1, u8 *a2, s32 a3, s32 a4);
-    virtual s32 func_v5(s32 a1, u8 *a2, s32 a3, s32 a4);
-    virtual s32 func_v6(s32 a1);
+    virtual s32 Write(s32 a1, u8 *a2, s32 a3, s32 a4);
+    virtual s32 Read(s32 a1, u8 *a2, s32 a3, s32 a4);
+    virtual s32 AdvanceRequest(s32 a1);
 };
 
 class CBackupSync : public CBackupBase {
 public:
     CBackupSync();
     virtual ~CBackupSync();
-    virtual s32 func_v2();
-    virtual s32 func_v4(s32 a1, u8 *a2, s32 a3, s32 a4);
-    virtual s32 func_v5(s32 a1, u8 *a2, s32 a3, s32 a4);
-    virtual s32 func_v6(s32 a1); // advances the pending request
+    virtual s32 Open();
+    virtual s32 Write(s32 a1, u8 *a2, s32 a3, s32 a4);
+    virtual s32 Read(s32 a1, u8 *a2, s32 a3, s32 a4);
+    virtual s32 AdvanceRequest(s32 a1); // advances the pending request
 
     /* 18 */ s32 mBackupPos;
     /* 1c */ s32 mRequest;
 };
 
-struct UnkStruct_02004304 {
-    UnkStruct_02004304(s32 a1);
-    ~UnkStruct_02004304();
-    s32 func_020043c4(s32 a1);
-    s32 func_020043f8(s32 a1);
-    s32 func_02004404(u32 a1);
-    s32 func_0200446c(s32 a1);
-    s32 func_020044a8(s32 a1);
-    void func_020044f8(s32 a1);
-    s32 func_02004560(u16 a1);
-    void func_020045e8(u16 a1);
-    s32 func_020045fc(s32 a1);
-    s32 func_0200468c(u16 a1);
-    void func_02004718(u16 a1);
-    s32 func_0200472c();
-    s32 func_02004774(s32 a1);
-    s32 func_02004cf0();
-    s32 func_02005044();
-    void func_02005054(s32 a1);
-    void func_020050b8();
-    s32 func_020050fc();
-    s32 func_02005188();
-    s32 func_0200565c(s32 a1);
-    s32 func_020056e4();
+struct BackupManager {
+    BackupManager(s32 a1);
+    ~BackupManager();
+    s32 GetDataSize(s32 a1);
+    s32 ComputeTableOffsetWrapper(s32 a1);
+    s32 ComputeTableOffset(u32 a1);
+    s32 GetCopyOffset(s32 a1);
+    s32 GetTableSize(s32 a1);
+    void SetupTable(s32 a1);
+    BOOL StartSave(u16 a1);
+    void StartFullLoad(u16 a1);
+    BOOL StartLoad(s32 a1);
+    BOOL StartErase(u16 a1);
+    void StartHeaderCheck(u16 a1);
+    s32 Update();
+    s32 UpdateSave(s32 a1);
+    s32 UpdateLoad();
+    s32 UpdateErase();
+    void FillBuffer(s32 a1);
+    void CopyBufferToRegions();
+    BOOL IsMagicValid();
+    s32 UpdateTwoStageSave();
+    BOOL StartTwoStageSave(s32 a1);
+    BOOL ContinueTwoStageSave();
 
-    /* 00 */ CBackupBase *mUnk_00;
-    /* 04 */ CBackup mUnk_04;
-    /* 1c */ CBackupSync mUnk_1c;
-    /* 3c */ u8 mUnk_3c[0x8];
-    /* 44 */ s32 mUnk_44[2];
-    /* 4c */ u16 mUnk_4c[2];
-    /* 50 */ u16 mUnk_50;
+    /* 00 */ CBackupBase *mCurrentBackup;
+    /* 04 */ CBackup mBackup;
+    /* 1c */ CBackupSync mBackupSync;
+    /* 3c */ u8 mMagic[0x8];
+    /* 44 */ s32 mCopyOffsets[2];
+    /* 4c */ u16 mCopyChecksums[2];
+    /* 50 */ u16 mCopyIndex;
     /* 52 */ u16 mUnk_52;
-    /* 54 */ u16 mUnk_54;
+    /* 54 */ u16 mHeaderChecksum;
     /* 56 */ u16 mUnk_56;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ u8 *mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 mUnk_68;
-    /* 69 */ u8 mUnk_69;
-    /* 6a */ u16 mUnk_6a;
-    /* 6c */ struct Unk02005054Z *mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
+    /* 58 */ s32 mState;
+    /* 5c */ u8 *mBuffer;
+    /* 60 */ s32 mDataSize;
+    /* 64 */ s32 mHeaderOffset;
+    /* 68 */ u8 mErrorCode;
+    /* 69 */ u8 mMode;
+    /* 6a */ u16 mTableIndex;
+    /* 6c */ struct BackupRegion *mTable;
+    /* 70 */ BOOL mHeaderOnly;
+    /* 74 */ BOOL mPrevCopyRequested;
 };
 
 class CPowerManage {
 public:
-    CPowerManage() : mUnk_04(0), mUnk_08(0), mUnk_0c(NULL) {}
+    CPowerManage() : mBlockFlags(0), mMode(0), mWakeCallback(NULL) {}
     ~CPowerManage();
-    virtual void func_v0();
-    virtual void func_v1();
+    virtual void Init();
+    virtual void Update();
 
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ void (*mUnk_0c)(void);
+    /* 4 */ s32 mBlockFlags;
+    /* 8 */ s32 mMode;
+    /* c */ void (*mWakeCallback)(void);
 };
 
-void func_020059fc(struct Unk020059fc *a0);
+void FinishBackupRequest(struct BackupView *backup);

@@ -78,8 +78,8 @@ typedef s32 (*FN)(...);
 typedef s32 (*FN)(...);
 
 CSkyPlayer::CSkyPlayer()
-    : mUnk_258(0), mUnk_25c(0), mUnk_262(0), mUnk_264(0xc000), mUnk_2a4(0), mUnk_2a8(0), mUnk_2bc(0), mUnk_698(0x80000, 0x78000),
-      mUnk_6a0(0x80000, 0xc0000), mUnk_6ac(0), mUnk_898(0), mUnk_89c(0), mUnk_8a4(-1),
+    : mUnk_258(0), mUnk_25c(0), mUnk_262(0), mUnk_264(0xc000), mUnk_2a4(0), mUnk_2a8(0), mUnk_2bc(0),
+      mUnk_698(0x80000, 0x78000), mUnk_6a0(0x80000, 0xc0000), mUnk_6ac(0), mUnk_898(0), mUnk_89c(0), mUnk_8a4(-1),
       mUnk_b3c(this) {
     mUnk_27c = 0;
     mUnk_148.mUnk_8a = 1;

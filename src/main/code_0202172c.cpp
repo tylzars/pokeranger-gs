@@ -64,7 +64,7 @@ UnkStruct_020b617c::UnkStruct_020b617c() {
 }
 
 UnkStruct_020b617c::~UnkStruct_020b617c() {
-    Unk02005fc4Z *v1;
+    SoundSystem *v1;
 
     v1 = mUnk_00;
     if (v1 != 0) {
@@ -74,17 +74,17 @@ UnkStruct_020b617c::~UnkStruct_020b617c() {
 }
 
 void UnkStruct_020b617c::func_02021770() {
-    Unk02005fc4Z *v1;
-    Unk02005fc4Z *v2;
+    SoundSystem *v1;
+    SoundSystem *v2;
 
     v1 = mUnk_00;
     if (!v1) {
-        v2 = new Unk02005fc4Z();
+        v2 = new SoundSystem();
         mUnk_00 = v2;
-        v2->func_02005fc4();
+        v2->Init();
     } else {
-        v1->func_020060c4();
-        mUnk_00->func_020060fc();
+        v1->ClearSeqHeap();
+        mUnk_00->ResetHeap();
     }
     mUnk_04 = -1;
     mUnk_08 = -1;
@@ -113,12 +113,12 @@ void UnkStruct_020b617c::func_02021814() {
 }
 
 void UnkStruct_020b617c::func_02021840() {
-    mUnk_00->func_020060b8();
+    mUnk_00->Update();
 }
 
 void UnkStruct_020b617c::func_02021850() {
     s32 v1;
-    Unk02005fc4Z *v2;
+    SoundSystem *v2;
 
     if (func_02021af8() != 0) {
         return;
@@ -128,12 +128,12 @@ void UnkStruct_020b617c::func_02021850() {
     }
     v1 = data_020bd32c.func_0205d944();
     v2 = mUnk_00;
-    if (v1 == v2->mUnk_b8) {
+    if (v1 == v2->mSeqGroup) {
         return;
     }
-    v2->func_020061a0(0);
-    mUnk_00->func_020060c4();
-    mUnk_00->func_0200611c(v1);
+    v2->StopSeq(0);
+    mUnk_00->ClearSeqHeap();
+    mUnk_00->LoadSeqGroup(v1);
 }
 
 void UnkStruct_020b617c::func_020218b4() {
@@ -142,9 +142,9 @@ void UnkStruct_020b617c::func_020218b4() {
     v1 = data_020bd32c.func_0205d944();
     func_02021b7c();
     func_02021bb4();
-    mUnk_00->func_020061a0(0);
-    mUnk_00->func_020060c4();
-    mUnk_00->func_0200611c(v1);
+    mUnk_00->StopSeq(0);
+    mUnk_00->ClearSeqHeap();
+    mUnk_00->LoadSeqGroup(v1);
 }
 
 void UnkStruct_020b617c::func_02021900(s32 a1) {
@@ -154,44 +154,44 @@ void UnkStruct_020b617c::func_02021900(s32 a1) {
         return;
     }
     v1 = data_020bd32c.func_0205d980();
-    if (v1 == mUnk_00->mUnk_bc && func_02021c7c(v1) != 0) {
+    if (v1 == mUnk_00->mSeqNumber && func_02021c7c(v1) != 0) {
         return;
     }
-    mUnk_00->func_02006154(v1, a1);
+    mUnk_00->StartSeq(v1, a1);
 }
 
 void UnkStruct_020b617c::func_02021968(s32 a1) {
-    mUnk_00->func_020061a0(0);
-    mUnk_00->func_020060c4();
-    mUnk_00->func_0200611c(a1);
+    mUnk_00->StopSeq(0);
+    mUnk_00->ClearSeqHeap();
+    mUnk_00->LoadSeqGroup(a1);
 }
 
 void UnkStruct_020b617c::func_02021998() {
-    mUnk_20 = mUnk_00->mUnk_b8;
-    mUnk_24 = mUnk_00->mUnk_bc;
+    mUnk_20 = mUnk_00->mSeqGroup;
+    mUnk_24 = mUnk_00->mSeqNumber;
 }
 
 void UnkStruct_020b617c::func_020219b4(s32 a1) {
-    mUnk_00->func_020061a0(0);
-    mUnk_00->func_020060c4();
-    mUnk_00->func_0200611c(a1);
+    mUnk_00->StopSeq(0);
+    mUnk_00->ClearSeqHeap();
+    mUnk_00->LoadSeqGroup(a1);
 }
 
 void UnkStruct_020b617c::func_020219e4(s32 a1) {
-    mUnk_00->func_020061a0(0);
-    mUnk_00->func_020060c4();
-    mUnk_00->func_0200611c(a1);
+    mUnk_00->StopSeq(0);
+    mUnk_00->ClearSeqHeap();
+    mUnk_00->LoadSeqGroup(a1);
 }
 
 void UnkStruct_020b617c::func_02021a14() {
-    mUnk_00->func_020061a0(0);
-    mUnk_00->func_020060c4();
-    mUnk_00->func_0200611c(mUnk_20);
+    mUnk_00->StopSeq(0);
+    mUnk_00->ClearSeqHeap();
+    mUnk_00->LoadSeqGroup(mUnk_20);
     mUnk_20 = -1;
 }
 
 void UnkStruct_020b617c::func_02021a48(s32 a1) {
-    mUnk_00->func_02006154(mUnk_24, a1);
+    mUnk_00->StartSeq(mUnk_24, a1);
     mUnk_24 = -1;
 }
 
@@ -208,13 +208,13 @@ s32 UnkStruct_020b617c::func_02021a6c() {
 }
 
 void UnkStruct_020b617c::func_02021a8c() {
-    mUnk_00->func_020061a0(0);
-    mUnk_00->func_020060c4();
-    mUnk_00->func_0200611c(data_020bd32c.func_0205c3a4(7));
+    mUnk_00->StopSeq(0);
+    mUnk_00->ClearSeqHeap();
+    mUnk_00->LoadSeqGroup(data_020bd32c.func_0205c3a4(7));
 }
 
 void UnkStruct_020b617c::func_02021ac8(s32 a1) {
-    mUnk_00->func_02006154(data_020bd32c.func_0205c3a4(8), a1);
+    mUnk_00->StartSeq(data_020bd32c.func_0205c3a4(8), a1);
 }
 
 BOOL UnkStruct_020b617c::func_02021af8() {
@@ -222,13 +222,13 @@ BOOL UnkStruct_020b617c::func_02021af8() {
 }
 
 void UnkStruct_020b617c::func_02021b1c(s32 a1, s32 a2) {
-    mUnk_00->func_02006154(a1, a2);
+    mUnk_00->StartSeq(a1, a2);
 }
 
 void UnkStruct_020b617c::func_02021b2c() {
     data_020bd32c.func_0205c43c(6, 1);
-    data_020bd32c.func_0205c43c(7, mUnk_00->mUnk_b8 & 0xff);
-    data_020bd32c.func_0205c43c(8, mUnk_00->mUnk_bc & 0xff);
+    data_020bd32c.func_0205c43c(7, mUnk_00->mSeqGroup & 0xff);
+    data_020bd32c.func_0205c43c(8, mUnk_00->mSeqNumber & 0xff);
 }
 
 void UnkStruct_020b617c::func_02021b7c() {
@@ -244,10 +244,10 @@ void UnkStruct_020b617c::func_02021bb4() {
 }
 
 void UnkStruct_020b617c::func_02021bd0(s32 a1) {
-    mUnk_00->func_020061a0(0);
-    mUnk_00->func_020060c4();
-    mUnk_00->func_0200611c(0x19);
-    mUnk_00->func_02006154(0x18, 0);
+    mUnk_00->StopSeq(0);
+    mUnk_00->ClearSeqHeap();
+    mUnk_00->LoadSeqGroup(0x19);
+    mUnk_00->StartSeq(0x18, 0);
 }
 
 BOOL UnkStruct_020b617c::func_02021c0c() {
@@ -255,27 +255,27 @@ BOOL UnkStruct_020b617c::func_02021c0c() {
 }
 
 void UnkStruct_020b617c::func_02021c30(s32 a1) {
-    mUnk_00->func_020061a0(a1);
+    mUnk_00->StopSeq(a1);
 }
 
 void UnkStruct_020b617c::func_02021c40(s32 a1) {
-    mUnk_00->func_020061bc(a1);
+    mUnk_00->SetSeqTempoRatio(a1);
 }
 
 void UnkStruct_020b617c::func_02021c50(s32 a1) {
-    mUnk_00->func_020061d0(a1);
+    mUnk_00->SetSeqVolume(a1);
 }
 
 void UnkStruct_020b617c::func_02021c60(s32 a1, s32 a2) {
-    mUnk_00->func_020061e4(a1, a2);
+    mUnk_00->MoveSeqVolume(a1, a2);
 }
 
 s32 UnkStruct_020b617c::func_02021c70() {
-    return mUnk_00->mUnk_c0;
+    return mUnk_00->mSeqTempoRatio;
 }
 
 s32 UnkStruct_020b617c::func_02021c7c(s32 a1) {
-    return mUnk_00->func_020061f4(a1);
+    return mUnk_00->IsSeqPlaying(a1);
 }
 
 void UnkStruct_020b617c::func_02021c8c() {
@@ -286,13 +286,13 @@ void UnkStruct_020b617c::func_02021c8c() {
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    mUnk_00->func_020060fc();
-    mUnk_00->func_02006210(0xe5);
+    mUnk_00->ResetHeap();
+    mUnk_00->LoadGroup(0xe5);
     func_02021e64();
 }
 
 void UnkStruct_020b617c::func_02021cd4(s32 a1) {
-    mUnk_00->func_02006210(a1);
+    mUnk_00->LoadGroup(a1);
 }
 
 void UnkStruct_020b617c::func_02021ce4() {
@@ -300,7 +300,7 @@ void UnkStruct_020b617c::func_02021ce4() {
 }
 
 void UnkStruct_020b617c::func_02021cf0(s32 a1) {
-    mUnk_00->func_02006210(a1);
+    mUnk_00->LoadGroup(a1);
 }
 
 void UnkStruct_020b617c::func_02021d00() {
@@ -310,7 +310,7 @@ void UnkStruct_020b617c::func_02021d00() {
 void UnkStruct_020b617c::func_02021d0c(s32 a1) {
     func_02021fbc();
     if (a1 >= 0) {
-        mUnk_00->func_02006210(a1);
+        mUnk_00->LoadGroup(a1);
     }
     func_02021edc();
 }
@@ -318,13 +318,13 @@ void UnkStruct_020b617c::func_02021d0c(s32 a1) {
 void UnkStruct_020b617c::func_02021d3c(s32 a1) {
     func_02021ff4();
     if (a1 >= 0) {
-        mUnk_00->func_02006210(a1);
+        mUnk_00->LoadGroup(a1);
     }
     func_02021f04();
 }
 
 void UnkStruct_020b617c::func_02021d6c(s32 a1) {
-    mUnk_00->func_02006210(a1);
+    mUnk_00->LoadGroup(a1);
 }
 
 void UnkStruct_020b617c::func_02021d7c() {
@@ -335,8 +335,8 @@ void UnkStruct_020b617c::func_02021d7c() {
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    mUnk_00->func_020060fc();
-    mUnk_00->func_02006210(0x1fb);
+    mUnk_00->ResetHeap();
+    mUnk_00->LoadGroup(0x1fb);
     func_02021e64();
 }
 
@@ -348,8 +348,8 @@ void UnkStruct_020b617c::func_02021dc8() {
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    mUnk_00->func_020060fc();
-    mUnk_00->func_02006210(0xd0);
+    mUnk_00->ResetHeap();
+    mUnk_00->LoadGroup(0xd0);
     func_02021f2c();
 }
 
@@ -365,8 +365,8 @@ void UnkStruct_020b617c::func_02021e1c() {
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    mUnk_00->func_020060fc();
-    mUnk_00->func_02006210(0xd1);
+    mUnk_00->ResetHeap();
+    mUnk_00->LoadGroup(0xd1);
     func_02021f2c();
 }
 
@@ -374,49 +374,49 @@ void UnkStruct_020b617c::func_02021e64() {
     if (mUnk_04 != -1) {
         return;
     }
-    mUnk_04 = mUnk_00->func_02006338();
+    mUnk_04 = mUnk_00->SaveHeapState();
 }
 
 void UnkStruct_020b617c::func_02021e8c() {
     if (mUnk_08 != -1) {
         return;
     }
-    mUnk_08 = mUnk_00->func_02006338();
+    mUnk_08 = mUnk_00->SaveHeapState();
 }
 
 void UnkStruct_020b617c::func_02021eb4() {
     if (mUnk_0c != -1) {
         return;
     }
-    mUnk_0c = mUnk_00->func_02006338();
+    mUnk_0c = mUnk_00->SaveHeapState();
 }
 
 void UnkStruct_020b617c::func_02021edc() {
     if (mUnk_10 != -1) {
         return;
     }
-    mUnk_10 = mUnk_00->func_02006338();
+    mUnk_10 = mUnk_00->SaveHeapState();
 }
 
 void UnkStruct_020b617c::func_02021f04() {
     if (mUnk_14 != -1) {
         return;
     }
-    mUnk_14 = mUnk_00->func_02006338();
+    mUnk_14 = mUnk_00->SaveHeapState();
 }
 
 void UnkStruct_020b617c::func_02021f2c() {
     if (mUnk_18 != -1) {
         return;
     }
-    mUnk_18 = mUnk_00->func_02006338();
+    mUnk_18 = mUnk_00->SaveHeapState();
 }
 
 void UnkStruct_020b617c::func_02021f54() {
     if (mUnk_1c != -1) {
         return;
     }
-    mUnk_1c = mUnk_00->func_02006338();
+    mUnk_1c = mUnk_00->SaveHeapState();
 }
 
 void UnkStruct_020b617c::func_02021f7c() {
@@ -426,7 +426,7 @@ void UnkStruct_020b617c::func_02021f7c() {
     if (v1 == -1) {
         return;
     }
-    mUnk_00->func_0200635c(v1);
+    mUnk_00->LoadHeapState(v1);
     mUnk_08 = -1;
     mUnk_0c = -1;
     mUnk_10 = -1;
@@ -442,7 +442,7 @@ void UnkStruct_020b617c::func_02021fbc() {
     if (v1 == -1) {
         return;
     }
-    mUnk_00->func_0200635c(v1);
+    mUnk_00->LoadHeapState(v1);
     mUnk_10 = -1;
     mUnk_14 = -1;
     mUnk_18 = -1;
@@ -456,7 +456,7 @@ void UnkStruct_020b617c::func_02021ff4() {
     if (v1 == -1) {
         return;
     }
-    mUnk_00->func_0200635c(v1);
+    mUnk_00->LoadHeapState(v1);
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
@@ -469,7 +469,7 @@ void UnkStruct_020b617c::func_02022028() {
     if (v1 == -1) {
         return;
     }
-    mUnk_00->func_0200635c(v1);
+    mUnk_00->LoadHeapState(v1);
     mUnk_18 = -1;
     mUnk_1c = -1;
 }
@@ -481,42 +481,42 @@ void UnkStruct_020b617c::func_02022058() {
     if (v1 == -1) {
         return;
     }
-    mUnk_00->func_0200635c(v1);
+    mUnk_00->LoadHeapState(v1);
     mUnk_08 = -1;
     mUnk_0c = -1;
     mUnk_10 = -1;
 }
 
 void UnkStruct_020b617c::func_0202208c(s32 a1) {
-    mUnk_00->func_02006238(a1);
+    mUnk_00->StartSeqArc(a1);
 }
 
 void UnkStruct_020b617c::func_0202209c(s32 a1, s32 a2) {
-    mUnk_00->func_02006250(a1, a2);
+    mUnk_00->StartSeqArcWithVolume(a1, a2);
 }
 
 void UnkStruct_020b617c::func_020220ac(s32 a1, s32 a2) {
-    mUnk_00->func_02006284(a1, a2);
+    mUnk_00->StopSeqArc(a1, a2);
 }
 
 void UnkStruct_020b617c::func_020220bc(s32 a1) {
-    mUnk_00->func_02006294(a1);
+    mUnk_00->SetSeqArcVolume(a1);
 }
 
 void UnkStruct_020b617c::func_020220cc(s32 a1, s32 a2) {
-    mUnk_00->func_020062bc(a1, a2);
+    mUnk_00->StartStream(a1, a2);
 }
 
 void UnkStruct_020b617c::func_020220dc(s32 a1, s32 a2) {
-    mUnk_00->func_020062bc(a1, a2);
+    mUnk_00->StartStream(a1, a2);
 }
 
 void UnkStruct_020b617c::func_020220ec(s32 a1) {
-    mUnk_00->func_0200630c(a1);
+    mUnk_00->StopStream(a1);
 }
 
 s32 UnkStruct_020b617c::func_020220fc() {
-    return mUnk_00->func_0200631c();
+    return mUnk_00->IsStreamPlaying();
 }
 
 void UnkStruct_020b617c::func_0202210c() {
@@ -527,19 +527,19 @@ void UnkStruct_020b617c::func_0202210c() {
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    mUnk_00->func_020060fc();
+    mUnk_00->ResetHeap();
 }
 
 void UnkStruct_020b617c::func_0202213c(s32 a1) {
-    mUnk_00->func_020063c8(a1);
+    mUnk_00->StartPitchedSeqArc(a1);
 }
 
 void UnkStruct_020b617c::func_0202214c(s32 a1) {
-    mUnk_00->func_020063f8(a1);
+    mUnk_00->SetPitchedSeqArcPitch(a1);
 }
 
 void UnkStruct_020b617c::func_0202215c() {
-    mUnk_00->func_02006434();
+    mUnk_00->StopPitchedSeqArc();
 }
 
 CFaderBase::CFaderBase() {

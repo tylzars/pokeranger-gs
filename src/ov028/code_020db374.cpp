@@ -21,11 +21,11 @@ void func_ov028_020db38c(Unkov028_020db374 *a0) {
     data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
     data_020aa714.func_02008e30(0, 1, 0xe, 0x1000117);
     v1 = new CBGText();
-    v1->func_02006544(2, 2, 1);
-    v1->func_v2(1);
+    v1->SetupBg(2, 2, 1);
+    v1->InitBoxes(1);
     v2 = new CBGText();
-    v2->func_02006544(4, 0xf, 1);
-    v2->func_v2(1);
+    v2->SetupBg(4, 0xf, 1);
+    v2->InitBoxes(1);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x204 | 0xc000;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e04;
     struct Unk0200a910 b0;
@@ -53,10 +53,10 @@ void func_ov028_020db38c(Unkov028_020db374 *a0) {
     b0.func_0200a900();
     data_ov028_020dd700->func_ov028_020d2854(0x10000e8);
     v4 = data_020aa770.func_0200918c(0x10000e8, 9);
-    v1->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
-    v1->func_v3(0, 0x80, 2, 1, v4, 1);
-    v2->func_02006818(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
-    v2->func_v3(0, 0x80, 2, 1, v4, 1);
+    v1->InitBox(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
+    v1->PrintText(0, 0x80, 2, 1, v4, 1);
+    v2->InitBox(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
+    v2->PrintText(0, 0x80, 2, 1, v4, 1);
     delete v1;
     delete v2;
 }

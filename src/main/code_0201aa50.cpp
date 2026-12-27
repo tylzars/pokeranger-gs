@@ -79,7 +79,7 @@ void CMenuLabel::func_v6() {
     if (!v1) {
         return;
     }
-    v1->func_v10(mUnk_38);
+    v1->ArrangeBox(mUnk_38);
 }
 
 void CMenuLabel::func_v8(s32 a1, s32 a2) {}
@@ -102,27 +102,27 @@ void CMenuLabel::func_0201ac14(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s
     if (a6 != 0) {
         u8 b0[20];
 
-        func_02006448((s8 *) a1, b0, -1);
-        mUnk_34->func_v3(mUnk_38, a2, a3, a4, b0, a5);
+        CopyUppercase((s8 *) a1, b0, -1);
+        mUnk_34->PrintText(mUnk_38, a2, a3, a4, b0, a5);
         return;
     }
-    mUnk_34->func_v3(mUnk_38, a2, a3, a4, a1, a5);
+    mUnk_34->PrintText(mUnk_38, a2, a3, a4, a1, a5);
 }
 
 void CMenuLabel::func_0201acb0(const void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
-    mUnk_34->func_v4(mUnk_38, a2, a3, a4, a1, a5, a6);
+    mUnk_34->PrintChar(mUnk_38, a2, a3, a4, a1, a5, a6);
 }
 
 u8 *CMenuLabel::func_0201acf4(const void *a1, s32 a2) {
-    return mUnk_34->func_v5(mUnk_38, a1, a2);
+    return mUnk_34->GetChar(mUnk_38, a1, a2);
 }
 
 void CMenuLabel::func_0201ad20(s32 a1) {
-    mUnk_34->func_v7(mUnk_38, a1);
+    mUnk_34->ClearBox(mUnk_38, a1);
 }
 
 void CMenuLabel::func_0201ad44(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    mUnk_34->func_v8(mUnk_38, a1, a2, a3, a4, a5);
+    mUnk_34->ClearBoxArea(mUnk_38, a1, a2, a3, a4, a5);
 }
 
 CMenuLabel *CMenuLabel::func_0201ad8c(s32 a1) {
@@ -132,7 +132,7 @@ CMenuLabel *CMenuLabel::func_0201ad8c(s32 a1) {
 }
 
 void CMenuLabel::func_0201ad9c(s32 a1, s32 a2) {
-    mUnk_34->func_v11(a1, a2);
+    mUnk_34->SetInsertId(a1, a2);
 }
 
 void CMenuLabel::func_0201adb4(COBJText *a1, s32 a2, s32 a3, s32 a4) {
@@ -146,8 +146,8 @@ void CMenuLabel::func_0201adb4(COBJText *a1, s32 a2, s32 a3, s32 a4) {
     mUnk_4c = a2 << 0xc;
     mUnk_50 = a3 << 0xc;
     v1 = a4;
-    mUnk_54 = mUnk_44->mUnk_08[mUnk_38].mUnk_28 << 0xc;
-    mUnk_58 = mUnk_44->mUnk_08[mUnk_38].mUnk_2c << 0xc;
+    mUnk_54 = mUnk_44->mUnk_08[mUnk_38].mX << 0xc;
+    mUnk_58 = mUnk_44->mUnk_08[mUnk_38].mY << 0xc;
     mUnk_64 = v1;
     mUnk_68 = 0;
     mUnk_5c = (mUnk_4c - mUnk_54) / mUnk_64;

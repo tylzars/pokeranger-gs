@@ -129,7 +129,7 @@ void UnkStruct_02016094::func_0201633c(s32 a1, s32 a2, s32 a3) {
     v1 = &mUnk_27c[a1];
     v2 = new COBJText;
     v1->mUnk_00 = v2;
-    v2->func_v2(a2);
+    v2->InitBoxes(a2);
     v1->mUnk_3cc = a3;
     mUnk_270 = 0;
     func_020164b0(a1);
@@ -147,9 +147,9 @@ void UnkStruct_02016094::func_020163b0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
     v1 = &mUnk_27c[a1];
     v2 = new CBGText;
     v1->mUnk_04 = v2;
-    v2->func_02006544(a6 + (a1 << 2), a4, a5);
+    v2->SetupBg(a6 + (a1 << 2), a4, a5);
     v3 = v1->mUnk_04;
-    v3->func_v2(a2);
+    v3->InitBoxes(a2);
     v1->mUnk_3d0 = a3;
     mUnk_270 = 0;
     func_020165d8(a1);
@@ -765,7 +765,7 @@ s32 UnkStruct_02016094::func_0201725c(s32 a1, s32 a2) {
     if (v2->mUnk_40 != 1) {
         return -1;
     }
-    return v1->mUnk_00->mUnk_08[v2->mUnk_38].mUnk_28;
+    return v1->mUnk_00->mUnk_08[v2->mUnk_38].mX;
 }
 
 s32 UnkStruct_02016094::func_020172ac(s32 a1, s32 a2) {
@@ -777,7 +777,7 @@ s32 UnkStruct_02016094::func_020172ac(s32 a1, s32 a2) {
     if (v2->mUnk_40 != 1) {
         return -1;
     }
-    return v1->mUnk_00->mUnk_08[v2->mUnk_38].mUnk_2c;
+    return v1->mUnk_00->mUnk_08[v2->mUnk_38].mY;
 }
 
 void UnkStruct_02016094::func_020172fc(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
@@ -1651,8 +1651,8 @@ CBGText *UnkStruct_02016094::func_02018bdc(s32 a1, s32 a2, struct UnkS32x4 *a3, 
 
     v2 = mUnk_27c[a1].mUnk_04;
     if (v2 != 0) {
-        v2->func_02006818(a2, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00 >> 3, a3->mUnk_04 >> 3,
-                          (u32) mUnk_27c[a1].mUnk_3d0 >> 5, -1, 2, 0xe, a4, 0);
+        v2->InitBox(a2, a3->mUnk_08 >> 3, a3->mUnk_0c >> 3, a3->mUnk_00 >> 3, a3->mUnk_04 >> 3,
+                    (u32) mUnk_27c[a1].mUnk_3d0 >> 5, -1, 2, 0xe, a4, 0);
     }
     if (mUnk_274 == 1) {
         mUnk_27c[a1].mUnk_3d0 += (a3->mUnk_08 >> 3) * (a3->mUnk_0c >> 3) << 5;

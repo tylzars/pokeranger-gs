@@ -13,7 +13,7 @@ struct OamEntry;
 class COBJText;
 struct Unk0200724cB;
 struct Unk0200726cZ;
-struct Unk0200747c;
+struct TextPrinter;
 struct Unk0200747cB;
 
 struct Unk0200724cB {
@@ -39,9 +39,9 @@ void **func_02006cf8(void **a0);
 void **func_02006d08(void **a0);
 void func_02006de4(COBJText *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10,
                    s32 a11, s32 a12, s32 a13, s32 a14);
-void func_0200747c(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7);
-void func_02007638(struct Unk0200747c *a0);
-void func_02007660(struct Unk0200747c *a0);
-void func_02007694(struct Unk0200747c *a0);
-void func_020076f8(struct Unk0200747c *a0);
-void func_02007734(struct Unk0200747c *a0);
+void func_0200747c(struct TextPrinter *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7);
+void func_02007638(struct TextPrinter *a0);
+void func_02007660(struct TextPrinter *a0);
+void func_02007694(struct TextPrinter *a0);
+void func_020076f8(struct TextPrinter *a0);
+void func_02007734(struct TextPrinter *a0);

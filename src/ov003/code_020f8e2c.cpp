@@ -149,7 +149,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
         mUnk_78[v7].func_0200b874(0);
     }
     v10 = &mUnk_210;
-    v10->func_v2(3);
+    v10->InitBoxes(3);
     data_020aa714.func_02008e30(1, 0, 0xf, 0x1000117);
     v12 = 0x50;
     v13 = 0x10c;
@@ -160,7 +160,7 @@ void Unkov003_020f8eacT::func_ov003_020f8eac() {
         v15 = &((Unkov003_020f8eacW *) mUnk_210.mUnk_08)->mUnk_00[v11];
         v16 = &mUnk_210;
         v13 += v15->mUnk_30 * v15->mUnk_34;
-        v16->func_v7(v11, 0);
+        v16->ClearBox(v11, 0);
         v14 += 0x10;
     }
     mUnk_258 = 0;
@@ -186,7 +186,7 @@ void Unkov003_020f8eacT::func_ov003_020f91e0() {
 
     for (v1 = 0; v1 < 3; v1++) {
         v2 = &mUnk_210;
-        v2->func_v10(v1);
+        v2->ArrangeBox(v1);
     }
 }
 
@@ -209,7 +209,7 @@ void Unkov003_020f8eacT::func_ov003_020f9254() {
 
     for (v1 = 0; v1 < 3; v1++) {
         v2 = &mUnk_210;
-        v2->func_v7(v1, 0);
+        v2->ClearBox(v1, 0);
     }
 }
 
@@ -231,7 +231,7 @@ void Unkov003_020f8eacT::func_ov003_020f92a4(s32 a1, s32 a2) {
     v1 = data_020b99f8->func_020445fc(a2);
     OS_SPrintf(spc, data_ov003_0211c1b0, v1, data_020aa770.func_0200918c(0x1000001, 1));
     v2 = &mUnk_210;
-    v2->func_v3(a1, 0x70, 0, 1, spc, 1);
+    v2->PrintText(a1, 0x70, 0, 1, spc, 1);
 }
 
 s32 Unkov003_020f8eacT::func_ov003_020f9330() {
@@ -451,9 +451,9 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
     data_020aa770.func_0200910c(0x100010c);
     data_020aa714.func_02008e30(0, 0, 0xf, 0x1000117);
     a = new CBGText;
-    a->func_02006544(2, 1, 3);
-    a->func_v2(1);
-    a->func_02006818(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
+    a->SetupBg(2, 1, 3);
+    a->InitBoxes(1);
+    a->InitBox(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
     b = data_ov003_0211e22c;
     c = data_020bd37c.func_0205f25c((b->func_02012dd0(0))->mUnk_1e6)->mUnk_2e;
     g = &data_020aa770;
@@ -516,7 +516,7 @@ void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
             }
             break;
     }
-    a->func_v3(0, 0x80, 0, 1, f, 1);
+    a->PrintText(0, 0x80, 0, 1, f, 1);
     delete a;
 }
 

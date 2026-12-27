@@ -4,6 +4,7 @@
 #include "main/code_0201c47c.h"
 #include "ov002/code_020db61c.h"
 #include "main/code_02003060.h"
+#include "main/code_02005e20.h"
 
 typedef s32 (*FN)(...);
 
@@ -225,7 +226,7 @@ s32 CCommuWaitingRoomState::func_ov002_021160d8(CFieldContext *a1, CCommuDataMan
     v1 = mUnk_94;
     if (v1 != 0x2d && v1 != 0x2f) {
         data_020b874c.mUnk_1028 = 0;
-        func_02005f88(0);
+        SetPowerManageMode(POWER_MANAGE_SLEEP);
     }
     v2 = mUnk_94;
     if (a1->mUnk_1f2c < 0) {

@@ -138,9 +138,9 @@ void CGameSystem::InitSystem(struct GameSystemParams *a1) {
     data_020b61b0.func_02022474();
     data_020b61b0.func_020225d8(0);
     data_020b61b0.func_020225d8(1);
-    func_02005f5c();
-    func_02005f88(0);
-    func_02005f98(func_0200da20);
+    InitPowerManage();
+    SetPowerManageMode(POWER_MANAGE_SLEEP);
+    SetPowerManageWakeCallback(func_0200da20);
     OS_CreateThread(&data_020ab4c8, (void (*)(void *)) func_0200dec4, &data_020ab588, (u8 *) data_020ab4b8 + 0x200,
                     0x200, 2);
     OS_SetThreadStackWarningOffset(&data_020ab4c8, 0x40);
@@ -237,7 +237,7 @@ void CGameSystem::func_0200dc70() {
     s32 v2;
     s32 v5;
 
-    func_02005f74();
+    UpdatePowerManage();
     if (self->mUnk_97f8 == 0) {
         if (self->mUnk_97fc.mUnk_00_0) {
             gKeyInput.Update();

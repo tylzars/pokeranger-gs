@@ -39,7 +39,7 @@ struct Unk02007b08 {
     s32 func_02008b64();
     void func_02008c84(s32 a1, s32 a2);
     s32 func_02008c90(s32 a1);
-    void func_02007b08(struct Unk0200696cB *a1, s32 a2, s32 a3);
+    void func_02007b08(struct TextBox *a1, s32 a2, s32 a3);
     void func_02007b9c(struct CG2DCell *a1, struct Unk020031ac *a2);
     void func_02007ba8(s32 a1, s32 a2, s32 a3, void *a4);
     void func_02007c28();
@@ -55,8 +55,8 @@ struct Unk02007b08 {
     s32 func_02008368();
     s32 func_020083a8();
     s32 func_0200840c();
-    /* 00 */ struct Unk0200696cB *mUnk_00;
-    /* 04 */ struct Unk0200696cB *mUnk_04;
+    /* 00 */ struct TextBox *mUnk_00;
+    /* 04 */ struct TextBox *mUnk_04;
     /* 08 */ struct Unk0200747cB *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -95,4 +95,4 @@ struct NNSG2dCharCanvas;
 
 struct NNSG2dCharCanvas;
 
-void func_020077f4(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7);
+void func_020077f4(struct TextPrinter *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7);

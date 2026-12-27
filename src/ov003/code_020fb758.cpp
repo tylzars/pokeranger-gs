@@ -73,7 +73,7 @@ void CCaptureAddBrowserState::Init(CCaptureContext *p1) {
     mUnk_94.func_0200b29c();
     v2 = new COBJText;
     mUnk_11c = v2;
-    v2->func_v2(1);
+    v2->InitBoxes(1);
     mUnk_14 = 0;
     mUnk_10 = 1;
     mUnk_04 = 0;
@@ -126,7 +126,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 }
                 data_020b4da4.func_0201cccc(0x10000e9, 0x26, 0, 1, 0, 0, 0, 0);
                 func_02006de4(mUnk_11c, 0, 0, 0x70003c0, 0x10, 2, 0x40, 0x28, 0x20, -1, 2, 0xe, 0x1000115, 0, 0);
-                mUnk_11c->func_v3(0, 0x40, 0, 9, data_020aa770.func_0200918c(0x10000e9, 0x23), 1);
+                mUnk_11c->PrintText(0, 0x40, 0, 9, data_020aa770.func_0200918c(0x10000e9, 0x23), 1);
                 func_ov003_020fb8a8_inline(3);
                 a1->func_ov003_020d41c8(2);
             }
@@ -218,7 +218,7 @@ s32 CCaptureAddBrowserState::func_v2() {
     if (mUnk_18 == 0) {
         return;
     }
-    mUnk_11c->func_v10(0);
+    mUnk_11c->ArrangeBox(0);
 }
 
 void CCaptureAddBrowserState::func_v3() {

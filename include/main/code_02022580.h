@@ -14,7 +14,7 @@
 #include "main/code_02023f64.h"
 #include "main/code_02052d68.h"
 #include "main/code_0202f9c8.h"
-struct UnkStruct_02004304;
+struct BackupManager;
 
 class CCapturePokemon;
 

@@ -162,10 +162,10 @@ void func_ov023_020d83c8(s32 *a0) {
     v4 = new CBGText();
     data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
     data_020aa714.func_02008e30(0, 1, 0xf, 0x1000116);
-    v2->func_02006544(3, 0xf, 1);
-    v2->func_v2(2);
-    v4->func_02006544(7, 0xf, 1);
-    v4->func_v2(2);
+    v2->SetupBg(3, 0xf, 1);
+    v2->InitBoxes(2);
+    v4->SetupBg(7, 0xf, 1);
+    v4->InitBoxes(2);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x304 | 0xc00;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x304 | 0xc00;
     struct Unk0200a910 b0;
@@ -217,9 +217,9 @@ s32 func_ov023_020d871c(s32 *a0, CBGText *a1, CBGText *a2, s32 a3, s32 a4, s32 a
     v1 = data_020aa750.func_02008fb8(0x1000114);
     v2 = data_020aa770.func_0200918c(0x100010f, a5);
     v4 = 0x60 - ((v3 = NNSi_G2dFontGetStringWidth(v1, 0, (const u8 *) v2, 0)) % 2 + v3 / 2);
-    a1->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
-    a1->func_v3(0, 0xe, v4, a4, v2, 0);
-    a2->func_02006818(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
-    a2->func_v3(0, 0xe, v4, a4, v2, 0);
+    a1->InitBox(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    a1->PrintText(0, 0xe, v4, a4, v2, 0);
+    a2->InitBox(0, 2, 0x18, a3, 0, a6 + 0x30, 0, 0, 0xf, 0x1000114, 0);
+    a2->PrintText(0, 0xe, v4, a4, v2, 0);
     return a6 + 0x30;
 }

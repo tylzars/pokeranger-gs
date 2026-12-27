@@ -192,11 +192,11 @@ s32 Unk02007b08::func_02008910() {
 }
 
 void Unk02007b08::func_02008998(s32 a1) {
-    struct Unk0200696cB *v1;
+    struct TextBox *v1;
     s32 v2;
 
     v1 = mUnk_04;
-    v1->mUnk_00.mVtable->mPClear(&v1->mUnk_00, a1);
+    v1->mCharCanvas.mVtable->mPClear(&v1->mCharCanvas, a1);
     for (v2 = 0; v2 < 4; v2++) {
         mUnk_1c[v2].func_0200b8f8();
     }

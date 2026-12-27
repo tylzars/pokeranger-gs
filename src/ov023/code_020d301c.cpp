@@ -54,16 +54,16 @@ void CWaterGameOverState::func_v0(CWaterContext *param_1) {
     a1->func_ov023_020d0f40(0x100010f);
     data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
     *(vu16 *) HW_BG_PLTT = 0;
-    mUnk_08.func_02006544(2, 4, 6);
-    mUnk_08.func_v2(1);
-    mUnk_08.func_02006818(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, 0x1000114, 0);
+    mUnk_08.SetupBg(2, 4, 6);
+    mUnk_08.InitBoxes(1);
+    mUnk_08.InitBox(0, 4, 0x18, 0xe, 0, 1, 1, 2, 0xf, 0x1000114, 0);
     v1 = data_020aa750.func_02008fb8(0x1000114);
     v2 = data_020aa770.func_0200918c(0x100010f, 0xe);
     v3 = NNSi_G2dFontGetStringWidth(v1, 1, (const u8 *) v2, 0);
-    mUnk_08.func_v3(0, 0x20, 0x60 - (v3 / 2 + v3 % 2), 1, v2, 0);
+    mUnk_08.PrintText(0, 0x20, 0x60 - (v3 / 2 + v3 % 2), 1, v2, 0);
     v4 = data_020aa770.func_0200918c(0x100010f, 0xf);
     v5 = NNSi_G2dFontGetStringWidth(v1, 1, (const u8 *) v4, 0);
-    mUnk_08.func_v3(0, 0x10, 0x60 - (v5 / 2 + v5 % 2), 1, v4, 0);
+    mUnk_08.PrintText(0, 0x10, 0x60 - (v5 / 2 + v5 % 2), 1, v4, 0);
     GX_SetVisiblePlane(4);
     GXS_SetVisiblePlane(1);
     data_020b617c.func_020219e4(0x35);
@@ -108,7 +108,7 @@ void CWaterGameOverState::func_v1(CWaterContext *param_1, s32 a2) {
 }
 
 void CWaterGameOverState::func_v4(CWaterContext *a1) {
-    mUnk_08.func_0200650c();
+    mUnk_08.Release();
 }
 
 void CWaterGameOverState::func_v3() {}

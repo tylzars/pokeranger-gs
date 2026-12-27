@@ -219,12 +219,12 @@ void CSignMemoListState::func_v1(CSignMemoContext *a1, s32 a2) {
                 mUnk_04 = 4;
             } else if (v3 > 0) {
                 data_020b617c.func_0202208c(0xe6);
-                mUnk_1ad0c.func_v7(0, 0);
+                mUnk_1ad0c.ClearBox(0, 0);
                 class UnkStruct_020aa770 *v7 = &data_020aa770;
                 if (mUnk_1b1f0 < mUnk_1b1ec) {
-                    mUnk_1ad0c.func_v3(0, 0x28, 7, 1, v7->func_0200918c(0x1000104, 0x26), 1);
+                    mUnk_1ad0c.PrintText(0, 0x28, 7, 1, v7->func_0200918c(0x1000104, 0x26), 1);
                 } else {
-                    mUnk_1ad0c.func_v3(0, 0x28, 7, 1, v7->func_0200918c(0x1000104, 0x29), 1);
+                    mUnk_1ad0c.PrintText(0, 0x28, 7, 1, v7->func_0200918c(0x1000104, 0x29), 1);
                 }
                 s32 v8 = 3;
                 func_ov030_020d2ad0(0xb, 0xc, 0x18, 0xa, 0x14, 0xc, v8);
@@ -290,8 +290,8 @@ void CSignMemoListState::func_v5(CSignMemoContext *a1) {
         v4++;
         v3++;
     } while (v4 < 0x1f);
-    mUnk_1acc0.func_0200650c();
-    mUnk_1ad0c.func_0200650c();
+    mUnk_1acc0.Release();
+    mUnk_1ad0c.Release();
     func_ov030_020d1840(&mUnk_1ad58);
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
@@ -424,19 +424,19 @@ void CSignMemoListState::func_ov030_020d1864() {
     data_ov030_020d5e20->func_ov030_020d08a8(0x1000104);
     data_020aa714.func_02008e30(0, 0, 0xe, 0x1000117);
     data_020aa714.func_02008e30(0, 0, 0xf, 0x1000116);
-    mUnk_1acc0.func_02006544(2, 4, 3);
+    mUnk_1acc0.SetupBg(2, 4, 3);
     v1 = &mUnk_1acc0;
-    v1->func_v2(1);
-    mUnk_1acc0.func_02006818(0, 0x20, 4, 0, 0x16, 0x100, -1, 0, 0xe, 0x1000115, 0);
-    mUnk_1ad0c.func_02006544(2, 5, 3);
+    v1->InitBoxes(1);
+    mUnk_1acc0.InitBox(0, 0x20, 4, 0, 0x16, 0x100, -1, 0, 0xe, 0x1000115, 0);
+    mUnk_1ad0c.SetupBg(2, 5, 3);
     v2 = &mUnk_1ad0c;
-    v2->func_v2(3);
-    mUnk_1ad0c.func_02006818(0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, 0x1000115, 0);
-    mUnk_1ad0c.func_02006818(1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, 0x1000115, 0);
+    v2->InitBoxes(3);
+    mUnk_1ad0c.InitBox(0, 0xa, 3, 0xb, 0x14, 1, -1, 0, 0xe, 0x1000115, 0);
+    mUnk_1ad0c.InitBox(1, 0xd, 3, 1, 1, 0x1f, -1, 0, 0xe, 0x1000115, 0);
     v3 = data_020aa770.func_0200918c(0x1000104, 0x25);
     v4 = &mUnk_1ad0c;
-    v4->func_v3(1, 0x33, 7, 3, v3, 1);
-    mUnk_1ad0c.func_02006818(2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
+    v4->PrintText(1, 0x33, 7, 3, v3, 1);
+    mUnk_1ad0c.InitBox(2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0xc | 0x4400;
 }
 
@@ -555,28 +555,28 @@ void CSignMemoListState::func_ov030_020d1f18(s32 a1) {
             v4 = data_020bd32c.func_0205e3b0();
         }
         v2 = v1->func_0200918c(0x100010c, (data_020bd37c.func_0205f25c(v4))->mUnk_2e);
-        mUnk_1ad0c.func_v7(2, 0);
-        func_02006448((s8 *) v2, v5, -1);
-        mUnk_1ad0c.func_v3(2, 0x2c, 5, 1, v5, 1);
+        mUnk_1ad0c.ClearBox(2, 0);
+        CopyUppercase((s8 *) v2, v5, -1);
+        mUnk_1ad0c.PrintText(2, 0x2c, 5, 1, v5, 1);
         s32 v6 = (data_ov030_020d5e20->mUnk_58 & 8) != 0;
         if (v6 == 1) {
             v2 = v1->func_0200918c(0x1000104, 0x26);
-            mUnk_1ad0c.func_v7(0, 0);
-            mUnk_1ad0c.func_v3(0, 0x28, 6, 1, v2, 1);
+            mUnk_1ad0c.ClearBox(0, 0);
+            mUnk_1ad0c.PrintText(0, 0x28, 6, 1, v2, 1);
         }
         v2 = v1->func_0200918c(0x1000104, data_ov030_020d5ed0.func_ov030_020d09ac(v3));
-        mUnk_1acc0.func_v7(0, 0);
-        mUnk_1acc0.func_v3(0, 0x80, 0, 1, v2, 1);
+        mUnk_1acc0.ClearBox(0, 0);
+        mUnk_1acc0.PrintText(0, 0x80, 0, 1, v2, 1);
         return;
     }
     s32 v6 = (data_ov030_020d5e20->mUnk_58 & 8) != 0;
     if (v6 == 1) {
-        mUnk_1ad0c.func_v7(2, 0);
-        mUnk_1acc0.func_v7(0, 0);
-        mUnk_1acc0.func_v3(0, 0x80, 0, 1, v1->func_0200918c(0x1000104, 0x28), 1);
+        mUnk_1ad0c.ClearBox(2, 0);
+        mUnk_1acc0.ClearBox(0, 0);
+        mUnk_1acc0.PrintText(0, 0x80, 0, 1, v1->func_0200918c(0x1000104, 0x28), 1);
         v2 = v1->func_0200918c(0x1000104, 0x29);
-        mUnk_1ad0c.func_v7(0, 0);
-        mUnk_1ad0c.func_v3(0, 0x28, 6, 1, v2, 1);
+        mUnk_1ad0c.ClearBox(0, 0);
+        mUnk_1ad0c.PrintText(0, 0x28, 6, 1, v2, 1);
     }
 }
 

@@ -6,9 +6,9 @@
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0205c000.h"
 #include "main/code_020620e8.h"
-struct UnkStruct_02004304;
+struct BackupManager;
 
-struct Unk02005054Z;
+struct BackupRegion;
 class CBackup;
 struct Unk0205ec58;
 struct Unk020b6208;
@@ -25,9 +25,9 @@ struct Unkov027_020db0c4;
 struct Unkov028_020dbf40;
 struct Vec3;
 
-struct Unk02005054Z {
-    /* 0 */ void *(*mUnk_00)(void);
-    /* 4 */ s32 mUnk_04;
+struct BackupRegion {
+    /* 0 */ void *(*mGetData)(void);
+    /* 4 */ s32 mSizeOrCopyCount;
 };
 
 // The 8 byte record behind data_020bd358: two fixed marks around two sets of flags. It starts at one of the first 32
@@ -59,7 +59,7 @@ struct Unk020b6208 {
 
     /* 000 */ u16 mUnk_00;
     /* 002 */ u8 pad_02[0x2];
-    /* 004 */ struct UnkStruct_02004304 *mUnk_04;
+    /* 004 */ struct BackupManager *mUnk_04;
     /* 008 */ struct ScriptBlock *mUnk_08;
     /* 00c */ ScriptRunner mUnk_0c;
     /* 030 */ u8 mUnk_30[0x200];
@@ -88,13 +88,13 @@ public:
     s32 TryReadByte();
     CBackupBase();
     virtual ~CBackupBase();
-    virtual s32 func_v2();
+    virtual s32 Open();
     virtual s32 Close();
-    virtual s32 func_v4(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
-    virtual s32 func_v5(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
-    virtual s32 func_v6(s32 a1) = 0;
+    virtual s32 Write(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
+    virtual s32 Read(s32 a1, u8 *a2, s32 a3, s32 a4) = 0;
+    virtual s32 AdvanceRequest(s32 a1) = 0;
 
-    /* 04 */ s32 mIsOpen;
+    /* 04 */ BOOL mIsOpen;
     /* 08 */ s32 mLockId;
     /* 0c */ s32 mResultCode;
     /* 10 */ s32 mUnk_10;
@@ -201,17 +201,17 @@ struct Unkov026_020df464 {
     /* 1e08 */ s32 mUnk_1e08[1];
 };
 
-extern struct Unk02005054Z data_020a1f14[2];
-extern struct Unk02005054Z data_020a1f48[5];
-extern struct Unk02005054Z data_020a1f70[5];
-extern struct Unk02005054Z *data_020a1f24[9];
-extern s32 gBackupIdentified;
+extern struct BackupRegion gSlotBackupRegions[2];
+extern struct BackupRegion gSingleCopyBackupRegions[5];
+extern struct BackupRegion gTwoCopyBackupRegions[5];
+extern struct BackupRegion *gBackupRegionTables[9];
+extern BOOL gBackupIdentified;
 extern struct Unk020bd358 data_020bd358;
 
-s32 func_02003ca0(struct Unk020031ac *a0, s32 a1, s32 a2, struct UnkS32x4 *a3);
-s32 func_02003dd8(struct UnkS32x4 *a0, struct UnkS32x4 *a1);
-s32 func_02003e50(struct UnkS32x4 *a0, struct UnkS32x4 *a1, struct Unk020031ac *a2);
-s32 TryIdentifyBackup(struct Unk020b6208 *a0);
+BOOL IntersectSegmentCircle(struct Unk020031ac *outPoint, s32 segment, s32 margin, struct UnkS32x4 *circle);
+s32 GetPointSideOfLine(struct UnkS32x4 *line, struct UnkS32x4 *point);
+BOOL IntersectSegments(struct UnkS32x4 *segmentA, struct UnkS32x4 *segmentB, struct Unk020031ac *outPoint);
+BOOL TryIdentifyBackup(struct Unk020b6208 *owner);
 void *func_020042c0(void);
 void *func_020042cc(void);
 void *func_020042dc(void);

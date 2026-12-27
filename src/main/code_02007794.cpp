@@ -11,37 +11,37 @@
 
 const u8 data_02096b60[4] = {0xe3, 0x80, 0x80, 0};
 
-void Unk0200747c::func_02007794() {
+void TextPrinter::func_02007794() {
     s32 v4;
     s32 v7;
     s32 v6;
     s32 v5;
 
-    mUnk_00++;
-    v4 = func_02007af4(*mUnk_00 & 0xf);
-    mUnk_00++;
-    mUnk_00++;
-    mUnk_04 = mUnk_00;
-    mUnk_00 = (u8 *) data_020aa770.func_0200918c(0x100010b, v4);
-    mUnk_08 = 1;
+    mText++;
+    v4 = func_02007af4(*mText & 0xf);
+    mText++;
+    mText++;
+    mReturnText = mText;
+    mText = (u8 *) data_020aa770.func_0200918c(0x100010b, v4);
+    mIsInserting = 1;
 }
 
-void func_020077f4(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7) {
+void func_020077f4(struct TextPrinter *a0, struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, s32 a7) {
     s32 v1;
     NNSG2dFont *v2;
     SplitCharFunc *v3;
     s32 v4;
 
     v1 = a1->mUnk_08;
-    a0->mUnk_20 = a5;
-    a0->mUnk_00 = a6;
-    a0->mUnk_0c = a1->mUnk_0c + a1->mUnk_04->mPRes->mLinefeed;
-    a0->mUnk_10 = a3;
-    a0->mUnk_14 = a4;
+    a0->mColor = a5;
+    a0->mText = a6;
+    a0->mLineHeight = a1->mUnk_0c + a1->mUnk_04->mPRes->mLinefeed;
+    a0->mStartX = a3;
+    a0->mStartY = a4;
     v2 = a1->mUnk_04;
     v3 = v2->mCbCharSpliter;
-    a0->mUnk_18 = a0->mUnk_10;
-    a0->mUnk_1c = a0->mUnk_14;
+    a0->mPenX = a0->mStartX;
+    a0->mPenY = a0->mStartY;
     while (TRUE) {
         v4 = v3(a0);
         if (v4 == 0) {
@@ -53,22 +53,21 @@ void func_020077f4(struct Unk0200747c *a0, struct Unk0200747cB *a1, s32 a2, s32 
             }
         } else {
             {
-                s32 x =
-                    a0->mUnk_1c + NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v2, a0->mUnk_18, a0->mUnk_1c, a0->mUnk_20, v4);
+                s32 x = a0->mPenY + NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v2, a0->mPenX, a0->mPenY, a0->mColor, v4);
                 x += v1;
-                a0->mUnk_1c = x;
+                a0->mPenY = x;
             }
         }
     }
 }
 
-void Unk0200747c::func_020078c8() {
-    mUnk_1c = mUnk_14;
-    mUnk_18 = mUnk_18 - mUnk_0c;
-    mUnk_00 = mUnk_00 + 1;
+void TextPrinter::func_020078c8() {
+    mPenY = mStartY;
+    mPenX = mPenX - mLineHeight;
+    mText = mText + 1;
 }
 
-void Unk0200747c::func_020078f0(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, const s8 *a5, s32 a6, s32 a7) {
+void TextPrinter::func_020078f0(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4, const s8 *a5, s32 a6, s32 a7) {
     u8 b0[8];
     s32 i;
     const s8 *v7;
@@ -101,24 +100,24 @@ void Unk0200747c::func_020078f0(struct Unk0200747cB *a1, s32 a2, s32 a3, s32 a4,
         }
         n++;
     }
-    mUnk_20 = a4;
+    mColor = a4;
     if (a7 != 0) {
         v2 = NNSi_G2dFontGetStringWidth(a1->mUnk_04, a1->mUnk_08, b0, 0);
         a2 -= v2 / 2 + v2 % 2;
     }
-    mUnk_00 = b0;
-    mUnk_10 = a2;
-    mUnk_14 = a3;
+    mText = b0;
+    mStartX = a2;
+    mStartY = a3;
     while (TRUE) {
         c = v6((const void **) this);
         if (c == 0) {
             return;
         }
-        NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v5, mUnk_10, mUnk_14, mUnk_20, c);
+        NNS_G2dCharCanvasDrawChar(a1->mUnk_00, v5, mStartX, mStartY, mColor, c);
     }
 }
 
-u8 *Unk0200747c::func_02007a30(struct Unk0200747cB *a1, const s8 *str, s32 target) {
+u8 *TextPrinter::func_02007a30(struct Unk0200747cB *a1, const s8 *str, s32 target) {
     u8 buf[8];
     s32 i;
     s32 len;
@@ -150,23 +149,23 @@ u8 *Unk0200747c::func_02007a30(struct Unk0200747cB *a1, const s8 *str, s32 targe
     return 0;
 }
 
-void Unk0200747c::func_02007ae8(s32 a1, s32 a2) {
-    mUnk_24[a1] = a2;
+void TextPrinter::func_02007ae8(s32 a1, s32 a2) {
+    mInsertIds[a1] = a2;
 }
 
-s32 Unk0200747c::func_02007af4(s32 a1) {
-    return mUnk_24[a1];
+s32 TextPrinter::func_02007af4(s32 a1) {
+    return mInsertIds[a1];
 }
 
 Unk02007b08::Unk02007b08() {}
 
 Unk02007b08::~Unk02007b08() {}
 
-void Unk02007b08::func_02007b08(struct Unk0200696cB *a1, s32 a2, s32 a3) {
+void Unk02007b08::func_02007b08(struct TextBox *a1, s32 a2, s32 a3) {
     mUnk_00 = a1;
     mUnk_04 = a1;
-    mUnk_08 = &mUnk_00->mUnk_18;
-    mUnk_0c = mUnk_00->mUnk_30 << 3;
+    mUnk_08 = &mUnk_00->mTextCanvas;
+    mUnk_0c = mUnk_00->mWidth << 3;
     mUnk_10 = a2;
     mUnk_18 = a3;
     mUnk_74 = 0;
@@ -230,7 +229,7 @@ s32 Unk02007b08::func_02007c64() {
     s32 v10;
     s32 v11;
     s32 v12;
-    struct Unk0200696cB *v13;
+    struct TextBox *v13;
     s32 v14;
     struct Unk0200747cB *v15;
     SplitCharFunc *v17;
@@ -261,7 +260,7 @@ s32 Unk02007b08::func_02007c64() {
                 for (v4 = 0; v4 < 4; v4++) {
                     if (mUnk_1c[v4].mUnk_04 != 0) {
                         v7 = mUnk_20[v4].mUnk_04;
-                        if (v7 == mUnk_cc + mUnk_00->mUnk_2c << 0xc) {
+                        if (v7 == mUnk_cc + mUnk_00->mY << 0xc) {
                             mUnk_1c[v4].func_0200b8f8();
                         } else {
                             v7 = (s32) v7 - 0x8000;
@@ -274,7 +273,7 @@ s32 Unk02007b08::func_02007c64() {
                 }
                 s32 sp8[12] = {32, 128, 512, 2048, 64, 128, 256, 1024, 64, 128, 256, 1024};
                 v8 = (s32(*)[4]) sp8;
-                v9 = mUnk_04->mUnk_00.mCharBase;
+                v9 = mUnk_04->mCharCanvas.mCharBase;
                 v10 = 0;
                 if (mUnk_10 > 0) {
                     do {
@@ -286,7 +285,7 @@ s32 Unk02007b08::func_02007c64() {
                     } while (v10 < mUnk_10);
                 }
                 v13 = mUnk_04;
-                v13->mUnk_00.mVtable->mPClearArea(&v13->mUnk_00, mUnk_18, 0, 0x18, mUnk_0c, 8);
+                v13->mCharCanvas.mVtable->mPClearArea(&v13->mCharCanvas, mUnk_18, 0, 0x18, mUnk_0c, 8);
                 return mUnk_9c;
             }
             if (mUnk_9c == 4) {
@@ -482,7 +481,7 @@ s32 Unk02007b08::func_020082a8() {
     mUnk_7c = 1;
     for (i = 0; i < 4; i++) {
         if (mUnk_1c[i].mUnk_04 == 0) {
-            func_020082a8_inline(mUnk_20, i, (mUnk_d0 + 5) << 0xc, (mUnk_d4 + mUnk_00->mUnk_2c) << 0xc);
+            func_020082a8_inline(mUnk_20, i, (mUnk_d0 + 5) << 0xc, (mUnk_d4 + mUnk_00->mY) << 0xc);
             mUnk_1c[i].func_0200b874(v + 7);
             break;
         }
