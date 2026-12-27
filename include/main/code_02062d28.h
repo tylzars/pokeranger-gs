@@ -316,7 +316,6 @@ public:
     void StopTouch();
     void SetTutorialCharVramOffsetSyscall();
     void SetTutorialPaletteVramOffsetSyscall();
-    s32 func_ov002_0211d654();
     virtual ~CTutorialManage();
     virtual void Setup();
     virtual void ReleaseActors();
