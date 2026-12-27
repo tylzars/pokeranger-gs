@@ -73,12 +73,6 @@ s32 func_ov003_020f49f0(void *a0, Unkov003_020f49f0Z **a1, CCaptureCommandManage
 
 void CCapturePokemonState::func_v2() {}
 
-struct Unkov003_020f4a14P {
-    u16 x, y;
-};
-struct Unkov003_020f4a14Q {
-    struct Unkov003_020f4a14P p, q;
-};
 void CCapturePokemon::func_ov003_020f4a14(Unkov003_020d11d4D *a1) {
     s32 v1;
     s32 v2;
