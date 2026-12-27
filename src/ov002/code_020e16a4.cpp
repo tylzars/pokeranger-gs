@@ -565,10 +565,6 @@ void CFieldActor::func_v16() {
 
 void CFieldAuthoringEventState::func_v3() {}
 
-struct Unkov002_020e2cd0Z {
-    /* 00 */ s32 pad_00[1];
-};
-
 #include "main/code_0205c3a4.h"
 #include "main/code_02059f14.h"
 #include "main/code_0205c000.h"
@@ -576,7 +572,6 @@ struct Unkov002_020e2cd0Z {
 
 void CFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     CFieldContext *a1 = param_1;
-    struct Unkov002_020e2cd0Z *v2;
     Unk020bd32c *v3;
     s32 v4;
     Unk020bd32c *v6;

@@ -306,19 +306,13 @@ void CCaptureDataChangeState::func_v1(CCaptureContext *a1, s32 a2) {
     func_ov003_020fd550(a1);
 }
 
-struct Unkov003_020fd550X {
-    /* 000 */ s32 pad_00[410];
-    /* 668 */ u16 mUnk_668;
-    /* 66a */ u16 mUnk_66a;
-};
-
 s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
     s32 v1;
-    struct Unkov003_020fd550X *v2;
+    CBinaryFileLoadManage *v2;
     s32 v3;
     class UnkStruct_020b617c *v5;
     CCapturePokemonManage *v7;
-    struct Unkov003_020fd550X *v8;
+    CBinaryFileLoadManage *v8;
     s32 v9;
     Unkov003_020e45d8 *v10;
 
@@ -327,8 +321,8 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
     switch (v1) {
         case 0:
             if (mUnk_08 >= 7) {
-                v2 = (*(Unkov003_020fd550X **) &gBinaryFileLoadManage);
-                v3 = v2->mUnk_668 != v2->mUnk_66a;
+                v2 = (*&gBinaryFileLoadManage);
+                v3 = v2->mQueueReadIndex != v2->mQueueWriteIndex;
                 if (v3 == 0) {
                     a1->func_v4();
                     if (a1->func_ov003_020d40cc() && (*&data_ov003_0211e230)) {
@@ -359,8 +353,8 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
             }
             break;
         case 1:
-            v8 = (*(Unkov003_020fd550X **) &gBinaryFileLoadManage);
-            v9 = v8->mUnk_668 != v8->mUnk_66a;
+            v8 = (*&gBinaryFileLoadManage);
+            v9 = v8->mQueueReadIndex != v8->mQueueWriteIndex;
             if (v9 == 0) {
                 data_020b617c.func_02021e10();
                 mUnk_08 = 0;

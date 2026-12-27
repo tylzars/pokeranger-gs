@@ -65,28 +65,6 @@ struct Unk0208a800C_2 {
     /* 00 */ u8 pad_00[0x1];
 };
 
-struct Unk0208a800E_2 {
-    /* 00 */ u8 pad_00[0x10];
-};
-
-struct Unk0208a800G_2 {
-    /* 00 */ struct Unk0208a800E_2 mUnk_00;
-};
-
-struct Unk0208a800D_2 {
-    /* 000 */ u8 mUnk_00[0xca];
-    /* 0ca */ u8 mUnk_ca;
-    /* 0cb */ u8 mUnk_cb;
-    /* 0cc */ u8 mUnk_cc;
-    /* 0cd */ u8 mUnk_cd;
-    /* 0ce */ u8 mUnk_ce;
-    /* 0cf */ u8 mUnk_cf;
-    /* 0d0 */ u8 pad_d0[0x26];
-    /* 0f6 */ u16 mUnk_f6;
-    /* 0f8 */ struct Unk0208a800G_2 mUnk_f8;
-    /* 108 */ u8 pad_108[0x78];
-};
-
 s32 SetLinkBeaconAndTgid(void) {
     ParentParameter *v1;
     s32 v2;

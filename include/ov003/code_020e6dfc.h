@@ -5,7 +5,6 @@
 #include "main/code_020524c8.h"
 #include "ov003/code_020d18d8.h"
 
-struct Unk0200cef8;
 class CCaptureCircle;
 struct UnkStruct_020dce30;
 

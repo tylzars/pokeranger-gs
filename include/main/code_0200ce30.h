@@ -12,7 +12,6 @@
 
 struct Unk01ff8050B;
 class CDrawable;
-struct Unk0200cef8;
 struct DrawableView;
 struct Camera;
 class CNCGRFile;
@@ -26,34 +25,6 @@ struct Unkov003_020e7e10Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u8 mUnk_04;
     /* 5 */ u8 pad_05[0x3];
-};
-
-struct Unk0200cef8 {
-    /* 000 */ struct Unk01ff8050B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ struct Unk0200cef8 *mUnk_08;
-    /* 00c */ u8 pad_0c[0x31];
-    /* 03d */ u8 mUnk_3d;
-    /* 03e */ u8 mUnk_3e;
-    /* 03f */ u8 mUnk_3f;
-    /* 040 */ u8 pad_40[0x2];
-    /* 042 */ u16 mUnk_42;
-    /* 044 */ s32 pad_44[1];
-    /* 048 */ struct Unkov003_020e7e10Z mUnk_48[4];
-    /* 068 */ s32 pad_68[1];
-    /* 06c */ u8 mUnk_6c;
-    /* 06d */ u8 pad_6d[0x9af];
-    /* a1c */ s16 mUnk_a1c;
-    /* a1e */ u8 pad_a1e[0x1ea];
-    /* c08 */ u32 mUnk_c08;
-    /* c0c */ s32 pad_c0c[8];
-    /* c2c */ s32 mUnk_c2c;
-    /* c30 */ s32 mUnk_c30;
-    /* c34 */ s32 pad_c34[3];
-    /* c40 */ u8 mUnk_c40[0x8c];
-    /* ccc */ s32 mUnk_ccc;
-    /* cd0 */ s32 mUnk_cd0;
-    /* cd4 */ s32 pad_cd4[31];
 };
 
 struct DrawableView {

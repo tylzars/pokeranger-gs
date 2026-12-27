@@ -312,11 +312,6 @@ s32 Unkov002_020ec7a8::func_ov002_020ec880(CFieldTouchable *a1, s32 a2) {
     return 0;
 }
 
-struct Unkov002_020ec92cV {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
     CTouchPanel *v1 = gTouchInput.GetTouchPanel();
     s32 v3 = 0;
@@ -328,11 +323,11 @@ void Unkov002_020ec7a8::func_ov002_020ec92c(CFieldContext *a1) {
     }
     if (v1->mPressed != 0 || v1->mDown != 0 || v1->mReleased != 0 || v3 != 0) {
         Unk020031ac spc;
-        struct Unkov002_020ec92cV sp4;
+        Unk020031ac sp4;
         s32 v9 = v1->mY << 0xc;
         spc.mUnk_00 = v1->mX << 0xc;
         spc.mUnk_04 = v9;
-        ScreenToWorld(&a1->mUnk_b0.mUnk_00.mPos, &spc, (struct Unk020031ac *) &sp4);
+        ScreenToWorld(&a1->mUnk_b0.mUnk_00.mPos, &spc, &sp4);
         s32 x = sp4.mUnk_00;
         s32 y = sp4.mUnk_04;
         if (mUnk_14) {

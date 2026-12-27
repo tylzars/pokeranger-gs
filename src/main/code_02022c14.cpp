@@ -2348,11 +2348,6 @@ const struct Unk0209704c data_0209704c[130] = {
     {0x91, 0x2, 60, 6, 0x0},    {0x91, 0x2, 60, 8, 0x0},
 };
 
-struct Unk02027504Z {
-    /* 000 */ s32 pad_00[256];
-    /* 400 */ u8 mUnk_400[0x4];
-};
-
 extern const s32 data_02096c94[];
 
 const struct Unk02027504U data_02097a68[0xf6] = {
@@ -3081,7 +3076,6 @@ static inline struct Unk02027504 *func_02027504_entry(struct Unk02029a60 *t, s32
 }
 void UnkStruct_020287f4::func_02027504(s32 a1) {
     s32 v1 __attribute__((aligned(4)));
-    struct Unk02027504Z *v2;
     struct Unk02029a60 *v3;
     u32 v4;
     struct Unk02027504 *v5;
@@ -3097,12 +3091,10 @@ void UnkStruct_020287f4::func_02027504(s32 a1) {
     s32 v16;
     const struct Unk02027504V *v17;
     s32 v18;
-    struct Unk02027504Z *v19;
     const struct Unk02027504U *v20;
     s32 v21;
     struct Unk02029a60 *v22;
     s32 v23;
-    struct Unk02027504Z *v24;
     const struct Unk02027a38B *v25;
     s32 v26;
     struct Unk02029a60 *v27;

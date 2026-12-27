@@ -79,12 +79,6 @@ void CFieldTargetObjectThunderBar::func_ov002_020eff08(CFieldContext *a1, class 
     func_ov002_020ee218(0);
 }
 
-struct Unkov002_020f0024_108 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
-};
-
 s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
     CFieldPlayer *v1;
     s32 v2;
@@ -119,7 +113,7 @@ s32 CFieldTargetObjectThunderBar::func_ov002_020f0024(CFieldContext *a1) {
     struct UnkS32x3 sp24 = {0, 0, 0};
     sp24.mUnk_00 = v8;
     sp24.mUnk_04 = v9;
-    struct Unkov002_020f0024_108 sp18;
+    struct UnkS32x3 sp18;
     struct UnkS32x3 spc;
     MTX_RotZ33_(&sp30, FX_SinIdx(angle), FX_CosIdx(angle));
     MTX_MultVec33((const Vec3 *) &sp24, &sp30, (Vec3 *) &sp18);

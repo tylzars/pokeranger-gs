@@ -38,7 +38,6 @@ struct Unk02009064;
 struct Unk0200a910;
 struct CG2DCell;
 class CRenderer;
-struct Unk0200cef8;
 struct Camera;
 struct Unk02010668;
 struct Unk0201620cY;

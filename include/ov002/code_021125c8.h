@@ -8,7 +8,6 @@
 #include "main/code_020646d4.h"
 
 class IDrawableListener;
-struct Unk0200cef8;
 struct Unkov002_02113304;
 
 struct Unkov002_02113304 {

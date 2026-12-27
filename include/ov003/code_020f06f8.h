@@ -6,7 +6,6 @@
 #include "ov003/code_020d0c58.h"
 
 class CCapturePokemon;
-struct Unk020108b8_2;
 struct Unkov003_020f7d70;
 
 extern struct Unkov003_0211e134 data_ov003_0211e134;

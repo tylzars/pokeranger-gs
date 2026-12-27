@@ -79,16 +79,10 @@ extern CCommuCaptureCommandManage data_ov003_02122ae0;
 
 CCommuCapturePokemonNormalState::CCommuCapturePokemonNormalState() {}
 
-struct Unkov003_020ffbd8Z {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0xa];
-};
-
 void CCommuCapturePokemonNormalState::func_v1(s32 a1, Unkov003_020f49f0Z **a2) {
     CCommuDataManager *v1;
     s32 v2;
-    struct Unkov003_020ffbd8Z sp0;
+    struct Unkov003_020d1578B sp0;
 
     v1 = data_020b99f8;
     v2 = data_020b874c.mUnk_34[v1->func_v29()].mUnk_00;

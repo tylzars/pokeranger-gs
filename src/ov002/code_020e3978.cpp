@@ -58,12 +58,6 @@
 
 CFieldChargeState::CFieldChargeState() {}
 
-struct Unkov002_020e39b4W {
-    /* 00 */ s32 pad_00[21];
-    /* 54 */ s32 (*mUnk_54)(...);
-    /* 58 */ s32 (*mUnk_58)(...);
-};
-
 void CFieldChargeState::func_v0(CFieldContext *param_1) {
     CFieldContext *a1 = param_1;
     CFieldPokemon *v1;
