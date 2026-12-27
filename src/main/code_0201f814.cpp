@@ -140,10 +140,10 @@ SignRecognizer::SignRecognizer() {}
 
 SignRecognizer::~SignRecognizer() {}
 
-static inline void init0201fad4(StrokePointList *v, StrokePoint *buf, s32 cap) {
-    v->mPoints = buf;
-    v->mCapacity = cap;
-    v->mCount = 0;
+static inline void InitPointList(StrokePointList *list, StrokePoint *points, s32 capacity) {
+    list->mPoints = points;
+    list->mCapacity = capacity;
+    list->mCount = 0;
 }
 void SignRecognizer::Init(s32 patternFileId, s32 nameFileId) {
     LoadPatterns(patternFileId);
@@ -160,10 +160,10 @@ void SignRecognizer::Init(s32 patternFileId, s32 nameFileId) {
     for (s32 i = 0; i < mPrototypes.mEntryCount; i++) {
         mPrototypes.mEntries[i].mUnk_0c = i;
     }
-    init0201fad4(&mStroke, mStrokePoints, 0x400);
+    InitPointList(&mStroke, mStrokePoints, 0x400);
     for (s32 j = 0; j < 2; j++) {
-        init0201fad4(&mJobs[j].mStroke, mJobs[j].mStrokePoints, 0x400);
-        init0201fad4(&mJobs[j].mInputStroke, mJobs[j].mInputPoints, 0x28);
+        InitPointList(&mJobs[j].mStroke, mJobs[j].mStrokePoints, 0x400);
+        InitPointList(&mJobs[j].mInputStroke, mJobs[j].mInputPoints, 0x28);
     }
     mReadJobIndex = 0;
     mWriteJobIndex = 0;

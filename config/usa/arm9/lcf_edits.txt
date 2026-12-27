@@ -762,10 +762,10 @@ alias func_020227c0 _ZN12BackupScriptC1Ev 0
 alias func_020227e4 _ZN12BackupScriptD1Ev 0
 alias func_02022d04 _ZN15EnvEffectManageD1Ev 0
 alias func_02064f70 _ZN16MultiQuestResultD1Ev 0
-alias func_02067768 _Z13func_02067768PP12IUnk02067768 0
-alias func_020677a8 _Z13func_020677a8PP12IUnk02067768 0
-alias func_020677c0 _Z13func_020677c0PP12IUnk02067768 0
-alias func_02067800 _Z13func_02067800PP12IUnk02067768 0
+alias func_02067768 _Z13func_02067768PP19ScriptSyscallObject 0
+alias func_020677a8 _Z13func_020677a8PP19ScriptSyscallObject 0
+alias func_020677c0 _Z13func_020677c0PP19ScriptSyscallObject 0
+alias func_02067800 _Z13func_02067800PP19ScriptSyscallObject 0
 alias func_ov003_02115698 _ZN10SkyCaptionC1Ev 0
 alias func_ov003_021156c0 _ZN10SkyCaptionD1Ev 0
 alias func_02061e80 _ZN19CMultiPlayMenuScene12LoadResourceEv 0
@@ -3052,7 +3052,7 @@ alias func_020644c8 _ZN15CTouchEmulation6UpdateEi 0
 alias func_02064580 _ZN15CTouchEmulationD1Ev 0
 alias func_020645a0 _ZN15CTouchEmulationD0Ev 0
 alias func_02064f0c _ZN16MultiQuestResultC1Ev 0
-alias func_02067780 _Z13func_02067780PP12IUnk02067768i 0
+alias func_02067780 _Z13func_02067780PP19ScriptSyscallObjecti 0
 alias func_020677d8 _Z13func_020677d8P20ScriptObjectCallArgsi 0
 alias func_ov001_020d00c0 _ZN11CStartSceneC1Ev 0
 alias func_ov001_020d00d8 _ZN11CStartSceneD1Ev 0

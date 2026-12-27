@@ -99,28 +99,28 @@ struct CapturePokemonParam;
 
 CSkyCaptureBeforeState::CSkyCaptureBeforeState() : mStateFrames(0) {}
 
-static inline struct SaveBlock *func_v0_inline(SaveData *a) {
-    return (struct SaveBlock *) &a->mBlock[a->mWordOffset];
+static inline struct SaveBlock *GetSaveBlockOf(SaveData *saveData) {
+    return (struct SaveBlock *) &saveData->mBlock[saveData->mWordOffset];
 }
 
-static inline s32 func_v0_inline2(SaveData *a) {
-    return func_v0_inline(a)->mLevelPoints ^ func_v0_inline(a)->mLevelPointsKey;
+static inline s32 GetSavedLevelPoints(SaveData *saveData) {
+    return GetSaveBlockOf(saveData)->mLevelPoints ^ GetSaveBlockOf(saveData)->mLevelPointsKey;
 }
 
-static inline u8 func_v0_inline3(SaveData *a) {
-    return func_v0_inline(a)->mLevel ^ func_v0_inline(a)->mLevelKey;
+static inline u8 GetSavedLevel(SaveData *saveData) {
+    return GetSaveBlockOf(saveData)->mLevel ^ GetSaveBlockOf(saveData)->mLevelKey;
 }
 
-static inline u8 func_v0_inline4(SaveData *a) {
-    return func_v0_inline(a)->mSecondGauge;
+static inline u8 GetSavedSecondGauge(SaveData *saveData) {
+    return GetSaveBlockOf(saveData)->mSecondGauge;
 }
 
-static inline u8 func_v0_inline5(SaveData *a) {
-    return func_v0_inline(a)->mUnk_3f;
+static inline u8 GetSavedMaxChargeLevel(SaveData *saveData) {
+    return GetSaveBlockOf(saveData)->mUnk_3f;
 }
 
-static inline u8 func_v0_inline6(SaveData *a, s32 b) {
-    return func_v0_inline(a)->mCustomUpgradeLevels[b];
+static inline u8 GetSavedCustomUpgradeLevel(SaveData *saveData, s32 upgradeIndex) {
+    return GetSaveBlockOf(saveData)->mCustomUpgradeLevels[upgradeIndex];
 }
 
 static inline void ResetCaptureSetup(struct CaptureSetup *setup) {
@@ -167,16 +167,16 @@ void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
 
     SaveData *saveData = &gSaveData;
     struct CapturePlayerEntry *playerEntry = gCaptureData.mPlayers;
-    playerEntry->mLevelPoints = func_v0_inline2(saveData);
+    playerEntry->mLevelPoints = GetSavedLevelPoints(saveData);
     playerEntry->mPower = saveData->GetPower();
     playerEntry->mLineLength = saveData->GetLineLength();
-    playerEntry->mLevel = func_v0_inline3(saveData);
+    playerEntry->mLevel = GetSavedLevel(saveData);
     playerEntry->mGaugeValue = skyContext->mPlayer.mGaugeValue;
     playerEntry->mGaugeMax = skyContext->mPlayer.mGaugeMax;
-    playerEntry->mSecondGaugeValue = func_v0_inline4(saveData);
+    playerEntry->mSecondGaugeValue = GetSavedSecondGauge(saveData);
     playerEntry->mSecondGaugeMax = saveData->GetSecondGaugeMax();
-    playerEntry->mMaxChargeLevel = func_v0_inline5(saveData);
-    struct SaveBlock *saveBlock = func_v0_inline(saveData);
+    playerEntry->mMaxChargeLevel = GetSavedMaxChargeLevel(saveData);
+    struct SaveBlock *saveBlock = GetSaveBlockOf(saveData);
     for (s32 j = 0; j < 7; j++) {
         playerEntry->mCustomUpgradeLevels[j] = saveBlock->mCustomUpgradeLevels[j];
     }
@@ -445,13 +445,13 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
 
 CSkyCaptureBeforeState gSkyCaptureBeforeState;
 
-static inline CCapturePokemonManage *AddFirstGroupPokemon_inline() {
+static inline CCapturePokemonManage *GetPokemonManageWrapper() {
     return GetPokemonManage();
 }
 
 void CSkyCaptureBeforeState::AddFirstGroupPokemon(CSkyContext *skyContext) {
     struct SkyCaptureGroupTable *groupTable = &gSkyCaptureGroupTable;
-    CCapturePokemonManage *pokemonManage = AddFirstGroupPokemon_inline();
+    CCapturePokemonManage *pokemonManage = GetPokemonManageWrapper();
     s32 count = groupTable->mGroups[0].mPokemonCount;
 
     for (s32 i = 0; i < count; i++) {

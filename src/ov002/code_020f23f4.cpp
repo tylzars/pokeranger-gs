@@ -79,7 +79,7 @@ s32 CFieldTargetObjectSplinterFloor::GetCycleFrames() {
     return gSaveData.GetBlock()->mMapFrames - mCycleStartFrame;
 }
 
-static inline BOOL CheckPlayerHit_inline(CFieldTargetObject *object, Vec2 *point) {
+static inline BOOL IsPointInArea(CFieldTargetObject *object, Vec2 *point) {
     if (point->mX >= object->mAreaShape.mRect.mX &&
         point->mX < object->mAreaShape.mRect.mX + object->mAreaShape.mRect.mWidth &&
         point->mY >= object->mAreaShape.mRect.mY &&
@@ -99,7 +99,7 @@ BOOL CFieldTargetObjectSplinterFloor::CheckPlayerHit(CFieldContext *context) {
         return FALSE;
     }
     playerPosition = player->GetPosition();
-    if (CheckPlayerHit_inline(this, playerPosition)) {
+    if (IsPointInArea(this, playerPosition)) {
         Vec2 offset = *player->GetPosition();
         position = GetPosition();
         offset.mX -= position->mX;

@@ -37,10 +37,10 @@ s32 CFieldTargetObjectFallIcicle::UpdateTargetObject(s32 frames) {
 void CFieldTargetObjectFallIcicle::UpdateFromCommuState(CFieldContext *context, s32 commuState,
                                                         CCommuDataManager *commuData) {}
 
-static inline void sub020f5834(Vec2 &diff, CActor *actor) {
+static inline void SubActorPosition(Vec2 &vector, CActor *actor) {
     Vec2 *position = actor->GetPosition();
-    diff.mX -= position->mX;
-    diff.mY -= position->mY;
+    vector.mX -= position->mX;
+    vector.mY -= position->mY;
 }
 
 static inline s32 GetContextFramesPerUpdate(CFieldContext *context) {
@@ -111,7 +111,7 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
         return;
     }
     Vec2 diff = *fieldContext->GetPlayer(-1)->GetPosition();
-    sub020f5834(diff, this);
+    SubActorPosition(diff, this);
     distance = ComputeApproxLength(diff.mX, diff.mY);
     struct RectS32 rect = mAreaShape.mRect;
     if (distance > rect.mWidth >> 1) {

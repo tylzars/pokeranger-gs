@@ -656,11 +656,11 @@ void CCapturePokemon::StoreSkillPoseCommand() {
     commandManage->StoreCommand(&command, 1);
 }
 
-static inline u16 rand020f6304(s32 n) {
-    return MATH_Rand16_i(&gRandContext, n);
+static inline u16 RandInRange(s32 range) {
+    return MATH_Rand16_i(&gRandContext, range);
 }
-static inline u16 dir020f6304(u16 base) {
-    return rand020f6304(0x4000) + base;
+static inline u16 RandQuadrantAngle(u16 base) {
+    return RandInRange(0x4000) + base;
 }
 void CCapturePokemon::StoreSkillStartCommand(s32 slot, s32 skillArg) {
     class CCaptureCommandManage *commandManage;
@@ -680,16 +680,16 @@ void CCapturePokemon::StoreSkillStartCommand(s32 slot, s32 skillArg) {
     angle = mFacingAngle;
     switch (corner) {
         case CAPTURE_SCREEN_CORNER_TOP_LEFT:
-            angle = dir020f6304(0);
+            angle = RandQuadrantAngle(0);
             break;
         case CAPTURE_SCREEN_CORNER_TOP_RIGHT:
-            angle = dir020f6304(0x4000);
+            angle = RandQuadrantAngle(0x4000);
             break;
         case CAPTURE_SCREEN_CORNER_BOTTOM_LEFT:
-            angle = dir020f6304(0xc000);
+            angle = RandQuadrantAngle(0xc000);
             break;
         case CAPTURE_SCREEN_CORNER_BOTTOM_RIGHT:
-            angle = dir020f6304(0x8000);
+            angle = RandQuadrantAngle(0x8000);
             break;
     }
     command.mTarget = mUnk_08;

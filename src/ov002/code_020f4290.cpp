@@ -90,9 +90,9 @@ void CFieldTargetObjectTreasureBox::Update(s32 frames) {
     UpdateTargetObject(frames);
 }
 
-static inline void setArea020f4380(struct RectS32 *area, s32 *depth, const struct RectS32 &box, BOOL isEllipse) {
-    *area = box;
-    *depth = isEllipse;
+static inline void SetShapeArea(struct RectS32 *rect, s32 *isCapsule, const struct RectS32 &box, BOOL isEllipse) {
+    *rect = box;
+    *isCapsule = isEllipse;
 }
 s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 frames) {
     s32 oldState;
@@ -137,8 +137,8 @@ s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 frames) {
     box.mY = y;
     box.mWidth = areaWidth;
     box.mHeight = areaHeight;
-    setArea020f4380(&mAreaShape.mRect, &mAreaShape.mIsCapsule, box, areaParam->mIsEllipse);
-    setArea020f4380(&mBlockShape.mRect, &mBlockShape.mIsCapsule, box, mParam->mIsEllipse);
+    SetShapeArea(&mAreaShape.mRect, &mAreaShape.mIsCapsule, box, areaParam->mIsEllipse);
+    SetShapeArea(&mBlockShape.mRect, &mBlockShape.mIsCapsule, box, mParam->mIsEllipse);
     struct Vec2 pos = gFieldContext->mCamera.mCenter;
     if (AbsValue(pos.mX - GetPosition()->mX) < 0xc0000) {
         if (AbsValue(pos.mY - GetPosition()->mY) < 0xa0000) {
@@ -456,17 +456,17 @@ s32 CFieldTargetObjectTreasureBox::GetCommuState() {
     }
 }
 
-static inline void CheckPickUp_inline(Vec2 &a, const Vec2 &b) {
-    a.mX -= b.mX;
-    a.mY -= b.mY;
+static inline void SubFromVec2(Vec2 &vector, const Vec2 &offset) {
+    vector.mX -= offset.mX;
+    vector.mY -= offset.mY;
 }
 
-static inline BOOL CheckPickUp_inline2() {
+static inline BOOL IsTimeUpSignaled() {
     return (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
 }
 
-static inline void CheckPickUp_inline3(u8 a) {
-    gCommuData.mOwnOpenedBoxes |= 1ULL << a;
+static inline void MarkOwnOpenedBox(u8 boxIndex) {
+    gCommuData.mOwnOpenedBoxes |= 1ULL << boxIndex;
 }
 
 BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
@@ -474,7 +474,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
         return FALSE;
     }
     CCommuDataManager *commuData = gCommuDataManager;
-    if (CheckPickUp_inline2() || commuData->GetTimeLeft() <= 0) {
+    if (IsTimeUpSignaled() || commuData->GetTimeLeft() <= 0) {
         return FALSE;
     }
     CFieldContext *context;
@@ -493,7 +493,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
             CActor *actor = manage->GetActorTwin(index);
             if (actor != NULL && actor->mEnabled) {
                 Vec2 diff = *actor->GetPosition();
-                CheckPickUp_inline(diff, *GetPosition());
+                SubFromVec2(diff, *GetPosition());
                 if (ComputeApproxLength(diff.mX, diff.mY) <= 0xc000) {
                     taker = actor;
                     mIsReached = TRUE;
@@ -505,14 +505,14 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
         }
     } else {
         Vec2 playerDiff = *context->GetPlayer(-1)->GetPosition();
-        CheckPickUp_inline(playerDiff, *GetPosition());
+        SubFromVec2(playerDiff, *GetPosition());
         if (ComputeApproxLength(playerDiff.mX, playerDiff.mY) <= 0xc000) {
             mIsReached = TRUE;
         } else {
             CActor *follower = context->GetCompanions(-1)->mFollowers[0];
             if (follower != NULL && follower->mEnabled) {
                 Vec2 followerDiff = *follower->GetPosition();
-                CheckPickUp_inline(followerDiff, *GetPosition());
+                SubFromVec2(followerDiff, *GetPosition());
                 if (ComputeApproxLength(followerDiff.mX, followerDiff.mY) <= 0xc000) {
                     mIsReached = TRUE;
                 }
@@ -532,7 +532,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                     mIsReached = FALSE;
                 } else {
                     mHasNothingToTake = TRUE;
-                    CheckPickUp_inline3(mUnk_08);
+                    MarkOwnOpenedBox(mUnk_08);
                 }
             }
             break;
@@ -544,7 +544,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                     mIsReached = FALSE;
                 } else {
                     mHasNothingToTake = TRUE;
-                    CheckPickUp_inline3(mUnk_08);
+                    MarkOwnOpenedBox(mUnk_08);
                 }
             }
             break;
@@ -556,7 +556,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                     mIsReached = FALSE;
                 } else {
                     mHasNothingToTake = TRUE;
-                    CheckPickUp_inline3(mUnk_08);
+                    MarkOwnOpenedBox(mUnk_08);
                 }
             }
             break;
@@ -569,7 +569,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                     mIsReached = FALSE;
                 } else {
                     mHasNothingToTake = TRUE;
-                    CheckPickUp_inline3(mUnk_08);
+                    MarkOwnOpenedBox(mUnk_08);
                 }
             }
             break;
@@ -577,18 +577,18 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
     return TRUE;
 }
 
-static inline BOOL UpdateContents_inline(u64 a, u64 b) {
-    if (b & a) {
+static inline BOOL HasAnyBitLong(u64 bits, u64 mask) {
+    if (mask & bits) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline u8 UpdateContents_inline1(s32 aid) {
+static inline u8 GetCommuGauge(s32 aid) {
     return gCommuData.mPlayers[aid].mPlayerState.mGauge[0];
 }
 
-static inline u8 UpdateContents_inline2(s32 aid) {
+static inline u8 GetCommuGaugeMax(s32 aid) {
     u8 *gauge = gCommuData.mPlayers[aid].mPlayerState.mGauge;
 
     return gauge[1];
@@ -604,7 +604,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
     boxId = mUnk_08 & 0xff;
     commuData = gCommuDataManager;
     if (mState == 2 || mState == 6) {
-        if (UpdateContents_inline(gCommuData.mTakenBoxes, (u64) 1 << boxId)) {
+        if (HasAnyBitLong(gCommuData.mTakenBoxes, (u64) 1 << boxId)) {
             TurnOff(-1);
         }
     }
@@ -614,7 +614,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
     boxBit = (u64) 1 << boxId;
     takenPointer = &gCommuData.mTakenBoxes;
     takenBits = *takenPointer;
-    if (UpdateContents_inline(takenBits, boxBit)) {
+    if (HasAnyBitLong(takenBits, boxBit)) {
         return;
     }
     *takenPointer = takenBits | boxBit;
@@ -637,11 +637,11 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
             s32 amount = (contents - 3) * 20;
             player->mIcon.Show(amount + 200);
             s32 aid = commuData->GetAid();
-            if (UpdateContents_inline1(aid) < UpdateContents_inline2(aid)) {
-                if (amount + UpdateContents_inline1(aid) > UpdateContents_inline2(aid)) {
-                    gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = UpdateContents_inline2(aid);
+            if (GetCommuGauge(aid) < GetCommuGaugeMax(aid)) {
+                if (amount + GetCommuGauge(aid) > GetCommuGaugeMax(aid)) {
+                    gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = GetCommuGaugeMax(aid);
                 } else {
-                    gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = amount + UpdateContents_inline1(aid);
+                    gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = amount + GetCommuGauge(aid);
                 }
             }
             if (context->mCommuUpper != NULL) {

@@ -497,9 +497,9 @@ void CCaptureContext::Update(s32 frames) {
 
 #pragma dont_inline reset
 
-static inline CCapturePlayer *UpdateFrame_inline(CapturePlayerManage *manager) {
+static inline CCapturePlayer *FindOwnPlayerIn(CapturePlayerManage *manage) {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *player = manager->mPlayers[i];
+        CCapturePlayer *player = manage->mPlayers[i];
 
         if (player != NULL && player->mKind == 1) {
             return player;
@@ -570,7 +570,7 @@ void CCaptureContext::UpdateFrame(s32 frames) {
         return;
     }
 
-    CCapturePlayer *player = UpdateFrame_inline(gCapturePlayerManage);
+    CCapturePlayer *player = FindOwnPlayerIn(gCapturePlayerManage);
 
     if (player == NULL) {
         return;
@@ -1074,9 +1074,9 @@ BOOL CCaptureContext::IsTimeCounted() {
     return mKeepsRunning != FALSE;
 }
 
-static inline CCapturePlayer *StoreRecordUpdate_inline(CapturePlayerManage *manager) {
+static inline CCapturePlayer *FindOwnPlayerInTwin(CapturePlayerManage *manage) {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *player = manager->mPlayers[i];
+        CCapturePlayer *player = manage->mPlayers[i];
         if (player != NULL && player->mKind == 1) {
             return player;
         }
@@ -1092,7 +1092,7 @@ void CCaptureContext::StoreRecordUpdate() {
     struct CaptureOutcome *outcome = &gCaptureData.mOutcome;
     struct CaptureData *captureData = &gCaptureData;
     struct CaptureRecordUpdate *recordUpdate = &outcome->mRecordUpdate;
-    player = StoreRecordUpdate_inline(gCapturePlayerManage);
+    player = FindOwnPlayerInTwin(gCapturePlayerManage);
     if (player == NULL) {
         return;
     }

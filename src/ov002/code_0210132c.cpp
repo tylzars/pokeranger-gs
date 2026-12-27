@@ -50,9 +50,9 @@
 #include "main/code_02023108.h"
 #include "ov002/code_020d8404_ov002.h"
 
-static inline void SubVec2Into(Vec2 &result, const Vec2 &first, const Vec2 &second) {
-    result.mX = first.mX - second.mX;
-    result.mY = first.mY - second.mY;
+static inline void SubVec2Into(Vec2 &result, const Vec2 &left, const Vec2 &right) {
+    result.mX = left.mX - right.mX;
+    result.mY = left.mY - right.mY;
 }
 
 static inline s32 GetVectorLength(Vec2 offset) {
@@ -752,27 +752,27 @@ void CFieldPlayerControl::UpdateInertiaWalk(BOOL isMoving, CFieldContext *contex
     MoveByInertia(isMoving, context, move, speed, accel, friction, animId, 1, 0);
 }
 
-static inline BOOL UpdateRide0_inline(CFieldPlayer *a) {
-    return a->mAnimPlayer.mCommandPos == NULL;
+static inline BOOL IsPlayerAnimEnded(CFieldPlayer *player) {
+    return player->mAnimPlayer.mCommandPos == NULL;
 }
 
-static inline s32 UpdateRide0_inline3(s32 a, s32 b) {
-    return ((s64) a << 12) / b;
+static inline s32 DivFixed(s32 numerator, s32 denominator) {
+    return ((s64) numerator << 12) / denominator;
 }
 
-static inline void UpdateRide0_inline4(Vec2 &result, const Vec2 &left, const Vec2 &right) {
+static inline void SubVec2IntoTwin(Vec2 &result, const Vec2 &left, const Vec2 &right) {
     s32 deltaX = left.mX - right.mX;
     s32 deltaY = left.mY - right.mY;
     result.mX = deltaX;
     result.mY = deltaY;
 }
 
-static inline struct RideJumpPoint *UpdateRide0_inline5(CFieldContext *a, u16 b) {
-    return &a->mRide0JumpPoints[(u16) (b >> 13)];
+static inline struct RideJumpPoint *GetRide0JumpPoint(CFieldContext *context, u16 angle) {
+    return &context->mRide0JumpPoints[(u16) (angle >> 13)];
 }
 
-static inline struct RideJumpPoint *UpdateRide2_inline(CFieldContext *a, u16 b) {
-    return &a->mRide2JumpPoints[(u16) (b >> 13)];
+static inline struct RideJumpPoint *GetRide2JumpPoint(CFieldContext *context, u16 angle) {
+    return &context->mRide2JumpPoints[(u16) (angle >> 13)];
 }
 
 void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused) {
@@ -794,7 +794,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
             delta = *mPlayer->GetPosition();
             MoveByInertia(isMoving, context, move, speed, 0x199, 0x147, 2, 0, 1);
             if (isMoving != 0 || (mPlayer->mMoveState != 0 && mReleasedFrames <= 5)) {
-                UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
+                SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             } else {
                 delta.mX = 0;
                 delta.mY = 0;
@@ -816,7 +816,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
             mPlayer->mActionFrameCount = 0x1b;
             mPlayer->mIsDashing = TRUE;
         case 2:
-            if (!UpdateRide0_inline(mPlayer)) {
+            if (!IsPlayerAnimEnded(mPlayer)) {
                 if (mPlayer->mAnimPlayer.mLoops != FALSE) {
                     mPlayer->mRideActionState = 0;
                 }
@@ -829,7 +829,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
             mPlayer->mRideActionState = 3;
             {
                 u16 jumpDirection = FX_Atan2Idx(mVelocity.mY, mVelocity.mX) - 0x3000;
-                struct RideJumpPoint *jumpPoint = UpdateRide0_inline5(context, jumpDirection);
+                struct RideJumpPoint *jumpPoint = GetRide0JumpPoint(context, jumpDirection);
 
                 s32 seqId = 0xf;
 
@@ -847,7 +847,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                     mLastMove.mX = mVelocity.mX;
                     mLastMove.mY = mVelocity.mY;
                     length = ComputeApproxLength(mVelocity.mX, mVelocity.mY);
-                    mPlayer->mActionFrameCount = (UpdateRide0_inline3(length, 0x4800) >> 12) + 1;
+                    mPlayer->mActionFrameCount = (DivFixed(length, 0x4800) >> 12) + 1;
                     mPlayer->mHasJumpPoint = TRUE;
                     gSaveData.GetBlock()->mUnk_00_7 = jumpPoint->mUnk_04_1;
                     if (length > 0x100000) {
@@ -878,8 +878,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
             s32 elapsed = mPlayer->mActionFrames;
             s32 now = elapsed * 0x2ccc;
             s32 end = frameCount * 0x2ccc;
-            s32 height = FX_Mul(UpdateRide0_inline3(FX_Mul(mDashJumpHeight * 4, now), end),
-                                0x1000 - UpdateRide0_inline3(now, end));
+            s32 height = FX_Mul(DivFixed(FX_Mul(mDashJumpHeight * 4, now), end), 0x1000 - DivFixed(now, end));
 
             if (elapsed > frameCount) {
                 mPlayer->mRideActionState = 4;
@@ -904,7 +903,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
             }
         }
         case 4:
-            if (UpdateRide0_inline(mPlayer)) {
+            if (IsPlayerAnimEnded(mPlayer)) {
                 mPlayer->mRideActionState = 0;
                 mPlayer->mIsDashing = FALSE;
                 mPlayer->mDrawImp.StopAfterimages(1);
@@ -914,7 +913,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
             }
             delta = *mPlayer->GetPosition();
             MoveByInertia(0, context, move, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
-            UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
+            SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             UpdateCameraOffset(context, &delta, gPlayerControlParams->mMovingCameraSpeed);
             return;
         case 5:
@@ -945,7 +944,7 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
             delta = *mPlayer->GetPosition();
             MoveByInertia(isMoving, context, move, speed, 0x199, 0x147, 2, 0, 1);
             if (isMoving != 0 || (mPlayer->mMoveState != 0 && mReleasedFrames <= 5)) {
-                UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
+                SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             } else {
                 delta.mX = 0;
                 delta.mY = 0;
@@ -968,7 +967,7 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
             mPlayer->mIsDashing = TRUE;
             soundManager->StartSeqArc(0xa);
         case 2:
-            if (!UpdateRide0_inline(mPlayer)) {
+            if (!IsPlayerAnimEnded(mPlayer)) {
                 delta.mX = mLastMove.mX;
                 delta.mY = mLastMove.mY;
                 delta.mX = MUL_FIXED12_ROUNDED(delta.mX, gPlayerControlParams->mDashStartCameraScale);
@@ -995,7 +994,7 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
                 return;
             }
         case 4:
-            if (UpdateRide0_inline(mPlayer)) {
+            if (IsPlayerAnimEnded(mPlayer)) {
                 mPlayer->mRideActionState = 0;
                 mPlayer->mIsDashing = FALSE;
                 mPlayer->mDrawImp.StopAfterimages(1);
@@ -1003,7 +1002,7 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
             }
             delta = *mPlayer->GetPosition();
             MoveByInertia(0, context, move, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
-            UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
+            SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             UpdateCameraOffset(context, &delta, gPlayerControlParams->mMovingCameraSpeed);
             return;
         case 5:
@@ -1017,10 +1016,10 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
     }
 }
 
-static inline s32 UpdateRide2_inline2(s32 a, s32 t, s32 n) {
-    s32 now = t * 0x2ccc;
-    s32 end = n * 0x2ccc;
-    return FX_Mul(UpdateRide0_inline3(FX_Mul(a * 4, now), end), 0x1000 - UpdateRide0_inline3(now, end));
+static inline s32 GetArcHeight(s32 peakHeight, s32 frames, s32 frameCount) {
+    s32 now = frames * 0x2ccc;
+    s32 end = frameCount * 0x2ccc;
+    return FX_Mul(DivFixed(FX_Mul(peakHeight * 4, now), end), 0x1000 - DivFixed(now, end));
 }
 
 void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec2 *move, s32 speed, s32 unused) {
@@ -1042,7 +1041,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
             delta = *mPlayer->GetPosition();
             MoveByInertia(isMoving, context, move, speed, 0x199, 0x147, 2, 0, 1);
             if (isMoving != 0 || (mPlayer->mMoveState != 0 && mReleasedFrames <= 5)) {
-                UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
+                SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             } else {
                 delta.mX = 0;
                 delta.mY = 0;
@@ -1064,7 +1063,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
             mPlayer->mActionFrameCount = 0x19;
             mPlayer->mIsDashing = TRUE;
         case 2:
-            if (!UpdateRide0_inline(mPlayer)) {
+            if (!IsPlayerAnimEnded(mPlayer)) {
                 if (mPlayer->mAnimPlayer.mLoops != FALSE) {
                     mPlayer->mRideActionState = 0;
                 }
@@ -1077,7 +1076,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
             mPlayer->mRideActionState = 3;
             {
                 u16 jumpDirection = FX_Atan2Idx(mVelocity.mY, mVelocity.mX) - 0x3000;
-                struct RideJumpPoint *jumpPoint = UpdateRide2_inline(context, jumpDirection);
+                struct RideJumpPoint *jumpPoint = GetRide2JumpPoint(context, jumpDirection);
                 mPlayer->mAlpha = 0xc;
 
                 if (jumpPoint->mIsSet) {
@@ -1094,7 +1093,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                     mLastMove.mX = mVelocity.mX;
                     mLastMove.mY = mVelocity.mY;
                     length = ComputeApproxLength(mVelocity.mX, mVelocity.mY);
-                    mPlayer->mActionFrameCount = (UpdateRide0_inline3(length, 0x4000) >> 12) + 1;
+                    mPlayer->mActionFrameCount = (DivFixed(length, 0x4000) >> 12) + 1;
                     mPlayer->mHasJumpPoint = TRUE;
                     gSaveData.GetBlock()->mUnk_00_7 = jumpPoint->mUnk_04_1;
                     mDashJumpHeight = 0x1c000;
@@ -1116,7 +1115,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
             mPlayer->mSpeed = 0x4000;
         case 3: {
             mPlayer->mActionFrames += step;
-            s32 height = UpdateRide2_inline2(mDashJumpHeight, mPlayer->mActionFrames, mPlayer->mActionFrameCount);
+            s32 height = GetArcHeight(mDashJumpHeight, mPlayer->mActionFrames, mPlayer->mActionFrameCount);
 
             if (mPlayer->mActionFrames > mPlayer->mActionFrameCount) {
                 mPlayer->mRideActionState = 4;
@@ -1142,7 +1141,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
             }
         }
         case 4:
-            if (UpdateRide0_inline(mPlayer)) {
+            if (IsPlayerAnimEnded(mPlayer)) {
                 mPlayer->mRideActionState = 0;
                 mPlayer->mIsDashing = FALSE;
                 mPlayer->mDrawImp.StopAfterimages(1);
@@ -1152,7 +1151,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
             }
             delta = *mPlayer->GetPosition();
             MoveByInertia(0, context, move, 0x2ccc, 0, -0x2ccc, 0, 0, 1);
-            UpdateRide0_inline4(delta, mPlayer->mMover.mGoal, delta);
+            SubVec2IntoTwin(delta, mPlayer->mMover.mGoal, delta);
             UpdateCameraOffset(context, &delta, gPlayerControlParams->mMovingCameraSpeed);
             return;
         case 5:
@@ -1166,8 +1165,8 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
     }
 }
 
-static inline s32 MoveByInertia_inline(struct Vec2 a) {
-    return ComputeApproxLength(a.mX, a.mY);
+static inline s32 GetVectorLengthOtherTwin(struct Vec2 vector) {
+    return ComputeApproxLength(vector.mX, vector.mY);
 }
 
 // non-matching: regs, sched
@@ -1182,10 +1181,10 @@ void CFieldPlayerControl::MoveByInertia(BOOL a1, CFieldContext *a2, Vec2 *a3, s3
 
     if (a1 != 0) {
         if (a8 != 0) {
-            s64 m = MoveByInertia_inline(mVelocity);
+            s64 m = GetVectorLengthOtherTwin(mVelocity);
             s32 x = MUL_FIXED12_ROUNDED(mVelocity.mX, h);
             s32 y = MUL_FIXED12_ROUNDED(mVelocity.mY, h);
-            s32 n = MoveByInertia_inline(*p);
+            s32 n = GetVectorLengthOtherTwin(*p);
             s32 z = p->mX;
             s32 w = p->mY;
             s32 k = a5 * d;
@@ -1196,7 +1195,7 @@ void CFieldPlayerControl::MoveByInertia(BOOL a1, CFieldContext *a2, Vec2 *a3, s3
             v.mY = ((s64) w << 12) / n;
             v.mX += (s32) (((s64) x << 12) / m);
             v.mY += (s32) (((s64) y << 12) / m);
-            h = MoveByInertia_inline(v);
+            h = GetVectorLengthOtherTwin(v);
             mVelocity = v;
             if (h > a4) {
                 h = a4;
@@ -1271,7 +1270,7 @@ void CFieldPlayerControl::MoveByInertia(BOOL a1, CFieldContext *a2, Vec2 *a3, s3
     }
 }
 
-static inline s32 UpdateCameraOffset_inline(s32 numerator, s32 denominator) {
+static inline s32 DivFixedTwin(s32 numerator, s32 denominator) {
     return ((s64) numerator << 12) / (s64) denominator;
 }
 
@@ -1281,21 +1280,21 @@ void CFieldPlayerControl::UpdateCameraOffset(CFieldContext *context, struct Vec2
     s32 distance;
 
     if (frames != 1) {
-        delta.mX = UpdateCameraOffset_inline(delta.mX, frames << 12);
-        delta.mY = UpdateCameraOffset_inline(delta.mY, frames << 12);
+        delta.mX = DivFixedTwin(delta.mX, frames << 12);
+        delta.mY = DivFixedTwin(delta.mY, frames << 12);
     }
     distance = AbsValue(delta.mX);
-    if (distance > UpdateCameraOffset_inline(*(const s32 *) &gPlayerControlParams->mCameraDeadZoneX, frames << 12)) {
+    if (distance > DivFixedTwin(*(const s32 *) &gPlayerControlParams->mCameraDeadZoneX, frames << 12)) {
         Vec2 goalOffset;
 
         if (move->mX > 0) {
-            goalOffset.mX = FX_Mul(delta.mX - UpdateCameraOffset_inline(gPlayerControlParams->mCameraDeadZoneX,
-                                                                        context->mFramesPerUpdate << 12),
-                                   gPlayerControlParams->mCameraOffsetScale);
+            goalOffset.mX =
+                FX_Mul(delta.mX - DivFixedTwin(gPlayerControlParams->mCameraDeadZoneX, context->mFramesPerUpdate << 12),
+                       gPlayerControlParams->mCameraOffsetScale);
         } else {
-            goalOffset.mX = FX_Mul(delta.mX + UpdateCameraOffset_inline(gPlayerControlParams->mCameraDeadZoneX,
-                                                                        context->mFramesPerUpdate << 12),
-                                   gPlayerControlParams->mCameraOffsetScale);
+            goalOffset.mX =
+                FX_Mul(delta.mX + DivFixedTwin(gPlayerControlParams->mCameraDeadZoneX, context->mFramesPerUpdate << 12),
+                       gPlayerControlParams->mCameraOffsetScale);
         }
         goalOffset.mY = 0;
         context->mCamera.SetGoalOffset(goalOffset, MUL_FIXED12_ROUNDED(cameraSpeed, context->mFramesPerUpdate << 12));
@@ -1330,13 +1329,13 @@ void CFieldPlayerControl::ResetMovement() {
     mPlayer->ResetRideAction();
 }
 
-static inline s32 UpdateJump_inline(const HeightMotion &a) {
-    return a.mBaseHeight + a.mOffset;
+static inline s32 GetCurrentHeight(const HeightMotion &motion) {
+    return motion.mBaseHeight + motion.mOffset;
 }
 
-static inline void UpdateJump_inline2(Vec2 &c, s32 a, s32 b) {
-    c.mX = a;
-    c.mY = b;
+static inline void SetVec2RefValues(Vec2 &vector, s32 x, s32 y) {
+    vector.mX = x;
+    vector.mY = y;
 }
 
 void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
@@ -1348,7 +1347,7 @@ void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
             Vec2 *position = player->GetPosition();
             mPlayer->SetPositionXY(position->mX + frames * player->mMoveVelocity.mX, player->GetPosition()->mY);
             mPlayer->mHeightMotion.mBaseHeight =
-                UpdateJump_inline(mPlayer->mHeightMotion) - frames * mPlayer->mMoveVelocity.mY;
+                GetCurrentHeight(mPlayer->mHeightMotion) - frames * mPlayer->mMoveVelocity.mY;
             mPlayer->mMoveVelocity.mY += frames * mPlayer->mJumpGravity;
             if (mPlayer->mMoveVelocity.mY > mPlayer->mJumpMaxFallSpeed) {
                 mPlayer->mMoveVelocity.mY = mPlayer->mJumpMaxFallSpeed;
@@ -1357,14 +1356,14 @@ void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
             mPlayer->mJumpDistance = distance + AbsValue(frames * mPlayer->mMoveVelocity.mX);
             if ((mPlayer->mMoveVelocity.mX != 0 && mPlayer->mJumpDistance >= mPlayer->mJumpGoalDistance) ||
                 (mPlayer->mMoveVelocity.mX == 0 &&
-                 UpdateJump_inline(mPlayer->mHeightMotion) <= mPlayer->mLandingHeight)) {
+                 GetCurrentHeight(mPlayer->mHeightMotion) <= mPlayer->mLandingHeight)) {
                 if (mPlayer->mMoveVelocity.mY < mPlayer->mJumpMaxFallSpeed) {
                     mPlayer->mMoveVelocity.mY = mPlayer->mJumpMaxFallSpeed;
                 }
                 mPlayer->mJumpStep = PLAYER_JUMP_STEP_FALL;
             }
             Vec2 offset;
-            UpdateJump_inline2(offset, 0, -UpdateJump_inline(mPlayer->mHeightMotion));
+            SetVec2RefValues(offset, 0, -GetCurrentHeight(mPlayer->mHeightMotion));
             context->mCamera.SetGoalOffset(*&offset, 0x200000);
             return;
         }
@@ -1380,8 +1379,8 @@ void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
             return;
         case PLAYER_JUMP_STEP_FALL: {
             player->mHeightMotion.mBaseHeight =
-                UpdateJump_inline(player->mHeightMotion) - frames * player->mMoveVelocity.mY;
-            if (UpdateJump_inline(mPlayer->mHeightMotion) <= 0) {
+                GetCurrentHeight(player->mHeightMotion) - frames * player->mMoveVelocity.mY;
+            if (GetCurrentHeight(mPlayer->mHeightMotion) <= 0) {
                 mPlayer->mHeightMotion.mBaseHeight = 0;
                 context->mCamera.ResetOffset();
                 mPlayer->mJumpStep = PLAYER_JUMP_STEP_LAND;
@@ -1393,7 +1392,7 @@ void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
                     mPlayer->mMoveVelocity.mY = 0x4000;
                 }
                 Vec2 fallOffset;
-                UpdateJump_inline2(fallOffset, 0, -UpdateJump_inline(mPlayer->mHeightMotion));
+                SetVec2RefValues(fallOffset, 0, -GetCurrentHeight(mPlayer->mHeightMotion));
                 context->mCamera.SetGoalOffset(*&fallOffset, 0x200000);
                 return;
             }

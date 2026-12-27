@@ -60,21 +60,21 @@
 #include "ov002/code_020d4140.h"
 #include "fx_mtx44.h"
 
-static inline s32 FindFleeTarget_inline(s32 a, s32 b) {
-    return ((s64) a << 12) / b;
+static inline s32 DivFixed(s32 numerator, s32 denominator) {
+    return ((s64) numerator << 12) / denominator;
 }
 
-static inline void FindFleeTarget_inline2(Vec2 &c, const Vec2 &a) {
-    c.mX += a.mX;
-    c.mY += a.mY;
+static inline void AddToVec2(Vec2 &vector, const Vec2 &offset) {
+    vector.mX += offset.mX;
+    vector.mY += offset.mY;
 }
 
-static inline void FindFleeTarget_inline3(Vec2 &c, const Vec2 &a, const Vec2 &b) {
-    c.mX = a.mX - b.mX;
-    c.mY = a.mY - b.mY;
+static inline void SubVec2Into(Vec2 &result, const Vec2 &left, const Vec2 &right) {
+    result.mX = left.mX - right.mX;
+    result.mY = left.mY - right.mY;
 }
 
-static inline void FindFleeTarget_inline5(Vec2 &result, s32 x, s32 y, s32 angle) {
+static inline void SetRotated(Vec2 &result, s32 x, s32 y, s32 angle) {
     s32 matrix[4];
     Vec3 unused = {0, 0, 0};
 
@@ -96,21 +96,21 @@ BOOL CFieldWildPokemon::FindFleeTarget(Vec2 *outTarget) {
     FieldMapCollision *mapData = gFieldContext->mMapCollision;
     CFieldPlayer *player = gFieldContext->GetPlayer(mTargetPlayerIndex);
 
-    FindFleeTarget_inline3(toPlayer, *player->GetPosition(), mMover.mPosition);
+    SubVec2Into(toPlayer, *player->GetPosition(), mMover.mPosition);
     playerDistance = ComputeApproxLength(toPlayer.mX, toPlayer.mY);
     Vec2 step = toPlayer;
     s32 wasBlocked[2];
     s32 playerDistances[2];
     s32 fleeSpeed = mPokeParam->mFleeSpeed;
-    step.mX = -FindFleeTarget_inline(FX_Mul(step.mX, fleeSpeed), playerDistance);
-    step.mY = -FindFleeTarget_inline(FX_Mul(step.mY, fleeSpeed), playerDistance);
+    step.mX = -DivFixed(FX_Mul(step.mX, fleeSpeed), playerDistance);
+    step.mY = -DivFixed(FX_Mul(step.mY, fleeSpeed), playerDistance);
     for (i = 0; i < 2; i++) {
         playerDistances[i] = 0x3e8000;
         angle = 0;
         wasBlocked[i] = 0;
         while (TRUE) {
-            FindFleeTarget_inline5(candidates[i], step.mX, step.mY, angle);
-            FindFleeTarget_inline2(candidates[i], mMover.mPosition);
+            SetRotated(candidates[i], step.mX, step.mY, angle);
+            AddToVec2(candidates[i], mMover.mPosition);
             if (mapData->SweepCircle(&mMover.mPosition, &candidates[i], 0x7000, 0, NULL, NULL, NULL, 1)) {
                 wasBlocked[i] = 1;
                 if (i == 0) {
@@ -653,7 +653,7 @@ void CFieldWildPokemon::EnableLinkedTarget() {
     gSaveData.SetTargetObjectDisabled(((u32) target->mUnk_08 >> 16) & 0xfff, (u16) target->mUnk_08, FALSE);
 }
 
-static inline u32 IndexOf020ff450(CFieldActorManage *manage, CActor *actor) {
+static inline u32 GetActorIndex(CFieldActorManage *manage, CActor *actor) {
     u32 i;
     for (i = 0; i < manage->mActorCount; i++) {
         if (manage->GetActor(i) == actor) {
@@ -665,7 +665,7 @@ static inline u32 IndexOf020ff450(CFieldActorManage *manage, CActor *actor) {
 CFieldTargetObject *CFieldWildPokemon::FindLinkedTarget() {
     CFieldContext *ctx = gFieldContext;
     CFieldActorManage *wildPokemons = ctx->mWildPokemonManage;
-    u32 ownIndex = IndexOf020ff450(wildPokemons, this);
+    u32 ownIndex = GetActorIndex(wildPokemons, this);
     if (ownIndex >= wildPokemons->mActorCount) {
         return NULL;
     }
@@ -920,7 +920,7 @@ BOOL CFieldPokemonScriptManage::ReleaseSlots() {
     return TRUE;
 }
 
-static inline BOOL isFree020ffc84(struct PokemonScriptSlot *slot) {
+static inline BOOL IsScriptLoadIdle(struct PokemonScriptSlot *slot) {
     BOOL isFree = TRUE;
     if (slot->mScript.mFileLoadState != 5 && slot->mScript.mFileLoadState != 0) {
         isFree = FALSE;
@@ -930,7 +930,7 @@ static inline BOOL isFree020ffc84(struct PokemonScriptSlot *slot) {
 BOOL CFieldPokemonScriptManage::LoadScript(s32 slotIndex, s32 fileId) {
     if (mSlots[slotIndex].mIsUsed != FALSE) {
         struct PokemonScriptSlot *slot = &mSlots[slotIndex];
-        if (!isFree020ffc84(slot)) {
+        if (!IsScriptLoadIdle(slot)) {
             return FALSE;
         }
         slot->mScript.Unload();

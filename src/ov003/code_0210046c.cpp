@@ -656,13 +656,13 @@ struct LoadedMessageFile *CStaffrollContext::LoadMessageFile(s32 fileId) {
     return NULL;
 }
 
-static inline u16 rand02101a88(s32 a) {
-    return RandGlobal16(a);
+static inline u16 RandGlobal16Wrapper(s32 range) {
+    return RandGlobal16(range);
 }
 void CSkyContext::UpdateShake() {
     if ((mFlags & 0x40) != 0) {
-        mShakeX = rand02101a88(mShakeRange + 1) - (mShakeRange >> 1);
-        mShakeY = rand02101a88(mShakeRange + 1) - (mShakeRange >> 1);
+        mShakeX = RandGlobal16Wrapper(mShakeRange + 1) - (mShakeRange >> 1);
+        mShakeY = RandGlobal16Wrapper(mShakeRange + 1) - (mShakeRange >> 1);
         return;
     }
     mShakeX = 0;
@@ -751,7 +751,7 @@ void CSkyContext::DeleteActorData(s32 dataId) {
 
 inline CSkyContext::~CSkyContext() {}
 
-static inline void RequestSkySceneSyscall_inline(u16 scriptIndex, s32 startX, s32 startY, s32 runsStartFunction) {
+static inline void SetSkyStartKeepKind(u16 scriptIndex, s32 startX, s32 startY, s32 runsStartFunction) {
     struct SkyStartParams *params = &gSkyStartParams;
     u16 playerKind = params->mPlayerKind;
 

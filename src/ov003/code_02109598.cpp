@@ -81,7 +81,7 @@ static inline BOOL IsCharFileLoaded(ObjFiles *files) {
     return files->mCharFile.mFileLoadState == 5;
 }
 
-static inline BOOL ProcMain_inline2(ObjFiles *files) {
+static inline BOOL IsPaletteFileLoaded(ObjFiles *files) {
     return files->mPaletteFile.mFileLoadState == 5;
 }
 
@@ -94,7 +94,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
     padKey = &gKeyInput.mPad;
     switch (mState) {
         case SKY_ADD_BROWSER_STATE_LOAD:
-            if (::IsCharFileLoaded(&mObjFiles) && ProcMain_inline2(&mObjFiles)) {
+            if (::IsCharFileLoaded(&mObjFiles) && IsPaletteFileLoaded(&mObjFiles)) {
                 SetState(SKY_ADD_BROWSER_STATE_WAIT_UPPER);
             }
         case SKY_ADD_BROWSER_STATE_WAIT_UPPER:

@@ -378,7 +378,7 @@ void CSkyMenuState::UpdateAfterVBlank() {
     }
 }
 
-static inline SkyAreaTrigger *ListPlaces_inline(SkyAreaTriggerList *triggers, s32 index) {
+static inline SkyAreaTrigger *GetTriggerAt(SkyAreaTriggerList *triggers, s32 index) {
     return index < triggers->mCount ? triggers->mTriggers + index : NULL;
 }
 
@@ -392,7 +392,7 @@ void CSkyMenuState::ListPlaces() {
 
     mPlaceCount = 0;
     for (s32 i = 0; i < triggers->mCount; i++) {
-        SkyAreaTrigger *trigger = ListPlaces_inline(triggers, i);
+        SkyAreaTrigger *trigger = GetTriggerAt(triggers, i);
 
         if (trigger->mKind == SKY_AREA_TRIGGER_KIND_MESSAGE && trigger->mFieldIndex >= 0) {
             struct SkyPlaceRow *placeRow;
@@ -414,14 +414,14 @@ void CSkyMenuState::ListPlaces() {
     }
 }
 
-static inline BOOL UpdateInput_inline(s16 touchX, s16 touchY, s32 left, s32 top, s16 width, s16 height) {
+static inline BOOL ShortBoxContainsXY(s16 touchX, s16 touchY, s32 left, s32 top, s16 width, s16 height) {
     if (touchX >= left && touchX < (s16) (left + width) && touchY >= top && touchY < (s16) (top + height)) {
         return 1;
     }
     return 0;
 }
 
-static inline u16 UpdateInput_inline2(u16 keys, u16 mask) {
+static inline u16 MaskKeys(u16 keys, u16 mask) {
     return keys & mask;
 }
 
@@ -435,11 +435,11 @@ s32 CSkyMenuState::UpdateInput() {
         s16 y = touchPanel->mY;
         s16 rowY = 0x10;
 
-        if (UpdateInput_inline(x, y, 0xe6, 2, 0x18, 0x18) == 1) {
+        if (ShortBoxContainsXY(x, y, 0xe6, 2, 0x18, 0x18) == 1) {
             result = SKY_MENU_INPUT_CANCEL;
         } else {
             for (i = 0; i < mPlaceCount; i++) {
-                if (UpdateInput_inline(x, y, 0x40, rowY, 0x80, 0x10) == 1) {
+                if (ShortBoxContainsXY(x, y, 0x40, rowY, 0x80, 0x10) == 1) {
                     mSelectedIndex = i;
                     result = SKY_MENU_INPUT_DECIDE;
                     break;
@@ -450,15 +450,15 @@ s32 CSkyMenuState::UpdateInput() {
     } else {
         CPadKey *padKey = gKeyInput.GetPadKey();
 
-        if (UpdateInput_inline2(padKey->mPressed, 1)) {
+        if (MaskKeys(padKey->mPressed, 1)) {
             result = SKY_MENU_INPUT_DECIDE;
-        } else if (UpdateInput_inline2(padKey->mPressed, 2)) {
+        } else if (MaskKeys(padKey->mPressed, 2)) {
             result = SKY_MENU_INPUT_CANCEL;
-        } else if (UpdateInput_inline2(padKey->mRepeat, 0x80)) {
+        } else if (MaskKeys(padKey->mRepeat, 0x80)) {
             if (++mSelectedIndex >= mPlaceCount) {
                 mSelectedIndex = 0;
             }
-        } else if (UpdateInput_inline2(padKey->mRepeat, 0x40)) {
+        } else if (MaskKeys(padKey->mRepeat, 0x40)) {
             if (--mSelectedIndex < 0) {
                 mSelectedIndex = mPlaceCount - 1;
             }

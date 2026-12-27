@@ -38,7 +38,7 @@ static inline BOOL IsRatiCaptureStarted(CSkyContext *context) {
     return (context->mFlags & 0x2000) != 0;
 }
 
-static inline void UpdatePositionAndAlpha_inline(CSkyEnvEffect *effect, struct Vec3 position) {
+static inline void SetEffectWorldPosition(CSkyEnvEffect *effect, struct Vec3 position) {
     effect->mWorldPosition.x = position.x;
     effect->mWorldPosition.y = position.y;
     effect->mWorldPosition.z = position.z;
@@ -69,7 +69,7 @@ void CSkyEnvEffect::UpdatePositionAndAlpha() {
     CSkyEnvEffectManage *effectManage = context->mEnvEffectManage;
     pos.z += effectManage->mSpeed;
     pos.y = mSpawnPosY + effectManage->mOffsetY;
-    UpdatePositionAndAlpha_inline(this, pos);
+    SetEffectWorldPosition(this, pos);
     if (IsRatiCaptureStarted(context) && pos.z > 0x80000) {
         Disable();
         return;

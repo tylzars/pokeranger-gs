@@ -869,8 +869,8 @@ Vec2 *CFieldPokemon::GetPosition() {
 FieldMapParams;
 struct CFieldContext;
 
-static inline s32 conv020d5f14(s32 v) {
-    switch (v) {
+static inline s32 GetMapKindParty(s32 mapKind) {
+    switch (mapKind) {
         case 1:
             return 1;
         case 7:
@@ -916,7 +916,7 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
     gTargetBlockCollisions.mFirst = NULL;
     gNpcCollisions.mFirst = NULL;
     oldMapKind = mMapKind;
-    if (oldMapKind == 0xffff || !(conv020d5f14(oldMapKind) == conv020d5f14(params->mMapKind) && mUnk_21b8 == 0)) {
+    if (oldMapKind == 0xffff || !(GetMapKindParty(oldMapKind) == GetMapKindParty(params->mMapKind) && mUnk_21b8 == 0)) {
         if (GetPlayer(-1)->mRideKind < 0) {
             ReleaseParty();
             newMapKind = params->mMapKind;
@@ -1042,38 +1042,38 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
 
 const s32 gPokemonScriptNumbers[4] = {0x41a, -1, 0x41b, 0x416};
 
-static inline BOOL LoadMapContents_inline(CMapPlacementDataLayerActor *a, s32 b) {
-    return a->mEntries != NULL && b < a->mEntryCount;
+static inline BOOL HasActorEntry(CMapPlacementDataLayerActor *layer, s32 index) {
+    return layer->mEntries != NULL && index < layer->mEntryCount;
 }
 
-static inline struct MapActorPlacement *LoadMapContents_inline2(CMapPlacementDataLayerActor *a, s32 b) {
-    return LoadMapContents_inline(a, b) ? &a->mEntries[b] : NULL;
+static inline struct MapActorPlacement *GetActorEntry(CMapPlacementDataLayerActor *layer, s32 index) {
+    return HasActorEntry(layer, index) ? &layer->mEntries[index] : NULL;
 }
 
-static inline struct MapActorPlacement *LoadMapContents_inline12(CMapPlacementDataLayerActor *a, s32 b) {
-    if (a->mEntries != NULL && b < a->mEntryCount) {
-        return &a->mEntries[b];
+static inline struct MapActorPlacement *GetActorEntryTwin(CMapPlacementDataLayerActor *layer, s32 index) {
+    if (layer->mEntries != NULL && index < layer->mEntryCount) {
+        return &layer->mEntries[index];
     }
     return NULL;
 }
 
-static inline BOOL LoadMapContents_inline3(CMapPlacementDataLayerEventRect *a, s32 b) {
-    return a->mEntries != NULL && b < a->mEntryCount;
+static inline BOOL HasRectEntry(CMapPlacementDataLayerEventRect *layer, s32 index) {
+    return layer->mEntries != NULL && index < layer->mEntryCount;
 }
 
-static inline struct MapEventRectPlacement *LoadMapContents_inline4(CMapPlacementDataLayerEventRect *a, s32 b) {
-    return LoadMapContents_inline3(a, b) ? &a->mEntries[b] : NULL;
+static inline struct MapEventRectPlacement *GetRectEntry(CMapPlacementDataLayerEventRect *layer, s32 index) {
+    return HasRectEntry(layer, index) ? &layer->mEntries[index] : NULL;
 }
 
-static inline s32 LoadMapContents_inline5(struct CLargeBmpMapBase *a) {
-    return a->mHeader != NULL ? a->mHeader->mWidth : 0;
+static inline s32 GetMapWidth(struct CLargeBmpMapBase *map) {
+    return map->mHeader != NULL ? map->mHeader->mWidth : 0;
 }
 
-static inline s32 LoadMapContents_inline6(struct CLargeBmpMapBase *a) {
-    return a->mHeader != NULL ? a->mHeader->mHeight : 0;
+static inline s32 GetMapHeight(struct CLargeBmpMapBase *map) {
+    return map->mHeader != NULL ? map->mHeader->mHeight : 0;
 }
 
-static inline struct RectS32 LoadMapContents_inline8(struct CLargeBmpMapBase *map) {
+static inline struct RectS32 GetMapBounds(struct CLargeBmpMapBase *map) {
     struct RectS32 bounds;
     s32 *words = (s32 *) &bounds;
 
@@ -1081,21 +1081,21 @@ static inline struct RectS32 LoadMapContents_inline8(struct CLargeBmpMapBase *ma
     words[1] = 0;
     words[2] = 0;
     words[3] = 0;
-    bounds.mWidth = LoadMapContents_inline5(map) << 12;
-    bounds.mHeight = LoadMapContents_inline6(map) << 12;
+    bounds.mWidth = GetMapWidth(map) << 12;
+    bounds.mHeight = GetMapHeight(map) << 12;
     return bounds;
 }
 
-static inline u16 LoadMapContents_inline7(struct Random32BitState *a, u16 b) {
-    a->mValue = a->mMultiplier * a->mValue + a->mIncrement;
-    return b == 0 ? a->mValue >> 16 : ((a->mValue >> 16) * b) >> 16;
+static inline u16 RandContext16(struct Random32BitState *random, u16 range) {
+    random->mValue = random->mMultiplier * random->mValue + random->mIncrement;
+    return range == 0 ? random->mValue >> 16 : ((random->mValue >> 16) * range) >> 16;
 }
 
-static inline s32 LoadMapContents_inline9(s32 a) {
-    return LoadMapContents_inline7(&gRandContext, a);
+static inline s32 RandGlobalRange(s32 range) {
+    return RandContext16(&gRandContext, range);
 }
 
-static inline void LoadMapContents_inline10(struct FieldMapCollision **collisionSlot) {
+static inline void DeleteMapCollision(struct FieldMapCollision **collisionSlot) {
     struct FieldMapCollision *collision = *collisionSlot;
 
     if (collision != NULL) {
@@ -1104,21 +1104,21 @@ static inline void LoadMapContents_inline10(struct FieldMapCollision **collision
     }
 }
 
-static inline void LoadMapContents_inline11(CFieldActor *a, s32 b) {
-    a->mShadowScaleX = b;
-    a->mShadowScaleY = b;
+static inline void SetActorShadowScale(CFieldActor *actor, s32 scale) {
+    actor->mShadowScaleX = scale;
+    actor->mShadowScaleY = scale;
 }
 
-static inline CFieldTargetObjectManage *LoadMapContents_inline13(CFieldContext *a) {
-    return a->mTargetObjectManage;
+static inline CFieldTargetObjectManage *GetContextTargetObjectManage(CFieldContext *context) {
+    return context->mTargetObjectManage;
 }
 
-static inline struct CFieldActorManage *LoadMapContents_inline14(CFieldContext *a) {
-    return a->mWildPokemonManage;
+static inline struct CFieldActorManage *GetContextWildPokemonManage(CFieldContext *context) {
+    return context->mWildPokemonManage;
 }
 
-static inline struct CFieldActorManage *LoadMapContents_inline15(CFieldContext *a) {
-    return a->mNpcManage;
+static inline struct CFieldActorManage *GetContextNpcManage(CFieldContext *context) {
+    return context->mNpcManage;
 }
 
 void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL isMultiPlay) {
@@ -1152,7 +1152,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
 
         if (startLayer != NULL) {
             for (s32 i1 = 0; i1 < startLayer->mEntryCount; i1++) {
-                struct MapActorPlacement *startEntry = LoadMapContents_inline12(startLayer, i1);
+                struct MapActorPlacement *startEntry = GetActorEntryTwin(startLayer, i1);
                 if (startEntry != NULL && startEntry->mId == params->mStartPointNumber) {
                     position.mX += startEntry->mX << 12;
                     position.mY += startEntry->mY << 12;
@@ -1175,7 +1175,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                  (position.mY >> 12) - 8, params->mIsTallMap);
     mMap.SetSortKeys(0x8000000a, 0x8000001e, 0x8000001f, 0x801, 0x80000000);
     {
-        struct RectS32 mapBounds = LoadMapContents_inline8(&mMap);
+        struct RectS32 mapBounds = GetMapBounds(&mMap);
 
         mCamera.mBounds.mX = mapBounds.mX;
         mCamera.mBounds.mY = mapBounds.mY;
@@ -1237,21 +1237,21 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
         loadManage->Load(&mUnk_1f4c, params->mCollisionFileNumber + (params->mMapLetterIndex == 0 ? 0x1ac0 : 0x1c2e),
                          NULL, 0);
         collision = CreateFieldMapCollision((s32) mUnk_1f4c.mData, mUnk_1f4c.mDataSize);
-        LoadMapContents_inline10(&mMapCollision);
+        DeleteMapCollision(&mMapCollision);
         mMapCollision = collision;
     } else {
-        LoadMapContents_inline10(&mMapCollision);
+        DeleteMapCollision(&mMapCollision);
     }
     dataManage = &mMapActorDataManage;
     {
-        CFieldTargetObjectManage *manage = LoadMapContents_inline13(this);
+        CFieldTargetObjectManage *manage = GetContextTargetObjectManage(this);
         CMapPlacementDataLayerActor *objectLayer =
             (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_OBJECT);
 
         if (objectLayer != NULL) {
             manage->mFirstObjectId = params->mFirstObjectId;
             for (s32 i = 0; i < objectLayer->mEntryCount; i++) {
-                struct MapActorPlacement *objectEntry = LoadMapContents_inline2(objectLayer, i);
+                struct MapActorPlacement *objectEntry = GetActorEntry(objectLayer, i);
                 TargetObjectParam *objectParam = gTargetObjectParamTable.GetEntry(objectEntry->mParamIndex);
                 struct ActorData *objectData;
                 CFieldTargetObject *targetObject;
@@ -1312,14 +1312,14 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
         }
     }
     {
-        struct CFieldActorManage *manage = LoadMapContents_inline14(this);
+        struct CFieldActorManage *manage = GetContextWildPokemonManage(this);
         struct FieldPokemonPlacement *savedPlacements = params->mPokemonPlacements;
         CMapPlacementDataLayerActor *enemyLayer =
             (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_ENEMY);
 
         if (enemyLayer != NULL) {
             for (s32 i = 0; i < enemyLayer->mEntryCount; i++) {
-                struct MapActorPlacement *enemyEntry = LoadMapContents_inline2(enemyLayer, i);
+                struct MapActorPlacement *enemyEntry = GetActorEntry(enemyLayer, i);
                 PokeParam *pokeParam = gPokeParamTable.GetEntry(enemyEntry->mParamIndex);
                 CFieldWildPokemon *wildPokemon = (CFieldWildPokemon *) manage->AddActor(CreateWildPokemon(), TRUE);
                 struct ActorData *pokemonData;
@@ -1346,7 +1346,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                     totalWeight = pokeParam->mThirdBehaviorWeight + secondLimit;
                 }
                 if (totalWeight != 0) {
-                    u16 behaviorRoll = LoadMapContents_inline9(totalWeight);
+                    u16 behaviorRoll = RandGlobalRange(totalWeight);
                     if (behaviorRoll < firstLimit) {
                         behaviorOrHasRects = 0;
                     } else if (behaviorRoll < secondLimit) {
@@ -1470,7 +1470,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 if (params->mMapKind == 1) {
                     wildPokemon->mShadow.Disable();
                 } else {
-                    LoadMapContents_inline11(wildPokemon, (pokeParam->mShadowScale << 12) / 64);
+                    SetActorShadowScale(wildPokemon, (pokeParam->mShadowScale << 12) / 64);
                     wildPokemon->ShowShadow();
                 }
                 wildPokemon->mDrawImp.mPolygonId = 6;
@@ -1554,7 +1554,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
         }
     }
     {
-        struct CFieldActorManage *manage = LoadMapContents_inline15(this);
+        struct CFieldActorManage *manage = GetContextNpcManage(this);
         CMapPlacementDataLayerActor *npcLayer = (CMapPlacementDataLayerActor *) mPlacementData.FindLayer(MAP_LAYER_NPC);
 
         if (npcLayer != NULL && manage != NULL) {
@@ -1566,7 +1566,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 pokemonLoadFlags |= 0x1f8;
             }
             for (s32 i = 0; i < npcLayer->mEntryCount; i++) {
-                struct MapActorPlacement *npcEntry = LoadMapContents_inline2(npcLayer, i);
+                struct MapActorPlacement *npcEntry = GetActorEntry(npcLayer, i);
                 struct ActorData *npcData;
                 CFieldNpc *npc;
                 s32 shadowScale = 0x4cc;
@@ -1589,7 +1589,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
                 npc->Enable();
                 npc->SetFacingMode(1, NULL);
                 npc->SetAnim(1, 0);
-                LoadMapContents_inline11(npc, shadowScale);
+                SetActorShadowScale(npc, shadowScale);
                 npc->SetFacingAngle((u16) ((npcEntry->mFacingQuarter + 1) << 14));
                 npc->mScriptNumber = npcEntry->mScriptNumber;
                 npc->mUnk_08 = params->mFirstNpcId + i;
@@ -1630,7 +1630,7 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
         if (rectLayer != NULL && rectLayer->mEntryCount > 0) {
             mEventRectManage.CreateRects(rectLayer->mEntryCount);
             for (s32 i = 0; i < rectLayer->mEntryCount; i++) {
-                struct MapEventRectPlacement *rectEntry = LoadMapContents_inline4(rectLayer, i);
+                struct MapEventRectPlacement *rectEntry = GetRectEntry(rectLayer, i);
                 mEventRectManage.SetRect(rectEntry->mX << 12, rectEntry->mY << 12, rectEntry->mWidth << 12,
                                          rectEntry->mHeight << 12, i, rectEntry->mScriptNumber);
             }
@@ -2254,9 +2254,9 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
     gFieldPartyNpcManage.PlaceAt(GetPlayer(-1)->GetPosition());
 }
 
-static inline void UpdatePartyLoad_inline(CFieldPartnerPokemonState *a, s32 b, s32 c) {
-    a->mSpotDistanceX = b << 12;
-    a->mSpotDistanceY = c << 12;
+static inline void SetPartnerSpotDistance(CFieldPartnerPokemonState *state, s32 x, s32 y) {
+    state->mSpotDistanceX = x << 12;
+    state->mSpotDistanceY = y << 12;
 }
 
 s32 CFieldContext::UpdatePartyLoad() {
@@ -2326,7 +2326,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                 s32 spotWidth = partnerParam->mBodyWidth / 2 + 1;
                 s32 spotHeight = partnerParam->mBodyHeight / 2 + 1;
                 CFieldPartnerPokemonState *partnerState = (CFieldPartnerPokemonState *) mPartnerPokemon->mState;
-                UpdatePartyLoad_inline(partnerState, partnerParam->mBodyWidth / 2 + 1,
+                SetPartnerSpotDistance(partnerState, partnerParam->mBodyWidth / 2 + 1,
                                        partnerParam->mBodyHeight / 2 + 1);
                 s32 followX = (partnerParam->mBodyWidth / 2 + 10) << 12;
                 s32 followY = (partnerParam->mBodyHeight / 2 + 5) << 12;

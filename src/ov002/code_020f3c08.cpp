@@ -102,8 +102,8 @@ struct SpoutPoint {
     ~SpoutPoint() {}
 };
 
-static inline BOOL IsInsideSpoutArea_inline(const s32 *r, const SpoutPoint &p) {
-    if (p.x >= r[0] && p.x < r[0] + r[2] && p.y >= r[1] && p.y < r[1] + r[3]) {
+static inline BOOL RectContainsSpoutPoint(const s32 *rect, const SpoutPoint &point) {
+    if (point.x >= rect[0] && point.x < rect[0] + rect[2] && point.y >= rect[1] && point.y < rect[1] + rect[3]) {
         return TRUE;
     }
     return FALSE;
@@ -134,7 +134,7 @@ BOOL CFieldTargetObjectSpout::CheckPlayerHit(CFieldContext *context) {
     SpoutPoint rotated;
     rotated.x = origin->mX + (FX_Mul(mRotationXX, diffX) + FX_Mul(mRotationYX, diffY));
     rotated.y = origin->mY + (FX_Mul(mRotationXY, diffX) + FX_Mul(mRotationYY, diffY));
-    BOOL isInside = IsInsideSpoutArea_inline(&mAreaShape.mRect.mX, rotated);
+    BOOL isInside = RectContainsSpoutPoint(&mAreaShape.mRect.mX, rotated);
     if (isInside != FALSE) {
         ownPosition = GetPosition();
         hitPlayerPosition = player->GetPosition();

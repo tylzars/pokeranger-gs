@@ -146,9 +146,9 @@ void CFieldActor::Reset() {
     mFootStepEffectY = 0;
 }
 
-static inline void ShowShadow_inline(Vec2 &c, const Vec2 &a, const Vec2 &b) {
-    c.mX = a.mX + b.mX;
-    c.mY = a.mY + b.mY;
+static inline void AddVec2Into(Vec2 &result, const Vec2 &first, const Vec2 &second) {
+    result.mX = first.mX + second.mX;
+    result.mY = first.mY + second.mY;
 }
 
 void CFieldActor::ShowShadow() {
@@ -164,20 +164,20 @@ void CFieldActor::ShowShadow() {
     position.mX += mAnimPlayer.mOffset.mX;
     position.mY += mAnimPlayer.mOffset.mY;
     Vec2 shadowPosition;
-    ShowShadow_inline(shadowPosition, position, mShadowOffset);
+    AddVec2Into(shadowPosition, position, mShadowOffset);
     mShadow.SetPosition(&shadowPosition);
     mShadow.Enable();
 }
 
-static inline Vec2WithConstructors func_v2_inline(const Vec2 &base, const Vec2 &offset) {
-    Vec2WithConstructors sum(base);
+static inline Vec2WithConstructors AddVectors(const Vec2 &left, const Vec2 &right) {
+    Vec2WithConstructors sum(left);
 
-    sum.mX += offset.mX;
-    sum.mY += offset.mY;
+    sum.mX += right.mX;
+    sum.mY += right.mY;
     return sum;
 }
 
-static inline void func_v2_inline5(CActor *actor, const Vec2 &base, const Vec2 &offset) {
+static inline void SetPositionAtSum(CActor *actor, const Vec2 &base, const Vec2 &offset) {
     Vec2 position;
 
     position.mX = base.mX + offset.mX;
@@ -185,15 +185,15 @@ static inline void func_v2_inline5(CActor *actor, const Vec2 &base, const Vec2 &
     actor->SetPosition(&position);
 }
 
-static inline BOOL func_v2_inline2(s32 first, s32 second) {
+static inline BOOL IsNotEqual(s32 first, s32 second) {
     return first != second;
 }
 
-static inline BOOL func_v2_inline4(CActorEffect *effect) {
+static inline BOOL IsEffectActive(CActorEffect *effect) {
     return effect->mEffectState != EFFECT_STATE_NONE && effect->mEffectState != EFFECT_STATE_DONE;
 }
 
-static inline BOOL func_v2_inline3(u32 flags, u32 mask) {
+static inline BOOL HasAnyBit(u32 flags, u32 mask) {
     return (flags & mask) != 0;
 }
 
@@ -257,7 +257,7 @@ void CFieldActor::Update(s32 frames) {
             SetAnim(1, 0);
         }
     }
-    if (func_v2_inline2(mIcon.mKind, -1)) {
+    if (IsNotEqual(mIcon.mKind, -1)) {
         point = mAnimPlayer.GetPoint(0);
         if (point) {
             mIcon.SetOffset(point->mX << 4, 0, (point->mZ - point->mY) << 4);
@@ -267,8 +267,8 @@ void CFieldActor::Update(s32 frames) {
         mIcon.Update(frames);
     }
     if (mShadow.mEnabled) {
-        Vec2WithConstructors position = func_v2_inline(*GetPosition(), mAnimPlayer.mOffset);
-        func_v2_inline5(&mShadow, position, mShadowOffset);
+        Vec2WithConstructors position = AddVectors(*GetPosition(), mAnimPlayer.mOffset);
+        SetPositionAtSum(&mShadow, position, mShadowOffset);
         mShadow.Update(frames);
     }
     if (HasFieldFlag(FIELD_ACTOR_FOOTSTEPS) && IsFootStepAnim()) {
@@ -281,7 +281,7 @@ void CFieldActor::Update(s32 frames) {
     } else {
         mPrevFootStepFrame = -1;
     }
-    if (func_v2_inline3(mDrawImp.mDrawFlags, 1)) {
+    if (HasAnyBit(mDrawImp.mDrawFlags, 1)) {
         if (mFlashFrameCount > 0 && mFlashFrames >= mFlashFrameCount) {
             mDrawImp.ClearOutline();
             mFlashFrameCount = -1;
@@ -317,11 +317,11 @@ void CFieldActor::Update(s32 frames) {
         switch (mEffectKinds[i]) {
             case FIELD_EFFECT_KIND_OUTSIDE_SPOT:
                 if (context->IsOutsidePlayerSpot(effectPosition)) {
-                    if (!func_v2_inline4(mEffects[i])) {
+                    if (!IsEffectActive(mEffects[i])) {
                         mEffects[i]->StartEffect(value, -1, 0);
                     }
                 } else {
-                    if (func_v2_inline4(mEffects[i])) {
+                    if (IsEffectActive(mEffects[i])) {
                         mEffects[i]->StopEffect(0);
                     }
                 }
@@ -334,7 +334,7 @@ void CFieldActor::Update(s32 frames) {
         mEffects[i]->Update(frames);
     }
     i = 0;
-    if (HasFieldFlag(FIELD_ACTOR_CAN_BE_SHADED) && !func_v2_inline2(mLeaveState, FIELD_ACTOR_LEAVE_NONE)) {
+    if (HasFieldFlag(FIELD_ACTOR_CAN_BE_SHADED) && !IsNotEqual(mLeaveState, FIELD_ACTOR_LEAVE_NONE)) {
         shadowLayer = (CMapPlacementDataLayerWallAttribute *) context->mPlacementData.FindLayer(MAP_LAYER_SHADOW);
         if (shadowLayer) {
             value = shadowLayer->GetTile(shadowLayer->GetTileIndexAtPosition(GetPosition()));
@@ -350,12 +350,12 @@ void CFieldActor::Update(s32 frames) {
     }
 }
 
-static inline CFieldContext *GetData_020f7514() {
+static inline CFieldContext *GetFieldContext() {
     return gFieldContext;
 }
 
 void CFieldActor::Draw() {
-    CFieldContext *context = GetData_020f7514();
+    CFieldContext *context = GetFieldContext();
 
     BOOL isShaded = (mFieldFlags & FIELD_ACTOR_SHADED) != 0;
     if (isShaded) {
@@ -503,7 +503,7 @@ BOOL CFieldActor::IsFootStepAnim() {
 }
 
 void CFieldActor::PlayFootStep(BOOL playsSound, BOOL showsEffect) {
-    CFieldContext *const context = GetData_020f7514();
+    CFieldContext *const context = GetFieldContext();
     s32 tile;
     CMapPlacementDataLayerFloorAttribute *floorLayer;
     BOOL isFixedSound;

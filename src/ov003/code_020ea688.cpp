@@ -9,7 +9,7 @@
 #include "ov003/code_020edb9c.h"
 #include "main/code_0201071c.h"
 
-static inline void UpdateAct_inline(struct CapturePartyAssist *assist) {
+static inline void FinishAssistAttack(struct CapturePartyAssist *assist) {
     assist->mShowsEntryActor = TRUE;
     assist->mActStep = CAPTURE_PARTY_ASSIST_ACT_WAIT;
     assist->mTimer = assist->mCaptureParam->mAssistWaitFrameCount;
@@ -22,11 +22,11 @@ static inline void UpdateAct_inline(struct CapturePartyAssist *assist) {
     }
 }
 
-static inline void UpdateAct_inline2(struct CapturePartyAssist *assist, s32 y, s32 x) {
+static inline void PlaceExitEffect(struct CapturePartyAssist *assist, s32 pointY, s32 pointX) {
     CActor *actor = assist->mEntryActor;
     s32 height = actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset;
     Vec2 *position = actor->GetPosition();
-    assist->mExitEffect.SetPositionXY(position->mX + (x << 4), actor->GetPosition()->mY - height + (y << 4));
+    assist->mExitEffect.SetPositionXY(position->mX + (pointX << 4), actor->GetPosition()->mY - height + (pointY << 4));
 }
 
 void CapturePartyAssist::UpdateAct(s32 frames) {
@@ -66,7 +66,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                         if (mActor.mAnimId == 0x10 && mActor.HasAnim(0x20)) {
                             mActor.SetAnim(0x20, 1);
                         } else {
-                            UpdateAct_inline(this);
+                            FinishAssistAttack(this);
                         }
                     }
                 }
@@ -84,7 +84,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                         }
                     }
                     if (isDone != FALSE) {
-                        UpdateAct_inline(this);
+                        FinishAssistAttack(this);
                     }
                 } else if (mShowsEntryActor == FALSE) {
                     switch (mActor.mAnimId) {
@@ -142,7 +142,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                 mTimer--;
                 AnimPointPosition *point = mEntryActor->mAnimPlayer.GetPoint(0);
                 if (point) {
-                    UpdateAct_inline2(this, point->mY, point->mX);
+                    PlaceExitEffect(this, point->mY, point->mX);
                 }
                 mExitEffect.Update(frames);
             } else {
@@ -162,7 +162,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                 mTimer--;
                 AnimPointPosition *fleePoint = mEntryActor->mAnimPlayer.GetPoint(0);
                 if (fleePoint) {
-                    UpdateAct_inline2(this, fleePoint->mY, fleePoint->mX);
+                    PlaceExitEffect(this, fleePoint->mY, fleePoint->mX);
                 }
                 mExitEffect.Update(frames);
             } else {

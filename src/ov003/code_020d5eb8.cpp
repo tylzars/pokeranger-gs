@@ -424,14 +424,14 @@ void CCaptureUpperNormalScreen::LoadIconFiles() {
     mIsIconUploadPending = TRUE;
 }
 
-static inline s32 isBusy020d6da4(CBinaryFileLoadManage *v1) {
-    return v1->mQueueReadIndex != v1->mQueueWriteIndex;
+static inline s32 HasQueuedLoad(const CBinaryFileLoadManage *manage) {
+    return manage->mQueueReadIndex != manage->mQueueWriteIndex;
 }
 BOOL CCaptureUpperNormalScreen::UploadLoadedIconFiles() {
     s32 row;
 
     if (mIsIconUploadPending == TRUE) {
-        if (!isBusy020d6da4(gBinaryFileLoadManage)) {
+        if (!HasQueuedLoad(gBinaryFileLoadManage)) {
             for (row = 0; row < 4; row++) {
                 if (mPokemonIds[row] != 0xffff) {
                     (mIconObjFiles[row])->UploadChars(1, 0, mIconObjFiles[row]->mCharVramOffset, 0);

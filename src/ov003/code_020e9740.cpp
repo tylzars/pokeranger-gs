@@ -80,7 +80,7 @@ void CapturePokeAssistManage::UpdateActors(s32 frames, s32 skipActors) {
 
 void CapturePokeAssistManage::NopCapturePokeAssistManage() {}
 
-static inline s32 DrawIcons_inline2() {
+static inline s32 GetObjCharVramMode() {
     return reg_GX_DISPCNT & 0x300010;
 }
 
@@ -102,7 +102,7 @@ void CapturePokeAssistManage::DrawIcons() {
         position.mX = gPokeAssistIconPositions[i].mX - 0x30000;
         position.mY = gPokeAssistIconPositions[i].mY - 0x30000;
         Vec2 *positionPtr = &position;
-        icon->mCell.DrawToOamBuffer(DrawIcons_inline2(), oamBuffers, positionPtr);
+        icon->mCell.DrawToOamBuffer(GetObjCharVramMode(), oamBuffers, positionPtr);
         i++;
         icon++;
     } while (i < mIconCount);

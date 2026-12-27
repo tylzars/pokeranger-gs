@@ -48,11 +48,11 @@ void CSignMemoWindow::UnloadIconFiles() {
     mIconFiles.UnloadAnimFile();
 }
 
-static inline void set020d51f0(Vec2 *p, s32 x, s32 y) {
-    p->mX = x;
-    p->mY = y;
+static inline void SetVec2Values(Vec2 *vector, s32 x, s32 y) {
+    vector->mX = x;
+    vector->mY = y;
 }
-static inline s32 mode020d51f0() {
+static inline s32 GetObjCharVramMode() {
     return reg_GX_DISPCNT & 0x300010;
 }
 void DrawSignMemoWindow(CSignMemoWindow *window, Vec2 *scroll) {
@@ -75,7 +75,7 @@ void DrawSignMemoWindow(CSignMemoWindow *window, Vec2 *scroll) {
     window->mPositionX = lineX;
     window->mPositionY = position.mY;
     window->Draw();
-    set020d51f0(&position, x + 0xc000, y + 0x3000);
+    SetVec2Values(&position, x + 0xc000, y + 0x3000);
     CG2DCell &cell = *window;
-    DrawOamsToOamBuffer(&cell, mode020d51f0(), (OamBuffer *) (&gScreenOamBuffers), &position);
+    DrawOamsToOamBuffer(&cell, GetObjCharVramMode(), (OamBuffer *) (&gScreenOamBuffers), &position);
 }

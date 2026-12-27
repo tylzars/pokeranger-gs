@@ -412,7 +412,7 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
     }
 }
 
-static inline void AddToVec2(struct Vec2 *vector, const struct Vec2 &offset) {
+static inline void AddToVec2Ptr(struct Vec2 *vector, const struct Vec2 &offset) {
     s32 x = vector->mX + offset.mX;
     s32 y = vector->mY + offset.mY;
     vector->mX = x;
@@ -435,9 +435,9 @@ void CEnvEffectAvalanche::AdvanceParticlesAndTrails() {
         } else {
             struct Vec2 pos = sprite->mPosition;
             if (particle->mFallDistance < particle->mFallDistanceLimit) {
-                AddToVec2(&pos, particle->mVelocity);
+                AddToVec2Ptr(&pos, particle->mVelocity);
                 particle->mFallDistance += particle->mVelocity.mY;
-                AddToVec2(&particle->mVelocity, particle->mAcceleration);
+                AddToVec2Ptr(&particle->mVelocity, particle->mAcceleration);
                 if (particle->mVelocity.mY >= 0x2800) {
                     particle->mVelocity.mY = 0x2800;
                 }
@@ -468,11 +468,11 @@ void CEnvEffectAvalanche::AdvanceParticlesAndTrails() {
             trailSprite->mAlpha = trail->mFade.mAlpha;
         }
         struct Vec2 pos = trailSprite->mPosition;
-        AddToVec2(&pos, trail->mVelocity);
+        AddToVec2Ptr(&pos, trail->mVelocity);
         trailSprite->mPosition = pos;
         trailSprite->mX = pos.mX >> 0xc;
         trailSprite->mY = pos.mY >> 0xc;
-        AddToVec2(&trail->mVelocity, trail->mAcceleration);
+        AddToVec2Ptr(&trail->mVelocity, trail->mAcceleration);
         if (trail->mVelocity.mY >= 0x2800) {
             trail->mVelocity.mY = 0x2800;
         }

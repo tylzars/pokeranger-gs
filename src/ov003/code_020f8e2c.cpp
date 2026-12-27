@@ -526,12 +526,12 @@ void CCaptureBeforeState::PrintCaptureMessage(CCaptureContext *context) {
     delete bgText;
 }
 
-static inline void SetupActors_inline2(CActor *actor, s32 scale) {
+static inline void SetActorDrawScale(CActor *actor, s32 scale) {
     actor->mDrawImp.mScaleX = scale;
     actor->mDrawImp.mScaleY = scale;
 }
 
-static inline s32 SetupActors_inline3(CActor *actor) {
+static inline s32 GetActorCurrentHeight(CActor *actor) {
     return actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset;
 }
 
@@ -570,7 +570,7 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
     stateData = mActorDataManage.FindOrLoadData(0x18fb, 0xffff, 5, 0, 0, 0, 0, 0, 0);
     GetStateActor(3)->SetData(stateData, NULL);
     GetStateActor(3)->SetAnim(1, 0);
-    SetupActors_inline2(GetStateActor(3), 0x800);
+    SetActorDrawScale(GetStateActor(3), 0x800);
     GetStateActor(3)->SetPositionXY(0x48000, 0x88000);
     GetStateActor(3)->mUsesFixedSortKey = TRUE;
     GetStateActor(3)->mFixedSortKey = 0x200;
@@ -593,7 +593,7 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
             GetStateActor(i + 4)->mHeightMotion.mBaseHeight = heightOrScale;
             GetStateActor(i + 4)->Enable();
             if (pokemon->mPokemonId == 0x68) {
-                SetupActors_inline2(GetStateActor(i + 4), 0x2000);
+                SetActorDrawScale(GetStateActor(i + 4), 0x2000);
             }
             actorData = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
             GetStateActor(i + 12)->SetData(actorData, NULL);
@@ -602,8 +602,8 @@ void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
             shadow->SetPosition(GetStateActor(i + 4)->GetPosition());
             heightOrScale = (pokeParam->mShadowScale << 12) >> 6;
             heightOrScale = MUL_FIXED12_ROUNDED(
-                heightOrScale, (s32) (((s64) (0x60000 - SetupActors_inline3(GetStateActor(i + 4))) << 12) / 0x60000));
-            SetupActors_inline2(GetStateActor(i + 12), heightOrScale);
+                heightOrScale, (s32) (((s64) (0x60000 - GetActorCurrentHeight(GetStateActor(i + 4))) << 12) / 0x60000));
+            SetActorDrawScale(GetStateActor(i + 12), heightOrScale);
             GetStateActor(i + 12)->mAlpha = 0x10;
             GetStateActor(i + 12)->mSortOffsetY = -0x100;
             GetStateActor(i + 12)->Enable();

@@ -563,7 +563,7 @@ BOOL CCommuWaitingRoomContext::TrySetupPlayer(s32 aid) {
     return TRUE;
 }
 
-static inline s32 UpdateRoomPlayers_inline(CCommuWaitingRoomContext *context, s32 aid) {
+static inline s32 IsPlayerLoading(CCommuWaitingRoomContext *context, s32 aid) {
     return (context->mLoadingPlayerMask & (1 << aid)) != 0;
 }
 
@@ -583,7 +583,7 @@ void CCommuWaitingRoomContext::UpdateRoomPlayers() {
     if (presentMask != mSetUpPlayerMask) {
         newMask = (u8) (presentMask & (u8) ~mSetUpPlayerMask);
         for (aid = 0; aid < 4; aid++) {
-            if (aid != ownAid && !UpdateRoomPlayers_inline(this, aid)) {
+            if (aid != ownAid && !IsPlayerLoading(this, aid)) {
                 if ((s32) newMask & (1 << aid)) {
                     if (dataManager->GetPlayerMode((u8) aid) == 4 && gCommuData.mPlayers[aid].mIsReceived) {
                         InitPlayerPartner(aid, gCommuData.mPlayers[aid].mPokemonId);
@@ -596,7 +596,7 @@ void CCommuWaitingRoomContext::UpdateRoomPlayers() {
     }
     if (mLoadingPlayerMask) {
         for (aid = 0; aid < 4; aid++) {
-            if (UpdateRoomPlayers_inline(this, aid)) {
+            if (IsPlayerLoading(this, aid)) {
                 TrySetupPlayer(aid);
             }
         }

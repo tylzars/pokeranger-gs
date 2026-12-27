@@ -476,17 +476,17 @@ struct ActorData *CReleaseScene::FindOrLoadActorData(s32 fileId, s32 kindMask) {
     return mActorDataManage.FindOrLoadData(fileId, kindMask, 5, 0, 0, 0, 0, 0, 0);
 }
 
-static inline void UpdatePokemonTouch_inline(CReleaseScene *scene, s32 animIndex) {
+static inline void SetRemainingCountAnim(CReleaseScene *scene, s32 animIndex) {
     scene->mActors[17].mAnimIndex = animIndex;
     scene->mActors[17].mSlotActor->SetAnim(1 << scene->mActors[17].mAnimIndex, 0);
 }
 
-static inline void IsReleaseButtonPressed_inline(CReleaseScene *scene, s32 animIndex) {
+static inline void SetReleaseButtonAnim(CReleaseScene *scene, s32 animIndex) {
     scene->mActors[16].mAnimIndex = animIndex;
     scene->mActors[16].mSlotActor->SetAnim(1 << scene->mActors[16].mAnimIndex, 0);
 }
 
-static inline void IsBackPressed_inline(CReleaseScene *scene, s32 animIndex) {
+static inline void SetBackButtonAnim(CReleaseScene *scene, s32 animIndex) {
     scene->mActors[19].mAnimIndex = animIndex;
     scene->mActors[19].mSlotActor->SetAnim(1 << scene->mActors[19].mAnimIndex, 0);
 }
@@ -518,12 +518,12 @@ void CReleaseScene::UpdatePokemonTouch() {
             gMessageWindow.CloseMessageWindow();
             if (mSelectedObjectIds[slot] == 0) {
                 mSelectedCount++;
-                UpdatePokemonTouch_inline(this, mPartyCount - mSelectedCount);
+                SetRemainingCountAnim(this, mPartyCount - mSelectedCount);
                 soundManager->StartSeqArc(0xde);
                 mSelectedObjectIds[slot] = gSaveData.GetPartyObjectId(partyIndex, -1);
                 mActors[slot + 8].mSlotActor->Enable();
                 mActors[16].mSlotActor->Enable();
-                IsReleaseButtonPressed_inline(this, 0);
+                SetReleaseButtonAnim(this, 0);
                 return;
             }
             if (mSelectedObjectIds[slot] > 0) {
@@ -531,7 +531,7 @@ void CReleaseScene::UpdatePokemonTouch() {
                 s32 other;
 
                 mSelectedCount--;
-                UpdatePokemonTouch_inline(this, mPartyCount - mSelectedCount);
+                SetRemainingCountAnim(this, mPartyCount - mSelectedCount);
                 soundManager->StartSeqArc(0xe2);
                 mSelectedObjectIds[slot] = 0;
                 mActors[slot + 8].mSlotActor->Disable();
@@ -542,7 +542,7 @@ void CReleaseScene::UpdatePokemonTouch() {
                     }
                 }
                 if (markedCount == 0) {
-                    IsReleaseButtonPressed_inline(this, 1);
+                    SetReleaseButtonAnim(this, 1);
                 }
                 return;
             }
@@ -572,7 +572,7 @@ BOOL CReleaseScene::IsReleaseButtonPressed() {
 
         if (touchX > left && touchX < right && touchY > top && touchY < bottom) {
             soundManager->StartSeqArc(0xe3);
-            IsReleaseButtonPressed_inline(this, 1);
+            SetReleaseButtonAnim(this, 1);
             return TRUE;
         }
     }
@@ -598,7 +598,7 @@ BOOL CReleaseScene::IsBackPressed() {
 
         if (touchX > left && touchX < right && touchY > top && touchY < bottom) {
             soundManager->StartSeqArc(0xe7);
-            IsBackPressed_inline(this, 1);
+            SetBackButtonAnim(this, 1);
             return TRUE;
         }
     }
@@ -606,7 +606,7 @@ BOOL CReleaseScene::IsBackPressed() {
         return FALSE;
     }
     soundManager->StartSeqArc(0xe7);
-    IsBackPressed_inline(this, 1);
+    SetBackButtonAnim(this, 1);
     return TRUE;
 }
 
@@ -753,7 +753,7 @@ void CReleaseScene::StartLeaving() {
     }
 }
 
-static inline void UpdateLeaving_inline(HeightMotion *motion) {
+static inline void StopHeightMotion(HeightMotion *motion) {
     motion->mOffset = 0;
     motion->mFlags &= ~0x80000000;
 }
@@ -814,7 +814,7 @@ void CReleaseScene::UpdateLeaving() {
                 case RELEASE_LEAVE_STEP_JUMP:
                     if (mActors[i].mSlotActor->IsMoving() == 0) {
                         mActors[i].mSlotActor->mDrawImp.StopAfterimages(1);
-                        UpdateLeaving_inline(&mActors[i].mSlotActor->mHeightMotion);
+                        StopHeightMotion(&mActors[i].mSlotActor->mHeightMotion);
                         mActors[i].mSlotActor->mFixedSortKey = 0;
                         mActors[i].mSlotActor->mUsesFixedSortKey = FALSE;
                         mLeaveSteps[i] = RELEASE_LEAVE_STEP_NONE;

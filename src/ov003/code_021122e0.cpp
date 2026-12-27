@@ -200,7 +200,7 @@ void CSkyShotObject::Draw() {
     shadow->Draw();
 }
 
-static inline s32 UpdateHasLeftScreen_inline(Vec2 *point, s32 left, s32 top, s32 width, s32 height) {
+static inline s32 BoxContainsPoint(Vec2 *point, s32 left, s32 top, s32 width, s32 height) {
     if (point->mX >= left && point->mX < left + width && point->mY >= top && point->mY < top + height) {
         return 1;
     }
@@ -213,10 +213,10 @@ BOOL CSkyActor::UpdateHasLeftScreen(s32 margin) {
     s32 edge = -margin;
 
     if ((mFlags & SKY_ACTOR_WAS_ON_SCREEN) != 0) {
-        if (!UpdateHasLeftScreen_inline(GetPosition(), edge, edge, width, height)) {
+        if (!BoxContainsPoint(GetPosition(), edge, edge, width, height)) {
             return TRUE;
         }
-    } else if (UpdateHasLeftScreen_inline(GetPosition(), edge, edge, width, height)) {
+    } else if (BoxContainsPoint(GetPosition(), edge, edge, width, height)) {
         mFlags |= SKY_ACTOR_WAS_ON_SCREEN;
     }
     return FALSE;

@@ -230,7 +230,7 @@ void UpdateCaptureDeltaPolygon(CCaptureDeltaPolygon *polygon) {
     gRenderer.AddDrawable(polygon);
 }
 
-static inline void DrawTriangle_inline3(int light, int mode, int cull, int polygonId, int alpha, int misc) {
+static inline void SetPolygonAttr(int light, int mode, int cull, int polygonId, int alpha, int misc) {
     reg_G3_POLYGON_ATTR = light | (mode << 4) | (cull << 6) | (polygonId << 0x18) | (alpha << 0x10) | misc;
 }
 
@@ -280,7 +280,7 @@ void CCaptureDeltaPolygon::DrawTriangle() {
 
     for (i = 0; i < 5; i++) {
         if (mEchoes[i].mState == CAPTURE_DELTA_ECHO_SHOWN) {
-            DrawTriangle_inline3(0, 0, 3, i + 0xa, mAlpha, 0);
+            SetPolygonAttr(0, 0, 3, i + 0xa, mAlpha, 0);
             G3_PushMtx();
             scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);
@@ -301,7 +301,7 @@ void CCaptureDeltaPolygon::DrawQuad() {
 
     for (i = 0; i < 5; i++) {
         if (mEchoes[i].mState == CAPTURE_DELTA_ECHO_SHOWN) {
-            DrawTriangle_inline3(0, 0, 3, i + 0xa, mAlpha, 0);
+            SetPolygonAttr(0, 0, 3, i + 0xa, mAlpha, 0);
             G3_PushMtx();
             scale = mEchoes[i].mScale;
             G3_Scale(scale, scale, 0x1000);
@@ -553,7 +553,7 @@ s32 CaptureDeltaManage::GetNextPlayer(s32 player) {
     return mNextPlayers[player];
 }
 
-static inline CCapturePlayer *find020e8c3c(CapturePlayerManage *manage, s32 playerIndex) {
+static inline CCapturePlayer *FindPlayerByIndex(CapturePlayerManage *manage, s32 playerIndex) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = manage->mPlayers[i];
         if (player && player->mKind != 0 && playerIndex == player->mPlayerIndex) {
@@ -572,7 +572,7 @@ void CaptureDeltaManage::CloseChain() {
     mPlayerOrder = first;
     Vec2 points[4];
     while (TRUE) {
-        CCapturePlayer *styler = find020e8c3c(playerManage, index);
+        CCapturePlayer *styler = FindPlayerByIndex(playerManage, index);
         CCaptureDeltaLine *line = &mLines[index];
         InitCaptureDeltaLine(&mLines[index]);
         mLines[index].mIsClosed = TRUE;
@@ -632,8 +632,8 @@ void CaptureDeltaManage::Form(s32 order) {
         s32 player = players[side];
         mLineMask |= 1 << player;
         s32 scale = side == sideCount - 1 ? players[0] : players[side + 1];
-        CCapturePlayer *styler = find020e8c3c(playerManage, player);
-        find020e8c3c(playerManage, scale);
+        CCapturePlayer *styler = FindPlayerByIndex(playerManage, player);
+        FindPlayerByIndex(playerManage, scale);
         CCaptureDeltaLine *line = &mLines[player];
         InitCaptureDeltaLine(line);
         mLines[player].mIsClosed = TRUE;
@@ -688,7 +688,7 @@ BOOL CaptureDeltaManage::ContainsPoint(Vec2 *point) {
     return (crossCount & 1) != 0;
 }
 
-static inline CCapturePlayer *FindJoinTarget_inline(CapturePlayerManage *manage, s32 index) {
+static inline CCapturePlayer *GetPlayerAt(CapturePlayerManage *manage, s32 index) {
     return manage->mPlayers[index];
 }
 
@@ -703,10 +703,10 @@ s32 CaptureDeltaManage::FindJoinTarget(s32 player, Vec2 *penPos) {
     if ((u32) CountPlayers(playerManage->mPlayers) <= 2) {
         return 0xff;
     }
-    self = FindJoinTarget_inline(playerManage, player);
+    self = GetPlayerAt(playerManage, player);
     for (u8 k = 0; k < 4; k++) {
         s32 i = k;
-        if (player != i && (other = FindJoinTarget_inline(playerManage, i)) != NULL) {
+        if (player != i && (other = GetPlayerAt(playerManage, i)) != NULL) {
             if (other->mDeltaState == 2) {
                 if (mPrevPlayers[i] == 0xff) {
                     if (mPrevPlayers[player] == 0xff && i < player) {

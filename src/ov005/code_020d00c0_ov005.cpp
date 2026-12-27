@@ -65,11 +65,11 @@ struct PlacementEntryView {
 };
 
 struct PlacementLayerView {
-    BOOL FieldInit_inline(s32 a) {
-        return mEntries != NULL && a < mEntryCount;
+    BOOL HasEntry(s32 index) {
+        return mEntries != NULL && index < mEntryCount;
     }
-    struct PlacementEntryView *FieldInit_inline2(s32 a) {
-        return FieldInit_inline(a) ? &mEntries[a] : NULL;
+    struct PlacementEntryView *GetEntry(s32 index) {
+        return HasEntry(index) ? &mEntries[index] : NULL;
     }
 
     /* 0 */ s32 mUnk_00;
@@ -77,23 +77,23 @@ struct PlacementLayerView {
     /* 8 */ struct PlacementEntryView *mEntries;
 };
 
-static inline struct CommuAreaPokemon *FieldInit_inline4(s32 slot) {
+static inline struct CommuAreaPokemon *GetAreaPokemon(s32 slot) {
     struct CommuAreaPokemon *areaPokemon = gCommuData.mAreaPokemonGroups[slot / 3].mPokemon;
 
     return &areaPokemon[slot % 3];
 }
 
-static inline s32 *FieldInit_inline5(s32 slot) {
+static inline s32 *GetGroupPokemonId(s32 slot) {
     s32 *pokemonIds = gCommuData.mAreaPokemonGroups[slot / 3].mPokemonIds;
 
     return &pokemonIds[slot % 3];
 }
 
-static inline s32 FieldInit_inline3(u16 a, u16 b) {
+static inline s32 GetTargetKind(u16 first, u16 second) {
     s32 ret = 0;
-    if (a != 0) {
+    if (first != 0) {
         ret = 1;
-    } else if (b != 0) {
+    } else if (second != 0) {
         ret = 2;
     }
     return ret;
@@ -213,7 +213,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 struct PlacementLayerView *p = (struct PlacementLayerView *) file->FindLayer(MAP_LAYER_ENEMY);
                 if (p != NULL) {
                     for (s32 i = 0; i < p->mEntryCount; i++) {
-                        struct PlacementEntryView *e = p->FieldInit_inline2(i);
+                        struct PlacementEntryView *e = p->GetEntry(i);
                         struct CommuAreaPokemon *f = &gCommuAreaPacket.mPokemon[gCommuAreaPacket.mPokemonCount];
                         s32 kind;
 
@@ -226,7 +226,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                         f->mTargetX = e->mX;
                         f->mTargetY = e->mY;
                         gCommuAreaPacket.mPokemonIds[gCommuAreaPacket.mPokemonCount] = e->mParamId;
-                        kind = FieldInit_inline3(e->mUnk_1a, e->mUnk_1c);
+                        kind = GetTargetKind(e->mUnk_1a, e->mUnk_1c);
                         f->mX = (u16) ((kind << 14) & 0xc000) | (u16) (f->mX & 0x3fff);
                         if (e->mStartsShown != 0) {
                             gCommuAreaPacket.mShownBits |= 1 << gCommuAreaPacket.mPokemonCount;
@@ -251,7 +251,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 if (q != NULL) {
                     v4->mAreas[mAreaIndex].mActorCount = q->mEntryCount;
                     for (k = 0; k < v4->mAreas[mAreaIndex].mActorCount; k++) {
-                        struct PlacementEntryView *e = q->FieldInit_inline2(k);
+                        struct PlacementEntryView *e = q->GetEntry(k);
                         struct TargetObjectParam *g = gTargetObjectParamTable.GetEntry(e->mParamId);
                         s8 n = -1;
 
@@ -341,8 +341,8 @@ s32 CCommuAreaChangeScene::FieldInit() {
             MIi_CpuCopyFast(&gCommuAreaPacket, v4, 0xac);
             n = gCommuAreaPacket.mPokemonCount;
             for (s32 i = 0; i < n; i++) {
-                struct CommuAreaPokemon *p = FieldInit_inline4(i);
-                s32 *t = FieldInit_inline5(i);
+                struct CommuAreaPokemon *p = GetAreaPokemon(i);
+                s32 *t = GetGroupPokemonId(i);
 
                 *p = gCommuAreaPacket.mPokemon[i];
                 *t = gCommuAreaPacket.mPokemonIds[i];

@@ -10,7 +10,7 @@ struct CommuAreaObjectEntry *CommuAreaObjectTable::GetEntry(s32 row) {
     return (struct CommuAreaObjectEntry *) mFile.GetRow(row);
 }
 
-static inline u32 data_020c20bc_inline_swapped(u16 range) {
+static inline u32 RandGlobal16AsU32(u16 range) {
     u32 value = gRandContext.mValue * gRandContext.mMultiplier + gRandContext.mIncrement;
 
     gRandContext.mValue = value;

@@ -1778,19 +1778,19 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
     return 0;
 }
 
-static inline BOOL UpdatePartyAssist_inline(CCapturePlayer *player) {
+static inline BOOL IsOwnPlayerTwin(CCapturePlayer *player) {
     return player->mKind == 1;
 }
 
-static inline BOOL UpdatePartyAssist_inline2(struct CapturePartyAssistManage *assistManage) {
+static inline BOOL IsAssistManageIdleTwin(struct CapturePartyAssistManage *assistManage) {
     return assistManage->mState == ASSIST_MANAGE_STATE_NONE;
 }
 
-static inline BOOL UpdatePartyAssist_inline3(struct CapturePartyAssistManage *assistManage) {
+static inline BOOL IsAssistManageDone(struct CapturePartyAssistManage *assistManage) {
     return assistManage->mState == ASSIST_MANAGE_STATE_DONE;
 }
 
-static inline void UpdatePartyAssist_inline4(CCapturePlayer *player, s32 index) {
+static inline void ClearMenuItemRecharge(CCapturePlayer *player, s32 index) {
     PartyAssistMenu *menu;
 
     menu = GetPartyMenu(player);
@@ -1798,7 +1798,7 @@ static inline void UpdatePartyAssist_inline4(CCapturePlayer *player, s32 index) 
     menu->mItems[index].mIsRefilling = 0;
 }
 
-static inline void UpdatePartyAssist_inline5(CCapturePlayer *player, s32 rechargeLength) {
+static inline void StartPartyRefill(CCapturePlayer *player, s32 rechargeLength) {
     player->mParty[player->mPartyIndex].mIsRefilling = TRUE;
     player->mParty[player->mPartyIndex].mUsesLeft = player->mParty[player->mPartyIndex].mMaxUses;
     player->mParty[player->mPartyIndex].mRechargeLength = rechargeLength;
@@ -1816,7 +1816,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
     PartyAssistMenu *menu;
 
     pokemonManage = GetPokemonManageTwin();
-    if (UpdatePartyAssist_inline(this)) {
+    if (IsOwnPlayerTwin(this)) {
         for (i = 0; i < mPartyCount; i++) {
             rechargeRatio = 0x1000;
             if (i != mPartyIndex && mParty[i].mRechargeLeft != 0) {
@@ -1838,7 +1838,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
             GetPartyMenu(this)->mItems[i].mEffectivenessBits = effectiveness;
         }
     }
-    if (UpdatePartyAssist_inline(this)) {
+    if (IsOwnPlayerTwin(this)) {
         GetPartyMenu(this)->Update(frames);
     }
     mAssistManage->Update(frames);
@@ -1846,8 +1846,8 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
         return 0;
     }
     assistManage = mAssistManage;
-    if (!UpdatePartyAssist_inline2(assistManage)) {
-        if (!UpdatePartyAssist_inline3(assistManage)) {
+    if (!IsAssistManageIdleTwin(assistManage)) {
+        if (!IsAssistManageDone(assistManage)) {
             assistManage->CheckAssistSkillHits();
             if (mAssistManage->CheckAssistHitsTaken() != FALSE && mContext->IsSinglePlay() != 0) {
                 mParty[mPartyIndex].mUsesLeft = 0;
@@ -1862,13 +1862,13 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
                 if (mParty[mPartyIndex].mUsesLeft != 0) {
                     mParty[mPartyIndex].mRechargeLength = mParty[mPartyIndex].mBaseRechargeFrames;
                     mParty[mPartyIndex].mRechargeLeft = mParty[mPartyIndex].mRechargeLength;
-                    UpdatePartyAssist_inline4(this, mPartyIndex);
+                    ClearMenuItemRecharge(this, mPartyIndex);
                 } else {
                     if (mContext->IsSinglePlay() == 0) {
-                        UpdatePartyAssist_inline5(this, mParty[mPartyIndex].mBaseRechargeFrames + 900);
+                        StartPartyRefill(this, mParty[mPartyIndex].mBaseRechargeFrames + 900);
                         mAssistManage->mCurrentAssist->mHitsLeft = mAssistManage->mCurrentAssist->mMaxHits;
                     }
-                    UpdatePartyAssist_inline4(this, mPartyIndex);
+                    ClearMenuItemRecharge(this, mPartyIndex);
                 }
             }
             mAssistManage->DismissCurrentAssist();

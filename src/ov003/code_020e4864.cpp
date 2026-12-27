@@ -890,7 +890,7 @@ LineSegment *CCaptureStylerLine::FindSegmentInCircle(struct Vec3 *circle) {
     return NULL;
 }
 
-static inline u32 FindRayHit_inline(CCaptureStylerLine *line, u32 offset) {
+static inline u32 GetRingIndex(CCaptureStylerLine *line, u32 offset) {
     u32 index = offset + line->mStartIndex;
     if (index >= line->CLineBase::mCapacity) {
         index -= line->CLineBase::mCapacity;
@@ -909,12 +909,12 @@ LineSegment *CCaptureStylerLine::FindRayHit(struct Segment *ray, s32 radius) {
     startCircle.mRadius = radius + 0x1000;
     for (position = 0; position < CLineBase::mPointCount - 1; position++) {
         struct LineSegment *segments = mSegments;
-        index = FindRayHit_inline(this, position);
+        index = GetRingIndex(this, position);
         startCircle.mX = *(s32 *) &segments[index];
         startCircle.mY = *((s32 *) &segments[index] + 1);
-        index = FindRayHit_inline(this, position);
+        index = GetRingIndex(this, position);
         if (DoSegmentsIntersect(*ray, mSegments[index]) != FALSE && DoesCircleOverlapSegment(ray, &startCircle) != 0) {
-            index = FindRayHit_inline(this, position);
+            index = GetRingIndex(this, position);
             return &mSegments[index];
         }
     }

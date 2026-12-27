@@ -82,7 +82,7 @@ struct Vec2WithEmptyConstructor {
     /* 4 */ s32 mY;
 };
 
-static inline struct Vec2WithEmptyConstructor IntersectCircleFraction_inline(const struct Vec2 *vector, s32 scale) {
+static inline struct Vec2WithEmptyConstructor ScaleVector(const struct Vec2 *vector, s32 scale) {
     struct Vec2WithEmptyConstructor result;
     result.mX = FX_Mul(vector->mX, scale);
     result.mY = FX_Mul(vector->mY, scale);
@@ -110,7 +110,7 @@ BOOL IntersectCircleFraction(FieldMapCollision *collision, struct Vec2 *origin, 
                     *outFraction = fraction;
                 }
                 if (outPoint) {
-                    struct Vec2WithEmptyConstructor scaled = IntersectCircleFraction_inline(direction, fraction);
+                    struct Vec2WithEmptyConstructor scaled = ScaleVector(direction, fraction);
                     s32 x = origin->mX + scaled.mX;
                     s32 y = origin->mY + scaled.mY;
                     outPoint->mX = x;
@@ -558,11 +558,11 @@ void CFieldPokemon::UpdateStretchMove(s32 elapsedFrames) {
     }
 }
 
-static inline BOOL same020fa5ac(const Vec2 &a, const Vec2 &b) {
+static inline BOOL IsSameVector(const Vec2 &a, const Vec2 &b) {
     return a.mX == b.mX && a.mY == b.mY;
 }
-static inline void dist020fa5ac(const Vec2 &a, const Vec2 &b) {
-    ComputeApproxLength(a.mX - b.mX, a.mY - b.mY);
+static inline void MeasureDistanceTwin(const Vec2 &from, const Vec2 &to) {
+    ComputeApproxLength(from.mX - to.mX, from.mY - to.mY);
 }
 void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
     CFieldContext *context = gFieldContext;
@@ -571,7 +571,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
     CFieldPlayer *player = context->GetPlayer(0);
     Vec2 pos = *(player->GetPosition());
 
-    dist020fa5ac(dst, pos);
+    MeasureDistanceTwin(dst, pos);
     switch (mShownMoveState) {
         case 0:
         default:
@@ -611,7 +611,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
     }
 }
 
-static inline void moveUnk020031ac(CFieldPokemon *pokemon, const struct Vec2 &start, const struct Vec2 &end) {
+static inline void StartHop(CFieldPokemon *pokemon, const struct Vec2 &start, const struct Vec2 &end) {
     pokemon->mHopXPerFrame = (end.mX - start.mX) / 0x20;
     pokemon->mHopYPerFrame = (end.mY - start.mY) / 0x20;
     pokemon->mShownMoveState = 1;
@@ -641,7 +641,7 @@ void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
             }
             mHopPosition.mX = cur.mX;
             mHopPosition.mY = cur.mY;
-            moveUnk020031ac(this, cur, dst);
+            StartHop(this, cur, dst);
             break;
         case 1:
             mShownMoveFrames -= elapsedFrames;
@@ -669,7 +669,7 @@ void CFieldPokemon::UpdateHopMove(s32 elapsedFrames) {
         case 2:
             if (mShownMoveFrames <= 0) {
                 if (mHopPosition.mX != dst.mX || mHopPosition.mY != dst.mY) {
-                    moveUnk020031ac(this, cur, dst);
+                    StartHop(this, cur, dst);
                 } else {
                     mShownMoveFrames = 0xa;
                     mShownMoveState = 0;

@@ -400,7 +400,7 @@ void UpdateSkyCaptionFade(SkyCaption *caption) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 3, alpha, 0x1f - alpha);
 }
 
-static inline s32 Print_inline() {
+static inline s32 GetVisiblePlane() {
     return GX_GetVisiblePlane();
 }
 
@@ -418,7 +418,7 @@ void SkyCaption::Print(u32 fileId, s32 messageIndex, s32 x, s32 y) {
         textX = 0x80;
     }
     mText.PrintText(0, textX, y & 7, 1, text, isCentered);
-    GX_SetVisiblePlane(Print_inline() & ~8);
+    GX_SetVisiblePlane(GetVisiblePlane() & ~8);
     mNextCharNo = mNextCharNo + 0x40;
 }
 

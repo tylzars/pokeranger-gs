@@ -605,14 +605,14 @@ const struct RectS16 gSignMemoTouchRects[12] = {
     {120, 40, 40, 56}, {168, 40, 40, 56}, {24, 96, 40, 56},   {72, 96, 40, 56},  {120, 96, 40, 56}, {168, 96, 40, 56},
 };
 
-static inline s32 Contains020d226c(const struct RectS16 *r, s32 x, s32 y) {
-    if (x >= r->mX && x < (s16) (r->mX + r->mWidth) && y >= r->mY && y < (s16) (r->mY + r->mHeight)) {
+static inline s32 ShortRectContainsWideXY(const struct RectS16 *rect, s32 x, s32 y) {
+    if (x >= rect->mX && x < (s16) (rect->mX + rect->mWidth) && y >= rect->mY && y < (s16) (rect->mY + rect->mHeight)) {
         return 1;
     }
     return 0;
 }
-static inline BOOL Press020d226c(CSignMemoContext *a) {
-    if ((a->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0) {
+static inline BOOL CanEditSignMemoTwin(CSignMemoContext *context) {
+    if ((context->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -644,7 +644,7 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
         s16 touchX = touch->mX;
         rectIndex = -1;
         for (u32 i = 0; i < 0xc; i++) {
-            if (Contains020d226c(&gSignMemoTouchRects[i], touchX, touchY) == 1) {
+            if (ShortRectContainsWideXY(&gSignMemoTouchRects[i], touchX, touchY) == 1) {
                 rectIndex = i;
                 break;
             }
@@ -673,7 +673,7 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
                     }
                     break;
                 case 3:
-                    if (Press020d226c(context) == TRUE) {
+                    if (CanEditSignMemoTwin(context) == TRUE) {
                         result = 1;
                     }
                     break;
@@ -686,7 +686,7 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
                 case 0xa:
                 case 0xb:
                     slot = rectIndex - 4;
-                    if (Press020d226c(context) == TRUE) {
+                    if (CanEditSignMemoTwin(context) == TRUE) {
                         if (slot + (mScroll << 2) <= mSignCount) {
                             MoveSelection(SIGN_MEMO_MOVE_SLOT, slot, 1, 1);
                         }
@@ -740,7 +740,7 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
     if (mSelectedIndex == oldIndex) {
         pressedKeys = padKey->mPressed;
         if ((u16) (pressedKeys & 1) != 0) {
-            if (Press020d226c(context) == TRUE) {
+            if (CanEditSignMemoTwin(context) == TRUE) {
                 result = 1;
             }
         } else if ((u16) (pressedKeys & 2) != 0) {

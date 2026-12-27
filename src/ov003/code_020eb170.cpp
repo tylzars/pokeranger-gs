@@ -39,7 +39,7 @@
 #include "unk_virtuals.h"
 #include "main/code_02010668.h"
 
-static inline CCaptureActor *CheckSkillHits_inline(s32 pokemonManage, s32 index) {
+static inline CCaptureActor *FindPokemonWrapper(s32 pokemonManage, s32 index) {
     return ((CCapturePokemonManage *) pokemonManage)->FindPokemon(index);
 }
 
@@ -83,7 +83,7 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                         if (pos.mRadius <= 0x8000) {
                             mPlayer->mAssistManage->AddHitEffect(&pos);
                         } else {
-                            CCaptureActor *pokemonPos = CheckSkillHits_inline((s32) pokemonManage, j);
+                            CCaptureActor *pokemonPos = FindPokemonWrapper((s32) pokemonManage, j);
                             if (pokemonPos != NULL) {
                                 struct Vec2 pokemon = pokemonPos->GetHitCenter();
                                 mPlayer->mAssistManage->AddHitEffect(&pokemon);

@@ -330,7 +330,7 @@ void FieldCompanionManage::AddFollower(CFieldPokemon *pokemon) {
     gFieldPartyManage.mIsArranged = FALSE;
 }
 
-static inline CFieldCompanionState *RemoveFollower_inline(CFieldPokemon *pokemon) {
+static inline CFieldCompanionState *GetCompanionState(CFieldPokemon *pokemon) {
     return (CFieldCompanionState *) pokemon->mState;
 }
 
@@ -342,7 +342,7 @@ void FieldCompanionManage::RemoveFollower(CFieldPokemon *pokemon) {
             break;
         }
     }
-    CFieldCompanionState *state = RemoveFollower_inline(removed);
+    CFieldCompanionState *state = GetCompanionState(removed);
     if (state != NULL) {
         state->Release();
         removed->mState = NULL;

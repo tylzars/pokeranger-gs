@@ -104,7 +104,7 @@ s32 EncryptCode(struct CipherState *state, u8 *source, u8 *dest, u32 size) {
     return 0;
 }
 
-static inline void DecryptCode_inline(struct CipherState *cipher, u8 *code, u8 *decrypted, u8 *table) {
+static inline void DecryptWord(struct CipherState *cipher, u8 *code, u8 *decrypted, u8 *table) {
     u32 firstByte = code[0];
     u32 firstPlain = firstByte ^ GetNextCipherByte(cipher);
     cipher->mFeedback = firstByte;
@@ -136,11 +136,11 @@ s32 DecryptCode(struct CipherState *state, u8 *source, u8 *dest, u32 size) {
                     (word & 0xff000000) ^ 0x1000000 | (word & -0xff000001) + 0xfffffa7e & -0xff000001;
                 break;
             case 2:
-                DecryptCode_inline(state, &source[offset], &dest[offset], inverted);
+                DecryptWord(state, &source[offset], &dest[offset], inverted);
                 *(u32 *) &source[offset] ^= 0x1000000;
                 break;
             default:
-                DecryptCode_inline(state, &source[offset], &dest[offset], inverted);
+                DecryptWord(state, &source[offset], &dest[offset], inverted);
                 break;
         }
     }

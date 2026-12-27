@@ -568,9 +568,9 @@ void CQuestScene::ClearQuestDetails() {
 
 extern s32 gQuestMarkerPositions[];
 
-static inline s32 PrintQuestDetails_inline(MenuManager *o, s32 a1, s32 a2, const void *a3, s32 a4, s32 a5, s32 a6,
-                                           s32 a7, s32 a8) {
-    o->PrintLabelText(a1, a2, a3, a4, a5, a6, a7, a8);
+static inline s32 PrintLabelTextWrapper(MenuManager *menuManager, s32 screen, s32 componentId, const void *text,
+                                        s32 left, s32 top, s32 color, s32 centered, s32 isUppercase) {
+    menuManager->PrintLabelText(screen, componentId, text, left, top, color, centered, isUppercase);
     return 0;
 }
 
@@ -605,14 +605,13 @@ void CQuestScene::PrintQuestDetails() {
     v7 = gFieldMapDataManage.GetRow(v2->mMapId)->mAreaNumber << 1;
     mMenuManager.SetComponentPosition(1, 0, v6[v7], v6[v7 + 1] + 0x38);
     SetQuestButtonVisible(&mMenuManager, 1, 0, TRUE);
-    PrintQuestDetails_inline(&mMenuManager, 1, 2, v1->GetMessage(0x1000103, mSelectedQuest + 1), 0x58, 2, 1, 1, 0);
-    PrintQuestDetails_inline(&mMenuManager, 1, 3, (v1->GetMessage(0x1000100, mSelectedQuest + 1)), 4, 0, 0xb, 0, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 2, v1->GetMessage(0x1000103, mSelectedQuest + 1), 0x58, 2, 1, 1, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 3, (v1->GetMessage(0x1000100, mSelectedQuest + 1)), 4, 0, 0xb, 0, 0);
     v8 = mSelectedQuest;
-    PrintQuestDetails_inline(&mMenuManager, 1, 4, (v1->GetMessage(0x1000102, v3 + (v8 + (v8 << 2) + 1))), 4, 0, 0xb, 0,
-                             0);
-    PrintQuestDetails_inline(&mMenuManager, 1, 5, v1->GetMessage(0x100010a, v4), 0x30, 1, 7, 1, 0);
-    PrintQuestDetails_inline(&mMenuManager, 1, 6, (v1->GetMessage(0x100010a, v5 + 0xd)), 0x30, 0, 1, 1, 0);
-    PrintQuestDetails_inline(&mMenuManager, 1, 7, v1->GetMessage(0x100010b, v2->mMessageNumber), 0x23, 1, 1, 1, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 4, (v1->GetMessage(0x1000102, v3 + (v8 + (v8 << 2) + 1))), 4, 0, 0xb, 0, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 5, v1->GetMessage(0x100010a, v4), 0x30, 1, 7, 1, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 6, (v1->GetMessage(0x100010a, v5 + 0xd)), 0x30, 0, 1, 1, 0);
+    PrintLabelTextWrapper(&mMenuManager, 1, 7, v1->GetMessage(0x100010b, v2->mMessageNumber), 0x23, 1, 1, 1, 0);
     mRegionNumber = gFieldMapDataManage.GetRow(v2->mMapId)->mRegionNumber;
     DrawRegion();
 }

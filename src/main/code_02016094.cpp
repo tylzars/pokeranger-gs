@@ -1525,8 +1525,8 @@ CMenuComponent *MenuManager::CreateComponent(s32 componentId, s32 kind) {
     return component;
 }
 
-static inline BOOL used02018650(struct ObjFiles *p) {
-    return p->mCellFile.mFileLoadState == 5;
+static inline BOOL IsCellFileLoadedTwin(struct ObjFiles *files) {
+    return files->mCellFile.mFileLoadState == 5;
 }
 struct ObjFiles *MenuManager::LoadMenuObjFiles(s32 screen, s32 cellId, s32 animId, s32 charId, s32 paletteId,
                                                s32 paletteCount) {
@@ -1550,13 +1550,13 @@ struct ObjFiles *MenuManager::LoadMenuObjFiles(s32 screen, s32 cellId, s32 animI
         menuScreen = &mScreens[screen];
         for (i = 0; i < 8; i++) {
             files = &menuScreen->mMenuObjFiles[i];
-            if (used02018650(files) && cellId == files->mCellFile.mFileId) {
+            if (IsCellFileLoadedTwin(files) && cellId == files->mCellFile.mFileId) {
                 return files;
             }
         }
         for (j = 0; j < 8; j++) {
             freeFiles = &menuScreen->mMenuObjFiles[j];
-            if (!used02018650(freeFiles)) {
+            if (!IsCellFileLoadedTwin(freeFiles)) {
                 LoadBinaryFile(&freeFiles->mCellFile, cellId);
                 LoadBinaryFile(&freeFiles->mAnimFile, animId);
                 LoadBinaryFile(freeFiles, charId);
@@ -1579,7 +1579,7 @@ struct ObjFiles *MenuManager::LoadMenuObjFiles(s32 screen, s32 cellId, s32 animI
         asyncScreen = &mScreens[screen];
         for (k = 0; k < 8; k++) {
             loadedFiles = &asyncScreen->mMenuObjFiles[k];
-            if (used02018650(loadedFiles) && cellId == loadedFiles->mCellFile.mFileId) {
+            if (IsCellFileLoadedTwin(loadedFiles) && cellId == loadedFiles->mCellFile.mFileId) {
                 return loadedFiles;
             }
         }

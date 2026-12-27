@@ -78,7 +78,7 @@ void CFieldPartyNpcManage::UpdateActors(s32 frameStep) {
 
 CFieldPartyNpcManage gFieldPartyNpcManage;
 
-static inline void setOffset020eb56c(CFieldPartyNpc *npc, s32 x, s32 y) {
+static inline void SetNpcLeaderOffset(CFieldPartyNpc *npc, s32 x, s32 y) {
     npc->mFollowTrail.mLeaderOffset.mX = x;
     npc->mFollowTrail.mLeaderOffset.mY = y;
 }
@@ -134,7 +134,7 @@ s32 CFieldPartyNpcManage::ArrangeAround(Vec2 *center) {
         } while (i < 7);
         if (bestIndex >= 0) {
             freeMask = freeMask & (~(1 << bestIndex));
-            setOffset020eb56c(npc, offsets[bestIndex].mX, offsets[bestIndex].mY);
+            SetNpcLeaderOffset(npc, offsets[bestIndex].mX, offsets[bestIndex].mY);
         }
         hasNext = iterator.mIndex >= 0;
     } while (hasNext != FALSE);

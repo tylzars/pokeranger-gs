@@ -636,13 +636,13 @@ void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataMa
     }
 }
 
-static inline struct CommuAreaPokemon *FillPokemonPlacements_inline(s32 groupIndex, s32 index) {
+static inline struct CommuAreaPokemon *GetAreaGroupPokemon(s32 groupIndex, s32 index) {
     struct CommuAreaPokemon *areaPokemon = gCommuData.mAreaPokemonGroups[groupIndex].mPokemon;
 
     return &areaPokemon[index];
 }
 
-static inline s32 *FillPokemonPlacements_inline2(s32 groupIndex, s32 index) {
+static inline s32 *GetAreaGroupPokemonId(s32 groupIndex, s32 index) {
     s32 *pokemonIds = gCommuData.mAreaPokemonGroups[groupIndex].mPokemonIds;
 
     return &pokemonIds[index];
@@ -660,13 +660,13 @@ s32 CCommuContext::FillPokemonPlacements(s32 areaIndex, struct FieldPokemonPlace
     for (recordIndex = 0; recordIndex < gCommuData.mAreaPokemonCount; recordIndex++) {
         slot = recordIndex % 3;
         groupIndex = recordIndex / 3;
-        record = FillPokemonPlacements_inline(groupIndex, slot);
+        record = GetAreaGroupPokemon(groupIndex, slot);
         if (record->mArea == areaIndex) {
             u16 x = record->mX & 0x3fff;
             u16 y = record->mY & 0x3fff;
 
             placements->mObjectId = recordIndex | 0x20000000;
-            placements->mPokemonId = *FillPokemonPlacements_inline2(groupIndex, slot);
+            placements->mPokemonId = *GetAreaGroupPokemonId(groupIndex, slot);
             placements->mX = x << 12;
             placements->mY = y << 12;
             placements->mFacingAngle = record->mSendArg;
@@ -1068,13 +1068,13 @@ s32 CCommuContext::GetFramesPerUpdate() {
     return (u16) (frames * 0xa);
 }
 
-static inline struct CommuAreaPokemon *PlaceTreasureBox_inline2(s32 groupIndex, s32 index) {
+static inline struct CommuAreaPokemon *GetAreaGroupPokemonTwin(s32 groupIndex, s32 index) {
     struct CommuAreaPokemon *areaPokemon = gCommuData.mAreaPokemonGroups[groupIndex].mPokemon;
 
     return &areaPokemon[index];
 }
 
-static inline BOOL PlaceTreasureBox_inline(u32 boxIndex) {
+static inline BOOL IsBoxTaken(u32 boxIndex) {
     u64 boxBit = (u64) 1 << boxIndex;
     if (boxBit & gCommuData.mTakenBoxes) {
         return TRUE;
@@ -1090,9 +1090,9 @@ void CCommuContext::PlaceTreasureBox(s32 objectIndex, BOOL enablesBox) {
     recordIndex = areaObject->mPokemonIndex;
     actorId = box->mUnk_08 & 0xff;
     u32 groupIndex = recordIndex / 3;
-    box->SetPositionXY((u16) (PlaceTreasureBox_inline2(recordIndex / 3, recordIndex % 3)->mX & 0x3fff) << 12,
-                       (u16) (PlaceTreasureBox_inline2(groupIndex, recordIndex % 3)->mY & 0x3fff) << 12);
-    if (!PlaceTreasureBox_inline(actorId)) {
+    box->SetPositionXY((u16) (GetAreaGroupPokemonTwin(recordIndex / 3, recordIndex % 3)->mX & 0x3fff) << 12,
+                       (u16) (GetAreaGroupPokemonTwin(groupIndex, recordIndex % 3)->mY & 0x3fff) << 12);
+    if (!IsBoxTaken(actorId)) {
         if (enablesBox == 0) {
             return;
         }
@@ -1159,12 +1159,12 @@ void CCommuContext::UpdateQuestProgress() {
     }
 }
 
-static inline BOOL CheckStateChange_inline(s32 a, s32 b) {
-    return (a & b) != 0;
+static inline BOOL HasAnyBitSigned(s32 bits, s32 mask) {
+    return (bits & mask) != 0;
 }
 
-static inline BOOL CheckStateChange_inline2(u64 a, u64 b) {
-    if (a & b) {
+static inline BOOL HasAnyBitLong(u64 bits, u64 mask) {
+    if (bits & mask) {
         return TRUE;
     }
     return FALSE;
@@ -1205,10 +1205,10 @@ void CCommuContext::CheckStateChange() {
         return;
     }
     if (commuData->CheckGameOver()) {
-        if (!CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 4)) {
+        if (!HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 4)) {
             return;
         }
-        if (CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 2)) {
+        if (HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 2)) {
             return;
         }
         if (GetPlayer(-1)->mMoveState != 5) {
@@ -1222,7 +1222,7 @@ void CCommuContext::CheckStateChange() {
         mNextStateArg = 0;
         return;
     }
-    isFinalSignaled = CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 1);
+    isFinalSignaled = HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 1);
     if (isFinalSignaled) {
         player = &gCommuData.mPlayers[aid];
         if (!(player->mFlags & COMMU_PLAYER_FLAG_FINAL_REQUESTED)) {
@@ -1231,8 +1231,8 @@ void CCommuContext::CheckStateChange() {
             mIsFinalRequested = TRUE;
             return;
         }
-        if (!CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 4) && mIsFinalRequested == FALSE &&
-            !CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 8)) {
+        if (!HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 4) && mIsFinalRequested == FALSE &&
+            !HasAnyBitSigned(gCommuData.mSharedMasks.mSignalBits, 8)) {
             SetScriptFunction("endquest", TRUE, 0);
             mNextStateId = 0x19;
             mNextStateArg = 0;
@@ -1247,7 +1247,7 @@ void CCommuContext::CheckStateChange() {
             RequestCaptureStart(pokemon->mPokemonId, pokemon->mUnk_08, FALSE);
         }
     }
-    if (CheckStateChange_inline2(gCommuData.mPlayerStatuses[0].mFlags, 0x2000000000000)) {
+    if (HasAnyBitLong(gCommuData.mPlayerStatuses[0].mFlags, 0x2000000000000)) {
         gCommuData.mQuestState = 1;
         SetScriptFunction("main", TRUE, 0);
         mNextStateId = 0x19;

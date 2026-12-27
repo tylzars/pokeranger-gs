@@ -431,7 +431,7 @@ struct PartyRowIds {
     /* 00 */ s32 mIds[7];
 };
 
-static inline CMenu *SetupPartyRow_inline(CFieldUpperNormal *upperScreen) {
+static inline CMenu *GetPartyRowMenu(CFieldUpperNormal *upperScreen) {
     return upperScreen->mMenuManager.mScreens[1].mCurrentMenu;
 }
 
@@ -444,7 +444,7 @@ void CFieldUpperNormal::SetupPartyRow(s32 row, s32 moveLevel, BOOL hasMarker) {
     struct PartyRowIds levelButtonIds = {29, 30, 31, 32, 33, 34, 35};
     struct PartyRowIds rowComponentIds = {2, 3, 4, 5, 6, 7, 8};
 
-    menu = SetupPartyRow_inline(this);
+    menu = GetPartyRowMenu(this);
     levelButton = menu->FindComponent(levelButtonIds.mIds[row]);
     rowComponent = menu->FindComponent(rowComponentIds.mIds[row]);
     if (moveLevel < 0) {

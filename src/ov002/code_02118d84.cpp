@@ -632,8 +632,8 @@ s32 StopActorSyscall(s32 *args) {
     return 0;
 }
 
-static inline BOOL IsActorMovingSyscall_inline(CFieldActor *p) {
-    return p->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
+static inline BOOL IsActorLeaving(CFieldActor *actor) {
+    return actor->mLeaveState != FIELD_ACTOR_LEAVE_NONE;
 }
 
 BOOL IsActorMovingSyscall(s32 *args) {
@@ -641,7 +641,7 @@ BOOL IsActorMovingSyscall(s32 *args) {
 
     actor = FindFieldActor(*args, 1);
     if (actor) {
-        if (actor->IsMoving() != 0 || IsActorMovingSyscall_inline(actor)) {
+        if (actor->IsMoving() != 0 || IsActorLeaving(actor)) {
             return TRUE;
         }
         return FALSE;
@@ -1905,8 +1905,8 @@ s32 EndRideSyscall(void) {
 
 BOOL gIsRidePartyLoadPending;
 
-static inline BOOL EndRideStagedLoadSyscall_inline(CBinaryFileLoadManage *p) {
-    return p->mQueueReadIndex != p->mQueueWriteIndex;
+static inline BOOL HasQueuedLoad(const CBinaryFileLoadManage *manage) {
+    return manage->mQueueReadIndex != manage->mQueueWriteIndex;
 }
 
 s32 EndRideStagedLoadSyscall(void) {
@@ -1934,7 +1934,7 @@ s32 EndRideStagedLoadSyscall(void) {
         }
         player->mDrawImp.ClearAfterimages();
         player->mDrawImp.ClearOutline();
-        if (gScreenFaders.IsFadedOut(0) == 1 && !EndRideStagedLoadSyscall_inline(*&gBinaryFileLoadManage)) {
+        if (gScreenFaders.IsFadedOut(0) == 1 && !HasQueuedLoad(*&gBinaryFileLoadManage)) {
             fileManage = gBinaryFileLoadManage;
             wasAsync = fileManage->mIsAsync;
             fileManage->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");

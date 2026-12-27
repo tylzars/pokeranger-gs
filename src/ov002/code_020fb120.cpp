@@ -1194,9 +1194,9 @@ static inline s32 MulRounded(s32 value, s64 scale) {
     return MUL_FIXED12_ROUNDED(value, scale);
 }
 
-static inline s32 UpdateFlyByAttack_inline2(const struct MtxFx22 &matrix, u32 x, s32 y) {
-    s32 xTerm = MulRounded(matrix._[3], x);
-    s32 yTerm = FX_Mul(y, matrix._[1]);
+static inline s32 GetRotatedY(const struct MtxFx22 &matrix, u32 pointY, s32 pointX) {
+    s32 xTerm = MulRounded(matrix._[3], pointY);
+    s32 yTerm = FX_Mul(pointX, matrix._[1]);
     return yTerm + xTerm;
 }
 
@@ -1230,7 +1230,7 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
             func_02070dfc(&rotation, FX_SinIdx(angle), FX_CosIdx(angle));
             ahead.mX = 0;
             ahead.mY = distance;
-            ahead.mY = UpdateFlyByAttack_inline2(rotation, ahead.mX, ahead.mY);
+            ahead.mY = GetRotatedY(rotation, ahead.mX, ahead.mY);
             playerPosition = player->GetPosition();
             ahead = AddVec2(*playerPosition, ahead);
             Vec2WithConstructors toPoint = Sub2bd(ahead, *GetPosition());
@@ -1313,17 +1313,17 @@ void CFieldWildPokemon::UpdateFlyByAttack(s32 elapsedFrames) {
 
 s32 data_ov002_021241c4[2] = {0x34, 1};
 
-static inline BOOL UpdateRunaway_inline2(CFieldWildPokemon *a) {
-    return (a->mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
+static inline BOOL IsAnimLocked(CFieldWildPokemon *pokemon) {
+    return (pokemon->mFieldFlags & FIELD_ACTOR_ANIM_LOCKED) != 0;
 }
 
-static inline void UpdateRunaway_inline3(CFieldWildPokemon *a, s32 b) {
-    a->mMover.mMoveKind = b;
-    a->mMover.mMoveFrames = 0;
-    a->mMover.mMoveFrameCount = 0;
+static inline void SetMoverKind(CFieldWildPokemon *pokemon, s32 moveKind) {
+    pokemon->mMover.mMoveKind = moveKind;
+    pokemon->mMover.mMoveFrames = 0;
+    pokemon->mMover.mMoveFrameCount = 0;
 }
 
-static inline s32 UpdateRunaway_inline5(Vec2 *start, Vec2 *end) {
+static inline s32 GetAngleTo(Vec2 *start, Vec2 *end) {
     s32 deltaX = end->mX;
     deltaX -= start->mX;
     s32 deltaY = end->mY;
@@ -1331,9 +1331,9 @@ static inline s32 UpdateRunaway_inline5(Vec2 *start, Vec2 *end) {
     return FX_Atan2Idx(deltaY, deltaX);
 }
 
-static inline void UpdateRunaway_inline6(struct Vec2 *a, s32 b, s32 c) {
-    a->mX = b;
-    a->mY = c;
+static inline void SetVec2Values(struct Vec2 *vector, s32 x, s32 y) {
+    vector->mX = x;
+    vector->mY = y;
 }
 
 s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
@@ -1354,7 +1354,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                 s32 stepY = playerPosition->mY - position->mY;
                 if (ComputeApproxLength(stepX, stepY) > mPokeParam->mNearRange << 12) {
                     if (data_ov002_021241c4[0] != 0) {
-                        UpdateRunaway_inline3(this, 6);
+                        SetMoverKind(this, 6);
                     }
                     StartWaitFacing(FX_Atan2Idx(stepY, stepX));
                     mIsStreamStarted = FALSE;
@@ -1373,7 +1373,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
 
                             for (slot = 0; slot < 2; slot++) {
                                 struct MapActorPlacement *entry = FindPlacementEntryTwin(pointLayer, slot);
-                                UpdateRunaway_inline6(&points[slot], entry->mX << 12, entry->mY << 12);
+                                SetVec2Values(&points[slot], entry->mX << 12, entry->mY << 12);
                                 q[slot] = ComputeApproxLength(points[slot].mX - GetPosition()->mX,
                                                               points[slot].mY - GetPosition()->mY);
                                 indices[slot] = slot;
@@ -1381,7 +1381,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                             for (slot = 2; slot < pointLayer->mEntryCount; slot++) {
                                 struct MapActorPlacement *otherEntry = FindPlacementEntryTwin(pointLayer, slot);
                                 struct Vec2 point;
-                                UpdateRunaway_inline6(&point, otherEntry->mX << 12, otherEntry->mY << 12);
+                                SetVec2Values(&point, otherEntry->mX << 12, otherEntry->mY << 12);
                                 s32 pointGap =
                                     ComputeApproxLength(point.mX - GetPosition()->mX, point.mY - GetPosition()->mY);
                                 for (s32 keptSlot = 0; keptSlot < 2; keptSlot++) {
@@ -1464,14 +1464,14 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     if (wanderLayer->mEntryCount >= 2) {
                         struct MapActorPlacement *firstEntry = FindPlacementEntryTwin(wanderLayer, 0);
                         struct Vec2 firstPoint;
-                        UpdateRunaway_inline6(&firstPoint, firstEntry->mX << 12, firstEntry->mY << 12);
+                        SetVec2Values(&firstPoint, firstEntry->mX << 12, firstEntry->mY << 12);
                         s32 nearestGap =
                             ComputeApproxLength(firstPoint.mX - GetPosition()->mX, firstPoint.mY - GetPosition()->mY);
                         wanderIndex = 0;
                         for (s32 k = 1; k < wanderLayer->mEntryCount; k++) {
                             struct MapActorPlacement *nextEntry = FindPlacementEntryTwin(wanderLayer, k);
                             struct Vec2 nextPoint;
-                            UpdateRunaway_inline6(&nextPoint, nextEntry->mX << 12, nextEntry->mY << 12);
+                            SetVec2Values(&nextPoint, nextEntry->mX << 12, nextEntry->mY << 12);
                             s32 nextGap =
                                 ComputeApproxLength(nextPoint.mX - GetPosition()->mX, nextPoint.mY - GetPosition()->mY);
                             if (nearestGap > nextGap) {
@@ -1521,7 +1521,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     CActor *facedPlayer = (context->GetPlayer(mTargetPlayerIndex));
                     if (facedPlayer->mEnabled) {
                         Vec2 *ownPosition = GetPosition();
-                        StartWaitFacing(UpdateRunaway_inline5(ownPosition, facedPlayer->GetPosition()));
+                        StartWaitFacing(GetAngleTo(ownPosition, facedPlayer->GetPosition()));
                     }
                 }
                 mRunawayState = POKEMON_RUNAWAY_DONE;
@@ -1537,9 +1537,9 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                     mFleeFrames = 0;
                     mRunawayState = POKEMON_RUNAWAY_FLEE;
                 } else {
-                    UpdateRunaway_inline3(this, 6);
+                    SetMoverKind(this, 6);
                     SetFacingAngle(FX_Atan2Idx(watchedStepY, watchedStepX));
-                    if (!UpdateRunaway_inline2(this)) {
+                    if (!IsAnimLocked(this)) {
                         SetAnim(1, 0);
                     }
                 }
@@ -1561,7 +1561,7 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                 s32 roamRange = mPokeParam->mRoamRadius << 12;
                 Vec2 *roamCenter = &mRoamCenter;
                 if (ComputeApproxLength(fleePoint.mX - roamCenter->mX, fleePoint.mY - roamCenter->mY) <= roamRange) {
-                    if (!UpdateRunaway_inline2(this)) {
+                    if (!IsAnimLocked(this)) {
                         SetAnim(2, 0);
                     }
                     StartMoveBySpeed(&fleePoint, mPokeParam->mFleeSpeed);
@@ -1570,9 +1570,9 @@ s32 CFieldWildPokemon::UpdateRunaway(s32 elapsedFrames) {
                 }
             }
             if (fleePlayerIndex >= 0) {
-                UpdateRunaway_inline3(this, 6);
+                SetMoverKind(this, 6);
                 SetFacingAngle(FX_Atan2Idx(fleeStepY, fleeStepX));
-                if (!UpdateRunaway_inline2(this)) {
+                if (!IsAnimLocked(this)) {
                     SetAnim(1, 0);
                 }
             }

@@ -128,7 +128,7 @@ void SkyAreaMessage::SetupActor(CActorDataManage *dataManage) {
     mMessage.SetupActor(dataManage);
 }
 
-static inline BOOL Update_inline(SkyAreaMessage *message) {
+static inline BOOL IsShowRequested(SkyAreaMessage *message) {
     return (message->mFlags & SKY_AREA_MESSAGE_REQUESTED) != 0;
 }
 
@@ -136,7 +136,7 @@ void SkyAreaMessage::Update(s32 frames) {
     SkyControls *controls = &gCurrentSkyContext->mControls;
     Vec2 position = *mMessage.GetPosition();
 
-    if (!Update_inline(this)) {
+    if (!IsShowRequested(this)) {
         controls->mFieldIndex = -1;
         controls->mFlags &= ~SKY_CONTROL_CAN_DESCEND;
         position.mY = -0x12000;
@@ -164,12 +164,12 @@ void ArrangeSkyAreaMessage(SkyAreaMessage *message) {
     message->mMessage.ArrangeText();
 }
 
-static inline BOOL RequestShow_inline(SkyAreaMessage *message) {
+static inline BOOL IsShowBlocked(SkyAreaMessage *message) {
     return (message->mFlags & SKY_AREA_MESSAGE_BLOCKED) != 0;
 }
 
 void SkyAreaMessage::RequestShow(s32 messageIndex, s32 fieldIndex) {
-    if (RequestShow_inline(this)) {
+    if (IsShowBlocked(this)) {
         return;
     }
     if (mMessageIndex < 0) {

@@ -25,7 +25,7 @@ struct NameRecord {
     /* 4 */ u8 *mOffset;
 };
 
-struct IUnk02067768;
+struct ScriptSyscallObject;
 
 struct ScriptArgTail {
     /* 00 */ u8 pad_00[0x1];
@@ -33,7 +33,7 @@ struct ScriptArgTail {
 
 struct ScriptObjectCallArgs {
     /* 00 */ s32 mFirstArg;
-    /* 04 */ struct IUnk02067768 *mObject;
+    /* 04 */ struct ScriptSyscallObject *mObject;
     /* 08 */ struct ScriptArgTail mOtherArgs;
 };
 
@@ -67,13 +67,13 @@ void CompareStringsSyscall(struct MulFixedArgs *args);
 void CompareStringsIgnoreCaseSyscall(struct MulFixedArgs *args);
 s32 CopyStringSyscall(struct MulFixedArgs *args);
 void LookupNamedValueSyscall(s32 *args);
-void func_02067768(struct IUnk02067768 **args);
-void func_020677a8(struct IUnk02067768 **args);
-void func_020677c0(struct IUnk02067768 **args);
-void func_02067800(struct IUnk02067768 **args);
+void func_02067768(struct ScriptSyscallObject **args);
+void func_020677a8(struct ScriptSyscallObject **args);
+void func_020677c0(struct ScriptSyscallObject **args);
+void func_02067800(struct ScriptSyscallObject **args);
 struct NameTableSection *FindNameTableSection(struct NameTable *table, const char *name);
 struct NameRecord *FindNameRecord(struct NameTable *table, s32 name);
-void func_02067780(struct IUnk02067768 **args, s32 argCount);
+void func_02067780(struct ScriptSyscallObject **args, s32 argCount);
 void func_020677d8(struct ScriptObjectCallArgs *args, s32 argCount);
 s32 RandomSyscall(s32 *args);
 s32 RandomFixedSyscall(s32 *args);

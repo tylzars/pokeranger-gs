@@ -250,11 +250,11 @@ struct CaptureResultRowComponents gCaptureResultRowComponents[8] = {
     {{7, 0xf, 0x1b, 0x23}}, {{6, 0xe, 0x1a, 0x22}}, {{5, 0xd, 0x19, 0x21}}, {{4, 0xc, 0x18, 0x20}},
     {{3, 0xb, 0x17, 0x1f}}, {{2, 0xa, 0x16, 0x1e}}, {{1, 9, 0x15, 0x1d}},   {{0, 8, 0x14, 0x1c}}};
 
-static inline struct CaptureResultBonus *SetupBonusRows_inline0(CCaptureUpperResultScreen *screen) {
+static inline struct CaptureResultBonus *GetResultBonus(CCaptureUpperResultScreen *screen) {
     return &screen->mContext->mResultBonus;
 }
 
-static inline s32 SetupBonusRows_inline1(struct CaptureResultBonus *bonus, s32 index) {
+static inline s32 GetBonusId(struct CaptureResultBonus *bonus, s32 index) {
     return bonus->mBonusIds[index];
 }
 
@@ -274,7 +274,7 @@ void CCaptureUpperResultScreen::SetupBonusRows() {
 
     bonusCount = 0;
     slot = 0;
-    resultBonus = SetupBonusRows_inline0(this);
+    resultBonus = GetResultBonus(this);
     while (slot < 8) {
         slotBonusId = resultBonus->mBonusIds[slot];
         slot++;
@@ -284,7 +284,7 @@ void CCaptureUpperResultScreen::SetupBonusRows() {
     }
     row = (8 - bonusCount);
     for (index = 0; index < 8; index++) {
-        bonusId = SetupBonusRows_inline1(resultBonus, index);
+        bonusId = GetBonusId(resultBonus, index);
         if (bonusId != 0) {
             mMenuManager.SetButtonPriority(1, row, 1);
             mMenuManager.InitLabelTextBox(1, row + 8, row, 0x1000115, -1, -1);

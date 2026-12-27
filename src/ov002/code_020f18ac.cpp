@@ -133,13 +133,13 @@ void CFieldTargetObject::TurnOnIfActorNear(CFieldContext *context) {
     }
 }
 
-static inline s32 ShowLinkedPokemon_inline(s32 a, u16 b) {
-    return (a & (1 << b)) != 0;
+static inline s32 IsBitInMaskSigned(s32 mask, u16 bit) {
+    return (mask & (1 << bit)) != 0;
 }
 
-static inline void ShowLinkedPokemon_inline2(struct CommuPlayerStatus *a, s32 b) {
-    a->mKindAndTime = (a->mKindAndTime & 0xffffff) | 0x2000000;
-    a->mArg |= 1 << b;
+static inline void AddShownStatusBit(struct CommuPlayerStatus *status, s32 bitIndex) {
+    status->mKindAndTime = (status->mKindAndTime & 0xffffff) | 0x2000000;
+    status->mArg |= 1 << bitIndex;
 }
 
 void CFieldTargetObjectPokeSwitch::ShowLinkedPokemon() {
@@ -154,12 +154,12 @@ void CFieldTargetObjectPokeSwitch::ShowLinkedPokemon() {
     for (s32 i = 0; i < 5; i++) {
         if ((&mPlacementValue1)[i] != 0xffff) {
             CFieldWildPokemon *pokemon = wildManage->GetActor((&mPlacementValue1)[i]);
-            if (!ShowLinkedPokemon_inline(gCommuData.mSharedMasks.mCaughtBits, pokemon->mUnk_08) &&
-                !ShowLinkedPokemon_inline(gCommuData.mSharedMasks.mShownBits, pokemon->mUnk_08)) {
+            if (!IsBitInMaskSigned(gCommuData.mSharedMasks.mCaughtBits, pokemon->mUnk_08) &&
+                !IsBitInMaskSigned(gCommuData.mSharedMasks.mShownBits, pokemon->mUnk_08)) {
                 s32 objectId = pokemon->mUnk_08;
                 objectId = (u16) objectId;
                 u32 bitIndex = objectId;
-                ShowLinkedPokemon_inline2(&gCommuData.mPlayerStatuses[commuData->GetAid()], bitIndex);
+                AddShownStatusBit(&gCommuData.mPlayerStatuses[commuData->GetAid()], bitIndex);
                 pokemon->SetActKind(pokemon->mStartActKind);
             }
         }

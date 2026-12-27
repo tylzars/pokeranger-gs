@@ -87,7 +87,7 @@ void CCaptureCircle::ComputeBounds() {
     obj->mBoundsHeight = y1 - y0;
 }
 
-static inline BOOL ContainsPoint_inline(s32 *bounds, struct Vec2 *point) {
+static inline BOOL RectValuesContainPoint(s32 *bounds, struct Vec2 *point) {
     if (point->mX >= bounds[0] && point->mX < bounds[0] + bounds[2] && point->mY >= bounds[1] &&
         point->mY < bounds[1] + bounds[3]) {
         return 1;
@@ -96,7 +96,7 @@ static inline BOOL ContainsPoint_inline(s32 *bounds, struct Vec2 *point) {
 }
 
 BOOL CCaptureCircle::ContainsPoint(struct Vec2 *point) {
-    if (!ContainsPoint_inline(&mBoundsLeft, point)) {
+    if (!RectValuesContainPoint(&mBoundsLeft, point)) {
         return FALSE;
     }
     s32 crossingCount = 0;

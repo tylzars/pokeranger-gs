@@ -248,7 +248,7 @@ void LookupNamedValueSyscall(s32 *args) {
 }
 
 // the object behind the handle that entries 17 to 22 of gSyscallPage0 are given
-struct IUnk02067768 {
+struct ScriptSyscallObject {
     virtual void func_v0() = 0;
     virtual void func_v1(void *a1, s32 a2) = 0;
     virtual void func_v2() = 0;
@@ -257,19 +257,19 @@ struct IUnk02067768 {
     virtual void func_v5() = 0;
 };
 
-void func_02067768(IUnk02067768 **args) {
+void func_02067768(ScriptSyscallObject **args) {
     (*args)->func_v0();
 }
 
-void func_02067780(IUnk02067768 **args, s32 argCount) {
+void func_02067780(ScriptSyscallObject **args, s32 argCount) {
     (*args)->func_v1(args + 1, argCount - 1);
 }
 
-void func_020677a8(IUnk02067768 **args) {
+void func_020677a8(ScriptSyscallObject **args) {
     (*args)->func_v2();
 }
 
-void func_020677c0(IUnk02067768 **args) {
+void func_020677c0(ScriptSyscallObject **args) {
     (*args)->func_v3();
 }
 
@@ -277,7 +277,7 @@ void func_020677d8(struct ScriptObjectCallArgs *args, s32 argCount) {
     args->mObject->func_v4(args->mFirstArg, &args->mOtherArgs, argCount - 2);
 }
 
-void func_02067800(IUnk02067768 **args) {
+void func_02067800(ScriptSyscallObject **args) {
     (*args)->func_v5();
 }
 

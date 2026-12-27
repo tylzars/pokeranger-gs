@@ -106,23 +106,24 @@ s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL is
     return ((UnkVirtuals *) this)->func_v38(seqKind);
 }
 
-static inline BOOL UpdateWarpPoints_inline(const RectS32 &a, const Vec2 &b) {
-    if (b.mX >= a.mX && b.mX < a.mX + a.mWidth && b.mY >= a.mY && b.mY < a.mY + a.mHeight) {
+static inline BOOL IsPointInRect(const RectS32 &rect, const Vec2 &point) {
+    if (point.mX >= rect.mX && point.mX < rect.mX + rect.mWidth && point.mY >= rect.mY &&
+        point.mY < rect.mY + rect.mHeight) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL UpdateWarpPoints_inline5(CActor *actor, s32 x, s32 y, s32 width, s32 height) {
+static inline BOOL IsActorInBox(CActor *actor, s32 x, s32 y, s32 width, s32 height) {
     RectS32 bounds;
     bounds.mX = x - width / 2;
     bounds.mY = y - height / 2;
     bounds.mWidth = width;
     bounds.mHeight = height;
-    return UpdateWarpPoints_inline(bounds, *actor->GetPosition());
+    return IsPointInRect(bounds, *actor->GetPosition());
 }
 
-static inline BOOL UpdateWarpPoints_inline2(s32 aid) {
+static inline BOOL HealPlayerGauge(s32 aid) {
     u8 maxGauge = gCommuData.mPlayers[aid].mPlayerState.mGauge[1];
     u8 gauge = gCommuData.mPlayers[aid].mPlayerState.mGauge[0];
     if (gauge >= maxGauge) {
@@ -137,7 +138,7 @@ static inline BOOL UpdateWarpPoints_inline2(s32 aid) {
     return TRUE;
 }
 
-static inline s32 UpdateWarpPoints_inline6(s32 finalSeqKind) {
+static inline s32 GetGoalRangeY(s32 finalSeqKind) {
     s32 rangeY = 0x30000;
     if (finalSeqKind == 2) {
         rangeY = 0x30000;
@@ -145,12 +146,12 @@ static inline s32 UpdateWarpPoints_inline6(s32 finalSeqKind) {
     return rangeY;
 }
 
-static inline BOOL UpdateWarpPoints_inline3(s32 a, u64 b) {
-    return (GetPlayerStatus(a)->mFlags & b) != 0;
+static inline BOOL HasPlayerStatusFlag(s32 aid, u64 flags) {
+    return (GetPlayerStatus(aid)->mFlags & flags) != 0;
 }
 
-static inline BOOL UpdateWarpPoints_inline4(s32 a) {
-    return a == 0;
+static inline BOOL IsExitOpen(s32 isExitBlocked) {
+    return isExitBlocked == 0;
 }
 
 void CCommuContext::ShowNormalUpperScreen(BOOL isImmediate) {}
@@ -171,11 +172,11 @@ void CCommuContext::UpdateWarpPoints(s32 a1) {
         h = (CCommuWarpPoint *) d.Next();
         switch (h->mTargetArea) {
             case (u8) COMMU_EXIT_START:
-                if (UpdateWarpPoints_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
+                if (IsActorInBox(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
                     g = TRUE;
                     s32 i = mHealFrames + a1;
                     if (i >= 60) {
-                        if (UpdateWarpPoints_inline2(b->GetAid())) {
+                        if (HealPlayerGauge(b->GetAid())) {
                             gSoundManager.StartSeqArc(0x1f7);
                         }
                         i = 0;
@@ -185,7 +186,7 @@ void CCommuContext::UpdateWarpPoints(s32 a1) {
                 break;
             case (u8) COMMU_EXIT_GOAL:
                 if (c == 0) {
-                    s32 k = UpdateWarpPoints_inline6(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalSeqKind);
+                    s32 k = GetGoalRangeY(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalSeqKind);
                     if (IsEveryPlayerNear(*h->GetPosition(), 0xa8000, k)) {
                         gCommuData.mIsTimerRunning = FALSE;
                         GetPlayerStatus(c)->mFlags |= 1ULL << 49;
@@ -193,10 +194,10 @@ void CCommuContext::UpdateWarpPoints(s32 a1) {
                 }
                 break;
             case (u8) COMMU_EXIT_LOCKED:
-                if (UpdateWarpPoints_inline3(c, 1ULL << 48)) {
-                    if (UpdateWarpPoints_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x20000)) {
+                if (HasPlayerStatusFlag(c, 1ULL << 48)) {
+                    if (IsActorInBox(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x20000)) {
                         g = TRUE;
-                        if (UpdateWarpPoints_inline4(mIsExitBlocked)) {
+                        if (IsExitOpen(mIsExitBlocked)) {
                             b->RequestAreaChange(h->mEntrance, 0);
                             f = TRUE;
                         }
@@ -204,9 +205,9 @@ void CCommuContext::UpdateWarpPoints(s32 a1) {
                 }
                 break;
             default:
-                if (UpdateWarpPoints_inline5(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
+                if (IsActorInBox(e, h->GetPosition()->mX, h->GetPosition()->mY, 0x20000, 0x18000)) {
                     g = TRUE;
-                    if (UpdateWarpPoints_inline4(mIsExitBlocked)) {
+                    if (IsExitOpen(mIsExitBlocked)) {
                         b->RequestAreaChange(h->mTargetArea, h->mEntrance);
                         f = TRUE;
                     }
@@ -268,7 +269,7 @@ static inline BOOL IsQuestStateSet() {
     return gCommuData.mQuestState != 0;
 }
 
-static inline BOOL HasSignalBit2() {
+static inline BOOL IsTimeUpSignaled() {
     return (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
 }
 
@@ -305,7 +306,7 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
     for (u32 i = 0; i < 4; i++) {
         CCommuPlayer *player = (CCommuPlayer *) GetActor(i);
         if (player != NULL && player->mEnabled) {
-            if (!IsQuestStateSet() || HasSignalBit2()) {
+            if (!IsQuestStateSet() || IsTimeUpSignaled()) {
                 if (i != aid) {
                     if (IsPlayerTextShown() && isQuestRunning) {
                         player->ShowText();

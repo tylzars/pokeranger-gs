@@ -149,7 +149,7 @@ void CFieldPlayer::UpdateActorAndTimers(s32 frames) {
     CFieldActor::Update(frames);
 }
 
-static inline s32 abs0210026c(s32 value) {
+static inline s32 AbsValueInline(s32 value) {
     return value < 0 ? -value : value;
 }
 inline void CFieldPlayer::StartInstantMove(s32 goalX, s32 goalY) {
@@ -219,7 +219,7 @@ void CFieldPlayer::MoveTowardPoint(FieldMapCollision *mapData, Vec2 *point, s32 
     if (animId == 2) {
         mMoveState = 1;
     }
-    if (abs0210026c(delta.mX) < 0xcc && abs0210026c(delta.mY) < 0xcc) {
+    if (AbsValueInline(delta.mX) < 0xcc && AbsValueInline(delta.mY) < 0xcc) {
         if (setsFacing != 0) {
             SetFacingAngle(direction);
         }

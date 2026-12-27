@@ -1020,8 +1020,8 @@ void CEnvEffMassEmitter::AdvanceFallingParticle(struct MassEmitterParticle *part
     sprite->mAlpha = 0;
 }
 
-static inline u16 rand02038bcc(s32 a) {
-    return MATH_Rand16_i(&gRandContext, a);
+static inline u16 RandInRange(s32 range) {
+    return MATH_Rand16_i(&gRandContext, range);
 }
 void CEnvEffMassEmitter::AdvanceConvergeState4(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite) {
     if (particle->mDelayTimer != 0) {
@@ -1050,7 +1050,7 @@ void CEnvEffMassEmitter::AdvanceConvergeState4(struct MassEmitterParticle *parti
         sprite->mPosition.mY = py + dz;
         if (particle->mTimer == 1) {
             if (sprite->mFade.Advance(0) == 1) {
-                particle->mDelayTimer = particle->mDelayMin + rand02038bcc(particle->mDelayRange);
+                particle->mDelayTimer = particle->mDelayMin + RandInRange(particle->mDelayRange);
                 particle->mTimer = 0;
             }
         } else {

@@ -113,18 +113,17 @@ struct SkyRectTriggerSyscallArgs {
     s32 mIndex, mCenterX, mCenterY, mWidth, mHeight, mIsInverted, mFunctionName;
 };
 
-static inline void AddSkyRectTriggerSyscall_inline(RectS32 *r, s32 x, s32 y, s32 w, s32 h) {
-    r->mX = x - (w >> 1);
-    r->mY = y - (h >> 1);
-    r->mWidth = w;
-    r->mHeight = h;
+static inline void SetCenteredRect(RectS32 *rect, s32 x, s32 y, s32 width, s32 height) {
+    rect->mX = x - (width >> 1);
+    rect->mY = y - (height >> 1);
+    rect->mWidth = width;
+    rect->mHeight = height;
 }
 
 s32 AddSkyRectTriggerSyscall(SkyRectTriggerSyscallArgs *args) {
     struct SkyRectTriggerSyscallArgs *triggerArgs = args;
     RectS32 rect;
-    AddSkyRectTriggerSyscall_inline(&rect, triggerArgs->mCenterX, triggerArgs->mCenterY, triggerArgs->mWidth,
-                                    triggerArgs->mHeight);
+    SetCenteredRect(&rect, triggerArgs->mCenterX, triggerArgs->mCenterY, triggerArgs->mWidth, triggerArgs->mHeight);
     gCurrentSkyContext->mAreaTriggers->AddRect(triggerArgs->mIndex, rect, triggerArgs->mIsInverted,
                                                triggerArgs->mFunctionName);
     return 0;
@@ -166,14 +165,13 @@ struct SkyCircleTriggerSyscallArgs {
     /* 14 */ s32 mFunctionName;
 };
 
-static inline void AddSkyCircleTriggerSyscall_inline(s32 triggerId, s32 centerX, s32 centerY, s32 centerZ, s32 radius,
-                                                     s32 scriptIndex) {
+static inline void AddAreaCircleTwin(s32 index, s32 x, s32 y, s32 z, s32 isInverted, s32 functionName) {
     struct Vec3 center;
 
-    center.x = centerX;
-    center.y = centerY;
-    center.z = centerZ;
-    gCurrentSkyContext->mAreaTriggers->AddCircle(triggerId, center, radius, scriptIndex);
+    center.x = x;
+    center.y = y;
+    center.z = z;
+    gCurrentSkyContext->mAreaTriggers->AddCircle(index, center, isInverted, functionName);
 }
 
 static inline void AddAreaCircle(s32 index, s32 x, s32 y, s32 z, BOOL isInverted, s32 functionName) {

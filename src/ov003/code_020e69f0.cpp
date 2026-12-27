@@ -72,9 +72,11 @@ CNCLRFile gChargePointNclr;
 
 typedef s32 (*FN)(...);
 
-static inline void LoadChargePointGraphics_inline(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
-                                                  s32 a6, s32 a7, u32 a8) {
-    AddCommandListTexImage(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+static inline void AddCommandListTexImageWrapper(struct CommandListWriter *list, s32 format, s32 texGen, s32 widthCode,
+                                                 s32 heightCode, s32 repeatMode, s32 flipMode, s32 isColor0Transparent,
+                                                 u32 address) {
+    AddCommandListTexImage(list, format, texGen, widthCode, heightCode, repeatMode, flipMode, isColor0Transparent,
+                           address);
 }
 
 void LoadChargePointGraphics(void) {
@@ -91,8 +93,8 @@ void LoadChargePointGraphics(void) {
     gChargePointGraphics.mTexturePalette = gPalettePool.CreatePalette(gChargePointNclr.mPaletteData, TRUE);
     InitCommandList(&writer, gChargePointCommandList, 0x80);
     texture = gChargePointGraphics.mTexture;
-    LoadChargePointGraphics_inline(&writer, texture->mFormat, 1, texture->mWidthCode, texture->mHeightCode, 0, 0,
-                                   texture->mUnk_08, (u16) texture->mVramKey * 0x8);
+    AddCommandListTexImageWrapper(&writer, texture->mFormat, 1, texture->mWidthCode, texture->mHeightCode, 0, 0,
+                                  texture->mUnk_08, (u16) texture->mVramKey * 0x8);
     palette = gChargePointGraphics.mTexturePalette;
     AddCommandListTexPalette(&writer, (u16) palette->mVramKey * 0x8, palette->mFormat);
     AddCommandListBegin(&writer, 1);

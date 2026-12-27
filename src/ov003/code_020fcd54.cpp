@@ -196,7 +196,7 @@ BOOL IsCaptureIntrusionIconFree(s32 *state) {
     return *state == CAPTURE_INTRUSION_ICON_HIDDEN;
 }
 
-static inline struct CommuPlayer *StartCaptureIntrusionIcon_inline(u8 aid) {
+static inline struct CommuPlayer *GetPlayerWrapper(u8 aid) {
     s32 playerAid = aid;
 
     return GetPlayer(playerAid);
@@ -215,7 +215,7 @@ void StartCaptureIntrusionIcon(CaptureIntrusionIcon *icon, s32 aid) {
     dataManager = (*&gCommuDataManager);
     ownAid = dataManager->GetAid();
     memberAid = icon->mAid;
-    if (StartCaptureIntrusionIcon_inline(memberAid)->mPlayerSex == 0) {
+    if (GetPlayerWrapper(memberAid)->mPlayerSex == 0) {
         usesFirstCell = TRUE;
     } else {
         usesFirstCell = FALSE;

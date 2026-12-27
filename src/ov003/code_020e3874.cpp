@@ -16,7 +16,7 @@
 #include "ov003/code_020f37b8.h"
 #include "main/code_0201071c.h"
 
-static inline CCapturePlayer *ExecCommand_inline(struct CapturePlayerManage *manage, s32 playerIndex) {
+static inline CCapturePlayer *FindPlayerByIndex(struct CapturePlayerManage *manage, s32 playerIndex) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = manage->mPlayers[i];
         if (player != NULL && player->mKind != 0 && playerIndex == player->mPlayerIndex) {
@@ -88,7 +88,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
             StartSeqArcIfOwn(0x163);
             return TRUE;
         case 0x84: {
-            CCapturePlayer *linkTarget = ExecCommand_inline(mPlayerManage, args->mBytes[0]);
+            CCapturePlayer *linkTarget = FindPlayerByIndex(mPlayerManage, args->mBytes[0]);
             if (mLinkedPlayer != NULL) {
                 return FALSE;
             }

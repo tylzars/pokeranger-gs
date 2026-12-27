@@ -72,11 +72,11 @@ void CFieldTargetObjectDoorCoupledWithSwitch::UpdateLocally(CFieldContext *conte
     CheckCoupledSwitches(context);
 }
 
-static inline s32 id020efa18(CFieldTargetObject *target, s32 index) {
+static inline s32 GetLinkedObjectIndex(CFieldTargetObject *target, s32 index) {
     return (&target->mPlacementValue2)[index];
 }
-static inline s32 base020efa18(CFieldTargetObjectManage *list) {
-    return list->mFirstObjectId;
+static inline s32 GetFirstObjectId(CFieldTargetObjectManage *manage) {
+    return manage->mFirstObjectId;
 }
 
 void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext *context) {
@@ -113,7 +113,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
                     object = CFieldTargetObjectManage::Next(&iterator);
                     if (object) {
                         s32 objectId = object->mUnk_08;
-                        if (objectId == id020efa18(obj, i) + base020efa18(manage)) {
+                        if (objectId == GetLinkedObjectIndex(obj, i) + GetFirstObjectId(manage)) {
                             if (object->IsOn() != 0) {
                                 onCount++;
                                 break;
@@ -136,7 +136,7 @@ void CFieldTargetObjectDoorCoupledWithSwitch::CheckCoupledSwitches(CFieldContext
         return;
     }
     do {
-        linkedSwitch = manage->FindActor(id020efa18(obj, j) + base020efa18(manage));
+        linkedSwitch = manage->FindActor(GetLinkedObjectIndex(obj, j) + GetFirstObjectId(manage));
         if (linkedSwitch) {
             linkedSwitch->TurnOff(-1);
         }

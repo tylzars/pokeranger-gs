@@ -61,8 +61,8 @@ void CFieldUpperMap::InitShownArea(s32 screenX, s32 screenY, s32 width, s32 heig
     mBuffer = new u16[mBufferEntryCount];
 }
 
-static inline s32 isDone02040ff8(s32 x) {
-    return x == 5;
+static inline s32 IsLoadStateLoaded(s32 loadState) {
+    return loadState == 5;
 }
 BOOL CFieldUpperMap::Load(s32 screen, s32 bgNo, s32 paletteNo) {
     s32 step;
@@ -74,13 +74,13 @@ BOOL CFieldUpperMap::Load(s32 screen, s32 bgNo, s32 paletteNo) {
             mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x234d, NULL);
             mLoadStep = 1;
         case 1:
-            if (!isDone02040ff8(mBgFiles.mCharFile.mFileLoadState)) {
+            if (!IsLoadStateLoaded(mBgFiles.mCharFile.mFileLoadState)) {
                 break;
             }
             mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x234c, NULL);
             mLoadStep = 2;
         case 2:
-            if (!isDone02040ff8(mBgFiles.mPaletteFile.mFileLoadState)) {
+            if (!IsLoadStateLoaded(mBgFiles.mPaletteFile.mFileLoadState)) {
                 break;
             }
             DC_StoreAll();

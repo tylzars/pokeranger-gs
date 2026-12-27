@@ -404,13 +404,13 @@ void CFieldTargetClearState::StartTargetClear(s32 needsSeveral) {
     mFadeLevel = 0;
 }
 
-static inline BOOL UpdateSingleClear_inline(CFieldPokemon *a) {
-    return a->mIsStateSuspended == FALSE;
+static inline BOOL IsStateRunning(CFieldPokemon *pokemon) {
+    return pokemon->mIsStateSuspended == FALSE;
 }
 
-static inline BOOL UpdateSingleClear_inline2(s32 a) {
-    return gEnvEffectManage.mCache.FinishTextureLoad(a) == TRUE &&
-           gEnvEffectManage.mCache.FinishPaletteLoad(a + 1) == TRUE;
+static inline BOOL FinishTextureAndPaletteLoad(s32 fileId) {
+    return gEnvEffectManage.mCache.FinishTextureLoad(fileId) == TRUE &&
+           gEnvEffectManage.mCache.FinishPaletteLoad(fileId + 1) == TRUE;
 }
 
 BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
@@ -427,7 +427,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
             mWork.mSavedSortOffsetY = mTargetObject->mSortOffsetY;
             mScriptNumber = mTargetObject->mParam->mClearScriptNumber;
             LoadClearScript(mScriptNumber);
-            if (UpdateSingleClear_inline(mPokemon[0]) == 1) {
+            if (IsStateRunning(mPokemon[0]) == 1) {
                 mPokemon[0]->mIsStateSuspended = TRUE;
             }
             InitSpots();
@@ -463,7 +463,7 @@ BOOL CFieldTargetClearState::UpdateSingleClear(CFieldContext *context) {
             }
             break;
         case TARGET_CLEAR_STEP_WAIT_TEXTURES:
-            if (UpdateSingleClear_inline2(gFieldMoveKindTextures[mTextureRowIndex].mTextureFile) == TRUE) {
+            if (FinishTextureAndPaletteLoad(gFieldMoveKindTextures[mTextureRowIndex].mTextureFile) == TRUE) {
                 mTextureRowIndex++;
                 mClearStep = TARGET_CLEAR_STEP_LOAD_TEXTURES;
             }
@@ -547,7 +547,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
             mScriptNumber = mTargetObject->mParam->mClearScriptNumber;
             LoadClearScript(mScriptNumber);
             for (i = 0; i < mPokemonCount; i++) {
-                if (UpdateSingleClear_inline(mPokemon[i]) == 1) {
+                if (IsStateRunning(mPokemon[i]) == 1) {
                     mPokemon[i]->mIsStateSuspended = TRUE;
                 }
             }
@@ -589,7 +589,7 @@ BOOL CFieldTargetClearState::UpdateGroupClear(CFieldContext *context) {
             }
             break;
         case TARGET_CLEAR_STEP_GROUP_WAIT_TEXTURES:
-            if (UpdateSingleClear_inline2(gFieldMoveKindTextures[mTextureRowIndex].mTextureFile) == TRUE) {
+            if (FinishTextureAndPaletteLoad(gFieldMoveKindTextures[mTextureRowIndex].mTextureFile) == TRUE) {
                 mTextureRowIndex++;
                 mClearStep = TARGET_CLEAR_STEP_GROUP_LOAD_TEXTURES;
             }
@@ -890,7 +890,7 @@ BOOL IsFileLoadPending(void) {
     return loader->mQueueReadIndex != loader->mQueueWriteIndex;
 }
 
-static inline void StartClearFade_inline(CFieldActor *actor, s32 sortOffsetY) {
+static inline void SetSortOffsetY(CFieldActor *actor, s32 sortOffsetY) {
     actor->mSortOffsetY = sortOffsetY;
 }
 
@@ -932,12 +932,12 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
                 gEnvEffectManage.mIsFadeOutRequested = TRUE;
                 *(s32 *) &gEnvEffectManage.mFadeRequestValue = 0x10;
                 mFadeSortOffsetY = 0x901;
-                StartClearFade_inline(mPokemon[0], mFadeSortOffsetY);
-                StartClearFade_inline(mEventActors[0], mFadeSortOffsetY);
+                SetSortOffsetY(mPokemon[0], mFadeSortOffsetY);
+                SetSortOffsetY(mEventActors[0], mFadeSortOffsetY);
                 if (mWork.mSavedSortOffsetY < 0) {
-                    StartClearFade_inline(mTargetObject, 0x881);
+                    SetSortOffsetY(mTargetObject, 0x881);
                 } else {
-                    StartClearFade_inline(mTargetObject, mFadeSortOffsetY);
+                    SetSortOffsetY(mTargetObject, mFadeSortOffsetY);
                 }
                 mIsOthersSwitchPending = TRUE;
             }
@@ -951,16 +951,16 @@ void CFieldTargetClearState::StartClearFade(s32 flags) {
                 mFadeSortOffsetY = 0x901;
                 for (i = 0; i < mPokemonCount; i++) {
                     if (mPokemon[i]) {
-                        StartClearFade_inline(mPokemon[i], mFadeSortOffsetY);
+                        SetSortOffsetY(mPokemon[i], mFadeSortOffsetY);
                     }
                     if (mEventActors[i]) {
-                        StartClearFade_inline(mEventActors[i], mFadeSortOffsetY);
+                        SetSortOffsetY(mEventActors[i], mFadeSortOffsetY);
                     }
                 }
                 if (mWork.mSavedSortOffsetY < 0) {
-                    StartClearFade_inline(mTargetObject, 0x881);
+                    SetSortOffsetY(mTargetObject, 0x881);
                 } else {
-                    StartClearFade_inline(mTargetObject, mFadeSortOffsetY);
+                    SetSortOffsetY(mTargetObject, mFadeSortOffsetY);
                 }
                 mUsesGroupEffectFade = TRUE;
             }
@@ -1042,9 +1042,9 @@ void CFieldTargetClearState::ResetWork() {
     mWork.mEffects.mShakeRequest = 0;
 }
 
-static inline void UpdatePokemonMoves_inline(Vec2 *r, const Vec2 *a, const Vec2 *b) {
-    r->mX = a->mX - b->mX;
-    r->mY = a->mY - b->mY;
+static inline void SubVec2IntoPtr(Vec2 *result, const Vec2 *left, const Vec2 *right) {
+    result->mX = left->mX - right->mX;
+    result->mY = left->mY - right->mY;
 }
 
 BOOL CFieldTargetClearState::UpdatePokemonMoves() {
@@ -1059,7 +1059,7 @@ BOOL CFieldTargetClearState::UpdatePokemonMoves() {
             struct Vec2 *position = pokemon->GetPosition();
             struct Vec2WithConstructors to(position);
             struct Vec2 delta;
-            UpdatePokemonMoves_inline(&delta, &pos, &to);
+            SubVec2IntoPtr(&delta, &pos, &to);
             if (delta.LengthSquared() < 0x1000) {
                 if (mPokemon[i]->IsMoveDone() == 1) {
                     mPokemon[i]->SetAnim(1, 0);
@@ -1718,8 +1718,8 @@ BOOL CFieldTargetClearState::UpdatePokemonExit() {
     return result;
 }
 
-static inline s32 SetOtherActorsEnabled_inline(CActor *item) {
-    return item->mUnk_08;
+static inline s32 GetObjectId(CActor *actor) {
+    return actor->mUnk_08;
 }
 
 void CFieldTargetClearState::SetOtherActorsEnabled(BOOL isEnabled) {
@@ -1731,7 +1731,7 @@ void CFieldTargetClearState::SetOtherActorsEnabled(BOOL isEnabled) {
         if (item) {
             s32 j;
             for (j = 0; j < mPokemonCount; j++) {
-                if (SetOtherActorsEnabled_inline(item) == mPokemon[j]->mUnk_08) {
+                if (GetObjectId(item) == mPokemon[j]->mUnk_08) {
                     break;
                 }
             }

@@ -176,7 +176,7 @@ void CCaptureCommandManage::ProcessFrame() {
     CopyData();
 }
 
-static inline CCapturePlayer *HandleLinePairs_inline(CCapturePlayer **players) {
+static inline CCapturePlayer *FindOwnPlayerInList(CCapturePlayer **players) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = players[i];
         if (player != NULL && player->mKind == 1) {
@@ -186,7 +186,7 @@ static inline CCapturePlayer *HandleLinePairs_inline(CCapturePlayer **players) {
     return NULL;
 }
 
-static inline CCapturePlayer *HandleLinePairs_inline2(CCapturePlayer **players, u32 playerIndex) {
+static inline CCapturePlayer *FindPlayerByIndexInList(CCapturePlayer **players, u32 playerIndex) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = players[i];
         if (player != NULL && player->mKind != 0 && playerIndex == player->mPlayerIndex) {
@@ -196,17 +196,17 @@ static inline CCapturePlayer *HandleLinePairs_inline2(CCapturePlayer **players, 
     return NULL;
 }
 
-static inline void HandleLinePairs_inline3(u8 a, u8 *b) {
+static inline void ListSetBits(u8 mask, u8 *indices) {
     for (u8 c = 0; c < 4; c++) {
-        if (a & (1 << c)) {
-            *b++ = c;
+        if (mask & (1 << c)) {
+            *indices++ = c;
         }
     }
 }
 
-static inline void HandleLinePairs_inline4(CCaptureCommandManage *commandManage, s32 playerIndex, s32 firstSerial,
-                                           s32 secondSerial, s32 firstIndex, s32 secondIndex, CCapturePlayer *first,
-                                           CCapturePlayer *second) {
+static inline void LinkOrClearLines(CCaptureCommandManage *commandManage, s32 playerIndex, s32 firstSerial,
+                                    s32 secondSerial, s32 firstIndex, s32 secondIndex, CCapturePlayer *first,
+                                    CCapturePlayer *second) {
     if (first->mLinkedPlayer == NULL && second->mLinkedPlayer == NULL) {
         if (first->mStylerLine.CLineBase::mPointCount != 0 && second->mStylerLine.CLineBase::mPointCount != 0 &&
             firstSerial == first->mLineSerial && secondSerial == second->mLineSerial) {
@@ -233,36 +233,36 @@ void CCaptureCommandManage::HandleLinePairs() {
         return;
     }
     CCapturePlayer **c = GetPlayerManage()->mPlayers;
-    CCapturePlayer *d = HandleLinePairs_inline(c);
+    CCapturePlayer *d = FindOwnPlayerInList(c);
     u8 f = mPendingTarget;
     u8 e = d->mPlayerIndex;
     if (f == 0) {
         return;
     }
-    HandleLinePairs_inline3(f & 0xf, b);
+    ListSetBits(f & 0xf, b);
     s32 i = b[0];
-    CCapturePlayer *g = HandleLinePairs_inline2(c, i);
+    CCapturePlayer *g = FindPlayerByIndexInList(c, i);
     s32 j = b[1];
-    CCapturePlayer *h = HandleLinePairs_inline2(c, j);
+    CCapturePlayer *h = FindPlayerByIndexInList(c, j);
     if (g == NULL || h == NULL) {
         return;
     }
-    HandleLinePairs_inline4(this, e, mFirstPairSerials & 7, (mFirstPairSerials >> 3) & 7, i, j, g, h);
+    LinkOrClearLines(this, e, mFirstPairSerials & 7, (mFirstPairSerials >> 3) & 7, i, j, g, h);
     u8 m = (f & 0xf0) >> 4;
     if (m == 0) {
         return;
     }
-    HandleLinePairs_inline3(m, b);
+    ListSetBits(m, b);
     s32 p = b[0];
-    CCapturePlayer *n = HandleLinePairs_inline2(c, p);
+    CCapturePlayer *n = FindPlayerByIndexInList(c, p);
     s32 q = b[1];
-    CCapturePlayer *o = HandleLinePairs_inline2(c, q);
+    CCapturePlayer *o = FindPlayerByIndexInList(c, q);
     if (n == NULL || o == NULL) {
         return;
     }
     s32 r = mSecondPairSerials & 7;
     s32 s = (mSecondPairSerials >> 3) & 7;
-    HandleLinePairs_inline4(this, e, r, s, p, q, n, o);
+    LinkOrClearLines(this, e, r, s, p, q, n, o);
 }
 
 struct CapturePlayerManage *GetPlayerManage(void) {

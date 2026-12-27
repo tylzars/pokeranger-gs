@@ -10,7 +10,7 @@
 
 const u8 gListedMacInverted[8] = {0xff, 0xf6, 0x40, 0xff, 0xff, 0xce, 0, 0};
 
-static inline s32 GetListedConsoleValueBody_inline(u8 *data) {
+static inline s32 PickListedValueByMac(u8 *data) {
     for (s32 i = 0; i < 6; i++, data++) {
         if (*data != 0) {
             return 0xf1;
@@ -35,12 +35,12 @@ s32 GetListedConsoleValueBody(void) {
     if (matchCount == 6 && ownerInfo.birthMonth == 1 && ownerInfo.birthDay == 1 && ownerInfo.nickNameLength == 0) {
         value = 0xfb;
     } else {
-        value = GetListedConsoleValueBody_inline(macAddress);
+        value = PickListedValueByMac(macAddress);
     }
     return value * 0xad;
 }
 
-static inline s32 GetUnlistedConsoleValueBody_inline(u8 *data) {
+static inline s32 PickUnlistedValueByMac(u8 *data) {
     for (s32 i = 0; i < 6; i++, data++) {
         if (*data != 0) {
             return 0xfb;
@@ -65,7 +65,7 @@ s32 GetUnlistedConsoleValueBody(void) {
     if (matchCount == 6 && ownerInfo.birthMonth == 1 && ownerInfo.birthDay == 1 && ownerInfo.nickNameLength == 0) {
         value = 0xf1;
     } else {
-        value = GetUnlistedConsoleValueBody_inline(macAddress);
+        value = PickUnlistedValueByMac(macAddress);
     }
     return value * 0xb3;
 }

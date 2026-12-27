@@ -2235,8 +2235,8 @@ void CircularDeque::Insert(struct CircularDequeIterator position, struct DequeMo
                 *dest = value;
             }
         }
-        AppendRange_inline(&buffer, position, End());
-        PrependRange_inline(&buffer, Begin(), position);
+        AppendRangeWrapper(&buffer, position, End());
+        PrependRangeWrapper(&buffer, Begin(), position);
         ClearCountWrapper(this);
         Swap(buffer);
         buffer.ReleaseTwin();

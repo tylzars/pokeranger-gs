@@ -244,8 +244,8 @@ void CCapturePichuSupportBigIcon::Reshow() {
     mState = 0xa;
 }
 
-static inline BOOL IsTapped_inline(s32 px, s32 py, s32 x, s32 y, s32 w, s32 h) {
-    if (px >= x && px < x + w && py >= y && py < y + h) {
+static inline BOOL BoxContainsXY(s32 x, s32 y, s32 left, s32 top, s32 width, s32 height) {
+    if (x >= left && x < left + width && y >= top && y < top + height) {
         return TRUE;
     }
     return FALSE;
@@ -269,7 +269,7 @@ BOOL CCapturePichuSupportBigIcon::IsTapped(Vec2 *center) {
         if (panel->mPressed != 0) {
             touchY = panel->mY << 0xc;
             touchX = panel->mX << 0xc;
-            isInside = IsTapped_inline(touchX, touchY, center->mX - 0x8000, center->mY - 0x10000, 0x20000, 0x30000);
+            isInside = BoxContainsXY(touchX, touchY, center->mX - 0x8000, center->mY - 0x10000, 0x20000, 0x30000);
             if (isInside == TRUE) {
                 return TRUE;
             }

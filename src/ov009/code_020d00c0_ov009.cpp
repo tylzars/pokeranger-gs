@@ -373,7 +373,7 @@ void CDictionaryScene::ShowListKind(s32 listKind) {
     }
 }
 
-static inline void UpdateListInput_inline(CDictionaryScene *scene) {
+static inline void RefreshList(CDictionaryScene *scene) {
     scene->BuildList(scene->mListKind);
     scene->mMenuManager.ResetScrollList(scene->mListedCount);
     for (s32 i = 0; i < 0x10; i++) {
@@ -394,7 +394,7 @@ s32 CDictionaryScene::UpdateListInput() {
         case 5:
             if (mListKind != 0) {
                 mListKind = 0;
-                UpdateListInput_inline(this);
+                RefreshList(this);
                 sound->StartSeqArc(0xf1);
                 ShowListKind(mListKind);
                 return -2;
@@ -403,7 +403,7 @@ s32 CDictionaryScene::UpdateListInput() {
         case 6:
             if (mListKind != 1) {
                 mListKind = 1;
-                UpdateListInput_inline(this);
+                RefreshList(this);
                 sound->StartSeqArc(0xf1);
                 ShowListKind(mListKind);
                 return -2;
@@ -412,7 +412,7 @@ s32 CDictionaryScene::UpdateListInput() {
         case 7:
             if (mListKind != 2) {
                 mListKind = 2;
-                UpdateListInput_inline(this);
+                RefreshList(this);
                 sound->StartSeqArc(0xf1);
                 ShowListKind(mListKind);
                 return -2;
@@ -443,7 +443,7 @@ s32 CDictionaryScene::UpdateListInput() {
         } else {
             mListKind--;
         }
-        UpdateListInput_inline(this);
+        RefreshList(this);
         sound->StartSeqArc(0xf1);
         ShowListKind(mListKind);
         return -2;
@@ -454,7 +454,7 @@ s32 CDictionaryScene::UpdateListInput() {
         } else {
             mListKind++;
         }
-        UpdateListInput_inline(this);
+        RefreshList(this);
         sound->StartSeqArc(0xf1);
         ShowListKind(mListKind);
         return -2;

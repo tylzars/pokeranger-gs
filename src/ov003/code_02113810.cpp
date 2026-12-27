@@ -54,8 +54,8 @@ void CSkyUpperFreeFlight::UploadScreenFiles() {
 
 CSkyUpperEventFlight::CSkyUpperEventFlight() {}
 
-static inline void setup02113940(CG2DCell *cell, ObjFiles *res) {
-    cell->mFiles = res;
+static inline void SetupMarkerCell(CG2DCell *cell, ObjFiles *files) {
+    cell->mFiles = files;
     cell->SetAnimation(0, 0x1000, 0);
 }
 s32 CSkyUpperEventFlight::LoadScreen() {
@@ -70,12 +70,12 @@ s32 CSkyUpperEventFlight::LoadScreen() {
             ClearMapRectsBySaveValues();
             UploadScreenFiles();
             mMarkers[0].mIsShown = TRUE;
-            setup02113940(&mMarkers[0].mCell, &mObjFiles[0]);
+            SetupMarkerCell(&mMarkers[0].mCell, &mObjFiles[0]);
             CSkyContext *context = gCurrentSkyContext;
             Vec2 firstPosition = context->mFirstMarkerPos;
             mMarkers[0].mPosition = firstPosition;
             for (s32 i = 0; i < 4; i++) {
-                setup02113940(&mMarkers[i + 3].mCell, &mObjFiles[2]);
+                SetupMarkerCell(&mMarkers[i + 3].mCell, &mObjFiles[2]);
                 Vec2 markerPosition = context->mMarkerPositions[i];
                 mMarkers[i + 3].mPosition = markerPosition;
                 if (mMarkers[i + 3].mPosition.mX > 0) {

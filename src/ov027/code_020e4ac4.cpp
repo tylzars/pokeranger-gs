@@ -60,8 +60,8 @@ void CircularDeque::InsertTwin(struct CircularDequeIterator position, struct Deq
                 *dest = value;
             }
         }
-        AppendRange_inline(&buffer, position, End());
-        PrependRange_inline(&buffer, Begin(), position);
+        AppendRangeWrapper(&buffer, position, End());
+        PrependRangeWrapper(&buffer, Begin(), position);
         ClearCountWrapper(this);
         Swap(buffer);
         buffer.ReleaseTwin();

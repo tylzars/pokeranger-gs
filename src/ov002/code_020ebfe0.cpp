@@ -69,8 +69,8 @@ void CFieldFollowTrail::ComputeNextPosition(struct Vec2 *position, struct Vec2 *
     outPosition->mY = nextPoint.mY;
 }
 
-static inline void AddPoint_inline(CFieldFollowTrail *trail, struct Vec2 *point, s32 i) {
-    Vec2 *slot = &trail->mPoints[i];
+static inline void StorePointAt(CFieldFollowTrail *trail, struct Vec2 *point, s32 index) {
+    Vec2 *slot = &trail->mPoints[index];
     slot->mX = point->mX;
     slot->mY = point->mY;
     trail->mPointCount++;
@@ -112,7 +112,7 @@ void CFieldFollowTrail::AddPoint(struct Vec2 *point) {
         return;
     }
     mFirstPointIndex = 0;
-    AddPoint_inline(this, point, mFirstPointIndex);
+    StorePointAt(this, point, mFirstPointIndex);
 }
 
 void CFieldFollowTrail::AdvanceNextPoint(struct Vec2 *position, struct Vec2 *goalPosition, struct Vec2 *outPoint) {
@@ -173,8 +173,8 @@ Vec2 *CFieldFollowTrail::GetActorPosition(CFieldActor *actor) {
     return actor->GetPosition();
 }
 
-static inline Vec2WithConstructors MoveTowardLeader_inline(const Vec2 &a, const Vec2 &b) {
-    return Vec2WithConstructors(a.mX - b.mX, a.mY - b.mY);
+static inline Vec2WithConstructors GetOffsetBetween(const Vec2 &goal, const Vec2 &position) {
+    return Vec2WithConstructors(goal.mX - position.mX, goal.mY - position.mY);
 }
 
 BOOL CFieldFollowTrail::MoveTowardLeader(CFieldActor *follower, s32 speed) {
@@ -184,7 +184,7 @@ BOOL CFieldFollowTrail::MoveTowardLeader(CFieldActor *follower, s32 speed) {
     destination.mX = leaderPosition.mX + mLeaderOffset.mX;
     destination.mY = leaderPosition.mY + mLeaderOffset.mY;
     Vec2 position = *GetActorPosition(follower);
-    Vec2WithConstructors remaining = MoveTowardLeader_inline(destination, position);
+    Vec2WithConstructors remaining = GetOffsetBetween(destination, position);
     if (remaining.mX == 0 && remaining.mY == 0) {
         mPointCount = 0;
         return TRUE;

@@ -53,7 +53,7 @@ void CCommuWaitingRoomState::Proc(CFieldContext *context, s32 frames) {
     }
 }
 
-static inline s32 UpdateWalk_inline(Vec3 *position) {
+static inline s32 IsInExitArea(Vec3 *position) {
     if (position->x >= 0xf0000 && position->x < 0x130000 && position->y >= 0x1d8000 && position->y < 0x1f0000) {
         return 1;
     }
@@ -103,7 +103,7 @@ s32 CCommuWaitingRoomState::UpdateWalk(CCommuWaitingRoomContext *context, CCommu
         }
         context->mIsStartAsked = FALSE;
     }
-    if (!UpdateWalk_inline((Vec3 *) player->GetPosition())) {
+    if (!IsInExitArea((Vec3 *) player->GetPosition())) {
         return 0;
     }
     StartExit(SCENE_ID_COMMU_WAITING_ROOM);

@@ -38,7 +38,7 @@ static inline BOOL IsPaletteFileLoaded(struct ObjFiles *files) {
     return files->mPaletteFile.mFileLoadState == 5;
 }
 
-static inline void UpdateSetup_inline2(struct ObjFiles *files) {
+static inline void FlushCharData(struct ObjFiles *files) {
     DC_FlushRange(files->mCharFile.GetRawData(), files->mCharFile.GetDataSize());
 }
 
@@ -86,7 +86,7 @@ BOOL PartyAssistMenu::UpdateSetup() {
     for (s32 i = 0; i < mItemCount; i++) {
         PartyAssistMenuItem *item = GetItem(i);
         s32 charOffset = i * 0xc0;
-        UpdateSetup_inline2(&item->mIconFiles);
+        FlushCharData(&item->mIconFiles);
         item->mIconFiles.UploadChars(0, 0, iconCharOffset + charOffset, 0);
         DC_FlushRange(item->mIconFiles.mPaletteFile.GetRawData(), 0x20);
         item->mIconFiles.UploadPalette(0, 0, (iconPaletteSlot + i) * 0x20, 0x20);
@@ -94,7 +94,7 @@ BOOL PartyAssistMenu::UpdateSetup() {
         item->mIconFiles.UnloadPaletteFile();
         item->mIconCell.mFiles = &item->mIconFiles;
         item->mIconCell.SetAnimation(0, 0x1000, 0);
-        UpdateSetup_inline2(&item->mAssistKindFiles);
+        FlushCharData(&item->mAssistKindFiles);
         item->mAssistKindFiles.UploadChars(0, 0, kindCharOffset + charOffset, 0);
         ((s32(*)(...)) DC_FlushRange)(item->mAssistKindFiles.mPaletteFile.GetRawData(), 0x20);
         item->mAssistKindFiles.UploadPalette(0, 0, kindPaletteSlot * 0x20, 0x40);
@@ -229,7 +229,7 @@ void PartyAssistMenu::CloseIfOpen() {
     Close();
 }
 
-static inline BOOL GetTouchedItem_inline(PartyAssistMenuItem *item, s32 touchX, s32 touchY) {
+static inline BOOL IsItemTouched(PartyAssistMenuItem *item, s32 touchX, s32 touchY) {
     s32 x = item->mX;
     s32 y = item->mY;
 
@@ -240,8 +240,7 @@ s32 PartyAssistMenu::GetTouchedItem(s32 touchX, s32 touchY) {
     touchX <<= 12;
     touchY <<= 12;
     for (s32 i = 0; i < mItemCount; i++) {
-        if (mItems[i].mIsUsable != FALSE && mItems[i].mSlideTimer == 0 &&
-            GetTouchedItem_inline(&mItems[i], touchX, touchY)) {
+        if (mItems[i].mIsUsable != FALSE && mItems[i].mSlideTimer == 0 && IsItemTouched(&mItems[i], touchX, touchY)) {
             if (mItems[i].mRechargeRatio < 0x1000) {
                 return i + PARTY_MENU_ITEM_RECHARGING;
             }

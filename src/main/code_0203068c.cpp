@@ -353,12 +353,12 @@ void InitAlphaRamp(const struct AlphaRampPreset *preset, struct AlphaRamp *ramp)
     ramp->mAlpha = 1;
 }
 
-static inline void neg02030e3c(struct AlphaRamp *ramp) {
+static inline void MakeLevelPerFrameNegative(struct AlphaRamp *ramp) {
     if (ramp->mLevelPerFrame > 0) {
         ramp->mLevelPerFrame = -ramp->mLevelPerFrame;
     }
 }
-static inline void pos02030e3c(struct AlphaRamp *ramp) {
+static inline void MakeLevelPerFramePositive(struct AlphaRamp *ramp) {
     if (ramp->mLevelPerFrame < 0) {
         ramp->mLevelPerFrame = -ramp->mLevelPerFrame;
     }
@@ -385,22 +385,22 @@ s32 AlphaRamp::Advance(s32 allowsZero) {
                 break;
             case ALPHA_RAMP_PULSE_START_RISING:
                 mMode = ALPHA_RAMP_PULSE_RISING;
-                pos02030e3c(this);
+                MakeLevelPerFramePositive(this);
             case ALPHA_RAMP_PULSE_RISING:
                 if (mLevel >= mGoalLevel) {
                     mLevel = mGoalLevel;
-                    neg02030e3c(this);
+                    MakeLevelPerFrameNegative(this);
                     mMode = ALPHA_RAMP_PULSE_FALLING;
                     reachedGoal = 1;
                 }
                 break;
             case ALPHA_RAMP_PULSE_START_FALLING:
                 mMode = ALPHA_RAMP_PULSE_FALLING;
-                neg02030e3c(this);
+                MakeLevelPerFrameNegative(this);
             case ALPHA_RAMP_PULSE_FALLING:
                 if (mLevel <= 0) {
                     mLevel = 1;
-                    pos02030e3c(this);
+                    MakeLevelPerFramePositive(this);
                     mMode = ALPHA_RAMP_PULSE_RISING;
                     reachedGoal = 1;
                 }

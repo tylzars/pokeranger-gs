@@ -309,7 +309,7 @@ void CCapturePokemon::UpdateHeightChange(s32 frames) {
     mHeightStep = 0;
 }
 
-static inline s32 GetAnimHeight_inline(CActor *actor) {
+static inline s32 GetAnimHeight(CActor *actor) {
     return actor->mAnimPlayer.mHeight;
 }
 
@@ -331,7 +331,7 @@ void CCapturePokemon::UpdateShadow(s32 frames) {
     if ((self->mFlags & CAPTURE_POKEMON_FLAG_SHADOW) != 0) {
         self->mShadowActor.Enable();
         if (self->mShadowActor.mEnabled != FALSE &&
-            self->mHeightMotion.mBaseHeight + self->mHeightMotion.mOffset + GetAnimHeight_inline(self) < 0x60000 &&
+            self->mHeightMotion.mBaseHeight + self->mHeightMotion.mOffset + GetAnimHeight(self) < 0x60000 &&
             IsLeavingScreen() == FALSE) {
             position = self->GetPosition();
             x = position->mX;
@@ -342,8 +342,7 @@ void CCapturePokemon::UpdateShadow(s32 frames) {
             shadow = &self->mShadowActor;
             shadowPos.mY = y + self->mAnimPlayer.mOffset.mY;
             shadow->SetPosition(&shadowPos);
-            headroom =
-                0x60000 - (self->mHeightMotion.mBaseHeight + self->mHeightMotion.mOffset + GetAnimHeight_inline(self));
+            headroom = 0x60000 - (self->mHeightMotion.mBaseHeight + self->mHeightMotion.mOffset + GetAnimHeight(self));
             baseScale = self->mPokeParam->mShadowScale * 0x1000 >> 6;
             share = (((s64) headroom * 0x1000) / 0x60000);
             scale = FX_Mul(baseScale, share);
@@ -982,7 +981,7 @@ void CCapturePokemon::RequestPokemonActorData(s32 fileId) {
     RequestActorData(manage, fileId, -1, mLoadFlags, 0, 0, 0, 0, 0, 0);
 }
 
-static inline Vec2 ApplyCaptureParam_inline(s32 x, s32 y) {
+static inline Vec2 MakeVector(s32 x, s32 y) {
     Vec2 result;
 
     result.mX = x;
@@ -990,7 +989,7 @@ static inline Vec2 ApplyCaptureParam_inline(s32 x, s32 y) {
     return result;
 }
 
-static inline void ApplyCaptureParam_inline2(CCapturePokemon *pokemon, Vec2 center, s32 radius) {
+static inline void SetHitCircleNoSpare(CCapturePokemon *pokemon, Vec2 center, s32 radius) {
     pokemon->mHitCircle.mX = center.mX;
     pokemon->mHitCircle.mY = center.mY;
     pokemon->mHitCircle.mRadius = radius;
@@ -1008,7 +1007,7 @@ void CCapturePokemon::ApplyCaptureParam(CapturePokemonParam *captureParam) {
         }
     }
     RequestPokemonActorData(captureParam->mActorNumber + 0x6b7);
-    ApplyCaptureParam_inline2(this, ApplyCaptureParam_inline(0, 0), captureParam->mHitDiameter >> 1 << 12);
+    SetHitCircleNoSpare(this, MakeVector(0, 0), captureParam->mHitDiameter >> 1 << 12);
     mHeightMotion.mBaseHeight = mCaptureParam->mBaseHeight << 12;
     for (s32 i = 0; i < 4; i++) {
         struct CaptureSkillSlot *slot = &mSkillSlots[i];
@@ -1341,7 +1340,7 @@ void CCapturePokemon::SpawnCaptureParticles() {
     mParticleTimer = 0x1e;
 }
 
-static inline CCapturePlayer *FinishCapture_inline() {
+static inline CCapturePlayer *FindOwnPlayer() {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *player = gCapturePlayerManage->mPlayers[i];
 
@@ -1355,7 +1354,7 @@ static inline CCapturePlayer *FinishCapture_inline() {
 void CCapturePokemon::FinishCapture() {
     CCaptureContext *context;
 
-    FinishCapture_inline()->OnPokemonCaptured(this);
+    FindOwnPlayer()->OnPokemonCaptured(this);
     context = gCurrentCaptureContext;
     if (context->IsSinglePlay()) {
         context->AddBrowserPokemon(mPokemonId);

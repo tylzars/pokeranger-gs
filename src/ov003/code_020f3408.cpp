@@ -208,7 +208,7 @@ Vec2WithConstructors gCapturePokemonPositions[36] = {
     Vec2WithConstructors(0x80000, 0x48000), Vec2WithConstructors(0x80000, 0x78000),
 };
 
-static inline CCapturePokemon *AddEntryPokemon_inline() {
+static inline CCapturePokemon *FindFreePokemon() {
     CCapturePokemon *found = NULL;
 
     for (s32 i = 0; i < gCapturePokemonPoolCount; i++) {
@@ -230,7 +230,7 @@ CCapturePokemon *CCapturePokemonManage::AddEntryPokemon(s32 index, s32 count, Ca
     s32 i;
     s32 positionIndex;
 
-    freeActor = AddEntryPokemon_inline();
+    freeActor = FindFreePokemon();
     pokemon = (CCapturePokemon *) CActorManage::AddActor(freeActor, FALSE);
     pokemon->InitPokemon();
     pokemon->mPokemonId = entry->mPokemonId;
