@@ -99,7 +99,7 @@ void CCaptureCommandManage::StorePokemonRecords() {
     mPendingCommand = 0;
     for (j = 0; j < 4; j++) {
     }
-    if (IsCaptureHost() != NULL) {
+    if (IsCaptureHost()) {
         if (context->mState == CAPTURE_STATE_REWARD) {
             return;
         }
@@ -503,7 +503,7 @@ void CCaptureCommandManage::StoreSkillHit(s32 pokemonIndex, s32 power, s32 statu
 void CCaptureCommandManage::StartDelayedHit(s32 pokemonIndex, s32 ratio) {
     CCapturePokemon *pokemon;
 
-    if (IsCaptureHost() == NULL) {
+    if (IsCaptureHost() == FALSE) {
         return;
     }
     pokemon = GetPokemonManage()->func_ov003_020f3408(pokemonIndex);

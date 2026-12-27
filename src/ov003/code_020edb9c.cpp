@@ -316,8 +316,8 @@ void CCapturePokemon::UpdateHeightChange(s32 frames) {
     mUnk_238 = 0;
 }
 
-static inline s32 UpdateShadow_inline(CCapturePokemon *a0) {
-    return a0->mAnimPlayer.mHeight;
+static inline s32 GetAnimHeight_inline(CActor *actor) {
+    return actor->mAnimPlayer.mHeight;
 }
 
 void CCapturePokemon::UpdateShadow(s32 frames) {
@@ -338,7 +338,7 @@ void CCapturePokemon::UpdateShadow(s32 frames) {
     if ((self->mUnk_212 & 1) != 0) {
         self->mUnk_2e10.Enable();
         if (self->mUnk_2e10.mEnabled != FALSE &&
-            self->mHeightMotion.mBaseHeight + self->mHeightMotion.mOffset + UpdateShadow_inline(self) < 0x60000 &&
+            self->mHeightMotion.mBaseHeight + self->mHeightMotion.mOffset + GetAnimHeight_inline(self) < 0x60000 &&
             func_ov003_020f72f4() == 0) {
             position = self->GetPosition();
             x = position->mX;
@@ -350,7 +350,7 @@ void CCapturePokemon::UpdateShadow(s32 frames) {
             shadowPos.mY = y + self->mAnimPlayer.mOffset.mY;
             shadow->SetPosition(&shadowPos);
             headroom =
-                0x60000 - (self->mHeightMotion.mBaseHeight + self->mHeightMotion.mOffset + UpdateShadow_inline(self));
+                0x60000 - (self->mHeightMotion.mBaseHeight + self->mHeightMotion.mOffset + GetAnimHeight_inline(self));
             baseScale = self->mUnk_24c->mShadowScale * 0x1000 >> 6;
             share = (((s64) headroom * 0x1000) / 0x60000);
             scale = FX_Mul(baseScale, share);

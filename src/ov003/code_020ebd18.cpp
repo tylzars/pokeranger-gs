@@ -97,8 +97,8 @@ void CapturePartyAssistManage::Update(s32 frames) {
     UpdateShadow(frames);
 }
 
-static inline s32 UpdateShadow_inline(CActor *a0) {
-    return a0->mAnimPlayer.mHeight;
+static inline s32 GetAnimHeight_inline(CActor *actor) {
+    return actor->mAnimPlayer.mHeight;
 }
 
 void CapturePartyAssistManage::UpdateShadow(s32 frames) {
@@ -141,7 +141,7 @@ void CapturePartyAssistManage::UpdateShadow(s32 frames) {
     }
     shownActor = actor;
     shownActor->GetPosition();
-    if (actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset + UpdateShadow_inline(actor) < 0x60000) {
+    if (actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset + GetAnimHeight_inline(actor) < 0x60000) {
         positionActor = actor;
         position = positionActor->GetPosition();
         x = position->mX;
@@ -153,7 +153,7 @@ void CapturePartyAssistManage::UpdateShadow(s32 frames) {
         placedShadow = mShadow;
         placedShadow->SetPosition(&shadowPos);
         headroom =
-            0x60000 - (actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset + UpdateShadow_inline(actor));
+            0x60000 - (actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset + GetAnimHeight_inline(actor));
         baseScale = mCurrentAssist->mPokeParam->mShadowScale * 0x1000 >> 6;
         share = (((s64) headroom * 0x1000) / 0x60000);
         scale = FX_Mul(baseScale, share);
