@@ -77,11 +77,11 @@ s32 CNCLRFile::func_v2() {
     return 0;
 }
 
-s32 CNCLRFile::func_0200d3f4() {
+u8 *CNCLRFile::func_0200d3f4() {
     NNSG2dPaletteData *v1;
 
     v1 = mUnk_18;
-    return v1 ? (s32) v1->mRawData : 0;
+    return v1 ? (u8 *) v1->mRawData : 0;
 }
 
 s32 CNCLRFile::func_0200d408() {

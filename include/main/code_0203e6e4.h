@@ -1445,5 +1445,5 @@ public:
 extern class CRenderer data_020ab4a0;
 
 void func_0203e6e4(s32 a0);
-s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3);
+s32 func_0203e714(s32 a0, void **a1, void **a2, s32 a3);
 class CFieldCaptureLine;

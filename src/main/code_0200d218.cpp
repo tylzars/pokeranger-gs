@@ -76,11 +76,11 @@ s32 CNCGRFile::func_v2() {
     return 0;
 }
 
-s32 CNCGRFile::func_0200d2e4() {
+u8 *CNCGRFile::func_0200d2e4() {
     NNSG2dCharacterData *v1;
 
     v1 = mUnk_18;
-    return v1 ? (s32) v1->mRawData : 0;
+    return v1 ? (u8 *) v1->mRawData : 0;
 }
 
 s32 CNCGRFile::func_0200d2f8() {

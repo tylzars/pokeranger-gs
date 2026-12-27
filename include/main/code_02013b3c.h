@@ -90,7 +90,7 @@ public:
     CMenuComponent *func_0201a5cc(s32 a1, s32 a2);
     CMenuComponent *func_0201a5f8(s32 a1);
     s32 func_0201a644(u32 a1);
-    CMenuComponent *func_0201a694(s32 a1);
+    class CMenuLabel *func_0201a694(s32 a1);
     void func_0201a6e0(s32 a1);
 
     /* 00 */ CBinaryFile mUnk_00;

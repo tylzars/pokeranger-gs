@@ -39,7 +39,7 @@ public:
     s32 func_0200d218(NNSG2dCharacterData **a1);
     virtual ~CNCGRFile();
     virtual s32 func_v2();
-    s32 func_0200d2e4();
+    u8 *func_0200d2e4();
     s32 func_0200d2f8();
 
     /* 18 */ NNSG2dCharacterData *mUnk_18;
@@ -53,7 +53,7 @@ public:
     s32 func_0200d31c(NNSG2dPaletteData **a1);
     virtual ~CNCLRFile();
     virtual s32 func_v2();
-    s32 func_0200d3f4();
+    u8 *func_0200d3f4();
     s32 func_0200d408();
 
     /* 18 */ NNSG2dPaletteData *mUnk_18;

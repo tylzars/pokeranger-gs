@@ -56,7 +56,7 @@ void CSignMemoWindow::func_ov030_020d5384() {
     s32 v1;
 
     v1 = mUnk_cc8 << 5;
-    NNS_GfdRegisterNewVramTransferTask(0xe, v1, (void *) mUnk_cd4.mUnk_1c.func_0200d3f4(), 0x20);
+    NNS_GfdRegisterNewVramTransferTask(0xe, v1, mUnk_cd4.mUnk_1c.func_0200d3f4(), 0x20);
 }
 
 CSignListScene::CSignListScene() {}

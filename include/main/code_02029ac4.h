@@ -86,14 +86,14 @@ struct Unkov003_02102004 {
     ~Unkov003_02102004();
     void func_ov003_02102004(s32 a1);
     void func_ov003_02102180(s32 a1, s32 a2, s32 a3);
-    void func_ov003_021021f4(s32 a1, s32 a2);
+    void func_ov003_021021f4(const u8 *a1, s32 a2);
     void func_ov003_02102218(struct Unkov003_02102218B *a1, s32 a2);
     void func_ov003_02102248();
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ union PaletteColor *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ const u8 *mUnk_0c;
     /* 10 */ union PaletteColor mUnk_10[0x10];
     /* 30 */ union PaletteColor mUnk_30[0x10];
     /* 50 */ s32 mUnk_50;

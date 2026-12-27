@@ -73,7 +73,7 @@ extern "C" char SDK_OVERLAY_OV004_ID[];
 
 extern "C" char SDK_OVERLAY_OV004_ID[];
 
-s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3) {
+s32 func_0203e714(s32 a0, void **a1, void **a2, s32 a3) {
     s32 v1;
     s32 v3;
     s32 v4;
@@ -121,8 +121,8 @@ s32 func_0203e714(s32 a0, s32 *a1, s32 *a2, s32 a3) {
         }
         v4 = (s32) OS_GetArenaHi((OSArenaId) 0) & ~0xf;
     }
-    *a1 = v3;
-    *a2 = v4;
+    *a1 = (void *) v3;
+    *a2 = (void *) v4;
     return v3;
 }
 

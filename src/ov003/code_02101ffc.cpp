@@ -127,7 +127,7 @@ void Unkov003_02102004::func_ov003_02102180(s32 a1, s32 a2, s32 a3) {
     v1 = mUnk_00;
     if ((v1 & 1) == 0) {
         mUnk_00 = v1 | 1;
-        MIi_CpuCopy16((void *) (mUnk_0c + (a1 << 5)), mUnk_30, 0x20);
+        MIi_CpuCopy16(mUnk_0c + (a1 << 5), mUnk_30, 0x20);
     } else {
         MIi_CpuCopy16(mUnk_10, mUnk_30, 0x20);
     }
@@ -137,7 +137,7 @@ void Unkov003_02102004::func_ov003_02102180(s32 a1, s32 a2, s32 a3) {
     mUnk_54 = a3;
 }
 
-void Unkov003_02102004::func_ov003_021021f4(s32 a1, s32 a2) {
+void Unkov003_02102004::func_ov003_021021f4(const u8 *a1, s32 a2) {
     mUnk_58 = 1;
     mUnk_00 = 0;
     mUnk_04 = a2 << 5;
@@ -148,7 +148,7 @@ void Unkov003_02102004::func_ov003_021021f4(s32 a1, s32 a2) {
 struct Unkov003_02102218B {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ const u8 *mUnk_08;
 };
 
 void Unkov003_02102004::func_ov003_02102218(Unkov003_02102218B *a1, s32 a2) {

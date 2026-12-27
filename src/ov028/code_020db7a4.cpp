@@ -337,7 +337,7 @@ void Unkov028_020db9d8::func_ov028_020dbfbc() {
 }
 
 void Unkov028_020db9d8::func_ov028_020dc1f0() {
-    s32 v1;
+    u8 *v1;
     u16 *v2;
     s32 v3;
 
@@ -348,7 +348,7 @@ void Unkov028_020db9d8::func_ov028_020dc1f0() {
     mUnk_234.func_0200a8b8(&mUnk_234.mUnk_20, (mUnk_00 & 4) != 0 ? 0x2574 : 0x2575, 0);
     DC_StoreAll();
     v1 = mUnk_234.mUnk_3c.func_0200d3f4();
-    MIi_CpuCopy16((const void *) (v1 + 0x60), (void *) (v1 + 0x20), 0x20);
+    MIi_CpuCopy16(v1 + 0x60, v1 + 0x20, 0x20);
     v2 = mUnk_234.mUnk_20.func_0200d52c();
     for (v3 = 0; v3 < 0x300; v3++) {
         if (v2[v3] != 0) {
