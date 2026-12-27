@@ -91,10 +91,10 @@ s32 func_0200fbcc(struct Unk0200fbcc *a0, struct Unk02003040B **a1, struct Unk02
         if (a4 & entries[i].mUnk_00) {
             CActorG2dCell *cell = cells;
             cells = cells + entries[i].mUnk_08;
-            s32 data = (s32) func_0201025c(a1, base + (s32) i);
+            s32 *data = (s32 *) func_0201025c(a1, base + (s32) i);
             if (data != 0) {
                 u16 *bank;
-                ((struct Unk02010668 *) a0)->func_0200edb8((s32 *) data, (struct Unk0200bb78 **) cells);
+                ((struct Unk02010668 *) a0)->func_0200edb8(data, (struct Unk0200bb78 **) cells);
                 UnpackCellBankFile(cells, (NNSG2dCellDataBank **) &bank);
                 func_0200fbcc_inline(&a0->mUnk_24[n], a6[entries[n].mUnk_04], *bank, a3, (a5 & 0x40) != 0);
                 if (a5 & 0x40) {
