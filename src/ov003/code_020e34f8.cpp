@@ -70,18 +70,18 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     union CaptureCommandArgs *args;
     s32 assistCount;
     CapturePartyAssist *firstAssist;
-    struct CapturePartyAssistManage *assistManage2;
-    s32 assistCount2;
-    CapturePartyAssist *firstAssist2;
+    struct CapturePartyAssistManage *powerAssistManage;
+    s32 powerAssistCount;
+    CapturePartyAssist *powerAssist;
     BOOL isPartnerAssist;
     s32 prevState;
     s32 newState;
     CCapturePlayer *linkedPlayer;
     CActor *actor;
-    struct CapturePartyAssistManage *assistManage3;
-    s32 assistCount3;
+    struct CapturePartyAssistManage *boostAssistManage;
+    s32 boostAssistCount;
     CapturePartyAssist *checkedAssist;
-    CapturePartyAssist *firstAssist3;
+    CapturePartyAssist *boostedAssist;
     union CaptureCommandArgs argData;
 
     if (record->mCommand != 0) {
@@ -102,10 +102,10 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
             assistCount = assistManage->mAssistCount;
             firstAssist = assistCount <= 0 ? NULL : assistManage->mAssists;
             argData.mHalves[0] = firstAssist->mSkillIndex;
-            assistManage2 = mAssistManage;
-            assistCount2 = assistManage2->mAssistCount;
-            firstAssist2 = assistCount2 <= 0 ? NULL : assistManage2->mAssists;
-            argData.mHalves[1] = firstAssist2->mPower;
+            powerAssistManage = mAssistManage;
+            powerAssistCount = powerAssistManage->mAssistCount;
+            powerAssist = powerAssistCount <= 0 ? NULL : powerAssistManage->mAssists;
+            argData.mHalves[1] = powerAssist->mPower;
             isPartnerAssist = (record->mAssistSerialBits & 4) != 0;
             argData.mBytes[4] = isPartnerAssist;
             argData.mBytes[5] = 1;
@@ -147,14 +147,14 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     if (mContext->IsSinglePlay()) {
         return;
     }
-    if (!((record->mDeltaStateBits & 0x80) != 0) || !((assistManage3 = mAssistManage))) {
+    if (!((record->mDeltaStateBits & 0x80) != 0) || !((boostAssistManage = mAssistManage))) {
         return;
     }
-    assistCount3 = assistManage3->mAssistCount;
-    checkedAssist = assistCount3 <= 0 ? NULL : assistManage3->mAssists;
+    boostAssistCount = boostAssistManage->mAssistCount;
+    checkedAssist = boostAssistCount <= 0 ? NULL : boostAssistManage->mAssists;
     if (!checkedAssist) {
         return;
     }
-    firstAssist3 = assistCount3 <= 0 ? NULL : assistManage3->mAssists;
-    firstAssist3->BoostSkill();
+    boostedAssist = boostAssistCount <= 0 ? NULL : boostAssistManage->mAssists;
+    boostedAssist->BoostSkill();
 }

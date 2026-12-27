@@ -876,14 +876,14 @@ void CNameEntryScene::StoreName() {
 
     if (mNameChars[0].mX == -1) {
         if (gSaveData.GetPlayerSex() == 0) {
-            struct DefaultNameChars defaultName0 = {1, 1, 1, 5, 28, 8};
+            struct DefaultNameChars firstSexName = {1, 1, 1, 5, 28, 8};
             for (s32 i = 0; i < 3; i++) {
-                SetNameChar(i, defaultName0.mValues[i], defaultName0.mValues[i + 3]);
+                SetNameChar(i, firstSexName.mValues[i], firstSexName.mValues[i + 3]);
             }
         } else {
-            struct DefaultNameChars defaultName1 = {1, 1, 1, 19, 5, 19};
+            struct DefaultNameChars secondSexName = {1, 1, 1, 19, 5, 19};
             for (s32 i = 0; i < 3; i++) {
-                SetNameChar(i, defaultName1.mValues[i], defaultName1.mValues[i + 3]);
+                SetNameChar(i, secondSexName.mValues[i], secondSexName.mValues[i + 3]);
             }
         }
         mNameLength = 3;

@@ -8,14 +8,14 @@
 #include "main/code_02093c98.h"
 
 struct CatchRecord *FindActiveCatch(ThrowState *state, UnwindInfo *info) {
-    UnwindWalk b4;
-    s32 b0;
+    UnwindWalk walk;
+    s32 recordOffset;
     struct CatchRecord *record;
     s32 actionCode;
 
-    b4.mInfo = *info;
-    b4.mState = *state;
-    for (actionCode = GetCurrentCode(&b4);; actionCode = StepUnwindWalk(&b4)) {
+    walk.mInfo = *info;
+    walk.mState = *state;
+    for (actionCode = GetCurrentCode(&walk);; actionCode = StepUnwindWalk(&walk)) {
         switch (actionCode) {
             case 13:
                 break;
@@ -43,8 +43,8 @@ struct CatchRecord *FindActiveCatch(ThrowState *state, UnwindInfo *info) {
         }
         break;
     }
-    ReadSignedVariableLengthValue(b4.mInfo.mAction + 1, &b0);
-    record = (struct CatchRecord *) (b4.mState.mFramePointer + b0);
+    ReadSignedVariableLengthValue(walk.mInfo.mAction + 1, &recordOffset);
+    record = (struct CatchRecord *) (walk.mState.mFramePointer + recordOffset);
     state->mTypeName = record->mTypeName;
     state->mObject = record->mObject;
     state->mDestructor = NULL;
@@ -53,14 +53,14 @@ struct CatchRecord *FindActiveCatch(ThrowState *state, UnwindInfo *info) {
 }
 
 s32 IsTypeListed(u8 *typeName, struct ExceptionSpec *spec) {
-    struct TypeMatch b0;
+    struct TypeMatch match;
     struct PackedTypeName *cursor;
 
     cursor = spec->mTypes;
     for (u32 i = 0; i < spec->mTypeCount; i++) {
-        b0.mTypeName = (u8 *) (cursor->mTypeNameByte0 | (cursor->mTypeNameByte1 << 8) |
-                               (cursor->mTypeNameByte2 << 0x10) | (cursor->mTypeNameByte3 << 0x18));
-        if (MatchEncodedTypeStrings(typeName, b0.mTypeName, &b0.mOffset)) {
+        match.mTypeName = (u8 *) (cursor->mTypeNameByte0 | (cursor->mTypeNameByte1 << 8) |
+                                  (cursor->mTypeNameByte2 << 0x10) | (cursor->mTypeNameByte3 << 0x18));
+        if (MatchEncodedTypeStrings(typeName, match.mTypeName, &match.mOffset)) {
             return TRUE;
         }
         cursor++;
@@ -83,8 +83,8 @@ void EnterUnexpectedBlock(ThrowState *state, UnwindInfo *info, struct ExceptionS
 
 u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset) {
     u8 *action;
-    struct CatchBlock b10;
-    struct ExceptionSpec b0;
+    struct CatchBlock clause;
+    struct ExceptionSpec spec;
     UnwindWalk walk;
     s32 actionCode;
 
@@ -94,20 +94,20 @@ u8 *FindMatchingCatch(ThrowState *state, UnwindInfo *info, u32 *baseOffset) {
         switch (actionCode) {
             case 12:
                 action = walk.mInfo.mAction;
-                b10.mTypeName = action[1] | (action[2] << 8) | (action[3] << 0x10) | (action[4] << 0x18);
-                ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(action + 5, &b10.mCodeOffset),
-                                              &b10.mRecordOffset);
-                if (!MatchEncodedTypeStrings(state->mTypeName, (const u8 *) b10.mTypeName, baseOffset)) {
+                clause.mTypeName = action[1] | (action[2] << 8) | (action[3] << 0x10) | (action[4] << 0x18);
+                ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(action + 5, &clause.mCodeOffset),
+                                              &clause.mRecordOffset);
+                if (!MatchEncodedTypeStrings(state->mTypeName, (const u8 *) clause.mTypeName, baseOffset)) {
                     continue;
                 }
                 break;
             case 15:
-                b0.mTypes = (struct PackedTypeName *) ReadSignedVariableLengthValue(
+                spec.mTypes = (struct PackedTypeName *) ReadSignedVariableLengthValue(
                     ReadUnsignedVariableLengthValue(
-                        ReadUnsignedVariableLengthValue(walk.mInfo.mAction + 1, &b0.mTypeCount), &b0.mCodeOffset),
-                    &b0.mRecordOffset);
-                if (!IsTypeListed((u8 *) state->mTypeName, &b0)) {
-                    EnterUnexpectedBlock(state, info, &b0, walk.mInfo.mAction);
+                        ReadUnsignedVariableLengthValue(walk.mInfo.mAction + 1, &spec.mTypeCount), &spec.mCodeOffset),
+                    &spec.mRecordOffset);
+                if (!IsTypeListed((u8 *) state->mTypeName, &spec)) {
+                    EnterUnexpectedBlock(state, info, &spec, walk.mInfo.mAction);
                 }
                 continue;
             case 0:

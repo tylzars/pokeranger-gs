@@ -5,31 +5,31 @@ void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBl
                                   u32 size, u16 direction) {
     NNSiFndExpHeapMBlockHead *prev;
     NNSiFndExpHeapMBlockHead *usedBlock;
-    NNSiMemRegion b16;
-    NNSiMemRegion b8;
-    NNSiMemRegion b0;
+    NNSiMemRegion frontRegion;
+    NNSiMemRegion rearRegion;
+    NNSiMemRegion usedRegion;
 
-    GetRegionOfMBlock(&b16, freeBlock);
-    b8.mEnd = b16.mEnd;
-    b8.mStart = (void *) (size + (u32) mblock);
-    b16.mEnd = (void *) ((u32) mblock - 0x10);
+    GetRegionOfMBlock(&frontRegion, freeBlock);
+    rearRegion.mEnd = frontRegion.mEnd;
+    rearRegion.mStart = (void *) (size + (u32) mblock);
+    frontRegion.mEnd = (void *) ((u32) mblock - 0x10);
     prev = RemoveMBlock(&expHeap->mMbFreeList, freeBlock);
-    if ((u32) b16.mEnd - (u32) b16.mStart < 0x14) {
-        b16.mEnd = b16.mStart;
+    if ((u32) frontRegion.mEnd - (u32) frontRegion.mStart < 0x14) {
+        frontRegion.mEnd = frontRegion.mStart;
     } else {
-        prev = InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&b16, 0x4652), prev);
+        prev = InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&frontRegion, 0x4652), prev);
     }
-    if ((u32) b8.mEnd - (u32) b8.mStart < 0x14) {
-        b8.mStart = b8.mEnd;
+    if ((u32) rearRegion.mEnd - (u32) rearRegion.mStart < 0x14) {
+        rearRegion.mStart = rearRegion.mEnd;
     } else {
-        InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&b8, 0x4652), prev);
+        InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&rearRegion, 0x4652), prev);
     }
-    ClearMemoryIfRequested((NNSiFndHeapHead *) expHeap - 1, b16.mEnd, b8.mStart - b16.mEnd);
-    b0.mStart = (void *) ((u32) mblock - 0x10);
-    b0.mEnd = b8.mStart;
-    usedBlock = InitMBlock(&b0, 0x5544);
+    ClearMemoryIfRequested((NNSiFndHeapHead *) expHeap - 1, frontRegion.mEnd, rearRegion.mStart - frontRegion.mEnd);
+    usedRegion.mStart = (void *) ((u32) mblock - 0x10);
+    usedRegion.mEnd = rearRegion.mStart;
+    usedBlock = InitMBlock(&usedRegion, 0x5544);
     SetBitField(&usedBlock->mAttribute, 15, 1, direction);
-    SetBitField(&usedBlock->mAttribute, 8, 7, (u16) ((u32) usedBlock - (u32) b16.mEnd));
+    SetBitField(&usedBlock->mAttribute, 8, 7, (u16) ((u32) usedBlock - (u32) frontRegion.mEnd));
     SetBitField(&usedBlock->mAttribute, 0, 8, (u8) expHeap->mGroupID);
     InsertMBlock(&expHeap->mMbUsedList, usedBlock, expHeap->mMbUsedList.mTail);
     return mblock;

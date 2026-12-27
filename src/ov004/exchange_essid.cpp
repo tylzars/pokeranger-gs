@@ -2170,133 +2170,145 @@ s32 ExpandKeyReversedWithTables(u32 *words, struct KeyBytes *key, s32 keyBits) {
 }
 
 void TransformBlock(const u32 *keyWords, s32 lastGroup, const u8 *input, u8 *output) {
-    u32 s0, s1, s2, s3, nextFirst, nextSecond, nextThird, nextFourth;
+    u32 firstWord, secondWord, thirdWord, fourthWord, nextFirst, nextSecond, nextThird, nextFourth;
     s32 passesLeft;
 
-    s0 = (input[0] << 24) ^ (input[1] << 16) ^ (input[2] << 8) ^ (input[3]) ^ keyWords[0];
-    s1 = (input[4] << 24) ^ (input[5] << 16) ^ (input[6] << 8) ^ (input[7]) ^ keyWords[1];
-    s2 = (input[8] << 24) ^ (input[9] << 16) ^ (input[10] << 8) ^ (input[11]) ^ keyWords[2];
-    s3 = (input[12] << 24) ^ (input[13] << 16) ^ (input[14] << 8) ^ (input[15]) ^ keyWords[3];
+    firstWord = (input[0] << 24) ^ (input[1] << 16) ^ (input[2] << 8) ^ (input[3]) ^ keyWords[0];
+    secondWord = (input[4] << 24) ^ (input[5] << 16) ^ (input[6] << 8) ^ (input[7]) ^ keyWords[1];
+    thirdWord = (input[8] << 24) ^ (input[9] << 16) ^ (input[10] << 8) ^ (input[11]) ^ keyWords[2];
+    fourthWord = (input[12] << 24) ^ (input[13] << 16) ^ (input[14] << 8) ^ (input[15]) ^ keyWords[3];
     passesLeft = lastGroup >> 1;
     for (;;) {
-        nextFirst = gTransformTableByte3[s0 >> 24] ^ gTransformTableByte2[(s1 >> 16) & 0xff] ^
-                    gTransformTableByte1[(s2 >> 8) & 0xff] ^ gTransformTableByte0[s3 & 0xff] ^ keyWords[4];
-        nextSecond = gTransformTableByte3[s1 >> 24] ^ gTransformTableByte2[(s2 >> 16) & 0xff] ^
-                     gTransformTableByte1[(s3 >> 8) & 0xff] ^ gTransformTableByte0[s0 & 0xff] ^ keyWords[5];
-        nextThird = gTransformTableByte3[s2 >> 24] ^ gTransformTableByte2[(s3 >> 16) & 0xff] ^
-                    gTransformTableByte1[(s0 >> 8) & 0xff] ^ gTransformTableByte0[s1 & 0xff] ^ keyWords[6];
-        nextFourth = gTransformTableByte3[s3 >> 24] ^ gTransformTableByte2[(s0 >> 16) & 0xff] ^
-                     gTransformTableByte1[(s1 >> 8) & 0xff] ^ gTransformTableByte0[s2 & 0xff] ^ keyWords[7];
+        nextFirst = gTransformTableByte3[firstWord >> 24] ^ gTransformTableByte2[(secondWord >> 16) & 0xff] ^
+                    gTransformTableByte1[(thirdWord >> 8) & 0xff] ^ gTransformTableByte0[fourthWord & 0xff] ^
+                    keyWords[4];
+        nextSecond = gTransformTableByte3[secondWord >> 24] ^ gTransformTableByte2[(thirdWord >> 16) & 0xff] ^
+                     gTransformTableByte1[(fourthWord >> 8) & 0xff] ^ gTransformTableByte0[firstWord & 0xff] ^
+                     keyWords[5];
+        nextThird = gTransformTableByte3[thirdWord >> 24] ^ gTransformTableByte2[(fourthWord >> 16) & 0xff] ^
+                    gTransformTableByte1[(firstWord >> 8) & 0xff] ^ gTransformTableByte0[secondWord & 0xff] ^
+                    keyWords[6];
+        nextFourth = gTransformTableByte3[fourthWord >> 24] ^ gTransformTableByte2[(firstWord >> 16) & 0xff] ^
+                     gTransformTableByte1[(secondWord >> 8) & 0xff] ^ gTransformTableByte0[thirdWord & 0xff] ^
+                     keyWords[7];
         keyWords += 8;
         if (--passesLeft == 0) {
             break;
         }
-        s0 = gTransformTableByte3[nextFirst >> 24] ^ gTransformTableByte2[(nextSecond >> 16) & 0xff] ^
-             gTransformTableByte1[(nextThird >> 8) & 0xff] ^ gTransformTableByte0[nextFourth & 0xff] ^ keyWords[0];
-        s1 = gTransformTableByte3[nextSecond >> 24] ^ gTransformTableByte2[(nextThird >> 16) & 0xff] ^
-             gTransformTableByte1[(nextFourth >> 8) & 0xff] ^ gTransformTableByte0[nextFirst & 0xff] ^ keyWords[1];
-        s2 = gTransformTableByte3[nextThird >> 24] ^ gTransformTableByte2[(nextFourth >> 16) & 0xff] ^
-             gTransformTableByte1[(nextFirst >> 8) & 0xff] ^ gTransformTableByte0[nextSecond & 0xff] ^ keyWords[2];
-        s3 = gTransformTableByte3[nextFourth >> 24] ^ gTransformTableByte2[(nextFirst >> 16) & 0xff] ^
-             gTransformTableByte1[(nextSecond >> 8) & 0xff] ^ gTransformTableByte0[nextThird & 0xff] ^ keyWords[3];
+        firstWord = gTransformTableByte3[nextFirst >> 24] ^ gTransformTableByte2[(nextSecond >> 16) & 0xff] ^
+                    gTransformTableByte1[(nextThird >> 8) & 0xff] ^ gTransformTableByte0[nextFourth & 0xff] ^
+                    keyWords[0];
+        secondWord = gTransformTableByte3[nextSecond >> 24] ^ gTransformTableByte2[(nextThird >> 16) & 0xff] ^
+                     gTransformTableByte1[(nextFourth >> 8) & 0xff] ^ gTransformTableByte0[nextFirst & 0xff] ^
+                     keyWords[1];
+        thirdWord = gTransformTableByte3[nextThird >> 24] ^ gTransformTableByte2[(nextFourth >> 16) & 0xff] ^
+                    gTransformTableByte1[(nextFirst >> 8) & 0xff] ^ gTransformTableByte0[nextSecond & 0xff] ^
+                    keyWords[2];
+        fourthWord = gTransformTableByte3[nextFourth >> 24] ^ gTransformTableByte2[(nextFirst >> 16) & 0xff] ^
+                     gTransformTableByte1[(nextSecond >> 8) & 0xff] ^ gTransformTableByte0[nextThird & 0xff] ^
+                     keyWords[3];
     }
-    s0 = (gSubstitutionTable[nextFirst >> 24] & 0xff000000) ^
-         (gSubstitutionTable[(nextSecond >> 16) & 0xff] & 0x00ff0000) ^
-         (gSubstitutionTable[(nextThird >> 8) & 0xff] & 0x0000ff00) ^
-         (gSubstitutionTable[nextFourth & 0xff] & 0x000000ff) ^ keyWords[0];
-    output[0] = s0 >> 24;
-    output[1] = s0 >> 16;
-    output[2] = s0 >> 8;
-    output[3] = s0;
-    s1 = (gSubstitutionTable[nextSecond >> 24] & 0xff000000) ^
-         (gSubstitutionTable[(nextThird >> 16) & 0xff] & 0x00ff0000) ^
-         (gSubstitutionTable[(nextFourth >> 8) & 0xff] & 0x0000ff00) ^
-         (gSubstitutionTable[nextFirst & 0xff] & 0x000000ff) ^ keyWords[1];
-    output[4] = s1 >> 24;
-    output[5] = s1 >> 16;
-    output[6] = s1 >> 8;
-    output[7] = s1;
-    s2 = (gSubstitutionTable[nextThird >> 24] & 0xff000000) ^
-         (gSubstitutionTable[(nextFourth >> 16) & 0xff] & 0x00ff0000) ^
-         (gSubstitutionTable[(nextFirst >> 8) & 0xff] & 0x0000ff00) ^
-         (gSubstitutionTable[nextSecond & 0xff] & 0x000000ff) ^ keyWords[2];
-    output[8] = s2 >> 24;
-    output[9] = s2 >> 16;
-    output[10] = s2 >> 8;
-    output[11] = s2;
-    s3 = (gSubstitutionTable[nextFourth >> 24] & 0xff000000) ^
-         (gSubstitutionTable[(nextFirst >> 16) & 0xff] & 0x00ff0000) ^
-         (gSubstitutionTable[(nextSecond >> 8) & 0xff] & 0x0000ff00) ^
-         (gSubstitutionTable[nextThird & 0xff] & 0x000000ff) ^ keyWords[3];
-    output[12] = s3 >> 24;
-    output[13] = s3 >> 16;
-    output[14] = s3 >> 8;
-    output[15] = s3;
+    firstWord = (gSubstitutionTable[nextFirst >> 24] & 0xff000000) ^
+                (gSubstitutionTable[(nextSecond >> 16) & 0xff] & 0x00ff0000) ^
+                (gSubstitutionTable[(nextThird >> 8) & 0xff] & 0x0000ff00) ^
+                (gSubstitutionTable[nextFourth & 0xff] & 0x000000ff) ^ keyWords[0];
+    output[0] = firstWord >> 24;
+    output[1] = firstWord >> 16;
+    output[2] = firstWord >> 8;
+    output[3] = firstWord;
+    secondWord = (gSubstitutionTable[nextSecond >> 24] & 0xff000000) ^
+                 (gSubstitutionTable[(nextThird >> 16) & 0xff] & 0x00ff0000) ^
+                 (gSubstitutionTable[(nextFourth >> 8) & 0xff] & 0x0000ff00) ^
+                 (gSubstitutionTable[nextFirst & 0xff] & 0x000000ff) ^ keyWords[1];
+    output[4] = secondWord >> 24;
+    output[5] = secondWord >> 16;
+    output[6] = secondWord >> 8;
+    output[7] = secondWord;
+    thirdWord = (gSubstitutionTable[nextThird >> 24] & 0xff000000) ^
+                (gSubstitutionTable[(nextFourth >> 16) & 0xff] & 0x00ff0000) ^
+                (gSubstitutionTable[(nextFirst >> 8) & 0xff] & 0x0000ff00) ^
+                (gSubstitutionTable[nextSecond & 0xff] & 0x000000ff) ^ keyWords[2];
+    output[8] = thirdWord >> 24;
+    output[9] = thirdWord >> 16;
+    output[10] = thirdWord >> 8;
+    output[11] = thirdWord;
+    fourthWord = (gSubstitutionTable[nextFourth >> 24] & 0xff000000) ^
+                 (gSubstitutionTable[(nextFirst >> 16) & 0xff] & 0x00ff0000) ^
+                 (gSubstitutionTable[(nextSecond >> 8) & 0xff] & 0x0000ff00) ^
+                 (gSubstitutionTable[nextThird & 0xff] & 0x000000ff) ^ keyWords[3];
+    output[12] = fourthWord >> 24;
+    output[13] = fourthWord >> 16;
+    output[14] = fourthWord >> 8;
+    output[15] = fourthWord;
 }
 
 void TransformBlockReversed(const u32 *keyWords, s32 lastGroup, const u8 *input, u8 *output) {
-    u32 s0, s1, s2, s3, nextFirst, nextSecond, nextThird, nextFourth;
+    u32 firstWord, secondWord, thirdWord, fourthWord, nextFirst, nextSecond, nextThird, nextFourth;
     s32 passesLeft;
 
-    s0 = (input[0] << 24) ^ (input[1] << 16) ^ (input[2] << 8) ^ (input[3]) ^ keyWords[0];
-    s1 = (input[4] << 24) ^ (input[5] << 16) ^ (input[6] << 8) ^ (input[7]) ^ keyWords[1];
-    s2 = (input[8] << 24) ^ (input[9] << 16) ^ (input[10] << 8) ^ (input[11]) ^ keyWords[2];
-    s3 = (input[12] << 24) ^ (input[13] << 16) ^ (input[14] << 8) ^ (input[15]) ^ keyWords[3];
+    firstWord = (input[0] << 24) ^ (input[1] << 16) ^ (input[2] << 8) ^ (input[3]) ^ keyWords[0];
+    secondWord = (input[4] << 24) ^ (input[5] << 16) ^ (input[6] << 8) ^ (input[7]) ^ keyWords[1];
+    thirdWord = (input[8] << 24) ^ (input[9] << 16) ^ (input[10] << 8) ^ (input[11]) ^ keyWords[2];
+    fourthWord = (input[12] << 24) ^ (input[13] << 16) ^ (input[14] << 8) ^ (input[15]) ^ keyWords[3];
     passesLeft = lastGroup >> 1;
     for (;;) {
-        nextFirst = gReversedTableByte3[s0 >> 24] ^ gReversedTableByte2[(s3 >> 16) & 0xff] ^
-                    gReversedTableByte1[(s2 >> 8) & 0xff] ^ gReversedTableByte0[s1 & 0xff] ^ keyWords[4];
-        nextSecond = gReversedTableByte3[s1 >> 24] ^ gReversedTableByte2[(s0 >> 16) & 0xff] ^
-                     gReversedTableByte1[(s3 >> 8) & 0xff] ^ gReversedTableByte0[s2 & 0xff] ^ keyWords[5];
-        nextThird = gReversedTableByte3[s2 >> 24] ^ gReversedTableByte2[(s1 >> 16) & 0xff] ^
-                    gReversedTableByte1[(s0 >> 8) & 0xff] ^ gReversedTableByte0[s3 & 0xff] ^ keyWords[6];
-        nextFourth = gReversedTableByte3[s3 >> 24] ^ gReversedTableByte2[(s2 >> 16) & 0xff] ^
-                     gReversedTableByte1[(s1 >> 8) & 0xff] ^ gReversedTableByte0[s0 & 0xff] ^ keyWords[7];
+        nextFirst = gReversedTableByte3[firstWord >> 24] ^ gReversedTableByte2[(fourthWord >> 16) & 0xff] ^
+                    gReversedTableByte1[(thirdWord >> 8) & 0xff] ^ gReversedTableByte0[secondWord & 0xff] ^ keyWords[4];
+        nextSecond = gReversedTableByte3[secondWord >> 24] ^ gReversedTableByte2[(firstWord >> 16) & 0xff] ^
+                     gReversedTableByte1[(fourthWord >> 8) & 0xff] ^ gReversedTableByte0[thirdWord & 0xff] ^
+                     keyWords[5];
+        nextThird = gReversedTableByte3[thirdWord >> 24] ^ gReversedTableByte2[(secondWord >> 16) & 0xff] ^
+                    gReversedTableByte1[(firstWord >> 8) & 0xff] ^ gReversedTableByte0[fourthWord & 0xff] ^ keyWords[6];
+        nextFourth = gReversedTableByte3[fourthWord >> 24] ^ gReversedTableByte2[(thirdWord >> 16) & 0xff] ^
+                     gReversedTableByte1[(secondWord >> 8) & 0xff] ^ gReversedTableByte0[firstWord & 0xff] ^
+                     keyWords[7];
         keyWords += 8;
         if (--passesLeft == 0) {
             break;
         }
-        s0 = gReversedTableByte3[nextFirst >> 24] ^ gReversedTableByte2[(nextFourth >> 16) & 0xff] ^
-             gReversedTableByte1[(nextThird >> 8) & 0xff] ^ gReversedTableByte0[nextSecond & 0xff] ^ keyWords[0];
-        s1 = gReversedTableByte3[nextSecond >> 24] ^ gReversedTableByte2[(nextFirst >> 16) & 0xff] ^
-             gReversedTableByte1[(nextFourth >> 8) & 0xff] ^ gReversedTableByte0[nextThird & 0xff] ^ keyWords[1];
-        s2 = gReversedTableByte3[nextThird >> 24] ^ gReversedTableByte2[(nextSecond >> 16) & 0xff] ^
-             gReversedTableByte1[(nextFirst >> 8) & 0xff] ^ gReversedTableByte0[nextFourth & 0xff] ^ keyWords[2];
-        s3 = gReversedTableByte3[nextFourth >> 24] ^ gReversedTableByte2[(nextThird >> 16) & 0xff] ^
-             gReversedTableByte1[(nextSecond >> 8) & 0xff] ^ gReversedTableByte0[nextFirst & 0xff] ^ keyWords[3];
+        firstWord = gReversedTableByte3[nextFirst >> 24] ^ gReversedTableByte2[(nextFourth >> 16) & 0xff] ^
+                    gReversedTableByte1[(nextThird >> 8) & 0xff] ^ gReversedTableByte0[nextSecond & 0xff] ^ keyWords[0];
+        secondWord = gReversedTableByte3[nextSecond >> 24] ^ gReversedTableByte2[(nextFirst >> 16) & 0xff] ^
+                     gReversedTableByte1[(nextFourth >> 8) & 0xff] ^ gReversedTableByte0[nextThird & 0xff] ^
+                     keyWords[1];
+        thirdWord = gReversedTableByte3[nextThird >> 24] ^ gReversedTableByte2[(nextSecond >> 16) & 0xff] ^
+                    gReversedTableByte1[(nextFirst >> 8) & 0xff] ^ gReversedTableByte0[nextFourth & 0xff] ^ keyWords[2];
+        fourthWord = gReversedTableByte3[nextFourth >> 24] ^ gReversedTableByte2[(nextThird >> 16) & 0xff] ^
+                     gReversedTableByte1[(nextSecond >> 8) & 0xff] ^ gReversedTableByte0[nextFirst & 0xff] ^
+                     keyWords[3];
     }
-    s0 = (gReversedSubstitutionTable[nextFirst >> 24] & 0xff000000) ^
-         (gReversedSubstitutionTable[(nextFourth >> 16) & 0xff] & 0x00ff0000) ^
-         (gReversedSubstitutionTable[(nextThird >> 8) & 0xff] & 0x0000ff00) ^
-         (gReversedSubstitutionTable[nextSecond & 0xff] & 0x000000ff) ^ keyWords[0];
-    output[0] = s0 >> 24;
-    output[1] = s0 >> 16;
-    output[2] = s0 >> 8;
-    output[3] = s0;
-    s1 = (gReversedSubstitutionTable[nextSecond >> 24] & 0xff000000) ^
-         (gReversedSubstitutionTable[(nextFirst >> 16) & 0xff] & 0x00ff0000) ^
-         (gReversedSubstitutionTable[(nextFourth >> 8) & 0xff] & 0x0000ff00) ^
-         (gReversedSubstitutionTable[nextThird & 0xff] & 0x000000ff) ^ keyWords[1];
-    output[4] = s1 >> 24;
-    output[5] = s1 >> 16;
-    output[6] = s1 >> 8;
-    output[7] = s1;
-    s2 = (gReversedSubstitutionTable[nextThird >> 24] & 0xff000000) ^
-         (gReversedSubstitutionTable[(nextSecond >> 16) & 0xff] & 0x00ff0000) ^
-         (gReversedSubstitutionTable[(nextFirst >> 8) & 0xff] & 0x0000ff00) ^
-         (gReversedSubstitutionTable[nextFourth & 0xff] & 0x000000ff) ^ keyWords[2];
-    output[8] = s2 >> 24;
-    output[9] = s2 >> 16;
-    output[10] = s2 >> 8;
-    output[11] = s2;
-    s3 = (gReversedSubstitutionTable[nextFourth >> 24] & 0xff000000) ^
-         (gReversedSubstitutionTable[(nextThird >> 16) & 0xff] & 0x00ff0000) ^
-         (gReversedSubstitutionTable[(nextSecond >> 8) & 0xff] & 0x0000ff00) ^
-         (gReversedSubstitutionTable[nextFirst & 0xff] & 0x000000ff) ^ keyWords[3];
-    output[12] = s3 >> 24;
-    output[13] = s3 >> 16;
-    output[14] = s3 >> 8;
-    output[15] = s3;
+    firstWord = (gReversedSubstitutionTable[nextFirst >> 24] & 0xff000000) ^
+                (gReversedSubstitutionTable[(nextFourth >> 16) & 0xff] & 0x00ff0000) ^
+                (gReversedSubstitutionTable[(nextThird >> 8) & 0xff] & 0x0000ff00) ^
+                (gReversedSubstitutionTable[nextSecond & 0xff] & 0x000000ff) ^ keyWords[0];
+    output[0] = firstWord >> 24;
+    output[1] = firstWord >> 16;
+    output[2] = firstWord >> 8;
+    output[3] = firstWord;
+    secondWord = (gReversedSubstitutionTable[nextSecond >> 24] & 0xff000000) ^
+                 (gReversedSubstitutionTable[(nextFirst >> 16) & 0xff] & 0x00ff0000) ^
+                 (gReversedSubstitutionTable[(nextFourth >> 8) & 0xff] & 0x0000ff00) ^
+                 (gReversedSubstitutionTable[nextThird & 0xff] & 0x000000ff) ^ keyWords[1];
+    output[4] = secondWord >> 24;
+    output[5] = secondWord >> 16;
+    output[6] = secondWord >> 8;
+    output[7] = secondWord;
+    thirdWord = (gReversedSubstitutionTable[nextThird >> 24] & 0xff000000) ^
+                (gReversedSubstitutionTable[(nextSecond >> 16) & 0xff] & 0x00ff0000) ^
+                (gReversedSubstitutionTable[(nextFirst >> 8) & 0xff] & 0x0000ff00) ^
+                (gReversedSubstitutionTable[nextFourth & 0xff] & 0x000000ff) ^ keyWords[2];
+    output[8] = thirdWord >> 24;
+    output[9] = thirdWord >> 16;
+    output[10] = thirdWord >> 8;
+    output[11] = thirdWord;
+    fourthWord = (gReversedSubstitutionTable[nextFourth >> 24] & 0xff000000) ^
+                 (gReversedSubstitutionTable[(nextThird >> 16) & 0xff] & 0x00ff0000) ^
+                 (gReversedSubstitutionTable[(nextSecond >> 8) & 0xff] & 0x0000ff00) ^
+                 (gReversedSubstitutionTable[nextFirst & 0xff] & 0x000000ff) ^ keyWords[3];
+    output[12] = fourthWord >> 24;
+    output[13] = fourthWord >> 16;
+    output[14] = fourthWord >> 8;
+    output[15] = fourthWord;
 }
 
 void ResetHashContext(HashContext *context) {

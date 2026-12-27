@@ -97,13 +97,13 @@ s32 WhGetError(void) {
 }
 
 s32 TryStartChannelMeasure(void) {
-    u16 b0[3];
+    u16 macAddress[3];
     s32 result;
     u32 seed;
 
-    OS_GetMacAddress(b0);
+    OS_GetMacAddress(macAddress);
     seed = SYSTEM_WORK_PTR->mVblankCount;
-    seed = b0[0] + seed + b0[1] + b0[2];
+    seed = macAddress[0] + seed + macAddress[1] + macAddress[2];
     gWirelessHelperGlobals.mWork->mChannelRandomSeed = seed;
     gWirelessHelperGlobals.mWork->mChannelRandomSeed =
         gWirelessHelperGlobals.mWork->mChannelRandomSeed * 0x10dcd + 0x3039;

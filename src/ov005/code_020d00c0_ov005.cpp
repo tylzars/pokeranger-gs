@@ -106,7 +106,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
     s32 aid = commuDataManager->GetAid();
     CommuAreaMap *areaMap = &gCommuDataManager->mAreaMap;
     MapPlacementData *file = &mPlacementData;
-    s32 party5;
+    s32 appliedStartArea;
     s32 party;
     s32 place;
 
@@ -337,7 +337,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             }
             break;
         case COMMU_AREA_CHANGE_SCENE_STATE_APPLY: {
-            party5 = areaMap->mStartArea;
+            appliedStartArea = areaMap->mStartArea;
             s32 pokemonCount;
 
             gBinaryFileLoadManage->SetAsync(mSavedIsAsync, "CommuAreaChangeScene.cpp", 0x224, __FUNCTION__);
@@ -355,7 +355,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 s32 x = -32;
                 s32 y = -16;
 
-                playerState->mAreaAndIcons = (playerState->mAreaAndIcons & 0xf0) | (party5 & 0xf);
+                playerState->mAreaAndIcons = (playerState->mAreaAndIcons & 0xf0) | (appliedStartArea & 0xf);
                 if (i & 1) {
                     x *= -1;
                 }

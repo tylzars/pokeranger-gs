@@ -25,27 +25,28 @@ void StoreCaughtException(ThrowState *state, s32 recordOffset, s32 baseOffset) {
 
 void DispatchThrow(ThrowState *state) {
     u8 *catchAction;
-    UnwindInfo b16;
-    struct CatchBlock b4;
-    u32 b0;
+    UnwindInfo unwindInfo;
+    struct CatchBlock clause;
+    u32 baseOffset;
 
-    FindExceptionRecordForAddress(state->mReturnAddress, &b16);
-    if (b16.mFrameHeader == NULL) {
+    FindExceptionRecordForAddress(state->mReturnAddress, &unwindInfo);
+    if (unwindInfo.mFrameHeader == NULL) {
         CallTerminateHandler();
     }
-    ParseExceptionFrameRecord(state, &b16);
+    ParseExceptionFrameRecord(state, &unwindInfo);
     if (state->mTypeName != NULL) {
         state->mCatchRecord = NULL;
     } else {
-        state->mCatchRecord = FindActiveCatch(state, &b16);
+        state->mCatchRecord = FindActiveCatch(state, &unwindInfo);
         if (state->mCatchRecord == NULL) {
             CallTerminateHandler();
         }
     }
-    catchAction = FindMatchingCatch(state, &b16, &b0);
-    b4.mTypeName = catchAction[1] | (catchAction[2] << 8) | (catchAction[3] << 0x10) | (catchAction[4] << 0x18);
-    ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(catchAction + 5, &b4.mCodeOffset), &b4.mRecordOffset);
-    RunUnwindActions(state, &b16, catchAction);
-    StoreCaughtException(state, b4.mRecordOffset, b0);
-    JumpToCatchHandler(state, &b16, b16.mFunction + b4.mCodeOffset);
+    catchAction = FindMatchingCatch(state, &unwindInfo, &baseOffset);
+    clause.mTypeName = catchAction[1] | (catchAction[2] << 8) | (catchAction[3] << 0x10) | (catchAction[4] << 0x18);
+    ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(catchAction + 5, &clause.mCodeOffset),
+                                  &clause.mRecordOffset);
+    RunUnwindActions(state, &unwindInfo, catchAction);
+    StoreCaughtException(state, clause.mRecordOffset, baseOffset);
+    JumpToCatchHandler(state, &unwindInfo, unwindInfo.mFunction + clause.mCodeOffset);
 }

@@ -179,9 +179,9 @@ void CCapturePokemon::ResetAction() {
     CapturePokemonSkillSet *skillSet;
     BOOL isHost;
     s32 isReady;
-    s32 t0;
-    s32 t1;
-    s32 t2;
+    s32 unused;
+    s32 unusedSecond;
+    s32 unusedThird;
 
     skillSet = mSkillSet;
     if (skillSet) {

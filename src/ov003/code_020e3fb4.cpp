@@ -215,13 +215,13 @@ void CCapturePlayer::UpdateAndDrawChargeAnim() {
     s32 scale;
     CActor *actor;
     u32 frame;
-    CActor *actor2;
+    CActor *fullSizeMarker;
     BOOL isAtStart;
-    s32 scale2;
-    CActor *actor3;
-    u32 frame2;
-    CActor *actor4;
-    CActor *actor5;
+    s32 finishScale;
+    CActor *finishMarker;
+    u32 finishFrame;
+    CActor *movedMarker;
+    CActor *drawnMarker;
 
     step = mChargeAnimStep;
     switch (step) {
@@ -242,9 +242,9 @@ void CCapturePlayer::UpdateAndDrawChargeAnim() {
             }
             break;
         case 2:
-            actor2 = &mChargeMarker;
-            actor2->mDrawImp.mScaleX = 0x1000;
-            actor2->mDrawImp.mScaleY = 0x1000;
+            fullSizeMarker = &mChargeMarker;
+            fullSizeMarker->mDrawImp.mScaleX = 0x1000;
+            fullSizeMarker->mDrawImp.mScaleY = 0x1000;
             isAtStart = mChargeEffect.mAnimPlayer.mCommandPos == NULL;
             if (isAtStart != FALSE) {
                 mChargeAnimStep = 3;
@@ -252,13 +252,13 @@ void CCapturePlayer::UpdateAndDrawChargeAnim() {
             }
             break;
         case 3:
-            scale2 = 0x1666 - mChargeAnimFrames * 0x266;
-            actor3 = &mChargeMarker;
-            actor3->mDrawImp.mScaleX = scale2;
-            actor3->mDrawImp.mScaleY = scale2;
-            frame2 = mChargeAnimFrames;
-            if (frame2 < 8) {
-                mChargeAnimFrames = frame2 + 1;
+            finishScale = 0x1666 - mChargeAnimFrames * 0x266;
+            finishMarker = &mChargeMarker;
+            finishMarker->mDrawImp.mScaleX = finishScale;
+            finishMarker->mDrawImp.mScaleY = finishScale;
+            finishFrame = mChargeAnimFrames;
+            if (finishFrame < 8) {
+                mChargeAnimFrames = finishFrame + 1;
             } else {
                 mChargeAnimStep = 0;
                 mChargeAnimFrames = 0;
@@ -273,10 +273,10 @@ void CCapturePlayer::UpdateAndDrawChargeAnim() {
     if (mChargeAnimStep == 0) {
         return;
     }
-    actor4 = &mChargeMarker;
-    actor4->SetPositionXY(mTouchPos.mX << 0xc, mTouchPos.mY - 0x18 << 0xc);
-    actor5 = &mChargeMarker;
-    actor5->Draw();
+    movedMarker = &mChargeMarker;
+    movedMarker->SetPositionXY(mTouchPos.mX << 0xc, mTouchPos.mY - 0x18 << 0xc);
+    drawnMarker = &mChargeMarker;
+    drawnMarker->Draw();
     mChargeUpActor.Draw();
 }
 

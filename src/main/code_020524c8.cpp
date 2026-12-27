@@ -82,7 +82,7 @@ static inline u32 GetPointSlot(CLineBase *line, s32 index) {
 
 void CLineBase::AddPoint(s32 x, s32 y) {
     Vec2 last;
-    Vec2 *p1;
+    Vec2 *entry;
     LineSegment *segment;
     s32 distanceX;
     s32 distanceY;
@@ -93,9 +93,9 @@ void CLineBase::AddPoint(s32 x, s32 y) {
 
     if (mPointCount == 0) {
         index = mPointCount++;
-        p1 = &mPoints[index];
-        p1->mX = x;
-        p1->mY = y;
+        entry = &mPoints[index];
+        entry->mX = x;
+        entry->mY = y;
         return;
     }
     GetLastPoint(&last);
@@ -116,9 +116,9 @@ void CLineBase::AddPoint(s32 x, s32 y) {
         RemovePoints(1);
     }
     index = GetPointSlot(this, mPointCount);
-    p1 = &mPoints[index];
-    p1->mX = x;
-    p1->mY = y;
+    entry = &mPoints[index];
+    entry->mX = x;
+    entry->mY = y;
     mSegmentLengths[GetPointSlot(this, mPointCount - 1)] = length;
     mLength += length;
     total = mTotalLength + length;
@@ -131,15 +131,15 @@ void CLineBase::AddPoint(s32 x, s32 y) {
     mPointCount++;
     index = GetPointSlot(this, mPointCount - 2);
     segment = &mSegments[index];
-    p1 = &mPoints[index];
-    segment->mStart.mX = p1->mX;
-    segment->mStart.mY = p1->mY;
+    entry = &mPoints[index];
+    segment->mStart.mX = entry->mX;
+    segment->mStart.mY = entry->mY;
     segment->mEnd.mX = x;
     segment->mEnd.mY = y;
     angleIndex = FX_Atan2Idx(y - segment->mStart.mY, segment->mEnd.mX - segment->mStart.mX) >> 4;
-    p1 = &mSegmentSinCos[index];
-    p1->mX = FX_SinCosTable_[angleIndex << 1];
-    p1->mY = FX_SinCosTable_[(angleIndex << 1) + 1];
+    entry = &mSegmentSinCos[index];
+    entry->mX = FX_SinCosTable_[angleIndex << 1];
+    entry->mY = FX_SinCosTable_[(angleIndex << 1) + 1];
 }
 
 void CLineBase::RemovePoints(s32 count) {

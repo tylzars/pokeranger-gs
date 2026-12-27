@@ -16,7 +16,7 @@ void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {
     s32 i;
     u8 k;
     s32 id;
-    s32 id1;
+    s32 childIndex;
     s8 slot;
     void (*cb)(s32 eventCode, s32 eventData, s32 c);
 
@@ -37,13 +37,13 @@ void MBi_CommParentCallback(s32 eventCode, struct WirelessMessage *eventData) {
                 MBi_ClearParentPieceBuffer(eventData->mLength);
                 mbc->mReq2child[eventData->mLength - 1] = 0;
                 id = eventData->mLength;
-                id1 = id - 1;
-                slot = mbc->mChildEntryIndex[id1];
+                childIndex = id - 1;
+                slot = mbc->mChildEntryIndex[childIndex];
                 if (slot != -1) {
                     k = slot;
                     UNK_ENTRY(k).mGameinfoChildBmp &= ~(1 << id);
                     UNK_ENTRY(k).mGameinfoChangedBmp |= 1 << id;
-                    mbc->mChildEntryIndex[id1] = -1;
+                    mbc->mChildEntryIndex[childIndex] = -1;
                     UNK_ENTRY(k).mPollbmp &= ~(1 << id);
                 }
                 if (mbc->mChildEntryBmp & (1 << eventData->mLength)) {

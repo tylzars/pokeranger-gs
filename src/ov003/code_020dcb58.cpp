@@ -1431,7 +1431,7 @@ void CCapturePlayer::ShowDamage(s32 damage, s32 hitX, s32 hitY) {
     struct ActorData *effectData;
     CActor *effectActor;
     CActor *effectAlias;
-    CActor *effectAlias2;
+    CActor *enabledEffect;
     struct NumberActors *number;
     CActor *sign;
 
@@ -1445,8 +1445,8 @@ void CCapturePlayer::ShowDamage(s32 damage, s32 hitX, s32 hitY) {
         effectActor->SetAnim(1, 1);
         effectAlias = &mDamageEffect;
         effectAlias->SetPositionXY(drawX, drawY);
-        effectAlias2 = &mDamageEffect;
-        effectAlias2->Enable();
+        enabledEffect = &mDamageEffect;
+        enabledEffect->Enable();
     }
     if (mKind != 1) {
         return;
@@ -1731,7 +1731,7 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
     class CCaptureCommandManage *commandManage;
     CCapturePokemonManage *pokemonManage;
     s32 playerIndex;
-    s32 playerIndex2;
+    s32 endedAssistPlayerIndex;
     struct CaptureCommand command;
 
     commandManage = gCaptureCommandManage;
@@ -1747,11 +1747,11 @@ s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
             return 1;
         }
         if (mPokeAssist.Update(frames) == 0) {
-            playerIndex2 = mPlayerIndex;
+            endedAssistPlayerIndex = mPlayerIndex;
             command.mCommand = 0x85;
             command.mArgs.mBytes[0] = 0xff;
             command.mArgs.mBytes[2] = 0;
-            command.mTarget = playerIndex2;
+            command.mTarget = endedAssistPlayerIndex;
             commandManage->StoreCommand(&command, 1);
             return 1;
         }

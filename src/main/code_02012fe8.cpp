@@ -131,21 +131,21 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
 
             oam.a = cell->mPOamAttrArray[i];
 
-            s32 s0 = 0;
-            s32 t0 = 0;
+            s32 startS = 0;
+            s32 startT = 0;
             u32 shape = GetOamShapeSize(&oam);
             s32 width = GetOamWidth(shape);
             s32 height = GetOamHeight(shape);
-            s32 s1 = width << 12;
-            s32 t1 = height << 12;
+            s32 endS = width << 12;
+            s32 endT = height << 12;
 
             if (oam.b.mFlipX) {
-                s0 = s1 - 0x1000;
-                s1 = -0x1000;
+                startS = endS - 0x1000;
+                endS = -0x1000;
             }
             if (oam.b.mFlipY) {
-                t0 = t1 - 0x1000;
-                t1 = -0x1000;
+                startT = endT - 0x1000;
+                endT = -0x1000;
             }
 
             u32 oamX = GetOamX(&oam);
@@ -178,17 +178,17 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
                 }
             }
             AddCommandListBegin(list, 1);
-            AddCommandListTexCoord(list, s0, t0);
+            AddCommandListTexCoord(list, startS, startT);
             if (i == 0) {
                 AddCommandListVertex(list, (s16) x, y, 0);
             } else {
                 AddCommandListVertexDiff(list, x - previousRight, y - previousTop, -0x1000 >> 12);
             }
-            AddCommandListTexCoord(list, s0, t1);
+            AddCommandListTexCoord(list, startS, endT);
             AddCommandListVertexXy(list, x, y + height);
-            AddCommandListTexCoord(list, s1, t1);
+            AddCommandListTexCoord(list, endS, endT);
             AddCommandListVertexXy(list, x + width, y + height);
-            AddCommandListTexCoord(list, s1, t0);
+            AddCommandListTexCoord(list, endS, startT);
             AddCommandListVertexXy(list, x + width, y);
             AddCommandListEnd(list);
             PadCommandList(list);

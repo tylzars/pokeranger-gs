@@ -6,9 +6,9 @@
 // projection matrix mode and loads the 16 words with the 4x4 load command; with mtx not null it stores them there.
 void G3i_OrthoW_(fx32 top, fx32 bottom, fx32 left, fx32 right, fx32 nearPlane, fx32 farPlane, fx32 scaleW, BOOL draw,
                  MtxFx44 *mtx) {
-    MtxFx44 tmp;
+    MtxFx44 scratchMtx;
     if (mtx == 0) {
-        mtx = &tmp;
+        mtx = &scratchMtx;
     }
     MTX_OrthoW(top, bottom, left, right, nearPlane, farPlane, scaleW, mtx);
     if (draw) {

@@ -203,7 +203,7 @@ int WcToMbLocale(char *s, wchar_t wc) {
 }
 
 size_t wcstombs(char *dst, const wchar_t *src, size_t count) {
-    char tmp[4];
+    char multibyte[4];
     size_t len = 0;
     size_t cl;
     if (dst == 0 || src == 0) {
@@ -214,11 +214,11 @@ size_t wcstombs(char *dst, const wchar_t *src, size_t count) {
             dst[len] = 0;
             break;
         }
-        cl = WcToMbLocale(tmp, *src++);
+        cl = WcToMbLocale(multibyte, *src++);
         if (len + cl > count) {
             break;
         }
-        strncpy(dst + len, tmp, cl);
+        strncpy(dst + len, multibyte, cl);
         len += cl;
         if (len > count) {
             break;

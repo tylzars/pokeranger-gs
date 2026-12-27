@@ -113,11 +113,11 @@ void TP_Init(void) {
 // refused.
 BOOL TP_GetUserInfo(TPCalibrateParam *calibrate) {
     NvramUserInfo *info = &SYSTEM_WORK_PTR->mNvramUserInfo;
-    u16 rawX1 = info->mRawX1, ay1 = info->mRawY1;
-    u16 rawX2 = info->mRawX2, ay2 = info->mRawY2;
-    u8 px1 = info->mDx1, py1 = info->mDy1, px2 = info->mDx2, py2 = info->mDy2;
-    if ((rawX1 == 0 && rawX2 == 0 && ay1 == 0 && ay2 == 0) ||
-        TP_CalcCalibrateParam(calibrate, rawX1, ay1, px1, py1, rawX2, ay2, px2, py2) != 0) {
+    u16 rawX1 = info->mRawX1, rawY1 = info->mRawY1;
+    u16 rawX2 = info->mRawX2, rawY2 = info->mRawY2;
+    u8 dotX1 = info->mDx1, dotY1 = info->mDy1, dotX2 = info->mDx2, dotY2 = info->mDy2;
+    if ((rawX1 == 0 && rawX2 == 0 && rawY1 == 0 && rawY2 == 0) ||
+        TP_CalcCalibrateParam(calibrate, rawX1, rawY1, dotX1, dotY1, rawX2, rawY2, dotX2, dotY2) != 0) {
         calibrate->x0 = 0;
         calibrate->y0 = 0;
         calibrate->xDotSize = 0;

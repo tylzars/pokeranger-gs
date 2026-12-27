@@ -206,10 +206,10 @@ void UpdateRelayState(void) {
 }
 
 void RequestRelayMode(s32 requestedMode) {
-    u8 v1 = gTransferState.mWork->mRelayState;
-    if (v1 == 0 && requestedMode == 1) {
+    u8 relayState = gTransferState.mWork->mRelayState;
+    if (relayState == 0 && requestedMode == 1) {
         gTransferState.mWork->mRelayState = 3;
-    } else if (v1 == 1 && requestedMode == 0) {
+    } else if (relayState == 1 && requestedMode == 0) {
         gTransferState.mWork->mRelayState = 2;
     }
 }

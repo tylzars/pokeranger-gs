@@ -147,7 +147,7 @@ s32 SendPmPxiWordsAndWait(s32 *words, s32 count) {
     s32 i;
     s32 interruptState;
     s32 result;
-    s32 b0;
+    s32 reply;
 
     while (TRUE) {
         interruptState = OS_DisableInterrupts();
@@ -155,10 +155,10 @@ s32 SendPmPxiWordsAndWait(s32 *words, s32 count) {
             OS_RestoreInterrupts(interruptState);
             continue;
         }
-        b0 = -0x10000;
+        reply = -0x10000;
         gPowerCommand.cb = (void (*)(u32, void *)) PMi_DummyCallback;
         i = 0;
-        gPowerCommand.cbArg = (&b0);
+        gPowerCommand.cbArg = (&reply);
         if (count > 0) {
             do {
                 PMi_SendPxiData(words[i]);
@@ -166,10 +166,10 @@ s32 SendPmPxiWordsAndWait(s32 *words, s32 count) {
             } while (i < count);
         }
         OS_RestoreInterrupts(interruptState);
-        while (b0 == -0x10000) {
+        while (reply == -0x10000) {
             OS_SpinWait(0xa3a47);
         }
-        result = b0;
+        result = reply;
         if (result == 0) {
             break;
         }
@@ -211,14 +211,15 @@ int SendPmCommandAsync(u32 command, u32 data, u16 *resultPtr, void (*callback)(u
 
 int SendPmCommand(u32 command, u32 data, u16 *resultPtr) {
     s32 status;
-    s32 b4;
+    s32 commandResult;
 
-    status = SendPmCommandAsync(command, data, resultPtr, (void (*)(u32, u32 *))((s32(*)(...)) PMi_DummyCallback), &b4);
+    status = SendPmCommandAsync(command, data, resultPtr, (void (*)(u32, u32 *))((s32(*)(...)) PMi_DummyCallback),
+                                &commandResult);
     if (status != 0) {
         return status;
     }
     gPowerLockWaitFunc[0]();
-    return b4;
+    return commandResult;
 }
 
 // status 1, 2, 3 sends utility command 1, 3, 2; any other value returns 0xffff.
@@ -377,10 +378,10 @@ int PMi_SetLED(u32 status);
 void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     int ok = 0;
     u32 dispA;
-    u32 led0;
+    u32 topBacklight;
     u32 e;
     u32 mask;
-    u32 led1;
+    u32 bottomBacklight;
     u32 dispB;
     u32 lcd;
     vu32 tick;
@@ -409,7 +410,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     dispA = *REG_DISPCNT_A;
     dispB = *REG_DISPCNT_B;
     lcd = PM_GetLCDPower();
-    while (PM_GetBackLight(&led0, &led1)) {
+    while (PM_GetBackLight(&topBacklight, &bottomBacklight)) {
         OS_SpinWait(PM_RETRY_WAIT);
     }
     while (PM_SetBackLight(2, 0)) {
@@ -430,7 +431,8 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
         savedIme = *PM_SHARED_FRAME_COUNT;
     } while (tick == savedIme);
     gPowerCommand.mIsSleepEnded = 0;
-    PMi_SendSleepStart((u16) (trigger | (led0 ? 0x40 : 0) | (led1 ? 0x80 : 0)), (u16) (logic | keyPattern));
+    PMi_SendSleepStart((u16) (trigger | (topBacklight ? 0x40 : 0) | (bottomBacklight ? 0x80 : 0)),
+                       (u16) (logic | keyPattern));
     while (gPowerCommand.mIsSleepEnded == 0) {
         OS_Halt();
     }
@@ -544,16 +546,16 @@ u32 PMi_SendLEDPatternCommand(u32 pattern) {
 
 u32 PM_GetLEDPattern(u32 *patternBuf) {
     s32 result;
-    u16 b0;
+    u16 rawPattern;
     s32 *patternOut;
     patternOut = patternBuf;
 
-    result = SendPmCommand(0xf, 6, &b0);
+    result = SendPmCommand(0xf, 6, &rawPattern);
     if (result != 0) {
         return result;
     }
     if (patternOut) {
-        *patternOut = b0;
+        *patternOut = rawPattern;
     }
     return result;
 }

@@ -274,15 +274,15 @@ BOOL CapturePlayerManage::FindLinePairs() {
         } else {
             linkedPlayer = player->FindLineToJoin(0);
             if (linkedPlayer != NULL) {
-                s32 linkedIndex2 = linkedPlayer->mPlayerIndex;
+                s32 firstPairLinkedIndex = linkedPlayer->mPlayerIndex;
 
-                firstPair = (u8) ((1 << j) | (1 << linkedIndex2));
-                if (j < linkedIndex2) {
+                firstPair = (u8) ((1 << j) | (1 << firstPairLinkedIndex));
+                if (j < firstPairLinkedIndex) {
                     firstPlayer = j;
-                    firstOther = linkedIndex2;
+                    firstOther = firstPairLinkedIndex;
                 } else {
                     firstOther = j;
-                    firstPlayer = linkedIndex2;
+                    firstPlayer = firstPairLinkedIndex;
                 }
             }
         }
@@ -924,8 +924,8 @@ BOOL CCaptureStylerLine::UpdateColorAndLevelFrames() {
     CCaptureStylerLine *self;
     s32 nextColor;
     u32 nextColorByte;
-    s32 nextColor2;
-    u32 nextColorByte2;
+    s32 lowChargeColor;
+    u32 lowChargeColorByte;
 
     self = this;
     if (mChargeLevel == 3) {
@@ -942,10 +942,10 @@ BOOL CCaptureStylerLine::UpdateColorAndLevelFrames() {
             mLevelFrames = 0x12c;
         }
     } else {
-        nextColor2 = mColorIndex + 1;
-        nextColorByte2 = nextColor2 & 0xff;
-        mColorIndex = nextColor2;
-        if (nextColorByte2 >= 0xc) {
+        lowChargeColor = mColorIndex + 1;
+        lowChargeColorByte = lowChargeColor & 0xff;
+        mColorIndex = lowChargeColor;
+        if (lowChargeColorByte >= 0xc) {
             mColorIndex = 0;
         }
     }

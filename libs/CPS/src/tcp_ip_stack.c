@@ -1581,7 +1581,7 @@ s32 ip_isme(s32 address);
 void reg_arpcache(u8 *mac, u32 address, u32 allowNewEntry);
 
 void dispatch_ip(IpHeader *packet, u32 length) {
-    u32 b0;
+    u32 mustFree;
 
     if ((((u16) ((packet->mDestAddressHigh >> 8) | (packet->mDestAddressHigh << 8)) << 16) |
          (u16) ((packet->mDestAddressLow >> 8) | (packet->mDestAddressLow << 8))) !=
@@ -1605,7 +1605,7 @@ void dispatch_ip(IpHeader *packet, u32 length) {
                          1);
         }
     }
-    packet = check_frag(packet, &b0);
+    packet = check_frag(packet, &mustFree);
     if (packet != NULL) {
         u32 headerLength = (packet->mVersionIhl & 0xf) << 2;
         void *payload = (u8 *) packet + headerLength;
@@ -1621,7 +1621,7 @@ void dispatch_ip(IpHeader *packet, u32 length) {
                 dispatch_tcp(packet, payload, payloadLength);
             }
         }
-        if (b0 != 0) {
+        if (mustFree != 0) {
             CPSiFree((u8 *) packet - 0xe);
         }
     }
@@ -2386,10 +2386,10 @@ u8 *pad_mem(u8 pattern, u32 minimum, u8 *position, u32 currentLength) {
 s32 dhcp_send_discover(void) {
     void *message;
     u8 *cursor;
-    s32 b0;
+    s32 transactionId;
 
     message = gScavengerSendBuffer + 0x2a;
-    cursor = dhcp_setcommon(message, 1, &b0);
+    cursor = dhcp_setcommon(message, 1, &transactionId);
     if (gOfferedMyIp != 0) {
         cursor[0] = 0x32;
         cursor[1] = 4;
@@ -2401,16 +2401,16 @@ s32 dhcp_send_discover(void) {
     }
     cursor[0] = 0xff;
     CPS_SocWrite(message, (s32) (pad_mem(0, 0x12c, &cursor[1], (u32) (&cursor[1] - (s32) message)) - (s32) message));
-    return b0;
+    return transactionId;
 }
 
 s32 dhcp_send_request(s32 mode) {
     void *message;
     u8 *cursor;
-    s32 b0;
+    s32 transactionId;
 
     message = gScavengerSendBuffer + 0x2a;
-    cursor = dhcp_setcommon(message, 3, &b0);
+    cursor = dhcp_setcommon(message, 3, &transactionId);
     if (mode == 0) {
         cursor[0] = 0x32;
         cursor[1] = 4;
@@ -2428,7 +2428,7 @@ s32 dhcp_send_request(s32 mode) {
     }
     cursor[0] = 0xff;
     CPS_SocWrite(message, (s32) (pad_mem(0, 0x12c, &cursor[1], (u32) (&cursor[1] - (s32) message)) - (s32) message));
-    return b0;
+    return transactionId;
 }
 
 // The fields of a DHCP reply that are read.

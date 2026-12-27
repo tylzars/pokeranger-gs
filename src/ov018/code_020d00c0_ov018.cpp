@@ -1115,10 +1115,10 @@ void CStylerCustomScene::DrawStatusValues() {
     s32 gaugeTens;
     s32 power;
     s32 powerTens;
-    s32 shownValue3;
-    s32 shownValue4;
-    s32 value4Tens;
-    s32 shownValue6;
+    s32 shownDamageCut;
+    s32 shownCharge;
+    s32 chargeTens;
+    s32 shownLowGauge;
 
     gaugeMax = gSaveData.GetGaugeMax();
     if (gaugeMax < 0x64) {
@@ -1141,31 +1141,31 @@ void CStylerCustomScene::DrawStatusValues() {
     mMenuManager.SetButtonAnimation(1, 4, powerTens % 0xa);
     mMenuManager.SetButtonAnimation(1, 5, power % 0xa);
     mMenuManager.SetButtonAnimation(1, 7, gSaveData.GetBlock()->mCustomUpgradeLevels[2]);
-    struct FourLevelValues values3 = {0, 20, 40, 50};
-    shownValue3 = values3.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[3]];
-    if (shownValue3 < 0xa) {
+    struct FourLevelValues damageCutValues = {0, 20, 40, 50};
+    shownDamageCut = damageCutValues.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[3]];
+    if (shownDamageCut < 0xa) {
         mMenuManager.SetButtonVisible(1, 8, FALSE);
     } else {
         mMenuManager.SetButtonVisible(1, 8, TRUE);
-        mMenuManager.SetButtonAnimation(1, 8, shownValue3 / 0xa);
+        mMenuManager.SetButtonAnimation(1, 8, shownDamageCut / 0xa);
     }
-    mMenuManager.SetButtonAnimation(1, 9, shownValue3 % 0xa);
-    struct ThreeLevelValues values4 = {166, 133, 100};
-    shownValue4 = values4.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[4]];
-    mMenuManager.SetButtonAnimation(1, 0xb, shownValue4 / 0x64);
-    value4Tens = shownValue4 / 0xa;
-    mMenuManager.SetButtonAnimation(1, 0xd, value4Tens % 0xa + 0xe);
-    mMenuManager.SetButtonAnimation(1, 0xe, shownValue4 % 0xa + 0xe);
+    mMenuManager.SetButtonAnimation(1, 9, shownDamageCut % 0xa);
+    struct ThreeLevelValues chargeValues = {166, 133, 100};
+    shownCharge = chargeValues.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[4]];
+    mMenuManager.SetButtonAnimation(1, 0xb, shownCharge / 0x64);
+    chargeTens = shownCharge / 0xa;
+    mMenuManager.SetButtonAnimation(1, 0xd, chargeTens % 0xa + 0xe);
+    mMenuManager.SetButtonAnimation(1, 0xe, shownCharge % 0xa + 0xe);
     mMenuManager.SetButtonAnimation(1, 0xf, gSaveData.GetBlock()->mCustomUpgradeLevels[5]);
-    struct ThreeLevelValues values6 = {0, 20, 40};
-    shownValue6 = values6.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[6]];
-    if (shownValue6 < 0xa) {
+    struct ThreeLevelValues lowGaugeValues = {0, 20, 40};
+    shownLowGauge = lowGaugeValues.mValues[gSaveData.GetBlock()->mCustomUpgradeLevels[6]];
+    if (shownLowGauge < 0xa) {
         mMenuManager.SetButtonVisible(1, 0x10, FALSE);
     } else {
         mMenuManager.SetButtonVisible(1, 0x10, TRUE);
-        mMenuManager.SetButtonAnimation(1, 0x10, shownValue6 / 0xa);
+        mMenuManager.SetButtonAnimation(1, 0x10, shownLowGauge / 0xa);
     }
-    mMenuManager.SetButtonAnimation(1, 0x11, shownValue6 % 0xa);
+    mMenuManager.SetButtonAnimation(1, 0x11, shownLowGauge % 0xa);
 }
 
 void CStylerCustomScene::DrawStatIncreases() {

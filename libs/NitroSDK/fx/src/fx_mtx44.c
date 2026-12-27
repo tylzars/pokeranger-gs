@@ -6,7 +6,7 @@
 void MTX_PerspectiveW(fx32 sinFov, fx32 cosFov, fx32 aspect, fx32 n, fx32 f, fx32 scale, MtxFx44 *mtx) {
     fx32 cot;
     fx64 val;
-    fx32 tmp;
+    fx32 doubledNearFar;
     cot = FX_Div(cosFov, sinFov);
     REG_DIV_NUMER = (u64) 0x1000 << 32;
     REG_DIV_DENOM = (u32) (n - f);
@@ -33,8 +33,8 @@ void MTX_PerspectiveW(fx32 sinFov, fx32 cosFov, fx32 aspect, fx32 n, fx32 f, fx3
         val = (val * scale) / 0x1000;
     }
     mtx->_[10] = FX_Mul32x64c(f + n, val);
-    tmp = FX_Mul(n * 2, f);
-    mtx->_[14] = FX_Mul32x64c(tmp, val);
+    doubledNearFar = FX_Mul(n * 2, f);
+    mtx->_[14] = FX_Mul32x64c(doubledNearFar, val);
     mtx->_[0] = FX_GetDivResult();
 }
 

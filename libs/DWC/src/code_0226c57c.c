@@ -24,15 +24,15 @@ void *DWCi_AC_GetMemPtr(u32 name);
 void SetSpecifiedAp(const u8 *ssid, const u8 *wepKey, s32 wepMode);
 
 void SetSpecifiedApWithPostalCode(const u8 *ssid, const u8 *wepKey, s32 wepMode, const u8 *postalCode, s32 apType) {
-    ACHOLD *v1;
+    ACHOLD *hold;
 
-    v1 = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
+    hold = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     if (postalCode != 0) {
-        MI_CpuCopy8(postalCode, v1->mPostalCode, 0xa);
+        MI_CpuCopy8(postalCode, hold->mPostalCode, 0xa);
     } else {
-        MI_CpuFill8(v1->mPostalCode, 0, 0xa);
+        MI_CpuFill8(hold->mPostalCode, 0, 0xa);
     }
-    v1->mSpecifiedApType = apType;
+    hold->mSpecifiedApType = apType;
     SetSpecifiedAp(ssid, wepKey, wepMode);
 }
 

@@ -22,7 +22,7 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
     struct StrokePoint *scanPoint;
     s32 sourceCount;
     s32 threshold;
-    s32 b40;
+    s32 sampleCount;
     s16 scaledY;
     s32 pointX;
     s32 pointY;
@@ -45,7 +45,7 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
     s32 minY;
     s32 j;
     s32 dropIndex;
-    struct StrokePoint b36;
+    struct StrokePoint lastPoint;
     s32 runLength;
 
     if (!param) {
@@ -90,10 +90,11 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
     }
     indices = pattern->mData.mLineSegmentAngles;
     isResampled = 0;
-    b40 = 0;
+    sampleCount = 0;
     if (method == 0) {
-        if (!ResampleStrokesNone(indices, &b40, maxPointCount, maxStrokeCount, strokes, 0, pattern->mData.mPoints)) {
-            b40 = 0;
+        if (!ResampleStrokesNone(indices, &sampleCount, maxPointCount, maxStrokeCount, strokes, 0,
+                                 pattern->mData.mPoints)) {
+            sampleCount = 0;
         }
     } else {
         if (normalizeSize > 0 && (method == 1 || method == 3) && threshold > 0) {
@@ -104,39 +105,39 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
         }
         switch (method) {
             case 1:
-                isResampled = ResampleStrokesByDistance(indices, &b40, maxPointCount, maxStrokeCount, strokes,
+                isResampled = ResampleStrokesByDistance(indices, &sampleCount, maxPointCount, maxStrokeCount, strokes,
                                                         threshold, pattern->mData.mPoints);
                 break;
             case 2:
-                isResampled = ResampleStrokesByAngle(indices, &b40, maxPointCount, maxStrokeCount, strokes, threshold,
-                                                     pattern->mData.mPoints);
+                isResampled = ResampleStrokesByAngle(indices, &sampleCount, maxPointCount, maxStrokeCount, strokes,
+                                                     threshold, pattern->mData.mPoints);
                 break;
             case 3:
-                isResampled = ResampleStrokesBySplitting(indices, &b40, maxPointCount, maxStrokeCount, strokes,
+                isResampled = ResampleStrokesBySplitting(indices, &sampleCount, maxPointCount, maxStrokeCount, strokes,
                                                          threshold, pattern->mData.mPoints);
                 break;
         }
         if (isResampled == 0) {
-            b40 = 0;
+            sampleCount = 0;
         }
     }
     pointCount = 0;
     strokeCount = 0;
-    if (b40 > 0) {
-        b36.mX = -1;
-        b36.mY = -1;
+    if (sampleCount > 0) {
+        lastPoint.mX = -1;
+        lastPoint.mY = -1;
         sourcePoints = strokes->mPoints;
         destPoint = pattern->mData.mPoints;
         runLength = 0;
         if (normalizeSize > 0) {
             scale = (normalizeSize << 16) / (u32) (extent + 1);
-            for (i = 0; i < b40; i++) {
+            for (i = 0; i < sampleCount; i++) {
                 point = &sourcePoints[indices[i]];
 
                 if (indices[i] == 0xffff || IsStrokeEndMarker(point)) {
                     if (runLength >= 2) {
-                        destPoint->mX = b36.mX = -1;
-                        destPoint->mY = b36.mY = -1;
+                        destPoint->mX = lastPoint.mX = -1;
+                        destPoint->mY = lastPoint.mY = -1;
                         destPoint++;
                         pointCount++;
                         strokeCount++;
@@ -151,9 +152,9 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
                     scaledX = (scale * (point->mX - originX)) >> 16;
                     scaledY = (scale * (point->mY - originY)) >> 16;
 
-                    if (b36.mX != scaledX || b36.mY != scaledY) {
-                        destPoint->mX = b36.mX = scaledX;
-                        destPoint->mY = b36.mY = scaledY;
+                    if (lastPoint.mX != scaledX || lastPoint.mY != scaledY) {
+                        destPoint->mX = lastPoint.mX = scaledX;
+                        destPoint->mY = lastPoint.mY = scaledY;
                         destPoint++;
                         pointCount++;
                         runLength++;
@@ -161,13 +162,13 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
                 }
             }
         } else {
-            for (sampleIndex = 0; sampleIndex < b40; sampleIndex++) {
+            for (sampleIndex = 0; sampleIndex < sampleCount; sampleIndex++) {
                 unscaledPoint = &sourcePoints[indices[sampleIndex]];
 
                 if (indices[sampleIndex] == 0xffff || IsStrokeEndMarker(unscaledPoint)) {
                     if (runLength >= 2) {
-                        destPoint->mX = b36.mX = -1;
-                        destPoint->mY = b36.mY = -1;
+                        destPoint->mX = lastPoint.mX = -1;
+                        destPoint->mY = lastPoint.mY = -1;
                         destPoint++;
                         pointCount++;
                         strokeCount++;
@@ -179,8 +180,8 @@ s32 BuildInputPattern(struct InputPattern *pattern, struct StrokePointList *stro
                     }
                     runLength = 0;
                 } else {
-                    if (b36.mX != unscaledPoint->mX || b36.mY != unscaledPoint->mY) {
-                        *destPoint = b36 = *unscaledPoint;
+                    if (lastPoint.mX != unscaledPoint->mX || lastPoint.mY != unscaledPoint->mY) {
+                        *destPoint = lastPoint = *unscaledPoint;
                         destPoint++;
                         pointCount++;
                         runLength++;
@@ -217,8 +218,8 @@ void CalcPatternGeometry(struct PatternData *data) {
     s32 isStrokeStart;
     s32 strokeSize;
     u16 segmentAngle;
-    struct BoundingBox b44;
-    struct StrokePoint b40;
+    struct BoundingBox strokeBox;
+    struct StrokePoint previousPoint;
 
     data->mWholeLength = 0;
     data->mWholeBox.mX1 = 0x200;
@@ -228,10 +229,10 @@ void CalcPatternGeometry(struct PatternData *data) {
     pointCount = data->mPointCount;
     point = data->mPoints;
     if (pointCount >= 2 && point[1].mX != -1) {
-        b40.mX = point[0].mX * 2 - point[1].mX;
-        b40.mY = point[0].mY * 2 - point[1].mY;
+        previousPoint.mX = point[0].mX * 2 - point[1].mX;
+        previousPoint.mY = point[0].mY * 2 - point[1].mY;
     } else {
-        b40 = *point;
+        previousPoint = *point;
     }
     strokeIndex = 0;
     isStrokeStart = 1;
@@ -241,35 +242,36 @@ void CalcPatternGeometry(struct PatternData *data) {
                 data->mStrokes[strokeIndex] = i;
                 strokeLength = 0;
                 strokeSize = 0;
-                b44.mX1 = point->mX;
-                b44.mY1 = point->mY;
-                b44.mX2 = point->mX;
-                b44.mY2 = point->mY;
+                strokeBox.mX1 = point->mX;
+                strokeBox.mY1 = point->mY;
+                strokeBox.mX2 = point->mX;
+                strokeBox.mY2 = point->mY;
                 segmentLength = 0;
-                segmentAngle = FX_Atan2Idx(point->mY - b40.mY, point->mX - b40.mX);
+                segmentAngle = FX_Atan2Idx(point->mY - previousPoint.mY, point->mX - previousPoint.mX);
             } else {
-                if (point->mX < b44.mX1) {
-                    b44.mX1 = point->mX;
+                if (point->mX < strokeBox.mX1) {
+                    strokeBox.mX1 = point->mX;
                 }
-                if (point->mX > b44.mX2) {
-                    b44.mX2 = point->mX;
+                if (point->mX > strokeBox.mX2) {
+                    strokeBox.mX2 = point->mX;
                 }
-                if (point->mY < b44.mY1) {
-                    b44.mY1 = point->mY;
+                if (point->mY < strokeBox.mY1) {
+                    strokeBox.mY1 = point->mY;
                 }
-                if (point->mY > b44.mY2) {
-                    b44.mY2 = point->mY;
+                if (point->mY > strokeBox.mY2) {
+                    strokeBox.mY2 = point->mY;
                 }
-                segmentLength = FX_Sqrt(
-                    ((b40.mX - point->mX) * (b40.mX - point->mX) + (b40.mY - point->mY) * (b40.mY - point->mY)) << 12);
+                segmentLength = FX_Sqrt(((previousPoint.mX - point->mX) * (previousPoint.mX - point->mX) +
+                                         (previousPoint.mY - point->mY) * (previousPoint.mY - point->mY))
+                                        << 12);
                 if (segmentLength == 0) {
                     segmentLength = 1;
                 }
-                segmentAngle = FX_Atan2Idx(point->mY - b40.mY, point->mX - b40.mX);
+                segmentAngle = FX_Atan2Idx(point->mY - previousPoint.mY, point->mX - previousPoint.mX);
             }
             strokeSize++;
             strokeLength += segmentLength;
-            b40 = *point;
+            previousPoint = *point;
             isStrokeStart = 0;
         } else {
             if (strokeLength == 0) {
@@ -278,13 +280,13 @@ void CalcPatternGeometry(struct PatternData *data) {
             data->mStrokeLengths[strokeIndex] = strokeLength;
             data->mStrokeSizes[strokeIndex] = strokeSize;
             if (i + 1 < pointCount) {
-                segmentLength = FX_Sqrt(
-                    ((b40.mX - point[1].mX) * (b40.mX - point[1].mX) + (b40.mY - point[1].mY) * (b40.mY - point[1].mY))
-                    << 12);
+                segmentLength = FX_Sqrt(((previousPoint.mX - point[1].mX) * (previousPoint.mX - point[1].mX) +
+                                         (previousPoint.mY - point[1].mY) * (previousPoint.mY - point[1].mY))
+                                        << 12);
                 if (segmentLength == 0) {
                     segmentLength = 1;
                 }
-                segmentAngle = FX_Atan2Idx(point[1].mY - b40.mY, point[1].mX - b40.mX);
+                segmentAngle = FX_Atan2Idx(point[1].mY - previousPoint.mY, point[1].mX - previousPoint.mX);
             } else {
                 segmentLength = 0;
                 if (i >= 2 && point[-2].mX == -1 && point[-1].mX == -1) {
@@ -293,18 +295,18 @@ void CalcPatternGeometry(struct PatternData *data) {
                     segmentAngle = 0;
                 }
             }
-            data->mStrokeBoxes[strokeIndex] = b44;
-            if (b44.mX1 < data->mWholeBox.mX1) {
-                data->mWholeBox.mX1 = b44.mX1;
+            data->mStrokeBoxes[strokeIndex] = strokeBox;
+            if (strokeBox.mX1 < data->mWholeBox.mX1) {
+                data->mWholeBox.mX1 = strokeBox.mX1;
             }
-            if (b44.mX2 > data->mWholeBox.mX2) {
-                data->mWholeBox.mX2 = b44.mX2;
+            if (strokeBox.mX2 > data->mWholeBox.mX2) {
+                data->mWholeBox.mX2 = strokeBox.mX2;
             }
-            if (b44.mY1 < data->mWholeBox.mY1) {
-                data->mWholeBox.mY1 = b44.mY1;
+            if (strokeBox.mY1 < data->mWholeBox.mY1) {
+                data->mWholeBox.mY1 = strokeBox.mY1;
             }
-            if (b44.mY2 > data->mWholeBox.mY2) {
-                data->mWholeBox.mY2 = b44.mY2;
+            if (strokeBox.mY2 > data->mWholeBox.mY2) {
+                data->mWholeBox.mY2 = strokeBox.mY2;
             }
             data->mWholeLength += strokeLength;
             strokeIndex++;

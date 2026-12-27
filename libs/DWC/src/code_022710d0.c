@@ -546,18 +546,18 @@ s32 DWC_Http_ParseResult(struct Http *http, s32 noParseBody) {
     char *reply;
     char *headerEnd;
     char *statusSpace;
-    s8 c2;
+    s8 savedColon;
     char *colon;
-    s8 c3;
+    s8 savedLineEnd;
     char *lineEnd;
     char *bodyEnd;
     char *line;
     char *value;
-    s8 c1;
+    s8 savedStatusEnd;
     char *equals;
     char *itemValue;
     char *item;
-    s8 c4;
+    s8 savedEquals;
     struct DWCHttpParseResult results;
 
     results.mEntries = http->mLabelValues;
@@ -574,13 +574,13 @@ s32 DWC_Http_ParseResult(struct Http *http, s32 noParseBody) {
     if (statusSpace == NULL) {
         return 0;
     }
-    c1 = statusSpace[4];
+    savedStatusEnd = statusSpace[4];
     statusSpace[4] = 0;
     if (DWCi_Http_AddResult(http, &results, "httpresult", statusSpace + 1) != 1) {
-        statusSpace[4] = c1;
+        statusSpace[4] = savedStatusEnd;
         return 0;
     }
-    statusSpace[4] = c1;
+    statusSpace[4] = savedStatusEnd;
     if (noParseBody == 1 || strncmp(statusSpace + 1, "200", 3) != 0) {
         return 1;
     }
@@ -594,24 +594,24 @@ s32 DWC_Http_ParseResult(struct Http *http, s32 noParseBody) {
         if (colon == NULL) {
             break;
         }
-        c2 = *colon;
+        savedColon = *colon;
         *colon = 0;
         value = colon + 2;
         lineEnd = strstr(value, "\r\n");
         if (lineEnd == NULL) {
-            *colon = c2;
+            *colon = savedColon;
             break;
         }
-        c3 = *lineEnd;
+        savedLineEnd = *lineEnd;
         *lineEnd = 0;
         if (DWCi_Http_AddResult(http, &results, line, value) != 1) {
-            *colon = c2;
-            *lineEnd = c3;
+            *colon = savedColon;
+            *lineEnd = savedLineEnd;
             return 0;
         }
         line = value + strlen(value);
-        *colon = c2;
-        *lineEnd = c3;
+        *colon = savedColon;
+        *lineEnd = savedLineEnd;
         line += 2;
     }
     for (item = headerEnd + 4; item < bodyEnd;) {
@@ -619,7 +619,7 @@ s32 DWC_Http_ParseResult(struct Http *http, s32 noParseBody) {
         if (equals == NULL) {
             break;
         }
-        c4 = *equals;
+        savedEquals = *equals;
         *equals = 0;
         itemValue = equals + 1;
         lineEnd = strstr(itemValue, "&");
@@ -627,21 +627,21 @@ s32 DWC_Http_ParseResult(struct Http *http, s32 noParseBody) {
             lineEnd = strstr(itemValue, "\r\n");
         }
         if (lineEnd != NULL) {
-            c3 = *lineEnd;
+            savedLineEnd = *lineEnd;
             *lineEnd = 0;
         }
         if (DWCi_Http_AddResult(http, &results, item, itemValue) != 1) {
-            *equals = c4;
+            *equals = savedEquals;
             if (lineEnd != NULL) {
-                *lineEnd = c3;
+                *lineEnd = savedLineEnd;
             }
             return 0;
         }
         item = itemValue + strlen(itemValue);
-        *equals = c4;
+        *equals = savedEquals;
         item += 1;
         if (lineEnd != NULL) {
-            *lineEnd = c3;
+            *lineEnd = savedLineEnd;
         }
     }
     return 1;
@@ -694,20 +694,20 @@ s32 DWC_Http_GetRawResult(struct Http *http, const char *label, char *buffer, s3
 void FreeHttpLabelValues(struct Http *http, struct DWCHttpLabelValue *entries, s32 count) {
     void (*freeFunc)(char *, void *, s32) = http->mHttpParam.mFree;
     s32 i;
-    char *n0;
-    char *n1;
+    char *labelTag;
+    char *valueTag;
 
     i = 0;
     if (i < count) {
-        n0 = "FREE array_entry[i].label";
-        n1 = "FREE array_entry[i].value";
+        labelTag = "FREE array_entry[i].label";
+        valueTag = "FREE array_entry[i].value";
         do {
             if (entries[i].mLabel != NULL) {
-                freeFunc(n0, entries[i].mLabel, 0);
+                freeFunc(labelTag, entries[i].mLabel, 0);
                 entries[i].mLabel = NULL;
             }
             if (entries[i].mValue != NULL) {
-                freeFunc(n1, entries[i].mValue, 0);
+                freeFunc(valueTag, entries[i].mValue, 0);
                 entries[i].mValue = NULL;
             }
             i++;

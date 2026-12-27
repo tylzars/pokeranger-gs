@@ -12,38 +12,40 @@ void CPSi_big_montpower(u16 *result, u16 *base, u16 *exponent, s32 digitCount, u
     u16 *p;
     s32 n;
     s32 i;
-    u16 *b0;
-    u16 *b1;
-    u16 *b2;
-    u16 *b3;
-    u16 *b4;
-    u16 *b5;
+    u16 *modulusPrime;
+    u16 *montBase;
+    u16 *reduceFactor;
+    u16 *reduceProduct;
+    u16 *savedCopy;
+    u16 *divisionWork;
     p = CPSiAlloc(digitCount * 22);
     if (p == NULL) {
         return;
     }
     MI_CpuFill8(p, 0, digitCount * 22);
-    b0 = p + digitCount;
-    b1 = b0 + digitCount;
-    b2 = b1 + digitCount;
-    b3 = b2 + digitCount;
-    b4 = b3 + digitCount;
-    b5 = b4 + digitCount;
+    modulusPrime = p + digitCount;
+    montBase = modulusPrime + digitCount;
+    reduceFactor = montBase + digitCount;
+    reduceProduct = reduceFactor + digitCount;
+    savedCopy = reduceProduct + digitCount;
+    divisionWork = savedCopy + digitCount;
     n = count_digits(modulus, digitCount);
     p[n] = 1;
-    CPSi_big_modinv(b0, p, modulus, digitCount, b1);
-    CPSi_big_mult(b2, p, b0, digitCount);
-    CPSi_big_sub_small(b0, b2, 1, digitCount);
-    CPSi_big_div(b0, b0, modulus, NULL, digitCount, b5);
-    CPSi_big_mult(b1, base, p, digitCount);
-    CPSi_big_div(NULL, b1, modulus, b1, digitCount, b5);
-    CPSi_big_div(NULL, p, modulus, result, digitCount, b5);
+    CPSi_big_modinv(modulusPrime, p, modulus, digitCount, montBase);
+    CPSi_big_mult(reduceFactor, p, modulusPrime, digitCount);
+    CPSi_big_sub_small(modulusPrime, reduceFactor, 1, digitCount);
+    CPSi_big_div(modulusPrime, modulusPrime, modulus, NULL, digitCount, divisionWork);
+    CPSi_big_mult(montBase, base, p, digitCount);
+    CPSi_big_div(NULL, montBase, modulus, montBase, digitCount, divisionWork);
+    CPSi_big_div(NULL, p, modulus, result, digitCount, divisionWork);
     for (i = 0; i < (u32) (n << 4); i++) {
-        CPSi_big_montmult(result, b4, (u16 *) 1, digitCount, n, modulus, b0, b2, b3);
+        CPSi_big_montmult(result, savedCopy, (u16 *) 1, digitCount, n, modulus, modulusPrime, reduceFactor,
+                          reduceProduct);
         if ((exponent[n - (i >> 4) - 1] & (0x8000u >> (i & 0xf))) != 0) {
-            CPSi_big_montmult(result, b4, b1, digitCount, n, modulus, b0, b2, b3);
+            CPSi_big_montmult(result, savedCopy, montBase, digitCount, n, modulus, modulusPrime, reduceFactor,
+                              reduceProduct);
         }
     }
-    CPSi_big_montmult(result, b4, NULL, digitCount, n, modulus, b0, b2, b3);
+    CPSi_big_montmult(result, savedCopy, NULL, digitCount, n, modulus, modulusPrime, reduceFactor, reduceProduct);
     CPSiFree(p);
 }

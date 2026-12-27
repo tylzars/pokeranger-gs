@@ -142,11 +142,11 @@ void CDoubleScreenScene::DrawDoubleScreenGraphics() {
     renderer->SetCamera(&context->mCamera);
     context->Draw();
     Vec2 old = context->mCamera.mPos;
-    Vec2 tmp = old;
+    Vec2 drawPosition = old;
     if (mShowsLowerHalf != FALSE) {
-        tmp.mY -= 0xc0000;
+        drawPosition.mY -= 0xc0000;
     }
-    context->mCamera.mPos = tmp;
+    context->mCamera.mPos = drawPosition;
     renderer->SetupMatrices();
     context->mCamera.mPos = old;
     renderer->Draw();

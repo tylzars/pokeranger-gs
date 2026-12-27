@@ -588,56 +588,62 @@ s32 GetErrorCode(void) {
 
 s32 CheckAndCopyValueRecordsToRequest(ValueRecordsRequest *request) {
     u8 *recordBytes = request->mRecordBytes;
-    FourValueRecord *fourValueRecord0 = &gParsedItems[0].mFourValueRecord0;
-    FourValueRecord *fourValueRecord1 = &gParsedItems[0].mFourValueRecord1;
-    SingleValueRecord *singleValueRecord0 = &gParsedItems[0].mSingleValueRecord0;
-    SingleValueRecord *singleValueRecord1 = &gParsedItems[0].mSingleValueRecord1;
+    FourValueRecord *firstFourValueRecord = &gParsedItems[0].mFourValueRecord0;
+    FourValueRecord *secondFourValueRecord = &gParsedItems[0].mFourValueRecord1;
+    SingleValueRecord *firstSingleValueRecord = &gParsedItems[0].mSingleValueRecord0;
+    SingleValueRecord *secondSingleValueRecord = &gParsedItems[0].mSingleValueRecord1;
     if (recordBytes == NULL) {
         return -1;
     }
     request->mWantedRecordMask = gRequestState.mWantedRecordMask & gRequestState.mFoundRecordMask;
     FillBytes2(recordBytes, 0, 0x154);
     if (request->mWantedRecordMask & VALUE_RECORD_MASK_KEY_SET_FIRST) {
-        CopyBytes(recordBytes, fourValueRecord0->mWepKeys[0], fourValueRecord0->mValueLength);
-        CopyBytes(recordBytes + 6, fourValueRecord0->mWepKeys[1], fourValueRecord0->mValueLength);
-        CopyBytes(recordBytes + 0xc, fourValueRecord0->mWepKeys[2], fourValueRecord0->mValueLength);
-        CopyBytes(recordBytes + 0x12, fourValueRecord0->mWepKeys[3], fourValueRecord0->mValueLength);
-        if (CheckBytesInRange0x20To0x7f(fourValueRecord0->mString, GetStringLength2(fourValueRecord0->mString)) != 0) {
+        CopyBytes(recordBytes, firstFourValueRecord->mWepKeys[0], firstFourValueRecord->mValueLength);
+        CopyBytes(recordBytes + 6, firstFourValueRecord->mWepKeys[1], firstFourValueRecord->mValueLength);
+        CopyBytes(recordBytes + 0xc, firstFourValueRecord->mWepKeys[2], firstFourValueRecord->mValueLength);
+        CopyBytes(recordBytes + 0x12, firstFourValueRecord->mWepKeys[3], firstFourValueRecord->mValueLength);
+        if (CheckBytesInRange0x20To0x7f(firstFourValueRecord->mString,
+                                        GetStringLength2(firstFourValueRecord->mString)) != 0) {
             goto fail;
         }
-        CopyBytes(recordBytes + 0x18, fourValueRecord0->mString, GetStringLength2(fourValueRecord0->mString));
+        CopyBytes(recordBytes + 0x18, firstFourValueRecord->mString, GetStringLength2(firstFourValueRecord->mString));
     }
     if (request->mWantedRecordMask & VALUE_RECORD_MASK_KEY_SET_SECOND) {
-        CopyBytes(recordBytes + 0x39, fourValueRecord1->mWepKeys[0], fourValueRecord1->mValueLength);
-        CopyBytes(recordBytes + 0x47, fourValueRecord1->mWepKeys[1], fourValueRecord1->mValueLength);
-        CopyBytes(recordBytes + 0x55, fourValueRecord1->mWepKeys[2], fourValueRecord1->mValueLength);
-        CopyBytes(recordBytes + 0x63, fourValueRecord1->mWepKeys[3], fourValueRecord1->mValueLength);
-        if (CheckBytesInRange0x20To0x7f(fourValueRecord1->mString, GetStringLength2(fourValueRecord1->mString)) != 0) {
+        CopyBytes(recordBytes + 0x39, secondFourValueRecord->mWepKeys[0], secondFourValueRecord->mValueLength);
+        CopyBytes(recordBytes + 0x47, secondFourValueRecord->mWepKeys[1], secondFourValueRecord->mValueLength);
+        CopyBytes(recordBytes + 0x55, secondFourValueRecord->mWepKeys[2], secondFourValueRecord->mValueLength);
+        CopyBytes(recordBytes + 0x63, secondFourValueRecord->mWepKeys[3], secondFourValueRecord->mValueLength);
+        if (CheckBytesInRange0x20To0x7f(secondFourValueRecord->mString,
+                                        GetStringLength2(secondFourValueRecord->mString)) != 0) {
             goto fail;
         }
-        CopyBytes(recordBytes + 0x71, fourValueRecord1->mString, GetStringLength2(fourValueRecord1->mString));
+        CopyBytes(recordBytes + 0x71, secondFourValueRecord->mString, GetStringLength2(secondFourValueRecord->mString));
     }
     if (request->mWantedRecordMask & VALUE_RECORD_MASK_SINGLE_VALUE_FIRST) {
-        if (CheckBytesInRange0x20To0x7f(singleValueRecord0->mValue, singleValueRecord0->mValueLength - 1) != 0) {
-            goto fail;
-        }
-        CopyBytes(recordBytes + 0x92, singleValueRecord0->mValue, singleValueRecord0->mValueLength);
-        if (CheckBytesInRange0x20To0x7f(singleValueRecord0->mString, GetStringLength2(singleValueRecord0->mString)) !=
+        if (CheckBytesInRange0x20To0x7f(firstSingleValueRecord->mValue, firstSingleValueRecord->mValueLength - 1) !=
             0) {
             goto fail;
         }
-        CopyBytes(recordBytes + 0xd2, singleValueRecord0->mString, GetStringLength2(singleValueRecord0->mString));
+        CopyBytes(recordBytes + 0x92, firstSingleValueRecord->mValue, firstSingleValueRecord->mValueLength);
+        if (CheckBytesInRange0x20To0x7f(firstSingleValueRecord->mString,
+                                        GetStringLength2(firstSingleValueRecord->mString)) != 0) {
+            goto fail;
+        }
+        CopyBytes(recordBytes + 0xd2, firstSingleValueRecord->mString,
+                  GetStringLength2(firstSingleValueRecord->mString));
     }
     if (request->mWantedRecordMask & VALUE_RECORD_MASK_SINGLE_VALUE_SECOND) {
-        if (CheckBytesInRange0x20To0x7f(singleValueRecord1->mValue, singleValueRecord1->mValueLength - 1) != 0) {
-            goto fail;
-        }
-        CopyBytes(recordBytes + 0xf3, singleValueRecord1->mValue, singleValueRecord1->mValueLength);
-        if (CheckBytesInRange0x20To0x7f(singleValueRecord1->mString, GetStringLength2(singleValueRecord1->mString)) !=
+        if (CheckBytesInRange0x20To0x7f(secondSingleValueRecord->mValue, secondSingleValueRecord->mValueLength - 1) !=
             0) {
             goto fail;
         }
-        CopyBytes(recordBytes + 0x133, singleValueRecord1->mString, GetStringLength2(singleValueRecord1->mString));
+        CopyBytes(recordBytes + 0xf3, secondSingleValueRecord->mValue, secondSingleValueRecord->mValueLength);
+        if (CheckBytesInRange0x20To0x7f(secondSingleValueRecord->mString,
+                                        GetStringLength2(secondSingleValueRecord->mString)) != 0) {
+            goto fail;
+        }
+        CopyBytes(recordBytes + 0x133, secondSingleValueRecord->mString,
+                  GetStringLength2(secondSingleValueRecord->mString));
     }
     request->mResultCode = VALUE_RECORDS_RESULT_OK;
     return 0;

@@ -655,9 +655,9 @@ void CCaptureContext::CheckPlayStart() {
 void CCaptureContext::FollowHostState() {
     s32 flags __attribute__((aligned(4)));
     s32 stateByte;
-    s32 v3;
+    s32 startFlag;
     s32 startState;
-    s32 v5;
+    s32 intrusionStartFlag;
     s32 state;
     s32 hostState;
 
@@ -688,8 +688,8 @@ void CCaptureContext::FollowHostState() {
             mIsPlayStarted = TRUE;
             return;
         }
-        v3 = mHasSeenHostPlayStarted;
-        if (v3 != 0 && v3 != 1) {
+        startFlag = mHasSeenHostPlayStarted;
+        if (startFlag != 0 && startFlag != 1) {
             return;
         }
         if (mState != CAPTURE_STATE_NORMAL) {
@@ -721,7 +721,7 @@ void CCaptureContext::FollowHostState() {
             mHostNotStartedCount = mHostNotStartedCount + 1;
             return;
         }
-        if (startState != CAPTURE_STATE_INTRUSION || (v5 = mHasSeenHostPlayStarted) != 1) {
+        if (startState != CAPTURE_STATE_INTRUSION || (intrusionStartFlag = mHasSeenHostPlayStarted) != 1) {
             return;
         }
         if (mHostStateArg == 0) {

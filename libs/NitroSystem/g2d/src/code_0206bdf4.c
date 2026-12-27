@@ -181,10 +181,10 @@ void NNSi_G2dTextCanvasDrawTextAlign(TextCanvas *txn, s32 drawX, s32 drawY, s32 
 }
 
 static inline NNSG2dTextRect GetFontTextRect(TextCanvas *txn, u8 *txt) {
-    NNSG2dTextRect v1;
+    NNSG2dTextRect textRect;
 
-    NNSi_G2dFontGetTextRect(&v1, txn->mFont, txn->mCharSpacing, txn->mLineSpacing, txt);
-    return v1;
+    NNSi_G2dFontGetTextRect(&textRect, txn->mFont, txn->mCharSpacing, txn->mLineSpacing, txt);
+    return textRect;
 }
 
 static inline NNSG2dTextRect GetCanvasTextRect(TextCanvas *txn, u8 *txt) {

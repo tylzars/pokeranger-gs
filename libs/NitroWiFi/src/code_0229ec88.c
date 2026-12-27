@@ -201,11 +201,11 @@ s32 SOCLi_ExecWriteCommand(SOCLSocket *socket, u8 *buffer, s32 length, s32 ringI
 void CPS_TcpClose(void);
 
 static inline s32 IsWriteSocketTCP(SOCLSocket *socket) {
-    BOOL v1 = TRUE;
+    BOOL isTcp = TRUE;
     if (socket->mFlagMode != 0 && socket->mFlagMode != 4) {
-        v1 = FALSE;
+        isTcp = FALSE;
     }
-    return v1;
+    return isTcp;
 }
 
 s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet) {

@@ -48,14 +48,15 @@ BOOL CopyStrokePointList(struct StrokePointList *source, struct StrokePointList 
 }
 
 s32 GetPrototypeSetBufferSize(struct PrototypeList *prototypes, s32 kindMask, s32 onlyEnabled, s32 unused) {
-    s32 b32;
-    s32 b28;
-    s32 b24;
-    u8 b20[4];
-    u8 b16[4];
+    s32 pointCount;
+    s32 strokeCount;
+    s32 patternCount;
+    u8 maxPointCount[4];
+    u8 maxStrokeCount[4];
 
-    CountPrototypeListSizes(&b32, &b28, &b24, b20, b16, prototypes, kindMask, onlyEnabled);
-    return CalcPrototypeSetBufferSize(b32, b28, b24);
+    CountPrototypeListSizes(&pointCount, &strokeCount, &patternCount, maxPointCount, maxStrokeCount, prototypes,
+                            kindMask, onlyEnabled);
+    return CalcPrototypeSetBufferSize(pointCount, strokeCount, patternCount);
 }
 
 s32 InitPrototypePatternSet(struct PrototypePatternSet *patternSet, void *buffer, struct PrototypeList *prototypes,
@@ -92,18 +93,18 @@ s32 GetInputPatternBufferSize(s32 maxPointCount, s32 maxStrokeCount) {
 s32 InitInputPattern(struct InputPattern *pattern, void *buffer, struct StrokePointList *strokes, s32 maxPointCount,
                      s32 maxStrokeCount, struct InputPatternParam *param) {
     s32 bufferSize;
-    struct InputPatternArrays b4;
+    struct InputPatternArrays arrays;
 
-    bufferSize = SetInputPatternArrays(&b4, buffer, maxPointCount, maxStrokeCount);
-    pattern->mData.mPoints = b4.mPoints;
-    pattern->mData.mStrokes = b4.mStrokes;
-    pattern->mData.mStrokeSizes = b4.mStrokeSizes;
-    pattern->mData.mLineSegmentLengths = b4.mLineSegmentLengths;
-    pattern->mData.mLineSegmentRatios = b4.mLineSegmentRatios;
-    pattern->mData.mLineSegmentAngles = b4.mLineSegmentAngles;
-    pattern->mData.mStrokeLengths = b4.mStrokeLengths;
-    pattern->mData.mStrokeRatios = b4.mStrokeRatios;
-    pattern->mData.mStrokeBoxes = b4.mStrokeBoxes;
+    bufferSize = SetInputPatternArrays(&arrays, buffer, maxPointCount, maxStrokeCount);
+    pattern->mData.mPoints = arrays.mPoints;
+    pattern->mData.mStrokes = arrays.mStrokes;
+    pattern->mData.mStrokeSizes = arrays.mStrokeSizes;
+    pattern->mData.mLineSegmentLengths = arrays.mLineSegmentLengths;
+    pattern->mData.mLineSegmentRatios = arrays.mLineSegmentRatios;
+    pattern->mData.mLineSegmentAngles = arrays.mLineSegmentAngles;
+    pattern->mData.mStrokeLengths = arrays.mStrokeLengths;
+    pattern->mData.mStrokeRatios = arrays.mStrokeRatios;
+    pattern->mData.mStrokeBoxes = arrays.mStrokeBoxes;
     pattern->mBuffer = buffer;
     pattern->mBufferSize = bufferSize;
     return BuildInputPattern(pattern, strokes, maxPointCount, maxStrokeCount, param);
@@ -117,37 +118,37 @@ void GetInputPatternStrokes(struct StrokePointList *strokes, struct InputPattern
 void CountPrototypeListSizes(s32 *pointCount, s32 *strokeCount, s32 *patternCount, s32 *maxPointCount,
                              s32 *maxStrokeCount, struct PrototypeList *prototypes, s32 kindMask, s32 onlyEnabled) {
     s32 i;
-    s32 sum1;
-    s32 sum2;
-    s32 n2;
-    s32 max1;
-    s32 max2;
+    s32 pointTotal;
+    s32 strokeTotal;
+    s32 patternTotal;
+    s32 pointPeak;
+    s32 strokePeak;
     struct PrototypeEntry *p;
 
-    n2 = 0;
-    sum2 = 0;
-    sum1 = 0;
-    max2 = 0;
-    max1 = 0;
+    patternTotal = 0;
+    strokeTotal = 0;
+    pointTotal = 0;
+    strokePeak = 0;
+    pointPeak = 0;
     p = prototypes->mEntries;
     for (i = 0; prototypes->mEntryCount > i; i++, p++) {
         if ((p->mEnabled != 0 || onlyEnabled == 0) && (p->mKind & kindMask) != 0) {
-            n2++;
-            sum1 += p->mPointCount;
-            sum2 += p->mStrokeCount;
-            if (max1 < p->mPointCount) {
-                max1 = p->mPointCount;
+            patternTotal++;
+            pointTotal += p->mPointCount;
+            strokeTotal += p->mStrokeCount;
+            if (pointPeak < p->mPointCount) {
+                pointPeak = p->mPointCount;
             }
-            if (max2 < p->mStrokeCount) {
-                max2 = p->mStrokeCount;
+            if (strokePeak < p->mStrokeCount) {
+                strokePeak = p->mStrokeCount;
             }
         }
     }
-    *pointCount = sum1;
-    *strokeCount = sum2;
-    *patternCount = n2;
-    *maxPointCount = max1;
-    *maxStrokeCount = max2;
+    *pointCount = pointTotal;
+    *strokeCount = strokeTotal;
+    *patternCount = patternTotal;
+    *maxPointCount = pointPeak;
+    *maxStrokeCount = strokePeak;
 }
 
 #pragma opt_propagation off
@@ -180,32 +181,32 @@ static inline void *reserveAddress(u32 *size, u32 length, void *base) {
 s32 SetPrototypeSetArrays(struct PrototypePatternSetArrays *arrays, void *buffer, s32 pointCount, s32 strokeCount,
                           s32 patternCount) {
     u32 size = 0;
-    void *address0;
-    void *address1;
-    void *address2;
-    void *address3;
-    void *address4;
-    void *address5;
-    void *address6;
-    void *address7;
+    void *lineSegmentLengths;
+    void *strokes;
+    void *strokeSizes;
+    void *strokeLengths;
+    void *strokeBoxes;
+    void *lineSegmentRatios;
+    void *lineSegmentAngles;
+    void *strokeRatios;
 
-    address0 = reserveAddress(&size, patternCount * 0x38, buffer);
-    address1 = reserveAddress(&size, (pointCount + 1) * 4, buffer);
-    address2 = reserveAddress(&size, strokeCount * 4, buffer);
-    address3 = reserveAddress(&size, strokeCount * 4, buffer);
-    address4 = reserveAddress(&size, strokeCount * 4, buffer);
-    address5 = reserveAddress(&size, strokeCount * 8, buffer);
-    address6 = reserveAddress(&size, (pointCount + 1) * 2, buffer);
-    address7 = reserveAddress(&size, (pointCount + 1) * 2, buffer);
+    lineSegmentLengths = reserveAddress(&size, patternCount * 0x38, buffer);
+    strokes = reserveAddress(&size, (pointCount + 1) * 4, buffer);
+    strokeSizes = reserveAddress(&size, strokeCount * 4, buffer);
+    strokeLengths = reserveAddress(&size, strokeCount * 4, buffer);
+    strokeBoxes = reserveAddress(&size, strokeCount * 4, buffer);
+    lineSegmentRatios = reserveAddress(&size, strokeCount * 8, buffer);
+    lineSegmentAngles = reserveAddress(&size, (pointCount + 1) * 2, buffer);
+    strokeRatios = reserveAddress(&size, (pointCount + 1) * 2, buffer);
     arrays->mPatterns = buffer;
-    arrays->mLineSegmentLengths = address0;
-    arrays->mStrokes = address1;
-    arrays->mStrokeSizes = address2;
-    arrays->mStrokeLengths = address3;
-    arrays->mStrokeBoxes = address4;
-    arrays->mLineSegmentRatios = address5;
-    arrays->mLineSegmentAngles = address6;
-    arrays->mStrokeRatios = address7;
+    arrays->mLineSegmentLengths = lineSegmentLengths;
+    arrays->mStrokes = strokes;
+    arrays->mStrokeSizes = strokeSizes;
+    arrays->mStrokeLengths = strokeLengths;
+    arrays->mStrokeBoxes = strokeBoxes;
+    arrays->mLineSegmentRatios = lineSegmentRatios;
+    arrays->mLineSegmentAngles = lineSegmentAngles;
+    arrays->mStrokeRatios = strokeRatios;
     return size + strokeCount * 2;
 }
 
@@ -264,31 +265,31 @@ s32 CalcInputPatternBufferSize(s32 maxPointCount, s32 maxStrokeCount) {
 
 s32 SetInputPatternArrays(struct InputPatternArrays *arrays, void *buffer, s32 maxPointCount, s32 maxStrokeCount) {
     u32 size = 0;
-    void *address1;
-    void *address2;
-    void *address3;
-    void *address4;
-    void *address5;
-    void *address6;
-    void *address7;
-    void *address8;
+    void *strokes;
+    void *strokeSizes;
+    void *lineSegmentLengths;
+    void *strokeLengths;
+    void *strokeBoxes;
+    void *lineSegmentRatios;
+    void *lineSegmentAngles;
+    void *strokeRatios;
 
-    address1 = reserveAddress(&size, maxPointCount * 4, buffer);
-    address2 = reserveAddress(&size, maxStrokeCount * 4, buffer);
-    address3 = reserveAddress(&size, maxStrokeCount * 4, buffer);
-    address4 = reserveAddress(&size, (maxPointCount + 1) * 4, buffer);
-    address5 = reserveAddress(&size, maxStrokeCount * 4, buffer);
-    address6 = reserveAddress(&size, maxStrokeCount * 8, buffer);
-    address7 = reserveAddress(&size, (maxPointCount + 1) * 2, buffer);
-    address8 = reserveAddress(&size, (maxPointCount + 1) * 2, buffer);
+    strokes = reserveAddress(&size, maxPointCount * 4, buffer);
+    strokeSizes = reserveAddress(&size, maxStrokeCount * 4, buffer);
+    lineSegmentLengths = reserveAddress(&size, maxStrokeCount * 4, buffer);
+    strokeLengths = reserveAddress(&size, (maxPointCount + 1) * 4, buffer);
+    strokeBoxes = reserveAddress(&size, maxStrokeCount * 4, buffer);
+    lineSegmentRatios = reserveAddress(&size, maxStrokeCount * 8, buffer);
+    lineSegmentAngles = reserveAddress(&size, (maxPointCount + 1) * 2, buffer);
+    strokeRatios = reserveAddress(&size, (maxPointCount + 1) * 2, buffer);
     arrays->mPoints = buffer;
-    arrays->mStrokes = address1;
-    arrays->mStrokeSizes = address2;
-    arrays->mLineSegmentLengths = address3;
-    arrays->mStrokeLengths = address4;
-    arrays->mStrokeBoxes = address5;
-    arrays->mLineSegmentRatios = address6;
-    arrays->mLineSegmentAngles = address7;
-    arrays->mStrokeRatios = address8;
+    arrays->mStrokes = strokes;
+    arrays->mStrokeSizes = strokeSizes;
+    arrays->mLineSegmentLengths = lineSegmentLengths;
+    arrays->mStrokeLengths = strokeLengths;
+    arrays->mStrokeBoxes = strokeBoxes;
+    arrays->mLineSegmentRatios = lineSegmentRatios;
+    arrays->mLineSegmentAngles = lineSegmentAngles;
+    arrays->mStrokeRatios = strokeRatios;
     return size + maxStrokeCount * 2;
 }

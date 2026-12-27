@@ -85,9 +85,9 @@ void FindExceptionRecordForAddress(u32 address, UnwindInfo *info) {
     u32 c;
     u32 d;
     u32 f;
-    s32 e0;
-    s32 e1;
-    s32 e2;
+    s32 startDelta;
+    s32 rangeLength;
+    s32 actionOffset;
     UnwindInfo *result;
 
     result = info;
@@ -110,20 +110,20 @@ void FindExceptionRecordForAddress(u32 address, UnwindInfo *info) {
     q = SkipExceptionRecordHeader(result->mFrameHeader);
     d = 0;
     for (;;) {
-        q = ReadUnsignedVariableLengthValue(q, &e0);
-        if (e0 == 0) {
+        q = ReadUnsignedVariableLengthValue(q, &startDelta);
+        if (startDelta == 0) {
             return;
         }
-        q = ReadUnsignedVariableLengthValue(q, &e1);
-        q = ReadUnsignedVariableLengthValue(q, &e2);
-        f = d + e0;
+        q = ReadUnsignedVariableLengthValue(q, &rangeLength);
+        q = ReadUnsignedVariableLengthValue(q, &actionOffset);
+        f = d + startDelta;
         if (c < f) {
             return;
         }
-        d = f + e1;
+        d = f + rangeLength;
         if (c <= d) {
             break;
         }
     }
-    result->mAction = result->mFrameHeader + e2;
+    result->mAction = result->mFrameHeader + actionOffset;
 }

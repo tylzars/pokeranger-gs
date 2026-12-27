@@ -35,164 +35,173 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
         u8 d = *p;
         switch (d & 0x1f) {
             case 1: {
-                s32 b0;
+                s32 branchOffset;
 
-                ReadSignedVariableLengthValue(p + 1, &b0);
-                b->mAction += b0;
+                ReadSignedVariableLengthValue(p + 1, &branchOffset);
+                b->mAction += branchOffset;
                 break;
             }
             case 2: {
-                s32 b0;
+                s32 localOffset;
 
-                s = ReadSignedVariableLengthValue(p + 1, &b0);
-                ((void (*)(void *, s32)) ReadUnalignedU32(s))(a->mFramePointer + b0, -1);
+                s = ReadSignedVariableLengthValue(p + 1, &localOffset);
+                ((void (*)(void *, s32)) ReadUnalignedU32(s))(a->mFramePointer + localOffset, -1);
                 b->mAction = s + 4;
                 break;
             }
             case 3: {
-                s32 b1;
-                s32 b0;
+                s32 localOffset;
+                s32 conditionSlot;
                 e = b->mAction[0] & 0x40;
-                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
+                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &conditionSlot), &localOffset);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
-                if ((e ? (u8) a->mFrame.mRegisters[b0] : *(a->mFramePointer + b0)) != 0) {
-                    ((void (*)(void *, s32)) f)(a->mFramePointer + b1, -1);
+                if ((e ? (u8) a->mFrame.mRegisters[conditionSlot] : *(a->mFramePointer + conditionSlot)) != 0) {
+                    ((void (*)(void *, s32)) f)(a->mFramePointer + localOffset, -1);
                 }
                 b->mAction = p;
                 break;
             }
             case 4: {
-                s32 b0;
+                s32 pointerSlot;
                 e = b->mAction[0] & 0x20;
-                s = ReadSignedVariableLengthValue(p + 1, &b0);
+                s = ReadSignedVariableLengthValue(p + 1, &pointerSlot);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
-                ((void (*)(void *, s32)) f)(e ? a->mFrame.mRegisters[b0] : *(void **) (a->mFramePointer + b0), -1);
+                ((void (*)(void *, s32)) f)(
+                    e ? a->mFrame.mRegisters[pointerSlot] : *(void **) (a->mFramePointer + pointerSlot), -1);
                 b->mAction = p;
                 break;
             }
             case 5: {
-                u32 b2;
-                u32 b1;
-                s32 b0;
+                u32 elementSize;
+                u32 elementCount;
+                s32 localOffset;
                 s = ReadUnsignedVariableLengthValue(
-                    ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1), &b2);
+                    ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &localOffset), &elementCount),
+                    &elementSize);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
-                q = a->mFramePointer + b0 + b1 * b2;
-                for (n = b1; n > 0; n--) {
-                    q -= b2;
+                q = a->mFramePointer + localOffset + elementCount * elementSize;
+                for (n = elementCount; n > 0; n--) {
+                    q -= elementSize;
                     ((void (*)(void *, s32)) f)(q, -1);
                 }
                 b->mAction = p;
                 break;
             }
             case 6: {
-                s32 b1;
-                s32 b0;
+                s32 memberOffset;
+                s32 objectSlot;
                 e = b->mAction[0] & 0x20;
-                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
+                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &objectSlot), &memberOffset);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
-                q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
-                ((void (*)(void *, s32)) f)(q + b1, 0);
+                q = e ? a->mFrame.mRegisters[objectSlot] : *(u8 **) (a->mFramePointer + objectSlot);
+                ((void (*)(void *, s32)) f)(q + memberOffset, 0);
                 b->mAction = p;
                 break;
             }
             case 7: {
-                s32 b1;
-                s32 b0;
+                s32 memberOffset;
+                s32 objectSlot;
                 e = b->mAction[0] & 0x20;
-                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
+                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &objectSlot), &memberOffset);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
-                q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
-                ((void (*)(void *, s32)) f)(q + b1, -1);
+                q = e ? a->mFrame.mRegisters[objectSlot] : *(u8 **) (a->mFramePointer + objectSlot);
+                ((void (*)(void *, s32)) f)(q + memberOffset, -1);
                 b->mAction = p;
                 break;
             }
             case 8: {
-                s32 b2;
-                s32 b1;
-                s32 b0;
+                s32 memberOffset;
+                s32 objectSlot;
+                s32 conditionSlot;
                 g = d & 0x20;
                 s = ReadSignedVariableLengthValue(
-                    ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1), &b2);
+                    ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &conditionSlot), &objectSlot),
+                    &memberOffset);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
-                if (((d & 0x40) ? (s16) a->mFrame.mRegisters[b0] : *(s16 *) (a->mFramePointer + b0)) != 0) {
-                    q = g ? a->mFrame.mRegisters[b1] : *(u8 **) (a->mFramePointer + b1);
-                    ((void (*)(void *, s32)) f)(q + b2, -1);
+                if (((d & 0x40) ? (s16) a->mFrame.mRegisters[conditionSlot]
+                                : *(s16 *) (a->mFramePointer + conditionSlot)) != 0) {
+                    q = g ? a->mFrame.mRegisters[objectSlot] : *(u8 **) (a->mFramePointer + objectSlot);
+                    ((void (*)(void *, s32)) f)(q + memberOffset, -1);
                 }
                 b->mAction = p;
                 break;
             }
             case 9: {
                 u8 *q;
-                u32 b3;
-                u32 b2;
-                s32 b1;
-                s32 b0;
+                u32 elementSize;
+                u32 elementCount;
+                s32 memberOffset;
+                s32 objectSlot;
                 e = b->mAction[0] & 0x20;
                 s = ReadUnsignedVariableLengthValue(
                     ReadUnsignedVariableLengthValue(
-                        ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1), &b2),
-                    &b3);
+                        ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &objectSlot), &memberOffset),
+                        &elementCount),
+                    &elementSize);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
                 if (e) {
-                    q = (u8 *) a->mFrame.mRegisters[b0] + b1;
+                    q = (u8 *) a->mFrame.mRegisters[objectSlot] + memberOffset;
                 } else {
-                    q = *(u8 **) (a->mFramePointer + b0) + b1;
+                    q = *(u8 **) (a->mFramePointer + objectSlot) + memberOffset;
                 }
-                q += b2 * b3;
-                for (n = b2; n > 0; n--) {
-                    q -= b3;
+                q += elementCount * elementSize;
+                for (n = elementCount; n > 0; n--) {
+                    q -= elementSize;
                     ((void (*)(void *, s32)) f)(q, -1);
                 }
                 b->mAction = p;
                 break;
             }
             case 10: {
-                s32 b0;
+                s32 pointerSlot;
                 e = b->mAction[0] & 0x20;
-                s = ReadSignedVariableLengthValue(p + 1, &b0);
+                s = ReadSignedVariableLengthValue(p + 1, &pointerSlot);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
-                ((void (*)(void *)) f)(e ? a->mFrame.mRegisters[b0] : *(void **) (a->mFramePointer + b0));
+                ((void (*)(void *)) f)(e ? a->mFrame.mRegisters[pointerSlot]
+                                         : *(void **) (a->mFramePointer + pointerSlot));
                 b->mAction = p;
                 break;
             }
             case 11: {
                 BOOL g;
-                s32 b1;
-                s32 b0;
+                s32 pointerSlot;
+                s32 conditionSlot;
                 g = d & 0x20;
-                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
+                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &conditionSlot), &pointerSlot);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
-                if (((d & 0x40) ? (u8) a->mFrame.mRegisters[b0] : *(a->mFramePointer + b0)) != 0) {
-                    ((void (*)(void *)) f)(g ? a->mFrame.mRegisters[b1] : *(void **) (a->mFramePointer + b1));
+                if (((d & 0x40) ? (u8) a->mFrame.mRegisters[conditionSlot] : *(a->mFramePointer + conditionSlot)) !=
+                    0) {
+                    ((void (*)(void *)) f)(g ? a->mFrame.mRegisters[pointerSlot]
+                                             : *(void **) (a->mFramePointer + pointerSlot));
                 }
                 b->mAction = p;
                 break;
             }
             case 12: {
-                s32 b1;
-                u32 b0;
+                s32 recordOffset;
+                u32 codeOffset;
 
                 if (c == p) {
                     return;
                 }
-                b->mAction = ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(p + 5, &b0), &b1);
+                b->mAction =
+                    ReadSignedVariableLengthValue(ReadUnsignedVariableLengthValue(p + 5, &codeOffset), &recordOffset);
                 break;
             }
             case 13: {
-                s32 b0;
+                s32 recordOffset;
 
-                s = ReadSignedVariableLengthValue(p + 1, &b0);
-                CatchRecord *q = (CatchRecord *) (a->mFramePointer + b0);
+                s = ReadSignedVariableLengthValue(p + 1, &recordOffset);
+                CatchRecord *q = (CatchRecord *) (a->mFramePointer + recordOffset);
                 if (q->mDestructor != NULL) {
                     if (a->mObject == q->mObject) {
                         a->mDestructor = q->mDestructor;
@@ -204,80 +213,81 @@ void RunUnwindActions(ThrowState *a, UnwindInfo *b, u8 *c) {
                 break;
             }
             case 15: {
-                s32 b2;
-                u32 b1;
-                u32 b0;
+                s32 recordOffset;
+                u32 codeOffset;
+                u32 typeCount;
 
                 if (c == p) {
                     return;
                 }
                 s = ReadSignedVariableLengthValue(
-                    ReadUnsignedVariableLengthValue(ReadUnsignedVariableLengthValue(p + 1, &b0), &b1), &b2);
-                b->mAction = s + b0 * 4;
+                    ReadUnsignedVariableLengthValue(ReadUnsignedVariableLengthValue(p + 1, &typeCount), &codeOffset),
+                    &recordOffset);
+                b->mAction = s + typeCount * 4;
                 break;
             }
             case 16: {
-                volatile u32 b3;
-                s32 b2;
-                s32 b1;
-                s32 b0;
+                volatile u32 argumentWord;
+                s32 argumentDelta;
+                s32 memberOffset;
+                s32 objectSlot;
                 e = b->mAction[0] & 0x20;
-                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b1);
-                b3 = ReadUnalignedU32(s);
-                s = ReadSignedVariableLengthValue(s + 4, &b2);
+                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &objectSlot), &memberOffset);
+                argumentWord = ReadUnalignedU32(s);
+                s = ReadSignedVariableLengthValue(s + 4, &argumentDelta);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
-                q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
-                ((void (*)(void *, u32)) f)(q + b1, b3 + b2);
+                q = e ? a->mFrame.mRegisters[objectSlot] : *(u8 **) (a->mFramePointer + objectSlot);
+                ((void (*)(void *, u32)) f)(q + memberOffset, argumentWord + argumentDelta);
                 b->mAction = p;
                 break;
             }
             case 17: {
-                s32 b3;
-                s32 b2;
-                s32 b1;
-                s32 b0;
+                s32 sourceOffset;
+                s32 memberOffset;
+                s32 sourceSlot;
+                s32 objectSlot;
                 e = b->mAction[0] & 0x20;
-                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &b0), &b2);
+                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(p + 1, &objectSlot), &memberOffset);
                 g = *s++ & 0x20;
-                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(s, &b1), &b3);
+                s = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(s, &sourceSlot), &sourceOffset);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
-                q = e ? a->mFrame.mRegisters[b0] : *(u8 **) (a->mFramePointer + b0);
-                u8 *r = g ? a->mFrame.mRegisters[b1] : *(u8 **) (a->mFramePointer + b1);
-                ((void (*)(void *, void *)) f)(q + b2, r + b3);
+                q = e ? a->mFrame.mRegisters[objectSlot] : *(u8 **) (a->mFramePointer + objectSlot);
+                u8 *r = g ? a->mFrame.mRegisters[sourceSlot] : *(u8 **) (a->mFramePointer + sourceSlot);
+                ((void (*)(void *, void *)) f)(q + memberOffset, r + sourceOffset);
                 b->mAction = p;
                 break;
             }
             case 18: {
                 u8 *q;
-                u32 b2;
-                s32 b1;
-                s32 b0;
+                u32 elementSize;
+                s32 sizeSlot;
+                s32 arraySlot;
                 e = b->mAction[0] & 0x20;
-                s = ReadSignedVariableLengthValue(p + 1, &b0);
+                s = ReadSignedVariableLengthValue(p + 1, &arraySlot);
                 g = *s++ & 0x20;
-                s = ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(s, &b1), &b2);
+                s = ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(s, &sizeSlot), &elementSize);
                 f = ReadUnalignedU32(s);
                 p = s + 4;
                 if (e) {
-                    q = (u8 *) a->mFrame.mRegisters[b0];
+                    q = (u8 *) a->mFrame.mRegisters[arraySlot];
                 } else {
-                    q = *(u8 **) (a->mFramePointer + b0);
+                    q = *(u8 **) (a->mFramePointer + arraySlot);
                 }
-                u32 r = g ? a->mFrame.mRegisters[b1] : *(u32 *) (a->mFramePointer + b1);
+                u32 r = g ? a->mFrame.mRegisters[sizeSlot] : *(u32 *) (a->mFramePointer + sizeSlot);
                 q += r;
-                for (n = r / b2; n > 0; n--) {
-                    q -= b2;
+                for (n = r / elementSize; n > 0; n--) {
+                    q -= elementSize;
                     ((void (*)(void *, s32)) f)(q, -1);
                 }
                 b->mAction = p;
                 break;
             }
             case 19: {
-                s32 b0;
+                s32 skippedValue;
 
-                b->mAction = ReadSignedVariableLengthValue(p + 1, &b0);
+                b->mAction = ReadSignedVariableLengthValue(p + 1, &skippedValue);
                 break;
             }
             default:

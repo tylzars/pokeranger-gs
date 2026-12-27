@@ -7,7 +7,7 @@ int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
                           u16 dx2, u16 dy2) {
     u32 e;
     s32 r, dy, ty;
-    u16 lx2, lpx2, lpy2, lpy1, ly2;
+    u16 secondRawX, secondDotX, secondDotY, firstDotY, secondRawY;
     if (!(rawX1 < 0x1000 && rawY1 < 0x1000 && rawX2 < 0x1000 && rawY2 < 0x1000)) {
         return 1;
     }
@@ -18,16 +18,16 @@ int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
         return 1;
     }
     e = OS_DisableInterrupts();
-    lx2 = rawX2;
-    lpx2 = dx2;
-    lpy2 = dy2;
-    lpy1 = dy1;
-    ly2 = rawY2;
+    secondRawX = rawX2;
+    secondDotX = dx2;
+    secondDotY = dy2;
+    firstDotY = dy1;
+    secondRawY = rawY2;
     reg_CP_DIVCNT = 0;
-    reg_CP_DIV_NUMER_L = (rawX1 - lx2) << 8;
-    reg_CP_DIV_DENOM = (u32) (dx1 - lpx2);
-    ty = rawY1 - ly2;
-    dy = lpy1 - lpy2;
+    reg_CP_DIV_NUMER_L = (rawX1 - secondRawX) << 8;
+    reg_CP_DIV_DENOM = (u32) (dx1 - secondDotX);
+    ty = rawY1 - secondRawY;
+    dy = firstDotY - secondDotY;
     while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
     }
     r = reg_CP_DIV_RESULT_L;
@@ -41,7 +41,7 @@ int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
     calibrate->xDotSize = r;
     // Offsets are narrowed to 16 bits and range-checked.
     {
-        s32 value = (s16) ((((rawX1 + lx2) << 8) - calibrate->xDotSize * (dx1 + lpx2)) >> 7);
+        s32 value = (s16) ((((rawX1 + secondRawX) << 8) - calibrate->xDotSize * (dx1 + secondDotX)) >> 7);
         if (value >= 0x8000 || value < -0x8000) {
             OS_RestoreInterrupts(e);
             return 1;
@@ -57,7 +57,7 @@ int TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
     }
     calibrate->yDotSize = r;
     {
-        s32 value = (s16) ((((rawY1 + ly2) << 8) - calibrate->yDotSize * (lpy1 + lpy2)) >> 7);
+        s32 value = (s16) ((((rawY1 + secondRawY) << 8) - calibrate->yDotSize * (firstDotY + secondDotY)) >> 7);
         if (value >= 0x8000 || value < -0x8000) {
             return 1;
         }

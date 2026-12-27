@@ -281,7 +281,7 @@ FSResult FSi_FindPathCommand(FSFile *p_dir) {
 FSResult FSi_GetPathCommand(FSFile *p_file) {
     FSArchive *arc = p_file->mArc;
     FSDirEntry entry;
-    FSFile tmp;
+    FSFile dirFile;
     int pos;
     u8 *buf;
     u32 target;
@@ -291,8 +291,8 @@ FSResult FSi_GetPathCommand(FSFile *p_file) {
     u32 j;
     int len;
     u32 dir;
-    FS_InitFile(&tmp);
-    tmp.mArc = p_file->mArc;
+    FS_InitFile(&dirFile);
+    dirFile.mArc = p_file->mArc;
     if (((p_file->mStat & FILE_STAT_IS_DIRECTORY) ? TRUE : FALSE)) {
         dir = p_file->mProp.h.mOwnId;
         target = FS_NO_DIR;
@@ -305,20 +305,20 @@ FSResult FSi_GetPathCommand(FSFile *p_file) {
             dirCount = 0;
             dir = FS_NO_DIR;
             do {
-                FSi_SeekDirDirect(&tmp, dirIndex);
+                FSi_SeekDirDirect(&dirFile, dirIndex);
                 if (dirIndex == 0) {
                     // The root directory's parent field holds the number of directories.
-                    dirCount = tmp.mParentId;
+                    dirCount = dirFile.mParentId;
                 }
-                tmp.mArg.e.mEntry = &entry;
-                tmp.mArg.e.mSkipString = 1;
-                if (FSi_TranslateCommand(&tmp, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
+                dirFile.mArg.e.mEntry = &entry;
+                dirFile.mArg.e.mSkipString = 1;
+                if (FSi_TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
                     do {
                         if (entry.mIsDirectory == 0 && entry.mId.mFileId.mFileId == target) {
-                            dir = tmp.mProp.h.mOwnId;
+                            dir = dirFile.mProp.h.mOwnId;
                             break;
                         }
-                    } while (FSi_TranslateCommand(&tmp, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0);
+                    } while (FSi_TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0);
                 }
                 if (dir != FS_NO_DIR) {
                     break;
@@ -348,20 +348,20 @@ FSResult FSi_GetPathCommand(FSFile *p_file) {
         }
         j = dir;
         if (j != 0) {
-            FSi_SeekDirDirect(&tmp, dir);
+            FSi_SeekDirDirect(&dirFile, dir);
             do {
-                FSi_SeekDirDirect(&tmp, tmp.mParentId);
-                tmp.mArg.e.mEntry = &entry;
-                tmp.mArg.e.mSkipString = 1;
-                if (FSi_TranslateCommand(&tmp, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
+                FSi_SeekDirDirect(&dirFile, dirFile.mParentId);
+                dirFile.mArg.e.mEntry = &entry;
+                dirFile.mArg.e.mSkipString = 1;
+                if (FSi_TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
                     do {
                         if (entry.mIsDirectory != 0 && entry.mId.mDirId.h.mOwnId == j) {
                             len += entry.mNameLen + 1;
                             break;
                         }
-                    } while (FSi_TranslateCommand(&tmp, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0);
+                    } while (FSi_TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0);
                 }
-                j = tmp.mProp.h.mOwnId;
+                j = dirFile.mProp.h.mOwnId;
             } while (j != 0);
         }
         p_file->mArg.b.mTotalLen = len + 1;
@@ -389,16 +389,16 @@ FSResult FSi_GetPathCommand(FSFile *p_file) {
         off += len;
         MI_CpuCopy8(":/", buf + off, 2);
     }
-    FSi_SeekDirDirect(&tmp, dir);
+    FSi_SeekDirDirect(&dirFile, dir);
     if (target != FS_NO_DIR) {
-        tmp.mArg.e.mEntry = &entry;
-        tmp.mArg.e.mSkipString = 0;
-        if (FSi_TranslateCommand(&tmp, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
+        dirFile.mArg.e.mEntry = &entry;
+        dirFile.mArg.e.mSkipString = 0;
+        if (FSi_TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
             do {
                 if (entry.mIsDirectory == 0 && entry.mId.mFileId.mFileId == target) {
                     break;
                 }
-            } while (FSi_TranslateCommand(&tmp, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0);
+            } while (FSi_TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0);
         }
         result = entry.mNameLen + 1;
         MI_CpuCopy8(entry.mName, buf + pos - result, result);
@@ -408,12 +408,12 @@ FSResult FSi_GetPathCommand(FSFile *p_file) {
         pos -= 1;
     }
     while (dir != 0) {
-        FSi_SeekDirDirect(&tmp, tmp.mParentId);
-        tmp.mArg.e.mEntry = &entry;
-        tmp.mArg.e.mSkipString = 0;
+        FSi_SeekDirDirect(&dirFile, dirFile.mParentId);
+        dirFile.mArg.e.mEntry = &entry;
+        dirFile.mArg.e.mSkipString = 0;
         *(buf + pos - 1) = '/';
         pos--;
-        if (FSi_TranslateCommand(&tmp, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
+        if (FSi_TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
             do {
                 if (entry.mIsDirectory != 0 && entry.mId.mDirId.h.mOwnId == dir) {
                     dir = entry.mNameLen;
@@ -421,9 +421,9 @@ FSResult FSi_GetPathCommand(FSFile *p_file) {
                     pos -= dir;
                     break;
                 }
-            } while (FSi_TranslateCommand(&tmp, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0);
+            } while (FSi_TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0);
         }
-        dir = tmp.mProp.h.mOwnId;
+        dir = dirFile.mProp.h.mOwnId;
     }
     return ARCHIVE_RESULT_SUCCESS;
 }
