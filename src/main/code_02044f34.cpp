@@ -20,6 +20,7 @@
 #include "ov026/code_020e08a0.h"
 #include "gx_inlines.h"
 #include "main/code_02005e20.h"
+#include "main/code_02049d20.h"
 
 CCommuFieldUpper *gCommuFieldUpper;
 CCommuDataManager *gCommuDataManager;
@@ -590,7 +591,7 @@ void CCommuScene::UpdateMemberSelect() {
             struct CommuPacket *otherPacket = gCommuDataManager->GetOtherSendPacket();
             MIi_CpuClearFast(0, otherPacket, 0x68);
             DC_FlushRange(otherPacket, 0x68);
-            func_0204b450();
+            WhClearSendBuffer();
             if (gCommuDataManager->ConnectToBssid(chosenHost.mUnk_21) != 0) {
                 mSceneManage.ReleaseScene();
                 UpdateRoomJoin();
@@ -891,7 +892,7 @@ void CCommuScene::UpdateRoomJoin() {
         return;
     }
     SetSysMode(COMMU_SYS_MODE_ROOM_JOIN);
-    if (func_0204a9bc() != 5) {
+    if (WhGetSysStateTwin() != WH_SYSSTATE_DATASHARING) {
         waitFrames = mLinkWaitFrames;
         if (waitFrames < 0x258) {
             mLinkWaitFrames = waitFrames + 1;

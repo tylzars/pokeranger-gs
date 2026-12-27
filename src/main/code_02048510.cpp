@@ -10,19 +10,20 @@
 #include "main/code_02049d54.h"
 #include "wm_api.h"
 #include "main/code_02067948.h"
+#include "main/code_02049d20.h"
 
-const u8 data_0209c3a4[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
+const u8 gScanBssid[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0};
 
-u16 data_020b9ac2;
+u16 gTgid;
 u16 data_020b9ac4;
-s32 data_020b9acc;
+s32 gSharingFailedFrames;
 s32 data_020b9ac8;
 u8 data_020b9ac0;
-s32 data_020b9ad0[20];
-u8 data_020b9b20[2][0x1c0];
-u8 data_020b9ea0[2][0x3c0];
+BOOL gIsReceived[20];
+u8 gSendBuffers[2][0x1c0];
+u8 gReceiveBuffers[2][0x3c0];
 
-struct CaptureTouchData *func_02048510(void) {
+struct CaptureTouchData *GetCaptureTouchData(void) {
     return (struct CaptureTouchData *) data_ov003_0212282c;
 }
 
@@ -31,43 +32,43 @@ CCommuWireless::CCommuWireless() {}
 CCommuWireless::~CCommuWireless() {}
 
 void CCommuWireless::Reset() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 i __attribute__((aligned(4)));
 
-    func_020487c8(0);
-    v1 = 0;
-    mUnk_0a = v1;
-    mUnk_244 = v1;
-    gCommuData.mSendPokemonGroupIndex = v1;
-    while (v1 < 0xe) {
-        MI_CpuFill8(&gHostList[v1], 0, 0xc0);
-        gHostUnseenFrames[v1] = 0;
-        v1++;
+    SetConnectState(COMMU_CONNECT_STATE_NONE);
+    i = 0;
+    mUnk_0a = i;
+    mConnectState = i;
+    gCommuData.mSendPokemonGroupIndex = i;
+    while (i < 0xe) {
+        MI_CpuFill8(&gHostList[i], 0, 0xc0);
+        gHostUnseenFrames[i] = 0;
+        i++;
     }
-    MI_CpuFill8(data_020b9b20[0], 0, 0x1c0);
-    MI_CpuFill8(data_020b9b20[1], 0, 0x1c0);
-    MI_CpuFill8(data_020b9ea0[0], 0, 0x3c0);
-    MI_CpuFill8(data_020b9ea0[1], 0, 0x3c0);
+    MI_CpuFill8(gSendBuffers[0], 0, 0x1c0);
+    MI_CpuFill8(gSendBuffers[1], 0, 0x1c0);
+    MI_CpuFill8(gReceiveBuffers[0], 0, 0x3c0);
+    MI_CpuFill8(gReceiveBuffers[1], 0, 0x3c0);
     SetSendBufferIndex(0);
     SetReceiveBufferIndex(0);
-    v1 = 0;
-    data_020b9ac4 = v1;
-    data_020b9ac2 = v1;
-    while (v1 < 4) {
-        data_020b9ad0[v1] = 0;
-        v1++;
+    i = 0;
+    data_020b9ac4 = i;
+    gTgid = i;
+    while (i < 4) {
+        gIsReceived[i] = FALSE;
+        i++;
     }
     data_020b9ac8 = 0;
     data_020b9ac0 = 0;
     gHostCount = 0;
     this->CCommuDataManager::Reset();
-    func_0204b1a4(0);
-    gIsAcceptingEntry = 0;
-    func_020497f0(0);
-    data_020b9acc = 0;
+    WhSetConnectCallback(NULL);
+    gIsAcceptingEntry = FALSE;
+    WhSetErrorTwin(0);
+    gSharingFailedFrames = 0;
 }
 
 s32 CCommuWireless::GetAid() {
-    return func_0204b41c() & 0xff;
+    return WhGetAidTwin() & 0xff;
 }
 
 void CCommuWireless::Update() {
@@ -76,17 +77,17 @@ void CCommuWireless::Update() {
         return;
     }
     gCommuData.mUnk_04 = 1;
-    func_0204872c();
+    UpdateConnection();
 }
 
-void CCommuWireless::func_0204872c() {
-    s32 v1;
+void CCommuWireless::UpdateConnection() {
+    s32 state;
 
-    v1 = mUnk_244;
-    switch (v1) {
-        case 0:
+    state = mConnectState;
+    switch (state) {
+        case COMMU_CONNECT_STATE_NONE:
             break;
-        case 1:
+        case COMMU_CONNECT_STATE_ERROR:
             break;
         case 2:
             break;
@@ -94,147 +95,147 @@ void CCommuWireless::func_0204872c() {
             break;
         case 0xa:
             break;
-        case 6:
-            func_020487d8();
+        case COMMU_CONNECT_STATE_START_HOSTING:
+            UpdateStartHosting();
             break;
-        case 7:
-            func_020488ec();
+        case COMMU_CONNECT_STATE_SCAN:
+            UpdateScan();
             break;
-        case 8:
-            func_02048988();
+        case COMMU_CONNECT_STATE_CONNECT:
+            UpdateConnectToHost();
             break;
-        case 3:
-            func_020489f4();
+        case COMMU_CONNECT_STATE_HOSTING:
+            UpdateHosting();
             break;
-        case 5:
-            func_02048a0c();
+        case COMMU_CONNECT_STATE_JOINING:
+            UpdateJoining();
             break;
         case 9:
-            func_02048fe8();
+            NopCommuWireless();
             break;
         case 0xb:
             if (func_02048fec() == 0) {
                 return;
             }
             mUnk_04.func_02042100();
-            func_020487c8(0xa);
+            SetConnectState(0xa);
             break;
     }
 }
 
-void CCommuWireless::func_020487c8(s32 a1) {
-    if (mUnk_244 != a1) {
-        mUnk_244 = a1;
+void CCommuWireless::SetConnectState(s32 state) {
+    if (mConnectState != state) {
+        mConnectState = state;
     }
 }
 
-void CCommuWireless::func_020487d8() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CCommuWireless::UpdateStartHosting() {
+    s32 isReady;
+    s32 step;
+    s32 sysState;
+    s32 channel;
 
-    v1 = IsReady();
-    if (v1 == 0) {
+    isReady = IsReady();
+    if (isReady == 0) {
         return;
     }
-    v2 = mUnk_248;
-    switch (v2) {
+    step = mStep;
+    switch (step) {
         default:
             return;
         case 0:
-            func_0204a9e0();
-            mUnk_248 = 1;
+            WhStartChannelSearch();
+            mStep = 1;
             return;
         case 1:
-            v3 = func_0204a9bc();
-            switch (v3) {
+            sysState = WhGetSysStateTwin();
+            switch (sysState) {
                 default:
                     return;
-                case 9:
-                    func_020487c8(1);
+                case WH_SYSSTATE_ERROR:
+                    SetConnectState(COMMU_CONNECT_STATE_ERROR);
                     break;
-                case 7:
-                    v4 = func_0204ac28();
-                    if (v4 == 0) {
-                        func_020487c8(1);
+                case WH_SYSSTATE_MEASURECHANNEL:
+                    channel = WhDecideChannelTwin();
+                    if (channel == 0) {
+                        SetConnectState(COMMU_CONNECT_STATE_ERROR);
                         break;
                     }
-                    data_020b9ac2 = WM_GetNextTgid();
-                    func_0204b1a4(func_0204970c);
-                    gIsAcceptingEntry = 1;
+                    gTgid = WM_GetNextTgid();
+                    WhSetConnectCallback(IsChildAccepted);
+                    gIsAcceptingEntry = TRUE;
                     SetGameInfoName(GetOwnName());
-                    gCommuData.mGameInfoName[0x1f] = v4;
+                    gCommuData.mGameInfoName[0x1f] = channel;
                     gCommuData.mUnk_10d0 = gCommuData.mQuestId;
-                    func_0204a9a8(gCommuData.mGameInfoName, 0x24);
-                    func_0204af64(4, data_020b9ac2, v4);
-                    func_020487c8(3);
+                    WhSetUserGameInfoTwin(gCommuData.mGameInfoName, 0x24);
+                    WhConnectAsParentTwin(WH_CONNECT_MODE_PARENT_DATASHARING, gTgid, channel);
+                    SetConnectState(COMMU_CONNECT_STATE_HOSTING);
                     break;
             }
             break;
     }
 }
 
-void CCommuWireless::func_020488ec() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CCommuWireless::UpdateScan() {
+    s32 step;
+    s32 i;
+    s32 unseenFrames;
 
     if (IsReady() == 0) {
         return;
     }
-    v1 = mUnk_248;
-    switch (v1) {
+    step = mStep;
+    switch (step) {
         case 0:
-            func_02049e84(func_02049388, (struct UnkU16x3 *) data_0209c3a4, 0);
-            mUnk_248 = 1;
+            WhStartScanForParent(UpdateHostList, (struct UnkU16x3 *) gScanBssid, 0);
+            mStep = 1;
             break;
         case 1:
-            v2 = gHostCount - 1;
-            if (v2 < 0) {
+            i = gHostCount - 1;
+            if (i < 0) {
                 return;
             }
             do {
-                v3 = gHostUnseenFrames[v2] + 1;
-                gHostUnseenFrames[v2] = v3;
-                if (v3 >= 0xb4) {
-                    func_020495b8(v2);
+                unseenFrames = gHostUnseenFrames[i] + 1;
+                gHostUnseenFrames[i] = unseenFrames;
+                if (unseenFrames >= 0xb4) {
+                    RemoveHost(i);
                 }
-                v2--;
-            } while (v2 >= 0);
+                i--;
+            } while (i >= 0);
             break;
     }
 }
 
-void CCommuWireless::func_02048988() {
-    if (func_0204a9bc() == 2) {
-        func_0204a220();
+void CCommuWireless::UpdateConnectToHost() {
+    if (WhGetSysStateTwin() == WH_SYSSTATE_SCANNING) {
+        WhRequestEndScan();
         return;
     }
-    if (func_0204a9bc() != 1) {
+    if (WhGetSysStateTwin() != WH_SYSSTATE_IDLE) {
         return;
     }
-    if (!(func_0204b0a4(5, &gHostList[mUnk_24c]) == 0)) {
-        func_020487c8(5);
+    if (!(WhConnectAsChild(WH_CONNECT_MODE_CHILD_DATASHARING, &gHostList[mHostIndex]) == FALSE)) {
+        SetConnectState(COMMU_CONNECT_STATE_JOINING);
     } else {
         gCommuData.mExitKind = 4;
     }
 }
 
-void CCommuWireless::func_020489f4() {
+void CCommuWireless::UpdateHosting() {
     UpdateGameInfo(1);
 }
 
-void func_02048a0c(void) {
-    switch (func_0204a9bc()) {
-        case 8:
-        case 9:
-        case 10:
+void UpdateJoining(void) {
+    switch (WhGetSysStateTwin()) {
+        case WH_SYSSTATE_CONNECT_FAIL:
+        case WH_SYSSTATE_ERROR:
+        case WH_SYSSTATE_FATAL:
             break;
         default:
             return;
     }
-    switch (func_0204a9cc()) {
+    switch (WhGetErrorTwin()) {
         case 1:
         case 11:
         case 12:
@@ -243,54 +244,54 @@ void func_02048a0c(void) {
     }
 }
 
-void CCommuWireless::UpdateGameInfo(s32 a1) {
-    s32 v1;
-    s32 v2;
+void CCommuWireless::UpdateGameInfo(s32 unused) {
+    s32 isAccepting;
+    s32 entryFlag;
 
     if (CountConnected() >= 4) {
-        v1 = 0;
+        isAccepting = FALSE;
     } else {
-        v1 = GetIsAcceptingEntry();
+        isAccepting = GetIsAcceptingEntry();
     }
-    if (v1 != 0) {
-        v2 = 1;
+    if (isAccepting != 0) {
+        entryFlag = TRUE;
     } else {
-        v2 = 0;
+        entryFlag = FALSE;
     }
-    WM_SetGameInfo((WirelessMessageCallback) func_0204935c, gCommuData.mGameInfoName, 0x24, func_02049728(),
-                   data_020b9ac2, v2 & 0xff);
+    WM_SetGameInfo((WirelessMessageCallback) NopSetGameInfoCallback, gCommuData.mGameInfoName, 0x24, GetCommuGgid(),
+                   gTgid, entryFlag & 0xff);
 }
 
 void CCommuWireless::StartHosting() {
-    func_0204adb4();
+    WhClearSettings();
     gCommuData.mExitKind = 0;
-    gCommuData.mIsDisconnected = 0;
-    data_020b9acc = 0;
-    func_020487c8(6);
-    mUnk_248 = 0;
+    gCommuData.mIsDisconnected = FALSE;
+    gSharingFailedFrames = 0;
+    SetConnectState(COMMU_CONNECT_STATE_START_HOSTING);
+    mStep = 0;
 }
 
-s32 CCommuWireless::ConnectToHost(s32 a1) {
-    func_0204adb4();
+s32 CCommuWireless::ConnectToHost(s32 hostIndex) {
+    WhClearSettings();
     gCommuData.mExitKind = 0;
-    gCommuData.mIsDisconnected = 0;
-    mUnk_24c = a1;
-    func_020487c8(8);
-    mUnk_248 = 0;
+    gCommuData.mIsDisconnected = FALSE;
+    mHostIndex = hostIndex;
+    SetConnectState(COMMU_CONNECT_STATE_CONNECT);
+    mStep = 0;
     return 1;
 }
 
-s32 CCommuWireless::ConnectToBssid(u8 *a1) {
-    s32 v1;
+s32 CCommuWireless::ConnectToBssid(u8 *bssid) {
+    s32 hostIndex;
     s32 i;
 
-    func_0204adb4();
+    WhClearSettings();
     gCommuData.mExitKind = 0;
-    gCommuData.mIsDisconnected = 0;
-    data_020b9acc = 0;
-    for (v1 = 0; v1 < 0xe; v1++) {
+    gCommuData.mIsDisconnected = FALSE;
+    gSharingFailedFrames = 0;
+    for (hostIndex = 0; hostIndex < 0xe; hostIndex++) {
         for (i = 0; i < 6; i++) {
-            if (gHostList[v1].mBssid[i] != a1[i]) {
+            if (gHostList[hostIndex].mBssid[i] != bssid[i]) {
                 break;
             }
         }
@@ -298,245 +299,245 @@ s32 CCommuWireless::ConnectToBssid(u8 *a1) {
             break;
         }
     }
-    if (v1 >= 0xe) {
+    if (hostIndex >= 0xe) {
         return 0;
     }
-    mUnk_24c = v1;
-    func_020487c8(8);
+    mHostIndex = hostIndex;
+    SetConnectState(COMMU_CONNECT_STATE_CONNECT);
     return 1;
 }
 
 void CCommuWireless::StartScan(s32 a1) {
-    s32 v1;
-    WMBssDesc *v2;
+    s32 i;
+    WMBssDesc *host;
 
-    v1 = 0;
-    mUnk_248 = v1;
-    v2 = gHostList;
-    gHostCount = v1;
+    i = 0;
+    mStep = i;
+    host = gHostList;
+    gHostCount = i;
     do {
-        MI_CpuFill8(v2, 0, 0xc0);
-        gHostUnseenFrames[v1] = 0;
-        v1++;
-        v2++;
-    } while (v1 < 0xe);
-    func_020487c8(7);
+        MI_CpuFill8(host, 0, 0xc0);
+        gHostUnseenFrames[i] = 0;
+        i++;
+        host++;
+    } while (i < 0xe);
+    SetConnectState(COMMU_CONNECT_STATE_SCAN);
 }
 
-void CCommuWireless::SetReceived(s32 a1, s32 a2) {
-    data_020b9ad0[a1] = a2;
+void CCommuWireless::SetReceived(s32 aid, s32 isReceived) {
+    gIsReceived[aid] = isReceived;
 }
 
-s32 CCommuWireless::HasReceived(s32 a1) {
-    return data_020b9ad0[a1];
+s32 CCommuWireless::HasReceived(s32 aid) {
+    return gIsReceived[aid];
 }
 
-struct CommuPacket *CCommuWireless::GetReceivedPacket(s32 a1) {
-    return (struct CommuPacket *) (a1 * 0x68 + (GetReceiveBufferIndex() * 0x3c0 + (s32) data_020b9ea0));
+struct CommuPacket *CCommuWireless::GetReceivedPacket(s32 aid) {
+    return (struct CommuPacket *) (aid * 0x68 + (GetReceiveBufferIndex() * 0x3c0 + (s32) gReceiveBuffers));
 }
 
 struct CommuPacket *CCommuWireless::GetSendPacket() {
-    return (struct CommuPacket *) (GetSendBufferIndex() * 0x1c0 + (s32) data_020b9b20);
+    return (struct CommuPacket *) (GetSendBufferIndex() * 0x1c0 + (s32) gSendBuffers);
 }
 
 struct CommuPacket *CCommuWireless::GetOtherSendPacket() {
-    return (struct CommuPacket *) ((1 - GetSendBufferIndex()) * 0x1c0 + (s32) data_020b9b20);
+    return (struct CommuPacket *) ((1 - GetSendBufferIndex()) * 0x1c0 + (s32) gSendBuffers);
 }
 
 void CCommuWireless::UpdateDataSharing() {
     u16 i;
     u16 j;
     u16 k;
-    struct Unk02048ce0 *v1;
-    struct Unk02048ce0 *v2;
-    u64 v3 __attribute__((aligned(4)));
+    struct Unk02048ce0 *shared;
+    struct Unk02048ce0 *dest;
+    u64 lowBits __attribute__((aligned(4)));
 
-    if (gCommuData.mUseWireless == 0) {
-        SetReceived(0, 1);
-        mUnk_250 = 0;
+    if (gCommuData.mUseWireless == FALSE) {
+        SetReceived(0, TRUE);
+        mIsSyncStalled = FALSE;
         return;
     }
     if (!IsReady()) {
-        mUnk_250 = 1;
+        mIsSyncStalled = TRUE;
         return;
     }
-    if (func_0204a9bc() == 5) {
-        mIsReceiving = 1;
-        if (func_0204b1d4(data_020b9b20[1 - GetSendBufferIndex()])) {
+    if (WhGetSysStateTwin() == WH_SYSSTATE_DATASHARING) {
+        mIsReceiving = TRUE;
+        if (WhUpdateDataSharing(gSendBuffers[1 - GetSendBufferIndex()])) {
             for (i = 0; i < 4; i++) {
-                v1 = (struct Unk02048ce0 *) func_0204b1b4(i);
-                v2 = &((struct Unk02048ce0 *) (data_020b9ea0[1 - GetReceiveBufferIndex()]))[i];
+                shared = (struct Unk02048ce0 *) WhGetSharedData(i);
+                dest = &((struct Unk02048ce0 *) (gReceiveBuffers[1 - GetReceiveBufferIndex()]))[i];
                 if (i == GetAid()) {
-                    if (v1) {
-                        v3 = v1->mUnk_1c & 0xffffffffffffULL;
-                        v2->mUnk_1c = (v2->mUnk_1c & 0xffff000000000000ULL) | (v3 & 0xffffffffffffULL);
-                        SetReceived(i, 1);
+                    if (shared) {
+                        lowBits = shared->mUnk_1c & 0xffffffffffffULL;
+                        dest->mUnk_1c = (dest->mUnk_1c & 0xffff000000000000ULL) | (lowBits & 0xffffffffffffULL);
+                        SetReceived(i, TRUE);
                     }
-                } else if (v1) {
-                    MIi_CpuCopyFast(v1, v2, sizeof(struct Unk02048ce0));
-                    SetReceived(i, 1);
+                } else if (shared) {
+                    MIi_CpuCopyFast(shared, dest, sizeof(struct Unk02048ce0));
+                    SetReceived(i, TRUE);
                 } else {
-                    v2->mUnk_28 &= 0x80;
-                    SetReceived(i, 0);
+                    dest->mUnk_28 &= 0x80;
+                    SetReceived(i, FALSE);
                 }
             }
-            mUnk_250 = 0;
-            data_020b9acc = 0;
+            mIsSyncStalled = FALSE;
+            gSharingFailedFrames = 0;
         } else {
             for (j = 0; j < 4; j++) {
-                SetReceived(j, 0);
+                SetReceived(j, FALSE);
             }
-            mUnk_250 = 1;
-            if (func_0204a9cc() == 5) {
-                if (++data_020b9acc > 240) {
+            mIsSyncStalled = TRUE;
+            if (WhGetErrorTwin() == 5) {
+                if (++gSharingFailedFrames > 240) {
                     Disconnect();
-                    gCommuData.mIsDisconnected = 1;
-                    data_020b9acc = 0;
+                    gCommuData.mIsDisconnected = TRUE;
+                    gSharingFailedFrames = 0;
                 }
             } else {
                 Disconnect();
-                gCommuData.mIsDisconnected = 1;
-                data_020b9acc = 0;
+                gCommuData.mIsDisconnected = TRUE;
+                gSharingFailedFrames = 0;
             }
         }
-        mIsReceiving = 0;
+        mIsReceiving = FALSE;
     } else {
-        data_020b9acc = 0;
+        gSharingFailedFrames = 0;
         for (k = 0; k < 4; k++) {
-            SetReceived(k, 0);
+            SetReceived(k, FALSE);
         }
-        mUnk_250 = 0;
+        mIsSyncStalled = FALSE;
     }
     gCommuData.mUnk_04 = 0;
 }
 
-void func_02048fe8(void) {}
+void NopCommuWireless(void) {}
 
 s32 func_02048fec(void) {
     return 0;
 }
 
 s32 CCommuWireless::GetConnectedMask() {
-    s32 v1;
+    s32 mask;
 
     if (GetAid() == 0) {
-        if (gCommuData.mUseWireless == 0 || IsReady() == 0) {
-            v1 = 1;
+        if (gCommuData.mUseWireless == FALSE || IsReady() == 0) {
+            mask = 1;
         } else {
-            v1 = (WM_GetConnectedAIDs() & 0xff) | 1;
+            mask = (WM_GetConnectedAIDs() & 0xff) | 1;
         }
     } else {
-        v1 = 1;
-        if (gCommuData.mUseWireless != 0) {
+        mask = 1;
+        if (gCommuData.mUseWireless != FALSE) {
             if (IsIdle() == 0) {
-                v1 = gCommuData.mHeaders[0].mConnectedMask;
+                mask = gCommuData.mHeaders[0].mConnectedMask;
             }
         }
     }
-    return v1;
+    return mask;
 }
 
 s32 CCommuWireless::IsIdle() {
-    s32 v1;
-    s32 v2;
+    s32 isIdle;
+    s32 linkState;
 
-    v1 = 1;
-    v2 = gWirelessState;
-    if (v2 != 0 && v2 != 9) {
-        v1 = 0;
+    isIdle = TRUE;
+    linkState = gWirelessState;
+    if (linkState != COMMU_LINK_STATE_NONE && linkState != COMMU_LINK_STATE_ENDED) {
+        isIdle = FALSE;
     }
-    return v1;
+    return isIdle;
 }
 
 void CCommuWireless::UpdateState() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    s32 linkState;
+    s32 sysState;
+    s32 endState;
 
-    v1 = gWirelessState;
-    switch (v1) {
+    linkState = gWirelessState;
+    switch (linkState) {
         default:
             break;
-        case 0:
+        case COMMU_LINK_STATE_NONE:
             break;
-        case 1:
+        case COMMU_LINK_STATE_READY:
             break;
-        case 2:
+        case COMMU_LINK_STATE_SETTING_LIFE_TIME:
             break;
-        case 8:
+        case COMMU_LINK_STATE_TERMINATING_WVR:
             break;
-        case 9:
+        case COMMU_LINK_STATE_ENDED:
             break;
-        case 0xa:
+        case COMMU_LINK_STATE_FAILED:
             break;
-        case 3:
-            func_0204ad64();
-            gWirelessState = 4;
+        case COMMU_LINK_STATE_WVR_STARTED:
+            WhInitialize();
+            gWirelessState = COMMU_LINK_STATE_INITIALIZING;
             break;
-        case 4:
-            v2 = func_0204a9bc();
-            switch (v2) {
-                case 9:
+        case COMMU_LINK_STATE_INITIALIZING:
+            sysState = WhGetSysStateTwin();
+            switch (sysState) {
+                case WH_SYSSTATE_ERROR:
                     break;
                 default:
                     return;
-                case 1:
-                    func_0204a998(func_02049728());
-                    if (WM_SetLifeTime((WirelessMessageCallback) func_02049360, 0xffff, 0x14, 5, 0x14) == 2) {
-                        gWirelessState = 2;
+                case WH_SYSSTATE_IDLE:
+                    WhSetGgidTwin(GetCommuGgid());
+                    if (WM_SetLifeTime((WirelessMessageCallback) SetLifeTimeCallback, 0xffff, 0x14, 5, 0x14) == 2) {
+                        gWirelessState = COMMU_LINK_STATE_SETTING_LIFE_TIME;
                         return;
                     }
                     break;
             }
-            gWirelessState = 0xa;
+            gWirelessState = COMMU_LINK_STATE_FAILED;
             break;
-        case 5:
+        case COMMU_LINK_STATE_HOST_CLOSING:
             if (GetLinkLevel() != 0) {
                 return;
             }
-            gWirelessState = 6;
-        case 6:
-            if (func_0204a9bc() != 1) {
+            gWirelessState = COMMU_LINK_STATE_CLOSING;
+        case COMMU_LINK_STATE_CLOSING:
+            if (WhGetSysStateTwin() != WH_SYSSTATE_IDLE) {
                 return;
             }
-            func_0204b3c0();
-            func_0204b1a4(0);
-            gWirelessState = 7;
+            WhEndTwin();
+            WhSetConnectCallback(NULL);
+            gWirelessState = COMMU_LINK_STATE_ENDING;
             break;
-        case 7:
-            v3 = func_0204a9bc();
-            if (v3 != 0) {
-                if (v3 == 9) {
-                    gWirelessState = 0xa;
+        case COMMU_LINK_STATE_ENDING:
+            endState = WhGetSysStateTwin();
+            if (endState != WH_SYSSTATE_STOP) {
+                if (endState == WH_SYSSTATE_ERROR) {
+                    gWirelessState = COMMU_LINK_STATE_FAILED;
                 }
                 return;
             }
-            WVR_TerminateAsync((s32(*)()) func_02049374, 0);
-            gWirelessState = 8;
+            WVR_TerminateAsync((s32(*)()) TerminateWvrCallbackTwin, 0);
+            gWirelessState = COMMU_LINK_STATE_TERMINATING_WVR;
             break;
     }
 }
 
 s32 CCommuWireless::func_v14() {
-    s32 v1;
+    s32 state;
 
-    v1 = mUnk_244;
-    switch (v1) {
-        case 0:
+    state = mConnectState;
+    switch (state) {
+        case COMMU_CONNECT_STATE_NONE:
             return 0;
-        case 6:
+        case COMMU_CONNECT_STATE_START_HOSTING:
             return 3;
-        case 7:
+        case COMMU_CONNECT_STATE_SCAN:
             return 5;
-        case 1:
+        case COMMU_CONNECT_STATE_ERROR:
             return 0xb;
         case 2:
             return 3;
-        case 3:
+        case COMMU_CONNECT_STATE_HOSTING:
             return 4;
         case 4:
             return 6;
-        case 5:
+        case COMMU_CONNECT_STATE_JOINING:
             return 7;
         case 9:
             return 8;
@@ -552,94 +553,95 @@ void CCommuWireless::Disconnect() {
     if (IsIdle() != 0) {
         return;
     }
-    if (gCommuData.mUseWireless == 0) {
+    if (gCommuData.mUseWireless == FALSE) {
         return;
     }
     if (GetAid() == 0) {
-        gWirelessState = 5;
-        func_0204b27c();
+        gWirelessState = COMMU_LINK_STATE_HOST_CLOSING;
+        WhFinalizeTwin();
         return;
     }
-    gWirelessState = 6;
-    func_0204b27c();
+    gWirelessState = COMMU_LINK_STATE_CLOSING;
+    WhFinalizeTwin();
 }
 
 s32 CCommuWireless::IsEnding() {
-    s32 v1;
+    s32 linkState;
 
-    v1 = gWirelessState;
-    switch (v1) {
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 0xa:
+    linkState = gWirelessState;
+    switch (linkState) {
+        case COMMU_LINK_STATE_HOST_CLOSING:
+        case COMMU_LINK_STATE_CLOSING:
+        case COMMU_LINK_STATE_ENDING:
+        case COMMU_LINK_STATE_TERMINATING_WVR:
+        case COMMU_LINK_STATE_FAILED:
             return 1;
     }
     return 0;
 }
 
-void func_0204935c(void) {}
+void NopSetGameInfoCallback(void) {}
 
-void func_02049360(void) {
-    gWirelessState = 1;
+void SetLifeTimeCallback(void) {
+    gWirelessState = COMMU_LINK_STATE_READY;
 }
 
-void func_02049374(void) {
-    gWirelessState = 9;
+void TerminateWvrCallbackTwin(void) {
+    gWirelessState = COMMU_LINK_STATE_ENDED;
 }
 
-static inline s32 func_02049388_inline(const WMBssDesc *a0) {
-    return (a0->mGameInfoLength >= 0x10 && a0->mGameInfo.mMagicNumber == 1) ? 1 : 0;
+static inline s32 HasGameInfo(const WMBssDesc *bssDesc) {
+    return (bssDesc->mGameInfoLength >= 0x10 && bssDesc->mGameInfo.mMagicNumber == 1) ? 1 : 0;
 }
 
-static inline s32 func_02049388_inline2(const u8 *a0, const u8 *a1) {
-    return (a0[0] == a1[0] && a0[1] == a1[1] && a0[2] == a1[2] && a0[3] == a1[3] && a0[4] == a1[4] && a0[5] == a1[5])
+static inline s32 IsSameBssid(const u8 *bssidA, const u8 *bssidB) {
+    return (bssidA[0] == bssidB[0] && bssidA[1] == bssidB[1] && bssidA[2] == bssidB[2] && bssidA[3] == bssidB[3] &&
+            bssidA[4] == bssidB[4] && bssidA[5] == bssidB[5])
                ? 1
                : 0;
 }
 
-void func_02049388(WMBssDesc *a0) {
+void UpdateHostList(WMBssDesc *bssDesc) {
     s32 i;
 
-    if (!func_02049388_inline(a0)) {
+    if (!HasGameInfo(bssDesc)) {
         return;
     }
-    if (a0->mGameInfo.mAttribute & 2) {
+    if (bssDesc->mGameInfo.mAttribute & 2) {
         return;
     }
-    if (a0->mGameInfoLength == 0 || a0->mGameInfo.mUserGameInfoLength != 0x24) {
+    if (bssDesc->mGameInfoLength == 0 || bssDesc->mGameInfo.mUserGameInfoLength != 0x24) {
         return;
     }
     for (i = 0; i < gHostCount; i++) {
-        if (func_02049388_inline2(gHostList[i].mBssid, a0->mBssid)) {
+        if (IsSameBssid(gHostList[i].mBssid, bssDesc->mBssid)) {
             gHostUnseenFrames[i] = 0;
-            if (a0->mGameInfo.mAttribute & 1) {
+            if (bssDesc->mGameInfo.mAttribute & 1) {
                 return;
             }
-            func_020495b8(i);
+            RemoveHost(i);
             return;
         }
     }
     if (gHostCount >= 0xe) {
         return;
     }
-    if (!(a0->mGameInfo.mAttribute & 1)) {
+    if (!(bssDesc->mGameInfo.mAttribute & 1)) {
         return;
     }
-    gHostList[gHostCount] = *a0;
+    gHostList[gHostCount] = *bssDesc;
     gHostUnseenFrames[gHostCount] = 0;
     gHostCount++;
-    func_0204a9dc(a0);
+    NopFoundHost(bssDesc);
 }
 
-void func_020495b8(s32 a0) {
+void RemoveHost(s32 index) {
     s32 i;
 
-    if (a0 >= gHostCount) {
+    if (index >= gHostCount) {
         return;
     }
-    for (i = a0; i < 0xd; i++) {
+    for (i = index; i < 0xd; i++) {
         gHostList[i] = gHostList[i + 1];
         gHostUnseenFrames[i] = gHostUnseenFrames[i + 1];
     }
@@ -648,17 +650,17 @@ void func_020495b8(s32 a0) {
     }
 }
 
-s32 func_0204970c(struct Unk020499a0 *a0) {
+s32 IsChildAccepted(struct WhStartParentMessage *message) {
     return GetIsAcceptingEntry() != 0;
 }
 
-s32 func_02049728(void) {
+s32 GetCommuGgid(void) {
     return 0x401191;
 }
 
 s32 CCommuWireless::IsSyncStalled() {
-    if (gCommuData.mUseWireless == 0) {
+    if (gCommuData.mUseWireless == FALSE) {
         return 0;
     }
-    return IsIdle() != 0 ? 0 : mUnk_250;
+    return IsIdle() != 0 ? 0 : mIsSyncStalled;
 }

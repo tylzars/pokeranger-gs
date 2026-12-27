@@ -21,42 +21,42 @@
 #include "code_02085720.h"
 #include "main/code_02004774.h"
 
-u16 data_020ba620;
-u16 data_020ba62a;
-u16 data_020ba622;
-u16 data_020ba626;
-u16 data_020ba62e;
-u16 data_020ba624;
-u16 data_020ba628;
-u16 data_020ba62c;
-ParentParameter data_020ba6c0 __attribute__((aligned(32)));
-WMDataSharing data_020baa20 __attribute__((aligned(32)));
+u16 gWhIsAutoConnect;
+u16 gWhAid;
+u16 gWhIsInitialized;
+u16 gWhDecidedChannel;
+u16 gWhLowestBusyRatio;
+u16 gWhScanChannel;
+u16 gWhConnectedMask;
+u16 gWhLowestBusyChannelMask;
+ParentParameter gWhParentParam __attribute__((aligned(32)));
+WMDataSharing gWhDataSharing __attribute__((aligned(32)));
 WMDataSharing gWhKeySharing __attribute__((aligned(32)));
-u8 data_020bc000[3840] __attribute__((aligned(32)));
-struct Unk020ba700 data_020ba700[16] __attribute__((aligned(32)));
-u8 data_020bba80[448] __attribute__((aligned(32)));
-u8 data_020bbc40[960] __attribute__((aligned(32)));
-u8 data_020bba60[24] __attribute__((aligned(32)));
-WMBssDesc data_020ba760 __attribute__((aligned(32)));
-WMDataSet data_020ba820 __attribute__((aligned(32)));
-ScanParam data_020ba6a0 __attribute__((aligned(32)));
-u16 data_020ba680[10] __attribute__((aligned(32)));
-s32 (*data_020ba654)(struct Unk020499a0 *);
+u8 gWhWmSystemBuffer[3840] __attribute__((aligned(32)));
+struct WhMacAddress gWhChildMacAddresses[16] __attribute__((aligned(32)));
+u8 gWhSendBuffer[448] __attribute__((aligned(32)));
+u8 gWhRecvBuffer[960] __attribute__((aligned(32)));
+u8 gWhSsid[24] __attribute__((aligned(32)));
+WMBssDesc gWhBssDesc __attribute__((aligned(32)));
+WMDataSet gWhDataSharingRecv __attribute__((aligned(32)));
+ScanParam gWhScanParam __attribute__((aligned(32)));
+u16 gWhWepKey[10] __attribute__((aligned(32)));
+s32 (*gWhConnectCallback)(struct WhStartParentMessage *);
 s32 data_020ba65c;
-s32 data_020ba644;
-s32 data_020ba658;
-s32 data_020ba64c;
-s32 data_020ba630;
-WirelessMessageCallback data_020ba650;
-void (*data_020ba634)(WMBssDesc *);
-s32 data_020ba638;
-s32 data_020ba640;
-s32 data_020ba648;
-s32 (*data_020ba63c)(...);
-s32 (*data_020ba660)(...);
-s32 (*data_020ba664)(...);
+s32 gWhRecvBufferSize;
+s32 gWhRandomSeed;
+BOOL gWhIsPictochatSearch;
+s32 gWhErrorCode;
+WirelessMessageCallback gWhIndicationCallback;
+void (*gWhScanCallback)(WMBssDesc *);
+s32 gWhConnectMode;
+s32 gWhSysState;
+s32 gWhSendBufferSize;
+s32 (*gWhPrintFunc)(...);
+s32 (*gWhParentWepKeyFunc)(...);
+s32 (*gWhChildWepKeyFunc)(...);
 
-const char *data_020a562c[23] = {
+const char *gWhErrorCodeNames[23] = {
     "WM_ERRCODE_SUCCESS",         "WM_ERRCODE_FAILED",
     "WM_ERRCODE_OPERATING",       "WM_ERRCODE_ILLEGAL_STATE",
     "WM_ERRCODE_WM_DISABLE",      "WM_ERRCODE_NO_DATASET",
@@ -71,7 +71,7 @@ const char *data_020a562c[23] = {
     "WH_ERRCODE_NO_RADIO",
 };
 
-const char *data_020a5688[27] = {
+const char *gWmStateCodeNames[27] = {
     "WM_STATECODE_PARENT_START",
     "N/A",
     "WM_STATECODE_BEACON_SENT",
@@ -101,7 +101,7 @@ const char *data_020a5688[27] = {
     "WM_STATECODE_DISCONNECTED_FROM_MYSELF",
 };
 
-const char *data_020a5600[11] = {
+const char *gWhSysStateNames[11] = {
     "WH_SYSSTATE_STOP",         "WH_SYSSTATE_IDLE",        "WH_SYSSTATE_SCANNING",   "WH_SYSSTATE_BUSY",
     "WH_SYSSTATE_CONNECTED",    "WH_SYSSTATE_DATASHARING", "WH_SYSSTATE_KEYSHARING", "WH_SYSSTATE_MEASURECHANNEL",
     "WH_SYSSTATE_CONNECT_FAIL", "WH_SYSSTATE_ERROR",       "WH_SYSSTATE_FATAL",
@@ -109,273 +109,274 @@ const char *data_020a5600[11] = {
 
 // Nothing calls this, so the linker leaves it out; its table is still in the data, between the two others.
 const char *GetWhErrorCodeName(s32 errorCode) {
-    return data_020a562c[errorCode];
+    return gWhErrorCodeNames[errorCode];
 }
 
-const char *func_02049770(u32 a0, s32 a1) {
-    return a0 < 0x1b ? data_020a5688[a0] : "N/A";
+const char *WhGetStateCodeName(u32 stateCode, s32 unused) {
+    return stateCode < 0x1b ? gWmStateCodeNames[stateCode] : "N/A";
 }
 
-void func_0204978c(int a0) {
-    s32 (*v1)(...);
-    s32 v2;
-    s32 (*v3)(...);
+void WhSetSysStateTwin(int state) {
+    s32 (*printOld)(...);
+    s32 prevState;
+    s32 (*printNew)(...);
 
-    v1 = data_020ba63c;
-    if (v1 != 0) {
-        v2 = data_020ba640;
-        v1("%s -> ", data_020a5600[v2], v2);
+    printOld = gWhPrintFunc;
+    if (printOld != NULL) {
+        prevState = gWhSysState;
+        printOld("%s -> ", gWhSysStateNames[prevState], prevState);
     }
-    data_020ba640 = a0;
-    v3 = data_020ba63c;
-    if (v3 == 0) {
+    gWhSysState = state;
+    printNew = gWhPrintFunc;
+    if (printNew == NULL) {
         return;
     }
-    v3("%s\n", data_020a5600[a0]);
+    printNew("%s\n", gWhSysStateNames[state]);
 }
 
-void func_020497f0(int a0) {
-    if ((u32) (data_020ba640 - 9) > 1) {
-        data_020ba630 = a0;
+void WhSetErrorTwin(int errorCode) {
+    if ((u32) (gWhSysState - WH_SYSSTATE_ERROR) > 1) {
+        gWhErrorCode = errorCode;
     }
 }
 
-s32 func_0204980c(void) {
-    s32 v1;
+s32 WhSetParentParamTwin(void) {
+    s32 result;
 
-    func_0204978c(3);
-    v1 = WM_SetParentParameter(func_0204984c, &data_020ba6c0);
-    if (v1 == 2) {
-        return 1;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    result = WM_SetParentParameter(WhSetParentParamCallbackTwin, &gWhParentParam);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    func_0204978c(9);
-    return 0;
+    WhSetErrorTwin(result);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
+    return FALSE;
 }
 
-void func_0204984c(WirelessMessage *a0) {
-    s32 v1;
+void WhSetParentParamCallbackTwin(WirelessMessage *message) {
+    s32 result;
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
-        func_0204978c(9);
+    result = message->mResultCode;
+    if (result != 0) {
+        WhSetErrorTwin(result);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    if (data_020ba660 != 0) {
-        if (func_020498b0() != 0) {
+    if (gWhParentWepKeyFunc != NULL) {
+        if (WhSetParentWepKey() != FALSE) {
             return;
         }
-        func_0204978c(9);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    if (func_02049948() != 0) {
+    if (WhStartParentTwin() != FALSE) {
         return;
     }
-    func_0204978c(9);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 func_020498b0(void) {
-    s32 v1;
+s32 WhSetParentWepKey(void) {
+    s32 result;
 
-    func_0204978c(3);
-    v1 = WM_SetWEPKey((WirelessMessageCallback) func_02049910, data_020ba660(data_020ba680, &data_020ba6c0),
-                      data_020ba680);
-    if (v1 == 2) {
-        return 1;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    result = WM_SetWEPKey((WirelessMessageCallback) WhSetParentWepKeyCallback,
+                          gWhParentWepKeyFunc(gWhWepKey, &gWhParentParam), gWhWepKey);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    func_0204978c(9);
-    return 0;
+    WhSetErrorTwin(result);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
+    return FALSE;
 }
 
-void func_02049910(WirelessMessage *a0) {
-    s32 v1;
+void WhSetParentWepKeyCallback(WirelessMessage *message) {
+    s32 result;
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
-        func_0204978c(9);
+    result = message->mResultCode;
+    if (result != 0) {
+        WhSetErrorTwin(result);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    if (func_02049948() != 0) {
+    if (WhStartParentTwin() != FALSE) {
         return;
     }
-    func_0204978c(9);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 func_02049948(void) {
-    s32 v1;
+s32 WhStartParentTwin(void) {
+    s32 result;
 
-    if ((u32) (data_020ba640 - 4) <= 2) {
-        return 1;
+    if ((u32) (gWhSysState - WH_SYSSTATE_CONNECTED) <= 2) {
+        return TRUE;
     }
-    v1 = WM_StartParent((WirelessMessageCallback) func_020499a0);
-    if (v1 != 2) {
-        func_020497f0(v1);
-        return 0;
+    result = WM_StartParent((WirelessMessageCallback) WhStartParentCallback);
+    if (result != 2) {
+        WhSetErrorTwin(result);
+        return FALSE;
     }
-    data_020ba62a = 0;
-    data_020ba628 = 1;
-    return 1;
+    gWhAid = 0;
+    gWhConnectedMask = 1;
+    return TRUE;
 }
 
-void func_020499a0(struct Unk020499a0 *a0) {
-    s32 v1;
-    s32 v2;
-    u16 v3;
-    s32 v4;
-    s32 (*v5)(...);
-    s32 (*v6)(struct Unk020499a0 *);
-    s32 v7;
-    s32 v8;
-    s32 (*v9)(...);
-    s32 (*v10)(...);
-    s32 (*v11)(...);
+void WhStartParentCallback(struct WhStartParentMessage *message) {
+    s32 childAid;
+    s32 resultCode;
+    u16 aidBit;
+    s32 stateCode;
+    s32 (*printConnect)(...);
+    s32 (*connectCallback)(struct WhStartParentMessage *);
+    s32 result;
+    s32 i;
+    s32 (*printDisconnect)(...);
+    s32 (*printFromMyself)(...);
+    s32 (*printUnknown)(...);
 
-    v1 = a0->mUnk_10;
-    v2 = a0->mUnk_02;
-    v3 = 1 << v1;
-    if (v2 != 0) {
-        func_020497f0(v2);
-        func_0204978c(9);
+    childAid = message->mAid;
+    resultCode = message->mResultCode;
+    aidBit = 1 << childAid;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    v4 = a0->mUnk_08;
-    switch (v4) {
+    stateCode = message->mStateCode;
+    switch (stateCode) {
         case 2:
             break;
         case 7:
-            v5 = data_020ba63c;
-            if (v5 != 0) {
-                v5("StartParent - new child (aid 0x%x) connected\n", v1);
+            printConnect = gWhPrintFunc;
+            if (printConnect != NULL) {
+                printConnect("StartParent - new child (aid 0x%x) connected\n", childAid);
             }
-            v6 = data_020ba654;
-            if (v6 != 0 && v6(a0) == 0) {
-                v7 = WM_Disconnect(0, a0->mUnk_10);
-                if (v7 == 2) {
+            connectCallback = gWhConnectCallback;
+            if (connectCallback != NULL && connectCallback(message) == 0) {
+                result = WM_Disconnect(NULL, message->mAid);
+                if (result == 2) {
                     return;
                 }
-                func_020497f0(v7);
-                func_0204978c(9);
+                WhSetErrorTwin(result);
+                WhSetSysStateTwin(WH_SYSSTATE_ERROR);
                 return;
             }
-            v8 = 0;
-            data_020ba628 = data_020ba628 | v3;
-            while (v8 < 6) {
-                data_020ba700[a0->mUnk_10].mUnk_00[v8] = a0->mUnk_0a[v8];
-                v8++;
+            i = 0;
+            gWhConnectedMask = gWhConnectedMask | aidBit;
+            while (i < 6) {
+                gWhChildMacAddresses[message->mAid].mBytes[i] = message->mMacAddress[i];
+                i++;
             }
             break;
         case 9:
-            v9 = data_020ba63c;
-            if (v9 != 0) {
-                v9("StartParent - child (aid 0x%x) disconnected\n", v1);
+            printDisconnect = gWhPrintFunc;
+            if (printDisconnect != NULL) {
+                printDisconnect("StartParent - child (aid 0x%x) disconnected\n", childAid);
             }
-            data_020ba628 = data_020ba628 & ~v3;
+            gWhConnectedMask = gWhConnectedMask & ~aidBit;
             break;
         case 0x1a:
-            v10 = data_020ba63c;
-            if (v10 == 0) {
+            printFromMyself = gWhPrintFunc;
+            if (printFromMyself == NULL) {
                 return;
             }
-            v10("StartParent - child (aid 0x%x) disconnected from myself\n", v1);
+            printFromMyself("StartParent - child (aid 0x%x) disconnected from myself\n", childAid);
             break;
         case 0:
-            if (func_02049b5c() != 0) {
+            if (WhStartParentMpTwin() != FALSE) {
                 return;
             }
-            func_0204978c(9);
+            WhSetSysStateTwin(WH_SYSSTATE_ERROR);
             break;
         default:
-            v11 = data_020ba63c;
-            if (v11 == 0) {
+            printUnknown = gWhPrintFunc;
+            if (printUnknown == NULL) {
                 return;
             }
-            v11("unknown indicate, state = %d\n", a0->mUnk_08);
+            printUnknown("unknown indicate, state = %d\n", message->mStateCode);
             break;
     }
 }
 
-s32 func_02049b5c(void) {
-    s32 v1;
-    s32 v2;
+s32 WhStartParentMpTwin(void) {
+    s32 sysState;
+    s32 result;
 
-    v1 = data_020ba640;
-    if (v1 == 4 || v1 == 6 || v1 == 5) {
-        return 1;
+    sysState = gWhSysState;
+    if (sysState == WH_SYSSTATE_CONNECTED || sysState == WH_SYSSTATE_KEYSHARING ||
+        sysState == WH_SYSSTATE_DATASHARING) {
+        return TRUE;
     }
-    func_0204978c(4);
-    v2 = WM_StartMP((WirelessMessageCallback) func_02049bf0, (u32) data_020bbc40, (u16) data_020ba644,
-                    (u32) data_020bba80, data_020ba648, 1);
-    if (v2 == 2) {
-        return 1;
+    WhSetSysStateTwin(WH_SYSSTATE_CONNECTED);
+    result = WM_StartMP((WirelessMessageCallback) WhStartParentMpCallbackTwin, (u32) gWhRecvBuffer,
+                        (u16) gWhRecvBufferSize, (u32) gWhSendBuffer, gWhSendBufferSize, 1);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v2);
-    return 0;
+    WhSetErrorTwin(result);
+    return FALSE;
 }
 
 static inline s32 WhStartDataSharing(void) {
     u16 aidBitmap = 0xf;
-    return WM_StartDataSharing(&data_020baa20, 0xd, aidBitmap, 0x68, 1);
+    return WM_StartDataSharing(&gWhDataSharing, 0xd, aidBitmap, 0x68, 1);
 }
 
-void func_02049bf0(WirelessMessage *a0) {
-    s32 v1;
-    s32 v3;
-    s32 v4;
+void WhStartParentMpCallbackTwin(WirelessMessage *message) {
+    s32 resultCode;
+    s32 connectMode;
+    s32 sysState;
 
-    s32 (*v5)(...);
-    s32 v6;
-    s32 (*v7)(...);
+    s32 (*printFailed)(...);
+    s32 result;
+    s32 (*printUnknown)(...);
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
-        func_0204978c(9);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    switch (a0->mState) {
+    switch (message->mState) {
         case 0xa:
-            v3 = data_020ba638;
-            switch (v3) {
-                case 0:
+            connectMode = gWhConnectMode;
+            switch (connectMode) {
+                case WH_CONNECT_MODE_PARENT:
                     break;
-                case 2:
-                    v4 = data_020ba640;
-                    if (v4 == 4) {
-                        if (WhStartParentKeyShare() != 0) {
+                case WH_CONNECT_MODE_PARENT_KEYSHARING:
+                    sysState = gWhSysState;
+                    if (sysState == WH_SYSSTATE_CONNECTED) {
+                        if (WhStartParentKeyShare() != FALSE) {
                             return;
                         }
-                        v5 = data_020ba63c;
-                        if (v5 != 0) {
-                            v5("WH_StateInStartParentKeyShare failed\n");
+                        printFailed = gWhPrintFunc;
+                        if (printFailed != NULL) {
+                            printFailed("WH_StateInStartParentKeyShare failed\n");
                         }
-                        func_0204978c(9);
+                        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
                         return;
                     }
-                    if (v4 == 6) {
+                    if (sysState == WH_SYSSTATE_KEYSHARING) {
                         return;
                     }
                     break;
-                case 4:
-                    v6 = WhStartDataSharing();
-                    if (v6 != 0) {
-                        func_020497f0(v6);
-                        func_0204978c(9);
+                case WH_CONNECT_MODE_PARENT_DATASHARING:
+                    result = WhStartDataSharing();
+                    if (result != 0) {
+                        WhSetErrorTwin(result);
+                        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
                         return;
                     }
-                    func_0204978c(5);
+                    WhSetSysStateTwin(WH_SYSSTATE_DATASHARING);
                     return;
             }
-            func_0204978c(4);
+            WhSetSysStateTwin(WH_SYSSTATE_CONNECTED);
             return;
         case 0xc:
         case 0xd:
         default:
-            v7 = data_020ba63c;
-            if (v7 != 0) {
-                v7("unknown indicate, state = %d\n", a0->mState);
+            printUnknown = gWhPrintFunc;
+            if (printUnknown != NULL) {
+                printUnknown("unknown indicate, state = %d\n", message->mState);
             }
             break;
         case 0xb:
@@ -386,475 +387,477 @@ void func_02049bf0(WirelessMessage *a0) {
 BOOL WhStartParentKeyShare(void) {
     int result;
 
-    func_0204978c(WH_SYSSTATE_KEYSHARING);
+    WhSetSysStateTwin(WH_SYSSTATE_KEYSHARING);
     result = WM_StartKeySharing(&gWhKeySharing, WH_SHARING_PORT);
     if (result == 0) {
         return TRUE;
     }
-    func_020497f0(result);
+    WhSetErrorTwin(result);
     return FALSE;
 }
 
-s32 func_02049d54(void) {
-    s32 v1;
-    s32 (*v2)(...);
+s32 WhEndParentKeyShareAndMp(void) {
+    s32 result;
+    s32 (*printFunc)(...);
 
-    v1 = WM_EndKeySharing(&gWhKeySharing);
-    if (v1 != 0) {
-        func_020497f0(v1);
-        return 0;
+    result = WM_EndKeySharing(&gWhKeySharing);
+    if (result != 0) {
+        WhSetErrorTwin(result);
+        return FALSE;
     }
-    if (func_02049db8() == 0) {
-        v2 = data_020ba63c;
-        if (v2 != 0) {
-            v2("WH_StateInEndParentMP failed\n");
+    if (WhEndParentMpTwin() == FALSE) {
+        printFunc = gWhPrintFunc;
+        if (printFunc != NULL) {
+            printFunc("WH_StateInEndParentMP failed\n");
         }
-        func_0204b234();
-        return 0;
+        WhShutDownOrFailTwin();
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_02049db8(void) {
-    s32 v1;
+s32 WhEndParentMpTwin(void) {
+    s32 result;
 
-    func_0204978c(3);
-    v1 = WM_EndMP((WirelessMessageCallback) func_02049de8);
-    if (v1 == 2) {
-        return 1;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    result = WM_EndMP((WirelessMessageCallback) WhEndParentMpCallbackTwin);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    return 0;
+    WhSetErrorTwin(result);
+    return FALSE;
 }
 
-void func_02049de8(WirelessMessage *a0) {
-    s32 v1;
-    s32 (*v2)(...);
+void WhEndParentMpCallbackTwin(WirelessMessage *message) {
+    s32 resultCode;
+    s32 (*printFunc)(...);
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
-        func_0204b234();
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
+        WhShutDownOrFailTwin();
         return;
     }
-    if (func_02049e38() != 0) {
+    if (WhEndParentTwin() != FALSE) {
         return;
     }
-    v2 = data_020ba63c;
-    if (v2 != 0) {
-        v2("WH_StateInEndParent failed\n");
+    printFunc = gWhPrintFunc;
+    if (printFunc != NULL) {
+        printFunc("WH_StateInEndParent failed\n");
     }
-    func_0204b234();
+    WhShutDownOrFailTwin();
 }
 
-s32 func_02049e38(void) {
-    s32 v1;
+s32 WhEndParentTwin(void) {
+    s32 result;
 
-    v1 = WM_EndParent((WirelessMessageCallback) func_02049e60);
-    if (v1 == 2) {
-        return 1;
+    result = WM_EndParent((WirelessMessageCallback) WhEndParentCallbackTwin);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    return 0;
+    WhSetErrorTwin(result);
+    return FALSE;
 }
 
-void func_02049e60(WirelessMessage *a0) {
-    s32 v1;
+void WhEndParentCallbackTwin(WirelessMessage *message) {
+    s32 resultCode;
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
         return;
     }
-    func_0204978c(1);
+    WhSetSysStateTwin(WH_SYSSTATE_IDLE);
 }
 
 // Nothing calls this, so the linker leaves it out; its texts are still in the data, between those of its neighbours.
 void PrintBufferSizes(void) {
-    if (data_020ba63c != 0) {
-        data_020ba63c("recv buffer size = %d\n", data_020ba644);
+    if (gWhPrintFunc != NULL) {
+        gWhPrintFunc("recv buffer size = %d\n", gWhRecvBufferSize);
     }
-    if (data_020ba63c != 0) {
-        data_020ba63c("send buffer size = %d\n", data_020ba648);
+    if (gWhPrintFunc != NULL) {
+        gWhPrintFunc("send buffer size = %d\n", gWhSendBufferSize);
     }
 }
 
-s32 func_02049e84(void (*a0)(WMBssDesc *), struct UnkU16x3 *a1, s32 a2) {
-    data_020ba640 == 1 || (OS_Terminate(), 0);
-    func_0204978c(2);
-    data_020ba634 = a0;
-    data_020ba624 = a2;
-    data_020ba6a0.mChannel = 0;
-    data_020ba620 = 0;
-    ((struct UnkU16x3 *) data_020ba6a0.mBssid)->mUnk_04 = a1->mUnk_04;
-    ((struct UnkU16x3 *) data_020ba6a0.mBssid)->mUnk_02 = a1->mUnk_02;
-    ((struct UnkU16x3 *) data_020ba6a0.mBssid)->mUnk_00 = a1->mUnk_00;
-    if (func_02049f08() != 0) {
-        return 1;
+s32 WhStartScanForParent(void (*callback)(WMBssDesc *), struct UnkU16x3 *bssid, s32 channel) {
+    gWhSysState == WH_SYSSTATE_IDLE || (OS_Terminate(), 0);
+    WhSetSysStateTwin(WH_SYSSTATE_SCANNING);
+    gWhScanCallback = callback;
+    gWhScanChannel = channel;
+    gWhScanParam.mChannel = 0;
+    gWhIsAutoConnect = 0;
+    ((struct UnkU16x3 *) gWhScanParam.mBssid)->mUnk_04 = bssid->mUnk_04;
+    ((struct UnkU16x3 *) gWhScanParam.mBssid)->mUnk_02 = bssid->mUnk_02;
+    ((struct UnkU16x3 *) gWhScanParam.mBssid)->mUnk_00 = bssid->mUnk_00;
+    if (WhStartScan() != FALSE) {
+        return TRUE;
     }
-    func_0204978c(9);
-    return 0;
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
+    return FALSE;
 }
 
-s32 func_02049f08(void) {
-    s32 v1;
-    s32 v2;
-    s32 v4;
+s32 WhStartScan(void) {
+    s32 allowedChannels;
+    s32 channel;
+    s32 result;
 
-    data_020ba640 == 2 || (OS_Terminate(), 0);
-    v1 = WM_GetAllowedChannel();
-    if (v1 == 0x8000) {
-        func_020497f0(3);
-        return 0;
+    gWhSysState == WH_SYSSTATE_SCANNING || (OS_Terminate(), 0);
+    allowedChannels = WM_GetAllowedChannel();
+    if (allowedChannels == 0x8000) {
+        WhSetErrorTwin(3);
+        return FALSE;
     }
-    if (v1 == 0) {
-        func_020497f0(0x16);
-        return 0;
+    if (allowedChannels == 0) {
+        WhSetErrorTwin(WH_ERRCODE_NO_RADIO);
+        return FALSE;
     }
-    v2 = data_020ba624;
-    if (v2 == 0) {
+    channel = gWhScanChannel;
+    if (channel == 0) {
         while (TRUE) {
-            data_020ba6a0.mChannel = data_020ba6a0.mChannel + 1;
-            if (data_020ba6a0.mChannel > 0x10) {
-                data_020ba6a0.mChannel = 1;
+            gWhScanParam.mChannel = gWhScanParam.mChannel + 1;
+            if (gWhScanParam.mChannel > 0x10) {
+                gWhScanParam.mChannel = 1;
             }
-            if ((v1 & (1 << data_020ba6a0.mChannel - 1)) != 0) {
+            if ((allowedChannels & (1 << gWhScanParam.mChannel - 1)) != 0) {
                 break;
             }
         }
     } else {
-        data_020ba6a0.mChannel = v2;
+        gWhScanParam.mChannel = channel;
     }
-    data_020ba6a0.mMaxChannelTime = data_020c20bc_inline(0x1e) + 0xf;
-    data_020ba6a0.mScanBuf = &data_020ba760;
-    v4 = WM_StartScan(func_0204a018, &data_020ba6a0);
-    if (v4 == 2) {
-        return 1;
+    gWhScanParam.mMaxChannelTime = data_020c20bc_inline(0x1e) + 0xf;
+    gWhScanParam.mScanBuf = &gWhBssDesc;
+    result = WM_StartScan(WhStartScanCallback, &gWhScanParam);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v4);
-    return 0;
+    WhSetErrorTwin(result);
+    return FALSE;
 }
 
-void func_0204a018(WirelessMessage *a0) {
-    s32 v1;
-    s32 v2;
-    s32 (*v3)(...);
-    void (*v4)(WMBssDesc *);
-    s32 v5;
-    s32 (*v6)(...);
-    void (*v7)(WMBssDesc *);
-    s32 (*v8)(...);
+void WhStartScanCallback(WirelessMessage *message) {
+    s32 resultCode;
+    s32 stateCode;
+    s32 (*printPictochat)(...);
+    void (*pictochatCallback)(WMBssDesc *);
+    s32 isGameInfoValid;
+    s32 (*printFound)(...);
+    void (*foundCallback)(WMBssDesc *);
+    s32 (*printNotMine)(...);
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
-        func_0204978c(9);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    if (data_020ba640 != 2) {
-        data_020ba620 = 0;
-        if (func_0204a254() != 0) {
+    if (gWhSysState != WH_SYSSTATE_SCANNING) {
+        gWhIsAutoConnect = 0;
+        if (WhEndScanTwin() != FALSE) {
             return;
         }
-        func_0204978c(9);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    v2 = a0->mUnk_08_h[0];
-    if (v2 == 3) {
+    stateCode = message->mUnk_08_h[0];
+    if (stateCode == 3) {
         return;
     }
-    if (v2 != 4 && v2 == 5) {
-        if (data_020ba63c != 0) {
-            data_020ba63c("WH_StateOutStartScan : MAC=%02x%02x%02x%02x%02x%02x ", a0->mMacAddress[0],
-                          a0->mMacAddress[1], a0->mMacAddress[2], a0->mMacAddress[3], a0->mMacAddress[4],
-                          a0->mMacAddress[5]);
+    if (stateCode != 4 && stateCode == 5) {
+        if (gWhPrintFunc != NULL) {
+            gWhPrintFunc("WH_StateOutStartScan : MAC=%02x%02x%02x%02x%02x%02x ", message->mMacAddress[0],
+                         message->mMacAddress[1], message->mMacAddress[2], message->mMacAddress[3],
+                         message->mMacAddress[4], message->mMacAddress[5]);
         }
-        DC_InvalidateRange(&data_020ba760, 0xc0);
-        if (data_020ba64c != 0 && IsScanGameInfoMatch(&data_020ba760) != 0) {
-            v3 = data_020ba63c;
-            if (v3 != 0) {
-                v3("pictochat parent find\n");
+        DC_InvalidateRange(&gWhBssDesc, 0xc0);
+        if (gWhIsPictochatSearch != FALSE && IsScanGameInfoMatch(&gWhBssDesc) != 0) {
+            printPictochat = gWhPrintFunc;
+            if (printPictochat != NULL) {
+                printPictochat("pictochat parent find\n");
             }
-            v4 = data_020ba634;
-            if (v4 != 0) {
-                v4(&data_020ba760);
+            pictochatCallback = gWhScanCallback;
+            if (pictochatCallback != NULL) {
+                pictochatCallback(&gWhBssDesc);
             }
         } else {
-            v5 = 0;
-            if (a0->mGameInfoLength >= 0x10 && a0->mGameInfo.mMagicNumber == 1) {
-                v5 = 1;
+            isGameInfoValid = FALSE;
+            if (message->mGameInfoLength >= 0x10 && message->mGameInfo.mMagicNumber == 1) {
+                isGameInfoValid = TRUE;
             }
-            if (v5 == 0 || a0->mGameInfo.mGgid != data_020ba6c0.mGgid) {
-                v8 = data_020ba63c;
-                if (v8 != 0) {
-                    v8("not my parent ggid \n");
+            if (isGameInfoValid == FALSE || message->mGameInfo.mGgid != gWhParentParam.mGgid) {
+                printNotMine = gWhPrintFunc;
+                if (printNotMine != NULL) {
+                    printNotMine("not my parent ggid \n");
                 }
             } else {
-                v6 = data_020ba63c;
-                if (v6 != 0) {
-                    v6("parent find\n");
+                printFound = gWhPrintFunc;
+                if (printFound != NULL) {
+                    printFound("parent find\n");
                 }
-                v7 = data_020ba634;
-                if (v7 != 0) {
-                    v7(&data_020ba760);
+                foundCallback = gWhScanCallback;
+                if (foundCallback != NULL) {
+                    foundCallback(&gWhBssDesc);
                 }
-                if (data_020ba620 != 0) {
-                    if (func_0204a254() != 0) {
+                if (gWhIsAutoConnect != 0) {
+                    if (WhEndScanTwin() != FALSE) {
                         return;
                     }
-                    func_0204978c(9);
+                    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
                     return;
                 }
             }
         }
     }
-    if (func_02049f08() != 0) {
+    if (WhStartScan() != FALSE) {
         return;
     }
-    func_0204978c(9);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 func_0204a220(void) {
-    if (data_020ba640 != 2) {
-        return 0;
+s32 WhRequestEndScan(void) {
+    if (gWhSysState != WH_SYSSTATE_SCANNING) {
+        return FALSE;
     }
-    data_020ba620 = 0;
-    func_0204978c(3);
-    return 1;
+    gWhIsAutoConnect = 0;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    return TRUE;
 }
 
-s32 func_0204a254(void) {
-    s32 v1;
+s32 WhEndScanTwin(void) {
+    s32 result;
 
-    v1 = WM_EndScan(func_0204a27c);
-    if (v1 == 2) {
-        return 1;
+    result = WM_EndScan(WhEndScanCallback);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    return 0;
+    WhSetErrorTwin(result);
+    return FALSE;
 }
 
-void func_0204a27c(WirelessMessage *a0) {
-    s32 v1;
-    s32 (*v2)(...);
+void WhEndScanCallback(WirelessMessage *message) {
+    s32 resultCode;
+    s32 (*printFunc)(...);
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
         return;
     }
-    func_0204978c(1);
-    if (data_020ba620 == 0) {
+    WhSetSysStateTwin(WH_SYSSTATE_IDLE);
+    if (gWhIsAutoConnect == 0) {
         return;
     }
-    if (data_020ba664 != 0) {
-        if (func_0204a308() != 0) {
+    if (gWhChildWepKeyFunc != NULL) {
+        if (WhSetChildWepKey() != FALSE) {
             return;
         }
-        func_0204978c(9);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    if (func_0204a3c0() != 0) {
+    if (WhStartChild() != FALSE) {
         return;
     }
-    v2 = data_020ba63c;
-    if (v2 != 0) {
-        v2("WH_StateOutEndScan : startchild failed\n");
+    printFunc = gWhPrintFunc;
+    if (printFunc != NULL) {
+        printFunc("WH_StateOutEndScan : startchild failed\n");
     }
-    func_0204978c(9);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 func_0204a308(void) {
-    s32 v1;
+s32 WhSetChildWepKey(void) {
+    s32 result;
 
-    func_0204978c(3);
-    v1 = WM_SetWEPKey((WirelessMessageCallback) func_0204a368, data_020ba664(data_020ba680, &data_020ba760),
-                      data_020ba680);
-    if (v1 == 2) {
-        return 1;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    result = WM_SetWEPKey((WirelessMessageCallback) WhSetChildWepKeyCallback,
+                          gWhChildWepKeyFunc(gWhWepKey, &gWhBssDesc), gWhWepKey);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    func_0204978c(9);
-    return 0;
+    WhSetErrorTwin(result);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
+    return FALSE;
 }
 
-void func_0204a368(WirelessMessage *a0) {
-    s32 v1;
-    s32 (*v2)(...);
+void WhSetChildWepKeyCallback(WirelessMessage *message) {
+    s32 resultCode;
+    s32 (*printFunc)(...);
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
-        func_0204978c(9);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    if (func_0204a3c0() != 0) {
+    if (WhStartChild() != FALSE) {
         return;
     }
-    v2 = data_020ba63c;
-    if (v2 != 0) {
-        v2("WH_StateOutSetChildWEPKey : startchild failed\n");
+    printFunc = gWhPrintFunc;
+    if (printFunc != NULL) {
+        printFunc("WH_StateOutSetChildWEPKey : startchild failed\n");
     }
-    func_0204978c(9);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 func_0204a3c0(void) {
-    s32 v1;
-    s32 (*v2)(...);
-    s32 v3;
-    s32 v4;
+s32 WhStartChild(void) {
+    s32 sysState;
+    s32 (*printFunc)(...);
+    s32 isUsingKey;
+    s32 result;
 
-    v1 = data_020ba640;
-    if (v1 == 4 || v1 == 6 || v1 == 5) {
-        v2 = data_020ba63c;
-        if (v2 != 0) {
-            v2("WH_StateInStartChild : already connected?\n");
+    sysState = gWhSysState;
+    if (sysState == WH_SYSSTATE_CONNECTED || sysState == WH_SYSSTATE_KEYSHARING ||
+        sysState == WH_SYSSTATE_DATASHARING) {
+        printFunc = gWhPrintFunc;
+        if (printFunc != NULL) {
+            printFunc("WH_StateInStartChild : already connected?\n");
         }
-        return 1;
+        return TRUE;
     }
-    func_0204978c(3);
-    v3 = data_020ba664 != 0;
-    v4 = WM_StartConnectEx((WirelessMessageCallback) func_0204a464, (u16 *) &data_020ba760, data_020bba60, 1, v3);
-    if (v4 == 2) {
-        return 1;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    isUsingKey = gWhChildWepKeyFunc != NULL;
+    result =
+        WM_StartConnectEx((WirelessMessageCallback) WhStartChildCallback, (u16 *) &gWhBssDesc, gWhSsid, 1, isUsingKey);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v4);
-    return 0;
+    WhSetErrorTwin(result);
+    return FALSE;
 }
 
-void func_0204a464(WirelessMessage *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 (*v4)(...);
-    s32 (*v5)(...);
-    s32 (*v6)(...);
+void WhStartChildCallback(WirelessMessage *message) {
+    s32 resultCode;
+    s32 errorCode;
+    s32 stateCode;
+    s32 (*printConnect)(...);
+    s32 (*printFailed)(...);
+    s32 (*printDisconnect)(...);
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
-        func_020497f0(a0->mResultCode);
-        v2 = a0->mResultCode;
-        if (v2 == 0xc) {
-            func_0204978c(9);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
+        WhSetErrorTwin(message->mResultCode);
+        errorCode = message->mResultCode;
+        if (errorCode == 0xc) {
+            WhSetSysStateTwin(WH_SYSSTATE_ERROR);
             return;
         }
-        if (v2 == 0xb) {
-            func_0204978c(9);
+        if (errorCode == 0xb) {
+            WhSetSysStateTwin(WH_SYSSTATE_ERROR);
             return;
         }
-        if (v2 == 1) {
-            func_0204978c(8);
+        if (errorCode == 1) {
+            WhSetSysStateTwin(WH_SYSSTATE_CONNECT_FAIL);
             return;
         }
-        func_0204978c(9);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    v3 = a0->mUnk_08_h[0];
-    if (v3 == 8) {
+    stateCode = message->mUnk_08_h[0];
+    if (stateCode == 8) {
         return;
     }
-    if (v3 == 7) {
-        v4 = data_020ba63c;
-        if (v4 != 0) {
-            v4("Connect to Parent\n");
+    if (stateCode == 7) {
+        printConnect = gWhPrintFunc;
+        if (printConnect != NULL) {
+            printConnect("Connect to Parent\n");
         }
-        func_0204978c(4);
-        if (func_0204a5ec() == 0) {
-            v5 = data_020ba63c;
-            if (v5 != 0) {
-                v5("WH_StateInStartChildMP failed\n");
+        WhSetSysStateTwin(WH_SYSSTATE_CONNECTED);
+        if (WhStartChildMp() == FALSE) {
+            printFailed = gWhPrintFunc;
+            if (printFailed != NULL) {
+                printFailed("WH_StateInStartChildMP failed\n");
             }
-            func_0204978c(3);
+            WhSetSysStateTwin(WH_SYSSTATE_BUSY);
             return;
         }
-        data_020ba62a = a0->mOwnAid;
+        gWhAid = message->mOwnAid;
         return;
     }
-    if (v3 == 6) {
-        if (v1 != 1 && v1 != 0xb && v1 != 0xc) {
+    if (stateCode == 6) {
+        if (resultCode != 1 && resultCode != 0xb && resultCode != 0xc) {
             return;
         }
-        func_0204978c(9);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    if (v3 == 9) {
-        v6 = data_020ba63c;
-        if (v6 != 0) {
-            v6("Disconnected from Parent\n");
+    if (stateCode == 9) {
+        printDisconnect = gWhPrintFunc;
+        if (printDisconnect != NULL) {
+            printDisconnect("Disconnected from Parent\n");
         }
-        func_0204978c(9);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    if (v3 == 0x1a) {
+    if (stateCode == 0x1a) {
         return;
     }
-    if (data_020ba63c != 0) {
-        data_020ba63c("unknown state %d, %s\n", a0->mUnk_08_h[0], func_02049770(v3, v3));
+    if (gWhPrintFunc != NULL) {
+        gWhPrintFunc("unknown state %d, %s\n", message->mUnk_08_h[0], WhGetStateCodeName(stateCode, stateCode));
     }
-    func_0204978c(9);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 func_0204a5ec(void) {
-    s32 v1;
+s32 WhStartChildMp(void) {
+    s32 result;
 
-    v1 = WM_StartMP((WirelessMessageCallback) func_0204a658, (u32) data_020bbc40, (u16) data_020ba644,
-                    (u32) data_020bba80, data_020ba648, 1);
-    if (v1 == 2) {
-        return 1;
+    result = WM_StartMP((WirelessMessageCallback) WhStartChildMpCallback, (u32) gWhRecvBuffer, (u16) gWhRecvBufferSize,
+                        (u32) gWhSendBuffer, gWhSendBufferSize, 1);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    return 0;
+    WhSetErrorTwin(result);
+    return FALSE;
 }
 
-void func_0204a658(WirelessMessage *a0) {
-    s32 v1;
-    s32 v4;
+void WhStartChildMpCallback(WirelessMessage *message) {
+    s32 resultCode;
+    s32 result;
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        if (v1 == 0xf || v1 == 9 || v1 == 0xd) {
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        if (resultCode == 0xf || resultCode == 9 || resultCode == 0xd) {
             return;
         }
-        func_020497f0(v1);
-        func_0204978c(9);
+        WhSetErrorTwin(resultCode);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    switch (a0->mState) {
+    switch (message->mState) {
         case 0xa:
-            if (data_020ba638 == 3) {
-                if (data_020ba640 == 6) {
+            if (gWhConnectMode == WH_CONNECT_MODE_CHILD_KEYSHARING) {
+                if (gWhSysState == WH_SYSSTATE_KEYSHARING) {
                     return;
                 }
-                if (data_020ba640 == 4) {
-                    if (func_0204a79c() != 0) {
+                if (gWhSysState == WH_SYSSTATE_CONNECTED) {
+                    if (WhStartChildKeyShare() != FALSE) {
                         return;
                     }
-                    if (data_020ba63c != 0) {
-                        data_020ba63c("WH_StateInStartChildKeyShare failed\n");
+                    if (gWhPrintFunc != NULL) {
+                        gWhPrintFunc("WH_StateInStartChildKeyShare failed\n");
                     }
-                    func_0204b27c();
+                    WhFinalizeTwin();
                     return;
                 }
-            } else if (data_020ba638 == 5) {
-                v4 = WhStartDataSharing();
-                if (v4 != 0) {
-                    func_020497f0(v4);
-                    func_0204b27c();
+            } else if (gWhConnectMode == WH_CONNECT_MODE_CHILD_DATASHARING) {
+                result = WhStartDataSharing();
+                if (result != 0) {
+                    WhSetErrorTwin(result);
+                    WhFinalizeTwin();
                     return;
                 }
-                if (data_020ba63c != 0) {
-                    data_020ba63c("WH_StateOutStartChildMP : WM_StartDataSharing OK\n");
+                if (gWhPrintFunc != NULL) {
+                    gWhPrintFunc("WH_StateOutStartChildMP : WM_StartDataSharing OK\n");
                 }
-                func_0204978c(5);
+                WhSetSysStateTwin(WH_SYSSTATE_DATASHARING);
                 return;
             }
-            func_0204978c(4);
+            WhSetSysStateTwin(WH_SYSSTATE_CONNECTED);
             return;
         case 0xb:
         default:
-            if (data_020ba63c != 0) {
-                data_020ba63c("unknown indicate, state = %d\n", a0->mState);
+            if (gWhPrintFunc != NULL) {
+                gWhPrintFunc("unknown indicate, state = %d\n", message->mState);
             }
             break;
         case 0xc:
@@ -863,615 +866,619 @@ void func_0204a658(WirelessMessage *a0) {
     }
 }
 
-s32 func_0204a79c(void) {
-    s32 v1;
-    s32 v2;
+s32 WhStartChildKeyShare(void) {
+    s32 sysState;
+    s32 result;
 
-    v1 = data_020ba640;
-    if (v1 == 6) {
-        return 1;
+    sysState = gWhSysState;
+    if (sysState == WH_SYSSTATE_KEYSHARING) {
+        return TRUE;
     }
-    if (v1 != 4) {
-        return 0;
+    if (sysState != WH_SYSSTATE_CONNECTED) {
+        return FALSE;
     }
-    func_0204978c(6);
-    v2 = WM_StartKeySharing(&gWhKeySharing, 0xd);
-    if (v2 == 0) {
-        return 1;
+    WhSetSysStateTwin(WH_SYSSTATE_KEYSHARING);
+    result = WM_StartKeySharing(&gWhKeySharing, 0xd);
+    if (result == 0) {
+        return TRUE;
     }
-    func_020497f0(v2);
-    return 0;
+    WhSetErrorTwin(result);
+    return FALSE;
 }
 
-s32 func_0204a7f4(void) {
-    s32 v1;
+s32 WhEndChildKeyShareAndMp(void) {
+    s32 result;
 
-    if (data_020ba640 != 6) {
-        return 0;
+    if (gWhSysState != WH_SYSSTATE_KEYSHARING) {
+        return FALSE;
     }
-    func_0204978c(3);
-    v1 = WM_EndKeySharing(&gWhKeySharing);
-    if (v1 != 0) {
-        func_020497f0(v1);
-        return 0;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    result = WM_EndKeySharing(&gWhKeySharing);
+    if (result != 0) {
+        WhSetErrorTwin(result);
+        return FALSE;
     }
-    return func_0204a84c() == 0 ? 0 : 1;
+    return WhEndChildMpTwin() == FALSE ? FALSE : TRUE;
 }
 
-s32 func_0204a84c(void) {
-    s32 v1;
+s32 WhEndChildMpTwin(void) {
+    s32 result;
 
-    func_0204978c(3);
-    v1 = WM_EndMP((WirelessMessageCallback) func_0204a87c);
-    if (v1 == 2) {
-        return 1;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    result = WM_EndMP((WirelessMessageCallback) WhEndChildMpCallbackTwin);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    return 0;
+    WhSetErrorTwin(result);
+    return FALSE;
 }
 
-void func_0204a87c(WirelessMessage *a0) {
-    s32 v1;
+void WhEndChildMpCallbackTwin(WirelessMessage *message) {
+    s32 resultCode;
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
-        func_0204b27c();
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
+        WhFinalizeTwin();
         return;
     }
-    if (func_0204a8b0() != 0) {
+    if (WhEndChildTwin() != FALSE) {
         return;
     }
-    func_0204978c(9);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 func_0204a8b0(void) {
-    s32 v1;
+s32 WhEndChildTwin(void) {
+    s32 result;
 
-    func_0204978c(3);
-    v1 = WM_Disconnect((WirelessMessageCallback) func_0204a8e8, 0);
-    if (v1 == 2) {
-        return 1;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    result = WM_Disconnect((WirelessMessageCallback) WhEndChildCallbackTwin, 0);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    func_0204b234();
-    return 0;
+    WhSetErrorTwin(result);
+    WhShutDownOrFailTwin();
+    return FALSE;
 }
 
-void func_0204a8e8(WirelessMessage *a0) {
-    s32 v1;
+void WhEndChildCallbackTwin(WirelessMessage *message) {
+    s32 resultCode;
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
         return;
     }
-    func_0204978c(1);
+    WhSetSysStateTwin(WH_SYSSTATE_IDLE);
 }
 
-s32 func_0204a90c(void) {
-    s32 v1;
+s32 WhStartShutDownTwin(void) {
+    s32 result;
 
-    func_0204978c(3);
-    v1 = WM_Reset((WirelessMessageCallback) func_0204a93c);
-    if (v1 == 2) {
-        return 1;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    result = WM_Reset((WirelessMessageCallback) WhShutDownCallbackTwin);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    return 0;
+    WhSetErrorTwin(result);
+    return FALSE;
 }
 
-void func_0204a93c(WirelessMessage *a0) {
-    if (a0->mResultCode != 0) {
-        func_0204978c(9);
-        func_020497f0(a0->mResultCode);
+void WhShutDownCallbackTwin(WirelessMessage *message) {
+    if (message->mResultCode != 0) {
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
+        WhSetErrorTwin(message->mResultCode);
         return;
     }
-    func_0204978c(1);
+    WhSetSysStateTwin(WH_SYSSTATE_IDLE);
 }
 
-void func_0204a970(WirelessMessage *a0) {
-    if (a0->mResultCode != 0) {
-        func_0204978c(0xa);
+void WhEndCallbackTwin(WirelessMessage *message) {
+    if (message->mResultCode != 0) {
+        WhSetSysStateTwin(WH_SYSSTATE_FATAL);
         return;
     }
-    func_0204978c(0);
+    WhSetSysStateTwin(WH_SYSSTATE_STOP);
 }
 
-void func_0204a998(s32 a0) {
-    data_020ba6c0.mGgid = a0;
+void WhSetGgidTwin(s32 ggid) {
+    gWhParentParam.mGgid = ggid;
 }
 
-void func_0204a9a8(u8 *a0, s32 a1) {
-    data_020ba6c0.mUserGameInfo = (UserGameInfo *) a0;
-    data_020ba6c0.mUserGameInfoLength = a1;
+void WhSetUserGameInfoTwin(u8 *userGameInfo, s32 length) {
+    gWhParentParam.mUserGameInfo = (UserGameInfo *) userGameInfo;
+    gWhParentParam.mUserGameInfoLength = length;
 }
 
-s32 func_0204a9bc(void) {
-    return data_020ba640;
+s32 WhGetSysStateTwin(void) {
+    return gWhSysState;
 }
 
-s32 func_0204a9cc(void) {
-    return data_020ba630;
+s32 WhGetErrorTwin(void) {
+    return gWhErrorCode;
 }
 
-void func_0204a9dc(void *a0) {}
+void NopFoundHost(void *bssDesc) {}
 
 static inline u32 OS_GetVBlankCount(void) {
     return *(volatile u32 *) 0x27ffc3c;
 }
 
-s32 func_0204a9e0(void) {
-    s32 v1;
-    struct Unk0204a9e0Z b0;
+s32 WhStartChannelSearch(void) {
+    s32 result;
+    struct Unk0204a9e0Z macAddress;
 
-    OS_GetMacAddress(&b0);
-    data_020ba658 = (b0.mUnk_00 + OS_GetVBlankCount() + b0.mUnk_02 + b0.mUnk_04) * 0x10dcd + 0x3039;
-    data_020ba626 = 0;
-    data_020ba62e = 0x65;
-    func_0204978c(3);
-    v1 = func_0204aaa0(1);
-    if (v1 == 0x18) {
-        func_020497f0(0x18);
-        func_0204978c(9);
-        return 0;
+    OS_GetMacAddress(&macAddress);
+    gWhRandomSeed =
+        (macAddress.mUnk_00 + OS_GetVBlankCount() + macAddress.mUnk_02 + macAddress.mUnk_04) * 0x10dcd + 0x3039;
+    gWhDecidedChannel = 0;
+    gWhLowestBusyRatio = 0x65;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    result = WhMeasureNextChannel(1);
+    if (result == 0x18) {
+        WhSetErrorTwin(0x18);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
+        return FALSE;
     }
-    if (v1 == 2) {
-        return 1;
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    func_0204978c(9);
-    return 0;
+    WhSetErrorTwin(result);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
+    return FALSE;
 }
 
-s32 func_0204aaa0(s32 a0) {
-    u32 v1;
-    s32 v2;
+s32 WhMeasureNextChannel(s32 channel) {
+    u32 nextChannel;
+    s32 allowedChannels;
 
-    v1 = a0;
-    v2 = WM_GetAllowedChannel();
-    if (v2 == 0x8000) {
-        func_020497f0(3);
-        func_0204978c(9);
+    nextChannel = channel;
+    allowedChannels = WM_GetAllowedChannel();
+    if (allowedChannels == 0x8000) {
+        WhSetErrorTwin(3);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return 3;
     }
-    if (v2 == 0) {
-        func_020497f0(0x16);
-        func_0204978c(9);
+    if (allowedChannels == 0) {
+        WhSetErrorTwin(WH_ERRCODE_NO_RADIO);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return 0x18;
     }
-    while ((v2 & (1 << v1 - 1)) == 0) {
-        v1 = (u16) (v1 + 1);
-        if (v1 > 0x10) {
+    while ((allowedChannels & (1 << nextChannel - 1)) == 0) {
+        nextChannel = (u16) (nextChannel + 1);
+        if (nextChannel > 0x10) {
             return 0x18;
         }
     }
-    return (u16) func_0204ac08((WirelessMessageCallback) func_0204ab3c, v1);
+    return (u16) WhStartMeasureChannelTwin((WirelessMessageCallback) WhMeasureChannelCallback, nextChannel);
 }
 
-void func_0204ab3c(WirelessMessage *a0) {
-    s32 v1;
-    s32 (*v2)(...);
-    u32 v3;
-    s32 v4;
-    u32 v5;
-    s32 v6;
+void WhMeasureChannelCallback(WirelessMessage *message) {
+    s32 resultCode;
+    s32 (*printFunc)(...);
+    u32 busyRatio;
+    s32 measuredChannel;
+    u32 lowestRatio;
+    s32 result;
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
-        func_0204978c(9);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
         return;
     }
-    v2 = data_020ba63c;
-    if (v2 != 0) {
-        v2("channel %d bratio = 0x%x\n", a0->mUnk_08_h[0], a0->mBusyRatio);
+    printFunc = gWhPrintFunc;
+    if (printFunc != NULL) {
+        printFunc("channel %d bratio = 0x%x\n", message->mUnk_08_h[0], message->mBusyRatio);
     }
-    v3 = a0->mBusyRatio;
-    v4 = a0->mUnk_08_h[0];
-    v5 = data_020ba62e;
-    if (v5 > v3) {
-        data_020ba62e = v3;
-        data_020ba62c = 1 << v4 - 1;
-    } else if (v5 == v3) {
-        data_020ba62c = data_020ba62c | (1 << v4 - 1);
+    busyRatio = message->mBusyRatio;
+    measuredChannel = message->mUnk_08_h[0];
+    lowestRatio = gWhLowestBusyRatio;
+    if (lowestRatio > busyRatio) {
+        gWhLowestBusyRatio = busyRatio;
+        gWhLowestBusyChannelMask = 1 << measuredChannel - 1;
+    } else if (lowestRatio == busyRatio) {
+        gWhLowestBusyChannelMask = gWhLowestBusyChannelMask | (1 << measuredChannel - 1);
     }
-    v6 = func_0204aaa0((u16) (v4 + 1));
-    if (v6 == 0x18) {
-        func_0204978c(7);
+    result = WhMeasureNextChannel((u16) (measuredChannel + 1));
+    if (result == 0x18) {
+        WhSetSysStateTwin(WH_SYSSTATE_MEASURECHANNEL);
         return;
     }
-    if (v6 == 2) {
+    if (result == 2) {
         return;
     }
-    func_0204978c(9);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
 }
 
-s32 func_0204ac08(WirelessMessageCallback a0, s32 a1) {
-    return WM_MeasureChannel(a0, 3, 0x11, a1, 0x1e);
+s32 WhStartMeasureChannelTwin(WirelessMessageCallback callback, s32 channel) {
+    return WM_MeasureChannel(callback, 3, 0x11, channel, 0x1e);
 }
 
-s32 func_0204ac28(void) {
-    s32 (*v1)(...);
+s32 WhDecideChannelTwin(void) {
+    s32 (*printFunc)(...);
 
-    if (data_020ba640 != 7) {
+    if (gWhSysState != WH_SYSSTATE_MEASURECHANNEL) {
         OS_Terminate();
     }
-    func_0204978c(1);
-    data_020ba626 = func_0204ac88(data_020ba62c);
-    v1 = data_020ba63c;
-    if (v1 != 0) {
-        v1("decided channel = %d\n", data_020ba626);
+    WhSetSysStateTwin(WH_SYSSTATE_IDLE);
+    gWhDecidedChannel = WhPickChannel(gWhLowestBusyChannelMask);
+    printFunc = gWhPrintFunc;
+    if (printFunc != NULL) {
+        printFunc("decided channel = %d\n", gWhDecidedChannel);
     }
-    return data_020ba626;
+    return gWhDecidedChannel;
 }
 
-s32 func_0204ac88(u16 a0) {
-    s16 v1;
-    u16 v2;
-    s32 v5;
-    u16 v6;
+s32 WhPickChannel(u16 channelMask) {
+    s16 lastChannel;
+    u16 bitCount;
+    s32 seed;
+    u16 skipCount;
 
-    v1 = 0;
-    v2 = 0;
-    for (s16 v3 = 0; v3 < 0x10; v3++) {
-        if ((a0 & (1 << v3)) != 0) {
-            v1 = v3 + 1;
-            v2++;
+    lastChannel = 0;
+    bitCount = 0;
+    for (s16 bitIndex = 0; bitIndex < 0x10; bitIndex++) {
+        if ((channelMask & (1 << bitIndex)) != 0) {
+            lastChannel = bitIndex + 1;
+            bitCount++;
         }
     }
-    if (v2 <= 1) {
-        return v1;
+    if (bitCount <= 1) {
+        return lastChannel;
     }
-    v5 = data_020ba658 * 0x10dcd + 0x3039;
-    data_020ba658 = v5;
-    v6 = v2 * (v5 & 0xff) >> 8;
-    for (s16 v4 = 0; v4 < 0x10; v4++) {
-        if ((a0 & 1) != 0) {
-            if (v6 == 0) {
-                return (s16) (v4 + 1);
+    seed = gWhRandomSeed * 0x10dcd + 0x3039;
+    gWhRandomSeed = seed;
+    skipCount = bitCount * (seed & 0xff) >> 8;
+    for (s16 channelIndex = 0; channelIndex < 0x10; channelIndex++) {
+        if ((channelMask & 1) != 0) {
+            if (skipCount == 0) {
+                return (s16) (channelIndex + 1);
             }
-            v6--;
+            skipCount--;
         }
-        a0 = (a0 >> 1);
+        channelMask = (channelMask >> 1);
     }
     return 0;
 }
 
-s32 func_0204ad64(void) {
-    s32 v1;
+s32 WhInitialize(void) {
+    s32 result;
 
-    if (data_020ba622 != 0) {
-        return 0;
+    if (gWhIsInitialized != 0) {
+        return FALSE;
     }
-    if (data_020ba650 == 0) {
-        data_020ba650 = func_0204ae08;
+    if (gWhIndicationCallback == NULL) {
+        gWhIndicationCallback = WhIndicationCallbackTwin;
     }
-    func_0204adb4();
-    if (func_0204ae28() == 0) {
-        v1 = 0;
+    WhClearSettings();
+    if (WhStartInitializeTwin() == FALSE) {
+        result = FALSE;
     } else {
-        v1 = 1;
-        data_020ba622 = v1;
+        result = TRUE;
+        gWhIsInitialized = result;
     }
-    return v1;
+    return result;
 }
 
-void func_0204adb4(void) {
-    data_020ba644 = 0;
-    data_020ba648 = 0;
+void WhClearSettings(void) {
+    gWhRecvBufferSize = 0;
+    gWhSendBufferSize = 0;
     data_020ba65c = 0;
-    data_020ba62a = 0;
-    data_020ba628 = 1;
-    data_020ba630 = 0;
-    data_020ba6c0.mUserGameInfo = 0;
-    data_020ba6c0.mUserGameInfoLength = 0;
-    MI_CpuFill8(data_020bba60, 0, 0x18);
-    data_020ba654 = 0;
+    gWhAid = 0;
+    gWhConnectedMask = 1;
+    gWhErrorCode = 0;
+    gWhParentParam.mUserGameInfo = NULL;
+    gWhParentParam.mUserGameInfoLength = 0;
+    MI_CpuFill8(gWhSsid, 0, 0x18);
+    gWhConnectCallback = NULL;
 }
 
-void func_0204ae08(WirelessMessage *a0) {
-    if (a0->mResultCode != 8) {
+void WhIndicationCallbackTwin(WirelessMessage *message) {
+    if (message->mResultCode != 8) {
         return;
     }
-    func_0204978c(9);
+    WhSetSysStateTwin(WH_SYSSTATE_ERROR);
     OS_Terminate();
 }
 
-s32 func_0204ae28(void) {
-    s32 v1;
+s32 WhStartInitializeTwin(void) {
+    s32 result;
 
-    v1 = WM_Init(data_020bc000, 2);
-    if (v1 != 0) {
-        func_020497f0(v1);
-        return 0;
+    result = WM_Init(gWhWmSystemBuffer, 2);
+    if (result != 0) {
+        WhSetErrorTwin(result);
+        return FALSE;
     }
-    func_0204978c(3);
-    if (func_0204ae78() != 0) {
-        return 1;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    if (WhEnable() != FALSE) {
+        return TRUE;
     }
-    func_0204978c(0xa);
-    return 0;
+    WhSetSysStateTwin(WH_SYSSTATE_FATAL);
+    return FALSE;
 }
 
-s32 func_0204ae78(void) {
-    s32 v1;
+s32 WhEnable(void) {
+    s32 result;
 
-    v1 = WM_Enable(func_0204aea8);
-    if (v1 == 2) {
-        return 1;
+    result = WM_Enable(WhEnableCallback);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    func_0204978c(0xa);
-    return 0;
+    WhSetErrorTwin(result);
+    WhSetSysStateTwin(WH_SYSSTATE_FATAL);
+    return FALSE;
 }
 
-void func_0204aea8(WirelessMessage *a0) {
-    s32 v1;
+void WhEnableCallback(WirelessMessage *message) {
+    s32 resultCode;
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
-        func_0204978c(0xa);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
+        WhSetSysStateTwin(WH_SYSSTATE_FATAL);
         return;
     }
-    if (func_0204aee0() != 0) {
+    if (WhPowerOn() != FALSE) {
         return;
     }
-    func_0204978c(0xa);
+    WhSetSysStateTwin(WH_SYSSTATE_FATAL);
 }
 
-s32 func_0204aee0(void) {
-    s32 v1;
+s32 WhPowerOn(void) {
+    s32 result;
 
-    v1 = WM_PowerOn(func_0204af10);
-    if (v1 == 2) {
-        return 1;
+    result = WM_PowerOn(WhPowerOnCallback);
+    if (result == 2) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    func_0204978c(0xa);
-    return 0;
+    WhSetErrorTwin(result);
+    WhSetSysStateTwin(WH_SYSSTATE_FATAL);
+    return FALSE;
 }
 
-void func_0204af10(WirelessMessage *a0) {
-    s32 v1;
-    s32 v2;
+void WhPowerOnCallback(WirelessMessage *message) {
+    s32 resultCode;
+    s32 result;
 
-    v1 = a0->mResultCode;
-    if (v1 != 0) {
-        func_020497f0(v1);
-        func_0204978c(0xa);
+    resultCode = message->mResultCode;
+    if (resultCode != 0) {
+        WhSetErrorTwin(resultCode);
+        WhSetSysStateTwin(WH_SYSSTATE_FATAL);
         return;
     }
-    v2 = WM_SetIndCallback(data_020ba650);
-    if (v2 != 0) {
-        func_020497f0(v2);
-        func_0204978c(0xa);
+    result = WM_SetIndCallback(gWhIndicationCallback);
+    if (result != 0) {
+        WhSetErrorTwin(result);
+        WhSetSysStateTwin(WH_SYSSTATE_FATAL);
         return;
     }
-    func_0204978c(1);
+    WhSetSysStateTwin(WH_SYSSTATE_IDLE);
 }
 
-s32 func_0204af64(s32 a0, s32 a1, s32 a2) {
-    s32 (*v1)(...);
-    s32 (*v2)(...);
-    s32 v4;
-    s32 (*v5)(...);
+s32 WhConnectAsParentTwin(s32 connectMode, s32 tgid, s32 channel) {
+    s32 (*printRecv)(...);
+    s32 (*printSend)(...);
+    s32 flag;
+    s32 (*printUnknown)(...);
 
-    data_020ba640 == 1 || (OS_Terminate(), 0);
-    data_020ba644 = 0x300;
-    data_020ba648 = 0x1c0;
-    v1 = data_020ba63c;
-    if (v1 != 0) {
-        v1("recv buffer size = %d\n", 0x300);
+    gWhSysState == WH_SYSSTATE_IDLE || (OS_Terminate(), 0);
+    gWhRecvBufferSize = 0x300;
+    gWhSendBufferSize = 0x1c0;
+    printRecv = gWhPrintFunc;
+    if (printRecv != NULL) {
+        printRecv("recv buffer size = %d\n", 0x300);
     }
-    v2 = data_020ba63c;
-    if (v2 != 0) {
-        v2("send buffer size = %d\n", data_020ba648);
+    printSend = gWhPrintFunc;
+    if (printSend != NULL) {
+        printSend("send buffer size = %d\n", gWhSendBufferSize);
     }
-    data_020ba638 = a0;
-    func_0204978c(3);
-    data_020ba6c0.mTgid = a1;
-    data_020ba6c0.mChannel = a2;
-    data_020ba6c0.mBeaconPeriod = data_020c20bc_inline(0x1e) + 0xa;
-    data_020ba6c0.mParentMaxSize = 0x1a4;
-    data_020ba6c0.mChildMaxSize = 0x68;
-    data_020ba6c0.mMaxEntry = 3;
-    data_020ba6c0.mCsFlag = 0;
-    data_020ba6c0.mMultiBootFlag = 0;
-    v4 = 1;
-    data_020ba6c0.mEntryFlag = v4;
-    if (a0 != 2) {
-        v4 = 0;
+    gWhConnectMode = connectMode;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    gWhParentParam.mTgid = tgid;
+    gWhParentParam.mChannel = channel;
+    gWhParentParam.mBeaconPeriod = data_020c20bc_inline(0x1e) + 0xa;
+    gWhParentParam.mParentMaxSize = 0x1a4;
+    gWhParentParam.mChildMaxSize = 0x68;
+    gWhParentParam.mMaxEntry = 3;
+    gWhParentParam.mCsFlag = 0;
+    gWhParentParam.mMultiBootFlag = 0;
+    flag = 1;
+    gWhParentParam.mEntryFlag = flag;
+    if (connectMode != WH_CONNECT_MODE_PARENT_KEYSHARING) {
+        flag = 0;
     }
-    data_020ba6c0.mKsFlag = v4;
-    if (a0 == 0 || a0 == 2 || a0 == 4) {
-        return func_0204980c();
+    gWhParentParam.mKsFlag = flag;
+    if (connectMode == WH_CONNECT_MODE_PARENT || connectMode == WH_CONNECT_MODE_PARENT_KEYSHARING ||
+        connectMode == WH_CONNECT_MODE_PARENT_DATASHARING) {
+        return WhSetParentParamTwin();
     }
-    v5 = data_020ba63c;
-    if (v5 != 0) {
-        v5("unknown connect mode %d\n", a0);
+    printUnknown = gWhPrintFunc;
+    if (printUnknown != NULL) {
+        printUnknown("unknown connect mode %d\n", connectMode);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0204b0a4(s32 a0, WMBssDesc *a1) {
-    s32 (*v1)(...);
-    s32 (*v2)(...);
-    s32 (*v3)(...);
+s32 WhConnectAsChild(s32 connectMode, WMBssDesc *bssDesc) {
+    s32 (*printRecv)(...);
+    s32 (*printSend)(...);
+    s32 (*printUnknown)(...);
 
-    data_020ba640 == 1 || (OS_Terminate(), 0);
-    data_020ba644 = 0x3c0;
-    data_020ba648 = 0x80;
-    v1 = data_020ba63c;
-    if (v1 != 0) {
-        v1("recv buffer size = %d\n", 0x3c0);
+    gWhSysState == WH_SYSSTATE_IDLE || (OS_Terminate(), 0);
+    gWhRecvBufferSize = 0x3c0;
+    gWhSendBufferSize = 0x80;
+    printRecv = gWhPrintFunc;
+    if (printRecv != NULL) {
+        printRecv("recv buffer size = %d\n", 0x3c0);
     }
-    v2 = data_020ba63c;
-    if (v2 != 0) {
-        v2("send buffer size = %d\n", data_020ba648);
+    printSend = gWhPrintFunc;
+    if (printSend != NULL) {
+        printSend("send buffer size = %d\n", gWhSendBufferSize);
     }
-    data_020ba638 = a0;
-    func_0204978c(3);
-    if (a0 == 1 || a0 == 3 || a0 == 5) {
-        MI_CpuCopy8(a1, &data_020ba760, 0xc0);
-        DC_FlushRange(&data_020ba760, 0xc0);
+    gWhConnectMode = connectMode;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    if (connectMode == WH_CONNECT_MODE_CHILD || connectMode == WH_CONNECT_MODE_CHILD_KEYSHARING ||
+        connectMode == WH_CONNECT_MODE_CHILD_DATASHARING) {
+        MI_CpuCopy8(bssDesc, &gWhBssDesc, 0xc0);
+        DC_FlushRange(&gWhBssDesc, 0xc0);
         DC_WaitWriteBufferEmpty();
-        if (data_020ba664 != 0) {
-            return func_0204a308();
+        if (gWhChildWepKeyFunc != NULL) {
+            return WhSetChildWepKey();
         }
-        return func_0204a3c0();
+        return WhStartChild();
     }
-    v3 = data_020ba63c;
-    if (v3 != 0) {
-        v3("unknown connect mode %d\n", a0);
+    printUnknown = gWhPrintFunc;
+    if (printUnknown != NULL) {
+        printUnknown("unknown connect mode %d\n", connectMode);
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0204b1a4(s32 (*a0)(struct Unk020499a0 *)) {
-    data_020ba654 = a0;
+void WhSetConnectCallback(s32 (*callback)(struct WhStartParentMessage *)) {
+    gWhConnectCallback = callback;
 }
 
-struct Unk0204b1b4 *func_0204b1b4(s32 a0) {
-    return (struct Unk0204b1b4 *) WM_GetSharedDataAddress(&data_020baa20, &data_020ba820, a0);
+struct Unk0204b1b4 *WhGetSharedData(s32 aid) {
+    return (struct Unk0204b1b4 *) WM_GetSharedDataAddress(&gWhDataSharing, &gWhDataSharingRecv, aid);
 }
 
-s32 func_0204b1d4(void *a0) {
-    s32 v1;
+s32 WhUpdateDataSharing(void *sendData) {
+    s32 result;
 
-    v1 = WM_StepDataSharing(&data_020baa20, a0, &data_020ba820);
-    if (v1 == 7) {
-        return 1;
+    result = WM_StepDataSharing(&gWhDataSharing, sendData, &gWhDataSharingRecv);
+    if (result == 7) {
+        return TRUE;
     }
-    if (v1 == 5) {
-        func_020497f0(v1);
-        return 0;
+    if (result == 5) {
+        WhSetErrorTwin(result);
+        return FALSE;
     }
-    if (v1 == 0) {
-        return 1;
+    if (result == 0) {
+        return TRUE;
     }
-    func_020497f0(v1);
-    func_020497f0(v1);
-    return 0;
+    WhSetErrorTwin(result);
+    WhSetErrorTwin(result);
+    return FALSE;
 }
 
-void func_0204b234(void) {
-    s32 v1;
+void WhShutDownOrFailTwin(void) {
+    s32 result;
 
-    if (data_020ba640 == 5 && (v1 = WM_EndDataSharing(&data_020baa20)) != 0) {
-        func_020497f0(v1);
+    if (gWhSysState == WH_SYSSTATE_DATASHARING && (result = WM_EndDataSharing(&gWhDataSharing)) != 0) {
+        WhSetErrorTwin(result);
     }
-    if (func_0204a90c() != 0) {
+    if (WhStartShutDownTwin() != FALSE) {
         return;
     }
-    func_0204978c(0xa);
+    WhSetSysStateTwin(WH_SYSSTATE_FATAL);
 }
 
-void func_0204b27c(void) {
-    s32 v1;
+void WhFinalizeTwin(void) {
+    s32 sysState;
 
-    s32 (*v2)(...);
-    s32 (*v3)(...);
-    s32 v4;
-    s32 v5;
+    s32 (*printIdle)(...);
+    s32 (*printFinalize)(...);
+    s32 currentState;
+    s32 connectMode;
 
-    v1 = data_020ba640;
-    if (v1 == 1) {
-        v2 = data_020ba63c;
-        if (v2 == 0) {
-            return;
-        }
-        v2("already WH_SYSSTATE_IDLE\n");
-        return;
-    }
-    v3 = data_020ba63c;
-    if (v3 != 0) {
-        v3("WH_Finalize, state = %d\n", v1);
-    }
-    v4 = data_020ba640;
-    if (v4 == 2) {
-        if (func_0204a220() != 0) {
+    sysState = gWhSysState;
+    if (sysState == WH_SYSSTATE_IDLE) {
+        printIdle = gWhPrintFunc;
+        if (printIdle == NULL) {
             return;
         }
-        func_0204b234();
+        printIdle("already WH_SYSSTATE_IDLE\n");
         return;
     }
-    if (v4 != 6 && v4 != 5 && v4 != 4) {
-        func_0204978c(3);
-        func_0204b234();
+    printFinalize = gWhPrintFunc;
+    if (printFinalize != NULL) {
+        printFinalize("WH_Finalize, state = %d\n", sysState);
+    }
+    currentState = gWhSysState;
+    if (currentState == WH_SYSSTATE_SCANNING) {
+        if (WhRequestEndScan() != FALSE) {
+            return;
+        }
+        WhShutDownOrFailTwin();
         return;
     }
-    func_0204978c(3);
-    v5 = data_020ba638;
-    switch (v5) {
-        case 3:
-            if (func_0204a7f4() != 0) {
+    if (currentState != WH_SYSSTATE_KEYSHARING && currentState != WH_SYSSTATE_DATASHARING &&
+        currentState != WH_SYSSTATE_CONNECTED) {
+        WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+        WhShutDownOrFailTwin();
+        return;
+    }
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    connectMode = gWhConnectMode;
+    switch (connectMode) {
+        case WH_CONNECT_MODE_CHILD_KEYSHARING:
+            if (WhEndChildKeyShareAndMp() != FALSE) {
                 return;
             }
-            func_0204b234();
+            WhShutDownOrFailTwin();
             return;
-        case 5:
-            if (WM_EndDataSharing(&data_020baa20) != 0) {
-                func_0204b234();
+        case WH_CONNECT_MODE_CHILD_DATASHARING:
+            if (WM_EndDataSharing(&gWhDataSharing) != 0) {
+                WhShutDownOrFailTwin();
                 return;
             }
-        case 1:
-            if (func_0204a84c() != 0) {
+        case WH_CONNECT_MODE_CHILD:
+            if (WhEndChildMpTwin() != FALSE) {
                 return;
             }
-            func_0204b234();
+            WhShutDownOrFailTwin();
             return;
-        case 2:
-            if (func_02049d54() != 0) {
+        case WH_CONNECT_MODE_PARENT_KEYSHARING:
+            if (WhEndParentKeyShareAndMp() != FALSE) {
                 return;
             }
-            func_0204b234();
+            WhShutDownOrFailTwin();
             return;
-        case 4:
-            if (WM_EndDataSharing(&data_020baa20) != 0) {
-                func_0204b234();
+        case WH_CONNECT_MODE_PARENT_DATASHARING:
+            if (WM_EndDataSharing(&gWhDataSharing) != 0) {
+                WhShutDownOrFailTwin();
                 return;
             }
-        case 0:
-            if (func_02049db8() != 0) {
+        case WH_CONNECT_MODE_PARENT:
+            if (WhEndParentMpTwin() != FALSE) {
                 return;
             }
-            func_0204b234();
+            WhShutDownOrFailTwin();
             return;
     }
 }
 
-s32 func_0204b3c0(void) {
-    if (data_020ba640 != 1) {
+s32 WhEndTwin(void) {
+    if (gWhSysState != WH_SYSSTATE_IDLE) {
         OS_Terminate();
     }
-    func_0204978c(3);
-    if (WM_End((WirelessMessageCallback) func_0204a970) != 2) {
-        func_0204978c(9);
-        return 0;
+    WhSetSysStateTwin(WH_SYSSTATE_BUSY);
+    if (WM_End((WirelessMessageCallback) WhEndCallbackTwin) != 2) {
+        WhSetSysStateTwin(WH_SYSSTATE_ERROR);
+        return FALSE;
     }
-    data_020ba622 = 0;
-    return 1;
+    gWhIsInitialized = 0;
+    return TRUE;
 }
 
-s32 func_0204b41c(void) {
-    return data_020ba62a;
+s32 WhGetAidTwin(void) {
+    return gWhAid;
 }
 
-struct Unk020ba700 *func_0204b42c(u8 a0) {
-    return &data_020ba700[a0];
+struct WhMacAddress *WhGetChildMacAddress(u8 aid) {
+    return &gWhChildMacAddresses[aid];
 }
 
-void func_0204b440(WirelessMessageCallback a0) {
-    data_020ba650 = a0;
+void WhSetIndicationCallback(WirelessMessageCallback callback) {
+    gWhIndicationCallback = callback;
 }
 
-void func_0204b450(void) {
-    MIi_CpuClearFast(0, data_020bba80, 0x1c0);
-    DC_FlushRange(data_020bba80, 0x1c0);
+void WhClearSendBuffer(void) {
+    MIi_CpuClearFast(0, gWhSendBuffer, 0x1c0);
+    DC_FlushRange(gWhSendBuffer, 0x1c0);
 }
 
-void func_0204b478(UnkStruct_0204b7b4 *a0) {
-    a0->func_0204b7ec();
+void func_0204b478(UnkStruct_0204b7b4 *areaMap) {
+    areaMap->func_0204b7ec();
 }

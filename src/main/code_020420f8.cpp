@@ -8,6 +8,7 @@
 #include "main/code_02044308.h"
 #include "code_0208cf44.h"
 #include "main/code_0204a018.h"
+#include "main/code_02049d20.h"
 
 UnkStruct_020420f8::UnkStruct_020420f8() {}
 
@@ -1222,7 +1223,7 @@ s32 CCommuDataManager::IsDisconnected() {
         return 1;
     }
     if (gCommuData.mUseWireless != 0 && IsIdle() == 0) {
-        switch (func_0204a9cc()) {
+        switch (WhGetErrorTwin()) {
             case 1:
             case 3:
             case 8:
@@ -1236,13 +1237,13 @@ s32 CCommuDataManager::IsDisconnected() {
             case 15:
                 break;
         }
-        switch (func_0204a9bc()) {
-            case 8:
-            case 9:
-            case 10:
+        switch (WhGetSysStateTwin()) {
+            case WH_SYSSTATE_CONNECT_FAIL:
+            case WH_SYSSTATE_ERROR:
+            case WH_SYSSTATE_FATAL:
                 isLost = 1;
                 break;
-            case 5:
+            case WH_SYSSTATE_DATASHARING:
                 if (GetAid() == 0) {
                     startMask = gCommuData.mStartMemberMask;
                     s32 mask = GetConnectedMask();

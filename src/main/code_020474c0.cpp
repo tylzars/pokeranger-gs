@@ -273,12 +273,12 @@ void CCommuWirelessScene::BuildSendPacket() {
                 SetLowNibble(&packet->mUnk_00, aid);
                 struct Unk020422a4D *captureHeader = &gCommuData.mCapturePlayers[aid].mUnk_08.mUnk_00;
                 packet->mUnk_28_J.mUnk_00 = *captureHeader;
-                packet->mUnk_28_J.mUnk_08.mUnk_03 = func_02048510()->mPointCount;
-                packet->mUnk_28_J.mUnk_08.mUnk_02 = func_02048510()->mUnk_02;
+                packet->mUnk_28_J.mUnk_08.mUnk_03 = GetCaptureTouchData()->mPointCount;
+                packet->mUnk_28_J.mUnk_08.mUnk_02 = GetCaptureTouchData()->mUnk_02;
                 mSendPokemonGroupIndex = 0;
                 gCommuData.mSendPokemonGroupIndex = 0;
                 for (s32 i = 0; i < packet->mUnk_28_J.mUnk_08.mUnk_03 * 2; i++) {
-                    packet->mUnk_28_J.mUnk_08.mUnk_04[i] = func_02048510()->mPoints[i];
+                    packet->mUnk_28_J.mUnk_08.mUnk_04[i] = GetCaptureTouchData()->mPoints[i];
                 }
                 struct Unk020422a4E *captureData = &gCommuData.mCapturePlayers[aid].mUnk_08.mUnk_08;
                 *(struct CommuCaptureCommand *) packet->mUnk_28_J.mUnk_08.mUnk_06 =

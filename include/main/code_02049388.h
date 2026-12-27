@@ -7,46 +7,46 @@
 #include "code_020858dc.h"
 #include "main/code_0204872c.h"
 
-struct Unk020499a0;
-struct Unk020ba700;
+struct WhStartParentMessage;
+struct WhMacAddress;
 
-struct Unk020499a0 {
+struct WhStartParentMessage {
     /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mResultCode;
     /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 mUnk_0a[6];
-    /* 10 */ u16 mUnk_10;
+    /* 08 */ u16 mStateCode;
+    /* 0a */ u8 mMacAddress[6];
+    /* 10 */ u16 mAid;
 };
 
-struct Unk020ba700 {
-    /* 0 */ u8 mUnk_00[6];
+struct WhMacAddress {
+    /* 0 */ u8 mBytes[6];
 };
 
-extern const char *data_020a5600[11];
-extern const char *data_020a562c[23];
-extern const char *data_020a5688[27];
+extern const char *gWhSysStateNames[11];
+extern const char *gWhErrorCodeNames[23];
+extern const char *gWmStateCodeNames[27];
 extern WMBssDesc gHostList[];
 extern s32 gHostUnseenFrames[];
-extern u16 data_020ba680[];
-extern ParentParameter data_020ba6c0;
-extern struct Unk020ba700 data_020ba700[] __attribute__((aligned(32)));
-extern WMDataSharing data_020baa20;
-extern u8 data_020bba80[] __attribute__((aligned(32)));
-extern u8 data_020bbc40[] __attribute__((aligned(32)));
+extern u16 gWhWepKey[];
+extern ParentParameter gWhParentParam;
+extern struct WhMacAddress gWhChildMacAddresses[] __attribute__((aligned(32)));
+extern WMDataSharing gWhDataSharing;
+extern u8 gWhSendBuffer[] __attribute__((aligned(32)));
+extern u8 gWhRecvBuffer[] __attribute__((aligned(32)));
 
-void func_02049388(WMBssDesc *a0);
-void func_020495b8(s32 a0);
-s32 func_0204970c(struct Unk020499a0 *a0);
-s32 func_02049728(void);
-const char *func_02049770(u32 a0, s32 a1);
-void func_0204978c(int a0);
-void func_020497f0(int a0);
-s32 func_0204980c(void);
-void func_0204984c(WirelessMessage *a0);
-s32 func_020498b0(void);
-void func_02049910(WirelessMessage *a0);
-s32 func_02049948(void);
-void func_020499a0(struct Unk020499a0 *a0);
-s32 func_02049b5c(void);
-void func_02049bf0(WirelessMessage *a0);
+void UpdateHostList(WMBssDesc *bssDesc);
+void RemoveHost(s32 index);
+s32 IsChildAccepted(struct WhStartParentMessage *message);
+s32 GetCommuGgid(void);
+const char *WhGetStateCodeName(u32 stateCode, s32 unused);
+void WhSetSysStateTwin(int state);
+void WhSetErrorTwin(int errorCode);
+s32 WhSetParentParamTwin(void);
+void WhSetParentParamCallbackTwin(WirelessMessage *message);
+s32 WhSetParentWepKey(void);
+void WhSetParentWepKeyCallback(WirelessMessage *message);
+s32 WhStartParentTwin(void);
+void WhStartParentCallback(struct WhStartParentMessage *message);
+s32 WhStartParentMpTwin(void);
+void WhStartParentMpCallbackTwin(WirelessMessage *message);

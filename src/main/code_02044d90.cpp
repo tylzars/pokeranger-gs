@@ -5,11 +5,12 @@
 #include "main/code_02046f1c.h"
 #include "main/code_0204ac88.h"
 #include "main/code_02067948.h"
+#include "main/code_02048510.h"
 
 s32 gWirelessState;
 
 CCommuConnectBase::CCommuConnectBase() {
-    gWirelessState = 0;
+    gWirelessState = COMMU_LINK_STATE_NONE;
 }
 
 CCommuConnectBase::~CCommuConnectBase() {}
@@ -39,7 +40,7 @@ void CCommuConnectBase::StartUp() {
 
     OS_GetOwnerInfo(&ownerInfo);
     WVR_StartUpAsync(4, (s32(*)()) OnWvrStartUp, 0);
-    func_0204b440(NopCommuIndication);
+    WhSetIndicationCallback(NopCommuIndication);
 }
 
 void OnWvrStartUp(s32 arg, s32 result) {
@@ -48,7 +49,7 @@ void OnWvrStartUp(s32 arg, s32 result) {
     } else {
         NopPrint("WVR Trans VRAM-C.\n");
     }
-    gWirelessState = 3;
+    gWirelessState = COMMU_LINK_STATE_WVR_STARTED;
 }
 
 void NopCommuIndication(WirelessMessage *message) {}
@@ -58,8 +59,8 @@ s32 CCommuConnectBase::IsReady() {
 
     state = gWirelessState;
     switch (state) {
-        case 1:
-        case 5:
+        case COMMU_LINK_STATE_READY:
+        case COMMU_LINK_STATE_HOST_CLOSING:
             return 1;
     }
     return 0;

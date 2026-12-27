@@ -477,10 +477,10 @@ s32 CCommuWaitingRoomContext::func_ov002_02115438(s32 a1) {
         return 0;
     }
     g = gCommuDataManager;
-    struct Unk020ba700 *k = func_0204b42c(a1);
+    struct WhMacAddress *k = WhGetChildMacAddress(a1);
 
     for (s32 i = 0; i < 6; i++) {
-        mUnk_57cc[a1][i] = k->mUnk_00[i];
+        mUnk_57cc[a1][i] = k->mBytes[i];
     }
 
     b = 3;
@@ -615,7 +615,7 @@ s32 CCommuWaitingRoomContext::func_ov002_02115970() {
             if (v5 != v6) {
                 s32 v9;
                 for (v9 = 0; v9 < 6; v9++) {
-                    if (mUnk_57cc[v6][v9] != ((u8 *) func_0204b42c(v6))[v9]) {
+                    if (mUnk_57cc[v6][v9] != ((u8 *) WhGetChildMacAddress(v6))[v9]) {
                         break;
                     }
                 }

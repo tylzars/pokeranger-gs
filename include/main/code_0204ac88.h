@@ -13,7 +13,7 @@ class UnkStruct_0204b7b4;
 struct Unk0204b7b4;
 struct Unk0204b8c4Z;
 struct Unk020a5ff4;
-struct Unk020ba700;
+struct WhMacAddress;
 
 struct Unk0204b1b4 {
     /* 00 */ u8 pad_00[0x1c];
@@ -53,8 +53,8 @@ extern struct UnkS16x2 data_020a6f80[10][9];
 extern struct UnkS16x2 data_020a70e8[10][9];
 extern struct Unk020a5ff4 data_020a5ff4[25];
 extern struct UnkS32x5 data_020a7250[];
-extern WMDataSet data_020ba820;
-extern u8 data_020bc000[];
+extern WMDataSet gWhDataSharingRecv;
+extern u8 gWhWmSystemBuffer[];
 extern class UnkStruct_020bcf0c data_020bcf0c;
 #ifdef __cplusplus
 extern "C" {
@@ -64,25 +64,25 @@ void DC_WaitWriteBufferEmpty(void);
 }
 #endif
 
-s32 func_0204ac88(u16 a0);
-s32 func_0204ad64(void);
-void func_0204adb4(void);
-void func_0204ae08(WirelessMessage *a0);
-s32 func_0204ae28(void);
-s32 func_0204ae78(void);
-void func_0204aea8(WirelessMessage *a0);
-s32 func_0204aee0(void);
-void func_0204af10(WirelessMessage *a0);
-s32 func_0204af64(s32 a0, s32 a1, s32 a2);
-s32 func_0204b0a4(s32 a0, WMBssDesc *a1);
-void func_0204b1a4(s32 (*a0)(struct Unk020499a0 *));
-struct Unk0204b1b4 *func_0204b1b4(s32 a0);
-s32 func_0204b1d4(void *a0);
-void func_0204b234(void);
-void func_0204b27c(void);
-s32 func_0204b3c0(void);
-s32 func_0204b41c(void);
-struct Unk020ba700 *func_0204b42c(u8 a0);
-void func_0204b440(WirelessMessageCallback a0);
-void func_0204b450(void);
-void func_0204b478(UnkStruct_0204b7b4 *a0);
+s32 WhPickChannel(u16 channelMask);
+s32 WhInitialize(void);
+void WhClearSettings(void);
+void WhIndicationCallbackTwin(WirelessMessage *message);
+s32 WhStartInitializeTwin(void);
+s32 WhEnable(void);
+void WhEnableCallback(WirelessMessage *message);
+s32 WhPowerOn(void);
+void WhPowerOnCallback(WirelessMessage *message);
+s32 WhConnectAsParentTwin(s32 connectMode, s32 tgid, s32 channel);
+s32 WhConnectAsChild(s32 connectMode, WMBssDesc *bssDesc);
+void WhSetConnectCallback(s32 (*callback)(struct WhStartParentMessage *));
+struct Unk0204b1b4 *WhGetSharedData(s32 aid);
+s32 WhUpdateDataSharing(void *sendData);
+void WhShutDownOrFailTwin(void);
+void WhFinalizeTwin(void);
+s32 WhEndTwin(void);
+s32 WhGetAidTwin(void);
+struct WhMacAddress *WhGetChildMacAddress(u8 aid);
+void WhSetIndicationCallback(WirelessMessageCallback callback);
+void WhClearSendBuffer(void);
+void func_0204b478(UnkStruct_0204b7b4 *areaMap);
