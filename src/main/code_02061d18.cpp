@@ -465,7 +465,7 @@ s32 func_02062858(s32 a0) {
 
     v1 = data_020bd4c0.mUnk_00.func_0202272c();
     for (v2 = 0; v2 < v1; v2++) {
-        if (a0 == *(s32 *) data_020bd4c0.func_0205f578(v2)) {
+        if (a0 == data_020bd4c0.func_0205f578(v2)->mUnk_00) {
             return (s16) v2;
         }
     }

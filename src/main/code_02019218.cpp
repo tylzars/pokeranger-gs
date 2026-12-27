@@ -573,18 +573,18 @@ s32 CMenu::func_0201a248() {
 }
 
 void CMenu::func_0201a264(s32 a1) {
-    u8 *p = (u8 *) a1;
+    u16 *p = (u16 *) a1;
     u32 n = *(u32 *) p;
-    p += 4;
+    p += 2;
     func_02019ba4(n);
     for (u32 i = 0; i < n; i++) {
-        u16 type = ((u16 *) p)[1];
-        u16 id = ((u16 *) p)[0];
-        u16 x = ((u16 *) p)[2];
-        u16 y = ((u16 *) p)[3];
-        u16 z = ((u16 *) p)[4];
-        u16 w = ((u16 *) p)[5];
-        p += 0xc;
+        u16 type = p[1];
+        u16 id = p[0];
+        u16 x = p[2];
+        u16 y = p[3];
+        u16 z = p[4];
+        u16 w = p[5];
+        p += 6;
         switch (type) {
             case 1: {
                 CMenuButton *e = (CMenuButton *) func_0201a5cc(id, 1);
@@ -596,10 +596,10 @@ void CMenu::func_0201a264(s32 a1) {
                 e->mUnk_20 = w;
                 e->mUnk_24 = x;
                 e->mUnk_28 = y;
-                e->func_0201a940(((u16 *) p)[0], ((u16 *) p)[1]);
-                s32 b0 = ((u16 *) p)[2];
-                s32 b1 = ((u16 *) p)[3];
-                p += 8;
+                e->func_0201a940(p[0], p[1]);
+                s32 b0 = p[2];
+                s32 b1 = p[3];
+                p += 4;
                 e->func_0201a990(b0, b1);
                 break;
             }
@@ -612,14 +612,14 @@ void CMenu::func_0201a264(s32 a1) {
                 e->mUnk_20 = w;
                 e->mUnk_24 = x;
                 e->mUnk_28 = y;
-                s32 v = *(u16 *) p;
+                s32 v = *p;
                 e->func_0201ad8c(v);
                 if (v == 0) {
                     mUnk_30++;
                 } else {
                     mUnk_34++;
                 }
-                p += 4;
+                p += 2;
                 break;
             }
             case 3: {
@@ -631,8 +631,8 @@ void CMenu::func_0201a264(s32 a1) {
                 e->mUnk_20 = w;
                 e->mUnk_24 = x;
                 e->mUnk_28 = y;
-                s32 v = *(u16 *) p;
-                p += 4;
+                s32 v = *p;
+                p += 2;
                 e->func_0201b034(v);
                 break;
             }

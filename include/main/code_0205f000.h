@@ -244,7 +244,7 @@ public:
     void func_0204b810();
     void func_0204b814();
     void func_0204b820(s32 a1);
-    void *func_0204b854(s32 a1);
+    s32 *func_0204b854(s32 a1);
     s32 func_0204b860();
 
     /* 00 */ CCsv2BinData mUnk_00;

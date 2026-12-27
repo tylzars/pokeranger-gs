@@ -282,7 +282,7 @@ void UnkStruct_0204b7b4::func_0204b484(s32 a1, s32 a2, s32 a3) {
             v = ((u16 *) a3)[i];
         } else {
             n = func_0204b698(mUnk_00, i);
-            v = *(s32 *) v1->func_0204b854(n + (a2 < func_0204b72c(n) ? a2 : 0) + 1);
+            v = *v1->func_0204b854(n + (a2 < func_0204b72c(n) ? a2 : 0) + 1);
         }
         v += 0x1e1b;
         mUnk_0c[i].mUnk_0c = v;
@@ -334,7 +334,7 @@ s32 UnkStruct_0204b7b4::func_0204b698(s32 a1, s32 a2) {
     v1 = v2->func_0204b860();
     v3 = a2 + a1 * 0x64;
     for (i = 0; i < v1; i++) {
-        v4 = *(s32 *) v2->func_0204b854(i);
+        v4 = *v2->func_0204b854(i);
         if (v4 >= 0x2710 && v4 % 0x2710 == v3) {
             break;
         }
@@ -354,12 +354,12 @@ s32 UnkStruct_0204b7b4::func_0204b72c(s32 a1) {
     if (a1 >= v1) {
         return -1;
     }
-    if (*(s32 *) v2->func_0204b854(a1) < 0x2710) {
+    if (*v2->func_0204b854(a1) < 0x2710) {
         return -1;
     }
     a1++;
     for (i = 0; a1 + i < v1; i++) {
-        if (*(s32 *) v2->func_0204b854(a1 + i) >= 0x2710) {
+        if (*v2->func_0204b854(a1 + i) >= 0x2710) {
             break;
         }
     }
@@ -397,8 +397,8 @@ void UnkStruct_020bcf0c::func_0204b820(s32 a1) {
     data_020aa2d4->func_v0(&mUnk_00, a1, 0, 0);
 }
 
-void *UnkStruct_020bcf0c::func_0204b854(s32 a1) {
-    return mUnk_00.func_02022754(a1);
+s32 *UnkStruct_020bcf0c::func_0204b854(s32 a1) {
+    return (s32 *) mUnk_00.func_02022754(a1);
 }
 
 s32 UnkStruct_020bcf0c::func_0204b860() {
