@@ -31,226 +31,226 @@
 #include "ov003/code_02114138.h"
 #include "main/scene_ids.h"
 
-void CSkyPlayerControl::func_v0(CSkyContext *a1) {
-    s32 v1;
+void CSkyPlayerControl::func_v0(CSkyContext *context) {
+    s32 moveState;
 
-    v1 = a1->mPlayer.mUnk_258;
-    if (v1 != 1 && v1 != 7 && v1 != 8) {
+    moveState = context->mPlayer.mUnk_258;
+    if (moveState != 1 && moveState != 7 && moveState != 8) {
         return;
     }
-    func_ov003_0210e3a4(a1);
+    UpdateByControls(context);
 }
 
-static inline BOOL func_ov003_0210e3a4_inline(UnkStruct_ov003_02114138 *a0, s32 a1) {
+static inline BOOL UpdateByControls_inline(UnkStruct_ov003_02114138 *a0, s32 a1) {
     return (a0->mUnk_cd0 & a1) != 0;
 }
 
-void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
-    s32 d;
-    s32 e;
-    struct SkyCamera *j;
-    s32 c;
-    UnkStruct_ov003_02114138 *b;
-    b = &a1->mControls;
+void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
+    BOOL isRollHeld;
+    BOOL isCameraRollHeld;
+    struct SkyCamera *camera;
+    s32 cameraRoll;
+    UnkStruct_ov003_02114138 *controls;
+    controls = &context->mControls;
 
-    if ((a1->mPlayer.mUnk_258 == 1 || a1->mPlayer.mUnk_258 == 7) && mUnk_04->mUnk_2bc != 0) {
-        if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
+    if ((context->mPlayer.mUnk_258 == 1 || context->mPlayer.mUnk_258 == 7) && mPlayer->mUnk_2bc != NULL) {
+        if (UpdateByControls_inline(controls, 1) == TRUE) {
             gEnvEffectManage.StopEffect(0xef, -1);
         }
         gSoundManager.StartSeqArc(0x1ca);
-        mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
-        mUnk_04->func_ov003_0210caf0();
+        mPlayer->mUnk_b3c.func_ov003_0210dfb8();
+        mPlayer->func_ov003_0210caf0();
     }
-    if (func_ov003_0210e3a4_inline(b, 4) == TRUE) {
-        if (func_ov003_0210e3a4_inline(b, 1) == FALSE) {
-            b->mUnk_cd0 |= 1;
-            mUnk_1c = mUnk_24;
-            mUnk_04->mUnk_258 = 6;
-            mUnk_04->mUnk_b3c.func_ov003_0210df78(0x10, 5, 0x7fff);
-            mUnk_14 = 0x5a;
+    if (UpdateByControls_inline(controls, 4) == TRUE) {
+        if (UpdateByControls_inline(controls, 1) == FALSE) {
+            controls->mUnk_cd0 |= 1;
+            mSpeedMax = mBoostSpeedMax;
+            mPlayer->mUnk_258 = 6;
+            mPlayer->mUnk_b3c.func_ov003_0210df78(0x10, 5, 0x7fff);
+            mBoostBlurTimer = 0x5a;
             gSoundManager.StartSeqArc(0x1ca);
             gEnvEffectManage.StartEffect(0xef, -1);
-        } else if (mUnk_14 != 0) {
-            mUnk_14--;
-            if (mUnk_14 <= 0) {
-                mUnk_14 = 0;
-                mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
+        } else if (mBoostBlurTimer != 0) {
+            mBoostBlurTimer--;
+            if (mBoostBlurTimer <= 0) {
+                mBoostBlurTimer = 0;
+                mPlayer->mUnk_b3c.func_ov003_0210dfb8();
             }
         }
-    } else if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
-        b->mUnk_cd0 &= ~1;
+    } else if (UpdateByControls_inline(controls, 1) == TRUE) {
+        controls->mUnk_cd0 &= ~1;
         gEnvEffectManage.StopEffect(0xef, -1);
         gSoundManager.StopSeqArc(0x1ca, 0xa);
-        mUnk_1c = mUnk_20;
-        mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
-        if (mUnk_04->mUnk_258 == 7) {
-            mUnk_04->mUnk_258 = 1;
+        mSpeedMax = mNormalSpeedMax;
+        mPlayer->mUnk_b3c.func_ov003_0210dfb8();
+        if (mPlayer->mUnk_258 == 7) {
+            mPlayer->mUnk_258 = 1;
         }
     }
-    if (mUnk_18 > mUnk_1c) {
-        mUnk_18 -= 0xcc;
-    } else if (func_ov003_0210e3a4_inline(b, 0x20) == TRUE) {
-        mUnk_18 += 0x333;
-        if (mUnk_18 > mUnk_1c) {
-            mUnk_18 = mUnk_1c;
+    if (mSpeed > mSpeedMax) {
+        mSpeed -= 0xcc;
+    } else if (UpdateByControls_inline(controls, 0x20) == TRUE) {
+        mSpeed += 0x333;
+        if (mSpeed > mSpeedMax) {
+            mSpeed = mSpeedMax;
         }
-    } else if (mUnk_18 != 0) {
-        mUnk_18 -= 0xcc;
+    } else if (mSpeed != 0) {
+        mSpeed -= 0xcc;
     }
-    if (mUnk_18 < 0) {
-        mUnk_18 = 0;
+    if (mSpeed < 0) {
+        mSpeed = 0;
     }
-    mUnk_04->mUnk_25c = mUnk_18;
-    if (func_ov003_0210e3a4_inline(b, 0x18) == TRUE && func_ov003_0210e3a4_inline(b, 0x20) == TRUE) {
-        if (mUnk_10 == 1) {
-            mUnk_10 = 0;
+    mPlayer->mUnk_25c = mSpeed;
+    if (UpdateByControls_inline(controls, 0x18) == TRUE && UpdateByControls_inline(controls, 0x20) == TRUE) {
+        if (mIsTurnSeqArcReady == TRUE) {
+            mIsTurnSeqArcReady = FALSE;
             if (CountSeqArcPlayers(0, 0x1c7) == 0) {
                 gSoundManager.StartSeqArc(0x1c7);
             }
         }
     } else {
-        mUnk_10 = 1;
+        mIsTurnSeqArcReady = TRUE;
     }
-    d = 0;
-    e = 0;
-    j = gSkyCameras;
-    c = j->mAngles.z;
-    mUnk_04->mUnk_898 = 0;
-    if (func_ov003_0210e3a4_inline(b, 8) == TRUE) {
-        s32 f = b->mUnk_ce0;
-        s32 g = f * 0x111 / 100 + 0x5b;
-        s32 h = mUnk_04->mUnk_262;
-        if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
-            g = 0x2d;
-            f = 0;
+    isRollHeld = FALSE;
+    isCameraRollHeld = FALSE;
+    camera = gSkyCameras;
+    cameraRoll = camera->mAngles.z;
+    mPlayer->mUnk_898 = 0;
+    if (UpdateByControls_inline(controls, 8) == TRUE) {
+        s32 steerStrength = controls->mUnk_ce0;
+        s32 yawStep = steerStrength * 0x111 / 100 + 0x5b;
+        s32 yaw = mPlayer->mUnk_262;
+        if (UpdateByControls_inline(controls, 1) == TRUE) {
+            yawStep = 0x2d;
+            steerStrength = 0;
         }
-        h += g;
-        mUnk_04->mUnk_262 = h;
-        mUnk_08->mAngles.y = h;
-        if (mUnk_04->mUnk_25c != 0) {
-            if (mUnk_0c >= 0) {
-                s32 i = f * 0x11c7 / 100 + 0x38e;
-                if (i < mUnk_0c) {
-                    mUnk_0c -= 0x24;
-                    if (mUnk_0c < i) {
-                        mUnk_0c = i;
+        yaw += yawStep;
+        mPlayer->mUnk_262 = yaw;
+        mCamera->mAngles.y = yaw;
+        if (mPlayer->mUnk_25c != 0) {
+            if (mRollAngle >= 0) {
+                s32 rollLimit = steerStrength * 0x11c7 / 100 + 0x38e;
+                if (rollLimit < mRollAngle) {
+                    mRollAngle -= 0x24;
+                    if (mRollAngle < rollLimit) {
+                        mRollAngle = rollLimit;
                     }
                 } else {
-                    mUnk_0c += 0x24;
-                    if (mUnk_0c > i) {
-                        mUnk_0c = i;
+                    mRollAngle += 0x24;
+                    if (mRollAngle > rollLimit) {
+                        mRollAngle = rollLimit;
                     }
-                    e = 1;
+                    isCameraRollHeld = TRUE;
                 }
-                if (mUnk_0c >= 0xaaa) {
-                    c -= 0x24;
-                    if (c < -0xaaa) {
-                        c = -0xaaa;
+                if (mRollAngle >= 0xaaa) {
+                    cameraRoll -= 0x24;
+                    if (cameraRoll < -0xaaa) {
+                        cameraRoll = -0xaaa;
                     }
                 }
-                d = 1;
+                isRollHeld = TRUE;
             }
         } else {
-            mUnk_04->mUnk_898 = 1;
-            a1->mEnvEffectManage->mAngle = g;
+            mPlayer->mUnk_898 = 1;
+            context->mEnvEffectManage->mAngle = yawStep;
         }
-    } else if (func_ov003_0210e3a4_inline(b, 0x10) == TRUE) {
-        s32 f = b->mUnk_ce0;
-        s32 h = mUnk_04->mUnk_262;
-        s32 g = -(f * 0x111 / 100 + 0x5b);
-        if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
-            f = 0;
-            g = -0x2d;
+    } else if (UpdateByControls_inline(controls, 0x10) == TRUE) {
+        s32 steerStrength = controls->mUnk_ce0;
+        s32 yaw = mPlayer->mUnk_262;
+        s32 yawStep = -(steerStrength * 0x111 / 100 + 0x5b);
+        if (UpdateByControls_inline(controls, 1) == TRUE) {
+            steerStrength = 0;
+            yawStep = -0x2d;
         }
-        h += g;
-        mUnk_04->mUnk_262 = h;
-        mUnk_08->mAngles.y = h;
-        if (mUnk_04->mUnk_25c != 0) {
-            if (mUnk_0c <= 0) {
-                s32 i = f * 0x11c7 / 100 + 0x38e;
-                if (-i > mUnk_0c) {
-                    mUnk_0c += 0x24;
-                    if (mUnk_0c > i) {
-                        mUnk_0c = i;
+        yaw += yawStep;
+        mPlayer->mUnk_262 = yaw;
+        mCamera->mAngles.y = yaw;
+        if (mPlayer->mUnk_25c != 0) {
+            if (mRollAngle <= 0) {
+                s32 rollLimit = steerStrength * 0x11c7 / 100 + 0x38e;
+                if (-rollLimit > mRollAngle) {
+                    mRollAngle += 0x24;
+                    if (mRollAngle > rollLimit) {
+                        mRollAngle = rollLimit;
                     }
                 } else {
-                    mUnk_0c -= 0x24;
-                    if (mUnk_0c < -i) {
-                        mUnk_0c = -i;
+                    mRollAngle -= 0x24;
+                    if (mRollAngle < -rollLimit) {
+                        mRollAngle = -rollLimit;
                     }
-                    e = 1;
+                    isCameraRollHeld = TRUE;
                 }
-                if (mUnk_0c <= -0xaaa) {
-                    c += 0x24;
-                    if (c > 0xaaa) {
-                        c = 0xaaa;
+                if (mRollAngle <= -0xaaa) {
+                    cameraRoll += 0x24;
+                    if (cameraRoll > 0xaaa) {
+                        cameraRoll = 0xaaa;
                     }
                 }
-                d = 1;
+                isRollHeld = TRUE;
             }
         } else {
-            mUnk_04->mUnk_898 = 2;
-            a1->mEnvEffectManage->mAngle = g;
+            mPlayer->mUnk_898 = 2;
+            context->mEnvEffectManage->mAngle = yawStep;
         }
     }
-    if (d == 0) {
-        if (mUnk_0c > 0) {
-            mUnk_0c -= 0x48;
-            if (mUnk_0c < 0) {
-                mUnk_0c = 0;
+    if (isRollHeld == FALSE) {
+        if (mRollAngle > 0) {
+            mRollAngle -= 0x48;
+            if (mRollAngle < 0) {
+                mRollAngle = 0;
             }
-        } else if (mUnk_0c < 0) {
-            mUnk_0c += 0x48;
-            if (mUnk_0c > 0) {
-                mUnk_0c = 0;
-            }
-        }
-    }
-    if (e == 0) {
-        if (c > 0) {
-            c -= 0x48;
-            if (c < 0) {
-                c = 0;
-            }
-        } else if (c < 0) {
-            c += 0x48;
-            if (c > 0) {
-                c = 0;
+        } else if (mRollAngle < 0) {
+            mRollAngle += 0x48;
+            if (mRollAngle > 0) {
+                mRollAngle = 0;
             }
         }
     }
-    mUnk_04->mAngle = (u16) -mUnk_0c;
-    j->mAngles.z = c;
-    if (func_ov003_0210e3a4_inline(b, 2) == TRUE) {
-        if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
-            b->mUnk_cd0 &= ~1;
+    if (isCameraRollHeld == FALSE) {
+        if (cameraRoll > 0) {
+            cameraRoll -= 0x48;
+            if (cameraRoll < 0) {
+                cameraRoll = 0;
+            }
+        } else if (cameraRoll < 0) {
+            cameraRoll += 0x48;
+            if (cameraRoll > 0) {
+                cameraRoll = 0;
+            }
+        }
+    }
+    mPlayer->mAngle = (u16) -mRollAngle;
+    camera->mAngles.z = cameraRoll;
+    if (UpdateByControls_inline(controls, 2) == TRUE) {
+        if (UpdateByControls_inline(controls, 1) == TRUE) {
+            controls->mUnk_cd0 &= ~1;
             gEnvEffectManage.StopEffect(0xef, -1);
             gSoundManager.StopSeqArc(0x1ca, 0xa);
         }
-        mUnk_04->mUnk_25c = 0;
-        if (func_ov003_0210e3a4_inline(b, 0x20000) || b->mUnk_cdc < 0) {
+        mPlayer->mUnk_25c = 0;
+        if (UpdateByControls_inline(controls, 0x20000) || controls->mUnk_cdc < 0) {
             return;
         }
-        gSkyToFieldIndex = b->mUnk_cdc;
+        gSkyToFieldIndex = controls->mUnk_cdc;
         gSoundManager.StartSeqArc(0x1c8);
-        a1->mEnableFlags &= 0x7fffffff;
-        a1->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
-        a1->mScriptPlayer.StartFunction("descent");
-    } else if (func_ov003_0210e3a4_inline(b, 0x1000) == TRUE) {
-        if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
-            b->mUnk_cd0 &= ~1;
+        context->mEnableFlags &= 0x7fffffff;
+        context->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
+        context->mScriptPlayer.StartFunction("descent");
+    } else if (UpdateByControls_inline(controls, 0x1000) == TRUE) {
+        if (UpdateByControls_inline(controls, 1) == TRUE) {
+            controls->mUnk_cd0 &= ~1;
             gEnvEffectManage.StopEffect(0xef, -1);
             gSoundManager.StopSeqArc(0x1ca, 0xa);
         }
-        mUnk_1c = mUnk_20;
-        mUnk_04->mUnk_25c = 0;
-        mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
-        a1->mEnableFlags &= 0x7fffffff;
-        if (mUnk_04->mUnk_258 == 7) {
-            mUnk_04->mUnk_258 = 1;
+        mSpeedMax = mNormalSpeedMax;
+        mPlayer->mUnk_25c = 0;
+        mPlayer->mUnk_b3c.func_ov003_0210dfb8();
+        context->mEnableFlags &= 0x7fffffff;
+        if (mPlayer->mUnk_258 == 7) {
+            mPlayer->mUnk_258 = 1;
         }
-        if (func_ov003_0210e3a4_inline(b, 0x20000) == FALSE) {
-            a1->mNextState = SKY_STATE_MENU;
+        if (UpdateByControls_inline(controls, 0x20000) == FALSE) {
+            context->mNextState = SKY_STATE_MENU;
         }
     }
 }

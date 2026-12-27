@@ -46,8 +46,8 @@ s32 AddSkyPokePortEnemySyscall(UnkS32x3 *args) {
     y = args->mUnk_08 << 0xc;
     enemyManage = gCurrentSkyContext->mEnemyObjectManage;
     row = gPokePortTable.GetEntry(pokePortId);
-    enemy = enemyManage->func_ov003_0210f810(enemyId, row->mActorNumber + 0x6b7, row->mEnemyX << 0xc, y,
-                                             row->mEnemyZ << 0xc, 5, -1);
+    enemy = enemyManage->SpawnEnemy(enemyId, row->mActorNumber + 0x6b7, row->mEnemyX << 0xc, y, row->mEnemyZ << 0xc,
+                                    SKY_ENEMY_ADD_POKE_PORT, -1);
     enemy->mPokemonId = row->mPokemonId;
     enemy->mPokePortId = pokePortId;
     OS_SPrintf((char *) functionName, gSkyEnemyFunctionNameFormat, row->mEnemyScriptNumber);
@@ -121,7 +121,7 @@ s32 IsSkyEnemyOutOfMapSyscall(s32 *args) {
     CSkyEnemyObject *enemy;
 
     enemy = FindSkyEnemyObject(*args);
-    return enemy ? enemy->mFlags & 0x400000 : 0;
+    return enemy ? enemy->mFlags & SKY_ENEMY_LEFT_MAP : 0;
 }
 
 s32 DropSkyEnemyAwaySyscall(s32 *args) {
@@ -204,7 +204,7 @@ BOOL IsSkyEnemyScriptRunningSyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        return (enemy->mFlags & 0x10000000) != 0;
+        return (enemy->mFlags & SKY_ENEMY_SCRIPT_RUNNING) != 0;
     }
     return FALSE;
 }
@@ -214,7 +214,7 @@ s32 DisableSkyEnemyTargetingSyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->mFlags = enemy->mFlags | 0x2000;
+        enemy->mFlags = enemy->mFlags | SKY_ENEMY_UNTARGETABLE;
     }
     return 0;
 }

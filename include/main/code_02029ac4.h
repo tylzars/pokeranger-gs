@@ -111,17 +111,17 @@ public:
     CSkyEnvEffectManage()
         : mSpawnSpacing(0xa), mSpeed(0), mNextSpawnDistance(0x200000), mSpawnX(0), mSpawnXPerSpawn(0x80000),
           mOffsetY(-0x80000), mAngle(0), mSpeedFrameCount(0) {}
-    void func_ov003_0210ec64(class CActorDataManage *a1);
-    void func_ov003_0210ee24();
-    void func_ov003_0210ee84();
+    void InitEffects(class CActorDataManage *dataManage);
+    void UpdateSpeedChange();
+    void UpdateOffsetYMove();
     virtual ~CSkyEnvEffectManage() {}
-    virtual void UpdateActors(s32 a1);
+    virtual void UpdateActors(s32 frames);
     virtual CActor *CreateActor();
-    void func_ov003_0210f1c0();
-    void func_ov003_0210ef20();
-    void func_ov003_0210f150();
-    class CSkyEnvEffect *func_ov003_0210eee4();
-    void func_ov003_0210f194(s32 a1, s32 a2, s32 a3);
+    void UpdateSpawnSpacing();
+    void SpawnEffects();
+    void FillEffects();
+    class CSkyEnvEffect *FindFreeEffect();
+    void StartSpeedChange(s32 startSpeed, s32 goalSpeed, s32 frameCount);
 
     /* 14 */ s32 mSpawnSpacing;
     /* 18 */ s32 mSpeed;

@@ -16,11 +16,11 @@ _ZN10CSignScene19func_ov007_020d1d9cEii kind:function(arm,size=0x3c) addr:0x020d
 _ZN10CSignScene19func_ov007_020d1dd8Ev kind:function(arm,size=0xe4) addr:0x020d1dd8
 _ZN10CSignScene19func_ov007_020d1ebcEv kind:function(arm,size=0x4d0) addr:0x020d1ebc
 _ZN10CSignScene19func_ov007_020d238cEiiittttt kind:function(arm,size=0x54) addr:0x020d238c
-@6614 kind:data(any) addr:0x020d23e0 local
-@6414 kind:data(any) addr:0x020d23f0 local
-@6440 kind:data(any) addr:0x020d2450 local
+@6615 kind:data(any) addr:0x020d23e0 local
+@6415 kind:data(any) addr:0x020d23f0 local
+@6441 kind:data(any) addr:0x020d2450 local
 _ZTI10CSignScene kind:data(any) addr:0x020d24e0 weak
 _ZTS10CSignScene kind:data(byte[13]) addr:0x020d24ec weak
 data_ov007_020d24fc kind:data(any) addr:0x020d24fc
 _ZTV10CSignScene kind:data(any) addr:0x020d250c
-@7125 kind:data(byte[14]) addr:0x020d254c local
+@7126 kind:data(byte[14]) addr:0x020d254c local

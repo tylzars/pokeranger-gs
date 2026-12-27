@@ -115,17 +115,17 @@ void CStaffrollContext::InitBase(CScene *a1) {
     gEnvEffectManage.func_02022f5c();
     mBackground.func_ov003_0210bb3c();
     v3 = &mActorDataManage;
-    mEnvEffectManage->func_ov003_0210ec64(v3);
+    mEnvEffectManage->InitEffects(v3);
     mRollText.func_ov003_0211929c(LoadMessageFile(0x25d8));
     gSkyCameras->InitCamera(3, 0, 0);
     struct SkyCamera *v5 = &gSkyCameras[3];
     v5->mFlags |= SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL;
-    mEnemyObjectManage->func_ov003_0210f6e0(v5);
+    mEnemyObjectManage->InitEnemies(v5);
     mShotObjectManage->func_ov003_02111d68();
     mMapFileId = 0;
     mScriptPlayer.Load(0x536);
     mScriptPlayer.Start();
-    mEnvEffectManage->func_ov003_0210f150();
+    mEnvEffectManage->FillEffects();
     {
         struct BgFiles v2;
         v2.mBg = 4;

@@ -24,29 +24,29 @@
 #include "main/code_0205c3a4.h"
 #include "main/code_0205b768.h"
 
-void CSkyPlayerControl::func_ov003_0210e2d0(CSkyContext *a1) {
-    CSkyPlayerControl *a0 = this;
-    s32 v1;
+void CSkyPlayerControl::Init(CSkyContext *context) {
+    CSkyPlayerControl *control = this;
+    s32 boostSpeedMax;
 
-    a0->mUnk_10 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_04 = &a1->mPlayer;
-    a0->mUnk_08 = gSkyCameras;
-    a0->mUnk_04->func_ov003_0210d99c();
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    if (a0->mUnk_04->mUnk_890 == 0) {
+    control->mIsTurnSeqArcReady = FALSE;
+    control->mRollAngle = 0;
+    control->mPlayer = &context->mPlayer;
+    control->mCamera = gSkyCameras;
+    control->mPlayer->func_ov003_0210d99c();
+    control->mBoostBlurTimer = 0;
+    control->mSpeed = 0;
+    if (control->mPlayer->mUnk_890 == 0) {
         if (!(GetSaveValue_inline7()->mRideScore < 0x3e8)) {
-            a0->mUnk_20 = 0x1800;
-            v1 = 0x2800;
+            control->mNormalSpeedMax = 0x1800;
+            boostSpeedMax = 0x2800;
         } else {
-            a0->mUnk_20 = 0x1000;
-            v1 = 0x2000;
+            control->mNormalSpeedMax = 0x1000;
+            boostSpeedMax = 0x2000;
         }
-        a0->mUnk_24 = v1;
-        a1->mControls.mUnk_cd4 = a1->mControls.mUnk_cd4 | 0x4000;
+        control->mBoostSpeedMax = boostSpeedMax;
+        context->mControls.mUnk_cd4 = context->mControls.mUnk_cd4 | 0x4000;
     } else {
-        a0->mUnk_20 = 0x1800;
+        control->mNormalSpeedMax = 0x1800;
     }
-    a0->mUnk_1c = a0->mUnk_20;
+    control->mSpeedMax = control->mNormalSpeedMax;
 }

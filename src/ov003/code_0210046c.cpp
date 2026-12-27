@@ -291,8 +291,8 @@ void SkyCamera::StartPitchChange(s32 goalPitch, s32 frameCount) {
     }
 }
 
-extern CSkyEnvEffectManage data_ov003_02126334;
-extern CSkyEnemyObjectManage data_ov003_021263fc;
+extern CSkyEnvEffectManage gSkyEnvEffectManage;
+extern CSkyEnemyObjectManage gSkyEnemyObjectManage;
 extern CSkyShotObjectManage data_ov003_02126420;
 extern Unkov003_0211617c data_ov003_0212653c;
 
@@ -305,8 +305,8 @@ void CSkyContext::Init(CScene *scene) {
     SetSyscallPage(7, gSkySyscalls);
     gSoundManager.func_02021c8c();
     gSoundManager.StopSeq(0);
-    mEnvEffectManage = &data_ov003_02126334;
-    mEnemyObjectManage = &data_ov003_021263fc;
+    mEnvEffectManage = &gSkyEnvEffectManage;
+    mEnemyObjectManage = &gSkyEnemyObjectManage;
     mShotObjectManage = &data_ov003_02126420;
     mAreaTriggers = &data_ov003_0212653c;
     ClearUnusedString();
@@ -510,7 +510,7 @@ void CSkyContext::InitBase(CScene *scene) {
     ((CTutorialManage *) &gTutorialManage)->Setup();
     mBackground.mUnk_00 = gSkyCameras;
     CActorDataManage *dataManage = &mActorDataManage;
-    mEnvEffectManage->func_ov003_0210ec64(dataManage);
+    mEnvEffectManage->InitEffects(dataManage);
     gPlayerGauge->Init(1, &mActorDataManage, 0);
     gPlayerGauge->StartLoad();
     gPlayerGauge->SetPosition(0, 0);
@@ -537,7 +537,7 @@ void CSkyContext::InitBase(CScene *scene) {
     }
     if (mMode == SKY_MODE_SKY) {
         func_ov003_0210d70c(&mPlayer, &gSkyCameras[0], &mActorDataManage);
-        mEnemyObjectManage->func_ov003_0210f6e0(&gSkyCameras[0]);
+        mEnemyObjectManage->InitEnemies(&gSkyCameras[0]);
         mAreaMessage.func_ov003_02113f38();
         mAreaMessage.func_ov003_02113f84(&mActorDataManage);
         mControls.func_ov003_02114a88();
@@ -553,7 +553,7 @@ void CSkyContext::InitBase(CScene *scene) {
         if (gSkyStartParams.mRunsStartFunction == 1) {
             mScriptPlayer.StartFunction("start");
         }
-        mEnvEffectManage->func_ov003_0210f150();
+        mEnvEffectManage->FillEffects();
         mUpper.func_v2();
         mUpper.func_v3();
         mUpper.func_ov003_02112be4(1);
@@ -563,7 +563,7 @@ void CSkyContext::InitBase(CScene *scene) {
         gSkyCameras->InitCamera(3, 0, NULL);
         struct SkyCamera *followCamera = &gSkyCameras[3];
         followCamera->mFlags |= SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL;
-        mEnemyObjectManage->func_ov003_0210f6e0(followCamera);
+        mEnemyObjectManage->InitEnemies(followCamera);
         mShotObjectManage->func_ov003_02111d68();
         func_ov003_021156e8(&mCaption);
         mMapFileId = 0;
@@ -573,7 +573,7 @@ void CSkyContext::InitBase(CScene *scene) {
             mScriptPlayer.Load(gSkyStartParams.mScriptIndex + 0x534);
         }
         mScriptPlayer.Start();
-        mEnvEffectManage->func_ov003_0210f150();
+        mEnvEffectManage->FillEffects();
         if (mMapFileId != 0) {
             mUpper.func_ov003_02112be4(3);
         } else {

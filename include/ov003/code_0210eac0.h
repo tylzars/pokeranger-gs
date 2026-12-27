@@ -21,15 +21,18 @@ struct ActorData;
 class CActorDLCell;
 class CSkyEnvEffectManage;
 class CSkyEnvEffect;
+// CSkyEnvEffect.mFlags: outside the sideways view, not drawn
+#define SKY_ENV_EFFECT_OUT_OF_VIEW 0x80000000
 
+// Actor placed by CSkyEnvEffectManage; moves along z by the speed of the manager and fades with view depth
 class CSkyEnvEffect : public CActor {
 public:
     class CDrawPers : public CDrawable {
     public:
-        CDrawPers(CActor *a1) : mActor(a1) {}
-        void func_ov003_0210f5f0(s32 a1, s32 a2, s32 a3, s32 a4, class CActorDLCell *a5, s32 a6);
-        virtual s32 func_v2(s32 a1, struct Vec2 *a2);
-        virtual void func_v3(IDrawableListener *a1);
+        CDrawPers(CActor *actor) : mActor(actor) {}
+        void UpdateDrawParams(s32 x, s32 y, s32 scale, s32 sortKey, class CActorDLCell *cell, s32 unused);
+        virtual s32 func_v2(s32 z, struct Vec2 *unused);
+        virtual void func_v3(IDrawableListener *listener);
 
         /* 0c */ CActor *mActor;
         /* 10 */ s32 mX;
@@ -38,32 +41,50 @@ public:
         /* 1c */ s32 mScale;
     };
 
-    CSkyEnvEffect() : mUnk_1e0(0), mUnk_1f0(0), mUnk_1f4(this) {}
+    CSkyEnvEffect() : mCamera(NULL), mFlags(0), mDrawPers(this) {}
     virtual ~CSkyEnvEffect() {}
-    virtual void Update(s32 a1);
+    virtual void Update(s32 frames);
     virtual void Draw();
-    void func_ov003_0210f230();
-    void func_ov003_0210f248();
-    s32 func_ov003_0210f5c8(struct Vec3 *a1);
+    void SetAlphaToMin();
+    void UpdatePositionAndAlpha();
+    s32 GetPerspectiveScale(struct Vec3 *position);
 
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ struct SkyCamera *mUnk_1e0;
-    /* 1e4 */ struct Vec3 mUnk_1e4;
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ CDrawPers mUnk_1f4;
+// mSpawnPosX and mSpawnPosZ are never read
+    /* 1d4 */ s32 mSpawnPosX;
+    /* 1d8 */ s32 mSpawnPosY;
+    /* 1dc */ s32 mSpawnPosZ;
+    /* 1e0 */ struct SkyCamera *mCamera;
+    /* 1e4 */ struct Vec3 mWorldPosition;
+    /* 1f0 */ s32 mFlags;
+    /* 1f4 */ CDrawPers mDrawPers;
     /* 214 */ u8 pad_214[0x4];
 };
+// CSkyEnemyObjectManage::SpawnEnemy addPattern: flies along z
+#define SKY_ENEMY_ADD_FLY_DEPTH 0
+// SpawnEnemy addPattern: flies along z and can hit the player
+#define SKY_ENEMY_ADD_FLY_DEPTH_HIT 1
+// SpawnEnemy addPattern: placed at a screen position
+#define SKY_ENEMY_ADD_ON_SCREEN 2
+// SpawnEnemy addPattern: hidden, with the appear effect
+#define SKY_ENEMY_ADD_APPEAR 3
+// SpawnEnemy addPattern: waits at its world position
+#define SKY_ENEMY_ADD_STILL 4
+// SpawnEnemy addPattern: waits at its world position, with effects
+#define SKY_ENEMY_ADD_STILL_WITH_EFFECTS 6
+// SpawnEnemy addPattern: a PokePort enemy, shows once it is out of the camera view
+#define SKY_ENEMY_ADD_POKE_PORT 5
 
+// The CSkyEnemyObject actors; UpdateActors runs only the enabled ones
 class CSkyEnemyObjectManage : public CActorManage {
 public:
-    CSkyEnemyObjectManage() : mUnk_14(-1) {}
+    CSkyEnemyObjectManage() : mUpdatingEnemyId(-1) {}
     virtual ~CSkyEnemyObjectManage() {}
-    virtual void UpdateActors(s32 a1);
+    virtual void UpdateActors(s32 frames);
     virtual CActor *CreateActor();
-    void func_ov003_0210f6e0(struct SkyCamera *a1);
-    class CSkyEnemyObject *func_ov003_0210f810(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+    void InitEnemies(struct SkyCamera *camera);
+    class CSkyEnemyObject *SpawnEnemy(s32 enemyId, s32 dataFileId, s32 x, s32 y, s32 z, s32 addPattern,
+                                      s32 dataKindMask);
 
-    /* 14 */ s32 mUnk_14;
+// Object id (low half) of the enemy being updated, -1 outside UpdateActors
+    /* 14 */ s32 mUpdatingEnemyId;
 };

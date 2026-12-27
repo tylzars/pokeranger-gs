@@ -8,20 +8,25 @@
 class CSkyContext;
 class CSkyPlayer;
 class CSkyEnemyObject;
+// Steers, speeds up and boosts the sky player from the control bits; also starts the move to the target enemy, the
+// descent or the menu
 class CSkyPlayerControl {
 public:
-    CSkyPlayerControl() : mUnk_04(0), mUnk_0c(0), mUnk_10(0) {}
-    void func_ov003_0210e2d0(CSkyContext *a1);
-    void func_ov003_0210e3a4(CSkyContext *a1);
-    virtual void func_v0(CSkyContext *a1);
+    CSkyPlayerControl() : mPlayer(NULL), mRollAngle(0), mIsTurnSeqArcReady(FALSE) {}
+    void Init(CSkyContext *context);
+    void UpdateByControls(CSkyContext *context);
+    virtual void func_v0(CSkyContext *context);
 
-    /* 04 */ class CSkyPlayer *mUnk_04;
-    /* 08 */ struct SkyCamera *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 04 */ class CSkyPlayer *mPlayer;
+    /* 08 */ struct SkyCamera *mCamera;
+// Negated into the draw angle of the player
+    /* 0c */ s32 mRollAngle;
+// TRUE: the next turn with the accelerate bit starts seq arc 0x1c7 unless it is playing
+    /* 10 */ BOOL mIsTurnSeqArcReady;
+// Frames left until the boost blur stops
+    /* 14 */ s32 mBoostBlurTimer;
+    /* 18 */ s32 mSpeed;
+    /* 1c */ s32 mSpeedMax;
+    /* 20 */ s32 mNormalSpeedMax;
+    /* 24 */ s32 mBoostSpeedMax;
 };

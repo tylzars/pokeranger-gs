@@ -280,7 +280,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             if (gScreenFaders.IsFading(0) == FALSE) {
                 func_ov003_02107494(context);
                 context->mEnableFlags = 0x3000c3;
-                func_ov003_0210fb5c(context->mEnemyObjectManage);
+                RestoreCapturedSkyEnemies(context->mEnemyObjectManage);
                 gEnvEffectManage.StopEffect(5, -1);
                 mUnk_1c = 0;
                 mUnk_18 = 6;

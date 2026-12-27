@@ -464,7 +464,7 @@ s32 ChangeSkyEnvSpeedSyscall(UnkS32x7 *args) {
     frames = args->mUnk_08;
     envEffects = gCurrentSkyContext->mEnvEffectManage;
     if (envEffects != NULL) {
-        envEffects->func_ov003_0210f194(startSpeed, goalSpeed, frames);
+        envEffects->StartSpeedChange(startSpeed, goalSpeed, frames);
     }
     return 0;
 }

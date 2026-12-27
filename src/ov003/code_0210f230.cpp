@@ -26,160 +26,160 @@
 #include "g3_inlines.h"
 #include "ov003/code_0210eac0_types.h"
 
-void CSkyEnvEffect::func_ov003_0210f230() {
+void CSkyEnvEffect::SetAlphaToMin() {
     mAlpha = 1;
 }
 
-void CSkyEnvEffect::Update(s32 a1) {
-    func_ov003_0210f248();
+void CSkyEnvEffect::Update(s32 frames) {
+    UpdatePositionAndAlpha();
 }
 
 static inline BOOL func_ov003_0210f248_flag(CSkyContext *a0) {
     return (a0->mFlags & 0x2000) != 0;
 }
 
-static inline void func_ov003_0210f248_inline(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
-    a0->mUnk_1e4.x = a1.mUnk_00;
-    a0->mUnk_1e4.y = a1.mUnk_04;
-    a0->mUnk_1e4.z = a1.mUnk_08;
+static inline void UpdatePositionAndAlpha_inline(CSkyEnvEffect *a0, struct UnkS32x3 a1) {
+    a0->mWorldPosition.x = a1.mUnk_00;
+    a0->mWorldPosition.y = a1.mUnk_04;
+    a0->mWorldPosition.z = a1.mUnk_08;
 }
 
-void CSkyEnvEffect::func_ov003_0210f248() {
-    s32 v14;
-    CSkyContext *v1 = gCurrentSkyContext;
-    struct UnkS32x3 pos __attribute__((aligned(4))) = *(UnkS32x3 *) &mUnk_1e4;
-    u16 angle = v1->mEnvEffectManage->mAngle;
+void CSkyEnvEffect::UpdatePositionAndAlpha() {
+    s32 depth;
+    CSkyContext *context = gCurrentSkyContext;
+    struct UnkS32x3 pos __attribute__((aligned(4))) = *(UnkS32x3 *) &mWorldPosition;
+    u16 turnAngle = context->mEnvEffectManage->mAngle;
 
-    if (angle != 0) {
+    if (turnAngle != 0) {
         s32 z;
-        s32 limit;
+        s32 xLimit;
 
-        pos.mUnk_00 += MUL_FIXED12_ROUNDED(-(pos.mUnk_08 + 0x40000), FX_SinCosTable_[angle >> 4 << 1]);
+        pos.mUnk_00 += MUL_FIXED12_ROUNDED(-(pos.mUnk_08 + 0x40000), FX_SinCosTable_[turnAngle >> 4 << 1]);
         z = pos.mUnk_08;
         if (z < 0) {
             z = -z;
         }
-        limit = (((z >> 0xc) << 7) / 0x200 + 0x180) << 0xc;
-        if (pos.mUnk_00 > limit) {
-            pos.mUnk_00 -= limit * 2;
-        } else if (pos.mUnk_00 < -limit) {
-            pos.mUnk_00 += limit * 2;
+        xLimit = (((z >> 0xc) << 7) / 0x200 + 0x180) << 0xc;
+        if (pos.mUnk_00 > xLimit) {
+            pos.mUnk_00 -= xLimit * 2;
+        } else if (pos.mUnk_00 < -xLimit) {
+            pos.mUnk_00 += xLimit * 2;
         }
     }
-    CSkyEnvEffectManage *v2 = v1->mEnvEffectManage;
-    pos.mUnk_08 += v2->mSpeed;
-    pos.mUnk_04 = mUnk_1d8 + v2->mOffsetY;
-    func_ov003_0210f248_inline(this, pos);
-    if (func_ov003_0210f248_flag(v1) && pos.mUnk_08 > 0x80000) {
+    CSkyEnvEffectManage *effectManage = context->mEnvEffectManage;
+    pos.mUnk_08 += effectManage->mSpeed;
+    pos.mUnk_04 = mSpawnPosY + effectManage->mOffsetY;
+    UpdatePositionAndAlpha_inline(this, pos);
+    if (func_ov003_0210f248_flag(context) && pos.mUnk_08 > 0x80000) {
         Disable();
         return;
     }
-    v14 = mUnk_1e0->GetViewDepth(&mUnk_1e4);
-    if (v14 > 0x40000) {
-        s32 v15;
+    depth = mCamera->GetViewDepth(&mWorldPosition);
+    if (depth > 0x40000) {
+        s32 fadeDepth;
 
-        mFixedSortKey = (v14 >> 0xc) - 0x400;
-        v15 = v14 - 0x140000;
-        if (v15 > 0) {
-            s32 v17 = (v15 << 5) / 0xc0000;
+        mFixedSortKey = (depth >> 0xc) - 0x400;
+        fadeDepth = depth - 0x140000;
+        if (fadeDepth > 0) {
+            s32 fade = (fadeDepth << 5) / 0xc0000;
 
-            if (v17 > 0x1f) {
-                v17 = 0x1f;
-            } else if (v17 < 1) {
-                v17 = 1;
+            if (fade > 0x1f) {
+                fade = 0x1f;
+            } else if (fade < 1) {
+                fade = 1;
             }
-            mAlpha = 0x1f - v17;
+            mAlpha = 0x1f - fade;
         } else {
             mAlpha = 0x1e;
         }
-        if (v1->mMode != SKY_MODE_SKY && !func_ov003_0210f248_flag(v1)) {
+        if (context->mMode != SKY_MODE_SKY && !func_ov003_0210f248_flag(context)) {
             return;
         }
-        if (AbsValue(pos.mUnk_00) - 0x20000 > v14) {
-            mUnk_1f0 = mUnk_1f0 | 0x80000000;
+        if (AbsValue(pos.mUnk_00) - 0x20000 > depth) {
+            mFlags = mFlags | SKY_ENV_EFFECT_OUT_OF_VIEW;
             return;
         }
-        mUnk_1f0 = mUnk_1f0 & ~0x80000000;
+        mFlags = mFlags & ~SKY_ENV_EFFECT_OUT_OF_VIEW;
         return;
     }
     Disable();
 }
 
 void CSkyEnvEffect::Draw() {
-    ActorCellBank *v1;
-    s32 v2;
-    CActorDLCell **v3;
-    CActorDLCell *v4;
-    CActorDLCell *v5;
-    u32 v6;
-    s32 v7;
-    s32 sp10;
-    s32 spc;
+    ActorCellBank *cellBank;
+    s32 cellIndex;
+    CActorDLCell **plainCells;
+    CActorDLCell *cell;
+    CActorDLCell *plainCell;
+    u32 alpha;
+    s32 scale;
+    s32 screenX;
+    s32 screenY;
 
-    if ((mUnk_1f0 & 0x80000000) != 0) {
+    if ((mFlags & SKY_ENV_EFFECT_OUT_OF_VIEW) != 0) {
         return;
     }
-    v1 = mData->GetCellBank(mAnim);
-    if (!v1) {
+    cellBank = mData->GetCellBank(mAnim);
+    if (!cellBank) {
         return;
     }
-    v2 = mAnimPlayer.mCellIndex;
-    v4 = v1->mCells[v2];
-    v3 = v1->mPlainCells;
-    v5 = v3 != 0 ? v3[v2] : 0;
-    if (v4 == 0) {
+    cellIndex = mAnimPlayer.mCellIndex;
+    cell = cellBank->mCells[cellIndex];
+    plainCells = cellBank->mPlainCells;
+    plainCell = plainCells != NULL ? plainCells[cellIndex] : NULL;
+    if (cell == NULL) {
         return;
     }
-    v6 = mAlpha;
-    if (v6 < 1) {
+    alpha = mAlpha;
+    if (alpha < 1) {
         return;
     }
-    mDrawImp.mAlpha = v6;
-    v7 = func_ov003_0210f5c8(&mUnk_1e4);
-    if (v7 <= 0) {
+    mDrawImp.mAlpha = alpha;
+    scale = GetPerspectiveScale(&mWorldPosition);
+    if (scale <= 0) {
         return;
     }
-    mDrawImp.mAngle = -mUnk_1e0->mAngles.z;
+    mDrawImp.mAngle = -mCamera->mAngles.z;
     mDrawImp.mSin = FX_SinCosTable_[mDrawImp.mAngle >> 4 << 1];
     mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4 << 1) + 1];
-    mUnk_1e0->ProjectToScreen(&mUnk_1e4, &sp10, &spc);
-    mDrawImp.UpdateDrawParams(sp10, spc, CActor::GetSortKey(), v4, v5, 1);
-    mUnk_1f4.func_ov003_0210f5f0(sp10, spc, v7, CActor::GetSortKey(), v4, 0);
-    gRenderer.AddDrawable(&mUnk_1f4);
+    mCamera->ProjectToScreen(&mWorldPosition, &screenX, &screenY);
+    mDrawImp.UpdateDrawParams(screenX, screenY, CActor::GetSortKey(), cell, plainCell, 1);
+    mDrawPers.UpdateDrawParams(screenX, screenY, scale, CActor::GetSortKey(), cell, 0);
+    gRenderer.AddDrawable(&mDrawPers);
 }
 
-s32 CSkyEnvEffect::func_ov003_0210f5c8(Vec3 *a1) {
-    s32 v1;
+s32 CSkyEnvEffect::GetPerspectiveScale(Vec3 *position) {
+    s32 depth;
 
-    v1 = mUnk_1e0->GetViewDepth(a1);
-    return (0xa646e000 / (s64) v1);
+    depth = mCamera->GetViewDepth(position);
+    return (0xa646e000 / (s64) depth);
 }
 
-void CSkyEnvEffect::CDrawPers::func_ov003_0210f5f0(s32 a1, s32 a2, s32 a3, s32 a4, CActorDLCell *a5, s32 a6) {
-    mUnk_04 = a4;
-    mX = a1;
-    mY = a2;
-    mScale = a3;
-    mCell = a5;
+void CSkyEnvEffect::CDrawPers::UpdateDrawParams(s32 x, s32 y, s32 scale, s32 sortKey, CActorDLCell *cell, s32 unused) {
+    mUnk_04 = sortKey;
+    mX = x;
+    mY = y;
+    mScale = scale;
+    mCell = cell;
 }
 
-s32 CSkyEnvEffect::CDrawPers::func_v2(s32 a1, Vec2 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 CSkyEnvEffect::CDrawPers::func_v2(s32 z, Vec2 *unused) {
+    s32 oamCount;
+    s32 y;
+    s32 scale;
 
     G3_RestoreMtx(0);
-    v1 = mCell->mOamCount;
-    v2 = mY;
-    G3_Translate(mX, v2, a1 + v1);
-    v3 = mScale;
-    G3_Scale(v3, v3, 0x1000);
-    return v1;
+    oamCount = mCell->mOamCount;
+    y = mY;
+    G3_Translate(mX, y, z + oamCount);
+    scale = mScale;
+    G3_Scale(scale, scale, 0x1000);
+    return oamCount;
 }
 
-void CSkyEnvEffect::CDrawPers::func_v3(IDrawableListener *a1) {
-    CActor::CDrawImp *v1;
+void CSkyEnvEffect::CDrawPers::func_v3(IDrawableListener *listener) {
+    CActor::CDrawImp *drawImp;
 
-    v1 = &mActor->mDrawImp;
-    v1->func_v3(a1);
+    drawImp = &mActor->mDrawImp;
+    drawImp->func_v3(listener);
 }

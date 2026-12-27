@@ -10,4 +10,4 @@
 class CSkyEnemyObjectManage;
 class CSkyEnemyObject;
 
-void func_ov003_0210fb5c(CSkyEnemyObjectManage *a0);
+void RestoreCapturedSkyEnemies(CSkyEnemyObjectManage *manage);

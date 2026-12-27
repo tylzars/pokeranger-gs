@@ -235,7 +235,7 @@ void CSkyPlayer::func_ov003_0210c3ec() {
         case 5:
             if (func_ov003_0210cbb4() == 1) {
                 mUnk_258 = 0;
-                mUnk_2bc->mState = 7;
+                mUnk_2bc->mState = SKY_ENEMY_STATE_ADD_CAPTURE;
                 mUnk_25c = 0;
                 v2->mNextState = SKY_STATE_CAPTURE_BEFORE;
             }
@@ -537,8 +537,8 @@ void CSkyPlayer::func_ov003_0210caf0() {
 
     mFlags = mFlags | 0x80000000;
     v1 = mUnk_2bc;
-    v1->mState = 6;
-    v1->mFlags = v1->mFlags | 0x8000000;
+    v1->mState = SKY_ENEMY_STATE_BEING_CAPTURED;
+    v1->mFlags = v1->mFlags | SKY_ENEMY_BEING_CAPTURED;
     v1->StartRotation(0, 0x14);
     v1->StartHeightChange(0, 0x14);
     mUnk_28c = mUnk_280.x;
@@ -1053,7 +1053,7 @@ void CSkyPlayer::func_ov003_0210daac() {
         mFlags = mFlags & -0x80000001;
         v1 = mUnk_2bc;
         if (v1) {
-            v1->mFlags = v1->mFlags & ~0x8200000;
+            v1->mFlags = v1->mFlags & ~(SKY_ENEMY_BEING_CAPTURED | SKY_ENEMY_TARGETED);
         }
     }
     mUnk_258 = 8;

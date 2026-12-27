@@ -78,16 +78,16 @@
 
 CSkyEnemyObject::CSkyEnemyObject() {}
 
-void CSkyEnemyObject::Init(SkyCamera *a1) {
-    u32 v1;
+void CSkyEnemyObject::Init(SkyCamera *camera) {
+    u32 unused;
 
     mState = 0;
     mUnused210 = 0;
     mUnused780 = 0;
     mUnused77C = 0x16c;
-    mCamera = a1;
+    mCamera = camera;
     mIcon.func_ov003_0210aba8(&gCurrentSkyContext->mActorDataManage, this, 0, 0, 0x20000);
-    mIcon.func_ov003_0210b3a8(a1);
+    mIcon.func_ov003_0210b3a8(camera);
     mSwayFrames = 0;
     mSwayWaitFrames = MATH_Rand16_i(&gRandContext, 0xf0);
     mUnused784 = 0;
@@ -106,57 +106,57 @@ static inline void func_ov003_0210fd6c_inline(CSkyEnemyObject *a0, Vec3 a1) {
     a0->mWorldPosition.z = a1.z;
 }
 
-void CSkyEnemyObject::Update(s32 a1) {
-    if ((mFlags & 0x10000000) && !(mFlags & 0x8200000)) {
+void CSkyEnemyObject::Update(s32 frames) {
+    if ((mFlags & SKY_ENEMY_SCRIPT_RUNNING) && !(mFlags & (SKY_ENEMY_BEING_CAPTURED | SKY_ENEMY_TARGETED))) {
         mScriptRunner.ExecInstructions(0xfffff);
     }
     switch (mState) {
-        case 7:
+        case SKY_ENEMY_STATE_ADD_CAPTURE:
             SwitchToScreenPosition();
             HideIcon();
             AddCapturePokemon();
             mState = 0;
             break;
-        case 8: {
-            Vec3 a = mWorldPosition;
+        case SKY_ENEMY_STATE_FLY_DEPTH: {
+            Vec3 position = mWorldPosition;
 
-            a.z += mDepthSpeed;
-            func_ov003_0210fd6c_inline(this, a);
+            position.z += mDepthSpeed;
+            func_ov003_0210fd6c_inline(this, position);
             break;
         }
-        case 9: {
-            Vec3 a = mWorldPosition;
+        case SKY_ENEMY_STATE_FLY_DEPTH_HIT: {
+            Vec3 position = mWorldPosition;
 
-            if (a.z > -0xf000 && a.z < 0x5000 && IsHittingPlayer() == TRUE) {
+            if (position.z > -0xf000 && position.z < 0x5000 && IsHittingPlayer() == TRUE) {
                 gCurrentSkyContext->mPlayer.func_ov003_0210d4b4(0, 0, 0x3c, 5);
             }
-            a.z += mDepthSpeed;
-            func_ov003_0210fd6c_inline(this, a);
+            position.z += mDepthSpeed;
+            func_ov003_0210fd6c_inline(this, position);
             break;
         }
-        case 10:
+        case SKY_ENEMY_STATE_SCREEN_MOVE:
             UpdateMove();
             break;
-        case 12:
+        case SKY_ENEMY_STATE_ARC_MOVE:
             UpdateArcMove();
             break;
-        case 11:
+        case SKY_ENEMY_STATE_APPEAR_ON_ADD:
             UpdateAppearOnAdd();
             break;
-        case 13:
+        case SKY_ENEMY_STATE_REAPPEAR:
             UpdateReappear();
             break;
-        case 14:
+        case SKY_ENEMY_STATE_POINT_MOVE:
             UpdateMove();
             break;
-        case 15:
+        case SKY_ENEMY_STATE_DROP_AWAY:
             UpdateDropAway();
             break;
-        case 16:
+        case SKY_ENEMY_STATE_APPEAR:
             UpdateAppear();
             break;
     }
-    if (mFlags & 0x1000) {
+    if (mFlags & SKY_ENEMY_AWAITING_REAPPEAR) {
         return;
     }
     UpdateScaleChange();
@@ -165,74 +165,74 @@ void CSkyEnemyObject::Update(s32 a1) {
     UpdateBaseHeight();
     UpdateRotation();
     UpdateHitPosition(0, 0);
-    CSkyActor::Update(a1);
+    CSkyActor::Update(frames);
     if (mFlags & SKY_ACTOR_IN_WORLD) {
         UpdateScreenPosition();
         func_02053858_inline4(mBaseScale, mBaseScale);
     }
-    mIcon.func_v0(a1);
-    if ((mFlags & 0x1000000) && (mFlags & 0x20000000)) {
+    mIcon.func_v0(frames);
+    if ((mFlags & SKY_ENEMY_HAS_PLAYER_CHECKS) && (mFlags & SKY_ENEMY_PLAYER_CHECKS_ON)) {
         UpdateTargetAndMapBounds();
         UpdatePlayerNearSide();
     }
     if (mFlags & SKY_ACTOR_HAS_SHADOW) {
-        mShadow.Update(a1);
+        mShadow.Update(frames);
     }
 }
 
 void CSkyEnemyObject::UpdateMove() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+    s32 frames;
+    s32 frameCount;
+    s32 startX;
+    s32 startY;
+    s32 startZ;
+    s32 depthFrames;
+    s32 depthFrameCount;
+    s32 startDepth;
+    s32 perspectiveScale;
+    s32 baseScale;
+    s32 scale;
 
     if ((mFlags & SKY_ACTOR_IN_WORLD) != 0) {
-        v1 = mMoveFrames + 1;
-        mMoveFrames = v1;
-        v2 = mMoveFrameCount;
-        if (v1 >= v2) {
-            mMoveFrames = v2;
-            mState = 1;
+        frames = mMoveFrames + 1;
+        mMoveFrames = frames;
+        frameCount = mMoveFrameCount;
+        if (frames >= frameCount) {
+            mMoveFrames = frameCount;
+            mState = SKY_ENEMY_STATE_IDLE;
         }
-        v3 = mMoveStartPos.x;
-        mWorldPosition.x = v3 + mMoveFrames * (mMoveGoalPos.x - v3) / mMoveFrameCount;
-        v4 = mMoveStartPos.y;
-        mWorldPosition.y = v4 + mMoveFrames * (mMoveGoalPos.y - v4) / mMoveFrameCount;
-        v5 = mMoveStartPos.z;
-        mWorldPosition.z = v5 + mMoveFrames * (mMoveGoalPos.z - v5) / mMoveFrameCount;
+        startX = mMoveStartPos.x;
+        mWorldPosition.x = startX + mMoveFrames * (mMoveGoalPos.x - startX) / mMoveFrameCount;
+        startY = mMoveStartPos.y;
+        mWorldPosition.y = startY + mMoveFrames * (mMoveGoalPos.y - startY) / mMoveFrameCount;
+        startZ = mMoveStartPos.z;
+        mWorldPosition.z = startZ + mMoveFrames * (mMoveGoalPos.z - startZ) / mMoveFrameCount;
         return;
     }
-    *(u32 *) &mFlags = *(u32 *) &mFlags & ~0x40000000;
+    *(u32 *) &mFlags = *(u32 *) &mFlags & ~SKY_ENEMY_HIDDEN;
     if (mMoveGoalPos.z != mWorldPosition.z) {
-        v6 = mMoveFrames + 1;
-        mMoveFrames = v6;
-        v7 = mMoveFrameCount;
-        if (v6 >= v7) {
-            mMoveFrames = v7;
+        depthFrames = mMoveFrames + 1;
+        mMoveFrames = depthFrames;
+        depthFrameCount = mMoveFrameCount;
+        if (depthFrames >= depthFrameCount) {
+            mMoveFrames = depthFrameCount;
         }
-        v8 = mMoveStartPos.z;
-        mWorldPosition.z = v8 + mMoveFrames * (mMoveGoalPos.z - v8) / mMoveFrameCount;
+        startDepth = mMoveStartPos.z;
+        mWorldPosition.z = startDepth + mMoveFrames * (mMoveGoalPos.z - startDepth) / mMoveFrameCount;
         if ((mFlags & SKY_ACTOR_FIXED_SCALE) == 0) {
-            v9 = GetPerspectiveScale(&mWorldPosition);
-            if (v9 <= 0 || v9 > 0x6000) {
-                mFlags = mFlags | 0x40000000;
+            perspectiveScale = GetPerspectiveScale(&mWorldPosition);
+            if (perspectiveScale <= 0 || perspectiveScale > 0x6000) {
+                mFlags = mFlags | SKY_ENEMY_HIDDEN;
             }
-            v10 = mBaseScale;
-            v11 = FX_Mul(v10, v9);
-            mScale = v11;
-            mDrawImp.mScaleX = v11;
-            mDrawImp.mScaleY = v11;
+            baseScale = mBaseScale;
+            scale = FX_Mul(baseScale, perspectiveScale);
+            mScale = scale;
+            mDrawImp.mScaleX = scale;
+            mDrawImp.mScaleY = scale;
         }
     }
     if (IsMoving() == 0) {
-        mState = 1;
+        mState = SKY_ENEMY_STATE_IDLE;
     }
 }
 
@@ -243,7 +243,7 @@ void CSkyEnemyObject::UpdateArcMove() {
     mMoveFrames++;
     if (mMoveFrames >= mMoveFrameCount) {
         mMoveFrames = mMoveFrameCount;
-        mState = 1;
+        mState = SKY_ENEMY_STATE_IDLE;
     }
     if (mMoveGoalPos.z != mMoveStartPos.z && (mFlags & SKY_ACTOR_FIXED_SCALE) == 0) {
         mWorldPosition.z = mMoveStartPos.z + mMoveFrames * (mMoveGoalPos.z - mMoveStartPos.z) / mMoveFrameCount;
@@ -270,35 +270,35 @@ void CSkyEnemyObject::UpdateArcMove() {
 }
 
 void CSkyEnemyObject::UpdateAppearOnAdd() {
-    s32 v1;
-    struct Vec2 *v2;
-    s32 v3;
-    s32 v4;
+    s32 slot;
+    struct Vec2 *screenPos;
+    s32 unused;
+    s32 frames;
 
     if (mAppearFrames == 0) {
         UpdateDepthDisplay();
-        v1 = gEnvEffectManage.AddEffect(0xf3);
-        v2 = (GetPosition());
-        Vec2 sp0 = *v2;
-        sp0.mY += 0x18000;
-        gEnvEffectManage.SetSlotPosition(0xf3, v1, &sp0);
-        gEnvEffectManage.SetSlotDrawOrder(0xf3, v1, GetSortKey() + 1);
+        slot = gEnvEffectManage.AddEffect(0xf3);
+        screenPos = (GetPosition());
+        Vec2 effectPos = *screenPos;
+        effectPos.mY += 0x18000;
+        gEnvEffectManage.SetSlotPosition(0xf3, slot, &effectPos);
+        gEnvEffectManage.SetSlotDrawOrder(0xf3, slot, GetSortKey() + 1);
     }
-    v4 = mAppearFrames + 1;
-    mAppearFrames = v4;
-    if (v4 == 0xf) {
+    frames = mAppearFrames + 1;
+    mAppearFrames = frames;
+    if (frames == 0xf) {
         gSoundManager.StartSeqArc(0x1c4);
         return;
     }
-    if (v4 == 0x1e) {
-        mFlags = mFlags & ~0x40000000;
+    if (frames == 0x1e) {
+        mFlags = mFlags & ~SKY_ENEMY_HIDDEN;
         return;
     }
-    if (v4 < 0x3c) {
+    if (frames < 0x3c) {
         return;
     }
     mAppearFrames = 0;
-    mState = 1;
+    mState = SKY_ENEMY_STATE_IDLE;
 }
 
 struct P478 {
@@ -313,181 +313,181 @@ static inline void set478(Vec3 *d, Vec3 v) {
     d->z = v.z;
 }
 s32 CSkyEnemyObject::UpdateReappear() {
-    s32 v1;
-    SkyCamera *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    Vec3 sp10;
+    s32 isPitchChanging;
+    SkyCamera *camera;
+    s32 unused3;
+    s32 unused4;
+    s32 unused5;
+    s32 unused6;
+    s32 unused7;
+    s32 unused8;
+    s32 distance;
+    s32 angleDiff;
+    s32 unused11;
+    Vec3 unusedPosition;
 
-    v1 = mCamera->mPitchFrameCount != 0;
-    if (v1 != 0) {
-        return v1;
+    isPitchChanging = mCamera->mPitchFrameCount != 0;
+    if (isPitchChanging != 0) {
+        return isPitchChanging;
     }
-    mFlags = mFlags | 0x1000;
-    v2 = mCamera;
-    struct P478 d = {mHomePos.x - v2->mPosition.x, mHomePos.z - v2->mPosition.z};
-    v9 = len478(d);
-    v10 = (s16) ((s16) FX_Atan2Idx(-d.x, -d.y) - mCamera->mAngles.y);
-    if (v10 < 0) {
-        v10 = -v10;
+    mFlags = mFlags | SKY_ENEMY_AWAITING_REAPPEAR;
+    camera = mCamera;
+    struct P478 offset = {mHomePos.x - camera->mPosition.x, mHomePos.z - camera->mPosition.z};
+    distance = len478(offset);
+    angleDiff = (s16) ((s16) FX_Atan2Idx(-offset.x, -offset.y) - mCamera->mAngles.y);
+    if (angleDiff < 0) {
+        angleDiff = -angleDiff;
     }
-    if ((v10 <= 0x4000 || v9 <= 0x258000) && v9 <= 0x5dc000) {
+    if ((angleDiff <= 0x4000 || distance <= 0x258000) && distance <= 0x5dc000) {
         return 0x5dc000;
     }
     HideIcon();
     mFlags = mFlags | SKY_ACTOR_IN_WORLD;
     set478(&mWorldPosition, mHomePos);
-    if ((*(u32 *) &mFlags & 0x800000) == 0) {
-        mFlags &= ~0x40000000;
+    if ((*(u32 *) &mFlags & SKY_ENEMY_HAS_SCRIPT) == 0) {
+        mFlags &= ~SKY_ENEMY_HIDDEN;
     } else {
         StartScript();
-        mFlags |= 0x30000000;
+        mFlags |= (SKY_ENEMY_PLAYER_CHECKS_ON | SKY_ENEMY_SCRIPT_RUNNING);
     }
-    mFlags = mFlags & ~0x1000;
+    mFlags = mFlags & ~SKY_ENEMY_AWAITING_REAPPEAR;
     mAnimSpeed = 0x1000;
     mAlpha = 0x1f;
-    mState = 1;
+    mState = SKY_ENEMY_STATE_IDLE;
     return 1;
 }
 
 void CSkyEnemyObject::StartDropAway() {
-    s32 v1;
-    s32 v2;
+    s32 distance;
+    s32 yawIndex;
 
     mMoveStartPos.x = mWorldPosition.x;
     mMoveStartPos.y = mWorldPosition.y;
     mMoveStartPos.z = mWorldPosition.z;
-    v1 = mDepthSpeed * 0x1e;
-    v2 = (u16) gCurrentSkyContext->mPlayer.mUnk_262 >> 4 << 1;
-    mMoveGoalPos.x = mWorldPosition.x - MUL_FIXED12_ROUNDED(v1, FX_SinCosTable_[v2]);
+    distance = mDepthSpeed * 0x1e;
+    yawIndex = (u16) gCurrentSkyContext->mPlayer.mUnk_262 >> 4 << 1;
+    mMoveGoalPos.x = mWorldPosition.x - MUL_FIXED12_ROUNDED(distance, FX_SinCosTable_[yawIndex]);
     mMoveGoalPos.y = mWorldPosition.y - 0x80000;
-    mMoveGoalPos.z = mWorldPosition.z - MUL_FIXED12_ROUNDED(v1, FX_SinCosTable_[v2 + 1]);
+    mMoveGoalPos.z = mWorldPosition.z - MUL_FIXED12_ROUNDED(distance, FX_SinCosTable_[yawIndex + 1]);
     mMoveStartPos.y = mWorldPosition.y - (SIN_OF_ANGLE(DEG_TO_ANGLE(90 << 12)) << 6);
     mMoveFrameCount = 0x3c;
     mMoveFrames = 0;
-    mFlags &= ~0x30400000;
-    mFlags &= ~0xc0000;
+    mFlags &= ~(SKY_ENEMY_PLAYER_CHECKS_ON | SKY_ENEMY_SCRIPT_RUNNING | SKY_ENEMY_LEFT_MAP);
+    mFlags &= ~(SKY_ENEMY_BOB_WAVE | SKY_ENEMY_BOB_REPEATS);
     StartAlphaChange(0, 0x3c);
     mEffectSlot = -1;
     mDropEffectPos.x = mWorldPosition.x;
     mDropEffectPos.y = mWorldPosition.y;
     mDropEffectPos.z = mWorldPosition.z;
     mDropEffectPos.y = -0x40000;
-    mState = 0xf;
+    mState = SKY_ENEMY_STATE_DROP_AWAY;
 }
 
 void CSkyEnemyObject::UpdateDropAway() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    class EnvEffectManage *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 sp10;
-    s32 spc;
-    struct Vec2 sp4;
+    s32 frames;
+    s32 frameCount;
+    s32 startX;
+    s32 startZ;
+    s32 positionY;
+    s32 slot;
+    class EnvEffectManage *effects;
+    s32 screenYFixed;
+    s32 effectScale;
+    s32 depth;
+    s32 drawOrder;
+    s32 distance;
+    s32 alpha;
+    s32 scaledDistance;
+    s32 fadeDepth;
+    s32 scaledFade;
+    s32 screenX;
+    s32 screenY;
+    struct Vec2 effectPos;
 
-    v1 = mMoveFrames + 1;
-    mMoveFrames = v1;
-    v2 = mMoveFrameCount;
-    if (v1 >= v2) {
-        mMoveFrames = v2;
-        mFlags = mFlags | 0x42000000;
+    frames = mMoveFrames + 1;
+    mMoveFrames = frames;
+    frameCount = mMoveFrameCount;
+    if (frames >= frameCount) {
+        mMoveFrames = frameCount;
+        mFlags = mFlags | (SKY_ENEMY_HIDDEN | SKY_ENEMY_DEPTH_DISPLAY);
     } else {
-        v3 = mMoveStartPos.x;
-        mWorldPosition.x = v3 + v1 * (mMoveGoalPos.x - v3) / v2;
-        v4 = mMoveStartPos.z;
-        mWorldPosition.z = v4 + mMoveFrames * (mMoveGoalPos.z - v4) / mMoveFrameCount;
-        v5 = mMoveStartPos.y +
-             (FX_SinCosTable_[((u16) ((mMoveFrames << 0xf) / mMoveFrameCount + 0x4000) >> 4) << 1] << 6);
-        mWorldPosition.y = v5;
-        if (v5 < -0x20000) {
+        startX = mMoveStartPos.x;
+        mWorldPosition.x = startX + frames * (mMoveGoalPos.x - startX) / frameCount;
+        startZ = mMoveStartPos.z;
+        mWorldPosition.z = startZ + mMoveFrames * (mMoveGoalPos.z - startZ) / mMoveFrameCount;
+        positionY = mMoveStartPos.y +
+                    (FX_SinCosTable_[((u16) ((mMoveFrames << 0xf) / mMoveFrameCount + 0x4000) >> 4) << 1] << 6);
+        mWorldPosition.y = positionY;
+        if (positionY < -0x20000) {
             if (mEffectSlot < 0) {
                 mEffectSlot = gEnvEffectManage.AddEffect(0xf7);
             }
-            mFlags = mFlags & ~(SKY_ACTOR_HAS_SHADOW | 0x82000000);
+            mFlags = mFlags & ~(SKY_ACTOR_HAS_SHADOW | (SKY_ENEMY_ICON_SHOWN | SKY_ENEMY_DEPTH_DISPLAY));
             mFixedSortKey = (mCamera->GetViewDepth(&mWorldPosition) >> 0xc) - 0x400;
         }
     }
-    v6 = mEffectSlot;
-    if (v6 < 0) {
+    slot = mEffectSlot;
+    if (slot < 0) {
         return;
     }
-    v7 = &gEnvEffectManage;
-    if (v7->IsSlotDone(0xf7, v6) == 0) {
-        mCamera->ProjectToScreen(&mDropEffectPos, &sp10, &spc);
-        v8 = spc << 0xc;
-        sp4.mX = sp10 << 0xc;
-        sp4.mY = v8;
-        v7->SetSlotPosition(0xf7, mEffectSlot, &sp4);
-        v9 = GetPerspectiveScale(&mDropEffectPos);
-        v7->SetSlotScale(0xf7, mEffectSlot, v9, v9);
-        v10 = GetFlatDepthFromTarget(&mDropEffectPos);
-        if (v10 < 0) {
-            v11 = 0xc00 - (v10 >> 0xc);
-            v12 = -v10;
-            if (v12 >= 0xa646e) {
-                v13 = 1;
+    effects = &gEnvEffectManage;
+    if (effects->IsSlotDone(0xf7, slot) == 0) {
+        mCamera->ProjectToScreen(&mDropEffectPos, &screenX, &screenY);
+        screenYFixed = screenY << 0xc;
+        effectPos.mX = screenX << 0xc;
+        effectPos.mY = screenYFixed;
+        effects->SetSlotPosition(0xf7, mEffectSlot, &effectPos);
+        effectScale = GetPerspectiveScale(&mDropEffectPos);
+        effects->SetSlotScale(0xf7, mEffectSlot, effectScale, effectScale);
+        depth = GetFlatDepthFromTarget(&mDropEffectPos);
+        if (depth < 0) {
+            drawOrder = 0xc00 - (depth >> 0xc);
+            distance = -depth;
+            if (distance >= 0xa646e) {
+                alpha = 1;
             } else {
-                v14 = v12 * -0x1e;
-                v13 = v14 / 0xa646e + 0x1f;
+                scaledDistance = distance * -0x1e;
+                alpha = scaledDistance / 0xa646e + 0x1f;
             }
         } else {
-            v11 = 0xb00 - (v10 >> 0xc);
-            v15 = v10 + 0xfff6646e;
-            if (v15 < 0) {
-                v13 = 0x1f;
-            } else if (v15 >= 0xc0000) {
-                v13 = 1;
+            drawOrder = 0xb00 - (depth >> 0xc);
+            fadeDepth = depth + 0xfff6646e;
+            if (fadeDepth < 0) {
+                alpha = 0x1f;
+            } else if (fadeDepth >= 0xc0000) {
+                alpha = 1;
             } else {
-                v16 = v15 * -0x1e;
-                v13 = v16 / 0xc0000 + 0x1f;
+                scaledFade = fadeDepth * -0x1e;
+                alpha = scaledFade / 0xc0000 + 0x1f;
             }
         }
-        if (v9 > 0x4000 || v9 <= 0) {
-            v13 = 0;
+        if (effectScale > 0x4000 || effectScale <= 0) {
+            alpha = 0;
         }
-        v7->SetSlotAlpha(0xf7, mEffectSlot, (u16) v13);
-        v7->SetSlotDrawOrder(0xf7, mEffectSlot, v11 + 0xa);
+        effects->SetSlotAlpha(0xf7, mEffectSlot, (u16) alpha);
+        effects->SetSlotDrawOrder(0xf7, mEffectSlot, drawOrder + 0xa);
         return;
     }
     mEffectSlot = -1;
     mFlags = mFlags | SKY_ACTOR_HAS_SHADOW;
-    mState = 0xd;
+    mState = SKY_ENEMY_STATE_REAPPEAR;
 }
 
 void CSkyEnemyObject::StartAppear() {
-    struct Vec2 *v1;
-    s32 v2;
-    struct Vec2 sp0;
+    struct Vec2 *screenPos;
+    s32 screenX;
+    struct Vec2 effectPos;
 
     mEffectSlot = gEnvEffectManage.AddEffect(0xf3);
-    v1 = (GetPosition());
-    v2 = v1->mX;
-    sp0.mY = v1->mY + 0x18000;
-    sp0.mX = v2;
-    gEnvEffectManage.SetSlotPosition(0xf3, mEffectSlot, &sp0);
+    screenPos = (GetPosition());
+    screenX = screenPos->mX;
+    effectPos.mY = screenPos->mY + 0x18000;
+    effectPos.mX = screenX;
+    gEnvEffectManage.SetSlotPosition(0xf3, mEffectSlot, &effectPos);
     gEnvEffectManage.SetSlotDrawOrder(0xf3, mEffectSlot, GetSortKey() + 0xa);
     mAppearFrames = 0;
-    mFlags = mFlags & ~0x20000000;
-    mState = 0x10;
+    mFlags = mFlags & ~SKY_ENEMY_PLAYER_CHECKS_ON;
+    mState = SKY_ENEMY_STATE_APPEAR;
 }
 
 void CSkyEnemyObject::UpdateAppear() {
@@ -498,39 +498,39 @@ void CSkyEnemyObject::UpdateAppear() {
         return;
     }
     if (mAppearFrames == 0x1e) {
-        mFlags = mFlags & ~0x40000000;
+        mFlags = mFlags & ~SKY_ENEMY_HIDDEN;
         return;
     }
     if (mAppearFrames < 0x3c) {
         return;
     }
     mAppearFrames = 0;
-    mFlags = mFlags | 0x20000000;
-    mState = 1;
+    mFlags = mFlags | SKY_ENEMY_PLAYER_CHECKS_ON;
+    mState = SKY_ENEMY_STATE_IDLE;
 }
 
 void CSkyEnemyObject::UpdateBaseHeight() {
-    s32 v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+    s32 flags;
+    s32 frameCount;
+    s32 startValue;
+    s32 wave;
+    s32 amplitude;
+    s32 startHeight;
+    s32 heightDelta;
+    s32 framesFixed;
+    s32 product;
+    s32 frameCountFixed;
 
-    if ((mFlags & 0x100000) == 0) {
+    if ((mFlags & SKY_ENEMY_HEIGHT_MOTION) == 0) {
         return;
     }
     mBobFrames = mBobFrames + 1;
-    v1 = mFlags;
-    v2 = mBobFrameCount;
-    if ((v1 & 0x40000) != 0) {
-        if (mBobFrames >= v2) {
-            if ((v1 & 0x80000) != 0) {
-                *(u32 *) &mFlags &= ~0x20000;
+    flags = mFlags;
+    frameCount = mBobFrameCount;
+    if ((flags & SKY_ENEMY_BOB_WAVE) != 0) {
+        if (mBobFrames >= frameCount) {
+            if ((flags & SKY_ENEMY_BOB_REPEATS) != 0) {
+                *(u32 *) &mFlags &= ~SKY_ENEMY_BOB_CYCLE_DONE;
                 mBobFrames = 0;
                 if (mBobGoalValue == 0x8000) {
                     mBobFrameCount = mBobSecondHalfFrameCount;
@@ -540,138 +540,143 @@ void CSkyEnemyObject::UpdateBaseHeight() {
                     mBobFrameCount = mBobFirstHalfFrameCount;
                     mBobStartValue = 0;
                     mBobGoalValue = 0x8000;
-                    mFlags = mFlags | 0x20000;
+                    mFlags = mFlags | SKY_ENEMY_BOB_CYCLE_DONE;
                 }
             } else {
-                mBobFrames = v2;
+                mBobFrames = frameCount;
             }
         }
-        v4 = mBobStartValue;
-        v5 = FX_SinCosTable_[((u16) (v4 + mBobFrames * (mBobGoalValue - v4) / mBobFrameCount) >> 4 << 1) + 1] - 0x1000;
-        v6 = mBobAmplitude;
-        mHeightMotion.mBaseHeight = -FX_Mul(v5, v6);
+        startValue = mBobStartValue;
+        wave = FX_SinCosTable_[((u16) (startValue + mBobFrames * (mBobGoalValue - startValue) / mBobFrameCount) >>
+                                4 << 1) +
+                               1] -
+               0x1000;
+        amplitude = mBobAmplitude;
+        mHeightMotion.mBaseHeight = -FX_Mul(wave, amplitude);
         return;
     }
-    if (mBobFrames >= v2) {
-        mBobFrames = v2;
+    if (mBobFrames >= frameCount) {
+        mBobFrames = frameCount;
     }
-    v7 = mBobStartValue;
-    v8 = mBobGoalValue - v7;
-    v9 = mBobFrames << 0xc;
-    v10 = FX_Mul(v8, v9);
-    v11 = mBobFrameCount << 0xc;
-    mHeightMotion.mBaseHeight = v7 + (s32) ((((s64) v10 << 0xc) / v11));
+    startHeight = mBobStartValue;
+    heightDelta = mBobGoalValue - startHeight;
+    framesFixed = mBobFrames << 0xc;
+    product = FX_Mul(heightDelta, framesFixed);
+    frameCountFixed = mBobFrameCount << 0xc;
+    mHeightMotion.mBaseHeight = startHeight + (s32) ((((s64) product << 0xc) / frameCountFixed));
 }
 
-void CSkyEnemyObject::StartBob(s32 a1, s32 a2, s32 a3) {
-    mFlags = (mFlags | 0x1c0000) & ~0x20000;
-    mBobAmplitude = a1 >> 1;
+void CSkyEnemyObject::StartBob(s32 amplitude, s32 firstFrames, s32 totalFrames) {
+    mFlags =
+        (mFlags | (SKY_ENEMY_HEIGHT_MOTION | SKY_ENEMY_BOB_REPEATS | SKY_ENEMY_BOB_WAVE)) & ~SKY_ENEMY_BOB_CYCLE_DONE;
+    mBobAmplitude = amplitude >> 1;
     mBobFrames = 0;
-    mBobFirstHalfFrameCount = a2;
-    mBobSecondHalfFrameCount = a3 - a2;
+    mBobFirstHalfFrameCount = firstFrames;
+    mBobSecondHalfFrameCount = totalFrames - firstFrames;
     mBobFrameCount = mBobFirstHalfFrameCount;
     mBobStartValue = 0;
     mBobGoalValue = 0x8000;
 }
 
 void CSkyEnemyObject::RestartBob() {
-    mFlags = (mFlags | 0x1c0000) & ~0x20000;
+    mFlags =
+        (mFlags | (SKY_ENEMY_HEIGHT_MOTION | SKY_ENEMY_BOB_REPEATS | SKY_ENEMY_BOB_WAVE)) & ~SKY_ENEMY_BOB_CYCLE_DONE;
     mBobFrames = 0;
     mBobFrameCount = mBobFirstHalfFrameCount;
     mBobStartValue = 0;
     mBobGoalValue = 0x8000;
 }
 
-void CSkyEnemyObject::StartBobSweep(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mFlags = (mFlags & ~0x80000) | 0x140000;
-    mBobAmplitude = a1 >> 1;
+void CSkyEnemyObject::StartBobSweep(s32 amplitude, s32 frames, s32 startAngle, s32 goalAngle) {
+    mFlags = (mFlags & ~SKY_ENEMY_BOB_REPEATS) | (SKY_ENEMY_HEIGHT_MOTION | SKY_ENEMY_BOB_WAVE);
+    mBobAmplitude = amplitude >> 1;
     mBobFrames = 0;
-    mBobFrameCount = a2;
-    mBobStartValue = a3;
-    mBobGoalValue = a4;
+    mBobFrameCount = frames;
+    mBobStartValue = startAngle;
+    mBobGoalValue = goalAngle;
 }
 
-void CSkyEnemyObject::StartHeightChange(s32 a1, s32 a2) {
-    mFlags = (mFlags & ~0xc0000) | 0x100000;
+void CSkyEnemyObject::StartHeightChange(s32 height, s32 frames) {
+    mFlags = (mFlags & ~(SKY_ENEMY_BOB_WAVE | SKY_ENEMY_BOB_REPEATS)) | SKY_ENEMY_HEIGHT_MOTION;
     mBobFrames = 0;
-    mBobFrameCount = a2;
+    mBobFrameCount = frames;
     mBobStartValue = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-    mBobGoalValue = a1;
+    mBobGoalValue = height;
 }
 
 void CSkyEnemyObject::UpdateRotation() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 frames;
+    s32 frameCount;
+    s32 sum;
+    s32 angle;
 
     if (mRotationFrameCount != 0) {
-        v1 = mRotationFrames + 1;
-        mRotationFrames = v1;
-        v2 = mRotationFrameCount;
-        if (v1 >= v2) {
+        frames = mRotationFrames + 1;
+        mRotationFrames = frames;
+        frameCount = mRotationFrameCount;
+        if (frames >= frameCount) {
             mRotationFrameCount = 0;
             mAngle = (u16) mGoalAngle;
             return;
         }
-        v3 = mStartAngle * (v2 - v1) + mGoalAngle * v1;
-        v4 = v3 < 0 ? -(-v3 / v2) : v3 / v2;
-        mAngle = (u16) v4;
+        sum = mStartAngle * (frameCount - frames) + mGoalAngle * frames;
+        angle = sum < 0 ? -(-sum / frameCount) : sum / frameCount;
+        mAngle = (u16) angle;
         return;
     }
     UpdateSway();
 }
 
-void CSkyEnemyObject::StartRotation(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CSkyEnemyObject::StartRotation(s32 angle, s32 frames) {
+    s32 absAngle;
+    s32 startAngle;
+    s32 difference;
 
     mRotationFrames = 0;
-    if (a2 == 0) {
-        mAngle = (u16) a1;
+    if (frames == 0) {
+        mAngle = (u16) angle;
         return;
     }
-    mRotationFrameCount = a2;
+    mRotationFrameCount = frames;
     mStartAngle = (u16) mAngle;
-    v1 = a1 < 0 ? -a1 : a1;
-    mGoalAngle = a1;
-    if (v1 > 0x8000) {
-        v2 = mStartAngle;
-        if (v2 > 0x8000) {
-            mStartAngle = v2 - 0x10000;
+    absAngle = angle < 0 ? -angle : angle;
+    mGoalAngle = angle;
+    if (absAngle > 0x8000) {
+        startAngle = mStartAngle;
+        if (startAngle > 0x8000) {
+            mStartAngle = startAngle - 0x10000;
         }
         return;
     }
-    v3 = a1 - mStartAngle;
-    if (v3 < 0) {
-        v3 = -v3;
+    difference = angle - mStartAngle;
+    if (difference < 0) {
+        difference = -difference;
     }
-    if (v3 > 0x8000) {
+    if (difference > 0x8000) {
         mStartAngle = mStartAngle - 0x10000;
     }
 }
 
 void CSkyEnemyObject::UpdateSway() {
-    s32 v10;
-    u32 v9;
-    s32 v8;
-    s32 v7;
-    s32 v6;
-    s32 v5;
-    s32 v4;
-    u32 v3;
-    s32 v2;
-    s32 v1;
+    s32 storedFrames;
+    u32 unused9;
+    s32 scaledDown;
+    s32 angle;
+    s32 scaledUp;
+    s32 nextFrames;
+    s32 swayFrames;
+    u32 unused3;
+    s32 nextWait;
+    s32 waitFrames;
 
-    if ((mFlags & 0x4000000) == 0) {
+    if ((mFlags & SKY_ENEMY_SWAY) == 0) {
         return;
     }
-    v1 = mSwayWaitFrames;
-    if (v1 != 0) {
-        v2 = v1 - 1;
-        mSwayWaitFrames = v2;
-        if (v2 != 0) {
+    waitFrames = mSwayWaitFrames;
+    if (waitFrames != 0) {
+        nextWait = waitFrames - 1;
+        mSwayWaitFrames = nextWait;
+        if (nextWait != 0) {
             return;
         }
         if (MATH_Rand16_i(&gRandContext, 2) != 0) {
@@ -681,106 +686,106 @@ void CSkyEnemyObject::UpdateSway() {
         mSwayFrames = 1;
         return;
     }
-    v4 = mSwayFrames;
-    if (v4 < 0) {
-        v4 = -v4;
+    swayFrames = mSwayFrames;
+    if (swayFrames < 0) {
+        swayFrames = -swayFrames;
     }
-    v5 = v4 + 1;
-    if (v5 >= 0xf0) {
-        v7 = 0;
+    nextFrames = swayFrames + 1;
+    if (nextFrames >= 0xf0) {
+        angle = 0;
         mSwayWaitFrames = MATH_Rand16_i(&gRandContext, 0xf0);
-    } else if (v5 <= 0x78) {
-        v6 = v5 * 0xe38;
-        v7 = v6 / 0x78;
+    } else if (nextFrames <= 0x78) {
+        scaledUp = nextFrames * 0xe38;
+        angle = scaledUp / 0x78;
     } else {
-        v8 = (0xf0 - v5) * 0xe38;
-        v7 = v8 / 0x78;
+        scaledDown = (0xf0 - nextFrames) * 0xe38;
+        angle = scaledDown / 0x78;
     }
-    v10 = v4 + 1;
+    storedFrames = swayFrames + 1;
     if (mSwayFrames >= 0) {
-        mSwayFrames = v10;
+        mSwayFrames = storedFrames;
     } else {
-        mSwayFrames = -v10;
-        v7 = (u16) -v7;
+        mSwayFrames = -storedFrames;
+        angle = (u16) -angle;
     }
-    mAngle = v7;
+    mAngle = angle;
 }
 
 void CSkyEnemyObject::UpdateDepthDisplay() {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct Vec2 *v9;
-    s32 v10;
-    s32 v11;
-    u16 v12;
-    s32 v13;
-    struct Vec2 sp8;
-    struct Vec2 sp0;
+    s32 depth;
+    s32 distance;
+    s32 scaled;
+    s32 farDistance;
+    s32 fadeDistance;
+    s32 scaledFade;
+    s32 flags;
+    struct Vec2 *screenPos;
+    s32 screenY;
+    s32 scale;
+    u16 alpha;
+    s32 sortKey;
+    struct Vec2 effectPos;
+    struct Vec2 effectScale;
 
     mViewDepth = GetViewDepth(&mWorldPosition);
-    if ((mFlags & 0x2000000) == 0) {
+    if ((mFlags & SKY_ENEMY_DEPTH_DISPLAY) == 0) {
         return;
     }
     mFlatDepthFromTarget = GetFlatDepthFromTarget(&mWorldPosition);
     if (gCurrentSkyContext->mMode == SKY_MODE_SKY) {
-        v2 = mFlatDepthFromTarget >> 0xc;
+        depth = mFlatDepthFromTarget >> 0xc;
         if (mFlatDepthFromTarget < 0) {
-            mFixedSortKey = 0xc00 - v2;
-            v3 = mFlatDepthFromTarget;
-            if (v3 < 0) {
-                v3 = -v3;
+            mFixedSortKey = 0xc00 - depth;
+            distance = mFlatDepthFromTarget;
+            if (distance < 0) {
+                distance = -distance;
             }
-            if (v3 >= 0xa646e) {
+            if (distance >= 0xa646e) {
                 mAlpha = 0;
             } else {
-                v4 = v3 * -0x1f;
-                mAlpha = v4 / 0xa646e + 0x1f;
+                scaled = distance * -0x1f;
+                mAlpha = scaled / 0xa646e + 0x1f;
             }
         } else {
-            mFixedSortKey = 0xb00 - v2;
-            v5 = mFlatDepthFromTarget;
-            if (v5 < 0) {
-                v5 = -v5;
+            mFixedSortKey = 0xb00 - depth;
+            farDistance = mFlatDepthFromTarget;
+            if (farDistance < 0) {
+                farDistance = -farDistance;
             }
-            v6 = v5 - 0x2ee000;
-            if (v6 >= 0x2ee000) {
+            fadeDistance = farDistance - 0x2ee000;
+            if (fadeDistance >= 0x2ee000) {
                 mAlpha = 0;
-            } else if (v6 <= 0) {
+            } else if (fadeDistance <= 0) {
                 mAlpha = 0x1f;
             } else {
-                v7 = v6 * -0x1f;
-                mAlpha = v7 / 0x2ee000 + 0x1f;
+                scaledFade = fadeDistance * -0x1f;
+                mAlpha = scaledFade / 0x2ee000 + 0x1f;
             }
         }
-        v8 = mFlags;
-        if ((v8 & 0x8000) != 0 && (v8 & 0x4000) != 0) {
+        flags = mFlags;
+        if ((flags & SKY_ENEMY_ADDED_WITH_EFFECTS) != 0 && (flags & SKY_ENEMY_EFFECTS_ATTACHED) != 0) {
             UpdateScreenPosition();
-            v9 = (GetPosition());
-            v10 = v9->mY;
-            sp8.mX = v9->mX;
-            sp8.mY = v10;
-            gEnvEffectManage.SetEffectPosition(0xfb, &sp8, 0);
-            gEnvEffectManage.SetEffectPosition(0xfc, &sp8, 0);
-            gEnvEffectManage.SetEffectPosition(0xfa, &sp8, 0);
-            v11 = GetPerspectiveScale(&mWorldPosition);
-            sp0.mX = v11;
-            sp0.mY = v11;
-            gEnvEffectManage.SetEffectScale(0xfb, &sp0, 0);
-            gEnvEffectManage.SetEffectScale(0xfc, &sp0, 0);
-            gEnvEffectManage.SetEffectScale(0xfa, &sp0, 0);
-            v12 = mAlpha;
-            gEnvEffectManage.SetEffectAlpha(0xfb, v12, 0);
-            gEnvEffectManage.SetEffectAlpha(0xfc, v12, 0);
-            gEnvEffectManage.SetEffectAlpha(0xfa, v12, 0);
-            v13 = GetSortKey();
-            gEnvEffectManage.SetEffectDrawOrder(0xfb, v13 + 1, 0);
-            gEnvEffectManage.SetEffectDrawOrder(0xfc, v13 + 1, 0);
-            gEnvEffectManage.SetEffectDrawOrder(0xfa, v13 + 1, 0);
+            screenPos = (GetPosition());
+            screenY = screenPos->mY;
+            effectPos.mX = screenPos->mX;
+            effectPos.mY = screenY;
+            gEnvEffectManage.SetEffectPosition(0xfb, &effectPos, 0);
+            gEnvEffectManage.SetEffectPosition(0xfc, &effectPos, 0);
+            gEnvEffectManage.SetEffectPosition(0xfa, &effectPos, 0);
+            scale = GetPerspectiveScale(&mWorldPosition);
+            effectScale.mX = scale;
+            effectScale.mY = scale;
+            gEnvEffectManage.SetEffectScale(0xfb, &effectScale, 0);
+            gEnvEffectManage.SetEffectScale(0xfc, &effectScale, 0);
+            gEnvEffectManage.SetEffectScale(0xfa, &effectScale, 0);
+            alpha = mAlpha;
+            gEnvEffectManage.SetEffectAlpha(0xfb, alpha, 0);
+            gEnvEffectManage.SetEffectAlpha(0xfc, alpha, 0);
+            gEnvEffectManage.SetEffectAlpha(0xfa, alpha, 0);
+            sortKey = GetSortKey();
+            gEnvEffectManage.SetEffectDrawOrder(0xfb, sortKey + 1, 0);
+            gEnvEffectManage.SetEffectDrawOrder(0xfc, sortKey + 1, 0);
+            gEnvEffectManage.SetEffectDrawOrder(0xfa, sortKey + 1, 0);
         }
     } else {
         mFixedSortKey = 0xc00 - (mFlatDepthFromTarget >> 0xc);
@@ -789,169 +794,170 @@ void CSkyEnemyObject::UpdateDepthDisplay() {
 }
 
 void CSkyEnemyObject::Draw() {
-    s32 v1;
-    CSkyActor *v2;
+    s32 flags;
+    CSkyActor *shadow;
 
-    v1 = mFlags;
-    if ((v1 & 0x40001000) != 0) {
+    flags = mFlags;
+    if ((flags & (SKY_ENEMY_HIDDEN | SKY_ENEMY_AWAITING_REAPPEAR)) != 0) {
         return;
     }
-    if ((v1 & 0x80000000) != 0) {
+    if ((flags & SKY_ENEMY_ICON_SHOWN) != 0) {
         mIcon.func_ov003_0210b358();
     }
     CSkyActor::Draw();
     if ((mFlags & SKY_ACTOR_HAS_SHADOW) == 0) {
         return;
     }
-    v2 = &mShadow;
-    v2->Draw();
+    shadow = &mShadow;
+    shadow->Draw();
 }
 
-void CSkyEnemyObject::ShowIcon(s32 a1) {
-    UnkS16x3 *v1;
+void CSkyEnemyObject::ShowIcon(s32 iconKind) {
+    UnkS16x3 *point;
 
-    if ((mFlags & 0x80000000) != 0) {
+    if ((mFlags & SKY_ENEMY_ICON_SHOWN) != 0) {
         return;
     }
-    v1 = mAnimPlayer.GetPoint(0);
-    if (v1 != 0) {
-        mIcon.func_ov003_0210abf0(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
+    point = mAnimPlayer.GetPoint(0);
+    if (point != NULL) {
+        mIcon.func_ov003_0210abf0(point->mUnk_00 << 4, 0, point->mUnk_04 - point->mUnk_02 << 4);
     }
-    mFlags |= 0x80000000;
-    mIcon.func_ov003_0210ac68(a1);
+    mFlags |= SKY_ENEMY_ICON_SHOWN;
+    mIcon.func_ov003_0210ac68(iconKind);
 }
 
 void CSkyEnemyObject::HideIcon() {
-    if ((mFlags & 0x80000000) == 0) {
+    if ((mFlags & SKY_ENEMY_ICON_SHOWN) == 0) {
         return;
     }
-    *(u32 *) &mFlags = *(u32 *) &mFlags & -0x80000001;
+    *(u32 *) &mFlags = *(u32 *) &mFlags & ~SKY_ENEMY_ICON_SHOWN;
     mIcon.func_ov003_0210acc8();
 }
 
-void CSkyEnemyObject::FireShot(Vec2 *a1, s32 a2, s32 a3) {
-    Vec2 b;
+void CSkyEnemyObject::FireShot(Vec2 *goal, s32 pointIndex, s32 shotKind) {
+    Vec2 offset;
 
-    b.mX = 0;
-    b.mY = 0;
-    UnkS16x3 *c = mAnimPlayer.GetPoint(a2);
+    offset.mX = 0;
+    offset.mY = 0;
+    UnkS16x3 *point = mAnimPlayer.GetPoint(pointIndex);
 
-    if (c) {
-        b.mX = c->mUnk_00 << 4;
-        b.mY = c->mUnk_02 << 4;
+    if (point) {
+        offset.mX = point->mUnk_00 << 4;
+        offset.mY = point->mUnk_02 << 4;
     }
-    Vec2 d;
+    Vec2 start;
 
-    GetPointOnScreen(&b, &d);
-    (gCurrentSkyContext->mShotObjectManage)->func_ov003_02111e4c(d, *a1, GetViewDepth(&mWorldPosition), a3);
+    GetPointOnScreen(&offset, &start);
+    (gCurrentSkyContext->mShotObjectManage)->func_ov003_02111e4c(start, *goal, GetViewDepth(&mWorldPosition), shotKind);
 }
 
 void CSkyActor::SwitchToScreenPosition() {
-    s32 v2;
-    s32 v3;
+    s32 perspectiveScale;
+    s32 scale;
 
     if ((mFlags & SKY_ACTOR_IN_WORLD) == 0) {
         return;
     }
     UpdateScreenPosition();
     if ((mFlags & SKY_ACTOR_FIXED_SCALE) == 0) {
-        v2 = GetPerspectiveScale(&mWorldPosition);
-        v3 = FX_Mul(mBaseScale, v2);
-        mScale = v3;
-        mDrawImp.mScaleX = v3;
-        mDrawImp.mScaleY = v3;
+        perspectiveScale = GetPerspectiveScale(&mWorldPosition);
+        scale = FX_Mul(mBaseScale, perspectiveScale);
+        mScale = scale;
+        mDrawImp.mScaleX = scale;
+        mDrawImp.mScaleY = scale;
     }
     mFlags = mFlags & ~SKY_ACTOR_IN_WORLD;
 }
 
-void CSkyEnemyObject::StartScreenMove(Vec3 *a1, s32 a2) {
+void CSkyEnemyObject::StartScreenMove(Vec3 *goal, s32 frames) {
 
-    mMover.StartMoveByFrames(&Unk020031acB(a1->x, a1->y), a2);
+    mMover.StartMoveByFrames(&Unk020031acB(goal->x, goal->y), frames);
     mMoveStartPos = mWorldPosition;
-    mMoveGoalPos = *a1;
-    mMoveFrameCount = a2;
+    mMoveGoalPos = *goal;
+    mMoveFrameCount = frames;
     mMoveFrames = 0;
-    mState = 0xa;
+    mState = SKY_ENEMY_STATE_SCREEN_MOVE;
 }
 
-void CSkyEnemyObject::StartArcMove(Vec3 *a1, s32 a2, s32 a3) {
-    s32 x = a1->x - GetPosition()->mX;
-    s32 y = a1->y - GetPosition()->mY;
+void CSkyEnemyObject::StartArcMove(Vec3 *goal, s32 arcHeight, s32 frames) {
+    s32 x = goal->x - GetPosition()->mX;
+    s32 y = goal->y - GetPosition()->mY;
 
     mMoveStartPos.x = GetPosition()->mX + (x >> 1);
     mMoveStartPos.y = GetPosition()->mY + (y >> 1);
     mMoveStartPos.z = mWorldPosition.z;
     mArcHalfLength = ComputeApproxLength(x, y) >> 1;
-    mArcHeight = a2;
-    mMoveGoalPos.x = a1->x;
-    mMoveGoalPos.y = a1->y;
-    mMoveGoalPos.z = a1->z;
-    mMoveFrameCount = a3;
+    mArcHeight = arcHeight;
+    mMoveGoalPos.x = goal->x;
+    mMoveGoalPos.y = goal->y;
+    mMoveGoalPos.z = goal->z;
+    mMoveFrameCount = frames;
     mMoveFrames = 0;
-    mState = 0xc;
+    mState = SKY_ENEMY_STATE_ARC_MOVE;
 }
 
-void CSkyEnemyObject::StartMoveToPoint(Vec3 *a1, s32 a2) {
+void CSkyEnemyObject::StartMoveToPoint(Vec3 *goal, s32 frames) {
     mMoveStartPos.x = mWorldPosition.x;
     mMoveStartPos.y = mWorldPosition.y;
     mMoveStartPos.z = mWorldPosition.z;
-    mMoveGoalPos.x = a1->x;
-    mMoveGoalPos.y = a1->y;
-    mMoveGoalPos.z = a1->z;
-    mMoveFrameCount = a2;
+    mMoveGoalPos.x = goal->x;
+    mMoveGoalPos.y = goal->y;
+    mMoveGoalPos.z = goal->z;
+    mMoveFrameCount = frames;
     mMoveFrames = 0;
-    mState = 0xe;
+    mState = SKY_ENEMY_STATE_POINT_MOVE;
 }
 
-void CSkyEnemyObject::StartMoveAtAngle(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s64 v4;
-    s64 v5;
+void CSkyEnemyObject::StartMoveAtAngle(s32 angle, s32 frames) {
+    s32 distance;
+    s32 sin;
+    s32 cos;
+    s64 product;
+    s64 rounded;
 
     mMoveStartPos.x = mWorldPosition.x;
     mMoveStartPos.y = mWorldPosition.y;
     mMoveStartPos.z = mWorldPosition.z;
-    v1 = -mDepthSpeed * a2;
-    v2 = FX_SinCosTable_[(u16) a1 >> 4 << 1];
-    v3 = FX_SinCosTable_[((u16) a1 >> 4 << 1) + 1];
-    v4 = (s64) v1 * v3;
-    mMoveGoalPos.x = mMoveStartPos.x + FX_Mul(v1, v2);
-    v5 = (v4 + 0x800);
+    distance = -mDepthSpeed * frames;
+    sin = FX_SinCosTable_[(u16) angle >> 4 << 1];
+    cos = FX_SinCosTable_[((u16) angle >> 4 << 1) + 1];
+    product = (s64) distance * cos;
+    mMoveGoalPos.x = mMoveStartPos.x + FX_Mul(distance, sin);
+    rounded = (product + 0x800);
     mMoveGoalPos.y = mMoveStartPos.y;
-    mMoveGoalPos.z = mMoveStartPos.z + (s32) (v5 >> 12);
-    mMoveFrameCount = a2;
+    mMoveGoalPos.z = mMoveStartPos.z + (s32) (rounded >> 12);
+    mMoveFrameCount = frames;
     mMoveFrames = 0;
-    mState = 0xe;
+    mState = SKY_ENEMY_STATE_POINT_MOVE;
 }
 
 BOOL CSkyEnemyObject::IsHittingPlayer() {
-    CSkyContext *v1;
-    Vec2 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 sp0[4];
+    CSkyContext *context;
+    Vec2 *playerPos;
+    s32 offsetX;
+    s32 offsetY;
+    s32 angle;
+    s32 rotationX;
+    s32 rotationY;
+    s32 hitRange;
+    s32 matrix[4];
 
     if ((mFlags & 6) != 0) {
-        v1 = (CSkyContext *) (void *) gCurrentSkyContext;
-        if ((v1->mFlags & 0x80) != 0) {
-            v3 = v1->mPlayer.GetPosition();
-            v4 = v3->mX - mHitX;
-            v5 = v3->mY - mHitY;
-            v6 = mAngle - 0x4000 - mCamera->mAngles.z;
-            if (v6 != 0) {
-                func_02070dfc(sp0, FX_SinCosTable_[(u16) -v6 >> 4 << 1], FX_SinCosTable_[((u16) -v6 >> 4 << 1) + 1]);
-                v7 = sp0[0];
-                v8 = sp0[2];
-                v4 = FX_Mul(v7, v4) + FX_Mul(v8, v5);
+        context = (CSkyContext *) (void *) gCurrentSkyContext;
+        if ((context->mFlags & 0x80) != 0) {
+            playerPos = context->mPlayer.GetPosition();
+            offsetX = playerPos->mX - mHitX;
+            offsetY = playerPos->mY - mHitY;
+            angle = mAngle - 0x4000 - mCamera->mAngles.z;
+            if (angle != 0) {
+                func_02070dfc(matrix, FX_SinCosTable_[(u16) -angle >> 4 << 1],
+                              FX_SinCosTable_[((u16) -angle >> 4 << 1) + 1]);
+                rotationX = matrix[0];
+                rotationY = matrix[2];
+                offsetX = FX_Mul(rotationX, offsetX) + FX_Mul(rotationY, offsetY);
             }
-            v9 = mHitRadius + v1->mPlayer.mHitRadius;
-            if (-v9 < v4 && v4 < v9) {
+            hitRange = mHitRadius + context->mPlayer.mHitRadius;
+            if (-hitRange < offsetX && offsetX < hitRange) {
                 return TRUE;
             }
         }
@@ -960,116 +966,116 @@ BOOL CSkyEnemyObject::IsHittingPlayer() {
 }
 
 void CSkyEnemyObject::UpdateTargetAndMapBounds() {
-    CSkyContext *v1;
-    CSkyEnemyObject *v2;
-    Vec3 *v8;
-    s32 v9;
+    CSkyContext *context;
+    CSkyEnemyObject *target;
+    Vec3 *cameraTarget;
+    s32 distance;
 
-    if ((mFlags & 0x48002000) != 0) {
+    if ((mFlags & (SKY_ENEMY_HIDDEN | SKY_ENEMY_BEING_CAPTURED | SKY_ENEMY_UNTARGETABLE)) != 0) {
         return;
     }
-    v1 = (CSkyContext *) (void *) gCurrentSkyContext;
-    v2 = v1->mPlayer.mUnk_2bc;
-    if (v2 == this) {
-        v1->mPlayer.func_ov003_0210d978(this);
-        mFlags = mFlags & ~0x200000;
+    context = (CSkyContext *) (void *) gCurrentSkyContext;
+    target = context->mPlayer.mUnk_2bc;
+    if (target == this) {
+        context->mPlayer.func_ov003_0210d978(this);
+        mFlags = mFlags & ~SKY_ENEMY_TARGETED;
     }
-    Vec3 pos = mWorldPosition;
-    s32 z = pos.z;
-    s32 dir = FX_Atan2Idx(-(pos.x - mCamera->mPosition.x), -(z - mCamera->mPosition.z));
-    s32 v7 = (s16) ((s16) dir - mCamera->mAngles.y);
-    if (pos.x < -0x1100000 || pos.x > 0x1100000 || z < -0xcc0000 || z > 0xcc0000) {
-        mFlags = mFlags | 0x400000;
+    Vec3 position = mWorldPosition;
+    s32 depth = position.z;
+    s32 direction = FX_Atan2Idx(-(position.x - mCamera->mPosition.x), -(depth - mCamera->mPosition.z));
+    s32 angleDiff = (s16) ((s16) direction - mCamera->mAngles.y);
+    if (position.x < -0x1100000 || position.x > 0x1100000 || depth < -0xcc0000 || depth > 0xcc0000) {
+        mFlags = mFlags | SKY_ENEMY_LEFT_MAP;
         StartDropAway();
         return;
     }
-    v8 = mCamera->mTarget;
-    v9 = ComputeApproxLength(pos.x - v8->x, z - v8->z);
-    if (v7 < 0) {
-        v7 = -v7;
+    cameraTarget = mCamera->mTarget;
+    distance = ComputeApproxLength(position.x - cameraTarget->x, depth - cameraTarget->z);
+    if (angleDiff < 0) {
+        angleDiff = -angleDiff;
     }
-    if (v7 >= 0x4000 || v9 >= 0x10000) {
+    if (angleDiff >= 0x4000 || distance >= 0x10000) {
         return;
     }
-    if (v1->mPlayer.func_ov003_0210d938(this, v9) != 1) {
+    if (context->mPlayer.func_ov003_0210d938(this, distance) != 1) {
         return;
     }
-    if (v2 && v2 != this) {
-        v2->mFlags = v2->mFlags & ~0x200000;
+    if (target && target != this) {
+        target->mFlags = target->mFlags & ~SKY_ENEMY_TARGETED;
     }
-    mFlags = mFlags | 0x200000;
-    mState = 1;
+    mFlags = mFlags | SKY_ENEMY_TARGETED;
+    mState = SKY_ENEMY_STATE_IDLE;
 }
 
 void CSkyEnemyObject::UpdatePlayerNearSide() {
-    s32 v1;
-    Vec3 *v2;
-    s32 v3;
-    s32 v4;
-    CSkyContext *v5;
-    s16 v6;
-    struct Unkov003_021118c8Z b0;
+    s32 flags;
+    Vec3 *cameraTarget;
+    s32 offsetX;
+    s32 offsetZ;
+    CSkyContext *context;
+    s16 angleDiff;
+    struct Unkov003_021118c8Z position;
 
-    v1 = mFlags;
-    if ((v1 & 0x40000000) != 0) {
+    flags = mFlags;
+    if ((flags & SKY_ENEMY_HIDDEN) != 0) {
         return;
     }
-    if ((v1 & 0x8000000) != 0) {
+    if ((flags & SKY_ENEMY_BEING_CAPTURED) != 0) {
         return;
     }
-    b0 = *(Unkov003_021118c8Z *) &mWorldPosition;
-    v2 = mCamera->mTarget;
-    v3 = b0.mUnk_00[0] - v2->x;
-    v4 = b0.mUnk_00[2] - v2->z;
-    v5 = gCurrentSkyContext;
-    if (ComputeApproxLength(v3, v4) >= 0x60000) {
+    position = *(Unkov003_021118c8Z *) &mWorldPosition;
+    cameraTarget = mCamera->mTarget;
+    offsetX = position.mUnk_00[0] - cameraTarget->x;
+    offsetZ = position.mUnk_00[2] - cameraTarget->z;
+    context = gCurrentSkyContext;
+    if (ComputeApproxLength(offsetX, offsetZ) >= 0x60000) {
         return;
     }
-    v6 = (s16) FX_Atan2Idx(-v3, -v4) - mCamera->mAngles.y;
-    if (v6 > 0x4000) {
-        if (v5->mPlayer.mUnk_25c > 0) {
-            if (v5->mPlayer.mUnk_89c == 0) {
-                v5->mPlayer.mUnk_89c = 1;
+    angleDiff = (s16) FX_Atan2Idx(-offsetX, -offsetZ) - mCamera->mAngles.y;
+    if (angleDiff > 0x4000) {
+        if (context->mPlayer.mUnk_25c > 0) {
+            if (context->mPlayer.mUnk_89c == 0) {
+                context->mPlayer.mUnk_89c = 1;
             }
             return;
         }
-        v5->mPlayer.mUnk_89c = 0;
+        context->mPlayer.mUnk_89c = 0;
         return;
     }
-    if (v6 >= -0x4000) {
+    if (angleDiff >= -0x4000) {
         return;
     }
-    if (v5->mPlayer.mUnk_25c > 0) {
-        if (v5->mPlayer.mUnk_89c == 0) {
-            v5->mPlayer.mUnk_89c = 2;
+    if (context->mPlayer.mUnk_25c > 0) {
+        if (context->mPlayer.mUnk_89c == 0) {
+            context->mPlayer.mUnk_89c = 2;
         }
         return;
     }
-    v5->mPlayer.mUnk_89c = 0;
+    context->mPlayer.mUnk_89c = 0;
 }
 
-void CSkyEnemyObject::StartScriptFunction(void *a1) {
+void CSkyEnemyObject::StartScriptFunction(void *name) {
     MI_CpuFill8(mScriptFunctionName, 0, 0x20);
-    MI_CpuCopy8(a1, mScriptFunctionName, GetStringLength(a1));
-    mFlags = mFlags | 0x800000;
+    MI_CpuCopy8(name, mScriptFunctionName, GetStringLength(name));
+    mFlags = mFlags | SKY_ENEMY_HAS_SCRIPT;
     StartScript();
 }
 
 void CSkyEnemyObject::StartScript() {
-    CSkyContext *v1;
+    CSkyContext *context;
 
-    v1 = gCurrentSkyContext;
+    context = gCurrentSkyContext;
     mScriptRunner.Init(mScriptStack, 0x80);
     mScriptRunner.Reset();
-    mScriptRunner.StartNamedFunction(v1->mScriptPlayer.mUnk_00.GetScriptBlock(), mScriptFunctionName);
+    mScriptRunner.StartNamedFunction(context->mScriptPlayer.mUnk_00.GetScriptBlock(), mScriptFunctionName);
 }
 
-void CSkyEnemyObject::StartScaleChange(s32 a1, s32 a2) {
+void CSkyEnemyObject::StartScaleChange(s32 scale, s32 frames) {
     mScaleFrames = 0;
-    mScaleFrameCount = a2;
+    mScaleFrameCount = frames;
     mStartScale = mBaseScale;
-    mGoalScale = a1;
-    if (a2 != 0) {
+    mGoalScale = scale;
+    if (frames != 0) {
         return;
     }
     mScaleFrameCount = 1;
@@ -1077,86 +1083,86 @@ void CSkyEnemyObject::StartScaleChange(s32 a1, s32 a2) {
 }
 
 void CSkyEnemyObject::UpdateScaleChange() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    s32 frames;
+    s32 frameCount;
+    s32 scale;
+    s32 startScale;
+    s32 fixedScale;
+    s32 perspectiveScale;
 
     if (mScaleFrameCount == 0) {
         return;
     }
-    v1 = mScaleFrames + 1;
-    mScaleFrames = v1;
-    v2 = mScaleFrameCount;
-    if (v1 >= v2) {
-        v3 = mGoalScale;
+    frames = mScaleFrames + 1;
+    mScaleFrames = frames;
+    frameCount = mScaleFrameCount;
+    if (frames >= frameCount) {
+        scale = mGoalScale;
         mScaleFrameCount = 0;
     } else {
-        v4 = mStartScale;
-        v3 = v4 + v1 * (mGoalScale - v4) / v2;
+        startScale = mStartScale;
+        scale = startScale + frames * (mGoalScale - startScale) / frameCount;
     }
-    v5 = mFlags & SKY_ACTOR_FIXED_SCALE;
-    mBaseScale = v3;
-    if (v5 == 0) {
+    fixedScale = mFlags & SKY_ACTOR_FIXED_SCALE;
+    mBaseScale = scale;
+    if (fixedScale == 0) {
         if ((mFlags & SKY_ACTOR_IN_WORLD) == 0) {
-            v6 = GetPerspectiveScale(&mWorldPosition);
-            v3 = FX_Mul(v3, v6);
-            mScale = v3;
+            perspectiveScale = GetPerspectiveScale(&mWorldPosition);
+            scale = FX_Mul(scale, perspectiveScale);
+            mScale = scale;
         }
-        mDrawImp.mScaleX = v3;
-        mDrawImp.mScaleY = v3;
+        mDrawImp.mScaleX = scale;
+        mDrawImp.mScaleY = scale;
         return;
     }
-    mScale = v3;
-    mDrawImp.mScaleX = v3;
-    mDrawImp.mScaleY = v3;
+    mScale = scale;
+    mDrawImp.mScaleX = scale;
+    mDrawImp.mScaleY = scale;
 }
 
-void CSkyEnemyObject::StartAlphaChange(s32 a1, s32 a2) {
-    if (a1 < 0) {
-        a1 = 0;
-    } else if (a1 > 0x1f) {
-        a1 = 0x1f;
+void CSkyEnemyObject::StartAlphaChange(s32 alpha, s32 frames) {
+    if (alpha < 0) {
+        alpha = 0;
+    } else if (alpha > 0x1f) {
+        alpha = 0x1f;
     }
-    if (a2 == 0) {
-        mAlpha = a1;
+    if (frames == 0) {
+        mAlpha = alpha;
         return;
     }
     mAlphaFrames = 0;
-    mAlphaFrameCount = a2;
+    mAlphaFrameCount = frames;
     mStartAlpha = mAlpha;
-    mGoalAlpha = a1;
+    mGoalAlpha = alpha;
 }
 
 void CSkyEnemyObject::UpdateAlphaChange() {
-    s32 v1;
-    s32 v2;
-    s16 v3;
-    s32 v4;
+    s32 frameCount;
+    s32 frames;
+    s16 alpha;
+    s32 startAlpha;
 
     if (mAlphaFrameCount == 0) {
         return;
     }
     mAlphaFrames = mAlphaFrames + 1;
-    v1 = mAlphaFrameCount;
-    v2 = mAlphaFrames;
-    if (v2 >= v1) {
-        v3 = mGoalAlpha;
+    frameCount = mAlphaFrameCount;
+    frames = mAlphaFrames;
+    if (frames >= frameCount) {
+        alpha = mGoalAlpha;
         mAlphaFrameCount = 0;
     } else {
-        v4 = mStartAlpha;
-        v3 = v4 + v2 * (mGoalAlpha - v4) / v1;
+        startAlpha = mStartAlpha;
+        alpha = startAlpha + frames * (mGoalAlpha - startAlpha) / frameCount;
     }
-    mAlpha = v3;
+    mAlpha = alpha;
 }
 
 void CSkyEnemyObject::AddCapturePokemon() {
-    Vec2 p = *GetPosition();
+    Vec2 position = *GetPosition();
 
-    p.mY -= (gPokeParamTable.GetEntry(mPokemonId))->mBodyY << 0xc;
-    data_ov003_02126550.func_ov003_02116774(mPokemonId, -1, 0, 0, p);
+    position.mY -= (gPokeParamTable.GetEntry(mPokemonId))->mBodyY << 0xc;
+    data_ov003_02126550.func_ov003_02116774(mPokemonId, -1, 0, 0, position);
 }
 
 CSkyEnemyObject::~CSkyEnemyObject() {}

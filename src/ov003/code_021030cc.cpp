@@ -56,7 +56,7 @@ s32 StopSkyEnemySyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->mState = 1;
+        enemy->mState = SKY_ENEMY_STATE_IDLE;
     }
     return 0;
 }
@@ -66,7 +66,7 @@ s32 IsSkyEnemyBusySyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        return enemy->mState != 1;
+        return enemy->mState != SKY_ENEMY_STATE_IDLE;
     }
     return -1;
 }
@@ -114,7 +114,7 @@ s32 SetSkyEnemyPositionSyscall(struct UnkS32x7 *args) {
     if (enemy) {
         enemy->SetPositionXY(x, y);
         enemy->SetWorldPosition(enemy->MakeWorldPosition(x - 0x80000, 0x60000 - y, z));
-        flags = enemy->mFlags & ~0x40000000;
+        flags = enemy->mFlags & ~SKY_ENEMY_HIDDEN;
         enemy->mFlags = flags;
         if ((flags & (SKY_ACTOR_IN_WORLD | SKY_ACTOR_FIXED_SCALE)) == 0) {
             perspective = (s32) ((0xa646e000 / (s64) (s32) ((0xa646e000 >> 0xc) - z)));
@@ -197,9 +197,8 @@ BOOL IsSkyEnemyAnimEndedSyscall(s32 *args) {
 }
 
 s32 SpawnSkyEnemySyscall(UnkS32x7 *args) {
-    gCurrentSkyContext->mEnemyObjectManage->func_ov003_0210f810(args->mUnk_00, args->mUnk_04, args->mUnk_08 << 0xc,
-                                                                args->mUnk_0c << 0xc, args->mUnk_10 << 0xc,
-                                                                args->mUnk_14, -1);
+    gCurrentSkyContext->mEnemyObjectManage->SpawnEnemy(args->mUnk_00, args->mUnk_04, args->mUnk_08 << 0xc,
+                                                       args->mUnk_0c << 0xc, args->mUnk_10 << 0xc, args->mUnk_14, -1);
     return 0;
 }
 
@@ -216,7 +215,7 @@ s32 StartSkyEnemyScriptFunctionSyscall(SkyEnemyScriptSyscallArgs *args) {
 }
 
 s32 GetUpdatingSkyEnemyIdSyscall(void) {
-    return gCurrentSkyContext->mEnemyObjectManage->mUnk_14;
+    return gCurrentSkyContext->mEnemyObjectManage->mUpdatingEnemyId;
 }
 
 s32 EnableSkyEnemySyscall(s32 *args) {
@@ -256,7 +255,7 @@ s32 ResumeSkyEnemyScriptSyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->mFlags = enemy->mFlags | 0x10000000;
+        enemy->mFlags = enemy->mFlags | SKY_ENEMY_SCRIPT_RUNNING;
     }
     return 0;
 }
@@ -266,7 +265,7 @@ s32 SuspendSkyEnemyScriptSyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->mFlags = enemy->mFlags & ~0x10000000;
+        enemy->mFlags = enemy->mFlags & ~SKY_ENEMY_SCRIPT_RUNNING;
     }
     return 0;
 }
@@ -289,7 +288,7 @@ s32 SwitchSkyEnemyToScreenSyscall(s32 *args) {
     enemy = FindSkyEnemyObject(*args);
     if (enemy && (enemy->mFlags & SKY_ACTOR_IN_WORLD) != 0) {
         enemy->SwitchToScreenPosition();
-        enemy->mState = 1;
+        enemy->mState = SKY_ENEMY_STATE_IDLE;
     }
     return 0;
 }
@@ -306,7 +305,7 @@ s32 AddSkyEnemyCapturePokemonSyscall(UnkS32x3 *args) {
     guardState = args->mUnk_08;
     enemy = (FindSkyEnemyObject(enemyId));
     if (enemy) {
-        enemy->mFlags = enemy->mFlags | 0x8000000;
+        enemy->mFlags = enemy->mFlags | SKY_ENEMY_BEING_CAPTURED;
         screenPosition = (enemy->GetPosition());
         struct Vec2 position;
         position = *screenPosition;
@@ -426,7 +425,7 @@ s32 EnableSkyEnemyDepthDisplaySyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->mFlags = enemy->mFlags | 0x2000000;
+        enemy->mFlags = enemy->mFlags | SKY_ENEMY_DEPTH_DISPLAY;
     }
     return 0;
 }
@@ -462,7 +461,7 @@ s32 StopSkyEnemyBobSyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->mFlags = enemy->mFlags & ~0x180000;
+        enemy->mFlags = enemy->mFlags & ~(SKY_ENEMY_HEIGHT_MOTION | SKY_ENEMY_BOB_REPEATS);
     }
     return 0;
 }
@@ -508,7 +507,7 @@ BOOL func_ov003_021039a0(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        return (enemy->mFlags & 0x20000) == 0;
+        return (enemy->mFlags & SKY_ENEMY_BOB_CYCLE_DONE) == 0;
     }
     return FALSE;
 }
@@ -556,7 +555,7 @@ s32 EnableSkyEnemySwaySyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->mFlags = enemy->mFlags | 0x4000000;
+        enemy->mFlags = enemy->mFlags | SKY_ENEMY_SWAY;
     }
     return 0;
 }
@@ -566,7 +565,7 @@ s32 DisableSkyEnemySwaySyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->mFlags = enemy->mFlags & ~0x4000000;
+        enemy->mFlags = enemy->mFlags & ~SKY_ENEMY_SWAY;
         enemy->StartRotation(0, 0x3c);
     }
     return 0;
@@ -577,7 +576,7 @@ s32 ShowSkyEnemySyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->mFlags = enemy->mFlags & ~0x40000000;
+        enemy->mFlags = enemy->mFlags & ~SKY_ENEMY_HIDDEN;
     }
     return 0;
 }
@@ -587,7 +586,7 @@ s32 HideSkyEnemySyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->mFlags = enemy->mFlags | 0x40000000;
+        enemy->mFlags = enemy->mFlags | SKY_ENEMY_HIDDEN;
     }
     return 0;
 }
@@ -630,7 +629,7 @@ s32 PinSkyEnemyToScreenSyscall(s32 *args) {
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
         enemy->SwitchToScreenPosition();
-        enemy->mState = 1;
+        enemy->mState = SKY_ENEMY_STATE_IDLE;
         enemy->mFlags = (enemy->mFlags & ~SKY_ACTOR_CAMERA_ROLL) | SKY_ACTOR_FIXED_SCALE;
     }
     return 0;
@@ -690,9 +689,9 @@ s32 SetSkyEnemyViewPositionSyscall(struct UnkS32x7 *args) {
 }
 
 s32 SpawnSkyEnemyKindMaskSyscall(UnkS32x7 *args) {
-    gCurrentSkyContext->mEnemyObjectManage->func_ov003_0210f810(args->mUnk_00, args->mUnk_04, args->mUnk_08 << 0xc,
-                                                                args->mUnk_0c << 0xc, args->mUnk_10 << 0xc,
-                                                                args->mUnk_14, args->mUnk_18);
+    gCurrentSkyContext->mEnemyObjectManage->SpawnEnemy(args->mUnk_00, args->mUnk_04, args->mUnk_08 << 0xc,
+                                                       args->mUnk_0c << 0xc, args->mUnk_10 << 0xc, args->mUnk_14,
+                                                       args->mUnk_18);
     return 0;
 }
 
@@ -703,7 +702,7 @@ s32 SetSkyEnemySortKeySyscall(UnkS32x7 *args) {
     sortKey = args->mUnk_04;
     enemy = FindSkyEnemyObject(args->mUnk_00);
     if (enemy) {
-        enemy->mFlags = enemy->mFlags & ~0x2000000;
+        enemy->mFlags = enemy->mFlags & ~SKY_ENEMY_DEPTH_DISPLAY;
         enemy->mFixedSortKey = sortKey;
     }
     return 0;
@@ -714,7 +713,7 @@ s32 AttachSkyEffectsToEnemySyscall(s32 *args) {
 
     enemy = FindSkyEnemyObject(*args);
     if (enemy) {
-        enemy->mFlags = enemy->mFlags | 0x4000;
+        enemy->mFlags = enemy->mFlags | SKY_ENEMY_EFFECTS_ATTACHED;
     }
     return 0;
 }

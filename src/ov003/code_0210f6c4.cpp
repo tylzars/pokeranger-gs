@@ -46,48 +46,48 @@ CActor *CSkyEnemyObjectManage::CreateActor() {
     return new CSkyEnemyObject;
 }
 
-void CSkyEnemyObjectManage::func_ov003_0210f6e0(SkyCamera *a1) {
-    s32 v1;
-    u32 v2;
-    CSkyEnemyObject *v3;
+void CSkyEnemyObjectManage::InitEnemies(SkyCamera *camera) {
+    s32 polygonId;
+    u32 index;
+    CSkyEnemyObject *enemy;
 
-    if (mActors == 0) {
+    if (mActors == NULL) {
         return;
     }
-    v1 = 7;
-    v2 = 0;
-    for (; v2 < mCapacity; v2++) {
-        v3 = (CSkyEnemyObject *) AddActor(0, 1);
-        v3->Init(a1);
-        v3->mUsesFixedSortKey = 1;
-        v3->mFixedSortKey = 0xb00;
-        v3->mDrawImp.mPolygonId = v1;
-        v1++;
-        if (v1 >= 0x20) {
-            v1 = 7;
+    polygonId = 7;
+    index = 0;
+    for (; index < mCapacity; index++) {
+        enemy = (CSkyEnemyObject *) AddActor(NULL, 1);
+        enemy->Init(camera);
+        enemy->mUsesFixedSortKey = TRUE;
+        enemy->mFixedSortKey = 0xb00;
+        enemy->mDrawImp.mPolygonId = polygonId;
+        polygonId++;
+        if (polygonId >= 0x20) {
+            polygonId = 7;
         }
-        v3->mFlags |= SKY_ACTOR_CAMERA_ROLL;
-        v3->Disable();
-        v3->mUnk_08 = v2 | 0x10000000;
+        enemy->mFlags |= SKY_ACTOR_CAMERA_ROLL;
+        enemy->Disable();
+        enemy->mUnk_08 = index | 0x10000000;
     }
 }
 
-void CSkyEnemyObjectManage::UpdateActors(s32 a1) {
-    u32 v1;
-    CActor *v2;
-    CActor *v3;
+void CSkyEnemyObjectManage::UpdateActors(s32 frames) {
+    u32 index;
+    CActor *actor;
+    CActor *updatedActor;
 
     if (mActors) {
-        for (v1 = 0; v1 < mCapacity; v1++) {
-            v2 = mActors[v1];
-            if (v2 && v2->mEnabled) {
-                mUnk_14 = (u16) v2->mUnk_08;
-                v3 = mActors[v1];
-                v3->Update(1);
+        for (index = 0; index < mCapacity; index++) {
+            actor = mActors[index];
+            if (actor && actor->mEnabled) {
+                mUpdatingEnemyId = (u16) actor->mUnk_08;
+                updatedActor = mActors[index];
+                updatedActor->Update(1);
             }
         }
     }
-    mUnk_14 = -1;
+    mUpdatingEnemyId = -1;
 }
 
 static inline void func_ov003_0210f810_inline_b(CSkyEnemyObject *a0, struct UnkS32x3 a1) {
@@ -96,132 +96,136 @@ static inline void func_ov003_0210f810_inline_b(CSkyEnemyObject *a0, struct UnkS
     a0->mWorldPosition.z = a1.mUnk_08;
 }
 
-CSkyEnemyObject *CSkyEnemyObjectManage::func_ov003_0210f810(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    CSkyEnemyObject *v1;
-    CSkyContext *v2;
-    s32 v3;
-    struct UnkS32x3 *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct UnkS32x3 sp10;
-    struct UnkS32x3 sp4;
+CSkyEnemyObject *CSkyEnemyObjectManage::SpawnEnemy(s32 enemyId, s32 dataFileId, s32 x, s32 y, s32 z, s32 addPattern,
+                                                   s32 dataKindMask) {
+    CSkyEnemyObject *enemy;
+    CSkyContext *context;
+    s32 scaledZ;
+    struct UnkS32x3 *unused;
+    s32 viewDepth;
+    s32 baseScale;
+    s32 perspectiveScale;
+    s32 scale;
+    s32 appearViewDepth;
+    s32 appearBaseScale;
+    s32 appearPerspectiveScale;
+    s32 appearScale;
+    struct UnkS32x3 position;
+    struct UnkS32x3 unusedPosition;
 
-    v1 = (CSkyEnemyObject *) GetActor(a1);
-    if (v1) {
-        v2 = gCurrentSkyContext;
-        v1->RequestData(&v2->mActorDataManage, a2, a7, 5);
-        v1->mFlags = 0;
-        v1->mFlags = v1->mFlags | (SKY_ACTOR_CAMERA_ROLL | SKY_ACTOR_HAS_SHADOW) | 0x2000000;
-        v1->SetAnim(1, 0);
-        v1->Disable();
-        v1->mDepthSpeed = 0;
-        v1->mUnusedA00 = 0xb00;
-        if (v2->mMode == SKY_MODE_SKY) {
-            v3 = (a5 >> 0xc) * 0x1980;
-            sp10.mUnk_00 = a3 / 0x100 * 0x2200 - 0x1100000;
-            sp10.mUnk_04 = a4;
-            sp10.mUnk_08 = v3 / 0xc0 - 0xcc0 << 0xc;
+    enemy = (CSkyEnemyObject *) GetActor(enemyId);
+    if (enemy) {
+        context = gCurrentSkyContext;
+        enemy->RequestData(&context->mActorDataManage, dataFileId, dataKindMask, 5);
+        enemy->mFlags = 0;
+        enemy->mFlags = enemy->mFlags | (SKY_ACTOR_CAMERA_ROLL | SKY_ACTOR_HAS_SHADOW) | SKY_ENEMY_DEPTH_DISPLAY;
+        enemy->SetAnim(1, 0);
+        enemy->Disable();
+        enemy->mDepthSpeed = 0;
+        enemy->mUnusedA00 = 0xb00;
+        if (context->mMode == SKY_MODE_SKY) {
+            scaledZ = (z >> 0xc) * 0x1980;
+            position.mUnk_00 = x / 0x100 * 0x2200 - 0x1100000;
+            position.mUnk_04 = y;
+            position.mUnk_08 = scaledZ / 0xc0 - 0xcc0 << 0xc;
         } else {
-            v1->mShadow.mFlags = v1->mShadow.mFlags | 0x80000000;
-            v1->mFlags = v1->mFlags | SKY_ACTOR_DEPTH_FROM_Z;
-            sp10.mUnk_00 = a3 - 0x80000;
-            sp10.mUnk_04 = 0x60000 - a4;
-            sp10.mUnk_08 = -a5;
+            enemy->mShadow.mFlags = enemy->mShadow.mFlags | 0x80000000;
+            enemy->mFlags = enemy->mFlags | SKY_ACTOR_DEPTH_FROM_Z;
+            position.mUnk_00 = x - 0x80000;
+            position.mUnk_04 = 0x60000 - y;
+            position.mUnk_08 = -z;
         }
-        v1->mHomePos.x = sp10.mUnk_00;
-        v1->mHomePos.y = sp10.mUnk_04;
-        v1->mHomePos.z = sp10.mUnk_08;
-        func_ov003_0210f810_inline_b(v1, sp10);
-        v1->mViewDepth = v1->mCamera->GetViewDepth((Vec3 *) &sp10);
-        switch (a6) {
-            case 0:
-                v1->mFlags = v1->mFlags | SKY_ACTOR_IN_WORLD;
-                v1->mState = 8;
+        enemy->mHomePos.x = position.mUnk_00;
+        enemy->mHomePos.y = position.mUnk_04;
+        enemy->mHomePos.z = position.mUnk_08;
+        func_ov003_0210f810_inline_b(enemy, position);
+        enemy->mViewDepth = enemy->mCamera->GetViewDepth((Vec3 *) &position);
+        switch (addPattern) {
+            case SKY_ENEMY_ADD_FLY_DEPTH:
+                enemy->mFlags = enemy->mFlags | SKY_ACTOR_IN_WORLD;
+                enemy->mState = SKY_ENEMY_STATE_FLY_DEPTH;
                 break;
-            case 1:
-                v1->mUnusedA00 = 0xc00;
-                v1->mFlags = v1->mFlags | SKY_ACTOR_IN_WORLD;
-                v1->mState = 9;
-                v1->mFlags = (v1->mFlags & ~SKY_ACTOR_HAS_SHADOW) | 4;
-                v1->mHitRadius = 0x10000;
+            case SKY_ENEMY_ADD_FLY_DEPTH_HIT:
+                enemy->mUnusedA00 = 0xc00;
+                enemy->mFlags = enemy->mFlags | SKY_ACTOR_IN_WORLD;
+                enemy->mState = SKY_ENEMY_STATE_FLY_DEPTH_HIT;
+                enemy->mFlags = (enemy->mFlags & ~SKY_ACTOR_HAS_SHADOW) | 4;
+                enemy->mHitRadius = 0x10000;
                 break;
-            case 2:
-                v1->SetPositionXY(a3, a4);
-                if (a5 != 0) {
-                    v5 = a5 + (0xa646e000 >> 0xc);
-                    v6 = v1->mBaseScale;
-                    v7 = (0xa646e000 / (s64) v5);
-                    v8 = FX_Mul(v6, v7);
-                    v1->mScale = v8;
-                    v1->mDrawImp.mScaleX = v8;
-                    v1->mDrawImp.mScaleY = v8;
+            case SKY_ENEMY_ADD_ON_SCREEN:
+                enemy->SetPositionXY(x, y);
+                if (z != 0) {
+                    viewDepth = z + (0xa646e000 >> 0xc);
+                    baseScale = enemy->mBaseScale;
+                    perspectiveScale = (0xa646e000 / (s64) viewDepth);
+                    scale = FX_Mul(baseScale, perspectiveScale);
+                    enemy->mScale = scale;
+                    enemy->mDrawImp.mScaleX = scale;
+                    enemy->mDrawImp.mScaleY = scale;
                 }
-                v1->mState = 1;
+                enemy->mState = SKY_ENEMY_STATE_IDLE;
                 break;
-            case 3:
-                v1->SetPositionXY(a3, a4);
-                if (a5 != 0) {
-                    v9 = a5 + (0xa646e000 >> 0xc);
-                    v10 = v1->mBaseScale;
-                    v11 = (0xa646e000 / (s64) v9);
-                    v12 = FX_Mul(v10, v11);
-                    v1->mScale = v12;
-                    v1->mDrawImp.mScaleX = v12;
-                    v1->mDrawImp.mScaleY = v12;
+            case SKY_ENEMY_ADD_APPEAR:
+                enemy->SetPositionXY(x, y);
+                if (z != 0) {
+                    appearViewDepth = z + (0xa646e000 >> 0xc);
+                    appearBaseScale = enemy->mBaseScale;
+                    appearPerspectiveScale = (0xa646e000 / (s64) appearViewDepth);
+                    appearScale = FX_Mul(appearBaseScale, appearPerspectiveScale);
+                    enemy->mScale = appearScale;
+                    enemy->mDrawImp.mScaleX = appearScale;
+                    enemy->mDrawImp.mScaleY = appearScale;
                 }
-                v1->mFlags = v1->mFlags | 0x40000000;
-                v1->mState = 0xb;
+                enemy->mFlags = enemy->mFlags | SKY_ENEMY_HIDDEN;
+                enemy->mState = SKY_ENEMY_STATE_APPEAR_ON_ADD;
                 break;
-            case 4:
-                v1->mFlags = v1->mFlags | SKY_ACTOR_IN_WORLD;
-                v1->mState = 0;
+            case SKY_ENEMY_ADD_STILL:
+                enemy->mFlags = enemy->mFlags | SKY_ACTOR_IN_WORLD;
+                enemy->mState = 0;
                 break;
-            case 5:
-                v1->Enable();
-                v1->SetAnim(1, 0);
-                v1->mUnusedA00 = 0xc00;
-                v1->mFlags = 0;
-                v1->mFlags = v1->mFlags | (SKY_ACTOR_CAMERA_ROLL | SKY_ACTOR_HAS_SHADOW) | 0x43000000;
-                v1->mState = 0xd;
+            case SKY_ENEMY_ADD_POKE_PORT:
+                enemy->Enable();
+                enemy->SetAnim(1, 0);
+                enemy->mUnusedA00 = 0xc00;
+                enemy->mFlags = 0;
+                enemy->mFlags = enemy->mFlags | (SKY_ACTOR_CAMERA_ROLL | SKY_ACTOR_HAS_SHADOW) |
+                                (SKY_ENEMY_HIDDEN | SKY_ENEMY_DEPTH_DISPLAY | SKY_ENEMY_HAS_PLAYER_CHECKS);
+                enemy->mState = SKY_ENEMY_STATE_REAPPEAR;
                 break;
-            case 6:
-                v1->mFlags = v1->mFlags | SKY_ACTOR_IN_WORLD | 0x8000;
-                v1->mState = 0;
+            case SKY_ENEMY_ADD_STILL_WITH_EFFECTS:
+                enemy->mFlags = enemy->mFlags | SKY_ACTOR_IN_WORLD | SKY_ENEMY_ADDED_WITH_EFFECTS;
+                enemy->mState = 0;
                 break;
         }
     }
-    return v1;
+    return enemy;
 }
 
-void func_ov003_0210fb5c(CSkyEnemyObjectManage *a0) {
-    u32 v1 __attribute__((aligned(4)));
-    CSkyEnemyObject *v2;
+void RestoreCapturedSkyEnemies(CSkyEnemyObjectManage *manage) {
+    u32 index __attribute__((aligned(4)));
+    CSkyEnemyObject *enemy;
 
-    v1 = 0;
-    if (v1 >= a0->mCapacity) {
+    index = 0;
+    if (index >= manage->mCapacity) {
         return;
     }
     do {
-        v2 = (CSkyEnemyObject *) a0->mActors[v1];
-        if ((*(u32 *) &v2->mFlags & 0x8000000) != 0) {
-            v2->mFlags = (v2->mFlags | SKY_ACTOR_IN_WORLD | 0x42000000) & 0xc79fffff;
-            v2->mState = 0xd;
-            v2->mAlpha = 0x1f;
-            v2->Enable();
+        enemy = (CSkyEnemyObject *) manage->mActors[index];
+        if ((*(u32 *) &enemy->mFlags & SKY_ENEMY_BEING_CAPTURED) != 0) {
+            enemy->mFlags = (enemy->mFlags | SKY_ACTOR_IN_WORLD | SKY_ENEMY_HIDDEN | SKY_ENEMY_DEPTH_DISPLAY) &
+                            (~(SKY_ENEMY_PLAYER_CHECKS_ON | SKY_ENEMY_SCRIPT_RUNNING | SKY_ENEMY_BEING_CAPTURED |
+                               SKY_ENEMY_LEFT_MAP | SKY_ENEMY_TARGETED));
+            enemy->mState = SKY_ENEMY_STATE_REAPPEAR;
+            enemy->mAlpha = 0x1f;
+            enemy->Enable();
         }
-        if ((v2->mFlags & 0x4000) != 0) {
+        if ((enemy->mFlags & SKY_ENEMY_EFFECTS_ATTACHED) != 0) {
             gEnvEffectManage.SetEffectAlpha(0xfb, 0, 0);
             gEnvEffectManage.SetEffectAlpha(0xfc, 0, 0);
             gEnvEffectManage.SetEffectAlpha(0xfa, 0, 0);
         }
-        v1++;
-    } while (v1 < a0->mCapacity);
+        index++;
+    } while (index < manage->mCapacity);
 }
 
-CSkyEnemyObjectManage data_ov003_021263fc;
+CSkyEnemyObjectManage gSkyEnemyObjectManage;

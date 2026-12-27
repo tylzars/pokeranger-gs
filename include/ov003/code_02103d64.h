@@ -10,6 +10,68 @@
 
 struct Unk01ff8050B;
 struct SkyContextPlayerView;
+// CSkyEnemyObject.mState: nothing steps it
+#define SKY_ENEMY_STATE_IDLE 1
+// CSkyEnemyObject.mState: the player is capturing it
+#define SKY_ENEMY_STATE_BEING_CAPTURED 6
+// CSkyEnemyObject.mState: hands its Pokemon to the capture list on the next update
+#define SKY_ENEMY_STATE_ADD_CAPTURE 7
+// CSkyEnemyObject.mState: moves along z by mDepthSpeed
+#define SKY_ENEMY_STATE_FLY_DEPTH 8
+// CSkyEnemyObject.mState: the same, and can hit the player near z 0
+#define SKY_ENEMY_STATE_FLY_DEPTH_HIT 9
+// CSkyEnemyObject.mState: the move that StartScreenMove begins
+#define SKY_ENEMY_STATE_SCREEN_MOVE 0xa
+// CSkyEnemyObject.mState: appear effect of an enemy added hidden
+#define SKY_ENEMY_STATE_APPEAR_ON_ADD 0xb
+// CSkyEnemyObject.mState: move in an arc
+#define SKY_ENEMY_STATE_ARC_MOVE 0xc
+// CSkyEnemyObject.mState: waits to show again out of the camera view
+#define SKY_ENEMY_STATE_REAPPEAR 0xd
+// CSkyEnemyObject.mState: move to a world position
+#define SKY_ENEMY_STATE_POINT_MOVE 0xe
+// CSkyEnemyObject.mState: the drop that StartDropAway begins
+#define SKY_ENEMY_STATE_DROP_AWAY 0xf
+// CSkyEnemyObject.mState: appear effect on request
+#define SKY_ENEMY_STATE_APPEAR 0x10
+// CSkyEnemyObject.mFlags: Update and Draw return early until it can reappear
+#define SKY_ENEMY_AWAITING_REAPPEAR 0x1000
+// CSkyEnemyObject.mFlags: the player cannot target it
+#define SKY_ENEMY_UNTARGETABLE 0x2000
+// CSkyEnemyObject.mFlags: the attached effects are turned on
+#define SKY_ENEMY_EFFECTS_ATTACHED 0x4000
+// CSkyEnemyObject.mFlags: added by the pattern SKY_ENEMY_ADD_STILL_WITH_EFFECTS
+#define SKY_ENEMY_ADDED_WITH_EFFECTS 0x8000
+// CSkyEnemyObject.mFlags: a repeating bob has finished a cycle; cleared at the end of the next first half
+#define SKY_ENEMY_BOB_CYCLE_DONE 0x20000
+// CSkyEnemyObject.mFlags: the bob follows a cosine wave
+#define SKY_ENEMY_BOB_WAVE 0x40000
+// CSkyEnemyObject.mFlags: the bob repeats
+#define SKY_ENEMY_BOB_REPEATS 0x80000
+// CSkyEnemyObject.mFlags: UpdateBaseHeight drives the base height
+#define SKY_ENEMY_HEIGHT_MOTION 0x100000
+// CSkyEnemyObject.mFlags: it is the player's target
+#define SKY_ENEMY_TARGETED 0x200000
+// CSkyEnemyObject.mFlags: it has left the map bounds
+#define SKY_ENEMY_LEFT_MAP 0x400000
+// CSkyEnemyObject.mFlags: it has a script function to start
+#define SKY_ENEMY_HAS_SCRIPT 0x800000
+// CSkyEnemyObject.mFlags: the map bounds and player checks apply to it
+#define SKY_ENEMY_HAS_PLAYER_CHECKS 0x1000000
+// CSkyEnemyObject.mFlags: sorted and faded by its flat depth
+#define SKY_ENEMY_DEPTH_DISPLAY 0x2000000
+// CSkyEnemyObject.mFlags: sways
+#define SKY_ENEMY_SWAY 0x4000000
+// CSkyEnemyObject.mFlags: the player is capturing it
+#define SKY_ENEMY_BEING_CAPTURED 0x8000000
+// CSkyEnemyObject.mFlags: its script runs
+#define SKY_ENEMY_SCRIPT_RUNNING 0x10000000
+// CSkyEnemyObject.mFlags: the map bounds and player checks are on for now
+#define SKY_ENEMY_PLAYER_CHECKS_ON 0x20000000
+// CSkyEnemyObject.mFlags: not drawn
+#define SKY_ENEMY_HIDDEN 0x40000000
+// CSkyEnemyObject.mFlags: the icon is shown
+#define SKY_ENEMY_ICON_SHOWN 0x80000000
 
 class CSkyEnemyObject : public CSkyActor {
 public:
