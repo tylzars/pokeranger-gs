@@ -50,7 +50,7 @@ struct Unkov027_020da9fc {
     /* 10 */ s32 mBody;
 };
 
-s32 StartLinkByRole(void);
+void StartLinkByRole(void);
 void DisconnectLinkChildrenCallback(struct WirelessMessage *a0);
 void StartLinkMPCallback(struct WirelessMessage *a0);
 void ReceiveLinkReply(struct WirelessMessage *a0);

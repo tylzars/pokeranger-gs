@@ -18,25 +18,29 @@
 #include "code_020da840.h"
 #include "ov027/code_020d8ad8.h"
 
-s32 StartLinkByRole(void) {
+void StartLinkByRole(void) {
     s32 v1;
 
     v1 = GetWirelessRole();
     switch (v1) {
         default:
-            return v1;
+            return;
         case 2:
             if (InitLinkChannelSearch() != 0 && RequestLinkMeasureChannel(TakeNextLinkChannel()) != 0) {
                 GetChildTable()->mUnk_0c = 1;
-                return (s32) SetWirelessState(3);
+                SetWirelessState(3);
+                return;
             }
-            return ResetLinkOnError();
+            ResetLinkOnError();
+            return;
         case 1:
             InitLinkScanParam();
             if (RequestLinkStartScan() == 0) {
-                return ResetLinkOnError();
+                ResetLinkOnError();
+                return;
             }
-            return (s32) SetWirelessState(3);
+            SetWirelessState(3);
+            return;
     }
 }
 

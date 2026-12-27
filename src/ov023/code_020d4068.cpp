@@ -31,22 +31,20 @@ CWaterShotObjectManage::CWaterShotObjectManage() {
     mUnk_178 = 0;
 }
 
-s32 CWaterShotObjectManage::func_ov023_020d40b8() {
-    s32 v1;
+void CWaterShotObjectManage::func_ov023_020d40b8() {
     u32 v2;
     u32 v3;
     CActorEffect *v5;
     CActorEffect *v7;
     u32 v8;
 
-    v1 = (s32) mUnk_08;
-    if (v1 == 0) {
-        return v1;
+    if (mUnk_08 == 0) {
+        return;
     }
     v2 = mUnk_04;
     v3 = 0;
     if (v3 >= v2) {
-        return v2;
+        return;
     }
     do {
         if (v3 == 0) {
@@ -65,7 +63,6 @@ s32 CWaterShotObjectManage::func_ov023_020d40b8() {
         mUnk_0c = mUnk_0c + 1;
         v8 = mUnk_04;
     } while (v3 < v8);
-    return v8;
 }
 
 struct Unkov023_020d4d58 {

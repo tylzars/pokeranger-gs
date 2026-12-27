@@ -545,21 +545,19 @@ CActor *CDemoObjectManage::func_v8() {
     return new CDemoObject;
 }
 
-s32 CDemoObjectManage::func_ov028_020d3e2c() {
-    s32 v1;
+void CDemoObjectManage::func_ov028_020d3e2c() {
     u32 v2;
     u32 v3;
     CDemoObject *v4;
     u32 v5;
 
-    v1 = (s32) mUnk_08;
-    if (v1 == 0) {
-        return v1;
+    if (mUnk_08 == 0) {
+        return;
     }
     v2 = mUnk_04;
     v3 = 0;
     if (v3 >= v2) {
-        return v2;
+        return;
     }
     do {
         v4 = (CDemoObject *) func_02012934(0, 1);
@@ -572,7 +570,6 @@ s32 CDemoObjectManage::func_ov028_020d3e2c() {
         v5 = mUnk_04;
         v3++;
     } while (v3 < v5);
-    return v5;
 }
 
 void CDemoObjectManage::func_v6(s32 a1) {

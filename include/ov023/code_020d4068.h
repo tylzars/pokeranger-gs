@@ -33,7 +33,7 @@ class CWaterShotObjectManage : public CActorManage {
 public:
     CWaterShotObjectManage();
     virtual ~CWaterShotObjectManage() {}
-    s32 func_ov023_020d40b8();
+    void func_ov023_020d40b8();
     CActor *func_ov023_020d4184(s32 a1);
     void func_ov023_020d449c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
     void func_ov023_020d4574(s32 a1, s32 a2, struct Unk020031ac *a3);
