@@ -34,22 +34,21 @@ public:
 
     void func_ov025_020d1a34_inline(const Unk020031ac *a1) {
         mUnk_00 = 1;
-        mUnk_14 = a1->mUnk_00;
-        mUnk_18 = a1->mUnk_04;
+        mUnk_14.mUnk_00 = a1->mUnk_00;
+        mUnk_14.mUnk_04 = a1->mUnk_04;
     }
 
     void CFieldPartyNpc_func_v2_inline(s32 a1, s32 a2) {
         mUnk_00 = 1;
-        mUnk_14 = a1;
-        mUnk_18 = a2;
+        mUnk_14.mUnk_00 = a1;
+        mUnk_14.mUnk_04 = a2;
     }
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ Unk020031ac mUnk_04;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 14 */ struct Unk020031ac mUnk_14;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;

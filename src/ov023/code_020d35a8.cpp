@@ -106,14 +106,14 @@ void CWaterEnemyObject::func_ov023_020d395c() {
     Unk020031ac p = *func_v11();
     p.mUnk_00 += mUnk_1f0;
     mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14 = p.mUnk_00;
-    mUnk_b0.mUnk_18 = p.mUnk_04;
+    mUnk_b0.mUnk_14.mUnk_00 = p.mUnk_00;
+    mUnk_b0.mUnk_14.mUnk_04 = p.mUnk_04;
 }
 
 static inline void s3a60(CWaterEnemyObject *a0, s32 x, s32 y) {
     a0->mUnk_b0.mUnk_00 = 1;
-    a0->mUnk_b0.mUnk_14 = x;
-    a0->mUnk_b0.mUnk_18 = y;
+    a0->mUnk_b0.mUnk_14.mUnk_00 = x;
+    a0->mUnk_b0.mUnk_14.mUnk_04 = y;
 }
 void CWaterEnemyObject::func_ov023_020d39c4() {
     s32 v9;
@@ -146,8 +146,8 @@ void CWaterEnemyObject::func_ov023_020d39c4() {
     v8 = w.mUnk_00;
     mUnk_b0.mUnk_00 = 1;
     v9 = w.mUnk_04;
-    mUnk_b0.mUnk_14 = v8;
-    mUnk_b0.mUnk_18 = v9;
+    mUnk_b0.mUnk_14.mUnk_00 = v8;
+    mUnk_b0.mUnk_14.mUnk_04 = v9;
 }
 
 void CWaterEnemyObject::func_ov023_020d3a60() {
@@ -223,7 +223,7 @@ void CWaterEnemyObject::func_ov023_020d3ccc() {
     s32 v2;
 
     v1 = func_v11()->mUnk_00;
-    v2 = mUnk_b0.mUnk_14;
+    v2 = mUnk_b0.mUnk_14.mUnk_00;
     if (v1 == v2) {
         return;
     }

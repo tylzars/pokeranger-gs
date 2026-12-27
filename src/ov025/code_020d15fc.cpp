@@ -105,8 +105,8 @@ struct Unkov025_020d18c8Y {
 
 static inline void Unk020d18c8_SetPosition(CDoubleScreenObject *a0, s32 x, s32 y) {
     a0->mUnk_b0.mUnk_00 = 1;
-    a0->mUnk_b0.mUnk_14 = x;
-    a0->mUnk_b0.mUnk_18 = y;
+    a0->mUnk_b0.mUnk_14.mUnk_00 = x;
+    a0->mUnk_b0.mUnk_14.mUnk_04 = y;
 }
 
 void CDoubleScreenObject::func_ov025_020d18c8() {

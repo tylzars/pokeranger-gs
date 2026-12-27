@@ -153,8 +153,8 @@ static inline s32 abs0210026c(s32 a) {
 }
 inline void CFieldPlayer::func_ov002_0210026c_set(s32 a1, s32 a2) {
     mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14 = a1;
-    mUnk_b0.mUnk_18 = a2;
+    mUnk_b0.mUnk_14.mUnk_00 = a1;
+    mUnk_b0.mUnk_14.mUnk_04 = a2;
 }
 
 void CFieldPlayer::func_ov002_0210026c(UnkStruct_020f8854 *a1, Unk020031ac *a2, s32 a3, s32 a4, s32 a5) {

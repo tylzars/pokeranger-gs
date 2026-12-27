@@ -198,8 +198,8 @@ void CWaterShotObject::func_ov023_020d4798() {
         v3 = mUnk_284.mUnk_04 + (s32) ((v10 / v6));
     }
     mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14 = v2;
-    mUnk_b0.mUnk_18 = v3;
+    mUnk_b0.mUnk_14.mUnk_00 = v2;
+    mUnk_b0.mUnk_14.mUnk_04 = v3;
 }
 
 void CWaterShotObject::func_ov023_020d48bc() {

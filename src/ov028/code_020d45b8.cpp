@@ -109,8 +109,8 @@ void CDemoObject::func_v2(s32 a1) {
 
 static inline void CDemoObject_SetPosition(CDemoObject *a, s32 x, s32 y) {
     a->mUnk_b0.mUnk_00 = 1;
-    a->mUnk_b0.mUnk_14 = x;
-    a->mUnk_b0.mUnk_18 = y;
+    a->mUnk_b0.mUnk_14.mUnk_00 = x;
+    a->mUnk_b0.mUnk_14.mUnk_04 = y;
 }
 
 void CDemoObject::func_ov028_020d48e4() {
@@ -174,8 +174,8 @@ void CDemoObject::func_ov028_020d4a50() {
         pos.mUnk_04 += MUL_FIXED12_ROUNDED(mUnk_1dc, FX_SinCosTable_[idx]);
     }
     mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14 = pos.mUnk_00;
-    mUnk_b0.mUnk_18 = pos.mUnk_04;
+    mUnk_b0.mUnk_14.mUnk_00 = pos.mUnk_00;
+    mUnk_b0.mUnk_14.mUnk_04 = pos.mUnk_04;
 }
 
 void CDemoObject::func_ov028_020d4b58() {
@@ -185,8 +185,8 @@ void CDemoObject::func_ov028_020d4b58() {
     v.mUnk_00 = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_220, FX_SinCosTable_[(mUnk_228 >> 4) << 1]);
     v.mUnk_04 += mUnk_1dc;
     mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14 = v.mUnk_00;
-    mUnk_b0.mUnk_18 = v.mUnk_04;
+    mUnk_b0.mUnk_14.mUnk_00 = v.mUnk_00;
+    mUnk_b0.mUnk_14.mUnk_04 = v.mUnk_04;
 }
 
 void CDemoObject::func_v3() {
@@ -397,8 +397,8 @@ void CDemoObject::func_ov028_020d5000() {
 
 static inline void Unk_SetPos(CActor *o, s32 x, s32 y) {
     o->mUnk_b0.mUnk_00 = 1;
-    o->mUnk_b0.mUnk_14 = x;
-    o->mUnk_b0.mUnk_18 = y;
+    o->mUnk_b0.mUnk_14.mUnk_00 = x;
+    o->mUnk_b0.mUnk_14.mUnk_04 = y;
 }
 static inline s32 Unk_Sin(u16 a) {
     return (FX_SinCosTable_)[(a >> 4) * 2];

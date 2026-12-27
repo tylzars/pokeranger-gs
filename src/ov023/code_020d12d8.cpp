@@ -317,8 +317,8 @@ s32 func_ov023_020d17fc(UnkS32x3 *a0) {
     if (v3) {
         v3->func_v9(v1, v2);
         v3->mUnk_b0.mUnk_00 = 1;
-        v3->mUnk_b0.mUnk_14 = v1;
-        v3->mUnk_b0.mUnk_18 = v2;
+        v3->mUnk_b0.mUnk_14.mUnk_00 = v1;
+        v3->mUnk_b0.mUnk_14.mUnk_04 = v2;
     }
     return 0;
 }

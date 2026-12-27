@@ -1063,7 +1063,7 @@ s32 CFieldTargetClearState::func_ov002_020dd998() {
     for (v4 = 0; v4 < mUnk_74; v4++) {
         CFieldPokemon *v6 = mUnk_78[v4];
         if (v6) {
-            struct Unk020031ac pos = *(Unk020031ac *) &v6->mUnk_b0.mUnk_14;
+            struct Unk020031ac pos = v6->mUnk_b0.mUnk_14;
             struct Unk020031ac *home = v6->func_v11();
             struct Unk020031acB to(home);
             struct Unk020031ac d;

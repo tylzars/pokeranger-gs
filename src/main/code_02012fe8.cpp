@@ -298,8 +298,8 @@ void UnkStruct_020139a0::func_02013760() {
     mUnk_04.mUnk_04 = 0;
     mUnk_0c = 0;
     mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_18 = 0;
+    mUnk_14.mUnk_00 = 0;
+    mUnk_14.mUnk_04 = 0;
     mUnk_1c = 0;
     mUnk_20 = 0;
     mUnk_38 = 0;
@@ -327,13 +327,13 @@ void UnkStruct_020139a0::func_02013794(s32 a1) {
     }
     switch (mUnk_00) {
         case 1:
-            mUnk_04.mUnk_00 = mUnk_14;
-            mUnk_04.mUnk_04 = mUnk_18;
+            mUnk_04.mUnk_00 = mUnk_14.mUnk_00;
+            mUnk_04.mUnk_04 = mUnk_14.mUnk_04;
             mUnk_00 = 0;
             break;
         case 2:
-            mUnk_04.mUnk_00 = LerpClamped(mUnk_0c, mUnk_14, mUnk_3c, mUnk_38);
-            mUnk_04.mUnk_04 = LerpClamped(mUnk_10, mUnk_18, mUnk_3c, mUnk_38);
+            mUnk_04.mUnk_00 = LerpClamped(mUnk_0c, mUnk_14.mUnk_00, mUnk_3c, mUnk_38);
+            mUnk_04.mUnk_04 = LerpClamped(mUnk_10, mUnk_14.mUnk_04, mUnk_3c, mUnk_38);
             break;
         case 3:
             mUnk_04.mUnk_00 += mUnk_1c * a1;
@@ -357,8 +357,8 @@ void UnkStruct_020139a0::func_020139a0(Unk020031ac *a1, s32 a2) {
     mUnk_00 = 2;
     mUnk_0c = mUnk_04.mUnk_00;
     mUnk_10 = mUnk_04.mUnk_04;
-    mUnk_14 = a1->mUnk_00;
-    mUnk_18 = a1->mUnk_04;
+    mUnk_14.mUnk_00 = a1->mUnk_00;
+    mUnk_14.mUnk_04 = a1->mUnk_04;
     mUnk_38 = a2;
     mUnk_3c = 0;
 }
@@ -373,17 +373,17 @@ void UnkStruct_020139a0::func_020139d8(Unk020031ac *a1, s32 a2) {
     mUnk_00 = 2;
     mUnk_0c = mUnk_04.mUnk_00;
     mUnk_10 = mUnk_04.mUnk_04;
-    mUnk_14 = a1->mUnk_00;
-    mUnk_18 = a1->mUnk_04;
-    v2 = ((((s64) func_02003108(mUnk_14 - mUnk_0c, mUnk_18 - mUnk_10) << 0xc) / a2));
+    mUnk_14.mUnk_00 = a1->mUnk_00;
+    mUnk_14.mUnk_04 = a1->mUnk_04;
+    v2 = ((((s64) func_02003108(mUnk_14.mUnk_00 - mUnk_0c, mUnk_14.mUnk_04 - mUnk_10) << 0xc) / a2));
     if (v2 >= 0x1000) {
         mUnk_38 = v2 >> 0xc;
         mUnk_3c = 0;
         return;
     }
     mUnk_00 = 1;
-    mUnk_14 = a1->mUnk_00;
-    mUnk_18 = a1->mUnk_04;
+    mUnk_14.mUnk_00 = a1->mUnk_00;
+    mUnk_14.mUnk_04 = a1->mUnk_04;
 }
 
 void UnkStruct_020139a0::func_02013a88(u16 a1, s32 a2) {

@@ -163,8 +163,8 @@ void CTutorialObject::func_02063f00() {
     v14 += MUL_FIXED12_ROUNDED(v10, v7) + MUL_FIXED12_ROUNDED(v11, v8);
     v15 += MUL_FIXED12_ROUNDED(v12, v7) + MUL_FIXED12_ROUNDED(v13, v8);
     mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14 = v14;
-    mUnk_b0.mUnk_18 = v15;
+    mUnk_b0.mUnk_14.mUnk_00 = v14;
+    mUnk_b0.mUnk_14.mUnk_04 = v15;
     v16 = mUnk_284;
     if (mUnk_280 >= v16) {
         mUnk_280 = v16;
@@ -193,14 +193,14 @@ void CTutorialObject::func_02064068(struct Unk020031ac *a1, s32 a2, s32 a3) {
     v5 = v3->mUnk_04;
     v4 = v3->mUnk_00;
     mUnk_b0.mUnk_00 = 1;
-    mUnk_b0.mUnk_14 = v4;
-    mUnk_b0.mUnk_18 = v5;
+    mUnk_b0.mUnk_14.mUnk_00 = v4;
+    mUnk_b0.mUnk_14.mUnk_04 = v5;
 }
 
 static inline void SetTarget(CTutorialObject *a0, s32 x, s32 y) {
     a0->mUnk_b0.mUnk_00 = 1;
-    a0->mUnk_b0.mUnk_14 = x;
-    a0->mUnk_b0.mUnk_18 = y;
+    a0->mUnk_b0.mUnk_14.mUnk_00 = x;
+    a0->mUnk_b0.mUnk_14.mUnk_04 = y;
 }
 
 static inline s32 SinIdx(u16 angle) {

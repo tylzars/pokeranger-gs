@@ -132,8 +132,8 @@ static inline s32 func_ov023_020d69ec_distance(const struct Unk020031ac *a, cons
 
 static inline void func_ov023_020d69ec_setPosition(CWaterPlayer *a0, s32 x, s32 y) {
     a0->mUnk_b0.mUnk_00 = 1;
-    a0->mUnk_b0.mUnk_14 = x;
-    a0->mUnk_b0.mUnk_18 = y;
+    a0->mUnk_b0.mUnk_14.mUnk_00 = x;
+    a0->mUnk_b0.mUnk_14.mUnk_04 = y;
 }
 
 void CWaterPlayer::func_ov023_020d69ec(struct Unk020031ac *a1) {
@@ -263,8 +263,8 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         v7 = mUnk_738;
         v8 = func_v11()->mUnk_00;
         mUnk_b0.mUnk_00 = 1;
-        mUnk_b0.mUnk_14 = v8;
-        mUnk_b0.mUnk_18 = v7;
+        mUnk_b0.mUnk_14.mUnk_00 = v8;
+        mUnk_b0.mUnk_14.mUnk_04 = v7;
     } else {
         v9 = v2 << 0xe;
         v10 = FX_CosIdx((u16) (v9 / 0x14));
@@ -274,15 +274,15 @@ s32 CWaterPlayer::func_ov023_020d6a74() {
         v14 = mUnk_738 + (mUnk_718);
         v15 = func_v11()->mUnk_00;
         mUnk_b0.mUnk_00 = 1;
-        mUnk_b0.mUnk_14 = v15;
-        mUnk_b0.mUnk_18 = v14;
+        mUnk_b0.mUnk_14.mUnk_00 = v15;
+        mUnk_b0.mUnk_14.mUnk_04 = v14;
     }
     return v1;
 }
 
 void CWaterPlayer::func_ov023_020d6c0c() {
     Unk020031ac v1 = *func_v11();
-    Unk020031ac v2 = *(Unk020031ac *) &mUnk_b0.mUnk_14;
+    Unk020031ac v2 = mUnk_b0.mUnk_14;
     if (data_ov023_020d9470.mUnk_1860 != 0) {
         if (v2.mUnk_00 > v1.mUnk_00) {
             func_02010968(0xe000);

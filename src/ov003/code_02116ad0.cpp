@@ -148,11 +148,10 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
         s32 y = to.mUnk_04;
         s32 x = to.mUnk_00;
         mUnk_b0.mUnk_00 = 1;
-        mUnk_b0.mUnk_14 = x;
-        mUnk_b0.mUnk_18 = y;
+        mUnk_b0.mUnk_14.mUnk_00 = x;
+        mUnk_b0.mUnk_14.mUnk_04 = y;
     } else {
         func_v10(&to);
     }
     func_02010a04(0, 0);
 }
-

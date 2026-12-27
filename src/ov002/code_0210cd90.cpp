@@ -538,13 +538,13 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
             break;
         case 3:
             v2->mUnk_08 = v1->mUnk_124;
-            v2->mUnk_04[0] = v1->mUnk_b0.mUnk_14 >> 0xc;
-            v2->mUnk_04[1] = v1->mUnk_b0.mUnk_18 >> 0xc;
+            v2->mUnk_04[0] = v1->mUnk_b0.mUnk_14.mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->mUnk_b0.mUnk_14.mUnk_04 >> 0xc;
             break;
         case 1:
             v2->mUnk_08 = v1->mUnk_124;
-            v2->mUnk_04[0] = v1->mUnk_b0.mUnk_14 >> 0xc;
-            v2->mUnk_04[1] = v1->mUnk_b0.mUnk_18 >> 0xc;
+            v2->mUnk_04[0] = v1->mUnk_b0.mUnk_14.mUnk_00 >> 0xc;
+            v2->mUnk_04[1] = v1->mUnk_b0.mUnk_14.mUnk_04 >> 0xc;
             break;
         case 0xa:
             v2->mUnk_08 = v1->mUnk_124;
@@ -564,8 +564,8 @@ void CCommuContext::func_v42(CCommuDataManager *a1, s32 a2) {
         case 8:
         default:
             v2->mUnk_08 = v1->mUnk_124;
-            data_020b874c_inline3(a2)->mUnk_04[0] = v1->mUnk_b0.mUnk_14 >> 0xc;
-            data_020b874c_inline3(a2)->mUnk_04[1] = v1->mUnk_b0.mUnk_18 >> 0xc;
+            data_020b874c_inline3(a2)->mUnk_04[0] = v1->mUnk_b0.mUnk_14.mUnk_00 >> 0xc;
+            data_020b874c_inline3(a2)->mUnk_04[1] = v1->mUnk_b0.mUnk_14.mUnk_04 >> 0xc;
             break;
     }
     for (u8 i = 0; i < 4; i++) {
