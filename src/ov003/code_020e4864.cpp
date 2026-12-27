@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "registers.h"
 #include "ov003/code_020e4864.h"
 #include "main/code_02000b98.h"
 #include "main/code_02008470.h"
@@ -1056,10 +1057,10 @@ void func_ov003_020e60dc(s32 a0) {
 s32 CCaptureStylerLine::func_v2(s32 a1, struct Unk020031ac *a2) {
     s32 v1;
 
-    *(volatile s32 *) 0x4000450 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000470 = a1 + 1;
+    reg_G3_MTX_RESTORE = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_TRANS = a1 + 1;
     if (mUnk_48 == 0) {
         v1 = CLineBase::mUnk_08 - 1;
         if (v1 <= 1) {

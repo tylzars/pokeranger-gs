@@ -1,4 +1,5 @@
 #include "ov002/code_02115438.h"
+#include "registers.h"
 #include "main/code_02041f14.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0201cfa4.h"
@@ -123,16 +124,16 @@ void CReleaseScene::InitGraphics() {
     data_020aa7a0.func_02009dd0(7);
     data_020aa7a0.func_02009de4(0x40);
     GX_SetBankForBG(8);
-    *(vu16 *) 0x400000a = (*(vu16 *) 0x400000a & 0x43) | 0x600;
+    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x600;
     GX_SetBankForOBJ(0x10);
     GX_SetOBJVRamModeChar(0x10);
     GX_SetVisiblePlane(0x3);
     G2x_SetBlendAlpha_((vu16 *) 0x4000050, 0, 0, 0, 0);
     G3X_SetClearColor(0x7e10, 0x1f, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    *(vu16 *) 0x4000008 = (*(vu16 *) 0x4000008 & ~3) | 1;
-    *(vu16 *) 0x400000a = *(vu16 *) 0x400000a & ~3;
-    *(vu16 *) 0x4000304 = *(vu16 *) 0x4000304 & ~0x8000;
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
+    reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     data_020ab4a0.func_0200ce64();
     data_020b4da4.Init(1, 1, 1);
     data_020aa7a0.func_02009db0();

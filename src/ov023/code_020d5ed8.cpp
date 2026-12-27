@@ -1,4 +1,5 @@
 #include "ov023/code_020d59f4.h"
+#include "registers.h"
 #include "code_020793dc.h"
 #include "main/code_02000b98.h"
 #include "main/code_02004774.h"
@@ -149,19 +150,18 @@ void Unkov023_020d5ed8::func_ov023_020d6160(s32 a1, s32 a2, s32 a3) {
     v3 = func_ov023_020d63d4(data_ov023_020d8884, v2->mUnk_00, v2->mUnk_02);
     switch (a1) {
         case 1:
-            *(vu16 *) 0x400000a =
-                (*(vu16 *) 0x400000a & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x200 | (mUnk_c9c << 2) | 0x2000;
+            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x200 | (mUnk_c9c << 2) | 0x2000;
             break;
         case 2:
-            *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x400 | (mUnk_c9c << 2);
+            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x400 | (mUnk_c9c << 2);
             break;
         case 3:
-            *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x600 | (mUnk_c9c << 2);
+            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | (v3 << 0xe) | (v1 << 7) | 0x600 | (mUnk_c9c << 2);
             break;
         case 0x13:
-            *(vu16 *) 0x400000e = (*(vu16 *) 0x400000e & 0x43) |
-                                  (func_ov023_020d63d4(data_ov023_020d889c, v2->mUnk_00, v2->mUnk_02) << 0xe) | 0x600 |
-                                  (mUnk_c9c << 2);
+            reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) |
+                            (func_ov023_020d63d4(data_ov023_020d889c, v2->mUnk_00, v2->mUnk_02) << 0xe) | 0x600 |
+                            (mUnk_c9c << 2);
             break;
     }
     mUnk_c9c = mUnk_c9c + (b0.mUnk_04.func_0200d2f8() + 0x3fff >> 0xe);

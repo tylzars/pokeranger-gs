@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "registers.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_02107b10.h"
 #include "ov003/code_02106bbc.h"
@@ -108,8 +109,8 @@ void CSkyEventFlightState::func_v3() {
 
 s32 CSkyEventFlightState::func_v2(s32 a1, struct Unk020031ac *a2) {
     G3i_OrthoW_(0, 0xc0000, 0, 0x100000, -0x1000, 0x1000, 0x18000, 1, 0);
-    *(volatile s32 *) 0x400044c = 0;
-    *(volatile s32 *) 0x4000440 = 1;
+    reg_G3_MTX_STORE = 0;
+    reg_G3_MTX_MODE = 1;
     return 0;
 }
 

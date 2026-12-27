@@ -437,7 +437,7 @@ void CSignMemoListState::func_ov030_020d1864() {
     v4 = &mUnk_1ad0c;
     v4->func_v3(1, 0x33, 7, 3, (const void *) v3, 1);
     mUnk_1ad0c.func_02006818(2, 0xb, 3, 0xf, 2, 0x46, -1, 0, 0xe, 0x1000115, 0);
-    *(vu16 *) 0x400000c = (*(vu16 *) 0x400000c & 0x43) | 0xc | 0x4400;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0xc | 0x4400;
 }
 
 static inline void func_ov030_020d1ad0_inline2(UnkStruct_0200ab40 *a0, s32 *a1, s32 *a2, s32 a3) {

@@ -1440,9 +1440,9 @@ void UnkStruct_02016094::func_02018354(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s
     }
     if (mUnk_278 == 0) {
         if (mUnk_254 == 0) {
-            *(vu16 *) 0x4000050 = 0;
+            reg_G2_BLDCNT = 0;
         } else {
-            *(vu16 *) 0x4001050 = 0;
+            reg_G2S_DB_BLDCNT = 0;
         }
     }
     v5 = mUnk_254;

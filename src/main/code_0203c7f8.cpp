@@ -218,35 +218,35 @@ void CEnvEffectMorpthPrimTri::func_v3(IDrawableListener *a1) {
     if (mUnk_a8.mUnk_18 <= 0) {
         return;
     }
-    *(vu16 *) 0x4000060 = (*(vu16 *) 0x4000060 & ~0x3000) | 0x10;
+    reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
     v1 = mUnk_a8.mUnk_14;
     mUnk_a8.mUnk_14 = v1;
     func_020292c4(&mUnk_a8);
     MI_SendGXCommand(3, mUnk_1c, mUnk_24);
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
+    reg_G3_MTX_MODE = 3;
+    reg_G3_MTX_IDENTITY = 0;
     v2 = mUnk_f8;
-    *(volatile s32 *) 0x400046c = mUnk_f4;
-    *(volatile s32 *) 0x400046c = v2;
-    *(volatile s32 *) 0x400046c = 0;
+    reg_G3_MTX_SCALE = mUnk_f4;
+    reg_G3_MTX_SCALE = v2;
+    reg_G3_MTX_SCALE = 0;
     v3 = mUnk_100;
-    *(volatile s32 *) 0x4000470 = mUnk_fc;
-    *(volatile s32 *) 0x4000470 = v3;
-    *(volatile s32 *) 0x4000470 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
+    reg_G3_MTX_TRANS = mUnk_fc;
+    reg_G3_MTX_TRANS = v3;
+    reg_G3_MTX_TRANS = 0;
+    reg_G3_MTX_MODE = 1;
     v4 = mUnk_154.mUnk_18;
     v5 = mUnk_154.mUnk_1c;
     t0 = v4 / 2;
     t1 = v5 / 2;
-    *(volatile s32 *) 0x4000470 = t0;
-    *(volatile s32 *) 0x4000470 = t1;
-    *(volatile s32 *) 0x4000470 = 0;
+    reg_G3_MTX_TRANS = t0;
+    reg_G3_MTX_TRANS = t1;
+    reg_G3_MTX_TRANS = 0;
     MI_SendGXCommand(3, mUnk_154.mUnk_58, mUnk_3c[0]);
     if (a1) {
         a1->func_v0();
     }
     mUnk_a8.mUnk_14 = v1;
-    *(vu16 *) 0x4000060 = *(vu16 *) 0x4000060 & 0xcfef;
+    reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcfef;
 }
 
 struct Unk0203d030B_2 {

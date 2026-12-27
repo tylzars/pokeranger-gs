@@ -1,4 +1,5 @@
 #include "unk_plain_types.h"
+#include "registers.h"
 #include "main/code_02024ca4.h"
 #include "main/code_0203135c.h"
 #include "main/code_02000b98.h"
@@ -243,24 +244,24 @@ void CEnvEffectAvalanche::func_020318ec(s32 a1, s32 a2) {
     v1 = a1;
     v2 = &mUnk_1e4[v1];
     while (v1 < a2) {
-        *(volatile s32 *) 0x4000444 = 0;
+        reg_G3_MTX_PUSH = 0;
         MI_SendGXCommand(3, mUnk_1c, mUnk_24);
         v3 = v2->mUnk_10;
-        *(volatile s32 *) 0x4000470 = v2->mUnk_0c;
-        *(volatile s32 *) 0x4000470 = v3;
-        *(volatile s32 *) 0x4000470 = 0;
+        reg_G3_MTX_TRANS = v2->mUnk_0c;
+        reg_G3_MTX_TRANS = v3;
+        reg_G3_MTX_TRANS = 0;
         v4 = v2->mUnk_18;
-        *(volatile s32 *) 0x400046c = v2->mUnk_14;
-        *(volatile s32 *) 0x400046c = v4;
-        *(volatile s32 *) 0x400046c = 0x1000;
+        reg_G3_MTX_SCALE = v2->mUnk_14;
+        reg_G3_MTX_SCALE = v4;
+        reg_G3_MTX_SCALE = 0x1000;
         MI_SendGXCommand(3, mUnk_28[0], mUnk_3c[0]);
         v2++;
         v1++;
-        *(volatile s32 *) 0x4000448 = 1;
+        reg_G3_MTX_POP = 1;
     }
-    *(volatile s32 *) 0x4000440 = 3;
-    *(volatile s32 *) 0x4000454 = 0;
-    *(volatile s32 *) 0x4000440 = 1;
+    reg_G3_MTX_MODE = 3;
+    reg_G3_MTX_IDENTITY = 0;
+    reg_G3_MTX_MODE = 1;
 }
 
 void CEnvEffectAvalanche::func_020319ac() {
