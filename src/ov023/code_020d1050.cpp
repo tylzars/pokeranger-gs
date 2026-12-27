@@ -56,7 +56,7 @@ CWaterColorFilter::CWaterColorFilter() : mUnk_0c(0), mUnk_10(0), mUnk_14(0) {
     mUnk_04 = 0x7fffffff;
 }
 
-void Unkov023_020d1108::func_ov023_020d1108(s32 a1, s32 a2, s32 a3, s32 a4) {
+void CWaterColorFilter::func_ov023_020d1108(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_24 = 0;
     mUnk_20 = a3;
     mUnk_18 = a1 << 0xc;
@@ -65,7 +65,7 @@ void Unkov023_020d1108::func_ov023_020d1108(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_0c = (mUnk_0c | 1) & ~2;
 }
 
-void Unkov023_020d1140::func_ov023_020d1140(s32 a1) {
+void CWaterColorFilter::func_ov023_020d1140(s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -92,11 +92,11 @@ void Unkov023_020d1140::func_ov023_020d1140(s32 a1) {
     }
 }
 
-void Unkov023_020d11d4::func_ov023_020d11d4() {
+void CWaterColorFilter::func_ov023_020d11d4() {
     if ((mUnk_0c & 1) == 0) {
         return;
     }
-    data_020ab4a0.func_0200ce9c((CDrawable *) this);
+    data_020ab4a0.func_0200ce9c(this);
 }
 
 s32 CWaterColorFilter::func_v2(s32 a1, Unk020031ac *a2) {

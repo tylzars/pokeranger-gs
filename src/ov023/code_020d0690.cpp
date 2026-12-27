@@ -8,7 +8,7 @@
 #include "ov002/code_020e6f90.h"
 #include "main/code_02010668.h"
 
-struct Unkov023_020d0690V *data_ov023_020d9460;
+CWaterContext *data_ov023_020d9460;
 const u8 data_ov023_020d8878[12] = {7, 7, 8, 8, 8, 7, 8, 7, 9, 0, 0, 0};
 
 extern CWaterEnemyObjectManage data_ov023_020db2d4;
@@ -29,7 +29,7 @@ void CWaterContext::func_ov023_020d0690() {
     mUnk_1868 = &data_ov023_020db2f8;
     mUnk_186c = &data_ov023_020db480;
     func_ov023_020d0e80((s32) this);
-    data_ov023_020d9460 = (struct Unkov023_020d0690V *) this;
+    data_ov023_020d9460 = this;
     mUnk_1814.func_0200e4f0(0x40);
     v1 = mUnk_1864;
     v1->func_v3(0x10);
@@ -121,7 +121,7 @@ void CWaterContext::func_ov023_020d09d8() {
     }
     data_020b6468.func_02023108();
     v7 = 0;
-    (*(s32 *) &data_ov023_020d9460) = v7;
+    data_ov023_020d9460 = (CWaterContext *) v7;
     if (mUnk_1b00 > 0) {
         do {
             data_020aa770.func_020091b0(mUnk_1ae0[v7]);
@@ -162,7 +162,7 @@ void CWaterContext::func_ov023_020d0b34(s32 a1, s32 a2) {
         }
     }
     func_ov023_020d8120((u8 *) &mUnk_1634, a1);
-    ((struct Unkov023_020d1140 *) &mUnk_96c)->func_ov023_020d1140(a1);
+    mUnk_96c.func_ov023_020d1140(a1);
     data_020b6468.func_020232c8(a1);
 }
 
@@ -196,7 +196,7 @@ void CWaterContext::func_ov023_020d0ca8() {
         v5 = &mUnk_1638;
         v5->func_v3();
     }
-    ((struct Unkov023_020d11d4 *) &mUnk_96c)->func_ov023_020d11d4();
+    mUnk_96c.func_ov023_020d11d4();
     data_020b6468.func_0202359c();
 }
 
@@ -243,21 +243,21 @@ void func_ov023_020d0e80(s32 a0) {
     MI_CpuFill8((void *) (a0 + 0x1b04), 0, 0x20);
 }
 
-void Unkov023_020d0e9cZ::func_ov023_020d0e9c() {
+void CWaterContext::func_ov023_020d0e9c() {
     data_020bd504.mUnk_02 = 0;
     func_ov023_020d0e44((s32) this, "clear");
     mUnk_185c = 2;
     mUnk_1850 = 2;
-    mUnk_1f0 = mUnk_1f0 & ~0x40000000;
+    mUnk_18.mUnk_1d8 = mUnk_18.mUnk_1d8 & ~0x40000000;
     mUnk_1854 = mUnk_1854 & ~0x10;
 }
 
-void Unkov023_020d0eecZ::func_ov023_020d0eec() {
+void CWaterContext::func_ov023_020d0eec() {
     data_020bd504.mUnk_02 = 1;
     func_ov023_020d0e44((s32) this, "gameover");
     mUnk_185c = 3;
     mUnk_1850 = 2;
-    mUnk_1f0 = mUnk_1f0 | 0x80000000;
+    mUnk_18.mUnk_1d8 = mUnk_18.mUnk_1d8 | 0x80000000;
     mUnk_1854 = mUnk_1854 & ~0x10;
 }
 
@@ -280,7 +280,7 @@ s32 CWaterContext::func_ov023_020d0f40(s32 a1) {
     return 0;
 }
 
-void Unkov023_020d0fbc::func_ov023_020d0fbc(s32 a1, s32 a2, s32 a3) {
+void CWaterContext::func_ov023_020d0fbc(s32 a1, s32 a2, s32 a3) {
     mUnk_1ad4 = a1;
     mUnk_1ad0 = a3;
     if (mUnk_1ad4 <= 0x80000) {
@@ -288,14 +288,14 @@ void Unkov023_020d0fbc::func_ov023_020d0fbc(s32 a1, s32 a2, s32 a3) {
         return;
     }
     mUnk_1860 = 1;
-    mUnk_200 = 0;
-    mUnk_204 = -0x10000;
+    mUnk_18.mUnk_1e8 = 0;
+    mUnk_18.mUnk_1ec = -0x10000;
 }
 
-void Unkov023_020d0ff8::func_ov023_020d0ff8() {
+void CWaterContext::func_ov023_020d0ff8() {
     s32 v1;
 
-    v1 = mUnk_744;
+    v1 = mUnk_18.mUnk_72c;
     if (v1 <= 0) {
         return;
     }

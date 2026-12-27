@@ -132,31 +132,16 @@ void CWaterObjTitle::func_v3() {
     CActor::func_v3();
 }
 
-struct Unkov023_020d82f8 {
-    /* 000 */ struct Unkov023_020d82f8B *mUnk_00;
-    /* 004 */ u8 pad_04[0x124];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ u8 pad_12c[0x4];
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x9e];
-    /* 1d2 */ u8 mUnk_1d2;
-    /* 1d3 */ u8 pad_1d3[0x1];
-    /* 1d4 */ s32 mUnk_1d4;
-};
-
-struct Unkov023_020d82f8B;
-
-void func_ov023_020d82f8(Unkov023_020d82f8 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_1d4 = a1;
-    ((CActor *) a0)->func_v7();
-    ((CActor *) a0)
-        ->func_02010668(data_ov023_020d9470.mUnk_1814.func_0200e724(a0->mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0), 0);
-    ((CActor *) a0)->func_v5(1, 0);
-    a0->mUnk_128 = 1;
-    a0->mUnk_130 = 0x10001;
-    a0->mUnk_1d2 = 3;
-    ((CActor *) a0)->func_v9(a2, a3);
-    ((CActor *) a0)->func_v6();
+void CWaterObjTitle::func_ov023_020d82f8(s32 a1, s32 a2, s32 a3) {
+    mUnk_1d4 = a1;
+    func_v7();
+    func_02010668(data_ov023_020d9470.mUnk_1814.func_0200e724(mUnk_1d4, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+    func_v5(1, 0);
+    mUnk_128 = 1;
+    mUnk_130 = 0x10001;
+    mUnk_148.mUnk_8a = 3;
+    func_v9(a2, a3);
+    func_v6();
 }
 
 Unkov023_020d83c0::Unkov023_020d83c0() {}

@@ -16,6 +16,9 @@ public:
     virtual ~CWaterObjTitle();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
+    void func_ov023_020d82f8(s32 a1, s32 a2, s32 a3);
+
+    /* 1d4 */ s32 mUnk_1d4;
 };
 
 struct Unkov023_020d7dfc : public TScriptPlayerData<0x80> {

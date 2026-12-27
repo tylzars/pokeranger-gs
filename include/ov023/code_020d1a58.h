@@ -9,10 +9,8 @@
 #include "main/code_0200910c.h"
 #include "ov023/code_020d59f4.h"
 
-struct Unkov023_020d2464Y;
 struct Unk01ff8050B;
 struct Unk020114d4;
-struct Unkov023_020d0ff8;
 struct Unkov023_020d2220Z;
 class CWaterContext;
 struct Unkov023_020d45d8Y;
@@ -32,7 +30,7 @@ public:
 class CWaterNormalState : public CWaterState {
 public:
     CWaterNormalState();
-    s32 func_ov023_020d2464(Unkov023_020d2464Y *a1);
+    s32 func_ov023_020d2464(CWaterContext *a1);
     void func_ov023_020d25e8();
     virtual void func_v0(CWaterContext *a1);
     virtual void func_v1(CWaterContext *a1, s32 a2);

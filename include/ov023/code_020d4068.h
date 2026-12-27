@@ -155,7 +155,7 @@ struct Unkov023_020d45a4Z {
     /* 28 */ s32 mUnk_28;
 };
 
-extern struct Unkov023_020d0690V *data_ov023_020d9460;
+extern class CWaterContext *data_ov023_020d9460;
 
 s32 func_ov023_020d41e0(s32 a0, CActor *a1, struct Unkov023_020d41e0B a2);
 void func_ov023_020d449c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);

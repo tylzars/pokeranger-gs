@@ -14,6 +14,7 @@
 #include "main/code_0202271c.h"
 #include "main/code_02025fc4.h"
 #include "ov023/code_020d0d98.h"
+#include "ov023/code_020d26bc.h"
 #include "ov023/code_020d33a0.h"
 #include "ov023/code_020d4068.h"
 #include "ov023/code_020d59f4.h"
@@ -560,7 +561,7 @@ void CWaterNormalState::func_v0(CWaterContext *a1) {
 }
 
 void CWaterNormalState::func_v1(CWaterContext *a1, s32 a2) {
-    if (func_ov023_020d2464((Unkov023_020d2464Y *) a1) != 0) {
+    if (func_ov023_020d2464(a1) != 0) {
         return;
     }
     mUnk_04.func_v0(a1);
@@ -569,34 +570,9 @@ void CWaterNormalState::func_v1(CWaterContext *a1, s32 a2) {
 
 void CWaterNormalState::func_v4(CWaterContext *a1) {}
 
-struct Unkov023_020d2464Y {
-    /* 0000 */ s32 pad_00[6];
-    /* 18 */ class CWaterActor mUnk_18;
-    /* 354 */ s32 pad_354[0xf9];
-    /* 0738 */ s32 mUnk_738;
-    /* 073c */ s32 pad_73c[2];
-    /* 0744 */ s32 mUnk_744;
-    /* 0748 */ s32 mUnk_748;
-    /* 074c */ s32 pad_74c[1090];
-    /* 1854 */ s32 mUnk_1854;
-    /* 1858 */ s32 pad_1858[2];
-    /* 1860 */ s32 mUnk_1860;
-    /* 1864 */ class CActorManage *mUnk_1864;
-    /* 1868 */ s32 pad_1868[154];
-    /* 1ad0 */ s32 mUnk_1ad0;
-    /* 1ad4 */ s32 pad_1ad4[1];
-    /* 1ad8 */ s32 mUnk_1ad8;
-};
-
-struct Unkov023_020d2464X {
-    /* 000 */ s32 pad_00[119];
-    /* 1dc */ u8 mUnk_1dc[0x4];
-    /* 1e0 */ s32 mUnk_1e0;
-};
-
-s32 CWaterNormalState::func_ov023_020d2464(Unkov023_020d2464Y *a1) {
+s32 CWaterNormalState::func_ov023_020d2464(CWaterContext *a1) {
     s32 v1;
-    struct Unkov023_020d2464X *v2;
+    CWaterEnemyObject *v2;
     s32 v3;
     s32 v4;
     s32 v6;
@@ -605,11 +581,11 @@ s32 CWaterNormalState::func_ov023_020d2464(Unkov023_020d2464Y *a1) {
 
     v1 = (a1->mUnk_1854 & 0x10) != 0;
     if (v1 == 1) {
-        if (a1->mUnk_744 <= 0) {
-            ((Unkov023_020d0eecZ *) a1)->func_ov023_020d0eec();
+        if (a1->mUnk_18.mUnk_72c <= 0) {
+            a1->func_ov023_020d0eec();
             return 1;
         }
-        v2 = (Unkov023_020d2464X *) a1->mUnk_1864->func_02012e2c(0x10000000);
+        v2 = (CWaterEnemyObject *) a1->mUnk_1864->func_02012e2c(0x10000000);
         v3 = v2->mUnk_1e0 - a1->mUnk_18.mUnk_1e0;
         v4 = a1->mUnk_1ad0;
         if (a1->mUnk_1860 != 0) {
@@ -618,23 +594,23 @@ s32 CWaterNormalState::func_ov023_020d2464(Unkov023_020d2464Y *a1) {
         if (v3 <= 0) {
             v4 = 0;
         }
-        a1->mUnk_738 = v4;
+        a1->mUnk_18.mUnk_720 = v4;
         if (v3 <= a1->mUnk_1ad8) {
             mUnk_28 = mUnk_28 | 2;
-            ((CWaterEnemyObject *) v2)->func_ov023_020d3d70();
+            v2->func_ov023_020d3d70();
             mUnk_34++;
         } else {
             mUnk_28 = mUnk_28 & ~2;
-            ((CWaterEnemyObject *) v2)->func_ov023_020d3de0();
+            v2->func_ov023_020d3de0();
             mUnk_34--;
         }
         func_ov023_020d25e8();
-        if (a1->mUnk_18.func_ov023_020d5a7c((UnkS32x3 *) v2->mUnk_1dc) == 1) {
-            ((CWaterEnemyObject *) v2)->func_ov023_020d5a44(2);
-            ((Unkov023_020d0e9cZ *) a1)->func_ov023_020d0e9c();
+        if (a1->mUnk_18.func_ov023_020d5a7c((UnkS32x3 *) &v2->mUnk_1dc) == 1) {
+            v2->func_ov023_020d5a44(2);
+            a1->func_ov023_020d0e9c();
             return 1;
         }
-        if (a1->mUnk_744 <= a1->mUnk_748 >> 2) {
+        if (a1->mUnk_18.mUnk_72c <= a1->mUnk_18.mUnk_730 >> 2) {
             mUnk_28 = mUnk_28 | 4;
         }
         if ((mUnk_28 & 0xc) != 0) {

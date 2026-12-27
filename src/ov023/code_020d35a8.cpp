@@ -30,7 +30,7 @@
 #include "fx_sincos.h"
 
 CWaterEnemyObject::CWaterEnemyObject() : mUnk_71c(0), mUnk_71e(0), mUnk_948(0), mUnk_956(0) {
-    mUnk_33c.func_0204f230((CActorDataManage *) ((u8 *) data_ov023_020d9460 + 0x1814), this, 0, 0, 0x20000);
+    mUnk_33c.func_0204f230(&data_ov023_020d9460->mUnk_1814, this, 0, 0, 0x20000);
 }
 
 static inline s32 func_ov023_020d37d4_inline(s32 a0) {

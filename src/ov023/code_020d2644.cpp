@@ -60,32 +60,31 @@ void CWaterEventState::func_v0(CWaterContext *a1) {
 }
 
 void CWaterEventState::func_v1(CWaterContext *a1, s32 a2) {
-    struct Unkov023_020d0ff8 *p1 = (Unkov023_020d0ff8 *) a1;
     s32 v1;
 
-    v1 = p1->mUnk_185c;
+    v1 = a1->mUnk_185c;
     switch (v1) {
         default:
             break;
         case 1:
             break;
         case 0:
-            if (p1->mUnk_1878.func_ov023_020d7fc8() != 2) {
+            if (a1->mUnk_1878.func_ov023_020d7fc8() != 2) {
                 return;
             }
-            p1->mUnk_1850 = 1;
+            a1->mUnk_1850 = 1;
             break;
         case 2:
         case 4:
-            if (p1->mUnk_1878.func_ov023_020d7fc8() != 2) {
+            if (a1->mUnk_1878.func_ov023_020d7fc8() != 2) {
                 return;
             }
-            p1->func_ov023_020d0ff8();
-            p1->mUnk_1850 = 3;
+            a1->func_ov023_020d0ff8();
+            a1->mUnk_1850 = 3;
             break;
         case 3:
-            if (p1->mUnk_1878.func_ov023_020d7fc8() == 2) {
-                p1->mUnk_1850 = 4;
+            if (a1->mUnk_1878.func_ov023_020d7fc8() == 2) {
+                a1->mUnk_1850 = 4;
             }
             break;
     }
