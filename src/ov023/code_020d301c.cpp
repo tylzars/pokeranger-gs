@@ -57,8 +57,8 @@ void CWaterGameOverState::Enter(CWaterContext *contextArg) {
     mText.PrintText(0, 0x10, 0x60 - (secondWidth / 2 + secondWidth % 2), 1, secondMessage, 0);
     GX_SetVisiblePlane(4);
     GXS_SetVisiblePlane(1);
-    gSoundManager.LoadSeqGroupOtherTwin(0x35);
-    gSoundManager.StartSeq(0x34, 0);
+    gSoundManager.LoadSeqGroupOtherTwin(GRP_BGM_GAMEOVER);
+    gSoundManager.StartSeq(SEQ_BGM_GAMEOVER, 0);
     gScreenFaders.StartFadeIn(0, 0x1e, 0);
     gScreenFaders.StartFadeIn(1, 0x1e, 0);
     mState = WATER_GAME_OVER_STATE_FADE_IN;

@@ -169,7 +169,7 @@ void CSignMemoInputState::UpdateInputSteps(CSignMemoContext *context) {
             mAcceptedFrames = mAcceptedFrames + 1;
             UpdateLineColor(2);
             if (mAcceptedFrames == 0x64) {
-                sound->StartSeqArc(0xec);
+                sound->StartSeqArc(SE_MEN_SIGN_MARK_01);
             }
             if (mAcceptedFrames != 0x78) {
                 return;
@@ -248,27 +248,27 @@ s32 CSignMemoInputState::UpdateSignInput(CSignMemoContext *context) {
         mSignStatus = status;
         if (status == SIGN_STATUS_DRAWING) {
             if (CountSeqArcPlayers(0, 0xed) == 0) {
-                sound->StartSeqArc(0xed);
+                sound->StartSeqArc(SE_MEN_SIGN_LINE01);
             }
         } else if (status == SIGN_STATUS_FINISHED) {
-            sound->StopSeqArc(0xed, 0);
+            sound->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
             signIndex = mSignRecognizer->GetPatternIndex() >> 1;
             mSignIndex = signIndex;
             if (signIndex != -1) {
                 if (IsAcceptedSign(context) == TRUE) {
                     result = 1;
-                    sound->StartSeqArc(0xea);
+                    sound->StartSeqArc(SE_MEN_SIGN_OK_01);
                 } else {
                     mSignRecognizer->DiscardStroke();
-                    sound->StartSeqArc(0xeb);
+                    sound->StartSeqArc(SE_MEN_SIGN_NG_01);
                 }
             } else {
-                sound->StartSeqArc(0xeb);
+                sound->StartSeqArc(SE_MEN_SIGN_NG_01);
             }
         }
     } else {
-        sound->StopSeqArc(0xed, 0);
-        sound->StartSeqArc(0xe7);
+        sound->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
+        sound->StartSeqArc(SE_MEN_CLOSE_01);
     }
     return result;
 }

@@ -91,7 +91,7 @@ BOOL RangerNetButtonGroup::OnButtonPressed(s32 buttonId) {
         case 3:
             button = GetButtonById(buttonId);
             if (button->IsNormal() != FALSE || button->IsSelected() != FALSE) {
-                mScene->StartSeqArcWrapper(5);
+                mScene->StartSeqArcWrapper(SE_COM_YES_01);
                 mScene->RequestAction(button->GetAction(), FALSE);
             }
             break;
@@ -1811,7 +1811,7 @@ BOOL RangerNetConfirmButton::OnButtonPressed(s32 buttonId) {
     isHandled = 1;
     switch (buttonId) {
         case 0x23:
-            mScene->StartSeqArcWrapper(5);
+            mScene->StartSeqArcWrapper(SE_COM_YES_01);
             mScene->RequestAction(isHandled, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x23, 0xb);
             mPressFrames = 0;

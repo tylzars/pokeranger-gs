@@ -72,7 +72,7 @@ void CCapturePokeAssistMaelstrom::Draw() {}
 
 void CCapturePokeAssistMaelstrom::Start() {
     gEnvEffectManage.SetSlotDrawOrder(0xf0, gEnvEffectManage.AddEffect(0xf0), -2);
-    gSoundManager.StartSeqArc(0x183);
+    gSoundManager.StartSeqArc(SE_ASS_HIKOU01);
 }
 
 s32 CCapturePokeAssistMaelstrom::func_v4() {
@@ -96,7 +96,7 @@ void CCapturePokeAssistMaelstrom::Stop() {
         } while (pokemon);
     }
     gEnvEffectManage.StopEffect(0xf0, -1);
-    gSoundManager.StopSeqArc(0x183, 0xb4);
+    gSoundManager.StopSeqArc(SE_ASS_HIKOU01, 0xb4);
 }
 
 s32 CCapturePokeAssistMaelstrom::func_v9() {

@@ -285,7 +285,7 @@ s32 CQuestScene::Update() {
                 }
                 break;
             case 3:
-                sound->StartSeqArc(0xe7);
+                sound->StartSeqArc(SE_MEN_CLOSE_01);
                 mMenuManager.SetButtonAnimation(0, 3, 1);
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -295,7 +295,7 @@ s32 CQuestScene::Update() {
         }
         pressed = gKeyInput.GetPadKey()->mPressed;
         if ((u16) (pressed & 2) != 0) {
-            sound->StartSeqArc(0xe7);
+            sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 3, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -359,7 +359,7 @@ void CQuestScene::RebuildList() {
         DrawRow(i, i);
     }
     ShowListKind(mListKind);
-    ((SoundManager *) soundBytes)->StartSeqArc(0xf1);
+    ((SoundManager *) soundBytes)->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
 }
 
 void CQuestScene::DrawRow(s32 row, s32 listIndex) {

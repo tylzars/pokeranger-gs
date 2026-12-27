@@ -179,7 +179,7 @@ void CWaterShotObject::UpdateDelayed() {
             nextFrames = delayFrames + 1;
             mShotFrames = nextFrames;
             if (nextFrames >= mParams->mKindValueY) {
-                gSoundManager.StartSeqArc(0x1bf);
+                gSoundManager.StartSeqArc(SE_FLD_ELECTRIC_02);
                 mFlags = mFlags | WATER_SHOT_HIT_ON;
                 SetAnim(8, 0);
             }
@@ -204,7 +204,7 @@ void CWaterShotObject::UpdateDelayed() {
     mHitRadius = mParams->mHitRadius;
     mShotFrames = 0;
     SetAnim(2, 0);
-    gSoundManager.StartSeqArc(0x1be);
+    gSoundManager.StartSeqArc(SE_FLD_ELECTRIC_01);
 }
 
 static inline BOOL IsInShotArea(Vec2 *position, s32 halfTop, s32 height) {

@@ -835,7 +835,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             break;
         }
         case 0x8f:
-            gSoundManager.StartSeqArc(0xa4);
+            gSoundManager.StartSeqArc(SE_EVE_POKEDIVE_01);
             break;
         case 0x90: {
             struct EnvEffectPoint secondSpawnOffset;
@@ -848,7 +848,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             } else {
                 secondSpawnOffset.mX = 0;
                 secondSpawnOffset.mY = 0x8000;
-                gSoundManager.StartSeqArc(0xa4);
+                gSoundManager.StartSeqArc(SE_EVE_POKEDIVE_01);
             }
             AddToPoint(&params->mPosition, &secondSpawnOffset);
             break;
@@ -875,7 +875,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             break;
         }
         case 0x34:
-            gSoundManager.StartSeqArc(0x1de);
+            gSoundManager.StartSeqArc(SE_FLD_THUNDER_01);
             break;
         case 0x33:
             params->mRepeatMode = 2;
@@ -1062,7 +1062,7 @@ s32 EnvEffectManage::AddPresetParamPrimWrapper(s32 effectId, EnvEffectParams *pa
     presetId = effectId;
     switch (presetId) {
         case 0x34:
-            gSoundManager.StartSeqArc(0x1de);
+            gSoundManager.StartSeqArc(SE_FLD_THUNDER_01);
             break;
         case 0x59:
         case 0x5a:
@@ -3370,7 +3370,7 @@ void EnvEffectManage::LoadMapTextures(s32 mapId) {
                         mCache.LoadPalette(fileId + 1);
                     }
                     if (paramNumber - 1 == 0x29) {
-                        gSoundManager.LoadGroup(0x17e);
+                        gSoundManager.LoadGroup(GRP_EVE_POKEDIVE_01);
                     }
                 }
             }

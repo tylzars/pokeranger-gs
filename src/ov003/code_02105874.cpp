@@ -74,13 +74,13 @@ void CSkyNormalState::Enter(CSkyContext *context) {
     skyContext->mControls.Reset();
     gSkyCaptureGroupTable.Reset();
     soundManager = &gSoundManager;
-    if (skyContext->mPlayer.mGaugeValue > 0 && soundManager->IsSeqPlaying(0x1b) == FALSE) {
-        soundManager->LoadSeqGroupOtherTwin(0x1c);
-        soundManager->StartSeq(0x1b, 0);
+    if (skyContext->mPlayer.mGaugeValue > 0 && soundManager->IsSeqPlaying(SEQ_BGM_SKY_FREE) == FALSE) {
+        soundManager->LoadSeqGroupOtherTwin(GRP_BGM_SKY_FREE);
+        soundManager->StartSeq(SEQ_BGM_SKY_FREE, 0);
     }
     if ((skyContext->mFlags & 0x200) == 0) {
         soundManager->func_02021c8c();
-        soundManager->LoadGroup(0x1a9);
+        soundManager->LoadGroup(GRP_FLD_SKY);
         soundManager->SaveSecondHeapState();
     }
     skyContext->mFlags = skyContext->mFlags & ~0x200;

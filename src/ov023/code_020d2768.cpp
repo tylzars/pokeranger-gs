@@ -113,7 +113,7 @@ void CWaterInfoState::Proc(CWaterContext *context, s32 frames) {
             break;
         case WATER_INFO_STATE_WAIT_TOUCH:
             if (touchPanel->mPressed != 0) {
-                gSoundManager.StartSeqArc(4);
+                gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
                 if (context->mProgress != WATER_PROGRESS_START) {
                     mState = WATER_INFO_STATE_START_FADE_OUT;
                 } else {
@@ -129,7 +129,7 @@ void CWaterInfoState::Proc(CWaterContext *context, s32 frames) {
                 if (touchPanel->mPressed == 0) {
                     break;
                 }
-                gSoundManager.StartSeqArc(4);
+                gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
             }
             mState = WATER_INFO_STATE_START_FADE_OUT;
             break;

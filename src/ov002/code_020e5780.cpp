@@ -74,7 +74,7 @@ void CFieldPokePortState::Enter(CFieldContext *context) {
     mRemainingCount = mPokemonCount;
     ResetActorDataLoader(&mActorDataLoader);
     mActorDataLoader.StartLoad(&context->mStateDataManage, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
-    gSoundManager.LoadGroup(0x17a);
+    gSoundManager.LoadGroup(GRP_EVE_TORINEESAN);
     player = context->GetPlayer(-1);
     player->ResetMoveState();
 }
@@ -159,7 +159,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             mTimer = 0x5a;
-            gSoundManager.StartSeqArc(0x9f);
+            gSoundManager.StartSeqArc(SE_EVE_TORINEESAN);
             mState = 7;
             return;
         case 7:
@@ -169,7 +169,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             return;
         case 8:
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
-            gSoundManager.StopSeqArc(0x9f, 0x1e);
+            gSoundManager.StopSeqArc(SE_EVE_TORINEESAN, 0x1e);
             mState = 9;
             return;
         case 9:
@@ -275,7 +275,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             return;
         case 17: {
             if (gKeyInput.GetPadKey()->GetPressedKeys(2)) {
-                gSoundManager.StartSeqArc(3);
+                gSoundManager.StartSeqArc(SE_COM_CLOSE_01);
                 mBackButton->SetAnim(2, 0);
                 mState = 27;
                 return;
@@ -284,7 +284,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                 return;
             }
             if (touchPanel->mX > 0xe6 && touchPanel->mY < 0x1a) {
-                gSoundManager.StartSeqArc(3);
+                gSoundManager.StartSeqArc(SE_COM_CLOSE_01);
                 mBackButton->SetAnim(2, 0);
                 mState = 27;
                 return;

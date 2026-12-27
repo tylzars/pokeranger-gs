@@ -166,7 +166,7 @@ void CFieldTargetObjectMine::UpdateShownAndHit(CFieldContext *context) {
     if (player->KnockBack(offset.mX, offset.mY, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
-    StartSeqArcByDistance(0x1d);
+    StartSeqArcByDistance(SE_COM_DAMAGE_01);
 }
 
 BOOL CFieldTargetObjectMine::IsPlayerInRange(CFieldContext *context, s32 range, CFieldPlayer *player) {

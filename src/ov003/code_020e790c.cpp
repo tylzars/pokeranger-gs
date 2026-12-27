@@ -641,8 +641,8 @@ void CaptureDeltaManage::Form(s32 order) {
         out[side] = mCorners[player];
         totalPower += styler->mPower;
     }
-    gSoundManager.StartSeqArc(0x175);
-    gSoundManager.StartStreamTwin(0x21d, 0x40);
+    gSoundManager.StartSeqArc(SE_CAP_GATTAI);
+    gSoundManager.StartStreamTwin(STRM_CAP_DELTA_END, 0x40);
     s32 scale = gCurrentCaptureContext->mCaptureFrames / 0x3c * 0x28 + 0x333;
     if (scale > 0x1800) {
         scale = 0x1800;

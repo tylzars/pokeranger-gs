@@ -124,7 +124,7 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
                 if (!linkedPlayer) {
                     mStylerLine.mChargeLevel = 1;
                     mStylerLine.mLevelFrames = 0;
-                    StartStreamIfOwn(0x218);
+                    StartStreamIfOwn(STRM_CAP_CHARGE_02);
                     SetStylerTipData(1);
                     actor = &mChargeMarker;
                     actor->SetAnim(0x10, 1);

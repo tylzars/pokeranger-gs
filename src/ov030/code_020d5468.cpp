@@ -41,10 +41,10 @@ void CSignRegisterScene::LoadResource() {
 
 void CSignRegisterScene::InitContext() {
     gSoundManager.func_02021c8c();
-    gSoundManager.LoadGroup(0x1fc);
-    gSoundManager.LoadGroup(0x1fb);
-    gSoundManager.LoadSeqGroupTwin(0x2f);
-    gSoundManager.StartSeq(0x2e, 0);
+    gSoundManager.LoadGroup(GRP_MENU_SIGN);
+    gSoundManager.LoadGroup(GRP_MENU_SYSTEM);
+    gSoundManager.LoadSeqGroupTwin(GRP_BGM_SIGN);
+    gSoundManager.StartSeq(SEQ_BGM_SIGN, 0);
     mContext->Init();
     mContext->mPrevSceneId = mPrevSceneId;
     mCurrentState->Enter(mContext);

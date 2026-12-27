@@ -264,7 +264,7 @@ s32 CSubMap003Scene::Update() {
     if (mState == SUB_MAP_SCENE_STATE_INPUT) {
         UpdateAreaButtons();
         if (mMenuManager.GetPressedButtonId(1) == 0xa) {
-            sound->StartSeqArc(0xe7);
+            sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0xa, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -272,7 +272,7 @@ s32 CSubMap003Scene::Update() {
             return -2;
         }
         if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
-            sound->StartSeqArc(0xe7);
+            sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0xa, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -315,7 +315,7 @@ void CSubMap003Scene::UpdateAreaButtons() {
     if (buttonId >= 3 && buttonId <= 9) {
         s32 area = buttonId - 3;
         if (mAreaFlags[area + 0x17] == 1 && mSelectedIndex != area) {
-            snd->StartSeqArc(0xf2);
+            snd->StartSeqArc(SE_MEN_CURSOR_01);
             mPressedIndex = area;
             mapId = areas.mAreas[area].mMapId;
         }

@@ -287,7 +287,7 @@ void CSkyEnemyObject::UpdateAppearOnAdd() {
     frames = mAppearFrames + 1;
     mAppearFrames = frames;
     if (frames == 0xf) {
-        gSoundManager.StartSeqArc(0x1c4);
+        gSoundManager.StartSeqArc(SE_FLD_SKY_APPEAR_01);
         return;
     }
     if (frames == 0x1e) {
@@ -494,7 +494,7 @@ void CSkyEnemyObject::UpdateAppear() {
     gEnvEffectManage.SetSlotDrawOrder(0xf3, mEffectSlot, GetSortKey() + 0xa);
     mAppearFrames += 1;
     if (mAppearFrames == 0xf) {
-        gSoundManager.StartSeqArc(0x1c4);
+        gSoundManager.StartSeqArc(SE_FLD_SKY_APPEAR_01);
         return;
     }
     if (mAppearFrames == 0x1e) {

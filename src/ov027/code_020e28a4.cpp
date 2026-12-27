@@ -43,7 +43,7 @@ BOOL RangerNetPrompt::OnButtonPressed(s32 buttonId) {
     isHandled = 1;
     switch (buttonId) {
         case 0x1f:
-            mScene->StartSeqArcWrapper(5);
+            mScene->StartSeqArcWrapper(SE_COM_YES_01);
             mScene->RequestAction(isHandled, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x1f, 7);
             mState = RANGER_NET_PROMPT_FIRST_PRESSED;
@@ -51,7 +51,7 @@ BOOL RangerNetPrompt::OnButtonPressed(s32 buttonId) {
             mScene->ShowPromptCursor(TRUE);
             break;
         case 0x20:
-            mScene->StartSeqArcWrapper(6);
+            mScene->StartSeqArcWrapper(SE_COM_NO_01);
             mScene->RequestAction(isHandled, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x20, 9);
             mState = RANGER_NET_PROMPT_SECOND_PRESSED;

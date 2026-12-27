@@ -77,7 +77,7 @@ void CFieldTargetObjectThunderBar::UpdateRotationAndHit(CFieldContext *context, 
     if (CheckPlayerHit(context) == FALSE) {
         return;
     }
-    StartSeqArcByDistance(0);
+    StartSeqArcByDistance(SE_COM_TGTCLEAR_01);
 }
 
 BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
@@ -157,7 +157,7 @@ BOOL CFieldTargetObjectThunderBar::CheckPlayerHit(CFieldContext *context) {
     MTX_RotZ33_(&rotation, FX_SinCosTable_[sinCosIndex], FX_SinCosTable_[sinCosIndex + 1]);
     MTX_MultVec33((const Vec3 *) &normal, &rotation, (Vec3 *) &rotated);
     if (player->KnockBack(rotated.x, rotated.y, 0x14, 3, 0x1e, 0x10) != 0) {
-        StartSeqArcByDistance(0x1d);
+        StartSeqArcByDistance(SE_COM_DAMAGE_01);
     }
     return TRUE;
 }

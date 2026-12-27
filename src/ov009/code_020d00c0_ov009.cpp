@@ -394,7 +394,7 @@ s32 CDictionaryScene::UpdateListInput() {
             if (mListKind != 0) {
                 mListKind = 0;
                 RefreshList(this);
-                sound->StartSeqArc(0xf1);
+                sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
                 ShowListKind(mListKind);
                 return -2;
             }
@@ -403,7 +403,7 @@ s32 CDictionaryScene::UpdateListInput() {
             if (mListKind != 1) {
                 mListKind = 1;
                 RefreshList(this);
-                sound->StartSeqArc(0xf1);
+                sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
                 ShowListKind(mListKind);
                 return -2;
             }
@@ -412,13 +412,13 @@ s32 CDictionaryScene::UpdateListInput() {
             if (mListKind != 2) {
                 mListKind = 2;
                 RefreshList(this);
-                sound->StartSeqArc(0xf1);
+                sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
                 ShowListKind(mListKind);
                 return -2;
             }
             break;
         case 0:
-            sound->StartSeqArc(0xe7);
+            sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -428,7 +428,7 @@ s32 CDictionaryScene::UpdateListInput() {
     }
     CPadKey *keys = gKeyInput.GetPadKey();
     if (keys->GetPressedKeys(2)) {
-        sound->StartSeqArc(0xe7);
+        sound->StartSeqArc(SE_MEN_CLOSE_01);
         mMenuManager.SetButtonAnimation(0, 0, 1);
         gScreenFaders.StartFadeOut(0, 0x1e, 1);
         gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -443,7 +443,7 @@ s32 CDictionaryScene::UpdateListInput() {
             mListKind--;
         }
         RefreshList(this);
-        sound->StartSeqArc(0xf1);
+        sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
         ShowListKind(mListKind);
         return -2;
     }
@@ -454,7 +454,7 @@ s32 CDictionaryScene::UpdateListInput() {
             mListKind++;
         }
         RefreshList(this);
-        sound->StartSeqArc(0xf1);
+        sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
         ShowListKind(mListKind);
         return -2;
     }
@@ -469,7 +469,7 @@ void CDictionaryScene::UpdateRowSelect() {
     }
     sound = &gSoundManager;
     if (mMenuManager.GetPressedButtonId(1) == 4 && mMenuManager.IsScreenMoving(0) == FALSE) {
-        sound->StartSeqArc(0xe6);
+        sound->StartSeqArc(SE_MEN_OPEN_01);
         OpenEntry();
         mStep = DICTIONARY_STEP_SWITCH_VIEW;
         return;
@@ -483,7 +483,7 @@ void CDictionaryScene::UpdateRowSelect() {
     if (mListedCount <= 0) {
         return;
     }
-    sound->StartSeqArc(0xe6);
+    sound->StartSeqArc(SE_MEN_OPEN_01);
     OpenEntry();
     mStep = DICTIONARY_STEP_SWITCH_VIEW;
 }
@@ -502,7 +502,7 @@ s32 CDictionaryScene::UpdateEntryView() {
             buttonId = mMenuManager.GetPressedButtonId(1);
             switch (buttonId) {
                 case 0:
-                    sound->StartSeqArc(0xe7);
+                    sound->StartSeqArc(SE_MEN_CLOSE_01);
                     mMenuManager.SetButtonAnimation(0, 0, 1);
                     CloseEntry();
                     mStep = DICTIONARY_STEP_SWITCH_VIEW;
@@ -519,7 +519,7 @@ s32 CDictionaryScene::UpdateEntryView() {
                     keys = gKeyInput.GetPadKey();
                     pressed = keys->mPressed;
                     if ((u16) (pressed & 2) != 0) {
-                        sound->StartSeqArc(0xe7);
+                        sound->StartSeqArc(SE_MEN_CLOSE_01);
                         mMenuManager.SetButtonAnimation(0, 0, 1);
                         CloseEntry();
                         mStep = DICTIONARY_STEP_SWITCH_VIEW;
@@ -567,7 +567,7 @@ s32 CDictionaryScene::UpdateEntryView() {
 void CDictionaryScene::PressNextPageButton() {
     s32 x;
 
-    gSoundManager.StartSeqArc(0xf1);
+    gSoundManager.StartSeqArc(SE_MEN_CATEGORY_CHANGE);
     mPageId++;
     mMenuManager.SetButtonAnimation(0, 8, 1);
     x = mMenuManager.GetComponentX(0, 0x10);
@@ -668,7 +668,7 @@ s32 gPrevButtonPageRanges[124] = {
 void CDictionaryScene::PressPrevPageButton() {
     s32 x;
 
-    gSoundManager.StartSeqArc(0xf1);
+    gSoundManager.StartSeqArc(SE_MEN_CATEGORY_CHANGE);
     mPageId--;
     mMenuManager.SetButtonAnimation(0, 9, 3);
     x = mMenuManager.GetComponentX(0, 0xf);

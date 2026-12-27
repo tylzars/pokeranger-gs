@@ -58,9 +58,9 @@ CFieldMenuScene::CFieldMenuScene() {
     SoundManager *sound = &gSoundManager;
 
     sound->func_02021d7c();
-    if (sound->IsSeqPlaying(0x30) == FALSE) {
-        sound->LoadSeqGroupTwin(0x31);
-        sound->StartSeq(0x30, 0);
+    if (sound->IsSeqPlaying(SEQ_BGM_MENU) == FALSE) {
+        sound->LoadSeqGroupTwin(GRP_BGM_MENU);
+        sound->StartSeq(SEQ_BGM_MENU, 0);
     }
     mPartyList.SetMenuManager(&mMenuManager);
 }
@@ -251,7 +251,7 @@ s32 CFieldMenuScene::Update() {
             nextIndex = rightItems[mCursorIndex];
         }
         if (nextIndex >= 0) {
-            sound->StartSeqArc(0xf2);
+            sound->StartSeqArc(SE_MEN_CURSOR_01);
             mPrevCursorIndex = mCursorIndex;
             mCursorIndex = nextIndex;
             SetCursor();
@@ -294,7 +294,7 @@ s32 CFieldMenuScene::Update() {
                 mMenuManager.MoveComponentByTwin(0, 1, 1, 2);
                 mMenuManager.MoveComponentByTwin(0, 2, 1, 2);
                 mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
-                sound->StartSeqArc(0xe6);
+                sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_PLAYER_STATUS;
                 break;
             case 1:
@@ -303,7 +303,7 @@ s32 CFieldMenuScene::Update() {
                 mMenuManager.PrintLabelText(0, 12, messages->GetMessage(0x010000e5, 3), 41, 2, 1, 1, FALSE);
                 mMenuManager.MoveComponentByTwin(0, 3, 1, 2);
                 mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
-                sound->StartSeqArc(0xe6);
+                sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_RELEASE;
                 break;
             case 2:
@@ -313,11 +313,11 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.PrintLabelText(0, 13, messages->GetMessage(0x010000e5, 2), 41, 2, 1, 1, FALSE);
                     mMenuManager.MoveComponentByTwin(0, 4, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
-                    sound->StartSeqArc(0xe6);
+                    sound->StartSeqArc(SE_MEN_OPEN_01);
                     gSaveData.SetSaveValue(0x21, 0);
                     mNextSceneId = SCENE_ID_STYLER_CUSTOM;
                 } else {
-                    sound->StartSeqArc(0xe1);
+                    sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
             case 3:
@@ -327,10 +327,10 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.PrintLabelText(0, 14, messages->GetMessage(0x010000e5, 9), 41, 2, 1, 1, FALSE);
                     mMenuManager.MoveComponentByTwin(0, 5, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
-                    sound->StartSeqArc(0xe6);
+                    sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_SIGN_MEMO;
                 } else {
-                    sound->StartSeqArc(0xe1);
+                    sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
             case 4:
@@ -340,10 +340,10 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.PrintLabelText(0, 15, messages->GetMessage(0x010000e5, 4), 41, 2, 1, 1, FALSE);
                     mMenuManager.MoveComponentByTwin(0, 6, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
-                    sound->StartSeqArc(0xe6);
+                    sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_QUEST;
                 } else {
-                    sound->StartSeqArc(0xe1);
+                    sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
             case 5:
@@ -354,10 +354,10 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.MoveComponentByTwin(0, 7, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     gSaveData.SetSceneArg(0, 0);
-                    sound->StartSeqArc(0xe6);
+                    sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_BROWSER;
                 } else {
-                    sound->StartSeqArc(0xe1);
+                    sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
             case 6:
@@ -368,10 +368,10 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.MoveComponentByTwin(0, 8, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
                     gSaveData.SetSceneArg(0, 0);
-                    sound->StartSeqArc(0xe6);
+                    sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_MAP;
                 } else {
-                    sound->StartSeqArc(0xe1);
+                    sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
             case 7:
@@ -381,10 +381,10 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.PrintLabelText(0, 18, messages->GetMessage(0x010000e5, 7), 41, 2, 1, 1, FALSE);
                     mMenuManager.MoveComponentByTwin(0, 9, 1, 2);
                     mMenuManager.MoveComponentByTwin(0, 10, 1, 2);
-                    sound->StartSeqArc(0xe6);
+                    sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_DICTIONARY;
                 } else {
-                    sound->StartSeqArc(0xe1);
+                    sound->StartSeqArc(SE_MEN_TAP_NG_01);
                 }
                 break;
             case 8:
@@ -393,12 +393,12 @@ s32 CFieldMenuScene::Update() {
                     mMenuManager.ClearLabel(0, 19, 0);
                     mMenuManager.PrintLabelText(0, 19, messages->GetMessage(0x010000e5, 8), 41, 7, 1, 1, FALSE);
                     mMenuManager.MoveComponentBy(0, 10, 0, 1);
-                    sound->StartSeqArc(0xe6);
+                    sound->StartSeqArc(SE_MEN_OPEN_01);
                     mNextSceneId = SCENE_ID_FIELD_MENU_SUSPEND;
                 }
                 break;
             case 9:
-                sound->StartSeqArc(0xe7);
+                sound->StartSeqArc(SE_MEN_CLOSE_01);
                 mMenuManager.SetButtonAnimation(0, 0, 1);
                 mNextSceneId = SCENE_ID_FIELD;
                 break;

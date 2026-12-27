@@ -244,7 +244,7 @@ void SkyControls::UpdateInput() {
             isDescentPressed = TRUE;
         }
         if (isDescentPressed == TRUE) {
-            gSoundManager.StartSeqArc(4);
+            gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
             mDescentButton.SetAnim(2, 0);
             pressed = 0;
             held = 0;
@@ -262,7 +262,7 @@ void SkyControls::UpdateInput() {
             isMenuPressed = TRUE;
         }
         if (isMenuPressed == TRUE) {
-            gSoundManager.StartSeqArc(4);
+            gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
             mMenuButton.SetAnim(2, 0);
             pressed = 0;
             held = 0;

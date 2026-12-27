@@ -118,7 +118,7 @@ void BonusPointsDisplay::Update(s32 frames) {
                 return;
             }
             mState = BONUS_POINTS_STATE_DONE;
-            gSoundManager.StartSeqArc(0x5c);
+            gSoundManager.StartSeqArc(SE_EVE_ACTIONSIGN_01);
             break;
     }
 }

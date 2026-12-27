@@ -259,8 +259,8 @@ void MessageBanner::SetupDefaultKind() {
         cellIndex++;
         cell++;
     } while (cellIndex < 4);
-    gSoundManager.LoadSeqGroupTwin(0x53);
-    gSoundManager.StartSeq(0x52, 0);
+    gSoundManager.LoadSeqGroupTwin(GRP_FAN_MISSION_START);
+    gSoundManager.StartSeq(SEQ_FAN_MISSION_START, 0);
     mStatus = BANNER_STATUS_APPEARING;
 }
 
@@ -358,8 +358,8 @@ void MessageBanner::SetupKind22() {
     mCells[9].ClearCell();
     mCells[10].ClearCell();
     mCells[11].ClearCell();
-    gSoundManager.LoadSeqGroupTwin(0x54);
-    gSoundManager.StartSeq(0x53, 0);
+    gSoundManager.LoadSeqGroupTwin(GRP_FAN_MISSION_CLEAR);
+    gSoundManager.StartSeq(SEQ_FAN_MISSION_CLEAR, 0);
     mStatus = BANNER_STATUS_APPEARING;
 }
 
@@ -382,6 +382,6 @@ void MessageBanner::SetupKind25() {
     mCellPositions[1].mY = -0x40000;
     mCells[0].SetAnimation(1, 0x1000, 0);
     mCells[1].SetAnimation(0, 0x1000, 0);
-    gSoundManager.LoadSeqGroupTwin(0x6b);
+    gSoundManager.LoadSeqGroupTwin(GRP_FAN_PICHU_01);
     mStatus = BANNER_STATUS_APPEARING;
 }

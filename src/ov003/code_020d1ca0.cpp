@@ -240,18 +240,18 @@ void CCaptureContext::InitResources() {
     soundManager = &gSoundManager;
     soundManager->func_02021dc8();
     if (mScriptedMode & 1) {
-        soundManager->LoadGroup(0xe5);
-        soundManager->LoadGroup(0x87);
-        soundManager->LoadGroup(0x7f);
-        soundManager->LoadGroup(0x8f);
+        soundManager->LoadGroup(GRP_COM_SYSTEM);
+        soundManager->LoadGroup(GRP_ACT_ELECTRIC_04);
+        soundManager->LoadGroup(GRP_ACT_JUMP_01);
+        soundManager->LoadGroup(GRP_ACT_WARP_02);
     } else {
-        soundManager->LoadGroup(0x87);
-        soundManager->LoadGroup(0x7f);
-        soundManager->LoadGroup(0x73);
-        soundManager->LoadGroup(0x8f);
+        soundManager->LoadGroup(GRP_ACT_ELECTRIC_04);
+        soundManager->LoadGroup(GRP_ACT_JUMP_01);
+        soundManager->LoadGroup(GRP_ACT_BREAK_01);
+        soundManager->LoadGroup(GRP_ACT_WARP_02);
     }
     if (IsSinglePlay() == 0) {
-        soundManager->LoadGroup(0xd4);
+        soundManager->LoadGroup(GRP_CAP_GATTAI);
     }
     soundManager->SetSeqTempoRatio(0x100);
     if (IsSinglePlay() != 0 || HasCaptureFlag1() == 0) {
@@ -900,48 +900,48 @@ void CCaptureContext::StartCaptureSeq(s32 seqKind) {
     soundManager = (&gSoundManager);
     switch (seqKind) {
         case 1:
-            soundManager->LoadSeqGroup(0x2c);
-            soundManager->StartSeq(0x2b, 0);
+            soundManager->LoadSeqGroup(GRP_BGM_CAP_NAPPERS);
+            soundManager->StartSeq(SEQ_BGM_CAP_NAPPERS, 0);
             return;
         case 2:
-            soundManager->LoadSeqGroup(0x2d);
-            soundManager->StartSeq(0x2c, 0);
+            soundManager->LoadSeqGroup(GRP_BGM_CAP_NAPPERS_LEADER);
+            soundManager->StartSeq(SEQ_BGM_CAP_NAPPERS_LEADER, 0);
             return;
         case 3:
-            soundManager->LoadSeqGroup(0x2e);
-            soundManager->StartSeq(0x2d, 0);
+            soundManager->LoadSeqGroup(GRP_BGM_CAP_EDWARD01);
+            soundManager->StartSeq(SEQ_BGM_CAP_EDWARD, 0);
             return;
         case 4:
-            soundManager->LoadSeqGroup(0x3e);
-            soundManager->StartSeq(0x3d, 0);
+            soundManager->LoadSeqGroup(GRP_BGM_CAP_TEAPARTY);
+            soundManager->StartSeq(SEQ_BGM_CAP_TEAPARTY, 0);
             return;
         case 5:
-            soundManager->LoadSeqGroup(0x3f);
-            soundManager->StartSeq(0x3e, 0);
+            soundManager->LoadSeqGroup(GRP_BGM_CAP_EDWARD02);
+            soundManager->StartSeq(SEQ_BGM_CAP_EDWARD02, 0);
             return;
         case 6:
-            soundManager->LoadSeqGroup(0x40);
-            soundManager->StartSeq(0x3f, 0);
+            soundManager->LoadSeqGroup(GRP_BGM_CAP_LEGENDPOKE);
+            soundManager->StartSeq(SEQ_BGM_CAP_LEGENDPOKE, 0);
             return;
         case 7:
-            soundManager->LoadSeqGroup(0x3c);
-            soundManager->StartSeq(0x3b, 0);
+            soundManager->LoadSeqGroup(GRP_BGM_CAP_YOROI);
+            soundManager->StartSeq(SEQ_BGM_CAP_YOROI, 0);
             return;
         case 8:
-            soundManager->LoadSeqGroup(0x1a);
-            soundManager->StartSeq(0x19, 0);
+            soundManager->LoadSeqGroup(GRP_BGM_CAP_NET_BOSS_01);
+            soundManager->StartSeq(SEQ_BGM_CAP_NET_BOSS_01, 0);
             return;
         case 9:
-            soundManager->LoadSeqGroup(0x1b);
-            soundManager->StartSeq(0x1a, 0);
+            soundManager->LoadSeqGroup(GRP_BGM_CAP_NET_BOSS_02);
+            soundManager->StartSeq(SEQ_BGM_CAP_NET_BOSS_02, 0);
             return;
         case 0xa:
-            soundManager->LoadSeqGroup(0x4b);
-            soundManager->StartSeq(0x4a, 0);
+            soundManager->LoadSeqGroup(GRP_BGM_CAP_NET_BOSS_03);
+            soundManager->StartSeq(SEQ_BGM_CAP_NET_BOSS_03, 0);
             return;
     }
-    soundManager->LoadSeqGroup(0x2b);
-    soundManager->StartSeq(0x2a, 0);
+    soundManager->LoadSeqGroup(GRP_BGM_CAP_NORMAL);
+    soundManager->StartSeq(SEQ_BGM_CAP_NORMAL, 0);
 }
 
 void CCaptureContext::SetMemberKind(s32 playerIndex, s32 ownAid) {

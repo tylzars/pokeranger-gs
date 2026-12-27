@@ -242,11 +242,11 @@ BOOL DemoMenu::UpdateInput() {
         } while (mItems[mSelectedIndex].mIsShown == FALSE);
     }
     if (lastIndex != mSelectedIndex) {
-        sound->StartSeqArc(0xf2);
+        sound->StartSeqArc(SE_MEN_CURSOR_01);
         MoveCursor();
     }
     if (isTaken == TRUE) {
-        sound->StartSeqArc(0xe3);
+        sound->StartSeqArc(SE_MEN_YES_01);
         u16 *screenData = mBgFiles.mScreenFile.GetRawData();
         const struct RectS16 *rect = mItems[mSelectedIndex].mRect;
         screenData += (GetDemoMenuRectX(rect) >> 3) + rect->mY * 4;

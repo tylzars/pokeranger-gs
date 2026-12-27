@@ -81,7 +81,7 @@ void CFieldTargetObjectElectricFloor::UpdateCycle(CFieldContext *context) {
                 return;
             }
             if (mIsHitSoundOn == TRUE) {
-                gSoundManager.StopSeqArc(0x1df, 0);
+                gSoundManager.StopSeqArc(SE_FLD_THUNDER_02, 0);
             }
             SetState(3, -1);
             break;
@@ -119,7 +119,7 @@ BOOL CFieldTargetObjectElectricFloor::CheckPlayerHit(CFieldContext *context, s32
         }
         if (player->KnockBack(0, 0, frames, 2, frames, 0x800) != 0) {
             if (context->GetGauge(-1) != 0) {
-                StartSeqArcByDistance(0x1df);
+                StartSeqArcByDistance(SE_FLD_THUNDER_02);
                 mIsHitSoundOn = TRUE;
             }
         }

@@ -1018,7 +1018,7 @@ s32 CCapturePlayer::UpdateAssistChoice(s32 frames) {
         choice = GetPartyMenu(this)->GetTouchedItem(mTouchPos.mX, mTouchPos.mY);
         if (choice == -1) {
             mAssistState = CAPTURE_ASSIST_NONE;
-            StartSeqArcIfOwn(0x173);
+            StartSeqArcIfOwn(SE_CAP_NO_01);
             GetPartyMenu(this)->Close();
             hiddenGauge = mGauge;
             hiddenGauge->mStateFrames = 0;
@@ -1041,7 +1041,7 @@ s32 CCapturePlayer::UpdateAssistChoice(s32 frames) {
         GetPartyMenu(this)->Close();
         mAssistManage->SetCurrentAssist(mPartyIndex);
         mAssistManage->SetPlacePosition(mTouchPos.mX, mTouchPos.mY);
-        StartSeqArcIfOwn(0x16b);
+        StartSeqArcIfOwn(SE_CAP_DRAG);
         return 1;
     }
     if (mPartyIndex != -1 && IsTouching() != FALSE) {
@@ -1066,7 +1066,7 @@ s32 CCapturePlayer::UpdateAssistChoice(s32 frames) {
             GetPartyMenu(this)->Close();
             mAssistManage->SetCurrentAssist(mPartyIndex);
             mAssistManage->SetPlacePosition(mTouchPos.mX, mTouchPos.mY);
-            StartSeqArcIfOwn(0x16b);
+            StartSeqArcIfOwn(SE_CAP_DRAG);
         }
     } else {
         mPartyIndex = -1;
@@ -1085,7 +1085,7 @@ s32 CCapturePlayer::UpdateAssistPlacement(s32 frames) {
         if (prevX >= 0xe8) {
             prevY = mPrevTouchY;
             if (prevY >= 0xa8) {
-                StartSeqArcIfOwn(0x173);
+                StartSeqArcIfOwn(SE_CAP_NO_01);
                 mAssistManage->CancelPlacement();
                 mPartyIndex = -1;
                 mAssistState = CAPTURE_ASSIST_NONE;
@@ -1101,7 +1101,7 @@ s32 CCapturePlayer::UpdateAssistPlacement(s32 frames) {
         command.mArgs.mHalves[3] = mAssistManage->mPlaceAngle;
         commandManage->StoreCommand(&command, 1);
         mAssistState = CAPTURE_ASSIST_NONE;
-        StartSeqArcIfOwn(0x16c);
+        StartSeqArcIfOwn(SE_CAP_DROP);
     } else {
         mAssistManage->SetPlacePosition(mTouchPos.mX, mTouchPos.mY);
     }
@@ -1134,7 +1134,7 @@ void CCapturePlayer::UpdateGaugeEmpty(s32 frames) {
     if (emptyFrames != 0x4e) {
         return;
     }
-    StartStreamIfOwn(0x219);
+    StartStreamIfOwn(STRM_CAP_GAMEOVER_01);
 }
 
 void CCapturePlayer::Draw() {
@@ -1376,7 +1376,7 @@ void CCapturePlayer::StartLine(s32 x, s32 y) {
     mStrokeState = CAPTURE_STROKE_STARTED;
     stylerTip = &mStylerTip;
     stylerTip->SetAnim(1 << mPlayerIndex, 1);
-    StartPitchedSeqArcIfOwn(0x140);
+    StartPitchedSeqArcIfOwn(SE_CAP_LINE_01);
     mLineSoundPitch = 0;
     SetLineSoundPitch(0);
     loopFlagPtr = &loopFlag;
@@ -1479,7 +1479,7 @@ void CCapturePlayer::StartGaugeEmpty() {
     CActor *stylerTip;
     CActor *tipAlias;
 
-    StartSeqArcIfOwn(0x166);
+    StartSeqArcIfOwn(SE_CAP_DAMAGE_03);
     mStylerTip.SetData(gCaptureActorDataManage.FindData(0x18fd, 0xf, 0x45), NULL);
     stylerTip = &mStylerTip;
     stylerTip->SetAnim(1, 1);
@@ -1699,14 +1699,14 @@ s32 CCapturePlayer::CheckAssistButton() {
             }
             mPartyIndex = -1;
             mGauge->PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
-            StartSeqArcIfOwn(0x172);
+            StartSeqArcIfOwn(SE_CAP_TOUCH_01);
             GetPartyMenu(this)->Open();
             gauge = mGauge;
             gauge->HideIfNoValueEffect();
             mAssistState = CAPTURE_ASSIST_CHOOSING;
         } else {
             mGauge->PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
-            StartSeqArcIfOwn(0x172);
+            StartSeqArcIfOwn(SE_CAP_TOUCH_01);
             command.mTarget = mPlayerIndex;
             command.mCommand = 0x86;
             command.mArgs.mBytes[0] = 0;
@@ -1719,7 +1719,7 @@ s32 CCapturePlayer::CheckAssistButton() {
     if (button != PLAYER_GAUGE_BUTTON_DISABLED) {
         return 0;
     }
-    StartSeqArcIfOwn(0x16e);
+    StartSeqArcIfOwn(SE_CAP_TAP_NG_01);
     return 1;
 }
 
@@ -1960,7 +1960,7 @@ s32 CCapturePlayer::CheckRunawayButton() {
     if (button == PLAYER_GAUGE_BUTTON_LEFT) {
         if (mContext->IsSinglePlay() != 0) {
             mGauge->PressButton(PLAYER_GAUGE_BUTTON_LEFT);
-            StartSeqArcIfOwn(0x172);
+            StartSeqArcIfOwn(SE_CAP_TOUCH_01);
             mContext->RequestRunawayTwin();
         }
         return 1;
@@ -1968,7 +1968,7 @@ s32 CCapturePlayer::CheckRunawayButton() {
     if (button != PLAYER_GAUGE_BUTTON_DISABLED) {
         return 0;
     }
-    StartSeqArcIfOwn(0x16e);
+    StartSeqArcIfOwn(SE_CAP_TAP_NG_01);
     return 1;
 }
 
@@ -2146,7 +2146,7 @@ void CCapturePlayer::UpdateCharge() {
             return;
         }
         if (self->mChargeFrames == 0x14) {
-            self->StartSeqArcIfOwn(0x152);
+            self->StartSeqArcIfOwn(SE_CAP_CHARGE_01);
             self->StartChargeEnvEffect();
         }
         self->mChargeFrames++;
@@ -2155,7 +2155,7 @@ void CCapturePlayer::UpdateCharge() {
                 self->mChargeFrames = 0;
                 self->mStylerLine.mChargeLevel = 1;
                 self->mStylerLine.mLevelFrames = 0;
-                self->StartStreamIfOwn(0x218);
+                self->StartStreamIfOwn(STRM_CAP_CHARGE_02);
                 self->mChargeEffect.SetData(self->mChargeEffectData, NULL);
                 self->mChargeEffect.RestartAnim();
                 self->mChargeEffect.SetAnim(1, 1);
@@ -2165,13 +2165,13 @@ void CCapturePlayer::UpdateCharge() {
                 self->mChargeUpActor.SetAnim(4, 1);
                 self->mChargeAnimStep = 1;
                 self->mChargeAnimFrames = 0;
-                self->StartPitchedSeqArcIfOwn(0x140);
+                self->StartPitchedSeqArcIfOwn(SE_CAP_LINE_01);
             }
             if (self->mStylerLine.mChargeLevel == 1 && self->mChargeFrames == 0x78 - self->mChargeUpgrade * 0x14) {
                 self->mChargeFrames = 0;
                 self->mStylerLine.mChargeLevel = 2;
                 self->mStylerLine.mLevelFrames = 0;
-                self->StartStreamIfOwn(0x218);
+                self->StartStreamIfOwn(STRM_CAP_CHARGE_02);
                 self->mChargeEffect.SetData(self->mChargeEffectData, NULL);
                 self->mChargeEffect.RestartAnim();
                 self->mChargeEffect.SetAnim(1, 1);
@@ -2181,7 +2181,7 @@ void CCapturePlayer::UpdateCharge() {
                 self->mChargeUpActor.SetAnim(4, 1);
                 self->mChargeAnimStep = 1;
                 self->mChargeAnimFrames = 0;
-                self->StartPitchedSeqArcIfOwn(0x140);
+                self->StartPitchedSeqArcIfOwn(SE_CAP_LINE_01);
             }
         } else if (self->mStylerLine.mChargeLevel == 0) {
             penYFx = self->mChargeUpgrade;
@@ -2192,7 +2192,7 @@ void CCapturePlayer::UpdateCharge() {
                 self->mChargeFrames = 0;
                 self->mStylerLine.mChargeLevel = 1;
                 self->mStylerLine.mLevelFrames = 0;
-                self->StartStreamIfOwn(0x218);
+                self->StartStreamIfOwn(STRM_CAP_CHARGE_02);
                 SetStylerTipData(1);
             }
         }
@@ -2295,7 +2295,7 @@ s32 CCapturePlayer::HitPokemonInCircle() {
             }
             mLoopFrames = 0;
             if (isAllImmune) {
-                StartSeqArcIfOwn(0x168);
+                StartSeqArcIfOwn(SE_CAP_NODAMAGE);
             } else if (mCircle.mLinkKind == CAPTURE_LOOP_LINK_SHARED) {
                 PlayLinkEffect();
             } else {
@@ -2304,10 +2304,10 @@ s32 CCapturePlayer::HitPokemonInCircle() {
                 if (i > 5) {
                     i = 5;
                 }
-                StartSeqArcIfOwn(i + 0x143);
+                StartSeqArcIfOwn(i + SE_CAP_KAKOMI_01);
             }
         } else {
-            StartSeqArcIfOwn(0x149);
+            StartSeqArcIfOwn(SE_CAP_NGCAPTURE_01);
             for (s32 i = 0; i < 20; i++) {
                 mLineParticles[i].SetPositionXY(-0x14000, 0xe2000);
             }
@@ -2381,7 +2381,7 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
                 }
             }
             if (isAllImmune) {
-                self->StartSeqArcIfOwn(0x168);
+                self->StartSeqArcIfOwn(SE_CAP_NODAMAGE);
             } else if (self->mCircle.mLinkKind == CAPTURE_LOOP_LINK_SHARED) {
                 self->PlayLinkEffect();
             } else {
@@ -2390,10 +2390,10 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
                 if (i > 5) {
                     i = 5;
                 }
-                self->StartSeqArcIfOwn(i + 0x143);
+                self->StartSeqArcIfOwn(i + SE_CAP_KAKOMI_01);
             }
         } else {
-            self->StartSeqArcIfOwn(0x149);
+            self->StartSeqArcIfOwn(SE_CAP_NGCAPTURE_01);
             for (s32 i = 0; i < 20; i++) {
                 self->mLineParticles[i].SetPositionXY(-0x14000, 0xe2000);
             }
@@ -2408,7 +2408,7 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
         commandManage->StoreCommand(&command, 1);
         if (hitBits != 0) {
             if (isAllImmune) {
-                self->StartSeqArcIfOwn(0x168);
+                self->StartSeqArcIfOwn(SE_CAP_NODAMAGE);
             } else if (self->mCircle.mLinkKind == CAPTURE_LOOP_LINK_SHARED) {
                 self->PlayLinkEffect();
             } else {
@@ -2417,10 +2417,10 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
                 if (i > 5) {
                     i = 5;
                 }
-                self->StartSeqArcIfOwn(i + 0x143);
+                self->StartSeqArcIfOwn(i + SE_CAP_KAKOMI_01);
             }
         } else {
-            self->StartSeqArcIfOwn(0x149);
+            self->StartSeqArcIfOwn(SE_CAP_NGCAPTURE_01);
             for (s32 i = 0; i < 20; i++) {
                 self->mLineParticles[i].SetPositionXY(-0x14000, 0xe2000);
             }
@@ -2799,7 +2799,7 @@ s32 CCapturePlayer::JoinDelta(s32 joinIndex) {
         gSoundManager.SetSeqTempoRatio(0x100);
     }
     if (joinResult == CAPTURE_DELTA_LINK_ADDED) {
-        gSoundManager.StartSeqArc(0x175);
+        gSoundManager.StartSeqArc(SE_CAP_GATTAI);
     }
     if (joinResult == CAPTURE_DELTA_LINK_CLOSED) {
         if (mKind == 1) {
@@ -2883,7 +2883,7 @@ s32 CCapturePlayer::SetComboCount(s32 count) {
     comboCount = mComboCount;
     if ((u32) comboCount >= 5) {
         if (comboCount % 5 == 0) {
-            StartSeqArcIfOwn(0x15e);
+            StartSeqArcIfOwn(SE_CAP_CHAIN_02);
         }
     }
     maxCombo = mStats.mHighestCombo;
@@ -2899,7 +2899,7 @@ s32 CCapturePlayer::SetComboCount(s32 count) {
 void CCapturePlayer::PlayLinkEffect() {
     CActor *linkEffect;
 
-    StartSeqArcIfOwn(0x175);
+    StartSeqArcIfOwn(SE_CAP_GATTAI);
     mLinkEffectTimer = 0x20;
     linkEffect = &mLinkEffect;
     linkEffect->SetAnim(1, 1);

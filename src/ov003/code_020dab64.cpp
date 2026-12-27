@@ -259,10 +259,10 @@ void CCapturePichuSupport::RequestLeave() {
     if ((mFlags & 1) == 0) {
         return;
     }
-    gSoundManager.StopSeqArc(0x1aa, 0);
-    gSoundManager.StopSeqArc(0x1ab, 0);
-    gSoundManager.StopSeqArc(0x1ac, 0);
-    gSoundManager.StopSeqArc(0x1ad, 0);
+    gSoundManager.StopSeqArc(SE_ASS_PICHU_01, 0);
+    gSoundManager.StopSeqArc(SE_ASS_PICHU_02, 0);
+    gSoundManager.StopSeqArc(SE_ASS_PICHU_03, 0);
+    gSoundManager.StopSeqArc(SE_ASS_PICHU_04, 0);
     switch (mState) {
         case PICHU_SUPPORT_STATE_ENTER:
             mFlags = mFlags | 8;
@@ -351,7 +351,7 @@ void CCapturePichuSupport::UpdateFirstAttack() {
     step = mStep;
     switch (step) {
         case 1:
-            gSoundManager.StartSeqArc(0x1aa);
+            gSoundManager.StartSeqArc(SE_ASS_PICHU_01);
             mAnimSpeed = 0x1000;
             SetAnim(0x80, 0);
             skill = &mSkills[mSkillIndex];
@@ -382,7 +382,7 @@ void CCapturePichuSupport::UpdateFirstAttack() {
                 mSkills[mSkillIndex].mAngle = mAttackAngle;
                 return;
             }
-            gSoundManager.StopSeqArc(0x1aa, 0);
+            gSoundManager.StopSeqArc(SE_ASS_PICHU_01, 0);
             skillIndex = mSkillIndex;
             nextIndex = skillIndex + 1;
             skillCount = mSkillCount;
@@ -419,7 +419,7 @@ void CCapturePichuSupport::UpdateSecondAttack() {
     step = mStep;
     switch (step) {
         case 1:
-            gSoundManager.StartSeqArc(0x1ab);
+            gSoundManager.StartSeqArc(SE_ASS_PICHU_02);
             mAnimSpeed = 0x1800;
             SetAnim(0x80, 0);
             skill = &mSkills[mSkillIndex];
@@ -429,7 +429,7 @@ void CCapturePichuSupport::UpdateSecondAttack() {
             if (IsSkillScriptRunning(&mSkills[mSkillIndex]) != FALSE) {
                 return;
             }
-            gSoundManager.StopSeqArc(0x1ab, 0);
+            gSoundManager.StopSeqArc(SE_ASS_PICHU_02, 0);
             skillIndex = mSkillIndex;
             nextIndex = skillIndex + 1;
             skillCount = mSkillCount;
@@ -466,7 +466,7 @@ void CCapturePichuSupport::UpdateThirdAttack() {
     step = mStep;
     switch (step) {
         case 1:
-            gSoundManager.StartSeqArc(0x1ac);
+            gSoundManager.StartSeqArc(SE_ASS_PICHU_03);
             mAnimSpeed = 0x2000;
             SetAnim(0x80, 0);
             skill = &mSkills[mSkillIndex];
@@ -476,7 +476,7 @@ void CCapturePichuSupport::UpdateThirdAttack() {
             if (IsSkillScriptRunning(&mSkills[mSkillIndex]) != FALSE) {
                 return;
             }
-            gSoundManager.StopSeqArc(0x1ac, 0);
+            gSoundManager.StopSeqArc(SE_ASS_PICHU_03, 0);
             skillIndex = mSkillIndex;
             nextIndex = skillIndex + 1;
             skillCount = mSkillCount;
@@ -510,7 +510,7 @@ void CCapturePichuSupport::UpdateFourthAttack() {
     step = mStep;
     switch (step) {
         case 1:
-            gSoundManager.StartSeqArc(0x1ad);
+            gSoundManager.StartSeqArc(SE_ASS_PICHU_04);
             mAnimSpeed = 0x1000;
             SetAnim(0x400, 0);
             skill = &mSkills[mSkillIndex];
@@ -629,10 +629,10 @@ void CCapturePichuSupport::StopSkillEffects() {
 
 void CCapturePichuSupport::Disable() {
     if ((mFlags & 1) != 0) {
-        gSoundManager.StopSeqArc(0x1aa, 0);
-        gSoundManager.StopSeqArc(0x1ab, 0);
-        gSoundManager.StopSeqArc(0x1ac, 0);
-        gSoundManager.StopSeqArc(0x1ad, 0);
+        gSoundManager.StopSeqArc(SE_ASS_PICHU_01, 0);
+        gSoundManager.StopSeqArc(SE_ASS_PICHU_02, 0);
+        gSoundManager.StopSeqArc(SE_ASS_PICHU_03, 0);
+        gSoundManager.StopSeqArc(SE_ASS_PICHU_04, 0);
         switch (mState) {
             case 2:
             case PICHU_SUPPORT_STATE_ATTACK:

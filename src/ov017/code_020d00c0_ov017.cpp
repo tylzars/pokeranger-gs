@@ -369,7 +369,7 @@ s32 CPlayerStatusScene::Update() {
         switch (buttonId) {
             default:
                 if (buttonId == 6) {
-                    sound->StartSeqArc(0xe7);
+                    sound->StartSeqArc(SE_MEN_CLOSE_01);
                     mMenuManager.SetButtonAnimation(0, 6, 1);
                     gScreenFaders.StartFadeOut(0, 0x1e, 1);
                     gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -395,7 +395,7 @@ s32 CPlayerStatusScene::Update() {
         keys = gKeyInput.GetPadKey();
         pressed = keys->mPressed;
         if ((u16) (pressed & 2) != 0) {
-            sound->StartSeqArc(0xe7);
+            sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 6, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -446,7 +446,7 @@ void CPlayerStatusScene::QueueScreenCopy(u16 screenParam, u16 bgParam, u16 srcXP
 void CPlayerStatusScene::PressPrevButton() {
     s32 x;
 
-    gSoundManager.StartSeqArc(0xf1);
+    gSoundManager.StartSeqArc(SE_MEN_CATEGORY_CHANGE);
     mMenuManager.SetButtonAnimation(0, 1, 3);
     x = mMenuManager.GetComponentX(0, 3);
     mMenuManager.SetComponentPosition(0, 3, x, mMenuManager.GetComponentY(0, 3) + 1);
@@ -494,7 +494,7 @@ void CPlayerStatusScene::ShowPrevChapter() {
 void CPlayerStatusScene::PressNextButton() {
     s32 x;
 
-    gSoundManager.StartSeqArc(0xf1);
+    gSoundManager.StartSeqArc(SE_MEN_CATEGORY_CHANGE);
     mMenuManager.SetButtonAnimation(0, 0, 1);
     x = mMenuManager.GetComponentX(0, 4);
     mMenuManager.SetComponentPosition(0, 4, x, mMenuManager.GetComponentY(0, 4) + 1);

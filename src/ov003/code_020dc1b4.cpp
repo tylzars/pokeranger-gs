@@ -97,7 +97,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
         case 2:
             if (IsMoving() == 0) {
                 StartBounce();
-                gSoundManager.StartSeqArc(0x170);
+                gSoundManager.StartSeqArc(SE_CAP_PARTNER_IN);
                 mState = 3;
             }
             break;
@@ -123,7 +123,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
             if (IsTapped(GetPosition()) == TRUE) {
                 SetAnim(1, 0);
                 mHeightMotion.StartJump(0x8000, 0x14, 0);
-                gSoundManager.StartStreamTwin(0xac, 0x40);
+                gSoundManager.StartStreamTwin(STRM_PV_172, 0x40);
                 mFlags |= 2;
                 mFrames = 0;
                 mState = 5;
@@ -164,7 +164,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
                 centerPos.mX = 0x80000;
                 centerPos.mY = 0x60000;
                 mMover.StartMoveByFrames(&centerPos, 0x2d);
-                gSoundManager.StartSeqArc(0x171);
+                gSoundManager.StartSeqArc(SE_CAP_PARTNER_OUT);
                 mHeightMotion.StartJump(0x40000, 0x2d, 0);
                 mFrames = 0;
                 mState = 8;

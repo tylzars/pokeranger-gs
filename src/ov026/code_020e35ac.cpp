@@ -239,8 +239,8 @@ void CMultiPlayTradeScene::SetVisiblePlanes() {
 }
 
 void CMultiPlayTradeScene::LoadMenuResource() {
-    LoadSoundGroup(0xe5);
-    StartSeqIfStopped(0x33, 0x32);
+    LoadSoundGroup(GRP_COM_SYSTEM);
+    StartSeqIfStopped(GRP_BGM_RANGERNET, SEQ_BGM_RANGERNET);
     mMessages->FindOrLoad(0x100010c);
     mMessages->FindOrLoad(0x10000f6);
     mMenuManager.StartLoadMenu(0, 0x1388, 0x3000, 0x1000, 0, 1, 0);
@@ -553,7 +553,7 @@ void CMultiPlayTradeScene::UpdateMenu() {
         return;
     }
     if (mIsCancelPending != FALSE && IsSceneChangeRequested() == FALSE) {
-        StartSeqArc(6);
+        StartSeqArc(SE_COM_NO_01);
         mMenuManager.SetButtonAnimation(0, 0x28, 1);
         if (SelectMember(TRADE_MEMBER_NONE, FALSE) != FALSE) {
             mSealInfo.ShowCatches(mSelectedMemberIndex);
@@ -706,19 +706,19 @@ BOOL CMultiPlayTradeScene::OnButtonPressed(s32 buttonId) {
     switch (buttonId) {
         case 0:
             if (SelectMember(0, FALSE)) {
-                StartSeqArc(4);
+                StartSeqArc(SE_COM_TOUCH_01);
                 mSealInfo.ShowCatches(mSelectedMemberIndex);
             }
             break;
         case 1:
             if (SelectMember(1, FALSE)) {
-                StartSeqArc(4);
+                StartSeqArc(SE_COM_TOUCH_01);
                 mSealInfo.ShowCatches(mSelectedMemberIndex);
             }
             break;
         case 2:
             if (SelectMember(2, FALSE)) {
-                StartSeqArc(4);
+                StartSeqArc(SE_COM_TOUCH_01);
                 mSealInfo.ShowCatches(mSelectedMemberIndex);
             }
             break;
@@ -727,7 +727,7 @@ BOOL CMultiPlayTradeScene::OnButtonPressed(s32 buttonId) {
             s32 sentCount;
             s32 targetAid;
 
-            StartSeqArc(5);
+            StartSeqArc(SE_COM_YES_01);
             mNeedsCatchUpdate = TRUE;
             mSentCatches.Clear();
             commuDataManager = gCommuDataManager;
@@ -775,7 +775,7 @@ BOOL CMultiPlayTradeScene::OnButtonPressed(s32 buttonId) {
             break;
         }
         case 6:
-            StartSeqArc(5);
+            StartSeqArc(SE_COM_YES_01);
             mIsFinished = TRUE;
             mIsCancelPending = FALSE;
             mMenuManager.SetButtonAnimation(0, 6, 1);
@@ -800,7 +800,7 @@ void CMultiPlayTradeScene::ToggleCatch(s32 catchIndex) {
     if (catchIndex == -1) {
         return;
     }
-    StartSeqArc(4);
+    StartSeqArc(SE_COM_TOUCH_01);
     mSelectFlags.Toggle(catchIndex);
     SetCursor(catchIndex + TRADE_CURSOR_FIRST_CATCH);
     RefreshCatchRows();

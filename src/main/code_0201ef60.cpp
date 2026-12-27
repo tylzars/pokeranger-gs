@@ -105,7 +105,7 @@ void MessageBanner::UpdateDefaultKind() {
             mStatus = BANNER_STATUS_DONE;
             return;
         case 6:
-            isPlaying = gSoundManager.IsSeqPlaying(0x52);
+            isPlaying = gSoundManager.IsSeqPlaying(SEQ_FAN_MISSION_START);
             if (isPlaying != FALSE) {
                 return;
             }

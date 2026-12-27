@@ -154,7 +154,7 @@ void ScrollList::Update() {
                 s32 cursorX = mManager->GetComponentX(0, mCursorId);
                 s32 row = (touchY - mY) / 0x10;
                 if (row < mItemCount) {
-                    sound->StartSeqArc(0xf2);
+                    sound->StartSeqArc(SE_MEN_CURSOR_01);
                     mRow = row;
                     mManager->SetComponentPosition(0, mCursorId, cursorX, mCursorHomeY + row * 0x10);
                 }
@@ -188,7 +188,7 @@ void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
                 mManager->StartComponentMove(0, mCursorId, upX, upY - 0x10, frames);
                 mRow--;
                 if (mSoundEnabled != FALSE) {
-                    sound->StartSeqArc(0xf2);
+                    sound->StartSeqArc(SE_MEN_CURSOR_01);
                 }
                 return;
             }
@@ -208,7 +208,7 @@ void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
             }
             mScroll--;
             if (mSoundEnabled != FALSE) {
-                sound->StartSeqArc(0xf2);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
             }
             if (mScroll == 0 && mBarY != mBarMinY) {
                 mBarY = mBarMinY;
@@ -223,7 +223,7 @@ void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
                 mManager->StartComponentMove(0, mCursorId, downX, downY + 0x10, frames);
                 mRow++;
                 if (mSoundEnabled != FALSE) {
-                    sound->StartSeqArc(0xf2);
+                    sound->StartSeqArc(SE_MEN_CURSOR_01);
                 }
                 return;
             }
@@ -243,7 +243,7 @@ void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
             }
             mScroll++;
             if (mSoundEnabled != FALSE) {
-                sound->StartSeqArc(0xf2);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
             }
             if (mScroll == mItemCount - mVisibleRowCount) {
                 mBarY = mBarMaxY;

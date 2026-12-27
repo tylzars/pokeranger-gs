@@ -182,7 +182,7 @@ CSkyShotObject *CSkyShotObjectManage::FireShot(Vec2 start, Vec2 goal, s32 viewDe
                 VEC_Normalize(&toGoal, &direction);
                 SetShotDirection(shot, direction);
                 shot->mFixedSortKey = 0xb80;
-                gSoundManager.StartSeqArc(0x53);
+                gSoundManager.StartSeqArc(SE_EVE_DADAFLY_04);
                 return shot;
             }
         }

@@ -93,11 +93,11 @@ void CDemoScene::LoadResource() {
 void CDemoScene::InitContext() {
     SetSyscallPage(0xe, &gDemoSyscalls);
     gSoundManager.func_02021c8c();
-    gSoundManager.LoadGroup(0x1fb);
-    gSoundManager.LoadGroup(0x14f);
-    gSoundManager.LoadGroup(0xfe);
-    gSoundManager.LoadGroup(0xfb);
-    gSoundManager.LoadGroup(0x1fc);
+    gSoundManager.LoadGroup(GRP_MENU_SYSTEM);
+    gSoundManager.LoadGroup(GRP_EVE_KAZEKIRI);
+    gSoundManager.LoadGroup(GRP_ENV_SEA_02);
+    gSoundManager.LoadGroup(GRP_ENV_SEABREEZE_01);
+    gSoundManager.LoadGroup(GRP_MENU_SIGN);
     gSoundManager.StopSeq(0);
     mContext->Init();
     mState->Enter(mContext);

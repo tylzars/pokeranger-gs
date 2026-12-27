@@ -223,13 +223,13 @@ BOOL PlaySoundIfInputPressed(CDemoContext *context, s32 keyMask) {
 
     panel = &gTouchInput.mDirect;
     if ((u16) (gKeyInput.mPad.mPressed & keyMask) != 0) {
-        gSoundManager.StartSeqArc(0xe6);
+        gSoundManager.StartSeqArc(SE_MEN_OPEN_01);
         return TRUE;
     }
     if (panel->mPressed == 0) {
         return FALSE;
     }
-    gSoundManager.StartSeqArc(0xe6);
+    gSoundManager.StartSeqArc(SE_MEN_OPEN_01);
     return TRUE;
 }
 
@@ -310,7 +310,7 @@ void CDemoContext::UpdateLoopSounds() {
     sound = &gSoundManager;
     if (sound->IsStreamPlaying() == 0) {
         if ((mFlags & DEMO_FLAG_STREAM) != 0) {
-            sound->StartStream(0x21c, 0x40);
+            sound->StartStream(STRM_TITLE_02, 0x40);
         }
     } else if ((mFlags & (DEMO_FLAG_STREAM | DEMO_FLAG_KEEP_STREAM)) == 0) {
         sound->StopStream(0xf);
@@ -319,13 +319,13 @@ void CDemoContext::UpdateLoopSounds() {
         if ((mFlags & DEMO_FLAG_LOOP_SOUND) == 0) {
             return;
         }
-        sound->StartSeqArc(0xcb);
+        sound->StartSeqArc(SE_ENV_SEABREEZE_01);
         return;
     }
     if ((mFlags & DEMO_FLAG_LOOP_SOUND) != 0) {
         return;
     }
-    sound->StopSeqArc(0xcb, 0xf);
+    sound->StopSeqArc(SE_ENV_SEABREEZE_01, 0xf);
 }
 
 BOOL CDemoContext::UpdateNoInputFrames() {

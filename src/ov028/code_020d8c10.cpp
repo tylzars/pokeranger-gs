@@ -117,7 +117,7 @@ void CDemoWaterState::Proc(CDemoContext *contextArg, s32 frames) {
                 return;
             }
             context->mFlags = context->mFlags & ~DEMO_FLAG_KEEP_STREAM;
-            gSoundManager.StopSeqArc(0xce, 4);
+            gSoundManager.StopSeqArc(SE_ENV_SEA_02, 4);
             gScreenFaders.StartFadeOut(0, 4, 2);
             gScreenFaders.StartFadeOut(1, 4, 2);
             mState = DEMO_WATER_STATE_FADE_OUT;

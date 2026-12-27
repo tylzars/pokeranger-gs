@@ -60,14 +60,14 @@ void CSkyEventFlightState::Enter(CSkyContext *context) {
     sound = &gSoundManager;
     if (skyContext->mPlayer.mGaugeValue > 0) {
         if (skyContext->mEnableFlags == 0xf3) {
-            sound->LoadSeqGroupOtherTwin(0x1d);
-            sound->StartSeq(0x1c, 0);
+            sound->LoadSeqGroupOtherTwin(GRP_BGM_SKY_EVENT_01);
+            sound->StartSeq(SEQ_BGM_SKY_EVENT_01, 0);
         }
         gSkyCaptureGroupTable.Reset();
     }
     mDrawSortKey = 0x1ff0;
     sound->func_02021c8c();
-    sound->LoadGroup(0x1a9);
+    sound->LoadGroup(GRP_FLD_SKY);
     sound->SaveSecondHeapState();
     mState = SKY_EVENT_FLIGHT_STATE_START;
 }

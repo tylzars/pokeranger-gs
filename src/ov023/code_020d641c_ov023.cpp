@@ -284,18 +284,18 @@ BOOL CWaterPlayer::TakeDamage(s32 knockback, s32 damage) {
             if (newGauge <= 0) {
                 mGaugeValue = 0;
                 context->mFlags |= WATER_FLAG_SLOW;
-                gSoundManager.StartSeqArc(0x1e);
+                gSoundManager.StartSeqArc(SE_COM_DAMAGE_02);
             } else {
-                gSoundManager.StartSeqArc(0x1d);
+                gSoundManager.StartSeqArc(SE_COM_DAMAGE_01);
                 gaugeMax = mGaugeMax;
                 lowScaled = gaugeMax * 0x14;
                 midScaled = gaugeMax * 0x28;
                 lowLimit = lowScaled / 0x64;
                 midLimit = midScaled / 0x64;
                 if (oldGauge > lowLimit && mGaugeValue <= lowLimit) {
-                    gSoundManager.StartSeqArc(0x26);
+                    gSoundManager.StartSeqArc(SE_COM_ALEART_02);
                 } else if (oldGauge > midLimit && mGaugeValue <= midLimit) {
-                    gSoundManager.StartSeqArc(0x25);
+                    gSoundManager.StartSeqArc(SE_COM_ALEART_01);
                 }
             }
             context->mPlayerGauge->SetGaugeValue(mGaugeValue, TRUE);

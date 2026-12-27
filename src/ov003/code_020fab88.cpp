@@ -57,10 +57,10 @@ void CCaptureWinState::Init(CCaptureContext *context) {
     CCaptureWinState *self = this;
     if (!context->IsSinglePlay()) {
         gSoundManager.func_02021e1c();
-        gSoundManager.LoadGroup(0x137);
+        gSoundManager.LoadGroup(GRP_EVE_ACTIONSIGN_01);
     }
-    gSoundManager.LoadSeqGroup(0x57);
-    gSoundManager.StartSeq(0x56, 0);
+    gSoundManager.LoadSeqGroup(GRP_FAN_CAP_END);
+    gSoundManager.StartSeq(SEQ_FAN_CAP_END, 0);
     context->ResetCapture();
     gCapturePokemonManage->RemoveAllPokemon();
     context->mProgress = 4;
@@ -94,7 +94,7 @@ BOOL CCaptureWinState::ProcMain(CCaptureContext *context, s32 frames, CCaptureCo
             bonusDisplay->Start(gCapturePokemonManage->mLastEarnedPoints);
         }
         if (mWinFrames == 0x78) {
-            gSoundManager.LoadSeqGroup(0x57);
+            gSoundManager.LoadSeqGroup(GRP_FAN_CAP_END);
         }
     }
     return FALSE;

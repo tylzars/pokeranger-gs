@@ -107,7 +107,7 @@ void CMultiPlayQuestSelectScene::LoadMenuResource() {
     gCommuQuestTable.Load(0x24e7);
     gCommuQuestTable.NopCommuQuestTable();
     SetCurrentHeap(heap);
-    LoadSoundGroup(0xe5);
+    LoadSoundGroup(GRP_COM_SYSTEM);
     mMessages->FindOrLoad(0x10000f2);
     mMessages->FindOrLoad(0x10000f3);
     mMessages->FindOrLoad(0x10000f4);
@@ -273,13 +273,13 @@ BOOL CMultiPlayQuestSelectScene::UpdateKeyInput() {
 BOOL CMultiPlayQuestSelectScene::OnButtonPressed(s32 buttonId) {
     if (buttonId != 0) {
         if (buttonId == 1) {
-            StartSeqArc(5);
+            StartSeqArc(SE_COM_YES_01);
             mMenuManager.SetButtonAnimation(0, 1, 0);
             SetQuestMessageText();
             RequestScene(-4);
         }
     } else {
-        StartSeqArc(6);
+        StartSeqArc(SE_COM_NO_01);
         mMenuManager.SetButtonAnimation(0, 0, 1);
         RequestScene(-3);
     }

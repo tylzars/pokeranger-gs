@@ -285,7 +285,7 @@ void CSkyPlayer::PlayAnimSound() {
         if (mAnimPlayer.mElapsedTime != 0x12000) {
             return;
         }
-        gSoundManager.StartSeqArc(0x1c5);
+        gSoundManager.StartSeqArc(SE_FLD_SKY_FLAP_01);
         return;
     }
     if (mRequestedAnimId != 0x100000) {
@@ -294,7 +294,7 @@ void CSkyPlayer::PlayAnimSound() {
     if (CountSeqArcPlayers(0, 0x1c6) != 0) {
         return;
     }
-    gSoundManager.StartSeqArc(0x1c6);
+    gSoundManager.StartSeqArc(SE_FLD_SKY_FLY_01);
 }
 
 void CSkyPlayer::UpdateRequestedAnimSequence() {
@@ -865,18 +865,18 @@ BOOL CSkyPlayer::TakeDamage(s32 unused1, s32 unused2, s32 unused3, s32 damage) {
         mGaugeValue = newGauge;
         if (newGauge <= 0) {
             mGaugeValue = 0;
-            gSoundManager.StartSeqArc(0x1e);
+            gSoundManager.StartSeqArc(SE_COM_DAMAGE_02);
         } else {
-            gSoundManager.StartSeqArc(0x54);
+            gSoundManager.StartSeqArc(SE_EVE_SKYDAMAGE_01);
             gaugeMax = mGaugeMax;
             lowScaled = gaugeMax * 0x14;
             midScaled = gaugeMax * 0x28;
             lowLimit = lowScaled / 0x64;
             midLimit = midScaled / 0x64;
             if (oldGauge > lowLimit && mGaugeValue <= lowLimit) {
-                gSoundManager.StartSeqArc(0x26);
+                gSoundManager.StartSeqArc(SE_COM_ALEART_02);
             } else if (oldGauge > midLimit && mGaugeValue <= midLimit) {
-                gSoundManager.StartSeqArc(0x25);
+                gSoundManager.StartSeqArc(SE_COM_ALEART_01);
             }
         }
         ((gPlayerGauge))->SetGaugeValue(mGaugeValue, TRUE);

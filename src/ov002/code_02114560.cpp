@@ -399,8 +399,8 @@ void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
             }
         }
     }
-    gSoundManager.LoadGroupTwin(0x1b5);
-    gSoundManager.LoadGroupTwin(0x1cd);
+    gSoundManager.LoadGroupTwin(GRP_FLD_STEP_01);
+    gSoundManager.LoadGroupTwin(GRP_FLD_NETWORK_TEST);
     gSoundManager.SaveSecondHeapStateWrapper();
 }
 

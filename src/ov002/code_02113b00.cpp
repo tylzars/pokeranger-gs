@@ -189,8 +189,8 @@ void CCommuWaitingRoom::LoadResource() {
     sceneData.mPokemonPlacementCount = 0;
     sceneData.mFirstObjectId = 0x20000000;
     InitData(&sceneData, TRUE);
-    gSoundManager.LoadSeqGroupTwin(0x4a);
-    gSoundManager.StartSeq(0x49, 0);
+    gSoundManager.LoadSeqGroupTwin(GRP_BGM_FLD_NET_TAIKI);
+    gSoundManager.StartSeq(SEQ_BGM_FLD_NET_TAIKI, 0);
     mPlayer = mContext->GetPlayer(-1);
     gScreenFaders.StartFadeIn(0, 30, 1);
     gScreenFaders.StartFadeIn(1, 30, 1);

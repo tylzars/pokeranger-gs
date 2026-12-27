@@ -279,7 +279,7 @@ void CMultiPlayQuestResultScene::LoadMenuResource() {
     menuManager = new MenuManager();
     self->mSecondMenuManager = menuManager;
     self->mSecondMenuManager->Init(1, 0);
-    self->LoadSoundGroup(0xd1);
+    self->LoadSoundGroup(GRP_CAP_RESULT);
     self->mMessages->FindOrLoad(0x100010c);
     self->mMessages->FindOrLoad(0x10000f5);
     self->mMessages->FindOrLoad(0x10000f6);
@@ -479,7 +479,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
     switch (mState) {
         case QUEST_RESULT_STATE_RESET:
             StopSeq(1);
-            StartSeqIfStopped(54, 53);
+            StartSeqIfStopped(GRP_BGM_MISSION_BRIDGE, SEQ_BGM_MISSION_BRIDGE);
             mIsSkippable = FALSE;
             GetSceneMenuManager(this)->ClearLabel(0, 6, 0);
             GetSceneMenuManager(this)->ClearLabel(0, 7, 0);
@@ -535,11 +535,11 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             mIsSkippable = TRUE;
             ShowTimeRow();
             SetState(QUEST_RESULT_STATE_COUNT_TIME, FALSE, 0);
-            StartSeqArc(0x156);
+            StartSeqArc(SE_CAP_RESULT_03);
             break;
         case QUEST_RESULT_STATE_COUNT_TIME:
             if (mTimeCounter->IsDone()) {
-                StopSeqArc(0x156);
+                StopSeqArc(SE_CAP_RESULT_03);
                 SetState(QUEST_RESULT_STATE_RESET_STAMP, TRUE, 15);
             } else {
                 mTimeCounter->Update();
@@ -548,10 +548,10 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
         case QUEST_RESULT_STATE_SHOW_CAPTURES:
             ShowCaptureRow();
             SetState(QUEST_RESULT_STATE_COUNT_CAPTURES, FALSE, 0);
-            StartSeqArc(0x156);
+            StartSeqArc(SE_CAP_RESULT_03);
         case QUEST_RESULT_STATE_COUNT_CAPTURES:
             if (mCaptureCounter->IsDone()) {
-                StopSeqArc(0x156);
+                StopSeqArc(SE_CAP_RESULT_03);
                 SetState(QUEST_RESULT_STATE_SHOW_POINTS, TRUE, 10);
             } else {
                 mCaptureCounter->Update();
@@ -560,10 +560,10 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
         case QUEST_RESULT_STATE_SHOW_POINTS:
             ShowPointsRow();
             SetState(QUEST_RESULT_STATE_COUNT_POINTS, FALSE, 0);
-            StartSeqArc(0x156);
+            StartSeqArc(SE_CAP_RESULT_03);
         case QUEST_RESULT_STATE_COUNT_POINTS:
             if (mPointsCounter->IsDone()) {
-                StopSeqArc(0x156);
+                StopSeqArc(SE_CAP_RESULT_03);
                 SetState(QUEST_RESULT_STATE_COUNT_EXPERIENCE, TRUE, 10);
             } else {
                 mPointsCounter->Update();
@@ -575,7 +575,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             break;
         case QUEST_RESULT_STATE_STAMP:
             if (mStamper->IsDone()) {
-                StartSeqArc(0x158);
+                StartSeqArc(SE_CAP_RESULT_05);
                 if (mStamper->GetButtonId() == 32) {
                     SetState(QUEST_RESULT_STATE_START_STAMP_ANIM, TRUE, 10);
                 } else {
@@ -586,7 +586,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             }
             break;
         case QUEST_RESULT_STATE_START_STAMP_ANIM:
-            StartSeqArc(0x174);
+            StartSeqArc(SE_CAP_S_RANK);
             GetSceneMenuManager(this)->SetButtonAnimation(0, 32, 1);
             SetState(QUEST_RESULT_STATE_PLAY_STAMP_ANIM, FALSE, 0);
             break;
@@ -626,7 +626,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             break;
         }
         case QUEST_RESULT_STATE_SKIP:
-            StopSeqArc(0x156);
+            StopSeqArc(SE_CAP_RESULT_03);
             ShowTimeRow();
             ShowCaptureRow();
             ShowPointsRow();
@@ -670,7 +670,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
                 isPressed = TRUE;
             }
             if (isPressed) {
-                StartSeqArc(0x16f);
+                StartSeqArc(SE_CAP_YES_01);
                 if (HasTrade()) {
                     if (gCommuDataManager != NULL && gCommuDataManager->IsDisconnected()) {
                         gCommuData.mExitKind = 3;
@@ -690,10 +690,10 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
             }
             break;
     }
-    if (IsSeqPlaying(88)) {
+    if (IsSeqPlaying(SEQ_FAN_CAP_LEVELUP)) {
         return;
     }
-    StartSeqIfStopped(54, 53);
+    StartSeqIfStopped(GRP_BGM_MISSION_BRIDGE, SEQ_BGM_MISSION_BRIDGE);
 }
 
 void CMultiPlayQuestResultScene::Draw() {

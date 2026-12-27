@@ -113,10 +113,10 @@ s32 CFieldTargetObjectClumbleFloor::SetState(s32 newState, s32 seqArcIndex) {
         state = mState;
         switch (state) {
             case 1:
-                sound->StartStream(0x1f5, 0x40);
+                sound->StartStream(STRM_TGT_TREEBREAK1, 0x40);
                 break;
             case 3:
-                sound->StartStream(0x1f6, 0x40);
+                sound->StartStream(STRM_TGT_TREEBREAK2, 0x40);
                 break;
         }
     }

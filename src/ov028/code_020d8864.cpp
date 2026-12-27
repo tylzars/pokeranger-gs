@@ -154,7 +154,7 @@ void CDemoSignState::Proc(CDemoContext *contextParam, s32 frames) {
             if (PlaySoundIfInputPressed(context, 0x2fff) != TRUE) {
                 return;
             }
-            gSoundManager.StopSeqArc(0xed, 0);
+            gSoundManager.StopSeqArc(SE_MEN_SIGN_LINE01, 0);
             gScreenFaders.StartFadeOut(0, 4, 2);
             gScreenFaders.StartFadeOut(1, 4, 2);
             mState = DEMO_SIGN_STATE_FADE_OUT;

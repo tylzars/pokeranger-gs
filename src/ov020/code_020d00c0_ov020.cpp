@@ -48,8 +48,8 @@
 
 CNameEntryScene::CNameEntryScene() {
     gSoundManager.func_02021d7c();
-    gSoundManager.LoadSeqGroupTwin(0x31);
-    gSoundManager.StartSeq(0x30, 0x1e);
+    gSoundManager.LoadSeqGroupTwin(GRP_BGM_MENU);
+    gSoundManager.StartSeq(SEQ_BGM_MENU, 0x1e);
 }
 
 CNameEntryScene::~CNameEntryScene() {}
@@ -268,7 +268,7 @@ s32 CNameEntryScene::Update() {
             if (mNameLength > 0) {
                 mNameLength--;
                 UpdateNameSlots();
-                sound->StartSeqArc(0xe7);
+                sound->StartSeqArc(SE_MEN_CLOSE_01);
             }
             SetNameChar(mNameLength, -1, -1);
             mLastCharIndex = -1;
@@ -309,11 +309,11 @@ s32 CNameEntryScene::Update() {
                 } else if (padKey->GetPressedKeys(0x20) && mChoiceIndex == NAME_ENTRY_CHOICE_BACK) {
                     moved = NAME_ENTRY_CHOICE_ACCEPT;
                     mChoiceIndex = NAME_ENTRY_CHOICE_ACCEPT;
-                    sound->StartSeqArc(0xf2);
+                    sound->StartSeqArc(SE_MEN_CURSOR_01);
                 } else if (padKey->GetPressedKeys(0x10) && mChoiceIndex == NAME_ENTRY_CHOICE_ACCEPT) {
                     moved = NAME_ENTRY_CHOICE_BACK;
                     mChoiceIndex = NAME_ENTRY_CHOICE_BACK;
-                    sound->StartSeqArc(0xf2);
+                    sound->StartSeqArc(SE_MEN_CURSOR_01);
                 }
                 if (moved != -1) {
                     if (mChoiceIndex == NAME_ENTRY_CHOICE_ACCEPT) {
@@ -324,7 +324,7 @@ s32 CNameEntryScene::Update() {
                 }
                 if (chosen != -1) {
                     if (mChoiceIndex == NAME_ENTRY_CHOICE_ACCEPT) {
-                        sound->StartSeqArc(0xef);
+                        sound->StartSeqArc(SE_MEN_LV_UP);
                         mMenuManager.QueueScreenCopy(0, 2);
                         mMenuManager.SetComponentPosition(0, 0x53, mMenuManager.GetComponentX(0, 0x53),
                                                           mMenuManager.GetComponentY(0, 0x53) + 1);
@@ -335,7 +335,7 @@ s32 CNameEntryScene::Update() {
                         gScreenFaders.StartFadeOut(0, 30, 1);
                         gScreenFaders.StartFadeOut(1, 30, 1);
                     } else {
-                        sound->StartSeqArc(0xe4);
+                        sound->StartSeqArc(SE_MEN_NO_01);
                         mMenuManager.QueueScreenCopy(0, 4);
                         mMenuManager.SetComponentPosition(0, 0x54, mMenuManager.GetComponentX(0, 0x54),
                                                           mMenuManager.GetComponentY(0, 0x54) + 1);
@@ -405,7 +405,7 @@ void CNameEntryScene::UpdatePageSelect() {
         }
         RefreshPageButtons();
         DrawPageKeys();
-        sound->StartSeqArc(0xf1);
+        sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
         return;
     }
     if ((u16) (keys & 0x100) != 0) {
@@ -417,7 +417,7 @@ void CNameEntryScene::UpdatePageSelect() {
         }
         RefreshPageButtons();
         DrawPageKeys();
-        sound->StartSeqArc(0xf1);
+        sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
         return;
     }
     tab = mMenuManager.GetPressedButtonId(1) - 8;
@@ -429,7 +429,7 @@ void CNameEntryScene::UpdatePageSelect() {
             mPageIndex = 0;
             RefreshPageButtons();
             DrawPageKeys();
-            sound->StartSeqArc(0xf1);
+            sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             break;
         case 1:
             if (mPageIndex == 1) {
@@ -438,7 +438,7 @@ void CNameEntryScene::UpdatePageSelect() {
             mPageIndex = 1;
             RefreshPageButtons();
             DrawPageKeys();
-            sound->StartSeqArc(0xf1);
+            sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             break;
         case 2:
             if (mPageIndex == 2) {
@@ -447,7 +447,7 @@ void CNameEntryScene::UpdatePageSelect() {
             mPageIndex = 2;
             RefreshPageButtons();
             DrawPageKeys();
-            sound->StartSeqArc(0xf1);
+            sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             break;
         case 3:
             if (mPageIndex == 3) {
@@ -456,7 +456,7 @@ void CNameEntryScene::UpdatePageSelect() {
             mPageIndex = 3;
             RefreshPageButtons();
             DrawPageKeys();
-            sound->StartSeqArc(0xf1);
+            sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             break;
     }
 }
@@ -588,7 +588,7 @@ BOOL CNameEntryScene::UpdateKeyInput() {
         return FALSE;
     }
     UpdateCursor();
-    sound->StartSeqArc(0xf2);
+    sound->StartSeqArc(SE_MEN_CURSOR_01);
     return TRUE;
 }
 
@@ -668,7 +668,7 @@ void CNameEntryScene::PressButton(s32 buttonId) {
         }
         mNameLength = writtenLength + 1;
         UpdateNameSlots();
-        sound->StartSeqArc(0xe6);
+        sound->StartSeqArc(SE_MEN_OPEN_01);
         return;
     }
     if (buttonId == 0x48 && mMenuManager.GetButtonAnimation(0, 0x48) != 0x16) {
@@ -681,7 +681,7 @@ void CNameEntryScene::PressButton(s32 buttonId) {
         }
         lastIndex = mLastCharIndex;
         SetNameChar(lastIndex, mNameChars[lastIndex].mX, converted);
-        sound->StartSeqArc(0xe6);
+        sound->StartSeqArc(SE_MEN_OPEN_01);
         return;
     }
     if (buttonId == 0x49 && mMenuManager.GetButtonAnimation(0, 0x49) != 0x16) {
@@ -694,7 +694,7 @@ void CNameEntryScene::PressButton(s32 buttonId) {
         }
         secondLastIndex = mLastCharIndex;
         SetNameChar(secondLastIndex, mNameChars[secondLastIndex].mX, secondConverted);
-        sound->StartSeqArc(0xe6);
+        sound->StartSeqArc(SE_MEN_OPEN_01);
         return;
     }
     if (buttonId == 0x4a) {
@@ -705,7 +705,7 @@ void CNameEntryScene::PressButton(s32 buttonId) {
         if (erasedLength > 0) {
             mNameLength = erasedLength - 1;
             UpdateNameSlots();
-            sound->StartSeqArc(0xe7);
+            sound->StartSeqArc(SE_MEN_CLOSE_01);
         }
         SetNameChar(mNameLength, -1, -1);
         mLastCharIndex = -1;
@@ -729,7 +729,7 @@ void CNameEntryScene::PressButton(s32 buttonId) {
     }
     mNameLength = nextLength + 1;
     UpdateNameSlots();
-    sound->StartSeqArc(0xe6);
+    sound->StartSeqArc(SE_MEN_OPEN_01);
 }
 
 struct ConvertedCharTable {
@@ -936,7 +936,7 @@ void CNameEntryScene::TryOpenConfirm() {
         }
     }
     if (charCount > 0 || mNameChars[0].mY == -1) {
-        sound->StartSeqArc(0xe5);
+        sound->StartSeqArc(SE_MEN_TOUCH_01);
         mMenuManager.SetButtonAnimation(0, 0x4c, 0x15);
         mCursorIndex = 0x40;
         UpdateCursor();
@@ -960,5 +960,5 @@ void CNameEntryScene::TryOpenConfirm() {
         mMenuManager.PrintLabelText(0, 0x54, messages->GetMessage(0x10000ff, 0x10), 0x20, 2, 1, 1, FALSE);
         return;
     }
-    sound->StartSeqArc(0xe1);
+    sound->StartSeqArc(SE_MEN_TAP_NG_01);
 }

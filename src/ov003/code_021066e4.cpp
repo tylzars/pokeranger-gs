@@ -222,8 +222,8 @@ void CSkyCaptureBeforeState::Enter(CSkyContext *context) {
     mMessage.SetupActor(actorDataManage);
     mMessage.InitText(0x1000115, 0);
     SetupSkyCapture(skyContext->mCaptureContext);
-    gSoundManager.LoadSeqGroup(0x55);
-    gSoundManager.StartSeq(0x54, 0);
+    gSoundManager.LoadSeqGroup(GRP_FAN_ENCOUNT_01);
+    gSoundManager.StartSeq(SEQ_FAN_ENCOUNT_01, 0);
     mUnusedVblankCount = SYSTEM_WORK_PTR->mVblankCount;
     *(OSTick *) &mUnusedTick = OS_GetTick();
     mState = 0;
@@ -261,7 +261,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
         case 2:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 gSoundManager.func_02021dc8();
-                gSoundManager.LoadGroup(0xaf);
+                gSoundManager.LoadGroup(GRP_ASS_HIKOU);
                 gScreenFaders.StartFadeIn(0, 4, 0);
                 mStateFrames = 0;
                 mState = 4;
@@ -320,7 +320,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             textPos.mX = 0x80000;
             textPos.mY = textY;
             mMessage.StartMessageMove(&textPos, 10, TRUE);
-            gSoundManager.StartSeqArc(0x164);
+            gSoundManager.StartSeqArc(SE_CAP_ANIME_01);
             context->mUpper.ChangeScreen(SKY_UPPER_SCREEN_CAPTURE_NORMAL);
             mState = 13;
             break;
@@ -342,7 +342,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 leavePos.mY = message->GetPosition()->mY;
                 leavePos.mX = -0x80000;
                 mMessage.StartMessageMove(&leavePos, 10, TRUE);
-                gSoundManager.StartStream(0x21a, 64);
+                gSoundManager.StartStream(STRM_CAP_ANIME_01, 64);
                 mState = 10;
             }
             break;
@@ -371,9 +371,9 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             if (gScreenFaders.IsFading(0) == FALSE) {
                 struct ActorData *actorData;
 
-                gSoundManager.LoadGroup(0x150);
-                gSoundManager.LoadGroup(0x151);
-                gSoundManager.StartSeqArc(0x75);
+                gSoundManager.LoadGroup(GRP_EVE_BOSS_IN_01);
+                gSoundManager.LoadGroup(GRP_EVE_BOSS_IN_02);
+                gSoundManager.StartSeqArc(SE_EVE_BOSS_IN_01);
                 gScreenFaders.StartFadeIn(0, 1, 0);
                 context->mColorFilter.StartFade(31, 31, 0, 0x10000);
                 actorData = gCaptureActorDataManage.FindData(gSkyCaptureGroupTable.mActorDataId, 0xffff, 5);
@@ -395,7 +395,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
             break;
         case 16:
             if (mStateFrames == 40) {
-                gSoundManager.StartSeqArc(0x76);
+                gSoundManager.StartSeqArc(SE_EVE_BOSS_IN_02);
             }
             if (!UpdateRise()) {
                 gScreenFaders.StartFadeOut(0, 0, 2);

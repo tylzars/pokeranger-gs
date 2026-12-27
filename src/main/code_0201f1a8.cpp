@@ -208,7 +208,7 @@ void MessageBanner::UpdateKind22() {
             mStateFrames = 0;
             break;
         case 7:
-            if (gSoundManager.IsSeqPlaying(83) != 0) {
+            if (gSoundManager.IsSeqPlaying(SEQ_FAN_MISSION_CLEAR) != 0) {
                 return;
             }
             mStateFrames++;

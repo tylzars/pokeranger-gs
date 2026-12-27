@@ -111,7 +111,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                 mCell.mFiles = &mObjFiles;
                 mCell.SetAnimation(0, 0x1000, 0);
                 mMessageFile = gMessageFiles.FindOrLoad(0x10000e9);
-                gSoundManager.StartSeqArc(0x15a);
+                gSoundManager.StartSeqArc(SE_CAP_NEWPOKEGET_01);
                 SetState(2);
             }
             break;
@@ -136,10 +136,10 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                     context->mUpper->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
                     mNextEntryIndex++;
                     SetState(4);
-                    gSoundManager.StartSeqArc(0x16f);
+                    gSoundManager.StartSeqArc(SE_CAP_YES_01);
                     mHasPlayedSeq = FALSE;
                 } else {
-                    gSoundManager.StartSeqArc(0x16f);
+                    gSoundManager.StartSeqArc(SE_CAP_YES_01);
                     SetState(5);
                 }
             }
@@ -147,7 +147,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
         case 4:
             if (context->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 if (mHasPlayedSeq == FALSE) {
-                    gSoundManager.StartSeqArc(0x15a);
+                    gSoundManager.StartSeqArc(SE_CAP_NEWPOKEGET_01);
                     mHasPlayedSeq = TRUE;
                 }
                 if (context->IsAdvanceInputPressed() != FALSE) {
@@ -158,9 +158,9 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
                         context->mUpper->ForceChangeScreen(CAPTURE_UPPER_SCREEN_POKEMON);
                         mHasPlayedSeq = FALSE;
                         mNextEntryIndex++;
-                        gSoundManager.StartSeqArc(0x16f);
+                        gSoundManager.StartSeqArc(SE_CAP_YES_01);
                     } else {
-                        gSoundManager.StartSeqArc(0x16f);
+                        gSoundManager.StartSeqArc(SE_CAP_YES_01);
                         SetState(5);
                     }
                 }
@@ -189,9 +189,10 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
         mCell.AdvanceAnimation();
         mText->NopTextBox(0);
     }
-    if (gSoundManager.IsSeqPlaying(0x57) == FALSE && gSoundManager.IsSeqPlaying(0x58) == FALSE) {
-        gSoundManager.LoadSeqGroup(0x58);
-        gSoundManager.StartSeq(0x57, 0);
+    if (gSoundManager.IsSeqPlaying(SEQ_FAN_CAP_BRIDGE) == FALSE &&
+        gSoundManager.IsSeqPlaying(SEQ_FAN_CAP_LEVELUP) == FALSE) {
+        gSoundManager.LoadSeqGroup(GRP_FAN_CAP_BRIDGE);
+        gSoundManager.StartSeq(SEQ_FAN_CAP_BRIDGE, 0);
     }
     return FALSE;
 }

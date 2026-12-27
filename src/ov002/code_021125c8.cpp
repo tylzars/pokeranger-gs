@@ -178,8 +178,8 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
             return;
         }
         case 9: {
-            gSoundManager.LoadSeqGroup(0x55);
-            gSoundManager.StartSeq(0x54, 0);
+            gSoundManager.LoadSeqGroup(GRP_FAN_ENCOUNT_01);
+            gSoundManager.StartSeq(SEQ_FAN_ENCOUNT_01, 0);
             struct ScriptBlock *toCaptureBlock = commuContext->mCommonScript.GetScriptBlock();
             if (toCaptureBlock != NULL) {
                 mScriptRunner.StartNamedFunction(toCaptureBlock, "sToCapture");

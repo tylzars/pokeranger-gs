@@ -96,7 +96,7 @@ void CapturePlayerManage::Update(s32 frames) {
     if (IsOwnLineCharging(mPlayers) != FALSE) {
         return;
     }
-    soundManager->StopSeqArc(0x152, 0);
+    soundManager->StopSeqArc(SE_CAP_CHARGE_01, 0);
 }
 
 void CapturePlayerManage::Draw() {

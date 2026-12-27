@@ -301,7 +301,7 @@ void CFieldWildPokemon::CheckSkillHitPlayer() {
     if (player->KnockBack(knockback.mX, knockback.mY, 0x14, mPokeParam->mAttackDamage, 0x1e, 0x10) == 0) {
         return;
     }
-    gSoundManager.StartSeqArc(0x1d);
+    gSoundManager.StartSeqArc(SE_COM_DAMAGE_01);
 }
 
 void CFieldWildPokemon::CallActScript() {
@@ -1151,7 +1151,7 @@ void CFieldWildPokemon::UpdateFallAttack(s32 elapsedFrames) {
             mStepTimer = 0;
             SetAnim(2, 0);
             SetFacingMode(1, NULL);
-            gSoundManager.StartSeqArc(7);
+            gSoundManager.StartSeqArc(SE_COM_FALL_01);
         case 1:
             if (mStepTimer < 0) {
                 return;

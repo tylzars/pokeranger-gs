@@ -46,8 +46,8 @@ void CCommuFieldGameOverState::Enter(CFieldContext *context) {
     gCommuData.mIsTimerRunning = FALSE;
     mWaitFrames = 0;
     gSoundManager.StopSeq(0);
-    gSoundManager.LoadSeqGroupTwin(0x35);
-    gSoundManager.StartSeq(0x34, 0);
+    gSoundManager.LoadSeqGroupTwin(GRP_BGM_GAMEOVER);
+    gSoundManager.StartSeq(SEQ_BGM_GAMEOVER, 0);
     context->GetPlayer(-1)->StartGameOver();
 }
 

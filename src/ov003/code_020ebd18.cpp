@@ -201,7 +201,7 @@ void CapturePartyAssistManage::SetPlacePosition(s32 touchX, s32 touchY) {
 void CapturePartyAssistManage::StartDrop() {
     mDropTimer = 0x1e;
     mEntryActor->mHeightMotion.mBaseHeight = 0x100000;
-    gSoundManager.StartSeqArc(0x124);
+    gSoundManager.StartSeqArc(SE_ACT_WARP_02);
 }
 
 void CapturePartyAssistManage::UpdateDrop(s32 frames) {

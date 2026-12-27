@@ -57,8 +57,8 @@ void CCaptureRewardState::Init(CCaptureContext *context) {
     CCaptureRewardState *self = this;
     self->mRewardState = 0;
     self->mUnused08 = 0;
-    gSoundManager.LoadGroup(0x58);
-    gSoundManager.StartSeq(0x58, 0);
+    gSoundManager.LoadGroup(GRP_FAN_CAP_BRIDGE);
+    gSoundManager.StartSeq(SEQ_FAN_CAP_LEVELUP, 0);
 }
 
 void CCaptureRewardState::Proc(CCaptureContext *context, s32 frames) {

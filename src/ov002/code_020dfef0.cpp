@@ -53,7 +53,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
     mSecondActorHeight = 0;
     switch (rideKind) {
         case 0:
-            gSoundManager.LoadGroupOnFourthState(0xe7);
+            gSoundManager.LoadGroupOnFourthState(GRP_COM_RAIKOU);
             mPokemonFileId = 0x761;
             kindZeroFileId = gSaveData.GetPlayerSex() != 0 ? 0x6ae : 0x6a3;
             mRideFileId = kindZeroFileId;
@@ -65,7 +65,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             pokemonParam = gPokeParamTable.GetEntry(0xb5);
             break;
         case 1:
-            gSoundManager.LoadGroupOnFourthState(0xe6);
+            gSoundManager.LoadGroupOnFourthState(GRP_COM_ENTEI);
             mPokemonFileId = 0x766;
             kindOneFileId = gSaveData.GetPlayerSex() != 0 ? 0x6af : 0x6a4;
             mRideFileId = kindOneFileId;
@@ -76,7 +76,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
             pokemonParam = gPokeParamTable.GetEntry(0xba);
             break;
         case 2:
-            gSoundManager.LoadGroupOnFourthState(0xe8);
+            gSoundManager.LoadGroupOnFourthState(GRP_COM_SUIKUN);
             mPokemonFileId = 0x767;
             kindTwoFileId = gSaveData.GetPlayerSex() != 0 ? 0x6b0 : 0x6a5;
             mRideFileId = kindTwoFileId;

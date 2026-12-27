@@ -373,7 +373,7 @@ s32 CFieldTargetObject::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
                     context->mUpper->mUsesFade = TRUE;
                     context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_TARGET, 1, 1, 0);
                     StartOutlineFlash(0x3f0, 0xb4);
-                    gSoundManager.StartSeqArc(4);
+                    gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
                     gFieldTouchManage.SetExclusiveTouchable(&mTouchable);
                 }
             } else {
@@ -464,7 +464,7 @@ BOOL CFieldTargetObject::TryStartTouch(CFieldContext *context) {
                         context->mUpper->mUsesFade = TRUE;
                         context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_TARGET, 1, 1, 0);
                         StartOutlineFlash(0x3f0, 0xb4);
-                        gSoundManager.StartSeqArc(4);
+                        gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
                     }
                 } else {
                     script = gFieldContext->mTargetObjectScript.GetScriptBlock();

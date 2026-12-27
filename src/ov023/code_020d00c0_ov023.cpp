@@ -59,7 +59,7 @@ void CWaterScene::LoadResource() {
 void CWaterScene::InitContext() {
     SetSyscallPage(5, gWaterSyscalls);
     gSoundManager.func_02021c8c();
-    gSoundManager.LoadGroup(0xb0);
+    gSoundManager.LoadGroup(GRP_ASS_WATER);
     gSoundManager.StopSeq(0);
     mContext->Init();
     mContext->LoadResources();

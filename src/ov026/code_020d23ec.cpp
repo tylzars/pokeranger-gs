@@ -131,9 +131,9 @@ void CMultiPlayQuestDictionaryScene::SetVisiblePlanes() {
 void CMultiPlayQuestDictionaryScene::LoadMenuResource() {
     COBJText *pictureText;
 
-    LoadSoundGroup(0xe5);
-    LoadSoundGroup(0x1fb);
-    StartSeqIfStopped(0x31, 0x30);
+    LoadSoundGroup(GRP_COM_SYSTEM);
+    LoadSoundGroup(GRP_MENU_SYSTEM);
+    StartSeqIfStopped(GRP_BGM_MENU, SEQ_BGM_MENU);
     mListedIds = new s32 *[2];
     mMessages->FindOrLoad(0x10000ec);
     mMessages->FindOrLoad(0x10000ed);
@@ -483,11 +483,11 @@ BOOL CMultiPlayQuestDictionaryScene::UpdateKeyInput() {
 BOOL CMultiPlayQuestDictionaryScene::OnButtonPressed(s32 buttonId) {
     switch (buttonId) {
         case 4:
-            StartSeqArc(0xe6);
+            StartSeqArc(SE_MEN_OPEN_01);
             SetState(DICTIONARY_STATE_PAGE);
             break;
         case 0:
-            StartSeqArc(0xe7);
+            StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0, 1);
             if (mState == DICTIONARY_STATE_LIST) {
                 RequestScene(SCENE_ID_FIELD);
@@ -497,13 +497,13 @@ BOOL CMultiPlayQuestDictionaryScene::OnButtonPressed(s32 buttonId) {
             break;
         case 0x17:
             if (SetListKind(DICTIONARY_LIST_ENTRY, TRUE) != FALSE) {
-                StartSeqArc(0xf1);
+                StartSeqArc(SE_MEN_CATEGORY_CHANGE);
                 mNeedsRedraw = TRUE;
             }
             break;
         case 0x18:
             if (SetListKind(DICTIONARY_LIST_QUEST, TRUE) != FALSE) {
-                StartSeqArc(0xf1);
+                StartSeqArc(SE_MEN_CATEGORY_CHANGE);
                 mNeedsRedraw = TRUE;
             }
             break;
@@ -641,7 +641,7 @@ void CMultiPlayQuestDictionaryScene::ShowPreviousPage() {
     if (HasPreviousPage() == FALSE) {
         return;
     }
-    StartSeqArc(0xf1);
+    StartSeqArc(SE_MEN_CATEGORY_CHANGE);
     mMenuManager.SetButtonAnimation(0, 0x15, 3);
     mMenuManager.SetComponentPosition(0, 0xe, 0, 0xa7);
     mPreviousPressTimer = 5;
@@ -653,7 +653,7 @@ void CMultiPlayQuestDictionaryScene::ShowNextPage() {
     if (HasNextPage() == FALSE) {
         return;
     }
-    StartSeqArc(0xf1);
+    StartSeqArc(SE_MEN_CATEGORY_CHANGE);
     mMenuManager.SetButtonAnimation(0, 0x16, 1);
     mMenuManager.SetComponentPosition(0, 0xf, 0x98, 0xa7);
     mNextPressTimer = 5;

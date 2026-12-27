@@ -157,7 +157,7 @@ void CCaptureScene::ReleaseResource() {
     }
     NopRandom();
     gSoundManager.StopSeq(0);
-    gSoundManager.StopSeqArc(0x152, 0);
+    gSoundManager.StopSeqArc(SE_CAP_CHARGE_01, 0);
     gSoundManager.StopPitchedSeqArc();
     gBinaryFileLoadManage->SetAsync(0, "CaptureScene.cpp", 0x130, __FUNCTION__);
 }

@@ -348,7 +348,7 @@ void CCaptureBeforeState::Proc(CCaptureContext *context, s32 frames) {
             break;
         case 2:
             if ((GetActor(2))->mAnimPlayer.mElapsedTime >= 0x2c000) {
-                gSoundManager.StartStream(0x21a, 0x40);
+                gSoundManager.StartStream(STRM_CAP_ANIME_01, 0x40);
                 ((GetActor(0)))->Enable();
                 firstTarget.mX = 0xa8000;
                 firstTarget.mY = 0x88000;

@@ -115,11 +115,11 @@ void CPlayerSelectScene::LoadResource() {
     bgFiles.UnloadPaletteFile();
     gMessageFiles.FindOrLoad(0x10000e8);
     CreateActors();
-    gSoundManager.LoadSeqGroupTwin(0x33);
-    gSoundManager.StartSeq(0x32, 0);
+    gSoundManager.LoadSeqGroupTwin(GRP_BGM_RANGERNET);
+    gSoundManager.StartSeq(SEQ_BGM_RANGERNET, 0);
     gSoundManager.func_02021d7c();
-    gSoundManager.LoadGroup(0x111);
-    gSoundManager.LoadGroup(0x112);
+    gSoundManager.LoadGroup(GRP_EVE_POSEBOY_01);
+    gSoundManager.LoadGroup(GRP_EVE_POSEGIRL_01);
     gScreenFaders.StartFadeIn(0, 0x1e, 1);
     gScreenFaders.StartFadeIn(1, 0x1e, 1);
     gRenderer.SetCamera(NULL);
@@ -272,9 +272,9 @@ s32 CPlayerSelectScene::Update() {
             }
             if (++mFrames >= waitFrames) {
                 if (mSelectedIndex != 0) {
-                    gSoundManager.StartSeqArc(0x37);
+                    gSoundManager.StartSeqArc(SE_EVE_POSEGIRL_01);
                 } else {
-                    gSoundManager.StartSeqArc(0x36);
+                    gSoundManager.StartSeqArc(SE_EVE_POSEBOY_01);
                 }
                 mState = PLAYER_SELECT_STATE_START_ANIM;
             }
@@ -371,9 +371,9 @@ BOOL CPlayerSelectScene::UpdateSelectInput() {
         }
     }
     if (chosen == TRUE) {
-        sound->StartSeqArc(0xe3);
+        sound->StartSeqArc(SE_MEN_YES_01);
     } else if (mSelectedIndex >= 0 && mSelectedIndex != prevSelected) {
-        sound->StartSeqArc(0xf2);
+        sound->StartSeqArc(SE_MEN_CURSOR_01);
     }
     for (s32 i = 0; i <= 1; i++) {
         if (i == mSelectedIndex) {

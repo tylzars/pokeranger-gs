@@ -115,8 +115,8 @@ void CMultiPlayQuestSelectMemberScene::LoadMenuResource() {
 void CMultiPlayQuestSelectMemberScene::UpdateMenu() {
     s32 frames;
 
-    if (IsSeqPlaying(0x32) == FALSE) {
-        StartSeqIfStopped(0x33, 0x32);
+    if (IsSeqPlaying(SEQ_BGM_RANGERNET) == FALSE) {
+        StartSeqIfStopped(GRP_BGM_RANGERNET, SEQ_BGM_RANGERNET);
     }
     if (mIsRetryWaiting != FALSE) {
         frames = mRetryWaitFrames;

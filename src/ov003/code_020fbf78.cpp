@@ -154,7 +154,7 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 mPokemonActor->SetPositionXY(0x80000, 0x60000);
                 mPokemonActor->Disable();
                 gSoundManager.func_02021c8c();
-                gSoundManager.LoadGroup(0x87);
+                gSoundManager.LoadGroup(GRP_ACT_ELECTRIC_04);
                 gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                 gMessageWindow.ReleaseMessageWindow();
                 gMessageWindow.Init(1, 0, 1);
@@ -244,9 +244,10 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
             }
             break;
     }
-    if (gSoundManager.IsSeqPlaying(0x57) == FALSE && gSoundManager.IsSeqPlaying(0x58) == FALSE) {
-        gSoundManager.LoadSeqGroup(0x58);
-        gSoundManager.StartSeq(0x57, 0);
+    if (gSoundManager.IsSeqPlaying(SEQ_FAN_CAP_BRIDGE) == FALSE &&
+        gSoundManager.IsSeqPlaying(SEQ_FAN_CAP_LEVELUP) == FALSE) {
+        gSoundManager.LoadSeqGroup(GRP_FAN_CAP_BRIDGE);
+        gSoundManager.StartSeq(SEQ_FAN_CAP_BRIDGE, 0);
     }
     return FALSE;
 }
@@ -304,7 +305,7 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
                 gSaveData.SetGaugeValue(newValue);
                 gPlayerGauge->SetGaugeValueWithEffect(0, newValue);
                 gMessageWindow.SetMessageParam(0, mPokeParam->mBrowserNumber);
-                gSoundManager.StartSeqArc(0x11c);
+                gSoundManager.StartSeqArc(SE_ACT_ELECTRIC_04);
                 mRecoveryStep = 1;
                 mReleaseFrames = 0;
             }
@@ -318,7 +319,7 @@ BOOL CCaptureCheckReleaseState::UpdateRecovery(CCaptureContext *context) {
                     pokemonActor->SetAnim(1, 0);
                     recoveryActor = mRecoveryActor;
                     recoveryActor->Disable();
-                    gSoundManager.StopSeqArc(0x11c, 0);
+                    gSoundManager.StopSeqArc(SE_ACT_ELECTRIC_04, 0);
                     gauge = (*&gPlayerGauge);
                     if (gauge->IsValueEffectPlaying() == FALSE) {
                         gauge->mStateFrames = 0;

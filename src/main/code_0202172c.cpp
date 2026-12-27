@@ -245,8 +245,8 @@ void SoundManager::ClearRideSeqFlag() {
 void SoundManager::StartRideSeq(s32 unused) {
     mSoundSystem->StopSeq(0);
     mSoundSystem->ClearSeqHeap();
-    mSoundSystem->LoadSeqGroup(0x19);
-    mSoundSystem->StartSeq(0x18, 0);
+    mSoundSystem->LoadSeqGroup(GRP_BGM_FLD_RIDE);
+    mSoundSystem->StartSeq(SEQ_BGM_FLD_RIDE, 0);
 }
 
 BOOL SoundManager::HasRideSeqFlag() {
@@ -286,7 +286,7 @@ void SoundManager::func_02021c8c() {
     mSixthHeapState = -1;
     mSeventhHeapState = -1;
     mSoundSystem->ResetHeap();
-    mSoundSystem->LoadGroup(0xe5);
+    mSoundSystem->LoadGroup(GRP_COM_SYSTEM);
     SaveBaseHeapState();
 }
 
@@ -335,7 +335,7 @@ void SoundManager::func_02021d7c() {
     mSixthHeapState = -1;
     mSeventhHeapState = -1;
     mSoundSystem->ResetHeap();
-    mSoundSystem->LoadGroup(0x1fb);
+    mSoundSystem->LoadGroup(GRP_MENU_SYSTEM);
     SaveBaseHeapState();
 }
 
@@ -348,7 +348,7 @@ void SoundManager::func_02021dc8() {
     mSixthHeapState = -1;
     mSeventhHeapState = -1;
     mSoundSystem->ResetHeap();
-    mSoundSystem->LoadGroup(0xd0);
+    mSoundSystem->LoadGroup(GRP_CAP_BATTLE);
     SaveSixthHeapState();
 }
 
@@ -365,7 +365,7 @@ void SoundManager::func_02021e1c() {
     mSixthHeapState = -1;
     mSeventhHeapState = -1;
     mSoundSystem->ResetHeap();
-    mSoundSystem->LoadGroup(0xd1);
+    mSoundSystem->LoadGroup(GRP_CAP_RESULT);
     SaveSixthHeapState();
 }
 

@@ -114,23 +114,23 @@ void SignRecognizer::Update() {
                 if (offsetX < 8 && offsetX > -8 && offsetY < 8 && offsetY > -8) {
                     mHoldFrames++;
                     if (mHoldFrames == 20) {
-                        gSoundManager.StartSeqArc(0xf3);
+                        gSoundManager.StartSeqArc(SE_MEN_CHARGE_01);
                         gSoundManager.SetSeqArcVolume(127);
-                        gSoundManager.StartSeqArc(0xed);
+                        gSoundManager.StartSeqArc(SE_MEN_SIGN_LINE01);
                         mPenMarker.SetAnim(1);
                     }
                     if (mHoldFrames == 60) {
-                        gSoundManager.StopSeqArc(0xf3, 0);
-                        gSoundManager.StartStream(0x218, 64);
+                        gSoundManager.StopSeqArc(SE_MEN_CHARGE_01, 0);
+                        gSoundManager.StartStream(STRM_CAP_CHARGE_02, 64);
                         gSoundManager.SetSeqArcVolume(127);
-                        gSoundManager.StartSeqArc(0xed);
+                        gSoundManager.StartSeqArc(SE_MEN_SIGN_LINE01);
                         SetLineData(1);
                         ShowStartMarker(TRUE);
                         mHoldStatus = SIGN_HOLD_DONE;
                         mPenMarker.SetAnim(2);
                     }
                 } else {
-                    gSoundManager.StopSeqArc(0xf3, 0);
+                    gSoundManager.StopSeqArc(SE_MEN_CHARGE_01, 0);
                     mHoldStatus = SIGN_HOLD_NONE;
                     SetLineData(0);
                     ShowStartMarker(FALSE);
@@ -215,7 +215,7 @@ void SignRecognizer::Update() {
         s32 *scores;
         s32 width;
         s32 height;
-        gSoundManager.StopSeqArc(0xf3, 0);
+        gSoundManager.StopSeqArc(SE_MEN_CHARGE_01, 0);
         mPenMarker.SetAnim(0);
         ShowStartMarker(FALSE);
         mPenMarker.mMarkerActor->Disable();

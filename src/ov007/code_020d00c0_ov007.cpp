@@ -68,8 +68,8 @@ u8 gLoadResourceString[16] = "LoadResource";
 CSignScene::CSignScene() {
     SoundManager *soundManager = &gSoundManager;
     soundManager->func_02021d7c();
-    soundManager->LoadGroup(0x1fc);
-    soundManager->LoadGroup(0xe5);
+    soundManager->LoadGroup(GRP_MENU_SIGN);
+    soundManager->LoadGroup(GRP_COM_SYSTEM);
 }
 
 CSignScene::~CSignScene() {}
@@ -155,11 +155,11 @@ void CSignScene::LoadResource() {
     if (gSaveData.GetSaveValue(0x1f) == 0) {
         SoundManager *soundManager = &gSoundManager;
         if ((u32) (mMode - 1) <= 2) {
-            soundManager->LoadSeqGroupTwin(0x4c);
-            soundManager->StartSeq(0x4b, 0);
+            soundManager->LoadSeqGroupTwin(GRP_BGM_SIGN_02);
+            soundManager->StartSeq(SEQ_BGM_SIGN_02, 0);
         } else {
-            soundManager->LoadSeqGroupTwin(0x2f);
-            soundManager->StartSeq(0x2e, 0);
+            soundManager->LoadSeqGroupTwin(GRP_BGM_SIGN);
+            soundManager->StartSeq(SEQ_BGM_SIGN, 0);
         }
     }
     MessageFiles *messageFiles = &gMessageFiles;
@@ -353,7 +353,7 @@ s32 CSignScene::Update() {
         mTimer++;
         if (mMode == 1 || mMode == 3 || mMode == 4) {
             if (mTimer == 100) {
-                soundManager->StartSeqArc(236);
+                soundManager->StartSeqArc(SE_MEN_SIGN_MARK_01);
             }
             if (mTimer == 120) {
                 gScreenFaders.StartFadeOut(0, 10, 2);
@@ -398,7 +398,7 @@ s32 CSignScene::Update() {
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 8, ++mFlashFrames % 8);
         }
         if (mTimer == 190) {
-            soundManager->StartSeqArc(236);
+            soundManager->StartSeqArc(SE_MEN_SIGN_MARK_01);
         }
         if (mTimer > 190) {
             s32 scale = 0x1000 / (mTimer - 190);
@@ -459,12 +459,12 @@ s32 CSignScene::UpdateButtons() {
                 mBackAnimIndex = 1;
                 keyBackActor = mBackActor;
                 keyBackActor->SetAnim(1 << mBackAnimIndex, 0);
-                soundManager->StartSeqArc(0xe7);
+                soundManager->StartSeqArc(SE_MEN_CLOSE_01);
                 mState = SIGN_SCENE_STATE_LEAVE;
                 mTimer = 0x1e;
                 soundManager->StopSeq(0x1e);
-                soundManager->StopSeqArc(0xf3, 0);
-                soundManager->StopSeqArc(0xed, 0);
+                soundManager->StopSeqArc(SE_MEN_CHARGE_01, 0);
+                soundManager->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 return -2;
@@ -476,12 +476,12 @@ s32 CSignScene::UpdateButtons() {
                     mBackAnimIndex = 1;
                     touchBackActor = mBackActor;
                     touchBackActor->SetAnim(1 << mBackAnimIndex, 0);
-                    soundManager->StartSeqArc(0xe7);
+                    soundManager->StartSeqArc(SE_MEN_CLOSE_01);
                     mState = SIGN_SCENE_STATE_LEAVE;
                     mTimer = 0x1e;
                     soundManager->StopSeq(0x1e);
-                    soundManager->StopSeqArc(0xf3, 0);
-                    soundManager->StopSeqArc(0xed, 0);
+                    soundManager->StopSeqArc(SE_MEN_CHARGE_01, 0);
+                    soundManager->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
                     gScreenFaders.StartFadeOut(0, 0x1e, 1);
                     gScreenFaders.StartFadeOut(1, 0x1e, 1);
                     return -2;
@@ -495,11 +495,11 @@ s32 CSignScene::UpdateButtons() {
                 mListAnimIndex = 1;
                 listActor = mListActor;
                 listActor->SetAnim(1 << mListAnimIndex, 0);
-                soundManager->StartSeqArc(0xe6);
+                soundManager->StartSeqArc(SE_MEN_OPEN_01);
                 mState = SIGN_SCENE_STATE_LEAVE;
                 mTimer = 0x1e;
-                soundManager->StopSeqArc(0xf3, 0);
-                soundManager->StopSeqArc(0xed, 0);
+                soundManager->StopSeqArc(SE_MEN_CHARGE_01, 0);
+                soundManager->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
                 gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mOpensSignList = TRUE;
@@ -532,8 +532,8 @@ void CSignScene::UpdateDrawing() {
             if (mDrawTimer == 0) {
                 mIsDrawTimeUp = TRUE;
                 recognizer->DiscardStroke();
-                soundManager->StopSeqArc(0xed, 0);
-                soundManager->StartSeqArc(0xeb);
+                soundManager->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
+                soundManager->StartSeqArc(SE_MEN_SIGN_NG_01);
             }
         }
     } else if (mSignStatus == SIGN_STATUS_WAITING) {
@@ -545,12 +545,12 @@ void CSignScene::UpdateDrawing() {
     }
     if ((mPrevSignStatus < SIGN_STATUS_DRAWING || mPrevSignStatus == SIGN_STATUS_FINISHED) &&
         mSignStatus == SIGN_STATUS_DRAWING) {
-        soundManager->StartSeqArc(0xed);
+        soundManager->StartSeqArc(SE_MEN_SIGN_LINE01);
     }
     if (mSignStatus != SIGN_STATUS_FINISHED) {
         return;
     }
-    soundManager->StopSeqArc(0xed, 0);
+    soundManager->StopSeqArc(SE_MEN_SIGN_LINE01, 0);
     if (patternIndex >= 0) {
         patternIndex /= 2;
     }
@@ -564,12 +564,12 @@ void CSignScene::UpdateDrawing() {
         mSignIndex = -1;
     }
     if (mSignIndex == -1) {
-        soundManager->StartSeqArc(0xeb);
+        soundManager->StartSeqArc(SE_MEN_SIGN_NG_01);
         gSignSceneData.SetSignIndex(mSignIndex);
         gSignSceneData.SetSignScore(mSignScore);
         return;
     }
-    soundManager->StartSeqArc(0xea);
+    soundManager->StartSeqArc(SE_MEN_SIGN_OK_01);
     mState = SIGN_SCENE_STATE_CLEAR;
     mTimer = 0;
     gSignSceneData.SetSignIndex(mSignIndex);

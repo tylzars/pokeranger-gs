@@ -202,7 +202,7 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
     CCommuDataManager *commuDataManager;
     s32 failReason;
 
-    LoadSoundGroup(0xd1);
+    LoadSoundGroup(GRP_CAP_RESULT);
     mMessages->FindOrLoad(0x10000f6);
     mMessages->FindOrLoad(0x10000ef);
     mMenuManager.StartLoadMenu(1, 0x13ae, 0x3000, 0x4000, 0, 1, 0);
@@ -421,7 +421,7 @@ void CMultiPlayQuestFailureScene::UpdateMenu() {
             break;
         case QUEST_FAILURE_STATE_WAIT_BACK:
             if (gKeyInput.GetPadKey()->GetPressedKeys(1) || mSecondMenuManager->GetPressedButtonId(1) == 0) {
-                StartSeqArc(0x16f);
+                StartSeqArc(SE_CAP_YES_01);
                 mSecondMenuManager->SetButtonAnimation(0, 0, 1);
                 mSecondMenuManager->SetComponentPosition(0, 1, 0x48, 0xaa);
                 RequestScene(-3);

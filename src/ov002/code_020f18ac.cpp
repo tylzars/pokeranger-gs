@@ -32,7 +32,7 @@ void CFieldTargetObjectPokeSwitch::Update(s32 frames) {
 s32 CFieldTargetObjectPokeSwitch::UpdateTargetObject(s32 frames) {
     ShowLinkedPokemon();
     if (CFieldTargetObject::UpdateTargetObject(frames) != 0) {
-        StartSeqArcByDistance(0);
+        StartSeqArcByDistance(SE_COM_TGTCLEAR_01);
         if (mEnabled) {
             mAreaShape.mFlags = mAreaShape.mFlags & ~FIELD_SHAPE_ENABLED;
         }

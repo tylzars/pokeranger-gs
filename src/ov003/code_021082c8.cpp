@@ -209,7 +209,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
         case SKY_MENU_STATE_LOAD:
             if (TryFinishLoad() == TRUE) {
                 mFlags |= SKY_MENU_SHOWN | SKY_MENU_WINDOW_ON;
-                gSoundManager.StartSeqArc(1);
+                gSoundManager.StartSeqArc(SE_COM_OPEN_01);
                 mResizeFrames = 0;
                 mState = SKY_MENU_STATE_OPEN;
             }
@@ -236,7 +236,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
                     break;
             }
             if (mSelectedIndex != lastIndex) {
-                gSoundManager.StartSeqArc(0x1c);
+                gSoundManager.StartSeqArc(SE_COM_CURSOR_01);
             }
             skyContext->mSelectedPlaceId = mPlaces[mSelectedIndex].mPlaceId;
             break;
@@ -244,7 +244,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
             mWaitTimer--;
             if (mWaitTimer <= 0) {
                 skyContext->mColorFilter.StartFade(0x18, 0, 10, 0x10000);
-                gSoundManager.StartSeqArc(3);
+                gSoundManager.StartSeqArc(SE_COM_CLOSE_01);
                 mResizeFrames = 0;
                 mState = SKY_MENU_STATE_CLOSE;
             }
@@ -282,7 +282,7 @@ void CSkyMenuState::Proc(CSkyContext *context, s32 frames) {
                 messageWindow->CloseMessageWindow();
                 if (messageWindow->GetChoice() == MESSAGE_CHOICE_LEFT) {
                     gSkyToFieldIndex = mPlaces[mSelectedIndex].mFieldIndex;
-                    gSoundManager.StartSeqArc(0x1c8);
+                    gSoundManager.StartSeqArc(SE_FLD_SKY_DOWN_01);
                     skyContext->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
                     skyContext->mScriptPlayer.StartFunction("descent");
                     mState = SKY_MENU_STATE_DESCEND;
@@ -465,7 +465,7 @@ s32 CSkyMenuState::UpdateInput() {
     }
     mCursorPos.mY = (mSelectedIndex << 0x10) + 0xf000;
     if (result != 0) {
-        gSoundManager.StartSeqArc(4);
+        gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
     }
     return result;
 }

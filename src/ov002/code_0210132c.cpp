@@ -889,7 +889,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                     mPlayer->SetPosition(&mLandingPosition);
                     mHasLandingPoint = FALSE;
                 }
-                soundManager->StartSeqArc(0x10);
+                soundManager->StartSeqArc(SE_COM_RAIKOU_03);
             } else {
                 mPlayer->mHeightMotion.mBaseHeight = height;
                 delta = *mPlayer->GetPosition();
@@ -964,7 +964,7 @@ void CFieldPlayerControl::UpdateRide1(BOOL isMoving, CFieldContext *context, Vec
             mPlayer->mActionFrames = 0;
             mPlayer->mActionFrameCount = 0x19;
             mPlayer->mIsDashing = TRUE;
-            soundManager->StartSeqArc(0xa);
+            soundManager->StartSeqArc(SE_COM_ENTEI_02);
         case 2:
             if (!IsPlayerAnimEnded(mPlayer)) {
                 delta.mX = mLastMove.mX;
@@ -1109,7 +1109,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                     mLandingPosition.mY = position->mY;
                 }
             }
-            gSoundManager.StartSeqArc(0x14);
+            gSoundManager.StartSeqArc(SE_COM_SUIKUN_02);
             mPlayer->mDrawImp.StartAfterimages(6, 4, 0x31e0, 0);
             mPlayer->mSpeed = 0x4000;
         case 3: {
@@ -1127,7 +1127,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                     mHasLandingPoint = FALSE;
                 }
                 mPlayer->mAlpha = 0x1f;
-                gSoundManager.StartSeqArc(0x15);
+                gSoundManager.StartSeqArc(SE_COM_SUIKUN_03);
             } else {
                 mPlayer->mHeightMotion.mBaseHeight = height;
                 delta = *mPlayer->GetPosition();
@@ -1375,7 +1375,7 @@ void CFieldPlayerControl::UpdateJump(CFieldContext *context) {
             mPlayer->mMoveVelocity.mY = mPlayer->mJumpMaxFallSpeed;
             mPlayer->mJumpStep = PLAYER_JUMP_STEP_FALL;
             mPlayer->SetAnim(0x100, 0);
-            gSoundManager.StartSeqArc(8);
+            gSoundManager.StartSeqArc(SE_COM_JUMP_01);
             return;
         case PLAYER_JUMP_STEP_FALL: {
             player->mHeightMotion.mBaseHeight =
@@ -1439,16 +1439,16 @@ void CFieldPlayerControl::UpdateRideAction(CFieldContext *context) {
             if (mPlayer->mAnimPlayer.mNewPointMask & 2) {
                 switch (mPlayer->mRideKind) {
                     case 0:
-                        gSoundManager.StartStreamTwin(0xf3, 0x40);
+                        gSoundManager.StartStreamTwin(STRM_PV_243, 0x40);
                         break;
                     case 1:
-                        gSoundManager.StartStreamTwin(0xf4, 0x40);
+                        gSoundManager.StartStreamTwin(STRM_PV_244, 0x40);
                         break;
                     case 2:
-                        gSoundManager.StartStreamTwin(0xf5, 0x40);
+                        gSoundManager.StartStreamTwin(STRM_PV_245, 0x40);
                         break;
                     case 3:
-                        gSoundManager.StartStreamTwin(0x17c, 0x40);
+                        gSoundManager.StartStreamTwin(STRM_PV_380, 0x40);
                         break;
                 }
                 EnvEffectParams effectParams __attribute__((aligned(4)));

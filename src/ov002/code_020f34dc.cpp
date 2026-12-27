@@ -61,7 +61,7 @@ void CFieldTargetObjectThrowRock::UpdateLocally(CFieldContext *context, CCommuDa
                         mMover.StartAngleMove(
                             FX_Atan2Idx(playerPosition->mY - mStartPosition.mY, playerPosition->mX - mStartPosition.mX),
                             mPlacementValue2 << 0xc);
-                        gSoundManager.StartSeqArc(0x1c2);
+                        gSoundManager.StartSeqArc(SE_FLD_ROCK_01);
                         mThrowStep = 1;
                     }
                     break;
@@ -123,7 +123,7 @@ BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {
         if (player->mMoveState != 3) {
             damage = mPlacementValue3;
             if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
-                StartSeqArcByDistance(0x1d);
+                StartSeqArcByDistance(SE_COM_DAMAGE_01);
             }
         }
         return TRUE;

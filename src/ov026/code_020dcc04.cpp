@@ -204,8 +204,8 @@ void CMultiPlayQuestStartScene::LoadMenuResource() {
     gCommuQuestTable.Load(0x24e7);
     gCommuQuestTable.NopCommuQuestTable();
     SetCurrentHeap(heap);
-    LoadSoundGroup(0x111);
-    LoadSoundGroup(0x112);
+    LoadSoundGroup(GRP_EVE_POSEBOY_01);
+    LoadSoundGroup(GRP_EVE_POSEGIRL_01);
     mMessages->FindOrLoad(0x1000112);
     mMessages->FindOrLoad(0x10000f4);
     mMenuManager.StartLoadMenu(0, 0x138c, 0x1500, 0x1800, 0, 1, 0);
@@ -292,7 +292,7 @@ void CMultiPlayQuestStartScene::UpdateMenu() {
     commuDataManager = gCommuDataManager;
     switch (mState) {
         case QUEST_START_STATE_START:
-            StartSeqIfStopped(0x53, 0x52);
+            StartSeqIfStopped(GRP_FAN_MISSION_START, SEQ_FAN_MISSION_START);
             aid = 0;
             if (commuDataManager != NULL) {
                 aid = commuDataManager->GetAid();
@@ -301,10 +301,10 @@ void CMultiPlayQuestStartScene::UpdateMenu() {
                 aid = 0;
             }
             if (mPlayerSexes.mSexes[aid] == 0) {
-                StartSeqArc(0x36);
+                StartSeqArc(SE_EVE_POSEBOY_01);
                 SetState(QUEST_START_STATE_LONG_WAIT);
             } else {
-                StartSeqArc(0x37);
+                StartSeqArc(SE_EVE_POSEGIRL_01);
                 SetState(QUEST_START_STATE_SHORT_WAIT);
             }
             break;
@@ -351,7 +351,7 @@ void CMultiPlayQuestStartScene::UpdateMenu() {
 // nothing sets state 5, so it and states 6 and 7 do not run in this build
         case QUEST_START_STATE_COUNT_TIME:
             if (mTimeCounter->IsDone() != FALSE) {
-                StopSeqArc(0x156);
+                StopSeqArc(SE_CAP_RESULT_03);
                 SetState(QUEST_START_STATE_MOVE_TEXT);
             } else {
                 mTimeCounter->Update();

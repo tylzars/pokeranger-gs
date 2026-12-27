@@ -43,7 +43,7 @@ s32 CFieldUpperSingle::UpdateScreen() {
             mNewButtonFrames = buttonFrames + 1;
         } else if (buttonFrames == 0x1e) {
             if (mNewButtonIndex >= 0) {
-                gSoundManager.StartSeqArc(5);
+                gSoundManager.StartSeqArc(SE_COM_YES_01);
                 mMenuManager.SetButtonAnimation(1, mNewButtonIndex, 2);
             }
             mMarkedButtonMask = mMarkedButtonMask | (1 << mNewButtonIndex);

@@ -94,10 +94,10 @@ void CMultiPlayLevelUpScene::OnPromptEvent(s32 event) {
     CMultiPlayLevelUpScene *self = this;
     switch (event) {
         case TWO_BUTTON_EVENT_FIRST_CHOSEN:
-            self->StartSeqArc(0xef);
+            self->StartSeqArc(SE_MEN_LV_UP);
             break;
         case TWO_BUTTON_EVENT_SECOND_CHOSEN:
-            self->StartSeqArc(6);
+            self->StartSeqArc(SE_COM_NO_01);
             break;
         case TWO_BUTTON_EVENT_FIRST_CLOSED:
             if (self->mPromptKind == LEVEL_UP_PROMPT_APPLY) {
@@ -149,9 +149,9 @@ void CMultiPlayLevelUpScene::LoadMenuResource() {
 
     gPartnerListTable.NopPartnerListTable();
     gPartnerListTable.Load(0x100011a);
-    self->LoadSoundGroup(0xe5);
-    self->LoadSoundGroup(0x1fb);
-    self->StartSeqIfStopped(0x31, 0x30);
+    self->LoadSoundGroup(GRP_COM_SYSTEM);
+    self->LoadSoundGroup(GRP_MENU_SYSTEM);
+    self->StartSeqIfStopped(GRP_BGM_MENU, SEQ_BGM_MENU);
     self->mMessages->FindOrLoad(0x10000fe);
     self->mMenuManager.StartLoadMenu(0, 0x13b0, 0x3350, 0x1000, 0, 1, 0);
     pokemonId = gSaveData.GetSceneArg(0);
@@ -384,7 +384,7 @@ BOOL CMultiPlayLevelUpScene::OnButtonPressed(s32 buttonId) {
     switch (buttonId) {
         case 6:
             if (HasSpentPoints() == FALSE) {
-                StartSeqArc(6);
+                StartSeqArc(SE_COM_NO_01);
                 mMenuManager.SetButtonAnimation(0, 6, 1);
                 BOOL isCurrentPartner = mPartnerIndex == gSaveData.GetMultiPartnerIndex();
                 if (isCurrentPartner != FALSE) {
@@ -397,84 +397,84 @@ BOOL CMultiPlayLevelUpScene::OnButtonPressed(s32 buttonId) {
             break;
         case 0:
             if (CanRaiseLevel(0)) {
-                StartSeqArc(0xe6);
+                StartSeqArc(SE_MEN_OPEN_01);
                 mPointsRemaining -= GetFirstCost(mFirstLevel);
                 mFirstLevel++;
                 RefreshValues();
                 mMenuManager.SetButtonAnimation(0, 0, 1);
                 mButtonPressTimers[0] = 5;
             } else {
-                StartSeqArc(0xe1);
+                StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(0, FALSE);
             SelectRow(0, FALSE, 0);
             break;
         case 1:
             if (CanLowerLevel(0)) {
-                StartSeqArc(0xe7);
+                StartSeqArc(SE_MEN_CLOSE_01);
                 mFirstLevel--;
                 mPointsRemaining += GetFirstCost(mFirstLevel);
                 RefreshValues();
                 mMenuManager.SetButtonAnimation(0, 1, 3);
                 mButtonPressTimers[1] = 5;
             } else {
-                StartSeqArc(0xe1);
+                StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(1, FALSE);
             SelectRow(0, FALSE, 0);
             break;
         case 2:
             if (CanRaiseLevel(1)) {
-                StartSeqArc(0xe6);
+                StartSeqArc(SE_MEN_OPEN_01);
                 mPointsRemaining -= GetSecondCost(mSecondLevel);
                 mSecondLevel++;
                 RefreshValues();
                 mMenuManager.SetButtonAnimation(0, 2, 1);
                 mButtonPressTimers[2] = 5;
             } else {
-                StartSeqArc(0xe1);
+                StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(2, FALSE);
             SelectRow(1, FALSE, 0);
             break;
         case 3:
             if (CanLowerLevel(1)) {
-                StartSeqArc(0xe7);
+                StartSeqArc(SE_MEN_CLOSE_01);
                 mSecondLevel--;
                 mPointsRemaining += GetSecondCost(mSecondLevel);
                 RefreshValues();
                 mMenuManager.SetButtonAnimation(0, 3, 3);
                 mButtonPressTimers[3] = 5;
             } else {
-                StartSeqArc(0xe1);
+                StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(3, FALSE);
             SelectRow(1, FALSE, 0);
             break;
         case 4:
             if (CanRaiseLevel(2)) {
-                StartSeqArc(0xe6);
+                StartSeqArc(SE_MEN_OPEN_01);
                 mPointsRemaining -= GetThirdCost(mThirdLevel);
                 mThirdLevel++;
                 RefreshValues();
                 mMenuManager.SetButtonAnimation(0, 4, 1);
                 mButtonPressTimers[4] = 5;
             } else {
-                StartSeqArc(0xe1);
+                StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(4, FALSE);
             SelectRow(2, FALSE, 0);
             break;
         case 5:
             if (CanLowerLevel(2)) {
-                StartSeqArc(0xe7);
+                StartSeqArc(SE_MEN_CLOSE_01);
                 mThirdLevel--;
                 mPointsRemaining += GetThirdCost(mThirdLevel);
                 RefreshValues();
                 mMenuManager.SetButtonAnimation(0, 5, 3);
                 mButtonPressTimers[5] = 5;
             } else {
-                StartSeqArc(0xe1);
+                StartSeqArc(SE_MEN_TAP_NG_01);
             }
             SetCursor(5, FALSE);
             SelectRow(2, FALSE, 0);
@@ -618,7 +618,7 @@ BOOL CMultiPlayLevelUpScene::SelectRow(s32 row, BOOL playsSound, s32 movesCursor
     if (row != mSelectedRow) {
         mSelectedRow = row;
         if (playsSound != 0) {
-            StartSeqArc(0xf2);
+            StartSeqArc(SE_MEN_CURSOR_01);
         }
         if (movesCursor != 0) {
             SetCursor(mSelectedRow << 1, FALSE);
@@ -812,7 +812,7 @@ BOOL UpdateHiddenButtonTouch(CMultiPlayLevelUpScene *scene) {
     if (buttonIndex == 7) {
         return FALSE;
     }
-    scene->StartSeqArc(0xe1);
+    scene->StartSeqArc(SE_MEN_TAP_NG_01);
     scene->SetCursor(buttonIndex, FALSE);
     scene->SelectRow(buttonIndex / 2, FALSE, 0);
     return TRUE;
@@ -979,7 +979,7 @@ BOOL CMultiPlayLevelUpScene::OnBottomButtonPressed(s32 button) {
 }
 
 void CMultiPlayLevelUpScene::PressReset() {
-    StartSeqArc(0xe2);
+    StartSeqArc(SE_MEN_TAP_CANCEL_01);
     mIsResetPressed = TRUE;
     mNeedsButtonRedraw = TRUE;
     RefreshBottomButtons();
@@ -987,7 +987,7 @@ void CMultiPlayLevelUpScene::PressReset() {
 }
 
 void CMultiPlayLevelUpScene::PressApply() {
-    StartSeqArc(4);
+    StartSeqArc(SE_COM_TOUCH_01);
     mIsApplyPressed = TRUE;
     mNeedsButtonRedraw = TRUE;
     RefreshBottomButtons();
@@ -1005,7 +1005,7 @@ void CMultiPlayLevelUpScene::SavePointsAndLevels() {
 
 void CMultiPlayLevelUpScene::SetCursor(s32 cursorIndex, BOOL playsSound) {
     if (playsSound != 0) {
-        StartSeqArc(0xf2);
+        StartSeqArc(SE_MEN_CURSOR_01);
     }
     mCursorIndex = cursorIndex;
     switch (cursorIndex) {

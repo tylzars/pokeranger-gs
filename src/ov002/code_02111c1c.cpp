@@ -79,7 +79,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
     switch (state) {
         case COMMU_TARGET_CLEAR_STATE_WAIT_LINE:
             if (mLineHandle.mIsDragging == TRUE) {
-                gSoundManager.StartSeqArc(4);
+                gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
                 mSelectedPokemon->StartOutlineFlash(0x7fca, -1);
                 mState = COMMU_TARGET_CLEAR_STATE_WAIT_RELEASE;
                 mNoDragFrames = 0;

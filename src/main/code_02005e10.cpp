@@ -177,7 +177,7 @@ void SoundSystem::ClearSeqHeap() {
 
 void SoundSystem::ResetHeap() {
     NNS_SndHeapClear((mHeap));
-    LoadGroup(0);
+    LoadGroup(GRP_SEQARC_SE);
 }
 
 s32 SoundSystem::LoadSeqGroup(s32 group) {

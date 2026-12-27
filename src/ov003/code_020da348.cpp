@@ -94,8 +94,8 @@ void LoadPichuSupport(CapturePichuSupportControl *control) {
     if (gCaptureData.mPlayers[0].mPichuSkillCount == 0) {
         return;
     }
-    gSoundManager.LoadGroup(0xd2);
-    gSoundManager.LoadGroup(0xbc);
+    gSoundManager.LoadGroup(GRP_CAP_PARTNER);
+    gSoundManager.LoadGroup(GRP_ASS_PICHU);
     control->mSupport.Init();
     control->mSupport.LoadActors();
     control->mBigIcon.ResetIcon();

@@ -144,7 +144,7 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
                     } else {
                         improvedCount = context->mResultBonus.mImprovedPokemonCount;
                         if (improvedCount > 0) {
-                            gSoundManager.StartSeqArc(0x16f);
+                            gSoundManager.StartSeqArc(SE_CAP_YES_01);
                             context->mResultBonus.mIsMenuReleaseRequested = TRUE;
                             gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                             LoadBinaryFile((u8 *) &mObjFiles + 0x38, 0xa55);
@@ -218,7 +218,7 @@ void CCaptureResultState::SetupBlinkingText() {
 
 void CCaptureResultState::ChooseNextState(CCaptureContext *context) {
     context->SetBlinkMode(CAPTURE_BLINK_OFF);
-    gSoundManager.StartSeqArc(0x16f);
+    gSoundManager.StartSeqArc(SE_CAP_YES_01);
     if (context->mBrowserAddList.mCount != 0) {
         context->RequestState(CAPTURE_STATE_ADD_BROWSER);
         return;

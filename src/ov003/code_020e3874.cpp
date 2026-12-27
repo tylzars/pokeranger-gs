@@ -54,15 +54,15 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
                     s32 oldRatio = mGauge->mGaugeRatio;
                     SetGaugeValue((u8) newGauge);
                     if (damage == 0) {
-                        StartSeqArcIfOwn(0x163);
+                        StartSeqArcIfOwn(SE_CAP_LINECUT_01);
                     } else {
                         s32 gauge = GetGaugeValue();
                         s32 ratio = (gauge << 0xc) / GetGaugeMax();
-                        StartSeqArcIfOwn(0x165);
+                        StartSeqArcIfOwn(SE_CAP_DAMAGE_02);
                         if (oldRatio > 0x333 && ratio <= 0x333) {
-                            StartSeqArcIfOwn(0x151);
+                            StartSeqArcIfOwn(SE_CAP_ALEART_02);
                         } else if (oldRatio > 0x666 && ratio <= 0x666) {
-                            StartSeqArcIfOwn(0x150);
+                            StartSeqArcIfOwn(SE_CAP_ALEART_01);
                         }
                     }
                 }
@@ -75,7 +75,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
                     }
                 }
             } else {
-                StartSeqArcIfOwn(0x163);
+                StartSeqArcIfOwn(SE_CAP_LINECUT_01);
             }
             return TRUE;
         }
@@ -85,7 +85,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
             }
             StartRisingParticles();
             ClearCaptureLine(this);
-            StartSeqArcIfOwn(0x163);
+            StartSeqArcIfOwn(SE_CAP_LINECUT_01);
             return TRUE;
         case 0x84: {
             CCapturePlayer *linkTarget = FindPlayerByIndex(mPlayerManage, args->mBytes[0]);
@@ -134,7 +134,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
                 linkTarget->mChargeEffect.mFixedSortKey = 0x846;
                 linkTarget->SetStylerTipData(0);
                 linkTarget->mStylerTip.SetAnim(0x10, 0);
-                StartSeqArcIfOwn(0x175);
+                StartSeqArcIfOwn(SE_CAP_GATTAI);
                 mLinkEffect.SetAnim(1, 1);
             }
             return TRUE;
@@ -162,7 +162,7 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
                     mStats.mAssistBonusState = CAPTURE_ASSIST_BONUS_EARNED;
                 }
             }
-            StartSeqArcIfOwn(0x124);
+            StartSeqArcIfOwn(SE_ACT_WARP_02);
             return TRUE;
         }
         case 0x89:
@@ -176,11 +176,11 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union CaptureCommandArgs *args) {
                 }
                 mPlayerManage->StartDelta(args->mBytes[3]);
                 if (args->mBytes[2] == 0) {
-                    StartSeqArcIfOwn(0x148);
+                    StartSeqArcIfOwn(SE_CAP_KAKOMI_06);
                     mPlayerManage->mLineBlockTimer = 0;
                     return FALSE;
                 }
-                StartSeqArcIfOwn(0x148);
+                StartSeqArcIfOwn(SE_CAP_KAKOMI_06);
                 if (IsCaptureHost() == FALSE) {
                     return FALSE;
                 }

@@ -134,7 +134,7 @@ BOOL CFieldTargetObjectFlyingPlate::CheckFlightEnd(CFieldContext *context) {
         if (player->mMoveState != 3) {
             damage = mPlacementValue3;
             if (player->KnockBack(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
-                StartSeqArcByDistance(0x1d);
+                StartSeqArcByDistance(SE_COM_DAMAGE_01);
             }
         }
         return TRUE;

@@ -93,7 +93,7 @@ void MessageBanner::UpdateKind25() {
             if (riseFrames != 4) {
                 return;
             }
-            gSoundManager.StartSeq(0x6a, 0);
+            gSoundManager.StartSeq(SEQ_FAN_PICHU_01, 0);
             mStateFrames = 0;
             mState = 3;
             return;
@@ -183,7 +183,7 @@ void SignRecognizer::Init(s32 patternFileId, s32 nameFileId) {
 }
 
 void SignRecognizer::Release() {
-    gSoundManager.StopSeqArc(0xed, 0);
+    gSoundManager.StopSeqArc(SE_MEN_SIGN_LINE01, 0);
     ReleaseRecognition();
     NopReleaseRenderer(&gRenderer);
     mActorManage.ReleaseActors();

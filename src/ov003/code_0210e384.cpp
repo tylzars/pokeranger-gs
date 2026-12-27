@@ -59,7 +59,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
         if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
             gEnvEffectManage.StopEffect(0xef, -1);
         }
-        gSoundManager.StartSeqArc(0x1ca);
+        gSoundManager.StartSeqArc(SE_FLD_SKY_ACCEL_01);
         mPlayer->mDrawBlur.StopAfterimages();
         mPlayer->StartMoveToTarget();
     }
@@ -70,7 +70,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
             mPlayer->mMoveState = SKY_PLAYER_MOVE_BOOST_START;
             mPlayer->mDrawBlur.StartAfterimages(0x10, 5, 0x7fff);
             mBoostBlurTimer = 0x5a;
-            gSoundManager.StartSeqArc(0x1ca);
+            gSoundManager.StartSeqArc(SE_FLD_SKY_ACCEL_01);
             gEnvEffectManage.StartEffect(0xef, -1);
         } else if (mBoostBlurTimer != 0) {
             mBoostBlurTimer--;
@@ -82,7 +82,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
     } else if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
         controls->mFlags &= ~SKY_CONTROL_BOOSTING;
         gEnvEffectManage.StopEffect(0xef, -1);
-        gSoundManager.StopSeqArc(0x1ca, 0xa);
+        gSoundManager.StopSeqArc(SE_FLD_SKY_ACCEL_01, 0xa);
         mSpeedMax = mNormalSpeedMax;
         mPlayer->mDrawBlur.StopAfterimages();
         if (mPlayer->mMoveState == SKY_PLAYER_MOVE_BOOST) {
@@ -108,7 +108,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
         if (mIsTurnSeqArcReady == TRUE) {
             mIsTurnSeqArcReady = FALSE;
             if (CountSeqArcPlayers(0, 0x1c7) == 0) {
-                gSoundManager.StartSeqArc(0x1c7);
+                gSoundManager.StartSeqArc(SE_FLD_SKY_CIRCLE_01);
             }
         }
     } else {
@@ -228,14 +228,14 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
         if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
             controls->mFlags &= ~SKY_CONTROL_BOOSTING;
             gEnvEffectManage.StopEffect(0xef, -1);
-            gSoundManager.StopSeqArc(0x1ca, 0xa);
+            gSoundManager.StopSeqArc(SE_FLD_SKY_ACCEL_01, 0xa);
         }
         mPlayer->mSpeed = 0;
         if (HasSkyControlFlag(controls, SKY_CONTROL_BUTTON_BUSY) || controls->mFieldIndex < 0) {
             return;
         }
         gSkyToFieldIndex = controls->mFieldIndex;
-        gSoundManager.StartSeqArc(0x1c8);
+        gSoundManager.StartSeqArc(SE_FLD_SKY_DOWN_01);
         context->mEnableFlags &= 0x7fffffff;
         context->mExitSceneId = SCENE_ID_SKY_TO_FIELD;
         context->mScriptPlayer.StartFunction("descent");
@@ -243,7 +243,7 @@ void CSkyPlayerControl::UpdateByControls(CSkyContext *context) {
         if (HasSkyControlFlag(controls, SKY_CONTROL_BOOSTING) == TRUE) {
             controls->mFlags &= ~SKY_CONTROL_BOOSTING;
             gEnvEffectManage.StopEffect(0xef, -1);
-            gSoundManager.StopSeqArc(0x1ca, 0xa);
+            gSoundManager.StopSeqArc(SE_FLD_SKY_ACCEL_01, 0xa);
         }
         mSpeedMax = mNormalSpeedMax;
         mPlayer->mSpeed = 0;

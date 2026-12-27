@@ -62,8 +62,8 @@ CStylerCustomScene::CStylerCustomScene() {
         mDemoPressX = 0;
         mDemoPressY = 0;
     } else {
-        mSoundManager->LoadSeqGroupTwin(0x31);
-        mSoundManager->StartSeq(0x30, 0x1e);
+        mSoundManager->LoadSeqGroupTwin(GRP_BGM_MENU);
+        mSoundManager->StartSeq(SEQ_BGM_MENU, 0x1e);
         mIsTutorial = TRUE;
         mTutorialState = 0;
         mTutorialStep = 0;
@@ -674,7 +674,7 @@ BOOL CStylerCustomScene::UpdateCursorInput() {
     if (column < 0 || row < 0) {
         return FALSE;
     }
-    mSoundManager->StartSeqArc(0xf2);
+    mSoundManager->StartSeqArc(SE_MEN_CURSOR_01);
     SetCursor(column, row);
     return TRUE;
 }
@@ -701,7 +701,7 @@ BOOL CStylerCustomScene::UpdateButtonInput() {
             return TRUE;
         }
         if ((u16) (keys->mPressed & 2) && mMenuManager.IsButtonVisible(0, 0) == TRUE) {
-            mSoundManager->StartSeqArc(0xe7);
+            mSoundManager->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -709,7 +709,7 @@ BOOL CStylerCustomScene::UpdateButtonInput() {
             return TRUE;
         }
         if (mMenuManager.GetPressedButtonId(1) == 0) {
-            mSoundManager->StartSeqArc(0xe7);
+            mSoundManager->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -811,7 +811,7 @@ void CStylerCustomScene::UpdateConfirm() {
         }
     } else if (mConfirmStep == STYLER_CUSTOM_STEP_WAIT) {
         if (--mConfirmTimer == 0) {
-            mSoundManager->StartSeqArc(0xf5);
+            mSoundManager->StartSeqArc(SE_MEN_BUTTON_UP);
             mMenuManager.SetButtonAnimation(0, 0x43, 0);
             mMenuManager.SetButtonAnimation(0, 0x44, 2);
             mConfirmStep = STYLER_CUSTOM_STEP_INPUT;
@@ -819,14 +819,14 @@ void CStylerCustomScene::UpdateConfirm() {
     } else if (mConfirmStep == STYLER_CUSTOM_STEP_INPUT) {
         if (mIsTutorial == FALSE) {
             if (mTouchedChoice == STYLER_CUSTOM_CHOICE_NONE && keys->GetPressedKeys(1)) {
-                mSoundManager->StartSeqArc(0xef);
+                mSoundManager->StartSeqArc(SE_MEN_LV_UP);
                 mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_OTHER;
                 mChoice = STYLER_CUSTOM_CHOICE_APPLY;
                 mConfirmTimer = 5;
                 mDelayTimer = 20;
                 mMenuManager.SetButtonAnimation(0, 0x43, 1);
             } else if (mTouchedChoice == STYLER_CUSTOM_CHOICE_NONE && keys->GetPressedKeys(2)) {
-                mSoundManager->StartSeqArc(0xe4);
+                mSoundManager->StartSeqArc(SE_MEN_NO_01);
                 mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_OTHER;
                 mChoice = STYLER_CUSTOM_CHOICE_CANCEL;
                 mConfirmTimer = 5;
@@ -843,7 +843,7 @@ void CStylerCustomScene::UpdateConfirm() {
             } else if (mTouchedChoice != STYLER_CUSTOM_CHOICE_NONE && touch->mReleased != 0) {
                 if (mTouchedChoice == STYLER_CUSTOM_CHOICE_APPLY && touch->mX < 0x68 && touch->mY >= 0x40 &&
                     touch->mY < 0x80) {
-                    mSoundManager->StartSeqArc(0xef);
+                    mSoundManager->StartSeqArc(SE_MEN_LV_UP);
                     mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_OTHER;
                     mChoice = STYLER_CUSTOM_CHOICE_APPLY;
                     mConfirmTimer = 5;
@@ -851,7 +851,7 @@ void CStylerCustomScene::UpdateConfirm() {
                     mTouchedChoice = STYLER_CUSTOM_CHOICE_NONE;
                 } else if (mTouchedChoice == STYLER_CUSTOM_CHOICE_CANCEL && touch->mX >= 0x98 && touch->mX < 0x100 &&
                            touch->mY >= 0x40 && touch->mY < 0x80) {
-                    mSoundManager->StartSeqArc(0xe4);
+                    mSoundManager->StartSeqArc(SE_MEN_NO_01);
                     mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_OTHER;
                     mChoice = STYLER_CUSTOM_CHOICE_CANCEL;
                     mConfirmTimer = 5;
@@ -864,7 +864,7 @@ void CStylerCustomScene::UpdateConfirm() {
                 }
             }
         } else if (mHasDemoPress == TRUE) {
-            mSoundManager->StartSeqArc(0xef);
+            mSoundManager->StartSeqArc(SE_MEN_LV_UP);
             mConfirmStep = STYLER_CUSTOM_STEP_SLIDE_OUT_OTHER;
             mChoice = STYLER_CUSTOM_CHOICE_APPLY;
             mConfirmTimer = 5;
@@ -962,7 +962,7 @@ void CStylerCustomScene::ChangeUpgradeLevel() {
             increases[mCursorRow] = increases[mCursorRow] + LookupStatIncrease(mCursorRow);
             upgrade = mCursorRow;
             levels[upgrade] = levels[upgrade] + 1;
-            mSoundManager->StartSeqArc(0xe6);
+            mSoundManager->StartSeqArc(SE_MEN_OPEN_01);
         } else {
             menu->SetButtonAnimation(0, buttonId, 3);
             lowerLevels = mNewLevels;
@@ -971,7 +971,7 @@ void CStylerCustomScene::ChangeUpgradeLevel() {
             mSpentPoints = mSpentPoints - LookupUpgradeCost(mCursorRow);
             lowerIncreases = mStatIncreases;
             lowerIncreases[mCursorRow] = lowerIncreases[mCursorRow] - LookupStatIncrease(mCursorRow);
-            mSoundManager->StartSeqArc(0xe7);
+            mSoundManager->StartSeqArc(SE_MEN_CLOSE_01);
         }
         DrawPoints();
         RefreshLevelButtons();
@@ -982,7 +982,7 @@ void CStylerCustomScene::ChangeUpgradeLevel() {
         mButtonTimer = 4;
         return;
     }
-    mSoundManager->StartSeqArc(0xe1);
+    mSoundManager->StartSeqArc(SE_MEN_TAP_NG_01);
 }
 
 void CStylerCustomScene::RefreshBottomButtons() {
@@ -1009,7 +1009,7 @@ void CStylerCustomScene::PressBottomButton() {
 
     mMenuManager.ClearLabel(0, 0x52, 0);
     if (mCursorColumn == 0) {
-        mSoundManager->StartSeqArc(0xe2);
+        mSoundManager->StartSeqArc(SE_MEN_TAP_CANCEL_01);
         mMenuManager.ClearLabel(0, 0x4f, 0);
         mMenuManager.PrintLabelText(0, 0x4f, mMessageFiles->GetMessage(0x10000e7, 9), 0x28, 7, 1, 1, FALSE);
         mMenuManager.QueueScreenCopy(0, 2);
@@ -1032,7 +1032,7 @@ void CStylerCustomScene::PressBottomButton() {
         mButtonTimer = 4;
         return;
     }
-    mSoundManager->StartSeqArc(0xe5);
+    mSoundManager->StartSeqArc(SE_MEN_TOUCH_01);
     mMenuManager.ClearLabel(0, 0x50, 0);
     mMenuManager.PrintLabelText(0, 0x50, mMessageFiles->GetMessage(0x10000e7, 0xa), 0x28, 7, 1, 1, FALSE);
     mMenuManager.QueueScreenCopy(0, 5);
@@ -1711,7 +1711,7 @@ void CStylerCustomScene::UpdateTutorial() {
                 mTutorialFrames++;
                 return;
             }
-            mSoundManager->StartSeqArc(231);
+            mSoundManager->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0, 1);
             gScreenFaders.StartFadeOut(0, 30, 1);
             gScreenFaders.StartFadeOut(1, 30, 1);

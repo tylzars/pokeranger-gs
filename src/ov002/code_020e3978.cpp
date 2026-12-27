@@ -221,7 +221,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetAnim(16, 0);
             mNewGaugeValue = context->GetGauge(-1) + GetGaugeRecovery(mFieldMoveLevel);
             context->mPlayerGauge->SetGaugeValueWithEffect(mFieldMoveLevel, mNewGaugeValue);
-            gSoundManager.StartSeqArc(27);
+            gSoundManager.StartSeqArc(SE_COM_CHARGE_01);
             mState = 8;
             break;
         case 8:
@@ -233,7 +233,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemon->Enable();
             mActor->Disable();
             mPokemon->SetAnim(1, 0);
-            gSoundManager.StopSeqArc(27, 0);
+            gSoundManager.StopSeqArc(SE_COM_CHARGE_01, 0);
             mState = 9;
             break;
         case 9:

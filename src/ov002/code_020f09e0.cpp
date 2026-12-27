@@ -37,7 +37,7 @@ void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDat
             SetPosition(fieldContext->GetPlayer(-1)->GetPosition());
         }
         if (isNear) {
-            sound->StartSeqArc(0x1c2);
+            sound->StartSeqArc(SE_FLD_ROCK_01);
         }
     }
     if (mIsDropped == FALSE) {
@@ -75,12 +75,12 @@ void CFieldTargetObjectFallRock::UpdateLocally(CFieldContext *context, CCommuDat
         }
         if (mStopsAtGround != FALSE) {
             if (fieldContext->GetPlayer(-1)->KnockBack(offset.mX, offset.mY, 20, 5, 30, 16) != 0) {
-                StartSeqArcByDistance(29);
+                StartSeqArcByDistance(SE_COM_DAMAGE_01);
             }
             return;
         }
         if (fieldContext->GetPlayer(-1)->KnockBack(0, 0, 60, 5, 30, 16) != 0) {
-            StartSeqArcByDistance(29);
+            StartSeqArcByDistance(SE_COM_DAMAGE_01);
         }
         fieldContext->SetJumpDestination(fieldContext->mMapId, -1, fieldContext->GetReturnPointX(),
                                          fieldContext->GetReturnPointY(), fieldContext->GetPlayer(-1)->mFacingAngle);

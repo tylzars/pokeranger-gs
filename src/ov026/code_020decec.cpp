@@ -158,7 +158,7 @@ BOOL CMultiPlayQuestExperience::Update() {
     s32 neededFx;
 
     isDone = FALSE;
-    if (mScene->IsSeqPlaying(0x58) != FALSE) {
+    if (mScene->IsSeqPlaying(SEQ_FAN_CAP_LEVELUP) != FALSE) {
         return isDone;
     }
     frames = mStepFrames;
@@ -168,7 +168,7 @@ BOOL CMultiPlayQuestExperience::Update() {
             isDone = TRUE;
         } else {
             if (mNeedsCountSeq != FALSE) {
-                mScene->StartSeqArc(0x156);
+                mScene->StartSeqArc(SE_CAP_RESULT_03);
                 mNeedsCountSeq = FALSE;
             }
             levelTable = &gMultiPlayLevelTable;
@@ -208,7 +208,7 @@ BOOL CMultiPlayQuestExperience::Update() {
 void CMultiPlayQuestExperience::Finish() {
     s32 remaining;
 
-    mScene->StopSeqArc(0x156);
+    mScene->StopSeqArc(SE_CAP_RESULT_03);
     remaining = mLevelsRemaining;
     if (remaining > 0) {
         AddLevels(remaining);
@@ -370,7 +370,7 @@ BOOL CMultiPlayQuestExperience::UpdateTouchInput() {
 }
 
 void CMultiPlayQuestExperience::PressNextButton() {
-    mScene->StartSeqArc(0x16f);
+    mScene->StartSeqArc(SE_CAP_YES_01);
     mMenuManager->SetButtonAnimation(mScreen, 0x28, 1);
     mMenuManager->SetComponentPosition(mScreen, 0x29, 0x48, 0xa5);
 }
@@ -454,8 +454,8 @@ void CMultiPlayQuestExperience::AddLevels(s32 levelCount) {
     mGaugeMaxGain = gaugeMax - gMultiPlayLevelTable.GetGaugeMax(mStartLevel);
     power = gMultiPlayLevelTable.GetPower(mShownLevel);
     mPowerGain = power - gMultiPlayLevelTable.GetPower(mStartLevel);
-    mScene->StopSeqArc(0x156);
-    mScene->StartSeqIfStopped(0x59, 0x58);
+    mScene->StopSeqArc(SE_CAP_RESULT_03);
+    mScene->StartSeqIfStopped(GRP_FAN_CAP_LEVELUP, SEQ_FAN_CAP_LEVELUP);
     mNeedsCountSeq = TRUE;
 }
 

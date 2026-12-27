@@ -230,7 +230,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
                                            0) != FALSE) {
                 mState = 3;
             }
-            gSoundManager.LoadGroup(0x152);
+            gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             break;
         case 3:
@@ -331,7 +331,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case 9:
-            gSoundManager.StartSeqArc(0x77);
+            gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
             gEnvEffectManage.AddEffectAtWrapper(0x7e, context->GetPlayer(-1)->GetPosition()->mX >> 12,
                                                 context->GetPlayer(-1)->GetPosition()->mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
@@ -422,7 +422,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             gEnvEffectManage.AddEffectAtWrapper(0x7e, context->GetPlayer(-1)->GetPosition()->mX >> 12,
                                                 context->GetPlayer(-1)->GetPosition()->mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
-            gSoundManager.LoadGroup(0x152);
+            gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
             gBinaryFileLoadManage->SetAsync(1, "FieldTeleportState.cpp", 0x251, __FUNCTION__);
             mWaitFrames = 0;
             mState = 14;
@@ -432,7 +432,7 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
             if (mWaitFrames++ <= 30) {
                 return;
             }
-            gSoundManager.StartSeqArc(0x77);
+            gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
             screenFaders->StartFadeIn(1, 0x3c, 2);
             screenFaders->StartFadeIn(0, 0x3c, 2);
             mState = 15;

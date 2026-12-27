@@ -539,7 +539,7 @@ BOOL CFieldWildPokemon::TryKnockBackPlayer(s32 playerIndex, s32 damage) {
                     (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
         if (distance <= hitRadius << 0xc && AbsValue(heightGap) < 0x20000) {
             if (player->KnockBack(offset.mX, offsetY, 0x14, damage, 0x1e, 0x10) != 0) {
-                gSoundManager.StartSeqArc(0x1d);
+                gSoundManager.StartSeqArc(SE_COM_DAMAGE_01);
                 return TRUE;
             }
         }

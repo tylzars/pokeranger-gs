@@ -107,8 +107,8 @@ void CBossProduceScene::LoadResource() {
     scene->mMenuManager.Init(1, 0);
     if (scene->mBossIndex >= 0) {
         gSoundManager.func_02021d7c();
-        gSoundManager.LoadGroup(0x150);
-        gSoundManager.LoadGroup(0x151);
+        gSoundManager.LoadGroup(GRP_EVE_BOSS_IN_01);
+        gSoundManager.LoadGroup(GRP_EVE_BOSS_IN_02);
         scene->mMenuManager.StartLoadMenu(0, scene->mBossIndex + 0x1395, 0, 0, 0, 0, 0);
         scene->mMenuManager.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
         scene->mScrollY = -0xc0;
@@ -123,7 +123,7 @@ void CBossProduceScene::LoadResource() {
         gScreenFaders.SetMinBrightness(1);
         gScreenFaders.StartFadeIn(0, 0x1e, 1);
         gScreenFaders.StartFadeIn(1, 0x1e, 1);
-        gSoundManager.StartSeqArc(0x75);
+        gSoundManager.StartSeqArc(SE_EVE_BOSS_IN_01);
         return;
     }
     GX_SetVisiblePlane(0xc);
@@ -183,7 +183,7 @@ s32 CBossProduceScene::Update() {
                 zoomMatrix[3] = scale;
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, zoomMatrix, 0x80, 0xa0, 0, mScrollY);
                 if (mFrames == 0x14) {
-                    sound->StartSeqArc(0x76);
+                    sound->StartSeqArc(SE_EVE_BOSS_IN_02);
                 }
                 if (mFrames == 0x1e) {
                     mState = BOSS_PRODUCE_STATE_START_STREAM;

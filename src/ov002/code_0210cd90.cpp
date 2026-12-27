@@ -848,8 +848,8 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
             pokemon->mIsShown = FALSE;
         }
     }
-    gSoundManager.LoadGroupTwin(0x1b5);
-    gSoundManager.LoadGroupTwin(0x1cd);
+    gSoundManager.LoadGroupTwin(GRP_FLD_STEP_01);
+    gSoundManager.LoadGroupTwin(GRP_FLD_NETWORK_TEST);
     gSoundManager.SaveSecondHeapStateWrapper();
     mIsExitBlocked = TRUE;
 }
@@ -1127,13 +1127,13 @@ void CCommuContext::UpdateQuestProgress() {
             gCommuData.mIsTimerRunning = TRUE;
         }
         if (commuData->ClaimQuestCountMet() != 0) {
-            gSoundManager.StartSeqArc(0x1f8);
+            gSoundManager.StartSeqArc(SE_FLD_FULL_COMPLETE);
             if (newIndex >= 0) {
                 commuData->SetQuestMark(newIndex);
             }
         } else if (newIndex >= 0) {
             commuData->SetQuestMark(newIndex);
-            gSoundManager.StartSeqArc(0x1f3);
+            gSoundManager.StartSeqArc(SE_FLD_SMALL_COMPLETE);
         }
     }
     aid = commuData->GetAid();
@@ -1199,7 +1199,7 @@ void CCommuContext::CheckStateChange() {
         mNextStateId = 4;
         mNextStateArg = 0;
         mIsExitBlocked = TRUE;
-        gSoundManager.StartSeqArc(0x1ea);
+        gSoundManager.StartSeqArc(SE_FLD_WARP_02);
         GetPlayer(-1)->StopMoving();
         return;
     }

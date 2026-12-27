@@ -166,13 +166,13 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
                 gScreenFaders.StartFadeIn(0, 1, 0);
             }
             FindOwnPlayer()->InitResultValues();
-            gSoundManager.LoadSeqGroup(0x57);
-            gSoundManager.StartSeq(0x56, 0);
+            gSoundManager.LoadSeqGroup(GRP_FAN_CAP_END);
+            gSoundManager.StartSeq(SEQ_FAN_CAP_END, 0);
             context->mCaptureContext->mState = CAPTURE_STATE_WIN;
             mState = SKY_CAPTURE_STATE_WAIT_WIN_SEQ;
             break;
         case SKY_CAPTURE_STATE_WAIT_WIN_SEQ:
-            if (gSoundManager.IsSeqPlaying(0x56) == FALSE) {
+            if (gSoundManager.IsSeqPlaying(SEQ_FAN_CAP_END) == FALSE) {
                 gCurrentCaptureContext->ResetCapture();
                 gCapturePokemonSkillManage->StopSkills();
                 context->mCaptureContext->mResultBonus.ComputeBonus();
@@ -199,7 +199,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
                     } else {
                         s32 improvedCount = context->mCaptureContext->mResultBonus.mImprovedPokemonCount;
                         if (improvedCount > 0) {
-                            gSoundManager.StartSeqArc(0x16f);
+                            gSoundManager.StartSeqArc(SE_CAP_YES_01);
                             context->mCaptureContext->mResultBonus.mIsMenuReleaseRequested = TRUE;
                             gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                             mStateFrames = 0;
@@ -228,7 +228,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
             break;
         case SKY_CAPTURE_STATE_FINISH:
             context->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_OFF);
-            gSoundManager.StartSeqArc(0x16f);
+            gSoundManager.StartSeqArc(SE_CAP_YES_01);
             gCaptureData.mOutcome.mResult = 1;
             if (context->mCaptureContext->mBrowserAddList.mCount == 0) {
                 mState = SKY_CAPTURE_STATE_WIN_EXIT;

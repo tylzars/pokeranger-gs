@@ -206,7 +206,7 @@ void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
             input = UpdateInput(context);
             if (input < 0) {
                 mSprites[3].mCell.SetAnimation(1, 0x1000, 0);
-                gSoundManager.StartSeqArc(0xe7);
+                gSoundManager.StartSeqArc(SE_MEN_CLOSE_01);
                 BOOL canEdit = (context->mFlags & SIGN_MEMO_FLAG_CAN_EDIT) != 0;
                 if (canEdit == TRUE) {
                     fader->StartFadeOut(0, 0x1e, 1);
@@ -217,7 +217,7 @@ void CSignMemoListState::Proc(CSignMemoContext *context, s32 elapsed) {
                 }
                 mState = SIGN_MEMO_LIST_STEP_LEAVE;
             } else if (input > 0) {
-                gSoundManager.StartSeqArc(0xe6);
+                gSoundManager.StartSeqArc(SE_MEN_OPEN_01);
                 mLabelText.ClearBox(0, 0);
                 class MessageFiles *messageFiles = &gMessageFiles;
                 if (mSelectedIndex < mSignCount) {
@@ -876,7 +876,7 @@ void CSignMemoListState::MoveSelection(s32 kind, s32 value, s32 cursorFrames, s3
             listTarget.mY = (s32) (((s64) (mScroll << 0x12) << 0xc) / (mScrollMax << 0xc)) + 0x38000;
             mSprites[2].mMover.StartMoveByFrames(&listTarget, scrollFrames);
         }
-        gSoundManager.StartSeqArc(0xf2);
+        gSoundManager.StartSeqArc(SE_MEN_CURSOR_01);
     }
     row = mSelectedRow;
     newColumn = mSelectedColumn;
@@ -887,7 +887,7 @@ void CSignMemoListState::MoveSelection(s32 kind, s32 value, s32 cursorFrames, s3
     cursorTarget.mX = (newColumn + (newColumn << 1) << 0x10) + 0x17000;
     cursorTarget.mY = row * 0x38000 + 0x27000;
     mSprites[4].mMover.StartMoveByFrames(&cursorTarget, cursorFrames);
-    gSoundManager.StartSeqArc(0xf2);
+    gSoundManager.StartSeqArc(SE_MEN_CURSOR_01);
 }
 
 void CSignMemoListState::QueueScreenRect(s32 taskType, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 width, s32 height) {

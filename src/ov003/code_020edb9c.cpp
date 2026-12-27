@@ -378,9 +378,9 @@ void CCapturePokemon::UpdateGuardEffect(s32 frames) {
     }
     if (timer == 0x3c) {
         if (mGuardState == 1) {
-            mSoundManager->StartSeqArc(0x169);
+            mSoundManager->StartSeqArc(SE_CAP_EXCITE);
         } else {
-            mSoundManager->StartSeqArc(0x16a);
+            mSoundManager->StartSeqArc(SE_CAP_COOLDOWN);
         }
     }
     mGuardEffectTimer--;
@@ -463,8 +463,8 @@ void CCapturePokemon::UpdateCaptured(s32 frames) {
             if (timer != 0) {
                 mCaptureTimer = timer - 1;
                 if (mCaptureTimer == 0x13) {
-                    mSoundManager->StopSeqArc(0x142, 0);
-                    mSoundManager->StartSeqArc(0x14d);
+                    mSoundManager->StopSeqArc(SE_CAP_LINE_03, 0);
+                    mSoundManager->StartSeqArc(SE_CAP_COMPLETE_01);
                 }
                 if (mCaptureTimer == 0) {
                     mCaptureStatus = 2;
@@ -536,7 +536,7 @@ void CCapturePokemon::UpdateStatusTimer(s32 frames) {
 
 void CCapturePokemon::UpdateAction(s32 frames) {
     if (mAction == 9 && mActionTimer == 10) {
-        mSoundManager->StartSeqArc(0x103);
+        mSoundManager->StartSeqArc(SE_ACT_TACKLE_01);
     }
     if (mAction == 10) {
         CaptureSkillSlot *slot = &mSkillSlots[mSkillSlot];
@@ -599,7 +599,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
             switch (mActionStep) {
                 case 0:
                     if (mActionTimer == 59) {
-                        mSoundManager->StartSeqArc(0x124);
+                        mSoundManager->StartSeqArc(SE_ACT_WARP_02);
                     }
                     if (mActionTimer > 30) {
                         if (mAnimPlayer.IsAnimEnded()) {
@@ -613,7 +613,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
                     break;
                 case 1:
                     if (mActionTimer == 20) {
-                        mSoundManager->StartSeqArc(0x124);
+                        mSoundManager->StartSeqArc(SE_ACT_WARP_02);
                         SetPositionXY(mTargetX, mTargetY);
                         SetAnim(0x4000000, 0);
                         mActionStep = 2;
@@ -633,7 +633,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
             }
         } else if (mPokeParam->mAssistRateIndex == 13) {
             if (mActionTimer == 59) {
-                mSoundManager->StartSeqArc(0x124);
+                mSoundManager->StartSeqArc(SE_ACT_WARP_02);
             }
             if (mActionTimer > 50) {
                 mAlpha = (s32) (4096.0f * (0.1f * (mActionTimer - 50))) * 31 >> 12;
@@ -642,7 +642,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
                 SetPositionXY(0x140000, 0);
             }
             if (mActionTimer == 10) {
-                mSoundManager->StartSeqArc(0x124);
+                mSoundManager->StartSeqArc(SE_ACT_WARP_02);
                 SetPositionXY(mTargetX, mTargetY);
             }
             if (mActionTimer < 10) {
@@ -654,7 +654,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
             }
         } else {
             if (mActionTimer == 59) {
-                mSoundManager->StartSeqArc(0x124);
+                mSoundManager->StartSeqArc(SE_ACT_WARP_02);
             }
             if (mActionTimer > 50) {
                 s32 step = mActionTimer - 50;
@@ -665,7 +665,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
                 SetPositionXY(0x140000, 0);
             }
             if (mActionTimer == 10) {
-                mSoundManager->StartSeqArc(0x124);
+                mSoundManager->StartSeqArc(SE_ACT_WARP_02);
                 SetPositionXY(mTargetX, mTargetY);
             }
             if (mActionTimer < 10) {
@@ -1288,7 +1288,7 @@ void CCapturePokemon::StartCapture() {
     mHeightTimer = 0;
     mHeightStep = 0;
     mCaptureStatus = 1;
-    mSoundManager->StartSeqArc(0x142);
+    mSoundManager->StartSeqArc(SE_CAP_LINE_03);
     setup = &gCaptureData.mSetup;
     capturedCount = gCapturePokemonManage->mFrameCaptureCount;
     displayFrames = (setup->mFlags & 1) != 0 ? 0xf0 : capturedCount * 6 + 0x3c;
@@ -1798,7 +1798,7 @@ BOOL CCapturePokemon::StartAction(s32 command, CaptureCommandArgs *args) {
             s32 jumpFrames = args->mMove.mFrames;
             mMover.StartMoveByFrames(&jumpGoal, jumpFrames);
             mHeightMotion.StartJump(args->mMove.mHeight << 12, jumpFrames, 0);
-            mSoundManager->StartSeqArc(0x114);
+            mSoundManager->StartSeqArc(SE_ACT_JUMP_01);
             RefreshForNewAction(1);
             StartActionScript(this);
             return TRUE;

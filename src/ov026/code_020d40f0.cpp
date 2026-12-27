@@ -88,9 +88,9 @@ void CMultiPlayPartnerSelectScene::LoadMenuResource() {
 
     gPartnerListTable.NopPartnerListTable();
     gPartnerListTable.Load(0x100011a);
-    LoadSoundGroup(0xe5);
-    LoadSoundGroup(0x1fb);
-    StartSeqIfStopped(0x31, 0x30);
+    LoadSoundGroup(GRP_COM_SYSTEM);
+    LoadSoundGroup(GRP_MENU_SYSTEM);
+    StartSeqIfStopped(GRP_BGM_MENU, SEQ_BGM_MENU);
     rowCount = gPartnerListTable.mRows.GetRowCount();
     mEntryCount = rowCount;
     listSize = rowCount * 0x4;
@@ -388,26 +388,26 @@ BOOL CMultiPlayPartnerSelectScene::OnButtonPressed(s32 buttonId) {
                 ClearView();
             }
             if (SetView(PARTNER_VIEW_LIST) != FALSE) {
-                StartSeqArc(0xf1);
+                StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             }
             break;
         case 8:
             if (SetView(isHandled) != FALSE) {
-                StartSeqArc(0xf1);
+                StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             }
             break;
         case 9:
             if (SetView(PARTNER_VIEW_ASSIST) != FALSE) {
-                StartSeqArc(0xf1);
+                StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             }
             break;
         case 0xa:
             if (SetView(PARTNER_VIEW_FIELD_MOVE) != FALSE) {
-                StartSeqArc(0xf1);
+                StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             }
             break;
         case 0xd:
-            StartSeqArc(0xe6);
+            StartSeqArc(SE_MEN_OPEN_01);
             mMenuManager.SetButtonAnimation(0, 0xd, isHandled);
             if (mViewKind == PARTNER_VIEW_GROUP) {
                 BuildList(mCursorIndex - 2);
@@ -417,7 +417,7 @@ BOOL CMultiPlayPartnerSelectScene::OnButtonPressed(s32 buttonId) {
             SetView(PARTNER_VIEW_CHOSEN);
             break;
         case 0:
-            StartSeqArc(6);
+            StartSeqArc(SE_COM_NO_01);
             mMenuManager.SetButtonAnimation(0, 0, isHandled);
             StorePartnerThirdValue();
             RequestScene(isHandled);
@@ -445,7 +445,7 @@ void CMultiPlayPartnerSelectScene::SelectRect(s32 rectIndex) {
         if (mListedCount <= 0) {
             return;
         }
-        StartSeqArc(4);
+        StartSeqArc(SE_COM_TOUCH_01);
         mMenuManager.QueueScreenCopy(0, 0x4f);
         mMenuManager.SetComponentPosition(0, 0x10, 0x10, 0xa9);
         gSaveData.SetSceneArg(0, (s16) mListedPokemonIds[mSelectedIndex]);
@@ -459,7 +459,7 @@ void CMultiPlayPartnerSelectScene::SelectRect(s32 rectIndex) {
         if (mListedCount <= 0) {
             return;
         }
-        StartSeqArc(5);
+        StartSeqArc(SE_COM_YES_01);
         mMenuManager.QueueScreenCopy(0, 0x52);
         mMenuManager.SetComponentPosition(0, 0x11, 0xa0, 0xa9);
         gSaveData.SetMultiPartner(FindMultiPartnerIndex(mListedPokemonIds[mSelectedIndex]));
@@ -469,7 +469,7 @@ void CMultiPlayPartnerSelectScene::SelectRect(s32 rectIndex) {
         if (rectIndex > 0xa) {
             return;
         }
-        StartSeqArc(0xf2);
+        StartSeqArc(SE_MEN_CURSOR_01);
         MoveGroupCursor(rectIndex);
     } else if (rectIndex >= 0xc && rectIndex <= 0x1d) {
         if (mViewKind == PARTNER_VIEW_FIELD_MOVE) {
@@ -479,7 +479,7 @@ void CMultiPlayPartnerSelectScene::SelectRect(s32 rectIndex) {
         } else if ((rectIndex - 0xc) >= 0x11) {
             return;
         }
-        StartSeqArc(0xf2);
+        StartSeqArc(SE_MEN_CURSOR_01);
         MoveKindCursor(rectIndex);
     }
 }

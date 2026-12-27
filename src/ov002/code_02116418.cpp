@@ -107,10 +107,10 @@ CReleaseScene::CReleaseScene() {
     SoundManager *soundManager = &gSoundManager;
 
     soundManager->func_02021d7c();
-    soundManager->LoadGroup(0x87);
-    if (!soundManager->IsSeqPlaying(0x30)) {
-        soundManager->LoadSeqGroupTwin(0x31);
-        soundManager->StartSeq(0x30, 0x1e);
+    soundManager->LoadGroup(GRP_ACT_ELECTRIC_04);
+    if (!soundManager->IsSeqPlaying(SEQ_BGM_MENU)) {
+        soundManager->LoadSeqGroupTwin(GRP_BGM_MENU);
+        soundManager->StartSeq(SEQ_BGM_MENU, 0x1e);
     }
     mPartyList.SetMenuManager(&mMenuManager);
 }
@@ -269,7 +269,7 @@ s32 CReleaseScene::Update() {
                         recovery += GetGaugeRecovery(param->mFieldMoveLevel);
                         mActors[i].mSlotActor->SetAnim(16, 0);
                         mActors[i + 20].mSlotActor->Enable();
-                        soundManager->StartSeqArc(284);
+                        soundManager->StartSeqArc(SE_ACT_ELECTRIC_04);
                     }
                 }
             }
@@ -296,7 +296,7 @@ s32 CReleaseScene::Update() {
                 mActors[i + 20].mSlotActor->Disable();
             }
         }
-        soundManager->StopSeqArc(284, 0);
+        soundManager->StopSeqArc(SE_ACT_ELECTRIC_04, 0);
         gPlayerGauge->HideIfNoValueEffect();
         mState = RELEASE_STATE_START_LEAVING;
         mLeavingCount = 0;
@@ -518,7 +518,7 @@ void CReleaseScene::UpdatePokemonTouch() {
             if (mSelectedObjectIds[slot] == 0) {
                 mSelectedCount++;
                 SetRemainingCountAnim(this, mPartyCount - mSelectedCount);
-                soundManager->StartSeqArc(0xde);
+                soundManager->StartSeqArc(SE_MEN_SE_01);
                 mSelectedObjectIds[slot] = gSaveData.GetPartyObjectId(partyIndex, -1);
                 mActors[slot + 8].mSlotActor->Enable();
                 mActors[16].mSlotActor->Enable();
@@ -531,7 +531,7 @@ void CReleaseScene::UpdatePokemonTouch() {
 
                 mSelectedCount--;
                 SetRemainingCountAnim(this, mPartyCount - mSelectedCount);
-                soundManager->StartSeqArc(0xe2);
+                soundManager->StartSeqArc(SE_MEN_TAP_CANCEL_01);
                 mSelectedObjectIds[slot] = 0;
                 mActors[slot + 8].mSlotActor->Disable();
                 markedCount = 0;
@@ -570,7 +570,7 @@ BOOL CReleaseScene::IsReleaseButtonPressed() {
         s32 touchY = touch->mY;
 
         if (touchX > left && touchX < right && touchY > top && touchY < bottom) {
-            soundManager->StartSeqArc(0xe3);
+            soundManager->StartSeqArc(SE_MEN_YES_01);
             SetReleaseButtonAnim(this, 1);
             return TRUE;
         }
@@ -596,7 +596,7 @@ BOOL CReleaseScene::IsBackPressed() {
         s32 touchY = touch->mY;
 
         if (touchX > left && touchX < right && touchY > top && touchY < bottom) {
-            soundManager->StartSeqArc(0xe7);
+            soundManager->StartSeqArc(SE_MEN_CLOSE_01);
             SetBackButtonAnim(this, 1);
             return TRUE;
         }
@@ -604,7 +604,7 @@ BOOL CReleaseScene::IsBackPressed() {
     if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) == 0) {
         return FALSE;
     }
-    soundManager->StartSeqArc(0xe7);
+    soundManager->StartSeqArc(SE_MEN_CLOSE_01);
     SetBackButtonAnim(this, 1);
     return TRUE;
 }

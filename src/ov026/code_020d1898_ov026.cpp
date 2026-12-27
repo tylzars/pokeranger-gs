@@ -51,7 +51,7 @@ void TwoButtonPrompt::Update() {
             if (mStateFrames <= 0xf) {
                 mStateFrames++;
             } else {
-                mScene->StartSeqArc(0xf5);
+                mScene->StartSeqArc(SE_MEN_BUTTON_UP);
                 mMenuManager->SetButtonAnimation(mScreen, mFirstButtonId, 0);
                 mMenuManager->SetButtonAnimation(mScreen, mSecondButtonId, 2);
                 SetState(TWO_BUTTON_STATE_INPUT);

@@ -339,7 +339,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                 mState = 5;
                 return;
             }
-            gSoundManager.LoadGroup(0x152);
+            gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
             gScreenFaders.StartFadeIn(0, 30, 0);
             gScreenFaders.StartFadeIn(1, 30, 0);
             mState = 6;
@@ -349,7 +349,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             if (LoadAndFinishEffectFiles() != TRUE) {
                 return;
             }
-            gSoundManager.LoadGroup(0x152);
+            gSoundManager.LoadGroup(GRP_EVE_SIGN_FLASH);
             gScreenFaders.StartFadeIn(0, 30, 0);
             gScreenFaders.StartFadeIn(1, 30, 0);
             mState = 6;
@@ -374,7 +374,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
                     return;
             }
         case 7:
-            gSoundManager.StartSeqArc(0x77);
+            gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
             gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mState = 8;
@@ -396,7 +396,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
             context->GetPlayer(-1)->SetAnim(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
-            gSoundManager.StopSeqArc(0x77, 30);
+            gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
             mSecondActor->ShowShadow();
             mWaitFrames = 0;
             mState = 10;
@@ -438,7 +438,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mState = 30;
             return;
         case 14:
-            gSoundManager.StartSeqArc(0x77);
+            gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
             gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mState = 15;
@@ -465,7 +465,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
             context->GetPlayer(-1)->SetAnim(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
-            gSoundManager.StopSeqArc(0x77, 30);
+            gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
             mPartnerActor->ShowShadow();
             mSecondActor->ShowShadow();
             mWaitFrames = 0;
@@ -489,7 +489,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
             messageWindow->CloseMessageWindow();
             gSoundManager.StartStreamTwin(secondParam->mBrowserNumber, 0x40);
-            gSoundManager.StartSeqArc(0x77);
+            gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
             gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mWaitFrames = 0;
@@ -509,7 +509,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
         case 20:
             if (mWaitFrames++ > 30) {
                 gEnvEffectManage.StopEffect(0x7e, 0);
-                gSoundManager.StopSeqArc(0x77, 30);
+                gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
                 mWaitFrames = 0;
                 mState = 21;
             }
@@ -522,7 +522,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             mState = 30;
             return;
         case 22:
-            gSoundManager.StartSeqArc(0x77);
+            gSoundManager.StartSeqArc(SE_EVE_SIGN_FLASH);
             gEnvEffectManage.AddEffectAtWrapper(0x7e, mEffectPosition.mX >> 12, mEffectPosition.mY >> 12, 0);
             gEnvEffectManage.SetEffectDrawOrder(0x7e, 0x802, 0);
             mState = 24;
@@ -549,7 +549,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *context, s32 frame
             }
             context->GetPlayer(-1)->SetAnim(1, 0);
             gEnvEffectManage.StopEffect(0x7e, 0);
-            gSoundManager.StopSeqArc(0x77, 30);
+            gSoundManager.StopSeqArc(SE_EVE_SIGN_FLASH, 30);
             mPartnerActor->ShowShadow();
             mSecondActor->ShowShadow();
             mWaitFrames = 0;

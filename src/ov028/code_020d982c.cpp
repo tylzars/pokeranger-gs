@@ -95,8 +95,8 @@ void CDemoGameTitleState::Enter(CDemoContext *contextParam) {
     context->mFlags = context->mFlags | DEMO_FLAG_DUAL_CAPTURE;
     GX_SetVisiblePlane(0x3);
     GXS_SetVisiblePlane(0);
-    gSoundManager.LoadSeqGroupTwin(0x32);
-    gSoundManager.StartSeq(0x31, 0);
+    gSoundManager.LoadSeqGroupTwin(GRP_BGM_TITLE_MINI);
+    gSoundManager.StartSeq(SEQ_BGM_TITLE_MINI, 0);
     context->mFlags = context->mFlags | DEMO_FLAG_LOOP_SOUND;
     mState = DEMO_GAME_TITLE_STATE_SCRIPT;
 }

@@ -78,8 +78,8 @@ void CCaptureUpperResultScreen::InitScreen() {
     mMessageFile = (gMessageFiles.FindOrLoad(0x10000e9));
     mNameMessageFile = (gMessageFiles.FindOrLoad(0x100010c));
     gSoundManager.func_02021e1c();
-    gSoundManager.LoadSeqGroup(0x58);
-    gSoundManager.StartSeq(0x57, 0);
+    gSoundManager.LoadSeqGroup(GRP_FAN_CAP_BRIDGE);
+    gSoundManager.StartSeq(SEQ_FAN_CAP_BRIDGE, 0);
     mBgFiles.Unload();
     mBgFiles.mBg = 5;
     mBgFiles.LoadFile(&mBgFiles.mScreenFile, 0x1000271, 0);
@@ -211,9 +211,9 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
     }
     UpdatePrompt();
     mMenuManager.Update(0x1000);
-    if (gSoundManager.IsSeqPlaying(0x57) == 0 && gSoundManager.IsSeqPlaying(0x58) == 0) {
-        gSoundManager.LoadSeqGroup(0x58);
-        gSoundManager.StartSeq(0x57, 0);
+    if (gSoundManager.IsSeqPlaying(SEQ_FAN_CAP_BRIDGE) == 0 && gSoundManager.IsSeqPlaying(SEQ_FAN_CAP_LEVELUP) == 0) {
+        gSoundManager.LoadSeqGroup(GRP_FAN_CAP_BRIDGE);
+        gSoundManager.StartSeq(SEQ_FAN_CAP_BRIDGE, 0);
     }
     return 0;
 }
@@ -445,7 +445,7 @@ void CCaptureUpperResultScreen::UpdateRow(s32 row) {
             }
             rowState->mState = CAPTURE_RESULT_ROW_MOVE;
             rowState->mTimer = 0x10;
-            gSoundManager.StartSeqArc(0x155);
+            gSoundManager.StartSeqArc(SE_CAP_RESULT_02);
             break;
         case CAPTURE_RESULT_ROW_MOVE:
             if (rowState->mTimer != 0) {
@@ -553,7 +553,7 @@ void CCaptureUpperResultScreen::UpdateRankStamp() {
             if (mRank == 0) {
                 return;
             }
-            gSoundManager.StartSeqArc(0x158);
+            gSoundManager.StartSeqArc(SE_CAP_RESULT_05);
             break;
         case 2:
             scale = mStampScale - 0x200;
@@ -584,7 +584,7 @@ void CCaptureUpperResultScreen::UpdateRankStamp() {
             if (timeLeft != 0xe || (rank = mRank) != 0) {
                 return;
             }
-            gSoundManager.StartSeqArc(0x174);
+            gSoundManager.StartSeqArc(SE_CAP_S_RANK);
             break;
         case 4:
         default:
@@ -605,7 +605,7 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
         case 0:
             mStep = 1;
             mStepTimer = 0;
-            gSoundManager.StartSeqArc(0x156);
+            gSoundManager.StartSeqArc(SE_CAP_RESULT_03);
             break;
         case 1:
             timer = mStepTimer;
@@ -619,10 +619,10 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
                     PrintPowerGain();
                 }
                 if (mStepTimer == 0) {
-                    if (!(gSoundManager.IsSeqPlaying(0x58) != 0)) {
-                        gSoundManager.StartSeqArc(0x156);
-                        gSoundManager.LoadSeqGroup(0x58);
-                        gSoundManager.StartSeq(0x57, 0);
+                    if (!(gSoundManager.IsSeqPlaying(SEQ_FAN_CAP_LEVELUP) != 0)) {
+                        gSoundManager.StartSeqArc(SE_CAP_RESULT_03);
+                        gSoundManager.LoadSeqGroup(GRP_FAN_CAP_BRIDGE);
+                        gSoundManager.StartSeq(SEQ_FAN_CAP_BRIDGE, 0);
                     } else {
                         mStepTimer = 1;
                     }
@@ -641,12 +641,12 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
                     return;
                 case CAPTURE_POINT_COUNT_LEVEL_UP:
                     mStepTimer = 0x3c;
-                    gSoundManager.StopSeqArc(0x156, 0);
-                    gSoundManager.LoadSeqGroup(0x59);
-                    gSoundManager.StartSeq(0x58, 0);
+                    gSoundManager.StopSeqArc(SE_CAP_RESULT_03, 0);
+                    gSoundManager.LoadSeqGroup(GRP_FAN_CAP_LEVELUP);
+                    gSoundManager.StartSeq(SEQ_FAN_CAP_LEVELUP, 0);
                     return;
                 case CAPTURE_POINT_COUNT_DONE:
-                    gSoundManager.StopSeqArc(0x156, 0);
+                    gSoundManager.StopSeqArc(SE_CAP_RESULT_03, 0);
                     mContext->SetBlinkMode(CAPTURE_BLINK_BLINKING);
                     mStep = 3;
                     return;
@@ -660,9 +660,9 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
                 if (endTimeLeft != 0) {
                     return;
                 }
-                if (gSoundManager.IsSeqPlaying(0x58) == 0) {
-                    gSoundManager.LoadSeqGroup(0x58);
-                    gSoundManager.StartSeq(0x57, 0);
+                if (gSoundManager.IsSeqPlaying(SEQ_FAN_CAP_LEVELUP) == 0) {
+                    gSoundManager.LoadSeqGroup(GRP_FAN_CAP_BRIDGE);
+                    gSoundManager.StartSeq(SEQ_FAN_CAP_BRIDGE, 0);
                     return;
                 }
                 mStepTimer = 1;
@@ -874,8 +874,8 @@ void CCaptureUpperResultScreen::SkipLevelUp(BOOL isSilent) {
     mMenuManager.SetButtonVisible(0, 2, FALSE);
     mMenuManager.SetButtonVisible(0, 3, FALSE);
     if (isSilent == 0) {
-        gSoundManager.StopSeqArc(0x156, 0);
-        gSoundManager.StartSeqArc(0x172);
+        gSoundManager.StopSeqArc(SE_CAP_RESULT_03, 0);
+        gSoundManager.StartSeqArc(SE_CAP_TOUCH_01);
     }
     RefreshLevelValues();
     if (hasRisen == TRUE || mHasLeveledUp == TRUE) {
@@ -886,8 +886,8 @@ void CCaptureUpperResultScreen::SkipLevelUp(BOOL isSilent) {
     mStepTimer = 0;
     RefreshLevelDisplay();
     if (hasRisen == TRUE) {
-        gSoundManager.LoadSeqGroup(0x59);
-        gSoundManager.StartSeq(0x58, 0);
+        gSoundManager.LoadSeqGroup(GRP_FAN_CAP_LEVELUP);
+        gSoundManager.StartSeq(SEQ_FAN_CAP_LEVELUP, 0);
         mContext->SetBlinkMode(CAPTURE_BLINK_OFF);
         mStep = 2;
         mStepTimer = 1;

@@ -628,7 +628,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
             if (context->mCommuUpper != NULL) {
                 context->mCommuUpper->mNormalScreen->mMessageBar->RequestMessage(15);
             }
-            StartSeqArcByDistance(0x1f2);
+            StartSeqArcByDistance(SE_FLD_FIND_ITEM);
             return;
         case 4:
         case 5:
@@ -646,7 +646,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
             if (context->mCommuUpper != NULL) {
                 context->mCommuUpper->mNormalScreen->mMessageBar->RequestMessage(16);
             }
-            StartSeqArcByDistance(0x1f2);
+            StartSeqArcByDistance(SE_FLD_FIND_ITEM);
             return;
         }
         case 7:
@@ -655,7 +655,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
             ((CCommuPlayer *) player)->PrintContentsMessage(4);
             gCommuData.mOwnPokemonIds[gCommuData.mOwnPokemonCount] = mPokemonId;
             gCommuData.mOwnPokemonCount++;
-            StartSeqArcByDistance(0x1f2);
+            StartSeqArcByDistance(SE_FLD_FIND_ITEM);
             return;
         case 10:
         case 11:
@@ -686,7 +686,7 @@ void CFieldTargetObjectTreasureBox::UpdateContents() {
                 gCommuData.mPlayerIconBits[ownAid] |= (u8) iconBit;
                 gCommuData.mIconAreas[ownAid][contents - 10] = area;
             }
-            StartSeqArcByDistance(0x1f2);
+            StartSeqArcByDistance(SE_FLD_FIND_ITEM);
             return;
         }
     }

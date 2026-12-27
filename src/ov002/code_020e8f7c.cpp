@@ -123,7 +123,7 @@ void CFieldEnemyPokemonState::OnTouchPress(CFieldContext *context, CFieldPokemon
     context->mUpper->ChangeScreen(FIELD_UPPER_SCREEN_POKEMON, 1, 1, 0);
     gSaveData.SetBrowserState((gPokeParamTable.GetEntry(pokemon->mPokemonId))->mBrowserNumber, 1, FALSE);
     pokemon->StartOutlineFlash(0x21f, 0xb4);
-    gSoundManager.StartSeqArc(4);
+    gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
     gFieldTouchManage.SetExclusiveTouchable(&pokemon->mTouchable);
 }
 

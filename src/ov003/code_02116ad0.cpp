@@ -100,7 +100,7 @@ void CSkyCapturePokemon::Update(s32 frames) {
         enterFrames = mEnterFrames + 1;
         mEnterFrames = enterFrames;
         if (enterFrames == 0xf) {
-            gSoundManager.StartSeqArc(0x167);
+            gSoundManager.StartSeqArc(SE_CAP_SKY_APPEAR_01);
         } else if (enterFrames == 0x1e) {
             Vec2 *pos = GetPosition();
             s32 py = pos->mY;

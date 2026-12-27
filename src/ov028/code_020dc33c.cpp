@@ -159,7 +159,7 @@ void CGameTitleScene::LoadResource() {
 
 void CGameTitleScene::InitContext() {
     SetSyscallPage(0xe, gDemoSyscalls);
-    gSoundManager.LoadGroup(0xfb);
+    gSoundManager.LoadGroup(GRP_ENV_SEABREEZE_01);
     mContext->Init();
     mState->Enter(mContext);
     mContext->mNextState = DEMO_STATE_NONE;

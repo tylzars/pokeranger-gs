@@ -350,9 +350,9 @@ s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
         s32 newRatio = (newGauge << 12) / context->GetPlayerGaugeMax(-1);
         context->SetGauge(newGauge, -1);
         if (oldRatio > 0x333 && newRatio <= 0x333) {
-            gSoundManager.StartSeqArc(0x26);
+            gSoundManager.StartSeqArc(SE_COM_ALEART_02);
         } else if (oldRatio > 0x666 && newRatio <= 0x666) {
-            gSoundManager.StartSeqArc(0x25);
+            gSoundManager.StartSeqArc(SE_COM_ALEART_01);
         }
         if (damage > 0) {
             mIcon.Show(damage + 100);
@@ -458,7 +458,7 @@ BOOL CFieldPlayer::StartJumpToTile(s32 angle, s32 speedX, s32 speedY, s32 gravit
     } else {
         mJumpStep = PLAYER_JUMP_STEP_ARC;
         SetAnim(0x100, 0);
-        gSoundManager.StartSeqArc(8);
+        gSoundManager.StartSeqArc(SE_COM_JUMP_01);
     }
     mMoveVelocity.mX = speedX;
     mMoveVelocity.mY = speedY;

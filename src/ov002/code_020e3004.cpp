@@ -109,8 +109,8 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             mActor->SetFacingAngle(0x4000);
             mActor->Enable();
             context->GetPlayer(-1)->Disable();
-            gSoundManager.LoadGroup(0xea);
-            gSoundManager.StartSeqArc(0x23);
+            gSoundManager.LoadGroup(GRP_COM_SIGN_POSE_01);
+            gSoundManager.StartSeqArc(SE_COM_SIGN_POSE_01);
             mTimer = !gSaveData.GetPlayerSex() ? 13 : 10;
             mState = 3;
             break;
@@ -129,8 +129,8 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             }
             mActor->SetAnim(0x4000, 0);
             mActor->mHeightMotion.StartJump(0x100000, 90, 0);
-            gSoundManager.LoadGroup(0xe9);
-            gSoundManager.StartSeqArc(0x22);
+            gSoundManager.LoadGroup(GRP_COM_SIGN_JUMP_01);
+            gSoundManager.StartSeqArc(SE_COM_SIGN_JUMP_01);
             gScreenFaders.StartFadeOut(0, 15, 2);
             gScreenFaders.StartFadeOut(1, 15, 2);
             mState = 5;

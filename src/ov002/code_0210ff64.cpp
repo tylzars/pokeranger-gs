@@ -177,7 +177,7 @@ void CCommuContext::UpdateWarpPoints(s32 frameStep) {
                     s32 healFrames = mHealFrames + frameStep;
                     if (healFrames >= 60) {
                         if (HealPlayerGauge(commuDataManager->GetAid())) {
-                            gSoundManager.StartSeqArc(0x1f7);
+                            gSoundManager.StartSeqArc(SE_FLD_STARTPOINT_HEAL);
                         }
                         healFrames = 0;
                     }
@@ -362,7 +362,8 @@ void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commu
                             if (moveState != 3) {
                                 CFieldContext *context = gFieldContext;
                                 gSoundManager.StartSeqArcWithVolume(
-                                    29, context->ComputeDistanceVolume(player->GetPosition(), 48, 96, 0x260));
+                                    SE_COM_DAMAGE_01,
+                                    context->ComputeDistanceVolume(player->GetPosition(), 48, 96, 0x260));
                             }
                             Vec2 knockGoal;
                             GetPlayerStatePosition(knockGoal, i);

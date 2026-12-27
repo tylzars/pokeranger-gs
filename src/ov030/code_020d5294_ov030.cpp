@@ -65,8 +65,8 @@ CSignListScene::~CSignListScene() {}
 
 void CSignListScene::InitContext() {
     gSoundManager.func_02021c8c();
-    gSoundManager.LoadGroup(0x1fc);
-    gSoundManager.LoadGroup(0x1fb);
+    gSoundManager.LoadGroup(GRP_MENU_SIGN);
+    gSoundManager.LoadGroup(GRP_MENU_SYSTEM);
     mContext->Init();
     mContext->mPrevSceneId = mPrevSceneId;
     mCurrentState->Enter(mContext);

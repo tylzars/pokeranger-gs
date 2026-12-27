@@ -94,7 +94,7 @@ BOOL RangerNetPageButtons::OnButtonPressed(s32 buttonId) {
     isHandled = 1;
     switch (buttonId) {
         case 0x21:
-            mScene->StartSeqArcWrapper(0xf1);
+            mScene->StartSeqArcWrapper(SE_MEN_CATEGORY_CHANGE);
             mScene->RequestAction(isHandled, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x21, 0xd);
             mScene->ShowPromptCursor(isHandled);
@@ -103,7 +103,7 @@ BOOL RangerNetPageButtons::OnButtonPressed(s32 buttonId) {
             mPressFrames = 0;
             break;
         case 0x22:
-            mScene->StartSeqArcWrapper(0xf1);
+            mScene->StartSeqArcWrapper(SE_MEN_CATEGORY_CHANGE);
             mScene->RequestAction(isHandled, FALSE);
             mMenuManager->SetButtonAnimation(0, 0x22, 0xf);
             mScene->ShowPromptCursor(FALSE);
@@ -173,12 +173,12 @@ BOOL RangerNetBackButton::OnButtonPressed(s32 buttonId) {
     s32 isHandled = 1;
     switch (buttonId) {
         case 0x19:
-            mScene->StartSeqArcWrapper(6);
+            mScene->StartSeqArcWrapper(SE_COM_NO_01);
             mMenuManager->SetButtonAnimation(0, 0x19, isHandled);
             mScene->RequestAction(mAction, FALSE);
             break;
         case 4:
-            mScene->StartSeqArcWrapper(6);
+            mScene->StartSeqArcWrapper(SE_COM_NO_01);
             mMenuManager->SetButtonAnimation(0, 4, isHandled);
             mScene->RequestAction(mAction, FALSE);
             break;

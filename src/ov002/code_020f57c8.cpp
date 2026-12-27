@@ -84,7 +84,7 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
                     mIsDropped = TRUE;
                     mHeightMotion.mBaseHeight = mPlacementValue3 << 0xc;
                     ResetState(-1);
-                    sound->StartSeqArc(0x1c2);
+                    sound->StartSeqArc(SE_FLD_ROCK_01);
                 }
             }
         }
@@ -120,7 +120,7 @@ void CFieldTargetObjectFallIcicle::UpdateLocally(CFieldContext *context, CCommuD
     if (hitPlayer->KnockBack(diff.mX, diff.mY, 0x14, 5, 0x1e, 0x10) == 0) {
         return;
     }
-    StartSeqArcByDistance(0x1d);
+    StartSeqArcByDistance(SE_COM_DAMAGE_01);
 }
 
 void CFieldTargetObjectFallIcicle::SetPlacementData(s32 kind, s32 startFrame, s32 waitFrames, u16 dropHeight,

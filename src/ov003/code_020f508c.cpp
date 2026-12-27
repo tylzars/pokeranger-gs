@@ -1143,7 +1143,7 @@ void CCapturePokemon::UpdateSpecialWarp(s32 frames) {
     switch (step) {
         case 0:
             if (mActionTimer == 0x27) {
-                mSoundManager->StartSeqArc(0x124);
+                mSoundManager->StartSeqArc(SE_ACT_WARP_02);
             }
             timer = mActionTimer;
             if (timer > 0x1e) {
@@ -1165,7 +1165,7 @@ void CCapturePokemon::UpdateSpecialWarp(s32 frames) {
             if (mActionTimer != 0x14) {
                 return;
             }
-            mSoundManager->StartSeqArc(0x124);
+            mSoundManager->StartSeqArc(SE_ACT_WARP_02);
             SetPositionXY(mTargetX, mTargetY);
             SetAnim(0x400, 0);
             mActionStep = 2;

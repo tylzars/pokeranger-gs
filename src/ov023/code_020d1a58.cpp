@@ -616,7 +616,7 @@ BOOL CWaterNormalState::UpdatePlay(CWaterContext *context) {
             mWarningTimer = warningTimer;
             if (warningTimer < 0) {
                 mWarningTimer = 0x5a;
-                gSoundManager.StartSeqArc(0xe8);
+                gSoundManager.StartSeqArc(SE_MEN_ALEART_01);
             }
         } else {
             mWarningTimer = 0;

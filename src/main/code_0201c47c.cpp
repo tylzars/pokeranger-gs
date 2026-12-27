@@ -212,13 +212,13 @@ void MessageWindow::StartMessage(u32 fileId, s32 messageIndex, s32 boxIndex, s32
         SoundManager &sound = gSoundManager;
         switch (window->mSoundSet) {
             case 0:
-                sound.StartSeqArc(1);
+                sound.StartSeqArc(SE_COM_OPEN_01);
                 break;
             case 1:
-                sound.StartSeqArc(0xe6);
+                sound.StartSeqArc(SE_MEN_OPEN_01);
                 break;
             case 2:
-                sound.StartSeqArc(1);
+                sound.StartSeqArc(SE_COM_OPEN_01);
                 break;
         }
     }
@@ -262,13 +262,13 @@ void MessageWindow::CloseMessageWindow() {
     sound = &gSoundManager;
     switch (soundSet) {
         case 0:
-            sound->StartSeqArc(3);
+            sound->StartSeqArc(SE_COM_CLOSE_01);
             break;
         case 1:
-            sound->StartSeqArc(0xe7);
+            sound->StartSeqArc(SE_MEN_CLOSE_01);
             break;
         case 2:
-            sound->StartSeqArc(3);
+            sound->StartSeqArc(SE_COM_CLOSE_01);
             break;
     }
 }
@@ -329,7 +329,7 @@ s32 MessageWindow::UpdateChoice() {
         waitTimer = mChoiceTimer - 1;
         mChoiceTimer = waitTimer;
         if (waitTimer == 0) {
-            gSoundManager.StartSeqArcByKind(mSoundSet, 0x24, 0xf5, 0x14f);
+            gSoundManager.StartSeqArcByKind(mSoundSet, SE_COM_BUTTON_UP, SE_MEN_BUTTON_UP, SE_CAP_BUTTON_UP);
             mButtonCells[0].SetCell(0);
             mButtonCells[1].SetCell(2);
             mChoiceState = CHOICE_STATE_WAIT_INPUT;
@@ -338,7 +338,7 @@ s32 MessageWindow::UpdateChoice() {
         touchedChoice = mTouchedChoice;
         if (touchedChoice == 0 && (u16) (padKey->mPressed & 1) != 0) {
             if (mSoundEnabled == TRUE) {
-                gSoundManager.StartSeqArcByKind(mSoundSet, 5, 0xe3, 0x16f);
+                gSoundManager.StartSeqArcByKind(mSoundSet, SE_COM_YES_01, SE_MEN_YES_01, SE_CAP_YES_01);
             }
             mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
             mChoice = MESSAGE_CHOICE_LEFT;
@@ -347,7 +347,7 @@ s32 MessageWindow::UpdateChoice() {
             mButtonCells[0].SetCell(1);
         } else if (touchedChoice == 0 && (u16) (padKey->mPressed & 2) != 0) {
             if (mSoundEnabled == TRUE) {
-                gSoundManager.StartSeqArcByKind(mSoundSet, 6, 0xe4, 0x173);
+                gSoundManager.StartSeqArcByKind(mSoundSet, SE_COM_NO_01, SE_MEN_NO_01, SE_CAP_NO_01);
             }
             mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
             mChoice = MESSAGE_CHOICE_RIGHT;
@@ -369,7 +369,7 @@ s32 MessageWindow::UpdateChoice() {
                 if (touchedChoice == MESSAGE_CHOICE_LEFT && touch->mX < 0x68 && (leftReleaseY = touch->mY) >= 0x40 &&
                     leftReleaseY < 0x80) {
                     if (mSoundEnabled == TRUE) {
-                        gSoundManager.StartSeqArcByKind(mSoundSet, 5, 0xe3, 0x16f);
+                        gSoundManager.StartSeqArcByKind(mSoundSet, SE_COM_YES_01, SE_MEN_YES_01, SE_CAP_YES_01);
                     }
                     mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
                     mChoice = MESSAGE_CHOICE_LEFT;
@@ -379,7 +379,7 @@ s32 MessageWindow::UpdateChoice() {
                 } else if (touchedChoice == MESSAGE_CHOICE_RIGHT && (rightReleaseX = touch->mX) >= 0x98 &&
                            rightReleaseX < 0x100 && (rightReleaseY = touch->mY) >= 0x40 && rightReleaseY < 0x80) {
                     if (mSoundEnabled == TRUE) {
-                        gSoundManager.StartSeqArcByKind(mSoundSet, 6, 0xe4, 0x173);
+                        gSoundManager.StartSeqArcByKind(mSoundSet, SE_COM_NO_01, SE_MEN_NO_01, SE_CAP_NO_01);
                     }
                     mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
                     mChoice = MESSAGE_CHOICE_RIGHT;
@@ -482,13 +482,13 @@ void MessageWindow::Update() {
         sound = &gSoundManager;
         switch (soundSet) {
             case 0:
-                sound->StartSeqArc(4);
+                sound->StartSeqArc(SE_COM_TOUCH_01);
                 break;
             case 1:
-                sound->StartSeqArc(0xe5);
+                sound->StartSeqArc(SE_MEN_TOUCH_01);
                 break;
             case 2:
-                sound->StartSeqArc(0x172);
+                sound->StartSeqArc(SE_CAP_TOUCH_01);
                 break;
         }
     }

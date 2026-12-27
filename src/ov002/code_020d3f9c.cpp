@@ -650,8 +650,8 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
         }
         contactPokemon = mContactPokemon;
         captureData->AddPokemon(contactPokemon->mPokemonId, contactPokemon->mObjectId, behaviorIndex, 0);
-        gSoundManager.LoadSeqGroup(0x55);
-        gSoundManager.StartSeq(0x54, 0);
+        gSoundManager.LoadSeqGroup(GRP_FAN_ENCOUNT_01);
+        gSoundManager.StartSeq(SEQ_FAN_ENCOUNT_01, 0);
         SetScriptFunction("sToCapture", FALSE, 0);
         SetNextState(7, 0);
         mEffectManage.mCaptureSceneArg = -1;
@@ -1003,7 +1003,7 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
             }
         }
     } else {
-        gSoundManager.LoadGroupOtherTwin(0x1b5);
+        gSoundManager.LoadGroupOtherTwin(GRP_FLD_STEP_01);
     }
     LoadMapContents(params, 0, FALSE);
     gSoundManager.SaveThirdHeapStateWrapper();
@@ -1011,13 +1011,13 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
     rideKind = GetPlayer(-1)->mRideKind;
     switch (rideKind) {
         case 0:
-            gSoundManager.LoadGroupOnFourthState(0xe7);
+            gSoundManager.LoadGroupOnFourthState(GRP_COM_RAIKOU);
             break;
         case 1:
-            gSoundManager.LoadGroupOnFourthState(0xe6);
+            gSoundManager.LoadGroupOnFourthState(GRP_COM_ENTEI);
             break;
         case 2:
-            gSoundManager.LoadGroupOnFourthState(0xe8);
+            gSoundManager.LoadGroupOnFourthState(GRP_COM_SUIKUN);
             break;
         default:
             gSoundManager.LoadGroupOnFourthState(-1);

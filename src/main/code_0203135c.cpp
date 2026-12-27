@@ -322,12 +322,12 @@ void CEnvEffectAvalanche::SubmitDraw(IDrawableListener *listener) {
 void CEnvEffectAvalanche::Start() {
     InitParticlesAndTrails();
     CEnvEffectBase::SetVisible(TRUE, -1);
-    gSoundManager.StartSeqArc(0x1e7);
+    gSoundManager.StartSeqArc(SE_FLD_AVALANCHE_02);
     mState = AVALANCHE_STATE_START;
 }
 
 void CEnvEffectAvalanche::Stop() {
-    gSoundManager.StopSeqArc(0x1e7, 0x3c);
+    gSoundManager.StopSeqArc(SE_FLD_AVALANCHE_02, 0x3c);
     mState = AVALANCHE_STATE_STOP;
 }
 

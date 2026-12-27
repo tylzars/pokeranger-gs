@@ -75,7 +75,7 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
             break;
         case 3:
             mPokemonFileId = 0x7a9;
-            soundManager->StartStreamTwin(0x17d, 0x40);
+            soundManager->StartStreamTwin(STRM_PV_381, 0x40);
             pokemonParam = gPokeParamTable.GetEntry(0xfb);
             break;
     }
@@ -208,7 +208,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->mDrawImp.ClearOutline();
             context->GetPlayer(-1)->mHeightMotion.StartAccelerated(0x1a000, 0, -0x3000, 0x333);
             context->GetPlayer(-1)->SetAnim(0x100, 0);
-            gSoundManager.StartSeqArc(8);
+            gSoundManager.StartSeqArc(SE_COM_JUMP_01);
             CFieldPlayer *player = context->GetPlayer(-1);
             context->mPlayerDataManage.DeleteData(player->mRideData);
             CFieldPlayer *clearedPlayer = context->GetPlayer(-1);

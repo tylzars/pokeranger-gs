@@ -134,7 +134,7 @@ void CCommuPlayer::SetCapturingAndShowIcon() {
         return;
     }
     mIcon.Show(4);
-    gSoundManager.StartSeqArc(0);
+    gSoundManager.StartSeqArc(SE_COM_TGTCLEAR_01);
 }
 
 void CCommuPlayer::HideCapturingIcon() {

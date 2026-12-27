@@ -138,7 +138,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
     switch (mState) {
         case TARGET_CLEAR_STATE_WAIT_LINE:
             if (mLineHandle.mIsDragging == TRUE) {
-                gSoundManager.StartSeqArc(4);
+                gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
                 mSelectedPokemon->StartOutlineFlash(0x7fca, -1);
                 mIsPokemonInfoRequested = TRUE;
                 mState = TARGET_CLEAR_STATE_WAIT_RELEASE;
@@ -252,7 +252,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
                             context->mEventListener = this;
                             ResetLineAt(mSelectedPokemon->GetPosition());
                             mSelectedPokemon->StartOutlineFlash(0x7fca, -1);
-                            gSoundManager.StartSeqArc(4);
+                            gSoundManager.StartSeqArc(SE_COM_TOUCH_01);
                             mState = TARGET_CLEAR_STATE_WAIT_RELEASE;
                         } else {
                             CancelLine();
@@ -763,7 +763,7 @@ void CFieldTargetClearState::OnFieldEvent(s32 event, void *source) {
                 } else {
                     mSelectedPokemon = NULL;
                     mState = TARGET_CLEAR_STATE_CLEAR_CAPTURE;
-                    gSoundManager.StartSeqArc(0x20);
+                    gSoundManager.StartSeqArc(SE_COM_TGT_CLEAR_02);
                 }
             } else if (mPokemonCount == 0) {
                 mPokemon[mPokemonCount] = mSelectedPokemon;
@@ -773,8 +773,8 @@ void CFieldTargetClearState::OnFieldEvent(s32 event, void *source) {
                 isGathered = TRUE;
             }
             if (isGathered == TRUE) {
-                gSoundManager.StartSeqArc(5);
-                gSoundManager.StartSeqArc(0xe3);
+                gSoundManager.StartSeqArc(SE_COM_YES_01);
+                gSoundManager.StartSeqArc(SE_MEN_YES_01);
                 mTargetObject->StartOutlineFlash(0x21f, -1);
                 mSelectedPokemon->StartOutlineFlash(0x21f, -1);
                 if (mNeedsSeveralPokemon != TRUE) {

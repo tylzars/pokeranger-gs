@@ -367,7 +367,7 @@ s32 CMapScene::Update() {
             return -2;
         }
         if (mMenuManager.GetPressedButtonId(1) == 0xb) {
-            sound->StartSeqArc(0xe7);
+            sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0xb, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -380,7 +380,7 @@ s32 CMapScene::Update() {
             return -2;
         }
         if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
-            sound->StartSeqArc(0xe7);
+            sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0xb, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
@@ -424,7 +424,7 @@ BOOL CMapScene::UpdateAreaButtons() {
         case 0:
             if (mAreaFlags[0] == 1 && mSelectedIndex != 0) {
                 mPressedIndex = 0;
-                sound->StartSeqArc(242);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = 12;
                 s32 x = mMenuManager.GetComponentX(0, 0);
                 s32 y = mMenuManager.GetComponentY(0, 0);
@@ -434,14 +434,14 @@ BOOL CMapScene::UpdateAreaButtons() {
                 gScreenFaders.StartFadeOut(0, 30, 1);
                 gScreenFaders.StartFadeOut(1, 30, 1);
                 mState = MAP_SCENE_STATE_FADE_OUT;
-                sound->StartSeqArc(230);
+                sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_SUB_MAP_001;
             }
             break;
         case 1:
             if (mAreaFlags[15] == 1 && mSelectedIndex != 1) {
                 mPressedIndex = 1;
-                sound->StartSeqArc(242);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = 78;
                 s32 x = mMenuManager.GetComponentX(0, 1);
                 s32 y = mMenuManager.GetComponentY(0, 1);
@@ -451,14 +451,14 @@ BOOL CMapScene::UpdateAreaButtons() {
                 gScreenFaders.StartFadeOut(0, 30, 1);
                 gScreenFaders.StartFadeOut(1, 30, 1);
                 mState = MAP_SCENE_STATE_FADE_OUT;
-                sound->StartSeqArc(230);
+                sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_SUB_MAP_002;
             }
             break;
         case 2:
             if (mAreaFlags[22] == 1 && mSelectedIndex != 2) {
                 mPressedIndex = 2;
-                sound->StartSeqArc(242);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = 178;
                 mMenuManager.SetButtonVisible(0, 14, FALSE);
             }
@@ -466,7 +466,7 @@ BOOL CMapScene::UpdateAreaButtons() {
         case 3:
             if (mAreaFlags[23] == 1 && mSelectedIndex != 3) {
                 mPressedIndex = 3;
-                sound->StartSeqArc(242);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = 207;
                 s32 x = mMenuManager.GetComponentX(0, 3);
                 s32 y = mMenuManager.GetComponentY(0, 3);
@@ -476,14 +476,14 @@ BOOL CMapScene::UpdateAreaButtons() {
                 gScreenFaders.StartFadeOut(0, 30, 1);
                 gScreenFaders.StartFadeOut(1, 30, 1);
                 mState = MAP_SCENE_STATE_FADE_OUT;
-                sound->StartSeqArc(230);
+                sound->StartSeqArc(SE_MEN_OPEN_01);
                 mNextSceneId = SCENE_ID_SUB_MAP_003;
             }
             break;
         case 4:
             if (mAreaFlags[30] == 1 && mSelectedIndex != 4) {
                 mPressedIndex = 4;
-                sound->StartSeqArc(242);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = 300;
                 mMenuManager.SetButtonVisible(0, 14, FALSE);
             }
@@ -491,7 +491,7 @@ BOOL CMapScene::UpdateAreaButtons() {
         case 5:
             if (mAreaFlags[31] == 1 && mSelectedIndex != 5 && mAreaFiveValue == 1) {
                 mPressedIndex = 5;
-                sound->StartSeqArc(242);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = 166;
                 mMenuManager.SetButtonVisible(0, 14, FALSE);
             }
@@ -499,7 +499,7 @@ BOOL CMapScene::UpdateAreaButtons() {
         case 6:
             if (mAreaFlags[32] == 1 && mSelectedIndex != 6) {
                 mPressedIndex = 6;
-                sound->StartSeqArc(242);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = 287;
                 mMenuManager.SetButtonVisible(0, 14, FALSE);
             }
@@ -507,7 +507,7 @@ BOOL CMapScene::UpdateAreaButtons() {
         case 7:
             if (mAreaFlags[33] == 1 && mSelectedIndex != 7 && mAreaSevenValue == 1) {
                 mPressedIndex = 7;
-                sound->StartSeqArc(242);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = 299;
                 mMenuManager.SetButtonVisible(0, 14, FALSE);
             }
@@ -515,14 +515,14 @@ BOOL CMapScene::UpdateAreaButtons() {
         case 8:
             if (mAreaFlags[34] == 1 && mSelectedIndex != 8 && mAreaEightValue == 1) {
                 mPressedIndex = 8;
-                sound->StartSeqArc(242);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mapId = 301;
                 mMenuManager.SetButtonVisible(0, 14, FALSE);
             }
             break;
         case 9:
             if (mShowsPokemonDetail != FALSE && mSelectedIndex != 9) {
-                sound->StartSeqArc(242);
+                sound->StartSeqArc(SE_MEN_CURSOR_01);
                 mPressedIndex = 9;
                 mapId = 99;
                 mMenuManager.SetButtonVisible(0, 14, FALSE);

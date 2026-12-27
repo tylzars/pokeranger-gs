@@ -67,9 +67,9 @@ void CMultiPlayModeSelectScene::SetVisiblePlanes() {
 
 void CMultiPlayModeSelectScene::LoadMenuResource() {
     CMultiPlayModeSelectScene *self = this;
-    self->LoadSoundGroup(0xe5);
-    self->LoadSoundGroup(0x1fb);
-    self->StartSeqIfStopped(0x33, 0x32);
+    self->LoadSoundGroup(GRP_COM_SYSTEM);
+    self->LoadSoundGroup(GRP_MENU_SYSTEM);
+    self->StartSeqIfStopped(GRP_BGM_RANGERNET, SEQ_BGM_RANGERNET);
     self->mMessages->FindOrLoad(0x1000111);
     self->mMenuManager.StartLoadMenu(0, 0x137f, 0x1500, 0x6000, 0, 1, 0);
     self->mMenuManager.StartLoadMenu(1, 0x1380, 0x300, 0x8000, 0, 1, 0);
@@ -110,22 +110,22 @@ BOOL CMultiPlayModeSelectScene::UpdateKeyInput() {
     } else if ((u16) (pressed & 0x40) != 0) {
         if (this->mMenuManager.IsButtonVisible(0, 7) != FALSE) {
             if (mMenuManager.GetComponentY(0, 7) != 0x27) {
-                StartSeqArc(0xf2);
+                StartSeqArc(SE_MEN_CURSOR_01);
                 (&mMenuManager)->SetComponentPosition(0, 7, 0x36, 0x27);
             }
         } else {
-            StartSeqArc(0xf2);
+            StartSeqArc(SE_MEN_CURSOR_01);
             mMenuManager.SetButtonVisible(0, 7, handled);
             mMenuManager.SetComponentPosition(0, 7, 0x36, 0x57);
         }
     } else if ((u16) (pressed & 0x80) != 0) {
         if (this->mMenuManager.IsButtonVisible(0, 7) != FALSE) {
             if (mMenuManager.GetComponentY(0, 7) != 0x57) {
-                StartSeqArc(0xf2);
+                StartSeqArc(SE_MEN_CURSOR_01);
                 (&mMenuManager)->SetComponentPosition(0, 7, 0x36, 0x57);
             }
         } else {
-            StartSeqArc(0xf2);
+            StartSeqArc(SE_MEN_CURSOR_01);
             mMenuManager.SetButtonVisible(0, 7, handled);
             mMenuManager.SetComponentPosition(0, 7, 0x36, 0x27);
         }
@@ -141,21 +141,21 @@ BOOL CMultiPlayModeSelectScene::OnButtonPressed(s32 buttonId) {
     handled = 1;
     switch (buttonId) {
         case 1:
-            StartSeqArc(5);
+            StartSeqArc(SE_COM_YES_01);
             mMenuManager.SetButtonAnimation(0, 1, 1);
             mMenuManager.SetButtonAnimation(0, 2, 0);
             mMenuManager.SetComponentPosition(0, 7, 0x36, 0x27);
             RequestScene(SCENE_ID_MULTI_PLAY_DEOKISIS_CHECK);
             break;
         case 2:
-            StartSeqArc(5);
+            StartSeqArc(SE_COM_YES_01);
             mMenuManager.SetButtonAnimation(0, handled, 0);
             mMenuManager.SetButtonAnimation(0, 2, handled);
             mMenuManager.SetComponentPosition(0, 7, 0x36, 0x57);
             RequestScene(SCENE_ID_MULTI_PLAY_QUEST_SELECT_MEMBER);
             break;
         case 0:
-            StartSeqArc(6);
+            StartSeqArc(SE_COM_NO_01);
             mMenuManager.SetButtonAnimation(0, 0, handled);
             RequestScene(handled);
             break;

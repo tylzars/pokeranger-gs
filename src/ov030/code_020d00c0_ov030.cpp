@@ -52,8 +52,8 @@ void CSignMemoScene::LoadResource() {
 
 void CSignMemoScene::InitContext() {
     gSoundManager.func_02021c8c();
-    gSoundManager.LoadGroup(0x1fc);
-    gSoundManager.LoadGroup(0x1fb);
+    gSoundManager.LoadGroup(GRP_MENU_SIGN);
+    gSoundManager.LoadGroup(GRP_MENU_SYSTEM);
     mContext->Init();
     mContext->mPrevSceneId = mPrevSceneId;
     mContext->mFlags |= SIGN_MEMO_FLAG_CAN_EDIT;

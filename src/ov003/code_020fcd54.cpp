@@ -88,7 +88,7 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
                 }
                 context->mIsPaused = TRUE;
                 context->mIsIntrusion = TRUE;
-                gSoundManager.StartSeqArc(0x162);
+                gSoundManager.StartSeqArc(SE_CAP_RANNYU_01);
                 SetIntrusionState(2);
             }
             break;
@@ -332,14 +332,14 @@ BOOL CCaptureDataChangeState::ProcMain(CCaptureContext *context) {
                     }
                     soundManager = &gSoundManager;
                     soundManager->func_02021dc8();
-                    soundManager->LoadGroup(0x87);
-                    soundManager->LoadGroup(0x7f);
-                    soundManager->LoadGroup(0x73);
-                    soundManager->LoadGroup(0x8f);
+                    soundManager->LoadGroup(GRP_ACT_ELECTRIC_04);
+                    soundManager->LoadGroup(GRP_ACT_JUMP_01);
+                    soundManager->LoadGroup(GRP_ACT_BREAK_01);
+                    soundManager->LoadGroup(GRP_ACT_WARP_02);
                     if (context->IsSinglePlay() && (*&gCapturePlayerManage) &&
                         gCapturePlayerManage->mPlayers[0]->mPichuSupport != NULL) {
-                        soundManager->LoadGroup(0xd2);
-                        soundManager->LoadGroup(0xbc);
+                        soundManager->LoadGroup(GRP_CAP_PARTNER);
+                        soundManager->LoadGroup(GRP_ASS_PICHU);
                     }
                     soundManager->SetSeqTempoRatio(0x100);
                     pokemonManage = gCapturePokemonManage;
