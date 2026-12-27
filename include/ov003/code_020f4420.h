@@ -30,6 +30,5 @@ public:
     /* 20 */ u8 pad_20[0x1c];
 };
 
-BOOL RunCapturePokemonScripts(void *state, class CCapturePokemon *pokemon, CCaptureCommandManage *commandManage,
-                              u8 *buffer);
+BOOL RunCapturePokemonScripts(void *state, CCapturePokemon *pokemon, CCaptureCommandManage *commandManage, u8 *buffer);
 s32 GetScreenCorner(struct Vec2 *position);
