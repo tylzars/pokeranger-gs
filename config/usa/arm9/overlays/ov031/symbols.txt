@@ -4,8 +4,8 @@ _ZN25CSaveBetweenChaptersScene15ReleaseResourceEv kind:function(arm,size=0x20) a
 _ZN25CSaveBetweenChaptersScene7func_v2Ev kind:function(arm,size=0x94) addr:0x020d04ec
 _ZN25CSaveBetweenChaptersScene7func_v3Ev kind:function(arm,size=0x14) addr:0x020d0580
 _ZN25CSaveBetweenChaptersScene7func_v7Ei kind:function(arm,size=0x14) addr:0x020d0594
-_ZN25CSaveBetweenChaptersSceneD0Ev kind:function(arm,size=0x14) addr:0x020d05a8
-_ZN25CSaveBetweenChaptersSceneD1Ev kind:function(arm,size=0x4) addr:0x020d05bc
+_ZN25CSaveBetweenChaptersSceneD0Ev kind:function(arm,size=0x14) addr:0x020d05a8 weak
+_ZN25CSaveBetweenChaptersSceneD1Ev kind:function(arm,size=0x4) addr:0x020d05bc weak
 _ZTI25CSaveBetweenChaptersScene kind:data(any) addr:0x020d05e0 weak
 _ZTS25CSaveBetweenChaptersScene kind:data(any) addr:0x020d05ec weak
 _ZTV25CSaveBetweenChaptersScene kind:data(any) addr:0x020d0608

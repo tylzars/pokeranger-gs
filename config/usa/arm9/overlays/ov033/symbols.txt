@@ -4,8 +4,8 @@ _ZN11CRetryScene7func_v2Ev kind:function(arm,size=0x3b8) addr:0x020d0298
 _ZN11CRetryScene7func_v3Ev kind:function(arm,size=0x14) addr:0x020d0650
 _ZN11CRetryScene7func_v7Ei kind:function(arm,size=0x14) addr:0x020d0664
 _ZN11CRetryScene12InitGraphicsEv kind:function(arm,size=0x178) addr:0x020d0678
-_ZN11CRetrySceneD0Ev kind:function(arm,size=0x14) addr:0x020d07f0
-_ZN11CRetrySceneD1Ev kind:function(arm,size=0x4) addr:0x020d0804
-_ZTI11CRetryScene kind:data(any) addr:0x020d0820
-_ZTS11CRetryScene kind:data(byte[14]) addr:0x020d082c
+_ZN11CRetrySceneD0Ev kind:function(arm,size=0x14) addr:0x020d07f0 weak
+_ZN11CRetrySceneD1Ev kind:function(arm,size=0x4) addr:0x020d0804 weak
+_ZTI11CRetryScene kind:data(any) addr:0x020d0820 weak
+_ZTS11CRetryScene kind:data(byte[14]) addr:0x020d082c weak
 _ZTV11CRetryScene kind:data(word[16]) addr:0x020d083c

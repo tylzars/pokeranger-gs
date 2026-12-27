@@ -259,7 +259,7 @@ _ZN24UnkStruct_ov026_020e6d7019func_ov026_020da410Ev kind:function(arm,size=0x4)
 _ZN24UnkStruct_ov026_020e6d7019func_ov026_020da414Ev kind:function(arm,size=0xc) addr:0x020da414
 _ZN24UnkStruct_ov026_020e6d7019func_ov026_020da420Ei kind:function(arm,size=0x34) addr:0x020da420
 _ZN24UnkStruct_ov026_020e6d7019func_ov026_020da454Ei kind:function(arm,size=0xc) addr:0x020da454
-_ZN24UnkStruct_ov026_020e6d70D1Ev kind:function(arm,size=0x14) addr:0x020da460
+_ZN24UnkStruct_ov026_020e6d70D1Ev kind:function(arm,size=0x14) addr:0x020da460 weak
 _ZN28CMultiPlayDeokisisCheckSceneC1Ev kind:function(arm,size=0x3c) addr:0x020da474
 _ZN28CMultiPlayDeokisisCheckSceneD1Ev kind:function(arm,size=0x24) addr:0x020da4b0
 _ZN28CMultiPlayDeokisisCheckSceneD0Ev kind:function(arm,size=0x2c) addr:0x020da4d4
@@ -508,8 +508,8 @@ data_ov026_020e5c6c kind:data(any) addr:0x020e5c6c
 data_ov026_020e5d00 kind:data(any) addr:0x020e5d00
 data_ov026_020e5db0 kind:data(any) addr:0x020e5db0
 data_ov026_020e5e78 kind:data(any) addr:0x020e5e78
-__sinit_ov026_020e606c kind:function(arm,size=0x48) addr:0x020e606c
-.p__sinit_ov026_020e606c kind:data(word) addr:0x020e60b4
+__sinit_code_020da410.cpp kind:function(arm,size=0x48) addr:0x020e606c local
+.p__sinit_code_020da410.cpp kind:data(word) addr:0x020e60b4 local
 _ZTI25CMultiPlayScrollMenuScene kind:data(any) addr:0x020e60c0
 _ZTS25CMultiPlayScrollMenuScene kind:data(any) addr:0x020e60cc
 _ZTV25CMultiPlayScrollMenuScene kind:data(any) addr:0x020e60e8

@@ -19,7 +19,7 @@ _ZN20CDoubleScreenContext19func_ov025_020d0788Ev kind:function(arm,size=0x30) ad
 _ZN20CDoubleScreenContext19func_ov025_020d07b8Ev kind:function(arm,size=0xc) addr:0x020d07b8
 _Z19func_ov025_020d07c4v kind:function(arm,size=0x90) addr:0x020d07c4
 _ZN20CDoubleScreenContext7func_v0Ev kind:function(arm,size=0x10) addr:0x020d0854
-_ZN24CDoubleScreenColorFilterD1Ev kind:function(arm,size=0x4) addr:0x020d0864
+_ZN24CDoubleScreenColorFilterD1Ev kind:function(arm,size=0x4) addr:0x020d0864 weak
 _ZN20CDoubleScreenContextD1Ev kind:function(arm,size=0x28) addr:0x020d0868 weak
 _ZN24CDoubleScreenColorFilterC1Ev kind:function(arm,size=0x38) addr:0x020d0890
 _ZN24CDoubleScreenColorFilter19func_ov025_020d08c8Eiiii kind:function(arm,size=0x38) addr:0x020d08c8
@@ -27,7 +27,7 @@ _ZN24CDoubleScreenColorFilter19func_ov025_020d0900Ei kind:function(arm,size=0x94
 _ZN24CDoubleScreenColorFilter19func_ov025_020d0994Ev kind:function(arm,size=0x24) addr:0x020d0994
 _ZN24CDoubleScreenColorFilter7func_v2EiP11Unk020031ac kind:function(arm,size=0x3c) addr:0x020d09b8
 _ZN24CDoubleScreenColorFilter7func_v3EP17IDrawableListener kind:function(arm,size=0x90) addr:0x020d09f4
-_ZN24CDoubleScreenColorFilterD0Ev kind:function(arm,size=0x14) addr:0x020d0a84
+_ZN24CDoubleScreenColorFilterD0Ev kind:function(arm,size=0x14) addr:0x020d0a84 weak
 _Z19func_ov025_020d0a98i kind:function(arm,size=0x20) addr:0x020d0a98
 _Z19func_ov025_020d0ab8Pi kind:function(arm,size=0x38) addr:0x020d0ab8
 _Z19func_ov025_020d0af0P8UnkS32x5 kind:function(arm,size=0x1c) addr:0x020d0af0
@@ -108,8 +108,8 @@ _ZN19CDoubleScreenObjectD1Ev kind:function(arm,size=0x20) addr:0x020d1ef8
 _ZN19CDoubleScreenObjectD0Ev kind:function(arm,size=0x28) addr:0x020d1f18
 _ZN18CDoubleScreenActor7func_v2Ei kind:function(arm,size=0xc) addr:0x020d1f40
 _ZN19CDoubleScreenObject19func_ov025_020d1f4cEi kind:function(arm,size=0x4c) addr:0x020d1f4c
-_ZN18CDoubleScreenActorD1Ev kind:function(arm,size=0x14) addr:0x020d1f98
-_ZN18CDoubleScreenActorD0Ev kind:function(arm,size=0x1c) addr:0x020d1fac
+_ZN18CDoubleScreenActorD1Ev kind:function(arm,size=0x14) addr:0x020d1f98 weak
+_ZN18CDoubleScreenActorD0Ev kind:function(arm,size=0x1c) addr:0x020d1fac weak
 _ZN17Unkov025_020d1fc8C1Ev kind:function(arm,size=0x14) addr:0x020d1fc8
 _ZN17Unkov025_020d1fc8D1Ev kind:function(arm,size=0x14) addr:0x020d1fdc
 _ZN17Unkov025_020d1fc819func_ov025_020d1ff0Ev kind:function(arm,size=0x38) addr:0x020d1ff0
@@ -130,9 +130,9 @@ _ZN17Unkov025_020d25f819func_ov025_020d25c8EPa kind:function(arm,size=0x30) addr
 _ZN17Unkov025_020d25f819func_ov025_020d25f8Ev kind:function(arm,size=0x3c) addr:0x020d25f8
 data_ov025_020d2634 kind:data(any) addr:0x020d2634 local
 data_ov025_020d264c kind:data(any) addr:0x020d264c local
-__sinit_ov025_020d2664 kind:function(arm,size=0xc4) addr:0x020d2664
+__sinit_code_020d0588.cpp kind:function(arm,size=0xc4) addr:0x020d2664 local
 __sinit_ov025_020d2728 kind:function(arm,size=0x60) addr:0x020d2728
-.p__sinit_ov025_020d2664 kind:data(word) addr:0x020d2788
+.p__sinit_code_020d0588.cpp kind:data(word) addr:0x020d2788 local
 .p__sinit_ov025_020d2728 kind:data(word) addr:0x020d278c
 _ZTI18CDoubleScreenScene kind:data(any) addr:0x020d27a0 weak
 __FUNCTION__$5579 kind:data(byte[13]) addr:0x020d27ac local

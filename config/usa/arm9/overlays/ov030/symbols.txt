@@ -24,13 +24,13 @@ _ZN16CSignMemoContext19func_ov030_020d0700Ev kind:function(arm,size=0x90) addr:0
 _ZN16CSignMemoContext19func_ov030_020d0790Ev kind:function(arm,size=0xc0) addr:0x020d0790
 _ZN16CSignMemoContext7func_v0Ei kind:function(arm,size=0x58) addr:0x020d0850
 _ZN16CSignMemoContext19func_ov030_020d08a8Ei kind:function(arm,size=0x98) addr:0x020d08a8
-_ZN16CSignMemoContextD1Ev kind:function(arm,size=0x18) addr:0x020d0940
+_ZN16CSignMemoContextD1Ev kind:function(arm,size=0x18) addr:0x020d0940 weak
 _ZN18UnkStruct_020d0958C1Ev kind:function(arm,size=0x10) addr:0x020d0958
 _ZN18UnkStruct_020d095819func_ov030_020d0968Ei kind:function(arm,size=0x44) addr:0x020d0968
 _ZN18UnkStruct_020d095819func_ov030_020d09acEi kind:function(arm,size=0x54) addr:0x020d09ac
 _ZN18UnkStruct_020d095819func_ov030_020d0a00Ei kind:function(arm,size=0x58) addr:0x020d0a00
 _ZN18UnkStruct_020d095819func_ov030_020d0a58Ei kind:function(arm,size=0x18) addr:0x020d0a58
-_ZN18UnkStruct_020d0958D1Ev kind:function(arm,size=0x4) addr:0x020d0a70
+_ZN18UnkStruct_020d0958D1Ev kind:function(arm,size=0x4) addr:0x020d0a70 weak
 _ZN17Unkov030_020d0f5cD1Ev kind:function(arm,size=0x18) addr:0x020d0a74
 _ZN18CSignMemoListStateC1Ev kind:function(arm,size=0xd0) addr:0x020d0a8c
 _ZN17Unkov030_020d0f5cC1Ev kind:function(arm,size=0x20) addr:0x020d0b5c
@@ -124,14 +124,14 @@ data_ov030_020d55b8 kind:data(any) addr:0x020d55b8
 data_ov030_020d55c4 kind:data(any) addr:0x020d55c4
 data_ov030_020d5738 kind:data(any) addr:0x020d5738
 data_ov030_020d5798 kind:data(any) addr:0x020d5798 local
-__sinit_ov030_020d57f8 kind:function(arm,size=0xa0) addr:0x020d57f8
-__sinit_ov030_020d5898 kind:function(arm,size=0x2c) addr:0x020d5898
+__sinit_code_020d05e0.cpp kind:function(arm,size=0xa0) addr:0x020d57f8 local
+__sinit_code_020d0958.cpp kind:function(arm,size=0x2c) addr:0x020d5898 local
 __sinit_ov030_020d58c4 kind:function(arm,size=0x2c) addr:0x020d58c4
 __sinit_ov030_020d58f0 kind:function(arm,size=0x2c) addr:0x020d58f0
 __sinit_ov030_020d591c kind:function(arm,size=0x2c) addr:0x020d591c
 __sinit_ov030_020d5948 kind:function(arm,size=0x2c) addr:0x020d5948
-.p__sinit_ov030_020d57f8 kind:data(word) addr:0x020d5974
-.p__sinit_ov030_020d5898 kind:data(word) addr:0x020d5978
+.p__sinit_code_020d05e0.cpp kind:data(word) addr:0x020d5974 local
+.p__sinit_code_020d0958.cpp kind:data(word) addr:0x020d5978 local
 .p__sinit_ov030_020d58c4 kind:data(word) addr:0x020d597c
 .p__sinit_ov030_020d58f0 kind:data(word) addr:0x020d5980
 .p__sinit_ov030_020d591c kind:data(word) addr:0x020d5984
@@ -165,11 +165,11 @@ _ZTV22CSignMemoRegisterState kind:data(any) addr:0x020d5c44
 _ZTI15CSignMemoObject kind:data(any) addr:0x020d5c8c
 _ZTS15CSignMemoObject kind:data(byte[18]) addr:0x020d5c98
 _ZTV15CSignMemoObject kind:data(any) addr:0x020d5cac
-_ZTS15CSignMemoWindow kind:data(byte[18]) addr:0x020d5cc4
+_ZTS15CSignMemoWindow kind:data(byte[18]) addr:0x020d5cc4 weak
 _ZTV15CSignMemoWindow kind:data(any) addr:0x020d5cd8
-_ZTI15CSignMemoWindow kind:data(any) addr:0x020d5cf0
-_ZTI14CSignListScene kind:data(any) addr:0x020d5d10
-_ZTS14CSignListScene kind:data(byte[17]) addr:0x020d5d1c
+_ZTI15CSignMemoWindow kind:data(any) addr:0x020d5cf0 weak
+_ZTI14CSignListScene kind:data(any) addr:0x020d5d10 weak
+_ZTS14CSignListScene kind:data(byte[17]) addr:0x020d5d1c weak
 _ZTV14CSignListScene kind:data(any) addr:0x020d5d30
 _ZTI18CSignRegisterScene kind:data(any) addr:0x020d5d7c weak
 __FUNCTION__$5471 kind:data(byte[13]) addr:0x020d5d88 local

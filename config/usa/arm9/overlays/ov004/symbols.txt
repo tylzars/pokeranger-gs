@@ -1877,19 +1877,21 @@ gPrintMessageTextPositions kind:data(any) addr:0x022af4cc
 gLanguagePathLetters kind:data(any) addr:0x022af4e8
 gSelectionPairImages kind:data(any) addr:0x022af4f0
 gLinkLevelImages kind:data(any) addr:0x022af4fc
-gEditKeyboardKeyPalettes kind:data(any) addr:0x022af504
-gEditKeyboardRow4HighlightValues kind:data(any) addr:0x022af508
-gEditKeyboardRow4KeyImages kind:data(any) addr:0x022af50c
-gEditKeyboardRow4Inputs kind:data(any) addr:0x022af510
+gEditKeyboardKeyPalettes kind:data(byte[2]) addr:0x022af504
+gEditKeyboardRow4HighlightValues kind:data(byte[2]) addr:0x022af508
+gEditKeyboardRow4KeyImages kind:data(byte[2]) addr:0x022af50c
+gEditKeyboardRow4Inputs kind:data(byte[2]) addr:0x022af510
 gEditKeyboardExtraKeyImages kind:data(any) addr:0x022af514
 gEditKeyboardRowTextAreaSize kind:data(any) addr:0x022af518
 gEditKeyboardRow4KeySize kind:data(any) addr:0x022af51c
 gEditKeyboardKeySize kind:data(any) addr:0x022af520
+@762 kind:data(byte[5]) addr:0x022af524 local
+@758 kind:data(byte[5]) addr:0x022af529 local
+@760 kind:data(byte[5]) addr:0x022af52e local
 gEditKeyboardRow4KeyPositions kind:data(any) addr:0x022af534
 gEditKeyboardExtraKeyPositions kind:data(any) addr:0x022af53c
 gEditKeyboardExtraKeySizes kind:data(any) addr:0x022af54c
-data_ov004_022af554 kind:data(any) addr:0x022af554
-gEditKeyboardExtraKeyInputs kind:data(any) addr:0x022af55c
+gEditKeyboardExtraKeyInputs kind:data(byte[5]) addr:0x022af55c
 gEditKeyboardKeyPositions kind:data(any) addr:0x022af564
 gEditKeyboardCursorPositions kind:data(any) addr:0x022af620
 gEditKeyboardCursorMoves kind:data(any) addr:0x022af6f4

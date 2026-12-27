@@ -6,15 +6,15 @@ _ZN11CFieldSceneD0Ev kind:function(arm,size=0x14) addr:0x020d1bcc
 _ZN11CFieldSceneD2Ev kind:function(arm,size=0x4) addr:0x020d1be0
 _ZN11CFieldScene12InitGraphicsEv kind:function(arm,size=0x108) addr:0x020d1be4
 _ZN11CFieldScene12LoadResourceEv kind:function(arm,size=0x1264) addr:0x020d1cec
-_ZN17CFieldColorFilterD1Ev kind:function(arm,size=0x4) addr:0x020d2f50
-_ZN23CFieldActorEffectManageD1Ev kind:function(arm,size=0x14) addr:0x020d2f54
+_ZN17CFieldColorFilterD1Ev kind:function(arm,size=0x4) addr:0x020d2f50 weak
+_ZN23CFieldActorEffectManageD1Ev kind:function(arm,size=0x14) addr:0x020d2f54 weak
 _ZN13CFieldContext8func_v31Ev kind:function(arm,size=0x8) addr:0x020d2f68
 _ZN11CFieldScene8InitDataEii kind:function(arm,size=0x170) addr:0x020d2f70
 _ZN11CFieldScene15ReleaseResourceEv kind:function(arm,size=0xf4) addr:0x020d30e0
 _ZN11CFieldScene7func_v2Ev kind:function(arm,size=0x1a8) addr:0x020d31d4
 _ZN11CFieldScene19func_ov002_020d337cEP13CFieldContextP17CCommuDataManager kind:function(arm,size=0x1e4) addr:0x020d337c
-_ZN11CFieldState7func_v5EP13CFieldContexti kind:function(arm,size=0x4) addr:0x020d3560
-_ZN11CFieldState7func_v2EP13CFieldContexti kind:function(arm,size=0x4) addr:0x020d3564
+_ZN11CFieldState7func_v5EP13CFieldContexti kind:function(arm,size=0x4) addr:0x020d3560 weak
+_ZN11CFieldState7func_v2EP13CFieldContexti kind:function(arm,size=0x4) addr:0x020d3564 weak
 _ZN11CFieldScene7func_v3Ev kind:function(arm,size=0xf8) addr:0x020d3568
 _ZN11CFieldScene19func_ov002_020d3660Ev kind:function(arm,size=0x74) addr:0x020d3660
 _ZN11CFieldScene7func_v4Ev kind:function(arm,size=0x18) addr:0x020d36d4
@@ -150,13 +150,13 @@ _ZN17CFieldColorFilter19func_ov002_020dac24Ei kind:function(arm,size=0x7c) addr:
 _ZN17CFieldColorFilter19func_ov002_020daca0Ev kind:function(arm,size=0x24) addr:0x020daca0
 _ZN17CFieldColorFilter7func_v2EiP11Unk020031ac kind:function(arm,size=0x3c) addr:0x020dacc4
 _ZN17CFieldColorFilter7func_v3EP17IDrawableListener kind:function(arm,size=0x84) addr:0x020dad00
-_ZN17CFieldColorFilterD0Ev kind:function(arm,size=0x14) addr:0x020dad84
+_ZN17CFieldColorFilterD0Ev kind:function(arm,size=0x14) addr:0x020dad84 weak
 _ZN30CFieldStationedActorDataManage19func_ov002_020dad98Ei kind:function(arm,size=0xc8) addr:0x020dad98
 _ZN30CFieldStationedActorDataManageD1Ev kind:function(arm,size=0x14) addr:0x020dae60
 _ZN30CFieldStationedActorDataManageD0Ev kind:function(arm,size=0x1c) addr:0x020dae74
 _ZN22CFieldEventActorManage7func_v8Ev kind:function(arm,size=0x1c) addr:0x020dae90
-_ZN22CFieldEventActorManageD0Ev kind:function(arm,size=0x1c) addr:0x020daeac
-_ZN22CFieldEventActorManageD1Ev kind:function(arm,size=0x14) addr:0x020daec8
+_ZN22CFieldEventActorManageD0Ev kind:function(arm,size=0x1c) addr:0x020daeac weak
+_ZN22CFieldEventActorManageD1Ev kind:function(arm,size=0x14) addr:0x020daec8 weak
 _ZN23CFieldActorEffectManageC1Ev kind:function(arm,size=0x34) addr:0x020daedc
 _ZN23CFieldActorEffectManage7func_v3Ei kind:function(arm,size=0xc4) addr:0x020daf10
 _ZN23CFieldActorEffectManage13func_02012868Ev kind:function(arm,size=0x70) addr:0x020dafd4
@@ -167,7 +167,7 @@ _ZN23CFieldActorEffectManage19func_ov002_020db248EP12CActorEffecti kind:function
 _ZN23CFieldActorEffectManage19func_ov002_020db2acEP12CActorEffecti kind:function(arm,size=0x64) addr:0x020db2ac
 _ZN23CFieldActorEffectManage19func_ov002_020db310EP12CActorEffecti kind:function(arm,size=0x64) addr:0x020db310
 _ZN23CFieldActorEffectManage19func_ov002_020db374EP12CActorEffecti kind:function(arm,size=0x64) addr:0x020db374
-_ZN23CFieldActorEffectManageD0Ev kind:function(arm,size=0x1c) addr:0x020db3d8
+_ZN23CFieldActorEffectManageD0Ev kind:function(arm,size=0x1c) addr:0x020db3d8 weak
 _ZN21CFieldNormalStateBaseC2Ev kind:function(arm,size=0x10) addr:0x020db3f4
 _ZN21CFieldNormalStateBase7func_v0EP13CFieldContext kind:function(arm,size=0x8c) addr:0x020db404
 _ZN21CFieldNormalStateBase7func_v5EP13CFieldContexti kind:function(arm,size=0x2c) addr:0x020db490
@@ -268,17 +268,17 @@ _ZN18CFieldMapJumpState7func_v0EP13CFieldContext kind:function(arm,size=0x24) ad
 _ZN18CFieldMapJumpState4ProcEP13CFieldContexti kind:function(arm,size=0x3f8) addr:0x020dfacc
 _ZN18CFieldMapJumpState7func_v4EP13CFieldContext kind:function(arm,size=0x24) addr:0x020dfec4
 _ZN18CFieldMapJumpState7func_v3Ev kind:function(arm,size=0x4) addr:0x020dfee8
-_ZN17Unkov002_020dfeecD1Ev kind:function(arm,size=0x4) addr:0x020dfeec
+_ZN17Unkov002_020dfeecD1Ev kind:function(arm,size=0x4) addr:0x020dfeec weak
 _ZN22CFieldRidePokemonState7func_v0EP13CFieldContext kind:function(arm,size=0x2c4) addr:0x020dfef0
 _ZN22CFieldRidePokemonState4ProcEP13CFieldContexti kind:function(arm,size=0x744) addr:0x020e01b4
 _ZN22CFieldRidePokemonState7func_v4EP13CFieldContext kind:function(arm,size=0x4) addr:0x020e08f8
 _ZN22CFieldRidePokemonState7func_v3Ev kind:function(arm,size=0x4) addr:0x020e08fc
-_ZN22CFieldRidePokemonStateD1Ev kind:function(arm,size=0x20) addr:0x020e0900
+_ZN22CFieldRidePokemonStateD1Ev kind:function(arm,size=0x20) addr:0x020e0900 weak
 _ZN24CFieldGetoffPokemonState7func_v0EP13CFieldContext kind:function(arm,size=0x4a4) addr:0x020e0920
 _ZN24CFieldGetoffPokemonState4ProcEP13CFieldContexti kind:function(arm,size=0x874) addr:0x020e0dc4
 _ZN24CFieldGetoffPokemonState7func_v4EP13CFieldContext kind:function(arm,size=0x48) addr:0x020e1638
 _ZN24CFieldGetoffPokemonState7func_v3Ev kind:function(arm,size=0x4) addr:0x020e1680
-_ZN24CFieldGetoffPokemonStateD1Ev kind:function(arm,size=0x20) addr:0x020e1684
+_ZN24CFieldGetoffPokemonStateD1Ev kind:function(arm,size=0x20) addr:0x020e1684 weak
 _ZN25CFieldAuthoringEventState7func_v0EP13CFieldContext kind:function(arm,size=0x210) addr:0x020e16a4
 _ZN25CFieldAuthoringEventState4ProcEP13CFieldContexti kind:function(arm,size=0x13e0) addr:0x020e18b4
 _ZN11CFieldActor8func_v17Ei kind:function(arm,size=0xc) addr:0x020e2c94
@@ -297,7 +297,7 @@ _ZN17CFieldToSignState7func_v0EP13CFieldContext kind:function(arm,size=0xac) add
 _ZN17CFieldToSignState7func_v4EP13CFieldContext kind:function(arm,size=0x28) addr:0x020e30ec
 _ZN17CFieldToSignState4ProcEP13CFieldContexti kind:function(arm,size=0x39c) addr:0x020e3114
 _ZN17CFieldToSignState7func_v3Ev kind:function(arm,size=0x4) addr:0x020e34b0
-_ZN17CFieldToSignStateD1Ev kind:function(arm,size=0x20) addr:0x020e34b4
+_ZN17CFieldToSignStateD1Ev kind:function(arm,size=0x20) addr:0x020e34b4 weak
 _ZN18CFieldToTitleStateC1Ev kind:function(arm,size=0x10) addr:0x020e34d4
 _ZN18CFieldToTitleState7func_v0EP13CFieldContext kind:function(arm,size=0x9c) addr:0x020e34e4
 _ZN18CFieldToTitleState7func_v4EP13CFieldContext kind:function(arm,size=0x14) addr:0x020e3580
@@ -333,25 +333,25 @@ _ZN17CFieldChargeState7func_v0EP13CFieldContext kind:function(arm,size=0x190) ad
 _ZN17CFieldChargeState7func_v4EP13CFieldContext kind:function(arm,size=0xbc) addr:0x020e3b44
 _ZN17CFieldChargeState4ProcEP13CFieldContexti kind:function(arm,size=0x600) addr:0x020e3c00
 _ZN17CFieldChargeState7func_v3Ev kind:function(arm,size=0x4) addr:0x020e4200
-_ZN17CFieldChargeStateD1Ev kind:function(arm,size=0x20) addr:0x020e4204
+_ZN17CFieldChargeStateD1Ev kind:function(arm,size=0x20) addr:0x020e4204 weak
 _Z19func_ov002_020e4224i kind:function(arm,size=0x74) addr:0x020e4224
 _ZN19CFieldTeleportStateC1Ev kind:function(arm,size=0x3c) addr:0x020e4298
 _ZN19CFieldTeleportState7func_v0EP13CFieldContext kind:function(arm,size=0x1c8) addr:0x020e42d4
 _ZN19CFieldTeleportState7func_v4EP13CFieldContext kind:function(arm,size=0xe0) addr:0x020e449c
 _ZN19CFieldTeleportState4ProcEP13CFieldContexti kind:function(arm,size=0x11e0) addr:0x020e457c
 _ZN19CFieldTeleportState7func_v3Ev kind:function(arm,size=0x4) addr:0x020e575c
-_ZN19CFieldTeleportStateD1Ev kind:function(arm,size=0x20) addr:0x020e5760
+_ZN19CFieldTeleportStateD1Ev kind:function(arm,size=0x20) addr:0x020e5760 weak
 _ZN19CFieldPokePortStateC1Ev kind:function(arm,size=0x3c) addr:0x020e5780
 _ZN19CFieldPokePortState7func_v0EP13CFieldContext kind:function(arm,size=0x134) addr:0x020e57bc
 _ZN19CFieldPokePortState4ProcEP13CFieldContexti kind:function(arm,size=0x16a0) addr:0x020e58f0
 _ZN19CFieldPokePortState7func_v3Ev kind:function(arm,size=0x4) addr:0x020e6f90
 _ZN19CFieldPokePortState7func_v4EP13CFieldContext kind:function(arm,size=0x9c) addr:0x020e6f94
-_ZN19CFieldPokePortStateD1Ev kind:function(arm,size=0x20) addr:0x020e7030
+_ZN19CFieldPokePortStateD1Ev kind:function(arm,size=0x20) addr:0x020e7030 weak
 _ZN35CMultiPlayPartnerAddFieldPartyState7func_v0EP13CFieldContext kind:function(arm,size=0x158) addr:0x020e7050
 _ZN35CMultiPlayPartnerAddFieldPartyState4ProcEP13CFieldContexti kind:function(arm,size=0x18bc) addr:0x020e71a8
 _ZN35CMultiPlayPartnerAddFieldPartyState7func_v4EP13CFieldContext kind:function(arm,size=0x68) addr:0x020e8a64
 _ZN35CMultiPlayPartnerAddFieldPartyState7func_v3Ev kind:function(arm,size=0x4) addr:0x020e8acc
-_ZN35CMultiPlayPartnerAddFieldPartyStateD1Ev kind:function(arm,size=0x20) addr:0x020e8ad0
+_ZN35CMultiPlayPartnerAddFieldPartyStateD1Ev kind:function(arm,size=0x20) addr:0x020e8ad0 weak
 _ZN22CFieldPartyAbsorbStateC1Ev kind:function(arm,size=0x10) addr:0x020e8af0
 _ZN22CFieldPartyAbsorbState7func_v0EP13CFieldContext kind:function(arm,size=0xd0) addr:0x020e8b00
 _ZN22CFieldPartyAbsorbState4ProcEP13CFieldContexti kind:function(arm,size=0x90) addr:0x020e8bd0
@@ -420,7 +420,7 @@ _ZN17CFieldPartyManage19func_ov002_020eaec8EP11Unk020031acS1_iS1_i kind:function
 _ZN17CFieldPartyManage19func_ov002_020eb058Eii kind:function(arm,size=0x190) addr:0x020eb058
 _ZN17CFieldPartyManage19func_ov002_020eb1e8Ev kind:function(arm,size=0x204) addr:0x020eb1e8
 _ZN17CFieldPartyManage7func_v5EP6CActor kind:function(arm,size=0x2c) addr:0x020eb3ec
-_ZN17CFieldPartyManageD0Ev kind:function(arm,size=0x1c) addr:0x020eb418
+_ZN17CFieldPartyManageD0Ev kind:function(arm,size=0x1c) addr:0x020eb418 weak
 _ZN20CFieldPartyNpcManage7func_v8Ev kind:function(arm,size=0x20) addr:0x020eb434
 _ZN20CFieldPartyNpcManage19func_ov002_020eb454EP11Unk020031ac kind:function(arm,size=0xb4) addr:0x020eb454
 _ZN20CFieldPartyNpcManage7func_v6Ei kind:function(arm,size=0x64) addr:0x020eb508
@@ -429,7 +429,7 @@ _ZN20CFieldPartyNpcManage19func_ov002_020eb798EP14CFieldPartyNpc kind:function(a
 _ZN20CFieldPartyNpcManage19func_ov002_020eb80cEi kind:function(arm,size=0xd4) addr:0x020eb80c
 _ZN20CFieldPartyNpcManage19func_ov002_020eb8e0Ev kind:function(arm,size=0x78) addr:0x020eb8e0
 _ZN20CFieldPartyNpcManage19func_ov002_020eb958Ev kind:function(arm,size=0x78) addr:0x020eb958
-_ZN20CFieldPartyNpcManageD0Ev kind:function(arm,size=0x1c) addr:0x020eb9d0
+_ZN20CFieldPartyNpcManageD0Ev kind:function(arm,size=0x1c) addr:0x020eb9d0 weak
 _ZN14CFieldPartyNpcC1Ev kind:function(arm,size=0x5c) addr:0x020eb9ec
 _ZN14CFieldPartyNpc7func_v2Ei kind:function(arm,size=0x344) addr:0x020eba48
 _ZN9CFieldNpc7func_v7Ev kind:function(arm,size=0x58) addr:0x020ebd8c
@@ -525,8 +525,8 @@ _ZN18CFieldTargetObject19func_ov002_020ee93cEP13CFieldContext kind:function(arm,
 _ZN18CFieldTargetObject7func_v8Eiii kind:function(arm,size=0x140) addr:0x020eeb10
 _ZN18CFieldTargetObject7func_v9Eii kind:function(arm,size=0x140) addr:0x020eec50
 _ZN18CFieldTargetObject8func_v10EP11Unk020031ac kind:function(arm,size=0x140) addr:0x020eed90
-_ZN18CFieldTargetObjectD1Ev kind:function(arm,size=0x28) addr:0x020eeed0
-_ZN18CFieldTargetObjectD0Ev kind:function(arm,size=0x30) addr:0x020eeef8
+_ZN18CFieldTargetObjectD1Ev kind:function(arm,size=0x28) addr:0x020eeed0 weak
+_ZN18CFieldTargetObjectD0Ev kind:function(arm,size=0x30) addr:0x020eeef8 weak
 _ZN28CFieldTargetObjectSwitchOnceC1Ev kind:function(arm,size=0x38) addr:0x020eef28
 _ZN28CFieldTargetObjectSwitchOnce7func_v2Ei kind:function(arm,size=0x28) addr:0x020eef60
 _ZN28CFieldTargetObjectSwitchOnce8func_v30Ei kind:function(arm,size=0x48) addr:0x020eef88
@@ -664,8 +664,8 @@ _ZN28CFieldTargetObjectSuikunJumpD0Ev kind:function(arm,size=0x30) addr:0x020f1f
 _ZN26CFieldTargetObjectDropItem8func_v49EP13CFieldContexti kind:function(arm,size=0x228) addr:0x020f202c
 _ZN26CFieldTargetObjectDropItem8func_v50EP13CFieldContextii kind:function(arm,size=0x84) addr:0x020f2254
 _ZN26CFieldTargetObjectDropItem8func_v33Ei kind:function(arm,size=0xc4) addr:0x020f22d8
-_ZN26CFieldTargetObjectDropItemD1Ev kind:function(arm,size=0x28) addr:0x020f239c
-_ZN26CFieldTargetObjectDropItemD0Ev kind:function(arm,size=0x30) addr:0x020f23c4
+_ZN26CFieldTargetObjectDropItemD1Ev kind:function(arm,size=0x28) addr:0x020f239c weak
+_ZN26CFieldTargetObjectDropItemD0Ev kind:function(arm,size=0x30) addr:0x020f23c4 weak
 _ZN31CFieldTargetObjectSplinterFloorC1Ev kind:function(arm,size=0x38) addr:0x020f23f4
 _ZN31CFieldTargetObjectSplinterFloor7func_v2Ei kind:function(arm,size=0x28) addr:0x020f242c
 _ZN31CFieldTargetObjectSplinterFloor8func_v30Ei kind:function(arm,size=0x8) addr:0x020f2454
@@ -773,7 +773,7 @@ _ZN6CActor19func_ov002_020f5544Ev kind:function(arm,size=0x84) addr:0x020f5544
 _ZN29CFieldTargetObjectTreasureBox7func_v1EP13CFieldContextii kind:function(arm,size=0x8) addr:0x020f55c8
 _ZN29CFieldTargetObjectTreasureBoxD1Ev kind:function(arm,size=0x28) addr:0x020f55d0
 _ZN29CFieldTargetObjectTreasureBoxD0Ev kind:function(arm,size=0x30) addr:0x020f55f8
-_ZThn2032_N29CFieldTargetObjectTreasureBox7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x020f5628
+_ZThn2032_N29CFieldTargetObjectTreasureBox7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x020f5628 weak
 _ZN32CFieldTargetObjectTreasureEffectC1Ev kind:function(arm,size=0x38) addr:0x020f5638
 _ZN32CFieldTargetObjectTreasureEffect7func_v2Ei kind:function(arm,size=0x38) addr:0x020f5670
 _ZN32CFieldTargetObjectTreasureEffect8func_v30Ei kind:function(arm,size=0x8) addr:0x020f56a8
@@ -883,11 +883,11 @@ _ZN13CFieldPokemon8func_v10EP11Unk020031ac kind:function(arm,size=0xac) addr:0x0
 _ZN13CFieldPokemon19func_ov002_020fb074Ev kind:function(arm,size=0x48) addr:0x020fb074
 _ZN13CFieldPokemon8func_v23Ev kind:function(arm,size=0xc) addr:0x020fb0bc
 _ZN13CFieldPokemon8func_v36Ei kind:function(arm,size=0x8) addr:0x020fb0c8
-_ZThn468_N13CFieldPokemon7func_v0EP11CFieldActori kind:function(arm,size=0x10) addr:0x020fb0d0
-_ZThn2032_N13CFieldPokemon7func_v5EP13CFieldContextii kind:function(arm,size=0x10) addr:0x020fb0e0
-_ZThn2032_N13CFieldPokemon7func_v3EP13CFieldContextii kind:function(arm,size=0x10) addr:0x020fb0f0
-_ZThn2032_N13CFieldPokemon7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x020fb100
-_ZThn2032_N13CFieldPokemon7func_v0Eii kind:function(arm,size=0x10) addr:0x020fb110
+_ZThn468_N13CFieldPokemon7func_v0EP11CFieldActori kind:function(arm,size=0x10) addr:0x020fb0d0 weak
+_ZThn2032_N13CFieldPokemon7func_v5EP13CFieldContextii kind:function(arm,size=0x10) addr:0x020fb0e0 weak
+_ZThn2032_N13CFieldPokemon7func_v3EP13CFieldContextii kind:function(arm,size=0x10) addr:0x020fb0f0 weak
+_ZThn2032_N13CFieldPokemon7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x020fb100 weak
+_ZThn2032_N13CFieldPokemon7func_v0Eii kind:function(arm,size=0x10) addr:0x020fb110 weak
 _ZN17CFieldWildPokemonC2Ev kind:function(arm,size=0x5c) addr:0x020fb120
 _ZN17CFieldWildPokemonC1Ev kind:function(arm,size=0x5c) addr:0x020fb17c
 _ZN17CFieldWildPokemonD1Ev kind:function(arm,size=0x7c) addr:0x020fb1d8
@@ -962,14 +962,14 @@ _ZN25CFieldPokemonScriptManageC1Ev kind:function(arm,size=0x18) addr:0x020ffacc
 _ZN25CFieldPokemonScriptManageD1Ev kind:function(arm,size=0x20) addr:0x020ffae4
 _ZN25CFieldPokemonScriptManageD0Ev kind:function(arm,size=0x28) addr:0x020ffb04
 _ZN25CFieldPokemonScriptManage19func_ov002_020ffb2cEv kind:function(arm,size=0x84) addr:0x020ffb2c
-_ZN18UnkStruct_020ffbc8D1Ev kind:function(arm,size=0x18) addr:0x020ffbb0
+_ZN18UnkStruct_020ffbc8D1Ev kind:function(arm,size=0x18) addr:0x020ffbb0 weak
 _ZN18UnkStruct_020ffbc8C1Ev kind:function(arm,size=0x18) addr:0x020ffbc8
 _ZN25CFieldPokemonScriptManage19func_ov002_020ffbe0Ev kind:function(arm,size=0xa4) addr:0x020ffbe0
 _ZN25CFieldPokemonScriptManage19func_ov002_020ffc84Eii kind:function(arm,size=0xb8) addr:0x020ffc84
 _ZN25CFieldPokemonScriptManage19func_ov002_020ffd3cEi kind:function(arm,size=0x38) addr:0x020ffd3c
 _ZN23CFieldWildPokemonManage7func_v3Ev kind:function(arm,size=0x70) addr:0x020ffd74
-_ZN23CFieldWildPokemonManageD0Ev kind:function(arm,size=0x1c) addr:0x020ffde4
-_ZN23CFieldWildPokemonManageD1Ev kind:function(arm,size=0x14) addr:0x020ffe00
+_ZN23CFieldWildPokemonManageD0Ev kind:function(arm,size=0x1c) addr:0x020ffde4 weak
+_ZN23CFieldWildPokemonManageD1Ev kind:function(arm,size=0x14) addr:0x020ffe00 weak
 _ZN12CFieldPlayerC2Ev kind:function(arm,size=0xd0) addr:0x020ffe14
 _ZN12CFieldPlayerC1Ev kind:function(arm,size=0xd0) addr:0x020ffee4
 _ZN12CFieldPlayer7func_v2Ei kind:function(arm,size=0x1d4) addr:0x020fffb4
@@ -995,12 +995,12 @@ _ZN12CFieldPlayer19func_ov002_021010e4Ev kind:function(arm,size=0x118) addr:0x02
 _ZN12CFieldPlayer8func_v24Ev kind:function(arm,size=0x84) addr:0x021011fc
 _ZN12CFieldPlayer8func_v25Ev kind:function(arm,size=0x24) addr:0x02101280
 _ZN12CFieldPlayer19func_ov002_021012a4Ei kind:function(arm,size=0x10) addr:0x021012a4
-_ZN12CFieldPlayerD1Ev kind:function(arm,size=0x28) addr:0x021012b4
-_ZThn2032_N12CFieldPlayer7func_v5EP13CFieldContextii kind:function(arm,size=0x10) addr:0x021012dc
-_ZThn2032_N12CFieldPlayer7func_v3EP13CFieldContextii kind:function(arm,size=0x10) addr:0x021012ec
-_ZThn2032_N12CFieldPlayer7func_v2EP13CFieldContextii kind:function(arm,size=0x10) addr:0x021012fc
-_ZThn2032_N12CFieldPlayer7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x0210130c
-_ZThn2032_N12CFieldPlayer7func_v0Eii kind:function(arm,size=0x10) addr:0x0210131c
+_ZN12CFieldPlayerD1Ev kind:function(arm,size=0x28) addr:0x021012b4 weak
+_ZThn2032_N12CFieldPlayer7func_v5EP13CFieldContextii kind:function(arm,size=0x10) addr:0x021012dc weak
+_ZThn2032_N12CFieldPlayer7func_v3EP13CFieldContextii kind:function(arm,size=0x10) addr:0x021012ec weak
+_ZThn2032_N12CFieldPlayer7func_v2EP13CFieldContextii kind:function(arm,size=0x10) addr:0x021012fc weak
+_ZThn2032_N12CFieldPlayer7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x0210130c weak
+_ZThn2032_N12CFieldPlayer7func_v0Eii kind:function(arm,size=0x10) addr:0x0210131c weak
 _ZN19CFieldPlayerControl7func_v0Eii kind:function(arm,size=0xdc) addr:0x0210132c
 _ZN19CFieldPlayerControl7func_v1EP13CFieldContextii kind:function(arm,size=0x150) addr:0x02101408
 _ZN19CFieldPlayerControl7func_v2EP13CFieldContextii kind:function(arm,size=0xe8) addr:0x02101558
@@ -1037,16 +1037,16 @@ _ZN17CFieldPlayerGauge7func_v1EP13CFieldContextt kind:function(arm,size=0x164) a
 _ZN17CFieldPlayerGauge7func_v2EP13CFieldContextt kind:function(arm,size=0x8) addr:0x0210545c
 _ZN17CFieldPlayerGauge7func_v3EP13CFieldContextt kind:function(arm,size=0x8) addr:0x02105464
 _ZN17CFieldPlayerGauge7func_v4EP13CFieldContextt kind:function(arm,size=0x8) addr:0x0210546c
-_ZThn11716_N17CFieldPlayerGauge7func_v5EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02105474
-_ZThn11716_N17CFieldPlayerGauge7func_v3EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02105484
-_ZThn11716_N17CFieldPlayerGauge7func_v2EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02105494
-_ZThn11716_N17CFieldPlayerGauge7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x021054a4
-_ZThn11716_N17CFieldPlayerGauge7func_v0Eii kind:function(arm,size=0x10) addr:0x021054b4
-_ZThn11720_N17CFieldPlayerGauge7func_v4EP13CFieldContextt kind:function(arm,size=0x10) addr:0x021054c4
-_ZThn11720_N17CFieldPlayerGauge7func_v3EP13CFieldContextt kind:function(arm,size=0x10) addr:0x021054d4
-_ZThn11720_N17CFieldPlayerGauge7func_v2EP13CFieldContextt kind:function(arm,size=0x10) addr:0x021054e4
-_ZThn11720_N17CFieldPlayerGauge7func_v1EP13CFieldContextt kind:function(arm,size=0x10) addr:0x021054f4
-_ZThn11720_N17CFieldPlayerGauge7func_v0Et kind:function(arm,size=0x10) addr:0x02105504
+_ZThn11716_N17CFieldPlayerGauge7func_v5EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02105474 weak
+_ZThn11716_N17CFieldPlayerGauge7func_v3EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02105484 weak
+_ZThn11716_N17CFieldPlayerGauge7func_v2EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02105494 weak
+_ZThn11716_N17CFieldPlayerGauge7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x021054a4 weak
+_ZThn11716_N17CFieldPlayerGauge7func_v0Eii kind:function(arm,size=0x10) addr:0x021054b4 weak
+_ZThn11720_N17CFieldPlayerGauge7func_v4EP13CFieldContextt kind:function(arm,size=0x10) addr:0x021054c4 weak
+_ZThn11720_N17CFieldPlayerGauge7func_v3EP13CFieldContextt kind:function(arm,size=0x10) addr:0x021054d4 weak
+_ZThn11720_N17CFieldPlayerGauge7func_v2EP13CFieldContextt kind:function(arm,size=0x10) addr:0x021054e4 weak
+_ZThn11720_N17CFieldPlayerGauge7func_v1EP13CFieldContextt kind:function(arm,size=0x10) addr:0x021054f4 weak
+_ZThn11720_N17CFieldPlayerGauge7func_v0Et kind:function(arm,size=0x10) addr:0x02105504 weak
 _ZN17Unkov002_02105590C1Ev kind:function(arm,size=0x68) addr:0x02105514
 _ZN17Unkov002_02105590D1Ev kind:function(arm,size=0x14) addr:0x0210557c
 _Z19func_ov002_02105590P17Unkov002_02105590iP11Unk020031ac kind:function(arm,size=0x1cc) addr:0x02105590
@@ -1070,8 +1070,8 @@ _ZN18UnkStruct_02105a7419func_ov002_02105bc4Ev kind:function(arm,size=0x58) addr
 _ZN15CFieldNpcManage7func_v8Ev kind:function(arm,size=0x20) addr:0x02105c1c
 _ZN17CFieldActorManage19func_ov002_02105c3cEv kind:function(arm,size=0x70) addr:0x02105c3c
 _ZN17CFieldActorManage19func_ov002_02105cacEv kind:function(arm,size=0xdc) addr:0x02105cac
-_ZN15CFieldNpcManageD0Ev kind:function(arm,size=0x1c) addr:0x02105d88
-_ZN15CFieldNpcManageD1Ev kind:function(arm,size=0x14) addr:0x02105da4
+_ZN15CFieldNpcManageD0Ev kind:function(arm,size=0x1c) addr:0x02105d88 weak
+_ZN15CFieldNpcManageD1Ev kind:function(arm,size=0x14) addr:0x02105da4 weak
 _ZN9CFieldNpcC2Ev kind:function(arm,size=0xf4) addr:0x02105db8
 _ZN9CFieldNpcC1Ev kind:function(arm,size=0xf4) addr:0x02105eac
 _ZN9CFieldNpc7func_v4Ev kind:function(arm,size=0x64) addr:0x02105fa0
@@ -1083,9 +1083,9 @@ _ZN9CFieldNpc7func_v1EP13CFieldContextii kind:function(arm,size=0x178) addr:0x02
 _ZN9CFieldNpc7func_v3EP13CFieldContextii kind:function(arm,size=0x8) addr:0x021063cc
 _ZN9CFieldNpc7func_v5EP13CFieldContextii kind:function(arm,size=0x4) addr:0x021063d4
 _ZN9CFieldNpc19func_ov002_021063d8EP13CFieldContext kind:function(arm,size=0x124) addr:0x021063d8
-_ZN9CFieldNpcD0Ev kind:function(arm,size=0x30) addr:0x021064fc
-_ZN9CFieldNpcD1Ev kind:function(arm,size=0x28) addr:0x0210652c
-_ZThn2032_N9CFieldNpc7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02106554
+_ZN9CFieldNpcD0Ev kind:function(arm,size=0x30) addr:0x021064fc weak
+_ZN9CFieldNpcD1Ev kind:function(arm,size=0x28) addr:0x0210652c weak
+_ZThn2032_N9CFieldNpc7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02106554 weak
 _ZN11CFieldUpperC1Ev kind:function(arm,size=0x34) addr:0x02106564
 _ZN11CFieldUpperD1Ev kind:function(arm,size=0x4) addr:0x02106598
 _ZN11CFieldUpperD0Ev kind:function(arm,size=0x14) addr:0x0210659c
@@ -1094,27 +1094,27 @@ _ZN11CFieldUpper7func_v9Ev kind:function(arm,size=0x18) addr:0x021065b4
 _ZN11CFieldUpper7func_v3Ev kind:function(arm,size=0x8) addr:0x021065cc
 _ZN11CFieldUpper7func_v4Ev kind:function(arm,size=0x14) addr:0x021065d4
 _ZN11CFieldUpper19func_ov002_021065e8Ev kind:function(arm,size=0x54) addr:0x021065e8
-_ZN16CUpperScreenBase7func_v6Ev kind:function(arm,size=0x4) addr:0x0210663c
-_ZN16CUpperScreenBaseD0Ev kind:function(arm,size=0x14) addr:0x02106640
+_ZN16CUpperScreenBase7func_v6Ev kind:function(arm,size=0x4) addr:0x0210663c weak
+_ZN16CUpperScreenBaseD0Ev kind:function(arm,size=0x14) addr:0x02106640 weak
 _ZN11CFieldUpper19func_ov002_02106654Ei kind:function(arm,size=0xd4) addr:0x02106654
 _ZN11CFieldUpper7func_v5Ei kind:function(arm,size=0xac) addr:0x02106728
-_ZN16CUpperScreenBase7func_v7Ev kind:function(arm,size=0x8) addr:0x021067d4
+_ZN16CUpperScreenBase7func_v7Ev kind:function(arm,size=0x8) addr:0x021067d4 weak
 _ZN11CFieldUpper7func_v6Ev kind:function(arm,size=0x28) addr:0x021067dc
-_ZN16CUpperScreenBase7func_v8Ev kind:function(arm,size=0x4) addr:0x02106804
+_ZN16CUpperScreenBase7func_v8Ev kind:function(arm,size=0x4) addr:0x02106804 weak
 _ZN11CFieldUpper7func_v7Ev kind:function(arm,size=0x28) addr:0x02106808
-_ZN16CUpperScreenBase7func_v9Ev kind:function(arm,size=0x4) addr:0x02106830
+_ZN16CUpperScreenBase7func_v9Ev kind:function(arm,size=0x4) addr:0x02106830 weak
 _ZN11CFieldUpper7func_v8Ev kind:function(arm,size=0x28) addr:0x02106834
-_ZN16CUpperScreenBase8func_v10Ev kind:function(arm,size=0x4) addr:0x0210685c
+_ZN16CUpperScreenBase8func_v10Ev kind:function(arm,size=0x4) addr:0x0210685c weak
 _ZN11CFieldUpper19func_ov002_02106860Ev kind:function(arm,size=0x24) addr:0x02106860
 _ZN11CFieldUpper19func_ov002_02106884Ev kind:function(arm,size=0x24) addr:0x02106884
 _ZN11CFieldUpper19func_ov002_021068a8Eiiii kind:function(arm,size=0xc8) addr:0x021068a8
 _ZN11CFieldUpper19func_ov002_02106970Ei kind:function(arm,size=0x1e4) addr:0x02106970
-_ZN16CUpperScreenBase7func_v3Ev kind:function(arm,size=0x4) addr:0x02106b54
-_ZN16CUpperScreenBase8func_v12Ev kind:function(arm,size=0x4) addr:0x02106b58
-_ZN16CUpperScreenBase8func_v13Ev kind:function(arm,size=0x8) addr:0x02106b5c
-_ZN16CUpperScreenBase7func_v2Ev kind:function(arm,size=0x4) addr:0x02106b64
-_ZN16CUpperScreenBase7func_v4Ev kind:function(arm,size=0x4) addr:0x02106b68
-_ZN16CUpperScreenBase7func_v5Ev kind:function(arm,size=0x8) addr:0x02106b6c
+_ZN16CUpperScreenBase7func_v3Ev kind:function(arm,size=0x4) addr:0x02106b54 weak
+_ZN16CUpperScreenBase8func_v12Ev kind:function(arm,size=0x4) addr:0x02106b58 weak
+_ZN16CUpperScreenBase8func_v13Ev kind:function(arm,size=0x8) addr:0x02106b5c weak
+_ZN16CUpperScreenBase7func_v2Ev kind:function(arm,size=0x4) addr:0x02106b64 weak
+_ZN16CUpperScreenBase7func_v4Ev kind:function(arm,size=0x4) addr:0x02106b68 weak
+_ZN16CUpperScreenBase7func_v5Ev kind:function(arm,size=0x8) addr:0x02106b6c weak
 _ZN11CFieldUpper19func_ov002_02106b74Ev kind:function(arm,size=0x12c) addr:0x02106b74
 _ZN11CFieldUpper19func_ov002_02106ca0Ev kind:function(arm,size=0x24) addr:0x02106ca0
 _ZN17CFieldUpperNormalC1Ev kind:function(arm,size=0xc0) addr:0x02106cc4
@@ -1150,10 +1150,10 @@ _ZN17CFieldUpperNormal19func_ov002_02107e00Ei kind:function(arm,size=0xbc) addr:
 _ZN17CFieldUpperNormal19func_ov002_02107ebcEv kind:function(arm,size=0xa0) addr:0x02107ebc
 _ZN17CFieldUpperNormal19func_ov002_02107f5cEv kind:function(arm,size=0x228) addr:0x02107f5c
 _ZN17CFieldUpperNormal19func_ov002_02108184Ev kind:function(arm,size=0x3c) addr:0x02108184
-_ZN16CUpperScreenBase8func_v11Ev kind:function(arm,size=0x4) addr:0x021081c0
-_ZN22CUpperScreenBaseReloadD0Ev kind:function(arm,size=0x14) addr:0x021081c4
-_ZN22CUpperScreenBaseReloadD1Ev kind:function(arm,size=0x4) addr:0x021081d8
-_ZN16CUpperScreenBaseD1Ev kind:function(arm,size=0x4) addr:0x021081dc
+_ZN16CUpperScreenBase8func_v11Ev kind:function(arm,size=0x4) addr:0x021081c0 weak
+_ZN22CUpperScreenBaseReloadD0Ev kind:function(arm,size=0x14) addr:0x021081c4 weak
+_ZN22CUpperScreenBaseReloadD1Ev kind:function(arm,size=0x4) addr:0x021081d8 weak
+_ZN16CUpperScreenBaseD1Ev kind:function(arm,size=0x4) addr:0x021081dc weak
 _ZN17CFieldUpperSingleC1Ev kind:function(arm,size=0x38) addr:0x021081e0
 _ZN17CFieldUpperSingleD1Ev kind:function(arm,size=0x18) addr:0x02108218
 _ZN17CFieldUpperSingleD0Ev kind:function(arm,size=0x20) addr:0x02108230
@@ -1241,9 +1241,9 @@ _ZN12CCommuPlayer19func_ov002_0210ba04Ev kind:function(arm,size=0x10) addr:0x021
 _ZN12CCommuPlayer19func_ov002_0210ba14Ei kind:function(arm,size=0x60) addr:0x0210ba14
 _ZN12CCommuPlayer8func_v35Ev kind:function(arm,size=0x60) addr:0x0210ba74
 _ZN12CCommuPlayer7func_v1EP13CFieldContextii kind:function(arm,size=0x8) addr:0x0210bad4
-_ZN12CCommuPlayerD0Ev kind:function(arm,size=0x60) addr:0x0210badc
-_ZN12CCommuPlayerD1Ev kind:function(arm,size=0x58) addr:0x0210bb3c
-_ZThn2032_N12CCommuPlayer7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x0210bb94
+_ZN12CCommuPlayerD0Ev kind:function(arm,size=0x60) addr:0x0210badc weak
+_ZN12CCommuPlayerD1Ev kind:function(arm,size=0x58) addr:0x0210bb3c weak
+_ZThn2032_N12CCommuPlayer7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x0210bb94 weak
 _ZN16CCommuFieldStateC2Ev kind:function(arm,size=0x110) addr:0x0210bba4
 _ZN16CCommuFieldStateC1Ev kind:function(arm,size=0x110) addr:0x0210bcb4
 _ZN16CCommuFieldState4ProcEP13CFieldContexti kind:function(arm,size=0xd4) addr:0x0210bdc4
@@ -1251,7 +1251,7 @@ _ZN16CCommuFieldState7func_v2EP13CFieldContexti kind:function(arm,size=0x10) add
 _ZN13CCommuContext8func_v36Ei kind:function(arm,size=0xc) addr:0x0210bea8
 _ZN13CCommuContext8func_v38Ei kind:function(arm,size=0xc) addr:0x0210beb4
 _ZN16CCommuFieldState7func_v4EP13CFieldContext kind:function(arm,size=0x30) addr:0x0210bec0
-_ZN16CCommuFieldStateD1Ev kind:function(arm,size=0x4) addr:0x0210bef0
+_ZN16CCommuFieldStateD1Ev kind:function(arm,size=0x4) addr:0x0210bef0 weak
 _ZN13CCommuPokemon7func_v2Ei kind:function(arm,size=0x58) addr:0x0210bef4
 _ZN13CCommuPokemon8func_v35Ei kind:function(arm,size=0x4c) addr:0x0210bf4c
 _ZN13CCommuPokemon8func_v34EiiiiiP11Unk02010668i kind:function(arm,size=0xb0) addr:0x0210bf98
@@ -1269,9 +1269,9 @@ _ZN13CCommuPokemon8func_v63EP11Unk020031ac kind:function(arm,size=0x1c) addr:0x0
 _ZN13CCommuPokemon8func_v61Ei kind:function(arm,size=0x1c) addr:0x0210c204
 _ZN13CCommuPokemon8func_v64Ei kind:function(arm,size=0x1c) addr:0x0210c220
 _ZN13CCommuPokemon19func_ov002_0210c23cEv kind:function(arm,size=0x44) addr:0x0210c23c
-_ZN13CCommuPokemonD0Ev kind:function(arm,size=0x1c) addr:0x0210c280
-_ZN13CCommuPokemon8func_v39Ev kind:function(arm,size=0x4) addr:0x0210c29c
-_ZN13CCommuPokemonD1Ev kind:function(arm,size=0x14) addr:0x0210c2a0
+_ZN13CCommuPokemonD0Ev kind:function(arm,size=0x1c) addr:0x0210c280 weak
+_ZN13CCommuPokemon8func_v39Ev kind:function(arm,size=0x4) addr:0x0210c29c weak
+_ZN13CCommuPokemonD1Ev kind:function(arm,size=0x14) addr:0x0210c2a0 weak
 _ZN19CCommuPokemonManage7func_v9EiP17CCommuDataManager kind:function(arm,size=0x80) addr:0x0210c2b4
 _ZN19CCommuPokemonManage19func_ov002_0210c334Eii kind:function(arm,size=0x110) addr:0x0210c334
 _ZN19CCommuPokemonManage19func_ov002_0210c444Eii kind:function(arm,size=0xdc) addr:0x0210c444
@@ -1280,9 +1280,9 @@ _ZN19CCommuPokemonManage7func_v8Ev kind:function(arm,size=0x54) addr:0x0210c594
 _ZN19CCommuPokemonManage19func_ov002_0210c5e8EP17CCommuDataManagerP13CCommuPokemoni kind:function(arm,size=0x390) addr:0x0210c5e8
 _ZN19CCommuPokemonManage19func_ov002_0210c978EiP17CFieldWildPokemoni kind:function(arm,size=0x3d4) addr:0x0210c978
 _ZN19CCommuPokemonManage19func_ov002_0210cd4cEiP17CFieldWildPokemon kind:function(arm,size=0x10) addr:0x0210cd4c
-_ZN19CCommuPokemonManageD0Ev kind:function(arm,size=0x1c) addr:0x0210cd5c
-_ZN19CCommuPokemonManage7func_v6Ei kind:function(arm,size=0x4) addr:0x0210cd78
-_ZN19CCommuPokemonManageD1Ev kind:function(arm,size=0x14) addr:0x0210cd7c
+_ZN19CCommuPokemonManageD0Ev kind:function(arm,size=0x1c) addr:0x0210cd5c weak
+_ZN19CCommuPokemonManage7func_v6Ei kind:function(arm,size=0x4) addr:0x0210cd78 weak
+_ZN19CCommuPokemonManageD1Ev kind:function(arm,size=0x14) addr:0x0210cd7c weak
 _ZN13CCommuContextD1Ev kind:function(arm,size=0x21c) addr:0x0210cd90
 _ZN13CCommuContextD0Ev kind:function(arm,size=0x224) addr:0x0210cfac
 _ZN13CCommuContextD2Ev kind:function(arm,size=0x21c) addr:0x0210d1d0
@@ -1340,30 +1340,30 @@ _ZN19CCommuPlayerControl7func_v0Et kind:function(arm,size=0x10) addr:0x02110c10
 _ZN19CCommuPlayerControl7func_v1EP13CFieldContextt kind:function(arm,size=0x8) addr:0x02110c20
 _ZN19CCommuPlayerControl7func_v1EP13CFieldContextii kind:function(arm,size=0x8) addr:0x02110c28
 _ZN19CCommuPlayerControl7func_v3EP13CFieldContextii kind:function(arm,size=0x8) addr:0x02110c30
-_ZThn4_N19CCommuPlayerControl7func_v1EP13CFieldContextt kind:function(arm,size=0x10) addr:0x02110c38
-_ZThn4_N19CCommuPlayerControl7func_v0Et kind:function(arm,size=0x10) addr:0x02110c48
+_ZThn4_N19CCommuPlayerControl7func_v1EP13CFieldContextt kind:function(arm,size=0x10) addr:0x02110c38 weak
+_ZThn4_N19CCommuPlayerControl7func_v0Et kind:function(arm,size=0x10) addr:0x02110c48 weak
 _ZN23CCommuFieldMapJumpState7func_v0EP13CFieldContext kind:function(arm,size=0x1c) addr:0x02110c58
 _ZN23CCommuFieldMapJumpState4ProcEP13CFieldContexti kind:function(arm,size=0x29c) addr:0x02110c74
 _ZN23CCommuFieldMapJumpState7func_v4EP13CFieldContext kind:function(arm,size=0x38) addr:0x02110f10
 _ZN23CCommuFieldMapJumpState19func_ov002_02110f48Ev kind:function(arm,size=0x40) addr:0x02110f48
 _ZN23CCommuFieldMapJumpState7func_v3Ev kind:function(arm,size=0x4) addr:0x02110f88
-_ZN23CCommuFieldMapJumpStateD1Ev kind:function(arm,size=0x4) addr:0x02110f8c
+_ZN23CCommuFieldMapJumpStateD1Ev kind:function(arm,size=0x4) addr:0x02110f8c weak
 _ZN21CCommuFieldClearState7func_v0EP13CFieldContext kind:function(arm,size=0x44) addr:0x02110f90
 _ZN21CCommuFieldClearState4ProcEP13CFieldContexti kind:function(arm,size=0x26c) addr:0x02110fd4
 _ZN21CCommuFieldClearState7func_v4EP13CFieldContext kind:function(arm,size=0x24) addr:0x02111240
 _ZN21CCommuFieldClearState7func_v3Ev kind:function(arm,size=0x4) addr:0x02111264
-_ZN21CCommuFieldClearStateD1Ev kind:function(arm,size=0x4) addr:0x02111268
+_ZN21CCommuFieldClearStateD1Ev kind:function(arm,size=0x4) addr:0x02111268 weak
 _ZN24CCommuFieldGameOverState7func_v0EP13CFieldContext kind:function(arm,size=0x68) addr:0x0211126c
 _ZN24CCommuFieldGameOverState4ProcEP13CFieldContexti kind:function(arm,size=0x34c) addr:0x021112d4
 _ZN24CCommuFieldGameOverState7func_v4EP13CFieldContext kind:function(arm,size=0x24) addr:0x02111620
 _ZN24CCommuFieldGameOverState7func_v3Ev kind:function(arm,size=0x4) addr:0x02111644
-_ZN24CCommuFieldGameOverStateD1Ev kind:function(arm,size=0x4) addr:0x02111648
+_ZN24CCommuFieldGameOverStateD1Ev kind:function(arm,size=0x4) addr:0x02111648 weak
 _ZN25CCommuFieldToCaptureState7func_v0EP13CFieldContext kind:function(arm,size=0xc) addr:0x0211164c
 _ZN25CCommuFieldToCaptureState4ProcEP13CFieldContexti kind:function(arm,size=0x2d4) addr:0x02111658
 _ZN25CCommuFieldToCaptureState7func_v4EP13CFieldContext kind:function(arm,size=0x24) addr:0x0211192c
 _ZN25CCommuFieldToCaptureState19func_ov002_02111950Ev kind:function(arm,size=0x54) addr:0x02111950
 _ZN25CCommuFieldToCaptureState7func_v3Ev kind:function(arm,size=0x4) addr:0x021119a4
-_ZN25CCommuFieldToCaptureStateD1Ev kind:function(arm,size=0x4) addr:0x021119a8
+_ZN25CCommuFieldToCaptureStateD1Ev kind:function(arm,size=0x4) addr:0x021119a8 weak
 _ZN26CCommuFieldAreaChangeStateC1Ev kind:function(arm,size=0x34) addr:0x021119ac
 _ZN26CCommuFieldAreaChangeStateD1Ev kind:function(arm,size=0x20) addr:0x021119e0
 _ZN26CCommuFieldAreaChangeState7func_v0EP13CFieldContext kind:function(arm,size=0x1c) addr:0x02111a00
@@ -1372,10 +1372,10 @@ _ZN26CCommuFieldAreaChangeState4ProcEP13CFieldContexti kind:function(arm,size=0x
 _ZN26CCommuFieldAreaChangeState7func_v3Ev kind:function(arm,size=0x4) addr:0x02111b28
 _ZN21CCommuWarpPointManage7func_v8Ev kind:function(arm,size=0x20) addr:0x02111b2c
 _ZN15CCommuWarpPointC1Ev kind:function(arm,size=0x48) addr:0x02111b4c
-_ZN21CCommuWarpPointManageD0Ev kind:function(arm,size=0x1c) addr:0x02111b94
-_ZN21CCommuWarpPointManageD1Ev kind:function(arm,size=0x14) addr:0x02111bb0
-_ZN15CCommuWarpPointD1Ev kind:function(arm,size=0x28) addr:0x02111bc4
-_ZN15CCommuWarpPointD0Ev kind:function(arm,size=0x30) addr:0x02111bec
+_ZN21CCommuWarpPointManageD0Ev kind:function(arm,size=0x1c) addr:0x02111b94 weak
+_ZN21CCommuWarpPointManageD1Ev kind:function(arm,size=0x14) addr:0x02111bb0 weak
+_ZN15CCommuWarpPointD1Ev kind:function(arm,size=0x28) addr:0x02111bc4 weak
+_ZN15CCommuWarpPointD0Ev kind:function(arm,size=0x30) addr:0x02111bec weak
 _ZN27CCommuFieldTargetClearStateC1Ev kind:function(arm,size=0xd0) addr:0x02111c1c
 _ZN27CCommuFieldTargetClearState7func_v0EP13CFieldContext kind:function(arm,size=0x3c) addr:0x02111cec
 _ZN27CCommuFieldTargetClearState4ProcEP13CFieldContexti kind:function(arm,size=0x278) addr:0x02111d28
@@ -1402,7 +1402,7 @@ _ZN30CCommuFieldAuthoringEventState7func_v0EP13CFieldContext kind:function(arm,s
 _ZN30CCommuFieldAuthoringEventState4ProcEP13CFieldContexti kind:function(arm,size=0x50c) addr:0x02112670
 _ZN30CCommuFieldAuthoringEventState7func_v3Ev kind:function(arm,size=0x4) addr:0x02112b7c
 _ZN30CCommuFieldAuthoringEventState7func_v4EP13CFieldContext kind:function(arm,size=0x44) addr:0x02112b80
-_ZN30CCommuFieldAuthoringEventStateD1Ev kind:function(arm,size=0x4) addr:0x02112bc4
+_ZN30CCommuFieldAuthoringEventStateD1Ev kind:function(arm,size=0x4) addr:0x02112bc4 weak
 _ZN19CCommuTextPrimitiveC1Ev kind:function(arm,size=0x80) addr:0x02112bc8
 _ZN19CCommuTextPrimitiveD1Ev kind:function(arm,size=0x28) addr:0x02112c48
 _ZN19CCommuTextPrimitiveD0Ev kind:function(arm,size=0x30) addr:0x02112c70
@@ -1435,16 +1435,16 @@ _ZN22CCommuFieldPlayerGauge7func_v1EP13CFieldContextt kind:function(arm,size=0x7
 _ZN22CCommuFieldPlayerGauge7func_v2EP13CFieldContextt kind:function(arm,size=0x8) addr:0x02113a48
 _ZN22CCommuFieldPlayerGauge7func_v3EP13CFieldContextt kind:function(arm,size=0x8) addr:0x02113a50
 _ZN22CCommuFieldPlayerGauge7func_v4EP13CFieldContextt kind:function(arm,size=0x8) addr:0x02113a58
-_ZThn11716_N22CCommuFieldPlayerGauge7func_v5EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02113a60
-_ZThn11716_N22CCommuFieldPlayerGauge7func_v3EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02113a70
-_ZThn11716_N22CCommuFieldPlayerGauge7func_v2EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02113a80
-_ZThn11716_N22CCommuFieldPlayerGauge7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02113a90
-_ZThn11716_N22CCommuFieldPlayerGauge7func_v0Eii kind:function(arm,size=0x10) addr:0x02113aa0
-_ZThn11720_N22CCommuFieldPlayerGauge7func_v4EP13CFieldContextt kind:function(arm,size=0x10) addr:0x02113ab0
-_ZThn11720_N22CCommuFieldPlayerGauge7func_v3EP13CFieldContextt kind:function(arm,size=0x10) addr:0x02113ac0
-_ZThn11720_N22CCommuFieldPlayerGauge7func_v2EP13CFieldContextt kind:function(arm,size=0x10) addr:0x02113ad0
-_ZThn11720_N22CCommuFieldPlayerGauge7func_v1EP13CFieldContextt kind:function(arm,size=0x10) addr:0x02113ae0
-_ZThn11720_N22CCommuFieldPlayerGauge7func_v0Et kind:function(arm,size=0x10) addr:0x02113af0
+_ZThn11716_N22CCommuFieldPlayerGauge7func_v5EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02113a60 weak
+_ZThn11716_N22CCommuFieldPlayerGauge7func_v3EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02113a70 weak
+_ZThn11716_N22CCommuFieldPlayerGauge7func_v2EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02113a80 weak
+_ZThn11716_N22CCommuFieldPlayerGauge7func_v1EP13CFieldContextii kind:function(arm,size=0x10) addr:0x02113a90 weak
+_ZThn11716_N22CCommuFieldPlayerGauge7func_v0Eii kind:function(arm,size=0x10) addr:0x02113aa0 weak
+_ZThn11720_N22CCommuFieldPlayerGauge7func_v4EP13CFieldContextt kind:function(arm,size=0x10) addr:0x02113ab0 weak
+_ZThn11720_N22CCommuFieldPlayerGauge7func_v3EP13CFieldContextt kind:function(arm,size=0x10) addr:0x02113ac0 weak
+_ZThn11720_N22CCommuFieldPlayerGauge7func_v2EP13CFieldContextt kind:function(arm,size=0x10) addr:0x02113ad0 weak
+_ZThn11720_N22CCommuFieldPlayerGauge7func_v1EP13CFieldContextt kind:function(arm,size=0x10) addr:0x02113ae0 weak
+_ZThn11720_N22CCommuFieldPlayerGauge7func_v0Et kind:function(arm,size=0x10) addr:0x02113af0 weak
 _ZN17CCommuWaitingRoomC1Ev kind:function(arm,size=0x28) addr:0x02113b00
 _ZN17CCommuWaitingRoomD1Ev kind:function(arm,size=0x14) addr:0x02113b28
 _ZN17CCommuWaitingRoomD0Ev kind:function(arm,size=0x1c) addr:0x02113b3c
@@ -1486,7 +1486,7 @@ _ZN22CCommuWaitingRoomState19func_ov002_02116240Ei kind:function(arm,size=0x50) 
 _ZN22CCommuWaitingRoomState7func_v2EP13CFieldContexti kind:function(arm,size=0x4) addr:0x02116290
 _ZN22CCommuWaitingRoomState19func_ov002_02116294E11Unk020031acii kind:function(arm,size=0xc8) addr:0x02116294
 _ZN22CCommuWaitingRoomState19func_ov002_0211635cEP13CCommuContext kind:function(arm,size=0xb8) addr:0x0211635c
-_ZN22CCommuWaitingRoomStateD1Ev kind:function(arm,size=0x4) addr:0x02116414
+_ZN22CCommuWaitingRoomStateD1Ev kind:function(arm,size=0x4) addr:0x02116414 weak
 _ZN13CReleaseSceneC1Ev kind:function(arm,size=0xe8) addr:0x02116418
 _ZN13CReleaseSceneD1Ev kind:function(arm,size=0x3c) addr:0x02116500
 _ZN13CReleaseSceneD0Ev kind:function(arm,size=0x44) addr:0x0211653c
@@ -2083,98 +2083,98 @@ data_ov002_0211fbc4 kind:data(byte[5]) addr:0x0211fbc4 local
 @7642 kind:data(any) addr:0x0211fcec local
 @7667 kind:data(any) addr:0x0211fd0c local
 @7593 kind:data(any) addr:0x0211fd2c local
-__sinit_ov002_0211fd8c kind:function(arm,size=0x70) addr:0x0211fd8c
-__sinit_ov002_0211fdfc kind:function(arm,size=0x58) addr:0x0211fdfc
+__sinit_code_020dad98.cpp kind:function(arm,size=0x70) addr:0x0211fd8c local
+__sinit_code_020dae90.cpp kind:function(arm,size=0x58) addr:0x0211fdfc local
 __sinit_ov002_0211fe54 kind:function(arm,size=0x2c) addr:0x0211fe54
 __sinit_ov002_0211fe80 kind:function(arm,size=0x2c) addr:0x0211fe80
 __sinit_ov002_0211feac kind:function(arm,size=0x34) addr:0x0211feac
-__sinit_ov002_0211fee0 kind:function(arm,size=0x38) addr:0x0211fee0
-__sinit_ov002_0211ff18 kind:function(arm,size=0x60) addr:0x0211ff18
-__sinit_ov002_0211ff78 kind:function(arm,size=0x64) addr:0x0211ff78
+__sinit_code_020dfaa8.cpp kind:function(arm,size=0x38) addr:0x0211fee0 local
+__sinit_code_020dfef0.cpp kind:function(arm,size=0x60) addr:0x0211ff18 local
+__sinit_code_020e0920.cpp kind:function(arm,size=0x64) addr:0x0211ff78 local
 __sinit_ov002_0211ffdc kind:function(arm,size=0x60) addr:0x0211ffdc
-__sinit_ov002_0212003c kind:function(arm,size=0x2c) addr:0x0212003c
-__sinit_ov002_02120068 kind:function(arm,size=0x14) addr:0x02120068
-__sinit_ov002_0212007c kind:function(arm,size=0x14) addr:0x0212007c
-__sinit_ov002_02120090 kind:function(arm,size=0x14) addr:0x02120090
-__sinit_ov002_021200a4 kind:function(arm,size=0x14) addr:0x021200a4
+__sinit_code_020e3004.cpp kind:function(arm,size=0x2c) addr:0x0212003c local
+__sinit_code_020e34d4.cpp kind:function(arm,size=0x14) addr:0x02120068 local
+__sinit_code_020e35e4.cpp kind:function(arm,size=0x14) addr:0x0212007c local
+__sinit_code_020e36e8.cpp kind:function(arm,size=0x14) addr:0x02120090 local
+__sinit_code_020e3788.cpp kind:function(arm,size=0x14) addr:0x021200a4 local
 __sinit_ov002_021200b8 kind:function(arm,size=0x38) addr:0x021200b8
-__sinit_ov002_021200f0 kind:function(arm,size=0x14) addr:0x021200f0
-__sinit_ov002_02120104 kind:function(arm,size=0x2c) addr:0x02120104
-__sinit_ov002_02120130 kind:function(arm,size=0x2c) addr:0x02120130
-__sinit_ov002_0212015c kind:function(arm,size=0x2c) addr:0x0212015c
-__sinit_ov002_02120188 kind:function(arm,size=0x60) addr:0x02120188
-__sinit_ov002_021201e8 kind:function(arm,size=0x14) addr:0x021201e8
-__sinit_ov002_021201fc kind:function(arm,size=0x14) addr:0x021201fc
-__sinit_ov002_02120210 kind:function(arm,size=0x14) addr:0x02120210
-__sinit_ov002_02120224 kind:function(arm,size=0x58) addr:0x02120224
-__sinit_ov002_0212027c kind:function(arm,size=0x58) addr:0x0212027c
-__sinit_ov002_021202d4 kind:function(arm,size=0x2c) addr:0x021202d4
-__sinit_ov002_02120300 kind:function(arm,size=0x2c) addr:0x02120300
+__sinit_code_020e38b4.cpp kind:function(arm,size=0x14) addr:0x021200f0 local
+__sinit_code_020e3978.cpp kind:function(arm,size=0x2c) addr:0x02120104 local
+__sinit_code_020e4224.cpp kind:function(arm,size=0x2c) addr:0x02120130 local
+__sinit_code_020e5780.cpp kind:function(arm,size=0x2c) addr:0x0212015c local
+__sinit_code_020e7050.cpp kind:function(arm,size=0x60) addr:0x02120188 local
+__sinit_code_020e8af0.cpp kind:function(arm,size=0x14) addr:0x021201e8 local
+__sinit_code_020e8c68.cpp kind:function(arm,size=0x14) addr:0x021201fc local
+__sinit_code_020e8ef8.cpp kind:function(arm,size=0x14) addr:0x02120210 local
+__sinit_code_020ea760.cpp kind:function(arm,size=0x58) addr:0x02120224 local
+__sinit_code_020eb434.cpp kind:function(arm,size=0x58) addr:0x0212027c local
+__sinit_code_020ebfe0.cpp kind:function(arm,size=0x2c) addr:0x021202d4 local
+__sinit_code_020ecc38.cpp kind:function(arm,size=0x2c) addr:0x02120300 local
 __sinit_ov002_0212032c kind:function(arm,size=0x58) addr:0x0212032c
-__sinit_ov002_02120384 kind:function(arm,size=0x2c) addr:0x02120384
-__sinit_ov002_021203b0 kind:function(arm,size=0x58) addr:0x021203b0
-__sinit_ov002_02120408 kind:function(arm,size=0x2c) addr:0x02120408
-__sinit_ov002_02120434 kind:function(arm,size=0x58) addr:0x02120434
-__sinit_ov002_0212048c kind:function(arm,size=0x2c) addr:0x0212048c
-__sinit_ov002_021204b8 kind:function(arm,size=0x2c) addr:0x021204b8
-__sinit_ov002_021204e4 kind:function(arm,size=0x2c) addr:0x021204e4
-__sinit_ov002_02120510 kind:function(arm,size=0x58) addr:0x02120510
+__sinit_code_020f80d0.cpp kind:function(arm,size=0x2c) addr:0x02120384 local
+__sinit_code_020ffd74.cpp kind:function(arm,size=0x58) addr:0x021203b0 local
+__sinit_code_02105514.cpp kind:function(arm,size=0x2c) addr:0x02120408 local
+__sinit_code_02105bc4.cpp kind:function(arm,size=0x58) addr:0x02120434 local
+__sinit_code_02105db8.cpp kind:function(arm,size=0x2c) addr:0x0212048c local
+__sinit_code_021204b8.cpp kind:function(arm,size=0x2c) addr:0x021204b8 local
+__sinit_code_0210bb3c_ov002.cpp kind:function(arm,size=0x2c) addr:0x021204e4 local
+__sinit_code_0210c2b4.cpp kind:function(arm,size=0x58) addr:0x02120510 local
 __sinit_ov002_02120568 kind:function(arm,size=0x58) addr:0x02120568
-__sinit_ov002_021205c0 kind:function(arm,size=0x38) addr:0x021205c0
-__sinit_ov002_021205f8 kind:function(arm,size=0x38) addr:0x021205f8
-__sinit_ov002_02120630 kind:function(arm,size=0x38) addr:0x02120630
-__sinit_ov002_02120668 kind:function(arm,size=0x38) addr:0x02120668
+__sinit_code_02110c58.cpp kind:function(arm,size=0x38) addr:0x021205c0 local
+__sinit_code_02110f90.cpp kind:function(arm,size=0x38) addr:0x021205f8 local
+__sinit_code_0211126c.cpp kind:function(arm,size=0x38) addr:0x02120630 local
+__sinit_code_0211164c.cpp kind:function(arm,size=0x38) addr:0x02120668 local
 __sinit_ov002_021206a0 kind:function(arm,size=0x2c) addr:0x021206a0
-__sinit_ov002_021206cc kind:function(arm,size=0x58) addr:0x021206cc
+__sinit_code_02111b2c.cpp kind:function(arm,size=0x58) addr:0x021206cc local
 __sinit_ov002_02120724 kind:function(arm,size=0x2c) addr:0x02120724
-__sinit_ov002_02120750 kind:function(arm,size=0x38) addr:0x02120750
-__sinit_ov002_02120788 kind:function(arm,size=0x2c) addr:0x02120788
-.p__sinit_ov002_0211fd8c kind:data(word) addr:0x021207b4
-.p__sinit_ov002_0211fdfc kind:data(word) addr:0x021207b8
+__sinit_code_021125c8.cpp kind:function(arm,size=0x38) addr:0x02120750 local
+__sinit_code_02115a64.cpp kind:function(arm,size=0x2c) addr:0x02120788 local
+.p__sinit_code_020dad98.cpp kind:data(word) addr:0x021207b4 local
+.p__sinit_code_020dae90.cpp kind:data(word) addr:0x021207b8 local
 .p__sinit_ov002_0211fe54 kind:data(word) addr:0x021207bc
 .p__sinit_ov002_0211fe80 kind:data(word) addr:0x021207c0
 .p__sinit_ov002_0211feac kind:data(word) addr:0x021207c4
-.p__sinit_ov002_0211fee0 kind:data(word) addr:0x021207c8
-.p__sinit_ov002_0211ff18 kind:data(word) addr:0x021207cc
-.p__sinit_ov002_0211ff78 kind:data(word) addr:0x021207d0
+.p__sinit_code_020dfaa8.cpp kind:data(word) addr:0x021207c8 local
+.p__sinit_code_020dfef0.cpp kind:data(word) addr:0x021207cc local
+.p__sinit_code_020e0920.cpp kind:data(word) addr:0x021207d0 local
 .p__sinit_ov002_0211ffdc kind:data(word) addr:0x021207d4
-.p__sinit_ov002_0212003c kind:data(word) addr:0x021207d8
-.p__sinit_ov002_02120068 kind:data(word) addr:0x021207dc
-.p__sinit_ov002_0212007c kind:data(word) addr:0x021207e0
-.p__sinit_ov002_02120090 kind:data(word) addr:0x021207e4
-.p__sinit_ov002_021200a4 kind:data(word) addr:0x021207e8
+.p__sinit_code_020e3004.cpp kind:data(word) addr:0x021207d8 local
+.p__sinit_code_020e34d4.cpp kind:data(word) addr:0x021207dc local
+.p__sinit_code_020e35e4.cpp kind:data(word) addr:0x021207e0 local
+.p__sinit_code_020e36e8.cpp kind:data(word) addr:0x021207e4 local
+.p__sinit_code_020e3788.cpp kind:data(word) addr:0x021207e8 local
 .p__sinit_ov002_021200b8 kind:data(word) addr:0x021207ec
-.p__sinit_ov002_021200f0 kind:data(word) addr:0x021207f0
-.p__sinit_ov002_02120104 kind:data(word) addr:0x021207f4
-.p__sinit_ov002_02120130 kind:data(word) addr:0x021207f8
-.p__sinit_ov002_0212015c kind:data(word) addr:0x021207fc
-.p__sinit_ov002_02120188 kind:data(word) addr:0x02120800
-.p__sinit_ov002_021201e8 kind:data(word) addr:0x02120804
-.p__sinit_ov002_021201fc kind:data(word) addr:0x02120808
-.p__sinit_ov002_02120210 kind:data(word) addr:0x0212080c
-.p__sinit_ov002_02120224 kind:data(word) addr:0x02120810
-.p__sinit_ov002_0212027c kind:data(word) addr:0x02120814
-.p__sinit_ov002_021202d4 kind:data(word) addr:0x02120818
-.p__sinit_ov002_02120300 kind:data(word) addr:0x0212081c
+.p__sinit_code_020e38b4.cpp kind:data(word) addr:0x021207f0 local
+.p__sinit_code_020e3978.cpp kind:data(word) addr:0x021207f4 local
+.p__sinit_code_020e4224.cpp kind:data(word) addr:0x021207f8 local
+.p__sinit_code_020e5780.cpp kind:data(word) addr:0x021207fc local
+.p__sinit_code_020e7050.cpp kind:data(word) addr:0x02120800 local
+.p__sinit_code_020e8af0.cpp kind:data(word) addr:0x02120804 local
+.p__sinit_code_020e8c68.cpp kind:data(word) addr:0x02120808 local
+.p__sinit_code_020e8ef8.cpp kind:data(word) addr:0x0212080c local
+.p__sinit_code_020ea760.cpp kind:data(word) addr:0x02120810 local
+.p__sinit_code_020eb434.cpp kind:data(word) addr:0x02120814 local
+.p__sinit_code_020ebfe0.cpp kind:data(word) addr:0x02120818 local
+.p__sinit_code_020ecc38.cpp kind:data(word) addr:0x0212081c local
 .p__sinit_ov002_0212032c kind:data(word) addr:0x02120820
-.p__sinit_ov002_02120384 kind:data(word) addr:0x02120824
-.p__sinit_ov002_021203b0 kind:data(word) addr:0x02120828
-.p__sinit_ov002_02120408 kind:data(word) addr:0x0212082c
-.p__sinit_ov002_02120434 kind:data(word) addr:0x02120830
-.p__sinit_ov002_0212048c kind:data(word) addr:0x02120834
-.p__sinit_ov002_021204b8 kind:data(word) addr:0x02120838
-.p__sinit_ov002_021204e4 kind:data(word) addr:0x0212083c
-.p__sinit_ov002_02120510 kind:data(word) addr:0x02120840
+.p__sinit_code_020f80d0.cpp kind:data(word) addr:0x02120824 local
+.p__sinit_code_020ffd74.cpp kind:data(word) addr:0x02120828 local
+.p__sinit_code_02105514.cpp kind:data(word) addr:0x0212082c local
+.p__sinit_code_02105bc4.cpp kind:data(word) addr:0x02120830 local
+.p__sinit_code_02105db8.cpp kind:data(word) addr:0x02120834 local
+.p__sinit_code_021204b8.cpp kind:data(word) addr:0x02120838 local
+.p__sinit_code_0210bb3c_ov002.cpp kind:data(word) addr:0x0212083c local
+.p__sinit_code_0210c2b4.cpp kind:data(word) addr:0x02120840 local
 .p__sinit_ov002_02120568 kind:data(word) addr:0x02120844
-.p__sinit_ov002_021205c0 kind:data(word) addr:0x02120848
-.p__sinit_ov002_021205f8 kind:data(word) addr:0x0212084c
-.p__sinit_ov002_02120630 kind:data(word) addr:0x02120850
-.p__sinit_ov002_02120668 kind:data(word) addr:0x02120854
+.p__sinit_code_02110c58.cpp kind:data(word) addr:0x02120848 local
+.p__sinit_code_02110f90.cpp kind:data(word) addr:0x0212084c local
+.p__sinit_code_0211126c.cpp kind:data(word) addr:0x02120850 local
+.p__sinit_code_0211164c.cpp kind:data(word) addr:0x02120854 local
 .p__sinit_ov002_021206a0 kind:data(word) addr:0x02120858
-.p__sinit_ov002_021206cc kind:data(word) addr:0x0212085c
+.p__sinit_code_02111b2c.cpp kind:data(word) addr:0x0212085c local
 .p__sinit_ov002_02120724 kind:data(word) addr:0x02120860
-.p__sinit_ov002_02120750 kind:data(word) addr:0x02120864
-.p__sinit_ov002_02120788 kind:data(word) addr:0x02120868
+.p__sinit_code_021125c8.cpp kind:data(word) addr:0x02120864 local
+.p__sinit_code_02115a64.cpp kind:data(word) addr:0x02120868 local
 __FUNCTION__$6755 kind:data(byte[9]) addr:0x02120880 local
 _ZTI11CFieldScene kind:data(any) addr:0x0212088c weak
 __FUNCTION__$6596 kind:data(byte[13]) addr:0x02120898 local
@@ -2275,17 +2275,17 @@ _ZTV25CFieldAuthoringEventState kind:data(any) addr:0x02121168
 _ZTI17CFieldToSignState kind:data(any) addr:0x021211b0 weak
 _ZTS17CFieldToSignState kind:data(any) addr:0x021211bc weak
 _ZTV17CFieldToSignState kind:data(any) addr:0x021211d0
-_ZTI18CFieldToTitleState kind:data(any) addr:0x021211f0
-_ZTS18CFieldToTitleState kind:data(byte[21]) addr:0x021211fc
+_ZTI18CFieldToTitleState kind:data(any) addr:0x021211f0 weak
+_ZTS18CFieldToTitleState kind:data(byte[21]) addr:0x021211fc weak
 _ZTV18CFieldToTitleState kind:data(any) addr:0x02121214
-_ZTI15CFieldMenuState kind:data(any) addr:0x02121234
-_ZTS15CFieldMenuState kind:data(byte[18]) addr:0x02121240
+_ZTI15CFieldMenuState kind:data(any) addr:0x02121234 weak
+_ZTS15CFieldMenuState kind:data(byte[18]) addr:0x02121240 weak
 _ZTV15CFieldMenuState kind:data(any) addr:0x02121254
-_ZTI20CFieldToFreeSkyState kind:data(any) addr:0x02121274
-_ZTS20CFieldToFreeSkyState kind:data(byte[23]) addr:0x02121280
+_ZTI20CFieldToFreeSkyState kind:data(any) addr:0x02121274 weak
+_ZTS20CFieldToFreeSkyState kind:data(byte[23]) addr:0x02121280 weak
 _ZTV20CFieldToFreeSkyState kind:data(any) addr:0x02121298
-_ZTI21CFieldToEventSkyState kind:data(any) addr:0x021212b8
-_ZTS21CFieldToEventSkyState kind:data(any) addr:0x021212c4
+_ZTI21CFieldToEventSkyState kind:data(any) addr:0x021212b8 weak
+_ZTS21CFieldToEventSkyState kind:data(any) addr:0x021212c4 weak
 _ZTV21CFieldToEventSkyState kind:data(any) addr:0x021212dc
 __FUNCTION__$6045 kind:data(byte[5]) addr:0x021212fc local
 _ZTI22CFieldChapterJumpState kind:data(any) addr:0x02121304 weak
@@ -2293,8 +2293,8 @@ _ZTS22CFieldChapterJumpState kind:data(byte[25]) addr:0x02121310 weak
 _ZTV22CFieldChapterJumpState kind:data(any) addr:0x0212132c
 @6067 kind:data(byte[26]) addr:0x0212134c local
 @6068 kind:data(any) addr:0x02121368 local
-_ZTI18CFieldRestartState kind:data(any) addr:0x02121374
-_ZTS18CFieldRestartState kind:data(byte[21]) addr:0x02121380
+_ZTI18CFieldRestartState kind:data(any) addr:0x02121374 weak
+_ZTS18CFieldRestartState kind:data(byte[21]) addr:0x02121380 weak
 _ZTV18CFieldRestartState kind:data(any) addr:0x02121398
 _ZTI17CFieldChargeState kind:data(any) addr:0x021213b8 weak
 _ZTS17CFieldChargeState kind:data(any) addr:0x021213c4 weak
@@ -2313,11 +2313,11 @@ _ZTV19CFieldPokePortState kind:data(any) addr:0x021214c4
 _ZTI35CMultiPlayPartnerAddFieldPartyState kind:data(any) addr:0x021214fc weak
 _ZTV35CMultiPlayPartnerAddFieldPartyState kind:data(any) addr:0x02121508
 _ZTS35CMultiPlayPartnerAddFieldPartyState kind:data(byte[38]) addr:0x02121528 weak
-_ZTI22CFieldPartyAbsorbState kind:data(any) addr:0x02121550
-_ZTS22CFieldPartyAbsorbState kind:data(byte[25]) addr:0x0212155c
+_ZTI22CFieldPartyAbsorbState kind:data(any) addr:0x02121550 weak
+_ZTS22CFieldPartyAbsorbState kind:data(byte[25]) addr:0x0212155c weak
 _ZTV22CFieldPartyAbsorbState kind:data(any) addr:0x02121578
-_ZTI21CFieldToGameOverState kind:data(any) addr:0x02121598
-_ZTS21CFieldToGameOverState kind:data(any) addr:0x021215a4
+_ZTI21CFieldToGameOverState kind:data(any) addr:0x02121598 weak
+_ZTS21CFieldToGameOverState kind:data(any) addr:0x021215a4 weak
 _ZTV21CFieldToGameOverState kind:data(any) addr:0x021215bc
 @5647 kind:data(byte[13]) addr:0x021215dc local
 @5648 kind:data(byte[10]) addr:0x021215ec local
@@ -2368,23 +2368,23 @@ _ZTV28CFieldTargetObjectDropItem3P kind:data(any) addr:0x02121b80 weak
 _ZTV28CFieldTargetObjectDropItem1P kind:data(any) addr:0x02121c80 weak
 _ZTV18CFieldTargetObject kind:data(any) addr:0x02121d80
 @6320 kind:data(byte[10]) addr:0x02121e80 local
-_ZTI28CFieldTargetObjectSwitchOnce kind:data(any) addr:0x02121e8c
-_ZTS28CFieldTargetObjectSwitchOnce kind:data(byte[31]) addr:0x02121ea4
+_ZTI28CFieldTargetObjectSwitchOnce kind:data(any) addr:0x02121e8c weak
+_ZTS28CFieldTargetObjectSwitchOnce kind:data(byte[31]) addr:0x02121ea4 weak
 _ZTV28CFieldTargetObjectSwitchOnce kind:data(any) addr:0x02121ec4
-_ZTI29CFieldTargetObjectSwitchPress kind:data(any) addr:0x02121fc4
-_ZTS29CFieldTargetObjectSwitchPress kind:data(any) addr:0x02121fdc
+_ZTI29CFieldTargetObjectSwitchPress kind:data(any) addr:0x02121fc4 weak
+_ZTS29CFieldTargetObjectSwitchPress kind:data(any) addr:0x02121fdc weak
 _ZTV29CFieldTargetObjectSwitchPress kind:data(any) addr:0x02121ffc
-_ZTI39CFieldTargetObjectDoorCoupledWithSwitch kind:data(any) addr:0x021220fc
-_ZTS39CFieldTargetObjectDoorCoupledWithSwitch kind:data(byte[42]) addr:0x02122114
+_ZTI39CFieldTargetObjectDoorCoupledWithSwitch kind:data(any) addr:0x021220fc weak
+_ZTS39CFieldTargetObjectDoorCoupledWithSwitch kind:data(byte[42]) addr:0x02122114 weak
 _ZTV39CFieldTargetObjectDoorCoupledWithSwitch kind:data(any) addr:0x02122140
-_ZTI26CFieldTargetObjectBossZone kind:data(any) addr:0x02122240
-_ZTS26CFieldTargetObjectBossZone kind:data(byte[29]) addr:0x02122258
+_ZTI26CFieldTargetObjectBossZone kind:data(any) addr:0x02122240 weak
+_ZTS26CFieldTargetObjectBossZone kind:data(byte[29]) addr:0x02122258 weak
 _ZTV26CFieldTargetObjectBossZone kind:data(any) addr:0x02122278
-_ZTI28CFieldTargetObjectThunderBar kind:data(any) addr:0x02122378
-_ZTS28CFieldTargetObjectThunderBar kind:data(byte[31]) addr:0x02122390
+_ZTI28CFieldTargetObjectThunderBar kind:data(any) addr:0x02122378 weak
+_ZTS28CFieldTargetObjectThunderBar kind:data(byte[31]) addr:0x02122390 weak
 _ZTV28CFieldTargetObjectThunderBar kind:data(any) addr:0x021223b0
-_ZTI22CFieldTargetObjectMine kind:data(any) addr:0x021224b0
-_ZTS22CFieldTargetObjectMine kind:data(byte[25]) addr:0x021224c8
+_ZTI22CFieldTargetObjectMine kind:data(any) addr:0x021224b0 weak
+_ZTS22CFieldTargetObjectMine kind:data(byte[25]) addr:0x021224c8 weak
 _ZTV22CFieldTargetObjectMine kind:data(any) addr:0x021224e4
 _ZTI32CFieldTargetObjectFallRockPlayer kind:data(any) addr:0x021225e4
 _ZTI32CFieldTargetObjectFallRockGround kind:data(any) addr:0x021225f0
@@ -2404,38 +2404,38 @@ _ZTS35CFieldTargetObjectStayRockExplosion kind:data(byte[38]) addr:0x021229e8
 _ZTV26CFieldTargetObjectStayRock kind:data(any) addr:0x02122a10
 _ZTV35CFieldTargetObjectStayRockExplosion kind:data(any) addr:0x02122b10
 _ZTV35CFieldTargetObjectStayRockForAction kind:data(any) addr:0x02122c10
-_ZTI30CFieldTargetObjectClumbleFloor kind:data(any) addr:0x02122d10
-_ZTS30CFieldTargetObjectClumbleFloor kind:data(byte[33]) addr:0x02122d28
+_ZTI30CFieldTargetObjectClumbleFloor kind:data(any) addr:0x02122d10 weak
+_ZTS30CFieldTargetObjectClumbleFloor kind:data(byte[33]) addr:0x02122d28 weak
 _ZTV30CFieldTargetObjectClumbleFloor kind:data(any) addr:0x02122d4c
 @5878 kind:data(byte[19]) addr:0x02122e4c local
-_ZTI28CFieldTargetObjectPokeSwitch kind:data(any) addr:0x02122e60
-_ZTS28CFieldTargetObjectPokeSwitch kind:data(byte[31]) addr:0x02122e78
+_ZTI28CFieldTargetObjectPokeSwitch kind:data(any) addr:0x02122e60 weak
+_ZTS28CFieldTargetObjectPokeSwitch kind:data(byte[31]) addr:0x02122e78 weak
 _ZTV28CFieldTargetObjectPokeSwitch kind:data(any) addr:0x02122e98
-_ZTI28CFieldTargetObjectSuikunJump kind:data(any) addr:0x02122f98
-_ZTI28CFieldTargetObjectRaikouJump kind:data(any) addr:0x02122fa4
-_ZTS28CFieldTargetObjectSuikunJump kind:data(byte[31]) addr:0x02122fb0
-_ZTS28CFieldTargetObjectRaikouJump kind:data(byte[31]) addr:0x02122fd0
+_ZTI28CFieldTargetObjectSuikunJump kind:data(any) addr:0x02122f98 weak
+_ZTI28CFieldTargetObjectRaikouJump kind:data(any) addr:0x02122fa4 weak
+_ZTS28CFieldTargetObjectSuikunJump kind:data(byte[31]) addr:0x02122fb0 weak
+_ZTS28CFieldTargetObjectRaikouJump kind:data(byte[31]) addr:0x02122fd0 weak
 _ZTV28CFieldTargetObjectRaikouJump kind:data(any) addr:0x02122ff0
 _ZTV28CFieldTargetObjectSuikunJump kind:data(any) addr:0x021230f0
 _ZTV26CFieldTargetObjectDropItem kind:data(any) addr:0x021231f0
-_ZTI31CFieldTargetObjectSplinterFloor kind:data(any) addr:0x021232f0
-_ZTS31CFieldTargetObjectSplinterFloor kind:data(byte[34]) addr:0x021232fc
+_ZTI31CFieldTargetObjectSplinterFloor kind:data(any) addr:0x021232f0 weak
+_ZTS31CFieldTargetObjectSplinterFloor kind:data(byte[34]) addr:0x021232fc weak
 _ZTV31CFieldTargetObjectSplinterFloor kind:data(any) addr:0x02123320
-_ZTI29CFieldTargetObjectFlyingPlate kind:data(any) addr:0x02123420
-_ZTS29CFieldTargetObjectFlyingPlate kind:data(any) addr:0x0212342c
+_ZTI29CFieldTargetObjectFlyingPlate kind:data(any) addr:0x02123420 weak
+_ZTS29CFieldTargetObjectFlyingPlate kind:data(any) addr:0x0212342c weak
 _ZTV29CFieldTargetObjectFlyingPlate kind:data(any) addr:0x0212344c
-_ZTI27CFieldTargetObjectFallFloor kind:data(any) addr:0x0212354c
-_ZTS27CFieldTargetObjectFallFloor kind:data(byte[30]) addr:0x02123558
+_ZTI27CFieldTargetObjectFallFloor kind:data(any) addr:0x0212354c weak
+_ZTS27CFieldTargetObjectFallFloor kind:data(byte[30]) addr:0x02123558 weak
 _ZTV27CFieldTargetObjectFallFloor kind:data(any) addr:0x02123578
 @5701 kind:data(byte[19]) addr:0x02123678 local
-_ZTI31CFieldTargetObjectElectricFloor kind:data(any) addr:0x0212368c
-_ZTS31CFieldTargetObjectElectricFloor kind:data(byte[34]) addr:0x02123698
+_ZTI31CFieldTargetObjectElectricFloor kind:data(any) addr:0x0212368c weak
+_ZTS31CFieldTargetObjectElectricFloor kind:data(byte[34]) addr:0x02123698 weak
 _ZTV31CFieldTargetObjectElectricFloor kind:data(any) addr:0x021236bc
-_ZTI27CFieldTargetObjectThrowRock kind:data(any) addr:0x021237bc
-_ZTS27CFieldTargetObjectThrowRock kind:data(byte[30]) addr:0x021237c8
+_ZTI27CFieldTargetObjectThrowRock kind:data(any) addr:0x021237bc weak
+_ZTS27CFieldTargetObjectThrowRock kind:data(byte[30]) addr:0x021237c8 weak
 _ZTV27CFieldTargetObjectThrowRock kind:data(any) addr:0x021237e8
-_ZTI28CFieldTargetObjectMagmaFloor kind:data(any) addr:0x021238e8
-_ZTS28CFieldTargetObjectMagmaFloor kind:data(byte[31]) addr:0x021238f4
+_ZTI28CFieldTargetObjectMagmaFloor kind:data(any) addr:0x021238e8 weak
+_ZTS28CFieldTargetObjectMagmaFloor kind:data(byte[31]) addr:0x021238f4 weak
 _ZTV28CFieldTargetObjectMagmaFloor kind:data(any) addr:0x02123914
 _ZTI23CFieldTargetObjectSpout kind:data(any) addr:0x02123a14 weak
 _ZTS23CFieldTargetObjectSpout kind:data(byte[26]) addr:0x02123a20 weak
@@ -2447,11 +2447,11 @@ _ZTI32CFieldTargetObjectTreasureEffect kind:data(any) addr:0x02123c78 weak
 data_ov002_02123c90 kind:data(any) addr:0x02123c90
 _ZTS32CFieldTargetObjectTreasureEffect kind:data(byte[35]) addr:0x02123cac weak
 _ZTV32CFieldTargetObjectTreasureEffect kind:data(any) addr:0x02123cd0
-_ZTI28CFieldTargetObjectFallIcicle kind:data(any) addr:0x02123dd0
-_ZTS28CFieldTargetObjectFallIcicle kind:data(byte[31]) addr:0x02123de8
+_ZTI28CFieldTargetObjectFallIcicle kind:data(any) addr:0x02123dd0 weak
+_ZTS28CFieldTargetObjectFallIcicle kind:data(byte[31]) addr:0x02123de8 weak
 _ZTV28CFieldTargetObjectFallIcicle kind:data(any) addr:0x02123e08
-_ZTI30CFieldTargetObjectFallVertical kind:data(any) addr:0x02123f08
-_ZTS30CFieldTargetObjectFallVertical kind:data(byte[33]) addr:0x02123f20
+_ZTI30CFieldTargetObjectFallVertical kind:data(any) addr:0x02123f08 weak
+_ZTS30CFieldTargetObjectFallVertical kind:data(byte[33]) addr:0x02123f20 weak
 _ZTV30CFieldTargetObjectFallVertical kind:data(any) addr:0x02123f44
 _ZTV23IFieldCollisionListener kind:data(any) addr:0x02124044 weak
 _ZTV11CFieldActor kind:data(any) addr:0x02124050
@@ -2498,8 +2498,8 @@ _ZTS15CFieldNpcManage kind:data(byte[18]) addr:0x02124658 weak
 _ZTV15CFieldNpcManage kind:data(any) addr:0x0212466c
 _ZTV9CFieldNpc kind:data(any) addr:0x02124698
 @7798 kind:data(byte[10]) addr:0x02124744 local
-_ZTI11CFieldUpper kind:data(any) addr:0x02124750
-_ZTS11CFieldUpper kind:data(byte[14]) addr:0x02124758
+_ZTI11CFieldUpper kind:data(any) addr:0x02124750 weak
+_ZTS11CFieldUpper kind:data(byte[14]) addr:0x02124758 weak
 _ZTV11CFieldUpper kind:data(any) addr:0x02124768
 @8017 kind:data(byte[23]) addr:0x02124798 local
 @8018 kind:data(byte[1]) addr:0x021247b0 local
@@ -2507,17 +2507,17 @@ data_ov002_021247b4 kind:data(any) addr:0x021247b4
 data_ov002_021247bc$7729 kind:data(any) addr:0x021247bc local
 data_ov002_021247d8$7728 kind:data(any) addr:0x021247d8 local
 data_ov002_021247f4$7848 kind:data(any) addr:0x021247f4 local
-_ZTI16CUpperScreenBase kind:data(any) addr:0x021249e4
-_ZTI17CFieldUpperNormal kind:data(any) addr:0x021249ec
-_ZTI22CUpperScreenBaseReload kind:data(any) addr:0x021249f8
-_ZTS16CUpperScreenBase kind:data(byte[19]) addr:0x02124a04
-_ZTS17CFieldUpperNormal kind:data(any) addr:0x02124a18
-_ZTS22CUpperScreenBaseReload kind:data(byte[25]) addr:0x02124a2c
-_ZTV22CUpperScreenBaseReload kind:data(any) addr:0x02124a48
-_ZTV16CUpperScreenBase kind:data(any) addr:0x02124a88
+_ZTI16CUpperScreenBase kind:data(any) addr:0x021249e4 weak
+_ZTI17CFieldUpperNormal kind:data(any) addr:0x021249ec weak
+_ZTI22CUpperScreenBaseReload kind:data(any) addr:0x021249f8 weak
+_ZTS16CUpperScreenBase kind:data(byte[19]) addr:0x02124a04 weak
+_ZTS17CFieldUpperNormal kind:data(any) addr:0x02124a18 weak
+_ZTS22CUpperScreenBaseReload kind:data(byte[25]) addr:0x02124a2c weak
+_ZTV22CUpperScreenBaseReload kind:data(any) addr:0x02124a48 weak
+_ZTV16CUpperScreenBase kind:data(any) addr:0x02124a88 weak
 _ZTV17CFieldUpperNormal kind:data(any) addr:0x02124ac8
-_ZTI17CFieldUpperSingle kind:data(any) addr:0x02124b20
-_ZTS17CFieldUpperSingle kind:data(any) addr:0x02124b2c
+_ZTI17CFieldUpperSingle kind:data(any) addr:0x02124b20 weak
+_ZTS17CFieldUpperSingle kind:data(any) addr:0x02124b2c weak
 _ZTV17CFieldUpperSingle kind:data(any) addr:0x02124b40
 _ZTI18CFieldUpperPokemon kind:data(any) addr:0x02124b80 weak
 _ZTS18CFieldUpperPokemon kind:data(byte[21]) addr:0x02124b8c weak
@@ -2533,8 +2533,8 @@ _ZTS11CCommuField kind:data(byte[14]) addr:0x02124cb0 weak
 __FUNCTION__$6833 kind:data(any) addr:0x02124cc0 local
 _ZTV11CCommuField kind:data(any) addr:0x02124cd0
 @7058 kind:data(byte[15]) addr:0x02124d14 local
-_ZTI12CCommuPlayer kind:data(any) addr:0x02124d24
-_ZTS12CCommuPlayer kind:data(byte[15]) addr:0x02124d30
+_ZTI12CCommuPlayer kind:data(any) addr:0x02124d24 weak
+_ZTS12CCommuPlayer kind:data(byte[15]) addr:0x02124d30 weak
 _ZTV12CCommuPlayer kind:data(any) addr:0x02124d40
 _ZTI16CCommuFieldState kind:data(any) addr:0x02124dfc weak
 _ZTS16CCommuFieldState kind:data(byte[19]) addr:0x02124e08 weak
@@ -2553,8 +2553,8 @@ _ZTV13CCommuContext kind:data(any) addr:0x02124fd4
 _ZTI18CCommuPlayerManage kind:data(any) addr:0x0212509c weak
 _ZTS18CCommuPlayerManage kind:data(byte[21]) addr:0x021250a8 weak
 _ZTV18CCommuPlayerManage kind:data(any) addr:0x021250c0
-_ZTI19CCommuPlayerControl kind:data(any) addr:0x021250f0
-_ZTS19CCommuPlayerControl kind:data(byte[22]) addr:0x021250fc
+_ZTI19CCommuPlayerControl kind:data(any) addr:0x021250f0 weak
+_ZTS19CCommuPlayerControl kind:data(byte[22]) addr:0x021250fc weak
 _ZTV19CCommuPlayerControl kind:data(any) addr:0x02125114
 __FUNCTION__$6610 kind:data(byte[5]) addr:0x02125160 local
 _ZTI23CCommuFieldMapJumpState kind:data(any) addr:0x02125168 weak
@@ -2582,8 +2582,8 @@ _ZTV15CCommuWarpPoint kind:data(any) addr:0x0212535c weak
 _ZTS27CCommuFieldTargetClearState kind:data(byte[30]) addr:0x021253d8 weak
 _ZTI27CCommuFieldTargetClearState kind:data(any) addr:0x021253f8 weak
 _ZTV27CCommuFieldTargetClearState kind:data(any) addr:0x02125418
-_ZTI30CCommuFieldPartnerPokemonState kind:data(any) addr:0x02125450
-_ZTS30CCommuFieldPartnerPokemonState kind:data(byte[33]) addr:0x0212545c
+_ZTI30CCommuFieldPartnerPokemonState kind:data(any) addr:0x02125450 weak
+_ZTS30CCommuFieldPartnerPokemonState kind:data(byte[33]) addr:0x0212545c weak
 _ZTV30CCommuFieldPartnerPokemonState kind:data(any) addr:0x02125480
 _ZTI30CCommuFieldAuthoringEventState kind:data(any) addr:0x021254ac weak
 _ZTV30CCommuFieldAuthoringEventState kind:data(any) addr:0x021254b8
@@ -2592,8 +2592,8 @@ _ZTS30CCommuFieldAuthoringEventState kind:data(byte[33]) addr:0x021254d8 weak
 _ZTI19CCommuTextPrimitive kind:data(any) addr:0x02125508 weak
 _ZTS19CCommuTextPrimitive kind:data(byte[22]) addr:0x02125514 weak
 _ZTV19CCommuTextPrimitive kind:data(any) addr:0x0212552c
-_ZTS22CCommuFieldPlayerGauge kind:data(byte[25]) addr:0x02125560
-_ZTI22CCommuFieldPlayerGauge kind:data(any) addr:0x0212557c
+_ZTS22CCommuFieldPlayerGauge kind:data(byte[25]) addr:0x02125560 weak
+_ZTI22CCommuFieldPlayerGauge kind:data(any) addr:0x0212557c weak
 _ZTV22CCommuFieldPlayerGauge kind:data(any) addr:0x021255a4
 _ZTI17CCommuWaitingRoom kind:data(any) addr:0x02125614 weak
 __FUNCTION__$7064 kind:data(any) addr:0x02125620 local
