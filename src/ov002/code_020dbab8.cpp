@@ -342,7 +342,6 @@ void CFieldTargetClearState::func_ov002_020dc588() {
     s32 v1;
     CActor *v2;
     CActor *v3;
-    s32 v4;
 
     for (v1 = 0; v1 < mUnk_74; v1++) {
         v2 = mUnk_78[v1];
@@ -355,11 +354,10 @@ void CFieldTargetClearState::func_ov002_020dc588() {
     if (v3 != 0) {
         v3->mUnk_148.func_02011558();
     }
-    v4 = (s32) mUnk_7ac;
-    if (v4 == 0) {
+    if (mUnk_7ac == 0) {
         return;
     }
-    ((CActor::CDrawImp *) (v4 + 0x148))->func_02011558();
+    mUnk_7ac->mUnk_148.func_02011558();
 }
 
 void CFieldTargetClearState::func_ov002_020dc604(s32 a1) {
