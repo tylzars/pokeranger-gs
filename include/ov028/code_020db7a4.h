@@ -10,7 +10,7 @@ struct Unkov028_020dbef0B;
 
 struct Unkov028_020dbef0B {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct UnkS16x4 *mUnk_04;
+    /* 4 */ const struct UnkS16x4 *mUnk_04;
 };
 
 extern const struct UnkS16x4 data_ov028_020dc970[];

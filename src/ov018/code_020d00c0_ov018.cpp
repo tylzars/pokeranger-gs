@@ -189,7 +189,7 @@ void CStylerCustomScene::LoadResource() {
     mUnk_23c0[2] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[2];
     mUnk_23c0[3] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[3];
     mUnk_23c0[4] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[4];
-    mUnk_23c0[5] = *(u8 *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 0x45);
+    mUnk_23c0[5] = func_0205c3a4_inline7()->mUnk_40.mUnk_00[5];
     mUnk_23c0[6] = data_020bd32c.func_0205c3a4_inline()->mUnk_40[6];
     mUnk_23dc[0] = mUnk_23c0[0];
     mUnk_23dc[1] = mUnk_23c0[1];

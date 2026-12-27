@@ -42,7 +42,7 @@ void CWaterContext::func_ov023_020d0690() {
     mUnk_1858 = -1;
     mUnk_1874 = -1;
     v4 = 0x6aa;
-    if (((u32) (data_020bd32c.mUnk_00->mUnk_00[data_020bd32c.mUnk_04] << 0x1f) >> 0x1f & 0xff) != 0) {
+    if (data_020bd32c.func_0205c3a4_inline2() != 0) {
         v4 += 0xb;
     }
     mUnk_18.func_02010668(mUnk_1814.func_0200e724(v4, 7, 5, 0, 0, 0, 0, 0, 0), 0);
