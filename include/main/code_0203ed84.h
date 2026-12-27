@@ -183,14 +183,14 @@ public:
 
 class CFieldTargetLine : public CDrawable {
 public:
-    CFieldTargetLine() : mUnk_0c(0) {
+    CFieldTargetLine() : mUnused0C(0) {
         mColor = 0x7fff;
         mDrawSortKey = 0x7fffffff;
     }
     virtual s32 SetupDraw(s32 depth, struct Vec2 *position);
     virtual void SubmitDraw(IDrawableListener *listener);
 
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mUnused0C;
     /* 10 */ s32 mStartX;
     /* 14 */ s32 mStartY;
     /* 18 */ s32 mEndX;

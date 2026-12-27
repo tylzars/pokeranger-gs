@@ -45,7 +45,7 @@ void CEnvEffectSpot::Reset() {
     mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
-    mUnk_f0 = 0;
+    mUnusedF0 = 0;
     SetRectAndCenterPivot(-0x40, -0x40, 0x80, 0x80);
 }
 
@@ -78,9 +78,9 @@ void CEnvEffectSpot::SetScale(struct Vec2 *scale, s32 unused) {
 
 static inline void SetUnkF0_02034400(CEnvEffectSpot *spot, s32 x) {
     if (!x) {
-        spot->mUnk_f0 = 0;
+        spot->mUnusedF0 = 0;
     } else {
-        spot->mUnk_f0 = 1;
+        spot->mUnusedF0 = 1;
     }
 }
 

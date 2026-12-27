@@ -101,16 +101,16 @@ void CEnvEffectMorpthPrimTri::Setup(void *data) {
     AddCommandListEnd(&writer);
     mQuadListSizes[1] = FinishCommandList(&writer);
     mMorph.mCommandList = NULL;
-    mMorph.mUnk_5c = NULL;
+    mMorph.mUnusedBuffer = NULL;
     mMorph.mStartTriangles = NULL;
     mMorph.mDeltaTriangles = NULL;
     mMorph.mTriangles = NULL;
     mMorph.mState = MORPTH_STATE_FADING_IN;
     mMorph.mStartWeight = 0x1000;
     mMorph.mGoalWeight = 0x1000;
-    mMorph.mUnk_38 = 4;
-    mMorph.mUnk_3c = 5;
-    mMorph.mUnk_40 = 0x66;
+    mMorph.mUnused38 = 4;
+    mMorph.mUnused3C = 5;
+    mMorph.mUnused40 = 0x66;
     mUpdateCount = 0;
     mIsVisible = FALSE;
     mMorph.mTriangleCount = setup->mGoalTriangleCount;
@@ -155,9 +155,9 @@ void CEnvEffectMorpthPrimTri::Release() {
         delete mMorph.mCommandList;
         mMorph.mCommandList = NULL;
     }
-    if (mMorph.mUnk_5c != NULL) {
-        delete mMorph.mUnk_5c;
-        mMorph.mUnk_5c = NULL;
+    if (mMorph.mUnusedBuffer != NULL) {
+        delete mMorph.mUnusedBuffer;
+        mMorph.mUnusedBuffer = NULL;
     }
     if (mMorph.mStartTriangles != NULL) {
         delete mMorph.mStartTriangles;

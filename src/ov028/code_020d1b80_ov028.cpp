@@ -80,7 +80,7 @@ void CDemoScene::LoadResource() {
     mContext = &gDemoContextObject;
     mState = (CDemoState *) mContext->GetState(DEMO_STATE_LOGO);
     mContext->mState = DEMO_STATE_LOGO;
-    func_v14();
+    InitContext();
     creator *= RunUnlessListedConsole((void (*)()) RunAndInvertTwin, (void (*)()) RestoreSceneHeapCallback, 0) ==
                ~(s32) RestoreSceneHeapCallback;
     mContext->mScriptPlayer.Load(0x69f);
@@ -90,7 +90,7 @@ void CDemoScene::LoadResource() {
     SetSceneCreator(gGameSystem.mSceneManage, (CScene * (*) (s32)) creator);
 }
 
-void CDemoScene::func_v14() {
+void CDemoScene::InitContext() {
     SetSyscallPage(0xe, &gDemoSyscalls);
     gSoundManager.func_02021c8c();
     gSoundManager.LoadGroup(0x1fb);

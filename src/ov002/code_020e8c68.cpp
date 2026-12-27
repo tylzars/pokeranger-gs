@@ -88,7 +88,8 @@ void CFieldToGameOverState::Proc(CFieldContext *context, s32 frameStep) {
     if (gScreenFaders.IsFading(1) != 0) {
         return;
     }
-    if (context->mMapKind == 1 || (context->GetPlayer(-1)->mRideKind == 2 && gSaveData.GetBlock()->mUnk_00_7 != 0)) {
+    if (context->mMapKind == 1 ||
+        (context->GetPlayer(-1)->mRideKind == 2 && gSaveData.GetBlock()->mIsJumpPointNoButton != 0)) {
         context->SetScriptFunction("sGameOverSea", TRUE, 0);
     } else {
         context->GetPlayer(-1)->ApplyPlayerData();

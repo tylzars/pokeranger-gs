@@ -50,7 +50,7 @@ void CEnvEffectPrimTri::Reset() {
     mCounter = 0;
     mTextureWidth = 0;
     mTextureHeight = 0;
-    mUnk_134 = 0;
+    mUnused134 = 0;
     mDepthCount = 4;
     SetRectAndPivot(0x40, 0x40, 0x80, 0x80, ENV_PIVOT_CENTER);
 }
@@ -92,8 +92,8 @@ void CEnvEffectPrimTri::Setup(void *data) {
     mFrameAnim.mFrameDelay = setup->mFrameDelay;
     mFrameAnim.mTicks = 0;
     mFrameAnim.mFrameIndex = 0;
-    mUnk_11c = setup->mUnk_3c;
-    mUnk_120 = setup->mUnk_3e;
+    mUnused11C = setup->mUnk_3c;
+    mUnused120 = setup->mUnk_3e;
     texture = setup->mTexture;
     texturePalette = setup->mTexturePalette;
     mTexture = texture;

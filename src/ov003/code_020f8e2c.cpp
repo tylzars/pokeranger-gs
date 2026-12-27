@@ -173,7 +173,7 @@ void CaptureCommuNotice::Update(s32 frames) {
 
     for (i = 0; i < 3; i++) {
         text = &mText;
-        text->func_v9(i);
+        text->NopTextBox(i);
     }
 }
 

@@ -24,7 +24,7 @@
 #include "ov002/code_020f22d8.h"
 #include "main/code_02023108.h"
 
-CFieldTargetObjectMagmaFloor::CFieldTargetObjectMagmaFloor() : mUnk_924(0) {}
+CFieldTargetObjectMagmaFloor::CFieldTargetObjectMagmaFloor() : mUnused924(0) {}
 
 void CFieldTargetObjectMagmaFloor::Update(s32 frames) {
     CActor::Update(frames);

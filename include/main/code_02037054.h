@@ -74,7 +74,7 @@ struct MassEmitterSetup {
     /* a6 */ s16 mAreaHeight;
     /* a8 */ u8 pad_a8[0x10];
     /* b8 */ struct EnvEffectModelFile *mPointFile;
-    /* bc */ s32 mUnk_bc;
+    /* bc */ s32 mUnusedBC;
 };
 
 // The motion record of one particle of CEnvEffMassEmitter.
@@ -148,7 +148,7 @@ public:
     virtual void FadeIn(s32 frameCount);
     virtual void FadeOut(s32 frameCount);
     virtual void InitParticles(s32 unused);
-    virtual void func_v28();
+    virtual void SetupQuad();
     virtual void Advance();
     void InitParticleBuffers();
     void AdvanceOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
@@ -175,8 +175,8 @@ public:
     /* 3dc */ s32 mPartCapacities[4];
     /* 3ec */ s32 mPartParticleCounts;
     /* 3f0 */ u8 pad_3f0[0x10];
-    /* 400 */ s32 mUnk_400;
-    /* 404 */ s32 mUnk_404;
+    /* 400 */ s32 mUnused400;
+    /* 404 */ s32 mUnused404;
     /* 408 */ u8 pad_408[0x10];
     /* 418 */ struct MassEmitterParticle *mCurrentParticles;
     /* 41c */ struct MassEmitterSprite *mCurrentSprites;

@@ -187,7 +187,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
     mIsBlinkLit = context->IsBlinkLit();
     if (mState >= 3) {
         mCell.AdvanceAnimation();
-        mText->func_v9(0);
+        mText->NopTextBox(0);
     }
     if (gSoundManager.IsSeqPlaying(0x57) == FALSE && gSoundManager.IsSeqPlaying(0x58) == FALSE) {
         gSoundManager.LoadSeqGroup(0x58);

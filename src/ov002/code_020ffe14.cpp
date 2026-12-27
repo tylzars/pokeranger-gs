@@ -52,7 +52,7 @@ static inline BOOL IsNullCommand(const u16 *commandPos) {
 }
 
 CFieldPlayer::CFieldPlayer()
-    : mMoveState(0), mSpeed(0x1ccc), mMaxSpeed(0x1ccc), mCollisionRadius(0x7000), mUnk_804(0x14000), mIsRiding(FALSE),
+    : mMoveState(0), mSpeed(0x1ccc), mMaxSpeed(0x1ccc), mCollisionRadius(0x7000), mUnused804(0x14000), mIsRiding(FALSE),
       mIdleFrames(0), mRideKind(-1), mIsDashing(FALSE) {
     mTouchable.mListener = this;
     mTouchable.mPriority = 0x8000;
@@ -336,7 +336,7 @@ s32 CFieldPlayer::KnockBack(s32 speedX, s32 speedY, s32 frameCount, s32 damage, 
         (mRideKind != 2 || mIsDashing == FALSE)) {
         if (mRideKind >= 0 && mIsDashing != FALSE) {
             SaveBlock *saveData = gSaveData.GetBlock();
-            if (!saveData->mIsLeftButtonLocked && context->mMapKind == 0 && !saveData->mUnk_00_7) {
+            if (!saveData->mIsLeftButtonLocked && context->mMapKind == 0 && !saveData->mIsJumpPointNoButton) {
                 context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
             }
         }

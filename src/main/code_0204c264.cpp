@@ -66,7 +66,7 @@ void CCommuFieldUpperNormal::InitScreen() {
         mPokemonIconNumbers[i] = -1;
         mKindIconNumbers[i] = -1;
         for (j = 0; j < 6; j++) {
-            mUnk_284[i][j] = 0xff;
+            mUnused284[i][j] = 0xff;
         }
     }
     mIconFiles[4] = NULL;
@@ -148,8 +148,8 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
 
     switch (mLoadStep) {
         case 0: {
-            mUnk_30c = -1;
-            mUnk_310 = -1;
+            mUnused30C = -1;
+            mUnused310 = -1;
             DC_StoreAll();
             s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
@@ -376,7 +376,7 @@ void CCommuFieldUpperNormal::DrawScreen() {
     NopFieldUpperMap(mMap);
 }
 
-void CCommuFieldUpperNormal::func_v9() {}
+void CCommuFieldUpperNormal::NopCommuFieldUpperNormal() {}
 
 void CCommuFieldUpperNormal::UpdateAfterVBlank() {
     struct CommuMessageBar *messageBar;

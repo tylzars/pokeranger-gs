@@ -53,7 +53,7 @@ public:
     /* 0f0 */ s32 mUpdateFrames;
     /* 0f4 */ struct EnvEffectParamRecord *mParamRecord;
     /* 0f8 */ struct EnvEffectAnimRecord *mAnimRecord;
-    /* 0fc */ s32 mUnk_fc;
+    /* 0fc */ s32 mUnusedFC;
     /* 100 */ struct EnvEffectParamRecord *mParamRecords[4];
     /* 110 */ struct EnvEffectAnimRecord *mAnimRecords[4];
     /* 120 */ struct ScaleAnim mScaleAnim;
@@ -61,7 +61,7 @@ public:
     /* 16c */ struct AlphaRamp mFadeOutRamp;
     /* 178 */ u8 pad_178[0x4];
     /* 17c */ s32 mParticleCount;
-    /* 180 */ s32 mUnk_180;
+    /* 180 */ s32 mUnused180;
     /* 184 */ s32 mWrapCheckFrames;
     /* 188 */ u8 pad_188[0x8];
     /* 190 */ s32 mViewX;

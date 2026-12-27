@@ -49,8 +49,8 @@ BOOL CCaptureIntrusionState::ProcMain(CCaptureContext *context, s32 frames, CCap
 
     mIntrusionFrames++;
     notice = context->mCommuNotice;
-    if (context->mUnk_44 != 0) {
-        context->mUnk_44 = 0;
+    if (context->mUnusedRestartFlag != 0) {
+        context->mUnusedRestartFlag = 0;
     }
     switch (mIntrusionState) {
         case 0:

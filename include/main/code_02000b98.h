@@ -64,7 +64,7 @@ public:
     virtual void *Alloc(s32 size, s32 alignment);
     BOOL Free(void *block);
     BOOL Contains(void *block);
-    s32 func_02000eb0();
+    s32 NopHeap();
     s32 GetFreeSize();
     s32 SetGroupId(s32 groupId);
 
@@ -97,7 +97,7 @@ struct HeapSet {
     BOOL SetCurrent(s32 index);
     BOOL ReleaseHeap(s32 index);
     BOOL CreateHeap(s32 index, s32 buffer, s32 size);
-    s32 func_02001068();
+    s32 NopAllHeaps();
     void NopHeapSet(s32 unused);
     s32 GetFreeSize(s32 index);
     CHeap *GetHeap(s32 index);

@@ -186,7 +186,7 @@ public:
     /* 7f8 */ s32 mSpeed;
     /* 7fc */ s32 mMaxSpeed;
     /* 800 */ s32 mCollisionRadius;
-    /* 804 */ s32 mUnk_804;
+    /* 804 */ s32 mUnused804;
     /* 808 */ CFieldTouchable mTouchable;
     /* 81c */ struct ActorData *mPlayerData;
     /* 820 */ struct ActorData *mRideData;
@@ -340,7 +340,7 @@ public:
     virtual void OnCollision(CFieldActor *actor, s32 contactState);
     virtual void SetupAtPosition(s32 a1, s32 a2, s32 angle, s32 roamX, s32 roamY, struct ActorData *actorData,
                                  s32 animId);
-    virtual void func_v35(s32 unused);
+    virtual void SendShownBits(s32 unused);
     virtual void SetBehaviorIndex(s32 behaviorIndex);
     virtual void SetRoamCenter(struct Vec2 *center, s32 radius);
     virtual s32 IsShown();
@@ -787,7 +787,7 @@ struct RideJumpPoint {
     /* 0 */ s16 mX;
     /* 2 */ s16 mY;
     /* 4 */ u32 mIsSet : 1;
-    /* 4 */ u32 mUnk_04_1 : 1;
+    /* 4 */ u32 mNoButton : 1;
 };
 
 class CFieldContext {
@@ -899,7 +899,7 @@ public:
     void LoadPartyForMapKind();
     void StartPartyLoad();
 
-    /* 0004 */ FieldMapParams mUnk_04;
+    /* 0004 */ FieldMapParams mMapParams;
     /* 00b0 */ struct FieldCamera mCamera;
     /* 0128 */ CFieldPlayer *mPlayer;
     /* 012c */ CFieldPokemon *mPartnerPokemon;
@@ -927,7 +927,7 @@ public:
     /* 1f40 */ class CActorManage *mCommuPlayerManage;
     /* 1f44 */ struct CFieldActorManage *mNpcManage;
     /* 1f48 */ CFieldUpper *mUpper;
-    /* 1f4c */ CBinaryFile mUnk_1f4c;
+    /* 1f4c */ CBinaryFile mCollisionFile;
     /* 1f64 */ s32 mActiveFlags;
     /* 1f68 */ u16 mJumpMapId;
     /* 1f6a */ s16 mJumpStartPoint;
@@ -949,9 +949,9 @@ public:
     /* 2188 */ s32 mChapterMessageFileId;
     /* 218c */ s8 mScriptFunction[0x20];
     /* 21ac */ BOOL mScriptUsesFade;
-    /* 21b0 */ s32 mUnk_21b0;
+    /* 21b0 */ s32 mScriptDismounts;
     /* 21b4 */ s32 mScriptArg;
-    /* 21b8 */ s32 mUnk_21b8;
+    /* 21b8 */ s32 mForcesPartyReload;
     /* 21bc */ s32 mFramesPerUpdate;
     /* 21c0 */ s32 mUpdateCount;
     /* 21c4 */ BOOL mUpdatesEnvEffects;

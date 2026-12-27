@@ -64,7 +64,7 @@ void CCommuFieldUpper::func_v7() {
     if (!mNormalScreen || (isLoaded = mIsLoaded) == FALSE) {
         return;
     }
-    mNormalScreen->func_v9();
+    mNormalScreen->NopCommuFieldUpperNormal();
 }
 
 void CCommuFieldUpper::UpdateAfterVBlank() {

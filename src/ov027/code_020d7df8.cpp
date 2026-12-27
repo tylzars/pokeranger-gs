@@ -139,7 +139,7 @@ SendBinSender::~SendBinSender() {
 void SendBinSender::InitWork() {
     mWork = (SendBinSenderWork *) AllocMemory(0x1e24, 4);
     memset(mWork, 0, 0x1e24);
-    mWork->mUnk_1ac0 = 1;
+    mWork->mUnused1AC0 = 1;
     mWork->mState = SEND_BIN_STATE_IDLE;
 }
 
@@ -218,7 +218,7 @@ s32 SendBinSender::Update() {
                 if (CountSendBinReceivers(work) > 0) {
                     if (mIsWaiting == FALSE) {
                         RequestSync(0xab);
-                        work->mUnk_1abc = 1;
+                        work->mUnused1ABC = 1;
                         mWork->mState = SEND_BIN_STATE_SEND_BODY;
                         mScene->StartResultSave();
                         mScene->RequestAction(RANGER_NET_ACTION_START_SEND_ANIM, FALSE);

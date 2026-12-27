@@ -191,7 +191,7 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
         mIsBlinkLit = context->IsBlinkLit();
         mCell.AdvanceAnimation();
         text = mText;
-        text->func_v9(0);
+        text->NopTextBox(0);
     }
     return FALSE;
 }

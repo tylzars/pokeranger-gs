@@ -71,7 +71,7 @@ void SignRecognizer::Update() {
         return;
     }
     panel = gTouchInput.GetTouchPanel();
-    mUnk_3468 = 0;
+    mUnused3468 = 0;
     mIsStrokeEnded = FALSE;
     if (panel->mPressed != 0 && mStatus == SIGN_STATUS_WAITING) {
         if (mIsMemoMode == FALSE) {

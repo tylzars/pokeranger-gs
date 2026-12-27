@@ -189,7 +189,7 @@ public:
     /* 018 */ u8 mFollowPointKind;
     /* 019 */ u8 mEventBits;
     /* 01a */ u8 pad_1a[0x2];
-    /* 01c */ s32 mUnk_1c;
+    /* 01c */ s32 mUnused1C;
     /* 020 */ s32 mShadowScalePerPixel;
     /* 024 */ EffectMotionParams mMotionParams;
     /* 040 */ u16 mIsRotatedToMotion;

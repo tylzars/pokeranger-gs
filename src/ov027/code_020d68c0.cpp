@@ -241,7 +241,7 @@ void RangerNetWireless::UpdateLinkParentConnect() {
                         if (CountMembersWithNoticeByRole() < 1) {
                             return;
                         }
-                        mUnk_34 = 0;
+                        mUnused34 = 0;
                         DisconnectOtherLinkMembers(GetMacTailOfMemberWithNotice(0));
                         mStep = RANGER_NET_PARENT_STEP_RECEIVE;
                         mScene->RequestAction(RANGER_NET_ACTION_PEER_FOUND, FALSE);
@@ -566,7 +566,7 @@ void RangerNetWireless::SetState(s32 state) {
     mState = state;
     mStep = RANGER_NET_STEP_START;
     mTimer = 0;
-    mUnk_112 = 0;
+    mUnused112 = 0;
 }
 
 void RangerNetWireless::Finish() {
@@ -754,7 +754,7 @@ void RangerNetWireless::UpdateBroadcastReceiveState() {
         case RANGER_NET_STEP_START:
             mReceiveTimer = 0x1c20;
             mStep = RANGER_NET_RECEIVE_STEP_WAIT_DATA;
-            mUnk_120 = 0;
+            mUnused120 = 0;
             mTimer = 0xf;
             break;
         case 3:

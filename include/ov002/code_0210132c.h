@@ -15,7 +15,7 @@ public:
         mVelocity.mY = 0;
         mReleaseGapFrames = 0;
         mReleasedFrames = 0;
-        mUnk_64 = 0;
+        mUnused64 = 0;
         mIsDashRequested = FALSE;
         mNoInputFrames = 0;
         mHasLandingPoint = FALSE;
@@ -62,7 +62,7 @@ public:
     /* 54 */ struct Vec2 mLastMove;
     /* 5c */ s32 mReleaseGapFrames;
     /* 60 */ s32 mReleasedFrames;
-    /* 64 */ s32 mUnk_64;
+    /* 64 */ s32 mUnused64;
     /* 68 */ BOOL mIsDashRequested;
     /* 6c */ s32 mDashJumpHeight;
     /* 70 */ s32 mNoInputFrames;

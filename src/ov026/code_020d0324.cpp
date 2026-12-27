@@ -77,7 +77,7 @@ CDoubleDigitCounter::CDoubleDigitCounter() {
     mOnesDigit = NULL;
     mHasLimit = FALSE;
     mLimit = 0;
-    mUnk_14 = 0;
+    mUnused14 = 0;
 }
 
 void CDoubleDigitCounter::Init(MenuManager *menuManager, s32 screen, s32 tensButtonId, s32 onesButtonId, s32 zeroAnim) {
@@ -92,7 +92,7 @@ void CDoubleDigitCounter::Init(MenuManager *menuManager, s32 screen, s32 tensBut
     mOnesDigit->Init(menuManager, screen, onesButtonId, zeroAnim);
     mHasLimit = FALSE;
     mLimit = 0;
-    mUnk_14 = 0;
+    mUnused14 = 0;
 }
 
 CDoubleDigitCounter::~CDoubleDigitCounter() {

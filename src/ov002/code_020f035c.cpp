@@ -197,7 +197,7 @@ BOOL CFieldTargetObjectMine::IsPlayerInRange(CFieldContext *context, s32 range, 
 
 void CFieldTargetObjectMine::SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4, u16 value5) {
     CFieldTargetObject::SetPlacementData(kind, value1, value2, value3, value4, value5);
-    mUnk_924 = 0;
+    mUnused924 = 0;
 }
 
 void CFieldTargetObjectMine::Draw() {
@@ -209,7 +209,7 @@ void CFieldTargetObjectMine::Draw() {
 
 CFieldTargetObjectMine::~CFieldTargetObjectMine() {}
 
-CFieldTargetObjectFallRock::CFieldTargetObjectFallRock() : mUnk_924(0) {}
+CFieldTargetObjectFallRock::CFieldTargetObjectFallRock() : mUnused924(0) {}
 
 s32 CFieldTargetObjectFallRock::UpdateTargetObject(s32 frames) {
     s32 changed;

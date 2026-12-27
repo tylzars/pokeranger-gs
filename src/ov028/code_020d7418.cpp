@@ -188,35 +188,35 @@ void DemoScriptPlayer::Load(s32 fileId) {
 }
 
 void DemoScriptPlayer::Unload() {
-    mUnk_00.Unload();
+    mScript.Unload();
 }
 
 void DemoScriptPlayer::Init() {
-    mUnk_30.Init(mUnk_54, 0x100);
+    mRunner.Init(mStack, 0x100);
 }
 
 void DemoScriptPlayer::StartFunction(s8 *name) {
-    mUnk_30.Reset();
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
+    mRunner.Reset();
+    mRunner.StartNamedFunction(mScript.GetScriptBlock(), name);
 }
 
 void DemoScriptPlayer::RunFunction(s8 *name) {
-    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), name, 0);
+    mRunner.RunNamedFunction(mScript.GetScriptBlock(), name, 0);
 }
 
 void DemoScriptPlayer::StartFunctionNoReset(s8 *name) {
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
+    mRunner.StartNamedFunction(mScript.GetScriptBlock(), name);
 }
 
 s32 DemoScriptPlayer::Update() {
     BOOL isLoaded;
     s32 result;
 
-    isLoaded = mUnk_00.mFileLoadState == 5;
+    isLoaded = mScript.mFileLoadState == 5;
     if (isLoaded == FALSE) {
         return 0;
     }
-    result = mUnk_30.ExecInstructions(0xfffff);
-    mUnk_254 = result;
+    result = mRunner.ExecInstructions(0xfffff);
+    mUnusedResult = result;
     return result;
 }

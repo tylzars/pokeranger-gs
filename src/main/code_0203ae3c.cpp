@@ -44,7 +44,7 @@ void CEnvEffectPokemonTeleport::Reset() {
     CEnvEffectBase::Reset();
     zeroOrIndex = 0;
     mInstanceIndex = zeroOrIndex;
-    mUnk_100 = zeroOrIndex;
+    mUnused100 = zeroOrIndex;
     do {
         mParamRecords[zeroOrIndex] = NULL;
         mAnimRecords[zeroOrIndex] = NULL;
@@ -60,7 +60,7 @@ void CEnvEffectPokemonTeleport::Setup(void *data) {
     struct EnvParticleSetup *setup = (struct EnvParticleSetup *) data;
     s32 i __attribute__((aligned(4)));
 
-    mUnk_100 = setup->mUnk_28;
+    mUnused100 = setup->mUnk_28;
     i = 0;
     while (i < 4) {
         mParamRecords[i] = setup->mParamRecords[i];
@@ -80,7 +80,7 @@ void CEnvEffectPokemonTeleport::Setup(void *data) {
     mParamRecords[0]->InitFade(&mAlphaRamp, TRUE);
     mState = TELEPORT_STATE_START;
     mUpdateFrames = 0;
-    mUnk_ec = TRUE;
+    mUnusedEC = TRUE;
     mCounter = 0;
     mMaterial.mPolygonId = 0x30;
     InitParticles(0);
@@ -267,12 +267,12 @@ void CEnvEffectPokemonTeleport::InitParticles(s32 unused) {
 }
 
 s32 CEnvEffectPokemonTeleport::SetupDraw(s32 depth, struct Vec2 *camera) {
-    mUnk_3c8.mX = camera->mX;
-    mUnk_3c8.mY = camera->mY;
+    mKindValues.mX = camera->mX;
+    mKindValues.mY = camera->mY;
     CEnvEffectBase::SetupDraw(depth, camera);
 }
 
-void CEnvEffectPokemonTeleport::func_v28() {}
+void CEnvEffectPokemonTeleport::SetupQuad() {}
 
 void CEnvEffectPokemonTeleport::Release() {
     void *unused;

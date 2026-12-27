@@ -22,7 +22,7 @@ struct AvalancheParticle {
     /* 04 */ u8 pad_04[0x4];
     /* 08 */ u16 mTrailFrames;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mUnused0C;
     /* 10 */ s32 mFallDistance;
     /* 14 */ s32 mFallDistanceLimit;
     /* 18 */ u8 pad_18[0x8];
@@ -92,7 +92,7 @@ public:
     /* 0f8 */ s32 mState;
     /* 0fc */ s32 mUpdateFrames;
     /* 100 */ u8 pad_100[0x8];
-    /* 108 */ s32 mUnk_108;
+    /* 108 */ s32 mUnused108;
     /* 10c */ struct EnvEffectParamRecord *mParamRecords[4];
     /* 11c */ struct EnvEffectAnimRecord *mAnimRecords[4];
     /* 12c */ CTexture *mTextures[4];

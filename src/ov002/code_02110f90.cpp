@@ -47,7 +47,7 @@ void CCommuFieldClearState::Enter(CFieldContext *context) {
         mClearStep = 0;
     }
     gCommuDataManager->SendFieldSignal(4);
-    mUnk_14 = 0;
+    mUnused14 = 0;
 }
 
 static inline s32 GetSyncStep(CCommuDataManager *manager, s32 aid) {

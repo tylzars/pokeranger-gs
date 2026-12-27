@@ -66,12 +66,12 @@ void WaterScriptPlayer::Load(s32 fileId) {
     CBinaryFileLoadManage *fileLoadManage;
 
     fileLoadManage = GetLoadManage();
-    gBinaryFileLoadManage->Load(&mUnk_00, fileId, NULL, 0);
-    fileLoadManage->Load(&mUnk_18, 0x512, NULL, 0);
-    mUnk_30.Init(mUnk_54, 0x80);
+    gBinaryFileLoadManage->Load(&mScript, fileId, NULL, 0);
+    fileLoadManage->Load(&mCommonScript, 0x512, NULL, 0);
+    mRunner.Init(mStack, 0x80);
 }
 
 void WaterScriptPlayer::Unload() {
-    mUnk_00.Unload();
-    mUnk_18.Unload();
+    mScript.Unload();
+    mCommonScript.Unload();
 }

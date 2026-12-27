@@ -174,7 +174,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
     }
     mIsBlinkLit = context->mCaptureContext->IsBlinkLit();
     mCell->AdvanceAnimation();
-    mText->func_v9(0);
+    mText->NopTextBox(0);
     return FALSE;
 }
 

@@ -368,7 +368,7 @@ void LoadFontFile(struct TextFont *entry, s32 fileId) {
     gBinaryFileLoadManage->SetAsync(wasAsync, "TextFont.cpp", 0x3f, __FUNCTION__);
 }
 
-PaletteFiles::PaletteFiles() : mUnk_38(0) {}
+PaletteFiles::PaletteFiles() : mUnused38(0) {}
 
 PaletteFiles::~PaletteFiles() {}
 

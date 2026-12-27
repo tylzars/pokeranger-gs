@@ -246,7 +246,7 @@ void CaptureBuffers::Init(s32 hasExtra) {
     mFlags = mFlags | 1;
     mHeapMemory = AllocMemory(mHeapSize, 4);
     gHeaps.CreateHeap(3, ((s32) mHeapMemory + 0xf) & ~0xf, mHeapSize - 0x10);
-    gHeaps.func_02001068();
+    gHeaps.NopAllHeaps();
     mAssistSkillVram.Alloc(3);
     if (hasExtra == 0) {
         return;

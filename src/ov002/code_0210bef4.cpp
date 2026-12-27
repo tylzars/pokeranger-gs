@@ -53,7 +53,7 @@ void CCommuPokemon::Update(s32 elapsedFrames) {
     CFieldPokemon::Update(elapsedFrames);
 }
 
-void CCommuPokemon::func_v35(s32 arg) {
+void CCommuPokemon::SendShownBits(s32 arg) {
     CCommuDataManager *commuData;
     s32 aid;
 

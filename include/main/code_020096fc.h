@@ -25,10 +25,10 @@ public:
     /* 10 */ s32 mCharBase;
     /* 14 */ s32 mColorMode;
     /* 18 */ s32 mExtPlttSlot;
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mUnused1C;
 };
 
-struct Unk02009dfc;
+struct UnusedSceneState;
 struct OamBuffer;
 // The entries ReserveEntries kept at the end of an OamBuffer
 struct OamReservation {
@@ -42,15 +42,15 @@ struct TexturePool;
 struct PalettePool;
 
 struct TexturePalette;
-struct Unk02009dfc {
-    Unk02009dfc();
-    ~Unk02009dfc();
+struct UnusedSceneState {
+    UnusedSceneState();
+    ~UnusedSceneState();
     void Reset();
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u8 mUnk_04;
+    /* 0 */ u8 mUnused00;
+    /* 1 */ u8 mUnused01;
+    /* 2 */ u8 mUnused02;
+    /* 3 */ u8 mUnused03;
+    /* 4 */ u8 mUnused04;
     /* 5 */ u8 pad_05[0x4];
 };
 

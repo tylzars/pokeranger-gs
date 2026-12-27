@@ -55,7 +55,7 @@ void CEnvEffectEventSign::Reset() {
     CEnvEffectBase::Reset();
     zeroOrIndex = 0;
     mInstanceIndex = zeroOrIndex;
-    mUnk_100 = zeroOrIndex;
+    mUnused100 = zeroOrIndex;
     do {
         mParamRecords[zeroOrIndex] = NULL;
         mAnimRecords[zeroOrIndex] = NULL;
@@ -71,7 +71,7 @@ void CEnvEffectEventSign::Setup(void *data) {
     struct EnvParticleSetup *setup = (struct EnvParticleSetup *) data;
     s32 i __attribute__((aligned(4)));
 
-    mUnk_100 = setup->mUnk_28;
+    mUnused100 = setup->mUnk_28;
     i = 0;
     while (i < 4) {
         mParamRecords[i] = setup->mParamRecords[i];
@@ -137,7 +137,7 @@ void CEnvEffectEventSign::Advance() {
         BuildMaterial(&mMaterial);
         if (mUpdateFrames == 2) {
             EnvEffectParams onceParams;
-            Vec2WithConstructors oncePosition(*&mUnk_3c8);
+            Vec2WithConstructors oncePosition(*&mKindValues);
             oncePosition.mX = oncePosition.mX;
             oncePosition.mY = oncePosition.mY;
             onceEffectId = GetEffectId() + 2;
@@ -153,7 +153,7 @@ void CEnvEffectEventSign::Advance() {
         }
         if (mUpdateFrames % 0x30 == 0) {
             EnvEffectParams repeatParams;
-            Vec2WithConstructors repeatPosition(*&mUnk_3c8);
+            Vec2WithConstructors repeatPosition(*&mKindValues);
             repeatEffectId = GetEffectId() + 1;
             repeatX = repeatPosition.mX;
             repeatY = repeatPosition.mY;
@@ -247,12 +247,12 @@ void CEnvEffectEventSign::InitParticles(s32 unused) {
 }
 
 s32 CEnvEffectEventSign::SetupDraw(s32 depth, struct Vec2 *camera) {
-    mUnk_3c8.mX = camera->mX;
-    mUnk_3c8.mY = camera->mY;
+    mKindValues.mX = camera->mX;
+    mKindValues.mY = camera->mY;
     CEnvEffectBase::SetupDraw(depth, camera);
 }
 
-void CEnvEffectEventSign::func_v28() {}
+void CEnvEffectEventSign::SetupQuad() {}
 
 void CEnvEffectEventSign::Release() {
     void *unused;

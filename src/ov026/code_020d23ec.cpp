@@ -356,7 +356,7 @@ s32 CMultiPlayQuestDictionaryScene::Update() {
     s32 i;
 
     for (i = 0; i < mPictureTextBoxCount; i++) {
-        mPictureText->func_v9(i);
+        mPictureText->NopTextBox(i);
     }
     CMultiPlayMenuScene::Update();
 }

@@ -257,7 +257,7 @@ void FieldCompanionManage::Init(CFieldPlayer *leader, CFieldCompanionState *part
     initState->Init();
     mPartnerState->mFollowTrail.mFollowedActor = leader;
     mPartnerState->mFollowTrail.mLeader = leader;
-    mPartnerState->mUnk_10 = 0x8000;
+    mPartnerState->mUnused10 = 0x8000;
     offsetState = mPartnerState;
     offsetState->mFollowOffsetX = -0x14000;
     offsetState->mFollowOffsetY = -0x10000;
@@ -322,7 +322,7 @@ void FieldCompanionManage::AddFollower(CFieldPokemon *pokemon) {
         Vec2WithConstructors(-0x1a000, -0x14000), Vec2WithConstructors(0x2e000, -0x14000),
         Vec2WithConstructors(-0x20000, 0x4000),   Vec2WithConstructors(0x34000, 0x4000)};
     for (u32 i = 1; i < mFollowerCount; i++) {
-        mFollowers[i]->mState->mUnk_10 = 0x8000;
+        mFollowers[i]->mState->mUnused10 = 0x8000;
         state->mFollowTrail.mLeaderOffset.mX = offsets[i].mX;
         state->mFollowTrail.mLeaderOffset.mY = offsets[i].mY;
     }

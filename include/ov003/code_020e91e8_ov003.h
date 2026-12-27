@@ -14,10 +14,10 @@ struct SkyCapturePokemonView;
 #define CAPTURE_POKE_ASSIST_MAELSTROM 6
 class CCapturePokeAssist {
 public:
-    CCapturePokeAssist() : mUnk_0c(0) {
+    CCapturePokeAssist() : mUnused0C(0) {
         s32 i = 0;
         do {
-            mUnk_14[i] = 0;
+            mUnused14[i] = 0;
             i++;
         } while (i < 0x10);
     }
@@ -37,9 +37,9 @@ public:
 
     /* 04 */ s32 mGaugeCost;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mUnused0C;
     /* 10 */ CCapturePlayer *mPlayer;
-    /* 14 */ s32 mUnk_14[0x10];
+    /* 14 */ s32 mUnused14[0x10];
     /* 54 */ const struct PokeAssistData *mData;
 };
 
@@ -67,14 +67,14 @@ struct CapturePokeAssistIcon {
     /* 000 */ u8 pad_00[0xc];
     /* 00c */ ObjFiles mFiles;
     /* 084 */ CG2DCell mCell;
-    /* 10c */ CG2DCell mUnk_10c;
+    /* 10c */ CG2DCell mUnusedCell;
 };
 
 struct CapturePokeAssistManageBase {
     CapturePokeAssistManageBase();
     ~CapturePokeAssistManageBase();
 
-    /* 000 */ ObjFiles mUnk_00[2];
+    /* 000 */ ObjFiles mUnusedFiles[2];
 // only ever FALSE
     /* 0f0 */ BOOL mSkipsActorUpdate;
     /* 0f4 */ CActorManage mActorManage;

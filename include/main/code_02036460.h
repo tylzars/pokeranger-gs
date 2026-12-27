@@ -35,7 +35,7 @@ public:
     virtual void Advance();
 
 // set, never read
-    /* 148 */ s32 mUnk_148;
+    /* 148 */ s32 mUnused148;
     /* 14c */ s32 mScaleAnimFrames[2];
     /* 154 */ s32 mAlphaRampFrames[2];
     /* 15c */ s32 mScaleX;
@@ -57,6 +57,6 @@ public:
     virtual void Release();
     virtual void Start();
 
-    /* 154 */ s32 mUnk_154;
+    /* 154 */ s32 mUnused154;
     /* 158 */ struct AlphaRamp mFlashRamp;
 };

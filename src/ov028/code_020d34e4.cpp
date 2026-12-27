@@ -211,7 +211,7 @@ s32 StartDemoObjectScriptFunctionSyscall(StartDemoObjectScriptFunctionSyscallArg
     functionName = args->mFunctionName;
     object = FindDemoObject(args->mObjectId);
     if (object != NULL) {
-        scriptBlock = gCurrentDemoContext->mScriptPlayer.mUnk_00.GetScriptBlock();
+        scriptBlock = gCurrentDemoContext->mScriptPlayer.mScript.GetScriptBlock();
         object->mScriptRunner.Init(object->mScriptStack, 0x80);
         object->mScriptRunner.Reset();
         object->mScriptRunner.StartNamedFunction(scriptBlock, (void *) functionName);

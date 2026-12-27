@@ -50,7 +50,7 @@ struct EnvParticleSetup {
     /* 2c */ struct EnvEffectParamRecord *mParamRecords[4];
     /* 3c */ struct EnvEffectAnimRecord *mAnimRecords[4];
     /* 4c */ u16 mUnused4C;
-    /* 4e */ u16 mUnk_4e;
+    /* 4e */ u16 mWeather;
     /* 50 */ CTexture *mTextures[4];
     /* 60 */ struct TexturePalette *mTexturePalettes[4];
     /* 70 */ u16 mUnused70;

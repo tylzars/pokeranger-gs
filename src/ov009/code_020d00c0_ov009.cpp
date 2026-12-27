@@ -135,7 +135,7 @@ void CDictionaryScene::LoadResource() {
     mState = DICTIONARY_SCENE_STATE_FADE_IN;
     mListKind = 0;
     mIsEntryOpen = FALSE;
-    mUnk_1c = 0;
+    mUnused1C = 0;
     mSelectedEntry = 0;
     mListedCount = 0;
     for (s32 i = 0; i < 0x50; i++) {
@@ -215,7 +215,7 @@ s32 CDictionaryScene::Update() {
     }
     for (i = 0; i < mCaptionBoxCount; i++) {
         objText = mObjText;
-        objText->func_v9(i);
+        objText->NopTextBox(i);
     }
     mMenuManager.Update(0x1000);
     state = mState;

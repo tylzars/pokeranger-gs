@@ -87,13 +87,13 @@ void SaveData::ResetSaveData() {
     GetSaveBlock()->mGauge = 0xa;
     GetSaveBlock()->mGaugeKey = 0;
     GetSaveBlock()->mSecondGauge = 0;
-    GetSaveBlock()->mUnk_3f = 0;
+    GetSaveBlock()->mMaxChargeLevel = 0;
     GetSaveBlock()->mHasMapState = FALSE;
     for (index = 0; index < 0x20; index++) {
         GetSaveBlock()->mNextScriptFunction[index] = 0;
         GetSaveBlock()->mNextScriptFunctionKey[index] = 0;
     }
-    GetSaveBlock()->mUnk_00_2 = 1;
+    GetSaveBlock()->mNextScriptUsesFade = 1;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 0xa; j++) {
             GetSaveBlock()->mPartyPokemonIds[i][j] = -1;
@@ -134,7 +134,7 @@ void SaveData::ResetSaveData() {
     GetSaveBlock()->mMultiPlayLevelKey = 0;
     GetSaveBlock()->mMultiPlayLevelPoints = 0;
     GetSaveBlock()->mMultiPlayLevelPointsKey = 0;
-    GetSaveBlock()->mUnk_18c6 = 0xf;
+    GetSaveBlock()->mMultiPartnerThirdValue = 0xf;
     MI_CpuFill8(GetSaveBlock()->mDictionaryQuestStates, 0, 0x1e);
     MI_CpuFill8(GetSaveBlock()->mDictionaryEntryStates, 0, 0x14);
     GetSaveBlock()->mIsDownloadMission = FALSE;
@@ -224,13 +224,13 @@ void SaveData::SetSceneArg(s32 index, s32 value) {
     GetSaveBlock()->mSceneArgs[index] = value;
 }
 
-void SaveData::SetNextScriptFunction(char *name, s32 flag) {
+void SaveData::SetNextScriptFunction(char *name, s32 usesFade) {
     struct SaveBlock *record;
 
     if (name != NULL) {
         STD_CopyLStringZeroFill((u8 *) GetSaveBlock()->mNextScriptFunction, (s8 *) name, 0x20);
         record = GetSaveBlock();
-        record->mUnk_00_2 = flag;
+        record->mNextScriptUsesFade = usesFade;
         for (u32 i = 0; i < 0x20; i++) {
             GetSaveBlock()->mNextScriptFunctionKey[i] = RandomBelow(0xff);
             GetSaveBlock()->mNextScriptFunction[i] ^= GetSaveBlock()->mNextScriptFunctionKey[i];
@@ -255,7 +255,7 @@ void SaveData::ClearNextScriptFunction() {
         GetSaveBlock()->mNextScriptFunctionKey[i] = RandomBelow(0xff);
         GetSaveBlock()->mNextScriptFunction[i] ^= GetSaveBlock()->mNextScriptFunctionKey[i];
     }
-    GetSaveBlock()->mUnk_00_2 = 1;
+    GetSaveBlock()->mNextScriptUsesFade = 1;
 }
 
 void SaveData::ResetMapState() {
@@ -265,13 +265,13 @@ void SaveData::ResetMapState() {
     GetSaveBlock()->mMapFrames = 0;
     GetSaveBlock()->mReturnPoint.x = 0;
     GetSaveBlock()->mReturnPoint.y = 0;
-    GetSaveBlock()->mUnk_00_13 = 0;
+    GetSaveBlock()->mFrameFlag = 0;
     GetSaveBlock()->mPushAngle = 0;
     GetSaveBlock()->mPushSpeed = 0;
     GetSaveBlock()->mFloorPushSpeed = 0xb33;
     GetSaveBlock()->mFloorCarrySpeed = 0x2000;
-    GetSaveBlock()->mUnk_00_13 = 0;
-    GetSaveBlock()->mUnk_00_14 = 0;
+    GetSaveBlock()->mFrameFlag = 0;
+    GetSaveBlock()->mIsFrameFlagUpdated = 0;
 }
 
 static inline s32 GetSavedPartyPokemonId(s32 party, s32 position) {

@@ -45,7 +45,7 @@ public:
     /* 0cc */ u8 pad_cc[0x1c];
     /* 0e8 */ s32 mPulseScaleOffset;
     /* 0ec */ s32 mScale;
-    /* 0f0 */ s32 mUnk_f0;
+    /* 0f0 */ s32 mUnusedF0;
     /* 0f4 */ u16 mPolygonId;
     /* 0f6 */ u8 pad_f6[0x2];
     /* 0f8 */ CTexture *mTextures[2];
@@ -88,7 +88,7 @@ public:
     virtual void FadeIn(s32 frameCount);
     virtual void FadeOut(s32 frameCount);
     virtual void InitParticles(s32 unused);
-    virtual void func_v28();
+    virtual void SetupQuad();
     virtual void Advance();
     virtual void ResetWithEffectId(s32 effectId);
 

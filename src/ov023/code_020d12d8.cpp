@@ -403,7 +403,7 @@ s32 StartWaterEnemyScriptFunctionSyscall(WaterEnemyScriptSyscallArgs *args) {
     functionName = args->mFunctionName;
     enemy = FindWaterEnemyObject(args->mEnemyId);
     if (enemy) {
-        script = gWaterContextObject.mScriptPlayer.mUnk_00.GetScriptBlock();
+        script = gWaterContextObject.mScriptPlayer.mScript.GetScriptBlock();
         enemy->mScriptRunner.Init(enemy->mScriptStack, 0x80);
         enemy->mScriptRunner.Reset();
         enemy->mScriptRunner.StartNamedFunction(script, functionName);

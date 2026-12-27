@@ -458,7 +458,7 @@ void CCapturePlayer::CopyEntryValues() {
     mMaxChargeLevel = entry->mMaxChargeLevel;
     context = gCurrentCaptureContext;
     if ((context->mScriptedMode & 1) != 0) {
-        scriptedMaxLevel = context->mUnk_c4 != 0;
+        scriptedMaxLevel = context->mAllowsScriptedCharge != 0;
         mMaxChargeLevel = scriptedMaxLevel;
     }
     mIsUndamaged = TRUE;
@@ -1803,7 +1803,7 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
             rechargeRatio = 0x1000;
             if (i != mPartyIndex && mParty[i].mRechargeLeft != 0) {
                 context = mContext;
-                if ((context->mScriptedMode & 1) == 0 || context->mUnk_c5 == 0) {
+                if ((context->mScriptedMode & 1) == 0 || context->mScriptedRechargeStop == 0) {
                     mParty[i].mRechargeLeft--;
                     if (mParty[i].mRechargeLeft == 0) {
                         mParty[i].mIsRefilling = FALSE;

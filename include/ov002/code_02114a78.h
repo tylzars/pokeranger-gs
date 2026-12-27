@@ -13,7 +13,7 @@ class CCommuWaitingRoomContext;
 class CCommuWaitingRoomContext : public CCommuContext {
 public:
     CCommuWaitingRoomContext() {
-        mUnk_57a8 = 0;
+        mUnused57A8 = 0;
         mSetUpPlayerMask = 0;
     }
     BOOL TrySetupPlayer(s32 aid);
@@ -32,7 +32,7 @@ public:
 
     /* 56b8 */ CActorDataManage mPartnerDataManages[4];
     /* 5798 */ struct ActorData *mPartnerData[4];
-    /* 57a8 */ s32 mUnk_57a8;
+    /* 57a8 */ s32 mUnused57A8;
     /* 57ac */ struct ActorData *mSexZeroActorData;
     /* 57b0 */ struct ActorData *mSexOneActorData;
     /* 57b4 */ u8 mSetUpPlayerMask;

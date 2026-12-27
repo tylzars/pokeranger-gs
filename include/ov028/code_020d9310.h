@@ -79,7 +79,7 @@ public:
 
     /* 004 */ s32 mState;
     /* 008 */ s32 mStateFrames;
-    /* 00c */ struct DemoMenu mUnk_0c;
+    /* 00c */ struct DemoMenu mMenu;
     /* 29c */ u8 pad_29c[0x40];
     /* 2dc */ BOOL mShowsMessageWindow;
     /* 2e0 */ BOOL mIsItemDecided;

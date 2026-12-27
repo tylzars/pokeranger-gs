@@ -529,7 +529,7 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    virtual void func_v14();
+    virtual void InitContext();
     s32 UpdateContext(CDemoContext *context, s32 unused);
     void DrawDemoGraphics();
 
@@ -543,7 +543,7 @@ public:
     virtual ~CGameTitleScene();
     virtual void LoadResource();
     virtual s32 GetSceneId();
-    virtual void func_v14();
+    virtual void InitContext();
 };
 
 class CMultiPlayTransmissionMenuScene : public CMultiPlayMenuScene {
@@ -961,7 +961,7 @@ public:
 
     /* 10 */ class CFieldState *mState;
     /* 14 */ class CFieldContext *mContext;
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mUnused18;
 };
 
 class CCommuField : public CFieldScene {
@@ -1141,7 +1141,7 @@ public:
     /* 10 */ s32 mState;
     /* 14 */ s32 mAreaIndex;
     /* 18 */ s32 mPickedCount;
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mUnused1C;
     /* 20 */ s32 mSavedIsAsync;
     /* 24 */ struct MapPlacementData mPlacementData;
     /* 48 */ struct CommuChunkTransfer mTransfer;
@@ -1206,7 +1206,7 @@ public:
     /* 0010 */ s32 mState;
     /* 0014 */ s32 mListKind;
     /* 0018 */ BOOL mIsEntryOpen;
-    /* 001c */ s32 mUnk_1c;
+    /* 001c */ s32 mUnused1C;
     /* 0020 */ MenuManager mMenuManager;
     /* 23a8 */ s32 mRowListIndices[16];
     /* 23e8 */ s32 mListScrollY;
@@ -1403,7 +1403,7 @@ public:
     /* 6c */ s32 mState;
     /* 70 */ s32 mFrames;
     /* 74 */ s32 mDuration;
-    /* 78 */ s32 mUnk_78;
+    /* 78 */ s32 mUnused78;
 };
 
 class CDoubleScreenScene : public CScene {
@@ -1515,7 +1515,7 @@ public:
     /* 0018 */ s16 mSavedCustomPoints;
     /* 001a */ u8 mSavedLevel;
     /* 001b */ u8 mSavedUpgradeLevels[7];
-    /* 0022 */ u8 mUnk_22;
+    /* 0022 */ u8 mSavedPichuSkillCount;
     /* 0023 */ u8 mUnk_23;
     /* 0024 */ struct BrowserEntry mSavedBrowser[500];
     /* 040c */ u8 mSavedLinePoints[0x1f][0x200];

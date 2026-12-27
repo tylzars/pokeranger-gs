@@ -104,7 +104,7 @@ public:
     virtual void ReleaseScreen();
     virtual s32 UpdateScreen();
     virtual void DrawScreen();
-    virtual void func_v9();
+    virtual void NopCommuFieldUpperNormal();
     virtual void UpdateAfterVBlank();
     virtual void SetupWindows();
     virtual void ScrollMap(s32 a1, s32 a2);
@@ -144,16 +144,16 @@ public:
     /* 170 */ s32 mShownPlayerSexes[4];
     /* 180 */ struct ObjFiles *mPaletteFiles;
     /* 184 */ u8 mStateIconPalettes[0x100];
-    /* 284 */ u8 mUnk_284[4][6];
+    /* 284 */ u8 mUnused284[4][6];
     /* 29c */ class MenuManager *mMenuManager;
-    /* 2a0 */ struct BgFiles mUnk_2a0;
+    /* 2a0 */ struct BgFiles mUnusedBgFiles;
     /* 2f8 */ CCommuFieldUpperMap *mMap;
     /* 2fc */ s32 mMapX;
     /* 300 */ s32 mMapY;
     /* 304 */ s32 mLoadStep;
     /* 308 */ u8 pad_308[0x4];
-    /* 30c */ s32 mUnk_30c;
-    /* 310 */ s32 mUnk_310;
+    /* 30c */ s32 mUnused30C;
+    /* 310 */ s32 mUnused310;
     /* 314 */ u8 pad_314[0x8];
 };
 

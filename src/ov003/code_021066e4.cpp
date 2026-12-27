@@ -115,7 +115,7 @@ static inline u8 GetSavedSecondGauge(SaveData *saveData) {
 }
 
 static inline u8 GetSavedMaxChargeLevel(SaveData *saveData) {
-    return GetSaveBlockOf(saveData)->mUnk_3f;
+    return GetSaveBlockOf(saveData)->mMaxChargeLevel;
 }
 
 static inline u8 GetSavedCustomUpgradeLevel(SaveData *saveData, s32 upgradeIndex) {

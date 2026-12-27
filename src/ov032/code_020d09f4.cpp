@@ -50,7 +50,7 @@ void CDownloadMissionEndScene::LoadResource() {
     for (s32 i = 0; i < 7; i++) {
         mSavedUpgradeLevels[i] = gSaveData.GetBlock()->mCustomUpgradeLevels[i];
     }
-    mUnk_22 = gSaveData.GetBlock()->mUnk_47;
+    mSavedPichuSkillCount = gSaveData.GetBlock()->mPichuSkillCount;
     mUnk_23 = gSaveData.GetBlock()->mUnk_48;
     for (s32 i = 0; i < 500; i++) {
         struct BrowserEntry *entry = saveData->GetBrowserEntry(i);
@@ -150,7 +150,7 @@ s32 CDownloadMissionEndScene::Update() {
             for (i = 0; i < 7; i++) {
                 saveData->SetCustomUpgradeLevel(i, mSavedUpgradeLevels[i]);
             }
-            GetSaveBlockWrapper()->mUnk_47 = mUnk_22;
+            GetSaveBlockWrapper()->mPichuSkillCount = mSavedPichuSkillCount;
             GetSaveBlockWrapper()->mUnk_48 = mUnk_23;
             for (i = 0; i < 0x1f4; i++) {
                 SetCaptureCount(saveData, i, mSavedBrowser[i].mCaptureCount);

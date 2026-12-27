@@ -35,8 +35,8 @@ void CTextureBase::SetCharData(NNSG2dCharacterData *charData, s32 unused) {
     }
     mSize = (int) size;
     mColor0Transparent = 1;
-    mUnk_18 = unused;
-    mUnk_1a = 0;
+    mUnused18 = unused;
+    mUnused1A = 0;
 }
 
 void SetTextureCharData(CTexture *texture, NNSG2dCharacterData *charData, s32 unused) {

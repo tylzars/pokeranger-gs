@@ -170,9 +170,9 @@ struct CommuPlayerCommand {
     /* 2 */ u16 mArg;
     /* 4 */ s16 mHostCommand;
     /* 6 */ u16 mHostArg;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mUnused08;
 
-    CommuPlayerCommand() : mCommand(0), mArg(0), mHostCommand(0), mUnk_08(-1) {}
+    CommuPlayerCommand() : mCommand(0), mArg(0), mHostCommand(0), mUnused08(-1) {}
 };
 
 // CommuPlayer.mFlags
@@ -229,9 +229,9 @@ struct CommuSharedMasks {
     /* 0c */ s32 mSignalBits;
     /* 10 */ s16 mLastSignal;
     /* 14 */ s32 mCaptureTargets[4];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mUnused24;
 
-    CommuSharedMasks() : mShownBits(0), mHeldBits(0), mSignalBits(0), mLastSignal(-1), mUnk_24(0) {
+    CommuSharedMasks() : mShownBits(0), mHeldBits(0), mSignalBits(0), mLastSignal(-1), mUnused24(0) {
         for (s32 i = 0; i < 4; i++) {
             mCaptureTargets[i] = 0;
         }
@@ -264,7 +264,7 @@ struct CommuData {
     /* 012c */ struct CommuPlayer mPlayers[4];
     /* 09bc */ struct CommuPokemonGroup mAreaPokemonGroups[11];
     /* 0c7c */ u8 mActorStates[0xc];
-    /* 0c88 */ u8 mUnk_c88[0x30];
+    /* 0c88 */ u8 mUnusedC88[0x30];
     /* 0cb8 */ struct CommuCapturePlayer mCapturePlayers[4];
     /* 0d98 */ struct CaptureParentInfo mParentInfos[4];
     /* 0e48 */ u8 pad_0e48[0x30];
@@ -354,13 +354,13 @@ public:
     /* 07 */ u8 pad_07[0x1];
     /* 08 */ s32 mAreaCount;
     /* 0c */ struct CommuArea mAreas[10];
-    /* ac */ struct CommuAreaUnusedEntry mUnk_ac[4];
+    /* ac */ struct CommuAreaUnusedEntry mUnusedEntries[4];
 };
 
 struct UnkStruct_020420f8 {
     UnkStruct_020420f8();
     ~UnkStruct_020420f8();
-    s32 func_02042100();
+    s32 NopCommuConnect();
 
     /* 0 */ u8 pad_00[0x2];
 };
@@ -381,16 +381,16 @@ public:
     virtual void Disconnect();
     virtual BOOL IsIdle();
     virtual BOOL IsEnding();
-    virtual s32 func_v14();
+    virtual s32 GetConnectStatus();
     virtual s32 func_v15();
     virtual BOOL IsSyncStalled();
     virtual s32 GetConnectedMask();
     virtual s32 IsConnected(s32 aid);
 
     /* 4 */ UnkStruct_020420f8 mUnk_04;
-    /* 6 */ s16 mUnk_06;
+    /* 6 */ s16 mConnectStatus;
     /* 8 */ s16 mUnk_08;
-    /* a */ u16 mUnk_0a;
+    /* a */ u16 mUnused0A;
 };
 
 class CCommuDataManager : public CCommuConnectBase {

@@ -95,9 +95,9 @@ void CCommuCaptureContext::Init(CScene *scene) {
 
     mScene = scene;
     mIsCapturing = FALSE;
-    mUnk_c8 = 0;
+    mUnusedC8 = 0;
     mPrevTimeLeft = 0x69780;
-    gHeaps.func_02001068();
+    gHeaps.NopAllHeaps();
     InitManagers();
     mCountedMemberMask = 0;
     mUnusedMemberCount = 0;
@@ -416,7 +416,7 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
             break;
         case 8:
             StoreParentInfo();
-            mUnk_44 = 1;
+            mUnusedRestartFlag = 1;
             mIsPaused = FALSE;
             SetLocalCommand(ownAid, 9, FALSE);
             mIsCapturing = TRUE;
@@ -457,7 +457,7 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
             }
             RestartCapture();
             SetLocalCommand(ownAid, 0xa, TRUE);
-            mUnk_44 = 1;
+            mUnusedRestartFlag = 1;
             mIsPaused = FALSE;
             break;
         case 0xa:

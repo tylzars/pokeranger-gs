@@ -148,7 +148,7 @@ void CGameTitleScene::LoadResource() {
     context = mContext = &gDemoContextObject;
     mState = (CDemoState *) context->GetState(DEMO_STATE_GAME_TITLE);
     mContext->mState = DEMO_STATE_GAME_TITLE;
-    func_v14();
+    InitContext();
     mContext->mScriptPlayer.Load(0x69f);
     mContext->mScriptPlayer.Init();
     mContext->mScriptPlayer.RunFunction((s8 *) "title_init");
@@ -157,7 +157,7 @@ void CGameTitleScene::LoadResource() {
     gScreenFaders.StartFadeIn(1, 0x1e, 1);
 }
 
-void CGameTitleScene::func_v14() {
+void CGameTitleScene::InitContext() {
     SetSyscallPage(0xe, gDemoSyscalls);
     gSoundManager.LoadGroup(0xfb);
     mContext->Init();

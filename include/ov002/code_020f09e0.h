@@ -13,7 +13,7 @@ public:
     virtual void UpdateFromCommuState(class CFieldContext *context, s32 commuState, class CCommuDataManager *commuData);
     virtual s32 SetState(s32 newState, s32 seqArcIndex);
 
-    /* 924 */ s32 mUnk_924;
+    /* 924 */ s32 mUnused924;
     /* 928 */ BOOL mIsDropped;
     /* 92c */ BOOL mStopsAtGround;
     /* 930 */ BOOL mDropsOnPlayer;

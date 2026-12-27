@@ -96,7 +96,7 @@ s32 CHeap::GetFreeSize() {
     return NNS_FndGetTotalFreeSizeForExpHeap(heap);
 }
 
-s32 CHeap::func_02000eb0() {
+s32 CHeap::NopHeap() {
     return 1;
 }
 
@@ -205,7 +205,7 @@ CHeap *HeapSet::GetHeap(s32 index) {
     return NULL;
 }
 
-s32 HeapSet::func_02001068() {
+s32 HeapSet::NopAllHeaps() {
     s32 result;
     s32 i;
     s32 heapResult;
@@ -213,7 +213,7 @@ s32 HeapSet::func_02001068() {
     result = 1;
     i = 0;
     do {
-        heapResult = mHeaps[i]->func_02000eb0();
+        heapResult = mHeaps[i]->NopHeap();
         i++;
         result &= heapResult;
     } while (i < 4);

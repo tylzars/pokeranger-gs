@@ -69,7 +69,7 @@ public:
     virtual void Stop();
     virtual s32 SetLensFlareKind(s32 kind, s32 frames);
     virtual void InitParticles(s32 unused);
-    virtual void func_v28();
+    virtual void SetupQuad();
     virtual void Advance();
     void UpdateAlphaLimit();
 
@@ -148,7 +148,7 @@ public:
     virtual void FadeIn(s32 frameCount);
     virtual void FadeOut(s32 frameCount);
     virtual void InitParticles(s32 unused);
-    virtual void func_v28();
+    virtual void SetupQuad();
     virtual void Advance();
 
     /* 3d0 */ u8 pad_3d0[0x8];

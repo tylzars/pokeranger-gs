@@ -105,7 +105,7 @@ void CBGText::GetInsertId(s32 slot) {
 
 void CBGText::ArrangeBox(s32 index) {}
 
-s32 CBGText::func_v9(s32 unused) {
+s32 CBGText::NopTextBox(s32 unused) {
     return 0;
 }
 
@@ -288,7 +288,7 @@ void COBJText::SetBoxDoubleSize(s32 index, BOOL isDoubleSize) {
     }
 }
 
-s32 COBJText::func_v9(s32 unused) {
+s32 COBJText::NopTextBox(s32 unused) {
     return 0;
 }
 
@@ -314,8 +314,8 @@ void COBJText::ArrangeBox(s32 index) {
         u32 oam;
 
         for (i = 0; i < mObjBoxes[index].mOamCount; i++) {
-            mObjBoxes[index].mOamEntries[i].mUnk_00_16 += x;
-            x += widths.mWidths[mObjBoxes[index].mOamEntries[i].mUnk_00_14][mObjBoxes[index].mOamEntries[i].mUnk_00_30];
+            mObjBoxes[index].mOamEntries[i].mX += x;
+            x += widths.mWidths[mObjBoxes[index].mOamEntries[i].mShape][mObjBoxes[index].mOamEntries[i].mSize];
         }
         scale[0] = 0x1000;
         scale[1] = 0x800;

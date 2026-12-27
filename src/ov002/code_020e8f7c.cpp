@@ -90,14 +90,14 @@ CFieldEnemyPokemonState *FieldEnemyStateManage::AllocState() {
 
 CFieldEnemyPokemonState::CFieldEnemyPokemonState() {
     mFollowOffsetX = 0;
-    mUnk_14 = 0;
+    mUnused14 = 0;
 }
 
 void CFieldEnemyPokemonState::Init() {
-    mUnk_14 = 0;
+    mUnused14 = 0;
     mFollowOffsetX = 0;
-    mUnk_18 = 0x1000;
-    mUnk_28 = -1;
+    mUnused18 = 0x1000;
+    mUnused28 = -1;
 }
 
 void CFieldEnemyPokemonState::Update(s32 frameStep, CFieldPokemon *pokemon) {}
@@ -145,22 +145,22 @@ void CFieldEnemyPokemonState::OnTouchLeave(CFieldContext *context, CFieldPokemon
     gFieldTouchManage.SetExclusiveTouchable(NULL);
 }
 
-void CFieldEnemyPokemonState::func_v7(s32 frameStep, CFieldPokemon *pokemon) {
+void CFieldEnemyPokemonState::ClearIcon(s32 frameStep, CFieldPokemon *pokemon) {
     pokemon->ClearIconCode();
 }
 
 void CFieldEnemyPokemonState::Reset() {
-    mUnk_14 = 0;
+    mUnused14 = 0;
     mFollowOffsetX = 0;
-    mUnk_10 = 0;
-    mUnk_28 = -1;
+    mUnused10 = 0;
+    mUnused28 = -1;
 }
 
 void CFieldPokemonState::OnCollision(CFieldActor *actor, s32 contactState) {}
 
 void CFieldPokemonState::Reset() {}
 
-void CFieldPokemonState::func_v7(s32 frameStep, CFieldPokemon *pokemon) {}
+void CFieldPokemonState::ClearIcon(s32 frameStep, CFieldPokemon *pokemon) {}
 
 void CFieldPokemonState::OnTouchLeave(CFieldContext *context, CFieldPokemon *pokemon) {}
 

@@ -272,8 +272,8 @@ s32 BackupManager::UpdateSave(s32 erase) {
                         mCopyChecksums[j] = 0;
                     }
                     mCopyIndex = 0;
-                    mUnk_52 = 0;
-                    mUnk_56 = 0;
+                    mUnused52 = 0;
+                    mUnused56 = 0;
                 }
                 if (needsNewHeader == FALSE) {
                     u32 totalSize = gBackupTotalSize;

@@ -89,11 +89,12 @@ public:
     void NopAfterDraw();
     CCaptureContext()
         : mPrevState(0), mState(CAPTURE_STATE_NONE), mNextState(CAPTURE_STATE_NONE), mNextSceneId(-1), mIsPaused(FALSE),
-          mUnk_24(0), mEnableFlags(0xffff), mIsInputEnabled(FALSE), mProgress(0), mScriptValue(0), mScriptedMode(0),
+          mUnused24(0), mEnableFlags(0xffff), mIsInputEnabled(FALSE), mProgress(0), mScriptValue(0), mScriptedMode(0),
           mIsPlayStarted(FALSE), mMemberMask(0), mPrevMemberMask(0), mChangedMembers(0), mFrameChangedMembers(0),
-          mHostState(0), mHostStateArg(0), mUnk_35(1), mUnk_36(0), mFreeSlotMask(0xff), mNewMemberCount(0),
-          mNewMemberMask(0), mUnk_3a(0), mUnk_3b(0), mHostMissingFrames(0), mUnk_40(0), mUnk_44(0), mIsIntrusion(FALSE),
-          mBlinkMode(0), mBlinkFrames(0), mKeepsRunning(FALSE), mBonusPointsDisplay(0), mUnk_c8(1) {}
+          mHostState(0), mHostStateArg(0), mIsHostNotCapturing(1), mHasSeenHostPlayStarted(0), mFreeSlotMask(0xff),
+          mNewMemberCount(0), mNewMemberMask(0), mUnused3A(0), mHostNotStartedCount(0), mHostMissingFrames(0),
+          mUnused40(0), mUnusedRestartFlag(0), mIsIntrusion(FALSE), mBlinkMode(0), mBlinkFrames(0),
+          mKeepsRunning(FALSE), mBonusPointsDisplay(0), mUnusedC8(1) {}
     void InitResources();
     void StorePokemonInfo();
     void LoadGraphics();
@@ -174,7 +175,7 @@ public:
     /* 018 */ s32 mNextSceneId;
     /* 01c */ s32 mUpdateFrames;
     /* 020 */ BOOL mIsPaused;
-    /* 024 */ s32 mUnk_24;
+    /* 024 */ s32 mUnused24;
     /* 028 */ u16 mEnableFlags;
     /* 02a */ u8 mIsInputEnabled;
     /* 02b */ u8 mProgress;
@@ -187,17 +188,17 @@ public:
     /* 032 */ u8 mFrameChangedMembers;
     /* 033 */ u8 mHostState;
     /* 034 */ u8 mHostStateArg;
-    /* 035 */ u8 mUnk_35;
-    /* 036 */ u8 mUnk_36;
+    /* 035 */ u8 mIsHostNotCapturing;
+    /* 036 */ u8 mHasSeenHostPlayStarted;
     /* 037 */ u8 mFreeSlotMask;
     /* 038 */ u8 mNewMemberCount;
     /* 039 */ u8 mNewMemberMask;
-    /* 03a */ u8 mUnk_3a;
-    /* 03b */ u8 mUnk_3b;
+    /* 03a */ u8 mUnused3A;
+    /* 03b */ u8 mHostNotStartedCount;
     /* 03c */ u16 mHostMissingFrames;
     /* 03e */ u8 pad_3e[0x2];
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ s32 mUnk_44;
+    /* 040 */ s32 mUnused40;
+    /* 044 */ s32 mUnusedRestartFlag;
     /* 048 */ BOOL mIsIntrusion;
     /* 04c */ u8 mBlinkMode;
     /* 04d */ u8 mBlinkFrames;
@@ -217,10 +218,10 @@ public:
     /* 0c0 */ u16 mScriptedSkillPower;
     /* 0c2 */ u8 mScriptedRecovery;
     /* 0c3 */ u8 mIsInputBlocked;
-    /* 0c4 */ u8 mUnk_c4;
-    /* 0c5 */ u8 mUnk_c5;
+    /* 0c4 */ u8 mAllowsScriptedCharge;
+    /* 0c5 */ u8 mScriptedRechargeStop;
     /* 0c6 */ u8 pad_c6[0x2];
-    /* 0c8 */ s32 mUnk_c8;
+    /* 0c8 */ s32 mUnusedC8;
     /* 0cc */ CCaptureBG mResultBG;
     /* 200 */ BOOL mShowsResultBG;
 };

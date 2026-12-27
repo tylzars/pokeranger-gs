@@ -217,7 +217,7 @@ public:
         mLineHandle.mTargetLine.mStartY = position->mY;
         mLineHandle.mTargetLine.mEndX = position->mX;
         mLineHandle.mTargetLine.mEndY = position->mY;
-        mLineHandle.mTargetLine.mUnk_0c = 1;
+        mLineHandle.mTargetLine.mUnused0C = 1;
         if (mLineHandle.mHeadActor != 0) {
             mLineHandle.mHeadActor->Enable();
             mLineHandle.mHeadActor->SetPositionXY(position->mX, position->mY);

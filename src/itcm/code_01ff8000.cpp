@@ -67,7 +67,7 @@ void CDLChainProcessor::AdvanceChain() {
     remaining = count - 1;
     mEntriesRemaining = remaining;
     if (remaining == 0) {
-        mUnk_18 = 0;
+        mUnused18 = 0;
         return;
     }
     mCurrentEntry = mCurrentEntry + 1;

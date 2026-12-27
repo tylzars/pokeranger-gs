@@ -130,8 +130,8 @@ void CEnvEffMassEmitter::Setup(void *data) {
     mInstanceIndex = 0;
     mKind = setup->mKind;
     SetupParticles(setup);
-    mUnk_400 = 1;
-    mUnk_404 = 1;
+    mUnused400 = 1;
+    mUnused404 = 1;
     mTexAnimInterval = 2;
     mUpdateFrames = 0;
     mVisible = TRUE;
@@ -1610,4 +1610,4 @@ void CEnvEffMassEmitter::FadeOut(s32 frameCount) {}
 
 void CEnvEffMassEmitter::FadeIn(s32 frameCount) {}
 
-void CEnvEffMassEmitter::func_v28() {}
+void CEnvEffMassEmitter::SetupQuad() {}

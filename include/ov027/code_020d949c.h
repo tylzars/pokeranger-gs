@@ -40,7 +40,7 @@ struct LinkTransfer {
     /* 08 */ struct LinkPacket *mSendPacket;
     /* 0c */ struct LinkPacket *mReceivePacket;
     /* 10 */ s32 mSize;
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mUnused14;
     /* 18 */ u8 mDirection;
     /* 19 */ u8 mState;
     /* 1a */ u8 mTimer;

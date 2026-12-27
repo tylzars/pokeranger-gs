@@ -40,7 +40,7 @@ public:
     virtual void FadeIn(s32 frameCount);
     virtual void FadeOut(s32 frameCount);
     virtual void InitParticles(s32 isDelayed);
-    virtual void func_v28();
+    virtual void SetupQuad();
     virtual void Advance();
     virtual void ResetWithEffectId(s32 effectId);
     void InitParticleFade(struct VolcanoParticle *particle, BOOL isDelayed);

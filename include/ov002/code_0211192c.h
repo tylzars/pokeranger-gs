@@ -40,8 +40,8 @@ public:
 
     /* 04 */ s32 mState;
     /* 08 */ u8 pad_08[0x10];
-    /* 18 */ struct MapPlacementData mUnk_18;
-    /* 3c */ struct CommuChunkTransfer mUnk_3c;
+    /* 18 */ struct MapPlacementData mUnusedPlacementData;
+    /* 3c */ struct CommuChunkTransfer mUnusedTransfer;
 };
 
 class CCommuWarpPoint : public CFieldActor {

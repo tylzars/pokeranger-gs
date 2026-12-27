@@ -140,7 +140,7 @@ s32 CFieldPlayerControl::OnTouchReleased(CFieldContext *context, s32 touchX, s32
     gFieldTouchManage.SetExclusiveTouchable(NULL);
     mReleasedFrames = 0;
     if (mReleaseGapFrames >= 0x14) {
-        mUnk_64 = 0;
+        mUnused64 = 0;
     }
     mReleaseGapFrames = 0;
     return 1;
@@ -782,7 +782,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
     if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mDashSpeedThreshold &&
         mPlayer->mMoveState != 0 && (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
         mPlayer->mRideActionState = 1;
-        if (gSaveData.GetBlock()->mUnk_00_7 == 0) {
+        if (gSaveData.GetBlock()->mIsJumpPointNoButton == 0) {
             context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
     }
@@ -848,7 +848,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                     length = ComputeApproxLength(mVelocity.mX, mVelocity.mY);
                     mPlayer->mActionFrameCount = (DivFixed(length, 0x4800) >> 12) + 1;
                     mPlayer->mHasJumpPoint = TRUE;
-                    gSaveData.GetBlock()->mUnk_00_7 = jumpPoint->mUnk_04_1;
+                    gSaveData.GetBlock()->mIsJumpPointNoButton = jumpPoint->mNoButton;
                     if (length > 0x100000) {
                         mDashJumpHeight = 0x30000;
                         seqId = 0xf;
@@ -906,7 +906,7 @@ void CFieldPlayerControl::UpdateRide0(BOOL isMoving, CFieldContext *context, Vec
                 mPlayer->mRideActionState = 0;
                 mPlayer->mIsDashing = FALSE;
                 mPlayer->mDrawImp.StopAfterimages(1);
-                if (gSaveData.GetBlock()->mUnk_00_7 == 0) {
+                if (gSaveData.GetBlock()->mIsJumpPointNoButton == 0) {
                     context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
                 }
             }
@@ -1029,7 +1029,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
     if (mIsDashRequested != FALSE && mPlayer->mSpeed >= gPlayerControlParams->mDashSpeedThreshold &&
         mPlayer->mMoveState != 0 && (mPlayer->mRideActionState == 0 || mPlayer->mRideActionState == 4)) {
         mPlayer->mRideActionState = 1;
-        if (saveData->GetBlock()->mUnk_00_7 == 0) {
+        if (saveData->GetBlock()->mIsJumpPointNoButton == 0) {
             context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
         }
     }
@@ -1094,7 +1094,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                     length = ComputeApproxLength(mVelocity.mX, mVelocity.mY);
                     mPlayer->mActionFrameCount = (DivFixed(length, 0x4000) >> 12) + 1;
                     mPlayer->mHasJumpPoint = TRUE;
-                    gSaveData.GetBlock()->mUnk_00_7 = jumpPoint->mUnk_04_1;
+                    gSaveData.GetBlock()->mIsJumpPointNoButton = jumpPoint->mNoButton;
                     mDashJumpHeight = 0x1c000;
                     mHasLandingPoint = TRUE;
                     mLandingPosition.mX = x;
@@ -1144,7 +1144,7 @@ void CFieldPlayerControl::UpdateRide2(BOOL isMoving, CFieldContext *context, Vec
                 mPlayer->mRideActionState = 0;
                 mPlayer->mIsDashing = FALSE;
                 mPlayer->mDrawImp.StopAfterimages(1);
-                if (saveData->GetBlock()->mUnk_00_7 == 0) {
+                if (saveData->GetBlock()->mIsJumpPointNoButton == 0) {
                     context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
                 }
             }
@@ -1315,7 +1315,7 @@ void CFieldPlayerControl::ResetMovement() {
     mLastMove.mY = mVelocity.mY;
     mReleaseGapFrames = 0;
     mReleasedFrames = 0;
-    mUnk_64 = 0;
+    mUnused64 = 0;
     mIsDashRequested = FALSE;
     if (mPlayer == NULL) {
         return;

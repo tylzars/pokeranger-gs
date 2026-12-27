@@ -292,7 +292,7 @@ void CDemoLargeBmpMap::ReleaseData() {
     void *headerBuffer;
 
     mHeader = NULL;
-    mUnk_24.Unload();
+    mUnusedFile.Unload();
     blockBuffer = mBlockBuffer;
     if (blockBuffer != NULL) {
         FreeMemory(blockBuffer);
@@ -701,7 +701,7 @@ void CDemoLargeBmpMapLayerPlane::BuildCommandLists(s32 texAddress, s32 plttAddre
     transparent = isColor0Transparent != 0;
     mSetupListSize = 0;
     mTileListSize = 0;
-    mUnk_c6f8 = 0;
+    mUnusedC6F8 = 0;
     mPlttAddress = plttAddress;
     InitCommandList(&writer, mSetupList, 0x60);
     AddCommandListViewport(&writer, 0, 0, 0xff, 0xbf);

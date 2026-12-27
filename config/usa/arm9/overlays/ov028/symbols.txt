@@ -6,7 +6,7 @@ _ZN10CDemoSceneD0Ev kind:function(arm,size=0x14) addr:0x020d1bbc
 _ZN10CDemoSceneD2Ev kind:function(arm,size=0x4) addr:0x020d1bd0
 _ZN10CDemoScene12InitGraphicsEv kind:function(arm,size=0x260) addr:0x020d1bd4
 _ZN10CDemoScene12LoadResourceEv kind:function(arm,size=0x15c) addr:0x020d1e34
-_ZN10CDemoScene8func_v14Ev kind:function(arm,size=0xa0) addr:0x020d1f90
+_ZN10CDemoScene11InitContextEv kind:function(arm,size=0xa0) addr:0x020d1f90
 _ZN10CDemoScene15ReleaseResourceEv kind:function(arm,size=0x74) addr:0x020d2030
 _ZN10CDemoScene6UpdateEv kind:function(arm,size=0x14) addr:0x020d20a4
 _ZN10CDemoScene13UpdateContextEP12CDemoContexti kind:function(arm,size=0x104) addr:0x020d20b8
@@ -368,7 +368,7 @@ _ZN15CGameTitleSceneC1Ev kind:function(arm,size=0x20) addr:0x020dc7a4
 _ZN15CGameTitleSceneD1Ev kind:function(arm,size=0x14) addr:0x020dc7c4
 _ZN15CGameTitleSceneD0Ev kind:function(arm,size=0x1c) addr:0x020dc7d8
 _ZN15CGameTitleScene12LoadResourceEv kind:function(arm,size=0xf0) addr:0x020dc7f4
-_ZN15CGameTitleScene8func_v14Ev kind:function(arm,size=0x54) addr:0x020dc8e4
+_ZN15CGameTitleScene11InitContextEv kind:function(arm,size=0x54) addr:0x020dc8e4
 gDemoSceneryTextureIds kind:data(any) addr:0x020dc938 local
 gDemoSceneryActorDataIds kind:data(any) addr:0x020dc940 local
 gDemoPreloadTextureIds kind:data(any) addr:0x020dc948 local

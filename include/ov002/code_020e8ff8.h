@@ -17,13 +17,13 @@ public:
     virtual void OnTouchRelease(class CFieldContext *context, class CFieldPokemon *pokemon);
     virtual void OnTouchLeave(class CFieldContext *context, class CFieldPokemon *pokemon);
     virtual void OnCollision(class CFieldActor *actor, s32 contactState);
-    virtual void func_v7(s32 frameStep, class CFieldPokemon *pokemon);
+    virtual void ClearIcon(s32 frameStep, class CFieldPokemon *pokemon);
     virtual void Reset();
 
     /* 004 */ s32 mStateFlags;
     /* 008 */ s32 mFollowOffsetX;
     /* 00c */ s32 mFollowOffsetY;
-    /* 010 */ s32 mUnk_10;
+    /* 010 */ s32 mUnused10;
 };
 
 // bits of CFieldCompanionState::mFollowFlags
@@ -37,7 +37,7 @@ public:
     CFieldCompanionState() {
         mFollowOffsetX = -0x8000;
         mFollowOffsetY = -0x8000;
-        mUnk_10 = 0x8000;
+        mUnused10 = 0x8000;
         mFollowTrail.mPointCount = 0;
         mFollowTrail.mLeader = 0;
         mFollowTrail.mFollowedActor = 0;

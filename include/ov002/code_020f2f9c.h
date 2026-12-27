@@ -34,7 +34,7 @@ public:
     void UpdateState(CFieldContext *context);
     BOOL CheckPlayerHit(CFieldContext *context);
 
-    /* 924 */ s32 mUnk_924;
+    /* 924 */ s32 mUnused924;
 };
 
 class CFieldTargetObjectSpout : public CFieldTargetObject {

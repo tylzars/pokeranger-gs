@@ -24,7 +24,7 @@ public:
     virtual void Leave(CFieldContext *context);
 
     /* 10 */ s32 mClearStep;
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mUnused14;
 };
 
 class CCommuFieldGameOverState : public CFieldMapJumpState {

@@ -558,7 +558,7 @@ public:
     virtual void FadeIn(s32 unused);
     virtual void FadeOut(s32 unused);
     virtual void InitParticles(s32 unused);
-    virtual void func_v28() = 0;
+    virtual void SetupQuad() = 0;
     virtual void Advance() = 0;
     void InitPartMaterialAndQuad(s32 part, struct EnvEffectParamRecord *record);
     void StartFade(s32 isFadeIn, s32 frameCount);
@@ -570,12 +570,12 @@ public:
 
     /* 0cc */ struct EnvEffectQuad mQuad;
     /* 0e8 */ BOOL mIsFadedIn;
-    /* 0ec */ s32 mUnk_ec;
+    /* 0ec */ s32 mUnusedEC;
     /* 0f0 */ s32 mState;
     /* 0f4 */ s32 mUpdateFrames;
     /* 0f8 */ struct EnvEffectParamRecord *mParamRecord;
     /* 0fc */ struct EnvEffectAnimRecord *mAnimRecord;
-    /* 100 */ s32 mUnk_100;
+    /* 100 */ s32 mUnused100;
     /* 104 */ struct EnvEffectParamRecord *mParamRecords[4];
     /* 114 */ struct EnvEffectAnimRecord *mAnimRecords[4];
     /* 124 */ struct ScaleAnim mScaleAnim;
@@ -583,7 +583,7 @@ public:
     /* 170 */ BOOL mIsPlaced;
     /* 174 */ s32 mParticleCount;
     /* 178 */ s32 pad_178[2];
-    /* 180 */ s32 mUnk_180;
+    /* 180 */ s32 mUnused180;
     /* 184 */ s32 mWrapCheckFrames;
     /* 188 */ u8 pad_188[0x8];
     /* 190 */ s32 mViewX;
@@ -604,7 +604,7 @@ public:
     /* 27c */ struct EnvEffectMaterial mMaterials[5];
     /* 330 */ struct EnvEffectQuad mQuads[5];
     /* 3bc */ struct AlphaRamp mFade;
-    /* 3c8 */ struct Vec2 mUnk_3c8;
+    /* 3c8 */ struct Vec2 mKindValues;
 };
 
 struct FieldMapDataRow;

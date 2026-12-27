@@ -22,11 +22,11 @@ public:
     /* 004 */ s32 mSelectedIndex;
     /* 008 */ struct CommuMenuItem mItems[20];
     /* 2d8 */ s32 mItemCount;
-    /* 2dc */ s32 mUnk_2dc;
+    /* 2dc */ s32 mUnused2DC;
     /* 2e0 */ s32 mResult;
     /* 2e4 */ u8 pad_2e4[0x25c];
     /* 540 */ BOOL mIsEnabled;
-    /* 544 */ s32 mUnk_544;
+    /* 544 */ s32 mUnused544;
 };
 
 extern s32 gWirelessState;

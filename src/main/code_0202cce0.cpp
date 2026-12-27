@@ -322,7 +322,7 @@ void CEnvEffectRain::InitParticles(s32 unused) {
     mIsPlaced = TRUE;
 }
 
-void CEnvEffectRain::func_v28() {
+void CEnvEffectRain::SetupQuad() {
     u32 seed;
     s32 randomBits;
 

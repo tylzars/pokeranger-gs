@@ -48,7 +48,7 @@ struct LinkChildWork {
     /* 38 */ u16 mScanTimer;
     /* 3a */ u8 mAcceptedResultCount;
     /* 3b */ u8 mUnk_3b_0 : 4;
-    /* 3b */ u8 mUnk_3b_4 : 4;
+    /* 3b */ u8 mStatus : 4;
 };
 
 struct LinkBssDesc {

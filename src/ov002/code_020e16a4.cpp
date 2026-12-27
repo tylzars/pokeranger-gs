@@ -210,7 +210,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep) {
             if (mUsesFade) {
                 context->mActiveFlags = 0xcb2cf;
             }
-            if (context->mUnk_21b0) {
+            if (context->mScriptDismounts) {
                 (context->GetPlayer(-1))->ApplyPlayerData();
                 context->GetPlayer(-1)->SetAnim(1, 1);
                 context->GetPlayer(-1)->mHeightMotion.mBaseHeight = 0;
@@ -596,7 +596,8 @@ void CFieldAuthoringEventState::Leave(CFieldContext *contextArg) {
     (context->GetPlayer(-1))->SetFacingMode(0, NULL);
     context->mNpcManage->ShowQuestIcons();
     if ((gSaveData.GetSaveValue(0xb) != 0 || gSaveData.GetSaveValue(0x12) != 0 || gSaveData.GetSaveValue(0x13) != 0) &&
-        !gSaveData.GetBlock()->mIsLeftButtonLocked && *&context->mMapKind == 0 && !gSaveData.GetBlock()->mUnk_00_7) {
+        !gSaveData.GetBlock()->mIsLeftButtonLocked && *&context->mMapKind == 0 &&
+        !gSaveData.GetBlock()->mIsJumpPointNoButton) {
         context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
         context->mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);

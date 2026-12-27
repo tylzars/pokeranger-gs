@@ -43,7 +43,7 @@ CFieldPartyAbsorbState::CFieldPartyAbsorbState() {}
 
 void CFieldPartyAbsorbState::Enter(CFieldContext *context) {
 
-    mUnk_04 = 0;
+    mUnused04 = 0;
     mStateFrames = 0;
     context->mActiveFlags = 0xcbaff;
     if (gSaveData.GetBlock()->mIsPartyAbsorbed == FALSE) {

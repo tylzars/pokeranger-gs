@@ -138,7 +138,7 @@ BOOL CRangerNetScene::HasSlotData(s32 slot) {
 BOOL CRangerNetScene::IsSlotUnlocked(s32 slot) {
     s32 saveByte;
 
-    saveByte = gSaveData.GetBlock()->mUnk_18c4;
+    saveByte = gSaveData.GetBlock()->mRangerNetUnlockLevel;
     if (saveByte == 2) {
         return TRUE;
     }

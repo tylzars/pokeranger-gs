@@ -16,7 +16,7 @@ public:
     virtual void DrawState();
     virtual void Leave(CFieldContext *context);
 
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mUnused04;
     /* 08 */ BOOL mIsReleasing;
     /* 0c */ s32 mStateFrames;
 };
@@ -66,13 +66,13 @@ public:
     virtual void OnTouchPress(class CFieldContext *context, class CFieldPokemon *pokemon);
     virtual void OnTouchRelease(class CFieldContext *context, class CFieldPokemon *pokemon);
     virtual void OnTouchLeave(class CFieldContext *context, class CFieldPokemon *pokemon);
-    virtual void func_v7(s32 frameStep, class CFieldPokemon *pokemon);
+    virtual void ClearIcon(s32 frameStep, class CFieldPokemon *pokemon);
     virtual void Reset();
 
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
+    /* 014 */ s32 mUnused14;
+    /* 018 */ s32 mUnused18;
     /* 01c */ u8 pad_1c[0xc];
-    /* 028 */ s32 mUnk_28;
+    /* 028 */ s32 mUnused28;
 };
 
 struct FieldEnemyStateManage {

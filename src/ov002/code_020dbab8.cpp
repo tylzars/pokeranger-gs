@@ -784,7 +784,7 @@ void CFieldTargetClearState::OnFieldEvent(s32 event, void *source) {
                     mState = TARGET_CLEAR_STATE_CONFIRM_DELAY;
                 }
             }
-            mLineHandle.mTargetLine.mUnk_0c = 0;
+            mLineHandle.mTargetLine.mUnused0C = 0;
             if (mLineHandle.mHeadActor != NULL) {
                 mLineHandle.mHeadActor->Disable();
             }
@@ -1609,7 +1609,7 @@ void CFieldTargetClearState::CancelLine() {
     s32 i;
 
     mSelectedPokemon = NULL;
-    mLineHandle.mTargetLine.mUnk_0c = 0;
+    mLineHandle.mTargetLine.mUnused0C = 0;
     firstActor = mLineHandle.mHeadActor;
     if (firstActor) {
         firstActor->Disable();

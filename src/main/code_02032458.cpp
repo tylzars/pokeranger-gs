@@ -49,7 +49,7 @@ void CEnvEffectGimickStorm::Reset() {
     i = 0;
     mEffectId = 0x37;
     mInstanceIndex = i;
-    mUnk_fc = i;
+    mUnusedFC = i;
     do {
         mParamRecords[i] = NULL;
         mAnimRecords[i] = NULL;
@@ -70,7 +70,7 @@ void CEnvEffectGimickStorm::Setup(void *data) {
 
     SetRectAndPivot(setup->mX, setup->mY, setup->mParamRecord->mWidth, setup->mParamRecord->mHeight, ENV_PIVOT_CENTER);
     i = 0;
-    mUnk_fc = setup->mUnk_28;
+    mUnusedFC = setup->mUnk_28;
     while (i < 4) {
         mParamRecords[i] = setup->mParamRecords[i];
         mAnimRecords[i] = setup->mAnimRecords[i];
@@ -114,7 +114,7 @@ void CEnvEffectGimickStorm::Setup(void *data) {
     mQuad.mTextureHeight = mTextureHeight;
     InitQuad(&mQuad, 0);
     InitParticles(0);
-    mUnk_180 = 1;
+    mUnused180 = 1;
     mWrapCheckFrames = 1;
     mAnimRecord->InitScaleAnim(&mScaleAnim);
     mParamRecord->InitFade(&mFadeInRamp, 1);

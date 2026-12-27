@@ -34,19 +34,19 @@ public:
 class CDLChainProcessor : public IDrawableListener {
 public:
     CDLChainProcessor()
-        : mUnk_04(0), mUnk_08(NULL), mEntriesRemaining(0), mUnk_18(0), mSendStartWord(1), mCallback(NULL) {}
+        : mUnused04(0), mUnusedBuffer(NULL), mEntriesRemaining(0), mUnused18(0), mSendStartWord(1), mCallback(NULL) {}
     ~CDLChainProcessor();
     virtual void OnDrawDone();
     void SendCurrentList(s32 async);
     void AdvanceChain();
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
+    /* 04 */ s32 mUnused04;
+    /* 08 */ void *mUnusedBuffer;
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ s32 mEntriesRemaining;
     /* 14 */ struct DLChainEntry *mCurrentEntry;
 // set, never read
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mUnused18;
     /* 1c */ s32 mSendStartWord;
     /* 20 */ struct DLChainCallback *mCallback;
 };

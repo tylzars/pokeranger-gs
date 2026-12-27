@@ -35,7 +35,7 @@ struct PaletteFiles {
     void UploadRowByFileId(BOOL isObj, s32 screen, s32 row, s32 fileId);
     void UploadFileRow(s32 index, BOOL isObj, s32 screen, s32 row);
     /* 00 */ CNCLRFile mFiles[2];
-    /* 38 */ s32 mUnk_38;
+    /* 38 */ s32 mUnused38;
 };
 
 void LoadFontFile(struct TextFont *entry, s32 fileId);

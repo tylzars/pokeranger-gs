@@ -48,7 +48,7 @@
 CTutorialManage gTutorialManage;
 
 CTutorialManage::CTutorialManage()
-    : mTouchEmulation(0), mFlags(0), mUnk_24(-1), mActorDataManage(NULL), mCharVramOffset(0), mPaletteVramOffset(0),
+    : mTouchEmulation(0), mFlags(0), mUnused24(-1), mActorDataManage(NULL), mCharVramOffset(0), mPaletteVramOffset(0),
       mMessageFileCount(0), mLoadingMessageFile(NULL), mScriptResult(0x10) {}
 
 TutorialFileSlot::TutorialFileSlot() {}
@@ -154,7 +154,7 @@ void CTutorialManage::ReleaseTutorial() {
     }
     i = 0;
     self->mActorDataManage = NULL;
-    self->mUnk_24 = i - 1;
+    self->mUnused24 = i - 1;
     self->mTouchEmulation = NULL;
     if (self->mMessageFileCount > 0) {
         do {

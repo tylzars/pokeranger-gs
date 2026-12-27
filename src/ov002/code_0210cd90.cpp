@@ -213,7 +213,7 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
         }
         InitPlayerPartner(i, gCommuData.mPlayers[i].mPokemonId);
     }
-    mUnk_2380 = 0;
+    mUnused2380 = 0;
     mIsFinalRequested = FALSE;
     mFieldFrames = 0;
     if (mCommuUpper != NULL) {

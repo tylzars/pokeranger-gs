@@ -28,7 +28,7 @@ struct CaptureSetup {
     /* 11 */ u8 pad_11[0x3];
     /* 14 */ s32 mTutorialIndex;
     /* 18 */ u16 mMessageIndex;
-    /* 1a */ u16 mUnk_1a;
+    /* 1a */ u16 mUnused1A;
 };
 
 struct CaptureRecordUpdate {

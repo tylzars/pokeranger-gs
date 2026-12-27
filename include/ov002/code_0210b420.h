@@ -38,7 +38,7 @@ public:
 // set, never read
     /* 8a8 */ u16 mLastFacingAngle;
     /* 8aa */ u8 mAid;
-    /* 8ac */ CFieldPokemon mUnk_8ac;
+    /* 8ac */ CFieldPokemon mUnusedPokemon;
     /* 1110 */ CFieldCompanionState mCompanion;
     /* 1244 */ u8 pad_1244[0x4];
     /* 1248 */ CCommuTextPrimitive mTextPrimitive;

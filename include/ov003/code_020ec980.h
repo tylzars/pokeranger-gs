@@ -71,13 +71,13 @@ struct PartyAssistMenu {
     /* 0004 */ u8 mState;
     /* 0005 */ u8 pad_05[0x3];
     /* 0008 */ ObjFiles mFiles;
-    /* 0080 */ CG2DCell mUnk_80;
+    /* 0080 */ CG2DCell mUnusedCell;
     /* 0108 */ CG2DCell mPartnerCell;
     /* 0190 */ PartyAssistMenuItem mItems[PARTY_MENU_ITEM_MAX];
     /* 3a70 */ u8 mItemCount;
     /* 3a71 */ u8 mPartnerItemIndex;
     /* 3a72 */ u8 pad_3a72[0x2];
-    /* 3a74 */ COBJText mUnk_3a74;
+    /* 3a74 */ COBJText mUnusedText;
 };
 
 class CActor *FindNearestPokemonActor(CapturePartyAssistManage *unused, CapturePartyAssistManage *origin);

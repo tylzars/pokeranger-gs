@@ -92,9 +92,9 @@ void CDemoMenuState::Enter(CDemoContext *contextParam) {
     colorFilter = &context->mColorFilter;
     colorFilter->mDraws[1].mColor = colorFilter->mDraws[0].mColor = 0;
     colorFilter->StartFade(0, 0, 0, 0x10000);
-    mUnk_0c.Init();
-    mUnk_0c.Load();
-    mUnk_0c.mFlags = mUnk_0c.mFlags | DEMO_MENU_FLAG_ACTIVE;
+    mMenu.Init();
+    mMenu.Load();
+    mMenu.mFlags = mMenu.mFlags | DEMO_MENU_FLAG_ACTIVE;
     context->mBlinkingMessage.mFlags =
         (context->mBlinkingMessage.mFlags | DEMO_MESSAGE_KEEP_PLANES) & ~(DEMO_MESSAGE_SHOWN | 1);
     gScreenFaders.StartFadeIn(0, 8, 0);
@@ -117,9 +117,9 @@ void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
         case DEMO_MENU_STATE_INPUT:
             if (context->UpdateNoInputFrames() == TRUE) {
                 mState = DEMO_MENU_STATE_FADE_OUT;
-            } else if (mUnk_0c.UpdateInput() == TRUE) {
+            } else if (mMenu.UpdateInput() == TRUE) {
                 mStateFrames = 0;
-                if (context->mSaveState == DEMO_SAVE_LOADED && mUnk_0c.mSelectedIndex == DEMO_MENU_ITEM_PLAYER_SELECT) {
+                if (context->mSaveState == DEMO_SAVE_LOADED && mMenu.mSelectedIndex == DEMO_MENU_ITEM_PLAYER_SELECT) {
                     mState = DEMO_MENU_STATE_CONFIRM_DELAY;
                 } else {
                     mIsItemDecided = TRUE;
@@ -136,7 +136,7 @@ void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
             break;
         case DEMO_MENU_STATE_CONFIRM_OPEN:
             if (gScreenFaders.IsFading(0) == FALSE) {
-                mUnk_0c.Release();
+                mMenu.Release();
                 gMessageWindow.Init(3, 0, 1);
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
                 gMessageWindow.StartMessage(0x10000e8, 0x14, 0, 1, 0, TRUE, 1, FALSE);
@@ -165,10 +165,10 @@ void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
             if (gScreenFaders.IsFading(0) == FALSE) {
                 gMessageWindow.ReleaseMessageWindow();
                 mShowsMessageWindow = FALSE;
-                mUnk_0c.Load();
-                mUnk_0c.mFlags |= DEMO_MENU_FLAG_ACTIVE;
-                mUnk_0c.mSelectedIndex = DEMO_MENU_ITEM_PLAYER_SELECT;
-                mUnk_0c.MoveCursor();
+                mMenu.Load();
+                mMenu.mFlags |= DEMO_MENU_FLAG_ACTIVE;
+                mMenu.mSelectedIndex = DEMO_MENU_ITEM_PLAYER_SELECT;
+                mMenu.MoveCursor();
                 gScreenFaders.StartFadeIn(0, 8, 0);
                 gScreenFaders.StartFadeIn(1, 8, 0);
                 mState = DEMO_MENU_STATE_FADE_IN;
@@ -184,7 +184,7 @@ void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
         case DEMO_MENU_STATE_EXIT:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 if (mIsItemDecided == TRUE) {
-                    switch (mUnk_0c.mSelectedIndex) {
+                    switch (mMenu.mSelectedIndex) {
                         case DEMO_MENU_ITEM_FIELD:
                             if (context->mNextSceneId < 0) {
                                 context->mNextSceneId = SCENE_ID_FIELD;
@@ -225,7 +225,7 @@ void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
     if (mShowsMessageWindow != FALSE) {
         gMessageWindow.Update();
     }
-    mUnk_0c.Update(frames);
+    mMenu.Update(frames);
 }
 
 void CDemoMenuState::Leave(CDemoContext *context) {
@@ -236,14 +236,14 @@ void CDemoMenuState::Draw() {
     if (mShowsMessageWindow != FALSE) {
         gMessageWindow.Draw();
     }
-    mUnk_0c.Draw();
+    mMenu.Draw();
 }
 
 void CDemoMenuState::UpdateAfterVBlank() {
     if (mShowsMessageWindow != FALSE) {
         gMessageWindow.ArrangeText();
     }
-    mUnk_0c.UpdateAfterVBlank();
+    mMenu.UpdateAfterVBlank();
 }
 
 void CDemoMenuState::ReleaseResources(CDemoContext *context) {
@@ -251,7 +251,7 @@ void CDemoMenuState::ReleaseResources(CDemoContext *context) {
     context->mTextureDataManage.DeleteAllData();
     context->mObjectManage->DisableAllObjects();
     context->mScenery->Release();
-    mUnk_0c.Release();
+    mMenu.Release();
     gMessageWindow.ReleaseMessageWindow();
 }
 

@@ -48,14 +48,14 @@ void CEnvEffectVolcano::Reset() {
     CEnvEffectBase::Reset();
     i = 0;
     mInstanceIndex = i;
-    mUnk_100 = i;
+    mUnused100 = i;
     do {
         mParamRecords[i] = NULL;
         mAnimRecords[i] = NULL;
         i++;
     } while (i < 4);
     mParticleCount = 0x20;
-    mUnk_3c8.mY = 0x20;
+    mKindValues.mY = 0x20;
     mDepthCount = mParticleCount;
     mUnusedParticleBuffer = (u8 *) AllocMemory(mParticleCount * 0xc, 4);
     mVolcanoParticles = (struct VolcanoParticle *) AllocMemory(mParticleCount * 0x3c, 4);
@@ -65,8 +65,8 @@ void CEnvEffectVolcano::Setup(void *data) {
     struct EnvParticleSetup *setup = (struct EnvParticleSetup *) data;
     s32 i __attribute__((aligned(4)));
 
-    mUnk_100 = setup->mUnk_28;
-    if (setup->mUnk_4e == 5) {
+    mUnused100 = setup->mUnk_28;
+    if (setup->mWeather == 5) {
         mDepthCount = 0x10;
         mParticleCount = 0x10;
     }
@@ -82,8 +82,8 @@ void CEnvEffectVolcano::Setup(void *data) {
     InitMaterialAndQuad(setup->mParamRecord);
     InitParticles(TRUE);
     mIsPlaced = FALSE;
-    mUnk_3c8.mX = 1;
-    mUnk_180 = 1;
+    mKindValues.mX = 1;
+    mUnused180 = 1;
     mWrapCheckFrames = 1;
     mAnimRecord->InitScaleAnim(&mScaleAnim);
     mParamRecord->InitFade(&mAlphaRamp, 1);
@@ -231,7 +231,7 @@ void CEnvEffectVolcano::SubmitDraw(IDrawableListener *listener) {
 void CEnvEffectVolcano::Start() {}
 
 void CEnvEffectVolcano::Stop() {
-    mUnk_3c8.mX = 0;
+    mKindValues.mX = 0;
     mTimer = 0;
 }
 
@@ -309,7 +309,7 @@ void CEnvEffectVolcano::InitParticleFade(struct VolcanoParticle *particle, BOOL 
         }
     }
     InitAlphaRamp(&gVolcanoFadeOutRamp, &particle->mFade);
-    if (mUnk_3c8.mX != 0) {
+    if (mKindValues.mX != 0) {
         return;
     }
     particle->mFade.mGoalLevel = 0;
@@ -343,7 +343,7 @@ s32 CEnvEffectVolcano::SetupDraw(s32 depth, struct Vec2 *position) {
     return mDepthCount;
 }
 
-void CEnvEffectVolcano::func_v28() {}
+void CEnvEffectVolcano::SetupQuad() {}
 
 void CEnvEffectVolcano::FadeOut(s32 frameCount) {
     StartFade(FALSE, frameCount);

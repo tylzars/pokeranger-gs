@@ -40,7 +40,7 @@ public:
     /* 51f */ u8 mPlayerMask;
     /* 520 */ u8 mVisible;
     /* 521 */ u8 mLockedExitArea;
-    /* 522 */ u8 mUnk_522;
+    /* 522 */ u8 mUnused522;
     /* 523 */ u8 pad_523[0x1];
 };
 

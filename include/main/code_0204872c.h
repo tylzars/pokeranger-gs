@@ -13,7 +13,7 @@ extern u8 gReceiveBuffers[2][0x3c0];
 
 void UpdateJoining(void);
 void NopCommuWireless(void);
-s32 func_02048fec(void);
+s32 NopCommuWirelessCheck(void);
 void NopSetGameInfoCallback(void);
 void SetLifeTimeCallback(void);
 void TerminateWvrCallbackTwin(void);

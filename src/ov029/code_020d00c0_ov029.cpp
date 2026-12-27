@@ -137,7 +137,7 @@ void CMultiPlayToFieldScene::LoadResource() {
     BOOL returnSet = FALSE;
 
     GetSaveBlockWrapper()->mNeedsMapReset = TRUE;
-    GetSaveBlockWrapper()->mUnk_1def = result->mQuestState;
+    GetSaveBlockWrapper()->mStoredMultiQuestState = result->mQuestState;
     if (result->mQuestId >= 0) {
         s32 questState = saveData->GetMultiQuestState(result->mQuestId);
         if (result->mQuestId == 24 && result->mIsParent != FALSE && questState < 1) {

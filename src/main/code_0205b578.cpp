@@ -91,7 +91,7 @@ CPlayerMapLocation::~CPlayerMapLocation() {
 void CPlayerMapLocation::ResetMapLocation() {
     mAreaCount = 0;
     mLockedExitArea = 0;
-    mUnk_522 = 0;
+    mUnused522 = 0;
     mPlayerMask = 0;
     mVisible = FALSE;
     mOffsetX = 0;

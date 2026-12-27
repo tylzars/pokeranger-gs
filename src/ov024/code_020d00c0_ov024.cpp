@@ -208,7 +208,7 @@ s32 CPlayerSelectScene::Update() {
                 s32 choice = gMessageWindow.GetChoice();
                 if (choice != 0) {
                     if (choice == MESSAGE_CHOICE_LEFT) {
-                        mUnk_78 = 0;
+                        mUnused78 = 0;
                         mFrames = 0;
                         mDuration = 16;
                         ShowOutlineActors();

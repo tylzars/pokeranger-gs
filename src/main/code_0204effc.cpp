@@ -54,7 +54,7 @@ CActorIcon::CActorIcon() {
     mX = 0;
     mY = 0;
     mHeight = 0;
-    mUnk_3d0 = 0;
+    mUnused3D0 = 0;
     mShownFrames = 0;
 }
 
@@ -120,7 +120,7 @@ void CActorIcon::Reset() {
     mX = 0;
     mY = 0;
     mHeight = 0;
-    mUnk_3d0 = 0;
+    mUnused3D0 = 0;
     mShownFrames = 0;
     mActorDataManage = NULL;
 }
@@ -132,7 +132,7 @@ void CActorIcon::Show(s32 kind) {
     s32 baseHeight;
 
     mKind = kind;
-    mUnk_3d0 = 0;
+    mUnused3D0 = 0;
     mShownFrames = 0;
     xActor = mOwner;
     mX = mOffsetX + xActor->GetPosition()->mX;
@@ -194,7 +194,7 @@ void CActorIcon::Hide() {
         icon++;
     } while (i < 2);
     mKind = -1;
-    mUnk_3d0 = 0;
+    mUnused3D0 = 0;
     mShownFrames = 0;
 }
 

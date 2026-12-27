@@ -512,7 +512,7 @@ s32 MissionDownload::UpdateDownload() {
             if (!RequestDownloadFile(&mFiles[mFileIndex], (char *) mFileData, mFiles[mFileIndex].mSize)) {
                 return MISSION_DOWNLOAD_ERROR;
             }
-            mUnk_08 = 0;
+            mUnused08 = 0;
             mStallFrames = 0;
             mPrevProgress = 0;
         case MISSION_DOWNLOAD_STEP_START_PROGRESS:

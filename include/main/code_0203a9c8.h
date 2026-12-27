@@ -48,7 +48,7 @@ public:
     virtual void Release();
     virtual void Stop();
     virtual void InitParticles(s32 unused);
-    virtual void func_v28();
+    virtual void SetupQuad();
     virtual void Advance();
 };
 

@@ -64,7 +64,7 @@ void CEnvEvRecollection::Setup(void *data) {
     mMaterial.mFlipMode = 3;
     BuildMaterial(&mMaterial);
     i = 0;
-    mUnk_148 = i;
+    mUnused148 = i;
     mScaleX = setup->mScaleX;
     mScaleY = setup->mScaleY;
     while (i < 2) {
@@ -94,7 +94,7 @@ void CEnvEvRecollection::Advance() {
         mMaterial.mAlpha = 0x1f;
         i++;
     }
-    mUnk_148 += 0x10;
+    mUnused148 += 0x10;
 }
 
 void CEnvEvRecollection::SubmitDraw(IDrawableListener *listener) {

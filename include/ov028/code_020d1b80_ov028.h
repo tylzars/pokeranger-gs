@@ -184,7 +184,7 @@ public:
     void NopDemoLargeBmpMap();
 
     /* 000c */ CBinaryFile mPaletteFile;
-    /* 0024 */ CBinaryFile mUnk_24;
+    /* 0024 */ CBinaryFile mUnusedFile;
     /* 003c */ struct DemoLargeBmpMapHeader *mHeader;
     /* 0040 */ struct DemoLargeBmpMapBuffer mRowColumnBuffers[26];
     /* 00a8 */ CDemoLargeBmpMapLayerPlane mPlane;

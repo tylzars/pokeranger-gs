@@ -96,7 +96,7 @@ public:
     void CheckStateChange();
 
     /* 237c */ CActorManage *mWarpPointManage;
-    /* 2380 */ u8 mUnk_2380;
+    /* 2380 */ u8 mUnused2380;
     /* 2381 */ u8 pad_2381[0x3];
     /* 2384 */ BOOL mIsFinalRequested;
     /* 2388 */ s32 mFieldFrames;

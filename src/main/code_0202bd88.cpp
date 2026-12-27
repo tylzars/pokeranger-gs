@@ -56,8 +56,8 @@ void CEnvEffectLenzFlare::Reset() {
     CEnvEffectBase::Reset();
     mTextureWidth = 0;
     mTextureHeight = 0;
-    mUnk_ec = 0;
-    mUnk_3c8.mY = 0;
+    mUnusedEC = 0;
+    mKindValues.mY = 0;
     mUnused448 = 0;
     mUnused450 = 0;
     mUnused454 = 0;
@@ -98,7 +98,7 @@ void CEnvEffectLenzFlare::InitParticles(s32 unused) {
             flare = &mWork->mSprites[i];
             flare->mUnused38 = 0;
             flare->mAlpha = 0x1f;
-            if (mUnk_3c8.mY == 1) {
+            if (mKindValues.mY == 1) {
                 flare->mColor = 0x7fff;
                 flare->mBaseDistance = -0x4000;
                 InitScaleAnimFromPreset(&gSingleFlareScaleAnim, &flare->mScaleAnim);
@@ -113,7 +113,7 @@ void CEnvEffectLenzFlare::InitParticles(s32 unused) {
             flare->mDistance = offsetX;
             flare->mPosition.x = offsetX;
             flare->mPosition.y = 0;
-            if (mUnk_3c8.mY == 1) {
+            if (mKindValues.mY == 1) {
                 flare->mMaterialIndex = 0;
                 flare->mPolygonId = 0x30;
             } else {
@@ -146,12 +146,12 @@ void CEnvEffectLenzFlare::Setup(void *setupData) {
     mSourceRoll = 0;
     mWork = (struct LenzFlareWork *) AllocMemory(0x6c8, 4);
     if (setup->mEffectId == 0xea) {
-        mUnk_3c8.mY = 1;
+        mKindValues.mY = 1;
         mFlareCount = 1;
         mSpread = 0x33;
         mFlareAlpha = 0x1f;
     } else {
-        mUnk_3c8.mY = 0;
+        mKindValues.mY = 0;
         mFlareCount = 0xb;
         mSpread = 0x1000;
         mGoalSpread = 0x3000;
@@ -179,7 +179,7 @@ void CEnvEffectLenzFlare::Setup(void *setupData) {
         }
     }
     InitParticles(0);
-    mUnk_3c8.mX = 0;
+    mKindValues.mX = 0;
     mCounter = 0;
     mAlpha = 0x1e;
     ResetFade();
@@ -234,10 +234,10 @@ void CEnvEffectLenzFlare::Update(u32 elapsed) {
     if (mEnabled == FALSE) {
         return;
     }
-    if (mUnk_3c8.mX == 0) {
-        mUnk_3c8.mX = 1;
+    if (mKindValues.mX == 0) {
+        mKindValues.mX = 1;
         CEnvEffectBase::SetVisible(TRUE, -1);
-        if (mUnk_3c8.mY == 1) {
+        if (mKindValues.mY == 1) {
             mInstanceIndex = 0;
         } else {
             mInstanceIndex = 1;
@@ -284,7 +284,7 @@ void CEnvEffectLenzFlare::Update(u32 elapsed) {
                 }
             }
             flare->mDistance = MUL_FIXED12_ROUNDED(mSpread, flare->mBaseDistance);
-            if (mUnk_3c8.mY == 1) {
+            if (mKindValues.mY == 1) {
                 UpdateSingleFlareVisibility();
             } else if (i == 0) {
                 level = flare->mFade.mLevel;
@@ -353,7 +353,7 @@ void CEnvEffectLenzFlare::Update(u32 elapsed) {
                 }
                 mCounter++;
             }
-            if (mUnk_3c8.mY == 0) {
+            if (mKindValues.mY == 0) {
                 flare->mScale = flare->mBaseScale;
                 flare->mAlpha = mFlareAlpha;
             } else {
@@ -364,7 +364,7 @@ void CEnvEffectLenzFlare::Update(u32 elapsed) {
         } while (i < mFlareCount);
     }
     mLineYaw = (u16) -mSourceYaw;
-    if (mUnk_3c8.mY != 0) {
+    if (mKindValues.mY != 0) {
         return;
     }
     UpdateAlphaLimit();
@@ -403,7 +403,7 @@ void CEnvEffectLenzFlare::SubmitDraw(IDrawableListener *listener) {
                     G3_Identity();
                     G3_MtxMode(1);
                     materialIndex = flare->mMaterialIndex;
-                    alphaLimit = mUnk_3c8.mY == 0 ? mWork->mAlphaLimit : mAlpha;
+                    alphaLimit = mKindValues.mY == 0 ? mWork->mAlphaLimit : mAlpha;
                     alpha = flare->mAlpha;
                     if (alpha > alphaLimit) {
                         mMaterials[materialIndex].mAlpha = alphaLimit;
@@ -488,7 +488,7 @@ s32 CEnvEffectLenzFlare::SetLensFlareKind(s32 kind, s32 frames) {
 
     mKind = kind;
     mUnused3E4 = frames;
-    isSingle = mUnk_3c8.mY;
+    isSingle = mKindValues.mY;
     if (isSingle == 0 && isSingle == 0) {
         mFlareCount = gLenzFlareCountsByKind[kind];
     }
@@ -516,7 +516,7 @@ void CEnvEffMassPrimBase::FadeIn(s32 unused) {
     mIsFadedIn = TRUE;
 }
 
-void CEnvEffectLenzFlare::func_v28() {}
+void CEnvEffectLenzFlare::SetupQuad() {}
 
 void CEnvEffectLenzFlare::Stop() {
     SetEnabled(FALSE);

@@ -107,12 +107,12 @@ s32 SetScriptedSkillPowerSyscall(s32 *args) {
 }
 
 s32 SetScriptedRechargeStopSyscall(s32 *args) {
-    gCurrentCaptureContext->mUnk_c5 = *args;
+    gCurrentCaptureContext->mScriptedRechargeStop = *args;
     return 0;
 }
 
 s32 AllowScriptedChargeSyscall(void) {
-    gCurrentCaptureContext->mUnk_c4 = 1;
+    gCurrentCaptureContext->mAllowsScriptedCharge = 1;
     return 0;
 }
 

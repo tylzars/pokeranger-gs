@@ -299,7 +299,7 @@ public:
     void Unload();
     struct CapturePokemonParam *GetEntry(s32 pokemonId);
 
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ s32 mUnused00;
     /* 04 */ CCsv2BinData mFile;
 };
 

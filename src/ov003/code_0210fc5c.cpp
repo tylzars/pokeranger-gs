@@ -1067,7 +1067,7 @@ void CSkyEnemyObject::StartScript() {
     context = gCurrentSkyContext;
     mScriptRunner.Init(mScriptStack, 0x80);
     mScriptRunner.Reset();
-    mScriptRunner.StartNamedFunction(context->mScriptPlayer.mUnk_00.GetScriptBlock(), mScriptFunctionName);
+    mScriptRunner.StartNamedFunction(context->mScriptPlayer.mScript.GetScriptBlock(), mScriptFunctionName);
 }
 
 void CSkyEnemyObject::StartScaleChange(s32 scale, s32 frames) {

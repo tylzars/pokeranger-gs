@@ -38,7 +38,7 @@ struct TexturePalette {
         mData = 0;
         mSize = 0;
         mUnk_10 = 0;
-        mUnk_12 = 0;
+        mUnused12 = 0;
         mOwnsVram = 0;
     }
 
@@ -47,7 +47,7 @@ struct TexturePalette {
     /* 08 */ void *mData;
     /* 0c */ s32 mSize;
     /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+    /* 12 */ u16 mUnused12;
     /* 14 */ s32 mOwnsVram;
 };
 

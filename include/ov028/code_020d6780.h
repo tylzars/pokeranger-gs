@@ -24,7 +24,7 @@ public:
     /* 006c */ u8 mTileList[0xc684];
     /* c6f0 */ s32 mSetupListSize;
     /* c6f4 */ s32 mTileListSize;
-    /* c6f8 */ s32 mUnk_c6f8;
+    /* c6f8 */ s32 mUnusedC6F8;
     /* c6fc */ s32 mPlttAddress;
     /* c700 */ struct CommandListWriter mMatrixWriter;
     /* c714 */ struct CommandListWriter mTranslateWriter;

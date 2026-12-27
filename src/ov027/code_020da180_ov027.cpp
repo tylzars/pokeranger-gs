@@ -79,7 +79,7 @@ void StartLinkSend(void *data, s32 size, s32 packetType) {
     transfer->mBuffer = data;
     transfer->mData = data;
     transfer->mSize = size;
-    transfer->mUnk_14 = size;
+    transfer->mUnused14 = size;
     transfer->mTimer = 0x78;
     transfer->mRepliesRemaining = 0;
     transfer->mPacketType = packetType;
@@ -97,7 +97,7 @@ void StartLinkNoticeWait(void) {
     transfer->mBuffer = 0;
     transfer->mData = 0;
     transfer->mSize = 0;
-    transfer->mUnk_14 = 0;
+    transfer->mUnused14 = 0;
     transfer->mTimer = 0x78;
     transfer->mRepliesRemaining = 0;
     transfer->mPacketType = LINK_PACKET_NOTICE;
@@ -112,7 +112,7 @@ void StartLinkReceive(void *buffer) {
     transfer->mBuffer = buffer;
     transfer->mData = buffer;
     transfer->mSize = 0x30;
-    transfer->mUnk_14 = 0;
+    transfer->mUnused14 = 0;
     transfer->mTimer = 0x78;
     transfer->mRepliesRemaining = 0;
     transfer->mPacketType = 0xfe;

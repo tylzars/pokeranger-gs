@@ -3,7 +3,7 @@
 #include "main/code_02001000.h"
 #include "code_0208d024.h"
 
-CCommuMenu::CCommuMenu() : mSelectedIndex(0), mItemCount(0), mUnk_2dc(0), mIsEnabled(TRUE), mUnk_544(1) {}
+CCommuMenu::CCommuMenu() : mSelectedIndex(0), mItemCount(0), mUnused2DC(0), mIsEnabled(TRUE), mUnused544(1) {}
 
 CCommuMenu::~CCommuMenu() {}
 

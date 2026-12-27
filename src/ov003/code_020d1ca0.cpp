@@ -227,8 +227,8 @@ void CCaptureContext::InitResources() {
     mScriptedSkillPower = 0xa;
     mScriptedRecovery = FALSE;
     mIsInputBlocked = FALSE;
-    mUnk_c4 = 0;
-    mUnk_c5 = 0;
+    mAllowsScriptedCharge = 0;
+    mScriptedRechargeStop = 0;
     ((CTutorialManage *) &gTutorialManage)->Setup();
     if (setup->mTutorialIndex > 0) {
         gTutorialManage.LoadScript(setup->mTutorialIndex + 0x5e1);
@@ -673,22 +673,22 @@ void CCaptureContext::FollowHostState() {
         return;
     }
     if (IsHostCapturing() == 0) {
-        flags = mUnk_35 | 1;
+        flags = mIsHostNotCapturing | 1;
     } else {
         s32 i = gCapturePlayerManage->mHostPlayerIndex;
         stateByte = gCaptureCommandManage->mPlayerStates[i];
         mHostState = stateByte & 0xf;
         mHostStateArg = stateByte >> 4;
-        flags = mUnk_35 & ~1;
+        flags = mIsHostNotCapturing & ~1;
     }
-    mUnk_35 = flags;
+    mIsHostNotCapturing = flags;
     if (mIsPlayStarted == FALSE) {
         if (IsHostInCapture() == 0) {
             RequestState(CAPTURE_STATE_REWARD);
             mIsPlayStarted = TRUE;
             return;
         }
-        v3 = mUnk_36;
+        v3 = mHasSeenHostPlayStarted;
         if (v3 != 0 && v3 != 1) {
             return;
         }
@@ -713,15 +713,15 @@ void CCaptureContext::FollowHostState() {
         }
         if (startState == CAPTURE_STATE_NORMAL) {
             if (mHostStateArg != 0) {
-                mUnk_3a = 2;
+                mUnused3A = 2;
                 mIsPlayStarted = TRUE;
-                mUnk_36 = 1;
+                mHasSeenHostPlayStarted = 1;
                 return;
             }
-            mUnk_3b = mUnk_3b + 1;
+            mHostNotStartedCount = mHostNotStartedCount + 1;
             return;
         }
-        if (startState != CAPTURE_STATE_INTRUSION || (v5 = mUnk_36) != 1) {
+        if (startState != CAPTURE_STATE_INTRUSION || (v5 = mHasSeenHostPlayStarted) != 1) {
             return;
         }
         if (mHostStateArg == 0) {
@@ -1232,12 +1232,12 @@ s32 CCaptureContext::RequestState(s32 state) {
                 notice->Reset();
                 if (IsCaptureHost()) {
                     mCommuNotice->AddPlayers(0, mChangedMembers);
-                    mUnk_44 = 0;
+                    mUnusedRestartFlag = 0;
                 } else {
                     mChangedMembers = 0;
                     mFreeSlotMask = 0xff;
                     mCommuNotice->AddPlayers(0, mHostStateArg);
-                    mUnk_44 = 0;
+                    mUnusedRestartFlag = 0;
                 }
             }
             return 1;
@@ -1251,7 +1251,7 @@ s32 CCaptureContext::RequestState(s32 state) {
                 mIsIntrusion = FALSE;
                 mNewMemberCount = 0;
                 mNewMemberMask = 0;
-                mUnk_44 = 0;
+                mUnusedRestartFlag = 0;
             }
             return 1;
         case CAPTURE_STATE_RESULT:

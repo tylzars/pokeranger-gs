@@ -312,14 +312,15 @@ void CFieldContext::InitField(FieldMapParams *params) {
     mCompanions.Init(mPlayer, NULL);
     mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, TRUE);
     if ((saveData->GetSaveValue(11) || saveData->GetSaveValue(18) || saveData->GetSaveValue(19)) &&
-        !gSaveData.GetBlock()->mIsLeftButtonLocked && params->mMapKind == 0 && !gSaveData.GetBlock()->mUnk_00_7) {
+        !gSaveData.GetBlock()->mIsLeftButtonLocked && params->mMapKind == 0 &&
+        !gSaveData.GetBlock()->mIsJumpPointNoButton) {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     mMapKind = 0xffff;
     RegisterPokemonSkillSyscalls();
-    mUnk_21b8 = 0;
+    mForcesPartyReload = 0;
     mEffectManage.mFadeState = 0;
     mEffectManage.mFadeFrames = 0;
     mEffectManage.mFadeFrameCount = 0;
@@ -561,7 +562,7 @@ void CFieldContext::UpdateField(s32 frames, CCommuDataManager *commuData) {
     mIsRide0JumpPointsClear = FALSE;
     mIsRide2JumpPointsClear = FALSE;
     SaveData *saveData = &gSaveData;
-    saveData->GetBlock()->mUnk_00_14 = 0;
+    saveData->GetBlock()->mIsFrameFlagUpdated = 0;
     if (mUpdateFlags & 2) {
         if ((GetActiveFlags() & 1) && mPlayer->mEnabled) {
             if (mStateId == 1) {
@@ -915,7 +916,8 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
     gTargetBlockCollisions.mFirst = NULL;
     gNpcCollisions.mFirst = NULL;
     oldMapKind = mMapKind;
-    if (oldMapKind == 0xffff || !(GetMapKindParty(oldMapKind) == GetMapKindParty(params->mMapKind) && mUnk_21b8 == 0)) {
+    if (oldMapKind == 0xffff ||
+        !(GetMapKindParty(oldMapKind) == GetMapKindParty(params->mMapKind) && mForcesPartyReload == 0)) {
         if (GetPlayer(-1)->mRideKind < 0) {
             ReleaseParty();
             newMapKind = params->mMapKind;
@@ -946,7 +948,7 @@ void CFieldContext::SetupMap(FieldMapParams *params) {
                     break;
             }
             LoadParty(party, partnerId);
-            mUnk_21b8 = 0;
+            mForcesPartyReload = 0;
         }
     }
     playerFileId = params->mMapKind != 1 ? (gSaveData.GetBlock()->mPlayerSex & 0xff) != 0 ? 0x6ac : 0x6a1
@@ -1233,9 +1235,9 @@ void CFieldContext::LoadMapContents(FieldMapParams *params, s32 kindMask, BOOL i
     if (params->mCollisionFileNumber != 0xffff) {
         struct FieldMapCollision *collision;
 
-        loadManage->Load(&mUnk_1f4c, params->mCollisionFileNumber + (params->mMapLetterIndex == 0 ? 0x1ac0 : 0x1c2e),
-                         NULL, 0);
-        collision = CreateFieldMapCollision((s32) mUnk_1f4c.mData, mUnk_1f4c.mDataSize);
+        loadManage->Load(&mCollisionFile,
+                         params->mCollisionFileNumber + (params->mMapLetterIndex == 0 ? 0x1ac0 : 0x1c2e), NULL, 0);
+        collision = CreateFieldMapCollision((s32) mCollisionFile.mData, mCollisionFile.mDataSize);
         DeleteMapCollision(&mMapCollision);
         mMapCollision = collision;
     } else {
@@ -1694,7 +1696,7 @@ void CFieldContext::UnloadMap() {
         delete mapCollision;
         mMapCollision = NULL;
     }
-    mUnk_1f4c.Unload();
+    mCollisionFile.Unload();
     mMapEventScript.Unload();
     messageFileId = mMapMessageFileId;
     if (messageFileId != 0xffff) {
@@ -1768,7 +1770,7 @@ void CFieldContext::FinishMapChange() {
     }
     mMapEventScript.RunEnter();
     if ((gSaveData.GetSaveValue(11) || gSaveData.GetSaveValue(18) || gSaveData.GetSaveValue(19)) &&
-        !gSaveData.GetBlock()->mIsLeftButtonLocked && mMapKind == 0 && !gSaveData.GetBlock()->mUnk_00_7) {
+        !gSaveData.GetBlock()->mIsLeftButtonLocked && mMapKind == 0 && !gSaveData.GetBlock()->mIsJumpPointNoButton) {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, TRUE);
     } else {
         mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
@@ -1880,11 +1882,11 @@ void *CFieldContext::GetState(s32 stateId) {
     return NULL;
 }
 
-s32 CFieldContext::SetScriptFunction(const char *name, BOOL isScriptArg, s32 scriptValue) {
+s32 CFieldContext::SetScriptFunction(const char *name, BOOL isScriptArg, s32 dismounts) {
     ClearScriptFunction();
     MI_CpuCopy8(name, mScriptFunction, GetStringLength(name));
     mScriptUsesFade = isScriptArg;
-    mUnk_21b0 = scriptValue;
+    mScriptDismounts = dismounts;
     return 1;
 }
 
@@ -1936,9 +1938,9 @@ void CFieldContext::UnloadChapterFiles() {
     mChapterMessageFile->Unload();
 }
 
-void CFieldContext::SetRide0JumpPoint(s32 direction, s32 x, s32 y, s32 flag) {
+void CFieldContext::SetRide0JumpPoint(s32 direction, s32 x, s32 y, s32 noButton) {
     mRide0JumpPoints[direction].mIsSet = TRUE;
-    mRide0JumpPoints[direction].mUnk_04_1 = flag;
+    mRide0JumpPoints[direction].mNoButton = noButton;
     mRide0JumpPoints[direction].mX = x;
     mRide0JumpPoints[direction].mY = y;
 }
@@ -1955,9 +1957,9 @@ void CFieldContext::ClearRide0JumpPoints() {
     mIsRide0JumpPointsClear = TRUE;
 }
 
-void CFieldContext::SetRide2JumpPoint(s32 direction, s32 x, s32 y, s32 flag) {
+void CFieldContext::SetRide2JumpPoint(s32 direction, s32 x, s32 y, s32 noButton) {
     mRide2JumpPoints[direction].mIsSet = TRUE;
-    mRide2JumpPoints[direction].mUnk_04_1 = flag;
+    mRide2JumpPoints[direction].mNoButton = noButton;
     mRide2JumpPoints[direction].mX = x;
     mRide2JumpPoints[direction].mY = y;
 }

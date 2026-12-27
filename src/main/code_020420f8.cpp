@@ -14,7 +14,7 @@ UnkStruct_020420f8::UnkStruct_020420f8() {}
 
 UnkStruct_020420f8::~UnkStruct_020420f8() {}
 
-s32 UnkStruct_020420f8::func_02042100() {
+s32 UnkStruct_020420f8::NopCommuConnect() {
     return 1;
 }
 
@@ -900,7 +900,7 @@ void CCommuDataManager::SetStatusSignal(s32 signal) {
     gCommuData.mSharedMasks.mLastSignal = signal;
 }
 
-s32 func_02044134(CCommuDataManager *manager, s32 unusedValue, s32 unusedArg) {
+s32 NopCommuDataManager(CCommuDataManager *manager, s32 unusedValue, s32 unusedArg) {
     return 1;
 }
 
@@ -1273,8 +1273,8 @@ s32 CCommuConnectBase::func_v15() {
     return mUnk_08;
 }
 
-s32 CCommuConnectBase::func_v14() {
-    return mUnk_06;
+s32 CCommuConnectBase::GetConnectStatus() {
+    return mConnectStatus;
 }
 
 BOOL CCommuConnectBase::IsEnding() {

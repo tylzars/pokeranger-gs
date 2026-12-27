@@ -392,22 +392,22 @@ s32 RequestWaterSceneSyscall(s32 *args) {
 
 s32 SetFrameFlagSyscall(void) {
 
-    gSaveData.GetBlock()->mUnk_00_13 = TRUE;
-    gSaveData.GetBlock()->mUnk_00_14 = TRUE;
+    gSaveData.GetBlock()->mFrameFlag = TRUE;
+    gSaveData.GetBlock()->mIsFrameFlagUpdated = TRUE;
     return 0;
 }
 
 // Clears the frame flag unless it was set or reset earlier in the same field update
 s32 ResetFrameFlagSyscall(void) {
-    if (!gSaveData.GetBlock()->mUnk_00_14) {
-        gSaveData.GetBlock()->mUnk_00_13 = FALSE;
+    if (!gSaveData.GetBlock()->mIsFrameFlagUpdated) {
+        gSaveData.GetBlock()->mFrameFlag = FALSE;
     }
-    gSaveData.GetBlock()->mUnk_00_14 = TRUE;
+    gSaveData.GetBlock()->mIsFrameFlagUpdated = TRUE;
     return 0;
 }
 
 s32 GetFrameFlagSyscall(void) {
-    return gSaveData.GetBlock()->mUnk_00_13;
+    return gSaveData.GetBlock()->mFrameFlag;
 }
 
 s32 ClearScriptTimerSyscall(void) {
@@ -656,22 +656,22 @@ s32 SetSaveTripleSyscall(struct SetSaveTripleSyscallArgs *args) {
 
     second = args->mSecond;
     third = args->mThird;
-    gSaveData.GetBlock()->mUnk_1afc = args->mFirst;
-    gSaveData.GetBlock()->mUnk_1b00 = second;
-    gSaveData.GetBlock()->mUnk_1b02 = third;
+    gSaveData.GetBlock()->mScriptTripleFirst = args->mFirst;
+    gSaveData.GetBlock()->mScriptTripleSecond = second;
+    gSaveData.GetBlock()->mScriptTripleThird = third;
     return 0;
 }
 
 s32 GetSaveTripleFirstSyscall(void) {
-    return gSaveData.GetBlock()->mUnk_1afc;
+    return gSaveData.GetBlock()->mScriptTripleFirst;
 }
 
 s32 GetSaveTripleSecondSyscall(void) {
-    return gSaveData.GetBlock()->mUnk_1b00;
+    return gSaveData.GetBlock()->mScriptTripleSecond;
 }
 
 s32 GetSaveTripleThirdSyscall(void) {
-    return gSaveData.GetBlock()->mUnk_1b02;
+    return gSaveData.GetBlock()->mScriptTripleThird;
 }
 
 s32 GetSavedMapIdSyscall(void) {
@@ -734,5 +734,5 @@ s32 RequestSoloQuestSyscall(s32 *args) {
 }
 
 s32 GetScriptByteSyscall(void) {
-    return gSaveData.GetBlock()->mUnk_1dfe;
+    return gSaveData.GetBlock()->mScriptByte;
 }

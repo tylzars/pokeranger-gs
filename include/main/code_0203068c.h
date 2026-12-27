@@ -43,7 +43,7 @@ public:
     virtual void SetColor(s32 red, s32 green, s32 blue);
 
     /* 0cc */ struct EnvEffectQuad mQuad;
-    /* 0e8 */ s32 mUnk_e8;
+    /* 0e8 */ s32 mUnusedE8;
     /* 0ec */ BOOL mHasEndPosition;
     /* 0f0 */ s32 mEndX;
     /* 0f4 */ s32 mEndY;

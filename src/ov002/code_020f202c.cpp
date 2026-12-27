@@ -124,7 +124,7 @@ s32 CFieldTargetObjectDropItem::TurnOn(s32 seqArcIndex) {
         playerPosition = player->GetPosition();
         if (ComputeApproxLength(playerPosition->mX - position->mX, playerPosition->mY - position->mY) < 0xc000 &&
             (commuData = gCommuDataManager) != NULL) {
-            func_02044134(commuData, mUnk_924, -1);
+            NopCommuDataManager(commuData, mUnk_924, -1);
         }
     }
     return changed;

@@ -84,7 +84,7 @@
 #include "cache_flush_and_invalidate.h"
 
 struct MapEffectCount {
-    /* 0 */ u16 mUnk_00;
+    /* 0 */ u16 mMapId;
     /* 2 */ u16 mCount;
     /* 4 */ s32 mEffectId;
 };
@@ -168,7 +168,7 @@ void EnvEffectManage::LoadMapEffects(FieldMapParams *mapData) {
     AddMapPlacements(mapData->mMapId);
     LoadMapTextures(mapData->mMapId);
     for (i = 0; i < 0xb; i++) {
-        if (mapData->mMapId == gMapEffectCounts[i].mUnk_00) {
+        if (mapData->mMapId == gMapEffectCounts[i].mMapId) {
             effectCount = gMapEffectCounts[i].mCount;
             index = 0;
             if (index < effectCount) {
@@ -1018,7 +1018,7 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0x17: {
             struct EnvParticleSetup secondVolcanoSetup;
             FillEffectSetup(effectId, &secondVolcanoSetup);
-            secondVolcanoSetup.mUnk_4e = params->mWeather;
+            secondVolcanoSetup.mWeather = params->mWeather;
             effect = new CEnvEffectVolcano();
             effect->Reset();
             effect->Setup(&secondVolcanoSetup);
@@ -2080,7 +2080,7 @@ CEnvEffectPrimTri *EnvEffectManage::CreatePrimTri(struct PrimTriDescription *des
         setup.mGoalTriangleCount = goalData->mEntryCount;
         setup.mEndFrame = description->mEndFrame;
         setup.mFadeOutFrame = description->mFadeOutFrame;
-        setup.mUnk_64 = description->mUnk_34;
+        setup.mUnused64 = description->mUnk_34;
         weightData = mCache.GetFileData(description->mWeightFileId);
         setup.mWeightFile = (u8 *) weightData;
         setup.mWeightCount = weightData->mEntryCount;
@@ -3386,8 +3386,8 @@ struct FilterRow {
     /* 06 */ u16 mSecondTextureFileId;
     /* 08 */ u16 mColor;
     /* 0a */ u16 mDrawOrder;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 0c */ s32 mScaleX;
+    /* 10 */ s32 mScaleY;
 };
 
 extern const struct FilterRow gFilterRows[11];
@@ -3416,8 +3416,8 @@ CEnvEffectBase *EnvEffectManage::CreateFilter(s32 effectId) {
     setup.mSecondTexture = mCache.GetTexture(row->mSecondTextureFileId);
     setup.mSecondTexturePalette = mCache.GetPalette(row->mSecondTextureFileId + 1);
     setup.mAlpha = row->mAlpha;
-    setup.mScaleX = row->mUnk_0c;
-    setup.mScaleY = row->mUnk_10;
+    setup.mScaleX = row->mScaleX;
+    setup.mScaleY = row->mScaleY;
     setup.mColor = row->mColor;
     setup.mState = row->mKind;
     setup.mEffectId = effectId;
@@ -3551,7 +3551,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
         setup.mTexturePalettes[i] = NULL;
     }
     setup.mPolygonId = 0x30;
-    setup.mUnk_bc = 0;
+    setup.mUnusedBC = 0;
     setup.mX = screenX;
     setup.mY = screenY;
     setup.mTiltDegrees = 0x3c;

@@ -60,8 +60,8 @@ struct PlacementEntryView {
     /* 08 */ u8 pad_08[0xe];
     /* 16 */ u16 mBoxContent;
     /* 18 */ u8 pad_18[0x2];
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
+    /* 1a */ u16 mSecondBehaviorWeight;
+    /* 1c */ u16 mThirdBehaviorWeight;
 };
 
 struct PlacementLayerView {
@@ -141,7 +141,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             gCommuData.mSharedMasks.mHeldBits = 0;
             gCommuData.mSharedMasks.mSignalBits = 0;
             gCommuData.mSharedMasks.mLastSignal = -1;
-            gCommuData.mSharedMasks.mUnk_24 = 0;
+            gCommuData.mSharedMasks.mUnused24 = 0;
             for (s32 i = 0; i < 4; i++) {
                 gCommuData.mSharedMasks.mCaptureTargets[i] = 0;
             }
@@ -165,7 +165,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 GetPlayerState((u8) i)->mState &= 0x7f;
             }
             for (s32 i = 0; i < 48; i++) {
-                gCommuData.mUnk_c88[i] = 0;
+                gCommuData.mUnusedC88[i] = 0;
             }
             if (aid != 0) {
                 mState = COMMU_AREA_CHANGE_SCENE_STATE_START_SEND;
@@ -185,7 +185,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             gBinaryFileLoadManage->SetAsync(1, "CommuAreaChangeScene.cpp", 0x125, __FUNCTION__);
             gCommuAreaPacket.mPokemonCount = 0;
             mAreaIndex = 0;
-            mUnk_1c = 0;
+            mUnused1C = 0;
             mPickedCount = 0;
             mState = COMMU_AREA_CHANGE_SCENE_STATE_LOAD_FILE;
             break;
@@ -227,7 +227,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                         packetPokemon->mTargetX = enemyEntry->mX;
                         packetPokemon->mTargetY = enemyEntry->mY;
                         gCommuAreaPacket.mPokemonIds[gCommuAreaPacket.mPokemonCount] = enemyEntry->mParamId;
-                        kind = GetTargetKind(enemyEntry->mUnk_1a, enemyEntry->mUnk_1c);
+                        kind = GetTargetKind(enemyEntry->mSecondBehaviorWeight, enemyEntry->mThirdBehaviorWeight);
                         packetPokemon->mX = (u16) ((kind << 14) & 0xc000) | (u16) (packetPokemon->mX & 0x3fff);
                         if (enemyEntry->mStartsShown != 0) {
                             gCommuAreaPacket.mShownBits |= 1 << gCommuAreaPacket.mPokemonCount;

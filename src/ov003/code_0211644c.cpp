@@ -126,7 +126,7 @@ s32 SkyAreaTrigger::Update(CSkyContext *context, Vec2 *position) {
                     context->mAreaMessage.RequestShow(mMessageIndex, mFieldIndex);
                 } else {
                     mScriptRunner.Init(mScriptStack, 0x80);
-                    mScriptRunner.StartNamedFunction(context->mScriptPlayer.mUnk_00.GetScriptBlock(),
+                    mScriptRunner.StartNamedFunction(context->mScriptPlayer.mScript.GetScriptBlock(),
                                                      (void *) mFunctionName);
                     mState = SKY_AREA_TRIGGER_STATE_SCRIPT_RUN;
                     runsScript = TRUE;

@@ -255,29 +255,29 @@ void LoadBinaryFileTwin(void *file, s32 fileId) {
 }
 
 void DoubleScreenScriptPlayer::Unload() {
-    mUnk_00.Unload();
+    mScript.Unload();
 }
 
 void DoubleScreenScriptPlayer::Start() {
-    mUnk_30.Init(mUnk_54, 0x80);
-    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), "init", 0);
+    mRunner.Init(mStack, 0x80);
+    mRunner.RunNamedFunction(mScript.GetScriptBlock(), "init", 0);
     StartFunction((s8 *) "main");
 }
 
 void DoubleScreenScriptPlayer::StartFunction(s8 *name) {
-    mUnk_30.Reset();
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
+    mRunner.Reset();
+    mRunner.StartNamedFunction(mScript.GetScriptBlock(), name);
 }
 
 s32 DoubleScreenScriptPlayer::Update() {
     BOOL isLoaded;
     s32 status;
 
-    isLoaded = mUnk_00.mFileLoadState == 5;
+    isLoaded = mScript.mFileLoadState == 5;
     if (isLoaded == FALSE) {
         return 0;
     }
-    status = mUnk_30.ExecInstructions(0xfffff);
-    mUnk_254 = status;
+    status = mRunner.ExecInstructions(0xfffff);
+    mUnusedResult = status;
     return status;
 }

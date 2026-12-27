@@ -67,7 +67,7 @@ public:
     virtual void ScrollAndCopyNewTiles(s32 centerX, s32 centerY);
     virtual void LoadScreenFile(s32 fileId);
 
-    /* 28cc */ struct BgFiles mUnk_28cc;
-    /* 2924 */ s32 mUnk_2924;
+    /* 28cc */ struct BgFiles mUnusedBgFiles;
+    /* 2924 */ s32 mUnused2924;
     /* 2928 */ u8 pad_2928[0x4];
 };

@@ -103,7 +103,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
                 mLineHandle.mTargetLine.mStartY = position->mY;
                 mLineHandle.mTargetLine.mEndX = position->mX;
                 mLineHandle.mTargetLine.mEndY = position->mY;
-                mLineHandle.mTargetLine.mUnk_0c = 1;
+                mLineHandle.mTargetLine.mUnused0C = 1;
                 headActor = mLineHandle.mHeadActor;
                 if (headActor) {
                     headActor->Enable();
@@ -304,7 +304,7 @@ void CCommuFieldTargetClearState::OnFieldEvent(s32 event, void *source) {
             mUnused2D4 = 0x801;
             StartTargetClear();
             mSelectedPokemon->StartOutlineFlash(0x21f, -1);
-            mLineHandle.mTargetLine.mUnk_0c = 0;
+            mLineHandle.mTargetLine.mUnused0C = 0;
             headActor = mLineHandle.mHeadActor;
             if (headActor) {
                 headActor->Disable();
@@ -400,7 +400,7 @@ void CCommuFieldTargetClearState::CancelLine() {
     CActor *head;
 
     mSelectedPokemon = NULL;
-    mLineHandle.mTargetLine.mUnk_0c = 0;
+    mLineHandle.mTargetLine.mUnused0C = 0;
     headActor = mLineHandle.mHeadActor;
     if (headActor) {
         headActor->Disable();

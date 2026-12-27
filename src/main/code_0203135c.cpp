@@ -49,7 +49,7 @@ void CEnvEffectAvalanche::Reset() {
     i = 0;
     mEffectId = 0x32;
     mInstanceIndex = i;
-    mUnk_108 = i;
+    mUnused108 = i;
     for (; i < 4; i++) {
         mParamRecords[i] = NULL;
         mAnimRecords[i] = NULL;
@@ -364,7 +364,7 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
             sprite->mScaleY = 0x1800;
             particle->mFallDistanceLimit = 0x180000;
             particle->mFallDistance = 0;
-            particle->mUnk_0c = 0x1000;
+            particle->mUnused0C = 0x1000;
             particle->mVelocity.mY = 0x1400;
             particle->mAcceleration.mY = 0x40;
         } else {
@@ -374,7 +374,7 @@ void CEnvEffectAvalanche::InitParticlesAndTrails() {
             sprite->mY = scatterIndex / 4 * -8 - 0x40;
             particle->mFallDistanceLimit = 0x1c0000;
             particle->mFallDistance = 0;
-            particle->mUnk_0c = 0;
+            particle->mUnused0C = 0;
             u16 dir = RandGlobal16(0x20) * 0x40 + 0x3c00;
             s64 cos = FX_SinCosTable_[(dir >> 4 << 1) + 1];
             s64 sin = FX_SinCosTable_[dir >> 4 << 1];

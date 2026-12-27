@@ -111,7 +111,7 @@ void CMultiPlayLevelUpScene::OnPromptEvent(s32 event) {
             }
             gSaveData.SetMultiPartner(self->mPartnerIndex);
             s32 thirdValue = self->mPartnerInfo.GetCurrentThirdValue();
-            gSaveData.GetBlock()->mUnk_18c6 = thirdValue;
+            gSaveData.GetBlock()->mMultiPartnerThirdValue = thirdValue;
             gRestoresPartnerList = FALSE;
             self->RequestScene(SCENE_ID_FIELD);
             break;

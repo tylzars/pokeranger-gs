@@ -11,12 +11,12 @@ typedef struct OamEntry {
             /* 02 */ u16 mAttr1;
         };
         struct {
-            u32 mUnk_00_0 : 8;  // y
+            u32 mY : 8;  // y
             u32 mUnk_00_8 : 6;
-            u32 mUnk_00_14 : 2; // shape
-            u32 mUnk_00_16 : 9; // x
+            u32 mShape : 2; // shape
+            u32 mX : 9; // x
             u32 mUnk_00_25 : 5;
-            u32 mUnk_00_30 : 2; // size
+            u32 mSize : 2; // size
         };
     };
     union {

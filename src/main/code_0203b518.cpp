@@ -52,7 +52,7 @@ void CEnvEffectEmitPrim::Reset() {
     self->mCounter = zeroOrIndex;
     self->mTextureWidth = zeroOrIndex;
     self->mTextureHeight = zeroOrIndex;
-    self->mUnk_e8 = zeroOrIndex;
+    self->mUnusedE8 = zeroOrIndex;
     self->mIsRotated = zeroOrIndex;
     self->mHasEndPosition = zeroOrIndex;
     self->mIsStopped = TRUE;

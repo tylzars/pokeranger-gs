@@ -42,7 +42,7 @@ void CEnvEffectPrimTriSurfaceWater::Reset() {
 void CEnvEffectPrimTriSurfaceWater::Setup(void *data) {
     CEnvEffectPrimTri::Setup(data);
     mState = SURFACE_WATER_STATE_HIDDEN;
-    mUnk_154 = 0;
+    mUnused154 = 0;
     CEnvEffectBase::SetVisible(FALSE, -1);
 }
 

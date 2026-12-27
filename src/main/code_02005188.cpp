@@ -61,8 +61,8 @@ s32 BackupManager::UpdateTwoStageSave() {
                         mCopyChecksums[j] = 0;
                     }
                     mCopyIndex = 0;
-                    mUnk_52 = 0;
-                    mUnk_56 = 0;
+                    mUnused52 = 0;
+                    mUnused56 = 0;
                 }
                 totalSize = gBackupTotalSize;
                 if (mDataSize + GetCopyOffset(mCopyIndex) > totalSize) {

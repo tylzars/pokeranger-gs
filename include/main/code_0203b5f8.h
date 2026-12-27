@@ -20,6 +20,6 @@ public:
     virtual void Update(u32 frameCount);
     virtual void Release();
     virtual void InitParticles(s32 unused);
-    virtual void func_v28();
+    virtual void SetupQuad();
     virtual void Advance();
 };

@@ -50,7 +50,7 @@ public:
     /* 343c */ u8 *mThreadStack;
     /* 3440 */ OSMessageQueue mJobQueue;
     /* 3460 */ OSMessage mJobMessages[2];
-    /* 3468 */ s32 mUnk_3468;
+    /* 3468 */ s32 mUnused3468;
     /* 346c */ BOOL mIsStrokeEnded;
     /* 3470 */ s32 mStatus;
     /* 3474 */ s32 mPatternIndex;

@@ -194,7 +194,7 @@ void CCommuWaitingRoomContext::InitField(FieldMapParams *mapParams) {
         gHeaps.SetCurrent(index);
     }
     mPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
-    mUnk_57a8 = 1;
+    mUnused57A8 = 1;
     mIsStartAsked = FALSE;
     for (i = 0; i < 4; i++) {
         for (index = 0; index < 6; index++) {

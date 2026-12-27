@@ -42,7 +42,7 @@ public:
 // only ever FALSE: a two digit counter never uses its limit
     /* 00c */ BOOL mHasLimit;
     /* 010 */ s32 mLimit;
-    /* 014 */ s32 mUnk_14;
+    /* 014 */ s32 mUnused14;
 };
 
 class CTripleDigitCounter {

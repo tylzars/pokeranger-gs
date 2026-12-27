@@ -98,8 +98,8 @@ void MessageWindow::Init(s32 bgNumber, s32 soundSet, s32 setsPriority) {
             maxArea = GetTextBoxArea(&window->mMessageText.mBoxes[i]);
         }
         for (j = 0; j < window->mMessageText.mObjBoxes[i].mOamCount; j++) {
-            window->mPrinters[i].mOamShapes[j] = window->mMessageText.mObjBoxes[i].mOamEntries[j].mUnk_00_14;
-            window->mPrinters[i].mOamSizes[j] = window->mMessageText.mObjBoxes[i].mOamEntries[j].mUnk_00_30;
+            window->mPrinters[i].mOamShapes[j] = window->mMessageText.mObjBoxes[i].mOamEntries[j].mShape;
+            window->mPrinters[i].mOamSizes[j] = window->mMessageText.mObjBoxes[i].mOamEntries[j].mSize;
         }
         window->mPrinters[i].Init(&window->mMessageText.mBoxes[i], window->mMessageText.mObjBoxes[i].mOamCount,
                                   window->mMessageText.mObjBoxes[i].mClearColor);

@@ -77,7 +77,7 @@ s32 RunAndInvert(s32 func) {
     return ~func;
 }
 
-CFieldScene::CFieldScene() : mUnk_18(0) {}
+CFieldScene::CFieldScene() : mUnused18(0) {}
 
 CFieldScene::~CFieldScene() {}
 
@@ -153,9 +153,9 @@ void CFieldScene::LoadResource() {
     saveData->GetNextScriptFunction(scriptName);
     BOOL isGameOver = FALSE;
     SaveBlock *saveBlock = saveData->GetBlock();
-    BOOL isScriptArg = saveBlock->mUnk_00_2;
+    BOOL isScriptArg = saveBlock->mNextScriptUsesFade;
     if (saveBlock->GetGauge() == 0 && !saveData->mIsGameOverSkipped) {
-        if (mapRow->mMapKind == 1 || (saveBlock->mRideKind == 2 && saveBlock->mUnk_00_7)) {
+        if (mapRow->mMapKind == 1 || (saveBlock->mRideKind == 2 && saveBlock->mIsJumpPointNoButton)) {
             STD_CopyLStringZeroFill((u8 *) scriptName, (s8 *) "sGameOverSea", 32);
         } else {
             STD_CopyLStringZeroFill((u8 *) scriptName, (s8 *) "sGameOver", 32);
@@ -346,7 +346,7 @@ void CFieldScene::LoadResource() {
 }
 
 FieldMapParams *CFieldContext::GetMapParams() {
-    return &mUnk_04;
+    return &mMapParams;
 }
 
 static inline void SetSavedFieldPosition(struct Vec2 position) {

@@ -109,7 +109,7 @@ public:
 
     /* 000 */ u16 mState;
     /* 002 */ u8 pad_02[0x6];
-    /* 008 */ s32 mUnk_08;
+    /* 008 */ s32 mUnused08;
     /* 00c */ struct DownloadFileInfo mFiles[12];
     /* 84c */ s32 mMissionFlags[12];
     /* 87c */ s32 mFileMissionIndices[12];

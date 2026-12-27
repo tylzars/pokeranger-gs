@@ -12,7 +12,7 @@
 #include "main/code_02096684.h"
 
 CCommuFieldUpperMap::CCommuFieldUpperMap() {
-    mUnk_2924 = -1;
+    mUnused2924 = -1;
 }
 
 CCommuFieldUpperMap::~CCommuFieldUpperMap() {}

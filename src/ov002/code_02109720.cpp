@@ -311,7 +311,7 @@ void CFieldUpperLobby::ReadMultiPlayData() {
     mSecondLevel = partners[index].mSecondLevel;
     mThirdLevel = partners[index].mThirdLevel;
     partnerParam = gMultiPartnerTable.GetEntry(FindMultiPartnerIndex(pokemonId));
-    mThirdValue = gSaveData.GetBlock()->mUnk_18c6;
+    mThirdValue = gSaveData.GetBlock()->mMultiPartnerThirdValue;
     mSecondValue = GetSecondFramesTwin(partnerParam, mSecondLevel) * 100 / 60;
     if (mSecondValue > 999) {
         mSecondValue = 999;

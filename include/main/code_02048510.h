@@ -38,7 +38,7 @@ public:
     virtual void Disconnect();
     virtual BOOL IsIdle();
     virtual BOOL IsEnding();
-    virtual s32 func_v14();
+    virtual s32 GetConnectStatus();
     virtual BOOL IsSyncStalled();
     virtual s32 GetConnectedMask();
     virtual void Reset();

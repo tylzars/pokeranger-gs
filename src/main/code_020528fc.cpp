@@ -714,7 +714,7 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
     } else if (!ExecScript(elapsedFrames)) {
         for (s32 i = 0; i < mEffectCount; i++) {
             if (mEffects[i].mEnabled) {
-                mUnk_1c = 1;
+                mUnused1C = 1;
                 return TRUE;
             }
         }
@@ -893,7 +893,7 @@ void CPokemonSkill::ResetForStart(CActor *owner) {
 void CPokemonSkill::Start(CActor *owner, s32 angle) {
     ResetForStart(owner);
     mAngle = angle;
-    mUnk_1c = 0x78;
+    mUnused1C = 0x78;
     mStartKind = SKILL_START_FACING;
     if (AdvanceLoad() == FALSE) {
         return;
@@ -933,7 +933,7 @@ void CPokemonSkill::StartToPoint(CActor *owner, struct Vec2 *target) {
 void CPokemonSkill::StartAtAngle(CActor *owner, s32 angle) {
     ResetForStart(owner);
     mAngle = angle;
-    mUnk_1c = 0x78;
+    mUnused1C = 0x78;
     mStartKind = SKILL_START_AT_ANGLE;
     if (AdvanceLoad() == FALSE) {
         return;
@@ -943,7 +943,7 @@ void CPokemonSkill::StartAtAngle(CActor *owner, s32 angle) {
 
 void CPokemonSkill::StartTowardPointTwin(CActor *owner, struct Vec2 *target) {
     ResetForStart(owner);
-    mUnk_1c = 0x78;
+    mUnused1C = 0x78;
     mStartKind = SKILL_START_TOWARD_POINT_TWIN;
     mTargetPos.mX = target->mX;
     mTargetPos.mY = target->mY;
@@ -957,7 +957,7 @@ void CPokemonSkill::StartTowardPointTwin(CActor *owner, struct Vec2 *target) {
 void CPokemonSkill::StartAtScriptAngle(CActor *owner, s32 angle) {
     ResetForStart(owner);
     mAngle = angle;
-    mUnk_1c = 0;
+    mUnused1C = 0;
     mStartKind = SKILL_START_AT_SCRIPT_ANGLE;
     if (AdvanceLoad() == FALSE) {
         return;
@@ -977,14 +977,14 @@ void CPokemonSkill::Stop() {
     }
     mRunner.Reset();
     mIsScriptRunning = FALSE;
-    mUnk_1c = 0;
+    mUnused1C = 0;
     mIsRunning = FALSE;
 }
 
 void CPokemonSkill::StopScript() {
     mRunner.Reset();
     mIsScriptRunning = FALSE;
-    mUnk_1c = 0;
+    mUnused1C = 0;
 }
 void CPokemonSkill::DetachOwner() {
     s32 i;

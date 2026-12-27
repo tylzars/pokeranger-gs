@@ -74,8 +74,8 @@ void CPlayerGauge::Init(s32 kind, CActorDataManage *actorDataManage, s32 creates
     mMaxDigits.Init(3);
     mSlideOffset.mX = 0;
     mSlideOffset.mY = 0;
-    mUnk_1660 = 0;
-    mUnk_1664 = 0;
+    mUnused1660 = 0;
+    mUnused1664 = 0;
     mPosition.mX = 0;
     mPosition.mY = 0;
     mState = PLAYER_GAUGE_STATE_NONE;
@@ -198,8 +198,8 @@ void CPlayerGauge::UpdateGauge(s32 frames) {
             UpdateHiding(frames);
             break;
     }
-    if (mUnk_1654 > 0) {
-        mUnk_1654--;
+    if (mUnusedTimer > 0) {
+        mUnusedTimer--;
     }
     if (mRightPressTimer != 0) {
         mRightPressTimer--;

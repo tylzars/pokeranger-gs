@@ -52,6 +52,6 @@ public:
     /* 3c4 */ s32 mX;
     /* 3c8 */ s32 mY;
     /* 3cc */ s32 mHeight;
-    /* 3d0 */ s32 mUnk_3d0;
+    /* 3d0 */ s32 mUnused3D0;
     /* 3d4 */ s32 mShownFrames;
 };

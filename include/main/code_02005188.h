@@ -111,9 +111,9 @@ struct BackupManager {
     /* 44 */ s32 mCopyOffsets[2];
     /* 4c */ u16 mCopyChecksums[2];
     /* 50 */ u16 mCopyIndex;
-    /* 52 */ u16 mUnk_52;
+    /* 52 */ u16 mUnused52;
     /* 54 */ u16 mHeaderChecksum;
-    /* 56 */ u16 mUnk_56;
+    /* 56 */ u16 mUnused56;
     /* 58 */ s32 mState;
     /* 5c */ u8 *mBuffer;
     /* 60 */ s32 mDataSize;

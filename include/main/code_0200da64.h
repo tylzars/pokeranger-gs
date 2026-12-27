@@ -94,7 +94,7 @@ public:
 
     /* 4 */ s32 mPrevSceneId;
     /* 8 */ BOOL mIsLoaded;
-    /* c */ s32 mUnk_0c;
+    /* c */ s32 mUnused0C;
 };
 
 class CSceneManage {
@@ -120,4 +120,4 @@ extern struct SceneCallbacks gSceneCallbacks;
 
 void OnVBlank(void);
 void WorkerVramTransferLoop(void);
-extern struct Unk02009dfc gUnusedSceneState;
+extern struct UnusedSceneState gUnusedSceneState;

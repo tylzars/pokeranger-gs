@@ -345,7 +345,7 @@ void CFieldPokemon::SetRoamCenter(struct Vec2 *center, s32 radius) {
     mRoamRadiusSquared = radiusSquared >> 12;
 }
 
-void CFieldPokemon::func_v35(s32 unused) {
+void CFieldPokemon::SendShownBits(s32 unused) {
     Enable();
 }
 

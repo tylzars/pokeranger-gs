@@ -42,7 +42,7 @@ public:
     void UpdateShownAndHit(CFieldContext *context);
     BOOL IsPlayerInRange(CFieldContext *context, s32 range, CFieldPlayer *player);
 
-    /* 924 */ u16 mUnk_924;
+    /* 924 */ u16 mUnused924;
     /* 928 */ BOOL mIsShown;
 };
 

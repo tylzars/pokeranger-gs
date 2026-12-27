@@ -130,7 +130,7 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     player->mGaugeMax = saveData->GetGaugeMax();
     player->mSecondGaugeValue = gSaveData.GetBlock()->mSecondGauge;
     player->mSecondGaugeMax = saveData->GetSecondGaugeMax();
-    player->mMaxChargeLevel = gSaveData.GetBlock()->mUnk_3f;
+    player->mMaxChargeLevel = gSaveData.GetBlock()->mMaxChargeLevel;
     player->mIsUndamaged = saveData->mUndamaged;
     for (i = 0; i < 7; i++) {
         player->mCustomUpgradeLevels[i] = gSaveData.GetBlock()->mCustomUpgradeLevels[i];
@@ -146,7 +146,7 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     }
     setup->mUsesPartner = usesExtraValues;
     if (setup->mUsesPartner) {
-        player->mPichuSkillCount = gSaveData.GetBlock()->mUnk_47;
+        player->mPichuSkillCount = gSaveData.GetBlock()->mPichuSkillCount;
         player->mUnk_1a = gSaveData.GetBlock()->mUnk_48;
     }
     player->mMultiPartnerIndex = 0xff;

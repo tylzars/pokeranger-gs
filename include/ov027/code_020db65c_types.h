@@ -192,17 +192,17 @@ public:
     /* 028 */ u8 *mLinkWork;
     /* 02c */ struct LinkTextAndNumber *mReceiveData;
     /* 030 */ struct LinkTextAndNumber *mSendData;
-    /* 034 */ s32 mUnk_34;
+    /* 034 */ s32 mUnused34;
     /* 038 */ u8 mLinkRunning;
     /* 039 */ u8 pad_39[0xd7];
     /* 110 */ u16 mTimer;
-    /* 112 */ u16 mUnk_112;
+    /* 112 */ u16 mUnused112;
     /* 114 */ u8 pad_114[0x8];
     /* 11c */ u8 mState;
     /* 11d */ u8 mPrevState;
     /* 11e */ u8 mStep;
     /* 11f */ u8 mConnectStep;
-    /* 120 */ s32 mUnk_120;
+    /* 120 */ s32 mUnused120;
     /* 124 */ u8 pad_124[0x4];
     /* 128 */ s32 mMissionFlags[12];
     /* 158 */ s32 mMissionIndex;
@@ -266,8 +266,8 @@ public:
 #define SEND_BIN_END_STEP_NONE 5
 struct SendBinSenderWork {
     /* 0000 */ u8 pad_00[0x1abc];
-    /* 1abc */ s32 mUnk_1abc;
-    /* 1ac0 */ s32 mUnk_1ac0;
+    /* 1abc */ s32 mUnused1ABC;
+    /* 1ac0 */ s32 mUnused1AC0;
     /* 1ac4 */ s32 mState;
     /* 1ac8 */ u8 mEncryptedBody[0x35c];
 };

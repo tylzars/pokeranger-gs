@@ -45,39 +45,39 @@
 u8 gWaterInitFunctionName[5] = "init";
 
 void WaterScriptPlayer::Start() {
-    mUnk_30.Init(mUnk_54, 0x80);
-    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), gWaterInitFunctionName, 0);
+    mRunner.Init(mStack, 0x80);
+    mRunner.RunNamedFunction(mScript.GetScriptBlock(), gWaterInitFunctionName, 0);
 }
 
 void WaterScriptPlayer::StartFunction(s8 *name) {
-    mUnk_30.Reset();
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
+    mRunner.Reset();
+    mRunner.StartNamedFunction(mScript.GetScriptBlock(), name);
 }
 
 void WaterScriptPlayer::RunCommonOrOwnFunction(s8 *name) {
-    if (mUnk_30.RunNamedFunction(mUnk_18.GetScriptBlock(), name, 0) != -1) {
+    if (mRunner.RunNamedFunction(mCommonScript.GetScriptBlock(), name, 0) != -1) {
         return;
     }
-    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), name, 0);
+    mRunner.RunNamedFunction(mScript.GetScriptBlock(), name, 0);
 }
 
 void WaterScriptPlayer::StartCommonOrOwnFunction(s8 *name) {
-    if (mUnk_30.StartNamedFunction(mUnk_18.GetScriptBlock(), name) != 0) {
+    if (mRunner.StartNamedFunction(mCommonScript.GetScriptBlock(), name) != 0) {
         return;
     }
-    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), name);
+    mRunner.StartNamedFunction(mScript.GetScriptBlock(), name);
 }
 
 s32 WaterScriptPlayer::Update() {
     BOOL isLoaded;
     s32 result;
 
-    isLoaded = mUnk_00.mFileLoadState == 5;
+    isLoaded = mScript.mFileLoadState == 5;
     if (isLoaded == FALSE) {
         return 0;
     }
-    result = mUnk_30.ExecInstructions(0xfffff);
-    mUnk_254 = result;
+    result = mRunner.ExecInstructions(0xfffff);
+    mUnusedResult = result;
     return result;
 }
 

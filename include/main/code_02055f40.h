@@ -220,7 +220,7 @@ public:
 
 class CCommuPokemon : public CFieldWildPokemon {
 public:
-    CCommuPokemon() : mUnk_1028(0x14000) {}
+    CCommuPokemon() : mUnused1028(0x14000) {}
     virtual ~CCommuPokemon() {}
     virtual void Update(s32 elapsedFrames);
     virtual void StartMoveBySpeed(struct Vec2 *goal, s32 speed);
@@ -228,7 +228,7 @@ public:
     virtual void StartWaitFacing(s32 angle);
     virtual void SetupAtPosition(s32 a1, s32 a2, s32 angle, s32 roamX, s32 roamY, struct ActorData *actorData,
                                  s32 animId);
-    virtual void func_v35(s32 arg);
+    virtual void SendShownBits(s32 arg);
     virtual void SpawnFloorEffect() {}
     virtual void StartAction(s32 actionState);
     virtual void StartMoveToPointAtSpeed(struct Vec2 *goal, s32 speed);
@@ -246,7 +246,7 @@ public:
     /* 1024 */ u8 mSendAction;
     /* 1025 */ u8 pad_1025[0x1];
     /* 1026 */ u16 mSendFrameCount;
-    /* 1028 */ s32 mUnk_1028;
+    /* 1028 */ s32 mUnused1028;
 };
 
 CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct Circle *circle);

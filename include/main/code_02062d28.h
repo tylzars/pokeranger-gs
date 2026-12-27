@@ -71,7 +71,7 @@ public:
     /* 018 */ s32 mSavedTouchSourceKind;
     /* 01c */ s32 mSavedKeySourceKind;
     /* 020 */ s32 mFlags;
-    /* 024 */ s32 mUnk_24;
+    /* 024 */ s32 mUnused24;
     /* 028 */ class CActorDataManage *mActorDataManage;
     /* 02c */ struct TutorialFileSlot mFileSlots[8];
     /* 42c */ s32 mCharVramOffset;

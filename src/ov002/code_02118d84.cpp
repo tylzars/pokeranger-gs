@@ -527,7 +527,7 @@ s32 SetSaveArrayByteSyscall(struct Vec2 *args) {
 }
 
 s32 SetPichuSkillCountSyscall(s32 *args) {
-    gSaveData.GetBlock()->mUnk_47 = *args;
+    gSaveData.GetBlock()->mPichuSkillCount = *args;
     return 0;
 }
 
@@ -1655,7 +1655,7 @@ s32 SetCaptureFlag2Syscall(void) {
 }
 
 s32 SetUnusedCaptureValueSyscall(s32 *args) {
-    gCaptureData.mSetup.mUnk_1a = *args;
+    gCaptureData.mSetup.mUnused1A = *args;
     return 0;
 }
 
@@ -2071,12 +2071,12 @@ s32 GetUpperSwitchStateSyscall(void) {
 }
 
 s32 SetMaxChargeLevelSyscall(s32 *args) {
-    gSaveData.GetBlock()->mUnk_3f = *args;
+    gSaveData.GetBlock()->mMaxChargeLevel = *args;
     return 0;
 }
 
 s32 GetMaxChargeLevelSyscall(void) {
-    return gSaveData.GetBlock()->mUnk_3f;
+    return gSaveData.GetBlock()->mMaxChargeLevel;
 }
 
 s32 StartSignSceneSyscall(char **args) {

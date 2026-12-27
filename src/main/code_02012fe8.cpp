@@ -32,7 +32,7 @@ struct OamAttrBits {
     /* 03 */ u32 mFlipY : 1;
     /* 03 */ u32 mSize : 2;
     /* 04 */ u32 mCharName : 10;
-    /* 05 */ u32 mUnk_04_10 : 2;
+    /* 05 */ u32 mCharNameHigh : 2;
     /* 05 */ u32 mPlttIndex : 4;
 };
 
@@ -166,7 +166,7 @@ s32 BuildCellCommandList(NNSG2dCellDataWithBR *cell, CTextureBase *texture, stru
                     }
                     offset += size;
                 } else {
-                    addr = (oam.b.mCharName + (oam.b.mUnk_04_10 << 10)) << 5;
+                    addr = (oam.b.mCharName + (oam.b.mCharNameHigh << 10)) << 5;
                     addr += (u16) base << 3;
                 }
                 AddCommandListTexImage(list, texture->mFormat, 0, GetTexSizeCode(width), GetTexSizeCode(height), 0, 0,

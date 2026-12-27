@@ -559,11 +559,11 @@ void SkyScriptPlayer::Load(s32 fileId) {
     CBinaryFileLoadManage *fileLoadManage;
 
     fileLoadManage = GetLoadManage();
-    gBinaryFileLoadManage->Load(&mUnk_00, fileId, 0, 0);
-    fileLoadManage->Load(&mUnk_18, 0x513, 0, 0);
+    gBinaryFileLoadManage->Load(&mScript, fileId, 0, 0);
+    fileLoadManage->Load(&mCommonScript, 0x513, 0, 0);
 }
 
 void SkyScriptPlayer::Unload() {
-    mUnk_00.Unload();
-    mUnk_18.Unload();
+    mScript.Unload();
+    mCommonScript.Unload();
 }

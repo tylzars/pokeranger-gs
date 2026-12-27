@@ -104,7 +104,7 @@ CScene *CSceneManage::ChangeScene(s32 sceneId) {
     mScene->InitGraphics();
     scene = mScene;
     scene->mIsLoaded = FALSE;
-    scene->mUnk_0c = 0;
+    scene->mUnused0C = 0;
     return mScene;
 }
 

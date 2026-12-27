@@ -21,20 +21,20 @@
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
 
-Unk02009dfc gUnusedSceneState;
+UnusedSceneState gUnusedSceneState;
 
-Unk02009dfc::Unk02009dfc() {
+UnusedSceneState::UnusedSceneState() {
     Reset();
 }
 
-Unk02009dfc::~Unk02009dfc() {}
+UnusedSceneState::~UnusedSceneState() {}
 
-void Unk02009dfc::Reset() {
-    mUnk_00 = 0xff;
-    mUnk_01 = 0xff;
-    mUnk_02 = 0xff;
-    mUnk_03 = 0x10;
-    mUnk_04 = 0x10;
+void UnusedSceneState::Reset() {
+    mUnused00 = 0xff;
+    mUnused01 = 0xff;
+    mUnused02 = 0xff;
+    mUnused03 = 0x10;
+    mUnused04 = 0x10;
 }
 
 void BgControl::Init() {
@@ -45,7 +45,7 @@ void BgControl::Init() {
     mCharBase = 0;
     mColorMode = 0;
     mExtPlttSlot = 0;
-    mUnk_1c = 0;
+    mUnused1C = 0;
 }
 
 BgControl::~BgControl() {}

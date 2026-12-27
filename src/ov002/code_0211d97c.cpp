@@ -117,36 +117,36 @@ ScriptSyscallFunc gWildPokemonSyscalls[90] = {
 };
 
 s32 SetScriptByteSyscall(s32 *args) {
-    gSaveData.GetBlock()->mUnk_1dfe = *args;
+    gSaveData.GetBlock()->mScriptByte = *args;
     return 0;
 }
 
 s32 GetOtherScriptByteSyscall(void) {
-    return gSaveData.GetBlock()->mUnk_1dff;
+    return gSaveData.GetBlock()->mOtherScriptByte;
 }
 
 s32 SetOtherScriptByteSyscall(s32 *args) {
-    gSaveData.GetBlock()->mUnk_1dff = *args;
+    gSaveData.GetBlock()->mOtherScriptByte = *args;
     return 0;
 }
 
 s32 ClearJumpPointNoButtonSyscall(void) {
 
-    gSaveData.GetBlock()->mUnk_00_7 = FALSE;
+    gSaveData.GetBlock()->mIsJumpPointNoButton = FALSE;
     return 0;
 }
 
 s32 SetRangerNetSaveByteSyscall(s32 *args) {
-    gSaveData.GetBlock()->mUnk_18c4 = *args;
+    gSaveData.GetBlock()->mRangerNetUnlockLevel = *args;
     return 0;
 }
 
 s32 GetRangerNetSaveByteSyscall(void) {
-    return gSaveData.GetBlock()->mUnk_18c4;
+    return gSaveData.GetBlock()->mRangerNetUnlockLevel;
 }
 
 s32 GetStoredMultiQuestStateSyscall(void) {
-    return gSaveData.GetBlock()->mUnk_1def;
+    return gSaveData.GetBlock()->mStoredMultiQuestState;
 }
 
 s32 GetFieldPlayerCount(void) {

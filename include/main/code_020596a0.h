@@ -158,10 +158,10 @@ struct CPlayerGauge {
     /* 1648 */ s32 mDrainTimer;
     /* 164c */ s32 mSecondGaugeValue;
     /* 1650 */ s32 mSecondGaugeMax;
-    /* 1654 */ s32 mUnk_1654;
+    /* 1654 */ s32 mUnusedTimer;
     /* 1658 */ Vec2 mSlideOffset;
-    /* 1660 */ s32 mUnk_1660;
-    /* 1664 */ s32 mUnk_1664;
+    /* 1660 */ s32 mUnused1660;
+    /* 1664 */ s32 mUnused1664;
     /* 1668 */ Vec2 mPosition;
     /* 1670 */ NumberActors mValueDigits;
     /* 1c44 */ NumberActors mMaxDigits;

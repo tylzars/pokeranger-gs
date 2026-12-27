@@ -36,7 +36,7 @@ void CCommuWireless::Reset() {
 
     SetConnectState(COMMU_CONNECT_STATE_NONE);
     i = 0;
-    mUnk_0a = i;
+    mUnused0A = i;
     mConnectState = i;
     gCommuData.mSendPokemonGroupIndex = i;
     while (i < 0xe) {
@@ -114,10 +114,10 @@ void CCommuWireless::UpdateConnection() {
             NopCommuWireless();
             break;
         case 0xb:
-            if (func_02048fec() == 0) {
+            if (NopCommuWirelessCheck() == 0) {
                 return;
             }
-            mUnk_04.func_02042100();
+            mUnk_04.NopCommuConnect();
             SetConnectState(0xa);
             break;
     }
@@ -414,7 +414,7 @@ void CCommuWireless::UpdateDataSharing() {
 
 void NopCommuWireless(void) {}
 
-s32 func_02048fec(void) {
+s32 NopCommuWirelessCheck(void) {
     return 0;
 }
 
@@ -519,7 +519,7 @@ void CCommuWireless::UpdateState() {
     }
 }
 
-s32 CCommuWireless::func_v14() {
+s32 CCommuWireless::GetConnectStatus() {
     s32 state;
 
     state = mConnectState;

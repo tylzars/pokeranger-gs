@@ -382,8 +382,8 @@ CommuAreaMap *CommuAreaMap::ResetEntries() {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        mUnk_ac[i].mUnused04 = -1;
-        mUnk_ac[i].mUnused00 = -1;
+        mUnusedEntries[i].mUnused04 = -1;
+        mUnusedEntries[i].mUnused00 = -1;
     }
     return this;
 }

@@ -64,7 +64,7 @@ void SetPaletteData(struct TexturePalette *palette, NNSG2dPaletteData *plttData)
     palette->mData = plttData->mRawData;
     palette->mSize = plttData->mSzByte;
     palette->mVramKey = 0;
-    palette->mUnk_12 = 0;
+    palette->mUnused12 = 0;
 }
 
 void LoadPaletteVram(struct TexturePalette *palette, PlttVramManagerWork *work, s32 useTransferTask, s32 vramKey,

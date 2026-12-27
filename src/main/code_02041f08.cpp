@@ -8,7 +8,7 @@
 #include "main/code_0205f000.h"
 
 void CapturePokemonTable::Init() {
-    mUnk_00 = 0;
+    mUnused00 = 0;
 }
 
 void CapturePokemonTable::Load(s32 unused) {

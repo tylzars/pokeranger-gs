@@ -154,7 +154,7 @@ void CFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
 
             gSaveData.GetNextScriptFunction(scriptName);
             if (scriptName[0] != 0) {
-                context->SetScriptFunction(scriptName, gSaveData.GetBlock()->mUnk_00_2, 0);
+                context->SetScriptFunction(scriptName, gSaveData.GetBlock()->mNextScriptUsesFade, 0);
                 context->SetNextState(7, 0);
                 mState = 6;
                 gSaveData.ClearNextScriptFunction();

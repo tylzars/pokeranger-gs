@@ -112,7 +112,7 @@ struct PrimTriSetup {
     /* 5c */ s32 mScrollCount;
     /* 60 */ u16 mEndFrame;
     /* 62 */ u16 mFadeOutFrame;
-    /* 64 */ u16 mUnk_64;
+    /* 64 */ u16 mUnused64;
     /* 66 */ u8 pad_66[0x2];
     /* 68 */ BOOL mHasScrollTable;
     /* 6c */ BOOL mFades;
@@ -164,16 +164,16 @@ struct MorphState {
     /* 2e */ u16 mFadeOutFrame;
     /* 30 */ s32 mGoalWeight;
     /* 34 */ s32 mStartWeight;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
+    /* 38 */ s32 mUnused38;
+    /* 3c */ s32 mUnused3C;
+    /* 40 */ s32 mUnused40;
     /* 44 */ struct MorphModelFile *mGoalFile;
     /* 48 */ struct MorphTriangle *mDeltaTriangles;
     /* 4c */ struct MorphTriangle *mStartTriangles;
     /* 50 */ struct MorphTriangle *mTriangles;
     /* 54 */ u8 pad_54[0x4];
     /* 58 */ void *mCommandList;
-    /* 5c */ void *mUnk_5c;
+    /* 5c */ void *mUnusedBuffer;
     /* 60 */ s32 mWeightCount;
     /* 64 */ s32 mScrollCount;
     /* 68 */ u8 pad_68[0x8];
@@ -213,12 +213,12 @@ public:
 // set, never read
     /* 116 */ u16 mDoubledScrollSpeed;
     /* 118 */ s32 mScrollSpeed;
-    /* 11c */ u16 mUnk_11c;
+    /* 11c */ u16 mUnused11C;
     /* 11e */ u8 pad_11e[0x2];
-    /* 120 */ s32 mUnk_120;
+    /* 120 */ s32 mUnused120;
     /* 124 */ struct TexFrameAnim mFrameAnim;
     /* 12e */ u8 pad_12e[0x6];
-    /* 134 */ s32 mUnk_134;
+    /* 134 */ s32 mUnused134;
     /* 138 */ s32 mStopFrames;
     /* 13c */ s32 mScrollPeriod;
     /* 140 */ s32 mScrollTicks;
