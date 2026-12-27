@@ -66,87 +66,87 @@
 #include "main/code_02010668.h"
 #include "fx_mtx44.h"
 
-extern u8 data_ov003_0211e5d8[];
+extern u8 gChargePointCommandList[];
 
-const s32 data_ov003_0211966c[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x1199, 0x1000};
-const s32 data_ov003_02119688[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0x2333, 0x2000};
+const s32 gChargePulseScales[7] = {0x2000, 0x1ccc, 0x1999, 0x1666, 0x1333, 0x1199, 0x1000};
+const s32 gHighChargePulseScales[7] = {0x4000, 0x3999, 0x3333, 0x2ccc, 0x2666, 0x2333, 0x2000};
 
-void CCaptureStylerChargePoint::func_ov003_020e6c58(s32 a1) {
-    u32 v1;
+void CCaptureStylerChargePoint::DrawPulse(s32 level) {
+    u32 frame;
 
     mUnk_04 = 0x801;
-    v1 = mUnk_1c + 1;
-    mUnk_1c = v1;
-    if (v1 >= 7) {
+    frame = mUnk_1c + 1;
+    mUnk_1c = frame;
+    if (frame >= 7) {
         mUnk_1c = 0;
     }
     mUnk_18 = 0x1000;
-    if (a1 == 1) {
-        mUnk_18 = data_ov003_0211966c[mUnk_1c];
-    } else if (a1 >= 2) {
-        mUnk_18 = data_ov003_02119688[mUnk_1c];
+    if (level == 1) {
+        mUnk_18 = gChargePulseScales[mUnk_1c];
+    } else if (level >= 2) {
+        mUnk_18 = gHighChargePulseScales[mUnk_1c];
     }
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureStylerChargePoint::func_v2(s32 a1, struct Vec2 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 CCaptureStylerChargePoint::func_v2(s32 depth, struct Vec2 *origin) {
+    s32 y;
+    s32 pulseScale;
+    s32 baseScale;
+    s32 scale;
 
     G3_RestoreMtx(0);
-    v1 = mUnk_10;
-    G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
-    v2 = mUnk_18;
-    v3 = mUnk_14;
-    v4 = FX_Mul(v2, v3);
-    G3_Scale(v4, v4, 0x1000);
+    y = mUnk_10;
+    G3_Translate(mUnk_0c >> 0xc, y >> 0xc, depth + 1);
+    pulseScale = mUnk_18;
+    baseScale = mUnk_14;
+    scale = FX_Mul(pulseScale, baseScale);
+    G3_Scale(scale, scale, 0x1000);
     return 1;
 }
 
-void CCaptureStylerChargePoint::func_v3(IDrawableListener *a1) {
+void CCaptureStylerChargePoint::func_v3(IDrawableListener *listener) {
     G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
-    MI_SendGXCommand(3, data_ov003_0211e5d8, data_ov003_0211e57c.mUnk_00);
-    if (!a1) {
+    MI_SendGXCommand(3, gChargePointCommandList, gChargePointGraphics.mUnk_00);
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void CCaptureDeltaChargePoint::func_ov003_020e6d94() {
-    s32 v1;
+void CCaptureDeltaChargePoint::DrawSpinning() {
+    s32 cosine;
 
     mUnk_04 = 0x801;
     mUnk_1c += 0x800;
     mUnk_14 = FX_SinCosTable_[(mUnk_1c >> 4) * 2];
-    v1 = FX_SinCosTable_[(mUnk_1c >> 4) * 2 + 1];
-    mUnk_18 = v1;
+    cosine = FX_SinCosTable_[(mUnk_1c >> 4) * 2 + 1];
+    mUnk_18 = cosine;
     gRenderer.AddDrawable(this);
 }
 
-s32 CCaptureDeltaChargePoint::func_v2(s32 a1, Vec2 *a2) {
-    s32 v1;
+s32 CCaptureDeltaChargePoint::func_v2(s32 depth, Vec2 *origin) {
+    s32 y;
 
     G3_RestoreMtx(0);
-    v1 = mUnk_10;
-    G3_Translate(mUnk_0c >> 0xc, v1 >> 0xc, a1 + 1);
+    y = mUnk_10;
+    G3_Translate(mUnk_0c >> 0xc, y >> 0xc, depth + 1);
     G3_Scale(0x1000, 0x800, 0x1000);
     return 3;
 }
 
-void CCaptureDeltaChargePoint::func_v3(IDrawableListener *a1) {
-    s32 v4;
-    s32 v5;
-    s32 v2;
+void CCaptureDeltaChargePoint::func_v3(IDrawableListener *listener) {
+    s32 sine;
+    s32 cosine;
+    s32 angleIndex;
 
     reg_G3_TEXIMAGE_PARAM = 0x40000000;
     G3_PolygonAttr(0, 0, 3, 0x1f, 0x1f, 0);
-    v2 = mUnk_1c >> 4 << 1;
-    G3_RotZ(FX_SinCosTable_[v2], FX_SinCosTable_[v2 + 1]);
-    v4 = SIN_OF_ANGLE(0x5300);
-    v5 = COS_OF_ANGLE(0x5300);
-    for (s32 v3 = 0; v3 < 3; v3++) {
+    angleIndex = mUnk_1c >> 4 << 1;
+    G3_RotZ(FX_SinCosTable_[angleIndex], FX_SinCosTable_[angleIndex + 1]);
+    sine = SIN_OF_ANGLE(0x5300);
+    cosine = COS_OF_ANGLE(0x5300);
+    for (s32 index = 0; index < 3; index++) {
         G3_Begin(0);
         G3_Color(0x7fff);
         G3_Vtx(0, 0, 1);
@@ -154,73 +154,73 @@ void CCaptureDeltaChargePoint::func_v3(IDrawableListener *a1) {
         G3_VtxXY(0x18, 6);
         reg_G3_VTX_XY = -0x5ffe8;
         G3_End();
-        G3_RotZ(v4, v5);
+        G3_RotZ(sine, cosine);
     }
     G3_PopMtx(0);
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }
 
-void UnkStruct_020dce30::func_ov003_020e6f5c(ActorData *a1) {
-    mUnk_10.SetData(a1, 0);
-    mUnk_10.SetAnim(2, 1);
-    mUnk_10.mUsesFixedSortKey = 1;
-    mUnk_10.mFixedSortKey = 0x801;
+void CaptureStylerPoint::SetActorData(ActorData *actorData) {
+    mActor.SetData(actorData, NULL);
+    mActor.SetAnim(2, 1);
+    mActor.mUsesFixedSortKey = TRUE;
+    mActor.mFixedSortKey = 0x801;
 }
 
-void UnkStruct_020dce30::func_ov003_020e6f9c(s32 a1) {
-    mUnk_0c = a1;
-    mUnk_10.mDrawImp.mPaletteNumber = a1;
+void CaptureStylerPoint::SetPaletteNumber(s32 paletteNumber) {
+    mPaletteNumber = paletteNumber;
+    mActor.mDrawImp.mPaletteNumber = paletteNumber;
 }
 
-void UnkStruct_020dce30::func_ov003_020e6fa8(s32 a1, s32 a2) {
-    mUnk_04 = a1;
-    mUnk_08 = a2;
+void CaptureStylerPoint::SetPosition(s32 x, s32 y) {
+    mX = x;
+    mY = y;
 }
 
-void UnkStruct_020dce30::func_ov003_020e6fb0(s32 a1) {
-    mUnk_10.Update(a1);
+void CaptureStylerPoint::Update(s32 frames) {
+    mActor.Update(frames);
 }
 
-void UnkStruct_020dce30::func_ov003_020e6fc4(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void CaptureStylerPoint::Draw(s32 level) {
+    s32 scale;
+    s32 drawLevel;
+    s32 pointY1;
+    s32 pointY2;
+    s32 pointY3;
 
-    v1 = mUnk_00;
-    mUnk_10.mDrawImp.mScaleX = v1;
-    mUnk_10.mDrawImp.mScaleY = v1;
-    v2 = a1;
-    mUnk_1e4.mUnk_14 = mUnk_00;
+    scale = mScale;
+    mActor.mDrawImp.mScaleX = scale;
+    mActor.mDrawImp.mScaleY = scale;
+    drawLevel = level;
+    mChargePoint.mUnk_14 = mScale;
     if (!gCurrentCaptureContext->IsSinglePlay()) {
-        v2 = 0;
+        drawLevel = 0;
     }
-    switch (v2) {
+    switch (drawLevel) {
         case 0:
-            mUnk_10.SetPositionXY(mUnk_04, mUnk_08);
-            mUnk_10.Draw();
+            mActor.SetPositionXY(mX, mY);
+            mActor.Draw();
             break;
         case 1:
-            v5 = mUnk_08;
-            mUnk_1e4.mUnk_0c = mUnk_04;
-            mUnk_1e4.mUnk_10 = v5;
-            mUnk_1e4.func_ov003_020e6c58(v2);
+            pointY1 = mY;
+            mChargePoint.mUnk_0c = mX;
+            mChargePoint.mUnk_10 = pointY1;
+            mChargePoint.DrawPulse(drawLevel);
             break;
         case 2:
-            v6 = mUnk_08;
-            mUnk_1e4.mUnk_0c = mUnk_04;
-            mUnk_1e4.mUnk_10 = v6;
-            mUnk_1e4.func_ov003_020e6c58(v2);
+            pointY2 = mY;
+            mChargePoint.mUnk_0c = mX;
+            mChargePoint.mUnk_10 = pointY2;
+            mChargePoint.DrawPulse(drawLevel);
             break;
         case 3:
-            v7 = mUnk_08;
-            mUnk_1e4.mUnk_0c = mUnk_04;
-            mUnk_1e4.mUnk_10 = v7;
-            mUnk_1e4.func_ov003_020e6c58(v2);
+            pointY3 = mY;
+            mChargePoint.mUnk_0c = mX;
+            mChargePoint.mUnk_10 = pointY3;
+            mChargePoint.DrawPulse(drawLevel);
             break;
     }
 }

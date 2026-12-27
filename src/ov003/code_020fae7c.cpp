@@ -54,12 +54,12 @@ CCaptureRunawayState data_ov003_02122538;
 CCaptureRunawayState::CCaptureRunawayState() {}
 
 void CCaptureRunawayState::Init(CCaptureContext *a1) {
-    Unkov003_020e45d8 *v1;
+    CapturePlayerManage *v1;
 
     a1->mProgress = 4;
     v1 = gCapturePlayerManage;
     if (v1 != 0) {
-        v1->func_ov003_020e4a60();
+        v1->StopPichuSupportTwin();
     }
     mUnk_08 = 0;
 }

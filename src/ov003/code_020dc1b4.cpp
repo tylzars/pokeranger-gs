@@ -259,7 +259,7 @@ BOOL CCapturePichuSupportBigIcon::IsTapped(Vec2 *center) {
     s32 unused7;
     s32 isInside;
 
-    if (GetPlayerManage()->mUnk_00[0]->mAssistState == CAPTURE_ASSIST_CHOOSING) {
+    if (GetPlayerManage()->mPlayers[0]->mAssistState == CAPTURE_ASSIST_CHOOSING) {
         isChoosing = 1;
     } else {
         isChoosing = 0;

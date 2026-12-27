@@ -27,11 +27,11 @@
 #include "ov003/code_020dd640.h"
 
 BOOL IsCaptureHost(void) {
-    return data_ov003_0211e558.mUnk_14;
+    return gCapturePlayerManageObject.mIsHost;
 }
 
 s32 GetCapturePlayerCount(void) {
-    return func_ov003_020e4d80(data_ov003_0211e558.mUnk_00);
+    return CountPlayers(gCapturePlayerManageObject.mPlayers);
 }
 
 // the class table holds this one as CCapturePlayerData::GetGaugeValue, which is inline in the class

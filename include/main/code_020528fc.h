@@ -17,34 +17,34 @@ struct Segment;
 class CCaptureCircle;
 struct Unk01ff8050B;
 Vec2;
-struct Unk02052b14;
+struct PokemonSkillScriptSlot;
 struct Unk020a1e78;
 class CPokemonSkill;
 struct CPokemonSkillScriptManage;
 
-struct Unk02052b14 {
-    Unk02052b14();
-    ~Unk02052b14();
+struct PokemonSkillScriptSlot {
+    PokemonSkillScriptSlot();
+    ~PokemonSkillScriptSlot();
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ CScriptData mUnk_04;
+    /* 00 */ BOOL mIsReady;
+    /* 04 */ CScriptData mScriptData;
 };
 
 class CCaptureStylerLine : public CLineBase, public CDrawable {
 public:
-    struct LineSegment *func_ov003_020e5cec(struct Segment *a1, s32 a2);
-    s32 func_ov003_020e5dec();
+    struct LineSegment *FindRayHit(struct Segment *a1, s32 a2);
+    BOOL UpdateColorAndLevelFrames();
     BOOL GetFirstPoint(struct Vec2 *a1);
-    void func_ov003_020e53e0(struct ActorData *a1);
-    s32 func_ov003_020e54e4(struct Segment *a1);
-    struct LineSegment *func_ov003_020e5c58(struct Vec3 *a1);
-    void func_ov003_020e5580(CCaptureCircle *circle);
-    void func_ov003_020e5758(CCaptureCircle *a1);
-    s32 func_ov003_020e5e70(struct Vec2 *a1);
-    void func_ov003_020e6200();
-    void func_ov003_020e6550();
-    void func_ov003_020e6774();
-    void func_ov003_020e53e8(s32 a1);
+    void SetActorData(struct ActorData *a1);
+    BOOL FindSelfCrossing(struct Segment *a1);
+    struct LineSegment *FindSegmentInCircle(struct Vec3 *a1);
+    void CloseLoop(CCaptureCircle *circle);
+    void CloseLinkedLoop(CCaptureCircle *a1);
+    BOOL IsNearLineStart(struct Vec2 *a1);
+    void DrawNormal();
+    void DrawCharged();
+    void DrawHighCharged();
+    void SetPaletteNumber(s32 a1);
     CCaptureStylerLine();
     virtual s32 GetLength();
     virtual ~CCaptureStylerLine();
@@ -52,29 +52,29 @@ public:
     virtual void func_v3();
     virtual void AddPoint(s32 a1, s32 a2);
     virtual void Clear();
-    virtual s32 func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4);
+    virtual s32 ExtendTo(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4);
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    s32 func_ov003_020e5ee8(struct Segment *a1, s32 a2);
-    void func_ov003_020e5f84(struct Segment *a1);
-    s32 func_ov003_020e5ff8(struct Vec2 *a1);
-    s32 func_ov003_020e605c();
-    s32 func_ov003_020e6070(struct Vec2 *a1);
-    u32 func_ov003_020e5580_wrap();
+    BOOL FindLinkedCrossing(struct Segment *a1, s32 a2);
+    void TakeLoopSegments(struct Segment *a1);
+    BOOL IsStillAtStart(struct Vec2 *a1);
+    BOOL IsFirstChargeLevel();
+    BOOL IsNearFirstChargeStart(struct Vec2 *a1);
+    u32 GetLoopStartIndex();
 
     /* 3c */ u8 pad_3c[0x4];
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u8 mUnk_48;
-    /* 49 */ u8 mUnk_49;
-    /* 4a */ u16 mUnk_4a;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ u16 mUnk_54;
+    /* 40 */ s32 mCrossingPos;
+    /* 44 */ s32 mLoopSegmentCount;
+    /* 48 */ u8 mChargeLevel;
+    /* 49 */ u8 mColorIndex;
+    /* 4a */ u16 mLevelFrames;
+    /* 4c */ BOOL mIsOwnLine;
+    /* 50 */ s32 mMaxLength;
+    /* 54 */ u16 mColor;
     /* 56 */ u8 pad_56[0x2];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ struct ActorData *mUnk_5c;
-    /* 60 */ class CCaptureStylerLine *mUnk_60;
+    /* 58 */ s32 mPaletteNumber;
+    /* 5c */ struct ActorData *mActorData;
+    /* 60 */ class CCaptureStylerLine *mLinkedLine;
 };
 
 extern u16 gRepeatedSeqArcIndices[];

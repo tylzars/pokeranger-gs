@@ -6,7 +6,7 @@
 #include "ov003/code_020d18d8.h"
 
 class CCapturePlayer;
-struct Unkov003_020e45d8;
+struct CapturePlayerManage;
 
-CCapturePlayer **func_ov003_020e4820(CCapturePlayer **a0);
-void func_ov003_020e4824(struct CCapturePlayer **a0, s32 a1, struct UnkU8x2 *a2, s32 a3);
+CCapturePlayer **NopPlayers(CCapturePlayer **players);
+void SetTouchPoint(struct CCapturePlayer **players, s32 index, struct UnkU8x2 *point, s32 pointCount);

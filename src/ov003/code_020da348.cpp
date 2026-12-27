@@ -62,14 +62,14 @@ CapturePichuSupportControl::~CapturePichuSupportControl() {
 }
 
 void CapturePichuSupportControl::Init() {
-    struct Unkov003_020dcb38 *settings;
+    struct CapturePichuSupportSettings *settings;
     struct CaptureSetup *setup;
 
     mState = 1;
     settings = &gPichuSupportSettings;
     setup = &gCaptureData.mSetup;
-    mRollWeight = settings->mUnk_04->mUnk_00;
-    mBaseRollRange = settings->mUnk_04->mUnk_02;
+    mRollWeight = settings->mRollSettings->mUnk_00;
+    mBaseRollRange = settings->mRollSettings->mUnk_02;
     if ((setup->mFlags & 1) != 0) {
         mBaseRollRange = mBaseRollRange - 3;
     }
@@ -142,7 +142,7 @@ void CapturePichuSupportControl::Update(s32 frames) {
                 center.mX = 0x80000;
                 center.mY = 0x60000;
                 mSupport.mHeightMotion.StartLinear(0x40000, 0, 0x2d);
-                gSoundManager.MoveSeqVolume(gPichuSupportSettings.mUnk_04->mUnk_06, 0x2d);
+                gSoundManager.MoveSeqVolume(gPichuSupportSettings.mRollSettings->mUnk_06, 0x2d);
                 mSupport.mMover.StartMoveByFrames(&center, 0x2d);
                 mState = 3;
             }
@@ -249,13 +249,13 @@ BOOL CapturePichuSupportControl::ShouldStart() {
     if (timer != 0) {
         mRollTimer = timer - 1;
     } else {
-        mRollTimer = gPichuSupportSettings.mUnk_04->mUnk_04;
+        mRollTimer = gPichuSupportSettings.mRollSettings->mUnk_04;
         weight = mRollWeight;
         if (gCapturePokemonManage->func_ov003_020f3bb0() != 0) {
             weight <<= 1;
         }
         range = mRollRange;
-        player = (s32) GetPlayerManage()->mUnk_00[0];
+        player = (s32) GetPlayerManage()->mPlayers[0];
         usableCount = 0;
         partyCount = ((CCapturePlayer *) player)->mPartyCount;
         index = 0;

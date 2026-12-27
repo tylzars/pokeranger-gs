@@ -54,550 +54,555 @@
 #include "unk_virtuals.h"
 #include "fx_mtx44.h"
 
-void Unkov003_020e45d8::func_ov003_020e4864(s32 a1) {
-    SoundManager *v1;
-    CCaptureContext *v2;
-    u32 v3;
-    CCapturePlayer *v4;
-    s32 v5;
-    Unkov003_020e461c *v6;
-    s32 v7;
-    s32 v8;
+void CapturePlayerManage::Update(s32 frames) {
+    SoundManager *soundManager;
+    CCaptureContext *context;
+    u32 index;
+    CCapturePlayer *player;
+    s32 kind;
+    Unkov003_020e461c *deltaManage;
+    s32 chargeTimer;
+    s32 lineTimer;
 
-    v1 = (&gSoundManager);
-    mUnk_10 = func_ov003_020e4d80(mUnk_00);
-    v2 = gCurrentCaptureContext;
-    for (v3 = 0; v3 < 4; v3++) {
-        v4 = mUnk_00[v3];
-        if (v4) {
-            v5 = v4->mKind;
-            if (v5 != 0) {
-                v4->Update(a1);
+    soundManager = (&gSoundManager);
+    mPlayerCount = CountPlayers(mPlayers);
+    context = gCurrentCaptureContext;
+    for (index = 0; index < 4; index++) {
+        player = mPlayers[index];
+        if (player) {
+            kind = player->mKind;
+            if (kind != 0) {
+                player->Update(frames);
             }
         }
     }
-    v6 = mUnk_20;
-    if (v6) {
-        v6->func_ov003_020e877c(a1);
-        v7 = mUnk_1a;
-        if (v7 != 0) {
-            mUnk_1a = v7 - 1;
+    deltaManage = mDeltaManage;
+    if (deltaManage) {
+        deltaManage->func_ov003_020e877c(frames);
+        chargeTimer = mChargeBlockTimer;
+        if (chargeTimer != 0) {
+            mChargeBlockTimer = chargeTimer - 1;
         }
-        v8 = mUnk_18;
-        if (v8 != 0) {
-            mUnk_18 = v8 - 1;
+        lineTimer = mLineBlockTimer;
+        if (lineTimer != 0) {
+            mLineBlockTimer = lineTimer - 1;
         }
     }
-    if (v2->mState == CAPTURE_STATE_NORMAL) {
-        func_ov003_020e4aec();
+    if (context->mState == CAPTURE_STATE_NORMAL) {
+        FindLinePairs();
     }
-    if (func_ov003_020e4f10(mUnk_00) == 0) {
-        v1->StopPitchedSeqArc();
+    if (IsOwnLineDrawn(mPlayers) == FALSE) {
+        soundManager->StopPitchedSeqArc();
     }
-    if (func_ov003_020e4f88(mUnk_00) != 0) {
+    if (IsOwnLineCharging(mPlayers) != FALSE) {
         return;
     }
-    v1->StopSeqArc(0x152, 0);
+    soundManager->StopSeqArc(0x152, 0);
 }
 
-void Unkov003_020e45d8::func_ov003_020e4948() {
-    u32 v1;
-    CCapturePlayer *v2;
-    s32 v3;
-    Unkov003_020e461c *v4;
+void CapturePlayerManage::Draw() {
+    u32 index;
+    CCapturePlayer *player;
+    s32 kind;
+    Unkov003_020e461c *deltaManage;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = mUnk_00[v1];
-        if (v2) {
-            v3 = v2->mKind;
-            if (v3 != 0) {
-                v2->Draw();
+    for (index = 0; index < 4; index++) {
+        player = mPlayers[index];
+        if (player) {
+            kind = player->mKind;
+            if (kind != 0) {
+                player->Draw();
             }
         }
     }
-    v4 = mUnk_20;
-    if (!v4) {
+    deltaManage = mDeltaManage;
+    if (!deltaManage) {
         return;
     }
-    v4->func_ov003_020e884c();
+    deltaManage->func_ov003_020e884c();
 }
 
-void func_ov003_020e498c(CCapturePlayer **a0, Unkov003_020e498cY *a1, s32 a2) {
-    s32 v1;
-    class CCapturePlayer *v4;
-    s32 v3;
-    s32 v2;
-    s32 v5;
+void ExecPlayerCommand(CCapturePlayer **players, Unkov003_020e498cY *command, s32 unused) {
+    s32 commandId;
+    class CCapturePlayer *player;
+    s32 index;
+    s32 playerIndex;
+    s32 kind;
 
-    v1 = a1->mUnk_01;
-    v2 = a1->mUnk_00;
-    v3 = 0;
+    commandId = command->mUnk_01;
+    playerIndex = command->mUnk_00;
+    index = 0;
     while (TRUE) {
-        v4 = a0[v3];
-        if (v4) {
-            v5 = v4->mKind;
-            if (v5 != 0 && v2 == v4->mPlayerIndex) {
+        player = players[index];
+        if (player) {
+            kind = player->mKind;
+            if (kind != 0 && playerIndex == player->mPlayerIndex) {
                 break;
             }
         }
-        v3++;
-        if (v3 >= 4) {
-            v4 = 0;
+        index++;
+        if (index >= 4) {
+            player = NULL;
             break;
         }
     }
-    if (!v4) {
+    if (!player) {
         return;
     }
-    v4->ExecCommand(v1, (union Unkov003_020e3874 *) &a1->mUnk_04);
+    player->ExecCommand(commandId, (union Unkov003_020e3874 *) &command->mUnk_04);
 }
 
-void func_ov003_020e49e8(CCapturePlayer **a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    CCapturePlayer *v2;
-    s32 v3;
+void RecoverAllGauges(CCapturePlayer **players, s32 amount, s32 isInstant, s32 effectArg) {
+    s32 index;
+    CCapturePlayer *player;
+    s32 kind;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = a0[v1];
-        if (v2) {
-            v3 = v2->mKind;
-            if (v3 != 0) {
-                v2->RecoverGauge(a1, a2, a3);
+    for (index = 0; index < 4; index++) {
+        player = players[index];
+        if (player) {
+            kind = player->mKind;
+            if (kind != 0) {
+                player->RecoverGauge(amount, isInstant, effectArg);
             }
         }
     }
 }
 
-void Unkov003_020e45d8::func_ov003_020e4a34() {
-    s32 v1;
-    CCapturePlayer *v2;
+void CapturePlayerManage::StopPichuSupport() {
+    s32 index;
+    CCapturePlayer *player;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = mUnk_00[v1];
-        if (v2) {
-            v2->StopPichuSupport();
+    for (index = 0; index < 4; index++) {
+        player = mPlayers[index];
+        if (player) {
+            player->StopPichuSupport();
         }
     }
 }
 
-void Unkov003_020e45d8::func_ov003_020e4a60() {
-    s32 v1;
-    CCapturePlayer *v2;
+void CapturePlayerManage::StopPichuSupportTwin() {
+    s32 index;
+    CCapturePlayer *player;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = mUnk_00[v1];
-        if (v2 != 0) {
-            v2->StopPichuSupportTwin();
+    for (index = 0; index < 4; index++) {
+        player = mPlayers[index];
+        if (player != NULL) {
+            player->StopPichuSupportTwin();
         }
     }
 }
 
-void Unkov003_020e45d8::func_ov003_020e4a8c() {
-    CCapturePlayer *v1;
+void CapturePlayerManage::DisablePichuSupport() {
+    CCapturePlayer *player;
 
-    if (gCurrentCaptureContext->IsSinglePlay() == 0 || (v1 = mUnk_00[0]) == 0) {
+    if (gCurrentCaptureContext->IsSinglePlay() == 0 || (player = mPlayers[0]) == NULL) {
         return;
     }
-    v1->DisablePichuSupport();
+    player->DisablePichuSupport();
 }
 
-void Unkov003_020e45d8::func_ov003_020e4abc() {
-    CCapturePlayer *v1;
+void CapturePlayerManage::ResumePichuSupport() {
+    CCapturePlayer *player;
 
-    if (gCurrentCaptureContext->IsSinglePlay() == 0 || (v1 = mUnk_00[0]) == 0) {
+    if (gCurrentCaptureContext->IsSinglePlay() == 0 || (player = mPlayers[0]) == NULL) {
         return;
     }
-    v1->ResumePichuSupport();
+    player->ResumePichuSupport();
 }
 
-s32 Unkov003_020e45d8::func_ov003_020e4aec() {
-    CCapturePlayer **v1;
-    CCapturePlayer *v2;
-    CCapturePlayer *v3;
-    class CCaptureCommandManage *v4;
-    s32 v5;
-    s32 v6;
+BOOL CapturePlayerManage::FindLinePairs() {
+    CCapturePlayer **players;
+    CCapturePlayer *player;
+    CCapturePlayer *linkedPlayer;
+    class CCaptureCommandManage *commands;
+    s32 firstPair;
+    s32 secondPair;
     s32 j;
-    s32 v7;
-    s32 v8;
-    s32 v10;
-    s32 v9;
+    s32 secondOther;
+    s32 secondPlayer;
+    s32 firstPlayer;
+    s32 firstOther;
     s32 i;
 
-    v1 = mUnk_00;
-    if (IsCaptureHost() == 0) {
-        return 0;
+    players = mPlayers;
+    if (IsCaptureHost() == FALSE) {
+        return FALSE;
     }
-    v5 = 0;
-    v6 = 0;
+    firstPair = 0;
+    secondPair = 0;
     for (i = 0; i < 4; i++) {
-        v2 = v1[i];
-        if (v2 == 0 || v2->mKind == 0) {
+        player = players[i];
+        if (player == NULL || player->mKind == 0) {
             continue;
         }
-        if (v5 != 0 && v6 != 0) {
+        if (firstPair != 0 && secondPair != 0) {
             break;
         }
-        if (v5 != 0) {
-            if ((v5 & (1 << i)) == 0 && (v3 = v2->mLinkedPlayer) != 0) {
-                v7 = v3->mPlayerIndex;
-                v8 = i;
-                v6 = (u8) ((1 << v7) | (1 << i));
+        if (firstPair != 0) {
+            if ((firstPair & (1 << i)) == 0 && (linkedPlayer = player->mLinkedPlayer) != NULL) {
+                secondOther = linkedPlayer->mPlayerIndex;
+                secondPlayer = i;
+                secondPair = (u8) ((1 << secondOther) | (1 << i));
             }
-        } else if ((v3 = v2->mLinkedPlayer) != 0) {
-            v9 = v3->mPlayerIndex;
-            v10 = i;
-            v5 = (u8) ((1 << i) | (1 << v9));
+        } else if ((linkedPlayer = player->mLinkedPlayer) != NULL) {
+            firstOther = linkedPlayer->mPlayerIndex;
+            firstPlayer = i;
+            firstPair = (u8) ((1 << i) | (1 << firstOther));
         }
     }
     for (j = 0; j < 4; j++) {
-        v2 = v1[j];
-        if (v2 == 0 || v2->mKind == 0) {
+        player = players[j];
+        if (player == NULL || player->mKind == 0) {
             continue;
         }
-        if (v5 != 0) {
-            if ((v5 & (1 << j)) != 0) {
+        if (firstPair != 0) {
+            if ((firstPair & (1 << j)) != 0) {
                 continue;
             }
-            v3 = v2->FindLineToJoin(v5);
-            if (v3 != 0) {
-                s32 t = v3->mPlayerIndex;
+            linkedPlayer = player->FindLineToJoin(firstPair);
+            if (linkedPlayer != NULL) {
+                s32 linkedIndex = linkedPlayer->mPlayerIndex;
 
-                v6 = (u8) ((1 << t) | (1 << j));
-                if (j < t) {
-                    v8 = j;
-                    v7 = t;
+                secondPair = (u8) ((1 << linkedIndex) | (1 << j));
+                if (j < linkedIndex) {
+                    secondPlayer = j;
+                    secondOther = linkedIndex;
                 } else {
-                    v7 = j;
-                    v8 = t;
+                    secondOther = j;
+                    secondPlayer = linkedIndex;
                 }
             }
         } else {
-            v3 = v2->FindLineToJoin(0);
-            if (v3 != 0) {
-                s32 t = v3->mPlayerIndex;
+            linkedPlayer = player->FindLineToJoin(0);
+            if (linkedPlayer != NULL) {
+                s32 linkedIndex2 = linkedPlayer->mPlayerIndex;
 
-                v5 = (u8) ((1 << j) | (1 << t));
-                if (j < t) {
-                    v10 = j;
-                    v9 = t;
+                firstPair = (u8) ((1 << j) | (1 << linkedIndex2));
+                if (j < linkedIndex2) {
+                    firstPlayer = j;
+                    firstOther = linkedIndex2;
                 } else {
-                    v9 = j;
-                    v10 = t;
+                    firstOther = j;
+                    firstPlayer = linkedIndex2;
                 }
             }
         }
     }
-    if (v5 != 0) {
-        v4 = gCaptureCommandManage;
-        v4->mPendingCommand = CAPTURE_COMMAND_LINE_PAIRS;
-        v4->mPendingTarget = v5 | (v6 << 4);
-        v4->mFirstPairSerials = v1[v10]->mLineSerial | (v1[v9]->mLineSerial << 3);
-        if (v6 != 0) {
-            v4->mSecondPairSerials = v1[v8]->mLineSerial | (v1[v7]->mLineSerial << 3);
+    if (firstPair != 0) {
+        commands = gCaptureCommandManage;
+        commands->mPendingCommand = CAPTURE_COMMAND_LINE_PAIRS;
+        commands->mPendingTarget = firstPair | (secondPair << 4);
+        commands->mFirstPairSerials = players[firstPlayer]->mLineSerial | (players[firstOther]->mLineSerial << 3);
+        if (secondPair != 0) {
+            commands->mSecondPairSerials =
+                players[secondPlayer]->mLineSerial | (players[secondOther]->mLineSerial << 3);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline CCapturePlayer *R6find(Unkov003_020e45d8 *a0) {
+static inline CCapturePlayer *R6find(CapturePlayerManage *a0) {
     s32 v1;
     CCapturePlayer *v2;
     for (v1 = 0; v1 < 4; v1++) {
-        v2 = a0->mUnk_00[v1];
+        v2 = a0->mPlayers[v1];
         if (v2 && v2->mKind == 1) {
             return v2;
         }
     }
-    return 0;
+    return NULL;
 }
-void Unkov003_020e45d8::func_ov003_020e4cb0() {
-    mUnk_20->func_ov003_020e8aa0();
+void CapturePlayerManage::CloseDeltaAndHit() {
+    mDeltaManage->func_ov003_020e8aa0();
     R6find(this)->HitPokemonInDelta();
 }
 
-void Unkov003_020e45d8::func_ov003_020e4cf4(s32 a1) {
-    s32 v1;
-    CCapturePlayer *v2;
+void CapturePlayerManage::StartDelta(s32 deltaBits) {
+    s32 index;
+    CCapturePlayer *player;
 
-    mUnk_20->func_ov003_020e8c3c(a1);
-    v1 = 0;
+    mDeltaManage->func_ov003_020e8c3c(deltaBits);
+    index = 0;
     while (TRUE) {
-        v2 = mUnk_00[v1];
-        if (!v2 || v2->mKind != 1) {
-            v1++;
-            if (v1 < 4) {
+        player = mPlayers[index];
+        if (!player || player->mKind != 1) {
+            index++;
+            if (index < 4) {
                 continue;
             }
-            v2 = 0;
+            player = NULL;
             break;
         }
         break;
     }
-    ClearCaptureLine(v2);
-    mUnk_18 = 0x46;
-    mUnk_1a = 0x154;
+    ClearCaptureLine(player);
+    mLineBlockTimer = 0x46;
+    mChargeBlockTimer = 0x154;
 }
 
-s32 Unkov003_020e45d8::func_ov003_020e4d48(Vec2 *a1) {
-    return mUnk_20->func_ov003_020e8eb8(a1);
+s32 CapturePlayerManage::IsPointInDelta(Vec2 *point) {
+    return mDeltaManage->func_ov003_020e8eb8(point);
 }
 
-s32 Unkov003_020e45d8::func_ov003_020e4d58() {
-    return mUnk_1a == 0;
+BOOL CapturePlayerManage::IsChargeAllowed() {
+    return mChargeBlockTimer == 0;
 }
 
-s32 Unkov003_020e45d8::func_ov003_020e4d6c() {
-    return mUnk_18 == 0;
+BOOL CapturePlayerManage::IsLineAllowed() {
+    return mLineBlockTimer == 0;
 }
 
-s32 func_ov003_020e4d80(CCapturePlayer **a0) {
-    s32 v1;
-    s32 v2;
-    CCapturePlayer *v3;
-    s32 v4;
+s32 CountPlayers(CCapturePlayer **players) {
+    s32 count;
+    s32 index;
+    CCapturePlayer *player;
+    s32 kind;
 
-    v1 = 0;
-    v2 = 0;
+    count = 0;
+    index = 0;
     do {
-        v3 = a0[v2];
-        v2++;
-        if (v3) {
-            v4 = v3->mKind;
-            if (v4 != 0) {
-                v1++;
+        player = players[index];
+        index++;
+        if (player) {
+            kind = player->mKind;
+            if (kind != 0) {
+                count++;
             }
         }
-    } while (v2 < 4);
-    return v1;
+    } while (index < 4);
+    return count;
 }
 
-s32 Unkov003_020e45d8::func_ov003_020e4db0() {
-    s32 v7;
-    u32 v6;
-    u16 v5;
-    CCapturePlayer *v4;
-    s32 v2;
-    s32 v1;
-    s32 sp0[4];
+s32 CapturePlayerManage::PickDrawingPlayer() {
+    s32 pick;
+    u32 unusedWord;
+    u16 unusedHalf;
+    CCapturePlayer *player;
+    s32 index;
+    s32 count;
+    s32 candidates[4];
 
-    v1 = 0;
-    v2 = 0;
-    for (; v2 < 4; v2++) {
-        v4 = mUnk_00[v2];
-        if (v4 && (v4->mLineBits & 1) != 0) {
-            sp0[v1] = v2;
-            v1++;
+    count = 0;
+    index = 0;
+    for (; index < 4; index++) {
+        player = mPlayers[index];
+        if (player && (player->mLineBits & 1) != 0) {
+            candidates[count] = index;
+            count++;
         }
     }
-    if (v1 == 0) {
+    if (count == 0) {
         return -1;
     }
-    v7 = MATH_Rand16_i(&gRandContext, v1);
-    return sp0[v7];
+    pick = MATH_Rand16_i(&gRandContext, count);
+    return candidates[pick];
 }
 
-s32 Unkov003_020e45d8::func_ov003_020e4e3c() {
-    s32 v2;
-    CCapturePlayer *v4;
-    u16 v5;
-    u32 v6;
-    s32 v7;
-    s32 sp0[4];
+s32 CapturePlayerManage::PickAssistingPlayer() {
+    s32 index;
+    CCapturePlayer *player;
+    u16 unusedHalf;
+    u32 unusedWord;
+    s32 pick;
+    s32 candidates[4];
 
-    s32 v1 = 0;
-    v2 = 0;
-    for (; v2 < 4; v2++) {
-        v4 = mUnk_00[v2];
-        if (v4 && IsPartyAssistAttacking(v4) != FALSE) {
-            sp0[v1] = v2;
-            v1++;
+    s32 count = 0;
+    index = 0;
+    for (; index < 4; index++) {
+        player = mPlayers[index];
+        if (player && IsPartyAssistAttacking(player) != FALSE) {
+            candidates[count] = index;
+            count++;
         }
     }
-    if (v1 == 0) {
+    if (count == 0) {
         return -1;
     }
-    v7 = MATH_Rand16_i(&gRandContext, v1);
-    return sp0[v7];
+    pick = MATH_Rand16_i(&gRandContext, count);
+    return candidates[pick];
 }
 
-s32 func_ov003_020e4ecc(CCapturePlayer **a0) {
-    s32 v1;
-    CCapturePlayer *v2;
-    s32 v3;
+BOOL IsAnyGaugeEmpty(CCapturePlayer **players) {
+    s32 index;
+    CCapturePlayer *player;
+    s32 kind;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = a0[v1];
-        if (v2) {
-            v3 = v2->mKind;
-            if (v3 != 0 && v2->HasGauge() == FALSE) {
-                return 1;
+    for (index = 0; index < 4; index++) {
+        player = players[index];
+        if (player) {
+            kind = player->mKind;
+            if (kind != 0 && player->HasGauge() == FALSE) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov003_020e4f10(CCapturePlayer **a0) {
-    CCapturePlayer *v4;
-    s32 v3;
-    CCapturePlayer *v2;
-    s32 v1;
+BOOL IsOwnLineDrawn(CCapturePlayer **players) {
+    CCapturePlayer *ownPlayer;
+    s32 ownIndex;
+    CCapturePlayer *foundPlayer;
+    s32 index;
 
-    v1 = 0;
+    index = 0;
     while (TRUE) {
-        v2 = a0[v1];
-        if (!v2 || v2->mKind != 1) {
-            v1++;
-            if (v1 < 4) {
+        foundPlayer = players[index];
+        if (!foundPlayer || foundPlayer->mKind != 1) {
+            index++;
+            if (index < 4) {
                 continue;
             }
-            v2 = 0;
+            foundPlayer = NULL;
             break;
         }
         break;
     }
-    if (v2) {
-        v3 = 0;
+    if (foundPlayer) {
+        ownIndex = 0;
         while (TRUE) {
-            v4 = a0[v3];
-            if (!v4 || v4->mKind != 1) {
-                v3++;
-                if (v3 < 4) {
+            ownPlayer = players[ownIndex];
+            if (!ownPlayer || ownPlayer->mKind != 1) {
+                ownIndex++;
+                if (ownIndex < 4) {
                     continue;
                 }
-                v4 = 0;
+                ownPlayer = NULL;
                 break;
             }
             break;
         }
-        if ((v4->mLineBits & 1) != 0) {
-            return 1;
+        if ((ownPlayer->mLineBits & 1) != 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov003_020e4f88(CCapturePlayer **a0) {
-    CCapturePlayer *v4;
-    s32 v3;
-    CCapturePlayer *v2;
-    s32 v1;
+BOOL IsOwnLineCharging(CCapturePlayer **players) {
+    CCapturePlayer *ownPlayer;
+    s32 ownIndex;
+    CCapturePlayer *foundPlayer;
+    s32 index;
 
-    v1 = 0;
+    index = 0;
     while (TRUE) {
-        v2 = a0[v1];
-        if (!v2 || v2->mKind != 1) {
-            v1++;
-            if (v1 < 4) {
+        foundPlayer = players[index];
+        if (!foundPlayer || foundPlayer->mKind != 1) {
+            index++;
+            if (index < 4) {
                 continue;
             }
-            v2 = 0;
+            foundPlayer = NULL;
             break;
         }
         break;
     }
-    if (v2) {
-        v3 = 0;
+    if (foundPlayer) {
+        ownIndex = 0;
         while (TRUE) {
-            v4 = a0[v3];
-            if (!v4 || v4->mKind != 1) {
-                v3++;
-                if (v3 < 4) {
+            ownPlayer = players[ownIndex];
+            if (!ownPlayer || ownPlayer->mKind != 1) {
+                ownIndex++;
+                if (ownIndex < 4) {
                     continue;
                 }
-                v4 = 0;
+                ownPlayer = NULL;
                 break;
             }
             break;
         }
-        if ((v4->mLineBits & 2) != 0) {
-            return 1;
+        if ((ownPlayer->mLineBits & 2) != 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov003_020e5000(Segment a0, struct Vec2 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+s32 GetSideOfSegment(Segment segment, struct Vec2 point) {
+    s32 startY;
+    s32 startX;
+    s32 dirX;
+    s32 pointY;
+    s32 dirY;
+    s32 pointX;
+    s32 cross;
+    s32 side;
 
-    v1 = a0.mStart.mY;
-    v2 = a0.mStart.mX;
-    v3 = a0.mEnd.mX - v2 >> 2;
-    v4 = a1.mY - v1 >> 2;
-    v5 = a0.mEnd.mY - v1 >> 2;
-    v6 = a1.mX - v2 >> 2;
-    v7 = FX_Mul(v3, v4) - FX_Mul(v5, v6);
-    v8 = 0;
-    if (v7 < 0) {
-        return v8 - 1;
+    startY = segment.mStart.mY;
+    startX = segment.mStart.mX;
+    dirX = segment.mEnd.mX - startX >> 2;
+    pointY = point.mY - startY >> 2;
+    dirY = segment.mEnd.mY - startY >> 2;
+    pointX = point.mX - startX >> 2;
+    cross = FX_Mul(dirX, pointY) - FX_Mul(dirY, pointX);
+    side = 0;
+    if (cross < 0) {
+        return side - 1;
     }
-    if (v7 > 0) {
-        v8 = 1;
+    if (cross > 0) {
+        side = 1;
     }
-    return (s8) v8;
+    return (s8) side;
 }
 
-s32 func_ov003_020e509c(Segment a0, Segment a1) {
-    s32 dy;
-    s32 cy;
-    s32 ay;
-    s32 by;
-    s32 dx;
-    s32 ax;
-    s32 bx __attribute__((aligned(4)));
+BOOL DoSegmentBoundsOverlap(Segment first, Segment second) {
+    s32 secondEndY;
+    s32 secondStartY;
+    s32 firstStartY;
+    s32 firstEndY;
+    s32 secondEndX;
+    s32 firstStartX;
+    s32 firstEndX __attribute__((aligned(4)));
 
-    bx = a0.mEnd.mX;
-    ax = a0.mStart.mX;
-    dx = a1.mEnd.mX;
-    by = a0.mEnd.mY;
-    ay = a0.mStart.mY;
-    cy = a1.mStart.mY;
-    dy = a1.mEnd.mY;
-    if (ax >= bx) {
-        if ((ax < a1.mStart.mX && ax < dx) || (bx > a1.mStart.mX && bx > dx)) {
-            return 0;
+    firstEndX = first.mEnd.mX;
+    firstStartX = first.mStart.mX;
+    secondEndX = second.mEnd.mX;
+    firstEndY = first.mEnd.mY;
+    firstStartY = first.mStart.mY;
+    secondStartY = second.mStart.mY;
+    secondEndY = second.mEnd.mY;
+    if (firstStartX >= firstEndX) {
+        if ((firstStartX < second.mStart.mX && firstStartX < secondEndX) ||
+            (firstEndX > second.mStart.mX && firstEndX > secondEndX)) {
+            return FALSE;
         }
-    } else if ((bx < a1.mStart.mX && bx < dx) || (a0.mStart.mX > a1.mStart.mX && a0.mStart.mX > dx)) {
-        return 0;
+    } else if ((firstEndX < second.mStart.mX && firstEndX < secondEndX) ||
+               (first.mStart.mX > second.mStart.mX && first.mStart.mX > secondEndX)) {
+        return FALSE;
     }
-    if (ay >= by) {
-        if ((ay < cy && ay < dy) || (by > cy && by > dy)) {
-            return 0;
+    if (firstStartY >= firstEndY) {
+        if ((firstStartY < secondStartY && firstStartY < secondEndY) ||
+            (firstEndY > secondStartY && firstEndY > secondEndY)) {
+            return FALSE;
         }
-    } else if ((by < cy && by < dy) || (ay > cy && ay > dy)) {
-        return 0;
+    } else if ((firstEndY < secondStartY && firstEndY < secondEndY) ||
+               (firstStartY > secondStartY && firstStartY > secondEndY)) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_ov003_020e5194(Segment a0, Segment a1) {
-    if (func_ov003_020e509c(a0, a1) == 0) {
-        return 0;
+BOOL DoSegmentsIntersect(Segment first, Segment second) {
+    if (DoSegmentBoundsOverlap(first, second) == FALSE) {
+        return FALSE;
     }
-    s32 v = func_ov003_020e5000(a0, a1.mStart);
-    if ((s8) (v * func_ov003_020e5000(a0, a1.mEnd)) > 0) {
-        return 0;
+    s32 startSide = GetSideOfSegment(first, second.mStart);
+    if ((s8) (startSide * GetSideOfSegment(first, second.mEnd)) > 0) {
+        return FALSE;
     }
-    s32 w = func_ov003_020e5000(a1, a0.mStart);
-    return (s8) (w * func_ov003_020e5000(a1, a0.mEnd)) <= 0;
+    s32 otherSide = GetSideOfSegment(second, first.mStart);
+    return (s8) (otherSide * GetSideOfSegment(second, first.mEnd)) <= 0;
 }
 
 CCaptureStylerLine::CCaptureStylerLine() {
-    mUnk_49 = 0;
-    mUnk_4c = 0;
-    mUnk_50 = 0x400000;
-    mUnk_54 = 0x7fff;
-    mUnk_58 = 0;
-    mUnk_60 = 0;
+    mColorIndex = 0;
+    mIsOwnLine = FALSE;
+    mMaxLength = 0x400000;
+    mColor = 0x7fff;
+    mPaletteNumber = 0;
+    mLinkedLine = NULL;
     CDrawable::mUnk_04 = 0x60000000;
 }
 
@@ -605,109 +610,109 @@ CCaptureStylerLine::~CCaptureStylerLine() {
     func_v3();
 }
 
-void CCaptureStylerLine::func_v2(s32 a1) {
+void CCaptureStylerLine::func_v2(s32 capacity) {
     func_v3();
-    CLineBase::func_v2(a1);
-    mUnk_48 = 0;
+    CLineBase::func_v2(capacity);
+    mChargeLevel = 0;
     CDrawable::mUnk_04 = -1;
-    mUnk_54 = 0x7fff;
+    mColor = 0x7fff;
 }
 
 void CCaptureStylerLine::func_v3() {
-    mUnk_44 = 0;
+    mLoopSegmentCount = 0;
     CLineBase::func_v3();
 }
 
-void CCaptureStylerLine::func_ov003_020e53e0(ActorData *a1) {
-    mUnk_5c = a1;
+void CCaptureStylerLine::SetActorData(ActorData *actorData) {
+    mActorData = actorData;
 }
 
-void CCaptureStylerLine::func_ov003_020e53e8(s32 a1) {
-    mUnk_58 = a1;
+void CCaptureStylerLine::SetPaletteNumber(s32 paletteNumber) {
+    mPaletteNumber = paletteNumber;
 }
 
-void CCaptureStylerLine::AddPoint(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    u32 v3;
-    u32 v4;
-    s32 v5;
-    LineSegment *v6;
-    struct LineSegment *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v12;
+void CCaptureStylerLine::AddPoint(s32 x, s32 y) {
+    s32 oldStartIndex;
+    s32 count;
+    u32 index;
+    u32 capacity;
+    s32 points;
+    LineSegment *segments;
+    struct LineSegment *segment;
+    s32 angleIndex;
+    s32 sine;
+    s32 sinCos;
+    s32 startIndex;
 
-    v1 = CLineBase::mUnk_0c;
-    CLineBase::AddPoint(a1, a2);
-    v2 = CLineBase::mUnk_08;
-    if (v2 < 2) {
+    oldStartIndex = CLineBase::mUnk_0c;
+    CLineBase::AddPoint(x, y);
+    count = CLineBase::mUnk_08;
+    if (count < 2) {
         return;
     }
-    v3 = v2 - 2 + CLineBase::mUnk_0c;
-    v4 = CLineBase::mUnk_04;
-    v5 = (s32) CLineBase::mUnk_18;
-    if (v3 >= v4) {
-        v3 -= v4;
+    index = count - 2 + CLineBase::mUnk_0c;
+    capacity = CLineBase::mUnk_04;
+    points = (s32) CLineBase::mUnk_18;
+    if (index >= capacity) {
+        index -= capacity;
     }
-    v6 = CLineBase::mUnk_20;
-    *(s32 *) ((u8 *) v6 + (v3 << 4)) = *(s32 *) ((u8 *) v5 + (v3 << 3));
-    v7 = &(v6)[v3];
-    *(s32 *) ((u8 *) v7 + 4) = *(s32 *) ((u8 *) v5 + (v3 << 3) + 4);
-    v7->mEnd.mX = a1;
-    v7->mEnd.mY = a2;
-    v8 = FX_Atan2Idx(a2 - v7->mStart.mY, v7->mEnd.mX - (v6)[v3].mStart.mX) >> 4 << 1;
-    v9 = FX_SinCosTable_[v8];
-    v10 = (s32) CLineBase::mUnk_24;
-    *(s32 *) ((u8 *) v10 + (v3 << 3)) = v9;
-    *(s32 *) ((u8 *) v10 + (v3 << 3) + 4) = (*(s16 *) ((u8 *) FX_SinCosTable_ + (v8 + 1 << 1)));
-    v12 = CLineBase::mUnk_0c;
-    if (v1 != v12) {
-        CCaptureStylerLine *v11 = mUnk_60;
-        if (v11 != 0) {
-            v11->mUnk_60 = 0;
-            mUnk_60 = 0;
+    segments = CLineBase::mUnk_20;
+    *(s32 *) ((u8 *) segments + (index << 4)) = *(s32 *) ((u8 *) points + (index << 3));
+    segment = &(segments)[index];
+    *(s32 *) ((u8 *) segment + 4) = *(s32 *) ((u8 *) points + (index << 3) + 4);
+    segment->mEnd.mX = x;
+    segment->mEnd.mY = y;
+    angleIndex = FX_Atan2Idx(y - segment->mStart.mY, segment->mEnd.mX - (segments)[index].mStart.mX) >> 4 << 1;
+    sine = FX_SinCosTable_[angleIndex];
+    sinCos = (s32) CLineBase::mUnk_24;
+    *(s32 *) ((u8 *) sinCos + (index << 3)) = sine;
+    *(s32 *) ((u8 *) sinCos + (index << 3) + 4) = (*(s16 *) ((u8 *) FX_SinCosTable_ + (angleIndex + 1 << 1)));
+    startIndex = CLineBase::mUnk_0c;
+    if (oldStartIndex != startIndex) {
+        CCaptureStylerLine *linkedLine = mLinkedLine;
+        if (linkedLine != NULL) {
+            linkedLine->mLinkedLine = NULL;
+            mLinkedLine = NULL;
         }
     }
 }
 
 void CCaptureStylerLine::Clear() {
-    CCaptureStylerLine *v1;
+    CCaptureStylerLine *linkedLine;
 
     CLineBase::Clear();
-    mUnk_48 = 0;
-    mUnk_4a = 0;
-    v1 = mUnk_60;
-    if (v1) {
-        v1->mUnk_60 = 0;
-        mUnk_60 = 0;
+    mChargeLevel = 0;
+    mLevelFrames = 0;
+    linkedLine = mLinkedLine;
+    if (linkedLine) {
+        linkedLine->mLinkedLine = NULL;
+        mLinkedLine = NULL;
     }
 }
 
-s32 CCaptureStylerLine::func_ov003_020e54e4(struct Segment *a1) {
-    s32 v1;
-    u32 v4;
+BOOL CCaptureStylerLine::FindSelfCrossing(struct Segment *segment) {
+    s32 position;
+    u32 index;
 
-    for (v1 = 0; v1 < CLineBase::mUnk_08 - 3; v1++) {
-        v4 = v1 + mUnk_0c;
-        if (v4 >= CLineBase::mUnk_04) {
-            v4 -= CLineBase::mUnk_04;
+    for (position = 0; position < CLineBase::mUnk_08 - 3; position++) {
+        index = position + mUnk_0c;
+        if (index >= CLineBase::mUnk_04) {
+            index -= CLineBase::mUnk_04;
         }
-        if (func_ov003_020e5194(*a1, mUnk_20[v4]) != 0) {
-            mUnk_40 = v1;
-            mUnk_44 = CLineBase::mUnk_08 - mUnk_40 - 1;
-            return 1;
+        if (DoSegmentsIntersect(*segment, mUnk_20[index]) != FALSE) {
+            mCrossingPos = position;
+            mLoopSegmentCount = CLineBase::mUnk_08 - mCrossingPos - 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 #include "fx_sincos.h"
 #include "main/code_02009e6c.h"
 
-inline u32 CCaptureStylerLine::func_ov003_020e5580_wrap() {
-    u32 i = mUnk_40 + mUnk_0c;
+inline u32 CCaptureStylerLine::GetLoopStartIndex() {
+    u32 i = mCrossingPos + mUnk_0c;
     u32 r = i;
     if (i >= CLineBase::mUnk_04) {
         r = i - CLineBase::mUnk_04;
@@ -720,169 +725,173 @@ static inline void func_ov003_020e5580_set(struct Vec2 *p, s32 x, s32 y) {
     p->mY = y;
 }
 
-void CCaptureStylerLine::func_ov003_020e5580(CCaptureCircle *circle) {
+void CCaptureStylerLine::CloseLoop(CCaptureCircle *circle) {
     s32 rest;
-    s32 n = mUnk_44;
-    struct Segment *v5 = circle->mUnk_10;
-    struct Vec2 *v6 = circle->mUnk_14;
+    s32 count = mLoopSegmentCount;
+    struct Segment *segments = circle->mSegments;
+    struct Vec2 *sinCos = circle->mSegmentSinCos;
 
-    if (n + func_ov003_020e5580_wrap() <= CLineBase::mUnk_04) {
-        MIi_CpuCopyFast(&mUnk_20[func_ov003_020e5580_wrap()], v5, n << 4);
-        MIi_CpuCopyFast(&mUnk_24[func_ov003_020e5580_wrap()], v6, mUnk_44 << 3);
+    if (count + GetLoopStartIndex() <= CLineBase::mUnk_04) {
+        MIi_CpuCopyFast(&mUnk_20[GetLoopStartIndex()], segments, count << 4);
+        MIi_CpuCopyFast(&mUnk_24[GetLoopStartIndex()], sinCos, mLoopSegmentCount << 3);
     } else {
-        u32 first = CLineBase::mUnk_04 - func_ov003_020e5580_wrap();
-        rest = n - first;
-        MIi_CpuCopyFast(&mUnk_20[func_ov003_020e5580_wrap()], v5, first << 4);
-        MIi_CpuCopyFast(&mUnk_24[func_ov003_020e5580_wrap()], v6, first << 3);
-        MIi_CpuCopyFast(mUnk_20, &v5[first], rest << 4);
-        MIi_CpuCopyFast(mUnk_24, &v6[first], rest << 3);
+        u32 first = CLineBase::mUnk_04 - GetLoopStartIndex();
+        rest = count - first;
+        MIi_CpuCopyFast(&mUnk_20[GetLoopStartIndex()], segments, first << 4);
+        MIi_CpuCopyFast(&mUnk_24[GetLoopStartIndex()], sinCos, first << 3);
+        MIi_CpuCopyFast(mUnk_20, &segments[first], rest << 4);
+        MIi_CpuCopyFast(mUnk_24, &sinCos[first], rest << 3);
     }
-    v5[mUnk_44].mStart = v5[mUnk_44 - 1].mEnd;
-    v5[mUnk_44].mEnd = v5[0].mStart;
-    u16 angle = FX_Atan2Idx(v5[mUnk_44].mEnd.mY - v5[mUnk_44].mStart.mY, v5[mUnk_44].mEnd.mX - v5[mUnk_44].mStart.mX);
-    func_ov003_020e5580_set(&v6[mUnk_44], FX_SinCosTable_[(angle >> 4) * 2], FX_SinCosTable_[(angle >> 4) * 2 + 1]);
-    circle->mUnk_18 = mUnk_44 + 1;
-    if (mUnk_60 != 0) {
-        circle->mUnk_1c = 1;
+    segments[mLoopSegmentCount].mStart = segments[mLoopSegmentCount - 1].mEnd;
+    segments[mLoopSegmentCount].mEnd = segments[0].mStart;
+    u16 angle = FX_Atan2Idx(segments[mLoopSegmentCount].mEnd.mY - segments[mLoopSegmentCount].mStart.mY,
+                            segments[mLoopSegmentCount].mEnd.mX - segments[mLoopSegmentCount].mStart.mX);
+    func_ov003_020e5580_set(&sinCos[mLoopSegmentCount], FX_SinCosTable_[(angle >> 4) * 2],
+                            FX_SinCosTable_[(angle >> 4) * 2 + 1]);
+    circle->mSegmentCount = mLoopSegmentCount + 1;
+    if (mLinkedLine != NULL) {
+        circle->mLinkKind = CAPTURE_LOOP_LINK_LINKED;
     } else {
-        circle->mUnk_1c = 0;
+        circle->mLinkKind = CAPTURE_LOOP_LINK_NONE;
     }
-    circle->func_ov003_020e7300();
-    RemovePoints(-mUnk_44);
+    circle->ComputeBounds();
+    RemovePoints(-mLoopSegmentCount);
 }
 
-void CCaptureStylerLine::func_ov003_020e5758(CCaptureCircle *a1) {
-    struct Segment b0[0x200];
-    s32 v1;
-    u32 v4;
-    struct Segment *v2;
+void CCaptureStylerLine::CloseLinkedLoop(CCaptureCircle *circle) {
+    struct Segment linkedSegments[0x200];
+    s32 count;
+    u32 linkedCount;
+    struct Segment *segments;
 
-    v1 = mUnk_44;
-    v2 = a1->mUnk_10;
-    struct Vec2 *v3 = a1->mUnk_14;
-    if ((u32) (mUnk_0c + v1) <= CLineBase::mUnk_04) {
-        MIi_CpuCopyFast(mUnk_20 + mUnk_0c, v2, v1 * sizeof(struct Segment));
-        MIi_CpuCopyFast(mUnk_24 + mUnk_0c, v3, mUnk_44 * sizeof(struct Vec2));
+    count = mLoopSegmentCount;
+    segments = circle->mSegments;
+    struct Vec2 *sinCos = circle->mSegmentSinCos;
+    if ((u32) (mUnk_0c + count) <= CLineBase::mUnk_04) {
+        MIi_CpuCopyFast(mUnk_20 + mUnk_0c, segments, count * sizeof(struct Segment));
+        MIi_CpuCopyFast(mUnk_24 + mUnk_0c, sinCos, mLoopSegmentCount * sizeof(struct Vec2));
     } else {
-        s32 v5 = CLineBase::mUnk_04 - mUnk_0c;
-        MIi_CpuCopyFast(mUnk_20 + mUnk_0c, v2, v5 * sizeof(struct Segment));
-        MIi_CpuCopyFast(mUnk_20, v2 + v5, (v1 - v5) * sizeof(struct Segment));
-        MIi_CpuCopyFast(mUnk_20, v2 + v5, (v1 - v5) * sizeof(struct Segment));
-        MIi_CpuCopyFast(mUnk_24, v3 + v5, (v1 - v5) * sizeof(struct Vec2));
+        s32 firstCount = CLineBase::mUnk_04 - mUnk_0c;
+        MIi_CpuCopyFast(mUnk_20 + mUnk_0c, segments, firstCount * sizeof(struct Segment));
+        MIi_CpuCopyFast(mUnk_20, segments + firstCount, (count - firstCount) * sizeof(struct Segment));
+        MIi_CpuCopyFast(mUnk_20, segments + firstCount, (count - firstCount) * sizeof(struct Segment));
+        MIi_CpuCopyFast(mUnk_24, sinCos + firstCount, (count - firstCount) * sizeof(struct Vec2));
     }
-    v4 = mUnk_60->mUnk_44;
-    mUnk_60->func_ov003_020e5f84(b0);
-    if (v1 != 0) {
-        v2[v1].mStart = (&v2[v1])[-1].mEnd;
-        v2[v1].mEnd = (&b0[v4])[-1].mEnd;
+    linkedCount = mLinkedLine->mLoopSegmentCount;
+    mLinkedLine->TakeLoopSegments(linkedSegments);
+    if (count != 0) {
+        segments[count].mStart = (&segments[count])[-1].mEnd;
+        segments[count].mEnd = (&linkedSegments[linkedCount])[-1].mEnd;
     } else {
-        v2[v1].mStart = *mUnk_18;
-        v2[v1].mEnd = (&b0[v4])[-1].mEnd;
+        segments[count].mStart = *mUnk_18;
+        segments[count].mEnd = (&linkedSegments[linkedCount])[-1].mEnd;
     }
-    for (u32 i = 0; i < v4; i++) {
-        (&v2[v1])[i + 1].mStart = b0[v4 - 1 - i].mEnd;
-        (&v2[v1])[i + 1].mEnd = b0[v4 - 1 - i].mStart;
+    for (u32 i = 0; i < linkedCount; i++) {
+        (&segments[count])[i + 1].mStart = linkedSegments[linkedCount - 1 - i].mEnd;
+        (&segments[count])[i + 1].mEnd = linkedSegments[linkedCount - 1 - i].mStart;
     }
-    for (u32 i = v1 + v4 + 1; v1 < i; v1++) {
-        s32 v7 = FX_Atan2Idx(v2[v1].mEnd.mY - v2[v1].mStart.mY, v2[v1].mEnd.mX - v2[v1].mStart.mX) >> 4;
-        v3[v1].mX = FX_SinCosTable_[v7 * 2];
-        v3[v1].mY = FX_SinCosTable_[v7 * 2 + 1];
+    for (u32 i = count + linkedCount + 1; count < i; count++) {
+        s32 angleIndex = FX_Atan2Idx(segments[count].mEnd.mY - segments[count].mStart.mY,
+                                     segments[count].mEnd.mX - segments[count].mStart.mX) >>
+                         4;
+        sinCos[count].mX = FX_SinCosTable_[angleIndex * 2];
+        sinCos[count].mY = FX_SinCosTable_[angleIndex * 2 + 1];
     }
-    a1->mUnk_18 = mUnk_44 + v4 + 1;
-    a1->mUnk_1c = 2;
-    a1->func_ov003_020e7300();
-    RemovePoints(mUnk_44);
+    circle->mSegmentCount = mLoopSegmentCount + linkedCount + 1;
+    circle->mLinkKind = CAPTURE_LOOP_LINK_SHARED;
+    circle->ComputeBounds();
+    RemovePoints(mLoopSegmentCount);
 }
 
-s32 CCaptureStylerLine::func_v9(s32 a1, s32 a2, CCaptureCircle *a3, s32 *a4) {
-    Segment b0;
-    Vec2 b1;
-    struct Vec2 b2;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v6;
+s32 CCaptureStylerLine::ExtendTo(s32 x, s32 y, CCaptureCircle *circle, s32 *didClose) {
+    Segment segment;
+    Vec2 lastPoint;
+    struct Vec2 firstPoint;
+    s32 dirX;
+    s32 dirY;
+    s32 distance;
+    s32 stepCount;
 
-    *a4 = 0;
+    *didClose = 0;
     if (CLineBase::mUnk_08 == 0) {
-        AddPoint(a1, a2);
+        AddPoint(x, y);
         return 1;
     }
-    GetLastPoint(&b1);
-    b0.mStart.mX = b1.mX;
-    b0.mEnd.mX = a1;
-    b0.mEnd.mY = a2;
-    b0.mStart.mY = b1.mY;
-    if (CLineBase::mUnk_08 >= 3 && func_ov003_020e54e4(&b0) != 0) {
-        func_ov003_020e5580(a3);
-        *a4 = 1;
-    } else if (mUnk_60 != 0 && mUnk_60->func_ov003_020e5ee8(&b0, CLineBase::mUnk_08) != 0) {
-        mUnk_44 = CLineBase::mUnk_08 - 1;
-        func_ov003_020e5758(a3);
-        *a4 = 1;
+    GetLastPoint(&lastPoint);
+    segment.mStart.mX = lastPoint.mX;
+    segment.mEnd.mX = x;
+    segment.mEnd.mY = y;
+    segment.mStart.mY = lastPoint.mY;
+    if (CLineBase::mUnk_08 >= 3 && FindSelfCrossing(&segment) != FALSE) {
+        CloseLoop(circle);
+        *didClose = 1;
+    } else if (mLinkedLine != NULL && mLinkedLine->FindLinkedCrossing(&segment, CLineBase::mUnk_08) != FALSE) {
+        mLoopSegmentCount = CLineBase::mUnk_08 - 1;
+        CloseLinkedLoop(circle);
+        *didClose = 1;
         CLineBase::Clear();
-        mUnk_60->GetFirstPoint(&b2);
-        AddPoint(b2.mX, b2.mY);
+        mLinkedLine->GetFirstPoint(&firstPoint);
+        AddPoint(firstPoint.mX, firstPoint.mY);
     }
-    GetLastPoint(&b1);
-    v1 = ABS(a1 - b1.mX);
-    v2 = ABS(a2 - b1.mY);
-    if (MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2) >= 0x40000) {
-        v3 = ComputeApproxLength(v1, v2);
-        v1 = ((s64) (a1 - b1.mX) << 12) / v3;
-        v2 = ((s64) (a2 - b1.mY) << 12) / v3;
-        v6 = (s32) (((s64) v3 << 12) / 0x8000) >> 12;
+    GetLastPoint(&lastPoint);
+    dirX = ABS(x - lastPoint.mX);
+    dirY = ABS(y - lastPoint.mY);
+    if (MUL_FIXED12_ROUNDED(dirX, dirX) + MUL_FIXED12_ROUNDED(dirY, dirY) >= 0x40000) {
+        distance = ComputeApproxLength(dirX, dirY);
+        dirX = ((s64) (x - lastPoint.mX) << 12) / distance;
+        dirY = ((s64) (y - lastPoint.mY) << 12) / distance;
+        stepCount = (s32) (((s64) distance << 12) / 0x8000) >> 12;
         s32 i = 0;
-        if (i < v6) {
-            s32 stepY = MUL_FIXED12_ROUNDED(v2, 0x8000);
-            s32 stepX = MUL_FIXED12_ROUNDED(v1, 0x8000);
-            for (; i < v6; i++) {
-                while (mUnk_10 + 0x8000 > mUnk_50) {
+        if (i < stepCount) {
+            s32 stepY = MUL_FIXED12_ROUNDED(dirY, 0x8000);
+            s32 stepX = MUL_FIXED12_ROUNDED(dirX, 0x8000);
+            for (; i < stepCount; i++) {
+                while (mUnk_10 + 0x8000 > mMaxLength) {
                     RemovePoints(1);
-                    if (mUnk_60 != 0) {
-                        mUnk_60->mUnk_60 = 0;
-                        mUnk_60 = 0;
+                    if (mLinkedLine != NULL) {
+                        mLinkedLine->mLinkedLine = NULL;
+                        mLinkedLine = NULL;
                     }
                 }
-                GetLastPoint(&b1);
-                AddPoint(b1.mX + stepX, b1.mY + stepY);
+                GetLastPoint(&lastPoint);
+                AddPoint(lastPoint.mX + stepX, lastPoint.mY + stepY);
             }
         }
-        return v6;
+        return stepCount;
     }
     return 0;
 }
 
-LineSegment *CCaptureStylerLine::func_ov003_020e5c58(struct Vec3 *a1) {
-    s32 v1;
-    s32 v2;
-    u32 v4;
-    u32 v6;
+LineSegment *CCaptureStylerLine::FindSegmentInCircle(struct Vec3 *circle) {
+    s32 count;
+    s32 position;
+    u32 index;
+    u32 hitIndex;
 
-    v1 = CLineBase::mUnk_08;
-    if (v1 < 2) {
-        return 0;
+    count = CLineBase::mUnk_08;
+    if (count < 2) {
+        return NULL;
     }
-    v2 = 0;
-    while (v2 < CLineBase::mUnk_08 - 1) {
-        v4 = v2 + mUnk_0c;
-        if (v4 >= CLineBase::mUnk_04) {
-            v4 -= CLineBase::mUnk_04;
+    position = 0;
+    while (position < CLineBase::mUnk_08 - 1) {
+        index = position + mUnk_0c;
+        if (index >= CLineBase::mUnk_04) {
+            index -= CLineBase::mUnk_04;
         }
-        if (DoesCircleOverlapSegment(&mUnk_20[v4], (struct UnkS32x3 *) a1) != 0) {
-            v6 = v2 + mUnk_0c;
-            if (v6 >= CLineBase::mUnk_04) {
-                v6 -= CLineBase::mUnk_04;
+        if (DoesCircleOverlapSegment(&mUnk_20[index], (struct UnkS32x3 *) circle) != 0) {
+            hitIndex = position + mUnk_0c;
+            if (hitIndex >= CLineBase::mUnk_04) {
+                hitIndex -= CLineBase::mUnk_04;
             }
-            return &mUnk_20[v6];
+            return &mUnk_20[hitIndex];
             break;
         }
-        v2++;
+        position++;
     }
-    return 0;
+    return NULL;
 }
 
-static inline u32 func_ov003_020e5cec_inline(CCaptureStylerLine *r, u32 i) {
+static inline u32 FindRayHit_inline(CCaptureStylerLine *r, u32 i) {
     u32 n = i + r->mUnk_0c;
     if (n >= r->CLineBase::mUnk_04) {
         n -= r->CLineBase::mUnk_04;
@@ -890,160 +899,160 @@ static inline u32 func_ov003_020e5cec_inline(CCaptureStylerLine *r, u32 i) {
     return n;
 }
 
-LineSegment *CCaptureStylerLine::func_ov003_020e5cec(struct Segment *a1, s32 a2) {
-    s32 v1;
-    u32 v5;
+LineSegment *CCaptureStylerLine::FindRayHit(struct Segment *ray, s32 radius) {
+    s32 position;
+    u32 index;
     struct Unkov003_020e5cecV_ {
         s32 x;
         s32 y;
         s32 z;
-    } sp10;
+    } startCircle;
 
     if (CLineBase::mUnk_08 < 2) {
-        return 0;
+        return NULL;
     }
-    sp10.z = a2 + 0x1000;
-    for (v1 = 0; v1 < CLineBase::mUnk_08 - 1; v1++) {
-        struct LineSegment *v6 = mUnk_20;
-        v5 = func_ov003_020e5cec_inline(this, v1);
-        sp10.x = *(s32 *) &v6[v5];
-        sp10.y = *((s32 *) &v6[v5] + 1);
-        v5 = func_ov003_020e5cec_inline(this, v1);
-        if (func_ov003_020e5194(*a1, mUnk_20[v5]) != 0 &&
-            DoesCircleOverlapSegment(a1, (struct UnkS32x3 *) &sp10) != 0) {
-            v5 = func_ov003_020e5cec_inline(this, v1);
-            return &mUnk_20[v5];
+    startCircle.z = radius + 0x1000;
+    for (position = 0; position < CLineBase::mUnk_08 - 1; position++) {
+        struct LineSegment *segments = mUnk_20;
+        index = FindRayHit_inline(this, position);
+        startCircle.x = *(s32 *) &segments[index];
+        startCircle.y = *((s32 *) &segments[index] + 1);
+        index = FindRayHit_inline(this, position);
+        if (DoSegmentsIntersect(*ray, mUnk_20[index]) != FALSE &&
+            DoesCircleOverlapSegment(ray, (struct UnkS32x3 *) &startCircle) != 0) {
+            index = FindRayHit_inline(this, position);
+            return &mUnk_20[index];
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 CCaptureStylerLine::func_ov003_020e5dec() {
-    CCaptureStylerLine *v0;
-    s32 v1;
-    u32 v2;
-    s32 v3;
-    u32 v4;
+BOOL CCaptureStylerLine::UpdateColorAndLevelFrames() {
+    CCaptureStylerLine *self;
+    s32 nextColor;
+    u32 nextColorByte;
+    s32 nextColor2;
+    u32 nextColorByte2;
 
-    v0 = this;
-    if (v0->mUnk_48 == 3) {
+    self = this;
+    if (self->mChargeLevel == 3) {
         if ((gCurrentCaptureContext->mUpdateFrames & 7) == 0) {
-            v1 = v0->mUnk_49 + 1;
-            v2 = v1 & 0xff;
-            v0->mUnk_49 = v1;
-            if (v2 >= 0xc) {
-                v0->mUnk_49 = 0;
+            nextColor = self->mColorIndex + 1;
+            nextColorByte = nextColor & 0xff;
+            self->mColorIndex = nextColor;
+            if (nextColorByte >= 0xc) {
+                self->mColorIndex = 0;
             }
         }
-        v0->mUnk_4a++;
-        if (v0->mUnk_4a >= 0x12c) {
-            v0->mUnk_4a = 0x12c;
+        self->mLevelFrames++;
+        if (self->mLevelFrames >= 0x12c) {
+            self->mLevelFrames = 0x12c;
         }
     } else {
-        v3 = v0->mUnk_49 + 1;
-        v4 = v3 & 0xff;
-        v0->mUnk_49 = v3;
-        if (v4 >= 0xc) {
-            v0->mUnk_49 = 0;
+        nextColor2 = self->mColorIndex + 1;
+        nextColorByte2 = nextColor2 & 0xff;
+        self->mColorIndex = nextColor2;
+        if (nextColorByte2 >= 0xc) {
+            self->mColorIndex = 0;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 CCaptureStylerLine::func_ov003_020e5e70(struct Vec2 *a1) {
-    struct Vec2 *v1;
-    Vec2 sp0;
+BOOL CCaptureStylerLine::IsNearLineStart(struct Vec2 *point) {
+    struct Vec2 *firstPoint;
+    Vec2 delta;
 
     if (CLineBase::mUnk_08 == 0) {
-        return 0;
+        return FALSE;
     }
-    if (mUnk_60 != 0) {
-        return 0;
+    if (mLinkedLine != NULL) {
+        return FALSE;
     }
-    v1 = &mUnk_18[mUnk_0c];
-    sp0.mX = a1->mX - v1->mX;
-    sp0.mY = a1->mY - v1->mY;
-    return sp0.LengthSquared() < 0x100000;
+    firstPoint = &mUnk_18[mUnk_0c];
+    delta.mX = point->mX - firstPoint->mX;
+    delta.mY = point->mY - firstPoint->mY;
+    return delta.LengthSquared() < 0x100000;
 }
 
-s32 CCaptureStylerLine::func_ov003_020e5ee8(struct Segment *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    u32 v5;
+BOOL CCaptureStylerLine::FindLinkedCrossing(struct Segment *segment, s32 otherCount) {
+    s32 count;
+    s32 position;
+    u32 index;
 
-    v1 = CLineBase::mUnk_08;
-    for (v2 = a2 < 2; v2 < CLineBase::mUnk_08 - 1; v2++) {
-        v5 = v2 + mUnk_0c;
-        if (v5 >= (CLineBase::mUnk_04)) {
-            v5 -= (CLineBase::mUnk_04);
+    count = CLineBase::mUnk_08;
+    for (position = otherCount < 2; position < CLineBase::mUnk_08 - 1; position++) {
+        index = position + mUnk_0c;
+        if (index >= (CLineBase::mUnk_04)) {
+            index -= (CLineBase::mUnk_04);
         }
-        if (func_ov003_020e5194(*a1, mUnk_20[v5]) != 0) {
-            mUnk_40 = v2;
-            mUnk_44 = v2 + 1;
-            return 1;
+        if (DoSegmentsIntersect(*segment, mUnk_20[index]) != FALSE) {
+            mCrossingPos = position;
+            mLoopSegmentCount = position + 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void CCaptureStylerLine::func_ov003_020e5f84(Segment *a1) {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    u32 v3;
-    s32 v5;
+void CCaptureStylerLine::TakeLoopSegments(Segment *outSegments) {
+    s32 count __attribute__((aligned(4)));
+    s32 startIndex;
+    u32 capacity;
+    s32 firstCount;
 
-    v1 = mUnk_44;
-    v2 = mUnk_0c;
-    v3 = CLineBase::mUnk_04;
-    if ((v2 + v1) <= v3) {
-        MIi_CpuCopyFast(&mUnk_20[v2], a1, v1 << 4);
+    count = mLoopSegmentCount;
+    startIndex = mUnk_0c;
+    capacity = CLineBase::mUnk_04;
+    if ((startIndex + count) <= capacity) {
+        MIi_CpuCopyFast(&mUnk_20[startIndex], outSegments, count << 4);
     } else {
-        v5 = v3 - v2;
-        MIi_CpuCopyFast(&mUnk_20[v2], a1, v5 << 4);
-        MIi_CpuCopyFast(mUnk_20, a1 + v5, v1 - v5 << 4);
+        firstCount = capacity - startIndex;
+        MIi_CpuCopyFast(&mUnk_20[startIndex], outSegments, firstCount << 4);
+        MIi_CpuCopyFast(mUnk_20, outSegments + firstCount, count - firstCount << 4);
     }
-    RemovePoints(mUnk_44);
+    RemovePoints(mLoopSegmentCount);
 }
 
-s32 CCaptureStylerLine::func_ov003_020e5ff8(struct Vec2 *a1) {
-    struct Vec2 *v1;
-    Vec2 sp0;
+BOOL CCaptureStylerLine::IsStillAtStart(struct Vec2 *point) {
+    struct Vec2 *firstPoint;
+    Vec2 delta;
 
     if ((u32) CLineBase::mUnk_08 <= 2) {
-        v1 = &mUnk_18[mUnk_0c];
-        sp0.mX = a1->mX - v1->mX;
-        sp0.mY = a1->mY - v1->mY;
-        if (sp0.LengthSquared() < 0x40000) {
-            return 1;
+        firstPoint = &mUnk_18[mUnk_0c];
+        delta.mX = point->mX - firstPoint->mX;
+        delta.mY = point->mY - firstPoint->mY;
+        if (delta.LengthSquared() < 0x40000) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CCaptureStylerLine::func_ov003_020e605c() {
-    return mUnk_48 == 1;
+BOOL CCaptureStylerLine::IsFirstChargeLevel() {
+    return mChargeLevel == 1;
 }
 
-s32 CCaptureStylerLine::func_ov003_020e6070(struct Vec2 *a1) {
-    struct Vec2 *v1;
-    s32 v2;
-    Vec2 sp0;
+BOOL CCaptureStylerLine::IsNearFirstChargeStart(struct Vec2 *point) {
+    struct Vec2 *points;
+    s32 startIndex;
+    Vec2 delta;
 
-    if (func_ov003_020e605c() != 0) {
-        v1 = mUnk_18;
-        v2 = mUnk_0c;
-        __typeof__(v1[v2]) *r6e = &v1[v2];
-        sp0.mX = a1->mX - r6e->mX;
-        sp0.mY = a1->mY - r6e->mY;
-        if (sp0.LengthSquared() < 0x100000) {
-            return 1;
+    if (IsFirstChargeLevel() != FALSE) {
+        points = mUnk_18;
+        startIndex = mUnk_0c;
+        __typeof__(points[startIndex]) *firstPoint = &points[startIndex];
+        delta.mX = point->mX - firstPoint->mX;
+        delta.mY = point->mY - firstPoint->mY;
+        if (delta.LengthSquared() < 0x100000) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_ov003_020e60dc(CCaptureStylerLine *a0) {
-    gRenderer.AddDrawable(a0);
+void AddStylerLineToRenderer(CCaptureStylerLine *line) {
+    gRenderer.AddDrawable(line);
 }
 
 s32 CCaptureStylerLine::func_v2(s32 a1, struct Vec2 *a2) {
@@ -1051,7 +1060,7 @@ s32 CCaptureStylerLine::func_v2(s32 a1, struct Vec2 *a2) {
 
     G3_RestoreMtx(0);
     G3_Translate(0, 0, a1 + 1);
-    if (mUnk_48 == 0) {
+    if (mChargeLevel == 0) {
         v1 = CLineBase::mUnk_08 - 1;
         if (v1 <= 1) {
             v1 = 1;
@@ -1061,40 +1070,40 @@ s32 CCaptureStylerLine::func_v2(s32 a1, struct Vec2 *a2) {
     return 1;
 }
 
-const u16 data_ov003_02119654[12] = {0x421f, 0x431f, 0x43ff, 0x43f8, 0x43f0, 0x63f0,
-                                     0x7ff0, 0x7f10, 0x7e10, 0x7e18, 0x7e1f, 0x621f};
+const u16 gStylerLineColors[12] = {0x421f, 0x431f, 0x43ff, 0x43f8, 0x43f0, 0x63f0,
+                                   0x7ff0, 0x7f10, 0x7e10, 0x7e18, 0x7e1f, 0x621f};
 
 void CCaptureStylerLine::func_v3(IDrawableListener *a1) {
     s32 v1;
 
     if (CLineBase::mUnk_08 < 2) {
-        if (a1 != 0) {
+        if (a1 != NULL) {
             a1->OnDrawDone();
         }
         return;
     }
-    v1 = mUnk_48;
+    v1 = mChargeLevel;
     if (!gCurrentCaptureContext->IsSinglePlay()) {
         v1 = 0;
     }
     switch (v1) {
         case 0:
-            func_ov003_020e6200();
+            DrawNormal();
             break;
         case 1:
-            func_ov003_020e6550();
+            DrawCharged();
             break;
         case 2:
-            func_ov003_020e6774();
+            DrawHighCharged();
             break;
         case 3:
-            func_ov003_020e6774();
+            DrawHighCharged();
             break;
         default:
-            func_ov003_020e6200();
+            DrawNormal();
             break;
     }
-    if (a1 != 0) {
+    if (a1 != NULL) {
         a1->OnDrawDone();
     }
 }
@@ -1111,227 +1120,229 @@ struct Half6550 {
 };
 struct Trail6550 {
     u8 pad_00[4];
-    u32 mUnk_04;
-    s32 mUnk_08;
-    u32 mUnk_0c;
+    u32 mCapacity;
+    s32 mPointCount;
+    u32 mStartIndex;
     u8 pad_10[0x10];
-    Quad6550 *mUnk_20;
-    Half6550 *mUnk_24;
+    Quad6550 *mSegments;
+    Half6550 *mSegmentSinCos;
     u8 pad_28[0x21];
-    u8 mUnk_49;
+    u8 mColorIndex;
     u8 pad_4a[2];
-    s32 mUnk_4c;
+    BOOL mIsOwnLine;
     u8 pad_50[8];
-    s32 mUnk_58;
+    s32 mPaletteNumber;
 };
 struct Img6200 {
     u8 pad_00[4];
-    s32 mUnk_04;
+    s32 mFormat;
     u8 pad_08[4];
-    s32 mUnk_0c;
+    s32 mVramKey;
 };
 struct Pltt6200 {
-    s32 mUnk_00;
-    s32 mUnk_04;
+    s32 mFormat;
+    s32 mVramKey;
 };
 struct Tex6200 {
     u8 pad_00[0xc];
-    u32 mUnk_0c;
+    u32 mCharsCount;
     u8 pad_10[8];
-    Pltt6200 *mUnk_18;
+    Pltt6200 *mPalette;
     u8 pad_1c[4];
-    Img6200 **mUnk_20;
+    Img6200 **mChars;
 };
 struct Ref6200 {
     u8 pad_00[0x4c];
-    s32 mUnk_4c;
+    BOOL mIsOwnLine;
 };
 struct Trail6200 {
     u8 pad_00[4];
-    u32 mUnk_04;
-    s32 mUnk_08;
-    u32 mUnk_0c;
+    u32 mCapacity;
+    s32 mPointCount;
+    u32 mStartIndex;
     u8 pad_10[0x10];
-    Quad6550 *mUnk_20;
-    Half6550 *mUnk_24;
+    Quad6550 *mSegments;
+    Half6550 *mSegmentSinCos;
     u8 pad_28[0x24];
-    s32 mUnk_4c;
+    BOOL mIsOwnLine;
     u8 pad_50[4];
-    u16 mUnk_54;
+    u16 mColor;
     u16 pad_56;
-    s32 mUnk_58;
-    Tex6200 *mUnk_5c;
-    Ref6200 *mUnk_60;
+    s32 mPaletteNumber;
+    Tex6200 *mActorData;
+    Ref6200 *mLinkedLine;
 };
 static inline void TexCoord_6200(s16 s, s16 t) {
     reg_G3_TEXCOORD = (u16) s | (u16) t << 16;
 }
 static inline Img6200 *GetImg_6200(Tex6200 *t, u32 i = 0) {
-    if (t->mUnk_20 != 0 && t->mUnk_0c > i) {
-        return t->mUnk_20[i];
+    if (t->mChars != NULL && t->mCharsCount > i) {
+        return t->mChars[i];
     }
-    return 0;
+    return NULL;
 }
 static inline u32 PlttAddr_6200(Pltt6200 *p) {
-    return (u16) p->mUnk_04 << 3;
+    return (u16) p->mVramKey << 3;
 }
 static inline void PlttBase_6200(u32 addr, s32 fmt) {
     reg_G3_TEXPLTT_BASE = addr >> (4 - (fmt == 2));
 }
-void CCaptureStylerLine::func_ov003_020e6200() {
-    Trail6200 *p = (Trail6200 *) this;
-    if (p->mUnk_08 < 2) {
+void CCaptureStylerLine::DrawNormal() {
+    Trail6200 *self = (Trail6200 *) this;
+    if (self->mPointCount < 2) {
         return;
     }
-    Tex6200 *tex = p->mUnk_5c;
-    Img6200 *img = GetImg_6200(tex);
-    Pltt6200 *pltt = p->mUnk_5c->mUnk_18;
-    reg_G3_TEXIMAGE_PARAM = (u16) img->mUnk_0c & ~0xe0000000 | (img->mUnk_04 << 0x1a) | 0x230000 | 0x61000000;
-    PlttBase_6200(PlttAddr_6200(pltt) + (p->mUnk_58 << 5), pltt->mUnk_00);
-    if (p->mUnk_4c != 0 || (p->mUnk_60 != 0 && p->mUnk_60->mUnk_4c != 0)) {
+    Tex6200 *actorData = self->mActorData;
+    Img6200 *texture = GetImg_6200(actorData);
+    Pltt6200 *palette = self->mActorData->mPalette;
+    reg_G3_TEXIMAGE_PARAM = (u16) texture->mVramKey & ~0xe0000000 | (texture->mFormat << 0x1a) | 0x230000 | 0x61000000;
+    PlttBase_6200(PlttAddr_6200(palette) + (self->mPaletteNumber << 5), palette->mFormat);
+    if (self->mIsOwnLine != FALSE || (self->mLinkedLine != NULL && self->mLinkedLine->mIsOwnLine != FALSE)) {
         G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     } else {
-        reg_G3_POLYGON_ATTR = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
+        reg_G3_POLYGON_ATTR = 0x1000c0 | (self->mPaletteNumber + 1 << 0x18);
     }
-    s32 w = p->mUnk_4c != 0 ? 4 : 2;
-    if (p->mUnk_60 != 0 && p->mUnk_60->mUnk_4c != 0) {
-        w = 4;
+    s32 width = self->mIsOwnLine != FALSE ? 4 : 2;
+    if (self->mLinkedLine != NULL && self->mLinkedLine->mIsOwnLine != FALSE) {
+        width = 4;
     }
-    G3_Color(p->mUnk_54);
+    G3_Color(self->mColor);
     G3_Begin(3);
-    u32 n = p->mUnk_0c;
-    if (n >= p->mUnk_04) {
-        n -= p->mUnk_04;
+    u32 start = self->mStartIndex;
+    if (start >= self->mCapacity) {
+        start -= self->mCapacity;
     }
-    Half6550 *h = &p->mUnk_24[n];
-    Quad6550 *q = &p->mUnk_20[n];
-    s32 sx = h->x * w;
-    s32 sy = h->y * w;
+    Half6550 *sinCos = &self->mSegmentSinCos[start];
+    Quad6550 *segment = &self->mSegments[start];
+    s32 startOffsetX = sinCos->x * width;
+    s32 startOffsetY = sinCos->y * width;
     TexCoord_6200(0x20000 >> 8, 0);
-    G3_Vtx((q->x0 + sx) >> 12, (q->y0 - sy) >> 12, 0);
+    G3_Vtx((segment->x0 + startOffsetX) >> 12, (segment->y0 - startOffsetY) >> 12, 0);
     TexCoord_6200(0, 0);
-    G3_Vtx((q->x0 - sx) >> 12, (q->y0 + sy) >> 12, 0);
-    for (u32 i = 0; i < (u32) (p->mUnk_08 - 1); i++) {
-        u32 a = i + p->mUnk_0c;
-        u32 b = i + 1 + p->mUnk_0c;
-        if (a >= p->mUnk_04) {
-            a -= p->mUnk_04;
+    G3_Vtx((segment->x0 - startOffsetX) >> 12, (segment->y0 + startOffsetY) >> 12, 0);
+    for (u32 i = 0; i < (u32) (self->mPointCount - 1); i++) {
+        u32 index = i + self->mStartIndex;
+        u32 nextIndex = i + 1 + self->mStartIndex;
+        if (index >= self->mCapacity) {
+            index -= self->mCapacity;
         }
-        if (b >= p->mUnk_04) {
-            b -= p->mUnk_04;
+        if (nextIndex >= self->mCapacity) {
+            nextIndex -= self->mCapacity;
         }
-        Quad6550 *qa = &p->mUnk_20[a];
-        s32 idx = FX_Atan2Idx(p->mUnk_24[a].y + p->mUnk_24[b].y, p->mUnk_24[a].x + p->mUnk_24[b].x) >> 4;
-        s32 sn = FX_SinCosTable_[idx * 2];
-        s32 cs = FX_SinCosTable_[idx * 2 + 1];
-        s32 dx = w * cs;
-        s32 dy = w * sn;
-        s32 t = (i & 0x1f) << 12;
-        TexCoord_6200(0x20000 >> 8, t >> 8);
-        G3_Vtx((qa->x1 + dx) >> 12, (qa->y1 - dy) >> 12, i);
-        TexCoord_6200(0, t >> 8);
-        G3_Vtx((qa->x1 - dx) >> 12, (qa->y1 + dy) >> 12, i);
+        Quad6550 *current = &self->mSegments[index];
+        s32 angleIndex = FX_Atan2Idx(self->mSegmentSinCos[index].y + self->mSegmentSinCos[nextIndex].y,
+                                     self->mSegmentSinCos[index].x + self->mSegmentSinCos[nextIndex].x) >>
+                         4;
+        s32 sine = FX_SinCosTable_[angleIndex * 2];
+        s32 cosine = FX_SinCosTable_[angleIndex * 2 + 1];
+        s32 offsetX = width * cosine;
+        s32 offsetY = width * sine;
+        s32 texT = (i & 0x1f) << 12;
+        TexCoord_6200(0x20000 >> 8, texT >> 8);
+        G3_Vtx((current->x1 + offsetX) >> 12, (current->y1 - offsetY) >> 12, i);
+        TexCoord_6200(0, texT >> 8);
+        G3_Vtx((current->x1 - offsetX) >> 12, (current->y1 + offsetY) >> 12, i);
     }
     G3_End();
 }
 
-extern const u16 data_ov003_02119654[];
+extern const u16 gStylerLineColors[];
 
-void CCaptureStylerLine::func_ov003_020e6550() {
-    Trail6550 *p = (Trail6550 *) this;
-    u32 col = p->mUnk_49;
+void CCaptureStylerLine::DrawCharged() {
+    Trail6550 *self = (Trail6550 *) this;
+    u32 colorIndex = self->mColorIndex;
     u32 i;
-    if (p->mUnk_4c != 0) {
+    if (self->mIsOwnLine != FALSE) {
         G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     } else {
-        reg_G3_POLYGON_ATTR = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
+        reg_G3_POLYGON_ATTR = 0x1000c0 | (self->mPaletteNumber + 1 << 0x18);
     }
     reg_G3_TEXIMAGE_PARAM = 0x41230000;
     reg_G3_TEXPLTT_BASE = 0;
-    if (p->mUnk_08 < 2) {
+    if (self->mPointCount < 2) {
         return;
     }
     G3_Begin(3);
-    u32 n = p->mUnk_0c;
-    if (n >= p->mUnk_04) {
-        n -= p->mUnk_04;
+    u32 start = self->mStartIndex;
+    if (start >= self->mCapacity) {
+        start -= self->mCapacity;
     }
-    Half6550 *h = &p->mUnk_24[n];
-    Quad6550 *q = &p->mUnk_20[n];
-    s32 hx = h->x;
-    s32 hy = h->y;
-    G3_Color(data_ov003_02119654[col]);
-    G3_Vtx((q->x0 + (hx << 1)) >> 12, (q->y0 - (hy << 1)) >> 12, 0);
-    G3_VtxXY((q->x0 - (hx << 1)) >> 12, (q->y0 + (hy << 1)) >> 12);
-    for (i = 0; i < (p->mUnk_08 - 1); i++) {
-        col = (col + 1) & 0xff;
-        if (col >= 0xc) {
-            col = 0;
+    Half6550 *sinCos = &self->mSegmentSinCos[start];
+    Quad6550 *segment = &self->mSegments[start];
+    s32 startSin = sinCos->x;
+    s32 startCos = sinCos->y;
+    G3_Color(gStylerLineColors[colorIndex]);
+    G3_Vtx((segment->x0 + (startSin << 1)) >> 12, (segment->y0 - (startCos << 1)) >> 12, 0);
+    G3_VtxXY((segment->x0 - (startSin << 1)) >> 12, (segment->y0 + (startCos << 1)) >> 12);
+    for (i = 0; i < (self->mPointCount - 1); i++) {
+        colorIndex = (colorIndex + 1) & 0xff;
+        if (colorIndex >= 0xc) {
+            colorIndex = 0;
         }
-        u32 m = i + p->mUnk_0c;
-        if (m >= p->mUnk_04) {
-            m -= p->mUnk_04;
+        u32 index = i + self->mStartIndex;
+        if (index >= self->mCapacity) {
+            index -= self->mCapacity;
         }
-        Quad6550 *q2 = &p->mUnk_20[m];
-        Half6550 *h2 = &p->mUnk_24[m];
-        s32 ax = h2->x;
-        s32 ay = h2->y;
-        G3_Color(data_ov003_02119654[col]);
-        G3_VtxXY((q2->x1 + (ax << 1)) >> 12, (q2->y1 - (ay << 1)) >> 12);
-        G3_VtxXY((q2->x1 - (ax << 1)) >> 12, (q2->y1 + (ay << 1)) >> 12);
+        Quad6550 *current = &self->mSegments[index];
+        Half6550 *currentSinCos = &self->mSegmentSinCos[index];
+        s32 sine = currentSinCos->x;
+        s32 cosine = currentSinCos->y;
+        G3_Color(gStylerLineColors[colorIndex]);
+        G3_VtxXY((current->x1 + (sine << 1)) >> 12, (current->y1 - (cosine << 1)) >> 12);
+        G3_VtxXY((current->x1 - (sine << 1)) >> 12, (current->y1 + (cosine << 1)) >> 12);
     }
     G3_End();
 }
 
-void CCaptureStylerLine::func_ov003_020e6774() {
-    Trail6550 *p = (Trail6550 *) this;
-    u32 col = p->mUnk_49;
+void CCaptureStylerLine::DrawHighCharged() {
+    Trail6550 *self = (Trail6550 *) this;
+    u32 colorIndex = self->mColorIndex;
     u32 i;
-    if (p->mUnk_4c != 0) {
+    if (self->mIsOwnLine != FALSE) {
         G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     } else {
-        reg_G3_POLYGON_ATTR = 0x1000c0 | (p->mUnk_58 + 1 << 0x18);
+        reg_G3_POLYGON_ATTR = 0x1000c0 | (self->mPaletteNumber + 1 << 0x18);
     }
     reg_G3_TEXIMAGE_PARAM = 0x41230000;
     reg_G3_TEXPLTT_BASE = 0;
-    if (p->mUnk_08 < 2) {
+    if (self->mPointCount < 2) {
         return;
     }
     G3_Begin(3);
-    u32 n = p->mUnk_0c;
-    if (n >= p->mUnk_04) {
-        n -= p->mUnk_04;
+    u32 start = self->mStartIndex;
+    if (start >= self->mCapacity) {
+        start -= self->mCapacity;
     }
-    Half6550 *h = &p->mUnk_24[n];
-    Quad6550 *q = &p->mUnk_20[n];
-    s32 hx = h->x;
-    s32 hy = h->y;
-    G3_Color(data_ov003_02119654[col]);
-    G3_Vtx((q->x0 + (hx << 2)) >> 12, (q->y0 - (hy << 2)) >> 12, 0);
-    G3_VtxXY((q->x0 - (hx << 2)) >> 12, (q->y0 + (hy << 2)) >> 12);
-    for (i = 0; i < (p->mUnk_08 - 1); i++) {
-        col = (col + 1) & 0xff;
-        if (col >= 0xc) {
-            col = 0;
+    Half6550 *sinCos = &self->mSegmentSinCos[start];
+    Quad6550 *segment = &self->mSegments[start];
+    s32 startSin = sinCos->x;
+    s32 startCos = sinCos->y;
+    G3_Color(gStylerLineColors[colorIndex]);
+    G3_Vtx((segment->x0 + (startSin << 2)) >> 12, (segment->y0 - (startCos << 2)) >> 12, 0);
+    G3_VtxXY((segment->x0 - (startSin << 2)) >> 12, (segment->y0 + (startCos << 2)) >> 12);
+    for (i = 0; i < (self->mPointCount - 1); i++) {
+        colorIndex = (colorIndex + 1) & 0xff;
+        if (colorIndex >= 0xc) {
+            colorIndex = 0;
         }
-        u32 m = i + p->mUnk_0c;
-        if (m >= p->mUnk_04) {
-            m -= p->mUnk_04;
+        u32 index = i + self->mStartIndex;
+        if (index >= self->mCapacity) {
+            index -= self->mCapacity;
         }
-        Quad6550 *q2 = &p->mUnk_20[m];
-        Half6550 *h2 = &p->mUnk_24[m];
-        s32 ax = h2->x;
-        s32 ay = h2->y;
-        G3_Color(data_ov003_02119654[col]);
-        G3_VtxXY((q2->x1 + (ax << 2)) >> 12, (q2->y1 - (ay << 2)) >> 12);
-        G3_VtxXY((q2->x1 - (ax << 2)) >> 12, (q2->y1 + (ay << 2)) >> 12);
+        Quad6550 *current = &self->mSegments[index];
+        Half6550 *currentSinCos = &self->mSegmentSinCos[index];
+        s32 sine = currentSinCos->x;
+        s32 cosine = currentSinCos->y;
+        G3_Color(gStylerLineColors[colorIndex]);
+        G3_VtxXY((current->x1 + (sine << 2)) >> 12, (current->y1 - (cosine << 2)) >> 12);
+        G3_VtxXY((current->x1 - (sine << 2)) >> 12, (current->y1 + (cosine << 2)) >> 12);
     }
     G3_End();
 }
 
 s32 CCaptureStylerLine::GetLength() {
-    s32 v1;
+    s32 count;
 
-    v1 = CLineBase::mUnk_08;
-    return v1 > 0 ? v1 - 1 << 0xf : 0;
+    count = CLineBase::mUnk_08;
+    return count > 0 ? count - 1 << 0xf : 0;
 }

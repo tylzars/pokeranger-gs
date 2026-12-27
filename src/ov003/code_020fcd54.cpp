@@ -313,7 +313,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
     CCapturePokemonManage *v7;
     CBinaryFileLoadManage *v8;
     s32 v9;
-    Unkov003_020e45d8 *v10;
+    CapturePlayerManage *v10;
 
     mUnk_08 = mUnk_08 + 1;
     v1 = mUnk_0a;
@@ -325,8 +325,8 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                 if (v3 == 0) {
                     a1->ResetCapture();
                     if (a1->IsSinglePlay() && (*&gCapturePlayerManage)) {
-                        gCapturePlayerManage->mUnk_00[0]->ResetCombo();
-                        gCapturePlayerManage->func_ov003_020e4a8c();
+                        gCapturePlayerManage->mPlayers[0]->ResetCombo();
+                        gCapturePlayerManage->DisablePichuSupport();
                     }
                     v5 = &gSoundManager;
                     v5->func_02021dc8();
@@ -335,7 +335,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                     v5->LoadGroup(0x73);
                     v5->LoadGroup(0x8f);
                     if (a1->IsSinglePlay() && (*&gCapturePlayerManage) &&
-                        gCapturePlayerManage->mUnk_00[0]->mPichuSupport != 0) {
+                        gCapturePlayerManage->mPlayers[0]->mPichuSupport != 0) {
                         v5->LoadGroup(0xd2);
                         v5->LoadGroup(0xbc);
                     }
@@ -360,7 +360,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                 mUnk_0a = 2;
                 v10 = gCapturePlayerManage;
                 if (v10) {
-                    v10->func_ov003_020e4abc();
+                    v10->ResumePichuSupport();
                 }
                 if (IsCaptureHost() != 0) {
                     a1->RequestState(CAPTURE_STATE_NORMAL);

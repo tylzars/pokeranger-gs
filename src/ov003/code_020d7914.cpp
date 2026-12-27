@@ -101,7 +101,7 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
                 mContext = gCurrentCaptureContext;
                 index = 0;
                 for (;;) {
-                    player = gCapturePlayerManage->mUnk_00[index];
+                    player = gCapturePlayerManage->mPlayers[index];
                     if (!(!player || player->mKind != 1)) {
                         break;
                     }

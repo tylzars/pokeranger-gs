@@ -64,7 +64,7 @@ void CCaptureWinState::Init(CCaptureContext *param_1) {
     param_1->ResetCapture();
     gCapturePokemonManage->func_ov003_020f3e28();
     param_1->mProgress = 4;
-    (gCapturePlayerManage)->func_ov003_020e4a34();
+    (gCapturePlayerManage)->StopPichuSupport();
     a0->mUnk_08 = 0;
 }
 

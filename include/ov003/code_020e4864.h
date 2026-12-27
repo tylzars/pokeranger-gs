@@ -6,17 +6,17 @@
 class CCapturePlayer;
 
 class CCaptureContext;
-struct Unkov003_020e45d8;
-struct Unkov003_020e45d8;
+struct CapturePlayerManage;
+struct CapturePlayerManage;
 struct Unkov003_020e498cY;
-struct Unkov003_020e45d8;
+struct CapturePlayerManage;
 
-void func_ov003_020e498c(CCapturePlayer **a0, struct Unkov003_020e498cY *a1, s32 a2);
-void func_ov003_020e49e8(CCapturePlayer **a0, s32 a1, s32 a2, s32 a3);
-s32 func_ov003_020e4d80(CCapturePlayer **a0);
-s32 func_ov003_020e4ecc(CCapturePlayer **a0);
-s32 func_ov003_020e4f10(CCapturePlayer **a0);
-s32 func_ov003_020e4f88(CCapturePlayer **a0);
-s32 func_ov003_020e5000(struct Segment a0, struct Vec2 a1);
-s32 func_ov003_020e509c(struct Segment a0, struct Segment a1);
-s32 func_ov003_020e5194(struct Segment a0, struct Segment a1);
+void ExecPlayerCommand(CCapturePlayer **players, struct Unkov003_020e498cY *command, s32 unused);
+void RecoverAllGauges(CCapturePlayer **players, s32 amount, s32 isInstant, s32 effectArg);
+s32 CountPlayers(CCapturePlayer **players);
+BOOL IsAnyGaugeEmpty(CCapturePlayer **players);
+BOOL IsOwnLineDrawn(CCapturePlayer **players);
+BOOL IsOwnLineCharging(CCapturePlayer **players);
+s32 GetSideOfSegment(struct Segment segment, struct Vec2 point);
+BOOL DoSegmentBoundsOverlap(struct Segment first, struct Segment second);
+BOOL DoSegmentsIntersect(struct Segment first, struct Segment second);

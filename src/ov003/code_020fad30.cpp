@@ -54,12 +54,12 @@ CCaptureLoseState data_ov003_02122524;
 CCaptureLoseState::CCaptureLoseState() {}
 
 void CCaptureLoseState::Init(CCaptureContext *a1) {
-    Unkov003_020e45d8 *v1;
+    CapturePlayerManage *v1;
 
     a1->mProgress = 4;
     v1 = gCapturePlayerManage;
     if (v1 != 0) {
-        v1->func_ov003_020e4a60();
+        v1->StopPichuSupportTwin();
     }
     mUnk_10 = 0;
     mUnk_0c = 0;

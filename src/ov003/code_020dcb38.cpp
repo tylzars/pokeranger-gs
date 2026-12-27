@@ -91,20 +91,20 @@
 #include "fixed_arctangent.h"
 #include "ov003/code_021198c8.h"
 
-Unkov003_020dcb38 gPichuSupportSettings;
+CapturePichuSupportSettings gPichuSupportSettings;
 
 const UnkU16x4 gPichuSupportRollSettings = {1, 20, 180, 50};
 
-const struct Unkov003_021195e8 gPichuSupportSkillSettings[4] = {
+const struct CapturePichuSupportSkillSetting gPichuSupportSkillSettings[4] = {
     {0, 0, 120, 3276, 3276, 60},
     {0, 0, 120, 1228, 1228, 60},
     {3, 0, 120, 819, 819, 60},
     {3, 1, 120, 8192, 8192, 60},
 };
 
-Unkov003_020dcb38::Unkov003_020dcb38() {
-    mUnk_00 = gPichuSupportSkillSettings;
-    mUnk_04 = &gPichuSupportRollSettings;
+CapturePichuSupportSettings::CapturePichuSupportSettings() {
+    mSkillSettings = gPichuSupportSkillSettings;
+    mRollSettings = &gPichuSupportRollSettings;
 }
 
 typedef s32 (*FN)(...);

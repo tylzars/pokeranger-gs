@@ -11,7 +11,7 @@ class CCapturePichuSupportBigIcon;
 class CCapturePichuSupport;
 struct CaptureSetup;
 struct CapturePichuSupportControl;
-struct Unkov003_020dcb38;
+struct CapturePichuSupportSettings;
 
 struct Vec2;
 class CapturePartyList : public PartyList {
@@ -148,6 +148,6 @@ struct CapturePichuSupportControl {
     /* 180c */ s32 mRollTimer;
 };
 
-extern struct Unkov003_020dcb38 gPichuSupportSettings;
+extern struct CapturePichuSupportSettings gPichuSupportSettings;
 
 void LoadPichuSupport(struct CapturePichuSupportControl *control);

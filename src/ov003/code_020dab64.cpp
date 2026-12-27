@@ -210,7 +210,7 @@ void CCapturePichuSupport::StartEnter(s32 x, s32 unused) {
     mStep = 1;
     mPowerScale = 0x1000;
     mState = PICHU_SUPPORT_STATE_ENTER;
-    mPower = gLevelTable.GetEntry(GetPlayerManage()->mUnk_00[0]->mLevel)->mPower;
+    mPower = gLevelTable.GetEntry(GetPlayerManage()->mPlayers[0]->mLevel)->mPower;
     mFlags = (mFlags & ~0x10) | 1;
 }
 
@@ -387,7 +387,7 @@ void CCapturePichuSupport::UpdateFirstAttack() {
             nextIndex = skillIndex + 1;
             skillCount = mSkillCount;
             if (nextIndex >= skillCount) {
-                mLeaveTimer = gPichuSupportSettings.mUnk_00[skillIndex].mUnk_0c;
+                mLeaveTimer = gPichuSupportSettings.mSkillSettings[skillIndex].mLeaveFrameCount;
                 mStep = 4;
                 return;
             }
@@ -434,7 +434,7 @@ void CCapturePichuSupport::UpdateSecondAttack() {
             nextIndex = skillIndex + 1;
             skillCount = mSkillCount;
             if (nextIndex >= skillCount) {
-                mLeaveTimer = gPichuSupportSettings.mUnk_00[skillIndex].mUnk_0c;
+                mLeaveTimer = gPichuSupportSettings.mSkillSettings[skillIndex].mLeaveFrameCount;
                 mStep = 4;
                 return;
             }
@@ -481,7 +481,7 @@ void CCapturePichuSupport::UpdateThirdAttack() {
             nextIndex = skillIndex + 1;
             skillCount = mSkillCount;
             if (nextIndex >= skillCount) {
-                mLeaveTimer = gPichuSupportSettings.mUnk_00[skillIndex].mUnk_0c;
+                mLeaveTimer = gPichuSupportSettings.mSkillSettings[skillIndex].mLeaveFrameCount;
                 mStep = 4;
                 return;
             }
@@ -521,7 +521,7 @@ void CCapturePichuSupport::UpdateFourthAttack() {
             if (IsSkillScriptRunning(&mSkills[mSkillIndex]) != FALSE) {
                 return;
             }
-            mLeaveTimer = gPichuSupportSettings.mUnk_00[mSkillIndex].mUnk_0c;
+            mLeaveTimer = gPichuSupportSettings.mSkillSettings[mSkillIndex].mLeaveFrameCount;
             mStep = 4;
             break;
         case 4:
@@ -573,19 +573,23 @@ s32 CCapturePichuSupport::CheckSkillHits() {
                                 CCapturePokemon *pokemon = pokemonManage->func_ov003_020f3408(k);
                                 s32 rate;
                                 if (pokemon->mUnk_1e8 == 1) {
-                                    rate = FX_Mul(gPichuSupportSettings.mUnk_00[i].mUnk_08, support->mPowerScale);
+                                    rate = FX_Mul(gPichuSupportSettings.mSkillSettings[i].mGuardDamageRate,
+                                                  support->mPowerScale);
                                 } else {
-                                    rate = FX_Mul(gPichuSupportSettings.mUnk_00[i].mUnk_04, support->mPowerScale);
+                                    rate = FX_Mul(gPichuSupportSettings.mSkillSettings[i].mDamageRate,
+                                                  support->mPowerScale);
                                 }
-                                s32 effectiveness = func_ov003_020edb3c(gPichuSupportSettings.mUnk_00[i].mUnk_00,
-                                                                        pokemon->mUnk_24c->mAssistRateIndex);
+                                s32 effectiveness =
+                                    func_ov003_020edb3c(gPichuSupportSettings.mSkillSettings[i].mAssistKind,
+                                                        pokemon->mUnk_24c->mAssistRateIndex);
                                 u16 damage = support->mPower * FX_Mul(rate, effectiveness) >> 0xc;
                                 if (damage < 1) {
                                     damage = 1;
                                 }
                                 commandManage->StoreSupportHit(0, (u8) support->mSkills[i].mSkillId, (u8) (1 << k),
-                                                               damage, gPichuSupportSettings.mUnk_00[i].mUnk_01,
-                                                               gPichuSupportSettings.mUnk_00[i].mUnk_02);
+                                                               damage,
+                                                               gPichuSupportSettings.mSkillSettings[i].mStatusBits,
+                                                               gPichuSupportSettings.mSkillSettings[i].mStatusDuration);
                             }
                         }
                         CActor *icon = &support->mHitEffect;

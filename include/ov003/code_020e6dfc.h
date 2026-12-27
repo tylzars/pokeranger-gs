@@ -6,7 +6,7 @@
 #include "ov003/code_020d18d8.h"
 
 class CCaptureCircle;
-struct UnkStruct_020dce30;
+struct CaptureStylerPoint;
 
-s32 func_ov003_020e70bc(struct Segment a0, struct Vec2 a1);
-s32 func_ov003_020e7130(struct Vec2 a0, struct Segment a1);
+BOOL IsCrossNotPositive(struct Segment segment, struct Vec2 point);
+BOOL DoesLeftRayIntersectSegment(struct Vec2 point, struct Segment segment);

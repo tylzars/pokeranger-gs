@@ -31,37 +31,37 @@
 #include "unk_virtuals.h"
 #include "fx_mtx44.h"
 
-s32 func_ov003_020e70bc(Segment a0, struct Vec2 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+BOOL IsCrossNotPositive(Segment segment, struct Vec2 point) {
+    s32 startY;
+    s32 startX;
+    s32 dirX;
+    s32 pointY;
+    BOOL isNotPositive;
+    s32 dirY;
+    s32 pointX;
 
-    v1 = a0.mStart.mY;
-    v2 = a0.mStart.mX;
-    v3 = a0.mEnd.mX - v2;
-    v4 = a1.mY - v1;
-    v5 = 0;
-    v6 = a0.mEnd.mY - v1;
-    v7 = a1.mX - v2;
-    if (FX_Mul(v3, v4) - FX_Mul(v6, v7) <= 0) {
-        v5 = 1;
+    startY = segment.mStart.mY;
+    startX = segment.mStart.mX;
+    dirX = segment.mEnd.mX - startX;
+    pointY = point.mY - startY;
+    isNotPositive = FALSE;
+    dirY = segment.mEnd.mY - startY;
+    pointX = point.mX - startX;
+    if (FX_Mul(dirX, pointY) - FX_Mul(dirY, pointX) <= 0) {
+        isNotPositive = TRUE;
     }
-    return v5;
+    return isNotPositive;
 }
 
-s32 func_ov003_020e7130(struct Vec2 a0, Segment a1) {
-    if ((a0.mY <= a1.mStart.mY) != (a0.mY <= a1.mEnd.mY)) {
-        struct Vec2 v1;
+BOOL DoesLeftRayIntersectSegment(struct Vec2 point, Segment segment) {
+    if ((point.mY <= segment.mStart.mY) != (point.mY <= segment.mEnd.mY)) {
+        struct Vec2 leftPoint;
 
-        v1.mX = a0.mX - 0x100000;
-        v1.mY = a0.mY;
-        if (func_ov003_020e70bc(a1, a0) != func_ov003_020e70bc(a1, v1)) {
-            return 1;
+        leftPoint.mX = point.mX - 0x100000;
+        leftPoint.mY = point.mY;
+        if (IsCrossNotPositive(segment, point) != IsCrossNotPositive(segment, leftPoint)) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

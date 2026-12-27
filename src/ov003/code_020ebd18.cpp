@@ -477,9 +477,9 @@ s32 Unkov003_020eb7c4::func_ov003_020ec814() {
     v2 = gCurrentCaptureContext->IsSinglePlay();
     if (v2 != 0) {
         v3 = mUnk_eb4;
-        v4 = v3->mStats.mUnk_51;
-        if (v4 != 0) {
-            v3->mStats.mUnk_51 = 0;
+        v4 = v3->mStats.mAssistBonusState;
+        if (v4 != CAPTURE_ASSIST_BONUS_NONE) {
+            v3->mStats.mAssistBonusState = CAPTURE_ASSIST_BONUS_NONE;
         }
     }
     return 1;

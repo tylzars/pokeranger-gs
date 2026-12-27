@@ -100,11 +100,11 @@
 
 struct Unkov003_020f26f4B;
 
-struct Unkov003_0211e228 *gCapturePokemonSkillManage;
+struct CapturePokemonSkillManage *gCapturePokemonSkillManage;
 CCaptureContext *gCurrentCaptureContext;
 class CCapturePokemonManage *gCapturePokemonManage;
 class CCaptureCommandManage *gCaptureCommandManage;
-struct Unkov003_020e45d8 *gCapturePlayerManage;
+struct CapturePlayerManage *gCapturePlayerManage;
 // non-matching: sched
 CCaptureContext gCaptureContextObject;
 
@@ -177,7 +177,7 @@ void CCaptureContext::InitResources() {
         gPlayerGauge->Init(1, &gCaptureActorDataManage, 0);
     }
     gCaptureCommandManage->Init(this);
-    gCapturePokemonSkillManage->func_ov003_020f8228(&gCapturePokemonSkillActorDataManage);
+    gCapturePokemonSkillManage->Init(&gCapturePokemonSkillActorDataManage);
     if (IsSinglePlay() != 0) {
         if (!IsSkyCapture()) {
             pokemonCount = gCaptureData.mPokemonCount;
@@ -361,12 +361,12 @@ void CCaptureContext::LoadGraphics() {
 
 void CCaptureContext::SetupCapture() {
     LoadGraphics();
-    gCapturePlayerManage->func_ov003_020e461c(GetParentInfo()->mPlayerCount, 1, this);
+    gCapturePlayerManage->Init(GetParentInfo()->mPlayerCount, TRUE, this);
     if (IsSinglePlay()) {
         SetMemberKind(0, 0);
         LoadPlayer((this), 0);
         SetupMemberPlayer(0);
-        gCapturePlayerManage->mUnk_1c = 0;
+        gCapturePlayerManage->mHostPlayerIndex = 0;
     }
     (this)->SpawnPokemon();
     gSoundManager.func_02021e10();
@@ -450,7 +450,7 @@ void CCaptureContext::Term() {
     }
     gEnvEffectManage.ReleaseAll();
     gCaptureBG.Release();
-    gCapturePlayerManage->func_ov003_020e472c();
+    gCapturePlayerManage->Release();
     gCapturePokemonManage->ReleaseActors();
     if (IsSkyCapture() == 0) {
         pokemonArray = data_ov003_02122164;
@@ -460,7 +460,7 @@ void CCaptureContext::Term() {
         }
         data_ov003_02122160 = 0;
     }
-    gCapturePokemonSkillManage->func_ov003_020f82d4();
+    gCapturePokemonSkillManage->Release();
     gCaptureBeforeEventActorDataManage.Release();
     gCapturePokemonSkillActorDataManage.Release();
     gCaptureActorDataManage.Release();
@@ -473,17 +473,17 @@ void CCaptureContext::Term() {
 
 void CCaptureContext::ResetForIntrusion() {
     gSoundManager.StopPitchedSeqArc();
-    gCapturePlayerManage->func_ov003_020e47c0();
+    gCapturePlayerManage->Reset();
     gCapturePokemonManage->func_ov003_020f34cc();
-    gCapturePokemonSkillManage->func_ov003_020f84e0();
+    gCapturePokemonSkillManage->StopSkills();
     mUpdateFrames = 0;
 }
 
 void CCaptureContext::ResetCapture() {
     gSoundManager.StopPitchedSeqArc();
-    gCapturePlayerManage->func_ov003_020e47c0();
+    gCapturePlayerManage->Reset();
     gCapturePokemonManage->func_ov003_020f3464();
-    gCapturePokemonSkillManage->func_ov003_020f84e0();
+    gCapturePokemonSkillManage->StopSkills();
     mUpdateFrames = 0;
 }
 
@@ -497,9 +497,9 @@ void CCaptureContext::Update(s32 frames) {
 
 #pragma dont_inline reset
 
-static inline CCapturePlayer *UpdateFrame_inline(Unkov003_020e45d8 *manager) {
+static inline CCapturePlayer *UpdateFrame_inline(CapturePlayerManage *manager) {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *player = manager->mUnk_00[i];
+        CCapturePlayer *player = manager->mPlayers[i];
 
         if (player != NULL && player->mKind == 1) {
             return player;
@@ -519,9 +519,9 @@ void CCaptureContext::UpdateFrame(s32 frames) {
     }
     if (mIsPaused == FALSE && mIsIntrusion == FALSE) {
         if ((mEnableFlags & 2) && (mEnableFlags & 4)) {
-            gCapturePlayerManage->func_ov003_020e4864(frames);
+            gCapturePlayerManage->Update(frames);
             gCapturePokemonManage->UpdateActors(frames);
-            gCapturePokemonSkillManage->func_ov003_020f8378(frames);
+            gCapturePokemonSkillManage->Update(frames);
             gPlayerGauge->UpdateGauge(frames);
             mUpdateFrames++;
             if (mState == CAPTURE_STATE_NORMAL && IsTimeCounted() != 0 && mCaptureFrames < CAPTURE_FRAMES_MAX) {
@@ -546,7 +546,8 @@ void CCaptureContext::UpdateFrame(s32 frames) {
 
             if (parentInfo->mPlayerCount == 3) {
                 mFreeSlotMask = 0;
-                for (enum Unkov003_020d2a64E i = UNKOV003_020D2A64E_0; i < 4; i = (enum Unkov003_020d2a64E)(i + 1)) {
+                for (enum CapturePlayerIndex i = CAPTURE_PLAYER_INDEX_FIRST; i < 4;
+                     i = (enum CapturePlayerIndex)(i + 1)) {
                     if (parentInfo->mPlayers[i].mKind == 0) {
                         mFreeSlotMask = 1 << i;
                     }
@@ -595,7 +596,7 @@ void CCaptureContext::UpdateFrame(s32 frames) {
             FollowHostState();
         }
     } else {
-        enum Unkov003_020d2a64E playerIndex = (enum Unkov003_020d2a64E) player->mPlayerIndex;
+        enum CapturePlayerIndex playerIndex = (enum CapturePlayerIndex) player->mPlayerIndex;
 
         gCaptureCommandManage->mPlayerStates[playerIndex] = 0;
     }
@@ -642,7 +643,7 @@ void CCaptureContext::CheckPlayStart() {
             return;
         }
         for (i = 0; i < 4; i++) {
-            if (gCapturePlayerManage->mUnk_00[i]->mKind == 2 &&
+            if (gCapturePlayerManage->mPlayers[i]->mKind == 2 &&
                 (gCaptureCommandManage->mPlayerStates[i] & 0xf) != CAPTURE_STATE_NORMAL) {
                 return;
             }
@@ -662,7 +663,7 @@ void CCaptureContext::FollowHostState() {
     s32 state;
     s32 hostState;
 
-    if (gCapturePlayerManage->mUnk_1c == 0xff) {
+    if (gCapturePlayerManage->mHostPlayerIndex == 0xff) {
         mHostMissingFrames = mHostMissingFrames + 1;
         if (mHostMissingFrames < 0x258) {
             return;
@@ -676,7 +677,7 @@ void CCaptureContext::FollowHostState() {
     if (IsHostCapturing() == 0) {
         v1 = mUnk_35 | 1;
     } else {
-        s32 i = gCapturePlayerManage->mUnk_1c;
+        s32 i = gCapturePlayerManage->mHostPlayerIndex;
         stateByte = gCaptureCommandManage->mPlayerStates[i];
         mHostState = stateByte & 0xf;
         mHostStateArg = stateByte >> 4;
@@ -761,14 +762,14 @@ void CCaptureContext::SendTouchPoint(s32 frames) {
     }
     CTouchPanel *link = gTouchInput.GetTouchPanel();
     s32 count = 1;
-    struct Unkov003_020e45d8 *manager = gCapturePlayerManage;
+    struct CapturePlayerManage *manager = gCapturePlayerManage;
     if (link->mDown == 0) {
         touch[1] = 0xff;
     } else {
         touch[0] = link->mX;
         touch[1] = link->mY;
     }
-    func_ov003_020e4824(manager->mUnk_00, 0, (UnkU8x2 *) touch, count);
+    SetTouchPoint(manager->mPlayers, 0, (UnkU8x2 *) touch, count);
 }
 
 #pragma opt_propagation reset
@@ -815,7 +816,7 @@ void CCaptureContext::func_v6() {
 
 void CCaptureContext::UpdateAfterVBlank() {
     CCapturePlayer *player;
-    struct Unkov003_020e45d8 *manager;
+    struct CapturePlayerManage *manager;
     s32 i;
 
     if (IsSinglePlay()) {
@@ -827,7 +828,7 @@ void CCaptureContext::UpdateAfterVBlank() {
     i = 0;
     manager = gCapturePlayerManage;
     while (TRUE) {
-        player = manager->mUnk_00[i];
+        player = manager->mPlayers[i];
         if (!player || player->mKind != 1) {
             i++;
             if (i < 4) {
@@ -862,9 +863,9 @@ void CCaptureContext::Draw() {
             if (mShowsResultBG != FALSE) {
                 mResultBG.Update();
             }
-            gCapturePlayerManage->func_ov003_020e4948();
+            gCapturePlayerManage->Draw();
             gCapturePokemonManage->Draw();
-            gCapturePokemonSkillManage->func_ov003_020f83a8();
+            gCapturePokemonSkillManage->Draw();
             gPlayerGauge->Draw();
             display = mBonusPointsDisplay;
             if (display != NULL) {
@@ -887,8 +888,8 @@ void CCaptureContext::DrawUpper() {
 }
 
 void CCaptureContext::InitManagers() {
-    gCapturePlayerManage = &data_ov003_0211e558;
-    gCapturePlayerManage->func_ov003_020e4614(0, new CCapturePlayer);
+    gCapturePlayerManage = &gCapturePlayerManageObject;
+    gCapturePlayerManage->SetPlayer(0, new CCapturePlayer);
     gCapturePokemonManage = &data_ov003_02122174;
     gCapturePokemonSkillManage = &data_ov003_021222c0;
     gCaptureCommandManage = &gCaptureCommandManageObject;
@@ -967,7 +968,7 @@ void CCaptureContext::SetMemberKind(s32 playerIndex, s32 ownAid) {
 void LoadPlayer(void *context, s32 playerIndex) {
     CCapturePlayer *player;
 
-    player = gCapturePlayerManage->mUnk_00[playerIndex];
+    player = gCapturePlayerManage->mPlayers[playerIndex];
     if (player == NULL) {
         return;
     }
@@ -975,7 +976,7 @@ void LoadPlayer(void *context, s32 playerIndex) {
 }
 
 void CCaptureContext::SetupMemberPlayer(s32 playerIndex) {
-    CCapturePlayer *player = gCapturePlayerManage->mUnk_00[playerIndex];
+    CCapturePlayer *player = gCapturePlayerManage->mPlayers[playerIndex];
     struct CaptureParentSnapshot *parentInfo = GetParentInfo();
 
     if (player != NULL) {
@@ -1028,7 +1029,7 @@ void CCaptureContext::StoreParentInfo() {
     }
     for (s32 i = 0; i < 4; i++) {
         struct CaptureParentPlayer *pokemonInfo = &parentInfo->mPlayers[i];
-        CCapturePlayer *player = gCapturePlayerManage->mUnk_00[i];
+        CCapturePlayer *player = gCapturePlayerManage->mPlayers[i];
         if (pokemonInfo != NULL && player != NULL && (pokemonInfo->mKind = player->mKind) != 0) {
             pokemonInfo->mGaugeValue = player->GetGaugeValue();
         }
@@ -1074,9 +1075,9 @@ BOOL CCaptureContext::IsTimeCounted() {
     return mKeepsRunning != FALSE;
 }
 
-static inline CCapturePlayer *StoreRecordUpdate_inline(Unkov003_020e45d8 *manager) {
+static inline CCapturePlayer *StoreRecordUpdate_inline(CapturePlayerManage *manager) {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *player = manager->mUnk_00[i];
+        CCapturePlayer *player = manager->mPlayers[i];
         if (player != NULL && player->mKind == 1) {
             return player;
         }
@@ -1156,7 +1157,7 @@ BOOL CCaptureContext::AddBrowserPokemon(s32 pokemonId) {
 BOOL CCaptureContext::NeedsPartyRelease() {
     CaptureData *captureData;
     s32 i;
-    struct Unkov003_020e45d8 *manager;
+    struct CapturePlayerManage *manager;
     s32 player;
     s32 partyCount;
     s32 playerIndex;
@@ -1172,7 +1173,7 @@ BOOL CCaptureContext::NeedsPartyRelease() {
     playerIndex = 0;
     manager = gCapturePlayerManage;
     for (;;) {
-        player = (s32) manager->mUnk_00[playerIndex];
+        player = (s32) manager->mPlayers[playerIndex];
         if (!(player == 0 || ((CCapturePlayer *) player)->mKind != 1)) {
             break;
         }
@@ -1368,7 +1369,7 @@ BOOL CCaptureContext::IsAdvanceInputPressed() {
 
 BOOL CCaptureContext::IsCaptureOngoing() {
     CCapturePokemonManage *pokemonManage;
-    Unkov003_020e45d8 *playerManage;
+    CapturePlayerManage *playerManage;
     s32 state;
 
     pokemonManage = gCapturePokemonManage;
@@ -1377,7 +1378,7 @@ BOOL CCaptureContext::IsCaptureOngoing() {
     }
     state = mState;
     if ((state == CAPTURE_STATE_NORMAL || state == CAPTURE_STATE_INTRUSION || state == CAPTURE_STATE_NONE) &&
-        pokemonManage->func_ov003_020f3ac0() != 0 && func_ov003_020e4ecc(gCapturePlayerManage->mUnk_00) == 0) {
+        pokemonManage->func_ov003_020f3ac0() != 0 && IsAnyGaugeEmpty(gCapturePlayerManage->mPlayers) == FALSE) {
         return TRUE;
     }
     return FALSE;

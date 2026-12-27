@@ -63,7 +63,7 @@ ScriptSyscallFunc data_ov003_0211c610[27] = {
 s32 func_ov003_020fde3c(UnkS32x3 *a0) {
     s32 v10;
     s32 v1;
-    Unkov003_020e45d8 *v2;
+    CapturePlayerManage *v2;
     CCapturePlayer *v3;
     struct Unkov003_020ea56cV *v4;
     CActor *v5;
@@ -72,15 +72,15 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
     v2 = gCapturePlayerManage;
     switch (v1) {
         case 0:
-            return func_ov003_020e4d80(v2->mUnk_00);
+            return CountPlayers(v2->mPlayers);
         case 1:
-            return (s32) v2->mUnk_00[a0->mUnk_04];
+            return (s32) v2->mPlayers[a0->mUnk_04];
         case 2:
-            return v2->func_ov003_020e4db0();
+            return v2->PickDrawingPlayer();
         case 8:
-            return v2->func_ov003_020e4e3c();
+            return v2->PickAssistingPlayer();
     }
-    v3 = v2->mUnk_00[a0->mUnk_04];
+    v3 = v2->mPlayers[a0->mUnk_04];
     switch (v1) {
         case 3:
             return v3->mKind != 0;

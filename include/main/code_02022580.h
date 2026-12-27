@@ -49,7 +49,7 @@ struct EnvEffectParamRecord;
 struct Unk0203ad40B;
 struct Unk0203b020Z;
 struct CPokemonSkillScriptManage;
-struct Unk02052b14;
+struct PokemonSkillScriptSlot;
 struct PokemonSkillData;
 struct PokemonSkillEffectData;
 struct Unk020b61a4;

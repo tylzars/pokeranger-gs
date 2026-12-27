@@ -31,83 +31,83 @@
 #include "fx_mtx44.h"
 
 CCaptureCircle::CCaptureCircle() {
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_38 = 0x3e0;
+    mSegments = 0;
+    mSegmentSinCos = 0;
+    mColor = 0x3e0;
 }
 
 CCaptureCircle::~CCaptureCircle() {
-    func_ov003_020e72c4();
+    Release();
 }
 
-void CCaptureCircle::func_ov003_020e725c(s32 a1) {
-    func_ov003_020e72c4();
-    mUnk_0c = a1;
-    mUnk_10 = new LineSegment[a1];
-    mUnk_14 = new LinePoint[a1];
-    mUnk_24 = 0x1f;
-    mUnk_20 = 0;
+void CCaptureCircle::Alloc(s32 a1) {
+    Release();
+    mCapacity = a1;
+    mSegments = new LineSegment[a1];
+    mSegmentSinCos = new LinePoint[a1];
+    mAlpha = 0x1f;
+    mPolygonId = 0;
 }
 
-void CCaptureCircle::func_ov003_020e72c4() {
-    if (mUnk_10 != 0) {
-        delete[] mUnk_10;
-        mUnk_10 = 0;
+void CCaptureCircle::Release() {
+    if (mSegments != 0) {
+        delete[] mSegments;
+        mSegments = 0;
     }
-    if (mUnk_14 == 0) {
+    if (mSegmentSinCos == 0) {
         return;
     }
-    delete[] mUnk_14;
-    mUnk_14 = 0;
+    delete[] mSegmentSinCos;
+    mSegmentSinCos = 0;
 }
 
-void CCaptureCircle::func_ov003_020e7300() {
+void CCaptureCircle::ComputeBounds() {
     CCaptureCircle *obj = this;
     s32 x0;
     s32 x1;
     s32 y0;
     s32 y1;
-    x0 = x1 = obj->mUnk_10[0].mStart.mX;
-    y0 = y1 = obj->mUnk_10[0].mStart.mY;
-    for (u32 i = 1; i < obj->mUnk_18; i++) {
-        if (x0 > obj->mUnk_10[i].mStart.mX) {
-            x0 = obj->mUnk_10[i].mStart.mX;
-        } else if (x1 < obj->mUnk_10[i].mStart.mX) {
-            x1 = obj->mUnk_10[i].mStart.mX;
+    x0 = x1 = obj->mSegments[0].mStart.mX;
+    y0 = y1 = obj->mSegments[0].mStart.mY;
+    for (u32 i = 1; i < obj->mSegmentCount; i++) {
+        if (x0 > obj->mSegments[i].mStart.mX) {
+            x0 = obj->mSegments[i].mStart.mX;
+        } else if (x1 < obj->mSegments[i].mStart.mX) {
+            x1 = obj->mSegments[i].mStart.mX;
         }
-        if (y0 > obj->mUnk_10[i].mStart.mY) {
-            y0 = obj->mUnk_10[i].mStart.mY;
-        } else if (y1 < obj->mUnk_10[i].mStart.mY) {
-            y1 = obj->mUnk_10[i].mStart.mY;
+        if (y0 > obj->mSegments[i].mStart.mY) {
+            y0 = obj->mSegments[i].mStart.mY;
+        } else if (y1 < obj->mSegments[i].mStart.mY) {
+            y1 = obj->mSegments[i].mStart.mY;
         }
     }
-    obj->mUnk_28 = x0;
-    obj->mUnk_2c = y0;
-    obj->mUnk_30 = x1 - x0;
-    obj->mUnk_34 = y1 - y0;
+    obj->mBoundsLeft = x0;
+    obj->mBoundsTop = y0;
+    obj->mBoundsWidth = x1 - x0;
+    obj->mBoundsHeight = y1 - y0;
 }
 
-static inline BOOL func_ov003_020e7380_inline(s32 *a0, struct Vec2 *a1) {
+static inline BOOL ContainsPoint_inline(s32 *a0, struct Vec2 *a1) {
     if (a1->mX >= a0[0] && a1->mX < a0[0] + a0[2] && a1->mY >= a0[1] && a1->mY < a0[1] + a0[3]) {
         return 1;
     }
     return 0;
 }
 
-s32 CCaptureCircle::func_ov003_020e7380(struct Vec2 *a1) {
-    if (!func_ov003_020e7380_inline(&mUnk_28, a1)) {
-        return 0;
+BOOL CCaptureCircle::ContainsPoint(struct Vec2 *a1) {
+    if (!ContainsPoint_inline(&mBoundsLeft, a1)) {
+        return FALSE;
     }
     s32 n = 0;
-    for (u32 i = 0; i < mUnk_18; i++) {
-        if (func_ov003_020e7130(*a1, mUnk_10[i]) != 0) {
+    for (u32 i = 0; i < mSegmentCount; i++) {
+        if (DoesLeftRayIntersectSegment(*a1, mSegments[i]) != FALSE) {
             n++;
         }
     }
     return (n & 1) != 0;
 }
 
-void CCaptureCircle::func_ov003_020e7448() {
+void CCaptureCircle::AddToRenderer() {
     gRenderer.AddDrawable(this);
 }
 
@@ -123,18 +123,18 @@ static inline void func_ov003_020e7488_inline0(s32 light, s32 mode, s32 cull, s3
 
 void CCaptureCircle::func_v3(IDrawableListener *a1) {
     reg_G3_TEXIMAGE_PARAM = 0;
-    func_ov003_020e7488_inline0(0, 0, 3, mUnk_20, mUnk_24, 0);
-    G3_Color(mUnk_38);
+    func_ov003_020e7488_inline0(0, 0, 3, mPolygonId, mAlpha, 0);
+    G3_Color(mColor);
     G3_Begin(2);
-    struct LineSegment *p = mUnk_10;
-    struct Vec2 *d = mUnk_14;
+    struct LineSegment *p = mSegments;
+    struct Vec2 *d = mSegmentSinCos;
     s32 dy = d[0].mY;
     s32 dx = d[0].mX;
     G3_Vtx((p[0].mStart.mX + (dx << 1)) >> 0xc, (p[0].mStart.mY - (dy << 1)) >> 0xc, 0);
     G3_VtxXY((p[0].mStart.mX - (dx << 1)) >> 0xc, (p[0].mStart.mY + (dy << 1)) >> 0xc);
-    for (u32 i = 0; i < (dx = mUnk_18); i++) {
-        struct LineSegment *q = &mUnk_10[i];
-        struct Vec2 *t = &mUnk_14[i];
+    for (u32 i = 0; i < (dx = mSegmentCount); i++) {
+        struct LineSegment *q = &mSegments[i];
+        struct Vec2 *t = &mSegmentSinCos[i];
         s32 ey = t->mY;
         u32 ex = t->mX;
         G3_VtxXY((q->mEnd.mX + (ex << 1)) >> 0xc, (q->mEnd.mY - (ey << 1)) >> 0xc);
@@ -209,17 +209,17 @@ s32 func_ov003_020e7838(Vec2 *a0) {
 }
 
 void func_ov003_020e78a0(CCaptureDeltaLine *a0) {
-    a0->func_ov003_020e78b8();
-    a0->func_ov003_020e78c8();
+    a0->Clear();
+    a0->FindActorData();
 }
 
-void CCaptureDeltaLine::func_ov003_020e78b8() {
-    mUnk_24 = 0;
-    mUnk_28 = 0;
+void CCaptureDeltaLine::Clear() {
+    mIsClosed = FALSE;
+    mActorData = 0;
 }
 
-void CCaptureDeltaLine::func_ov003_020e78c8() {
-    mUnk_28 = (Unkov003_020e7934C *) gCaptureActorDataManage.FindData(0x18ff, 0xff, 0x65);
+void CCaptureDeltaLine::FindActorData() {
+    mActorData = (Unkov003_020e7934C *) gCaptureActorDataManage.FindData(0x18ff, 0xff, 0x65);
 }
 
 void CDrawable::func_ov003_020e78f4() {

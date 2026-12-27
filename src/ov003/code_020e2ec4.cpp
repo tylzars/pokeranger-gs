@@ -107,18 +107,18 @@ void CCapturePlayer::OnPokemonCaptured(CCapturePokemon *pokemon) {
 
     AddEarnedPoints(pokemon->mUnk_248->mUnk_34);
     chargeLevel = pokemon->mUnk_23e;
-    if (mStats.mUnk_4f < chargeLevel) {
-        mStats.mUnk_4f = chargeLevel;
+    if (mStats.mHighestCaptureCharge < chargeLevel) {
+        mStats.mHighestCaptureCharge = chargeLevel;
     }
     browserNumber = pokemon->mUnk_24c->mBrowserNumber;
     for (s32 i = 0; i < 8; i++) {
-        if (browserNumber == mStats.mUnk_00[i].mX) {
-            mStats.mUnk_00[i].mY++;
+        if (browserNumber == mStats.mCapturedPokemon[i].mX) {
+            mStats.mCapturedPokemon[i].mY++;
             break;
         }
-        if (mStats.mUnk_00[i].mX == 0) {
-            mStats.mUnk_00[i].mX = browserNumber;
-            mStats.mUnk_00[i].mY = 1;
+        if (mStats.mCapturedPokemon[i].mX == 0) {
+            mStats.mCapturedPokemon[i].mX = browserNumber;
+            mStats.mCapturedPokemon[i].mY = 1;
             break;
         }
     }

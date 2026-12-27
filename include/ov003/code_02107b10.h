@@ -19,7 +19,7 @@ class CSkyMenuState;
 class CStaffrollContext;
 class CSkyContext;
 class CSkyEnemyObject;
-struct Unkov003_0211e228;
+struct CapturePokemonSkillManage;
 struct Unkov003_02122cd8;
 
 class CSkyCaptureAfterState : public CSkyState {
@@ -99,6 +99,6 @@ public:
     /* 978 */ s32 mUnk_978;
 };
 
-extern struct Unkov003_0211e228 *gCapturePokemonSkillManage;
+extern struct CapturePokemonSkillManage *gCapturePokemonSkillManage;
 
-struct Unkov003_0211e228 *func_ov003_02107e10(void);
+struct CapturePokemonSkillManage *func_ov003_02107e10(void);

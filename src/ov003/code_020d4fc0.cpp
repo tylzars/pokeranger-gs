@@ -33,7 +33,7 @@ s32 gResultBonusPoints[31] = {0,   1,   3, 3, 2, 3, 4, 1, 2, 3, 4, 5, 6,   7, 8,
 
 static inline CCapturePlayer *ComputeBonus_inline() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *p = gCapturePlayerManage->mUnk_00[i];
+        CCapturePlayer *p = gCapturePlayerManage->mPlayers[i];
         if (p != NULL && p->mKind == 1) {
             return p;
         }
@@ -50,7 +50,7 @@ void CaptureResultBonus::ComputeBonus() {
         self->mBonusIds[i] = 0;
     }
     self->mTotalPoints = 0;
-    if (player->mStats.mUnk_52 != 0) {
+    if (player->mStats.mHasFullTimeBonus != 0) {
         self->mBonusIds[0] = 3;
     } else if (context->mCaptureFrames < 420) {
         self->mBonusIds[0] = 2;
@@ -60,7 +60,7 @@ void CaptureResultBonus::ComputeBonus() {
     if (player->mIsUndamaged != FALSE) {
         self->mBonusIds[1] = 4;
     }
-    s32 highestCombo = player->mStats.mUnk_4e;
+    s32 highestCombo = player->mStats.mHighestCombo;
     if (highestCombo >= 99) {
         self->mBonusIds[2] = 17;
     } else if (highestCombo >= 50) {
@@ -84,20 +84,20 @@ void CaptureResultBonus::ComputeBonus() {
     } else if (highestCombo >= 5) {
         self->mBonusIds[2] = 7;
     }
-    s32 shortestLoopFrames = player->mStats.mUnk_4c;
+    s32 shortestLoopFrames = player->mStats.mShortestLoopFrames;
     if (shortestLoopFrames < 9) {
         self->mBonusIds[3] = 19;
     } else if (shortestLoopFrames < 12) {
         self->mBonusIds[3] = 18;
     }
-    s32 x = player->mStats.mUnk_4f;
+    s32 x = player->mStats.mHighestCaptureCharge;
     if (x >= 1) {
         self->mBonusIds[4] = 20;
     }
     SaveData *save = &gSaveData;
     s32 milestone = 0;
     for (s32 i = 0; i < 8; i++) {
-        struct Vec2 *caught = &player->mStats.mUnk_00[i];
+        struct Vec2 *caught = &player->mStats.mCapturedPokemon[i];
         if (caught->mX == 0) {
             break;
         }
@@ -112,10 +112,10 @@ void CaptureResultBonus::ComputeBonus() {
     if (milestone > 0) {
         self->mBonusIds[5] = milestone + 26;
     }
-    if (player->mStats.mUnk_50 != 0) {
+    if (player->mStats.mUsedEffectiveAssist != 0) {
         self->mBonusIds[6] = 29;
     }
-    if (player->mStats.mUnk_51 >= 2) {
+    if (player->mStats.mAssistBonusState >= CAPTURE_ASSIST_BONUS_EARNED) {
         self->mBonusIds[7] = 30;
     }
     for (s32 i = 0; i < 8; i++) {
@@ -135,7 +135,7 @@ void CaptureResultBonus::ComputeBonus() {
         return;
     }
     for (s32 i = 0; i < 8; i++) {
-        struct Vec2 *caughtAgain = &player->mStats.mUnk_00[i];
+        struct Vec2 *caughtAgain = &player->mStats.mCapturedPokemon[i];
         if (caughtAgain->mX == 0) {
             break;
         }

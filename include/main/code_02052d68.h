@@ -26,7 +26,7 @@ struct CPokemonSkillScriptManage {
     struct ScriptBlock *GetScriptBlock(s32 a1);
     s32 LoadScript(s32 a1, s32 a2);
 
-    /* 4 */ struct Unk02052b14 *mSlots;
+    /* 4 */ struct PokemonSkillScriptSlot *mSlots;
 };
 
 struct PokemonSkillData {

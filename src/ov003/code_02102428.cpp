@@ -795,12 +795,12 @@ s32 func_ov003_02102eb0(void) {
 s32 func_ov003_02102ed0(void) {
     CCapturePlayer *v3;
     s32 v1;
-    Unkov003_020e45d8 *v2;
+    CapturePlayerManage *v2;
 
     v1 = 0;
     v2 = (gCapturePlayerManage);
     while (TRUE) {
-        v3 = v2->mUnk_00[v1];
+        v3 = v2->mPlayers[v1];
         if (!v3 || v3->mKind != 1) {
             v1++;
             if (v1 < 4) {

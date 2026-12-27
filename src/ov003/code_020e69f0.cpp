@@ -65,67 +65,67 @@
 #include "main/code_02009e6c.h"
 #include "main/code_02010668.h"
 
-struct Unkov003_020e6be4Z data_ov003_0211e57c;
-CNCGRFile data_ov003_0211e5bc;
-u8 data_ov003_0211e5d8[128];
-CNCLRFile data_ov003_0211e5a0;
+struct Unkov003_020e6be4Z gChargePointGraphics;
+CNCGRFile gChargePointNcgr;
+u8 gChargePointCommandList[128];
+CNCLRFile gChargePointNclr;
 
 typedef s32 (*FN)(...);
 
-static inline void func_ov003_020e69f0_inline(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
-                                              s32 a6, s32 a7, u32 a8) {
+static inline void LoadChargePointGraphics_inline(struct CommandListWriter *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5,
+                                                  s32 a6, s32 a7, u32 a8) {
     AddCommandListTexImage(a0, a1, a2, a3, a4, a5, a6, a7, a8);
 }
 
-void func_ov003_020e69f0(void) {
-    CTexture *v2;
-    struct TexturePalette *v3;
-    s32 v4;
-    struct CommandListWriter sp14 __attribute__((aligned(4)));
+void LoadChargePointGraphics(void) {
+    CTexture *texture;
+    struct TexturePalette *palette;
+    s32 listLength;
+    struct CommandListWriter writer __attribute__((aligned(4)));
 
-    func_ov003_020e6be4();
-    CBinaryFileLoadManage *v1 = gBinaryFileLoadManage;
-    v1->Load(&data_ov003_0211e5bc, 0x1ab1, 0, 0);
-    v1->Load(&data_ov003_0211e5a0, 0x1ab2, 0, 0);
-    data_ov003_0211e57c.mUnk_04 = (&gTexturePool)->CreateTexture(data_ov003_0211e5bc.mCharData, 0, 1);
-    data_ov003_0211e57c.mUnk_08 = gPalettePool.CreatePalette(data_ov003_0211e5a0.mPaletteData, 1);
-    InitCommandList(&sp14, data_ov003_0211e5d8, 0x80);
-    v2 = data_ov003_0211e57c.mUnk_04;
-    func_ov003_020e69f0_inline(&sp14, v2->mFormat, 1, v2->mWidthCode, v2->mHeightCode, 0, 0, v2->mUnk_08,
-                               (u16) v2->mVramKey * 0x8);
-    v3 = data_ov003_0211e57c.mUnk_08;
-    AddCommandListTexPalette(&sp14, (u16) v3->mVramKey * 0x8, v3->mFormat);
-    AddCommandListBegin(&sp14, 1);
-    AddCommandListColor(&sp14, 0x7fff);
-    AddCommandListTexCoord(&sp14, 0, 0);
-    AddCommandListVertex(&sp14, -8, -8, 0);
-    AddCommandListTexCoord(&sp14, 0, 0x10000);
-    AddCommandListVertexXy(&sp14, -8, 8);
-    AddCommandListTexCoord(&sp14, 0x10000, 0x10000);
-    AddCommandListVertexXy(&sp14, 8, 8);
-    AddCommandListTexCoord(&sp14, 0x10000, 0);
-    AddCommandListVertexXy(&sp14, 8, -8);
-    AddCommandListEnd(&sp14);
-    v4 = FinishCommandList(&sp14);
-    data_ov003_0211e57c.mUnk_00 = v4;
-    DC_StoreRange(data_ov003_0211e5d8, v4);
+    ReleaseChargePointGraphics();
+    CBinaryFileLoadManage *fileManage = gBinaryFileLoadManage;
+    fileManage->Load(&gChargePointNcgr, 0x1ab1, NULL, 0);
+    fileManage->Load(&gChargePointNclr, 0x1ab2, NULL, 0);
+    gChargePointGraphics.mUnk_04 = (&gTexturePool)->CreateTexture(gChargePointNcgr.mCharData, 0, 1);
+    gChargePointGraphics.mUnk_08 = gPalettePool.CreatePalette(gChargePointNclr.mPaletteData, 1);
+    InitCommandList(&writer, gChargePointCommandList, 0x80);
+    texture = gChargePointGraphics.mUnk_04;
+    LoadChargePointGraphics_inline(&writer, texture->mFormat, 1, texture->mWidthCode, texture->mHeightCode, 0, 0,
+                                   texture->mUnk_08, (u16) texture->mVramKey * 0x8);
+    palette = gChargePointGraphics.mUnk_08;
+    AddCommandListTexPalette(&writer, (u16) palette->mVramKey * 0x8, palette->mFormat);
+    AddCommandListBegin(&writer, 1);
+    AddCommandListColor(&writer, 0x7fff);
+    AddCommandListTexCoord(&writer, 0, 0);
+    AddCommandListVertex(&writer, -8, -8, 0);
+    AddCommandListTexCoord(&writer, 0, 0x10000);
+    AddCommandListVertexXy(&writer, -8, 8);
+    AddCommandListTexCoord(&writer, 0x10000, 0x10000);
+    AddCommandListVertexXy(&writer, 8, 8);
+    AddCommandListTexCoord(&writer, 0x10000, 0);
+    AddCommandListVertexXy(&writer, 8, -8);
+    AddCommandListEnd(&writer);
+    listLength = FinishCommandList(&writer);
+    gChargePointGraphics.mUnk_00 = listLength;
+    DC_StoreRange(gChargePointCommandList, listLength);
 }
 
-void func_ov003_020e6be4(void) {
-    CTexture *v1;
-    struct TexturePalette *v2;
+void ReleaseChargePointGraphics(void) {
+    CTexture *texture;
+    struct TexturePalette *palette;
 
-    v1 = data_ov003_0211e57c.mUnk_04;
-    if (v1 != 0) {
-        gTexturePool.DeleteTexture(v1);
-        data_ov003_0211e5bc.Unload();
-        data_ov003_0211e57c.mUnk_04 = 0;
+    texture = gChargePointGraphics.mUnk_04;
+    if (texture != NULL) {
+        gTexturePool.DeleteTexture(texture);
+        gChargePointNcgr.Unload();
+        gChargePointGraphics.mUnk_04 = NULL;
     }
-    v2 = data_ov003_0211e57c.mUnk_08;
-    if (v2 == 0) {
+    palette = gChargePointGraphics.mUnk_08;
+    if (palette == NULL) {
         return;
     }
-    gPalettePool.DeletePalette(v2);
-    data_ov003_0211e5a0.Unload();
-    data_ov003_0211e57c.mUnk_08 = 0;
+    gPalettePool.DeletePalette(palette);
+    gChargePointNclr.Unload();
+    gChargePointGraphics.mUnk_08 = NULL;
 }

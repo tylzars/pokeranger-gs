@@ -161,11 +161,11 @@ void CCommuCaptureContext::func_ov003_020fedd4() {
 }
 
 void CCommuCaptureContext::SetupCapture() {
-    func_ov003_020fee4c(GetParentInfo(), 1);
+    func_ov003_020fee4c(GetParentInfo(), TRUE);
 }
 
 void CCommuCaptureContext::SetupAsJoiner() {
-    func_ov003_020fee4c(GetParentInfo(), 0);
+    func_ov003_020fee4c(GetParentInfo(), FALSE);
 }
 
 void CCommuCaptureContext::func_ov003_020fee4c(struct CaptureParentSnapshot *a1, s32 a2) {
@@ -175,7 +175,7 @@ void CCommuCaptureContext::func_ov003_020fee4c(struct CaptureParentSnapshot *a1,
     CCapturePokemonState *v5;
 
     LoadGraphics();
-    gCapturePlayerManage->func_ov003_020e461c(a1->mPlayerCount, a2, this);
+    gCapturePlayerManage->Init(a1->mPlayerCount, a2, this);
     for (v1 = 0; v1 < 4; v1++) {
         LoadPlayer(this, v1);
     }
@@ -226,7 +226,7 @@ void CCommuCaptureContext::Update(s32 a1) {
         BOOL d;
         u8 *p = (u8 *) &gCommuData.mCapturePlayers[0].mUnk_08.mUnk_08;
         for (s32 i = 0; i < 4; i++, p += sizeof(struct Unk020b9404)) {
-            if (gCapturePlayerManage->mUnk_00[i]->mKind == 1) {
+            if (gCapturePlayerManage->mPlayers[i]->mKind == 1) {
                 u8 b[16];
                 u8 c = a->mPointCounts[a->mReadIndex];
 
@@ -239,7 +239,7 @@ void CCommuCaptureContext::Update(s32 a1) {
                     b[1] = 0xff;
                     c = 1;
                 }
-                func_ov003_020e4824(gCapturePlayerManage->mUnk_00, i, (struct UnkU8x2 *) b, c);
+                SetTouchPoint(gCapturePlayerManage->mPlayers, i, (struct UnkU8x2 *) b, c);
                 if (mUnk_208 != NULL) {
                     for (s32 j = 0; j < c * 2; j++) {
                         mUnk_208->mUnk_04[j] = b[j];
@@ -286,7 +286,7 @@ void CCommuCaptureContext::Update(s32 a1) {
                 if (d) {
                     func_ov003_020fefb4_inline(this);
                     func_ov003_020fefb4_inline(this);
-                    func_ov003_020e4824(gCapturePlayerManage->mUnk_00, i, (struct UnkU8x2 *) (p + 4), p[3]);
+                    SetTouchPoint(gCapturePlayerManage->mPlayers, i, (struct UnkU8x2 *) (p + 4), p[3]);
                 }
             }
         }
@@ -486,12 +486,12 @@ void CCommuCaptureContext::Draw() {
 void CCommuCaptureContext::InitManagers() {
     s32 v2;
 
-    gCapturePlayerManage = &data_ov003_0211e558;
+    gCapturePlayerManage = &gCapturePlayerManageObject;
     gCapturePokemonManage = &data_ov003_02122174;
     gCapturePokemonSkillManage = &data_ov003_021222c0;
     gCaptureCommandManage = &data_ov003_02122ae0;
     for (v2 = 0; v2 < 4; v2++) {
-        gCapturePlayerManage->func_ov003_020e4614(v2, new CCommuCapturePlayer);
+        gCapturePlayerManage->SetPlayer(v2, new CCommuCapturePlayer);
     }
     mIsCommu = TRUE;
     gCurrentCaptureContext = (this);
@@ -566,14 +566,14 @@ class CCommuDataManager *func_ov003_020ffa44(CCaptureContext *a0) {
 }
 
 s32 CCommuCaptureContext::IsHostInCapture() {
-    Unkov003_020e45d8 *v1;
+    CapturePlayerManage *v1;
     s32 v2;
 
     v1 = gCapturePlayerManage;
     if (!v1) {
         return 1;
     }
-    v2 = v1->mUnk_1c;
+    v2 = v1->mHostPlayerIndex;
     if (v2 == 0xff) {
         return 0;
     }
@@ -581,38 +581,38 @@ s32 CCommuCaptureContext::IsHostInCapture() {
 }
 
 s32 CCommuCaptureContext::IsHostCapturing() {
-    Unkov003_020e45d8 *v1;
+    CapturePlayerManage *v1;
     s32 v2;
 
     v1 = gCapturePlayerManage;
     if (!v1) {
         return 0;
     }
-    v2 = v1->mUnk_1c;
+    v2 = v1->mHostPlayerIndex;
     if (v2 == 0xff) {
         return 0;
     }
     if ((func_ov003_020ffa44(this))->GetPlayerCommandGroup(v2) == 3 &&
-        GetPlayerCommandId(gCapturePlayerManage->mUnk_1c) == 5) {
+        GetPlayerCommandId(gCapturePlayerManage->mHostPlayerIndex) == 5) {
         return 1;
     }
     return 0;
 }
 
 s32 CCommuCaptureContext::IsHostAddingPlayer() {
-    Unkov003_020e45d8 *v1;
+    CapturePlayerManage *v1;
     s32 v2;
 
     v1 = gCapturePlayerManage;
     if (!v1) {
         return 0;
     }
-    v2 = v1->mUnk_1c;
+    v2 = v1->mHostPlayerIndex;
     if (v2 == 0xff) {
         return 0;
     }
     if ((func_ov003_020ffa44(this))->GetPlayerCommandGroup(v2) == 3 &&
-        (u32) (GetPlayerCommandId(gCapturePlayerManage->mUnk_1c) - 6) <= 1) {
+        (u32) (GetPlayerCommandId(gCapturePlayerManage->mHostPlayerIndex) - 6) <= 1) {
         return 1;
     }
     return 0;

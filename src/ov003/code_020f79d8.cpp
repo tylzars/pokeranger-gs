@@ -191,7 +191,7 @@ void Unkov003_020f7d70::func_ov003_020f7d70() {
     for (v1 = 0; v1 < 6; v1++) {
         v2 = mUnk_18[v1];
         if (v2 != 0) {
-            data_ov003_021222c0.func_ov003_020f8478(v2);
+            data_ov003_021222c0.FreeSkill(v2);
             mUnk_18[v1] = 0;
         }
     }
@@ -268,10 +268,10 @@ void Unkov003_020f7d70::func_ov003_020f7efc(s32 a1, u16 a2, s32 a3) {
 
     v1 = mUnk_18[a1];
     if (v1) {
-        data_ov003_021222c0.func_ov003_020f8478(v1);
+        data_ov003_021222c0.FreeSkill(v1);
         mUnk_18[a1] = 0;
     }
-    mUnk_18[a1] = data_ov003_021222c0.func_ov003_020f8424();
+    mUnk_18[a1] = data_ov003_021222c0.AllocSkill();
     mUnk_00[a1] = a2;
     v2 = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
     if (a3 != 0) {
@@ -295,7 +295,7 @@ void Unkov003_020f7d70::func_ov003_020f7fe8() {
         v2 = mUnk_18[v1];
         if (v2) {
             v2->DeleteSkillFiles();
-            data_ov003_021222c0.func_ov003_020f8478(mUnk_18[v1]);
+            data_ov003_021222c0.FreeSkill(mUnk_18[v1]);
             mUnk_18[v1] = 0;
         }
     }

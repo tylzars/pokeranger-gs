@@ -70,19 +70,19 @@ CCaptureResultState::CCaptureResultState() {}
 
 void CCaptureResultState::Init(CCaptureContext *a1) {
     s32 v1;
-    Unkov003_020e45d8 *v2;
+    CapturePlayerManage *v2;
     CCapturePlayer *v3;
     COBJText *v4;
 
     a1->ResetCapture();
-    gCapturePokemonSkillManage->func_ov003_020f84e0();
+    gCapturePokemonSkillManage->StopSkills();
     gBinaryFileLoadManage->SetAsync(1, "CaptureResultState.cpp", 0x72, __FUNCTION__);
     a1->InitResultBG();
     a1->mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_RESULT);
     v1 = 0;
     v2 = (gCapturePlayerManage);
     while (TRUE) {
-        v3 = (v2->mUnk_00[v1]);
+        v3 = (v2->mPlayers[v1]);
         if (!v3 || v3->mKind != 1) {
             v1++;
             if (v1 < 4) {

@@ -149,11 +149,11 @@ s32 func_ov003_020fe2a4(void) {
 }
 
 static inline CCapturePlayer *Unk020fe2b8_Find(void) {
-    Unkov003_020e45d8 *v1 = gCapturePlayerManage;
+    CapturePlayerManage *v1 = gCapturePlayerManage;
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        CCapturePlayer *v = v1->mUnk_00[i];
+        CCapturePlayer *v = v1->mPlayers[i];
         if (v && v->mKind == 1) {
             return v;
         }
@@ -183,12 +183,12 @@ s32 func_ov003_020fe354(s32 *a0) {
 s32 func_ov003_020fe370(void) {
     CCapturePlayer *v3;
     s32 v1;
-    Unkov003_020e45d8 *v2;
+    CapturePlayerManage *v2;
 
     v1 = 0;
     v2 = gCapturePlayerManage;
     while (TRUE) {
-        v3 = v2->mUnk_00[v1];
+        v3 = v2->mPlayers[v1];
         if (!v3 || v3->mKind != 1) {
             v1++;
             if (v1 < 4) {
@@ -284,7 +284,7 @@ void CCommuCaptureScene::func_ov003_020fe590() {
     func_ov003_020feb84();
     fp = func_ov003_020fe6a8;
     v3 = (fp(func_ov003_020feb84()->GetAid())->mArg >> 8) & 0xff;
-    if (gCapturePlayerManage->mUnk_14 != 0) {
+    if (gCapturePlayerManage->mIsHost != 0) {
         v5 = func_ov003_020feb84()->GetAid();
     } else {
         func_ov003_020feb84();
@@ -398,7 +398,7 @@ s32 CCommuCaptureScene::Update() {
     }
     gCaptureCommandManage->StorePokemonRecords();
     func_ov003_020fe590();
-    if (gCapturePlayerManage->mUnk_14 != 0) {
+    if (gCapturePlayerManage->mIsHost != 0) {
         func_ov003_020fe6bc();
     } else {
         func_ov003_020fe76c();

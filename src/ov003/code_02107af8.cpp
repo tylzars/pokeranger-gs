@@ -121,12 +121,12 @@ void CSkyCaptureAfterState::func_v0(CStaffrollContext *param_1) {
     param_1->mUnk_18.mUnk_2b0 = save->mRecordUpdate.mUnk_06;
     param_1->mUnk_18.mUnk_2ac = save->mRecordUpdate.mUnk_05;
     param_1->mUnk_18.func_ov003_0210d978(0);
-    func_ov003_02107e10()->func_ov003_020f84e0();
+    func_ov003_02107e10()->StopSkills();
     mUnk_04 = 0;
     mUnk_08 = 0;
 }
 
-struct Unkov003_0211e228 *func_ov003_02107e10(void) {
+struct CapturePokemonSkillManage *func_ov003_02107e10(void) {
     return gCapturePokemonSkillManage;
 }
 

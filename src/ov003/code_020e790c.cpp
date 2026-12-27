@@ -67,28 +67,28 @@ void CCaptureDeltaLine::func_v3(IDrawableListener *a1) {
 
     v1 = 2;
     v2 = 2;
-    if (mUnk_24 == 1) {
+    if (mIsClosed == TRUE) {
         v1 = 4;
         v2 = 3;
     }
-    v3 = func_ov003_020e7934_inline(mUnk_28, 0);
-    v4 = mUnk_28->mUnk_18;
+    v3 = func_ov003_020e7934_inline(mActorData, 0);
+    v4 = mActorData->mUnk_18;
     reg_G3_TEXIMAGE_PARAM = (u16) v3->mUnk_0c & -0xe0000001 | (v3->mUnk_04 << 0x1a) | 0x1200000 | 0x20000000;
     func_ov003_020e7934_inline2((u16) v4->mY * 8 + (v2 << 5), v4->mX);
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     G3_Begin(1);
     G3_Color(0x7fff);
-    v7 = mUnk_1c * v1;
-    v6 = mUnk_20 * v1;
+    v7 = mSin * v1;
+    v6 = mCos * v1;
     reg_G3_TEXCOORD = 0;
-    G3_Vtx(mUnk_0c.mX + v7 >> 0xc, mUnk_0c.mY - v6 >> 0xc, 0);
+    G3_Vtx(mStart.mX + v7 >> 0xc, mStart.mY - v6 >> 0xc, 0);
     reg_G3_TEXCOORD = 0x1f0;
-    G3_VtxXY(mUnk_0c.mX - v7 >> 0xc, mUnk_0c.mY + v6 >> 0xc);
+    G3_VtxXY(mStart.mX - v7 >> 0xc, mStart.mY + v6 >> 0xc);
     reg_G3_TEXCOORD = 0x1f001f0;
-    G3_VtxXY(mUnk_14 - v7 >> 0xc, mUnk_18 + v6 >> 0xc);
+    G3_VtxXY(mEndX - v7 >> 0xc, mEndY + v6 >> 0xc);
     reg_G3_TEXCOORD = 0x1f00000;
-    G3_VtxXY(mUnk_14 + v7 >> 0xc, mUnk_18 - v6 >> 0xc);
+    G3_VtxXY(mEndX + v7 >> 0xc, mEndY - v6 >> 0xc);
     G3_End();
     if (!a1) {
         return;
@@ -96,19 +96,19 @@ void CCaptureDeltaLine::func_v3(IDrawableListener *a1) {
     a1->OnDrawDone();
 }
 
-s32 CCaptureDeltaLine::func_ov003_020e7b3c(Vec2 *a1, Vec2 *a2) {
+s32 CCaptureDeltaLine::SetEnds(Vec2 *a1, Vec2 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    mUnk_0c.mX = a1->mX;
-    mUnk_0c.mY = a1->mY;
-    mUnk_14 = a2->mX;
+    mStart.mX = a1->mX;
+    mStart.mY = a1->mY;
+    mEndX = a2->mX;
     v1 = a2->mY;
-    mUnk_18 = v1;
-    v2 = FX_Atan2Idx(v1 - mUnk_0c.mY, mUnk_14 - mUnk_0c.mX) >> 4 << 1;
-    mUnk_1c = FX_SinCosTable_[v2];
-    mUnk_20 = v3 = FX_SinCosTable_[v2 + 1];
+    mEndY = v1;
+    v2 = FX_Atan2Idx(v1 - mStart.mY, mEndX - mStart.mX) >> 4 << 1;
+    mSin = FX_SinCosTable_[v2];
+    mCos = v3 = FX_SinCosTable_[v2 + 1];
     return v3;
 }
 
@@ -408,7 +408,7 @@ void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
         return;
     }
     CCaptureDeltaLine *v2 = mUnk_1c;
-    v3 = gCapturePlayerManage->mUnk_00;
+    v3 = gCapturePlayerManage->mPlayers;
     v4 = 0;
     do {
         v6 = v3[v4];
@@ -422,8 +422,8 @@ void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
                         mUnk_13c[v4].mY = sp0.mY;
                     }
                 } else if (v8 == 3) {
-                    mUnk_13c[v4].mX = v2->mUnk_0c.mX;
-                    mUnk_13c[v4].mY = v2->mUnk_0c.mY;
+                    mUnk_13c[v4].mX = v2->mStart.mX;
+                    mUnk_13c[v4].mY = v2->mStart.mY;
                 }
             }
         }
@@ -477,7 +477,7 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
     u32 v2 = v1[a2];
     s32 v3 = 0;
     s32 v4;
-    struct Unkov003_020e45d8 *v6;
+    struct CapturePlayerManage *v6;
     CCapturePlayer *v7;
     Vec2 sp8;
     struct Vec2 sp0;
@@ -512,18 +512,18 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
         }
     }
     v6 = gCapturePlayerManage;
-    v6->mUnk_00[a1]->mStylerLine.GetFirstPoint(&sp8);
-    v7 = v6->mUnk_00[a2];
+    v6->mPlayers[a1]->mStylerLine.GetFirstPoint(&sp8);
+    v7 = v6->mPlayers[a2];
     if (v7->mDeltaState == 3) {
         CCaptureDeltaLine *v8 = &mUnk_1c[a2];
-        sp0.mX = v8->mUnk_0c.mX;
-        sp0.mY = v8->mUnk_0c.mY;
+        sp0.mX = v8->mStart.mX;
+        sp0.mY = v8->mStart.mY;
     } else {
         v7->mStylerLine.GetFirstPoint(&sp0);
     }
     func_ov003_020e78a0(&mUnk_1c[a1]);
-    mUnk_1c[a1].mUnk_24 = 0;
-    mUnk_1c[a1].func_ov003_020e7b3c(&sp8, &sp0);
+    mUnk_1c[a1].mIsClosed = FALSE;
+    mUnk_1c[a1].SetEnds(&sp8, &sp0);
     return v3 != 0 ? 2 : 1;
 }
 #pragma opt_propagation reset
@@ -549,9 +549,9 @@ s32 Unkov003_020e461c::func_ov003_020e8a94(s32 a1) {
     return mUnk_11[a1];
 }
 
-static inline CCapturePlayer *find020e8c3c(Unkov003_020e45d8 *v2, s32 v4) {
+static inline CCapturePlayer *find020e8c3c(CapturePlayerManage *v2, s32 v4) {
     for (s32 v5 = 0; v5 < 4; v5++) {
-        CCapturePlayer *p = v2->mUnk_00[v5];
+        CCapturePlayer *p = v2->mPlayers[v5];
         if (p && p->mKind != 0 && v4 == p->mPlayerIndex) {
             return p;
         }
@@ -559,7 +559,7 @@ static inline CCapturePlayer *find020e8c3c(Unkov003_020e45d8 *v2, s32 v4) {
     return 0;
 }
 void Unkov003_020e461c::func_ov003_020e8aa0() {
-    struct Unkov003_020e45d8 *v2 = (gCapturePlayerManage);
+    struct CapturePlayerManage *v2 = (gCapturePlayerManage);
     s32 first = mUnk_11[0] == 0xff;
     s32 total = 0;
     mUnk_18 = total;
@@ -571,8 +571,8 @@ void Unkov003_020e461c::func_ov003_020e8aa0() {
         CCapturePlayer *styler = find020e8c3c(v2, index);
         CCaptureDeltaLine *line = &mUnk_1c[index];
         func_ov003_020e78a0(&mUnk_1c[index]);
-        mUnk_1c[index].mUnk_24 = 1;
-        points[mUnk_18] = *&line->mUnk_0c;
+        mUnk_1c[index].mIsClosed = TRUE;
+        points[mUnk_18] = *&line->mStart;
         total += styler->mPower;
         index = mUnk_11[index];
         mUnk_18++;
@@ -598,7 +598,7 @@ void Unkov003_020e461c::func_ov003_020e8aa0() {
 }
 
 void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
-    struct Unkov003_020e45d8 *v2 = (gCapturePlayerManage);
+    struct CapturePlayerManage *v2 = (gCapturePlayerManage);
     s32 v9;
     s32 v3 = (a1 & 0x80) != 0 ? 4 : 3;
     s32 sp28[4];
@@ -632,8 +632,8 @@ void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
         find020e8c3c(v2, v13);
         CCaptureDeltaLine *e = &mUnk_1c[v12];
         func_ov003_020e78a0(e);
-        mUnk_1c[v12].mUnk_24 = 1;
-        e->func_ov003_020e7b3c(&mUnk_13c[v12], &mUnk_13c[v13]);
+        mUnk_1c[v12].mIsClosed = TRUE;
+        e->SetEnds(&mUnk_13c[v12], &mUnk_13c[v13]);
         Vec2 *q = sp8;
         q[v10] = mUnk_13c[v12];
         v9 += v15->mPower;
@@ -671,10 +671,10 @@ s32 Unkov003_020e461c::func_ov003_020e8eb8(Vec2 *a1) {
     v5 = mUnk_1c;
     for (; v4 < 4; v4++) {
         if ((mUnk_0b & (1 << v4)) != 0) {
-            sp8.mUnk_00.mStart.mX = v5->mUnk_0c.mX;
-            sp8.mUnk_00.mStart.mY = v5->mUnk_0c.mY;
-            sp8.mUnk_00.mEnd.mX = v5->mUnk_14;
-            sp8.mUnk_00.mEnd.mY = v5->mUnk_18;
+            sp8.mUnk_00.mStart.mX = v5->mStart.mX;
+            sp8.mUnk_00.mStart.mY = v5->mStart.mY;
+            sp8.mUnk_00.mEnd.mX = v5->mEndX;
+            sp8.mUnk_00.mEnd.mY = v5->mEndY;
             if (func_ov003_020e76a0(*a1, sp8.mUnk_00) != 0) {
                 v3++;
             }
@@ -684,19 +684,19 @@ s32 Unkov003_020e461c::func_ov003_020e8eb8(Vec2 *a1) {
     return (v3 & 1) != 0;
 }
 
-static inline CCapturePlayer *func_ov003_020e8f80_inline(Unkov003_020e45d8 *a0, s32 a1) {
-    return a0->mUnk_00[a1];
+static inline CCapturePlayer *func_ov003_020e8f80_inline(CapturePlayerManage *a0, s32 a1) {
+    return a0->mPlayers[a1];
 }
 
 s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, Vec2 *a2) {
-    struct Unkov003_020e45d8 *v1 = gCapturePlayerManage;
+    struct CapturePlayerManage *v1 = gCapturePlayerManage;
     CCapturePlayer *v2;
     CCapturePlayer *v3;
     CCaptureDeltaLine *v4;
     struct Vec2 b0;
     struct Vec2 b1;
 
-    if ((u32) func_ov003_020e4d80(v1->mUnk_00) <= 2) {
+    if ((u32) CountPlayers(v1->mPlayers) <= 2) {
         return 0xff;
     }
     v2 = func_ov003_020e8f80_inline(v1, a1);
@@ -708,19 +708,19 @@ s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, Vec2 *a2) {
                     if (mUnk_0d[a1] == 0xff && i < a1) {
                         b0.mX = v3->mTouchPos.mX << 0xc;
                         b0.mY = v3->mTouchPos.mY << 0xc;
-                        if (v2->mStylerLine.func_ov003_020e6070(&b0) != 0) {
+                        if (v2->mStylerLine.IsNearFirstChargeStart(&b0) != FALSE) {
                             continue;
                         }
                     }
-                    if (v3->mStylerLine.func_ov003_020e6070(a2) != 0) {
+                    if (v3->mStylerLine.IsNearFirstChargeStart(a2) != FALSE) {
                         return i;
                     }
                 }
             } else if (v3->mDeltaState == 3) {
                 if (a1 != mUnk_11[i] && mUnk_0d[i] == 0xff && mUnk_0d[a1] != 0xff) {
                     v4 = &mUnk_1c[i];
-                    b1.mX = a2->mX - v4->mUnk_0c.mX;
-                    b1.mY = a2->mY - v4->mUnk_0c.mY;
+                    b1.mX = a2->mX - v4->mStart.mX;
+                    b1.mY = a2->mY - v4->mStart.mY;
                     if (b1.LengthSquared() < 0x100000) {
                         return i;
                     }
@@ -772,7 +772,7 @@ void Unkov003_020e461c::func_ov003_020e9164(s32 a1, Vec2 *a2) {
         return;
     }
     v2 = &mUnk_1c[v1];
-    if (a2->mX != v2->mUnk_14 || a2->mY != v2->mUnk_18) {
+    if (a2->mX != v2->mEndX || a2->mY != v2->mEndY) {
         mUnk_0d[a1] = 0xff;
     }
 }
@@ -782,5 +782,5 @@ Vec2 *Unkov003_020e461c::func_ov003_020e91c0(u32 a1) {
         return 0;
     }
     CCaptureDeltaLine *v1 = &mUnk_1c[a1];
-    return &v1->mUnk_0c;
+    return &v1->mStart;
 }

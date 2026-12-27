@@ -106,9 +106,9 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
     gCaptureActorDataManage.Init(0x80);
     gCaptureCommandManage->Init(this);
     mUnk_564.Init(0x10);
-    gCapturePokemonSkillManage->func_ov003_020f8228(&mUnk_564);
+    gCapturePokemonSkillManage->Init(&mUnk_564);
     gCapturePokemonManage->InitActors(8);
-    gCapturePlayerManage->func_ov003_020e461c(1, 1, this);
+    gCapturePlayerManage->Init(1, TRUE, this);
     gCapturePokemonTable.Init();
     gCapturePokemonTable.Load(1);
     data_ov003_0211e658.func_ov003_020e9210();
@@ -117,9 +117,9 @@ void CSkyCaptureContext::Init(struct Unk01ff8050B **a1) {
 }
 
 void CSkyCaptureContext::Term() {
-    gCapturePlayerManage->func_ov003_020e472c();
+    gCapturePlayerManage->Release();
     gCapturePokemonManage->ReleaseActors();
-    gCapturePokemonSkillManage->func_ov003_020f82d4();
+    gCapturePokemonSkillManage->Release();
     gCapturePokemonManage->ReleaseActors();
     gCapturePokemonTable.Unload();
     gCaptureActorDataManage.Release();
@@ -150,12 +150,12 @@ void CSkyCaptureContext::Update(s32 a1) {
     }
     if ((v2 & 0x40000) != 0) {
         SendTouchPoint(a1);
-        gCapturePlayerManage->func_ov003_020e4864(a1);
+        gCapturePlayerManage->Update(a1);
     }
     if ((v2 & 0x100000) != 0) {
         v4 = gCapturePokemonManage;
         v4->UpdateActors(a1);
-        gCapturePokemonSkillManage->func_ov003_020f8378(a1);
+        gCapturePokemonSkillManage->Update(a1);
     }
     v5 = &mUnk_388;
     v5->Update(a1);
@@ -181,11 +181,11 @@ void CSkyCaptureContext::Draw() {
     s32 a = data_ov003_02123148->mUnk_222c;
 
     if (a & 0x80000) {
-        gCapturePlayerManage->func_ov003_020e4948();
+        gCapturePlayerManage->Draw();
     }
     if (a & 0x200000) {
         gCapturePokemonManage->Draw();
-        gCapturePokemonSkillManage->func_ov003_020f83a8();
+        gCapturePokemonSkillManage->Draw();
     }
     mUnk_388.Draw();
 }
@@ -216,9 +216,9 @@ void CSkyCaptureContext::func_ov003_02117150() {
 void CSkyCaptureContext::InitManagers() {
     CSkyCapturePlayer *v1;
 
-    gCapturePlayerManage = &data_ov003_0211e558;
+    gCapturePlayerManage = &gCapturePlayerManageObject;
     v1 = new CSkyCapturePlayer;
-    gCapturePlayerManage->func_ov003_020e4614(0, v1);
+    gCapturePlayerManage->SetPlayer(0, v1);
     gCapturePokemonManage = &data_ov003_02122174;
     gCapturePokemonSkillManage = &data_ov003_021222c0;
     gCaptureCommandManage = &gCaptureCommandManageObject;
@@ -275,8 +275,8 @@ void CSkyCaptureContext::func_ov003_02117388(s32 a1, s32 a2) {
 
 void CSkyCaptureContext::func_ov003_021173fc() {
     mUnk_564.DeleteAllData();
-    gCapturePokemonSkillManage->func_ov003_020f82d4();
-    gCapturePokemonSkillManage->func_ov003_020f8228(&mUnk_564);
+    gCapturePokemonSkillManage->Release();
+    gCapturePokemonSkillManage->Init(&mUnk_564);
 }
 
 void func_ov003_02117438(CSkyCaptureContext *a0) {
@@ -284,7 +284,7 @@ void func_ov003_02117438(CSkyCaptureContext *a0) {
     u16 *v3;
     s32 v4;
     CCapturePlayer *v5;
-    struct Unkov003_02117438B *v6;
+    struct CapturePlayerStats *v6;
     Vec2 *v7;
 
     gCaptureCommandManage->Init(a0);
@@ -301,20 +301,20 @@ void func_ov003_02117438(CSkyCaptureContext *a0) {
     } while (v1 < 8);
     v4 = 0;
     v2->mUnk_20 = v4;
-    v5 = gCapturePlayerManage->mUnk_00[0];
+    v5 = gCapturePlayerManage->mPlayers[0];
     v6 = &v5->mStats;
-    v6->mUnk_48 = v4;
-    v6->mUnk_4e = v4;
-    v6->mUnk_4c = v4;
-    v6->mUnk_40 = v4;
-    v6->mUnk_44 = v4;
-    v6->mUnk_4f = v4;
-    v6->mUnk_50 = v4;
-    v6->mUnk_51 = v4;
-    v6->mUnk_52 = v4;
+    v6->mTookDamage = v4;
+    v6->mHighestCombo = v4;
+    v6->mShortestLoopFrames = v4;
+    v6->mHitLoopCount = v4;
+    v6->mUnused44 = v4;
+    v6->mHighestCaptureCharge = v4;
+    v6->mUsedEffectiveAssist = v4;
+    v6->mAssistBonusState = v4;
+    v6->mHasFullTimeBonus = v4;
     do {
-        v6->mUnk_00[v4].mX = 0;
-        v7 = &v6->mUnk_00[v4];
+        v6->mCapturedPokemon[v4].mX = 0;
+        v7 = &v6->mCapturedPokemon[v4];
         v4++;
         v7->mY = 0;
     } while (v4 < 8);

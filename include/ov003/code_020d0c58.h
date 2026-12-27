@@ -141,11 +141,11 @@ struct Unkov003_020e498cY {
     /* 4 */ u8 mUnk_04[0x4];
 };
 
-extern struct Unkov003_020e45d8 data_ov003_0211e558;
+extern struct CapturePlayerManage gCapturePlayerManageObject;
 extern class CCapturePokemonManage data_ov003_02122174;
 
-struct Unkov003_020e45d8;
-struct Unkov003_020e45d8 *GetPlayerManage(void);
+struct CapturePlayerManage;
+struct CapturePlayerManage *GetPlayerManage(void);
 BOOL IsCaptureHost(void);
 s32 GetCapturePlayerCount(void);
 s32 GetCapturePokemonCount(void);

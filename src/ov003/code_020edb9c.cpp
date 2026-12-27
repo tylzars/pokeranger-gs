@@ -107,7 +107,7 @@ void CCapturePokemon::func_v26() {
     mUnk_23e = 0;
     mUnk_241 = 0;
     mUnk_244 = 0;
-    mUnk_2c38 = data_ov003_021222c0.func_ov003_020f83d0();
+    mUnk_2c38 = data_ov003_021222c0.AllocSkillSet();
     v1 = mUnk_250;
     v2 = 0;
     do {
@@ -1071,7 +1071,7 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
     CActor *v5;
     CCaptureContext *v6;
     s32 v7;
-    struct Unkov003_020e45d8 *v8;
+    struct CapturePlayerManage *v8;
     CCapturePlayer *v9;
     CActor *v10;
 
@@ -1102,7 +1102,7 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
         }
         v8 = gCapturePlayerManage;
         for (v7 = 0; v7 < 4; v7++) {
-            v9 = v8->mUnk_00[v7];
+            v9 = v8->mPlayers[v7];
             if (v9 && v9->mKind == 1) {
                 return;
             }
@@ -1345,7 +1345,7 @@ void CCapturePokemon::func_ov003_020f1c34() {
 
 static inline CCapturePlayer *func_ov003_020f1d14_inline() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *a = gCapturePlayerManage->mUnk_00[i];
+        CCapturePlayer *a = gCapturePlayerManage->mPlayers[i];
 
         if (a != NULL && a->mKind == 1) {
             return a;

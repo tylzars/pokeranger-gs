@@ -89,7 +89,7 @@ void CCaptureCheckReleaseState::Init(CCaptureContext *p1) {
     gSaveData.SetSceneArg(1, -0x100);
     gSaveData.SetSceneArg(2, 3);
     p1->mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_PARTY);
-    gCapturePokemonSkillManage->func_ov003_020f833c();
+    gCapturePokemonSkillManage->ClearSkillSets();
     gCaptureBeforeEventActorDataManage.Release();
     gCapturePokemonSkillActorDataManage.Release();
     v1 = &mUnk_1c;
@@ -128,7 +128,7 @@ CCaptureCheckReleaseState data_ov003_021227ac;
 
 static inline CCapturePlayer *func_ov003_020fc174_inline() {
     for (s32 i = 0; i < 4; i++) {
-        CCapturePlayer *a = gCapturePlayerManage->mUnk_00[i];
+        CCapturePlayer *a = gCapturePlayerManage->mPlayers[i];
 
         if (a != NULL && a->mKind != 0 && a->mPlayerIndex == 0) {
             return a;
@@ -264,7 +264,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
     CActor *v23;
     CPlayerGauge *v24;
 
-    v1 = gCapturePlayerManage->mUnk_00;
+    v1 = gCapturePlayerManage->mPlayers;
     v2 = 0;
     while (TRUE) {
         v3 = v1[v2];

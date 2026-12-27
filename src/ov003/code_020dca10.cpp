@@ -124,7 +124,7 @@ BOOL CCapturePichuSupportBigIcon::ShouldSink() {
     CCapturePlayer *player;
     s32 isDrawing __attribute__((aligned(4)));
 
-    player = GetPlayerManage()->mUnk_00[0];
+    player = GetPlayerManage()->mPlayers[0];
     isDrawing = player->mStylerLine.CLineBase::mUnk_08 != 0;
     if (isDrawing != 0 || (player->mAssistState == CAPTURE_ASSIST_NONE) == FALSE ||
         gPlayerGauge->mState != PLAYER_GAUGE_STATE_SHOWN) {

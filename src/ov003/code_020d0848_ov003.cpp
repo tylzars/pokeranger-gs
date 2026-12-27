@@ -230,7 +230,7 @@ void CCaptureCommandManage::HandleLinePairs() {
     if (mContext->mState != CAPTURE_STATE_NORMAL) {
         return;
     }
-    CCapturePlayer **c = GetPlayerManage()->mUnk_00;
+    CCapturePlayer **c = GetPlayerManage()->mPlayers;
     CCapturePlayer *d = HandleLinePairs_inline(c);
     u8 f = mPendingTarget;
     u8 e = d->mPlayerIndex;
@@ -263,7 +263,7 @@ void CCaptureCommandManage::HandleLinePairs() {
     HandleLinePairs_inline4(this, e, r, s, p, q, n, o);
 }
 
-struct Unkov003_020e45d8 *GetPlayerManage(void) {
+struct CapturePlayerManage *GetPlayerManage(void) {
     return gCapturePlayerManage;
 }
 
@@ -277,7 +277,7 @@ void CCaptureCommandManage::ApplyPlayerRecords() {
     if (!mContext) {
         return;
     }
-    players = GetPlayerManage()->mUnk_00;
+    players = GetPlayerManage()->mPlayers;
     if (mContext->mState == CAPTURE_STATE_WIN) {
         return;
     }
@@ -360,7 +360,7 @@ BOOL CCaptureCommandManage::IsPlayerCommandTaken(s32 playerIndex) {
     CCapturePlayer **players;
     s32 serial;
 
-    players = GetPlayerManage()->mUnk_00;
+    players = GetPlayerManage()->mPlayers;
     if (players) {
         if (players[playerIndex] &&
             ((serial = mPlayerRecords[playerIndex].mSerialBits & 7) == players[playerIndex]->mCommandSerial ||
@@ -551,7 +551,7 @@ void CCaptureCommandManage::DispatchCommand(void *message, s32 flag) {
         return;
     }
     if (commandId < 0xc0) {
-        func_ov003_020e498c(GetPlayerManage()->mUnk_00, (struct Unkov003_020e498cY *) message, flag);
+        ExecPlayerCommand(GetPlayerManage()->mPlayers, (struct Unkov003_020e498cY *) message, flag);
         return;
     }
     mContext->HandleCommand((struct CaptureCommand *) message);

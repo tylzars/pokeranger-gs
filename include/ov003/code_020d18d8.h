@@ -43,82 +43,86 @@ class CCaptureContext;
 struct CapturePichuSupportControl;
 class CCapturePlayer;
 struct Unkov003_020ea56cV;
-struct UnkStruct_020dce30;
+struct CaptureStylerPoint;
 class CCapturePlayer;
 struct PokeAssistData;
 struct Unkov003_020eb7c4;
-struct Unkov003_02117438B;
+struct CapturePlayerStats;
 struct CaptureParentSnapshot;
 class CCaptureCommandManage;
-struct Unkov003_0211e228;
-struct Unkov003_020e45d8;
+struct CapturePokemonSkillManage;
+struct CapturePlayerManage;
 class CCaptureActorDataManage;
 
-enum Unkov003_020d2a64E { UNKOV003_020D2A64E_0 };
+enum CapturePlayerIndex { CAPTURE_PLAYER_INDEX_FIRST };
 
-struct Unkov003_02117438B {
-    /* 00 */ struct Vec2 mUnk_00[8];
-    /* 40 */ u32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ u16 mUnk_4c;
-    /* 4e */ u8 mUnk_4e;
-    /* 4f */ u8 mUnk_4f;
-    /* 50 */ u8 mUnk_50;
-    /* 51 */ u8 mUnk_51;
-    /* 52 */ u8 mUnk_52;
+// CapturePlayerStats.mAssistBonusState
+#define CAPTURE_ASSIST_BONUS_NONE 0
+#define CAPTURE_ASSIST_BONUS_POSSIBLE 1
+#define CAPTURE_ASSIST_BONUS_EARNED 2
+struct CapturePlayerStats {
+    /* 00 */ struct Vec2 mCapturedPokemon[8];
+    /* 40 */ u32 mHitLoopCount;
+    /* 44 */ s32 mUnused44;
+    /* 48 */ BOOL mTookDamage;
+    /* 4c */ u16 mShortestLoopFrames;
+    /* 4e */ u8 mHighestCombo;
+    /* 4f */ u8 mHighestCaptureCharge;
+    /* 50 */ u8 mUsedEffectiveAssist;
+    /* 51 */ u8 mAssistBonusState;
+    /* 52 */ u8 mHasFullTimeBonus;
     /* 53 */ u8 pad_53[0x1];
 };
 
-struct Unkov003_0211e228 {
-    Unkov003_0211e228();
-    ~Unkov003_0211e228();
-    void func_ov003_020f8228(class CActorDataManage *a1);
-    void func_ov003_020f82d4();
-    void func_ov003_020f833c();
-    void func_ov003_020f8378(s32 a1);
-    void func_ov003_020f83a8();
-    struct Unkov003_020f7d70 *func_ov003_020f83d0();
-    class CCapturePokemonSkill *func_ov003_020f8424();
-    void func_ov003_020f8478(class CPokemonSkill *a1);
-    void func_ov003_020f84e0();
+struct CapturePokemonSkillManage {
+    CapturePokemonSkillManage();
+    ~CapturePokemonSkillManage();
+    void Init(class CActorDataManage *a1);
+    void Release();
+    void ClearSkillSets();
+    void Update(s32 a1);
+    void Draw();
+    struct Unkov003_020f7d70 *AllocSkillSet();
+    class CCapturePokemonSkill *AllocSkill();
+    void FreeSkill(class CPokemonSkill *a1);
+    void StopSkills();
 
-    /* 000 */ struct Unkov003_020f7d70 mUnk_00[8];
-    /* 1c0 */ class CCapturePokemonSkill *mUnk_1c0;
-    /* 1c4 */ s32 mUnk_1c4;
-    /* 1c8 */ u8 mUnk_1c8;
+    /* 000 */ struct Unkov003_020f7d70 mSkillSets[8];
+    /* 1c0 */ class CCapturePokemonSkill *mSkills;
+    /* 1c4 */ s32 mUsedSkillMask;
+    /* 1c8 */ u8 mSkillCount;
     /* 1c9 */ u8 pad_1c9[0x3];
 };
 
-struct Unkov003_020e45d8 {
-    s32 func_ov003_020e4d48(struct Vec2 *a1);
-    Unkov003_020e45d8();
-    ~Unkov003_020e45d8();
-    s32 func_ov003_020e4d58();
-    s32 func_ov003_020e4d6c();
-    void func_ov003_020e4864(s32 a1);
-    void func_ov003_020e4948();
-    void func_ov003_020e4a34();
-    void func_ov003_020e4a60();
-    void func_ov003_020e4a8c();
-    void func_ov003_020e4abc();
-    void func_ov003_020e4cb0();
-    s32 func_ov003_020e4aec();
-    void func_ov003_020e4cf4(s32 a1);
-    s32 func_ov003_020e4db0();
-    s32 func_ov003_020e4e3c();
-    void func_ov003_020e4614(s32 a1, CCapturePlayer *a2);
-    void func_ov003_020e461c(s32 a1, s32 a2, class CCaptureContext *a3);
-    void func_ov003_020e472c();
-    void func_ov003_020e47c0();
-    /* 000 */ CCapturePlayer *mUnk_00[4];
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u16 mUnk_18;
-    /* 01a */ u16 mUnk_1a;
-    /* 01c */ u8 mUnk_1c;
+struct CapturePlayerManage {
+    s32 IsPointInDelta(struct Vec2 *a1);
+    CapturePlayerManage();
+    ~CapturePlayerManage();
+    BOOL IsChargeAllowed();
+    BOOL IsLineAllowed();
+    void Update(s32 a1);
+    void Draw();
+    void StopPichuSupport();
+    void StopPichuSupportTwin();
+    void DisablePichuSupport();
+    void ResumePichuSupport();
+    void CloseDeltaAndHit();
+    BOOL FindLinePairs();
+    void StartDelta(s32 a1);
+    s32 PickDrawingPlayer();
+    s32 PickAssistingPlayer();
+    void SetPlayer(s32 a1, CCapturePlayer *a2);
+    void Init(s32 a1, s32 a2, class CCaptureContext *a3);
+    void Release();
+    void Reset();
+    /* 000 */ CCapturePlayer *mPlayers[4];
+    /* 010 */ s32 mPlayerCount;
+    /* 014 */ BOOL mIsHost;
+    /* 018 */ u16 mLineBlockTimer;
+    /* 01a */ u16 mChargeBlockTimer;
+    /* 01c */ u8 mHostPlayerIndex;
     /* 01d */ u8 pad_1d[0x3];
-    /* 020 */ struct Unkov003_020e461c *mUnk_20;
+    /* 020 */ struct Unkov003_020e461c *mDeltaManage;
 };
 
 extern struct CaptureParentSnapshot gCaptureParentSnapshot;
@@ -141,34 +145,38 @@ struct Unk02057ec8D;
 struct Unk02057ec8E;
 struct LineSegment;
 struct Unkov003_020e7934C;
-struct Unkov003_0211e228;
+struct CapturePokemonSkillManage;
 
 struct Vec2;
+// CCaptureCircle.mLinkKind
+#define CAPTURE_LOOP_LINK_NONE 0
+#define CAPTURE_LOOP_LINK_LINKED 1
+#define CAPTURE_LOOP_LINK_SHARED 2
 class CCaptureCircle : public CDrawable {
 public:
-    s32 func_ov003_020e7380(struct Vec2 *a1);
+    BOOL ContainsPoint(struct Vec2 *a1);
     CCaptureCircle();
     virtual ~CCaptureCircle();
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    void func_ov003_020e725c(s32 a1);
-    void func_ov003_020e72c4();
-    void func_ov003_020e7300();
-    void func_ov003_020e7448();
+    void Alloc(s32 a1);
+    void Release();
+    void ComputeBounds();
+    void AddToRenderer();
 
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ struct LineSegment *mUnk_10;
-    /* 14 */ struct Vec2 *mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
+    /* 0c */ s32 mCapacity;
+    /* 10 */ struct LineSegment *mSegments;
+    /* 14 */ struct Vec2 *mSegmentSinCos;
+    /* 18 */ u32 mSegmentCount;
+    /* 1c */ u8 mLinkKind;
     /* 1d */ u8 pad_1d[0x3];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u16 mUnk_38;
+    /* 20 */ s32 mPolygonId;
+    /* 24 */ s32 mAlpha;
+    /* 28 */ s32 mBoundsLeft;
+    /* 2c */ s32 mBoundsTop;
+    /* 30 */ s32 mBoundsWidth;
+    /* 34 */ s32 mBoundsHeight;
+    /* 38 */ u16 mColor;
     /* 3a */ u8 pad_3a[0x2];
 };
 
@@ -178,17 +186,17 @@ public:
     virtual ~CCaptureDeltaLine() {}
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    s32 func_ov003_020e7b3c(Vec2 *a1, Vec2 *a2);
-    void func_ov003_020e78b8();
-    void func_ov003_020e78c8();
+    s32 SetEnds(Vec2 *a1, Vec2 *a2);
+    void Clear();
+    void FindActorData();
 
-    /* 0c */ struct Vec2 mUnk_0c;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ struct Unkov003_020e7934C *mUnk_28;
+    /* 0c */ struct Vec2 mStart;
+    /* 14 */ s32 mEndX;
+    /* 18 */ s32 mEndY;
+    /* 1c */ s32 mSin;
+    /* 20 */ s32 mCos;
+    /* 24 */ BOOL mIsClosed;
+    /* 28 */ struct Unkov003_020e7934C *mActorData;
 };
 
 struct Unkov003_020d32dcZ {
@@ -200,7 +208,7 @@ struct Unkov003_020d32dcZ {
 
 extern CCaptureBG gCaptureBG;
 extern class CCaptureCommandManage gCaptureCommandManageObject;
-extern struct Unkov003_0211e228 data_ov003_021222c0;
+extern struct CapturePokemonSkillManage data_ov003_021222c0;
 
 void LoadPlayer(void *context, s32 playerIndex);
 
@@ -209,7 +217,7 @@ void LoadPlayer(void *context, s32 playerIndex);
 struct CaptureCommand;
 class CCaptureContext;
 class CCaptureContext;
-struct Unkov003_020e45d8;
+struct CapturePlayerManage;
 
 class CCaptureActorDataManage : public CActorDataManage {
 public:

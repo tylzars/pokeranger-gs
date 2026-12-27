@@ -21,65 +21,66 @@
 #include "ov003/code_020e3874.h"
 #include "ov003/code_020dd640.h"
 
-s32 CCapturePlayer::ExecCircleCommand(union Unkov003_020e3874 *a1) {
-    CCapturePlayer *p = this;
-    u8 *args = a1->mUnk_00_3;
-    s32 v1;
-    s32 v3;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    class CCaptureCommandManage *v8;
-    CCapturePokemon *v9;
-    s32 v10;
-    s32 v11;
-    ActorIterator spc;
+s32 CCapturePlayer::ExecCircleCommand(union Unkov003_020e3874 *command) {
+    CCapturePlayer *self = this;
+    u8 *args = command->mUnk_00_3;
+    s32 packed;
+    s32 hitKind;
+    s32 otherIndex;
+    s32 otherBit;
+    s32 index;
+    s32 comboCount;
+    s32 newComboCount;
+    class CCaptureCommandManage *commands;
+    CCapturePokemon *pokemon;
+    s32 objectId;
+    s32 damage;
+    ActorIterator iterator;
 
-    v1 = args[0];
-    v2 = -1;
-    v3 = v1 & 0xf;
-    if ((u32) (v3 - 1) <= 1) {
-        v4 = v1 >> 4;
-        for (v5 = 0; v5 < 4; v5++) {
-            if (v4 == 1 << v5) {
-                v2 = v5;
+    packed = args[0];
+    otherIndex = -1;
+    hitKind = packed & 0xf;
+    if ((u32) (hitKind - 1) <= 1) {
+        otherBit = packed >> 4;
+        for (index = 0; index < 4; index++) {
+            if (otherBit == 1 << index) {
+                otherIndex = index;
                 break;
             }
         }
     }
     if (args[2] == 0) {
-        return 0;
+        return FALSE;
     }
-    if (p->mContext->IsSinglePlay() != 0) {
-        v6 = p->mComboCount;
-        this->SetComboCount((u16) (v6 + 1));
-        v7 = p->mComboCount;
-        if (v6 < 0x63) {
-            p->mComboCounter->ShowCount(v7, FALSE);
+    if (self->mContext->IsSinglePlay() != 0) {
+        comboCount = self->mComboCount;
+        this->SetComboCount((u16) (comboCount + 1));
+        newComboCount = self->mComboCount;
+        if (comboCount < 0x63) {
+            self->mComboCounter->ShowCount(newComboCount, FALSE);
         }
     }
-    if (IsCaptureHost() == 0) {
-        return 0;
+    if (IsCaptureHost() == FALSE) {
+        return FALSE;
     }
-    v8 = gCaptureCommandManage;
-    spc.Init(gCapturePokemonManage);
-    v9 = CCapturePokemonManage::Next(&spc);
-    if (v9 != 0) {
+    commands = gCaptureCommandManage;
+    iterator.Init(gCapturePokemonManage);
+    pokemon = CCapturePokemonManage::Next(&iterator);
+    if (pokemon != NULL) {
         do {
-            v10 = v9->mUnk_08 & 0xff;
-            if ((args[2] & (1 << v10)) != 0) {
-                v11 = ComputeCircleDamage(v9, v3, v2);
+            objectId = pokemon->mUnk_08 & 0xff;
+            if ((args[2] & (1 << objectId)) != 0) {
+                damage = ComputeCircleDamage(pokemon, hitKind, otherIndex);
                 if (args[1] != 0) {
-                    v11 = (s16) v11 * 0x1334 << 4 >> 0x10;
+                    damage = (s16) damage * 0x1334 << 4 >> 0x10;
                 }
-                v8->StoreLineHit(v10, 1, v11, 0, p->mComboCount & 0xff, p->mStylerLine.mUnk_48);
+                commands->StoreLineHit(objectId, 1, damage, 0, self->mComboCount & 0xff,
+                                       self->mStylerLine.mChargeLevel);
             }
-            v9 = CCapturePokemonManage::Next(&spc);
-        } while (v9 != 0);
+            pokemon = CCapturePokemonManage::Next(&iterator);
+        } while (pokemon != NULL);
     }
-    return 1;
+    return TRUE;
 }
 
 static inline s32 BitE413(s32 n) {
@@ -94,78 +95,79 @@ static inline s32 BitE413c(s32 n) {
 static inline u8 BitE413d(s32 b, s32 n) {
     return b << n;
 }
-s32 CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *a1) {
-    s32 v1;
-    CCaptureCommandManage *v2;
-    CCapturePokemonManage *v3;
-    struct Unk02042074 *v4;
-    s32 v5;
-    u16 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    CCaptureContext *v10;
-    CCapturePokemon *v11;
-    s32 v13;
-    s32 v14;
-    u8 v16;
-    s32 v17;
-    u16 v18;
-    CCaptureCommandManage *v19;
-    ActorIterator spc;
+s32 CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *command) {
+    s32 skillId;
+    CCaptureCommandManage *commands;
+    CCapturePokemonManage *pokemonManage;
+    struct Unk02042074 *skillData;
+    s32 statusKind;
+    u16 duration;
+    s32 skillLevel;
+    s32 assistDamage;
+    s32 damage;
+    CCaptureContext *context;
+    CCapturePokemon *pokemon;
+    s32 objectId;
+    s32 assistKind;
+    u8 statusBits;
+    s32 power;
+    u16 ratedDamage;
+    CCaptureCommandManage *hitCommands;
+    ActorIterator iterator;
 
     if (IsCaptureHost()) {
-        v1 = a1->mUnk_00;
-        v2 = (*&gCaptureCommandManage);
-        v3 = gCapturePokemonManage;
-        v4 = gPokemonSkillTable.GetEntry(v1);
-        v5 = v4->mUnk_08;
-        v6 = v4->mUnk_02;
-        if (!mContext->IsSinglePlay() && (v5 == 1 || v5 == 4)) {
-            v7 = v4->mUnk_07;
-            v6 = (gPokemonSkillTable.FindEntry(v4->mUnk_06, v7 / 0xa * 0xa + 7))->mUnk_02;
+        skillId = command->mUnk_00;
+        commands = (*&gCaptureCommandManage);
+        pokemonManage = gCapturePokemonManage;
+        skillData = gPokemonSkillTable.GetEntry(skillId);
+        statusKind = skillData->mUnk_08;
+        duration = skillData->mUnk_02;
+        if (!mContext->IsSinglePlay() && (statusKind == 1 || statusKind == 4)) {
+            skillLevel = skillData->mUnk_07;
+            duration = (gPokemonSkillTable.FindEntry(skillData->mUnk_06, skillLevel / 0xa * 0xa + 7))->mUnk_02;
         }
-        if (!mContext->IsSinglePlay() && v5 == 3) {
-            v6 >>= 1;
+        if (!mContext->IsSinglePlay() && statusKind == 3) {
+            duration >>= 1;
         }
         if (mContext->IsSinglePlay()) {
-            v8 = a1->mUnk_04 != 0 ? ComputePartnerAssistDamage(a1) : ComputePartyAssistDamage(a1);
-            v9 = v8;
-            v10 = mContext;
-            if ((v10->mScriptedMode & 1) != 0) {
-                v9 = v10->mScriptedSkillPower;
+            assistDamage =
+                command->mUnk_04 != 0 ? ComputePartnerAssistDamage(command) : ComputePartyAssistDamage(command);
+            damage = assistDamage;
+            context = mContext;
+            if ((context->mScriptedMode & 1) != 0) {
+                damage = context->mScriptedSkillPower;
             }
         } else {
-            v9 = ComputeMultiPlayDamage(a1);
+            damage = ComputeMultiPlayDamage(command);
         }
-        spc.Init(v3);
-        v11 = CCapturePokemonManage::Next(&spc);
-        if (v11) {
+        iterator.Init(pokemonManage);
+        pokemon = CCapturePokemonManage::Next(&iterator);
+        if (pokemon) {
             do {
-                v13 = v11->mUnk_08 & 0xff;
-                if ((a1->mUnk_05 & (1 << v13)) != 0) {
-                    v14 = v4->mUnk_06;
-                    v16 = 0;
-                    v17 = v9;
-                    if (v5 != 0) {
-                        v16 = 1 << (v5 - 1);
+                objectId = pokemon->mUnk_08 & 0xff;
+                if ((command->mUnk_05 & (1 << objectId)) != 0) {
+                    assistKind = skillData->mUnk_06;
+                    statusBits = 0;
+                    power = damage;
+                    if (statusKind != 0) {
+                        statusBits = 1 << (statusKind - 1);
                     }
-                    v18 = func_ov003_020edb7c(v17, v14, v11->mUnk_24c->mAssistRateIndex);
-                    if (v11->mUnk_21b == 1) {
-                        v16 = 0;
-                        v18 = v18 / 0xa;
-                        if (v18 == 0) {
-                            v18 = 1;
+                    ratedDamage = func_ov003_020edb7c(power, assistKind, pokemon->mUnk_24c->mAssistRateIndex);
+                    if (pokemon->mUnk_21b == 1) {
+                        statusBits = 0;
+                        ratedDamage = ratedDamage / 0xa;
+                        if (ratedDamage == 0) {
+                            ratedDamage = 1;
                         }
                     }
-                    v19 = v2;
-                    v19->StoreSkillHit(v13, (s16) v18, v16, v6);
+                    hitCommands = commands;
+                    hitCommands->StoreSkillHit(objectId, (s16) ratedDamage, statusBits, duration);
                 }
-                v11 = CCapturePokemonManage::Next(&spc);
-            } while (v11);
+                pokemon = CCapturePokemonManage::Next(&iterator);
+            } while (pokemon);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 struct Unkov003_020e433c {
@@ -176,61 +178,61 @@ struct Unkov003_020e433c {
     /* 07 */ u8 mUnk_07;
 };
 
-s32 CCapturePlayer::ExecPichuSupportCommand(Unkov003_020e433c *a1) {
-    CCaptureCommandManage *v1;
-    s32 v2;
-    u16 v3;
-    s32 v4;
-    CActor *v5;
-    s16 v6;
-    s32 v8;
-    ActorIterator sp4;
+s32 CCapturePlayer::ExecPichuSupportCommand(Unkov003_020e433c *command) {
+    CCaptureCommandManage *commands;
+    s32 statusBits;
+    u16 duration;
+    s32 damage;
+    CActor *pokemon;
+    s16 shortDamage;
+    s32 objectId;
+    ActorIterator iterator;
 
     if (IsCaptureHost()) {
-        v1 = (*&gCaptureCommandManage);
-        v2 = a1->mUnk_07;
-        v3 = a1->mUnk_04;
-        v4 = a1->mUnk_02;
-        sp4.Init((*&gCapturePokemonManage));
-        v5 = sp4.Next();
-        if (v5) {
-            v6 = v4;
+        commands = (*&gCaptureCommandManage);
+        statusBits = command->mUnk_07;
+        duration = command->mUnk_04;
+        damage = command->mUnk_02;
+        iterator.Init((*&gCapturePokemonManage));
+        pokemon = iterator.Next();
+        if (pokemon) {
+            shortDamage = damage;
             do {
-                v8 = v5->mUnk_08 & 0xff;
-                if ((a1->mUnk_06 & (1 << v8)) != 0) {
-                    v1->StoreSkillHit(v8, v6, v2, v3);
+                objectId = pokemon->mUnk_08 & 0xff;
+                if ((command->mUnk_06 & (1 << objectId)) != 0) {
+                    commands->StoreSkillHit(objectId, shortDamage, statusBits, duration);
                 }
-                v5 = sp4.Next();
-            } while (v5);
+                pokemon = iterator.Next();
+            } while (pokemon);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void CCapturePlayer::UpdateAndDrawChargeAnim() {
-    s32 v1;
-    s32 v2;
-    CActor *v3;
-    u32 v4;
-    CActor *v6;
-    s32 v7;
-    s32 v8;
-    CActor *v9;
-    u32 v10;
-    CActor *v13;
-    CActor *v14;
+    s32 step;
+    s32 scale;
+    CActor *actor;
+    u32 frame;
+    CActor *actor2;
+    BOOL isAtStart;
+    s32 scale2;
+    CActor *actor3;
+    u32 frame2;
+    CActor *actor4;
+    CActor *actor5;
 
-    v1 = mChargeAnimStep;
-    switch (v1) {
+    step = mChargeAnimStep;
+    switch (step) {
         case 1:
-            v2 = 0x2000 - mChargeAnimFrames * 0x333;
-            v3 = &mChargeMarker;
-            v3->mDrawImp.mScaleX = v2;
-            v3->mDrawImp.mScaleY = v2;
+            scale = 0x2000 - mChargeAnimFrames * 0x333;
+            actor = &mChargeMarker;
+            actor->mDrawImp.mScaleX = scale;
+            actor->mDrawImp.mScaleY = scale;
             mChargeEffect.mAlpha = 1;
-            v4 = mChargeAnimFrames;
-            if (v4 < 8) {
-                mChargeAnimFrames = v4 + 1;
+            frame = mChargeAnimFrames;
+            if (frame < 8) {
+                mChargeAnimFrames = frame + 1;
             } else {
                 mChargeAnimStep = 2;
                 mChargeAnimFrames = 0;
@@ -239,23 +241,23 @@ void CCapturePlayer::UpdateAndDrawChargeAnim() {
             }
             break;
         case 2:
-            v6 = &mChargeMarker;
-            v6->mDrawImp.mScaleX = 0x1000;
-            v6->mDrawImp.mScaleY = 0x1000;
-            v7 = mChargeEffect.mAnimPlayer.mCommandPos == 0;
-            if (v7 != 0) {
+            actor2 = &mChargeMarker;
+            actor2->mDrawImp.mScaleX = 0x1000;
+            actor2->mDrawImp.mScaleY = 0x1000;
+            isAtStart = mChargeEffect.mAnimPlayer.mCommandPos == NULL;
+            if (isAtStart != FALSE) {
                 mChargeAnimStep = 3;
                 mChargeAnimFrames = 0;
             }
             break;
         case 3:
-            v8 = 0x1666 - mChargeAnimFrames * 0x266;
-            v9 = &mChargeMarker;
-            v9->mDrawImp.mScaleX = v8;
-            v9->mDrawImp.mScaleY = v8;
-            v10 = mChargeAnimFrames;
-            if (v10 < 8) {
-                mChargeAnimFrames = v10 + 1;
+            scale2 = 0x1666 - mChargeAnimFrames * 0x266;
+            actor3 = &mChargeMarker;
+            actor3->mDrawImp.mScaleX = scale2;
+            actor3->mDrawImp.mScaleY = scale2;
+            frame2 = mChargeAnimFrames;
+            if (frame2 < 8) {
+                mChargeAnimFrames = frame2 + 1;
             } else {
                 mChargeAnimStep = 0;
                 mChargeAnimFrames = 0;
@@ -270,126 +272,126 @@ void CCapturePlayer::UpdateAndDrawChargeAnim() {
     if (mChargeAnimStep == 0) {
         return;
     }
-    v13 = &mChargeMarker;
-    v13->SetPositionXY(mTouchPos.mX << 0xc, mTouchPos.mY - 0x18 << 0xc);
-    v14 = &mChargeMarker;
-    v14->Draw();
+    actor4 = &mChargeMarker;
+    actor4->SetPositionXY(mTouchPos.mX << 0xc, mTouchPos.mY - 0x18 << 0xc);
+    actor5 = &mChargeMarker;
+    actor5->Draw();
     mChargeUpActor.Draw();
 }
 
-Unkov003_020e45d8::Unkov003_020e45d8() {
-    u32 v1;
+CapturePlayerManage::CapturePlayerManage() {
+    u32 index;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        mUnk_00[v1] = 0;
+    for (index = 0; index < 4; index++) {
+        mPlayers[index] = NULL;
     }
-    mUnk_20 = 0;
-    mUnk_1a = 0;
-    mUnk_18 = 0;
+    mDeltaManage = NULL;
+    mChargeBlockTimer = 0;
+    mLineBlockTimer = 0;
 }
 
-Unkov003_020e45d8::~Unkov003_020e45d8() {
-    func_ov003_020e472c();
+CapturePlayerManage::~CapturePlayerManage() {
+    Release();
 }
 
-void Unkov003_020e45d8::func_ov003_020e4614(s32 a1, CCapturePlayer *a2) {
-    mUnk_00[a1] = a2;
+void CapturePlayerManage::SetPlayer(s32 index, CCapturePlayer *player) {
+    mPlayers[index] = player;
 }
 
-void Unkov003_020e45d8::func_ov003_020e461c(s32 a1, s32 a2, CCaptureContext *a3) {
-    struct Unkov003_020e461c *v3;
+void CapturePlayerManage::Init(s32 playerCount, s32 isHost, CCaptureContext *context) {
+    struct Unkov003_020e461c *deltaManage;
 
-    mUnk_1c = 0xff;
-    mUnk_10 = a1;
-    mUnk_14 = a2;
-    for (u32 v1 = 0; v1 < 4; v1++) {
-        if (mUnk_00[v1]) {
-            if (a3->IsSinglePlay() && v1 != 0) {
-                mUnk_00[v1]->Init(0);
+    mHostPlayerIndex = 0xff;
+    mPlayerCount = playerCount;
+    mIsHost = isHost;
+    for (u32 index = 0; index < 4; index++) {
+        if (mPlayers[index]) {
+            if (context->IsSinglePlay() && index != 0) {
+                mPlayers[index]->Init(0);
             } else {
-                mUnk_00[v1]->Init(1);
+                mPlayers[index]->Init(1);
             }
         }
     }
-    func_ov003_020e4820(mUnk_00);
-    func_ov003_020e69f0();
-    if (!a3->IsSinglePlay()) {
-        v3 = new Unkov003_020e461c;
-        mUnk_20 = v3;
-        v3->func_ov003_020e8744();
-        mUnk_20->func_ov003_020e88dc();
+    NopPlayers(mPlayers);
+    LoadChargePointGraphics();
+    if (!context->IsSinglePlay()) {
+        deltaManage = new Unkov003_020e461c;
+        mDeltaManage = deltaManage;
+        deltaManage->func_ov003_020e8744();
+        mDeltaManage->func_ov003_020e88dc();
     }
-    mUnk_1a = 0;
-    mUnk_18 = 0;
+    mChargeBlockTimer = 0;
+    mLineBlockTimer = 0;
 }
 
-void Unkov003_020e45d8::func_ov003_020e472c() {
-    struct Unkov003_020e461c *v1;
-    struct Unkov003_020e461c *v2;
-    u32 v3;
-    CCapturePlayer *v4;
+void CapturePlayerManage::Release() {
+    struct Unkov003_020e461c *deltaManage;
+    struct Unkov003_020e461c *deletedDelta;
+    u32 index;
+    CCapturePlayer *player;
 
-    v1 = mUnk_20;
-    if (v1 != 0) {
-        v1->func_ov003_020e8750();
-        v2 = mUnk_20;
-        if (v2 != 0) {
-            delete v2;
-            mUnk_20 = 0;
+    deltaManage = mDeltaManage;
+    if (deltaManage != NULL) {
+        deltaManage->func_ov003_020e8750();
+        deletedDelta = mDeltaManage;
+        if (deletedDelta != NULL) {
+            delete deletedDelta;
+            mDeltaManage = NULL;
         }
     }
-    func_ov003_020e6be4();
-    for (v3 = 0; v3 < 4; v3++) {
-        v4 = mUnk_00[v3];
-        if (v4) {
-            delete v4;
-            mUnk_00[v3] = 0;
+    ReleaseChargePointGraphics();
+    for (index = 0; index < 4; index++) {
+        player = mPlayers[index];
+        if (player) {
+            delete player;
+            mPlayers[index] = NULL;
         }
     }
 }
 
-void Unkov003_020e45d8::func_ov003_020e47c0() {
-    s32 v1;
-    CCapturePlayer *v2;
-    s32 v3;
-    struct Unkov003_020e461c *v4;
+void CapturePlayerManage::Reset() {
+    s32 index;
+    CCapturePlayer *player;
+    s32 kind;
+    struct Unkov003_020e461c *deltaManage;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        v2 = (mUnk_00[v1]);
-        if (v2) {
-            v3 = v2->mKind;
-            if (v3 != 0) {
-                v2->Reset();
+    for (index = 0; index < 4; index++) {
+        player = (mPlayers[index]);
+        if (player) {
+            kind = player->mKind;
+            if (kind != 0) {
+                player->Reset();
             }
         }
     }
-    v4 = mUnk_20;
-    if (v4) {
-        v4->func_ov003_020e88e0();
+    deltaManage = mDeltaManage;
+    if (deltaManage) {
+        deltaManage->func_ov003_020e88e0();
     }
     gCaptureCommandManage->mPendingTarget = 0;
-    mUnk_1a = 0;
-    mUnk_18 = 0;
+    mChargeBlockTimer = 0;
+    mLineBlockTimer = 0;
 }
 
-CCapturePlayer **func_ov003_020e4820(CCapturePlayer **a0) {
-    return a0;
+CCapturePlayer **NopPlayers(CCapturePlayer **players) {
+    return players;
 }
 
-void func_ov003_020e4824(CCapturePlayer **a0, s32 a1, UnkU8x2 *a2, s32 a3) {
-    CCapturePlayer *v1;
-    s32 v2;
+void SetTouchPoint(CCapturePlayer **players, s32 index, UnkU8x2 *point, s32 pointCount) {
+    CCapturePlayer *player;
+    s32 storedCount;
 
-    v1 = a0[a1];
-    if (!v1) {
+    player = players[index];
+    if (!player) {
         return;
     }
-    v2 = a3 != 0;
-    v1->mTouchPointCount = v2;
-    if (a3 == 0) {
+    storedCount = pointCount != 0;
+    player->mTouchPointCount = storedCount;
+    if (pointCount == 0) {
         return;
     }
-    SetVec2At((Vec2 *) &v1->mTouchPoints, a2->mUnk_00, a2->mUnk_01, 0);
+    SetVec2At((Vec2 *) &player->mTouchPoints, point->mUnk_00, point->mUnk_01, 0);
 }
 
-Unkov003_020e45d8 data_ov003_0211e558;
+CapturePlayerManage gCapturePlayerManageObject;

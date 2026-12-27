@@ -16,7 +16,7 @@
 s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
     s32 v0 = a0->mUnk_00;
     CCapturePokemon *v1 = a0->mUnk_04;
-    CCapturePlayer **v2 = gCapturePlayerManage->mUnk_00;
+    CCapturePlayer **v2 = gCapturePlayerManage->mPlayers;
     switch (v0) {
         case 0:
             return v1->func_ov003_020f6994();
@@ -246,7 +246,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             return v1->func_ov003_020f2674(p1);
         }
         case 38:
-            return func_ov003_020e4f88(v2);
+            return IsOwnLineCharging(v2);
         case 39: {
             s32 p1 = a0->mUnk_08;
             v1->mUnk_1e0 = p1;

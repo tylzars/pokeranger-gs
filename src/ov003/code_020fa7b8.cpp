@@ -108,7 +108,7 @@ void CCaptureNormalState::Proc(CCaptureContext *a1, s32 a2) {
 
 s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3, s32 *a4) {
     CCapturePokemonManage *v1 = gCapturePokemonManage;
-    struct Unkov003_020e45d8 *v2 = gCapturePlayerManage;
+    struct CapturePlayerManage *v2 = gCapturePlayerManage;
     ActorIterator v3;
 
     switch (mState) {
@@ -162,7 +162,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
             break;
         case 2:
             if (v1 != 0 && v1->func_ov003_020f3b38() == 0) {
-                v2->func_ov003_020e4a34();
+                v2->StopPichuSupport();
             }
             break;
     }
@@ -173,7 +173,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
                 a1->RequestState(CAPTURE_STATE_WIN);
                 return 1;
             }
-        } else if (func_ov003_020e4ecc(v2->mUnk_00) != 0) {
+        } else if (IsAnyGaugeEmpty(v2->mPlayers) != FALSE) {
             a1->RequestState(CAPTURE_STATE_LOSE);
             return 1;
         } else if (a1->IsSinglePlay() == 0 && a1->mChangedMembers != 0 && (gCaptureData.mSetup.mFlags & 1) == 0) {

@@ -165,44 +165,44 @@ CPokemonSkillScriptManage::~CPokemonSkillScriptManage() {
 }
 
 void CPokemonSkillScriptManage::Init() {
-    struct Unk02052b14 *slots;
+    struct PokemonSkillScriptSlot *slots;
 
     if (mSlots != NULL) {
         delete[] mSlots;
         mSlots = NULL;
     }
-    slots = new Unk02052b14[1];
+    slots = new PokemonSkillScriptSlot[1];
     mSlots = slots;
-    slots->mUnk_00 = 0;
+    slots->mIsReady = FALSE;
 }
 
-Unk02052b14::~Unk02052b14() {}
+PokemonSkillScriptSlot::~PokemonSkillScriptSlot() {}
 
-Unk02052b14::Unk02052b14() {}
+PokemonSkillScriptSlot::PokemonSkillScriptSlot() {}
 
 BOOL CPokemonSkillScriptManage::Release() {
     s32 i;
-    struct Unk02052b14 *slots;
+    struct PokemonSkillScriptSlot *slots;
     BOOL isIdle;
-    struct Unk02052b14 *slot;
+    struct PokemonSkillScriptSlot *slot;
     s32 state;
 
     if (mSlots) {
         for (i = 0; i < 1; i++) {
             slots = mSlots;
-            if (slots[i].mUnk_00 != 0) {
-                slots[i].mUnk_00 = 0;
+            if (slots[i].mIsReady != FALSE) {
+                slots[i].mIsReady = FALSE;
             }
             slot = &mSlots[i];
             isIdle = TRUE;
-            state = slot->mUnk_04.mFileLoadState;
+            state = slot->mScriptData.mFileLoadState;
             if (state != 5 && state != 0) {
                 isIdle = FALSE;
             }
             if (isIdle == FALSE) {
                 return FALSE;
             }
-            slot->mUnk_04.Unload();
+            slot->mScriptData.Unload();
         }
         if (mSlots != NULL) {
             delete[] mSlots;
@@ -212,57 +212,57 @@ BOOL CPokemonSkillScriptManage::Release() {
     return TRUE;
 }
 
-static inline BOOL Idle_i(struct Unk02052b14 *p) {
-    return p->mUnk_04.mFileLoadState == 5 || p->mUnk_04.mFileLoadState == 0;
+static inline BOOL Idle_i(struct PokemonSkillScriptSlot *p) {
+    return p->mScriptData.mFileLoadState == 5 || p->mScriptData.mFileLoadState == 0;
 }
 
 s32 CPokemonSkillScriptManage::LoadScript(s32 index, s32 fileId) {
-    struct Unk02052b14 *items = mSlots;
-    if (items[index].mUnk_00 != 0) {
+    struct PokemonSkillScriptSlot *items = mSlots;
+    if (items[index].mIsReady != FALSE) {
         if (!Idle_i(&items[index])) {
             return 0;
         }
-        items[index].mUnk_04.Unload();
+        items[index].mScriptData.Unload();
     }
-    gBinaryFileLoadManage->Load(&mSlots[index].mUnk_04, fileId, NULL, 0);
+    gBinaryFileLoadManage->Load(&mSlots[index].mScriptData, fileId, NULL, 0);
     return 0;
 }
 
 BOOL CPokemonSkillScriptManage::UnloadScripts() {
     s32 i;
     BOOL isIdle;
-    struct Unk02052b14 *slot;
+    struct PokemonSkillScriptSlot *slot;
     s32 state;
 
     if (mSlots) {
         for (i = 0; i < 1; i++) {
-            mSlots[i].mUnk_00 = 0;
+            mSlots[i].mIsReady = FALSE;
             isIdle = TRUE;
             slot = &mSlots[i];
-            state = slot->mUnk_04.mFileLoadState;
+            state = slot->mScriptData.mFileLoadState;
             if (state != 5 && state != 0) {
                 isIdle = FALSE;
             }
             if (isIdle == FALSE) {
                 return FALSE;
             }
-            slot->mUnk_04.Unload();
+            slot->mScriptData.Unload();
         }
     }
     return TRUE;
 }
 
-static inline BOOL Done_i(struct Unk02052b14 *p) {
-    return p->mUnk_04.mFileLoadState == 5;
+static inline BOOL Done_i(struct PokemonSkillScriptSlot *p) {
+    return p->mScriptData.mFileLoadState == 5;
 }
 ScriptBlock *CPokemonSkillScriptManage::GetScriptBlock(s32 fileId) {
     for (s32 i = 0; i < 1; i++) {
-        if (fileId == mSlots[i].mUnk_04.mFileId) {
-            if (mSlots[i].mUnk_00 == 0 && Done_i(&mSlots[i])) {
-                mSlots[i].mUnk_00 = 1;
+        if (fileId == mSlots[i].mScriptData.mFileId) {
+            if (mSlots[i].mIsReady == FALSE && Done_i(&mSlots[i])) {
+                mSlots[i].mIsReady = TRUE;
             }
-            if (mSlots[i].mUnk_00 != 0) {
-                return (&mSlots[i].mUnk_04)->GetScriptBlock();
+            if (mSlots[i].mIsReady != FALSE) {
+                return (&mSlots[i].mScriptData)->GetScriptBlock();
             }
         }
     }

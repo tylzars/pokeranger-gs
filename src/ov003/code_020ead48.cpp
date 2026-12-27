@@ -138,7 +138,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb088() {
     s32 v2;
     CPokemonSkill *v3;
     s32 v4;
-    struct Unkov003_020e45d8 *v5;
+    struct CapturePlayerManage *v5;
     CCapturePlayer *v6;
     s32 v7;
 
@@ -156,7 +156,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb088() {
         v4 = 0;
         v5 = gCapturePlayerManage;
         while (TRUE) {
-            v6 = v5->mUnk_00[v4];
+            v6 = v5->mPlayers[v4];
             if (!v6 || v6->mKind != 1) {
                 v4++;
                 if (v4 < 4) {

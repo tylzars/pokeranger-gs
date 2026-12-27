@@ -16,146 +16,146 @@
 #include "ov003/code_020e3874.h"
 
 s32 CCapturePlayer::WritePlayerRecord() {
-    CCaptureCommandManage *v1;
-    s32 v2;
-    s32 v4;
-    CapturePlayerRecord *v5;
-    s32 v6;
-    struct Unkov003_020eb7c4 *v7;
-    s32 v8;
+    CCaptureCommandManage *commands;
+    s32 singleOrKind;
+    s32 lineBits;
+    CapturePlayerRecord *record;
+    s32 serialByte;
+    struct Unkov003_020eb7c4 *assistManage;
+    s32 result;
 
-    v1 = gCaptureCommandManage;
-    v2 = mContext->IsSinglePlay();
-    if (v2 != 0 || (v2 = mKind) != 1) {
-        return v2;
+    commands = gCaptureCommandManage;
+    singleOrKind = mContext->IsSinglePlay();
+    if (singleOrKind != 0 || (singleOrKind = mKind) != 1) {
+        return singleOrKind;
     }
-    v5 = &v1->mPlayerRecords[mPlayerIndex];
+    record = &commands->mPlayerRecords[mPlayerIndex];
     mPrevDeltaState = mDeltaState;
     mDeltaState = 0;
-    v4 = mLineBits;
+    lineBits = mLineBits;
 
-    if ((v4 & 1) != 0) {
+    if ((lineBits & 1) != 0) {
         mDeltaState = 1;
-        if (mStylerLine.mUnk_48 == 1) {
+        if (mStylerLine.mChargeLevel == 1) {
             mDeltaState = 2;
         }
-    } else if ((v4 & 4) != 0) {
+    } else if ((lineBits & 4) != 0) {
         mDeltaState = 3;
-    } else if ((v4 & 0x10) != 0) {
+    } else if ((lineBits & 0x10) != 0) {
         mDeltaState = 0;
     }
-    v5->mDeltaStateBits = mDeltaState;
+    record->mDeltaStateBits = mDeltaState;
     if (mDeltaState == 3) {
-        v5->mDeltaStateBits = v5->mDeltaStateBits | (mJoinPlayerIndex << 3);
+        record->mDeltaStateBits = record->mDeltaStateBits | (mJoinPlayerIndex << 3);
     }
-    v6 = v5->mSerialBits & ~0x38;
-    v5->mSerialBits = v6;
-    v5->mSerialBits = (v6 & 0xff) | (mLineSerial << 3);
-    v5->mDeltaStateBits = v5->mDeltaStateBits & ~0x20;
-    v7 = mAssistManage;
-    if (v7 != 0 && v7->func_ov003_020ec94c() == 2) {
-        v5->mDeltaStateBits = v5->mDeltaStateBits | 0x20;
+    serialByte = record->mSerialBits & ~0x38;
+    record->mSerialBits = serialByte;
+    record->mSerialBits = (serialByte & 0xff) | (mLineSerial << 3);
+    record->mDeltaStateBits = record->mDeltaStateBits & ~0x20;
+    assistManage = mAssistManage;
+    if (assistManage != NULL && assistManage->func_ov003_020ec94c() == 2) {
+        record->mDeltaStateBits = record->mDeltaStateBits | 0x20;
     }
-    v8 = mBoostBits;
-    if ((v8 & 4) != 0) {
-        v8 = v5->mDeltaStateBits | 0x80;
-        v5->mDeltaStateBits = v8;
+    result = mBoostBits;
+    if ((result & 4) != 0) {
+        result = record->mDeltaStateBits | 0x80;
+        record->mDeltaStateBits = result;
     }
-    return v8;
+    return result;
 }
 
-void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *a1) {
-    s32 v1;
-    s32 v2;
-    struct Unkov003_020eb7c4 *v3;
-    union Unkov003_020e3874 *v4;
-    s32 v5;
-    Unkov003_020ea56cV *v6;
-    struct Unkov003_020eb7c4 *v7;
-    s32 v8;
-    Unkov003_020ea56cV *v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    CCapturePlayer *v13;
-    CActor *v14;
-    struct Unkov003_020eb7c4 *v15;
-    s32 v16;
-    Unkov003_020ea56cV *v17;
-    Unkov003_020ea56cV *v18;
-    union Unkov003_020e3874 sp0;
+void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
+    s32 commandSerial;
+    s32 assistSerial;
+    struct Unkov003_020eb7c4 *assistManage;
+    union Unkov003_020e3874 *args;
+    s32 assistCount;
+    Unkov003_020ea56cV *firstAssist;
+    struct Unkov003_020eb7c4 *assistManage2;
+    s32 assistCount2;
+    Unkov003_020ea56cV *firstAssist2;
+    s32 isPartnerAssist;
+    s32 prevState;
+    s32 newState;
+    CCapturePlayer *linkedPlayer;
+    CActor *actor;
+    struct Unkov003_020eb7c4 *assistManage3;
+    s32 assistCount3;
+    Unkov003_020ea56cV *checkedAssist;
+    Unkov003_020ea56cV *firstAssist3;
+    union Unkov003_020e3874 argData;
 
-    if (a1->mCommand != 0) {
-        v1 = a1->mSerialBits & 7;
-        if (mCommandSerial != v1) {
-            mCommandSerial = v1;
-            ExecCommand(a1->mCommand, (union Unkov003_020e3874 *) a1->mArgs);
+    if (record->mCommand != 0) {
+        commandSerial = record->mSerialBits & 7;
+        if (mCommandSerial != commandSerial) {
+            mCommandSerial = commandSerial;
+            ExecCommand(record->mCommand, (union Unkov003_020e3874 *) record->mArgs);
         }
     }
     if (!mContext->IsSinglePlay()) {
-        v2 = a1->mAssistSerialBits & 3;
-        if (v2 == 0) {
+        assistSerial = record->mAssistSerialBits & 3;
+        if (assistSerial == 0) {
             mAssistCommandSerial = 0;
         }
-        if (v2 != mAssistCommandSerial) {
-            v3 = mAssistManage;
-            v4 = &sp0;
-            v5 = v3->mUnk_ed5;
-            v6 = v5 <= 0 ? 0 : v3->mUnk_ec8;
-            sp0.mUnk_00_2[0] = v6->mUnk_02;
-            v7 = mAssistManage;
-            v8 = v7->mUnk_ed5;
-            v9 = v8 <= 0 ? 0 : v7->mUnk_ec8;
-            sp0.mUnk_00_2[1] = v9->mUnk_04;
-            v10 = (a1->mAssistSerialBits & 4) != 0;
-            sp0.mUnk_00_3[4] = v10;
-            sp0.mUnk_00_3[5] = 1;
-            ExecCommand(0x8d, v4);
-            mAssistCommandSerial = v2;
+        if (assistSerial != mAssistCommandSerial) {
+            assistManage = mAssistManage;
+            args = &argData;
+            assistCount = assistManage->mUnk_ed5;
+            firstAssist = assistCount <= 0 ? NULL : assistManage->mUnk_ec8;
+            argData.mUnk_00_2[0] = firstAssist->mUnk_02;
+            assistManage2 = mAssistManage;
+            assistCount2 = assistManage2->mUnk_ed5;
+            firstAssist2 = assistCount2 <= 0 ? NULL : assistManage2->mUnk_ec8;
+            argData.mUnk_00_2[1] = firstAssist2->mUnk_04;
+            isPartnerAssist = (record->mAssistSerialBits & 4) != 0;
+            argData.mUnk_00_3[4] = isPartnerAssist;
+            argData.mUnk_00_3[5] = 1;
+            ExecCommand(0x8d, args);
+            mAssistCommandSerial = assistSerial;
         }
     }
     if (mKind != 1) {
         mPrevDeltaState = mDeltaState;
-        mDeltaState = a1->mDeltaStateBits & 7;
-        v11 = mPrevDeltaState;
-        if (v11 == 1) {
-            v12 = mDeltaState;
-            if (v12 == 2) {
-                v13 = mLinkedPlayer;
-                if (!v13) {
-                    mStylerLine.mUnk_48 = 1;
-                    mStylerLine.mUnk_4a = 0;
+        mDeltaState = record->mDeltaStateBits & 7;
+        prevState = mPrevDeltaState;
+        if (prevState == 1) {
+            newState = mDeltaState;
+            if (newState == 2) {
+                linkedPlayer = mLinkedPlayer;
+                if (!linkedPlayer) {
+                    mStylerLine.mChargeLevel = 1;
+                    mStylerLine.mLevelFrames = 0;
                     StartStreamIfOwn(0x218);
                     SetStylerTipData(1);
-                    v14 = &mChargeMarker;
-                    v14->SetAnim(0x10, 1);
+                    actor = &mChargeMarker;
+                    actor->SetAnim(0x10, 1);
                 }
             }
         }
         if ((u32) ((mPrevDeltaState + 0xff) & 0xff) <= 1 && mDeltaState == 3) {
-            JoinDelta(a1->mDeltaStateBits >> 3 & 3);
+            JoinDelta(record->mDeltaStateBits >> 3 & 3);
         }
         if (mPrevDeltaState == 3 && mDeltaState != 3) {
             LeaveDelta();
         }
-        if (mPrevDeltaState != 0 && mLineSerial != ((a1->mSerialBits >> 3) & 7)) {
+        if (mPrevDeltaState != 0 && mLineSerial != ((record->mSerialBits >> 3) & 7)) {
             ClearCaptureLine(this);
         }
-        if ((a1->mDeltaStateBits & 0x20) != 0) {
+        if ((record->mDeltaStateBits & 0x20) != 0) {
             mAssistManage->func_ov003_020ec814();
         }
     }
     if (mContext->IsSinglePlay()) {
         return;
     }
-    if (!((a1->mDeltaStateBits & 0x80) != 0) || !((v15 = mAssistManage))) {
+    if (!((record->mDeltaStateBits & 0x80) != 0) || !((assistManage3 = mAssistManage))) {
         return;
     }
-    v16 = v15->mUnk_ed5;
-    v17 = v16 <= 0 ? 0 : v15->mUnk_ec8;
-    if (!v17) {
+    assistCount3 = assistManage3->mUnk_ed5;
+    checkedAssist = assistCount3 <= 0 ? NULL : assistManage3->mUnk_ec8;
+    if (!checkedAssist) {
         return;
     }
-    v18 = v16 <= 0 ? 0 : v15->mUnk_ec8;
-    v18->func_ov003_020ea0b8();
+    firstAssist3 = assistCount3 <= 0 ? NULL : assistManage3->mUnk_ec8;
+    firstAssist3->func_ov003_020ea0b8();
 }

@@ -184,7 +184,7 @@ public:
     /* 0092 */ u16 mComboCount;
     /* 0094 */ u16 mLineBits;
     /* 0096 */ u16 mStrokeState;
-    /* 0098 */ struct Unkov003_02117438B mStats;
+    /* 0098 */ struct CapturePlayerStats mStats;
     /* 00ec */ s32 mEarnedPoints;
     /* 00f0 */ BOOL mIsSkipRequested;
     /* 00f4 */ BOOL mIsResultDone;
@@ -255,8 +255,8 @@ public:
     /* 3b0c */ CActor mLinkEffect;
     /* 3ce0 */ CActor mDamageSign;
     /* 3eb4 */ CActor mChargeUpActor;
-    /* 4088 */ UnkStruct_020dce30 mLineStartPoint;
-    /* 428c */ UnkStruct_020dce30 mPenPoint;
+    /* 4088 */ CaptureStylerPoint mLineStartPoint;
+    /* 428c */ CaptureStylerPoint mPenPoint;
     /* 4490 */ CCaptureDeltaChargePoint mDeltaChargePoint;
     /* 44b0 */ struct NumberActors *mDamageNumber;
     /* 44b4 */ struct LevelRow *mLevelRow;
@@ -265,7 +265,7 @@ public:
     /* 44ba */ u8 mChargeAnimFrames;
     /* 44bb */ u8 mUnused44bb;
     /* 44bc */ struct CPlayerGauge *mGauge;
-    /* 44c0 */ struct Unkov003_020e45d8 *mPlayerManage;
+    /* 44c0 */ struct CapturePlayerManage *mPlayerManage;
     /* 44c4 */ class CCaptureCommandManage *mCommandManage;
     /* 44c8 */ CCaptureContext *mContext;
 };

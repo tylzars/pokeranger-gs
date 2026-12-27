@@ -118,7 +118,7 @@ static inline CCapturePlayer *func_ov003_02105c30_inline() {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        CCapturePlayer *p = gCapturePlayerManage->mUnk_00[i];
+        CCapturePlayer *p = gCapturePlayerManage->mPlayers[i];
         if (p != 0 && p->mKind == 1) {
             return p;
         }
@@ -148,9 +148,9 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
             func_ov003_021065f4(a1);
             if (func_ov003_021062b0(a1) == 0) {
                 a1->mUnk_e48 &= ~0x2000;
-                gCapturePokemonSkillManage->func_ov003_020f84e0();
+                gCapturePokemonSkillManage->StopSkills();
                 mUnk_08 = 4;
-            } else if (func_ov003_020e4ecc(GetPlayerManage()->mUnk_00) != 0) {
+            } else if (IsAnyGaugeEmpty(GetPlayerManage()->mPlayers) != FALSE) {
                 mUnk_1c = 0;
                 a1->mUnk_23b0->mState = CAPTURE_STATE_LOSE;
                 mUnk_08 = 5;
@@ -174,7 +174,7 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
         case 3:
             if (gSoundManager.IsSeqPlaying(0x56) == 0) {
                 gCurrentCaptureContext->ResetCapture();
-                gCapturePokemonSkillManage->func_ov003_020f84e0();
+                gCapturePokemonSkillManage->StopSkills();
                 a1->mUnk_23b0->mResultBonus.ComputeBonus();
                 a1->mUnk_df4.func_ov003_02112b74(5);
                 a1->mUnk_23b0->mState = CAPTURE_STATE_RESULT;
@@ -281,7 +281,7 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
         CSkyCaptureContext *v5 = a1->mUnk_23b0;
         v5->mUnk_388.mUnk_1d4 &= ~8;
         v5->mUnk_388.func_ov003_021178d4();
-        CCapturePlayer *v4 = GetPlayerManage()->mUnk_00[0];
+        CCapturePlayer *v4 = GetPlayerManage()->mPlayers[0];
         ((CSkyCapturePlayer *) v4)->EndPokeAssist();
         ClearCaptureLine(v4);
     }
@@ -417,7 +417,7 @@ void CSkyCaptureState::func_ov003_021065f4(CSkyContext *a1) {
     s32 v4;
     s32 v5;
 
-    v1 = GetPlayerManage()->mUnk_00[0];
+    v1 = GetPlayerManage()->mPlayers[0];
     if ((gSkyStartParams.mPlayerKind & 1) != 0) {
         return;
     }

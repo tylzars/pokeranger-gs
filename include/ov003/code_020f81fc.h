@@ -21,7 +21,7 @@ struct Unkov003_020f8eacV;
 struct Unkov003_020f8eacW;
 struct Unkov003_020f8eacX;
 struct Unkov003_0211c0b4;
-struct Unkov003_0211e228;
+struct CapturePokemonSkillManage;
 
 struct Unkov003_020f8eacT {
     Unkov003_020f8eacT();

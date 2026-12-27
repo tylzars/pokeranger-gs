@@ -60,37 +60,37 @@ typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
 
-Unkov003_0211e228::Unkov003_0211e228() : mUnk_1c0(0) {}
+CapturePokemonSkillManage::CapturePokemonSkillManage() : mSkills(0) {}
 
-Unkov003_0211e228 data_ov003_021222c0;
+CapturePokemonSkillManage data_ov003_021222c0;
 
-Unkov003_0211e228::~Unkov003_0211e228() {
-    func_ov003_020f82d4();
+CapturePokemonSkillManage::~CapturePokemonSkillManage() {
+    Release();
 }
 
-void Unkov003_0211e228::func_ov003_020f8228(CActorDataManage *a1) {
+void CapturePokemonSkillManage::Init(CActorDataManage *a1) {
     s32 v2;
     s32 v3;
 
-    mUnk_1c8 = 0x18;
-    mUnk_1c0 = new CCapturePokemonSkill[mUnk_1c8];
-    for (v2 = 0; v2 < mUnk_1c8; v2++) {
-        mUnk_1c0[v2].Init(0x10, a1);
+    mSkillCount = 0x18;
+    mSkills = new CCapturePokemonSkill[mSkillCount];
+    for (v2 = 0; v2 < mSkillCount; v2++) {
+        mSkills[v2].Init(0x10, a1);
     }
     v3 = 0;
-    mUnk_1c4 = v3;
+    mUsedSkillMask = v3;
     do {
-        mUnk_00[v3].func_ov003_020f7d64();
+        mSkillSets[v3].func_ov003_020f7d64();
         v3++;
     } while (v3 < 8);
 }
 
-void Unkov003_0211e228::func_ov003_020f82d4() {
+void CapturePokemonSkillManage::Release() {
     class CPokemonSkill *v3;
     s32 v2;
     Unkov003_020f7d70 *v1;
 
-    v1 = mUnk_00;
+    v1 = mSkillSets;
     v2 = 0;
     do {
         v1->func_ov003_020f8140();
@@ -98,60 +98,60 @@ void Unkov003_0211e228::func_ov003_020f82d4() {
         v2++;
         v1++;
     } while (v2 < 8);
-    v3 = mUnk_1c0;
+    v3 = mSkills;
     if (v3 != 0) {
         delete[] v3;
-        mUnk_1c0 = 0;
+        mSkills = 0;
     }
-    mUnk_1c4 = 0;
+    mUsedSkillMask = 0;
 }
 
-void Unkov003_0211e228::func_ov003_020f833c() {
+void CapturePokemonSkillManage::ClearSkillSets() {
 
     for (s32 v2 = 0; v2 < 8; v2++) {
-        mUnk_00[v2].func_ov003_020f8140();
-        mUnk_00[v2].func_ov003_020f7d70();
+        mSkillSets[v2].func_ov003_020f8140();
+        mSkillSets[v2].func_ov003_020f7d70();
     }
-    mUnk_1c4 = 0;
+    mUsedSkillMask = 0;
 }
 
-void Unkov003_0211e228::func_ov003_020f8378(s32 a1) {
+void CapturePokemonSkillManage::Update(s32 a1) {
     for (s32 v2 = 0; v2 < 8; v2++) {
-        (&mUnk_00[v2])->func_ov003_020f7dc4(a1);
+        (&mSkillSets[v2])->func_ov003_020f7dc4(a1);
     }
 }
 
-void Unkov003_0211e228::func_ov003_020f83a8() {
+void CapturePokemonSkillManage::Draw() {
 
     for (s32 v2 = 0; v2 < 8; v2++) {
-        mUnk_00[v2].func_ov003_020f7ebc();
+        mSkillSets[v2].func_ov003_020f7ebc();
     }
 }
 
-struct Unkov003_020f7d70 *Unkov003_0211e228::func_ov003_020f83d0() {
+struct Unkov003_020f7d70 *CapturePokemonSkillManage::AllocSkillSet() {
     for (s32 i = 0; i < 8; i++) {
-        if (mUnk_00[i].mUnk_34 == 0) {
-            mUnk_00[i].func_ov003_020f7d64();
-            mUnk_00[i].mUnk_34 = 1;
-            return &mUnk_00[i];
+        if (mSkillSets[i].mUnk_34 == 0) {
+            mSkillSets[i].func_ov003_020f7d64();
+            mSkillSets[i].mUnk_34 = 1;
+            return &mSkillSets[i];
         }
     }
     return NULL;
 }
 
-CCapturePokemonSkill *Unkov003_0211e228::func_ov003_020f8424() {
+CCapturePokemonSkill *CapturePokemonSkillManage::AllocSkill() {
     s32 v3;
     s32 v2;
     s32 v1;
 
-    v1 = mUnk_1c8;
+    v1 = mSkillCount;
     v2 = 0;
     if (v1 > 0) {
-        v3 = mUnk_1c4;
+        v3 = mUsedSkillMask;
         do {
             if ((v3 & (1 << v2)) == 0) {
-                mUnk_1c4 = mUnk_1c4 | (1 << v2);
-                return &mUnk_1c0[v2];
+                mUsedSkillMask = mUsedSkillMask | (1 << v2);
+                return &mSkills[v2];
             }
             v2++;
         } while (v2 < v1);
@@ -159,28 +159,28 @@ CCapturePokemonSkill *Unkov003_0211e228::func_ov003_020f8424() {
     return 0;
 }
 
-void Unkov003_0211e228::func_ov003_020f8478(CPokemonSkill *a1) {
+void CapturePokemonSkillManage::FreeSkill(CPokemonSkill *a1) {
     s32 v1;
     s32 v2;
 
     v1 = 0;
-    v2 = mUnk_1c8;
+    v2 = mSkillCount;
     if (v2 <= 0) {
         return;
     }
     do {
-        if (a1 == &mUnk_1c0[v1]) {
+        if (a1 == &mSkills[v1]) {
             a1->ClearSkill();
-            mUnk_1c4 = mUnk_1c4 & ~(1 << v1);
+            mUsedSkillMask = mUsedSkillMask & ~(1 << v1);
         }
         v1++;
-    } while (v1 < mUnk_1c8);
+    } while (v1 < mSkillCount);
 }
 
-void Unkov003_0211e228::func_ov003_020f84e0() {
+void CapturePokemonSkillManage::StopSkills() {
 
     for (s32 v2 = 0; v2 < 8; v2++) {
-        mUnk_00[v2].func_ov003_020f8140();
+        mSkillSets[v2].func_ov003_020f8140();
     }
 }
 
