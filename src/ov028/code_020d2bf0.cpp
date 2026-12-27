@@ -12,76 +12,76 @@
 
 CDemoColorFilter::CDraw::CDraw() {}
 
-CDemoColorFilter::CDemoColorFilter() : mUnk_00(0), mUnk_04(0) {
-    mUnk_18[0].mUnk_0c = 0;
-    mUnk_18[1].mUnk_04 = -0x10000;
-    mUnk_18[1].mUnk_0c = 0x1f;
-    mUnk_18[0].mUnk_14 = 0;
-    mUnk_18[1].mUnk_14 = 0;
+CDemoColorFilter::CDemoColorFilter() : mFlags(0), mAlpha(0) {
+    mDraws[0].mPolygonId = 0;
+    mDraws[1].mUnk_04 = -0x10000;
+    mDraws[1].mPolygonId = 0x1f;
+    mDraws[0].mColor = 0;
+    mDraws[1].mColor = 0;
 }
 
-void CDemoColorFilter::func_ov028_020d2c7c(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mUnk_14 = 0;
-    mUnk_10 = a3;
-    mUnk_08 = a1 << 0xc;
-    mUnk_0c = a2 << 0xc;
-    mUnk_18[0].mUnk_04 = a4;
-    mUnk_00 = (mUnk_00 | 1) & ~2;
+void CDemoColorFilter::StartFade(s32 startAlpha, s32 goalAlpha, s32 frameCount, s32 sortKey) {
+    mFadeFrames = 0;
+    mFadeFrameCount = frameCount;
+    mStartAlpha = startAlpha << 0xc;
+    mGoalAlpha = goalAlpha << 0xc;
+    mDraws[0].mUnk_04 = sortKey;
+    mFlags = (mFlags | DEMO_FILTER_ON) & ~DEMO_FILTER_FADE_DONE;
 }
 
-void CDemoColorFilter::func_ov028_020d2cb4(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CDemoColorFilter::UpdateFade(s32 frames) {
+    s32 frameCount;
+    s32 startAlpha;
+    s32 fadeFrames;
 
-    if ((mUnk_00 & 1) == 0) {
+    if ((mFlags & DEMO_FILTER_ON) == 0) {
         return;
     }
-    v1 = mUnk_10;
-    if (v1 != 0) {
-        v2 = mUnk_08;
-        mUnk_04 = v2 + mUnk_14 * (mUnk_0c - v2) / v1;
+    frameCount = mFadeFrameCount;
+    if (frameCount != 0) {
+        startAlpha = mStartAlpha;
+        mAlpha = startAlpha + mFadeFrames * (mGoalAlpha - startAlpha) / frameCount;
     }
-    v3 = mUnk_14 + a1;
-    mUnk_14 = v3;
-    if (v3 >= mUnk_10) {
-        mUnk_14 = 0;
-        mUnk_10 = 0;
-        mUnk_04 = mUnk_0c;
-        mUnk_00 = mUnk_00 | 2;
-        if (mUnk_04 <= 0) {
-            mUnk_00 = mUnk_00 & ~1;
+    fadeFrames = mFadeFrames + frames;
+    mFadeFrames = fadeFrames;
+    if (fadeFrames >= mFadeFrameCount) {
+        mFadeFrames = 0;
+        mFadeFrameCount = 0;
+        mAlpha = mGoalAlpha;
+        mFlags = mFlags | DEMO_FILTER_FADE_DONE;
+        if (mAlpha <= 0) {
+            mFlags = mFlags & ~DEMO_FILTER_ON;
         }
     }
-    mUnk_18[0].mUnk_10 = mUnk_04;
-    mUnk_18[1].mUnk_10 = mUnk_04;
+    mDraws[0].mAlpha = mAlpha;
+    mDraws[1].mAlpha = mAlpha;
 }
 
-void func_ov028_020d2d58(CDemoColorFilter *a0) {
-    if ((a0->mUnk_00 & 1) == 0) {
+void AddColorFilterToRenderer(CDemoColorFilter *filter) {
+    if ((filter->mFlags & DEMO_FILTER_ON) == 0) {
         return;
     }
-    gRenderer.AddDrawable(&a0->mUnk_18[0]);
-    gRenderer.AddDrawable(&a0->mUnk_18[1]);
+    gRenderer.AddDrawable(&filter->mDraws[0]);
+    gRenderer.AddDrawable(&filter->mDraws[1]);
 }
 
-s32 CDemoColorFilter::CDraw::func_v2(s32 a1, Vec2 *a2) {
+s32 CDemoColorFilter::CDraw::func_v2(s32 depth, Vec2 *unused) {
     G3_Identity();
     G3_Scale(0x1000000, 0x1000000, 0x1000);
-    G3_Translate(0, 0, a1 + 1);
+    G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CDemoColorFilter::CDraw::func_v3(IDrawableListener *a1) {
-    s32 t5;
+void CDemoColorFilter::CDraw::func_v3(IDrawableListener *listener) {
+    s32 attribute;
 
-    if (mUnk_10 >> 0xc == 0) {
+    if (mAlpha >> 0xc == 0) {
         return;
     }
     reg_G3_TEXIMAGE_PARAM = 0;
-    t5 = (mUnk_0c << 0x18) | 0xc0;
-    reg_G3_POLYGON_ATTR = (mUnk_10 >> 0xc << 0x10) | t5;
-    G3_Color(mUnk_14);
+    attribute = (mPolygonId << 0x18) | 0xc0;
+    reg_G3_POLYGON_ATTR = (mAlpha >> 0xc << 0x10) | attribute;
+    G3_Color(mColor);
     G3_Begin(1);
     G3_Vtx(0, 0, 0);
     G3_VtxXY(0, 0xc0);
@@ -89,8 +89,8 @@ void CDemoColorFilter::CDraw::func_v3(IDrawableListener *a1) {
     G3_VtxXY(0x100, 0);
     G3_End();
     G3_RestoreMtx(0);
-    if (!a1) {
+    if (!listener) {
         return;
     }
-    a1->OnDrawDone();
+    listener->OnDrawDone();
 }

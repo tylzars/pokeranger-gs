@@ -49,22 +49,22 @@
 #include "g3_inlines.h"
 #include "fx_mtx44.h"
 
-CDemoObject::CDemoObject() : mUnk_49c(this) {}
+CDemoObject::CDemoObject() : mTextureDraw(this) {}
 
-void CDemoObject::func_ov028_020d4788() {
-    mUnk_454 = 0;
-    mUnk_464 = 0;
-    mUnk_472 = 0;
-    mUnk_480 = 0;
+void CDemoObject::ResetParams() {
+    mSpeedFrameCount = 0;
+    mScaleFrameCount = 0;
+    mAlphaFrameCount = 0;
+    mRotationFrameCount = 0;
     mDrawImp.mScaleX = 0x1000;
     mDrawImp.mScaleY = 0x1000;
     mAlpha = 0x1f;
-    mUnk_478 = 0;
+    mRotation = 0;
     mDrawImp.mAngle = 0;
     mDrawImp.mSin = FX_SinCosTable_[mDrawImp.mAngle >> 4 << 1];
     mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4 << 1) + 1];
-    mUnk_1d8 = 0;
-    mUnk_49c.mUnk_18 = 0;
+    mFlags = 0;
+    mTextureDraw.mTextureData = NULL;
 }
 
 void CDemoObject::Update(s32 a1) {
@@ -72,39 +72,39 @@ void CDemoObject::Update(s32 a1) {
     s32 v2;
     s32 v3;
 
-    if ((mUnk_1d8 & 0x80000000) != 0) {
-        mUnk_22c.ExecInstructions(0xfffff);
+    if ((mFlags & DEMO_OBJECT_SCRIPT_RUNNING) != 0) {
+        mScriptRunner.ExecInstructions(0xfffff);
     }
-    v1 = mUnk_1d4;
+    v1 = mState;
     switch (v1) {
-        case 4:
+        case DEMO_OBJECT_STATE_MOVING:
             v2 = 0;
             v3 = mMover.mMoveKind;
             if (v3 != MOVER_KIND_NONE && v3 != 6) {
                 v2 = 1;
             }
             if (v2 == 0) {
-                mUnk_1d4 = 1;
+                mState = DEMO_OBJECT_STATE_IDLE;
             }
             break;
-        case 9:
-            func_ov028_020d4a50();
+        case DEMO_OBJECT_STATE_MOVING_BY_SPEED:
+            UpdateMoveBySpeed();
             break;
-        case 7:
-            func_ov028_020d48e4();
+        case DEMO_OBJECT_STATE_ARCING:
+            UpdateArcMove();
             break;
-        case 8:
-            func_ov028_020d4b58();
+        case DEMO_OBJECT_STATE_SWAYING:
+            UpdateSway();
             break;
-        case 0xa:
-            func_ov028_020d50ac();
+        case DEMO_OBJECT_STATE_CIRCLING:
+            UpdateCircleMove();
             break;
     }
     CActor::Update(a1);
-    func_ov028_020d4e14();
-    func_ov028_020d4e9c();
-    func_ov028_020d4f28();
-    func_ov028_020d5000();
+    UpdateSpeedChange();
+    UpdateScaleChange();
+    UpdateAlphaChange();
+    UpdateRotation();
 }
 
 static inline void CDemoObject_SetPosition(CDemoObject *a, s32 x, s32 y) {
@@ -113,7 +113,7 @@ static inline void CDemoObject_SetPosition(CDemoObject *a, s32 x, s32 y) {
     a->mMover.mGoal.mY = y;
 }
 
-void CDemoObject::func_ov028_020d48e4() {
+void CDemoObject::UpdateArcMove() {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -127,63 +127,63 @@ void CDemoObject::func_ov028_020d48e4() {
     s32 v15;
     struct UnkS32x4 sp0;
 
-    s32 v1 = mUnk_1ec + 1;
-    mUnk_1ec = v1;
-    v2 = mUnk_1e0;
+    s32 v1 = mMoveFrames + 1;
+    mMoveFrames = v1;
+    v2 = mMoveFrameCount;
     if (v1 >= v2) {
-        mUnk_1ec = v2;
-        mUnk_1d4 = 1;
+        mMoveFrames = v2;
+        mState = DEMO_OBJECT_STATE_IDLE;
     }
-    v3 = (u16) ((mUnk_1ec << 0xf) / mUnk_1e0) >> 4 << 1;
+    v3 = (u16) ((mMoveFrames << 0xf) / mMoveFrameCount) >> 4 << 1;
     v4 = FX_SinCosTable_[v3 + 1];
-    v5 = mUnk_220;
+    v5 = mRadius;
     v6 = FX_SinCosTable_[v3];
-    v7 = mUnk_224;
+    v7 = mArcHeight;
     v8 = MUL_FIXED12_ROUNDED(v4, v5);
     v9 = MUL_FIXED12_ROUNDED(v6, v7);
-    v10 = FX_Atan2Idx(mUnk_1fc - mUnk_1f4, mUnk_1f8 - mUnk_1f0) >> 4 << 1;
+    v10 = FX_Atan2Idx(mArcGoalY - mCenterY, mArcGoalX - mCenterX) >> 4 << 1;
     func_02070dfc(&sp0, FX_SinCosTable_[v10], FX_SinCosTable_[v10 + 1]);
-    v14 = mUnk_1f0;
-    v15 = mUnk_1f4;
+    v14 = mCenterX;
+    v15 = mCenterY;
     v14 += (FX_Mul(sp0.mUnk_00, v8) + FX_Mul(sp0.mUnk_08, v9));
     v15 += (FX_Mul(sp0.mUnk_04, v8) + FX_Mul(sp0.mUnk_0c, v9));
     CDemoObject_SetPosition(this, v14, v15);
 }
 
-static inline Unk020031acB func_ov028_020d4a50_inline(const Vec2 &a, const Vec2 &b) {
+static inline Unk020031acB UpdateMoveBySpeed_inline(const Vec2 &a, const Vec2 &b) {
     s32 x = a.mX - b.mX;
     s32 y = a.mY - b.mY;
     return Unk020031acB(x, y);
 }
 
-static inline s32 func_ov028_020d4a50_inline2(Vec2 v) {
+static inline s32 UpdateMoveBySpeed_inline2(Vec2 v) {
     return ComputeApproxLength(v.mX, v.mY);
 }
 
 #pragma opt_propagation off
-void CDemoObject::func_ov028_020d4a50() {
+void CDemoObject::UpdateMoveBySpeed() {
     Vec2 pos = *GetPosition();
     Vec2 d;
-    d = func_ov028_020d4a50_inline(*&mUnk_1e4, pos);
-    if (func_ov028_020d4a50_inline2(d) <= mUnk_1dc) {
-        pos = *&mUnk_1e4;
-        mUnk_1d4 = 1;
+    d = UpdateMoveBySpeed_inline(*&mMoveGoal, pos);
+    if (UpdateMoveBySpeed_inline2(d) <= mSpeed) {
+        pos = *&mMoveGoal;
+        mState = DEMO_OBJECT_STATE_IDLE;
     } else {
         s32 idx = FX_Atan2Idx(d.mY, d.mX) >> 4 << 1;
-        pos.mX += MUL_FIXED12_ROUNDED(mUnk_1dc, FX_SinCosTable_[idx + 1]);
-        pos.mY += MUL_FIXED12_ROUNDED(mUnk_1dc, FX_SinCosTable_[idx]);
+        pos.mX += MUL_FIXED12_ROUNDED(mSpeed, FX_SinCosTable_[idx + 1]);
+        pos.mY += MUL_FIXED12_ROUNDED(mSpeed, FX_SinCosTable_[idx]);
     }
     mMover.mMoveKind = MOVER_KIND_INSTANT;
     mMover.mGoal.mX = pos.mX;
     mMover.mGoal.mY = pos.mY;
 }
 
-void CDemoObject::func_ov028_020d4b58() {
+void CDemoObject::UpdateSway() {
     Vec2 v = *GetPosition();
 
-    mUnk_228 += mUnk_22a;
-    v.mX = mUnk_1f0 + MUL_FIXED12_ROUNDED(mUnk_220, FX_SinCosTable_[(mUnk_228 >> 4) << 1]);
-    v.mY += mUnk_1dc;
+    mSwayAngle += mSwayAnglePerCall;
+    v.mX = mCenterX + MUL_FIXED12_ROUNDED(mRadius, FX_SinCosTable_[(mSwayAngle >> 4) << 1]);
+    v.mY += mSpeed;
     mMover.mMoveKind = MOVER_KIND_INSTANT;
     mMover.mGoal.mX = v.mX;
     mMover.mGoal.mY = v.mY;
@@ -195,7 +195,7 @@ void CDemoObject::Draw() {
     Vec2 *v1;
     s32 v2;
 
-    if ((mUnk_1d8 & 0x40000000) != 0) {
+    if ((mFlags & DEMO_OBJECT_TEXTURE_DRAW) != 0) {
         if (mAlpha == 0) {
             return;
         }
@@ -203,14 +203,14 @@ void CDemoObject::Draw() {
         v2 = mDrawImp.mScaleX;
         v3 = v1->mX >> 0xc;
         v4 = v1->mY - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset) >> 0xc;
-        func_ov028_020d5238(&mUnk_49c, v3, v4, v2, GetSortKey());
-        gRenderer.AddDrawable(&mUnk_49c);
+        SetDemoObjectDrawParams(&mTextureDraw, v3, v4, v2, GetSortKey());
+        gRenderer.AddDrawable(&mTextureDraw);
         return;
     }
     CDemoActor::Draw();
 }
 
-void CDemoObject::func_ov028_020d4c90(Vec2 *a1, s32 a2, s32 a3) {
+void CDemoObject::StartArcMove(Vec2 *a1, s32 a2, s32 a3) {
     Vec2 *v1;
     s32 v2;
     s32 v3;
@@ -218,178 +218,178 @@ void CDemoObject::func_ov028_020d4c90(Vec2 *a1, s32 a2, s32 a3) {
     v1 = GetPosition();
     v2 = a1->mX - v1->mX;
     v3 = a1->mY - v1->mY;
-    mUnk_1f0 = GetPosition()->mX + (v2 >> 1);
-    mUnk_1f4 = GetPosition()->mY + (v3 >> 1);
-    mUnk_220 = -ComputeApproxLength(v2, v3) >> 1;
-    mUnk_224 = -a2;
-    mUnk_1f8 = a1->mX;
-    mUnk_1fc = a1->mY;
-    mUnk_1e0 = a3;
-    mUnk_1ec = 0;
-    mUnk_1d4 = 7;
+    mCenterX = GetPosition()->mX + (v2 >> 1);
+    mCenterY = GetPosition()->mY + (v3 >> 1);
+    mRadius = -ComputeApproxLength(v2, v3) >> 1;
+    mArcHeight = -a2;
+    mArcGoalX = a1->mX;
+    mArcGoalY = a1->mY;
+    mMoveFrameCount = a3;
+    mMoveFrames = 0;
+    mState = DEMO_OBJECT_STATE_ARCING;
 }
 
 void CDemoObject::StartMoveBySpeed(Vec2 *a1, s32 a2) {
     Vec2 *v1;
     u16 v2;
 
-    mUnk_1e4.mX = a1->mX;
-    mUnk_1e4.mY = a1->mY;
+    mMoveGoal.mX = a1->mX;
+    mMoveGoal.mY = a1->mY;
     v1 = GetPosition();
     v2 = FX_Atan2Idx(a1->mY - v1->mY, a1->mX - v1->mX);
-    mUnk_1dc = a2;
+    mSpeed = a2;
     mMover.StartAngleMove(v2, a2);
-    mUnk_1d4 = 9;
+    mState = DEMO_OBJECT_STATE_MOVING_BY_SPEED;
 }
 
-void CDemoObject::func_ov028_020d4da8(s32 a1, s32 a2) {
+void CDemoObject::StartSway(s32 a1, s32 a2) {
     Vec2 *v1;
 
-    mUnk_228 = 0;
-    mUnk_22a = a1;
-    mUnk_220 = a2;
+    mSwayAngle = 0;
+    mSwayAnglePerCall = a1;
+    mRadius = a2;
     v1 = GetPosition();
-    mUnk_1f0 = v1->mX;
-    mUnk_1f4 = v1->mY;
-    mUnk_1d4 = 8;
+    mCenterX = v1->mX;
+    mCenterY = v1->mY;
+    mState = DEMO_OBJECT_STATE_SWAYING;
 }
 
-void CDemoObject::func_ov028_020d4dec(s32 a1, s32 a2) {
+void CDemoObject::StartSpeedChange(s32 a1, s32 a2) {
     if (a2 == 0) {
-        mUnk_1dc = a1;
+        mSpeed = a1;
         return;
     }
-    mUnk_450 = 0;
-    mUnk_454 = a2;
-    mUnk_458 = mUnk_1dc;
-    mUnk_45c = a1;
+    mSpeedFrames = 0;
+    mSpeedFrameCount = a2;
+    mStartSpeed = mSpeed;
+    mGoalSpeed = a1;
 }
 
-void CDemoObject::func_ov028_020d4e14() {
+void CDemoObject::UpdateSpeedChange() {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    if (mUnk_454 == 0) {
+    if (mSpeedFrameCount == 0) {
         return;
     }
-    v1 = mUnk_450 + 1;
-    mUnk_450 = v1;
-    v2 = mUnk_454;
+    v1 = mSpeedFrames + 1;
+    mSpeedFrames = v1;
+    v2 = mSpeedFrameCount;
     if (v1 >= v2) {
-        v3 = mUnk_45c;
-        mUnk_454 = 0;
+        v3 = mGoalSpeed;
+        mSpeedFrameCount = 0;
     } else {
-        v4 = mUnk_458;
-        v3 = v4 + v1 * (mUnk_45c - v4) / v2;
+        v4 = mStartSpeed;
+        v3 = v4 + v1 * (mGoalSpeed - v4) / v2;
     }
-    mUnk_1dc = v3;
+    mSpeed = v3;
 }
 #pragma opt_propagation reset
 
-void CDemoObject::func_ov028_020d4e70(s32 a1, s32 a2) {
+void CDemoObject::StartScaleChange(s32 a1, s32 a2) {
     if (a2 == 0) {
         mDrawImp.mScaleX = a1;
         mDrawImp.mScaleY = a1;
         return;
     }
-    mUnk_460 = 0;
-    mUnk_464 = a2;
-    mUnk_468 = mDrawImp.mScaleX;
-    mUnk_46c = a1;
+    mScaleFrames = 0;
+    mScaleFrameCount = a2;
+    mStartScale = mDrawImp.mScaleX;
+    mGoalScale = a1;
 }
 
-void CDemoObject::func_ov028_020d4e9c() {
+void CDemoObject::UpdateScaleChange() {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    if (mUnk_464 == 0) {
+    if (mScaleFrameCount == 0) {
         return;
     }
-    v1 = mUnk_460 + 1;
-    mUnk_460 = v1;
-    v2 = mUnk_464;
+    v1 = mScaleFrames + 1;
+    mScaleFrames = v1;
+    v2 = mScaleFrameCount;
     if (v1 >= v2) {
-        v3 = mUnk_46c;
-        mUnk_464 = 0;
+        v3 = mGoalScale;
+        mScaleFrameCount = 0;
     } else {
-        v4 = mUnk_468;
-        v3 = v4 + v1 * (mUnk_46c - v4) / v2;
+        v4 = mStartScale;
+        v3 = v4 + v1 * (mGoalScale - v4) / v2;
     }
     mDrawImp.mScaleX = v3;
     mDrawImp.mScaleY = v3;
 }
 
-void CDemoObject::func_ov028_020d4efc(s32 a1, s32 a2) {
+void CDemoObject::StartAlphaChange(s32 a1, s32 a2) {
     if (a2 == 0) {
         mAlpha = a1;
         return;
     }
-    mUnk_470 = 0;
-    mUnk_472 = a2;
-    mUnk_474 = mAlpha;
-    mUnk_476 = a1;
+    mAlphaFrames = 0;
+    mAlphaFrameCount = a2;
+    mStartAlpha = mAlpha;
+    mGoalAlpha = a1;
 }
 
-void CDemoObject::func_ov028_020d4f28() {
+void CDemoObject::UpdateAlphaChange() {
     s32 v1;
     s32 v2;
     s16 v3;
     s32 v4;
 
-    if (mUnk_472 == 0) {
+    if (mAlphaFrameCount == 0) {
         return;
     }
-    mUnk_470 = mUnk_470 + 1;
-    v1 = mUnk_472;
-    v2 = mUnk_470;
+    mAlphaFrames = mAlphaFrames + 1;
+    v1 = mAlphaFrameCount;
+    v2 = mAlphaFrames;
     if (v2 >= v1) {
-        v3 = mUnk_476;
-        mUnk_472 = 0;
+        v3 = mGoalAlpha;
+        mAlphaFrameCount = 0;
     } else {
-        v4 = mUnk_474;
-        v3 = v4 + v2 * (mUnk_476 - v4) / v1;
+        v4 = mStartAlpha;
+        v3 = v4 + v2 * (mGoalAlpha - v4) / v1;
     }
     mAlpha = v3;
 }
 
-void CDemoObject::func_ov028_020d4f94(s32 a1, s32 a2) {
+void CDemoObject::StartRotation(s32 a1, s32 a2) {
     if (a2 != 0) {
-        mUnk_47c = 0;
-        mUnk_480 = a2;
-        mUnk_484 = mUnk_478;
-        mUnk_488 = a1;
+        mRotationFrames = 0;
+        mRotationFrameCount = a2;
+        mStartRotation = mRotation;
+        mGoalRotation = a1;
         return;
     }
-    mUnk_478 = a1;
+    mRotation = a1;
     mDrawImp.mAngle = a1;
     mDrawImp.mSin = FX_SinCosTable_[mDrawImp.mAngle >> 4 << 1];
     mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4 << 1) + 1];
 }
 
-void CDemoObject::func_ov028_020d5000() {
+void CDemoObject::UpdateRotation() {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    if (mUnk_480 == 0) {
+    if (mRotationFrameCount == 0) {
         return;
     }
-    v1 = mUnk_47c + 1;
-    mUnk_47c = v1;
-    v2 = mUnk_480;
-    v3 = mUnk_488;
+    v1 = mRotationFrames + 1;
+    mRotationFrames = v1;
+    v2 = mRotationFrameCount;
+    v3 = mGoalRotation;
     if (v1 >= v2) {
-        mUnk_480 = 0;
+        mRotationFrameCount = 0;
     } else {
-        v4 = mUnk_484 * (v2 - v1) + v3 * v1;
+        v4 = mStartRotation * (v2 - v1) + v3 * v1;
         v3 = v4 < 0 ? -(-v4 / v2) : v4 / v2;
     }
-    mUnk_478 = v3;
+    mRotation = v3;
     mDrawImp.mAngle = v3;
     mDrawImp.mSin = FX_SinCosTable_[mDrawImp.mAngle >> 4 << 1];
     mDrawImp.mCos = FX_SinCosTable_[(mDrawImp.mAngle >> 4 << 1) + 1];
@@ -406,57 +406,57 @@ static inline s32 Unk_Sin(u16 a) {
 static inline s32 Unk_Cos(u16 a) {
     return (FX_SinCosTable_)[(a >> 4) * 2 + 1];
 }
-void CDemoObject::func_ov028_020d50ac() {
-    mUnk_48c++;
-    u16 ang = (mUnk_494 * (mUnk_490 - mUnk_48c) + mUnk_498 * mUnk_48c) / mUnk_490;
-    s32 r = mUnk_220;
+void CDemoObject::UpdateCircleMove() {
+    mCircleFrames++;
+    u16 ang = (mStartAngle * (mCircleFrameCount - mCircleFrames) + mGoalAngle * mCircleFrames) / mCircleFrameCount;
+    s32 r = mRadius;
     s32 sin = Unk_Sin(ang);
     s32 cos = Unk_Cos(ang);
-    Unk_SetPos(this, mUnk_1f0 + FX_Mul(cos, r), mUnk_1f4 + FX_Mul(sin, r));
-    if (mUnk_48c >= mUnk_490) {
-        mUnk_1d4 = 1;
+    Unk_SetPos(this, mCenterX + FX_Mul(cos, r), mCenterY + FX_Mul(sin, r));
+    if (mCircleFrames >= mCircleFrameCount) {
+        mState = DEMO_OBJECT_STATE_IDLE;
     }
 }
 
 static inline void Unk_Set1f0(CDemoObject *o, s32 x, s32 y) {
-    o->mUnk_1f0 = x;
-    o->mUnk_1f4 = y;
+    o->mCenterX = x;
+    o->mCenterY = y;
 }
-void CDemoObject::func_ov028_020d5168(s32 a1, s32 a2, s32 a3, s32 a4) {
-    mUnk_220 = a1;
-    mUnk_494 = a2;
-    mUnk_498 = a3;
-    mUnk_490 = a4;
-    mUnk_48c = 0;
+void CDemoObject::StartCircleMove(s32 a1, s32 a2, s32 a3, s32 a4) {
+    mRadius = a1;
+    mStartAngle = a2;
+    mGoalAngle = a3;
+    mCircleFrameCount = a4;
+    mCircleFrames = 0;
     s32 idx = (u16) a2 >> 4;
     s32 i = idx * 2;
-    s32 r = mUnk_220;
+    s32 r = mRadius;
     Vec2 *v3 = GetPosition();
     s32 sin = (FX_SinCosTable_)[i];
     s32 cos = (FX_SinCosTable_)[i + 1];
     Unk_Set1f0(this, v3->mX - FX_Mul(cos, r), v3->mY - FX_Mul(sin, r));
-    mUnk_1d4 = 0xa;
+    mState = DEMO_OBJECT_STATE_CIRCLING;
     Vec2 *p = GetPosition();
     Unk_SetPos(this, p->mX, p->mY);
 }
 
-void func_ov028_020d5238(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void SetDemoObjectDrawParams(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     a0->mUnk_04 = a4;
-    a0->mUnk_10 = a1;
-    a0->mUnk_14 = a2;
-    a0->mUnk_1c = a4;
+    a0->mX = a1;
+    a0->mY = a2;
+    a0->mSortKey = a4;
 }
 
 s32 CDemoObject::CDraw::func_v2(s32 a1, struct Vec2 *a2) {
     s32 v1;
 
     G3_RestoreMtx(0);
-    v1 = mUnk_1c;
+    v1 = mSortKey;
     a1++;
     if (v1 < 0) {
         a1 = v1;
     }
-    G3_Translate(mUnk_10, mUnk_14, a1);
+    G3_Translate(mX, mY, a1);
     return 1;
 }
 
@@ -476,19 +476,19 @@ void CDemoObject::CDraw::func_v3(IDrawableListener *a1) {
     u16 v15;
     s16 v16;
 
-    v1 = mUnk_18;
+    v1 = mTextureData;
     if (!v1) {
         return;
     }
     v2 = v1->mUnk_40;
     v3 = v2->mVramKey;
     G3_TexPlttBase((u16) v3 << 3, v2->mFormat);
-    v5 = mUnk_18->mUnk_3c;
+    v5 = mTextureData->mUnk_3c;
     reg_G3_TEXIMAGE_PARAM = (u16) v5->mVramKey & -0xe0000001 | (v5->mFormat << 0x1a) | 0x40000000 |
                             (v5->mWidthCode << 0x14) | (v5->mHeightCode << 0x17) | 0x30000;
-    G3_PolygonAttr(0, 0, 3, mUnk_20, mUnk_0c->mAlpha, 0);
+    G3_PolygonAttr(0, 0, 3, mPolygonId, mActor->mAlpha, 0);
     G3_Color(0x7fff);
-    v6 = mUnk_18->mUnk_3c;
+    v6 = mTextureData->mUnk_3c;
     v7 = 8 << v6->mWidthCode;
     v9 = 8 << v6->mHeightCode;
     G3_Begin(1);

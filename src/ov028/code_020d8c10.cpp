@@ -114,7 +114,7 @@ void CDemoWaterState::func_v1(CDemoContext *param_1, s32 a2) {
                 a1->mUnk_1c4 = 4;
                 return;
             }
-            if (func_ov028_020d28c0(a1, 0x2fff) != 1) {
+            if (PlaySoundIfInputPressed(a1, 0x2fff) != TRUE) {
                 return;
             }
             a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x40;
@@ -134,11 +134,11 @@ void CDemoWaterState::func_v1(CDemoContext *param_1, s32 a2) {
 void CDemoWaterState::func_v5(CDemoContext *a1) {
     mUnk_0c.func_ov028_020d63a8();
     a1->mUnk_17c.DeleteAllData();
-    a1->mUnk_1d8->func_ov028_020d42a8();
+    a1->mUnk_1d8->DisableAllObjects();
 }
 
 void CDemoWaterState::func_v3() {
-    mUnk_0c.func_ov028_020d6cb0(&data_ov028_020dd700->mUnk_04.mUnk_04.mPos);
+    mUnk_0c.func_ov028_020d6cb0(&gCurrentDemoContext->mUnk_04.mUnk_04.mPos);
 }
 
 CDemoWaterState data_ov028_020de848;

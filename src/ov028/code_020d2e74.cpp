@@ -11,96 +11,96 @@
 #include "code_0207112c.h"
 #include "main/scene_ids.h"
 
-void Unkov028_020dd714::func_ov028_020d2e74(s32 a1, Vec3 *a2) {
+void Unkov028_020dd714::Init(s32 pitch, Vec3 *target) {
     mUnk_00 = mUnk_00 | 1;
     MTX_PerspectiveW(0x800, 0xddb, 0x1555, 0x1000, 0x800000, 0x1000, &mUnk_64);
     mUnk_30.x = 0;
     mUnk_30.y = 0;
     mUnk_30.z = 0;
-    if (a2) {
-        mUnk_104 = a2;
+    if (target) {
+        mUnk_104 = target;
     } else {
         mUnk_104 = &mUnk_30;
     }
-    mUnk_58 = a1;
+    mUnk_58 = pitch;
     mUnk_5c = 0;
     mUnk_60 = 0;
     mUnk_54 = 0xa646e;
-    func_ov028_020d2fd4();
+    UpdateMatrices();
 }
 
-void Unkov028_020dd714::func_ov028_020d2f10(s32 a1) {
-    u32 v1;
-    u32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void Unkov028_020dd714::Update(s32 frames) {
+    u32 pitchFrames;
+    u32 frameCount;
+    s32 weighted;
+    s32 value;
+    s32 roll;
+    s32 nextUp;
+    s32 nextDown;
 
     if ((mUnk_00 & 1) == 0) {
         return;
     }
     if (mUnk_20 != 0) {
-        v1 = mUnk_1c + 1;
-        mUnk_1c = v1;
-        v2 = mUnk_20;
-        if (v1 >= v2) {
+        pitchFrames = mUnk_1c + 1;
+        mUnk_1c = pitchFrames;
+        frameCount = mUnk_20;
+        if (pitchFrames >= frameCount) {
             mUnk_20 = 0;
             mUnk_58 = mUnk_118;
         } else {
-            v3 = mUnk_114 * (v2 - v1) + mUnk_118 * v1;
-            v4 = v3 < 0 ? -(-v3 / v2) : v3 / v2;
-            mUnk_58 = v4;
+            weighted = mUnk_114 * (frameCount - pitchFrames) + mUnk_118 * pitchFrames;
+            value = weighted < 0 ? -(-weighted / frameCount) : weighted / frameCount;
+            mUnk_58 = value;
         }
-        v5 = mUnk_60;
-        if (v5 > 0) {
-            v7 = v5 - 0x16c;
-            mUnk_60 = v7;
-            if (v7 < 0) {
+        roll = mUnk_60;
+        if (roll > 0) {
+            nextDown = roll - 0x16c;
+            mUnk_60 = nextDown;
+            if (nextDown < 0) {
                 mUnk_60 = 0;
             }
-        } else if (v5 < 0) {
-            v6 = v5 + 0x16c;
-            mUnk_60 = v6;
-            if (v6 > 0) {
+        } else if (roll < 0) {
+            nextUp = roll + 0x16c;
+            mUnk_60 = nextUp;
+            if (nextUp > 0) {
                 mUnk_60 = 0;
             }
         }
     }
-    func_ov028_020d2fd4();
+    UpdateMatrices();
 }
 
-void Unkov028_020dd714::func_ov028_020d2fd4() {
+void Unkov028_020dd714::UpdateMatrices() {
     Vec3 center = *mUnk_104;
-    u16 yaw = mUnk_58;
-    u16 turn = mUnk_5c;
+    u16 pitch = mUnk_58;
+    u16 yawAngle = mUnk_5c;
     u16 roll = mUnk_60;
-    mUnk_24.x = FX_Mul(FX_CosIdx(yaw), mUnk_54);
-    mUnk_24.y = FX_Mul(FX_SinIdx(yaw), mUnk_54);
-    s32 sinTurn = FX_SinIdx(turn);
-    mUnk_24.z = FX_Mul(FX_CosIdx(yaw), mUnk_54);
-    mUnk_24.x = center.x + FX_Mul(mUnk_24.x, sinTurn);
+    mUnk_24.x = FX_Mul(FX_CosIdx(pitch), mUnk_54);
+    mUnk_24.y = FX_Mul(FX_SinIdx(pitch), mUnk_54);
+    s32 sinYaw = FX_SinIdx(yawAngle);
+    mUnk_24.z = FX_Mul(FX_CosIdx(pitch), mUnk_54);
+    mUnk_24.x = center.x + FX_Mul(mUnk_24.x, sinYaw);
     mUnk_24.y += center.y;
     s32 sinRoll = FX_SinIdx(roll);
-    s32 cosTurn = FX_CosIdx(turn);
+    s32 cosYaw = FX_CosIdx(yawAngle);
     s32 cosRoll = FX_CosIdx(roll);
-    mUnk_24.z = center.z + FX_Mul(mUnk_24.z, cosTurn);
-    mUnk_3c.x = FX_Mul(sinRoll, cosTurn);
+    mUnk_24.z = center.z + FX_Mul(mUnk_24.z, cosYaw);
+    mUnk_3c.x = FX_Mul(sinRoll, cosYaw);
     mUnk_3c.y = cosRoll;
-    mUnk_3c.z = -FX_Mul(sinRoll, sinTurn);
+    mUnk_3c.z = -FX_Mul(sinRoll, sinYaw);
     MTX_LookAt(&mUnk_24, &mUnk_3c, mUnk_104, &mUnk_a4);
     MTX_Inverse43(&mUnk_a4, &mUnk_d4);
     VEC_Subtract(mUnk_104, &mUnk_24, &mUnk_48);
     VEC_Normalize(&mUnk_48, &mUnk_108);
 }
 
-void func_ov028_020d31b0(Unkov028_020dd714 *a0) {
+void LoadCameraMatrices(Unkov028_020dd714 *camera) {
     G3_MtxMode(0);
-    G3_LoadMtx44(&a0->mUnk_64);
+    G3_LoadMtx44(&camera->mUnk_64);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(2);
-    G3_LoadMtx43(&a0->mUnk_a4);
+    G3_LoadMtx43(&camera->mUnk_a4);
     reg_G3_MTX_STORE = 0;
     G3_MtxMode(1);
     G3_Scale(0x1000000, 0x1000000, 0x1000000);
@@ -108,154 +108,155 @@ void func_ov028_020d31b0(Unkov028_020dd714 *a0) {
     reg_G3_MTX_STORE = 0;
 }
 
-CDemoObject *func_ov028_020d3228(s32 a0) {
-    return (CDemoObject *) (data_ov028_020dd700->mUnk_1d8)->FindActor(a0 | 0x10000000);
+CDemoObject *FindDemoObject(s32 objectId) {
+    return (CDemoObject *) (gCurrentDemoContext->mUnk_1d8)->FindActor(objectId | DEMO_OBJECT_ID_FLAG);
 }
 
-s32 func_ov028_020d3248(s32 *a0) {
-    u32 v1;
-    u16 v3;
-    s32 v4;
+s32 GetDemoRandomSyscall(s32 *args) {
+    u32 unused;
+    u16 range;
+    s32 result;
 
-    v3 = *a0;
-    v4 = MATH_Rand16_i(&gRandContext, v3);
-    return v4;
+    range = *args;
+    result = MATH_Rand16_i(&gRandContext, range);
+    return result;
 }
 
-s32 func_ov028_020d3280(s32 *a0) {
-    gScreenFaders.StartFadeIn(a0[0], a0[1], a0[2]);
+s32 StartDemoFadeInSyscall(s32 *args) {
+    gScreenFaders.StartFadeIn(args[0], args[1], args[2]);
     return 0;
 }
 
-s32 func_ov028_020d329c(s32 *a0) {
-    gScreenFaders.StartFadeOut(a0[0], a0[1], a0[2]);
+s32 StartDemoFadeOutSyscall(s32 *args) {
+    gScreenFaders.StartFadeOut(args[0], args[1], args[2]);
     return 0;
 }
 
-s32 func_ov028_020d32b8(s32 *a0) {
-    class ScreenFaders *v1;
+s32 IsDemoFadingSyscall(s32 *args) {
+    class ScreenFaders *faders;
 
-    v1 = &gScreenFaders;
-    if (!v1) {
+    faders = &gScreenFaders;
+    if (!faders) {
         return 0;
     }
-    return v1->IsFading(*a0);
+    return faders->IsFading(*args);
 }
 
-s32 func_ov028_020d32e0(s32 *a0) {
-    u16 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    CDemoColorFilter *v5;
+s32 StartDemoColorFilterFadeSyscall(s32 *args) {
+    u16 color;
+    s32 startAlpha;
+    s32 goalAlpha;
+    s32 frameCount;
+    CDemoColorFilter *filter;
 
-    v1 = a0[0];
-    v2 = a0[1];
-    v3 = a0[2];
-    v4 = a0[3];
-    v5 = &data_ov028_020dd700->mUnk_120;
-    if (v5 != 0) {
-        v5->mUnk_18[0].mUnk_14 = v1;
-        v5->mUnk_18[1].mUnk_14 = v1;
-        v5->func_ov028_020d2c7c(v2, v3, v4, 0x10000);
+    color = args[0];
+    startAlpha = args[1];
+    goalAlpha = args[2];
+    frameCount = args[3];
+    filter = &gCurrentDemoContext->mUnk_120;
+    if (filter != NULL) {
+        filter->mDraws[0].mColor = color;
+        filter->mDraws[1].mColor = color;
+        filter->StartFade(startAlpha, goalAlpha, frameCount, 0x10000);
     }
     return 0;
 }
 
-s32 func_ov028_020d3324(s32 *a0) {
-    CDemoColorFilter *v1;
+BOOL IsDemoColorFilterFadingSyscall(s32 *args) {
+    CDemoColorFilter *filter;
 
-    v1 = &data_ov028_020dd700->mUnk_120;
-    if (v1 != 0) {
-        return (v1->mUnk_00 & 2) == 0;
+    filter = &gCurrentDemoContext->mUnk_120;
+    if (filter != NULL) {
+        return (filter->mFlags & DEMO_FILTER_FADE_DONE) == 0;
     }
+    return FALSE;
+}
+
+s32 SetDemoToFieldSceneSyscall(s32 *args) {
+    s32 index;
+
+    index = *args;
+    gCurrentDemoContext->mUnk_1d4 = SCENE_ID_SKY_TO_FIELD;
+    *&gSkyToFieldIndex = index;
     return 0;
 }
 
-s32 func_ov028_020d3354(s32 *a0) {
-    s32 v1;
+s32 SetDemoUnusedStringSyscall(s32 *args) {
+    CDemoContext *context;
 
-    v1 = *a0;
-    data_ov028_020dd700->mUnk_1d4 = SCENE_ID_SKY_TO_FIELD;
-    *&gSkyToFieldIndex = v1;
+    context = gCurrentDemoContext;
+    context->SetUnusedString((void *) *args);
+    context->mUnk_1cc = context->mUnk_1cc | 1;
     return 0;
 }
 
-s32 func_ov028_020d3380(s32 *a0) {
-    CDemoContext *v1;
-
-    v1 = data_ov028_020dd700;
-    v1->func_ov028_020d27fc((void *) *a0);
-    v1->mUnk_1cc = v1->mUnk_1cc | 1;
+s32 RunDemoScriptFunctionSyscall(s32 *args) {
+    gCurrentDemoContext->mUnk_1e0.func_ov028_020d7910((s8 *) *args);
     return 0;
 }
 
-s32 func_ov028_020d33b0(s32 *a0) {
-    data_ov028_020dd700->mUnk_1e0.func_ov028_020d7910((s8 *) *a0);
+s32 StartDemoScriptFunctionSyscall(s32 *args) {
+    gCurrentDemoContext->mUnk_1e0.func_ov028_020d7938((s8 *) *args);
     return 0;
 }
 
-s32 func_ov028_020d33d4(s32 *a0) {
-    data_ov028_020dd700->mUnk_1e0.func_ov028_020d7938((s8 *) *a0);
-    return 0;
-}
+s32 MoveDemoObjectByDistanceSyscall(s32 *args) {
+    s32 frameCount;
+    s32 distance;
+    s32 angle;
+    struct CDemoObject *object;
 
-s32 func_ov028_020d33f8(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct CDemoObject *v4;
-
-    v1 = a0[1];
-    v2 = a0[2];
-    v3 = a0[3];
-    v4 = func_ov028_020d3228(a0[0]);
-    if (v4) {
-        if (v3 == 0xc000) {
-            v2 = -v2;
+    frameCount = args[1];
+    distance = args[2];
+    angle = args[3];
+    object = FindDemoObject(args[0]);
+    if (object) {
+        if (angle == 0xc000) {
+            distance = -distance;
         }
-        v4->mUnk_1dc = v2 / v1;
-        v4->mUnk_1e0 = v1;
-        v4->mUnk_1d4 = 6;
+        object->mSpeed = distance / frameCount;
+        object->mMoveFrameCount = frameCount;
+// CDemoObject::Update has no case for this state, so this call moves nothing.
+        object->mState = DEMO_OBJECT_STATE_MOVING_BY_DISTANCE;
     }
     return 0;
 }
 
-s32 func_ov028_020d3438(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct CDemoObject *v4;
-    Vec2 b0;
+s32 MoveDemoObjectByFramesSyscall(s32 *args) {
+    s32 objectId;
+    s32 goalY;
+    s32 frameCount;
+    struct CDemoObject *object;
+    Vec2 goal;
 
-    v1 = a0[0];
-    v2 = a0[2] << 0xc;
-    b0.mX = a0[1] << 0xc;
-    b0.mY = v2;
-    v3 = a0[3];
-    v4 = func_ov028_020d3228(v1);
-    if (v4) {
-        v4->mMover.StartMoveByFrames(&b0, v3);
-        v4->mUnk_1d4 = 4;
+    objectId = args[0];
+    goalY = args[2] << 0xc;
+    goal.mX = args[1] << 0xc;
+    goal.mY = goalY;
+    frameCount = args[3];
+    object = FindDemoObject(objectId);
+    if (object) {
+        object->mMover.StartMoveByFrames(&goal, frameCount);
+        object->mState = DEMO_OBJECT_STATE_MOVING;
     }
     return 0;
 }
 
-s32 func_ov028_020d3490(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CDemoObject *v4;
-    Vec2 sp0;
+s32 MoveDemoObjectBySpeedSyscall(s32 *args) {
+    s32 objectId;
+    s32 goalY;
+    s32 speed;
+    CDemoObject *object;
+    Vec2 goal;
 
-    v1 = a0[0];
-    v2 = a0[2] << 0xc;
-    sp0.mX = a0[1] << 0xc;
-    sp0.mY = v2;
-    v3 = a0[3];
-    v4 = func_ov028_020d3228(v1);
-    if (v4) {
-        v4->StartMoveBySpeed(&sp0, v3);
+    objectId = args[0];
+    goalY = args[2] << 0xc;
+    goal.mX = args[1] << 0xc;
+    goal.mY = goalY;
+    speed = args[3];
+    object = FindDemoObject(objectId);
+    if (object) {
+        object->StartMoveBySpeed(&goal, speed);
     }
     return 0;
 }

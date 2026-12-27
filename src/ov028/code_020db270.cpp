@@ -90,14 +90,14 @@ void CDemoSky::func_ov028_020db288() {}
 void CDemoSky::Update(s32 a1) {}
 
 void CActor::func_ov028_020db290() {
-    SetData(data_ov028_020dd700->mUnk_17c.FindOrLoadData(0x257c, -1, 5, 0, 0, 0, 0, 0, 0), 0);
+    SetData(gCurrentDemoContext->mUnk_17c.FindOrLoadData(0x257c, -1, 5, 0, 0, 0, 0, 0, 0), 0);
     Enable();
     SetAnim(1, 0);
     SetPositionXY(0x80000, 0x60000);
 }
 
 void CDemoSky::Draw() {
-    if (data_ov028_020dd700->mUnk_65c != 1) {
+    if (gCurrentDemoContext->mUnk_65c != 1) {
         return;
     }
     CDemoActor::Draw();

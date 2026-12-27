@@ -51,7 +51,7 @@ void func_ov028_020db38c(Unkov028_020db374 *a0) {
     b0.UnloadCharFile();
     b0.UnloadScreenFile();
     b0.UnloadPaletteFile();
-    data_ov028_020dd700->func_ov028_020d2854(0x10000e8);
+    gCurrentDemoContext->LoadMessageFile(0x10000e8);
     v4 = gMessageFiles.GetMessage(0x10000e8, 9);
     v1->InitBox(0, 0x20, 2, 0, 0xb, 0x60, -1, 0, 0xe, 0x1000115, 0);
     v1->PrintText(0, 0x80, 2, 1, v4, 1);

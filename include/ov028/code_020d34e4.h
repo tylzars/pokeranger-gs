@@ -15,21 +15,35 @@ struct Unk01ff8050B;
 struct Vec2;
 class CSkyEnvEffectManage;
 
+#define DEMO_OBJECT_STATE_IDLE 1
+#define DEMO_OBJECT_STATE_MOVING 4
+#define DEMO_OBJECT_STATE_MOVING_BY_DISTANCE 6
+#define DEMO_OBJECT_STATE_ARCING 7
+#define DEMO_OBJECT_STATE_SWAYING 8
+#define DEMO_OBJECT_STATE_MOVING_BY_SPEED 9
+#define DEMO_OBJECT_STATE_CIRCLING 0xa
+#define DEMO_OBJECT_ID_FLAG 0x10000000
+#define DEMO_OBJECT_SCRIPT_RUNNING 0x80000000
+#define DEMO_OBJECT_TEXTURE_DRAW 0x40000000
+#define DEMO_OBJECT_SINGLE_COUNT 0x20
+#define DEMO_OBJECT_COUNT 0x44
+#define DEMO_RISING_GROUP_SIZE 6
+#define DEMO_RISING_GROUP_LAST 5
 class CDemoObjectManage : public CActorManage {
 public:
-    CDemoObjectManage() : mUnk_14(-1) {}
+    CDemoObjectManage() : mUpdatingObjectId(-1) {}
     virtual ~CDemoObjectManage() {}
     virtual void UpdateActors(s32 a1);
     virtual void Draw();
     virtual CActor *CreateActor();
-    void func_ov028_020d3e2c();
-    s32 func_ov028_020d4268();
-    class CDemoObject *func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov028_020d42a8();
-    CDemoObject *func_ov028_020d44ec(s32 a1, s32 a2);
+    void InitObjects();
+    s32 FindFreeIndex();
+    class CDemoObject *SpawnObject(s32 a1, s32 a2, s32 a3, s32 a4);
+    void SpawnRisingGroup(s32 a1, s32 a2, s32 a3, s32 a4);
+    void DisableAllObjects();
+    CDemoObject *SpawnTextureObject(s32 a1, s32 a2);
 
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mUpdatingObjectId;
 };
 
 struct Unkov028_020d59a0Z;
@@ -38,155 +52,155 @@ class CDemoActor : public CActor {
 public:
     class CDraw : public CDrawable {
     public:
-        CDraw(CActor *a1) : mUnk_0c(a1) {}
+        CDraw(CActor *actor) : mActor(actor) {}
         virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
-        /* 0c */ CActor *mUnk_0c;
-        /* 10 */ s32 mUnk_10;
-        /* 14 */ s32 mUnk_14;
-        /* 18 */ class CActorDLCell *mUnk_18;
-        /* 1c */ s32 mUnk_1c;
+        /* 0c */ CActor *mActor;
+        /* 10 */ s32 mX;
+        /* 14 */ s32 mY;
+        /* 18 */ class CActorDLCell *mCell;
+        /* 1c */ s32 mSortKey;
     };
 
-    CDemoActor() : mUnk_1d4(1), mUnk_1d8(0), mUnk_1dc(0), mUnk_200(this) {}
+    CDemoActor() : mState(DEMO_OBJECT_STATE_IDLE), mFlags(0), mSpeed(0), mDraw(this) {}
     virtual void Update(s32 a1);
     virtual void Draw();
-    void func_ov028_020d548c(s32 a1);
+    void StopWithAnim(s32 a1);
 
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ struct Vec2 mUnk_1e4;
-    /* 1ec */ s32 mUnk_1ec;
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ s32 mUnk_1f8;
-    /* 1fc */ s32 mUnk_1fc;
-    /* 200 */ CDraw mUnk_200;
+    /* 1d4 */ s32 mState;
+    /* 1d8 */ s32 mFlags;
+    /* 1dc */ s32 mSpeed;
+    /* 1e0 */ s32 mMoveFrameCount;
+    /* 1e4 */ struct Vec2 mMoveGoal;
+    /* 1ec */ s32 mMoveFrames;
+    /* 1f0 */ s32 mCenterX;
+    /* 1f4 */ s32 mCenterY;
+    /* 1f8 */ s32 mArcGoalX;
+    /* 1fc */ s32 mArcGoalY;
+    /* 200 */ CDraw mDraw;
 };
 
 class CDemoObject : public CDemoActor {
 public:
     class CDraw : public CDrawable {
     public:
-        CDraw(CActor *a1) : mUnk_0c(a1) {}
+        CDraw(CActor *actor) : mActor(actor) {}
         virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
-        /* 0c */ CActor *mUnk_0c;
-        /* 10 */ s32 mUnk_10;
-        /* 14 */ s32 mUnk_14;
-        /* 18 */ struct Unkov028_020d59a0Z *mUnk_18;
-        /* 1c */ s32 mUnk_1c;
-        /* 20 */ s32 mUnk_20;
+        /* 0c */ CActor *mActor;
+        /* 10 */ s32 mX;
+        /* 14 */ s32 mY;
+        /* 18 */ struct Unkov028_020d59a0Z *mTextureData;
+        /* 1c */ s32 mSortKey;
+        /* 20 */ s32 mPolygonId;
     };
 
     CDemoObject();
-    void func_ov028_020d48e4();
-    void func_ov028_020d4a50();
-    void func_ov028_020d4b58();
-    void func_ov028_020d4e14();
-    void func_ov028_020d4e9c();
-    void func_ov028_020d4f28();
-    void func_ov028_020d5000();
-    void func_ov028_020d50ac();
+    void UpdateArcMove();
+    void UpdateMoveBySpeed();
+    void UpdateSway();
+    void UpdateSpeedChange();
+    void UpdateScaleChange();
+    void UpdateAlphaChange();
+    void UpdateRotation();
+    void UpdateCircleMove();
     virtual void Update(s32 a1);
     virtual void Draw();
     virtual void StartMoveBySpeed(struct Vec2 *a1, s32 a2);
     virtual s32 GetSortKey();
-    void func_ov028_020d4e70(s32 a1, s32 a2);
-    void func_ov028_020d4efc(s32 a1, s32 a2);
-    void func_ov028_020d4f94(s32 a1, s32 a2);
-    void func_ov028_020d5168(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov028_020d4788();
-    void func_ov028_020d4c90(Vec2 *a1, s32 a2, s32 a3);
-    void func_ov028_020d4da8(s32 a1, s32 a2);
-    void func_ov028_020d4dec(s32 a1, s32 a2);
+    void StartScaleChange(s32 a1, s32 a2);
+    void StartAlphaChange(s32 a1, s32 a2);
+    void StartRotation(s32 a1, s32 a2);
+    void StartCircleMove(s32 a1, s32 a2, s32 a3, s32 a4);
+    void ResetParams();
+    void StartArcMove(Vec2 *a1, s32 a2, s32 a3);
+    void StartSway(s32 a1, s32 a2);
+    void StartSpeedChange(s32 a1, s32 a2);
 
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ s32 mUnk_224;
-    /* 228 */ u16 mUnk_228;
-    /* 22a */ u16 mUnk_22a;
-    /* 22c */ ScriptRunner mUnk_22c;
-    /* 250 */ u8 mUnk_250[0x200];
-    /* 450 */ s32 mUnk_450;
-    /* 454 */ s32 mUnk_454;
-    /* 458 */ s32 mUnk_458;
-    /* 45c */ s32 mUnk_45c;
-    /* 460 */ s32 mUnk_460;
-    /* 464 */ s32 mUnk_464;
-    /* 468 */ s32 mUnk_468;
-    /* 46c */ s32 mUnk_46c;
-    /* 470 */ s16 mUnk_470;
-    /* 472 */ s16 mUnk_472;
-    /* 474 */ s16 mUnk_474;
-    /* 476 */ s16 mUnk_476;
-    /* 478 */ s32 mUnk_478;
-    /* 47c */ s32 mUnk_47c;
-    /* 480 */ s32 mUnk_480;
-    /* 484 */ s32 mUnk_484;
-    /* 488 */ s32 mUnk_488;
-    /* 48c */ s32 mUnk_48c;
-    /* 490 */ s32 mUnk_490;
-    /* 494 */ s32 mUnk_494;
-    /* 498 */ s32 mUnk_498;
-    /* 49c */ CDraw mUnk_49c;
+    /* 220 */ s32 mRadius;
+    /* 224 */ s32 mArcHeight;
+    /* 228 */ u16 mSwayAngle;
+    /* 22a */ u16 mSwayAnglePerCall;
+    /* 22c */ ScriptRunner mScriptRunner;
+    /* 250 */ u8 mScriptStack[0x200];
+    /* 450 */ s32 mSpeedFrames;
+    /* 454 */ s32 mSpeedFrameCount;
+    /* 458 */ s32 mStartSpeed;
+    /* 45c */ s32 mGoalSpeed;
+    /* 460 */ s32 mScaleFrames;
+    /* 464 */ s32 mScaleFrameCount;
+    /* 468 */ s32 mStartScale;
+    /* 46c */ s32 mGoalScale;
+    /* 470 */ s16 mAlphaFrames;
+    /* 472 */ s16 mAlphaFrameCount;
+    /* 474 */ s16 mStartAlpha;
+    /* 476 */ s16 mGoalAlpha;
+    /* 478 */ s32 mRotation;
+    /* 47c */ s32 mRotationFrames;
+    /* 480 */ s32 mRotationFrameCount;
+    /* 484 */ s32 mStartRotation;
+    /* 488 */ s32 mGoalRotation;
+    /* 48c */ s32 mCircleFrames;
+    /* 490 */ s32 mCircleFrameCount;
+    /* 494 */ s32 mStartAngle;
+    /* 498 */ s32 mGoalAngle;
+    /* 49c */ CDraw mTextureDraw;
 };
 
-void func_ov028_020d5238(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, CActorDLCell *a4, s32 a5);
+void SetDemoObjectDrawParams(CDemoObject::CDraw *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void SetDemoActorDrawParams(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, CActorDLCell *a4, s32 a5);
 
-s32 func_ov028_020d353c(s32 *a0);
-s32 func_ov028_020d3570(s32 *a0);
-s32 func_ov028_020d3594(s32 *a0);
-s32 func_ov028_020d35c4(s32 *a0);
-s32 func_ov028_020d3724(s32 *a0);
-s32 func_ov028_020d376c(s32 *a0);
-s32 func_ov028_020d37b4(s32 *a0);
-s32 func_ov028_020d382c(s32 *a0);
-s32 func_ov028_020d3850(s32 *a0);
-s32 func_ov028_020d3874(s32 *a0);
-s32 func_ov028_020d389c(s32 *a0);
-s32 func_ov028_020d38c4(struct Vec2 *a0);
-s32 func_ov028_020d38f4(s32 *a0);
-s32 func_ov028_020d391c(s32 *a0);
-s32 func_ov028_020d3930(s32 *a0);
-s32 func_ov028_020d3958(s32 *a0);
-s32 func_ov028_020d3990(s32 *a0);
-s32 func_ov028_020d39b8(s32 *a0);
-s32 func_ov028_020d39f0(s32 *a0);
-s32 func_ov028_020d3a18(s32 *a0);
-s32 func_ov028_020d3a38(struct Vec2 *a0);
-void func_ov028_020d3a64(void);
-s32 func_ov028_020d3a80(s32 *a0);
-s32 func_ov028_020d3acc(s32 *a0);
-s32 func_ov028_020d3b04(s32 *a0);
-s32 func_ov028_020d3b34(s32 *a0);
-s32 func_ov028_020d3bb0(s32 *a0);
-s32 func_ov028_020d3bcc(s32 *a0);
-s32 func_ov028_020d3bfc(s32 *a0);
-s32 func_ov028_020d3c10(s32 *a0);
-s32 func_ov028_020d3c44(s32 *a0);
-s32 func_ov028_020d3c80(s32 *a0);
-s32 func_ov028_020d3cc0(s32 *a0);
-s32 func_ov028_020d3cdc(s32 *a0);
-s32 func_ov028_020d3cf8(s32 *a0);
-void func_ov028_020d3d14(s32 *a0);
-s32 func_ov028_020d3d2c(s32 *a0);
-s32 func_ov028_020d3d48(s32 *a0);
-s32 func_ov028_020d3d64(s32 *a0);
-s32 func_ov028_020d3d80(s32 *a0);
-s32 func_ov028_020d3d9c(s32 *a0);
-s32 func_ov028_020d3db8(s32 *a0);
-s32 func_ov028_020d3dd4(s32 *a0);
-s32 func_ov028_020d3df4(s32 *a0);
-s32 func_ov028_020d34e4(s32 *a0);
-s32 func_ov028_020d35e4(s32 *a0);
-s32 func_ov028_020d3624(s32 *a0);
-s32 func_ov028_020d366c(s32 *a0);
-s32 func_ov028_020d36b4(struct Vec2 *a0);
-s32 func_ov028_020d36e8(s32 *a0);
-s32 func_ov028_020d37cc(Vec2 *a0);
-s32 func_ov028_020d3c24(Vec2 *a0);
+s32 StartDemoObjectSwaySyscall(s32 *args);
+s32 StopDemoObjectSyscall(s32 *args);
+s32 IsDemoObjectBusySyscall(s32 *args);
+s32 SetDemoObjectSpeedSyscall(s32 *args);
+s32 SpawnDemoObjectSyscall(s32 *args);
+s32 SpawnDemoObjectWithKindsSyscall(s32 *args);
+s32 GetUpdatingDemoObjectIdSyscall(s32 *args);
+s32 ResumeDemoObjectScriptSyscall(s32 *args);
+s32 SuspendDemoObjectScriptSyscall(s32 *args);
+s32 EnableDemoObjectSyscall(s32 *args);
+s32 DisableDemoObjectSyscall(s32 *args);
+s32 SetDemoObjectFacingAngleSyscall(struct Vec2 *args);
+s32 StartDemoObjectSpeedChangeSyscall(s32 *args);
+s32 NopDemoSyscall33(s32 *args);
+s32 StartDemoObjectScaleChangeSyscall(s32 *args);
+s32 StartDemoObjectAlphaChangeSyscall(s32 *args);
+s32 SetDemoObjectSortKeySyscall(s32 *args);
+s32 SetDemoObjectSolidColorSyscall(s32 *args);
+s32 ClearDemoObjectSolidColorSyscall(s32 *args);
+s32 SetDemoObjectAnimSpeedSyscall(s32 *args);
+s32 SetDemoObjectFacingModeSyscall(struct Vec2 *args);
+void GetFreeDemoObjectIndexSyscall(void);
+s32 StartDemoObjectRotationSyscall(s32 *args);
+s32 SpawnDemoRisingGroupSyscall(s32 *args);
+s32 SpawnDemoTextureObjectSyscall(s32 *args);
+s32 MoveDemoObjectInCircleSyscall(s32 *args);
+s32 StartDemoLineScaleChangeSyscall(s32 *args);
+s32 StartDemoLineAlphaChangeSyscall(s32 *args);
+s32 GetDemoCameraXSyscall(s32 *args);
+s32 GetDemoCameraYSyscall(s32 *args);
+s32 StartDemoWaveSpeedChangeSyscall(s32 *args);
+s32 StartDemoEffectAngleChangeSyscall(s32 *args);
+s32 LoadDemoSeqGroupSyscall(s32 *args);
+s32 StartDemoSeqSyscall(s32 *args);
+s32 StopDemoSeqSyscall(s32 *args);
+void IsDemoSeqPlayingSyscall(s32 *args);
+s32 SetDemoSeqTempoRatioSyscall(s32 *args);
+s32 SetDemoSeqVolumeSyscall(s32 *args);
+s32 LoadDemoSoundGroupSyscall(s32 *args);
+s32 StartDemoSeqArcSyscall(s32 *args);
+s32 StartDemoSeqArcWithVolumeSyscall(s32 *args);
+s32 StopDemoSeqArcSyscall(s32 *args);
+s32 StartDemoStreamSyscall(s32 *args);
+s32 StopDemoStreamSyscall(s32 *args);
+s32 MoveDemoObjectInArcSyscall(s32 *args);
+s32 SetDemoObjectPositionSyscall(s32 *args);
+s32 GetDemoObjectXSyscall(s32 *args);
+s32 GetDemoObjectYSyscall(s32 *args);
+s32 SetDemoObjectAnimSyscall(struct Vec2 *args);
+BOOL IsDemoObjectAnimUnfinishedSyscall(s32 *args);
+s32 StartDemoObjectScriptFunctionSyscall(Vec2 *args);
+s32 SetDemoCameraPositionSyscall(Vec2 *args);

@@ -106,7 +106,7 @@ void CDemoLine::func_ov028_020d79e8() {
 }
 
 void CDemoLine::func_ov028_020d7a1c() {
-    mUnk_a38 = (struct ActorDataView *) data_ov028_020dd700->mUnk_17c.FindOrLoadData(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
+    mUnk_a38 = (struct ActorDataView *) gCurrentDemoContext->mUnk_17c.FindOrLoadData(0x18ff, -1, 5, 0, 0, 0, 0, 0, 0);
 }
 
 void CDemoLine::func_ov028_020d7a74(s32 a1) {

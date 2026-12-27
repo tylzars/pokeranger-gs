@@ -89,7 +89,7 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
 
     param_1->mUnk_17c.DeleteAllData();
     param_1->mUnk_1b4.func_ov028_020d59fc();
-    param_1->mUnk_1d8->func_ov028_020d42a8();
+    param_1->mUnk_1d8->DisableAllObjects();
     param_1->mUnk_178->func_ov028_020da7e0();
     param_1->mUnk_16c.mUnk_00 &= ~3;
     param_1->mUnk_16c.mUnk_00 &= ~4;
@@ -99,8 +99,8 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     GX_SetBankForOBJ(2);
     param_1->mUnk_65c = 0;
     param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~4;
-    param_1->func_ov028_020d2854(0x100010e);
-    param_1->func_ov028_020d2854(0x10000e8);
+    param_1->LoadMessageFile(0x100010e);
+    param_1->LoadMessageFile(0x10000e8);
     gMessageWindow.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     s32 v1 = 0;
@@ -115,7 +115,7 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     } else if (param_1->mUnk_670 == 1) {
         v1 = 1;
     } else if (param_1->mUnk_660 == 5) {
-        param_1->func_ov028_020d2924(1, 1, v1);
+        param_1->StartBackup(1, TRUE, v1);
         if (param_1->mUnk_664 != 0) {
             v1 = 1;
         } else {
@@ -123,16 +123,16 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
             v2 = 0xe;
         }
     } else {
-        param_1->func_ov028_020d2924(v1, 1, v1);
+        param_1->StartBackup(v1, TRUE, v1);
         if (param_1->mUnk_664 != 0) {
             v1 = 1;
         } else {
-            param_1->func_ov028_020d2924(0, 0, 0);
+            param_1->StartBackup(0, FALSE, FALSE);
             if (param_1->mUnk_664 != 0) {
                 if (param_1->mUnk_670 == 1) {
                     v1 = 1;
                 } else {
-                    param_1->func_ov028_020d2924(0, 1, 0);
+                    param_1->StartBackup(0, TRUE, FALSE);
                     if (param_1->mUnk_664 != 0) {
                         v1 = 1;
                     } else {
@@ -180,7 +180,7 @@ void CDemoErrorState::func_v1(CDemoContext *param_1, s32 a2) {
             break;
         case 3:
             v2 = (a1->mUnk_1c8 & 8) != 0;
-            if (v2 == 0 && gMessageWindow.IsMessageActive() == 0 && func_ov028_020d28c0(a1, 9) == 1) {
+            if (v2 == 0 && gMessageWindow.IsMessageActive() == 0 && PlaySoundIfInputPressed(a1, 9) == TRUE) {
                 gScreenFaders.StartFadeOut(0, 8, 1);
                 gScreenFaders.StartFadeOut(1, 8, 1);
                 mUnk_04 = 4;
@@ -211,7 +211,7 @@ void CDemoErrorState::func_v4() {
 void CDemoErrorState::func_ov028_020da254(CDemoContext *a1) {
     a1->mUnk_17c.DeleteAllData();
     a1->mUnk_1b4.func_ov028_020d59fc();
-    a1->mUnk_1d8->func_ov028_020d42a8();
+    a1->mUnk_1d8->DisableAllObjects();
     a1->mUnk_178->func_ov028_020da7e0();
     gMessageWindow.ReleaseMessageWindow();
 }

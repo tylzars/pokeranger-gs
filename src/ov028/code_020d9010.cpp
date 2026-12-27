@@ -104,8 +104,8 @@ void CDemoTitleState::func_v0(CDemoContext *param_1) {
     gScreenFaders.SetMaxBrightness(0);
     gScreenFaders.SetMaxBrightness(1);
     v1 = &a1->mUnk_120;
-    v1->mUnk_18[1].mUnk_14 = v1->mUnk_18[0].mUnk_14 = 0;
-    v1->func_ov028_020d2c7c(0, 0, 0, 0x10000);
+    v1->mDraws[1].mColor = v1->mDraws[0].mColor = 0;
+    v1->StartFade(0, 0, 0, 0x10000);
     a1->mUnk_1c8 |= 0x30;
     ChangeSubState_inline(a1, "init");
     a1->mUnk_1e0.func_ov028_020d78e0((s8 *) "title_scene");
@@ -126,7 +126,7 @@ void CDemoTitleState::func_v1(CDemoContext *param_1, s32 a2) {
                 a1->mUnk_1c4 = 2;
                 return;
             }
-            if (func_ov028_020d28c0(a1, 9) != 1) {
+            if (PlaySoundIfInputPressed(a1, 9) != TRUE) {
                 return;
             }
             gScreenFaders.StartFadeOut(0, 8, 1);
@@ -156,7 +156,7 @@ void CDemoTitleState::func_v4() {}
 void CDemoTitleState::func_ov028_020d91f4(CDemoContext *a1) {
     a1->mUnk_17c.DeleteAllData();
     a1->mUnk_1b4.func_ov028_020d59fc();
-    a1->mUnk_1d8->func_ov028_020d42a8();
+    a1->mUnk_1d8->DisableAllObjects();
     a1->mUnk_178->func_ov028_020da7e0();
 }
 

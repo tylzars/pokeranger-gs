@@ -88,9 +88,9 @@ void CDemoSignState::func_v0(CDemoContext *param_1) {
 
     a1->mUnk_1dc = 3;
     v1 = &a1->mUnk_120;
-    v1->mUnk_18[0].mUnk_14 = 0;
-    v1->mUnk_18[1].mUnk_14 = 0;
-    v1->func_ov028_020d2c7c(0x1f, 0x1f, 0, 0x10000);
+    v1->mDraws[0].mColor = 0;
+    v1->mDraws[1].mColor = 0;
+    v1->StartFade(0x1f, 0x1f, 0, 0x10000);
     if (gScreenFaders.GetBrightness(0) != 0) {
         gScreenFaders.StartFadeIn(0, 1, 0);
     }
@@ -111,7 +111,7 @@ void CDemoSignState::func_v0(CDemoContext *param_1) {
     if (a1->mUnk_660 != 1) {
         return;
     }
-    a1->func_ov028_020d2924(0, 0, 0);
+    a1->StartBackup(0, FALSE, FALSE);
     v2 = a1->mUnk_664;
     switch (v2) {
         case 0:
@@ -150,7 +150,7 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
                 a1->mUnk_1c4 = 3;
                 return;
             }
-            if (func_ov028_020d28c0(a1, 0x2fff) != 1) {
+            if (PlaySoundIfInputPressed(a1, 0x2fff) != TRUE) {
                 return;
             }
             gSoundManager.StopSeqArc(0xed, 0);
@@ -169,7 +169,7 @@ void CDemoSignState::func_v1(CDemoContext *param_1, s32 a2) {
 void CDemoSignState::func_v5(CDemoContext *a1) {
     gTutorialManage.ReleaseTutorial();
     a1->mUnk_17c.DeleteAllData();
-    a1->mUnk_1d8->func_ov028_020d42a8();
+    a1->mUnk_1d8->DisableAllObjects();
 }
 
 void CDemoSignState::func_v3() {

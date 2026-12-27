@@ -13,6 +13,6 @@ struct func_ov028_020dc530_entry {
     /* 06 */ s16 mUnk_06;
 };
 
-extern s32 (*data_ov028_020dceb4[66])(s32 *);
+extern s32 (*gDemoSyscalls[66])(s32 *);
 
 s32 func_ov028_020dc530(Unkov028_020db9d8 *a0, CBGText *a1, const func_ov028_020dc530_entry *e, s32 a3, s32 a4);

@@ -92,7 +92,7 @@ void CDemoLogoState::func_v0(CDemoContext *param_1) {
     GXS_SetVisiblePlane(0x2);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetVisiblePlane(0x3);
-    param_1->func_ov028_020d2924(1, 0, 1);
+    param_1->StartBackup(1, FALSE, TRUE);
     v1 = GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT) > 0 ? 2 : 1;
     gScreenFaders.StartFadeIn(0, 0x1e, v1);
     gScreenFaders.StartFadeIn(1, 0x1e, v1);

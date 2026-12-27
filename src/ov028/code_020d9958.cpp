@@ -91,8 +91,8 @@ void CDemoContinueState::func_v0(CDemoContext *param_1) {
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(2);
     v1 = &a1->mUnk_120;
-    v1->mUnk_18[1].mUnk_14 = v1->mUnk_18[0].mUnk_14 = 0;
-    v1->func_ov028_020d2c7c(0, 0, 0, 0x10000);
+    v1->mDraws[1].mColor = v1->mDraws[0].mColor = 0;
+    v1->StartFade(0, 0, 0, 0x10000);
     gMessageWindow.Init(3, 0, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 2) & ~5;
@@ -162,7 +162,7 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
         case 8:
             if (gScreenFaders.IsFading(0) == 0) {
                 if ((mUnk_08 & 1) != 0) {
-                    param_1->func_ov028_020d2924(1, 1, 1);
+                    param_1->StartBackup(1, TRUE, TRUE);
                 }
                 param_1->mUnk_16c.mUnk_00 = param_1->mUnk_16c.mUnk_00 & ~3 & ~4;
                 GX_SetVisiblePlane(0);
@@ -211,7 +211,7 @@ void CDemoContinueState::func_v4() {
     gMessageWindow.ArrangeText();
     reg_G2_BG2OFS = 0x100;
     reg_G2_BG3OFS = 0;
-    if (data_ov028_020dd700->mUnk_65c != 0) {
+    if (gCurrentDemoContext->mUnk_65c != 0) {
         v1 = GX_GetVisiblePlane();
         GX_SetVisiblePlane(v1 & ~0x18 | 4);
         return;
@@ -223,7 +223,7 @@ void CDemoContinueState::func_v4() {
 void CDemoContinueState::func_ov028_020d9e38(CDemoContext *a1) {
     a1->mUnk_17c.DeleteAllData();
     a1->mUnk_1b4.func_ov028_020d59fc();
-    a1->mUnk_1d8->func_ov028_020d42a8();
+    a1->mUnk_1d8->DisableAllObjects();
     a1->mUnk_178->func_ov028_020da7e0();
     gMessageWindow.ReleaseMessageWindow();
     mUnk_10 = 0;

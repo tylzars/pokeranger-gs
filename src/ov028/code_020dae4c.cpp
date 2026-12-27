@@ -120,7 +120,7 @@ CDemoCloud *CDemoCloud::func_v4(s32 a1) {
 }
 
 void CDemoCloud::func_v5() {
-    if (data_ov028_020dd700->mUnk_65c != 1) {
+    if (gCurrentDemoContext->mUnk_65c != 1) {
         return;
     }
     gRenderer.AddDrawable(this);

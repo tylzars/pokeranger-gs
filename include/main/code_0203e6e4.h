@@ -495,8 +495,8 @@ public:
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
     virtual void func_v14();
-    s32 func_ov028_020d20b8(CDemoContext *a1, s32 a2);
-    void func_ov028_020d21cc();
+    s32 UpdateContext(CDemoContext *a1, s32 a2);
+    void DrawDemoGraphics();
 
     /* 10 */ CDemoState *mUnk_10;
     /* 14 */ CDemoContext *mUnk_14;

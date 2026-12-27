@@ -165,7 +165,7 @@ void Unkov028_020d5a4c::func_ov028_020d5a8c() {
     s32 v1;
 
     v1 = 0;
-    if (data_ov028_020dd700->mUnk_65c == 0) {
+    if (gCurrentDemoContext->mUnk_65c == 0) {
         v1 += 0xc0;
     }
     reg_G2_BG1OFS = 0x1ff0000 & (v1 << 0x10);

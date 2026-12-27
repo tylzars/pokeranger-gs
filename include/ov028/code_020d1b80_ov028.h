@@ -41,9 +41,9 @@ struct Unkov028_020d7844 : public TScriptPlayerData<0x100> {
 
 struct Unkov028_020dd714 {
     Unkov028_020dd714() : mUnk_00(0), mUnk_18(0) {}
-    void func_ov028_020d2fd4();
-    void func_ov028_020d2e74(s32 a1, struct Vec3 *a2);
-    void func_ov028_020d2f10(s32 a1);
+    void UpdateMatrices();
+    void Init(s32 a1, struct Vec3 *a2);
+    void Update(s32 a1);
 
     /* 000 */ s32 mUnk_00;
     /* 004 */ struct Camera mUnk_04;
@@ -72,21 +72,21 @@ public:
     CDemoContext()
         : mUnk_1c0(0), mUnk_1c4(0), mUnk_1c8(3), mUnk_1cc(0), mUnk_1d0(-1), mUnk_1d4(-1), mUnk_1d8(0), mUnk_658(0),
           mUnk_65c(0) {}
-    virtual void *func_v0(s32 a1);
-    void func_ov028_020d233c();
-    void func_ov028_020d23c0();
-    void func_ov028_020d2410();
-    void func_ov028_020d24f0(s32 a1, s32 a2);
-    void func_ov028_020d257c();
-    CDemoContext *func_ov028_020d25c0();
-    void func_ov028_020d2674();
-    s32 func_ov028_020d2854(s32 a1);
-    void func_ov028_020d2924(s32 a1, s32 a2, s32 a3);
-    void func_ov028_020d29d4();
-    void func_ov028_020d2a8c();
-    s32 func_ov028_020d2b2c();
-    void func_ov028_020d27fc(void *a1);
-    void func_ov028_020d2838();
+    virtual void *GetState(s32 a1);
+    void Init();
+    void LoadResources();
+    void Term();
+    void Update(s32 a1, s32 a2);
+    void Draw();
+    CDemoContext *UpdateAfterDraw();
+    void UpdateAfterVBlank();
+    BOOL LoadMessageFile(s32 a1);
+    void StartBackup(s32 a1, s32 a2, s32 a3);
+    void UpdateBackup();
+    void UpdateLoopSounds();
+    BOOL UpdateNoInputFrames();
+    void SetUnusedString(void *a1);
+    void ClearUnusedString();
 
     /* 004 */ struct Unkov028_020dd714 mUnk_04;
     /* 120 */ class CDemoColorFilter mUnk_120;
@@ -115,7 +115,7 @@ public:
     /* 674 */ u8 mUnk_674[0x20];
 };
 
-extern CDemoContext data_ov028_020dd710;
+extern CDemoContext gDemoContextObject;
 
 struct Unkov028_020d6becD {
     /* 00 */ u32 mUnk_00;
@@ -206,8 +206,8 @@ public:
 };
 
 extern s32 (**data_020b4d90)(s32, void **, void **);
-extern CDemoContext *data_ov028_020dd700;
-extern class CDemoObjectManage data_ov028_020dddb0;
+extern CDemoContext *gCurrentDemoContext;
+extern class CDemoObjectManage gDemoObjectManage;
 extern class CDemoLogoState data_ov028_020dddd4;
 extern class CDemoSignState data_ov028_020dddec;
 extern CDemoWaterState data_ov028_020de848;
@@ -219,7 +219,7 @@ extern class CDemoContinueState data_ov028_020ecdac;
 extern class CDemoErrorState data_ov028_020ecdcc;
 extern class UnkStruct_020da2ac data_ov028_020ecde8;
 
-s32 func_ov028_020d1b80(s32 (*a0)());
-void func_ov028_020d22f0(void);
-void func_ov028_020d230c(s32 a0, s32 (*a1)(s32, void **, void **));
-void func_ov028_020d25e4(void);
+s32 RunAndInvertTwin(s32 (*func)());
+void ClearSceneHeapCallback(void);
+void RestoreSceneHeapCallback(s32 unused, s32 (*callback)(s32, void **, void **));
+void SetupCaptureOams(void);

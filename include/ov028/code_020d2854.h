@@ -11,6 +11,8 @@ class IDrawableListener;
 struct Unk01ff8050B;
 class CDemoColorFilter;
 
+#define DEMO_FILTER_ON 1
+#define DEMO_FILTER_FADE_DONE 2
 class CDemoColorFilter {
 public:
     class CDraw : public CDrawable {
@@ -20,40 +22,40 @@ public:
         virtual s32 func_v2(s32 a1, struct Vec2 *a2);
         virtual void func_v3(IDrawableListener *a1);
 
-        /* 0c */ s32 mUnk_0c;
-        /* 10 */ s32 mUnk_10;
-        /* 14 */ u16 mUnk_14;
+        /* 0c */ s32 mPolygonId;
+        /* 10 */ s32 mAlpha;
+        /* 14 */ u16 mColor;
         /* 16 */ u8 pad_16[0x2];
     };
 
     CDemoColorFilter();
-    void func_ov028_020d2c7c(s32 a1, s32 a2, s32 a3, s32 a4);
-    void func_ov028_020d2cb4(s32 a1);
+    void StartFade(s32 a1, s32 a2, s32 a3, s32 a4);
+    void UpdateFade(s32 a1);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ CDraw mUnk_18[2];
+    /* 00 */ s32 mFlags;
+    /* 04 */ s32 mAlpha;
+    /* 08 */ s32 mStartAlpha;
+    /* 0c */ s32 mGoalAlpha;
+    /* 10 */ s32 mFadeFrameCount;
+    /* 14 */ s32 mFadeFrames;
+    /* 18 */ CDraw mDraws[2];
 };
 
-s32 func_ov028_020d28c0(CDemoContext *a0, s32 a1);
+BOOL PlaySoundIfInputPressed(CDemoContext *context, s32 keyMask);
 
-void func_ov028_020d2d58(CDemoColorFilter *a0);
-void func_ov028_020d31b0(struct Unkov028_020dd714 *a0);
-class CDemoObject *func_ov028_020d3228(s32 a0);
-s32 func_ov028_020d3280(s32 *a0);
-s32 func_ov028_020d329c(s32 *a0);
-s32 func_ov028_020d32b8(s32 *a0);
-s32 func_ov028_020d32e0(s32 *a0);
-s32 func_ov028_020d3324(s32 *a0);
-s32 func_ov028_020d3354(s32 *a0);
-s32 func_ov028_020d33f8(s32 *a0);
-s32 func_ov028_020d3438(s32 *a0);
-s32 func_ov028_020d3248(s32 *a0);
-s32 func_ov028_020d3380(s32 *a0);
-s32 func_ov028_020d33b0(s32 *a0);
-s32 func_ov028_020d33d4(s32 *a0);
-s32 func_ov028_020d3490(s32 *a0);
+void AddColorFilterToRenderer(CDemoColorFilter *filter);
+void LoadCameraMatrices(struct Unkov028_020dd714 *camera);
+class CDemoObject *FindDemoObject(s32 objectId);
+s32 StartDemoFadeInSyscall(s32 *args);
+s32 StartDemoFadeOutSyscall(s32 *args);
+s32 IsDemoFadingSyscall(s32 *args);
+s32 StartDemoColorFilterFadeSyscall(s32 *args);
+BOOL IsDemoColorFilterFadingSyscall(s32 *args);
+s32 SetDemoToFieldSceneSyscall(s32 *args);
+s32 MoveDemoObjectByDistanceSyscall(s32 *args);
+s32 MoveDemoObjectByFramesSyscall(s32 *args);
+s32 GetDemoRandomSyscall(s32 *args);
+s32 SetDemoUnusedStringSyscall(s32 *args);
+s32 RunDemoScriptFunctionSyscall(s32 *args);
+s32 StartDemoScriptFunctionSyscall(s32 *args);
+s32 MoveDemoObjectBySpeedSyscall(s32 *args);

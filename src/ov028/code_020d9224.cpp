@@ -91,8 +91,8 @@ void CDemoMenuState::func_v0(CDemoContext *param_1) {
     GX_ResetBankForOBJ();
     GX_SetBankForOBJ(2);
     v1 = &a1->mUnk_120;
-    v1->mUnk_18[1].mUnk_14 = v1->mUnk_18[0].mUnk_14 = 0;
-    v1->func_ov028_020d2c7c(0, 0, 0, 0x10000);
+    v1->mDraws[1].mColor = v1->mDraws[0].mColor = 0;
+    v1->StartFade(0, 0, 0, 0x10000);
     mUnk_0c.func_ov028_020db9d8();
     mUnk_0c.func_ov028_020db9e4();
     mUnk_0c.mUnk_00 = mUnk_0c.mUnk_00 | 1;
@@ -115,7 +115,7 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
             }
             break;
         case 2:
-            if (a1->func_ov028_020d2b2c() == 1) {
+            if (a1->UpdateNoInputFrames() == TRUE) {
                 mUnk_04 = 9;
             } else if (mUnk_0c.func_ov028_020dbc7c() == 1) {
                 mUnk_08 = 0;
@@ -249,7 +249,7 @@ void CDemoMenuState::func_v4() {
 void CDemoMenuState::func_ov028_020d97d0(CDemoContext *a1) {
     a1->mUnk_17c.DeleteAllData();
     a1->mUnk_1b4.func_ov028_020d59fc();
-    a1->mUnk_1d8->func_ov028_020d42a8();
+    a1->mUnk_1d8->DisableAllObjects();
     a1->mUnk_178->func_ov028_020da7e0();
     mUnk_0c.func_ov028_020dba64();
     gMessageWindow.ReleaseMessageWindow();

@@ -122,7 +122,7 @@ void UnkStruct_020da2ac::func_ov028_020da564() {
         return;
     }
     mUnk_00 = mUnk_00 | 5;
-    v3 = data_ov028_020dd700;
+    v3 = gCurrentDemoContext;
     for (u32 v2 = 0; v2 < 2; v2++) {
         v3->mUnk_17c.FindOrLoadData(data_ov028_020dc940[v2], -1, 5, 0, 0, 0, 0, 0, 0);
     }
@@ -233,7 +233,7 @@ void CDemoWave::func_ov028_020da8f4() {
     mUnk_8e0 = 0;
     mUnk_8e4 = 0;
     mUnk_8e8 = 0;
-    mUnk_0c = &data_ov028_020dd700->mUnk_04;
+    mUnk_0c = &gCurrentDemoContext->mUnk_04;
     mUnk_14 = MATH_Rand16_i(&gRandContext, 0);
     MIi_CpuClear32(0, mUnk_18, 0x8c4);
     mUnk_04 = 0x10001;

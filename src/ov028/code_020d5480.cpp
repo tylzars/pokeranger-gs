@@ -6,7 +6,7 @@ void CDemoActor::Update(s32 a1) {
     CActor::Update(a1);
 }
 
-void CDemoActor::func_ov028_020d548c(s32 a1) {
+void CDemoActor::StopWithAnim(s32 a1) {
     s32 v1;
 
     v1 = mFacingAngle;
@@ -15,7 +15,7 @@ void CDemoActor::func_ov028_020d548c(s32 a1) {
     mMover.mMoveKind = 6;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
-    mUnk_1d4 = 1;
+    mState = DEMO_OBJECT_STATE_IDLE;
 }
 
 static inline CActorDLCell *func_ov028_020d54d8_inline2(struct ActorCellBank *a0, s32 a1) {
@@ -45,7 +45,7 @@ void CDemoActor::Draw() {
     }
     if (GetSortKey() < 0) {
         v1 = mAnim;
-        if (v1 == 0) {
+        if (v1 == NULL) {
             return;
         }
         v2 = mData->GetCellBank(v1);
@@ -54,7 +54,7 @@ void CDemoActor::Draw() {
         }
         v3 = mAnimPlayer.mCellIndex;
         v5 = func_ov028_020d54d8_inline2(v2, v3);
-        v6 = v2->mPlainCells ? v2->mPlainCells[v3] : 0;
+        v6 = v2->mPlainCells ? v2->mPlainCells[v3] : NULL;
         if (!v5) {
             return;
         }
@@ -65,7 +65,7 @@ void CDemoActor::Draw() {
              0xc;
         mDrawImp.UpdateDrawParams(v8, v9, GetSortKey(), v5, v6, mElapsedFrames);
         v10 = mDrawImp.mScaleX;
-        func_ov028_020d5664(&mUnk_200, v8, v9, v10, v5, GetSortKey());
+        SetDemoActorDrawParams(&mDraw, v8, v9, v10, v5, GetSortKey());
         v11 = mAlpha;
         v12 = mAnimPlayer.mAlpha;
         if (v11 < 0x1f) {
@@ -76,18 +76,18 @@ void CDemoActor::Draw() {
         if (v12 < 0x1000) {
             return;
         }
-        gRenderer.AddDrawable(&mUnk_200);
+        gRenderer.AddDrawable(&mDraw);
         return;
     }
     CActor::Draw();
 }
 
-void func_ov028_020d5664(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, CActorDLCell *a4, s32 a5) {
+void SetDemoActorDrawParams(CDemoActor::CDraw *a0, s32 a1, s32 a2, s32 a3, CActorDLCell *a4, s32 a5) {
     a0->mUnk_04 = a5;
-    a0->mUnk_10 = a1;
-    a0->mUnk_14 = a2;
-    a0->mUnk_18 = a4;
-    a0->mUnk_1c = a5;
+    a0->mX = a1;
+    a0->mY = a2;
+    a0->mCell = a4;
+    a0->mSortKey = a5;
 }
 
 s32 CDemoActor::CDraw::func_v2(s32 a1, struct Vec2 *a2) {
@@ -95,17 +95,17 @@ s32 CDemoActor::CDraw::func_v2(s32 a1, struct Vec2 *a2) {
     s32 v2;
     s32 v3;
 
-    v1 = mUnk_18->mOamCount;
+    v1 = mCell->mOamCount;
     G3_RestoreMtx(0);
-    v2 = mUnk_1c + v1;
-    v3 = mUnk_14;
-    G3_Translate(mUnk_10, v3, v2);
+    v2 = mSortKey + v1;
+    v3 = mY;
+    G3_Translate(mX, v3, v2);
     return 0;
 }
 
 void CDemoActor::CDraw::func_v3(IDrawableListener *a1) {
     CActor::CDrawImp *v1;
 
-    v1 = &mUnk_0c->mDrawImp;
+    v1 = &mActor->mDrawImp;
     v1->func_v3(a1);
 }

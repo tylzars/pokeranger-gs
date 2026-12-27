@@ -42,502 +42,502 @@
 #include "main/code_0200e724.h"
 #include "code_02070dfc.h"
 
-s32 func_ov028_020d34e4(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v4;
-    CDemoObject *v5;
-    Vec2 sp0;
-    s32 t0;
-    s32 t1;
+s32 MoveDemoObjectInArcSyscall(s32 *args) {
+    s32 objectId;
+    s32 goalX;
+    s32 arcHeight;
+    CDemoObject *object;
+    Vec2 goal;
+    s32 goalY;
+    s32 x;
 
-    v2 = a0[1] << 0xc;
-    v1 = a0[0];
-    t0 = a0[2] << 0xc;
-    t1 = v2;
-    sp0.mX = t1;
-    sp0.mY = t0;
-    s32 v3 = a0[4];
-    v4 = a0[3] << 0xc;
-    v5 = func_ov028_020d3228(v1);
-    if (v5) {
-        v5->func_ov028_020d4c90(&sp0, v4, v3);
+    goalX = args[1] << 0xc;
+    objectId = args[0];
+    goalY = args[2] << 0xc;
+    x = goalX;
+    goal.mX = x;
+    goal.mY = goalY;
+    s32 frameCount = args[4];
+    arcHeight = args[3] << 0xc;
+    object = FindDemoObject(objectId);
+    if (object) {
+        object->StartArcMove(&goal, arcHeight, frameCount);
     }
     return 0;
 }
 
-s32 func_ov028_020d353c(s32 *a0) {
-    u16 v1;
-    s32 v2;
-    struct CDemoObject *v3;
+s32 StartDemoObjectSwaySyscall(s32 *args) {
+    u16 angleStep;
+    s32 width;
+    struct CDemoObject *object;
 
-    v1 = a0[1];
-    v2 = a0[2] << 0xc;
-    v3 = func_ov028_020d3228(a0[0]);
-    if (v3) {
-        v3->func_ov028_020d4da8(v1, v2);
+    angleStep = args[1];
+    width = args[2] << 0xc;
+    object = FindDemoObject(args[0]);
+    if (object) {
+        object->StartSway(angleStep, width);
     }
     return 0;
 }
 
-s32 func_ov028_020d3570(s32 *a0) {
-    CDemoObject *v1;
+s32 StopDemoObjectSyscall(s32 *args) {
+    CDemoObject *object;
 
-    v1 = func_ov028_020d3228(*a0);
-    if (v1 != 0) {
-        v1->func_ov028_020d548c(2);
+    object = FindDemoObject(*args);
+    if (object != NULL) {
+        object->StopWithAnim(2);
     }
     return 0;
 }
 
-s32 func_ov028_020d3594(s32 *a0) {
-    struct CDemoObject *v1;
+s32 IsDemoObjectBusySyscall(s32 *args) {
+    struct CDemoObject *object;
 
-    v1 = func_ov028_020d3228(*a0);
-    if (v1) {
-        return v1->mUnk_1d4 != 1;
+    object = FindDemoObject(*args);
+    if (object) {
+        return object->mState != DEMO_OBJECT_STATE_IDLE;
     }
     return -1;
 }
 
-s32 func_ov028_020d35c4(s32 *a0) {
-    s32 v1;
-    struct CDemoObject *v2;
+s32 SetDemoObjectSpeedSyscall(s32 *args) {
+    s32 speed;
+    struct CDemoObject *object;
 
-    v1 = a0[1];
-    v2 = func_ov028_020d3228(a0[0]);
-    if (v2) {
-        v2->mUnk_1dc = v1;
+    speed = args[1];
+    object = FindDemoObject(args[0]);
+    if (object) {
+        object->mSpeed = speed;
     }
     return 0;
 }
 
-s32 func_ov028_020d35e4(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    CDemoObject *v3;
+s32 SetDemoObjectPositionSyscall(s32 *args) {
+    s32 x;
+    s32 y;
+    CDemoObject *object;
 
-    v1 = a0[1] << 0xc;
-    v2 = a0[2] << 0xc;
-    v3 = func_ov028_020d3228(a0[0]);
-    if (v3) {
-        v3->SetPositionXY(v1, v2);
+    x = args[1] << 0xc;
+    y = args[2] << 0xc;
+    object = FindDemoObject(args[0]);
+    if (object) {
+        object->SetPositionXY(x, y);
     }
     return 0;
 }
 
-s32 func_ov028_020d3624(s32 *a0) {
-    CDemoObject *v1;
-    Vec2 *v2;
+s32 GetDemoObjectXSyscall(s32 *args) {
+    CDemoObject *object;
+    Vec2 *position;
 
-    v1 = func_ov028_020d3228(*a0);
-    if (!v1) {
+    object = FindDemoObject(*args);
+    if (!object) {
         return 0;
     }
-    v2 = v1->GetPosition();
-    struct Vec2 w = *v2;
-    return w.mX >> 0xc;
+    position = object->GetPosition();
+    struct Vec2 pos = *position;
+    return pos.mX >> 0xc;
 }
 
-s32 func_ov028_020d366c(s32 *a0) {
-    CDemoObject *v1;
-    Vec2 *v2;
+s32 GetDemoObjectYSyscall(s32 *args) {
+    CDemoObject *object;
+    Vec2 *position;
 
-    v1 = func_ov028_020d3228(*a0);
-    if (!v1) {
+    object = FindDemoObject(*args);
+    if (!object) {
         return 0;
     }
-    v2 = v1->GetPosition();
-    struct Vec2 w = *v2;
-    return w.mY >> 0xc;
+    position = object->GetPosition();
+    struct Vec2 pos = *position;
+    return pos.mY >> 0xc;
 }
 
-s32 func_ov028_020d36b4(Vec2 *a0) {
-    s32 v1;
-    CDemoObject *v2;
+s32 SetDemoObjectAnimSyscall(Vec2 *args) {
+    s32 animId;
+    CDemoObject *object;
 
-    v1 = a0->mY;
-    v2 = func_ov028_020d3228(a0->mX);
-    if (v2) {
-        v2->SetAnim(v1, 0);
+    animId = args->mY;
+    object = FindDemoObject(args->mX);
+    if (object) {
+        object->SetAnim(animId, 0);
     }
     return 0;
 }
 
-s32 func_ov028_020d36e8(s32 *a0) {
-    CDemoObject *v1;
-    s32 v2;
+BOOL IsDemoObjectAnimUnfinishedSyscall(s32 *args) {
+    CDemoObject *object;
+    BOOL isStart;
 
-    v1 = func_ov028_020d3228(*a0);
-    if (v1) {
-        v2 = v1->mAnimPlayer.mCommandPos == 0;
-        return v2 != 1;
+    object = FindDemoObject(*args);
+    if (object) {
+        isStart = object->mAnimPlayer.mCommandPos == NULL;
+        return isStart != TRUE;
+    }
+    return FALSE;
+}
+
+s32 SpawnDemoObjectSyscall(s32 *args) {
+    s32 sortKey;
+    CDemoObject *object;
+
+    sortKey = args[2];
+    object = gCurrentDemoContext->mUnk_1d8->SpawnObject(args[0], args[1], -1, 5);
+    if (object != NULL) {
+        object->mFixedSortKey = sortKey;
     }
     return 0;
 }
 
-s32 func_ov028_020d3724(s32 *a0) {
-    s32 v1;
-    CDemoObject *v2;
+s32 SpawnDemoObjectWithKindsSyscall(s32 *args) {
+    s32 sortKey;
+    CDemoObject *object;
 
-    v1 = a0[2];
-    v2 = data_ov028_020dd700->mUnk_1d8->func_ov028_020d41a8(a0[0], a0[1], -1, 5);
-    if (v2 != 0) {
-        v2->mFixedSortKey = v1;
+    sortKey = args[2];
+    object = gCurrentDemoContext->mUnk_1d8->SpawnObject(args[0], args[1], args[3], 0xc);
+    if (object != NULL) {
+        object->mFixedSortKey = sortKey;
     }
     return 0;
 }
 
-s32 func_ov028_020d376c(s32 *a0) {
-    s32 v1;
-    CDemoObject *v2;
+s32 GetUpdatingDemoObjectIdSyscall(s32 *args) {
+    return gCurrentDemoContext->mUnk_1d8->mUpdatingObjectId;
+}
 
-    v1 = a0[2];
-    v2 = data_ov028_020dd700->mUnk_1d8->func_ov028_020d41a8(a0[0], a0[1], a0[3], 0xc);
-    if (v2 != 0) {
-        v2->mFixedSortKey = v1;
+s32 StartDemoObjectScriptFunctionSyscall(Vec2 *args) {
+    s32 functionName;
+    CDemoObject *object;
+    ScriptBlock *scriptBlock;
+
+    functionName = args->mY;
+    object = FindDemoObject(args->mX);
+    if (object != NULL) {
+        scriptBlock = gCurrentDemoContext->mUnk_1e0.mUnk_00.GetScriptBlock();
+        object->mScriptRunner.Init(object->mScriptStack, 0x80);
+        object->mScriptRunner.Reset();
+        object->mScriptRunner.StartNamedFunction(scriptBlock, (void *) functionName);
     }
     return 0;
 }
 
-s32 func_ov028_020d37b4(s32 *a0) {
-    return data_ov028_020dd700->mUnk_1d8->mUnk_14;
-}
+s32 ResumeDemoObjectScriptSyscall(s32 *args) {
+    struct CDemoObject *object;
 
-s32 func_ov028_020d37cc(Vec2 *a0) {
-    s32 v1;
-    CDemoObject *v2;
-    ScriptBlock *v3;
-
-    v1 = a0->mY;
-    v2 = func_ov028_020d3228(a0->mX);
-    if (v2 != 0) {
-        v3 = data_ov028_020dd700->mUnk_1e0.mUnk_00.GetScriptBlock();
-        v2->mUnk_22c.Init(v2->mUnk_250, 0x80);
-        v2->mUnk_22c.Reset();
-        v2->mUnk_22c.StartNamedFunction(v3, (void *) v1);
+    object = FindDemoObject(*args);
+    if (object) {
+        object->mFlags = object->mFlags | DEMO_OBJECT_SCRIPT_RUNNING;
     }
     return 0;
 }
 
-s32 func_ov028_020d382c(s32 *a0) {
-    struct CDemoObject *v1;
+s32 SuspendDemoObjectScriptSyscall(s32 *args) {
+    struct CDemoObject *object;
 
-    v1 = func_ov028_020d3228(*a0);
-    if (v1) {
-        v1->mUnk_1d8 = v1->mUnk_1d8 | 0x80000000;
+    object = FindDemoObject(*args);
+    if (object) {
+        object->mFlags = object->mFlags & ~DEMO_OBJECT_SCRIPT_RUNNING;
     }
     return 0;
 }
 
-s32 func_ov028_020d3850(s32 *a0) {
-    struct CDemoObject *v1;
+s32 EnableDemoObjectSyscall(s32 *args) {
+    struct CDemoObject *object;
 
-    v1 = func_ov028_020d3228(*a0);
-    if (v1) {
-        v1->mUnk_1d8 = v1->mUnk_1d8 & -0x80000001;
+    object = FindDemoObject(*args);
+    if (object) {
+        object->Enable();
     }
     return 0;
 }
 
-s32 func_ov028_020d3874(s32 *a0) {
-    struct CDemoObject *v1;
+s32 DisableDemoObjectSyscall(s32 *args) {
+    struct CDemoObject *object;
 
-    v1 = func_ov028_020d3228(*a0);
-    if (v1) {
-        v1->Enable();
+    object = FindDemoObject(*args);
+    if (object) {
+        object->Disable();
     }
     return 0;
 }
 
-s32 func_ov028_020d389c(s32 *a0) {
-    struct CDemoObject *v1;
+s32 SetDemoObjectFacingAngleSyscall(Vec2 *args) {
+    u16 angle;
+    CDemoObject *object;
 
-    v1 = func_ov028_020d3228(*a0);
-    if (v1) {
-        v1->Disable();
+    angle = args->mY;
+    object = FindDemoObject(args->mX);
+    if (object != NULL) {
+        object->SetFacingAngle(angle);
     }
     return 0;
 }
 
-s32 func_ov028_020d38c4(Vec2 *a0) {
-    u16 v1;
-    CDemoObject *v2;
+s32 StartDemoObjectSpeedChangeSyscall(s32 *args) {
+    s32 speed;
+    s32 frameCount;
+    struct CDemoObject *object;
 
-    v1 = a0->mY;
-    v2 = func_ov028_020d3228(a0->mX);
-    if (v2 != 0) {
-        v2->SetFacingAngle(v1);
+    speed = args[1];
+    frameCount = args[2];
+    object = FindDemoObject(args[0]);
+    if (object) {
+        object->StartSpeedChange(speed, frameCount);
     }
     return 0;
 }
 
-s32 func_ov028_020d38f4(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    struct CDemoObject *v3;
+s32 NopDemoSyscall33(s32 *args) {
+    FindDemoObject(*args);
+    return 0;
+}
 
-    v1 = a0[1];
-    v2 = a0[2];
-    v3 = func_ov028_020d3228(a0[0]);
-    if (v3) {
-        v3->func_ov028_020d4dec(v1, v2);
+s32 StartDemoObjectScaleChangeSyscall(s32 *args) {
+    s32 scale;
+    s32 frameCount;
+    struct CDemoObject *object;
+
+    scale = args[1];
+    frameCount = args[2];
+    object = FindDemoObject(args[0]);
+    if (object) {
+        object->StartScaleChange(scale, frameCount);
     }
     return 0;
 }
 
-s32 func_ov028_020d391c(s32 *a0) {
-    func_ov028_020d3228(*a0);
-    return 0;
-}
+s32 StartDemoObjectAlphaChangeSyscall(s32 *args) {
+    s16 alpha;
+    s16 frameCount;
+    struct CDemoObject *object;
 
-s32 func_ov028_020d3930(s32 *a0) {
-    s32 v1;
-    s32 v2;
-    struct CDemoObject *v3;
-
-    v1 = a0[1];
-    v2 = a0[2];
-    v3 = func_ov028_020d3228(a0[0]);
-    if (v3) {
-        v3->func_ov028_020d4e70(v1, v2);
+    alpha = args[1];
+    frameCount = args[2];
+    object = FindDemoObject(args[0]);
+    if (object) {
+        object->StartAlphaChange(alpha, frameCount);
     }
     return 0;
 }
 
-s32 func_ov028_020d3958(s32 *a0) {
-    s16 v1;
-    s16 v2;
-    struct CDemoObject *v3;
+s32 SetDemoObjectSortKeySyscall(s32 *args) {
+    s32 sortKey;
+    struct CDemoObject *object;
 
-    v1 = a0[1];
-    v2 = a0[2];
-    v3 = func_ov028_020d3228(a0[0]);
-    if (v3) {
-        v3->func_ov028_020d4efc(v1, v2);
+    sortKey = args[1];
+    object = FindDemoObject(args[0]);
+    if (object) {
+        object->mUsesFixedSortKey = TRUE;
+        object->mFixedSortKey = sortKey;
     }
     return 0;
 }
 
-s32 func_ov028_020d3990(s32 *a0) {
-    s32 v1;
-    struct CDemoObject *v2;
+s32 SetDemoObjectSolidColorSyscall(s32 *args) {
+    u16 color;
+    struct CDemoObject *object;
 
-    v1 = a0[1];
-    v2 = func_ov028_020d3228(a0[0]);
-    if (v2) {
-        v2->mUsesFixedSortKey = 1;
-        v2->mFixedSortKey = v1;
+    color = args[1];
+    object = FindDemoObject(args[0]);
+    if (object) {
+        object->SetSolidColor(color);
     }
     return 0;
 }
 
-s32 func_ov028_020d39b8(s32 *a0) {
-    u16 v1;
-    struct CDemoObject *v2;
+s32 ClearDemoObjectSolidColorSyscall(s32 *args) {
+    struct CDemoObject *object;
 
-    v1 = a0[1];
-    v2 = func_ov028_020d3228(a0[0]);
-    if (v2) {
-        v2->SetSolidColor(v1);
+    object = FindDemoObject(*args);
+    if (object) {
+        object->ClearSolidColor();
     }
     return 0;
 }
 
-s32 func_ov028_020d39f0(s32 *a0) {
-    struct CDemoObject *v1;
+s32 SetDemoObjectAnimSpeedSyscall(s32 *args) {
+    s32 animSpeed;
+    struct CDemoObject *object;
 
-    v1 = func_ov028_020d3228(*a0);
-    if (v1) {
-        v1->ClearSolidColor();
+    animSpeed = args[1];
+    object = FindDemoObject(args[0]);
+    if (object) {
+        object->mAnimSpeed = animSpeed;
     }
     return 0;
 }
 
-s32 func_ov028_020d3a18(s32 *a0) {
-    s32 v1;
-    struct CDemoObject *v2;
+s32 SetDemoObjectFacingModeSyscall(Vec2 *args) {
+    s32 facingMode;
+    CDemoObject *object;
 
-    v1 = a0[1];
-    v2 = func_ov028_020d3228(a0[0]);
-    if (v2) {
-        v2->mAnimSpeed = v1;
+    facingMode = args->mY;
+    object = FindDemoObject(args->mX);
+    if (object != NULL) {
+        object->SetFacingMode(facingMode, NULL);
     }
     return 0;
 }
 
-s32 func_ov028_020d3a38(Vec2 *a0) {
-    s32 v1;
-    CDemoObject *v2;
+void GetFreeDemoObjectIndexSyscall(void) {
+    gCurrentDemoContext->mUnk_1d8->FindFreeIndex();
+}
 
-    v1 = a0->mY;
-    v2 = func_ov028_020d3228(a0->mX);
-    if (v2 != 0) {
-        v2->SetFacingMode(v1, 0);
+s32 StartDemoObjectRotationSyscall(s32 *args) {
+    struct CDemoObject *object;
+    s32 angle;
+    s32 frameCount;
+    s32 degrees;
+
+    degrees = args[1];
+    frameCount = args[2];
+    angle = (degrees << 0x10) / 0x168;
+    object = FindDemoObject(args[0]);
+    if (object) {
+        object->StartRotation(angle, frameCount);
     }
     return 0;
 }
 
-void func_ov028_020d3a64(void) {
-    data_ov028_020dd700->mUnk_1d8->func_ov028_020d4268();
+s32 SpawnDemoRisingGroupSyscall(s32 *args) {
+    gCurrentDemoContext->mUnk_1d8->SpawnRisingGroup(args[0] << 0xc, args[1] << 0xc, args[2], -1);
+    return 0;
 }
 
-s32 func_ov028_020d3a80(s32 *a0) {
-    struct CDemoObject *v4;
-    s32 v3;
-    s32 v2;
-    s32 v1;
+s32 SpawnDemoTextureObjectSyscall(s32 *args) {
+    s32 sortKey;
+    CDemoObject *object;
 
-    v1 = a0[1];
-    v2 = a0[2];
-    v3 = (v1 << 0x10) / 0x168;
-    v4 = func_ov028_020d3228(a0[0]);
-    if (v4) {
-        v4->func_ov028_020d4f94(v3, v2);
+    sortKey = args[2];
+    object = gCurrentDemoContext->mUnk_1d8->SpawnTextureObject(args[0], args[1]);
+    if (object != NULL) {
+        object->mFixedSortKey = sortKey;
     }
     return 0;
 }
 
-s32 func_ov028_020d3acc(s32 *a0) {
-    data_ov028_020dd700->mUnk_1d8->func_ov028_020d4300(a0[0] << 0xc, a0[1] << 0xc, a0[2], -1);
-    return 0;
-}
+s32 MoveDemoObjectInCircleSyscall(s32 *args) {
+    s32 startAngle;
+    s32 goalAngle;
+    s32 startDegrees;
+    struct CDemoObject *object;
+    s32 radius;
+    s32 frameCount;
+    s32 goalDegrees;
 
-s32 func_ov028_020d3b04(s32 *a0) {
-    s32 v1;
-    CDemoObject *v2;
-
-    v1 = a0[2];
-    v2 = data_ov028_020dd700->mUnk_1d8->func_ov028_020d44ec(a0[0], a0[1]);
-    if (v2 != 0) {
-        v2->mFixedSortKey = v1;
+    startDegrees = args[2];
+    goalDegrees = args[3];
+    frameCount = args[4];
+    radius = args[1] << 0xc;
+    startAngle = (startDegrees << 0x10) / 0x168;
+    goalAngle = (goalDegrees << 0x10) / 0x168;
+    object = FindDemoObject(args[0]);
+    if (object) {
+        object->StartCircleMove(radius, startAngle, goalAngle, frameCount);
     }
     return 0;
 }
 
-s32 func_ov028_020d3b34(s32 *a0) {
-    s32 v5;
-    s32 v6;
-    s32 v1;
-    struct CDemoObject *v7;
-    s32 v4;
-    s32 v3;
-    s32 v2;
-
-    v1 = a0[2];
-    v2 = a0[3];
-    v3 = a0[4];
-    v4 = a0[1] << 0xc;
-    v5 = (v1 << 0x10) / 0x168;
-    v6 = (v2 << 0x10) / 0x168;
-    v7 = func_ov028_020d3228(a0[0]);
-    if (v7) {
-        v7->func_ov028_020d5168(v4, v5, v6, v3);
-    }
+s32 StartDemoLineScaleChangeSyscall(s32 *args) {
+    data_ov028_020dddec.mUnk_0c.func_ov028_020d82a0(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov028_020d3bb0(s32 *a0) {
-    data_ov028_020dddec.mUnk_0c.func_ov028_020d82a0(a0[0], a0[1]);
+s32 StartDemoLineAlphaChangeSyscall(s32 *args) {
+    data_ov028_020dddec.mUnk_0c.func_ov028_020d8324((s16) args[0], (s16) args[1]);
     return 0;
 }
 
-s32 func_ov028_020d3bcc(s32 *a0) {
-    data_ov028_020dddec.mUnk_0c.func_ov028_020d8324((s16) a0[0], (s16) a0[1]);
+s32 GetDemoCameraXSyscall(s32 *args) {
+    return gCurrentDemoContext->mUnk_04.mUnk_04.mPos.mX;
+}
+
+s32 GetDemoCameraYSyscall(s32 *args) {
+    return gCurrentDemoContext->mUnk_04.mUnk_04.mPos.mY;
+}
+
+s32 SetDemoCameraPositionSyscall(Vec2 *args) {
+    CDemoContext *context;
+    s32 y;
+
+    context = (gCurrentDemoContext);
+    y = args->mY;
+    context->mUnk_04.mUnk_04.mPos.mX = args->mX;
+    context->mUnk_04.mUnk_04.mPos.mY = y;
     return 0;
 }
 
-s32 func_ov028_020d3bfc(s32 *a0) {
-    return data_ov028_020dd700->mUnk_04.mUnk_04.mPos.mX;
-}
+s32 StartDemoWaveSpeedChangeSyscall(s32 *args) {
+    UnkStruct_020da2ac *scenery;
 
-s32 func_ov028_020d3c10(s32 *a0) {
-    return data_ov028_020dd700->mUnk_04.mUnk_04.mPos.mY;
-}
-
-s32 func_ov028_020d3c24(Vec2 *a0) {
-    CDemoContext *v1;
-    s32 v2;
-
-    v1 = (data_ov028_020dd700);
-    v2 = a0->mY;
-    v1->mUnk_04.mUnk_04.mPos.mX = a0->mX;
-    v1->mUnk_04.mUnk_04.mPos.mY = v2;
+    scenery = gCurrentDemoContext->mUnk_178;
+    scenery->func_ov028_020da88c(&scenery->mUnk_1be8, scenery->mUnk_04.mUnk_8e0, args[0], args[1]);
     return 0;
 }
 
-s32 func_ov028_020d3c44(s32 *a0) {
-    UnkStruct_020da2ac *v1;
+s32 StartDemoEffectAngleChangeSyscall(s32 *args) {
+    UnkStruct_020da2ac *scenery;
 
-    v1 = data_ov028_020dd700->mUnk_178;
-    v1->func_ov028_020da88c(&v1->mUnk_1be8, v1->mUnk_04.mUnk_8e0, a0[0], a0[1]);
+    scenery = gCurrentDemoContext->mUnk_178;
+    scenery->func_ov028_020da88c(&scenery->mUnk_1bf8, scenery->mUnk_1c08, args[0], args[1]);
     return 0;
 }
 
-s32 func_ov028_020d3c80(s32 *a0) {
-    UnkStruct_020da2ac *v1;
-
-    v1 = data_ov028_020dd700->mUnk_178;
-    v1->func_ov028_020da88c(&v1->mUnk_1bf8, v1->mUnk_1c08, a0[0], a0[1]);
+s32 LoadDemoSeqGroupSyscall(s32 *args) {
+    gSoundManager.LoadSeqGroupOtherTwin(args[0]);
     return 0;
 }
 
-s32 func_ov028_020d3cc0(s32 *a0) {
-    gSoundManager.LoadSeqGroupOtherTwin(a0[0]);
+s32 StartDemoSeqSyscall(s32 *args) {
+    gSoundManager.StartSeq(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov028_020d3cdc(s32 *a0) {
-    gSoundManager.StartSeq(a0[0], a0[1]);
+s32 StopDemoSeqSyscall(s32 *args) {
+    gSoundManager.StopSeq(args[0]);
     return 0;
 }
 
-s32 func_ov028_020d3cf8(s32 *a0) {
-    gSoundManager.StopSeq(a0[0]);
+void IsDemoSeqPlayingSyscall(s32 *args) {
+    gSoundManager.IsSeqPlaying(args[0]);
+}
+
+s32 SetDemoSeqTempoRatioSyscall(s32 *args) {
+    gSoundManager.SetSeqTempoRatio(args[0]);
     return 0;
 }
 
-void func_ov028_020d3d14(s32 *a0) {
-    gSoundManager.IsSeqPlaying(a0[0]);
-}
-
-s32 func_ov028_020d3d2c(s32 *a0) {
-    gSoundManager.SetSeqTempoRatio(a0[0]);
+s32 SetDemoSeqVolumeSyscall(s32 *args) {
+    gSoundManager.SetSeqVolume(args[0]);
     return 0;
 }
 
-s32 func_ov028_020d3d48(s32 *a0) {
-    gSoundManager.SetSeqVolume(a0[0]);
+s32 LoadDemoSoundGroupSyscall(s32 *args) {
+    gSoundManager.LoadGroup(args[0]);
     return 0;
 }
 
-s32 func_ov028_020d3d64(s32 *a0) {
-    gSoundManager.LoadGroup(a0[0]);
+s32 StartDemoSeqArcSyscall(s32 *args) {
+    gSoundManager.StartSeqArc(args[0]);
     return 0;
 }
 
-s32 func_ov028_020d3d80(s32 *a0) {
-    gSoundManager.StartSeqArc(a0[0]);
+s32 StartDemoSeqArcWithVolumeSyscall(s32 *args) {
+    gSoundManager.StartSeqArcWithVolume(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov028_020d3d9c(s32 *a0) {
-    gSoundManager.StartSeqArcWithVolume(a0[0], a0[1]);
+s32 StopDemoSeqArcSyscall(s32 *args) {
+    gSoundManager.StopSeqArc(args[0], args[1]);
     return 0;
 }
 
-s32 func_ov028_020d3db8(s32 *a0) {
-    gSoundManager.StopSeqArc(a0[0], a0[1]);
+s32 StartDemoStreamSyscall(s32 *args) {
+    gSoundManager.StartStreamTwin(args[0], 0x40);
     return 0;
 }
 
-s32 func_ov028_020d3dd4(s32 *a0) {
-    gSoundManager.StartStreamTwin(a0[0], 0x40);
-    return 0;
-}
-
-s32 func_ov028_020d3df4(s32 *a0) {
-    gSoundManager.StopStream(a0[0]);
+s32 StopDemoStreamSyscall(s32 *args) {
+    gSoundManager.StopStream(args[0]);
     return 0;
 }
 
@@ -545,68 +545,68 @@ CActor *CDemoObjectManage::CreateActor() {
     return new CDemoObject;
 }
 
-void CDemoObjectManage::func_ov028_020d3e2c() {
-    u32 v2;
-    u32 v3;
-    CDemoObject *v4;
-    u32 v5;
+void CDemoObjectManage::InitObjects() {
+    u32 capacity;
+    u32 i;
+    CDemoObject *object;
+    u32 count;
 
-    if (mActors == 0) {
+    if (mActors == NULL) {
         return;
     }
-    v2 = mCapacity;
-    v3 = 0;
-    if (v3 >= v2) {
+    capacity = mCapacity;
+    i = 0;
+    if (i >= capacity) {
         return;
     }
     do {
-        v4 = (CDemoObject *) AddActor(0, 1);
-        v4->func_ov028_020d4788();
-        v4->Disable();
-        v4->mUnk_08 = v3 | 0x10000000;
-        v4->mUnk_49c.mUnk_20 = 1;
-        v4->mDrawImp.mPolygonId = 1;
-        v4->mUsesFixedSortKey = 1;
-        v5 = mCapacity;
-        v3++;
-    } while (v3 < v5);
+        object = (CDemoObject *) AddActor(NULL, 1);
+        object->ResetParams();
+        object->Disable();
+        object->mUnk_08 = i | DEMO_OBJECT_ID_FLAG;
+        object->mTextureDraw.mPolygonId = 1;
+        object->mDrawImp.mPolygonId = 1;
+        object->mUsesFixedSortKey = TRUE;
+        count = mCapacity;
+        i++;
+    } while (i < count);
 }
 
-void CDemoObjectManage::UpdateActors(s32 a1) {
+void CDemoObjectManage::UpdateActors(s32 frames) {
     if (mActors) {
-        for (u32 v2 = 0; v2 < 0x20; v2++) {
-            CActor *v3 = (mActors)[v2];
-            if (v3 && v3->mEnabled) {
-                mUnk_14 = (u16) v3->mUnk_08;
-                (mActors)[v2]->Update(1);
+        for (u32 i = 0; i < DEMO_OBJECT_SINGLE_COUNT; i++) {
+            CActor *actor = (mActors)[i];
+            if (actor && actor->mEnabled) {
+                mUpdatingObjectId = (u16) actor->mUnk_08;
+                (mActors)[i]->Update(1);
             }
         }
-        CDemoContext *v6 = data_ov028_020dd700;
-        Vec2 pos = *&v6->mUnk_04.mUnk_04.mPos;
+        CDemoContext *context = gCurrentDemoContext;
+        Vec2 pos = *&context->mUnk_04.mUnk_04.mPos;
         s32 limit = pos.mY - 0x60000;
-        for (u32 v5 = 0x20; v5 < 0x44; v5 += 6) {
-            CActor *v11 = (mActors)[v5];
-            if (v11 && v11->mEnabled) {
-                CActor *v12 = GetActor(v5 + 5);
-                if (v12->GetPosition()->mY < limit) {
-                    s32 r = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
-                    s32 x = pos.mX + (r << 0xc);
-                    func_ov028_020d4300(x, pos.mY + 0x120000, v12->GetSortKey(), v5);
+        for (u32 slot = DEMO_OBJECT_SINGLE_COUNT; slot < DEMO_OBJECT_COUNT; slot += DEMO_RISING_GROUP_SIZE) {
+            CActor *head = (mActors)[slot];
+            if (head && head->mEnabled) {
+                CActor *tail = GetActor(slot + DEMO_RISING_GROUP_LAST);
+                if (tail->GetPosition()->mY < limit) {
+                    s32 offset = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
+                    s32 x = pos.mX + (offset << 0xc);
+                    SpawnRisingGroup(x, pos.mY + 0x120000, tail->GetSortKey(), slot);
                 } else {
-                    for (s32 v17 = 0; v17 < 6; v17++) {
-                        CActor *v18 = GetActor(v5 + v17);
-                        v18->Update(a1);
-                        if (v18->GetPosition()->mY < limit) {
-                            s32 r = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
-                            s32 x = pos.mX + (r << 0xc);
-                            func_ov028_020d4300(x, pos.mY + 0x120000, v18->GetSortKey(), -1);
+                    for (s32 j = 0; j < DEMO_RISING_GROUP_SIZE; j++) {
+                        CActor *member = GetActor(slot + j);
+                        member->Update(frames);
+                        if (member->GetPosition()->mY < limit) {
+                            s32 offset = MATH_Rand16_i(&gRandContext, 0x100) - 0x80;
+                            s32 x = pos.mX + (offset << 0xc);
+                            SpawnRisingGroup(x, pos.mY + 0x120000, member->GetSortKey(), -1);
                         }
                     }
                 }
             }
         }
     }
-    mUnk_14 = 0xffffffff;
+    mUpdatingObjectId = 0xffffffff;
 }
 
 s32 CDemoObject::GetSortKey() {
@@ -614,119 +614,119 @@ s32 CDemoObject::GetSortKey() {
 }
 
 void CDemoObjectManage::Draw() {
-    CDemoContext *v1;
-    u32 v2;
-    u32 v7;
-    CActor *v8;
+    CDemoContext *context;
+    u32 capacity;
+    u32 i;
+    CActor *actor;
 
     if (!mActors) {
         return;
     }
-    v1 = (data_ov028_020dd700);
-    v2 = mCapacity;
-    struct Vec2 w = *&v1->mUnk_04.mUnk_04.mPos;
-    for (v7 = 0; v7 < mCapacity; v7++) {
-        v8 = (mActors)[v7];
-        if (v8 && v8->mEnabled && AbsValue(w.mX - v8->GetPosition()->mX) < 0xc0000) {
-            if (AbsValue(w.mY - (mActors)[v7]->GetPosition()->mY) < 0xa0000) {
-                (mActors)[v7]->Draw();
+    context = (gCurrentDemoContext);
+    capacity = mCapacity;
+    struct Vec2 cameraPos = *&context->mUnk_04.mUnk_04.mPos;
+    for (i = 0; i < mCapacity; i++) {
+        actor = (mActors)[i];
+        if (actor && actor->mEnabled && AbsValue(cameraPos.mX - actor->GetPosition()->mX) < 0xc0000) {
+            if (AbsValue(cameraPos.mY - (mActors)[i]->GetPosition()->mY) < 0xa0000) {
+                (mActors)[i]->Draw();
             }
         }
     }
 }
 
-CDemoObject *CDemoObjectManage::func_ov028_020d41a8(s32 a1, s32 a2, s32 a3, s32 a4) {
-    CDemoObject *v1;
-    struct ActorData *v2;
+CDemoObject *CDemoObjectManage::SpawnObject(s32 index, s32 fileId, s32 kindMask, s32 loadFlags) {
+    CDemoObject *object;
+    struct ActorData *data;
 
-    v1 = (CDemoObject *) GetActor(a1);
-    if (v1) {
-        v2 = data_ov028_020dd700->mUnk_17c.FindOrLoadData(a2, a3, a4, 0, 0, 0, 0, 0, 0);
-        v1->func_ov028_020d4788();
-        v1->SetData(v2, 0);
-        v1->Enable();
-        v1->SetAnim(1, 0);
-        v1->mUnk_1d4 = 1;
-        v1->SetFacingMode(0, 0);
+    object = (CDemoObject *) GetActor(index);
+    if (object) {
+        data = gCurrentDemoContext->mUnk_17c.FindOrLoadData(fileId, kindMask, loadFlags, 0, 0, 0, 0, 0, 0);
+        object->ResetParams();
+        object->SetData(data, NULL);
+        object->Enable();
+        object->SetAnim(1, 0);
+        object->mState = DEMO_OBJECT_STATE_IDLE;
+        object->SetFacingMode(0, NULL);
     }
-    return v1;
+    return object;
 }
 
-s32 CDemoObjectManage::func_ov028_020d4268() {
-    u32 v2;
+s32 CDemoObjectManage::FindFreeIndex() {
+    u32 i;
 
-    v2 = 0;
-    for (; v2 < mCapacity; v2++) {
-        if (mActors[v2]->mEnabled == 0) {
-            return v2;
+    i = 0;
+    for (; i < mCapacity; i++) {
+        if (mActors[i]->mEnabled == 0) {
+            return i;
         }
     }
     return -1;
 }
 
-void CDemoObjectManage::func_ov028_020d42a8() {
-    u32 v1;
-    CActor *v2;
+void CDemoObjectManage::DisableAllObjects() {
+    u32 i;
+    CActor *actor;
 
-    v1 = 0;
-    for (; v1 < mCapacity; v1++) {
-        (mActors)[v1]->SetData(0, 0);
-        v2 = (mActors)[v1];
-        v2->Disable();
+    i = 0;
+    for (; i < mCapacity; i++) {
+        (mActors)[i]->SetData(NULL, NULL);
+        actor = (mActors)[i];
+        actor->Disable();
     }
 }
 
-void CDemoObjectManage::func_ov028_020d4300(s32 a1, s32 a2, s32 a3, s32 a4) {
-    CDemoObjectManage *a0 = this;
-    if (a4 < 0) {
-        for (u32 i = 0x20; i < 0x44; i += 6) {
-            if (!(a0->mActors)[i]->mEnabled) {
-                a4 = i;
+void CDemoObjectManage::SpawnRisingGroup(s32 x, s32 y, s32 sortKey, s32 firstSlot) {
+    CDemoObjectManage *self = this;
+    if (firstSlot < 0) {
+        for (u32 i = DEMO_OBJECT_SINGLE_COUNT; i < DEMO_OBJECT_COUNT; i += DEMO_RISING_GROUP_SIZE) {
+            if (!(self->mActors)[i]->mEnabled) {
+                firstSlot = i;
                 break;
             }
         }
     }
-    if (a4 < 0) {
+    if (firstSlot < 0) {
         return;
     }
-    s32 v1 = -0x1000;
+    s32 speedY = -0x1000;
 
-    for (s32 i = 0; i < 6; i++) {
-        CDemoObject *v2 = func_ov028_020d41a8(a4 + i, 0x24e9, v1 >> 12, 5);
+    for (s32 i = 0; i < DEMO_RISING_GROUP_SIZE; i++) {
+        CDemoObject *object = SpawnObject(firstSlot + i, 0x24e9, speedY >> 12, 5);
 
-        v2->mFixedSortKey = a3;
-        a1 += (data_020c20bc_inline(17) - 8) << 12;
-        a2 += (data_020c20bc_inline(8) + 8) << 12;
-        v2->SetPositionXY(a1, a2);
-        v2->SetAnim(1 << data_020c20bc_inline(3), 0);
-        u16 v3 = data_020c20bc_inline(5);
-        u16 v4 = data_020c20bc_inline(9);
-        v2->func_ov028_020d4da8((u16) ((v3 << 16) / 360), v4 << 12);
-        v2->mAnimSpeed = data_020c20bc_inline(0x1000) + 0x800;
-        v2->mUnk_1dc = v1;
+        object->mFixedSortKey = sortKey;
+        x += (data_020c20bc_inline(17) - 8) << 12;
+        y += (data_020c20bc_inline(8) + 8) << 12;
+        object->SetPositionXY(x, y);
+        object->SetAnim(1 << data_020c20bc_inline(3), 0);
+        u16 degrees = data_020c20bc_inline(5);
+        u16 width = data_020c20bc_inline(9);
+        object->StartSway((u16) ((degrees << 16) / 360), width << 12);
+        object->mAnimSpeed = data_020c20bc_inline(0x1000) + 0x800;
+        object->mSpeed = speedY;
     }
 }
 
-CDemoObject *CDemoObjectManage::func_ov028_020d44ec(s32 a1, s32 a2) {
-    CDemoObject *v1;
-    Unkov028_020d59a0Z *v2;
-    s32 v3;
+CDemoObject *CDemoObjectManage::SpawnTextureObject(s32 index, s32 textureFileId) {
+    CDemoObject *object;
+    Unkov028_020d59a0Z *textureData;
+    s32 polygonId;
 
-    v1 = (CDemoObject *) GetActor(a1);
-    if (v1) {
-        v2 = data_ov028_020dd700->mUnk_1b4.func_ov028_020d57d8(a2);
-        v1->func_ov028_020d4788();
-        v1->SetData(0, 0);
-        v1->mUnk_49c.mUnk_18 = v2;
-        v1->Enable();
-        v1->mUnk_1d4 = 1;
-        v1->SetFacingMode(0, 0);
-        v1->mUnk_1d8 = v1->mUnk_1d8 | 0x40000000;
-        v3 = (a1 & 0xf) + 3;
-        v1->mUnk_49c.mUnk_20 = v3;
-        v1->mDrawImp.mPolygonId = v3;
+    object = (CDemoObject *) GetActor(index);
+    if (object) {
+        textureData = gCurrentDemoContext->mUnk_1b4.func_ov028_020d57d8(textureFileId);
+        object->ResetParams();
+        object->SetData(NULL, NULL);
+        object->mTextureDraw.mTextureData = textureData;
+        object->Enable();
+        object->mState = DEMO_OBJECT_STATE_IDLE;
+        object->SetFacingMode(0, NULL);
+        object->mFlags = object->mFlags | DEMO_OBJECT_TEXTURE_DRAW;
+        polygonId = (index & 0xf) + 3;
+        object->mTextureDraw.mPolygonId = polygonId;
+        object->mDrawImp.mPolygonId = polygonId;
     }
-    return v1;
+    return object;
 }
 
-CDemoObjectManage data_ov028_020dddb0;
+CDemoObjectManage gDemoObjectManage;

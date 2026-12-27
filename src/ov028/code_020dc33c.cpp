@@ -43,7 +43,7 @@ void Unkov028_020db9d8::func_ov028_020dc33c() {
     char sp20[32];
     s32 z9;
 
-    data_ov028_020dd700->func_ov028_020d2854(0x10000e8);
+    gCurrentDemoContext->LoadMessageFile(0x10000e8);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xe, 0x1000117);
     gPaletteFiles.UploadRowByFileId(0, 1, 0xe, 0x1000117);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000116);
@@ -142,8 +142,8 @@ void CGameTitleScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "GameTitleScene.cpp", 0x36, __FUNCTION__);
     CDemoContext *gp;
 
-    gp = mUnk_14 = &data_ov028_020dd710;
-    mUnk_10 = (CDemoState *) gp->func_v0(7);
+    gp = mUnk_14 = &gDemoContextObject;
+    mUnk_10 = (CDemoState *) gp->GetState(7);
     mUnk_14->mUnk_1c0 = 7;
     func_v14();
     mUnk_14->mUnk_1e0.func_ov028_020d7884(0x69f);
@@ -155,9 +155,9 @@ void CGameTitleScene::LoadResource() {
 }
 
 void CGameTitleScene::func_v14() {
-    SetSyscallPage(0xe, data_ov028_020dceb4);
+    SetSyscallPage(0xe, gDemoSyscalls);
     gSoundManager.LoadGroup(0xfb);
-    mUnk_14->func_ov028_020d233c();
+    mUnk_14->Init();
     mUnk_10->func_v0(mUnk_14);
     mUnk_14->mUnk_1c4 = 0;
 }
