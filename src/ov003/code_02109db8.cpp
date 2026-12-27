@@ -44,19 +44,12 @@ CSkyActor::CSkyActor()
     mUnk_1f0 = 0;
 }
 
-struct Unkov003_0210a16cF {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x1c];
-    /* 34 */ s32 mUnk_34;
-};
-
-static inline s32 func_ov003_0210a16c_inline(Unkov003_0210a16cF *a0) {
+static inline s32 func_ov003_0210a16c_inline(CCaptureActorDataManage *a0) {
     return a0->mUnk_14 != 0 || a0->mUnk_34 != 0;
 }
 
 void CSkyActor::func_v2(s32 a1) {
-    if (mUnk_1c == 0 && (mUnk_1e8 & 0x200) == 0 && !func_ov003_0210a16c_inline((Unkov003_0210a16cF *) mUnk_224)) {
+    if (mUnk_1c == 0 && (mUnk_1e8 & 0x200) == 0 && !func_ov003_0210a16c_inline(mUnk_224)) {
         struct Unk02010668 *v1 = mUnk_224->func_0200e61c(mUnk_218, mUnk_21c, mUnk_220);
         s32 v2 = mUnk_228;
 

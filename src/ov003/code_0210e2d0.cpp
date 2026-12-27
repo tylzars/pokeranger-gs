@@ -21,16 +21,8 @@
 #include "g3_inlines.h"
 #include "main/code_02010d78.h"
 #include "ov003/code_020feb94.h"
-
-struct Unkov003_0210e2d0W {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-};
-
-struct Unkov003_0210e2d0V {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ struct Unkov003_0210e2d0W mUnk_30[1];
-};
+#include "main/code_0205c3a4.h"
+#include "main/code_0205b768.h"
 
 void CSkyPlayerControl::func_ov003_0210e2d0(CSkyContext *a1) {
     CSkyPlayerControl *a0 = this;
@@ -44,7 +36,7 @@ void CSkyPlayerControl::func_ov003_0210e2d0(CSkyContext *a1) {
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0;
     if (a0->mUnk_04->mUnk_890 == 0) {
-        if (!(((Unkov003_0210e2d0V *) data_020bd32c.mUnk_00)->mUnk_30[data_020bd32c.mUnk_04].mUnk_00 < 0x3e8)) {
+        if (!(func_0205c3a4_inline7()->mUnk_30 < 0x3e8)) {
             a0->mUnk_20 = 0x1800;
             v1 = 0x2800;
         } else {
