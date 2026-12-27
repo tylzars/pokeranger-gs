@@ -98,7 +98,7 @@ public:
     void func_ov003_020dfd7c();
     void func_ov003_020dfdb4();
     void func_ov003_020de690(s32 a1);
-    s32 func_ov003_020de9c0(s32 a1, s32 a2, s32 a3);
+    s32 func_ov003_020de9c0(s32 a1, class CCaptureCommandManage *a2, u8 *a3);
     struct Unk020418d4Z *func_ov003_020df8ec();
     s32 func_ov003_020e0a24();
     s32 func_ov003_020ddf6c();

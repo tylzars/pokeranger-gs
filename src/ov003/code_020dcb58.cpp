@@ -559,11 +559,11 @@ void CCapturePlayer::func_ov003_020de054() {
 }
 
 void CCapturePlayer::func_v11(s32 a1) {
-    s32 v1;
+    CCaptureCommandManage *v1;
     s32 v2;
     u8 b0[12];
 
-    v1 = (s32) data_ov003_0211e234;
+    v1 = data_ov003_0211e234;
     func_ov003_020de234();
     func_ov003_020de400();
     func_ov003_020df100(a1);
@@ -572,7 +572,7 @@ void CCapturePlayer::func_v11(s32 a1) {
     v2 = mUnk_272c;
     switch (v2) {
         case 0:
-            func_ov003_020de9c0(a1, v1, (s32) b0);
+            func_ov003_020de9c0(a1, v1, b0);
             break;
         case 1:
             (void) func_ov003_020deddc(a1);
@@ -882,7 +882,7 @@ void CCapturePlayer::func_ov003_020de920(s32 a1) {
     v2->func_ov003_020e8a54(mUnk_158);
 }
 
-s32 CCapturePlayer::func_ov003_020de9c0(s32 a1, s32 a2, s32 a3) {
+s32 CCapturePlayer::func_ov003_020de9c0(s32 a1, CCaptureCommandManage *a2, u8 *a3) {
     CCapturePlayer *a0 = this;
     s32 v1;
     s32 v2;

@@ -114,8 +114,8 @@ void CSkyRatiButton::func_ov003_021176f8() {
     if ((v2 & 1) != 0) {
         return;
     }
-    v1 = (Unk020bd508 *) (v2 == 0 ? 0x1ab0 : 0x1aaf);
-    func_02010668(data_ov003_0211e4dc.func_0200e61c((s32) v1, 1, 0x45), 0);
+    s32 v3 = v2 == 0 ? 0x1ab0 : 0x1aaf;
+    func_02010668(data_ov003_0211e4dc.func_0200e61c(v3, 1, 0x45), 0);
     func_v5(1, 0);
     func_v9(0x100000, 0xc0000);
     mUnk_128 = 1;
@@ -193,7 +193,7 @@ s32 CSkyRatiButton::func_ov003_02117930() {
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 *v5;
+    s32 v5;
 
     if ((mUnk_1d4 & 2) != 0) {
         v1 = gTouchInput.GetTouchPanel();
@@ -207,11 +207,11 @@ s32 CSkyRatiButton::func_ov003_02117930() {
             }
             if (v4 == 1) {
                 if (data_020bd32c.func_0205c3a4_inline2() != 0) {
-                    v5 = (s32 *) 0xfb;
+                    v5 = 0xfb;
                 } else {
-                    v5 = (s32 *) 0xfd;
+                    v5 = 0xfd;
                 }
-                data_020b617c.func_020220cc((data_020bd37c.func_0205f25c((s32) v5))->mUnk_2e, 0x40);
+                data_020b617c.func_020220cc((data_020bd37c.func_0205f25c(v5))->mUnk_2e, 0x40);
                 return 1;
             }
         }
