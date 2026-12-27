@@ -96,7 +96,7 @@ public:
     void PlacePlayerValueMarks(s32 aid, s32 componentId);
     void UpdateObjectMarkers(CCommuDataManager *manager);
     void UpdateSharedCaptureMarks(CCommuDataManager *manager);
-    virtual void UpdatePlayerSlot(s32 slot, s32 aid, s32 area, u16 originX, u16 originY);
+    virtual void UpdatePlayerSlot(s32 slot, s32 aid, s32 area, s32 originX, s32 originY);
     virtual void InitDisplay();
     virtual ~CCommuFieldUpperNormal();
     virtual void InitScreen();

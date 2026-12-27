@@ -13,7 +13,3 @@ struct LoadedMessageFile;
 struct PaletteFiles;
 
 extern struct PaletteFiles gPaletteFiles;
-
-s32 func_02016094(s32 a0);
-s32 func_020161dc(s32 a0);
-s32 func_02016094(s32 a0);

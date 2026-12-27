@@ -43,7 +43,6 @@
 #include "main/code_020218b4.h"
 #include "main/code_02012fe8.h"
 #include "main/code_02006cf8.h"
-#include "unk_virtuals.h"
 #include "gx_inlines.h"
 #include "ov003/code_020fa7c8.h"
 #include "main/code_0200e724.h"

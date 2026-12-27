@@ -26,7 +26,6 @@
 #include "ov003/code_021113a4.h"
 #include "ov003/code_02111cf8.h"
 #include "registers.h"
-#include "unk_virtuals.h"
 #include "cache_flush_and_invalidate.h"
 #include "main/code_02016094.h"
 #include "main/code_02008470.h"

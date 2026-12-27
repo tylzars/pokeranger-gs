@@ -50,14 +50,10 @@
 #include "main/code_02010668.h"
 #include "main/scene_ids.h"
 
-extern u8 data_ov024_020d1230[];
-
 CPlayerSelectScene::CPlayerSelectScene() {
     mSelectedIndex = -1;
     mState = PLAYER_SELECT_STATE_FADE_IN;
 }
-
-extern u8 data_ov024_020d1230[];
 
 CPlayerSelectScene::~CPlayerSelectScene() {}
 

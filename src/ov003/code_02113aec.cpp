@@ -21,7 +21,6 @@
 #include "ov003/code_021159bc.h"
 #include "registers.h"
 #include "main/code_02012fe8.h"
-#include "unk_virtuals.h"
 #include "main/code_02010000.h"
 #include "main/code_02006ae4.h"
 #include "gx_inlines.h"

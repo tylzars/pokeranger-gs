@@ -100,7 +100,6 @@
 #include "main/code_02047974.h"
 #include "main/code_02012fe8.h"
 #include "main/code_0204e55c.h"
-#include "unk_virtuals.h"
 #include "main/code_02062d28.h"
 
 CCommuField::CCommuField() : mPlayer(NULL) {}

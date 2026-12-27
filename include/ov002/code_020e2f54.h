@@ -76,5 +76,3 @@ public:
 
     /* 4 */ u8 pad_04[0x8];
 };
-
-void func_ov002_020e38b0(void);

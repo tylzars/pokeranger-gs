@@ -16,5 +16,3 @@ struct CFieldActorManage;
 
 class CFieldPartyManage *GetPartyManage(void);
 class CFieldPartyNpcManage *GetPartyNpcManage(void);
-
-void func_0200befc(void *a0);

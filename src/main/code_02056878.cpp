@@ -25,7 +25,6 @@
 #include "main/code_02051c24.h"
 #include "main/code_020524c8.h"
 #include "main/code_020522c0.h"
-#include "unk_virtuals.h"
 #include "main/code_02050b60.h"
 
 void CActorEffectPokemonSkill::SetEffectData(struct PokemonSkillEffectData *effectData) {

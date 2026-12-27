@@ -44,7 +44,6 @@
 #include "main/code_02053fac.h"
 #include "main/code_0200910c.h"
 #include "main/code_0205167c.h"
-#include "unk_virtuals.h"
 #include "fx_mtx44.h"
 #include "main/code_0205103c.h"
 #include "main/code_0201071c.h"

@@ -39,7 +39,6 @@
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 #include "main/code_0205b768.h"
-#include "unk_virtuals.h"
 #include "registers.h"
 #include "main/code_02008470.h"
 

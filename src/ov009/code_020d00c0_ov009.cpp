@@ -39,7 +39,6 @@
 #include "main/code_02009e6c.h"
 #include "code_02079c48.h"
 #include "main/code_0201ab68.h"
-#include "unk_virtuals.h"
 #include "main/scene_ids.h"
 
 CDictionaryScene::CDictionaryScene() {

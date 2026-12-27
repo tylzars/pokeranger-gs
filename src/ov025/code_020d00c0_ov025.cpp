@@ -42,7 +42,6 @@
 #include "ov025/code_020d0d88.h"
 #include "main/code_02006ae4.h"
 #include "main/code_0206149c.h"
-#include "unk_virtuals.h"
 #include "gx_inlines.h"
 
 extern CDoubleScreenContext gDoubleScreenContextObject;

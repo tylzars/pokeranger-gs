@@ -12,7 +12,6 @@
 #include "mi_dma_itcm.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_0203068c.h"
-#include "unk_virtuals.h"
 #include "main/code_02023f64.h"
 #include "main/code_02010000.h"
 #include "main/code_0200ce30.h"

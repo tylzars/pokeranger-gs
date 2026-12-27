@@ -11,8 +11,6 @@
 
 class IDrawableListener;
 class EnvEffectCache;
-void func_ov003_02101ffc(u8 *a0);
-void func_ov003_02102000(s32 a0);
 class EnvEffectCache;
 struct FlyBoostRay;
 struct PaletteCrossFade;

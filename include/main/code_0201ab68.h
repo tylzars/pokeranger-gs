@@ -30,6 +30,3 @@ void DC_StoreAll(void);
 #ifdef __cplusplus
 }
 #endif
-
-void func_0201b440(struct ScreenCopy *a0);
-void func_0201b46c(s32 a0);

@@ -36,7 +36,6 @@
 #include "main/code_02055f40.h"
 #include "main/code_02012fe8.h"
 #include "array_delete.h"
-#include "unk_virtuals.h"
 #include "main/code_02010668.h"
 
 static inline CCaptureActor *FindPokemonWrapper(s32 pokemonManage, s32 index) {

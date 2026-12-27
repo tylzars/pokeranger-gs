@@ -20,7 +20,6 @@
 #include "main/code_020422a4.h"
 #include "main/code_02043bdc.h"
 #include "main/code_02045bb4.h"
-#include "unk_virtuals.h"
 #include "main/code_02010000.h"
 
 ScriptSyscallFunc gCommuSyscalls[8] = {

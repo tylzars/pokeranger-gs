@@ -42,7 +42,6 @@
 #include "ov002/code_0210b420.h"
 #include "main/code_02024b24.h"
 #include "main/code_02029ac4.h"
-#include "unk_virtuals.h"
 #include "ov002/code_020db61c.h"
 #include "main/code_02012fcc.h"
 #include "main/code_02062d28.h"

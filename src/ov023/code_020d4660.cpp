@@ -21,7 +21,6 @@
 #include "main/code_0204fea8.h"
 #include "ov023/code_020d641c_ov023.h"
 #include "main/code_02022000.h"
-#include "unk_virtuals.h"
 #include "main/code_0205167c.h"
 #include "fx_mtx44.h"
 #include "fx_sincos.h"

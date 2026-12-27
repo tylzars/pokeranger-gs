@@ -28,7 +28,6 @@
 #include "ov023/code_020d0d98.h"
 #include "main/code_0205d0e8.h"
 #include "ov002/code_02119a50.h"
-#include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200d5ec.h"
 #include "main/code_0200d554.h"

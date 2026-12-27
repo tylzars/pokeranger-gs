@@ -9,7 +9,6 @@
 #include "main/code_02004774.h"
 #include "main/code_02000b98.h"
 #include "code_02083a80.h"
-#include "unk_virtuals.h"
 #include "main/code_02005e20.h"
 #include "main/code_020064ac.h"
 #include "registers.h"

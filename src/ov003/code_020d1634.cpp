@@ -23,7 +23,6 @@
 #include "ov003/code_020f1e6c.h"
 #include "ov003/code_020f3408.h"
 #include "ov003/code_020f4420.h"
-#include "unk_virtuals.h"
 #include "ov003/code_020dd640.h"
 
 BOOL IsCaptureHost(void) {

@@ -114,4 +114,3 @@ void *FindAcfFileData(struct AcfHeader **archive, u32 fileIndex);
 void CreateCharsTexture(CTextureBase **texture, NNSG2dCharacterData *charData, s32 format);
 void DeleteCharsTexture(CTextureBase **texture);
 void CreateActorPalette(struct ActorPalette *palette, NNSG2dPaletteData *paletteData);
-void **func_02010448(void **a0);

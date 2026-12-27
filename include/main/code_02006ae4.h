@@ -36,8 +36,6 @@ extern "C" s32 NNS_G2dArrangeOBJ1D(struct OamEntry *oam, s32 areaWidth, s32 area
 
 void SetOamAttributes(OamEntry *entry, s32 count, s32 priority, s32 attr0Mode, s32 setBit12, s32 affineBits,
                       s32 paletteIndex, s32 matrixIndex);
-void **func_02006cf8(void **a0);
-void **func_02006d08(void **a0);
 void InitObjTextBox(COBJText *objText, s32 index, s32 screen, s32 oam, s32 width, s32 height, s32 x, s32 y,
                     s32 charIndex, s32 charSpacing, s32 lineSpacing, s32 paletteIndex, s32 fontId, s32 clearColor,
                     s32 mappingMode);

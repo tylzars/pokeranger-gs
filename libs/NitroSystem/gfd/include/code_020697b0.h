@@ -49,9 +49,6 @@ void SumTexVramBlockSizes(void);
 extern "C" {
 #endif
 
-extern u8 data_020c2204[];
-extern u8 data_020c2208[];
-
 void NNS_GfdResetLnkTexVramState(void);
 s32 NNS_GfdGetLnkPlttVramManagerWorkSize(s32 numMemBlk);
 

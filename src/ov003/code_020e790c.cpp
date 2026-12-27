@@ -28,7 +28,6 @@
 #include "ov003/code_020d18d8.h"
 #include "ov003/code_020da4c8.h"
 #include "ov003/code_020e6140.h"
-#include "unk_virtuals.h"
 #include "ov003/code_020e7934.h"
 #include "fixed_arctangent.h"
 #include "main/code_02003ca0.h"

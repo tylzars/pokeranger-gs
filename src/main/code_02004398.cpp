@@ -13,7 +13,6 @@
 #include "main/code_02005188.h"
 #include "main/code_02274d3c_types.h"
 #include "main/code_020620e8.h"
-#include "unk_virtuals.h"
 
 struct BackupRegion gSlotBackupRegions[2] = {{GetBackupSlotData, 0x4000}, {0, 1}};
 

@@ -43,7 +43,6 @@
 #include "main/code_0200b4c0.h"
 #include "code_02069f08.h"
 #include "code_02069b44.h"
-#include "unk_virtuals.h"
 #include "main/code_0200ab40.h"
 #include "code_020778d4.h"
 #include "g3_inlines.h"

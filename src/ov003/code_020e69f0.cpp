@@ -51,7 +51,6 @@
 #include "main/code_02013b3c.h"
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
-#include "unk_virtuals.h"
 #include "ov003/code_020dca10.h"
 #include "code_02094ec4.h"
 #include "geometry_rotation_and_camera_matrices.h"

@@ -6,8 +6,6 @@
 extern "C" {
 #endif
 
-s32 func_0207b2f4(void);
-
 #ifdef __cplusplus
 }
 #endif

@@ -39,7 +39,6 @@
 #include "main/code_0200fbcc.h"
 #include "main/code_0205c43c.h"
 #include "main/code_0205d0e8.h"
-#include "unk_virtuals.h"
 #include "code_02082198.h"
 #include "main/code_0201f814.h"
 #include "main/code_02062d28.h"

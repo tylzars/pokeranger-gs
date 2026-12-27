@@ -44,7 +44,6 @@
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
 #include "graphics_hardware_startup.h"
-#include "unk_virtuals.h"
 #include "main/code_02003060.h"
 #include "main/code_02010000.h"
 #include "gx_inlines.h"

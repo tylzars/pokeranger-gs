@@ -32,7 +32,6 @@
 #include "ov002/code_020d2f50.h"
 #include "ov028/code_020d1b80_ov028.h"
 #include "fixed_arctangent.h"
-#include "unk_virtuals.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "main/code_02010000.h"
 #include "registers.h"

@@ -3,7 +3,6 @@
 #include "main/code_0202d984.h"
 #include "main/code_0202d9c8.h"
 #include "g3_inlines.h"
-#include "unk_virtuals.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
 #include "main/code_02022580.h"

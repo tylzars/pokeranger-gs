@@ -35,7 +35,6 @@
 #include "os_reset.h"
 #include "main/code_02016d6c.h"
 #include "main/code_02009000.h"
-#include "unk_virtuals.h"
 #include "unk_plain_types.h"
 #include "main/scene_ids.h"
 

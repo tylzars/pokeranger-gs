@@ -5,7 +5,6 @@
 #include "main/code_02001de8.h"
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020e4224.h"
-#include "unk_virtuals.h"
 #include "main/code_02000b98.h"
 #include "main/code_02012314.h"
 #include "main/code_02022000.h"

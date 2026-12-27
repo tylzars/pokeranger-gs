@@ -28,7 +28,6 @@
 #include "registers.h"
 #include "main/code_02025778.h"
 #include "code_020727d4.h"
-#include "unk_virtuals.h"
 #include "fx_mtx44.h"
 
 typedef s32 (*FN)(...);

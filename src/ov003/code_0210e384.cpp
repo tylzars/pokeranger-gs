@@ -17,7 +17,6 @@
 #include "geometry_rotation_and_camera_matrices.h"
 #include "ov003/code_02109db8.h"
 #include "ov003/code_02102428.h"
-#include "unk_virtuals.h"
 #include "g3_inlines.h"
 #include "main/code_02010d78.h"
 #include "ov003/code_020feb94.h"

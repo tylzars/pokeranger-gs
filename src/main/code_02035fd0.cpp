@@ -15,7 +15,6 @@
 #include "main/code_02034a9c.h"
 #include "main/code_0203068c.h"
 #include "mi_dma_itcm.h"
-#include "unk_virtuals.h"
 #include "registers.h"
 #include "g3_inlines.h"
 #include "main/code_0200ce30.h"

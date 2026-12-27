@@ -75,7 +75,6 @@
 #include "ov002/code_020ea39c.h"
 #include "ov002/code_020d4140.h"
 #include "ov002/code_020fa5ac.h"
-#include "unk_virtuals.h"
 #include "ov002/code_020f99b4.h"
 #include "main/scene_ids.h"
 #include "ov002/code_0211192c.h"

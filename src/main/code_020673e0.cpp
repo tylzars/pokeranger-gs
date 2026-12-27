@@ -39,7 +39,6 @@
 #include "main/code_02274d3c_types.h"
 #include "processor_interrupt_flags_and_halt.h"
 #include "model_texture_bind.h"
-#include "unk_virtuals.h"
 #include "registers.h"
 
 s32 NopSyscall0(void) {

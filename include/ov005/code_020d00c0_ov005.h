@@ -29,5 +29,4 @@ struct CommuAreaPacket {
     /* 344 */ s8 mBoxContents[48];
 };
 
-extern u8 data_ov005_020d0fa0[];
 extern "C" s32 func_0208cbbc(u16 *a0, s32 a1, s32 a2, s32 (*a3)(...), s32 a4);

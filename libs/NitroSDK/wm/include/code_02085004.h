@@ -7,8 +7,6 @@
 extern "C" {
 #endif
 
-s32 func_02085004(WirelessMessageCallback a0);
-
 #ifdef __cplusplus
 }
 #endif

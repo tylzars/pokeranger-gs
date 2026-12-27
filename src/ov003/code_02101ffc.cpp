@@ -41,7 +41,6 @@
 #include "ov003/code_02111cf8.h"
 #include "types.h"
 #include "ov003/code_02114138.h"
-#include "unk_virtuals.h"
 #include "ov003/code_021011d4.h"
 #include "main/code_0200191c.h"
 #include "main/code_02001de8.h"

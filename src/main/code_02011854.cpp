@@ -19,7 +19,6 @@
 #include "main/code_02012214.h"
 #include "unk_plain_types.h"
 #include "main/code_02028e3c.h"
-#include "unk_virtuals.h"
 #include "ov002/code_020d8404_ov002.h"
 
 // CellAnimPlayer commands, the low byte of a command word

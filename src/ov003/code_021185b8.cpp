@@ -46,7 +46,6 @@
 #include "code_02074f54.h"
 #include "main/code_02028e3c.h"
 #include "ov003/code_02118c30.h"
-#include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 #include "ov003/code_021018e4.h"
 #include "registers.h"

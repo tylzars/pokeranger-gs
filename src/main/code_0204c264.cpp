@@ -18,7 +18,6 @@
 #include "main/code_02041f14.h"
 #include "code_02069274.h"
 #include "main/code_02044308.h"
-#include "unk_virtuals.h"
 #include "main/code_02019218.h"
 
 s32 gCommuMapRight = 254;
@@ -503,7 +502,7 @@ static inline s32 data_020b974c_isFlag178() {
     }
     return 0;
 }
-void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, u16 originX, u16 originY) {
+void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, s32 originX, s32 originY) {
     CCommuDataManager *manager;
     s32 scale;
     s32 mapOriginX;
@@ -522,8 +521,9 @@ void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, u16 o
     }
     manager->GetAid();
     scale = GetMapScale();
-    mapOriginX = originX / scale;
-    mapOriginY = originY / scale;
+    // Only the low halves are read; a (u16) cast gives other code
+    mapOriginX = *(u16 *) &originX / scale;
+    mapOriginY = *(u16 *) &originY / scale;
     if (aid >= 0) {
         UpdatePlayerMapIcon(slot, gCommuData.mPlayers[aid].mPlayerState.mState & 0x7f, aid,
                             GetPlayerState(aid)->mPosition[0] / scale, GetPlayerState(aid)->mPosition[1] / scale,
@@ -615,8 +615,7 @@ void CCommuFieldUpperNormal::UpdatePlayerSlots() {
             if (aid != mShownSlotAids[slot]) {
                 ChangePlayerSlot(slot, aid, area, x, y);
             }
-// Slot 0 is UpdatePlayerSlot; a direct call would truncate the u16 arguments and not match.
-            ((UnkVirtuals *) this)->func_v0(slot, aid, area, x, y);
+            UpdatePlayerSlot(slot, aid, area, x, y);
         }
     }
 }

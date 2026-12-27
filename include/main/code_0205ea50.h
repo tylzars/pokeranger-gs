@@ -58,7 +58,6 @@ struct QuestEntry {
 
 extern char gStationedParamInitName[];
 extern struct QuestEntry gQuestEntries[];
-extern u8 data_020a8c80[];
 extern class ChapterStartTable gChapterStartTable;
 extern class MultiPlayLevelTable gMultiPlayLevelTable;
 
@@ -68,7 +67,3 @@ BOOL IsRangerNetMissionRecordValid(void);
 void InitStationedParamData(u8 *manage);
 struct QuestEntry *GetQuestEntry(u32 questNo);
 s32 GetGaugeRecovery(s32 level);
-void func_0205f6c4(u8 *a0);
-void **func_0205f6b0(void **a0);
-void func_0205f6c8(void *a0);
-void func_0205f6cc(s32 a0);

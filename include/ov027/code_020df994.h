@@ -276,8 +276,6 @@ struct ActionQueue : public Deque {
     ~ActionQueue();
 };
 
-extern u8 data_ov027_020eaacc[];
-
 static inline const s32 &MinValue(const s32 &first, const s32 &second) {
     return second < first ? second : first;
 }

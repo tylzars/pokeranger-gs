@@ -16,8 +16,6 @@ extern "C" {
 #endif
 
 extern const u8 DWCi_SETTING_NONE[];
-extern u8 data_ov004_022ef42e[];
-extern u8 data_ov004_022ef434[];
 
 u16 Callback_NVRAM(u32 tag, u32 data, u32 err);
 

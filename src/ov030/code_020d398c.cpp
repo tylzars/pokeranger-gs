@@ -44,7 +44,6 @@
 #include "mi_memory.h"
 #include "main/code_02028e3c.h"
 #include "main/code_0201d5ac.h"
-#include "unk_virtuals.h"
 #include "main/code_0200148c.h"
 #include "gx_inlines.h"
 #include "ov030/code_020d2ed4.h"

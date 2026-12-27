@@ -86,7 +86,6 @@
 #include "code_02074f54.h"
 #include "main/code_0201c47c.h"
 #include "g3_util.h"
-#include "unk_virtuals.h"
 #include "ov003/code_020feb94.h"
 #include "main/code_02010000.h"
 #include "gx_inlines.h"

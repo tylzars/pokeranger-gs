@@ -251,4 +251,3 @@ public:
 
 CActorEffectPokemonSkill *FindHitSkillEffect(CPokemonSkill *skill, struct Circle *circle);
 void RequestCaptureSkillFiles(s32 skillId, CCaptureActorDataManage *manage);
-void **func_02056704(void **a0);

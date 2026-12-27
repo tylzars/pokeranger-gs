@@ -17,7 +17,6 @@
 #include "main/code_02033ff8.h"
 #include "main/code_02028e3c.h"
 #include "mi_dma_itcm.h"
-#include "unk_virtuals.h"
 #include "main/code_0200ce30.h"
 #include "main/code_0200d5ec.h"
 #include "main/code_0200d554.h"

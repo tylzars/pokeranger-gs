@@ -26,7 +26,6 @@
 #include "ov003/code_021113a4.h"
 #include "ov003/code_02111cf8.h"
 #include "ov003/code_02102428.h"
-#include "unk_virtuals.h"
 #include "main/code_02003060.h"
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"

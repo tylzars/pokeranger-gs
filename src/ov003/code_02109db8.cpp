@@ -26,7 +26,6 @@
 #include "code_02070df0.h"
 #include "main/code_02012fe8.h"
 #include "geometry_rotation_and_camera_matrices.h"
-#include "unk_virtuals.h"
 #include "code_02070dfc.h"
 #include "registers.h"
 #include "ov003/code_0210aa8c.h"

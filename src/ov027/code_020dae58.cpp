@@ -84,7 +84,6 @@
 #include "main/code_0205c000.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_0201071c.h"
-#include "unk_virtuals.h"
 #include "fx_mtx44.h"
 #include "main/scene_ids.h"
 

@@ -29,7 +29,6 @@
 #include "code_02070dfc.h"
 #include "ov002/code_021125c8.h"
 #include "ov002/code_02112bc8.h"
-#include "unk_virtuals.h"
 
 TexturePool gTexturePool;
 CTexture *gRampTexture;

@@ -15,7 +15,6 @@
 #include "main/code_0200d49c.h"
 #include "main/code_0200d31c.h"
 #include "main/code_0200d218.h"
-#include "unk_virtuals.h"
 
 BOOL CMapPlacementDataLayerFloorAttribute::LoadData(u8 *data) {
     CMapPlacementDataLayerFloorAttribute *layer = this;

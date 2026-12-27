@@ -21,7 +21,6 @@
 #include "ov003/code_02103d64.h"
 #include "main/code_02003060.h"
 #include "ov003/code_02109db8.h"
-#include "unk_virtuals.h"
 #include "main/code_02023f64.h"
 #include "g3_inlines.h"
 #include "ov003/code_0210eac0_types.h"

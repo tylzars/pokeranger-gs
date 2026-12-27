@@ -15,7 +15,6 @@
 #include "main/code_0200d218.h"
 #include "main/code_020096fc.h"
 #include "code_0206a6e0.h"
-#include "unk_virtuals.h"
 #include "code_0206a700.h"
 
 ObjFiles::ObjFiles() {}

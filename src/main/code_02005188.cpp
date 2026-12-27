@@ -8,7 +8,6 @@
 #include "main/code_02004774.h"
 #include "main/code_02000b98.h"
 #include "code_02083a80.h"
-#include "unk_virtuals.h"
 
 s32 BackupManager::UpdateTwoStageSave() {
     s32 result = BACKUP_RESULT_BUSY;

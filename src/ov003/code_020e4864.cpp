@@ -51,7 +51,6 @@
 #include "main/code_02013b3c.h"
 #include "code_02074ddc.h"
 #include "code_02074cc8.h"
-#include "unk_virtuals.h"
 #include "fx_mtx44.h"
 
 void CapturePlayerManage::Update(s32 frames) {

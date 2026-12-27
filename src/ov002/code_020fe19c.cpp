@@ -12,7 +12,6 @@
 #include "code_02070df0.h"
 #include "fixed_arctangent.h"
 #include "ov002/code_020feddc.h"
-#include "unk_virtuals.h"
 #include "code_02070dfc.h"
 #include "main/code_0203f8f4.h"
 #include "ov002/code_020fa5ac.h"

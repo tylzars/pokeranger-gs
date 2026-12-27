@@ -35,7 +35,6 @@
 #include "os_reset.h"
 #include "main/code_02016d6c.h"
 #include "main/code_02009000.h"
-#include "unk_virtuals.h"
 
 const struct SkyToFieldEntry gSkyToFieldTable[59] = {{8, 0x280, 0xc0, "sGetOffFly"},
                                                      {0xc, 0x180, 0x1c0, "sGetOffFly"},

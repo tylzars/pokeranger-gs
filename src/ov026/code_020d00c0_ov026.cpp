@@ -24,7 +24,6 @@
 #include "ov015/code_020d0c0c.h"
 #include "ov026/code_020d1898_ov026.h"
 #include "ov003/code_020ea688.h"
-#include "unk_virtuals.h"
 
 CMultiPlayScrollMenuScene::CMultiPlayScrollMenuScene(s32 priorityLayout) : CMultiPlayMenuScene(TRUE) {
     mPriorityLayout = priorityLayout;

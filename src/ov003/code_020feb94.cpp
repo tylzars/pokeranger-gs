@@ -71,7 +71,6 @@
 #include "code_020744a4.h"
 #include "code_02074f54.h"
 #include "main/code_0201c47c.h"
-#include "unk_virtuals.h"
 #include "gx_inlines.h"
 #include "ov002/code_020e2f54.h"
 #include "ov003/code_021198c8.h"

@@ -39,7 +39,6 @@
 #include "ov003/code_020f81fc.h"
 #include "ov003/code_020ee5d4.h"
 #include "ov003/code_020f8eac.h"
-#include "unk_virtuals.h"
 #include "main/code_0200e724.h"
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"

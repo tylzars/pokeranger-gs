@@ -98,9 +98,6 @@ public:
 extern const struct PlacementColumn gNpcEntryColumns[12];
 extern const struct PlacementColumn gEnemyEntryColumns[14];
 extern const struct PlacementColumn gObjectEntryColumns[11];
-extern u8 data_020a4954[];
-extern u8 data_020a4958[];
-extern u8 data_020a495c[];
 
 struct MapActorPlacement *FindPlacementEntry(class CMapPlacementDataLayerActor *layer, s32 pointId);
 struct MapActorPlacement *FindPlacementEntryTwin(class CMapPlacementDataLayerActor *layer, s32 pointId);

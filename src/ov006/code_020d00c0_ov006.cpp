@@ -25,7 +25,6 @@
 #include "main/code_02022580.h"
 #include "main/code_020228ec.h"
 #include "main/code_0202271c.h"
-#include "unk_virtuals.h"
 #include "gx_inlines.h"
 
 CCommuErrorMessageScene::CCommuErrorMessageScene() {

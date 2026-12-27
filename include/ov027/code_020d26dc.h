@@ -11,8 +11,6 @@
 struct RecvCommand;
 
 extern u8 data_ov027_020ea9a8[];
-extern u8 data_ov027_020ea9d1;
-extern u8 data_ov027_020ea9d9;
 
 void CreateSessionWork(s32 mode);
 void ReleaseInactiveSession(void);

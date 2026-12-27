@@ -30,30 +30,3 @@ public:
         mUnk_924 = 10;
     }
 };
-
-extern u8 data_ov002_02122884[];
-extern u8 data_ov002_021228f4[];
-extern u8 data_ov002_02122c18[];
-extern u8 data_ov002_02122c88[];
-extern u8 data_ov002_02122ff8[];
-extern u8 data_ov002_02123068[];
-extern u8 data_ov002_021230d8[];
-extern u8 data_ov002_021230f8[];
-extern u8 data_ov002_02123168[];
-extern u8 data_ov002_021231d8[];
-extern u8 data_ov002_021231f8[];
-extern u8 data_ov002_02123268[];
-extern u8 data_ov002_02121c88[];
-extern u8 data_ov002_02121cf8[];
-extern u8 data_ov002_02121d68[];
-extern u8 data_ov002_02121b88[];
-extern u8 data_ov002_02121bf8[];
-extern u8 data_ov002_02121c68[];
-extern u8 data_ov002_02121a88[];
-extern u8 data_ov002_02121af8[];
-extern u8 data_ov002_02121b68[];
-extern u8 data_ov002_02122b18[];
-extern u8 data_ov002_02122b88[];
-extern u8 data_ov002_02122bf8[];
-extern u8 data_ov002_02122784[];
-extern u8 data_ov002_02122864[];
