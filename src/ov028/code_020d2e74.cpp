@@ -121,13 +121,13 @@ s32 func_ov028_020d3248(s32 *a0) {
     return v4;
 }
 
-s32 func_ov028_020d3280(UnkS32x5 *a0) {
-    data_020b61b0.func_020224f0(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+s32 func_ov028_020d3280(s32 *a0) {
+    data_020b61b0.func_020224f0(a0[0], a0[1], a0[2]);
     return 0;
 }
 
-s32 func_ov028_020d329c(UnkS32x5 *a0) {
-    data_020b61b0.func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+s32 func_ov028_020d329c(s32 *a0) {
+    data_020b61b0.func_02022538(a0[0], a0[1], a0[2]);
     return 0;
 }
 
@@ -161,7 +161,7 @@ s32 func_ov028_020d32e0(s32*a0) {
     return 0;
 }
 
-s32 func_ov028_020d3324(void) {
+s32 func_ov028_020d3324(s32 *a0) {
     CDemoColorFilter *v1;
 
     v1 = &data_ov028_020dd700->mUnk_120;
@@ -199,16 +199,16 @@ s32 func_ov028_020d33d4(s32 *a0) {
     return 0;
 }
 
-s32 func_ov028_020d33f8(UnkS32x5 *a0) {
+s32 func_ov028_020d33f8(s32 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     struct CDemoObject *v4;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_08;
-    v3 = a0->mUnk_0c;
-    v4 = func_ov028_020d3228(a0->mUnk_00);
+    v1 = a0[1];
+    v2 = a0[2];
+    v3 = a0[3];
+    v4 = func_ov028_020d3228(a0[0]);
     if (v4) {
         if (v3 == 0xc000) {
             v2 = -v2;
@@ -220,18 +220,18 @@ s32 func_ov028_020d33f8(UnkS32x5 *a0) {
     return 0;
 }
 
-s32 func_ov028_020d3438(UnkS32x5 *a0) {
+s32 func_ov028_020d3438(s32 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     struct CDemoObject *v4;
     Unk020031ac b0;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08 << 0xc;
-    b0.mUnk_00 = a0->mUnk_04 << 0xc;
+    v1 = a0[0];
+    v2 = a0[2] << 0xc;
+    b0.mUnk_00 = a0[1] << 0xc;
     b0.mUnk_04 = v2;
-    v3 = a0->mUnk_0c;
+    v3 = a0[3];
     v4 = func_ov028_020d3228(v1);
     if (v4) {
         v4->mUnk_b0.func_020139a0(&b0, v3);
@@ -240,18 +240,18 @@ s32 func_ov028_020d3438(UnkS32x5 *a0) {
     return 0;
 }
 
-s32 func_ov028_020d3490(UnkS32x4 *a0) {
+s32 func_ov028_020d3490(s32 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     CDemoObject *v4;
     Unk020031ac sp0;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_08 << 0xc;
-    sp0.mUnk_00 = a0->mUnk_04 << 0xc;
+    v1 = a0[0];
+    v2 = a0[2] << 0xc;
+    sp0.mUnk_00 = a0[1] << 0xc;
     sp0.mUnk_04 = v2;
-    v3 = a0->mUnk_0c;
+    v3 = a0[3];
     v4 = func_ov028_020d3228(v1);
     if (v4) {
         v4->func_v12(&sp0, v3);
