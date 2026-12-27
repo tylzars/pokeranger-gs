@@ -170,18 +170,3 @@ void CFieldPartyNpc::func_v4() {
     mUnk_a1c = 0;
     mUnk_a20 = 0;
 }
-
-s32 CFieldActor::func_v25() {
-    return (s8) mUnk_7b8;
-}
-
-void CFieldActor::func_v23() {}
-
-void CFieldActor::func_v15(s32 a1) {
-    mUnk_148.func_02011568(a1);
-    func_v17(a1);
-}
-
-s32 CFieldActor::func_v18() {
-    return mUnk_7da;
-}

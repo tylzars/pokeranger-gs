@@ -10,7 +10,10 @@ struct Unkov003_0211de04;
 struct Unkov003_0211de30;
 
 struct Unkov003_020fefb4B {
-    /* 0 */ u8 pad_00[0x3];
+    Unkov003_020fefb4B() {}
+
+    /* 0 */ u8 pad_00[0x2];
+    /* 2 */ u8 mUnk_02;
     /* 3 */ u8 mUnk_03;
     /* 4 */ u8 mUnk_04[0x10];
 };

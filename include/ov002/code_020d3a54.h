@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_0203ed84.h"
 #include "main/code_0203f3b8.h"
+#include "ov002/code_020eb56c.h"
+#include "ov002/code_020d2f50_types.h"
 
 struct UnkStruct_020d3894;
 class CActor;
@@ -19,6 +21,17 @@ public:
     virtual void func_v5(CFieldContext *a1, s32 a2, s32 a3);
 };
 
+class CFieldTouchable {
+public:
+    CFieldTouchable() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
+    virtual ~CFieldTouchable() {}
+
+    /* 04 */ IFieldTouchInputListener *mUnk_04;
+    /* 08 */ CFieldTouchable *mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+};
+
 class IFieldButtonInputListener {
 public:
     virtual u16 func_v0(u16 a1) = 0;
@@ -28,13 +41,13 @@ public:
     virtual u16 func_v4(CFieldContext *a1, u16 a2);
 };
 
-class CFieldTouchable {
+class CFieldButtonable {
 public:
-    CFieldTouchable() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
-    virtual ~CFieldTouchable() {}
+    CFieldButtonable() : mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0) {}
+    virtual ~CFieldButtonable() {}
 
-    /* 04 */ IFieldTouchInputListener *mUnk_04;
-    /* 08 */ CFieldTouchable *mUnk_08;
+    /* 04 */ IFieldButtonInputListener *mUnk_04;
+    /* 08 */ CFieldButtonable *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };

@@ -85,6 +85,9 @@
 #include "main/code_0205d0e8.h"
 #include "ov002/code_020db61c.h"
 
+CFieldToCaptureState data_ov002_02128ae0;
+CFieldToCaptureStateP data_ov002_02128ae8;
+
 CFieldToCaptureState::CFieldToCaptureState() {}
 
 static inline BOOL func_ov002_020df760_inline2(u16 a0, s32 a1) {
@@ -195,5 +198,3 @@ void CFieldToCaptureStateP::func_v0(CFieldContext *a1) {
     CFieldToCaptureState::func_v0(a1);
     data_020b797c.mUnk_6c[0].mUnk_04 = 0;
 }
-
-Unkov002_02128ae0 data_ov002_02128ae0;

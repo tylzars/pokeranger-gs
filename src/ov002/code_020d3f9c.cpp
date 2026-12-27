@@ -2838,7 +2838,7 @@ void CFieldContext::func_ov002_020da68c() {
 
 void *CFieldContextP::func_v14(s32 a1) {
     if (a1 == 3) {
-        return &data_ov002_02128ae0.mUnk_08;
+        return &data_ov002_02128ae8;
     }
     return CFieldContext::func_v14(a1);
 }

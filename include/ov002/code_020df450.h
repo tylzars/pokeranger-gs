@@ -9,12 +9,8 @@ public:
     virtual void func_v0(CFieldContext *a1);
 };
 
-struct Unkov002_02128ae0 {
-    /* 0 */ CFieldToCaptureState mUnk_00;
-    /* 8 */ CFieldToCaptureStateP mUnk_08;
-};
-
-extern struct Unkov002_02128ae0 data_ov002_02128ae0;
+extern CFieldToCaptureState data_ov002_02128ae0;
+extern CFieldToCaptureStateP data_ov002_02128ae8;
 
 class CFieldMapJumpState : public CFieldState {
 public:

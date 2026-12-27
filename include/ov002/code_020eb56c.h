@@ -2,15 +2,136 @@
 
 #include "types.h"
 #include "unk_plain_types.h"
+#include "main/code_02010000.h"
+#include "main/code_0204f000.h"
 
 class CActorManage;
 class CFieldPartyNpcManage;
 
 class CFieldActor;
+class CActorEffect;
+class CCommuDataManager;
+class CFieldContext;
+class CFieldTargetObject;
+struct UnkStruct_020d3894;
 
 class IFieldCollisionListener {
 public:
     virtual void func_v0(CFieldActor *a1, s32 a2) {}
+};
+
+class CFieldActor : public CActor, public IFieldCollisionListener {
+public:
+    CFieldActor();
+    virtual void func_v2(s32 a1);
+    virtual void func_v3();
+    virtual void func_v4();
+    virtual void func_v7();
+    virtual void func_v8(s32 a1, s32 a2, s32 a3);
+    virtual void func_v9(s32 a1, s32 a2);
+    virtual void func_v10(struct Unk020031ac *a1);
+    virtual s32 func_v18() {
+        return mUnk_7da;
+    }
+    virtual void func_v15(s32 a1) {
+        mUnk_148.func_02011568(a1);
+        func_v17(a1);
+    }
+    virtual void func_v16();
+    virtual void func_v17(s32 a1);
+    virtual void func_v20(struct Unk02010a20T *a1);
+    virtual s32 func_v22(struct Unk020031ac a1);
+    virtual void func_v23() {}
+    virtual s32 func_v24();
+    virtual s32 func_v25() {
+        return (s8) mUnk_7b8;
+    }
+
+    void func_ov002_020ebef0(char *a1);
+    void func_ov002_020f7724(s32 a1, s32 a2);
+    void func_ov002_020f7764(s32 a1, s32 a2);
+    void func_ov002_020f79e4(s32 a1, s32 a2);
+    void func_ov002_020d4140_inline(s32 a1, s32 a2) {
+        mUnk_7b4 = a1;
+        mUnk_7b5 = a2;
+    }
+    BOOL func_ov002_020e9be0_inline(u32 a1) {
+        return (mUnk_7dc & a1) != 0;
+    }
+    void func_ov002_020e71a8_inline(s32 a1) {
+        mUnk_7c4 = a1;
+        mUnk_7c8 = a1;
+    }
+    s32 func_ov002_020f7514_inline() {
+        return mUnk_20.mUnk_2c;
+    }
+    void func_ov002_020f7fdc();
+    void func_ov002_020f6cf8();
+    void func_ov002_020f7794(s32 a1, s32 a2);
+    void func_ov002_02106004();
+    void func_ov002_020f7740();
+    void func_ov002_020f7a40(s32 a1, s32 a2);
+
+    /* 1d8 */ CActorIcon mUnk_1d8;
+    /* 5b0 */ CActorEffect *mUnk_5b0[4];
+    /* 5c0 */ s32 mUnk_5c0[4];
+    /* 5d0 */ s32 mUnk_5d0[4];
+    /* 5e0 */ CActor mUnk_5e0;
+    /* 7b4 */ s8 mUnk_7b4;
+    /* 7b5 */ s8 mUnk_7b5;
+    /* 7b6 */ s16 mUnk_7b6;
+    /* 7b8 */ u8 mUnk_7b8;
+    /* 7b9 */ s8 mUnk_7b9;
+    /* 7ba */ s16 mUnk_7ba;
+    /* 7bc */ u16 mUnk_7bc;
+    /* 7be */ u8 mUnk_7be;
+    /* 7bf */ u8 mUnk_7bf;
+    /* 7c0 */ struct UnkStruct_020d3894 *mUnk_7c0;
+    /* 7c4 */ s32 mUnk_7c4;
+    /* 7c8 */ s32 mUnk_7c8;
+    /* 7cc */ struct Unk020031ac mUnk_7cc;
+    /* 7d4 */ u16 mUnk_7d4;
+    /* 7d6 */ s16 mUnk_7d6;
+    /* 7d8 */ s16 mUnk_7d8;
+    /* 7da */ u16 mUnk_7da;
+    /* 7dc */ s32 mUnk_7dc;
+    /* 7e0 */ s32 mUnk_7e0;
+    /* 7e4 */ Unk020031ac mUnk_7e4;
+    /* 7ec */ u16 mUnk_7ec;
+    /* 7ee */ u16 mUnk_7ee;
+};
+
+struct CFieldActorManage : public CActorManage {
+    using CActorManage::func_v3;
+    virtual void func_v3();
+    void func_ov002_02105c3c();
+    void func_ov002_02105cac();
+};
+
+class CFieldTargetObjectManage : public CFieldActorManage {
+public:
+    virtual ~CFieldTargetObjectManage() {}
+    virtual CActor *func_v8();
+    class CFieldTargetObject *func_02012dd0(u32 a1) {
+        return (class CFieldTargetObject *) CActorManage::func_02012dd0(a1);
+    }
+    class CFieldTargetObject *func_02012e2c(s32 a1) {
+        return (class CFieldTargetObject *) CActorManage::func_02012e2c(a1);
+    }
+    static class CFieldTargetObject *func_02012f54(struct Unk02012f04_2 *it) {
+        return (class CFieldTargetObject *) it->func_02012f54();
+    }
+    class CFieldTargetObject *GetUnk08(s32 i) {
+        return (class CFieldTargetObject *) mUnk_08[i];
+    }
+    void func_ov002_020ed57c(class CCommuDataManager *a1);
+    void func_ov002_020ed6c0(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
+    void func_ov002_020ed750(s32 a1, class CFieldContext *a2, CCommuDataManager *a3);
+    void func_ov002_020ed7fc(struct UnkStruct_020d3894 *a1);
+    CFieldTargetObject *func_ov002_020ecf5c(s32 a1);
+    CFieldTargetObject *func_ov002_020ed510(s32 a1);
+
+    /* 14 */ s32 mUnk_14;
 };
 
 // A line or box that actors collide with, linked into one of the field's lists.

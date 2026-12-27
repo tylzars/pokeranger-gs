@@ -57,6 +57,25 @@
 #include "ov003/code_020e3874.h"
 #include "ov003/code_021198c8.h"
 #include "ov003/code_020feb94.h"
+#include "main/code_0200ce30.h"
+
+struct Unkov003_0212281c {
+    Unkov003_0212281c() {}
+
+    /* 0 */ s32 mUnk_00;
+};
+struct Unkov003_02122868 {
+    Unkov003_02122868() {}
+
+    /* 0 */ s32 mUnk_00[12];
+};
+
+// neither of the two, nor data_ov003_02122840, is read by anything
+Unkov003_0212281c data_ov003_0212281c;
+struct Unkov003_020fefb4B data_ov003_0212282c;
+struct Unkov003_020fefb4B data_ov003_02122840;
+Unkov003_02122868 data_ov003_02122868;
+Unk0200d07c data_ov003_02122854;
 
 s32 func_ov003_020fe0e8(s32 *a0) {
     CCapturePokemonManage *v1;
@@ -362,13 +381,6 @@ void CCommuCaptureScene::func_ov003_020fe888() {
     MI_CpuCopy8((void *) (v1 + 0x38), &data_020b874c_inline6(v3)->mUnk_02, 0x14);
 }
 
-struct Unkov003_020fe91c_110 {
-    /* 00 */ u8 pad_00[0x12];
-    /* 12 */ u8 mUnk_12;
-};
-
-extern struct Unkov003_020fe91c_110 data_ov003_0212281c;
-
 #pragma opt_propagation off
 s32 CCommuCaptureScene::func_v2() {
     s32 v1;
@@ -396,7 +408,7 @@ s32 CCommuCaptureScene::func_v2() {
     v5 = func_ov003_020feb84()->func_v29();
     func_ov003_020feb84();
     data_020b874c_inline5(v5)->mUnk_02 = v3;
-    data_ov003_0212281c.mUnk_12 = data_020b874c_inline5(v5)->mUnk_02;
+    data_ov003_0212282c.mUnk_02 = data_020b874c_inline5(v5)->mUnk_02;
     if (func_ov003_020feb84()->func_02043d20(func_ov003_020feb84()->func_v29()) == 1) {
         Unk020b797c *state = &data_020b797c;
         func_020474c0((const char *) "DMODE : Field!\n");
