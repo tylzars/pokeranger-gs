@@ -67,7 +67,7 @@ public:
     virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
     virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
 
-    /* 924 */ s32 mUnk_924;
+    /* 924 */ s32 mCrumbleFrames;
 };
 
 class CFieldTargetObjectElectricFloor : public CFieldTargetObject {
@@ -83,14 +83,14 @@ public:
     virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
     virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
     virtual s32 SetState(s32 a1, s32 a2);
-    void func_ov002_020f2fdc(CFieldContext *a1);
-    s32 func_ov002_020f3160();
-    s32 func_ov002_020f3188(CFieldContext *a1, s32 a2);
-    void func_ov002_020f331c(s32 a1, s32 a2);
-    void func_ov002_020f33a4();
+    void UpdateCycle(CFieldContext *a1);
+    s32 GetCycleFrames();
+    BOOL CheckPlayerHit(CFieldContext *a1, s32 a2);
+    void AddEffect(s32 a1, s32 a2);
+    void SyncCycle();
 
-    /* 924 */ s32 mUnk_924;
-    /* 928 */ u32 mUnk_928;
-    /* 92c */ u32 mUnk_92c;
-    /* 930 */ s32 mUnk_930;
+    /* 924 */ s32 mCycleStartFrame;
+    /* 928 */ u32 mHurtEndFrame;
+    /* 92c */ u32 mCycleFrameCount;
+    /* 930 */ BOOL mIsHitSoundOn;
 };

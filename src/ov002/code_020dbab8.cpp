@@ -139,7 +139,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
         case TARGET_CLEAR_STATE_WAIT_LINE:
             if (mLineHandle.mUnk_a8 == 1) {
                 gSoundManager.StartSeqArc(4);
-                mSelectedPokemon->func_ov002_020f7764(0x7fca, -1);
+                mSelectedPokemon->StartOutlineFlash(0x7fca, -1);
                 mIsPokemonInfoRequested = TRUE;
                 mState = TARGET_CLEAR_STATE_WAIT_RELEASE;
                 mNoDragFrames = 0;
@@ -251,7 +251,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 a2) {
                         if (IsPokemonGathered(mSelectedPokemon) == FALSE) {
                             context->mEventListener = this;
                             func_ov002_020dbcd4_inline(mSelectedPokemon->GetPosition());
-                            mSelectedPokemon->func_ov002_020f7764(0x7fca, -1);
+                            mSelectedPokemon->StartOutlineFlash(0x7fca, -1);
                             gSoundManager.StartSeqArc(4);
                             mState = TARGET_CLEAR_STATE_WAIT_RELEASE;
                         } else {
@@ -677,7 +677,7 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
     if (index == mPokemonCount) {
         isDone = TRUE;
     } else if (!mEventActors[index]) {
-        if (mActorDataLoader.func_ov002_020f62f8() == 1) {
+        if (mActorDataLoader.UpdateLoad() == TRUE) {
             data = mActorDataLoader.mData;
             actor = (CFieldPokemon *) gFieldEventActorManage.AddActor((CActor *) isDone, 1);
             actor->SetData(data, NULL);
@@ -699,9 +699,8 @@ BOOL CFieldTargetClearState::LoadEventActors(CFieldContext *context) {
             mIsActorDataLoading = isDone;
             mEventActorCount = mEventActorCount + 1;
         } else if (mIsActorDataLoading == FALSE) {
-            mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage,
-                                                 mPokemon[index]->mPokeParam->mActorNumber + 0x6b7, 0x38, 0xc, 0, 0, 0,
-                                                 0, 0, 0);
+            mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon[index]->mPokeParam->mActorNumber + 0x6b7,
+                                       0x38, 0xc, 0, 0, 0, 0, 0, 0);
             mIsActorDataLoading = TRUE;
         }
     }
@@ -752,8 +751,8 @@ void CFieldTargetClearState::func_v0(s32 event, void *source) {
             isGathered = FALSE;
             if (mTargetObject->mParam->mPokemonCount > 1) {
                 mSelectedPokemon->mUnk_1d8.Show(6);
-                mSelectedPokemon->func_ov002_020f7764(0x21f, -1);
-                mTargetObject->func_ov002_020f7764(0x7fca, -1);
+                mSelectedPokemon->StartOutlineFlash(0x21f, -1);
+                mTargetObject->StartOutlineFlash(0x7fca, -1);
                 mPokemon[mPokemonCount] = mSelectedPokemon;
                 mSkillIds[mPokemonCount] = mSelectedPokemon->mPokeParam->mFieldMoveSkillId;
                 mPokemonCount++;
@@ -776,8 +775,8 @@ void CFieldTargetClearState::func_v0(s32 event, void *source) {
             if (isGathered == TRUE) {
                 gSoundManager.StartSeqArc(5);
                 gSoundManager.StartSeqArc(0xe3);
-                mTargetObject->func_ov002_020f7764(0x21f, -1);
-                mSelectedPokemon->func_ov002_020f7764(0x21f, -1);
+                mTargetObject->StartOutlineFlash(0x21f, -1);
+                mSelectedPokemon->StartOutlineFlash(0x21f, -1);
                 if (mNeedsSeveralPokemon != TRUE) {
                     mState = TARGET_CLEAR_STATE_ASK_CLEAR;
                 } else {
@@ -1353,7 +1352,7 @@ void CFieldTargetClearState::SetPokemonFacing(s32 index, s32 angle) {
     if (mUsesShadow != TRUE) {
         return;
     }
-    eventActor->func_ov002_020f6cf8();
+    eventActor->ShowShadow();
 }
 
 void CFieldTargetClearState::SetSpotFacing(s32 index, s32 angle) {
@@ -1515,7 +1514,7 @@ void CFieldTargetClearState::FinishTargetClear() {
         skill++;
     }
     mSkillActorDataManage.Release();
-    mActorDataLoader.func_ov002_020f6248();
+    mActorDataLoader.UnloadFile();
     if (mUnk_60 == 1) {
         mTargetObject->JumpToOn();
     } else {

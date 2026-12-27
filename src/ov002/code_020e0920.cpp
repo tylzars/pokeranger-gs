@@ -52,7 +52,7 @@ void CFieldGetoffPokemonState::Enter(CFieldContext *context) {
     SoundManager *soundManager;
     PokeParam *pokemonParam;
 
-    func_ov002_020f6224(&mActorDataLoader);
+    ResetActorDataLoader(&mActorDataLoader);
     mActorData = NULL;
     mState = 0;
     context->mActiveFlags = 0xbacf;
@@ -142,13 +142,13 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 1;
             break;
         case 1:
-            if (mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, mPokemonFileId, 3, 5, 0, 0, 0, 0, 0,
-                                                     0) != 0) {
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemonFileId, 3, 5, 0, 0, 0, 0, 0, 0) !=
+                FALSE) {
                 mState = 2;
             }
             break;
         case 2:
-            if (mActorDataLoader.func_ov002_020f62f8() == 0) {
+            if (mActorDataLoader.UpdateLoad() == FALSE) {
                 return;
             }
             mActorData = mActorDataLoader.mData;
@@ -236,7 +236,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
             context->GetPlayer(-1)->func_v5(0x200, 0);
             mWaitFrames = 0;
             mState = 8;
-            (context->GetPlayer(-1))->func_ov002_020f7a40(1, 0);
+            (context->GetPlayer(-1))->PlayFootStep(TRUE, FALSE);
             break;
         case 8:
             if (mWaitFrames++ <= 10) {
@@ -290,7 +290,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *context, s32 frameStep) {
                 gSoundManager.RestoreMapSeqGroup();
                 gSoundManager.StartMapSeq(0);
             }
-            (context->GetPlayer(-1))->func_ov002_020f7724(0x1cc, 0x18);
+            (context->GetPlayer(-1))->EnableFootSteps(0x1cc, 0x18);
             context->mCamera.ResetOffset();
             break;
     }

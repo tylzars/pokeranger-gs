@@ -26,13 +26,14 @@
 #include "ov002/code_020d2f50.h"
 #include "main/code_020422a4.h"
 
-CFieldTargetObjectFallFloor::CFieldTargetObjectFallFloor() : mUnk_924(0) {}
+CFieldTargetObjectFallFloor::CFieldTargetObjectFallFloor() : mCrumbleFrames(0) {}
 
-s32 CFieldTargetObjectFallFloor::UpdateTargetObject(s32 a1) {
-    CFieldTargetObject::UpdateTargetObject(a1);
+s32 CFieldTargetObjectFallFloor::UpdateTargetObject(s32 frames) {
+    CFieldTargetObject::UpdateTargetObject(frames);
 }
 
-void CFieldTargetObjectFallFloor::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectFallFloor::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                       CCommuDataManager *commuData) {}
 
 struct RPoint_175 {
     s32 x, y;
@@ -48,30 +49,30 @@ struct RRect_175 {
     }
 };
 
-void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
-    CFieldContext *p1 = a1;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    CFieldPlayer *v4;
-    Vec2 *v5;
-    s32 v10;
-    CFieldPlayer *v11;
+void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    s32 state;
+    s32 frames;
+    s32 crumbleFrames;
+    CFieldPlayer *player;
+    Vec2 *playerPosition;
+    BOOL isInside;
+    CFieldPlayer *fallingPlayer;
 
-    v1 = mState;
-    v2 = p1->mFramesPerUpdate;
-    switch (v1) {
+    state = mState;
+    frames = fieldContext->mFramesPerUpdate;
+    switch (state) {
         case 0:
             if ((u32) gSaveData.GetSaveValue_inline()->mMapFrames <= mUnk_85c) {
                 return;
             }
-            mUnk_924 = 0;
+            mCrumbleFrames = 0;
             TurnOn(-1);
             break;
         case 2:
-            v3 = mUnk_924 + v2;
-            mUnk_924 = v3;
-            if (v3 <= 0x3c) {
+            crumbleFrames = mCrumbleFrames + frames;
+            mCrumbleFrames = crumbleFrames;
+            if (crumbleFrames <= 0x3c) {
                 return;
             }
             TurnOff(-1);
@@ -79,17 +80,17 @@ void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *a1, CCommuDataMan
                 mBlockShape.mUnk_18 = mBlockShape.mUnk_18 | 2;
             }
             mIsBlockShapeEnabled = 1;
-            v4 = p1->GetPlayer(-1);
-            v5 = v4->GetPosition();
-            v10 = ((RRect_175 *) &mBlockShape.mUnk_08)->has((RPoint_175 *) v5);
-            if (v10 == 0) {
+            player = fieldContext->GetPlayer(-1);
+            playerPosition = player->GetPosition();
+            isInside = ((RRect_175 *) &mBlockShape.mUnk_08)->has((RPoint_175 *) playerPosition);
+            if (isInside == FALSE) {
                 return;
             }
-            v11 = p1->GetPlayer(-1);
-            v11->func_v34(0, 0, 0x3c, 2, 0x1e, 0x10);
-            p1->SetScriptFunction("sFallCrumbledFloor", 0, 0);
-            p1->mNextStateId = 7;
-            p1->mNextStateArg = 0;
+            fallingPlayer = fieldContext->GetPlayer(-1);
+            fallingPlayer->func_v34(0, 0, 0x3c, 2, 0x1e, 0x10);
+            fieldContext->SetScriptFunction("sFallCrumbledFloor", FALSE, 0);
+            fieldContext->mNextStateId = 7;
+            fieldContext->mNextStateArg = 0;
             break;
         case 4:
             if (mEnabled != 0) {
@@ -100,8 +101,9 @@ void CFieldTargetObjectFallFloor::UpdateLocally(CFieldContext *a1, CCommuDataMan
     }
 }
 
-void CFieldTargetObjectFallFloor::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
+void CFieldTargetObjectFallFloor::SetPlacementData(s32 kind, s32 value1, s32 value2, u16 value3, u16 value4,
+                                                   u16 value5) {
+    CFieldTargetObject::SetPlacementData(kind, value1, value2, value3, value4, value5);
 }
 
 CFieldTargetObjectFallFloor::~CFieldTargetObjectFallFloor() {}

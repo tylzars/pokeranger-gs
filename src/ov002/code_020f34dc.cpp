@@ -23,119 +23,123 @@
 #include "ov002/code_020f22d8.h"
 #include "main/code_02023108.h"
 
-CFieldTargetObjectThrowRock::CFieldTargetObjectThrowRock() : mUnk_924(0), mUnk_928(0) {}
+CFieldTargetObjectThrowRock::CFieldTargetObjectThrowRock() : mWaitFrames(0), mThrowStep(0) {}
 
-void CFieldTargetObjectThrowRock::func_v2(s32 a1) {
-    UpdateTargetObject(a1);
+void CFieldTargetObjectThrowRock::func_v2(s32 frames) {
+    UpdateTargetObject(frames);
 }
 
-s32 CFieldTargetObjectThrowRock::UpdateTargetObject(s32 a1) {
+s32 CFieldTargetObjectThrowRock::UpdateTargetObject(s32 frames) {
     return 0;
 }
 
-void CFieldTargetObjectThrowRock::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectThrowRock::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                       CCommuDataManager *commuData) {}
 
-void CFieldTargetObjectThrowRock::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
-    CFieldContext *p1 = a1;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    u32 v4;
-    CFieldPlayer *v5;
-    Vec2 *v6;
-    s32 v7;
+void CFieldTargetObjectThrowRock::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    s32 state;
+    s32 frames;
+    s32 step;
+    u32 waitFrames;
+    CFieldPlayer *player;
+    Vec2 *playerPosition;
+    BOOL isAnimDone;
 
-    v1 = mState;
-    v2 = p1->mFramesPerUpdate;
-    switch (v1) {
+    state = mState;
+    frames = fieldContext->mFramesPerUpdate;
+    switch (state) {
         case 0:
-            v3 = mUnk_928;
-            switch (v3) {
+            step = mThrowStep;
+            switch (step) {
                 case 0:
-                    v4 = mUnk_924 + v2;
-                    mUnk_924 = v4;
-                    if (v4 >= mUnk_85c) {
-                        v5 = p1->GetPlayer(-1);
-                        v6 = v5->GetPosition();
-                        mMover.StartAngleMove(FX_Atan2Idx(v6->mY - mUnk_92c.mY, v6->mX - mUnk_92c.mX), mUnk_860 << 0xc);
+                    waitFrames = mWaitFrames + frames;
+                    mWaitFrames = waitFrames;
+                    if (waitFrames >= mUnk_85c) {
+                        player = fieldContext->GetPlayer(-1);
+                        playerPosition = player->GetPosition();
+                        mMover.StartAngleMove(
+                            FX_Atan2Idx(playerPosition->mY - mStartPosition.mY, playerPosition->mX - mStartPosition.mX),
+                            mUnk_860 << 0xc);
                         gSoundManager.StartSeqArc(0x1c2);
-                        mUnk_928 = 1;
+                        mThrowStep = 1;
                     }
                     break;
                 case 1:
-                    if (func_ov002_020f3690(p1) == 1) {
-                        mUnk_928 = 0;
-                        mUnk_924 = 0;
+                    if (CheckFlightEnd(fieldContext) == TRUE) {
+                        mThrowStep = 0;
+                        mWaitFrames = 0;
                         SetState(1, 0x1c3);
                     }
                     break;
             }
             break;
         case 1:
-            v7 = mAnimPlayer.mCommandPos == 0;
-            if (v7 != 0) {
+            isAnimDone = mAnimPlayer.mCommandPos == NULL;
+            if (isAnimDone != FALSE) {
                 SetState(0, -1);
-                SetPosition(&mUnk_92c);
+                SetPosition(&mStartPosition);
             }
             break;
     }
-    CActor::func_v2(v2);
+    CActor::func_v2(frames);
 }
 
-s32 CFieldTargetObjectThrowRock::func_ov002_020f3690(CFieldContext *a1) {
-    class UnkStruct_020f8854 *v1;
-    s32 v2;
-    s32 v3;
-    Vec2 *v4;
-    CFieldPlayer *v5;
-    Vec2 *v6;
-    Vec2 *v7;
-    s32 v8;
-    s32 v10;
-    s32 v11;
-    Vec2 *v12;
-    Vec2 sp1c;
-    Vec2 sp14;
+BOOL CFieldTargetObjectThrowRock::CheckFlightEnd(CFieldContext *context) {
+    class UnkStruct_020f8854 *collision;
+    s32 width;
+    s32 radius;
+    Vec2 *position;
+    CFieldPlayer *player;
+    Vec2 *rockPosition;
+    Vec2 *playerPosition;
+    s32 diffX;
+    s32 reach;
+    s32 damage;
+    Vec2 *endPosition;
+    Vec2 nextPosition;
+    Vec2 hitPosition;
 
-    v1 = a1->mUnk_1df4;
-    v2 = mAreaShape.mUnk_08.mUnk_08;
-    v3 = v2 / 2;
-    if (v1 != 0) {
-        v4 = GetPosition();
-        sp1c.mX = v4->mX + mMoveDirection.mX;
-        sp1c.mY = v4->mY + mMoveDirection.mY;
-        if (v1->func_ov002_020f88ac(GetPosition(), &sp1c, v3, 0, &sp14, 0, 0, 1) != 0) {
-            SetPosition(&sp14);
-            return 1;
+    collision = context->mUnk_1df4;
+    width = mAreaShape.mUnk_08.mUnk_08;
+    radius = width / 2;
+    if (collision != NULL) {
+        position = GetPosition();
+        nextPosition.mX = position->mX + mMoveDirection.mX;
+        nextPosition.mY = position->mY + mMoveDirection.mY;
+        if (collision->func_ov002_020f88ac(GetPosition(), &nextPosition, radius, 0, &hitPosition, NULL, NULL, 1) != 0) {
+            SetPosition(&hitPosition);
+            return TRUE;
         }
     }
-    v5 = a1->GetPlayer(-1);
-    v6 = GetPosition();
-    v7 = v5->GetPosition();
-    v8 = v7->mX - v6->mX;
-    s32 v9 = v7->mY - v6->mY;
-    v10 = v3 + v5->mUnk_800;
-    if (ComputeApproxLength(v8, v9) <= v10) {
+    player = context->GetPlayer(-1);
+    rockPosition = GetPosition();
+    playerPosition = player->GetPosition();
+    diffX = playerPosition->mX - rockPosition->mX;
+    s32 diffY = playerPosition->mY - rockPosition->mY;
+    reach = radius + player->mUnk_800;
+    if (ComputeApproxLength(diffX, diffY) <= reach) {
         mMover.StartMoveByFrames_inline();
-        if (v5->mUnk_7f4 != 3) {
-            v11 = mUnk_864;
-            if (v5->func_v34(v8, v9, 0x14, v11, 0x1e, 0x10) != 0) {
+        if (player->mUnk_7f4 != 3) {
+            damage = mUnk_864;
+            if (player->func_v34(diffX, diffY, 0x14, damage, 0x1e, 0x10) != 0) {
                 StartSeqArcByDistance(0x1d);
             }
         }
-        return 1;
+        return TRUE;
     }
-    v12 = GetPosition();
-    return ComputeApproxLength(v12->mX - mUnk_92c.mX, v12->mY - mUnk_92c.mY) > 0x200000;
+    endPosition = GetPosition();
+    return ComputeApproxLength(endPosition->mX - mStartPosition.mX, endPosition->mY - mStartPosition.mY) > 0x200000;
 }
 
-void CFieldTargetObjectThrowRock::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    Vec2 *v1;
+void CFieldTargetObjectThrowRock::SetPlacementData(s32 kind, s32 waitFrames, s32 speed, u16 damage, u16 value4,
+                                                   u16 value5) {
+    Vec2 *position;
 
-    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
-    v1 = GetPosition();
-    mUnk_92c.mX = v1->mX;
-    mUnk_92c.mY = v1->mY;
+    CFieldTargetObject::SetPlacementData(kind, waitFrames, speed, damage, value4, value5);
+    position = GetPosition();
+    mStartPosition.mX = position->mX;
+    mStartPosition.mY = position->mY;
 }
 
 CFieldTargetObjectThrowRock::~CFieldTargetObjectThrowRock() {}

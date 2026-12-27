@@ -100,7 +100,7 @@ void CFieldTeleportState::Enter(CFieldContext *context) {
     context->mActiveFlags = 0xcbaff;
     touchedPokemon = (CFieldPokemon *) context->mNextStateArg;
     mPokemon = touchedPokemon;
-    touchedPokemon->func_ov002_020f7764(0x7fca, -1);
+    touchedPokemon->StartOutlineFlash(0x7fca, -1);
     messageWindow->SetMessageParam(0, ((CFieldPokemon *) context->mNextStateArg)->mPokeParam->mBrowserNumber);
     if ((u16) (context->mMapKind + 0xfffe) <= 1) {
         destination = FindTeleportDestination(((u8 *) gFieldMapDataManage.GetRow(context->mMapId))[1]);
@@ -225,16 +225,16 @@ void CFieldTeleportState::Proc(CFieldContext *context, s32 frameStep) {
         case 2:
             func_ov002_020e457c_inline(1);
             gEnvEffectManage.SetupEffectTexture(0x7e, 1);
-            func_ov002_020f6224(&mActorDataLoader);
-            if (mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, mPokemon->mData->mFileId, 0x3b, 5, 0,
-                                                     0, 0, 0, 0, 0) != 0) {
+            ResetActorDataLoader(&mActorDataLoader);
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0,
+                                           0) != FALSE) {
                 mState = 3;
             }
             gSoundManager.LoadGroup(0x152);
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             break;
         case 3:
-            if (mActorDataLoader.func_ov002_020f62f8() == 0) {
+            if (mActorDataLoader.UpdateLoad() == FALSE) {
                 return;
             }
             mActorData = mActorDataLoader.mData;

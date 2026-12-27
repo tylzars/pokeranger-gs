@@ -251,7 +251,7 @@ s32 func_ov002_02118d84(struct Unkov002_02118d84Z *a0) {
 
     v1 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v1 != 0) {
-        v1->func_ov002_020f7764(0x3f9, -1);
+        v1->StartOutlineFlash(0x3f9, -1);
     }
     gMessageWindow.StartMessage(a0->mUnk_04, a0->mUnk_08, a0->mUnk_0c, 1, 0, 1, 1, 0);
     return 0;
@@ -991,7 +991,7 @@ s32 func_ov002_02119c7c(struct UnkS32x4 *a0) {
     v3 = a0->mUnk_0c;
     v4 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v4 != 0) {
-        v4->func_ov002_020f7764((u16) (v1 | (v2 << 5) | (v3 << 0xa)), -1);
+        v4->StartOutlineFlash((u16) (v1 | (v2 << 5) | (v3 << 0xa)), -1);
     }
     return 0;
 }
@@ -1027,7 +1027,7 @@ s32 func_ov002_02119d14(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        v1->func_ov002_020f6cf8();
+        v1->ShowShadow();
     }
     return 0;
 }
@@ -1047,7 +1047,7 @@ s32 func_ov002_02119d38(struct Unkov002_02119644 *a0) {
     if (v5) {
         v5->mUnk_7cc.mX = v1 << 0xc;
         v5->mUnk_7cc.mY = v2 << 0xc;
-        v5->func_ov002_020f7794(v3, v4);
+        v5->SetShadowScale(v3, v4);
     }
     return 0;
 }
@@ -1125,7 +1125,7 @@ s32 func_ov002_02119e94(struct UnkS32x3 *a0) {
     v2 = a0->mUnk_08;
     v3 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v3 != 0) {
-        v3->func_ov002_020f79e4(v1 & 0xff, v2);
+        v3->StartAlphaFade(v1 & 0xff, v2);
     }
     return 0;
 }
@@ -1178,7 +1178,7 @@ s32 func_ov002_02119fc0(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
-        v1->func_ov002_020f7a40(0, 1);
+        v1->PlayFootStep(FALSE, TRUE);
     }
     return 0;
 }
@@ -1188,7 +1188,7 @@ s32 func_ov002_02119fec(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1) {
-        v1->func_ov002_020f7a40(1, 0);
+        v1->PlayFootStep(TRUE, FALSE);
     }
     return 0;
 }
@@ -1744,7 +1744,7 @@ s32 func_ov002_0211ab24(void) {
             gSoundManager.RestoreMapSeqGroup();
             gSoundManager.StartMapSeq(0);
         }
-        v1->GetPlayer(-1)->func_ov002_020f7724(0x1cc, 0x18);
+        v1->GetPlayer(-1)->EnableFootSteps(0x1cc, 0x18);
         v1->mCamera.ResetOffset();
         v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;
@@ -1810,7 +1810,7 @@ s32 func_ov002_0211ad20(void) {
             gSoundManager.RestoreMapSeqGroup();
             gSoundManager.StartMapSeq(0);
         }
-        v1->GetPlayer(-1)->func_ov002_020f7724(0x1cc, 0x18);
+        v1->GetPlayer(-1)->EnableFootSteps(0x1cc, 0x18);
         v1->mCamera.ResetOffset();
         v2->mUnk_7f8 = 0x1ccc;
         v2->mUnk_7f8 = v2->mUnk_7fc;

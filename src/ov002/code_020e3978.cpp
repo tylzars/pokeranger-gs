@@ -77,7 +77,7 @@ void CFieldChargeState::Enter(CFieldContext *contextArg) {
     context->mActiveFlags = 0xcbaff;
     touchedPokemon = (CFieldPokemon *) context->mNextStateArg;
     mPokemon = touchedPokemon;
-    touchedPokemon->func_ov002_020f7764(0x7fca, -1);
+    touchedPokemon->StartOutlineFlash(0x7fca, -1);
     pokemon = mPokemon;
     level = pokemon ? pokemon->mPokeParam->mFieldMoveLevel : 1;
     mFieldMoveLevel = level;
@@ -166,14 +166,14 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mPokemon->mDrawImp.ClearOutline();
             break;
         case 2:
-            func_ov002_020f6224(&mActorDataLoader);
-            if (mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, mPokemon->mData->mFileId, 0x38, 5, 0,
-                                                     0, 0, 0, 0, 0) != 0) {
+            ResetActorDataLoader(&mActorDataLoader);
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemon->mData->mFileId, 0x38, 5, 0, 0, 0, 0, 0,
+                                           0) != FALSE) {
                 mState = 3;
             }
             break;
         case 3:
-            if (mActorDataLoader.func_ov002_020f62f8() == 0) {
+            if (mActorDataLoader.UpdateLoad() == FALSE) {
                 return;
             }
             mActorData = mActorDataLoader.mData;

@@ -58,9 +58,9 @@ public:
     }
 
     void SetTouchFunction(char *a1);
-    void func_ov002_020f7724(s32 a1, s32 a2);
-    void func_ov002_020f7764(s32 a1, s32 a2);
-    void func_ov002_020f79e4(s32 a1, s32 a2);
+    void EnableFootSteps(s32 a1, s32 a2);
+    void StartOutlineFlash(s32 a1, s32 a2);
+    void StartAlphaFade(s32 a1, s32 a2);
     void func_ov002_020d4140_inline(s32 a1, s32 a2) {
         mUnk_7b4 = a1;
         mUnk_7b5 = a2;
@@ -75,12 +75,12 @@ public:
     s32 func_ov002_020f7514_inline() {
         return mAnimPlayer.mHeight;
     }
-    void func_ov002_020f7fdc();
-    void func_ov002_020f6cf8();
-    void func_ov002_020f7794(s32 a1, s32 a2);
+    void UpdateIcon();
+    void ShowShadow();
+    void SetShadowScale(s32 a1, s32 a2);
     void func_ov002_02106004();
-    void func_ov002_020f7740();
-    void func_ov002_020f7a40(s32 a1, s32 a2);
+    void DisableFootSteps();
+    void PlayFootStep(s32 a1, s32 a2);
 
     /* 1d8 */ CActorIcon mUnk_1d8;
     /* 5b0 */ CActorEffect *mUnk_5b0[4];

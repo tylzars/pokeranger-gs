@@ -37,66 +37,67 @@
 
 CFieldTargetObjectElectricFloor::CFieldTargetObjectElectricFloor() {}
 
-void CFieldTargetObjectElectricFloor::func_v2(s32 a1) {
-    CActor::func_v2(a1);
-    UpdateTargetObject(a1);
+void CFieldTargetObjectElectricFloor::func_v2(s32 frames) {
+    CActor::func_v2(frames);
+    UpdateTargetObject(frames);
 }
 
-s32 CFieldTargetObjectElectricFloor::UpdateTargetObject(s32 a1) {
+s32 CFieldTargetObjectElectricFloor::UpdateTargetObject(s32 frames) {
     return 0;
 }
 
-void CFieldTargetObjectElectricFloor::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectElectricFloor::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                           CCommuDataManager *commuData) {}
 
-void CFieldTargetObjectElectricFloor::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
-    func_ov002_020f2fdc(a1);
+void CFieldTargetObjectElectricFloor::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    UpdateCycle(context);
 }
 
-void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
-    s32 v1;
-    u32 v2;
+void CFieldTargetObjectElectricFloor::UpdateCycle(CFieldContext *context) {
+    s32 state;
+    u32 mapFrames;
 
-    v1 = mState;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 0:
-            v2 = gSaveData.GetSaveValue_inline()->mMapFrames;
-            if (v2 < mUnk_864) {
+            mapFrames = gSaveData.GetSaveValue_inline()->mMapFrames;
+            if (mapFrames < mUnk_864) {
                 return;
             }
-            mUnk_924 = v2;
-            func_ov002_020f331c(0x2c, 0x1e);
+            mCycleStartFrame = mapFrames;
+            AddEffect(0x2c, 0x1e);
             SetState(1, -1);
             break;
         case 1:
-            if ((u32) func_ov002_020f3160() < 0x1e) {
+            if ((u32) GetCycleFrames() < 0x1e) {
                 return;
             }
-            func_ov002_020f331c(0x2d, mUnk_860);
+            AddEffect(0x2d, mUnk_860);
             SetState(2, -1);
             break;
         case 2:
-            if (func_ov002_020f3160() < mUnk_928) {
-                func_ov002_020f3188(a1, mUnk_928 - func_ov002_020f3160());
+            if (GetCycleFrames() < mHurtEndFrame) {
+                CheckPlayerHit(context, mHurtEndFrame - GetCycleFrames());
                 return;
             }
-            if (mUnk_930 == 1) {
+            if (mIsHitSoundOn == TRUE) {
                 gSoundManager.StopSeqArc(0x1df, 0);
             }
             SetState(3, -1);
             break;
         case 3:
-            if (func_ov002_020f3160() < mUnk_92c) {
+            if (GetCycleFrames() < mCycleFrameCount) {
                 return;
             }
-            mUnk_924 = gSaveData.GetSaveValue_inline()->mMapFrames;
-            func_ov002_020f331c(0x2c, 0x1e);
+            mCycleStartFrame = gSaveData.GetSaveValue_inline()->mMapFrames;
+            AddEffect(0x2c, 0x1e);
             SetState(1, -1);
             break;
     }
 }
 
-s32 CFieldTargetObjectElectricFloor::func_ov002_020f3160() {
-    return gSaveData.GetSaveValue_inline()->mMapFrames - mUnk_924;
+s32 CFieldTargetObjectElectricFloor::GetCycleFrames() {
+    return gSaveData.GetSaveValue_inline()->mMapFrames - mCycleStartFrame;
 }
 
 struct RRect_150 {
@@ -109,97 +110,98 @@ struct RRect_150 {
     }
 };
 
-s32 CFieldTargetObjectElectricFloor::func_ov002_020f3188(CFieldContext *a1, s32 a2) {
-    s32 v1;
-    CFieldPlayer *v2;
-    Vec2 *v3;
-    s32 v8;
+BOOL CFieldTargetObjectElectricFloor::CheckPlayerHit(CFieldContext *context, s32 hurtFrames) {
+    s32 frames;
+    CFieldPlayer *player;
+    Vec2 *playerPosition;
+    BOOL isInside;
 
-    v1 = a2;
-    v2 = a1->GetPlayer(-1);
-    if (v2->mUnk_7f4 == 3) {
-        return 0;
+    frames = hurtFrames;
+    player = context->GetPlayer(-1);
+    if (player->mUnk_7f4 == 3) {
+        return FALSE;
     }
-    v3 = v2->GetPosition();
-    v8 = ((RRect_150 *) &mAreaShape.mUnk_08)->has(v3);
-    if (v8 != 0 && a1->mStateId == 1) {
-        if (v1 < 0x1e) {
-            v1 = 0x1e;
+    playerPosition = player->GetPosition();
+    isInside = ((RRect_150 *) &mAreaShape.mUnk_08)->has(playerPosition);
+    if (isInside != FALSE && context->mStateId == 1) {
+        if (frames < 0x1e) {
+            frames = 0x1e;
         }
-        if (v2->func_v34(0, 0, v1, 2, v1, 0x800) != 0) {
-            if (a1->GetGauge(-1) != 0) {
+        if (player->func_v34(0, 0, frames, 2, frames, 0x800) != 0) {
+            if (context->GetGauge(-1) != 0) {
                 StartSeqArcByDistance(0x1df);
-                mUnk_930 = 1;
+                mIsHitSoundOn = TRUE;
             }
         }
-        return 1;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void CFieldTargetObjectElectricFloor::SetPlacementData(s32 kind, s32 restFrames, s32 hurtFrames, u16 startFrame,
+                                                       u16 value4, u16 value5) {
+    s32 hurtEndFrame;
+
+    CFieldTargetObject::SetPlacementData(kind, restFrames, hurtFrames, startFrame, value4, value5);
+    hurtEndFrame = mUnk_860 + 0x1e;
+    mHurtEndFrame = hurtEndFrame;
+    mCycleFrameCount = hurtEndFrame + mUnk_85c;
+    mIsHitSoundOn = FALSE;
+}
+
+s32 CFieldTargetObjectElectricFloor::SetState(s32 newState, s32 seqArcIndex) {
+    if (mState != newState) {
+        mState = newState;
     }
     return 0;
 }
 
-void CFieldTargetObjectElectricFloor::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    s32 v1;
+void CFieldTargetObjectElectricFloor::AddEffect(s32 effectId, s32 duration) {
+    Vec2 *position;
+    s32 y;
 
-    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
-    v1 = mUnk_860 + 0x1e;
-    mUnk_928 = v1;
-    mUnk_92c = v1 + mUnk_85c;
-    mUnk_930 = 0;
+    EnvEffectParams params;
+    position = GetPosition();
+    params.mPosition.mX = position->mX;
+    y = position->mY;
+    params.mEffectId = effectId;
+    params.mDuration = duration;
+    params.mPosition.mY = y;
+    params.mUnk_68 = mUnk_868;
+    gEnvEffectManage.AddEmitterForEffect(&params);
 }
 
-s32 CFieldTargetObjectElectricFloor::SetState(s32 a1, s32 a2) {
-    if (mState != a1) {
-        mState = a1;
-    }
-    return 0;
-}
-
-void CFieldTargetObjectElectricFloor::func_ov002_020f331c(s32 a1, s32 a2) {
-    Vec2 *v1;
-    s32 v2;
-
-    EnvEffectParams sp0;
-    v1 = GetPosition();
-    sp0.mPosition.mX = v1->mX;
-    v2 = v1->mY;
-    sp0.mEffectId = a1;
-    sp0.mDuration = a2;
-    sp0.mPosition.mY = v2;
-    sp0.mUnk_68 = mUnk_868;
-    gEnvEffectManage.AddEmitterForEffect(&sp0);
-}
-
-s32 CFieldTargetObjectElectricFloor::ResetState(s32 a1) {
-    func_ov002_020f33a4();
+s32 CFieldTargetObjectElectricFloor::ResetState(s32 seqArcIndex) {
+    SyncCycle();
 }
 
 void CFieldTargetObjectElectricFloor::JumpToOn() {
-    func_ov002_020f33a4();
+    SyncCycle();
 }
 
 void CFieldTargetObjectElectricFloor::JumpToOff() {
-    func_ov002_020f33a4();
+    SyncCycle();
 }
 
-void CFieldTargetObjectElectricFloor::func_ov002_020f33a4() {
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
+void CFieldTargetObjectElectricFloor::SyncCycle() {
+    u32 startFrame;
+    u32 mapFrames;
+    u32 cycleFrame;
+    u32 hurtEndFrame;
 
-    v1 = mUnk_864;
-    v2 = gSaveData.GetSaveValue_inline8()->mMapFrames;
-    if (v2 > v1) {
-        v3 = (v2 - v1) % mUnk_92c;
-        mUnk_924 = v2 - v3;
-        if (v3 < 0x1e) {
-            func_ov002_020f331c(0x2c, 0x1e - v3);
+    startFrame = mUnk_864;
+    mapFrames = gSaveData.GetSaveValue_inline8()->mMapFrames;
+    if (mapFrames > startFrame) {
+        cycleFrame = (mapFrames - startFrame) % mCycleFrameCount;
+        mCycleStartFrame = mapFrames - cycleFrame;
+        if (cycleFrame < 0x1e) {
+            AddEffect(0x2c, 0x1e - cycleFrame);
             SetState(1, -1);
             return;
         }
-        v4 = mUnk_928;
-        if (v3 < v4) {
-            func_ov002_020f331c(0x2d, v4 - v3);
+        hurtEndFrame = mHurtEndFrame;
+        if (cycleFrame < hurtEndFrame) {
+            AddEffect(0x2d, hurtEndFrame - cycleFrame);
             SetState(2, -1);
             return;
         }

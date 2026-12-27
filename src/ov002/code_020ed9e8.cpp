@@ -372,7 +372,7 @@ s32 CFieldTargetObject::OnTouchPressed(CFieldContext *context, s32 x, s32 y) {
                     gSaveData.SetSceneArg(0, (s16) mParamIndex);
                     context->mUpper->mUsesFade = TRUE;
                     context->mUpper->ChangeScreen(2, 1, 1, 0);
-                    func_ov002_020f7764(0x3f0, 0xb4);
+                    StartOutlineFlash(0x3f0, 0xb4);
                     gSoundManager.StartSeqArc(4);
                     gFieldTouchManage.SetExclusiveTouchable(&mTouchable);
                 }
@@ -463,7 +463,7 @@ BOOL CFieldTargetObject::TryStartTouch(CFieldContext *context) {
                         gSaveData.SetSceneArg(0, (s16) mParamIndex);
                         context->mUpper->mUsesFade = TRUE;
                         context->mUpper->ChangeScreen(2, 1, 1, 0);
-                        func_ov002_020f7764(0x3f0, 0xb4);
+                        StartOutlineFlash(0x3f0, 0xb4);
                         gSoundManager.StartSeqArc(4);
                     }
                 } else {

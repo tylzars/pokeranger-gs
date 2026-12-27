@@ -105,7 +105,7 @@
 #include "main/code_02062d28.h"
 
 CCommuPlayer::CCommuPlayer() {
-    func_ov002_020f7724(0x1cc, 0x18);
+    EnableFootSteps(0x1cc, 0x18);
     mUnk_7dc |= 0x200;
     mUnk_1248.func_v4();
 }

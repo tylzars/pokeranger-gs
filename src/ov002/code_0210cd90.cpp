@@ -376,7 +376,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
         if (func_ov002_0210dccc_inline3(v7, k) && !func_ov002_0210dccc_inline3(v8, k)) {
             if (!p->mEnabled) {
                 p->mAlpha = 0;
-                p->func_ov002_020f79e4(31, 30);
+                p->StartAlphaFade(31, 30);
             }
             p->Enable();
             ((CFieldWildPokemon *) p)->mUnk_bd1 = 1;
@@ -421,7 +421,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
             for (; i < mTargetObjectManage->mActorCount; i++) {
                 CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
                 if (p->mKind == 26) {
-                    ((UnkStruct_020f51d0 *) p)->func_ov002_020f51d0();
+                    ((UnkStruct_020f51d0 *) p)->UpdateContents();
                 }
                 u16 k = p->mUnk_08;
                 b->SetActorState(k, (u8) p->GetCommuState());
@@ -431,7 +431,7 @@ void CCommuContext::UpdateField(s32 a, CCommuDataManager *b) {
             for (; i < mTargetObjectManage->mActorCount; i++) {
                 CFieldTargetObject *p = mTargetObjectManage->GetActor(i);
                 if (p->mKind == 26) {
-                    ((UnkStruct_020f51d0 *) p)->func_ov002_020f51d0();
+                    ((UnkStruct_020f51d0 *) p)->UpdateContents();
                 }
             }
         }
@@ -809,7 +809,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *a1) {
             p->SetFacingAngle(0);
             p->mDrawImp.mPolygonId = 7;
             p->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
-            p->func_ov002_020f7794(d->mShadowScaleX, d->mShadowScaleY);
+            p->SetShadowScale(d->mShadowScaleX, d->mShadowScaleY);
             s32 y1 = d->mShadowY << 12;
             s32 x1 = d->mShadowX << 12;
             p->mUnk_7cc.mX = x1;
@@ -821,7 +821,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *a1) {
             p->mParamIndex = 0x10c;
             p->SetFacingAngle(0);
             p->SetPlacementData(26, 0, 0, 0, 0, 7);
-            ((UnkStruct_020f51d0 *) p)->mUnk_928 = gCommuData.mAreaObjects[i].mUnk_04;
+            ((UnkStruct_020f51d0 *) p)->mPokemonId = gCommuData.mAreaObjects[i].mUnk_04;
         }
     }
     func_ov002_0210dc4c(g);

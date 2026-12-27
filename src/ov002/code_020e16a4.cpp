@@ -309,7 +309,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         if (a1->mMapKind == 1) {
                             s->mUnk_5e0.Disable();
                         } else {
-                            s->func_ov002_020f6cf8();
+                            s->ShowShadow();
                         }
                         mPartyNpcIds[i] = -1;
                         mUnk_178 = TRUE;
@@ -348,7 +348,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             s->mUnk_5e0.Disable();
                         } else {
                             func_ov002_020e18b4_inline6(s, (d->mShadowScale << 12) / 64);
-                            s->func_ov002_020f6cf8();
+                            s->ShowShadow();
                         }
                         mUnk_178 = TRUE;
                     }
@@ -379,9 +379,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s32 c;
                         s32 d;
                         func_ov002_020e18b4_inline9(mPartyNpcIds[i], &d, &c);
-                        mActorDataLoader.func_ov002_020f6258(&a1->mPartyDataManage, d, c, 12,
-                                                             a1->GetPartyNpcActorBuffer(i),
-                                                             a1->GetPartyNpcActorBufferSize(i), 0, 0, 0, 0);
+                        mActorDataLoader.StartLoad(&a1->mPartyDataManage, d, c, 12, a1->GetPartyNpcActorBuffer(i),
+                                                   a1->GetPartyNpcActorBufferSize(i), 0, 0, 0, 0);
                         gSaveData.SetPartyNpc(i, mPartyNpcIds[i], mPartyNpcObjectIds[i], mPartyNpcNames[i]);
                         mPartyNpcIds[i] = -1;
                         mState = 5;
@@ -397,8 +396,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             s32 n = a1->AllocPartySlot();
                             PokeParam *d = gPokeParamTable.GetEntry(mPartyPokemonIds[i]);
                             s32 u = a1->GetPartyActorBuffer(n);
-                            mActorDataLoader.func_ov002_020f6258(&a1->mPartyDataManage, d->mActorNumber + 0x6b7, 3, 12,
-                                                                 u, a1->GetPartyActorBufferSize(), 0, 0, 0, 0);
+                            mActorDataLoader.StartLoad(&a1->mPartyDataManage, d->mActorNumber + 0x6b7, 3, 12, u,
+                                                       a1->GetPartyActorBufferSize(), 0, 0, 0, 0);
                             gSaveData.AddPartyPokemon(mPartyPokemonIds[i], mPartyObjectIds[i], -1);
                             CFieldPokemon *s = (CFieldPokemon *) (&gFieldPartyManage)
                                                    ->CActorManage::AddActor(a1->GetPartyPokemon(n), 0);
@@ -422,8 +421,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 if (!b) {
                     for (s32 i = 0; i < 16; i++) {
                         if (mEventActorFileIds[i] != -1) {
-                            mActorDataLoader.func_ov002_020f6258(&a1->mStateDataManage, mEventActorFileIds[i],
-                                                                 mEventActorKindMasks[i], 5, 0, 0, 0, 0, 0, 0);
+                            mActorDataLoader.StartLoad(&a1->mStateDataManage, mEventActorFileIds[i],
+                                                       mEventActorKindMasks[i], 5, 0, 0, 0, 0, 0, 0);
                             mEventActorFileIds[i] = -1;
                             mEventActorKindMasks[i] = 0;
                             mState = 5;
@@ -449,7 +448,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             return;
         }
         case 5: {
-            if (!mActorDataLoader.func_ov002_020f62f8()) {
+            if (!mActorDataLoader.UpdateLoad()) {
                 return;
             }
             s32 k = mLoadingRequest;
@@ -472,7 +471,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         s->mUnk_5e0.Disable();
                     } else {
                         func_ov002_020e18b4_inline6(s, (d->mShadowScale << 12) / 64);
-                        s->func_ov002_020f6cf8();
+                        s->ShowShadow();
                     }
                     mState = 4;
                     return;
@@ -495,7 +494,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                     if (a1->mMapKind == 1) {
                         s->mUnk_5e0.Disable();
                     } else {
-                        s->func_ov002_020f6cf8();
+                        s->ShowShadow();
                     }
                     return;
                 }

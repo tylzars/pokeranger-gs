@@ -40,7 +40,7 @@ void CFieldRidePokemonState::Enter(CFieldContext *context) {
     s32 kindTwoFileId;
     s32 shadowScale;
 
-    func_ov002_020f6224(&mActorDataLoader);
+    ResetActorDataLoader(&mActorDataLoader);
     for (i = 0; i < 2; i++) {
         mActorData[i] = NULL;
         mActors[i] = NULL;
@@ -141,13 +141,13 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 1;
             break;
         case 1:
-            if (mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, mPokemonFileId, 3, 5, 0, 0, 0, 0, 0,
-                                                     0) != 0) {
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mPokemonFileId, 3, 5, 0, 0, 0, 0, 0, 0) !=
+                FALSE) {
                 mState = 2;
             }
             break;
         case 2:
-            if (mActorDataLoader.func_ov002_020f62f8() != 0) {
+            if (mActorDataLoader.UpdateLoad() != FALSE) {
                 mActorData[0] = mActorDataLoader.mData;
                 mState = 3;
             }
@@ -169,13 +169,13 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 4;
             break;
         case 4:
-            if (mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, mSecondFileId, 1, 5, 0, 0, 0, 0, 0,
-                                                     0) != 0) {
+            if (mActorDataLoader.StartLoad(&context->mStateDataManage, mSecondFileId, 1, 5, 0, 0, 0, 0, 0, 0) !=
+                FALSE) {
                 mState = 5;
             }
             break;
         case 5:
-            if (mActorDataLoader.func_ov002_020f62f8() != 0) {
+            if (mActorDataLoader.UpdateLoad() != FALSE) {
                 mActorData[1] = mActorDataLoader.mData;
                 mState = 6;
             }
@@ -266,20 +266,20 @@ void CFieldRidePokemonState::Proc(CFieldContext *context, s32 frameStep) {
             pokemonFileId = mPokemonFileId;
             switch (pokemonFileId) {
                 case 0x761:
-                    context->GetPlayer(-1)->func_ov002_020f7724(0xd, 0x18);
+                    context->GetPlayer(-1)->EnableFootSteps(0xd, 0x18);
                     context->GetPlayer(-1)->mUnk_7f8 = 0;
                     break;
                 case 0x766:
-                    context->GetPlayer(-1)->func_ov002_020f7724(0xd, 0x18);
+                    context->GetPlayer(-1)->EnableFootSteps(0xd, 0x18);
                     context->GetPlayer(-1)->mUnk_7f8 = 0;
                     break;
                 case 0x767:
-                    context->GetPlayer(-1)->func_ov002_020f7724(0xd, 0x18);
+                    context->GetPlayer(-1)->EnableFootSteps(0xd, 0x18);
                     context->GetPlayer(-1)->mUnk_7f8 = 0;
                     break;
                 case 0x7a9:
                 default:
-                    (context->GetPlayer(-1))->func_ov002_020f7740();
+                    (context->GetPlayer(-1))->DisableFootSteps();
                     context->GetPlayer(-1)->mUnk_7f8 = 0;
                     break;
             }

@@ -1366,7 +1366,7 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
                 a->mCamera.ResetOffset();
                 mUnk_08->mUnk_854 = 2;
                 mUnk_08->func_v5(0x200, 0);
-                mUnk_08->func_ov002_020f7a40(1, 0);
+                mUnk_08->PlayFootStep(TRUE, FALSE);
             } else {
                 mUnk_08->mUnk_834.mY += mUnk_08->mUnk_864;
                 if (mUnk_08->mUnk_834.mY > 0x4000) {

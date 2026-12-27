@@ -700,10 +700,9 @@ struct ActorDataAsyncLoad {
     ~ActorDataAsyncLoad() {
         mFile.Unload();
     }
-    void func_ov002_020f6248();
-    s32 func_ov002_020f62f8();
-    s32 func_ov002_020f6258(class CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
-                            s32 a10);
+    void UnloadFile();
+    BOOL UpdateLoad();
+    BOOL StartLoad(class CActorDataManage *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
 
     /* 00 */ s32 mState;
     /* 04 */ s32 mKindMask;

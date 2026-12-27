@@ -8,8 +8,8 @@ class CFieldTargetObjectTreasureBox;
 
 class UnkStruct_020f51d0 : public CFieldTargetObject {
 public:
-    void func_ov002_020f51d0();
+    void UpdateContents();
 
     /* 924 */ u8 pad_924[0x4];
-    /* 928 */ s32 mUnk_928;
+    /* 928 */ s32 mPokemonId;
 };

@@ -73,8 +73,8 @@ void CFieldPokePortState::Enter(CFieldContext *context) {
     mBackButton = NULL;
     mHasTakenPokemon = FALSE;
     mRemainingCount = mPokemonCount;
-    func_ov002_020f6224(&mActorDataLoader);
-    mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
+    ResetActorDataLoader(&mActorDataLoader);
+    mActorDataLoader.StartLoad(&context->mStateDataManage, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
     gSoundManager.LoadGroup(0x17a);
     player = context->GetPlayer(-1);
     player->func_v35();
@@ -118,7 +118,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             messageWindow->SetName(0x100010b, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x60, 0, 1, 0, 1, 1, 0);
             mSpeakerActor->SetFacingAngle(0);
-            mSpeakerActor->func_ov002_020f7764(0x3f9, -1);
+            mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = 2;
             return;
         case 2:
@@ -130,7 +130,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 3;
             return;
         case 3: {
-            if (!mActorDataLoader.func_ov002_020f62f8()) {
+            if (!mActorDataLoader.UpdateLoad()) {
                 return;
             }
             CFieldActor *standIn = gFieldEventActorManage.AddActor(NULL, 1);
@@ -262,7 +262,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             }
             messageWindow->SetName(0x100010b, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x61, 0, 1, 0, 1, 1, 0);
-            mSpeakerActor->func_ov002_020f7764(0x3f9, -1);
+            mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = 16;
             return;
         case 16:
@@ -310,8 +310,8 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             messageWindow->SetName(0x100010b, 0x5a);
             messageWindow->SetMessageParam(0, mPokemons[mSelectedIndex].mBrowserNumber);
             messageWindow->StartMessage(0x10000ae, 0x62, 0, 1, 0, 1, 1, 0);
-            mSelectedActor->func_ov002_020f7764(0x7e08, -1);
-            mSpeakerActor->func_ov002_020f7764(0x3f9, -1);
+            mSelectedActor->StartOutlineFlash(0x7e08, -1);
+            mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = 19;
             return;
         case 19:
@@ -341,7 +341,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             messageWindow->SetName(0x100010b, 0x5a);
             messageWindow->SetMessageParam(0, mPokemons[mSelectedIndex].mBrowserNumber);
             messageWindow->StartMessage(0x10000ae, 0x63, 0, 1, 0, 1, 1, 0);
-            mSpeakerActor->func_ov002_020f7764(0x3f9, -1);
+            mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = 21;
             return;
         case 21:
@@ -377,7 +377,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
         case 23:
             messageWindow->SetName(0x100010b, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x64, 0, 1, 0, 1, 1, 0);
-            mSpeakerActor->func_ov002_020f7764(0x3f9, -1);
+            mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = 24;
             return;
         case 24:
@@ -391,7 +391,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
         case 25:
             messageWindow->SetName(0x100010b, 0x5a);
             messageWindow->StartMessage(0x10000ae, 0x5d, 0, 1, 0, 1, 1, 0);
-            mSpeakerActor->func_ov002_020f7764(0x3f9, -1);
+            mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = 26;
             return;
         case 26:
@@ -462,7 +462,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                                 pokemon->mTouchable.mUnk_0c = 0x4000;
                                 context->GetCompanions(-1)->AddFollower(pokemon);
                                 func_ov002_020e58f0_inline4(pokemon, (joinParam->mShadowScale << 12) / 64);
-                                pokemon->func_ov002_020f6cf8();
+                                pokemon->ShowShadow();
                             }
                             gSaveData.AddPartyPokemon(joinPokemonId, newObjectId, -1);
                             gSaveData.SetBrowserState(joinParam->mBrowserNumber, 3, 0);
@@ -499,7 +499,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
             } else {
                 messageWindow->StartMessage(0x10000ae, 0x66, 0, 1, 0, 1, 1, 0);
             }
-            mSpeakerActor->func_ov002_020f7764(0x3f9, -1);
+            mSpeakerActor->StartOutlineFlash(0x3f9, -1);
             mState = 34;
             return;
         case 34:

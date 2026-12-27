@@ -246,12 +246,12 @@ void CFieldContext::InitField(Unk0203f4a8 *params) {
     if (params->mUnk_72 != 1) {
         actorData = mPlayerDataManage.FindOrLoadData(gSaveData.GetSaveValue_inline2() ? 0x6ac : 0x6a1, 0x40b9b, 12, 0,
                                                      0, 0, 0, 0, 0);
-        mPlayer->func_ov002_020f7724(0x1cc, 24);
+        mPlayer->EnableFootSteps(0x1cc, 24);
         mPlayer->func_ov002_020d4140_inline(0, 0);
     } else {
         actorData = mPlayerDataManage.FindOrLoadData(gSaveData.GetSaveValue_inline2() ? 0x6ad : 0x6a2, 0x40b9b, 12, 0,
                                                      0, 0, 0, 0, 0);
-        mPlayer->func_ov002_020f7724(0x1cc, 64);
+        mPlayer->EnableFootSteps(0x1cc, 64);
         mPlayer->func_ov002_020d4140_inline(0, -24);
     }
     mPlayer->mPlayerData = actorData;
@@ -295,7 +295,7 @@ void CFieldContext::InitField(Unk0203f4a8 *params) {
             mPlayer->mIsRiding = TRUE;
             mPlayer->mRideScore = f;
             if (stepSeqArc >= 0 && stepInterval > 0) {
-                mPlayer->func_ov002_020f7724(stepSeqArc, stepInterval);
+                mPlayer->EnableFootSteps(stepSeqArc, stepInterval);
                 mPlayer->func_ov002_020d4140_inline(0, 0);
             }
             mPlayerGauge->SetButtonVariant(1);
@@ -975,12 +975,12 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
         v14 = mPlayer;
         v14->func_v5(1, 0);
         if (params->mUnk_72 == 1) {
-            mPlayer->func_ov002_020f7724(0x1cc, 0x40);
+            mPlayer->EnableFootSteps(0x1cc, 0x40);
             v16 = mPlayer;
             v16->mUnk_7b4 = 0;
             v16->mUnk_7b5 = -0x18;
         } else {
-            mPlayer->func_ov002_020f7724(0x1cc, 0x18);
+            mPlayer->EnableFootSteps(0x1cc, 0x18);
             v17 = mPlayer;
             v17->mUnk_7b4 = 0;
             v17->mUnk_7b5 = 0;
@@ -989,7 +989,7 @@ void CFieldContext::SetupMap(Unk0203f4a8 *params) {
     if (params->mUnk_72 == 1) {
         mPlayer->mUnk_5e0.Disable();
     } else {
-        mPlayer->func_ov002_020f6cf8();
+        mPlayer->ShowShadow();
     }
     gEnvEffectManage.LoadMapEffects(params);
     seqArcNo = mapRow->mUnk_26;
@@ -1280,7 +1280,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                 p->SetFacingAngle(0);
                 p->mDrawImp.mPolygonId = 7;
                 p->SetTouchRect(d->mBodyX, d->mBodyY, d->mBodyWidth, d->mBodyHeight);
-                p->func_ov002_020f7794(d->mShadowScaleX, d->mShadowScaleY);
+                p->SetShadowScale(d->mShadowScaleX, d->mShadowScaleY);
                 y1 = d->mShadowY << 12;
                 x1 = d->mShadowX << 12;
                 p->mUnk_7cc.mX = x1;
@@ -1472,7 +1472,7 @@ void CFieldContext::LoadMapContents(Unk0203f4a8 *params, s32 kindMask, s32 isMul
                     p->mUnk_5e0.Disable();
                 } else {
                     LoadMapContents_inline11(p, (d->mShadowScale << 12) / 64);
-                    p->func_ov002_020f6cf8();
+                    p->ShowShadow();
                 }
                 p->mDrawImp.mPolygonId = 6;
                 p->func_ov002_020fb42c();
@@ -2114,7 +2114,7 @@ static inline void LoadParty_inline2(CFieldActor *a, s32 b, PokeParam *c) {
         a->mUnk_5e0.Disable();
     } else {
         a->func_ov002_020e71a8_inline(LoadParty_inline(c->mShadowScale));
-        a->func_ov002_020f6cf8();
+        a->ShowShadow();
     }
 }
 
@@ -2238,7 +2238,7 @@ void CFieldContext::LoadParty(s32 party, s32 partnerId) {
             if (party == 1) {
                 p->mUnk_5e0.Disable();
             } else {
-                p->func_ov002_020f6cf8();
+                p->ShowShadow();
             }
         }
     }
@@ -2256,7 +2256,7 @@ s32 CFieldContext::UpdatePartyLoad() {
             break;
         case 1:
             mPartyLoadIndex = 0;
-            func_ov002_020f6224(&mPartyLoader);
+            ResetActorDataLoader(&mPartyLoader);
             if (mPartyLoadPartnerId >= 0) {
                 PokeParam *a = gPokeParamTable.GetEntry(mPartyLoadPartnerId);
                 s32 b = 3;
@@ -2279,14 +2279,14 @@ s32 CFieldContext::UpdatePartyLoad() {
                     c = GetPartyActorBuffer(0);
                     d = GetPartyActorBufferSize() * 4;
                 }
-                mPartyLoader.func_ov002_020f6258(&mPartyDataManage, a->mActorNumber + 0x6b7, b, 12, c, d, 0, 0, 0, 0);
+                mPartyLoader.StartLoad(&mPartyDataManage, a->mActorNumber + 0x6b7, b, 12, c, d, 0, 0, 0, 0);
                 mPartyLoadState = 2;
             } else {
                 mPartyLoadState = 3;
             }
             break;
         case 2:
-            if (mPartyLoader.func_ov002_020f62f8()) {
+            if (mPartyLoader.UpdateLoad()) {
                 PokeParam *a = gPokeParamTable.GetEntry(mPartyLoadPartnerId);
                 struct ActorData *b = mPartyLoader.mData;
                 mPartnerPokemon->func_ov002_020f99b4();
@@ -2310,7 +2310,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                     CFieldPokemon *d = mPartnerPokemon;
                     d->mUnk_7c4 = c;
                     d->mUnk_7c8 = c;
-                    mPartnerPokemon->func_ov002_020f6cf8();
+                    mPartnerPokemon->ShowShadow();
                 }
                 s32 d = a->mBodyWidth / 2 + 1;
                 s32 e = a->mBodyHeight / 2 + 1;
@@ -2328,8 +2328,8 @@ s32 CFieldContext::UpdatePartyLoad() {
             if (mPartyLoadIndex < gSaveData.GetPartyCount(mPartyLoadParty)) {
                 mPartyLoadSlot = AllocPartySlot();
                 PokeParam *a = gPokeParamTable.GetEntry(gSaveData.GetPartyPokemonId(mPartyLoadIndex, mPartyLoadParty));
-                mPartyLoader.func_ov002_020f6258(&mPartyDataManage, a->mActorNumber + 0x6b7, 3, 12,
-                                                 GetPartyActorBuffer(mPartyLoadSlot), 0xac00, 0, 0, 0, 0);
+                mPartyLoader.StartLoad(&mPartyDataManage, a->mActorNumber + 0x6b7, 3, 12,
+                                       GetPartyActorBuffer(mPartyLoadSlot), 0xac00, 0, 0, 0, 0);
                 mPartyLoadState = 4;
             } else if (mPartyLoadParty != 0) {
                 mPartyLoadState = 7;
@@ -2339,7 +2339,7 @@ s32 CFieldContext::UpdatePartyLoad() {
             }
             break;
         case 4:
-            if (mPartyLoader.func_ov002_020f62f8()) {
+            if (mPartyLoader.UpdateLoad()) {
                 s32 a = gSaveData.GetPartyPokemonId(mPartyLoadIndex, mPartyLoadParty);
                 PokeParam *b = gPokeParamTable.GetEntry(a);
                 struct ActorData *c = mPartyLoader.mData;
@@ -2364,7 +2364,7 @@ s32 CFieldContext::UpdatePartyLoad() {
                     s32 e = (b->mShadowScale << 12) / 64;
                     d->mUnk_7c4 = e;
                     d->mUnk_7c8 = e;
-                    d->func_ov002_020f6cf8();
+                    d->ShowShadow();
                 }
                 mPartyLoadIndex++;
                 mPartyLoadState = 3;
@@ -2377,13 +2377,12 @@ s32 CFieldContext::UpdatePartyLoad() {
                 if (b->mPartyNpcIds[a] != 0x7fff) {
                     PartyNpcParam *c = gPartyNpcParamTable.GetEntry(b->mPartyNpcIds[a]);
                     s32 d = GetPartyNpcActorBuffer(mPartyLoadIndex);
-                    mPartyLoader.func_ov002_020f6258(&mPartyDataManage, c->mActorNumber + 0x82c, 3, 12, d,
-                                                     GetPartyNpcActorBufferSize(mPartyLoadIndex), 0, 0, 0, 0);
+                    mPartyLoader.StartLoad(&mPartyDataManage, c->mActorNumber + 0x82c, 3, 12, d,
+                                           GetPartyNpcActorBufferSize(mPartyLoadIndex), 0, 0, 0, 0);
                 } else {
                     s32 c = (u8) b->mPlayerSex == 0 ? 0x6ac : 0x6a1;
                     s32 d = GetPartyNpcActorBuffer(mPartyLoadIndex);
-                    mPartyLoader.func_ov002_020f6258(&mPartyDataManage, c, 3, 12, d, GetPartyNpcActorBufferSize(a), 0,
-                                                     0, 0, 0);
+                    mPartyLoader.StartLoad(&mPartyDataManage, c, 3, 12, d, GetPartyNpcActorBufferSize(a), 0, 0, 0, 0);
                 }
                 mPartyLoadState = 6;
             } else {
@@ -2392,7 +2391,7 @@ s32 CFieldContext::UpdatePartyLoad() {
             break;
         }
         case 6:
-            if (mPartyLoader.func_ov002_020f62f8()) {
+            if (mPartyLoader.UpdateLoad()) {
                 CFieldActor *a = (CFieldActor *) gFieldPartyNpcManage.AddActor(GetPartyNpc(mPartyLoadIndex), 0);
                 struct ActorData *b = mPartyLoader.mData;
                 a->SetData(b, GetPartyNpcVramBlock(mPartyLoadIndex));
@@ -2405,13 +2404,13 @@ s32 CFieldContext::UpdatePartyLoad() {
                 a->SetFacingAngle(0x4000);
                 ((CFieldNpc *) a)->SetTouchRect(-16, -32, 32, 48);
                 a->mDrawImp.mPolygonId = 3;
-                a->func_ov002_020f6cf8();
+                a->ShowShadow();
                 mPartyLoadIndex++;
                 mPartyLoadState = 5;
             }
             break;
         case 7:
-            mPartyLoader.func_ov002_020f6248();
+            mPartyLoader.UnloadFile();
             mPartnerPokemon->Enable();
             for (u32 a = 0; a < gFieldPartyManage.mActorCount; a++) {
                 gFieldPartyManage.GetActor(a)->Enable();

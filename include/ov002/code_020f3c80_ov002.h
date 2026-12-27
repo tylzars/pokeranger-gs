@@ -13,7 +13,7 @@ class CFieldTargetObjectTreasureBox : private CFieldTargetObject {
 public:
     CFieldTargetObjectTreasureBox();
     virtual ~CFieldTargetObjectTreasureBox();
-    s32 func_ov002_020f4d20();
+    BOOL CheckPickUp();
     virtual void func_v2(s32 a1);
     virtual void JumpToCommuState(s32 a1);
     virtual s32 UpdateTargetObject(s32 a1);
@@ -27,14 +27,14 @@ public:
     virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
     virtual s32 GetCommuState();
     virtual s32 SetState(s32 a1, s32 a2);
-    virtual s32 func_v62(s32 a1);
-    void func_ov002_020f4670(s32 a1);
-    void func_ov002_020f49a0(class CFieldContext *a1);
+    virtual s32 OpenByMatchingFieldMove(s32 a1);
+    void StartTreasureEffect(s32 a1);
+    void UpdateState(class CFieldContext *a1);
 
-    /* 924 */ s32 mUnk_924;
-    /* 928 */ s32 mUnk_928;
-    /* 92c */ s32 mUnk_92c;
+    /* 924 */ BOOL mHasNothingToTake;
+    /* 928 */ s32 mPokemonId;
+    /* 92c */ BOOL mIsReached;
 };
 
-extern const s16 data_ov002_0211fadc[];
-extern const s16 data_ov002_0211fae2[];
+extern const s16 gSpoutHitDelays[];
+extern const s16 gSpoutDamages[];

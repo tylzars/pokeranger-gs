@@ -545,7 +545,7 @@ void CFieldWildPokemon::func_ov002_020fbddc(s32 a1) {
                 sp20.mPosition.mX = p->mX;
                 sp20.mPosition.mY = p->mY;
                 gEnvEffectManage.SpawnEffect(&sp20);
-                func_ov002_020f6cf8();
+                ShowShadow();
             }
             s32 k = mPokeParam->mStartAnim;
             if (k >= 0) {

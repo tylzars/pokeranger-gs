@@ -86,14 +86,14 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
         case 0:
             context->GetPlayer(-1)->SetFacingAngle(0x4000);
             if (!gSaveData.GetSaveValue_inline2()) {
-                mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, 0x6ab, 0x6001, 5, 0, 0, 0, 0, 0, 0);
+                mActorDataLoader.StartLoad(&context->mStateDataManage, 0x6ab, 0x6001, 5, 0, 0, 0, 0, 0, 0);
             } else {
-                mActorDataLoader.func_ov002_020f6258(&context->mStateDataManage, 0x6b6, 0x6001, 5, 0, 0, 0, 0, 0, 0);
+                mActorDataLoader.StartLoad(&context->mStateDataManage, 0x6b6, 0x6001, 5, 0, 0, 0, 0, 0, 0);
             }
             mState = 1;
             break;
         case 1:
-            if (mActorDataLoader.func_ov002_020f62f8() == 0) {
+            if (mActorDataLoader.UpdateLoad() == FALSE) {
                 break;
             }
             mActorData = mActorDataLoader.mData;

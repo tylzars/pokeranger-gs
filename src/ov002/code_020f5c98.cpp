@@ -19,58 +19,60 @@
 #include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 
-CFieldTargetObjectFallVertical::CFieldTargetObjectFallVertical() : mUnk_924(0), mUnk_928(0) {}
+CFieldTargetObjectFallVertical::CFieldTargetObjectFallVertical() : mDropTimer(0), mRepeatTimer(0) {}
 
-s32 CFieldTargetObjectFallVertical::UpdateTargetObject(s32 a1) {
-    s32 v1;
+s32 CFieldTargetObjectFallVertical::UpdateTargetObject(s32 frames) {
+    s32 changed;
 
-    v1 = this->CFieldTargetObject::UpdateTargetObject(a1);
-    if (v1 == 0) {
-        return v1;
+    changed = this->CFieldTargetObject::UpdateTargetObject(frames);
+    if (changed == 0) {
+        return changed;
     }
     if (mState == 2) {
-        mUnk_92c = 0;
+        mIsDropped = FALSE;
     }
-    return v1;
+    return changed;
 }
 
-void CFieldTargetObjectFallVertical::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectFallVertical::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                          CCommuDataManager *commuData) {}
 
 static inline BOOL func_ov002_020f5d08_inline(s32 a) {
     return (a & 2) != 0;
 }
 
-void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *a0, CCommuDataManager *a2) {
-    CFieldContext *a1 = a0;
-    s32 b = a1->mFramesPerUpdate;
-    if (mUnk_928 > 0) {
-        mUnk_928--;
+void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    s32 frames = fieldContext->mFramesPerUpdate;
+    if (mRepeatTimer > 0) {
+        mRepeatTimer--;
     }
     switch (mState) {
         case 0: {
-            if (mUnk_928 > 0) {
+            if (mRepeatTimer > 0) {
                 return;
             }
-            Vec2 *c = a1->GetPlayer(-1)->GetPosition();
-            if (ComputeApproxLength(c->mX - mUnk_934.mX, c->mY - mUnk_934.mY) > mUnk_86c << 12) {
+            Vec2 *playerPosition = fieldContext->GetPlayer(-1)->GetPosition();
+            if (ComputeApproxLength(playerPosition->mX - mStartPosition.mX, playerPosition->mY - mStartPosition.mY) >
+                mUnk_86c << 12) {
                 return;
             }
-            mUnk_924 = mUnk_85c;
-            mUnk_928 = mUnk_860;
-            mUnk_93c = mUnk_864 << 12;
+            mDropTimer = mUnk_85c;
+            mRepeatTimer = mUnk_860;
+            mDropHeight = mUnk_864 << 12;
             SetState(4, -1);
             break;
         }
         case 4: {
-            if (mUnk_924 > 0) {
-                mUnk_924--;
+            if (mDropTimer > 0) {
+                mDropTimer--;
                 return;
             }
-            mUnk_92c = 1;
-            SetPositionXY(mUnk_934.mX, mUnk_934.mY - mUnk_93c);
+            mIsDropped = TRUE;
+            SetPositionXY(mStartPosition.mX, mStartPosition.mY - mDropHeight);
             SetState(2, -1);
-            UnkS32x4 d = mAreaShape.mUnk_08;
-            if (d.mUnk_08 == 0) {
+            UnkS32x4 area = mAreaShape.mUnk_08;
+            if (area.mUnk_08 == 0) {
                 return;
             }
             mAreaShape.mUnk_18 |= 2;
@@ -78,11 +80,11 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *a0, CCommuData
             break;
         }
         case 2: {
-            mUnk_93c -= mUnk_868 * b << 12;
-            SetPositionXY(mUnk_934.mX, mUnk_934.mY - mUnk_93c);
-            Vec2 e = gFieldContext->mCamera.mCenter;
-            if (GetPosition()->mY - e.mY > 0xa0000) {
-                mUnk_92c = 0;
+            mDropHeight -= mUnk_868 * frames << 12;
+            SetPositionXY(mStartPosition.mX, mStartPosition.mY - mDropHeight);
+            Vec2 viewPosition = gFieldContext->mCamera.mCenter;
+            if (GetPosition()->mY - viewPosition.mY > 0xa0000) {
+                mIsDropped = FALSE;
                 mAreaShape.mUnk_18 &= ~2;
                 SetState(0, -1);
                 return;
@@ -90,21 +92,21 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *a0, CCommuData
             if (!func_ov002_020f5d08_inline(mAreaShape.mUnk_18)) {
                 return;
             }
-            CFieldPlayer *f = a1->GetPlayer(-1);
-            if (f->mRideKind == 1 && f->mUnk_840 != 0) {
+            CFieldPlayer *player = fieldContext->GetPlayer(-1);
+            if (player->mRideKind == 1 && player->mUnk_840 != 0) {
                 return;
             }
-            Vec2 g = *a1->GetPlayer(-1)->GetPosition();
-            Vec2 *h = GetPosition();
-            g.mX -= h->mX;
-            g.mY -= h->mY;
-            s32 i = ComputeApproxLength(g.mX, g.mY);
-            UnkS32x4 j = mAreaShape.mUnk_08;
-            if (i > j.mUnk_08 >> 1) {
+            Vec2 diff = *fieldContext->GetPlayer(-1)->GetPosition();
+            Vec2 *position = GetPosition();
+            diff.mX -= position->mX;
+            diff.mY -= position->mY;
+            s32 distance = ComputeApproxLength(diff.mX, diff.mY);
+            UnkS32x4 rect = mAreaShape.mUnk_08;
+            if (distance > rect.mUnk_08 >> 1) {
                 return;
             }
             mAreaShape.mUnk_18 &= ~2;
-            if (a1->GetPlayer(-1)->func_v34(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
+            if (fieldContext->GetPlayer(-1)->func_v34(0, 0x1000, 0x14, 2, 0x1e, 0x10) == 0) {
                 return;
             }
             StartSeqArcByDistance(0x1d);
@@ -113,43 +115,44 @@ void CFieldTargetObjectFallVertical::UpdateLocally(CFieldContext *a0, CCommuData
     }
 }
 
-void CFieldTargetObjectFallVertical::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    Vec2 *v3;
-    CActor *v4;
+void CFieldTargetObjectFallVertical::SetPlacementData(s32 kind, s32 dropDelay, s32 repeatDelay, u16 dropHeight,
+                                                      u16 fallSpeed, u16 range) {
+    Vec2 *position;
+    CActor *shadow;
 
-    if (a2 == 0xffff) {
-        a2 = 0;
+    if (dropDelay == 0xffff) {
+        dropDelay = 0;
     }
-    if (a3 == 0xffff) {
-        a3 = 0x100;
+    if (repeatDelay == 0xffff) {
+        repeatDelay = 0x100;
     }
-    if (a4 == 0xffff) {
-        a4 = 0x180;
+    if (dropHeight == 0xffff) {
+        dropHeight = 0x180;
     }
-    if (a5 == 0xffff) {
-        a5 = 4;
+    if (fallSpeed == 0xffff) {
+        fallSpeed = 4;
     }
-    if (a6 == 0xffff) {
-        a6 = 0x40;
+    if (range == 0xffff) {
+        range = 0x40;
     }
-    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
-    v3 = (GetPosition());
-    mUnk_934.mX = v3->mX;
-    v4 = &mUnk_5e0;
-    mUnk_934.mY = v3->mY;
-    v4->Disable();
+    CFieldTargetObject::SetPlacementData(kind, dropDelay, repeatDelay, dropHeight, fallSpeed, range);
+    position = (GetPosition());
+    mStartPosition.mX = position->mX;
+    shadow = &mUnk_5e0;
+    mStartPosition.mY = position->mY;
+    shadow->Disable();
     if (mEnabled != 0) {
         mBlockShape.mUnk_18 = mBlockShape.mUnk_18 & ~2;
     }
     mIsBlockShapeEnabled = 0;
     mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
-    mUnk_924 = 0;
-    mUnk_928 = 0;
-    mUnk_92c = 0;
+    mDropTimer = 0;
+    mRepeatTimer = 0;
+    mIsDropped = FALSE;
 }
 
 void CFieldTargetObjectFallVertical::func_v3() {
-    if (mUnk_92c == 0) {
+    if (mIsDropped == FALSE) {
         return;
     }
     CFieldTargetObject::func_v3();
@@ -163,9 +166,9 @@ void CFieldTargetObjectFallVertical::JumpToOff() {
     SetState(0, -1);
 }
 
-s32 CFieldTargetObjectFallVertical::SetState(s32 a1, s32 a2) {
-    if (mState != a1) {
-        mState = a1;
+s32 CFieldTargetObjectFallVertical::SetState(s32 newState, s32 seqArcIndex) {
+    if (mState != newState) {
+        mState = newState;
     }
     return 0;
 }

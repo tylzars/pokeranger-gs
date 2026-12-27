@@ -59,65 +59,65 @@ CFieldTargetObjectTreasureBox::CFieldTargetObjectTreasureBox() {
         mAreaShape.mUnk_18 &= ~2;
     }
     mIsAreaShapeEnabled = 0;
-    mUnk_924 = 1;
-    mUnk_928 = -1;
+    mHasNothingToTake = TRUE;
+    mPokemonId = -1;
     mState = -1;
-    mUnk_92c = 0;
+    mIsReached = FALSE;
 }
 
-void CFieldTargetObjectTreasureBox::JumpToCommuState(s32 a1) {
-    s32 v1;
+void CFieldTargetObjectTreasureBox::JumpToCommuState(s32 commuState) {
+    s32 newState;
 
-    switch (a1) {
+    switch (commuState) {
         case 0:
         default:
-            v1 = 0;
+            newState = 0;
             break;
         case 1:
-            v1 = 2;
+            newState = 2;
             break;
         case 2:
-            v1 = 4;
+            newState = 4;
             break;
         case 3:
-            v1 = 6;
+            newState = 6;
             break;
     }
-    SetState(v1, -1);
+    SetState(newState, -1);
 }
 
-void CFieldTargetObjectTreasureBox::func_v2(s32 a1) {
-    CActor::func_v2(a1);
-    UpdateTargetObject(a1);
+void CFieldTargetObjectTreasureBox::func_v2(s32 frames) {
+    CActor::func_v2(frames);
+    UpdateTargetObject(frames);
 }
 
-static inline void setArea020f4380(struct UnkS32x4 *area, s32 *depth, const struct RectS32 &box, s32 d) {
+static inline void setArea020f4380(struct UnkS32x4 *area, s32 *depth, const struct RectS32 &box, s32 isEllipse) {
     *(struct RectS32 *) area = box;
-    *depth = d;
+    *depth = isEllipse;
 }
-s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 frames) {
+    s32 oldState;
+    BOOL isTurnOnDone;
+    BOOL isTurnOffDone;
+    BOOL isMatchOpenDone;
 
-    v1 = mState;
-    switch (v1) {
+    oldState = mState;
+    switch (oldState) {
         case 1:
-            v2 = mAnimPlayer.mCommandPos == 0;
-            if (v2 != 0) {
+            isTurnOnDone = mAnimPlayer.mCommandPos == NULL;
+            if (isTurnOnDone != FALSE) {
                 SetState(2, -1);
             }
             break;
         case 3:
-            v3 = mAnimPlayer.mCommandPos == 0;
-            if (v3 != 0) {
+            isTurnOffDone = mAnimPlayer.mCommandPos == NULL;
+            if (isTurnOffDone != FALSE) {
                 SetState(4, -1);
             }
             break;
         case 5:
-            v4 = mAnimPlayer.mCommandPos == 0;
-            if (v4 != 0) {
+            isMatchOpenDone = mAnimPlayer.mCommandPos == NULL;
+            if (isMatchOpenDone != FALSE) {
                 SetState(6, -1);
             }
             break;
@@ -128,17 +128,17 @@ s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 a1) {
     s32 h;
     s32 y;
     s32 x;
-    struct TargetObjectParam *s2;
+    struct TargetObjectParam *areaParam;
     h = size->mAreaHeight << 0xc;
     w = size->mAreaWidth << 0xc;
     y = GetPosition()->mY + (size->mAreaY << 0xc) - (size->mAreaHeight << 0xc) / 2;
-    s2 = mParam;
-    x = GetPosition()->mX + (s2->mAreaX << 0xc) - (s2->mAreaWidth << 0xc) / 2;
+    areaParam = mParam;
+    x = GetPosition()->mX + (areaParam->mAreaX << 0xc) - (areaParam->mAreaWidth << 0xc) / 2;
     box.x = x;
     box.y = y;
     box.w = w;
     box.h = h;
-    setArea020f4380(&mAreaShape.mUnk_08, &mAreaShape.mUnk_1c, box, s2->mIsEllipse);
+    setArea020f4380(&mAreaShape.mUnk_08, &mAreaShape.mUnk_1c, box, areaParam->mIsEllipse);
     setArea020f4380(&mBlockShape.mUnk_08, &mBlockShape.mUnk_1c, box, mParam->mIsEllipse);
     struct Vec2 pos = gFieldContext->mCamera.mCenter;
     if (AbsValue(pos.mX - GetPosition()->mX) < 0xc0000) {
@@ -146,7 +146,7 @@ s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 a1) {
             gFieldTouchManage.Add(&mTouchable, TRUE);
         }
     }
-    if (v1 != mState) {
+    if (oldState != mState) {
         if (mEnabled != 0) {
             mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
         }
@@ -160,49 +160,49 @@ s32 CFieldTargetObjectTreasureBox::UpdateTargetObject(s32 a1) {
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureBox::TurnOn(s32 a1) {
+s32 CFieldTargetObjectTreasureBox::TurnOn(s32 playerIndex) {
     if (CFieldTargetObject::TurnOn(-1) == 0) {
         return 0;
     }
-    func_ov002_020f4670(a1);
+    StartTreasureEffect(playerIndex);
     return 1;
 }
 
-s32 CFieldTargetObjectTreasureBox::func_v62(s32 a1) {
-    s32 v1;
+s32 CFieldTargetObjectTreasureBox::OpenByMatchingFieldMove(s32 playerIndex) {
+    s32 state;
 
-    v1 = mState;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 3:
         case 4:
         case 5:
         case 6:
             return 0;
     }
-    func_ov002_020f4670(a1);
+    StartTreasureEffect(playerIndex);
     SetState(5, -1);
     return 1;
 }
 
-void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
+void CFieldTargetObjectTreasureBox::StartTreasureEffect(s32 playerIndex) {
     struct Unkov002_020f4670 *v4;
-    CFieldTargetObjectManage *v5;
-    CFieldContext *v2;
-    CCommuDataManager *v1;
-    s32 v3;
+    CFieldTargetObjectManage *manage;
+    CFieldContext *context;
+    CCommuDataManager *commuData;
+    s32 effectKind;
 
-    CFieldTargetObject *v7;
+    CFieldTargetObject *effect;
 
-    v1 = gCommuDataManager;
-    v2 = gFieldContext;
-    v3 = v1->func_020443e8((s16) GetPlayer(a1)->mPokemonId) - 1;
-    if (v3 < 0) {
-        v3 = 0;
+    commuData = gCommuDataManager;
+    context = gFieldContext;
+    effectKind = commuData->func_020443e8((s16) GetPlayer(playerIndex)->mPokemonId) - 1;
+    if (effectKind < 0) {
+        effectKind = 0;
     }
-    v5 = ((CCommuContext *) v2)->mUnk_5698;
-    v7 = v5->GetActor(v1->GetAid());
-    v7->SetPosition(GetPosition());
-    v7->TurnOn(v3);
+    manage = ((CCommuContext *) context)->mUnk_5698;
+    effect = manage->GetActor(commuData->GetAid());
+    effect->SetPosition(GetPosition());
+    effect->TurnOn(effectKind);
     if (mEnabled != 0) {
         mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
     }
@@ -213,8 +213,8 @@ void CFieldTargetObjectTreasureBox::func_ov002_020f4670(s32 a1) {
     mIsBlockShapeEnabled = 0;
 }
 
-s32 CFieldTargetObjectTreasureBox::IsOnState(s32 a1) {
-    switch (a1) {
+s32 CFieldTargetObjectTreasureBox::IsOnState(s32 state) {
+    switch (state) {
         case 2:
         case 4:
         case 6:
@@ -224,10 +224,10 @@ s32 CFieldTargetObjectTreasureBox::IsOnState(s32 a1) {
 }
 
 s32 CFieldTargetObjectTreasureBox::HasTurnedOn() {
-    s32 v1;
+    s32 state;
 
-    v1 = mState;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 1:
         case 2:
         case 3:
@@ -239,7 +239,7 @@ s32 CFieldTargetObjectTreasureBox::HasTurnedOn() {
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureBox::TurnOff(s32 a1) {
+s32 CFieldTargetObjectTreasureBox::TurnOff(s32 seqArcIndex) {
     if (CFieldTargetObject::TurnOff(-1) != 0) {
         if (mEnabled != 0) {
             mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
@@ -254,7 +254,7 @@ s32 CFieldTargetObjectTreasureBox::TurnOff(s32 a1) {
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureBox::ResetState(s32 a1) {
+s32 CFieldTargetObjectTreasureBox::ResetState(s32 seqArcIndex) {
     if (CFieldTargetObject::ResetState(-1) != 0) {
         if (mEnabled != 0) {
             mAreaShape.mUnk_18 = mAreaShape.mUnk_18 & ~2;
@@ -269,17 +269,18 @@ s32 CFieldTargetObjectTreasureBox::ResetState(s32 a1) {
     return 0;
 }
 
-void CFieldTargetObjectTreasureBox::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {
-    s32 v1;
+void CFieldTargetObjectTreasureBox::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                         CCommuDataManager *commuData) {
+    s32 state;
 
-    v1 = mState;
-    if (v1 == 2 || v1 == 6) {
-        func_ov002_020f4d20();
+    state = mState;
+    if (state == 2 || state == 6) {
+        CheckPickUp();
     }
-    if (a2 == GetCommuState()) {
+    if (commuState == GetCommuState()) {
         return;
     }
-    switch (a2) {
+    switch (commuState) {
         case 0:
             ResetState(-1);
             break;
@@ -287,7 +288,7 @@ void CFieldTargetObjectTreasureBox::UpdateFromCommuState(CFieldContext *a1, s32 
             if (GetCommuState() == 2) {
                 return;
             }
-            TurnOn(func_ov002_020f5544());
+            TurnOn(FindClearingCommuPlayer());
             break;
         case 2:
             TurnOff(-1);
@@ -296,129 +297,130 @@ void CFieldTargetObjectTreasureBox::UpdateFromCommuState(CFieldContext *a1, s32 
             if (GetCommuState() == 2) {
                 return;
             }
-            func_v62(func_ov002_020f5544());
+            OpenByMatchingFieldMove(FindClearingCommuPlayer());
             break;
     }
 }
 
-void CFieldTargetObjectTreasureBox::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
-    CFieldContext *p1 = a1;
-    (this)->func_ov002_020f49a0(p1);
+void CFieldTargetObjectTreasureBox::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    (this)->UpdateState(fieldContext);
 }
 
-void CFieldTargetObjectTreasureBox::func_ov002_020f49a0(CFieldContext *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CFieldTargetObjectTreasureBox::UpdateState(CFieldContext *context) {
+    s32 state;
+    s32 playerIndex;
+    s32 fieldMoveKind;
 
-    v1 = mState;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 0:
-            if (a1->mCommuPlayerManage == 0) {
+            if (context->mCommuPlayerManage == NULL) {
                 return;
             }
-            v2 = func_ov002_020f5544();
-            if (v2 == -1) {
+            playerIndex = FindClearingCommuPlayer();
+            if (playerIndex == -1) {
                 return;
             }
-            v3 = mUnk_868;
-            if (v3 == -1) {
-                v3 = 0;
+            fieldMoveKind = mUnk_868;
+            if (fieldMoveKind == -1) {
+                fieldMoveKind = 0;
             }
-            if (v3 != 0 && v3 == gCommuDataManager->func_020443e8((s16) GetPlayer(v2)->mPokemonId)) {
-                func_v62(v2);
+            if (fieldMoveKind != 0 &&
+                fieldMoveKind == gCommuDataManager->func_020443e8((s16) GetPlayer(playerIndex)->mPokemonId)) {
+                OpenByMatchingFieldMove(playerIndex);
                 return;
             }
-            TurnOn(v2);
+            TurnOn(playerIndex);
             break;
         case 2:
         case 6:
-            func_ov002_020f4d20();
+            CheckPickUp();
             break;
     }
 }
 
-s32 CFieldTargetObjectTreasureBox::SetState(s32 a1, s32 a2) {
-    s32 v1;
-    s32 v4;
+s32 CFieldTargetObjectTreasureBox::SetState(s32 newState, s32 seqArcIndex) {
+    s32 fieldMoveKind;
+    s32 facingFieldMoveKind;
     u32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
-    s32 v10;
+    s32 contents;
+    s32 contentAnim;
 
-    if (mState != a1) {
+    if (mState != newState) {
         SetFacingAngle(0);
-        switch (a1) {
+        switch (newState) {
             case 0:
-                v1 = mUnk_868;
-                if (v1 == -1) {
-                    v1 = 0;
+                fieldMoveKind = mUnk_868;
+                if (fieldMoveKind == -1) {
+                    fieldMoveKind = 0;
                 }
-                func_v5(0x20 << v1, 0);
+                func_v5(0x20 << fieldMoveKind, 0);
                 break;
             case 1:
             case 5:
                 if (HasAnim(0x2000) != 0) {
                     func_v5(0x2000, 0);
-                    v4 = mUnk_868;
-                    if (v4 == -1) {
-                        v4 = 0;
+                    facingFieldMoveKind = mUnk_868;
+                    if (facingFieldMoveKind == -1) {
+                        facingFieldMoveKind = 0;
                     }
-                    SetFacingAngle((u16) ((((u32) (v4 * 0x2d + 0x5a) % 360) << 16) / 360u));
+                    SetFacingAngle((u16) ((((u32) (facingFieldMoveKind * 0x2d + 0x5a) % 360) << 16) / 360u));
                 } else {
                     func_v5(0, 0);
                 }
                 break;
             case 2:
             case 6:
-                v9 = mUnk_86c;
-                v10 = 0;
-                switch (v9) {
+                contents = mUnk_86c;
+                contentAnim = 0;
+                switch (contents) {
                     case 1:
                     case 2:
                     case 3:
-                        v10 = 0x4000;
+                        contentAnim = 0x4000;
                         break;
                     case 4:
                     case 5:
                     case 6:
-                        v10 = 0x8000;
+                        contentAnim = 0x8000;
                         break;
                     case 7:
-                        v10 = 0x10000;
+                        contentAnim = 0x10000;
                         break;
                     case 8:
-                        v10 = 0x10000;
+                        contentAnim = 0x10000;
                         break;
                     case 9:
-                        v10 = 0x10000;
+                        contentAnim = 0x10000;
                         break;
                     case 0xa:
-                        v10 = 0x20000;
+                        contentAnim = 0x20000;
                         break;
                     case 0xb:
-                        v10 = 0x40000;
+                        contentAnim = 0x40000;
                         break;
                     case 0xc:
-                        v10 = 0x80000;
+                        contentAnim = 0x80000;
                         break;
                     case 0xd:
-                        v10 = 0x100000;
+                        contentAnim = 0x100000;
                         break;
                 }
-                if (v10 == 0) {
-                    mUnk_924 = 1;
+                if (contentAnim == 0) {
+                    mHasNothingToTake = TRUE;
                     TurnOff(-1);
                 } else {
-                    func_v5(v10, 0);
-                    if (a1 != 2 && a1 == 6) {
+                    func_v5(contentAnim, 0);
+                    if (newState != 2 && newState == 6) {
                         SetFacingAngle(0);
                     } else {
                         SetFacingAngle(0x6000);
                     }
-                    mUnk_924 = 0;
+                    mHasNothingToTake = FALSE;
                 }
                 break;
             case 3:
@@ -428,18 +430,18 @@ s32 CFieldTargetObjectTreasureBox::SetState(s32 a1, s32 a2) {
                 Disable();
                 break;
         }
-        mState = a1;
-        (this)->StartSeqArcByDistance(a2);
+        mState = newState;
+        (this)->StartSeqArcByDistance(seqArcIndex);
         return 1;
     }
     return 0;
 }
 
 s32 CFieldTargetObjectTreasureBox::GetCommuState() {
-    s32 v1;
+    s32 state;
 
-    v1 = mState;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 0:
             return 0;
         case 1:
@@ -456,107 +458,107 @@ s32 CFieldTargetObjectTreasureBox::GetCommuState() {
     }
 }
 
-static inline void func_ov002_020f4d20_inline(Vec2 &a, const Vec2 &b) {
+static inline void CheckPickUp_inline(Vec2 &a, const Vec2 &b) {
     a.mX -= b.mX;
     a.mY -= b.mY;
 }
 
-static inline BOOL func_ov002_020f4d20_inline2() {
+static inline BOOL CheckPickUp_inline2() {
     return (gCommuData.mSharedMasks.mSignalBits & 4) != 0;
 }
 
-static inline void func_ov002_020f4d20_inline3(u8 a) {
+static inline void CheckPickUp_inline3(u8 a) {
     gCommuData.mOwnOpenedBoxes |= 1ULL << a;
 }
 
-s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
-    if (mUnk_92c != 0) {
-        return 0;
+BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
+    if (mIsReached != FALSE) {
+        return FALSE;
     }
-    CCommuDataManager *a = gCommuDataManager;
-    if (func_ov002_020f4d20_inline2() || a->GetTimeLeft() <= 0) {
-        return 0;
+    CCommuDataManager *commuData = gCommuDataManager;
+    if (CheckPickUp_inline2() || commuData->GetTimeLeft() <= 0) {
+        return FALSE;
     }
-    CFieldContext *b;
-    s32 f;
-    s32 i;
-    CActorManage *e;
-    CActor *c;
-    b = (CFieldContext *) gFieldContext;
-    e = b->mCommuPlayerManage;
-    c = b->GetPlayer(-1);
-    if (e != NULL) {
-        f = e->mActorCount;
-        s32 g = (a->GetTimeLeft() >> 4) % a->CountConnected();
-        for (i = 0; i < f; i++) {
-            s32 j = (i + g) % f;
-            CActor *k = e->GetActorTwin(j);
-            if (k != NULL && k->mEnabled) {
-                Vec2 l = *k->GetPosition();
-                func_ov002_020f4d20_inline(l, *GetPosition());
-                if (ComputeApproxLength(l.mX, l.mY) <= 0xc000) {
-                    c = k;
-                    mUnk_92c = 1;
-                    if (a->GetPlayerMode((u8) j) != 1) {
+    CFieldContext *context;
+    s32 playerCount;
+    s32 offset;
+    CActorManage *manage;
+    CActor *taker;
+    context = (CFieldContext *) gFieldContext;
+    manage = context->mCommuPlayerManage;
+    taker = context->GetPlayer(-1);
+    if (manage != NULL) {
+        playerCount = manage->mActorCount;
+        s32 startIndex = (commuData->GetTimeLeft() >> 4) % commuData->CountConnected();
+        for (offset = 0; offset < playerCount; offset++) {
+            s32 index = (offset + startIndex) % playerCount;
+            CActor *actor = manage->GetActorTwin(index);
+            if (actor != NULL && actor->mEnabled) {
+                Vec2 diff = *actor->GetPosition();
+                CheckPickUp_inline(diff, *GetPosition());
+                if (ComputeApproxLength(diff.mX, diff.mY) <= 0xc000) {
+                    taker = actor;
+                    mIsReached = TRUE;
+                    if (commuData->GetPlayerMode((u8) index) != 1) {
                         break;
                     }
                 }
             }
         }
     } else {
-        Vec2 l = *b->GetPlayer(-1)->GetPosition();
-        func_ov002_020f4d20_inline(l, *GetPosition());
-        if (ComputeApproxLength(l.mX, l.mY) <= 0xc000) {
-            mUnk_92c = 1;
+        Vec2 playerDiff = *context->GetPlayer(-1)->GetPosition();
+        CheckPickUp_inline(playerDiff, *GetPosition());
+        if (ComputeApproxLength(playerDiff.mX, playerDiff.mY) <= 0xc000) {
+            mIsReached = TRUE;
         } else {
-            CActor *k = b->GetCompanions(-1)->mFollowers[0];
-            if (k != NULL && k->mEnabled) {
-                Vec2 m = *k->GetPosition();
-                func_ov002_020f4d20_inline(m, *GetPosition());
-                if (ComputeApproxLength(m.mX, m.mY) <= 0xc000) {
-                    mUnk_92c = 1;
+            CActor *follower = context->GetCompanions(-1)->mFollowers[0];
+            if (follower != NULL && follower->mEnabled) {
+                Vec2 followerDiff = *follower->GetPosition();
+                CheckPickUp_inline(followerDiff, *GetPosition());
+                if (ComputeApproxLength(followerDiff.mX, followerDiff.mY) <= 0xc000) {
+                    mIsReached = TRUE;
                 }
             }
         }
     }
-    if (mUnk_92c == 0) {
-        return 0;
+    if (mIsReached == FALSE) {
+        return FALSE;
     }
-    BOOL d = c == b->GetPlayer(-1);
+    BOOL isOwnPlayer = taker == context->GetPlayer(-1);
     switch (mUnk_86c) {
         case 1:
         case 2:
         case 3:
-            if (mUnk_924 == 0) {
-                if (!d) {
-                    mUnk_92c = 0;
+            if (mHasNothingToTake == FALSE) {
+                if (!isOwnPlayer) {
+                    mIsReached = FALSE;
                 } else {
-                    mUnk_924 = 1;
-                    func_ov002_020f4d20_inline3(mUnk_08);
+                    mHasNothingToTake = TRUE;
+                    CheckPickUp_inline3(mUnk_08);
                 }
             }
             break;
         case 4:
         case 5:
         case 6:
-            if (mUnk_924 == 0) {
-                if (!d) {
-                    mUnk_92c = 0;
+            if (mHasNothingToTake == FALSE) {
+                if (!isOwnPlayer) {
+                    mIsReached = FALSE;
                 } else {
-                    mUnk_924 = 1;
-                    func_ov002_020f4d20_inline3(mUnk_08);
+                    mHasNothingToTake = TRUE;
+                    CheckPickUp_inline3(mUnk_08);
                 }
             }
             break;
         case 7:
         case 8:
         case 9:
-            if (mUnk_924 == 0) {
-                if (!d) {
-                    mUnk_92c = 0;
+            if (mHasNothingToTake == FALSE) {
+                if (!isOwnPlayer) {
+                    mIsReached = FALSE;
                 } else {
-                    mUnk_924 = 1;
-                    func_ov002_020f4d20_inline3(mUnk_08);
+                    mHasNothingToTake = TRUE;
+                    CheckPickUp_inline3(mUnk_08);
                 }
             }
             break;
@@ -564,88 +566,88 @@ s32 CFieldTargetObjectTreasureBox::func_ov002_020f4d20() {
         case 11:
         case 12:
         case 13:
-            if (mUnk_924 == 0) {
-                if (!d) {
-                    mUnk_92c = 0;
+            if (mHasNothingToTake == FALSE) {
+                if (!isOwnPlayer) {
+                    mIsReached = FALSE;
                 } else {
-                    mUnk_924 = 1;
-                    func_ov002_020f4d20_inline3(mUnk_08);
+                    mHasNothingToTake = TRUE;
+                    CheckPickUp_inline3(mUnk_08);
                 }
             }
             break;
     }
-    return 1;
+    return TRUE;
 }
 
-static inline BOOL func_ov002_020f51d0_inline(u64 a, u64 b) {
+static inline BOOL UpdateContents_inline(u64 a, u64 b) {
     if (b & a) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline u8 func_ov002_020f51d0_inline1(s32 a1) {
+static inline u8 UpdateContents_inline1(s32 a1) {
     return gCommuData.mPlayers[a1].mPlayerState.mGauge[0];
 }
 
-static inline u8 func_ov002_020f51d0_inline2(s32 a1) {
+static inline u8 UpdateContents_inline2(s32 a1) {
     u8 *v2 = gCommuData.mPlayers[a1].mPlayerState.mGauge;
 
     return v2[1];
 }
 
-void UnkStruct_020f51d0::func_ov002_020f51d0() {
-    u32 a;
-    CCommuContext *c;
-    u64 y;
-    u64 z;
-    u64 *x;
-    CCommuDataManager *b;
-    a = mUnk_08 & 0xff;
-    b = gCommuDataManager;
+void UnkStruct_020f51d0::UpdateContents() {
+    u32 boxId;
+    CCommuContext *context;
+    u64 boxBit;
+    u64 takenBits;
+    u64 *takenPointer;
+    CCommuDataManager *commuData;
+    boxId = mUnk_08 & 0xff;
+    commuData = gCommuDataManager;
     if (mState == 2 || mState == 6) {
-        if (func_ov002_020f51d0_inline(gCommuData.mTakenBoxes, (u64) 1 << a)) {
+        if (UpdateContents_inline(gCommuData.mTakenBoxes, (u64) 1 << boxId)) {
             TurnOff(-1);
         }
     }
-    if (!(((s64) 1 << a) & gCommuData.mWonBoxes)) {
+    if (!(((s64) 1 << boxId) & gCommuData.mWonBoxes)) {
         return;
     }
-    y = (u64) 1 << a;
-    x = &gCommuData.mTakenBoxes;
-    z = *x;
-    if (func_ov002_020f51d0_inline(z, y)) {
+    boxBit = (u64) 1 << boxId;
+    takenPointer = &gCommuData.mTakenBoxes;
+    takenBits = *takenPointer;
+    if (UpdateContents_inline(takenBits, boxBit)) {
         return;
     }
-    *x = z | y;
-    c = (CCommuContext *) gFieldContext;
-    CFieldPlayer *d = c->GetPlayer(-1);
-    s32 e = gCommuData.mBoxContents[a];
-    switch (e) {
+    *takenPointer = takenBits | boxBit;
+    context = (CCommuContext *) gFieldContext;
+    CFieldPlayer *player = context->GetPlayer(-1);
+    s32 contents = gCommuData.mBoxContents[boxId];
+    switch (contents) {
         case 1:
         case 2:
         case 3:
-            d->mUnk_1d8.Show(e * 30 + 300);
-            if (c->mUnk_2434 != NULL) {
-                c->mUnk_2434->mNormalScreen->mMessageBar->RequestMessage(15);
+            player->mUnk_1d8.Show(contents * 30 + 300);
+            if (context->mUnk_2434 != NULL) {
+                context->mUnk_2434->mNormalScreen->mMessageBar->RequestMessage(15);
             }
             StartSeqArcByDistance(0x1f2);
             return;
         case 4:
         case 5:
         case 6: {
-            s32 f = (e - 3) * 20;
-            d->mUnk_1d8.Show(f + 200);
-            s32 g = b->GetAid();
-            if (func_ov002_020f51d0_inline1(g) < func_ov002_020f51d0_inline2(g)) {
-                if (f + func_ov002_020f51d0_inline1(g) > func_ov002_020f51d0_inline2(g)) {
-                    gCommuData.mPlayers[g].mPlayerState.mGauge[0] = func_ov002_020f51d0_inline2(g);
+            s32 amount = (contents - 3) * 20;
+            player->mUnk_1d8.Show(amount + 200);
+            s32 aid = commuData->GetAid();
+            if (UpdateContents_inline1(aid) < UpdateContents_inline2(aid)) {
+                if (amount + UpdateContents_inline1(aid) > UpdateContents_inline2(aid)) {
+                    gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = UpdateContents_inline2(aid);
                 } else {
-                    gCommuData.mPlayers[g].mPlayerState.mGauge[0] = f + func_ov002_020f51d0_inline1(g);
+                    gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = amount + UpdateContents_inline1(aid);
                 }
             }
-            if (c->mUnk_2434 != NULL) {
-                c->mUnk_2434->mNormalScreen->mMessageBar->RequestMessage(16);
+            if (context->mUnk_2434 != NULL) {
+                context->mUnk_2434->mNormalScreen->mMessageBar->RequestMessage(16);
             }
             StartSeqArcByDistance(0x1f2);
             return;
@@ -653,8 +655,8 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         case 7:
         case 8:
         case 9:
-            ((CCommuPlayer *) d)->func_ov002_0210ba14(4);
-            gCommuData.mOwnPokemonIds[gCommuData.mOwnPokemonCount] = mUnk_928;
+            ((CCommuPlayer *) player)->func_ov002_0210ba14(4);
+            gCommuData.mOwnPokemonIds[gCommuData.mOwnPokemonCount] = mPokemonId;
             gCommuData.mOwnPokemonCount++;
             StartSeqArcByDistance(0x1f2);
             return;
@@ -662,30 +664,30 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         case 11:
         case 12:
         case 13: {
-            s32 j = 0;
-            switch (e - 10) {
+            s32 iconKind = 0;
+            switch (contents - 10) {
                 case 0:
-                    j = 0;
+                    iconKind = 0;
                     break;
                 case 1:
-                    j = 1;
+                    iconKind = 1;
                     break;
                 case 2:
-                    j = 2;
+                    iconKind = 2;
                     break;
                 case 3:
-                    j = 3;
+                    iconKind = 3;
                     break;
             }
-            ((CCommuPlayer *) d)->func_ov002_0210ba14(j);
-            s32 k = 1 << (e - 10);
-            gCommuData.mIconBits |= (u8) k;
+            ((CCommuPlayer *) player)->func_ov002_0210ba14(iconKind);
+            s32 iconBit = 1 << (contents - 10);
+            gCommuData.mIconBits |= (u8) iconBit;
             if (GetCommuState() == 3) {
-                s32 l = b->GetAid();
-                struct CommuPlayerState *m = &gCommuData.mPlayers[l].mPlayerState;
-                u8 n = m->mAreaAndIcons & 0xf;
-                gCommuData.mPlayerIconBits[l] |= (u8) k;
-                gCommuData.mIconAreas[l][e - 10] = n;
+                s32 ownAid = commuData->GetAid();
+                struct CommuPlayerState *playerState = &gCommuData.mPlayers[ownAid].mPlayerState;
+                u8 area = playerState->mAreaAndIcons & 0xf;
+                gCommuData.mPlayerIconBits[ownAid] |= (u8) iconBit;
+                gCommuData.mIconAreas[ownAid][contents - 10] = area;
             }
             StartSeqArcByDistance(0x1f2);
             return;
@@ -693,25 +695,25 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
     }
 }
 
-s32 CActor::func_ov002_020f5544() {
-    u32 v1;
-    CActorManage *v2;
-    CCommuPlayer *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+s32 CActor::FindClearingCommuPlayer() {
+    u32 index;
+    CActorManage *manage;
+    CCommuPlayer *player;
+    s32 playerState;
+    s32 targetId;
+    s32 objectId;
 
-    v1 = 0;
-    v2 = gFieldContext->mCommuPlayerManage;
-    for (; v1 < v2->mActorCount; v1++) {
-        v3 = (CCommuPlayer *) v2->GetActor(v1);
-        if (v3 && v3->mEnabled != 0) {
-            v4 = v3->mUnk_7f4;
-            if (v4 == 9) {
-                v5 = v3->mUnk_8a4;
-                v6 = mUnk_08;
-                if (v5 == v6) {
-                    return v1;
+    index = 0;
+    manage = gFieldContext->mCommuPlayerManage;
+    for (; index < manage->mActorCount; index++) {
+        player = (CCommuPlayer *) manage->GetActor(index);
+        if (player && player->mEnabled != 0) {
+            playerState = player->mUnk_7f4;
+            if (playerState == 9) {
+                targetId = player->mUnk_8a4;
+                objectId = mUnk_08;
+                if (targetId == objectId) {
+                    return index;
                 }
             }
         }
@@ -719,7 +721,7 @@ s32 CActor::func_ov002_020f5544() {
     return -1;
 }
 
-s32 CFieldTargetObjectTreasureBox::OnTouchPressed(CFieldContext *a1, s32 a2, s32 a3) {
+s32 CFieldTargetObjectTreasureBox::OnTouchPressed(CFieldContext *context, s32 value1, s32 value2) {
     return 0;
 }
 

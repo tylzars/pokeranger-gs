@@ -39,197 +39,199 @@
 
 CFieldTargetObjectSpout::CFieldTargetObjectSpout() {}
 
-void CFieldTargetObjectSpout::func_v2(s32 a1) {
-    CActor::func_v2(a1);
-    UpdateTargetObject(a1);
+void CFieldTargetObjectSpout::func_v2(s32 frames) {
+    CActor::func_v2(frames);
+    UpdateTargetObject(frames);
 }
 
-s32 CFieldTargetObjectSpout::UpdateTargetObject(s32 a1) {
+s32 CFieldTargetObjectSpout::UpdateTargetObject(s32 frames) {
     return 0;
 }
 
-void CFieldTargetObjectSpout::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectSpout::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                   CCommuDataManager *commuData) {}
 
-void CFieldTargetObjectSpout::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {
-    CFieldContext *p1 = a1;
-    func_ov002_020f3c80(p1);
+void CFieldTargetObjectSpout::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {
+    CFieldContext *fieldContext = context;
+    UpdateCycle(fieldContext);
 }
 
-const s16 data_ov002_0211fadc[3] = {0x14, 0, 0x14};
-const s16 data_ov002_0211fae2[3] = {3, 4, 4};
+const s16 gSpoutHitDelays[3] = {0x14, 0, 0x14};
+const s16 gSpoutDamages[3] = {3, 4, 4};
 
-void CFieldTargetObjectSpout::func_ov002_020f3c80(CFieldContext *a1) {
-    s32 v1;
-    u32 v2;
+void CFieldTargetObjectSpout::UpdateCycle(CFieldContext *context) {
+    s32 state;
+    u32 mapFrames;
 
-    v1 = mState;
-    switch (v1) {
+    state = mState;
+    switch (state) {
         case 0:
-            v2 = gSaveData.GetSaveValue_inline()->mMapFrames;
-            if (v2 < mUnk_864) {
+            mapFrames = gSaveData.GetSaveValue_inline()->mMapFrames;
+            if (mapFrames < mUnk_864) {
                 return;
             }
-            mUnk_944 = v2;
-            func_ov002_020f40bc(mUnk_924);
-            SetState(1, mUnk_930);
+            mCycleStartFrame = mapFrames;
+            AddEffect(mSpoutFrameCount);
+            SetState(1, mSeqArcIndex);
         case 1:
-            if (func_ov002_020f3d9c() < mUnk_924) {
-                if (func_ov002_020f3d9c() <= mUnk_948) {
+            if (GetCycleFrames() < mSpoutFrameCount) {
+                if (GetCycleFrames() <= mHitDelayFrameCount) {
                     return;
                 }
-                func_ov002_020f3dc4(a1);
+                CheckPlayerHit(context);
                 return;
             }
             SetState(2, -1);
             return;
         case 2:
-            if (func_ov002_020f3d9c() < mUnk_928) {
+            if (GetCycleFrames() < mCycleFrameCount) {
                 return;
             }
-            mUnk_944 = gSaveData.GetSaveValue_inline()->mMapFrames;
-            func_ov002_020f40bc(mUnk_924);
-            SetState(1, mUnk_930);
+            mCycleStartFrame = gSaveData.GetSaveValue_inline()->mMapFrames;
+            AddEffect(mSpoutFrameCount);
+            SetState(1, mSeqArcIndex);
             return;
     }
 }
 
-s32 CFieldTargetObjectSpout::func_ov002_020f3d9c() {
-    return gSaveData.GetSaveValue_inline()->mMapFrames - mUnk_944;
+s32 CFieldTargetObjectSpout::GetCycleFrames() {
+    return gSaveData.GetSaveValue_inline()->mMapFrames - mCycleStartFrame;
 }
 
-struct Unkov002_020f3dc4Pt {
+struct SpoutPoint {
     s32 x, y;
-    ~Unkov002_020f3dc4Pt() {}
+    ~SpoutPoint() {}
 };
 
-static inline BOOL func_ov002_020f3dc4_inline(const s32 *r, const Unkov002_020f3dc4Pt &p) {
+static inline BOOL CheckPlayerHit_inline(const s32 *r, const SpoutPoint &p) {
     if (p.x >= r[0] && p.x < r[0] + r[2] && p.y >= r[1] && p.y < r[1] + r[3]) {
         return TRUE;
     }
     return FALSE;
 }
-s32 CFieldTargetObjectSpout::func_ov002_020f3dc4(CFieldContext *a1) {
-    CFieldPlayer *v1;
-    Vec2 *v2;
-    Vec2 *v3;
-    s32 v4;
-    s32 v5;
-    Vec2 *v6;
+BOOL CFieldTargetObjectSpout::CheckPlayerHit(CFieldContext *context) {
+    CFieldPlayer *player;
+    Vec2 *position;
+    Vec2 *playerPosition;
+    s32 diffX;
+    s32 diffY;
+    Vec2 *origin;
     s32 v7;
     s32 v8;
-    Vec2 *v14;
-    Vec2 *v15;
-    s32 v16;
-    s32 v17;
+    Vec2 *ownPosition;
+    Vec2 *hitPlayerPosition;
+    s32 pushX;
+    s32 pushY;
 
-    v1 = a1->GetPlayer(-1);
-    if (v1->mUnk_7f4 == 3) {
-        return 0;
+    player = context->GetPlayer(-1);
+    if (player->mUnk_7f4 == 3) {
+        return FALSE;
     }
-    v2 = GetPosition();
-    v3 = v1->GetPosition();
-    v4 = v3->mX - v2->mX;
-    v5 = v3->mY - v2->mY;
-    v6 = GetPosition();
-    Unkov002_020f3dc4Pt q;
-    q.x = v6->mX + (FX_Mul(mUnk_934, v4) + FX_Mul(mUnk_93c, v5));
-    q.y = v6->mY + (FX_Mul(mUnk_938, v4) + FX_Mul(mUnk_940, v5));
-    s32 v13 = func_ov002_020f3dc4_inline(&mAreaShape.mUnk_08.mUnk_00, q);
-    if (v13 != 0) {
-        v14 = GetPosition();
-        v15 = v1->GetPosition();
-        v16 = v15->mX - v14->mX;
-        v17 = v15->mY - v14->mY;
-        if (v16 == 0 && v17 == 0) {
-            v16 = 0x1000;
-            v16 = -v16;
+    position = GetPosition();
+    playerPosition = player->GetPosition();
+    diffX = playerPosition->mX - position->mX;
+    diffY = playerPosition->mY - position->mY;
+    origin = GetPosition();
+    SpoutPoint rotated;
+    rotated.x = origin->mX + (FX_Mul(mRotationXX, diffX) + FX_Mul(mRotationYX, diffY));
+    rotated.y = origin->mY + (FX_Mul(mRotationXY, diffX) + FX_Mul(mRotationYY, diffY));
+    BOOL isInside = CheckPlayerHit_inline(&mAreaShape.mUnk_08.mUnk_00, rotated);
+    if (isInside != FALSE) {
+        ownPosition = GetPosition();
+        hitPlayerPosition = player->GetPosition();
+        pushX = hitPlayerPosition->mX - ownPosition->mX;
+        pushY = hitPlayerPosition->mY - ownPosition->mY;
+        if (pushX == 0 && pushY == 0) {
+            pushX = 0x1000;
+            pushX = -pushX;
         }
-        if (v1->func_v34(v16, v17, 0x14, mUnk_94c, 0x1e, 0x10) != 0) {
+        if (player->func_v34(pushX, pushY, 0x14, mDamage, 0x1e, 0x10) != 0) {
             StartSeqArcByDistance(0x1d);
         }
-        return 1;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void CFieldTargetObjectSpout::SetPlacementData(s32 kind, s32 restFrames, s32 spoutFrames, u16 startFrame, u16 variant,
+                                               u16 degrees) {
+    s32 angleDegrees;
+    u32 scaledAngle;
+    s32 sinCosIndex;
+
+    CFieldTargetObject::SetPlacementData(kind, restFrames, spoutFrames, startFrame, variant, degrees);
+    mCycleStartFrame = 0;
+    mSpoutFrameCount = mUnk_860;
+    mCycleFrameCount = mUnk_85c + mUnk_860;
+    angleDegrees = mUnk_86c;
+    scaledAngle = angleDegrees << 0x10;
+    mAngle = scaledAngle / 0x168;
+    sinCosIndex = (u16) -mAngle >> 4 << 1;
+    func_02070dfc(&mRotationXX, FX_SinCosTable_[sinCosIndex], FX_SinCosTable_[sinCosIndex + 1]);
+    mHitDelayFrameCount = gSpoutHitDelays[mUnk_868];
+    mDamage = gSpoutDamages[mUnk_868];
+}
+
+s32 CFieldTargetObjectSpout::SetState(s32 newState, s32 seqArcIndex) {
+    if (mState != newState) {
+        mState = newState;
+        StartSeqArcByDistance(seqArcIndex);
     }
     return 0;
 }
 
-void CFieldTargetObjectSpout::SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6) {
-    s32 v1;
-    u32 v2;
-    s32 v3;
+void CFieldTargetObjectSpout::AddEffect(s32 duration) {
+    s32 variant;
+    Vec2 *position;
+    s32 y;
 
-    CFieldTargetObject::SetPlacementData(a1, a2, a3, a4, a5, a6);
-    mUnk_944 = 0;
-    mUnk_924 = mUnk_860;
-    mUnk_928 = mUnk_85c + mUnk_860;
-    v1 = mUnk_86c;
-    v2 = v1 << 0x10;
-    mUnk_92c = v2 / 0x168;
-    v3 = (u16) -mUnk_92c >> 4 << 1;
-    func_02070dfc(&mUnk_934, FX_SinCosTable_[v3], FX_SinCosTable_[v3 + 1]);
-    mUnk_948 = data_ov002_0211fadc[mUnk_868];
-    mUnk_94c = data_ov002_0211fae2[mUnk_868];
-}
-
-s32 CFieldTargetObjectSpout::SetState(s32 a1, s32 a2) {
-    if (mState != a1) {
-        mState = a1;
-        StartSeqArcByDistance(a2);
-    }
-    return 0;
-}
-
-void CFieldTargetObjectSpout::func_ov002_020f40bc(s32 a1) {
-    s32 v1;
-    Vec2 *v2;
-    s32 v3;
-
-    EnvEffectParams sp0;
-    v1 = mUnk_868;
-    switch (v1) {
+    EnvEffectParams params;
+    variant = mUnk_868;
+    switch (variant) {
         case 0:
-            mUnk_930 = 0x1e2;
-            sp0.mEffectId = 0x27;
+            mSeqArcIndex = 0x1e2;
+            params.mEffectId = 0x27;
             break;
         case 1:
-            mUnk_930 = -1;
-            sp0.mEffectId = 0x28;
+            mSeqArcIndex = -1;
+            params.mEffectId = 0x28;
             break;
         case 2:
-            mUnk_930 = 0x1e2;
-            sp0.mEffectId = 0x2a;
+            mSeqArcIndex = 0x1e2;
+            params.mEffectId = 0x2a;
             break;
     }
-    v2 = GetPosition();
-    sp0.mPosition.mX = v2->mX;
-    v3 = v2->mY;
-    sp0.mDuration = a1;
-    sp0.mPosition.mY = v3;
-    sp0.mAngle = mUnk_92c;
-    gEnvEffectManage.AddEmitterForEffect(&sp0);
+    position = GetPosition();
+    params.mPosition.mX = position->mX;
+    y = position->mY;
+    params.mDuration = duration;
+    params.mPosition.mY = y;
+    params.mAngle = mAngle;
+    gEnvEffectManage.AddEmitterForEffect(&params);
 }
 
-s32 CFieldTargetObjectSpout::ResetState(s32 a1) {
-    func_ov002_020f4190();
+s32 CFieldTargetObjectSpout::ResetState(s32 seqArcIndex) {
+    SyncCycle();
 }
 
 void CFieldTargetObjectSpout::JumpToOn() {
-    func_ov002_020f4190();
+    SyncCycle();
 }
 
-void CFieldTargetObjectSpout::func_ov002_020f4190() {
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
+void CFieldTargetObjectSpout::SyncCycle() {
+    u32 startFrame;
+    u32 mapFrames;
+    u32 cycleFrame;
+    u32 spoutFrames;
 
-    v1 = mUnk_864;
-    v2 = gSaveData.GetSaveValue_inline8()->mMapFrames;
-    if (v2 > v1) {
-        v3 = (v2 - v1) % mUnk_928;
-        mUnk_944 = v2 - v3;
-        v4 = mUnk_924;
-        if (v3 < v4) {
-            func_ov002_020f40bc(v4 - v3);
+    startFrame = mUnk_864;
+    mapFrames = gSaveData.GetSaveValue_inline8()->mMapFrames;
+    if (mapFrames > startFrame) {
+        cycleFrame = (mapFrames - startFrame) % mCycleFrameCount;
+        mCycleStartFrame = mapFrames - cycleFrame;
+        spoutFrames = mSpoutFrameCount;
+        if (cycleFrame < spoutFrames) {
+            AddEffect(spoutFrames - cycleFrame);
             SetState(1, -1);
             return;
         }

@@ -704,16 +704,16 @@ _ZN31CFieldTargetObjectElectricFloor7func_v2Ei kind:function(arm,size=0x28) addr
 _ZN31CFieldTargetObjectElectricFloor18UpdateTargetObjectEi kind:function(arm,size=0x8) addr:0x020f2fc4
 _ZN31CFieldTargetObjectElectricFloor20UpdateFromCommuStateEP13CFieldContextiP17CCommuDataManager kind:function(arm,size=0x4) addr:0x020f2fcc
 _ZN31CFieldTargetObjectElectricFloor13UpdateLocallyEP13CFieldContextP17CCommuDataManager kind:function(arm,size=0xc) addr:0x020f2fd0
-_ZN31CFieldTargetObjectElectricFloor19func_ov002_020f2fdcEP13CFieldContext kind:function(arm,size=0x184) addr:0x020f2fdc
-_ZN31CFieldTargetObjectElectricFloor19func_ov002_020f3160Ev kind:function(arm,size=0x28) addr:0x020f3160
-_ZN31CFieldTargetObjectElectricFloor19func_ov002_020f3188EP13CFieldContexti kind:function(arm,size=0x134) addr:0x020f3188
+_ZN31CFieldTargetObjectElectricFloor11UpdateCycleEP13CFieldContext kind:function(arm,size=0x184) addr:0x020f2fdc
+_ZN31CFieldTargetObjectElectricFloor14GetCycleFramesEv kind:function(arm,size=0x28) addr:0x020f3160
+_ZN31CFieldTargetObjectElectricFloor14CheckPlayerHitEP13CFieldContexti kind:function(arm,size=0x134) addr:0x020f3188
 _ZN31CFieldTargetObjectElectricFloor16SetPlacementDataEiiittt kind:function(arm,size=0x4c) addr:0x020f32bc
 _ZN31CFieldTargetObjectElectricFloor8SetStateEii kind:function(arm,size=0x14) addr:0x020f3308
-_ZN31CFieldTargetObjectElectricFloor19func_ov002_020f331cEii kind:function(arm,size=0x64) addr:0x020f331c
+_ZN31CFieldTargetObjectElectricFloor9AddEffectEii kind:function(arm,size=0x64) addr:0x020f331c
 _ZN31CFieldTargetObjectElectricFloor10ResetStateEi kind:function(arm,size=0xc) addr:0x020f3380
 _ZN31CFieldTargetObjectElectricFloor8JumpToOnEv kind:function(arm,size=0xc) addr:0x020f338c
 _ZN31CFieldTargetObjectElectricFloor9JumpToOffEv kind:function(arm,size=0xc) addr:0x020f3398
-_ZN31CFieldTargetObjectElectricFloor19func_ov002_020f33a4Ev kind:function(arm,size=0xe0) addr:0x020f33a4
+_ZN31CFieldTargetObjectElectricFloor9SyncCycleEv kind:function(arm,size=0xe0) addr:0x020f33a4
 _ZN31CFieldTargetObjectElectricFloorD1Ev kind:function(arm,size=0x28) addr:0x020f3484
 _ZN31CFieldTargetObjectElectricFloorD0Ev kind:function(arm,size=0x30) addr:0x020f34ac
 _ZN27CFieldTargetObjectThrowRockC1Ev kind:function(arm,size=0x44) addr:0x020f34dc
@@ -721,7 +721,7 @@ _ZN27CFieldTargetObjectThrowRock7func_v2Ei kind:function(arm,size=0x14) addr:0x0
 _ZN27CFieldTargetObjectThrowRock18UpdateTargetObjectEi kind:function(arm,size=0x8) addr:0x020f3534
 _ZN27CFieldTargetObjectThrowRock20UpdateFromCommuStateEP13CFieldContextiP17CCommuDataManager kind:function(arm,size=0x4) addr:0x020f353c
 _ZN27CFieldTargetObjectThrowRock13UpdateLocallyEP13CFieldContextP17CCommuDataManager kind:function(arm,size=0x150) addr:0x020f3540
-_ZN27CFieldTargetObjectThrowRock19func_ov002_020f3690EP13CFieldContext kind:function(arm,size=0x1e4) addr:0x020f3690
+_ZN27CFieldTargetObjectThrowRock14CheckFlightEndEP13CFieldContext kind:function(arm,size=0x1e4) addr:0x020f3690
 _ZN27CFieldTargetObjectThrowRock16SetPlacementDataEiiittt kind:function(arm,size=0x4c) addr:0x020f3874
 _ZN27CFieldTargetObjectThrowRockD1Ev kind:function(arm,size=0x28) addr:0x020f38c0
 _ZN27CFieldTargetObjectThrowRockD0Ev kind:function(arm,size=0x30) addr:0x020f38e8
@@ -730,8 +730,8 @@ _ZN28CFieldTargetObjectMagmaFloor7func_v2Ei kind:function(arm,size=0x28) addr:0x
 _ZN28CFieldTargetObjectMagmaFloor18UpdateTargetObjectEi kind:function(arm,size=0x8) addr:0x020f3980
 _ZN28CFieldTargetObjectMagmaFloor20UpdateFromCommuStateEP13CFieldContextiP17CCommuDataManager kind:function(arm,size=0x4) addr:0x020f3988
 _ZN28CFieldTargetObjectMagmaFloor13UpdateLocallyEP13CFieldContextP17CCommuDataManager kind:function(arm,size=0xc) addr:0x020f398c
-_ZN28CFieldTargetObjectMagmaFloor19func_ov002_020f3998EP13CFieldContext kind:function(arm,size=0x18) addr:0x020f3998
-_ZN28CFieldTargetObjectMagmaFloor19func_ov002_020f39b0EP13CFieldContext kind:function(arm,size=0x154) addr:0x020f39b0
+_ZN28CFieldTargetObjectMagmaFloor11UpdateStateEP13CFieldContext kind:function(arm,size=0x18) addr:0x020f3998
+_ZN28CFieldTargetObjectMagmaFloor14CheckPlayerHitEP13CFieldContext kind:function(arm,size=0x154) addr:0x020f39b0
 _ZN28CFieldTargetObjectMagmaFloor16SetPlacementDataEiiittt kind:function(arm,size=0xac) addr:0x020f3b04
 _ZN28CFieldTargetObjectMagmaFloorD1Ev kind:function(arm,size=0x28) addr:0x020f3bb0
 _ZN28CFieldTargetObjectMagmaFloorD0Ev kind:function(arm,size=0x30) addr:0x020f3bd8
@@ -740,15 +740,15 @@ _ZN23CFieldTargetObjectSpout7func_v2Ei kind:function(arm,size=0x28) addr:0x020f3
 _ZN23CFieldTargetObjectSpout18UpdateTargetObjectEi kind:function(arm,size=0x8) addr:0x020f3c68
 _ZN23CFieldTargetObjectSpout20UpdateFromCommuStateEP13CFieldContextiP17CCommuDataManager kind:function(arm,size=0x4) addr:0x020f3c70
 _ZN23CFieldTargetObjectSpout13UpdateLocallyEP13CFieldContextP17CCommuDataManager kind:function(arm,size=0xc) addr:0x020f3c74
-_ZN23CFieldTargetObjectSpout19func_ov002_020f3c80EP13CFieldContext kind:function(arm,size=0x11c) addr:0x020f3c80
-_ZN23CFieldTargetObjectSpout19func_ov002_020f3d9cEv kind:function(arm,size=0x28) addr:0x020f3d9c
-_ZN23CFieldTargetObjectSpout19func_ov002_020f3dc4EP13CFieldContext kind:function(arm,size=0x1ec) addr:0x020f3dc4
+_ZN23CFieldTargetObjectSpout11UpdateCycleEP13CFieldContext kind:function(arm,size=0x11c) addr:0x020f3c80
+_ZN23CFieldTargetObjectSpout14GetCycleFramesEv kind:function(arm,size=0x28) addr:0x020f3d9c
+_ZN23CFieldTargetObjectSpout14CheckPlayerHitEP13CFieldContext kind:function(arm,size=0x1ec) addr:0x020f3dc4
 _ZN23CFieldTargetObjectSpout16SetPlacementDataEiiittt kind:function(arm,size=0xe8) addr:0x020f3fb0
 _ZN23CFieldTargetObjectSpout8SetStateEii kind:function(arm,size=0x24) addr:0x020f4098
-_ZN23CFieldTargetObjectSpout19func_ov002_020f40bcEi kind:function(arm,size=0xbc) addr:0x020f40bc
+_ZN23CFieldTargetObjectSpout9AddEffectEi kind:function(arm,size=0xbc) addr:0x020f40bc
 _ZN23CFieldTargetObjectSpout10ResetStateEi kind:function(arm,size=0xc) addr:0x020f4178
 _ZN23CFieldTargetObjectSpout8JumpToOnEv kind:function(arm,size=0xc) addr:0x020f4184
-_ZN23CFieldTargetObjectSpout19func_ov002_020f4190Ev kind:function(arm,size=0xa8) addr:0x020f4190
+_ZN23CFieldTargetObjectSpout9SyncCycleEv kind:function(arm,size=0xa8) addr:0x020f4190
 _ZN23CFieldTargetObjectSpoutD1Ev kind:function(arm,size=0x28) addr:0x020f4238
 _ZN23CFieldTargetObjectSpoutD0Ev kind:function(arm,size=0x30) addr:0x020f4260
 _ZN29CFieldTargetObjectTreasureBoxC1Ev kind:function(arm,size=0x78) addr:0x020f4290
@@ -756,20 +756,20 @@ _ZN29CFieldTargetObjectTreasureBox16JumpToCommuStateEi kind:function(arm,size=0x
 _ZN29CFieldTargetObjectTreasureBox7func_v2Ei kind:function(arm,size=0x28) addr:0x020f4358
 _ZN29CFieldTargetObjectTreasureBox18UpdateTargetObjectEi kind:function(arm,size=0x258) addr:0x020f4380
 _ZN29CFieldTargetObjectTreasureBox6TurnOnEi kind:function(arm,size=0x34) addr:0x020f45d8
-_ZN29CFieldTargetObjectTreasureBox8func_v62Ei kind:function(arm,size=0x64) addr:0x020f460c
-_ZN29CFieldTargetObjectTreasureBox19func_ov002_020f4670Ei kind:function(arm,size=0xf0) addr:0x020f4670
+_ZN29CFieldTargetObjectTreasureBox23OpenByMatchingFieldMoveEi kind:function(arm,size=0x64) addr:0x020f460c
+_ZN29CFieldTargetObjectTreasureBox19StartTreasureEffectEi kind:function(arm,size=0xf0) addr:0x020f4670
 _ZN29CFieldTargetObjectTreasureBox9IsOnStateEi kind:function(arm,size=0x20) addr:0x020f4760
 _ZN29CFieldTargetObjectTreasureBox11HasTurnedOnEv kind:function(arm,size=0x3c) addr:0x020f4780
 _ZN29CFieldTargetObjectTreasureBox7TurnOffEi kind:function(arm,size=0x70) addr:0x020f47bc
 _ZN29CFieldTargetObjectTreasureBox10ResetStateEi kind:function(arm,size=0x70) addr:0x020f482c
 _ZN29CFieldTargetObjectTreasureBox20UpdateFromCommuStateEP13CFieldContextiP17CCommuDataManager kind:function(arm,size=0xf8) addr:0x020f489c
 _ZN29CFieldTargetObjectTreasureBox13UpdateLocallyEP13CFieldContextP17CCommuDataManager kind:function(arm,size=0xc) addr:0x020f4994
-_ZN29CFieldTargetObjectTreasureBox19func_ov002_020f49a0EP13CFieldContext kind:function(arm,size=0xc4) addr:0x020f49a0
+_ZN29CFieldTargetObjectTreasureBox11UpdateStateEP13CFieldContext kind:function(arm,size=0xc4) addr:0x020f49a0
 _ZN29CFieldTargetObjectTreasureBox8SetStateEii kind:function(arm,size=0x268) addr:0x020f4a64
 _ZN29CFieldTargetObjectTreasureBox13GetCommuStateEv kind:function(arm,size=0x54) addr:0x020f4ccc
-_ZN29CFieldTargetObjectTreasureBox19func_ov002_020f4d20Ev kind:function(arm,size=0x4b0) addr:0x020f4d20
-_ZN18UnkStruct_020f51d019func_ov002_020f51d0Ev kind:function(arm,size=0x374) addr:0x020f51d0
-_ZN6CActor19func_ov002_020f5544Ev kind:function(arm,size=0x84) addr:0x020f5544
+_ZN29CFieldTargetObjectTreasureBox11CheckPickUpEv kind:function(arm,size=0x4b0) addr:0x020f4d20
+_ZN18UnkStruct_020f51d014UpdateContentsEv kind:function(arm,size=0x374) addr:0x020f51d0
+_ZN6CActor23FindClearingCommuPlayerEv kind:function(arm,size=0x84) addr:0x020f5544
 _ZN29CFieldTargetObjectTreasureBox14OnTouchPressedEP13CFieldContextii kind:function(arm,size=0x8) addr:0x020f55c8
 _ZN29CFieldTargetObjectTreasureBoxD1Ev kind:function(arm,size=0x28) addr:0x020f55d0
 _ZN29CFieldTargetObjectTreasureBoxD0Ev kind:function(arm,size=0x30) addr:0x020f55f8
@@ -805,30 +805,30 @@ _ZN30CFieldTargetObjectFallVertical9JumpToOffEv kind:function(arm,size=0x1c) add
 _ZN30CFieldTargetObjectFallVertical8SetStateEii kind:function(arm,size=0x14) addr:0x020f61b8
 _ZN30CFieldTargetObjectFallVerticalD1Ev kind:function(arm,size=0x28) addr:0x020f61cc
 _ZN30CFieldTargetObjectFallVerticalD0Ev kind:function(arm,size=0x30) addr:0x020f61f4
-_Z19func_ov002_020f6224P18ActorDataAsyncLoad kind:function(arm,size=0x24) addr:0x020f6224
-_ZN18ActorDataAsyncLoad19func_ov002_020f6248Ev kind:function(arm,size=0x10) addr:0x020f6248
-_ZN18ActorDataAsyncLoad19func_ov002_020f6258EP16CActorDataManageiiiiiiiii kind:function(arm,size=0xa0) addr:0x020f6258
-_ZN18ActorDataAsyncLoad19func_ov002_020f62f8Ev kind:function(arm,size=0xd0) addr:0x020f62f8
+_Z20ResetActorDataLoaderP18ActorDataAsyncLoad kind:function(arm,size=0x24) addr:0x020f6224
+_ZN18ActorDataAsyncLoad10UnloadFileEv kind:function(arm,size=0x10) addr:0x020f6248
+_ZN18ActorDataAsyncLoad9StartLoadEP16CActorDataManageiiiiiiiii kind:function(arm,size=0xa0) addr:0x020f6258
+_ZN18ActorDataAsyncLoad10UpdateLoadEv kind:function(arm,size=0xd0) addr:0x020f62f8
 _ZN11CFieldActorC2Ev kind:function(arm,size=0x408) addr:0x020f63c8
 _ZN11CFieldActorC1Ev kind:function(arm,size=0x408) addr:0x020f67d0
 _ZN11CFieldActor7func_v4Ev kind:function(arm,size=0x120) addr:0x020f6bd8
-_ZN11CFieldActor19func_ov002_020f6cf8Ev kind:function(arm,size=0xec) addr:0x020f6cf8
+_ZN11CFieldActor10ShowShadowEv kind:function(arm,size=0xec) addr:0x020f6cf8
 _ZN11CFieldActor7func_v2Ei kind:function(arm,size=0x730) addr:0x020f6de4
 _ZN11CFieldActor7func_v3Ev kind:function(arm,size=0x210) addr:0x020f7514
-_ZN11CFieldActor19func_ov002_020f7724Eii kind:function(arm,size=0x1c) addr:0x020f7724
-_ZN11CFieldActor19func_ov002_020f7740Ev kind:function(arm,size=0x24) addr:0x020f7740
-_ZN11CFieldActor19func_ov002_020f7764Eii kind:function(arm,size=0x30) addr:0x020f7764
-_ZN11CFieldActor19func_ov002_020f7794Eii kind:function(arm,size=0x2c) addr:0x020f7794
+_ZN11CFieldActor15EnableFootStepsEii kind:function(arm,size=0x1c) addr:0x020f7724
+_ZN11CFieldActor16DisableFootStepsEv kind:function(arm,size=0x24) addr:0x020f7740
+_ZN11CFieldActor17StartOutlineFlashEii kind:function(arm,size=0x30) addr:0x020f7764
+_ZN11CFieldActor14SetShadowScaleEii kind:function(arm,size=0x2c) addr:0x020f7794
 _ZN17CFieldActorManage7func_v3Ev kind:function(arm,size=0xfc) addr:0x020f77c0
 _ZN11CFieldActor8func_v22E4Vec2 kind:function(arm,size=0x128) addr:0x020f78bc
-_ZN11CFieldActor19func_ov002_020f79e4Eii kind:function(arm,size=0x48) addr:0x020f79e4
+_ZN11CFieldActor14StartAlphaFadeEii kind:function(arm,size=0x48) addr:0x020f79e4
 _ZN11CFieldActor8func_v24Ev kind:function(arm,size=0x14) addr:0x020f7a2c
-_ZN11CFieldActor19func_ov002_020f7a40Eii kind:function(arm,size=0x344) addr:0x020f7a40
+_ZN11CFieldActor12PlayFootStepEii kind:function(arm,size=0x344) addr:0x020f7a40
 _ZN11CFieldActor12RestoreStateEP14ActorSaveState kind:function(arm,size=0x88) addr:0x020f7d84
 _ZN11CFieldActor20SetPositionAndHeightEiii kind:function(arm,size=0x9c) addr:0x020f7e0c
 _ZN11CFieldActor13SetPositionXYEii kind:function(arm,size=0x98) addr:0x020f7ea8
 _ZN11CFieldActor11SetPositionEP4Vec2 kind:function(arm,size=0x9c) addr:0x020f7f40
-_ZN11CFieldActor19func_ov002_020f7fdcEv kind:function(arm,size=0x70) addr:0x020f7fdc
+_ZN11CFieldActor10UpdateIconEv kind:function(arm,size=0x70) addr:0x020f7fdc
 _ZN11CFieldActorD1Ev kind:function(arm,size=0x28) addr:0x020f804c weak
 _ZN11CFieldActorD0Ev kind:function(arm,size=0x30) addr:0x020f8074 weak
 _ZN18UnkStruct_020f80d0C1Ev kind:function(arm,size=0xc) addr:0x020f80a4
@@ -2054,8 +2054,8 @@ gFieldMoveKindEffects kind:data(any) addr:0x0211fa48
 gFieldMoveKindTextures kind:data(any) addr:0x0211fa60
 gPartySpotRadii kind:data(any) addr:0x0211fa88
 gPartySpotSteps kind:data(any) addr:0x0211faa4
-data_ov002_0211fadc kind:data(byte[6]) addr:0x0211fadc
-data_ov002_0211fae2 kind:data(byte[6]) addr:0x0211fae2
+gSpoutHitDelays kind:data(byte[6]) addr:0x0211fadc
+gSpoutDamages kind:data(byte[6]) addr:0x0211fae2
 data_ov002_0211fae8 kind:data(any) addr:0x0211fae8
 @7895 kind:data(any) addr:0x0211fb30 local
 @7897 kind:data(any) addr:0x0211fb4c local
@@ -2444,7 +2444,7 @@ _ZTI29CFieldTargetObjectTreasureBox kind:data(any) addr:0x02123b3c weak
 _ZTS29CFieldTargetObjectTreasureBox kind:data(any) addr:0x02123b54 weak
 _ZTV29CFieldTargetObjectTreasureBox kind:data(any) addr:0x02123b74
 _ZTI32CFieldTargetObjectTreasureEffect kind:data(any) addr:0x02123c78 weak
-data_ov002_02123c90 kind:data(any) addr:0x02123c90
+gTreasureEffectSeqArcs kind:data(any) addr:0x02123c90
 _ZTS32CFieldTargetObjectTreasureEffect kind:data(byte[35]) addr:0x02123cac weak
 _ZTV32CFieldTargetObjectTreasureEffect kind:data(any) addr:0x02123cd0
 _ZTI28CFieldTargetObjectFallIcicle kind:data(any) addr:0x02123dd0 weak

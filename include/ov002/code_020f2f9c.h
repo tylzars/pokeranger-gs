@@ -15,11 +15,11 @@ public:
     virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
     virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
-    s32 func_ov002_020f3690(CFieldContext *a1);
+    BOOL CheckFlightEnd(CFieldContext *a1);
 
-    /* 924 */ s32 mUnk_924;
-    /* 928 */ s32 mUnk_928;
-    /* 92c */ struct Vec2 mUnk_92c;
+    /* 924 */ s32 mWaitFrames;
+    /* 928 */ s32 mThrowStep;
+    /* 92c */ struct Vec2 mStartPosition;
 };
 
 class CFieldTargetObjectMagmaFloor : public CFieldTargetObject {
@@ -31,8 +31,8 @@ public:
     virtual void SetPlacementData(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6);
     virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
     virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
-    void func_ov002_020f3998(CFieldContext *a1);
-    s32 func_ov002_020f39b0(CFieldContext *a1);
+    void UpdateState(CFieldContext *a1);
+    BOOL CheckPlayerHit(CFieldContext *a1);
 
     /* 924 */ s32 mUnk_924;
 };
@@ -49,22 +49,22 @@ public:
     virtual void UpdateLocally(class CFieldContext *a1, class CCommuDataManager *a2);
     virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
     virtual s32 SetState(s32 a1, s32 a2);
-    void func_ov002_020f3c80(CFieldContext *a1);
-    s32 func_ov002_020f3d9c();
-    s32 func_ov002_020f3dc4(CFieldContext *a1);
-    void func_ov002_020f40bc(s32 a1);
-    void func_ov002_020f4190();
+    void UpdateCycle(CFieldContext *a1);
+    s32 GetCycleFrames();
+    BOOL CheckPlayerHit(CFieldContext *a1);
+    void AddEffect(s32 a1);
+    void SyncCycle();
 
-    /* 924 */ u32 mUnk_924;
-    /* 928 */ u32 mUnk_928;
-    /* 92c */ u16 mUnk_92c;
+    /* 924 */ u32 mSpoutFrameCount;
+    /* 928 */ u32 mCycleFrameCount;
+    /* 92c */ u16 mAngle;
     /* 92e */ u8 pad_92e[0x2];
-    /* 930 */ s32 mUnk_930;
-    /* 934 */ s32 mUnk_934;
-    /* 938 */ s32 mUnk_938;
-    /* 93c */ s32 mUnk_93c;
-    /* 940 */ s32 mUnk_940;
-    /* 944 */ s32 mUnk_944;
-    /* 948 */ u32 mUnk_948;
-    /* 94c */ s32 mUnk_94c;
+    /* 930 */ s32 mSeqArcIndex;
+    /* 934 */ s32 mRotationXX;
+    /* 938 */ s32 mRotationXY;
+    /* 93c */ s32 mRotationYX;
+    /* 940 */ s32 mRotationYY;
+    /* 944 */ s32 mCycleStartFrame;
+    /* 948 */ u32 mHitDelayFrameCount;
+    /* 94c */ s32 mDamage;
 };

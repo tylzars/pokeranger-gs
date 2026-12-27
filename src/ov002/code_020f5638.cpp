@@ -19,55 +19,56 @@
 #include "main/code_02004398.h"
 #include "main/code_0205c000.h"
 
-s32 data_ov002_02123c90[7] = {0x1ee, 0x1f0, 0x1f1, 0x1ef, 0x1ec, 0x1ed, 0x1eb};
+s32 gTreasureEffectSeqArcs[7] = {0x1ee, 0x1f0, 0x1f1, 0x1ef, 0x1ec, 0x1ed, 0x1eb};
 
 CFieldTargetObjectTreasureEffect::CFieldTargetObjectTreasureEffect() {}
 
-void CFieldTargetObjectTreasureEffect::func_v2(s32 a1) {
-    s32 v1;
+void CFieldTargetObjectTreasureEffect::func_v2(s32 frames) {
+    BOOL isAnimDone;
 
-    CActor::func_v2(a1);
-    v1 = mAnimPlayer.mCommandPos == 0;
-    if (v1 == 0) {
+    CActor::func_v2(frames);
+    isAnimDone = mAnimPlayer.mCommandPos == NULL;
+    if (isAnimDone == FALSE) {
         return;
     }
     Disable();
 }
 
-s32 CFieldTargetObjectTreasureEffect::UpdateTargetObject(s32 a1) {
+s32 CFieldTargetObjectTreasureEffect::UpdateTargetObject(s32 frames) {
     return 0;
 }
 
-extern s32 data_ov002_02123c90[];
+extern s32 gTreasureEffectSeqArcs[];
 
-s32 CFieldTargetObjectTreasureEffect::TurnOn(s32 a1) {
-    CFieldContext *v1;
-    s32 v2;
+s32 CFieldTargetObjectTreasureEffect::TurnOn(s32 kind) {
+    CFieldContext *context;
+    s32 volume;
 
     Enable();
     RestartAnim();
-    func_v5(0x20 << a1, 0);
-    v1 = gFieldContext;
-    v2 = v1->ComputeDistanceVolume(GetPosition(), 0x30, 0x60, 0x260);
-    if (v2 > 0) {
-        gSoundManager.StartSeqArcWithVolume(data_ov002_02123c90[a1], v2);
+    func_v5(0x20 << kind, 0);
+    context = gFieldContext;
+    volume = context->ComputeDistanceVolume(GetPosition(), 0x30, 0x60, 0x260);
+    if (volume > 0) {
+        gSoundManager.StartSeqArcWithVolume(gTreasureEffectSeqArcs[kind], volume);
     }
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureEffect::TurnOff(s32 a1) {
+s32 CFieldTargetObjectTreasureEffect::TurnOff(s32 seqArcIndex) {
     return 0;
 }
 
-s32 CFieldTargetObjectTreasureEffect::ResetState(s32 a1) {
+s32 CFieldTargetObjectTreasureEffect::ResetState(s32 seqArcIndex) {
     return 0;
 }
 
-void CFieldTargetObjectTreasureEffect::UpdateFromCommuState(CFieldContext *a1, s32 a2, CCommuDataManager *a3) {}
+void CFieldTargetObjectTreasureEffect::UpdateFromCommuState(CFieldContext *context, s32 commuState,
+                                                            CCommuDataManager *commuData) {}
 
-void CFieldTargetObjectTreasureEffect::UpdateLocally(CFieldContext *a1, CCommuDataManager *a2) {}
+void CFieldTargetObjectTreasureEffect::UpdateLocally(CFieldContext *context, CCommuDataManager *commuData) {}
 
-s32 CFieldTargetObjectTreasureEffect::SetState(s32 a1, s32 a2) {
+s32 CFieldTargetObjectTreasureEffect::SetState(s32 newState, s32 seqArcIndex) {
     return 0;
 }
 

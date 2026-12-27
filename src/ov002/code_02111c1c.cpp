@@ -81,7 +81,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
         case 0:
             if (mUnk_10.mUnk_a8 == 1) {
                 gSoundManager.StartSeqArc(4);
-                mUnk_08->func_ov002_020f7764(0x7fca, -1);
+                mUnk_08->StartOutlineFlash(0x7fca, -1);
                 mUnk_bc = 1;
                 mUnk_2d8 = 0;
             } else {
@@ -304,7 +304,7 @@ void CCommuFieldTargetClearState::func_v0(s32 a1, void *a2) {
             mUnk_0c = (CFieldTargetObject *) a2;
             mUnk_2d4 = 0x801;
             func_ov002_021120e0();
-            mUnk_08->func_ov002_020f7764(0x21f, -1);
+            mUnk_08->StartOutlineFlash(0x21f, -1);
             mUnk_10.mUnk_70.mUnk_0c = 0;
             v1 = mUnk_10.mUnk_28;
             if (v1) {

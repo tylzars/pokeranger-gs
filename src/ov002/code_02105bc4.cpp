@@ -105,7 +105,7 @@ void CFieldActorManage::func_ov002_02105cac() {
             }
             if (v5 > 0 && (v6 = (CFieldNpc *) FindActor(v3->mClientActorId))) {
                 v6->mUnk_1d8.Show(v5);
-                v6->func_ov002_020f7fdc();
+                v6->UpdateIcon();
             }
         }
     }

@@ -30,8 +30,8 @@ public:
     virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
     virtual s32 SetState(s32 a1, s32 a2);
 
-    /* 924 */ s32 mUnk_924;
-    /* 928 */ s32 mUnk_928;
+    /* 924 */ s32 mWaitFrames;
+    /* 928 */ BOOL mIsDropped;
 };
 
 class CFieldTargetObjectFallVertical : private CFieldTargetObject {
@@ -47,10 +47,10 @@ public:
     virtual void UpdateFromCommuState(class CFieldContext *a1, s32 a2, class CCommuDataManager *a3);
     virtual s32 SetState(s32 a1, s32 a2);
 
-    /* 924 */ s32 mUnk_924;
-    /* 928 */ s32 mUnk_928;
-    /* 92c */ s32 mUnk_92c;
+    /* 924 */ s32 mDropTimer;
+    /* 928 */ s32 mRepeatTimer;
+    /* 92c */ BOOL mIsDropped;
     /* 930 */ u8 pad_930[0x4];
-    /* 934 */ struct Vec2 mUnk_934;
-    /* 93c */ s32 mUnk_93c;
+    /* 934 */ struct Vec2 mStartPosition;
+    /* 93c */ s32 mDropHeight;
 };

@@ -182,7 +182,7 @@ public:
     }
     void SetFacingToPoint(Vec2 *a1);
     void func_ov028_020db290();
-    s32 func_ov002_020f5544();
+    s32 FindClearingCommuPlayer();
 
     /* 004 */ u32 mEnabled : 1;
     /* 004 */ u32 mUsesAngleSnap : 1;

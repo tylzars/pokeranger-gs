@@ -6,4 +6,4 @@
 struct ActorDataAsyncLoad;
 class CFieldActor;
 
-void func_ov002_020f6224(struct ActorDataAsyncLoad *a0);
+void ResetActorDataLoader(struct ActorDataAsyncLoad *loader);
