@@ -731,7 +731,7 @@ void CMultiPlayPartnerSelectScene::func_ov026_020d597c() {
     }
     mUnk_2634 = 1;
     mUnk_2638 = v1;
-    ((Unkov026_020d7b70 *) &mUnk_25f4)->func_ov026_020d7b70();
+    mUnk_25f4.func_ov026_020d7b70();
 }
 
 void CMultiPlayPartnerSelectScene::func_ov026_020d5a04() {

@@ -341,6 +341,7 @@ public:
     s32 func_ov026_020d9694();
     void func_ov026_020d96c4();
     void func_ov026_020d96e4();
+    void func_ov026_020da128();
     void func_ov026_020d9714(s32 a1, s32 a2, s32 a3);
     void func_ov026_020d9e00();
     void func_ov026_020da188(s32 a1, s32 a2);

@@ -315,6 +315,8 @@ struct CMultiPlayPartnerInfo {
     CMultiPlayPartnerInfo();
     virtual ~CMultiPlayPartnerInfo();
     void func_ov026_020d70c8(s32 a1, s32 a2);
+    void func_ov026_020d7b70();
+    void func_ov026_020d7bb8(s32 a1);
     void func_ov026_020d7cb0(s32 a1, s32 a2, s32 a3);
     void func_ov026_020d67a0(class UnkStruct_02016094 *a1, s32 a2);
     void func_ov026_020d6ab8();

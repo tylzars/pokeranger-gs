@@ -617,6 +617,6 @@ void Unkov026_020d1cd4Z::func_ov026_020d1804() {
     func_ov026_020d1cd4(1);
 }
 
-s32 Unkov026_020d1884::func_ov026_020d1884() {
+s32 Unkov026_020d1cd4Z::func_ov026_020d1884() {
     return mUnk_20 != 0;
 }

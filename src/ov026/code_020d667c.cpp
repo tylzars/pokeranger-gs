@@ -291,15 +291,15 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
             mUnk_04->func_0201734c(1, 22, 157, mUnk_04->func_020174a8(1, 22));
         }
         func_ov026_020d7cb0(2, k, k);
-        void *l = data_020bd4c0.func_0205f578(e);
+        struct Unkov026_020d7d48 *l = data_020bd4c0.func_0205f578(e);
         struct Unk02042074 *m = data_020b7ca4.func_02042074(func_02041f84((u16) a2, 7));
-        s32 n = ((struct Unkov026_020d7d48 *) l)->func_ov026_020d7d48(k);
+        s32 n = l->func_ov026_020d7d48(k);
         s32 t = FX_Mul(n << 7, m->mUnk_04 << 4) >> 12;
         if (t < 0 || t >= 1000) {
             t = 999;
         }
         mUnk_30->func_ov026_020d08d0(t, 0);
-        s32 u = ((struct Unkov026_020d7d7c *) l)->func_ov026_020d7d7c(j) * 100 / 60;
+        s32 u = l->func_ov026_020d7d7c(j) * 100 / 60;
         if (u < 0 || u >= 1000) {
             u = 999;
         }
@@ -323,7 +323,7 @@ void CMultiPlayPartnerInfo::func_ov026_020d70c8(s32 a1, s32 a2) {
 void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) {
     Unk020bd32c *v1;
     s32 v2;
-    s32 v6;
+    struct Unkov026_020d7d48 *v6;
     struct Unk02042074 *v7;
     s32 v8;
     s32 v9;
@@ -360,16 +360,16 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
         mUnk_04->func_0201734c(1, 0x16, 0x9d, mUnk_04->func_020174a8(1, 0x16));
     }
     func_ov026_020d7cb0(2, v1->func_0205e138(v2), a4);
-    v6 = (s32) data_020bd4c0.func_0205f578(v2);
+    v6 = data_020bd4c0.func_0205f578(v2);
     v7 = data_020b7ca4.func_02042074(func_02041f84((u16) a1, 7));
-    v8 = ((struct Unkov026_020d7d48 *) v6)->func_ov026_020d7d48(a4);
+    v8 = v6->func_ov026_020d7d48(a4);
     v9 = v7->mUnk_04 << 4;
     v10 = FX_Mul(v8 << 7, v9) >> 0xc;
     if (v10 < 0 || v10 >= 0x3e8) {
         v10 = 0x3e7;
     }
     mUnk_30->func_ov026_020d08d0(v10, 0);
-    v11 = ((struct Unkov026_020d7d7c *) v6)->func_ov026_020d7d7c(a3) * 0x64;
+    v11 = v6->func_ov026_020d7d7c(a3) * 0x64;
     v12 = v11 / 0x3c;
     if (v12 < 0 || v12 >= 0x3e8) {
         v12 = 0x3e7;
@@ -377,13 +377,13 @@ void CMultiPlayPartnerInfo::func_ov026_020d787c(s32 a1, s32 a2, s32 a3, s32 a4) 
     mUnk_34->func_ov026_020d08d0(v12, 0);
 }
 
-void Unkov026_020d7b70::func_ov026_020d7b70() {
-    mUnk_04->func_02016fb8(1, 0xc, 0);
-    mUnk_04->func_02016fb8(1, 0xe, 0);
-    mUnk_04->func_02016fb8(1, 0x10, 0);
+void CMultiPlayPartnerInfo::func_ov026_020d7b70() {
+    (mUnk_04)->func_02016fb8(1, 0xc, 0);
+    (mUnk_04)->func_02016fb8(1, 0xe, 0);
+    (mUnk_04)->func_02016fb8(1, 0x10, 0);
 }
 
-void Unkov026_020d7bb8Z::func_ov026_020d7bb8(s32 a1) {
+void CMultiPlayPartnerInfo::func_ov026_020d7bb8(s32 a1) {
     s32 v1;
     class UnkStruct_02016094 *v2;
 
@@ -408,7 +408,7 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7c08() {
 
     v1 = data_020bd32c.func_0205e3b0();
     v2 = func_02062858(v1);
-    v3 = (struct Unkov026_020d7d48 *) data_020bd4c0.func_0205f578(v2);
+    v3 = data_020bd4c0.func_0205f578(v2);
     v4 = data_020b7ca4.func_02042074(func_02041f84((u16) v1, 7));
     v5 = v3->func_ov026_020d7d48(data_020bd32c.func_0205e138(v2)) << 7;
     v6 = v4->mUnk_04 << 4;
@@ -447,7 +447,7 @@ s32 Unkov026_020d7d48::func_ov026_020d7d48(s32 a1) {
     return a1 == 4 ? mUnk_0a : mUnk_0c;
 }
 
-s32 Unkov026_020d7d7c::func_ov026_020d7d7c(s32 a1) {
+s32 Unkov026_020d7d48::func_ov026_020d7d7c(s32 a1) {
     if (a1 == 1) {
         return mUnk_0e;
     }
@@ -467,7 +467,7 @@ s32 CMultiPlayPartnerInfo::func_ov026_020d7db0(s32 a1) {
 
     v1 = &data_ov026_020e6d70;
     for (v2 = 0; v2 < ((CCsv2BinData *) v1)->func_0202272c(); v2++) {
-        v3 = (struct Unkov026_020d7db0Z *) v1->func_ov026_020da454(v2);
+        v3 = v1->func_ov026_020da454(v2);
         if (v3->mUnk_00 == a1) {
             return v3->mUnk_06;
         }

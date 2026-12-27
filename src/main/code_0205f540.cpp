@@ -29,8 +29,8 @@ void UnkStruct_020bd4c0::func_0205f544(s32 a1) {
     data_020aa2d4->func_v0(this, a1, 0, 0);
 }
 
-void *UnkStruct_020bd4c0::func_0205f578(s32 a1) {
-    return mUnk_00.func_02022754(a1);
+struct Unkov026_020d7d48 *UnkStruct_020bd4c0::func_0205f578(s32 a1) {
+    return (struct Unkov026_020d7d48 *) mUnk_00.func_02022754(a1);
 }
 
 s32 UnkStruct_020bd4c0::func_0205f584(s32 a1) {
@@ -39,7 +39,7 @@ s32 UnkStruct_020bd4c0::func_0205f584(s32 a1) {
 
     v1 = -1;
     for (v2 = 0; v2 < mUnk_00.func_0202272c(); v2++) {
-        if (a1 == *(s32 *) func_0205f578(v2)) {
+        if (a1 == func_0205f578(v2)->mUnk_00) {
             v1 = v2;
             break;
         }

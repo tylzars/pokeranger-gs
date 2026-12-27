@@ -11,4 +11,3 @@ class CTripleDigitCounter;
 class CQuadrupleDigitCounter;
 class CQuintupleDigitCounter;
 struct Unkov026_020d1cd4Z;
-struct Unkov026_020d1884;

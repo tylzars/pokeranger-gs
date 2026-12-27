@@ -87,7 +87,6 @@ s32 func_ov026_020d023c(s32 a0);
 
 struct Unk01ff8050B;
 class CQuintupleDigitCounter;
-struct Unkov026_020d1884;
 struct Unkov026_020d1cd4Z;
 
 class CAnimatedDoubleDigitCounter : public CDoubleDigitCounter {
@@ -164,17 +163,12 @@ public:
     /* 30 */ s32 mUnk_30;
 };
 
-struct Unkov026_020d1884 {
-    s32 func_ov026_020d1884();
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ s32 mUnk_20;
-};
-
 struct Unkov026_020d1cd4Z {
     Unkov026_020d1cd4Z();
     ~Unkov026_020d1cd4Z();
     void func_ov026_020d1790(class CMultiPlayMenuScene *a1, class UnkStruct_02016094 *a2, s32 a3, s32 a4, s32 a5);
     void func_ov026_020d1804();
+    s32 func_ov026_020d1884();
     void func_ov026_020d1898();
     void func_ov026_020d1cd4(s32 a1);
     void func_ov026_020d1ce4(s32 a1);

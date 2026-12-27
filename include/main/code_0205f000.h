@@ -135,10 +135,40 @@ public:
     /* 00 */ CCsv2BinData mUnk_00;
 };
 
+// One partner's level table: an id and the values for each level.
+struct Unkov026_020d7d48 {
+    s32 func_ov026_020d7d48(s32 a1);
+    s32 func_ov026_020d7d7c(s32 a1);
+
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
+    /* 0c */ s16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u16 mUnk_14;
+    /* 16 */ u16 mUnk_16;
+    /* 18 */ u16 mUnk_18;
+    /* 1a */ u16 mUnk_1a;
+    /* 1c */ u16 mUnk_1c;
+    /* 1e */ u16 mUnk_1e;
+    /* 20 */ u16 mUnk_20;
+    /* 22 */ u16 mUnk_22;
+    /* 24 */ u16 mUnk_24;
+    /* 26 */ u16 mUnk_26;
+    /* 28 */ u16 mUnk_28;
+    /* 2a */ u16 mUnk_2a;
+    /* 2c */ u16 mUnk_2c;
+    /* 2e */ u16 mUnk_2e;
+};
+
 class UnkStruct_020bd4c0 {
 public:
     ~UnkStruct_020bd4c0() {}
-    void *func_0205f578(s32 a1);
+    struct Unkov026_020d7d48 *func_0205f578(s32 a1);
     void func_0205f544(s32 a1);
     s32 func_0205f584(s32 a1);
     void func_0205f540();
