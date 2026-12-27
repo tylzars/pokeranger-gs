@@ -128,33 +128,21 @@ void LinkIndicationCallback(WirelessMessage *message) {
     ResetLinkOnError();
 }
 
-struct Unkov027_020d8ca4 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-};
-
-void LinkSetDataCallback(Unkov027_020d8ca4 *message) {
+void LinkSetDataCallback(WirelessMessage *message) {
     s32 resultCode;
 
-    NopLinkState(message->mUnk_08);
-    resultCode = message->mUnk_02;
+    NopLinkState(message->mReplyState);
+    resultCode = message->mResultCode;
     if (resultCode == 0) {
         return;
     }
     NopLinkError(resultCode);
 }
 
-struct Unkov027_020d8cc8 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-};
-
-void EnableLinkCallback(Unkov027_020d8cc8 *message) {
+void EnableLinkCallback(WirelessMessage *message) {
     s32 resultCode;
 
-    resultCode = message->mUnk_02;
+    resultCode = message->mResultCode;
     if (resultCode == 0) {
         SetWirelessState(LINK_STATE_ENABLED);
         if (DWCi_GetConnectionAID() == LINK_STATE_ENDED) {
@@ -173,10 +161,10 @@ void EnableLinkCallback(Unkov027_020d8cc8 *message) {
     RequestLinkDisable();
 }
 
-void DisableLinkCallback(Unkov027_020d8cc8 *message) {
+void DisableLinkCallback(WirelessMessage *message) {
     s32 resultCode;
 
-    resultCode = message->mUnk_02;
+    resultCode = message->mResultCode;
     if (resultCode == 0) {
         if (DWCi_GetConnectionAID() == LINK_STATE_ENDED) {
             WM_Finish();
@@ -192,29 +180,21 @@ void DisableLinkCallback(Unkov027_020d8cc8 *message) {
     OS_Terminate();
 }
 
-struct Unkov027_020d8d78 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-};
-
-void MeasureLinkChannelCallback(Unkov027_020d8d78 *message) {
+void MeasureLinkChannelCallback(WirelessMessage *message) {
     s32 resultCode;
     struct LinkParentWork *work;
     s32 busyRatio;
     s32 lowestRatio;
     s32 channel;
 
-    resultCode = message->mUnk_02;
+    resultCode = message->mResultCode;
     if (resultCode == 0) {
         work = GetChildTable();
-        busyRatio = message->mUnk_0a;
+        busyRatio = message->mBusyRatio;
         lowestRatio = work->mLowestBusyRatio;
         if (lowestRatio > busyRatio) {
             work->mLowestBusyRatio = busyRatio;
-            work->mBestChannel = message->mUnk_08;
+            work->mBestChannel = message->mReplyState;
         }
         channel = TakeNextLinkChannel();
         if (channel != 0) {
@@ -239,10 +219,10 @@ void MeasureLinkChannelCallback(Unkov027_020d8d78 *message) {
     ResetLinkOnError();
 }
 
-void LinkParentParameterCallback(Unkov027_020d8cc8 *message) {
+void LinkParentParameterCallback(WirelessMessage *message) {
     s32 resultCode;
 
-    resultCode = message->mUnk_02;
+    resultCode = message->mResultCode;
     if (resultCode == 0) {
         if (ResetLinkIfEndRequested() != FALSE) {
             return;
@@ -279,14 +259,14 @@ struct MacAddressHead {
     u16 mValue;
 };
 
-static inline struct MacAddressTail StartLinkParentCallback_inline(u8 *macAddress) {
+static inline struct MacAddressTail GetMacAddressTail(u8 *macAddress) {
     struct MacAddressTail tail;
 
     tail.mValue = ReadMacAddressTail(macAddress);
     return tail;
 }
 
-static inline struct MacAddressHead StartLinkParentCallback_inline2(u8 *macAddress) {
+static inline struct MacAddressHead GetMacAddressHead(u8 *macAddress) {
     struct MacAddressHead head;
 
     head.mValue = ReadMacAddressHead(macAddress);
@@ -339,8 +319,8 @@ void StartLinkParentCallback(Unkov027_020d8e40 *message) {
                     return;
                 }
                 members = GetChildTable()->mMembers;
-                tail = StartLinkParentCallback_inline(message->mUnk_0a);
-                head = StartLinkParentCallback_inline2(message->mUnk_0a);
+                tail = GetMacAddressTail(message->mUnk_0a);
+                head = GetMacAddressHead(message->mUnk_0a);
                 for (i = 0; i < 1; i++) {
                     memberTail = (enum func_ov027_020d8e40_inline3_enum) members[i].mMacAddressTail;
                     if (memberTail == tail.mValue) {
@@ -367,41 +347,23 @@ void StartLinkParentCallback(Unkov027_020d8e40 *message) {
     ResetLinkOnError();
 }
 
-struct Unkov027_020d9030A {
-    s32 mUnk_00;
-};
-
-static inline struct Unkov027_020d9030A AddFoundParent_inline(u8 *macAddress) {
-    struct Unkov027_020d9030A tail;
-
-    tail.mUnk_00 = ReadMacAddressTail(macAddress);
-    return tail;
-}
-
-static inline struct MacAddressHead AddFoundParent_inline2(u8 *macAddress) {
-    struct MacAddressHead head;
-
-    head.mValue = ReadMacAddressHead(macAddress);
-    return head;
-}
-
 BOOL AddFoundParent(WirelessMessage *message, LinkBssDesc *bssDesc) {
     struct LinkChildWork *work;
-    struct Unkov027_020d9030A tail;
+    struct MacAddressTail tail;
     struct MacAddressHead head;
     s32 i;
     struct FoundParent *parent;
 
     work = GetParentTable();
-    tail = AddFoundParent_inline(bssDesc->mBssid);
-    head = AddFoundParent_inline2(bssDesc->mBssid);
+    tail = GetMacAddressTail(bssDesc->mBssid);
+    head = GetMacAddressHead(bssDesc->mBssid);
     for (i = 0; i < 1; i++) {
         parent = &work->mParents[i];
-        if (parent->mMacAddressTail == tail.mUnk_00 && parent->mMacAddressHead == head.mValue) {
+        if (parent->mMacAddressTail == tail.mValue && parent->mMacAddressHead == head.mValue) {
             return TRUE;
         }
         if (work->mParents[i].mMacAddressTail == 0) {
-            work->mParents[i].mMacAddressTail = tail.mUnk_00;
+            work->mParents[i].mMacAddressTail = tail.mValue;
             work->mParents[i].mFirstWords = bssDesc->mFirstWords;
             work->mParents[i].mSecondWords = bssDesc->mSecondWords;
             work->mParents[i].mMacAddressHead = head.mValue;
@@ -506,10 +468,10 @@ void StartLinkScanCallback(WirelessMessage *callbackArg) {
     ResetLinkOnError();
 }
 
-void EndLinkScanCallback(Unkov027_020d8cc8 *message) {
+void EndLinkScanCallback(WirelessMessage *message) {
     s32 resultCode;
 
-    resultCode = message->mUnk_02;
+    resultCode = message->mResultCode;
     if (resultCode == 0) {
         SetWirelessState(LINK_STATE_SCAN_ENDED);
         if (ResetLinkIfEndRequested() != FALSE) {
@@ -532,11 +494,7 @@ void EndLinkScanCallback(Unkov027_020d8cc8 *message) {
     ResetLinkOnError();
 }
 
-struct Unkov027_020d93cc;
-
-void ConnectLinkCallback(Unkov027_020d93cc *callbackArg) {
-    WirelessMessage *message = (WirelessMessage *) callbackArg;
-
+void ConnectLinkCallback(WirelessMessage *message) {
     NopLinkState(message->mReplyState);
     if (message->mResultCode == 0) {
         SetWirelessState(LINK_STATE_CONNECT_STARTED);

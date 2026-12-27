@@ -585,18 +585,12 @@ s32 RangerNetWireless::GetPeerNumber() {
     return mPeerNumber;
 }
 
-struct Unkov027_020d7534V {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 *mUnk_04;
-    /* 08 */ void *mUnk_08;
-};
-
 // nothing reads it
 extern const s32 data_ov027_020e9fc8;
 const s32 data_ov027_020e9fc8 = 1;
 
-extern const struct Unkov027_020d7534V gRangerNetLinkParams;
-const struct Unkov027_020d7534V gRangerNetLinkParams = {1376534, 0, 0};
+extern const struct LinkParams gRangerNetLinkParams;
+const struct LinkParams gRangerNetLinkParams = {{0x16, 1, 0, 0x15}, NULL, NULL};
 
 void RangerNetWireless::InitLink() {
     u16 digits[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -616,10 +610,10 @@ void RangerNetWireless::InitLink() {
         digits[i + 5] = high % 10 + 0xa2;
         high /= 10;
     }
-    struct Unkov027_020d7534V params = gRangerNetLinkParams;
-    params.mUnk_04 = digits;
-    params.mUnk_08 = name;
-    InitWirelessLink((struct LinkParams *) &params, mLinkWork);
+    struct LinkParams params = gRangerNetLinkParams;
+    params.mSecondWords = digits;
+    params.mFirstWords = (u16 *) name;
+    InitWirelessLink(&params, mLinkWork);
 }
 
 void SplitNumberPair(u32 number, s32 *low, s32 *high) {
