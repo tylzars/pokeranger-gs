@@ -220,7 +220,7 @@ void CSkyCaptureContext::InitManagers() {
     v1 = new CSkyCapturePlayer;
     gCapturePlayerManage->SetPlayer(0, v1);
     gCapturePokemonManage = &gCapturePokemonManageObject;
-    gCapturePokemonSkillManage = &data_ov003_021222c0;
+    gCapturePokemonSkillManage = &gCapturePokemonSkillManageObject;
     gCaptureCommandManage = &gCaptureCommandManageObject;
     mIsCommu = FALSE;
     gCurrentCaptureContext = this;

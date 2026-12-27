@@ -44,7 +44,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
     s32 i;
     s32 j;
     s32 d;
-    struct Unkov003_020f8eacT *a;
+    struct CaptureCommuNotice *a;
 
     mUnk_08++;
     a = a1->mCommuNotice;
@@ -54,7 +54,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
     switch (mUnk_0c) {
         case 0:
             if (mUnk_1c == NULL) {
-                mUnk_20 = a->func_ov003_020f928c();
+                mUnk_20 = a->GetIconCount();
                 mUnk_1c = new Unkov003_020fd260[mUnk_20];
             }
             for (i = 0; i < mUnk_20; i++) {
@@ -65,7 +65,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
                 b.mY = 0x58000;
                 c.mX = (i * 40 + 0x58) << 12;
                 c.mY = 0x58000;
-                func_ov003_020fd260(&mUnk_1c[i], a, i, a->func_ov003_020f9294(i), b, c);
+                func_ov003_020fd260(&mUnk_1c[i], a, i, a->GetIconCell(i), b, c);
             }
             mUnk_10 = 0;
             mUnk_14 = 0;
@@ -109,7 +109,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
             }
             break;
         case 4:
-            d = a->func_ov003_020f9330();
+            d = a->TakeNewPlayers();
 
             if (d != 0) {
                 for (j = 0; j < 4; j++) {
@@ -156,13 +156,13 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
 }
 
 s32 CCaptureIntrusionState::UpdateAfterVBlank() {
-    gCurrentCaptureContext->mCommuNotice->func_ov003_020f91e0();
+    gCurrentCaptureContext->mCommuNotice->ArrangeBoxes();
 }
 
 void CCaptureIntrusionState::Draw() {
     s32 v1;
 
-    gCurrentCaptureContext->mCommuNotice->func_ov003_020f91dc();
+    gCurrentCaptureContext->mCommuNotice->NopDraw();
     for (s32 i = 0; i < mUnk_20; i++) {
         mUnk_1c[i].func_ov003_020fd454();
     }
@@ -175,7 +175,7 @@ Unkov003_020fd260::Unkov003_020fd260() {
     mUnk_2c = -1;
 }
 
-void func_ov003_020fd260(Unkov003_020fd260 *a0, Unkov003_020f8eacT *a1, s32 a2, CG2DCell *a3, Vec2 a4, Vec2 a5) {
+void func_ov003_020fd260(Unkov003_020fd260 *a0, CaptureCommuNotice *a1, s32 a2, CG2DCell *a3, Vec2 a4, Vec2 a5) {
     a0->mUnk_04 = a1;
     a0->mUnk_08 = a2;
     a0->mUnk_0c = a3;
@@ -251,7 +251,7 @@ void func_ov003_020fd36c(Unkov003_020fd260 *a0) {
     if (v1 >= 0xa) {
         a0->mUnk_20 = a0->mUnk_18;
         a0->mUnk_24 = a0->mUnk_1c;
-        a0->mUnk_04->func_ov003_020f92a4(a0->mUnk_08, a0->mUnk_2c);
+        a0->mUnk_04->PrintPlayerMessage(a0->mUnk_08, a0->mUnk_2c);
         func_ov003_020fd494(a0, 2);
         return;
     }

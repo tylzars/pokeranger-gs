@@ -97,7 +97,7 @@ void CCaptureScene::LoadResource() {
     LoadResourceBase();
 }
 
-extern CCaptureBeforeState data_ov003_02122498;
+extern CCaptureBeforeState gCaptureBeforeState;
 extern CCaptureNormalState data_ov003_0212250c;
 extern CCaptureWinState data_ov003_02122518;
 extern CCaptureLoseState data_ov003_02122524;
@@ -123,7 +123,7 @@ void CCaptureScene::LoadResourceBase() {
     context = gCaptureContext;
     if (context->mIsCommu == FALSE) {
         if ((context->mScriptedMode & 1) == 0) {
-            mUnk_14 = &data_ov003_02122498;
+            mUnk_14 = &gCaptureBeforeState;
             mUnk_14->Init(gCaptureContext);
             beforeContext = gCaptureContext;
             beforeContext->mPrevState = beforeContext->mState;
@@ -214,7 +214,7 @@ void CCaptureScene::ChangeState() {
     nextState = NULL;
     switch (stateId) {
         case CAPTURE_STATE_BEFORE:
-            nextState = &data_ov003_02122498;
+            nextState = &gCaptureBeforeState;
             break;
         case CAPTURE_STATE_NORMAL:
             nextState = &data_ov003_0212250c;

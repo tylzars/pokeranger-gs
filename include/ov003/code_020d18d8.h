@@ -82,12 +82,12 @@ struct CapturePokemonSkillManage {
     void ClearSkillSets();
     void Update(s32 a1);
     void Draw();
-    struct Unkov003_020f7d70 *AllocSkillSet();
+    struct CapturePokemonSkillSet *AllocSkillSet();
     class CCapturePokemonSkill *AllocSkill();
     void FreeSkill(class CPokemonSkill *a1);
     void StopSkills();
 
-    /* 000 */ struct Unkov003_020f7d70 mSkillSets[8];
+    /* 000 */ struct CapturePokemonSkillSet mSkillSets[CAPTURE_SKILL_SET_COUNT];
     /* 1c0 */ class CCapturePokemonSkill *mSkills;
     /* 1c4 */ s32 mUsedSkillMask;
     /* 1c8 */ u8 mSkillCount;
@@ -208,7 +208,7 @@ struct Unkov003_020d32dcZ {
 
 extern CCaptureBG gCaptureBG;
 extern class CCaptureCommandManage gCaptureCommandManageObject;
-extern struct CapturePokemonSkillManage data_ov003_021222c0;
+extern struct CapturePokemonSkillManage gCapturePokemonSkillManageObject;
 
 void LoadPlayer(void *context, s32 playerIndex);
 

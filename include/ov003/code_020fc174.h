@@ -9,7 +9,7 @@ struct CapturePokemonParam;
 class CCaptureCheckReleaseState;
 struct CG2DCell;
 class CCaptureContext;
-struct Unkov003_020f8eacT;
+struct CaptureCommuNotice;
 struct Unkov003_020fd260;
 
 class CCaptureCheckReleaseState : public CCaptureState {
@@ -68,7 +68,7 @@ struct Unkov003_020fd260 {
     Unkov003_020fd260();
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov003_020f8eacT *mUnk_04;
+    /* 04 */ struct CaptureCommuNotice *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ struct CG2DCell *mUnk_0c;
     /* 10 */ s32 mUnk_10;

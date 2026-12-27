@@ -6,6 +6,6 @@
 #include "ov003/code_020d0c58.h"
 
 class CCapturePokemon;
-struct Unkov003_020f7d70;
+struct CapturePokemonSkillSet;
 
 extern struct CaptureBuffers gCaptureBuffers;

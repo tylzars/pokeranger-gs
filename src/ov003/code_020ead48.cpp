@@ -50,8 +50,8 @@ void CapturePartyAssist::Enter(struct CapturePartyAssistManage *assistManage, s3
     mAngle = angle;
     mActor.SetPositionXY(mX, mY);
     mActor.SetFacingAngle(mAngle);
-    mActor.func_ov003_020f8dd4(0, 0);
-    mActor.mUnk_1e0 = 1;
+    mActor.UpdateHitCircle(0, 0);
+    mActor.mIsHittable = TRUE;
     StartAct();
 }
 

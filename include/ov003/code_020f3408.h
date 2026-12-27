@@ -4,7 +4,7 @@
 #include "main/code_02012314.h"
 #include "main/code_0206149c.h"
 struct HitSegment;
-struct Unkov003_020e16d0V;
+struct CaptureHitCircle;
 
 class CCapturePokemon;
 struct CaptureParentPokemon;
@@ -44,7 +44,7 @@ public:
     BOOL HasPokemonLeft();
     BOOL IsAnyGuarding();
     s32 CountPokemonLeft();
-    s32 GetCircleHitBits(Unkov003_020e16d0V *a1);
+    s32 GetCircleHitBits(CaptureHitCircle *a1);
     s32 GetSegmentHitBits(Vec2 *a1, HitSegment *a2, s32 a3);
     s32 GetEffectivenessBits(s32 a1);
     void RemoveAllPokemon();

@@ -946,7 +946,7 @@ void CCapturePokemon::StartHeightChange(s32 height, s32 frames) {
 }
 
 void CCapturePokemon::StartSpecialAction(u8 specialKind) {
-    Unkov003_020f7d70 *skillSet;
+    CapturePokemonSkillSet *skillSet;
     CPokemonSkill *skill;
     s32 endedKind;
 
@@ -958,7 +958,7 @@ void CCapturePokemon::StartSpecialAction(u8 specialKind) {
     switch (specialKind) {
         case 0:
             skillSet = mSkillSet;
-            skill = skillSet ? skillSet->mUnk_18[3] : NULL;
+            skill = skillSet ? skillSet->mSlotSkills[3] : NULL;
             skill->Stop();
             endedKind = mSpecialKind;
             switch (endedKind) {
@@ -1051,9 +1051,9 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                     }
                     kind = mActionArg;
                     mSpecialKind = kind;
-                    skill = mSkillSet ? mSkillSet->mUnk_18[3] : NULL;
+                    skill = mSkillSet ? mSkillSet->mSlotSkills[3] : NULL;
                     skill->mFollowPointKind = 1;
-                    (mSkillSet ? mSkillSet->mUnk_18[3] : NULL)
+                    (mSkillSet ? mSkillSet->mSlotSkills[3] : NULL)
                         ->StartWithOrbitEffect(this, 0, 0, 0x800, 0x1000, 0, 0, 0);
                     mActionStep = 2;
                     mActionTimer = 0xa;
@@ -1140,7 +1140,7 @@ void CCapturePokemon::UpdateSpecialWarp(s32 frames) {
     s32 shrinkFrames;
 
     zero = 0;
-    mUnk_1e0 = zero;
+    mIsHittable = zero;
     step = mActionStep;
     switch (step) {
         case 0:
@@ -1179,7 +1179,7 @@ void CCapturePokemon::UpdateSpecialWarp(s32 frames) {
             }
             if (mAnimPlayer.mLooped != FALSE || (mAnimPlayer.mCommandPos == NULL ? 1 : 0)) {
                 mActionTimer = 0;
-                mUnk_1e0 = 1;
+                mIsHittable = TRUE;
             } else {
                 mActionTimer = mActionTimer + 1;
                 return;
@@ -1209,9 +1209,9 @@ void CCapturePokemon::LaunchHitEffect(s32 x, s32 y) {
 
     position.mX = x;
     position.mY = y;
-    skill = mSkillSet ? mSkillSet->mUnk_18[2] : NULL;
+    skill = mSkillSet ? mSkillSet->mSlotSkills[2] : NULL;
     skill->mIsRunning = TRUE;
-    (mSkillSet ? mSkillSet->mUnk_18[2] : NULL)->LaunchEffectAt(&position);
+    (mSkillSet ? mSkillSet->mSlotSkills[2] : NULL)->LaunchEffectAt(&position);
 }
 
 BOOL CCapturePokemon::HasHitEffect() {
@@ -1273,7 +1273,7 @@ void CCapturePokemon::ApplyDataChange() {
     CapturePokemonParam *param;
     s32 i;
     UnkStruct_020edb9cD *skillSlot;
-    Unkov003_020f7d70 *skillSet;
+    CapturePokemonSkillSet *skillSet;
     s32 changeId;
 
     mChangeRequestFlags = 0;
@@ -1284,10 +1284,10 @@ void CCapturePokemon::ApplyDataChange() {
     if (IsCaptureHost() != 0) {
         mScriptRunners->Reset();
     }
-    mScriptManage.func_ov003_020f7c28();
+    mScriptManage.UnloadScripts();
     skillSet = mSkillSet;
     if (skillSet != NULL) {
-        skillSet->func_ov003_020f7fe8();
+        skillSet->DeleteSkillFiles();
     }
     gCaptureActorDataManage.DeleteData(mData);
     SetData(NULL, NULL);
@@ -1304,7 +1304,7 @@ void CCapturePokemon::ApplyDataChange() {
     mPokeParam = gPokeParamTable.GetEntry(changeId);
     SetCaptureParam(param);
     LoadBufferedResources();
-    mUnk_1e0 = 1;
+    mIsHittable = TRUE;
     mSetupStep = 0;
 }
 
@@ -1325,9 +1325,9 @@ void CCapturePokemon::SetCaptureParam(CapturePokemonParam *param) {
     }
     s32 diameter = param->mHitDiameter;
     UnusedPair firstPair;
-    mUnk_1d4.mX = 0;
-    mUnk_1d4.mY = 0;
-    mUnk_1d4.mUnk_08 = diameter >> 1 << 0xc;
+    mHitCircle.mX = 0;
+    mHitCircle.mY = 0;
+    mHitCircle.mRadius = diameter >> 1 << 0xc;
     UnusedPair secondPair;
     mHeightMotion.mBaseHeight = mCaptureParam->mBaseHeight << 0xc;
     UnkStruct_020edb9cD *skillSlot = mSkillSlots;
@@ -1346,18 +1346,18 @@ void CCapturePokemon::SetCaptureParam(CapturePokemonParam *param) {
                 skillSlot->mUnk_09 = 0;
             }
             if (mSkillSet) {
-                mSkillSet->func_ov003_020f7efc(i, skillSlot->mUnk_00, 0);
-                mSkillSet->mUnk_0c[i] = skillSlot->mUnk_02;
+                mSkillSet->SetSkill(i, skillSlot->mUnk_00, FALSE);
+                mSkillSet->mSkillDamage[i] = skillSlot->mUnk_02;
             }
         }
     }
     switch (mGuardState) {
         case 0:
         case 1:
-            mScriptNumber = func_ov003_020f79d8(mCaptureParam->mScriptNumber);
+            mScriptNumber = GetCapturePokemonScriptFileId(mCaptureParam->mScriptNumber);
             break;
         case 2:
-            mScriptNumber = func_ov003_020f79d8(mCaptureParam->mAltScriptNumber);
+            mScriptNumber = GetCapturePokemonScriptFileId(mCaptureParam->mAltScriptNumber);
             break;
     }
 }
@@ -1374,10 +1374,10 @@ void CCapturePokemon::LoadBufferedResources() {
         }
     }
     RequestPokemonActorData(mCaptureParam->mActorNumber + 0x6b7);
-    mScriptManage.func_ov003_020f7b88(0, mScriptNumber);
+    mScriptManage.LoadScript(0, mScriptNumber);
     for (s32 j = 0; j < 4; j++) {
         if (mCaptureParam->mSkillIds[j] != 0) {
-            LoadCaptureSkillVram(&gCaptureBuffers.mPokemonSkillVram[j], mSkillSet->mUnk_18[j]);
+            LoadCaptureSkillVram(&gCaptureBuffers.mPokemonSkillVram[j], mSkillSet->mSlotSkills[j]);
         }
     }
 }
@@ -1411,7 +1411,7 @@ void CCapturePokemon::UpdateDataChange(s32 frames) {
             break;
         case 1:
             if (mActionTimer == 1) {
-                mUnk_1e0 = 0;
+                mIsHittable = FALSE;
             }
             if (mActionTimer != 0) {
                 return;
@@ -1446,7 +1446,7 @@ void CCapturePokemon::StartBgChange(u16 changeId) {
     self->SetAnim(self->mChangeAnim->mFirstAnim, 1);
     self->SetFacingAngle(0x6000);
     self->mMover.StartMoveByFrames_inline();
-    self->mUnk_1e0 = 0;
+    self->mIsHittable = FALSE;
     self->RefreshForNewAction(1);
 }
 

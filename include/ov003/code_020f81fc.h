@@ -13,63 +13,66 @@ class CCapturePichuSupport;
 class CCaptureActorDataManage;
 struct CapturedEffect;
 struct CPokemonSkillScriptManage;
-struct Unkov003_020f7d70;
+struct CapturePokemonSkillSet;
 struct Unkov003_020f8770;
-struct Unkov003_020f8eacT;
-struct Unkov003_020f8eacU;
-struct Unkov003_020f8eacV;
-struct Unkov003_020f8eacW;
-struct Unkov003_020f8eacX;
-struct Unkov003_0211c0b4;
+struct CaptureCommuNotice;
+struct NoticeOamCountView;
+struct NoticeOamCount;
+struct NoticeTextBoxView;
+struct NoticeTextBoxSize;
+struct CapturePokemonExtraSkill;
 struct CapturePokemonSkillManage;
 
-struct Unkov003_020f8eacT {
-    Unkov003_020f8eacT();
-    ~Unkov003_020f8eacT();
-    void func_ov003_020f8eac();
-    void func_ov003_020f91ac(s32 a1);
-    void func_ov003_020f91dc();
-    void func_ov003_020f91e0();
-    struct Unkov003_020f8eacT *func_ov003_020f9210();
-    void func_ov003_020f9224(s32 a1, s32 a2);
-    void func_ov003_020f9254();
-    s32 func_ov003_020f928c();
-    struct CG2DCell *func_ov003_020f9294(s32 a1);
-    void func_ov003_020f92a4(s32 a1, s32 a2);
-    s32 func_ov003_020f9330();
-    /* 000 */ ObjFiles mUnk_00;
-    /* 078 */ CG2DCell mUnk_78[3];
-    /* 210 */ COBJText mUnk_210;
-    /* 258 */ u8 mUnk_258;
-    /* 259 */ u8 mUnk_259;
-    /* 25a */ u8 mUnk_25a;
+// the screen with the names of the players who join a wireless capture
+struct CaptureCommuNotice {
+    CaptureCommuNotice();
+    ~CaptureCommuNotice();
+    void Init();
+    void Update(s32 a1);
+    void NopDraw();
+    void ArrangeBoxes();
+    struct CaptureCommuNotice *Reset();
+    void AddPlayers(s32 a1, s32 a2);
+    void ClearNames();
+    s32 GetIconCount();
+    struct CG2DCell *GetIconCell(s32 a1);
+    void PrintPlayerMessage(s32 a1, s32 a2);
+    s32 TakeNewPlayers();
+    /* 000 */ ObjFiles mObjFiles;
+    /* 078 */ CG2DCell mIconCells[3];
+    /* 210 */ COBJText mText;
+    /* 258 */ u8 mUnused258;
+    /* 259 */ u8 mAddedPlayerBits;
+    /* 25a */ u8 mNewPlayerBits;
 };
 
-struct Unkov003_020f8eacV {
-    /* 0 */ s32 mUnk_00;
+struct NoticeOamCount {
+    /* 0 */ s32 mOamCount;
     /* 4 */ s32 pad_04[7];
 };
 
-struct Unkov003_020f8eacU {
+struct NoticeOamCountView {
     /* 0 */ s32 pad_00[3];
-    /* c */ struct Unkov003_020f8eacV mUnk_0c[1];
+    /* c */ struct NoticeOamCount mCounts[1];
 };
 
-struct Unkov003_020f8eacX {
+struct NoticeTextBoxSize {
     /* 00 */ s32 pad_00[12];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 30 */ s32 mWidth;
+    /* 34 */ s32 mHeight;
     /* 38 */ s32 pad_38[1];
 };
 
-struct Unkov003_020f8eacW {
-    /* 0 */ struct Unkov003_020f8eacX mUnk_00[1];
+struct NoticeTextBoxView {
+    /* 0 */ struct NoticeTextBoxSize mBoxes[1];
 };
 
-struct Unkov003_0211c0b4 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ struct UnkStruct_020edb9cD mUnk_04;
+// mPokemonId of the row that ends gCapturePokemonExtraSkills
+#define CAPTURE_EXTRA_SKILL_END 0xffff
+struct CapturePokemonExtraSkill {
+    /* 0 */ u16 mPokemonId;
+    /* 2 */ u16 mSkillSlot;
+    /* 4 */ struct UnkStruct_020edb9cD mSlotData;
 };
 
-extern struct Unkov003_0211c0b4 data_ov003_0211c0b4[10];
+extern struct CapturePokemonExtraSkill gCapturePokemonExtraSkills[10];

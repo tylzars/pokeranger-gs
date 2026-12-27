@@ -14,5 +14,5 @@ struct CapturePokemonEntry;
 typedef s32 (*FN)(...);
 
 struct Vec2;
-struct Unkov003_020e16d0V;
+struct CaptureHitCircle;
 struct HitSegment;

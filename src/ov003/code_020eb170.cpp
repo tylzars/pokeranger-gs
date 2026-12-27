@@ -68,7 +68,7 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                 continue;
             }
             if (effect->mMotionKind != EFFECT_MOTION_RAY) {
-                Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &effect->mHitX;
+                CaptureHitCircle pos = *(CaptureHitCircle *) &effect->mHitX;
                 hitMask = pokemonManage->GetCircleHitBits(&pos);
                 if (hitMask == 0) {
                     continue;
@@ -80,7 +80,7 @@ BOOL CapturePartyAssist::CheckSkillHits() {
                 }
                 for (s32 j = 0; j < 8; j++) {
                     if (((u32) hitMask & (1 << j)) != 0) {
-                        if (pos.mUnk_08 <= 0x8000) {
+                        if (pos.mRadius <= 0x8000) {
                             mPlayer->mAssistManage->AddHitEffect(&pos);
                         } else {
                             CCaptureActor *pokemonPos = CheckSkillHits_inline((s32) pokemonManage, j);
@@ -177,7 +177,7 @@ BOOL CapturePartyAssist::CheckHitsTaken() {
     CCapturePokemonManage *pokemonManage;
     CCapturePokemon *pokemon;
     s32 slot;
-    Unkov003_020f7d70 *skillSet;
+    CapturePokemonSkillSet *skillSet;
     CPokemonSkill *skill;
     BOOL isRunning;
     s32 i;
@@ -215,7 +215,7 @@ BOOL CapturePartyAssist::CheckHitsTaken() {
             if (!skillSet) {
                 skill = NULL;
             } else {
-                skill = skillSet->mUnk_18[slot];
+                skill = skillSet->mSlotSkills[slot];
             }
             if (skill) {
                 isRunning = skill->mIsRunning;
@@ -229,10 +229,10 @@ BOOL CapturePartyAssist::CheckHitsTaken() {
                         }
                         if (effect->func_02053858_inline() && effect->IsHitActive(0) != FALSE) {
                             if (effect->mMotionKind != EFFECT_MOTION_RAY) {
-                                Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &effect->mHitX;
-                                if (pos.mUnk_08 != 0) {
+                                CaptureHitCircle pos = *(CaptureHitCircle *) &effect->mHitX;
+                                if (pos.mRadius != 0) {
                                     assistActor = &mActor;
-                                    if (assistActor->func_v22(&pos) != 0) {
+                                    if (assistActor->IsHitByCircle(&pos) != FALSE) {
                                         mHitBlockTimer = 0x1e;
                                         return dec_b4f4(this);
                                     }
@@ -242,8 +242,8 @@ BOOL CapturePartyAssist::CheckHitsTaken() {
                                 struct UnkS32x3 circle;
                                 *&segment = *(struct Quad_b4f4 *) &effect->mRayStart;
                                 radius = effect->GetMainHitRadius();
-                                set_xy_b4f4(&circle, mActor.mUnk_1d4.mX, mActor.mUnk_1d4.mY);
-                                circle.mUnk_08 = mActor.mUnk_1d4.mUnk_08 + radius;
+                                set_xy_b4f4(&circle, mActor.mHitCircle.mX, mActor.mHitCircle.mY);
+                                circle.mUnk_08 = mActor.mHitCircle.mRadius + radius;
                                 if (DoesCircleOverlapSegment(&segment, &circle) != FALSE) {
                                     mHitBlockTimer = 0x1e;
                                     return dec_b4f4(this);

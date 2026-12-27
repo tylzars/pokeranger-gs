@@ -2,17 +2,17 @@
 
 #include "types.h"
 
-struct Unkov003_020f7ae0;
+struct CapturePokemonScriptSlot;
 
 class CCapturePokemonScriptManage {
 public:
     CCapturePokemonScriptManage();
     virtual ~CCapturePokemonScriptManage();
-    struct ScriptBlock *func_ov003_020f7ca8(s32 a1);
-    s32 func_ov003_020f7ae0();
-    void func_ov003_020f7a48();
-    s32 func_ov003_020f7b88(s32 a1, s32 a2);
-    s32 func_ov003_020f7c28();
+    struct ScriptBlock *GetScriptBlock(s32 a1);
+    BOOL Release();
+    void Init();
+    BOOL LoadScript(s32 a1, s32 a2);
+    BOOL UnloadScripts();
 
-    /* 4 */ struct Unkov003_020f7ae0 *mUnk_04;
+    /* 4 */ struct CapturePokemonScriptSlot *mSlots;
 };

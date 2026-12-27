@@ -85,11 +85,11 @@ void CCapturePichuSupport::Init() {
 
     pokeParam = gPokeParamTable.GetEntry(0x6b);
     mPokeParam = pokeParam;
-    mUnk_1d4.mUnk_08 = pokeParam->mBodyWidth >> 1 << 0xc;
+    mHitCircle.mRadius = pokeParam->mBodyWidth >> 1 << 0xc;
     SetFacingMode(1, NULL);
-    mUnk_1e0 = 0;
+    mIsHittable = FALSE;
     param = mPokeParam;
-    func_ov003_020f8dd4(param->mBodyX << 0xc, param->mBodyY << 0xc);
+    UpdateHitCircle(param->mBodyX << 0xc, param->mBodyY << 0xc);
     index = 0;
     mFlags = index;
     mSkillIndex = index;
@@ -139,7 +139,7 @@ void CCapturePichuSupport::Update(s32 frames) {
     CActor *hitEffect = &mHitEffect;
     hitEffect->Update(frames);
     struct PokeParam *param = mPokeParam;
-    func_ov003_020f8dd4(param->mBodyX << 0xc, param->mBodyY << 0xc);
+    UpdateHitCircle(param->mBodyX << 0xc, param->mBodyY << 0xc);
     switch (mState) {
         case PICHU_SUPPORT_STATE_ENTER:
             UpdateEnter();
@@ -241,7 +241,7 @@ void CCapturePichuSupport::UpdateEnter() {
             if (waitLeft > 0) {
                 return;
             }
-            mUnk_1e0 = 1;
+            mIsHittable = TRUE;
             StartAttack();
             break;
     }
@@ -365,7 +365,7 @@ void CCapturePichuSupport::UpdateFirstAttack() {
                 if (pokemon) {
                     do {
                         origin = GetPosition();
-                        Unkov003_020e16d0V pos = pokemon->mUnk_1d4;
+                        CaptureHitCircle pos = pokemon->mHitCircle;
                         diffX = pos.mX - origin->mX;
                         diffY = pos.mY - origin->mY;
                         dist = ComputeApproxLength(diffX, diffY);
@@ -555,12 +555,12 @@ s32 CCapturePichuSupport::CheckSkillHits() {
                     isLive = 1;
                 }
                 if (isLive != 0 && effect->IsHitActive(0) != 0 && effect->mHitTimer == 0) {
-                    Unkov003_020e16d0V hitCircle;
+                    CaptureHitCircle hitCircle;
                     s32 y = effect->mHitY;
                     s32 x = effect->mHitX;
                     hitCircle.mY = y;
                     hitCircle.mX = x;
-                    hitCircle.mUnk_08 = effect->mHitRadius;
+                    hitCircle.mRadius = effect->mHitRadius;
                     if (i == 3) {
                         hitCircle.mY -= 0x56000;
                         hitCircle.mY += FX_Mul(effect->mDrawImp.mScaleX, 0x50000);

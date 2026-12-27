@@ -378,7 +378,7 @@ s32 CCapturePokemonManage::CountPokemonLeft() {
     return count;
 }
 
-s32 CCapturePokemonManage::GetCircleHitBits(Unkov003_020e16d0V *circle) {
+s32 CCapturePokemonManage::GetCircleHitBits(CaptureHitCircle *circle) {
     s32 bits;
     CCapturePokemon *pokemon;
     CCapturePokemon *actor;
@@ -391,7 +391,7 @@ s32 CCapturePokemonManage::GetCircleHitBits(Unkov003_020e16d0V *circle) {
         do {
             if (pokemon->mCaptureStatus == 0) {
                 actor = pokemon;
-                if (actor->func_v22(circle) != 0) {
+                if (actor->IsHitByCircle(circle) != FALSE) {
                     bits = (bits | (1 << pokemon->mUnk_08)) & 0xff;
                 }
             }
@@ -416,7 +416,7 @@ s32 CCapturePokemonManage::GetSegmentHitBits(Vec2 *hitPoints, HitSegment *segmen
         do {
             if (pokemon->mCaptureStatus == 0) {
                 actor = pokemon;
-                if (actor->func_v25(nextHitPoint, segment, radius) != 0) {
+                if (actor->IntersectSegment(nextHitPoint, segment, radius) != FALSE) {
                     nextHitPoint++;
                     bits = (bits | (1 << pokemon->mUnk_08)) & 0xff;
                 }

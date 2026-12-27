@@ -6,35 +6,39 @@ class CCapturePokemonScriptManage;
 struct Unk01ff8050B;
 class CPokemonSkill;
 class CCapturePokemon;
-struct Unkov003_020f7d70;
+struct CapturePokemonSkillSet;
 struct ScriptBlock;
 
 class CPokemonSkill;
 
+// skill sets of CapturePokemonSkillManage
+#define CAPTURE_SKILL_SET_COUNT 8
+// skills of one CapturePokemonSkillSet
+#define CAPTURE_SKILL_SET_SLOT_COUNT 6
 /* the skills of one capture pokemon */
-struct Unkov003_020f7d70 {
-    Unkov003_020f7d70();
-    ~Unkov003_020f7d70();
-    void func_ov003_020f7d64();
-    void func_ov003_020f7d70();
-    void func_ov003_020f7dc4(s32 a1);
-    void func_ov003_020f7ebc();
-    void func_ov003_020f7efc(s32 a1, u16 a2, s32 a3);
-    void func_ov003_020f7fe8();
-    void func_ov003_020f803c(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4);
-    void func_ov003_020f8084(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4);
-    void func_ov003_020f80cc(s32 a1, CCapturePokemon *a2, struct Vec2 *a3, s32 a4);
-    s32 func_ov003_020f8114();
-    void func_ov003_020f8140();
-    void func_ov003_020f8188();
+struct CapturePokemonSkillSet {
+    CapturePokemonSkillSet();
+    ~CapturePokemonSkillSet();
+    void Init();
+    void Release();
+    void Update(s32 a1);
+    void Draw();
+    void SetSkill(s32 a1, u16 a2, s32 a3);
+    void DeleteSkillFiles();
+    void StartSkill(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4);
+    void StartSkillNow(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4);
+    void StartSkillTowardPoint(s32 a1, CCapturePokemon *a2, struct Vec2 *a3, s32 a4);
+    s32 StopCurrentSkill();
+    void StopSkills();
+    void DetachOwner();
 
-    /* 00 */ u16 mUnk_00[6];
-    /* 0c */ u16 mUnk_0c[6];
-    /* 18 */ CPokemonSkill *mUnk_18[6];
-    /* 30 */ CPokemonSkill *mUnk_30;
-    /* 34 */ s32 mUnk_34;
+    /* 00 */ u16 mSkillIds[CAPTURE_SKILL_SET_SLOT_COUNT];
+    /* 0c */ u16 mSkillDamage[CAPTURE_SKILL_SET_SLOT_COUNT];
+    /* 18 */ CPokemonSkill *mSlotSkills[CAPTURE_SKILL_SET_SLOT_COUNT];
+    /* 30 */ CPokemonSkill *mCurrentSkill;
+    /* 34 */ BOOL mIsUsed;
 };
 
-extern s32 data_ov003_0211be40[];
+extern s32 gCapturePokemonScriptFileIds[];
 
-s32 func_ov003_020f79d8(s32 a0);
+s32 GetCapturePokemonScriptFileId(s32 scriptNumber);

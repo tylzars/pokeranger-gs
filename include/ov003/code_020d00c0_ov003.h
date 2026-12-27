@@ -14,7 +14,7 @@ struct Unk020b7c7c;
 class CActor;
 class CCaptureContext;
 class CCaptureCommandManage;
-struct Unkov003_020f8eacT;
+struct CaptureCommuNotice;
 struct CaptureParentSnapshot;
 
 // CCaptureContext.mState and mNextState
@@ -225,7 +225,7 @@ public:
     /* 04e */ u8 mKeepsRunning;
     /* 04f */ u8 mIsCommu;
     /* 050 */ struct Unk01ff8050B **mScene;
-    /* 054 */ struct Unkov003_020f8eacT *mCommuNotice;
+    /* 054 */ struct CaptureCommuNotice *mCommuNotice;
     /* 058 */ s32 mShakeHeight;
     /* 05c */ u16 mShakeTimer;
     /* 05e */ u8 pad_5e[0x2];

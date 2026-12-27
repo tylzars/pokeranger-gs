@@ -42,7 +42,7 @@
 
 typedef s32 (*FN)(...);
 
-s32 data_ov003_0211be40[157] = {
+s32 gCapturePokemonScriptFileIds[157] = {
     0x53d, 0x53e, 0x53f, 0x540, 0x541, 0x542, 0x543, 0x544, 0x545, 0x546, 0x547, 0x548, 0x549, 0x54a, 0x54b, 0x54c,
     0x54d, 0x54e, 0x54f, 0x550, 0x551, 0x552, 0x553, 0x554, 0x555, 0x556, 0x557, 0x559, 0x558, 0x55a, 0x55b, 0x55d,
     0x55e, 0x55f, 0x560, 0x561, 0x562, 0x563, 0x564, 0x565, 0x567, 0x566, 0x568, 0x569, 0x56a, 0x56b, 0x56c, 0x56d,
@@ -56,335 +56,336 @@ s32 data_ov003_0211be40[157] = {
 
 typedef s32 (*FN)(...);
 
-s32 func_ov003_020f79d8(s32 a0) {
-    return data_ov003_0211be40[a0];
+s32 GetCapturePokemonScriptFileId(s32 scriptNumber) {
+    return gCapturePokemonScriptFileIds[scriptNumber];
 }
 
-CCapturePokemonScriptManage::CCapturePokemonScriptManage() : mUnk_04(0) {}
+CCapturePokemonScriptManage::CCapturePokemonScriptManage() : mSlots(NULL) {}
 
 CCapturePokemonScriptManage::~CCapturePokemonScriptManage() {
-    func_ov003_020f7ae0();
+    Release();
 }
 
-struct Unkov003_020f7ae0 {
-    Unkov003_020f7ae0();
-    ~Unkov003_020f7ae0() {}
+struct CapturePokemonScriptSlot {
+    CapturePokemonScriptSlot();
+    ~CapturePokemonScriptSlot() {}
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ CScriptData mUnk_04;
+    /* 00 */ BOOL mIsRequested;
+    /* 04 */ CScriptData mScriptData;
 };
 
-void CCapturePokemonScriptManage::func_ov003_020f7a48() {
-    struct Unkov003_020f7ae0 *v1;
-    struct Unkov003_020f7ae0 *v2;
+void CCapturePokemonScriptManage::Init() {
+    struct CapturePokemonScriptSlot *oldSlots;
+    struct CapturePokemonScriptSlot *newSlots;
 
-    v1 = mUnk_04;
-    if (v1) {
-        delete[] v1;
-        mUnk_04 = 0;
+    oldSlots = mSlots;
+    if (oldSlots) {
+        delete[] oldSlots;
+        mSlots = NULL;
     }
-    v2 = new Unkov003_020f7ae0[1];
-    mUnk_04 = v2;
-    v2->mUnk_00 = 0;
+    newSlots = new CapturePokemonScriptSlot[1];
+    mSlots = newSlots;
+    newSlots->mIsRequested = FALSE;
 }
 
-Unkov003_020f7ae0::Unkov003_020f7ae0() {}
+CapturePokemonScriptSlot::CapturePokemonScriptSlot() {}
 
-static inline s32 func_ov003_020f7ae0_inline(Unkov003_020f7ae0 *a0) {
-    return a0->mUnk_04.mFileLoadState == 5 || a0->mUnk_04.mFileLoadState == 0;
+static inline s32 Release_inline(CapturePokemonScriptSlot *slot) {
+    return slot->mScriptData.mFileLoadState == 5 || slot->mScriptData.mFileLoadState == 0;
 }
 
-s32 CCapturePokemonScriptManage::func_ov003_020f7ae0() {
+BOOL CCapturePokemonScriptManage::Release() {
     s32 i;
 
-    if (mUnk_04 != 0) {
+    if (mSlots != NULL) {
         for (i = 0; i < 1; i++) {
-            if (mUnk_04[i].mUnk_00 != 0) {
-                mUnk_04[i].mUnk_00 = 0;
+            if (mSlots[i].mIsRequested != FALSE) {
+                mSlots[i].mIsRequested = FALSE;
             }
-            if (!func_ov003_020f7ae0_inline(&mUnk_04[i])) {
-                return 0;
+            if (!Release_inline(&mSlots[i])) {
+                return FALSE;
             }
-            mUnk_04[i].mUnk_04.Unload();
+            mSlots[i].mScriptData.Unload();
         }
-        if (mUnk_04 != 0) {
-            delete[] mUnk_04;
-            mUnk_04 = 0;
-        }
-    }
-    return 1;
-}
-
-s32 CCapturePokemonScriptManage::func_ov003_020f7b88(s32 a1, s32 a2) {
-    if (!func_ov003_020f7ae0_inline(&mUnk_04[a1])) {
-        return 0;
-    }
-    mUnk_04[a1].mUnk_04.Unload();
-    if (gBinaryFileLoadManage->Load(&mUnk_04[a1].mUnk_04, a2, 0, 0)) {
-        mUnk_04[a1].mUnk_00 = 1;
-        return 1;
-    }
-    return 0;
-}
-
-s32 CCapturePokemonScriptManage::func_ov003_020f7c28() {
-    s32 v1;
-    struct Unkov003_020f7ae0 *v2;
-    s32 v3;
-    struct Unkov003_020f7ae0 *v4;
-    s32 v5;
-
-    if (mUnk_04) {
-        for (v1 = 0; v1 < 1; v1++) {
-            v2 = mUnk_04;
-            if (v2[v1].mUnk_00 != 0) {
-                v2[v1].mUnk_00 = 0;
-            }
-            v4 = &mUnk_04[v1];
-            v3 = 1;
-            v5 = v4->mUnk_04.mFileLoadState;
-            if (v5 != 5 && v5 != 0) {
-                v3 = 0;
-            }
-            if (v3 == 0) {
-                return 0;
-            }
-            v4->mUnk_04.Unload();
+        if (mSlots != NULL) {
+            delete[] mSlots;
+            mSlots = NULL;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-static inline BOOL func_ov003_020f7ca8_inline(Unkov003_020f7ae0 *a0) {
-    return a0->mUnk_04.mFileLoadState == 5;
+BOOL CCapturePokemonScriptManage::LoadScript(s32 index, s32 fileId) {
+    if (!Release_inline(&mSlots[index])) {
+        return FALSE;
+    }
+    mSlots[index].mScriptData.Unload();
+    if (gBinaryFileLoadManage->Load(&mSlots[index].mScriptData, fileId, NULL, 0)) {
+        mSlots[index].mIsRequested = TRUE;
+        return TRUE;
+    }
+    return FALSE;
 }
 
-struct ScriptBlock *CCapturePokemonScriptManage::func_ov003_020f7ca8(s32 a1) {
+BOOL CCapturePokemonScriptManage::UnloadScripts() {
+    s32 i;
+    struct CapturePokemonScriptSlot *slots;
+    BOOL isIdle;
+    struct CapturePokemonScriptSlot *slot;
+    s32 loadState;
+
+    if (mSlots) {
+        for (i = 0; i < 1; i++) {
+            slots = mSlots;
+            if (slots[i].mIsRequested != FALSE) {
+                slots[i].mIsRequested = FALSE;
+            }
+            slot = &mSlots[i];
+            isIdle = TRUE;
+            loadState = slot->mScriptData.mFileLoadState;
+            if (loadState != 5 && loadState != 0) {
+                isIdle = FALSE;
+            }
+            if (isIdle == FALSE) {
+                return FALSE;
+            }
+            slot->mScriptData.Unload();
+        }
+    }
+    return TRUE;
+}
+
+static inline BOOL GetScriptBlock_inline(CapturePokemonScriptSlot *slot) {
+    return slot->mScriptData.mFileLoadState == 5;
+}
+
+struct ScriptBlock *CCapturePokemonScriptManage::GetScriptBlock(s32 fileId) {
     for (s32 i = 0; i < 1; i++) {
-        if (mUnk_04[i].mUnk_00 != 0 && func_ov003_020f7ca8_inline(&mUnk_04[i]) && a1 == mUnk_04[i].mUnk_04.mFileId) {
-            return mUnk_04[i].mUnk_04.GetScriptBlock();
+        if (mSlots[i].mIsRequested != FALSE && GetScriptBlock_inline(&mSlots[i]) &&
+            fileId == mSlots[i].mScriptData.mFileId) {
+            return mSlots[i].mScriptData.GetScriptBlock();
         }
     }
     return NULL;
 }
 
-Unkov003_020f7d70::Unkov003_020f7d70() {
-    for (s32 i = 0; i < 6; i++) {
-        mUnk_18[i] = NULL;
+CapturePokemonSkillSet::CapturePokemonSkillSet() {
+    for (s32 i = 0; i < CAPTURE_SKILL_SET_SLOT_COUNT; i++) {
+        mSlotSkills[i] = NULL;
     }
-    mUnk_30 = 0;
-    mUnk_34 = 0;
+    mCurrentSkill = NULL;
+    mIsUsed = FALSE;
 }
 
-Unkov003_020f7d70::~Unkov003_020f7d70() {
-    func_ov003_020f7d70();
+CapturePokemonSkillSet::~CapturePokemonSkillSet() {
+    Release();
 }
 
-void Unkov003_020f7d70::func_ov003_020f7d64() {
-    func_ov003_020f7d70();
+void CapturePokemonSkillSet::Init() {
+    Release();
 }
 
-void Unkov003_020f7d70::func_ov003_020f7d70() {
-    s32 v1;
-    CPokemonSkill *v2;
+void CapturePokemonSkillSet::Release() {
+    s32 i;
+    CPokemonSkill *skill;
 
-    for (v1 = 0; v1 < 6; v1++) {
-        v2 = mUnk_18[v1];
-        if (v2 != 0) {
-            data_ov003_021222c0.FreeSkill(v2);
-            mUnk_18[v1] = 0;
+    for (i = 0; i < CAPTURE_SKILL_SET_SLOT_COUNT; i++) {
+        skill = mSlotSkills[i];
+        if (skill != NULL) {
+            gCapturePokemonSkillManageObject.FreeSkill(skill);
+            mSlotSkills[i] = NULL;
         }
     }
-    mUnk_30 = 0;
-    mUnk_34 = 0;
+    mCurrentSkill = NULL;
+    mIsUsed = FALSE;
 }
 
-void Unkov003_020f7d70::func_ov003_020f7dc4(s32 a1) {
-    s32 v1;
-    CPokemonSkill *v2;
-    CPokemonSkill *v5;
-    s32 v6;
-    CPokemonSkill *v7;
-    CCaptureContext *v8;
-    CPokemonSkill *v9;
-    struct UnkS32x4 sp0;
+void CapturePokemonSkillSet::Update(s32 frames) {
+    s32 i;
+    CPokemonSkill *loadingSkill;
+    CPokemonSkill *skill;
+    BOOL isRunning;
+    CPokemonSkill *updatedSkill;
+    CCaptureContext *context;
+    CPokemonSkill *current;
+    struct UnkS32x4 area;
 
-    sp0.mUnk_00 = -0x40000;
-    sp0.mUnk_04 = -0x40000;
-    sp0.mUnk_08 = 0x180000;
-    sp0.mUnk_0c = 0x180000;
-    for (v1 = 0; v1 < 6; v1++) {
-        v2 = mUnk_18[v1];
-        if (v2) {
-            v2->AdvanceLoad();
+    area.mUnk_00 = -0x40000;
+    area.mUnk_04 = -0x40000;
+    area.mUnk_08 = 0x180000;
+    area.mUnk_0c = 0x180000;
+    for (i = 0; i < CAPTURE_SKILL_SET_SLOT_COUNT; i++) {
+        loadingSkill = mSlotSkills[i];
+        if (loadingSkill) {
+            loadingSkill->AdvanceLoad();
         }
     }
-    for (s32 v3 = 0; v3 < 6; v3++) {
-        v5 = mUnk_18[v3];
-        if (v5) {
-            v6 = v5->mIsRunning;
-            if (v6 != 0) {
-                v5->Update(a1);
-                mUnk_18[v3]->RemoveEffectsOutside(&sp0);
-                v7 = mUnk_18[v3];
-                if ((v7->mEventBits & SKILL_EVENT_SHAKE) != 0) {
-                    v8 = gCurrentCaptureContext;
-                    v8->mShakeTimer = v7->mShakeFrames;
-                    v8->mShakeHeight = v7->mShakeHeight << 0xc;
+    for (s32 j = 0; j < CAPTURE_SKILL_SET_SLOT_COUNT; j++) {
+        skill = mSlotSkills[j];
+        if (skill) {
+            isRunning = skill->mIsRunning;
+            if (isRunning != FALSE) {
+                skill->Update(frames);
+                mSlotSkills[j]->RemoveEffectsOutside(&area);
+                updatedSkill = mSlotSkills[j];
+                if ((updatedSkill->mEventBits & SKILL_EVENT_SHAKE) != 0) {
+                    context = gCurrentCaptureContext;
+                    context->mShakeTimer = updatedSkill->mShakeFrames;
+                    context->mShakeHeight = updatedSkill->mShakeHeight << 0xc;
                 }
             }
         }
     }
-    v9 = mUnk_30;
-    if (!v9) {
+    current = mCurrentSkill;
+    if (!current) {
         return;
     }
-    if (v9->mIsRunning == FALSE) {
-        mUnk_30 = 0;
+    if (current->mIsRunning == FALSE) {
+        mCurrentSkill = NULL;
     }
 }
 
-void Unkov003_020f7d70::func_ov003_020f7ebc() {
-    s32 v1;
-    CPokemonSkill *v2;
-    s32 v3;
+void CapturePokemonSkillSet::Draw() {
+    s32 i;
+    CPokemonSkill *skill;
+    BOOL isRunning;
 
-    for (v1 = 0; v1 < 6; v1++) {
-        v2 = mUnk_18[v1];
-        if (v2) {
-            v3 = v2->mIsRunning;
-            if (v3 != 0) {
-                v2->Draw();
+    for (i = 0; i < CAPTURE_SKILL_SET_SLOT_COUNT; i++) {
+        skill = mSlotSkills[i];
+        if (skill) {
+            isRunning = skill->mIsRunning;
+            if (isRunning != FALSE) {
+                skill->Draw();
             }
         }
     }
 }
 
-void Unkov003_020f7d70::func_ov003_020f7efc(s32 a1, u16 a2, s32 a3) {
-    CPokemonSkill *v1;
-    ActorData *v2;
-    CPokemonSkill *v4;
-    CPokemonSkill *v5;
+void CapturePokemonSkillSet::SetSkill(s32 slot, u16 skillId, s32 loadFiles) {
+    CPokemonSkill *oldSkill;
+    ActorData *shadowData;
+    CPokemonSkill *loadedSkill;
+    CPokemonSkill *setSkill;
 
-    v1 = mUnk_18[a1];
-    if (v1) {
-        data_ov003_021222c0.FreeSkill(v1);
-        mUnk_18[a1] = 0;
+    oldSkill = mSlotSkills[slot];
+    if (oldSkill) {
+        gCapturePokemonSkillManageObject.FreeSkill(oldSkill);
+        mSlotSkills[slot] = NULL;
     }
-    mUnk_18[a1] = data_ov003_021222c0.AllocSkill();
-    mUnk_00[a1] = a2;
-    v2 = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
-    if (a3 != 0) {
-        mUnk_18[a1]->LoadSkill(a2);
-        v4 = mUnk_18[a1];
-        v4->mFlags = v4->mFlags | SKILL_FLAG_SORT_LOWER;
-        mUnk_18[a1]->CreateShadows(v2, 0xb, 0);
+    mSlotSkills[slot] = gCapturePokemonSkillManageObject.AllocSkill();
+    mSkillIds[slot] = skillId;
+    shadowData = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
+    if (loadFiles != FALSE) {
+        mSlotSkills[slot]->LoadSkill(skillId);
+        loadedSkill = mSlotSkills[slot];
+        loadedSkill->mFlags = loadedSkill->mFlags | SKILL_FLAG_SORT_LOWER;
+        mSlotSkills[slot]->CreateShadows(shadowData, 0xb, 0);
         return;
     }
-    mUnk_18[a1]->SetSkill(a2);
-    v5 = mUnk_18[a1];
-    v5->mFlags = v5->mFlags | SKILL_FLAG_SORT_LOWER;
-    mUnk_18[a1]->CreateShadows(v2, 0xb, 0);
+    mSlotSkills[slot]->SetSkill(skillId);
+    setSkill = mSlotSkills[slot];
+    setSkill->mFlags = setSkill->mFlags | SKILL_FLAG_SORT_LOWER;
+    mSlotSkills[slot]->CreateShadows(shadowData, 0xb, 0);
 }
 
-void Unkov003_020f7d70::func_ov003_020f7fe8() {
-    s32 v1;
-    CPokemonSkill *v2;
+void CapturePokemonSkillSet::DeleteSkillFiles() {
+    s32 i;
+    CPokemonSkill *skill;
 
-    for (v1 = 0; v1 < 6; v1++) {
-        v2 = mUnk_18[v1];
-        if (v2) {
-            v2->DeleteSkillFiles();
-            data_ov003_021222c0.FreeSkill(mUnk_18[v1]);
-            mUnk_18[v1] = 0;
+    for (i = 0; i < CAPTURE_SKILL_SET_SLOT_COUNT; i++) {
+        skill = mSlotSkills[i];
+        if (skill) {
+            skill->DeleteSkillFiles();
+            gCapturePokemonSkillManageObject.FreeSkill(mSlotSkills[i]);
+            mSlotSkills[i] = NULL;
         }
     }
 }
 
-void Unkov003_020f7d70::func_ov003_020f803c(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4) {
-    CPokemonSkill *v1;
-    CPokemonSkill *v2;
+void CapturePokemonSkillSet::StartSkill(s32 slot, CCapturePokemon *user, s32 secondScriptArg, s32 scriptArg) {
+    CPokemonSkill *skill;
+    CPokemonSkill *startedSkill;
 
-    v1 = mUnk_18[a1];
-    mUnk_30 = v1;
-    if (!v1) {
+    skill = mSlotSkills[slot];
+    mCurrentSkill = skill;
+    if (!skill) {
         return;
     }
-    v1->mScriptArg = a4;
-    mUnk_30->mSecondScriptArg = a3;
-    v2 = mUnk_30;
-    v2->Start(a2, a2->mFacingAngle);
+    skill->mScriptArg = scriptArg;
+    mCurrentSkill->mSecondScriptArg = secondScriptArg;
+    startedSkill = mCurrentSkill;
+    startedSkill->Start(user, user->mFacingAngle);
 }
 
-void Unkov003_020f7d70::func_ov003_020f8084(s32 a1, CCapturePokemon *a2, s32 a3, s32 a4) {
-    CPokemonSkill *v1;
-    CPokemonSkill *v2;
+void CapturePokemonSkillSet::StartSkillNow(s32 slot, CCapturePokemon *user, s32 secondScriptArg, s32 scriptArg) {
+    CPokemonSkill *skill;
+    CPokemonSkill *startedSkill;
 
-    v1 = mUnk_18[a1];
-    mUnk_30 = v1;
-    if (!v1) {
+    skill = mSlotSkills[slot];
+    mCurrentSkill = skill;
+    if (!skill) {
         return;
     }
-    v1->mScriptArg = a4;
-    mUnk_30->mSecondScriptArg = a3;
-    v2 = mUnk_30;
-    v2->StartNow(a2, a2->mFacingAngle);
+    skill->mScriptArg = scriptArg;
+    mCurrentSkill->mSecondScriptArg = secondScriptArg;
+    startedSkill = mCurrentSkill;
+    startedSkill->StartNow(user, user->mFacingAngle);
 }
 
-void Unkov003_020f7d70::func_ov003_020f80cc(s32 a1, CCapturePokemon *a2, Vec2 *a3, s32 a4) {
-    CPokemonSkill *v1;
-    CPokemonSkill *v2;
+void CapturePokemonSkillSet::StartSkillTowardPoint(s32 slot, CCapturePokemon *user, Vec2 *point, s32 scriptArg) {
+    CPokemonSkill *skill;
+    CPokemonSkill *startedSkill;
 
-    v1 = mUnk_18[a1];
-    mUnk_30 = v1;
-    if (!v1) {
+    skill = mSlotSkills[slot];
+    mCurrentSkill = skill;
+    if (!skill) {
         return;
     }
-    v1->mScriptArg = a4;
-    mUnk_30->mSecondScriptArg = 0;
-    v2 = mUnk_30;
-    v2->StartTowardPoint(a2, a3);
+    skill->mScriptArg = scriptArg;
+    mCurrentSkill->mSecondScriptArg = 0;
+    startedSkill = mCurrentSkill;
+    startedSkill->StartTowardPoint(user, point);
 }
 
-s32 Unkov003_020f7d70::func_ov003_020f8114() {
-    CPokemonSkill *v1;
+s32 CapturePokemonSkillSet::StopCurrentSkill() {
+    CPokemonSkill *skill;
 
-    v1 = mUnk_30;
-    if (v1) {
-        v1->Stop();
+    skill = mCurrentSkill;
+    if (skill) {
+        skill->Stop();
     }
-    mUnk_30 = 0;
+    mCurrentSkill = NULL;
     return 0;
 }
 
-void Unkov003_020f7d70::func_ov003_020f8140() {
-    s32 v1;
-    CPokemonSkill *v2;
-    s32 v3;
+void CapturePokemonSkillSet::StopSkills() {
+    s32 i;
+    CPokemonSkill *skill;
+    BOOL isRunning;
 
-    for (v1 = 0; v1 < 6; v1++) {
-        v2 = mUnk_18[v1];
-        if (v2) {
-            v3 = v2->mIsRunning;
-            if (v3 != 0) {
-                v2->Stop();
+    for (i = 0; i < CAPTURE_SKILL_SET_SLOT_COUNT; i++) {
+        skill = mSlotSkills[i];
+        if (skill) {
+            isRunning = skill->mIsRunning;
+            if (isRunning != FALSE) {
+                skill->Stop();
             }
         }
     }
-    mUnk_30 = 0;
+    mCurrentSkill = NULL;
 }
 
-void Unkov003_020f7d70::func_ov003_020f8188() {
-    s32 v1;
-    CPokemonSkill *v2;
+void CapturePokemonSkillSet::DetachOwner() {
+    s32 i;
+    CPokemonSkill *skill;
 
-    v1 = 0;
-    mUnk_34 = v1;
+    i = 0;
+    mIsUsed = i;
     do {
-        v2 = mUnk_18[v1];
-        if (v2 != 0) {
-            v2->DetachOwner();
+        skill = mSlotSkills[i];
+        if (skill != NULL) {
+            skill->DetachOwner();
         }
-        v1++;
-    } while (v1 < 6);
+        i++;
+    } while (i < CAPTURE_SKILL_SET_SLOT_COUNT);
 }

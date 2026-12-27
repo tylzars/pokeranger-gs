@@ -29,7 +29,7 @@ struct CaptureChangeAnim {
 
 union Unkov003_020f26f4;
 struct CapturePokemonParam;
-struct Unkov003_020f7d70;
+struct CapturePokemonSkillSet;
 
 class CCapturePokemonHPBar : public CDrawable {
 public:
@@ -102,12 +102,12 @@ struct CapturePokemonHPDisplay {
 #define CAPTURED_EFFECT_STATE_GROWING 1
 #define CAPTURED_EFFECT_STATE_DONE 2
 struct CapturedEffect {
-    void func_ov003_020f85d8();
-    void func_ov003_020f85e4(class CCaptureActorDataManage *a1);
-    void func_ov003_020f8668(s32 a1);
-    void func_ov003_020f872c();
-    void func_ov003_020f8770(class CCapturePokemon *a1, u16 a2);
-    void func_ov003_020f88b0();
+    void Reset();
+    void SetupActors(class CCaptureActorDataManage *a1);
+    void Update(s32 a1);
+    void Draw();
+    void Start(class CCapturePokemon *a1, u16 a2);
+    void Finish();
 
     /* 000 */ CActor mActors[2];
     /* 3a8 */ CCaptureParticle mUnusedParticles[8];
@@ -196,8 +196,8 @@ public:
     void SetBigSize(s32 a1);
     void SetSizeScale(s32 a1);
     void FinishCapture();
-    void func_ov003_020f8588();
-    void func_ov003_020f8508(s32 a1, struct UnkStruct_020edb9cD *a2);
+    void ApplyExtraSkills();
+    void SetSkillSlotData(s32 a1, struct UnkStruct_020edb9cD *a2);
     void UpdateHeightChange(s32 a1);
     void UpdateAction(s32 a1);
     BOOL UpdateSetup();
@@ -357,7 +357,7 @@ public:
     /* 0714 */ union Unkov003_020f26f4 mRecordArgs;
     /* 071c */ class CCapturePokemonState *mPokemonState;
     /* 0720 */ CapturePokemonHPDisplay mHPDisplay;
-    /* 2c38 */ Unkov003_020f7d70 *mSkillSet;
+    /* 2c38 */ CapturePokemonSkillSet *mSkillSet;
     /* 2c3c */ CActor mUnusedActor;
     /* 2e10 */ CActor mShadowActor;
     /* 2fe4 */ CapturedEffect mCapturedEffect;

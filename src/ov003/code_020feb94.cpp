@@ -488,7 +488,7 @@ void CCommuCaptureContext::InitManagers() {
 
     gCapturePlayerManage = &gCapturePlayerManageObject;
     gCapturePokemonManage = &gCapturePokemonManageObject;
-    gCapturePokemonSkillManage = &data_ov003_021222c0;
+    gCapturePokemonSkillManage = &gCapturePokemonSkillManageObject;
     gCaptureCommandManage = &data_ov003_02122ae0;
     for (v2 = 0; v2 < 4; v2++) {
         gCapturePlayerManage->SetPlayer(v2, new CCommuCapturePlayer);

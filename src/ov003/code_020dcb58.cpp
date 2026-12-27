@@ -2314,8 +2314,8 @@ s32 CCapturePlayer::HitPokemonInCircle() {
 
     iterator.Init(pokemonManage);
     while ((pokemon = CCapturePokemonManage::Next(&iterator)) != NULL) {
-        if (pokemon->HitPokemonInSharedCircle_inline() && pokemon->mUnk_1e0 != 0) {
-            struct Unkov003_020e16d0V pos = pokemon->mUnk_1d4;
+        if (pokemon->HitPokemonInSharedCircle_inline() && pokemon->mIsHittable != FALSE) {
+            struct CaptureHitCircle pos = pokemon->mHitCircle;
             struct Vec2 circlePos = pos;
 
             if (mCircle.ContainsPoint(&circlePos)) {
@@ -2406,8 +2406,8 @@ s32 CCapturePlayer::HitPokemonInSharedCircle() {
 
     iterator.Init(pokemonManage);
     while ((pokemon = CCapturePokemonManage::Next(&iterator)) != NULL) {
-        if (pokemon->HitPokemonInSharedCircle_inline() && pokemon->mUnk_1e0 != 0) {
-            struct Unkov003_020e16d0V pos = pokemon->mUnk_1d4;
+        if (pokemon->HitPokemonInSharedCircle_inline() && pokemon->mIsHittable != FALSE) {
+            struct CaptureHitCircle pos = pokemon->mHitCircle;
             struct Vec2 circlePos = pos;
 
             if (self->mCircle.ContainsPoint(&circlePos)) {
@@ -2559,8 +2559,8 @@ s32 CCapturePlayer::CheckBodyHit() {
     pokemon = CCapturePokemonManage::Next(&iterator);
     if (pokemon) {
         do {
-            if (pokemon->mCaptureStatus == 0 && pokemon->mUnk_1e0 != 0) {
-                Unkov003_020e16d0V pos = pokemon->mUnk_1d4;
+            if (pokemon->mCaptureStatus == 0 && pokemon->mIsHittable != FALSE) {
+                CaptureHitCircle pos = pokemon->mHitCircle;
                 if (IsPenInCircle((Vec3 *) &pos) != FALSE ||
                     (mLinkedPlayer == NULL && mStylerLine.FindSegmentInCircle((Vec3 *) &pos))) {
                     playerIndex = mPlayerIndex;
@@ -2616,7 +2616,7 @@ s32 CCapturePlayer::CheckSkillHit() {
     iterator.Init(pokemonManage);
     while ((pokemon = CCapturePokemonManage::Next(&iterator)) != NULL) {
         if (pokemon->mSpecialKind == 2) {
-            value = ReduceDamage((s16) pokemon->mSkillSet->mUnk_0c[2], cutLevel);
+            value = ReduceDamage((s16) pokemon->mSkillSet->mSkillDamage[2], cutLevel);
             command.mTarget = mPlayerIndex;
             command.mCommand = 0x82;
             command.mArgs.mUnk_00_2[0] = value;
@@ -2626,9 +2626,9 @@ s32 CCapturePlayer::CheckSkillHit() {
             return 1;
         }
         for (skillSlot = 0; skillSlot < 6; skillSlot++) {
-            skill = pokemon->mSkillSet ? pokemon->mSkillSet->mUnk_18[skillSlot] : NULL;
+            skill = pokemon->mSkillSet ? pokemon->mSkillSet->mSlotSkills[skillSlot] : NULL;
             if (skill != NULL && skill->mIsRunning != FALSE) {
-                command.mArgs.mUnk_00_2[0] = ReduceDamage((s16) pokemon->mSkillSet->mUnk_0c[skillSlot], cutLevel);
+                command.mArgs.mUnk_00_2[0] = ReduceDamage((s16) pokemon->mSkillSet->mSkillDamage[skillSlot], cutLevel);
                 effectCount = skill->mEffectCount;
                 for (effectIndex = 0; effectIndex < effectCount; effectIndex++) {
                     effect = effectIndex < skill->mEffectCount ? &skill->mEffects[effectIndex] : NULL;

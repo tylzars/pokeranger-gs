@@ -35,85 +35,85 @@
 #include "fx_mtx44.h"
 
 CCaptureActor::CCaptureActor() {
-    mUnk_1e0 = 1;
+    mIsHittable = TRUE;
 }
 
 CCaptureActor::~CCaptureActor() {}
 
-void CCaptureActor::Update(s32 a1) {
-    CActor::Update(a1);
+void CCaptureActor::Update(s32 frames) {
+    CActor::Update(frames);
 }
 
 void CCaptureActor::Draw() {
     CActor::Draw();
 }
 
-s32 CCaptureActor::func_v22(Unkov003_020e16d0V *a1) {
-    Unkov003_020e16d0V *p1 = a1;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    Vec2 sp0;
+BOOL CCaptureActor::IsHitByCircle(CaptureHitCircle *circle) {
+    CaptureHitCircle *other = circle;
+    s32 diffY;
+    s32 radiusSum;
+    BOOL isHit;
+    Vec2 diff;
 
-    if (mUnk_1e0 == 0) {
-        return 0;
+    if (mIsHittable == FALSE) {
+        return FALSE;
     }
-    sp0.mX = AbsValue(p1->mX - mUnk_1d4.mX);
-    v1 = AbsValue(p1->mY - mUnk_1d4.mY);
-    sp0.mY = v1;
-    v2 = p1->mUnk_08 + mUnk_1d4.mUnk_08;
-    if (sp0.mX > v2 || v1 > v2) {
-        return 0;
+    diff.mX = AbsValue(other->mX - mHitCircle.mX);
+    diffY = AbsValue(other->mY - mHitCircle.mY);
+    diff.mY = diffY;
+    radiusSum = other->mRadius + mHitCircle.mRadius;
+    if (diff.mX > radiusSum || diffY > radiusSum) {
+        return FALSE;
     }
-    v3 = 0;
-    v3 = sp0.LengthSquared() <= FX_Mul(v2, v2) ? 1 : v3;
-    return v3;
+    isHit = FALSE;
+    isHit = diff.LengthSquared() <= FX_Mul(radiusSum, radiusSum) ? TRUE : isHit;
+    return isHit;
 }
 
-s32 CCaptureActor::func_v23(Vec2 *a1) {
-    struct Vec2 *p1 = a1;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    Vec2 sp0;
+BOOL CCaptureActor::IsHitByPoint(Vec2 *point) {
+    struct Vec2 *target = point;
+    s32 diffY;
+    s32 radius;
+    BOOL isHit;
+    Vec2 diff;
 
-    if (mUnk_1e0 == 0) {
-        return 0;
+    if (mIsHittable == FALSE) {
+        return FALSE;
     }
-    sp0.mX = AbsValue(p1->mX - mUnk_1d4.mX);
-    v1 = AbsValue(p1->mY - mUnk_1d4.mY);
-    sp0.mY = v1;
-    v2 = mUnk_1d4.mUnk_08;
-    if (sp0.mX > v2 || v1 > v2) {
-        return 0;
+    diff.mX = AbsValue(target->mX - mHitCircle.mX);
+    diffY = AbsValue(target->mY - mHitCircle.mY);
+    diff.mY = diffY;
+    radius = mHitCircle.mRadius;
+    if (diff.mX > radius || diffY > radius) {
+        return FALSE;
     }
-    v3 = 0;
-    v3 = sp0.LengthSquared() <= FX_Mul(v2, v2) ? 1 : v3;
-    return v3;
+    isHit = FALSE;
+    isHit = diff.LengthSquared() <= FX_Mul(radius, radius) ? TRUE : isHit;
+    return isHit;
 }
 
-s32 CCaptureActor::func_v24(void *a1, s32 a2) {
-    if (mUnk_1e0 == 0) {
-        return 0;
+BOOL CCaptureActor::IsHitBySegment(void *segment, s32 margin) {
+    if (mIsHittable == FALSE) {
+        return FALSE;
     }
-    Unkov003_020e16d0V sp0((const Vec2 &) mUnk_1d4);
-    sp0.mUnk_08 = mUnk_1d4.mUnk_08 + a2;
-    return DoesCircleOverlapSegment(a1, (UnkS32x3 *) &sp0);
+    CaptureHitCircle circle((const Vec2 &) mHitCircle);
+    circle.mRadius = mHitCircle.mRadius + margin;
+    return DoesCircleOverlapSegment(segment, (UnkS32x3 *) &circle);
 }
 
-s32 CCaptureActor::func_v25(Vec2 *a1, HitSegment *a2, s32 a3) {
-    if (mUnk_1e0 == 0) {
-        return 0;
+BOOL CCaptureActor::IntersectSegment(Vec2 *outPoint, HitSegment *segment, s32 margin) {
+    if (mIsHittable == FALSE) {
+        return FALSE;
     }
-    Unkov003_020e16d0V sp0((const Vec2 &) mUnk_1d4);
-    sp0.mUnk_08 = mUnk_1d4.mUnk_08;
-    return IntersectSegmentCircle(a1, (s32) a2, a3, (UnkS32x4 *) &sp0);
+    CaptureHitCircle circle((const Vec2 &) mHitCircle);
+    circle.mRadius = mHitCircle.mRadius;
+    return IntersectSegmentCircle(outPoint, (s32) segment, margin, (UnkS32x4 *) &circle);
 }
 
-void CCaptureActor::func_ov003_020f8dd4(s32 a1, s32 a2) {
-    Vec2 *v1 = GetPosition();
-    mUnk_1d4.mX = v1->mX;
-    mUnk_1d4.mY = v1->mY;
-    mUnk_1d4.mX = mUnk_1d4.mX + a1;
-    mUnk_1d4.mY = mUnk_1d4.mY + (a2 - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset));
+void CCaptureActor::UpdateHitCircle(s32 offsetX, s32 offsetY) {
+    Vec2 *position = GetPosition();
+    mHitCircle.mX = position->mX;
+    mHitCircle.mY = position->mY;
+    mHitCircle.mX = mHitCircle.mX + offsetX;
+    mHitCircle.mY = mHitCircle.mY + (offsetY - (mHeightMotion.mBaseHeight + mHeightMotion.mOffset));
 }

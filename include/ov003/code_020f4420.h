@@ -14,7 +14,7 @@ struct Unk02057ec8D;
 struct Unk02057ec8E;
 class CCapturePokemon;
 class CCaptureCommandManage;
-struct Unkov003_020f7ae0;
+struct CapturePokemonScriptSlot;
 
 class CCapturePokemonNormalState : public CCapturePokemonState {
 public:

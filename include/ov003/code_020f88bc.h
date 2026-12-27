@@ -3,13 +3,13 @@
 #include "main/code_02010000.h"
 #include "types.h"
 
-/* a position: the point and its height */
-struct Unkov003_020e16d0V : public Vec2 {
-    Unkov003_020e16d0V() {}
-    Unkov003_020e16d0V(const Vec2 &a1) : Vec2(a1) {}
-    Unkov003_020e16d0V(const Unkov003_020e16d0V &a) : Vec2(a), mUnk_08(a.mUnk_08) {}
+/* a circle for the hit tests: the centre and the radius */
+struct CaptureHitCircle : public Vec2 {
+    CaptureHitCircle() {}
+    CaptureHitCircle(const Vec2 &position) : Vec2(position) {}
+    CaptureHitCircle(const CaptureHitCircle &other) : Vec2(other), mRadius(other.mRadius) {}
 
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mRadius;
 };
 
 class CCaptureActor : public CActor {
@@ -18,19 +18,19 @@ public:
     virtual ~CCaptureActor();
     virtual void Update(s32 a1);
     virtual void Draw();
-    virtual s32 func_v22(Unkov003_020e16d0V *a1);
-    virtual s32 func_v23(class Vec2 *a1);
-    virtual s32 func_v24(void *a1, s32 a2);
-    virtual s32 func_v25(struct Vec2 *a1, struct HitSegment *a2, s32 a3);
+    virtual BOOL IsHitByCircle(CaptureHitCircle *a1);
+    virtual BOOL IsHitByPoint(class Vec2 *a1);
+    virtual BOOL IsHitBySegment(void *a1, s32 a2);
+    virtual BOOL IntersectSegment(struct Vec2 *a1, struct HitSegment *a2, s32 a3);
 
-    void func_ov003_020f8dd4(s32 a1, s32 a2);
+    void UpdateHitCircle(s32 a1, s32 a2);
 
     Vec2 func_1d4_inline() {
-        struct Unkov003_020e16d0V v1;
-        v1 = mUnk_1d4;
+        struct CaptureHitCircle v1;
+        v1 = mHitCircle;
         return v1;
     }
 
-    /* 1d4 */ Unkov003_020e16d0V mUnk_1d4;
-    /* 1e0 */ s32 mUnk_1e0;
+    /* 1d4 */ CaptureHitCircle mHitCircle;
+    /* 1e0 */ BOOL mIsHittable;
 };

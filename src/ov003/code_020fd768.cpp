@@ -240,7 +240,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
         case 42:
             return v1->mCaptureParam->mSpeed;
         case 36:
-            return v1->mUnk_1e0;
+            return v1->mIsHittable;
         case 48: {
             s32 p1 = a0->mUnk_08;
             return v1->GetScriptValue(p1);
@@ -249,7 +249,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             return IsOwnLineCharging(v2);
         case 39: {
             s32 p1 = a0->mUnk_08;
-            v1->mUnk_1e0 = p1;
+            v1->mIsHittable = p1;
             break;
         }
         case 41: {
@@ -260,8 +260,8 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             s32 v7 = a0->mUnk_18;
             s32 v8 = a0->mUnk_1c;
             if (v1->mSkillSet != 0) {
-                v1->mSkillSet->func_ov003_020f7efc(v3, v4, 1);
-                v1->mSkillSet->mUnk_0c[v3] = v5;
+                v1->mSkillSet->SetSkill(v3, v4, 1);
+                v1->mSkillSet->mSkillDamage[v3] = v5;
                 UnkStruct_020edb9cD *v12 = &v1->mSkillSlots[v3];
                 v12->mUnk_04 = (u8) v6;
                 v12->mUnk_06 = (u8) v7;

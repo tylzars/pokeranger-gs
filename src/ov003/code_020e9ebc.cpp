@@ -268,8 +268,8 @@ void CapturePartyAssist::Update(s32 frames) {
             if (UpdateLoading() == FALSE) {
                 return;
             }
-            mActor.mUnk_1d4.mUnk_08 = mCaptureParam->mHitDiameter >> 1 << 0xc;
-            mActor.mUnk_1e0 = 0;
+            mActor.mHitCircle.mRadius = mCaptureParam->mHitDiameter >> 1 << 0xc;
+            mActor.mIsHittable = FALSE;
             mState = CAPTURE_PARTY_ASSIST_STATE_LOADED;
             break;
         case CAPTURE_PARTY_ASSIST_STATE_ACTING:

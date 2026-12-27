@@ -202,9 +202,9 @@ void CCaptureContext::InitResources() {
     if (IsSinglePlay() != 0) {
         gMessageWindow.Init(1, 2, 1);
     } else {
-        struct Unkov003_020f8eacT *notice = new Unkov003_020f8eacT;
+        struct CaptureCommuNotice *notice = new CaptureCommuNotice;
         mCommuNotice = notice;
-        notice->func_ov003_020f8eac();
+        notice->Init();
         BonusPointsDisplay *display = new BonusPointsDisplay;
         mBonusPointsDisplay = display;
         display->Reset();
@@ -414,7 +414,7 @@ struct CaptureParentSnapshot *CCaptureContext::GetParentInfo() {
 }
 
 void CCaptureContext::Term() {
-    struct Unkov003_020f8eacT *notice;
+    struct CaptureCommuNotice *notice;
     BonusPointsDisplay *display;
     CCapturePokemon *pokemonArray;
 
@@ -536,10 +536,10 @@ void CCaptureContext::UpdateFrame(s32 frames) {
     }
     if (!IsSinglePlay() && mIsIntrusion == TRUE) {
         if (IsCaptureHost()) {
-            mCommuNotice->func_ov003_020f9224(0, mChangedMembers);
+            mCommuNotice->AddPlayers(0, mChangedMembers);
         } else if (IsHostCapturing() != 0) {
             if (mHostState == CAPTURE_STATE_INTRUSION) {
-                mCommuNotice->func_ov003_020f9224(0, mHostStateArg);
+                mCommuNotice->AddPlayers(0, mHostStateArg);
             }
         } else if (IsHostAddingPlayer() != 0) {
             struct CaptureParentSnapshot *parentInfo = GetParentInfo();
@@ -553,10 +553,10 @@ void CCaptureContext::UpdateFrame(s32 frames) {
                     }
                 }
             } else if (parentInfo->mPlayerCount == 4 && mFreeSlotMask != 0xff) {
-                mCommuNotice->func_ov003_020f9224(0, mFreeSlotMask);
+                mCommuNotice->AddPlayers(0, mFreeSlotMask);
             }
         }
-        mCommuNotice->func_ov003_020f91ac(frames);
+        mCommuNotice->Update(frames);
     }
     if (mState == CAPTURE_STATE_NORMAL && IsTimeUp() != 0) {
         RequestRunaway(0);
@@ -891,7 +891,7 @@ void CCaptureContext::InitManagers() {
     gCapturePlayerManage = &gCapturePlayerManageObject;
     gCapturePlayerManage->SetPlayer(0, new CCapturePlayer);
     gCapturePokemonManage = &gCapturePokemonManageObject;
-    gCapturePokemonSkillManage = &data_ov003_021222c0;
+    gCapturePokemonSkillManage = &gCapturePokemonSkillManageObject;
     gCaptureCommandManage = &gCaptureCommandManageObject;
     mIsCommu = FALSE;
     gCurrentCaptureContext = this;
@@ -1202,8 +1202,8 @@ BOOL CCaptureContext::NeedsPartyRelease() {
 s32 CCaptureContext::RequestState(s32 state) {
     s32 prevState;
     CaptureOutcome *outcome;
-    Unkov003_020f8eacT *notice;
-    Unkov003_020f8eacT *endNotice;
+    CaptureCommuNotice *notice;
+    CaptureCommuNotice *endNotice;
 
     prevState = mState;
     mNextState = state;
@@ -1232,14 +1232,14 @@ s32 CCaptureContext::RequestState(s32 state) {
             mIsInputEnabled = FALSE;
             notice = mCommuNotice;
             if (notice != NULL) {
-                notice->func_ov003_020f9210();
+                notice->Reset();
                 if (IsCaptureHost()) {
-                    mCommuNotice->func_ov003_020f9224(0, mChangedMembers);
+                    mCommuNotice->AddPlayers(0, mChangedMembers);
                     mUnk_44 = 0;
                 } else {
                     mChangedMembers = 0;
                     mFreeSlotMask = 0xff;
-                    mCommuNotice->func_ov003_020f9224(0, mHostStateArg);
+                    mCommuNotice->AddPlayers(0, mHostStateArg);
                     mUnk_44 = 0;
                 }
             }
@@ -1248,7 +1248,7 @@ s32 CCaptureContext::RequestState(s32 state) {
             if (prevState == CAPTURE_STATE_INTRUSION) {
                 endNotice = mCommuNotice;
                 if (endNotice != NULL) {
-                    endNotice->func_ov003_020f9254();
+                    endNotice->ClearNames();
                 }
                 mIsPaused = FALSE;
                 mIsIntrusion = FALSE;
@@ -1273,7 +1273,7 @@ s32 CCaptureContext::RequestState(s32 state) {
 BOOL CCaptureContext::HandleCommand(struct CaptureCommand *command) {
     s32 commandId;
     SoundManager *soundManager;
-    Unkov003_020f8eacT *notice;
+    CaptureCommuNotice *notice;
     CaptureOutcome *outcome;
 
     outcome = &gCaptureData.mOutcome;
@@ -1293,7 +1293,7 @@ BOOL CCaptureContext::HandleCommand(struct CaptureCommand *command) {
             mNewMemberMask = 0;
             notice = mCommuNotice;
             if (notice != NULL) {
-                notice->func_ov003_020f9254();
+                notice->ClearNames();
             }
             mNextState = CAPTURE_STATE_NORMAL;
             return TRUE;

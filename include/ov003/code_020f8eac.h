@@ -10,7 +10,7 @@ class IDrawableListener;
 struct CG2DCell;
 class CCaptureBeforeState;
 class CCaptureContext;
-struct Unkov003_020f8eacT;
+struct CaptureCommuNotice;
 
 class CCaptureBeforeState : public CCaptureState, private CActorManage, private CDrawable {
 public:
@@ -22,19 +22,19 @@ public:
     virtual void Leave(class CCaptureContext *a1);
     virtual s32 func_v2(s32 a1, struct Vec2 *a2);
     virtual void func_v3(IDrawableListener *a1);
-    void func_ov003_020f9aec(CCaptureContext *a1);
-    void func_ov003_020f9fd4(CCaptureContext *a1);
-    void func_ov003_020f99f0(CCaptureContext *a1);
-    CActor *func_ov003_020f9fd4_inline(u32 a1) {
+    void PrintCaptureMessage(CCaptureContext *a1);
+    void SetupActors(CCaptureContext *a1);
+    void LoadBackground(CCaptureContext *a1);
+    CActor *SetupActors_inline(u32 a1) {
         return GetActor(a1);
     }
 
-    /* 28 */ CActorDataManage mUnk_28;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
+    /* 28 */ CActorDataManage mActorDataManage;
+    /* 60 */ s32 mSavedBgBanks;
+    /* 64 */ s32 mSavedObjBanks;
+    /* 68 */ s32 mSavedVisiblePlanes;
+    /* 6c */ s32 mScrollX;
+    /* 70 */ s32 mBandHeight;
 };
 
 class CCaptureBeforeState;

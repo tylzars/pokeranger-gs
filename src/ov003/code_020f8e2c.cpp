@@ -88,183 +88,184 @@
 
 struct PokeParam;
 
-Unkov003_020f8eacT::Unkov003_020f8eacT() {}
+CaptureCommuNotice::CaptureCommuNotice() {}
 
-Unkov003_020f8eacT::~Unkov003_020f8eacT() {}
+CaptureCommuNotice::~CaptureCommuNotice() {}
 
-CCaptureBeforeState data_ov003_02122498;
+CCaptureBeforeState gCaptureBeforeState;
 
-char data_ov003_0211c1b0[5] = "%s%s";
-void Unkov003_020f8eacT::func_ov003_020f8eac() {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    u32 v7;
-    s32 v12;
-    s32 v13;
-    s32 v11;
-    s32 v14;
-    COBJText *v10;
-    COBJText *v16;
-    struct Unkov003_020f8eacX *v15;
+char gCommuNoticeNameFormat[5] = "%s%s";
+void CaptureCommuNotice::Init() {
+    s32 aid;
+    s32 playerIndex;
+    s32 destOffset;
+    s32 srcOffset;
+    s32 unused;
+    u32 i;
+    s32 oamStart;
+    s32 charIndex;
+    s32 box;
+    s32 boxY;
+    COBJText *text;
+    COBJText *boxText;
+    struct NoticeTextBoxSize *textBox;
 
-    struct BgFiles b0;
-    b0.Unload();
-    b0.mBg = 1;
-    b0.LoadFile(&b0.mCharFile, 0x2546, 0);
-    b0.LoadFile(&b0.mScreenFile, 0x2548, 0);
-    b0.LoadFile(&b0.mPaletteFile, 0x2547, 0);
+    struct BgFiles bgFiles;
+    bgFiles.Unload();
+    bgFiles.mBg = 1;
+    bgFiles.LoadFile(&bgFiles.mCharFile, 0x2546, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x2548, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x2547, NULL);
     DC_StoreAll();
-    b0.UploadChars(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UploadPalette(0, 0, 0);
-    b0.UnloadCharFile();
-    b0.UnloadScreenFile();
-    b0.UnloadPaletteFile();
-    mUnk_00.Unload();
-    LoadBinaryFile(&mUnk_00.mCellFile, 0x254a);
-    LoadBinaryFile(&mUnk_00.mAnimFile, 0x2549);
-    LoadBinaryFile(&mUnk_00, 0x254b);
-    LoadBinaryFile(&mUnk_00.mPaletteFile, 0x254c);
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UploadPalette(0, 0, 0);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadScreenFile();
+    bgFiles.UnloadPaletteFile();
+    mObjFiles.Unload();
+    LoadBinaryFile(&mObjFiles.mCellFile, 0x254a);
+    LoadBinaryFile(&mObjFiles.mAnimFile, 0x2549);
+    LoadBinaryFile(&mObjFiles, 0x254b);
+    LoadBinaryFile(&mObjFiles.mPaletteFile, 0x254c);
     DC_StoreAll();
-    mUnk_00.UploadChars(0, 0, 0x4000, 0);
-    v2 = gCommuDataManager->GetAid();
-    v3 = 7;
-    v4 = 0x100;
-    v5 = 0xe0;
-    for (; v3 >= 0; v3--) {
-        if (v3 != v2 && v3 != v2 + 4) {
-            mUnk_00.UploadPalette(0, v5, v4, 0x20);
-            v4 -= 0x20;
+    mObjFiles.UploadChars(0, 0, 0x4000, 0);
+    aid = gCommuDataManager->GetAid();
+    playerIndex = 7;
+    destOffset = 0x100;
+    srcOffset = 0xe0;
+    for (; playerIndex >= 0; playerIndex--) {
+        if (playerIndex != aid && playerIndex != aid + 4) {
+            mObjFiles.UploadPalette(0, srcOffset, destOffset, 0x20);
+            destOffset -= 0x20;
         }
-        v5 -= 0x20;
+        srcOffset -= 0x20;
     }
-    mUnk_00.UnloadCharFile();
-    mUnk_00.UnloadPaletteFile();
-    for (v7 = 0; v7 < 3; v7++) {
-        mUnk_78[v7].ResetDrawParams();
-        mUnk_78[v7].mFiles = (ObjFiles *) this;
-        mUnk_78[v7].SetCell(0);
+    mObjFiles.UnloadCharFile();
+    mObjFiles.UnloadPaletteFile();
+    for (i = 0; i < 3; i++) {
+        mIconCells[i].ResetDrawParams();
+        mIconCells[i].mFiles = (ObjFiles *) this;
+        mIconCells[i].SetCell(0);
     }
-    v10 = &mUnk_210;
-    v10->InitBoxes(3);
+    text = &mText;
+    text->InitBoxes(3);
     gPaletteFiles.UploadRowByFileId(1, 0, 0xf, 0x1000117);
-    v12 = 0x50;
-    v13 = 0x10c;
-    v14 = 0x60;
-    for (v11 = 0; v11 < 3; v11++) {
-        InitObjTextBox(&mUnk_210, v11, 0, (v12 << 3) + 0x7000000, 0x1c, 2, 0x10, v14, v13, -1, 2, 0xf, 0x1000115, 0, 0);
-        v12 += ((Unkov003_020f8eacU *) mUnk_210.mObjBoxes)->mUnk_0c[v11].mUnk_00;
-        v15 = &((Unkov003_020f8eacW *) mUnk_210.mBoxes)->mUnk_00[v11];
-        v16 = &mUnk_210;
-        v13 += v15->mUnk_30 * v15->mUnk_34;
-        v16->ClearBox(v11, 0);
-        v14 += 0x10;
+    oamStart = 0x50;
+    charIndex = 0x10c;
+    boxY = 0x60;
+    for (box = 0; box < 3; box++) {
+        InitObjTextBox(&mText, box, 0, (oamStart << 3) + 0x7000000, 0x1c, 2, 0x10, boxY, charIndex, -1, 2, 0xf,
+                       0x1000115, 0, 0);
+        oamStart += ((NoticeOamCountView *) mText.mObjBoxes)->mCounts[box].mOamCount;
+        textBox = &((NoticeTextBoxView *) mText.mBoxes)->mBoxes[box];
+        boxText = &mText;
+        charIndex += textBox->mWidth * textBox->mHeight;
+        boxText->ClearBox(box, 0);
+        boxY += 0x10;
     }
-    mUnk_258 = 0;
-    mUnk_259 = 0;
-    mUnk_25a = 0;
+    mUnused258 = 0;
+    mAddedPlayerBits = 0;
+    mNewPlayerBits = 0;
 }
 
-void Unkov003_020f8eacT::func_ov003_020f91ac(s32 a1) {
-    s32 v1;
-    COBJText *v2;
+void CaptureCommuNotice::Update(s32 frames) {
+    s32 i;
+    COBJText *text;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = &mUnk_210;
-        v2->func_v9(v1);
-    }
-}
-
-void Unkov003_020f8eacT::func_ov003_020f91dc() {}
-
-void Unkov003_020f8eacT::func_ov003_020f91e0() {
-    s32 v1;
-    COBJText *v2;
-
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = &mUnk_210;
-        v2->ArrangeBox(v1);
+    for (i = 0; i < 3; i++) {
+        text = &mText;
+        text->func_v9(i);
     }
 }
 
-struct Unkov003_020f8eacT *Unkov003_020f8eacT::func_ov003_020f9210() {
-    mUnk_258 = 0;
-    mUnk_259 = 0;
-    mUnk_25a = 0;
+void CaptureCommuNotice::NopDraw() {}
+
+void CaptureCommuNotice::ArrangeBoxes() {
+    s32 i;
+    COBJText *text;
+
+    for (i = 0; i < 3; i++) {
+        text = &mText;
+        text->ArrangeBox(i);
+    }
+}
+
+struct CaptureCommuNotice *CaptureCommuNotice::Reset() {
+    mUnused258 = 0;
+    mAddedPlayerBits = 0;
+    mNewPlayerBits = 0;
     return this;
 }
 
-void Unkov003_020f8eacT::func_ov003_020f9224(s32 a1, s32 a2) {
-    mUnk_25a = mUnk_25a | (~mUnk_259 & 0xff & a2);
-    mUnk_259 = mUnk_259 | a2;
-    mUnk_258 = a1;
+void CaptureCommuNotice::AddPlayers(s32 unused, s32 playerMask) {
+    mNewPlayerBits = mNewPlayerBits | (~mAddedPlayerBits & 0xff & playerMask);
+    mAddedPlayerBits = mAddedPlayerBits | playerMask;
+    mUnused258 = unused;
 }
 
-void Unkov003_020f8eacT::func_ov003_020f9254() {
-    s32 v1;
-    COBJText *v2;
+void CaptureCommuNotice::ClearNames() {
+    s32 i;
+    COBJText *text;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = &mUnk_210;
-        v2->ClearBox(v1, 0);
+    for (i = 0; i < 3; i++) {
+        text = &mText;
+        text->ClearBox(i, 0);
     }
 }
 
-s32 Unkov003_020f8eacT::func_ov003_020f928c() {
+s32 CaptureCommuNotice::GetIconCount() {
     return 3;
 }
 
-CG2DCell *Unkov003_020f8eacT::func_ov003_020f9294(s32 a1) {
-    return &mUnk_78[a1];
+CG2DCell *CaptureCommuNotice::GetIconCell(s32 index) {
+    return &mIconCells[index];
 }
 
-extern char data_ov003_0211c1b0[];
+extern char gCommuNoticeNameFormat[];
 
-void Unkov003_020f8eacT::func_ov003_020f92a4(s32 a1, s32 a2) {
-    void *v1;
-    COBJText *v2;
-    char spc[72];
+void CaptureCommuNotice::PrintPlayerMessage(s32 box, s32 playerIndex) {
+    void *playerName;
+    COBJText *text;
+    char buffer[72];
 
-    v1 = gCommuDataManager->GetPlayerName(a2);
-    OS_SPrintf(spc, data_ov003_0211c1b0, v1, gMessageFiles.GetMessage(0x1000001, 1));
-    v2 = &mUnk_210;
-    v2->PrintText(a1, 0x70, 0, 1, spc, 1);
+    playerName = gCommuDataManager->GetPlayerName(playerIndex);
+    OS_SPrintf(buffer, gCommuNoticeNameFormat, playerName, gMessageFiles.GetMessage(0x1000001, 1));
+    text = &mText;
+    text->PrintText(box, 0x70, 0, 1, buffer, 1);
 }
 
-s32 Unkov003_020f8eacT::func_ov003_020f9330() {
-    s32 v1;
+s32 CaptureCommuNotice::TakeNewPlayers() {
+    s32 playerBits;
 
-    v1 = mUnk_25a;
-    mUnk_25a = 0;
-    return v1;
+    playerBits = mNewPlayerBits;
+    mNewPlayerBits = 0;
+    return playerBits;
 }
 
 CCaptureBeforeState::CCaptureBeforeState() {}
 
-void CCaptureBeforeState::Init(CCaptureContext *a1) {
-    CBinaryFileLoadManage *v1;
-    s32 v2;
+void CCaptureBeforeState::Init(CCaptureContext *context) {
+    CBinaryFileLoadManage *loadManage;
+    s32 wasAsync;
 
-    v1 = gBinaryFileLoadManage;
-    v2 = v1->mIsAsync;
-    v1->SetAsync(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
-    a1->mEnableFlags = a1->mEnableFlags & ~4;
-    if (a1->IsSinglePlay() != 0) {
+    loadManage = gBinaryFileLoadManage;
+    wasAsync = loadManage->mIsAsync;
+    loadManage->SetAsync(0, "CaptureBeforeState.cpp", 0x5c, __FUNCTION__);
+    context->mEnableFlags = context->mEnableFlags & ~4;
+    if (context->IsSinglePlay() != FALSE) {
         gMessageWindow.ReleaseMessageWindow();
     }
-    mUnk_68 = GX_GetVisiblePlane();
-    mUnk_60 = GetBgVramBanks();
-    mUnk_64 = GetObjVramBanks();
+    mSavedVisiblePlanes = GX_GetVisiblePlane();
+    mSavedBgBanks = GetBgVramBanks();
+    mSavedObjBanks = GetObjVramBanks();
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
     GX_SetBankForBG(0x10);
-    func_ov003_020f99f0(a1);
-    func_ov003_020f9aec(a1);
-    func_ov003_020f9fd4(a1);
-    gBinaryFileLoadManage->SetAsync(v2, "CaptureBeforeState.cpp", 0x70, __FUNCTION__);
+    LoadBackground(context);
+    PrintCaptureMessage(context);
+    SetupActors(context);
+    gBinaryFileLoadManage->SetAsync(wasAsync, "CaptureBeforeState.cpp", 0x70, __FUNCTION__);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 3, 0x1d, 2);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
@@ -274,73 +275,73 @@ void CCaptureBeforeState::Init(CCaptureContext *a1) {
     CCaptureState::mState = 0;
 }
 
-void CCaptureBeforeState::Leave(CCaptureContext *a1) {
-    a1->mEnableFlags = a1->mEnableFlags | 4;
-    mUnk_28.Release();
+void CCaptureBeforeState::Leave(CCaptureContext *context) {
+    context->mEnableFlags = context->mEnableFlags | 4;
+    mActorDataManage.Release();
     CActorManage::ReleaseActors();
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
-    GX_SetBankForBG(mUnk_60);
-    GX_SetBankForOBJ(mUnk_64);
+    GX_SetBankForBG(mSavedBgBanks);
+    GX_SetBankForOBJ(mSavedObjBanks);
     SetBgPriority(0, 3);
     SetBgPriority(1, 2);
-    GX_SetVisiblePlane(mUnk_68);
-    G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
-    BgControl b32;
-    struct BgControlParams b4;
+    GX_SetVisiblePlane(mSavedVisiblePlanes);
+    G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, FALSE);
+    BgControl bgControl;
+    struct BgControlParams bgParams;
 
-    b32.SetBg(1);
-    b4.SetControl_inline();
-    b4.mKind = BG_KIND_TEXT;
-    b4.mSizeCode = 2;
-    b4.mScreenBase = 6;
-    b4.mCharBase = 0;
-    b4.mColorMode = 0;
-    b32.SetControl(&b4);
+    bgControl.SetBg(1);
+    bgParams.SetControl_inline();
+    bgParams.mKind = BG_KIND_TEXT;
+    bgParams.mSizeCode = 2;
+    bgParams.mScreenBase = 6;
+    bgParams.mCharBase = 0;
+    bgParams.mColorMode = 0;
+    bgControl.SetControl(&bgParams);
     reg_G2_BG1OFS = 0;
     gMessageFiles.Unload(0x1000000);
     gMessageFiles.Unload(0x100010c);
-    if (a1->IsSinglePlay() != 0) {
+    if (context->IsSinglePlay() != FALSE) {
         gMessageWindow.Init(1, 2, 1);
     }
 }
 
-static inline s32 done967c(CActor *p) {
-    return p->mAnimPlayer.mCommandPos == 0;
+static inline s32 done967c(CActor *actor) {
+    return actor->mAnimPlayer.mCommandPos == NULL;
 }
-void CCaptureBeforeState::Proc(CCaptureContext *a1, s32 a2) {
-    CCaptureContext *p1 = a1;
-    s32 v2;
-    s32 v3;
-    struct CActor *v4;
-    s32 v8;
-    s32 v10;
-    Vec2 sp8;
-    Vec2 sp0;
+void CCaptureBeforeState::Proc(CCaptureContext *context, s32 frames) {
+    CCaptureContext *stateContext = context;
+    s32 height;
+    s32 newHeight;
+    struct CActor *thirdActor;
+    s32 fadeFrames;
+    s32 alpha;
+    Vec2 thirdTarget;
+    Vec2 firstTarget;
 
     switch (CCaptureState::CCaptureState::mState) {
         case 0:
             gScreenFaders.StartFadeIn(0, 2, 0);
-            mUnk_70 = 0x60;
+            mBandHeight = 0x60;
             mStateFrames = 0;
             CCaptureState::CCaptureState::mState = 1;
             mStateFrames = 0;
         case 1:
-            v2 = mUnk_70;
-            if (v2 != 0) {
-                v3 = v2 - 6;
-                mUnk_70 = v3;
-                if (v3 < 0) {
-                    mUnk_70 = 0;
+            height = mBandHeight;
+            if (height != 0) {
+                newHeight = height - 6;
+                mBandHeight = newHeight;
+                if (newHeight < 0) {
+                    mBandHeight = 0;
                 }
             } else {
                 mStateFrames = mStateFrames + 1;
                 if (mStateFrames >= 0x28) {
-                    v4 = GetActor(2);
-                    v4->Enable();
-                    sp8.mX = 0x30000;
-                    sp8.mY = 0x90000;
-                    (GetActor(2))->mMover.StartMoveByFrames(&sp8, 0xf);
+                    thirdActor = GetActor(2);
+                    thirdActor->Enable();
+                    thirdTarget.mX = 0x30000;
+                    thirdTarget.mY = 0x90000;
+                    (GetActor(2))->mMover.StartMoveByFrames(&thirdTarget, 0xf);
                     mStateFrames = 0;
                     CCaptureState::mState = 2;
                     mStateFrames = 0;
@@ -351,9 +352,9 @@ void CCaptureBeforeState::Proc(CCaptureContext *a1, s32 a2) {
             if ((GetActor(2))->mAnimPlayer.mElapsedTime >= 0x2c000) {
                 gSoundManager.StartStream(0x21a, 0x40);
                 ((GetActor(0)))->Enable();
-                sp0.mX = 0xa8000;
-                sp0.mY = 0x88000;
-                (GetActor(0))->mMover.StartMoveByFrames(&sp0, 3);
+                firstTarget.mX = 0xa8000;
+                firstTarget.mY = 0x88000;
+                (GetActor(0))->mMover.StartMoveByFrames(&firstTarget, 3);
                 CCaptureState::mState = 3;
                 mStateFrames = 0;
             }
@@ -369,15 +370,15 @@ void CCaptureBeforeState::Proc(CCaptureContext *a1, s32 a2) {
             break;
         case 5:
             mStateFrames = mStateFrames + 1;
-            v8 = mStateFrames;
-            v10 = 0x1f - ((v8 << 5) - v8) / 8;
-            if (v10 <= 0) {
-                v10 = 0;
+            fadeFrames = mStateFrames;
+            alpha = 0x1f - ((fadeFrames << 5) - fadeFrames) / 8;
+            if (alpha <= 0) {
+                alpha = 0;
                 ((GetActor(1)))->Disable();
                 CCaptureState::mState = 6;
-                mStateFrames = v10;
+                mStateFrames = alpha;
             }
-            (GetActor(1))->mAlpha = v10;
+            (GetActor(1))->mAlpha = alpha;
             break;
         case 6:
             if (done967c(GetActor(2)) == 1) {
@@ -394,242 +395,248 @@ void CCaptureBeforeState::Proc(CCaptureContext *a1, s32 a2) {
             }
             break;
         case 8:
-            if (gScreenFaders.IsFading(0) == 0) {
-                p1->RequestState(CAPTURE_STATE_NORMAL);
+            if (gScreenFaders.IsFading(0) == FALSE) {
+                stateContext->RequestState(CAPTURE_STATE_NORMAL);
             }
             break;
     }
-    CActorManage::UpdateActors(a2);
+    CActorManage::UpdateActors(frames);
 }
 
 void CCaptureBeforeState::Draw() {
-    if (mUnk_70 != 0) {
+    if (mBandHeight != 0) {
         gRenderer.AddDrawable(this);
     }
     CActorManage::Draw();
 }
 
 s32 CCaptureBeforeState::UpdateAfterVBlank() {
-    s32 v1;
-    s32 v2;
+    s32 scrollX;
+    s32 offset;
 
-    v1 = mUnk_6c - 0xc;
-    mUnk_6c = v1;
-    v2 = v1 & 0x1ff;
-    reg_G2_BG1OFS = v2;
-    return v2;
+    scrollX = mScrollX - 0xc;
+    mScrollX = scrollX;
+    offset = scrollX & 0x1ff;
+    reg_G2_BG1OFS = offset;
+    return offset;
 }
 
-void CCaptureBeforeState::func_ov003_020f99f0(CCaptureContext *a1) {
-    G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
+void CCaptureBeforeState::LoadBackground(CCaptureContext *context) {
+    G3X_SetClearColor(0, 0, 0x7fff, 0x3f, FALSE);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc;
-    struct BgFiles b0;
-    b0.mBg = 1;
-    b0.LoadFile(&b0.mCharFile, 0x255b, 0);
-    b0.LoadFile(&b0.mPaletteFile, 0x255c, 0);
-    b0.LoadFile(&b0.mScreenFile, 0x255d, 0);
+    struct BgFiles bgFiles;
+    bgFiles.mBg = 1;
+    bgFiles.LoadFile(&bgFiles.mCharFile, 0x255b, NULL);
+    bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x255c, NULL);
+    bgFiles.LoadFile(&bgFiles.mScreenFile, 0x255d, NULL);
     DC_StoreAll();
-    b0.UploadChars(0, 0, 0);
-    b0.UploadPalette(0, 0, 0);
-    b0.UploadScreenMap(0, 0, 0);
-    b0.UnloadCharFile();
-    b0.UnloadPaletteFile();
-    b0.UnloadScreenFile();
+    bgFiles.UploadChars(0, 0, 0);
+    bgFiles.UploadPalette(0, 0, 0);
+    bgFiles.UploadScreenMap(0, 0, 0);
+    bgFiles.UnloadCharFile();
+    bgFiles.UnloadPaletteFile();
+    bgFiles.UnloadScreenFile();
 }
 
-void CCaptureBeforeState::func_ov003_020f9aec(CCaptureContext *a1) {
-    u16 c;
-    MessageFiles *g;
-    CCapturePokemonManage *b;
-    struct CaptureSetup *h;
-    const char *d;
-    const char *e;
-    CBGText *a;
-    char f[128];
+void CCaptureBeforeState::PrintCaptureMessage(CCaptureContext *context) {
+    u16 browserNumber;
+    MessageFiles *messages;
+    CCapturePokemonManage *pokemonManage;
+    struct CaptureSetup *setup;
+    const char *messageText;
+    const char *nameText;
+    CBGText *bgText;
+    char buffer[128];
 
     gMessageFiles.FindOrLoad(0x1000000);
     gMessageFiles.FindOrLoad(0x100010c);
     gPaletteFiles.UploadRowByFileId(0, 0, 0xf, 0x1000117);
-    a = new CBGText;
-    a->SetupBg(2, 1, 3);
-    a->InitBoxes(1);
-    a->InitBox(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
-    b = gCapturePokemonManage;
-    c = gPokeParamTable.GetEntry((b->GetActor(0))->mPokemonId)->mBrowserNumber;
-    g = &gMessageFiles;
-    h = &gCaptureData.mSetup;
-    d = g->GetMessage(0x1000000, h->mMessageIndex);
-    if (b->CountPokemonLeft() > 1) {
-        if (h->mMessageIndex == 1) {
-            d = g->GetMessage(0x1000000, 0x12);
+    bgText = new CBGText;
+    bgText->SetupBg(2, 1, 3);
+    bgText->InitBoxes(1);
+    bgText->InitBox(0, 0x20, 2, 0, 0x15, 0x1c0, -1, 0, 0xf, 0x1000115, 0);
+    pokemonManage = gCapturePokemonManage;
+    browserNumber = gPokeParamTable.GetEntry((pokemonManage->GetActor(0))->mPokemonId)->mBrowserNumber;
+    messages = &gMessageFiles;
+    setup = &gCaptureData.mSetup;
+    messageText = messages->GetMessage(0x1000000, setup->mMessageIndex);
+    if (pokemonManage->CountPokemonLeft() > 1) {
+        if (setup->mMessageIndex == 1) {
+            messageText = messages->GetMessage(0x1000000, 0x12);
         }
-        if (h->mMessageIndex == 2) {
-            d = g->GetMessage(0x1000000, 0x13);
+        if (setup->mMessageIndex == 2) {
+            messageText = messages->GetMessage(0x1000000, 0x13);
         }
     }
-    e = g->GetMessage(0x100010c, c);
-    if (b->CountPokemonLeft() > 1) {
-        e = g->GetMessage(0x100010c, 0x1f0);
+    nameText = messages->GetMessage(0x100010c, browserNumber);
+    if (pokemonManage->CountPokemonLeft() > 1) {
+        nameText = messages->GetMessage(0x100010c, 0x1f0);
     }
     switch (gSaveData.GetLanguage()) {
         case 1:
-            if (b->CountPokemonLeft() > 1) {
-                OS_SPrintf(f, "%s%s%s%s%s", d, " ", e, " ", g->GetMessage(0x1000000, 0x10));
+            if (pokemonManage->CountPokemonLeft() > 1) {
+                OS_SPrintf(buffer, "%s%s%s%s%s", messageText, " ", nameText, " ",
+                           messages->GetMessage(0x1000000, 0x10));
             } else {
-                OS_SPrintf(f, "%s%s%s%s%s", d, " ", e, " ", g->GetMessage(0x1000000, 0xf));
+                OS_SPrintf(buffer, "%s%s%s%s%s", messageText, " ", nameText, " ", messages->GetMessage(0x1000000, 0xf));
             }
             break;
         case 2:
-            if (b->CountPokemonLeft() > 1) {
-                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->GetMessage(0x1000000, 0x10));
+            if (pokemonManage->CountPokemonLeft() > 1) {
+                OS_SPrintf(buffer, "%s%s%s%s%s", nameText, " ", messageText, " ",
+                           messages->GetMessage(0x1000000, 0x10));
             } else {
-                const char *k = g->GetMessage(0x1000000, 0xf);
+                const char *suffix = messages->GetMessage(0x1000000, 0xf);
 
-                if (h->mMessageIndex == 10 || h->mMessageIndex == 11) {
-                    OS_SPrintf(f, "%s%s%s%s%s", e, ", ", d, " ", k);
+                if (setup->mMessageIndex == 10 || setup->mMessageIndex == 11) {
+                    OS_SPrintf(buffer, "%s%s%s%s%s", nameText, ", ", messageText, " ", suffix);
                 } else {
-                    OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", k);
+                    OS_SPrintf(buffer, "%s%s%s%s%s", nameText, " ", messageText, " ", suffix);
                 }
             }
             break;
         case 3:
-            if (b->CountPokemonLeft() > 1) {
-                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->GetMessage(0x1000000, 0x10));
+            if (pokemonManage->CountPokemonLeft() > 1) {
+                OS_SPrintf(buffer, "%s%s%s%s%s", nameText, " ", messageText, " ",
+                           messages->GetMessage(0x1000000, 0x10));
             } else {
-                OS_SPrintf(f, "%s%s%s%s%s", e, " ", d, " ", g->GetMessage(0x1000000, 0xf));
+                OS_SPrintf(buffer, "%s%s%s%s%s", nameText, " ", messageText, " ", messages->GetMessage(0x1000000, 0xf));
             }
             break;
         case 4:
-            if (b->CountPokemonLeft() > 1) {
-                OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0x10), " ", e, " ", d);
+            if (pokemonManage->CountPokemonLeft() > 1) {
+                OS_SPrintf(buffer, "%s%s%s%s%s", messages->GetMessage(0x1000000, 0x10), " ", nameText, " ",
+                           messageText);
             } else {
-                OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0xf), " ", e, " ", d);
+                OS_SPrintf(buffer, "%s%s%s%s%s", messages->GetMessage(0x1000000, 0xf), " ", nameText, " ", messageText);
             }
             break;
         case 5:
-            if (b->CountPokemonLeft() > 1) {
-                OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0x10), " ", e, " ", d);
-            } else if (h->mMessageIndex == 10 || h->mMessageIndex == 11) {
-                OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0xf), " ", e, ", ", d);
+            if (pokemonManage->CountPokemonLeft() > 1) {
+                OS_SPrintf(buffer, "%s%s%s%s%s", messages->GetMessage(0x1000000, 0x10), " ", nameText, " ",
+                           messageText);
+            } else if (setup->mMessageIndex == 10 || setup->mMessageIndex == 11) {
+                OS_SPrintf(buffer, "%s%s%s%s%s", messages->GetMessage(0x1000000, 0xf), " ", nameText, ", ",
+                           messageText);
             } else {
-                OS_SPrintf(f, "%s%s%s%s%s", g->GetMessage(0x1000000, 0xf), " ", e, " ", d);
+                OS_SPrintf(buffer, "%s%s%s%s%s", messages->GetMessage(0x1000000, 0xf), " ", nameText, " ", messageText);
             }
             break;
     }
-    a->PrintText(0, 0x80, 0, 1, f, 1);
-    delete a;
+    bgText->PrintText(0, 0x80, 0, 1, buffer, 1);
+    delete bgText;
 }
 
-static inline void func_ov003_020f9fd4_inline2(CActor *a0, s32 a1) {
-    a0->mDrawImp.mScaleX = a1;
-    a0->mDrawImp.mScaleY = a1;
+static inline void SetupActors_inline2(CActor *actor, s32 scale) {
+    actor->mDrawImp.mScaleX = scale;
+    actor->mDrawImp.mScaleY = scale;
 }
 
-static inline s32 func_ov003_020f9fd4_inline3(CActor *a0) {
-    return a0->mHeightMotion.mBaseHeight + a0->mHeightMotion.mOffset;
+static inline s32 SetupActors_inline3(CActor *actor) {
+    return actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset;
 }
 
-void CCaptureBeforeState::func_ov003_020f9fd4(CCaptureContext *a1) {
-    struct ActorData *b;
-    struct ActorData *b2;
-    CCapturePokemonManage *c;
-    s32 d;
+void CCaptureBeforeState::SetupActors(CCaptureContext *context) {
+    struct ActorData *stateData;
+    struct ActorData *actorData;
+    CCapturePokemonManage *pokemonManage;
+    s32 idOrCount;
 
-    mUnk_28.Init(8);
+    mActorDataManage.Init(8);
     CActorManage::InitActors(20);
     for (s32 i = 0; i < 20; i++) {
         ((&(CActorManage &) *this))->AddActor(NULL, 1);
     }
-    b = mUnk_28.FindOrLoadData(0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    func_ov003_020f9fd4_inline(0)->SetData(b, 0);
-    func_ov003_020f9fd4_inline(0)->SetAnim(1, 0);
-    func_ov003_020f9fd4_inline(0)->mUsesFixedSortKey = 1;
-    func_ov003_020f9fd4_inline(0)->mFixedSortKey = 0x200;
-    func_ov003_020f9fd4_inline(0)->SetPositionXY(0x150000, 0x88000);
-    func_ov003_020f9fd4_inline(1)->SetData(b, 0);
-    func_ov003_020f9fd4_inline(1)->SetAnim(1, 0);
-    func_ov003_020f9fd4_inline(1)->mUsesFixedSortKey = 1;
-    func_ov003_020f9fd4_inline(1)->mFixedSortKey = 0x201;
-    func_ov003_020f9fd4_inline(1)->SetPositionXY(0xa8000, 0x88000);
-    func_ov003_020f9fd4_inline(1)->SetSolidColor(0x7fff);
-    if (a1->func_ov003_020d40e0() != 0) {
-        d = !gSaveData.GetSaveValue_inline2() ? 0x2559 : 0x255a;
+    stateData = mActorDataManage.FindOrLoadData(0x100011b, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    SetupActors_inline(0)->SetData(stateData, NULL);
+    SetupActors_inline(0)->SetAnim(1, 0);
+    SetupActors_inline(0)->mUsesFixedSortKey = TRUE;
+    SetupActors_inline(0)->mFixedSortKey = 0x200;
+    SetupActors_inline(0)->SetPositionXY(0x150000, 0x88000);
+    SetupActors_inline(1)->SetData(stateData, NULL);
+    SetupActors_inline(1)->SetAnim(1, 0);
+    SetupActors_inline(1)->mUsesFixedSortKey = TRUE;
+    SetupActors_inline(1)->mFixedSortKey = 0x201;
+    SetupActors_inline(1)->SetPositionXY(0xa8000, 0x88000);
+    SetupActors_inline(1)->SetSolidColor(0x7fff);
+    if (context->func_ov003_020d40e0() != 0) {
+        idOrCount = !gSaveData.GetSaveValue_inline2() ? 0x2559 : 0x255a;
     } else {
-        d = !gSaveData.GetSaveValue_inline2() ? 0x2557 : 0x2558;
+        idOrCount = !gSaveData.GetSaveValue_inline2() ? 0x2557 : 0x2558;
     }
-    b = mUnk_28.FindOrLoadData(d, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    func_ov003_020f9fd4_inline(2)->SetData(b, 0);
-    func_ov003_020f9fd4_inline(2)->SetAnim(1, 0);
-    func_ov003_020f9fd4_inline(2)->SetPositionXY(0x120000, 0x90000);
-    b = mUnk_28.FindOrLoadData(0x18fb, 0xffff, 5, 0, 0, 0, 0, 0, 0);
-    func_ov003_020f9fd4_inline(3)->SetData(b, 0);
-    func_ov003_020f9fd4_inline(3)->SetAnim(1, 0);
-    func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(3), 0x800);
-    func_ov003_020f9fd4_inline(3)->SetPositionXY(0x48000, 0x88000);
-    func_ov003_020f9fd4_inline(3)->mUsesFixedSortKey = 1;
-    func_ov003_020f9fd4_inline(3)->mFixedSortKey = 0x200;
-    c = gCapturePokemonManage;
-    d = c->CountPokemonLeft();
+    stateData = mActorDataManage.FindOrLoadData(idOrCount, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    SetupActors_inline(2)->SetData(stateData, NULL);
+    SetupActors_inline(2)->SetAnim(1, 0);
+    SetupActors_inline(2)->SetPositionXY(0x120000, 0x90000);
+    stateData = mActorDataManage.FindOrLoadData(0x18fb, 0xffff, 5, 0, 0, 0, 0, 0, 0);
+    SetupActors_inline(3)->SetData(stateData, NULL);
+    SetupActors_inline(3)->SetAnim(1, 0);
+    SetupActors_inline2(SetupActors_inline(3), 0x800);
+    SetupActors_inline(3)->SetPositionXY(0x48000, 0x88000);
+    SetupActors_inline(3)->mUsesFixedSortKey = TRUE;
+    SetupActors_inline(3)->mFixedSortKey = 0x200;
+    pokemonManage = gCapturePokemonManage;
+    idOrCount = pokemonManage->CountPokemonLeft();
     s32 i = 0;
-    if (d > 0) {
-        for (; i < d; i++) {
-            CCapturePokemon *e = c->GetActor(i);
-            CapturePokemonParam *f = e->mCaptureParam;
-            PokeParam *g = e->mPokeParam;
-            CActor *k;
-            s32 h;
+    if (idOrCount > 0) {
+        for (; i < idOrCount; i++) {
+            CCapturePokemon *pokemon = pokemonManage->GetActor(i);
+            CapturePokemonParam *param = pokemon->mCaptureParam;
+            PokeParam *pokeParam = pokemon->mPokeParam;
+            CActor *shadow;
+            s32 heightOrScale;
 
-            b2 = gCaptureActorDataManage.FindData(f->mActorNumber + 0x6b7, 1, e->mLoadFlags);
-            func_ov003_020f9fd4_inline(i + 4)->SetData(b2, 0);
-            func_ov003_020f9fd4_inline(i + 4)->SetAnim(1, 1);
-            func_ov003_020f9fd4_inline(i + 4)->SetPositionXY((0xd0 - i * 24) << 12, (0x54 - i) << 12);
-            h = f->mBaseHeight << 12;
-            func_ov003_020f9fd4_inline(i + 4)->mHeightMotion.mBaseHeight = h;
-            func_ov003_020f9fd4_inline(i + 4)->Enable();
-            if (e->mPokemonId == 0x68) {
-                func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(i + 4), 0x2000);
+            actorData = gCaptureActorDataManage.FindData(param->mActorNumber + 0x6b7, 1, pokemon->mLoadFlags);
+            SetupActors_inline(i + 4)->SetData(actorData, NULL);
+            SetupActors_inline(i + 4)->SetAnim(1, 1);
+            SetupActors_inline(i + 4)->SetPositionXY((0xd0 - i * 24) << 12, (0x54 - i) << 12);
+            heightOrScale = param->mBaseHeight << 12;
+            SetupActors_inline(i + 4)->mHeightMotion.mBaseHeight = heightOrScale;
+            SetupActors_inline(i + 4)->Enable();
+            if (pokemon->mPokemonId == 0x68) {
+                SetupActors_inline2(SetupActors_inline(i + 4), 0x2000);
             }
-            b2 = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
-            func_ov003_020f9fd4_inline(i + 12)->SetData(b2, 0);
-            func_ov003_020f9fd4_inline(i + 12)->SetAnim(1, 1);
-            k = func_ov003_020f9fd4_inline(i + 12);
-            k->SetPosition(func_ov003_020f9fd4_inline(i + 4)->GetPosition());
-            h = (g->mShadowScale << 12) >> 6;
-            h = MUL_FIXED12_ROUNDED(
-                h, (s32) (((s64) (0x60000 - func_ov003_020f9fd4_inline3(func_ov003_020f9fd4_inline(i + 4))) << 12) /
-                          0x60000));
-            func_ov003_020f9fd4_inline2(func_ov003_020f9fd4_inline(i + 12), h);
-            func_ov003_020f9fd4_inline(i + 12)->mAlpha = 0x10;
-            func_ov003_020f9fd4_inline(i + 12)->mSortOffsetY = -0x100;
-            func_ov003_020f9fd4_inline(i + 12)->Enable();
+            actorData = gCaptureActorDataManage.FindData(0x18dc, 1, 0x45);
+            SetupActors_inline(i + 12)->SetData(actorData, NULL);
+            SetupActors_inline(i + 12)->SetAnim(1, 1);
+            shadow = SetupActors_inline(i + 12);
+            shadow->SetPosition(SetupActors_inline(i + 4)->GetPosition());
+            heightOrScale = (pokeParam->mShadowScale << 12) >> 6;
+            heightOrScale = MUL_FIXED12_ROUNDED(
+                heightOrScale,
+                (s32) (((s64) (0x60000 - SetupActors_inline3(SetupActors_inline(i + 4))) << 12) / 0x60000));
+            SetupActors_inline2(SetupActors_inline(i + 12), heightOrScale);
+            SetupActors_inline(i + 12)->mAlpha = 0x10;
+            SetupActors_inline(i + 12)->mSortOffsetY = -0x100;
+            SetupActors_inline(i + 12)->Enable();
         }
     }
 }
 
-s32 CCaptureBeforeState::func_v2(s32 a1, struct Vec2 *a2) {
+s32 CCaptureBeforeState::func_v2(s32 depth, struct Vec2 *unused) {
     G3_RestoreMtx(0);
-    G3_Translate(0, 0, a1 + 1);
+    G3_Translate(0, 0, depth + 1);
     return 1;
 }
 
-void CCaptureBeforeState::func_v3(IDrawableListener *a1) {
+void CCaptureBeforeState::func_v3(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0;
     G3_PolygonAttr(0, 0, 3, 0, 0x1f, 0);
     G3_Color(0);
     G3_Begin(1);
     G3_Vtx(0, 0, 0);
-    reg_G3_VTX_XY = (u16) (s16) mUnk_70 << 0x10;
-    reg_G3_VTX_XY = (u16) (s16) mUnk_70 << 0x10 | 0x100;
+    reg_G3_VTX_XY = (u16) (s16) mBandHeight << 0x10;
+    reg_G3_VTX_XY = (u16) (s16) mBandHeight << 0x10 | 0x100;
     G3_VtxXY(0x100, 0);
     G3_End();
     G3_Begin(1);
-    reg_G3_VTX_16 = (u16) (s16) (0xc0 - mUnk_70) << 0x10;
+    reg_G3_VTX_16 = (u16) (s16) (0xc0 - mBandHeight) << 0x10;
     reg_G3_VTX_16 = 0;
     G3_VtxXY(0, 0xc0);
     G3_VtxXY(0x100, 0xc0);
-    reg_G3_VTX_XY = (u16) (s16) (0xc0 - mUnk_70) << 0x10 | 0x100;
+    reg_G3_VTX_XY = (u16) (s16) (0xc0 - mBandHeight) << 0x10 | 0x100;
     G3_End();
-    if (a1 != 0) {
-        a1->OnDrawDone();
+    if (listener != NULL) {
+        listener->OnDrawDone();
     }
 }

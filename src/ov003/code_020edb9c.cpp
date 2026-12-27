@@ -75,7 +75,7 @@ CCapturePokemon::CCapturePokemon() : mActionTimer(0), mActionStep(0), mAction(0)
     mGuardEffectActor.mSortOffsetY = -0xff;
     mGuardEffectActor.mDrawImp.mPolygonId = 0x25;
     mCaptureStatus = 0;
-    mUnk_1d4.mUnk_08 = 0x8000;
+    mHitCircle.mRadius = 0x8000;
     mSizeScale = 0x1000;
 }
 
@@ -103,11 +103,11 @@ void CCapturePokemon::InitPokemon() {
     mHeightTimer = 0;
     mFlags = CAPTURE_POKEMON_FLAG_SHADOW;
     mLoadFlags = 0x4c;
-    mCapturedEffect.func_ov003_020f85d8();
+    mCapturedEffect.Reset();
     mCaptureChargeLevel = 0;
     mChangeRequestFlags = 0;
     mChangeAnim = NULL;
-    mSkillSet = data_ov003_021222c0.AllocSkillSet();
+    mSkillSet = gCapturePokemonSkillManageObject.AllocSkillSet();
     slot = mSkillSlots;
     i = 0;
     do {
@@ -118,23 +118,23 @@ void CCapturePokemon::InitPokemon() {
     mScriptBlock = NULL;
     mScriptRunners[0].Init(mAiScriptStack, 0x80);
     mScriptRunners[1].Init(mActionScriptStack, 0x80);
-    mScriptManage.func_ov003_020f7a48();
+    mScriptManage.Init();
     mCommandSerial = 0;
     mHitSerial = 0;
     mSoundManager = (&gSoundManager);
 }
 
 void CCapturePokemon::ReleasePokemon() {
-    Unkov003_020f7d70 *skillSet;
+    CapturePokemonSkillSet *skillSet;
 
     if (mPokemonState != NULL) {
         delete mPokemonState;
         mPokemonState = NULL;
     }
-    mScriptManage.func_ov003_020f7ae0();
+    mScriptManage.Release();
     skillSet = mSkillSet;
     if (skillSet != NULL) {
-        skillSet->func_ov003_020f8188();
+        skillSet->DetachOwner();
     }
     mSkillSet = NULL;
 }
@@ -154,7 +154,7 @@ void CCapturePokemon::ResetPokemon() {
     mDrawImp.mScaleY = 0x1000;
     mAlpha = 0x1f;
     if (mSkillSet != NULL) {
-        mSkillSet->func_ov003_020f8114();
+        mSkillSet->StopCurrentSkill();
     }
     if (mUnusedActor.mEnabled != FALSE) {
         mUnusedActor.Disable();
@@ -167,7 +167,7 @@ void CCapturePokemon::ResetPokemon() {
         }
     }
     mFlags &= ~CAPTURE_POKEMON_FLAG_AI;
-    mUnk_1e0 = 1;
+    mIsHittable = TRUE;
     mRecoveryDelayFrames = 0;
     mRecoveryIntervalFrames = 0;
     mDelayedHitLockTimer = 0;
@@ -177,7 +177,7 @@ void CCapturePokemon::ResetPokemon() {
 }
 
 void CCapturePokemon::ResetAction() {
-    Unkov003_020f7d70 *skillSet;
+    CapturePokemonSkillSet *skillSet;
     BOOL isHost;
     s32 isReady;
     s32 t0;
@@ -186,7 +186,7 @@ void CCapturePokemon::ResetAction() {
 
     skillSet = mSkillSet;
     if (skillSet) {
-        skillSet->func_ov003_020f8114();
+        skillSet->StopCurrentSkill();
     }
     isHost = IsCaptureHost();
     if (isHost) {
@@ -229,7 +229,7 @@ void CCapturePokemon::UpdatePokemon(u32 frames) {
         } else if (mDelayedHitLockTimer == 0) {
             CCaptureActor::Update(frames);
             captureParam = mCaptureParam;
-            func_ov003_020f8dd4(captureParam->mHitOffsetX << 0xc, captureParam->mHitOffsetY << 0xc);
+            UpdateHitCircle(captureParam->mHitOffsetX << 0xc, captureParam->mHitOffsetY << 0xc);
             if ((mStatus & CAPTURE_POKEMON_STATUS_NO_RECOVERY) == 0) {
                 UpdatePointRecovery();
             }
@@ -252,14 +252,14 @@ void CCapturePokemon::UpdatePokemon(u32 frames) {
     UpdateParts(frames);
 }
 
-static inline struct Vec2 func_ov003_020ef740_xy(Unkov003_020e16d0V v) {
+static inline struct Vec2 func_ov003_020ef740_xy(CaptureHitCircle v) {
     return v;
 }
 static inline void func_ov003_020ef740_put(CActor *a, struct Vec2 p) {
     a->SetPositionXY(p.mX, p.mY);
 }
-static inline Unkov003_020e16d0V func_ov003_020ef740_pos(CCapturePokemon *a) {
-    return a->mUnk_1d4;
+static inline CaptureHitCircle func_ov003_020ef740_pos(CCapturePokemon *a) {
+    return a->mHitCircle;
 }
 
 // non-matching: frame, order
@@ -275,7 +275,7 @@ void CCapturePokemon::UpdateParts(s32 a1) {
         obj->mUnusedActor.SetPosition(obj->GetPosition());
         obj->mUnusedActor.Update(a1);
     }
-    Unkov003_020e16d0V w = func_ov003_020ef740_pos(obj);
+    CaptureHitCircle w = func_ov003_020ef740_pos(obj);
     func_ov003_020ef740_put(&obj->mGuardEffectActor, func_ov003_020ef740_xy(w));
     UnkS16x3 *v8 = obj->mAnimPlayer.GetPoint(0);
     if (v8 != NULL) {
@@ -293,7 +293,7 @@ void CCapturePokemon::UpdateParts(s32 a1) {
     obj->mHPDisplay.Update(a1);
     obj->mStatusActor.Update(a1);
     obj->mGuardEffectActor.Update(a1);
-    obj->mCapturedEffect.func_ov003_020f8668(a1);
+    obj->mCapturedEffect.Update(a1);
 }
 
 void CCapturePokemon::UpdateHeightChange(s32 frames) {
@@ -452,7 +452,7 @@ void CCapturePokemon::UpdateCaptured(s32 frames) {
                 return;
             }
             gEnvEffectManage.StopEffect(0xa4, -1);
-            mCapturedEffect.func_ov003_020f88b0();
+            mCapturedEffect.Finish();
             SpawnCaptureParticles();
             shadow = &mShadowActor;
             mHeightMotion.mBaseHeight = 0x190000;
@@ -569,9 +569,9 @@ void CCapturePokemon::UpdateAction(s32 frames) {
                     if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.UpdateAction_inline()) {
                         SetSkillEndAnim(mSkillSlot);
                         mActionStep = 1;
-                        CPokemonSkill *endSkill = mSkillSet ? mSkillSet->mUnk_30 : NULL;
+                        CPokemonSkill *endSkill = mSkillSet ? mSkillSet->mCurrentSkill : NULL;
                         if (endSkill && DoesSkillMoveUser(endSkill)) {
-                            mSkillSet->func_ov003_020f8114();
+                            mSkillSet->StopCurrentSkill();
                         }
                     }
                 } else if (mAnimPlayer.UpdateAction_inline()) {
@@ -582,9 +582,9 @@ void CCapturePokemon::UpdateAction(s32 frames) {
                 mActionTimer = 2;
                 if (mAnimPlayer.mLooped != FALSE || mAnimPlayer.UpdateAction_inline()) {
                     mActionTimer = 0;
-                    CPokemonSkill *doneSkill = mSkillSet ? mSkillSet->mUnk_30 : NULL;
+                    CPokemonSkill *doneSkill = mSkillSet ? mSkillSet->mCurrentSkill : NULL;
                     if (doneSkill && DoesSkillMoveUser(doneSkill)) {
-                        mSkillSet->func_ov003_020f8114();
+                        mSkillSet->StopCurrentSkill();
                     }
                 }
             }
@@ -596,7 +596,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
         }
     }
     if (mAction == 8) {
-        mUnk_1e0 = 0;
+        mIsHittable = FALSE;
         if (HasAnim(0x1000000)) {
             switch (mActionStep) {
                 case 0:
@@ -626,7 +626,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
                     if (mActionTimer < 30) {
                         if (mAnimPlayer.UpdateAction_inline()) {
                             mActionTimer = 0;
-                            mUnk_1e0 = 1;
+                            mIsHittable = TRUE;
                         } else {
                             mActionTimer++;
                         }
@@ -652,7 +652,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
             }
             if (mActionTimer == 0) {
                 mAlpha = 31;
-                mUnk_1e0 = 1;
+                mIsHittable = TRUE;
             }
         } else {
             if (mActionTimer == 59) {
@@ -676,7 +676,7 @@ void CCapturePokemon::UpdateAction(s32 frames) {
                 mDrawImp.mScaleY = 4096.0f * (1.0f + 0.1f * (10 - stretchStep));
             }
             if (mActionTimer == 0) {
-                mUnk_1e0 = 1;
+                mIsHittable = TRUE;
             }
         }
     }
@@ -780,7 +780,7 @@ BOOL CCapturePokemon::UpdateSetup() {
                 pokemon->SetData(data, NULL);
             }
             pokemon->SetAnim(1, 0);
-            script = pokemon->mScriptManage.func_ov003_020f7ca8(pokemon->mScriptNumber);
+            script = pokemon->mScriptManage.GetScriptBlock(pokemon->mScriptNumber);
             pokemon->mScriptBlock = script;
             if (script != NULL) {
                 if (IsCaptureHost()) {
@@ -793,7 +793,7 @@ BOOL CCapturePokemon::UpdateSetup() {
                 pokemon->mStatusActor.Enable();
                 pokemon->mSkillMarkActor.SetData(effectData, NULL);
                 pokemon->mSkillMarkActor.Enable();
-                pokemon->mCapturedEffect.func_ov003_020f85e4(&gCaptureActorDataManage);
+                pokemon->mCapturedEffect.SetupActors(&gCaptureActorDataManage);
                 pokemon->mUnusedActor.SetData(manage->FindData(0x18d9, 0xff, 0x45), NULL);
                 shadowData = context->IsSkyCapture() != 0 ? manage->FindData(0x18dd, 1, 0x45)
                                                           : manage->FindData(0x18dc, 1, 0x45);
@@ -837,25 +837,25 @@ BOOL CCapturePokemon::UpdateSetup() {
 }
 
 void CCapturePokemon::RefreshForNewAction(s32 frames) {
-    Unkov003_020f7d70 *skillSet;
+    CapturePokemonSkillSet *skillSet;
     CPokemonSkill *skill;
 
     if (!gCurrentCaptureContext->IsSinglePlay()) {
         mDrawImp.mScaleX = 0x1000;
         mDrawImp.mScaleY = 0x1000;
         mAlpha = 0x1f;
-        mUnk_1e0 = 1;
+        mIsHittable = TRUE;
         if (mLoadFlags == 0x6c) {
             mDrawImp.mPaletteNumber = 0;
         }
         skillSet = mSkillSet;
-        skill = skillSet ? skillSet->mUnk_30 : NULL;
+        skill = skillSet ? skillSet->mCurrentSkill : NULL;
         if (skill && DoesSkillMoveUser(skill) != FALSE) {
-            mSkillSet->func_ov003_020f8114();
+            mSkillSet->StopCurrentSkill();
         }
     }
     CCaptureActor::Update(frames);
-    func_ov003_020f8dd4(mCaptureParam->mHitOffsetX << 0xc, mCaptureParam->mHitOffsetY << 0xc);
+    UpdateHitCircle(mCaptureParam->mHitOffsetX << 0xc, mCaptureParam->mHitOffsetY << 0xc);
     UpdateParts(frames);
 }
 
@@ -926,7 +926,7 @@ void CCapturePokemon::Draw() {
     } else {
         mHPDisplay.SetPoints(mPoints);
         mHPDisplay.Draw();
-        mCapturedEffect.func_ov003_020f872c();
+        mCapturedEffect.Draw();
         if (mParticleTimer != 0) {
             for (s32 i = 0; i < 8; i++) {
                 mCaptureParticles[i].Draw();
@@ -991,9 +991,9 @@ static inline Vec2 ApplyCaptureParam_inline(s32 a0, s32 a1) {
 }
 
 static inline void ApplyCaptureParam_inline2(CCapturePokemon *a0, Vec2 a1, s32 a2) {
-    a0->mUnk_1d4.mX = a1.mX;
-    a0->mUnk_1d4.mY = a1.mY;
-    a0->mUnk_1d4.mUnk_08 = a2;
+    a0->mHitCircle.mX = a1.mX;
+    a0->mHitCircle.mY = a1.mY;
+    a0->mHitCircle.mRadius = a2;
 }
 
 void CCapturePokemon::ApplyCaptureParam(CapturePokemonParam *captureParam) {
@@ -1028,11 +1028,11 @@ void CCapturePokemon::ApplyCaptureParam(CapturePokemonParam *captureParam) {
             slot->mUnk_09 = 0;
         }
         if (mSkillSet != NULL) {
-            mSkillSet->func_ov003_020f7efc(i, slot->mUnk_00, 1);
-            mSkillSet->mUnk_0c[i] = slot->mUnk_02;
+            mSkillSet->SetSkill(i, slot->mUnk_00, TRUE);
+            mSkillSet->mSkillDamage[i] = slot->mUnk_02;
         }
     }
-    func_ov003_020f8588();
+    ApplyExtraSkills();
     if (mPokemonId == 0x68 || mPokemonId == 0x1a0) {
         SetBigSize(1);
     }
@@ -1042,13 +1042,13 @@ void CCapturePokemon::LoadScript() {
     switch (mGuardState) {
         case 0:
         case 1:
-            mScriptNumber = func_ov003_020f79d8(mCaptureParam->mScriptNumber);
+            mScriptNumber = GetCapturePokemonScriptFileId(mCaptureParam->mScriptNumber);
             break;
         case 2:
-            mScriptNumber = func_ov003_020f79d8(mCaptureParam->mAltScriptNumber);
+            mScriptNumber = GetCapturePokemonScriptFileId(mCaptureParam->mAltScriptNumber);
             break;
     }
-    mScriptManage.func_ov003_020f7b88(0, mScriptNumber);
+    mScriptManage.LoadScript(0, mScriptNumber);
 }
 
 void CCapturePokemon::SetBigSize(s32 isBig) {
@@ -1122,9 +1122,9 @@ void CCapturePokemon::SetGuardState(s32 guardState, s32 skipsOnEffect) {
 }
 
 static inline void func_020f147c_set(CCapturePokemon *a0, Vec2 p, Vec2 d, s32 h) {
-    a0->mUnk_1d4.mX = p.mX;
-    a0->mUnk_1d4.mY = p.mY;
-    a0->mUnk_1d4.mUnk_08 = h;
+    a0->mHitCircle.mX = p.mX;
+    a0->mHitCircle.mY = p.mY;
+    a0->mHitCircle.mRadius = h;
 }
 
 void CCapturePokemon::SetSizeScale(s32 scale) {
@@ -1176,9 +1176,9 @@ void CCapturePokemon::UseSkill(s32 slot, s32 scriptArg, s32 secondScriptArg) {
         return;
     }
     pokemon->mSkillSlot = slot;
-    pokemon->mSkillSet->func_ov003_020f803c(slot, pokemon, secondScriptArg, scriptArg);
-    pokemon->mActiveSkillDamage = pokemon->mSkillSet->mUnk_0c[slot];
-    CPokemonSkill *skill = pokemon->mSkillSet != NULL ? pokemon->mSkillSet->mUnk_30 : NULL;
+    pokemon->mSkillSet->StartSkill(slot, pokemon, secondScriptArg, scriptArg);
+    pokemon->mActiveSkillDamage = pokemon->mSkillSet->mSkillDamage[slot];
+    CPokemonSkill *skill = pokemon->mSkillSet != NULL ? pokemon->mSkillSet->mCurrentSkill : NULL;
     if (skill == NULL) {
         return;
     }
@@ -1195,7 +1195,7 @@ void CCapturePokemon::UseSkill(s32 slot, s32 scriptArg, s32 secondScriptArg) {
 }
 
 void CCapturePokemon::UseSkillNow(s32 slot, s32 scriptArg, s32 secondScriptArg) {
-    Unkov003_020f7d70 *skillSet;
+    CapturePokemonSkillSet *skillSet;
     CActor *mark;
 
     if (slot == -1 || !((skillSet = mSkillSet))) {
@@ -1203,8 +1203,8 @@ void CCapturePokemon::UseSkillNow(s32 slot, s32 scriptArg, s32 secondScriptArg) 
     }
     mark = &mSkillMarkActor;
     mark->Disable();
-    mSkillSet->func_ov003_020f8084(slot, this, secondScriptArg, scriptArg);
-    mActiveSkillDamage = mSkillSet->mUnk_0c[slot];
+    mSkillSet->StartSkillNow(slot, this, secondScriptArg, scriptArg);
+    mActiveSkillDamage = mSkillSet->mSkillDamage[slot];
 }
 
 void CCapturePokemon::UseSkillAt(s32 slot, Vec2 *target, s32 scriptArg) {
@@ -1216,9 +1216,9 @@ void CCapturePokemon::UseSkillAt(s32 slot, Vec2 *target, s32 scriptArg) {
         return;
     }
     pokemon->mSkillSlot = slot;
-    pokemon->mSkillSet->func_ov003_020f80cc(slot, pokemon, target, scriptArg);
-    pokemon->mActiveSkillDamage = pokemon->mSkillSet->mUnk_0c[slot];
-    CPokemonSkill *skill = pokemon->mSkillSet != NULL ? pokemon->mSkillSet->mUnk_30 : NULL;
+    pokemon->mSkillSet->StartSkillTowardPoint(slot, pokemon, target, scriptArg);
+    pokemon->mActiveSkillDamage = pokemon->mSkillSet->mSkillDamage[slot];
+    CPokemonSkill *skill = pokemon->mSkillSet != NULL ? pokemon->mSkillSet->mCurrentSkill : NULL;
     if (skill == NULL) {
         return;
     }
@@ -1278,7 +1278,7 @@ void CCapturePokemon::StartCapture() {
     CCapturePokemonManage *manage;
     s32 y;
     s32 effectSlot;
-    Unkov003_020f7d70 *skillSet;
+    CapturePokemonSkillSet *skillSet;
     struct Vec2 position;
 
     mCaptureTimer = 0x3c;
@@ -1294,7 +1294,7 @@ void CCapturePokemon::StartCapture() {
     setup = &gCaptureData.mSetup;
     capturedCount = gCapturePokemonManage->mFrameCaptureCount;
     displayFrames = (setup->mFlags & 1) != 0 ? 0xf0 : capturedCount * 6 + 0x3c;
-    mCapturedEffect.func_ov003_020f8770(this, displayFrames);
+    mCapturedEffect.Start(this, displayFrames);
     manage = gCapturePokemonManage;
     manage->mFrameCaptureCount = manage->mFrameCaptureCount + 1;
     if ((setup->mFlags & 1) != 0) {
@@ -1319,7 +1319,7 @@ void CCapturePokemon::StartCapture() {
     if (skillSet == NULL) {
         return;
     }
-    skillSet->func_ov003_020f8188();
+    skillSet->DetachOwner();
     mSkillSet = NULL;
 }
 
