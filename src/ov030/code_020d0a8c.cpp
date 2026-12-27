@@ -738,24 +738,24 @@ s32 CSignMemoListState::UpdateInput(CSignMemoContext *context) {
     }
     if (mSelectedIndex == oldIndex) {
         pressedKeys = padKey->mPressed;
-        if ((u16) (pressedKeys & 1) != 0) {
+        if ((u16) (pressedKeys & PAD_KEY_A) != 0) {
             if (CanEditSignMemoTwin(context) == TRUE) {
                 result = 1;
             }
-        } else if ((u16) (pressedKeys & 2) != 0) {
+        } else if ((u16) (pressedKeys & PAD_KEY_B) != 0) {
             result = -1;
         } else {
             repeatKeys = padKey->mRepeat;
-            if ((u16) (repeatKeys & 0x80) != 0) {
+            if ((u16) (repeatKeys & PAD_KEY_DIRECTION_DOWN) != 0) {
                 MoveSelection(SIGN_MEMO_MOVE_ROW, 1, 4, 8);
-            } else if ((u16) (repeatKeys & 0x40) != 0) {
+            } else if ((u16) (repeatKeys & PAD_KEY_DIRECTION_UP) != 0) {
                 MoveSelection(SIGN_MEMO_MOVE_ROW, -1, 4, 8);
             }
             if (mSelectedIndex == oldIndex) {
                 sideKeys = padKey->mRepeat;
-                if ((u16) (sideKeys & 0x20) != 0) {
+                if ((u16) (sideKeys & PAD_KEY_DIRECTION_LEFT) != 0) {
                     MoveSelection(SIGN_MEMO_MOVE_COLUMN, -1, 4, 8);
-                } else if ((u16) (sideKeys & 0x10) != 0) {
+                } else if ((u16) (sideKeys & PAD_KEY_DIRECTION_RIGHT) != 0) {
                     MoveSelection(SIGN_MEMO_MOVE_COLUMN, 1, 4, 8);
                 }
             }

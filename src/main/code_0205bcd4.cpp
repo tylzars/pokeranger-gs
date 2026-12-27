@@ -127,7 +127,7 @@ void SaveData::ResetSaveData() {
     GetSaveBlock()->mPokePortIdCount = 0;
     SetMultiPartnerUnlocked(0, TRUE);
     SetMultiPartner(0);
-    SetMultiQuestState(1, 1, FALSE);
+    SetMultiQuestState(1, MULTI_QUEST_STATE_OPEN, FALSE);
     GetSaveBlock()->mMultiPlayPoints = 0;
     GetSaveBlock()->mMultiPlayPointsKey = 0;
     GetSaveBlock()->mMultiPlayLevel = 1;

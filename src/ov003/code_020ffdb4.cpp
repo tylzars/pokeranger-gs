@@ -114,7 +114,7 @@ void CSkyScene::LoadResource() {
     mContext = &gSkyContextObject;
     mState = mContext->GetState(SKY_STATE_NORMAL);
     mContext->mState = SKY_STATE_NORMAL;
-    gMessageWindow.Init(2, 0, 1);
+    gMessageWindow.Init(2, MESSAGE_SOUND_SET_COMMON, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 5, 0xb, 0x1d, 2);
     InitContext();
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 2;

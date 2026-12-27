@@ -60,7 +60,7 @@ void PokemonDetail::ReadPokemonData() {
         gSaveData.SetSceneArg(1, -1);
         gSaveData.SetSceneArg(2, -1);
     } else if (mPokemonId >= 0x1f4) {
-        mBrowserState = 7;
+        mBrowserState = BROWSER_ENTRY_PARTNER;
     } else {
         mBrowserState = *(u8 *) gSaveData.GetBrowserEntry(pokemonRow->mBrowserNumber);
     }
@@ -91,16 +91,16 @@ void PokemonDetail::PrintPokemonText() {
     char numberText[4];
 
     messages = &gMessageFiles;
-    if (mBrowserState > 1) {
+    if (mBrowserState > BROWSER_ENTRY_LISTED) {
         mMenuManager->PrintLabelText(1, 1, messages->GetMessage(0x1000109, mAssistRateIndex + 1), 0x26, 1, 1, 1, FALSE);
     }
-    if (mBrowserState > 2) {
+    if (mBrowserState > BROWSER_ENTRY_MET) {
         mMenuManager->PrintLabelText(1, 3, messages->GetMessage(0x1000106, mAssistKind + 1), 0x26, 1, 1, 1, FALSE);
     }
-    if (mBrowserState > 2) {
+    if (mBrowserState > BROWSER_ENTRY_MET) {
         mMenuManager->PrintLabelText(1, 5, messages->GetMessage(0x1000108, mFieldMoveKind + 1), 0x26, 1, 1, 1, FALSE);
     }
-    if (mBrowserState > 0) {
+    if (mBrowserState > BROWSER_ENTRY_UNKNOWN) {
         mMenuManager->PrintLabelText(1, 6, messages->GetMessage(0x100010c, mBrowserNumber), 0x22, 2, 1, 1, TRUE);
     }
     number = LookupShownNumber(mPokemonId);
@@ -124,7 +124,7 @@ void PokemonDetail::PrintPokemonText() {
         mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(0x100003d, 0x1f1), 4, 1, 0xb, 0, FALSE);
         return;
     }
-    if (mBrowserState <= 2) {
+    if (mBrowserState <= BROWSER_ENTRY_MET) {
         return;
     }
     mMenuManager->PrintLabelText(1, 0xa, messages->GetMessage(0x100003d, mBrowserNumber), 4, 1, 0xb, 0, FALSE);
@@ -135,13 +135,13 @@ void PokemonDetail::RefreshVisibility() {
     mMenuManager->SetExtObjVisible(1, 0xe, FALSE);
     mMenuManager->SetExtObjVisible(1, 0xd, FALSE);
     mMenuManager->SetExtObjVisible(1, 0xc, FALSE);
-    if (mBrowserState > 2) {
+    if (mBrowserState > BROWSER_ENTRY_MET) {
         mMenuManager->SetButtonAnimation(1, 0xb, mButtonAnim);
         mMenuManager->SetButtonVisible(1, 0xb, TRUE);
         mMenuManager->SetExtObjVisible(1, 0xd, TRUE);
         mMenuManager->SetExtObjVisible(1, 0xc, TRUE);
     }
-    if (mBrowserState <= 0) {
+    if (mBrowserState <= BROWSER_ENTRY_UNKNOWN) {
         return;
     }
     mMenuManager->SetExtObjVisible(1, 0xe, TRUE);
@@ -166,7 +166,7 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused) {
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -174,7 +174,7 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused) {
     bgControl.SetBg(5);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -182,7 +182,7 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused) {
     bgControl.SetBg(6);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 3;
+    bgParams.mSizeCode = BG_SIZE_512X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -190,7 +190,7 @@ void InitSubMapMarkerSubScreen(SubMapMarkerScreen *unused) {
     bgControl.SetBg(7);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 4;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;

@@ -4,6 +4,16 @@
 #include "types.h"
 #include "main/code_0201071c.h"
 #include "main/browser_entry.h"
+// A multi play quest's state: SaveBlock.mMultiQuestStates (low four bits), mStoredMultiQuestState and
+// MultiQuestResult.mQuestState
+#define MULTI_QUEST_STATE_NONE (-1)
+#define MULTI_QUEST_STATE_LOCKED 0
+#define MULTI_QUEST_STATE_OPEN 1
+#define MULTI_QUEST_STATE_FAILED 2
+#define MULTI_QUEST_STATE_CLEARED 3
+#define MULTI_QUEST_STATE_CLEARED_RANK_2 4
+#define MULTI_QUEST_STATE_CLEARED_RANK_1 5
+#define MULTI_QUEST_STATE_CLEARED_RANK_0 6
 
 struct CommandListWriter;
 

@@ -119,7 +119,7 @@ void CMultiPlayQuestSelectLeaderScene::PrintListRow(s32 row, s32 index) {
         questId = mListedQuestIds[index];
         kind = GetMultiQuestKind(questId);
         QueueQuestKindIcon(kind, row);
-        isCleared = gSaveData.GetMultiQuestState(questId) > 2;
+        isCleared = gSaveData.GetMultiQuestState(questId) > MULTI_QUEST_STATE_FAILED;
         if (isCleared != FALSE) {
             QueueClearedMark(kind, row);
         }
@@ -162,7 +162,7 @@ void CMultiPlayQuestSelectLeaderScene::CollectListedQuests() {
         if (questId == 0x18) {
             gBackupSlotBuffer.ResetState();
             isListed = *slotLoadedFlag == 1;
-        } else if (saveData->GetMultiQuestState(questId) != 0) {
+        } else if (saveData->GetMultiQuestState(questId) != MULTI_QUEST_STATE_LOCKED) {
             isListed = TRUE;
         }
         if (isListed != FALSE) {

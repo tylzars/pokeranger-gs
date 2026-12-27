@@ -61,6 +61,7 @@
 #include "ov003/code_020d68d4.h"
 #include "ov003/code_021198c8.h"
 #include "main/code_020596a0.h"
+#include "registers.h"
 
 CSkyCaptureState gSkyCaptureState;
 
@@ -190,7 +191,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
                 } else {
                     CTouchPanel *touchPanel = gTouchInput.GetTouchPanel();
                     CPadKey *pad = &gKeyInput.mPad;
-                    if (touchPanel->mPressed == 0 && (u16) (pad->mPressed & 1) == 0) {
+                    if (touchPanel->mPressed == 0 && (u16) (pad->mPressed & PAD_KEY_A) == 0) {
                         break;
                     }
                     CCapturePlayer *player = FindOwnPlayer();
@@ -229,7 +230,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
         case SKY_CAPTURE_STATE_FINISH:
             context->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_OFF);
             gSoundManager.StartSeqArc(SE_CAP_YES_01);
-            gCaptureData.mOutcome.mResult = 1;
+            gCaptureData.mOutcome.mResult = CAPTURE_OUTCOME_WIN;
             if (context->mCaptureContext->mBrowserAddList.mCount == 0) {
                 mState = SKY_CAPTURE_STATE_WIN_EXIT;
             } else {
@@ -243,7 +244,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
             break;
         case SKY_CAPTURE_STATE_LOSE:
             if (++mStateFrames > 0xa0) {
-                gCaptureData.mOutcome.mResult = 2;
+                gCaptureData.mOutcome.mResult = CAPTURE_OUTCOME_LOSE;
                 gScreenFaders.StartFadeOut(0, 0x3c, 2);
                 gScreenFaders.StartFadeOut(1, 0x3c, 2);
                 mState = SKY_CAPTURE_STATE_GAME_OVER;
@@ -271,7 +272,7 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
             if (gScreenFaders.GetBrightness(0) != 0) {
                 gScreenFaders.StartFadeIn(0, 1, 0);
             }
-            gCaptureData.mOutcome.mResult = 3;
+            gCaptureData.mOutcome.mResult = CAPTURE_OUTCOME_RUNAWAY;
             context->mNextState = SKY_STATE_CAPTURE_AFTER;
             break;
     }

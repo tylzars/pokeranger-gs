@@ -136,13 +136,13 @@ void CPlayerGauge::StartLoad() {
     RequestFiles();
     kind = mKind;
     switch (kind) {
-        case 0:
+        case PLAYER_GAUGE_KIND_FIELD:
             RequestKind0Files();
             break;
-        case 2:
+        case PLAYER_GAUGE_KIND_COMMU:
             RequestKind2Files();
             break;
-        case 1:
+        case PLAYER_GAUGE_KIND_CAPTURE:
             RequestKind1Files();
             break;
     }
@@ -205,7 +205,7 @@ void CPlayerGauge::UpdateGauge(s32 frames) {
         mRightPressTimer--;
         if (mRightPressTimer == 0) {
             mRightPressTimer = 0;
-            if (mKind == 2) {
+            if (mKind == PLAYER_GAUGE_KIND_COMMU) {
                 SetButtonVariant(mButtonVariant == 0);
             }
             mRightButton.SetAnim(1, 0);
@@ -292,7 +292,7 @@ BOOL CPlayerGauge::TryFinishLoad() {
         return FALSE;
     }
     switch (mKind) {
-        case 0:
+        case PLAYER_GAUGE_KIND_FIELD:
             mButtonData[0] = mActorDataManage->FindData(0x18e8, 0xff, 0x45);
             if (mButtonData[0] == NULL) {
                 return FALSE;
@@ -306,7 +306,7 @@ BOOL CPlayerGauge::TryFinishLoad() {
                 return FALSE;
             }
             break;
-        case 2:
+        case PLAYER_GAUGE_KIND_COMMU:
             mButtonData[0] = mActorDataManage->FindData(0x18ed, 0xff, 0x45);
             if (mButtonData[0] == NULL) {
                 return FALSE;
@@ -316,7 +316,7 @@ BOOL CPlayerGauge::TryFinishLoad() {
                 return FALSE;
             }
             break;
-        case 1:
+        case PLAYER_GAUGE_KIND_CAPTURE:
             mButtonData[0] = mActorDataManage->FindData(0x18e9, 0xff, 0x45);
             if (mButtonData[0] == NULL) {
                 return FALSE;
@@ -368,7 +368,7 @@ BOOL CPlayerGauge::TryFinishLoad() {
     mParts[7].SetAnim(0x40, 0);
     mParts[7].mUsesFixedSortKey = TRUE;
     switch (mKind) {
-        case 0:
+        case PLAYER_GAUGE_KIND_FIELD:
             if (mButtonVariant == 0) {
                 mLeftButton.SetData(mButtonData[1], NULL);
             } else {
@@ -376,11 +376,11 @@ BOOL CPlayerGauge::TryFinishLoad() {
             }
             mRightButton.SetData(mButtonData[0], NULL);
             break;
-        case 1:
+        case PLAYER_GAUGE_KIND_CAPTURE:
             mRightButton.SetData(mButtonData[0], NULL);
             mLeftButton.SetData(mButtonData[1], NULL);
             break;
-        case 2:
+        case PLAYER_GAUGE_KIND_COMMU:
             if (mButtonVariant == 0) {
                 mRightButton.SetData(mButtonData[0], NULL);
             } else {
@@ -589,15 +589,15 @@ void CPlayerGauge::ArrangeParts() {
     CPlayerMapLocation *mapLocation = mMapLocation;
     if (mapLocation != NULL) {
         switch (mKind) {
-            case 0:
-            case 2: {
+            case PLAYER_GAUGE_KIND_FIELD:
+            case PLAYER_GAUGE_KIND_COMMU: {
                 s32 x = mPosition.mX;
                 s32 y = mPosition.mY;
                 mapLocation->mOffsetX = x;
                 mapLocation->mOffsetY = y;
                 break;
             }
-            case 1: {
+            case PLAYER_GAUGE_KIND_CAPTURE: {
                 s32 x = mPosition.mX;
                 s32 y = mPosition.mY - FX_Mul(mSlideOffset.mY, 0x1800);
                 mapLocation->mOffsetX = x;
@@ -620,7 +620,7 @@ void CPlayerGauge::Draw() {
             mTimeIcon->Draw();
         }
     }
-    if (mMapLocation != NULL && (mKind == 0 || mKind == 2)) {
+    if (mMapLocation != NULL && (mKind == PLAYER_GAUGE_KIND_FIELD || mKind == PLAYER_GAUGE_KIND_COMMU)) {
         mMapLocation->Draw();
     }
     if (mState == PLAYER_GAUGE_STATE_HIDDEN) {
@@ -660,7 +660,7 @@ void CPlayerGauge::Draw() {
         mParts[9].Draw();
         mValueDigits.Draw();
         mMaxDigits.Draw();
-        if (mMapLocation != NULL && mKind == 1) {
+        if (mMapLocation != NULL && mKind == PLAYER_GAUGE_KIND_CAPTURE) {
             mMapLocation->Draw();
         }
     } else {
@@ -802,11 +802,11 @@ void CPlayerGauge::SetButtonVariant(u8 variant) {
     ActorData *otherRightData;
     CActor *otherRightButton;
 
-    if (mKind == 1) {
+    if (mKind == PLAYER_GAUGE_KIND_CAPTURE) {
         return;
     }
     mButtonVariant = variant;
-    if (mKind == 0) {
+    if (mKind == PLAYER_GAUGE_KIND_FIELD) {
         switch (variant) {
             case 0:
                 leftData = mButtonData[1];

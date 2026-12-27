@@ -63,7 +63,7 @@ void CCommuPokemon::SendShownBits(s32 arg) {
     }
     aid = commuData->GetAid();
     gCommuData.mPlayerStatuses[aid].mKindAndTime &= -0xff000001;
-    gCommuData.mPlayerStatuses[aid].mKindAndTime |= 0x2000000;
+    gCommuData.mPlayerStatuses[aid].mKindAndTime |= (COMMU_STATUS_SHOW << 24);
     struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
     status->mArg = arg;
 }
@@ -162,7 +162,7 @@ void CCommuPokemon::StartReceiverStream() {
     CCommuDataManager *commuData;
 
     commuData = gCommuDataManager;
-    if (commuData->GetPlayerCommandGroup(commuData->GetAid()) != 2) {
+    if (commuData->GetPlayerCommandGroup(commuData->GetAid()) != COMMU_GROUP_FIELD_MEMBER) {
         return;
     }
     this->StartPokemonStream();

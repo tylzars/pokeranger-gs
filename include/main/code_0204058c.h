@@ -59,6 +59,11 @@ public:
     /* 14 */ u16 *mTiles;
     /* 18 */ s32 mUnk_18;
 };
+// CFieldUpperMap.mLoadStep
+#define FIELD_UPPER_MAP_STEP_START 0
+#define FIELD_UPPER_MAP_STEP_WAIT_CHARS 1
+#define FIELD_UPPER_MAP_STEP_WAIT_PALETTE 2
+#define FIELD_UPPER_MAP_STEP_DONE 3
 
 class CFieldUpperMap {
 public:

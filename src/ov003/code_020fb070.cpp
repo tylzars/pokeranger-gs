@@ -164,7 +164,7 @@ BOOL CCaptureResultState::ProcMain(CCaptureContext *context, s32 frames, CCaptur
         case CAPTURE_SHOW_RESULT_IMPROVED_DELAY:
             mStateFrames = mStateFrames + 1;
             if (mStateFrames == 0xa) {
-                gMessageWindow.Init(1, 0, 1);
+                gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
                 ((gBinaryFileLoadManage))->SetAsync(1, "CaptureResultState.cpp", 0xdd, __FUNCTION__);
                 gMessageWindow.SetMessageParam(0, context->mResultBonus.mImprovedPokemonCount);
                 gMessageWindow.StartMessage(0x10000e9, 0x27, 0, 1, 0, FALSE, 0, FALSE);

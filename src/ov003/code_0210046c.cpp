@@ -505,7 +505,7 @@ void CSkyContext::InitBase(CScene *scene) {
     mBackground.mCamera = gSkyCameras;
     CActorDataManage *dataManage = &mActorDataManage;
     mEnvEffectManage->InitEffects(dataManage);
-    gPlayerGauge->Init(1, &mActorDataManage, 0);
+    gPlayerGauge->Init(PLAYER_GAUGE_KIND_CAPTURE, &mActorDataManage, 0);
     gPlayerGauge->StartLoad();
     gPlayerGauge->SetPosition(0, 0);
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);

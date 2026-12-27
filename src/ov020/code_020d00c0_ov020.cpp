@@ -70,7 +70,7 @@ void CNameEntryScene::InitGraphics() {
     bgControl.SetBg(0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -78,7 +78,7 @@ void CNameEntryScene::InitGraphics() {
     bgControl.SetBg(1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -86,7 +86,7 @@ void CNameEntryScene::InitGraphics() {
     bgControl.SetBg(2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -94,7 +94,7 @@ void CNameEntryScene::InitGraphics() {
     bgControl.SetBg(3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -112,7 +112,7 @@ void CNameEntryScene::InitGraphics() {
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -120,7 +120,7 @@ void CNameEntryScene::InitGraphics() {
     bgControl.SetBg(5);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -128,7 +128,7 @@ void CNameEntryScene::InitGraphics() {
     bgControl.SetBg(6);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -136,7 +136,7 @@ void CNameEntryScene::InitGraphics() {
     bgControl.SetBg(7);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -396,7 +396,7 @@ void CNameEntryScene::UpdatePageSelect() {
         return;
     }
     keys = gKeyInput.GetPadKey()->mPressed;
-    if ((u16) (keys & 0x200) != 0) {
+    if ((u16) (keys & PAD_KEY_L) != 0) {
         pageOnL = mPageIndex;
         if (pageOnL == 0) {
             mPageIndex = 3;
@@ -408,7 +408,7 @@ void CNameEntryScene::UpdatePageSelect() {
         sound->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
         return;
     }
-    if ((u16) (keys & 0x100) != 0) {
+    if ((u16) (keys & PAD_KEY_R) != 0) {
         pageOnR = mPageIndex;
         if (pageOnR == 3) {
             mPageIndex = 0;

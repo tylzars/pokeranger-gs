@@ -109,7 +109,7 @@ void CMultiPlayQuestDictionaryScene::SetSubBgControls() {
     bgParams.mColorMode = 0;
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;
-    sizeCode = 2;
+    sizeCode = BG_SIZE_256X256;
     bgKind = BG_KIND_DC_BMP;
     bgParams.mKind = bgKind;
     bgParams.mSizeCode = sizeCode;
@@ -213,7 +213,7 @@ void CMultiPlayQuestDictionaryScene::CollectListedQuests() {
     quest = 0;
     mListedQuestCount = quest;
     for (; quest < mQuestCount; quest++) {
-        if (saveData->GetMultiQuestState(quest) >= 3) {
+        if (saveData->GetMultiQuestState(quest) >= MULTI_QUEST_STATE_CLEARED) {
             mListedIds[DICTIONARY_LIST_QUEST][mListedQuestCount] = quest;
             *(&mListedQuestCount) = *(&mListedQuestCount) + 1;
         }
@@ -445,13 +445,13 @@ BOOL CMultiPlayQuestDictionaryScene::UpdateKeyInput() {
     switch (state) {
         case DICTIONARY_STATE_LIST:
             listKeys = gKeyInput.GetPadKey()->mPressed;
-            if ((u16) (listKeys & 1) != 0) {
+            if ((u16) (listKeys & PAD_KEY_A) != 0) {
                 if (mListedCounts[mListKind] > 0) {
                     OnButtonPressed(4);
                 }
-            } else if ((u16) (listKeys & 2) != 0) {
+            } else if ((u16) (listKeys & PAD_KEY_B) != 0) {
                 OnButtonPressed(0);
-            } else if (!((u16) (listKeys & 0x200) == 0) || !((u16) (listKeys & 0x100) == 0)) {
+            } else if (!((u16) (listKeys & PAD_KEY_L) == 0) || !((u16) (listKeys & PAD_KEY_R) == 0)) {
                 if (mListKind == DICTIONARY_LIST_QUEST) {
                     OnButtonPressed(0x17);
                 } else {
@@ -463,11 +463,11 @@ BOOL CMultiPlayQuestDictionaryScene::UpdateKeyInput() {
             break;
         case DICTIONARY_STATE_PAGE:
             pageKeys = gKeyInput.GetPadKey()->mPressed;
-            if ((u16) (pageKeys & 2) != 0) {
+            if ((u16) (pageKeys & PAD_KEY_B) != 0) {
                 OnButtonPressed(0);
-            } else if ((u16) (pageKeys & 0x20) != 0) {
+            } else if ((u16) (pageKeys & PAD_KEY_DIRECTION_LEFT) != 0) {
                 OnButtonPressed(0x15);
-            } else if ((u16) (pageKeys & 0x10) == 0) {
+            } else if ((u16) (pageKeys & PAD_KEY_DIRECTION_RIGHT) == 0) {
                 handled = FALSE;
             } else {
                 OnButtonPressed(0x16);

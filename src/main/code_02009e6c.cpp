@@ -37,87 +37,87 @@ s32 GetBgScreenSize(s32 kind, s32 sizeCode) {
     switch (kind) {
         case BG_KIND_TEXT:
             switch (sizeCode) {
-                case 2:
+                case BG_SIZE_256X256:
                     screenSize = 0;
                     break;
-                case 3:
+                case BG_SIZE_512X256:
                     screenSize = 1;
                     break;
-                case 4:
+                case BG_SIZE_256X512:
                     screenSize = 2;
                     break;
-                case 5:
+                case BG_SIZE_512X512:
                     screenSize = 3;
                     break;
             }
             break;
         case BG_KIND_AFFINE:
             switch (sizeCode) {
-                case 1:
+                case BG_SIZE_128X128:
                     screenSize = 0;
                     break;
-                case 2:
+                case BG_SIZE_256X256:
                     screenSize = 1;
                     break;
-                case 5:
+                case BG_SIZE_512X512:
                     screenSize = 2;
                     break;
-                case 8:
+                case BG_SIZE_1024X1024:
                     screenSize = 3;
                     break;
             }
             break;
         case BG_KIND_256X16_PLTT:
             switch (sizeCode) {
-                case 1:
+                case BG_SIZE_128X128:
                     screenSize = 0;
                     break;
-                case 2:
+                case BG_SIZE_256X256:
                     screenSize = 1;
                     break;
-                case 5:
+                case BG_SIZE_512X512:
                     screenSize = 2;
                     break;
-                case 8:
+                case BG_SIZE_1024X1024:
                     screenSize = 3;
                     break;
             }
             break;
         case BG_KIND_256_BMP:
             switch (sizeCode) {
-                case 1:
+                case BG_SIZE_128X128:
                     screenSize = 0;
                     break;
-                case 2:
+                case BG_SIZE_256X256:
                     screenSize = 1;
                     break;
-                case 3:
+                case BG_SIZE_512X256:
                     screenSize = 2;
                     break;
-                case 5:
+                case BG_SIZE_512X512:
                     screenSize = 3;
                     break;
             }
             break;
         case BG_KIND_DC_BMP:
             switch (sizeCode) {
-                case 1:
+                case BG_SIZE_128X128:
                     screenSize = 0;
                     break;
-                case 2:
+                case BG_SIZE_256X256:
                     screenSize = 1;
                     break;
-                case 3:
+                case BG_SIZE_512X256:
                     screenSize = 2;
                     break;
-                case 5:
+                case BG_SIZE_512X512:
                     screenSize = 3;
                     break;
             }
             break;
         case BG_KIND_LARGE_BMP:
-            if (sizeCode != 6) {
-                if (sizeCode == 7) {
+            if (sizeCode != BG_SIZE_512X1024) {
+                if (sizeCode == BG_SIZE_1024X512) {
                     screenSize = 1;
                 }
             } else {

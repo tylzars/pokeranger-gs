@@ -52,7 +52,8 @@
 // CMultiPlayTradeScene::mCursorIndex
 #define TRADE_CURSOR_FIRST_CATCH 3
 CMultiPlayTradeScene::CMultiPlayTradeScene()
-    : CMultiPlayTransmissionMenuScene(3), mNeedsCatchUpdate(FALSE), mOtherMemberCount(0), mOwnAid(-1) {
+    : CMultiPlayTransmissionMenuScene(COMMU_EXIT_KIND_ERROR), mNeedsCatchUpdate(FALSE), mOtherMemberCount(0),
+      mOwnAid(-1) {
     mNeedsListRedraw = TRUE;
     mSelectedMemberIndex = 5;
     mIsFinished = FALSE;
@@ -162,7 +163,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     bgControl.SetBg(0);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 0;
     params.mCharBase = 3;
     params.mColorMode = 0;
@@ -170,7 +171,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     bgControl.SetBg(1);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 1;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -179,7 +180,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     params.SetDefaults();
     params.mColorMode = 0;
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 3;
+    params.mSizeCode = BG_SIZE_512X256;
     params.mScreenBase = 2;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -187,7 +188,7 @@ void CMultiPlayTradeScene::SetMainBgControls() {
     bgControl.SetBg(3);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 4;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -201,7 +202,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     bgControl.SetBg(4);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 0;
     params.mCharBase = 3;
     params.mColorMode = 0;
@@ -209,7 +210,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     bgControl.SetBg(5);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 1;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -218,7 +219,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     params.SetDefaults();
     params.mColorMode = 0;
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 3;
+    params.mSizeCode = BG_SIZE_512X256;
     params.mScreenBase = 2;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -226,7 +227,7 @@ void CMultiPlayTradeScene::SetSubBgControls() {
     bgControl.SetBg(7);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 4;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -584,9 +585,9 @@ BOOL CMultiPlayTradeScene::UpdateSync() {
     commuDataManager = gCommuDataManager;
     if (ownAid != 0) {
         syncSteps = gCommuData.mSyncSteps;
-        if (*syncSteps == 6) {
-            syncSteps[commuDataManager->GetAid()] = 7;
-            gCommuData.mQuestState = 3;
+        if (*syncSteps == COMMU_SYNC_STEP_FINISH) {
+            syncSteps[commuDataManager->GetAid()] = COMMU_SYNC_STEP_FINISH_ACK;
+            gCommuData.mQuestState = COMMU_QUEST_STATE_ENDED;
             RequestScene(-3);
             PrintCancelFinishLabel();
             return TRUE;
@@ -596,20 +597,20 @@ BOOL CMultiPlayTradeScene::UpdateSync() {
             return TRUE;
         }
         if (mIsFinished != FALSE) {
-            syncSteps[commuDataManager->GetAid()] = 6;
+            syncSteps[commuDataManager->GetAid()] = COMMU_SYNC_STEP_FINISH;
         } else {
-            syncSteps[commuDataManager->GetAid()] = 0;
+            syncSteps[commuDataManager->GetAid()] = COMMU_SYNC_STEP_NONE;
         }
     } else {
-        if ((steps = gCommuData.mSyncSteps)[commuDataManager->GetAid()] == 6) {
+        if ((steps = gCommuData.mSyncSteps)[commuDataManager->GetAid()] == COMMU_SYNC_STEP_FINISH) {
             for (memberAid = 1; memberAid < 4; memberAid++) {
                 if (commuDataManager->IsConnected(memberAid) != 0) {
-                    if (commuDataManager->GetPlayerMode(memberAid & 0xff) == 5) {
+                    if (commuDataManager->GetPlayerMode(memberAid & 0xff) == COMMU_MODE_SYNC) {
                         memberStepAid = memberAid;
                         if (memberAid < 0) {
                             memberStepAid = commuDataManager->GetAid();
                         }
-                        if (gCommuData.mSyncSteps[memberStepAid] != 7) {
+                        if (gCommuData.mSyncSteps[memberStepAid] != COMMU_SYNC_STEP_FINISH_ACK) {
                             break;
                         }
                     } else {
@@ -631,21 +632,21 @@ BOOL CMultiPlayTradeScene::UpdateSync() {
                             if (otherAid < 0) {
                                 otherStepAid = commuDataManager->GetAid();
                             }
-                            if (gCommuData.mSyncSteps[otherStepAid] != 6) {
+                            if (gCommuData.mSyncSteps[otherStepAid] != COMMU_SYNC_STEP_FINISH) {
                                 break;
                             }
                         }
                     }
                     if (otherAid >= 4) {
-                        gCommuData.mQuestState = 3;
-                        steps[commuDataManager->GetAid()] = 6;
+                        gCommuData.mQuestState = COMMU_QUEST_STATE_ENDED;
+                        steps[commuDataManager->GetAid()] = COMMU_SYNC_STEP_FINISH;
                         return TRUE;
                     }
                 } else {
                     goto l_end;
                 }
             }
-            steps[commuDataManager->GetAid()] = 1;
+            steps[commuDataManager->GetAid()] = COMMU_SYNC_STEP_SEND_LIST;
         }
     }
 l_end:
@@ -666,7 +667,7 @@ BOOL CMultiPlayTradeScene::UpdateKeyInput() {
 
     handled = 1;
     pressed = gKeyInput.GetPadKey()->mPressed;
-    if ((u16) (pressed & 1) != 0) {
+    if ((u16) (pressed & PAD_KEY_A) != 0) {
         cursor = mCursorIndex;
         if (cursor != TRADE_CURSOR_NONE) {
             if (IsMemberCursor(cursor) != FALSE) {
@@ -683,13 +684,13 @@ BOOL CMultiPlayTradeScene::UpdateKeyInput() {
                 }
             }
         }
-    } else if ((u16) (pressed & 0x20) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_DIRECTION_LEFT) != 0) {
         MoveCursor(TRADE_MOVE_LEFT);
-    } else if ((u16) (pressed & 0x10) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_DIRECTION_RIGHT) != 0) {
         MoveCursor(handled);
-    } else if ((u16) (pressed & 0x40) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_DIRECTION_UP) != 0) {
         MoveCursor(TRADE_MOVE_UP);
-    } else if ((u16) (pressed & 0x80) == 0) {
+    } else if ((u16) (pressed & PAD_KEY_DIRECTION_DOWN) == 0) {
         handled = 0;
     } else {
         MoveCursor(TRADE_MOVE_DOWN);
@@ -750,20 +751,20 @@ BOOL CMultiPlayTradeScene::OnButtonPressed(s32 buttonId) {
             if (mOwnAid == 0) {
                 commuDataManager->MovePokemonIds(mOwnAid, &gCommuData.mMovedPokemon, targetAid);
             } else {
-                s32 step = 0;
+                s32 step = COMMU_SYNC_STEP_NONE;
 
                 switch (targetAid) {
                     case 0:
-                        step = 2;
+                        step = COMMU_SYNC_STEP_GIVE_TO_0;
                         break;
                     case 1:
-                        step = 3;
+                        step = COMMU_SYNC_STEP_GIVE_TO_1;
                         break;
                     case 2:
-                        step = 4;
+                        step = COMMU_SYNC_STEP_GIVE_TO_2;
                         break;
                     case 3:
-                        step = 5;
+                        step = COMMU_SYNC_STEP_GIVE_TO_3;
                         break;
                 }
                 gCommuData.mSyncSteps[commuDataManager->GetAid()] = step;

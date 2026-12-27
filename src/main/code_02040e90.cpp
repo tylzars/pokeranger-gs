@@ -21,7 +21,7 @@
 
 CFieldUpperMap::CFieldUpperMap() {
     mIsViewCopied = FALSE;
-    mLoadStep = 0;
+    mLoadStep = FIELD_UPPER_MAP_STEP_START;
     mBuffer = NULL;
 }
 
@@ -68,17 +68,17 @@ BOOL CFieldUpperMap::Load(s32 screen, s32 bgNo, s32 paletteNo) {
 
     step = mLoadStep;
     switch (step) {
-        case 0:
+        case FIELD_UPPER_MAP_STEP_START:
             mBgFiles.mBg = bgNo | (screen * 0x4);
             mBgFiles.LoadFile(&mBgFiles.mCharFile, 0x234d, NULL);
-            mLoadStep = 1;
-        case 1:
+            mLoadStep = FIELD_UPPER_MAP_STEP_WAIT_CHARS;
+        case FIELD_UPPER_MAP_STEP_WAIT_CHARS:
             if (!IsLoadStateLoaded(mBgFiles.mCharFile.mFileLoadState)) {
                 break;
             }
             mBgFiles.LoadFile(&mBgFiles.mPaletteFile, 0x234c, NULL);
-            mLoadStep = 2;
-        case 2:
+            mLoadStep = FIELD_UPPER_MAP_STEP_WAIT_PALETTE;
+        case FIELD_UPPER_MAP_STEP_WAIT_PALETTE:
             if (!IsLoadStateLoaded(mBgFiles.mPaletteFile.mFileLoadState)) {
                 break;
             }
@@ -88,10 +88,10 @@ BOOL CFieldUpperMap::Load(s32 screen, s32 bgNo, s32 paletteNo) {
             mBgFiles.UploadPalette(0, paletteNo * 0x20, 0x80);
             mBgFiles.UnloadCharFile();
             mBgFiles.UnloadPaletteFile();
-            mLoadStep = 3;
+            mLoadStep = FIELD_UPPER_MAP_STEP_DONE;
             SetupView(mShownWidth, mShownHeight);
             mScreenFileId = -1;
-        case 3:
+        case FIELD_UPPER_MAP_STEP_DONE:
             return TRUE;
     }
     return FALSE;

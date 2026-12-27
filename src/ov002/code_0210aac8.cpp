@@ -130,7 +130,7 @@ void CCommuField::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 4;
     bgControl.SetControl(&bgParams);
     SetBgPriority(0, 3);
@@ -247,11 +247,11 @@ s32 CCommuField::Update() {
 
     if (mCommuDataManager->IsDisconnected() != 0) {
         questState = gCommuData.mQuestState;
-        if (questState != 2 && questState != 3) {
-            gCommuData.mExitKind = 1;
+        if (questState != COMMU_QUEST_STATE_CLEARED && questState != COMMU_QUEST_STATE_ENDED) {
+            gCommuData.mExitKind = COMMU_EXIT_KIND_QUEST_LOST;
             return -2;
         }
-        gCommuData.mExitKind = 2;
+        gCommuData.mExitKind = COMMU_EXIT_KIND_LOST_AFTER_END;
     }
     gMessageWindow.Update();
     EnableScreenFaders();

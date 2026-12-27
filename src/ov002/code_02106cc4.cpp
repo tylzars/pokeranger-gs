@@ -115,7 +115,7 @@ void CFieldUpperNormal::InitSubScreen() {
     bgControl.SetBg(4);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 0xc;
     params.mCharBase = 0;
     params.mColorMode = 0;
@@ -123,7 +123,7 @@ void CFieldUpperNormal::InitSubScreen() {
     bgControl.SetBg(5);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 0xd;
     params.mCharBase = 0;
     params.mColorMode = 0;
@@ -131,11 +131,11 @@ void CFieldUpperNormal::InitSubScreen() {
     bgControl.SetBg(6);
     params.mKind = 0;
     params.mScreenBase = 0;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mExtPlttSlot = 0;
     params.mAreaOver = 0;
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 0xe;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -144,7 +144,7 @@ void CFieldUpperNormal::InitSubScreen() {
     params.mExtPlttSlot = 0;
     params.mAreaOver = 0;
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 0xf;
     params.mCharBase = 0;
     params.mColorMode = 0;

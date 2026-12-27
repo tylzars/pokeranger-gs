@@ -64,7 +64,7 @@ void CQuestScene::InitGraphics() {
     bgControl.SetBg(0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 3;
     bgParams.mColorMode = 0;
@@ -72,7 +72,7 @@ void CQuestScene::InitGraphics() {
     bgControl.SetBg(1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -80,7 +80,7 @@ void CQuestScene::InitGraphics() {
     bgControl.SetBg(2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -88,7 +88,7 @@ void CQuestScene::InitGraphics() {
     bgControl.SetBg(3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -106,7 +106,7 @@ void CQuestScene::InitGraphics() {
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -114,7 +114,7 @@ void CQuestScene::InitGraphics() {
     bgControl.SetBg(5);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -122,7 +122,7 @@ void CQuestScene::InitGraphics() {
     bgControl.SetBg(6);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -130,7 +130,7 @@ void CQuestScene::InitGraphics() {
     bgControl.SetBg(7);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -294,7 +294,7 @@ s32 CQuestScene::Update() {
                 return -2;
         }
         pressed = gKeyInput.GetPadKey()->mPressed;
-        if ((u16) (pressed & 2) != 0) {
+        if ((u16) (pressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 3, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
@@ -303,7 +303,7 @@ s32 CQuestScene::Update() {
             mMenuManager.SetScrollListEnabled(FALSE);
             return -2;
         }
-        if ((u16) (pressed & 0x200) != 0) {
+        if ((u16) (pressed & PAD_KEY_L) != 0) {
             kind = mListKind;
             if (kind == QUEST_LIST_ALL) {
                 mListKind = QUEST_LIST_DONE;
@@ -313,7 +313,7 @@ s32 CQuestScene::Update() {
             RequestListRebuild();
             return -2;
         }
-        if ((u16) (pressed & 0x100) != 0) {
+        if ((u16) (pressed & PAD_KEY_R) != 0) {
             currentKind = mListKind;
             if (currentKind == QUEST_LIST_DONE) {
                 mListKind = QUEST_LIST_ALL;

@@ -1870,9 +1870,9 @@ s32 CRangerNetScene::UpdateKeyInput() {
 
     isHandled = TRUE;
     pressed = gKeyInput.GetPadKey()->mPressed;
-    if ((u16) (pressed & 2) != 0) {
+    if ((u16) (pressed & PAD_KEY_B) != 0) {
         OnButtonPressed(4);
-    } else if ((u16) (pressed & 1) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_A) != 0) {
         buttonId = mButtons->GetSelectedButtonId();
         if (buttonId != -1) {
             OnButtonPressed(buttonId);
@@ -1885,23 +1885,23 @@ s32 CRangerNetScene::UpdateKeyInput() {
         } else if (mConfirmButton->IsShown() != FALSE) {
             mConfirmButton->OnButtonPressed(0x23);
         }
-    } else if ((u16) (pressed & 0x20) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_DIRECTION_LEFT) != 0) {
         if (mPrompt->IsShown() != FALSE) {
             mPromptCursor->MoveLeft();
         } else if (mPageButtons->IsShown() != FALSE && mPageButtons->IsPrevButtonShown() != FALSE) {
             mPageButtons->OnButtonPressed(0x21);
         }
-    } else if ((u16) (pressed & 0x10) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_DIRECTION_RIGHT) != 0) {
         if (mPrompt->IsShown() != FALSE) {
             mPromptCursor->MoveRight();
         } else if (mPageButtons->IsShown() != FALSE && mPageButtons->IsNextButtonShown() != FALSE) {
             mPageButtons->OnButtonPressed(0x22);
         }
-    } else if ((u16) (pressed & 0x40) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_DIRECTION_UP) != 0) {
         if (mButtons->SelectUp() != FALSE) {
             StartSeqArcWrapper(SE_MEN_CURSOR_01);
         }
-    } else if ((u16) (pressed & 0x80) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_DIRECTION_DOWN) != 0) {
         if (mButtons->SelectDown() != FALSE) {
             StartSeqArcWrapper(SE_MEN_CURSOR_01);
         }

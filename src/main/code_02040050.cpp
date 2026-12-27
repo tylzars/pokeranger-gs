@@ -207,5 +207,14 @@ s32 CMapPlacementDataLayerObject::GetLayerKind() {
     return MAP_LAYER_OBJECT;
 }
 
-const struct PlacementColumn gObjectEntryColumns[11] = {{0, 2}, {1, 2}, {3, 2},  {4, 2},  {5, 2}, {6, 2},
-                                                        {8, 2}, {9, 2}, {10, 2}, {11, 2}, {12, 2}};
+const struct PlacementColumn gObjectEntryColumns[11] = {{PLACEMENT_FIELD_X, 2},
+                                                        {PLACEMENT_FIELD_Y, 2},
+                                                        {PLACEMENT_FIELD_SCRIPT_INDEX, 2},
+                                                        {PLACEMENT_FIELD_PARAM_INDEX, 2},
+                                                        {PLACEMENT_FIELD_SCRIPT_NUMBER, 2},
+                                                        {PLACEMENT_FIELD_TOUCH_SCRIPT_NUMBER, 2},
+                                                        {PLACEMENT_FIELD_ID, 2},
+                                                        {PLACEMENT_FIELD_FIRST_LINK_ID, 2},
+                                                        {PLACEMENT_FIELD_SECOND_LINK_ID, 2},
+                                                        {PLACEMENT_FIELD_THIRD_LINK_ID, 2},
+                                                        {PLACEMENT_FIELD_FOURTH_LINK_ID, 2}};

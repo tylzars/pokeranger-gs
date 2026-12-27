@@ -280,13 +280,13 @@ BOOL CMultiPlayLevelUpScene::UpdateKeyInput() {
 
     isHandled = TRUE;
     padKey = gKeyInput.GetPadKey();
-    if ((u16) (padKey->mPressed & 1)) {
+    if ((u16) (padKey->mPressed & PAD_KEY_A)) {
         if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
             PressCursorButton(mCursorIndex);
         }
-    } else if ((u16) (padKey->mPressed & 2)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_B)) {
         OnButtonPressed(6);
-    } else if ((u16) (padKey->mPressed & 0x40) || (u16) (padKey->mRepeat & 0x40)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_DIRECTION_UP) || (u16) (padKey->mRepeat & PAD_KEY_DIRECTION_UP)) {
         if (mSelectedRow == LEVEL_UP_ROW_NONE) {
             if (mCursorIndex != LEVEL_UP_CURSOR_NONE) {
                 mMenuManager.SetButtonVisible(0, 8, FALSE);
@@ -306,7 +306,7 @@ BOOL CMultiPlayLevelUpScene::UpdateKeyInput() {
         } else {
             isHandled = FALSE;
         }
-    } else if ((u16) (padKey->mPressed & 0x80) || (u16) (padKey->mRepeat & 0x80)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_DIRECTION_DOWN) || (u16) (padKey->mRepeat & PAD_KEY_DIRECTION_DOWN)) {
         if (mSelectedRow == LEVEL_UP_ROW_NONE) {
             if (mCursorIndex == LEVEL_UP_CURSOR_NONE) {
                 SelectRow(0, TRUE, 0);
@@ -331,7 +331,7 @@ BOOL CMultiPlayLevelUpScene::UpdateKeyInput() {
         } else {
             isHandled = FALSE;
         }
-    } else if ((u16) (padKey->mPressed & 0x20)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_DIRECTION_LEFT)) {
         if (mCursorIndex == LEVEL_UP_CURSOR_NONE) {
             if (mSelectedRow != LEVEL_UP_ROW_NONE) {
                 SetCursor(mSelectedRow * 2 + 1, isHandled);
@@ -348,7 +348,7 @@ BOOL CMultiPlayLevelUpScene::UpdateKeyInput() {
         } else {
             isHandled = FALSE;
         }
-    } else if ((u16) (padKey->mPressed & 0x10)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_DIRECTION_RIGHT)) {
         if (mCursorIndex == LEVEL_UP_CURSOR_NONE) {
             if (mSelectedRow != LEVEL_UP_ROW_NONE) {
                 SetCursor(mSelectedRow * 2, isHandled);

@@ -44,8 +44,8 @@ s32 CCaptureBG::Load(s32 charFileId, s32 paletteFileId) {
     mTexture = gTexturePool.CreateTexture(mCharFile.mCharData, 0, 1);
     mTexturePalette = gPalettePool.CreatePalette(mPaletteFile.mPaletteData, TRUE);
     BuildCommandLists();
-    mLoadState = 3;
-    return 3;
+    mLoadState = CAPTURE_BG_STATE_READY;
+    return CAPTURE_BG_STATE_READY;
 }
 
 void CCaptureBG::Release() {
@@ -65,7 +65,7 @@ void CCaptureBG::Release() {
         mTexturePalette = NULL;
     }
     mDrawSortKey = -1;
-    mLoadState = 0;
+    mLoadState = CAPTURE_BG_STATE_LOADING;
     mDepth = 0;
     mAlpha = 0x1f;
     mPolygonId = 0;
@@ -116,7 +116,7 @@ void CCaptureBG::Update() {
     switch (state) {
         default:
             return;
-        case 0:
+        case CAPTURE_BG_STATE_LOADING:
             isCharDone = mCharFile.mFileLoadState == 5;
             if (!isCharDone) {
                 return;
@@ -127,13 +127,13 @@ void CCaptureBG::Update() {
             }
             mTexture = gTexturePool.CreateTexture(mCharFile.mCharData, 0, 1);
             mTexturePalette = gPalettePool.CreatePalette(mPaletteFile.mPaletteData, TRUE);
-            mLoadState = 2;
+            mLoadState = CAPTURE_BG_STATE_LOADED;
             return;
-        case 2:
+        case CAPTURE_BG_STATE_LOADED:
             BuildCommandLists();
-            mLoadState = 3;
+            mLoadState = CAPTURE_BG_STATE_READY;
             return;
-        case 3:
+        case CAPTURE_BG_STATE_READY:
             gRenderer.AddDrawable(this);
             return;
     }

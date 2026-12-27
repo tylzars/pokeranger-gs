@@ -71,7 +71,7 @@ void CCaptureScene::InitDisplay() {
     bgControl.SetBg(1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 6;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;

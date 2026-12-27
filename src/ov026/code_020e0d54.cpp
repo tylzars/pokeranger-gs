@@ -107,7 +107,8 @@
 #define QUEST_RESULT_STATE_NONE 0x19
 CMultiPlayQuestResultScene::CMultiPlayQuestResultScene()
     : CMultiPlayMenuScene(TRUE), mSecondMenuManager(NULL), mMemberCount(0), mSecondsLeft(0), mCaptureCount(0),
-      mQuestId(0), mFinalPokemonId(1), mQuestState(6), mGainedPoints(0), mFinalPokemonActor(NULL) {
+      mQuestId(0), mFinalPokemonId(1), mQuestState(MULTI_QUEST_STATE_CLEARED_RANK_0), mGainedPoints(0),
+      mFinalPokemonActor(NULL) {
     CMultiPlayQuestResultScene *self = this;
 
     mState = QUEST_RESULT_STATE_NONE;
@@ -176,10 +177,10 @@ void CMultiPlayQuestResultScene::SetQuestId(s32 questId) {
 
 void CMultiPlayQuestResultScene::SetQuestState(s32 questState) {
     mQuestState = questState;
-    if (questState >= 3 && questState <= 6) {
+    if (questState >= MULTI_QUEST_STATE_CLEARED && questState <= MULTI_QUEST_STATE_CLEARED_RANK_0) {
         return;
     }
-    mQuestState = 3;
+    mQuestState = MULTI_QUEST_STATE_CLEARED;
 }
 
 void CMultiPlayQuestResultScene::SetFinalPokemonId(s32 pokemonId) {
@@ -212,7 +213,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     bgControl.SetBg(4);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 0;
     params.mCharBase = 3;
     params.mColorMode = 0;
@@ -220,7 +221,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     bgControl.SetBg(5);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 3;
+    params.mSizeCode = BG_SIZE_512X256;
     params.mScreenBase = 1;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -229,7 +230,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     params.mColorMode = 0;
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 3;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -237,7 +238,7 @@ void CMultiPlayQuestResultScene::SetSubBgControls() {
     bgControl.SetBg(7);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 4;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -415,7 +416,7 @@ void InitQuestResultTextBoxes(CMultiPlayMenuScene *scene) {
 void NopQuestResultScene(void *scene) {}
 
 static inline s32 IsQuestStateOfRow(s32 questState, s32 row) {
-    return questState - 3 == row;
+    return questState - MULTI_QUEST_STATE_CLEARED == row;
 }
 void CMultiPlayQuestResultScene::InitStamperAndQuestText() {
     s32 i;
@@ -425,7 +426,7 @@ void CMultiPlayQuestResultScene::InitStamperAndQuestText() {
     for (i = 0; i < 4; i++) {
         questState = mQuestState;
         if (IsQuestStateOfRow(questState, i) != 0) {
-            stampWidth = questState == 6 ? 0x30 : 0x40;
+            stampWidth = questState == MULTI_QUEST_STATE_CLEARED_RANK_0 ? 0x30 : 0x40;
             mMenuManager.SetButtonVisible(0, i + 0x1d, TRUE);
             mStamper = new CButtonStamper(&mMenuManager, 0, i + 0x1d, 0xa, 0x3fc00000, stampWidth, 0x38, FALSE);
         } else {
@@ -650,7 +651,8 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
                 mSecondMenuManager = new MenuManager();
                 mSecondMenuManager->Init(1, 0);
                 mExperience.Release();
-                mCaptureInfo.Init(mSecondMenuManager, mQuestState == 5 || mQuestState == 6);
+                mCaptureInfo.Init(mSecondMenuManager, mQuestState == MULTI_QUEST_STATE_CLEARED_RANK_1 ||
+                                                          mQuestState == MULTI_QUEST_STATE_CLEARED_RANK_0);
                 mCaptureInfo.ShowNextButton(TRUE, HasTrade());
                 gScreenFaders.StartFadeIn(1, 30, 1);
                 SetState(QUEST_RESULT_STATE_FADE_IN, FALSE, 0);
@@ -673,7 +675,7 @@ void CMultiPlayQuestResultScene::UpdateMenu() {
                 StartSeqArc(SE_CAP_YES_01);
                 if (HasTrade()) {
                     if (gCommuDataManager != NULL && gCommuDataManager->IsDisconnected()) {
-                        gCommuData.mExitKind = 3;
+                        gCommuData.mExitKind = COMMU_EXIT_KIND_ERROR;
                     }
                     RequestScene(SCENE_ID_MULTI_PLAY_TRADE);
                 } else {
@@ -748,7 +750,8 @@ BOOL CMultiPlayQuestResultScene::HasTrade() {
     CCommuDataManager *commuDataManager;
 
     commuDataManager = (*&gCommuDataManager);
-    if (mMemberCount > 1 && mCaptureInfo.HasCatches() != FALSE && commuDataManager && gCommuData.mExitKind == 0) {
+    if (mMemberCount > 1 && mCaptureInfo.HasCatches() != FALSE && commuDataManager &&
+        gCommuData.mExitKind == COMMU_EXIT_KIND_NONE) {
         return TRUE;
     }
     return FALSE;

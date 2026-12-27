@@ -107,7 +107,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
             return;
         case 1: {
             CCommuDataManager *dataManager = gCommuDataManager;
-            if (!dataManager->IsIdle() && gCommuData.mQuestState != 2) {
+            if (!dataManager->IsIdle() && gCommuData.mQuestState != COMMU_QUEST_STATE_CLEARED) {
                 s32 ownAid = dataManager->GetAid();
                 s32 i;
                 for (i = 0; i < 4; i++) {
@@ -151,7 +151,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *context, s32 frameStep)
             if (commuContext->mNextStateId != 0) {
                 return;
             }
-            if (gCommuData.mQuestState != 2) {
+            if (gCommuData.mQuestState != COMMU_QUEST_STATE_CLEARED) {
                 if (!manager->IsIdle()) {
                     s32 i;
                     for (i = 0; i < 4; i++) {

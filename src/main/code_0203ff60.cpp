@@ -28,5 +28,15 @@ s32 CMapPlacementDataLayerNpc::GetLayerKind() {
     return MAP_LAYER_NPC;
 }
 
-const struct PlacementColumn gNpcEntryColumns[12] = {{0, 2}, {1, 2}, {2, 1},  {3, 1},  {4, 2},  {5, 2},
-                                                     {8, 2}, {9, 2}, {10, 2}, {11, 2}, {12, 2}, {7, 1}};
+const struct PlacementColumn gNpcEntryColumns[12] = {{PLACEMENT_FIELD_X, 2},
+                                                     {PLACEMENT_FIELD_Y, 2},
+                                                     {PLACEMENT_FIELD_FACING_QUARTER, 1},
+                                                     {PLACEMENT_FIELD_SCRIPT_INDEX, 1},
+                                                     {PLACEMENT_FIELD_PARAM_INDEX, 2},
+                                                     {PLACEMENT_FIELD_SCRIPT_NUMBER, 2},
+                                                     {PLACEMENT_FIELD_ID, 2},
+                                                     {PLACEMENT_FIELD_FIRST_LINK_ID, 2},
+                                                     {PLACEMENT_FIELD_SECOND_LINK_ID, 2},
+                                                     {PLACEMENT_FIELD_THIRD_LINK_ID, 2},
+                                                     {PLACEMENT_FIELD_FOURTH_LINK_ID, 2},
+                                                     {PLACEMENT_FIELD_IS_POKEMON, 1}};

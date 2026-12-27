@@ -90,14 +90,14 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *context, s32 frameStep) {
             mJumpStep = 3;
             break;
         case 3:
-            if (dataManager->GetPlayerMode(aid) != 1) {
-                SetRequest(1, 0);
+            if (dataManager->GetPlayerMode(aid) != COMMU_MODE_FIELD) {
+                SetRequest(COMMU_REQUEST_FIELD, 0);
                 gCommuData.mRequestArg = context->mJumpMapId & 0xff;
                 if (aid == 0) {
                     return;
                 }
-                gCommuData.mPlayerCommands[aid].mCommand = 0;
-                SetLocalCommand(aid, 0, FALSE);
+                gCommuData.mPlayerCommands[aid].mCommand = COMMU_COMMAND_NONE;
+                SetLocalCommand(aid, COMMU_COMMAND_NONE, FALSE);
                 return;
             }
             StartJumpFadeIn();

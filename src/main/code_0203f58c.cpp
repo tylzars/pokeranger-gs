@@ -88,52 +88,52 @@ BOOL CMapPlacementDataLayerActor::LoadEntries(u8 *data, const struct PlacementCo
             field = columns[j].mField;
             cursor = cursor + columns[j].mSize;
             switch (field) {
-                case 0:
+                case PLACEMENT_FIELD_X:
                     mEntries[i].mX = value;
                     break;
-                case 1:
+                case PLACEMENT_FIELD_Y:
                     mEntries[i].mY = value;
                     break;
-                case 2:
+                case PLACEMENT_FIELD_FACING_QUARTER:
                     mEntries[i].mFacingQuarter = value;
                     break;
-                case 3:
+                case PLACEMENT_FIELD_SCRIPT_INDEX:
                     mEntries[i].mScriptIndex = value;
                     break;
-                case 4:
+                case PLACEMENT_FIELD_PARAM_INDEX:
                     mEntries[i].mParamIndex = value;
                     break;
-                case 5:
+                case PLACEMENT_FIELD_SCRIPT_NUMBER:
                     mEntries[i].mScriptNumber = value;
                     break;
-                case 6:
+                case PLACEMENT_FIELD_TOUCH_SCRIPT_NUMBER:
                     mEntries[i].mTouchScriptNumber = value;
                     break;
-                case 7:
+                case PLACEMENT_FIELD_IS_POKEMON:
                     mEntries[i].mIsPokemon = value;
                     break;
-                case 8:
+                case PLACEMENT_FIELD_ID:
                     mEntries[i].mId = value;
                     break;
-                case 9:
+                case PLACEMENT_FIELD_FIRST_LINK_ID:
                     mEntries[i].mFirstLinkId = value;
                     break;
-                case 0xa:
+                case PLACEMENT_FIELD_SECOND_LINK_ID:
                     mEntries[i].mSecondLinkId = value;
                     break;
-                case 0xb:
+                case PLACEMENT_FIELD_THIRD_LINK_ID:
                     mEntries[i].mThirdLinkId = value;
                     break;
-                case 0xc:
+                case PLACEMENT_FIELD_FOURTH_LINK_ID:
                     mEntries[i].mFourthLinkId = value;
                     break;
-                case 0xd:
+                case PLACEMENT_FIELD_FIRST_BEHAVIOR_WEIGHT:
                     mEntries[i].mFirstBehaviorWeight = value;
                     break;
-                case 0xe:
+                case PLACEMENT_FIELD_SECOND_BEHAVIOR_WEIGHT:
                     mEntries[i].mSecondBehaviorWeight = value;
                     break;
-                case 0xf:
+                case PLACEMENT_FIELD_THIRD_BEHAVIOR_WEIGHT:
                     mEntries[i].mThirdBehaviorWeight = value;
                     break;
             }

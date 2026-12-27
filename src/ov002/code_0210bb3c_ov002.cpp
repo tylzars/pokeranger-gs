@@ -44,7 +44,7 @@ void CCommuFieldState::Proc(CFieldContext *baseContext, s32 frames) {
 
     dataManage = gCommuDataManager;
     dataManage->GetAid();
-    isQuestStateSet = gCommuData.mQuestState != 0;
+    isQuestStateSet = gCommuData.mQuestState != COMMU_QUEST_STATE_PLAYING;
     if (isQuestStateSet) {
         return;
     }

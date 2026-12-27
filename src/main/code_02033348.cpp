@@ -106,8 +106,8 @@ void CEnvEffectPrimTri::Setup(void *data) {
     material->mTexture = mTexture;
     material->mTexturePalette = mTexturePalette;
     material->mPolygonId = setup->mPolygonId;
-    material->mRepeatMode = 3;
-    material->mFlipMode = 0;
+    material->mRepeatMode = G3_TEX_REPEAT_ST;
+    material->mFlipMode = G3_TEX_FLIP_NONE;
     material->mPaletteIndex = 0;
     material->mAlpha = setup->mAlpha;
     material->mPolygonFlags = 0;
@@ -135,7 +135,7 @@ void CEnvEffectPrimTri::Setup(void *data) {
     AddCommandListEnd(&writer);
     mQuadListSizes[0] = FinishCommandList(&writer);
     ResetScrollDelayTimer();
-    mState = 0;
+    mState = PRIM_TRI_STATE_INIT;
 }
 
 void CEnvEffectPrimTri::Release() {
@@ -153,25 +153,25 @@ void CEnvEffectPrimTri::Update(u32 frameCount) {
 
     state = self->mState;
     switch (state) {
-        case 0:
+        case PRIM_TRI_STATE_INIT:
             if (self->GetEffectId() >= 0xa7 && self->GetEffectId() <= 0xad) {
                 self->CEnvEffectBase::SetVisible(FALSE, -1);
-                self->mState = 2;
+                self->mState = PRIM_TRI_STATE_HIDDEN;
             } else {
                 self->CEnvEffectBase::SetVisible(TRUE, -1);
-                self->mState = 1;
+                self->mState = PRIM_TRI_STATE_SHOWN;
             }
             break;
-        case 2:
+        case PRIM_TRI_STATE_HIDDEN:
             self->CEnvEffectBase::SetVisible(FALSE, -1);
-            self->mState = 2;
+            self->mState = PRIM_TRI_STATE_HIDDEN;
             break;
-        case 3:
+        case PRIM_TRI_STATE_STOP:
             InitAlphaRampFromAlpha(&gPrimTriStopRamp, &self->mAlphaRamp, self->mMaterial.mAlpha);
-            self->mState = 4;
-        case 4:
+            self->mState = PRIM_TRI_STATE_STOPPING;
+        case PRIM_TRI_STATE_STOPPING:
             if (self->mAlphaRamp.Advance(0) == 1) {
-                self->mState = 2;
+                self->mState = PRIM_TRI_STATE_HIDDEN;
             } else {
                 self->mMaterial.mAlpha = self->mAlphaRamp.mAlpha;
                 self->BuildMaterial(&self->mMaterial);
@@ -181,7 +181,7 @@ void CEnvEffectPrimTri::Update(u32 frameCount) {
             self->mScrollTicks = self->mScrollTicks + 1;
             self->mStopFrames = self->mStopFrames + 1;
             break;
-        case 6:
+        case PRIM_TRI_STATE_FADE_IN_HOLD:
             if (self->mTimer != 0) {
                 self->mAlphaRamp.Advance(0);
                 self->mMaterial.mAlpha = self->mAlphaRamp.mAlpha;
@@ -189,12 +189,12 @@ void CEnvEffectPrimTri::Update(u32 frameCount) {
                 self->mTimer = self->mTimer - 1;
             } else {
                 InitAlphaRamp(&gPrimTriFadeOutRamp, &self->mAlphaRamp);
-                self->mState = 7;
+                self->mState = PRIM_TRI_STATE_FADING_OUT;
             }
             break;
-        case 7:
+        case PRIM_TRI_STATE_FADING_OUT:
             if (self->mAlphaRamp.Advance(0) == 1) {
-                self->mState = 5;
+                self->mState = PRIM_TRI_STATE_FADED_OUT;
                 self->CEnvEffectBase::SetVisible(FALSE, -1);
             } else {
                 self->mMaterial.mAlpha = self->mAlphaRamp.mAlpha;
@@ -222,14 +222,14 @@ void CEnvEffectPrimTri::Stop() {
 
     effectId = self->GetEffectId();
     if (effectId == 0xb0 || effectId == 0xb1 || effectId == 0xb2 || effectId == 0xa6) {
-        if (self->mState != 3) {
-            self->mState = 3;
+        if (self->mState != PRIM_TRI_STATE_STOP) {
+            self->mState = PRIM_TRI_STATE_STOP;
             return;
         }
         self->CEnvEffectBase::SetVisible(FALSE, -1);
         return;
     }
-    self->mState = 2;
+    self->mState = PRIM_TRI_STATE_HIDDEN;
 }
 
 typedef s32 (*FN)(...);
@@ -304,7 +304,7 @@ void CEnvEffectPrimTri::AdvanceTextureScroll() {
     if (self->mScrollTicks % self->mScrollPeriod == 0) {
         self->mCounter = self->mCounter + 1;
     }
-    if (frameAnim->mKind == 1) {
+    if (frameAnim->mKind == TEX_FRAME_ANIM_KIND_X) {
         textureWidth = self->mTextureWidth;
         frameWidth = textureWidth / frameAnim->mFrameCount;
         fixedTextureWidth = textureWidth * 0x1000;
@@ -321,7 +321,7 @@ void CEnvEffectPrimTri::AdvanceTextureScroll() {
             self->mCounter = 0;
         }
     }
-    if (frameAnim->mKind == 2) {
+    if (frameAnim->mKind == TEX_FRAME_ANIM_KIND_Y) {
         offsetPerFrameY = self->mTextureWidth * frameAnim->mFrameCount << 0xc;
         frameY = frameAnim->mFrameIndex << 0xc;
         self->mScrollY = FX_Mul(offsetPerFrameY, frameY);
@@ -347,13 +347,13 @@ s32 CEnvEffectPrimTri::GetTextureSizeShift(s32 sizeCode) {
 
 void CEnvEffectPrimTri::FadeIn(s32 holdFrames) {
     CEnvEffectPrimTri *self = this;
-    if (self->mState != 5) {
+    if (self->mState != PRIM_TRI_STATE_FADED_OUT) {
         return;
     }
     InitAlphaRamp(&gPrimTriFadeInRamp, &self->mAlphaRamp);
     self->CEnvEffectBase::SetVisible(TRUE, -1);
     self->mTimer = holdFrames;
-    self->mState = 6;
+    self->mState = PRIM_TRI_STATE_FADE_IN_HOLD;
 }
 
 s32 CEnvEffectPrimTri::SetupDraw(s32 depth, struct Vec2 *camera) {

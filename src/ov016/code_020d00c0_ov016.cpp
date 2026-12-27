@@ -82,7 +82,7 @@ void CFieldMenuScene::InitGraphics() {
     bgControl.SetBg(0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 3;
     bgParams.mColorMode = 0;
@@ -90,7 +90,7 @@ void CFieldMenuScene::InitGraphics() {
     bgControl.SetBg(2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 3;
+    bgParams.mSizeCode = BG_SIZE_512X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -98,7 +98,7 @@ void CFieldMenuScene::InitGraphics() {
     bgControl.SetBg(3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;

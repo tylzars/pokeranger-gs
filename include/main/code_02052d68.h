@@ -81,6 +81,10 @@ struct PokemonSkillData {
 #define SKILL_SORT_FIXED_KEY 2
 // PokemonSkillData.mFlags bit
 #define SKILL_DATA_HAS_SHADOW 2
+// CPokemonSkill.mFollowPointKind: what an orbiting effect follows on the owner
+#define SKILL_FOLLOW_OWNER 0
+#define SKILL_FOLLOW_ANIM_POINT_1 1
+#define SKILL_FOLLOW_ANIM_POINT_2 2
 // PokemonSkillData.mRotationKind that rotates the sprite to the motion angle
 #define SKILL_ROTATION_TO_MOTION 3
 class CPokemonSkill {

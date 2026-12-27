@@ -291,7 +291,7 @@ void CCaptureBeforeState::Leave(CCaptureContext *context) {
     bgControl.SetBg(1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 6;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -300,7 +300,7 @@ void CCaptureBeforeState::Leave(CCaptureContext *context) {
     gMessageFiles.Unload(0x1000000);
     gMessageFiles.Unload(0x100010c);
     if (context->IsSinglePlay() != FALSE) {
-        gMessageWindow.Init(1, 2, 1);
+        gMessageWindow.Init(1, MESSAGE_SOUND_SET_CAPTURE, 1);
     }
 }
 

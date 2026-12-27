@@ -137,7 +137,7 @@ static inline s32 IsBitInMaskSigned(s32 mask, u16 bit) {
 }
 
 static inline void AddShownStatusBit(struct CommuPlayerStatus *status, s32 bitIndex) {
-    status->mKindAndTime = (status->mKindAndTime & 0xffffff) | 0x2000000;
+    status->mKindAndTime = (status->mKindAndTime & 0xffffff) | (COMMU_STATUS_SHOW << 24);
     status->mArg |= 1 << bitIndex;
 }
 
@@ -147,7 +147,7 @@ void CFieldTargetObjectPokeSwitch::ShowLinkedPokemon() {
     }
     CFieldWildPokemonManage *wildManage = gFieldContext->mWildPokemonManage;
     CCommuDataManager *commuData = gCommuDataManager;
-    if ((u8) (gCommuData.mPlayerStatuses[commuData->GetAid()].mKindAndTime >> 24) > 1) {
+    if ((u8) (gCommuData.mPlayerStatuses[commuData->GetAid()].mKindAndTime >> 24) > COMMU_STATUS_NONE) {
         return;
     }
     for (s32 i = 0; i < 5; i++) {

@@ -67,7 +67,7 @@ void CCommuScene::InitGraphics() {
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 7;
     bgControl.SetControl(&bgParams);
     SetBgPriority(0, 3);
@@ -83,7 +83,7 @@ void CCommuScene::InitGraphics() {
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 7;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -152,7 +152,7 @@ s32 CCommuScene::Update() {
         ownManager = gCommuDataManager;
         gCommuData.mUnused08 = 0;
         header = &gCommuData.mHeaders[ownManager->GetAid()];
-        header->mAidAndCaptureOngoing = (header->mAidAndCaptureOngoing & 0xf) | 0x10;
+        header->mAidAndCaptureOngoing = (header->mAidAndCaptureOngoing & 0xf) | COMMU_CAPTURE_ONGOING;
         mIsFrameSynced = TRUE;
     }
     updateManager = gCommuDataManager;
@@ -180,7 +180,7 @@ s32 CCommuScene::Update() {
         }
         aidManager = gCommuDataManager;
         if (aidManager->GetAid() != 0) {
-            SetRequest(0, 0);
+            SetRequest(COMMU_REQUEST_NONE, 0);
         }
     }
     return -2;
@@ -248,7 +248,7 @@ s32 CCommuScene::UpdateSceneChange() {
                 case SCENE_ID_COMMU_WAITING_ROOM:
                     waitingManager = gCommuDataManager;
                     if (waitingManager->IsDisconnected() != 0 && waitingManager->GetAid() != 0) {
-                        gCommuData.mExitKind = 4;
+                        gCommuData.mExitKind = COMMU_EXIT_KIND_RETRY;
                         mSceneManage.ReleaseScene();
                         TryStartExit();
                         mWaitingRoom = NULL;
@@ -372,8 +372,9 @@ void CCommuScene::UpdateFieldReturn() {
     }
     manager = gCommuDataManager;
     gCommuData.mRunsActScripts = TRUE;
-    if (gCommuDataManager->GetPlayerMode(manager->GetAid()) != 1 || gCommuDataManager->GetPlayerMode(0) != 1) {
-        SetRequest(1, 0);
+    if (gCommuDataManager->GetPlayerMode(manager->GetAid()) != COMMU_MODE_FIELD ||
+        gCommuDataManager->GetPlayerMode(0) != COMMU_MODE_FIELD) {
+        SetRequest(COMMU_REQUEST_FIELD, 0);
         gCommuData.mRequestArg = 0;
         return;
     }
@@ -413,7 +414,7 @@ void CCommuScene::UpdateQuestDisconnect(s32 unused) {
     if (faders->IsFading(1) != 0) {
         return;
     }
-    if (gCommuData.mQuestState == 2) {
+    if (gCommuData.mQuestState == COMMU_QUEST_STATE_CLEARED) {
         scene = mSceneManage.mScene;
         if (scene) {
             sceneId = scene->GetSceneId();
@@ -425,15 +426,15 @@ void CCommuScene::UpdateQuestDisconnect(s32 unused) {
             }
         }
         mNextSceneId = SCENE_ID_COMMU_FIELD;
-        gCommuData.mExitKind = 2;
+        gCommuData.mExitKind = COMMU_EXIT_KIND_LOST_AFTER_END;
         SetSysMode(COMMU_SYS_MODE_QUEST);
         return;
     }
-    gCommuData.mFailReason = 0xa;
+    gCommuData.mFailReason = COMMU_FAIL_DISCONNECTED;
     gCommuData.mClearTimeLeft = -2;
     mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
     aidManager = gCommuDataManager;
-    gCommuData.mSyncSteps[aidManager->GetAid()] = 0;
+    gCommuData.mSyncSteps[aidManager->GetAid()] = COMMU_SYNC_STEP_NONE;
     SetSysMode(COMMU_SYS_MODE_END_SCENE);
 }
 
@@ -471,10 +472,10 @@ void CCommuScene::UpdateErrorExit(s32 unused) {
     if (faders->IsFading(1) != 0) {
         return;
     }
-    gCommuData.mFailReason = 0xa;
+    gCommuData.mFailReason = COMMU_FAIL_DISCONNECTED;
     mNextSceneId = SCENE_ID_COMMU_ERROR_MESSAGE;
     aidManager = gCommuDataManager;
-    gCommuData.mSyncSteps[aidManager->GetAid()] = 0;
+    gCommuData.mSyncSteps[aidManager->GetAid()] = COMMU_SYNC_STEP_NONE;
     listManager = gCommuDataManager;
     aid = listManager->GetAid();
     s32 count = gCommuData.mOwnPokemonCount;
@@ -597,7 +598,7 @@ void CCommuScene::UpdateMemberSelect() {
                 UpdateRoomJoin();
                 return;
             }
-            gCommuData.mExitKind = 4;
+            gCommuData.mExitKind = COMMU_EXIT_KIND_RETRY;
             TryStartExit();
             break;
         }
@@ -616,7 +617,7 @@ s32 CCommuScene::UpdateMenu() {
         case SCENE_ID_MULTI_PLAY_DEOKISIS_CHECK:
             ResetCommuData();
             mNextSceneId = result;
-            gCommuData.mExitKind = 0;
+            gCommuData.mExitKind = COMMU_EXIT_KIND_NONE;
             SetSysMode(COMMU_SYS_MODE_LEADER_SELECT);
             break;
         case SCENE_ID_MULTI_PLAY_QUEST_SELECT_MEMBER:
@@ -631,27 +632,27 @@ BOOL CCommuScene::TryStartExit() {
     s32 exitKind;
 
     switch (gCommuData.mQuestState) {
-        case 3:
+        case COMMU_QUEST_STATE_ENDED:
             return FALSE;
     }
     exitKind = gCommuData.mExitKind;
     switch (exitKind) {
-        case 1:
+        case COMMU_EXIT_KIND_QUEST_LOST:
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             SetSysMode(COMMU_SYS_MODE_QUEST_DISCONNECT);
             return TRUE;
-        case 2:
+        case COMMU_EXIT_KIND_LOST_AFTER_END:
             if (UpdateDisconnect() != 0) {
                 return TRUE;
             }
             break;
-        case 3:
+        case COMMU_EXIT_KIND_ERROR:
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
             gScreenFaders.StartFadeOut(1, 0x1e, 1);
             SetSysMode(COMMU_SYS_MODE_ERROR_EXIT);
             return TRUE;
-        case 4:
+        case COMMU_EXIT_KIND_RETRY:
             SetSysMode(COMMU_SYS_MODE_MEMBER_SELECT_RETRY);
             return TRUE;
     }
@@ -886,7 +887,7 @@ void CCommuScene::UpdateRoomJoin() {
 
     aid = gCommuDataManager->GetAid();
     if (gCommuDataManager->IsDisconnected() != 0) {
-        gCommuData.mExitKind = 4;
+        gCommuData.mExitKind = COMMU_EXIT_KIND_RETRY;
     }
     if (TryStartExit() != 0) {
         return;
@@ -898,12 +899,12 @@ void CCommuScene::UpdateRoomJoin() {
             mLinkWaitFrames = waitFrames + 1;
             return;
         }
-        gCommuData.mExitKind = 4;
+        gCommuData.mExitKind = COMMU_EXIT_KIND_RETRY;
         return;
     }
-    if (gCommuDataManager->GetPlayerMode(aid) != 4) {
-        SetLocalCommand(aid, 0, FALSE);
-        SetRequest(4, 0);
+    if (gCommuDataManager->GetPlayerMode(aid) != COMMU_MODE_WAITING) {
+        SetLocalCommand(aid, COMMU_COMMAND_NONE, FALSE);
+        SetRequest(COMMU_REQUEST_WAITING, 0);
         return;
     }
     SetOwnPlayerRecord();
@@ -1052,7 +1053,7 @@ void CCommuScene::SetupQuestResultScene(CMultiPlayQuestResultScene *scene) {
     PlayerSexes playerSexes;
     ResultCatches catches;
     count = 0;
-    if (gCommuData.mExitKind == 2) {
+    if (gCommuData.mExitKind == COMMU_EXIT_KIND_LOST_AFTER_END) {
         for (i = 0; i < 4; i++) {
             playerSexes.mSexes[i] = GetPlayerSex(&gCommuData, i);
         }
@@ -1089,7 +1090,7 @@ BOOL CCommuScene::TrySetupTradeScene(CMultiPlayTradeScene *scene) {
     }
     manager = gCommuDataManager;
     if (manager->IsDisconnected() != 0) {
-        gCommuData.mExitKind = 3;
+        gCommuData.mExitKind = COMMU_EXIT_KIND_ERROR;
         return FALSE;
     }
     connectedMask = manager->GetConnectedMask();
@@ -1110,13 +1111,13 @@ void CCommuScene::WriteQuestResult() {
     gMultiQuestResult.mQuestId = gCommuData.mQuestId;
     clearTimeLeft = gCommuData.mClearTimeLeft;
     if (clearTimeLeft >= 0x4650) {
-        gMultiQuestResult.mQuestState = 6;
+        gMultiQuestResult.mQuestState = MULTI_QUEST_STATE_CLEARED_RANK_0;
         timeRank = 0;
     } else if (clearTimeLeft >= 0x2a30) {
-        gMultiQuestResult.mQuestState = 5;
+        gMultiQuestResult.mQuestState = MULTI_QUEST_STATE_CLEARED_RANK_1;
         timeRank = 1;
     } else if (clearTimeLeft >= 0x2a30 >> 1) {
-        gMultiQuestResult.mQuestState = 4;
+        gMultiQuestResult.mQuestState = MULTI_QUEST_STATE_CLEARED_RANK_2;
         timeRank = 2;
     } else if (clearTimeLeft >= 0) {
         timeRank = 3;
@@ -1124,9 +1125,9 @@ void CCommuScene::WriteQuestResult() {
     } else {
         timeRank = -1;
         if (clearTimeLeft == timeRank) {
-            gMultiQuestResult.mQuestState = 1;
+            gMultiQuestResult.mQuestState = MULTI_QUEST_STATE_OPEN;
         } else {
-            gMultiQuestResult.mQuestState = 2;
+            gMultiQuestResult.mQuestState = MULTI_QUEST_STATE_FAILED;
             gMultiQuestResult.mPoints = gCommuData.mBonusPoints;
         }
     }

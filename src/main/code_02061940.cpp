@@ -67,7 +67,7 @@ s32 CCaptureToFieldScene::Update() {
     SaveData *saveData = &gSaveData;
     struct CaptureData *captureData = &gCaptureData;
     struct CaptureRecordUpdate *recordUpdate = &outcome->mRecordUpdate;
-    if (outcome->mResult != 4) {
+    if (outcome->mResult != CAPTURE_OUTCOME_NONE) {
         u8 mapKind = captureData->mSetup.mMapKind;
         for (s32 position = 6; position >= 0; position--) {
             if (recordUpdate->mIsPartyRemoved[position] != FALSE) {
@@ -75,7 +75,7 @@ s32 CCaptureToFieldScene::Update() {
             }
         }
         Set48(outcome->mRecordUpdate.mUnk_0b);
-        if (outcome->mResult == 1) {
+        if (outcome->mResult == CAPTURE_OUTCOME_WIN) {
             for (u32 pokemonIndex = 0; pokemonIndex < captureData->mPokemonCount; pokemonIndex++) {
                 PokeParam *pokemonRow =
                     gPokeParamTable.GetEntry(GetCaptureEntry(captureData, pokemonIndex)->mPokemonId);
@@ -92,7 +92,8 @@ s32 CCaptureToFieldScene::Update() {
                     }
                 }
                 saveData->AddCaptureCount(pokemonRow->mBrowserNumber, 1);
-                if (recordUpdate->mBrowserState == 6 && saveData->GetBrowserState(pokemonRow->mBrowserNumber) != 6) {
+                if (recordUpdate->mBrowserState == BROWSER_ENTRY_CAUGHT_RANK_0 &&
+                    saveData->GetBrowserState(pokemonRow->mBrowserNumber) != BROWSER_ENTRY_CAUGHT_RANK_0) {
                     saveData->AddCustomPoints(1);
                 }
                 saveData->SetBrowserState(pokemonRow->mBrowserNumber, recordUpdate->mBrowserState, FALSE);
@@ -106,7 +107,7 @@ s32 CCaptureToFieldScene::Update() {
             for (u32 pokemonIndex = 0; pokemonIndex < captureData->mPokemonCount; pokemonIndex++) {
                 saveData->SetBrowserState(
                     (gPokeParamTable.GetEntry(GetCaptureEntry(captureData, pokemonIndex)->mPokemonId))->mBrowserNumber,
-                    2, FALSE);
+                    BROWSER_ENTRY_MET, FALSE);
             }
         }
         saveData->SetGaugeValue(recordUpdate->mGaugeValue);
@@ -126,7 +127,7 @@ s32 CCaptureToFieldSceneP::Update() {
 
     captureData = &gCaptureData;
     saveData = &gSaveData;
-    if (captureData->mOutcome.mResult != 4) {
+    if (captureData->mOutcome.mResult != CAPTURE_OUTCOME_NONE) {
         mapKind = captureData->mSetup.mMapKind;
         for (position = 6; position >= 0; position--) {
             switch (mapKind) {

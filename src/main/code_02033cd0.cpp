@@ -85,8 +85,8 @@ void CEnvEffectFilterBase::SetupFilter(struct FilterSetup *setup) {
     mMaterial.mTexture = (mTexture);
     mMaterial.mTexturePalette = (mTexturePalette);
     mMaterial.mPolygonId = 0x3f;
-    mMaterial.mRepeatMode = 0;
-    mMaterial.mFlipMode = 0;
+    mMaterial.mRepeatMode = G3_TEX_REPEAT_NONE;
+    mMaterial.mFlipMode = G3_TEX_FLIP_NONE;
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = mMaterial.mAlpha;
     mMaterial.mPolygonFlags = 0;
@@ -118,12 +118,12 @@ void CEnvEffectFilterBase::StartFade(s32 isFadeIn, s32 frameCount) {
         mAlpha = mMaxAlpha;
         ramp.mLevelPerFrame = (0x1000000 / (s64) frames);
         if (isFadeIn == TRUE) {
-            ramp.mMode = 1;
+            ramp.mMode = ALPHA_RAMP_RISE;
             levelStart = 0;
             fixedMaxAlpha = mMaxAlpha << 0xc;
             goalLevel = (((s64) fixedMaxAlpha << 0xc) / (levelStart << 32 | 0x1f000));
         } else {
-            ramp.mMode = 2;
+            ramp.mMode = ALPHA_RAMP_FALL;
             ramp.mLevelPerFrame = -ramp.mLevelPerFrame;
             fadeOutMaxAlpha = mMaxAlpha << 0xc;
             levelStart = (((s64) fadeOutMaxAlpha << 0xc) / 0x1f000);

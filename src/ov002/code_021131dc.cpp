@@ -275,11 +275,12 @@ s32 CCommuFieldPlayerGauge::OnTouchHeld(CFieldContext *context, s32 x, s32 y) {
 }
 
 u16 CCommuFieldPlayerGauge::GetWantedKeys(u16 keys) {
-    return keys & 0x100;
+    return keys & PAD_KEY_R;
 }
 
 u16 CCommuFieldPlayerGauge::OnKeyPressed(CFieldContext *context, u16 keys) {
-    if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != FALSE && (keys & 0x100)) {
+    if (mState == PLAYER_GAUGE_STATE_SHOWN && IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != FALSE &&
+        (keys & PAD_KEY_R)) {
         if (mButtonVariant == 0) {
             gCommuData.mShowsPlayerText = FALSE;
         } else {

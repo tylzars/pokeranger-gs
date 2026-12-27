@@ -820,7 +820,7 @@ s32 SetActorHeightSyscall(struct SetActorHeightSyscallArgs *args) {
     height = args->mHeight << 0xc;
     if (actor) {
         actor->mHeightMotion.mOffset = 0;
-        actor->mHeightMotion.mFlags = actor->mHeightMotion.mFlags & -0x80000001;
+        actor->mHeightMotion.mFlags = actor->mHeightMotion.mFlags & ~HEIGHT_MOTION_ACTIVE;
         actor->mHeightMotion.mBaseHeight = height;
     }
     return 0;
@@ -1080,7 +1080,7 @@ BOOL IsActorJumpingSyscall(s32 *args) {
     actor = FindFieldActor(*args, 1);
     if (actor) {
         isBusy = TRUE;
-        isInHeightMotion = (actor->mHeightMotion.mFlags & 0x80000000) != 0;
+        isInHeightMotion = (actor->mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0;
         if (isInHeightMotion == FALSE && actor->IsMoving() == 0) {
             isBusy = FALSE;
         }
@@ -2191,7 +2191,7 @@ s32 CheckBrowserCapturedTotalSyscall(void) {
                         (gPokeParamTable.GetEntry((gBrowserTable.GetEntry(index))->mPokemonId))->mBrowserNumber)
                     ->mState;
         index++;
-        if (state >= 3) {
+        if (state >= BROWSER_ENTRY_CAUGHT) {
             total++;
         }
     } while (index < 0x12d);
@@ -2233,7 +2233,7 @@ s32 CheckBrowserState6TotalSyscall(void) {
                         (gPokeParamTable.GetEntry((gBrowserTable.GetEntry(index))->mPokemonId))->mBrowserNumber)
                     ->mState;
         index++;
-        if (state == 6) {
+        if (state == BROWSER_ENTRY_CAUGHT_RANK_0) {
             total++;
         }
     } while (index < 0x12d);

@@ -110,8 +110,8 @@ void CEnvEffectSpot::Setup(void *data) {
     mMaterial.mTexture = texture;
     mMaterial.mTexturePalette = texturePalette;
     mMaterial.mPolygonId = mPolygonId;
-    mMaterial.mRepeatMode = 0;
-    mMaterial.mFlipMode = 0;
+    mMaterial.mRepeatMode = G3_TEX_REPEAT_NONE;
+    mMaterial.mFlipMode = G3_TEX_FLIP_NONE;
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = setup->mAlpha;
     mMaterial.mPolygonFlags = 0x800;

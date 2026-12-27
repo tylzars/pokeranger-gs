@@ -211,13 +211,13 @@ void MessageWindow::StartMessage(u32 fileId, s32 messageIndex, s32 boxIndex, s32
     if (window->mSoundEnabled == TRUE) {
         SoundManager &sound = gSoundManager;
         switch (window->mSoundSet) {
-            case 0:
+            case MESSAGE_SOUND_SET_COMMON:
                 sound.StartSeqArc(SE_COM_OPEN_01);
                 break;
-            case 1:
+            case MESSAGE_SOUND_SET_MENU:
                 sound.StartSeqArc(SE_MEN_OPEN_01);
                 break;
-            case 2:
+            case MESSAGE_SOUND_SET_CAPTURE:
                 sound.StartSeqArc(SE_COM_OPEN_01);
                 break;
         }
@@ -261,13 +261,13 @@ void MessageWindow::CloseMessageWindow() {
     soundSet = mSoundSet;
     sound = &gSoundManager;
     switch (soundSet) {
-        case 0:
+        case MESSAGE_SOUND_SET_COMMON:
             sound->StartSeqArc(SE_COM_CLOSE_01);
             break;
-        case 1:
+        case MESSAGE_SOUND_SET_MENU:
             sound->StartSeqArc(SE_MEN_CLOSE_01);
             break;
-        case 2:
+        case MESSAGE_SOUND_SET_CAPTURE:
             sound->StartSeqArc(SE_COM_CLOSE_01);
             break;
     }
@@ -277,13 +277,13 @@ inline void SoundManager::StartSeqArcByKind(s32 kind, s32 first, s32 second, s32
     SoundManager *soundManager = this;
 
     switch (kind) {
-        case 0:
+        case MESSAGE_SOUND_SET_COMMON:
             soundManager->StartSeqArc(first);
             break;
-        case 1:
+        case MESSAGE_SOUND_SET_MENU:
             soundManager->StartSeqArc(second);
             break;
-        case 2:
+        case MESSAGE_SOUND_SET_CAPTURE:
             soundManager->StartSeqArc(third);
             break;
     }
@@ -336,7 +336,7 @@ s32 MessageWindow::UpdateChoice() {
         }
     } else if (state == CHOICE_STATE_WAIT_INPUT) {
         touchedChoice = mTouchedChoice;
-        if (touchedChoice == 0 && (u16) (padKey->mPressed & 1) != 0) {
+        if (touchedChoice == 0 && (u16) (padKey->mPressed & PAD_KEY_A) != 0) {
             if (mSoundEnabled == TRUE) {
                 gSoundManager.StartSeqArcByKind(mSoundSet, SE_COM_YES_01, SE_MEN_YES_01, SE_CAP_YES_01);
             }
@@ -345,7 +345,7 @@ s32 MessageWindow::UpdateChoice() {
             mChoiceTimer = 5;
             mDelayTimer = 0x14;
             mButtonCells[0].SetCell(1);
-        } else if (touchedChoice == 0 && (u16) (padKey->mPressed & 2) != 0) {
+        } else if (touchedChoice == 0 && (u16) (padKey->mPressed & PAD_KEY_B) != 0) {
             if (mSoundEnabled == TRUE) {
                 gSoundManager.StartSeqArcByKind(mSoundSet, SE_COM_NO_01, SE_MEN_NO_01, SE_CAP_NO_01);
             }
@@ -481,13 +481,13 @@ void MessageWindow::Update() {
         soundSet = window->mSoundSet;
         sound = &gSoundManager;
         switch (soundSet) {
-            case 0:
+            case MESSAGE_SOUND_SET_COMMON:
                 sound->StartSeqArc(SE_COM_TOUCH_01);
                 break;
-            case 1:
+            case MESSAGE_SOUND_SET_MENU:
                 sound->StartSeqArc(SE_MEN_TOUCH_01);
                 break;
-            case 2:
+            case MESSAGE_SOUND_SET_CAPTURE:
                 sound->StartSeqArc(SE_CAP_TOUCH_01);
                 break;
         }

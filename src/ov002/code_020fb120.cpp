@@ -830,7 +830,7 @@ void CFieldWildPokemon::UpdateChargeAttack(s32 elapsedFrames) {
             break;
         case 6:
             mMover.StartAngleMove(mFacingAngle + 0x8000, mPokeParam->mAttackSpeed);
-            BOOL isInAir = (mHeightMotion.mFlags & 0x80000000) != 0;
+            BOOL isInAir = (mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0;
             if (!isInAir) {
                 mMover.mMoveKind = 6;
                 mMover.mMoveFrames = 0;
@@ -1100,7 +1100,7 @@ void CFieldWildPokemon::UpdateShortJump(s32 elapsedFrames) {
             mMover.StartMoveByFrames(&target, mStepTimer);
             break;
         case 2:
-            isInAir = (mHeightMotion.mFlags & 0x80000000) != 0;
+            isInAir = (mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0;
             if (isInAir != 0) {
                 return;
             }
@@ -1159,7 +1159,7 @@ void CFieldWildPokemon::UpdateFallAttack(s32 elapsedFrames) {
             break;
         case 2:
             TryKnockBackPlayer(0, mPokeParam->mAttackDamage);
-            BOOL isInAir = (mHeightMotion.mFlags & 0x80000000) != 0;
+            BOOL isInAir = (mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0;
             if (isInAir != 0) {
                 return;
             }

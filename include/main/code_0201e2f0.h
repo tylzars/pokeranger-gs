@@ -13,6 +13,31 @@
 #define BANNER_STATUS_SHOWN 3
 #define BANNER_STATUS_LEAVING 4
 #define BANNER_STATUS_DONE 5
+// MessageBanner.mState, the states of UpdateDefaultKind
+#define BANNER_STATE_IDLE 0
+#define BANNER_STATE_MOVE_IN_Y 1
+#define BANNER_STATE_MOVE_IN_X 2
+#define BANNER_STATE_HOLD 3
+#define BANNER_STATE_MOVE_OUT_X 4
+#define BANNER_STATE_MOVE_OUT_Y 5
+#define BANNER_STATE_WAIT_SOUND 6
+// MessageBanner.mState, the states of UpdateKind22
+#define BANNER22_STATE_IDLE 0
+#define BANNER22_STATE_MEET 1
+#define BANNER22_STATE_SPREAD 2
+#define BANNER22_STATE_SHRINK 3
+#define BANNER22_STATE_ZOOM 4
+#define BANNER22_STATE_HOLD 5
+#define BANNER22_STATE_FADE_AWAY 6
+#define BANNER22_STATE_WAIT_SOUND 7
+#define BANNER22_STATE_ENTER 10
+#define BANNER22_STATE_PAUSE 35
+// MessageBanner.mState, the states of UpdateKind25
+#define BANNER25_STATE_IDLE 0
+#define BANNER25_STATE_DROP 1
+#define BANNER25_STATE_BOUNCE 2
+#define BANNER25_STATE_HOLD 3
+#define BANNER25_STATE_LEAVE 4
 class MessageWindow;
 struct MessageBanner;
 

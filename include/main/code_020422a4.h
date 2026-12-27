@@ -5,6 +5,86 @@
 #include "capture_records.h"
 #include "code_02085554.h"
 
+// CommuPlayerCommand.mCommand (also CommuPacketHeader.mCommand and mPlayerCommands), the player's command
+#define COMMU_COMMAND_NONE 0
+#define COMMU_COMMAND_FIELD_HOST 2
+#define COMMU_COMMAND_FIELD_MEMBER 3
+#define COMMU_COMMAND_LEADER_CAPTURE 5
+#define COMMU_COMMAND_LEADER_SETUP 6
+#define COMMU_COMMAND_LEADER_SETUP_DONE 7
+#define COMMU_COMMAND_LEADER_START 8
+#define COMMU_COMMAND_LEADER_STARTED 9
+#define COMMU_COMMAND_MEMBER_CAPTURE 10
+#define COMMU_COMMAND_MEMBER_SETUP 11
+#define COMMU_COMMAND_MEMBER_READY 12
+#define COMMU_COMMAND_MEMBER_START 13
+#define COMMU_COMMAND_AREA_CHANGE 15
+#define COMMU_COMMAND_WAITING 18
+#define COMMU_COMMAND_SYNC 19
+#define COMMU_COMMAND_TRANSFER 20
+#define COMMU_COMMAND_AREA_CHANGE_SCENE 21
+// CCommuDataManager::GetCommandGroup and GetPlayerCommandGroup, the group of a player's command
+#define COMMU_GROUP_FIELD_HOST 1
+#define COMMU_GROUP_FIELD_MEMBER 2
+#define COMMU_GROUP_CAPTURE_LEADER 3
+#define COMMU_GROUP_CAPTURE_MEMBER 4
+#define COMMU_GROUP_WAITING 6
+#define COMMU_GROUP_SYNC 7
+#define COMMU_GROUP_TRANSFER 8
+// CCommuDataManager::GetPlayerMode, what a player is doing
+#define COMMU_MODE_FIELD 1
+#define COMMU_MODE_CAPTURE 2
+#define COMMU_MODE_AREA_CHANGE 3
+#define COMMU_MODE_WAITING 4
+#define COMMU_MODE_SYNC 5
+#define COMMU_MODE_TRANSFER 6
+#define COMMU_MODE_AREA_CHANGE_SCENE 7
+// CommuData.mRequest and SetRequest, the mode a player asks the host for
+#define COMMU_REQUEST_NONE 0
+#define COMMU_REQUEST_FIELD 1
+#define COMMU_REQUEST_CAPTURE 2
+#define COMMU_REQUEST_AREA_CHANGE 3
+#define COMMU_REQUEST_WAITING 4
+#define COMMU_REQUEST_SYNC 5
+#define COMMU_REQUEST_TRANSFER 6
+#define COMMU_REQUEST_AREA_CHANGE_SCENE 7
+// CommuData.mSyncSteps, what a player in COMMU_MODE_SYNC sends or has reached
+#define COMMU_SYNC_STEP_NONE 0
+#define COMMU_SYNC_STEP_SEND_LIST 1
+#define COMMU_SYNC_STEP_GIVE_TO_0 2
+#define COMMU_SYNC_STEP_GIVE_TO_1 3
+#define COMMU_SYNC_STEP_GIVE_TO_2 4
+#define COMMU_SYNC_STEP_GIVE_TO_3 5
+#define COMMU_SYNC_STEP_FINISH 6
+#define COMMU_SYNC_STEP_FINISH_ACK 7
+// CommuPlayerStatus.mKindAndTime, the kind in its top byte
+#define COMMU_STATUS_NONE 1
+#define COMMU_STATUS_SHOW 2
+#define COMMU_STATUS_REMOVE 3
+#define COMMU_STATUS_SHOW_HELD 4
+#define COMMU_STATUS_CAUGHT 5
+#define COMMU_STATUS_CAPTURE_TARGET 7
+#define COMMU_STATUS_SIGNAL 9
+#define COMMU_STATUS_CLEAR_SIGNAL 10
+// CommuData.mQuestState
+#define COMMU_QUEST_STATE_PLAYING 0
+#define COMMU_QUEST_STATE_FINAL 1
+#define COMMU_QUEST_STATE_CLEARED 2
+#define COMMU_QUEST_STATE_ENDED 3
+// CommuData.mExitKind, why the wireless quest is being left
+#define COMMU_EXIT_KIND_NONE 0
+#define COMMU_EXIT_KIND_QUEST_LOST 1
+#define COMMU_EXIT_KIND_LOST_AFTER_END 2
+#define COMMU_EXIT_KIND_ERROR 3
+#define COMMU_EXIT_KIND_RETRY 4
+// CommuData.mFailReason. Up to PLAYER_OUT_LAST it is the aid of the player who is out, and FINAL_PLAYER_OUT adds that
+// aid.
+#define COMMU_FAIL_PLAYER_OUT_LAST 3
+#define COMMU_FAIL_TIME_OVER 4
+#define COMMU_FAIL_FINAL_PLAYER_OUT 5
+#define COMMU_FAIL_FINAL_PLAYER_OUT_LAST 8
+#define COMMU_FAIL_FINAL_TIME_OVER 9
+#define COMMU_FAIL_DISCONNECTED 0xa
 struct CommuPacketHeader {
     /* 00 */ u16 mPacketCounter;
     /* 02 */ u8 mUnused02;
@@ -18,6 +98,12 @@ struct CommuPacketHeader {
     /* 0c */ u8 mPlayerCommands[4];
     /* 10 */ u16 mPlayerArgs[4];
 };
+// the waiting packet's mQuestAndFlags, above the quest number
+#define COMMU_WAITING_SEX 0x20
+#define COMMU_WAITING_START_REQUESTED 0x40
+#define COMMU_WAITING_READY 0x80
+// mAidAndCaptureOngoing, above the aid
+#define COMMU_CAPTURE_ONGOING 0x10
 
 struct CommuPlayerState {
     /* 0 */ u8 mState;
@@ -172,7 +258,7 @@ struct CommuPlayerCommand {
     /* 6 */ u16 mHostArg;
     /* 8 */ s32 mUnused08;
 
-    CommuPlayerCommand() : mCommand(0), mArg(0), mHostCommand(0), mUnused08(-1) {}
+    CommuPlayerCommand() : mCommand(COMMU_COMMAND_NONE), mArg(0), mHostCommand(COMMU_COMMAND_NONE), mUnused08(-1) {}
 };
 
 // CommuPlayer.mFlags
@@ -239,7 +325,7 @@ struct CommuSharedMasks {
 };
 
 struct CommuData {
-    CommuData() : mUnused08(0), mUnused09(0), mRequest(0), mRequestArg(0) {}
+    CommuData() : mUnused08(0), mUnused09(0), mRequest(COMMU_REQUEST_NONE), mRequestArg(0) {}
 
     /* 0000 */ u8 pad_0000;
     /* 0001 */ u8 mSendPokemonGroupIndex;

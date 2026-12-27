@@ -45,7 +45,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     s32 saveFlags;
     char scriptName[32];
 
-    gMessageWindow.Init(1, 0, 1);
+    gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
     gSoundManager.ResetToCommonGroup();
@@ -112,7 +112,7 @@ void CSaveBetweenChaptersScene::InitGraphics() {
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 7;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;

@@ -82,6 +82,7 @@
 #include "code_02074cc8.h"
 #include "code_02074ddc.h"
 #include "cache_flush_and_invalidate.h"
+#include "g3_inlines.h"
 
 struct MapEffectCount {
     /* 0 */ u16 mMapId;
@@ -231,8 +232,8 @@ void EnvEffectParamsBase::Init() {
     mPosition.mY = 0xffff;
     mEndPosition.mX = 0xffff;
     mEndPosition.mY = 0xffff;
-    mRepeatMode = 0;
-    mFlipMode = 0;
+    mRepeatMode = G3_TEX_REPEAT_NONE;
+    mFlipMode = G3_TEX_FLIP_NONE;
     mPolygonId = -1;
     mFlipFlags = 0;
     mTravelFrames = 0x3c;
@@ -2060,13 +2061,13 @@ CEnvEffectPrimTri *EnvEffectManage::CreatePrimTri(struct PrimTriDescription *des
     setup.mFrameDelay = description->mModelRow->mFrameDelay;
     setup.mScrollDelay = description->mScrollDelay;
     setup.mTriangleCount = modelData->mEntryCount;
-    if (description->mKind == 0) {
+    if (description->mKind == PRIM_TRI_KIND_PLAIN) {
         effect = new CEnvEffectPrimTri;
         plainPrim = effect;
         plainPrim->Reset();
     }
     kind = description->mKind;
-    if (kind >= 3) {
+    if (kind >= PRIM_TRI_KIND_MORPH) {
         effect = new CEnvEffectMorpthPrimTri;
         morphPrim = effect;
         morphPrim->Reset();
@@ -2088,12 +2089,12 @@ CEnvEffectPrimTri *EnvEffectManage::CreatePrimTri(struct PrimTriDescription *des
             setup.mScrollCount = scrollData->mEntryCount;
             setup.mHasScrollTable = TRUE;
         }
-        if (description->mKind == 3) {
+        if (description->mKind == PRIM_TRI_KIND_MORPH) {
             setup.mFades = TRUE;
         } else {
             setup.mFades = FALSE;
         }
-    } else if (kind == 2) {
+    } else if (kind == PRIM_TRI_KIND_SURFACE_WATER) {
         effect = new CEnvEffectPrimTriSurfaceWater;
         waterPrim = effect;
         waterPrim->Reset();
@@ -3568,7 +3569,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             paramCount = 4;
             setup.mPartParticleCount = 0xc;
             setup.mPartCapacity = 0x10;
-            setup.mKind = 4;
+            setup.mKind = EMITTER_KIND_AREA;
             setup.mAreaOffsetX = -8;
             setup.mAreaOffsetY = 0;
             setup.mAreaWidth = 0x68;
@@ -3583,7 +3584,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             paramCount = 4;
             setup.mPartParticleCount = 0xc;
             setup.mPartCapacity = 0x10;
-            setup.mKind = 4;
+            setup.mKind = EMITTER_KIND_AREA;
             setup.mAreaOffsetX = -4;
             setup.mAreaOffsetY = 0;
             setup.mAreaWidth = 0x58;
@@ -3601,7 +3602,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             firstParamIndex = 0x40;
             paramCount = 3;
             setup.mPointFile = mCache.GetFileData(0x2123);
-            setup.mKind = 5;
+            setup.mKind = EMITTER_KIND_POINTS;
             setup.mPartParticleCount = 0x18;
             setup.mPartCapacity = 0x1c;
             break;
@@ -3612,7 +3613,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             firstParamIndex = 0x40;
             paramCount = 3;
             setup.mPointFile = mCache.GetFileData(0x2124);
-            setup.mKind = 5;
+            setup.mKind = EMITTER_KIND_POINTS;
             setup.mPartParticleCount = 0x14;
             setup.mPartCapacity = 0x16;
             break;
@@ -3651,7 +3652,7 @@ s32 EnvEffectManage::AddMassEmitter(s32 effectId, s32 screenX, s32 screenY) {
             paramCount = 4;
             setup.mPartParticleCount = 6;
             setup.mPartCapacity = 8;
-            setup.mKind = 4;
+            setup.mKind = EMITTER_KIND_AREA;
             setup.mAreaOffsetX = 0;
             setup.mAreaOffsetY = -0x10;
             setup.mAreaWidth = 0x64;

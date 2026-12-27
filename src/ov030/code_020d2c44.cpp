@@ -96,7 +96,7 @@ void CSignMemoInputState::Enter(CSignMemoContext *context) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x318 | 0x400;
-    gMessageWindow.Init(3, 0, 1);
+    gMessageWindow.Init(3, MESSAGE_SOUND_SET_COMMON, 1);
     mCaptureFlags = 0;
     mColorCycle = 0;
     mSignStatus = SIGN_STATUS_STOPPED;
@@ -301,7 +301,7 @@ s32 CSignMemoInputState::UpdateBackButton() {
                 backActor->SetAnim(2, 0);
                 result = -1;
             }
-        } else if ((u16) (padKey->mPressed & 2) != 0) {
+        } else if ((u16) (padKey->mPressed & PAD_KEY_B) != 0) {
             backActor->SetAnim(2, result);
             result = -1;
         }
@@ -317,7 +317,7 @@ void CSignMemoInputState::InitBgAndActors(CSignMemoContext *context, s32 actorCo
 
     gCaptureBG.Load(0x1aaa, 0x1aab);
     gCaptureBG.mColor = 0x7fff;
-    if (gCaptureBG.mLoadState == 3) {
+    if (gCaptureBG.mLoadState == CAPTURE_BG_STATE_READY) {
         gCaptureBG.BuildCommandLists();
     }
     actors = &mActorManage;

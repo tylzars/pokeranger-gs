@@ -294,14 +294,14 @@ BOOL CSkyGamePlayerControl::CheckKeyMove() {
     if (keys != 0) {
         Vec2 pos = *mPlayer->GetPosition();
         Vec2 to = *mPlayer->GetPosition();
-        if ((keys & 0x10) != 0) {
+        if ((keys & PAD_KEY_DIRECTION_RIGHT) != 0) {
             to.mX += 0xa000;
-        } else if ((keys & 0x20) != 0) {
+        } else if ((keys & PAD_KEY_DIRECTION_LEFT) != 0) {
             to.mX -= 0xa000;
         }
-        if ((keys & 0x80) != 0) {
+        if ((keys & PAD_KEY_DIRECTION_DOWN) != 0) {
             to.mY += 0xa000;
-        } else if ((keys & 0x40) != 0) {
+        } else if ((keys & PAD_KEY_DIRECTION_UP) != 0) {
             to.mY -= 0xa000;
         }
         mMoveAngle = FX_Atan2Idx(to.mY - pos.mY, to.mX - pos.mX);

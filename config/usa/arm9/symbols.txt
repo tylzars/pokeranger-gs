@@ -5199,10 +5199,10 @@ _ZTS12CCsv2BinData kind:data(byte[15]) addr:0x020a2ffc weak
 _ZTV12CCsv2BinData kind:data(any) addr:0x020a300c
 gSaveFunctionName kind:data(byte[9]) addr:0x020a3020
 gLoadFunctionName kind:data(byte[9]) addr:0x020a302c
-__FUNCTION__$7509 kind:data(byte[19]) addr:0x020a3038 local
+__FUNCTION__$7591 kind:data(byte[19]) addr:0x020a3038 local
 gEmitterNumbers kind:data(any) addr:0x020a304c
 gMapTextureRows kind:data(any) addr:0x020a3090
-@10413 kind:data(any) addr:0x020a3270 local
+@10495 kind:data(any) addr:0x020a3270 local
 _ZTI14CEnvEffectBase kind:data(any) addr:0x020a3284 weak
 _ZTS14CEnvEffectBase kind:data(byte[17]) addr:0x020a3290 weak
 _ZTV14CEnvEffectBase kind:data(any) addr:0x020a32a4
@@ -5819,7 +5819,7 @@ gMessageFiles kind:bss(size=0x30) addr:0x020aa770
 gDisplaySystem kind:bss addr:0x020aa7a0
 @2596 kind:bss(size=0xc) addr:0x020aa7a4 local
 gUnusedSceneState kind:bss(size=0x9) addr:0x020aa7b0
-@2596 kind:bss(size=0xc) addr:0x020aa7bc local
+@2642 kind:bss(size=0xc) addr:0x020aa7bc local
 @5496 kind:bss addr:0x020aa7c8 local
 gScreenOamBuffers kind:bss(size=0x830) addr:0x020aa7d4
 gRampTexture kind:bss addr:0x020ab004
@@ -5852,7 +5852,7 @@ gSoundManager kind:bss(size=0x28) addr:0x020b617c
 gScreenFaders kind:bss(size=0x4c) addr:0x020b61b0
 @3758 kind:bss addr:0x020b61fc local
 gBackupScript kind:bss(size=0x254) addr:0x020b6208
-@6122 kind:bss addr:0x020b645c local
+@6204 kind:bss addr:0x020b645c local
 gEnvEffectManage kind:bss(size=0x8a4) addr:0x020b6468
 gEnvAnimStepCount kind:bss(size=0x4) addr:0x020b6d0c
 gIsWifiOverlayLoaded kind:bss(size=0x4) addr:0x020b6d10

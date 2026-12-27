@@ -1316,7 +1316,7 @@ void CCapturePokemon::StartCapture() {
         GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
         gCommuData.mBonusPoints += mCaptureParam->mEarnedPoints;
         gCapturePokemonManage->mLastEarnedPoints = mCaptureParam->mEarnedPoints;
-        gCaptureData.mOutcome.mResult = 1;
+        gCaptureData.mOutcome.mResult = CAPTURE_OUTCOME_WIN;
     }
     skillSet = mSkillSet;
     if (skillSet == NULL) {

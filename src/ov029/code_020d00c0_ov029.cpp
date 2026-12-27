@@ -140,10 +140,10 @@ void CMultiPlayToFieldScene::LoadResource() {
     GetSaveBlockWrapper()->mStoredMultiQuestState = result->mQuestState;
     if (result->mQuestId >= 0) {
         s32 questState = saveData->GetMultiQuestState(result->mQuestId);
-        if (result->mQuestId == 24 && result->mIsParent != FALSE && questState < 1) {
-            questState = 1;
+        if (result->mQuestId == 24 && result->mIsParent != FALSE && questState < MULTI_QUEST_STATE_OPEN) {
+            questState = MULTI_QUEST_STATE_OPEN;
         }
-        if (questState >= 1) {
+        if (questState >= MULTI_QUEST_STATE_OPEN) {
             saveData->SetMultiQuestState(result->mQuestId, result->mQuestState, FALSE);
         }
         for (s32 i = 0; i < 9; i++) {
@@ -170,26 +170,27 @@ void CMultiPlayToFieldScene::LoadResource() {
         }
         SetMultiPlayLevelPoints(saveData, levelPoints);
         SetMultiPlayLevel(saveData, level);
-        if (result->mQuestState == 2) {
+        if (result->mQuestState == MULTI_QUEST_STATE_FAILED) {
             ApplyQuestReturn(saveData, gQuestFailReturns, result->mQuestId, &returnSet);
-        } else if (result->mQuestState >= 3) {
-            if (questState >= 1) {
+        } else if (result->mQuestState >= MULTI_QUEST_STATE_CLEARED) {
+            if (questState >= MULTI_QUEST_STATE_OPEN) {
                 if (result->mQuestId == 24) {
                     if (result->mIsParent != FALSE) {
                         ApplyQuestReturn(saveData, gQuestClearReturns, result->mQuestId, &returnSet);
                     }
-                } else if (questState <= 2) {
+                } else if (questState <= MULTI_QUEST_STATE_FAILED) {
                     for (u32 i = 0; i < 25; i++) {
                         if (gQuestClearReturns[i].mNeededQuestIds != NULL) {
                             BOOL allCleared = TRUE;
                             for (s32 j = 0; gQuestClearReturns[i].mNeededQuestIds[j] >= 0; j++) {
-                                if (saveData->GetMultiQuestState(gQuestClearReturns[i].mNeededQuestIds[j]) <= 2) {
+                                if (saveData->GetMultiQuestState(gQuestClearReturns[i].mNeededQuestIds[j]) <=
+                                    MULTI_QUEST_STATE_FAILED) {
                                     allCleared = FALSE;
                                     break;
                                 }
                             }
                             if (allCleared) {
-                                saveData->SetMultiQuestState(i, 1, FALSE);
+                                saveData->SetMultiQuestState(i, MULTI_QUEST_STATE_OPEN, FALSE);
                             }
                         }
                     }
@@ -198,16 +199,16 @@ void CMultiPlayToFieldScene::LoadResource() {
             }
             if (result->mQuestId == 24 && result->mIsParent != FALSE) {
                 switch (result->mQuestState) {
-                    case 3:
+                    case MULTI_QUEST_STATE_CLEARED:
                         gRangerNetMissionFlags.SetHasResult(3, TRUE);
                         break;
-                    case 4:
+                    case MULTI_QUEST_STATE_CLEARED_RANK_2:
                         gRangerNetMissionFlags.SetHasResult(4, TRUE);
                         break;
-                    case 5:
+                    case MULTI_QUEST_STATE_CLEARED_RANK_1:
                         gRangerNetMissionFlags.SetHasResult(5, TRUE);
                         break;
-                    case 6:
+                    case MULTI_QUEST_STATE_CLEARED_RANK_0:
                         gRangerNetMissionFlags.SetHasResult(6, TRUE);
                         break;
                 }
@@ -220,13 +221,13 @@ void CMultiPlayToFieldScene::LoadResource() {
         SetSavedFieldPositionXY(300, 330);
         GetSaveBlockWrapper()->mFacingAngle = 0xc0;
     }
-    if (saveData->GetMultiQuestState(23) >= 3) {
+    if (saveData->GetMultiQuestState(23) >= MULTI_QUEST_STATE_CLEARED) {
         SaveBlock *mapSave = GetSaveBlockWrapper();
         if (mapSave->mMapId == 0x161) {
             mapSave->mMapId = 0x165;
         }
     }
-    if (result->mQuestState == 1) {
+    if (result->mQuestState == MULTI_QUEST_STATE_OPEN) {
         mState = TO_FIELD_STATE_FADING;
         return;
     }
@@ -242,7 +243,7 @@ void CMultiPlayToFieldScene::LoadResource() {
     mBgFiles.UnloadCharFile();
     mBgFiles.UnloadScreenFile();
     mBgFiles.UnloadPaletteFile();
-    gMessageWindow.Init(1, 0, 1);
+    gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
     gSoundManager.ResetToCommonGroup();
@@ -277,7 +278,7 @@ void CMultiPlayToFieldScene::InitGraphics() {
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 7;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;

@@ -496,7 +496,7 @@ BOOL CFieldTargetObjectTreasureBox::CheckPickUp() {
                 if (ComputeApproxLength(diff.mX, diff.mY) <= 0xc000) {
                     taker = actor;
                     mIsReached = TRUE;
-                    if (commuData->GetPlayerMode((u8) index) != 1) {
+                    if (commuData->GetPlayerMode((u8) index) != COMMU_MODE_FIELD) {
                         break;
                     }
                 }

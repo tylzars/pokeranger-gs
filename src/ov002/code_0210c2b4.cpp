@@ -49,10 +49,10 @@ void CCommuPokemonManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *comm
 
     commandGroup = commuData->GetCommandGroup(gCommuData.mPlayerCommands[commuData->GetAid()].mCommand);
     switch (commandGroup) {
-        case 1:
+        case COMMU_GROUP_FIELD_HOST:
             UpdateLocally(elapsedFrames, commuData);
             break;
-        case 2:
+        case COMMU_GROUP_FIELD_MEMBER:
             UpdateFromCommuStates(elapsedFrames, commuData);
             break;
     }

@@ -198,7 +198,7 @@ s32 CCommuWaitingRoomState::UpdateExitFade(CFieldContext *context, CCommuDataMan
     }
     if (mExitSceneId != SCENE_ID_COMMU_WAITING_ROOM && mExitSceneId != SCENE_ID_MULTI_PLAY_QUEST_FAILURE) {
         if (dataManager->IsDisconnected()) {
-            gCommuData.mExitKind = 1;
+            gCommuData.mExitKind = COMMU_EXIT_KIND_QUEST_LOST;
         } else if (!dataManager->GetAid() && dataManager->CountConnected() <= 1) {
             goto disconnect;
         }
@@ -274,7 +274,7 @@ BOOL CCommuWaitingRoomState::IsEveryPlayerNear(Vec2 point, s32 rangeX, s32 range
             s32 diffX;
             s32 diffY;
 
-            if (dataManager->GetPlayerMode(aid & 0xff) != 4) {
+            if (dataManager->GetPlayerMode(aid & 0xff) != COMMU_MODE_WAITING) {
                 break;
             }
             diffX = (gCommuData.mPlayers[aid].mPlayerState.mPosition[0] << 0xc) - point.mX;

@@ -65,7 +65,7 @@ static inline u16 StepAngle(HeightMotion *motion, s32 flags) {
     }
     if (motion->mFrames >= motion->mFrameCount) {
         u16 angle = motion->mSweepAngle;
-        motion->mFlags = flags & -0x80000001;
+        motion->mFlags = flags & ~HEIGHT_MOTION_ACTIVE;
         return angle;
     }
     return (u32) (motion->mSweepAngle * motion->mFrames) / motion->mFrameCount;
@@ -119,7 +119,7 @@ void HeightMotion::Advance(s32 elapsed) {
             sine = FX_SinCosTable_[(jumpAngle >> 4) * 2];
             peak = mStartOrPeakHeight;
             mOffset = FX_Mul(sine, peak);
-            if ((mFlags & 0x80000000) != 0) {
+            if ((mFlags & HEIGHT_MOTION_ACTIVE) != 0) {
                 return;
             }
             mBaseHeight = mBaseHeight + mOffset;
@@ -134,7 +134,7 @@ void HeightMotion::Advance(s32 elapsed) {
             linearCount = mFrameCount;
             if (linearFrames >= linearCount) {
                 mOffset = mEndHeight;
-                mFlags = mFlags & -0x80000001;
+                mFlags = mFlags & ~HEIGHT_MOTION_ACTIVE;
                 return;
             }
             linearStart = mStartOrPeakHeight;
@@ -151,7 +151,7 @@ void HeightMotion::Advance(s32 elapsed) {
             }
             mBaseHeight = mBaseHeight + endHeight;
             mOffset = 0;
-            mFlags = mFlags & -0x80000001;
+            mFlags = mFlags & ~HEIGHT_MOTION_ACTIVE;
             break;
         case HEIGHT_MOTION_EASE:
             easeAngle = StepAngle(this, flags);
@@ -160,7 +160,7 @@ void HeightMotion::Advance(s32 elapsed) {
             remainder = 0x1000 - FX_SinCosTable_[(easeAngle >> 4) * 2];
             range = easeStart - easeEnd;
             mOffset = easeEnd + FX_Mul(remainder, range);
-            if ((mFlags & 0x80000000) != 0) {
+            if ((mFlags & HEIGHT_MOTION_ACTIVE) != 0) {
                 return;
             }
             mBaseHeight = mBaseHeight + mOffset;
@@ -174,7 +174,7 @@ void HeightMotion::StartJump(s32 height, s32 frameCount, s32 endHeight) {
 
     mFlags &= ~0xf;
     mFlags |= HEIGHT_MOTION_JUMP;
-    mFlags |= 0x80000000;
+    mFlags |= HEIGHT_MOTION_ACTIVE;
     mStartOrPeakHeight = height;
     mFrames = 0;
     mFrameCount = frameCount;
@@ -193,7 +193,7 @@ void HeightMotion::ReverseJump() {
 
     mFlags |= HEIGHT_MOTION_JUMP;
 
-    mFlags |= 0x80000000;
+    mFlags |= HEIGHT_MOTION_ACTIVE;
     mirrored = mFrameCount - mFrames;
     mFrames = mirrored;
     if (mirrored < 0) {
@@ -204,7 +204,7 @@ void HeightMotion::ReverseJump() {
 void HeightMotion::StartLinear(s32 startHeight, s32 endHeight, s32 frameCount) {
     mFlags &= ~0xf;
     mFlags |= HEIGHT_MOTION_LINEAR;
-    mFlags |= 0x80000000;
+    mFlags |= HEIGHT_MOTION_ACTIVE;
     mStartOrPeakHeight = startHeight;
     mEndHeight = endHeight;
     mFrames = 0;
@@ -220,7 +220,7 @@ void HeightMotion::StartFall(s32 height, s32 frameCount) {
 void HeightMotion::StartAccelerated(s32 startHeight, s32 endHeight, s32 speed, s32 acceleration) {
     mFlags &= ~0xf;
     mFlags |= HEIGHT_MOTION_ACCELERATED;
-    mFlags |= 0x80000000;
+    mFlags |= HEIGHT_MOTION_ACTIVE;
     mStartOrPeakHeight = startHeight;
     mEndHeight = endHeight;
     mSpeed = speed;
@@ -231,7 +231,7 @@ void HeightMotion::StartAccelerated(s32 startHeight, s32 endHeight, s32 speed, s
 void HeightMotion::StartEase(s32 startHeight, s32 endHeight, s32 frameCount) {
     mFlags &= ~0xf;
     mFlags |= HEIGHT_MOTION_EASE;
-    mFlags |= 0x80000000;
+    mFlags |= HEIGHT_MOTION_ACTIVE;
     mStartOrPeakHeight = startHeight;
     mEndHeight = endHeight;
     mFrames = 0;

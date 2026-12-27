@@ -127,7 +127,7 @@ void CMultiPlayMenuScene::SetMainBgControls() {
     bgControl.SetBg(0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 3;
     bgParams.mColorMode = 0;
@@ -136,7 +136,7 @@ void CMultiPlayMenuScene::SetMainBgControls() {
     bgControl.SetBg(1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -144,7 +144,7 @@ void CMultiPlayMenuScene::SetMainBgControls() {
     bgControl.SetBg(2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -152,7 +152,7 @@ void CMultiPlayMenuScene::SetMainBgControls() {
     bgControl.SetBg(3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -166,7 +166,7 @@ void CMultiPlayMenuScene::SetSubBgControls() {
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -174,7 +174,7 @@ void CMultiPlayMenuScene::SetSubBgControls() {
     bgControl.SetBg(5);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -183,7 +183,7 @@ void CMultiPlayMenuScene::SetSubBgControls() {
     bgParams.SetDefaults();
     bgParams.mColorMode = 0;
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -191,7 +191,7 @@ void CMultiPlayMenuScene::SetSubBgControls() {
     bgControl.SetBg(7);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;

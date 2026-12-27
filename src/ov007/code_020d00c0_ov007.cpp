@@ -104,7 +104,7 @@ void CSignScene::InitGraphics() {
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0xc;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -112,7 +112,7 @@ void CSignScene::InitGraphics() {
     bgControl.SetBg(5);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0xd;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -120,7 +120,7 @@ void CSignScene::InitGraphics() {
     bgControl.SetBg(6);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0xe;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -128,7 +128,7 @@ void CSignScene::InitGraphics() {
     bgControl.SetBg(7);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0xf;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -226,7 +226,7 @@ void CSignScene::LoadResource() {
     mDrawTimer = mDrawTimeLimit;
     mIsDrawTimeUp = FALSE;
     DrawTimeGauge();
-    gMessageWindow.Init(1, 1, 0);
+    gMessageWindow.Init(1, MESSAGE_SOUND_SET_MENU, 0);
     s32 savedSceneId = gSaveData.GetSaveValue(0xe);
     s32 prevSceneId = mPrevSceneId;
     if (gSaveData.GetSaveValue(0x1f) == 0) {
@@ -455,7 +455,7 @@ s32 CSignScene::UpdateButtons() {
     if (mState == SIGN_SCENE_STATE_DRAW) {
         mode = mMode;
         if (mode != 1 && mode != 2 && mode != 5) {
-            if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
+            if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B) != 0) {
                 mBackAnimIndex = 1;
                 keyBackActor = mBackActor;
                 keyBackActor->SetAnim(1 << mBackAnimIndex, 0);

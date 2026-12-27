@@ -86,11 +86,11 @@ void CCommuCapturePokemonNormalState::Update(s32 frames, CCapturePokemon *pokemo
     commuData = gCommuDataManager;
     commandId = gCommuData.mPlayerCommands[commuData->GetAid()].mCommand;
     switch (commandId) {
-        case 5:
+        case COMMU_COMMAND_LEADER_CAPTURE:
             command.mCommand = 0;
             RunCapturePokemonScripts(this, pokemon, &gCommuCaptureCommandManageObject, &command);
             break;
-        case 10:
+        case COMMU_COMMAND_MEMBER_CAPTURE:
             break;
     }
 }

@@ -42,6 +42,7 @@
 #include "main/code_0205c43c.h"
 #include "gx_inlines.h"
 #include "main/scene_ids.h"
+#include "registers.h"
 
 CPlayerStatusScene::CPlayerStatusScene() {
     gSoundManager.ResetToMenuGroup();
@@ -68,7 +69,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgControl.SetBg(0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 3;
     bgParams.mColorMode = 0;
@@ -76,7 +77,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgControl.SetBg(1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -84,7 +85,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgControl.SetBg(2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -92,7 +93,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgControl.SetBg(3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -110,7 +111,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -118,7 +119,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgControl.SetBg(5);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -126,7 +127,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgControl.SetBg(6);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -134,7 +135,7 @@ void CPlayerStatusScene::InitGraphics() {
     bgControl.SetBg(7);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -307,7 +308,7 @@ void CPlayerStatusScene::LoadResource() {
     s32 state6Count = 0;
     for (s32 j = 0; j < 301; j++) {
         if (gSaveData.GetBrowserEntry(gPokeParamTable.GetEntry(gBrowserTable.GetEntry(j)->mPokemonId)->mBrowserNumber)
-                ->mState == 6) {
+                ->mState == BROWSER_ENTRY_CAUGHT_RANK_0) {
             state6Count++;
         }
     }
@@ -394,7 +395,7 @@ s32 CPlayerStatusScene::Update() {
         }
         keys = gKeyInput.GetPadKey();
         pressed = keys->mPressed;
-        if ((u16) (pressed & 2) != 0) {
+        if ((u16) (pressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 6, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
@@ -402,12 +403,13 @@ s32 CPlayerStatusScene::Update() {
             mState = PLAYER_STATUS_SCENE_STATE_FADE_OUT;
             return -2;
         }
-        if ((u16) (pressed & 0x20) != 0 && mMenuManager.IsButtonVisible(0, 1) != FALSE && mHidesPageButtons == FALSE) {
+        if ((u16) (pressed & PAD_KEY_DIRECTION_LEFT) != 0 && mMenuManager.IsButtonVisible(0, 1) != FALSE &&
+            mHidesPageButtons == FALSE) {
             PressPrevButton();
             mState = PLAYER_STATUS_SCENE_STATE_PREV_CHAPTER;
             return -2;
         }
-        if ((u16) (keys->mPressed & 0x10) != 0 && mMenuManager.IsButtonVisible(0, 0) != FALSE &&
+        if ((u16) (keys->mPressed & PAD_KEY_DIRECTION_RIGHT) != 0 && mMenuManager.IsButtonVisible(0, 0) != FALSE &&
             mHidesPageButtons == FALSE) {
             PressNextButton();
             mState = PLAYER_STATUS_SCENE_STATE_NEXT_CHAPTER;

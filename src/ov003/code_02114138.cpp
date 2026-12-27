@@ -236,7 +236,7 @@ void SkyControls::UpdateInput() {
     if ((mEnableFlags & SKY_CONTROL_PART_DESCENT) && (mFlags & SKY_CONTROL_CAN_DESCEND) &&
         (mFlags & SKY_CONTROL_DESCENT_BUTTON_UP)) {
         BOOL isDescentPressed = FALSE;
-        if (pressed & 0x800) {
+        if (pressed & PAD_KEY_Y) {
             isDescentPressed = TRUE;
         } else if (touch->mPressed != 0 &&
                    IsPointInBounds(touchX, touchY, 0x6c000, 0x94000, 0x98000, 0xc0000) == TRUE) {
@@ -255,7 +255,7 @@ void SkyControls::UpdateInput() {
     }
     if ((mEnableFlags & SKY_CONTROL_PART_MENU) && (mFlags & SKY_CONTROL_MENU_BUTTON_UP)) {
         BOOL isMenuPressed = FALSE;
-        if (pressed & 0x400) {
+        if (pressed & PAD_KEY_X) {
             isMenuPressed = TRUE;
         } else if (touch->mPressed != 0 &&
                    IsPointInBounds(touchX, touchY, 0xde000, 0xff000, 0xa7000, 0xbf000) == TRUE) {
@@ -274,11 +274,11 @@ void SkyControls::UpdateInput() {
     if (mEnableFlags & SKY_CONTROL_PART_STEER) {
         mFlags &= ~(SKY_CONTROL_STEER_LEFT | SKY_CONTROL_STEER_RIGHT);
         BOOL isKeySteered = FALSE;
-        if (held & 0x20) {
+        if (held & PAD_KEY_DIRECTION_LEFT) {
             mFlags |= SKY_CONTROL_STEER_LEFT;
             mSteerPercent = 0x32;
             isKeySteered = TRUE;
-        } else if (held & 0x10) {
+        } else if (held & PAD_KEY_DIRECTION_RIGHT) {
             mFlags |= SKY_CONTROL_STEER_RIGHT;
             mSteerPercent = 0x32;
             isKeySteered = TRUE;
@@ -306,10 +306,10 @@ void SkyControls::UpdateInput() {
         }
     }
     if (mEnableFlags & SKY_CONTROL_PART_ACCELERATE) {
-        if ((held & 2) || touchDown != 0) {
+        if ((held & PAD_KEY_B) || touchDown != 0) {
             BOOL isAccelInput = FALSE;
             if (mFlags & SKY_CONTROL_ACCELERATE) {
-                if (pressed & 2) {
+                if (pressed & PAD_KEY_B) {
                     isAccelInput = TRUE;
                 } else if (touchPressed != 0 && IsPointInBounds(touchX, touchY, 0, 0x100000, 0, 0xc0000) == TRUE) {
                     isAccelInput = TRUE;
@@ -325,7 +325,7 @@ void SkyControls::UpdateInput() {
                     mReleaseTimer = 0x14;
                 }
             } else {
-                if (held & 2) {
+                if (held & PAD_KEY_B) {
                     isAccelInput = TRUE;
                 } else if (touchDown != 0 && IsPointInBounds(touchX, touchY, 0, 0x100000, 0, 0xc0000) == TRUE) {
                     isAccelInput = TRUE;

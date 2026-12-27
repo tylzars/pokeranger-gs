@@ -97,7 +97,7 @@ void CFieldUpperSingle::InitDisplay() {
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0xc;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;

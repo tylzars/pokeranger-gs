@@ -121,7 +121,7 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
     struct FieldManageCapacities capacities = {4, 4, 0, 0, 64, 64, 34, 2, 32, 32, 5, 32};
     gFieldStationedActorDataManage.LoadStationedData(1);
     mPlayerGauge = new CCommuFieldPlayerGauge;
-    mPlayerGauge->Init(2, &gFieldStationedActorDataManage, 1);
+    mPlayerGauge->Init(PLAYER_GAUGE_KIND_COMMU, &gFieldStationedActorDataManage, 1);
     mPlayerGauge->StartLoad();
     mPlayerGauge->SetSortKey(0x1400);
     mPlayerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
@@ -169,7 +169,8 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
             treasureEffect->Disable();
             treasureEffect->SetFacingAngle(0);
         }
-        if (!commuData->IsConnected(i) && (*questState != 2 || !(*startMemberMask & (1 << i)))) {
+        if (!commuData->IsConnected(i) &&
+            (*questState != COMMU_QUEST_STATE_CLEARED || !(*startMemberMask & (1 << i)))) {
             commuPlayer->Disable();
             commuPlayer->HideText();
             continue;
@@ -205,7 +206,8 @@ void CCommuContext::InitField(FieldMapParams *mapParams) {
         if (ownIndex == i) {
             mPlayer = commuPlayer;
             commuPlayer->mFieldCamera = &mCamera;
-            if (gCommuField != NULL && *questState == 0 && gCommuField->mPrevSceneId == SCENE_ID_COMMU_CAPTURE) {
+            if (gCommuField != NULL && *questState == COMMU_QUEST_STATE_PLAYING &&
+                gCommuField->mPrevSceneId == SCENE_ID_COMMU_CAPTURE) {
                 commuPlayer->mInvincibleTimer = 120;
             }
         } else {
@@ -298,16 +300,16 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
     s32 aid = commuData->GetAid();
     s32 updatesLocally = 1;
     switch (commuData->GetPlayerCommandGroup((u8) aid)) {
-        case 1:
+        case COMMU_GROUP_FIELD_HOST:
             updatesLocally = 1;
             break;
-        case 2:
+        case COMMU_GROUP_FIELD_MEMBER:
             updatesLocally = 0;
             break;
     }
     UpdateQuestProgress();
     s32 *questState = &gCommuData.mQuestState;
-    if (*questState == 0) {
+    if (*questState == COMMU_QUEST_STATE_PLAYING) {
         ActorIterator playerIterator;
         playerIterator.Init(&gCommuPlayerManage);
         for (u8 i = 0; i < 4; i++) {
@@ -321,7 +323,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                 continue;
             }
             if (commuData->IsConnected(i)) {
-                if (commuData->GetPlayerMode(i) == 2) {
+                if (commuData->GetPlayerMode(i) == COMMU_MODE_CAPTURE) {
                     playerState->mState = (playerState->mState & 0x80) | 4;
                 }
                 if ((playerState->mAreaAndIcons & 0xf) == mMapId) {
@@ -349,7 +351,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                     continue;
                 }
             }
-            if (*questState == 0) {
+            if (*questState == COMMU_QUEST_STATE_PLAYING) {
                 commuPlayer->Disable();
             }
         }
@@ -741,23 +743,23 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
                     continue;
                 case COMMU_EXIT_START:
                     markerData = startData;
-                    type = 2;
+                    type = COMMU_MARKER_KIND_START;
                     break;
                 case COMMU_EXIT_LOCKED:
                     markerData = lockedOrGoalData;
-                    type = 1;
+                    type = COMMU_MARKER_KIND_LOCKED;
                     break;
                 case COMMU_EXIT_GOAL:
                     markerData = lockedOrGoalData;
-                    type = 3;
+                    type = COMMU_MARKER_KIND_GOAL;
                     break;
                 default:
                     if (params->mMapId == commuData->mAreaMap.mGoalArea) {
                         markerData = lockedOrGoalData;
-                        type = 1;
+                        type = COMMU_MARKER_KIND_LOCKED;
                     } else {
                         markerData = exitData;
-                        type = 0;
+                        type = COMMU_MARKER_KIND_EXIT;
                     }
                     break;
             }
@@ -772,7 +774,7 @@ void CCommuContext::SetupMap(FieldMapParams *mapParams) {
             ((CCommuWarpPoint *) warpPoint)->mKind = type;
             warpPoint->SetPositionXY(position->mX << 12, position->mY << 12);
             warpPoint->SetData(markerData, NULL);
-            if (type != 3) {
+            if (type != COMMU_MARKER_KIND_GOAL) {
                 warpPoint->Enable();
             } else {
                 warpPoint->Disable();
@@ -1179,15 +1181,15 @@ void CCommuContext::CheckStateChange() {
     commuData = gCommuDataManager;
     aid = commuData->GetAid();
     commuData->GetPlayerCommandGroup(aid);
-    if (commuData->GetPlayerMode(aid) == 2) {
-        if (gCommuData.mQuestState == 2) {
-            SetLocalCommand(aid, 0, FALSE);
+    if (commuData->GetPlayerMode(aid) == COMMU_MODE_CAPTURE) {
+        if (gCommuData.mQuestState == COMMU_QUEST_STATE_CLEARED) {
+            SetLocalCommand(aid, COMMU_COMMAND_NONE, FALSE);
         } else if (mNextSceneId < 0) {
             mNextSceneId = SCENE_ID_COMMU_CAPTURE;
         }
         return;
     }
-    if (gCommuData.mPlayerCommands[aid].mCommand == 0xf) {
+    if (gCommuData.mPlayerCommands[aid].mCommand == COMMU_COMMAND_AREA_CHANGE) {
         struct CommuPlayerCommand *commands = gCommuData.mPlayerCommands;
         arg = commands[aid].mArg;
         mJumpMapId = (arg >> 8) & 0xff;
@@ -1245,7 +1247,7 @@ void CCommuContext::CheckStateChange() {
         }
     }
     if (HasAnyBitLong(gCommuData.mPlayerStatuses[0].mFlags, 0x2000000000000)) {
-        gCommuData.mQuestState = 1;
+        gCommuData.mQuestState = COMMU_QUEST_STATE_FINAL;
         SetScriptFunction("main", TRUE, 0);
         mNextStateId = 0x19;
         mNextStateArg = 0;

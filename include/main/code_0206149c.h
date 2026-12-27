@@ -45,6 +45,11 @@ struct CaptureRecordUpdate {
     /* 0e */ u8 pad_0e[0x2];
     /* 10 */ BOOL mIsPartyRemoved[7];
 };
+// CaptureOutcome.mResult
+#define CAPTURE_OUTCOME_WIN 1
+#define CAPTURE_OUTCOME_LOSE 2
+#define CAPTURE_OUTCOME_RUNAWAY 3
+#define CAPTURE_OUTCOME_NONE 4
 
 struct CaptureOutcome {
     /* 00 */ s32 mResult;

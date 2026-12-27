@@ -101,7 +101,7 @@ BOOL CCaptureAddBrowserState::ProcMain(CCaptureContext *context, s32 frames, CCa
             if (context->mUpper->mSwitchState == CAPTURE_UPPER_SWITCH_NONE) {
                 gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                 gMessageWindow.ReleaseMessageWindow();
-                gMessageWindow.Init(1, 0, 1);
+                gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
                 gBinaryFileLoadManage->SetAsync(1, "CaptureAddBrowserState.cpp", 0xb5, __FUNCTION__);
                 DC_StoreAll();
                 mObjFiles.UploadChars(0, 0, 0x20, 0);

@@ -145,7 +145,7 @@ BOOL CSkyCaptureAddBrowserState::ProcMain(CSkyContext *context, s32 frames, CCap
                     gSoundManager.StartSeqArc(SE_CAP_NEWPOKEGET_01);
                     mHasPlayedSeq = TRUE;
                 }
-                if (touchPanel->mPressed != 0 || (u16) (padKey->mPressed & 1) != 0) {
+                if (touchPanel->mPressed != 0 || (u16) (padKey->mPressed & PAD_KEY_A) != 0) {
                     context->mCaptureContext->SetBlinkMode(CAPTURE_BLINK_OFF);
                     if (mNextEntryIndex < mAddList->mCount) {
                         gSaveData.SetSceneArg(0, (s16) mAddList->mPokemonIds[mNextEntryIndex]);

@@ -93,9 +93,9 @@ BOOL CMultiPlayModeSelectScene::UpdateKeyInput() {
 
     handled = 1;
     pressed = gKeyInput.GetPadKey()->mPressed;
-    if ((u16) (pressed & 2) != 0) {
+    if ((u16) (pressed & PAD_KEY_B) != 0) {
         OnButtonPressed(0);
-    } else if ((u16) (pressed & 1) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_A) != 0) {
         if (this->mMenuManager.IsButtonVisible(0, 7) != FALSE) {
             if (mMenuManager.GetComponentY(0, 7) == 0x27) {
                 OnButtonPressed(handled);
@@ -103,7 +103,7 @@ BOOL CMultiPlayModeSelectScene::UpdateKeyInput() {
                 OnButtonPressed(2);
             }
         }
-    } else if ((u16) (pressed & 0x40) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_DIRECTION_UP) != 0) {
         if (this->mMenuManager.IsButtonVisible(0, 7) != FALSE) {
             if (mMenuManager.GetComponentY(0, 7) != 0x27) {
                 StartSeqArc(SE_MEN_CURSOR_01);
@@ -114,7 +114,7 @@ BOOL CMultiPlayModeSelectScene::UpdateKeyInput() {
             mMenuManager.SetButtonVisible(0, 7, handled);
             mMenuManager.SetComponentPosition(0, 7, 0x36, 0x57);
         }
-    } else if ((u16) (pressed & 0x80) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_DIRECTION_DOWN) != 0) {
         if (this->mMenuManager.IsButtonVisible(0, 7) != FALSE) {
             if (mMenuManager.GetComponentY(0, 7) != 0x57) {
                 StartSeqArc(SE_MEN_CURSOR_01);

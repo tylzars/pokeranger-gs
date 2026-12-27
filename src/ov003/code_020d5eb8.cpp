@@ -75,7 +75,7 @@ void CCaptureUpperNormalScreen::InitDisplay() {
     bgControl.SetBg(5);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 6;
     params.mCharBase = 0;
     params.mColorMode = 0;
@@ -83,7 +83,7 @@ void CCaptureUpperNormalScreen::InitDisplay() {
     bgControl.SetBg(7);
     params.SetDefaults();
     params.mKind = BG_KIND_AFFINE;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 5;
     params.mCharBase = 1;
     bgControl.SetControl(&params);

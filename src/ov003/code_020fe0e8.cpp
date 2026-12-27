@@ -315,7 +315,7 @@ void CCommuCaptureScene::ReceiveRecordsAsHost() {
     for (i = 0; i < 4; i++) {
         struct CommuCaptureMemberData *memberData = GetCaptureMemberData(i);
         dataManager = GetCommuDataManagerTwin();
-        if (i != dataManager->GetAid() && (GetCommuDataManagerTwin())->GetPlayerMode(i & 0xff) == 2) {
+        if (i != dataManager->GetAid() && (GetCommuDataManagerTwin())->GetPlayerMode(i & 0xff) == COMMU_MODE_CAPTURE) {
             GetCommuDataManagerTwin();
             if (((1 << i) & 0xff & ((GetPlayerCommandOtherTwin(i)->mArg >> 8) & 0xff)) != 0) {
                 GetCommuDataManagerTwin();
@@ -340,7 +340,7 @@ void CCommuCaptureScene::ReceiveRecordsAsMember() {
     for (i = 0; i < 4; i++) {
         dataManager = GetCommuDataManagerTwin();
         struct CommuCaptureMemberData *memberData = GetCaptureMemberData(i);
-        if (i != dataManager->GetAid() && (GetCommuDataManagerTwin())->GetPlayerMode(i & 0xff) == 2) {
+        if (i != dataManager->GetAid() && (GetCommuDataManagerTwin())->GetPlayerMode(i & 0xff) == COMMU_MODE_CAPTURE) {
             GetCommuDataManagerTwin();
             playerRecords = gCaptureCommandManage->mPlayerRecords;
             GetCommuDataManagerTwin();
@@ -397,7 +397,7 @@ s32 CCommuCaptureScene::Update() {
 
     if (GetCommuDataManagerTwin()->IsDisconnected() != 0) {
         GetCommuDataManagerTwin();
-        gCommuData.mExitKind = 1;
+        gCommuData.mExitKind = COMMU_EXIT_KIND_QUEST_LOST;
         return -2;
     }
     gCaptureCommandManage->StorePokemonRecords();
@@ -414,10 +414,10 @@ s32 CCommuCaptureScene::Update() {
     GetCommuDataManagerTwin();
     GetCaptureMemberData(aid)->mPlayerState = playerState;
     gCaptureTouchData.mPlayerState = GetCaptureMemberData(aid)->mPlayerState;
-    if (GetCommuDataManagerTwin()->GetPlayerMode(GetCommuDataManagerTwin()->GetAid()) == 1) {
+    if (GetCommuDataManagerTwin()->GetPlayerMode(GetCommuDataManagerTwin()->GetAid()) == COMMU_MODE_FIELD) {
         CaptureData *state = &gCaptureData;
         NopPrint("DMODE : Field!\n");
-        if (state->mOutcome.mResult == 1) {
+        if (state->mOutcome.mResult == CAPTURE_OUTCOME_WIN) {
             GetCommuDataManagerTwin();
             count = gCommuData.mCaptureCount + 1;
             GetCommuDataManagerTwin();

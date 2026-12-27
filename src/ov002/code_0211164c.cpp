@@ -86,7 +86,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
     switch (mCaptureStep) {
         case 0:
             struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
-            status->mKindAndTime = status->mKindAndTime & ~0xff000000 | 0x7000000;
+            status->mKindAndTime = status->mKindAndTime & ~0xff000000 | (COMMU_STATUS_CAPTURE_TARGET << 24);
             status->mArg = captureTarget;
             StartCaptureFadeOut();
             break;
@@ -96,7 +96,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
             }
             mCaptureStep = 2;
         case 2:
-            if (dataManager->GetPlayerMode(aid) != 2) {
+            if (dataManager->GetPlayerMode(aid) != COMMU_MODE_CAPTURE) {
                 dataManager->RequestCapture(captureTarget);
                 struct CaptureData *captureData = &gCaptureData;
                 InitCaptureData(captureData);
@@ -136,7 +136,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
             mCaptureStep = 5;
             break;
         case 3:
-            if (dataManager->GetPlayerMode(aid) != 2) {
+            if (dataManager->GetPlayerMode(aid) != COMMU_MODE_CAPTURE) {
                 break;
             }
             if (context->mNextSceneId < 0) {

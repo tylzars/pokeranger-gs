@@ -41,7 +41,7 @@
 #include "main/scene_ids.h"
 
 void CCommuFieldClearState::Enter(CFieldContext *context) {
-    if (gCommuData.mExitKind == 2) {
+    if (gCommuData.mExitKind == COMMU_EXIT_KIND_LOST_AFTER_END) {
         mClearStep = 6;
     } else {
         mClearStep = 0;
@@ -67,7 +67,7 @@ void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
     dataManager = GetCommuDataManager();
     switch (mClearStep) {
         case 0:
-            gCommuData.mSyncSteps[dataManager->GetAid()] = 1;
+            gCommuData.mSyncSteps[dataManager->GetAid()] = COMMU_SYNC_STEP_SEND_LIST;
             mClearStep = 5;
             break;
         case 5:
@@ -77,24 +77,25 @@ void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
                 break;
             }
             if (dataManager->GetAid() == 0) {
-                if (dataManager->GetPlayerMode(0) != 5) {
+                if (dataManager->GetPlayerMode(0) != COMMU_MODE_SYNC) {
                     for (i = 1; i < 4; i++) {
                         if (dataManager->IsConnected(i) != 0) {
-                            if (gCommuData.mPlayerCommands[i].mCommand != 0x13 || GetSyncStep(dataManager, i) != 1) {
+                            if (gCommuData.mPlayerCommands[i].mCommand != COMMU_COMMAND_SYNC ||
+                                GetSyncStep(dataManager, i) != COMMU_SYNC_STEP_SEND_LIST) {
                                 break;
                             }
                         }
                     }
                     if (i >= 4) {
-                        SetRequest(5, 0);
+                        SetRequest(COMMU_REQUEST_SYNC, 0);
                     }
                 } else {
                     canLeave = TRUE;
                 }
-            } else if (dataManager->GetPlayerMode(0) == 5) {
+            } else if (dataManager->GetPlayerMode(0) == COMMU_MODE_SYNC) {
                 canLeave = TRUE;
             } else {
-                SetRequest(5, 0);
+                SetRequest(COMMU_REQUEST_SYNC, 0);
             }
             if (canLeave == FALSE) {
                 break;
@@ -102,7 +103,7 @@ void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
             if (faders->IsFading(0) != FALSE) {
                 break;
             }
-            gCommuData.mSyncSteps[dataManager->GetAid()] = 0;
+            gCommuData.mSyncSteps[dataManager->GetAid()] = COMMU_SYNC_STEP_NONE;
             if (context->mNextSceneId < 0) {
                 context->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
             }
@@ -118,7 +119,7 @@ void CCommuFieldClearState::Proc(CFieldContext *context, s32 frameStep) {
             if (faders->IsFading(0) != FALSE) {
                 break;
             }
-            gCommuData.mSyncSteps[dataManager->GetAid()] = 0;
+            gCommuData.mSyncSteps[dataManager->GetAid()] = COMMU_SYNC_STEP_NONE;
             if (context->mNextSceneId < 0) {
                 context->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_RESULT;
             }

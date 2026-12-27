@@ -379,7 +379,7 @@ void CEnvEffMassEmitter::SetupParticles(struct MassEmitterSetup *setup) {
     s32 state;
 
     s32 angle = setup->mStartAngle;
-    if (mKind == 5) {
+    if (mKind == EMITTER_KIND_POINTS) {
         mPoints = (struct PointS16 *) setup->mPointFile->mRows;
     }
     mTimer = -1;
@@ -413,10 +413,10 @@ void CEnvEffMassEmitter::SetupParticles(struct MassEmitterSetup *setup) {
             sprite->mAlpha = 0x1f;
             kind = mKind;
             switch (kind) {
-                case 1:
+                case EMITTER_KIND_ORBIT:
                     particle->mState = MASS_PARTICLE_STATE_ORBIT;
                     break;
-                case 2:
+                case EMITTER_KIND_SPINNING:
                     particle->mLifeFrameCount = setup->mLifeFrameCount;
                     particle->mDelayTimer = setup->mStartDelay;
                     particle->mStartRadius = setup->mRadius;
@@ -426,13 +426,13 @@ void CEnvEffMassEmitter::SetupParticles(struct MassEmitterSetup *setup) {
                     particle->mVelocityY = FX_Mul(speed, sin);
                     particle->mState = MASS_PARTICLE_STATE_SPINNING;
                     break;
-                case 3:
+                case EMITTER_KIND_ORBIT_CHANGING_SCALE:
                     particle->mKeepsScaleAnim = FALSE;
                     particle->mState = MASS_PARTICLE_STATE_ORBIT;
                     break;
-                case 8:
-                case 0xc:
-                    if (kind == 0xc) {
+                case EMITTER_KIND_FLASHING_ORBIT_19:
+                case EMITTER_KIND_FLASHING_ORBIT_15:
+                    if (kind == EMITTER_KIND_FLASHING_ORBIT_15) {
                         state = MASS_PARTICLE_STATE_FLASHING_ORBIT_15;
                     } else {
                         state = MASS_PARTICLE_STATE_FLASHING_ORBIT_19;
@@ -441,29 +441,29 @@ void CEnvEffMassEmitter::SetupParticles(struct MassEmitterSetup *setup) {
                     particle->mSpinAngle = i % 0x10;
                     particle->mKeepsScaleAnim = FALSE;
                     break;
-                case 0xd:
+                case EMITTER_KIND_RADIAL_AIM_UP:
                     particle->mAimOffsetY = -0x10;
                     particle->mRadialDelayRange = 4;
                     particle->mKeepsScaleAnim = FALSE;
                     particle->mState = MASS_PARTICLE_STATE_RADIAL_18;
                     particle->mDelayTimer = particle->mDelayMin + RandGlobal16IntMax(particle->mDelayRange);
                     break;
-                case 0xe:
-                case 0xf:
+                case EMITTER_KIND_RADIAL_AIM_64:
+                case EMITTER_KIND_RADIAL_AIM_64_TWIN:
                     particle->mAimOffsetY = 0x40;
                     particle->mRadialDelayRange = 0xc;
                     particle->mKeepsScaleAnim = FALSE;
                     particle->mState = MASS_PARTICLE_STATE_RADIAL_16;
                     particle->mDelayTimer = RandGlobal16(particle->mRadialDelayRange) + 4;
                     break;
-                case 0x10:
+                case EMITTER_KIND_RADIAL_AIM_32:
                     particle->mAimOffsetY = 0x20;
                     particle->mRadialDelayRange = 8;
                     particle->mKeepsScaleAnim = FALSE;
                     particle->mState = MASS_PARTICLE_STATE_RADIAL_16;
                     particle->mDelayTimer = RandGlobal16(particle->mRadialDelayRange) + 4;
                     break;
-                case 4:
+                case EMITTER_KIND_AREA:
                     particle->mAreaOffsetX = setup->mAreaOffsetX;
                     particle->mAreaOffsetY = setup->mAreaOffsetY;
                     particle->mAreaWidth = setup->mAreaWidth;
@@ -472,15 +472,15 @@ void CEnvEffMassEmitter::SetupParticles(struct MassEmitterSetup *setup) {
                     particle->mState = MASS_PARTICLE_STATE_AREA;
                     sprite->mAlpha = 0x1c;
                     break;
-                case 5:
+                case EMITTER_KIND_POINTS:
                     particle->mTimer = 0;
                     particle->mPointIndex = i;
                     particle->mState = MASS_PARTICLE_STATE_HIDDEN_AT_POINT;
                     break;
-                case 6:
-                case 0xa:
-                case 0xb:
-                case 0x84:
+                case EMITTER_KIND_CONVERGE:
+                case EMITTER_KIND_CONVERGE_13:
+                case EMITTER_KIND_CONVERGE_14:
+                case EMITTER_KIND_CONVERGE_TWIN:
                     particle->mLifeFrameCount = setup->mLifeFrameCount;
                     particle->mStartRadius = setup->mRadius;
                     particle->mDelayTimer = particle->mDelayMin + RandGlobal16IntMax(particle->mDelayRange);
@@ -491,15 +491,15 @@ void CEnvEffMassEmitter::SetupParticles(struct MassEmitterSetup *setup) {
                     particle->mTimer = 0;
                     sprite->mAlpha = 0;
                     s32 convergeKind = mKind;
-                    if (convergeKind == 0xa) {
+                    if (convergeKind == EMITTER_KIND_CONVERGE_13) {
                         particle->mState = MASS_PARTICLE_STATE_CONVERGE_13;
-                    } else if (convergeKind == 0xb) {
+                    } else if (convergeKind == EMITTER_KIND_CONVERGE_14) {
                         particle->mState = MASS_PARTICLE_STATE_CONVERGE_14;
                     } else {
                         particle->mState = MASS_PARTICLE_STATE_CONVERGE_4;
                     }
                     break;
-                case 7:
+                case EMITTER_KIND_BURST:
                     particle->mLifeFrameCount = setup->mLifeFrameCount;
                     particle->mDelayTimer = setup->mStartDelay;
                     particle->mStartRadius = setup->mRadius;
@@ -514,8 +514,10 @@ void CEnvEffMassEmitter::SetupParticles(struct MassEmitterSetup *setup) {
                     break;
             }
             s32 angleKind = mKind;
-            if (angleKind == 1 || angleKind == 0xc || angleKind == 8 || angleKind == 0xd || angleKind == 0xe ||
-                angleKind == 0xf || angleKind == 3) {
+            if (angleKind == EMITTER_KIND_ORBIT || angleKind == EMITTER_KIND_FLASHING_ORBIT_15 ||
+                angleKind == EMITTER_KIND_FLASHING_ORBIT_19 || angleKind == EMITTER_KIND_RADIAL_AIM_UP ||
+                angleKind == EMITTER_KIND_RADIAL_AIM_64 || angleKind == EMITTER_KIND_RADIAL_AIM_64_TWIN ||
+                angleKind == EMITTER_KIND_ORBIT_CHANGING_SCALE) {
                 angle = (u16) (angle - setup->mAnglePerParticle);
             } else {
                 angle = (u16) (angle + setup->mAnglePerParticle);
@@ -597,8 +599,8 @@ void CEnvEffMassEmitter::SetupPartMaterialAndQuad(s32 part, struct EnvEffectPara
     mMaterials[index].mTexture = mTextures[index];
     mMaterials[index].mTexturePalette = mTexturePalettes[index];
     mMaterials[index].mPolygonId = 0x28;
-    mMaterials[index].mRepeatMode = 0;
-    mMaterials[index].mFlipMode = 0;
+    mMaterials[index].mRepeatMode = G3_TEX_REPEAT_NONE;
+    mMaterials[index].mFlipMode = G3_TEX_FLIP_NONE;
     mMaterials[index].mPaletteIndex = 0;
     mMaterials[index].mAlpha = record->mAlpha;
     mMaterials[index].mPolygonFlags = 0;

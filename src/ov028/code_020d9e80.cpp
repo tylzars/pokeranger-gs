@@ -101,7 +101,7 @@ void CDemoErrorState::Enter(CDemoContext *context) {
     context->mFlags = context->mFlags & ~DEMO_FLAG_DUAL_CAPTURE;
     context->LoadMessageFile(0x100010e);
     context->LoadMessageFile(0x10000e8);
-    gMessageWindow.Init(3, 0, 1);
+    gMessageWindow.Init(3, MESSAGE_SOUND_SET_COMMON, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     BOOL hasFailed = FALSE;
     *(vu16 *) HW_BG_PLTT = hasFailed;

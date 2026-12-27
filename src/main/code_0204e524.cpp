@@ -153,7 +153,7 @@ void CommuMessageBar::UpdateStatusText() {
 
     manager = mCommuDataManager;
     aid = manager->GetAid();
-    if (mCommuDataManager->GetPlayerMode(aid & 0xff) == 4) {
+    if (mCommuDataManager->GetPlayerMode(aid & 0xff) == COMMU_MODE_WAITING) {
         if ((mFlags & 0x80) != 0) {
             isAlertSet = TRUE;
         } else {

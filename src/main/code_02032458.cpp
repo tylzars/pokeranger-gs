@@ -94,8 +94,8 @@ void CEnvEffectGimickStorm::Setup(void *data) {
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
     mMaterial.mPolygonId = 0x10;
-    mMaterial.mRepeatMode = 0;
-    mMaterial.mFlipMode = 0;
+    mMaterial.mRepeatMode = G3_TEX_REPEAT_NONE;
+    mMaterial.mFlipMode = G3_TEX_FLIP_NONE;
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = materialRecord->mAlpha;
     mMaterial.mPolygonFlags = 0;
@@ -365,8 +365,8 @@ void CEnvEffMassPrimBase::InitMaterialAndQuad(struct EnvEffectParamRecord *recor
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
     mMaterial.mPolygonId = 0x10;
-    mMaterial.mRepeatMode = 0;
-    mMaterial.mFlipMode = 0;
+    mMaterial.mRepeatMode = G3_TEX_REPEAT_NONE;
+    mMaterial.mFlipMode = G3_TEX_FLIP_NONE;
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = record->mAlpha;
     mMaterial.mPolygonFlags = 0;
@@ -429,8 +429,8 @@ void CEnvEffMassPrimBase::InitPartMaterialAndQuad(s32 part, struct EnvEffectPara
     mMaterials[index].mTexture = mTextures[index];
     mMaterials[index].mTexturePalette = mTexturePalettes[index];
     mMaterials[index].mPolygonId = 0x10;
-    mMaterials[index].mRepeatMode = 0;
-    mMaterials[index].mFlipMode = 0;
+    mMaterials[index].mRepeatMode = G3_TEX_REPEAT_NONE;
+    mMaterials[index].mFlipMode = G3_TEX_FLIP_NONE;
     mMaterials[index].mPaletteIndex = 0;
     mMaterials[index].mAlpha = record->mAlpha;
     mMaterials[index].mPolygonFlags = 0;
@@ -461,13 +461,13 @@ void CEnvEffMassPrimBase::StartFade(s32 isFadeIn, s32 frameCount) {
         frames = frameCount << 0xc;
         ramp.mLevelPerFrame = (0x1000000 / (s64) frames);
         if (isFadeIn == TRUE) {
-            ramp.mMode = 1;
+            ramp.mMode = ALPHA_RAMP_RISE;
             levelStart = 0;
             ramp.mGoalLevel = mMaxAlpha;
             fixedMaxAlpha = mMaxAlpha << 0xc;
             goalLevel = ((levelStart << 32 | 0x1f000000) / (s64) fixedMaxAlpha);
         } else {
-            ramp.mMode = 2;
+            ramp.mMode = ALPHA_RAMP_FALL;
             ramp.mGoalLevel = 0;
             ramp.mLevelPerFrame = -ramp.mLevelPerFrame;
             fadeOutMaxAlpha = mMaxAlpha << 0xc;

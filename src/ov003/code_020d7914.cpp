@@ -62,7 +62,7 @@ void CCaptureUpperResultScreen::InitDisplay() {
     params.mExtPlttSlot = 0;
     params.mAreaOver = 0;
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 6;
     params.mCharBase = 0;
     params.mColorMode = 0;

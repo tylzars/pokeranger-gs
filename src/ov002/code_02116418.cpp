@@ -135,7 +135,7 @@ void CReleaseScene::InitGraphics() {
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
     gRenderer.Init();
-    gMessageWindow.Init(1, 1, 1);
+    gMessageWindow.Init(1, MESSAGE_SOUND_SET_MENU, 1);
     gDisplaySystem.EnableDisplays();
     InitPartyListSubScreen(&mPartyList);
 }
@@ -179,7 +179,7 @@ void CReleaseScene::LoadResource() {
     gauge = gSaveData.GetGauge();
     gaugeMax = gSaveData.GetGaugeMax();
     CreatePlayerGauge(NULL);
-    gPlayerGauge->Init(0, &mActorDataManage, 0);
+    gPlayerGauge->Init(PLAYER_GAUGE_KIND_FIELD, &mActorDataManage, 0);
     gPlayerGauge->StartLoad();
     gPlayerGauge->SetGaugeValue(gauge, FALSE);
     gPlayerGauge->SetGaugeMax(gaugeMax);
@@ -601,7 +601,7 @@ BOOL CReleaseScene::IsBackPressed() {
             return TRUE;
         }
     }
-    if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) == 0) {
+    if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B) == 0) {
         return FALSE;
     }
     soundManager->StartSeqArc(SE_MEN_CLOSE_01);
@@ -754,7 +754,7 @@ void CReleaseScene::StartLeaving() {
 
 static inline void StopHeightMotion(HeightMotion *motion) {
     motion->mOffset = 0;
-    motion->mFlags &= ~0x80000000;
+    motion->mFlags &= ~HEIGHT_MOTION_ACTIVE;
 }
 
 void CReleaseScene::UpdateLeaving() {

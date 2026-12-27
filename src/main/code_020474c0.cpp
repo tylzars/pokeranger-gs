@@ -48,9 +48,9 @@ BOOL CommuChunkTransfer::Update() {
     aid = manager->GetAid();
     switch (mState) {
         case CHUNK_TRANSFER_WAIT:
-            if (gCommuDataManager->GetPlayerMode(aid) != 6) {
-                SetLocalCommand(aid, 0, FALSE);
-                SetRequest(6, 0);
+            if (gCommuDataManager->GetPlayerMode(aid) != COMMU_MODE_TRANSFER) {
+                SetLocalCommand(aid, COMMU_COMMAND_NONE, FALSE);
+                SetRequest(COMMU_REQUEST_TRANSFER, 0);
                 SetRequestArg(mTransferId);
                 break;
             }
@@ -60,7 +60,7 @@ BOOL CommuChunkTransfer::Update() {
                 for (child = 1; child < 4; child = (child + 1) & 0xff) {
                     childManager = gCommuDataManager;
                     if (childManager->IsConnected(child) != 0) {
-                        if (gCommuDataManager->GetPlayerMode(child) == 6) {
+                        if (gCommuDataManager->GetPlayerMode(child) == COMMU_MODE_TRANSFER) {
                             if (mTransferId != GetChunk(child)->mTransferId || GetChunk(child)->mIsDone == 0) {
                                 break;
                             }
@@ -90,7 +90,8 @@ BOOL CommuChunkTransfer::Update() {
                     mChunkIndex = (mChunkIndex + 1) % chunkCount;
                     break;
                 }
-            } else if (gCommuDataManager->GetPlayerMode(0) == 6 && mTransferId == gCommuData.mChunks[0].mTransferId) {
+            } else if (gCommuDataManager->GetPlayerMode(0) == COMMU_MODE_TRANSFER &&
+                       mTransferId == gCommuData.mChunks[0].mTransferId) {
                 receivedChunkIndex = gCommuData.mChunks[0].mChunkIndex;
                 receivedChunkCount = gCommuData.mChunks[0].mChunkCount;
                 MI_CpuCopy8(&gCommuData.mChunks[0].mData, (void *) (receivedChunkIndex * COMMU_CHUNK_SIZE + mData),
@@ -143,7 +144,7 @@ BOOL CommuChunkTransfer::IsChildInTransfer() {
     u8 i;
 
     for (i = 1; i < 4; i++) {
-        if (gCommuDataManager->IsConnected(i) != 0 && gCommuDataManager->GetPlayerMode(i) == 6 &&
+        if (gCommuDataManager->IsConnected(i) != 0 && gCommuDataManager->GetPlayerMode(i) == COMMU_MODE_TRANSFER &&
             mTransferId == GetChunk(i)->mTransferId) {
             break;
         }
@@ -226,7 +227,7 @@ void CCommuWirelessScene::BuildSendPacket() {
             packet->mHeader.mPlayerCommands[i] = headers->mPlayerCommands[i];
             packet->mHeader.mPlayerArgs[i] = headers->mPlayerArgs[i];
             if (i != 0) {
-                headers->mPlayerCommands[i] = 0;
+                headers->mPlayerCommands[i] = COMMU_COMMAND_NONE;
                 headers->mPlayerArgs[i] = 0;
             }
         }
@@ -237,7 +238,7 @@ void CCommuWirelessScene::BuildSendPacket() {
     }
     s32 mode = gCommuDataManager->GetPlayerMode(aid);
     switch (mode) {
-        case 1:
+        case COMMU_MODE_FIELD:
             if (gCommuField != NULL) {
                 struct CommuPlayerCommand *fieldCommand = &gCommuData.mPlayerCommands[aid];
                 packet->mHeader.mCommand = fieldCommand->mCommand;
@@ -245,7 +246,7 @@ void CCommuWirelessScene::BuildSendPacket() {
                 SetLowNibble(&packet->mHeader, aid);
                 struct CommuPlayerState *playerState = &gCommuData.mPlayers[aid].mPlayerState;
                 packet->mField.mPlayerState = *playerState;
-                if (gCommuDataManager->GetPlayerCommandGroup(aid) == 1) {
+                if (gCommuDataManager->GetPlayerCommandGroup(aid) == COMMU_GROUP_FIELD_HOST) {
                     *(struct CommuActorStates *) packet->mField.mActorStates =
                         *(struct CommuActorStates *) gCommuData.mActorStates;
                 }
@@ -264,7 +265,7 @@ void CCommuWirelessScene::BuildSendPacket() {
                 ((CCommuPlayer *) gCommuField->mPlayer)->mUnused890 = 2;
             }
             break;
-        case 2:
+        case COMMU_MODE_CAPTURE:
             if (mCaptureScene != NULL) {
                 command = &gCommuData.mPlayerCommands[aid];
                 packet->mHeader.mCommand = command->mCommand;
@@ -287,10 +288,10 @@ void CCommuWirelessScene::BuildSendPacket() {
                 packet->mCapture.mMemberData.mGauge[0] = gauge[0];
                 packet->mCapture.mMemberData.mGauge[1] = gauge[1];
                 switch (command->mCommand) {
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9: {
+                    case COMMU_COMMAND_LEADER_SETUP:
+                    case COMMU_COMMAND_LEADER_SETUP_DONE:
+                    case COMMU_COMMAND_LEADER_START:
+                    case COMMU_COMMAND_LEADER_STARTED: {
                         struct CaptureParentInfo parentInfo = gCaptureParentInfo;
                         NopPrint("-------- capture parent info -----------\n");
                         NopPrint("PlayerNum = %d\n", parentInfo.mPlayerCount);
@@ -298,7 +299,7 @@ void CCommuWirelessScene::BuildSendPacket() {
                         MIi_CpuCopyFast(&gCaptureParentInfo, &packet->mCapture, 0x2c);
                         break;
                     }
-                    case 5: {
+                    case COMMU_COMMAND_LEADER_CAPTURE: {
                         packet->mCapture.mMemberData.mUnk_13 =
                             gCommuData.mCapturePlayers[aid].mPayload.mMemberData.mUnk_13;
                         struct CommuCaptureLeaderData *captureBlock =
@@ -315,7 +316,7 @@ void CCommuWirelessScene::BuildSendPacket() {
             packet->mHeader.mCommandArg = command->mArg;
             SetLowNibble(&packet->mHeader, aid);
             switch (mode) {
-                case 4: {
+                case COMMU_MODE_WAITING: {
                     packet->mChunk.mTransferId = 0;
                     struct CommuPlayer *player = &gCommuData.mPlayers[aid];
                     packet->mWaiting.mPokemonId = player->mPokemonId;
@@ -334,7 +335,7 @@ void CCommuWirelessScene::BuildSendPacket() {
                     }
                     break;
                 }
-                case 5: {
+                case COMMU_MODE_SYNC: {
                     s16 syncStep;
                     packet->mChunk.mTransferId = 1;
                     packet->mList.mClearTimeLeft = gCommuData.mClearTimeLeft;
@@ -342,13 +343,13 @@ void CCommuWirelessScene::BuildSendPacket() {
                     packet->mList.mSyncStep = syncStep;
                     packet->mList.mFailReason = gCommuData.mFailReason;
                     switch (syncStep) {
-                        case 0:
-                        case 6:
-                        case 7:
+                        case COMMU_SYNC_STEP_NONE:
+                        case COMMU_SYNC_STEP_FINISH:
+                        case COMMU_SYNC_STEP_FINISH_ACK:
                             if (aid != 0) {
                                 break;
                             }
-                        case 1:
+                        case COMMU_SYNC_STEP_SEND_LIST:
                             if (aid == 0) {
                                 s32 k = 0;
                                 for (s32 i = 0; i < 4; i++) {
@@ -379,10 +380,10 @@ void CCommuWirelessScene::BuildSendPacket() {
                                 }
                             }
                             break;
-                        case 2:
-                        case 3:
-                        case 4:
-                        case 5: {
+                        case COMMU_SYNC_STEP_GIVE_TO_0:
+                        case COMMU_SYNC_STEP_GIVE_TO_1:
+                        case COMMU_SYNC_STEP_GIVE_TO_2:
+                        case COMMU_SYNC_STEP_GIVE_TO_3: {
                             s32 j;
                             s32 count = gCommuData.mMovedPokemon.mCount;
                             packet->mList.mCount = count;
@@ -396,7 +397,7 @@ void CCommuWirelessScene::BuildSendPacket() {
                     }
                     break;
                 }
-                case 6: {
+                case COMMU_MODE_TRANSFER: {
                     struct CommuChunk *chunk = &gCommuData.mChunks[aid];
                     packet->mChunk = *chunk;
                     break;

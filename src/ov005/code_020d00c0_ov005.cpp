@@ -111,7 +111,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
     s32 place;
 
     if (mState != COMMU_AREA_CHANGE_SCENE_STATE_END && commuDataManager->IsDisconnected()) {
-        gCommuData.mExitKind = 1;
+        gCommuData.mExitKind = COMMU_EXIT_KIND_QUEST_LOST;
         return -2;
     }
     switch (mState) {
@@ -121,8 +121,8 @@ s32 CCommuAreaChangeScene::FieldInit() {
                     if (commuDataManager->IsConnected(i)) {
                         s32 playerMode = commuDataManager->GetPlayerMode((u8) i);
 
-                        if (playerMode != 7 && playerMode != 6) {
-                            SetRequest(7, 0);
+                        if (playerMode != COMMU_MODE_AREA_CHANGE_SCENE && playerMode != COMMU_MODE_TRANSFER) {
+                            SetRequest(COMMU_REQUEST_AREA_CHANGE_SCENE, 0);
                             break;
                         }
                     }
@@ -130,8 +130,9 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 if (i < 4) {
                     break;
                 }
-            } else if (commuDataManager->GetPlayerMode(aid) != 7 || commuDataManager->GetPlayerMode(0) != 7) {
-                SetRequest(7, 0);
+            } else if (commuDataManager->GetPlayerMode(aid) != COMMU_MODE_AREA_CHANGE_SCENE ||
+                       commuDataManager->GetPlayerMode(0) != COMMU_MODE_AREA_CHANGE_SCENE) {
+                SetRequest(COMMU_REQUEST_AREA_CHANGE_SCENE, 0);
                 break;
             }
             ResetEntriesWrapper(areaMap);
@@ -154,7 +155,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             gCommuData.mClearTimeLeft = -1;
             gCommuData.mIconBits = 0;
             commuDataManager->ClearQuestMarks();
-            gCommuData.mQuestState = 0;
+            gCommuData.mQuestState = COMMU_QUEST_STATE_PLAYING;
             gCommuData.mBonusPoints = 0;
             for (s32 i = 0; i < 4; i++) {
                 gCommuData.mPlayerIconBits[i] = 0;
@@ -373,7 +374,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             s32 timeLimit = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mTimeLimit;
             gCommuData.mIsTimerRunning = FALSE;
             commuDataManager->SetTimeLimit(timeLimit % 100, timeLimit / 100);
-            SetLocalCommand(aid, 0, FALSE);
+            SetLocalCommand(aid, COMMU_COMMAND_NONE, FALSE);
             gCommuData.mSharedMasks.mShownBits = gCommuAreaPacket.mShownBits;
             gCommuData.mSharedMasks.mCaughtBits = 0;
             gCommuData.mSharedMasks.mSignalBits = 0;

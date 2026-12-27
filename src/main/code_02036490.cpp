@@ -44,8 +44,8 @@ void CEnvEffectSnowFilter::Setup(void *data) {
     alpha = setup->mAlpha;
     mMaxAlpha = mMaterial.mAlpha = alpha;
     CEnvEffectFilterBase::SetupFilter(setup);
-    mMaterial.mRepeatMode = 3;
-    mMaterial.mFlipMode = 0;
+    mMaterial.mRepeatMode = G3_TEX_REPEAT_ST;
+    mMaterial.mFlipMode = G3_TEX_FLIP_NONE;
     BuildMaterial(&mMaterial);
     mScrollDistance = 0;
     mScaleX = setup->mScaleX;

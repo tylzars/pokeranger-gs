@@ -99,7 +99,7 @@ void ExecLoadCommand(LoadCommand *command) {
         }
         offset = player->mPlayPosition - block * player->mBlockSamples;
         samples = remaining;
-        if (player->mSampleFormat != 0) {
+        if (player->mSampleFormat != STRM_SAMPLE_8BIT) {
             samples = remaining >> 1;
         }
         if (player->mSkipPending) {
@@ -124,15 +124,15 @@ void ExecLoadCommand(LoadCommand *command) {
         readOffset = offset;
         bytes = samples;
         switch (player->mSampleFormat) {
-            case 0:
+            case STRM_SAMPLE_8BIT:
                 readSize = samples;
                 break;
-            case 1:
+            case STRM_SAMPLE_16BIT:
                 readOffset = offset << 1;
                 bytes = samples << 1;
                 readSize = bytes;
                 break;
-            case 2:
+            case STRM_SAMPLE_4BIT:
                 readSize = ((offset + samples + 1) >> 1) - (offset >> 1);
                 readOffset = offset >> 1;
                 if (offset == 0) {
@@ -153,7 +153,7 @@ void ExecLoadCommand(LoadCommand *command) {
             if (i < player->mChannelCount) {
                 u32 readCount;
                 u32 end = offset + samples;
-                if (player->mSampleFormat == 2) {
+                if (player->mSampleFormat == STRM_SAMPLE_4BIT) {
                     OS_LockMutex(&sDecodeMutex);
                     output = gStreamWork.mDecodeBuffer;
                 }
@@ -163,12 +163,12 @@ void ExecLoadCommand(LoadCommand *command) {
                     samples = 0;
                     wrapped = 0;
                     player->mEndFlag = TRUE;
-                    if (player->mSampleFormat == 2) {
+                    if (player->mSampleFormat == STRM_SAMPLE_4BIT) {
                         OS_UnlockMutex(&sDecodeMutex);
                     }
                     break;
                 }
-                if (player->mSampleFormat == 2) {
+                if (player->mSampleFormat == STRM_SAMPLE_4BIT) {
                     u8 *decodeBuffer = gStreamWork.mDecodeBuffer;
                     u8 *input = decodeBuffer;
                     u32 sample;
@@ -219,7 +219,7 @@ void ExecLoadCommand(LoadCommand *command) {
     }
     if (player->mDataCallback != NULL) {
         player->mDataCallback(command->mStatus, command->mChannelCount, command->mBuffers, command->mLength,
-                              player->mSampleFormat == 0 ? STREAM_FORMAT_8BIT : STREAM_FORMAT_16BIT,
+                              player->mSampleFormat == STRM_SAMPLE_8BIT ? STREAM_FORMAT_8BIT : STREAM_FORMAT_16BIT,
                               player->mDataCallbackArg);
     }
     for (i = 0; i < command->mChannelCount; i++) {

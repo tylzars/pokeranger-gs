@@ -12,6 +12,21 @@ struct AnimPointPosition {
     /* 2 */ s16 mY;
     /* 4 */ s16 mZ;
 };
+// CellAnimPlayer.mDirectionKind: how many directions the animation tells apart
+#define DIRECTION_KIND_NONE 0
+#define DIRECTION_KIND_TWO 1
+#define DIRECTION_KIND_TWO_ROTATED 2
+#define DIRECTION_KIND_FOUR_ROTATED 3
+#define DIRECTION_KIND_FOUR 4
+#define DIRECTION_KIND_EIGHT 7
+// the layout of one set of direction values in an animation command (CellAnimPlayer::GetDirectionValue)
+#define DIRECTION_LAYOUT_SINGLE 1
+#define DIRECTION_LAYOUT_HALVES 2
+#define DIRECTION_LAYOUT_HALVES_ROTATED 3
+#define DIRECTION_LAYOUT_REPEAT_HALF_TURN 4
+#define DIRECTION_LAYOUT_MIRRORED 0xa
+#define DIRECTION_LAYOUT_MIRRORED_ROTATED 0xb
+#define DIRECTION_LAYOUT_MIRRORED_QUARTERS 0xc
 
 // A point table an animation command puts into effect after a delay, one x, y, z triple per direction group.
 struct AnimPoint {

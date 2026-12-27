@@ -96,7 +96,7 @@ void CActor::Update(s32 frames) {
     if (mFacingMode == 2 && (target = mFacingTarget)) {
         SetFacingToPoint(target->GetPosition());
     }
-    if ((mHeightMotion.mFlags & 0x80000000) != 0) {
+    if ((mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0) {
         mHeightMotion.Advance(frames);
     }
     framesFx = frames << 0xc;

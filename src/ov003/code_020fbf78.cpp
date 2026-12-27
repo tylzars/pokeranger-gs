@@ -157,7 +157,7 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 gSoundManager.LoadGroup(GRP_ACT_ELECTRIC_04);
                 gPlayerGauge->SetState(PLAYER_GAUGE_STATE_HIDDEN);
                 gMessageWindow.ReleaseMessageWindow();
-                gMessageWindow.Init(1, 0, 1);
+                gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
                 gMessageWindow.LoadReleaseButton();
                 gBinaryFileLoadManage->SetAsync(1, "CaptureCheckReleaseState.cpp", 0xee, __FUNCTION__);
                 mMessageFile = gMessageFiles.FindOrLoad(0x10000e9);
@@ -390,7 +390,7 @@ BOOL CCaptureCheckReleaseState::UpdatePokemonMoveOff() {
                     mPokemonActor->mDrawImp.StopAfterimages(1);
                     landedActor = mPokemonActor;
                     landedActor->mHeightMotion.mOffset = 0;
-                    landedActor->mHeightMotion.mFlags = landedActor->mHeightMotion.mFlags & -0x80000001;
+                    landedActor->mHeightMotion.mFlags = landedActor->mHeightMotion.mFlags & ~HEIGHT_MOTION_ACTIVE;
                     mPokemonActor->mFixedSortKey = 0;
                     mPokemonActor->mUsesFixedSortKey = FALSE;
                     mMoveOffStep = CAPTURE_MOVE_OFF_STEP_DONE;

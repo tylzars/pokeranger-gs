@@ -100,8 +100,8 @@
 #define QUEST_START_STATE_WAIT_EXIT 8
 #define QUEST_START_STATE_NONE 0xa
 CMultiPlayQuestStartScene::CMultiPlayQuestStartScene()
-    : CMultiPlayTransmissionMenuScene(1), mState(QUEST_START_STATE_NONE), mQuestId(0), mMemberCount(0), mTargetKind(0),
-      mTargetPokemonId(0), mTargetCount(0), mTimeCounter(NULL) {
+    : CMultiPlayTransmissionMenuScene(COMMU_EXIT_KIND_QUEST_LOST), mState(QUEST_START_STATE_NONE), mQuestId(0),
+      mMemberCount(0), mTargetKind(0), mTargetPokemonId(0), mTargetCount(0), mTimeCounter(NULL) {
     mTargetIconFiles = NULL;
     mStateFrames = 0;
     MI_CpuFill8(mMemberActors, 0, sizeof(mMemberActors));
@@ -370,9 +370,9 @@ void CMultiPlayQuestStartScene::UpdateMenu() {
         case QUEST_START_STATE_WAIT_EXIT:
             if (mStateFrames >= 0xb4) {
                 if (commuDataManager != NULL && commuDataManager->IsDisconnected() != 0) {
-                    gCommuData.mExitKind = 3;
-                } else if (commuDataManager->GetPlayerMode(commuDataManager->GetAid()) != 1) {
-                    SetRequest(1, 0);
+                    gCommuData.mExitKind = COMMU_EXIT_KIND_ERROR;
+                } else if (commuDataManager->GetPlayerMode(commuDataManager->GetAid()) != COMMU_MODE_FIELD) {
+                    SetRequest(COMMU_REQUEST_FIELD, 0);
                     gCommuData.mRequestArg = 0;
                 } else {
                     gCommuData.mHeaders[0].mPacketCounter = 0;

@@ -218,7 +218,7 @@ void CCommuWireless::UpdateConnectToHost() {
     if (!(WhConnectAsChild(WH_CONNECT_MODE_CHILD_DATASHARING, &gHostList[mHostIndex]) == FALSE)) {
         SetConnectState(COMMU_CONNECT_STATE_JOINING);
     } else {
-        gCommuData.mExitKind = 4;
+        gCommuData.mExitKind = COMMU_EXIT_KIND_RETRY;
     }
 }
 
@@ -239,7 +239,7 @@ void UpdateJoining(void) {
         case 1:
         case 11:
         case 12:
-            gCommuData.mExitKind = 4;
+            gCommuData.mExitKind = COMMU_EXIT_KIND_RETRY;
             break;
     }
 }
@@ -264,7 +264,7 @@ void CCommuWireless::UpdateGameInfo(s32 unused) {
 
 void CCommuWireless::StartHosting() {
     WhClearSettings();
-    gCommuData.mExitKind = 0;
+    gCommuData.mExitKind = COMMU_EXIT_KIND_NONE;
     gCommuData.mIsDisconnected = FALSE;
     gSharingFailedFrames = 0;
     SetConnectState(COMMU_CONNECT_STATE_START_HOSTING);
@@ -273,7 +273,7 @@ void CCommuWireless::StartHosting() {
 
 s32 CCommuWireless::ConnectToHost(s32 hostIndex) {
     WhClearSettings();
-    gCommuData.mExitKind = 0;
+    gCommuData.mExitKind = COMMU_EXIT_KIND_NONE;
     gCommuData.mIsDisconnected = FALSE;
     mHostIndex = hostIndex;
     SetConnectState(COMMU_CONNECT_STATE_CONNECT);
@@ -286,7 +286,7 @@ s32 CCommuWireless::ConnectToBssid(u8 *bssid) {
     s32 i;
 
     WhClearSettings();
-    gCommuData.mExitKind = 0;
+    gCommuData.mExitKind = COMMU_EXIT_KIND_NONE;
     gCommuData.mIsDisconnected = FALSE;
     gSharingFailedFrames = 0;
     for (hostIndex = 0; hostIndex < 0xe; hostIndex++) {

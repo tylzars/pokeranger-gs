@@ -83,6 +83,7 @@
 #include "main/code_0204e55c.h"
 #include "main/code_0205d0e8.h"
 #include "ov002/code_020db61c.h"
+#include "registers.h"
 
 CFieldTargetClearState gFieldTargetClearState;
 
@@ -157,7 +158,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
             if (mSelectedPokemon == NULL) {
                 return;
             }
-            if (mPokemonCount > 0 && (u16) (gKeyInput.GetPadKey()->mPressed & 2)) {
+            if (mPokemonCount > 0 && (u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B)) {
                 mSelectedPokemon->mDrawImp.ClearOutline();
                 CancelLine();
                 mState = TARGET_CLEAR_STATE_ASK_QUIT;
@@ -241,7 +242,7 @@ void CFieldTargetClearState::Proc(CFieldContext *context, s32 frameStep) {
             break;
         }
         case TARGET_CLEAR_STATE_NEXT_SELECT:
-            if (mPokemonCount > 0 && (u16) (gKeyInput.GetPadKey()->mPressed & 2)) {
+            if (mPokemonCount > 0 && (u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B)) {
                 CancelLine();
                 mState = TARGET_CLEAR_STATE_ASK_QUIT;
             } else if (IsSelectionAllowed() == TRUE) {

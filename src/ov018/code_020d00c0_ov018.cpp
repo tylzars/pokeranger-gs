@@ -95,7 +95,7 @@ void CStylerCustomScene::InitGraphics() {
     bgControl.SetBg(0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 6;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -103,7 +103,7 @@ void CStylerCustomScene::InitGraphics() {
     bgControl.SetBg(1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0x10;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -111,7 +111,7 @@ void CStylerCustomScene::InitGraphics() {
     bgControl.SetBg(2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0x11;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -119,7 +119,7 @@ void CStylerCustomScene::InitGraphics() {
     bgControl.SetBg(3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0x12;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -137,7 +137,7 @@ void CStylerCustomScene::InitGraphics() {
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -145,7 +145,7 @@ void CStylerCustomScene::InitGraphics() {
     bgControl.SetBg(5);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -153,7 +153,7 @@ void CStylerCustomScene::InitGraphics() {
     bgControl.SetBg(6);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -161,7 +161,7 @@ void CStylerCustomScene::InitGraphics() {
     bgControl.SetBg(7);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -171,7 +171,7 @@ void CStylerCustomScene::InitGraphics() {
     SetBgPriority(6, 2);
     SetBgPriority(7, 3);
     GXS_SetVisiblePlane(0x1d);
-    gMessageWindow.Init(0, 1, 1);
+    gMessageWindow.Init(0, MESSAGE_SOUND_SET_MENU, 1);
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
     gBinaryFileLoadManage->SetAsync(isAsync, "StylerCustomScene.cpp", 0xf5, __FUNCTION__);
@@ -692,7 +692,7 @@ BOOL CStylerCustomScene::UpdateButtonInput() {
     CPadKey *keys = &gKeyInput.mPad;
     CTouchPanel *touch = gTouchInput.GetTouchPanel();
     if (mIsTutorial == FALSE) {
-        if ((u16) (keys->mPressed & 1)) {
+        if ((u16) (keys->mPressed & PAD_KEY_A)) {
             if (mCursorRow < 7) {
                 ChangeUpgradeLevel();
                 return TRUE;
@@ -700,7 +700,7 @@ BOOL CStylerCustomScene::UpdateButtonInput() {
             PressBottomButton();
             return TRUE;
         }
-        if ((u16) (keys->mPressed & 2) && mMenuManager.IsButtonVisible(0, 0) == TRUE) {
+        if ((u16) (keys->mPressed & PAD_KEY_B) && mMenuManager.IsButtonVisible(0, 0) == TRUE) {
             mSoundManager->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);

@@ -73,7 +73,7 @@ void CPlayerSelectScene::InitGraphics() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     GX_SetVisiblePlane(0x7);
-    gMessageWindow.Init(1, 1, 1);
+    gMessageWindow.Init(1, MESSAGE_SOUND_SET_MENU, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 3, 0xd, 0x1d, 2);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
@@ -360,13 +360,13 @@ BOOL CPlayerSelectScene::UpdateSelectInput() {
             }
         }
     } else {
-        if ((u16) (padKey->mPressed & 1) != 0) {
+        if ((u16) (padKey->mPressed & PAD_KEY_A) != 0) {
             if (prevSelected >= 0) {
                 chosen = TRUE;
             }
-        } else if ((u16) (padKey->mPressed & 0x20) != 0) {
+        } else if ((u16) (padKey->mPressed & PAD_KEY_DIRECTION_LEFT) != 0) {
             mSelectedIndex = 0;
-        } else if ((u16) (padKey->mPressed & 0x10) != 0) {
+        } else if ((u16) (padKey->mPressed & PAD_KEY_DIRECTION_RIGHT) != 0) {
             mSelectedIndex = 1;
         }
     }

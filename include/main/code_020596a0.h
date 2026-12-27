@@ -57,6 +57,10 @@ struct NumberActors {
 // CPlayerGauge.mDisabledButtons
 #define PLAYER_GAUGE_DISABLE_LEFT 1
 #define PLAYER_GAUGE_DISABLE_RIGHT 2
+// CPlayerGauge.mKind, the kind argument of Init
+#define PLAYER_GAUGE_KIND_FIELD 0
+#define PLAYER_GAUGE_KIND_CAPTURE 1
+#define PLAYER_GAUGE_KIND_COMMU 2
 struct CPlayerGauge {
     CPlayerGauge();
     ~CPlayerGauge();

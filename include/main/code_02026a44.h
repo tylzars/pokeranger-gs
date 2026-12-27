@@ -33,6 +33,10 @@ struct EffectTextureRow {
 };
 
 extern const struct EffectTextureRow gEffectTextureRows[];
+// PrimTriDescription.mKind; a morphing model is any kind from PRIM_TRI_KIND_MORPH up, and only that one fades
+#define PRIM_TRI_KIND_PLAIN 0
+#define PRIM_TRI_KIND_SURFACE_WATER 2
+#define PRIM_TRI_KIND_MORPH 3
 
 struct PrimTriDescription {
     /* 00 */ struct PrimTriRowView *mModelRow;
@@ -138,6 +142,9 @@ struct PrimTriModelFile {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ struct PrimTriTriangle mTriangles;
 };
+// TexFrameAnim.mKind, the axis the frames lie along
+#define TEX_FRAME_ANIM_KIND_X 1
+#define TEX_FRAME_ANIM_KIND_Y 2
 
 struct TexFrameAnim {
     /* 0 */ u8 mKind;
@@ -180,6 +187,15 @@ struct MorphState {
     /* 70 */ s32 *mWeights;
     /* 74 */ s32 *mScrolls;
 };
+// CEnvEffectPrimTri.mState
+#define PRIM_TRI_STATE_INIT 0
+#define PRIM_TRI_STATE_SHOWN 1
+#define PRIM_TRI_STATE_HIDDEN 2
+#define PRIM_TRI_STATE_STOP 3
+#define PRIM_TRI_STATE_STOPPING 4
+#define PRIM_TRI_STATE_FADED_OUT 5
+#define PRIM_TRI_STATE_FADE_IN_HOLD 6
+#define PRIM_TRI_STATE_FADING_OUT 7
 
 class CEnvEffectPrimTri : public CEnvEffectBase {
 public:

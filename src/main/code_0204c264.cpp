@@ -43,7 +43,7 @@ s32 gCommuSlotCopies[4][4] = {{0, 1, 2, 3}, {4, 0xe, 0xa, 0xb}, {-1, 5, 0xd, 0xc
 CCommuFieldUpperNormal gCommuFieldUpperNormal;
 
 CCommuFieldUpperNormal::CCommuFieldUpperNormal() {
-    mLoadStep = 0;
+    mLoadStep = COMMU_UPPER_STEP_START;
     mMenuManager = NULL;
     mLinkLevelButton = NULL;
 }
@@ -87,7 +87,7 @@ void CCommuFieldUpperNormal::InitDisplay() {
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 7;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -95,7 +95,7 @@ void CCommuFieldUpperNormal::InitDisplay() {
     bgControl.SetBg(5);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 3;
+    bgParams.mSizeCode = BG_SIZE_512X256;
     bgParams.mScreenBase = 12;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -103,7 +103,7 @@ void CCommuFieldUpperNormal::InitDisplay() {
     bgControl.SetBg(6);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 14;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -111,7 +111,7 @@ void CCommuFieldUpperNormal::InitDisplay() {
     bgControl.SetBg(7);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 15;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -147,7 +147,7 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
     CCommuDataManager *manager;
 
     switch (mLoadStep) {
-        case 0: {
+        case COMMU_UPPER_STEP_START: {
             mUnused30C = -1;
             mUnused310 = -1;
             DC_StoreAll();
@@ -163,18 +163,18 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
             mMessageBar = new CommuMessageBar;
             gHeaps.SetCurrent(heapIndex);
         }
-        case 1: {
+        case COMMU_UPPER_STEP_LOAD_MESSAGES: {
             s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
             mKindIconNumbers[4] = (s32) gMessageFiles.FindOrLoad(0x1000112);
-            mLoadStep = 2;
+            mLoadStep = COMMU_UPPER_STEP_WAIT_MESSAGES;
             gHeaps.SetCurrent(heapIndex);
         }
-        case 2: {
+        case COMMU_UPPER_STEP_WAIT_MESSAGES: {
             if (((LoadedMessageFile *) mKindIconNumbers[4])->TryFinishLoad() == 0) {
                 break;
             }
-            mLoadStep = 3;
+            mLoadStep = COMMU_UPPER_STEP_WAIT_MENU;
             s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
             mMenuManager->Init(1, 0);
@@ -184,14 +184,14 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
             mPaletteFiles = files;
             LoadBinaryFile(&mPaletteFiles->mPaletteFile, 0xac8);
         }
-        case 3: {
+        case COMMU_UPPER_STEP_WAIT_MENU: {
             if (mMenuManager->AdvanceMenuLoad() == 0) {
                 break;
             }
             s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
             mMessageBar->Init(mMenuManager, mCommuDataManager);
-            mLoadStep = 4;
+            mLoadStep = COMMU_UPPER_STEP_WAIT_MAP;
             if (mMap) {
                 delete mMap;
                 mMap = NULL;
@@ -200,7 +200,7 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
             mMap->InitShownArea(99, 35, 160, 144);
             gHeaps.SetCurrent(heapIndex);
         }
-        case 4: {
+        case COMMU_UPPER_STEP_WAIT_MAP: {
             if (mMap && mMap->Load(1, 2, 8) == 0) {
                 break;
             }
@@ -257,10 +257,10 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
                 }
             }
             LoadTargetPokemonIcon();
-            mLoadStep = 501;
+            mLoadStep = COMMU_UPPER_STEP_WAIT_TARGET_ICON;
             gHeaps.SetCurrent(heapIndex);
         }
-        case 501: {
+        case COMMU_UPPER_STEP_WAIT_TARGET_ICON: {
             s32 i;
             s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
@@ -272,24 +272,24 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
                         LoadPlayerIcons(i);
                     }
                 }
-                mLoadStep = 511;
+                mLoadStep = COMMU_UPPER_STEP_WAIT_PLAYER_ICONS;
             }
             gHeaps.SetCurrent(heapIndex);
             break;
         }
-        case 511: {
+        case COMMU_UPPER_STEP_WAIT_PLAYER_ICONS: {
             s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
             if (TryFinishIconLoads()) {
                 SetupWindows();
-                mLoadStep = 6;
+                mLoadStep = COMMU_UPPER_STEP_DONE;
                 AssignSlotAids();
                 UpdatePlayerSlots();
             }
             gHeaps.SetCurrent(heapIndex);
             break;
         }
-        case 5: {
+        case COMMU_UPPER_STEP_WAIT_MAP_SCREEN: {
             s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
             if (mMap->TryLocateScreen() == 0) {
@@ -297,10 +297,10 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
             }
             Vec2 *pos = gFieldContext->GetPlayer(-1)->GetPosition();
             ScrollMap(pos->mX >> 15, pos->mY >> 15);
-            mLoadStep = 6;
+            mLoadStep = COMMU_UPPER_STEP_DONE;
             gHeaps.SetCurrent(heapIndex);
         }
-        case 6:
+        case COMMU_UPPER_STEP_DONE:
             return 1;
     }
     return 0;
@@ -323,7 +323,7 @@ void CCommuFieldUpperNormal::ReleaseScreen() {
         delete mMessageBar;
         mMessageBar = NULL;
     }
-    mLoadStep = 0;
+    mLoadStep = COMMU_UPPER_STEP_START;
     mMenuManager->Release();
 }
 
@@ -498,7 +498,7 @@ void CCommuFieldUpperNormal::SetupPlayerSlot(s32 slot, s32 aid) {
 }
 
 static inline s32 data_020b974c_isFlag178() {
-    if (gCommuData.mQuestState != 0) {
+    if (gCommuData.mQuestState != COMMU_QUEST_STATE_PLAYING) {
         return 1;
     }
     return 0;
@@ -535,7 +535,7 @@ void CCommuFieldUpperNormal::UpdatePlayerSlot(s32 slot, s32 aid, s32 area, s32 o
             if (data_020b974c_isFlag178()) {
                 state = 0;
             }
-            if (manager->GetPlayerMode(((u8) aid)) == 2) {
+            if (manager->GetPlayerMode(((u8) aid)) == COMMU_MODE_CAPTURE) {
                 state = 4;
             }
             UpdateStateIcon(slot, state, GetPlayer(aid & 0xff)->mPlayerSex);
@@ -656,11 +656,11 @@ void CCommuFieldUpperNormal::UpdateExitMarkers(CCommuDataManager *manager) {
             button->mY = y;
             s32 animation = 8;
             switch (mExitMarkers[i].mKind) {
-                case 1:
-                case 3:
+                case COMMU_MARKER_KIND_LOCKED:
+                case COMMU_MARKER_KIND_GOAL:
                     animation = 9;
                     break;
-                case 2:
+                case COMMU_MARKER_KIND_START:
                     animation = 0x29;
                     break;
             }
@@ -948,13 +948,13 @@ void CCommuFieldUpperNormal::ClearMarkers() {
     for (s32 i = 0; i < 9; i++) {
         mExitMarkers[i].mX = 0;
         mExitMarkers[i].mY = 0;
-        mExitMarkers[i].mKind = -1;
+        mExitMarkers[i].mKind = COMMU_MARKER_KIND_NONE;
     }
     mExitMarkerCount = 0;
     for (j = 0; j < 8; j++) {
         mObjectMarkers[j].mX = 0;
         mObjectMarkers[j].mY = 0;
-        mObjectMarkers[j].mKind = -1;
+        mObjectMarkers[j].mKind = COMMU_MARKER_KIND_NONE;
         mMenuManager->SetButtonVisible(1, j + 0x2e, FALSE);
     }
     mObjectMarkerCount = 0;
@@ -974,8 +974,8 @@ void CCommuFieldUpperNormal::AssignSlotAids() {
 
     manager = mCommuDataManager;
     switch (gCommuData.mQuestState) {
-        case 2:
-        case 3:
+        case COMMU_QUEST_STATE_CLEARED:
+        case COMMU_QUEST_STATE_ENDED:
             return;
     }
     ownAid = manager->GetAid();
@@ -994,21 +994,21 @@ void CCommuFieldUpperNormal::AssignSlotAids() {
                 continue;
             }
             switch (manager->GetPlayerMode(i & 0xff)) {
-                case 4:
+                case COMMU_MODE_WAITING:
                     if (gCommuData.mPlayers[i].mIsReceived == FALSE) {
                         continue;
                     }
-                case 1:
-                case 2:
-                case 3:
-                case 7:
+                case COMMU_MODE_FIELD:
+                case COMMU_MODE_CAPTURE:
+                case COMMU_MODE_AREA_CHANGE:
+                case COMMU_MODE_AREA_CHANGE_SCENE:
                     break;
                 default:
                     switch (ownMode) {
-                        case 1:
-                        case 2:
-                        case 3:
-                        case 7:
+                        case COMMU_MODE_FIELD:
+                        case COMMU_MODE_CAPTURE:
+                        case COMMU_MODE_AREA_CHANGE:
+                        case COMMU_MODE_AREA_CHANGE_SCENE:
                             break;
                         default:
                             continue;

@@ -242,7 +242,7 @@ BOOL CCommuContext::IsEveryPlayerNear(struct Vec2 center, s32 rangeX, s32 rangeY
     area = GetPlayerState(aid)->mAreaAndIcons & 0xf;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (playerIndex != aid && commuData->IsConnected(playerIndex) != 0 &&
-            (commuData->GetPlayerMode(playerIndex & 0xff) == 2 ||
+            (commuData->GetPlayerMode(playerIndex & 0xff) == COMMU_MODE_CAPTURE ||
              area != (GetPlayerState(playerIndex)->mAreaAndIcons & 0xf))) {
             break;
         }
@@ -268,7 +268,7 @@ FieldMapParams *CCommuContext::GetMapParams() {
 }
 
 static inline BOOL IsQuestStateSet() {
-    return gCommuData.mQuestState != 0;
+    return gCommuData.mQuestState != COMMU_QUEST_STATE_PLAYING;
 }
 
 static inline BOOL IsTimeUpSignaled() {
@@ -303,7 +303,7 @@ static inline s32 GetStateKindOf(const CommuPlayerState *state) {
 
 void CCommuPlayerManage::UpdateCommu(s32 elapsedFrames, CCommuDataManager *commuData) {
     long aid = commuData->GetAid();
-    BOOL isQuestRunning = gCommuData.mQuestState == 0;
+    BOOL isQuestRunning = gCommuData.mQuestState == COMMU_QUEST_STATE_PLAYING;
 
     for (u32 i = 0; i < 4; i++) {
         CCommuPlayer *player = (CCommuPlayer *) GetActor(i);

@@ -95,6 +95,7 @@
 #include "ov003/code_021198c8.h"
 #include "fx_mtx44.h"
 #include "main/scene_ids.h"
+#include "registers.h"
 
 struct CapturePokemonParam;
 
@@ -169,10 +170,10 @@ void CCaptureContext::InitResources() {
         CreatePlayerGauge(NULL);
     }
     if (IsSinglePlay() == 0) {
-        gPlayerGauge->Init(1, &gCaptureActorDataManage, 1);
+        gPlayerGauge->Init(PLAYER_GAUGE_KIND_CAPTURE, &gCaptureActorDataManage, 1);
         gPlayerGauge->SetButtonMask(PLAYER_GAUGE_SHOW_RIGHT);
     } else {
-        gPlayerGauge->Init(1, &gCaptureActorDataManage, 0);
+        gPlayerGauge->Init(PLAYER_GAUGE_KIND_CAPTURE, &gCaptureActorDataManage, 0);
     }
     gCaptureCommandManage->Init(this);
     gCapturePokemonSkillManage->Init(&gCapturePokemonSkillActorDataManage);
@@ -198,7 +199,7 @@ void CCaptureContext::InitResources() {
     gMessageFiles.FindOrLoad(0x1000001);
     gMessageFiles.FindOrLoad(0x10000e4);
     if (IsSinglePlay() != 0) {
-        gMessageWindow.Init(1, 2, 1);
+        gMessageWindow.Init(1, MESSAGE_SOUND_SET_CAPTURE, 1);
     } else {
         struct CaptureCommuNotice *notice = new CaptureCommuNotice;
         mCommuNotice = notice;
@@ -616,7 +617,8 @@ BOOL CCaptureContext::AreMembersReady() {
 
     mask = mMemberMask;
     for (i = 0; i < 4; i++) {
-        if ((mask & (1 << i)) != 0 && GetPlayerCommandId(i) != 5 && GetPlayerCommandId(i) != 0xa) {
+        if ((mask & (1 << i)) != 0 && GetPlayerCommandId(i) != COMMU_COMMAND_LEADER_CAPTURE &&
+            GetPlayerCommandId(i) != COMMU_COMMAND_MEMBER_CAPTURE) {
             return FALSE;
         }
     }
@@ -998,7 +1000,7 @@ void CCaptureContext::InitResultBG() {
     mResultBG.mDrawSortKey = 1;
     gCaptureBG.mDrawSortKey = 0;
     mResultBG.mColor = 0x7fff;
-    if (mResultBG.mLoadState == 3) {
+    if (mResultBG.mLoadState == CAPTURE_BG_STATE_READY) {
         mResultBG.BuildCommandLists();
     }
     mShowsResultBG = TRUE;
@@ -1107,7 +1109,7 @@ void CCaptureContext::StoreRecordUpdate() {
             recordUpdate->mIsPartyRemoved[i] = player->mParty[i].mUsesLeft == 0 ? TRUE : FALSE;
         }
     } else {
-        outcome->mResult = 4;
+        outcome->mResult = CAPTURE_OUTCOME_NONE;
         recordUpdate->mGaugeValue = captureData->mPlayers[0].mGaugeValue;
         recordUpdate->mGaugeMax = player->GetGaugeMax();
         recordUpdate->mSecondGaugeValue = player->GetSecondGaugeValue();
@@ -1132,7 +1134,7 @@ BOOL CCaptureContext::AddBrowserPokemon(s32 pokemonId) {
 
     browserNumber = (gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber;
     browserState = gSaveData.GetBrowserEntry(browserNumber)->mState;
-    if (browserState >= 3) {
+    if (browserState >= BROWSER_ENTRY_CAUGHT) {
         return FALSE;
     }
     i = 0;
@@ -1209,16 +1211,16 @@ s32 CCaptureContext::RequestState(s32 state) {
     switch (state) {
         case CAPTURE_STATE_RUNAWAY:
             if (IsSinglePlay()) {
-                outcome->mResult = 3;
+                outcome->mResult = CAPTURE_OUTCOME_RUNAWAY;
                 outcome->mAddsToParty = FALSE;
             }
             return 1;
         case CAPTURE_STATE_WIN:
-            outcome->mResult = 1;
+            outcome->mResult = CAPTURE_OUTCOME_WIN;
             mResultBonus.ComputeBonus();
             return 1;
         case CAPTURE_STATE_LOSE:
-            outcome->mResult = 2;
+            outcome->mResult = CAPTURE_OUTCOME_LOSE;
             if (IsSinglePlay()) {
                 outcome->mAddsToParty = FALSE;
             }
@@ -1279,7 +1281,7 @@ BOOL CCaptureContext::HandleCommand(struct CaptureCommand *command) {
     soundManager = &gSoundManager;
     switch (commandId) {
         case CAPTURE_COMMAND_RUNAWAY:
-            outcome->mResult = 3;
+            outcome->mResult = CAPTURE_OUTCOME_RUNAWAY;
             mNextState = CAPTURE_STATE_RUNAWAY;
             soundManager->SetSeqTempoRatio(0x100);
             return TRUE;
@@ -1358,7 +1360,7 @@ BOOL CCaptureContext::IsAdvanceInputPressed() {
 
     touch = gTouchInput.GetTouchPanel();
     padKey = gKeyInput.GetPadKey();
-    if (touch->mPressed != 0 || (u16) (padKey->mPressed & 1) != 0) {
+    if (touch->mPressed != 0 || (u16) (padKey->mPressed & PAD_KEY_A) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -1411,7 +1413,7 @@ void CCaptureContext::StartScriptedMode() {
     mScriptedMode |= 1;
     gCaptureData.mPokemonCount = 0;
     gCaptureData.mPlayers[0].mPichuSkillCount = 4;
-    gCaptureData.mOutcome.mResult = 4;
+    gCaptureData.mOutcome.mResult = CAPTURE_OUTCOME_NONE;
     if (gCapturePokemonPool != NULL) {
         delete[] gCapturePokemonPool;
         gCapturePokemonPool = NULL;

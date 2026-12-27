@@ -126,7 +126,7 @@ void CSignMemoRegisterState::Proc(CSignMemoContext *context, s32 elapsed) {
             }
             touch = gTouchInput.GetTouchPanel();
             padKey = gKeyInput.GetPadKey();
-            if (touch->mPressed == 0 && (isPressedA = (u16) (padKey->mPressed & 1)) == 0) {
+            if (touch->mPressed == 0 && (isPressedA = (u16) (padKey->mPressed & PAD_KEY_A)) == 0) {
                 return;
             }
             gMessageWindow.CloseMessageWindow();

@@ -57,8 +57,8 @@ void CEnvEvRecollection::Setup(void *data) {
     CEnvEffectFilterBase::SetupFilter(setup);
     mMaterial.mTexture = mTextures[1];
     mMaterial.mTexturePalette = mTexturePalettes[1];
-    mMaterial.mRepeatMode = 3;
-    mMaterial.mFlipMode = 3;
+    mMaterial.mRepeatMode = G3_TEX_REPEAT_ST;
+    mMaterial.mFlipMode = G3_TEX_FLIP_ST;
     BuildMaterial(&mMaterial);
     i = 0;
     mUnused148 = i;

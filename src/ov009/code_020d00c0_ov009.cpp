@@ -64,7 +64,7 @@ void CDictionaryScene::InitGraphics() {
     bgControl.SetBg(0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 3;
     bgParams.mColorMode = 0;
@@ -72,7 +72,7 @@ void CDictionaryScene::InitGraphics() {
     bgControl.SetBg(1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -80,7 +80,7 @@ void CDictionaryScene::InitGraphics() {
     bgControl.SetBg(2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -88,7 +88,7 @@ void CDictionaryScene::InitGraphics() {
     bgControl.SetBg(3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -109,7 +109,7 @@ void CDictionaryScene::InitGraphics() {
     bgParams.mAreaOver = 0;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 0;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mKind = BG_KIND_DC_BMP;
     bgControl.SetControl(&bgParams);
     SetBgPriority(4, 0);
@@ -474,7 +474,7 @@ void CDictionaryScene::UpdateRowSelect() {
         mStep = DICTIONARY_STEP_SWITCH_VIEW;
         return;
     }
-    if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) == 0) {
+    if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_A) == 0) {
         return;
     }
     if (mMenuManager.IsScreenMoving(0) != FALSE) {
@@ -518,19 +518,20 @@ s32 CDictionaryScene::UpdateEntryView() {
                 default:
                     keys = gKeyInput.GetPadKey();
                     pressed = keys->mPressed;
-                    if ((u16) (pressed & 2) != 0) {
+                    if ((u16) (pressed & PAD_KEY_B) != 0) {
                         sound->StartSeqArc(SE_MEN_CLOSE_01);
                         mMenuManager.SetButtonAnimation(0, 0, 1);
                         CloseEntry();
                         mStep = DICTIONARY_STEP_SWITCH_VIEW;
                         return -2;
                     }
-                    if ((u16) (pressed & 0x20) != 0 && mMenuManager.IsButtonVisible(0, 9) != FALSE) {
+                    if ((u16) (pressed & PAD_KEY_DIRECTION_LEFT) != 0 && mMenuManager.IsButtonVisible(0, 9) != FALSE) {
                         PressPrevPageButton();
                         mStep = DICTIONARY_STEP_PREV_PAGE;
                         return -2;
                     }
-                    if ((u16) (keys->mPressed & 0x10) != 0 && mMenuManager.IsButtonVisible(0, 8) != FALSE) {
+                    if ((u16) (keys->mPressed & PAD_KEY_DIRECTION_RIGHT) != 0 &&
+                        mMenuManager.IsButtonVisible(0, 8) != FALSE) {
                         PressNextPageButton();
                         mStep = DICTIONARY_STEP_NEXT_PAGE;
                         return -2;

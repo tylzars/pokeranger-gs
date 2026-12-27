@@ -163,17 +163,17 @@ u16 CFieldPlayerControl::OnKeyHeld(CFieldContext *context, u16 heldKeys) {
         moveX = 0;
         hasDirection = FALSE;
         moveY = 0;
-        if ((heldKeys & 0x10) != 0) {
+        if ((heldKeys & PAD_KEY_DIRECTION_RIGHT) != 0) {
             moveX += 0xa000;
             hasDirection = TRUE;
-        } else if ((heldKeys & 0x20) != 0) {
+        } else if ((heldKeys & PAD_KEY_DIRECTION_LEFT) != 0) {
             moveX -= 0xa000;
             hasDirection = TRUE;
         }
-        if ((heldKeys & 0x80) != 0) {
+        if ((heldKeys & PAD_KEY_DIRECTION_DOWN) != 0) {
             moveY += 0xa000;
             hasDirection = TRUE;
-        } else if ((heldKeys & 0x40) != 0) {
+        } else if ((heldKeys & PAD_KEY_DIRECTION_UP) != 0) {
             moveY -= 0xa000;
             hasDirection = TRUE;
         }
@@ -189,7 +189,7 @@ u16 CFieldPlayerControl::OnKeyHeld(CFieldContext *context, u16 heldKeys) {
 
 u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
     if (context->mStateId == 1 && context->mNextStateId == 0) {
-        if ((pressedKeys & 1) &&
+        if ((pressedKeys & PAD_KEY_A) &&
             (context->GetPlayer(-1)->mMoveState == 0 || context->GetPlayer(-1)->mMoveState == 1 ||
              context->GetPlayer(-1)->mMoveState == 2) &&
             (context->GetPlayer(-1)->mRideKind < 0 || context->GetPlayer(-1)->mRideActionState == 0)) {
@@ -245,7 +245,7 @@ u16 CFieldPlayerControl::OnKeyPressed(CFieldContext *context, u16 pressedKeys) {
                 return 1;
             }
         }
-        if (pressedKeys & 0x800) {
+        if (pressedKeys & PAD_KEY_Y) {
             CFieldPlayer *player = mPlayer;
             if (player->mIsRiding != FALSE) {
                 if (player->mSpeed >= gPlayerControlParams->mDashSpeedThreshold && player->mMoveState != 0) {

@@ -135,8 +135,8 @@ void CEnvEffectStorm::Setup(void *setupData) {
     mMaterial.mTexture = mTexture;
     mMaterial.mTexturePalette = mTexturePalette;
     mMaterial.mPolygonId = setup->mPolygonIdOffset + 0x10;
-    mMaterial.mRepeatMode = 0;
-    mMaterial.mFlipMode = 0;
+    mMaterial.mRepeatMode = G3_TEX_REPEAT_NONE;
+    mMaterial.mFlipMode = G3_TEX_FLIP_NONE;
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = 0;
     mMaterial.mPolygonFlags = 0;

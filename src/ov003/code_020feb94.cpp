@@ -119,14 +119,14 @@ void CCommuCaptureContext::Init(CScene *scene) {
     GetCommuDataManagerOtherTwin(this);
     commandId = GetPlayerCommandId(ownAid);
     switch (commandId) {
-        case 6:
+        case COMMU_COMMAND_LEADER_SETUP:
             StorePokemonInfo();
             GetParentInfo();
             ownAid = (GetCommuDataManagerOtherTwin(this))->GetAid();
             kindCommuData = GetCommuDataManagerOtherTwin(this);
             SetMemberKind(ownAid, kindCommuData->GetAid());
             break;
-        case 11:
+        case COMMU_COMMAND_MEMBER_SETUP:
             break;
     }
     gCapturePokemonTable.Load(0);
@@ -136,10 +136,10 @@ void CCommuCaptureContext::Init(CScene *scene) {
     pokemonManage = gCapturePokemonManage;
     pokemonManage->InitActors(1);
     switch (commandId) {
-        case 6:
+        case COMMU_COMMAND_LEADER_SETUP:
             SetupCapture();
             break;
-        case 11:
+        case COMMU_COMMAND_MEMBER_SETUP:
             break;
     }
     mCommuIcon = new CCommuIcon;
@@ -255,23 +255,23 @@ void CCommuCaptureContext::Update(s32 frames) {
                 s32 otherArg = GetPlayerCommandArg(i);
 
                 switch (ownCommandId) {
-                    case 10:
+                    case COMMU_COMMAND_MEMBER_CAPTURE:
                         switch (otherCommandId) {
-                            case 10:
+                            case COMMU_COMMAND_MEMBER_CAPTURE:
                                 if (otherArg == ownArg) {
                                     isPartner = TRUE;
                                 }
                                 break;
-                            case 5:
+                            case COMMU_COMMAND_LEADER_CAPTURE:
                                 if ((u8) ownArg == i) {
                                     isPartner = TRUE;
                                 }
                                 break;
                         }
                         break;
-                    case 5:
+                    case COMMU_COMMAND_LEADER_CAPTURE:
                         switch (otherCommandId) {
-                            case 10:
+                            case COMMU_COMMAND_MEMBER_CAPTURE:
                                 if ((u8) otherArg == ownAid) {
                                     isPartner = TRUE;
                                 }
@@ -319,7 +319,8 @@ void CCommuCaptureContext::Update(s32 frames) {
         aid = GetCommuDataManagerWrapper(this)->GetAid();
         GetCommuDataManagerWrapper(this);
         header = &gCommuData.mHeaders[aid];
-        if ((u8) (header->mAidAndCaptureOngoing >> 4 & 0xf) == 0 && gCaptureData.mOutcome.mResult == 1) {
+        if ((u8) (header->mAidAndCaptureOngoing >> 4 & 0xf) == 0 &&
+            gCaptureData.mOutcome.mResult == CAPTURE_OUTCOME_WIN) {
             aid = GetCommuDataManagerWrapper(this)->GetAid();
             GetCommuDataManagerWrapper(this);
             s32 target = gCommuData.mSharedMasks.mCaptureTargets[aid];
@@ -328,15 +329,15 @@ void CCommuCaptureContext::Update(s32 frames) {
                 aid = GetCommuDataManagerWrapper(this)->GetAid();
                 GetCommuDataManagerWrapper(this);
                 struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
-                status->mKindAndTime = (status->mKindAndTime & -0xff000001) | 0x5000000;
+                status->mKindAndTime = (status->mKindAndTime & -0xff000001) | (COMMU_STATUS_CAUGHT << 24);
                 status->mArg = 1 << target;
             }
         }
     }
     GetCommuDataManagerWrapper(this);
-    if (gCommuData.mQuestState == 1 && gCaptureData.mOutcome.mResult == 1) {
+    if (gCommuData.mQuestState == COMMU_QUEST_STATE_FINAL && gCaptureData.mOutcome.mResult == CAPTURE_OUTCOME_WIN) {
         GetCommuDataManagerWrapper(this);
-        gCommuData.mQuestState = 2;
+        gCommuData.mQuestState = COMMU_QUEST_STATE_CLEARED;
     }
     GetCommuDataManagerWrapper(this);
     struct CommuQuest *quest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
@@ -402,33 +403,33 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
     mNewMemberCount = newCount;
     mNewMemberMask = newMask;
     switch (command) {
-        case 6:
+        case COMMU_COMMAND_LEADER_SETUP:
             AdvanceUnusedState();
             AddJoinedMembers();
             RestartCapture();
-            SetLocalCommand(ownAid, 7, FALSE);
+            SetLocalCommand(ownAid, COMMU_COMMAND_LEADER_SETUP_DONE, FALSE);
             return FALSE;
-        case 7:
+        case COMMU_COMMAND_LEADER_SETUP_DONE:
             AddJoinedMembers();
             break;
-        case 8:
+        case COMMU_COMMAND_LEADER_START:
             StoreParentInfo();
             mUnusedRestartFlag = 1;
             mIsPaused = FALSE;
-            SetLocalCommand(ownAid, 9, FALSE);
+            SetLocalCommand(ownAid, COMMU_COMMAND_LEADER_STARTED, FALSE);
             mIsCapturing = TRUE;
             break;
-        case 9:
+        case COMMU_COMMAND_LEADER_STARTED:
             mIsCapturing = TRUE;
             break;
-        case 0xb:
+        case COMMU_COMMAND_MEMBER_SETUP:
             AdvanceUnusedState();
             sourceAid = ownCommand->mArg & 0xff;
             u8 sourceCommandId = gCommuData.mPlayerCommands[sourceAid].mCommand;
             switch (sourceCommandId) {
-                case 6:
-                case 7:
-                case 8: {
+                case COMMU_COMMAND_LEADER_SETUP:
+                case COMMU_COMMAND_LEADER_SETUP_DONE:
+                case COMMU_COMMAND_LEADER_START: {
                     size = GetParentInfoSize();
                     MIi_CpuCopyFast(&gCommuData.mParentInfos[sourceAid], GetParentInfo(), size);
                     info = GetParentInfo();
@@ -440,24 +441,24 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
                         }
                     }
                     if (playerMask == (u8) ((ownCommand->mArg & 0xff00) >> 8)) {
-                        SetLocalCommand(ownAid, 0xc, FALSE);
+                        SetLocalCommand(ownAid, COMMU_COMMAND_MEMBER_READY, FALSE);
                     }
                 } break;
             }
             break;
-        case 5:
+        case COMMU_COMMAND_LEADER_CAPTURE:
             mIsCapturing = TRUE;
             break;
-        case 0xd:
+        case COMMU_COMMAND_MEMBER_START:
             if (mIsCaptureLoaded == FALSE) {
                 SetupAsJoiner();
             }
             RestartCapture();
-            SetLocalCommand(ownAid, 0xa, TRUE);
+            SetLocalCommand(ownAid, COMMU_COMMAND_MEMBER_CAPTURE, TRUE);
             mUnusedRestartFlag = 1;
             mIsPaused = FALSE;
             break;
-        case 0xa:
+        case COMMU_COMMAND_MEMBER_CAPTURE:
             mIsCapturing = TRUE;
             break;
     }
@@ -508,7 +509,7 @@ void CCommuCaptureContext::AddMember(s32 memberIndex) {
     SetMemberKind(memberIndex, manager->mFuncs[COMMU_DATA_MANAGER_GET_AID](manager));
     GetCommuDataManagerOtherTwin(this);
     ownManager = GetCommuDataManagerOtherTwin(this);
-    SetLocalCommand(ownManager->GetAid(), 6, FALSE);
+    SetLocalCommand(ownManager->GetAid(), COMMU_COMMAND_LEADER_SETUP, FALSE);
     mIsCapturing = FALSE;
 }
 
@@ -580,7 +581,7 @@ BOOL CCommuCaptureContext::IsHostInCapture() {
     if (hostIndex == 0xff) {
         return FALSE;
     }
-    return (GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == 3;
+    return (GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == COMMU_GROUP_CAPTURE_LEADER;
 }
 
 BOOL CCommuCaptureContext::IsHostCapturing() {
@@ -595,8 +596,8 @@ BOOL CCommuCaptureContext::IsHostCapturing() {
     if (hostIndex == 0xff) {
         return FALSE;
     }
-    if ((GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == 3 &&
-        GetPlayerCommandId(gCapturePlayerManage->mHostPlayerIndex) == 5) {
+    if ((GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == COMMU_GROUP_CAPTURE_LEADER &&
+        GetPlayerCommandId(gCapturePlayerManage->mHostPlayerIndex) == COMMU_COMMAND_LEADER_CAPTURE) {
         return TRUE;
     }
     return FALSE;
@@ -614,8 +615,8 @@ BOOL CCommuCaptureContext::IsHostAddingPlayer() {
     if (hostIndex == 0xff) {
         return FALSE;
     }
-    if ((GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == 3 &&
-        (u32) (GetPlayerCommandId(gCapturePlayerManage->mHostPlayerIndex) - 6) <= 1) {
+    if ((GetCommuDataManagerOtherTwin(this))->GetPlayerCommandGroup(hostIndex) == COMMU_GROUP_CAPTURE_LEADER &&
+        (u32) (GetPlayerCommandId(gCapturePlayerManage->mHostPlayerIndex) - COMMU_COMMAND_LEADER_SETUP) <= 1) {
         return TRUE;
     }
     return FALSE;

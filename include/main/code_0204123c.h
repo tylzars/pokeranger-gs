@@ -14,10 +14,16 @@ struct TexturePalette;
 
 class CCaptureBG;
 struct CaptureData;
+// CCaptureBG.mLoadState
+#define CAPTURE_BG_STATE_LOADING 0
+#define CAPTURE_BG_STATE_LOADED 2
+#define CAPTURE_BG_STATE_READY 3
 
 class CCaptureBG : public CDrawable {
 public:
-    CCaptureBG() : mTexture(0), mTexturePalette(0), mDepth(0), mLoadState(0), mAlpha(0x1f), mPolygonId(0) {}
+    CCaptureBG()
+        : mTexture(0), mTexturePalette(0), mDepth(0), mLoadState(CAPTURE_BG_STATE_LOADING), mAlpha(0x1f),
+          mPolygonId(0) {}
     virtual ~CCaptureBG() {}
     virtual s32 SetupDraw(s32 depth, struct Vec2 *params);
     virtual void SubmitDraw(IDrawableListener *listener);

@@ -28,5 +28,17 @@ s32 CMapPlacementDataLayerEnemy::GetLayerKind() {
     return MAP_LAYER_ENEMY;
 }
 
-const struct PlacementColumn gEnemyEntryColumns[14] = {{0, 2}, {1, 2},  {2, 1},  {3, 1},  {4, 2},  {5, 2},  {8, 2},
-                                                       {9, 2}, {10, 2}, {11, 2}, {12, 2}, {13, 2}, {14, 2}, {15, 2}};
+const struct PlacementColumn gEnemyEntryColumns[14] = {{PLACEMENT_FIELD_X, 2},
+                                                       {PLACEMENT_FIELD_Y, 2},
+                                                       {PLACEMENT_FIELD_FACING_QUARTER, 1},
+                                                       {PLACEMENT_FIELD_SCRIPT_INDEX, 1},
+                                                       {PLACEMENT_FIELD_PARAM_INDEX, 2},
+                                                       {PLACEMENT_FIELD_SCRIPT_NUMBER, 2},
+                                                       {PLACEMENT_FIELD_ID, 2},
+                                                       {PLACEMENT_FIELD_FIRST_LINK_ID, 2},
+                                                       {PLACEMENT_FIELD_SECOND_LINK_ID, 2},
+                                                       {PLACEMENT_FIELD_THIRD_LINK_ID, 2},
+                                                       {PLACEMENT_FIELD_FOURTH_LINK_ID, 2},
+                                                       {PLACEMENT_FIELD_FIRST_BEHAVIOR_WEIGHT, 2},
+                                                       {PLACEMENT_FIELD_SECOND_BEHAVIOR_WEIGHT, 2},
+                                                       {PLACEMENT_FIELD_THIRD_BEHAVIOR_WEIGHT, 2}};

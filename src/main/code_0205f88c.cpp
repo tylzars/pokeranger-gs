@@ -198,7 +198,7 @@ void InitPokemonDetailSubScreen(PokemonDetail *unused) {
     bgControl.SetBg(4);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -206,7 +206,7 @@ void InitPokemonDetailSubScreen(PokemonDetail *unused) {
     bgControl.SetBg(5);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -214,7 +214,7 @@ void InitPokemonDetailSubScreen(PokemonDetail *unused) {
     bgControl.SetBg(6);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -222,7 +222,7 @@ void InitPokemonDetailSubScreen(PokemonDetail *unused) {
     bgControl.SetBg(7);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -247,7 +247,7 @@ void PokemonDetail::Init() {
     mPokemonId = gSaveData.GetSceneArg(0);
     ReadPokemonData();
     mMenuManager->StartLoadMenu(1, 0x136b, 0x1800, 0x1800, 0, 1, 0);
-    mLoadStep = 0;
+    mLoadStep = POKEMON_DETAIL_STEP_WAIT_MENU;
 }
 
 BOOL PokemonDetail::AdvanceLoad() {
@@ -258,7 +258,7 @@ BOOL PokemonDetail::AdvanceLoad() {
 
     step = mLoadStep;
     switch (step) {
-        case 0:
+        case POKEMON_DETAIL_STEP_WAIT_MENU:
             if (mMenuManager->AdvanceMenuLoad() != 0) {
                 imageOffset = mImageIndex << 1;
                 mImageFiles =
@@ -270,10 +270,10 @@ BOOL PokemonDetail::AdvanceLoad() {
                 mFieldMoveFiles = (mMenuManager->LoadObjFiles(1, thirdOffset + 0xe4a, thirdOffset + 0xe49,
                                                               thirdOffset + 0xe4b, thirdOffset + 0xe4c, 2, 1));
                 mMenuManager->SetButtonAnimation(1, 0xb, mButtonAnim);
-                mLoadStep = 1;
+                mLoadStep = POKEMON_DETAIL_STEP_WAIT_FILES;
             }
             return FALSE;
-        case 1:
+        case POKEMON_DETAIL_STEP_WAIT_FILES:
             if (mMenuManager->AdvanceObjLoads() == 0) {
                 return FALSE;
             }
@@ -285,7 +285,7 @@ BOOL PokemonDetail::AdvanceLoad() {
             PrintPokemonText();
             SetBrowserStateButton(mBrowserState);
             RefreshVisibility();
-            mLoadStep = 2;
+            mLoadStep = POKEMON_DETAIL_STEP_LOADED;
             return TRUE;
         case 3:
             return TRUE;
@@ -318,7 +318,7 @@ void PokemonDetail::SetPokemonId(s32 pokemonId) {
     mMenuManager->ClearLabel(1, 6, 0);
     mMenuManager->ClearLabel(1, 7, 0);
     mMenuManager->ClearLabel(1, 0xa, 0);
-    SetBrowserStateButton(0);
+    SetBrowserStateButton(BROWSER_ENTRY_UNKNOWN);
     if (mPokemonId == -1) {
         mIsReloadPending = FALSE;
     } else {
@@ -352,28 +352,28 @@ void PokemonDetail::ReloadPokemon() {
 
 void PokemonDetail::SetBrowserStateButton(s32 browserState) {
     switch (browserState) {
-        case 0:
-        case 1:
-        case 2:
+        case BROWSER_ENTRY_UNKNOWN:
+        case BROWSER_ENTRY_LISTED:
+        case BROWSER_ENTRY_MET:
             mMenuManager->SetButtonVisible(1, 8, FALSE);
             break;
-        case 3:
+        case BROWSER_ENTRY_CAUGHT:
             mMenuManager->SetButtonVisible(1, 8, TRUE);
             mMenuManager->SetButtonAnimation(1, 8, 3);
             break;
-        case 4:
+        case BROWSER_ENTRY_CAUGHT_RANK_2:
             mMenuManager->SetButtonVisible(1, 8, TRUE);
             mMenuManager->SetButtonAnimation(1, 8, 2);
             break;
-        case 5:
+        case BROWSER_ENTRY_CAUGHT_RANK_1:
             mMenuManager->SetButtonVisible(1, 8, TRUE);
             mMenuManager->SetButtonAnimation(1, 8, 1);
             break;
-        case 6:
+        case BROWSER_ENTRY_CAUGHT_RANK_0:
             mMenuManager->SetButtonVisible(1, 8, TRUE);
             mMenuManager->SetButtonAnimation(1, 8, 0);
             break;
-        case 7:
+        case BROWSER_ENTRY_PARTNER:
             mMenuManager->SetButtonVisible(1, 8, TRUE);
             mMenuManager->SetButtonAnimation(1, 8, 4);
             break;

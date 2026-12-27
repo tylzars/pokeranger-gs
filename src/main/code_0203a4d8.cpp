@@ -60,8 +60,8 @@ void CEnvEffectWaterGameFilter::Setup(void *data) {
     mMaterial.mColor = setup->mColor;
     mMaterial.mAlpha = setup->mAlpha;
     CEnvEffectFilterBase::SetupFilter(setup);
-    mMaterial.mRepeatMode = 3;
-    mMaterial.mFlipMode = 0;
+    mMaterial.mRepeatMode = G3_TEX_REPEAT_ST;
+    mMaterial.mFlipMode = G3_TEX_FLIP_NONE;
     BuildMaterial(&mMaterial);
     mState = WATER_FILTER_STATE_IDLE;
     CEnvEffectBase::SetVisible(FALSE, -1);

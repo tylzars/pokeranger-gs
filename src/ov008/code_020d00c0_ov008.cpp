@@ -57,6 +57,7 @@
 #include "ov008/code_020d3f9c_ov008.h"
 #include "main/code_020218b4.h"
 #include "main/scene_ids.h"
+#include "registers.h"
 
 CBrowserScene::CBrowserScene() {
     gSoundManager.ResetToMenuGroup();
@@ -81,7 +82,7 @@ void CBrowserScene::InitGraphics() {
     bgControl.SetBg(0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 3;
     bgParams.mColorMode = 0;
@@ -89,7 +90,7 @@ void CBrowserScene::InitGraphics() {
     bgControl.SetBg(1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -97,7 +98,7 @@ void CBrowserScene::InitGraphics() {
     bgControl.SetBg(2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -105,7 +106,7 @@ void CBrowserScene::InitGraphics() {
     bgControl.SetBg(3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -374,7 +375,7 @@ s32 CBrowserScene::Update() {
                 return -2;
         }
         pressed = gKeyInput.GetPadKey()->mPressed;
-        if ((u16) (pressed & 2)) {
+        if ((u16) (pressed & PAD_KEY_B)) {
             soundManager->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 5, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);
@@ -384,7 +385,7 @@ s32 CBrowserScene::Update() {
             mMenuManager.SetScrollListEnabled(FALSE);
             return -2;
         }
-        if ((u16) (pressed & 0x200)) {
+        if ((u16) (pressed & PAD_KEY_L)) {
             soundManager->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             if (mListedViewKind == BROWSER_VIEW_LIST) {
                 mViewKind = mListedViewKind = BROWSER_VIEW_FIELD_MOVE;
@@ -406,7 +407,7 @@ s32 CBrowserScene::Update() {
             SetupView();
             return -2;
         }
-        if ((u16) (pressed & 0x100)) {
+        if ((u16) (pressed & PAD_KEY_R)) {
             soundManager->StartSeqArc(SE_MEN_CATEGORY_CHANGE);
             if (mListedViewKind == BROWSER_VIEW_FIELD_MOVE) {
                 mViewKind = mListedViewKind = BROWSER_VIEW_LIST;
@@ -486,7 +487,7 @@ BOOL CBrowserScene::UpdateGroupView() {
         mChosenTimer = 0xa;
         return TRUE;
     }
-    if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) != 0) {
+    if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_A) != 0) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
         mMenuManager.SetButtonAnimation(0, 0xa, 1);
         keyButtonX = mMenuManager.GetComponentX(0, 0x11);
@@ -534,7 +535,7 @@ BOOL CBrowserScene::UpdateAssistView() {
         mChosenTimer = 0xa;
         return TRUE;
     }
-    if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) != 0) {
+    if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_A) != 0) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
         mMenuManager.SetButtonAnimation(0, 0xa, 1);
         keyButtonX = mMenuManager.GetComponentX(0, 0x11);
@@ -598,7 +599,7 @@ BOOL CBrowserScene::UpdateFieldMoveView() {
         mChosenTimer = 0xa;
         return TRUE;
     }
-    if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) != 0) {
+    if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_A) != 0) {
         soundManager->StartSeqArc(SE_MEN_OPEN_01);
         mMenuManager.SetButtonAnimation(0, 0xa, 1);
         keyButtonX = mMenuManager.GetComponentX(0, 0x11);
@@ -814,10 +815,11 @@ s32 CBrowserScene::DrawRow(s32 row, s32 index) {
     mMenuManager.PrintLabelText(0, 0x1d, numberText, 0x13, y, 1, 0, FALSE);
     param = gPokeParamTable.GetEntry(pokemonId);
     s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState;
-    browserState > 0 ? mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(0x100010c, param->mBrowserNumber),
-                                                   3, y, 1, 0, TRUE)
-                     : mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(0x100010c, 0), 3, y, 1, 0, FALSE);
-    if (browserState <= 2) {
+    browserState > BROWSER_ENTRY_UNKNOWN
+        ? mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(0x100010c, param->mBrowserNumber), 3, y, 1, 0,
+                                      TRUE)
+        : mMenuManager.PrintLabelText(0, 0x1e, messageFiles->GetMessage(0x100010c, 0), 3, y, 1, 0, FALSE);
+    if (browserState <= BROWSER_ENTRY_MET) {
         return;
     }
     mMenuManager.QueueScreenCopy(0, browserState - 2 + (row * 5 + 0x4a));
@@ -882,10 +884,10 @@ void CBrowserScene::BuildFullList(s32 unused) {
             gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonId))->mBrowserNumber)->mState;
         mListedPokemonIds[mListedCount] = row->mPokemonId;
         mListedCount++;
-        if (browserState > 0) {
+        if (browserState > BROWSER_ENTRY_UNKNOWN) {
             listEnd = mListedCount;
         }
-        if (browserState > 2) {
+        if (browserState > BROWSER_ENTRY_MET) {
             mShownCount++;
         }
     }
@@ -901,7 +903,7 @@ void CBrowserScene::BuildGroupList(s32 group) {
                 s32 browserState =
                     gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonIdLanguage1))->mBrowserNumber)
                         ->mState;
-                if (browserState > 0 && group == row->mNameGroupLanguage1) {
+                if (browserState > BROWSER_ENTRY_UNKNOWN && group == row->mNameGroupLanguage1) {
                     mListedPokemonIds[mListedCount] = row->mPokemonIdLanguage1;
                     mListedCount++;
                     mShownCount++;
@@ -912,7 +914,7 @@ void CBrowserScene::BuildGroupList(s32 group) {
                 s32 browserState =
                     gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonIdLanguage2))->mBrowserNumber)
                         ->mState;
-                if (browserState > 0 && group == row->mNameGroupLanguage2) {
+                if (browserState > BROWSER_ENTRY_UNKNOWN && group == row->mNameGroupLanguage2) {
                     mListedPokemonIds[mListedCount] = row->mPokemonIdLanguage2;
                     mListedCount++;
                     mShownCount++;
@@ -923,7 +925,7 @@ void CBrowserScene::BuildGroupList(s32 group) {
                 s32 browserState =
                     gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonIdLanguage3))->mBrowserNumber)
                         ->mState;
-                if (browserState > 0 && group == row->mNameGroupLanguage3) {
+                if (browserState > BROWSER_ENTRY_UNKNOWN && group == row->mNameGroupLanguage3) {
                     mListedPokemonIds[mListedCount] = row->mPokemonIdLanguage3;
                     mListedCount++;
                     mShownCount++;
@@ -934,7 +936,7 @@ void CBrowserScene::BuildGroupList(s32 group) {
                 s32 browserState =
                     gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonIdLanguage4))->mBrowserNumber)
                         ->mState;
-                if (browserState > 0 && group == row->mNameGroupLanguage4) {
+                if (browserState > BROWSER_ENTRY_UNKNOWN && group == row->mNameGroupLanguage4) {
                     mListedPokemonIds[mListedCount] = row->mPokemonIdLanguage4;
                     mListedCount++;
                     mShownCount++;
@@ -945,7 +947,7 @@ void CBrowserScene::BuildGroupList(s32 group) {
                 s32 browserState =
                     gSaveData.GetBrowserEntry((gPokeParamTable.GetEntry(row->mPokemonIdLanguage5))->mBrowserNumber)
                         ->mState;
-                if (browserState > 0 && group == row->mNameGroupLanguage5) {
+                if (browserState > BROWSER_ENTRY_UNKNOWN && group == row->mNameGroupLanguage5) {
                     mListedPokemonIds[mListedCount] = row->mPokemonIdLanguage5;
                     mListedCount++;
                     mShownCount++;
@@ -961,7 +963,7 @@ void CBrowserScene::BuildAssistList(s32 assistKind) {
         BrowserRow *row = gBrowserTable.GetEntry(i);
         PokeParam *param = gPokeParamTable.GetEntry(row->mPokemonId);
         s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState;
-        if (browserState > 2 && assistKind == param->mAssistKind) {
+        if (browserState > BROWSER_ENTRY_MET && assistKind == param->mAssistKind) {
             mListedPokemonIds[mListedCount] = row->mPokemonId;
             mListedCount++;
             mShownCount++;
@@ -976,7 +978,7 @@ void CBrowserScene::BuildFieldMoveList(s32 fieldMoveKind) {
         BrowserRow *row = gBrowserTable.GetEntry(entryIndex);
         PokeParam *param = gPokeParamTable.GetEntry(row->mPokemonId);
         s32 browserState = gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState;
-        if (browserState > 2 && fieldMoveKind == param->mFieldMoveKind) {
+        if (browserState > BROWSER_ENTRY_MET && fieldMoveKind == param->mFieldMoveKind) {
             s32 level = param->mFieldMoveLevel;
             ids[level][count[level]] = row->mPokemonId;
             count[level]++;
@@ -1269,7 +1271,7 @@ void CBrowserScene::RefreshMapButton() {
         mMenuManager.QueueScreenCopy(0, 0xa0);
         return;
     }
-    if (gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState == 0) {
+    if (gSaveData.GetBrowserEntry(param->mBrowserNumber)->mState == BROWSER_ENTRY_UNKNOWN) {
         mCanOpenMap = FALSE;
         mMenuManager.ClearLabel(0, 0x12, 0);
         mMenuManager.QueueScreenCopy(0, 0xa0);
@@ -1318,7 +1320,7 @@ BOOL CBrowserScene::TryOpenMap() {
                 return TRUE;
             }
         }
-        if ((u16) (padKey->mPressed & 1) != 0 && mViewKind == BROWSER_VIEW_LIST) {
+        if ((u16) (padKey->mPressed & PAD_KEY_A) != 0 && mViewKind == BROWSER_VIEW_LIST) {
             soundManager->StartSeqArc(SE_MEN_OPEN_01);
             mMenuManager.QueueScreenCopy(0, 0x9f);
             keyButtonX = mMenuManager.GetComponentX(0, 0x12);

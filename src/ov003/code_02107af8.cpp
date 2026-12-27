@@ -86,13 +86,13 @@ void CSkyCaptureAfterState::Enter(CSkyContext *context) {
     struct CaptureOutcome *outcome = &gCaptureData.mOutcome;
     SaveData *saveData = &gSaveData;
     SkyCaptureGroupTable *table = &gSkyCaptureGroupTable;
-    if (outcome->mResult == 1) {
+    if (outcome->mResult == CAPTURE_OUTCOME_WIN) {
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mGroups[i].mPokemonCount; j++) {
                 PokeParam *pokemon = gPokeParamTable.GetEntry(GetGroupPokemon(table, i, j)->mDirectionKind);
                 saveData->AddCaptureCount(pokemon->mBrowserNumber, 1);
-                if (outcome->mRecordUpdate.mBrowserState == 6 &&
-                    saveData->GetBrowserState(pokemon->mBrowserNumber) != 6) {
+                if (outcome->mRecordUpdate.mBrowserState == BROWSER_ENTRY_CAUGHT_RANK_0 &&
+                    saveData->GetBrowserState(pokemon->mBrowserNumber) != BROWSER_ENTRY_CAUGHT_RANK_0) {
                     saveData->AddCustomPoints(1);
                 }
                 saveData->SetBrowserState(pokemon->mBrowserNumber, outcome->mRecordUpdate.mBrowserState, FALSE);
@@ -111,7 +111,8 @@ void CSkyCaptureAfterState::Enter(CSkyContext *context) {
         for (s32 i = 0; i < 10; i++) {
             for (s32 j = 0; j < table->mGroups[i].mPokemonCount; j++) {
                 saveData->SetBrowserState(
-                    gPokeParamTable.GetEntry(GetGroupPokemon(table, i, j)->mDirectionKind)->mBrowserNumber, 2, FALSE);
+                    gPokeParamTable.GetEntry(GetGroupPokemon(table, i, j)->mDirectionKind)->mBrowserNumber,
+                    BROWSER_ENTRY_MET, FALSE);
             }
         }
     }

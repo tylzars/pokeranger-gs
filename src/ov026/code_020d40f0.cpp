@@ -290,9 +290,9 @@ BOOL CMultiPlayPartnerSelectScene::UpdateKeyInput() {
 
     isHandled = TRUE;
     padKey = gKeyInput.GetPadKey();
-    if ((u16) (padKey->mPressed & 2)) {
+    if ((u16) (padKey->mPressed & PAD_KEY_B)) {
         OnButtonPressed(0);
-    } else if ((u16) (padKey->mPressed & 0x200)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_L)) {
         s32 tabView = GetPressedTabView();
         if (tabView == 0) {
             OnButtonPressed(0xa);
@@ -305,7 +305,7 @@ BOOL CMultiPlayPartnerSelectScene::UpdateKeyInput() {
         } else {
             OnButtonPressed(0xa);
         }
-    } else if ((u16) (padKey->mPressed & 0x100)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_R)) {
         s32 tabView = GetPressedTabView();
         if (tabView == 0) {
             OnButtonPressed(8);
@@ -318,18 +318,18 @@ BOOL CMultiPlayPartnerSelectScene::UpdateKeyInput() {
         } else {
             OnButtonPressed(8);
         }
-    } else if ((u16) (padKey->mPressed & 1)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_A)) {
         if (mViewKind == PARTNER_VIEW_GROUP || mViewKind == PARTNER_VIEW_FIELD_MOVE ||
             mViewKind == PARTNER_VIEW_ASSIST) {
             OnButtonPressed(0xd);
         } else if (mViewKind == PARTNER_VIEW_LIST) {
             SelectRect(0);
         }
-    } else if ((u16) (padKey->mPressed & 0x400)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_X)) {
         if (mViewKind == PARTNER_VIEW_LIST) {
             SelectRect(1);
         }
-    } else if ((u16) (padKey->mPressed & 0x40) || (u16) (padKey->mRepeat & 0x40)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_DIRECTION_UP) || (u16) (padKey->mRepeat & PAD_KEY_DIRECTION_UP)) {
         if (mViewKind == PARTNER_VIEW_GROUP) {
             if (mCursorIndex - 5 >= 2) {
                 SelectRect(mCursorIndex - 5);
@@ -339,7 +339,7 @@ BOOL CMultiPlayPartnerSelectScene::UpdateKeyInput() {
                 SelectRect(mCursorIndex - 6);
             }
         }
-    } else if ((u16) (padKey->mPressed & 0x80) || (u16) (padKey->mRepeat & 0x80)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_DIRECTION_DOWN) || (u16) (padKey->mRepeat & PAD_KEY_DIRECTION_DOWN)) {
         if (mViewKind == PARTNER_VIEW_GROUP) {
             if (mCursorIndex + 5 <= 0xa) {
                 SelectRect(mCursorIndex + 5);
@@ -349,7 +349,7 @@ BOOL CMultiPlayPartnerSelectScene::UpdateKeyInput() {
                 SelectRect(mCursorIndex + 6);
             }
         }
-    } else if ((u16) (padKey->mPressed & 0x20) || (u16) (padKey->mRepeat & 0x20)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_DIRECTION_LEFT) || (u16) (padKey->mRepeat & PAD_KEY_DIRECTION_LEFT)) {
         if (mViewKind == PARTNER_VIEW_GROUP) {
             if ((mCursorIndex - 2) % 5 != 0) {
                 SelectRect(mCursorIndex - 1);
@@ -359,7 +359,8 @@ BOOL CMultiPlayPartnerSelectScene::UpdateKeyInput() {
                 SelectRect(mCursorIndex - 1);
             }
         }
-    } else if ((u16) (padKey->mPressed & 0x10) || (u16) (padKey->mRepeat & 0x10)) {
+    } else if ((u16) (padKey->mPressed & PAD_KEY_DIRECTION_RIGHT) ||
+               (u16) (padKey->mRepeat & PAD_KEY_DIRECTION_RIGHT)) {
         if (mViewKind == PARTNER_VIEW_GROUP) {
             if ((mCursorIndex - 2) % 5 != 4) {
                 SelectRect(mCursorIndex + 1);

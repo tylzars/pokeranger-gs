@@ -74,14 +74,14 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
                 dataManager->SendFieldSignal(1);
             }
             mGameOverStep = 1;
-            gCommuData.mQuestState = 3;
+            gCommuData.mQuestState = COMMU_QUEST_STATE_ENDED;
             break;
         case 1:
             mWaitFrames++;
             isHost = dataManager->GetAid() == 0;
             if (isHost != FALSE) {
                 for (i = 1; i < 4; i++) {
-                    if (dataManager->IsConnected(i) != 0 && dataManager->GetPlayerMode((u8) i) != 5) {
+                    if (dataManager->IsConnected(i) != 0 && dataManager->GetPlayerMode((u8) i) != COMMU_MODE_SYNC) {
                         break;
                     }
                 }
@@ -93,8 +93,8 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
             if (mWaitFrames < 0xf0) {
                 break;
             }
-            gCommuData.mSyncSteps[dataManager->GetAid()] = 1;
-            SetRequest(5, 0);
+            gCommuData.mSyncSteps[dataManager->GetAid()] = COMMU_SYNC_STEP_SEND_LIST;
+            SetRequest(COMMU_REQUEST_SYNC, 0);
             mGameOverStep = 5;
             faders->StartFadeOut(1, 0x3c, 1);
             faders->StartFadeOut(0, 0x3c, 1);
@@ -113,18 +113,18 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
             }
             s32 j;
             for (j = 0; j < 4; j++) {
-                if (manager->IsConnected(j) != 0 && gCommuData.mPlayerCommands[j].mCommand != 0x13) {
+                if (manager->IsConnected(j) != 0 && gCommuData.mPlayerCommands[j].mCommand != COMMU_COMMAND_SYNC) {
                     break;
                 }
             }
             if (j >= 4) {
-                gCommuData.mSyncSteps[manager->GetAid()] = 0;
+                gCommuData.mSyncSteps[manager->GetAid()] = COMMU_SYNC_STEP_NONE;
                 if (context->mNextSceneId < 0) {
                     context->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
                 }
                 mGameOverStep = 6;
             } else {
-                SetRequest(5, 0);
+                SetRequest(COMMU_REQUEST_SYNC, 0);
             }
             break;
         case 7:
@@ -135,8 +135,8 @@ void CCommuFieldGameOverState::Proc(CFieldContext *context, s32 frameStep) {
             if (dataManager->IsIdle() == 0) {
                 break;
             }
-            gCommuData.mSyncSteps[dataManager->GetAid()] = 0;
-            gCommuData.mFailReason = 0xa;
+            gCommuData.mSyncSteps[dataManager->GetAid()] = COMMU_SYNC_STEP_NONE;
+            gCommuData.mFailReason = COMMU_FAIL_DISCONNECTED;
             if (context->mNextSceneId < 0) {
                 context->mNextSceneId = SCENE_ID_MULTI_PLAY_QUEST_FAILURE;
             }

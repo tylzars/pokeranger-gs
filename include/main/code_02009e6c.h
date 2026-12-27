@@ -20,6 +20,15 @@ class BgControl;
 #define BG_KIND_256_BMP 5
 #define BG_KIND_DC_BMP 6
 #define BG_KIND_LARGE_BMP 7
+// the size of a background in pixels, BgControlParams::mSizeCode and BgControl::mSizeCode
+#define BG_SIZE_128X128 1
+#define BG_SIZE_256X256 2
+#define BG_SIZE_512X256 3
+#define BG_SIZE_256X512 4
+#define BG_SIZE_512X512 5
+#define BG_SIZE_512X1024 6
+#define BG_SIZE_1024X512 7
+#define BG_SIZE_1024X1024 8
 struct BgControlParams {
     /* 00 */ s32 mKind;
     /* 04 */ s32 mSizeCode;
@@ -31,7 +40,7 @@ struct BgControlParams {
 
     void SetDefaults() {
         mKind = 0;
-        mSizeCode = 2;
+        mSizeCode = BG_SIZE_256X256;
         mScreenBase = 0;
         mCharBase = 0;
         mColorMode = 0;

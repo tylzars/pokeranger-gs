@@ -30,7 +30,7 @@ MultiQuestResult gMultiQuestResult;
 void MultiQuestResult::Reset() {
 
     mQuestId = -1;
-    mQuestState = -1;
+    mQuestState = MULTI_QUEST_STATE_NONE;
     for (u32 i = 0; i < 9; i++) {
         mPartnerPokemonIds[i] = -1;
     }

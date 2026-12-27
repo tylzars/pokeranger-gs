@@ -77,6 +77,7 @@
 #include "main/code_0201ab68.h"
 #include "main/code_0205f000.h"
 #include "main/code_02008470.h"
+#include "registers.h"
 
 CSignMemoNewState::CSignMemoNewState() {}
 
@@ -173,7 +174,7 @@ void CSignMemoNewState::Proc(CSignMemoContext *context, s32 elapsed) {
             }
             touch = gTouchInput.GetTouchPanel();
             padKey = gKeyInput.GetPadKey();
-            if (touch->mPressed == 0 && (isPressedA = (u16) (padKey->mPressed & 1)) == 0) {
+            if (touch->mPressed == 0 && (isPressedA = (u16) (padKey->mPressed & PAD_KEY_A)) == 0) {
                 return;
             }
             gMessageWindow.CloseMessageWindow();

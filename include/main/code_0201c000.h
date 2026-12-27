@@ -17,6 +17,10 @@
 // the chosen button, 0 for none
 #define MESSAGE_CHOICE_LEFT 1
 #define MESSAGE_CHOICE_RIGHT 2
+// MessageWindow mSoundSet: whose open, button and answer sounds it plays
+#define MESSAGE_SOUND_SET_COMMON 0
+#define MESSAGE_SOUND_SET_MENU 1
+#define MESSAGE_SOUND_SET_CAPTURE 2
 class MessageWindow {
 public:
     MessageWindow();

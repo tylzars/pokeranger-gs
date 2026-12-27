@@ -58,12 +58,12 @@ void CCommuErrorMessageScene::InitGraphics() {
     bgParams.mKind = 0;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mExtPlttSlot = 0;
     bgParams.mAreaOver = 0;
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 7;
     bgParams.mCharBase = 0;
     bgParams.mColorMode = 0;
@@ -90,7 +90,7 @@ void CCommuErrorMessageScene::LoadResource() {
     mBgFiles.UnloadCharFile();
     mBgFiles.UnloadScreenFile();
     mBgFiles.UnloadPaletteFile();
-    gMessageWindow.Init(1, 0, 1);
+    gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
     gMessageFiles.FindOrLoad(0x1000112);
     gSoundManager.ResetToCommonGroup();
     gDisplaySystem.EnableDisplays();

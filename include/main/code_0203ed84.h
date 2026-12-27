@@ -9,6 +9,23 @@ struct MapPlacementData;
 struct FieldMapDataRow;
 struct FieldMapParams;
 struct MapActorPlacement;
+// PlacementColumn.mField: the MapActorPlacement member the column fills
+#define PLACEMENT_FIELD_X 0
+#define PLACEMENT_FIELD_Y 1
+#define PLACEMENT_FIELD_FACING_QUARTER 2
+#define PLACEMENT_FIELD_SCRIPT_INDEX 3
+#define PLACEMENT_FIELD_PARAM_INDEX 4
+#define PLACEMENT_FIELD_SCRIPT_NUMBER 5
+#define PLACEMENT_FIELD_TOUCH_SCRIPT_NUMBER 6
+#define PLACEMENT_FIELD_IS_POKEMON 7
+#define PLACEMENT_FIELD_ID 8
+#define PLACEMENT_FIELD_FIRST_LINK_ID 9
+#define PLACEMENT_FIELD_SECOND_LINK_ID 0xa
+#define PLACEMENT_FIELD_THIRD_LINK_ID 0xb
+#define PLACEMENT_FIELD_FOURTH_LINK_ID 0xc
+#define PLACEMENT_FIELD_FIRST_BEHAVIOR_WEIGHT 0xd
+#define PLACEMENT_FIELD_SECOND_BEHAVIOR_WEIGHT 0xe
+#define PLACEMENT_FIELD_THIRD_BEHAVIOR_WEIGHT 0xf
 
 // One column of a placement file: which member it fills and its size in bytes.
 struct PlacementColumn {

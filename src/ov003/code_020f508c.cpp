@@ -1050,7 +1050,7 @@ void CCapturePokemon::UpdateSpecialAction(s32 frames) {
                     kind = mActionArg;
                     mSpecialKind = kind;
                     skill = mSkillSet ? mSkillSet->mSlotSkills[3] : NULL;
-                    skill->mFollowPointKind = 1;
+                    skill->mFollowPointKind = SKILL_FOLLOW_ANIM_POINT_1;
                     (mSkillSet ? mSkillSet->mSlotSkills[3] : NULL)
                         ->StartWithOrbitEffect(this, 0, 0, 0x800, 0x1000, 0, 0, 0);
                     mActionStep = 2;

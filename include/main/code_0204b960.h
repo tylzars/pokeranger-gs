@@ -13,6 +13,16 @@ class CCommuDataManager;
 class CCommuFieldUpperNormal;
 class CCommuFieldUpperMap;
 
+// CCommuFieldUpperNormal.mLoadStep
+#define COMMU_UPPER_STEP_START 0
+#define COMMU_UPPER_STEP_LOAD_MESSAGES 1
+#define COMMU_UPPER_STEP_WAIT_MESSAGES 2
+#define COMMU_UPPER_STEP_WAIT_MENU 3
+#define COMMU_UPPER_STEP_WAIT_MAP 4
+#define COMMU_UPPER_STEP_WAIT_MAP_SCREEN 5
+#define COMMU_UPPER_STEP_DONE 6
+#define COMMU_UPPER_STEP_WAIT_TARGET_ICON 501
+#define COMMU_UPPER_STEP_WAIT_PLAYER_ICONS 511
 // first value of a CommuAreaLayout exit when it is not the destination area
 #define COMMU_EXIT_NONE -1
 #define COMMU_EXIT_START -2
@@ -70,6 +80,12 @@ public:
     /* 4 */ class CCommuFieldUpperNormal *mNormalScreen;
     /* 8 */ BOOL mIsLoaded;
 };
+// CommuMapMarker.mKind of an exit marker, also CCommuWarpPoint.mKind; -1 also marks an unused object marker
+#define COMMU_MARKER_KIND_NONE -1
+#define COMMU_MARKER_KIND_EXIT 0
+#define COMMU_MARKER_KIND_LOCKED 1
+#define COMMU_MARKER_KIND_START 2
+#define COMMU_MARKER_KIND_GOAL 3
 
 struct CommuMapMarker {
     /* 0 */ u16 mX;

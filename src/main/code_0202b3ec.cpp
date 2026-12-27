@@ -134,8 +134,8 @@ void CEnvEffectEncounter::Setup(void *setupData) {
     mMaterial.mTexture = texture;
     mMaterial.mTexturePalette = palette;
     mMaterial.mPolygonId = setup->mPolygonIdOffset + 0x10;
-    mMaterial.mRepeatMode = 0;
-    mMaterial.mFlipMode = 0;
+    mMaterial.mRepeatMode = G3_TEX_REPEAT_NONE;
+    mMaterial.mFlipMode = G3_TEX_FLIP_NONE;
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = 0x1f;
     mMaterial.mPolygonFlags = 0;

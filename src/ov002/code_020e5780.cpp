@@ -428,7 +428,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                             s32 objectId = mPokemons[j].mPokePortId | 0x58000000;
                             PokeParam *takenParam = gPokeParamTable.GetEntry(takenPokemonId);
                             gSaveData.AddPartyPokemon(takenPokemonId, objectId, -1);
-                            gSaveData.SetBrowserState(takenParam->mBrowserNumber, 3, FALSE);
+                            gSaveData.SetBrowserState(takenParam->mBrowserNumber, BROWSER_ENTRY_CAUGHT, FALSE);
                             break;
                         }
                     }
@@ -466,7 +466,7 @@ void CFieldPokePortState::Proc(CFieldContext *context, s32 frameStep) {
                                 pokemon->ShowShadow();
                             }
                             gSaveData.AddPartyPokemon(joinPokemonId, newObjectId, -1);
-                            gSaveData.SetBrowserState(joinParam->mBrowserNumber, 3, FALSE);
+                            gSaveData.SetBrowserState(joinParam->mBrowserNumber, BROWSER_ENTRY_CAUGHT, FALSE);
                             break;
                         }
                     }

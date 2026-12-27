@@ -218,7 +218,7 @@ void CFieldActor::Update(s32 frames) {
             if (!IsMoving()) {
                 mDrawImp.StopAfterimages(1);
                 mHeightMotion.mOffset = 0;
-                mHeightMotion.mFlags &= ~0x80000000;
+                mHeightMotion.mFlags &= ~HEIGHT_MOTION_ACTIVE;
                 mHeightMotion.mBaseHeight = 0;
                 mFixedSortKey = 0;
                 mUsesFixedSortKey = FALSE;

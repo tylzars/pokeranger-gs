@@ -153,7 +153,7 @@ void CCommuWaitingRoomContext::InitField(FieldMapParams *mapParams) {
     struct FieldManageCapacities capacities = {4, 4, 0, 0, 0, 0, 8, 2, 2, 8, 4, 0};
     gFieldStationedActorDataManage.LoadStationedData(1);
     mPlayerGauge = new CCommuFieldPlayerGauge();
-    mPlayerGauge->Init(2, &gFieldStationedActorDataManage, 0);
+    mPlayerGauge->Init(PLAYER_GAUGE_KIND_COMMU, &gFieldStationedActorDataManage, 0);
     mPlayerGauge->StartLoad();
     mPlayerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);
     mPlayerGauge->SetButtonMask(0);
@@ -244,7 +244,8 @@ void CCommuWaitingRoomContext::UpdateField(s32 frameStep, CCommuDataManager *dat
                 isSetUp = (mSetUpPlayerMask & (1 << aid)) != 0;
                 if (isSetUp != FALSE && isDisconnected == FALSE &&
                     (command = gCommuData.mPlayerCommands[aid].mCommand,
-                     (isLoading = (mLoadingPlayerMask & (1 << aid)) != 0, !isLoading && command == 0x12))) {
+                     (isLoading = (mLoadingPlayerMask & (1 << aid)) != 0,
+                      !isLoading && command == COMMU_COMMAND_WAITING))) {
                     if (player->mEnabled == 0) {
                         follower = GetCompanions(aid)->mFollowers[0];
                         follower->SetPosition(player->GetPosition());
@@ -383,7 +384,7 @@ void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
         }
         if (actorData != NULL && (entry = FindPlacementEntry((CMapPlacementDataLayerActor *) startLayer, 0))) {
             warpPoint = (CCommuWarpPoint *) mWarpPointManage->AddActor(NULL, TRUE);
-            warpPoint->mKind = 2;
+            warpPoint->mKind = COMMU_MARKER_KIND_START;
             warpPoint->SetPositionXY(entry->mX << 0xc, entry->mY << 0xc);
             warpPoint->SetData(actorData, NULL);
             warpPoint->Enable();
@@ -394,7 +395,7 @@ void CCommuWaitingRoomContext::SetupMap(FieldMapParams *paramsArg) {
             if (markerUpper != NULL) {
                 markerUpper->GetExitMarker(0)->mX = entry->mX;
                 mCommuUpper->GetExitMarker(0)->mY = entry->mY;
-                mCommuUpper->GetExitMarker(0)->mKind = 2;
+                mCommuUpper->GetExitMarker(0)->mKind = COMMU_MARKER_KIND_START;
                 mCommuUpper->SetExitMarkerCount(1);
             }
         }
@@ -584,7 +585,8 @@ void CCommuWaitingRoomContext::UpdateRoomPlayers() {
         for (aid = 0; aid < 4; aid++) {
             if (aid != ownAid && !IsPlayerLoading(this, aid)) {
                 if ((s32) newMask & (1 << aid)) {
-                    if (dataManager->GetPlayerMode((u8) aid) == 4 && gCommuData.mPlayers[aid].mIsReceived) {
+                    if (dataManager->GetPlayerMode((u8) aid) == COMMU_MODE_WAITING &&
+                        gCommuData.mPlayers[aid].mIsReceived) {
                         InitPlayerPartner(aid, gCommuData.mPlayers[aid].mPokemonId);
                     }
                 } else if (!((s32) presentMask & (1 << aid))) {
@@ -611,7 +613,7 @@ s32 CCommuWaitingRoomContext::CheckPresentPlayers() {
     u8 presentMask = 0;
     for (s32 aid = 0; aid < 4; aid++) {
         u8 command = gCommuData.mPlayerCommands[aid].mCommand;
-        if ((connectedMask & (1 << aid)) != 0 && command == 0x12) {
+        if ((connectedMask & (1 << aid)) != 0 && command == COMMU_COMMAND_WAITING) {
             presentMask |= 1 << aid;
             if (ownAid != aid) {
                 s32 i;

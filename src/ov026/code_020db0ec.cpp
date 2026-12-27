@@ -62,7 +62,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     bgControl.SetBg(0);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 0;
     params.mCharBase = 3;
     params.mColorMode = 0;
@@ -70,7 +70,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     bgControl.SetBg(1);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 1;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -79,7 +79,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     params.mColorMode = 0;
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 2;
+    params.mSizeCode = BG_SIZE_256X256;
     params.mScreenBase = 2;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -87,7 +87,7 @@ void CMultiPlayQuestSelectScene::SetMainBgControls() {
     bgControl.SetBg(3);
     params.SetDefaults();
     params.mKind = BG_KIND_TEXT;
-    params.mSizeCode = 3;
+    params.mSizeCode = BG_SIZE_512X256;
     params.mScreenBase = 3;
     params.mCharBase = 1;
     params.mColorMode = 0;
@@ -193,17 +193,17 @@ void CMultiPlayQuestSelectScene::ShowQuestDetails(s32 questId) {
     questState = gSaveData.GetMultiQuestState(questId);
     isCleared = FALSE;
     switch (questState) {
-        case 0:
-        case 1:
-        case 2:
+        case MULTI_QUEST_STATE_LOCKED:
+        case MULTI_QUEST_STATE_OPEN:
+        case MULTI_QUEST_STATE_FAILED:
             mMenuManager.SetButtonVisible(1, 0xa, isCleared);
             break;
-        case 3:
-        case 4:
-        case 5:
-        case 6:
+        case MULTI_QUEST_STATE_CLEARED:
+        case MULTI_QUEST_STATE_CLEARED_RANK_2:
+        case MULTI_QUEST_STATE_CLEARED_RANK_1:
+        case MULTI_QUEST_STATE_CLEARED_RANK_0:
             mMenuManager.SetButtonVisible(1, 0xa, TRUE);
-            mMenuManager.SetButtonAnimation(1, 0xa, 6 - questState);
+            mMenuManager.SetButtonAnimation(1, 0xa, MULTI_QUEST_STATE_CLEARED_RANK_0 - questState);
             isCleared = TRUE;
             break;
     }
@@ -258,9 +258,9 @@ BOOL CMultiPlayQuestSelectScene::UpdateKeyInput() {
 
     handled = 1;
     pressed = gKeyInput.GetPadKey()->mPressed;
-    if ((u16) (pressed & 2) != 0) {
+    if ((u16) (pressed & PAD_KEY_B) != 0) {
         OnButtonPressed(0);
-    } else if ((u16) (pressed & 1) != 0) {
+    } else if ((u16) (pressed & PAD_KEY_A) != 0) {
         if (mMenuManager.IsButtonVisible(0, handled) != FALSE) {
             OnButtonPressed(handled);
         }

@@ -137,7 +137,7 @@ void CDemoMenuState::Proc(CDemoContext *context, s32 frames) {
         case DEMO_MENU_STATE_CONFIRM_OPEN:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 mMenu.Release();
-                gMessageWindow.Init(3, 0, 1);
+                gMessageWindow.Init(3, MESSAGE_SOUND_SET_COMMON, 1);
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
                 gMessageWindow.StartMessage(0x10000e8, 0x14, 0, 1, 0, TRUE, 1, FALSE);
                 mShowsMessageWindow = TRUE;

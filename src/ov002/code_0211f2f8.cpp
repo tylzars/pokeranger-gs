@@ -310,7 +310,7 @@ s32 SendFieldSignalSyscall(s32 *args) {
 
     commuData = gCommuDataManager;
     aid = commuData->GetAid();
-    if (commuData && commuData->GetPlayerCommandGroup(aid & 0xff) == 1) {
+    if (commuData && commuData->GetPlayerCommandGroup(aid & 0xff) == COMMU_GROUP_FIELD_HOST) {
         commuData->SendFieldSignal(*args);
     }
     return 0;

@@ -372,17 +372,17 @@ void CellAnimPlayer::SetDirection(u32 direction) {
 
     kind = mDirectionKind;
     switch (kind) {
-        case 0:
+        case DIRECTION_KIND_NONE:
         default:
             direction = 0;
             break;
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case DIRECTION_KIND_TWO:
+        case DIRECTION_KIND_TWO_ROTATED:
+        case DIRECTION_KIND_FOUR_ROTATED:
+        case DIRECTION_KIND_FOUR:
             direction = (direction - 0x4000 << 0x10) >> 0x1d;
             break;
-        case 7:
+        case DIRECTION_KIND_EIGHT:
             direction = (direction - 0x3000 << 0x10) >> 0x1d;
             break;
         case 5:
@@ -412,19 +412,19 @@ s32 CellAnimPlayer::GetDirectionCell(u32 direction) {
     kind = mDirectionKind;
     cell = 0;
     switch (kind) {
-        case 1:
+        case DIRECTION_KIND_TWO:
             cell = direction >> 2;
             break;
-        case 2:
+        case DIRECTION_KIND_TWO_ROTATED:
             cell = (direction + 2) >> 2 & 1;
             break;
-        case 3:
+        case DIRECTION_KIND_FOUR_ROTATED:
             cell = (direction + 1) >> 1 & 3;
             break;
-        case 4:
+        case DIRECTION_KIND_FOUR:
             cell = direction >> 1;
             break;
-        case 7:
+        case DIRECTION_KIND_EIGHT:
             cell = direction;
             break;
     }
@@ -445,9 +445,9 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
     isNegated = FALSE;
     layout = (*(u16 *) ((u8 *) values - 2) >> 8) & 0xf;
     switch (kind) {
-        case 1:
-            if (layout != 1) {
-                if (layout == 0xa) {
+        case DIRECTION_KIND_TWO:
+            if (layout != DIRECTION_LAYOUT_SINGLE) {
+                if (layout == DIRECTION_LAYOUT_MIRRORED) {
                     if ((direction & 4) != 0) {
                         isNegated = TRUE;
                     }
@@ -456,9 +456,9 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                 }
             }
             break;
-        case 2:
-            if (layout != 1) {
-                if (layout == 0xb) {
+        case DIRECTION_KIND_TWO_ROTATED:
+            if (layout != DIRECTION_LAYOUT_SINGLE) {
+                if (layout == DIRECTION_LAYOUT_MIRRORED_ROTATED) {
                     if (((direction + 2) & 4) != 0) {
                         isNegated = TRUE;
                     }
@@ -467,9 +467,9 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                 }
             }
             break;
-        case 3:
+        case DIRECTION_KIND_FOUR_ROTATED:
             switch (layout) {
-                case 0xa:
+                case DIRECTION_LAYOUT_MIRRORED:
                     quarterA = (direction + 1) >> 1 & 3;
                     switch (quarterA) {
                         case 0:
@@ -485,7 +485,7 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                             break;
                     }
                     break;
-                case 0xb:
+                case DIRECTION_LAYOUT_MIRRORED_ROTATED:
                     quarterB = (direction + 1) >> 1 & 3;
                     switch (quarterB) {
                         case 1:
@@ -501,20 +501,20 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                             break;
                     }
                     break;
-                case 0xc:
+                case DIRECTION_LAYOUT_MIRRORED_QUARTERS:
                     if (((direction + 1) >> 1 & 1) != 0) {
                         isNegated = TRUE;
                     }
                     break;
-                case 1:
+                case DIRECTION_LAYOUT_SINGLE:
                     index = 0;
                     break;
-                case 4:
+                case DIRECTION_LAYOUT_REPEAT_HALF_TURN:
                     index = (direction + 1) >> 1 & 1;
                     break;
                 case 0:
-                case 2:
-                case 3:
+                case DIRECTION_LAYOUT_HALVES:
+                case DIRECTION_LAYOUT_HALVES_ROTATED:
                 case 5:
                 case 6:
                 case 7:
@@ -525,33 +525,33 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                     break;
             }
             break;
-        case 4:
+        case DIRECTION_KIND_FOUR:
             switch (layout) {
-                case 0xa:
+                case DIRECTION_LAYOUT_MIRRORED:
                     if ((direction & 4) != 0) {
                         isNegated = TRUE;
                     }
                     break;
-                case 0xb:
+                case DIRECTION_LAYOUT_MIRRORED_ROTATED:
                     if (((direction + 2) & 4) != 0) {
                         isNegated = TRUE;
                     }
                     break;
-                case 0xc:
+                case DIRECTION_LAYOUT_MIRRORED_QUARTERS:
                     if ((direction & 2) != 0) {
                         isNegated = TRUE;
                     }
                     break;
-                case 1:
+                case DIRECTION_LAYOUT_SINGLE:
                     index = 0;
                     break;
-                case 2:
+                case DIRECTION_LAYOUT_HALVES:
                     index = direction >> 2;
                     break;
-                case 3:
+                case DIRECTION_LAYOUT_HALVES_ROTATED:
                     index = (direction + 2) >> 2 & 1;
                     break;
-                case 4:
+                case DIRECTION_LAYOUT_REPEAT_HALF_TURN:
                     index = (direction >> 1) & 1;
                     break;
                 case 0:
@@ -565,9 +565,9 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                     break;
             }
             break;
-        case 7:
+        case DIRECTION_KIND_EIGHT:
             switch (layout) {
-                case 0xa:
+                case DIRECTION_LAYOUT_MIRRORED:
                     switch (direction) {
                         case 0:
                             index = 1;
@@ -582,7 +582,7 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                             break;
                     }
                     break;
-                case 0xb:
+                case DIRECTION_LAYOUT_MIRRORED_ROTATED:
                     switch (direction) {
                         case 2:
                             index = 1;
@@ -597,17 +597,17 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                             break;
                     }
                     break;
-                case 0xc:
+                case DIRECTION_LAYOUT_MIRRORED_QUARTERS:
                     index = direction & 3;
                     if (index == 3) {
                         index = 1;
                         isNegated = TRUE;
                     }
                     break;
-                case 1:
+                case DIRECTION_LAYOUT_SINGLE:
                     index = 0;
                     break;
-                case 2:
+                case DIRECTION_LAYOUT_HALVES:
                     switch (direction) {
                         case 0:
                             index = 2;
@@ -620,7 +620,7 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                             break;
                     }
                     break;
-                case 3:
+                case DIRECTION_LAYOUT_HALVES_ROTATED:
                     switch (direction) {
                         case 2:
                             index = 2;
@@ -633,7 +633,7 @@ s32 CellAnimPlayer::GetDirectionValue(u32 direction, s16 *values) {
                             break;
                     }
                     break;
-                case 4:
+                case DIRECTION_LAYOUT_REPEAT_HALF_TURN:
                     index = direction & 3;
                     break;
                 case 0:
@@ -665,22 +665,22 @@ AnimPointPosition *CellAnimPlayer::GetPoint(s32 pointIndex) {
         kind = mDirectionKind;
         slot = mDirection;
         switch (kind) {
-            case 7:
+            case DIRECTION_KIND_EIGHT:
                 break;
-            case 0:
+            case DIRECTION_KIND_NONE:
             case 5:
             case 6:
             default:
                 slot = 0;
                 break;
-            case 1:
+            case DIRECTION_KIND_TWO:
                 slot >>= 2;
                 break;
-            case 2:
+            case DIRECTION_KIND_TWO_ROTATED:
                 slot = (slot + 2 >> 2) & 1;
                 break;
-            case 3:
-            case 4:
+            case DIRECTION_KIND_FOUR_ROTATED:
+            case DIRECTION_KIND_FOUR:
                 slot >>= 1;
                 break;
         }

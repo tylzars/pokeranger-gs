@@ -119,7 +119,7 @@ void SwitchToNextStrm(NNSSndStrmPlayer *player) {
     }
     player->mStrmNo = next.mUnk_00;
     player->mPlayPosition = (u64) player->mSampleRate * next.mUnk_04 / 1000;
-    if (player->mPlayPosition != 0 && player->mSampleFormat == 2) {
+    if (player->mPlayPosition != 0 && player->mSampleFormat == STRM_SAMPLE_4BIT) {
         player->mSkipPending = TRUE;
     } else {
         player->mSkipPending = FALSE;

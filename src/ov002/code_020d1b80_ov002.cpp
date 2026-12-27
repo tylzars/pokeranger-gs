@@ -367,7 +367,7 @@ void CFieldScene::InitData(MapEnterParams *mapParams, s32 initsMessage) {
     SetSyscallPage(0xa, gTargetClearSyscalls);
     SetSyscallPage(0x10, gCommuSyscalls);
     if (initsMessage != 0) {
-        gMessageWindow.Init(1, 0, 1);
+        gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
     }
     gSoundManager.ResetToCommonGroup();
     params = (FieldMapParams *) mapParams;

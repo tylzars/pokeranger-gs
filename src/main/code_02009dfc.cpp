@@ -20,6 +20,7 @@
 #include "main/code_0200956c.h"
 #include "main/code_02009488.h"
 #include "gx_inlines.h"
+#include "main/code_02009e6c.h"
 
 UnusedSceneState gUnusedSceneState;
 
@@ -40,7 +41,7 @@ void UnusedSceneState::Reset() {
 void BgControl::Init() {
     mBg = 0;
     mKind = 0;
-    mSizeCode = 2;
+    mSizeCode = BG_SIZE_256X256;
     mScreenBase = 0;
     mCharBase = 0;
     mColorMode = 0;

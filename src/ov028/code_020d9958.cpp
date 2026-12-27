@@ -93,7 +93,7 @@ void CDemoContinueState::Enter(CDemoContext *contextParam) {
     colorFilter = &context->mColorFilter;
     colorFilter->mDraws[1].mColor = colorFilter->mDraws[0].mColor = 0;
     colorFilter->StartFade(0, 0, 0, 0x10000);
-    gMessageWindow.Init(3, 0, 1);
+    gMessageWindow.Init(3, MESSAGE_SOUND_SET_COMMON, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     context->mBlinkingMessage.mFlags =
         (context->mBlinkingMessage.mFlags | DEMO_MESSAGE_KEEP_PLANES) & ~(DEMO_MESSAGE_SHOWN | 1);

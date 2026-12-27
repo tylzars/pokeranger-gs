@@ -139,7 +139,7 @@ void CActorEffect::UpdateEffect(s32 elapsedFrames) {
                 }
                 SetupStateAnim();
             } else if (startDuration == EFFECT_DURATION_UNTIL_HEIGHT_END) {
-                isHeightMoving = (mHeightMotion.mFlags & 0x80000000) != 0;
+                isHeightMoving = (mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0;
                 if (isHeightMoving == FALSE) {
                     FinishStartState();
                 }
@@ -162,7 +162,7 @@ void CActorEffect::UpdateEffect(s32 elapsedFrames) {
                     StopEffect(mEndDuration);
                 }
             } else if (mainDuration == EFFECT_DURATION_UNTIL_HEIGHT_END) {
-                isMainHeightMoving = (mHeightMotion.mFlags & 0x80000000) != 0;
+                isMainHeightMoving = (mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0;
                 if (isMainHeightMoving == FALSE) {
                     StopEffect(mEndDuration);
                 }
@@ -272,7 +272,7 @@ static inline void SetEffectRotation(CActorEffect *effect, u16 angle) {
 }
 
 static inline BOOL IsHeightMotionActive(CActorEffect *effect) {
-    return (effect->mHeightMotion.mFlags & 0x80000000) != 0;
+    return (effect->mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0;
 }
 
 static inline void SetRayEnd(CActorEffect *effect, u16 angle, s32 length) {
@@ -497,7 +497,7 @@ void CActorEffect::SetScaleAnimParams(void *params) {
 
 void SetEffectFacingAngle(CActorEffect *effect, s32 angle) {
     effect->SetFacingAngle(angle);
-    if (effect->mIsRotatedToMotion != FALSE && effect->mAnimPlayer.mDirectionKind == 0) {
+    if (effect->mIsRotatedToMotion != FALSE && effect->mAnimPlayer.mDirectionKind == DIRECTION_KIND_NONE) {
         effect->SetDrawRotation(angle - 0x4000);
         return;
     }

@@ -32,13 +32,13 @@ void MessageBanner::UpdateKind22() {
         return;
     }
     switch (mState) {
-        case 10:
+        case BANNER22_STATE_ENTER:
             mStateFrames++;
             mCellPositions[1].mX -= 0x10000;
             if (mStateFrames != 32) {
                 return;
             }
-            mState = 1;
+            mState = BANNER22_STATE_MEET;
             mStateFrames = 0;
             mCells[2].SetAnimation(0, 0x1000, 0);
             mCells[3].SetAnimation(1, 0x1000, 0);
@@ -48,18 +48,18 @@ void MessageBanner::UpdateKind22() {
             mCells[1].mScaleX = 0x2000;
             mCells[1].mScaleY = 0x2000;
             break;
-        case 1:
+        case BANNER22_STATE_MEET:
             mCellPositions[2].mX -= 0x10000;
             mCellPositions[3].mX += 0x10000;
             if (mCellPositions[3].mX != 0) {
                 return;
             }
-            mState = 2;
+            mState = BANNER22_STATE_SPREAD;
             mStateFrames = 0;
             mCells[4].SetAnimation(0, 0x1000, 0);
             mCells[5].SetAnimation(1, 0x1000, 0);
             break;
-        case 2:
+        case BANNER22_STATE_SPREAD:
             mStateFrames++;
             mCellPositions[4].mX -= 0xc000;
             mCellPositions[5].mX += 0xc000;
@@ -106,11 +106,11 @@ void MessageBanner::UpdateKind22() {
             if (mCellPositions[4].mX != 0x10000) {
                 return;
             }
-            mState = 3;
+            mState = BANNER22_STATE_SHRINK;
             mStateFrames = 0;
             mCells[1].SetAnimation(0, 0x1000, 0);
             break;
-        case 3:
+        case BANNER22_STATE_SHRINK:
             mStateFrames++;
             value = 0x2000 - mStateFrames * 0x100;
             mCells[1].mScaleX = value;
@@ -118,20 +118,20 @@ void MessageBanner::UpdateKind22() {
             if (value != 0x1000) {
                 return;
             }
-            mState = 35;
+            mState = BANNER22_STATE_PAUSE;
             mStateFrames = 0;
             break;
-        case 35:
+        case BANNER22_STATE_PAUSE:
             if (mStateFrames < 40) {
                 mStateFrames++;
                 return;
             }
-            mState = 4;
+            mState = BANNER22_STATE_ZOOM;
             mStateFrames = 0;
             mCells[0].SetAnimation(1, 0x1000, 0);
             gScreenFaders.StartFadeOut(0, 10, 2);
             break;
-        case 4:
+        case BANNER22_STATE_ZOOM:
             mStateFrames++;
             if (mStateFrames == 10) {
                 gScreenFaders.StartFadeIn(0, 10, 2);
@@ -142,17 +142,17 @@ void MessageBanner::UpdateKind22() {
             if (value < 0x2000) {
                 return;
             }
-            mState = 5;
+            mState = BANNER22_STATE_HOLD;
             mStateFrames = 0;
             mCells[0].ClearCell();
             mCells[0].mIsBlended = FALSE;
             break;
-        case 5:
+        case BANNER22_STATE_HOLD:
             mStateFrames++;
             if (mStateFrames != 120) {
                 return;
             }
-            mState = 6;
+            mState = BANNER22_STATE_FADE_AWAY;
             mStateFrames = 0;
             mCells[1].mIsBlended = TRUE;
             mCells[4].mIsBlended = TRUE;
@@ -164,7 +164,7 @@ void MessageBanner::UpdateKind22() {
             mCells[10].mIsBlended = TRUE;
             mCells[11].mIsBlended = TRUE;
             break;
-        case 6:
+        case BANNER22_STATE_FADE_AWAY:
             mStateFrames++;
             mCellPositions[2].mX += 0x10000;
             mCellPositions[3].mX -= 0x10000;
@@ -204,10 +204,10 @@ void MessageBanner::UpdateKind22() {
             mCells[0].mScaleY = 0x1000;
             mCells[1].mScaleX = 0x1000;
             mCells[1].mScaleY = 0x1000;
-            mState = 7;
+            mState = BANNER22_STATE_WAIT_SOUND;
             mStateFrames = 0;
             break;
-        case 7:
+        case BANNER22_STATE_WAIT_SOUND:
             if (gSoundManager.IsSeqPlaying(SEQ_FAN_MISSION_CLEAR) != 0) {
                 return;
             }
@@ -215,7 +215,7 @@ void MessageBanner::UpdateKind22() {
             if (mStateFrames < 40) {
                 return;
             }
-            mState = 0;
+            mState = BANNER22_STATE_IDLE;
             mStateFrames = 0;
             mStatus = BANNER_STATUS_DONE;
             break;

@@ -69,7 +69,7 @@ void CMultiPlayDeokisisCheckScene::LoadMenuResource() {
     black = 0;
     MIi_CpuCopy16(&black, (void *) HW_BG_PLTT, 2);
     MIi_CpuCopy16(&black, (void *) HW_DB_BG_PLTT, 2);
-    gMessageWindow.Init(1, 0, 1);
+    gMessageWindow.Init(1, MESSAGE_SOUND_SET_COMMON, 1);
     self->mMessages->FindOrLoad(0x10000e8);
     self->mMessages->FindOrLoad(0x100010e);
     gSoundManager.ResetToCommonGroup();

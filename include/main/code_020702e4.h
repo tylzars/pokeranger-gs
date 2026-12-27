@@ -12,6 +12,10 @@ typedef enum StreamCallbackFormat {
     STREAM_FORMAT_8BIT,
     STREAM_FORMAT_16BIT,
 } StreamCallbackFormat;
+// NNSSndStrmPlayer mSampleFormat
+#define STRM_SAMPLE_8BIT 0
+#define STRM_SAMPLE_16BIT 1
+#define STRM_SAMPLE_4BIT 2
 // LoadCommand.mStatus of the first fill, before the stream starts
 #define STRM_STATUS_SETUP 0
 

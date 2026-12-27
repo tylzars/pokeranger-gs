@@ -297,7 +297,7 @@ void CPokemonSkill::Init(u32 effectCount, CActorDataManage *actorDataManage) {
     mEventBits = 0;
     mFlags = 0;
     mSortOffsetY = 0;
-    mFollowPointKind = 0;
+    mFollowPointKind = SKILL_FOLLOW_OWNER;
     mLaunchEffect.SetData(NULL, NULL);
     mScriptBlock = NULL;
     mRunner.Init(mScriptStack, 0x30);
@@ -652,7 +652,7 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
             }
             if (mEffects[i].mMotionKind == EFFECT_MOTION_ORBIT && mOwner) {
                 switch (mFollowPointKind) {
-                    case 0: {
+                    case SKILL_FOLLOW_OWNER: {
                         Vec2 point;
                         Vec2 *ownerPos = mOwner->GetPosition();
                         point.mX = ownerPos->mX;
@@ -660,7 +660,7 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
                         followPoint = point;
                         break;
                     }
-                    case 1: {
+                    case SKILL_FOLLOW_ANIM_POINT_1: {
                         Vec2 point;
                         struct AnimPointPosition *animPoint = mOwner->mAnimPlayer.GetPoint(1);
                         if (animPoint) {
@@ -679,7 +679,7 @@ BOOL CPokemonSkill::Update(s32 elapsedFrames) {
                         }
                         break;
                     }
-                    case 2: {
+                    case SKILL_FOLLOW_ANIM_POINT_2: {
                         Vec2 point;
                         struct AnimPointPosition *animPoint = mOwner->mAnimPlayer.GetPoint(2);
                         if (animPoint) {

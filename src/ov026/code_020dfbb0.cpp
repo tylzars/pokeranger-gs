@@ -183,19 +183,19 @@ void CMultiPlayQuestFailureScene::SetVisiblePlanes() {
 }
 
 static inline BOOL IsPlayerOutReason(u32 failReason) {
-    return failReason <= 3;
+    return failReason <= COMMU_FAIL_PLAYER_OUT_LAST;
 }
 
 static inline BOOL IsTimeOverReason(u32 failReason) {
-    return failReason == 4;
+    return failReason == COMMU_FAIL_TIME_OVER;
 }
 
 static inline BOOL IsLatePlayerOutReason(u32 failReason) {
-    return failReason >= 5 && failReason <= 8;
+    return failReason >= COMMU_FAIL_FINAL_PLAYER_OUT && failReason <= COMMU_FAIL_FINAL_PLAYER_OUT_LAST;
 }
 
 static inline BOOL IsLateTimeOverReason(u32 failReason) {
-    return failReason == 9;
+    return failReason == COMMU_FAIL_FINAL_TIME_OVER;
 }
 
 void CMultiPlayQuestFailureScene::LoadMenuResource() {
@@ -211,11 +211,11 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
     mMenuManager.InitLabelTextBox(1, 3, 2, 0x1000115, -1, -1);
     commuDataManager = gCommuDataManager;
     failReason = gCommuData.mFailReason;
-    if (failReason == 0xa) {
+    if (failReason == COMMU_FAIL_DISCONNECTED) {
         mMenuManager.PrintLabelText(1, 0, mMessages->GetMessage(0x10000ef, 0x1c), 0, 0, 1, 0, FALSE);
         mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 0x1d), 0, 0, 1, 0, FALSE);
     } else {
-        if (failReason == 4 || failReason == 9) {
+        if (failReason == COMMU_FAIL_TIME_OVER || failReason == COMMU_FAIL_FINAL_TIME_OVER) {
             mMenuManager.PrintLabelText(1, 1, mMessages->GetMessage(0x10000ef, 3), 0, 0, 1, 0, FALSE);
         } else {
             s32 failedAid;
@@ -224,8 +224,8 @@ void CMultiPlayQuestFailureScene::LoadMenuResource() {
             char line[40];
 
             failedAid = failReason;
-            if (failReason >= 5 && failReason <= 8) {
-                failedAid = failReason - 5;
+            if (failReason >= COMMU_FAIL_FINAL_PLAYER_OUT && failReason <= COMMU_FAIL_FINAL_PLAYER_OUT_LAST) {
+                failedAid = failReason - COMMU_FAIL_FINAL_PLAYER_OUT;
             }
             playerName = commuDataManager->GetPlayerName(failedAid);
             outText = mMessages->GetMessage(0x10000ef, 1);

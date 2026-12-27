@@ -205,7 +205,7 @@ void CFieldContext::InitField(FieldMapParams *params) {
     }
     gFieldStationedActorDataManage.LoadStationedData(0);
     mPlayerGauge = new CFieldPlayerGauge();
-    mPlayerGauge->Init(0, &gFieldStationedActorDataManage, 0);
+    mPlayerGauge->Init(PLAYER_GAUGE_KIND_FIELD, &gFieldStationedActorDataManage, 0);
     mPlayerGauge->StartLoad();
     mPlayerGauge->SetSortKey(0x1400);
     mPlayerGauge->SetState(PLAYER_GAUGE_STATE_SHOWN);

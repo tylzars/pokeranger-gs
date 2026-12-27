@@ -24,7 +24,7 @@ CCommuDataManager::CCommuDataManager() {
     InitCommandGroups();
     InitGroupModes();
     gCommuData.mUseWireless = 1;
-    gCommuData.mExitKind = 0;
+    gCommuData.mExitKind = COMMU_EXIT_KIND_NONE;
     gCommuData.mIsDisconnected = FALSE;
     gCommuData.mStartMemberMask = 0;
 }
@@ -93,7 +93,7 @@ static inline void SetPlayerGauge(s32 aid, u8 *gauge) {
 
 static inline void SetWaitingPlayer(s32 aid, struct CommuWaitingPayload *payload) {
     gCommuData.mPlayers[aid].mPokemonId = payload->mPokemonId;
-    gCommuData.mPlayers[aid].mPlayerSex = (payload->mQuestAndFlags & 0x20) ? TRUE : FALSE;
+    gCommuData.mPlayers[aid].mPlayerSex = (payload->mQuestAndFlags & COMMU_WAITING_SEX) ? TRUE : FALSE;
 }
 
 static inline void SetPlayerPokemonList(s32 aid, s32 count, struct CommuListPayload *payload) {
@@ -120,15 +120,15 @@ void CCommuDataManager::UnpackPackets() {
             if (ownAid == 0) {
                 command = gCommuData.mHeaders[ownAid].mPlayerCommands[0];
                 arg = gCommuData.mHeaders[ownAid].mPlayerArgs[0];
-                gCommuData.mHeaders[ownAid].mPlayerCommands[0] = 0;
+                gCommuData.mHeaders[ownAid].mPlayerCommands[0] = COMMU_COMMAND_NONE;
                 gCommuData.mHeaders[ownAid].mPlayerArgs[0] = 0;
             } else {
                 command = packet->mHeader.mPlayerCommands[ownAid];
                 arg = packet->mHeader.mPlayerArgs[ownAid];
             }
-            if (command != 0) {
+            if (command != COMMU_COMMAND_NONE) {
                 BOOL isChanged = FALSE;
-                if (command == 6 || command == 11) {
+                if (command == COMMU_COMMAND_LEADER_SETUP || command == COMMU_COMMAND_MEMBER_SETUP) {
                     u8 oldCommand = gCommuData.mPlayerCommands[ownAid].mCommand;
                     if (GetCommandSubgroup(command) == GetCommandSubgroup(oldCommand)) {
                         if (arg != gCommuData.mPlayerCommands[ownAid].mArg) {
@@ -160,8 +160,8 @@ void CCommuDataManager::UnpackPackets() {
         gCommuData.mHeaders[i].mRequestArg = packet->mHeader.mRequestArg;
         gCommuData.mHeaders[i] = packet->mHeader;
         switch (group) {
-            case 1:
-            case 2:
+            case COMMU_GROUP_FIELD_HOST:
+            case COMMU_GROUP_FIELD_MEMBER:
                 gCommuData.mPlayers[i].mIsReceived = TRUE;
                 gCommuData.mHeaders[i] = packet->mHeader;
                 gCommuData.mPlayers[i].mPacketCounter = packet->mHeader.mPacketCounter;
@@ -183,7 +183,7 @@ void CCommuDataManager::UnpackPackets() {
                 }
                 gCommuData.mPlayerCommands[i].mCommand = packet->mHeader.mCommand;
                 gCommuData.mPlayerCommands[i].mArg = packet->mHeader.mCommandArg;
-                if (group == 1) {
+                if (group == COMMU_GROUP_FIELD_HOST) {
                     s32 area = packet->mField.mPlayerState.mAreaAndIcons & 0xf;
                     struct CommuArea *areaInfo = mAreaMap.GetArea(area);
                     s32 j;
@@ -207,8 +207,8 @@ void CCommuDataManager::UnpackPackets() {
                     }
                 }
                 break;
-            case 3:
-            case 4:
+            case COMMU_GROUP_CAPTURE_LEADER:
+            case COMMU_GROUP_CAPTURE_MEMBER:
                 gCommuData.mPlayers[i].mIsReceived = TRUE;
                 gCommuData.mCapturePlayers[i].mIsReceived = TRUE;
                 gCommuData.mHeaders[i] = packet->mHeader;
@@ -218,20 +218,20 @@ void CCommuDataManager::UnpackPackets() {
                 gCommuData.mPlayerCommands[i].mArg = packet->mHeader.mCommandArg;
                 gCommuData.mCapturePlayers[i].mPayload.mHeader = packet->mCapture.mHeader;
                 switch (gCommuData.mPlayerCommands[i].mCommand) {
-                    case 5:
+                    case COMMU_COMMAND_LEADER_CAPTURE:
                         gCommuData.mCapturePlayers[i].mPayload.mPokemonRecord = packet->mCapture.mPokemonRecord;
-                    case 10:
+                    case COMMU_COMMAND_MEMBER_CAPTURE:
                         SetPlayerGauge(i, packet->mCapture.mMemberData.mGauge);
                         break;
-                    case 6:
-                    case 7:
+                    case COMMU_COMMAND_LEADER_SETUP:
+                    case COMMU_COMMAND_LEADER_SETUP_DONE:
                         MIi_CpuCopyFast(&packet->mCapture, &gCommuData.mParentInfos[i],
                                         sizeof(gCommuData.mParentInfos[i]));
                         gCommuData.mCapturePlayers[i].mPayload.mHeader.mCaptureTarget =
                             gCommuData.mPlayerCommands[ownAid].mArg;
                         break;
-                    case 0:
-                    case 11:
+                    case COMMU_COMMAND_NONE:
+                    case COMMU_COMMAND_MEMBER_SETUP:
                         break;
                 }
                 if (i == 0) {
@@ -243,21 +243,23 @@ void CCommuDataManager::UnpackPackets() {
                 gCommuData.mPlayerCommands[i].mCommand = packet->mHeader.mCommand;
                 gCommuData.mPlayerCommands[i].mArg = packet->mHeader.mCommandArg;
                 switch (group) {
-                    case 6:
+                    case COMMU_GROUP_WAITING:
                         gCommuData.mPlayers[i].mIsReceived = TRUE;
                         if (i == 0) {
                             gCommuData.mQuestId = packet->mWaiting.mQuestAndFlags & 0x1f;
-                            gCommuData.mIsStartRequested = (packet->mWaiting.mQuestAndFlags & 0x40) ? TRUE : FALSE;
+                            gCommuData.mIsStartRequested =
+                                (packet->mWaiting.mQuestAndFlags & COMMU_WAITING_START_REQUESTED) ? TRUE : FALSE;
                         }
                         SetWaitingPlayer(i, &packet->mWaiting);
-                        gCommuData.mIsPlayerReady[i] = (packet->mWaiting.mQuestAndFlags & 0x80) ? TRUE : FALSE;
+                        gCommuData.mIsPlayerReady[i] =
+                            (packet->mWaiting.mQuestAndFlags & COMMU_WAITING_READY) ? TRUE : FALSE;
                         gCommuData.mPlayerPartners[i].mPartnerState = packet->mWaiting.mPartnerState;
                         gCommuData.mPlayerPartners[i].mMultiPlayLevel = packet->mWaiting.mMultiPlayLevel;
                         gCommuData.mPlayers[i].mPlayerState = packet->mWaiting.mPlayerState;
                         SetPlayerName(i, packet->mWaiting.mName);
                         SavePlayerPosition(i);
                         break;
-                    case 7: {
+                    case COMMU_GROUP_SYNC: {
                         s32 step = packet->mList.mSyncStep;
                         SetSyncStep(i, step);
                         if (i == 0) {
@@ -283,29 +285,29 @@ void CCommuDataManager::UnpackPackets() {
                             gCommuData.mListChangeCounts[0] = packet->mList.mListChangeCounts[ownAid];
                         } else if (ownAid == 0) {
                             switch (step) {
-                                case 1: {
+                                case COMMU_SYNC_STEP_SEND_LIST: {
                                     s32 idCount = packet->mList.mCount;
                                     SetPlayerPokemonList(i, idCount, &packet->mList);
                                     gCommuData.mListChangeCounts[i] = packet->mList.mListChangeCounts[i];
                                     break;
                                 }
-                                case 2:
-                                case 3:
-                                case 4:
-                                case 5:
+                                case COMMU_SYNC_STEP_GIVE_TO_0:
+                                case COMMU_SYNC_STEP_GIVE_TO_1:
+                                case COMMU_SYNC_STEP_GIVE_TO_2:
+                                case COMMU_SYNC_STEP_GIVE_TO_3:
                                     if (packet->mList.mListChangeCounts[i] != gCommuData.mListChangeCounts[i]) {
                                         s32 destination = 0;
                                         switch (step) {
-                                            case 2:
+                                            case COMMU_SYNC_STEP_GIVE_TO_0:
                                                 destination = 0;
                                                 break;
-                                            case 3:
+                                            case COMMU_SYNC_STEP_GIVE_TO_1:
                                                 destination = 1;
                                                 break;
-                                            case 4:
+                                            case COMMU_SYNC_STEP_GIVE_TO_2:
                                                 destination = 2;
                                                 break;
-                                            case 5:
+                                            case COMMU_SYNC_STEP_GIVE_TO_3:
                                                 destination = 3;
                                                 break;
                                         }
@@ -324,7 +326,7 @@ void CCommuDataManager::UnpackPackets() {
                         }
                         break;
                     }
-                    case 8:
+                    case COMMU_GROUP_TRANSFER:
                         gCommuData.mChunks[i] = packet->mChunk;
                         break;
                 }
@@ -368,37 +370,37 @@ void CCommuDataManager::CombinePlayerStatuses() {
     for (i = 0; i < 4; status++, i++) {
         if (HasReceived(i)) {
             switch ((u8) (status->mKindAndTime >> 24)) {
-                case 3:
+                case COMMU_STATUS_REMOVE:
                     removeBits |= gCommuData.mPlayerStatuses[i].mArg;
                     break;
-                case 4:
+                case COMMU_STATUS_SHOW_HELD:
                     shownBits |= gCommuData.mPlayerStatuses[i].mArg;
                     heldBits |= gCommuData.mPlayerStatuses[i].mArg;
                     break;
-                case 2:
+                case COMMU_STATUS_SHOW:
                     shownBits |= gCommuData.mPlayerStatuses[i].mArg;
                     break;
-                case 5:
+                case COMMU_STATUS_CAUGHT:
                     removeBits |= gCommuData.mPlayerStatuses[i].mArg;
                     caughtBits |= gCommuData.mPlayerStatuses[i].mArg;
                     break;
-                case 7:
+                case COMMU_STATUS_CAPTURE_TARGET:
                     gCommuData.mSharedMasks.mCaptureTargets[i] = gCommuData.mPlayerStatuses[i].mArg;
                     heldBits |= 1 << gCommuData.mPlayerStatuses[i].mArg;
                     break;
-                case 9:
+                case COMMU_STATUS_SIGNAL:
                     gCommuData.mSharedMasks.mLastSignal = gCommuData.mPlayerStatuses[i].mArg;
                     gCommuData.mSharedMasks.mCaptureTargets[i] = noTarget;
                     signalBits |= 1 << gCommuData.mPlayerStatuses[i].mArg;
                     break;
-                case 10:
+                case COMMU_STATUS_CLEAR_SIGNAL:
                     gCommuData.mSharedMasks.mCaptureTargets[i] = noTarget;
                     signalBits = ~(1 << gCommuData.mPlayerStatuses[i].mArg);
                     gCommuData.mSharedMasks.mSignalBits &= signalBits;
                     break;
             }
             if (i != GetAid()) {
-                status->mKindAndTime = (status->mKindAndTime & 0xffffff) | 0x1000000;
+                status->mKindAndTime = (status->mKindAndTime & 0xffffff) | (COMMU_STATUS_NONE << 24);
                 status->mArg = 0;
             }
         }
@@ -437,7 +439,7 @@ void CCommuDataManager::UpdateCommands() {
     aidBit = 2;
     oldCommands[0] = gCommuData.mPlayerCommands[0].mCommand;
     oldArgs[0] = gCommuData.mPlayerCommands[0].mArg;
-    if (gCommuData.mPlayerCommands[0].mHostCommand != 0) {
+    if (gCommuData.mPlayerCommands[0].mHostCommand != COMMU_COMMAND_NONE) {
         commands[0] = gCommuData.mPlayerCommands[0].mHostCommand;
         args[0] = gCommuData.mPlayerCommands[0].mHostArg;
     } else {
@@ -456,7 +458,7 @@ void CCommuDataManager::UpdateCommands() {
         } else {
             oldCommands[i] = gCommuData.mPlayerCommands[i].mCommand;
             oldArgs[i] = gCommuData.mPlayerCommands[i].mArg;
-            if (gCommuData.mPlayerCommands[i].mHostCommand != 0) {
+            if (gCommuData.mPlayerCommands[i].mHostCommand != COMMU_COMMAND_NONE) {
                 commands[i] = gCommuData.mPlayerCommands[i].mHostCommand;
                 args[i] = gCommuData.mPlayerCommands[i].mHostArg;
             } else {
@@ -476,55 +478,56 @@ void CCommuDataManager::UpdateCommands() {
             s32 newArg;
             s32 requestCode = requests[i];
             s32 newCommand;
-            if (requestCode != 0) {
+            if (requestCode != COMMU_REQUEST_NONE) {
                 NopPrint("TimeCount:%d\n", GetTimeLeft());
                 NopPrint("request num = %d aid = %d\n", requestCode, i);
             }
             switch (requestCode) {
-                case 4:
-                    newCommand = 18;
+                case COMMU_REQUEST_WAITING:
+                    newCommand = COMMU_COMMAND_WAITING;
                     commands[i] = newCommand;
                     args[i] = requestArgs[i];
                     break;
-                case 5:
-                    newCommand = 19;
+                case COMMU_REQUEST_SYNC:
+                    newCommand = COMMU_COMMAND_SYNC;
                     commands[i] = newCommand;
                     args[i] = 0;
                     break;
-                case 1:
-                    newCommand = 3;
+                case COMMU_REQUEST_FIELD:
+                    newCommand = COMMU_COMMAND_FIELD_MEMBER;
                     commands[i] = newCommand;
                     args[i] = requestArgs[i];
                     break;
-                case 2:
+                case COMMU_REQUEST_CAPTURE:
                     for (j = 0; j < 4; j++) {
-                        if (i != j && GetCommandGroup(commands[j]) == 3 && (u8) args[j] == (u8) requestArgs[i]) {
+                        if (i != j && GetCommandGroup(commands[j]) == COMMU_GROUP_CAPTURE_LEADER &&
+                            (u8) args[j] == (u8) requestArgs[i]) {
                             break;
                         }
                     }
                     if (j < 4) {
-                        newCommand = 11;
+                        newCommand = COMMU_COMMAND_MEMBER_SETUP;
                         newArg = j;
                     } else {
                         newArg = requestArgs[i];
-                        newCommand = 6;
+                        newCommand = COMMU_COMMAND_LEADER_SETUP;
                         gCommuData.mCapturePlayers[i].mPayload.mHeader.mCaptureTarget = newArg;
                     }
                     commands[i] = newCommand;
                     args[i] = newArg;
                     break;
-                case 3:
-                case 6:
-                case 7:
+                case COMMU_REQUEST_AREA_CHANGE:
+                case COMMU_REQUEST_TRANSFER:
+                case COMMU_REQUEST_AREA_CHANGE_SCENE:
                     switch (requestCode) {
-                        case 3:
-                            newCommand = 15;
+                        case COMMU_REQUEST_AREA_CHANGE:
+                            newCommand = COMMU_COMMAND_AREA_CHANGE;
                             break;
-                        case 6:
-                            newCommand = 20;
+                        case COMMU_REQUEST_TRANSFER:
+                            newCommand = COMMU_COMMAND_TRANSFER;
                             break;
-                        case 7:
-                            newCommand = 21;
+                        case COMMU_REQUEST_AREA_CHANGE_SCENE:
+                            newCommand = COMMU_COMMAND_AREA_CHANGE_SCENE;
                             break;
                     }
                     newArg = requestArgs[i];
@@ -532,12 +535,12 @@ void CCommuDataManager::UpdateCommands() {
                     args[i] = newArg;
                     SetPlayerCommand(i, newCommand, newArg);
                     break;
-                case 0:
+                case COMMU_REQUEST_NONE:
                 case 8:
                     break;
             }
-            if (requestCode != 0) {
-                SetRequest(0, 0);
+            if (requestCode != COMMU_REQUEST_NONE) {
+                SetRequest(COMMU_REQUEST_NONE, 0);
             }
         }
     }
@@ -547,14 +550,14 @@ void CCommuDataManager::UpdateCommands() {
     for (u8 i = 0; i < 4; i++) {
         memberMasks[i] = 1 << i;
         switch (groups[i]) {
-            case 1:
-            case 2: {
+            case COMMU_GROUP_FIELD_HOST:
+            case COMMU_GROUP_FIELD_MEMBER: {
                 u8 ownArg = args[i];
                 for (s32 j = 0; j < 4; j++) {
                     if (j != i) {
                         switch (groups[j]) {
-                            case 1:
-                            case 2:
+                            case COMMU_GROUP_FIELD_HOST:
+                            case COMMU_GROUP_FIELD_MEMBER:
                                 if (ownArg == (u8) args[j]) {
                                     memberMasks[i] |= (u8) (1 << j);
                                 }
@@ -564,24 +567,24 @@ void CCommuDataManager::UpdateCommands() {
                 }
                 break;
             }
-            case 3:
+            case COMMU_GROUP_CAPTURE_LEADER:
                 for (s32 j = 0; j < 4; j++) {
-                    if (i != j && groups[j] == 4 && i == (args[j] & 0xff)) {
+                    if (i != j && groups[j] == COMMU_GROUP_CAPTURE_MEMBER && i == (args[j] & 0xff)) {
                         memberMasks[i] |= (u8) (1 << j);
                     }
                 }
                 break;
-            case 4: {
+            case COMMU_GROUP_CAPTURE_MEMBER: {
                 for (s32 j = 0; j < 4; j++) {
                     if (i != j) {
                         BOOL isSameCapture = FALSE;
                         switch (groups[j]) {
-                            case 3:
+                            case COMMU_GROUP_CAPTURE_LEADER:
                                 if (j == (u8) args[i]) {
                                     isSameCapture = TRUE;
                                 }
                                 break;
-                            case 4:
+                            case COMMU_GROUP_CAPTURE_MEMBER:
                                 if ((u8) args[i] == (u8) args[j]) {
                                     isSameCapture = TRUE;
                                 }
@@ -599,32 +602,33 @@ void CCommuDataManager::UpdateCommands() {
     for (u8 i = 0; i < 4; i++) {
         command = commands[i];
         switch (GetCommandGroup(command)) {
-            case 1:
+            case COMMU_GROUP_FIELD_HOST:
                 if ((u8) ((1 << i) - 1) & memberMasks[i]) {
-                    commands[i] = 3;
-                    SetPlayerCommand(i, 3, args[i]);
+                    commands[i] = COMMU_COMMAND_FIELD_MEMBER;
+                    SetPlayerCommand(i, COMMU_COMMAND_FIELD_MEMBER, args[i]);
                 } else if (oldCommands[i] != 1) {
-                    commands[i] = 2;
-                    SetPlayerCommand(i, 2, args[i]);
+                    commands[i] = COMMU_COMMAND_FIELD_HOST;
+                    SetPlayerCommand(i, COMMU_COMMAND_FIELD_HOST, args[i]);
                 }
                 break;
-            case 2:
+            case COMMU_GROUP_FIELD_MEMBER:
                 if (!((u8) ((1 << i) - 1) & memberMasks[i])) {
-                    commands[i] = 2;
-                    SetPlayerCommand(i, 2, args[i]);
-                } else if (requests[i] == 1) {
-                    commands[i] = 3;
-                    SetPlayerCommand(i, 3, args[i]);
+                    commands[i] = COMMU_COMMAND_FIELD_HOST;
+                    SetPlayerCommand(i, COMMU_COMMAND_FIELD_HOST, args[i]);
+                } else if (requests[i] == COMMU_REQUEST_FIELD) {
+                    commands[i] = COMMU_COMMAND_FIELD_MEMBER;
+                    SetPlayerCommand(i, COMMU_COMMAND_FIELD_MEMBER, args[i]);
                 }
                 break;
-            case 3: {
+            case COMMU_GROUP_CAPTURE_LEADER: {
                 u8 memberMask;
                 target = args[i];
                 memberMask = memberMasks[i];
                 u8 joinedMask = 1 << i;
                 s32 j;
                 for (j = 0; j < 4; j++) {
-                    if (i != j && GetCommandGroup(oldCommands[j]) == 4 && i == (u8) oldArgs[j]) {
+                    if (i != j && GetCommandGroup(oldCommands[j]) == COMMU_GROUP_CAPTURE_MEMBER &&
+                        i == (u8) oldArgs[j]) {
                         joinedMask |= (u8) (1 << j);
                     }
                 }
@@ -633,10 +637,10 @@ void CCommuDataManager::UpdateCommands() {
                     u16 memberArg;
                     for (u8 k = 0; k < 4; k++) {
                         if (k == i) {
-                            memberCommand = 6;
+                            memberCommand = COMMU_COMMAND_LEADER_SETUP;
                             memberArg = PackBytePair(target, memberMask);
                         } else if (memberMask & (1 << k)) {
-                            memberCommand = 11;
+                            memberCommand = COMMU_COMMAND_MEMBER_SETUP;
                             memberArg = PackBytePair(i, memberMask);
                         } else {
                             continue;
@@ -646,53 +650,55 @@ void CCommuDataManager::UpdateCommands() {
                 } else {
                     u16 packedArg = PackBytePair(target, memberMask);
                     switch (command) {
-                        case 6:
-                            if (oldCommands[i] != 7) {
-                                SetPlayerCommand(i, 6, packedArg);
+                        case COMMU_COMMAND_LEADER_SETUP:
+                            if (oldCommands[i] != COMMU_COMMAND_LEADER_SETUP_DONE) {
+                                SetPlayerCommand(i, COMMU_COMMAND_LEADER_SETUP, packedArg);
                             } else {
                                 BOOL isSent = FALSE;
                                 for (u8 k = 0; k < 4; k++) {
                                     if (k != i && (memberMask & (1 << k)) &&
-                                        (oldCommands[k] != 12 || memberMask != (u8) (oldArgs[k] >> 8))) {
-                                        SetPlayerCommand(k, 11, (packedArg & 0xff00) | i);
+                                        (oldCommands[k] != COMMU_COMMAND_MEMBER_READY ||
+                                         memberMask != (u8) (oldArgs[k] >> 8))) {
+                                        SetPlayerCommand(k, COMMU_COMMAND_MEMBER_SETUP, (packedArg & 0xff00) | i);
                                         isSent = TRUE;
                                     }
                                 }
                                 if (!isSent) {
-                                    SetPlayerCommand(i, 8, packedArg);
+                                    SetPlayerCommand(i, COMMU_COMMAND_LEADER_START, packedArg);
                                 }
                             }
                             break;
-                        case 8:
-                            if (oldCommands[i] != 9) {
-                                SetPlayerCommand(i, 8, packedArg);
+                        case COMMU_COMMAND_LEADER_START:
+                            if (oldCommands[i] != COMMU_COMMAND_LEADER_STARTED) {
+                                SetPlayerCommand(i, COMMU_COMMAND_LEADER_START, packedArg);
                             } else {
                                 BOOL isSent = FALSE;
                                 for (u8 k = 0; k < 4; k++) {
-                                    if (k != i && (memberMask & (1 << k)) && oldCommands[k] != 10) {
-                                        SetPlayerCommand(k, 13, (packedArg & 0xff00) | i);
+                                    if (k != i && (memberMask & (1 << k)) &&
+                                        oldCommands[k] != COMMU_COMMAND_MEMBER_CAPTURE) {
+                                        SetPlayerCommand(k, COMMU_COMMAND_MEMBER_START, (packedArg & 0xff00) | i);
                                         isSent = TRUE;
                                     }
                                 }
                                 if (!isSent) {
-                                    SetPlayerCommand(i, 5, packedArg);
+                                    SetPlayerCommand(i, COMMU_COMMAND_LEADER_CAPTURE, packedArg);
                                 }
                             }
                             break;
-                        case 5:
-                            if (oldCommands[i] != 5) {
-                                SetPlayerCommand(i, 5, packedArg);
+                        case COMMU_COMMAND_LEADER_CAPTURE:
+                            if (oldCommands[i] != COMMU_COMMAND_LEADER_CAPTURE) {
+                                SetPlayerCommand(i, COMMU_COMMAND_LEADER_CAPTURE, packedArg);
                             }
                             break;
                     }
                 }
                 break;
             }
-            case 6:
-                SetPlayerCommand(i, 18, args[i]);
+            case COMMU_GROUP_WAITING:
+                SetPlayerCommand(i, COMMU_COMMAND_WAITING, args[i]);
                 break;
-            case 7:
-                SetPlayerCommand(i, 19, args[i]);
+            case COMMU_GROUP_SYNC:
+                SetPlayerCommand(i, COMMU_COMMAND_SYNC, args[i]);
                 break;
         }
     }
@@ -735,7 +741,7 @@ void SetRequest(u8 request, u16 arg) {
     if (gHasPostedRequest > 0) {
         gHasPostedRequest = 1;
     }
-    if (request != 0) {
+    if (request != COMMU_REQUEST_NONE) {
         gHasPostedRequest = 1;
     }
 }
@@ -868,25 +874,25 @@ void CCommuDataManager::ResetOwnStatus() {
     s32 aid = GetAid();
     struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
 
-    status->mKindAndTime = (status->mKindAndTime & -0xff000001) | 0x1000000;
+    status->mKindAndTime = (status->mKindAndTime & -0xff000001) | (COMMU_STATUS_NONE << 24);
     status->mArg = 0;
     ClearCommandLocks();
 }
 
 void CCommuDataManager::RequestCapture(s32 target) {
-    SetRequest(2, 0);
+    SetRequest(COMMU_REQUEST_CAPTURE, 0);
     GetAid();
     gCommuData.mRequestArg = target & 0xff;
 }
 
 void CCommuDataManager::RequestAreaChange(u16 area, s32 entrance) {
-    SetRequest(3, 0);
+    SetRequest(COMMU_REQUEST_AREA_CHANGE, 0);
     GetAid();
     gCommuData.mRequestArg = (entrance & 0xff) | (u16) ((u16) (area << 8) & 0xff00);
 }
 
 void CCommuDataManager::SendFieldSignal(s32 signal) {
-    if (GetPlayerCommandGroup(GetAid()) != 1) {
+    if (GetPlayerCommandGroup(GetAid()) != COMMU_GROUP_FIELD_HOST) {
         return;
     }
     SetStatusSignal(signal);
@@ -896,7 +902,7 @@ void CCommuDataManager::SetStatusSignal(s32 signal) {
     s32 aid = GetAid();
     struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
 
-    status->mKindAndTime = (status->mKindAndTime & -0xff000001) | 0x9000000;
+    status->mKindAndTime = (status->mKindAndTime & -0xff000001) | (COMMU_STATUS_SIGNAL << 24);
     status->mArg = signal;
     gCommuData.mSharedMasks.mLastSignal = signal;
 }
@@ -1156,17 +1162,20 @@ s32 CCommuDataManager::CheckGameOver() {
 
     for (aid = 0; aid < 4; aid++) {
         if (IsConnected(aid) != 0 && gCommuData.mPlayers[aid].mPlayerState.mGauge[0] == 0 &&
-            (GetPlayerMode(aid & 0xff) != 1 || GetPlayerStateKindTwin(aid) != 3)) {
+            (GetPlayerMode(aid & 0xff) != COMMU_MODE_FIELD || GetPlayerStateKindTwin(aid) != 3)) {
             break;
         }
     }
     if (aid < 4) {
         if (GetAid() == 0) {
-            gCommuData.mFailReason = gCommuData.mQuestState == 0 ? aid & 0xff : (aid + 5) & 0xff;
+            gCommuData.mFailReason = gCommuData.mQuestState == COMMU_QUEST_STATE_PLAYING
+                                         ? aid & 0xff
+                                         : (aid + COMMU_FAIL_FINAL_PLAYER_OUT) & 0xff;
         }
     } else if (GetTimeLeft() <= 0) {
         if (GetAid() == 0) {
-            gCommuData.mFailReason = gCommuData.mQuestState == 0 ? 4 : 9;
+            gCommuData.mFailReason =
+                gCommuData.mQuestState == COMMU_QUEST_STATE_PLAYING ? COMMU_FAIL_TIME_OVER : COMMU_FAIL_FINAL_TIME_OVER;
         }
     } else {
         return 0;
@@ -1189,11 +1198,11 @@ s32 CCommuDataManager::GetCaptureTarget(s32 aid) {
             return -1;
         }
         switch (GetPlayerCommandGroup(aid & 0xff)) {
-            case 3:
+            case COMMU_GROUP_CAPTURE_LEADER:
                 return GetPlayerCommandTwin(aid)->mArg & 0xff;
-            case 4:
+            case COMMU_GROUP_CAPTURE_MEMBER:
                 leader = GetPlayerCommandTwin(aid)->mArg & 0xff;
-                if (GetPlayerCommandGroup(leader) == 3) {
+                if (GetPlayerCommandGroup(leader) == COMMU_GROUP_CAPTURE_LEADER) {
                     return GetPlayerCommandTwin(leader)->mArg & 0xff;
                 }
                 break;

@@ -47,7 +47,7 @@ void CWaterContext::Init() {
     mPlayer.Init(0, 0);
     newGauge = new CPlayerGauge();
     mPlayerGauge = newGauge;
-    mPlayerGauge->Init(1, &mActorDataManage, 0);
+    mPlayerGauge->Init(PLAYER_GAUGE_KIND_CAPTURE, &mActorDataManage, 0);
     mPlayerGauge->StartLoad();
     gauge = mPlayerGauge;
     gaugeMax = mPlayer.mGaugeMax;

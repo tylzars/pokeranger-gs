@@ -29,6 +29,10 @@ public:
     PartyList();
     ~PartyList();
 };
+// PokemonDetail.mLoadStep
+#define POKEMON_DETAIL_STEP_WAIT_MENU 0
+#define POKEMON_DETAIL_STEP_WAIT_FILES 1
+#define POKEMON_DETAIL_STEP_LOADED 2
 
 class PokemonDetail {
 public:

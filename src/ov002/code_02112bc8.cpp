@@ -87,8 +87,8 @@ void CCommuTextPrimitive::Init() {
     random = gRandContext.mMultiplier * gRandContext.mValue + gRandContext.mIncrement;
     gRandContext.mValue = random;
     mMaterial.mPolygonId = (u16) ((random >> 0x10) * 0x8 >> 0x10) + 0x30;
-    mMaterial.mRepeatMode = 0;
-    mMaterial.mFlipMode = 0;
+    mMaterial.mRepeatMode = G3_TEX_REPEAT_NONE;
+    mMaterial.mFlipMode = G3_TEX_FLIP_NONE;
     mMaterial.mPaletteIndex = 0;
     mMaterial.mAlpha = mAlpha;
     mMaterial.mPolygonFlags = 0;

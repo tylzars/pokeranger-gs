@@ -28,6 +28,8 @@ struct ActorAnim;
 
 class IDrawableListener;
 
+// HeightMotion.mFlags, set while a motion runs; the low bits hold its kind
+#define HEIGHT_MOTION_ACTIVE 0x80000000
 class CCaptureActorDataManage;
 // Height an actor is drawn at, driven by a jump, an even change, an accelerated change or an ease.
 class HeightMotion {
@@ -42,7 +44,7 @@ public:
     void ReverseJump();
 
     BOOL IsActive() {
-        return (mFlags & 0x80000000) != 0;
+        return (mFlags & HEIGHT_MOTION_ACTIVE) != 0;
     }
 
     /* 00 */ u32 mFlags;

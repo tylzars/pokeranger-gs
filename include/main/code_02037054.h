@@ -129,6 +129,23 @@ struct MassEmitterParticle {
     /* 7c */ s16 mAreaWidth;
     /* 7e */ s16 mAreaHeight;
 };
+// CEnvEffMassEmitter.mKind, also MassEmitterSetup.mKind
+#define EMITTER_KIND_ORBIT 1
+#define EMITTER_KIND_SPINNING 2
+#define EMITTER_KIND_ORBIT_CHANGING_SCALE 3
+#define EMITTER_KIND_AREA 4
+#define EMITTER_KIND_POINTS 5
+#define EMITTER_KIND_CONVERGE 6
+#define EMITTER_KIND_BURST 7
+#define EMITTER_KIND_FLASHING_ORBIT_19 8
+#define EMITTER_KIND_CONVERGE_13 0xa
+#define EMITTER_KIND_CONVERGE_14 0xb
+#define EMITTER_KIND_FLASHING_ORBIT_15 0xc
+#define EMITTER_KIND_RADIAL_AIM_UP 0xd
+#define EMITTER_KIND_RADIAL_AIM_64 0xe
+#define EMITTER_KIND_RADIAL_AIM_64_TWIN 0xf
+#define EMITTER_KIND_RADIAL_AIM_32 0x10
+#define EMITTER_KIND_CONVERGE_TWIN 0x84
 
 class CEnvEffMassEmitter : public CEnvEffMassPrimBase {
 public:

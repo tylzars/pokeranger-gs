@@ -105,7 +105,7 @@ void BonusPointsDisplay::Update(s32 frames) {
         default:
             return;
         case BONUS_POINTS_STATE_DROP:
-            isDropping = (mBackActor.mHeightMotion.mFlags & 0x80000000) != 0;
+            isDropping = (mBackActor.mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0;
             if (isDropping != FALSE) {
                 return;
             }
@@ -113,7 +113,7 @@ void BonusPointsDisplay::Update(s32 frames) {
             mBackActor.mHeightMotion.StartJump(0x4000, 4, 0);
             break;
         case BONUS_POINTS_STATE_BOUNCE:
-            isBouncing = (mBackActor.mHeightMotion.mFlags & 0x80000000) != 0;
+            isBouncing = (mBackActor.mHeightMotion.mFlags & HEIGHT_MOTION_ACTIVE) != 0;
             if (isBouncing != FALSE) {
                 return;
             }

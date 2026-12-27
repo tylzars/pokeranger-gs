@@ -42,6 +42,7 @@
 #include "main/code_020218b4.h"
 #include "main/scene_ids.h"
 #include "ov011/code_020d00c0_ov011.h"
+#include "registers.h"
 
 CSubMap002Scene::CSubMap002Scene() {
     gSoundManager.ResetToMenuGroup();
@@ -74,7 +75,7 @@ void CSubMap002Scene::InitGraphics() {
     bgControl.SetBg(0);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 0;
     bgParams.mCharBase = 3;
     bgParams.mColorMode = 0;
@@ -82,7 +83,7 @@ void CSubMap002Scene::InitGraphics() {
     bgControl.SetBg(1);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 1;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -90,7 +91,7 @@ void CSubMap002Scene::InitGraphics() {
     bgControl.SetBg(2);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 2;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -98,7 +99,7 @@ void CSubMap002Scene::InitGraphics() {
     bgControl.SetBg(3);
     bgParams.SetDefaults();
     bgParams.mKind = BG_KIND_TEXT;
-    bgParams.mSizeCode = 2;
+    bgParams.mSizeCode = BG_SIZE_256X256;
     bgParams.mScreenBase = 3;
     bgParams.mCharBase = 1;
     bgParams.mColorMode = 0;
@@ -273,7 +274,7 @@ s32 CSubMap002Scene::Update() {
             mState = SUB_MAP_SCENE_STATE_FADE_OUT;
             return -2;
         }
-        if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
+        if ((u16) (gKeyInput.GetPadKey()->mPressed & PAD_KEY_B) != 0) {
             sound->StartSeqArc(SE_MEN_CLOSE_01);
             mMenuManager.SetButtonAnimation(0, 0xb, 1);
             gScreenFaders.StartFadeOut(0, 0x1e, 1);

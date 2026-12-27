@@ -43,9 +43,9 @@ void MessageBanner::UpdateDefaultKind() {
     }
     state = mState;
     switch (state) {
-        case 0:
+        case BANNER_STATE_IDLE:
             break;
-        case 1:
+        case BANNER_STATE_MOVE_IN_Y:
             mStateFrames = mStateFrames + 1;
             mCellPositions[2].mY = mCellPositions[2].mY + 0x4000;
             mCellPositions[3].mY = mCellPositions[3].mY - 0x4000;
@@ -54,9 +54,9 @@ void MessageBanner::UpdateDefaultKind() {
                 return;
             }
             mStateFrames = 0;
-            mState = 2;
+            mState = BANNER_STATE_MOVE_IN_X;
             return;
-        case 2:
+        case BANNER_STATE_MOVE_IN_X:
             mStateFrames = mStateFrames + 1;
             mCellPositions[0].mX = mCellPositions[0].mX - 0x20000;
             mCellPositions[1].mX = mCellPositions[1].mX + 0x20000;
@@ -65,20 +65,20 @@ void MessageBanner::UpdateDefaultKind() {
                 return;
             }
             mStateFrames = 0;
-            mState = 3;
+            mState = BANNER_STATE_HOLD;
             mStatus = BANNER_STATUS_SHOWN;
             return;
-        case 3:
+        case BANNER_STATE_HOLD:
             waitFrames = mStateFrames + 1;
             mStateFrames = waitFrames;
             if (waitFrames < 0xd2) {
                 return;
             }
             mStateFrames = 0;
-            mState = 4;
+            mState = BANNER_STATE_MOVE_OUT_X;
             mStatus = BANNER_STATUS_LEAVING;
             return;
-        case 4:
+        case BANNER_STATE_MOVE_OUT_X:
             mStateFrames = mStateFrames + 1;
             mCellPositions[0].mX = mCellPositions[0].mX - 0x20000;
             mCellPositions[1].mX = mCellPositions[1].mX + 0x20000;
@@ -87,9 +87,9 @@ void MessageBanner::UpdateDefaultKind() {
                 return;
             }
             mStateFrames = 0;
-            mState = 5;
+            mState = BANNER_STATE_MOVE_OUT_Y;
             return;
-        case 5:
+        case BANNER_STATE_MOVE_OUT_Y:
             raiseFrames = mStateFrames;
             if (raiseFrames < 0xa) {
                 mStateFrames = raiseFrames + 1;
@@ -101,10 +101,10 @@ void MessageBanner::UpdateDefaultKind() {
                 return;
             }
             mStateFrames = 0;
-            mState = 6;
+            mState = BANNER_STATE_WAIT_SOUND;
             mStatus = BANNER_STATUS_DONE;
             return;
-        case 6:
+        case BANNER_STATE_WAIT_SOUND:
             isPlaying = gSoundManager.IsSeqPlaying(SEQ_FAN_MISSION_START);
             if (isPlaying != FALSE) {
                 return;
@@ -114,7 +114,7 @@ void MessageBanner::UpdateDefaultKind() {
             if (holdFrames < 0x28) {
                 return;
             }
-            mState = 0;
+            mState = BANNER_STATE_IDLE;
             mStateFrames = 0;
             mStatus = BANNER_STATUS_DONE;
             return;

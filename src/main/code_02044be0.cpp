@@ -2,6 +2,7 @@
 #include "main/code_0201cfa4.h"
 #include "main/code_02001000.h"
 #include "code_0208d024.h"
+#include "registers.h"
 
 CCommuMenu::CCommuMenu() : mSelectedIndex(0), mItemCount(0), mUnused2DC(0), mIsEnabled(TRUE), mUnused544(1) {}
 
@@ -19,17 +20,17 @@ s32 CCommuMenu::AdvanceChoice() {
 
     if (mIsEnabled != 0 && &mItems[0] != NULL && mItemCount > 0) {
         padKey = gKeyInput.GetPadKey();
-        if ((u16) (padKey->mPressed & 4) != 0) {
+        if ((u16) (padKey->mPressed & PAD_KEY_SELECT) != 0) {
             return -3;
         }
-        if ((u16) (padKey->mRepeat & 0x40) != 0) {
+        if ((u16) (padKey->mRepeat & PAD_KEY_DIRECTION_UP) != 0) {
             upIndex = mSelectedIndex - 1;
             mSelectedIndex = upIndex;
             if (upIndex < 0) {
                 mSelectedIndex = mItemCount - 1;
             }
         }
-        if ((u16) (padKey->mRepeat & 0x80) != 0) {
+        if ((u16) (padKey->mRepeat & PAD_KEY_DIRECTION_DOWN) != 0) {
             downIndex = mSelectedIndex + 1;
             mSelectedIndex = downIndex;
             if (downIndex >= mItemCount) {
@@ -37,11 +38,11 @@ s32 CCommuMenu::AdvanceChoice() {
             }
         }
         pressed = padKey->mPressed;
-        if ((u16) (pressed & 1) != 0) {
+        if ((u16) (pressed & PAD_KEY_A) != 0) {
             mResult = mItems[mSelectedIndex].mValue;
             return mItems[mSelectedIndex].mValue;
         }
-        if ((u16) (pressed & 2) != 0) {
+        if ((u16) (pressed & PAD_KEY_B) != 0) {
             mResult = -1;
             return -1;
         }

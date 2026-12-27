@@ -48,11 +48,14 @@
 #define SCRIPT_OP_PUSH_RESULT 18
 #define SCRIPT_OP_PUSH_DATA_ADDRESS 19
 #define SCRIPT_OP_MATH 20
+#define SCRIPT_OP_FLOAT 21
 #define SCRIPT_OP_COMPARE 22
+#define SCRIPT_OP_FLOAT_TWIN 23
 #define SCRIPT_OP_SHIFT 24
 #define SCRIPT_OP_PUSH_CODE_ADDRESS 25
 #define SCRIPT_OP_LOAD_MEMORY 26
 #define SCRIPT_OP_STORE_MEMORY 27
+#define SCRIPT_OP_FLOAT_OTHER_TWIN 28
 // mModifier of SCRIPT_OP_CONTROL
 #define SCRIPT_CONTROL_WAIT 0
 #define SCRIPT_CONTROL_HALT 1
@@ -446,7 +449,7 @@ s32 ScriptRunner::ExecInstructions(s32 count) {
                         break;
                 }
                 break;
-            case 21:
+            case SCRIPT_OP_FLOAT:
                 ReportError("fsc:float operator not imprement\n");
                 break;
             case SCRIPT_OP_COMPARE:
@@ -484,7 +487,7 @@ s32 ScriptRunner::ExecInstructions(s32 count) {
                     }
                 }
                 break;
-            case 23:
+            case SCRIPT_OP_FLOAT_TWIN:
                 ReportError("fsc:float operator not imprement\n");
                 break;
             case SCRIPT_OP_SHIFT:
@@ -507,7 +510,7 @@ s32 ScriptRunner::ExecInstructions(s32 count) {
                     }
                 }
                 break;
-            case 28:
+            case SCRIPT_OP_FLOAT_OTHER_TWIN:
                 ReportError("fsc:float operator not imprement\n");
                 break;
             default:

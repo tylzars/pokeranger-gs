@@ -79,8 +79,8 @@ void CCommuFieldAreaChangeState::Proc(CFieldContext *context, s32 frameStep) {
             }
             break;
         case COMMU_AREA_CHANGE_STATE_REQUEST:
-            if (gCommuDataManager->GetPlayerMode(aid) != 7) {
-                SetRequest(7, 0);
+            if (gCommuDataManager->GetPlayerMode(aid) != COMMU_MODE_AREA_CHANGE_SCENE) {
+                SetRequest(COMMU_REQUEST_AREA_CHANGE_SCENE, 0);
                 SetRequestArg(1);
                 break;
             }
