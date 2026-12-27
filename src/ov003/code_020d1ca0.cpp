@@ -299,16 +299,16 @@ void CCaptureContext::StorePokemonInfo() {
     }
 }
 
-static inline struct UnkU16x4 *LoadGraphics_inline(s32 captureData) {
-    return (struct UnkU16x4 *) (captureData + 0x13c);
+static inline struct CaptureSetup *GetCaptureSetup(s32 captureData) {
+    return (struct CaptureSetup *) (captureData + 0x13c);
 }
 
 void CCaptureContext::LoadGraphics() {
-    struct UnkU16x4 *setup = LoadGraphics_inline((s32) &gCaptureData);
+    struct CaptureSetup *setup = GetCaptureSetup((s32) &gCaptureData);
 
     gPlayerGauge->StartLoad();
     gPlayerGauge->SetPosition(0, 0);
-    if (setup->mUnk_06 & 2) {
+    if (setup->mFlags & 2) {
         gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     }
     {
@@ -324,11 +324,11 @@ void CCaptureContext::LoadGraphics() {
     {
         CCaptureBG *background = (CCaptureBG *) &gCaptureBG;
 
-        background->LoadByIndex(setup->mUnk_02);
+        background->LoadByIndex(setup->mCaptureBgIndex);
         background->mUnk_04 = -0x200;
     }
-    if (setup->mUnk_04 != 0) {
-        gEnvEffectManage.LoadWeatherEffects(setup->mUnk_04, 0x100);
+    if (setup->mWeather != 0) {
+        gEnvEffectManage.LoadWeatherEffects(setup->mWeather, 0x100);
     } else {
         gEnvEffectManage.LoadWeatherEffects(4, 0x100);
         gEnvEffectManage.mIsFadeOutRequested = 1;

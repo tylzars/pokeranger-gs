@@ -1,0 +1,26 @@
+#pragma once
+
+#include "types.h"
+#include "unk_plain_types.h"
+
+// State of one capture pokemon as the leader sends it to the other players
+struct CapturePokemonRecord {
+    /* 00 */ s16 mDamage;
+    /* 02 */ u16 mPoints;
+    /* 04 */ u16 mGuardPoints;
+    /* 06 */ u8 mCommand;
+    /* 07 */ u8 mHitFlags;
+    /* 08 */ u8 mStatusBits;
+    /* 09 */ u8 mComboCount;
+    /* 0a */ u8 mUnk_0a;
+    /* 0b */ u8 mSerialBits;
+    /* 0c */ union CaptureCommandArgs mArgs;
+};
+
+// Start of the capture snapshot of the leader, sent to the other players
+struct CaptureParentInfo {
+    /* 00 */ s32 mPlayerCount;
+    /* 04 */ s32 mUnk_04[6];
+    /* 1c */ s32 mPokemonCount;
+    /* 20 */ s32 mUnk_20[3];
+};

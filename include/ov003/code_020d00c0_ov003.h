@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "unk_plain_types.h"
+#include "capture_records.h"
 #include "main/code_02008470.h"
 #include "main/code_0204123c.h"
 #include "main/code_02041f08.h"
@@ -63,19 +64,6 @@ struct CapturePlayerRecord {
     /* 2 */ u8 mSerialBits;
     /* 3 */ u8 mAssistSerialBits;
     /* 4 */ union CaptureCommandArgs mArgs;
-};
-
-struct CapturePokemonRecord {
-    /* 00 */ s16 mDamage;
-    /* 02 */ u16 mPoints;
-    /* 04 */ u16 mGuardPoints;
-    /* 06 */ u8 mCommand;
-    /* 07 */ u8 mHitFlags;
-    /* 08 */ u8 mStatusBits;
-    /* 09 */ u8 mComboCount;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mSerialBits;
-    /* 0c */ union CaptureCommandArgs mArgs;
 };
 
 class CCaptureCommandManageData {

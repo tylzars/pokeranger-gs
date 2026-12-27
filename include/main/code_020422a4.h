@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "capture_records.h"
 #include "code_02085554.h"
 
 struct CommuPacketHeader {
@@ -58,19 +59,6 @@ struct CommuCaptureMemberData {
     /* 13 */ u8 mUnk_13;
 };
 
-struct Unk020422a4F {
-    /* 00 */ s16 mDamage;
-    /* 02 */ u16 mPoints;
-    /* 04 */ u16 mGuardPoints;
-    /* 06 */ u8 mCommand;
-    /* 07 */ u8 mHitFlags;
-    /* 08 */ u8 mStatusBits;
-    /* 09 */ u8 mComboCount;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mSerialBits;
-    /* 0c */ u16 mArgs[4];
-};
-
 struct CommuChunkData {
     /* 00 */ s32 mWords[12];
 };
@@ -105,7 +93,7 @@ struct CommuFieldPayload {
 struct CommuCapturePayload {
     /* 00 */ struct CommuCaptureHeader mHeader;
     /* 08 */ struct CommuCaptureMemberData mMemberData;
-    /* 1c */ struct Unk020422a4F mPokemonRecord;
+    /* 1c */ struct CapturePokemonRecord mPokemonRecord;
 };
 
 struct CommuCaptureLeaderData {
@@ -221,10 +209,6 @@ struct CommuCapturePlayer {
     };
 };
 
-struct Unk020b94e4 {
-    /* 00 */ u8 mData[0x2c];
-};
-
 struct CommuPlayerPartner {
     /* 0 */ u16 mPartnerState;
     /* 2 */ u8 mMultiPlayLevel;
@@ -282,7 +266,7 @@ struct CommuData {
     /* 0c7c */ u8 mActorStates[0xc];
     /* 0c88 */ u8 mUnk_c88[0x30];
     /* 0cb8 */ struct CommuCapturePlayer mCapturePlayers[4];
-    /* 0d98 */ struct Unk020b94e4 mParentInfos[4];
+    /* 0d98 */ struct CaptureParentInfo mParentInfos[4];
     /* 0e48 */ u8 pad_0e48[0x30];
     /* 0e78 */ struct CommuChunk mChunks[4];
     /* 0f58 */ struct CommuAreaObject mAreaObjects[8];

@@ -27,13 +27,6 @@ struct CaptureTouchData {
     /* 4 */ u8 mPoints[1];
 };
 
-struct CaptureParentInfo {
-    /* 00 */ s32 mPlayerCount;
-    /* 04 */ s32 mUnk_04[6];
-    /* 1c */ s32 mPokemonCount;
-    /* 20 */ s32 mUnk_20[3];
-};
-
 class CCommuWirelessScene : public CCommuScene {
 public:
     CCommuWirelessScene();
