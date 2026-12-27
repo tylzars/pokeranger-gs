@@ -98,7 +98,7 @@ void CDownloadMissionEndScene::ReleaseResource() {
 }
 
 static inline struct Unk020bd320A *func_ov032_020d0d84_inline() {
-    return (struct Unk020bd320A *) ((s32 *) data_020bd32c.mUnk_00 + data_020bd32c.mUnk_04);
+    return data_020bd32c.func_0205c3a4_inline();
 }
 
 s32 CDownloadMissionEndScene::func_v2() {

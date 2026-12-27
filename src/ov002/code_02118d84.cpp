@@ -2204,15 +2204,15 @@ s32 func_ov002_0211bb14(s32 *a0) {
     data_ov002_0212981c.func_ov002_020eb058(0, v5);
     if ((v2 & 1) != 0) {
         v7->mUnk_3a0 &= ~1;
-        ((u32 *) data_020bd32c.mUnk_00)[data_020bd32c.mUnk_04] &= ~512;
+        data_020bd32c.func_0205c3a4_inline()->mUnk_00_9 = 0;
     }
     if ((v2 & 4) != 0) {
         v7->mUnk_3a0 &= ~2;
-        ((u32 *) data_020bd32c.mUnk_00)[data_020bd32c.mUnk_04] &= ~32768;
+        data_020bd32c.func_0205c3a4_inline()->mUnk_00_15 = 0;
     }
     if ((v2 & 2) != 0) {
         v7->mUnk_3a0 &= ~4;
-        ((u32 *) data_020bd32c.mUnk_00)[data_020bd32c.mUnk_04] &= ~65536;
+        data_020bd32c.func_0205c3a4_inline()->mUnk_00_16 = 0;
     }
     return 0;
 }

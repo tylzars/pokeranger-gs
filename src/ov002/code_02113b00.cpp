@@ -115,7 +115,7 @@ void CCommuWaitingRoom::InitGraphics() {
     data_020b61b0.func_020225a0(0);
     data_020b61b0.func_020225a0(1);
     v1 = data_020b99f8;
-    v1->func_02044610(v1->func_v29(), (void *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4));
+    v1->func_02044610(v1->func_v29(), data_020bd32c.func_0205c3a4_inline()->mUnk_04);
     data_020b874c.mUnk_1020 = -1;
 }
 

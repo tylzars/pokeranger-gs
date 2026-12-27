@@ -274,8 +274,8 @@ void Unkov028_020db9d8::func_ov028_020dbf40(char *a1) {
     s32 v1;
     s32 v2;
 
-    v1 = ((Unkov026_020df464 *) ((s32 *) data_020bd32c.mUnk_00 + data_020bd32c.mUnk_04))->mUnk_18c8;
-    v2 = ((Unkov026_020df464 *) ((s32 *) data_020bd32c.mUnk_00 + data_020bd32c.mUnk_04))->mUnk_18cc[0].mUnk_00;
+    v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_18c8;
+    v2 = data_020bd32c.func_0205c3a4_inline()->mUnk_18cc;
     if (v1 > 0x3e7) {
         v1 = 0x3e7;
         v2 = 0x3b;

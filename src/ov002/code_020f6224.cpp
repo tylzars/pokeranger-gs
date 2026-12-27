@@ -207,8 +207,8 @@ void CFieldActor::func_v2(s32 a1) {
     v6 = data_ov002_021260e0;
     switch (mUnk_7e0) {
         case 1:
-            if ((mUnk_134.mUnk_00 > 0 && func_v11()->mUnk_00 - *(s32 *) ((u8 *) this + 0x7e4) >= 0x60000) ||
-                (mUnk_134.mUnk_00 < 0 && *(s32 *) ((u8 *) this + 0x7e4) - func_v11()->mUnk_00 >= 0x60000)) {
+            if ((mUnk_134.mUnk_00 > 0 && func_v11()->mUnk_00 - mUnk_7e4.mUnk_00 >= 0x60000) ||
+                (mUnk_134.mUnk_00 < 0 && mUnk_7e4.mUnk_00 - func_v11()->mUnk_00 >= 0x60000)) {
                 mUnk_f0.func_02013d90(0x40000, 0x20, 0x40000);
                 func_v23();
                 mUnk_7e0 = 2;
@@ -255,7 +255,7 @@ void CFieldActor::func_v2(s32 a1) {
             func_v5(1, 0);
         }
     }
-    if (func_v2_inline2(*(s32 *) ((u8 *) this + 0x58c), -1)) {
+    if (func_v2_inline2(mUnk_1d8.mUnk_3b4, -1)) {
         v7 = mUnk_20.func_020126e4(0);
         if (v7) {
             mUnk_1d8.func_0204f2c4(v7->mUnk_00 << 4, 0, (v7->mUnk_04 - v7->mUnk_02) << 4);
@@ -265,12 +265,12 @@ void CFieldActor::func_v2(s32 a1) {
         mUnk_1d8.func_v0(a1);
     }
     if (mUnk_5e0.mUnk_04_0) {
-        Unk020031acB v4 = func_v2_inline(*func_v11(), *(Unk020031ac *) ((u8 *) this + 0x44));
+        Unk020031acB v4 = func_v2_inline(*func_v11(), mUnk_20.mUnk_24);
         func_v2_inline5(&mUnk_5e0, v4, mUnk_7cc);
         mUnk_5e0.func_v2(a1);
     }
     if (func_ov002_020e9be0_inline(1) && func_v24()) {
-        s32 k = *(s32 *) ((u8 *) this + 0xa8);
+        s32 k = mUnk_20.mUnk_88;
         v9 = (k >> 12) % func_v25();
         if (mUnk_7b9 != 0 && v9 == 0) {
             func_ov002_020f7a40(1, 1);
@@ -279,7 +279,7 @@ void CFieldActor::func_v2(s32 a1) {
     } else {
         mUnk_7b9 = -1;
     }
-    if (func_v2_inline3(*(u32 *) ((u8 *) this + 0x184), 1)) {
+    if (func_v2_inline3(mUnk_148.mUnk_3c, 1)) {
         if (mUnk_7d8 > 0 && mUnk_7d6 >= mUnk_7d8) {
             mUnk_148.func_02011558();
             mUnk_7d8 = -1;
@@ -294,7 +294,7 @@ void CFieldActor::func_v2(s32 a1) {
             r = ((0x1f - r) * k + (r << 5)) / 32;
             g = ((0x1f - g) * k + (g << 5)) / 32;
             b = ((0x1f - b) * k + (b << 5)) / 32;
-            *(u16 *) ((u8 *) this + 0x182) = r | (g << 5) | (b << 10);
+            mUnk_148.mUnk_3a = r | (g << 5) | (b << 10);
         }
     }
     v9 = func_02003234(0x20);

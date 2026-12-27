@@ -827,7 +827,7 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
             } while (i < mUnk_23a0);
         }
     }
-    CopyStringUpToSize((char *) ((s32) data_020bd32c.mUnk_00 + (data_020bd32c.mUnk_04 << 2) + 4), sp4,
+    CopyStringUpToSize(data_020bd32c.func_0205c3a4_inline()->mUnk_04, sp4,
                        0x1f);
 }
 
