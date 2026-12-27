@@ -160,7 +160,7 @@ void CCapturePichuSupportBigIcon::Update(s32 frames) {
             }
             break;
         case 7:
-            if (mAnimPlayer.func_ov003_020efebc_inline() == 1) {
+            if (mAnimPlayer.UpdateAction_inline() == 1) {
                 centerPos.mX = 0x80000;
                 centerPos.mY = 0x60000;
                 mMover.StartMoveByFrames(&centerPos, 0x2d);

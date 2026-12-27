@@ -43,7 +43,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
             }
             break;
         case CAPTURE_PARTY_ASSIST_ACT_APPEAR:
-            if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.func_ov003_020efebc_inline()) {
+            if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.UpdateAction_inline()) {
                 mActStep = CAPTURE_PARTY_ASSIST_ACT_ATTACK;
                 if (mActor.HasAnim(0x10)) {
                     mActor.SetAnim(0x10, 1);
@@ -62,7 +62,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                 if (mTimer != 0) {
                     mTimer--;
                 } else if (mSkill->mIsRunning == FALSE) {
-                    if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.func_ov003_020efebc_inline()) {
+                    if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.UpdateAction_inline()) {
                         if (mActor.mAnimId == 0x10 && mActor.HasAnim(0x20)) {
                             mActor.SetAnim(0x20, 1);
                         } else {
@@ -74,7 +74,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                 if (mSkill->mIsRunning == FALSE) {
                     BOOL isDone = TRUE;
                     if (mShowsEntryActor == FALSE) {
-                        if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.func_ov003_020efebc_inline()) {
+                        if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.UpdateAction_inline()) {
                             if (mActor.mAnimId == 0x10 && mActor.HasAnim(0x20)) {
                                 mActor.SetAnim(0x20, 1);
                                 isDone = FALSE;
@@ -89,8 +89,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                 } else if (mShowsEntryActor == FALSE) {
                     switch (mActor.mAnimId) {
                         case 0x10:
-                            if (mActor.mAnimPlayer.mLooped != FALSE ||
-                                mActor.mAnimPlayer.func_ov003_020efebc_inline()) {
+                            if (mActor.mAnimPlayer.mLooped != FALSE || mActor.mAnimPlayer.UpdateAction_inline()) {
                                 if (!mActor.HasAnim(0x20)) {
                                     mShowsEntryActor = TRUE;
                                 } else {
@@ -99,7 +98,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
                             }
                             break;
                         case 0x20:
-                            if (mActor.mAnimPlayer.func_ov003_020efebc_inline()) {
+                            if (mActor.mAnimPlayer.UpdateAction_inline()) {
                                 mShowsEntryActor = TRUE;
                             }
                             break;

@@ -8,20 +8,20 @@
 #include "ov003/code_020ec980.h"
 
 struct CG2DCell;
-struct Unkov003_020edb3cZ;
-struct Unkov003_0211b6c0;
+struct EffectivenessFactors;
+struct EffectivenessRow;
 
-struct Unkov003_020edb3cZ {
-    /* 0 */ s32 mUnk_00[4];
+struct EffectivenessFactors {
+    /* 0 */ s32 mFactors[4];
 };
 
-struct Unkov003_0211b6c0 {
-    /* 0 */ s32 mUnk_00[18];
+struct EffectivenessRow {
+    /* 0 */ s32 mLevels[18];
 };
 
-extern struct Unkov003_0211b6c0 data_ov003_0211b6c0[];
+extern struct EffectivenessRow gEffectivenessTable[];
 
-void func_ov003_020ed964(void);
-s32 func_ov003_020edb24(s32 a0, s32 a1);
-s32 func_ov003_020edb3c(s32 a0, s32 a1);
-s32 func_ov003_020edb7c(s32 a0, s32 a1, s32 a2);
+void NopPartyAssistMenu(void);
+s32 GetEffectivenessLevel(s32 assistKind, s32 rateIndex);
+s32 GetEffectivenessFactor(s32 assistKind, s32 rateIndex);
+s32 ApplyEffectiveness(s32 value, s32 assistKind, s32 rateIndex);

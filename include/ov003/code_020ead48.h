@@ -3,5 +3,5 @@
 #include "types.h"
 
 struct CapturePartyAssist;
-struct Unkov003_020eb7c4;
+struct CapturePartyAssistManage;
 class CActor;

@@ -991,7 +991,7 @@ void CCaptureContext::SpawnInfoPokemon(CaptureParentPokemon *infoPokemon, CCaptu
     if (pokemon->mUnk_1ea != 0) {
         return;
     }
-    pokemon->func_ov003_020f1a0c();
+    pokemon->StartCapture();
 }
 
 void CCaptureContext::InitResultBG() {

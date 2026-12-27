@@ -23,7 +23,7 @@ struct CellAnimPlayer {
     s32 GetDirectionValue(u32 a1, s16 *a2);
     UnkS16x3 *GetPoint(s32 a1);
 
-    BOOL func_ov003_020efebc_inline() {
+    BOOL UpdateAction_inline() {
         return mCommandPos == 0;
     }
 

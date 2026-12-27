@@ -212,7 +212,7 @@ void CFieldChargeState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 7;
             break;
         case 7:
-            if (!mActor->mAnimPlayer.func_ov003_020efebc_inline()) {
+            if (!mActor->mAnimPlayer.UpdateAction_inline()) {
                 if (mActor->mAnimPlayer.mLoops == FALSE) {
                     return;
                 }

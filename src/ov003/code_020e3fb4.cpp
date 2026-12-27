@@ -152,7 +152,7 @@ BOOL CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *command) {
                     if (statusKind != 0) {
                         statusBits = 1 << (statusKind - 1);
                     }
-                    ratedDamage = func_ov003_020edb7c(power, assistKind, pokemon->mUnk_24c->mAssistRateIndex);
+                    ratedDamage = ApplyEffectiveness(power, assistKind, pokemon->mUnk_24c->mAssistRateIndex);
                     if (pokemon->mUnk_21b == 1) {
                         statusBits = 0;
                         ratedDamage = ratedDamage / 0xa;

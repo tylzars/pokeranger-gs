@@ -21,7 +21,7 @@ public:
     virtual s32 func_v22(Unkov003_020e16d0V *a1);
     virtual s32 func_v23(class Vec2 *a1);
     virtual s32 func_v24(void *a1, s32 a2);
-    virtual s32 func_v25(struct Vec2 *a1, struct Unkov003_020eb170D *a2, s32 a3);
+    virtual s32 func_v25(struct Vec2 *a1, struct HitSegment *a2, s32 a3);
 
     void func_ov003_020f8dd4(s32 a1, s32 a2);
 

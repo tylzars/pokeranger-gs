@@ -3869,7 +3869,7 @@ void EnvEffectManage::UpdateActorEmitter(s32 recordIndex) {
             }
         }
     }
-    if (p->mAnimPlayer.func_ov003_020efebc_inline() == 1) {
+    if (p->mAnimPlayer.UpdateAction_inline() == 1) {
         RemoveActorEmitter(q->mActor);
     }
 }

@@ -21,7 +21,7 @@ s32 CCapturePlayer::WritePlayerRecord() {
     s32 lineBits;
     CapturePlayerRecord *record;
     s32 serialByte;
-    struct Unkov003_020eb7c4 *assistManage;
+    struct CapturePartyAssistManage *assistManage;
     s32 result;
 
     commands = gCaptureCommandManage;
@@ -53,7 +53,7 @@ s32 CCapturePlayer::WritePlayerRecord() {
     record->mSerialBits = (serialByte & 0xff) | (mLineSerial << 3);
     record->mDeltaStateBits = record->mDeltaStateBits & ~0x20;
     assistManage = mAssistManage;
-    if (assistManage != NULL && assistManage->func_ov003_020ec94c() == 2) {
+    if (assistManage != NULL && assistManage->GetAssistMotion() == ASSIST_MOTION_LEAVING) {
         record->mDeltaStateBits = record->mDeltaStateBits | 0x20;
     }
     result = mBoostBits;
@@ -67,11 +67,11 @@ s32 CCapturePlayer::WritePlayerRecord() {
 void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     s32 commandSerial;
     s32 assistSerial;
-    struct Unkov003_020eb7c4 *assistManage;
+    struct CapturePartyAssistManage *assistManage;
     union Unkov003_020e3874 *args;
     s32 assistCount;
     CapturePartyAssist *firstAssist;
-    struct Unkov003_020eb7c4 *assistManage2;
+    struct CapturePartyAssistManage *assistManage2;
     s32 assistCount2;
     CapturePartyAssist *firstAssist2;
     s32 isPartnerAssist;
@@ -79,7 +79,7 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     s32 newState;
     CCapturePlayer *linkedPlayer;
     CActor *actor;
-    struct Unkov003_020eb7c4 *assistManage3;
+    struct CapturePartyAssistManage *assistManage3;
     s32 assistCount3;
     CapturePartyAssist *checkedAssist;
     CapturePartyAssist *firstAssist3;
@@ -100,12 +100,12 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
         if (assistSerial != mAssistCommandSerial) {
             assistManage = mAssistManage;
             args = &argData;
-            assistCount = assistManage->mUnk_ed5;
-            firstAssist = assistCount <= 0 ? NULL : assistManage->mUnk_ec8;
+            assistCount = assistManage->mAssistCount;
+            firstAssist = assistCount <= 0 ? NULL : assistManage->mAssists;
             argData.mUnk_00_2[0] = firstAssist->mSkillIndex;
             assistManage2 = mAssistManage;
-            assistCount2 = assistManage2->mUnk_ed5;
-            firstAssist2 = assistCount2 <= 0 ? NULL : assistManage2->mUnk_ec8;
+            assistCount2 = assistManage2->mAssistCount;
+            firstAssist2 = assistCount2 <= 0 ? NULL : assistManage2->mAssists;
             argData.mUnk_00_2[1] = firstAssist2->mPower;
             isPartnerAssist = (record->mAssistSerialBits & 4) != 0;
             argData.mUnk_00_3[4] = isPartnerAssist;
@@ -142,7 +142,7 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
             ClearCaptureLine(this);
         }
         if ((record->mDeltaStateBits & 0x20) != 0) {
-            mAssistManage->func_ov003_020ec814();
+            mAssistManage->StartAssistHitLeave();
         }
     }
     if (mContext->IsSinglePlay()) {
@@ -151,11 +151,11 @@ void CCapturePlayer::ReadPlayerRecord(CapturePlayerRecord *record) {
     if (!((record->mDeltaStateBits & 0x80) != 0) || !((assistManage3 = mAssistManage))) {
         return;
     }
-    assistCount3 = assistManage3->mUnk_ed5;
-    checkedAssist = assistCount3 <= 0 ? NULL : assistManage3->mUnk_ec8;
+    assistCount3 = assistManage3->mAssistCount;
+    checkedAssist = assistCount3 <= 0 ? NULL : assistManage3->mAssists;
     if (!checkedAssist) {
         return;
     }
-    firstAssist3 = assistCount3 <= 0 ? NULL : assistManage3->mUnk_ec8;
+    firstAssist3 = assistCount3 <= 0 ? NULL : assistManage3->mAssists;
     firstAssist3->BoostSkill();
 }

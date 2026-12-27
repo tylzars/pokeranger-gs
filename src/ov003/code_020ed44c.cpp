@@ -23,7 +23,7 @@
 #include "ov003/code_020ec980.h"
 #include "ov003/code_020f26f4.h"
 
-struct Unkov003_0211b6c0 data_ov003_0211b6c0[18] = {
+struct EffectivenessRow gEffectivenessTable[18] = {
     {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1}}, {{1, 0, 0, 1, 2, 2, 1, 1, 1, 1, 1, 2, 0, 1, 0, 1, 2, 1}},
     {{1, 2, 0, 1, 0, 1, 1, 1, 2, 1, 1, 1, 2, 1, 0, 1, 1, 1}}, {{1, 1, 2, 0, 0, 1, 1, 1, 0, 2, 1, 1, 1, 1, 0, 1, 1, 1}},
     {{1, 0, 3, 1, 0, 1, 1, 0, 3, 0, 1, 0, 3, 1, 0, 1, 0, 1}}, {{1, 0, 0, 1, 2, 0, 1, 1, 2, 2, 1, 1, 1, 1, 2, 1, 0, 1}},
@@ -34,216 +34,216 @@ struct Unkov003_0211b6c0 data_ov003_0211b6c0[18] = {
     {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 0, 1}}, {{1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 2, 1, 1, 2, 1, 0, 0, 1}},
     {{1, 0, 0, 0, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 0, 1}}, {{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}};
 
-static inline BOOL func_ov003_020ed44c_inline(struct ObjFiles *a0) {
+static inline BOOL UpdateSetup_inline(struct ObjFiles *a0) {
     return a0->mPaletteFile.mFileLoadState == 5;
 }
 
-static inline void func_ov003_020ed44c_inline2(struct ObjFiles *a0) {
+static inline void UpdateSetup_inline2(struct ObjFiles *a0) {
     DC_FlushRange(a0->mCharFile.GetRawData(), a0->mCharFile.GetDataSize());
 }
 
-s32 Unkov003_020ed1d0::func_ov003_020ed44c() {
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-    s32 e;
-    s32 f;
+BOOL PartyAssistMenu::UpdateSetup() {
+    s32 iconCharOffset;
+    s32 kindCharOffset;
+    s32 sharedCharOffset;
+    s32 sharedPaletteSlot;
+    s32 iconPaletteSlot;
+    s32 kindPaletteSlot;
 
-    if (mUnk_3a70 == 0) {
-        return 1;
+    if (mItemCount == 0) {
+        return TRUE;
     }
-    for (s32 i = 0; i < mUnk_3a70; i++) {
-        if (!::func_ov003_020ed44c_inline(&func_ov003_020ed44c_inline(i)->mUnk_104)) {
-            return 0;
+    for (s32 i = 0; i < mItemCount; i++) {
+        if (!::UpdateSetup_inline(&UpdateSetup_inline(i)->mAssistKindFiles)) {
+            return FALSE;
         }
     }
     if ((gCurrentCaptureContext->mScriptedMode & 1) == 0) {
-        c = 0xa80;
-        a = 0;
-        b = 0x540;
-        d = 0;
-        e = 2;
-        f = 9;
+        sharedCharOffset = 0xa80;
+        iconCharOffset = 0;
+        kindCharOffset = 0x540;
+        sharedPaletteSlot = 0;
+        iconPaletteSlot = 2;
+        kindPaletteSlot = 9;
     } else {
-        c = 0x1ec0;
-        a = 0x1680;
-        b = 0x1980;
-        d = 3;
-        e = 5;
-        f = 9;
+        sharedCharOffset = 0x1ec0;
+        iconCharOffset = 0x1680;
+        kindCharOffset = 0x1980;
+        sharedPaletteSlot = 3;
+        iconPaletteSlot = 5;
+        kindPaletteSlot = 9;
     }
     DC_StoreAll();
-    mUnk_08.UploadChars(0, 0, c, 0);
+    mFiles.UploadChars(0, 0, sharedCharOffset, 0);
     if (gCurrentCaptureContext->IsSinglePlay() != 0) {
-        mUnk_08.UploadPalette(0, 0, d * 0x20, 0x20);
+        mFiles.UploadPalette(0, 0, sharedPaletteSlot * 0x20, 0x20);
     } else {
-        mUnk_08.UploadPalette(0, 0, d * 0x20, 0x40);
+        mFiles.UploadPalette(0, 0, sharedPaletteSlot * 0x20, 0x40);
     }
-    mUnk_08.UnloadCharFile();
-    mUnk_08.UnloadPaletteFile();
-    mUnk_108.mFiles = &mUnk_08;
-    for (s32 i = 0; i < mUnk_3a70; i++) {
-        Unkov003_020ecb40 *g = func_ov003_020ed44c_inline(i);
-        s32 k = i * 0xc0;
-        func_ov003_020ed44c_inline2(&g->mUnk_04);
-        g->mUnk_04.UploadChars(0, 0, a + k, 0);
-        DC_FlushRange(g->mUnk_04.mPaletteFile.GetRawData(), 0x20);
-        g->mUnk_04.UploadPalette(0, 0, (e + i) * 0x20, 0x20);
-        g->mUnk_04.UnloadCharFile();
-        g->mUnk_04.UnloadPaletteFile();
-        g->mUnk_7c.mFiles = &g->mUnk_04;
-        g->mUnk_7c.SetAnimation(0, 0x1000, 0);
-        func_ov003_020ed44c_inline2(&g->mUnk_104);
-        g->mUnk_104.UploadChars(0, 0, b + k, 0);
-        ((s32(*)(...)) DC_FlushRange)(g->mUnk_104.mPaletteFile.GetRawData(), 0x20);
-        g->mUnk_104.UploadPalette(0, 0, f * 0x20, 0x40);
-        g->mUnk_104.UnloadCharFile();
-        g->mUnk_104.UnloadPaletteFile();
-        g->mUnk_17c.mFiles = &g->mUnk_104;
-        g->mUnk_17c.SetAnimation(0, 0x1000, 0);
-        g->mUnk_204.mFiles = &mUnk_08;
-        g->mUnk_204.SetAnimation(0, 0x1000, 0);
-        struct ActorData *h = gCaptureActorDataManage.FindData(0x1000162, 0xf, 0x45);
+    mFiles.UnloadCharFile();
+    mFiles.UnloadPaletteFile();
+    mPartnerCell.mFiles = &mFiles;
+    for (s32 i = 0; i < mItemCount; i++) {
+        PartyAssistMenuItem *item = UpdateSetup_inline(i);
+        s32 charOffset = i * 0xc0;
+        UpdateSetup_inline2(&item->mIconFiles);
+        item->mIconFiles.UploadChars(0, 0, iconCharOffset + charOffset, 0);
+        DC_FlushRange(item->mIconFiles.mPaletteFile.GetRawData(), 0x20);
+        item->mIconFiles.UploadPalette(0, 0, (iconPaletteSlot + i) * 0x20, 0x20);
+        item->mIconFiles.UnloadCharFile();
+        item->mIconFiles.UnloadPaletteFile();
+        item->mIconCell.mFiles = &item->mIconFiles;
+        item->mIconCell.SetAnimation(0, 0x1000, 0);
+        UpdateSetup_inline2(&item->mAssistKindFiles);
+        item->mAssistKindFiles.UploadChars(0, 0, kindCharOffset + charOffset, 0);
+        ((s32(*)(...)) DC_FlushRange)(item->mAssistKindFiles.mPaletteFile.GetRawData(), 0x20);
+        item->mAssistKindFiles.UploadPalette(0, 0, kindPaletteSlot * 0x20, 0x40);
+        item->mAssistKindFiles.UnloadCharFile();
+        item->mAssistKindFiles.UnloadPaletteFile();
+        item->mAssistKindCell.mFiles = &item->mAssistKindFiles;
+        item->mAssistKindCell.SetAnimation(0, 0x1000, 0);
+        item->mGaugeCell.mFiles = &mFiles;
+        item->mGaugeCell.SetAnimation(0, 0x1000, 0);
+        struct ActorData *markData = gCaptureActorDataManage.FindData(0x1000162, 0xf, 0x45);
         for (s32 j = 0; j < 2; j++) {
-            g->mUnk_2a4[j].SetData(h, 0);
+            item->mMarks[j].SetData(markData, NULL);
             if (j == 0) {
-                g->mUnk_2a4[j].SetAnim(1, 0);
+                item->mMarks[j].SetAnim(1, 0);
             } else {
-                g->mUnk_2a4[j].SetAnim(2, 0);
+                item->mMarks[j].SetAnim(2, 0);
             }
-            g->mUnk_2a4[j].mUsesFixedSortKey = 1;
-            g->mUnk_2a4[j].mFixedSortKey = 0x102a;
+            item->mMarks[j].mUsesFixedSortKey = 1;
+            item->mMarks[j].mFixedSortKey = 0x102a;
         }
-        g->mUnk_64c.SetData(h, 0);
-        g->mUnk_64c.SetAnim(4, 0);
-        g->mUnk_64c.mAlpha = 0x1c;
-        g->mUnk_64c.mDrawImp.mPolygonId = 9;
-        g->mUnk_64c.mUsesFixedSortKey = 1;
-        g->mUnk_64c.mFixedSortKey = 0x1029;
+        item->mBackActor.SetData(markData, NULL);
+        item->mBackActor.SetAnim(4, 0);
+        item->mBackActor.mAlpha = 0x1c;
+        item->mBackActor.mDrawImp.mPolygonId = 9;
+        item->mBackActor.mUsesFixedSortKey = 1;
+        item->mBackActor.mFixedSortKey = 0x1029;
     }
-    func_ov003_020ed9f4();
-    return 1;
+    Close();
+    return TRUE;
 }
 
-void Unkov003_020ed1d0::func_ov003_020ed870(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    Unkov003_020ecb40 *v4;
+void PartyAssistMenu::Update(s32 frames) {
+    s32 state;
+    s32 i;
+    s32 itemCount;
+    PartyAssistMenuItem *item;
 
-    v1 = mUnk_04;
-    switch (v1) {
-        case 0:
+    state = mState;
+    switch (state) {
+        case PARTY_MENU_STATE_NONE:
             return;
-        case 1:
-            if (func_ov003_020ed44c() != 0) {
-                mUnk_04 = 2;
+        case PARTY_MENU_STATE_LOADING:
+            if (UpdateSetup() != FALSE) {
+                mState = PARTY_MENU_STATE_CLOSED;
             }
             return;
-        case 3:
-            if (mUnk_190[mUnk_3a70 - 1].mUnk_298 == 0) {
-                mUnk_04 = 4;
+        case PARTY_MENU_STATE_OPENING:
+            if (mItems[mItemCount - 1].mSlideTimer == 0) {
+                mState = PARTY_MENU_STATE_OPEN;
             }
             break;
-        case 4:
+        case PARTY_MENU_STATE_OPEN:
             break;
     }
-    v2 = 0;
-    v3 = mUnk_3a70;
-    if (v3 <= 0) {
+    i = 0;
+    itemCount = mItemCount;
+    if (itemCount <= 0) {
         return;
     }
-    v4 = mUnk_190;
+    item = mItems;
     do {
-        v4->func_ov003_020ecba4(a1);
-        v2++;
-        v4++;
-    } while (v2 < mUnk_3a70);
+        item->Update(frames);
+        i++;
+        item++;
+    } while (i < mItemCount);
 }
 
-void Unkov003_020ed1d0::func_ov003_020ed91c() {
-    s32 v1;
-    s32 v2;
-    Unkov003_020ecb40 *v3;
+void PartyAssistMenu::Draw() {
+    s32 i;
+    s32 itemCount;
+    PartyAssistMenuItem *item;
 
-    if (mUnk_04 < 3) {
+    if (mState < PARTY_MENU_STATE_OPENING) {
         return;
     }
-    v1 = 0;
-    v2 = mUnk_3a70;
-    if (v2 <= 0) {
+    i = 0;
+    itemCount = mItemCount;
+    if (itemCount <= 0) {
         return;
     }
-    v3 = mUnk_190;
+    item = mItems;
     do {
-        v3->func_ov003_020ecd08();
-        v1++;
-        v3++;
-    } while (v1 < mUnk_3a70);
+        item->Draw();
+        i++;
+        item++;
+    } while (i < mItemCount);
 }
 
-void func_ov003_020ed964(void) {}
+void NopPartyAssistMenu(void) {}
 
-void Unkov003_020ed1d0::func_ov003_020ed968() {
-    s32 v1;
-    s32 v2;
-    u8 *v3;
-    s32 v5;
-    Unkov003_020ecb40 *v4;
-    s32 v6;
+void PartyAssistMenu::Open() {
+    s32 i;
+    s32 itemCount;
+    u8 *itemBytes;
+    s32 delay;
+    PartyAssistMenuItem *item;
+    s32 countNow;
 
-    v1 = 0;
-    v2 = mUnk_3a70;
-    if (v2 > 0) {
-        v3 = (u8 *) this;
-        v4 = mUnk_190;
-        v5 = 5;
+    i = 0;
+    itemCount = mItemCount;
+    if (itemCount > 0) {
+        itemBytes = (u8 *) this;
+        item = mItems;
+        delay = 5;
         do {
-            if (((Unkov003_020ed1d0 *) v3)->mUnk_190[0].mUnk_29c != 0) {
-                ((Unkov003_020ed1d0 *) v3)->mUnk_190[0].mUnk_298 = v5;
-                v4->func_ov003_020ece40(0x100000, 0x94000);
+            if (((PartyAssistMenu *) itemBytes)->mItems[0].mIsUsable != FALSE) {
+                ((PartyAssistMenu *) itemBytes)->mItems[0].mSlideTimer = delay;
+                item->SetPosition(0x100000, 0x94000);
             }
-            v1++;
-            v3 += 0x820;
-            v6 = mUnk_3a70;
-            v5 += 2;
-            v4++;
-        } while (v1 < v6);
+            i++;
+            itemBytes += 0x820;
+            countNow = mItemCount;
+            delay += 2;
+            item++;
+        } while (i < countNow);
     }
     reg_G2_BLDCNT = 0;
-    mUnk_04 = 3;
+    mState = PARTY_MENU_STATE_OPENING;
 }
 
-void Unkov003_020ed1d0::func_ov003_020ed9f4() {
-    for (s32 i = 0; i < mUnk_3a70; i++) {
-        mUnk_190[i].func_ov003_020ece40((i * 0x22 + 0xb) << 0xc, 0xd0000);
+void PartyAssistMenu::Close() {
+    for (s32 i = 0; i < mItemCount; i++) {
+        mItems[i].SetPosition((i * 0x22 + 0xb) << 0xc, 0xd0000);
     }
-    mUnk_04 = 2;
+    mState = PARTY_MENU_STATE_CLOSED;
 }
 
-void Unkov003_020ed1d0::func_ov003_020eda50() {
-    if (mUnk_04 < 3) {
+void PartyAssistMenu::CloseIfOpen() {
+    if (mState < PARTY_MENU_STATE_OPENING) {
         return;
     }
-    func_ov003_020ed9f4();
+    Close();
 }
 
-static inline BOOL func_ov003_020eda68_inline(Unkov003_020ecb40 *a0, s32 a1, s32 a2) {
-    s32 x = a0->mUnk_290;
-    s32 y = a0->mUnk_294;
+static inline BOOL GetTouchedItem_inline(PartyAssistMenuItem *a0, s32 a1, s32 a2) {
+    s32 x = a0->mX;
+    s32 y = a0->mY;
 
     return a1 >= x && a1 < x + 0x1e000 && a2 >= y && a2 < y + 0x28000;
 }
 
-s32 Unkov003_020ed1d0::func_ov003_020eda68(s32 a1, s32 a2) {
-    a1 <<= 12;
-    a2 <<= 12;
-    for (s32 i = 0; i < mUnk_3a70; i++) {
-        if (mUnk_190[i].mUnk_29c != 0 && mUnk_190[i].mUnk_298 == 0 &&
-            func_ov003_020eda68_inline(&mUnk_190[i], a1, a2)) {
-            if (mUnk_190[i].mUnk_00 < 0x1000) {
-                return i + 10;
+s32 PartyAssistMenu::GetTouchedItem(s32 touchX, s32 touchY) {
+    touchX <<= 12;
+    touchY <<= 12;
+    for (s32 i = 0; i < mItemCount; i++) {
+        if (mItems[i].mIsUsable != FALSE && mItems[i].mSlideTimer == 0 &&
+            GetTouchedItem_inline(&mItems[i], touchX, touchY)) {
+            if (mItems[i].mRechargeRatio < 0x1000) {
+                return i + PARTY_MENU_ITEM_RECHARGING;
             }
             return i;
         }
@@ -251,16 +251,16 @@ s32 Unkov003_020ed1d0::func_ov003_020eda68(s32 a1, s32 a2) {
     return -1;
 }
 
-s32 func_ov003_020edb24(s32 a0, s32 a1) {
-    return data_ov003_0211b6c0[a0].mUnk_00[a1];
+s32 GetEffectivenessLevel(s32 assistKind, s32 rateIndex) {
+    return gEffectivenessTable[assistKind].mLevels[rateIndex];
 }
 
-s32 func_ov003_020edb3c(s32 a0, s32 a1) {
-    struct Unkov003_020edb3cZ b0 = {2048, 4096, 6144, 8192};
+s32 GetEffectivenessFactor(s32 assistKind, s32 rateIndex) {
+    struct EffectivenessFactors factors = {2048, 4096, 6144, 8192};
 
-    return b0.mUnk_00[func_ov003_020edb24(a0, a1)];
+    return factors.mFactors[GetEffectivenessLevel(assistKind, rateIndex)];
 }
 
-s32 func_ov003_020edb7c(s32 a0, s32 a1, s32 a2) {
-    return a0 * func_ov003_020edb3c(a1, a2) >> 0xc;
+s32 ApplyEffectiveness(s32 value, s32 assistKind, s32 rateIndex) {
+    return value * GetEffectivenessFactor(assistKind, rateIndex) >> 0xc;
 }

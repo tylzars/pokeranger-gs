@@ -24,9 +24,9 @@
 #include "ov003/code_020d9970.h"
 #include "ov003/code_021198c8.h"
 
-void CapturePartyAssist::SetPosition(struct Unkov003_020eb7c4 *assistManage, s32 angle) {
-    mX = assistManage->mUnk_00;
-    mY = assistManage->mUnk_04;
+void CapturePartyAssist::SetPosition(struct CapturePartyAssistManage *assistManage, s32 angle) {
+    mX = assistManage->mPlaceX;
+    mY = assistManage->mPlaceY;
     mAngle = angle;
     mActor.SetPositionXY(mX, mY);
     mActor.SetFacingAngle(mAngle);
@@ -43,10 +43,10 @@ void CapturePartyAssist::Finish() {
     mState = CAPTURE_PARTY_ASSIST_STATE_DONE;
 }
 
-void CapturePartyAssist::Enter(struct Unkov003_020eb7c4 *assistManage, s32 angle, CActor *entryActor) {
+void CapturePartyAssist::Enter(struct CapturePartyAssistManage *assistManage, s32 angle, CActor *entryActor) {
     mEntryActor = entryActor;
-    mX = assistManage->mUnk_00;
-    mY = assistManage->mUnk_04;
+    mX = assistManage->mPlaceX;
+    mY = assistManage->mPlaceY;
     mAngle = angle;
     mActor.SetPositionXY(mX, mY);
     mActor.SetFacingAngle(mAngle);

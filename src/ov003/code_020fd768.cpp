@@ -229,7 +229,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             return v1->mUnk_1ea;
         case 32: {
             s32 v9 = v1->mUnk_1ea;
-            return v9 * 100 / v1->func_ov003_020f1e60();
+            return v9 * 100 / v1->GetMaxPoints();
         }
         case 33:
             return v1->mUnk_1e8;
@@ -243,7 +243,7 @@ s32 func_ov003_020fd768(struct Unkov003_020fd768 *a0) {
             return v1->mUnk_1e0;
         case 48: {
             s32 p1 = a0->mUnk_08;
-            return v1->func_ov003_020f2674(p1);
+            return v1->GetScriptValue(p1);
         }
         case 38:
             return IsOwnLineCharging(v2);

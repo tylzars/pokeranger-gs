@@ -46,7 +46,7 @@ struct CapturePartyAssist;
 struct CaptureStylerPoint;
 class CCapturePlayer;
 struct PokeAssistData;
-struct Unkov003_020eb7c4;
+struct CapturePartyAssistManage;
 struct CapturePlayerStats;
 struct CaptureParentSnapshot;
 class CCaptureCommandManage;

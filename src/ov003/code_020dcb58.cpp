@@ -114,10 +114,10 @@ void CCapturePlayer::Init(s32 isFullInit) {
     s32 index;
     s32 isLocal;
     struct NumberActors *number;
-    Unkov003_020eb7c4 *assist;
+    CapturePartyAssistManage *assist;
     CapturePichuSupportControl *support;
     struct CaptureComboCounter *counter;
-    Unkov003_020eb7c4 *otherAssist;
+    CapturePartyAssistManage *otherAssist;
     struct CaptureComboCounter *otherCounter;
 
     mGaugeValue = 0;
@@ -176,20 +176,20 @@ void CCapturePlayer::Init(s32 isFullInit) {
     number->Init(2);
     if (mContext->IsSkyCapture() == 0) {
         if (mContext->IsSinglePlay() != 0) {
-            GetPartyMenu(this)->func_ov003_020ed18c();
+            GetPartyMenu(this)->Init();
             isLocal = mContext->func_ov003_020d40e0() == 0;
-            assist = new Unkov003_020eb7c4();
+            assist = new CapturePartyAssistManage();
             mAssistManage = assist;
-            mAssistManage->func_ov003_020eb850(7, this, isLocal);
+            mAssistManage->Init(7, this, isLocal);
             support = new CapturePichuSupportControl;
             mPichuSupport = support;
             support->Init();
             counter = new CaptureComboCounter;
             mComboCounter = counter;
         } else {
-            otherAssist = new Unkov003_020eb7c4();
+            otherAssist = new CapturePartyAssistManage();
             mAssistManage = otherAssist;
-            mAssistManage->func_ov003_020eb850(1, this, 1);
+            mAssistManage->Init(1, this, 1);
         }
     } else {
         otherCounter = new CaptureComboCounter;
@@ -208,7 +208,7 @@ void CCapturePlayer::Release() {
     s32 isOwn;
     struct CaptureComboCounter *counter;
     struct CapturePichuSupportControl *support;
-    struct Unkov003_020eb7c4 *assist;
+    struct CapturePartyAssistManage *assist;
     struct NumberActors *number;
 
     mLinkedPlayer = NULL;
@@ -220,7 +220,7 @@ void CCapturePlayer::Release() {
     if (context != NULL && context->IsSkyCapture() == 0) {
         isOwn = mKind == 1;
         if (isOwn != 0) {
-            GetPartyMenu(this)->func_ov003_020ed1d0();
+            GetPartyMenu(this)->Release();
         }
     }
     counter = mComboCounter;
@@ -359,8 +359,8 @@ void CCapturePlayer::LoadActors() {
     mChargeEffectData = dataManage->FindData(0x100016f, 7, 0x45);
 }
 
-static inline BOOL func_ov003_020ddbf0_inline(struct Unkov003_020ed1d0 *p) {
-    return p->mUnk_04 >= 1;
+static inline BOOL func_ov003_020ddbf0_inline(struct PartyAssistMenu *p) {
+    return p->mState >= PARTY_MENU_STATE_LOADING;
 }
 
 static inline BOOL func_ov003_020ddbf0_inline2(CCapturePlayer *p) {
@@ -425,8 +425,8 @@ void CCapturePlayer::Setup(s32 playerIndex, s32 kind) {
             if (mContext->IsSinglePlay() == 0) {
                 if (!func_ov003_020ddbf0_inline(GetPartyMenu(this))) {
                     if (func_ov003_020ddbf0_inline2(this)) {
-                        GetPartyMenu(this)->func_ov003_020ed3e0(mParty[0].mPokemonId, 0);
-                        GetPartyMenu(this)->func_ov003_020ed230();
+                        GetPartyMenu(this)->AddItem(mParty[0].mPokemonId, 0);
+                        GetPartyMenu(this)->LoadFiles();
                     }
                 }
             }
@@ -546,11 +546,11 @@ void CCapturePlayer::Reset() {
     mPokeAssist.EndAssist();
     mAssistState = CAPTURE_ASSIST_NONE;
     if (mKind == 1) {
-        GetPartyMenu(this)->func_ov003_020eda50();
+        GetPartyMenu(this)->CloseIfOpen();
     }
     if (mAssistManage) {
         mPartyIndex = -1;
-        mAssistManage->func_ov003_020ec8a8();
+        mAssistManage->CancelCurrentAssist();
     }
     if (!mContext->IsSinglePlay()) {
         mDeltaState = 0;
@@ -589,10 +589,10 @@ void CCapturePlayer::Update(s32 frames) {
 }
 
 static inline BOOL IsZero234(u8 x) {
-    return x == 0;
+    return x == ASSIST_MANAGE_STATE_NONE;
 }
 static inline BOOL Ge2_234(u8 x) {
-    return x >= 2;
+    return x >= PARTY_MENU_STATE_CLOSED;
 }
 void CCapturePlayer::UpdateGaugeButtons() {
     CCapturePlayer *player = this;
@@ -622,7 +622,7 @@ void CCapturePlayer::UpdateGaugeButtons() {
         } while (index < partyCount);
     }
     if (player->mKind == 1) {
-        if (hasUsable == 0 || !IsZero234(player->mAssistManage->mUnk_ed9) || !Ge2_234((GetPartyMenu(this))->mUnk_04)) {
+        if (hasUsable == 0 || !IsZero234(player->mAssistManage->mState) || !Ge2_234((GetPartyMenu(this))->mState)) {
             if (gPlayerGauge->IsButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT) != 0) {
                 gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
             }
@@ -1011,22 +1011,22 @@ s32 CCapturePlayer::UpdateAssistChoice(s32 frames) {
     CPlayerGauge *draggedGauge;
 
     if (IsTouchPressed() != FALSE) {
-        isMenuOpen = GetPartyMenu(this)->mUnk_04 == 4;
+        isMenuOpen = GetPartyMenu(this)->mState == PARTY_MENU_STATE_OPEN;
         if (isMenuOpen == 0) {
             return 0;
         }
-        choice = GetPartyMenu(this)->func_ov003_020eda68(mTouchPos.mX, mTouchPos.mY);
+        choice = GetPartyMenu(this)->GetTouchedItem(mTouchPos.mX, mTouchPos.mY);
         if (choice == -1) {
             mAssistState = CAPTURE_ASSIST_NONE;
             StartSeqArcIfOwn(0x173);
-            GetPartyMenu(this)->func_ov003_020ed9f4();
+            GetPartyMenu(this)->Close();
             hiddenGauge = mGauge;
             hiddenGauge->mStateFrames = 0;
             hiddenGauge->SetState(PLAYER_GAUGE_STATE_HIDING);
             hiddenGauge->mSwapsWithSmall = TRUE;
             return 1;
         }
-        if (choice >= 0xa) {
+        if (choice >= PARTY_MENU_ITEM_RECHARGING) {
             return 1;
         }
         mPartyIndex = choice;
@@ -1038,9 +1038,9 @@ s32 CCapturePlayer::UpdateAssistChoice(s32 frames) {
             gauge->mStateFrames = 0;
             gauge->SetState(PLAYER_GAUGE_STATE_SHOWING);
         }
-        GetPartyMenu(this)->func_ov003_020ed9f4();
-        mAssistManage->func_ov003_020ec630(mPartyIndex);
-        mAssistManage->func_ov003_020ec010(mTouchPos.mX, mTouchPos.mY);
+        GetPartyMenu(this)->Close();
+        mAssistManage->SetCurrentAssist(mPartyIndex);
+        mAssistManage->SetPlacePosition(mTouchPos.mX, mTouchPos.mY);
         StartSeqArcIfOwn(0x16b);
         return 1;
     }
@@ -1063,9 +1063,9 @@ s32 CCapturePlayer::UpdateAssistChoice(s32 frames) {
                 draggedGauge->mStateFrames = 0;
                 draggedGauge->SetState(PLAYER_GAUGE_STATE_SHOWING);
             }
-            GetPartyMenu(this)->func_ov003_020ed9f4();
-            mAssistManage->func_ov003_020ec630(mPartyIndex);
-            mAssistManage->func_ov003_020ec010(mTouchPos.mX, mTouchPos.mY);
+            GetPartyMenu(this)->Close();
+            mAssistManage->SetCurrentAssist(mPartyIndex);
+            mAssistManage->SetPlacePosition(mTouchPos.mX, mTouchPos.mY);
             StartSeqArcIfOwn(0x16b);
         }
     } else {
@@ -1086,7 +1086,7 @@ s32 CCapturePlayer::UpdateAssistPlacement(s32 frames) {
             prevY = mPrevTouchY;
             if (prevY >= 0xa8) {
                 StartSeqArcIfOwn(0x173);
-                mAssistManage->func_ov003_020ec6e0();
+                mAssistManage->CancelPlacement();
                 mPartyIndex = -1;
                 mAssistState = CAPTURE_ASSIST_NONE;
                 return 0;
@@ -1096,14 +1096,14 @@ s32 CCapturePlayer::UpdateAssistPlacement(s32 frames) {
         command.mCommand = 0x86;
         commandManage = gCaptureCommandManage;
         command.mArgs.mUnk_00_2[0] = mPartyIndex;
-        command.mArgs.mUnk_00_2[1] = mAssistManage->mUnk_00 >> 0xc;
-        command.mArgs.mUnk_00_2[2] = mAssistManage->mUnk_04 >> 0xc;
-        command.mArgs.mUnk_00_2[3] = mAssistManage->mUnk_10;
+        command.mArgs.mUnk_00_2[1] = mAssistManage->mPlaceX >> 0xc;
+        command.mArgs.mUnk_00_2[2] = mAssistManage->mPlaceY >> 0xc;
+        command.mArgs.mUnk_00_2[3] = mAssistManage->mPlaceAngle;
         commandManage->StoreCommand(&command, 1);
         mAssistState = CAPTURE_ASSIST_NONE;
         StartSeqArcIfOwn(0x16c);
     } else {
-        mAssistManage->func_ov003_020ec010(mTouchPos.mX, mTouchPos.mY);
+        mAssistManage->SetPlacePosition(mTouchPos.mX, mTouchPos.mY);
     }
     return 0;
 }
@@ -1253,10 +1253,10 @@ void CCapturePlayer::Draw() {
     if (mContext->IsSkyCapture() == 0) {
         penY = mKind == 1;
         if (penY != 0) {
-            GetPartyMenu(this)->func_ov003_020ed91c();
+            GetPartyMenu(this)->Draw();
         }
         if (mAssistManage != NULL) {
-            mAssistManage->func_ov003_020ec190();
+            mAssistManage->Draw();
         }
     }
     if (mPichuSupport != NULL) {
@@ -1312,7 +1312,7 @@ void CCapturePlayer::DrawPartyMenu() {
         return;
     }
     GetPartyMenu(this);
-    func_ov003_020ed964();
+    NopPartyAssistMenu();
 }
 
 void CCapturePlayer::RecoverGauge(s32 amount, s32 isInstant, s32 effectArg) {
@@ -1559,11 +1559,11 @@ struct Unkov003_020dfe24V {
     /* 0 */ u16 mUnk_00_12 : 4;
 };
 
-static inline struct CapturePartyAssist *func_ov003_020dfe24_get(struct Unkov003_020eb7c4 *p, s32 i) {
-    if (i >= p->mUnk_ed5) {
+static inline struct CapturePartyAssist *func_ov003_020dfe24_get(struct CapturePartyAssistManage *p, s32 i) {
+    if (i >= p->mAssistCount) {
         return NULL;
     }
-    return &p->mUnk_ec8[i];
+    return &p->mAssists[i];
 }
 
 s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
@@ -1584,9 +1584,9 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
         mParty[mPartyCount].mBaseRechargeFrames = capturePokemon->mUnk_3c;
         mParty[mPartyCount].mRechargeLength = capturePokemon->mUnk_3c;
         if (partnerKind == 2) {
-            mAssistManage->func_ov003_020ec24c(mParty[mPartyCount].mPokemonId, GetEntry()->mUnk_1d != 0);
+            mAssistManage->AddPartyAssist(mParty[mPartyCount].mPokemonId, GetEntry()->mUnk_1d != 0);
         } else {
-            mAssistManage->func_ov003_020ec24c(mParty[mPartyCount].mPokemonId, 0);
+            mAssistManage->AddPartyAssist(mParty[mPartyCount].mPokemonId, 0);
         }
     } else {
         s32 partnerIndex = gSaveData.GetMultiPartnerIndex();
@@ -1606,7 +1606,7 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
                 u16 frames = partnerRow->mUnk_0c[secondLevel];
                 mParty[mPartyCount].mBaseRechargeFrames = frames;
                 mParty[mPartyCount].mRechargeLength = frames;
-                mAssistManage->func_ov003_020ec3b4(mParty[mPartyCount].mPokemonId, thirdLevel & 0xff, skillNumber);
+                mAssistManage->AddPartnerAssist(mParty[mPartyCount].mPokemonId, thirdLevel & 0xff, skillNumber);
                 break;
             }
         }
@@ -1614,7 +1614,7 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
     mParty[mPartyCount].mAssistKind =
         (gPokemonSkillTable.GetEntry(func_ov003_020dfe24_get(mAssistManage, mPartyCount)->mSkillIndex))->mUnk_06;
     if (mContext->IsSinglePlay() != 0) {
-        GetPartyMenu(this)->func_ov003_020ed3e0((u16) pokemonId, partnerKind ? 1 : 0);
+        GetPartyMenu(this)->AddItem((u16) pokemonId, partnerKind ? 1 : 0);
     }
     mPartyCount++;
     return 1;
@@ -1635,7 +1635,7 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     void *record;
     s32 assistCount;
     s32 slot;
-    struct Unkov003_020eb7c4 *assistManage;
+    struct CapturePartyAssistManage *assistManage;
     s32 power;
     s32 frames;
     s32 secondLevel;
@@ -1711,11 +1711,11 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
         frames = row->mUnk_h.mUnk_0c[secondLevel];
         mParty[mPartyCount].mBaseRechargeFrames = frames;
         mParty[mPartyCount].mRechargeLength = frames;
-        mAssistManage->func_ov003_020ec528(mParty[mPartyCount].mPokemonId, power, (u16) skillNumber);
+        mAssistManage->AddMultiPlayAssist(mParty[mPartyCount].mPokemonId, power, (u16) skillNumber);
         assistManage = mAssistManage;
         slot = mPartyCount;
-        assistCount = assistManage->mUnk_ed5;
-        assist = slot >= assistCount ? NULL : &assistManage->mUnk_ec8[slot];
+        assistCount = assistManage->mAssistCount;
+        assist = slot >= assistCount ? NULL : &assistManage->mAssists[slot];
         mParty[mPartyCount].mAssistKind = (gPokemonSkillTable.GetEntry(assist->mSkillIndex))->mUnk_06;
         mPartyCount = mPartyCount + 1;
         return 1;
@@ -1723,24 +1723,24 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     return 0;
 }
 
-static inline struct Unkov003_020ecb40 *func_ov003_020e02a8_get(struct Unkov003_020ed1d0 *p, s32 i) {
-    return i < p->mUnk_3a70 ? &p->mUnk_190[i] : NULL;
+static inline struct PartyAssistMenuItem *func_ov003_020e02a8_get(struct PartyAssistMenu *p, s32 i) {
+    return i < p->mItemCount ? &p->mItems[i] : NULL;
 }
 
-static inline BOOL func_ov003_020e02a8_isClear(struct Unkov003_020eb7c4 *p) {
-    return p->mUnk_ed9 == 0;
+static inline BOOL func_ov003_020e02a8_isClear(struct CapturePartyAssistManage *p) {
+    return p->mState == ASSIST_MANAGE_STATE_NONE;
 }
 
-static inline BOOL func_ov003_020e02a8_isTwo(struct Unkov003_020ed1d0 *p) {
-    return p->mUnk_04 >= 2;
+static inline BOOL func_ov003_020e02a8_isTwo(struct PartyAssistMenu *p) {
+    return p->mState >= PARTY_MENU_STATE_CLOSED;
 }
 
 s32 CCapturePlayer::CheckAssistButton() {
     class CCaptureCommandManage *commandManage;
     s32 button;
     s32 index;
-    struct Unkov003_020ed1d0 *menu;
-    struct Unkov003_020ecb40 *menuItem;
+    struct PartyAssistMenu *menu;
+    struct PartyAssistMenuItem *menuItem;
     CPlayerGauge *gauge;
     struct CaptureCommand command;
 
@@ -1766,12 +1766,12 @@ s32 CCapturePlayer::CheckAssistButton() {
             for (index = 0; index < mPartyCount; index++) {
                 menu = GetPartyMenu(this);
                 menuItem = func_ov003_020e02a8_get(menu, index);
-                menuItem->mUnk_29c = mParty[index].mUsesLeft != 0;
+                menuItem->mIsUsable = mParty[index].mUsesLeft != 0;
             }
             mPartyIndex = -1;
             mGauge->PressButton(PLAYER_GAUGE_BUTTON_RIGHT);
             StartSeqArcIfOwn(0x172);
-            GetPartyMenu(this)->func_ov003_020ed968();
+            GetPartyMenu(this)->Open();
             gauge = mGauge;
             gauge->func_ov002_020d4140_inline2();
             mAssistState = CAPTURE_ASSIST_CHOOSING;
@@ -1794,8 +1794,8 @@ s32 CCapturePlayer::CheckAssistButton() {
     return 1;
 }
 
-struct Unkov003_020ed1d0 *GetPartyMenu(void *unused) {
-    return &data_ov003_0211e6a4;
+struct PartyAssistMenu *GetPartyMenu(void *unused) {
+    return &gPartyAssistMenu;
 }
 
 s32 CCapturePlayer::UpdateSkyPokeAssist(s32 frames) {
@@ -1836,20 +1836,20 @@ static inline BOOL UpdatePartyAssist_inline(CCapturePlayer *a0) {
     return a0->mKind == 1;
 }
 
-static inline BOOL UpdatePartyAssist_inline2(struct Unkov003_020eb7c4 *a0) {
-    return a0->mUnk_ed9 == 0;
+static inline BOOL UpdatePartyAssist_inline2(struct CapturePartyAssistManage *a0) {
+    return a0->mState == ASSIST_MANAGE_STATE_NONE;
 }
 
-static inline BOOL UpdatePartyAssist_inline3(struct Unkov003_020eb7c4 *a0) {
-    return a0->mUnk_ed9 == 4;
+static inline BOOL UpdatePartyAssist_inline3(struct CapturePartyAssistManage *a0) {
+    return a0->mState == ASSIST_MANAGE_STATE_DONE;
 }
 
 static inline void UpdatePartyAssist_inline4(CCapturePlayer *a0, s32 a1) {
-    Unkov003_020ed1d0 *v1;
+    PartyAssistMenu *v1;
 
     v1 = GetPartyMenu(a0);
-    v1->mUnk_190[a1].mUnk_00 = 0;
-    v1->mUnk_190[a1].mUnk_2a2 = 0;
+    v1->mItems[a1].mRechargeRatio = 0;
+    v1->mItems[a1].mIsRefilling = 0;
 }
 
 static inline void UpdatePartyAssist_inline5(CCapturePlayer *a0, s32 a1) {
@@ -1866,8 +1866,8 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
     CCapturePokemonManage *pokemonManage;
     s32 effectiveness;
     CCaptureContext *context;
-    struct Unkov003_020eb7c4 *assistManage;
-    Unkov003_020ed1d0 *menu;
+    struct CapturePartyAssistManage *assistManage;
+    PartyAssistMenu *menu;
 
     pokemonManage = data_ov003_0211e22c_inline();
     if (UpdatePartyAssist_inline(this)) {
@@ -1886,33 +1886,33 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
             }
             isRefilling = mParty[i].mIsRefilling;
             menu = GetPartyMenu(this);
-            menu->mUnk_190[i].mUnk_00 = rechargeRatio;
-            menu->mUnk_190[i].mUnk_2a2 = isRefilling;
+            menu->mItems[i].mRechargeRatio = rechargeRatio;
+            menu->mItems[i].mIsRefilling = isRefilling;
             effectiveness = pokemonManage->func_ov003_020f3da0(mParty[i].mAssistKind);
-            GetPartyMenu(this)->mUnk_190[i].mUnk_2a1 = effectiveness;
+            GetPartyMenu(this)->mItems[i].mEffectivenessBits = effectiveness;
         }
     }
     if (UpdatePartyAssist_inline(this)) {
-        GetPartyMenu(this)->func_ov003_020ed870(frames);
+        GetPartyMenu(this)->Update(frames);
     }
-    mAssistManage->func_ov003_020ebd18(frames);
+    mAssistManage->Update(frames);
     if (mAssistState != CAPTURE_ASSIST_NONE) {
         return 0;
     }
     assistManage = mAssistManage;
     if (!UpdatePartyAssist_inline2(assistManage)) {
         if (!UpdatePartyAssist_inline3(assistManage)) {
-            assistManage->func_ov003_020eca68();
-            if (mAssistManage->func_ov003_020ecadc() != 0 && mContext->IsSinglePlay() != 0) {
+            assistManage->CheckAssistSkillHits();
+            if (mAssistManage->CheckAssistHitsTaken() != FALSE && mContext->IsSinglePlay() != 0) {
                 mParty[mPartyIndex].mUsesLeft = 0;
             }
             if (pokemonManage->func_ov003_020f3b38() == 0) {
-                mAssistManage->func_ov003_020ec8a8();
+                mAssistManage->CancelCurrentAssist();
                 mPartyIndex = -1;
             }
         } else {
             if (mKind == 1) {
-                mParty[mPartyIndex].mUsesLeft = assistManage->mUnk_ed0->mHitsLeft;
+                mParty[mPartyIndex].mUsesLeft = assistManage->mCurrentAssist->mHitsLeft;
                 if (mParty[mPartyIndex].mUsesLeft != 0) {
                     mParty[mPartyIndex].mRechargeLength = mParty[mPartyIndex].mBaseRechargeFrames;
                     mParty[mPartyIndex].mRechargeLeft = mParty[mPartyIndex].mRechargeLength;
@@ -1920,12 +1920,12 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
                 } else {
                     if (mContext->IsSinglePlay() == 0) {
                         UpdatePartyAssist_inline5(this, mParty[mPartyIndex].mBaseRechargeFrames + 900);
-                        mAssistManage->mUnk_ed0->mHitsLeft = mAssistManage->mUnk_ed0->mMaxHits;
+                        mAssistManage->mCurrentAssist->mHitsLeft = mAssistManage->mCurrentAssist->mMaxHits;
                     }
                     UpdatePartyAssist_inline4(this, mPartyIndex);
                 }
             }
-            mAssistManage->func_ov003_020ec714();
+            mAssistManage->DismissCurrentAssist();
             mPartyIndex = -1;
         }
     }
@@ -1933,12 +1933,12 @@ s32 CCapturePlayer::UpdatePartyAssist(s32 frames) {
 }
 
 BOOL IsPartyAssistAttacking(CCapturePlayer *player) {
-    Unkov003_020eb7c4 *assistManage;
+    CapturePartyAssistManage *assistManage;
     CapturePartyAssist *assist;
     s32 isAttacking;
 
     assistManage = player->mAssistManage;
-    if (assistManage && (assist = assistManage->mUnk_ed0)) {
+    if (assistManage && (assist = assistManage->mCurrentAssist)) {
         isAttacking = 0;
         if (assist->mState >= CAPTURE_PARTY_ASSIST_STATE_ACTING && assist->mState < CAPTURE_PARTY_ASSIST_STATE_DONE) {
             isAttacking = 1;
@@ -1951,29 +1951,29 @@ BOOL IsPartyAssistAttacking(CCapturePlayer *player) {
 }
 
 CapturePartyAssist *CCapturePlayer::GetActiveAssist() {
-    struct Unkov003_020eb7c4 *assistManage;
+    struct CapturePartyAssistManage *assistManage;
 
     assistManage = mAssistManage;
-    return assistManage ? assistManage->mUnk_ed0 : NULL;
+    return assistManage ? assistManage->mCurrentAssist : NULL;
 }
 
 s32 CCapturePlayer::CheckEffectiveAssist() {
     CCapturePokemon *pokemon;
-    struct Unkov003_020eb7c4 *assistManage;
+    struct CapturePartyAssistManage *assistManage;
     s32 assistKind;
     struct CapturePartyAssist *assist;
     ActorIterator iterator;
 
     assistManage = mAssistManage;
     if (assistManage) {
-        assist = assistManage->mUnk_ed0;
+        assist = assistManage->mCurrentAssist;
         if (assist) {
             assistKind = assist->mSkillParam->mUnk_06;
             iterator.Init(gCapturePokemonManage);
             pokemon = CCapturePokemonManage::Next(&iterator);
             if (pokemon) {
                 do {
-                    if (func_ov003_020edb24(assistKind, pokemon->mUnk_24c->mAssistRateIndex) >= 2) {
+                    if (GetEffectivenessLevel(assistKind, pokemon->mUnk_24c->mAssistRateIndex) >= 2) {
                         mStats.mUsedEffectiveAssist = 1;
                         return 1;
                     }

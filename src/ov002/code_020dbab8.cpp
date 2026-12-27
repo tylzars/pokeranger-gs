@@ -1284,7 +1284,7 @@ void CFieldTargetClearState::UpdateSkillStates() {
                 isStepOver = TRUE;
             }
         } else {
-            if (eventActor->mAnimPlayer.func_ov003_020efebc_inline() == 1 && skillState->mHoldTimer == 0) {
+            if (eventActor->mAnimPlayer.UpdateAction_inline() == 1 && skillState->mHoldTimer == 0) {
                 isStepOver = TRUE;
             }
             if (skillState->mHoldTimer != 0) {

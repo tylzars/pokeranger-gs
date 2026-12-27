@@ -158,6 +158,6 @@ s32 func_ov003_020fe094(s32 *a0) {
 }
 
 s32 func_ov003_020fe0c4(s32 *a0) {
-    func_ov003_020f14dc((u16) *a0, &gCaptureActorDataManage);
+    RequestCapturePokemonFiles((u16) *a0, &gCaptureActorDataManage);
     return 0;
 }

@@ -291,7 +291,7 @@ s32 CPlayerSelectScene::Update() {
             }
             break;
         case 8:
-            if (GetActor(mUnk_68 + 7)->mAnimPlayer.func_ov003_020efebc_inline() == TRUE) {
+            if (GetActor(mUnk_68 + 7)->mAnimPlayer.UpdateAction_inline() == TRUE) {
                 gSaveData.SetPlayerSexAndDefaultName((u8) mUnk_68);
                 mUnk_6c = 9;
             }

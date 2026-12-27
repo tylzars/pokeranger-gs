@@ -95,7 +95,7 @@ extern CCapturePokemonManage *gCapturePokemonManage;
 
 void CCaptureNormalState::Init(CCaptureContext *a1) {
     if (a1->IsSinglePlay() != 0) {
-        data_ov003_0211e6a4.func_ov003_020ed230();
+        gPartyAssistMenu.LoadFiles();
     }
     mState = 0;
 }

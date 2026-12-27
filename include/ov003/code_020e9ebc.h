@@ -17,7 +17,7 @@ class CCaptureActorDataManage;
 struct PokeParam;
 struct CapturePartyAssist;
 
-struct Unkov003_020eb7c4;
+struct CapturePartyAssistManage;
 // CapturePartyAssist.mState
 #define CAPTURE_PARTY_ASSIST_STATE_INACTIVE 0
 #define CAPTURE_PARTY_ASSIST_STATE_LOADING 1
@@ -49,8 +49,8 @@ struct CapturePartyAssist {
     BOOL UpdateLoading();
     void UnloadFiles();
     void Update(s32 a1);
-    void SetPosition(struct Unkov003_020eb7c4 *a1, s32 a2);
-    void Enter(struct Unkov003_020eb7c4 *a1, s32 a2, CActor *a3);
+    void SetPosition(struct CapturePartyAssistManage *a1, s32 a2);
+    void Enter(struct CapturePartyAssistManage *a1, s32 a2, CActor *a3);
     void StartAct();
     void StartHitLeave();
     void Hide();

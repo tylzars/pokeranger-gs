@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_02012314.h"
-struct Unkov003_020eb170D;
+struct HitSegment;
 struct Unkov003_020e16d0V;
 
 class CCapturePokemon;
@@ -55,7 +55,7 @@ public:
     s32 func_ov003_020f3bb0();
     s32 func_ov003_020f3c0c();
     s32 func_ov003_020f3c80(Unkov003_020e16d0V *a1);
-    s32 func_ov003_020f3d04(Vec2 *a1, Unkov003_020eb170D *a2, s32 a3);
+    s32 func_ov003_020f3d04(Vec2 *a1, HitSegment *a2, s32 a3);
     s32 func_ov003_020f3da0(s32 a1);
     void func_ov003_020f3e28();
     void func_ov003_020f3e94(s32 a1);

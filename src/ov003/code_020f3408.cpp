@@ -93,7 +93,7 @@ void CCapturePokemonManage::func_ov003_020f34cc() {
         v2 = &sp0;
         do {
             if (v1->mUnk_21a != 3) {
-                v1->func_ov003_020ef53c();
+                v1->ResetAction();
             }
             v1 = CCapturePokemonManage::Next(v2);
         } while (v1);
@@ -116,7 +116,7 @@ void CCapturePokemonManage::UpdateActors(s32 a1) {
     v2 = &sp0;
     do {
         if (v1->mUnk_21a == 2) {
-            v1->func_ov003_020f1d14();
+            v1->FinishCapture();
             v3 = v1;
             v3->func_v27();
             RemoveActor(v1);
@@ -134,7 +134,7 @@ void CCapturePokemonManage::func_ov003_020f35b8(CaptureCommand *a1, s32 a2) {
     if (!v2) {
         return;
     }
-    v2->func_ov003_020f2690(v1, a2, &a1->mArgs);
+    v2->ExecCommand(v1, a2, &a1->mArgs);
 }
 
 CActor *CCapturePokemonManage::CreateActor() {
@@ -162,21 +162,21 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f360c(struct CaptureParent
     v7->func_v26();
     v7->mUnk_1e6 = a1->mPokemonId;
     v7->mUnk_08 = a1->mObjectId;
-    v7->func_ov003_020f0fa4(a1->mPokemonId);
-    v7->func_ov003_020f125c();
+    v7->LoadPokemon(a1->mPokemonId);
+    v7->LoadScript();
     a2->func_v0();
-    v7->func_ov003_020f158c(a2);
+    v7->SetPokemonState(a2);
     v7->SetPositionXY(a1->mX << 0xc, a1->mY << 0xc);
     v7->SetFacingAngle(0x6000);
     v7->mUnk_1ea = a1->mPoints;
-    v7->func_ov003_020f217c(a1->mStatus, 0);
+    v7->SetStatus(a1->mStatus, 0);
     v7->Enable();
     if (v3->mUnk_48 == 3) {
         v8 = v7->mUnk_1ea;
-        v7->mUnk_720.func_ov003_020f4504(3, v8, v7->func_ov003_020f1e60());
+        v7->mUnk_720.func_ov003_020f4504(3, v8, v7->GetMaxPoints());
     } else {
         v8 = v7->mUnk_1ea;
-        v7->mUnk_720.func_ov003_020f4504(4, v8, v7->func_ov003_020f1e60());
+        v7->mUnk_720.func_ov003_020f4504(4, v8, v7->GetMaxPoints());
     }
     if (gCurrentCaptureContext->func_ov003_020d40e0() != 0) {
         v7->mUnk_212 = v7->mUnk_212 & ~1;
@@ -229,17 +229,17 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f37b8(s32 a1, s32 a2, Capt
     v6->func_v26();
     v6->mUnk_1e6 = a3->mPokemonId;
     v6->mUnk_08 = a1;
-    v6->func_ov003_020f0fa4(a3->mPokemonId);
+    v6->LoadPokemon(a3->mPokemonId);
     v7 = v6->mUnk_248;
-    v6->func_ov003_020f12e0(a3->mUnk_06, 1);
-    v6->func_ov003_020f125c();
+    v6->SetGuardState(a3->mUnk_06, 1);
+    v6->LoadScript();
     a4->func_v0();
-    v6->func_ov003_020f158c(a4);
-    v6->mUnk_1ea = v6->func_ov003_020f1e60();
-    v6->func_ov003_020f217c(0, 0);
+    v6->SetPokemonState(a4);
+    v6->mUnk_1ea = v6->GetMaxPoints();
+    v6->SetStatus(0, 0);
     v6->Enable();
     v8 = v6->mUnk_1ea;
-    v6->mUnk_720.func_ov003_020f4504(v7->mUnk_48, v8, v6->func_ov003_020f1e60());
+    v6->mUnk_720.func_ov003_020f4504(v7->mUnk_48, v8, v6->GetMaxPoints());
     v9 = 0;
     for (v10 = 0; v10 < a2; v10++) {
         v9 += v10;
@@ -267,17 +267,17 @@ CCapturePokemon *CCapturePokemonManage::func_ov003_020f3968(s32 a1, s32 a2, Unko
     v1->func_v26();
     v1->mUnk_1e6 = a3->mUnk_04;
     v1->mUnk_08 = a1;
-    v1->func_ov003_020f0fa4(a3->mUnk_04);
+    v1->LoadPokemon(a3->mUnk_04);
     v2 = v1->mUnk_248;
-    v1->func_ov003_020f12e0(a3->mUnk_06, 1);
-    v1->func_ov003_020f125c();
+    v1->SetGuardState(a3->mUnk_06, 1);
+    v1->LoadScript();
     a4->func_v0();
-    v1->func_ov003_020f158c(a4);
-    v1->mUnk_1ea = v1->func_ov003_020f1e60();
-    v1->func_ov003_020f217c(0, 0);
+    v1->SetPokemonState(a4);
+    v1->mUnk_1ea = v1->GetMaxPoints();
+    v1->SetStatus(0, 0);
     v1->Enable();
     v3 = v1->mUnk_1ea;
-    v1->mUnk_720.func_ov003_020f4504(v2->mUnk_48, v3, v1->func_ov003_020f1e60());
+    v1->mUnk_720.func_ov003_020f4504(v2->mUnk_48, v3, v1->GetMaxPoints());
     v1->mUnk_212 = v1->mUnk_212 | 4;
     v4 = 0;
     for (v5 = 0; v5 < a2; v5++) {
@@ -401,7 +401,7 @@ s32 CCapturePokemonManage::func_ov003_020f3c80(Unkov003_020e16d0V *a1) {
     return v1;
 }
 
-s32 CCapturePokemonManage::func_ov003_020f3d04(Vec2 *a1, Unkov003_020eb170D *a2, s32 a3) {
+s32 CCapturePokemonManage::func_ov003_020f3d04(Vec2 *a1, HitSegment *a2, s32 a3) {
     Vec2 *v1;
     s32 v2;
     CCapturePokemon *v3;
@@ -441,11 +441,11 @@ s32 CCapturePokemonManage::func_ov003_020f3da0(s32 a1) {
         v3 = &b0;
         do {
             v4 = v2->mUnk_24c->mAssistRateIndex;
-            if (func_ov003_020edb24(a1, v4) >= 2) {
-                v1 = (v1 | 1) & 0xff;
+            if (GetEffectivenessLevel(a1, v4) >= 2) {
+                v1 = (v1 | EFFECTIVENESS_BIT_STRONG) & 0xff;
             }
-            if (func_ov003_020edb24(a1, v4) == 0) {
-                v1 = (v1 | 2) & 0xff;
+            if (GetEffectivenessLevel(a1, v4) == 0) {
+                v1 = (v1 | EFFECTIVENESS_BIT_WEAK) & 0xff;
             }
             v2 = CCapturePokemonManage::Next(v3);
         } while (v2);

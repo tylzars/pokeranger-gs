@@ -101,7 +101,7 @@ s32 CCaptureActor::func_v24(void *a1, s32 a2) {
     return DoesCircleOverlapSegment(a1, (UnkS32x3 *) &sp0);
 }
 
-s32 CCaptureActor::func_v25(Vec2 *a1, Unkov003_020eb170D *a2, s32 a3) {
+s32 CCaptureActor::func_v25(Vec2 *a1, HitSegment *a2, s32 a3) {
     if (mUnk_1e0 == 0) {
         return 0;
     }

@@ -28,289 +28,290 @@
 static inline s32 InArea980(const Vec2 &p) {
     return p.mX >= -0x40000 && p.mX < 0x140000 && p.mY >= -0x40000 && p.mY < 0x140000;
 }
-CActor *func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1) {
-    CActor *v3;
-    CActor *v1;
-    s32 v2;
-    ActorIterator sp8;
+CActor *FindNearestPokemonActor(CapturePartyAssistManage *a0, CapturePartyAssistManage *origin) {
+    CActor *actor;
+    CActor *nearest;
+    s32 bestDistance;
+    ActorIterator iterator;
 
-    sp8.Init((*&gCapturePokemonManage));
-    v1 = 0;
-    v2 = 0x400000;
-    for (v3 = sp8.Next(); v3; v3 = sp8.Next()) {
-        Vec2 p = *v3->GetPosition();
-        if (InArea980(p)) {
-            s32 dy = p.mY - a1->mUnk_04;
+    iterator.Init((*&gCapturePokemonManage));
+    nearest = NULL;
+    bestDistance = 0x400000;
+    for (actor = iterator.Next(); actor; actor = iterator.Next()) {
+        Vec2 position = *actor->GetPosition();
+        if (InArea980(position)) {
+            s32 dy = position.mY - origin->mPlaceY;
             if (dy < 0) {
                 dy = -dy;
             }
-            s32 dx = p.mX - a1->mUnk_00;
+            s32 dx = position.mX - origin->mPlaceX;
             if (dx < 0) {
                 dx = -dx;
             }
-            if (dx + dy < v2) {
-                v2 = dx + dy;
-                v1 = v3;
+            if (dx + dy < bestDistance) {
+                bestDistance = dx + dy;
+                nearest = actor;
             }
         }
     }
-    return v1;
+    return nearest;
 }
 
-u8 data_ov003_0211e694;
+u8 gPartyAssistItemCount;
 
-s32 Unkov003_020eb7c4::func_ov003_020eca68() {
-    class CCaptureCommandManage *a = gCaptureCommandManage;
+BOOL CapturePartyAssistManage::CheckAssistSkillHits() {
+    class CCaptureCommandManage *commandManage = gCaptureCommandManage;
 
-    if (mUnk_ed9 == 3 && mUnk_ed0 != NULL) {
-        BOOL b = FALSE;
+    if (mState == ASSIST_MANAGE_STATE_ACTING && mCurrentAssist != NULL) {
+        BOOL isAttacking = FALSE;
 
-        if (mUnk_ed0->mState >= CAPTURE_PARTY_ASSIST_STATE_ACTING &&
-            mUnk_ed0->mState < CAPTURE_PARTY_ASSIST_STATE_DONE) {
-            b = TRUE;
+        if (mCurrentAssist->mState >= CAPTURE_PARTY_ASSIST_STATE_ACTING &&
+            mCurrentAssist->mState < CAPTURE_PARTY_ASSIST_STATE_DONE) {
+            isAttacking = TRUE;
         }
-        if (b && a->IsPlayerCommandTaken(mUnk_eb4->mPlayerIndex) != 0) {
-            return mUnk_ed0->CheckSkillHits();
+        if (isAttacking && commandManage->IsPlayerCommandTaken(mPlayer->mPlayerIndex) != 0) {
+            return mCurrentAssist->CheckSkillHits();
         }
     }
-    return 0;
+    return FALSE;
 }
 
-s32 Unkov003_020eb7c4::func_ov003_020ecadc() {
-    if (mUnk_ed9 == 3 && mUnk_ed0 != NULL) {
-        BOOL b = FALSE;
+BOOL CapturePartyAssistManage::CheckAssistHitsTaken() {
+    if (mState == ASSIST_MANAGE_STATE_ACTING && mCurrentAssist != NULL) {
+        BOOL isAttacking = FALSE;
 
-        if (mUnk_ed0->mState >= CAPTURE_PARTY_ASSIST_STATE_ACTING &&
-            mUnk_ed0->mState < CAPTURE_PARTY_ASSIST_STATE_DONE) {
-            b = TRUE;
+        if (mCurrentAssist->mState >= CAPTURE_PARTY_ASSIST_STATE_ACTING &&
+            mCurrentAssist->mState < CAPTURE_PARTY_ASSIST_STATE_DONE) {
+            isAttacking = TRUE;
         }
-        if (b && mUnk_ed0->CheckHitsTaken() != FALSE) {
-            func_ov003_020ec814();
-            return 1;
+        if (isAttacking && mCurrentAssist->CheckHitsTaken() != FALSE) {
+            StartAssistHitLeave();
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void Unkov003_020ecb40::func_ov003_020ecb40() {
-    mUnk_7c.mFiles = 0;
-    mUnk_04.UnloadCharFile();
-    mUnk_04.UnloadPaletteFile();
-    mUnk_04.UnloadCellFile();
-    mUnk_04.UnloadAnimFile();
-    mUnk_17c.mFiles = 0;
-    mUnk_104.UnloadCharFile();
-    mUnk_104.UnloadPaletteFile();
-    mUnk_104.UnloadCellFile();
-    mUnk_104.UnloadAnimFile();
-    mUnk_204.mFiles = 0;
+void PartyAssistMenuItem::Release() {
+    mIconCell.mFiles = NULL;
+    mIconFiles.UnloadCharFile();
+    mIconFiles.UnloadPaletteFile();
+    mIconFiles.UnloadCellFile();
+    mIconFiles.UnloadAnimFile();
+    mAssistKindCell.mFiles = NULL;
+    mAssistKindFiles.UnloadCharFile();
+    mAssistKindFiles.UnloadPaletteFile();
+    mAssistKindFiles.UnloadCellFile();
+    mAssistKindFiles.UnloadAnimFile();
+    mGaugeCell.mFiles = NULL;
 }
 
-extern u8 data_ov003_0211e694;
+extern u8 gPartyAssistItemCount;
 
-void Unkov003_020ecb40::func_ov003_020ecba4(s32 a1) {
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    struct CG2DCell *v5;
+void PartyAssistMenuItem::Update(s32 frames) {
+    s32 gaugeAnim;
+    s32 slideTimer;
+    s32 slideX;
+    struct CG2DCell *partnerCell;
 
-    v1 = mUnk_00 * 0xa >> 0xc;
-    if (mUnk_2a2 != 0) {
-        v1 += 0xb;
+    gaugeAnim = mRechargeRatio * 0xa >> 0xc;
+    if (mIsRefilling != 0) {
+        gaugeAnim += 0xb;
     }
-    if (mUnk_298 != 0) {
-        mUnk_298 = mUnk_298 - 1;
-        v3 = mUnk_298;
-        v4 = (7 - data_ov003_0211e694 + mUnk_2a0) * 0x22 + 0xb + (v3 * (v3 + 1) << 2);
-        if (v4 > 0x100) {
-            v4 = 0x100;
+    if (mSlideTimer != 0) {
+        mSlideTimer = mSlideTimer - 1;
+        slideTimer = mSlideTimer;
+        slideX =
+            (PARTY_MENU_ITEM_MAX - gPartyAssistItemCount + mIndex) * 0x22 + 0xb + (slideTimer * (slideTimer + 1) << 2);
+        if (slideX > 0x100) {
+            slideX = 0x100;
         }
-        func_ov003_020ece40(v4 << 0xc, 0x94000);
+        SetPosition(slideX << 0xc, 0x94000);
     }
-    mUnk_204.SetAnimation(v1, 0x1000, 0);
-    mUnk_204.AdvanceAnimation();
-    v5 = mUnk_28c;
-    if (v5 != 0) {
-        if (v1 < 9) {
-            v5->SetAnimation(0xb, 0x1000, 0);
-        } else if (v1 == 9) {
-            v5->SetAnimation(0xc, 0x1000, 0);
+    mGaugeCell.SetAnimation(gaugeAnim, 0x1000, 0);
+    mGaugeCell.AdvanceAnimation();
+    partnerCell = mPartnerCell;
+    if (partnerCell != NULL) {
+        if (gaugeAnim < 9) {
+            partnerCell->SetAnimation(0xb, 0x1000, 0);
+        } else if (gaugeAnim == 9) {
+            partnerCell->SetAnimation(0xc, 0x1000, 0);
         } else {
-            v5->SetAnimation(0xd, 0x1000, 0);
+            partnerCell->SetAnimation(0xd, 0x1000, 0);
         }
-        mUnk_28c->AdvanceAnimation();
+        mPartnerCell->AdvanceAnimation();
     }
-    mUnk_7c.AdvanceAnimation();
-    mUnk_17c.AdvanceAnimation();
-    if ((mUnk_2a1 & 1) != 0) {
-        mUnk_2a4[0].Update(a1);
+    mIconCell.AdvanceAnimation();
+    mAssistKindCell.AdvanceAnimation();
+    if ((mEffectivenessBits & EFFECTIVENESS_BIT_STRONG) != 0) {
+        mMarks[0].Update(frames);
     }
-    if ((mUnk_2a1 & 2) != 0) {
-        mUnk_2a4[1].Update(a1);
+    if ((mEffectivenessBits & EFFECTIVENESS_BIT_WEAK) != 0) {
+        mMarks[1].Update(frames);
     }
-    mUnk_64c.Update(a1);
+    mBackActor.Update(frames);
 }
 
-void Unkov003_020ecb40::func_ov003_020ecd08() {
-    OamBuffer *v1;
-    s32 v2;
-    CG2DCell *v3;
-    s32 v4;
-    s32 v5;
-    struct Vec2 sp10;
-    struct Vec2 sp8;
-    struct Vec2 sp0;
+void PartyAssistMenuItem::Draw() {
+    OamBuffer *oamBuffer;
+    s32 y;
+    CG2DCell *partnerCell;
+    s32 iconY;
+    s32 kindY;
+    struct Vec2 position;
+    struct Vec2 iconPos;
+    struct Vec2 kindPos;
 
-    v1 = gScreenOamBuffers;
-    v2 = mUnk_294;
-    sp10.mX = mUnk_290;
-    sp10.mY = v2;
-    v3 = mUnk_28c;
-    if (v3 != 0) {
-        v3->DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp10);
+    oamBuffer = gScreenOamBuffers;
+    y = mY;
+    position.mX = mX;
+    position.mY = y;
+    partnerCell = mPartnerCell;
+    if (partnerCell != NULL) {
+        partnerCell->DrawToOamBuffer(GX_GetOBJVRamModeChar(), oamBuffer, &position);
     }
-    v4 = mUnk_294 + 0x3000;
-    sp8.mX = mUnk_290 + 0x3000;
-    sp8.mY = v4;
-    mUnk_7c.DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp8);
-    v5 = mUnk_294 + 0x16000;
-    sp0.mX = mUnk_290 + 0x3000;
-    sp0.mY = v5;
-    mUnk_17c.DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp0);
-    mUnk_204.DrawToOamBuffer(GX_GetOBJVRamModeChar(), v1, &sp10);
-    if ((mUnk_2a1 & 1) != 0) {
-        mUnk_2a4[0].Draw();
+    iconY = mY + 0x3000;
+    iconPos.mX = mX + 0x3000;
+    iconPos.mY = iconY;
+    mIconCell.DrawToOamBuffer(GX_GetOBJVRamModeChar(), oamBuffer, &iconPos);
+    kindY = mY + 0x16000;
+    kindPos.mX = mX + 0x3000;
+    kindPos.mY = kindY;
+    mAssistKindCell.DrawToOamBuffer(GX_GetOBJVRamModeChar(), oamBuffer, &kindPos);
+    mGaugeCell.DrawToOamBuffer(GX_GetOBJVRamModeChar(), oamBuffer, &position);
+    if ((mEffectivenessBits & EFFECTIVENESS_BIT_STRONG) != 0) {
+        mMarks[0].Draw();
     }
-    if ((mUnk_2a1 & 2) != 0) {
-        mUnk_2a4[1].Draw();
+    if ((mEffectivenessBits & EFFECTIVENESS_BIT_WEAK) != 0) {
+        mMarks[1].Draw();
     }
-    mUnk_64c.Draw();
+    mBackActor.Draw();
 }
 
-void Unkov003_020ecb40::func_ov003_020ece40(s32 a1, s32 a2) {
-    mUnk_290 = a1;
-    mUnk_294 = a2;
-    mUnk_2a4[0].SetPositionXY(a1 + 0x3000, a2 - 0x7000);
-    mUnk_2a4[1].SetPositionXY(a1 + 0x12000, a2 - 0x7000);
-    mUnk_64c.SetPositionXY(a1, a2 - 0x7000);
+void PartyAssistMenuItem::SetPosition(s32 x, s32 y) {
+    mX = x;
+    mY = y;
+    mMarks[0].SetPositionXY(x + 0x3000, y - 0x7000);
+    mMarks[1].SetPositionXY(x + 0x12000, y - 0x7000);
+    mBackActor.SetPositionXY(x, y - 0x7000);
 }
 
-Unkov003_020ecb40::Unkov003_020ecb40() {
-    mUnk_00 = 0;
-    mUnk_298 = 0;
-    mUnk_2a1 = 0;
-    mUnk_28c = 0;
+PartyAssistMenuItem::PartyAssistMenuItem() {
+    mRechargeRatio = 0;
+    mSlideTimer = 0;
+    mEffectivenessBits = 0;
+    mPartnerCell = NULL;
 }
 
-Unkov003_020ed1d0::Unkov003_020ed1d0() {
-    mUnk_04 = 0;
+PartyAssistMenu::PartyAssistMenu() {
+    mState = PARTY_MENU_STATE_NONE;
 }
 
-Unkov003_020ecb40::~Unkov003_020ecb40() {}
+PartyAssistMenuItem::~PartyAssistMenuItem() {}
 
-Unkov003_020ed1d0::~Unkov003_020ed1d0() {
-    func_ov003_020ed1d0();
+PartyAssistMenu::~PartyAssistMenu() {
+    Release();
 }
 
-void Unkov003_020ed1d0::func_ov003_020ed18c() {
-    s32 v2;
-    Unkov003_020ecb40 *v1;
+void PartyAssistMenu::Init() {
+    s32 i;
+    PartyAssistMenuItem *item;
 
-    v1 = mUnk_190;
-    v2 = 0;
+    item = mItems;
+    i = 0;
     do {
-        v1->func_ov003_020ecb40();
-        v2++;
-        v1++;
-    } while (v2 < 7);
-    mUnk_3a70 = 0;
-    mUnk_3a71 = 0xff;
-    mUnk_04 = 0;
+        item->Release();
+        i++;
+        item++;
+    } while (i < PARTY_MENU_ITEM_MAX);
+    mItemCount = 0;
+    mPartnerItemIndex = 0xff;
+    mState = PARTY_MENU_STATE_NONE;
 }
 
-void Unkov003_020ed1d0::func_ov003_020ed1d0() {
-    s32 v1;
-    struct Unkov003_020ecb40 *v2;
+void PartyAssistMenu::Release() {
+    s32 i;
+    struct PartyAssistMenuItem *item;
 
-    v1 = 0;
-    mUnk_108.mFiles = (ObjFiles *) v1;
-    v2 = mUnk_190;
+    i = 0;
+    mPartnerCell.mFiles = (ObjFiles *) i;
+    item = mItems;
     do {
-        v2->func_ov003_020ecb40();
-        v1++;
-        v2++;
-    } while (v1 < 7);
-    mUnk_08.UnloadCharFile();
-    mUnk_08.UnloadPaletteFile();
-    mUnk_08.UnloadCellFile();
-    mUnk_08.UnloadAnimFile();
-    mUnk_3a70 = 0;
-    mUnk_04 = 0;
+        item->Release();
+        i++;
+        item++;
+    } while (i < PARTY_MENU_ITEM_MAX);
+    mFiles.UnloadCharFile();
+    mFiles.UnloadPaletteFile();
+    mFiles.UnloadCellFile();
+    mFiles.UnloadAnimFile();
+    mItemCount = 0;
+    mState = PARTY_MENU_STATE_NONE;
 }
 
-void Unkov003_020ed1d0::func_ov003_020ed230() {
-    struct PokeParam *v3;
-    s32 v1;
-    s32 v5;
-    s32 v4;
-    Unkov003_020ecb40 *v2;
+void PartyAssistMenu::LoadFiles() {
+    struct PokeParam *pokeParam;
+    s32 i;
+    s32 iconNumber;
+    s32 assistKind;
+    PartyAssistMenuItem *item;
 
-    if (mUnk_04 != 0) {
+    if (mState != PARTY_MENU_STATE_NONE) {
         return;
     }
     if (gCurrentCaptureContext->IsSinglePlay()) {
-        LoadBinaryFile(&mUnk_08.mCellFile, 0x1ab6);
-        LoadBinaryFile(&mUnk_08.mAnimFile, 0x1ab7);
-        LoadBinaryFile(&mUnk_08.mCharFile, 0x1ab8);
-        LoadBinaryFile(&mUnk_08.mPaletteFile, 0x1ab9);
+        LoadBinaryFile(&mFiles.mCellFile, 0x1ab6);
+        LoadBinaryFile(&mFiles.mAnimFile, 0x1ab7);
+        LoadBinaryFile(&mFiles.mCharFile, 0x1ab8);
+        LoadBinaryFile(&mFiles.mPaletteFile, 0x1ab9);
     } else {
-        LoadBinaryFile(&mUnk_08.mCellFile, 0x1aba);
-        LoadBinaryFile(&mUnk_08.mAnimFile, 0x1abb);
-        LoadBinaryFile(&mUnk_08.mCharFile, 0x1abc);
-        LoadBinaryFile(&mUnk_08.mPaletteFile, 0x1abd);
+        LoadBinaryFile(&mFiles.mCellFile, 0x1aba);
+        LoadBinaryFile(&mFiles.mAnimFile, 0x1abb);
+        LoadBinaryFile(&mFiles.mCharFile, 0x1abc);
+        LoadBinaryFile(&mFiles.mPaletteFile, 0x1abd);
     }
-    v1 = 0;
-    if (v1 < mUnk_3a70) {
-        v2 = mUnk_190;
+    i = 0;
+    if (i < mItemCount) {
+        item = mItems;
         do {
-            if (v2) {
-                v3 = gPokeParamTable.GetEntry(v2->mUnk_29a);
-                v4 = v3->mAssistKind;
-                v5 = v3->mIconNumber;
-                if (!gCurrentCaptureContext->IsSinglePlay() && v4 == POKE_ASSIST_RECOVER) {
-                    v4 = 3;
+            if (item) {
+                pokeParam = gPokeParamTable.GetEntry(item->mPokemonId);
+                assistKind = pokeParam->mAssistKind;
+                iconNumber = pokeParam->mIconNumber;
+                if (!gCurrentCaptureContext->IsSinglePlay() && assistKind == POKE_ASSIST_RECOVER) {
+                    assistKind = 3;
                 }
-                LoadBinaryFile(&v2->mUnk_04.mCellFile, (v5 << 2) + 0xe7a);
-                LoadBinaryFile(&v2->mUnk_04.mAnimFile, (v5 << 2) + 0xe79);
-                LoadBinaryFile(&v2->mUnk_04.mCharFile, (v5 << 2) + 0xe7b);
-                LoadBinaryFile(&v2->mUnk_04.mPaletteFile, (v5 << 2) + 0xe7c);
-                LoadBinaryFile(&v2->mUnk_104.mCellFile, (v4 << 2) + 0xe02);
-                LoadBinaryFile(&v2->mUnk_104.mAnimFile, (v4 << 2) + 0xe01);
-                LoadBinaryFile(&v2->mUnk_104.mCharFile, (v4 << 2) + 0xe03);
-                LoadBinaryFile(&v2->mUnk_104.mPaletteFile, (v4 << 2) + 0xe04);
+                LoadBinaryFile(&item->mIconFiles.mCellFile, (iconNumber << 2) + 0xe7a);
+                LoadBinaryFile(&item->mIconFiles.mAnimFile, (iconNumber << 2) + 0xe79);
+                LoadBinaryFile(&item->mIconFiles.mCharFile, (iconNumber << 2) + 0xe7b);
+                LoadBinaryFile(&item->mIconFiles.mPaletteFile, (iconNumber << 2) + 0xe7c);
+                LoadBinaryFile(&item->mAssistKindFiles.mCellFile, (assistKind << 2) + 0xe02);
+                LoadBinaryFile(&item->mAssistKindFiles.mAnimFile, (assistKind << 2) + 0xe01);
+                LoadBinaryFile(&item->mAssistKindFiles.mCharFile, (assistKind << 2) + 0xe03);
+                LoadBinaryFile(&item->mAssistKindFiles.mPaletteFile, (assistKind << 2) + 0xe04);
             }
-            v1++;
-            v2++;
-        } while (v1 < mUnk_3a70);
+            i++;
+            item++;
+        } while (i < mItemCount);
     }
-    mUnk_04 = 1;
+    mState = PARTY_MENU_STATE_LOADING;
 }
 
-void Unkov003_020ed1d0::func_ov003_020ed3e0(s32 a1, s32 a2) {
-    Unkov003_020ecb40 *v1;
+void PartyAssistMenu::AddItem(s32 pokemonId, s32 isPartner) {
+    PartyAssistMenuItem *item;
 
-    v1 = &mUnk_190[mUnk_3a70];
-    if (!v1) {
+    item = &mItems[mItemCount];
+    if (!item) {
         return;
     }
-    v1->mUnk_29a = a1;
-    v1->mUnk_2a0 = mUnk_3a70;
-    if (a2 != 0) {
-        mUnk_3a71 = mUnk_3a70;
-        v1->mUnk_28c = &mUnk_108;
+    item->mPokemonId = pokemonId;
+    item->mIndex = mItemCount;
+    if (isPartner != 0) {
+        mPartnerItemIndex = mItemCount;
+        item->mPartnerCell = &mPartnerCell;
     }
-    mUnk_3a70 += 1;
-    data_ov003_0211e694 = mUnk_3a70 & 0xff;
+    mItemCount += 1;
+    gPartyAssistItemCount = mItemCount & 0xff;
 }
 
-Unkov003_020ed1d0 data_ov003_0211e6a4;
+PartyAssistMenu gPartyAssistMenu;

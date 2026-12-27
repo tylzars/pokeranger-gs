@@ -5,67 +5,79 @@
 #include "main/code_0200ab40.h"
 #include "main/code_0200fbcc.h"
 
-struct Unkov003_020eb7c4;
-struct Unkov003_020ecb40;
-struct Unkov003_020ed1d0;
+struct CapturePartyAssistManage;
+struct PartyAssistMenuItem;
+struct PartyAssistMenu;
 
-struct Unkov003_020ecb40 {
-    Unkov003_020ecb40();
-    ~Unkov003_020ecb40();
-    void func_ov003_020ecb40();
-    void func_ov003_020ecba4(s32 a1);
-    void func_ov003_020ecd08();
-    void func_ov003_020ece40(s32 a1, s32 a2);
+// bits of mEffectivenessBits
+#define EFFECTIVENESS_BIT_STRONG 1
+#define EFFECTIVENESS_BIT_WEAK 2
+struct PartyAssistMenuItem {
+    PartyAssistMenuItem();
+    ~PartyAssistMenuItem();
+    void Release();
+    void Update(s32 a1);
+    void Draw();
+    void SetPosition(s32 a1, s32 a2);
 
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ ObjFiles mUnk_04;
-    /* 07c */ CG2DCell mUnk_7c;
-    /* 104 */ ObjFiles mUnk_104;
-    /* 17c */ CG2DCell mUnk_17c;
-    /* 204 */ CG2DCell mUnk_204;
-    /* 28c */ CG2DCell *mUnk_28c;
-    /* 290 */ s32 mUnk_290;
-    /* 294 */ s32 mUnk_294;
-    /* 298 */ u16 mUnk_298;
-    /* 29a */ u16 mUnk_29a;
-    /* 29c */ s32 mUnk_29c;
-    /* 2a0 */ u8 mUnk_2a0;
-    /* 2a1 */ u8 mUnk_2a1;
-    /* 2a2 */ u8 mUnk_2a2;
+    /* 000 */ s32 mRechargeRatio;
+    /* 004 */ ObjFiles mIconFiles;
+    /* 07c */ CG2DCell mIconCell;
+    /* 104 */ ObjFiles mAssistKindFiles;
+    /* 17c */ CG2DCell mAssistKindCell;
+    /* 204 */ CG2DCell mGaugeCell;
+    /* 28c */ CG2DCell *mPartnerCell;
+    /* 290 */ s32 mX;
+    /* 294 */ s32 mY;
+    /* 298 */ u16 mSlideTimer;
+    /* 29a */ u16 mPokemonId;
+    /* 29c */ BOOL mIsUsable;
+    /* 2a0 */ u8 mIndex;
+    /* 2a1 */ u8 mEffectivenessBits;
+    /* 2a2 */ u8 mIsRefilling;
     /* 2a3 */ u8 pad_2a3[0x1];
-    /* 2a4 */ CActor mUnk_2a4[2];
-    /* 64c */ CActor mUnk_64c;
+    /* 2a4 */ CActor mMarks[2];
+    /* 64c */ CActor mBackActor;
 };
 
-struct Unkov003_020ed1d0 {
-    Unkov003_020ed1d0();
-    ~Unkov003_020ed1d0();
-    void func_ov003_020ed18c();
-    void func_ov003_020ed1d0();
-    void func_ov003_020ed230();
-    void func_ov003_020ed3e0(s32 a1, s32 a2);
-    s32 func_ov003_020ed44c();
-    void func_ov003_020ed870(s32 a1);
-    void func_ov003_020ed91c();
-    void func_ov003_020ed968();
-    void func_ov003_020ed9f4();
-    void func_ov003_020eda50();
-    s32 func_ov003_020eda68(s32 a1, s32 a2);
-    Unkov003_020ecb40 *func_ov003_020ed44c_inline(s32 a1) {
-        return a1 < mUnk_3a70 ? &mUnk_190[a1] : NULL;
+// states of the party assist menu
+#define PARTY_MENU_STATE_NONE 0
+#define PARTY_MENU_STATE_LOADING 1
+#define PARTY_MENU_STATE_CLOSED 2
+#define PARTY_MENU_STATE_OPENING 3
+#define PARTY_MENU_STATE_OPEN 4
+#define PARTY_MENU_ITEM_MAX 7
+// added to the index of a touched item that still recharges
+#define PARTY_MENU_ITEM_RECHARGING 10
+struct PartyAssistMenu {
+    PartyAssistMenu();
+    ~PartyAssistMenu();
+    void Init();
+    void Release();
+    void LoadFiles();
+    void AddItem(s32 a1, s32 a2);
+    BOOL UpdateSetup();
+    void Update(s32 a1);
+    void Draw();
+    void Open();
+    void Close();
+    void CloseIfOpen();
+    s32 GetTouchedItem(s32 a1, s32 a2);
+    PartyAssistMenuItem *UpdateSetup_inline(s32 a1) {
+        return a1 < mItemCount ? &mItems[a1] : NULL;
     }
 
     /* 0000 */ u8 pad_00[0x4];
-    /* 0004 */ u8 mUnk_04;
+    /* 0004 */ u8 mState;
     /* 0005 */ u8 pad_05[0x3];
-    /* 0008 */ ObjFiles mUnk_08;
+    /* 0008 */ ObjFiles mFiles;
     /* 0080 */ CG2DCell mUnk_80;
-    /* 0108 */ CG2DCell mUnk_108;
-    /* 0190 */ Unkov003_020ecb40 mUnk_190[7];
-    /* 3a70 */ u8 mUnk_3a70;
-    /* 3a71 */ u8 mUnk_3a71;
+    /* 0108 */ CG2DCell mPartnerCell;
+    /* 0190 */ PartyAssistMenuItem mItems[PARTY_MENU_ITEM_MAX];
+    /* 3a70 */ u8 mItemCount;
+    /* 3a71 */ u8 mPartnerItemIndex;
     /* 3a72 */ u8 pad_3a72[0x2];
     /* 3a74 */ COBJText mUnk_3a74;
 };
 
-class CActor *func_ov003_020ec980(Unkov003_020eb7c4 *a0, Unkov003_020eb7c4 *a1);
+class CActor *FindNearestPokemonActor(CapturePartyAssistManage *a0, CapturePartyAssistManage *origin);

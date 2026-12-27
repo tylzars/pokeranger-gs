@@ -580,8 +580,8 @@ s32 CCapturePichuSupport::CheckSkillHits() {
                                                   support->mPowerScale);
                                 }
                                 s32 effectiveness =
-                                    func_ov003_020edb3c(gPichuSupportSettings.mSkillSettings[i].mAssistKind,
-                                                        pokemon->mUnk_24c->mAssistRateIndex);
+                                    GetEffectivenessFactor(gPichuSupportSettings.mSkillSettings[i].mAssistKind,
+                                                           pokemon->mUnk_24c->mAssistRateIndex);
                                 u16 damage = support->mPower * FX_Mul(rate, effectiveness) >> 0xc;
                                 if (damage < 1) {
                                     damage = 1;

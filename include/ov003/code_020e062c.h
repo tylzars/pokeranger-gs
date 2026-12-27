@@ -5,7 +5,7 @@
 class CCapturePlayer;
 class CSkyCapturePlayer;
 struct CapturePichuSupportControl;
-struct Unkov003_020eb7c4;
+struct CapturePartyAssistManage;
 
 struct CapturePartyAssist;
 BOOL IsPartyAssistAttacking(CCapturePlayer *player);

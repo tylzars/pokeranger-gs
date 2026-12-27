@@ -99,7 +99,7 @@ void CWaterPlayer::Update(s32 a1) {
     v2 = &mUnk_740;
     if (v2->mEnabled) {
         v2->Update(a1);
-        if (v2->mAnimPlayer.func_ov003_020efebc_inline() == 1) {
+        if (v2->mAnimPlayer.UpdateAction_inline() == 1) {
             v2->Disable();
         }
     }

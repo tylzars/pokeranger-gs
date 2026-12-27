@@ -118,7 +118,7 @@ void CSkyCapturePokemon::Update(s32 a1) {
         CCaptureActor::Update(a1);
         return;
     }
-    func_ov003_020ef63c(a1);
+    UpdatePokemon(a1);
     if ((mUnk_4000 & 1) == 0) {
         return;
     }

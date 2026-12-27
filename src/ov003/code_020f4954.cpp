@@ -111,7 +111,7 @@ void CCapturePokemon::func_ov003_020f4a14(CapturePokemonRecord *a1) {
             if ((a1->mHitFlags & 1) != 0) {
                 sp0.mUnk_00_3[3] = a1->mComboCount;
             }
-            func_ov003_020f2690(v4, 1, &sp0);
+            ExecCommand(v4, 1, &sp0);
         }
     }
     if (!IsCaptureHost()) {
@@ -119,23 +119,23 @@ void CCapturePokemon::func_ov003_020f4a14(CapturePokemonRecord *a1) {
         if (v5 != 0) {
             v6 = v5 & 0xff;
             if (v6 != mUnk_213) {
-                func_ov003_020f217c(v6, 0);
+                SetStatus(v6, 0);
             }
         } else {
-            func_ov003_020f217c(0, 0);
+            SetStatus(0, 0);
         }
         if ((a1->mStatusBits & 0x80) != 0) {
             if (mUnk_1e8 != 1) {
-                func_ov003_020f12e0(1, 0);
+                SetGuardState(1, 0);
             }
         } else if (mUnk_1e8 == 1) {
-            func_ov003_020f12e0(0, 0);
+            SetGuardState(0, 0);
         }
         if ((a1->mStatusBits & 0x40) != 0) {
             mUnk_21d = 1;
             mUnk_21c = 1;
             v8 = a1->mUnk_0a;
-            mUnk_220 = (0xff - v8) * func_ov003_020f1e60() / 0xff;
+            mUnk_220 = (0xff - v8) * GetMaxPoints() / 0xff;
         } else {
             mUnk_21d = 0;
             mUnk_21c = 0;
@@ -144,7 +144,7 @@ void CCapturePokemon::func_ov003_020f4a14(CapturePokemonRecord *a1) {
         mUnk_20c = a1->mGuardPoints;
         mUnk_1ea = a1->mPoints;
         if (mUnk_21a != 1 && mUnk_1ea == 0) {
-            func_ov003_020f1a0c();
+            StartCapture();
         }
     }
     mUnk_708 = a1->mDamage;

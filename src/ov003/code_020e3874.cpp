@@ -154,8 +154,8 @@ BOOL CCapturePlayer::ExecCommand(s32 command, union Unkov003_020e3874 *args) {
             position[0] = args->mUnk_00_2[1] << 0xc;
             position[1] = args->mUnk_00_2[2] << 0xc;
             s32 placeArg = args->mUnk_00_2[3];
-            mAssistManage->func_ov003_020ec630(mPartyIndex);
-            mAssistManage->func_ov003_020ec748((struct Unkov003_020eb7c4 *) position, placeArg);
+            mAssistManage->SetCurrentAssist(mPartyIndex);
+            mAssistManage->PlaceAssist((struct CapturePartyAssistManage *) position, placeArg);
             if (mContext->IsSinglePlay() != 0) {
                 CheckEffectiveAssist();
                 if (mStats.mAssistBonusState == CAPTURE_ASSIST_BONUS_POSSIBLE) {

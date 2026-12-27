@@ -23,7 +23,7 @@ class CCaptureCircle;
 union Unkov003_020e3874;
 struct CapturePokeAssistManage;
 struct PokeAssistData;
-struct Unkov003_020eb7c4;
+struct CapturePartyAssistManage;
 struct Vec3;
 struct Vec2;
 
@@ -244,7 +244,7 @@ public:
     /* 2738 */ s32 mLineSoundPitch;
     /* 273c */ struct CapturePokeAssistManage mPokeAssist;
     /* 33a8 */ struct CaptureComboCounter *mComboCounter;
-    /* 33ac */ struct Unkov003_020eb7c4 *mAssistManage;
+    /* 33ac */ struct CapturePartyAssistManage *mAssistManage;
     /* 33b0 */ struct CapturePichuSupportControl *mPichuSupport;
     /* 33b4 */ struct ActorData *mChargeEffectData;
     /* 33b8 */ u8 pad_33b8[0x4];

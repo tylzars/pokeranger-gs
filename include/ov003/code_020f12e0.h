@@ -16,4 +16,4 @@ class CCapturePokemon;
 struct Unkov003_020f26f4B;
 class CCaptureActorDataManage;
 
-void func_ov003_020f14dc(s32 a0, CCaptureActorDataManage *a1);
+void RequestCapturePokemonFiles(s32 pokemonId, CCaptureActorDataManage *dataManage);

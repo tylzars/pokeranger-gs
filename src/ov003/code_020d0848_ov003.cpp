@@ -451,7 +451,7 @@ void CCaptureCommandManage::StoreLineHit(s32 pokemonIndex, s32 hitFlags, s32 pow
     if (!pokemon) {
         return;
     }
-    damage = pokemon->func_ov003_020f2200(power, combo, lineValue);
+    damage = pokemon->TakeLineDamage(power, combo, lineValue);
     waitFrames = mDamageWaitFrames[pokemonIndex];
     guardState = pokemon->mUnk_1e8;
     if (waitFrames == 0) {
@@ -486,7 +486,7 @@ void CCaptureCommandManage::StoreSkillHit(s32 pokemonIndex, s32 power, s32 statu
         return;
     }
     guardState = pokemon->mUnk_1e8;
-    damage = pokemon->func_ov003_020f235c(power, status, duration);
+    damage = pokemon->TakeSkillDamage(power, status, duration);
     waitFrames = mDamageWaitFrames[pokemonIndex];
     if (waitFrames == 0) {
         mPendingDamage[pokemonIndex] = (s16) damage;
@@ -510,7 +510,7 @@ void CCaptureCommandManage::StartDelayedHit(s32 pokemonIndex, s32 ratio) {
     if (pokemon == NULL) {
         return;
     }
-    pokemon->func_ov003_020f24c0(ratio);
+    pokemon->StartDelayedHit(ratio);
 }
 
 void CCaptureCommandManage::ApplyDelayedHit(s32 pokemonIndex) {
@@ -528,7 +528,7 @@ void CCaptureCommandManage::ApplyDelayedHit(s32 pokemonIndex) {
         return;
     }
     guardState = pokemon->mUnk_1e8;
-    damage = pokemon->func_ov003_020f24fc();
+    damage = pokemon->ApplyDelayedHit();
     waitFrames = mDamageWaitFrames[pokemonIndex];
     if (waitFrames == 0) {
         mPendingDamage[pokemonIndex] = damage;

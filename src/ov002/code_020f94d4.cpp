@@ -584,7 +584,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
         case 1:
             if (mAnimId != 0x1000000) {
                 mShownMoveState = 2;
-            } else if (mAnimPlayer.func_ov003_020efebc_inline()) {
+            } else if (mAnimPlayer.UpdateAction_inline()) {
                 mShownMoveState = 2;
             }
             break;
@@ -597,7 +597,7 @@ void CFieldPokemon::UpdateAnimMove(s32 elapsedFrames) {
         case 3:
             if (mAnimId != 0x4000000) {
                 mShownMoveState = 4;
-            } else if (mAnimPlayer.func_ov003_020efebc_inline()) {
+            } else if (mAnimPlayer.UpdateAction_inline()) {
                 mShownMoveState = 4;
             }
             break;

@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unkov003_020eb7c4;
+struct CapturePartyAssistManage;
 struct Vec2;
 struct CapturePartyAssist;

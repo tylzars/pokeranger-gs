@@ -35,497 +35,502 @@
 #include "main/code_02010668.h"
 #include "fx_mtx44.h"
 
-void Unkov003_020eb7c4::func_ov003_020ebd18(s32 a1) {
-    s32 v1;
-    CActor *v4;
-    struct CapturePartyAssist *v5;
-    s32 v6;
-    CActor *v7;
-    CActor *v8;
-    s32 v9;
-    s32 v10;
-    CActor *v11;
-    s32 v12;
+void CapturePartyAssistManage::Update(s32 frames) {
+    s32 i;
+    CActor *effect;
+    struct CapturePartyAssist *assist;
+    s32 state;
+    CActor *placingActor;
+    CActor *droppingActor;
+    s32 timer;
+    BOOL isLoaded;
+    CActor *placeActor;
+    BOOL isDone;
 
-    if (func_ov003_020ebbd0() == 0) {
+    if (SetupEffectActors() == FALSE) {
         return;
     }
-    for (v1 = 0; v1 < mUnk_ed5; v1++) {
-        mUnk_ec8[v1].Update(a1);
+    for (i = 0; i < mAssistCount; i++) {
+        mAssists[i].Update(frames);
     }
-    for (s32 v3 = 0; v3 < 8; v3++) {
-        v4 = &mUnk_14[v3];
-        v4->Update(a1);
+    for (s32 j = 0; j < ASSIST_HIT_EFFECT_COUNT; j++) {
+        effect = &mHitEffects[j];
+        effect->Update(frames);
     }
-    v5 = mUnk_ed0;
-    if (!v5) {
+    assist = mCurrentAssist;
+    if (!assist) {
         return;
     }
-    v6 = mUnk_ed9;
-    switch (v6) {
-        case 1:
-            v7 = mUnk_ec0;
-            v7->Update(a1);
+    state = mState;
+    switch (state) {
+        case ASSIST_MANAGE_STATE_PLACING:
+            placingActor = mEntryActor;
+            placingActor->Update(frames);
             break;
-        case 2:
-            func_ov003_020ec0f0(a1);
-            v8 = mUnk_ec0;
-            v8->Update(a1);
-            v9 = mUnk_eda;
-            if (v9 == 0) {
-                v10 = mUnk_ed0->mLoadState == CAPTURE_PARTY_ASSIST_LOAD_READY;
-                if (v10 != 0) {
-                    v11 = mUnk_ec0;
-                    v11->mDrawImp.mScaleX = 0x1000;
-                    v11->mDrawImp.mScaleY = 0x1000;
-                    mUnk_ed0->Enter(this, mUnk_10, mUnk_ec0);
-                    mUnk_ed9 = 3;
+        case ASSIST_MANAGE_STATE_DROPPING:
+            UpdateDrop(frames);
+            droppingActor = mEntryActor;
+            droppingActor->Update(frames);
+            timer = mDropTimer;
+            if (timer == 0) {
+                isLoaded = mCurrentAssist->mLoadState == CAPTURE_PARTY_ASSIST_LOAD_READY;
+                if (isLoaded != FALSE) {
+                    placeActor = mEntryActor;
+                    placeActor->mDrawImp.mScaleX = 0x1000;
+                    placeActor->mDrawImp.mScaleY = 0x1000;
+                    mCurrentAssist->Enter(this, mPlaceAngle, mEntryActor);
+                    mState = ASSIST_MANAGE_STATE_ACTING;
                 }
             } else {
-                mUnk_eda = v9 - 1;
+                mDropTimer = timer - 1;
             }
             break;
-        case 3:
-            v12 = v5->mState == CAPTURE_PARTY_ASSIST_STATE_DONE;
-            if (v12 != 0) {
-                mUnk_ed9 = 4;
+        case ASSIST_MANAGE_STATE_ACTING:
+            isDone = assist->mState == CAPTURE_PARTY_ASSIST_STATE_DONE;
+            if (isDone != FALSE) {
+                mState = ASSIST_MANAGE_STATE_DONE;
             }
             break;
-        case 4:
+        case ASSIST_MANAGE_STATE_DONE:
             break;
     }
-    func_ov003_020ebe90(a1);
+    UpdateShadow(frames);
 }
 
-static inline s32 func_ov003_020ebe90_inline(CActor *a0) {
+static inline s32 UpdateShadow_inline(CActor *a0) {
     return a0->mAnimPlayer.mHeight;
 }
 
-void Unkov003_020eb7c4::func_ov003_020ebe90(s32 a1) {
-    CapturePartyAssist *v1;
-    CActor *v2;
-    s32 v3;
-    CActor *v4;
-    CActor *v5;
-    CActor *v6;
-    Vec2 *v7;
-    s32 v8;
-    s32 v9;
-    CActor *v10;
-    s32 v11;
-    CActor *v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    CActor *v16;
-    CActor *v17;
-    struct Vec2 sp0;
+void CapturePartyAssistManage::UpdateShadow(s32 frames) {
+    CapturePartyAssist *assist;
+    CActor *shadow;
+    s32 state;
+    CActor *actor;
+    CActor *shownActor;
+    CActor *positionActor;
+    Vec2 *position;
+    s32 x;
+    s32 y;
+    CActor *placedShadow;
+    s32 headroom;
+    CActor *scaledShadow;
+    s32 baseScale;
+    s32 share;
+    s32 scale;
+    CActor *updatedShadow;
+    CActor *hiddenShadow;
+    struct Vec2 shadowPos;
 
-    v1 = mUnk_ed0;
-    if (!v1 || !((v2 = mUnk_ec4))) {
+    assist = mCurrentAssist;
+    if (!assist || !((shadow = mShadow))) {
         return;
     }
-    v3 = mUnk_ed9;
-    if (v3 != 2 && v3 != 3) {
+    state = mState;
+    if (state != ASSIST_MANAGE_STATE_DROPPING && state != ASSIST_MANAGE_STATE_ACTING) {
         return;
     }
-    if (v3 == 2) {
-        v4 = mUnk_ec0;
-    } else if (v1->mShowsEntryActor == FALSE) {
-        v4 = &v1->mActor;
+    if (state == ASSIST_MANAGE_STATE_DROPPING) {
+        actor = mEntryActor;
+    } else if (assist->mShowsEntryActor == FALSE) {
+        actor = &assist->mActor;
     } else {
-        v4 = v1->mEntryActor;
-        if (!v4) {
-            v4 = &v1->mActor;
+        actor = assist->mEntryActor;
+        if (!actor) {
+            actor = &assist->mActor;
         }
     }
-    v5 = v4;
-    v5->GetPosition();
-    if (v4->mHeightMotion.mBaseHeight + v4->mHeightMotion.mOffset + func_ov003_020ebe90_inline(v4) < 0x60000) {
-        v6 = v4;
-        v7 = v6->GetPosition();
-        v8 = v7->mX;
-        v9 = v7->mY;
-        sp0.mX = v8;
-        sp0.mY = v9;
-        sp0.mX = v8 + v4->mAnimPlayer.mOffset.mX;
-        sp0.mY = v9 + v4->mAnimPlayer.mOffset.mY;
-        v10 = mUnk_ec4;
-        v10->SetPosition(&sp0);
-        v11 = 0x60000 - (v4->mHeightMotion.mBaseHeight + v4->mHeightMotion.mOffset + func_ov003_020ebe90_inline(v4));
-        v13 = mUnk_ed0->mPokeParam->mShadowScale * 0x1000 >> 6;
-        v14 = (((s64) v11 * 0x1000) / 0x60000);
-        v15 = FX_Mul(v13, v14);
-        v12 = mUnk_ec4;
-        v12->mDrawImp.mScaleX = v15;
-        v12->mDrawImp.mScaleY = v15;
-        v16 = mUnk_ec4;
-        v16->Update(a1);
+    shownActor = actor;
+    shownActor->GetPosition();
+    if (actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset + UpdateShadow_inline(actor) < 0x60000) {
+        positionActor = actor;
+        position = positionActor->GetPosition();
+        x = position->mX;
+        y = position->mY;
+        shadowPos.mX = x;
+        shadowPos.mY = y;
+        shadowPos.mX = x + actor->mAnimPlayer.mOffset.mX;
+        shadowPos.mY = y + actor->mAnimPlayer.mOffset.mY;
+        placedShadow = mShadow;
+        placedShadow->SetPosition(&shadowPos);
+        headroom =
+            0x60000 - (actor->mHeightMotion.mBaseHeight + actor->mHeightMotion.mOffset + UpdateShadow_inline(actor));
+        baseScale = mCurrentAssist->mPokeParam->mShadowScale * 0x1000 >> 6;
+        share = (((s64) headroom * 0x1000) / 0x60000);
+        scale = FX_Mul(baseScale, share);
+        scaledShadow = mShadow;
+        scaledShadow->mDrawImp.mScaleX = scale;
+        scaledShadow->mDrawImp.mScaleY = scale;
+        updatedShadow = mShadow;
+        updatedShadow->Update(frames);
         return;
     }
-    v17 = mUnk_ec4;
-    v17->SetPositionXY(0x200000, 0);
+    hiddenShadow = mShadow;
+    hiddenShadow->SetPositionXY(0x200000, 0);
 }
 
-void Unkov003_020eb7c4::func_ov003_020ec010(s32 a1, s32 a2) {
-    s32 v1;
-    CActor *v2;
-    Vec2 *v3;
-    s32 v4;
-    s32 v5;
-    CActor *v6;
+void CapturePartyAssistManage::SetPlacePosition(s32 touchX, s32 touchY) {
+    s32 angle;
+    CActor *nearest;
+    Vec2 *position;
+    s32 diffY;
+    s32 diffX;
+    CActor *actor;
 
-    mUnk_00 = a1 << 0xc;
-    mUnk_04 = a2 << 0xc;
-    v1 = 0;
-    v2 = func_ov003_020ec980(this, this);
-    if (v2) {
-        v3 = v2->GetPosition();
-        mUnk_08 = v3->mX;
-        mUnk_0c = v3->mY;
+    mPlaceX = touchX << 0xc;
+    mPlaceY = touchY << 0xc;
+    angle = 0;
+    nearest = FindNearestPokemonActor(this, this);
+    if (nearest) {
+        position = nearest->GetPosition();
+        mTargetX = position->mX;
+        mTargetY = position->mY;
     }
-    v5 = mUnk_08 - mUnk_00;
-    v4 = mUnk_0c - mUnk_04;
-    if (v5 != 0 || v4 != 0) {
-        v1 = FX_Atan2Idx(v4, v5);
+    diffX = mTargetX - mPlaceX;
+    diffY = mTargetY - mPlaceY;
+    if (diffX != 0 || diffY != 0) {
+        angle = FX_Atan2Idx(diffY, diffX);
     }
-    mUnk_10 = v1;
-    if (!mUnk_ed0) {
+    mPlaceAngle = angle;
+    if (!mCurrentAssist) {
         return;
     }
-    v6 = mUnk_ec0;
-    v6->SetPositionXY(mUnk_00, mUnk_04);
-    mUnk_ec0->SetFacingAngle(mUnk_10);
-    mUnk_ed0->SetPosition(this, mUnk_10);
+    actor = mEntryActor;
+    actor->SetPositionXY(mPlaceX, mPlaceY);
+    mEntryActor->SetFacingAngle(mPlaceAngle);
+    mCurrentAssist->SetPosition(this, mPlaceAngle);
 }
 
-void Unkov003_020eb7c4::func_ov003_020ec0c0() {
-    mUnk_eda = 0x1e;
-    mUnk_ec0->mHeightMotion.mBaseHeight = 0x100000;
+void CapturePartyAssistManage::StartDrop() {
+    mDropTimer = 0x1e;
+    mEntryActor->mHeightMotion.mBaseHeight = 0x100000;
     gSoundManager.StartSeqArc(0x124);
 }
 
-void Unkov003_020eb7c4::func_ov003_020ec0f0(s32 a1) {
-    s32 v3;
-    CActor *v2;
-    s32 v1;
+void CapturePartyAssistManage::UpdateDrop(s32 frames) {
+    s32 stretch;
+    CActor *actor;
+    s32 timer;
 
-    v1 = mUnk_eda;
-    mUnk_ec0->mHeightMotion.mBaseHeight = v1 * (v1 * v1) * 0x333;
-    v2 = mUnk_ec0;
-    v3 = 0xa - mUnk_eda;
-    if (v3 < 0) {
-        v3 = 0;
+    timer = mDropTimer;
+    mEntryActor->mHeightMotion.mBaseHeight = timer * (timer * timer) * 0x333;
+    actor = mEntryActor;
+    stretch = 0xa - mDropTimer;
+    if (stretch < 0) {
+        stretch = 0;
     }
-    v2->mDrawImp.mScaleX = _ffix(_fmul(0x45800000, _fmul(0x3dcccccd, _fflt(v3))));
-    v2->mDrawImp.mScaleY = _ffix(_fmul(0x45800000, _fadd(0x3f800000, _fmul(0x3dcccccd, _fflt(0xa - v3)))));
+    actor->mDrawImp.mScaleX = _ffix(_fmul(0x45800000, _fmul(0x3dcccccd, _fflt(stretch))));
+    actor->mDrawImp.mScaleY = _ffix(_fmul(0x45800000, _fadd(0x3f800000, _fmul(0x3dcccccd, _fflt(0xa - stretch)))));
 }
 
-void Unkov003_020eb7c4::func_ov003_020ec190() {
-    s32 v2;
-    CActor *v3;
-    CapturePartyAssist *v4;
-    s32 v5;
-    CActor *v6;
-    CActor *v7;
-    CActor *v8;
-    CActor *v9;
+void CapturePartyAssistManage::Draw() {
+    s32 i;
+    CActor *effect;
+    CapturePartyAssist *assist;
+    s32 state;
+    CActor *placingActor;
+    CActor *droppingActor;
+    CActor *droppingShadow;
+    CActor *actingShadow;
 
-    CActor *v1 = &mUnk_14[0];
-    v2 = 0;
+    CActor *cursor = &mHitEffects[0];
+    i = 0;
     do {
-        v3 = v1;
-        v3->Draw();
-        v2++;
-        v1++;
-    } while (v2 < 8);
-    v4 = mUnk_ed0;
-    if (v4 == 0) {
+        effect = cursor;
+        effect->Draw();
+        i++;
+        cursor++;
+    } while (i < ASSIST_HIT_EFFECT_COUNT);
+    assist = mCurrentAssist;
+    if (assist == NULL) {
         return;
     }
-    v5 = mUnk_ed9;
-    switch (v5) {
-        case 1:
-            v6 = mUnk_ec0;
-            v6->Draw();
+    state = mState;
+    switch (state) {
+        case ASSIST_MANAGE_STATE_PLACING:
+            placingActor = mEntryActor;
+            placingActor->Draw();
             break;
-        case 2:
-            v7 = mUnk_ec0;
-            v7->Draw();
-            v8 = mUnk_ec4;
-            if (!v8) {
+        case ASSIST_MANAGE_STATE_DROPPING:
+            droppingActor = mEntryActor;
+            droppingActor->Draw();
+            droppingShadow = mShadow;
+            if (!droppingShadow) {
                 return;
             }
-            v8->Draw();
+            droppingShadow->Draw();
             break;
-        case 3:
-            v4->Draw();
-            v9 = mUnk_ec4;
-            if (!v9) {
+        case ASSIST_MANAGE_STATE_ACTING:
+            assist->Draw();
+            actingShadow = mShadow;
+            if (!actingShadow) {
                 return;
             }
-            v9->Draw();
+            actingShadow->Draw();
             break;
     }
 }
 
-s32 Unkov003_020eb7c4::func_ov003_020ec24c(s32 a1, s32 a2) {
-    s32 v1;
-    CapturePartyAssist *v2;
-    PokeParam *v3;
-    struct CaptureLoadBuffer *v4;
-    s32 v5;
-    s32 v6;
-    struct ActorData *v7;
-    struct ActorData *v8;
-    CActor *v9;
+BOOL CapturePartyAssistManage::AddPartyAssist(s32 pokemonId, s32 upgrade) {
+    s32 count;
+    CapturePartyAssist *assist;
+    PokeParam *pokeParam;
+    struct CaptureLoadBuffer *buffer;
+    s32 bufferSize;
+    BOOL hasBuffer;
+    struct ActorData *requested;
+    struct ActorData *data;
+    CActor *actor;
 
-    v1 = mUnk_ed5;
-    if (v1 == mUnk_ed4) {
-        return 0;
+    count = mAssistCount;
+    if (count == mAssistMax) {
+        return FALSE;
     }
-    v2 = &mUnk_ec8[v1];
-    v3 = gPokeParamTable.GetEntry(a1);
-    gCapturePokemonTable.GetEntry(a1);
-    v2->SetPartyPokemon(a1, a2, 1);
-    v4 = &gCaptureBuffers.mAssistData[mUnk_ed5];
-    v5 = v4->mSize;
-    v6 = v5 != 0;
-    v7 = v6 != 0 ? RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, (s32) v4->mData, v5, 0, 0, 0, 0)
-                 : RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
-    v8 = v7;
-    if (v8 != 0) {
-        mUnk_ebc[mUnk_ed5].SetData(v8, 0);
-        v9 = &mUnk_ebc[mUnk_ed5];
-        v9->SetAnim(1, 1);
+    assist = &mAssists[count];
+    pokeParam = gPokeParamTable.GetEntry(pokemonId);
+    gCapturePokemonTable.GetEntry(pokemonId);
+    assist->SetPartyPokemon(pokemonId, upgrade, 1);
+    buffer = &gCaptureBuffers.mAssistData[mAssistCount];
+    bufferSize = buffer->mSize;
+    hasBuffer = bufferSize != 0;
+    requested = hasBuffer != FALSE
+                    ? RequestActorData(mActorDataManage, pokeParam->mActorNumber + 0x6b7, 1, 0x4c, (s32) buffer->mData,
+                                       bufferSize, 0, 0, 0, 0)
+                    : RequestActorData(mActorDataManage, pokeParam->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    data = requested;
+    if (data != NULL) {
+        mEntryActors[mAssistCount].SetData(data, NULL);
+        actor = &mEntryActors[mAssistCount];
+        actor->SetAnim(1, 1);
     }
-    mUnk_ed5 = mUnk_ed5 + 1;
-    return 1;
+    mAssistCount = mAssistCount + 1;
+    return TRUE;
 }
 
-s32 Unkov003_020eb7c4::func_ov003_020ec3b4(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    CapturePartyAssist *v2;
-    PokeParam *v3;
-    struct CaptureLoadBuffer *v4;
-    s32 v5;
-    s32 v6;
-    struct ActorData *v7;
-    struct ActorData *v8;
-    CActor *v9;
+BOOL CapturePartyAssistManage::AddPartnerAssist(s32 pokemonId, s32 power, s32 skillNumber) {
+    s32 count;
+    CapturePartyAssist *assist;
+    PokeParam *pokeParam;
+    struct CaptureLoadBuffer *buffer;
+    s32 bufferSize;
+    BOOL hasBuffer;
+    struct ActorData *requested;
+    struct ActorData *data;
+    CActor *actor;
 
-    v1 = mUnk_ed5;
-    if (v1 == mUnk_ed4) {
-        return 0;
+    count = mAssistCount;
+    if (count == mAssistMax) {
+        return FALSE;
     }
-    v2 = &mUnk_ec8[v1];
-    v3 = gPokeParamTable.GetEntry(a1);
-    gCapturePokemonTable.GetEntry(a1);
-    v2->SetPartnerPokemon(a1, a2, a3, 1);
-    v4 = &gCaptureBuffers.mAssistData[mUnk_ed5];
-    v5 = v4->mSize;
-    v6 = v5 != 0;
-    v7 = v6 != 0 ? RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, (s32) v4->mData, v5, 0, 0, 0, 0)
-                 : RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
-    v8 = v7;
-    if (v8 != 0) {
-        mUnk_ebc[mUnk_ed5].SetData(v8, 0);
-        v9 = &mUnk_ebc[mUnk_ed5];
-        v9->SetAnim(1, 1);
+    assist = &mAssists[count];
+    pokeParam = gPokeParamTable.GetEntry(pokemonId);
+    gCapturePokemonTable.GetEntry(pokemonId);
+    assist->SetPartnerPokemon(pokemonId, power, skillNumber, 1);
+    buffer = &gCaptureBuffers.mAssistData[mAssistCount];
+    bufferSize = buffer->mSize;
+    hasBuffer = bufferSize != 0;
+    requested = hasBuffer != FALSE
+                    ? RequestActorData(mActorDataManage, pokeParam->mActorNumber + 0x6b7, 1, 0x4c, (s32) buffer->mData,
+                                       bufferSize, 0, 0, 0, 0)
+                    : RequestActorData(mActorDataManage, pokeParam->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    data = requested;
+    if (data != NULL) {
+        mEntryActors[mAssistCount].SetData(data, NULL);
+        actor = &mEntryActors[mAssistCount];
+        actor->SetAnim(1, 1);
     }
-    mUnk_ed5 = mUnk_ed5 + 1;
-    return 1;
+    mAssistCount = mAssistCount + 1;
+    return TRUE;
 }
 
-s32 Unkov003_020eb7c4::func_ov003_020ec528(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    CapturePartyAssist *v2;
-    PokeParam *v3;
-    ActorData *v4;
-    CActor *v5;
+BOOL CapturePartyAssistManage::AddMultiPlayAssist(s32 pokemonId, s32 power, s32 skillNumber) {
+    s32 count;
+    CapturePartyAssist *assist;
+    PokeParam *pokeParam;
+    ActorData *data;
+    CActor *actor;
 
-    v1 = mUnk_ed5;
-    if (v1 != 0) {
-        return 0;
+    count = mAssistCount;
+    if (count != 0) {
+        return FALSE;
     }
-    v2 = &mUnk_ec8[v1];
-    v3 = gPokeParamTable.GetEntry(a1);
-    gCapturePokemonTable.GetEntry(a1);
-    v2->SetMultiPlayPokemon(a1, a2, a3, 1);
-    v4 = RequestActorData(mUnk_eb8, v3->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
-    if (v4 != 0) {
-        mUnk_ebc[mUnk_ed5].SetData(v4, 0);
-        v5 = &mUnk_ebc[mUnk_ed5];
-        v5->SetAnim(1, 1);
+    assist = &mAssists[count];
+    pokeParam = gPokeParamTable.GetEntry(pokemonId);
+    gCapturePokemonTable.GetEntry(pokemonId);
+    assist->SetMultiPlayPokemon(pokemonId, power, skillNumber, 1);
+    data = RequestActorData(mActorDataManage, pokeParam->mActorNumber + 0x6b7, 1, 0x4c, 0, 0, 0, 0, 0, 0);
+    if (data != NULL) {
+        mEntryActors[mAssistCount].SetData(data, NULL);
+        actor = &mEntryActors[mAssistCount];
+        actor->SetAnim(1, 1);
     }
-    mUnk_ed5 = mUnk_ed5 + 1;
-    return 1;
+    mAssistCount = mAssistCount + 1;
+    return TRUE;
 }
 
-s32 Unkov003_020eb7c4::func_ov003_020ec630(s32 a1) {
-    s32 v1;
-    s32 v2;
-    struct CapturePartyAssist *v3;
-    struct CapturePartyAssist *v4;
-    CActor *v5;
+BOOL CapturePartyAssistManage::SetCurrentAssist(s32 index) {
+    s32 count;
+    s32 assistCount;
+    struct CapturePartyAssist *assist;
+    struct CapturePartyAssist *current;
+    CActor *actor;
 
-    v1 = mUnk_ed5;
-    if (a1 >= v1) {
-        return 0;
+    count = mAssistCount;
+    if (index >= count) {
+        return FALSE;
     }
-    mUnk_ed6 = a1;
-    v2 = mUnk_ed5;
-    v3 = a1 >= v2 ? 0 : &mUnk_ec8[a1];
-    mUnk_ed0 = v3;
-    mUnk_08 = 0x80000;
-    mUnk_0c = 0x60000;
-    v4 = mUnk_ed0;
-    if (v4 == 0) {
-        return 0;
+    mCurrentAssistIndex = index;
+    assistCount = mAssistCount;
+    assist = index >= assistCount ? NULL : &mAssists[index];
+    mCurrentAssist = assist;
+    mTargetX = 0x80000;
+    mTargetY = 0x60000;
+    current = mCurrentAssist;
+    if (current == NULL) {
+        return FALSE;
     }
-    v4->ResetParams();
-    v5 = &mUnk_ebc[mUnk_ed6];
-    mUnk_ec0 = v5;
-    v5->mDrawImp.mScaleX = 0x1000;
-    v5->mDrawImp.mScaleY = 0x1000;
-    mUnk_ec0->mHeightMotion.mBaseHeight = 0;
-    mUnk_ec0->mDrawImp.mPolygonId = 0x25;
-    mUnk_ec0->mAlpha = 0x10;
-    mUnk_ed9 = 1;
-    return 1;
+    current->ResetParams();
+    actor = &mEntryActors[mCurrentAssistIndex];
+    mEntryActor = actor;
+    actor->mDrawImp.mScaleX = 0x1000;
+    actor->mDrawImp.mScaleY = 0x1000;
+    mEntryActor->mHeightMotion.mBaseHeight = 0;
+    mEntryActor->mDrawImp.mPolygonId = 0x25;
+    mEntryActor->mAlpha = 0x10;
+    mState = ASSIST_MANAGE_STATE_PLACING;
+    return TRUE;
 }
 
-void Unkov003_020eb7c4::func_ov003_020ec6e0() {
-    struct CapturePartyAssist *v1;
+void CapturePartyAssistManage::CancelPlacement() {
+    struct CapturePartyAssist *assist;
 
-    mUnk_ed6 = -1;
-    v1 = mUnk_ed0;
-    if (!v1) {
+    mCurrentAssistIndex = -1;
+    assist = mCurrentAssist;
+    if (!assist) {
         return;
     }
-    v1->Finish();
-    mUnk_ed0 = 0;
-    mUnk_ec0 = 0;
-    mUnk_ed9 = 0;
+    assist->Finish();
+    mCurrentAssist = NULL;
+    mEntryActor = NULL;
+    mState = ASSIST_MANAGE_STATE_NONE;
 }
 
-void Unkov003_020eb7c4::func_ov003_020ec714() {
-    CapturePartyAssist *v1;
+void CapturePartyAssistManage::DismissCurrentAssist() {
+    CapturePartyAssist *assist;
 
-    v1 = mUnk_ed0;
-    if (v1 != 0) {
-        v1->Dismiss();
-        mUnk_ed0 = 0;
-        mUnk_ec0 = 0;
-        mUnk_ed9 = 0;
+    assist = mCurrentAssist;
+    if (assist != NULL) {
+        assist->Dismiss();
+        mCurrentAssist = NULL;
+        mEntryActor = NULL;
+        mState = ASSIST_MANAGE_STATE_NONE;
     }
-    mUnk_ed6 = -1;
+    mCurrentAssistIndex = -1;
 }
 
-void Unkov003_020eb7c4::func_ov003_020ec748(struct Unkov003_020eb7c4 *a1, s32 a2) {
-    CapturePartyAssist *v1;
-    CActor *v2;
-    CActor *v3;
+void CapturePartyAssistManage::PlaceAssist(struct CapturePartyAssistManage *place, s32 angle) {
+    CapturePartyAssist *assist;
+    CActor *actor;
+    CActor *shadow;
 
-    mUnk_00 = a1->mUnk_00;
-    mUnk_04 = a1->mUnk_04;
-    mUnk_10 = a2;
-    v1 = mUnk_ed0;
-    if (v1) {
-        v1->SetPosition(a1, a2);
-        v2 = mUnk_ec0;
-        v2->SetPositionXY(mUnk_00, mUnk_04);
-        mUnk_ec0->SetFacingAngle(a2);
+    mPlaceX = place->mPlaceX;
+    mPlaceY = place->mPlaceY;
+    mPlaceAngle = angle;
+    assist = mCurrentAssist;
+    if (assist) {
+        assist->SetPosition(place, angle);
+        actor = mEntryActor;
+        actor->SetPositionXY(mPlaceX, mPlaceY);
+        mEntryActor->SetFacingAngle(angle);
     }
-    v3 = mUnk_ec4;
-    if (v3) {
-        v3->SetPositionXY(0x200000, 0);
+    shadow = mShadow;
+    if (shadow) {
+        shadow->SetPositionXY(0x200000, 0);
     }
-    func_ov003_020ec7c4();
+    StartAssistDrop();
 }
 
-s32 Unkov003_020eb7c4::func_ov003_020ec7c4() {
-    if (mUnk_ed0 == 0) {
-        return 0;
+BOOL CapturePartyAssistManage::StartAssistDrop() {
+    if (mCurrentAssist == NULL) {
+        return FALSE;
     }
     if (gCurrentCaptureContext->IsSinglePlay() != 0) {
-        mUnk_ed0->RequestFiles();
+        mCurrentAssist->RequestFiles();
     }
-    mUnk_ed9 = 2;
-    func_ov003_020ec0c0();
-    return 1;
+    mState = ASSIST_MANAGE_STATE_DROPPING;
+    StartDrop();
+    return TRUE;
 }
 
-s32 Unkov003_020eb7c4::func_ov003_020ec814() {
-    CActor *v1;
-    BOOL v2;
-    CCapturePlayer *v3;
-    s32 v4;
+BOOL CapturePartyAssistManage::StartAssistHitLeave() {
+    CActor *actor;
+    BOOL isSinglePlay;
+    CCapturePlayer *player;
+    s32 bonusState;
 
-    if (mUnk_ed0 == 0) {
-        return 0;
+    if (mCurrentAssist == NULL) {
+        return FALSE;
     }
-    if (mUnk_ed9 != 3) {
-        mUnk_ec0->mHeightMotion.mBaseHeight = 0;
-        v1 = mUnk_ec0;
-        v1->mDrawImp.mScaleX = 0x1000;
-        v1->mDrawImp.mScaleY = 0x1000;
-        mUnk_ed0->Enter(this, mUnk_10, mUnk_ec0);
-        mUnk_ed9 = 3;
+    if (mState != ASSIST_MANAGE_STATE_ACTING) {
+        mEntryActor->mHeightMotion.mBaseHeight = 0;
+        actor = mEntryActor;
+        actor->mDrawImp.mScaleX = 0x1000;
+        actor->mDrawImp.mScaleY = 0x1000;
+        mCurrentAssist->Enter(this, mPlaceAngle, mEntryActor);
+        mState = ASSIST_MANAGE_STATE_ACTING;
     }
-    mUnk_ed0->StartHitLeave();
-    v2 = gCurrentCaptureContext->IsSinglePlay();
-    if (v2 != 0) {
-        v3 = mUnk_eb4;
-        v4 = v3->mStats.mAssistBonusState;
-        if (v4 != CAPTURE_ASSIST_BONUS_NONE) {
-            v3->mStats.mAssistBonusState = CAPTURE_ASSIST_BONUS_NONE;
+    mCurrentAssist->StartHitLeave();
+    isSinglePlay = gCurrentCaptureContext->IsSinglePlay();
+    if (isSinglePlay != 0) {
+        player = mPlayer;
+        bonusState = player->mStats.mAssistBonusState;
+        if (bonusState != CAPTURE_ASSIST_BONUS_NONE) {
+            player->mStats.mAssistBonusState = CAPTURE_ASSIST_BONUS_NONE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-void Unkov003_020eb7c4::func_ov003_020ec8a8() {
-    struct CapturePartyAssist *v1;
+void CapturePartyAssistManage::CancelCurrentAssist() {
+    struct CapturePartyAssist *assist;
 
-    v1 = mUnk_ed0;
-    if (v1 != 0) {
-        v1->Cancel();
-        mUnk_ed0 = 0;
+    assist = mCurrentAssist;
+    if (assist != NULL) {
+        assist->Cancel();
+        mCurrentAssist = NULL;
     }
-    mUnk_ed9 = 0;
-    mUnk_ed6 = -1;
+    mState = ASSIST_MANAGE_STATE_NONE;
+    mCurrentAssistIndex = -1;
 }
 
-void Unkov003_020eb7c4::func_ov003_020ec8dc(struct Vec2 *a1) {
-    CActor *v1;
-    CActor *v2;
-    s32 v3;
-    s32 v4;
+void CapturePartyAssistManage::AddHitEffect(struct Vec2 *position) {
+    CActor *effect;
+    CActor *animEffect;
+    s32 next;
+    s32 nextByte;
 
-    v1 = &mUnk_14[mUnk_ed7];
-    v1->SetPositionXY(a1->mX, a1->mY);
-    v2 = &mUnk_14[mUnk_ed7];
-    v2->SetAnim(1, 1);
-    v3 = mUnk_ed7 + 1;
-    v4 = v3 & 0xff;
-    mUnk_ed7 = v3;
-    if (v4 == 8) {
-        mUnk_ed7 = 0;
+    effect = &mHitEffects[mHitEffectIndex];
+    effect->SetPositionXY(position->mX, position->mY);
+    animEffect = &mHitEffects[mHitEffectIndex];
+    animEffect->SetAnim(1, 1);
+    next = mHitEffectIndex + 1;
+    nextByte = next & 0xff;
+    mHitEffectIndex = next;
+    if (nextByte == ASSIST_HIT_EFFECT_COUNT) {
+        mHitEffectIndex = 0;
     }
 }
 
-s32 Unkov003_020eb7c4::func_ov003_020ec94c() {
-    CapturePartyAssist *v1;
+s32 CapturePartyAssistManage::GetAssistMotion() {
+    CapturePartyAssist *assist;
 
-    v1 = mUnk_ed0;
-    if (v1) {
-        if (v1->mActStep == CAPTURE_PARTY_ASSIST_ACT_HIT_JUMP) {
-            return 2;
+    assist = mCurrentAssist;
+    if (assist) {
+        if (assist->mActStep == CAPTURE_PARTY_ASSIST_ACT_HIT_JUMP) {
+            return ASSIST_MOTION_LEAVING;
         }
-        if (mUnk_ed9 == 2) {
-            return 1;
+        if (mState == ASSIST_MANAGE_STATE_DROPPING) {
+            return ASSIST_MOTION_DROPPING;
         }
     }
-    return 0;
+    return ASSIST_MOTION_NONE;
 }

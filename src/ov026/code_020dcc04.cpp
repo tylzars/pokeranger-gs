@@ -319,7 +319,7 @@ void CMultiPlayQuestStartScene::func_v24() {
             func_ov026_020ddc28(4);
             break;
         case 4:
-            if (mUnk_2478[0]->mAnimPlayer.func_ov003_020efebc_inline()) {
+            if (mUnk_2478[0]->mAnimPlayer.UpdateAction_inline()) {
                 func_ov026_020ddc28(8);
                 return;
             }

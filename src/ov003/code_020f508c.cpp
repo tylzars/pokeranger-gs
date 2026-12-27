@@ -975,11 +975,11 @@ void CCapturePokemon::func_ov003_020f6bdc(u8 a1) {
             mUnk_21b = 0;
             break;
         case 1:
-            func_ov003_020f1904(3);
+            ShowSkillMark(3);
             SetAnim(0x1000, 1);
             break;
         case 2:
-            func_ov003_020f1904(2);
+            ShowSkillMark(2);
             SetAnim(0x200, 1);
             break;
         case 3:
@@ -987,7 +987,7 @@ void CCapturePokemon::func_ov003_020f6bdc(u8 a1) {
             break;
     }
     mMover.StartMoveByFrames_inline();
-    func_ov003_020f0a7c(1);
+    RefreshForNewAction(1);
 }
 
 void CCapturePokemon::func_ov003_020f6d54(s32 a1) {
@@ -1264,7 +1264,7 @@ void CCapturePokemon::func_ov003_020f7314(u16 a1) {
     SetAnim(mUnk_244->mUnk_04, 1);
     SetFacingAngle(0x6000);
     mMover.StartMoveByFrames_inline();
-    func_ov003_020f0a7c(1);
+    RefreshForNewAction(1);
 }
 
 void CCapturePokemon::func_ov003_020f741c() {
@@ -1371,7 +1371,7 @@ void CCapturePokemon::func_ov003_020f7694() {
             break;
         }
     }
-    func_ov003_020f103c(mUnk_248->mUnk_0c + 0x6b7);
+    RequestPokemonActorData(mUnk_248->mUnk_0c + 0x6b7);
     mUnk_28c.func_ov003_020f7b88(0, mUnk_6e0);
     for (s32 j = 0; j < 4; j++) {
         if (mUnk_248->mUnk_18[j] != 0) {
@@ -1445,7 +1445,7 @@ void CCapturePokemon::func_ov003_020f7804(u16 a1) {
     t->SetFacingAngle(0x6000);
     t->mMover.StartMoveByFrames_inline();
     t->mUnk_1e0 = 0;
-    t->func_ov003_020f0a7c(1);
+    t->RefreshForNewAction(1);
 }
 
 void CCapturePokemon::func_ov003_020f7904() {

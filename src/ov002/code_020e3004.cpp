@@ -125,7 +125,7 @@ void CFieldToSignState::Proc(CFieldContext *context, s32 frameStep) {
             mState = 4;
             break;
         case 4:
-            if (!mActor->mAnimPlayer.func_ov003_020efebc_inline()) {
+            if (!mActor->mAnimPlayer.UpdateAction_inline()) {
                 break;
             }
             mActor->SetAnim(0x4000, 0);
