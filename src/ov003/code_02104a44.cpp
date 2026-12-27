@@ -83,28 +83,28 @@ s32 GetSkyPlayerMapYSyscall(void) {
 
 s32 EnableSkyTriggerSyscall(s32 *args) {
     s32 index;
-    Unkov003_0211617c *triggers;
-    Unkov003_0211644c *trigger;
+    SkyAreaTriggerList *triggers;
+    SkyAreaTrigger *trigger;
 
     index = *args;
     triggers = gCurrentSkyContext->mAreaTriggers;
-    trigger = index < triggers->mUnk_00 ? &triggers->mUnk_04[index] : NULL;
+    trigger = index < triggers->mCount ? &triggers->mTriggers[index] : NULL;
     if (trigger) {
-        trigger->mUnk_10 = 1;
+        trigger->mIsEnabled = TRUE;
     }
     return 0;
 }
 
 s32 DisableSkyTriggerSyscall(s32 *args) {
     s32 index;
-    Unkov003_0211617c *triggers;
-    Unkov003_0211644c *trigger;
+    SkyAreaTriggerList *triggers;
+    SkyAreaTrigger *trigger;
 
     index = *args;
     triggers = gCurrentSkyContext->mAreaTriggers;
-    trigger = index < triggers->mUnk_00 ? &triggers->mUnk_04[index] : NULL;
+    trigger = index < triggers->mCount ? &triggers->mTriggers[index] : NULL;
     if (trigger) {
-        trigger->mUnk_10 = 0;
+        trigger->mIsEnabled = FALSE;
     }
     return 0;
 }
@@ -125,24 +125,24 @@ s32 AddSkyRectTriggerSyscall(SkyRectTriggerSyscallArgs *args) {
     RectS32 rect;
     AddSkyRectTriggerSyscall_inline(&rect, triggerArgs->mCenterX, triggerArgs->mCenterY, triggerArgs->mWidth,
                                     triggerArgs->mHeight);
-    gCurrentSkyContext->mAreaTriggers->func_ov003_021162cc(triggerArgs->mIndex, rect, triggerArgs->mIsInverted,
-                                                           triggerArgs->mFunctionName);
+    gCurrentSkyContext->mAreaTriggers->AddRect(triggerArgs->mIndex, rect, triggerArgs->mIsInverted,
+                                               triggerArgs->mFunctionName);
     return 0;
 }
 
 s32 InvertSkyTriggerSyscall(s32 *args) {
     s32 index;
-    Unkov003_0211617c *triggers;
-    Unkov003_0211644c *trigger;
+    SkyAreaTriggerList *triggers;
+    SkyAreaTrigger *trigger;
 
     index = *args;
     triggers = gCurrentSkyContext->mAreaTriggers;
-    trigger = index < triggers->mUnk_00 ? &triggers->mUnk_04[index] : NULL;
+    trigger = index < triggers->mCount ? &triggers->mTriggers[index] : NULL;
     if (trigger) {
-        if ((*(u32 *) &trigger->mUnk_258 & 1) != 0) {
-            trigger->mUnk_258 &= ~1;
+        if ((*(u32 *) &trigger->mFlags & SKY_AREA_TRIGGER_INVERTED) != 0) {
+            trigger->mFlags &= ~SKY_AREA_TRIGGER_INVERTED;
         } else {
-            trigger->mUnk_258 |= 1;
+            trigger->mFlags |= SKY_AREA_TRIGGER_INVERTED;
         }
     }
     return 0;
@@ -150,13 +150,13 @@ s32 InvertSkyTriggerSyscall(s32 *args) {
 
 s32 IsSkyTriggerInvertedSyscall(s32 *args) {
     s32 index;
-    Unkov003_0211617c *triggers;
-    Unkov003_0211644c *trigger;
+    SkyAreaTriggerList *triggers;
+    SkyAreaTrigger *trigger;
 
     index = *args;
     triggers = gCurrentSkyContext->mAreaTriggers;
-    trigger = index < triggers->mUnk_00 ? &triggers->mUnk_04[index] : NULL;
-    return trigger ? trigger->mUnk_258 : 0;
+    trigger = index < triggers->mCount ? &triggers->mTriggers[index] : NULL;
+    return trigger ? trigger->mFlags : 0;
 }
 
 struct SkyCircleTriggerSyscallArgs {
@@ -172,7 +172,7 @@ static inline void AddSkyCircleTriggerSyscall_inline(s32 a0, s32 a1, s32 a2, s32
     b0.x = a1;
     b0.y = a2;
     b0.z = a3;
-    gCurrentSkyContext->mAreaTriggers->func_ov003_02116348(a0, b0, a4, a5);
+    gCurrentSkyContext->mAreaTriggers->AddCircle(a0, b0, a4, a5);
 }
 
 static inline void func_ov003_02104d0c_inline_j(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
@@ -181,7 +181,7 @@ static inline void func_ov003_02104d0c_inline_j(s32 a0, s32 a1, s32 a2, s32 a3, 
     b0.x = a1;
     b0.y = a2;
     b0.z = a3;
-    gCurrentSkyContext->mAreaTriggers->func_ov003_02116348(a0, b0, a4, a5);
+    gCurrentSkyContext->mAreaTriggers->AddCircle(a0, b0, a4, a5);
 }
 
 s32 AddSkyCircleTriggerSyscall(SkyCircleTriggerSyscallArgs *args) {
@@ -191,7 +191,7 @@ s32 AddSkyCircleTriggerSyscall(SkyCircleTriggerSyscallArgs *args) {
 }
 
 s32 AddSkyMessageTriggerSyscall(s32 *args) {
-    gCurrentSkyContext->mAreaTriggers->func_ov003_021163c4(args[0], args[1], args[2]);
+    gCurrentSkyContext->mAreaTriggers->AddMessage(args[0], args[1], args[2]);
     return 0;
 }
 
@@ -442,7 +442,7 @@ s32 SetSkySaveArrayByteSyscall(Vec2 *args) {
 }
 
 s32 SetSkyRollTextSpeedSyscall(s32 *args) {
-    ((CStaffrollContext *) gCurrentSkyContext)->mRollText.mUnk_ac = *args;
+    ((CStaffrollContext *) gCurrentSkyContext)->mRollText.mScrollPerCall = *args;
     return 0;
 }
 
@@ -450,7 +450,7 @@ s32 EnableSkyRatiButtonSyscall(void) {
     CSkyCaptureContext *captureContext;
 
     captureContext = gCurrentSkyContext->mCaptureContext;
-    captureContext->mUnk_388.mUnk_1d4 = captureContext->mUnk_388.mUnk_1d4 | 8;
+    captureContext->mRatiButton.mFlags = captureContext->mRatiButton.mFlags | SKY_RATI_BUTTON_CALLED;
     return 0;
 }
 

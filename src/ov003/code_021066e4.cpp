@@ -97,7 +97,7 @@
 
 struct CapturePokemonParam;
 
-CSkyCaptureBeforeState::CSkyCaptureBeforeState() : mUnk_1c(0) {}
+CSkyCaptureBeforeState::CSkyCaptureBeforeState() : mStateFrames(0) {}
 
 static inline struct SaveBlock *func_v0_inline(SaveData *a) {
     return (struct SaveBlock *) &((s32 *) a->mBlock)[a->mWordOffset];
@@ -133,15 +133,15 @@ static inline void func_ov003_02106744_inline(struct CaptureSetup *p) {
     p->mMessageIndex = 1;
 }
 #pragma opt_loop_invariants off
-static inline ActorAnim *GetTableGroupEntry(Unkov003_02126550 *table, s32 groupIndex, s32 entryIndex) {
-    ActorAnim *entries = table->mUnk_14[groupIndex].mUnk_08;
+static inline ActorAnim *GetTableGroupEntry(SkyCaptureGroupTable *table, s32 groupIndex, s32 entryIndex) {
+    ActorAnim *entries = table->mGroups[groupIndex].mPokemon;
     return &entries[entryIndex];
 }
 
 void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
     CSkyContext *skyContext = context;
     skyContext->mEnableFlags &= ~0x80000000;
-    mUnk_1c = 0;
+    mStateFrames = 0;
     skyContext->mEnvEffectManage->mSpeed = 0x1000;
     CActorManage::InitActors(4);
     CActorDataManage *actorDataManage = &skyContext->mActorDataManage;
@@ -182,10 +182,10 @@ void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
     }
     playerEntry->mUnk_18 = saveData->mUnk_0c;
 
-    Unkov003_02126550 *table = &data_ov003_02126550;
+    SkyCaptureGroupTable *table = &gSkyCaptureGroupTable;
     for (s32 k = 0; k < 10; k++) {
-        for (s32 entryIndex = 0; entryIndex < table->mUnk_14[k].mUnk_00; entryIndex++) {
-            skyContext->mCaptureContext->func_ov003_02117388(
+        for (s32 entryIndex = 0; entryIndex < table->mGroups[k].mPokemonCount; entryIndex++) {
+            skyContext->mCaptureContext->AddToActorDataList(
                 (gCapturePokemonTable.GetEntry(GetTableGroupEntry(table, k, entryIndex)->mDirectionKind))
                         ->mActorNumber +
                     0x6b7,
@@ -193,41 +193,41 @@ void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
         }
     }
     struct CapturePokemonParam *captureParam =
-        gCapturePokemonTable.GetEntry(table->mUnk_14[0].mUnk_08[0].mDirectionKind);
-    mUnk_278 = 0;
+        gCapturePokemonTable.GetEntry(table->mGroups[0].mPokemon[0].mDirectionKind);
+    mHasLongIntro = FALSE;
     skyContext->mFlags &= ~0x1000;
     struct CaptureSetup *setup = &gCaptureData.mSetup;
     func_ov003_02106744_inline(setup);
     if (captureParam->mBarKind == 3) {
         setup->mFlags |= 1;
         skyContext->mFlags |= 0x1000;
-        mUnk_278 = 1;
-        skyContext->mCaptureContext->func_ov003_02117388(table->mUnk_10, 5);
+        mHasLongIntro = TRUE;
+        skyContext->mCaptureContext->AddToActorDataList(table->mActorDataId, 5);
         if (skyContext->mMode == SKY_MODE_SKY) {
-            table->mUnk_08 = 10;
-            table->mUnk_0c = 6;
+            table->mMessageIndex = 10;
+            table->mSeqKind = 6;
         }
     }
     LoadCapturePokemon(skyContext->mCaptureContext);
     for (u32 fileIndex = 0; fileIndex < 2; fileIndex++) {
-        mUnk_270[fileIndex] = NULL;
+        mLoadingMessageFiles[fileIndex] = NULL;
     }
     struct LoadedMessageFile *messageFile = gMessageFiles.FindOrLoad(0x100010c);
     if (messageFile->TryFinishLoad() == FALSE) {
-        mUnk_270[0] = messageFile;
+        mLoadingMessageFiles[0] = messageFile;
     }
     messageFile = gMessageFiles.FindOrLoad(0x1000000);
     if (messageFile->TryFinishLoad() == FALSE) {
-        mUnk_270[1] = messageFile;
+        mLoadingMessageFiles[1] = messageFile;
     }
-    mUnk_2c.func_ov003_02115c60(actorDataManage);
-    mUnk_2c.func_ov003_02115bac(0x1000115, 0);
-    func_ov003_02117438(skyContext->mCaptureContext);
+    mMessage.SetupActor(actorDataManage);
+    mMessage.InitText(0x1000115, 0);
+    SetupSkyCapture(skyContext->mCaptureContext);
     gSoundManager.LoadSeqGroup(0x55);
     gSoundManager.StartSeq(0x54, 0);
-    mUnk_20 = SYSTEM_WORK_PTR->mVblankCount;
-    *(OSTick *) &mUnk_24 = OS_GetTick();
-    mUnk_18 = 0;
+    mUnusedVblankCount = SYSTEM_WORK_PTR->mVblankCount;
+    *(OSTick *) &mUnusedTick = OS_GetTick();
+    mState = 0;
 }
 #pragma opt_loop_invariants reset
 
@@ -239,21 +239,21 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
     CSkyObjMessage *message;
 
     for (u32 i = 0; i < 2; i++) {
-        if (mUnk_270[i] != NULL && mUnk_270[i]->TryFinishLoad() == TRUE) {
-            mUnk_270[i] = NULL;
+        if (mLoadingMessageFiles[i] != NULL && mLoadingMessageFiles[i]->TryFinishLoad() == TRUE) {
+            mLoadingMessageFiles[i] = NULL;
         }
     }
-    mUnk_1c++;
+    mStateFrames++;
     OS_GetTick();
-    switch (mUnk_18) {
+    switch (mState) {
         case 0:
-            mUnk_18 = 1;
+            mState = 1;
         case 1:
-            if (mUnk_1c > 12) {
+            if (mStateFrames > 12) {
                 gScreenFaders.StartFadeOut(0, 8, 2);
-                mUnk_1c = 0;
-                mUnk_18 = 2;
-            } else if ((mUnk_1c >> 1) & 1) {
+                mStateFrames = 0;
+                mState = 2;
+            } else if ((mStateFrames >> 1) & 1) {
                 gScreenFaders.StartFadeOut(0, 0, 2);
             } else {
                 gScreenFaders.StartFadeIn(0, 0, 0);
@@ -264,8 +264,8 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 gSoundManager.func_02021dc8();
                 gSoundManager.LoadGroup(0xaf);
                 gScreenFaders.StartFadeIn(0, 4, 0);
-                mUnk_1c = 0;
-                mUnk_18 = 4;
+                mStateFrames = 0;
+                mState = 4;
             }
             break;
         case 3:
@@ -273,22 +273,22 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
         case 4:
             if (gScreenFaders.IsFading(0) == FALSE) {
                 gScreenFaders.StartFadeOut(0, 4, 2);
-                mUnk_18 = 5;
+                mState = 5;
             }
             break;
         case 5:
             if (gScreenFaders.IsFading(0) == FALSE) {
-                func_ov003_02107494(context);
+                AddFirstGroupPokemon(context);
                 context->mEnableFlags = 0x3000c3;
                 RestoreCapturedSkyEnemies(context->mEnemyObjectManage);
                 gEnvEffectManage.StopEffect(5, -1);
-                mUnk_1c = 0;
-                mUnk_18 = 6;
+                mStateFrames = 0;
+                mState = 6;
             }
             break;
         case 6:
             gScreenFaders.StartFadeIn(0, 8, 0);
-            mUnk_18 = 7;
+            mState = 7;
             break;
         case 7:
             if (gScreenFaders.IsFading(0) == FALSE) {
@@ -299,52 +299,52 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
 
                 player->StartFadeMove(startPos, goalPos, 30);
                 gSkyCameras->StartPitchChange(0x2aaa, 60);
-                mUnk_18 = 8;
+                mState = 8;
             }
             break;
         case 8:
             if (!context->mPlayer.func_ov003_02106bbc_inline()) {
-                if (mUnk_278 == 0) {
-                    mUnk_18 = 9;
+                if (mHasLongIntro == FALSE) {
+                    mState = 9;
                 } else {
                     gScreenFaders.StartFadeOut(0, 16, 1);
-                    mUnk_18 = 15;
+                    mState = 15;
                 }
             }
             break;
         case 9: {
             struct Vec2 textPos;
 
-            func_ov003_021075b4();
-            message = &mUnk_2c;
+            ShowCaptureMessage();
+            message = &mMessage;
             s32 textY = message->GetPosition()->mY;
             textPos.mX = 0x80000;
             textPos.mY = textY;
-            mUnk_2c.func_ov003_02115eac(&textPos, 10, 1);
+            mMessage.StartMessageMove(&textPos, 10, TRUE);
             gSoundManager.StartSeqArc(0x164);
             context->mUpper.ChangeScreen(SKY_UPPER_SCREEN_CAPTURE_NORMAL);
-            mUnk_18 = 13;
+            mState = 13;
             break;
         }
         case 13:
-            message = &mUnk_2c;
+            message = &mMessage;
             if (message->IsMoving() == 0) {
-                mUnk_1c = 0;
-                mUnk_18 = 14;
+                mStateFrames = 0;
+                mState = 14;
             }
             break;
         case 14:
-            if (mUnk_1c >= 60) {
+            if (mStateFrames >= 60) {
                 struct Vec2 leavePos;
 
                 CActorManage::GetActor(1)->Enable();
                 func_ov003_02106bbc_inline(1)->StartScaleChange(0x1000, 10);
-                message = &mUnk_2c;
+                message = &mMessage;
                 leavePos.mY = message->GetPosition()->mY;
                 leavePos.mX = -0x80000;
-                mUnk_2c.func_ov003_02115eac(&leavePos, 10, 1);
+                mMessage.StartMessageMove(&leavePos, 10, TRUE);
                 gSoundManager.StartStream(0x21a, 64);
-                mUnk_18 = 10;
+                mState = 10;
             }
             break;
         case 10:
@@ -352,19 +352,19 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 CActorManage::GetActor(0)->Enable();
                 func_ov003_02106bbc_inline(0)->StartScaleChange(0x2000, 10);
                 func_ov003_02106bbc_inline(0)->StartAlphaChange(0, 10);
-                mUnk_1c = 0;
-                mUnk_18 = 11;
+                mStateFrames = 0;
+                mState = 11;
             }
             break;
         case 11:
-            if (mUnk_1c >= 60) {
+            if (mStateFrames >= 60) {
                 func_ov003_02106bbc_inline(1)->StartAlphaChange(0, 10);
-                mUnk_18 = 12;
+                mState = 12;
             }
             break;
         case 12:
             if (!func_ov003_02106bbc_inline(1)->func_ov003_02106bbc_inline2() && !IsPitchChanging(gSkyCameras)) {
-                context->mCaptureContext->StartCaptureSeq(data_ov003_02126550.mUnk_0c);
+                context->mCaptureContext->StartCaptureSeq(gSkyCaptureGroupTable.mSeqKind);
                 context->mNextState = SKY_STATE_CAPTURE;
             }
             break;
@@ -377,7 +377,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 gSoundManager.StartSeqArc(0x75);
                 gScreenFaders.StartFadeIn(0, 1, 0);
                 context->mColorFilter.StartFade(31, 31, 0, 0x10000);
-                actorData = gCaptureActorDataManage.FindData(data_ov003_02126550.mUnk_10, 0xffff, 5);
+                actorData = gCaptureActorDataManage.FindData(gSkyCaptureGroupTable.mActorDataId, 0xffff, 5);
                 for (s32 i = 2; i < 4; i++) {
                     CActor *actor = CActorManage::GetActor(i);
 
@@ -389,72 +389,73 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *context, s32 frames) {
                 CActorManage::GetActor(2)->SetSolidColor(0x7fff);
                 CActorManage::GetActor(2)->Enable();
                 CActorManage::GetActor(2)->SetPositionXY(0x80000, 0x120000);
-                mUnk_1c = 0;
-                mUnk_27c = 0x9000;
-                mUnk_18 = 16;
+                mStateFrames = 0;
+                mRiseSpeed = 0x9000;
+                mState = 16;
             }
             break;
         case 16:
-            if (mUnk_1c == 40) {
+            if (mStateFrames == 40) {
                 gSoundManager.StartSeqArc(0x76);
             }
-            if (!func_ov003_02107998()) {
+            if (!UpdateRise()) {
                 gScreenFaders.StartFadeOut(0, 0, 2);
-                mUnk_1c = 0;
+                mStateFrames = 0;
                 func_ov003_02106bbc_inline(2)->StartScaleChange(0x4000, 30);
                 func_ov003_02106bbc_inline(2)->StartAlphaChange(0, 30);
                 CActorManage::GetActor(3)->mAlpha = 0;
                 func_ov003_02106bbc_inline(3)->StartAlphaChange(31, 30);
                 CActorManage::GetActor(3)->Enable();
-                mUnk_18 = 17;
+                mState = 17;
             }
             break;
         case 17:
-            if (mUnk_1c == 1) {
+            if (mStateFrames == 1) {
                 gScreenFaders.StartFadeIn(0, 4, 0);
             }
             if (!func_ov003_02106bbc_inline(3)->func_ov003_02106bbc_inline2()) {
-                mUnk_1c = 0;
-                mUnk_18 = 18;
+                mStateFrames = 0;
+                mState = 18;
             }
             break;
         case 18:
-            if (mUnk_1c == 60) {
+            if (mStateFrames == 60) {
                 gSoundManager.StartStreamTwin(
-                    gPokeParamTable.GetEntry(data_ov003_02126550.mUnk_14[0].mUnk_08[0].mDirectionKind)->mBrowserNumber,
+                    gPokeParamTable.GetEntry(gSkyCaptureGroupTable.mGroups[0].mPokemon[0].mDirectionKind)
+                        ->mBrowserNumber,
                     64);
             }
-            if (mUnk_1c >= 120) {
+            if (mStateFrames >= 120) {
                 context->mColorFilter.StartFade(31, 0, 16, 0x10000);
                 func_ov003_02106bbc_inline(3)->StartScaleChange(0x3000, 16);
                 func_ov003_02106bbc_inline(3)->StartAlphaChange(0, 16);
-                mUnk_18 = 19;
+                mState = 19;
             }
             break;
         case 19:
             if (!func_ov003_02106bbc_inline(3)->func_ov003_02106bbc_inline()) {
-                mUnk_18 = 9;
+                mState = 9;
             }
             break;
     }
     CActorManage::UpdateActors(frames);
-    message = &mUnk_2c;
+    message = &mMessage;
     message->Update(frames);
 }
 
 CSkyCaptureBeforeState gSkyCaptureBeforeState;
 
-static inline CCapturePokemonManage *func_ov003_02107494_inline() {
+static inline CCapturePokemonManage *AddFirstGroupPokemon_inline() {
     return GetPokemonManage();
 }
 
-void CSkyCaptureBeforeState::func_ov003_02107494(CSkyContext *skyContext) {
-    struct Unkov003_02126550 *groupTable = &data_ov003_02126550;
-    CCapturePokemonManage *pokemonManage = func_ov003_02107494_inline();
-    s32 count = groupTable->mUnk_14[0].mUnk_00;
+void CSkyCaptureBeforeState::AddFirstGroupPokemon(CSkyContext *skyContext) {
+    struct SkyCaptureGroupTable *groupTable = &gSkyCaptureGroupTable;
+    CCapturePokemonManage *pokemonManage = AddFirstGroupPokemon_inline();
+    s32 count = groupTable->mGroups[0].mPokemonCount;
 
     for (s32 i = 0; i < count; i++) {
-        struct ActorAnim *groupEntry = &groupTable->mUnk_14[0].mUnk_08[i];
+        struct ActorAnim *groupEntry = &groupTable->mGroups[0].mPokemon[i];
         struct CapturePokemonEntry pokemonEntry;
         pokemonEntry.mPokemonId = groupEntry->mDirectionKind;
         pokemonEntry.mGuardState = groupEntry->mLoops;
@@ -471,8 +472,8 @@ void CSkyCaptureBeforeState::func_ov003_02107494(CSkyContext *skyContext) {
     }
 }
 
-void CSkyCaptureBeforeState::func_ov003_021075b4() {
-    struct Unkov003_02126550 *groupTable = &data_ov003_02126550;
+void CSkyCaptureBeforeState::ShowCaptureMessage() {
+    struct SkyCaptureGroupTable *groupTable = &gSkyCaptureGroupTable;
     s32 browserNumber;
     MessageFiles *messageFiles;
     const char *messageText;
@@ -480,24 +481,24 @@ void CSkyCaptureBeforeState::func_ov003_021075b4() {
     const char *endText;
     char text[128];
 
-    browserNumber = gPokeParamTable.GetEntry(groupTable->mUnk_14[0].mUnk_08[0].mDirectionKind)->mBrowserNumber;
+    browserNumber = gPokeParamTable.GetEntry(groupTable->mGroups[0].mPokemon[0].mDirectionKind)->mBrowserNumber;
     messageFiles = &gMessageFiles;
-    messageText = messageFiles->GetMessage(0x1000000, groupTable->mUnk_08);
-    if (groupTable->mUnk_14[0].mUnk_00 > 1) {
-        if (groupTable->mUnk_08 == 1) {
+    messageText = messageFiles->GetMessage(0x1000000, groupTable->mMessageIndex);
+    if (groupTable->mGroups[0].mPokemonCount > 1) {
+        if (groupTable->mMessageIndex == 1) {
             messageText = messageFiles->GetMessage(0x1000000, 0x12);
         }
-        if (groupTable->mUnk_08 == 2) {
+        if (groupTable->mMessageIndex == 2) {
             messageText = messageFiles->GetMessage(0x1000000, 0x13);
         }
     }
     nameText = messageFiles->GetMessage(0x100010c, browserNumber);
-    if (groupTable->mUnk_14[0].mUnk_00 > 1) {
+    if (groupTable->mGroups[0].mPokemonCount > 1) {
         nameText = messageFiles->GetMessage(0x100010c, 0x1f0);
     }
     switch (gSaveData.GetLanguage()) {
         case 1:
-            if (groupTable->mUnk_14[0].mUnk_00 > 1) {
+            if (groupTable->mGroups[0].mPokemonCount > 1) {
                 OS_SPrintf(text, "%s%s%s%s%s", messageText, " ", nameText, " ",
                            messageFiles->GetMessage(0x1000000, 0x10));
             } else {
@@ -506,12 +507,12 @@ void CSkyCaptureBeforeState::func_ov003_021075b4() {
             }
             break;
         case 2:
-            if (groupTable->mUnk_14[0].mUnk_00 > 1) {
+            if (groupTable->mGroups[0].mPokemonCount > 1) {
                 OS_SPrintf(text, "%s%s%s%s%s", nameText, " ", messageText, " ",
                            messageFiles->GetMessage(0x1000000, 0x10));
             } else {
                 endText = messageFiles->GetMessage(0x1000000, 0xf);
-                if (groupTable->mUnk_08 == 10 || groupTable->mUnk_08 == 11) {
+                if (groupTable->mMessageIndex == 10 || groupTable->mMessageIndex == 11) {
                     OS_SPrintf(text, "%s%s%s%s%s", nameText, ", ", messageText, " ", endText);
                 } else {
                     OS_SPrintf(text, "%s%s%s%s%s", nameText, " ", messageText, " ", endText);
@@ -519,7 +520,7 @@ void CSkyCaptureBeforeState::func_ov003_021075b4() {
             }
             break;
         case 3:
-            if (groupTable->mUnk_14[0].mUnk_00 > 1) {
+            if (groupTable->mGroups[0].mPokemonCount > 1) {
                 OS_SPrintf(text, "%s%s%s%s%s", nameText, " ", messageText, " ",
                            messageFiles->GetMessage(0x1000000, 0x10));
             } else {
@@ -528,7 +529,7 @@ void CSkyCaptureBeforeState::func_ov003_021075b4() {
             }
             break;
         case 4:
-            if (groupTable->mUnk_14[0].mUnk_00 > 1) {
+            if (groupTable->mGroups[0].mPokemonCount > 1) {
                 OS_SPrintf(text, "%s%s%s%s%s", messageFiles->GetMessage(0x1000000, 0x10), " ", nameText, " ",
                            messageText);
             } else {
@@ -537,10 +538,10 @@ void CSkyCaptureBeforeState::func_ov003_021075b4() {
             }
             break;
         case 5:
-            if (groupTable->mUnk_14[0].mUnk_00 > 1) {
+            if (groupTable->mGroups[0].mPokemonCount > 1) {
                 OS_SPrintf(text, "%s%s%s%s%s", messageFiles->GetMessage(0x1000000, 0x10), " ", nameText, " ",
                            messageText);
-            } else if (groupTable->mUnk_08 == 10 || groupTable->mUnk_08 == 11) {
+            } else if (groupTable->mMessageIndex == 10 || groupTable->mMessageIndex == 11) {
                 OS_SPrintf(text, "%s%s%s%s%s", messageFiles->GetMessage(0x1000000, 0xf), " ", nameText, ", ",
                            messageText);
             } else {
@@ -549,23 +550,23 @@ void CSkyCaptureBeforeState::func_ov003_021075b4() {
             }
             break;
     }
-    mUnk_2c.mUnk_224 |= 7;
-    mUnk_2c.func_ov003_02115d64((const u8 *) text, 1);
-    mUnk_2c.func_ov003_02115e28(0x100000, 0xa8000, 0);
-    mUnk_2c.Enable();
+    mMessage.mFlags |= (SKY_OBJ_MESSAGE_SHOWN | SKY_OBJ_MESSAGE_FIT_TEXT | SKY_OBJ_MESSAGE_HAS_WINDOW);
+    mMessage.PrintMessage((const u8 *) text, 1);
+    mMessage.SetMessagePosition(0x100000, 0xa8000, FALSE);
+    mMessage.Enable();
 }
 
 void CSkyObjMessage::Enable() {
-    mUnk_224 |= 1;
+    mFlags |= SKY_OBJ_MESSAGE_SHOWN;
 }
 
-BOOL CSkyCaptureBeforeState::func_ov003_02107998() {
+BOOL CSkyCaptureBeforeState::UpdateRise() {
     BOOL isMoving = TRUE;
     Vec2 *position = CActorManage::GetActor(2)->GetPosition();
     Vec2 newPos;
     newPos.mX = position->mX;
-    newPos.mY = position->mY - mUnk_27c;
-    mUnk_27c -= 0x2e1;
+    newPos.mY = position->mY - mRiseSpeed;
+    mRiseSpeed -= 0x2e1;
     if (newPos.mY <= 0x40000) {
         newPos.mY = 0x40000;
         isMoving = FALSE;
@@ -577,16 +578,16 @@ BOOL CSkyCaptureBeforeState::func_ov003_02107998() {
 void CSkyCaptureBeforeState::Leave(CSkyContext *context) {
     gMessageFiles.Unload(0x1000000);
     CActorManage::ReleaseActors();
-    mUnk_2c.func_ov003_02115c50();
+    mMessage.ReleaseText();
 }
 
 void CSkyCaptureBeforeState::Draw() {
     CActorManage::Draw();
-    mUnk_2c.Draw();
+    mMessage.Draw();
 }
 
 void CSkyCaptureBeforeState::UpdateAfterVBlank() {
-    mUnk_2c.func_ov003_02115d3c();
+    mMessage.ArrangeText();
 }
 
 CSkyCaptureBeforeState::~CSkyCaptureBeforeState() {}

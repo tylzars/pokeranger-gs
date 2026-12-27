@@ -108,8 +108,8 @@ void CSkyCaptureState::Enter(CStaffrollContext *context) {
     self->mRatiChance = self->mRatiStartChance = 1;
     self->mRatiTimer = 0;
     self->mUnusedGaugeValue = skyContext->mPlayer.mGaugeValue;
-    self->mGroupPokemonCount = data_ov003_02126550.mUnk_14[self->mGroupIndex].mUnk_00;
-    self->mGroupSpawnLimit = data_ov003_02126550.mUnk_14[self->mGroupIndex].mUnk_04;
+    self->mGroupPokemonCount = gSkyCaptureGroupTable.mGroups[self->mGroupIndex].mPokemonCount;
+    self->mGroupSpawnLimit = gSkyCaptureGroupTable.mGroups[self->mGroupIndex].mSpawnLimit;
     skyContext->mFlags = skyContext->mFlags | 0x2000;
 // SKY_CAPTURE_STATE_START, and no state asked for
     self->mState = self->mNextState = 0;
@@ -280,8 +280,8 @@ void CSkyCaptureState::Proc(CSkyContext *context, s32 frames) {
         mState = mNextState;
         mNextState = 0;
         CSkyCaptureContext *skyCapture = context->mCaptureContext;
-        skyCapture->mUnk_388.mUnk_1d4 &= ~8;
-        skyCapture->mUnk_388.func_ov003_021178d4();
+        skyCapture->mRatiButton.mFlags &= ~SKY_RATI_BUTTON_CALLED;
+        skyCapture->mRatiButton.SlideOut();
         CCapturePlayer *firstPlayer = GetPlayerManage()->mPlayers[0];
         ((CSkyCapturePlayer *) firstPlayer)->EndPokeAssist();
         ClearCaptureLine(firstPlayer);
@@ -293,12 +293,12 @@ void CSkyCaptureState::Leave(CSkyContext *context) {}
 BOOL CSkyCaptureState::UpdatePokemonGroups(CSkyContext *context) {
     BOOL isRunning = TRUE;
     s32 pokemonCount = GetPokemonManage()->mActorCount;
-    struct Unkov003_02126550 *const groupTable = &data_ov003_02126550;
+    struct SkyCaptureGroupTable *const groupTable = &gSkyCaptureGroupTable;
 
     if (mSpawnTimer != 0) {
         mSpawnTimer--;
     }
-    if (mGroupIndex < groupTable->mUnk_04) {
+    if (mGroupIndex < groupTable->mGroupCount) {
         if (mSpawnTimer <= 0) {
             if (mGroupSpawnLimit < 0) {
                 if (pokemonCount == 0) {
@@ -323,11 +323,11 @@ struct SkyPokemonPosition {
 };
 
 static inline struct ActorAnim *GetGroupEntry(s32 groupIndex, s32 entryIndex) {
-    return &data_ov003_02126550.mUnk_14[groupIndex].mUnk_08[entryIndex];
+    return &gSkyCaptureGroupTable.mGroups[groupIndex].mPokemon[entryIndex];
 }
 
 void CSkyCaptureState::SpawnNextPokemon(CSkyContext *context) {
-    struct Unkov003_02126550 *groupTable;
+    struct SkyCaptureGroupTable *groupTable;
     CCapturePokemonManage *pokemonManage;
     s32 usedMask;
     CActor *actor;
@@ -348,7 +348,7 @@ void CSkyCaptureState::SpawnNextPokemon(CSkyContext *context) {
     pokemonEntry.mPokemonId = groupEntry->mDirectionKind;
     pokemonEntry.mGuardState = groupEntry->mLoops;
     pokemonEntry.mUnused08 = 0;
-    groupTable = &data_ov003_02126550;
+    groupTable = &gSkyCaptureGroupTable;
     CSkyCapturePokemon *pokemon = new CSkyCapturePokemon;
     pokemonManage = GetPokemonManage();
     iterator.Init(pokemonManage);
@@ -386,9 +386,9 @@ void CSkyCaptureState::SpawnNextPokemon(CSkyContext *context) {
         mGroupPokemonIndex = 0;
         nextGroup = mGroupIndex + 1;
         mGroupIndex = nextGroup;
-        if (nextGroup < groupTable->mUnk_04) {
-            mGroupPokemonCount = groupTable->mUnk_14[nextGroup].mUnk_00;
-            mGroupSpawnLimit = groupTable->mUnk_14[mGroupIndex].mUnk_04;
+        if (nextGroup < groupTable->mGroupCount) {
+            mGroupPokemonCount = groupTable->mGroups[nextGroup].mPokemonCount;
+            mGroupSpawnLimit = groupTable->mGroups[mGroupIndex].mSpawnLimit;
         }
     }
     upperScreen = (CCaptureUpperNormalScreen *) context->mUpper.mScreen;
@@ -411,7 +411,7 @@ void CSkyCaptureState::UpdateRatiButton(CSkyContext *context) {
         return;
     }
     skyCapture = context->mCaptureContext;
-    isRatiCalled = (skyCapture->mUnk_388.mUnk_1d4 & 8) != 0;
+    isRatiCalled = (skyCapture->mRatiButton.mFlags & SKY_RATI_BUTTON_CALLED) != 0;
     if (isRatiCalled != FALSE) {
         return;
     }
@@ -430,7 +430,7 @@ void CSkyCaptureState::UpdateRatiButton(CSkyContext *context) {
     }
     mRatiRange = mRatiStartRange;
     mRatiChance = mRatiStartChance;
-    skyCapture->mUnk_388.mUnk_1d4 |= 8;
+    skyCapture->mRatiButton.mFlags |= SKY_RATI_BUTTON_CALLED;
 }
 
 void CSkyCaptureState::Draw() {}

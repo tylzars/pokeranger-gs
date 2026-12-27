@@ -49,7 +49,7 @@ struct Unkov002_02126138;
 struct Unkov003_020fc6b8B;
 struct SkyCamera;
 struct Unkov003_02126334;
-struct Unkov003_0211617c;
+struct SkyAreaTriggerList;
 struct Unkov004_0229f5a0B;
 struct Unkov007_020d0a70C;
 struct Unkov023_020d5a7c;
@@ -224,7 +224,7 @@ struct Unk020161dc {
     /* 0278 */ s32 mUnk_278;
     /* 027c */ struct Unk02017d5c mUnk_27c;
     /* 12f0 */ u8 pad_12f0[0x8c];
-    /* 137c */ struct Unkov003_0211617c *mUnk_137c;
+    /* 137c */ struct SkyAreaTriggerList *mUnk_137c;
     /* 1380 */ s32 mUnk_1380;
     /* 1384 */ u8 pad_1384[0x20];
     /* 13a4 */ s32 mUnk_13a4;

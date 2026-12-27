@@ -65,8 +65,8 @@ CSkyCaptureAfterState::CSkyCaptureAfterState() {
 
 CSkyCaptureAfterState gSkyCaptureAfterState;
 
-static inline ActorAnim *GetGroupPokemon(Unkov003_02126550 *table, s32 groupIndex, s32 pokemonIndex) {
-    ActorAnim *entries = table->mUnk_14[groupIndex].mUnk_08;
+static inline ActorAnim *GetGroupPokemon(SkyCaptureGroupTable *table, s32 groupIndex, s32 pokemonIndex) {
+    ActorAnim *entries = table->mGroups[groupIndex].mPokemon;
     return &entries[pokemonIndex];
 }
 
@@ -75,21 +75,21 @@ void CSkyCaptureAfterState::Enter(CStaffrollContext *context) {
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_LEFT, FALSE);
     gPlayerGauge->SetButtonEnabled(PLAYER_GAUGE_BUTTON_RIGHT, FALSE);
     gCapturePokemonManage->RemoveAllPokemon();
-    context->mCaptureContext->func_ov003_02117324();
-    context->mCaptureContext->func_ov003_021173fc();
-    UnkStruct_02113da0 *areaMessage = &context->mAreaMessage;
+    context->mCaptureContext->DeleteActorDataList();
+    context->mCaptureContext->ResetPokemonSkills();
+    SkyAreaMessage *areaMessage = &context->mAreaMessage;
     context->mPlayer.mAngle = 0;
-    CActor *messageActor = &areaMessage->mUnk_1d4;
-    areaMessage->mUnk_1d4.SetPositionXY(messageActor->GetPosition()->mX, -0x12000);
-    areaMessage->mUnk_424 = -1;
+    CActor *messageActor = &areaMessage->mMessage;
+    areaMessage->mMessage.SetPositionXY(messageActor->GetPosition()->mX, -0x12000);
+    areaMessage->mMessageIndex = -1;
     context->mFlags |= 0x400;
     context->mFlags &= ~0x2000;
     struct CaptureOutcome *outcome = &gCaptureData.mOutcome;
     SaveData *saveData = &gSaveData;
-    Unkov003_02126550 *table = &data_ov003_02126550;
+    SkyCaptureGroupTable *table = &gSkyCaptureGroupTable;
     if (outcome->mResult == 1) {
         for (s32 i = 0; i < 10; i++) {
-            for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
+            for (s32 j = 0; j < table->mGroups[i].mPokemonCount; j++) {
                 PokeParam *pokemon = gPokeParamTable.GetEntry(GetGroupPokemon(table, i, j)->mDirectionKind);
                 saveData->AddCaptureCount(pokemon->mBrowserNumber, 1);
                 if (outcome->mRecordUpdate.mUnk_09 == 6 && saveData->GetBrowserState(pokemon->mBrowserNumber) != 6) {
@@ -109,7 +109,7 @@ void CSkyCaptureAfterState::Enter(CStaffrollContext *context) {
     } else {
         saveData->func_0205db34(0);
         for (s32 i = 0; i < 10; i++) {
-            for (s32 j = 0; j < table->mUnk_14[i].mUnk_00; j++) {
+            for (s32 j = 0; j < table->mGroups[i].mPokemonCount; j++) {
                 saveData->SetBrowserState(
                     gPokeParamTable.GetEntry(GetGroupPokemon(table, i, j)->mDirectionKind)->mBrowserNumber, 2, 0);
             }

@@ -378,8 +378,8 @@ void CSkyMenuState::UpdateAfterVBlank() {
     }
 }
 
-static inline Unkov003_0211644c *ListPlaces_inline(Unkov003_0211617c *a0, s32 a1) {
-    return a1 < a0->mUnk_00 ? a0->mUnk_04 + a1 : NULL;
+static inline SkyAreaTrigger *ListPlaces_inline(SkyAreaTriggerList *a0, s32 a1) {
+    return a1 < a0->mCount ? a0->mTriggers + a1 : NULL;
 }
 
 // A stage number; as an enum its copy keeps its own load
@@ -390,27 +390,27 @@ enum Unkov003_02108ee0Stage {
 };
 
 void CSkyMenuState::ListPlaces() {
-    Unkov003_0211617c *triggers = gCurrentSkyContext->mAreaTriggers;
+    SkyAreaTriggerList *triggers = gCurrentSkyContext->mAreaTriggers;
 
     SaveData *saveData = &gSaveData;
 
     mPlaceCount = 0;
-    for (s32 i = 0; i < triggers->mUnk_00; i++) {
-        Unkov003_0211644c *trigger = ListPlaces_inline(triggers, i);
+    for (s32 i = 0; i < triggers->mCount; i++) {
+        SkyAreaTrigger *trigger = ListPlaces_inline(triggers, i);
 
-        if (trigger->mUnk_25c == 1 && trigger->mUnk_24 >= 0) {
-            struct Unkov003_0210beb8 *placeRow;
-            s32 placeId = trigger->mUnk_1c;
+        if (trigger->mKind == SKY_AREA_TRIGGER_KIND_MESSAGE && trigger->mFieldIndex >= 0) {
+            struct SkyPlaceRow *placeRow;
+            s32 placeId = trigger->mPlaceId;
 
             placeRow = GetSkyPlaceRow(&gSkyPlaceTable, placeId);
 
-            if (placeRow->mUnk_0a != 0x20 || saveData->GetSaveValue(0x24)) {
-                Unkov003_02108ee0Stage areaIndex = (Unkov003_02108ee0Stage) placeRow->mUnk_0a;
+            if (placeRow->mAreaIndex != 0x20 || saveData->GetSaveValue(0x24)) {
+                Unkov003_02108ee0Stage areaIndex = (Unkov003_02108ee0Stage) placeRow->mAreaIndex;
                 if (saveData->GetSaveValue_inline()->mUnk_1830[areaIndex] == 1) {
                     mPlaces[mPlaceCount].mUnk_00 = placeId;
-                    mPlaces[mPlaceCount].mUnk_04 = placeRow->mUnk_00;
-                    mPlaces[mPlaceCount].mUnk_08 = trigger->mUnk_24;
-                    mPlaces[mPlaceCount].mUnk_0c = placeRow->mUnk_08;
+                    mPlaces[mPlaceCount].mUnk_04 = placeRow->mNameMessageIndex;
+                    mPlaces[mPlaceCount].mUnk_08 = trigger->mFieldIndex;
+                    mPlaces[mPlaceCount].mUnk_0c = placeRow->mIconKind;
                     mPlaceCount++;
                 }
             }

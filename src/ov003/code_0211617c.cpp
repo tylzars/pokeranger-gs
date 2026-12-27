@@ -35,95 +35,95 @@
 #include "ov003/code_02113aec.h"
 #include "g3_inlines.h"
 
-Unkov003_0211617c data_ov003_0212653c;
+SkyAreaTriggerList gSkyAreaTriggerList;
 
-Unkov003_0211617c::Unkov003_0211617c() {
-    mUnk_00 = 0;
-    mUnk_04 = 0;
+SkyAreaTriggerList::SkyAreaTriggerList() {
+    mCount = 0;
+    mTriggers = NULL;
 }
 
-Unkov003_0211617c::~Unkov003_0211617c() {
-    func_ov003_021161e0();
+SkyAreaTriggerList::~SkyAreaTriggerList() {
+    Release();
 }
 
-void Unkov003_0211617c::func_ov003_021161a0(s32 a1) {
-    func_ov003_021161e0();
-    mUnk_00 = a1;
-    mUnk_04 = new Unkov003_0211644c[a1];
+void SkyAreaTriggerList::Init(s32 count) {
+    Release();
+    mCount = count;
+    mTriggers = new SkyAreaTrigger[count];
 }
 
-void Unkov003_0211617c::func_ov003_021161e0() {
-    if (mUnk_04 != 0) {
-        delete[] mUnk_04;
-        mUnk_04 = 0;
+void SkyAreaTriggerList::Release() {
+    if (mTriggers != NULL) {
+        delete[] mTriggers;
+        mTriggers = NULL;
     }
-    mUnk_00 = 0;
+    mCount = 0;
 }
 
-void Unkov003_0211617c::func_ov003_0211621c() {
-    func_ov003_021161e0();
+void SkyAreaTriggerList::ReleaseWrapper() {
+    Release();
 }
 
-void Unkov003_0211617c::func_ov003_02116228(CSkyContext *a1) {
-    s32 v2;
-    struct Unkov003_0211644c *v4;
-    struct Vec2 sp0;
+void SkyAreaTriggerList::Update(CSkyContext *context) {
+    s32 index;
+    struct SkyAreaTrigger *trigger;
+    struct Vec2 position;
 
-    if (!mUnk_04) {
+    if (!mTriggers) {
         return;
     }
-    Vec3 sp8 = a1->mPlayer.mMapPosition;
-    sp0.mX = sp8.x;
-    sp0.mY = sp8.z;
-    for (v2 = 0; v2 < mUnk_00; v2++) {
-        v4 = &mUnk_04[v2];
-        if (v4->mUnk_10 != 0 && v4->func_ov003_0211644c(a1, &sp0) == 1) {
+    Vec3 mapPosition = context->mPlayer.mMapPosition;
+    position.mX = mapPosition.x;
+    position.mY = mapPosition.z;
+    for (index = 0; index < mCount; index++) {
+        trigger = &mTriggers[index];
+        if (trigger->mIsEnabled != FALSE && trigger->Update(context, &position) == 1) {
             return;
         }
     }
 }
 
-s32 Unkov003_0211617c::func_ov003_021162cc(s32 a1, RectS32 a2, s32 a3, s32 a4) {
-    if (a1 >= mUnk_00) {
+s32 SkyAreaTriggerList::AddRect(s32 index, RectS32 rect, s32 isInverted, s32 functionName) {
+    if (index >= mCount) {
         return -1;
     }
-    mUnk_04[a1].func_ov003_021165e8(a1, a2, a3, a4);
-    return a1;
+    mTriggers[index].SetupRect(index, rect, isInverted, functionName);
+    return index;
 }
 
-s32 Unkov003_0211617c::func_ov003_02116348(s32 a1, Vec3 a2, s32 a3, s32 a4) {
-    if (a1 >= mUnk_00) {
+s32 SkyAreaTriggerList::AddCircle(s32 index, Vec3 circle, s32 isInverted, s32 functionName) {
+    if (index >= mCount) {
         return -1;
     }
-    mUnk_04[a1].func_ov003_02116654(a1, a2, a3, a4);
-    return a1;
+    mTriggers[index].SetupCircle(index, circle, isInverted, functionName);
+    return index;
 }
 
-s32 Unkov003_0211617c::func_ov003_021163c4(s32 a1, s32 a2, s32 a3) {
-    if (a1 >= mUnk_00) {
+s32 SkyAreaTriggerList::AddMessage(s32 index, s32 placeId, s32 fieldIndex) {
+    if (index >= mCount) {
         return -1;
     }
-    mUnk_04[a1].func_ov003_021166b8(a1, a2, a3);
-    return a1;
+    mTriggers[index].SetupMessage(index, placeId, fieldIndex);
+    return index;
 }
 
-Unkov003_0211644c::Unkov003_0211644c() {
-    RectS32 *v1;
-    struct RectS32 b0;
+SkyAreaTrigger::SkyAreaTrigger() {
+    RectS32 *rectPointer;
+    struct RectS32 rect;
 
-    v1 = (RectS32 *) (s32) &b0;
-    v1->x = 0;
-    v1->y = 0;
-    v1->w = 0;
-    v1->h = 0;
-    mUnk_00 = 0;
-    mUnk_04 = b0.y;
-    mUnk_08 = b0.w;
-    mUnk_0c = b0.h;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_250 = 2;
-    mUnk_258 = 0;
+    rectPointer = (RectS32 *) (s32) &rect;
+    rectPointer->x = 0;
+    rectPointer->y = 0;
+    rectPointer->w = 0;
+    rectPointer->h = 0;
+    mX = 0;
+    mY = rect.y;
+    mWidth = rect.w;
+    mHeight = rect.h;
+    mIsEnabled = FALSE;
+    mState = SKY_AREA_TRIGGER_STATE_NONE;
+    mScriptResult = 2;
+    mFlags = 0;
 }
 
-Unkov003_0211644c::~Unkov003_0211644c() {}
+SkyAreaTrigger::~SkyAreaTrigger() {}

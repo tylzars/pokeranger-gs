@@ -33,7 +33,7 @@
 #include "gx_inlines.h"
 
 void CStaffrollContext::Term() {
-    s32 v4;
+    s32 index;
 
     mEnvEffectManage->ReleaseActors();
     mEnemyObjectManage->ReleaseActors();
@@ -42,39 +42,39 @@ void CStaffrollContext::Term() {
     mBackground.UnloadPaletteFileWrapper();
     mScriptPlayer.Unload();
     gEnvEffectManage.ReleaseAll();
-    mRollText.func_ov003_021193dc();
-    for (v4 = 0; v4 < mMessageFileCount; v4++) {
-        gMessageFiles.Unload(mMessageFileIds[v4]);
+    mRollText.Release();
+    for (index = 0; index < mMessageFileCount; index++) {
+        gMessageFiles.Unload(mMessageFileIds[index]);
     }
-    gCurrentSkyContext = 0;
+    gCurrentSkyContext = NULL;
 }
 
 static inline s32 func_ov003_02118cf8_inline(CActorDataManage *a0) {
-    return a0->mRequestCount != 0 || a0->mPendingFreeData != 0;
+    return a0->mRequestCount != 0 || a0->mPendingFreeData != NULL;
 }
 
-void CStaffrollContext::Update(s32 a1) {
+void CStaffrollContext::Update(s32 frames) {
     if (mFlags & 1) {
         if (mEnableFlags & 0x10) {
-            mEnemyObjectManage->UpdateActors(a1);
+            mEnemyObjectManage->UpdateActors(frames);
         }
         if (mEnableFlags & 4) {
-            mShotObjectManage->UpdateActors(a1);
+            mShotObjectManage->UpdateActors(frames);
         }
         if (mEnableFlags & 0x40) {
-            mEnvEffectManage->UpdateActors(a1);
+            mEnvEffectManage->UpdateActors(frames);
         }
-        gEnvEffectManage.Update(a1);
-        mBackground.Update(a1);
-        mRollText.func_ov003_021193f4(a1);
-        gSkyCameras->UpdateCameras(a1);
+        gEnvEffectManage.Update(frames);
+        mBackground.Update(frames);
+        mRollText.Update(frames);
+        gSkyCameras->UpdateCameras(frames);
     }
-    mColorFilter.UpdateFade(a1);
-    if (mLoadingMessageFile != 0 && mLoadingMessageFile->TryFinishLoad() == 1) {
-        mLoadingMessageFile = 0;
+    mColorFilter.UpdateFade(frames);
+    if (mLoadingMessageFile != NULL && mLoadingMessageFile->TryFinishLoad() == TRUE) {
+        mLoadingMessageFile = NULL;
     }
-    CActorDataManage *v1 = &mActorDataManage;
-    if (func_ov003_02118cf8_inline(v1)) {
+    CActorDataManage *actorDataManage = &mActorDataManage;
+    if (func_ov003_02118cf8_inline(actorDataManage)) {
         mActorDataManage.UpdateRequests();
     }
 }
@@ -102,150 +102,144 @@ void CStaffrollContext::UpdateAfterDraw() {}
 
 void CStaffrollContext::UpdateAfterVBlank() {
     mBackground.UpdateAfterVBlank();
-    mRollText.func_ov003_02119588();
+    mRollText.UpdateAfterVBlank();
 }
 
-extern u8 data_ov003_0211dd6c[];
-
-void CStaffrollContext::InitBase(CScene *a1) {
-    s32 v1;
-    CActorDataManage *v3;
-    u32 v4;
+void CStaffrollContext::InitBase(CScene *scene) {
+    s32 index;
+    CActorDataManage *actorDataManage;
+    u32 planes;
 
     gEnvEffectManage.func_02022f5c();
     mBackground.Load();
-    v3 = &mActorDataManage;
-    mEnvEffectManage->InitEffects(v3);
-    mRollText.func_ov003_0211929c(LoadMessageFile(0x25d8));
-    gSkyCameras->InitCamera(3, 0, 0);
-    struct SkyCamera *v5 = &gSkyCameras[3];
-    v5->mFlags |= SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL;
-    mEnemyObjectManage->InitEnemies(v5);
+    actorDataManage = &mActorDataManage;
+    mEnvEffectManage->InitEffects(actorDataManage);
+    mRollText.Init(LoadMessageFile(0x25d8));
+    gSkyCameras->InitCamera(3, 0, NULL);
+    struct SkyCamera *camera = &gSkyCameras[3];
+    camera->mFlags |= SKY_CAMERA_FOLLOW_PITCH | SKY_CAMERA_FOLLOW_ROLL;
+    mEnemyObjectManage->InitEnemies(camera);
     mShotObjectManage->InitShots();
     mMapFileId = 0;
     mScriptPlayer.Load(0x536);
     mScriptPlayer.Start();
     mEnvEffectManage->FillEffects();
     {
-        struct BgFiles v2;
-        v2.mBg = 4;
-        v2.LoadFile(&v2.mCharFile, 0x2535, 0);
-        v2.LoadFile(&v2.mPaletteFile, 0x2536, 0);
-        v2.LoadFile(&v2.mScreenFile, 0x2537, 0);
+        struct BgFiles bgFiles;
+        bgFiles.mBg = 4;
+        bgFiles.LoadFile(&bgFiles.mCharFile, 0x2535, NULL);
+        bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x2536, NULL);
+        bgFiles.LoadFile(&bgFiles.mScreenFile, 0x2537, NULL);
         DC_StoreAll();
-        v2.UploadChars(0, 0, 0);
-        v2.UploadScreenMap(0, 0, 0);
-        v2.UploadPalette(0, 0, 0);
-        v2.UnloadCharFile();
-        v2.UnloadScreenFile();
-        v2.UnloadPaletteFile();
-        v2.mBg = 5;
-        v2.LoadFile(&v2.mCharFile, 0x100011d, 0);
-        v2.LoadFile(&v2.mPaletteFile, 0x100011e, 0);
-        v2.LoadFile(&v2.mScreenFile, 0x100011f, 0);
+        bgFiles.UploadChars(0, 0, 0);
+        bgFiles.UploadScreenMap(0, 0, 0);
+        bgFiles.UploadPalette(0, 0, 0);
+        bgFiles.UnloadCharFile();
+        bgFiles.UnloadScreenFile();
+        bgFiles.UnloadPaletteFile();
+        bgFiles.mBg = 5;
+        bgFiles.LoadFile(&bgFiles.mCharFile, 0x100011d, NULL);
+        bgFiles.LoadFile(&bgFiles.mPaletteFile, 0x100011e, NULL);
+        bgFiles.LoadFile(&bgFiles.mScreenFile, 0x100011f, NULL);
         DC_StoreAll();
-        v2.UploadChars(0, 0, 0xc000);
-        v2.UploadScreenMap(0, 0, 0);
-        UploadBgFilesExtPalette((BgFilesView *) &v2, 0, 0);
-        v2.UnloadCharFile();
-        v2.UnloadScreenFile();
-        v2.UnloadPaletteFile();
-        v4 = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
-        GXS_SetVisiblePlane(v4 | 1);
+        bgFiles.UploadChars(0, 0, 0xc000);
+        bgFiles.UploadScreenMap(0, 0, 0);
+        UploadBgFilesExtPalette((BgFilesView *) &bgFiles, 0, 0);
+        bgFiles.UnloadCharFile();
+        bgFiles.UnloadScreenFile();
+        bgFiles.UnloadPaletteFile();
+        planes = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
+        GXS_SetVisiblePlane(planes | 1);
     }
     gEnvEffectManage.AddEffect(7);
     gEnvEffectManage.AddEffect(0xb);
-    v3->FindOrLoadData(0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
-    gBinaryFileLoadManage->SetAsync(1, "StaffrollContext.cpp", 0x106, __FUNCTION__);
-    for (v1 = 0; v1 <= 0xa; v1++) {
-        RequestActorData(v3, v1 + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
+    actorDataManage->FindOrLoadData(0x18dd, -1, 5, 0, 0, 0, 0, 0, 0);
+    gBinaryFileLoadManage->SetAsync(TRUE, "StaffrollContext.cpp", 0x106, __FUNCTION__);
+    for (index = 0; index <= 0xa; index++) {
+        RequestActorData(actorDataManage, index + 0x2340, -1, 5, 0, 0, 0, 0, 0, 0);
     }
-    for (v1 = 0; v1 < mActorDataIdCount; v1++) {
-        RequestActorData(v3, mActorDataIds[v1], -1, 5, 0, 0, 0, 0, 0, 0);
+    for (index = 0; index < mActorDataIdCount; index++) {
+        RequestActorData(actorDataManage, mActorDataIds[index], -1, 5, 0, 0, 0, 0, 0, 0);
     }
 }
 
-Unkov003_02119264::Unkov003_02119264() : mUnk_9c(0), mUnk_a0(0), mUnk_a4(0), mUnk_ac(0xe49) {}
+StaffrollText::StaffrollText() : mBgOffsetY(0), mScrollY(0), mPrintedLineCount(0), mScrollPerCall(0xe49) {}
 
-void Unkov003_02119264::func_ov003_0211929c(LoadedMessageFile *a1) {
-    mUnk_98 = a1;
-    mUnk_a8 = a1->GetMessageCount();
+void StaffrollText::Init(LoadedMessageFile *messages) {
+    mMessages = messages;
+    mLineCount = messages->GetMessageCount();
     gPaletteFiles.UploadRowByFileId(0, 0, 0xc, 0x1000117);
     gPaletteFiles.UploadRowByFileId(0, 1, 0xc, 0x1000117);
-    mUnk_00.SetupBg(3, 5, 1);
-    mUnk_00.InitBoxes(1);
-    mUnk_00.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
-    mUnk_4c.SetupBg(7, 5, 1);
-    mUnk_4c.InitBoxes(1);
-    mUnk_4c.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
+    mMainText.SetupBg(3, 5, 1);
+    mMainText.InitBoxes(1);
+    mMainText.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
+    mSubText.SetupBg(7, 5, 1);
+    mSubText.InitBoxes(1);
+    mSubText.InitBox(0, 0x1e, 0x20, 0, 0, 1, -1, 0, 0xc, 0x1000115, 0);
 }
 
-void Unkov003_02119264::func_ov003_021193dc() {
-    mUnk_00.Release();
-    mUnk_4c.Release();
+void StaffrollText::Release() {
+    mMainText.Release();
+    mSubText.Release();
 }
 
-extern u8 data_ov003_0211dd6c[];
+void StaffrollText::Update(s32 frames) {
+    s32 oldScrollY;
+    s32 newScrollY;
+    s32 printedCount;
+    s32 mainLine;
+    s32 mainY;
+    const void *mainString;
+    s32 subLine;
+    s32 subY;
+    CBGText *subClearText;
+    const void *subString;
+    CBGText *subPrintText;
 
-void Unkov003_02119264::func_ov003_021193f4(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    const void *v9;
-    s32 v10;
-    s32 v11;
-    CBGText *v12;
-    const void *v13;
-    CBGText *v14;
-
-    v2 = mUnk_a0 >> 0xc;
-    mUnk_a0 += mUnk_ac;
-    v4 = mUnk_a0 >> 0xc;
-    if (v4 == v2) {
+    oldScrollY = mScrollY >> 0xc;
+    mScrollY += mScrollPerCall;
+    newScrollY = mScrollY >> 0xc;
+    if (newScrollY == oldScrollY) {
         return;
     }
-    mUnk_9c = v4 & 0xff;
-    if ((v4 >> 4) != v2 >> 4) {
-        v6 = mUnk_a4;
-        if (v6 < mUnk_a8) {
-            mUnk_a4 = v6 + 1;
+    mBgOffsetY = newScrollY & 0xff;
+    if ((newScrollY >> 4) != oldScrollY >> 4) {
+        printedCount = mPrintedLineCount;
+        if (printedCount < mLineCount) {
+            mPrintedLineCount = printedCount + 1;
         }
-        v7 = (v4 >> 4) - 1;
-        if (v7 < 0) {
+        mainLine = (newScrollY >> 4) - 1;
+        if (mainLine < 0) {
             return;
         }
-        v8 = (mUnk_9c + 0xd0) & 0xf0;
-        mUnk_00.ClearBoxArea(0, 0, 0, v8, 0xf0, 0x10);
-        if (v7 >= mUnk_a4) {
+        mainY = (mBgOffsetY + 0xd0) & 0xf0;
+        mMainText.ClearBoxArea(0, 0, 0, mainY, 0xf0, 0x10);
+        if (mainLine >= mPrintedLineCount) {
             return;
         }
-        v9 = mUnk_98->GetMessage(v7);
-        mUnk_00.PrintText(0, 0x80, v8, 1, v9, 1);
+        mainString = mMessages->GetMessage(mainLine);
+        mMainText.PrintText(0, 0x80, mainY, 1, mainString, TRUE);
         return;
     }
-    if (v4 >> 3 == v2 >> 3) {
+    if (newScrollY >> 3 == oldScrollY >> 3) {
         return;
     }
-    v10 = (v4 >> 4) - 0xd;
-    if (v10 < 0) {
+    subLine = (newScrollY >> 4) - 0xd;
+    if (subLine < 0) {
         return;
     }
-    v11 = (mUnk_9c + 0xd0) & 0xf0;
-    v12 = &mUnk_4c;
-    v12->ClearBoxArea(0, 0, 0, v11, 0xf0, 0x10);
-    if (v10 >= mUnk_a4) {
+    subY = (mBgOffsetY + 0xd0) & 0xf0;
+    subClearText = &mSubText;
+    subClearText->ClearBoxArea(0, 0, 0, subY, 0xf0, 0x10);
+    if (subLine >= mPrintedLineCount) {
         return;
     }
-    v13 = mUnk_98->GetMessage(v10);
-    v14 = &mUnk_4c;
-    v14->PrintText(0, 0x80, v11, 1, v13, 1);
+    subString = mMessages->GetMessage(subLine);
+    subPrintText = &mSubText;
+    subPrintText->PrintText(0, 0x80, subY, 1, subString, TRUE);
 }
 
-void Unkov003_02119264::func_ov003_02119588() {
-    reg_G2_BG3OFS = 0x1ff0000 & (mUnk_9c << 0x10);
-    reg_G2S_DB_BG3OFS = 0x1ff0000 & (mUnk_9c << 0x10);
+void StaffrollText::UpdateAfterVBlank() {
+    reg_G2_BG3OFS = 0x1ff0000 & (mBgOffsetY << 0x10);
+    reg_G2S_DB_BG3OFS = 0x1ff0000 & (mBgOffsetY << 0x10);
 }

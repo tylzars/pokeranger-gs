@@ -1479,10 +1479,10 @@ _ZN16CSkyCaptureState4DrawEv kind:function(arm,size=0x4) addr:0x021066e0
 _ZN22CSkyCaptureBeforeStateC1Ev kind:function(arm,size=0x60) addr:0x021066e4
 _ZN22CSkyCaptureBeforeState5EnterEP17CStaffrollContext kind:function(arm,size=0x478) addr:0x02106744
 _ZN22CSkyCaptureBeforeState4ProcEP11CSkyContexti kind:function(arm,size=0x8d8) addr:0x02106bbc
-_ZN22CSkyCaptureBeforeState19func_ov003_02107494EP11CSkyContext kind:function(arm,size=0x120) addr:0x02107494
-_ZN22CSkyCaptureBeforeState19func_ov003_021075b4Ev kind:function(arm,size=0x3d4) addr:0x021075b4
+_ZN22CSkyCaptureBeforeState20AddFirstGroupPokemonEP11CSkyContext kind:function(arm,size=0x120) addr:0x02107494
+_ZN22CSkyCaptureBeforeState18ShowCaptureMessageEv kind:function(arm,size=0x3d4) addr:0x021075b4
 _ZN14CSkyObjMessage6EnableEv kind:function(arm,size=0x10) addr:0x02107988
-_ZN22CSkyCaptureBeforeState19func_ov003_02107998Ev kind:function(arm,size=0x88) addr:0x02107998
+_ZN22CSkyCaptureBeforeState10UpdateRiseEv kind:function(arm,size=0x88) addr:0x02107998
 _ZN22CSkyCaptureBeforeState5LeaveEP11CSkyContext kind:function(arm,size=0x2c) addr:0x02107a20
 _ZN22CSkyCaptureBeforeState4DrawEv kind:function(arm,size=0x24) addr:0x02107a4c
 _ZN22CSkyCaptureBeforeState17UpdateAfterVBlankEv kind:function(arm,size=0x10) addr:0x02107a70
@@ -1810,15 +1810,15 @@ _ZN16CSkyUpperFreeMap7func_v9Ev kind:function(arm,size=0x4) addr:0x02113cdc
 _ZN16CSkyUpperFreeMap17UpdateAfterVBlankEv kind:function(arm,size=0x4) addr:0x02113ce0
 _ZN16CSkyUpperFreeMap14AreFilesLoadedEv kind:function(arm,size=0x58) addr:0x02113ce4
 _ZN16CSkyUpperFreeMap17UploadScreenFilesEv kind:function(arm,size=0x64) addr:0x02113d3c
-_ZN18UnkStruct_02113da0C1Ev kind:function(arm,size=0x178) addr:0x02113da0
-_ZN18UnkStruct_02113da0D1Ev kind:function(arm,size=0x20) addr:0x02113f18
-_ZN18UnkStruct_02113da04InitEv kind:function(arm,size=0x3c) addr:0x02113f38
-_Z21ReleaseSkyAreaMessageP18UnkStruct_02113da0 kind:function(arm,size=0x10) addr:0x02113f74
-_ZN18UnkStruct_02113da010SetupActorEP16CActorDataManage kind:function(arm,size=0x10) addr:0x02113f84
-_ZN18UnkStruct_02113da06UpdateEi kind:function(arm,size=0xfc) addr:0x02113f94
-_ZN18UnkStruct_02113da04DrawEv kind:function(arm,size=0x18) addr:0x02114090
-_Z21ArrangeSkyAreaMessageP18UnkStruct_02113da0 kind:function(arm,size=0x10) addr:0x021140a8
-_ZN18UnkStruct_02113da011RequestShowEii kind:function(arm,size=0x80) addr:0x021140b8
+_ZN14SkyAreaMessageC1Ev kind:function(arm,size=0x178) addr:0x02113da0
+_ZN14SkyAreaMessageD1Ev kind:function(arm,size=0x20) addr:0x02113f18
+_ZN14SkyAreaMessage4InitEv kind:function(arm,size=0x3c) addr:0x02113f38
+_Z21ReleaseSkyAreaMessageP14SkyAreaMessage kind:function(arm,size=0x10) addr:0x02113f74
+_ZN14SkyAreaMessage10SetupActorEP16CActorDataManage kind:function(arm,size=0x10) addr:0x02113f84
+_ZN14SkyAreaMessage6UpdateEi kind:function(arm,size=0xfc) addr:0x02113f94
+_ZN14SkyAreaMessage4DrawEv kind:function(arm,size=0x18) addr:0x02114090
+_Z21ArrangeSkyAreaMessageP14SkyAreaMessage kind:function(arm,size=0x10) addr:0x021140a8
+_ZN14SkyAreaMessage11RequestShowEii kind:function(arm,size=0x80) addr:0x021140b8
 _ZN11SkyControlsC1Ev kind:function(arm,size=0x8fc) addr:0x02114138
 _ZN11SkyControlsD1Ev kind:function(arm,size=0x54) addr:0x02114a34
 _ZN11SkyControls12ResetWrapperEv kind:function(arm,size=0xc) addr:0x02114a88
@@ -1842,38 +1842,38 @@ _ZN14CSkyObjMessageC1Ev kind:function(arm,size=0x1a4) addr:0x021159bc
 _ZN14CSkyObjMessage11CDrawWindowD1Ev kind:function(arm,size=0x4) addr:0x02115b60 weak
 _ZN14CSkyObjMessageD1Ev kind:function(arm,size=0x20) addr:0x02115b64
 _ZN14CSkyObjMessageD0Ev kind:function(arm,size=0x28) addr:0x02115b84
-_ZN14CSkyObjMessage19func_ov003_02115bacEii kind:function(arm,size=0xa4) addr:0x02115bac
-_ZN14CSkyObjMessage19func_ov003_02115c50Ev kind:function(arm,size=0x10) addr:0x02115c50
-_ZN14CSkyObjMessage19func_ov003_02115c60EP16CActorDataManage kind:function(arm,size=0x60) addr:0x02115c60
+_ZN14CSkyObjMessage8InitTextEii kind:function(arm,size=0xa4) addr:0x02115bac
+_ZN14CSkyObjMessage11ReleaseTextEv kind:function(arm,size=0x10) addr:0x02115c50
+_ZN14CSkyObjMessage10SetupActorEP16CActorDataManage kind:function(arm,size=0x60) addr:0x02115c60
 _ZN14CSkyObjMessage6UpdateEi kind:function(arm,size=0x44) addr:0x02115cc0
 _ZN14CSkyObjMessage4DrawEv kind:function(arm,size=0x38) addr:0x02115d04
-_ZN14CSkyObjMessage19func_ov003_02115d3cEv kind:function(arm,size=0x28) addr:0x02115d3c
-_ZN14CSkyObjMessage19func_ov003_02115d64EPKhi kind:function(arm,size=0xc4) addr:0x02115d64
-_ZN14CSkyObjMessage19func_ov003_02115e28Eiii kind:function(arm,size=0x58) addr:0x02115e28
-_ZN14CSkyObjMessage19func_ov003_02115e80EP4Vec2 kind:function(arm,size=0x2c) addr:0x02115e80
-_ZN14CSkyObjMessage19func_ov003_02115eacEP4Vec2ii kind:function(arm,size=0x44) addr:0x02115eac
-_ZN14CSkyObjMessage19func_ov003_02115ef0EPKh kind:function(arm,size=0x30) addr:0x02115ef0
+_ZN14CSkyObjMessage11ArrangeTextEv kind:function(arm,size=0x28) addr:0x02115d3c
+_ZN14CSkyObjMessage12PrintMessageEPKhi kind:function(arm,size=0xc4) addr:0x02115d64
+_ZN14CSkyObjMessage18SetMessagePositionEiii kind:function(arm,size=0x58) addr:0x02115e28
+_ZN14CSkyObjMessage18SetTextBoxPositionEP4Vec2 kind:function(arm,size=0x2c) addr:0x02115e80
+_ZN14CSkyObjMessage16StartMessageMoveEP4Vec2ii kind:function(arm,size=0x44) addr:0x02115eac
+_ZN14CSkyObjMessage11MeasureTextEPKh kind:function(arm,size=0x30) addr:0x02115ef0
 _ZN14CSkyObjMessage11CDrawWindow7func_v2EiP4Vec2 kind:function(arm,size=0x74) addr:0x02115f20
 _ZN14CSkyObjMessage11CDrawWindow7func_v3EP17IDrawableListener kind:function(arm,size=0x1c4) addr:0x02115f94
 _ZN14CSkyObjMessage7DisableEv kind:function(arm,size=0x10) addr:0x02116158
 _ZN14CSkyObjMessage11CDrawWindowD0Ev kind:function(arm,size=0x14) addr:0x02116168 weak
-_ZN17Unkov003_0211617cC1Ev kind:function(arm,size=0x10) addr:0x0211617c
-_ZN17Unkov003_0211617cD1Ev kind:function(arm,size=0x14) addr:0x0211618c
-_ZN17Unkov003_0211617c19func_ov003_021161a0Ei kind:function(arm,size=0x40) addr:0x021161a0
-_ZN17Unkov003_0211617c19func_ov003_021161e0Ev kind:function(arm,size=0x3c) addr:0x021161e0
-_ZN17Unkov003_0211617c19func_ov003_0211621cEv kind:function(arm,size=0xc) addr:0x0211621c
-_ZN17Unkov003_0211617c19func_ov003_02116228EP11CSkyContext kind:function(arm,size=0xa4) addr:0x02116228
-_ZN17Unkov003_0211617c19func_ov003_021162ccEi7RectS32ii kind:function(arm,size=0x7c) addr:0x021162cc
-_ZN17Unkov003_0211617c19func_ov003_02116348Ei4Vec3ii kind:function(arm,size=0x7c) addr:0x02116348
-_ZN17Unkov003_0211617c19func_ov003_021163c4Eiii kind:function(arm,size=0x30) addr:0x021163c4
-_ZN17Unkov003_0211644cC1Ev kind:function(arm,size=0x54) addr:0x021163f4
-_ZN17Unkov003_0211644cD1Ev kind:function(arm,size=0x4) addr:0x02116448
-_ZN17Unkov003_0211644c19func_ov003_0211644cEP11CSkyContextP4Vec2 kind:function(arm,size=0x19c) addr:0x0211644c
-_ZN17Unkov003_0211644c19func_ov003_021165e8Ei7RectS32ii kind:function(arm,size=0x6c) addr:0x021165e8
-_ZN17Unkov003_0211644c19func_ov003_02116654Ei4Vec3ii kind:function(arm,size=0x64) addr:0x02116654
-_ZN17Unkov003_0211644c19func_ov003_021166b8Eiii kind:function(arm,size=0x64) addr:0x021166b8
-_ZN17Unkov003_0212655019func_ov003_0211671cEv kind:function(arm,size=0x58) addr:0x0211671c
-_ZN17Unkov003_0212655019func_ov003_02116774Eiiii4Vec2 kind:function(arm,size=0x6c) addr:0x02116774
+_ZN18SkyAreaTriggerListC1Ev kind:function(arm,size=0x10) addr:0x0211617c
+_ZN18SkyAreaTriggerListD1Ev kind:function(arm,size=0x14) addr:0x0211618c
+_ZN18SkyAreaTriggerList4InitEi kind:function(arm,size=0x40) addr:0x021161a0
+_ZN18SkyAreaTriggerList7ReleaseEv kind:function(arm,size=0x3c) addr:0x021161e0
+_ZN18SkyAreaTriggerList14ReleaseWrapperEv kind:function(arm,size=0xc) addr:0x0211621c
+_ZN18SkyAreaTriggerList6UpdateEP11CSkyContext kind:function(arm,size=0xa4) addr:0x02116228
+_ZN18SkyAreaTriggerList7AddRectEi7RectS32ii kind:function(arm,size=0x7c) addr:0x021162cc
+_ZN18SkyAreaTriggerList9AddCircleEi4Vec3ii kind:function(arm,size=0x7c) addr:0x02116348
+_ZN18SkyAreaTriggerList10AddMessageEiii kind:function(arm,size=0x30) addr:0x021163c4
+_ZN14SkyAreaTriggerC1Ev kind:function(arm,size=0x54) addr:0x021163f4
+_ZN14SkyAreaTriggerD1Ev kind:function(arm,size=0x4) addr:0x02116448
+_ZN14SkyAreaTrigger6UpdateEP11CSkyContextP4Vec2 kind:function(arm,size=0x19c) addr:0x0211644c
+_ZN14SkyAreaTrigger9SetupRectEi7RectS32ii kind:function(arm,size=0x6c) addr:0x021165e8
+_ZN14SkyAreaTrigger11SetupCircleEi4Vec3ii kind:function(arm,size=0x64) addr:0x02116654
+_ZN14SkyAreaTrigger12SetupMessageEiii kind:function(arm,size=0x64) addr:0x021166b8
+_ZN20SkyCaptureGroupTable5ResetEv kind:function(arm,size=0x58) addr:0x0211671c
+_ZN20SkyCaptureGroupTable10AddPokemonEiiii4Vec2 kind:function(arm,size=0x6c) addr:0x02116774
 _ZN17CSkyCapturePlayer4LoadEi kind:function(arm,size=0x28) addr:0x021167e0
 _ZN17CSkyCapturePlayer9AddAssistEii kind:function(arm,size=0x24) addr:0x02116808
 _ZN17CSkyCapturePlayer17CheckGaugeButtonsEv kind:function(arm,size=0x164) addr:0x0211682c
@@ -1888,56 +1888,56 @@ _ZN18CSkyCaptureContext4InitEPP12Unk01ff8050B kind:function(arm,size=0x100) addr
 _ZN18CSkyCaptureContext4TermEv kind:function(arm,size=0x84) addr:0x02116f04
 _ZN18CSkyCaptureContext6UpdateEi kind:function(arm,size=0x150) addr:0x02116f88
 _ZN18CSkyCaptureContext4DrawEv kind:function(arm,size=0x78) addr:0x021170d8
-_ZN18CSkyCaptureContext19func_ov003_02117150Ev kind:function(arm,size=0x50) addr:0x02117150
+_ZN18CSkyCaptureContext16LoadSkyActorDataEv kind:function(arm,size=0x50) addr:0x02117150
 _ZN18CSkyCaptureContext12InitManagersEv kind:function(arm,size=0xa8) addr:0x021171a0
 _ZN15CCaptureContext13LoadOwnPlayerEv kind:function(arm,size=0x10) addr:0x02117248
 _Z18LoadCapturePokemonP18CSkyCaptureContext kind:function(arm,size=0xcc) addr:0x02117258
-_ZN18CSkyCaptureContext19func_ov003_02117324Ev kind:function(arm,size=0x64) addr:0x02117324
-_ZN18CSkyCaptureContext19func_ov003_02117388Eii kind:function(arm,size=0x74) addr:0x02117388
-_ZN18CSkyCaptureContext19func_ov003_021173fcEv kind:function(arm,size=0x3c) addr:0x021173fc
-_Z19func_ov003_02117438P18CSkyCaptureContext kind:function(arm,size=0xe0) addr:0x02117438
+_ZN18CSkyCaptureContext19DeleteActorDataListEv kind:function(arm,size=0x64) addr:0x02117324
+_ZN18CSkyCaptureContext18AddToActorDataListEii kind:function(arm,size=0x74) addr:0x02117388
+_ZN18CSkyCaptureContext18ResetPokemonSkillsEv kind:function(arm,size=0x3c) addr:0x021173fc
+_Z15SetupSkyCaptureP18CSkyCaptureContext kind:function(arm,size=0xe0) addr:0x02117438
 _ZN18CSkyCaptureContextD1Ev kind:function(arm,size=0x34) addr:0x02117518 weak
 _ZN14CSkyRatiButtonC1Ev kind:function(arm,size=0x168) addr:0x0211754c
 _ZN14CSkyRatiButtonD1Ev kind:function(arm,size=0x14) addr:0x021176b4
 _ZN14CSkyRatiButtonD0Ev kind:function(arm,size=0x1c) addr:0x021176c8
-_ZN14CSkyRatiButton19func_ov003_021176e4Ev kind:function(arm,size=0x10) addr:0x021176e4
-_ZN14CSkyRatiButton19func_ov003_021176f4Ev kind:function(arm,size=0x4) addr:0x021176f4
-_ZN14CSkyRatiButton19func_ov003_021176f8Ev kind:function(arm,size=0xa8) addr:0x021176f8
+_ZN14CSkyRatiButton10ClearStateEv kind:function(arm,size=0x10) addr:0x021176e4
+_ZN14CSkyRatiButton16NopSkyRatiButtonEv kind:function(arm,size=0x4) addr:0x021176f4
+_ZN14CSkyRatiButton5SetupEv kind:function(arm,size=0xa8) addr:0x021176f8
 _ZN14CSkyRatiButton6UpdateEi kind:function(arm,size=0x94) addr:0x021177a0
 _ZN14CSkyRatiButton4DrawEv kind:function(arm,size=0x18) addr:0x02117834
-_ZN14CSkyRatiButton19func_ov003_0211784cEv kind:function(arm,size=0x88) addr:0x0211784c
-_ZN14CSkyRatiButton19func_ov003_021178d4Ev kind:function(arm,size=0x5c) addr:0x021178d4
-_ZN14CSkyRatiButton19func_ov003_02117930Ev kind:function(arm,size=0xc0) addr:0x02117930
+_ZN14CSkyRatiButton7SlideInEv kind:function(arm,size=0x88) addr:0x0211784c
+_ZN14CSkyRatiButton8SlideOutEv kind:function(arm,size=0x5c) addr:0x021178d4
+_ZN14CSkyRatiButton10CheckTouchEv kind:function(arm,size=0xc0) addr:0x02117930
 _ZN13CSkyGameSceneC1Ev kind:function(arm,size=0x10) addr:0x021179f0
 _ZN13CSkyGameSceneD1Ev kind:function(arm,size=0x4) addr:0x02117a00
 _ZN13CSkyGameSceneD0Ev kind:function(arm,size=0x14) addr:0x02117a04
 _ZN13CSkyGameScene12InitGraphicsEv kind:function(arm,size=0x1ac) addr:0x02117a18
 _ZN13CSkyGameScene12LoadResourceEv kind:function(arm,size=0xf0) addr:0x02117bc4
-_ZN13CSkyGameScene19func_ov003_02117cb4Ev kind:function(arm,size=0x50) addr:0x02117cb4
+_ZN13CSkyGameScene11InitContextEv kind:function(arm,size=0x50) addr:0x02117cb4
 _ZN13CSkyGameScene15ReleaseResourceEv kind:function(arm,size=0x84) addr:0x02117d04
 _ZN13CSkyGameScene6UpdateEv kind:function(arm,size=0x28) addr:0x02117d88
-_ZN13CSkyGameScene19func_ov003_02117db0EP11CSkyContexti kind:function(arm,size=0x108) addr:0x02117db0
+_ZN13CSkyGameScene13UpdateContextEP11CSkyContexti kind:function(arm,size=0x108) addr:0x02117db0
 _ZN13CSkyGameScene4DrawEv kind:function(arm,size=0x18) addr:0x02117eb8
-_ZN13CSkyGameScene19func_ov003_02117ed0Ev kind:function(arm,size=0xe4) addr:0x02117ed0
+_ZN13CSkyGameScene15DrawSkyGraphicsEv kind:function(arm,size=0xe4) addr:0x02117ed0
 _ZN13CSkyGameScene15UpdateAfterDrawEv kind:function(arm,size=0x18) addr:0x02117fb4
 _ZN13CSkyGameScene17UpdateAfterVBlankEi kind:function(arm,size=0x48) addr:0x02117fcc
-_ZN21CSkyGamePlayerControl19func_ov003_02118014EP10CSkyPlayerP9SkyCamera kind:function(arm,size=0x58) addr:0x02118014
+_ZN21CSkyGamePlayerControl4InitEP10CSkyPlayerP9SkyCamera kind:function(arm,size=0x58) addr:0x02118014
 _ZN21CSkyGamePlayerControl6UpdateEP11CSkyContext kind:function(arm,size=0x68) addr:0x0211806c
-_ZN21CSkyGamePlayerControl19func_ov003_021180d4EP11CSkyContexti kind:function(arm,size=0xcc) addr:0x021180d4
-_ZN21CSkyGamePlayerControl19func_ov003_021181a0EP11CSkyContexti kind:function(arm,size=0x270) addr:0x021181a0
-_ZN21CSkyGamePlayerControl19func_ov003_02118410Ev kind:function(arm,size=0xc4) addr:0x02118410
-_ZN21CSkyGamePlayerControl19func_ov003_021184d4Ev kind:function(arm,size=0xe4) addr:0x021184d4
+_ZN21CSkyGamePlayerControl17UpdateGameControlEP11CSkyContexti kind:function(arm,size=0xcc) addr:0x021180d4
+_ZN21CSkyGamePlayerControl12UpdateCameraEP11CSkyContexti kind:function(arm,size=0x270) addr:0x021181a0
+_ZN21CSkyGamePlayerControl14CheckTouchMoveEv kind:function(arm,size=0xc4) addr:0x02118410
+_ZN21CSkyGamePlayerControl12CheckKeyMoveEv kind:function(arm,size=0xe4) addr:0x021184d4
 _ZN15CStaffrollSceneC1Ev kind:function(arm,size=0x10) addr:0x021185b8
 _ZN15CStaffrollSceneD1Ev kind:function(arm,size=0x4) addr:0x021185c8
 _ZN15CStaffrollSceneD0Ev kind:function(arm,size=0x14) addr:0x021185cc
 _ZN15CStaffrollScene12InitGraphicsEv kind:function(arm,size=0x1b4) addr:0x021185e0
 _ZN15CStaffrollScene12LoadResourceEv kind:function(arm,size=0x180) addr:0x02118794
-_ZN15CStaffrollScene19func_ov003_02118914Ev kind:function(arm,size=0x50) addr:0x02118914
+_ZN15CStaffrollScene11InitContextEv kind:function(arm,size=0x50) addr:0x02118914
 _ZN15CStaffrollScene15ReleaseResourceEv kind:function(arm,size=0xf4) addr:0x02118964
 _ZN15CStaffrollScene6UpdateEv kind:function(arm,size=0x14) addr:0x02118a58
-_ZN15CStaffrollScene19func_ov003_02118a6cEP17CStaffrollContexti kind:function(arm,size=0x108) addr:0x02118a6c
+_ZN15CStaffrollScene13UpdateContextEP17CStaffrollContexti kind:function(arm,size=0x108) addr:0x02118a6c
 _ZN15CStaffrollScene4DrawEv kind:function(arm,size=0xc) addr:0x02118b74
-_ZN15CStaffrollScene19func_ov003_02118b80Ev kind:function(arm,size=0x78) addr:0x02118b80
+_ZN15CStaffrollScene15DrawSkyGraphicsEv kind:function(arm,size=0x78) addr:0x02118b80
 _ZN15CStaffrollScene15UpdateAfterDrawEv kind:function(arm,size=0x18) addr:0x02118bf8
 _ZN15CStaffrollScene17UpdateAfterVBlankEi kind:function(arm,size=0x20) addr:0x02118c10
 _ZN17CStaffrollContext4TermEv kind:function(arm,size=0xc8) addr:0x02118c30
@@ -1947,11 +1947,11 @@ _ZN17CStaffrollContext11DrawObjectsEv kind:function(arm,size=0x78) addr:0x02118e
 _ZN17CStaffrollContext15UpdateAfterDrawEv kind:function(arm,size=0x4) addr:0x02118ec0
 _ZN17CStaffrollContext17UpdateAfterVBlankEv kind:function(arm,size=0x24) addr:0x02118ec4
 _ZN17CStaffrollContext8InitBaseEP6CScene kind:function(arm,size=0x37c) addr:0x02118ee8
-_ZN17Unkov003_02119264C1Ev kind:function(arm,size=0x38) addr:0x02119264
-_ZN17Unkov003_0211926419func_ov003_0211929cEP17LoadedMessageFile kind:function(arm,size=0x140) addr:0x0211929c
-_ZN17Unkov003_0211926419func_ov003_021193dcEv kind:function(arm,size=0x18) addr:0x021193dc
-_ZN17Unkov003_0211926419func_ov003_021193f4Ei kind:function(arm,size=0x194) addr:0x021193f4
-_ZN17Unkov003_0211926419func_ov003_02119588Ev kind:function(arm,size=0x30) addr:0x02119588
+_ZN13StaffrollTextC1Ev kind:function(arm,size=0x38) addr:0x02119264
+_ZN13StaffrollText4InitEP17LoadedMessageFile kind:function(arm,size=0x140) addr:0x0211929c
+_ZN13StaffrollText7ReleaseEv kind:function(arm,size=0x18) addr:0x021193dc
+_ZN13StaffrollText6UpdateEi kind:function(arm,size=0x194) addr:0x021193f4
+_ZN13StaffrollText17UpdateAfterVBlankEv kind:function(arm,size=0x30) addr:0x02119588
 @6854 kind:data(any) addr:0x021195b8 local
 @8505 kind:data(any) addr:0x021195d0 local
 gPichuSupportRollSettings kind:data(any) addr:0x021195e0
@@ -1964,7 +1964,7 @@ gHighChargePulseScales kind:data(any) addr:0x02119688
 @6568 kind:data(any) addr:0x021196a4 local
 @6550 kind:data(any) addr:0x021196c4 local
 gPokeAssistData kind:data(any) addr:0x021196f4
-@7031 kind:data(any) addr:0x02119764 local
+@7030 kind:data(any) addr:0x02119764 local
 @6673 kind:data(byte[6]) addr:0x02119770 local
 @6117 kind:data(any) addr:0x02119778 local
 gSkyInitActorDataIds kind:data(any) addr:0x02119788
@@ -1993,7 +1993,7 @@ gSkyPlayerAnimSequence5 kind:data(byte[6]) addr:0x02119818
 gSkyPlayerAnimSequence4 kind:data(byte[6]) addr:0x0211981e
 gSkyPlayerAnimSequence3 kind:data(any) addr:0x02119824
 gSkyPlayerActorDataIds kind:data(any) addr:0x0211982c local
-data_ov003_0211983c kind:data(any) addr:0x0211983c
+gSkyMessageEndHalfHeights kind:data(any) addr:0x0211983c
 __sinit_code_020d00c0_ov003.cpp kind:function(arm,size=0x2c) addr:0x02119844 local
 __sinit_ov003_02119870 kind:function(arm,size=0x2c) addr:0x02119870
 __sinit_code_020d18d8.cpp kind:function(arm,size=0x2c) addr:0x0211989c local
@@ -2286,11 +2286,11 @@ __FUNCTION__$7843 kind:data(any) addr:0x0211c8c0 local
 _ZTV9CSkyScene kind:data(any) addr:0x0211c8d0
 @8017 kind:data(byte[13]) addr:0x0211c910 local
 _ZTI11CSkyContext kind:data(any) addr:0x0211c920 weak
-__FUNCTION__$8002 kind:data(byte[9]) addr:0x0211c928 local
+__FUNCTION__$8001 kind:data(byte[9]) addr:0x0211c928 local
 _ZTS11CSkyContext kind:data(byte[14]) addr:0x0211c934 weak
 _ZTV11CSkyContext kind:data(any) addr:0x0211c944
-@8682 kind:data(byte[6]) addr:0x0211c970 local
-@8684 kind:data(byte[15]) addr:0x0211c978 local
+@8681 kind:data(byte[6]) addr:0x0211c970 local
+@8683 kind:data(byte[15]) addr:0x0211c978 local
 _ZTI15CSkyColorFilter kind:data(any) addr:0x0211c988 weak
 _ZTS15CSkyColorFilter kind:data(byte[18]) addr:0x0211c994 weak
 _ZTV15CSkyColorFilter kind:data(any) addr:0x0211c9a8
@@ -2305,33 +2305,33 @@ _ZTI15CSkyNormalState kind:data(any) addr:0x0211cdbc weak
 _ZTS15CSkyNormalState kind:data(byte[18]) addr:0x0211cdc8 weak
 _ZTV9CSkyState kind:data(any) addr:0x0211cddc weak
 _ZTV15CSkyNormalState kind:data(any) addr:0x0211ce00
-__FUNCTION__$7696 kind:data(byte[5]) addr:0x0211ce24 local
+__FUNCTION__$7695 kind:data(byte[5]) addr:0x0211ce24 local
 _ZTI16CSkyCaptureState kind:data(any) addr:0x0211ce2c weak
 _ZTS16CSkyCaptureState kind:data(byte[19]) addr:0x0211ce38 weak
 _ZTV16CSkyCaptureState kind:data(any) addr:0x0211ce4c
-@8120 kind:data(byte[5]) addr:0x0211ce70 local
-@8201 kind:data(any) addr:0x0211ce78 local
-@8202 kind:data(byte[9]) addr:0x0211ce8c local
+@8119 kind:data(byte[5]) addr:0x0211ce70 local
+@8200 kind:data(any) addr:0x0211ce78 local
+@8201 kind:data(byte[9]) addr:0x0211ce8c local
 _ZTS22CSkyCaptureBeforeState kind:data(byte[25]) addr:0x0211ce98 weak
 _ZTI22CSkyCaptureBeforeState kind:data(any) addr:0x0211ceb4 weak
 _ZTV22CSkyCaptureBeforeState kind:data(any) addr:0x0211ced4
-@8503 kind:data(byte[11]) addr:0x0211cf2c local
-@8504 kind:data(byte[2]) addr:0x0211cf38 local
-@8505 kind:data(byte[3]) addr:0x0211cf3c local
+@8502 kind:data(byte[11]) addr:0x0211cf2c local
+@8503 kind:data(byte[2]) addr:0x0211cf38 local
+@8504 kind:data(byte[3]) addr:0x0211cf3c local
 _ZTI21CSkyCaptureAfterState kind:data(any) addr:0x0211cf40 weak
 _ZTS21CSkyCaptureAfterState kind:data(any) addr:0x0211cf4c weak
 _ZTV21CSkyCaptureAfterState kind:data(any) addr:0x0211cf64
 _ZTS20CSkyEventFlightState kind:data(byte[23]) addr:0x0211cf88 weak
 _ZTI20CSkyEventFlightState kind:data(any) addr:0x0211cfa0 weak
 _ZTV20CSkyEventFlightState kind:data(any) addr:0x0211cfc0
-@7614 kind:data(byte[9]) addr:0x0211d00c local
+@7613 kind:data(byte[9]) addr:0x0211d00c local
 _ZTI13CSkyExitState kind:data(any) addr:0x0211d018 weak
 _ZTS13CSkyExitState kind:data(any) addr:0x0211d024 weak
 _ZTV13CSkyExitState kind:data(any) addr:0x0211d034
 _ZTI13CSkyMenuState kind:data(any) addr:0x0211d058 weak
 _ZTS13CSkyMenuState kind:data(any) addr:0x0211d064 weak
 _ZTV13CSkyMenuState kind:data(any) addr:0x0211d074
-@8280 kind:data(any) addr:0x0211d098 local
+@8279 kind:data(any) addr:0x0211d098 local
 _ZTI26CSkyCaptureAddBrowserState kind:data(any) addr:0x0211d0a0 weak
 _ZTS26CSkyCaptureAddBrowserState kind:data(byte[29]) addr:0x0211d0ac weak
 _ZTV26CSkyCaptureAddBrowserState kind:data(any) addr:0x0211d0cc
@@ -2408,21 +2408,21 @@ _ZTI18CSkyCapturePokemon kind:data(any) addr:0x0211d954 weak
 _ZTS18CSkyCapturePokemon kind:data(byte[21]) addr:0x0211d960 weak
 _ZTV18CSkyCapturePokemon kind:data(any) addr:0x0211d978
 _ZTI18CSkyCaptureContext kind:data(any) addr:0x0211d9fc weak
-__FUNCTION__$8038 kind:data(byte[19]) addr:0x0211da08 local
+__FUNCTION__$8033 kind:data(byte[19]) addr:0x0211da08 local
 _ZTS18CSkyCaptureContext kind:data(byte[21]) addr:0x0211da1c weak
-data_ov003_0211da34 kind:data(any) addr:0x0211da34
-data_ov003_0211da4c kind:data(any) addr:0x0211da4c
+gSkyRatiActorDataList kind:data(any) addr:0x0211da34
+gSkyCaptureActorDataList kind:data(any) addr:0x0211da4c
 _ZTV18CSkyCaptureContext kind:data(any) addr:0x0211db24
-@8194 kind:data(byte[22]) addr:0x0211db84 local
+@8189 kind:data(byte[22]) addr:0x0211db84 local
 _ZTI14CSkyRatiButton kind:data(any) addr:0x0211db9c weak
 _ZTS14CSkyRatiButton kind:data(byte[17]) addr:0x0211dba8 weak
 _ZTV14CSkyRatiButton kind:data(any) addr:0x0211dbbc
 _ZTI13CSkyGameScene kind:data(any) addr:0x0211dc1c weak
-__FUNCTION__$8069 kind:data(byte[13]) addr:0x0211dc28 local
-__FUNCTION__$8077 kind:data(any) addr:0x0211dc38 local
+__FUNCTION__$8068 kind:data(byte[13]) addr:0x0211dc28 local
+__FUNCTION__$8076 kind:data(any) addr:0x0211dc38 local
 _ZTS13CSkyGameScene kind:data(any) addr:0x0211dc48 weak
 _ZTV13CSkyGameScene kind:data(any) addr:0x0211dc58
-@8207 kind:data(byte[17]) addr:0x0211dc98 local
+@8206 kind:data(byte[17]) addr:0x0211dc98 local
 _ZTI21CSkyGamePlayerControl kind:data(any) addr:0x0211dcac weak
 _ZTV21CSkyGamePlayerControl kind:data(any) addr:0x0211dcb4
 _ZTS21CSkyGamePlayerControl kind:data(any) addr:0x0211dcc0 weak
@@ -2436,7 +2436,7 @@ __FUNCTION__$7376 kind:data(byte[9]) addr:0x0211dd6c local
 _ZTI17CStaffrollContext kind:data(any) addr:0x0211dd78 weak
 _ZTS17CStaffrollContext kind:data(any) addr:0x0211dd84 weak
 _ZTV17CStaffrollContext kind:data(any) addr:0x0211dd98
-@7526 kind:data(byte[21]) addr:0x0211ddc4 local
+@7524 kind:data(byte[21]) addr:0x0211ddc4 local
 gCaptureContext kind:bss addr:0x0211dde0
 @6849 kind:bss addr:0x0211dde4 local
 gCaptureCamera kind:bss addr:0x0211ddf0
@@ -2512,22 +2512,22 @@ gCommuCaptureCommandManageObject kind:bss(size=0x1ec) addr:0x02122ae0
 @7818 kind:bss addr:0x02122ccc local
 gSkyCameras kind:bss(size=0x470) addr:0x02122cd8
 gCurrentSkyContext kind:bss addr:0x02123148
-@7772 kind:bss addr:0x0212314c local
+@7771 kind:bss addr:0x0212314c local
 gSkyContextObject kind:bss(size=0x23d0) addr:0x02123158
-@7655 kind:bss addr:0x02125528 local
+@7654 kind:bss addr:0x02125528 local
 gSkyNormalState kind:bss(size=0x30) addr:0x02125534
 gSkyCaptureState kind:bss(size=0x5c) addr:0x02125564
-@7941 kind:bss addr:0x021255c0 local
+@7940 kind:bss addr:0x021255c0 local
 gSkyCaptureBeforeState kind:bss(size=0x280) addr:0x021255cc
-@7538 kind:bss addr:0x0212584c local
+@7537 kind:bss addr:0x0212584c local
 gSkyCaptureAfterState kind:bss(size=0xc) addr:0x02125858
-@7509 kind:bss addr:0x02125864 local
+@7508 kind:bss addr:0x02125864 local
 gSkyEventFlightState kind:bss(size=0x4c) addr:0x02125870
 gSkyExitState kind:bss addr:0x021258bc
-@7427 kind:bss(size=0xc) addr:0x021258c4 local
-@7713 kind:bss addr:0x021258d0 local
+@7426 kind:bss(size=0xc) addr:0x021258c4 local
+@7712 kind:bss addr:0x021258d0 local
 gSkyMenuState kind:bss(size=0x97c) addr:0x021258dc
-@7714 kind:bss addr:0x02126258 local
+@7713 kind:bss addr:0x02126258 local
 gSkyCaptureAddBrowserState kind:bss(size=0x98) addr:0x02126264
 @7804 kind:bss addr:0x021262fc local
 gSkyPlaceTable kind:bss(size=0x20) addr:0x02126308
@@ -2535,8 +2535,8 @@ gSkyPlaceTable kind:bss(size=0x20) addr:0x02126308
 gSkyEnvEffectManage kind:bss(size=0xbc) addr:0x02126334
 @7601 kind:bss addr:0x021263f0 local
 gSkyEnemyObjectManage kind:bss(size=0x18) addr:0x021263fc
-@7658 kind:bss addr:0x02126414 local
+@7657 kind:bss addr:0x02126414 local
 gSkyShotObjectManage kind:bss(size=0x11c) addr:0x02126420
-data_ov003_0212653c kind:bss addr:0x0212653c
-@7437 kind:bss(size=0xc) addr:0x02126544 local
-data_ov003_02126550 kind:bss(size=0x564) addr:0x02126550
+gSkyAreaTriggerList kind:bss addr:0x0212653c
+@7436 kind:bss(size=0xc) addr:0x02126544 local
+gSkyCaptureGroupTable kind:bss(size=0x564) addr:0x02126550

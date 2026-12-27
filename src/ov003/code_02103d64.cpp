@@ -268,7 +268,6 @@ s32 CSkyEnemyObject::GetSortKey() {
     CActor::GetSortKey();
 }
 
-
 s32 FireSkyEnemyRaySyscall(UnkS32x8 *args) {
     s32 shotKind;
     s32 damage;

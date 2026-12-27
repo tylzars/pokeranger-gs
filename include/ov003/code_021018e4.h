@@ -36,7 +36,7 @@ class CStaffrollContext;
 class CSkyCaptureContext;
 class CSkyEnemyObject;
 struct SkyObjMessageView;
-struct Unkov003_0211617c;
+struct SkyAreaTriggerList;
 struct SkyCamera;
 
 class CSkyEnvEffectManage;
@@ -147,11 +147,11 @@ public:
     /* 0e54 */ class CSkyEnvEffectManage *mEnvEffectManage;
     /* 0e58 */ class CSkyEnemyObjectManage *mEnemyObjectManage;
     /* 0e5c */ class CSkyShotObjectManage *mShotObjectManage;
-    /* 0e60 */ UnkStruct_02113da0 mAreaMessage;
+    /* 0e60 */ SkyAreaMessage mAreaMessage;
     /* 128c */ SkyControls mControls;
     /* 1f70 */ struct SkyCaption mCaption;
     /* 1fd0 */ struct SkyScriptPlayer mScriptPlayer;
-    /* 2228 */ struct Unkov003_0211617c *mAreaTriggers;
+    /* 2228 */ struct SkyAreaTriggerList *mAreaTriggers;
     // Bits, update / draw: 1 / 2 player, 0x10 / 0x20 enemies, 4 / 8 shots, 0x40 / 0x80 effects, 0x100 / 0x200 gauge,
     // 0x1000 / 0x2000 area message, 0x4000 / 0x8000 controls; update only: 0x10000 caption, 0x80000000 area triggers
     /* 222c */ s32 mEnableFlags;
@@ -194,7 +194,7 @@ public:
     void HideControls();
     struct LoadedMessageFile *LoadMessageFile(s32 a1);
 
-    /* 23d0 */ struct Unkov003_02119264 mRollText;
+    /* 23d0 */ struct StaffrollText mRollText;
 };
 
 extern CSkyContext *gCurrentSkyContext;

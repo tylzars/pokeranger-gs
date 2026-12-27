@@ -9,39 +9,39 @@
 #include "ov003/code_02117324.h"
 
 class CCaptureContext;
-struct Unkov003_0210beb8;
+struct SkyPlaceRow;
 class CSkyCapturePlayer;
 
 class CSkyCaptureContext : public CCaptureContext {
 public:
-    CSkyCaptureContext() : mUnk_204(0) {}
+    CSkyCaptureContext() : mActorDataCount(0) {}
     virtual ~CSkyCaptureContext() {}
     virtual void Init(struct Unk01ff8050B **a1);
     virtual void Term();
     virtual void Update(s32 a1);
     virtual void Draw();
     virtual void InitManagers();
-    void func_ov003_02117324();
-    void func_ov003_021173fc();
-    void func_ov003_02117150();
-    void func_ov003_02117388(s32 a1, s32 a2);
+    void DeleteActorDataList();
+    void ResetPokemonSkills();
+    void LoadSkyActorData();
+    void AddToActorDataList(s32 a1, s32 a2);
 
-    /* 204 */ s32 mUnk_204;
-    /* 208 */ struct UnkS32x3 mUnk_208[32];
-    /* 388 */ CSkyRatiButton mUnk_388;
-    /* 564 */ CActorDataManage mUnk_564;
+    /* 204 */ s32 mActorDataCount;
+    /* 208 */ struct UnkS32x3 mActorDataList[32];
+    /* 388 */ CSkyRatiButton mRatiButton;
+    /* 564 */ CActorDataManage mSkillActorDataManage;
 };
 
-struct Unkov003_0210beb8 {
-    /* 000 */ s16 mUnk_00;
-    /* 002 */ s16 mUnk_02;
-    /* 004 */ s16 mUnk_04;
-    /* 006 */ s16 mUnk_06;
-    /* 008 */ s16 mUnk_08;
-    /* 00a */ s16 mUnk_0a;
+struct SkyPlaceRow {
+    /* 000 */ s16 mNameMessageIndex;
+    /* 002 */ s16 mX;
+    /* 004 */ s16 mY;
+    /* 006 */ s16 mRadius;
+    /* 008 */ s16 mIconKind;
+    /* 00a */ s16 mAreaIndex;
 };
 
 struct SkyPlaceTable;
 extern struct SkyPlaceTable gSkyPlaceTable;
 
-extern struct UnkS32x3 data_ov003_0211da34[2];
+extern struct UnkS32x3 gSkyRatiActorDataList[2];

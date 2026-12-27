@@ -139,7 +139,7 @@ void CSkyUpperFreeFlight::ReleaseScreen() {
 
 s32 CSkyUpperFreeFlight::UpdateScreen() {
     class CSkyContext *context;
-    struct Unkov003_0210beb8 *placeRow;
+    struct SkyPlaceRow *placeRow;
     s32 placeY;
     Vec3 *target;
     s32 targetZ;
@@ -155,8 +155,8 @@ s32 CSkyUpperFreeFlight::UpdateScreen() {
             mMarkers[2].mIsShown = TRUE;
         }
         placeRow = GetSkyPlaceRow(&gSkyPlaceTable, (u16) context->mSelectedPlaceId);
-        placeY = placeRow->mUnk_04;
-        mMarkers[2].mPosition.mX = placeRow->mUnk_02 << 0xc;
+        placeY = placeRow->mY;
+        mMarkers[2].mPosition.mX = placeRow->mX << 0xc;
         mMarkers[2].mPosition.mY = placeY << 0xc;
     } else if (mMarkers[1].mCell.mSourceKind == CELL_SOURCE_CELL) {
         mMarkers[1].mCell.SetAnimation(0, 0x1000, 0);

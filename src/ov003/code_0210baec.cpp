@@ -221,8 +221,8 @@ void UnloadSkyPlaceTable(SkyPlaceTable *table) {
     table->mCsv.Unload();
 }
 
-struct Unkov003_0210beb8 *GetSkyPlaceRow(SkyPlaceTable *table, s32 placeId) {
-    return (struct Unkov003_0210beb8 *) table->mCsv.GetRow(placeId);
+struct SkyPlaceRow *GetSkyPlaceRow(SkyPlaceTable *table, s32 placeId) {
+    return (struct SkyPlaceRow *) table->mCsv.GetRow(placeId);
 }
 
 typedef s32 (*FN)(...);

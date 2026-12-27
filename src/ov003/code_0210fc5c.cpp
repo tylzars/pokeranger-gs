@@ -1162,7 +1162,7 @@ void CSkyEnemyObject::AddCapturePokemon() {
     Vec2 position = *GetPosition();
 
     position.mY -= (gPokeParamTable.GetEntry(mPokemonId))->mBodyY << 0xc;
-    data_ov003_02126550.func_ov003_02116774(mPokemonId, -1, 0, 0, position);
+    gSkyCaptureGroupTable.AddPokemon(mPokemonId, -1, 0, 0, position);
 }
 
 CSkyEnemyObject::~CSkyEnemyObject() {}

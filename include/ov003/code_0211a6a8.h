@@ -3,24 +3,25 @@
 #include "unk_plain_types.h"
 #include "types.h"
 
-struct Unkov003_02126564 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct ActorAnim mUnk_08[8];
+struct SkyCaptureGroup {
+    /* 00 */ s32 mPokemonCount;
+    /* 04 */ s32 mSpawnLimit;
+    /* 08 */ struct ActorAnim mPokemon[8];
 };
 
 struct Vec2;
-struct Unkov003_02126550 {
-    void func_ov003_0211671c();
-    void func_ov003_02116774(s32 a1, s32 a2, s32 a3, s32 a4, Vec2 a5);
-    Unkov003_02126550() {}
+// The pokemon of a sky capture, by group
+struct SkyCaptureGroupTable {
+    void Reset();
+    void AddPokemon(s32 a1, s32 a2, s32 a3, s32 a4, Vec2 a5);
+    SkyCaptureGroupTable() {}
 
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ struct Unkov003_02126564 mUnk_14[10];
+    /* 000 */ s32 mUnused00;
+    /* 004 */ s32 mGroupCount;
+    /* 008 */ s32 mMessageIndex;
+    /* 00c */ s32 mSeqKind;
+    /* 010 */ s32 mActorDataId;
+    /* 014 */ struct SkyCaptureGroup mGroups[10];
 };
 
-extern struct Unkov003_02126550 data_ov003_02126550;
+extern struct SkyCaptureGroupTable gSkyCaptureGroupTable;

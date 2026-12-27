@@ -73,7 +73,7 @@ void CSkyNormalState::Enter(CStaffrollContext *context) {
 
     self->mPlayerControl.Init(skyContext);
     skyContext->mControls.Reset();
-    data_ov003_02126550.func_ov003_0211671c();
+    gSkyCaptureGroupTable.Reset();
     soundManager = &gSoundManager;
     if (skyContext->mPlayer.mGaugeValue > 0 && soundManager->IsSeqPlaying(0x1b) == FALSE) {
         soundManager->LoadSeqGroupOtherTwin(0x1c);

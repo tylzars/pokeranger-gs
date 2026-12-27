@@ -46,7 +46,7 @@ public:
     /* 1ea */ s16 mGoalAlpha;
 };
 
-struct Unkov003_0210beb8;
+struct SkyPlaceRow;
 
 struct SkyPlaceTable {
     ~SkyPlaceTable() {}
@@ -275,4 +275,4 @@ struct SkyBackground {
 
 void LoadSkyPlaceTable(struct SkyPlaceTable *table);
 void UnloadSkyPlaceTable(struct SkyPlaceTable *table);
-struct Unkov003_0210beb8 *GetSkyPlaceRow(struct SkyPlaceTable *table, s32 placeId);
+struct SkyPlaceRow *GetSkyPlaceRow(struct SkyPlaceTable *table, s32 placeId);

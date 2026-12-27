@@ -7,4 +7,4 @@
 
 class CActorDataManage;
 
-void LoadCapturePokemon(CSkyCaptureContext *a0);
+void LoadCapturePokemon(CSkyCaptureContext *skyCapture);

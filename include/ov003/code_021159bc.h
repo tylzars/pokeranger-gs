@@ -7,55 +7,60 @@
 
 class CSkyContext;
 
-struct SkyObjMessageView;
+// SkyAreaTrigger.mState
+#define SKY_AREA_TRIGGER_STATE_NONE 0
+#define SKY_AREA_TRIGGER_STATE_MESSAGE 1
+#define SKY_AREA_TRIGGER_STATE_SCRIPT_WAIT 2
+#define SKY_AREA_TRIGGER_STATE_SCRIPT_RUN 3
+// SkyAreaTrigger.mKind
+#define SKY_AREA_TRIGGER_KIND_MESSAGE 1
+#define SKY_AREA_TRIGGER_KIND_SCRIPT 2
+// SkyAreaTrigger.mFlags: the player is inside when outside the shape
+#define SKY_AREA_TRIGGER_INVERTED 1
+// A sky map area: shows a message or starts a script function while the player is in it (out of it if inverted)
+struct SkyAreaTrigger {
+    SkyAreaTrigger();
+    ~SkyAreaTrigger();
+    s32 Update(class CSkyContext *a1, Vec2 *a2);
+    void SetupRect(s32 a1, RectS32 a2, s32 a3, s32 a4);
+    void SetupCircle(s32 a1, Vec3 a2, s32 a3, s32 a4);
+    void SetupMessage(s32 a1, s32 a2, s32 a3);
 
-struct Unkov003_02115f94 {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ struct SkyObjMessageView *mUnk_0c;
-};
-
-struct Unkov003_0211644c {
-    Unkov003_0211644c();
-    ~Unkov003_0211644c();
-    s32 func_ov003_0211644c(class CSkyContext *a1, Vec2 *a2);
-    void func_ov003_021165e8(s32 a1, RectS32 a2, s32 a3, s32 a4);
-    void func_ov003_02116654(s32 a1, Vec3 a2, s32 a3, s32 a4);
-    void func_ov003_021166b8(s32 a1, s32 a2, s32 a3);
-
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ s32 mUnk_24;
+    /* 000 */ s32 mX;
+    /* 004 */ s32 mY;
+// The radius when mIsCircle
+    /* 008 */ s32 mWidth;
+    /* 00c */ s32 mHeight;
+    /* 010 */ BOOL mIsEnabled;
+    /* 014 */ s32 mState;
+    /* 018 */ s32 mIndex;
+    /* 01c */ s32 mPlaceId;
+    /* 020 */ s32 mMessageIndex;
+    /* 024 */ s32 mFieldIndex;
     /* 028 */ u8 pad_28[0x4];
-    /* 02c */ class ScriptRunner mUnk_2c;
-    /* 050 */ u8 mUnk_50[0x200];
-    /* 250 */ s32 mUnk_250;
-    /* 254 */ s32 mUnk_254;
-    /* 258 */ s32 mUnk_258;
-    /* 25c */ s32 mUnk_25c;
-    /* 260 */ s32 mUnk_260;
+    /* 02c */ class ScriptRunner mScriptRunner;
+    /* 050 */ u8 mScriptStack[0x200];
+    /* 250 */ s32 mScriptResult;
+    /* 254 */ s32 mFunctionName;
+    /* 258 */ s32 mFlags;
+    /* 25c */ s32 mKind;
+    /* 260 */ BOOL mIsCircle;
 };
 
-struct Unkov003_0211617c {
-    Unkov003_0211617c();
-    ~Unkov003_0211617c();
-    void func_ov003_021161a0(s32 a1);
-    void func_ov003_021161e0();
-    void func_ov003_0211621c();
-    void func_ov003_02116228(CSkyContext *a1);
-    s32 func_ov003_021162cc(s32 a1, RectS32 a2, s32 a3, s32 a4);
-    s32 func_ov003_02116348(s32 a1, Vec3 a2, s32 a3, s32 a4);
-    s32 func_ov003_021163c4(s32 a1, s32 a2, s32 a3);
+// The trigger areas of the sky
+struct SkyAreaTriggerList {
+    SkyAreaTriggerList();
+    ~SkyAreaTriggerList();
+    void Init(s32 a1);
+    void Release();
+    void ReleaseWrapper();
+    void Update(CSkyContext *a1);
+    s32 AddRect(s32 a1, RectS32 a2, s32 a3, s32 a4);
+    s32 AddCircle(s32 a1, Vec3 a2, s32 a3, s32 a4);
+    s32 AddMessage(s32 a1, s32 a2, s32 a3);
 
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ Unkov003_0211644c *mUnk_04;
+    /* 0 */ s32 mCount;
+    /* 4 */ SkyAreaTrigger *mTriggers;
 };
 
-extern const s16 data_ov003_0211983c[];
-void func_ov003_02115f94(struct Unkov003_02115f94 *a0);
+extern const s16 gSkyMessageEndHalfHeights[];

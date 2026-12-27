@@ -36,136 +36,136 @@
 #include "g3_inlines.h"
 #include "main/code_02010668.h"
 
-const s16 data_ov003_0211983c[4] = {7, 7, 6, 4};
+const s16 gSkyMessageEndHalfHeights[4] = {7, 7, 6, 4};
 
-CSkyObjMessage::CSkyObjMessage() : mUnk_224(0), mUnk_228(0), mUnk_22c(0x80), mUnk_234(this) {}
+CSkyObjMessage::CSkyObjMessage() : mFlags(0), mTextOffsetX(0), mWidth(0x80), mWindow(this) {}
 
 CSkyObjMessage::~CSkyObjMessage() {}
 
-void CSkyObjMessage::func_ov003_02115bac(s32 a1, s32 a2) {
-    COBJText *v1;
-    s32 v2;
+void CSkyObjMessage::InitText(s32 fontId, s32 clearColor) {
+    COBJText *text;
+    s32 textFont;
 
-    mUnk_220 = a1;
-    mUnk_21c = a2;
-    mUnk_230 = -1;
-    v1 = &mUnk_1d4;
-    v1->InitBoxes(1);
-    v2 = mUnk_220;
-    InitObjTextBox(&mUnk_1d4, 0, 0, -0xf8fffd80, 0x20, 2, 0, 0, 0x280, mUnk_230, 4, v2 == 0x1000115 ? 0xe : 0xf, v2,
-                   mUnk_21c, 0);
+    mFontId = fontId;
+    mClearColor = clearColor;
+    mCharSpacing = -1;
+    text = &mText;
+    text->InitBoxes(1);
+    textFont = mFontId;
+    InitObjTextBox(&mText, 0, 0, -0xf8fffd80, 0x20, 2, 0, 0, 0x280, mCharSpacing, 4, textFont == 0x1000115 ? 0xe : 0xf,
+                   textFont, mClearColor, 0);
 }
 
-void CSkyObjMessage::func_ov003_02115c50() {
-    mUnk_1d4.Release();
+void CSkyObjMessage::ReleaseText() {
+    mText.Release();
 }
 
-void CSkyObjMessage::func_ov003_02115c60(CActorDataManage *a1) {
-    SetData(a1->FindData(0x252c, -1, 5), 0);
-    mUsesFixedSortKey = 1;
+void CSkyObjMessage::SetupActor(CActorDataManage *actorDataManage) {
+    SetData(actorDataManage->FindData(0x252c, -1, 5), NULL);
+    mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0x2000;
     mDrawImp.mPolygonId = 4;
     SetAnim(1, 0);
 }
 
-void CSkyObjMessage::Update(s32 a1) {
-    CActor::Update(a1);
-    Vec2 p = *GetPosition();
+void CSkyObjMessage::Update(s32 frames) {
+    CActor::Update(frames);
+    Vec2 position = *GetPosition();
 
-    func_ov003_02115e80(&p);
+    SetTextBoxPosition(&position);
 }
 
 void CSkyObjMessage::Draw() {
-    s32 v1;
+    s32 flags;
 
-    v1 = mUnk_224;
-    if ((v1 & 1) == 0) {
+    flags = mFlags;
+    if ((flags & SKY_OBJ_MESSAGE_SHOWN) == 0) {
         return;
     }
-    if ((v1 & 4) != 0) {
-        gRenderer.AddDrawable(&mUnk_234);
+    if ((flags & SKY_OBJ_MESSAGE_HAS_WINDOW) != 0) {
+        gRenderer.AddDrawable(&mWindow);
         return;
     }
     CActor::Draw();
 }
 
-void CSkyObjMessage::func_ov003_02115d3c() {
-    COBJText *v1;
+void CSkyObjMessage::ArrangeText() {
+    COBJText *text;
 
-    if ((mUnk_224 & 1) == 0) {
+    if ((mFlags & SKY_OBJ_MESSAGE_SHOWN) == 0) {
         return;
     }
-    v1 = &mUnk_1d4;
-    v1->ArrangeBox(0);
+    text = &mText;
+    text->ArrangeBox(0);
 }
 
-void CSkyObjMessage::func_ov003_02115d64(const u8 *a1, s32 a2) {
-    mUnk_1d4.ClearBox(0, mUnk_21c);
-    s32 b = func_ov003_02115ef0(a1);
+void CSkyObjMessage::PrintMessage(const u8 *message, s32 color) {
+    mText.ClearBox(0, mClearColor);
+    s32 textWidth = MeasureText(message);
 
-    if (mUnk_224 & 2) {
-        mUnk_22c = b + 0x20;
-        mUnk_228 = 0x11;
-        func_ov003_02115e28((0x80 - (mUnk_22c >> 1)) << 0xc, GetPosition()->mY, 0);
+    if (mFlags & SKY_OBJ_MESSAGE_FIT_TEXT) {
+        mWidth = textWidth + 0x20;
+        mTextOffsetX = 0x11;
+        SetMessagePosition((0x80 - (mWidth >> 1)) << 0xc, GetPosition()->mY, FALSE);
     } else {
-        mUnk_228 = (mUnk_22c - b) >> 1;
+        mTextOffsetX = (mWidth - textWidth) >> 1;
     }
-    mUnk_1d4.PrintText(0, 0, 0, a2, a1, 0);
+    mText.PrintText(0, 0, 0, color, message, FALSE);
 }
 
-void CSkyObjMessage::func_ov003_02115e28(s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    struct Vec2 b0;
+void CSkyObjMessage::SetMessagePosition(s32 x, s32 y, s32 isCentered) {
+    s32 pointY;
+    s32 pointX;
+    struct Vec2 point;
 
-    b0.mX = a1;
-    b0.mY = a2;
-    if (a3 != 0) {
-        b0.mX = a1 - (mUnk_22c >> 1 << 0xc);
+    point.mX = x;
+    point.mY = y;
+    if (isCentered != 0) {
+        point.mX = x - (mWidth >> 1 << 0xc);
     }
-    v1 = b0.mY;
-    v2 = b0.mX;
+    pointY = point.mY;
+    pointX = point.mX;
     mMover.mMoveKind = MOVER_KIND_NONE;
-    mMover.mPosition.mX = v2;
-    mMover.mPosition.mY = v1;
+    mMover.mPosition.mX = pointX;
+    mMover.mPosition.mY = pointY;
     mMover.mMoveFrames = 0;
     mMover.mMoveFrameCount = 0;
-    func_ov003_02115e80(&b0);
+    SetTextBoxPosition(&point);
 }
 
-void CSkyObjMessage::func_ov003_02115e80(Vec2 *a1) {
-    mUnk_1d4.SetBoxPosition(0, (a1->mX >> 0xc) + mUnk_228, (a1->mY >> 0xc) + 1);
+void CSkyObjMessage::SetTextBoxPosition(Vec2 *position) {
+    mText.SetBoxPosition(0, (position->mX >> 0xc) + mTextOffsetX, (position->mY >> 0xc) + 1);
 }
 
-void CSkyObjMessage::func_ov003_02115eac(Vec2 *a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    Vec2 b0;
+void CSkyObjMessage::StartMessageMove(Vec2 *position, s32 frameCount, s32 isCentered) {
+    s32 x;
+    s32 y;
+    Vec2 goal;
 
-    v1 = a1->mX;
-    v2 = a1->mY;
-    b0.mX = v1;
-    b0.mY = v2;
-    if (a3 != 0) {
-        b0.mX = v1 - (mUnk_22c >> 1 << 0xc);
+    x = position->mX;
+    y = position->mY;
+    goal.mX = x;
+    goal.mY = y;
+    if (isCentered != 0) {
+        goal.mX = x - (mWidth >> 1 << 0xc);
     }
-    mMover.StartMoveByFrames(&b0, a2);
+    mMover.StartMoveByFrames(&goal, frameCount);
 }
 
-s32 CSkyObjMessage::func_ov003_02115ef0(const u8 *a1) {
-    s32 v1;
+s32 CSkyObjMessage::MeasureText(const u8 *message) {
+    s32 charSpacing;
 
-    return NNSi_G2dFontGetStringWidth(gFonts.FindFont(mUnk_220), (v1 = mUnk_230), a1, 0);
+    return NNSi_G2dFontGetStringWidth(gFonts.FindFont(mFontId), (charSpacing = mCharSpacing), message, NULL);
 }
 
-s32 CSkyObjMessage::CDrawWindow::func_v2(s32 a1, Vec2 *a2) {
-    CActor *v1;
-    s32 v3;
+s32 CSkyObjMessage::CDrawWindow::func_v2(s32 depth, Vec2 *a2) {
+    CActor *actor;
+    s32 pixelY;
 
     G3_RestoreMtx(0);
-    v1 = mUnk_0c;
-    v3 = v1->GetPosition()->mY >> 0xc;
-    G3_Translate((mUnk_0c->GetPosition()->mX >> 0xc) + 4, v3 + 8, a1 + 1);
+    actor = mActor;
+    pixelY = actor->GetPosition()->mY >> 0xc;
+    G3_Translate((mActor->GetPosition()->mX >> 0xc) + 4, pixelY + 8, depth + 1);
     return 1;
 }
 
@@ -176,35 +176,35 @@ static inline void func_ov003_02115f94_inline3(s16 a0, s16 a1, s16 a2, s16 a3) {
     G3_VtxXY(a0, a3);
 }
 
-void CSkyObjMessage::CDrawWindow::func_v3(IDrawableListener *a1) {
+void CSkyObjMessage::CDrawWindow::func_v3(IDrawableListener *listener) {
     reg_G3_TEXIMAGE_PARAM = 0x20000000;
-    reg_G3_POLYGON_ATTR = (mUnk_0c->mAlpha << 16) | 0xc0;
+    reg_G3_POLYGON_ATTR = (mActor->mAlpha << 16) | 0xc0;
     G3_Color(0);
-    s16 w = ((CSkyObjMessage *) mUnk_0c)->mUnk_22c - 8;
+    s16 boxWidth = ((CSkyObjMessage *) mActor)->mWidth - 8;
 
     G3_Begin(1);
     G3_Vtx(0, -8, 0);
-    G3_VtxXY(w, -8);
-    G3_VtxXY(w, 8);
+    G3_VtxXY(boxWidth, -8);
+    G3_VtxXY(boxWidth, 8);
     G3_VtxXY(0, 8);
     G3_End();
     G3_Begin(1);
     for (s32 i = 0; i < 4; i++) {
-        s16 t = data_ov003_0211983c[i];
+        s16 halfHeight = gSkyMessageEndHalfHeights[i];
 
-        func_ov003_02115f94_inline3(-i, -t, -(i + 1), t);
+        func_ov003_02115f94_inline3(-i, -halfHeight, -(i + 1), halfHeight);
     }
     G3_End();
-    G3_Translate(w, 0, 0);
+    G3_Translate(boxWidth, 0, 0);
     G3_Begin(1);
     for (s32 i = 0; i < 4; i++) {
-        s16 t = data_ov003_0211983c[i];
+        s16 halfHeight = gSkyMessageEndHalfHeights[i];
 
-        func_ov003_02115f94_inline3(i, -t, i + 1, t);
+        func_ov003_02115f94_inline3(i, -halfHeight, i + 1, halfHeight);
     }
     G3_End();
 }
 
 void CSkyObjMessage::Disable() {
-    mUnk_224 = mUnk_224 & ~1;
+    mFlags = mFlags & ~SKY_OBJ_MESSAGE_SHOWN;
 }

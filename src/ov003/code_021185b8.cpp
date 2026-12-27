@@ -92,17 +92,17 @@ void CStaffrollScene::InitGraphics() {
 inline CSkyContext::~CSkyContext() {}
 
 void CStaffrollScene::LoadResource() {
-    CStaffrollContext *v1;
+    CStaffrollContext *context;
 
-    gBinaryFileLoadManage->SetAsync(0, "StaffrollScene.cpp", 0x94, __FUNCTION__);
-    v1 = new CStaffrollContext;
-    mUnk_14 = v1;
-    mUnk_10 = v1->GetState(SKY_STATE_EVENT_FLIGHT);
+    gBinaryFileLoadManage->SetAsync(FALSE, "StaffrollScene.cpp", 0x94, __FUNCTION__);
+    context = new CStaffrollContext;
+    mUnk_14 = context;
+    mUnk_10 = context->GetState(SKY_STATE_EVENT_FLIGHT);
     mUnk_14->mState = SKY_STATE_EVENT_FLIGHT;
-    func_ov003_02118914();
+    InitContext();
 }
 
-void CStaffrollScene::func_ov003_02118914() {
+void CStaffrollScene::InitContext() {
     mUnk_14->mMode = SKY_MODE_STAFFROLL;
     mUnk_14->Init(this);
     mUnk_10->Enter(mUnk_14);
@@ -110,92 +110,92 @@ void CStaffrollScene::func_ov003_02118914() {
 }
 
 void CStaffrollScene::ReleaseResource() {
-    CSkyContext *v2;
+    CSkyContext *context;
 
     gBinaryFileLoadManage->CancelAllLoads();
-    gBinaryFileLoadManage->SetAsync(0, "StaffrollScene.cpp", 0xc0, __FUNCTION__);
+    gBinaryFileLoadManage->SetAsync(FALSE, "StaffrollScene.cpp", 0xc0, __FUNCTION__);
     mUnk_14->Term();
-    v2 = mUnk_14;
-    if (v2 != 0) {
-        delete v2;
-        mUnk_14 = 0;
+    context = mUnk_14;
+    if (context != NULL) {
+        delete context;
+        mUnk_14 = NULL;
     }
-    mUnk_14 = 0;
+    mUnk_14 = NULL;
     NopRandom();
     gSoundManager.StopSeq(0x14);
 }
 
 s32 CStaffrollScene::Update() {
-    func_ov003_02118a6c(mUnk_14, 0);
+    UpdateContext(mUnk_14, 0);
 }
 
-s32 CStaffrollScene::func_ov003_02118a6c(CStaffrollContext *a1, s32 a2) {
-    CSkyState *v1;
-    s32 v2;
-    CSkyState *v3;
-    CSkyState *v4;
-    CSkyState *v6;
-    CSkyState *v7;
-    CSkyState *v8;
-    s32 v9;
+s32 CStaffrollScene::UpdateContext(CStaffrollContext *context, s32 unused) {
+    CSkyState *actState;
+    s32 nextSceneId;
+    CSkyState *procState;
+    CSkyState *afterState;
+    CSkyState *nextState;
+    CSkyState *oldState;
+    CSkyState *newState;
+    s32 sceneId;
 
-    v1 = mUnk_10;
-    v2 = -2;
-    if (v1) {
-        v1->UpdateBeforeProc(a1, 1);
+    actState = mUnk_10;
+    nextSceneId = -2;
+    if (actState) {
+        actState->UpdateBeforeProc(context, 1);
     }
-    v3 = mUnk_10;
-    if (v3) {
-        v3->Proc(a1, 1);
+    procState = mUnk_10;
+    if (procState) {
+        procState->Proc(context, 1);
     }
-    a1->Update(1);
-    v4 = mUnk_10;
-    if (v4) {
-        v4->UpdateAfterContext(a1, 1);
+    context->Update(1);
+    afterState = mUnk_10;
+    if (afterState) {
+        afterState->UpdateAfterContext(context, 1);
     }
-    s32 v5 = a1->mNextState;
-    if (v5 != SKY_STATE_NONE) {
-        v6 = a1->GetState(v5);
-        v7 = mUnk_10;
-        if (v6 != v7) {
-            if (v7) {
-                v7->Leave(a1);
+    s32 stateId = context->mNextState;
+    if (stateId != SKY_STATE_NONE) {
+        nextState = context->GetState(stateId);
+        oldState = mUnk_10;
+        if (nextState != oldState) {
+            if (oldState) {
+                oldState->Leave(context);
             }
-            mUnk_10 = v6;
-            a1->mState = v5;
-            v8 = mUnk_10;
-            if (v8) {
-                v8->Enter(a1);
+            mUnk_10 = nextState;
+            context->mState = stateId;
+            newState = mUnk_10;
+            if (newState) {
+                newState->Enter(context);
             }
         }
-        a1->mNextState = SKY_STATE_NONE;
+        context->mNextState = SKY_STATE_NONE;
     }
-    v9 = a1->mNextSceneId;
-    if (v9 >= 0) {
-        v2 = v9;
+    sceneId = context->mNextSceneId;
+    if (sceneId >= 0) {
+        nextSceneId = sceneId;
     }
-    return v2;
+    return nextSceneId;
 }
 
 void CStaffrollScene::Draw() {
-    func_ov003_02118b80();
+    DrawSkyGraphics();
 }
 
-void CStaffrollScene::func_ov003_02118b80() {
-    class CRenderer *v1;
-    CSkyState *v3;
+void CStaffrollScene::DrawSkyGraphics() {
+    class CRenderer *renderer;
+    CSkyState *state;
 
-    v1 = &gRenderer;
+    renderer = &gRenderer;
     G3X_Reset();
-    v1->Reset();
-    v1->SetCamera(&mUnk_14->mCamera);
+    renderer->Reset();
+    renderer->SetCamera(&mUnk_14->mCamera);
     mUnk_14->Draw();
-    v3 = mUnk_10;
-    if (v3) {
-        v3->Draw();
+    state = mUnk_10;
+    if (state) {
+        state->Draw();
     }
-    v1->SetupMatrices();
-    v1->Draw();
+    renderer->SetupMatrices();
+    renderer->Draw();
     reg_G3_SWAP_BUFFERS = 1;
 }
 
@@ -203,7 +203,7 @@ void CStaffrollScene::UpdateAfterDraw() {
     mUnk_14->UpdateAfterDraw();
 }
 
-void CStaffrollScene::UpdateAfterVBlank(s32 a1) {
+void CStaffrollScene::UpdateAfterVBlank(s32 frames) {
     if (!mUnk_14) {
         return;
     }

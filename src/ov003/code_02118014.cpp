@@ -112,203 +112,203 @@
 #include "registers.h"
 #include "ov002/code_020e2f54.h"
 
-void CSkyGamePlayerControl::func_ov003_02118014(CSkyPlayer *a1, SkyCamera *a2) {
-    class CSkyPlayer *v1;
+void CSkyGamePlayerControl::Init(CSkyPlayer *player, SkyCamera *camera) {
+    class CSkyPlayer *skyPlayer;
 
-    mUnk_04 = a1;
-    mUnk_08 = a2;
-    mUnk_1c = 0;
-    mUnk_20 = 0;
-    mUnk_2a = 0;
-    mUnk_2c = 0;
-    mUnk_24 = 0;
-    v1 = mUnk_04;
-    v1->mFlags |= 2;
-    mUnk_04->mMoveState = SKY_PLAYER_MOVE_IDLE;
-    mUnk_30 = 0;
-    mUnk_34 = 0x3999;
-    mUnk_04->StartAnimSequence(1);
+    mPlayer = player;
+    mCamera = camera;
+    mCameraGoalFrames = 0;
+    mCameraGoalFrameCount = 0;
+    mGoalPitch = 0;
+    mGoalYaw = 0;
+    mAnimCycleFrames = 0;
+    skyPlayer = mPlayer;
+    skyPlayer->mFlags |= 2;
+    mPlayer->mMoveState = SKY_PLAYER_MOVE_IDLE;
+    mSpeed = 0;
+    mSpeedMax = 0x3999;
+    mPlayer->StartAnimSequence(1);
 }
 
-void CSkyGamePlayerControl::Update(CSkyContext *a1) {
-    s32 v1;
+void CSkyGamePlayerControl::Update(CSkyContext *context) {
+    BOOL isMoving;
 
-    v1 = 0;
-    if (a1->mPlayer.mMoveState == SKY_PLAYER_MOVE_GAME_CONTROL) {
-        if ((mUnk_04->mFlags & SKY_PLAYER_JUST_HIT) == 0) {
-            v1 = func_ov003_021184d4();
-            if (v1 == 0) {
-                v1 = func_ov003_02118410();
+    isMoving = FALSE;
+    if (context->mPlayer.mMoveState == SKY_PLAYER_MOVE_GAME_CONTROL) {
+        if ((mPlayer->mFlags & SKY_PLAYER_JUST_HIT) == 0) {
+            isMoving = CheckKeyMove();
+            if (isMoving == FALSE) {
+                isMoving = CheckTouchMove();
             }
         } else {
-            mUnk_30 = v1;
+            mSpeed = isMoving;
         }
-        func_ov003_021180d4(a1, v1);
+        UpdateGameControl(context, isMoving);
         return;
     }
-    mUnk_30 = v1;
-    func_ov003_021181a0(a1, v1);
+    mSpeed = isMoving;
+    UpdateCamera(context, isMoving);
 }
 
-void CSkyGamePlayerControl::func_ov003_021180d4(CSkyContext *a1, s32 a2) {
-    s32 v1;
-    class CSkyPlayer *v2;
+void CSkyGamePlayerControl::UpdateGameControl(CSkyContext *context, s32 isMoving) {
+    s32 cycleFrames;
+    class CSkyPlayer *player;
     s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
 
-    if (mUnk_04->mIsVariant != FALSE) {
-        v1 = mUnk_24 + 1;
-        mUnk_24 = v1;
-        if (v1 >= 0xb4) {
-            mUnk_24 = 0;
+    if (mPlayer->mIsVariant != FALSE) {
+        cycleFrames = mAnimCycleFrames + 1;
+        mAnimCycleFrames = cycleFrames;
+        if (cycleFrames >= 0xb4) {
+            mAnimCycleFrames = 0;
         }
-        v2 = mUnk_04;
-        if (mUnk_24 >= 0x90) {
-            if (v2->mAnimSequence != 0) {
-                v2->mRequestedAnimSequence = 0;
+        player = mPlayer;
+        if (mAnimCycleFrames >= 0x90) {
+            if (player->mAnimSequence != 0) {
+                player->mRequestedAnimSequence = 0;
             }
-        } else if (v2->mAnimSequence != 1) {
-            v2->mRequestedAnimSequence = 1;
+        } else if (player->mAnimSequence != 1) {
+            player->mRequestedAnimSequence = 1;
         }
     }
-    func_ov003_021181a0(a1, 1);
-    if (a2 != 0) {
-        mUnk_30 += 0x333;
-        if (mUnk_30 > mUnk_34) {
-            mUnk_30 = mUnk_34;
+    UpdateCamera(context, TRUE);
+    if (isMoving != 0) {
+        mSpeed += 0x333;
+        if (mSpeed > mSpeedMax) {
+            mSpeed = mSpeedMax;
         }
-        mUnk_04->mScreenMoveAngle = mUnk_28;
+        mPlayer->mScreenMoveAngle = mMoveAngle;
     } else {
-        mUnk_30 -= 0x333;
-        if (mUnk_30 < 0) {
-            mUnk_30 = 0;
+        mSpeed -= 0x333;
+        if (mSpeed < 0) {
+            mSpeed = 0;
         }
     }
-    mUnk_04->MoveOnScreen(mUnk_30);
+    mPlayer->MoveOnScreen(mSpeed);
 }
 
-void CSkyGamePlayerControl::func_ov003_021181a0(CSkyContext *a1, s32 a2) {
-    struct SkyCamera *p = gSkyCameras;
-    s32 v1 = p->mAngles.x;
-    s32 v2 = p->mAngles.y;
-    s32 v3 = p->mAngles.z;
+void CSkyGamePlayerControl::UpdateCamera(CSkyContext *context, s32 isMoving) {
+    struct SkyCamera *camera = gSkyCameras;
+    s32 pitch = camera->mAngles.x;
+    s32 yaw = camera->mAngles.y;
+    s32 roll = camera->mAngles.z;
 
-    if (a2 != 0) {
-        mUnk_1c++;
-        if (mUnk_1c > mUnk_20) {
-            mUnk_20 = data_020c20bc_inline(0x100);
-            mUnk_1c = 0;
-            mUnk_2a = data_020c20bc_inline(0x2001) - 0xaaa;
-            mUnk_2c += data_020c20bc_inline(0x4001) - 0x2000;
+    if (isMoving != 0) {
+        mCameraGoalFrames++;
+        if (mCameraGoalFrames > mCameraGoalFrameCount) {
+            mCameraGoalFrameCount = data_020c20bc_inline(0x100);
+            mCameraGoalFrames = 0;
+            mGoalPitch = data_020c20bc_inline(0x2001) - 0xaaa;
+            mGoalYaw += data_020c20bc_inline(0x4001) - 0x2000;
         }
     } else {
-        mUnk_2a = 0x38e;
-        mUnk_2c = v2;
+        mGoalPitch = 0x38e;
+        mGoalYaw = yaw;
     }
-    s32 v4 = a1->mFlags;
+    s32 flags = context->mFlags;
 
-    if (v4 & 0x10) {
-        s16 v5 = mUnk_2c;
-        s16 v6 = v5 - v2;
+    if (flags & 0x10) {
+        s16 goalYaw = mGoalYaw;
+        s16 yawDelta = goalYaw - yaw;
 
-        if (v6 > 0xb6) {
-            v2 += 0xb6;
-            if (v4 & 0x20) {
-                v3 += 36.408890f;
-                if (v3 > 0x2000) {
-                    v3 = 0x2000;
+        if (yawDelta > 0xb6) {
+            yaw += 0xb6;
+            if (flags & 0x20) {
+                roll += 36.408890f;
+                if (roll > 0x2000) {
+                    roll = 0x2000;
                 }
             }
-        } else if (v6 < -0xb6) {
-            v2 -= 0xb6;
-            if (v4 & 0x20) {
-                v3 -= 36.408890f;
-                if (v3 < -0x2000) {
-                    v3 = -0x2000;
+        } else if (yawDelta < -0xb6) {
+            yaw -= 0xb6;
+            if (flags & 0x20) {
+                roll -= 36.408890f;
+                if (roll < -0x2000) {
+                    roll = -0x2000;
                 }
             }
         } else {
-            if (v4 & 0x20) {
-                if (v3 > 36.408890f) {
-                    v3 -= 36.408890f;
-                } else if (v3 < -36.408890f) {
-                    v3 += 36.408890f;
+            if (flags & 0x20) {
+                if (roll > 36.408890f) {
+                    roll -= 36.408890f;
+                } else if (roll < -36.408890f) {
+                    roll += 36.408890f;
                 } else {
-                    v3 = 0;
+                    roll = 0;
                 }
             }
-            v2 = v5;
+            yaw = goalYaw;
         }
     }
-    if (v4 & 8) {
-        s16 v7 = mUnk_2a;
-        s32 v8 = v7 - v1;
+    if (flags & 8) {
+        s16 goalPitch = mGoalPitch;
+        s32 pitchDelta = goalPitch - pitch;
 
-        if (v8 > 18.204445f) {
-            v1 += 18.204445f;
-        } else if (v8 < -18.204445f) {
-            v1 -= 18.204445f;
+        if (pitchDelta > 18.204445f) {
+            pitch += 18.204445f;
+        } else if (pitchDelta < -18.204445f) {
+            pitch -= 18.204445f;
         } else {
-            v1 = v7;
+            pitch = goalPitch;
         }
     }
-    p->mAngles.x = v1;
-    p->mAngles.y = v2;
-    p->mAngles.z = v3;
+    camera->mAngles.x = pitch;
+    camera->mAngles.y = yaw;
+    camera->mAngles.z = roll;
 }
 
-s32 CSkyGamePlayerControl::func_ov003_02118410() {
-    CTouchPanel *v1;
-    CActor *v2;
+BOOL CSkyGamePlayerControl::CheckTouchMove() {
+    CTouchPanel *touchPanel;
+    CActor *player;
     s32 x;
     s32 y;
     s32 dx;
     s32 dy;
 
-    v1 = gTouchInput.GetTouchPanel();
-    if (v1->mDown != 0) {
-        v2 = mUnk_04;
-        Vec2 pos __attribute__((aligned(4))) = *v2->GetPosition();
-        y = v1->mY << 0xc;
-        x = v1->mX << 0xc;
+    touchPanel = gTouchInput.GetTouchPanel();
+    if (touchPanel->mDown != 0) {
+        player = mPlayer;
+        Vec2 pos __attribute__((aligned(4))) = *player->GetPosition();
+        y = touchPanel->mY << 0xc;
+        x = touchPanel->mX << 0xc;
         dx = x - pos.mX;
         dy = y - pos.mY;
         if ((dx < 0 ? -dx : dx) >= 0x8000 || (dy < 0 ? -dy : dy) >= 0x8000) {
-            mUnk_0c = x;
-            mUnk_10 = y;
-            mUnk_28 = FX_Atan2Idx(dy, dx);
-            return 1;
+            mUnusedTouchX = x;
+            mUnusedTouchY = y;
+            mMoveAngle = FX_Atan2Idx(dy, dx);
+            return TRUE;
         }
-        mUnk_0c = pos.mX;
-        mUnk_10 = pos.mY;
-        mUnk_30 = 0;
+        mUnusedTouchX = pos.mX;
+        mUnusedTouchY = pos.mY;
+        mSpeed = 0;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CSkyGamePlayerControl::func_ov003_021184d4() {
-    u16 v1;
+BOOL CSkyGamePlayerControl::CheckKeyMove() {
+    u16 keys;
 
-    v1 = gKeyInput.GetPadKey()->mDown & 0xf0;
-    if (v1 != 0) {
-        Vec2 pos = *mUnk_04->GetPosition();
-        Vec2 to = *mUnk_04->GetPosition();
-        if ((v1 & 0x10) != 0) {
+    keys = gKeyInput.GetPadKey()->mDown & 0xf0;
+    if (keys != 0) {
+        Vec2 pos = *mPlayer->GetPosition();
+        Vec2 to = *mPlayer->GetPosition();
+        if ((keys & 0x10) != 0) {
             to.mX += 0xa000;
-        } else if ((v1 & 0x20) != 0) {
+        } else if ((keys & 0x20) != 0) {
             to.mX -= 0xa000;
         }
-        if ((v1 & 0x80) != 0) {
+        if ((keys & 0x80) != 0) {
             to.mY += 0xa000;
-        } else if ((v1 & 0x40) != 0) {
+        } else if ((keys & 0x40) != 0) {
             to.mY -= 0xa000;
         }
-        mUnk_28 = FX_Atan2Idx(to.mY - pos.mY, to.mX - pos.mX);
-        return 1;
+        mMoveAngle = FX_Atan2Idx(to.mY - pos.mY, to.mX - pos.mX);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 inline CSkyContext::~CSkyContext() {}

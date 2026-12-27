@@ -394,7 +394,7 @@ s32 AddSkyCapturePokemonSyscall(UnkS32x5 *args) {
 
     position.mX = args->mUnk_0c << 0xc;
     position.mY = args->mUnk_10 << 0xc;
-    data_ov003_02126550.func_ov003_02116774((u16) args->mUnk_00, -1, (u16) args->mUnk_04, args->mUnk_08, position);
+    gSkyCaptureGroupTable.AddPokemon((u16) args->mUnk_00, -1, (u16) args->mUnk_04, args->mUnk_08, position);
     return 0;
 }
 
@@ -548,7 +548,7 @@ s32 SetSkyCaptureGroupSpawnLimitSyscall(UnkS32x7 *args) {
     group = args->mUnk_00;
     spawnLimit = args->mUnk_04;
     if (group < 0xa) {
-        data_ov003_02126550.mUnk_14[group].mUnk_04 = spawnLimit;
+        gSkyCaptureGroupTable.mGroups[group].mSpawnLimit = spawnLimit;
     }
     return 0;
 }
@@ -762,8 +762,8 @@ s32 SetSkyCaptureMessageAndSeqSyscall(UnkS32x7 *args) {
     s32 seqKind;
 
     seqKind = args->mUnk_04;
-    data_ov003_02126550.mUnk_08 = args->mUnk_00;
-    data_ov003_02126550.mUnk_0c = seqKind;
+    gSkyCaptureGroupTable.mMessageIndex = args->mUnk_00;
+    gSkyCaptureGroupTable.mSeqKind = seqKind;
     return 0;
 }
 
@@ -785,7 +785,7 @@ s32 DisableSkyRatiButtonSyscall(void) {
 }
 
 s32 SetSkyCaptureActorDataIdSyscall(s32 *args) {
-    data_ov003_02126550.mUnk_10 = *args;
+    gSkyCaptureGroupTable.mActorDataId = *args;
     return 0;
 }
 

@@ -1060,9 +1060,9 @@ public:
 class CSkyGameScene : public CScene {
 public:
     CSkyGameScene();
-    void func_ov003_02117cb4();
-    s32 func_ov003_02117db0(CSkyContext *a1, s32 a2);
-    void func_ov003_02117ed0();
+    void InitContext();
+    s32 UpdateContext(CSkyContext *a1, s32 a2);
+    void DrawSkyGraphics();
     virtual ~CSkyGameScene();
     virtual s32 Update();
     virtual void Draw();
@@ -1080,7 +1080,7 @@ public:
 class CStaffrollScene : public CScene {
 public:
     CStaffrollScene();
-    void func_ov003_02118914();
+    void InitContext();
     virtual ~CStaffrollScene();
     virtual s32 Update();
     virtual void Draw();
@@ -1090,8 +1090,8 @@ public:
     virtual void LoadResource();
     virtual void ReleaseResource();
     virtual s32 GetSceneId();
-    s32 func_ov003_02118a6c(CStaffrollContext *a1, s32 a2);
-    void func_ov003_02118b80();
+    s32 UpdateContext(CStaffrollContext *a1, s32 a2);
+    void DrawSkyGraphics();
 
     /* 10 */ CSkyState *mUnk_10;
     /* 14 */ CStaffrollContext *mUnk_14;

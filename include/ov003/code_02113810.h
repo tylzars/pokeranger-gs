@@ -6,7 +6,7 @@
 #include "ov003/code_02102428.h"
 #include "ov002/code_020d6408_types.h"
 
-class UnkStruct_02113da0;
+class SkyAreaMessage;
 
 struct Unk020a1e78;
 class CSkyUpperFreeMap;

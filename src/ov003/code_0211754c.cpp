@@ -98,123 +98,123 @@ CSkyRatiButton::CSkyRatiButton() {}
 
 CSkyRatiButton::~CSkyRatiButton() {}
 
-void CSkyRatiButton::func_ov003_021176e4() {
-    mUnk_1d4 = 0;
-    mUnk_1d8 = 0;
+void CSkyRatiButton::ClearState() {
+    mFlags = 0;
+    mState = SKY_RATI_BUTTON_IDLE;
 }
 
-void CSkyRatiButton::func_ov003_021176f4() {}
+void CSkyRatiButton::NopSkyRatiButton() {}
 
-void CSkyRatiButton::func_ov003_021176f8() {
-    SkyStartParams *v1;
-    s32 v2;
+void CSkyRatiButton::Setup() {
+    SkyStartParams *startParams;
+    s32 playerKind;
 
-    v1 = &gSkyStartParams;
-    v2 = v1->mPlayerKind;
-    if ((v2 & 1) != 0) {
+    startParams = &gSkyStartParams;
+    playerKind = startParams->mPlayerKind;
+    if ((playerKind & 1) != 0) {
         return;
     }
-    s32 v3 = v2 == 0 ? 0x1ab0 : 0x1aaf;
-    SetData(gCaptureActorDataManage.FindData(v3, 1, 0x45), 0);
+    s32 fileId = playerKind == 0 ? 0x1ab0 : 0x1aaf;
+    SetData(gCaptureActorDataManage.FindData(fileId, 1, 0x45), NULL);
     SetAnim(1, 0);
     SetPositionXY(0x100000, 0xc0000);
-    mUsesFixedSortKey = 1;
+    mUsesFixedSortKey = TRUE;
     mFixedSortKey = 0x2010;
-    mUnk_1d4 = mUnk_1d4 | 1;
+    mFlags = mFlags | SKY_RATI_BUTTON_SET_UP;
 }
 
-void CSkyRatiButton::Update(s32 a1) {
-    s32 v1;
+void CSkyRatiButton::Update(s32 frames) {
+    s32 state;
 
-    if ((mUnk_1d4 & 1) == 0) {
+    if ((mFlags & SKY_RATI_BUTTON_SET_UP) == 0) {
         return;
     }
-    v1 = mUnk_1d8;
-    switch (v1) {
-        case 1:
+    state = mState;
+    switch (state) {
+        case SKY_RATI_BUTTON_SLIDING_IN:
             if (IsMoving() == 0) {
-                mUnk_1d4 = mUnk_1d4 | 2;
-                mUnk_1d8 = 0;
+                mFlags = mFlags | SKY_RATI_BUTTON_SLID_IN;
+                mState = SKY_RATI_BUTTON_IDLE;
             }
             break;
-        case 3:
+        case SKY_RATI_BUTTON_SLIDING_OUT:
             if (IsMoving() == 0) {
-                mUnk_1d4 = mUnk_1d4 & ~4;
-                mUnk_1d8 = 0;
+                mFlags = mFlags & ~SKY_RATI_BUTTON_DRAWN;
+                mState = SKY_RATI_BUTTON_IDLE;
             }
             break;
     }
-    CActor::Update(a1);
+    CActor::Update(frames);
 }
 
 void CSkyRatiButton::Draw() {
-    if ((mUnk_1d4 & 4) == 0) {
+    if ((mFlags & SKY_RATI_BUTTON_DRAWN) == 0) {
         return;
     }
     CActor::Draw();
 }
 
-void CSkyRatiButton::func_ov003_0211784c() {
-    s32 v1;
-    Vec2 sp0;
+void CSkyRatiButton::SlideIn() {
+    s32 flags;
+    Vec2 goal;
 
-    v1 = mUnk_1d4;
-    if ((v1 & 1) == 0) {
+    flags = mFlags;
+    if ((flags & SKY_RATI_BUTTON_SET_UP) == 0) {
         return;
     }
-    if ((v1 & 8) == 0) {
+    if ((flags & SKY_RATI_BUTTON_CALLED) == 0) {
         return;
     }
     if (GetPosition()->mY <= 0x80000) {
         return;
     }
-    sp0.mX = 0xc0000;
-    sp0.mY = 0x80000;
-    StartMoveBySpeed(&sp0, 0xc000);
-    mUnk_1d4 = mUnk_1d4 | 4;
-    mUnk_1d8 = 1;
+    goal.mX = 0xc0000;
+    goal.mY = 0x80000;
+    StartMoveBySpeed(&goal, 0xc000);
+    mFlags = mFlags | SKY_RATI_BUTTON_DRAWN;
+    mState = SKY_RATI_BUTTON_SLIDING_IN;
 }
 
-void CSkyRatiButton::func_ov003_021178d4() {
-    Vec2 sp0;
+void CSkyRatiButton::SlideOut() {
+    Vec2 goal;
 
-    if ((mUnk_1d4 & 4) == 0) {
+    if ((mFlags & SKY_RATI_BUTTON_DRAWN) == 0) {
         return;
     }
-    sp0.mX = 0x100000;
-    sp0.mY = 0xc0000;
-    StartMoveBySpeed(&sp0, 0xc000);
-    mUnk_1d4 = mUnk_1d4 & ~2;
-    mUnk_1d8 = 3;
+    goal.mX = 0x100000;
+    goal.mY = 0xc0000;
+    StartMoveBySpeed(&goal, 0xc000);
+    mFlags = mFlags & ~SKY_RATI_BUTTON_SLID_IN;
+    mState = SKY_RATI_BUTTON_SLIDING_OUT;
 }
 
-s32 CSkyRatiButton::func_ov003_02117930() {
-    CTouchPanel *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+BOOL CSkyRatiButton::CheckTouch() {
+    CTouchPanel *touchPanel;
+    s32 touchY;
+    s32 touchX;
+    BOOL isInside;
+    s32 pokemonId;
 
-    if ((mUnk_1d4 & 2) != 0) {
-        v1 = gTouchInput.GetTouchPanel();
-        if (v1->mPressed != 0) {
-            v2 = v1->mY << 0xc;
-            v3 = v1->mX << 0xc;
-            if (v3 >= 0xc8000 && v3 < 0x100000 && v2 >= 0x88000 && v2 < 0xc0000) {
-                v4 = 1;
+    if ((mFlags & SKY_RATI_BUTTON_SLID_IN) != 0) {
+        touchPanel = gTouchInput.GetTouchPanel();
+        if (touchPanel->mPressed != 0) {
+            touchY = touchPanel->mY << 0xc;
+            touchX = touchPanel->mX << 0xc;
+            if (touchX >= 0xc8000 && touchX < 0x100000 && touchY >= 0x88000 && touchY < 0xc0000) {
+                isInside = TRUE;
             } else {
-                v4 = 0;
+                isInside = FALSE;
             }
-            if (v4 == 1) {
+            if (isInside == TRUE) {
                 if (gSaveData.GetSaveValue_inline2() != 0) {
-                    v5 = 0xfb;
+                    pokemonId = 0xfb;
                 } else {
-                    v5 = 0xfd;
+                    pokemonId = 0xfd;
                 }
-                gSoundManager.StartStreamTwin((gPokeParamTable.GetEntry(v5))->mBrowserNumber, 0x40);
-                return 1;
+                gSoundManager.StartStreamTwin((gPokeParamTable.GetEntry(pokemonId))->mBrowserNumber, 0x40);
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }

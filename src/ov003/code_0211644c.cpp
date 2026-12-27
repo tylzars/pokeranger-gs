@@ -86,189 +86,190 @@
 #include "main/code_0204123c.h"
 #include "main/code_02041f08.h"
 
-s32 Unkov003_0211644c::func_ov003_0211644c(CSkyContext *a1, Vec2 *a2) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
+s32 SkyAreaTrigger::Update(CSkyContext *context, Vec2 *position) {
+    s32 scriptResult;
+    s32 scaledY;
+    s32 scaledX;
+    s32 cellX;
+    s32 cellY;
+    BOOL isInside;
+    s32 left;
+    s32 distanceY;
+    s32 distanceX;
+    s32 radius;
+    BOOL runsScript;
 
-    switch (mUnk_14) {
-        case 1:
-        case 2:
-            v3 = ((a2->mY >> 0xc) + 0xcc0) * 0xc0;
-            v4 = ((a2->mX >> 0xc) + 0x1100) * 0x100;
-            v5 = v4 / 0x2200;
-            v6 = v3 / 0x1980;
-            v7 = 0;
-            if (mUnk_260 == 0) {
-                v8 = mUnk_00;
-                v7 = v5 >= v8 && v5 < v8 + mUnk_08 && v6 >= mUnk_04 && v6 < mUnk_04 + mUnk_0c;
+    switch (mState) {
+        case SKY_AREA_TRIGGER_STATE_MESSAGE:
+        case SKY_AREA_TRIGGER_STATE_SCRIPT_WAIT:
+            scaledY = ((position->mY >> 0xc) + 0xcc0) * 0xc0;
+            scaledX = ((position->mX >> 0xc) + 0x1100) * 0x100;
+            cellX = scaledX / 0x2200;
+            cellY = scaledY / 0x1980;
+            isInside = FALSE;
+            if (mIsCircle == FALSE) {
+                left = mX;
+                isInside = cellX >= left && cellX < left + mWidth && cellY >= mY && cellY < mY + mHeight;
             } else {
-                v10 = v6 - mUnk_04;
-                v11 = v5 - mUnk_00;
-                v12 = mUnk_08;
-                if (v11 * v11 + v10 * v10 < v12 * v12) {
-                    v7 = 1;
+                distanceY = cellY - mY;
+                distanceX = cellX - mX;
+                radius = mWidth;
+                if (distanceX * distanceX + distanceY * distanceY < radius * radius) {
+                    isInside = TRUE;
                 }
             }
-            if ((mUnk_258 & 1) != 0) {
-                v7 = v7 == 0;
+            if ((mFlags & SKY_AREA_TRIGGER_INVERTED) != 0) {
+                isInside = isInside == FALSE;
             }
-            v13 = 0;
-            if (v7 == 1) {
-                if (mUnk_14 == 1) {
-                    a1->mAreaMessage.RequestShow(mUnk_20, mUnk_24);
+            runsScript = FALSE;
+            if (isInside == TRUE) {
+                if (mState == SKY_AREA_TRIGGER_STATE_MESSAGE) {
+                    context->mAreaMessage.RequestShow(mMessageIndex, mFieldIndex);
                 } else {
-                    mUnk_2c.Init(mUnk_50, 0x80);
-                    mUnk_2c.StartNamedFunction(a1->mScriptPlayer.mUnk_00.GetScriptBlock(), (void *) mUnk_254);
-                    mUnk_14 = 3;
-                    v13 = 1;
+                    mScriptRunner.Init(mScriptStack, 0x80);
+                    mScriptRunner.StartNamedFunction(context->mScriptPlayer.mUnk_00.GetScriptBlock(),
+                                                     (void *) mFunctionName);
+                    mState = SKY_AREA_TRIGGER_STATE_SCRIPT_RUN;
+                    runsScript = TRUE;
                 }
             }
-            if (!v13) {
+            if (!runsScript) {
                 break;
             }
-        case 3:
-            v2 = mUnk_2c.ExecInstructions(0xfffff);
-            mUnk_250 = v2;
-            if (v2 == 2) {
-                mUnk_14 = 2;
+        case SKY_AREA_TRIGGER_STATE_SCRIPT_RUN:
+            scriptResult = mScriptRunner.ExecInstructions(0xfffff);
+            mScriptResult = scriptResult;
+            if (scriptResult == 2) {
+                mState = SKY_AREA_TRIGGER_STATE_SCRIPT_WAIT;
             }
             break;
     }
     return 0;
 }
 
-void Unkov003_0211644c::func_ov003_021165e8(s32 a1, RectS32 a2, s32 a3, s32 a4) {
-    mUnk_10 = 1;
-    mUnk_00 = a2.x;
-    mUnk_04 = a2.y;
-    mUnk_08 = a2.w;
-    mUnk_0c = a2.h;
-    mUnk_18 = a1;
-    mUnk_254 = a4;
-    mUnk_14 = 2;
-    if (a3 != 0) {
-        mUnk_258 = mUnk_258 | 1;
+void SkyAreaTrigger::SetupRect(s32 index, RectS32 rect, s32 isInverted, s32 functionName) {
+    mIsEnabled = TRUE;
+    mX = rect.x;
+    mY = rect.y;
+    mWidth = rect.w;
+    mHeight = rect.h;
+    mIndex = index;
+    mFunctionName = functionName;
+    mState = SKY_AREA_TRIGGER_STATE_SCRIPT_WAIT;
+    if (isInverted != 0) {
+        mFlags = mFlags | SKY_AREA_TRIGGER_INVERTED;
     }
-    mUnk_25c = 2;
-    mUnk_260 = 0;
+    mKind = SKY_AREA_TRIGGER_KIND_SCRIPT;
+    mIsCircle = FALSE;
 }
 
-void Unkov003_0211644c::func_ov003_02116654(s32 a1, Vec3 a2, s32 a3, s32 a4) {
-    mUnk_10 = 1;
-    mUnk_00 = a2.x;
-    mUnk_04 = a2.y;
-    mUnk_08 = a2.z;
-    mUnk_18 = a1;
-    mUnk_254 = a4;
-    mUnk_14 = 2;
-    if (a3 != 0) {
-        mUnk_258 = mUnk_258 | 1;
+void SkyAreaTrigger::SetupCircle(s32 index, Vec3 circle, s32 isInverted, s32 functionName) {
+    mIsEnabled = TRUE;
+    mX = circle.x;
+    mY = circle.y;
+    mWidth = circle.z;
+    mIndex = index;
+    mFunctionName = functionName;
+    mState = SKY_AREA_TRIGGER_STATE_SCRIPT_WAIT;
+    if (isInverted != 0) {
+        mFlags = mFlags | SKY_AREA_TRIGGER_INVERTED;
     }
-    mUnk_25c = 2;
-    mUnk_260 = 1;
+    mKind = SKY_AREA_TRIGGER_KIND_SCRIPT;
+    mIsCircle = TRUE;
 }
 
-void Unkov003_0211644c::func_ov003_021166b8(s32 a1, s32 a2, s32 a3) {
-    struct Unkov003_0210beb8 *v1;
+void SkyAreaTrigger::SetupMessage(s32 index, s32 placeId, s32 fieldIndex) {
+    struct SkyPlaceRow *place;
 
-    mUnk_10 = 1;
-    mUnk_18 = a1;
-    mUnk_1c = a2;
-    v1 = GetSkyPlaceRow(&gSkyPlaceTable, a2);
-    mUnk_00 = v1->mUnk_02;
-    mUnk_04 = v1->mUnk_04;
-    mUnk_08 = v1->mUnk_06;
-    mUnk_20 = v1->mUnk_00;
-    mUnk_24 = a3;
-    mUnk_25c = 1;
-    mUnk_14 = 1;
-    mUnk_260 = 1;
+    mIsEnabled = TRUE;
+    mIndex = index;
+    mPlaceId = placeId;
+    place = GetSkyPlaceRow(&gSkyPlaceTable, placeId);
+    mX = place->mX;
+    mY = place->mY;
+    mWidth = place->mRadius;
+    mMessageIndex = place->mNameMessageIndex;
+    mFieldIndex = fieldIndex;
+    mKind = SKY_AREA_TRIGGER_KIND_MESSAGE;
+    mState = SKY_AREA_TRIGGER_STATE_MESSAGE;
+    mIsCircle = TRUE;
 }
 
-void Unkov003_02126550::func_ov003_0211671c() {
+void SkyCaptureGroupTable::Reset() {
     s32 i;
 
-    mUnk_00 = 0;
-    mUnk_04 = 0;
-    mUnk_08 = 1;
-    mUnk_0c = 0;
-    mUnk_10 = 0x255e;
-    MI_CpuFill8(mUnk_14, 0, sizeof(mUnk_14));
+    mUnused00 = 0;
+    mGroupCount = 0;
+    mMessageIndex = 1;
+    mSeqKind = 0;
+    mActorDataId = 0x255e;
+    MI_CpuFill8(mGroups, 0, sizeof(mGroups));
     for (i = 0; i < 10; i++) {
-        mUnk_14[i].mUnk_04 = -1;
+        mGroups[i].mSpawnLimit = -1;
     }
 }
 
-void Unkov003_02126550::func_ov003_02116774(s32 a1, s32 a2, s32 a3, s32 a4, Vec2 a5) {
-    if (a4 >= 10) {
+void SkyCaptureGroupTable::AddPokemon(s32 pokemonId, s32 enemyId, s32 guardState, s32 groupIndex, Vec2 position) {
+    if (groupIndex >= 10) {
         return;
     }
-    if (mUnk_04 < a4 + 1) {
-        mUnk_04 = a4 + 1;
+    if (mGroupCount < groupIndex + 1) {
+        mGroupCount = groupIndex + 1;
     }
-    struct Unkov003_02126564 *b = &mUnk_14[a4];
+    struct SkyCaptureGroup *group = &mGroups[groupIndex];
 
-    if (b->mUnk_00 >= 8) {
+    if (group->mPokemonCount >= 8) {
         return;
     }
-    struct ActorAnim *c = &b->mUnk_08[b->mUnk_00++];
+    struct ActorAnim *entry = &group->mPokemon[group->mPokemonCount++];
 
-    c->mId = a2;
-    c->mDirectionKind = a1;
-    c->mLoops = a3;
-    c->mCellBankIndex = a5.mX;
-    c->mCommands = a5.mY;
+    entry->mId = enemyId;
+    entry->mDirectionKind = pokemonId;
+    entry->mLoops = guardState;
+    entry->mCellBankIndex = position.mX;
+    entry->mCommands = position.mY;
 }
 
-void CSkyCapturePlayer::Load(s32 a1) {
+void CSkyCapturePlayer::Load(s32 playerIndex) {
     AddAssist(CAPTURE_POKE_ASSIST_MAELSTROM, 0);
     LoadActors();
 }
 
-s32 CSkyCapturePlayer::AddAssist(s32 a1, s32 a2) {
-    s32 v1;
+s32 CSkyCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
+    BOOL isAdded;
 
-    if (mPokeAssist.AddAssist(a1, 1)) {
-        v1 = 1;
+    if (mPokeAssist.AddAssist(pokemonId, 1)) {
+        isAdded = TRUE;
     } else {
-        v1 = 0;
+        isAdded = FALSE;
     }
-    return v1;
+    return isAdded;
 }
 
 s32 CSkyCapturePlayer::CheckGaugeButtons() {
-    CSkyCaptureContext *v1;
-    CPlayerGauge *v2;
-    s32 v3;
-    CPlayerGauge *v4;
-    s32 v5;
+    CSkyCaptureContext *skyCapture;
+    CPlayerGauge *touchedGauge;
+    s32 touchedState;
+    CPlayerGauge *releasedGauge;
+    s32 releasedState;
 
     if (mKind == 1 && mTouchPointCount != 0) {
-        v1 = gCurrentSkyContext->mCaptureContext;
+        skyCapture = gCurrentSkyContext->mCaptureContext;
         if (IsTouching() == FALSE) {
             if (mTouchStateFrames >= 0xa) {
-                v4 = mGauge;
-                v5 = v4->mState;
-                if (v5 == PLAYER_GAUGE_STATE_SMALL) {
-                    if (v5 == PLAYER_GAUGE_STATE_SMALL) {
-                        v4->mStateFrames = 0;
-                        v4->SetState(PLAYER_GAUGE_STATE_SHOWING);
+                releasedGauge = mGauge;
+                releasedState = releasedGauge->mState;
+                if (releasedState == PLAYER_GAUGE_STATE_SMALL) {
+                    if (releasedState == PLAYER_GAUGE_STATE_SMALL) {
+                        releasedGauge->mStateFrames = 0;
+                        releasedGauge->SetState(PLAYER_GAUGE_STATE_SHOWING);
                     }
-                } else if (v5 == PLAYER_GAUGE_STATE_HIDDEN) {
-                    v4->mStateFrames = 0;
-                    v4->SetState(PLAYER_GAUGE_STATE_SHOWING);
+                } else if (releasedState == PLAYER_GAUGE_STATE_HIDDEN) {
+                    releasedGauge->mStateFrames = 0;
+                    releasedGauge->SetState(PLAYER_GAUGE_STATE_SHOWING);
                 }
             }
-            v1->mUnk_388.func_ov003_0211784c();
+            skyCapture->mRatiButton.SlideIn();
         } else if (IsTouchPressed() != FALSE) {
             if (CheckAssistButton() != 0) {
                 return 1;
@@ -276,16 +277,16 @@ s32 CSkyCapturePlayer::CheckGaugeButtons() {
             if (CheckRunawayButton() != 0) {
                 return 1;
             }
-            v2 = mGauge;
-            v3 = v2->mState;
-            if (v3 != PLAYER_GAUGE_STATE_SMALL && v3 != PLAYER_GAUGE_STATE_HIDDEN &&
-                mContext->mState == CAPTURE_STATE_NORMAL && v2->IsValueEffectPlaying() == 0) {
-                v2->mStateFrames = 0;
-                v2->SetState(PLAYER_GAUGE_STATE_HIDING);
-                v2->mSwapsWithSmall = TRUE;
+            touchedGauge = mGauge;
+            touchedState = touchedGauge->mState;
+            if (touchedState != PLAYER_GAUGE_STATE_SMALL && touchedState != PLAYER_GAUGE_STATE_HIDDEN &&
+                mContext->mState == CAPTURE_STATE_NORMAL && touchedGauge->IsValueEffectPlaying() == FALSE) {
+                touchedGauge->mStateFrames = 0;
+                touchedGauge->SetState(PLAYER_GAUGE_STATE_HIDING);
+                touchedGauge->mSwapsWithSmall = TRUE;
             }
             if (mContext->mState == CAPTURE_STATE_NORMAL) {
-                v1->mUnk_388.func_ov003_021178d4();
+                skyCapture->mRatiButton.SlideOut();
             }
         }
     }
@@ -293,26 +294,26 @@ s32 CSkyCapturePlayer::CheckGaugeButtons() {
 }
 
 s32 CSkyCapturePlayer::CheckAssistButton() {
-    CCaptureCommandManage *v1;
-    CSkyCaptureContext *v2;
-    s32 v3;
-    struct CaptureCommand sp0;
+    CCaptureCommandManage *commandManage;
+    CSkyCaptureContext *skyCapture;
+    s32 playerIndex;
+    struct CaptureCommand command;
 
-    v1 = gCaptureCommandManage;
+    commandManage = gCaptureCommandManage;
     if (gCapturePokemonManage->HasPokemonLeft() == FALSE) {
         return 0;
     }
-    v2 = gCurrentSkyContext->mCaptureContext;
-    if (mPokeAssist.mActiveAssist == 0 && v2->mUnk_388.func_ov003_02117930() == 1) {
-        v2->mUnk_388.mUnk_1d4 = v2->mUnk_388.mUnk_1d4 & ~8;
-        v2->mUnk_388.func_ov003_021178d4();
-        v3 = mPlayerIndex;
-        sp0.mCommand = 0x85;
-        sp0.mArgs.mBytes[0] = 0;
-        sp0.mArgs.mBytes[1] = 0;
-        sp0.mArgs.mBytes[2] = 0;
-        sp0.mTarget = v3;
-        v1->StoreCommand(&sp0, 1);
+    skyCapture = gCurrentSkyContext->mCaptureContext;
+    if (mPokeAssist.mActiveAssist == NULL && skyCapture->mRatiButton.CheckTouch() == TRUE) {
+        skyCapture->mRatiButton.mFlags = skyCapture->mRatiButton.mFlags & ~SKY_RATI_BUTTON_CALLED;
+        skyCapture->mRatiButton.SlideOut();
+        playerIndex = mPlayerIndex;
+        command.mCommand = 0x85;
+        command.mArgs.mBytes[0] = 0;
+        command.mArgs.mBytes[1] = 0;
+        command.mArgs.mBytes[2] = 0;
+        command.mTarget = playerIndex;
+        commandManage->StoreCommand(&command, 1);
         return 1;
     }
     return 0;

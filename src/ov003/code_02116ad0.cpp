@@ -69,39 +69,39 @@
 
 #include "ov003/code_020ef41c.h"
 
-void CSkyCapturePokemon::Update(s32 a1) {
-    struct ActorData *v2;
-    s32 v3;
-    s32 v4;
-    s32 v7;
-    s32 v1 __attribute__((aligned(4))) = mUnk_4000;
-    if ((v1 & 4) != 0) {
-        v2 = mData;
-        if (v2 != 0) {
+void CSkyCapturePokemon::Update(s32 frames) {
+    struct ActorData *data;
+    s32 delay;
+    s32 effectSlot;
+    s32 enterFrames;
+    s32 flags __attribute__((aligned(4))) = mUnk_4000;
+    if ((flags & 4) != 0) {
+        data = mData;
+        if (data != NULL) {
             SetFacingAngle(mFacingAngle);
             mUnk_4000 &= ~4;
         }
     }
     if ((mUnk_4000 & 2) != 0) {
-        v3 = mUnk_3ff8;
-        if (v3 != 0) {
-            mUnk_3ff8 = v3 - 1;
+        delay = mUnk_3ff8;
+        if (delay != 0) {
+            mUnk_3ff8 = delay - 1;
             return;
         }
         if (mUnk_3ffc == 0) {
-            v4 = gEnvEffectManage.AddEffect(0xf2);
+            effectSlot = gEnvEffectManage.AddEffect(0xf2);
             Vec2 *pos = GetPosition();
             Vec2 from = *pos;
             from.mX -= 0x100000;
             from.mY += 0x18000;
-            gEnvEffectManage.SetSlotPosition(0xf2, v4, &from);
-            gEnvEffectManage.SetSlotDrawOrder(0xf2, v4, 0x800);
+            gEnvEffectManage.SetSlotPosition(0xf2, effectSlot, &from);
+            gEnvEffectManage.SetSlotDrawOrder(0xf2, effectSlot, 0x800);
         }
-        v7 = mUnk_3ffc + 1;
-        mUnk_3ffc = v7;
-        if (v7 == 0xf) {
+        enterFrames = mUnk_3ffc + 1;
+        mUnk_3ffc = enterFrames;
+        if (enterFrames == 0xf) {
             gSoundManager.StartSeqArc(0x167);
-        } else if (v7 == 0x1e) {
+        } else if (enterFrames == 0x1e) {
             Vec2 *pos = GetPosition();
             s32 py = pos->mY;
             s32 px = pos->mX;
@@ -110,15 +110,15 @@ void CSkyCapturePokemon::Update(s32 a1) {
             to.mY = py;
             SetPosition(&to);
             mHeightMotion.StartJump(0x8000, 0x1e, 0);
-        } else if (v7 >= 0x3c) {
+        } else if (enterFrames >= 0x3c) {
             mUnk_3ffc = 0;
             mCaptureStatus = 0;
             mUnk_4000 &= ~2;
         }
-        CCaptureActor::Update(a1);
+        CCaptureActor::Update(frames);
         return;
     }
-    UpdatePokemon(a1);
+    UpdatePokemon(frames);
     if ((mUnk_4000 & 1) == 0) {
         return;
     }
@@ -126,14 +126,14 @@ void CSkyCapturePokemon::Update(s32 a1) {
         return;
     }
     Vec2 *pos = GetPosition();
-    s32 v11 = pos->mX;
-    s32 v12 = pos->mY;
+    s32 posX = pos->mX;
+    s32 posY = pos->mY;
     Vec2 to;
-    to.mX = v11;
-    to.mY = v12;
+    to.mX = posX;
+    to.mY = posY;
     Vec2 delta;
-    delta.mX = 0x80000 - v11;
-    delta.mY = 0x60000 - v12;
+    delta.mX = 0x80000 - posX;
+    delta.mY = 0x60000 - posY;
     if (delta.LengthSquared() <= 0x1000) {
         to.mX = 0x80000;
         to.mY = 0x60000;
@@ -153,5 +153,5 @@ void CSkyCapturePokemon::Update(s32 a1) {
     } else {
         SetPosition(&to);
     }
-    SetFacingMode(0, 0);
+    SetFacingMode(0, NULL);
 }

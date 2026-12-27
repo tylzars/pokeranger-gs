@@ -309,7 +309,7 @@ s32 AddSkyEnemyCapturePokemonSyscall(UnkS32x3 *args) {
         screenPosition = (enemy->GetPosition());
         struct Vec2 position;
         position = *screenPosition;
-        data_ov003_02126550.func_ov003_02116774(pokemonId, enemyId, guardState, 0, position);
+        gSkyCaptureGroupTable.AddPokemon(pokemonId, enemyId, guardState, 0, position);
     }
     return 0;
 }

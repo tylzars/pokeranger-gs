@@ -110,72 +110,72 @@ void CSkyUpperFreeMap::UploadScreenFiles() {
     mBgFiles.UnloadPaletteFile();
 }
 
-UnkStruct_02113da0::UnkStruct_02113da0() : mUnk_420(0), mUnk_424(-1), mUnk_428(-1) {}
+SkyAreaMessage::SkyAreaMessage() : mFlags(0), mMessageIndex(-1), mFieldIndex(-1) {}
 
-UnkStruct_02113da0::~UnkStruct_02113da0() {}
+SkyAreaMessage::~SkyAreaMessage() {}
 
-void UnkStruct_02113da0::Init() {
-    mUnk_1d4.func_ov003_02115bac(0x1000115, 0);
-    mUnk_1d4.mAlpha = 0x10;
-    mUnk_1d4.func_ov003_02115e28(0x40000, -0x12000, 0);
+void SkyAreaMessage::Init() {
+    mMessage.InitText(0x1000115, 0);
+    mMessage.mAlpha = 0x10;
+    mMessage.SetMessagePosition(0x40000, -0x12000, FALSE);
 }
 
-void ReleaseSkyAreaMessage(UnkStruct_02113da0 *message) {
-    message->mUnk_1d4.func_ov003_02115c50();
+void ReleaseSkyAreaMessage(SkyAreaMessage *message) {
+    message->mMessage.ReleaseText();
 }
 
-void UnkStruct_02113da0::SetupActor(CActorDataManage *dataManage) {
-    mUnk_1d4.func_ov003_02115c60(dataManage);
+void SkyAreaMessage::SetupActor(CActorDataManage *dataManage) {
+    mMessage.SetupActor(dataManage);
 }
 
-static inline BOOL Update_inline(UnkStruct_02113da0 *a0) {
-    return (a0->mUnk_420 & SKY_AREA_MESSAGE_REQUESTED) != 0;
+static inline BOOL Update_inline(SkyAreaMessage *a0) {
+    return (a0->mFlags & SKY_AREA_MESSAGE_REQUESTED) != 0;
 }
 
-void UnkStruct_02113da0::Update(s32 frames) {
+void SkyAreaMessage::Update(s32 frames) {
     SkyControls *controls = &gCurrentSkyContext->mControls;
-    Vec2 position = *mUnk_1d4.GetPosition();
+    Vec2 position = *mMessage.GetPosition();
 
     if (!Update_inline(this)) {
         controls->mFieldIndex = -1;
         controls->mFlags &= ~SKY_CONTROL_CAN_DESCEND;
         position.mY = -0x12000;
-        mUnk_1d4.StartMoveBySpeed(&position, 0x1000);
-        mUnk_424 = -1;
+        mMessage.StartMoveBySpeed(&position, 0x1000);
+        mMessageIndex = -1;
     } else {
-        s32 fieldIndex = mUnk_428;
+        s32 fieldIndex = mFieldIndex;
 
         controls->mFieldIndex = fieldIndex;
         if (fieldIndex >= 0) {
             controls->mFlags |= SKY_CONTROL_CAN_DESCEND;
         }
         position.mY = 0;
-        mUnk_1d4.StartMoveBySpeed(&position, 0x1000);
+        mMessage.StartMoveBySpeed(&position, 0x1000);
     }
-    mUnk_1d4.Update(frames);
-    mUnk_420 &= ~(SKY_AREA_MESSAGE_REQUESTED | SKY_AREA_MESSAGE_BLOCKED);
+    mMessage.Update(frames);
+    mFlags &= ~(SKY_AREA_MESSAGE_REQUESTED | SKY_AREA_MESSAGE_BLOCKED);
 }
 
-void UnkStruct_02113da0::Draw() {
-    mUnk_1d4.Draw();
+void SkyAreaMessage::Draw() {
+    mMessage.Draw();
 }
 
-void ArrangeSkyAreaMessage(UnkStruct_02113da0 *message) {
-    message->mUnk_1d4.func_ov003_02115d3c();
+void ArrangeSkyAreaMessage(SkyAreaMessage *message) {
+    message->mMessage.ArrangeText();
 }
 
-static inline BOOL RequestShow_inline(UnkStruct_02113da0 *a0) {
-    return (a0->mUnk_420 & SKY_AREA_MESSAGE_BLOCKED) != 0;
+static inline BOOL RequestShow_inline(SkyAreaMessage *a0) {
+    return (a0->mFlags & SKY_AREA_MESSAGE_BLOCKED) != 0;
 }
 
-void UnkStruct_02113da0::RequestShow(s32 messageIndex, s32 fieldIndex) {
+void SkyAreaMessage::RequestShow(s32 messageIndex, s32 fieldIndex) {
     if (RequestShow_inline(this)) {
         return;
     }
-    if (mUnk_424 < 0) {
-        mUnk_1d4.func_ov003_02115d64((const u8 *) gMessageFiles.GetMessage(0x100010a, mUnk_424 = messageIndex), 1);
-        mUnk_1d4.Enable();
+    if (mMessageIndex < 0) {
+        mMessage.PrintMessage((const u8 *) gMessageFiles.GetMessage(0x100010a, mMessageIndex = messageIndex), 1);
+        mMessage.Enable();
     }
-    mUnk_420 |= SKY_AREA_MESSAGE_REQUESTED;
-    mUnk_428 = fieldIndex;
+    mFlags |= SKY_AREA_MESSAGE_REQUESTED;
+    mFieldIndex = fieldIndex;
 }

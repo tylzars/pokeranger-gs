@@ -59,14 +59,14 @@ void CSkyEventFlightState::Enter(CStaffrollContext *context) {
     CSkyContext *skyContext = context;
     SoundManager *sound;
 
-    mPlayerControl.func_ov003_02118014(&skyContext->mPlayer, gSkyCameras);
+    mPlayerControl.Init(&skyContext->mPlayer, gSkyCameras);
     sound = &gSoundManager;
     if (skyContext->mPlayer.mGaugeValue > 0) {
         if (skyContext->mEnableFlags == 0xf3) {
             sound->LoadSeqGroupOtherTwin(0x1d);
             sound->StartSeq(0x1c, 0);
         }
-        data_ov003_02126550.func_ov003_0211671c();
+        gSkyCaptureGroupTable.Reset();
     }
     mUnk_04 = 0x1ff0;
     sound->func_02021c8c();
