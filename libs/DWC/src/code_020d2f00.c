@@ -8,7 +8,7 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1);
 s32 func_ov027_020d2cac(void);
 s32 func_ov027_020d536c(void);
 s32 func_ov027_020d503c(s32 a0);
-u32 func_ov027_020d14e8(u16 a0);
+u32 GetModeMaxEntry(u16 a0);
 
 void func_ov027_020d2f00(void) {
     s32 i;
@@ -18,7 +18,7 @@ void func_ov027_020d2f00(void) {
     data_ov027_020eaca8.mWork->mUnk_629 = 0;
     data_ov027_020eaca8.mWork->mSendBufIndex = 0;
     data_ov027_020eaca8.mWork->mParentSendBufIndex = 0;
-    n = func_ov027_020d14e8(func_ov027_020d2cac()) + 1;
+    n = GetModeMaxEntry(func_ov027_020d2cac()) + 1;
     MI_CpuFill8(data_ov027_020eaca8.mWork->mRecvRingData, 0, data_ov027_020eaca8.mWork->mRingSize * n);
     for (i = 0; i < n; i++) {
         func_ov027_020d26c0(&data_ov027_020eaca8.mWork->mRecvRing[i],
@@ -31,7 +31,8 @@ void func_ov027_020d2f00(void) {
                             data_ov027_020eaca8.mWork->mRelayRingData + i * data_ov027_020eaca8.mWork->mRingSize,
                             data_ov027_020eaca8.mWork->mRingSize);
     }
-    MI_CpuFill8(data_ov027_020eaca8.mWork->mParentSendRingData, 0, sizeof(data_ov027_020eaca8.mWork->mParentSendRingData));
+    MI_CpuFill8(data_ov027_020eaca8.mWork->mParentSendRingData, 0,
+                sizeof(data_ov027_020eaca8.mWork->mParentSendRingData));
     func_ov027_020d26c0(&data_ov027_020eaca8.mWork->mParentSendRing, data_ov027_020eaca8.mWork->mParentSendRingData,
                         sizeof(data_ov027_020eaca8.mWork->mParentSendRingData));
     for (i = 0; i < 192; i++) {
@@ -84,7 +85,7 @@ void func_ov027_020d325c(void) {
 
     data_ov027_020eaca8.mWork->mUnk_628 = 0;
     data_ov027_020eaca8.mWork->mUnk_629 = 0;
-    n = func_ov027_020d14e8(func_ov027_020d2cac()) + 1;
+    n = GetModeMaxEntry(func_ov027_020d2cac()) + 1;
     MI_CpuFill8(data_ov027_020eaca8.mWork->mRecvRingData, 0, data_ov027_020eaca8.mWork->mRingSize * n);
     for (i = 0; i < n; i++) {
         func_ov027_020d26c0(&data_ov027_020eaca8.mWork->mRecvRing[i],
@@ -97,7 +98,8 @@ void func_ov027_020d325c(void) {
                             data_ov027_020eaca8.mWork->mRelayRingData + i * data_ov027_020eaca8.mWork->mRingSize,
                             data_ov027_020eaca8.mWork->mRingSize);
     }
-    MI_CpuFill8(data_ov027_020eaca8.mWork->mParentSendRingData, 0, sizeof(data_ov027_020eaca8.mWork->mParentSendRingData));
+    MI_CpuFill8(data_ov027_020eaca8.mWork->mParentSendRingData, 0,
+                sizeof(data_ov027_020eaca8.mWork->mParentSendRingData));
     func_ov027_020d26c0(&data_ov027_020eaca8.mWork->mParentSendRing, data_ov027_020eaca8.mWork->mParentSendRingData,
                         sizeof(data_ov027_020eaca8.mWork->mParentSendRingData));
     for (i = 0; i < 192; i++) {

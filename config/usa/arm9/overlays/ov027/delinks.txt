@@ -103,8 +103,9 @@ libs/DWC/src/code_020d14c8.c:
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d14e8.c:
+    complete
     .text       start:0x020d14e8 end:0x020d1530
-    .rodata     start:0x020e9f94 end:0x020e9fcc
+    .rodata     start:0x020e9f94 end:0x020e9fc8
 
 // provisional: file name and boundaries
 libs/DWC/src/code_020d1530.c:
@@ -416,7 +417,7 @@ libs/DWC/src/code_020d6668.c:
 src/ov027/code_020d68c0.cpp:
     complete
     .text       start:0x020d68c0 end:0x020d7df8
-    .rodata     start:0x020e9fcc end:0x020e9fd8
+    .rodata     start:0x020e9fc8 end:0x020e9fd8
     .data       start:0x020ea9e8 end:0x020eaa1c
     .bss        start:0x020eacbc end:0x020eacc4
 

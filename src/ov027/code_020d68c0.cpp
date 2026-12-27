@@ -590,6 +590,10 @@ struct Unkov027_020d7534V {
     /* 08 */ void *mUnk_08;
 };
 
+// nothing reads it
+extern const s32 data_ov027_020e9fc8;
+const s32 data_ov027_020e9fc8 = 1;
+
 extern const struct Unkov027_020d7534V data_ov027_020e9fcc;
 const struct Unkov027_020d7534V data_ov027_020e9fcc = {1376534, 0, 0};
 

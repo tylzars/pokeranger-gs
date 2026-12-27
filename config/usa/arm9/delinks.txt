@@ -293,10 +293,10 @@ src/main/code_0200c7e8.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0200ce30.cpp:
+    complete
     .text       start:0x0200ce30 end:0x0200ce64
     .init       start:0x02095c9c end:0x02095cf4
     .ctor       start:0x020a1ba4 end:0x020a1ba8
-    .data       start:0x020a2588 end:0x020a2590
     .bss        start:0x020ab444 end:0x020ab474
 
 // provisional: file name and boundaries

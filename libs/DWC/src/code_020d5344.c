@@ -8,10 +8,10 @@ void func_ov027_020d1e70(void);
 s32 func_ov027_020d52f0(void);
 s32 func_ov027_020d1e48(void);
 s32 func_ov027_020d37dc(void);
-u32 func_ov027_020d14e8(u16 a0);
+u32 GetModeMaxEntry(u16 a0);
 
 s32 func_ov027_020d5344(u16 a0) {
-    if (func_ov027_020d14e8(a0) >= 5) {
+    if (GetModeMaxEntry(a0) >= 5) {
         return 0xc;
     }
     return func_ov027_020d37dc() == 0 ? 0xc : 0x26;

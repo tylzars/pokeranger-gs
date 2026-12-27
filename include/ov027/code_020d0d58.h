@@ -28,6 +28,6 @@ struct PlayerProfile *func_ov027_020d1484(s32 a0);
 #ifdef __cplusplus
 }
 #endif
-u32 func_ov027_020d14e8(u16 a0);
+u32 GetModeMaxEntry(u16 a0);
 void func_ov027_020d15ec(void);
 void func_ov027_020d1960(void);

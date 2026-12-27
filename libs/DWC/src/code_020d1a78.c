@@ -62,12 +62,10 @@ void func_ov027_020d1a78(u32 a0) {
             }
             break;
         case 1:
-            if (data_ov027_020eac94.mWork->mEndState == 1 &&
-                func_ov027_020d6744() != 0) {
+            if (data_ov027_020eac94.mWork->mEndState == 1 && func_ov027_020d6744() != 0) {
                 break;
             }
-            if (data_ov027_020eac94.mWork->mEndState == 2 &&
-                func_ov027_020d6744() != 0) {
+            if (data_ov027_020eac94.mWork->mEndState == 2 && func_ov027_020d6744() != 0) {
                 break;
             }
             return;
@@ -95,7 +93,7 @@ void func_ov027_020d1a78(u32 a0) {
                 data_ov027_020eac94.mTgid = WM_GetNextTgid();
             }
             func_ov027_020d1960();
-            v14 = func_ov027_020d14e8((u16) func_ov027_020d2cac());
+            v14 = GetModeMaxEntry((u16) func_ov027_020d2cac());
             func_ov027_020d64b4(0, data_ov027_020eac94.mTgid, v13, v14,
                                 func_ov027_020d1dd4((u16) func_ov027_020d2cac()),
                                 data_ov027_020eac94.mWork->mEntryFlag);

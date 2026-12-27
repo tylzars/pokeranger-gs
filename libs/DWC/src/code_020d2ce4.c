@@ -29,7 +29,7 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
     v1 = 0;
     data_ov027_020eaca8.mUpdated = v1;
     if (a0 != 0) {
-        v2 = func_ov027_020d14e8((u16) func_ov027_020d2cac()) + 1;
+        v2 = GetModeMaxEntry((u16) func_ov027_020d2cac()) + 1;
         if (data_ov027_020eaca8.mWork) {
             return 1;
         }
@@ -40,14 +40,10 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
         data_ov027_020eaca8.mWork->mRingSize = a1 + 0x40;
         data_ov027_020eaca8.mWork->mRelayState = v1;
         data_ov027_020eaca8.mWork->mUnk_67a = 0x1b;
-        data_ov027_020eaca8.mWork->mParentRecvRingData =
-            func_020010ec(data_ov027_020eaca8.mWork->mRingSize << 1, 4);
-        data_ov027_020eaca8.mWork->mCommandBuf =
-            func_020010ec(data_ov027_020eaca8.mWork->mRingSize, 4);
-        data_ov027_020eaca8.mWork->mRecvRingData =
-            func_020010ec(v2 * data_ov027_020eaca8.mWork->mRingSize, 4);
-        data_ov027_020eaca8.mWork->mRelayRingData =
-            func_020010ec(v2 * data_ov027_020eaca8.mWork->mRingSize, 4);
+        data_ov027_020eaca8.mWork->mParentRecvRingData = func_020010ec(data_ov027_020eaca8.mWork->mRingSize << 1, 4);
+        data_ov027_020eaca8.mWork->mCommandBuf = func_020010ec(data_ov027_020eaca8.mWork->mRingSize, 4);
+        data_ov027_020eaca8.mWork->mRecvRingData = func_020010ec(v2 * data_ov027_020eaca8.mWork->mRingSize, 4);
+        data_ov027_020eaca8.mWork->mRelayRingData = func_020010ec(v2 * data_ov027_020eaca8.mWork->mRingSize, 4);
         if (func_ov027_020d2cac() == 0xa) {
             v4 = data_ov027_020eaca8.mWork;
             func_ov027_020d261c(&v4->mSendQueue, 0x64, &v4->mSendRing);
@@ -71,8 +67,7 @@ s32 func_ov027_020d2ce8(s32 a0, s32 a1) {
     if (v1 == 0) {
         func_ov027_020d2f00();
     }
-    func_ov027_020d53b8(
-        &data_ov027_020eaca8.mWork->mRand);
+    func_ov027_020d53b8(&data_ov027_020eaca8.mWork->mRand);
     data_ov027_020eaca8.mWork->mUnk_683 = 0;
     return 1;
 }

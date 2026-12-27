@@ -12,7 +12,7 @@ s32 func_ov027_020d37dc(void);
 s32 func_ov027_020d1d88(void);
 s32 func_ov027_020d5eec(void);
 s32 func_ov027_020d5f50(void);
-u32 func_ov027_020d14e8(u16 a0);
+u32 GetModeMaxEntry(u16 a0);
 s32 func_ov027_020d0f30(s32 a0);
 s32 func_ov027_020d0ea0(s32 a0);
 void func_ov027_020d0e0c(s32 a0, s32 a1, s32 a2, void *a3);
@@ -118,7 +118,7 @@ void func_ov027_020d4f64(void) {
     if (v1->mUnk_687 != 0) {
         return;
     }
-    v2 = func_ov027_020d14e8((u16) func_ov027_020d2cac()) + 1;
+    v2 = GetModeMaxEntry((u16) func_ov027_020d2cac()) + 1;
     for (v3 = 0; v3 < v2; v3++) {
         func_ov027_020d2878(&data_ov027_020eaca8.mWork->mRecvRing[v3]);
         if (func_ov027_020d2818(&data_ov027_020eaca8.mWork->mRecvRing[v3]) > 0) {

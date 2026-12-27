@@ -1,12 +1,18 @@
 #include "types.h"
 
-u32 func_ov027_020d14e8(u16 a0);
+typedef struct ModeMaxEntries {
+    /* 00 */ u8 mUnk_00[26];
+} ModeMaxEntries;
 
-u32 func_ov027_020d14e8(u16 a0) {
-    u8 v1[26] = {1, 1, 1, 1, 3, 3, 3, 4, 3, 4, 7, 3, 7, 4, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 0, 0};
+u32 GetModeMaxEntry(u16 mode);
 
-    return v1[a0];
+// How many players a matchmaking mode takes, by mode; nothing reads the second row.
+const ModeMaxEntries gModeMaxEntries[2] = {{{1, 1, 1, 1, 3, 3, 3, 4, 3, 4, 7, 3, 7, 4, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1}},
+                                           {{1, 1, 1, 1, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}}};
+
+u32 GetModeMaxEntry(u16 mode) {
+    ModeMaxEntries maxEntries;
+
+    maxEntries = gModeMaxEntries[0];
+    return maxEntries.mUnk_00[mode];
 }
-
-// A second table of the kind above; nothing reads it.
-const u8 data_ov027_020e9fb0[26] = {1, 1, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0};

@@ -3,7 +3,9 @@
 
 // provisional: file name and boundaries
 src/itcm/code_01ff8000.cpp:
+    complete
     .text       start:0x01ff8000 end:0x01ff8134
+    .maindata   start:0x020a2588 end:0x020a25d0
 
 // provisional: file name and boundaries
 libs/itcm/src/interrupt_handler.s:

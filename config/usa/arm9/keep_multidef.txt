@@ -143,3 +143,6 @@ src/ov003/code_02113aec.o _ZN16CUpperScreenBaseD2Ev as _ZN16CUpperScreenOv03D2Ev
 src/ov003/code_02113aec.o _ZTI16CUpperScreenBase as _ZTI16CUpperScreenOv03
 src/ov003/code_02113aec.o _ZTS16CUpperScreenBase as _ZTS16CUpperScreenOv03
 src/ov003/code_02113aec.o _ZTV16CUpperScreenBase as _ZTV16CUpperScreenOv03
+# The listener's type record lies with the display list processor's, not with the first file that uses it.
+src/itcm/code_01ff8000.o _ZTI17IDrawableListener
+src/itcm/code_01ff8000.o _ZTS17IDrawableListener

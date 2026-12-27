@@ -9,7 +9,7 @@ s32 func_ov027_020d52f0(void);
 s32 func_ov027_020d503c(s32 a0);
 s32 func_ov027_020d536c(void);
 s32 func_ov027_020d5f50(void);
-u32 func_ov027_020d14e8(u16 a0);
+u32 GetModeMaxEntry(u16 a0);
 s32 func_ov027_020d5344(u16 a0);
 s32 func_ov027_020d2cac(void);
 void func_ov027_020d2014(void);
@@ -184,7 +184,7 @@ s32 func_ov027_020d3c00(s32 a0) {
 
     v1 = 0;
     v2 = func_ov027_020d5344(func_ov027_020d2cac());
-    v3 = func_ov027_020d14e8(func_ov027_020d2cac()) + 1;
+    v3 = GetModeMaxEntry(func_ov027_020d2cac()) + 1;
     for (v4 = 0; v4 < v3; v4++) {
         func_ov027_020d2878(&data_ov027_020eaca8.mWork->mRelayRing[v4]);
         if (func_ov027_020d503c((u16) v4) != 0) {
@@ -214,7 +214,7 @@ void func_ov027_020d3cf4(void) {
         return;
     }
     n = func_ov027_020d5344(func_ov027_020d2cac());
-    m = func_ov027_020d14e8(func_ov027_020d2cac()) + 1;
+    m = GetModeMaxEntry(func_ov027_020d2cac()) + 1;
     if (data_ov027_020ea9e0.mParentSendState != 2 && data_ov027_020ea9e0.mParentSendState != 0) {
         return;
     }
@@ -236,7 +236,8 @@ void func_ov027_020d3cf4(void) {
                 data_ov027_020eaca8.mWork->mUnansweredParentSendCount[i]++;
             }
         }
-        func_ov027_020d4070(0, data_ov027_020eaca8.mWork->mUnk_154[data_ov027_020eaca8.mWork->mParentSendBufIndex], 0xc0);
+        func_ov027_020d4070(0, data_ov027_020eaca8.mWork->mUnk_154[data_ov027_020eaca8.mWork->mParentSendBufIndex],
+                            0xc0);
         data_ov027_020eaca8.mWork->mParentSendBufIndex = 1 - data_ov027_020eaca8.mWork->mParentSendBufIndex;
     }
     for (i = 0; i < m; i++) {
@@ -277,9 +278,10 @@ void func_ov027_020d3f28(void) {
         }
     }
     if (func_ov027_020d37dc() == 0) {
-        func_ov027_020d4980(
-            (struct ParentPacket *) data_ov027_020eaca8.mWork->mUnk_154[data_ov027_020eaca8.mWork->mParentSendBufIndex]);
-        func_ov027_020d4980((struct ParentPacket *) data_ov027_020eaca8.mWork->mUnk_154[1 - data_ov027_020eaca8.mWork->mParentSendBufIndex]);
+        func_ov027_020d4980((struct ParentPacket *)
+                                data_ov027_020eaca8.mWork->mUnk_154[data_ov027_020eaca8.mWork->mParentSendBufIndex]);
+        func_ov027_020d4980((struct ParentPacket *) data_ov027_020eaca8.mWork
+                                ->mUnk_154[1 - data_ov027_020eaca8.mWork->mParentSendBufIndex]);
     }
     data_ov027_020ea9e0.mParentSendState = 0;
     func_ov027_020d3cf4();
@@ -311,7 +313,7 @@ void func_ov027_020d4070(s32 a0, u8 *a1, s32 a2) {
     v3->mAwaitingParentStart = 0;
     if (func_ov027_020d37dc() == 1) {
         v6 = func_ov027_020d5344(func_ov027_020d2cac());
-        v7 = func_ov027_020d14e8(func_ov027_020d2cac()) + 1;
+        v7 = GetModeMaxEntry(func_ov027_020d2cac()) + 1;
         for (v8 = 0; v8 < v7; v8++) {
             if (*a1 == 0xff) {
                 data_ov027_020eaca8.mWork->mConnectedBitmap &= ~(1 << v8);
@@ -369,7 +371,7 @@ void func_ov027_020d42ac(s32 a0, u8 *a1, s32 a2) {
     v2[a0] = 0;
     if (func_ov027_020d37dc() == 1) {
         v3 = func_ov027_020d5344(func_ov027_020d2cac());
-        func_ov027_020d14e8(func_ov027_020d2cac());
+        GetModeMaxEntry(func_ov027_020d2cac());
         if ((*a1 & 2) == 0) {
             func_ov027_020d26dc(&data_ov027_020eaca8.mWork->mRelayRing[a0], a1, v3, 0x65e);
         }
@@ -414,7 +416,7 @@ void func_ov027_020d443c(void) {
         return;
     }
     v3 = func_ov027_020d5344(func_ov027_020d2cac());
-    func_ov027_020d14e8(func_ov027_020d2cac());
+    GetModeMaxEntry(func_ov027_020d2cac());
     if (func_ov027_020d536c() != 0) {
         if (data_ov027_020ea9e0.mSendState == 2 || data_ov027_020ea9e0.mSendState == 0) {
             data_ov027_020ea9e0.mSendState++;
@@ -442,8 +444,7 @@ void func_ov027_020d443c(void) {
         u8 v4 = data_ov027_020ea9e0.mSendState;
         v6 = data_ov027_020eaca8.mWork;
         data_ov027_020ea9e0.mSendState = v4 + 1;
-        if (func_ov027_020d665c(v6->mSendBuf[v6->mSendBufIndex], (u16) v3, 0xe,
-                                (s32) func_ov027_020d43fc) == 0) {
+        if (func_ov027_020d665c(v6->mSendBuf[v6->mSendBufIndex], (u16) v3, 0xe, (s32) func_ov027_020d43fc) == 0) {
             data_ov027_020ea9e0.mSendState--;
             return;
         }

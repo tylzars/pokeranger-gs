@@ -8,7 +8,7 @@
 #include "code_020d5d4c.h"
 #include "code_020d4848.h"
 
-u32 func_ov027_020d14e8(u16 a0);
+u32 GetModeMaxEntry(u16 a0);
 
 #pragma push
 #pragma opt_propagation off
@@ -19,7 +19,7 @@ s32 func_ov027_020d4848(u8 *a0) {
     struct SessionCommGlobals *work;
 
     v2 = func_ov027_020d5344(func_ov027_020d2cac());
-    func_ov027_020d14e8(func_ov027_020d2cac());
+    GetModeMaxEntry(func_ov027_020d2cac());
     if (data_ov027_020eaca8.mWork->mSendSplit == 0) {
         *a0 = 0;
     } else {
