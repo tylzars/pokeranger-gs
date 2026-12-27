@@ -66,9 +66,9 @@ void CCaptureLoseState::Init(CCaptureContext *a1) {
 }
 
 void CCaptureLoseState::func_v1(CCaptureContext *a1, s32 a2) {
-    u8 b4[12];
+    Unkov003_020e1c74 b4;
 
-    func_ov003_020fada0(a1, a2, data_ov003_0211e234, (Unkov003_020e1c74 *) b4);
+    func_ov003_020fada0(a1, a2, data_ov003_0211e234, &b4);
 }
 
 s32 CCaptureLoseState::func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCaptureCommandManage *a3,

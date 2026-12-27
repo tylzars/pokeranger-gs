@@ -168,20 +168,11 @@ void CCommuCaptureContext::func_v12() {
     func_ov003_020fee4c(func_v20(), 0);
 }
 
-struct Unkov003_020f4954 {
-    /* 00 */ struct Unk020a1e78 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-};
-
 void CCommuCaptureContext::func_ov003_020fee4c(struct Unkov003_0211de30 *a1, s32 a2) {
     s32 v1;
     u32 v3;
-    struct Unkov003_020f4954 *v4;
-    struct Unkov003_020f4954 *v5;
+    CCapturePokemonState *v4;
+    CCapturePokemonState *v5;
 
     func_ov003_020d2320();
     data_ov003_0211e230->func_ov003_020e461c(a1->mUnk_00, a2, this);
@@ -191,7 +182,7 @@ void CCommuCaptureContext::func_ov003_020fee4c(struct Unkov003_0211de30 *a1, s32
     struct Unkov003_0211de30B *v2 = &a1->mUnk_20[0];
     v3 = 0;
     for (; v3 < a1->mUnk_1c; v3++) {
-        v5 = (struct Unkov003_020f4954 *) new CCommuCapturePokemonNormalState;
+        v5 = new CCommuCapturePokemonNormalState;
         func_ov003_020d37a4((s32) v2, v5);
         v2++;
     }
