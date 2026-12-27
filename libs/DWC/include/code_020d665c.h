@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 WhSendDataWrapper(void *data, s32 size, s32 port, s32 sendCallback);
+s32 WhSendDataWrapper(void *data, u16 size, s32 port, void *sendCallback);
 
 #ifdef __cplusplus
 }

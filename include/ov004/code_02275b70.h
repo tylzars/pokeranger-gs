@@ -14,14 +14,14 @@ extern "C" {
 
 s32 GetApType(void);
 s32 CopyApPostalCode(u8 *a0);
-s32 SetSpecifiedApWithPostalCode(s32 ssid, s32 wepKey, s32 wepMode, s32 postalCode, s32 apType);
+void SetSpecifiedApWithPostalCode(const u8 *ssid, const u8 *wepKey, s32 wepMode, const u8 *postalCode, s32 apType);
 s32 InitUsbApSearch(UsbApResult *a0, s32 a1);
 s32 UpdateUsbApSearch(void);
 s32 DWC_Free(s32 name, void *ptr, s32 size);
 s32 GetSslLowThreadPriority(void);
 
 void DWC_ConnectInetAsync(void);
-void ConnectSpecifiedApAsync(s32 ssid, s32 wepKey, s32 wepMode, s32 postalCode, s32 apType);
+void ConnectSpecifiedApAsync(const u8 *ssid, const u8 *wepKey, s32 wepMode, const u8 *postalCode, s32 apType);
 s32 DWC_CheckInet(void);
 void DWC_ProcessInet(void);
 s32 DWC_GetInetStatus(void);

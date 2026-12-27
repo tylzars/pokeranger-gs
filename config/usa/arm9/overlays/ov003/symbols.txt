@@ -1964,7 +1964,7 @@ gHighChargePulseScales kind:data(any) addr:0x02119688
 @6480 kind:data(any) addr:0x021196a4 local
 @6462 kind:data(any) addr:0x021196c4 local
 gPokeAssistData kind:data(any) addr:0x021196f4
-@6953 kind:data(any) addr:0x02119764 local
+@6954 kind:data(any) addr:0x02119764 local
 @6599 kind:data(byte[6]) addr:0x02119770 local
 @6049 kind:data(any) addr:0x02119778 local
 gSkyInitActorDataIds kind:data(any) addr:0x02119788
@@ -2211,17 +2211,17 @@ gCapturePokemonScriptFileIds kind:data(any) addr:0x0211be40
 gCapturePokemonExtraSkills kind:data(any) addr:0x0211c0b4
 _ZTV13CCaptureActor kind:data(any) addr:0x0211c140
 gCommuNoticeNameFormat kind:data(byte[5]) addr:0x0211c1b0
-__FUNCTION__$7482 kind:data(byte[5]) addr:0x0211c1b8 local
+__FUNCTION__$7483 kind:data(byte[5]) addr:0x0211c1b8 local
 _ZTI13CCaptureState kind:data(any) addr:0x0211c1c0 weak
 _ZTS13CCaptureState kind:data(any) addr:0x0211c1c8 weak
 _ZTS19CCaptureBeforeState kind:data(byte[22]) addr:0x0211c1d8 weak
 _ZTV13CCaptureState kind:data(any) addr:0x0211c1f0 weak
 _ZTI19CCaptureBeforeState kind:data(any) addr:0x0211c210 weak
 _ZTV19CCaptureBeforeState kind:data(any) addr:0x0211c238
-@7934 kind:data(byte[23]) addr:0x0211c2ac local
-@8050 kind:data(byte[11]) addr:0x0211c2c4 local
-@8051 kind:data(byte[2]) addr:0x0211c2d0 local
-@8052 kind:data(byte[3]) addr:0x0211c2d4 local
+@7935 kind:data(byte[23]) addr:0x0211c2ac local
+@8051 kind:data(byte[11]) addr:0x0211c2c4 local
+@8052 kind:data(byte[2]) addr:0x0211c2d0 local
+@8053 kind:data(byte[3]) addr:0x0211c2d4 local
 _ZTI19CCaptureNormalState kind:data(any) addr:0x0211c2d8 weak
 _ZTS19CCaptureNormalState kind:data(byte[22]) addr:0x0211c2e4 weak
 _ZTV19CCaptureNormalState kind:data(any) addr:0x0211c2fc
@@ -2248,11 +2248,11 @@ _ZTI23CCaptureAddBrowserState kind:data(any) addr:0x0211c4a0 weak
 _ZTS23CCaptureAddBrowserState kind:data(byte[26]) addr:0x0211c4ac weak
 _ZTV23CCaptureAddBrowserState kind:data(any) addr:0x0211c4c8
 @7258 kind:data(byte[27]) addr:0x0211c4e8 local
-__FUNCTION__$7328 kind:data(byte[9]) addr:0x0211c504 local
+__FUNCTION__$7329 kind:data(byte[9]) addr:0x0211c504 local
 _ZTI25CCaptureCheckReleaseState kind:data(any) addr:0x0211c510 weak
 _ZTS25CCaptureCheckReleaseState kind:data(any) addr:0x0211c51c weak
 _ZTV25CCaptureCheckReleaseState kind:data(any) addr:0x0211c538
-@7665 kind:data(byte[29]) addr:0x0211c558 local
+@7666 kind:data(byte[29]) addr:0x0211c558 local
 _ZTI22CCaptureIntrusionState kind:data(any) addr:0x0211c578 weak
 _ZTS22CCaptureIntrusionState kind:data(byte[25]) addr:0x0211c584 weak
 _ZTV22CCaptureIntrusionState kind:data(any) addr:0x0211c5a0
@@ -2484,7 +2484,7 @@ gCapturePokemonManageObject kind:bss addr:0x02122174
 gCapturePokemonPositions kind:bss(size=0x120) addr:0x02122194
 @6683 kind:bss addr:0x021222b4 local
 gCapturePokemonSkillManageObject kind:bss(size=0x1cc) addr:0x021222c0
-@7366 kind:bss addr:0x0212248c local
+@7367 kind:bss addr:0x0212248c local
 gCaptureBeforeState kind:bss(size=0x74) addr:0x02122498
 gCaptureNormalState kind:bss(size=0xc) addr:0x0212250c
 gCaptureWinState kind:bss(size=0xc) addr:0x02122518
@@ -2495,7 +2495,7 @@ gCaptureRewardState kind:bss(size=0x10) addr:0x02122544
 gCaptureResultState kind:bss(size=0x114) addr:0x02122560
 @7037 kind:bss addr:0x02122674 local
 gCaptureAddBrowserState kind:bss(size=0x120) addr:0x02122680
-@7307 kind:bss addr:0x021227a0 local
+@7308 kind:bss addr:0x021227a0 local
 gCaptureCheckReleaseState kind:bss(size=0x40) addr:0x021227ac
 gCaptureIntrusionState kind:bss(size=0x24) addr:0x021227ec
 gCaptureDataChangeState kind:bss(size=0xc) addr:0x02122810

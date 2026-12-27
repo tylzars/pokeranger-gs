@@ -8,7 +8,7 @@ s32 InitBeaconRadio(void) {
     s32 v1;
 
     SetBeaconState(3);
-    v1 = ((s32(*)()) InitializeWmWithFlags)(gBeaconDownloadControl.mBeaconDownload, ReceiveBeaconInitReply, 2, 0);
+    v1 = InitializeWmWithFlags(gBeaconDownloadControl.mBeaconDownload, ReceiveBeaconInitReply, 2, 0);
     if (v1 == 2) {
         return 1;
     }

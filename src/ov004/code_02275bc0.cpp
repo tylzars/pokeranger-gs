@@ -41,7 +41,7 @@ void DWC_ConnectInetAsync(void) {
     DWCi_SetError(9, 0xffff3be9);
 }
 
-void ConnectSpecifiedApAsync(s32 ssid, s32 wepKey, s32 wepMode, s32 postalCode, s32 apType) {
+void ConnectSpecifiedApAsync(const u8 *ssid, const u8 *wepKey, s32 wepMode, const u8 *postalCode, s32 apType) {
     DWCInetControl *control;
 
     DWC_ConnectInetAsync();
@@ -91,8 +91,8 @@ void DWC_ProcessInet(void) {
         case 2:
             ReleaseUsbApSearch();
             usbControl = gInetGlobals.mInetControl;
-            ConnectSpecifiedApAsync((s32) usbControl->mUsbAp.mSsid, (s32) usbControl->mUsbAp.mWepKey,
-                                    usbControl->mUsbAp.mWepMode, (s32) usbControl->mUsbAp.mPostalCode, 8);
+            ConnectSpecifiedApAsync(usbControl->mUsbAp.mSsid, usbControl->mUsbAp.mWepKey, usbControl->mUsbAp.mWepMode,
+                                    usbControl->mUsbAp.mPostalCode, 8);
             gInetGlobals.mInetControl->mUsbApSearchState = 0;
             return;
         case 3:

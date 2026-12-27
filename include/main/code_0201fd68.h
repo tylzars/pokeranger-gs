@@ -20,18 +20,11 @@ struct SignMarker {
     /* 8 */ u8 pad_08[0x8];
 };
 
-struct PrototypeEntryView {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u16 mPatternIndex;
-    /* a */ u8 pad_0a[0x2];
-    /* c */ s32 mEntryIndex;
-};
-
 struct RecognitionJob {
     /* 0000 */ BOOL mIsDone;
     /* 0004 */ StrokePointList mStroke;
     /* 0010 */ StrokePoint mStrokePoints[0x400];
-    /* 1010 */ PrototypeEntryView *mEntries[1];
+    /* 1010 */ struct PrototypeEntry *mEntries[1];
     /* 1014 */ s32 mScores[1];
     /* 1018 */ StrokePointList mInputStroke;
     /* 1024 */ StrokePoint mInputPoints[0x28];

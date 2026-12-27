@@ -157,7 +157,7 @@ void SignRecognizer::Init(s32 patternFileId, s32 nameFileId) {
     gSignThreadArg.mUnusedArg = 0;
     InitRecognition();
     for (s32 i = 0; i < mPrototypes.mEntryCount; i++) {
-        mPrototypes.mEntries[i].mUnused0c = i;
+        mPrototypes.mEntries[i].mEntryIndex = i;
     }
     InitPointList(&mStroke, mStrokePoints, 0x400);
     for (s32 j = 0; j < 2; j++) {

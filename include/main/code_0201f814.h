@@ -87,7 +87,7 @@ public:
     s32 GetScore();
     s32 GetStatus();
     void AddPointsToLine(StrokePointList *points, s32 offsetX, s32 offsetY);
-    s32 PickPattern(PrototypeEntryView **entries, s32 *scores);
+    s32 PickPattern(struct PrototypeEntry **entries, s32 *scores);
     void SetLineData(s32 index);
     void ShowStartMarker(BOOL isHeld);
     void InitRecognition();

@@ -165,14 +165,14 @@ s32 StartUsbApScanWireless(struct UsbApScanWork *a0, void (*a1)(), u16 a2, s32 a
     WORK->mState = 0;
     WORK->mCrcContext = 0;
     MATHi_CRC16InitTableRev(&WORK->mCrcTable, 0xa001);
-    v1 = InitializeWmWithFlags(WORK, (void (*)(...)) a1, a2, a3);
+    v1 = InitializeWmWithFlags(WORK, (WirelessMessageCallback) a1, a2, a3);
     if (v1 == 2) {
         v1 = 0;
     }
     return v1;
 }
 
-s32 EndUsbApScanWireless(s32 a0) {
+s32 EndUsbApScanWireless(void (*a0)()) {
     s32 v1;
 
     if (a0 == 0) {
@@ -180,7 +180,7 @@ s32 EndUsbApScanWireless(s32 a0) {
     }
     WORK->mState = 3;
     WORK = 0;
-    v1 = WM_End(a0);
+    v1 = WM_End((WirelessMessageCallback) a0);
     if (v1 == 2) {
         v1 = 0;
     }
@@ -208,14 +208,14 @@ s32 StartUsbApScan(void (*a0)()) {
     return v1;
 }
 
-s32 StopUsbApScan(s32 a0) {
+s32 StopUsbApScan(void (*a0)()) {
     s32 v1;
 
     if (a0 == 0) {
         return -1;
     }
     WORK->mState = 2;
-    v1 = WM_EndScan(a0);
+    v1 = WM_EndScan((WirelessMessageCallback) a0);
     if (v1 == 2) {
         v1 = 0;
     }
@@ -323,7 +323,7 @@ s32 UpdateUsbApSearch(void) {
             break;
         case 5:
             gUsbApSearchGlobals.mState = 6;
-            if (((s32(*)()) StopUsbApScan)(UsbApScanStopCallback) != 0) {
+            if (StopUsbApScan(UsbApScanStopCallback) != 0) {
                 gUsbApSearchGlobals.mState = 0xa;
             }
             break;
@@ -346,7 +346,7 @@ s32 UpdateUsbApSearch(void) {
                 }
             }
             gUsbApSearchGlobals.mState = 8;
-            if (((s32(*)()) EndUsbApScanWireless)(UsbApEndCallback) != 0) {
+            if (EndUsbApScanWireless(UsbApEndCallback) != 0) {
                 gUsbApSearchGlobals.mState = 0xb;
             }
             break;
@@ -368,7 +368,7 @@ s32 UpdateUsbApSearch(void) {
             break;
         case 0xa:
             gUsbApSearchGlobals.mState = 8;
-            if (((s32(*)()) EndUsbApScanWireless)(UsbApErrorEndCallback) != 0) {
+            if (EndUsbApScanWireless(UsbApErrorEndCallback) != 0) {
                 gUsbApSearchGlobals.mState = 0xb;
             }
             break;

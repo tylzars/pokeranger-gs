@@ -181,11 +181,11 @@ gCurrentSignMemoContext kind:bss addr:0x020d5e20
 gSignMemoContextObject kind:bss(size=0xa0) addr:0x020d5e30
 gSignMemoParamTable kind:bss addr:0x020d5ed0
 @5586 kind:bss(size=0xc) addr:0x020d5ed4 local
-@7854 kind:bss addr:0x020d5ee0 local
+@7855 kind:bss addr:0x020d5ee0 local
 gSignMemoListState kind:bss(size=0x1b208) addr:0x020d5eec
-@6423 kind:bss addr:0x020f10f4 local
+@6424 kind:bss addr:0x020f10f4 local
 gSignMemoNewState kind:bss(size=0xc90) addr:0x020f1100
-@5757 kind:bss addr:0x020f1d90 local
+@5758 kind:bss addr:0x020f1d90 local
 gSignMemoOverwriteState kind:bss(size=0x18d0) addr:0x020f1d9c
-@5730 kind:bss addr:0x020f366c local
+@5731 kind:bss addr:0x020f366c local
 gSignMemoRegisterState kind:bss(size=0xc90) addr:0x020f3678

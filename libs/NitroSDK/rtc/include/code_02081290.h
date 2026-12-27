@@ -37,10 +37,9 @@ struct PrototypeList {
 struct PrototypeEntry {
     /* 00 */ s32 mEnabled;
     /* 04 */ s32 mKind;
-// mUnused08 and mUnused0c: the prototype list code of src/main writes them; nothing reads them
-    /* 08 */ u16 mUnused08;
+    /* 08 */ u16 mPatternIndex;
     /* 0a */ s16 mCorrection;
-    /* 0c */ s32 mUnused0c;
+    /* 0c */ s32 mEntryIndex;
     /* 10 */ s32 mPointIndex;
     /* 14 */ u16 mPointCount;
     /* 16 */ u16 mStrokeCount;
@@ -58,10 +57,11 @@ void InitPatternRecognition(void);
 void GetPrototypeStrokePoints(struct StrokePointList *a0, struct PrototypeList *a1, struct PrototypeEntry *a2);
 BOOL CopyStrokePointList(struct StrokePointList *a0, struct StrokePointList *a1);
 s32 GetPrototypeSetBufferSize(struct PrototypeList *a0, s32 a1, s32 a2, s32 a3);
-s32 InitPrototypePatternSet(struct PrototypePatternSet *a0, void *a1, struct PrototypeList *a2, s32 a3, s32 a4);
+s32 InitPrototypePatternSet(struct PrototypePatternSet *a0, void *a1, struct PrototypeList *a2, s32 a3, s32 a4,
+                            s32 unused);
 s32 GetInputPatternBufferSize(s32 a0, s32 a1);
 s32 InitInputPattern(struct InputPattern *a0, void *a1, struct StrokePointList *a2, s32 a3, s32 a4,
-                  struct InputPatternParam *a5);
+                     struct InputPatternParam *a5);
 void GetInputPatternStrokes(struct StrokePointList *a0, struct InputPattern *a1);
 void CountPrototypeListSizes(s32 *a0, s32 *a1, s32 *a2, s32 *a3, s32 *a4, struct PrototypeList *a5, s32 a6, s32 a7);
 s32 CalcPrototypeSetBufferSize(s32 a0, s32 a1, s32 a2);

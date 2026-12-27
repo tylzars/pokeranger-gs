@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 s32 DWCi_AC_GetError(void);
-void SetAcHoldApType(s32 apType);
+void SetAcHoldApType(u8 apType);
 
 #ifdef __cplusplus
 }

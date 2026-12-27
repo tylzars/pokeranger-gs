@@ -14,7 +14,7 @@ void OS_InitLock(void) {
     }
     v1 = TRUE;
     lockp->mLockFlag = 0;
-    ((void (*)()) OS_LockByWord)(0x7e, lockp, 0);
+    OS_LockByWord(0x7e, lockp, 0);
     while (lockp->mExtension != 0) {
         WaitByLoop(0x400);
     }
@@ -24,5 +24,5 @@ void OS_InitLock(void) {
     reg_MI_EXMEMCNT |= 0x800;
     reg_MI_EXMEMCNT |= 0x80;
     OS_UnlockByWord(0x7e, lockp, 0);
-    ((void (*)()) OS_LockByWord)(0x7f, lockp, 0);
+    OS_LockByWord(0x7f, lockp, 0);
 }

@@ -2226,7 +2226,7 @@ sModulus kind:data(any) addr:0x022b1610 local
 @21 kind:data(byte[37]) addr:0x022b1710 local
 @22 kind:data(any) addr:0x022b1738 local
 @23 kind:data(any) addr:0x022b175c local
-@819 kind:data(byte[5]) addr:0x022b177c local
+@822 kind:data(byte[5]) addr:0x022b177c local
 @448 kind:data(byte[1]) addr:0x022b1784 local
 @794 kind:data(byte[18]) addr:0x022b1788 local
 @795 kind:data(any) addr:0x022b179c local

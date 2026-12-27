@@ -12,9 +12,9 @@ s32 DWCi_AC_GetError(void) {
     return gAutoConnectMemoryBlocks.mHold->mError;
 }
 
-void SetAcHoldApType(s32 apType) {
+void SetAcHoldApType(u8 apType) {
     s32 v6;
-    s32 v1;
+    u8 v1;
     s32 v2;
     s32 v3;
     s32 v5;
@@ -22,7 +22,7 @@ void SetAcHoldApType(s32 apType) {
 
     v1 = gAutoConnectMemoryBlocks.mHold->mSpecifiedApType;
     if (v1 == 0) {
-        v1 = ((s32(*)()) DWCi_ConvConnectAPType)(apType);
+        v1 = DWCi_ConvConnectAPType(apType);
     }
     gAutoConnectMemoryBlocks.mHold->mApType = v1;
     v2 = WCM_GetApEssid(0);

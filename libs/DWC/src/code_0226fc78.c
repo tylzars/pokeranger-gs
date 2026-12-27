@@ -177,20 +177,20 @@ s32 DWCi_Auth_Start(s32 getWiFiInfoFromFlash) {
     v1 = gAuthGlobals.mAuth;
     gAuthHttpParam.mAlloc = (void *(*) (char *, s32)) v1->mCreateParams.mAlloc;
     gAuthHttpParam.mFree = (void (*)(char *, void *, s32)) v1->mCreateParams.mFree;
-    if (((s32(*)()) DWC_Http_Create)(v1->mHttp, &gAuthHttpParam) != 0) {
+    if (DWC_Http_Create(v1->mHttp, &gAuthHttpParam) != 0) {
         return 4;
     }
     if (getWiFiInfoFromFlash == 1) {
-        ((s32(*)()) DWCi_BM_GetWiFiInfo)(&gAuthGlobals.mWiFiInfo);
+        DWCi_BM_GetWiFiInfo(&gAuthGlobals.mWiFiInfo);
     }
     v2 = gAuthGlobals.mAuth;
     gAuthGlobals.mAuth->mError =
-        ((s32(*)()) DWCi_Auth_Prepare_FirstPost)(v2->mHttp, &v2->mCreateParams.mGsbrcd, &v2->mCreateParams.mIngamesn);
+        DWCi_Auth_Prepare_FirstPost(v2->mHttp, &v2->mCreateParams.mGsbrcd, &v2->mCreateParams.mIngamesn);
     v3 = gAuthGlobals.mAuth;
     if (v3->mError != 0) {
         return 4;
     }
-    if (((s32(*)()) DWC_Http_FinishHeader)(v3->mHttp) != 0) {
+    if (DWC_Http_FinishHeader(v3->mHttp) != 0) {
         return 4;
     }
     DWC_Http_StartThread(gAuthGlobals.mAuth->mHttp, OS_GetThreadPriority(OSi_ThreadInfo.mCurrentThread) - 1);

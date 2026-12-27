@@ -43,8 +43,8 @@ void WCMi_CpsifSendNullPacket(void) {
     work = ((WCMWork * (*) ()) WCMi_GetSystemWork)();
     if (work != NULL && work->mPhase == WIFI_LINK_PHASE_CONNECTED && work->mResetting != 1) {
         if (WcmCpsifTryLockMutexInIRQ(&gWcmCpsifWork.mSendMutex) != 0) {
-            if (WM_SetDCFData((void (*)(struct WirelessMessage *)) WcmCpsifKACallback, work->mBssDesc.mBssid, work->mSendBuf,
-                              0) != 2) {
+            if (WM_SetDCFData((void (*)(struct WirelessMessage *)) WcmCpsifKACallback, work->mBssDesc.mBssid,
+                              work->mSendBuf, 0) != 2) {
                 WcmCpsifUnlockMutexInIRQ(&gWcmCpsifWork.mSendMutex);
             }
         }
@@ -114,9 +114,9 @@ s32 SendDcfDataParts(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         OS_RestoreInterrupts(v1);
         return -4;
     }
-    ((void (*)(s32, void *, s32)) MI_CpuCopy8)(a1, v2->mSendBuf, a2);
+    MI_CpuCopy8(a1, v2->mSendBuf, a2);
     if (a4 > 0) {
-        ((void (*)(s32, void *, s32)) MI_CpuCopy8)(a3, v2->mSendBuf + a2, a4);
+        MI_CpuCopy8(a3, v2->mSendBuf + a2, a4);
     }
     v4 = a2 + a4;
     v3 = WM_SetDCFData(WcmCpsifWmCallback, a0, v2->mSendBuf, (u16) v4);

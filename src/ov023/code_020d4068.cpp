@@ -85,15 +85,6 @@ CActor *CWaterShotObjectManage::FindFreeShot(s32 type) {
     return NULL;
 }
 
-struct WaterShotRequest {
-    s32 mOffsetX;
-    s32 mOffsetY;
-    s32 mGoalX;
-    s32 mGoalY;
-    s32 mMoveFrameCount;
-    s32 mParamsIndex;
-};
-// The third argument is a struct passed by value: symbols.txt still has the u8* mangling.
 static inline Vec2 Add41e0(const Vec2 &left, const Vec2 &right) {
     Vec2 sum;
     sum.mX = left.mX + right.mX;
@@ -108,7 +99,8 @@ static inline void Place41e0(CWaterShotObject *shot, Vec2 position) {
     shot->SetPosition(&position);
 }
 
-s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterShotRequest request) {
+s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, Vec2 offset, Vec2 goal, s32 frames,
+                  s32 paramsIndex) {
     struct WaterShotParams *params;
     CWaterLaser *laser;
     s32 unusedIndex;
@@ -130,7 +122,7 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterS
     u8 unusedBuffer[16];
     u8 unusedStack[64];
 
-    params = manage->GetShotParams(request.mParamsIndex);
+    params = manage->GetShotParams(paramsIndex);
     if (params) {
         if (params->mKind == WATER_SHOT_KIND_LASER) {
             laser = (CWaterLaser *) manage->FindFreeShot(WATER_SHOT_TYPE_LASER);
@@ -138,7 +130,7 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterS
                 laser->mHitCircle.mRadius = params->mHitRadius;
                 laser->mSpeed = params->mSpeed;
                 laser->mDamage = params->mDamage;
-                StartWaterLaser(laser, shooter, params, *(Vec2 *) &request);
+                StartWaterLaser(laser, shooter, params, offset);
                 return (u16) laser->mObjectId;
             }
         } else {
@@ -154,11 +146,11 @@ s32 FireWaterShot(CWaterShotObjectManage *manage, CActor *shooter, struct WaterS
                 shot->mHitRadius = params->mHitRadius;
                 shot->mSpeedY = params->mSpeed;
                 shot->mDamage = params->mDamage;
-                Vec2 position = Add41e0(*shooter->GetPosition(), *(Vec2 *) &request);
+                Vec2 position = Add41e0(*shooter->GetPosition(), offset);
                 Place41e0(shot, position);
-                SetSpeed41e0(shot, *(Vec2 *) &request.mGoalX);
+                SetSpeed41e0(shot, goal);
                 shot->mState = WATER_SHOT_STATE_GOAL_MOVE;
-                shot->mMoveFrameCount = request.mMoveFrameCount;
+                shot->mMoveFrameCount = frames;
                 scale = params->mScale;
                 shot->SetDrawScaleTwin(scale, scale);
                 shot->SetDrawRotation(0);

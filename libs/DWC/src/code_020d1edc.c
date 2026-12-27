@@ -19,7 +19,7 @@ void CreateShareWork(s32 a0) {
     MI_CpuFill8(v1, 0, 0x3d0);
     gShareWork->mUnused20 = 0x32;
     gShareWork->mContext = a0;
-    ((s32(*)()) SeedRandomFromClock)(&gShareWork->mRand);
+    SeedRandomFromClock(&gShareWork->mRand);
 }
 
 struct PlayerExchangeWork *gShareWork;

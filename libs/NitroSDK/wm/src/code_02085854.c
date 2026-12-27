@@ -7,7 +7,7 @@ s32 WM_Initialize(void *workBuffer, WirelessMessageCallback callback, u16 dmaNo)
     return SendWmInitializeRequest(workBuffer, (s32(*)(...)) callback, dmaNo, 0);
 }
 
-s32 InitializeWmWithFlags(void *a0, void (*a1)(...), u16 a2, s32 a3) {
+s32 InitializeWmWithFlags(void *a0, WirelessMessageCallback a1, u16 a2, s32 a3) {
     s32 v1;
 
     v1 = 1;

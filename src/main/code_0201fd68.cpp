@@ -211,7 +211,7 @@ void SignRecognizer::Update() {
     }
     if (mJobCount > 0 && mJobs[mReadJobIndex].mIsDone == TRUE) {
         StrokePointList prototypeStroke;
-        PrototypeEntryView **entries;
+        PrototypeEntry **entries;
         s32 *scores;
         s32 width;
         s32 height;
@@ -477,7 +477,7 @@ void SignRecognizer::AddPointsToLine(StrokePointList *points, s32 offsetX, s32 o
     } while (i < points->mCount);
 }
 
-s32 SignRecognizer::PickPattern(PrototypeEntryView **entries, s32 *scores) {
+s32 SignRecognizer::PickPattern(PrototypeEntry **entries, s32 *scores) {
     s32 i;
 
     if (*entries) {
@@ -521,7 +521,7 @@ void SignRecognizer::ShowStartMarker(BOOL isHeld) {
 void SignRecognizer::InitRecognition() {
     InitPatternRecognition();
     mPatternSetBuffer = gHeaps.Alloc(GetPrototypeSetBufferSize(&mPrototypes, -1, 0, 0), 4);
-    if (((s32(*)(...)) InitPrototypePatternSet)(&mPatternSet, mPatternSetBuffer, &mPrototypes, -1, 0, 0) == 0) {
+    if (InitPrototypePatternSet(&mPatternSet, mPatternSetBuffer, &mPrototypes, -1, 0, 0) == 0) {
         OS_Terminate();
     }
     mInputPatternBuffer = gHeaps.Alloc(GetInputPatternBufferSize(0x28, 0x14), 4);
@@ -569,8 +569,8 @@ void SignRecognizer::RecognitionLoop(s32 unused) {
             break;
         }
         if (InitInputPattern(&mInputPattern, mInputPatternBuffer, &job->mStroke, 0x28, 0x14, &param) != 0) {
-            ((s32(*)(...)) RecognizeStrokePattern)(job->mEntries, job->mScores, 1, mWorkBuffer, &mInputPattern,
-                                                   &mPatternSet, -1, 0);
+            RecognizeStrokePattern(job->mEntries, job->mScores, 1, mWorkBuffer, &mInputPattern.mData, &mPatternSet, -1,
+                                   0);
             GetInputPatternStrokes(&strokes, &mInputPattern);
             CopyStrokePointList(&strokes, &job->mInputStroke);
         } else {
@@ -685,9 +685,9 @@ s32 SignRecognizer::LoadPatterns(s32 fileId) {
     for (k = 0; k < mPrototypes.mEntryCount; k++) {
         mPrototypeEntries[k].mEnabled = 1;
         mPrototypeEntries[k].mKind = 1;
-        mPrototypeEntries[k].mUnused08 = k;
+        mPrototypeEntries[k].mPatternIndex = k;
         mPrototypeEntries[k].mCorrection = 0;
-        mPrototypeEntries[k].mUnused0c = 0;
+        mPrototypeEntries[k].mEntryIndex = 0;
         mPrototypeEntries[k].mPointIndex = pointStarts[k];
         mPrototypeEntries[k].mPointCount = pointCounts[k];
         mPrototypeEntries[k].mStrokeCount = 1;

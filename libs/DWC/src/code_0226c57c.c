@@ -24,17 +24,17 @@ BOOL DWC_AC_Destroy(void) {
 void *DWCi_AC_GetMemPtr(u32 name);
 void SetSpecifiedAp(const u8 *a0, const u8 *a1, s32 a2);
 
-s32 SetSpecifiedApWithPostalCode(s32 ssid, s32 wepKey, s32 wepMode, s32 postalCode, s32 apType) {
+void SetSpecifiedApWithPostalCode(const u8 *ssid, const u8 *wepKey, s32 wepMode, const u8 *postalCode, s32 apType) {
     ACHOLD *v1;
 
     v1 = DWCi_AC_GetMemPtr(AC_MEM_HOLD);
     if (postalCode != 0) {
-        MI_CpuCopy8((void *) postalCode, v1->mPostalCode, 0xa);
+        MI_CpuCopy8(postalCode, v1->mPostalCode, 0xa);
     } else {
         MI_CpuFill8(v1->mPostalCode, 0, 0xa);
     }
     v1->mSpecifiedApType = apType;
-    return ((s32(*)()) SetSpecifiedAp)(ssid, wepKey, wepMode);
+    SetSpecifiedAp(ssid, wepKey, wepMode);
 }
 
 void SetSpecifiedAp(const u8 *a0, const u8 *a1, s32 a2) {

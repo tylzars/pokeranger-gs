@@ -15,7 +15,7 @@ s32 AllocFromArenaHi(s32 a0, s32 a1, s32 a2) {
     v3 = v1 & ~(a2 - 1);
     v3 -= a1;
     v3 &= ~(a2 - 1);
-    if (v3 < ((u32(*)()) OS_GetArenaLo)(a0)) {
+    if (v3 < (u32) OS_GetArenaLo(a0)) {
         return 0;
     }
     OS_SetArenaHi(a0, v3);

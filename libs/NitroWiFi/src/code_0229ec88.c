@@ -105,7 +105,7 @@ s32 SOCLi_AllocWriteBuffer(SOCLSocket *socket, s32 maxSize, s32 lowestSize, u32 
     }
     v2 = OS_DisableInterrupts();
     for (;;) {
-        v1 = ((s32(*)(SOCLSocket *)) SOCLi_GetWriteBufferFreeSize)(socket);
+        v1 = SOCLi_GetWriteBufferFreeSize(socket);
         if (v1 >= lowestSize) {
             if (v1 >= maxSize) {
                 v1 = maxSize;
@@ -229,7 +229,7 @@ s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet) {
         }
         v4 = v2->mCps.mSendBuffer.mStart + v3;
         if (v2->mFlagMode == 0 || v2->mFlagMode == 4) {
-            v6 = ((s32(*)(s32)) RoundSendSizeToMss)(v2->mCps.mSendBuffer.mSize - v3);
+            v6 = RoundSendSizeToMss(v2->mCps.mSendBuffer.mSize - v3);
         } else {
             v6 = v2->mCps.mSendBuffer.mSize - v3;
         }
@@ -243,7 +243,7 @@ s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet) {
                 if (SOCLi_WriteCallBack_inline(v2) != 0) {
                     v2->mStatusFlags &= ~0xe;
                     v2->mStatusFlags |= 0x80;
-                    ((void (*)(void)) CPS_TcpClose)();
+                    CPS_TcpClose();
                 }
                 v5 = -76;
                 break;
@@ -254,7 +254,7 @@ s32 SOCLi_WriteCallBack(SOCLiCommandPacket *packet) {
         v5 = -76;
     }
     v8->mBufferOut = v1->mWriteBufferAfter;
-    ((void (*)(OSThreadQueue *)) OS_WakeupThread)((OSThreadQueue *) &v8->mBufferWaitingHead);
+    OS_WakeupThread((OSThreadQueue *) &v8->mBufferWaitingHead);
     return v5;
 }
 

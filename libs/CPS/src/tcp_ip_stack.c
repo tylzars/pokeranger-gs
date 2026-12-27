@@ -314,7 +314,8 @@ BOOL is_multicast(u32 address) {
 s32 is_broadcast();
 
 s32 ip_isme(s32 address) {
-    return CPSMyIp == 0 || address == CPSMyIp || address == 0x7f000001 || is_broadcast(address) != 0 || is_multicast(address) != 0;
+    return CPSMyIp == 0 || address == CPSMyIp || address == 0x7f000001 || is_broadcast(address) != 0 ||
+           is_multicast(address) != 0;
 }
 
 BOOL maccmp(const u16 *first, const u16 *second) {
@@ -341,7 +342,8 @@ void send_packet(s32 a0, s32 headerLength, s32 body, s32 bodyLength) {
     gSendFailed = SendDcfDataParts(a0, a0 + 6, headerLength - 6, body, bodyLength) < 0;
 }
 
-void put_in_buffer(const void *sourceAddress, const void *destAddress, u8 *firstBuffer, u32 firstSize, void *secondBuffer, u32 secondSize) {
+void put_in_buffer(const void *sourceAddress, const void *destAddress, u8 *firstBuffer, u32 firstSize,
+                   void *secondBuffer, u32 secondSize) {
     u32 length;
     u32 newPutPos;
     u16 blockLength;
@@ -360,8 +362,8 @@ void put_in_buffer(const void *sourceAddress, const void *destAddress, u8 *first
     if (length < 8 || length > 0x5e4) {
         return;
     }
-    if (firstBuffer[0] != gIpv4LlcSnapHeader[0] || firstBuffer[1] != gIpv4LlcSnapHeader[1] || firstBuffer[2] != gIpv4LlcSnapHeader[2] ||
-        firstBuffer[6] != 8) {
+    if (firstBuffer[0] != gIpv4LlcSnapHeader[0] || firstBuffer[1] != gIpv4LlcSnapHeader[1] ||
+        firstBuffer[2] != gIpv4LlcSnapHeader[2] || firstBuffer[6] != 8) {
         return;
     }
     if (firstBuffer[7] != 0 && firstBuffer[7] != 6) {
@@ -610,7 +612,8 @@ void send_ether(u8 *header, u32 headerLength, void *body, u32 bodyLength, u32 ad
 
 void reg_arpcache(u8 *mac, u32 address, u32 allowNewEntry);
 
-void put_in_buffer(const void *sourceAddress, const void *destAddress, u8 *firstBuffer, u32 firstSize, void *secondBuffer, u32 secondSize);
+void put_in_buffer(const void *sourceAddress, const void *destAddress, u8 *firstBuffer, u32 firstSize,
+                   void *secondBuffer, u32 secondSize);
 
 void send_ip_frag(void *header, s32 headerLength, void *body, s32 bodyLength, u32 addressTo, s32 offset) {
     IpHeader *ipHeader = header;
@@ -877,7 +880,7 @@ void dispatch_arp(struct ArpPacket *packet, u32 length) {
         return;
     }
     senderAddress = ((u16) ((packet->mSenderAddressHigh >> 8) | (packet->mSenderAddressHigh << 8)) << 16) |
-         (u16) ((packet->mSenderAddressLow >> 8) | (packet->mSenderAddressLow << 8));
+                    (u16) ((packet->mSenderAddressLow >> 8) | (packet->mSenderAddressLow << 8));
     ownAddress = CPSMyIp;
     if (senderAddress == ownAddress) {
         fromUs = 1;
@@ -885,7 +888,7 @@ void dispatch_arp(struct ArpPacket *packet, u32 length) {
         fromUs = 0;
     }
     if (ownAddress == (((u16) ((packet->mTargetAddressHigh >> 8) | (packet->mTargetAddressHigh << 8)) << 16) |
-               (u16) ((packet->mTargetAddressLow >> 8) | (packet->mTargetAddressLow << 8)))) {
+                       (u16) ((packet->mTargetAddressLow >> 8) | (packet->mTargetAddressLow << 8)))) {
         toUs = 1;
     } else {
         toUs = 0;
@@ -1641,7 +1644,7 @@ void tcpip(void) {
                     dispatch_ip(&frame->mIp, length - 0xe);
                     break;
                 case FRAME_TYPE_ARP:
-                    ((s32(*)()) dispatch_arp)(&frame->mArp, length - 0xe);
+                    dispatch_arp(&frame->mArp, length - 0xe);
                     break;
             }
         }
@@ -2627,7 +2630,7 @@ s32 dhcp_request_server(u32 *sleep, s32 mode) {
 
 u8 *dhcp_setcommon();
 
-s32 dhcp_release_server(void) {
+void dhcp_release_server(void) {
     void *v1;
     u8 *v2;
 
@@ -2638,7 +2641,7 @@ s32 dhcp_release_server(void) {
     v2 = dhcp_setcommon(v1, 7, 0);
     *v2 = 0xff;
     CPS_SocWrite(v1, pad_mem(0, 0x12c, v2 + 1, v2 + 1 - (s32) v1) - (s32) v1);
-    return ((s32(*)()) CPS_SocRelease)();
+    CPS_SocRelease();
 }
 
 u8 *dns_skipname(u8 *name) {
@@ -2817,7 +2820,7 @@ s32 rawip(u8 *name, u32 *address) {
     return TRUE;
 }
 
-s32 resolve_sub(const u8 *name, s32 dnsServer, s32 queryId) {
+s32 resolve_sub(const u8 *name, s32 dnsServer, u16 queryId) {
     s32 v1;
 
     if (dnsServer == 0) {
@@ -2826,7 +2829,7 @@ s32 resolve_sub(const u8 *name, s32 dnsServer, s32 queryId) {
     CPS_SocUse();
     CPS_SocDatagramMode();
     CPS_SocBind(0, 0x35, dnsServer);
-    v1 = ((s32(*)()) resolve_common)(name, 1, queryId, 0, 0);
+    v1 = resolve_common(name, 1, queryId, 0, 0);
     CPS_SocRelease();
     return v1;
 }

@@ -234,7 +234,7 @@ s32 FireWaterEnemyShotSyscall(FireWaterEnemyShotSyscallArgs *args) {
             pointOffset.mY = point->mY << 4;
         }
         goal.mY += pointOffset.mY;
-        return ((s32(*)(...)) FireWaterShot)(shots, enemy, pointOffset, goal, frames, paramsIndex);
+        return FireWaterShot(shots, enemy, pointOffset, goal, frames, paramsIndex);
     }
     return -1;
 }

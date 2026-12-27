@@ -156,7 +156,6 @@ void send_ether(u8 *header, u32 headerLength, void *body, u32 bodyLength, u32 ad
 }
 #endif
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -252,7 +251,6 @@ void tcp_send_finack(void *socket, u16 urgent);
 #ifdef __cplusplus
 }
 #endif
-
 
 #ifdef __cplusplus
 extern "C" {
@@ -424,7 +422,6 @@ void CPS_SetUdpCallback(ConnectionReceiveFn callback);
 }
 #endif
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -549,7 +546,7 @@ BOOL dhcp_discover_server(void);
 extern "C" {
 #endif
 
-s32 dhcp_release_server(void);
+void dhcp_release_server(void);
 
 #ifdef __cplusplus
 }
@@ -590,7 +587,7 @@ s32 rawip(u8 *name, u32 *address);
 extern "C" {
 #endif
 
-s32 resolve_sub(const u8 *name, s32 dnsServer, s32 queryId);
+s32 resolve_sub(const u8 *name, s32 dnsServer, u16 queryId);
 
 #ifdef __cplusplus
 }

@@ -143,8 +143,7 @@ void UpdateChildSend(void) {
         if (GetSessionMode() >= 0x13) {
             return;
         }
-        if ((WhGetSysState() != 4 || IsAidConnected(GetOwnAid()) == 0) &&
-            IsAlone() == 0) {
+        if ((WhGetSysState() != 4 || IsAidConnected(GetOwnAid()) == 0) && IsAlone() == 0) {
             return;
         }
         gSendStates.mSendState = 0;
@@ -224,7 +223,7 @@ void SendParentData(void) {
     }
     if (WhGetSysState() == 4 && !IsAlone()) {
         if (WhSendDataWrapper(gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex],
-                                (s32) 0xc0, (s32) 0xe, (s32) ParentSendDoneCallback) == 0) {
+                              (s32) 0xc0, (s32) 0xe, ParentSendDoneCallback) == 0) {
             gSendStates.mParentSendState--;
         }
     }
@@ -236,8 +235,7 @@ void SendParentData(void) {
                 gTransferState.mWork->mUnansweredParentSendCount[i]++;
             }
         }
-        ReceiveParentData(0, gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex],
-                            0xc0);
+        ReceiveParentData(0, gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex], 0xc0);
         gTransferState.mWork->mParentSendBufIndex = 1 - gTransferState.mWork->mParentSendBufIndex;
     }
     for (i = 0; i < m; i++) {
@@ -278,10 +276,10 @@ void UpdateParentSend(void) {
         }
     }
     if (GetRelayState() == 0) {
+        BuildParentPacket(
+            (struct ParentPacket *) gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex]);
         BuildParentPacket((struct ParentPacket *)
-                                gTransferState.mWork->mParentSendBuf[gTransferState.mWork->mParentSendBufIndex]);
-        BuildParentPacket((struct ParentPacket *) gTransferState.mWork
-                                ->mParentSendBuf[1 - gTransferState.mWork->mParentSendBufIndex]);
+                              gTransferState.mWork->mParentSendBuf[1 - gTransferState.mWork->mParentSendBufIndex]);
     }
     gSendStates.mParentSendState = 0;
     SendParentData();
@@ -444,7 +442,7 @@ void SendChildData(void) {
         u8 sendState = gSendStates.mSendState;
         v6 = gTransferState.mWork;
         gSendStates.mSendState = sendState + 1;
-        if (WhSendDataWrapper(v6->mSendBuf[v6->mSendBufIndex], (u16) dataSize, 0xe, (s32) ChildSendDoneCallback) == 0) {
+        if (WhSendDataWrapper(v6->mSendBuf[v6->mSendBufIndex], dataSize, 0xe, ChildSendDoneCallback) == 0) {
             gSendStates.mSendState--;
             return;
         }

@@ -4,8 +4,8 @@
 
 s32 FX_Atan2Idx();
 
-s32 RecognizeStrokePattern(struct PrototypeEntry **a0, s32 *a1, s32 a2, s32 a3, struct PatternData *a4,
-                  struct PrototypePatternSet *a5, s32 a6) {
+s32 RecognizeStrokePattern(struct PrototypeEntry **a0, s32 *a1, s32 a2, void *a3, struct PatternData *a4,
+                           struct PrototypePatternSet *a5, s32 a6, s32 unused) {
     struct PrototypeEntry *v8;
     s32 v10;
     s32 v16;
@@ -208,7 +208,8 @@ static inline s32 ResampleStrokesByDistance_inline2(s32 v) {
     return v;
 }
 
-s32 ResampleStrokesByDistance(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
+s32 ResampleStrokesByDistance(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5,
+                              struct StrokePoint *a6) {
     s32 n;
     s32 penUps;
     s32 i;
@@ -278,7 +279,8 @@ static inline s32 ResampleStrokesByAngle_inline(struct StrokePoint *a0, s32 a1, 
     return (a0->mX - a1 >= 0 ? a0->mX - a1 : -(a0->mX - a1)) + (a0->mY - a2 >= 0 ? a0->mY - a2 : -(a0->mY - a2));
 }
 
-s32 ResampleStrokesByAngle(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5, struct StrokePoint *a6) {
+s32 ResampleStrokesByAngle(u16 *a0, s32 *a1, s32 a2, s32 a3, struct StrokePointList *a4, s32 a5,
+                           struct StrokePoint *a6) {
     s32 n;
     s32 i;
     s32 count;

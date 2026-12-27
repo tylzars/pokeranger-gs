@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 OS_TryLockCartridge(s32 lockID);
+s32 OS_TryLockCartridge(u16 lockID);
 #ifdef __cplusplus
 }
 #endif

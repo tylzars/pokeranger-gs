@@ -56,14 +56,15 @@ s32 GetPrototypeSetBufferSize(struct PrototypeList *a0, s32 a1, s32 a2, s32 a3) 
 s32 SetPrototypeSetArrays();
 s32 SetupPrototypePatterns();
 
-s32 InitPrototypePatternSet(struct PrototypePatternSet *a0, void *a1, struct PrototypeList *a2, s32 a3, s32 a4) {
+s32 InitPrototypePatternSet(struct PrototypePatternSet *a0, void *a1, struct PrototypeList *a2, s32 a3, s32 a4,
+                            s32 unused) {
     s32 *v1;
     s32 v2;
     struct PrototypePatternSetArrays sp10;
 
     v1 = &a0->mMaxStrokeCount;
-    ((s32(*)()) CountPrototypeListSizes)(&a0->mPointCount, &a0->mStrokeCount, &a0->mPatternCount, &a0->mMaxPointCount, v1, a2, a3,
-                               a4);
+    CountPrototypeListSizes(&a0->mPointCount, &a0->mStrokeCount, &a0->mPatternCount, &a0->mMaxPointCount, v1, a2, a3,
+                            a4);
     v2 = SetPrototypeSetArrays(&sp10, a1, a0->mPointCount, a0->mStrokeCount, a0->mPatternCount);
     a0->mPatterns = sp10.mPatterns;
     a0->mLineSegmentLengths = sp10.mLineSegmentLengths;
@@ -86,7 +87,7 @@ s32 GetInputPatternBufferSize(s32 a0, s32 a1) {
 }
 
 s32 InitInputPattern(struct InputPattern *a0, void *a1, struct StrokePointList *a2, s32 a3, s32 a4,
-                  struct InputPatternParam *a5) {
+                     struct InputPatternParam *a5) {
     s32 v1;
     struct InputPatternArrays b4;
 
