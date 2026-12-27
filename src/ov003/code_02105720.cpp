@@ -63,27 +63,27 @@
 #include "ov003/code_021198c8.h"
 
 u8 data_ov003_0211cd98[5] = "init";
-u8 data_ov003_0211cda0[5] = "main";
+char data_ov003_0211cda0[5] = "main";
 
 void Unkov003_0210566c::func_ov003_02105720() {
     mUnk_30.func_02065940(mUnk_54, 0x80);
     mUnk_30.RunNamedFunction(mUnk_00.func_02021700(), data_ov003_0211cd98, 0);
-    func_ov003_0210576c((s8 *) data_ov003_0211cda0);
+    func_ov003_0210576c(data_ov003_0211cda0);
 }
 
-void Unkov003_0210566c::func_ov003_0210576c(s8 *a1) {
+void Unkov003_0210566c::func_ov003_0210576c(const char *a1) {
     mUnk_30.Reset();
     mUnk_30.StartNamedFunction(mUnk_00.func_02021700(), a1);
 }
 
-void Unkov003_0210566c::func_ov003_0210579c(s8 *a1) {
+void Unkov003_0210566c::func_ov003_0210579c(const char *a1) {
     if (mUnk_30.RunNamedFunction(mUnk_18.func_02021700(), a1, 0) != -1) {
         return;
     }
     mUnk_30.RunNamedFunction(mUnk_00.func_02021700(), a1, 0);
 }
 
-void Unkov003_0210566c::func_ov003_021057f0(s8 *a1) {
+void Unkov003_0210566c::func_ov003_021057f0(const char *a1) {
     if (mUnk_30.StartNamedFunction(mUnk_18.func_02021700(), a1) != 0) {
         return;
     }

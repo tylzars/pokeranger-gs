@@ -88,7 +88,7 @@ void CSkyEventFlightState::Proc(CSkyContext *a1, s32 a2) {
             state->mUnk_10 = 1;
         case 1:
             if (ctx->mUnk_18.mUnk_2ac <= 0) {
-                ctx->mUnk_1fd0.func_ov003_0210576c((s8 *) "gameover");
+                ctx->mUnk_1fd0.func_ov003_0210576c("gameover");
                 state->mUnk_10 = 2;
             }
             break;

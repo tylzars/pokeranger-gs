@@ -72,9 +72,9 @@ struct Unkov003_0210566c : public TScriptPlayerData<0x80> {
     void func_ov003_021056ac(s32 a1);
     void func_ov003_02105708();
     void func_ov003_02105720();
-    void func_ov003_0210576c(s8 *a1);
-    void func_ov003_0210579c(s8 *a1);
-    void func_ov003_021057f0(s8 *a1);
+    void func_ov003_0210576c(const char *a1);
+    void func_ov003_0210579c(const char *a1);
+    void func_ov003_021057f0(const char *a1);
     s32 func_ov003_02105838();
 };
 

@@ -548,7 +548,7 @@ void CSkyContext::InitBase(s32 a1) {
         mUnk_1fd0.func_ov003_021056ac(data_020bd508.mUnk_00 + 0x533);
         mUnk_1fd0.func_ov003_02105720();
         if (data_020bd508.mUnk_0c == 1) {
-            mUnk_1fd0.func_ov003_0210576c((s8 *) "start");
+            mUnk_1fd0.func_ov003_0210576c("start");
         }
         mUnk_e54->func_ov003_0210f150();
         mUnk_df4.func_v2();
