@@ -118,7 +118,7 @@ void StartLinkReceive(void *buffer) {
     transfer->mPacketType = 0xfe;
 }
 
-s32 IsLinkSendDone(void) {
+BOOL IsLinkSendDone(void) {
     switch (GetWirelessRole()) {
         case LINK_ROLE_CHILD:
         case LINK_ROLE_PARENT:
@@ -135,7 +135,7 @@ s32 IsLinkSendDone(void) {
     return FALSE;
 }
 
-s32 IsLinkReceiveDone(void) {
+BOOL IsLinkReceiveDone(void) {
     switch (GetWirelessRole()) {
         case LINK_ROLE_CHILD:
         case LINK_ROLE_PARENT:
@@ -152,7 +152,7 @@ s32 IsLinkReceiveDone(void) {
     return FALSE;
 }
 
-s32 IsLinkConnected(void) {
+BOOL IsLinkConnected(void) {
     struct LinkMember *member;
     s32 i;
     s32 macTail;
@@ -177,6 +177,6 @@ s32 IsLinkConnected(void) {
     return IsWirelessConnected();
 }
 
-s32 HasMemberWithNotice(void) {
+BOOL HasMemberWithNotice(void) {
     return CountMembersWithNoticeByRole() != 0;
 }

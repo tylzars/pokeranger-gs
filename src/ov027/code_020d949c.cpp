@@ -326,7 +326,7 @@ void EndLinkCallback(WirelessMessage *message) {
     OS_Terminate();
 }
 
-s32 SetLinkIndicationCallback(void) {
+BOOL SetLinkIndicationCallback(void) {
     if (WM_SetIndCallback(LinkIndicationCallback) == 0) {
         return TRUE;
     }

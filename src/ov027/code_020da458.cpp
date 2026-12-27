@@ -37,7 +37,7 @@ void EndWirelessLink(void) {
     }
 }
 
-s32 IsLinkEnded(void) {
+BOOL IsLinkEnded(void) {
     return GetWirelessLink()->mEnded;
 }
 
@@ -119,7 +119,7 @@ struct WirelessLink *SetOwnAid(s32 aid) {
     return link;
 }
 
-s32 IsWirelessConnected(void) {
+BOOL IsWirelessConnected(void) {
     return GetWirelessLink()->mConnected;
 }
 

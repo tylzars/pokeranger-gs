@@ -18,7 +18,7 @@ struct WirelessLink;
 extern "C" s32 GetCRC16(s32 a0, u8 *a1, s32 a2);
 
 void EndWirelessLink(void);
-s32 IsLinkEnded(void);
+BOOL IsLinkEnded(void);
 struct WirelessLink *GetWirelessLink(void);
 u32 GetWirelessState(void);
 WirelessLink *SetWirelessState(s32 state);

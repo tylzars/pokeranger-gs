@@ -119,8 +119,8 @@ extern "C" {
 
 s32 ResetLinkOnError(void);
 s32 ReadMacAddressTail(u8 *macAddress);
-s32 ResetLinkIfEndRequested(void);
+BOOL ResetLinkIfEndRequested(void);
 struct LinkMember *DisconnectLinkMember(s32 aid);
 s32 TakeNextLinkChannel(void);
-s32 InitLinkChannelSearch(void);
+BOOL InitLinkChannelSearch(void);
 s32 InitLinkScanParam(void);

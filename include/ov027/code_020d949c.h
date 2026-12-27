@@ -75,7 +75,7 @@ void PowerOnLinkCallback(struct WirelessMessage *message);
 void PowerOffLinkCallback(struct WirelessMessage *message);
 void ResetLinkCallback(struct WirelessMessage *message);
 void EndLinkCallback(struct WirelessMessage *message);
-s32 SetLinkIndicationCallback(void);
+BOOL SetLinkIndicationCallback(void);
 void EnableLink(void);
 void SendLinkData(void *data, u32 size, u16 destBitmap);
 s32 GetLinkSendBufferSize(void);

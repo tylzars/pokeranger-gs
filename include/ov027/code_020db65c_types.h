@@ -259,8 +259,8 @@ public:
     RangerNetBanner();
     ~RangerNetBanner();
     void Update();
-    s32 IsStopAnimDone();
-    s32 IsBannerDone();
+    BOOL IsStopAnimDone();
+    BOOL IsBannerDone();
     void StartScroll();
     void RequestStop();
     void StopScroll();
@@ -271,8 +271,8 @@ public:
     void Draw();
     void SetFlags(s32 a1);
     void ClearFlags(s32 a1);
-    s32 HasFlag(s32 a1);
-    s32 HasAnyFlag();
+    BOOL HasFlag(s32 a1);
+    BOOL HasAnyFlag();
     void Release();
     void Init(CRangerNetScene *a1, class MenuManager *a2);
 
@@ -315,7 +315,7 @@ public:
     void Show(s32 a, s32 b);
     void Hide();
     void Init(CRangerNetScene *a1, class MenuManager *a2, class MessageFiles *a3);
-    s32 IsShown();
+    BOOL IsShown();
     s32 func_ov027_020e28a4(s32 a1);
 
     /* 00 */ s32 mState;
@@ -541,8 +541,8 @@ public:
     CRangerNetScene();
     void RequestReset();
     void SetUsesBlackFade(s32 a1);
-    s32 IsSlotUnlocked(s32 a);
-    s32 HasUnsentResult(s32 a);
+    BOOL IsSlotUnlocked(s32 a);
+    BOOL HasUnsentResult(s32 a);
     s32 GetResultVariant();
     void ListSlotsOnPage(s32 *a, s32 b);
     s32 CountListedSlots();
@@ -574,18 +574,18 @@ public:
     virtual void func_v23();
     virtual void func_v24();
     virtual s32 func_v26();
-    s32 HasAnySlotData();
-    s32 HasAnyListedSlotData();
-    s32 HasAnyUnlistedSlotData();
-    s32 HasSlotData(s32 a1);
-    s32 AreAllSlotsDone();
-    s32 AreAllListedSlotsDone();
-    s32 AreAllUnlistedSlotsDone();
-    s32 IsSlotDone(s32 a1);
-    s32 HasAnyResult();
-    s32 HasResultOfKind(s32 a1);
-    s32 HasAnyUnsentResult();
-    s32 IsBroadcastFound();
+    BOOL HasAnySlotData();
+    BOOL HasAnyListedSlotData();
+    BOOL HasAnyUnlistedSlotData();
+    BOOL HasSlotData(s32 a1);
+    BOOL AreAllSlotsDone();
+    BOOL AreAllListedSlotsDone();
+    BOOL AreAllUnlistedSlotsDone();
+    BOOL IsSlotDone(s32 a1);
+    BOOL HasAnyResult();
+    BOOL HasResultOfKind(s32 a1);
+    BOOL HasAnyUnsentResult();
+    BOOL IsBroadcastFound();
     void ShowPromptCursor(s32 a1);
     void HidePromptCursor();
     void StartResultSave();

@@ -45,7 +45,7 @@ s32 TakeNextLinkChannel(void) {
     return 0;
 }
 
-s32 InitLinkChannelSearch(void) {
+BOOL InitLinkChannelSearch(void) {
     struct LinkParentWork *work;
     s32 mask;
 
@@ -60,7 +60,6 @@ s32 InitLinkChannelSearch(void) {
     work->mBestChannel = 0;
     return TRUE;
 }
-
 
 s32 SetLinkBeaconAndTgid(void) {
     ParentParameter *param;
@@ -386,7 +385,7 @@ static inline struct MacAddressHead AddFoundParent_inline2(u8 *macAddress) {
     return head;
 }
 
-s32 AddFoundParent(WirelessMessage *message, LinkBssDesc *bssDesc) {
+BOOL AddFoundParent(WirelessMessage *message, LinkBssDesc *bssDesc) {
     struct LinkChildWork *work;
     struct Unkov027_020d9030A tail;
     struct MacAddressHead head;
@@ -421,7 +420,7 @@ void ScanNextLinkChannel(void) {
     ResetLinkOnError();
 }
 
-s32 ProcessLinkScanResult(WirelessMessage *message) {
+BOOL ProcessLinkScanResult(WirelessMessage *message) {
     struct LinkBssDesc *bssDesc;
     struct LinkChildWork *work;
     s32 found;

@@ -110,32 +110,32 @@ void CRangerNetScene::ReleaseResource() {
     SetPowerManageMode(POWER_MANAGE_SLEEP);
 }
 
-s32 CRangerNetScene::HasAnySlotData() {
+BOOL CRangerNetScene::HasAnySlotData() {
     if (HasAnyListedSlotData() != FALSE || HasAnyUnlistedSlotData() != FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 CRangerNetScene::HasAnyListedSlotData() {
+BOOL CRangerNetScene::HasAnyListedSlotData() {
     if (HasSlotData(0) != FALSE || HasSlotData(1) != FALSE || HasSlotData(2) != FALSE || HasSlotData(6) != FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 CRangerNetScene::HasAnyUnlistedSlotData() {
+BOOL CRangerNetScene::HasAnyUnlistedSlotData() {
     if (HasSlotData(3) != FALSE || HasSlotData(4) != FALSE || HasSlotData(5) != FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 CRangerNetScene::HasSlotData(s32 slot) {
+BOOL CRangerNetScene::HasSlotData(s32 slot) {
     return mSlotStates[slot] == RANGER_NET_SLOT_HAS_DATA;
 }
 
-s32 CRangerNetScene::IsSlotUnlocked(s32 slot) {
+BOOL CRangerNetScene::IsSlotUnlocked(s32 slot) {
     s32 saveByte;
 
     saveByte = gSaveData.GetSaveValue_inline()->mUnk_18c4;
@@ -148,35 +148,35 @@ s32 CRangerNetScene::IsSlotUnlocked(s32 slot) {
     return FALSE;
 }
 
-s32 CRangerNetScene::AreAllSlotsDone() {
+BOOL CRangerNetScene::AreAllSlotsDone() {
     if (AreAllListedSlotsDone() != FALSE && AreAllUnlistedSlotsDone() != FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 CRangerNetScene::AreAllListedSlotsDone() {
+BOOL CRangerNetScene::AreAllListedSlotsDone() {
     if (IsSlotDone(0) != FALSE && IsSlotDone(1) != FALSE && IsSlotDone(2) != FALSE && IsSlotDone(6) != FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 CRangerNetScene::AreAllUnlistedSlotsDone() {
+BOOL CRangerNetScene::AreAllUnlistedSlotsDone() {
     if (IsSlotDone(3) != FALSE && IsSlotDone(4) != FALSE && IsSlotDone(5) != FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 CRangerNetScene::IsSlotDone(s32 slot) {
+BOOL CRangerNetScene::IsSlotDone(s32 slot) {
     if (gRangerNetMissionFlags.IsCompleted(slot) != FALSE || HasSlotData(slot) == FALSE) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 CRangerNetScene::HasAnyResult() {
+BOOL CRangerNetScene::HasAnyResult() {
     if (HasResultOfKind(0) != FALSE || HasResultOfKind(1) != FALSE || HasResultOfKind(2) != FALSE ||
         HasResultOfKind(3) != FALSE) {
         return TRUE;
@@ -184,7 +184,7 @@ s32 CRangerNetScene::HasAnyResult() {
     return FALSE;
 }
 
-s32 CRangerNetScene::HasResultOfKind(s32 kind) {
+BOOL CRangerNetScene::HasResultOfKind(s32 kind) {
     struct RangerNetMissionFlags *flags;
 
     flags = &gRangerNetMissionFlags;
@@ -198,7 +198,7 @@ s32 CRangerNetScene::HasResultOfKind(s32 kind) {
     return flags->HasResult(kind);
 }
 
-s32 CRangerNetScene::HasAnyUnsentResult() {
+BOOL CRangerNetScene::HasAnyUnsentResult() {
     if (HasUnsentResult(0) != FALSE || HasUnsentResult(1) != FALSE || HasUnsentResult(2) != FALSE ||
         HasUnsentResult(3) != FALSE) {
         return TRUE;
@@ -206,7 +206,7 @@ s32 CRangerNetScene::HasAnyUnsentResult() {
     return FALSE;
 }
 
-s32 CRangerNetScene::HasUnsentResult(s32 kind) {
+BOOL CRangerNetScene::HasUnsentResult(s32 kind) {
     struct RangerNetMissionFlags *flags;
     s32 isSent;
 
@@ -1392,7 +1392,7 @@ void CRangerNetScene::RunAction(s32 action) {
     }
 }
 
-s32 CRangerNetScene::IsBroadcastFound() {
+BOOL CRangerNetScene::IsBroadcastFound() {
     return mIsBroadcastFound;
 }
 
@@ -2698,7 +2698,7 @@ void RangerNetBanner::RequestStop() {
     SetFlags(RANGER_NET_BANNER_STOP_REQUESTED);
 }
 
-s32 RangerNetBanner::IsStopAnimDone() {
+BOOL RangerNetBanner::IsStopAnimDone() {
     return mScrollActor->mAnimPlayer.mCommandPos == NULL;
 }
 
@@ -2751,7 +2751,7 @@ void RangerNetBanner::StartBannerDown(s32 kind) {
     mScaleFrames = 0;
 }
 
-s32 RangerNetBanner::IsBannerDone() {
+BOOL RangerNetBanner::IsBannerDone() {
     return HasFlag(RANGER_NET_BANNER_BUSY_FLAGS) == FALSE;
 }
 
@@ -2772,11 +2772,11 @@ void RangerNetBanner::ClearFlags(s32 flags) {
     mFlags = mFlags & ~flags;
 }
 
-s32 RangerNetBanner::HasFlag(s32 flags) {
+BOOL RangerNetBanner::HasFlag(s32 flags) {
     return (mFlags & flags) != 0;
 }
 
-s32 RangerNetBanner::HasAnyFlag() {
+BOOL RangerNetBanner::HasAnyFlag() {
     return mFlags != 0;
 }
 
@@ -2895,7 +2895,7 @@ void RangerNetPrompt::Hide() {
     mScene->HidePromptCursor();
 }
 
-s32 RangerNetPrompt::IsShown() {
+BOOL RangerNetPrompt::IsShown() {
     return mState != 3;
 }
 

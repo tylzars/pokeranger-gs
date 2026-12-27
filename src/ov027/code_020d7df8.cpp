@@ -510,7 +510,7 @@ s32 ReadMacAddressHead(u8 *macAddress) {
     return head;
 }
 
-s32 ResetLinkIfEndRequested(void) {
+BOOL ResetLinkIfEndRequested(void) {
     struct WirelessLink *link;
 
     if (DWCi_GetConnectionAID() == LINK_STATE_ENDED) {

@@ -15,7 +15,7 @@ extern "C" {
 s32 GetWirelessRole(void);
 struct WirelessLink *SetWirelessRole(s32 role);
 struct WirelessLink *SetOwnAid(s32 aid);
-s32 IsWirelessConnected(void);
+BOOL IsWirelessConnected(void);
 void SetWirelessConnected(s32 isConnected);
 struct WirelessLink *SetWirelessWasDisconnected(s32 wasDisconnected);
 void SetWirelessFinished(s32 isFinished);
