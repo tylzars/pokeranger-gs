@@ -180,12 +180,12 @@ s32 CFieldUpper::UpdateUpper(s32 elapsedFrames) {
 }
 
 void CFieldUpper::Draw() {
-    CUpperScreenBase *v1;
+    CUpperScreenBase *screen;
 
-    if (mSwitchState == FIELD_UPPER_SWITCH_LOAD || !((v1 = mScreen))) {
+    if (mSwitchState == FIELD_UPPER_SWITCH_LOAD || !((screen = mScreen))) {
         return;
     }
-    v1->DrawScreen();
+    screen->DrawScreen();
 }
 
 void CFieldUpper::func_v7() {
