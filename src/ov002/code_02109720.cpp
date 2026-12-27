@@ -286,7 +286,7 @@ void CFieldUpperLobby::ReadMultiPlayData() {
 
     pokemonId = gSaveData.GetMultiPartnerPokemonId();
     pokemonRow = gPokeParamTable.GetEntry(pokemonId);
-    v4 = pokemonRow->mUnk_40;
+    v4 = pokemonRow->mImageIndex;
     if (v4 == 0xffff) {
         v4 = 0;
     }

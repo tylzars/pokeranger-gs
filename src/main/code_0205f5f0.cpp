@@ -27,7 +27,7 @@ MultiPlayLevelTable gMultiPlayLevelTable;
 void MultiPlayLevelTable::NopMultiPlayLevelTable() {}
 
 void MultiPlayLevelTable::Unload() {
-    mUnk_00.Unload();
+    mFile.Unload();
 }
 
 void MultiPlayLevelTable::Load(s32 fileId) {
@@ -35,7 +35,7 @@ void MultiPlayLevelTable::Load(s32 fileId) {
 }
 
 struct MultiPlayLevelRow *MultiPlayLevelTable::GetEntry(s32 level) {
-    return (struct MultiPlayLevelRow *) mUnk_00.GetRow(level);
+    return (struct MultiPlayLevelRow *) mFile.GetRow(level);
 }
 
 s32 MultiPlayLevelTable::GetGaugeMax(s32 level) {

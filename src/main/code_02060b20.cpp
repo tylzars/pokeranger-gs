@@ -47,14 +47,14 @@ void PokemonDetail::ReadPokemonData() {
 
     pokemonRow = gPokeParamTable.GetEntry(mPokemonId);
     mBrowserNumber = pokemonRow->mBrowserNumber;
-    imageIndex = pokemonRow->mUnk_40;
+    imageIndex = pokemonRow->mImageIndex;
     if (imageIndex == 0xffff) {
         imageIndex = 0;
     }
     mImageIndex = imageIndex;
-    mUnk_20 = pokemonRow->mFieldMoveKind;
+    mFieldMoveKind = pokemonRow->mFieldMoveKind;
     mButtonAnim = pokemonRow->mFieldMoveLevel;
-    mUnk_2c = pokemonRow->mAssistRateIndex;
+    mAssistRateIndex = pokemonRow->mAssistRateIndex;
     if ((u16) gSaveData.GetSceneArg(1) == 0xff00) {
         mBrowserState = gSaveData.GetSceneArg(2);
         gSaveData.SetSceneArg(1, -1);
@@ -64,7 +64,7 @@ void PokemonDetail::ReadPokemonData() {
     } else {
         mBrowserState = *(u8 *) gSaveData.GetBrowserEntry(pokemonRow->mBrowserNumber);
     }
-    mUnk_28 = pokemonRow->mAssistKind;
+    mAssistKind = pokemonRow->mAssistKind;
 }
 
 void PokemonDetail::InitTextBoxes() {
@@ -92,13 +92,13 @@ void PokemonDetail::PrintPokemonText() {
 
     messages = &gMessageFiles;
     if (mBrowserState > 1) {
-        mMenuManager->PrintLabelText(1, 1, messages->GetMessage(0x1000109, mUnk_2c + 1), 0x26, 1, 1, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 1, messages->GetMessage(0x1000109, mAssistRateIndex + 1), 0x26, 1, 1, 1, FALSE);
     }
     if (mBrowserState > 2) {
-        mMenuManager->PrintLabelText(1, 3, messages->GetMessage(0x1000106, mUnk_28 + 1), 0x26, 1, 1, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 3, messages->GetMessage(0x1000106, mAssistKind + 1), 0x26, 1, 1, 1, FALSE);
     }
     if (mBrowserState > 2) {
-        mMenuManager->PrintLabelText(1, 5, messages->GetMessage(0x1000108, mUnk_20 + 1), 0x26, 1, 1, 1, FALSE);
+        mMenuManager->PrintLabelText(1, 5, messages->GetMessage(0x1000108, mFieldMoveKind + 1), 0x26, 1, 1, 1, FALSE);
     }
     if (mBrowserState > 0) {
         mMenuManager->PrintLabelText(1, 6, messages->GetMessage(0x100010c, mBrowserNumber), 0x22, 2, 1, 1, TRUE);

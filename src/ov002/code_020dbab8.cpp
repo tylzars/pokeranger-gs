@@ -391,7 +391,7 @@ void CFieldTargetClearState::StartTargetClear(s32 needsSeveral) {
         skillState->mUnk_14 = 0;
         pokemon = mPokemon[i];
         if (pokemon) {
-            skillState->mArrivalLimit = pokemon->mPokeParam->mUnk_55 / 0xa;
+            skillState->mArrivalLimit = pokemon->mPokeParam->mArrivalSpotDigits / 0xa;
         }
         i++;
         if (skillState->mArrivalLimit == 0) {
@@ -1155,7 +1155,7 @@ void CFieldTargetClearState::StartPokemonMove(s32 index, s32 unused) {
     }
 
     Vec2 goal;
-    if ((u8) (pokemon->mPokeParam->mUnk_55 % 10) != 0 && work->mSpots[spot].mHasSecondPos != FALSE) {
+    if ((u8) (pokemon->mPokeParam->mArrivalSpotDigits % 10) != 0 && work->mSpots[spot].mHasSecondPos != FALSE) {
         goal.mX = work->mSpots[spot].mSecondMovePos.mX;
         goal.mY = work->mSpots[spot].mSecondMovePos.mY;
     } else {
@@ -1299,7 +1299,7 @@ void CFieldTargetClearState::UpdateSkillStates() {
             if (anim != 0 && eventActor->HasAnim(anim)) {
                 SetPokemonAnim(i, anim);
                 if (skillState->mStep == 1 && eventActor->mAnimPlayer.mLoops == FALSE) {
-                    skillState->mHoldTimer = pokemon->mPokeParam->mUnk_54;
+                    skillState->mHoldTimer = pokemon->mPokeParam->mSkillHoldFrameCount;
                 }
             } else {
                 isFinished = TRUE;

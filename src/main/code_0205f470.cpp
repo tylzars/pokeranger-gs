@@ -24,7 +24,7 @@
 BrowserNameOrderTable gBrowserNameOrderTable;
 
 void BrowserNameOrderTable::Unload() {
-    mUnk_00.Unload();
+    mFile.Unload();
 }
 
 void BrowserNameOrderTable::Load(s32 fileId) {
@@ -32,5 +32,5 @@ void BrowserNameOrderTable::Load(s32 fileId) {
 }
 
 struct BrowserNameOrderRow *BrowserNameOrderTable::GetEntry(s32 index) {
-    return (struct BrowserNameOrderRow *) mUnk_00.GetRow(index);
+    return (struct BrowserNameOrderRow *) mFile.GetRow(index);
 }

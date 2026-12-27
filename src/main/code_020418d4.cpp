@@ -12,31 +12,31 @@ void InitCaptureData(struct CaptureData *data) {
     data->mPlayerCount = 1;
     data->mOwnAid = i;
     data->mSetup.mSeqKind = i;
-    data->mSetup.mUnk_02 = 0xffff;
-    data->mSetup.mUnk_04 = i;
+    data->mSetup.mCaptureBgIndex = 0xffff;
+    data->mSetup.mWeather = i;
     data->mSetup.mFlags = i;
-    data->mSetup.mUnk_0c = 1;
+    data->mSetup.mUsesPartner = TRUE;
     data->mSetup.mTutorialIndex = i;
     data->mSetup.mMessageIndex = 1;
     data->mOutcome.mResult = i;
-    data->mSetup.mUnk_08 = SCENE_ID_FIELD;
+    data->mSetup.mReturnSceneId = SCENE_ID_FIELD;
     for (; i < 4; i++) {
         data->mPlayers[i].mLevel = 1;
         data->mPlayers[i].mLevelPoints = 1;
-        data->mPlayers[i].mUnk_04 = 0xa;
+        data->mPlayers[i].mPower = 0xa;
         data->mPlayers[i].mGaugeValue = 0xa;
         data->mPlayers[i].mGaugeMax = 0xa;
         data->mPlayers[i].mPartyCount = 0;
-        data->mPlayers[i].mUnk_19 = 0;
+        data->mPlayers[i].mPichuSkillCount = 0;
         data->mPlayers[i].mUnk_1a = 0;
-        data->mPlayers[i].mUnk_1b = 0xff;
-        data->mPlayers[i].mUnk_1c = 0xff;
-        data->mPlayers[i].mUnk_1d = 0;
+        data->mPlayers[i].mMultiPartnerIndex = 0xff;
+        data->mPlayers[i].mSignPartnerIndex = 0xff;
+        data->mPlayers[i].mHasFullSignScore = 0;
         data->mPlayers[i].mSecondGaugeValue = 0;
         data->mPlayers[i].mSecondGaugeMax = 0xf;
-        data->mPlayers[i].mUnk_06 = 0x1c0;
+        data->mPlayers[i].mLineLength = 0x1c0;
         for (s32 j = 0; j < 7; j++) {
-            data->mPlayers[i].mUnk_11[j] = 0;
+            data->mPlayers[i].mCustomUpgradeLevels[j] = 0;
         }
     }
 }
@@ -49,7 +49,7 @@ void CaptureData::AddPokemon(s32 pokemonId, s32 flagIndex, s32 value, u16 extraV
     index = mPokemonCount;
     entries = mPokemon;
     mPokemonCount = index + 1;
-    entries[index].mUnk_00 = flagIndex;
+    entries[index].mObjectId = flagIndex;
     entry = &entries[index];
     entry->mPokemonId = pokemonId;
     entry->mGuardState = value;

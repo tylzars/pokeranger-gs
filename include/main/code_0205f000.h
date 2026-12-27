@@ -27,7 +27,7 @@ struct PokeParam {
     /* 1a */ u8 mSecondBehavior;
     /* 1b */ u8 mThirdBehavior;
     /* 1c */ s32 mAttackSpeed;
-    /* 20 */ u16 mUnk_20;
+    /* 20 */ u16 mOtherSightRange;
     /* 22 */ u8 mHitRadius;
     /* 23 */ s8 mStartAnim;
     /* 24 */ s8 mMainAnim;
@@ -46,7 +46,7 @@ struct PokeParam {
     /* 3c */ u16 mIconNumber;
     /* 3e */ u8 mAssistRateIndex;
     /* 3f */ u8 mFieldActorKind;
-    /* 40 */ u16 mUnk_40;
+    /* 40 */ u16 mImageIndex;
     /* 42 */ u16 mSkillId;
     /* 44 */ u16 mAttackDamage;
     /* 46 */ u16 mWaitFrameCount;
@@ -61,8 +61,8 @@ struct PokeParam {
     /* 51 */ u8 mSecondBehaviorWeight;
     /* 52 */ u8 mThirdBehaviorWeight;
     /* 53 */ u8 mBaseHeight;
-    /* 54 */ u8 mUnk_54;
-    /* 55 */ u8 mUnk_55;
+    /* 54 */ u8 mSkillHoldFrameCount;
+    /* 55 */ u8 mArrivalSpotDigits;
     /* 56 */ u16 mFieldMoveSkillId;
 };
 
@@ -93,7 +93,7 @@ public:
     void Load(s32 a1);
     void NopPokeParamTable();
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
 class TargetObjectParamTable {
@@ -103,7 +103,7 @@ public:
     void Load(s32 a1);
     void NopTargetObjectParamTable();
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
 class PartyNpcParamTable {
@@ -113,7 +113,7 @@ public:
     void Load(s32 a1);
     void NopPartyNpcParamTable();
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
 class BrowserTable {
@@ -124,7 +124,7 @@ public:
     BrowserRow *GetEntry(s32 a1);
     void Unload();
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
 class BrowserNameOrderTable {
@@ -134,7 +134,7 @@ public:
     void Unload();
     struct BrowserNameOrderRow *GetEntry(s32 a1);
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
 // One multiplayer partner: Pokemon id, upgrade values per level and level point costs.
@@ -175,7 +175,7 @@ public:
     s32 FindIndex(s32 a1);
     void NopMultiPartnerTable();
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
 class PokePortTable {
@@ -186,7 +186,7 @@ public:
     void Load();
 
     /* 00 */ s32 mUnk_00;
-    /* 04 */ CCsv2BinData mUnk_04;
+    /* 04 */ CCsv2BinData mFile;
 };
 
 class ChapterStartTable {
@@ -196,7 +196,7 @@ public:
     void Load(s32 a1);
     struct ChapterStartRow *GetEntry(s32 a1);
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
 class LevelTable {
@@ -206,7 +206,7 @@ public:
     void Load(s32 a1);
     struct LevelRow *GetEntry(s32 a1);
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
 struct MultiPlayLevelRow {
@@ -231,7 +231,7 @@ public:
     s32 func_0205f690(s32 a1);
     s32 GetLevelPointsNeeded(s32 a1);
 
-    /* 00 */ CCsv2BinData mUnk_00;
+    /* 00 */ CCsv2BinData mFile;
 };
 
 class PokemonSkillTable {
@@ -276,8 +276,8 @@ struct CommuQuest {
     /* 17 */ u8 mAreaVariantCount;
     /* 18 */ s16 mRankPokemonIds[8];
     /* 28 */ struct CommuRankWeights mRankWeights[4];
-    /* 68 */ u8 mUnk_68;
-    /* 69 */ u8 mUnk_69;
+    /* 68 */ u8 mCaptureBgIndex;
+    /* 69 */ u8 mFinalSeqKind;
 };
 
 class CommuQuestTable {

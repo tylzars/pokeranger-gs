@@ -601,7 +601,7 @@ void FindPlayerInOtherSightSyscall(CFieldWildPokemon **args) {
 
     pokemon = *args;
     param = pokemon->mPokeParam;
-    pokemon->FindPlayerInSightFromSelf(param->mUnk_20 << 0xc, param->mNearAngle, &pokemon->mRoamCenter,
+    pokemon->FindPlayerInSightFromSelf(param->mOtherSightRange << 0xc, param->mNearAngle, &pokemon->mRoamCenter,
                                        param->mTargetRadius << 0xc);
 }
 

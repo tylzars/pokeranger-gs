@@ -182,9 +182,9 @@ BOOL CCaptureCheckReleaseState::ProcMain(CCaptureContext *context, s32 frames, C
                 outcome = &gCaptureData.mOutcome;
                 canRecover = FALSE;
                 if (gMessageWindow.GetChoice() == MESSAGE_CHOICE_LEFT) {
-                    outcome->mUnk_04 = 1;
+                    outcome->mAddsToParty = TRUE;
                 } else {
-                    outcome->mUnk_04 = 0;
+                    outcome->mAddsToParty = FALSE;
                     if (mPokeParam->mAssistKind == POKE_ASSIST_RECOVER) {
                         canRecover = TRUE;
                     }

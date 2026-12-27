@@ -470,7 +470,7 @@ s32 GetClearPokemonSpotDigitSyscall(s32 *args) {
     if (!pokemon) {
         return 0;
     }
-    rowValue = pokemon->mPokeParam->mUnk_55;
+    rowValue = pokemon->mPokeParam->mArrivalSpotDigits;
     return rowValue % 0xa;
 }
 

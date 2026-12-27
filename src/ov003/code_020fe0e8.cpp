@@ -294,7 +294,7 @@ void CCommuCaptureScene::ReceiveHostAndPlayerStates() {
     for (aid = 0; aid < 4; aid++) {
         if (aid != GetCommuDataManagerTwin()->GetAid() && ((1 << aid) & 0xff & memberMask) != 0) {
             GetCommuDataManagerTwin();
-            commandManage->mPlayerStates[aid] = GetCaptureMemberData(aid)->mUnk_02;
+            commandManage->mPlayerStates[aid] = GetCaptureMemberData(aid)->mPlayerState;
         }
     }
 }
@@ -313,7 +313,7 @@ void CCommuCaptureScene::ReceiveRecordsAsHost() {
     CapturePlayerRecord *playerRecords;
 
     for (i = 0; i < 4; i++) {
-        struct Unk020422a4E *memberData = GetCaptureMemberData(i);
+        struct CommuCaptureMemberData *memberData = GetCaptureMemberData(i);
         dataManager = GetCommuDataManagerTwin();
         if (i != dataManager->GetAid() && (GetCommuDataManagerTwin())->GetPlayerMode(i & 0xff) == 2) {
             GetCommuDataManagerTwin();
@@ -321,14 +321,14 @@ void CCommuCaptureScene::ReceiveRecordsAsHost() {
                 GetCommuDataManagerTwin();
                 playerRecords = &gCaptureCommandManage->mPlayerRecords[0];
                 GetCommuDataManagerTwin();
-                MI_CpuCopy8(memberData->mUnk_06, &playerRecords[i], 0xc);
+                MI_CpuCopy8(memberData->mPlayerRecord, &playerRecords[i], 0xc);
             }
         }
     }
 }
 
 void CCommuCaptureScene::ReceiveRecordsAsMember() {
-    struct Unk020422a4D *header;
+    struct CommuCaptureHeader *header;
     CCommuDataManager *dataManager;
     CapturePlayerRecord *playerRecords;
     CCommuDataManager *aidDataManager;
@@ -339,28 +339,28 @@ void CCommuCaptureScene::ReceiveRecordsAsMember() {
     s32 i;
     for (i = 0; i < 4; i++) {
         dataManager = GetCommuDataManagerTwin();
-        struct Unk020422a4E *memberData = GetCaptureMemberData(i);
+        struct CommuCaptureMemberData *memberData = GetCaptureMemberData(i);
         if (i != dataManager->GetAid() && (GetCommuDataManagerTwin())->GetPlayerMode(i & 0xff) == 2) {
             GetCommuDataManagerTwin();
             playerRecords = gCaptureCommandManage->mPlayerRecords;
             GetCommuDataManagerTwin();
-            MI_CpuCopy8(memberData->mUnk_06, &playerRecords[i], 0xc);
+            MI_CpuCopy8(memberData->mPlayerRecord, &playerRecords[i], 0xc);
             GetCommuDataManagerTwin();
             aidDataManager = GetCommuDataManagerTwin();
             if (i == (GetPlayerCommandOtherTwin(aidDataManager->GetAid())->mArg & 0xff)) {
                 GetCommuDataManagerTwin();
                 header = GetCaptureHeader(i);
-                if (header->mUnk_04[1] != 0) {
+                if (header->mPendingCommandData[1] != 0) {
                     commandManage = gCaptureCommandManage;
-                    commandManage->StoreCommand(header->mUnk_04, 1);
+                    commandManage->StoreCommand(header->mPendingCommandData, 1);
                     GetCommuDataManagerTwin();
                     serialManage = gCaptureCommandManage;
-                    serialManage->mFirstPairSerials = header->mUnk_04[2];
-                    serialManage->mSecondPairSerials = header->mUnk_04[3];
+                    serialManage->mFirstPairSerials = header->mPendingCommandData[2];
+                    serialManage->mSecondPairSerials = header->mPendingCommandData[3];
                 }
                 recordManage = gCaptureCommandManage;
                 GetCommuDataManagerTwin();
-                MI_CpuCopy8(&GetCaptureLeaderData(i)->mUnk_02, recordManage->mPokemonRecords, 0x14);
+                MI_CpuCopy8(&GetCaptureLeaderData(i)->mDamage, recordManage->mPokemonRecords, 0x14);
             }
         }
     }
@@ -375,11 +375,11 @@ void CCommuCaptureScene::SendOwnRecords() {
     dataManager = GetCommuDataManagerTwin();
     aid = dataManager->GetAid();
     GetCommuDataManagerTwin();
-    MI_CpuCopy8(&commandManage->mPendingTarget, GetCaptureHeader(aid)->mUnk_04, 4);
+    MI_CpuCopy8(&commandManage->mPendingTarget, GetCaptureHeader(aid)->mPendingCommandData, 4);
     GetCommuDataManagerTwin();
-    MI_CpuCopy8(&commandManage->mPlayerRecords[aid], GetCaptureMemberData(aid)->mUnk_06, 0xc);
+    MI_CpuCopy8(&commandManage->mPlayerRecords[aid], GetCaptureMemberData(aid)->mPlayerRecord, 0xc);
     GetCommuDataManagerTwin();
-    MI_CpuCopy8(commandManage->mPokemonRecords, &GetCaptureLeaderData(aid)->mUnk_02, 0x14);
+    MI_CpuCopy8(commandManage->mPokemonRecords, &GetCaptureLeaderData(aid)->mDamage, 0x14);
 }
 
 #pragma opt_propagation off
@@ -408,16 +408,16 @@ s32 CCommuCaptureScene::Update() {
     playerState = gCaptureCommandManage->mPlayerStates[GetCommuDataManagerTwin()->GetAid()];
     aid = GetCommuDataManagerTwin()->GetAid();
     GetCommuDataManagerTwin();
-    GetCaptureMemberData(aid)->mUnk_02 = playerState;
-    gCaptureTouchData.mUnk_02 = GetCaptureMemberData(aid)->mUnk_02;
+    GetCaptureMemberData(aid)->mPlayerState = playerState;
+    gCaptureTouchData.mUnk_02 = GetCaptureMemberData(aid)->mPlayerState;
     if (GetCommuDataManagerTwin()->GetPlayerMode(GetCommuDataManagerTwin()->GetAid()) == 1) {
         CaptureData *state = &gCaptureData;
         NopPrint("DMODE : Field!\n");
         if (state->mOutcome.mResult == 1) {
             GetCommuDataManagerTwin();
-            count = gCommuData.mUnk_f94 + 1;
+            count = gCommuData.mCaptureCount + 1;
             GetCommuDataManagerTwin();
-            gCommuData.mUnk_f94 = count;
+            gCommuData.mCaptureCount = count;
         }
         return SCENE_ID_COMMU_FIELD;
     }

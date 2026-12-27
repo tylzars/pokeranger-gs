@@ -198,7 +198,7 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
     s32 assistKind = current->mAssistKind;
     s32 fieldMoveKind = current->mFieldMoveKind;
     mMenuManager->PrintLabelText(1, 2, mMessages->GetMessage(0x0100010c, current->mBrowserNumber), 32, 4, 1, 1, TRUE);
-    s32 imageIndex = current->mUnk_40;
+    s32 imageIndex = current->mImageIndex;
     if (imageIndex == 0xffff) {
         imageIndex = 0;
     }
@@ -215,7 +215,7 @@ void CMultiPlayPartnerInfo::ShowPartners(BOOL showsSelected, s32 pokemonId) {
         s32 selectedFieldMove = selected->mFieldMoveKind;
         mMenuManager->PrintLabelText(1, 3, mMessages->GetMessage(0x0100010c, selected->mBrowserNumber), 32, 0, 1, 1,
                                      TRUE);
-        s32 selectedImage = selected->mUnk_40;
+        s32 selectedImage = selected->mImageIndex;
         if (selectedImage == 0xffff) {
             selectedImage = 0;
         }

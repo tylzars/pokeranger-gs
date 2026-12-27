@@ -157,7 +157,7 @@ void CMultiPlayQuestSelectLeaderScene::CollectListedQuests() {
     if (questId < 0) {
         return;
     }
-    slotLoadedFlag = &gCommuData.mUnk_126a;
+    slotLoadedFlag = &gCommuData.mHasCustomAreas;
     do {
         isListed = FALSE;
         if (questId == 0x18) {

@@ -217,7 +217,7 @@ void CCaptureContext::InitResources() {
         mUpper->Init();
         mUpper->Load();
         mUpper->ChangeScreen(CAPTURE_UPPER_SCREEN_NORMAL);
-        outcome->mUnk_04 = 1;
+        outcome->mAddsToParty = TRUE;
         for (i = 0; i < 8; i++) {
             mBrowserAddList.mUnk_00[i] = 0xffff;
             mBrowserAddList.mUnk_10[i] = 0xffff;
@@ -1098,26 +1098,26 @@ void CCaptureContext::StoreRecordUpdate() {
         return;
     }
     if ((mScriptedMode & 1) == 0) {
-        recordUpdate->mUnk_05 = player->GetGaugeValue();
-        recordUpdate->mUnk_06 = player->GetGaugeMax();
-        recordUpdate->mUnk_07 = player->GetSecondGaugeValue();
-        recordUpdate->mUnk_04 = player->mLevel;
-        recordUpdate->mUnk_00 = player->mLevelPoints;
-        recordUpdate->mUnk_09 = mResultBonus.GetBrowserState();
-        recordUpdate->mUnk_0a = player->mIsUndamaged;
-        recordUpdate->mUnk_0c = captureData->mPlayers[0].mPartyCount;
-        for (s32 i = 0; i < recordUpdate->mUnk_0c; i++) {
+        recordUpdate->mGaugeValue = player->GetGaugeValue();
+        recordUpdate->mGaugeMax = player->GetGaugeMax();
+        recordUpdate->mSecondGaugeValue = player->GetSecondGaugeValue();
+        recordUpdate->mLevel = player->mLevel;
+        recordUpdate->mLevelPoints = player->mLevelPoints;
+        recordUpdate->mBrowserState = mResultBonus.GetBrowserState();
+        recordUpdate->mIsUndamaged = player->mIsUndamaged;
+        recordUpdate->mPartyCount = captureData->mPlayers[0].mPartyCount;
+        for (s32 i = 0; i < recordUpdate->mPartyCount; i++) {
             recordUpdate->mIsPartyRemoved[i] = player->mParty[i].mUsesLeft == 0 ? TRUE : FALSE;
         }
     } else {
         outcome->mResult = 4;
-        recordUpdate->mUnk_05 = captureData->mPlayers[0].mGaugeValue;
-        recordUpdate->mUnk_06 = player->GetGaugeMax();
-        recordUpdate->mUnk_07 = player->GetSecondGaugeValue();
-        recordUpdate->mUnk_04 = player->mLevel;
-        recordUpdate->mUnk_00 = player->mLevelPoints;
-        recordUpdate->mUnk_0c = captureData->mPlayers[0].mPartyCount;
-        for (s32 i = 0; i < recordUpdate->mUnk_0c; i++) {
+        recordUpdate->mGaugeValue = captureData->mPlayers[0].mGaugeValue;
+        recordUpdate->mGaugeMax = player->GetGaugeMax();
+        recordUpdate->mSecondGaugeValue = player->GetSecondGaugeValue();
+        recordUpdate->mLevel = player->mLevel;
+        recordUpdate->mLevelPoints = player->mLevelPoints;
+        recordUpdate->mPartyCount = captureData->mPlayers[0].mPartyCount;
+        for (s32 i = 0; i < recordUpdate->mPartyCount; i++) {
             recordUpdate->mIsPartyRemoved[i] = 0;
         }
     }
@@ -1213,7 +1213,7 @@ s32 CCaptureContext::RequestState(s32 state) {
         case CAPTURE_STATE_RUNAWAY:
             if (IsSinglePlay()) {
                 outcome->mResult = 3;
-                outcome->mUnk_04 = 0;
+                outcome->mAddsToParty = FALSE;
             }
             return 1;
         case CAPTURE_STATE_WIN:
@@ -1223,7 +1223,7 @@ s32 CCaptureContext::RequestState(s32 state) {
         case CAPTURE_STATE_LOSE:
             outcome->mResult = 2;
             if (IsSinglePlay()) {
-                outcome->mUnk_04 = 0;
+                outcome->mAddsToParty = FALSE;
             }
             return 1;
         case CAPTURE_STATE_REWARD:
@@ -1348,7 +1348,7 @@ BOOL CCaptureContext::IsSinglePlay() {
 }
 
 BOOL func_ov003_020d40e0(CCaptureContext *context) {
-    return gCaptureData.mSetup.mUnk_10 == 1;
+    return gCaptureData.mSetup.mMapKind == 1;
 }
 
 BOOL CCaptureContext::func_ov003_020d40fc() {
@@ -1413,7 +1413,7 @@ BOOL CCaptureContext::IsBlinkLit() {
 void CCaptureContext::StartScriptedMode() {
     mScriptedMode |= 1;
     gCaptureData.mPokemonCount = 0;
-    gCaptureData.mPlayers[0].mUnk_19 = 4;
+    gCaptureData.mPlayers[0].mPichuSkillCount = 4;
     gCaptureData.mOutcome.mResult = 4;
     if (gCapturePokemonPool != NULL) {
         delete[] gCapturePokemonPool;

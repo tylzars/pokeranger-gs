@@ -91,7 +91,7 @@ void LoadPichuSupport(CapturePichuSupportControl *control) {
     if (gCurrentCaptureContext->func_ov003_020d40e0() != 0) {
         return;
     }
-    if (gCaptureData.mPlayers[0].mUnk_19 == 0) {
+    if (gCaptureData.mPlayers[0].mPichuSkillCount == 0) {
         return;
     }
     gSoundManager.LoadGroup(0xd2);

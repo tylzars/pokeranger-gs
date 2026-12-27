@@ -139,7 +139,7 @@ s32 StartScriptedModeSyscall(void) {
 
 s32 StartScriptedOnePichuSkillSyscall(void) {
     gCurrentCaptureContext->StartScriptedMode();
-    gCaptureData.mPlayers[0].mUnk_19 = 1;
+    gCaptureData.mPlayers[0].mPichuSkillCount = 1;
     return 0;
 }
 

@@ -224,8 +224,8 @@ void CCommuCaptureContext::Update(s32 frames) {
         CTouchPanel *panel = gTouchInput.GetTouchPanel();
 
         BOOL isPartner;
-        u8 *touchData = (u8 *) &gCommuData.mCapturePlayers[0].mUnk_08.mUnk_08;
-        for (s32 i = 0; i < 4; i++, touchData += sizeof(struct Unk020b9404)) {
+        u8 *touchData = (u8 *) &gCommuData.mCapturePlayers[0].mPayload.mMemberData;
+        for (s32 i = 0; i < 4; i++, touchData += sizeof(struct CommuCapturePlayer)) {
             if (gCapturePlayerManage->mPlayers[i]->mKind == 1) {
                 u8 points[16];
                 u8 pointCount = panel->mPointCounts[panel->mReadIndex];
@@ -319,11 +319,11 @@ void CCommuCaptureContext::Update(s32 frames) {
         s32 aid = func_ov003_020fefb4_inline(this)->GetAid();
         func_ov003_020fefb4_inline(this);
         struct CommuPacketHeader *header = &gCommuData.mHeaders[aid];
-        header->mUnk_04 = (header->mUnk_04 & 0xf) | (isOngoing << 4 & 0xf0);
+        header->mAidAndCaptureOngoing = (header->mAidAndCaptureOngoing & 0xf) | (isOngoing << 4 & 0xf0);
         aid = func_ov003_020fefb4_inline(this)->GetAid();
         func_ov003_020fefb4_inline(this);
         header = &gCommuData.mHeaders[aid];
-        if ((u8) (header->mUnk_04 >> 4 & 0xf) == 0 && gCaptureData.mOutcome.mResult == 1) {
+        if ((u8) (header->mAidAndCaptureOngoing >> 4 & 0xf) == 0 && gCaptureData.mOutcome.mResult == 1) {
             aid = func_ov003_020fefb4_inline(this)->GetAid();
             func_ov003_020fefb4_inline(this);
             s32 target = gCommuData.mSharedMasks.mCaptureTargets[aid];
@@ -434,7 +434,7 @@ BOOL CCommuCaptureContext::UpdateOwnCommand() {
                 case 7:
                 case 8: {
                     size = GetParentInfoSize();
-                    MIi_CpuCopyFast(&gCommuData.mUnk_d98[sourceAid], GetParentInfo(), size);
+                    MIi_CpuCopyFast(&gCommuData.mParentInfos[sourceAid], GetParentInfo(), size);
                     info = GetParentInfo();
                     playerMask = 0;
                     for (memberIndex = 0; memberIndex < 4; memberIndex++) {

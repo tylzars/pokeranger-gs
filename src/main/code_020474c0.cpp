@@ -160,15 +160,15 @@ CCommuWirelessScene::CCommuWirelessScene() {
 CCommuWirelessScene::~CCommuWirelessScene() {}
 
 static inline u8 GetHighNibble(struct CommuPacketHeader *header) {
-    return (header->mUnk_04 >> 4) & 0xf;
+    return (header->mAidAndCaptureOngoing >> 4) & 0xf;
 }
 
 static inline void SetHighNibble(struct CommuPacketHeader *header, s32 value) {
-    header->mUnk_04 = (header->mUnk_04 & 0xf) | ((value << 4) & 0xf0);
+    header->mAidAndCaptureOngoing = (header->mAidAndCaptureOngoing & 0xf) | ((value << 4) & 0xf0);
 }
 
 static inline void SetLowNibble(struct CommuPacketHeader *header, s32 value) {
-    header->mUnk_04 = ((((header->mUnk_04 >> 4) & 0xf) << 4) & 0xf0) | (u8) (value & 0xf);
+    header->mAidAndCaptureOngoing = ((((header->mAidAndCaptureOngoing >> 4) & 0xf) << 4) & 0xf0) | (u8) (value & 0xf);
 }
 
 static inline void SetOwnerBits(struct CommuListPayload *payload, s32 index, s32 owner) {
@@ -210,27 +210,27 @@ void CCommuWirelessScene::BuildSendPacket() {
     struct CommuPacket *packet = gCommuDataManager->GetSendPacket();
     MI_CpuFill8(packet, 0, sizeof(struct CommuPacket));
     struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[aid];
-    SetTop16Bits(&packet->mUnk_18.mFlags, GetTop16Bits(&status->mFlags));
-    packet->mUnk_00.mUnk_02 = gCommuData.mUnk_08;
-    SetHighNibble(&packet->mUnk_00, 1);
+    SetTop16Bits(&packet->mPlayerStatus.mFlags, GetTop16Bits(&status->mFlags));
+    packet->mHeader.mUnk_02 = gCommuData.mUnk_08;
+    SetHighNibble(&packet->mHeader, 1);
     struct CommuPacketHeader *header = &gCommuData.mHeaders[aid];
-    packet->mUnk_00.mPacketCounter = header->mPacketCounter;
-    packet->mUnk_00.mRequest = gCommuData.mRequest;
-    packet->mUnk_00.mRequestArg = gCommuData.mRequestArg;
-    packet->mUnk_18.mKindAndTime = status->mKindAndTime;
-    packet->mUnk_18.mFlags = status->mFlags;
-    packet->mUnk_18.mArg = status->mArg;
+    packet->mHeader.mPacketCounter = header->mPacketCounter;
+    packet->mHeader.mRequest = gCommuData.mRequest;
+    packet->mHeader.mRequestArg = gCommuData.mRequestArg;
+    packet->mPlayerStatus.mKindAndTime = status->mKindAndTime;
+    packet->mPlayerStatus.mFlags = status->mFlags;
+    packet->mPlayerStatus.mArg = status->mArg;
     if (aid == 0) {
         struct CommuPacketHeader *headers = gCommuData.mHeaders;
         for (s32 i = 0; i < 4; i++) {
-            packet->mUnk_00.mPlayerCommands[i] = headers->mPlayerCommands[i];
-            packet->mUnk_00.mPlayerArgs[i] = headers->mPlayerArgs[i];
+            packet->mHeader.mPlayerCommands[i] = headers->mPlayerCommands[i];
+            packet->mHeader.mPlayerArgs[i] = headers->mPlayerArgs[i];
             if (i != 0) {
                 headers->mPlayerCommands[i] = 0;
                 headers->mPlayerArgs[i] = 0;
             }
         }
-        packet->mUnk_00.mConnectedMask = gCommuDataManager->GetConnectedMask();
+        packet->mHeader.mConnectedMask = gCommuDataManager->GetConnectedMask();
     }
     if (mSceneManage.mScene != NULL && mSceneManage.mScene->mIsLoaded == 0) {
         return;
@@ -240,25 +240,25 @@ void CCommuWirelessScene::BuildSendPacket() {
         case 1:
             if (gCommuField != NULL) {
                 struct CommuPlayerCommand *fieldCommand = &gCommuData.mPlayerCommands[aid];
-                packet->mUnk_00.mCommand = fieldCommand->mCommand;
-                packet->mUnk_00.mCommandArg = fieldCommand->mArg;
-                SetLowNibble(&packet->mUnk_00, aid);
+                packet->mHeader.mCommand = fieldCommand->mCommand;
+                packet->mHeader.mCommandArg = fieldCommand->mArg;
+                SetLowNibble(&packet->mHeader, aid);
                 struct CommuPlayerState *playerState = &gCommuData.mPlayers[aid].mPlayerState;
-                packet->mUnk_28_I.mPlayerState = *playerState;
+                packet->mField.mPlayerState = *playerState;
                 if (gCommuDataManager->GetPlayerCommandGroup(aid) == 1) {
-                    *(struct CommuActorStates *) packet->mUnk_28_I.mActorStates =
+                    *(struct CommuActorStates *) packet->mField.mActorStates =
                         *(struct CommuActorStates *) gCommuData.mActorStates;
                 }
-                packet->mUnk_00.mPokemonGroupIndex = gCommuData.mSendPokemonGroupIndex;
-                packet->mUnk_28_I.mPlayerState.mAreaAndIcons =
-                    (packet->mUnk_28_I.mPlayerState.mAreaAndIcons & 0xf) | (gCommuData.mPlayerIconBits[aid] << 4);
+                packet->mHeader.mPokemonGroupIndex = gCommuData.mSendPokemonGroupIndex;
+                packet->mField.mPlayerState.mAreaAndIcons =
+                    (packet->mField.mPlayerState.mAreaAndIcons & 0xf) | (gCommuData.mPlayerIconBits[aid] << 4);
                 for (s32 i = 0; i < 3; i++) {
                     s32 k = i + mSendPokemonGroupIndex * 3;
                     if (k >= 32 || k >= gCommuData.mAreaPokemonCount) {
                         break;
                     }
                     struct CommuAreaPokemon *pokemon = &gCommuData.mAreaPokemonGroups[k / 3].mPokemon[k % 3];
-                    packet->mUnk_28_I.mPokemon[i] = *pokemon;
+                    packet->mField.mPokemon[i] = *pokemon;
                 }
                 gCommuData.mSendPokemonGroupIndex = mSendPokemonGroupIndex = (mSendPokemonGroupIndex + 1) % 11;
                 ((CCommuPlayer *) gCommuField->mPlayer)->mUnk_890 = 2;
@@ -267,25 +267,25 @@ void CCommuWirelessScene::BuildSendPacket() {
         case 2:
             if (mCaptureScene != NULL) {
                 command = &gCommuData.mPlayerCommands[aid];
-                packet->mUnk_00.mCommand = command->mCommand;
-                packet->mUnk_00.mCommandArg = command->mArg;
-                SetHighNibble(&packet->mUnk_00, GetHighNibble(header));
-                SetLowNibble(&packet->mUnk_00, aid);
-                struct Unk020422a4D *captureHeader = &gCommuData.mCapturePlayers[aid].mUnk_08.mUnk_00;
-                packet->mUnk_28_J.mUnk_00 = *captureHeader;
-                packet->mUnk_28_J.mUnk_08.mUnk_03 = GetCaptureTouchData()->mPointCount;
-                packet->mUnk_28_J.mUnk_08.mUnk_02 = GetCaptureTouchData()->mUnk_02;
+                packet->mHeader.mCommand = command->mCommand;
+                packet->mHeader.mCommandArg = command->mArg;
+                SetHighNibble(&packet->mHeader, GetHighNibble(header));
+                SetLowNibble(&packet->mHeader, aid);
+                struct CommuCaptureHeader *captureHeader = &gCommuData.mCapturePlayers[aid].mPayload.mHeader;
+                packet->mCapture.mHeader = *captureHeader;
+                packet->mCapture.mMemberData.mPointCount = GetCaptureTouchData()->mPointCount;
+                packet->mCapture.mMemberData.mPlayerState = GetCaptureTouchData()->mUnk_02;
                 mSendPokemonGroupIndex = 0;
                 gCommuData.mSendPokemonGroupIndex = 0;
-                for (s32 i = 0; i < packet->mUnk_28_J.mUnk_08.mUnk_03 * 2; i++) {
-                    packet->mUnk_28_J.mUnk_08.mUnk_04[i] = GetCaptureTouchData()->mPoints[i];
+                for (s32 i = 0; i < packet->mCapture.mMemberData.mPointCount * 2; i++) {
+                    packet->mCapture.mMemberData.mPoints[i] = GetCaptureTouchData()->mPoints[i];
                 }
-                struct Unk020422a4E *captureData = &gCommuData.mCapturePlayers[aid].mUnk_08.mUnk_08;
-                *(struct CommuCaptureCommand *) packet->mUnk_28_J.mUnk_08.mUnk_06 =
-                    *(struct CommuCaptureCommand *) captureData->mUnk_06;
+                struct CommuCaptureMemberData *captureData = &gCommuData.mCapturePlayers[aid].mPayload.mMemberData;
+                *(struct CommuCaptureCommand *) packet->mCapture.mMemberData.mPlayerRecord =
+                    *(struct CommuCaptureCommand *) captureData->mPlayerRecord;
                 u8 *gauge = gCommuData.mPlayers[aid].mPlayerState.mGauge;
-                packet->mUnk_28_J.mUnk_08.mUnk_00[0] = gauge[0];
-                packet->mUnk_28_J.mUnk_08.mUnk_00[1] = gauge[1];
+                packet->mCapture.mMemberData.mGauge[0] = gauge[0];
+                packet->mCapture.mMemberData.mGauge[1] = gauge[1];
                 switch (command->mCommand) {
                     case 6:
                     case 7:
@@ -295,13 +295,15 @@ void CCommuWirelessScene::BuildSendPacket() {
                         NopPrint("-------- capture parent info -----------\n");
                         NopPrint("PlayerNum = %d\n", parentInfo.mPlayerCount);
                         NopPrint("PokeNum = %d\n", parentInfo.mPokemonCount);
-                        MIi_CpuCopyFast(&gCaptureParentInfo, &packet->mUnk_28_J, 0x2c);
+                        MIi_CpuCopyFast(&gCaptureParentInfo, &packet->mCapture, 0x2c);
                         break;
                     }
                     case 5: {
-                        packet->mUnk_28_J.mUnk_08.mUnk_13 = gCommuData.mCapturePlayers[aid].mUnk_08.mUnk_08.mUnk_13;
-                        struct Unk02047974C *captureBlock = &gCommuData.mCapturePlayers[aid].mUnk_08_P.mUnk_1a;
-                        packet->mUnk_28_P.mUnk_1a = *captureBlock;
+                        packet->mCapture.mMemberData.mUnk_13 =
+                            gCommuData.mCapturePlayers[aid].mPayload.mMemberData.mUnk_13;
+                        struct CommuCaptureLeaderData *captureBlock =
+                            &gCommuData.mCapturePlayers[aid].mLeaderPayload.mLeaderData;
+                        packet->mCaptureLeader.mLeaderData = *captureBlock;
                         break;
                     }
                 }
@@ -309,36 +311,36 @@ void CCommuWirelessScene::BuildSendPacket() {
             break;
         default:
             command = &gCommuData.mPlayerCommands[aid];
-            packet->mUnk_00.mCommand = command->mCommand;
-            packet->mUnk_00.mCommandArg = command->mArg;
-            SetLowNibble(&packet->mUnk_00, aid);
+            packet->mHeader.mCommand = command->mCommand;
+            packet->mHeader.mCommandArg = command->mArg;
+            SetLowNibble(&packet->mHeader, aid);
             switch (mode) {
                 case 4: {
-                    packet->mUnk_28_M.mTransferId = 0;
+                    packet->mChunk.mTransferId = 0;
                     struct CommuPlayer *player = &gCommuData.mPlayers[aid];
-                    packet->mUnk_28_K.mPokemonId = player->mPokemonId;
-                    SetLow5Bits(&packet->mUnk_28_K.mQuestAndFlags, gCommuData.mQuestId);
-                    SetBit5(&packet->mUnk_28_K.mQuestAndFlags, player->mPlayerSex);
-                    SetByteBit(&packet->mUnk_28_K.mQuestAndFlags, 6, gCommuData.mIsStartRequested & 1);
-                    SetByteBit(&packet->mUnk_28_K.mQuestAndFlags, 7, gCommuData.mIsPlayerReady[aid] & 1);
-                    packet->mUnk_28_K.mUnk_2c = gCommuData.mUnk_10a0[aid].mUnk_00;
-                    packet->mUnk_28_K.mUnk_0b = gCommuData.mUnk_10a0[aid].mUnk_02;
-                    CopyString(packet->mUnk_28_K.mName, gCommuDataManager->GetPlayerName(aid));
+                    packet->mWaiting.mPokemonId = player->mPokemonId;
+                    SetLow5Bits(&packet->mWaiting.mQuestAndFlags, gCommuData.mQuestId);
+                    SetBit5(&packet->mWaiting.mQuestAndFlags, player->mPlayerSex);
+                    SetByteBit(&packet->mWaiting.mQuestAndFlags, 6, gCommuData.mIsStartRequested & 1);
+                    SetByteBit(&packet->mWaiting.mQuestAndFlags, 7, gCommuData.mIsPlayerReady[aid] & 1);
+                    packet->mWaiting.mPartnerState = gCommuData.mPlayerPartners[aid].mPartnerState;
+                    packet->mWaiting.mMultiPlayLevel = gCommuData.mPlayerPartners[aid].mMultiPlayLevel;
+                    CopyString(packet->mWaiting.mName, gCommuDataManager->GetPlayerName(aid));
                     if (mWaitingRoom == NULL) {
-                        packet->mUnk_28_K.mPlayerState.mState = (packet->mUnk_28_K.mPlayerState.mState & 0x80) | 2;
+                        packet->mWaiting.mPlayerState.mState = (packet->mWaiting.mPlayerState.mState & 0x80) | 2;
                     } else {
                         struct CommuPlayerState *playerState = &gCommuData.mPlayers[aid].mPlayerState;
-                        packet->mUnk_28_K.mPlayerState = *playerState;
+                        packet->mWaiting.mPlayerState = *playerState;
                     }
                     break;
                 }
                 case 5: {
                     s16 syncStep;
-                    packet->mUnk_28_M.mTransferId = 1;
-                    packet->mUnk_28_L.mClearTimeLeft = gCommuData.mClearTimeLeft;
+                    packet->mChunk.mTransferId = 1;
+                    packet->mList.mClearTimeLeft = gCommuData.mClearTimeLeft;
                     syncStep = gCommuData.mSyncSteps[gCommuDataManager->GetAid()];
-                    packet->mUnk_28_L.mSyncStep = syncStep;
-                    packet->mUnk_28_L.mFailReason = gCommuData.mFailReason;
+                    packet->mList.mSyncStep = syncStep;
+                    packet->mList.mFailReason = gCommuData.mFailReason;
                     switch (syncStep) {
                         case 0:
                         case 6:
@@ -354,27 +356,26 @@ void CCommuWirelessScene::BuildSendPacket() {
                                         s32 j;
                                         s32 count = gCommuData.mPlayerPokemon[i].mCount;
                                         for (j = 0; j < count; j++) {
-                                            packet->mUnk_28_L.mPokemonIds[k] =
-                                                gCommuData.mPlayerPokemon[i].GetPokemonId(j);
-                                            SetOwnerBits(&packet->mUnk_28_L, k, i);
+                                            packet->mList.mPokemonIds[k] = gCommuData.mPlayerPokemon[i].GetPokemonId(j);
+                                            SetOwnerBits(&packet->mList, k, i);
                                             k++;
                                         }
-                                        packet->mUnk_28_L.mCount = k;
-                                        packet->mUnk_28_L.mListChangeCounts[i] = gCommuData.mListChangeCounts[i];
+                                        packet->mList.mCount = k;
+                                        packet->mList.mListChangeCounts[i] = gCommuData.mListChangeCounts[i];
                                     }
                                 }
                                 for (; k < 8; k++) {
-                                    packet->mUnk_28_L.mPokemonIds[k] = 0;
-                                    SetOwnerBits(&packet->mUnk_28_L, k, 0);
+                                    packet->mList.mPokemonIds[k] = 0;
+                                    SetOwnerBits(&packet->mList, k, 0);
                                 }
                             } else {
                                 s32 j;
                                 s32 count = gCommuData.mPlayerPokemon[aid].mCount;
-                                packet->mUnk_28_L.mCount = count;
-                                packet->mUnk_28_L.mListChangeCounts[aid] = gCommuData.mListChangeCounts[aid];
+                                packet->mList.mCount = count;
+                                packet->mList.mListChangeCounts[aid] = gCommuData.mListChangeCounts[aid];
                                 for (j = 0; j < count; j++) {
-                                    packet->mUnk_28_L.mPokemonIds[j] = gCommuData.mPlayerPokemon[aid].GetPokemonId(j);
-                                    SetOwnerBits(&packet->mUnk_28_L, j, aid);
+                                    packet->mList.mPokemonIds[j] = gCommuData.mPlayerPokemon[aid].GetPokemonId(j);
+                                    SetOwnerBits(&packet->mList, j, aid);
                                 }
                             }
                             break;
@@ -384,11 +385,11 @@ void CCommuWirelessScene::BuildSendPacket() {
                         case 5: {
                             s32 j;
                             s32 count = gCommuData.mMovedPokemon.mCount;
-                            packet->mUnk_28_L.mCount = count;
-                            packet->mUnk_28_L.mListChangeCounts[aid] = gCommuData.mListChangeCounts[aid];
+                            packet->mList.mCount = count;
+                            packet->mList.mListChangeCounts[aid] = gCommuData.mListChangeCounts[aid];
                             for (j = 0; j < count; j++) {
-                                packet->mUnk_28_L.mPokemonIds[j] = gCommuData.mMovedPokemon.GetPokemonId(j);
-                                SetOwnerBits(&packet->mUnk_28_L, j, gCommuData.mMovedPokemon.GetOwner(j));
+                                packet->mList.mPokemonIds[j] = gCommuData.mMovedPokemon.GetPokemonId(j);
+                                SetOwnerBits(&packet->mList, j, gCommuData.mMovedPokemon.GetOwner(j));
                             }
                             break;
                         }
@@ -397,7 +398,7 @@ void CCommuWirelessScene::BuildSendPacket() {
                 }
                 case 6: {
                     struct CommuChunk *chunk = &gCommuData.mChunks[aid];
-                    packet->mUnk_28_M = *chunk;
+                    packet->mChunk = *chunk;
                     break;
                 }
             }

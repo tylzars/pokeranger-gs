@@ -30,5 +30,5 @@ void TargetObjectParamTable::Load(s32 fileId) {
 }
 
 struct TargetObjectParam *TargetObjectParamTable::GetEntry(s32 index) {
-    return (struct TargetObjectParam *) mUnk_00.GetRow(index);
+    return (struct TargetObjectParam *) mFile.GetRow(index);
 }

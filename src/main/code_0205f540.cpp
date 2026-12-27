@@ -30,7 +30,7 @@ void MultiPartnerTable::Load(s32 fileId) {
 }
 
 struct MultiPartnerParam *MultiPartnerTable::GetEntry(s32 index) {
-    return (struct MultiPartnerParam *) mUnk_00.GetRow(index);
+    return (struct MultiPartnerParam *) mFile.GetRow(index);
 }
 
 s32 MultiPartnerTable::FindIndex(s32 pokemonId) {
@@ -38,7 +38,7 @@ s32 MultiPartnerTable::FindIndex(s32 pokemonId) {
     s32 row;
 
     result = -1;
-    for (row = 0; row < mUnk_00.GetRowCount(); row++) {
+    for (row = 0; row < mFile.GetRowCount(); row++) {
         if (pokemonId == GetEntry(row)->mPokemonId) {
             result = row;
             break;

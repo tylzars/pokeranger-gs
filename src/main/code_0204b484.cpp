@@ -292,8 +292,8 @@ void CommuAreaMap::Setup(s32 questId, s32 variant, u16 *customAreas) {
                 break;
             }
         }
-        mAreas[i].mUnk_08 = gCommuAreaFiles[k - 1].mUnk_04;
-        mAreas[i].mUnk_08 -= 0x1c2e;
+        mAreas[i].mCollisionFileNumber = gCommuAreaFiles[k - 1].mUnk_04;
+        mAreas[i].mCollisionFileNumber -= 0x1c2e;
         mAreas[i].mMapNumber = gCommuAreaFiles[k - 1].mUnk_08;
         mAreas[i].mMapSubNumber = gCommuAreaFiles[k - 1].mUnk_0c;
         mAreas[i].mScreenFileId = gCommuAreaFiles[k - 1].mUnk_10;

@@ -94,7 +94,7 @@ void CCapturePichuSupport::Init() {
     mFlags = index;
     mSkillIndex = index;
     skill = mSkills;
-    mSkillCount = gCaptureData.mPlayers[0].mUnk_19;
+    mSkillCount = gCaptureData.mPlayers[0].mPichuSkillCount;
     mState = index;
     do {
         skill->Init(0x10, &gCaptureActorDataManage);

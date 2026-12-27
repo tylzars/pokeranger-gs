@@ -50,10 +50,10 @@ void CCommuDataManager::Reset() {
     gCommuData.mUnk_09 = 0;
     ClearReceivedFlags();
     ClearGroupReceivedFlags();
-    gCommuData.mUnk_04 = 0;
+    gCommuData.mRunsActScripts = FALSE;
     gCommuData.mSharedMasks.mShownBits = 0;
     gCommuData.mSharedMasks.mCaughtBits = 0;
-    gCommuData.mSharedMasks.mUnk_04 = 0;
+    gCommuData.mSharedMasks.mHeldBits = 0;
     gCommuData.mUseWireless = 1;
     mElapsedFrames = 0;
 }
@@ -123,8 +123,8 @@ void CCommuDataManager::UnpackPackets() {
                 gCommuData.mHeaders[ownAid].mPlayerCommands[0] = 0;
                 gCommuData.mHeaders[ownAid].mPlayerArgs[0] = 0;
             } else {
-                command = packet->mUnk_00.mPlayerCommands[ownAid];
-                arg = packet->mUnk_00.mPlayerArgs[ownAid];
+                command = packet->mHeader.mPlayerCommands[ownAid];
+                arg = packet->mHeader.mPlayerArgs[ownAid];
             }
             if (command != 0) {
                 BOOL isChanged = FALSE;
@@ -143,7 +143,7 @@ void CCommuDataManager::UnpackPackets() {
                 }
                 if (isChanged) {
                     if (i != ownAid) {
-                        gCommuData.mHeaders[ownAid] = packet->mUnk_00;
+                        gCommuData.mHeaders[ownAid] = packet->mHeader;
                     }
                     gCommuData.mHeaders[ownAid].mCommand = command;
                     gCommuData.mHeaders[ownAid].mCommandArg = arg;
@@ -155,21 +155,21 @@ void CCommuDataManager::UnpackPackets() {
         if (i == ownAid) {
             continue;
         }
-        u8 group = GetCommandGroup(packet->mUnk_00.mCommand);
-        gCommuData.mHeaders[i].mRequest = packet->mUnk_00.mRequest;
-        gCommuData.mHeaders[i].mRequestArg = packet->mUnk_00.mRequestArg;
-        gCommuData.mHeaders[i] = packet->mUnk_00;
+        u8 group = GetCommandGroup(packet->mHeader.mCommand);
+        gCommuData.mHeaders[i].mRequest = packet->mHeader.mRequest;
+        gCommuData.mHeaders[i].mRequestArg = packet->mHeader.mRequestArg;
+        gCommuData.mHeaders[i] = packet->mHeader;
         switch (group) {
             case 1:
             case 2:
                 gCommuData.mPlayers[i].mIsReceived = 1;
-                gCommuData.mHeaders[i] = packet->mUnk_00;
-                gCommuData.mPlayers[i].mPacketCounter = packet->mUnk_00.mPacketCounter;
-                gCommuData.mPlayers[i].mPlayerState = packet->mUnk_28_I.mPlayerState;
+                gCommuData.mHeaders[i] = packet->mHeader;
+                gCommuData.mPlayers[i].mPacketCounter = packet->mHeader.mPacketCounter;
+                gCommuData.mPlayers[i].mPlayerState = packet->mField.mPlayerState;
                 for (s32 j = 0; j < 4; j++) {
                     s32 iconBit = 1 << j;
                     if (!((gCommuData.mPlayerIconBits[i] & iconBit) ? TRUE : FALSE) &&
-                        IsBitSet(packet->mUnk_28_I.mPlayerState.mAreaAndIcons, (u8) j + 4)) {
+                        IsBitSet(packet->mField.mPlayerState.mAreaAndIcons, (u8) j + 4)) {
                         AddFoundIcon(i, j, gCommuData.mPlayers[i].mPlayerState.mAreaAndIcons & 0xf);
                         if ((gCommuData.mPlayers[i].mPlayerState.mAreaAndIcons & 0xf) ==
                             (gCommuData.mPlayers[ownAid].mPlayerState.mAreaAndIcons & 0xf)) {
@@ -179,12 +179,12 @@ void CCommuDataManager::UnpackPackets() {
                 }
                 SavePlayerPosition(i);
                 if (i == 0) {
-                    gCommuData.mUnk_08 = packet->mUnk_00.mUnk_02;
+                    gCommuData.mUnk_08 = packet->mHeader.mUnk_02;
                 }
-                gCommuData.mPlayerCommands[i].mCommand = packet->mUnk_00.mCommand;
-                gCommuData.mPlayerCommands[i].mArg = packet->mUnk_00.mCommandArg;
+                gCommuData.mPlayerCommands[i].mCommand = packet->mHeader.mCommand;
+                gCommuData.mPlayerCommands[i].mArg = packet->mHeader.mCommandArg;
                 if (group == 1) {
-                    s32 area = packet->mUnk_28_I.mPlayerState.mAreaAndIcons & 0xf;
+                    s32 area = packet->mField.mPlayerState.mAreaAndIcons & 0xf;
                     struct CommuArea *areaInfo = mAreaMap.GetArea(area);
                     s32 j;
                     s32 actorIndex;
@@ -192,17 +192,17 @@ void CCommuDataManager::UnpackPackets() {
                     actorCount = areaInfo->mActorCount;
                     actorIndex = areaInfo->mFirstActorIndex;
                     for (j = 0; j < actorCount; j++, actorIndex++) {
-                        u8 actorState = GetPackedValueTwin(packet->mUnk_28_I.mActorStates, actorIndex);
+                        u8 actorState = GetPackedValueTwin(packet->mField.mActorStates, actorIndex);
                         SetActorState(actorIndex, actorState);
                     }
-                    gCommuData.mAreaPokemonGroups[packet->mUnk_00.mPokemonGroupIndex].mPacketCounter =
-                        packet->mUnk_00.mPacketCounter;
-                    gCommuData.mAreaPokemonGroups[packet->mUnk_00.mPokemonGroupIndex].mIsReceived = 1;
+                    gCommuData.mAreaPokemonGroups[packet->mHeader.mPokemonGroupIndex].mPacketCounter =
+                        packet->mHeader.mPacketCounter;
+                    gCommuData.mAreaPokemonGroups[packet->mHeader.mPokemonGroupIndex].mIsReceived = 1;
                     for (j = 0; j < 3; j++) {
                         struct CommuAreaPokemon *areaPokemon =
-                            &gCommuData.mAreaPokemonGroups[packet->mUnk_00.mPokemonGroupIndex].mPokemon[j];
+                            &gCommuData.mAreaPokemonGroups[packet->mHeader.mPokemonGroupIndex].mPokemon[j];
                         if (areaPokemon->mArea == area) {
-                            *areaPokemon = packet->mUnk_28_I.mPokemon[j];
+                            *areaPokemon = packet->mField.mPokemon[j];
                         }
                     }
                 }
@@ -210,88 +210,89 @@ void CCommuDataManager::UnpackPackets() {
             case 3:
             case 4:
                 gCommuData.mPlayers[i].mIsReceived = 1;
-                gCommuData.mCapturePlayers[i].mUnk_04 = 1;
-                gCommuData.mHeaders[i] = packet->mUnk_00;
-                gCommuData.mCapturePlayers[i].mUnk_00 = packet->mUnk_00.mPacketCounter;
-                gCommuData.mCapturePlayers[i].mUnk_08.mUnk_08 = packet->mUnk_28_J.mUnk_08;
-                gCommuData.mPlayerCommands[i].mCommand = packet->mUnk_00.mCommand;
-                gCommuData.mPlayerCommands[i].mArg = packet->mUnk_00.mCommandArg;
-                gCommuData.mCapturePlayers[i].mUnk_08.mUnk_00 = packet->mUnk_28_J.mUnk_00;
+                gCommuData.mCapturePlayers[i].mIsReceived = TRUE;
+                gCommuData.mHeaders[i] = packet->mHeader;
+                gCommuData.mCapturePlayers[i].mPacketCounter = packet->mHeader.mPacketCounter;
+                gCommuData.mCapturePlayers[i].mPayload.mMemberData = packet->mCapture.mMemberData;
+                gCommuData.mPlayerCommands[i].mCommand = packet->mHeader.mCommand;
+                gCommuData.mPlayerCommands[i].mArg = packet->mHeader.mCommandArg;
+                gCommuData.mCapturePlayers[i].mPayload.mHeader = packet->mCapture.mHeader;
                 switch (gCommuData.mPlayerCommands[i].mCommand) {
                     case 5:
-                        gCommuData.mCapturePlayers[i].mUnk_08.mUnk_1c = packet->mUnk_28_J.mUnk_1c;
+                        gCommuData.mCapturePlayers[i].mPayload.mPokemonRecord = packet->mCapture.mPokemonRecord;
                     case 10:
-                        SetPlayerGauge(i, packet->mUnk_28_J.mUnk_08.mUnk_00);
+                        SetPlayerGauge(i, packet->mCapture.mMemberData.mGauge);
                         break;
                     case 6:
                     case 7:
-                        MIi_CpuCopyFast(&packet->mUnk_28_J, &gCommuData.mUnk_d98[i], 0x2c);
-                        gCommuData.mCapturePlayers[i].mUnk_08.mUnk_00.mUnk_03 = gCommuData.mPlayerCommands[ownAid].mArg;
+                        MIi_CpuCopyFast(&packet->mCapture, &gCommuData.mParentInfos[i], 0x2c);
+                        gCommuData.mCapturePlayers[i].mPayload.mHeader.mCaptureTarget =
+                            gCommuData.mPlayerCommands[ownAid].mArg;
                         break;
                     case 0:
                     case 11:
                         break;
                 }
                 if (i == 0) {
-                    gCommuData.mUnk_08 = packet->mUnk_00.mUnk_02;
+                    gCommuData.mUnk_08 = packet->mHeader.mUnk_02;
                 }
                 break;
             default:
-                gCommuData.mHeaders[i] = packet->mUnk_00;
-                gCommuData.mPlayerCommands[i].mCommand = packet->mUnk_00.mCommand;
-                gCommuData.mPlayerCommands[i].mArg = packet->mUnk_00.mCommandArg;
+                gCommuData.mHeaders[i] = packet->mHeader;
+                gCommuData.mPlayerCommands[i].mCommand = packet->mHeader.mCommand;
+                gCommuData.mPlayerCommands[i].mArg = packet->mHeader.mCommandArg;
                 switch (group) {
                     case 6:
                         gCommuData.mPlayers[i].mIsReceived = 1;
                         if (i == 0) {
-                            gCommuData.mQuestId = packet->mUnk_28_K.mQuestAndFlags & 0x1f;
-                            gCommuData.mIsStartRequested = (packet->mUnk_28_K.mQuestAndFlags & 0x40) ? TRUE : FALSE;
+                            gCommuData.mQuestId = packet->mWaiting.mQuestAndFlags & 0x1f;
+                            gCommuData.mIsStartRequested = (packet->mWaiting.mQuestAndFlags & 0x40) ? TRUE : FALSE;
                         }
-                        SetWaitingPlayer(i, &packet->mUnk_28_K);
-                        gCommuData.mIsPlayerReady[i] = (packet->mUnk_28_K.mQuestAndFlags & 0x80) ? TRUE : FALSE;
-                        gCommuData.mUnk_10a0[i].mUnk_00 = packet->mUnk_28_K.mUnk_2c;
-                        gCommuData.mUnk_10a0[i].mUnk_02 = packet->mUnk_28_K.mUnk_0b;
-                        gCommuData.mPlayers[i].mPlayerState = packet->mUnk_28_K.mPlayerState;
-                        SetPlayerName(i, packet->mUnk_28_K.mName);
+                        SetWaitingPlayer(i, &packet->mWaiting);
+                        gCommuData.mIsPlayerReady[i] = (packet->mWaiting.mQuestAndFlags & 0x80) ? TRUE : FALSE;
+                        gCommuData.mPlayerPartners[i].mPartnerState = packet->mWaiting.mPartnerState;
+                        gCommuData.mPlayerPartners[i].mMultiPlayLevel = packet->mWaiting.mMultiPlayLevel;
+                        gCommuData.mPlayers[i].mPlayerState = packet->mWaiting.mPlayerState;
+                        SetPlayerName(i, packet->mWaiting.mName);
                         SavePlayerPosition(i);
                         break;
                     case 7: {
-                        s32 step = packet->mUnk_28_L.mSyncStep;
+                        s32 step = packet->mList.mSyncStep;
                         SetSyncStep(i, step);
                         if (i == 0) {
                             s32 counts[4];
                             if (gCommuData.mClearTimeLeft == -1) {
-                                gCommuData.mClearTimeLeft = packet->mUnk_28_L.mClearTimeLeft;
+                                gCommuData.mClearTimeLeft = packet->mList.mClearTimeLeft;
                             }
-                            gCommuData.mFailReason = packet->mUnk_28_L.mFailReason;
-                            s32 idCount = packet->mUnk_28_L.mCount;
+                            gCommuData.mFailReason = packet->mList.mFailReason;
+                            s32 idCount = packet->mList.mCount;
                             for (s32 j = 0; j < 4; j++) {
                                 counts[j] = 0;
                             }
                             for (s32 j = 0; j < idCount; j++) {
-                                s32 owner = (packet->mUnk_28_L.mOwners >> (j * 2)) & 3;
+                                s32 owner = (packet->mList.mOwners >> (j * 2)) & 3;
                                 gCommuData.mPlayerPokemon[owner].mPokemonIds[counts[owner]] =
-                                    packet->mUnk_28_L.mPokemonIds[j];
+                                    packet->mList.mPokemonIds[j];
                                 gCommuData.mPlayerPokemon[owner].mOwners[counts[owner]] = owner;
                                 counts[owner]++;
                             }
                             for (s32 j = 0; j < 4; j++) {
                                 gCommuData.mPlayerPokemon[j].mCount = counts[j];
                             }
-                            gCommuData.mListChangeCounts[0] = packet->mUnk_28_L.mListChangeCounts[ownAid];
+                            gCommuData.mListChangeCounts[0] = packet->mList.mListChangeCounts[ownAid];
                         } else if (ownAid == 0) {
                             switch (step) {
                                 case 1: {
-                                    s32 idCount = packet->mUnk_28_L.mCount;
-                                    SetPlayerPokemonList(i, idCount, &packet->mUnk_28_L);
-                                    gCommuData.mListChangeCounts[i] = packet->mUnk_28_L.mListChangeCounts[i];
+                                    s32 idCount = packet->mList.mCount;
+                                    SetPlayerPokemonList(i, idCount, &packet->mList);
+                                    gCommuData.mListChangeCounts[i] = packet->mList.mListChangeCounts[i];
                                     break;
                                 }
                                 case 2:
                                 case 3:
                                 case 4:
                                 case 5:
-                                    if (packet->mUnk_28_L.mListChangeCounts[i] != gCommuData.mListChangeCounts[i]) {
+                                    if (packet->mList.mListChangeCounts[i] != gCommuData.mListChangeCounts[i]) {
                                         s32 destination = 0;
                                         switch (step) {
                                             case 2:
@@ -308,14 +309,14 @@ void CCommuDataManager::UnpackPackets() {
                                                 break;
                                         }
                                         PokemonIdList list;
-                                        s32 idCount = packet->mUnk_28_L.mCount;
+                                        s32 idCount = packet->mList.mCount;
                                         for (s32 j = 0; j < idCount; j++) {
-                                            list.mPokemonIds[j] = packet->mUnk_28_L.mPokemonIds[j];
+                                            list.mPokemonIds[j] = packet->mList.mPokemonIds[j];
                                             list.mOwners[j] = i;
                                         }
                                         list.mCount = idCount;
                                         MovePokemonIds(i, &list, destination);
-                                        gCommuData.mListChangeCounts[i] = packet->mUnk_28_L.mListChangeCounts[i];
+                                        gCommuData.mListChangeCounts[i] = packet->mList.mListChangeCounts[i];
                                     }
                                     break;
                             }
@@ -323,7 +324,7 @@ void CCommuDataManager::UnpackPackets() {
                         break;
                     }
                     case 8:
-                        gCommuData.mChunks[i] = packet->mUnk_28_M;
+                        gCommuData.mChunks[i] = packet->mChunk;
                         break;
                 }
                 break;
@@ -404,8 +405,8 @@ void CCommuDataManager::CombinePlayerStatuses() {
     shownBits |= gCommuData.mSharedMasks.mShownBits;
     gCommuData.mSharedMasks.mShownBits = shownBits & ~removeBits;
     gCommuData.mSharedMasks.mCaughtBits = caughtBits | gCommuData.mSharedMasks.mCaughtBits;
-    heldBits = (heldBits | gCommuData.mSharedMasks.mUnk_04) & ~clearBits;
-    gCommuData.mSharedMasks.mUnk_04 = heldBits & gCommuData.mSharedMasks.mShownBits;
+    heldBits = (heldBits | gCommuData.mSharedMasks.mHeldBits) & ~clearBits;
+    gCommuData.mSharedMasks.mHeldBits = heldBits & gCommuData.mSharedMasks.mShownBits;
     gCommuData.mSharedMasks.mSignalBits = signalBits | gCommuData.mSharedMasks.mSignalBits;
 }
 
@@ -467,7 +468,7 @@ void CCommuDataManager::UpdateCommands() {
         aidBit <<= 1;
     }
     for (u8 i = 0; i < 4; i++) {
-        mUnk_0c[i] = 0;
+        mIsCommandSet[i] = FALSE;
     }
     for (u8 i = 0; i < 4; i++) {
         if (HasReceived(i) != 0) {
@@ -506,7 +507,7 @@ void CCommuDataManager::UpdateCommands() {
                     } else {
                         newArg = requestArgs[i];
                         newCommand = 6;
-                        gCommuData.mCapturePlayers[i].mUnk_08.mUnk_00.mUnk_03 = newArg;
+                        gCommuData.mCapturePlayers[i].mPayload.mHeader.mCaptureTarget = newArg;
                     }
                     commands[i] = newCommand;
                     args[i] = newArg;
@@ -705,7 +706,7 @@ s32 data_020b7cc0;
 s32 gHostCount;
 BOOL gIsAcceptingEntry;
 WMBssDesc gHostList[14];
-struct Unk020b874c gCommuData;
+struct CommuData gCommuData;
 s32 gCommandGroupStarts[11] = {0, 1, 3, 4, 0xa, 0xf, 0x12, 0x13, 0x14, 0x15, 0x16};
 s32 gHostUnseenFrames[14];
 
@@ -722,7 +723,7 @@ static inline struct CommuPacketHeader *GetHeader(s32 aid) {
 void CCommuDataManager::SetPlayerCommand(u8 aid, s32 command, u16 arg) {
     GetHeader(GetAid())->mPlayerCommands[aid] = command;
     GetHeader(GetAid())->mPlayerArgs[aid] = arg;
-    mUnk_0c[aid] = 1;
+    mIsCommandSet[aid] = TRUE;
     gCommuData.mPlayerCommands[aid].mHostCommand = command;
     gCommuData.mPlayerCommands[aid].mHostArg = arg;
 }
@@ -1066,15 +1067,15 @@ s32 CCommuDataManager::MovePokemonIds(s32 fromPlayer, struct PokemonIdList *move
 }
 
 s32 func_020445a8(void *manager, s32 aid) {
-    return (u32) (gCommuData.mUnk_10a0[aid].mUnk_00 << 0x18) >> 0x1c;
+    return (u32) (gCommuData.mPlayerPartners[aid].mPartnerState << 0x18) >> 0x1c;
 }
 
 s32 func_020445c4(void *manager, s32 aid) {
-    return (u32) (gCommuData.mUnk_10a0[aid].mUnk_00 << 0x14) >> 0x1c;
+    return (u32) (gCommuData.mPlayerPartners[aid].mPartnerState << 0x14) >> 0x1c;
 }
 
 s32 func_020445e0(void *manager, s32 aid) {
-    return (u32) (gCommuData.mUnk_10a0[aid].mUnk_00 << 0x10) >> 0x1c;
+    return (u32) (gCommuData.mPlayerPartners[aid].mPartnerState << 0x10) >> 0x1c;
 }
 
 char *CCommuDataManager::GetPlayerName(s32 aid) {

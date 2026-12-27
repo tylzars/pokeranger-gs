@@ -1711,12 +1711,12 @@ s32 GetCaptureResultSyscall(void) {
 }
 
 s32 func_ov002_0211a7c8(s32 *args) {
-    gCaptureData.mSetup.mUnk_02 = *args;
+    gCaptureData.mSetup.mCaptureBgIndex = *args;
     return 0;
 }
 
 s32 func_ov002_0211a7e0(s32 *args) {
-    gCaptureData.mSetup.mUnk_04 = *args;
+    gCaptureData.mSetup.mWeather = *args;
     return 0;
 }
 

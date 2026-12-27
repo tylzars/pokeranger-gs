@@ -30,5 +30,5 @@ void PartyNpcParamTable::Load(s32 fileId) {
 }
 
 PartyNpcParam *PartyNpcParamTable::GetEntry(s32 partyNpcId) {
-    return (PartyNpcParam *) mUnk_00.GetRow(partyNpcId);
+    return (PartyNpcParam *) mFile.GetRow(partyNpcId);
 }

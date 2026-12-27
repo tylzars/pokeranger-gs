@@ -61,7 +61,7 @@ s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL is
     mIsFinalCapture = isFinal;
     mNextStateId = 3;
     mNextStateArg = 0;
-    bgIndex = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_68;
+    bgIndex = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mCaptureBgIndex;
     seqKind = 0;
     if (isFinal != 0) {
         switch (bgIndex) {
@@ -87,7 +87,7 @@ s32 CCommuContext::RequestCaptureStart(u16 pokemonId, u16 captureTarget, BOOL is
                 bgIndex = 0x40;
                 break;
         }
-        questValue = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_69;
+        questValue = gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalSeqKind;
         switch (questValue) {
             default:
                 if (questValue == 2) {
@@ -185,7 +185,7 @@ void CCommuContext::UpdateWarpPoints(s32 a1) {
                 break;
             case (u8) COMMU_EXIT_GOAL:
                 if (c == 0) {
-                    s32 k = UpdateWarpPoints_inline6(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mUnk_69);
+                    s32 k = UpdateWarpPoints_inline6(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalSeqKind);
                     if (IsEveryPlayerNear(*h->GetPosition(), 0xa8000, k)) {
                         gCommuData.mIsTimerRunning = 0;
                         GetPlayerStatus(c)->mFlags |= 1ULL << 49;
@@ -273,7 +273,7 @@ static inline BOOL func_ov002_02110668_inline3() {
 }
 
 static inline BOOL func_ov002_02110668_inline4() {
-    return gCommuData.mUnk_1199 == 1;
+    return gCommuData.mShowsPlayerText == 1;
 }
 
 static inline void func_ov002_02110668_inline(Vec2 &a, long b) {

@@ -24,13 +24,13 @@
 PokePortTable gPokePortTable;
 
 void PokePortTable::Unload() {
-    mUnk_04.Unload();
+    mFile.Unload();
 }
 
 void PokePortTable::Load() {
-    gBinaryFileLoadManage->Load(&mUnk_04, 0x2539, 0, 0);
+    gBinaryFileLoadManage->Load(&mFile, 0x2539, 0, 0);
 }
 
 struct PokePortRow *PokePortTable::GetEntry(u16 pokePortId) {
-    return (struct PokePortRow *) mUnk_04.GetRow(pokePortId);
+    return (struct PokePortRow *) mFile.GetRow(pokePortId);
 }

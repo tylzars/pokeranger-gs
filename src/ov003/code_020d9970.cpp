@@ -107,9 +107,9 @@ void CapturePartyList::InitFromCapture() {
         struct PokeParam *pokeParam = gPokeParamTable.GetEntry(mPokemonIds[i]);
         mBrowserNumbers[i] = pokeParam->mBrowserNumber;
         mIconIndices[i] = pokeParam->mIconNumber;
-        mUnk_64[i] = pokeParam->mFieldMoveKind;
+        mFieldMoveKinds[i] = pokeParam->mFieldMoveKind;
         mRowAnims[i] = pokeParam->mFieldMoveLevel;
-        mUnk_a4[i] = pokeParam->mAssistKind;
+        mAssistKinds[i] = pokeParam->mAssistKind;
         mPokemonCount++;
     }
     mPokemonIds[mPokemonCount] = targetEntry->mPokemonId;
@@ -117,9 +117,9 @@ void CapturePartyList::InitFromCapture() {
         struct PokeParam *targetParam = gPokeParamTable.GetEntry(mPokemonIds[mPokemonCount]);
         mBrowserNumbers[mPokemonCount] = targetParam->mBrowserNumber;
         mIconIndices[mPokemonCount] = targetParam->mIconNumber;
-        mUnk_64[mPokemonCount] = targetParam->mFieldMoveKind;
+        mFieldMoveKinds[mPokemonCount] = targetParam->mFieldMoveKind;
         mRowAnims[mPokemonCount] = targetParam->mFieldMoveLevel;
-        mUnk_a4[mPokemonCount] = targetParam->mAssistKind;
+        mAssistKinds[mPokemonCount] = targetParam->mAssistKind;
         mPokemonCount++;
     }
     mListMessages = gMessageFiles.FindOrLoad(0x10000e4);
@@ -157,23 +157,24 @@ s32 CapturePartyList::AdvanceLoad() {
                                                                fileBase + 0xe7c, 1, 1);
                 }
                 for (s32 i = 0; i < mPokemonCount; i++) {
-                    fileBase = mUnk_64[i] * 4;
+                    fileBase = mFieldMoveKinds[i] * 4;
                     s32 cellId = fileBase + 0xe4a;
                     s32 animId = fileBase + 0xe49;
                     s32 charId = fileBase + 0xe4b;
                     s32 paletteId = fileBase + 0xe4c;
                     s32 paletteSpec = i == 0 ? 2 : -2;
-                    mUnk_108[i] = mMenuManager->LoadObjFiles(1, cellId, animId, charId, paletteId, paletteSpec, 1);
+                    mFieldMoveFiles[i] =
+                        mMenuManager->LoadObjFiles(1, cellId, animId, charId, paletteId, paletteSpec, 1);
                     mMenuManager->SetButtonAnimation(1, i + 8, mRowAnims[i]);
                 }
                 for (s32 i = 0; i < mPokemonCount; i++) {
-                    fileBase = mUnk_a4[i] * 4;
+                    fileBase = mAssistKinds[i] * 4;
                     s32 cellId = fileBase + 0xe02;
                     s32 animId = fileBase + 0xe01;
                     s32 charId = fileBase + 0xe03;
                     s32 paletteId = fileBase + 0xe04;
                     s32 paletteSpec = i == 0 ? 2 : -2;
-                    mUnk_128[i] = mMenuManager->LoadObjFiles(1, cellId, animId, charId, paletteId, paletteSpec, 1);
+                    mAssistFiles[i] = mMenuManager->LoadObjFiles(1, cellId, animId, charId, paletteId, paletteSpec, 1);
                 }
                 mLoadStep = 2;
             }
@@ -185,10 +186,10 @@ s32 CapturePartyList::AdvanceLoad() {
                     mMenuManager->SetExtObjAnimation(1, i + 0x20, mIconFiles[i], 0);
                 }
                 for (s32 i = 0; i < mPokemonCount; i++) {
-                    mMenuManager->SetExtObjAnimation(1, i + 0x10, mUnk_108[i], 0);
+                    mMenuManager->SetExtObjAnimation(1, i + 0x10, mFieldMoveFiles[i], 0);
                 }
                 for (s32 i = 0; i < mPokemonCount; i++) {
-                    mMenuManager->SetExtObjAnimation(1, i + 0x18, mUnk_128[i], 0);
+                    mMenuManager->SetExtObjAnimation(1, i + 0x18, mAssistFiles[i], 0);
                 }
                 mMenuManager->InitLabelTextBox(1, 0x29, 0, 0x1000115, -1, -1);
                 for (s32 i = 0; i < mPokemonCount; i++) {

@@ -125,10 +125,10 @@ static inline u8 func_v0_inline6(SaveData *a, s32 b) {
 
 static inline void func_ov003_02106744_inline(struct CaptureSetup *p) {
     p->mSeqKind = 0;
-    p->mUnk_02 = 0xffff;
-    p->mUnk_04 = 0;
+    p->mCaptureBgIndex = 0xffff;
+    p->mWeather = 0;
     p->mFlags = 0;
-    p->mUnk_0c = 1;
+    p->mUsesPartner = 1;
     p->mTutorialIndex = 0;
     p->mMessageIndex = 1;
 }
@@ -168,19 +168,19 @@ void CSkyCaptureBeforeState::Enter(CStaffrollContext *context) {
     SaveData *saveData = &gSaveData;
     struct CapturePlayerEntry *playerEntry = gCaptureData.mPlayers;
     playerEntry->mLevelPoints = func_v0_inline2(saveData);
-    playerEntry->mUnk_04 = saveData->func_0205d804();
-    playerEntry->mUnk_06 = saveData->func_0205d860();
+    playerEntry->mPower = saveData->func_0205d804();
+    playerEntry->mLineLength = saveData->func_0205d860();
     playerEntry->mLevel = func_v0_inline3(saveData);
     playerEntry->mGaugeValue = skyContext->mPlayer.mGaugeValue;
     playerEntry->mGaugeMax = skyContext->mPlayer.mGaugeMax;
     playerEntry->mSecondGaugeValue = func_v0_inline4(saveData);
     playerEntry->mSecondGaugeMax = saveData->GetSecondGaugeMax();
-    playerEntry->mUnk_0d = func_v0_inline5(saveData);
+    playerEntry->mMaxChargeLevel = func_v0_inline5(saveData);
     struct SaveBlock *saveBlock = func_v0_inline(saveData);
     for (s32 j = 0; j < 7; j++) {
-        playerEntry->mUnk_11[j] = saveBlock->mCustomUpgradeLevels[j];
+        playerEntry->mCustomUpgradeLevels[j] = saveBlock->mCustomUpgradeLevels[j];
     }
-    playerEntry->mUnk_18 = saveData->mUnk_0c;
+    playerEntry->mIsUndamaged = saveData->mUnk_0c;
 
     SkyCaptureGroupTable *table = &gSkyCaptureGroupTable;
     for (s32 k = 0; k < 10; k++) {

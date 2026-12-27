@@ -92,15 +92,16 @@ void CSkyCaptureAfterState::Enter(CStaffrollContext *context) {
             for (s32 j = 0; j < table->mGroups[i].mPokemonCount; j++) {
                 PokeParam *pokemon = gPokeParamTable.GetEntry(GetGroupPokemon(table, i, j)->mDirectionKind);
                 saveData->AddCaptureCount(pokemon->mBrowserNumber, 1);
-                if (outcome->mRecordUpdate.mUnk_09 == 6 && saveData->GetBrowserState(pokemon->mBrowserNumber) != 6) {
+                if (outcome->mRecordUpdate.mBrowserState == 6 &&
+                    saveData->GetBrowserState(pokemon->mBrowserNumber) != 6) {
                     saveData->AddCustomPoints(1);
                 }
-                saveData->SetBrowserState(pokemon->mBrowserNumber, outcome->mRecordUpdate.mUnk_09, FALSE);
+                saveData->SetBrowserState(pokemon->mBrowserNumber, outcome->mRecordUpdate.mBrowserState, FALSE);
             }
         }
-        saveData->SetLevel(outcome->mRecordUpdate.mUnk_04);
-        saveData->SetLevelPoints(outcome->mRecordUpdate.mUnk_00);
-        saveData->func_0205db34(outcome->mRecordUpdate.mUnk_0a);
+        saveData->SetLevel(outcome->mRecordUpdate.mLevel);
+        saveData->SetLevelPoints(outcome->mRecordUpdate.mLevelPoints);
+        saveData->func_0205db34(outcome->mRecordUpdate.mIsUndamaged);
         if (context->mMode == SKY_MODE_SKY) {
             CSkyEnemyObject *enemy = context->mPlayer.mTargetEnemy;
             enemy->Disable();
@@ -115,8 +116,8 @@ void CSkyCaptureAfterState::Enter(CStaffrollContext *context) {
             }
         }
     }
-    context->mPlayer.mGaugeMax = outcome->mRecordUpdate.mUnk_06;
-    context->mPlayer.mGaugeValue = outcome->mRecordUpdate.mUnk_05;
+    context->mPlayer.mGaugeMax = outcome->mRecordUpdate.mGaugeMax;
+    context->mPlayer.mGaugeValue = outcome->mRecordUpdate.mGaugeValue;
     context->mPlayer.ClearTarget(NULL);
     GetCapturePokemonSkillManage()->StopSkills();
     mState = SKY_CAPTURE_AFTER_STATE_START;

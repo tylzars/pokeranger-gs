@@ -142,7 +142,7 @@ void CBrowserScene::LoadResource() {
     mListedViewKind = BROWSER_VIEW_LIST;
     mFilterValue = 0;
     mViewKind = BROWSER_VIEW_LIST;
-    mEntryCount = gBrowserTable.mUnk_00.GetRowCount();
+    mEntryCount = gBrowserTable.mFile.GetRowCount();
     for (i = 0; i < mEntryCount; i++) {
         mListedPokemonIds[i] = -1;
     }

@@ -58,7 +58,7 @@ void CapturePartyAssist::UpdateAct(s32 frames) {
             }
             break;
         case CAPTURE_PARTY_ASSIST_ACT_ATTACK:
-            if (mPokeParam->mUnk_54 != 0 || mAttackAnimLoops != FALSE) {
+            if (mPokeParam->mSkillHoldFrameCount != 0 || mAttackAnimLoops != FALSE) {
                 if (mTimer != 0) {
                     mTimer--;
                 } else if (mSkill->mIsRunning == FALSE) {

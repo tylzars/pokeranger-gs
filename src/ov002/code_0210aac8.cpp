@@ -190,7 +190,7 @@ void CCommuField::LoadResource() {
     initData.mUnk_56 = 1;
     initData.mUnk_57 = area->mMapNumber;
     initData.mUnk_58 = area->mMapSubNumber;
-    initData.mUnk_60 = area->mUnk_08;
+    initData.mUnk_60 = area->mCollisionFileNumber;
     initData.mUnk_62 = area->mPlacementFileNumber;
     initData.mUnk_64 = 0xffff;
     initData.mUnk_66 = 0xffff;

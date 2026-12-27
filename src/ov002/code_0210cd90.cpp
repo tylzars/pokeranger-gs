@@ -131,7 +131,7 @@ void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
     mPlayerGauge->SetGaugeValue(gaugeValue, FALSE);
     if (commuData->CountConnected() > 1) {
         mPlayerGauge->SetButtonMask(PLAYER_GAUGE_SHOW_RIGHT);
-        if (func_ov002_0210d3ec_inline2(&gCommuData.mUnk_1199)) {
+        if (func_ov002_0210d3ec_inline2(&gCommuData.mShowsPlayerText)) {
             mPlayerGauge->SetButtonVariant(0);
         } else {
             mPlayerGauge->SetButtonVariant(1);
@@ -158,7 +158,7 @@ void CCommuContext::InitField(Unk0203f4a8 *mapParams) {
     *playerDataManage = *mapDataManage;
     s32 *questState = &gCommuData.mQuestState;
     u8 *startMemberMask = &gCommuData.mStartMemberMask;
-    s8 *v12 = &gCommuData.mUnk_1199;
+    s8 *v12 = &gCommuData.mShowsPlayerText;
     for (s32 i = 0; i < 4; i++) {
         GetPlayerParty(i)->InitActors(1);
         CCommuPlayer *commuPlayer = (CCommuPlayer *) gCommuPlayerManage.AddActor(NULL, TRUE);
@@ -411,7 +411,7 @@ void CCommuContext::UpdateField(s32 elapsedFrames, CCommuDataManager *commuData)
                     if (gCommuData.mAreaObjects[i].mArea == func_ov002_0210dccc_inline(ownState)) {
                         if (!func_ov002_0210dccc_inline8(gCommuData.mAreaObjects[i].mPokemonIndex)) {
                             mTargetObjectManage->GetActor(gCommuData.mAreaObjects[i].mActorIndex)->Disable();
-                        } else if (commuData->GetActorState(gCommuData.mAreaObjects[i].mUnk_03) != 2) {
+                        } else if (commuData->GetActorState(gCommuData.mAreaObjects[i].mBoxIndex) != 2) {
                             PlaceTreasureBox(i, TRUE);
                         }
                     }
@@ -605,7 +605,7 @@ void CCommuContext::JumpToStartPoint(s32 areaIndex, s32 startPoint, CCommuDataMa
     mapParams.mUnk_56 = 1;
     mapParams.mUnk_57 = area->mMapNumber;
     mapParams.mUnk_58 = area->mMapSubNumber;
-    mapParams.mUnk_60 = area->mUnk_08;
+    mapParams.mUnk_60 = area->mCollisionFileNumber;
     mapParams.mUnk_62 = area->mPlacementFileNumber;
     mapParams.mUnk_64 = 0xffff;
     mapParams.mUnk_66 = 0xffff;
@@ -670,7 +670,7 @@ s32 CCommuContext::FillPokemonPlacements(s32 areaIndex, struct Unkov002_0212c268
             placements->mUnk_04 = *FillPokemonPlacements_inline2(groupIndex, slot);
             placements->mUnk_08 = x << 12;
             placements->mUnk_0c = y << 12;
-            placements->mUnk_10 = record->mUnk_0c;
+            placements->mUnk_10 = record->mSendArg;
             placements->mUnk_12 = 1;
             placements->mUnk_13 = 0;
             placements++;
@@ -827,7 +827,7 @@ void CCommuContext::SetupMap(Unk0203f4a8 *mapParams) {
             box->mParamIndex = 0x10c;
             box->SetFacingAngle(0);
             box->SetPlacementData(26, 0, 0, 0, 0, 7);
-            ((CFieldTargetObjectTreasureBox *) box)->mPokemonId = gCommuData.mAreaObjects[i].mUnk_04;
+            ((CFieldTargetObjectTreasureBox *) box)->mPokemonId = gCommuData.mAreaObjects[i].mPokemonId;
         }
     }
     RestoreTargetStates(commuData);
@@ -1228,8 +1228,8 @@ void CCommuContext::CheckStateChange() {
     isFinalSignaled = CheckStateChange_inline(gCommuData.mSharedMasks.mSignalBits, 1);
     if (isFinalSignaled) {
         player = &gCommuData.mPlayers[aid];
-        if (!(player->mUnk_210 & 1)) {
-            player->mUnk_210 |= 1;
+        if (!(player->mFlags & COMMU_PLAYER_FLAG_FINAL_REQUESTED)) {
+            player->mFlags |= COMMU_PLAYER_FLAG_FINAL_REQUESTED;
             RequestCaptureStart(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalPokemonId, 0, TRUE);
             mIsFinalRequested = TRUE;
             return;

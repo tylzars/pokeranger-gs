@@ -14,14 +14,14 @@ public:
     /* 004 */ s32 mBrowserNumbers[8];
     /* 024 */ s32 mPokemonIds[8];
     /* 044 */ s32 mIconIndices[8];
-    /* 064 */ s32 mUnk_64[8];
+    /* 064 */ s32 mFieldMoveKinds[8];
     /* 084 */ s32 mRowAnims[8];
-    /* 0a4 */ s32 mUnk_a4[8];
+    /* 0a4 */ s32 mAssistKinds[8];
     /* 0c4 */ BOOL mHasMarker[8];
     /* 0e4 */ class MenuManager *mMenuManager;
     /* 0e8 */ struct ObjFiles *mIconFiles[8];
-    /* 108 */ struct ObjFiles *mUnk_108[8];
-    /* 128 */ struct ObjFiles *mUnk_128[8];
+    /* 108 */ struct ObjFiles *mFieldMoveFiles[8];
+    /* 128 */ struct ObjFiles *mAssistFiles[8];
 };
 
 class PartyList : public PartyListBase {
@@ -50,15 +50,15 @@ public:
     /* 00 */ class MenuManager *mMenuManager;
     /* 04 */ s32 mLoadStep;
     /* 08 */ struct ObjFiles *mImageFiles;
-    /* 0c */ struct ObjFiles *mUnk_0c;
-    /* 10 */ struct ObjFiles *mUnk_10;
+    /* 0c */ struct ObjFiles *mAssistFiles;
+    /* 10 */ struct ObjFiles *mFieldMoveFiles;
     /* 14 */ s32 mPokemonId;
     /* 18 */ s32 mBrowserNumber;
     /* 1c */ s32 mImageIndex;
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mFieldMoveKind;
     /* 24 */ s32 mButtonAnim;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 28 */ s32 mAssistKind;
+    /* 2c */ s32 mAssistRateIndex;
     /* 30 */ s32 mBrowserState;
     /* 34 */ BOOL mIsReloadPending;
 };

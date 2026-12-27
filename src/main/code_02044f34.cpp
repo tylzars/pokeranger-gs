@@ -152,11 +152,11 @@ s32 CCommuScene::Update() {
         ownManager = gCommuDataManager;
         gCommuData.mUnk_08 = 0;
         header = &gCommuData.mHeaders[ownManager->GetAid()];
-        header->mUnk_04 = (header->mUnk_04 & 0xf) | 0x10;
+        header->mAidAndCaptureOngoing = (header->mAidAndCaptureOngoing & 0xf) | 0x10;
         mIsFrameSynced = TRUE;
     }
     updateManager = gCommuDataManager;
-    gCommuData.mUnk_04 = 0;
+    gCommuData.mRunsActScripts = FALSE;
     updateManager->Update();
     requestedScene = mNextSceneId;
     if (requestedScene == -4) {
@@ -344,7 +344,7 @@ void CCommuScene::UpdateWaitingRoom() {
     if (mIsFrameSynced == 0) {
         return;
     }
-    gCommuData.mUnk_04 = 1;
+    gCommuData.mRunsActScripts = TRUE;
     mNextSceneId = mSceneManage.Update();
     if (mNextSceneId != SCENE_ID_COMMU_AREA_CHANGE) {
         if (mNextSceneId == SCENE_ID_COMMU_WAITING_ROOM) {
@@ -357,7 +357,7 @@ void CCommuScene::UpdateWaitingRoom() {
 
 void CCommuScene::UpdateQuest() {
     if (mIsFrameSynced != 0) {
-        gCommuData.mUnk_04 = 1;
+        gCommuData.mRunsActScripts = TRUE;
         mNextSceneId = mSceneManage.Update();
     }
     TryStartExit();
@@ -371,7 +371,7 @@ void CCommuScene::UpdateFieldReturn() {
         return;
     }
     manager = gCommuDataManager;
-    gCommuData.mUnk_04 = 1;
+    gCommuData.mRunsActScripts = TRUE;
     if (gCommuDataManager->GetPlayerMode(manager->GetAid()) != 1 || gCommuDataManager->GetPlayerMode(0) != 1) {
         SetRequest(1, 0);
         gCommuData.mRequestArg = 0;
@@ -394,7 +394,7 @@ void CCommuScene::UpdateQuestDisconnect(s32 unused) {
 
     faders = &gScreenFaders;
     if (mIsFrameSynced != 0) {
-        gCommuData.mUnk_04 = 0;
+        gCommuData.mRunsActScripts = FALSE;
     }
     manager = gCommuDataManager;
     if (manager->IsIdle() == 0 && gCommuData.mUseWireless != 0) {
@@ -420,7 +420,7 @@ void CCommuScene::UpdateQuestDisconnect(s32 unused) {
             if (sceneId == SCENE_ID_COMMU_CAPTURE) {
                 requestedScene = mNextSceneId;
                 if (requestedScene == -2) {
-                    gCommuData.mUnk_f94++;
+                    gCommuData.mCaptureCount++;
                 }
             }
         }
@@ -452,7 +452,7 @@ void CCommuScene::UpdateErrorExit(s32 unused) {
     ScreenFaders *faders = &gScreenFaders;
 
     if (mIsFrameSynced != 0) {
-        gCommuData.mUnk_04 = 0;
+        gCommuData.mRunsActScripts = FALSE;
     }
     manager = gCommuDataManager;
     if (manager->IsIdle() == 0 && gCommuData.mUseWireless != 0) {
@@ -492,7 +492,7 @@ void CCommuScene::UpdateMemberSelectRetry(s32 unused) {
     CCommuDataManager *endManager;
 
     if (mIsFrameSynced != 0) {
-        gCommuData.mUnk_04 = 0;
+        gCommuData.mRunsActScripts = FALSE;
     }
     manager = gCommuDataManager;
     if (manager->IsIdle() == 0 && gCommuData.mUseWireless != 0) {
@@ -773,8 +773,8 @@ void OnCommuVBlank(void) {
     struct CommuPacket *packet = gCommuDataManager->GetOtherSendPacket();
 
     gCommuData.mHeaders[aid].mPacketCounter++;
-    packet->mUnk_00.mPacketCounter = gCommuData.mHeaders[aid].mPacketCounter;
-    SetLow48Bits(&packet->mUnk_18.mFlags, gCommuData.mOwnOpenedBoxes);
+    packet->mHeader.mPacketCounter = gCommuData.mHeaders[aid].mPacketCounter;
+    SetLow48Bits(&packet->mPlayerStatus.mFlags, gCommuData.mOwnOpenedBoxes);
     if (aid == 0) {
         s32 timeLeft = gCommuData.mPlayerStatuses[0].mKindAndTime & 0xffffff;
 
@@ -784,7 +784,7 @@ void OnCommuVBlank(void) {
             }
             SetLow24Bits(&gCommuData.mPlayerStatuses[0].mKindAndTime, timeLeft);
         }
-        SetLow24Bits(&packet->mUnk_18.mKindAndTime, timeLeft);
+        SetLow24Bits(&packet->mPlayerStatus.mKindAndTime, timeLeft);
     }
     gCommuDataManager->UpdateDataSharing();
     if (gCommuDataManager->IsSyncStalled() == 0) {
@@ -795,13 +795,13 @@ void OnCommuVBlank(void) {
             if (gCommuDataManager->HasReceived(i) != 0) {
                 struct CommuPacket *received = gCommuDataManager->GetReceivedPacket(i);
 
-                gCommuData.mPlayerOpenedBoxes[i] = received->mUnk_18.mFlags & 0x0000ffffffffffffULL;
+                gCommuData.mPlayerOpenedBoxes[i] = received->mPlayerStatus.mFlags & 0x0000ffffffffffffULL;
                 if (i != aid) {
                     struct CommuPlayerStatus *status = &gCommuData.mPlayerStatuses[i];
 
-                    status->mKindAndTime = received->mUnk_18.mKindAndTime;
-                    status->mFlags = received->mUnk_18.mFlags;
-                    status->mArg = received->mUnk_18.mArg;
+                    status->mKindAndTime = received->mPlayerStatus.mKindAndTime;
+                    status->mFlags = received->mPlayerStatus.mFlags;
+                    status->mArg = received->mPlayerStatus.mArg;
                 }
             }
         }
@@ -942,11 +942,12 @@ void CCommuScene::SetOwnPlayerRecord() {
 
     player = &gCommuData.mPlayers[(aid = gCommuDataManager->GetAid())];
     player->mPokemonId = gSaveData.GetMultiPartnerPokemonId();
-    gCommuData.mUnk_10a0[aid].mUnk_00 =
+    gCommuData.mPlayerPartners[aid].mPartnerState =
         *(u16 *) &((struct SaveBlock *) ((saveWords = (s32 *) gSaveData.mBlock) + (saveIndex = gSaveData.mWordOffset)))
              ->mMultiPartners[gSaveData.GetMultiPartnerIndex()];
-    gCommuData.mUnk_10a0[aid].mUnk_02 = ((struct SaveBlock *) (saveWords + saveIndex))->mMultiPlayLevel ^
-                                        ((struct SaveBlock *) (saveWords + saveIndex))->mMultiPlayLevelKey;
+    gCommuData.mPlayerPartners[aid].mMultiPlayLevel =
+        ((struct SaveBlock *) (saveWords + saveIndex))->mMultiPlayLevel ^
+        ((struct SaveBlock *) (saveWords + saveIndex))->mMultiPlayLevelKey;
     player->mPlayerSex = (u32) (saveWords[saveIndex] << 0x1f) >> 0x1f;
 }
 
@@ -996,7 +997,7 @@ void CCommuScene::SetupQuestFailureScene(CMultiPlayQuestFailureScene *scene) {
     scene->SetGainedPoints(gCommuData.mBonusPoints);
 }
 
-static inline u8 GetPlayerSex(Unk020b874c *data, u8 aid) {
+static inline u8 GetPlayerSex(CommuData *data, u8 aid) {
     return data->mPlayers[aid].mPlayerSex;
 }
 
@@ -1029,7 +1030,7 @@ void CCommuScene::SetupQuestResultScene(CMultiPlayQuestResultScene *scene) {
     memberMask = gCommuData.mStartMemberMask;
     scene->SetMemberMask(memberMask, manager->GetAid());
     scene->SetSecondsLeft(clearTimeLeft / 0x3c);
-    scene->SetCaptureCount(gCommuData.mUnk_f94);
+    scene->SetCaptureCount(gCommuData.mCaptureCount);
     scene->SetQuestId(gCommuData.mQuestId);
     scene->SetRankPokemonId(gCommuData.mRankPokemonIds[timeRank]);
     scene->SetFinalPokemonId(gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mFinalPokemonId);

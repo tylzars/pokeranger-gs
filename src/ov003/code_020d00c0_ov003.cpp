@@ -248,7 +248,7 @@ void CCaptureScene::ChangeState() {
             break;
         case CAPTURE_STATE_LEAVE: {
             s32 sceneId = context->mNextSceneId;
-            s32 returnSceneId = setup->mUnk_08;
+            s32 returnSceneId = setup->mReturnSceneId;
             if (sceneId < 0) {
                 context->mNextSceneId = returnSceneId;
             }

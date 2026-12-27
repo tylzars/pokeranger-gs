@@ -114,27 +114,27 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     context = contextArg;
     context->mActiveFlags = 0xcbaff;
     setup = &gCaptureData.mSetup;
-    setup->mUnk_08 = SCENE_ID_CAPTURE_TO_FIELD;
+    setup->mReturnSceneId = SCENE_ID_CAPTURE_TO_FIELD;
     saveData = &gSaveData;
     captureData = &gCaptureData;
-    if (setup->mUnk_02 == 0xffff) {
-        setup->mUnk_02 = context->GetCaptureBgIndex();
+    if (setup->mCaptureBgIndex == 0xffff) {
+        setup->mCaptureBgIndex = context->GetCaptureBgIndex();
     }
-    gSignSceneData.SetCaptureBgIndex(setup->mUnk_02);
-    setup->mUnk_10 = context->mMapKind;
+    gSignSceneData.SetCaptureBgIndex(setup->mCaptureBgIndex);
+    setup->mMapKind = context->mMapKind;
     captureData->mPlayers[0].mLevelPoints = gSaveData.GetSaveValue_inline5();
     player = &captureData->mPlayers[0];
-    player->mUnk_04 = saveData->func_0205d804();
-    player->mUnk_06 = saveData->func_0205d860();
+    player->mPower = saveData->func_0205d804();
+    player->mLineLength = saveData->func_0205d860();
     player->mLevel = gSaveData.GetSaveValue_inline3();
     player->mGaugeValue = gSaveData.GetSaveValue_inline4();
     player->mGaugeMax = saveData->GetGaugeMax();
     player->mSecondGaugeValue = gSaveData.GetSaveValue_inline()->mSecondGauge;
     player->mSecondGaugeMax = saveData->GetSecondGaugeMax();
-    player->mUnk_0d = gSaveData.GetSaveValue_inline()->mUnk_3f;
-    player->mUnk_18 = saveData->mUnk_0c;
+    player->mMaxChargeLevel = gSaveData.GetSaveValue_inline()->mUnk_3f;
+    player->mIsUndamaged = saveData->mUnk_0c;
     for (i = 0; i < 7; i++) {
-        player->mUnk_11[i] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[i];
+        player->mCustomUpgradeLevels[i] = gSaveData.GetSaveValue_inline()->mCustomUpgradeLevels[i];
     }
     mapKind = context->mMapKind;
     usesExtraValues = FALSE;
@@ -145,14 +145,14 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
     if (showsPartner && func_ov002_020df760_inline2(mapKind, 10)) {
         usesExtraValues = TRUE;
     }
-    setup->mUnk_0c = usesExtraValues;
-    if (setup->mUnk_0c) {
-        player->mUnk_19 = gSaveData.GetSaveValue_inline()->mUnk_47;
+    setup->mUsesPartner = usesExtraValues;
+    if (setup->mUsesPartner) {
+        player->mPichuSkillCount = gSaveData.GetSaveValue_inline()->mUnk_47;
         player->mUnk_1a = gSaveData.GetSaveValue_inline()->mUnk_48;
     }
-    player->mUnk_1b = 0xff;
-    player->mUnk_1c = 0xff;
-    player->mUnk_1d = 0;
+    player->mMultiPartnerIndex = 0xff;
+    player->mSignPartnerIndex = 0xff;
+    player->mHasFullSignScore = 0;
     partySaveData = &gSaveData;
     partyIndex = 0;
     switch (context->mMapKind) {
@@ -172,13 +172,13 @@ void CFieldToCaptureState::Enter(CFieldContext *contextArg) {
         isSpecialEntry = FALSE;
         if (objectId == 0x58010fff) {
             isSpecialEntry = TRUE;
-            player->mUnk_1b = j;
+            player->mMultiPartnerIndex = j;
         } else if (((objectId >> 16) & 0xfff) == 0x803) {
             isSpecialEntry = TRUE;
-            player->mUnk_1c = j;
+            player->mSignPartnerIndex = j;
         }
         if (isSpecialEntry) {
-            player->mUnk_1d = gSaveData.GetSaveValue_inline()->mHasFullSignScore;
+            player->mHasFullSignScore = gSaveData.GetSaveValue_inline()->mHasFullSignScore;
         }
     }
     player->mPartyCount = partySaveData->GetPartyCount(partyIndex);
@@ -197,5 +197,5 @@ void CFieldToCaptureState::DrawState() {}
 
 void CFieldToCaptureStateP::Enter(CFieldContext *context) {
     CFieldToCaptureState::Enter(context);
-    gCaptureData.mPlayers[0].mUnk_04 = 0;
+    gCaptureData.mPlayers[0].mPower = 0;
 }

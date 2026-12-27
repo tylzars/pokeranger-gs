@@ -76,7 +76,7 @@ void CCommuWireless::Update() {
     if (IsReady() == 0) {
         return;
     }
-    gCommuData.mUnk_04 = 1;
+    gCommuData.mRunsActScripts = TRUE;
     UpdateConnection();
 }
 
@@ -166,7 +166,7 @@ void CCommuWireless::UpdateStartHosting() {
                     gIsAcceptingEntry = TRUE;
                     SetGameInfoName(GetOwnName());
                     gCommuData.mGameInfoName[0x1f] = channel;
-                    gCommuData.mUnk_10d0 = gCommuData.mQuestId;
+                    gCommuData.mGameInfoQuestId = gCommuData.mQuestId;
                     WhSetUserGameInfoTwin(gCommuData.mGameInfoName, 0x24);
                     WhConnectAsParentTwin(WH_CONNECT_MODE_PARENT_DATASHARING, gTgid, channel);
                     SetConnectState(COMMU_CONNECT_STATE_HOSTING);
@@ -369,16 +369,16 @@ void CCommuWireless::UpdateDataSharing() {
                 dest = &((struct CommuPacket *) gReceiveBuffers[1 - GetReceiveBufferIndex()])[i];
                 if (i == GetAid()) {
                     if (shared) {
-                        lowBits = shared->mUnk_18.mFlags & 0xffffffffffffULL;
-                        dest->mUnk_18.mFlags =
-                            (dest->mUnk_18.mFlags & 0xffff000000000000ULL) | (lowBits & 0xffffffffffffULL);
+                        lowBits = shared->mPlayerStatus.mFlags & 0xffffffffffffULL;
+                        dest->mPlayerStatus.mFlags =
+                            (dest->mPlayerStatus.mFlags & 0xffff000000000000ULL) | (lowBits & 0xffffffffffffULL);
                         SetReceived(i, TRUE);
                     }
                 } else if (shared) {
                     MIi_CpuCopyFast(shared, dest, sizeof(struct CommuPacket));
                     SetReceived(i, TRUE);
                 } else {
-                    dest->mUnk_28_I.mPlayerState.mState &= 0x80;
+                    dest->mField.mPlayerState.mState &= 0x80;
                     SetReceived(i, FALSE);
                 }
             }
@@ -409,7 +409,7 @@ void CCommuWireless::UpdateDataSharing() {
         }
         mIsSyncStalled = FALSE;
     }
-    gCommuData.mUnk_04 = 0;
+    gCommuData.mRunsActScripts = FALSE;
 }
 
 void NopCommuWireless(void) {}

@@ -31,5 +31,5 @@ void PokeParamTable::Load(s32 fileId) {
 }
 
 PokeParam *PokeParamTable::GetEntry(s32 pokemonId) {
-    return (PokeParam *) mUnk_00.GetRow(pokemonId);
+    return (PokeParam *) mFile.GetRow(pokemonId);
 }

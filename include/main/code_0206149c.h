@@ -8,7 +8,7 @@ struct CaptureData;
 struct CaptureOutcome;
 
 struct CapturePokemonEntry {
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ s32 mObjectId;
     /* 4 */ u16 mPokemonId;
     /* 6 */ u16 mGuardState;
     /* 8 */ u16 mUnused08;
@@ -19,12 +19,12 @@ void InitCaptureData(struct CaptureData *data);
 
 struct CaptureSetup {
     /* 00 */ u16 mSeqKind;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
+    /* 02 */ u16 mCaptureBgIndex;
+    /* 04 */ u16 mWeather;
     /* 06 */ u16 mFlags;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
+    /* 08 */ s32 mReturnSceneId;
+    /* 0c */ BOOL mUsesPartner;
+    /* 10 */ u8 mMapKind;
     /* 11 */ u8 pad_11[0x3];
     /* 14 */ s32 mTutorialIndex;
     /* 18 */ u16 mMessageIndex;
@@ -32,23 +32,23 @@ struct CaptureSetup {
 };
 
 struct CaptureRecordUpdate {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
+    /* 00 */ s32 mLevelPoints;
+    /* 04 */ u8 mLevel;
+    /* 05 */ u8 mGaugeValue;
+    /* 06 */ u8 mGaugeMax;
+    /* 07 */ u8 mSecondGaugeValue;
     /* 08 */ u8 pad_08[0x1];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
+    /* 09 */ u8 mBrowserState;
+    /* 0a */ u8 mIsUndamaged;
     /* 0b */ u8 mUnk_0b;
-    /* 0c */ u16 mUnk_0c;
+    /* 0c */ u16 mPartyCount;
     /* 0e */ u8 pad_0e[0x2];
     /* 10 */ s32 mIsPartyRemoved[7];
 };
 
 struct CaptureOutcome {
     /* 00 */ s32 mResult;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ BOOL mAddsToParty;
     /* 08 */ u8 pad_08[0x20];
     /* 28 */ struct CaptureRecordUpdate mRecordUpdate;
 };
@@ -56,22 +56,23 @@ struct CaptureOutcome {
 /* one player of a capture */
 struct CapturePlayerEntry {
     /* 00 */ s32 mLevelPoints;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 04 */ u16 mPower;
+    /* 06 */ u16 mLineLength;
     /* 08 */ u8 mLevel;
     /* 09 */ u8 mGaugeValue;
     /* 0a */ u8 mGaugeMax;
     /* 0b */ u8 mSecondGaugeValue;
     /* 0c */ u8 mSecondGaugeMax;
-    /* 0d */ u8 mUnk_0d;
+    /* 0d */ u8 mMaxChargeLevel;
     /* 0e */ u8 pad_0e[0x3];
-    /* 11 */ u8 mUnk_11[7];
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19;
+    /* 11 */ u8 mCustomUpgradeLevels[7];
+// set, never read
+    /* 18 */ u8 mIsUndamaged;
+    /* 19 */ u8 mPichuSkillCount;
     /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
+    /* 1b */ u8 mMultiPartnerIndex;
+    /* 1c */ u8 mSignPartnerIndex;
+    /* 1d */ u8 mHasFullSignScore;
     /* 1e */ u16 mPartyCount;
     /* 20 */ u16 mPartyPokemonIds[10];
 };

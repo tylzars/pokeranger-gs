@@ -84,10 +84,10 @@ void CCommuPokemonManage::UpdateLocally(s32 elapsedFrames, CCommuDataManager *co
             recordIndex = (u16) pokemon->mUnk_08;
             if (firstIndex <= recordIndex && recordIndex < endIndex) {
                 isStopped = 1;
-                isStopped = (gCommuData.mSharedMasks.mUnk_04 & (isStopped << recordIndex)) == 0 ? 0 : isStopped;
+                isStopped = (gCommuData.mSharedMasks.mHeldBits & (isStopped << recordIndex)) == 0 ? 0 : isStopped;
                 if (isStopped != 0) {
                     StopPokemon(pokemon);
-                } else if (gCommuData.mUnk_04 != 0) {
+                } else if (gCommuData.mRunsActScripts != FALSE) {
                     CallActScriptWrapper(elapsedFrames, pokemon);
                 }
                 WritePokemonRecord(commuData, pokemon, recordIndex);
@@ -113,7 +113,7 @@ void CCommuPokemonManage::UpdateFromCommuStates(s32 elapsedFrames, CCommuDataMan
             recordIndex = pokemon->mUnk_08;
             if (gCommuData.mAreaPokemonGroups[recordIndex / 3].mIsReceived != 0) {
                 ReadPokemonRecord(commuData, pokemon, recordIndex);
-                isStopped = (gCommuData.mSharedMasks.mUnk_04 & (1 << recordIndex)) != 0;
+                isStopped = (gCommuData.mSharedMasks.mHeldBits & (1 << recordIndex)) != 0;
                 if (isStopped != 0) {
                     StopPokemon(pokemon);
                 }
@@ -148,8 +148,8 @@ void CCommuPokemonManage::WritePokemonRecord(CCommuDataManager *commuData, CComm
     u16 coordinate;
     u8 action;
 
-    WritePokemonRecord_inline(recordIndex)->mUnk_02 = pokemon->mActKind;
-    WritePokemonRecord_inline(recordIndex)->mUnk_00 = pokemon->mMoveCommand;
+    WritePokemonRecord_inline(recordIndex)->mActKind = pokemon->mActKind;
+    WritePokemonRecord_inline(recordIndex)->mMoveCommand = pokemon->mMoveCommand;
     coordinate = pokemon->GetPosition()->mX >> 0xc;
     WritePokemonRecord_inline(recordIndex)->mX &= 0xc000;
     WritePokemonRecord_inline(recordIndex)->mX |= (u16) (coordinate & 0x3fff);
@@ -157,7 +157,7 @@ void CCommuPokemonManage::WritePokemonRecord(CCommuDataManager *commuData, CComm
     WritePokemonRecord_inline(recordIndex)->mY &= 0xc000;
     WritePokemonRecord_inline(recordIndex)->mY |= (u16) (coordinate & 0x3fff);
     action = pokemon->mSendAction;
-    WritePokemonRecord_inline(recordIndex)->mUnk_03 = action;
+    WritePokemonRecord_inline(recordIndex)->mSendAction = action;
     action &= POKEMON_SEND_MASK;
     pokemon->mSendAction = action;
     switch (action) {
@@ -170,62 +170,62 @@ void CCommuPokemonManage::WritePokemonRecord(CCommuDataManager *commuData, CComm
         case 0xe:
             break;
         case POKEMON_SEND_WAIT:
-            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mSendFrameCount;
+            WritePokemonRecord_inline(recordIndex)->mSendArg = pokemon->mSendFrameCount;
             break;
         case POKEMON_SEND_TIMED_MOVE:
-            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mMoveAngle;
-            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
-            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mSendArg = pokemon->mMoveAngle;
+            WritePokemonRecord_inline(recordIndex)->mTargetX = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetY = pokemon->mTargetPosition.mY >> 0xc;
             break;
         case POKEMON_SEND_MOVE_TO_POINT:
-            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mLastMoveSpeed;
-            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
-            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mSendArg = pokemon->mLastMoveSpeed;
+            WritePokemonRecord_inline(recordIndex)->mTargetX = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetY = pokemon->mTargetPosition.mY >> 0xc;
             break;
         case POKEMON_SEND_AIM:
-            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetPlayerIndex;
-            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->GetPosition()->mX >> 0xc;
-            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->GetPosition()->mY >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mSendArg = pokemon->mTargetPlayerIndex;
+            WritePokemonRecord_inline(recordIndex)->mTargetX = pokemon->GetPosition()->mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetY = pokemon->GetPosition()->mY >> 0xc;
             break;
         case POKEMON_SEND_CHARGE:
-            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
-            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetX = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetY = pokemon->mTargetPosition.mY >> 0xc;
             break;
         case POKEMON_SEND_FLEE_WATCH:
-            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetPlayerIndex;
-            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->GetPosition()->mX >> 0xc;
-            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->GetPosition()->mY >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mSendArg = pokemon->mTargetPlayerIndex;
+            WritePokemonRecord_inline(recordIndex)->mTargetX = pokemon->GetPosition()->mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetY = pokemon->GetPosition()->mY >> 0xc;
             break;
         case POKEMON_SEND_ANGLE_ANIM_AT_PLAYER:
-            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetPlayerIndex;
-            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->GetPosition()->mX >> 0xc;
-            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->GetPosition()->mY >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mSendArg = pokemon->mTargetPlayerIndex;
+            WritePokemonRecord_inline(recordIndex)->mTargetX = pokemon->GetPosition()->mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetY = pokemon->GetPosition()->mY >> 0xc;
             break;
         case POKEMON_SEND_SKILL_AT_POINT:
-            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
-            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetX = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetY = pokemon->mTargetPosition.mY >> 0xc;
             break;
         case POKEMON_SEND_ANGLE_ANIM:
-            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetAngle;
-            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->GetPosition()->mX >> 0xc;
-            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->GetPosition()->mY >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mSendArg = pokemon->mTargetAngle;
+            WritePokemonRecord_inline(recordIndex)->mTargetX = pokemon->GetPosition()->mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetY = pokemon->GetPosition()->mY >> 0xc;
             break;
         case POKEMON_SEND_SKILL_AT_ANGLE:
-            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetAngle;
-            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
-            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mSendArg = pokemon->mTargetAngle;
+            WritePokemonRecord_inline(recordIndex)->mTargetX = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetY = pokemon->mTargetPosition.mY >> 0xc;
             break;
         case POKEMON_SEND_JUMP_TO_PLAYER:
-            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mTargetPlayerIndex;
-            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->GetPosition()->mX >> 0xc;
-            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->GetPosition()->mY >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mSendArg = pokemon->mTargetPlayerIndex;
+            WritePokemonRecord_inline(recordIndex)->mTargetX = pokemon->GetPosition()->mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetY = pokemon->GetPosition()->mY >> 0xc;
             break;
         case POKEMON_SEND_JUMP_ATTACK:
-            WritePokemonRecord_inline(recordIndex)->mUnk_08 = pokemon->mTargetPosition.mX >> 0xc;
-            WritePokemonRecord_inline(recordIndex)->mUnk_0a = pokemon->mTargetPosition.mY >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetX = pokemon->mTargetPosition.mX >> 0xc;
+            WritePokemonRecord_inline(recordIndex)->mTargetY = pokemon->mTargetPosition.mY >> 0xc;
             break;
         case POKEMON_SEND_FACE:
-            WritePokemonRecord_inline(recordIndex)->mUnk_0c = pokemon->mFacingAngle;
+            WritePokemonRecord_inline(recordIndex)->mSendArg = pokemon->mFacingAngle;
             break;
     }
 }
@@ -238,24 +238,24 @@ void CCommuPokemonManage::ReadPokemonRecord(CCommuDataManager *commuData, CField
     enum Unkov002_0210c978E slot = (enum Unkov002_0210c978E)(recordIndex % 3);
     struct CommuAreaPokemon *record = &gCommuData.mAreaPokemonGroups[recordIndex / 3].mPokemon[slot];
 
-    pokemon->SetActKind(record->mUnk_02);
+    pokemon->SetActKind(record->mActKind);
 
-    s32 action = record->mUnk_03;
+    s32 action = record->mSendAction;
 
     pokemon->mRunawayPointIndex = -1;
     switch (action & POKEMON_SEND_MASK) {
         case POKEMON_SEND_WAIT:
-            pokemon->StartWait(record->mUnk_0c);
+            pokemon->StartWait(record->mSendArg);
             break;
         case POKEMON_SEND_TIMED_MOVE: {
             struct Vec2 timedGoal;
 
             pokemon->SetAnim(2, 0);
-            pokemon->SetFacingAngle(record->mUnk_0c);
+            pokemon->SetFacingAngle(record->mSendArg);
 
-            s32 timedGoalY = record->mUnk_0a << 12;
+            s32 timedGoalY = record->mTargetY << 12;
 
-            timedGoal.mX = record->mUnk_08 << 12;
+            timedGoal.mX = record->mTargetX << 12;
             timedGoal.mY = timedGoalY;
             pokemon->mMover.StartMoveByFrames(&timedGoal, 180);
             pokemon->mMoveCommand = 2;
@@ -271,27 +271,27 @@ void CCommuPokemonManage::ReadPokemonRecord(CCommuDataManager *commuData, CField
             break;
         case POKEMON_SEND_MOVE_TO_POINT: {
             struct Vec2 moveGoal;
-            s32 moveGoalY = record->mUnk_0a << 12;
+            s32 moveGoalY = record->mTargetY << 12;
 
-            moveGoal.mX = record->mUnk_08 << 12;
+            moveGoal.mX = record->mTargetX << 12;
             moveGoal.mY = moveGoalY;
-            pokemon->StartMoveToPointAtSpeed(&moveGoal, record->mUnk_0c);
+            pokemon->StartMoveToPointAtSpeed(&moveGoal, record->mSendArg);
             break;
         }
         case POKEMON_SEND_AIM:
             if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            pokemon->StartAim(record->mUnk_0c);
+            pokemon->StartAim(record->mSendArg);
             break;
         case POKEMON_SEND_CHARGE: {
             if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
             struct Vec2 chargeGoal;
-            s32 chargeGoalY = record->mUnk_0a << 12;
+            s32 chargeGoalY = record->mTargetY << 12;
 
-            chargeGoal.mX = record->mUnk_08 << 12;
+            chargeGoal.mX = record->mTargetX << 12;
             chargeGoal.mY = chargeGoalY;
             pokemon->StartChargeToPoint(&chargeGoal);
             break;
@@ -300,16 +300,16 @@ void CCommuPokemonManage::ReadPokemonRecord(CCommuDataManager *commuData, CField
             if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            pokemon->StartJumpToPlayer(record->mUnk_0c);
+            pokemon->StartJumpToPlayer(record->mSendArg);
             break;
         case POKEMON_SEND_JUMP_ATTACK: {
             if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
             struct Vec2 jumpGoal;
-            s32 jumpGoalY = record->mUnk_0a << 12;
+            s32 jumpGoalY = record->mTargetY << 12;
 
-            jumpGoal.mX = record->mUnk_08 << 12;
+            jumpGoal.mX = record->mTargetX << 12;
             jumpGoal.mY = jumpGoalY;
             pokemon->StartJumpAttackAtPoint(&jumpGoal);
             break;
@@ -318,16 +318,16 @@ void CCommuPokemonManage::ReadPokemonRecord(CCommuDataManager *commuData, CField
             if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            pokemon->StartAngleAnimAtPlayer(record->mUnk_0c);
+            pokemon->StartAngleAnimAtPlayer(record->mSendArg);
             break;
         case POKEMON_SEND_SKILL_AT_POINT: {
             if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
             struct Vec2 skillGoal;
-            s32 skillGoalY = record->mUnk_0a << 12;
+            s32 skillGoalY = record->mTargetY << 12;
 
-            skillGoal.mX = record->mUnk_08 << 12;
+            skillGoal.mX = record->mTargetX << 12;
             skillGoal.mY = skillGoalY;
             pokemon->StartSkillAtPoint(&skillGoal);
             break;
@@ -336,19 +336,19 @@ void CCommuPokemonManage::ReadPokemonRecord(CCommuDataManager *commuData, CField
             if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            pokemon->StartAngleAnim(record->mUnk_0c);
+            pokemon->StartAngleAnim(record->mSendArg);
             break;
         case POKEMON_SEND_SKILL_AT_ANGLE:
             if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            pokemon->StartSkillAtAngle(record->mUnk_0c);
+            pokemon->StartSkillAtAngle(record->mSendArg);
             break;
         case POKEMON_SEND_FACE:
             if (!(action & POKEMON_SEND_NEW)) {
                 return;
             }
-            pokemon->StartWaitFacing(record->mUnk_0c);
+            pokemon->StartWaitFacing(record->mSendArg);
             break;
         case POKEMON_SEND_RUNAWAY:
             pokemon->StartAction(POKEMON_ACTION_RUNAWAY);
@@ -358,7 +358,7 @@ void CCommuPokemonManage::ReadPokemonRecord(CCommuDataManager *commuData, CField
                 return;
             }
             pokemon->StartAction(POKEMON_ACTION_FLEE_WATCH);
-            pokemon->mTargetPlayerIndex = record->mUnk_0c;
+            pokemon->mTargetPlayerIndex = record->mSendArg;
             break;
     }
 }

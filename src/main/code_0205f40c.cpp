@@ -26,7 +26,7 @@ BrowserTable gBrowserTable;
 void BrowserTable::NopBrowserTable() {}
 
 void BrowserTable::Unload() {
-    mUnk_00.Unload();
+    mFile.Unload();
 }
 
 void BrowserTable::Load(s32 fileId) {
@@ -34,5 +34,5 @@ void BrowserTable::Load(s32 fileId) {
 }
 
 BrowserRow *BrowserTable::GetEntry(s32 index) {
-    return (BrowserRow *) mUnk_00.GetRow(index);
+    return (BrowserRow *) mFile.GetRow(index);
 }

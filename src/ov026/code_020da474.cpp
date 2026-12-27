@@ -92,7 +92,7 @@ void CMultiPlayDeokisisCheckScene::LoadMenuResource() {
     self->mBgFiles.UnloadPaletteFile();
     gBackupSlotBuffer.Init();
     gBackupSlotBuffer.ResetState();
-    gCommuData.mUnk_126a = 0;
+    gCommuData.mHasCustomAreas = 0;
     self->SetState(DEOKISIS_STATE_CHECK_HEADER);
 }
 
@@ -132,8 +132,8 @@ void CMultiPlayDeokisisCheckScene::UpdateMenu() {
         case DEOKISIS_STATE_LOAD:
             switch (gBackupSlotBuffer.LoadEncrypted(&data)) {
                 case 0:
-                    gCommuData.mUnk_126a = 1;
-                    MI_CpuCopy8(data, gCommuData.mUnk_1254, 0x16);
+                    gCommuData.mHasCustomAreas = 1;
+                    MI_CpuCopy8(data, gCommuData.mCustomAreas, 0x16);
                     SetState(DEOKISIS_STATE_NEXT_SCENE);
                     break;
                 case 1:

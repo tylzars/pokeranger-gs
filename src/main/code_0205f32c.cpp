@@ -31,5 +31,5 @@ void ChapterStartTable::Load(s32 fileId) {
 }
 
 struct ChapterStartRow *ChapterStartTable::GetEntry(s32 index) {
-    return (struct ChapterStartRow *) mUnk_00.GetRow(index);
+    return (struct ChapterStartRow *) mFile.GetRow(index);
 }

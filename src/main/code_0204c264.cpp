@@ -1032,7 +1032,7 @@ void CCommuFieldUpperNormal::ShowPlayerLevel(s32 aid, s32 componentId, s32 anima
     s32 level;
 
     mMenuManager->SetButtonVisible(1, componentId, TRUE);
-    level = gCommuData.mUnk_10a0[aid].mUnk_02;
+    level = gCommuData.mPlayerPartners[aid].mMultiPlayLevel;
     if (level > 0x63) {
         level = 0x63;
     }

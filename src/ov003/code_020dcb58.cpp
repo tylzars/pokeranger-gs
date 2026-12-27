@@ -260,9 +260,9 @@ void CCapturePlayer::Load(s32 playerIndex) {
         context = mContext;
         if ((context->mScriptedMode & 1) == 0) {
             for (index = 0; index < entry->mPartyCount; index++) {
-                if (index == entry->mUnk_1b) {
+                if (index == entry->mMultiPartnerIndex) {
                     AddAssist(entry->mPartyPokemonIds[index], 1);
-                } else if (index == entry->mUnk_1c) {
+                } else if (index == entry->mSignPartnerIndex) {
                     AddAssist(entry->mPartyPokemonIds[index], 2);
                 } else {
                     AddAssist(entry->mPartyPokemonIds[index], 0);
@@ -455,19 +455,19 @@ void CCapturePlayer::CopyEntryValues() {
     SetGaugeMax(entry->mGaugeMax);
     StoreSecondGaugeValue(entry->mSecondGaugeValue);
     SetSecondGaugeMax(entry->mSecondGaugeMax);
-    mPower = entry->mUnk_04;
-    mMaxChargeLevel = entry->mUnk_0d;
+    mPower = entry->mPower;
+    mMaxChargeLevel = entry->mMaxChargeLevel;
     context = gCurrentCaptureContext;
     if ((context->mScriptedMode & 1) != 0) {
         scriptedMaxLevel = context->mUnk_c4 != 0;
         mMaxChargeLevel = scriptedMaxLevel;
     }
     mIsUndamaged = TRUE;
-    mLineLength = entry->mUnk_06;
-    mChargeUpgrade = entry->mUnk_11[4];
-    mDamageCutUpgrade = entry->mUnk_11[3];
-    mLowGaugeUpgrade = entry->mUnk_11[6];
-    mCaptureRecovery = entry->mUnk_11[5];
+    mLineLength = entry->mLineLength;
+    mChargeUpgrade = entry->mCustomUpgradeLevels[4];
+    mDamageCutUpgrade = entry->mCustomUpgradeLevels[3];
+    mLowGaugeUpgrade = entry->mCustomUpgradeLevels[6];
+    mCaptureRecovery = entry->mCustomUpgradeLevels[5];
     if (entry->mPartyCount != 0) {
         mStats.mAssistBonusState = CAPTURE_ASSIST_BONUS_POSSIBLE;
     }
@@ -503,7 +503,7 @@ s32 CCapturePlayer::InitMultiPlayValues() {
     mLevelRow = gLevelTable.GetEntry(1);
     mMaxChargeLevel = 1;
     GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
-    rank = gCommuData.mUnk_10a0[mPlayerIndex].mUnk_02;
+    rank = gCommuData.mPlayerPartners[mPlayerIndex].mMultiPlayLevel;
     mPower = gMultiPlayLevelTable.GetPower(rank);
     mDamageCutUpgrade = gMultiPlayLevelTable.func_0205f678(rank);
     mChargeUpgrade = gMultiPlayLevelTable.func_0205f680(rank);
@@ -1584,7 +1584,7 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
         mParty[mPartyCount].mBaseRechargeFrames = capturePokemon->mAssistRechargeFrameCount;
         mParty[mPartyCount].mRechargeLength = capturePokemon->mAssistRechargeFrameCount;
         if (partnerKind == 2) {
-            mAssistManage->AddPartyAssist(mParty[mPartyCount].mPokemonId, GetEntry()->mUnk_1d != 0);
+            mAssistManage->AddPartyAssist(mParty[mPartyCount].mPokemonId, GetEntry()->mHasFullSignScore != 0);
         } else {
             mAssistManage->AddPartyAssist(mParty[mPartyCount].mPokemonId, 0);
         }
@@ -1595,12 +1595,12 @@ s32 CCapturePlayer::AddAssist(s32 pokemonId, s32 partnerKind) {
         u32 firstLevel = partner.mUnk_00_4;
         u32 secondLevel = partner.mUnk_00_8;
         u32 thirdLevel = partner.mUnk_00_12;
-        s32 rowCount = gMultiPartnerTable.mUnk_00.GetRowCount();
+        s32 rowCount = gMultiPartnerTable.mFile.GetRowCount();
         for (long row = 0; row < rowCount; row++) {
             struct Unkov003_0205f578_13 *partnerRow = (struct Unkov003_0205f578_13 *) gMultiPartnerTable.GetEntry(row);
             if (partnerRow->mUnk_00 == pokemonId) {
                 u16 skillNumber = firstLevel;
-                if (GetEntry()->mUnk_1d != 0) {
+                if (GetEntry()->mHasFullSignScore != 0) {
                     skillNumber++;
                 }
                 u16 frames = partnerRow->mUnk_0c[secondLevel];
@@ -1699,7 +1699,7 @@ s32 CCapturePlayer::AddMultiPlayPokemon(s32 pokemonId) {
     mParty[mPartyCount].mRechargeLeft = 0;
     mParty[mPartyCount].mIsRefilling = FALSE;
     record = GetCommuDataManagerOtherTwin(gCurrentCaptureContext);
-    rowCount = gMultiPartnerTable.mUnk_00.GetRowCount();
+    rowCount = gMultiPartnerTable.mFile.GetRowCount();
     for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
         row = (struct Unkov003_020dcb58T *) gMultiPartnerTable.GetEntry(rowIndex);
         if (row->mUnk_00 != pokemonId) {
@@ -2999,7 +2999,7 @@ s32 CCapturePlayer::ComputePartnerAssistDamage(Unkov003_020eb170B *hit) {
     s32 powerBonus[7] = {0, 8, 15, 25, 40, 70, 70};
     chargeStep = hit->mUnk_02;
     power = (u16) (powerBonus[chargeStep] + (mPower * 0xccd >> 0xc));
-    if (entry->mUnk_1d != 0) {
+    if (entry->mHasFullSignScore != 0) {
         power = power + 0x14 << 0x10;
         power = power >> 0x10;
     }

@@ -47,7 +47,7 @@ struct QuestEntry gQuestEntries[60] = {
     {0x18, 0xf, 0x300f0000, 5},     {0x13, 0x3a, 0x303a0006, 0x12}, {0x62, 0xd1, 0x30d10001, 0x14}};
 
 void LevelTable::Unload() {
-    mUnk_00.Unload();
+    mFile.Unload();
 }
 
 void LevelTable::Load(s32 fileId) {
@@ -55,7 +55,7 @@ void LevelTable::Load(s32 fileId) {
 }
 
 struct LevelRow *LevelTable::GetEntry(s32 level) {
-    return (struct LevelRow *) mUnk_00.GetRow(level);
+    return (struct LevelRow *) mFile.GetRow(level);
 }
 
 LevelTable::~LevelTable() {}

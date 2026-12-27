@@ -8,7 +8,7 @@ struct CommuPacketHeader {
     /* 00 */ u16 mPacketCounter;
     /* 02 */ u8 mUnk_02;
     /* 03 */ u8 mPokemonGroupIndex;
-    /* 04 */ u8 mUnk_04;
+    /* 04 */ u8 mAidAndCaptureOngoing;
     /* 05 */ u8 mConnectedMask;
     /* 06 */ u8 mRequest;
     /* 07 */ u8 mCommand;
@@ -27,50 +27,52 @@ struct CommuPlayerState {
 };
 
 struct CommuAreaPokemon {
-    /* 0 */ u8 mUnk_00;
+// set, never read
+    /* 0 */ u8 mMoveCommand;
     /* 1 */ u8 mArea;
-    /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
+    /* 2 */ u8 mActKind;
+    /* 3 */ u8 mSendAction;
     /* 4 */ u16 mX;
     /* 6 */ u16 mY;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-    /* c */ u16 mUnk_0c;
+    /* 8 */ u16 mTargetX;
+    /* a */ u16 mTargetY;
+    /* c */ u16 mSendArg;
 };
 
-struct Unk020422a4D {
+struct CommuCaptureHeader {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 mUnk_02;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u8 mUnk_04[4];
+// set, never read
+    /* 3 */ u8 mCaptureTarget;
+    /* 4 */ u8 mPendingCommandData[4];
 };
 
-struct Unk020422a4E {
-    /* 00 */ u8 mUnk_00[2];
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ u8 mUnk_04[2];
-    /* 06 */ u16 mUnk_06[6];
+struct CommuCaptureMemberData {
+    /* 00 */ u8 mGauge[2];
+    /* 02 */ u8 mPlayerState;
+    /* 03 */ u8 mPointCount;
+    /* 04 */ u8 mPoints[2];
+    /* 06 */ u16 mPlayerRecord[6];
     /* 12 */ u8 : 8;
     /* 13 */ u8 mUnk_13;
 };
 
 struct Unk020422a4F {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
+    /* 00 */ s16 mDamage;
+    /* 02 */ u16 mPoints;
+    /* 04 */ u16 mGuardPoints;
+    /* 06 */ u8 mCommand;
+    /* 07 */ u8 mHitFlags;
+    /* 08 */ u8 mStatusBits;
+    /* 09 */ u8 mComboCount;
     /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-    /* 0c */ u16 mUnk_0c[4];
+    /* 0b */ u8 mSerialBits;
+    /* 0c */ u16 mArgs[4];
 };
 
-struct Unk020422a4G {
-    /* 00 */ s32 mUnk_00[12];
+struct CommuChunkData {
+    /* 00 */ s32 mWords[12];
 };
 
 struct PokemonIdList {
@@ -100,39 +102,39 @@ struct CommuFieldPayload {
     /* 34 */ u8 mActorStates[0xc];
 };
 
-struct Unk020422a4J {
-    /* 00 */ struct Unk020422a4D mUnk_00;
-    /* 08 */ struct Unk020422a4E mUnk_08;
-    /* 1c */ struct Unk020422a4F mUnk_1c;
+struct CommuCapturePayload {
+    /* 00 */ struct CommuCaptureHeader mHeader;
+    /* 08 */ struct CommuCaptureMemberData mMemberData;
+    /* 1c */ struct Unk020422a4F mPokemonRecord;
 };
 
-struct Unk02047974C {
+struct CommuCaptureLeaderData {
     /* 00 */ u8 : 8;
     /* 01 */ u8 : 8;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
+    /* 02 */ s16 mDamage;
+    /* 04 */ u16 mPoints;
+    /* 06 */ u16 mGuardPoints;
+    /* 08 */ u8 mCommand;
+    /* 09 */ u8 mHitFlags;
+    /* 0a */ u8 mStatusBits;
+    /* 0b */ u8 mComboCount;
     /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u16 mUnk_0e[4];
+    /* 0d */ u8 mSerialBits;
+    /* 0e */ u16 mArgs[4];
 };
 
-struct Unk020422a4P {
+struct CommuCaptureLeaderPayload {
     /* 00 */ u8 pad_00[0x1a];
-    /* 1a */ struct Unk02047974C mUnk_1a;
+    /* 1a */ struct CommuCaptureLeaderData mLeaderData;
 };
 
 struct CommuWaitingPayload {
     /* 00 */ u8 pad_00[8];
     /* 08 */ u16 mPokemonId;
     /* 0a */ u8 mQuestAndFlags;
-    /* 0b */ u8 mUnk_0b;
+    /* 0b */ u8 mMultiPlayLevel;
     /* 0c */ u8 mName[0x20];
-    /* 2c */ u16 mUnk_2c;
+    /* 2c */ u16 mPartnerState;
     /* 2e */ struct CommuPlayerState mPlayerState;
 };
 
@@ -153,7 +155,7 @@ struct CommuChunk {
     /* 02 */ u8 mIsDone;
     /* 03 */ u8 mChunkIndex;
     /* 04 */ u8 mChunkCount;
-    /* 08 */ struct Unk020422a4G mData;
+    /* 08 */ struct CommuChunkData mData;
 };
 
 struct CommuPlayerStatus {
@@ -163,15 +165,15 @@ struct CommuPlayerStatus {
 };
 
 struct CommuPacket {
-    /* 00 */ struct CommuPacketHeader mUnk_00;
-    /* 18 */ struct CommuPlayerStatus mUnk_18;
+    /* 00 */ struct CommuPacketHeader mHeader;
+    /* 18 */ struct CommuPlayerStatus mPlayerStatus;
     /* 28 */ union {
-        struct CommuFieldPayload mUnk_28_I;
-        struct Unk020422a4J mUnk_28_J;
-        struct Unk020422a4P mUnk_28_P;
-        struct CommuWaitingPayload mUnk_28_K;
-        struct CommuListPayload mUnk_28_L;
-        struct CommuChunk mUnk_28_M;
+        struct CommuFieldPayload mField;
+        struct CommuCapturePayload mCapture;
+        struct CommuCaptureLeaderPayload mCaptureLeader;
+        struct CommuWaitingPayload mWaiting;
+        struct CommuListPayload mList;
+        struct CommuChunk mChunk;
     };
 };
 
@@ -185,13 +187,15 @@ struct CommuPlayerCommand {
     CommuPlayerCommand() : mCommand(0), mArg(0), mHostCommand(0), mUnk_08(-1) {}
 };
 
+// CommuPlayer.mFlags
+#define COMMU_PLAYER_FLAG_FINAL_REQUESTED 1
 struct CommuPlayer {
     /* 000 */ u32 mPacketCounter;
     /* 004 */ s32 mIsReceived;
     /* 008 */ u16 mPokemonId;
     /* 00a */ u8 mPlayerSex;
     /* 00b */ u8 pad_0b[0x205];
-    /* 210 */ s32 mUnk_210;
+    /* 210 */ s32 mFlags;
     /* 214 */ u8 mShownArea;
     /* 215 */ u8 pad_215[0x1];
     /* 216 */ u16 mSavedX;
@@ -206,55 +210,57 @@ struct CommuPokemonGroup {
     /* 14 */ struct CommuAreaPokemon mPokemon[3];
 };
 
-struct Unk020b9404 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct CommuCapturePlayer {
+// set, never read
+    /* 00 */ u32 mPacketCounter;
+// set, never read
+    /* 04 */ BOOL mIsReceived;
     /* 08 */ union {
-        struct Unk020422a4J mUnk_08;
-        struct Unk020422a4P mUnk_08_P;
+        struct CommuCapturePayload mPayload;
+        struct CommuCaptureLeaderPayload mLeaderPayload;
     };
 };
 
 struct Unk020b94e4 {
-    /* 00 */ u8 mUnk_00[0x2c];
+    /* 00 */ u8 mData[0x2c];
 };
 
-struct Unk020b97ec {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 mUnk_02;
+struct CommuPlayerPartner {
+    /* 0 */ u16 mPartnerState;
+    /* 2 */ u8 mMultiPlayLevel;
 };
 
 struct CommuAreaObject {
     /* 0 */ u8 mArea;
     /* 1 */ u8 mPokemonIndex;
     /* 2 */ u8 mActorIndex;
-    /* 3 */ u8 mUnk_03;
-    /* 4 */ u16 mUnk_04;
+    /* 3 */ u8 mBoxIndex;
+    /* 4 */ u16 mPokemonId;
 };
 
 struct CommuSharedMasks {
     /* 00 */ s32 mShownBits;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mHeldBits;
     /* 08 */ s32 mCaughtBits;
     /* 0c */ s32 mSignalBits;
     /* 10 */ s16 mLastSignal;
     /* 14 */ s32 mCaptureTargets[4];
     /* 24 */ s32 mUnk_24;
 
-    CommuSharedMasks() : mShownBits(0), mUnk_04(0), mSignalBits(0), mLastSignal(-1), mUnk_24(0) {
+    CommuSharedMasks() : mShownBits(0), mHeldBits(0), mSignalBits(0), mLastSignal(-1), mUnk_24(0) {
         for (s32 i = 0; i < 4; i++) {
             mCaptureTargets[i] = 0;
         }
     }
 };
 
-struct Unk020b874c {
-    Unk020b874c() : mUnk_08(0), mUnk_09(0), mRequest(0), mRequestArg(0) {}
+struct CommuData {
+    CommuData() : mUnk_08(0), mUnk_09(0), mRequest(0), mRequestArg(0) {}
 
     /* 0000 */ u8 pad_0000;
     /* 0001 */ u8 mSendPokemonGroupIndex;
     /* 0002 */ u8 pad_0002[2];
-    /* 0004 */ s32 mUnk_04;
+    /* 0004 */ BOOL mRunsActScripts;
     /* 0008 */ u8 mUnk_08;
     /* 0009 */ u8 mUnk_09;
     /* 000a */ u16 mMoveFrameCount;
@@ -275,15 +281,15 @@ struct Unk020b874c {
     /* 09bc */ struct CommuPokemonGroup mAreaPokemonGroups[11];
     /* 0c7c */ u8 mActorStates[0xc];
     /* 0c88 */ u8 mUnk_c88[0x30];
-    /* 0cb8 */ struct Unk020b9404 mCapturePlayers[4];
-    /* 0d98 */ struct Unk020b94e4 mUnk_d98[4];
+    /* 0cb8 */ struct CommuCapturePlayer mCapturePlayers[4];
+    /* 0d98 */ struct Unk020b94e4 mParentInfos[4];
     /* 0e48 */ u8 pad_0e48[0x30];
     /* 0e78 */ struct CommuChunk mChunks[4];
     /* 0f58 */ struct CommuAreaObject mAreaObjects[8];
     /* 0f88 */ s32 mAreaObjectCount;
     /* 0f8c */ s32 mTimeLimit;
     /* 0f90 */ BOOL mIsTimerRunning;
-    /* 0f94 */ s32 mUnk_f94;
+    /* 0f94 */ s32 mCaptureCount;
     /* 0f98 */ s16 mOwnPokemonIds[8];
     /* 0fa8 */ s32 mOwnPokemonCount;
     /* 0fac */ s16 mRankPokemonIds[4];
@@ -297,9 +303,10 @@ struct Unk020b874c {
     /* 1058 */ u8 mIconBits;
     /* 1059 */ u8 mPlayerIconBits[0x7];
     /* 1060 */ s32 mIconAreas[4][4];
-    /* 10a0 */ struct Unk020b97ec mUnk_10a0[4];
+    /* 10a0 */ struct CommuPlayerPartner mPlayerPartners[4];
     /* 10b0 */ u8 mGameInfoName[0x20];
-    /* 10d0 */ u8 mUnk_10d0;
+// sent in the user game info, read by scanning players as CommuGameInfo.mQuestId
+    /* 10d0 */ u8 mGameInfoQuestId;
     /* 10d1 */ u8 pad_10d1[0x3];
     /* 10d4 */ u8 mPlayerNames[4][31];
     /* 1150 */ u8 mOwnName[31];
@@ -312,7 +319,7 @@ struct Unk020b874c {
     /* 1190 */ s32 mBonusPoints;
     /* 1194 */ s32 mExitKind;
     /* 1198 */ u8 mStartMemberMask;
-    /* 1199 */ s8 mUnk_1199;
+    /* 1199 */ s8 mShowsPlayerText;
     /* 119a */ u8 pad_119a[0x2];
     /* 119c */ u64 mOwnOpenedBoxes;
     /* 11a4 */ u64 mPlayerOpenedBoxes[4];
@@ -322,8 +329,8 @@ struct Unk020b874c {
     /* 11dc */ u64 mTimeAddedBoxes;
     /* 11e4 */ s8 mBoxContents[48];
     /* 1214 */ u8 mMessageText[0x40];
-    /* 1254 */ u16 mUnk_1254[11];
-    /* 126a */ s8 mUnk_126a;
+    /* 1254 */ u16 mCustomAreas[11];
+    /* 126a */ s8 mHasCustomAreas;
     /* 126b */ s8 mIsDisconnected;
 };
 
@@ -333,7 +340,7 @@ struct CommuArea {
     /* 2 */ u8 mFirstActorIndex;
     /* 3 */ u8 mActorCount;
     /* 4 */ s32 mScreenFileId;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mCollisionFileNumber;
     /* c */ s32 mPlacementFileNumber;
 };
 
@@ -466,7 +473,8 @@ public:
     void InitCommandSubgroups();
     s32 ClaimQuestCountMet();
 
-    /* 00c */ s32 mUnk_0c[4];
+// set, never read
+    /* 00c */ BOOL mIsCommandSet[4];
     /* 01c */ u8 pad_01c[0x4];
     /* 020 */ s32 mElapsedFrames;
     /* 024 */ s32 mCommandSubgroups[22];
@@ -482,7 +490,7 @@ public:
 extern s32 data_020b7cc0;
 extern s32 gHostCount;
 extern BOOL gIsAcceptingEntry;
-extern struct Unk020b874c gCommuData;
+extern struct CommuData gCommuData;
 extern class CCommuFieldUpper *gCommuFieldUpper;
 extern class CCommuDataManager *gCommuDataManager;
 extern class CCommuField *gCommuField;
@@ -515,20 +523,20 @@ static inline u8 *GetPlayerGauge(s32 aid) {
     return gauge;
 }
 
-static inline struct Unk020422a4E *GetCaptureMemberData(s32 aid) {
-    struct Unk020422a4E *memberData = &gCommuData.mCapturePlayers[aid].mUnk_08.mUnk_08;
+static inline struct CommuCaptureMemberData *GetCaptureMemberData(s32 aid) {
+    struct CommuCaptureMemberData *memberData = &gCommuData.mCapturePlayers[aid].mPayload.mMemberData;
 
     return memberData;
 }
 
-static inline struct Unk02047974C *GetCaptureLeaderData(s32 aid) {
-    struct Unk02047974C *leaderData = &gCommuData.mCapturePlayers[aid].mUnk_08_P.mUnk_1a;
+static inline struct CommuCaptureLeaderData *GetCaptureLeaderData(s32 aid) {
+    struct CommuCaptureLeaderData *leaderData = &gCommuData.mCapturePlayers[aid].mLeaderPayload.mLeaderData;
 
     return leaderData;
 }
 
-static inline struct Unk020422a4D *GetCaptureHeader(s32 aid) {
-    struct Unk020422a4D *header = &gCommuData.mCapturePlayers[aid].mUnk_08.mUnk_00;
+static inline struct CommuCaptureHeader *GetCaptureHeader(s32 aid) {
+    struct CommuCaptureHeader *header = &gCommuData.mCapturePlayers[aid].mPayload.mHeader;
 
     return header;
 }

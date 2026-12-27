@@ -138,7 +138,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             struct CommuPlayerStatus *e = &gCommuData.mPlayerStatuses[v3];
             e->mFlags &= 0xffffffffffffull;
             gCommuData.mSharedMasks.mShownBits = 0;
-            gCommuData.mSharedMasks.mUnk_04 = 0;
+            gCommuData.mSharedMasks.mHeldBits = 0;
             gCommuData.mSharedMasks.mSignalBits = 0;
             gCommuData.mSharedMasks.mLastSignal = -1;
             gCommuData.mSharedMasks.mUnk_24 = 0;
@@ -150,7 +150,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             }
             v1->ClearOwnPokemonList();
             v1->ClearPlayerPokemonLists();
-            gCommuData.mUnk_f94 = 0;
+            gCommuData.mCaptureCount = 0;
             gCommuData.mClearTimeLeft = -1;
             gCommuData.mIconBits = 0;
             v1->ClearQuestMarks();
@@ -173,7 +173,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
             }
             v4->Setup(gCommuData.mQuestId,
                       data_020c20bc_inline((s32) gCommuQuestTable.GetQuest(gCommuData.mQuestId)->mAreaVariantCount),
-                      gCommuData.mUnk_1254);
+                      gCommuData.mCustomAreas);
             gCommuAreaPacket.mQuestId = gCommuData.mQuestId;
             gCommuAreaPacket.mStartX = 0;
             gCommuAreaPacket.mStartY = 0;
@@ -218,13 +218,13 @@ s32 CCommuAreaChangeScene::FieldInit() {
                         s32 kind;
 
                         f->mArea = mAreaIndex;
-                        f->mUnk_00 = 0;
-                        f->mUnk_02 = 0;
-                        f->mUnk_0c = 0;
+                        f->mMoveCommand = 0;
+                        f->mActKind = 0;
+                        f->mSendArg = 0;
                         f->mX = e->mX;
                         f->mY = e->mY;
-                        f->mUnk_08 = e->mX;
-                        f->mUnk_0a = e->mY;
+                        f->mTargetX = e->mX;
+                        f->mTargetY = e->mY;
                         gCommuAreaPacket.mPokemonIds[gCommuAreaPacket.mPokemonCount] = e->mParamId;
                         kind = FieldInit_inline3(e->mUnk_1a, e->mUnk_1c);
                         f->mX = (u16) ((kind << 14) & 0xc000) | (u16) (f->mX & 0x3fff);
@@ -292,7 +292,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 v2[i] = v4->mAreas[k].mActorCount++;
                 k = gCommuPickEntries[i].mPokemonIndex;
                 gCommuAreaPacket.mAddedObjects[i].mPokemonIndex = k;
-                gCommuAreaPacket.mAddedObjects[i].mUnk_04 = PickPokemonIdWrapper(gCommuAreaPacket.mPokemonIds[k]);
+                gCommuAreaPacket.mAddedObjects[i].mPokemonId = PickPokemonIdWrapper(gCommuAreaPacket.mPokemonIds[k]);
             }
             s32 j;
             s32 n = 0;
@@ -318,7 +318,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
 
                 k += v2[i];
 
-                gCommuAreaPacket.mAddedObjects[i].mUnk_03 = k;
+                gCommuAreaPacket.mAddedObjects[i].mBoxIndex = k;
                 gCommuAreaPacket.mBoxContents[k] = 7;
             }
             MIi_CpuCopyFast(v4, &gCommuAreaPacket, 0xac);
@@ -362,7 +362,7 @@ s32 CCommuAreaChangeScene::FieldInit() {
                 gCommuData.mPlayers[i].mPlayerState.mPosition[0] = gCommuAreaPacket.mStartX + x;
                 gCommuData.mPlayers[i].mPlayerState.mPosition[1] = gCommuAreaPacket.mStartY + y;
                 gCommuData.mPlayers[i].mPlayerState.mGauge[0] = gCommuData.mPlayers[i].mPlayerState.mGauge[1] =
-                    gMultiPlayLevelTable.GetGaugeMax(gCommuData.mUnk_10a0[i].mUnk_02);
+                    gMultiPlayLevelTable.GetGaugeMax(gCommuData.mPlayerPartners[i].mMultiPlayLevel);
                 gCommuData.mSharedMasks.mCaptureTargets[i] = -1;
                 gCommuData.mPlayerOpenedBoxes[i] = 0;
             }

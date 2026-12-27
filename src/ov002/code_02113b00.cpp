@@ -149,7 +149,7 @@ void CCommuWaitingRoom::LoadResource() {
     CFieldContext *context = new CCommuWaitingRoomContext;
     context->SetFieldContext();
     mCommuDataManager = gCommuDataManager;
-    gCommuData.mUnk_1199 = 1;
+    gCommuData.mShowsPlayerText = 1;
     mUnk_14 = gFieldContext;
     mUnk_10 = (CFieldState *) &gCommuWaitingRoomState;
     mUnk_14->mStateId = 26;
@@ -243,7 +243,7 @@ void CCommuWaitingRoom::InitOwnPlayerState() {
     GetPlayerState(aid)->mPosition[1] = offsetY + 0x14a;
     GetPlayerState(aid)->mAngle = 0x4000;
     dataManager->SavePlayerPosition(aid);
-    gaugeMax = gMultiPlayLevelTable.GetGaugeMax(gCommuData.mUnk_10a0[aid].mUnk_02);
+    gaugeMax = gMultiPlayLevelTable.GetGaugeMax(gCommuData.mPlayerPartners[aid].mMultiPlayLevel);
     gCommuData.mPlayers[aid].mPlayerState.mGauge[0] = GetPlayerGauge(aid)[1] = gaugeMax;
     gCommuData.mSharedMasks.mCaptureTargets[aid] = -1;
 }

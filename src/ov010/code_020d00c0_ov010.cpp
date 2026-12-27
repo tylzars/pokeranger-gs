@@ -275,7 +275,7 @@ void CMapScene::LoadResource() {
         mPokemonDetail.ReloadPokemon();
         s32 entryIndex;
         s32 j;
-        s32 entryCount = gBrowserTable.mUnk_00.GetRowCount();
+        s32 entryCount = gBrowserTable.mFile.GetRowCount();
         entryIndex = 0;
         for (j = 0; j < entryCount; j++) {
             if (pokemonId == gBrowserTable.GetEntry(j)->mPokemonId) {

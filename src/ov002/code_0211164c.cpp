@@ -126,7 +126,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *context, s32 frameStep) {
                 entry->mSecondGaugeValue = context->GetSecondGauge(-1);
                 entry->mSecondGaugeMax = context->GetPlayerSecondGaugeMax(-1);
                 struct CaptureSetup *captureSetup = &captureData->mSetup;
-                captureSetup->mUnk_02 = context->GetCaptureBgIndex();
+                captureSetup->mCaptureBgIndex = context->GetCaptureBgIndex();
                 captureSetup->mSeqKind = ((CCommuContext *) context)->GetCaptureSeqKind();
                 ((CCommuPlayer *) context->GetPlayer(-1))->SetCapturing();
                 break;
