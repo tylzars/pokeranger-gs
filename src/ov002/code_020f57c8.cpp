@@ -68,7 +68,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
 
     v2 = func_ov002_020f5834_inline(p1);
     v3 = p1->func_v30();
-    UnkStruct_020b617c *pD = &data_020b617c;
+    SoundManager *pD = &gSoundManager;
     if (mUnk_928 == 0) {
         if (v3 > mUnk_85c) {
             v4 = mUnk_924;
@@ -83,7 +83,7 @@ void CFieldTargetObjectFallIcicle::func_v49(CFieldContext *a1, CCommuDataManager
                     mUnk_928 = 1;
                     mHeightMotion.mBaseHeight = mUnk_864 << 0xc;
                     func_v35(-1);
-                    pD->func_0202208c(0x1c2);
+                    pD->StartSeqArc(0x1c2);
                 }
             }
         }

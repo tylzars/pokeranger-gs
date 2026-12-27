@@ -241,7 +241,7 @@ void UnkStruct_ov003_02114138::func_ov003_02115198() {
             i = 1;
         }
         if (i == 1) {
-            data_020b617c.func_0202208c(4);
+            gSoundManager.StartSeqArc(4);
             mUnk_00.func_v5(2, 0);
             c = 0;
             d = 0;
@@ -258,7 +258,7 @@ void UnkStruct_ov003_02114138::func_ov003_02115198() {
             i = 1;
         }
         if (i == 1) {
-            data_020b617c.func_0202208c(4);
+            gSoundManager.StartSeqArc(4);
             mUnk_af8.func_v5(2, 0);
             c = 0;
             d = 0;

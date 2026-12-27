@@ -26,178 +26,178 @@
 #include "main/code_0200910c.h"
 #include "main/code_02062d28.h"
 
-s32 UnkStruct_0201e44c::func_0201f814() {
-    if (mUnk_af0 != 0) {
+s32 MessageBanner::UpdateKind24() {
+    if (mIsLoaded != FALSE) {
         return (s32) this;
     }
-    func_0201ee9c();
-    mUnk_af0 = 1;
+    NopSetupKind24();
+    mIsLoaded = TRUE;
     return 1;
 }
 
-void UnkStruct_0201e44c::func_0201f838() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+void MessageBanner::UpdateKind25() {
+    s32 areCharsLoaded;
+    s32 isPaletteLoaded;
+    s32 isCellLoaded;
+    s32 isAnimLoaded;
+    s32 state;
+    s32 dropFrames;
+    s32 riseFrames;
+    s32 waitFrames;
+    s32 firstY;
+    s32 secondY;
+    s32 exitFrames;
 
-    if (mUnk_af0 == 0) {
-        v1 = mUnk_10[0].mCharFile.mUnk_14 == 5;
-        if (v1 == 0) {
+    if (mIsLoaded == FALSE) {
+        areCharsLoaded = mObjFiles[0].mCharFile.mUnk_14 == 5;
+        if (areCharsLoaded == 0) {
             return;
         }
-        v2 = mUnk_10[0].mPaletteFile.mUnk_14 == 5;
-        if (v2 == 0) {
+        isPaletteLoaded = mObjFiles[0].mPaletteFile.mUnk_14 == 5;
+        if (isPaletteLoaded == 0) {
             return;
         }
-        v3 = mUnk_10[0].mCellFile.mUnk_14 == 5;
-        if (v3 == 0) {
+        isCellLoaded = mObjFiles[0].mCellFile.mUnk_14 == 5;
+        if (isCellLoaded == 0) {
             return;
         }
-        v4 = mUnk_10[0].mAnimFile.mUnk_14 == 5;
-        if (v4 == 0) {
+        isAnimLoaded = mObjFiles[0].mAnimFile.mUnk_14 == 5;
+        if (isAnimLoaded == 0) {
             return;
         }
-        func_0201eea0();
-        mUnk_af0 = 1;
+        SetupKind25();
+        mIsLoaded = TRUE;
         return;
     }
-    v5 = mUnk_08;
-    switch (v5) {
+    state = mState;
+    switch (state) {
         case 0:
             break;
         case 1:
-            mUnk_0c = mUnk_0c + 1;
-            mUnk_a70[0].mUnk_04 = mUnk_a70[0].mUnk_04 + 0x8000;
-            if (mUnk_0c >= 7) {
-                mUnk_a70[1].mUnk_04 = mUnk_a70[1].mUnk_04 + 0x8000;
+            mStateFrames = mStateFrames + 1;
+            mCellPositions[0].mUnk_04 = mCellPositions[0].mUnk_04 + 0x8000;
+            if (mStateFrames >= 7) {
+                mCellPositions[1].mUnk_04 = mCellPositions[1].mUnk_04 + 0x8000;
             }
-            v6 = mUnk_0c;
-            if (v6 != 0x13) {
+            dropFrames = mStateFrames;
+            if (dropFrames != 0x13) {
                 return;
             }
-            mUnk_0c = 0;
-            mUnk_08 = 2;
+            mStateFrames = 0;
+            mState = 2;
             return;
         case 2:
-            mUnk_0c = mUnk_0c + 1;
-            mUnk_a70[0].mUnk_04 = mUnk_a70[0].mUnk_04 - 0x1000;
-            mUnk_a70[1].mUnk_04 = mUnk_a70[1].mUnk_04 - 0x1000;
-            v7 = mUnk_0c;
-            if (v7 != 4) {
+            mStateFrames = mStateFrames + 1;
+            mCellPositions[0].mUnk_04 = mCellPositions[0].mUnk_04 - 0x1000;
+            mCellPositions[1].mUnk_04 = mCellPositions[1].mUnk_04 - 0x1000;
+            riseFrames = mStateFrames;
+            if (riseFrames != 4) {
                 return;
             }
-            data_020b617c.func_02021b1c(0x6a, 0);
-            mUnk_0c = 0;
-            mUnk_08 = 3;
+            gSoundManager.StartSeq(0x6a, 0);
+            mStateFrames = 0;
+            mState = 3;
             return;
         case 3:
-            v8 = mUnk_0c + 1;
-            mUnk_0c = v8;
-            if (v8 != 0x1e0) {
+            waitFrames = mStateFrames + 1;
+            mStateFrames = waitFrames;
+            if (waitFrames != 0x1e0) {
                 return;
             }
-            mUnk_0c = 0;
-            mUnk_08 = 4;
+            mStateFrames = 0;
+            mState = 4;
             return;
         case 4:
-            mUnk_0c = mUnk_0c + 1;
-            v9 = mUnk_a70[0].mUnk_04;
-            if (v9 > -0x38000) {
-                mUnk_a70[0].mUnk_04 = v9 - 0x8000;
+            mStateFrames = mStateFrames + 1;
+            firstY = mCellPositions[0].mUnk_04;
+            if (firstY > -0x38000) {
+                mCellPositions[0].mUnk_04 = firstY - 0x8000;
             }
-            v10 = mUnk_a70[1].mUnk_04;
-            if (v10 > -0x38000) {
-                mUnk_a70[1].mUnk_04 = v10 - 0x8000;
+            secondY = mCellPositions[1].mUnk_04;
+            if (secondY > -0x38000) {
+                mCellPositions[1].mUnk_04 = secondY - 0x8000;
             }
-            v11 = mUnk_0c;
-            if (v11 != 0x13) {
+            exitFrames = mStateFrames;
+            if (exitFrames != 0x13) {
                 return;
             }
-            mUnk_1f0[0].ClearCell();
-            mUnk_1f0[1].ClearCell();
-            mUnk_08 = 0;
-            mUnk_0c = 0;
-            mUnk_04 = 5;
+            mCells[0].ClearCell();
+            mCells[1].ClearCell();
+            mState = 0;
+            mStateFrames = 0;
+            mStatus = BANNER_STATUS_DONE;
             return;
         default:
             return;
     }
 }
 
-void func_0201fa20(struct Unk020b6158 *a0) {
-    a0->mUnk_00->func_02020f70(a0->mUnk_04);
+void WorkerRecognitionLoop(struct SignThreadArg *arg) {
+    arg->mRecognizer->RecognitionLoop(arg->mUnk_04);
 }
 
-UnkStruct_0201fa34::UnkStruct_0201fa34() {}
+SignRecognizer::SignRecognizer() {}
 
-UnkStruct_0201fa34::~UnkStruct_0201fa34() {}
+SignRecognizer::~SignRecognizer() {}
 
 static inline void init0201fad4(StrokePointList *v, StrokePoint *buf, s32 cap) {
     v->mPoints = buf;
     v->mCapacity = cap;
     v->mCount = 0;
 }
-void UnkStruct_0201fa34::func_0201fad4(s32 a1, s32 a2) {
-    func_02021394(a1);
-    if (a2 != 0) {
-        mUnk_347c = 1;
-        func_020215a8(a2);
+void SignRecognizer::Init(s32 patternFileId, s32 nameFileId) {
+    LoadPatterns(patternFileId);
+    if (nameFileId != 0) {
+        mHasPatternNames = TRUE;
+        LoadPatternNames(nameFileId);
     } else {
-        mUnk_347c = 0;
+        mHasPatternNames = FALSE;
     }
-    mUnk_3480 = 0;
-    data_020b6158.mUnk_00 = this;
-    data_020b6158.mUnk_04 = 0;
-    func_02020d98();
-    for (s32 i = 0; i < mUnk_1c.mEntryCount; i++) {
-        mUnk_1c.mEntries[i].mUnk_0c = i;
+    mShowsInputStrokes = FALSE;
+    gSignThreadArg.mRecognizer = this;
+    gSignThreadArg.mUnk_04 = 0;
+    InitRecognition();
+    for (s32 i = 0; i < mPrototypes.mEntryCount; i++) {
+        mPrototypes.mEntries[i].mUnk_0c = i;
     }
-    init0201fad4(&mUnk_1148, mUnk_148, 0x400);
+    init0201fad4(&mStroke, mStrokePoints, 0x400);
     for (s32 j = 0; j < 2; j++) {
-        init0201fad4(&mUnk_1154[j].mUnk_04, mUnk_1154[j].mUnk_10, 0x400);
-        init0201fad4(&mUnk_1154[j].mUnk_1018, mUnk_1154[j].mUnk_1024, 0x28);
+        init0201fad4(&mJobs[j].mUnk_04, mJobs[j].mUnk_10, 0x400);
+        init0201fad4(&mJobs[j].mUnk_1018, mJobs[j].mUnk_1024, 0x28);
     }
-    mUnk_32dc = 0;
-    mUnk_32e0 = 0;
-    mUnk_32e4 = 0;
+    mReadJobIndex = 0;
+    mWriteJobIndex = 0;
+    mJobCount = 0;
     gRenderer.Init();
     data_020b6d20.func_0203eac0();
     data_020b6d20.mUnk_04 = 0x1000;
     data_020b6d20.mUnk_c14 = 0x7fff;
     SumTexVramBlockSizes();
-    func_0201fd58();
-    func_02021070();
-    mUnk_352c[0] = mUnk_34a4.FindOrLoadData(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
-    mUnk_352c[1] = mUnk_34a4.FindOrLoadData(0x1901, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
-    func_02020d10(0);
-    mUnk_3534 = 0;
-    mUnk_3538 = 0;
-    mUnk_3540 = 0;
+    Stop();
+    InitMarkers();
+    mLineData[0] = mActorDataManage.FindOrLoadData(0x1900, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    mLineData[1] = mActorDataManage.FindOrLoadData(0x1901, 0xff, 0x25, 0, 0, 0, 0, 0, 0);
+    SetLineData(0);
+    mHoldStatus = SIGN_HOLD_NONE;
+    mHoldFrames = 0;
+    mIsMemoMode = FALSE;
 }
 
-void UnkStruct_0201fa34::func_0201fcec() {
-    data_020b617c.func_020220ac(0xed, 0);
-    func_02020ed0();
+void SignRecognizer::Release() {
+    gSoundManager.StopSeqArc(0xed, 0);
+    ReleaseRecognition();
     NopReleaseRenderer(&gRenderer);
-    mUnk_34e8.ReleaseActors();
-    mUnk_34a4.Release();
+    mActorManage.ReleaseActors();
+    mActorDataManage.Release();
 }
 
-void UnkStruct_0201fa34::func_0201fd40() {
-    mUnk_3470 = 1;
-    mUnk_3484 = 0;
+void SignRecognizer::Start() {
+    mStatus = SIGN_STATUS_WAITING;
+    mIsPenIgnored = FALSE;
 }
 
-void UnkStruct_0201fa34::func_0201fd58() {
-    mUnk_3470 = 0;
+void SignRecognizer::Stop() {
+    mStatus = SIGN_STATUS_STOPPED;
 }
 
-struct Unk020b6158 data_020b6158;
+struct SignThreadArg gSignThreadArg;

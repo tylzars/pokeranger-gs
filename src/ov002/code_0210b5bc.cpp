@@ -136,7 +136,7 @@ void CCommuPlayer::func_ov002_0210b72c() {
         return;
     }
     mUnk_1d8.func_0204f3a8(4);
-    data_020b617c.func_0202208c(0);
+    gSoundManager.StartSeqArc(0);
 }
 
 void CCommuPlayer::func_ov002_0210b764() {

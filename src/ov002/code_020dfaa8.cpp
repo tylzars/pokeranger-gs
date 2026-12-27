@@ -100,7 +100,7 @@ void CFieldMapJumpState::func_v0(CFieldContext *a1) {
 }
 
 void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
-    UnkStruct_020b61b0 *f = &data_020b61b0;
+    ScreenFaders *f = &gScreenFaders;
 
     switch (mUnk_04) {
         case 0:
@@ -111,23 +111,23 @@ void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
         case 1: {
             mUnk_0c = a1->mUnk_1f48->mUnk_18;
             a1->mUnk_1f48->mUnk_18 = 0;
-            if (f->func_02022580(0) != 1) {
-                f->func_02022538(0, 15, 1);
+            if (f->IsFadedOut(0) != 1) {
+                f->StartFadeOut(0, 15, 1);
             }
-            if (f->func_02022580(1) != 1) {
-                f->func_02022538(1, 15, 1);
+            if (f->IsFadedOut(1) != 1) {
+                f->StartFadeOut(1, 15, 1);
             }
 
             s32 k = (data_020b7954.func_0203f478(a1->mUnk_1f30))->mUnk_26;
 
             if (k >= 0) {
-                data_020b617c.func_020220ac(k, 15);
+                gSoundManager.StopSeqArc(k, 15);
             }
             mUnk_04 = 2;
             break;
         }
         case 2:
-            if (f->func_02022664(0) == 0 && f->func_02022664(1) == 0) {
+            if (f->IsFading(0) == 0 && f->IsFading(1) == 0) {
                 mUnk_04 = 3;
             }
             break;
@@ -164,14 +164,14 @@ void CFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
                 data_020bd32c.func_0205c5c8();
             } else {
                 a1->mUnk_1f48->mUnk_18 = 1;
-                f->func_020224f0(0, 16, 1);
-                f->func_020224f0(1, 16, 1);
+                f->StartFadeIn(0, 16, 1);
+                f->StartFadeIn(1, 16, 1);
                 a1->func_ov002_020dfacc_inline(1, 0);
             }
             break;
         }
         case 4:
-            if (f->func_02022664(0) == 0) {
+            if (f->IsFading(0) == 0) {
                 mUnk_04 = 5;
             }
             break;

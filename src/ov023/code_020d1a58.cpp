@@ -487,61 +487,61 @@ s32 func_ov023_020d2220(s32 *a0) {
 }
 
 s32 func_ov023_020d2240(s32 *a0) {
-    data_020b617c.func_020219e4(a0[0]);
+    gSoundManager.LoadSeqGroupOtherTwin(a0[0]);
     return 0;
 }
 
 s32 func_ov023_020d225c(s32 *a0) {
-    data_020b617c.func_02021b1c(a0[0], a0[1]);
+    gSoundManager.StartSeq(a0[0], a0[1]);
     return 0;
 }
 
 s32 func_ov023_020d2278(s32 *a0) {
-    data_020b617c.func_02021c30(a0[0]);
+    gSoundManager.StopSeq(a0[0]);
     return 0;
 }
 
 void func_ov023_020d2294(s32 *a0) {
-    data_020b617c.func_02021c7c(a0[0]);
+    gSoundManager.IsSeqPlaying(a0[0]);
 }
 
 s32 func_ov023_020d22ac(s32 *a0) {
-    data_020b617c.func_02021c40(a0[0]);
+    gSoundManager.SetSeqTempoRatio(a0[0]);
     return 0;
 }
 
 s32 func_ov023_020d22c8(s32 *a0) {
-    data_020b617c.func_02021c50(a0[0]);
+    gSoundManager.SetSeqVolume(a0[0]);
     return 0;
 }
 
 s32 func_ov023_020d22e4(s32 *a0) {
-    data_020b617c.func_02021d6c(a0[0]);
+    gSoundManager.LoadGroup(a0[0]);
     return 0;
 }
 
 s32 func_ov023_020d2300(s32 *a0) {
-    data_020b617c.func_0202208c(a0[0]);
+    gSoundManager.StartSeqArc(a0[0]);
     return 0;
 }
 
 s32 func_ov023_020d231c(s32 *a0) {
-    data_020b617c.func_0202209c(a0[0], a0[1]);
+    gSoundManager.StartSeqArcWithVolume(a0[0], a0[1]);
     return 0;
 }
 
 s32 func_ov023_020d2338(s32 *a0) {
-    data_020b617c.func_020220ac(a0[0], a0[1]);
+    gSoundManager.StopSeqArc(a0[0], a0[1]);
     return 0;
 }
 
 s32 func_ov023_020d2354(s32 *a0) {
-    data_020b617c.func_020220cc(a0[0], 0x40);
+    gSoundManager.StartStreamTwin(a0[0], 0x40);
     return 0;
 }
 
 s32 func_ov023_020d2374(s32 *a0) {
-    data_020b617c.func_020220ec(a0[0]);
+    gSoundManager.StopStream(a0[0]);
     return 0;
 }
 
@@ -616,14 +616,14 @@ s32 CWaterNormalState::func_ov023_020d2464(CWaterContext *a1) {
             mUnk_2c = v7;
             if (v7 < 0) {
                 mUnk_2c = 0x5a;
-                data_020b617c.func_0202208c(0xe8);
+                gSoundManager.StartSeqArc(0xe8);
             }
         } else {
             mUnk_2c = 0;
         }
         v8 = mUnk_30;
-        if (v8 != data_020b617c.func_02021c70()) {
-            data_020b617c.func_02021c40(v8);
+        if (v8 != gSoundManager.GetSeqTempoRatio()) {
+            gSoundManager.SetSeqTempoRatio(v8);
         }
     }
     return 0;

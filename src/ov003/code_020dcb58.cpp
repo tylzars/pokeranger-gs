@@ -1419,7 +1419,7 @@ void func_ov003_020dfa94(CCapturePlayer *a0) {
     if (a0->mUnk_159 != 1) {
         return;
     }
-    data_020b617c.func_02021c40(0x100);
+    gSoundManager.SetSeqTempoRatio(0x100);
 }
 
 void CCapturePlayer::func_ov003_020dfb58(s32 a1, s32 a2, s32 a3) {
@@ -2861,10 +2861,10 @@ s32 CCapturePlayer::func_ov003_020e23f4(s32 a1) {
     mUnk_8e = 0;
     mUnk_15b = 0;
     if (mUnk_159 == 1) {
-        data_020b617c.func_02021c40(0x100);
+        gSoundManager.SetSeqTempoRatio(0x100);
     }
     if (v5 == 1) {
-        data_020b617c.func_0202208c(0x175);
+        gSoundManager.StartSeqArc(0x175);
     }
     if (v5 == 2) {
         if (mUnk_159 == 1) {
@@ -3212,7 +3212,7 @@ s32 CCapturePlayer::func_ov003_020e2afc(CCapturePokemon *a1, s32 a2, s32 a3) {
 
 void CCapturePlayer::func_ov003_020e2d90(s32 a1) {
     CCapturePlayer *v1;
-    UnkStruct_020b617c *pD = &data_020b617c;
+    SoundManager *pD = &gSoundManager;
 
     if (mUnk_159 != 1) {
         v1 = mUnk_160;
@@ -3223,12 +3223,12 @@ void CCapturePlayer::func_ov003_020e2d90(s32 a1) {
             return;
         }
     }
-    pD->func_0202208c(a1);
+    pD->StartSeqArc(a1);
 }
 
 void CCapturePlayer::func_ov003_020e2dcc(s32 a1) {
     CCapturePlayer *v1;
-    UnkStruct_020b617c *pD = &data_020b617c;
+    SoundManager *pD = &gSoundManager;
 
     if (mUnk_159 != 1) {
         v1 = mUnk_160;
@@ -3239,12 +3239,12 @@ void CCapturePlayer::func_ov003_020e2dcc(s32 a1) {
             return;
         }
     }
-    pD->func_0202213c(a1);
+    pD->StartPitchedSeqArc(a1);
 }
 
 void CCapturePlayer::func_ov003_020e2e08(s32 a1) {
     CCapturePlayer *v1;
-    UnkStruct_020b617c *pD = &data_020b617c;
+    SoundManager *pD = &gSoundManager;
 
     if (mUnk_159 != 1) {
         v1 = mUnk_160;
@@ -3255,16 +3255,16 @@ void CCapturePlayer::func_ov003_020e2e08(s32 a1) {
             return;
         }
     }
-    pD->func_020220cc(a1, 0x40);
+    pD->StartStreamTwin(a1, 0x40);
 }
 
 void CCapturePlayer::func_ov003_020e2e48(s32 a1) {
-    UnkStruct_020b617c *pD = &data_020b617c;
+    SoundManager *pD = &gSoundManager;
 
     if (mUnk_159 != 1) {
         return;
     }
-    pD->func_0202214c(a1);
+    pD->SetPitchedSeqArcPitch(a1);
 }
 
 void CCapturePlayer::func_ov003_020e2e68() {

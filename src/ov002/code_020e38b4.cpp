@@ -57,24 +57,24 @@ CFieldRestartState data_ov002_02129040;
 CFieldRestartState::CFieldRestartState() {}
 
 void CFieldRestartState::func_v0(CFieldContext *a1) {
-    UnkStruct_020b61b0 *fade = &data_020b61b0;
+    ScreenFaders *fade = &gScreenFaders;
 
-    if (fade->func_02022580(0) != 1) {
-        fade->func_02022538(0, 0xf, 1);
+    if (fade->IsFadedOut(0) != 1) {
+        fade->StartFadeOut(0, 0xf, 1);
     }
-    if (fade->func_02022580(1) == 1) {
+    if (fade->IsFadedOut(1) == 1) {
         return;
     }
-    fade->func_02022538(1, 0xf, 1);
+    fade->StartFadeOut(1, 0xf, 1);
 }
 
 void CFieldRestartState::func_v4(CFieldContext *a1) {}
 
 void CFieldRestartState::Proc(CFieldContext *a1, s32 a2) {
-    if (data_020b61b0.func_02022664(0) != 0) {
+    if (gScreenFaders.IsFading(0) != 0) {
         return;
     }
-    if (data_020b61b0.func_02022664(1) != 0) {
+    if (gScreenFaders.IsFading(1) != 0) {
         return;
     }
     if (a1->mUnk_1f2c < 0) {

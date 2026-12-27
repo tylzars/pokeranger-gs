@@ -96,8 +96,8 @@ s32 CCaptureLoseState::func_ov003_020fada0(CCaptureContext *a1, s32 a2, CCapture
                 return 1;
             }
             if (v3 == 0xa) {
-                data_020b61b0.func_02022538(0, 0x3c, 2);
-                data_020b61b0.func_02022538(1, 0x3c, 2);
+                gScreenFaders.StartFadeOut(0, 0x3c, 2);
+                gScreenFaders.StartFadeOut(1, 0x3c, 2);
             }
             break;
     }

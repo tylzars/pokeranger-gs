@@ -54,7 +54,7 @@ void CDownloadMissionRestartScene::LoadResource() {
     gMessageFiles.FindOrLoad(0x10000eb);
     gMessageFiles.FindOrLoad(0x10000e8);
     gMessageFiles.FindOrLoad(0x10000f9);
-    data_020b617c.func_02021c8c();
+    gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
     mUnk_18.Unload();
     mUnk_18.mBg = 4;
@@ -128,8 +128,8 @@ s32 CDownloadMissionRestartScene::func_v2() {
         case 3:
             func_020227d8()->func_02022a6c(mUnk_14 + 2);
             v1->StartMessage(0x100010e, 0x3d, 0, 1, 0, 1, 1, 0);
-            data_020b61b0.func_020224f0(0, 5, 0);
-            data_020b61b0.func_020224f0(1, 5, 0);
+            gScreenFaders.StartFadeIn(0, 5, 0);
+            gScreenFaders.StartFadeIn(1, 5, 0);
             mUnk_10 = 4;
             break;
         case 4:
@@ -149,17 +149,17 @@ s32 CDownloadMissionRestartScene::func_v2() {
             break;
         case 7:
             v1->StartMessage(0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
-            data_020b61b0.func_020224f0(0, 5, 0);
-            data_020b61b0.func_020224f0(1, 5, 0);
+            gScreenFaders.StartFadeIn(0, 5, 0);
+            gScreenFaders.StartFadeIn(1, 5, 0);
             mUnk_10 = 8;
             break;
         case 9:
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 0xa;
             break;
         case 0xa:
-            if (data_020b61b0.func_02022664(0) == 0 && data_020b61b0.func_02022664(1) == 0) {
+            if (gScreenFaders.IsFading(0) == 0 && gScreenFaders.IsFading(1) == 0) {
                 return 0x25;
             }
             break;

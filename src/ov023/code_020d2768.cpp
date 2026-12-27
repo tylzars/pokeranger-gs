@@ -77,8 +77,8 @@ void CWaterInfoState::func_v0(CWaterContext *a1) {
     }
     *(vu16 *) HW_BG_PLTT = 0;
     mUnk_274 = 0;
-    data_020b61b0.func_020224f0(0, 0x1e, 0);
-    data_020b61b0.func_020224f0(1, 0x1e, 0);
+    gScreenFaders.StartFadeIn(0, 0x1e, 0);
+    gScreenFaders.StartFadeIn(1, 0x1e, 0);
     mUnk_04 = 1;
 }
 
@@ -95,7 +95,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
     v2 = mUnk_04;
     switch (v2) {
         case 1:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 mUnk_274 = 0;
                 mUnk_04 = 2;
             }
@@ -112,7 +112,7 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
             break;
         case 3:
             if (v1->mPressed != 0) {
-                data_020b617c.func_0202208c(4);
+                gSoundManager.StartSeqArc(4);
                 if (a1->mUnk_185c != 0) {
                     mUnk_04 = 5;
                 } else {
@@ -128,17 +128,17 @@ void CWaterInfoState::func_v1(CWaterContext *a1, s32 a2) {
                 if (v1->mPressed == 0) {
                     break;
                 }
-                data_020b617c.func_0202208c(4);
+                gSoundManager.StartSeqArc(4);
             }
             mUnk_04 = 5;
             break;
         case 5:
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_04 = 6;
             break;
         case 6:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 if (a1->mUnk_185c == 0) {
                     GX_SetVisiblePlane(1);
                     GXS_SetVisiblePlane(8);

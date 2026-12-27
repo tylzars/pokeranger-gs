@@ -84,8 +84,8 @@ void CPlayerSelectScene::InitGraphics() {
     GX_SetBankForSubBG(0x80);
     GX_SetBankForSubOBJ(0x100);
     GXS_SetVisiblePlane(2);
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
     *(vu16 *) HW_BG_PLTT = 0;
     *(vu16 *) HW_DB_BG_PLTT = 0;
 }
@@ -118,13 +118,13 @@ void CPlayerSelectScene::LoadResource() {
     b0.UnloadPaletteFile();
     gMessageFiles.FindOrLoad(0x10000e8);
     func_ov024_020d05a4();
-    data_020b617c.func_02021968(0x33);
-    data_020b617c.func_02021b1c(0x32, 0);
-    data_020b617c.func_02021d7c();
-    data_020b617c.func_02021d6c(0x111);
-    data_020b617c.func_02021d6c(0x112);
-    data_020b61b0.func_020224f0(0, 0x1e, 1);
-    data_020b61b0.func_020224f0(1, 0x1e, 1);
+    gSoundManager.LoadSeqGroupTwin(0x33);
+    gSoundManager.StartSeq(0x32, 0);
+    gSoundManager.func_02021d7c();
+    gSoundManager.LoadGroup(0x111);
+    gSoundManager.LoadGroup(0x112);
+    gScreenFaders.StartFadeIn(0, 0x1e, 1);
+    gScreenFaders.StartFadeIn(1, 0x1e, 1);
     gRenderer.SetCamera(0);
     gDisplaySystem.EnableDisplays();
 }
@@ -186,7 +186,7 @@ void CPlayerSelectScene::ReleaseResource() {
 s32 CPlayerSelectScene::func_v2() {
     switch (mUnk_6c) {
         case 0:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 mUnk_6c = 1;
             }
             break;
@@ -275,9 +275,9 @@ s32 CPlayerSelectScene::func_v2() {
             }
             if (++mUnk_70 >= a) {
                 if (mUnk_68 != 0) {
-                    data_020b617c.func_0202208c(0x37);
+                    gSoundManager.StartSeqArc(0x37);
                 } else {
-                    data_020b617c.func_0202208c(0x36);
+                    gSoundManager.StartSeqArc(0x36);
                 }
                 mUnk_6c = 7;
             }
@@ -296,13 +296,13 @@ s32 CPlayerSelectScene::func_v2() {
             }
             break;
         case 9:
-            data_020b61b0.func_02022538(0, 30, 1);
-            data_020b61b0.func_02022538(1, 30, 1);
-            data_020b617c.func_02021c30(30);
+            gScreenFaders.StartFadeOut(0, 30, 1);
+            gScreenFaders.StartFadeOut(1, 30, 1);
+            gSoundManager.StopSeq(30);
             mUnk_6c = 10;
             break;
         case 10:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 data_020bd32c.func_0205c3a4_inline()->mUnk_32 = 1;
                 data_020bd508.func_ov024_020d077c_inline(0, mUnk_68 * 2 + 1, 0x80, 0x60, 1);
                 return 0x18;
@@ -347,7 +347,7 @@ static inline s32 func_ov024_020d0d18_inline2(CPlayerSelectScene *a0) {
 s32 CPlayerSelectScene::func_ov024_020d0d18() {
     u32 i;
     CTouchPanel *v1 = gTouchInput.GetTouchPanel();
-    UnkStruct_020b617c *v5 = &data_020b617c;
+    SoundManager *v5 = &gSoundManager;
     CPadKey *v2 = gKeyInput.GetPadKey();
     s32 v3 = func_ov024_020d0d18_inline2(this);
     s32 v4 = 0;
@@ -374,9 +374,9 @@ s32 CPlayerSelectScene::func_ov024_020d0d18() {
         }
     }
     if (v4 == 1) {
-        v5->func_0202208c(0xe3);
+        v5->StartSeqArc(0xe3);
     } else if (mUnk_68 >= 0 && mUnk_68 != v3) {
-        v5->func_0202208c(0xf2);
+        v5->StartSeqArc(0xf2);
     }
     for (s32 i = 0; i <= 1; i++) {
         if (i == mUnk_68) {

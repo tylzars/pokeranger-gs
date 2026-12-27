@@ -39,15 +39,15 @@ void CRetryScene::LoadResource() {
 
     v1 = data_020bd32c.func_0205c3a4_inline()->mUnk_00_6;
     data_020bd32c.func_0205bd10();
-    data_020b617c.func_02021814();
+    gSoundManager.ResetSavedStates();
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
     gMessageFiles.FindOrLoad(0x10000e8);
-    data_020b617c.func_02021c8c();
+    gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
     struct BgFiles b0;
     b0.Unload();
     b0.mBg = 4;
@@ -70,8 +70,8 @@ void CRetryScene::LoadResource() {
 void CRetryScene::ReleaseResource() {
     gMessageWindow.ReleaseMessageWindow();
     gMessageFiles.UnloadAll();
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
 }
 
 s32 CRetryScene::func_v2() {
@@ -111,8 +111,8 @@ s32 CRetryScene::func_v2() {
             }
             break;
         case 2:
-            data_020b61b0.func_020224f0(0, 0, 0);
-            data_020b61b0.func_020224f0(1, 0, 0);
+            gScreenFaders.StartFadeIn(0, 0, 0);
+            gScreenFaders.StartFadeIn(1, 0, 0);
             v1->StartMessage(0x100010e, 0x3f, 0, 1, 0, 1, 1, 0);
             mUnk_10 = 3;
             break;
@@ -124,13 +124,13 @@ s32 CRetryScene::func_v2() {
                     mUnk_14 = 0x25;
                 }
                 v1->CloseMessageWindow();
-                data_020b61b0.func_02022538(0, 0x1e, 1);
-                data_020b61b0.func_02022538(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mUnk_10 = 5;
             }
             break;
         case 5:
-            if (data_020b61b0.func_02022664(0) == 0 && data_020b61b0.func_02022664(1) == 0) {
+            if (gScreenFaders.IsFading(0) == 0 && gScreenFaders.IsFading(1) == 0) {
                 if (mUnk_14 == 1) {
                     data_020bd32c.func_0205e8b0();
                 }
@@ -143,8 +143,8 @@ s32 CRetryScene::func_v2() {
             break;
         case 9:
             if (func_020227d8()->func_02022b3c() != 0) {
-                data_020b61b0.func_020224f0(0, 0, 0);
-                data_020b61b0.func_020224f0(1, 0, 0);
+                gScreenFaders.StartFadeIn(0, 0, 0);
+                gScreenFaders.StartFadeIn(1, 0, 0);
                 mUnk_18++;
                 if (mUnk_18 <= 1) {
                     v1->StartMessage(0x10000e8, 0xf, 0, 1, 0, 1, 1, 0);
@@ -161,15 +161,15 @@ s32 CRetryScene::func_v2() {
                     mUnk_10 = 0;
                 } else {
                     mUnk_14 = 0x25;
-                    data_020b61b0.func_02022538(0, 0x1e, 1);
-                    data_020b61b0.func_02022538(1, 0x1e, 1);
+                    gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                    gScreenFaders.StartFadeOut(1, 0x1e, 1);
                     mUnk_10 = 5;
                 }
             }
             break;
         case 6:
-            data_020b61b0.func_020224f0(0, 0, 0);
-            data_020b61b0.func_020224f0(1, 0, 0);
+            gScreenFaders.StartFadeIn(0, 0, 0);
+            gScreenFaders.StartFadeIn(1, 0, 0);
             v1->StartMessage(0x10000e8, 0xd, 0, 1, 0, 1, 1, 0);
             mUnk_10 = 7;
             break;

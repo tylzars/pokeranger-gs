@@ -88,7 +88,7 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
     }
     mUnk_174 = a1->mUnk_21ac;
     Unk020031ac v = a1->mUnk_b0.mUnk_40;
-    s32 v8 = data_020b61b0.func_02022580(0);
+    s32 v8 = gScreenFaders.IsFadedOut(0);
     if (v8 == 1 || mUnk_174 == 0) {
         if (v.mUnk_00 == 0 && v.mUnk_04 == 0) {
             mUnk_cc = 2;
@@ -109,8 +109,8 @@ void CFieldAuthoringEventState::func_v0(CFieldContext *a1) {
         v12->mUnk_1c = 0;
         v12->mUnk_14 = 0;
         a1->mUnk_1f48->mUnk_18 = 0;
-        data_020b61b0.func_02022538(1, 0x1e, 1);
-        data_020b61b0.func_02022538(0, 0x1e, 1);
+        gScreenFaders.StartFadeOut(1, 0x1e, 1);
+        gScreenFaders.StartFadeOut(0, 0x1e, 1);
         mUnk_cc = 0;
         a1->mUnk_1f64 = 0xcbaff;
         if (v.mUnk_00 != 0 || v.mUnk_04 != 0) {
@@ -189,7 +189,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
         if (!mUnk_174) {
             mUnk_cc = 11;
         } else {
-            data_020b61b0.func_02022538(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
             mUnk_cc = 8;
         }
     }
@@ -200,7 +200,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 a1->mUnk_b0.func_ov002_020d3bb0(Unk020031acB(0, 0), 0x4000);
                 return;
             }
-            if (data_020b61b0.func_02022664(0)) {
+            if (gScreenFaders.IsFading(0)) {
                 return;
             }
             mUnk_cc = 10;
@@ -229,7 +229,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 6:
-            if (!data_020b61b0.func_02022664(0)) {
+            if (!gScreenFaders.IsFading(0)) {
                 mUnk_cc = 7;
             }
             return;
@@ -253,21 +253,21 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             data_ov002_02128bfc.mUnk_04 = 0;
             switch (a1->func_ov002_020d85b0()[0]) {
                 case 's':
-                    p = a1->mUnk_2000.func_02021700();
+                    p = a1->mUnk_2000.GetScriptBlock();
                     break;
                 case 'c':
-                    p = a1->mUnk_1fd0.func_02021700();
+                    p = a1->mUnk_1fd0.GetScriptBlock();
                     break;
                 case 'n':
-                    p = a1->mUnk_1fe8.func_02021700();
+                    p = a1->mUnk_1fe8.GetScriptBlock();
                     break;
                 default:
-                    p = a1->mUnk_1fa0.func_02021700();
+                    p = a1->mUnk_1fa0.GetScriptBlock();
                     break;
             }
             if (!p || !mUnk_17c.StartNamedFunction(p, a1->func_ov002_020d85b0())) {
-                if (data_020b61b0.func_02022610(0)) {
-                    data_020b61b0.func_020224f0(0, 0x10, 0);
+                if (gScreenFaders.GetBrightness(0)) {
+                    gScreenFaders.StartFadeIn(0, 0x10, 0);
                 }
             }
             a1->func_ov002_020d85bc();
@@ -276,7 +276,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
         }
         case 4: {
             s32 b = 0;
-            if (data_020b61b0.func_02022580(0) == 1 && !func_ov002_020e18b4_inline3((*&gBinaryFileLoadManage))) {
+            if (gScreenFaders.IsFadedOut(0) == 1 && !func_ov002_020e18b4_inline3((*&gBinaryFileLoadManage))) {
                 CBinaryFileLoadManage *m = gBinaryFileLoadManage;
                 s32 o = m->mIsAsync;
                 m->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
@@ -434,8 +434,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             if (b) {
                 return;
             }
-            if (data_020b61b0.func_02022580(0) == 1) {
-                data_020b61b0.func_020224f0(0, 0x1e, 0);
+            if (gScreenFaders.IsFadedOut(0) == 1) {
+                gScreenFaders.StartFadeIn(0, 0x1e, 0);
                 if (mUnk_174) {
                     func_ov002_020e18b4_inline5(0);
                 }
@@ -515,12 +515,12 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             }
         }
         case 8:
-            if (data_020b61b0.func_02022664(0)) {
+            if (gScreenFaders.IsFading(0)) {
                 return;
             }
             mUnk_cc = 9;
-            data_020b61b0.func_020224f0(1, 0x1e, 1);
-            data_020b61b0.func_020224f0(0, 0x1e, 1);
+            gScreenFaders.StartFadeIn(1, 0x1e, 1);
+            gScreenFaders.StartFadeIn(0, 0x1e, 1);
             a1->mUnk_1f64 = 0xc8aff;
             func_ov002_020e18b4_inline5(1);
             if (!data_020bd32c.func_0205c3a4_inline()->mUnk_00_8) {
@@ -528,7 +528,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 9:
-            if (!data_020b61b0.func_02022664(0)) {
+            if (!gScreenFaders.IsFading(0)) {
                 mUnk_cc = 11;
             }
             return;
@@ -539,9 +539,9 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 12: {
-            data_020b617c.func_020219b4(0x55);
-            data_020b617c.func_02021b1c(0x54, 0);
-            struct ScriptBlock *p = a1->mUnk_2000.func_02021700();
+            gSoundManager.LoadSeqGroup(0x55);
+            gSoundManager.StartSeq(0x54, 0);
+            struct ScriptBlock *p = a1->mUnk_2000.GetScriptBlock();
             if (p) {
                 mUnk_17c.StartNamedFunction(p, "sToCapture");
             }

@@ -14,13 +14,9 @@ public:
     /* 0 */ s32 mUnk_00;
 };
 
-s32 func_02021658(void);
-s32 func_02021660(void);
-s32 func_02021668(void);
-s32 func_02021670(void);
-void func_02021678(void *a0);
-extern s32 (*data_020a2f18[5])(void);
-void **func_02021698(void **a0);
-void *func_020216b8(void *a0);
-void func_0202172c(s32 *a0);
-s32 *func_02021738(s32 *a0);
+s32 NopPage2Syscall0(void);
+s32 NopPage2Syscall1(void);
+s32 NopPage2Syscall2(void);
+s32 NopPage2Syscall3(void);
+void InitScripts(void *unusedArg);
+extern s32 (*gSyscallPage2[5])(void);

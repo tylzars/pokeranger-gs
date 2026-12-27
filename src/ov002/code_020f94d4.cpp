@@ -428,7 +428,7 @@ void CFieldPokemon::func_ov002_020fa110() {
     if (v1 == 0) {
         return;
     }
-    data_020b617c.func_020220cc(v1->mUnk_2e, 0x40);
+    gSoundManager.StartStreamTwin(v1->mUnk_2e, 0x40);
 }
 
 void CFieldPokemon::func_ov002_020fa138(s32 a1) {

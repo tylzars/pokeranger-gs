@@ -44,695 +44,698 @@
 #include "main/code_0201f814.h"
 #include "main/code_02062d28.h"
 
-static inline void func_0201fd68_inline(StrokePointList *a0, u16 a1, u16 a2) {
+static inline void Update_inline(StrokePointList *a0, u16 a1, u16 a2) {
     a0->mPoints[a0->mCount].mX = a1;
     a0->mPoints[a0->mCount].mY = a2;
     a0->mCount++;
 }
 
-static inline BOOL func_0201fd68_inline2(StrokePointList *a0) {
+static inline BOOL Update_inline2(StrokePointList *a0) {
     return a0->mCount >= a0->mCapacity;
 }
 
-static inline BOOL func_0201fd68_inline3(StrokePointList *a0) {
+static inline BOOL Update_inline3(StrokePointList *a0) {
     return a0->mCount == 0;
 }
 
-static inline BOOL func_0201fd68_inline4(CActor *a0) {
+static inline BOOL Update_inline4(CActor *a0) {
     return a0->mAnimPlayer.mCommandPos == 0;
 }
 
-void UnkStruct_0201fa34::func_0201fd68() {
-    CTouchPanel *v1;
-    s32 v2;
-    s32 v3;
+void SignRecognizer::Update() {
+    CTouchPanel *panel;
+    s32 prevPointCount;
+    s32 angle;
 
-    mUnk_34e8.func_v6(1);
-    if (mUnk_3470 == 0) {
+    mActorManage.func_v6(1);
+    if (mStatus == SIGN_STATUS_STOPPED) {
         return;
     }
-    v1 = gTouchInput.GetTouchPanel();
+    panel = gTouchInput.GetTouchPanel();
     mUnk_3468 = 0;
-    mUnk_346c = 0;
-    if (v1->mPressed != 0 && mUnk_3470 == 1) {
-        if (mUnk_3540 == 0) {
-            mUnk_34fc.mUnk_00->Enable();
-            mUnk_350c.mUnk_00->Enable();
+    mIsStrokeEnded = FALSE;
+    if (panel->mPressed != 0 && mStatus == SIGN_STATUS_WAITING) {
+        if (mIsMemoMode == FALSE) {
+            mPenMarker.mUnk_00->Enable();
+            mStartMarker.mUnk_00->Enable();
         }
-        mUnk_3544 = 1;
-        mUnk_3474 = -1;
-        mUnk_3478 = 0;
-        if (data_020bd32c.func_0205c3a4(9) != 0 && mUnk_3540 == 0) {
-            mUnk_3534 = 1;
-            mUnk_3538 = 0;
+        mIsDrawing = TRUE;
+        mPatternIndex = -1;
+        mScore = 0;
+        if (data_020bd32c.func_0205c3a4(9) != 0 && mIsMemoMode == FALSE) {
+            mHoldStatus = SIGN_HOLD_COUNTING;
+            mHoldFrames = 0;
         }
-        func_02020d10(0);
-        func_02020d30(0);
-        mUnk_3470 = 2;
-        mUnk_3484 = 0;
+        SetLineData(0);
+        ShowStartMarker(0);
+        mStatus = SIGN_STATUS_DRAWING;
+        mIsPenIgnored = FALSE;
         data_020b6d20.func_0203eac0();
-        mUnk_1148.mCount = 0;
-        data_020b6d20.func_0203eb9c(v1->mX << 12, v1->mY << 12);
-        func_0201fd68_inline(&mUnk_1148, v1->mX, v1->mY);
-        mUnk_34fc.mUnk_00->SetPositionXY(v1->mX << 12, v1->mY << 12);
-        mUnk_350c.mUnk_00->SetPositionXY(v1->mX << 12, v1->mY << 12);
-        mUnk_351c.mUnk_00->SetPositionXY(v1->mX << 12, v1->mY << 12);
-        mUnk_3488 = v1->mX;
-        mUnk_348a = v1->mY;
-        mUnk_353c = v1->mX;
-        mUnk_353e = v1->mY;
-        mUnk_3494 = v1->mX;
-        mUnk_3498 = v1->mY;
-        mUnk_349c = v1->mX;
-        mUnk_34a0 = v1->mY;
-        mUnk_348c = -1;
-        mUnk_3490 = -1;
-    } else if (v1->mDown != 0 && mUnk_3484 == 0 && mUnk_3544 != 0) {
-        if (!func_0201fd68_inline2(&mUnk_1148)) {
-            if (mUnk_3534 == 1) {
-                s16 v4 = mUnk_353c - v1->mX;
-                s16 v5 = mUnk_353e - v1->mY;
-                if (v4 < 8 && v4 > -8 && v5 < 8 && v5 > -8) {
-                    mUnk_3538++;
-                    if (mUnk_3538 == 20) {
-                        data_020b617c.func_0202208c(0xf3);
-                        data_020b617c.func_020220bc(127);
-                        data_020b617c.func_0202208c(0xed);
-                        mUnk_34fc.func_0201fd68_inline(1);
+        mStroke.mCount = 0;
+        data_020b6d20.func_0203eb9c(panel->mX << 12, panel->mY << 12);
+        Update_inline(&mStroke, panel->mX, panel->mY);
+        mPenMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
+        mStartMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
+        mHoldMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
+        mPrevX = panel->mX;
+        mPrevY = panel->mY;
+        mStartX = panel->mX;
+        mStartY = panel->mY;
+        mMinX = panel->mX;
+        mMinY = panel->mY;
+        mMaxX = panel->mX;
+        mMaxY = panel->mY;
+        mPrevAngle = -1;
+        mPrevLength = -1;
+    } else if (panel->mDown != 0 && mIsPenIgnored == FALSE && mIsDrawing != FALSE) {
+        if (!Update_inline2(&mStroke)) {
+            if (mHoldStatus == SIGN_HOLD_COUNTING) {
+                s16 offsetX = mStartX - panel->mX;
+                s16 offsetY = mStartY - panel->mY;
+                if (offsetX < 8 && offsetX > -8 && offsetY < 8 && offsetY > -8) {
+                    mHoldFrames++;
+                    if (mHoldFrames == 20) {
+                        gSoundManager.StartSeqArc(0xf3);
+                        gSoundManager.SetSeqArcVolume(127);
+                        gSoundManager.StartSeqArc(0xed);
+                        mPenMarker.Update_inline(1);
                     }
-                    if (mUnk_3538 == 60) {
-                        data_020b617c.func_020220ac(0xf3, 0);
-                        data_020b617c.func_020220dc(0x218, 64);
-                        data_020b617c.func_020220bc(127);
-                        data_020b617c.func_0202208c(0xed);
-                        func_02020d10(1);
-                        func_02020d30(1);
-                        mUnk_3534 = 2;
-                        mUnk_34fc.func_0201fd68_inline(2);
+                    if (mHoldFrames == 60) {
+                        gSoundManager.StopSeqArc(0xf3, 0);
+                        gSoundManager.StartStream(0x218, 64);
+                        gSoundManager.SetSeqArcVolume(127);
+                        gSoundManager.StartSeqArc(0xed);
+                        SetLineData(1);
+                        ShowStartMarker(1);
+                        mHoldStatus = SIGN_HOLD_DONE;
+                        mPenMarker.Update_inline(2);
                     }
                 } else {
-                    data_020b617c.func_020220ac(0xf3, 0);
-                    mUnk_3534 = 0;
-                    func_02020d10(0);
-                    func_02020d30(0);
-                    mUnk_34fc.func_0201fd68_inline(0);
+                    gSoundManager.StopSeqArc(0xf3, 0);
+                    mHoldStatus = SIGN_HOLD_NONE;
+                    SetLineData(0);
+                    ShowStartMarker(0);
+                    mPenMarker.Update_inline(0);
                 }
-            } else if (mUnk_3534 == 2) {
-                if (func_0201fd68_inline4(mUnk_34fc.mUnk_00) == TRUE) {
-                    mUnk_3534 = 3;
-                    mUnk_34fc.func_0201fd68_inline(3);
+            } else if (mHoldStatus == SIGN_HOLD_DONE) {
+                if (Update_inline4(mPenMarker.mUnk_00) == TRUE) {
+                    mHoldStatus = SIGN_HOLD_ANIM_DONE;
+                    mPenMarker.Update_inline(3);
                 }
             }
-            mUnk_3470 = 2;
-            v2 = data_020b6d20.mUnk_c08;
-            if (data_020b6d20.func_0203eb9c(v1->mX << 12, v1->mY << 12) == 1) {
-                mUnk_34fc.mUnk_00->SetPositionXY(v1->mX << 12, v1->mY << 12);
-                if (v2 != data_020b6d20.mUnk_c08) {
-                    s32 v6;
-                    s32 v7;
-                    s16 v8;
-                    s16 v9;
-                    s32 v10;
-                    func_0201fd68_inline(&mUnk_1148, v1->mX, v1->mY);
-                    v6 = v1->mX;
-                    v7 = v1->mY;
-                    if (v6 < mUnk_3494) {
-                        mUnk_3494 = v6;
+            mStatus = SIGN_STATUS_DRAWING;
+            prevPointCount = data_020b6d20.mUnk_c08;
+            if (data_020b6d20.func_0203eb9c(panel->mX << 12, panel->mY << 12) == 1) {
+                mPenMarker.mUnk_00->SetPositionXY(panel->mX << 12, panel->mY << 12);
+                if (prevPointCount != data_020b6d20.mUnk_c08) {
+                    s32 x;
+                    s32 y;
+                    s16 pointX;
+                    s16 pointY;
+                    s32 length;
+                    Update_inline(&mStroke, panel->mX, panel->mY);
+                    x = panel->mX;
+                    y = panel->mY;
+                    if (x < mMinX) {
+                        mMinX = x;
                     }
-                    if (v6 > mUnk_349c) {
-                        mUnk_349c = v6;
+                    if (x > mMaxX) {
+                        mMaxX = x;
                     }
-                    if (v7 < mUnk_3498) {
-                        mUnk_3498 = v7;
+                    if (y < mMinY) {
+                        mMinY = y;
                     }
-                    if (v7 > mUnk_34a0) {
-                        mUnk_34a0 = v7;
+                    if (y > mMaxY) {
+                        mMaxY = y;
                     }
-                    v8 = v1->mX;
-                    v9 = v1->mY;
-                    v3 = FX_Atan2Idx(v9 - mUnk_348a, v8 - mUnk_3488);
-                    v10 = FX_Sqrt(((mUnk_3488 - v8) * (mUnk_3488 - v8) + (mUnk_348a - v9) * (mUnk_348a - v9)) << 12) >>
-                          12;
-                    data_020b617c.func_020220bc(v10 * 5 + 40);
-                    mUnk_3490 = v10;
-                    if (mUnk_348c == -1) {
-                        mUnk_348c = v3;
+                    pointX = panel->mX;
+                    pointY = panel->mY;
+                    angle = FX_Atan2Idx(pointY - mPrevY, pointX - mPrevX);
+                    length = FX_Sqrt(((mPrevX - pointX) * (mPrevX - pointX) + (mPrevY - pointY) * (mPrevY - pointY))
+                                     << 12) >>
+                             12;
+                    gSoundManager.SetSeqArcVolume(length * 5 + 40);
+                    mPrevLength = length;
+                    if (mPrevAngle == -1) {
+                        mPrevAngle = angle;
                     }
-                    if (mUnk_348c - v3 > 0x4000 || mUnk_348c - v3 < -0x4000) {
-                        if (v10 > 4) {
-                            mUnk_3470 = 3;
+                    if (mPrevAngle - angle > 0x4000 || mPrevAngle - angle < -0x4000) {
+                        if (length > 4) {
+                            mStatus = SIGN_STATUS_TURNED;
                         }
-                        mUnk_348c = v3;
+                        mPrevAngle = angle;
                     }
-                    mUnk_3488 = v8;
-                    mUnk_348a = v9;
+                    mPrevX = pointX;
+                    mPrevY = pointY;
                 }
             } else {
-                mUnk_346c = 1;
-                mUnk_3484 = 1;
+                mIsStrokeEnded = TRUE;
+                mIsPenIgnored = TRUE;
             }
         }
-    } else if (v1->mReleased != 0 && mUnk_3544 != 0) {
-        mUnk_346c = 1;
+    } else if (panel->mReleased != 0 && mIsDrawing != FALSE) {
+        mIsStrokeEnded = TRUE;
     } else {
-        mUnk_3470 = 1;
+        mStatus = SIGN_STATUS_WAITING;
     }
-    if (mUnk_346c != 0 && !func_0201fd68_inline3(&mUnk_1148) && mUnk_32e4 < 2) {
-        CopyStrokePointList(&mUnk_1148, &mUnk_1154[mUnk_32e0].mUnk_04);
-        mUnk_1154[mUnk_32e0].mUnk_00 = 0;
-        if (func_02020f50(&mUnk_1154[mUnk_32e0])) {
-            mUnk_32e0++;
-            mUnk_32e4++;
-            if (mUnk_32e0 >= 2) {
-                mUnk_32e0 = 0;
+    if (mIsStrokeEnded != FALSE && !Update_inline3(&mStroke) && mJobCount < 2) {
+        CopyStrokePointList(&mStroke, &mJobs[mWriteJobIndex].mUnk_04);
+        mJobs[mWriteJobIndex].mUnk_00 = 0;
+        if (SendJob(&mJobs[mWriteJobIndex])) {
+            mWriteJobIndex++;
+            mJobCount++;
+            if (mWriteJobIndex >= 2) {
+                mWriteJobIndex = 0;
             }
-            mUnk_1148.mCount = 0;
+            mStroke.mCount = 0;
         }
     }
-    if (mUnk_32e4 > 0 && mUnk_1154[mUnk_32dc].mUnk_00 == 1) {
-        StrokePointList v11;
-        Unk0201fd68E **v12;
-        s32 *v13;
-        s32 v14;
-        s32 v15;
-        data_020b617c.func_020220ac(0xf3, 0);
-        mUnk_34fc.func_0201fd68_inline(0);
-        func_02020d30(0);
-        mUnk_34fc.mUnk_00->Disable();
-        mUnk_350c.mUnk_00->Disable();
-        mUnk_351c.mUnk_00->Disable();
-        mUnk_3544 = 0;
-        v12 = mUnk_1154[mUnk_32dc].mUnk_1010;
-        v13 = mUnk_1154[mUnk_32dc].mUnk_1014;
-        if (mUnk_3480 == 1) {
-            func_02020be0(&mUnk_1154[mUnk_32dc].mUnk_1018, 0, 0);
+    if (mJobCount > 0 && mJobs[mReadJobIndex].mUnk_00 == 1) {
+        StrokePointList prototypeStroke;
+        Unk0201fd68E **entries;
+        s32 *scores;
+        s32 width;
+        s32 height;
+        gSoundManager.StopSeqArc(0xf3, 0);
+        mPenMarker.Update_inline(0);
+        ShowStartMarker(0);
+        mPenMarker.mUnk_00->Disable();
+        mStartMarker.mUnk_00->Disable();
+        mHoldMarker.mUnk_00->Disable();
+        mIsDrawing = FALSE;
+        entries = mJobs[mReadJobIndex].mUnk_1010;
+        scores = mJobs[mReadJobIndex].mUnk_1014;
+        if (mShowsInputStrokes == TRUE) {
+            AddPointsToLine(&mJobs[mReadJobIndex].mUnk_1018, 0, 0);
         }
-        if (v12[0] != NULL) {
-            GetPrototypeStrokePoints(&v11, &mUnk_1c, &mUnk_1c.mEntries[v12[0]->mUnk_0c]);
+        if (entries[0] != NULL) {
+            GetPrototypeStrokePoints(&prototypeStroke, &mPrototypes, &mPrototypes.mEntries[entries[0]->mUnk_0c]);
         }
-        v14 = mUnk_349c - mUnk_3494;
-        v15 = mUnk_34a0 - mUnk_3498;
-        if (v14 < 64 && v15 < 64) {
-            mUnk_3474 = -1;
-        } else if (mUnk_3470 != 4) {
-            mUnk_3474 = func_02020c60(v12, v13);
-            func_0202068c();
+        width = mMaxX - mMinX;
+        height = mMaxY - mMinY;
+        if (width < 64 && height < 64) {
+            mPatternIndex = -1;
+        } else if (mStatus != SIGN_STATUS_FINISHED) {
+            mPatternIndex = PickPattern(entries, scores);
+            RejectDisallowedPattern();
         }
-        mUnk_3470 = 4;
-        mUnk_3534 = 0;
-        if (mUnk_3474 == -1) {
-            func_02020aa8();
+        mStatus = SIGN_STATUS_FINISHED;
+        mHoldStatus = SIGN_HOLD_NONE;
+        if (mPatternIndex == -1) {
+            ClearLine();
         }
-        mUnk_32dc++;
-        mUnk_32e4--;
-        if (mUnk_32dc >= 2) {
-            mUnk_32dc = 0;
+        mReadJobIndex++;
+        mJobCount--;
+        if (mReadJobIndex >= 2) {
+            mReadJobIndex = 0;
         }
     }
 }
 
-void UnkStruct_0201fa34::func_0202068c() {
-    s32 v1;
-    s32 v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void SignRecognizer::RejectDisallowedPattern() {
+    s32 firstMask;
+    s32 secondMask;
+    u32 saveValue;
+    s32 otherValue;
+    s32 thirdMask;
+    s32 fourthMask;
+    s32 fifthMask;
+    s32 patternIndex;
 
-    v1 = data_020bd32c.func_0205c3a4(0xb);
-    v2 = data_020bd32c.func_0205c3a4(0x11);
-    v3 = data_020bd32c.func_0205c3a4(0xf);
-    v4 = data_020bd32c.func_0205c3a4(0x10);
-    v5 = data_020bd32c.func_0205c3a4(0x12);
-    v6 = data_020bd32c.func_0205c3a4(0x13);
-    v7 = data_020bd32c.func_0205c3a4(0x1e);
-    v8 = mUnk_3474;
-    if (v8 == -1) {
+    firstMask = data_020bd32c.func_0205c3a4(0xb);
+    secondMask = data_020bd32c.func_0205c3a4(0x11);
+    saveValue = data_020bd32c.func_0205c3a4(0xf);
+    otherValue = data_020bd32c.func_0205c3a4(0x10);
+    thirdMask = data_020bd32c.func_0205c3a4(0x12);
+    fourthMask = data_020bd32c.func_0205c3a4(0x13);
+    fifthMask = data_020bd32c.func_0205c3a4(0x1e);
+    patternIndex = mPatternIndex;
+    if (patternIndex == -1) {
         return;
     }
-    if (v8 < 2) {
-        if ((v3 == 0 || v3 == 1 || v3 == 5) && (v1 & 1) != 0) {
+    if (patternIndex < 2) {
+        if ((saveValue == 0 || saveValue == 1 || saveValue == 5) && (firstMask & 1) != 0) {
             return;
         }
-    } else if (v8 < 4) {
-        if (v3 <= 1 && (v1 & 2) != 0) {
+    } else if (patternIndex < 4) {
+        if (saveValue <= 1 && (firstMask & 2) != 0) {
             return;
         }
-    } else if (v8 < 6) {
-        if (v3 <= 1 && (v1 & 4) != 0) {
+    } else if (patternIndex < 6) {
+        if (saveValue <= 1 && (firstMask & 4) != 0) {
             return;
         }
-    } else if (v8 < 8) {
-        if (v3 <= 1 && (v1 & 8) != 0) {
+    } else if (patternIndex < 8) {
+        if (saveValue <= 1 && (firstMask & 8) != 0) {
             return;
         }
-    } else if (v8 < 0xa) {
-        if (v3 == 3 && v4 == 7 && (v2 & 1) != 0) {
+    } else if (patternIndex < 0xa) {
+        if (saveValue == 3 && otherValue == 7 && (secondMask & 1) != 0) {
             return;
         }
-    } else if (v8 < 0xc) {
-        if ((v3 == 0 || v3 == 2) && (v2 & 2) != 0) {
+    } else if (patternIndex < 0xc) {
+        if ((saveValue == 0 || saveValue == 2) && (secondMask & 2) != 0) {
             return;
         }
-    } else if (v8 < 0xe) {
-        if ((v3 == 0 || v3 == 4) && (v2 & 0x10) != 0) {
+    } else if (patternIndex < 0xe) {
+        if ((saveValue == 0 || saveValue == 4) && (secondMask & 0x10) != 0) {
             return;
         }
-    } else if (v8 < 0x10) {
-        if ((v3 == 0 || v3 == 4) && (v2 & 8) != 0) {
+    } else if (patternIndex < 0x10) {
+        if ((saveValue == 0 || saveValue == 4) && (secondMask & 8) != 0) {
             return;
         }
-    } else if (v8 < 0x12) {
-        if ((v3 == 0 || v3 == 4) && (v2 & 4) != 0) {
+    } else if (patternIndex < 0x12) {
+        if ((saveValue == 0 || saveValue == 4) && (secondMask & 4) != 0) {
             return;
         }
-    } else if (v8 < 0x14) {
-        if ((v3 == 0 || v3 == 4) && (v2 & 0x20) != 0) {
+    } else if (patternIndex < 0x14) {
+        if ((saveValue == 0 || saveValue == 4) && (secondMask & 0x20) != 0) {
             return;
         }
-    } else if (v8 < 0x16) {
-        if (v3 == 0 && (v5 & 1) != 0) {
+    } else if (patternIndex < 0x16) {
+        if (saveValue == 0 && (thirdMask & 1) != 0) {
             return;
         }
-    } else if (v8 < 0x18) {
-        if (v3 == 0 && (v5 & 2) != 0) {
+    } else if (patternIndex < 0x18) {
+        if (saveValue == 0 && (thirdMask & 2) != 0) {
             return;
         }
-    } else if (v8 < 0x1a) {
-        if (v3 == 0 && (v5 & 4) != 0) {
+    } else if (patternIndex < 0x1a) {
+        if (saveValue == 0 && (thirdMask & 4) != 0) {
             return;
         }
-    } else if (v8 < 0x1c) {
-        if (v3 == 0 && (v5 & 8) != 0) {
+    } else if (patternIndex < 0x1c) {
+        if (saveValue == 0 && (thirdMask & 8) != 0) {
             return;
         }
-    } else if (v8 < 0x1e) {
-        if (v3 == 0 && (v5 & 0x10) != 0) {
+    } else if (patternIndex < 0x1e) {
+        if (saveValue == 0 && (thirdMask & 0x10) != 0) {
             return;
         }
-    } else if (v8 < 0x20) {
-        if (v3 == 0 && (v5 & 0x20) != 0) {
+    } else if (patternIndex < 0x20) {
+        if (saveValue == 0 && (thirdMask & 0x20) != 0) {
             return;
         }
-    } else if (v8 < 0x22) {
-        if (v3 == 0 && (v5 & 0x40) != 0) {
+    } else if (patternIndex < 0x22) {
+        if (saveValue == 0 && (thirdMask & 0x40) != 0) {
             return;
         }
-    } else if (v8 < 0x24) {
-        if (v3 == 0 && (v5 & 0x80) != 0) {
+    } else if (patternIndex < 0x24) {
+        if (saveValue == 0 && (thirdMask & 0x80) != 0) {
             return;
         }
-    } else if (v8 < 0x26) {
-        if (v3 == 0 && (v6 & 1) != 0) {
+    } else if (patternIndex < 0x26) {
+        if (saveValue == 0 && (fourthMask & 1) != 0) {
             return;
         }
-    } else if (v8 < 0x28) {
-        if (v3 == 0 && (v6 & 2) != 0) {
+    } else if (patternIndex < 0x28) {
+        if (saveValue == 0 && (fourthMask & 2) != 0) {
             return;
         }
-    } else if (v8 < 0x2a) {
-        if (v3 == 0 && (v6 & 4) != 0) {
+    } else if (patternIndex < 0x2a) {
+        if (saveValue == 0 && (fourthMask & 4) != 0) {
             return;
         }
-    } else if (v8 < 0x2c) {
-        if (v3 == 0 && (v6 & 8) != 0) {
+    } else if (patternIndex < 0x2c) {
+        if (saveValue == 0 && (fourthMask & 8) != 0) {
             return;
         }
-    } else if (v8 < 0x2e) {
-        if (v3 == 0 && (v6 & 0x10) != 0) {
+    } else if (patternIndex < 0x2e) {
+        if (saveValue == 0 && (fourthMask & 0x10) != 0) {
             return;
         }
-    } else if (v8 < 0x30) {
-        if (v3 == 0 && (v6 & 0x20) != 0) {
+    } else if (patternIndex < 0x30) {
+        if (saveValue == 0 && (fourthMask & 0x20) != 0) {
             return;
         }
-    } else if (v8 < 0x32) {
-        if (v3 == 0 && (v6 & 0x40) != 0) {
+    } else if (patternIndex < 0x32) {
+        if (saveValue == 0 && (fourthMask & 0x40) != 0) {
             return;
         }
-    } else if (v8 < 0x34) {
-        if (v3 == 0 && (v7 & 1) != 0) {
+    } else if (patternIndex < 0x34) {
+        if (saveValue == 0 && (fifthMask & 1) != 0) {
             return;
         }
-    } else if (v8 < 0x36) {
-        if (v3 == 0 && (v7 & 2) != 0) {
+    } else if (patternIndex < 0x36) {
+        if (saveValue == 0 && (fifthMask & 2) != 0) {
             return;
         }
-    } else if (v8 < 0x38) {
-        if (v3 == 0 && (v7 & 4) != 0) {
+    } else if (patternIndex < 0x38) {
+        if (saveValue == 0 && (fifthMask & 4) != 0) {
             return;
         }
-    } else if (v8 < 0x3a) {
-        if (v3 == 0 && (v7 & 8) != 0) {
+    } else if (patternIndex < 0x3a) {
+        if (saveValue == 0 && (fifthMask & 8) != 0) {
             return;
         }
-    } else if (v8 < 0x3c) {
-        if (v3 == 0 && (v7 & 0x10) != 0) {
+    } else if (patternIndex < 0x3c) {
+        if (saveValue == 0 && (fifthMask & 0x10) != 0) {
             return;
         }
-    } else if (v8 < 0x3e && v3 == 0 && (v7 & 0x20) != 0) {
+    } else if (patternIndex < 0x3e && saveValue == 0 && (fifthMask & 0x20) != 0) {
         return;
     }
-    mUnk_3474 = -1;
+    mPatternIndex = -1;
 }
 
-void UnkStruct_0201fa34::func_02020aa8() {
+void SignRecognizer::ClearLine() {
     data_020b6d20.func_0203eac0();
 }
 
-void UnkStruct_0201fa34::func_02020abc() {
-    CActor *v1;
-    CActor *v2;
-    CActor *v3;
-    CActor *v4;
+void SignRecognizer::DiscardStroke() {
+    CActor *animMarker;
+    CActor *penMarker;
+    CActor *startMarker;
+    CActor *holdMarker;
 
-    mUnk_34fc.mUnk_04 = mUnk_3534 = 0;
-    v1 = mUnk_34fc.mUnk_00;
-    v1->func_v5(1 << mUnk_34fc.mUnk_04, 0);
-    func_02020d10(0);
-    func_02020d30(0);
-    v2 = mUnk_34fc.mUnk_00;
-    v2->Disable();
-    v3 = mUnk_350c.mUnk_00;
-    v3->Disable();
-    v4 = mUnk_351c.mUnk_00;
-    v4->Disable();
-    mUnk_3544 = 0;
-    mUnk_3484 = 1;
-    mUnk_3470 = 4;
-    mUnk_3474 = -1;
-    func_02020aa8();
+// Also sets the pen marker to animation 0.
+    mPenMarker.mUnk_04 = mHoldStatus = 0;
+    animMarker = mPenMarker.mUnk_00;
+    animMarker->func_v5(1 << mPenMarker.mUnk_04, 0);
+    SetLineData(0);
+    ShowStartMarker(0);
+    penMarker = mPenMarker.mUnk_00;
+    penMarker->Disable();
+    startMarker = mStartMarker.mUnk_00;
+    startMarker->Disable();
+    holdMarker = mHoldMarker.mUnk_00;
+    holdMarker->Disable();
+    mIsDrawing = FALSE;
+    mIsPenIgnored = TRUE;
+    mStatus = SIGN_STATUS_FINISHED;
+    mPatternIndex = -1;
+    ClearLine();
 }
 
-void UnkStruct_0201fa34::func_02020b70() {
-    mUnk_3540 = 1;
+void SignRecognizer::SetMemoMode() {
+    mIsMemoMode = TRUE;
 }
 
-void UnkStruct_0201fa34::func_02020b80() {
-    mUnk_34e8.func_v3();
-    if (mUnk_3470 == 0) {
+void SignRecognizer::Draw() {
+    mActorManage.func_v3();
+    if (mStatus == SIGN_STATUS_STOPPED) {
         return;
     }
     data_020b6d20.func_0203ed2c();
 }
 
-s32 UnkStruct_0201fa34::func_02020bbc() {
-    return mUnk_3474;
+s32 SignRecognizer::GetPatternIndex() {
+    return mPatternIndex;
 }
 
-s32 UnkStruct_0201fa34::func_02020bc8() {
-    return mUnk_3478;
+s32 SignRecognizer::GetScore() {
+    return mScore;
 }
 
-char data_020a2eec[12] = "LoadPatName";
-s32 (*data_020a2f18[5])(void) = {func_02021658, func_02021660, func_02021668, func_02021670, NULL};
-char data_020a2ef8[13] = "LoadPatterns";
-char data_020a2f08[16] = "patterns.cpp";
+char gLoadPatNameString[12] = "LoadPatName";
+s32 (*gSyscallPage2[5])(void) = {NopPage2Syscall0, NopPage2Syscall1, NopPage2Syscall2, NopPage2Syscall3, NULL};
+char gLoadPatternsString[13] = "LoadPatterns";
+char gPatternsFileName[16] = "patterns.cpp";
 
-s32 UnkStruct_0201fa34::func_02020bd4() {
-    return mUnk_3470;
+s32 SignRecognizer::GetStatus() {
+    return mStatus;
 }
 
-void UnkStruct_0201fa34::func_02020be0(StrokePointList *a1, s32 a2, s32 a3) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void SignRecognizer::AddPointsToLine(StrokePointList *points, s32 offsetX, s32 offsetY) {
+    s32 i;
+    s32 pointX;
+    s32 isSeparator;
 
-    StrokePoint *v1 = a1->mPoints;
-    v2 = 0;
-    if (a1->mCount <= 0) {
+    StrokePoint *point = points->mPoints;
+    i = 0;
+    if (points->mCount <= 0) {
         return;
     }
     do {
-        v3 = v1->mX;
-        v4 = v3 == -1;
-        if (v4 == 0) {
-            data_020b6d20.func_0203eb9c(a2 + v3 << 0xc, a3 + v1->mY << 0xc);
+        pointX = point->mX;
+        isSeparator = pointX == -1;
+        if (isSeparator == 0) {
+            data_020b6d20.func_0203eb9c(offsetX + pointX << 0xc, offsetY + point->mY << 0xc);
         }
-        v2++;
-        v1++;
-    } while (v2 < a1->mCount);
+        i++;
+        point++;
+    } while (i < points->mCount);
 }
 
-s32 UnkStruct_0201fa34::func_02020c60(Unk0201fd68E **a1, s32 *a2) {
-    s32 v1;
+s32 SignRecognizer::PickPattern(Unk0201fd68E **entries, s32 *scores) {
+    s32 i;
 
-    if (*a1) {
-        v1 = 0;
-        while (v1 < 1) {
-            if (!a1[v1]) {
+    if (*entries) {
+        i = 0;
+        while (i < 1) {
+            if (!entries[i]) {
                 break;
             }
-            mUnk_3478 = (a2[v1] & 0xfff) * 0x3e8 / 0x1000;
-            if (a2[v1] >> 0xc == 1 || mUnk_3478 >= 0x352) {
-                s32 v2 = a1[v1] ? a1[v1]->mUnk_08 : -1;
-                if (mUnk_3534 == 3) {
-                    mUnk_3478 = 0x3e8;
+            mScore = (scores[i] & 0xfff) * 0x3e8 / 0x1000;
+            if (scores[i] >> 0xc == 1 || mScore >= 0x352) {
+                s32 patternIndex = entries[i] ? entries[i]->mUnk_08 : -1;
+                if (mHoldStatus == SIGN_HOLD_ANIM_DONE) {
+                    mScore = 0x3e8;
                 }
-                return v2;
+                return patternIndex;
                 break;
             }
-            v1++;
+            i++;
         }
     }
     return -1;
 }
 
-void UnkStruct_0201fa34::func_02020d10(s32 a1) {
-    data_020b6d20.func_0203ead4(mUnk_352c[a1]);
+void SignRecognizer::SetLineData(s32 index) {
+    data_020b6d20.func_0203ead4(mLineData[index]);
 }
 
-void UnkStruct_0201fa34::func_02020d30(s32 a1) {
-    if (mUnk_3540 != 0) {
+void SignRecognizer::ShowStartMarker(s32 isHeld) {
+    if (mIsMemoMode != FALSE) {
         return;
     }
-    if (a1 == 0) {
-        mUnk_350c.mUnk_00->Enable();
-        mUnk_351c.mUnk_00->Disable();
+    if (isHeld == 0) {
+        mStartMarker.mUnk_00->Enable();
+        mHoldMarker.mUnk_00->Disable();
         return;
     }
-    mUnk_350c.mUnk_00->Disable();
-    mUnk_351c.mUnk_00->Enable();
+    mStartMarker.mUnk_00->Disable();
+    mHoldMarker.mUnk_00->Enable();
 }
 
-void UnkStruct_0201fa34::func_02020d98() {
+void SignRecognizer::InitRecognition() {
     InitPatternRecognition();
-    mUnk_3370 = gHeaps.Alloc(GetPrototypeSetBufferSize(&mUnk_1c, -1, 0, 0), 4);
-    if (((s32(*)(...)) InitPrototypePatternSet)(&mUnk_32e8, mUnk_3370, &mUnk_1c, -1, 0, 0) == 0) {
+    mPatternSetBuffer = gHeaps.Alloc(GetPrototypeSetBufferSize(&mPrototypes, -1, 0, 0), 4);
+    if (((s32(*)(...)) InitPrototypePatternSet)(&mPatternSet, mPatternSetBuffer, &mPrototypes, -1, 0, 0) == 0) {
         OS_Terminate();
     }
-    mUnk_3374 = gHeaps.Alloc(GetInputPatternBufferSize(0x28, 0x14), 4);
-    mUnk_3378 = gHeaps.Alloc(GetRecognitionWorkBufferSize(0x28, 0x14, &mUnk_32e8, 0), 4);
-    OS_InitMessageQueue(&mUnk_3440, mUnk_3460, 2);
-    mUnk_343c = (u8 *) gHeaps.Alloc(0x4000, 4);
-    OS_CreateThread(&mUnk_337c, (void (*)(void *)) func_0201fa20, &data_020b6158, mUnk_343c + 0x4000, 0x4000, 0x14);
-    OS_WakeupThreadDirect(&mUnk_337c);
+    mInputPatternBuffer = gHeaps.Alloc(GetInputPatternBufferSize(0x28, 0x14), 4);
+    mWorkBuffer = gHeaps.Alloc(GetRecognitionWorkBufferSize(0x28, 0x14, &mPatternSet, 0), 4);
+    OS_InitMessageQueue(&mJobQueue, mJobMessages, 2);
+    mThreadStack = (u8 *) gHeaps.Alloc(0x4000, 4);
+    OS_CreateThread(&mThread, (void (*)(void *)) WorkerRecognitionLoop, &gSignThreadArg, mThreadStack + 0x4000, 0x4000,
+                    0x14);
+    OS_WakeupThreadDirect(&mThread);
 }
 
-void UnkStruct_0201fa34::func_02020ed0() {
-    if (OS_IsThreadTerminated(&mUnk_337c) == 0) {
-        OS_JamMessage(&mUnk_3440, 0, 1);
-        OS_JoinThread(&mUnk_337c);
+void SignRecognizer::ReleaseRecognition() {
+    if (OS_IsThreadTerminated(&mThread) == 0) {
+        OS_JamMessage(&mJobQueue, NULL, 1);
+        OS_JoinThread(&mThread);
     }
-    gHeaps.Free(mUnk_343c);
-    gHeaps.Free(mUnk_3378);
-    gHeaps.Free(mUnk_3374);
-    gHeaps.Free(mUnk_3370);
+    gHeaps.Free(mThreadStack);
+    gHeaps.Free(mWorkBuffer);
+    gHeaps.Free(mInputPatternBuffer);
+    gHeaps.Free(mPatternSetBuffer);
 }
 
-BOOL UnkStruct_0201fa34::func_02020f50(Unk0201fd68D *a1) {
-    if (a1 == NULL) {
+BOOL SignRecognizer::SendJob(Unk0201fd68D *job) {
+    if (job == NULL) {
         return FALSE;
     }
-    return OS_SendMessage(&mUnk_3440, a1, 0);
+    return OS_SendMessage(&mJobQueue, job, 0);
 }
 
-void UnkStruct_0201fa34::func_02020f70(s32 a1) {
-    Unk0201fd68D *v5;
-    s32 v1;
-    Unk0201fd68D *sp10;
-    struct InputPatternParam sp20;
-    StrokePointList sp14;
+void SignRecognizer::RecognitionLoop(s32 unused) {
+    Unk0201fd68D *job;
+    s32 normalizeSize;
+    Unk0201fd68D *message;
+    struct InputPatternParam param;
+    StrokePointList strokes;
 
-    v1 = mUnk_32e8.mNormalizeSize;
-    sp20.mResampleMethod = 3;
-    sp20.mResampleThreshold = 2;
-    sp20.mNormalizeSize = v1;
+    normalizeSize = mPatternSet.mNormalizeSize;
+    param.mResampleMethod = 3;
+    param.mResampleThreshold = 2;
+    param.mNormalizeSize = normalizeSize;
     while (TRUE) {
-        OS_ReceiveMessage(&mUnk_3440, (void **) &sp10, 1);
-        v5 = sp10;
-        if (!v5) {
+        OS_ReceiveMessage(&mJobQueue, (void **) &message, 1);
+        job = message;
+        if (!job) {
             break;
         }
-        if (InitInputPattern(&mUnk_3330, mUnk_3374, &v5->mUnk_04, 0x28, 0x14, &sp20) != 0) {
-            ((s32(*)(...)) RecognizeStrokePattern)(v5->mUnk_1010, v5->mUnk_1014, 1, mUnk_3378, &mUnk_3330, &mUnk_32e8,
-                                                   -1, 0);
-            GetInputPatternStrokes(&sp14, &mUnk_3330);
-            CopyStrokePointList(&sp14, &v5->mUnk_1018);
+        if (InitInputPattern(&mInputPattern, mInputPatternBuffer, &job->mUnk_04, 0x28, 0x14, &param) != 0) {
+            ((s32(*)(...)) RecognizeStrokePattern)(job->mUnk_1010, job->mUnk_1014, 1, mWorkBuffer, &mInputPattern,
+                                                   &mPatternSet, -1, 0);
+            GetInputPatternStrokes(&strokes, &mInputPattern);
+            CopyStrokePointList(&strokes, &job->mUnk_1018);
         } else {
-            v5->mUnk_1018.mCount = 0;
-            v5->mUnk_1010[0] = 0;
-            v5->mUnk_1014[0] = 0;
+            job->mUnk_1018.mCount = 0;
+            job->mUnk_1010[0] = NULL;
+            job->mUnk_1014[0] = 0;
         }
-        v5->mUnk_00 = 1;
+        job->mUnk_00 = 1;
     }
 }
 
-void UnkStruct_0201fa34::func_02021070() {
-    CActor *v3;
-    CActor *v5;
-    CActor *v7;
+void SignRecognizer::InitMarkers() {
+    CActor *penMarker;
+    CActor *startMarker;
+    CActor *holdMarker;
 
-    mUnk_34e8.ReleaseActors();
-    mUnk_34a4.Release();
-    mUnk_34a4.Init(0x20);
-    mUnk_34e8.func_v3(0x20);
-    MI_CpuFill8(&mUnk_34dc, 0, 0xc);
-    MI_CpuFill8(&mUnk_34fc, 0, 0x30);
-    mUnk_34dc = func_020212f8(0x18fc, 0xf);
-    v3 = mUnk_34e8.AddActor(0, 1);
-    if (v3) {
-        v3->SetData(mUnk_34dc, 0);
-        v3->SetPositionXY(0x80000, 0x60000);
-        v3->mAnimSpeed = 0x1000;
-        v3->Disable();
-        v3->mUsesFixedSortKey = 1;
-        v3->mFixedSortKey = 0x3000;
+    mActorManage.ReleaseActors();
+    mActorDataManage.Release();
+    mActorDataManage.Init(0x20);
+    mActorManage.func_v3(0x20);
+    MI_CpuFill8(&mPenMarkerData, 0, 0xc);
+    MI_CpuFill8(&mPenMarker, 0, 0x30);
+    mPenMarkerData = LoadMarkerData(0x18fc, 0xf);
+    penMarker = mActorManage.AddActor(0, 1);
+    if (penMarker) {
+        penMarker->SetData(mPenMarkerData, 0);
+        penMarker->SetPositionXY(0x80000, 0x60000);
+        penMarker->mAnimSpeed = 0x1000;
+        penMarker->Disable();
+        penMarker->mUsesFixedSortKey = TRUE;
+        penMarker->mFixedSortKey = 0x3000;
     }
-    mUnk_34fc.mUnk_00 = v3;
-    mUnk_34fc.func_0201fd68_inline(0);
-    mUnk_34e0 = func_020212f8(0x1900, 0xf);
-    v5 = mUnk_34e8.AddActor(0, 1);
-    if (v5) {
-        v5->SetData(mUnk_34e0, 0);
-        v5->SetPositionXY(0x80000, 0x60000);
-        v5->mAnimSpeed = 0x1000;
-        v5->Disable();
-        v5->mUsesFixedSortKey = 1;
-        v5->mFixedSortKey = 0x2000;
+    mPenMarker.mUnk_00 = penMarker;
+    mPenMarker.Update_inline(0);
+    mStartMarkerData = LoadMarkerData(0x1900, 0xf);
+    startMarker = mActorManage.AddActor(0, 1);
+    if (startMarker) {
+        startMarker->SetData(mStartMarkerData, 0);
+        startMarker->SetPositionXY(0x80000, 0x60000);
+        startMarker->mAnimSpeed = 0x1000;
+        startMarker->Disable();
+        startMarker->mUsesFixedSortKey = TRUE;
+        startMarker->mFixedSortKey = 0x2000;
     }
-    mUnk_350c.mUnk_00 = v5;
-    mUnk_350c.func_0201fd68_inline(1);
-    mUnk_34e4 = func_020212f8(0x1901, 0xf);
-    v7 = mUnk_34e8.AddActor(0, 1);
-    if (v7) {
-        v7->SetData(mUnk_34e4, 0);
-        v7->SetPositionXY(0x80000, 0x60000);
-        v7->mAnimSpeed = 0x1000;
-        v7->Disable();
-        v7->mUsesFixedSortKey = 1;
-        v7->mFixedSortKey = 0x2000;
+    mStartMarker.mUnk_00 = startMarker;
+    mStartMarker.Update_inline(1);
+    mHoldMarkerData = LoadMarkerData(0x1901, 0xf);
+    holdMarker = mActorManage.AddActor(0, 1);
+    if (holdMarker) {
+        holdMarker->SetData(mHoldMarkerData, 0);
+        holdMarker->SetPositionXY(0x80000, 0x60000);
+        holdMarker->mAnimSpeed = 0x1000;
+        holdMarker->Disable();
+        holdMarker->mUsesFixedSortKey = TRUE;
+        holdMarker->mFixedSortKey = 0x2000;
     }
-    mUnk_351c.mUnk_00 = v7;
-    mUnk_351c.func_0201fd68_inline(1);
+    mHoldMarker.mUnk_00 = holdMarker;
+    mHoldMarker.Update_inline(1);
 }
 
-struct ActorData *UnkStruct_0201fa34::func_020212f8(s32 a1, s32 a2) {
-    return mUnk_34a4.FindOrLoadData(a1, a2, 0xd, 0, 0, 0, 0, 0, 0);
+struct ActorData *SignRecognizer::LoadMarkerData(s32 fileId, s32 kindMask) {
+    return mActorDataManage.FindOrLoadData(fileId, kindMask, 0xd, 0, 0, 0, 0, 0, 0);
 }
 
-UnkStruct_02021334::UnkStruct_02021334() {}
+SignRecognizerData::SignRecognizerData() {}
 
-UnkStruct_02021334::~UnkStruct_02021334() {
-    CBinaryFile *v1 = &mUnk_00;
+SignRecognizerData::~SignRecognizerData() {
+    CBinaryFile *v1 = &mPatternFile;
 
     v1->OnLoad();
-    if (mUnk_18 != 0) {
-        FreeMemory(mUnk_18);
-        mUnk_18 = 0;
+    if (mPrototypeEntries != NULL) {
+        FreeMemory(mPrototypeEntries);
+        mPrototypeEntries = NULL;
     }
 }
 
-extern char data_020a2ef8[];
-extern char data_020a2f08[];
+extern char gLoadPatternsString[];
+extern char gPatternsFileName[];
 
-s32 UnkStruct_0201fa34::func_02021394(s32 a1) {
-    CBinaryFileLoadManage *v1;
-    s32 v2;
-    s32 v7;
-    s32 v9;
-    s32 v17;
-    s32 sp104[64];
-    s32 sp4[64];
+s32 SignRecognizer::LoadPatterns(s32 fileId) {
+    CBinaryFileLoadManage *loadManage;
+    s32 i;
+    s32 entryIndex;
+    s32 j;
+    s32 k;
+    s32 pointStarts[64];
+    s32 pointCounts[64];
 
-    v1 = gBinaryFileLoadManage;
-    v1->SetAsync(0, data_020a2f08, 0x2d, data_020a2ef8);
-    v1->Load(&mUnk_00, a1, 0, 0);
-    mUnk_1c.mPoints = (StrokePoint *) mUnk_00.mUnk_0c;
-    mUnk_1c.mPointCount = (u32) mUnk_00.mUnk_04 >> 2;
-    mUnk_1c.mEntryCount = 0;
-    for (v2 = 0; v2 < mUnk_1c.mPointCount; v2++) {
-        if (mUnk_1c.mPoints[v2].mX == -1 && mUnk_1c.mPoints[v2].mY == -1) {
-            mUnk_1c.mEntryCount++;
+    loadManage = gBinaryFileLoadManage;
+    loadManage->SetAsync(0, gPatternsFileName, 0x2d, gLoadPatternsString);
+    loadManage->Load(&mPatternFile, fileId, 0, 0);
+    mPrototypes.mPoints = (StrokePoint *) mPatternFile.mUnk_0c;
+    mPrototypes.mPointCount = (u32) mPatternFile.mUnk_04 >> 2;
+    mPrototypes.mEntryCount = 0;
+    for (i = 0; i < mPrototypes.mPointCount; i++) {
+        if (mPrototypes.mPoints[i].mX == -1 && mPrototypes.mPoints[i].mY == -1) {
+            mPrototypes.mEntryCount++;
         }
     }
-    mUnk_18 = (struct PrototypeEntry *) AllocMemory(mUnk_1c.mEntryCount * 0x18, 4);
-    v7 = 0;
-    sp104[0] = 0;
-    sp4[0] = 0;
-    for (v9 = 0; v9 < mUnk_1c.mPointCount; v9++) {
-        sp4[v7]++;
-        if (mUnk_1c.mPoints[v9].mX == -1 && mUnk_1c.mPoints[v9].mY == -1) {
-            v7++;
-            sp104[v7] = sp104[v7 - 1] + sp4[v7 - 1];
-            sp4[v7] = 0;
+    mPrototypeEntries = (struct PrototypeEntry *) AllocMemory(mPrototypes.mEntryCount * 0x18, 4);
+    entryIndex = 0;
+    pointStarts[0] = 0;
+    pointCounts[0] = 0;
+    for (j = 0; j < mPrototypes.mPointCount; j++) {
+        pointCounts[entryIndex]++;
+        if (mPrototypes.mPoints[j].mX == -1 && mPrototypes.mPoints[j].mY == -1) {
+            entryIndex++;
+            pointStarts[entryIndex] = pointStarts[entryIndex - 1] + pointCounts[entryIndex - 1];
+            pointCounts[entryIndex] = 0;
         }
     }
-    for (v17 = 0; v17 < mUnk_1c.mEntryCount; v17++) {
-        mUnk_18[v17].mEnabled = 1;
-        mUnk_18[v17].mKind = 1;
-        mUnk_18[v17].mUnk_08 = v17;
-        mUnk_18[v17].mCorrection = 0;
-        mUnk_18[v17].mUnk_0c = 0;
-        mUnk_18[v17].mPointIndex = sp104[v17];
-        mUnk_18[v17].mPointCount = sp4[v17];
-        mUnk_18[v17].mStrokeCount = 1;
+    for (k = 0; k < mPrototypes.mEntryCount; k++) {
+        mPrototypeEntries[k].mEnabled = 1;
+        mPrototypeEntries[k].mKind = 1;
+        mPrototypeEntries[k].mUnk_08 = k;
+        mPrototypeEntries[k].mCorrection = 0;
+        mPrototypeEntries[k].mUnk_0c = 0;
+        mPrototypeEntries[k].mPointIndex = pointStarts[k];
+        mPrototypeEntries[k].mPointCount = pointCounts[k];
+        mPrototypeEntries[k].mStrokeCount = 1;
     }
-    mUnk_1c.mEntries = mUnk_18;
-    mUnk_1c.mNormalizeSize = 0x40;
+    mPrototypes.mEntries = mPrototypeEntries;
+    mPrototypes.mNormalizeSize = 0x40;
     return 0x40;
 }
 
-extern char data_020a2eec[];
+extern char gLoadPatNameString[];
 
-void UnkStruct_0201fa34::func_020215a8(s32 a1) {
-    s8 *v4;
-    s32 v2;
-    s32 v3;
-    CBinaryFileLoadManage *v1;
+void SignRecognizer::LoadPatternNames(s32 fileId) {
+    s8 *names;
+    s32 offset;
+    s32 i;
+    CBinaryFileLoadManage *loadManage;
 
-    v1 = gBinaryFileLoadManage;
-    v1->SetAsync(0, data_020a2f08, 0x73, data_020a2eec);
-    v1->Load(&mUnk_30, a1, 0, 0);
-    v2 = 0;
-    v4 = (s8 *) mUnk_30.mUnk_0c;
-    for (v3 = 0; v3 < mUnk_1c.mEntryCount; v3++) {
-        mUnk_48[v3] = &v4[v2 + 1];
-        v2 = v2 + v4[v2] + 2;
+    loadManage = gBinaryFileLoadManage;
+    loadManage->SetAsync(0, gPatternsFileName, 0x73, gLoadPatNameString);
+    loadManage->Load(&mPatternNameFile, fileId, 0, 0);
+    offset = 0;
+    names = (s8 *) mPatternNameFile.mUnk_0c;
+    for (i = 0; i < mPrototypes.mEntryCount; i++) {
+        mPatternNames[i] = &names[offset + 1];
+        offset = offset + names[offset] + 2;
     }
 }
 
-s32 func_02021658(void) {
+s32 NopPage2Syscall0(void) {
     return 0;
 }
 
-s32 func_02021660(void) {
+s32 NopPage2Syscall1(void) {
     return 0;
 }
 
-s32 func_02021668(void) {
+s32 NopPage2Syscall2(void) {
     return 0;
 }
 
-s32 func_02021670(void) {
+s32 NopPage2Syscall3(void) {
     return 0;
 }
 
-void func_02021678(void *a0) {
+void InitScripts(void *unusedArg) {
     InitScriptTables();
-    SetSyscallPage(2, data_020a2f18);
+    SetSyscallPage(2, gSyscallPage2);
 }
 
 UnkStruct_02021694 data_020b6160;

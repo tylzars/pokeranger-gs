@@ -93,11 +93,11 @@ void CCommuErrorMessageScene::LoadResource() {
     mUnk_14.UnloadPaletteFile();
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x1000112);
-    data_020b617c.func_02021c8c();
+    gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
     v1->SetAsync(v2, "BinaryFileLoadManage.h", 0x18a, "");
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
     mUnk_10 = 0;
 }
 
@@ -112,17 +112,17 @@ void CCommuErrorMessageScene::ReleaseResource() {
 
 s32 CCommuErrorMessageScene::func_v2() {
     class MessageWindow *v1;
-    UnkStruct_020b61b0 *v2;
+    ScreenFaders *v2;
     s32 v3;
 
     v1 = &gMessageWindow;
-    v2 = &data_020b61b0;
+    v2 = &gScreenFaders;
     v1->Update();
     v3 = mUnk_10;
     switch (v3) {
         case 0:
-            v2->func_020224f0(0, 0x1e, 1);
-            v2->func_020224f0(1, 0x1e, 1);
+            v2->StartFadeIn(0, 0x1e, 1);
+            v2->StartFadeIn(1, 0x1e, 1);
             v1->StartMessage(0x1000112, 0x16, 0, 1, 1, 1, 1, 0);
             mUnk_10 = 1;
             break;
@@ -130,12 +130,12 @@ s32 CCommuErrorMessageScene::func_v2() {
             if (v1->IsMessageActive() == 0) {
                 v1->CloseMessageWindow();
                 mUnk_10 = 2;
-                (v2)->func_02022538(0, 0x1e, 1);
-                (v2)->func_02022538(1, 0x1e, 1);
+                (v2)->StartFadeOut(0, 0x1e, 1);
+                (v2)->StartFadeOut(1, 0x1e, 1);
             }
             break;
         case 2:
-            if (v2->func_02022664(0) == 0) {
+            if (v2->IsFading(0) == 0) {
                 mUnk_10 = 3;
             }
             break;

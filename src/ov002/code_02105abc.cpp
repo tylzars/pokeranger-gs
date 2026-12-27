@@ -40,7 +40,7 @@ s32 UnkStruct_02105a74::func_ov002_02105abc() {
         return 1;
     }
     mUnk_18.func_02065940(mUnk_3c, 0x40);
-    return mUnk_18.RunNamedFunction((mUnk_00.func_02021700()), "Enter", 0);
+    return mUnk_18.RunNamedFunction((mUnk_00.GetScriptBlock()), "Enter", 0);
 }
 
 s32 UnkStruct_02105a74::func_ov002_02105b14() {
@@ -51,5 +51,5 @@ s32 UnkStruct_02105a74::func_ov002_02105b14() {
         return 1;
     }
     mUnk_18.func_02065940(mUnk_3c, 0x40);
-    return mUnk_18.RunNamedFunction((mUnk_00.func_02021700()), "Return", 0);
+    return mUnk_18.RunNamedFunction((mUnk_00.GetScriptBlock()), "Return", 0);
 }

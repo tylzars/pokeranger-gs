@@ -249,13 +249,13 @@ void CCaptureUpperNormalScreen::func_v6() {
 
 s32 CCaptureUpperNormalScreen::func_v7() {
     s32 v1;
-    UnkStruct_020b61b0 *v2 = &data_020b61b0;
+    ScreenFaders *v2 = &gScreenFaders;
 
     func_ov003_020d6da4();
     v1 = mUnk_24b4;
     switch (v1) {
         case 0:
-            if (v2->func_02022664(1) == 0) {
+            if (v2->IsFading(1) == 0) {
                 mUnk_24b4 = 1;
                 mUnk_24b8 = 0;
             }

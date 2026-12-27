@@ -202,22 +202,22 @@ s32 func_ov003_020fe370(void) {
 }
 
 s32 func_ov003_020fe3bc(s32 *args) {
-    data_020b617c.func_02021d6c(args[0]);
+    gSoundManager.LoadGroup(args[0]);
     return 0;
 }
 
 s32 func_ov003_020fe3d8(s32 *args) {
-    data_020b617c.func_0202208c(args[0]);
+    gSoundManager.StartSeqArc(args[0]);
     return 0;
 }
 
 s32 func_ov003_020fe3f4(s32 *args) {
-    data_020b617c.func_0202209c(args[0], args[1]);
+    gSoundManager.StartSeqArcWithVolume(args[0], args[1]);
     return 0;
 }
 
 s32 func_ov003_020fe410(s32 *args) {
-    data_020b617c.func_020220ac(args[0], args[1]);
+    gSoundManager.StopSeqArc(args[0], args[1]);
     return 0;
 }
 

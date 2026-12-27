@@ -56,7 +56,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             data_020b6468.func_020266dc(0xef, -1);
         }
-        data_020b617c.func_0202208c(0x1ca);
+        gSoundManager.StartSeqArc(0x1ca);
         mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
         mUnk_04->func_ov003_0210caf0();
     }
@@ -67,7 +67,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
             mUnk_04->mUnk_258 = 6;
             mUnk_04->mUnk_b3c.func_ov003_0210df78(0x10, 5, 0x7fff);
             mUnk_14 = 0x5a;
-            data_020b617c.func_0202208c(0x1ca);
+            gSoundManager.StartSeqArc(0x1ca);
             data_020b6468.func_020266bc(0xef, -1);
         } else if (mUnk_14 != 0) {
             mUnk_14--;
@@ -79,7 +79,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
     } else if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
         b->mUnk_cd0 &= ~1;
         data_020b6468.func_020266dc(0xef, -1);
-        data_020b617c.func_020220ac(0x1ca, 0xa);
+        gSoundManager.StopSeqArc(0x1ca, 0xa);
         mUnk_1c = mUnk_20;
         mUnk_04->mUnk_b3c.func_ov003_0210dfb8();
         if (mUnk_04->mUnk_258 == 7) {
@@ -104,7 +104,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         if (mUnk_10 == 1) {
             mUnk_10 = 0;
             if (CountSeqArcPlayers(0, 0x1c7) == 0) {
-                data_020b617c.func_0202208c(0x1c7);
+                gSoundManager.StartSeqArc(0x1c7);
             }
         }
     } else {
@@ -224,14 +224,14 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             b->mUnk_cd0 &= ~1;
             data_020b6468.func_020266dc(0xef, -1);
-            data_020b617c.func_020220ac(0x1ca, 0xa);
+            gSoundManager.StopSeqArc(0x1ca, 0xa);
         }
         mUnk_04->mUnk_25c = 0;
         if (func_ov003_0210e3a4_inline(b, 0x20000) || b->mUnk_cdc < 0) {
             return;
         }
         data_020bd518 = b->mUnk_cdc;
-        data_020b617c.func_0202208c(0x1c8);
+        gSoundManager.StartSeqArc(0x1c8);
         a1->mUnk_222c &= 0x7fffffff;
         a1->mUnk_e50 = 0x1a;
         a1->mUnk_1fd0.func_ov003_0210576c("descent");
@@ -239,7 +239,7 @@ void CSkyPlayerControl::func_ov003_0210e3a4(CSkyContext *a1) {
         if (func_ov003_0210e3a4_inline(b, 1) == TRUE) {
             b->mUnk_cd0 &= ~1;
             data_020b6468.func_020266dc(0xef, -1);
-            data_020b617c.func_020220ac(0x1ca, 0xa);
+            gSoundManager.StopSeqArc(0x1ca, 0xa);
         }
         mUnk_1c = mUnk_20;
         mUnk_04->mUnk_25c = 0;

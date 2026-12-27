@@ -222,7 +222,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_5c->func_v5(16, 0);
             mUnk_10 = a1->func_v22(-1) + func_0205f3fc(mUnk_08);
             a1->mUnk_2184->func_0205a3b0(mUnk_08, mUnk_10);
-            data_020b617c.func_0202208c(27);
+            gSoundManager.StartSeqArc(27);
             mUnk_04 = 8;
             break;
         case 8:
@@ -234,7 +234,7 @@ void CFieldChargeState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_64->Enable();
             mUnk_5c->Disable();
             mUnk_64->func_v5(1, 0);
-            data_020b617c.func_020220ac(27, 0);
+            gSoundManager.StopSeqArc(27, 0);
             mUnk_04 = 9;
             break;
         case 9:

@@ -1366,8 +1366,8 @@ void CRangerNetScene::func_ov027_020db65c(s32 a) {
         case 213:
             func_ov027_020db608(1, 0);
             func_020624d0(25);
-            data_020b61b0.func_02022538(0, 10, 2);
-            data_020b61b0.func_02022538(1, 10, 2);
+            gScreenFaders.StartFadeOut(0, 10, 2);
+            gScreenFaders.StartFadeOut(1, 10, 2);
             func_ov027_020df474(7);
             return;
         case 214:
@@ -1701,7 +1701,7 @@ void CRangerNetScene::func_v24() {
             }
             break;
         case 7:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 func_v23();
                 TP_RequestAutoSamplingStopAsync();
                 TP_WaitBusy(4);

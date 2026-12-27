@@ -97,7 +97,7 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
         case 2:
             if (IsMoving() == 0) {
                 func_ov003_020dca10();
-                data_020b617c.func_0202208c(0x170);
+                gSoundManager.StartSeqArc(0x170);
                 mUnk_1dc = 3;
             }
             break;
@@ -123,7 +123,7 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
             if (func_ov003_020dc96c(GetPosition()) == 1) {
                 func_v5(1, 0);
                 mHeightMotion.StartJump(0x8000, 0x14, 0);
-                data_020b617c.func_020220cc(0xac, 0x40);
+                gSoundManager.StartStreamTwin(0xac, 0x40);
                 mUnk_1d8 |= 2;
                 mUnk_1e0 = 0;
                 mUnk_1dc = 5;
@@ -164,7 +164,7 @@ void CCapturePichuSupportBigIcon::func_v2(s32 a1) {
                 b0.mUnk_00 = 0x80000;
                 b0.mUnk_04 = 0x60000;
                 mMover.StartMoveByFrames(&b0, 0x2d);
-                data_020b617c.func_0202208c(0x171);
+                gSoundManager.StartSeqArc(0x171);
                 mHeightMotion.StartJump(0x40000, 0x2d, 0);
                 mUnk_1e0 = 0;
                 mUnk_1dc = 8;

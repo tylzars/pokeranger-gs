@@ -75,7 +75,7 @@ void CFieldPokePortState::func_v0(CFieldContext *a1) {
     mUnk_10 = mUnk_0c;
     func_ov002_020f6224(&mUnk_28);
     mUnk_28.func_ov002_020f6258(&a1->mUnk_1ea4, 0x871, 0x21, 5, 0, 0, 0, 0, 0, 0);
-    data_020b617c.func_02021d6c(0x17a);
+    gSoundManager.LoadGroup(0x17a);
     v3 = a1->func_v11(-1);
     v3->func_v35();
 }
@@ -160,7 +160,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 return;
             }
             mUnk_04 = 0x5a;
-            data_020b617c.func_0202208c(0x9f);
+            gSoundManager.StartSeqArc(0x9f);
             mUnk_08 = 7;
             return;
         case 7:
@@ -169,12 +169,12 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             }
             return;
         case 8:
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b617c.func_020220ac(0x9f, 0x1e);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gSoundManager.StopSeqArc(0x9f, 0x1e);
             mUnk_08 = 9;
             return;
         case 9:
-            if (data_020b61b0.func_02022664(0)) {
+            if (gScreenFaders.IsFading(0)) {
                 return;
             }
             mUnk_6c->func_v5(1, 0);
@@ -230,7 +230,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_08 = 12;
             return;
         case 12:
-            data_020b61b0.func_020224f0(0, 0x1e, 1);
+            gScreenFaders.StartFadeIn(0, 0x1e, 1);
             for (s32 i = 0; i < mUnk_0c; i++) {
                 CFieldActor *s = data_ov002_02126138.FindActor(i + 0x80);
                 s->StartMoveBySpeed(
@@ -239,7 +239,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_08 = 13;
             return;
         case 13:
-            if (!data_020b61b0.func_02022664(0)) {
+            if (!gScreenFaders.IsFading(0)) {
                 mUnk_08 = 14;
             }
             return;
@@ -273,7 +273,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             return;
         case 17: {
             if (gKeyInput.GetPadKey()->func_ov016_020d0b0c_inline(2)) {
-                data_020b617c.func_0202208c(3);
+                gSoundManager.StartSeqArc(3);
                 mUnk_14->func_v5(2, 0);
                 mUnk_08 = 27;
                 return;
@@ -282,7 +282,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
                 return;
             }
             if (t->mX > 0xe6 && t->mY < 0x1a) {
-                data_020b617c.func_0202208c(3);
+                gSoundManager.StartSeqArc(3);
                 mUnk_14->func_v5(2, 0);
                 mUnk_08 = 27;
                 return;
@@ -352,7 +352,7 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_20->StartMoveBySpeed(&Unk020031acB(0x10e000, 0x96000), 0x2000);
             mUnk_20->SetFacingMode(1, 0);
             mUnk_20->func_v5(2, 0);
-            data_020b617c.func_020220cc(mUnk_18[mUnk_1c].mUnk_18, 0x40);
+            gSoundManager.StartStreamTwin(mUnk_18[mUnk_1c].mUnk_18, 0x40);
             return;
         case 22:
             if (mUnk_20->IsMoving()) {
@@ -404,11 +404,11 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_08 = 28;
             return;
         case 28:
-            data_020b61b0.func_02022538(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
             mUnk_08 = 29;
             return;
         case 29:
-            if (!data_020b61b0.func_02022664(0)) {
+            if (!gScreenFaders.IsFading(0)) {
                 mUnk_08 = 30;
             }
             return;
@@ -481,11 +481,11 @@ void CFieldPokePortState::Proc(CFieldContext *a1, s32 a2) {
             }
             a1->mUnk_b0.mUnk_14 = a1->func_v11(-1);
             a1->mUnk_b0.mUnk_34 = 0;
-            data_020b61b0.func_020224f0(0, 0x1e, 1);
+            gScreenFaders.StartFadeIn(0, 0x1e, 1);
             mUnk_08 = 32;
             return;
         case 32:
-            if (!data_020b61b0.func_02022664(0)) {
+            if (!gScreenFaders.IsFading(0)) {
                 mUnk_08 = 33;
             }
             return;

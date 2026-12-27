@@ -5,4 +5,4 @@
 #include "main/code_020023ac.h"
 
 struct ScriptBlock;
-class UnkStruct_020b617c;
+class SoundManager;

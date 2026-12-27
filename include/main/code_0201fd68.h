@@ -20,7 +20,7 @@ public:
 };
 
 struct Unk0201fd68C {
-    void func_0201fd68_inline(s32 a1) {
+    void Update_inline(s32 a1) {
         mUnk_04 = a1;
         mUnk_00->func_v5(1 << mUnk_04, 0);
     }

@@ -50,7 +50,7 @@
 #include "gx_inlines.h"
 
 CStylerCustomScene::CStylerCustomScene() {
-    mUnk_23b8 = &data_020b617c;
+    mUnk_23b8 = &gSoundManager;
     mUnk_23bc = &gMessageFiles;
     mUnk_23b8->func_02021d7c();
     if (data_020bd32c.func_0205c3a4(0x21) == 0) {
@@ -61,8 +61,8 @@ CStylerCustomScene::CStylerCustomScene() {
         mUnk_245c = 0;
         mUnk_2460 = 0;
     } else {
-        mUnk_23b8->func_02021968(0x31);
-        mUnk_23b8->func_02021b1c(0x30, 0x1e);
+        mUnk_23b8->LoadSeqGroupTwin(0x31);
+        mUnk_23b8->StartSeq(0x30, 0x1e);
         mUnk_2428 = 1;
         mUnk_242c = 0;
         mUnk_2430 = 0;
@@ -217,10 +217,10 @@ void CStylerCustomScene::LoadResource() {
     mUnk_30.SetButtonVisible(0, 0x45, 0);
     func_ov018_020d3128();
     func_ov018_020d1420();
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 0x1e, 1);
-    data_020b61b0.func_020224f0(1, 0x1e, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 0x1e, 1);
+    gScreenFaders.StartFadeIn(1, 0x1e, 1);
 }
 
 void CStylerCustomScene::ReleaseResource() {
@@ -232,7 +232,7 @@ void CStylerCustomScene::ReleaseResource() {
 s32 CStylerCustomScene::func_v2() {
     s32 v1;
 
-    if (mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
+    if (mUnk_10 == 0 && gScreenFaders.IsFading(0) != 0) {
         mUnk_30.Update(0x1000);
         return -2;
     }
@@ -258,7 +258,7 @@ s32 CStylerCustomScene::func_v2() {
             func_ov018_020d21d4();
             break;
         case 5:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 if (mUnk_2428 == 1) {
                     data_020bd32c.func_0205d734(0, mUnk_2438);
                     data_020bd32c.func_0205d734(1, mUnk_243c);
@@ -670,7 +670,7 @@ s32 CStylerCustomScene::func_ov018_020d1be0() {
     if (v1 < 0 || v2 < 0) {
         return 0;
     }
-    mUnk_23b8->func_0202208c(0xf2);
+    mUnk_23b8->StartSeqArc(0xf2);
     func_ov018_020d190c(v1, v2);
     return 1;
 }
@@ -697,18 +697,18 @@ s32 CStylerCustomScene::func_ov018_020d1e54() {
             return 1;
         }
         if ((u16) (p->mPressed & 2) && mUnk_30.IsButtonVisible(0, 0) == 1) {
-            mUnk_23b8->func_0202208c(0xe7);
+            mUnk_23b8->StartSeqArc(0xe7);
             mUnk_30.SetButtonAnimation(0, 0, 1);
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             return 1;
         }
         if (mUnk_30.GetPressedButtonId(1) == 0) {
-            mUnk_23b8->func_0202208c(0xe7);
+            mUnk_23b8->StartSeqArc(0xe7);
             mUnk_30.SetButtonAnimation(0, 0, 1);
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             return 1;
         }
@@ -807,7 +807,7 @@ void CStylerCustomScene::func_ov018_020d21d4() {
         }
     } else if (mUnk_23f8 == 5) {
         if (--mUnk_2408 == 0) {
-            mUnk_23b8->func_0202208c(0xf5);
+            mUnk_23b8->StartSeqArc(0xf5);
             mUnk_30.SetButtonAnimation(0, 0x43, 0);
             mUnk_30.SetButtonAnimation(0, 0x44, 2);
             mUnk_23f8 = 2;
@@ -815,14 +815,14 @@ void CStylerCustomScene::func_ov018_020d21d4() {
     } else if (mUnk_23f8 == 2) {
         if (mUnk_2428 == 0) {
             if (mUnk_2404 == 0 && v1->func_ov016_020d0b0c_inline(1)) {
-                mUnk_23b8->func_0202208c(0xef);
+                mUnk_23b8->StartSeqArc(0xef);
                 mUnk_23f8 = 3;
                 mUnk_2400 = 1;
                 mUnk_2408 = 5;
                 mUnk_23fc = 20;
                 mUnk_30.SetButtonAnimation(0, 0x43, 1);
             } else if (mUnk_2404 == 0 && v1->func_ov016_020d0b0c_inline(2)) {
-                mUnk_23b8->func_0202208c(0xe4);
+                mUnk_23b8->StartSeqArc(0xe4);
                 mUnk_23f8 = 3;
                 mUnk_2400 = 2;
                 mUnk_2408 = 5;
@@ -838,14 +838,14 @@ void CStylerCustomScene::func_ov018_020d21d4() {
                 }
             } else if (mUnk_2404 != 0 && v2->mReleased != 0) {
                 if (mUnk_2404 == 1 && v2->mX < 0x68 && v2->mY >= 0x40 && v2->mY < 0x80) {
-                    mUnk_23b8->func_0202208c(0xef);
+                    mUnk_23b8->StartSeqArc(0xef);
                     mUnk_23f8 = 3;
                     mUnk_2400 = 1;
                     mUnk_2408 = 5;
                     mUnk_23fc = 20;
                     mUnk_2404 = 0;
                 } else if (mUnk_2404 == 2 && v2->mX >= 0x98 && v2->mX < 0x100 && v2->mY >= 0x40 && v2->mY < 0x80) {
-                    mUnk_23b8->func_0202208c(0xe4);
+                    mUnk_23b8->StartSeqArc(0xe4);
                     mUnk_23f8 = 3;
                     mUnk_2400 = 2;
                     mUnk_2408 = 5;
@@ -858,7 +858,7 @@ void CStylerCustomScene::func_ov018_020d21d4() {
                 }
             }
         } else if (mUnk_2458 == 1) {
-            mUnk_23b8->func_0202208c(0xef);
+            mUnk_23b8->StartSeqArc(0xef);
             mUnk_23f8 = 3;
             mUnk_2400 = 1;
             mUnk_2408 = 5;
@@ -956,7 +956,7 @@ void CStylerCustomScene::func_ov018_020d2a0c() {
             v7[mUnk_18] = v7[mUnk_18] + func_ov018_020d3f70(mUnk_18);
             v9 = mUnk_18;
             v8[v9] = v8[v9] + 1;
-            mUnk_23b8->func_0202208c(0xe6);
+            mUnk_23b8->StartSeqArc(0xe6);
         } else {
             v4->SetButtonAnimation(0, v5, 3);
             v10 = mUnk_23dc;
@@ -965,7 +965,7 @@ void CStylerCustomScene::func_ov018_020d2a0c() {
             mUnk_20 = mUnk_20 - func_ov018_020d1350(mUnk_18);
             v12 = mUnk_240c;
             v12[mUnk_18] = v12[mUnk_18] - func_ov018_020d3f70(mUnk_18);
-            mUnk_23b8->func_0202208c(0xe7);
+            mUnk_23b8->StartSeqArc(0xe7);
         }
         func_ov018_020d0a68();
         func_ov018_020d0e5c();
@@ -976,7 +976,7 @@ void CStylerCustomScene::func_ov018_020d2a0c() {
         mUnk_2c = 4;
         return;
     }
-    mUnk_23b8->func_0202208c(0xe1);
+    mUnk_23b8->StartSeqArc(0xe1);
 }
 
 void CStylerCustomScene::func_ov018_020d2b80() {
@@ -1003,7 +1003,7 @@ void CStylerCustomScene::func_ov018_020d2cd4() {
 
     mUnk_30.ClearLabel(0, 0x52, 0);
     if (mUnk_14 == 0) {
-        mUnk_23b8->func_0202208c(0xe2);
+        mUnk_23b8->StartSeqArc(0xe2);
         mUnk_30.ClearLabel(0, 0x4f, 0);
         mUnk_30.PrintLabelText(0, 0x4f, mUnk_23bc->GetMessage(0x10000e7, 9), 0x28, 7, 1, 1, 0);
         mUnk_30.QueueScreenCopy(0, 2);
@@ -1026,7 +1026,7 @@ void CStylerCustomScene::func_ov018_020d2cd4() {
         mUnk_2c = 4;
         return;
     }
-    mUnk_23b8->func_0202208c(0xe5);
+    mUnk_23b8->StartSeqArc(0xe5);
     mUnk_30.ClearLabel(0, 0x50, 0);
     mUnk_30.PrintLabelText(0, 0x50, mUnk_23bc->GetMessage(0x10000e7, 0xa), 0x28, 7, 1, 1, 0);
     mUnk_30.QueueScreenCopy(0, 5);
@@ -1705,10 +1705,10 @@ void CStylerCustomScene::func_ov018_020d3ff0() {
                 mUnk_2434++;
                 return;
             }
-            mUnk_23b8->func_0202208c(231);
+            mUnk_23b8->StartSeqArc(231);
             mUnk_30.SetButtonAnimation(0, 0, 1);
-            data_020b61b0.func_02022538(0, 30, 1);
-            data_020b61b0.func_02022538(1, 30, 1);
+            gScreenFaders.StartFadeOut(0, 30, 1);
+            gScreenFaders.StartFadeOut(1, 30, 1);
             mUnk_10 = 5;
             mUnk_2434 = 0;
             mUnk_242c = 13;

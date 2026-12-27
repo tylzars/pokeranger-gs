@@ -72,7 +72,7 @@ void CCommuFieldToCaptureState::func_v0(CFieldContext *a1) {
 }
 
 void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
-    UnkStruct_020b61b0 *v0 = &data_020b61b0;
+    ScreenFaders *v0 = &gScreenFaders;
     CCommuDataManager *v1;
     s32 v3;
     s32 v4;
@@ -91,7 +91,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
             func_ov002_02111950();
             break;
         case 1:
-            if (v0->func_02022664(0) != 0) {
+            if (v0->IsFading(0) != 0) {
                 break;
             }
             mUnk_10 = 2;
@@ -145,7 +145,7 @@ void CCommuFieldToCaptureState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_10 = 5;
             break;
         case 4:
-            if (v0->func_02022664(0) == 0) {
+            if (v0->IsFading(0) == 0) {
                 mUnk_10 = 5;
             }
             break;
@@ -162,9 +162,9 @@ void CCommuFieldToCaptureState::func_v4(CFieldContext *a1) {
 }
 
 void CCommuFieldToCaptureState::func_ov002_02111950() {
-    data_020b61b0.func_02022538(0, 0xf, 1);
-    data_020b61b0.func_02022538(1, 0xf, 1);
-    data_020b617c.func_0202208c(0x1f9);
+    gScreenFaders.StartFadeOut(0, 0xf, 1);
+    gScreenFaders.StartFadeOut(1, 0xf, 1);
+    gSoundManager.StartSeqArc(0x1f9);
     mUnk_10 = 1;
 }
 

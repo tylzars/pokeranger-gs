@@ -844,9 +844,9 @@ void CCommuContext::func_v9(Unk0203f4a8 *a1) {
             p->mUnk_bd1 = 0;
         }
     }
-    data_020b617c.func_02021cd4(0x1b5);
-    data_020b617c.func_02021cd4(0x1cd);
-    data_020b617c.func_02021ce4();
+    gSoundManager.LoadGroupTwin(0x1b5);
+    gSoundManager.LoadGroupTwin(0x1cd);
+    gSoundManager.func_02021ce4();
     mUnk_23a0 = 1;
 }
 
@@ -1117,19 +1117,19 @@ void CCommuContext::func_ov002_0210fa18() {
     v2 = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
     v3 = func_020441bc(v1, v2->mUnk_08);
     v4 = data_020b874c.mUnk_1024;
-    if (data_020b61b0.func_02022664(0) == 0) {
+    if (gScreenFaders.IsFading(0) == 0) {
         if (data_020b874c.mUnk_14 == 0) {
             data_020b874c.mUnk_14 = 1;
             data_020b874c.mUnk_f90 = 1;
         }
         if (v1->func_02044694() != 0) {
-            data_020b617c.func_0202208c(0x1f8);
+            gSoundManager.StartSeqArc(0x1f8);
             if (v3 >= 0) {
                 v1->func_02044720(v3);
             }
         } else if (v3 >= 0) {
             v1->func_02044720(v3);
-            data_020b617c.func_0202208c(0x1f3);
+            gSoundManager.StartSeqArc(0x1f3);
         }
     }
     v5 = v1->func_v29();
@@ -1195,7 +1195,7 @@ void CCommuContext::func_ov002_0210fc08() {
         mUnk_1f18 = 4;
         mUnk_1f1c = 0;
         mUnk_23a0 = 1;
-        data_020b617c.func_0202208c(0x1ea);
+        gSoundManager.StartSeqArc(0x1ea);
         func_v11(-1)->func_ov002_021005e0();
         return;
     }

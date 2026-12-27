@@ -71,7 +71,7 @@ void CCapturePokeAssistMaelstrom::func_v8() {}
 
 void CCapturePokeAssistMaelstrom::func_v5() {
     data_020b6468.func_02025e2c(0xf0, data_020b6468.func_02023648(0xf0), -2);
-    data_020b617c.func_0202208c(0x183);
+    gSoundManager.StartSeqArc(0x183);
 }
 
 s32 CCapturePokeAssistMaelstrom::func_v4() {
@@ -95,7 +95,7 @@ void CCapturePokeAssistMaelstrom::func_v6() {
         } while (v1);
     }
     data_020b6468.func_020266dc(0xf0, -1);
-    data_020b617c.func_020220ac(0x183, 0xb4);
+    gSoundManager.StopSeqArc(0x183, 0xb4);
 }
 
 s32 CCapturePokeAssistMaelstrom::func_v9() {

@@ -253,13 +253,13 @@ void Unkov025_020d25f8::func_ov025_020d2570() {
 
 void Unkov025_020d25f8::func_ov025_020d257c() {
     mUnk_30.func_02065940(mUnk_54, 0x80);
-    mUnk_30.RunNamedFunction(mUnk_00.func_02021700(), "init", 0);
+    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), "init", 0);
     func_ov025_020d25c8((s8 *) "main");
 }
 
 void Unkov025_020d25f8::func_ov025_020d25c8(s8 *a1) {
     mUnk_30.Reset();
-    mUnk_30.StartNamedFunction(mUnk_00.func_02021700(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
 }
 
 s32 Unkov025_020d25f8::func_ov025_020d25f8() {

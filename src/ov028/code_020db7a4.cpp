@@ -207,7 +207,7 @@ static inline s32 func_ov028_020dbc7c_inline3(const UnkS16x4 *a0) {
 s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
     CTouchPanel *t = gTouchInput.GetTouchPanel();
     s32 v1 = func_ov028_020dbc7c_inline2(this);
-    UnkStruct_020b617c *v3 = &data_020b617c;
+    SoundManager *v3 = &gSoundManager;
     CPadKey *v4 = &gKeyInput.mPad;
     s32 v2 = 0;
 
@@ -243,11 +243,11 @@ s32 Unkov028_020db9d8::func_ov028_020dbc7c() {
         } while (mUnk_21c[mUnk_28c].mUnk_00 == 0);
     }
     if (v1 != mUnk_28c) {
-        v3->func_0202208c(0xf2);
+        v3->StartSeqArc(0xf2);
         func_ov028_020dbef0();
     }
     if (v2 == 1) {
-        v3->func_0202208c(0xe3);
+        v3->StartSeqArc(0xe3);
         u16 *p = mUnk_234.mScreenFile.GetRawData();
         const struct UnkS16x4 *r = mUnk_21c[mUnk_28c].mUnk_04;
         p += (func_ov028_020dbc7c_inline3(r) >> 3) + r->mUnk_02 * 4;

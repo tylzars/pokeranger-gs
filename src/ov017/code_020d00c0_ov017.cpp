@@ -43,7 +43,7 @@
 #include "gx_inlines.h"
 
 CPlayerStatusScene::CPlayerStatusScene() {
-    data_020b617c.func_02021d7c();
+    gSoundManager.func_02021d7c();
 }
 
 CPlayerStatusScene::~CPlayerStatusScene() {}
@@ -336,10 +336,10 @@ void CPlayerStatusScene::LoadResource() {
     mUnk_14.PrintLabelText(1, 28, v1->GetMessage(0x10000e6, 4), 2, 3, 3, 0, 0);
     mUnk_14.PrintLabelText(1, 29, v1->GetMessage(0x10000e6, 5), 2, 4, 3, 0, 0);
     mUnk_14.PrintLabelText(1, 30, v1->GetMessage(0x10000e6, 6), 2, 1, 3, 0, 0);
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 30, 1);
-    data_020b61b0.func_020224f0(1, 30, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 30, 1);
+    gScreenFaders.StartFadeIn(1, 30, 1);
 }
 
 void CPlayerStatusScene::ReleaseResource() {
@@ -349,14 +349,14 @@ void CPlayerStatusScene::ReleaseResource() {
 }
 
 s32 CPlayerStatusScene::func_v2() {
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
     s32 v2;
     s32 v3;
     CPadKey *v4;
     s32 v5;
 
-    v1 = &data_020b617c;
-    if (mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
+    v1 = &gSoundManager;
+    if (mUnk_10 == 0 && gScreenFaders.IsFading(0) != 0) {
         mUnk_14.Update(0x1000);
         return -2;
     }
@@ -367,10 +367,10 @@ s32 CPlayerStatusScene::func_v2() {
         switch (v3) {
             default:
                 if (v3 == 6) {
-                    v1->func_0202208c(0xe7);
+                    v1->StartSeqArc(0xe7);
                     mUnk_14.SetButtonAnimation(0, 6, 1);
-                    data_020b61b0.func_02022538(0, 0x1e, 1);
-                    data_020b61b0.func_02022538(1, 0x1e, 1);
+                    gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                    gScreenFaders.StartFadeOut(1, 0x1e, 1);
                     mUnk_10 = 5;
                     return -2;
                 }
@@ -393,10 +393,10 @@ s32 CPlayerStatusScene::func_v2() {
         v4 = gKeyInput.GetPadKey();
         v5 = v4->mPressed;
         if ((u16) (v5 & 2) != 0) {
-            v1->func_0202208c(0xe7);
+            v1->StartSeqArc(0xe7);
             mUnk_14.SetButtonAnimation(0, 6, 1);
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             return -2;
         }
@@ -414,7 +414,7 @@ s32 CPlayerStatusScene::func_v2() {
         func_ov017_020d1898();
     } else if (v2 == 4) {
         func_ov017_020d1b34();
-    } else if (v2 == 5 && data_020b61b0.func_02022664(0) == 0) {
+    } else if (v2 == 5 && gScreenFaders.IsFading(0) == 0) {
         data_020bd32c.func_0205c4b0(0, 0);
         return 0x14;
     }
@@ -442,7 +442,7 @@ void CPlayerStatusScene::func_ov017_020d17c8(u16 ba1, u16 ba2, u16 ba3, u16 a4, 
 void CPlayerStatusScene::func_ov017_020d181c() {
     s32 v1;
 
-    data_020b617c.func_0202208c(0xf1);
+    gSoundManager.StartSeqArc(0xf1);
     mUnk_14.SetButtonAnimation(0, 1, 3);
     v1 = mUnk_14.GetComponentX(0, 3);
     mUnk_14.SetComponentPosition(0, 3, v1, mUnk_14.GetComponentY(0, 3) + 1);
@@ -488,7 +488,7 @@ void CPlayerStatusScene::func_ov017_020d1898() {
 void CPlayerStatusScene::func_ov017_020d1ab8() {
     s32 v1;
 
-    data_020b617c.func_0202208c(0xf1);
+    gSoundManager.StartSeqArc(0xf1);
     mUnk_14.SetButtonAnimation(0, 0, 1);
     v1 = mUnk_14.GetComponentX(0, 4);
     mUnk_14.SetComponentPosition(0, 4, v1, mUnk_14.GetComponentY(0, 4) + 1);

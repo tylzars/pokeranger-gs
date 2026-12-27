@@ -287,7 +287,7 @@ void CSkyEnemyObject::func_ov003_02110380() {
     v4 = mUnk_790 + 1;
     mUnk_790 = v4;
     if (v4 == 0xf) {
-        data_020b617c.func_0202208c(0x1c4);
+        gSoundManager.StartSeqArc(0x1c4);
         return;
     }
     if (v4 == 0x1e) {
@@ -493,7 +493,7 @@ void CSkyEnemyObject::func_ov003_02110a3c() {
     data_020b6468.func_02025e2c(0xf3, mUnk_c90, GetSortKey() + 0xa);
     mUnk_790 += 1;
     if (mUnk_790 == 0xf) {
-        data_020b617c.func_0202208c(0x1c4);
+        gSoundManager.StartSeqArc(0x1c4);
         return;
     }
     if (mUnk_790 == 0x1e) {
@@ -1060,7 +1060,7 @@ void CSkyEnemyObject::func_ov003_02111a40() {
     v1 = data_ov003_02123148;
     mUnk_7a0.func_02065940(mUnk_7c4, 0x80);
     mUnk_7a0.Reset();
-    mUnk_7a0.StartNamedFunction(v1->mUnk_1fd0.mUnk_00.func_02021700(), mUnk_9c8);
+    mUnk_7a0.StartNamedFunction(v1->mUnk_1fd0.mUnk_00.GetScriptBlock(), mUnk_9c8);
 }
 
 void CSkyEnemyObject::func_ov003_02111a94(s32 a1, s32 a2) {

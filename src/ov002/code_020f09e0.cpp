@@ -16,12 +16,12 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
     BOOL n;
     struct Unk020031ac *p;
     s32 t;
-    UnkStruct_020b617c *s;
+    SoundManager *s;
     s32 d;
     struct Unk020031ac *q;
     d = g->mUnk_21bc;
     t = g->func_v30();
-    s = &data_020b617c;
+    s = &gSoundManager;
     p = g->func_v11(-1)->GetPosition();
     q = GetPosition();
     s32 k = ComputeApproxLength(q->mUnk_00 - p->mUnk_00, q->mUnk_04 - p->mUnk_04);
@@ -37,7 +37,7 @@ void CFieldTargetObjectFallRock::func_v49(CFieldContext *a1, CCommuDataManager *
             SetPosition(g->func_v11(-1)->GetPosition());
         }
         if (n) {
-            s->func_0202208c(0x1c2);
+            s->StartSeqArc(0x1c2);
         }
     }
     if (mUnk_928 == 0) {

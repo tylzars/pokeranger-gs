@@ -259,17 +259,17 @@ void CCapturePichuSupport::func_ov003_020db504() {
     if ((mUnk_1e8 & 1) == 0) {
         return;
     }
-    data_020b617c.func_020220ac(0x1aa, 0);
-    data_020b617c.func_020220ac(0x1ab, 0);
-    data_020b617c.func_020220ac(0x1ac, 0);
-    data_020b617c.func_020220ac(0x1ad, 0);
+    gSoundManager.StopSeqArc(0x1aa, 0);
+    gSoundManager.StopSeqArc(0x1ab, 0);
+    gSoundManager.StopSeqArc(0x1ac, 0);
+    gSoundManager.StopSeqArc(0x1ad, 0);
     switch (mUnk_1e4) {
         case 1:
             mUnk_1e8 = mUnk_1e8 | 8;
             break;
         case 2:
         case 3:
-            data_020b617c.func_02021c60(0x7f, 0x1e);
+            gSoundManager.MoveSeqVolume(0x7f, 0x1e);
             func_ov003_020dbfcc();
             sp0.mUnk_00 = 0x40000;
             sp0.mUnk_04 = 0xe0000;
@@ -351,7 +351,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
     v1 = mUnk_1f4;
     switch (v1) {
         case 1:
-            data_020b617c.func_0202208c(0x1aa);
+            gSoundManager.StartSeqArc(0x1aa);
             mAnimSpeed = 0x1000;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
@@ -382,7 +382,7 @@ void CCapturePichuSupport::func_ov003_020db71c() {
                 mUnk_3d0[mUnk_1f0].mUnk_04 = mUnk_1f6;
                 return;
             }
-            data_020b617c.func_020220ac(0x1aa, 0);
+            gSoundManager.StopSeqArc(0x1aa, 0);
             v14 = mUnk_1f0;
             v15 = v14 + 1;
             v16 = mUnk_1f2;
@@ -419,7 +419,7 @@ void CCapturePichuSupport::func_ov003_020db958() {
     v1 = mUnk_1f4;
     switch (v1) {
         case 1:
-            data_020b617c.func_0202208c(0x1ab);
+            gSoundManager.StartSeqArc(0x1ab);
             mAnimSpeed = 0x1800;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
@@ -429,7 +429,7 @@ void CCapturePichuSupport::func_ov003_020db958() {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
                 return;
             }
-            data_020b617c.func_020220ac(0x1ab, 0);
+            gSoundManager.StopSeqArc(0x1ab, 0);
             v4 = mUnk_1f0;
             v5 = v4 + 1;
             v6 = mUnk_1f2;
@@ -466,7 +466,7 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
     v1 = mUnk_1f4;
     switch (v1) {
         case 1:
-            data_020b617c.func_0202208c(0x1ac);
+            gSoundManager.StartSeqArc(0x1ac);
             mAnimSpeed = 0x2000;
             func_v5(0x80, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
@@ -476,7 +476,7 @@ void CCapturePichuSupport::func_ov003_020dbab0() {
             if (func_02054708((struct Unk02054708 *) &mUnk_3d0[mUnk_1f0]) != 0) {
                 return;
             }
-            data_020b617c.func_020220ac(0x1ac, 0);
+            gSoundManager.StopSeqArc(0x1ac, 0);
             v4 = mUnk_1f0;
             v5 = v4 + 1;
             v6 = mUnk_1f2;
@@ -510,7 +510,7 @@ void CCapturePichuSupport::func_ov003_020dbc04() {
     v1 = mUnk_1f4;
     switch (v1) {
         case 1:
-            data_020b617c.func_0202208c(0x1ad);
+            gSoundManager.StartSeqArc(0x1ad);
             mAnimSpeed = 0x1000;
             func_v5(0x400, 0);
             v2 = &mUnk_3d0[mUnk_1f0];
@@ -624,10 +624,10 @@ void CCapturePichuSupport::func_ov003_020dbfcc() {
 
 void CCapturePichuSupport::Disable() {
     if ((mUnk_1e8 & 1) != 0) {
-        data_020b617c.func_020220ac(0x1aa, 0);
-        data_020b617c.func_020220ac(0x1ab, 0);
-        data_020b617c.func_020220ac(0x1ac, 0);
-        data_020b617c.func_020220ac(0x1ad, 0);
+        gSoundManager.StopSeqArc(0x1aa, 0);
+        gSoundManager.StopSeqArc(0x1ab, 0);
+        gSoundManager.StopSeqArc(0x1ac, 0);
+        gSoundManager.StopSeqArc(0x1ad, 0);
         switch (mUnk_1e4) {
             case 2:
             case 3:
@@ -635,7 +635,7 @@ void CCapturePichuSupport::Disable() {
                 break;
         }
     }
-    data_020b617c.func_02021c60(0x7f, 1);
+    gSoundManager.MoveSeqVolume(0x7f, 1);
     mUnk_1e8 = 0;
     mHeightMotion.StartJump(0, 0, 0);
     SetPositionAndHeight(0x40000, 0xe0000, 0);

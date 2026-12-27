@@ -284,7 +284,7 @@ void CSkyPlayer::func_ov003_0210c534() {
         if (mAnimPlayer.mElapsedTime != 0x12000) {
             return;
         }
-        data_020b617c.func_0202208c(0x1c5);
+        gSoundManager.StartSeqArc(0x1c5);
         return;
     }
     if (mUnk_228 != 0x100000) {
@@ -293,7 +293,7 @@ void CSkyPlayer::func_ov003_0210c534() {
     if (CountSeqArcPlayers(0, 0x1c6) != 0) {
         return;
     }
-    data_020b617c.func_0202208c(0x1c6);
+    gSoundManager.StartSeqArc(0x1c6);
 }
 
 void CSkyPlayer::func_ov003_0210c5ac() {
@@ -867,18 +867,18 @@ s32 CSkyPlayer::func_ov003_0210d4b4(s32 a1, s32 a2, s32 a3, s32 a4) {
         mUnk_2ac = v4;
         if (v4 <= 0) {
             mUnk_2ac = 0;
-            data_020b617c.func_0202208c(0x1e);
+            gSoundManager.StartSeqArc(0x1e);
         } else {
-            data_020b617c.func_0202208c(0x54);
+            gSoundManager.StartSeqArc(0x54);
             v5 = mUnk_2b0;
             v6 = v5 * 0x14;
             v7 = v5 * 0x28;
             v8 = v6 / 0x64;
             v9 = v7 / 0x64;
             if (v3 > v8 && mUnk_2ac <= v8) {
-                data_020b617c.func_0202208c(0x26);
+                gSoundManager.StartSeqArc(0x26);
             } else if (v3 > v9 && mUnk_2ac <= v9) {
-                data_020b617c.func_0202208c(0x25);
+                gSoundManager.StartSeqArc(0x25);
             }
         }
         ((data_020bd31c))->func_0205a2a8(mUnk_2ac, 1);

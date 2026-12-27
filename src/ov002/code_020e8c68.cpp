@@ -44,16 +44,16 @@ CFieldToGameOverState::CFieldToGameOverState() {}
 
 void CFieldToGameOverState::func_v0(CFieldContext *a1) {
     class CFieldUpper *v1;
-    UnkStruct_020b61b0 *fade = &data_020b61b0;
+    ScreenFaders *fade = &gScreenFaders;
 
     v1 = a1->mUnk_1f48;
     v1->mUnk_1c = 0;
     v1->mUnk_14 = 0;
     a1->mUnk_1f48->mUnk_18 = 0;
-    if (fade->func_02022580(1) != 1 || fade->func_02022664(1) != 0) {
-        fade->func_02022538(1, 0xb4, 2);
+    if (fade->IsFadedOut(1) != 1 || fade->IsFading(1) != 0) {
+        fade->StartFadeOut(1, 0xb4, 2);
     }
-    fade->func_02022538(0, 0xb4, 2);
+    fade->StartFadeOut(0, 0xb4, 2);
     a1->mUnk_1f64 = 0xcbaff;
     a1->mUnk_21bc = 2;
 }
@@ -83,10 +83,10 @@ void CFieldToGameOverState::Proc(CFieldContext *a1, s32 a2) {
         }
         v1->mUnk_7f4 = 3;
     }
-    if (data_020b61b0.func_02022664(0) != 0) {
+    if (gScreenFaders.IsFading(0) != 0) {
         return;
     }
-    if (data_020b61b0.func_02022664(1) != 0) {
+    if (gScreenFaders.IsFading(1) != 0) {
         return;
     }
     if (a1->mUnk_22b8 == 1 ||

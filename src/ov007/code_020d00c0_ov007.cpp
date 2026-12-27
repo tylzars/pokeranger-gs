@@ -65,10 +65,10 @@
 u8 data_ov007_020d24fc[16] = "LoadResource";
 
 CSignScene::CSignScene() {
-    UnkStruct_020b617c *a = &data_020b617c;
+    SoundManager *a = &gSoundManager;
     a->func_02021d7c();
-    a->func_02021d6c(0x1fc);
-    a->func_02021d6c(0xe5);
+    a->LoadGroup(0x1fc);
+    a->LoadGroup(0xe5);
 }
 
 CSignScene::~CSignScene() {}
@@ -142,7 +142,7 @@ void CSignScene::InitGraphics() {
 
 void CSignScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "SignScene.cpp", 0xde, (const char *) data_ov007_020d24fc);
-    mUnk_10.func_0201fad4(0x230f, 0x2310);
+    mUnk_10.Init(0x230f, 0x2310);
     mUnk_58f4 = 0;
     mUnk_58f8 = -1;
     mUnk_5900 = 0;
@@ -152,13 +152,13 @@ void CSignScene::LoadResource() {
     mUnk_591c = data_020bd32c.func_0205c3a4(0xf);
     mUnk_5920 = data_020bd32c.func_0205c3a4(0x10);
     if (data_020bd32c.func_0205c3a4(0x1f) == 0) {
-        UnkStruct_020b617c *a = &data_020b617c;
+        SoundManager *a = &gSoundManager;
         if ((u32) (mUnk_591c - 1) <= 2) {
-            a->func_02021968(0x4c);
-            a->func_02021b1c(0x4b, 0);
+            a->LoadSeqGroupTwin(0x4c);
+            a->StartSeq(0x4b, 0);
         } else {
-            a->func_02021968(0x2f);
-            a->func_02021b1c(0x2e, 0);
+            a->LoadSeqGroupTwin(0x2f);
+            a->StartSeq(0x2e, 0);
         }
     }
     MessageFiles *b = &gMessageFiles;
@@ -235,10 +235,10 @@ void CSignScene::LoadResource() {
     }
     data_020bd32c.func_0205c43c(0xe, mUnk_5a5c & 0xff);
     data_020bd32c.func_0205c43c(0x1f, 0);
-    data_020b61b0.func_020225d8(0);
-    data_020b61b0.func_020225d8(1);
-    data_020b61b0.func_020224f0(0, 0x1e, 2);
-    data_020b61b0.func_020224f0(1, 0x1e, 2);
+    gScreenFaders.SetMaxBrightness(0);
+    gScreenFaders.SetMaxBrightness(1);
+    gScreenFaders.StartFadeIn(0, 0x1e, 2);
+    gScreenFaders.StartFadeIn(1, 0x1e, 2);
 }
 
 void CSignScene::ReleaseResource() {
@@ -250,8 +250,8 @@ void CSignScene::ReleaseResource() {
         v1->Unload(0x100003f);
         v1->Unload(0x100010b);
     }
-    mUnk_10.func_0201fd58();
-    mUnk_10.func_0201fcec();
+    mUnk_10.Stop();
+    mUnk_10.Release();
     mUnk_3558.Release();
     data_020b7b38.func_02041adc();
     (&mUnk_5a24)->ReleaseActors();
@@ -262,7 +262,7 @@ void CSignScene::ReleaseResource() {
 
 s32 CSignScene::func_v2() {
     CTouchPanel *p = gTouchInput.GetTouchPanel();
-    UnkStruct_020b617c *q = &data_020b617c;
+    SoundManager *q = &gSoundManager;
 
     mUnk_3558.Update(0x1000);
     gMessageWindow.Update();
@@ -292,7 +292,7 @@ s32 CSignScene::func_v2() {
         if (mUnk_591c == 5) {
             if (mUnk_5904 > 0) {
                 if (mUnk_5904 == 30) {
-                    if (!data_020b61b0.func_02022664(0)) {
+                    if (!gScreenFaders.IsFading(0)) {
                         gMessageWindow.SetName(0x0100010b, 19);
                         gMessageWindow.StartMessage(0x0100003f, 1, 0, 1, 0, 0, 1, 0);
                         mUnk_5904 = 20;
@@ -310,15 +310,15 @@ s32 CSignScene::func_v2() {
                 mUnk_5a40->func_v5(1 << mUnk_5a44, 0);
                 mUnk_5900 = 3;
                 mUnk_5904 = 30;
-                q->func_02021c30(30);
-                data_020b61b0.func_02022538(0, 30, 1);
-                data_020b61b0.func_02022538(1, 30, 1);
+                q->StopSeq(30);
+                gScreenFaders.StartFadeOut(0, 30, 1);
+                gScreenFaders.StartFadeOut(1, 30, 1);
                 return -2;
             }
         } else if (mUnk_5904 > 0) {
             mUnk_5904--;
         } else if (p->mPressed == 0 && p->mDown == 0 && p->mReleased == 0) {
-            mUnk_10.func_0201fd40();
+            mUnk_10.Start();
             mUnk_5900 = 1;
         }
         return -2;
@@ -351,11 +351,11 @@ s32 CSignScene::func_v2() {
         mUnk_5904++;
         if (mUnk_591c == 1 || mUnk_591c == 3 || mUnk_591c == 4) {
             if (mUnk_5904 == 100) {
-                q->func_0202208c(236);
+                q->StartSeqArc(236);
             }
             if (mUnk_5904 == 120) {
-                data_020b61b0.func_02022538(0, 10, 2);
-                data_020b61b0.func_02022538(1, 10, 2);
+                gScreenFaders.StartFadeOut(0, 10, 2);
+                gScreenFaders.StartFadeOut(1, 10, 2);
             }
             if (mUnk_5904 > 150) {
                 return mUnk_5a5c;
@@ -363,7 +363,7 @@ s32 CSignScene::func_v2() {
             return -2;
         }
         if (mUnk_5904 == 100) {
-            data_020b61b0.func_02022538(0, 10, 2);
+            gScreenFaders.StartFadeOut(0, 10, 2);
         }
         if (mUnk_5904 == 110) {
             if (func_ov007_020d1898(mUnk_58f8) != -1) {
@@ -371,7 +371,7 @@ s32 CSignScene::func_v2() {
             } else {
                 GX_SetVisiblePlane(0x1);
             }
-            data_020b61b0.func_020224f0(0, 10, 2);
+            gScreenFaders.StartFadeIn(0, 10, 2);
             mUnk_5a58 = 0;
         }
         if (mUnk_5904 == 110) {
@@ -384,9 +384,9 @@ s32 CSignScene::func_v2() {
                 e += data_020bd32c.func_0205c3a4_inline2();
             }
             if (d[e] > 0) {
-                q->func_020220cc(d[e], 64);
+                q->StartStreamTwin(d[e], 64);
             } else {
-                q->func_020220cc(data_020bd37c.func_0205f25c(data_020bd32c.func_0205e3b0())->mUnk_2e, 64);
+                q->StartStreamTwin(data_020bd37c.func_0205f25c(data_020bd32c.func_0205e3b0())->mUnk_2e, 64);
             }
         }
         if (mUnk_5904 > 110 && mUnk_58fc == 1000 && mUnk_5924 == 0) {
@@ -395,7 +395,7 @@ s32 CSignScene::func_v2() {
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 8, ++mUnk_5a58 % 8);
         }
         if (mUnk_5904 == 190) {
-            q->func_0202208c(236);
+            q->StartSeqArc(236);
         }
         if (mUnk_5904 > 190) {
             s32 f = 0x1000 / (mUnk_5904 - 190);
@@ -410,8 +410,8 @@ s32 CSignScene::func_v2() {
             if (mUnk_58f8 <= 3) {
                 data_020bd32c.func_0205c43c(31, 1);
             }
-            data_020b61b0.func_02022538(0, 10, 2);
-            data_020b61b0.func_02022538(1, 10, 2);
+            gScreenFaders.StartFadeOut(0, 10, 2);
+            gScreenFaders.StartFadeOut(1, 10, 2);
         }
         if (mUnk_5904 > 220) {
             return mUnk_5a5c;
@@ -437,7 +437,7 @@ s32 CSignScene::func_v2() {
 
 s32 CSignScene::func_ov007_020d12a4() {
     CTouchPanel *v1;
-    UnkStruct_020b617c *v2;
+    SoundManager *v2;
     s32 v3;
     CActor *v4;
     s32 v5;
@@ -448,7 +448,7 @@ s32 CSignScene::func_ov007_020d12a4() {
     CActor *v10;
 
     v1 = gTouchInput.GetTouchPanel();
-    v2 = &data_020b617c;
+    v2 = &gSoundManager;
     if (mUnk_5900 == 1) {
         v3 = mUnk_591c;
         if (v3 != 1 && v3 != 2 && v3 != 5) {
@@ -456,14 +456,14 @@ s32 CSignScene::func_ov007_020d12a4() {
                 mUnk_5a44 = 1;
                 v4 = mUnk_5a40;
                 v4->func_v5(1 << mUnk_5a44, 0);
-                v2->func_0202208c(0xe7);
+                v2->StartSeqArc(0xe7);
                 mUnk_5900 = 3;
                 mUnk_5904 = 0x1e;
-                v2->func_02021c30(0x1e);
-                v2->func_020220ac(0xf3, 0);
-                v2->func_020220ac(0xed, 0);
-                data_020b61b0.func_02022538(0, 0x1e, 1);
-                data_020b61b0.func_02022538(1, 0x1e, 1);
+                v2->StopSeq(0x1e);
+                v2->StopSeqArc(0xf3, 0);
+                v2->StopSeqArc(0xed, 0);
+                gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 return -2;
             }
             if (v1->mPressed != 0) {
@@ -473,14 +473,14 @@ s32 CSignScene::func_ov007_020d12a4() {
                     mUnk_5a44 = 1;
                     v7 = mUnk_5a40;
                     v7->func_v5(1 << mUnk_5a44, 0);
-                    v2->func_0202208c(0xe7);
+                    v2->StartSeqArc(0xe7);
                     mUnk_5900 = 3;
                     mUnk_5904 = 0x1e;
-                    v2->func_02021c30(0x1e);
-                    v2->func_020220ac(0xf3, 0);
-                    v2->func_020220ac(0xed, 0);
-                    data_020b61b0.func_02022538(0, 0x1e, 1);
-                    data_020b61b0.func_02022538(1, 0x1e, 1);
+                    v2->StopSeq(0x1e);
+                    v2->StopSeqArc(0xf3, 0);
+                    v2->StopSeqArc(0xed, 0);
+                    gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                    gScreenFaders.StartFadeOut(1, 0x1e, 1);
                     return -2;
                 }
             }
@@ -492,13 +492,13 @@ s32 CSignScene::func_ov007_020d12a4() {
                 mUnk_5a4c = 1;
                 v10 = mUnk_5a48;
                 v10->func_v5(1 << mUnk_5a4c, 0);
-                v2->func_0202208c(0xe6);
+                v2->StartSeqArc(0xe6);
                 mUnk_5900 = 3;
                 mUnk_5904 = 0x1e;
-                v2->func_020220ac(0xf3, 0);
-                v2->func_020220ac(0xed, 0);
-                data_020b61b0.func_02022538(0, 0x1e, 1);
-                data_020b61b0.func_02022538(1, 0x1e, 1);
+                v2->StopSeqArc(0xf3, 0);
+                v2->StopSeqArc(0xed, 0);
+                gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mUnk_58f4 = 1;
                 return -2;
             }
@@ -508,64 +508,64 @@ s32 CSignScene::func_ov007_020d12a4() {
 }
 
 void CSignScene::func_ov007_020d1554() {
-    UnkStruct_0201fa34 *a = &mUnk_10;
+    SignRecognizer *a = &mUnk_10;
 
     gTouchInput.GetTouchPanel();
-    UnkStruct_020b617c *d = &data_020b617c;
+    SoundManager *d = &gSoundManager;
     if (mUnk_5900 != 1) {
         return;
     }
-    a->func_0201fd68();
-    s32 b = a->func_02020bbc();
-    s32 c = a->func_02020bc8();
+    a->Update();
+    s32 b = a->GetPatternIndex();
+    s32 c = a->GetScore();
     mUnk_590c = mUnk_5908;
-    mUnk_5908 = a->func_02020bd4();
-    if (mUnk_590c == 1 && mUnk_5908 == 2) {
+    mUnk_5908 = a->GetStatus();
+    if (mUnk_590c == SIGN_STATUS_WAITING && mUnk_5908 == SIGN_STATUS_DRAWING) {
         mUnk_5a68 = mUnk_5a60;
         mUnk_5a6c = 0;
-    } else if (mUnk_5908 == 2) {
+    } else if (mUnk_5908 == SIGN_STATUS_DRAWING) {
         if (mUnk_5a68 > 0) {
             mUnk_5a68--;
             if (mUnk_5a68 == 0) {
                 mUnk_5a6c = 1;
-                a->func_02020abc();
-                d->func_020220ac(0xed, 0);
-                d->func_0202208c(0xeb);
+                a->DiscardStroke();
+                d->StopSeqArc(0xed, 0);
+                d->StartSeqArc(0xeb);
             }
         }
-    } else if (mUnk_5908 == 1) {
+    } else if (mUnk_5908 == SIGN_STATUS_WAITING) {
         mUnk_5a68 += 4;
         if (mUnk_5a68 > mUnk_5a60) {
             mUnk_5a68 = mUnk_5a60;
             mUnk_5a6c = 0;
         }
     }
-    if ((mUnk_590c < 2 || mUnk_590c == 4) && mUnk_5908 == 2) {
-        d->func_0202208c(0xed);
+    if ((mUnk_590c < SIGN_STATUS_DRAWING || mUnk_590c == SIGN_STATUS_FINISHED) && mUnk_5908 == SIGN_STATUS_DRAWING) {
+        d->StartSeqArc(0xed);
     }
-    if (mUnk_5908 != 4) {
+    if (mUnk_5908 != SIGN_STATUS_FINISHED) {
         return;
     }
-    d->func_020220ac(0xed, 0);
+    d->StopSeqArc(0xed, 0);
     if (b >= 0) {
         b /= 2;
     }
     mUnk_58f8 = b;
     mUnk_58fc = c;
     if (mUnk_58f8 >= 0 && !data_020bd32c.func_0205c3a4_inline6(mUnk_58f8) && mUnk_58f8 != 4) {
-        a->func_02020abc();
+        a->DiscardStroke();
         mUnk_58f8 = -1;
     }
     if (mUnk_5a6c == 1) {
         mUnk_58f8 = -1;
     }
     if (mUnk_58f8 == -1) {
-        d->func_0202208c(0xeb);
+        d->StartSeqArc(0xeb);
         data_020bd2ac.func_0204efcc(mUnk_58f8);
         data_020bd2ac.func_0204efec(mUnk_58fc);
         return;
     }
-    d->func_0202208c(0xea);
+    d->StartSeqArc(0xea);
     mUnk_5900 = 2;
     mUnk_5904 = 0;
     data_020bd2ac.func_0204efcc(mUnk_58f8);
@@ -582,7 +582,7 @@ void CSignScene::func_v3() {
     G3_PushMtx();
     v1 = &mUnk_5a24;
     v1->func_v3();
-    mUnk_10.func_02020b80();
+    mUnk_10.Draw();
     mUnk_3558.Draw();
     gMessageWindow.Draw();
     data_020b7b38.func_02041d28();

@@ -137,7 +137,7 @@ void CCaptureContext::Init(struct Unk01ff8050B **a1) {
 }
 
 void CCaptureContext::func_ov003_020d1d38() {
-    UnkStruct_020b617c *v4;
+    SoundManager *v4;
     s32 v5;
     struct Unkov003_020d1d38W *v2 = &data_020b797c.mUnk_13c;
     struct Unkov003_020d1d38T *v3 = &data_020b797c.mUnk_15c;
@@ -238,23 +238,23 @@ void CCaptureContext::func_ov003_020d1d38() {
     }
     mUnk_58 = 0;
     mUnk_5c = 0;
-    v4 = &data_020b617c;
+    v4 = &gSoundManager;
     v4->func_02021dc8();
     if (mUnk_2d & 1) {
-        v4->func_02021d6c(0xe5);
-        v4->func_02021d6c(0x87);
-        v4->func_02021d6c(0x7f);
-        v4->func_02021d6c(0x8f);
+        v4->LoadGroup(0xe5);
+        v4->LoadGroup(0x87);
+        v4->LoadGroup(0x7f);
+        v4->LoadGroup(0x8f);
     } else {
-        v4->func_02021d6c(0x87);
-        v4->func_02021d6c(0x7f);
-        v4->func_02021d6c(0x73);
-        v4->func_02021d6c(0x8f);
+        v4->LoadGroup(0x87);
+        v4->LoadGroup(0x7f);
+        v4->LoadGroup(0x73);
+        v4->LoadGroup(0x8f);
     }
     if (func_ov003_020d40cc() == 0) {
-        v4->func_02021d6c(0xd4);
+        v4->LoadGroup(0xd4);
     }
-    v4->func_02021c40(0x100);
+    v4->SetSeqTempoRatio(0x100);
     if (func_ov003_020d40cc() != 0 || func_ov003_020d40fc() == 0) {
         func_ov003_020d351c(v2->mUnk_00);
     }
@@ -368,7 +368,7 @@ void CCaptureContext::func_v11() {
         data_ov003_0211e230->mUnk_1c = 0;
     }
     (this)->func_ov003_020d2644();
-    data_020b617c.func_02021e10();
+    gSoundManager.func_02021e10();
 }
 
 void CCaptureContext::func_ov003_020d2644() {
@@ -403,7 +403,7 @@ void CCaptureContext::func_ov003_020d2644() {
     if (!func_ov003_020d40cc()) {
         return;
     }
-    data_020b617c.func_02021e10();
+    gSoundManager.func_02021e10();
 }
 
 void CCaptureContext::func_v12() {}
@@ -418,8 +418,8 @@ void CCaptureContext::Term() {
     CCapturePokemon *v5;
 
     mUnk_cc.func_02041adc();
-    data_020b617c.func_0202215c();
-    data_020b617c.func_02022058();
+    gSoundManager.StopPitchedSeqArc();
+    gSoundManager.func_02022058();
     if (func_ov003_020d40cc()) {
         mUnk_08->func_v4();
         mUnk_08 = 0;
@@ -471,7 +471,7 @@ void CCaptureContext::Term() {
 }
 
 void CCaptureContext::func_ov003_020d29a0() {
-    data_020b617c.func_0202215c();
+    gSoundManager.StopPitchedSeqArc();
     data_ov003_0211e230->func_ov003_020e47c0();
     data_ov003_0211e22c->func_ov003_020f34cc();
     data_ov003_0211e228->func_ov003_020f84e0();
@@ -479,7 +479,7 @@ void CCaptureContext::func_ov003_020d29a0() {
 }
 
 void CCaptureContext::func_v4() {
-    data_020b617c.func_0202215c();
+    gSoundManager.StopPitchedSeqArc();
     data_ov003_0211e230->func_ov003_020e47c0();
     data_ov003_0211e22c->func_ov003_020f3464();
     data_ov003_0211e228->func_ov003_020f84e0();
@@ -895,53 +895,53 @@ void CCaptureContext::func_v10() {
 }
 
 void CCaptureContext::func_ov003_020d351c(s32 a1) {
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
 
-    v1 = (&data_020b617c);
+    v1 = (&gSoundManager);
     switch (a1) {
         case 1:
-            v1->func_020219b4(0x2c);
-            v1->func_02021b1c(0x2b, 0);
+            v1->LoadSeqGroup(0x2c);
+            v1->StartSeq(0x2b, 0);
             return;
         case 2:
-            v1->func_020219b4(0x2d);
-            v1->func_02021b1c(0x2c, 0);
+            v1->LoadSeqGroup(0x2d);
+            v1->StartSeq(0x2c, 0);
             return;
         case 3:
-            v1->func_020219b4(0x2e);
-            v1->func_02021b1c(0x2d, 0);
+            v1->LoadSeqGroup(0x2e);
+            v1->StartSeq(0x2d, 0);
             return;
         case 4:
-            v1->func_020219b4(0x3e);
-            v1->func_02021b1c(0x3d, 0);
+            v1->LoadSeqGroup(0x3e);
+            v1->StartSeq(0x3d, 0);
             return;
         case 5:
-            v1->func_020219b4(0x3f);
-            v1->func_02021b1c(0x3e, 0);
+            v1->LoadSeqGroup(0x3f);
+            v1->StartSeq(0x3e, 0);
             return;
         case 6:
-            v1->func_020219b4(0x40);
-            v1->func_02021b1c(0x3f, 0);
+            v1->LoadSeqGroup(0x40);
+            v1->StartSeq(0x3f, 0);
             return;
         case 7:
-            v1->func_020219b4(0x3c);
-            v1->func_02021b1c(0x3b, 0);
+            v1->LoadSeqGroup(0x3c);
+            v1->StartSeq(0x3b, 0);
             return;
         case 8:
-            v1->func_020219b4(0x1a);
-            v1->func_02021b1c(0x19, 0);
+            v1->LoadSeqGroup(0x1a);
+            v1->StartSeq(0x19, 0);
             return;
         case 9:
-            v1->func_020219b4(0x1b);
-            v1->func_02021b1c(0x1a, 0);
+            v1->LoadSeqGroup(0x1b);
+            v1->StartSeq(0x1a, 0);
             return;
         case 0xa:
-            v1->func_020219b4(0x4b);
-            v1->func_02021b1c(0x4a, 0);
+            v1->LoadSeqGroup(0x4b);
+            v1->StartSeq(0x4a, 0);
             return;
     }
-    v1->func_020219b4(0x2b);
-    v1->func_02021b1c(0x2a, 0);
+    v1->LoadSeqGroup(0x2b);
+    v1->StartSeq(0x2a, 0);
 }
 
 void CCaptureContext::func_ov003_020d36c0(s32 a1, s32 a2) {
@@ -1205,7 +1205,7 @@ s32 CCaptureContext::func_ov003_020d3d80(s32 a1) {
     v1 = mUnk_10;
     mUnk_14 = a1;
     v2 = &data_020b797c.mUnk_15c;
-    data_020b617c.func_02021c40(0x100);
+    gSoundManager.SetSeqTempoRatio(0x100);
     switch (a1) {
         case 4:
             if (func_ov003_020d40cc()) {
@@ -1269,19 +1269,19 @@ s32 CCaptureContext::func_ov003_020d3d80(s32 a1) {
 
 s32 CCaptureContext::func_ov003_020d3f24(struct Unkov003_020d1578B *a1) {
     s32 v1;
-    UnkStruct_020b617c *v2;
+    SoundManager *v2;
     Unkov003_020f8eacT *v3;
     Unkov003_020d1d38T *gp;
 
     gp = &data_020b797c.mUnk_15c;
 
     v1 = a1->mUnk_01;
-    v2 = &data_020b617c;
+    v2 = &gSoundManager;
     switch (v1) {
         case 0xc3:
             gp->mUnk_00 = 3;
             mUnk_14 = 4;
-            v2->func_02021c40(0x100);
+            v2->SetSeqTempoRatio(0x100);
             return 1;
         case 0xc7:
             mUnk_20 = 0;
@@ -1297,7 +1297,7 @@ s32 CCaptureContext::func_ov003_020d3f24(struct Unkov003_020d1578B *a1) {
         case 0xc8:
             func_ov003_020d3a5c();
             mUnk_14 = 7;
-            v2->func_02021c40(0x100);
+            v2->SetSeqTempoRatio(0x100);
             return 1;
         default:
             return 0;

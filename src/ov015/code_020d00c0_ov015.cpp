@@ -42,7 +42,7 @@
 #include "main/code_0202271c.h"
 
 CQuestScene::CQuestScene() {
-    data_020b617c.func_02021d7c();
+    gSoundManager.func_02021d7c();
 }
 
 CQuestScene::~CQuestScene() {}
@@ -209,10 +209,10 @@ void CQuestScene::LoadResource() {
     }
     func_ov015_020d1380(0);
     mUnk_18.SetScrollListEnabled(0);
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 30, 1);
-    data_020b61b0.func_020224f0(1, 30, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 30, 1);
+    gScreenFaders.StartFadeIn(1, 30, 1);
 }
 
 void CQuestScene::ReleaseResource() {
@@ -221,7 +221,7 @@ void CQuestScene::ReleaseResource() {
 }
 
 s32 CQuestScene::func_v2() {
-    class UnkStruct_020b617c *v1;
+    class SoundManager *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -229,9 +229,9 @@ s32 CQuestScene::func_v2() {
     s32 v6;
     s32 v8;
 
-    v1 = &data_020b617c;
+    v1 = &gSoundManager;
     if (mUnk_10 == -1) {
-        if (data_020b61b0.func_02022664(0) != 0) {
+        if (gScreenFaders.IsFading(0) != 0) {
             mUnk_18.Update(0x1000);
             return -2;
         }
@@ -283,20 +283,20 @@ s32 CQuestScene::func_v2() {
                 }
                 break;
             case 3:
-                v1->func_0202208c(0xe7);
+                v1->StartSeqArc(0xe7);
                 mUnk_18.SetButtonAnimation(0, 3, 1);
-                data_020b61b0.func_02022538(0, 0x1e, 1);
-                data_020b61b0.func_02022538(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mUnk_10 = 5;
                 mUnk_18.SetScrollListEnabled(0);
                 return -2;
         }
         v5 = gKeyInput.GetPadKey()->mPressed;
         if ((u16) (v5 & 2) != 0) {
-            v1->func_0202208c(0xe7);
+            v1->StartSeqArc(0xe7);
             mUnk_18.SetButtonAnimation(0, 3, 1);
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             mUnk_18.SetScrollListEnabled(0);
             return -2;
@@ -322,7 +322,7 @@ s32 CQuestScene::func_v2() {
             return -2;
         }
     }
-    if (mUnk_10 == 5 && data_020b61b0.func_02022664(0) == 0) {
+    if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
         data_020bd32c.func_0205c4b0(0, 4);
         return 0x14;
     }
@@ -349,7 +349,7 @@ void CQuestScene::func_ov015_020d0f8c() {
 }
 
 void CQuestScene::func_ov015_020d0fc8() {
-    u8 *g617c = (u8 *) &data_020b617c;
+    u8 *g617c = (u8 *) &gSoundManager;
 
     func_ov015_020d1198(mUnk_14);
     mUnk_18.ResetScrollList(mUnk_2490);
@@ -357,7 +357,7 @@ void CQuestScene::func_ov015_020d0fc8() {
         func_ov015_020d102c(v1, v1);
     }
     func_ov015_020d145c(mUnk_14);
-    ((UnkStruct_020b617c *) g617c)->func_0202208c(0xf1);
+    ((SoundManager *) g617c)->StartSeqArc(0xf1);
 }
 
 void CQuestScene::func_ov015_020d102c(s32 a1, s32 a2) {

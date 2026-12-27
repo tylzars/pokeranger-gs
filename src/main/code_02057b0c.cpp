@@ -1011,7 +1011,7 @@ void CPlayerGauge::func_0205aa00() {
 }
 
 s32 CPlayerGauge::func_0205aab0(struct Unk020031ac *a1, s32 a2) {
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -1024,7 +1024,7 @@ s32 CPlayerGauge::func_0205aab0(struct Unk020031ac *a1, s32 a2) {
     s32 v11;
     CActor *v12;
 
-    v1 = &data_020b617c;
+    v1 = &gSoundManager;
     if (mUnk_1614 != 1) {
         return 0;
     }
@@ -1041,7 +1041,7 @@ s32 CPlayerGauge::func_0205aab0(struct Unk020031ac *a1, s32 a2) {
                 if (a2 != 0) {
                     v6 = mUnk_1628;
                     if (v6 != -1) {
-                        v1->func_0202208c(v6);
+                        v1->StartSeqArc(v6);
                     }
                     v7 = &mUnk_125c;
                     v7->func_v5(2, 1);
@@ -1064,7 +1064,7 @@ s32 CPlayerGauge::func_0205aab0(struct Unk020031ac *a1, s32 a2) {
                 if (a2 != 0) {
                     v11 = mUnk_162c;
                     if (v11 != -1) {
-                        v1->func_0202208c(v11);
+                        v1->StartSeqArc(v11);
                     }
                     v12 = &mUnk_1430;
                     v12->func_v5(2, 1);
@@ -1079,7 +1079,7 @@ s32 CPlayerGauge::func_0205aab0(struct Unk020031ac *a1, s32 a2) {
 }
 
 s32 CPlayerGauge::func_0205ac44(struct Unk020031ac *a1, s32 a2) {
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -1091,7 +1091,7 @@ s32 CPlayerGauge::func_0205ac44(struct Unk020031ac *a1, s32 a2) {
     s32 v10;
     CActor *v11;
 
-    v1 = &data_020b617c;
+    v1 = &gSoundManager;
     if (mUnk_1614 != 1) {
         return 0;
     }
@@ -1106,7 +1106,7 @@ s32 CPlayerGauge::func_0205ac44(struct Unk020031ac *a1, s32 a2) {
             if (a2 != 0) {
                 v5 = mUnk_1628;
                 if (v5 != -1) {
-                    v1->func_0202208c(v5);
+                    v1->StartSeqArc(v5);
                 }
                 v6 = &mUnk_125c;
                 v6->func_v5(2, 0);
@@ -1126,7 +1126,7 @@ s32 CPlayerGauge::func_0205ac44(struct Unk020031ac *a1, s32 a2) {
             if (a2 != 0) {
                 v10 = mUnk_162c;
                 if (v10 != -1) {
-                    v1->func_0202208c(v10);
+                    v1->StartSeqArc(v10);
                 }
                 v11 = &mUnk_1430;
                 v11->func_v5(2, 0);
@@ -1147,17 +1147,17 @@ s32 CPlayerGauge::func_0205adb4(s32 a1, s32 a2, s32 a3) {
 }
 
 void CPlayerGauge::func_0205add8(s32 a1) {
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
     s32 v2;
     CActor *v3;
     s32 v4;
     CActor *v5;
 
-    v1 = &data_020b617c;
+    v1 = &gSoundManager;
     if (a1 == 1) {
         v2 = mUnk_1628;
         if (v2 != -1) {
-            v1->func_0202208c(v2);
+            v1->StartSeqArc(v2);
         }
         v3 = &mUnk_125c;
         v3->func_v5(2, 0);
@@ -1168,7 +1168,7 @@ void CPlayerGauge::func_0205add8(s32 a1) {
     }
     v4 = mUnk_162c;
     if (v4 != -1) {
-        v1->func_0202208c(v4);
+        v1->StartSeqArc(v4);
     }
     v5 = &mUnk_1430;
     v5->func_v5(2, 0);

@@ -303,8 +303,8 @@ void CSkyContext::func_v0(CScene *a1) {
     u32 v4;
 
     SetSyscallPage(7, data_ov003_0211c9c8);
-    data_020b617c.func_02021c8c();
-    data_020b617c.func_02021c30(0);
+    gSoundManager.func_02021c8c();
+    gSoundManager.StopSeq(0);
     mUnk_e54 = &data_ov003_02126334;
     mUnk_e58 = &data_ov003_021263fc;
     mUnk_e5c = &data_ov003_02126420;

@@ -174,19 +174,19 @@ void CSkyUpper::func_ov003_02112b74(s32 a1) {
 
 void CSkyUpper::func_ov003_02112b94(s32 a1) {
     s32 v1;
-    UnkStruct_020b61b0 *v2;
+    ScreenFaders *v2;
 
     mUnk_08 = a1;
     v1 = mUnk_10;
     if (v1 == 2 || v1 == 5) {
         return;
     }
-    v2 = &data_020b61b0;
+    v2 = &gScreenFaders;
     mUnk_10 = 1;
-    if (v2->func_02022580(1) != 0) {
+    if (v2->IsFadedOut(1) != 0) {
         return;
     }
-    v2->func_02022538(1, 0xf, 1);
+    v2->StartFadeOut(1, 0xf, 1);
 }
 
 void CSkyUpper::func_ov003_02112be4(s32 a1) {
@@ -202,10 +202,10 @@ void CSkyUpper::func_ov003_02112c34() {
     s32 v1;
 
     v1 = mUnk_10;
-    UnkStruct_020b61b0 *v2 = &data_020b61b0;
+    ScreenFaders *v2 = &gScreenFaders;
     switch (v1) {
         case 1:
-            if (v2->func_02022664(1) != 0) {
+            if (v2->IsFading(1) != 0) {
                 return;
             }
             func_ov003_02112994(mUnk_08);
@@ -233,10 +233,10 @@ void CSkyUpper::func_ov003_02112c34() {
             }
             mUnk_0c->func_v2();
             mUnk_10 = 4;
-            v2->func_020224f0(1, 0xf, 1);
+            v2->StartFadeIn(1, 0xf, 1);
             break;
         case 4:
-            if (v2->func_02022664(1) == 0) {
+            if (v2->IsFading(1) == 0) {
                 mUnk_10 = 0;
             }
             break;

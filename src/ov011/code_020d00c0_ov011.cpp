@@ -43,7 +43,7 @@
 #include "main/code_020218b4.h"
 
 CSubMap001Scene::CSubMap001Scene() {
-    data_020b617c.func_02021d7c();
+    gSoundManager.func_02021d7c();
     mUnk_2454 = data_020bd32c.func_0205c418(0);
     if (mUnk_2454 == 0) {
         func_020612e0(&mUnk_2494, &mUnk_14);
@@ -282,10 +282,10 @@ void CSubMap001Scene::LoadResource() {
             mUnk_2458[14]++;
         }
     }
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 30, 1);
-    data_020b61b0.func_020224f0(1, 30, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 30, 1);
+    gScreenFaders.StartFadeIn(1, 30, 1);
 }
 
 void CSubMap001Scene::ReleaseResource() {
@@ -298,10 +298,10 @@ void CSubMap001Scene::ReleaseResource() {
 }
 
 s32 CSubMap001Scene::func_v2() {
-    class UnkStruct_020b617c *v1;
+    class SoundManager *v1;
 
-    v1 = &data_020b617c;
-    if (mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
+    v1 = &gSoundManager;
+    if (mUnk_10 == 0 && gScreenFaders.IsFading(0) != 0) {
         mUnk_14.Update(0x1000);
         return -2;
     }
@@ -309,23 +309,23 @@ s32 CSubMap001Scene::func_v2() {
     if (mUnk_10 == 0) {
         (this)->func_ov011_020d1154();
         if (mUnk_14.GetPressedButtonId(1) == 0x18) {
-            v1->func_0202208c(0xe7);
+            v1->StartSeqArc(0xe7);
             mUnk_14.SetButtonAnimation(0, 0x18, 1);
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             return -2;
         }
         if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
-            v1->func_0202208c(0xe7);
+            v1->StartSeqArc(0xe7);
             mUnk_14.SetButtonAnimation(0, 0x18, 1);
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             return -2;
         }
     }
-    if (mUnk_10 == 5 && data_020b61b0.func_02022664(0) == 0) {
+    if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
         return 0xa;
     }
     return -2;
@@ -369,7 +369,7 @@ const struct Unkov011_020d1154T data_ov011_020d1498 = {{
 }};
 
 void CSubMap001Scene::func_ov011_020d1154() {
-    UnkStruct_020b617c *snd = &data_020b617c;
+    SoundManager *snd = &gSoundManager;
     MessageFiles *msg = &gMessageFiles;
     s32 v2 = mUnk_14.GetPressedButtonId(1);
     s32 v3 = -1;
@@ -380,7 +380,7 @@ void CSubMap001Scene::func_ov011_020d1154() {
     if (v2 >= 9 && v2 <= 0x17) {
         s32 v5 = v2 - 9;
         if (mUnk_23c8[v5] == 1 && mUnk_23b0 != v5) {
-            snd->func_0202208c(0xf2);
+            snd->StartSeqArc(0xf2);
             mUnk_23b4 = v5;
             v3 = tbl.mUnk_00[v5].mUnk_00[0];
         }

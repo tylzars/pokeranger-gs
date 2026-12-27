@@ -60,7 +60,7 @@ void CFieldTargetObjectThrowRock::func_v49(CFieldContext *a1, CCommuDataManager 
                         mMover.StartAngleMove(
                             FX_Atan2Idx(v6->mUnk_04 - mUnk_92c.mUnk_04, v6->mUnk_00 - mUnk_92c.mUnk_00),
                             mUnk_860 << 0xc);
-                        data_020b617c.func_0202208c(0x1c2);
+                        gSoundManager.StartSeqArc(0x1c2);
                         mUnk_928 = 1;
                     }
                     break;

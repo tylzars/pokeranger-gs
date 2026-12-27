@@ -124,7 +124,7 @@ void CFieldEnemyPokemonState::func_v3(CFieldContext *a1, CFieldPokemon *a2) {
     a1->mUnk_1f48->func_ov002_021068a8(3, 1, 1, 0);
     data_020bd32c.func_0205daf4((data_020bd37c.func_0205f25c(a2->mUnk_85c))->mUnk_2e, 1, 0);
     a2->func_ov002_020f7764(0x21f, 0xb4);
-    data_020b617c.func_0202208c(4);
+    gSoundManager.StartSeqArc(4);
     data_ov002_021298b0.func_ov002_020ecc30(&a2->mUnk_824);
 }
 

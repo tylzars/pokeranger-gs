@@ -113,7 +113,7 @@ s32 CTutorialManage::func_020631c4() {
         if (v2 == 0) {
             return v2;
         }
-        mUnk_474.StartNamedFunction(mUnk_45c.func_02021700(), &mUnk_69c);
+        mUnk_474.StartNamedFunction(mUnk_45c.GetScriptBlock(), &mUnk_69c);
         v3 = mUnk_20 & ~8;
         mUnk_20 = v3;
         return v3;
@@ -341,7 +341,7 @@ s32 CTutorialManage::func_02063894(const char *a1) {
     mUnk_474.Reset();
     v1 = mUnk_45c.mUnk_14 == 5;
     if (v1 != 0) {
-        mUnk_474.StartNamedFunction((mUnk_45c.func_02021700()), &mUnk_69c);
+        mUnk_474.StartNamedFunction((mUnk_45c.GetScriptBlock()), &mUnk_69c);
         mUnk_20 = mUnk_20 & ~8;
     }
     v2 = mUnk_20 | 4;
@@ -352,7 +352,7 @@ s32 CTutorialManage::func_02063894(const char *a1) {
 void CTutorialManage::func_0206394c(const char *a1) {
     mUnk_474.func_02065940(mUnk_498, 0x80);
     mUnk_474.Reset();
-    mUnk_474.RunNamedFunction(mUnk_45c.func_02021700(), a1, 0);
+    mUnk_474.RunNamedFunction(mUnk_45c.GetScriptBlock(), a1, 0);
 }
 
 CTutorialObject *CTutorialManage::func_020639a4(s32 a1) {

@@ -399,9 +399,9 @@ void CCommuWaitingRoomContext::func_v9(Unk0203f4a8 *param_1) {
             }
         }
     }
-    data_020b617c.func_02021cd4(0x1b5);
-    data_020b617c.func_02021cd4(0x1cd);
-    data_020b617c.func_02021ce4();
+    gSoundManager.LoadGroupTwin(0x1b5);
+    gSoundManager.LoadGroupTwin(0x1cd);
+    gSoundManager.func_02021ce4();
 }
 
 void CCommuWaitingRoomContext::func_v40(s32 a1, s32 a2) {

@@ -111,7 +111,7 @@ s32 func_ov002_02105590(Unkov002_02105590 *a0, CFieldContext *a1, Unk020031ac *a
             }
         }
     }
-    v7 = a1->mUnk_1fb8.func_02021700();
+    v7 = a1->mUnk_1fb8.GetScriptBlock();
     if (v7) {
         v8 = a0->mUnk_14;
         switch (v8) {

@@ -185,23 +185,23 @@ s32 func_ov003_0210229c(s32 *a0) {
 }
 
 s32 func_ov003_021022d4(UnkS32x7 *a0) {
-    data_020b61b0.func_020224f0(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    gScreenFaders.StartFadeIn(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
 s32 func_ov003_021022f0(UnkS32x7 *a0) {
-    data_020b61b0.func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    gScreenFaders.StartFadeOut(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
 s32 func_ov003_0210230c(s32 *a0) {
-    class UnkStruct_020b61b0 *v1;
+    class ScreenFaders *v1;
 
-    v1 = &data_020b61b0;
+    v1 = &gScreenFaders;
     if (!v1) {
         return 0;
     }
-    return v1->func_02022664(*a0);
+    return v1->IsFading(*a0);
 }
 
 s32 func_ov003_02102334(UnkS32x7 *a0) {

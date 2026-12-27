@@ -1265,23 +1265,23 @@ s32 func_ov002_0211a268(void) {
 }
 
 s32 func_ov002_0211a294(struct Unkov002_02119644 *a0) {
-    data_020b61b0.func_02022538(a0->mUnk_00, a0->mUnk_08, a0->mUnk_04);
+    gScreenFaders.StartFadeOut(a0->mUnk_00, a0->mUnk_08, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_0211a2b4(struct Unkov002_02119644 *a0) {
-    data_020b61b0.func_020224f0(a0->mUnk_00, a0->mUnk_08, a0->mUnk_04);
+    gScreenFaders.StartFadeIn(a0->mUnk_00, a0->mUnk_08, a0->mUnk_04);
     return 0;
 }
 
 s32 func_ov002_0211a2d4(s32 *a0) {
-    class UnkStruct_020b61b0 *v1;
+    class ScreenFaders *v1;
 
-    v1 = &data_020b61b0;
+    v1 = &gScreenFaders;
     if (!v1) {
         return 0;
     }
-    return v1->func_02022664(*a0);
+    return v1->IsFading(*a0);
 }
 
 s32 func_ov002_0211a2fc(struct UnkS32x4 *a0) {
@@ -1686,13 +1686,13 @@ s32 func_ov002_0211ab24(void) {
             v4->SetPosition(v5->GetPosition());
         }
         v2->mUnk_828 = 0;
-        data_020b617c.func_02021bb4();
-        if (data_020b617c.func_02021af8() != 0) {
-            data_020b617c.func_02021a8c();
-            data_020b617c.func_02021ac8(0);
+        gSoundManager.func_02021bb4();
+        if (gSoundManager.HasStoredSeq() != 0) {
+            gSoundManager.LoadStoredSeqGroup();
+            gSoundManager.StartStoredSeq(0);
         } else {
-            data_020b617c.func_020218b4();
-            data_020b617c.func_02021900(0);
+            gSoundManager.RestoreMapSeqGroup();
+            gSoundManager.StartMapSeq(0);
         }
         v1->func_v11(-1)->func_ov002_020f7724(0x1cc, 0x18);
         v1->mUnk_b0.func_ov002_020d3bc8();
@@ -1734,7 +1734,7 @@ s32 func_ov002_0211ad20(void) {
         }
         v2->mDrawImp.ClearAfterimages();
         v2->mDrawImp.ClearOutline();
-        if (data_020b61b0.func_02022580(0) == 1 && !func_ov002_0211ad20_inline(*&gBinaryFileLoadManage)) {
+        if (gScreenFaders.IsFadedOut(0) == 1 && !func_ov002_0211ad20_inline(*&gBinaryFileLoadManage)) {
             v6 = gBinaryFileLoadManage;
             v7 = v6->mIsAsync;
             v6->SetAsync(0, "BinaryFileLoadManage.h", 0x18a, "");
@@ -1752,13 +1752,13 @@ s32 func_ov002_0211ad20(void) {
             data_ov002_0212cfa0 = 1;
         }
         v2->mUnk_828 = 0;
-        data_020b617c.func_02021bb4();
-        if (data_020b617c.func_02021af8() != 0) {
-            data_020b617c.func_02021a8c();
-            data_020b617c.func_02021ac8(0);
+        gSoundManager.func_02021bb4();
+        if (gSoundManager.HasStoredSeq() != 0) {
+            gSoundManager.LoadStoredSeqGroup();
+            gSoundManager.StartStoredSeq(0);
         } else {
-            data_020b617c.func_020218b4();
-            data_020b617c.func_02021900(0);
+            gSoundManager.RestoreMapSeqGroup();
+            gSoundManager.StartMapSeq(0);
         }
         v1->func_v11(-1)->func_ov002_020f7724(0x1cc, 0x18);
         v1->mUnk_b0.func_ov002_020d3bc8();

@@ -333,9 +333,9 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 mUnk_04 = 5;
                 return;
             }
-            data_020b617c.func_02021d6c(0x152);
-            data_020b61b0.func_020224f0(0, 30, 0);
-            data_020b61b0.func_020224f0(1, 30, 0);
+            gSoundManager.LoadGroup(0x152);
+            gScreenFaders.StartFadeIn(0, 30, 0);
+            gScreenFaders.StartFadeIn(1, 30, 0);
             mUnk_04 = 6;
             return;
         }
@@ -343,13 +343,13 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (func_ov002_020e71a8_inline() != TRUE) {
                 return;
             }
-            data_020b617c.func_02021d6c(0x152);
-            data_020b61b0.func_020224f0(0, 30, 0);
-            data_020b61b0.func_020224f0(1, 30, 0);
+            gSoundManager.LoadGroup(0x152);
+            gScreenFaders.StartFadeIn(0, 30, 0);
+            gScreenFaders.StartFadeIn(1, 30, 0);
             mUnk_04 = 6;
             return;
         case 6:
-            if (data_020b61b0.func_02022664(0)) {
+            if (gScreenFaders.IsFading(0)) {
                 return;
             }
             a->func_v11(-1)->mHeightMotion.mBaseHeight = 0;
@@ -368,7 +368,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                     return;
             }
         case 7:
-            data_020b617c.func_0202208c(0x77);
+            gSoundManager.StartSeqArc(0x77);
             data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
             data_020b6468.func_020260d0(0x7e, 0x802, 0);
             mUnk_04 = 8;
@@ -390,7 +390,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             }
             a->func_v11(-1)->func_v5(1, 0);
             data_020b6468.func_020266dc(0x7e, 0);
-            data_020b617c.func_020220ac(0x77, 30);
+            gSoundManager.StopSeqArc(0x77, 30);
             mUnk_60->func_ov002_020f6cf8();
             mUnk_08 = 0;
             mUnk_04 = 10;
@@ -413,7 +413,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             e.mUnk_00 = e.mUnk_00 - f.mUnk_00 >= 0 ? f.mUnk_00 - 0xc0000 : f.mUnk_00 + 0xc0000;
             mUnk_60->StartMoveBySpeed(&e, 0x4000);
             mUnk_60->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
-            data_020b617c.func_020220cc(d->mUnk_2e, 0x40);
+            gSoundManager.StartStreamTwin(d->mUnk_2e, 0x40);
             mUnk_04 = 12;
             return;
         }
@@ -432,7 +432,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             mUnk_04 = 30;
             return;
         case 14:
-            data_020b617c.func_0202208c(0x77);
+            gSoundManager.StartSeqArc(0x77);
             data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
             data_020b6468.func_020260d0(0x7e, 0x802, 0);
             mUnk_04 = 15;
@@ -459,7 +459,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             }
             a->func_v11(-1)->func_v5(1, 0);
             data_020b6468.func_020266dc(0x7e, 0);
-            data_020b617c.func_020220ac(0x77, 30);
+            gSoundManager.StopSeqArc(0x77, 30);
             mUnk_58->func_ov002_020f6cf8();
             mUnk_60->func_ov002_020f6cf8();
             mUnk_08 = 0;
@@ -482,8 +482,8 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
                 return;
             }
             b->CloseMessageWindow();
-            data_020b617c.func_020220cc(d->mUnk_2e, 0x40);
-            data_020b617c.func_0202208c(0x77);
+            gSoundManager.StartStreamTwin(d->mUnk_2e, 0x40);
+            gSoundManager.StartSeqArc(0x77);
             data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
             data_020b6468.func_020260d0(0x7e, 0x802, 0);
             mUnk_08 = 0;
@@ -503,7 +503,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
         case 20:
             if (mUnk_08++ > 30) {
                 data_020b6468.func_020266dc(0x7e, 0);
-                data_020b617c.func_020220ac(0x77, 30);
+                gSoundManager.StopSeqArc(0x77, 30);
                 mUnk_08 = 0;
                 mUnk_04 = 21;
             }
@@ -516,7 +516,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             mUnk_04 = 30;
             return;
         case 22:
-            data_020b617c.func_0202208c(0x77);
+            gSoundManager.StartSeqArc(0x77);
             data_020b6468.func_02028cec(0x7e, mUnk_68.mUnk_00 >> 12, mUnk_68.mUnk_04 >> 12, 0);
             data_020b6468.func_020260d0(0x7e, 0x802, 0);
             mUnk_04 = 24;
@@ -543,7 +543,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             }
             a->func_v11(-1)->func_v5(1, 0);
             data_020b6468.func_020266dc(0x7e, 0);
-            data_020b617c.func_020220ac(0x77, 30);
+            gSoundManager.StopSeqArc(0x77, 30);
             mUnk_58->func_ov002_020f6cf8();
             mUnk_60->func_ov002_020f6cf8();
             mUnk_08 = 0;
@@ -567,7 +567,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             e.mUnk_00 = e.mUnk_00 - f.mUnk_00 >= 0 ? f.mUnk_00 - 0xc0000 : f.mUnk_00 + 0xc0000;
             mUnk_60->StartMoveBySpeed(&e, 0x4000);
             mUnk_60->mHeightMotion.StartAccelerated(0, -0x1000, 0, -0x199);
-            data_020b617c.func_020220cc(d->mUnk_2e, 0x40);
+            gSoundManager.StartStreamTwin(d->mUnk_2e, 0x40);
             mUnk_04 = 28;
             return;
         }

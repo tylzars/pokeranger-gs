@@ -199,15 +199,15 @@ void Unkov028_020d7844::func_ov028_020d78c4() {
 
 void Unkov028_020d7844::func_ov028_020d78e0(s8 *a1) {
     mUnk_30.Reset();
-    mUnk_30.StartNamedFunction(mUnk_00.func_02021700(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
 }
 
 void Unkov028_020d7844::func_ov028_020d7910(s8 *a1) {
-    mUnk_30.RunNamedFunction(mUnk_00.func_02021700(), a1, 0);
+    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), a1, 0);
 }
 
 void Unkov028_020d7844::func_ov028_020d7938(s8 *a1) {
-    mUnk_30.StartNamedFunction(mUnk_00.func_02021700(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
 }
 
 s32 Unkov028_020d7844::func_ov028_020d795c() {

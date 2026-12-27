@@ -142,8 +142,8 @@ void CCommuField::InitGraphics() {
     v2 = (reg_GX_DISPCNT & 0x1f00) >> 8;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (v2 | 8) << 8;
     gDisplaySystem.EnableDisplays();
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
 }
 
 void CCommuField::ReleaseResource() {
@@ -160,7 +160,7 @@ void CCommuField::ReleaseResource() {
     v2->func_v3();
     mUnk_14 = 0;
     func_0206515c();
-    data_020b617c.func_02021c30(0x14);
+    gSoundManager.StopSeq(0x14);
     gMessageWindow.ReleaseMessageWindow();
     func_ov002_020d3fac();
     gGameSystem.mFlags.mUpdatesInput = 1;
@@ -223,12 +223,12 @@ void CCommuField::LoadResource() {
     InitData(&b, 1);
 
     struct Unk0204b8b8 *r = data_020bcf34.func_0204b8b8(data_020b874c.mUnk_20);
-    data_020b617c.func_02021968(r->mUnk_00);
-    data_020b617c.func_02021b1c(r->mUnk_02, 0);
+    gSoundManager.LoadSeqGroupTwin(r->mUnk_00);
+    gSoundManager.StartSeq(r->mUnk_02, 0);
     mUnk_1c = mUnk_14->func_v11(-1);
-    data_020b61b0.func_020224f0(0, 30, 1);
-    data_020b61b0.func_020224f0(1, 30, 1);
-    func_020226a8();
+    gScreenFaders.StartFadeIn(0, 30, 1);
+    gScreenFaders.StartFadeIn(1, 30, 1);
+    DisableScreenFaders();
     mUnk_20->mUnk_20 = 1;
 }
 
@@ -256,7 +256,7 @@ s32 CCommuField::func_v2() {
         data_020b874c.mUnk_1194 = 2;
     }
     gMessageWindow.Update();
-    func_02022694();
+    EnableScreenFaders();
     return func_ov002_020d337c(mUnk_14, mUnk_20);
 }
 

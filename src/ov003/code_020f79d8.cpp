@@ -162,7 +162,7 @@ static inline BOOL func_ov003_020f7ca8_inline(Unkov003_020f7ae0 *a0) {
 struct ScriptBlock *CCapturePokemonScriptManage::func_ov003_020f7ca8(s32 a1) {
     for (s32 i = 0; i < 1; i++) {
         if (mUnk_04[i].mUnk_00 != 0 && func_ov003_020f7ca8_inline(&mUnk_04[i]) && a1 == mUnk_04[i].mUnk_04.mUnk_10) {
-            return mUnk_04[i].mUnk_04.func_02021700();
+            return mUnk_04[i].mUnk_04.GetScriptBlock();
         }
     }
     return NULL;

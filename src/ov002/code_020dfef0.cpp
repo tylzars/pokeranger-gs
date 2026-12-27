@@ -53,7 +53,7 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
     mUnk_6e = 0;
     switch (v3) {
         case 0:
-            data_020b617c.func_02021d3c(0xe7);
+            gSoundManager.func_02021d3c(0xe7);
             mUnk_58 = 0x761;
             v6 = data_020bd32c.func_0205c3a4_inline2() != 0 ? 0x6ae : 0x6a3;
             mUnk_5c = v6;
@@ -65,7 +65,7 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
             v7 = data_020bd37c.func_0205f25c(0xb5);
             break;
         case 1:
-            data_020b617c.func_02021d3c(0xe6);
+            gSoundManager.func_02021d3c(0xe6);
             mUnk_58 = 0x766;
             v8 = data_020bd32c.func_0205c3a4_inline2() != 0 ? 0x6af : 0x6a4;
             mUnk_5c = v8;
@@ -76,7 +76,7 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
             v7 = data_020bd37c.func_0205f25c(0xba);
             break;
         case 2:
-            data_020b617c.func_02021d3c(0xe8);
+            gSoundManager.func_02021d3c(0xe8);
             mUnk_58 = 0x767;
             v9 = data_020bd32c.func_0205c3a4_inline2() != 0 ? 0x6b0 : 0x6a5;
             mUnk_5c = v9;
@@ -132,8 +132,8 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
     v1 = mUnk_68;
     switch (v1) {
         case 0:
-            data_020b617c.func_02021b98();
-            data_020b617c.func_02021bd0(0);
+            gSoundManager.func_02021b98();
+            gSoundManager.func_02021bd0(0);
             param_1->func_v11(-1)->mHeightMotion.mBaseHeight = 0x80000;
             param_1->func_v11(-1)->SetFacingAngle(0x4000);
             v2 = param_1->func_v11(-1);
@@ -191,7 +191,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             mUnk_68 = 7;
             break;
         case 7:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 v14 = mUnk_0c[1];
                 v14->Enable();
                 v15 = mUnk_0c[1];
@@ -199,7 +199,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
                 mUnk_68 = 8;
                 v16 = mUnk_6a;
                 if (v16 >= 0) {
-                    data_020b617c.func_0202208c(v16);
+                    gSoundManager.StartSeqArc(v16);
                 }
             }
             break;
@@ -217,7 +217,7 @@ void CFieldRidePokemonState::Proc(CFieldContext *param_1, s32 a2) {
             if (v19 != 0) {
                 v18->Disable();
                 mUnk_69 = 0x14;
-                data_020b617c.func_020220cc(mUnk_6c, 0x40);
+                gSoundManager.StartStreamTwin(mUnk_6c, 0x40);
                 mUnk_68 = 0xa;
             }
             break;

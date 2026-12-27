@@ -48,7 +48,7 @@ void CSaveBetweenChaptersScene::LoadResource() {
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
-    data_020b617c.func_02021c8c();
+    gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
     data_020bd32c.func_0205e43c(0, 0);
     struct BgFiles b0;
@@ -79,10 +79,10 @@ void CSaveBetweenChaptersScene::LoadResource() {
         v4 |= 0x80;
     }
     func_020227d8()->func_020228ec(v4);
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 0, 1);
-    data_020b61b0.func_020224f0(1, 0, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 0, 1);
+    gScreenFaders.StartFadeIn(1, 0, 1);
     mUnk_10 = 0;
     if (v1 == 0x2a && data_020bd32c.func_0205c418(0) == 0) {
         mUnk_14 = 0x25;
@@ -133,13 +133,13 @@ s32 CSaveBetweenChaptersScene::func_v2() {
     switch (v1) {
         case 0:
             if (func_020227d8()->func_02022800() == 0) {
-                data_020b61b0.func_02022538(0, 0x1e, 1);
-                data_020b61b0.func_02022538(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mUnk_10 = 1;
             }
             break;
         case 1:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 return mUnk_14;
             }
             break;

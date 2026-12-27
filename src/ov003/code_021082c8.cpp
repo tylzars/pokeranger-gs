@@ -209,7 +209,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
         case 0:
             if (func_ov003_02108580() == 1) {
                 mUnk_08 |= 6;
-                data_020b617c.func_0202208c(1);
+                gSoundManager.StartSeqArc(1);
                 mUnk_968 = 0;
                 mUnk_04 = 1;
             }
@@ -236,7 +236,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
                     break;
             }
             if (mUnk_fc != b) {
-                data_020b617c.func_0202208c(0x1c);
+                gSoundManager.StartSeqArc(0x1c);
             }
             p1->mUnk_23b4 = mUnk_10[mUnk_fc].mUnk_00;
             break;
@@ -244,7 +244,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
             mUnk_978--;
             if (mUnk_978 <= 0) {
                 p1->mUnk_cfc.func_ov003_02101e2c(0x18, 0, 10, 0x10000);
-                data_020b617c.func_0202208c(3);
+                gSoundManager.StartSeqArc(3);
                 mUnk_968 = 0;
                 mUnk_04 = 6;
             }
@@ -282,7 +282,7 @@ void CSkyMenuState::Proc(CSkyContext *a1, s32 a2) {
                 a->CloseMessageWindow();
                 if (a->GetChoice() == MESSAGE_CHOICE_LEFT) {
                     data_020bd518 = mUnk_10[mUnk_fc].mUnk_08;
-                    data_020b617c.func_0202208c(0x1c8);
+                    gSoundManager.StartSeqArc(0x1c8);
                     p1->mUnk_e50 = 0x1a;
                     p1->mUnk_1fd0.func_ov003_0210576c("descent");
                     mUnk_04 = 4;
@@ -469,7 +469,7 @@ s32 CSkyMenuState::func_ov003_02109000() {
     }
     mUnk_358.mUnk_04 = (mUnk_fc << 0x10) + 0xf000;
     if (a != 0) {
-        data_020b617c.func_0202208c(4);
+        gSoundManager.StartSeqArc(4);
     }
     return a;
 }

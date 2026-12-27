@@ -46,7 +46,7 @@ void CCommuFieldMapJumpState::func_v0(CFieldContext *a1) {
 }
 
 void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
-    UnkStruct_020b61b0 *v0 = &data_020b61b0;
+    ScreenFaders *v0 = &gScreenFaders;
     CCommuPlayer *v1;
     CCommuDataManager *v2;
     s32 v4;
@@ -60,12 +60,12 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
     v4 = v2->func_v29();
     switch (mUnk_10) {
         case 0:
-            v0->func_02022538(0, 0xf, 1);
-            v0->func_02022538(1, 0xf, 1);
+            v0->StartFadeOut(0, 0xf, 1);
+            v0->StartFadeOut(1, 0xf, 1);
             mUnk_10 = 1;
             break;
         case 1:
-            if (v0->func_02022664(0) == 0) {
+            if (v0->IsFading(0) == 0) {
                 mUnk_10 = 2;
             }
             break;
@@ -104,7 +104,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             func_ov002_02110f48();
             break;
         case 4:
-            if (v0->func_02022664(0) == 0) {
+            if (v0->IsFading(0) == 0) {
                 mUnk_10 = 5;
             }
             break;
@@ -124,8 +124,8 @@ void CCommuFieldMapJumpState::func_v4(CFieldContext *a1) {
 }
 
 void CCommuFieldMapJumpState::func_ov002_02110f48() {
-    data_020b61b0.func_020224f0(0, 0x10, 1);
-    data_020b61b0.func_020224f0(1, 0x10, 1);
+    gScreenFaders.StartFadeIn(0, 0x10, 1);
+    gScreenFaders.StartFadeIn(1, 0x10, 1);
     mUnk_10 = 4;
 }
 

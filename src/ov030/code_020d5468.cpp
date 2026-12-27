@@ -40,11 +40,11 @@ void CSignRegisterScene::LoadResource() {
 }
 
 void CSignRegisterScene::func_v15() {
-    data_020b617c.func_02021c8c();
-    data_020b617c.func_02021d6c(0x1fc);
-    data_020b617c.func_02021d6c(0x1fb);
-    data_020b617c.func_02021968(0x2f);
-    data_020b617c.func_02021b1c(0x2e, 0);
+    gSoundManager.func_02021c8c();
+    gSoundManager.LoadGroup(0x1fc);
+    gSoundManager.LoadGroup(0x1fb);
+    gSoundManager.LoadSeqGroupTwin(0x2f);
+    gSoundManager.StartSeq(0x2e, 0);
     mUnk_14->func_ov030_020d05e0();
     mUnk_14->mUnk_64 = mPrevSceneId;
     mUnk_10->func_v0(mUnk_14);

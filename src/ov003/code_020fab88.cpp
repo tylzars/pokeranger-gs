@@ -56,11 +56,11 @@ CCaptureWinState::CCaptureWinState() {}
 void CCaptureWinState::Init(CCaptureContext *param_1) {
     CCaptureWinState *a0 = this;
     if (!param_1->func_ov003_020d40cc()) {
-        data_020b617c.func_02021e1c();
-        data_020b617c.func_02021d6c(0x137);
+        gSoundManager.func_02021e1c();
+        gSoundManager.LoadGroup(0x137);
     }
-    data_020b617c.func_020219b4(0x57);
-    data_020b617c.func_02021b1c(0x56, 0);
+    gSoundManager.LoadSeqGroup(0x57);
+    gSoundManager.StartSeq(0x56, 0);
     param_1->func_v4();
     data_ov003_0211e22c->func_ov003_020f3e28();
     param_1->mUnk_2b = 4;
@@ -92,7 +92,7 @@ s32 CCaptureWinState::func_ov003_020fac58(CCaptureContext *a1, s32 a2, CCaptureC
             v2->func_ov003_020d5860(data_ov003_0211e22c->mUnk_1c);
         }
         if (mUnk_08 == 0x78) {
-            data_020b617c.func_020219b4(0x57);
+            gSoundManager.LoadSeqGroup(0x57);
         }
     }
     return 0;

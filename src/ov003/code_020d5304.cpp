@@ -119,7 +119,7 @@ void UnkStruct_020d5304::func_ov003_020d56f4(s32 a1) {
                 return;
             }
             mUnk_980 = 2;
-            data_020b617c.func_0202208c(0x5c);
+            gSoundManager.StartSeqArc(0x5c);
             break;
     }
 }
@@ -274,32 +274,32 @@ void CCaptureUpper::func_ov003_020d5c00(s32 a1) {
     if (mUnk_10 == 2) {
         return;
     }
-    UnkStruct_020b61b0 *v3 = &data_020b61b0;
+    ScreenFaders *v3 = &gScreenFaders;
     mUnk_10 = 1;
-    if (((v3))->func_02022580(1) != 0) {
+    if (((v3))->IsFadedOut(1) != 0) {
         return;
     }
-    (v3)->func_02022538(1, 0xf, 1);
+    (v3)->StartFadeOut(1, 0xf, 1);
 }
 
 void CCaptureUpper::func_ov003_020d5c54(s32 a1) {
-    struct UnkStruct_020b61b0 *v1;
+    struct ScreenFaders *v1;
 
     mUnk_08 = a1;
     if (mUnk_10 == 2) {
         return;
     }
-    v1 = &data_020b61b0;
+    v1 = &gScreenFaders;
     mUnk_10 = 1;
-    if (((v1))->func_02022580(1) != 0) {
+    if (((v1))->IsFadedOut(1) != 0) {
         return;
     }
-    (v1)->func_02022538(1, 0xf, 1);
+    (v1)->StartFadeOut(1, 0xf, 1);
 }
 
 void CCaptureUpper::func_ov003_020d5ca0() {
     s32 v1;
-    class UnkStruct_020b61b0 *v2;
+    class ScreenFaders *v2;
     s32 v3;
     CUpperScreenBase *v4;
     CUpperScreenBase *v5;
@@ -310,10 +310,10 @@ void CCaptureUpper::func_ov003_020d5ca0() {
     CUpperScreenBase *v10;
 
     v1 = mUnk_10;
-    v2 = &data_020b61b0;
+    v2 = &gScreenFaders;
     switch (v1) {
         case 1:
-            if (v2->func_02022664(1) != 0) {
+            if (v2->IsFading(1) != 0) {
                 return;
             }
             v3 = mUnk_08;
@@ -361,10 +361,10 @@ void CCaptureUpper::func_ov003_020d5ca0() {
             v10 = mUnk_0c;
             v10->func_v2();
             mUnk_10 = 4;
-            v2->func_020224f0(1, 0xf, 1);
+            v2->StartFadeIn(1, 0xf, 1);
             return;
         case 4:
-            if (v2->func_02022664(1) == 0) {
+            if (v2->IsFading(1) == 0) {
                 mUnk_10 = 0;
             }
             return;

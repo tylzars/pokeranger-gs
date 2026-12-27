@@ -765,7 +765,7 @@ static inline struct Unkov002_020d3fe4E *func_ov002_02103b98_inline(CFieldContex
 void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5) {
     s32 step = a2->mUnk_21bc;
     Unk020031ac d;
-    UnkStruct_020b617c *player = &data_020b617c;
+    SoundManager *player = &gSoundManager;
 
     if (mUnk_68 != 0 && mUnk_08->mUnk_7f8 >= data_ov002_021244c8->mUnk_08 && mUnk_08->mUnk_7f4 != 0 &&
         (mUnk_08->mUnk_870 == 0 || mUnk_08->mUnk_870 == 4)) {
@@ -853,7 +853,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020
                     mUnk_78.mUnk_00 = p->mUnk_00;
                     mUnk_78.mUnk_04 = p->mUnk_04;
                 }
-                player->func_0202208c(sound);
+                player->StartSeqArc(sound);
             }
             mUnk_08->mDrawImp.StartAfterimages(6, 4, 0x7de1, 0);
             mUnk_08->mUnk_7f8 = 0x4800;
@@ -876,7 +876,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020
                     mUnk_08->SetPosition(&mUnk_78);
                     mUnk_74 = 0;
                 }
-                player->func_0202208c(0x10);
+                player->StartSeqArc(0x10);
             } else {
                 mUnk_08->mHeightMotion.mBaseHeight = h;
                 d = *mUnk_08->GetPosition();
@@ -914,7 +914,7 @@ void CFieldPlayerControl::func_ov002_02102f0c(BOOL a1, CFieldContext *a2, Unk020
 }
 
 void CFieldPlayerControl::func_ov002_021036ac(BOOL a1, CFieldContext *a2, Unk020031ac *a3, s32 a4, s32 a5) {
-    UnkStruct_020b617c *snd = &data_020b617c;
+    SoundManager *snd = &gSoundManager;
     s32 step = a2->mUnk_21bc;
     Unk020031ac d;
 
@@ -949,7 +949,7 @@ void CFieldPlayerControl::func_ov002_021036ac(BOOL a1, CFieldContext *a2, Unk020
             mUnk_08->mUnk_874 = 0;
             mUnk_08->mUnk_878 = 0x19;
             mUnk_08->mUnk_840 = 1;
-            snd->func_0202208c(0xa);
+            snd->StartSeqArc(0xa);
         case 2:
             if (!func_ov002_02102f0c_inline(mUnk_08)) {
                 d.mUnk_00 = mUnk_54.mUnk_00;
@@ -1092,7 +1092,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020
                     mUnk_78.mUnk_04 = p->mUnk_04;
                 }
             }
-            data_020b617c.func_0202208c(0x14);
+            gSoundManager.StartSeqArc(0x14);
             mUnk_08->mDrawImp.StartAfterimages(6, 4, 0x31e0, 0);
             mUnk_08->mUnk_7f8 = 0x4000;
         case 3: {
@@ -1110,7 +1110,7 @@ void CFieldPlayerControl::func_ov002_02103b98(BOOL a1, CFieldContext *a2, Unk020
                     mUnk_74 = 0;
                 }
                 mUnk_08->mAlpha = 0x1f;
-                data_020b617c.func_0202208c(0x15);
+                gSoundManager.StartSeqArc(0x15);
             } else {
                 mUnk_08->mHeightMotion.mBaseHeight = h;
                 d = *mUnk_08->GetPosition();
@@ -1357,7 +1357,7 @@ void CFieldPlayerControl::func_ov002_0210496c(CFieldContext *a) {
             mUnk_08->mUnk_834.mUnk_04 = mUnk_08->mUnk_868;
             mUnk_08->mUnk_854 = 1;
             mUnk_08->func_v5(0x100, 0);
-            data_020b617c.func_0202208c(8);
+            gSoundManager.StartSeqArc(8);
             return;
         case 1: {
             b->mHeightMotion.mBaseHeight = func_ov002_0210496c_inline(b->mHeightMotion) - c * b->mUnk_834.mUnk_04;
@@ -1419,16 +1419,16 @@ void CFieldPlayerControl::func_ov002_02104cdc(CFieldContext *a1) {
             if (mUnk_08->mAnimPlayer.mNewPointMask & 2) {
                 switch (mUnk_08->mUnk_83c) {
                     case 0:
-                        data_020b617c.func_020220cc(0xf3, 0x40);
+                        gSoundManager.StartStreamTwin(0xf3, 0x40);
                         break;
                     case 1:
-                        data_020b617c.func_020220cc(0xf4, 0x40);
+                        gSoundManager.StartStreamTwin(0xf4, 0x40);
                         break;
                     case 2:
-                        data_020b617c.func_020220cc(0xf5, 0x40);
+                        gSoundManager.StartStreamTwin(0xf5, 0x40);
                         break;
                     case 3:
-                        data_020b617c.func_020220cc(0x17c, 0x40);
+                        gSoundManager.StartStreamTwin(0x17c, 0x40);
                         break;
                 }
                 UnkStruct_02023088 v2 __attribute__((aligned(4)));

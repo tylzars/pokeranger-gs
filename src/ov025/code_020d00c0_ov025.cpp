@@ -84,13 +84,13 @@ void CDoubleScreenScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "DoubleScreenScene.cpp", 0x81, __FUNCTION__);
     mUnk_14 = &data_ov025_020d2b10;
     func_ov025_020d0310();
-    data_020b61b0.func_020224f0(0, 0x1e, 0);
-    data_020b61b0.func_020224f0(1, 0x1e, 0);
+    gScreenFaders.StartFadeIn(0, 0x1e, 0);
+    gScreenFaders.StartFadeIn(1, 0x1e, 0);
 }
 
 void CDoubleScreenScene::func_ov025_020d0310() {
     SetSyscallPage(0xc, data_ov025_020d28a8);
-    data_020b617c.func_02021c8c();
+    gSoundManager.func_02021c8c();
     mUnk_14->func_ov025_020d0588();
     mUnk_14->func_ov025_020d05e4();
 }

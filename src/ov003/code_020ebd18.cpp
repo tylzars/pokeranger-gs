@@ -202,7 +202,7 @@ void Unkov003_020eb7c4::func_ov003_020ec010(s32 a1, s32 a2) {
 void Unkov003_020eb7c4::func_ov003_020ec0c0() {
     mUnk_eda = 0x1e;
     mUnk_ec0->mHeightMotion.mBaseHeight = 0x100000;
-    data_020b617c.func_0202208c(0x124);
+    gSoundManager.StartSeqArc(0x124);
 }
 
 void Unkov003_020eb7c4::func_ov003_020ec0f0(s32 a1) {

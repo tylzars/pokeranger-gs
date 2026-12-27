@@ -69,19 +69,19 @@ CSkyNormalState::CSkyNormalState() {}
 void CSkyNormalState::func_v0(CStaffrollContext *param_1) {
     CSkyNormalState *a0 = this;
     CStaffrollContext *a1 = param_1;
-    class UnkStruct_020b617c *v1;
+    class SoundManager *v1;
 
     a0->mUnk_08.func_ov003_0210e2d0(a1);
     a1->mUnk_128c.func_ov003_02114a94();
     data_ov003_02126550.func_ov003_0211671c();
-    v1 = &data_020b617c;
-    if (a1->mUnk_18.mUnk_2ac > 0 && v1->func_02021c7c(0x1b) == 0) {
-        v1->func_020219e4(0x1c);
-        v1->func_02021b1c(0x1b, 0);
+    v1 = &gSoundManager;
+    if (a1->mUnk_18.mUnk_2ac > 0 && v1->IsSeqPlaying(0x1b) == 0) {
+        v1->LoadSeqGroupOtherTwin(0x1c);
+        v1->StartSeq(0x1b, 0);
     }
     if ((a1->mUnk_e48 & 0x200) == 0) {
         v1->func_02021c8c();
-        v1->func_02021d6c(0x1a9);
+        v1->LoadGroup(0x1a9);
         v1->func_02021e8c();
     }
     a1->mUnk_e48 = a1->mUnk_e48 & ~0x200;

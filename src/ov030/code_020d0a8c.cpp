@@ -187,18 +187,18 @@ void CSignMemoListState::func_v0(CSignMemoContext *a1) {
 }
 
 void CSignMemoListState::func_v1(CSignMemoContext *a1, s32 a2) {
-    UnkStruct_020b61b0 *v1 = &data_020b61b0;
+    ScreenFaders *v1 = &gScreenFaders;
     s32 v3;
     u32 v4;
 
     switch (mUnk_04) {
         case 0:
-            v1->func_020224f0(0, 0x1e, 1);
-            v1->func_020224f0(1, 0x1e, 1);
+            v1->StartFadeIn(0, 0x1e, 1);
+            v1->StartFadeIn(1, 0x1e, 1);
             mUnk_04 = 1;
             break;
         case 1:
-            if (v1->func_02022664(0) == 0) {
+            if (v1->IsFading(0) == 0) {
                 mUnk_0c = 0;
                 mUnk_04 = 2;
             }
@@ -207,18 +207,18 @@ void CSignMemoListState::func_v1(CSignMemoContext *a1, s32 a2) {
             v3 = func_ov030_020d226c(a1);
             if (v3 < 0) {
                 mUnk_1adb0[3].mUnk_04.SetAnimation(1, 0x1000, 0);
-                data_020b617c.func_0202208c(0xe7);
+                gSoundManager.StartSeqArc(0xe7);
                 s32 v5 = (a1->mUnk_58 & 8) != 0;
                 if (v5 == 1) {
-                    v1->func_02022538(0, 0x1e, 1);
-                    v1->func_02022538(1, 0x1e, 1);
+                    v1->StartFadeOut(0, 0x1e, 1);
+                    v1->StartFadeOut(1, 0x1e, 1);
                 } else {
-                    v1->func_02022538(0, 0x1e, 2);
-                    v1->func_02022538(1, 0x1e, 2);
+                    v1->StartFadeOut(0, 0x1e, 2);
+                    v1->StartFadeOut(1, 0x1e, 2);
                 }
                 mUnk_04 = 4;
             } else if (v3 > 0) {
-                data_020b617c.func_0202208c(0xe6);
+                gSoundManager.StartSeqArc(0xe6);
                 mUnk_1ad0c.ClearBox(0, 0);
                 class MessageFiles *v7 = &gMessageFiles;
                 if (mUnk_1b1f0 < mUnk_1b1ec) {
@@ -228,13 +228,13 @@ void CSignMemoListState::func_v1(CSignMemoContext *a1, s32 a2) {
                 }
                 s32 v8 = 3;
                 func_ov030_020d2ad0(0xb, 0xc, 0x18, 0xa, 0x14, 0xc, v8);
-                v1->func_02022538(0, 0xf, 1);
-                v1->func_02022538(1, 0xf, 1);
+                v1->StartFadeOut(0, 0xf, 1);
+                v1->StartFadeOut(1, 0xf, 1);
                 mUnk_04 = v8;
             }
             break;
         case 3:
-            if (v1->func_02022664(0) == 0) {
+            if (v1->IsFading(0) == 0) {
                 if (mUnk_1b1f0 < mUnk_1b1ec) {
                     a1->mUnk_54 = 2;
                 } else {
@@ -243,7 +243,7 @@ void CSignMemoListState::func_v1(CSignMemoContext *a1, s32 a2) {
             }
             break;
         case 4:
-            if (v1->func_02022664(0) == 0) {
+            if (v1->IsFading(0) == 0) {
                 s32 v6 = (a1->mUnk_58 & 8) != 0;
                 if (v6 == 1) {
                     data_020bd32c.func_0205c4b0(0, 3);
@@ -877,7 +877,7 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
             b8.mUnk_04 = (s32) (((s64) (mUnk_1b1fc << 0x12) << 0xc) / (mUnk_1b200 << 0xc)) + 0x38000;
             mUnk_1adb0[2].mUnk_8c.StartMoveByFrames(&b8, a4);
         }
-        data_020b617c.func_0202208c(0xf2);
+        gSoundManager.StartSeqArc(0xf2);
     }
     v17 = mUnk_1b1f8;
     v18 = mUnk_1b1f4;
@@ -888,7 +888,7 @@ void CSignMemoListState::func_ov030_020d27dc(s32 a1, s32 a2, s32 a3, s32 a4) {
     b0.mUnk_00 = (v18 + (v18 << 1) << 0x10) + 0x17000;
     b0.mUnk_04 = v17 * 0x38000 + 0x27000;
     mUnk_1adb0[4].mUnk_8c.StartMoveByFrames(&b0, a3);
-    data_020b617c.func_0202208c(0xf2);
+    gSoundManager.StartSeqArc(0xf2);
 }
 
 void CSignMemoListState::func_ov030_020d2ad0(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {

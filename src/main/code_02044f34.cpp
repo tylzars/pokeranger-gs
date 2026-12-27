@@ -390,7 +390,7 @@ void CCommuScene::func_02045b08() {
 }
 
 void CCommuScene::func_02045bb4(s32 a1) {
-    class UnkStruct_020b61b0 *v1;
+    class ScreenFaders *v1;
     CCommuDataManager *v2;
     CCommuDataManager *v3;
     CCommuDataManager *v4;
@@ -399,7 +399,7 @@ void CCommuScene::func_02045bb4(s32 a1) {
     s32 v8;
     CCommuDataManager *v10;
 
-    v1 = &data_020b61b0;
+    v1 = &gScreenFaders;
     if (mUnk_894 != 0) {
         data_020b874c.mUnk_04 = 0;
     }
@@ -413,11 +413,11 @@ void CCommuScene::func_02045bb4(s32 a1) {
         v4->func_v11();
         return;
     }
-    func_02022694();
-    if (v1->func_02022664(0) != 0) {
+    EnableScreenFaders();
+    if (v1->IsFading(0) != 0) {
         return;
     }
-    if (v1->func_02022664(1) != 0) {
+    if (v1->IsFading(1) != 0) {
         return;
     }
     if (data_020b874c.mUnk_1178 == 2) {
@@ -456,7 +456,7 @@ void CCommuScene::func_02045d2c(s32 a1) {
     s32 v9;
     s32 v10;
     s32 v11;
-    UnkStruct_020b61b0 *pD = &data_020b61b0;
+    ScreenFaders *pD = &gScreenFaders;
 
     if (mUnk_894 != 0) {
         data_020b874c.mUnk_04 = 0;
@@ -471,11 +471,11 @@ void CCommuScene::func_02045d2c(s32 a1) {
         v3->func_v11();
         return;
     }
-    func_02022694();
-    if (pD->func_02022664(0) != 0) {
+    EnableScreenFaders();
+    if (pD->IsFading(0) != 0) {
         return;
     }
-    if (pD->func_02022664(1) != 0) {
+    if (pD->IsFading(1) != 0) {
         return;
     }
     data_020b874c.mUnk_116f = 0xa;
@@ -645,8 +645,8 @@ s32 CCommuScene::func_020462dc() {
     v1 = data_020b874c.mUnk_1194;
     switch (v1) {
         case 1:
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             func_02045a3c(9);
             return 1;
         case 2:
@@ -655,8 +655,8 @@ s32 CCommuScene::func_020462dc() {
             }
             break;
         case 3:
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             func_02045a3c(0xa);
             return 1;
         case 4:

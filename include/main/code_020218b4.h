@@ -5,66 +5,67 @@
 
 struct Unk01ff8050B;
 struct SoundSystem;
-class UnkStruct_020b61b0;
+class ScreenFaders;
 
+// Fades one screen by its master brightness, -16 to 16.
 class CFaderBase {
 public:
     CFaderBase();
     virtual ~CFaderBase();
-    virtual s32 func_v2() = 0;
-    virtual void func_v3(s32 a1) = 0;
-    void func_020221b4();
-    void func_020221d0(s32 a1);
-    void func_02022204();
-    void func_02022234();
-    void func_02022284(s32 a1, s16 a2, s32 a3);
-    void func_020222e4(s32 a1, s32 a2);
-    void func_02022324(s32 a1, s32 a2);
-    s32 func_020223a4();
+    virtual s32 GetBrightness() = 0;
+    virtual void SetBrightness(s32 a1) = 0;
+    void Reset();
+    void Update(s32 a1);
+    void WriteBrightness();
+    void ComputeBrightness();
+    void StartFade(s32 a1, s16 a2, s32 a3);
+    void StartFadeIn(s32 a1, s32 a2);
+    void StartFadeOut(s32 a1, s32 a2);
+    BOOL IsFadedOut();
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 04 */ BOOL mIsStarted;
+    /* 08 */ s32 mTimer;
+    /* 0c */ s32 mFrameCount;
+    /* 10 */ s32 mMode;
+    /* 14 */ s32 mStartBrightness;
+    /* 18 */ s32 mEndBrightness;
+    /* 1c */ s32 mBrightness;
+    /* 20 */ BOOL mIsPending;
 };
 
 class CFaderMain : public CFaderBase {
 public:
     virtual ~CFaderMain() {}
-    virtual s32 func_v2();
-    virtual void func_v3(s32 a1);
+    virtual s32 GetBrightness();
+    virtual void SetBrightness(s32 a1);
 };
 
 class CFaderSub : public CFaderBase {
 public:
     virtual ~CFaderSub() {}
-    virtual s32 func_v2();
-    virtual void func_v3(s32 a1);
+    virtual s32 GetBrightness();
+    virtual void SetBrightness(s32 a1);
 };
 
-class UnkStruct_020b61b0 {
+class ScreenFaders {
 public:
-    UnkStruct_020b61b0();
-    ~UnkStruct_020b61b0();
-    void func_020224f0(s32 a1, s32 a2, s32 a3);
-    void func_02022538(s32 a1, s32 a2, s32 a3);
-    s32 func_02022580(s32 a1);
-    void func_020225a0(s32 a1);
-    s32 func_02022610(s32 a1);
-    void func_020225d8(s32 a1);
-    s32 func_02022664(s32 a1);
-    void func_02022474();
-    void func_020224ac(s32 a1);
-    void func_02022494();
-    void func_020224d8();
+    ScreenFaders();
+    ~ScreenFaders();
+    void StartFadeIn(s32 a1, s32 a2, s32 a3);
+    void StartFadeOut(s32 a1, s32 a2, s32 a3);
+    BOOL IsFadedOut(s32 a1);
+    void SetMinBrightness(s32 a1);
+    s32 GetBrightness(s32 a1);
+    void SetMaxBrightness(s32 a1);
+    BOOL IsFading(s32 a1);
+    void Init();
+    void Update(s32 a1);
+    void Release();
+    void WriteBrightness();
 
-    /* 00 */ CFaderMain mUnk_00;
-    /* 24 */ CFaderSub mUnk_24;
-    /* 48 */ s32 mUnk_48;
+    /* 00 */ CFaderMain mMainFader;
+    /* 24 */ CFaderSub mSubFader;
+    /* 48 */ BOOL mEnabled;
 };
 
-void func_020221a8(CFaderBase *a0);
+void ResetFader(CFaderBase *fader);

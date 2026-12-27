@@ -104,9 +104,9 @@ void CBossProduceScene::LoadResource() {
     a0->mUnk_24 = data_020bd32c.func_0205c418(1);
     a0->mUnk_28.Init(1, 0);
     if (a0->mUnk_20 >= 0) {
-        data_020b617c.func_02021d7c();
-        data_020b617c.func_02021d6c(0x150);
-        data_020b617c.func_02021d6c(0x151);
+        gSoundManager.func_02021d7c();
+        gSoundManager.LoadGroup(0x150);
+        gSoundManager.LoadGroup(0x151);
         a0->mUnk_28.StartLoadMenu(0, a0->mUnk_20 + 0x1395, 0, 0, 0, 0, 0);
         a0->mUnk_28.StartLoadMenu(1, 0x1365, 0, 0, 0, 1, 0);
         a0->mUnk_14 = -0xc0;
@@ -117,11 +117,11 @@ void CBossProduceScene::LoadResource() {
         sp20.mUnk_0c = 0x1000;
         G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &sp20, 0x80, 0xa0, 0, a0->mUnk_14);
         G2x_SetBGyAffine_(&reg_G2_BG3PA, (const s32 *) &sp20, 0x80, 0xa0, 0, 0x40);
-        data_020b61b0.func_020225a0(0);
-        data_020b61b0.func_020225a0(1);
-        data_020b61b0.func_020224f0(0, 0x1e, 1);
-        data_020b61b0.func_020224f0(1, 0x1e, 1);
-        data_020b617c.func_0202208c(0x75);
+        gScreenFaders.SetMinBrightness(0);
+        gScreenFaders.SetMinBrightness(1);
+        gScreenFaders.StartFadeIn(0, 0x1e, 1);
+        gScreenFaders.StartFadeIn(1, 0x1e, 1);
+        gSoundManager.StartSeqArc(0x75);
         return;
     }
     GX_SetVisiblePlane(0xc);
@@ -135,10 +135,10 @@ void CBossProduceScene::LoadResource() {
     sp10.mUnk_0c = a0->mUnk_1c;
     G2x_SetBGyAffine_(&reg_G2_BG2PA, (const s32 *) &sp10, 0x80, 0x60, 0, 0);
     GX_SetVisiblePlane(0xc);
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 1, 1);
-    data_020b61b0.func_020224f0(1, 1, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 1, 1);
+    gScreenFaders.StartFadeIn(1, 1, 1);
 }
 
 void CBossProduceScene::ReleaseResource() {
@@ -146,7 +146,7 @@ void CBossProduceScene::ReleaseResource() {
 }
 
 s32 CBossProduceScene::func_v2() {
-    UnkStruct_020b617c *v1 = &data_020b617c;
+    SoundManager *v1 = &gSoundManager;
 
     mUnk_28.Update(0x1000);
     if (mUnk_20 >= 0) {
@@ -163,10 +163,10 @@ s32 CBossProduceScene::func_v2() {
                     mUnk_10 = 1;
                     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 0xa, 6, 0x19);
                     GX_SetVisiblePlane(0xe);
-                    data_020b61b0.func_020225d8(0);
-                    data_020b61b0.func_020225d8(1);
-                    data_020b61b0.func_020224f0(0, 0x1e, 2);
-                    data_020b61b0.func_020224f0(1, 0x1e, 2);
+                    gScreenFaders.SetMaxBrightness(0);
+                    gScreenFaders.SetMaxBrightness(1);
+                    gScreenFaders.StartFadeIn(0, 0x1e, 2);
+                    gScreenFaders.StartFadeIn(1, 0x1e, 2);
                     mUnk_18 = 0;
                 }
                 break;
@@ -181,7 +181,7 @@ s32 CBossProduceScene::func_v2() {
                 a[3] = b;
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, a, 0x80, 0xa0, 0, mUnk_14);
                 if (mUnk_18 == 0x14) {
-                    v1->func_0202208c(0x76);
+                    v1->StartSeqArc(0x76);
                 }
                 if (mUnk_18 == 0x1e) {
                     mUnk_10 = 2;
@@ -196,7 +196,7 @@ s32 CBossProduceScene::func_v2() {
                 if (++mUnk_18 == 0x3c) {
                     mUnk_10 = 3;
                     mUnk_18 = 0;
-                    v1->func_020220cc(a.mUnk_00[mUnk_20], 0x40);
+                    v1->StartStreamTwin(a.mUnk_00[mUnk_20], 0x40);
                 }
                 break;
             }
@@ -204,8 +204,8 @@ s32 CBossProduceScene::func_v2() {
                 if (++mUnk_18 == 0x1e) {
                     mUnk_10 = 4;
                     mUnk_18 = 0;
-                    data_020b61b0.func_02022538(0, 0x1e, 1);
-                    data_020b61b0.func_02022538(1, 0x1e, 1);
+                    gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                    gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 }
                 break;
             case 4: {
@@ -223,7 +223,7 @@ s32 CBossProduceScene::func_v2() {
                 break;
             }
             case 5:
-                if (v1->func_020220fc() == 0) {
+                if (v1->IsStreamPlaying() == 0) {
                     return 2;
                 }
                 break;
@@ -268,8 +268,8 @@ s32 CBossProduceScene::func_v2() {
                 a[3] = mUnk_1c;
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, a, 0x80, 0x60, 0, 0);
                 if (mUnk_18 == 30) {
-                    data_020b61b0.func_02022538(0, 5, 1);
-                    data_020b61b0.func_02022538(1, 5, 1);
+                    gScreenFaders.StartFadeOut(0, 5, 1);
+                    gScreenFaders.StartFadeOut(1, 5, 1);
                 }
                 if (mUnk_18 == 35) {
                     if (mUnk_24 < 0) {

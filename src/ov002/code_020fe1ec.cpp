@@ -575,7 +575,7 @@ s32 CFieldWildPokemon::func_ov002_020ff110(s32 a1, s32 a2) {
               (mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
         if (v9 <= v10 << 0xc && AbsValue(v11) < 0x20000) {
             if (v2->func_v34(w.mUnk_00, v8, 0x14, a2, 0x1e, 0x10) != 0) {
-                data_020b617c.func_0202208c(0x1d);
+                gSoundManager.StartSeqArc(0x1d);
                 return 1;
             }
         }
@@ -984,7 +984,7 @@ struct ScriptBlock *CFieldPokemonScriptManage::func_ov002_020ffd3c(s32 a1) {
     if (v1[a1 - 0x411].mIsUsed == FALSE) {
         return 0;
     }
-    return v2->mScript.func_02021700();
+    return v2->mScript.GetScriptBlock();
 }
 
 static inline s32 func_ov002_020fffb4_inline(s32 a) {

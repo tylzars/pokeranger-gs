@@ -96,8 +96,8 @@ void CDemoMenuState::func_v0(CDemoContext *param_1) {
     mUnk_0c.func_ov028_020db9e4();
     mUnk_0c.mUnk_00 = mUnk_0c.mUnk_00 | 1;
     a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 2) & ~5;
-    data_020b61b0.func_020224f0(0, 8, 0);
-    data_020b61b0.func_020224f0(1, 8, 0);
+    gScreenFaders.StartFadeIn(0, 8, 0);
+    gScreenFaders.StartFadeIn(1, 8, 0);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x30;
     mUnk_08 = 0;
     mUnk_2dc = 0;
@@ -108,7 +108,7 @@ void CDemoMenuState::func_v0(CDemoContext *param_1) {
 void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
     switch (mUnk_04) {
         case 1:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 a1->mUnk_668 = 0;
                 mUnk_04 = 2;
             }
@@ -128,60 +128,60 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
             break;
         case 5:
             if (++mUnk_08 >= 10) {
-                data_020b61b0.func_02022538(0, 8, 1);
-                data_020b61b0.func_02022538(1, 8, 1);
+                gScreenFaders.StartFadeOut(0, 8, 1);
+                gScreenFaders.StartFadeOut(1, 8, 1);
                 mUnk_04 = 6;
             }
             break;
         case 6:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 mUnk_0c.func_ov028_020dba64();
                 gMessageWindow.Init(3, 0, 1);
                 G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
                 gMessageWindow.StartMessage(0x10000e8, 0x14, 0, 1, 0, 1, 1, 0);
                 mUnk_2dc = 1;
-                data_020b61b0.func_020224f0(0, 8, 0);
-                data_020b61b0.func_020224f0(1, 8, 0);
+                gScreenFaders.StartFadeIn(0, 8, 0);
+                gScreenFaders.StartFadeIn(1, 8, 0);
                 mUnk_04 = 7;
             }
             break;
         case 7:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 MessageWindow *v1 = &gMessageWindow;
                 if (v1->IsMessageActive() == 0 && v1->UpdateChoice() == 0) {
                     if (v1->GetChoice() == MESSAGE_CHOICE_LEFT) {
                         mUnk_2e0 = 1;
                         mUnk_04 = 9;
                     } else {
-                        data_020b61b0.func_02022538(0, 8, 1);
-                        data_020b61b0.func_02022538(1, 8, 1);
+                        gScreenFaders.StartFadeOut(0, 8, 1);
+                        gScreenFaders.StartFadeOut(1, 8, 1);
                         mUnk_04 = 8;
                     }
                 }
             }
             break;
         case 8:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 gMessageWindow.ReleaseMessageWindow();
                 mUnk_2dc = 0;
                 mUnk_0c.func_ov028_020db9e4();
                 mUnk_0c.mUnk_00 |= 1;
                 mUnk_0c.mUnk_28c = 1;
                 mUnk_0c.func_ov028_020dbef0();
-                data_020b61b0.func_020224f0(0, 8, 0);
-                data_020b61b0.func_020224f0(1, 8, 0);
+                gScreenFaders.StartFadeIn(0, 8, 0);
+                gScreenFaders.StartFadeIn(1, 8, 0);
                 mUnk_04 = 1;
             }
             break;
         case 9:
             a1->mUnk_1c8 &= ~0x10;
             a1->mUnk_1c8 &= ~0x20;
-            data_020b61b0.func_02022538(0, 30, 1);
-            data_020b61b0.func_02022538(1, 30, 1);
+            gScreenFaders.StartFadeOut(0, 30, 1);
+            gScreenFaders.StartFadeOut(1, 30, 1);
             mUnk_04 = 0;
             break;
         case 0:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 if (mUnk_2e0 == 1) {
                     switch (mUnk_0c.mUnk_28c) {
                         case 0:
@@ -192,7 +192,7 @@ void CDemoMenuState::func_v1(CDemoContext *a1, s32 a2) {
                             break;
                         case 1:
                             data_020bd32c.func_0205bd10();
-                            data_020b617c.func_02021814();
+                            gSoundManager.ResetSavedStates();
                             if (a1->mUnk_1d0 < 0) {
                                 a1->mUnk_1d0 = 0x1c;
                             }

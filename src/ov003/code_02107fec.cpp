@@ -57,20 +57,20 @@ CSkyEventFlightState::CSkyEventFlightState() {}
 
 void CSkyEventFlightState::func_v0(CStaffrollContext *a1) {
     CSkyContext *v2 = a1;
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
 
     mUnk_14.func_ov003_02118014(&v2->mUnk_18, data_ov003_02122cd8);
-    v1 = &data_020b617c;
+    v1 = &gSoundManager;
     if (v2->mUnk_18.mUnk_2ac > 0) {
         if (v2->mUnk_222c == 0xf3) {
-            v1->func_020219e4(0x1d);
-            v1->func_02021b1c(0x1c, 0);
+            v1->LoadSeqGroupOtherTwin(0x1d);
+            v1->StartSeq(0x1c, 0);
         }
         data_ov003_02126550.func_ov003_0211671c();
     }
     mUnk_04 = 0x1ff0;
     v1->func_02021c8c();
-    v1->func_02021d6c(0x1a9);
+    v1->LoadGroup(0x1a9);
     v1->func_02021e8c();
     mUnk_10 = 0;
 }

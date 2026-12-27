@@ -80,7 +80,7 @@ void CFieldTargetObjectElectricFloor::func_ov002_020f2fdc(CFieldContext *a1) {
                 return;
             }
             if (mUnk_930 == 1) {
-                data_020b617c.func_020220ac(0x1df, 0);
+                gSoundManager.StopSeqArc(0x1df, 0);
             }
             func_v53(3, -1);
             break;

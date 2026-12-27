@@ -66,10 +66,10 @@ void CWaterGameOverState::func_v0(CWaterContext *param_1) {
     mUnk_08.PrintText(0, 0x10, 0x60 - (v5 / 2 + v5 % 2), 1, v4, 0);
     GX_SetVisiblePlane(4);
     GXS_SetVisiblePlane(1);
-    data_020b617c.func_020219e4(0x35);
-    data_020b617c.func_02021b1c(0x34, 0);
-    data_020b61b0.func_020224f0(0, 0x1e, 0);
-    data_020b61b0.func_020224f0(1, 0x1e, 0);
+    gSoundManager.LoadSeqGroupOtherTwin(0x35);
+    gSoundManager.StartSeq(0x34, 0);
+    gScreenFaders.StartFadeIn(0, 0x1e, 0);
+    gScreenFaders.StartFadeIn(1, 0x1e, 0);
     mUnk_04 = 1;
 }
 
@@ -80,7 +80,7 @@ void CWaterGameOverState::func_v1(CWaterContext *param_1, s32 a2) {
     v1 = mUnk_04;
     switch (v1) {
         case 1:
-            if (data_020b61b0.func_02022664(0) != 0) {
+            if (gScreenFaders.IsFading(0) != 0) {
                 return;
             }
             mUnk_54 = 0;
@@ -92,12 +92,12 @@ void CWaterGameOverState::func_v1(CWaterContext *param_1, s32 a2) {
             if (v2 < 0xb4) {
                 return;
             }
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_04 = 3;
             break;
         case 3:
-            if (data_020b61b0.func_02022664(0) != 0) {
+            if (gScreenFaders.IsFading(0) != 0) {
                 return;
             }
             if (param_1->mUnk_1858 < 0) {

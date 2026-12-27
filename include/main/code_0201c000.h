@@ -92,7 +92,7 @@ public:
     /* 08b0 */ s32 mChoice;
     /* 08b4 */ s32 mTouchedChoice;
     /* 08b8 */ s32 mChoiceTimer;
-    /* 08bc */ struct UnkStruct_0201e44c mUnk_8bc;
+    /* 08bc */ struct MessageBanner mUnk_8bc;
     /* 13b0 */ BOOL mSkipsWaitAnim;
 };
 

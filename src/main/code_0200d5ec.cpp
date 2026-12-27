@@ -114,7 +114,7 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     gScreenOamBuffers->Init(0);
     gScreenOamBuffers[1].Init(1);
     gTouchInput.Init(1);
-    func_02021678(&data_020b6160);
+    InitScripts(&data_020b6160);
     mIsSceneStopped = FALSE;
     mBinaryFileLoadManage.Init();
     for (i = 0; i < params->mArchiveCount; i++) {
@@ -127,7 +127,7 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     gHeaps.SetCurrent(0);
     func_0205bcd4();
     func_0205eb50();
-    data_020b617c.func_02021770();
+    gSoundManager.Init();
     gFonts.InitFonts(3);
     gFonts.LoadFont(0, 0x1000115);
     gFonts.LoadFont(1, 0x1000113);
@@ -138,9 +138,9 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     data_020bd2ac.func_0204efcc(-1);
     func_020227d8()->func_02022848();
     gHeaps.SetCurrent(2);
-    data_020b61b0.func_02022474();
-    data_020b61b0.func_020225d8(0);
-    data_020b61b0.func_020225d8(1);
+    gScreenFaders.Init();
+    gScreenFaders.SetMaxBrightness(0);
+    gScreenFaders.SetMaxBrightness(1);
     InitPowerManage();
     SetPowerManageMode(POWER_MANAGE_SLEEP);
     SetPowerManageWakeCallback(ReapplyScreenFades);
@@ -153,14 +153,14 @@ void ReapplyScreenFades(void) {
     s32 mainBrightness;
     s32 subBrightness;
 
-    mainBrightness = data_020b61b0.mUnk_00.mUnk_1c;
-    data_020b61b0.mUnk_00.mUnk_1c = mainBrightness;
-    CFaderBase *main = &data_020b61b0.mUnk_00;
-    main->func_v3(mainBrightness);
-    subBrightness = data_020b61b0.mUnk_24.mUnk_1c;
-    data_020b61b0.mUnk_24.mUnk_1c = subBrightness;
-    CFaderBase *sub = &data_020b61b0.mUnk_24;
-    sub->func_v3(subBrightness);
+    mainBrightness = gScreenFaders.mMainFader.mBrightness;
+    gScreenFaders.mMainFader.mBrightness = mainBrightness;
+    CFaderBase *main = &gScreenFaders.mMainFader;
+    main->SetBrightness(mainBrightness);
+    subBrightness = gScreenFaders.mSubFader.mBrightness;
+    gScreenFaders.mSubFader.mBrightness = subBrightness;
+    CFaderBase *sub = &gScreenFaders.mSubFader;
+    sub->SetBrightness(subBrightness);
 }
 
 OSThread gVramThread;
@@ -260,7 +260,7 @@ void CGameSystem::Update() {
         self->mSceneManage->UpdateAfterDraw();
         self->mSceneManage->func_0200e320();
     }
-    data_020b61b0.func_020224ac(1);
+    gScreenFaders.Update(1);
     gScreenOamBuffers->StoreCache();
     gScreenOamBuffers[1].StoreCache();
     self->mSceneManage->UpdateBeforeVBlank();
@@ -270,7 +270,7 @@ void CGameSystem::Update() {
     gBinaryFileLoadManage->StartLoadThread();
     OS_WaitVBlankIntr();
     UpdateTouchPoints();
-    data_020b61b0.func_020224d8();
+    gScreenFaders.WriteBrightness();
     if (!self->mFlags.mUseVramThread) {
         NNS_GfdDoVramTransfer();
         NNS_GfdInitVramTransferManager(gDisplaySystem.mVramTransferTasks, 0xc0);
@@ -284,7 +284,7 @@ void CGameSystem::Update() {
         gScreenOamBuffers->Clear(0);
         gScreenOamBuffers[1].Clear(0);
     }
-    data_020b617c.func_02021840();
+    gSoundManager.Update();
 }
 
 extern void OnVBlank(void) {

@@ -127,7 +127,7 @@ s32 Unkov003_0211644c::func_ov003_0211644c(CSkyContext *a1, Unk020031ac *a2) {
                     a1->mUnk_e60.func_ov003_021140b8(mUnk_20, mUnk_24);
                 } else {
                     mUnk_2c.func_02065940(mUnk_50, 0x80);
-                    mUnk_2c.StartNamedFunction(a1->mUnk_1fd0.mUnk_00.func_02021700(), (void *) mUnk_254);
+                    mUnk_2c.StartNamedFunction(a1->mUnk_1fd0.mUnk_00.GetScriptBlock(), (void *) mUnk_254);
                     mUnk_14 = 3;
                     v13 = 1;
                 }
@@ -319,10 +319,10 @@ s32 CSkyCapturePlayer::func_v16() {
 
 void CSkyCapturePlayer::func_ov003_02116a60() {
     mUnk_273c.func_ov003_020e96cc();
-    if (data_020b61b0.func_02022610(0) == 0) {
+    if (gScreenFaders.GetBrightness(0) == 0) {
         return;
     }
-    data_020b61b0.func_020224f0(0, 1, 0);
+    gScreenFaders.StartFadeIn(0, 1, 0);
 }
 
 #include "ov003/code_020ef41c.h"

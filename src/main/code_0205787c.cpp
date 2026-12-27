@@ -105,17 +105,17 @@ void func_020579f0(void) {
 }
 
 s32 func_02057a04(s32 *a0) {
-    data_020b617c.func_02021968(a0[0]);
+    gSoundManager.LoadSeqGroupTwin(a0[0]);
     return 0;
 }
 
 s32 func_02057a20(s32 *a0) {
-    data_020b617c.func_02021b1c(a0[0], a0[1]);
+    gSoundManager.StartSeq(a0[0], a0[1]);
     return 0;
 }
 
 s32 func_02057a3c(s32 *a0) {
-    data_020b617c.func_02021c30(a0[0]);
+    gSoundManager.StopSeq(a0[0]);
     return 0;
 }
 

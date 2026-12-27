@@ -53,7 +53,7 @@ void CDemoContext::func_ov028_020d2410() {
     if (v1) {
         v1->func_v5(this);
     }
-    data_020b617c.func_020220ec(0);
+    gSoundManager.StopStream(0);
     v2 = mUnk_1d8;
     v2->ReleaseActors();
     mUnk_17c.Release();
@@ -217,13 +217,13 @@ s32 func_ov028_020d28c0(CDemoContext *a0, s32 a1) {
 
     gp = &gTouchInput.mDirect;
     if ((u16) (gKeyInput.mPad.mPressed & a1) != 0) {
-        data_020b617c.func_0202208c(0xe6);
+        gSoundManager.StartSeqArc(0xe6);
         return 1;
     }
     if (gp->mPressed == 0) {
         return 0;
     }
-    data_020b617c.func_0202208c(0xe6);
+    gSoundManager.StartSeqArc(0xe6);
     return 1;
 }
 
@@ -241,7 +241,7 @@ void CDemoContext::func_ov028_020d2924(s32 a1, s32 a2, s32 a3) {
         v1->func_02022a6c(a1);
     } else {
         data_020bd32c.func_0205bd10();
-        data_020b617c.func_02021814();
+        gSoundManager.ResetSavedStates();
         v1->func_02022a04(a1);
     }
     if (a3 != 0) {
@@ -299,27 +299,27 @@ void CDemoContext::func_ov028_020d29d4() {
 }
 
 void CDemoContext::func_ov028_020d2a8c() {
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
 
-    v1 = &data_020b617c;
-    if (v1->func_020220fc() == 0) {
+    v1 = &gSoundManager;
+    if (v1->IsStreamPlaying() == 0) {
         if ((mUnk_1c8 & 0x10) != 0) {
-            v1->func_020220dc(0x21c, 0x40);
+            v1->StartStream(0x21c, 0x40);
         }
     } else if ((mUnk_1c8 & 0x50) == 0) {
-        v1->func_020220ec(0xf);
+        v1->StopStream(0xf);
     }
     if (CountSeqArcPlayers(0, 0xcb) == 0) {
         if ((mUnk_1c8 & 0x20) == 0) {
             return;
         }
-        v1->func_0202208c(0xcb);
+        v1->StartSeqArc(0xcb);
         return;
     }
     if ((mUnk_1c8 & 0x20) != 0) {
         return;
     }
-    v1->func_020220ac(0xcb, 0xf);
+    v1->StopSeqArc(0xcb, 0xf);
 }
 
 s32 CDemoContext::func_ov028_020d2b2c() {

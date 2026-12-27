@@ -57,8 +57,8 @@ void CCaptureRewardState::Init(CCaptureContext *a1) {
     CCaptureRewardState *a0 = this;
     a0->mUnk_0c = 0;
     a0->mUnk_08 = 0;
-    data_020b617c.func_02021d6c(0x58);
-    data_020b617c.func_02021b1c(0x58, 0);
+    gSoundManager.LoadGroup(0x58);
+    gSoundManager.StartSeq(0x58, 0);
 }
 
 void CCaptureRewardState::func_v1(CCaptureContext *a1, s32 a2) {
@@ -73,12 +73,12 @@ s32 CCaptureRewardState::func_ov003_020fafd8(CCaptureContext *a1, s32 a2, CCaptu
     v1 = mUnk_0c;
     switch (v1) {
         case 0:
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_0c = 1;
             break;
         case 1:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 a1->func_ov003_020d3d80(7);
                 return 1;
             }

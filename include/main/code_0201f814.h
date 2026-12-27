@@ -12,110 +12,120 @@
 
 struct Unk01ff8050B;
 struct Unk02012764Z;
-struct UnkStruct_0201e44c;
-class UnkStruct_0201fa34;
+struct MessageBanner;
+class SignRecognizer;
 
 struct Unk02012764Z {
     /* 00 */ s32 pad_00[4];
     /* 10 */ s32 (*mUnk_10)(...);
 };
+// SignRecognizerData.mStatus, returned by GetStatus
+#define SIGN_STATUS_STOPPED 0
+#define SIGN_STATUS_WAITING 1
+#define SIGN_STATUS_DRAWING 2
+#define SIGN_STATUS_TURNED 3
+#define SIGN_STATUS_FINISHED 4
+// SignRecognizer.mHoldStatus
+#define SIGN_HOLD_NONE 0
+#define SIGN_HOLD_COUNTING 1
+#define SIGN_HOLD_DONE 2
+#define SIGN_HOLD_ANIM_DONE 3
 
-class UnkStruct_02021334 {
+class SignRecognizerData {
 public:
-    UnkStruct_02021334();
-    ~UnkStruct_02021334();
+    SignRecognizerData();
+    ~SignRecognizerData();
 
-    /* 0000 */ CBinaryFile mUnk_00;
-    /* 0018 */ struct PrototypeEntry *mUnk_18;
-    /* 001c */ PrototypeList mUnk_1c;
-    /* 0030 */ CBinaryFile mUnk_30;
-    /* 0048 */ s8 *mUnk_48[0x40];
-    /* 0148 */ StrokePoint mUnk_148[0x400];
-    /* 1148 */ StrokePointList mUnk_1148;
-    /* 1154 */ Unk0201fd68D mUnk_1154[2];
-    /* 32dc */ s32 mUnk_32dc;
-    /* 32e0 */ s32 mUnk_32e0;
-    /* 32e4 */ s32 mUnk_32e4;
-    /* 32e8 */ PrototypePatternSet mUnk_32e8;
-    /* 3330 */ InputPattern mUnk_3330;
-    /* 3370 */ void *mUnk_3370;
-    /* 3374 */ void *mUnk_3374;
-    /* 3378 */ void *mUnk_3378;
-    /* 337c */ OSThread mUnk_337c;
-    /* 343c */ u8 *mUnk_343c;
-    /* 3440 */ OSMessageQueue mUnk_3440;
-    /* 3460 */ OSMessage mUnk_3460[2];
+    /* 0000 */ CBinaryFile mPatternFile;
+    /* 0018 */ struct PrototypeEntry *mPrototypeEntries;
+    /* 001c */ PrototypeList mPrototypes;
+    /* 0030 */ CBinaryFile mPatternNameFile;
+    /* 0048 */ s8 *mPatternNames[0x40];
+    /* 0148 */ StrokePoint mStrokePoints[0x400];
+    /* 1148 */ StrokePointList mStroke;
+    /* 1154 */ Unk0201fd68D mJobs[2];
+    /* 32dc */ s32 mReadJobIndex;
+    /* 32e0 */ s32 mWriteJobIndex;
+    /* 32e4 */ s32 mJobCount;
+    /* 32e8 */ PrototypePatternSet mPatternSet;
+    /* 3330 */ InputPattern mInputPattern;
+    /* 3370 */ void *mPatternSetBuffer;
+    /* 3374 */ void *mInputPatternBuffer;
+    /* 3378 */ void *mWorkBuffer;
+    /* 337c */ OSThread mThread;
+    /* 343c */ u8 *mThreadStack;
+    /* 3440 */ OSMessageQueue mJobQueue;
+    /* 3460 */ OSMessage mJobMessages[2];
     /* 3468 */ s32 mUnk_3468;
-    /* 346c */ s32 mUnk_346c;
-    /* 3470 */ s32 mUnk_3470;
-    /* 3474 */ s32 mUnk_3474;
-    /* 3478 */ s32 mUnk_3478;
-    /* 347c */ s32 mUnk_347c;
-    /* 3480 */ s32 mUnk_3480;
-    /* 3484 */ s32 mUnk_3484;
-    /* 3488 */ s16 mUnk_3488;
-    /* 348a */ s16 mUnk_348a;
-    /* 348c */ s32 mUnk_348c;
-    /* 3490 */ s32 mUnk_3490;
-    /* 3494 */ s32 mUnk_3494;
-    /* 3498 */ s32 mUnk_3498;
-    /* 349c */ s32 mUnk_349c;
-    /* 34a0 */ s32 mUnk_34a0;
+    /* 346c */ BOOL mIsStrokeEnded;
+    /* 3470 */ s32 mStatus;
+    /* 3474 */ s32 mPatternIndex;
+    /* 3478 */ s32 mScore;
+    /* 347c */ BOOL mHasPatternNames;
+    /* 3480 */ BOOL mShowsInputStrokes;
+    /* 3484 */ BOOL mIsPenIgnored;
+    /* 3488 */ s16 mPrevX;
+    /* 348a */ s16 mPrevY;
+    /* 348c */ s32 mPrevAngle;
+    /* 3490 */ s32 mPrevLength;
+    /* 3494 */ s32 mMinX;
+    /* 3498 */ s32 mMinY;
+    /* 349c */ s32 mMaxX;
+    /* 34a0 */ s32 mMaxY;
 };
 
-class UnkStruct_0201fa34 : public UnkStruct_02021334 {
+// Draws the stylus stroke and matches it against the prototype patterns on its own thread.
+class SignRecognizer : public SignRecognizerData {
 public:
-    UnkStruct_0201fa34();
-    ~UnkStruct_0201fa34();
-    void func_0201fad4(s32 a1, s32 a2);
-    void func_0201fcec();
-    void func_0201fd40();
-    void func_0201fd58();
-    void func_0201fd68();
-    void func_0202068c();
-    void func_02020aa8();
-    void func_02020abc();
-    void func_02020b70();
-    void func_02020b80();
-    s32 func_02020bbc();
-    s32 func_02020bc8();
-    s32 func_02020bd4();
-    void func_02020be0(StrokePointList *a1, s32 a2, s32 a3);
-    s32 func_02020c60(Unk0201fd68E **a1, s32 *a2);
-    void func_02020d10(s32 a1);
-    void func_02020d30(s32 a1);
-    void func_02020d98();
-    void func_02020ed0();
-    BOOL func_02020f50(Unk0201fd68D *a1);
-    void func_02020f70(s32 a1);
-    void func_02021070();
-    struct ActorData *func_020212f8(s32 a1, s32 a2);
-    s32 func_02021394(s32 a1);
-    void func_020215a8(s32 a1);
+    SignRecognizer();
+    ~SignRecognizer();
+    void Init(s32 a1, s32 a2);
+    void Release();
+    void Start();
+    void Stop();
+    void Update();
+    void RejectDisallowedPattern();
+    void ClearLine();
+    void DiscardStroke();
+    void SetMemoMode();
+    void Draw();
+    s32 GetPatternIndex();
+    s32 GetScore();
+    s32 GetStatus();
+    void AddPointsToLine(StrokePointList *a1, s32 a2, s32 a3);
+    s32 PickPattern(Unk0201fd68E **a1, s32 *a2);
+    void SetLineData(s32 a1);
+    void ShowStartMarker(s32 a1);
+    void InitRecognition();
+    void ReleaseRecognition();
+    BOOL SendJob(Unk0201fd68D *a1);
+    void RecognitionLoop(s32 a1);
+    void InitMarkers();
+    struct ActorData *LoadMarkerData(s32 a1, s32 a2);
+    s32 LoadPatterns(s32 a1);
+    void LoadPatternNames(s32 a1);
 
-    /* 34a4 */ CActorDataManage mUnk_34a4;
-    /* 34dc */ struct ActorData *mUnk_34dc;
-    /* 34e0 */ struct ActorData *mUnk_34e0;
-    /* 34e4 */ struct ActorData *mUnk_34e4;
-    /* 34e8 */ CActorManage mUnk_34e8;
-    /* 34fc */ Unk0201fd68C mUnk_34fc;
-    /* 350c */ Unk0201fd68C mUnk_350c;
-    /* 351c */ Unk0201fd68C mUnk_351c;
-    /* 352c */ struct ActorData *mUnk_352c[2];
-    /* 3534 */ s32 mUnk_3534;
-    /* 3538 */ s32 mUnk_3538;
-    /* 353c */ s16 mUnk_353c;
-    /* 353e */ s16 mUnk_353e;
-    /* 3540 */ s32 mUnk_3540;
-    /* 3544 */ s32 mUnk_3544;
+    /* 34a4 */ CActorDataManage mActorDataManage;
+    /* 34dc */ struct ActorData *mPenMarkerData;
+    /* 34e0 */ struct ActorData *mStartMarkerData;
+    /* 34e4 */ struct ActorData *mHoldMarkerData;
+    /* 34e8 */ CActorManage mActorManage;
+    /* 34fc */ Unk0201fd68C mPenMarker;
+    /* 350c */ Unk0201fd68C mStartMarker;
+    /* 351c */ Unk0201fd68C mHoldMarker;
+    /* 352c */ struct ActorData *mLineData[2];
+    /* 3534 */ s32 mHoldStatus;
+    /* 3538 */ s32 mHoldFrames;
+    /* 353c */ s16 mStartX;
+    /* 353e */ s16 mStartY;
+    /* 3540 */ BOOL mIsMemoMode;
+    /* 3544 */ BOOL mIsDrawing;
 };
 
-struct Unk020b6158 {
-    /* 0 */ class UnkStruct_0201fa34 *mUnk_00;
+struct SignThreadArg {
+    /* 0 */ class SignRecognizer *mRecognizer;
     /* 4 */ s32 mUnk_04;
 };
-extern struct Unk020b6158 data_020b6158;
+extern struct SignThreadArg gSignThreadArg;
 
-void func_0201fa20(struct Unk020b6158 *a0);
-UnkStruct_0201fa34 *func_0201fa34(UnkStruct_0201fa34 *a0);
-s32 func_0201faa4(s32 a0);
+void WorkerRecognitionLoop(struct SignThreadArg *arg);

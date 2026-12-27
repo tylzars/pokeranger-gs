@@ -262,7 +262,7 @@ ScriptBlock *CPokemonSkillScriptManage::func_02052cc4(s32 a1) {
                 mUnk_04[i].mUnk_00 = 1;
             }
             if (mUnk_04[i].mUnk_00 != 0) {
-                return (&mUnk_04[i].mUnk_04)->func_02021700();
+                return (&mUnk_04[i].mUnk_04)->GetScriptBlock();
             }
         }
     }
@@ -392,8 +392,8 @@ void CPokemonSkill::func_02053168(class CTextureVramBlock *a1, class CTextureVra
     s32 v3;
     s32 v4;
 
-    data_020b617c.func_02021d6c(mUnk_180->mUnk_08);
-    data_020b617c.func_02021d6c(mUnk_180->mUnk_0a);
+    gSoundManager.LoadGroup(mUnk_180->mUnk_08);
+    gSoundManager.LoadGroup(mUnk_180->mUnk_0a);
     if (func_020529d4(mUnk_180->mUnk_0c) != 0) {
         mUnk_17 = mUnk_17 | 4;
     }
@@ -476,8 +476,8 @@ void CPokemonSkill::func_0205341c(struct Unk02053650 *a1, s32 a2) {
     if (a2 == 0) {
         return;
     }
-    data_020b617c.func_02021d6c(mUnk_180->mUnk_08);
-    data_020b617c.func_02021d6c(mUnk_180->mUnk_0a);
+    gSoundManager.LoadGroup(mUnk_180->mUnk_08);
+    gSoundManager.LoadGroup(mUnk_180->mUnk_0a);
     if (func_020529d4(mUnk_180->mUnk_0c) != 0) {
         mUnk_17 |= 4;
     }
@@ -607,7 +607,7 @@ s32 CPokemonSkill::func_v10(s32 a1) {
                 if (mUnk_17c == 0) {
                     if (mUnk_198[i].mUnk_1e7 == 2) {
                         if (mUnk_180->mUnk_0e) {
-                            data_020b617c.func_0202208c(mUnk_180->mUnk_0e);
+                            gSoundManager.StartSeqArc(mUnk_180->mUnk_0e);
                             mUnk_17c = 10;
                         }
                         if (mUnk_198[i].func_02053858_inline3()) {
@@ -618,7 +618,7 @@ s32 CPokemonSkill::func_v10(s32 a1) {
                         }
                     } else if ((mUnk_17 & 8) && mUnk_198[i].mUnk_1e6 == 2) {
                         if (mUnk_180->mUnk_0e) {
-                            data_020b617c.func_0202208c(mUnk_180->mUnk_0e);
+                            gSoundManager.StartSeqArc(mUnk_180->mUnk_0e);
                             mUnk_17c = 10;
                         }
                     }
@@ -639,7 +639,7 @@ s32 CPokemonSkill::func_v10(s32 a1) {
                     }
                 }
             } else if (mUnk_17c == 0 && (mUnk_17 & 4) && (u32) (mUnk_198[i].mUnk_1e6 - 1) <= 1) {
-                data_020b617c.func_0202208c(mUnk_180->mUnk_0c);
+                gSoundManager.StartSeqArc(mUnk_180->mUnk_0c);
                 mUnk_17c = 10;
             }
             if (mUnk_198[i].mUnk_242 == 9 && mUnk_188) {
@@ -710,12 +710,12 @@ s32 CPokemonSkill::func_v10(s32 a1) {
                 return 1;
             }
         }
-        UnkStruct_020b617c *p = &data_020b617c;
+        SoundManager *p = &gSoundManager;
         if (mUnk_17 & 4) {
-            p->func_020220ac(mUnk_180->mUnk_0c, 0);
+            p->StopSeqArc(mUnk_180->mUnk_0c, 0);
         }
         if (mUnk_17 & 8) {
-            p->func_020220ac(mUnk_180->mUnk_0e, 0);
+            p->StopSeqArc(mUnk_180->mUnk_0e, 0);
         }
         mUnk_0f = 0;
         return 0;
@@ -844,7 +844,7 @@ void CPokemonSkill::func_020542f0(CActor *a1) {
     s32 v1;
     CActorEffectPokemonSkill *v2;
     CActorEffectPokemonSkill *v3;
-    UnkStruct_020b617c *v5;
+    SoundManager *v5;
     s32 z9;
 
     mUnk_188 = a1;
@@ -866,12 +866,12 @@ void CPokemonSkill::func_020542f0(CActor *a1) {
             v1++;
         } while (v1 < mUnk_18c);
     }
-    v5 = &data_020b617c;
+    v5 = &gSoundManager;
     if ((mUnk_17 & 4) != 0) {
-        v5->func_020220ac(mUnk_180->mUnk_0c, 0);
+        v5->StopSeqArc(mUnk_180->mUnk_0c, 0);
     }
     if ((mUnk_17 & 8) != 0) {
-        v5->func_020220ac(mUnk_180->mUnk_0e, 0);
+        v5->StopSeqArc(mUnk_180->mUnk_0e, 0);
     }
     mUnk_17c = 0;
     mUnk_42 = 0;
@@ -958,14 +958,14 @@ void CPokemonSkill::func_v8(CActor *a1, s32 a2) {
 }
 
 void CPokemonSkill::func_v9() {
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
 
-    v1 = &data_020b617c;
+    v1 = &gSoundManager;
     if ((mUnk_17 & 4) != 0) {
-        v1->func_020220ac(mUnk_180->mUnk_0c, 0);
+        v1->StopSeqArc(mUnk_180->mUnk_0c, 0);
     }
     if ((mUnk_17 & 8) != 0) {
-        v1->func_020220ac(mUnk_180->mUnk_0e, 0);
+        v1->StopSeqArc(mUnk_180->mUnk_0e, 0);
     }
     mUnk_94.Reset();
     mUnk_85 = 0;
@@ -1037,9 +1037,9 @@ void CPokemonSkill::func_02054710(CActorEffectPokemonSkill *a1, Unk020031ac *a2)
         a1->mUnk_271_4 = 1;
     }
     v2 = mUnk_180->mUnk_0c;
-    UnkStruct_020b617c *pD = &data_020b617c;
+    SoundManager *pD = &gSoundManager;
     if (v2 != 0) {
-        pD->func_0202208c(v2);
+        pD->StartSeqArc(v2);
     }
     v3 = 0;
     mUnk_19 |= 1;

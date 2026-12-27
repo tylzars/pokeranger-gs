@@ -32,7 +32,7 @@ public:
     void func_ov007_020d238c(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8);
     struct ActorData *func_ov007_020d1d9c(s32 a1, s32 a2);
 
-    /* 0010 */ UnkStruct_0201fa34 mUnk_10;
+    /* 0010 */ SignRecognizer mUnk_10;
     /* 3558 */ MenuManager mUnk_3558;
     /* 58e0 */ struct ScreenCopy mUnk_58e0;
     /* 58f4 */ s32 mUnk_58f4;

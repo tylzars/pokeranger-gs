@@ -347,9 +347,9 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
         s32 l = (k << 12) / g->func_v21(-1);
         g->func_v26(k, -1);
         if (j > 0x333 && l <= 0x333) {
-            data_020b617c.func_0202208c(0x26);
+            gSoundManager.StartSeqArc(0x26);
         } else if (j > 0x666 && l <= 0x666) {
-            data_020b617c.func_0202208c(0x25);
+            gSoundManager.StartSeqArc(0x25);
         }
         if (d > 0) {
             mUnk_1d8.func_0204f3a8(d + 100);
@@ -453,7 +453,7 @@ s32 CFieldPlayer::func_ov002_02100c6c(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
     } else {
         mUnk_854 = 0;
         func_v5(0x100, 0);
-        data_020b617c.func_0202208c(8);
+        gSoundManager.StartSeqArc(8);
     }
     mUnk_834.mUnk_00 = a2;
     mUnk_834.mUnk_04 = a3;

@@ -110,7 +110,7 @@ void MessageWindow::Init(s32 bgNumber, s32 soundSet, s32 setsPriority) {
                    0x1000115, 0, 0);
     window->mIsOpen = FALSE;
     window->WindowInit();
-    func_0201e4ec(&window->mUnk_8bc);
+    NopMessageBanner(&window->mUnk_8bc);
     if (bgNumber < 0) {
         return;
     }
@@ -209,16 +209,16 @@ void MessageWindow::StartMessage(u32 fileId, s32 messageIndex, s32 boxIndex, s32
     window->mTouchedChoice = 0;
     window->mChoiceTimer = 0;
     if (window->mSoundEnabled == TRUE) {
-        UnkStruct_020b617c &p = data_020b617c;
+        SoundManager &p = gSoundManager;
         switch (window->mSoundSet) {
             case 0:
-                p.func_0202208c(1);
+                p.StartSeqArc(1);
                 break;
             case 1:
-                p.func_0202208c(0xe6);
+                p.StartSeqArc(0xe6);
                 break;
             case 2:
-                p.func_0202208c(1);
+                p.StartSeqArc(1);
                 break;
         }
     }
@@ -249,7 +249,7 @@ BOOL MessageWindow::IsMessageActive() {
 
 void MessageWindow::CloseMessageWindow() {
     s32 soundSet;
-    UnkStruct_020b617c *sound;
+    SoundManager *sound;
 
     mIsOpen = FALSE;
     mPrinters[mBoxIndex].StopMessageText();
@@ -259,32 +259,32 @@ void MessageWindow::CloseMessageWindow() {
         return;
     }
     soundSet = mSoundSet;
-    sound = &data_020b617c;
+    sound = &gSoundManager;
     switch (soundSet) {
         case 0:
-            sound->func_0202208c(3);
+            sound->StartSeqArc(3);
             break;
         case 1:
-            sound->func_0202208c(0xe7);
+            sound->StartSeqArc(0xe7);
             break;
         case 2:
-            sound->func_0202208c(3);
+            sound->StartSeqArc(3);
             break;
     }
 }
 
-inline void UnkStruct_020b617c::func_0201cfa4_se(s32 a1, s32 a2, s32 a3, s32 a4) {
-    UnkStruct_020b617c *p = this;
+inline void SoundManager::func_0201cfa4_se(s32 a1, s32 a2, s32 a3, s32 a4) {
+    SoundManager *p = this;
 
     switch (a1) {
         case 0:
-            p->func_0202208c(a2);
+            p->StartSeqArc(a2);
             break;
         case 1:
-            p->func_0202208c(a3);
+            p->StartSeqArc(a3);
             break;
         case 2:
-            p->func_0202208c(a4);
+            p->StartSeqArc(a4);
             break;
     }
 }
@@ -329,7 +329,7 @@ s32 MessageWindow::UpdateChoice() {
         waitTimer = mChoiceTimer - 1;
         mChoiceTimer = waitTimer;
         if (waitTimer == 0) {
-            data_020b617c.func_0201cfa4_se(mSoundSet, 0x24, 0xf5, 0x14f);
+            gSoundManager.func_0201cfa4_se(mSoundSet, 0x24, 0xf5, 0x14f);
             mButtonCells[0].SetCell(0);
             mButtonCells[1].SetCell(2);
             mChoiceState = CHOICE_STATE_WAIT_INPUT;
@@ -338,7 +338,7 @@ s32 MessageWindow::UpdateChoice() {
         touchedChoice = mTouchedChoice;
         if (touchedChoice == 0 && (u16) (padKey->mPressed & 1) != 0) {
             if (mSoundEnabled == TRUE) {
-                data_020b617c.func_0201cfa4_se(mSoundSet, 5, 0xe3, 0x16f);
+                gSoundManager.func_0201cfa4_se(mSoundSet, 5, 0xe3, 0x16f);
             }
             mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
             mChoice = MESSAGE_CHOICE_LEFT;
@@ -347,7 +347,7 @@ s32 MessageWindow::UpdateChoice() {
             mButtonCells[0].SetCell(1);
         } else if (touchedChoice == 0 && (u16) (padKey->mPressed & 2) != 0) {
             if (mSoundEnabled == TRUE) {
-                data_020b617c.func_0201cfa4_se(mSoundSet, 6, 0xe4, 0x173);
+                gSoundManager.func_0201cfa4_se(mSoundSet, 6, 0xe4, 0x173);
             }
             mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
             mChoice = MESSAGE_CHOICE_RIGHT;
@@ -369,7 +369,7 @@ s32 MessageWindow::UpdateChoice() {
                 if (touchedChoice == MESSAGE_CHOICE_LEFT && touch->mX < 0x68 && (leftReleaseY = touch->mY) >= 0x40 &&
                     leftReleaseY < 0x80) {
                     if (mSoundEnabled == TRUE) {
-                        data_020b617c.func_0201cfa4_se(mSoundSet, 5, 0xe3, 0x16f);
+                        gSoundManager.func_0201cfa4_se(mSoundSet, 5, 0xe3, 0x16f);
                     }
                     mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
                     mChoice = MESSAGE_CHOICE_LEFT;
@@ -379,7 +379,7 @@ s32 MessageWindow::UpdateChoice() {
                 } else if (touchedChoice == MESSAGE_CHOICE_RIGHT && (rightReleaseX = touch->mX) >= 0x98 &&
                            rightReleaseX < 0x100 && (rightReleaseY = touch->mY) >= 0x40 && rightReleaseY < 0x80) {
                     if (mSoundEnabled == TRUE) {
-                        data_020b617c.func_0201cfa4_se(mSoundSet, 6, 0xe4, 0x173);
+                        gSoundManager.func_0201cfa4_se(mSoundSet, 6, 0xe4, 0x173);
                     }
                     mChoiceState = CHOICE_STATE_SLIDE_OUT_OTHER;
                     mChoice = MESSAGE_CHOICE_RIGHT;
@@ -457,10 +457,10 @@ void MessageWindow::Update() {
     MessageWindow *window = this;
     s32 state;
     s32 soundSet;
-    UnkStruct_020b617c *sound;
+    SoundManager *sound;
 
-    if (window->mUnk_8bc.mUnk_04 != 0) {
-        window->mUnk_8bc.func_0201e4f0();
+    if (window->mUnk_8bc.mStatus != BANNER_STATUS_NONE) {
+        window->mUnk_8bc.Update();
         return;
     }
     if (window->mIsOpen == FALSE) {
@@ -479,16 +479,16 @@ void MessageWindow::Update() {
     if (window->mMessageState == MESSAGE_STATE_SCROLL_LINE && window->mPrevMessageState != MESSAGE_STATE_SCROLL_LINE &&
         window->mSoundEnabled == TRUE) {
         soundSet = window->mSoundSet;
-        sound = &data_020b617c;
+        sound = &gSoundManager;
         switch (soundSet) {
             case 0:
-                sound->func_0202208c(4);
+                sound->StartSeqArc(4);
                 break;
             case 1:
-                sound->func_0202208c(0xe5);
+                sound->StartSeqArc(0xe5);
                 break;
             case 2:
-                sound->func_0202208c(0x172);
+                sound->StartSeqArc(0x172);
                 break;
         }
     }
@@ -595,7 +595,7 @@ void MessageWindow::WindowCharInit() {
 void MessageWindow::ReleaseMessageWindow() {
     mObjFiles.UnloadCellFile();
     mObjFiles.UnloadAnimFile();
-    mUnk_8bc.func_0201e620();
+    mUnk_8bc.Release();
     mMessageText.Release();
     mNameText.Release();
     gMessageFiles.Unload(0x100010b);
@@ -675,8 +675,8 @@ void MessageWindow::Draw() {
     s32 i;
     s32 state;
 
-    if (mUnk_8bc.mUnk_04 != 0) {
-        mUnk_8bc.func_0201e56c();
+    if (mUnk_8bc.mStatus != BANNER_STATUS_NONE) {
+        mUnk_8bc.Draw();
         return;
     }
     if (mIsOpen == FALSE) {
@@ -754,20 +754,20 @@ void MessageWindow::func_0201df40(s32 a1) {
     s32 isBusy;
 
     isOpen = mIsOpen;
-    if (isOpen != 0 || (isBusy = mUnk_8bc.mUnk_04) != 0) {
+    if (isOpen != 0 || (isBusy = mUnk_8bc.mStatus) != BANNER_STATUS_NONE) {
         return;
     }
-    mUnk_8bc.func_0201e5cc(a1);
+    mUnk_8bc.Start(a1);
 }
 
 s32 MessageWindow::func_0201df68() {
-    return mUnk_8bc.mUnk_08;
+    return mUnk_8bc.mState;
 }
 
 void MessageWindow::func_0201df70() {
     s32 bgNumber;
 
-    mUnk_8bc.func_0201e620();
+    mUnk_8bc.Release();
     bgNumber = mBg;
     switch (bgNumber) {
         case 0:

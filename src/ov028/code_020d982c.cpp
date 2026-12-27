@@ -95,8 +95,8 @@ void CDemoGameTitleState::func_v0(CDemoContext *param_1) {
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
     GX_SetVisiblePlane(0x3);
     GXS_SetVisiblePlane(0);
-    data_020b617c.func_02021968(0x32);
-    data_020b617c.func_02021b1c(0x31, 0);
+    gSoundManager.LoadSeqGroupTwin(0x32);
+    gSoundManager.StartSeq(0x31, 0);
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x20;
     mUnk_04 = 0;
 }

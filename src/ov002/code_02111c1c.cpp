@@ -80,7 +80,7 @@ void CCommuFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     switch (v1) {
         case 0:
             if (mUnk_10.mUnk_a8 == 1) {
-                data_020b617c.func_0202208c(4);
+                gSoundManager.StartSeqArc(4);
                 mUnk_08->func_ov002_020f7764(0x7fca, -1);
                 mUnk_bc = 1;
                 mUnk_2d8 = 0;

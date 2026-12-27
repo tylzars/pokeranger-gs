@@ -42,7 +42,7 @@
 #include "ov010/code_020d12d4.h"
 
 CMapScene::CMapScene() {
-    data_020b617c.func_02021d7c();
+    gSoundManager.func_02021d7c();
 
     s32 v1 = data_020bd32c.func_0205c418(0);
     mUnk_2458 = v1;
@@ -336,14 +336,14 @@ void CMapScene::LoadResource() {
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 2, 12, 26, 5);
         }
     }
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 30, 1);
-    data_020b61b0.func_020224f0(1, 30, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 30, 1);
+    gScreenFaders.StartFadeIn(1, 30, 1);
 }
 
 struct Unk02022610;
-s32 func_02022664(Unk02022610 *a0, s32 a1);
+s32 IsFading(Unk02022610 *a0, s32 a1);
 
 void CMapScene::ReleaseResource() {
     mUnk_14.Release();
@@ -355,10 +355,10 @@ void CMapScene::ReleaseResource() {
 }
 
 s32 CMapScene::func_v2() {
-    class UnkStruct_020b617c *v1;
+    class SoundManager *v1;
 
-    v1 = &data_020b617c;
-    if (mUnk_10 == 0 && data_020b61b0.func_02022664(0) != 0) {
+    v1 = &gSoundManager;
+    if (mUnk_10 == 0 && gScreenFaders.IsFading(0) != 0) {
         mUnk_14.Update(0x1000);
         return -2;
     }
@@ -368,10 +368,10 @@ s32 CMapScene::func_v2() {
             return -2;
         }
         if (mUnk_14.GetPressedButtonId(1) == 0xb) {
-            v1->func_0202208c(0xe7);
+            v1->StartSeqArc(0xe7);
             mUnk_14.SetButtonAnimation(0, 0xb, 1);
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             if (mUnk_2458 == 0) {
                 mUnk_2454 = 0x14;
@@ -381,10 +381,10 @@ s32 CMapScene::func_v2() {
             return -2;
         }
         if ((u16) (gKeyInput.GetPadKey()->mPressed & 2) != 0) {
-            v1->func_0202208c(0xe7);
+            v1->StartSeqArc(0xe7);
             mUnk_14.SetButtonAnimation(0, 0xb, 1);
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             if (mUnk_2458 == 0) {
                 mUnk_2454 = 0x14;
@@ -394,7 +394,7 @@ s32 CMapScene::func_v2() {
             return -2;
         }
     }
-    if (mUnk_10 == 5 && data_020b61b0.func_02022664(0) == 0) {
+    if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
         if (mUnk_2454 == 0x14) {
             data_020bd32c.func_0205c4b0(0, 6);
         }
@@ -417,7 +417,7 @@ s32 CMapScene::func_ov010_020d12d4() {
     if (mUnk_245c == 0) {
         return 0;
     }
-    UnkStruct_020b617c *v1 = &data_020b617c;
+    SoundManager *v1 = &gSoundManager;
     MessageFiles *v2 = &gMessageFiles;
     s32 v3 = mUnk_14.GetPressedButtonId(0);
     s32 v4 = -1;
@@ -425,41 +425,41 @@ s32 CMapScene::func_ov010_020d12d4() {
         case 0:
             if (mUnk_23c8[0] == 1 && mUnk_23b0 != 0) {
                 mUnk_23b4 = 0;
-                v1->func_0202208c(242);
+                v1->StartSeqArc(242);
                 v4 = 12;
                 s32 v5 = mUnk_14.GetComponentX(0, 0);
                 s32 v6 = mUnk_14.GetComponentY(0, 0);
                 mUnk_14.SetComponentPosition(0, 14, v5 + 24, v6 + 20);
                 mUnk_14.SetButtonVisible(0, 14, 1);
             } else if (mUnk_23c8[0] == 1 && mUnk_23b0 == 0) {
-                data_020b61b0.func_02022538(0, 30, 1);
-                data_020b61b0.func_02022538(1, 30, 1);
+                gScreenFaders.StartFadeOut(0, 30, 1);
+                gScreenFaders.StartFadeOut(1, 30, 1);
                 mUnk_10 = 5;
-                v1->func_0202208c(230);
+                v1->StartSeqArc(230);
                 mUnk_2454 = 11;
             }
             break;
         case 1:
             if (mUnk_23c8[15] == 1 && mUnk_23b0 != 1) {
                 mUnk_23b4 = 1;
-                v1->func_0202208c(242);
+                v1->StartSeqArc(242);
                 v4 = 78;
                 s32 v5 = mUnk_14.GetComponentX(0, 1);
                 s32 v6 = mUnk_14.GetComponentY(0, 1);
                 mUnk_14.SetComponentPosition(0, 14, v5 + 20, v6 + 16);
                 mUnk_14.SetButtonVisible(0, 14, 1);
             } else if (mUnk_23c8[15] == 1 && mUnk_23b0 == 1) {
-                data_020b61b0.func_02022538(0, 30, 1);
-                data_020b61b0.func_02022538(1, 30, 1);
+                gScreenFaders.StartFadeOut(0, 30, 1);
+                gScreenFaders.StartFadeOut(1, 30, 1);
                 mUnk_10 = 5;
-                v1->func_0202208c(230);
+                v1->StartSeqArc(230);
                 mUnk_2454 = 12;
             }
             break;
         case 2:
             if (mUnk_23c8[22] == 1 && mUnk_23b0 != 2) {
                 mUnk_23b4 = 2;
-                v1->func_0202208c(242);
+                v1->StartSeqArc(242);
                 v4 = 178;
                 mUnk_14.SetButtonVisible(0, 14, 0);
             }
@@ -467,24 +467,24 @@ s32 CMapScene::func_ov010_020d12d4() {
         case 3:
             if (mUnk_23c8[23] == 1 && mUnk_23b0 != 3) {
                 mUnk_23b4 = 3;
-                v1->func_0202208c(242);
+                v1->StartSeqArc(242);
                 v4 = 207;
                 s32 v5 = mUnk_14.GetComponentX(0, 3);
                 s32 v6 = mUnk_14.GetComponentY(0, 3);
                 mUnk_14.SetComponentPosition(0, 14, v5 + 24, v6 + 20);
                 mUnk_14.SetButtonVisible(0, 14, 1);
             } else if (mUnk_23c8[23] == 1 && mUnk_23b0 == 3) {
-                data_020b61b0.func_02022538(0, 30, 1);
-                data_020b61b0.func_02022538(1, 30, 1);
+                gScreenFaders.StartFadeOut(0, 30, 1);
+                gScreenFaders.StartFadeOut(1, 30, 1);
                 mUnk_10 = 5;
-                v1->func_0202208c(230);
+                v1->StartSeqArc(230);
                 mUnk_2454 = 13;
             }
             break;
         case 4:
             if (mUnk_23c8[30] == 1 && mUnk_23b0 != 4) {
                 mUnk_23b4 = 4;
-                v1->func_0202208c(242);
+                v1->StartSeqArc(242);
                 v4 = 300;
                 mUnk_14.SetButtonVisible(0, 14, 0);
             }
@@ -492,7 +492,7 @@ s32 CMapScene::func_ov010_020d12d4() {
         case 5:
             if (mUnk_23c8[31] == 1 && mUnk_23b0 != 5 && mUnk_23bc == 1) {
                 mUnk_23b4 = 5;
-                v1->func_0202208c(242);
+                v1->StartSeqArc(242);
                 v4 = 166;
                 mUnk_14.SetButtonVisible(0, 14, 0);
             }
@@ -500,7 +500,7 @@ s32 CMapScene::func_ov010_020d12d4() {
         case 6:
             if (mUnk_23c8[32] == 1 && mUnk_23b0 != 6) {
                 mUnk_23b4 = 6;
-                v1->func_0202208c(242);
+                v1->StartSeqArc(242);
                 v4 = 287;
                 mUnk_14.SetButtonVisible(0, 14, 0);
             }
@@ -508,7 +508,7 @@ s32 CMapScene::func_ov010_020d12d4() {
         case 7:
             if (mUnk_23c8[33] == 1 && mUnk_23b0 != 7 && mUnk_23c0 == 1) {
                 mUnk_23b4 = 7;
-                v1->func_0202208c(242);
+                v1->StartSeqArc(242);
                 v4 = 299;
                 mUnk_14.SetButtonVisible(0, 14, 0);
             }
@@ -516,14 +516,14 @@ s32 CMapScene::func_ov010_020d12d4() {
         case 8:
             if (mUnk_23c8[34] == 1 && mUnk_23b0 != 8 && mUnk_23c4 == 1) {
                 mUnk_23b4 = 8;
-                v1->func_0202208c(242);
+                v1->StartSeqArc(242);
                 v4 = 301;
                 mUnk_14.SetButtonVisible(0, 14, 0);
             }
             break;
         case 9:
             if (mUnk_2458 != 0 && mUnk_23b0 != 9) {
-                v1->func_0202208c(242);
+                v1->StartSeqArc(242);
                 mUnk_23b4 = 9;
                 v4 = 99;
                 mUnk_14.SetButtonVisible(0, 14, 0);

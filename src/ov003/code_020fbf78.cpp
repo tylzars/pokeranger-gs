@@ -151,8 +151,8 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                 mUnk_30->func_v5(1, 1);
                 mUnk_30->SetPositionXY(0x80000, 0x60000);
                 mUnk_30->Disable();
-                data_020b617c.func_02021c8c();
-                data_020b617c.func_02021d6c(0x87);
+                gSoundManager.func_02021c8c();
+                gSoundManager.LoadGroup(0x87);
                 data_020bd31c->func_0205a3a4(2);
                 gMessageWindow.ReleaseMessageWindow();
                 gMessageWindow.Init(1, 0, 1);
@@ -193,8 +193,8 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                     mUnk_10 = 0;
                     mUnk_16 = 4;
                 } else {
-                    data_020b61b0.func_02022538(0, 30, 1);
-                    data_020b61b0.func_02022538(1, 30, 1);
+                    gScreenFaders.StartFadeOut(0, 30, 1);
+                    gScreenFaders.StartFadeOut(1, 30, 1);
                     mUnk_10 = 0;
                     mUnk_16 = 7;
                 }
@@ -224,8 +224,8 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
                     mUnk_17 = 0;
                     mUnk_10 = 0;
                 } else {
-                    data_020b61b0.func_02022538(0, 30, 1);
-                    data_020b61b0.func_02022538(1, 30, 1);
+                    gScreenFaders.StartFadeOut(0, 30, 1);
+                    gScreenFaders.StartFadeOut(1, 30, 1);
                     mUnk_10 = 0;
                     mUnk_16 = 7;
                 }
@@ -235,16 +235,16 @@ s32 CCaptureCheckReleaseState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCom
             func_ov003_020fc6b8(a1);
             break;
         case 7:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 a4[1] = 200;
                 a3->func_v2(a4, 1);
                 return 1;
             }
             break;
     }
-    if (data_020b617c.func_02021c7c(0x57) == 0 && data_020b617c.func_02021c7c(0x58) == 0) {
-        data_020b617c.func_020219b4(0x58);
-        data_020b617c.func_02021b1c(0x57, 0);
+    if (gSoundManager.IsSeqPlaying(0x57) == 0 && gSoundManager.IsSeqPlaying(0x58) == 0) {
+        gSoundManager.LoadSeqGroup(0x58);
+        gSoundManager.StartSeq(0x57, 0);
     }
     return 0;
 }
@@ -302,7 +302,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                 data_020bd32c.func_0205d3ac(v11);
                 data_020bd31c->func_0205a3b0(0, v11);
                 gMessageWindow.SetMessageParam(0, mUnk_3c->mUnk_2e);
-                data_020b617c.func_0202208c(0x11c);
+                gSoundManager.StartSeqArc(0x11c);
                 mUnk_17 = 1;
                 mUnk_10 = 0;
             }
@@ -316,7 +316,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
                     v22->func_v5(1, 0);
                     v23 = mUnk_34;
                     v23->Disable();
-                    data_020b617c.func_020220ac(0x11c, 0);
+                    gSoundManager.StopSeqArc(0x11c, 0);
                     v24 = (*&data_020bd31c);
                     if (v24->func_0205ae88() == 0) {
                         v24->mUnk_1618 = 0;
@@ -333,8 +333,8 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
             break;
         case 2:
             if (func_ov003_020fc9fc() == 0) {
-                data_020b61b0.func_02022538(0, 0x1e, 1);
-                data_020b61b0.func_02022538(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mUnk_10 = 0;
                 mUnk_16 = 7;
                 return 1;
@@ -355,7 +355,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
     CActor *v8;
     Unk020031ac sp4;
 
-    UnkStruct_020b617c *pD = &data_020b617c;
+    SoundManager *pD = &gSoundManager;
 
     v1 = mUnk_18;
     if (v1 == 0) {
@@ -370,7 +370,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc9fc() {
         v5 = mUnk_30;
         v5->func_v5(2, 0);
         mUnk_30->mDrawImp.StartAfterimages(3, 8, 0x7fff, 0);
-        pD->func_020220cc(mUnk_3c->mUnk_2e, 0x40);
+        pD->StartStreamTwin(mUnk_3c->mUnk_2e, 0x40);
         mUnk_18 = 1;
     } else {
         switch (v1) {

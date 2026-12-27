@@ -6,39 +6,45 @@
 #include "main/code_02008470.h"
 #include "main/code_0200b4c0.h"
 
+// MessageBanner.mStatus
+#define BANNER_STATUS_NONE 0
+#define BANNER_STATUS_LOADING 1
+#define BANNER_STATUS_APPEARING 2
+#define BANNER_STATUS_SHOWN 3
+#define BANNER_STATUS_LEAVING 4
+#define BANNER_STATUS_DONE 5
 class MessageWindow;
-struct UnkStruct_0201e44c;
+struct MessageBanner;
 
-struct UnkStruct_0201e44c {
-    UnkStruct_0201e44c();
-    ~UnkStruct_0201e44c();
-    void func_0201e4f0();
-    void func_0201e56c();
-    void func_0201e5cc(s32 a1);
-    void func_0201e620();
-    void func_0201e65c();
-    void func_0201e788();
-    s32 func_0201e964();
-    void func_0201e9a8();
-    void func_0201ea34();
-    void func_0201eb90();
-    void func_0201eea0();
-    s32 func_0201f814();
-    void func_0201f838();
-    void func_0201ef60();
-    void func_0201f1a8();
+// Large cell animation shown by the message window; mKind picks the files and the motion.
+struct MessageBanner {
+    MessageBanner();
+    ~MessageBanner();
+    void Update();
+    void Draw();
+    void Start(s32 a1);
+    void Release();
+    void LoadDefaultKind();
+    void LoadKind22();
+    s32 InitKind24();
+    void LoadKind25();
+    void SetupDefaultKind();
+    void SetupKind22();
+    void SetupKind25();
+    s32 UpdateKind24();
+    void UpdateKind25();
+    void UpdateDefaultKind();
+    void UpdateKind22();
 
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct ObjFiles mUnk_10[4];
-    /* 1f0 */ struct CG2DCell mUnk_1f0[16];
-    /* a70 */ struct Unk020031ac mUnk_a70[16];
-    /* af0 */ s32 mUnk_af0;
+    /* 000 */ s32 mKind;
+    /* 004 */ s32 mStatus;
+    /* 008 */ s32 mState;
+    /* 00c */ s32 mStateFrames;
+    /* 010 */ struct ObjFiles mObjFiles[4];
+    /* 1f0 */ struct CG2DCell mCells[16];
+    /* a70 */ struct Unk020031ac mCellPositions[16];
+    /* af0 */ BOOL mIsLoaded;
 };
 
-s32 func_0201e44c(struct UnkStruct_0201e44c *a0);
-s32 func_0201e4ac(struct UnkStruct_0201e44c *a0);
-void func_0201e4ec(void *a0);
-void func_0201ee9c(void);
+void NopMessageBanner(void *banner);
+void NopSetupKind24(void);

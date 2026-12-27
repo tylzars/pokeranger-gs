@@ -212,7 +212,7 @@ s32 func_ov028_020d37cc(Unk020031ac *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov028_020d3228(a0->mUnk_00);
     if (v2 != 0) {
-        v3 = data_ov028_020dd700->mUnk_1e0.mUnk_00.func_02021700();
+        v3 = data_ov028_020dd700->mUnk_1e0.mUnk_00.GetScriptBlock();
         v2->mUnk_22c.func_02065940(v2->mUnk_250, 0x80);
         v2->mUnk_22c.Reset();
         v2->mUnk_22c.StartNamedFunction(v3, (void *) v1);
@@ -483,61 +483,61 @@ s32 func_ov028_020d3c80(s32 *a0) {
 }
 
 s32 func_ov028_020d3cc0(s32 *a0) {
-    data_020b617c.func_020219e4(a0[0]);
+    gSoundManager.LoadSeqGroupOtherTwin(a0[0]);
     return 0;
 }
 
 s32 func_ov028_020d3cdc(s32 *a0) {
-    data_020b617c.func_02021b1c(a0[0], a0[1]);
+    gSoundManager.StartSeq(a0[0], a0[1]);
     return 0;
 }
 
 s32 func_ov028_020d3cf8(s32 *a0) {
-    data_020b617c.func_02021c30(a0[0]);
+    gSoundManager.StopSeq(a0[0]);
     return 0;
 }
 
 void func_ov028_020d3d14(s32 *a0) {
-    data_020b617c.func_02021c7c(a0[0]);
+    gSoundManager.IsSeqPlaying(a0[0]);
 }
 
 s32 func_ov028_020d3d2c(s32 *a0) {
-    data_020b617c.func_02021c40(a0[0]);
+    gSoundManager.SetSeqTempoRatio(a0[0]);
     return 0;
 }
 
 s32 func_ov028_020d3d48(s32 *a0) {
-    data_020b617c.func_02021c50(a0[0]);
+    gSoundManager.SetSeqVolume(a0[0]);
     return 0;
 }
 
 s32 func_ov028_020d3d64(s32 *a0) {
-    data_020b617c.func_02021d6c(a0[0]);
+    gSoundManager.LoadGroup(a0[0]);
     return 0;
 }
 
 s32 func_ov028_020d3d80(s32 *a0) {
-    data_020b617c.func_0202208c(a0[0]);
+    gSoundManager.StartSeqArc(a0[0]);
     return 0;
 }
 
 s32 func_ov028_020d3d9c(s32 *a0) {
-    data_020b617c.func_0202209c(a0[0], a0[1]);
+    gSoundManager.StartSeqArcWithVolume(a0[0], a0[1]);
     return 0;
 }
 
 s32 func_ov028_020d3db8(s32 *a0) {
-    data_020b617c.func_020220ac(a0[0], a0[1]);
+    gSoundManager.StopSeqArc(a0[0], a0[1]);
     return 0;
 }
 
 s32 func_ov028_020d3dd4(s32 *a0) {
-    data_020b617c.func_020220cc(a0[0], 0x40);
+    gSoundManager.StartStreamTwin(a0[0], 0x40);
     return 0;
 }
 
 s32 func_ov028_020d3df4(s32 *a0) {
-    data_020b617c.func_020220ec(a0[0]);
+    gSoundManager.StopStream(a0[0]);
     return 0;
 }
 

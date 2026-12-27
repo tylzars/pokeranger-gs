@@ -41,17 +41,17 @@ CScriptData::CScriptData() {}
 CScriptData::~CScriptData() {}
 
 s32 CScriptData::OnLoad() {
-    return func_02021700() != 0;
+    return GetScriptBlock() != 0;
 }
 
-ScriptBlock *CScriptData::func_02021700() {
-    ScriptBlock *v1;
+ScriptBlock *CScriptData::GetScriptBlock() {
+    ScriptBlock *block;
 
-    v1 = (ScriptBlock *) mUnk_0c;
-    if (v1 && v1->mUnk_00 < v1) {
-        ((s32(*)(...)) func_0206588c)(v1);
+    block = (ScriptBlock *) mUnk_0c;
+    if (block && block->mUnk_00 < block) {
+        ((s32(*)(...)) func_0206588c)(block);
     }
-    return v1;
+    return block;
 }
 
-UnkStruct_020b617c data_020b617c;
+SoundManager gSoundManager;

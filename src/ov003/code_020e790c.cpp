@@ -638,8 +638,8 @@ void Unkov003_020e461c::func_ov003_020e8c3c(s32 a1) {
         q[v10] = mUnk_13c[v12];
         v9 += v15->mUnk_0e;
     }
-    data_020b617c.func_0202208c(0x175);
-    data_020b617c.func_020220cc(0x21d, 0x40);
+    gSoundManager.StartSeqArc(0x175);
+    gSoundManager.StartStreamTwin(0x21d, 0x40);
     s32 v13 = data_ov003_0211e224->mUnk_04 / 0x3c * 0x28 + 0x333;
     if (v13 > 0x1800) {
         v13 = 0x1800;

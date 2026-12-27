@@ -301,7 +301,7 @@ void CFieldWildPokemon::func_ov002_020fb808() {
     if (v2->func_v34(spc.mUnk_00, spc.mUnk_04, 0x14, mUnk_838->mUnk_44, 0x1e, 0x10) == 0) {
         return;
     }
-    data_020b617c.func_0202208c(0x1d);
+    gSoundManager.StartSeqArc(0x1d);
 }
 
 void CFieldWildPokemon::func_ov002_020fb938() {
@@ -1149,7 +1149,7 @@ void CFieldWildPokemon::func_ov002_020fd02c(s32 a1) {
             mUnk_bc8 = 0;
             func_v5(2, 0);
             SetFacingMode(1, 0);
-            data_020b617c.func_0202208c(7);
+            gSoundManager.StartSeqArc(7);
         case 1:
             if (mUnk_bc8 < 0) {
                 return;

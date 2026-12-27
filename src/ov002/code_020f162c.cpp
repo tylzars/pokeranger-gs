@@ -105,18 +105,18 @@ void CFieldTargetObjectClumbleFloor::func_v48(s32 a1, s32 a2, s32 a3, u16 a4, u1
 s32 CFieldTargetObjectClumbleFloor::func_v53(s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
-    __typeof__(data_020b617c) *gp;
+    __typeof__(gSoundManager) *gp;
 
     v1 = CFieldTargetObject::func_v53(a1, a2);
-    gp = &data_020b617c;
+    gp = &gSoundManager;
     if (v1 != 0) {
         v2 = mUnk_858;
         switch (v2) {
             case 1:
-                gp->func_020220dc(0x1f5, 0x40);
+                gp->StartStream(0x1f5, 0x40);
                 break;
             case 3:
-                gp->func_020220dc(0x1f6, 0x40);
+                gp->StartStream(0x1f6, 0x40);
                 break;
         }
     }

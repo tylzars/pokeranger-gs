@@ -180,7 +180,7 @@ void CWaterShotObject::func_ov023_020d4a74() {
             v4 = v3 + 1;
             mUnk_278 = v4;
             if (v4 >= mUnk_2a0->mUnk_24) {
-                data_020b617c.func_0202208c(0x1bf);
+                gSoundManager.StartSeqArc(0x1bf);
                 mUnk_270 = mUnk_270 | 2;
                 func_v5(8, 0);
             }
@@ -205,7 +205,7 @@ void CWaterShotObject::func_ov023_020d4a74() {
     mUnk_220 = mUnk_2a0->mUnk_08;
     mUnk_278 = 0;
     func_v5(2, 0);
-    data_020b617c.func_0202208c(0x1be);
+    gSoundManager.StartSeqArc(0x1be);
 }
 
 static inline s32 In4bf4(Unk020031ac *p, s32 t, s32 b) {

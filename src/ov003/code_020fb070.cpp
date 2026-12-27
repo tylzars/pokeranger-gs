@@ -143,7 +143,7 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
                     } else {
                         v4 = a1->mUnk_60.mUnk_29;
                         if (v4 > 0) {
-                            data_020b617c.func_0202208c(0x16f);
+                            gSoundManager.StartSeqArc(0x16f);
                             a1->mUnk_60.mUnk_28 = 1;
                             data_020bd31c->func_0205a3a4(2);
                             LoadBinaryFile((u8 *) &mUnk_10 + 0x38, 0xa55);
@@ -179,7 +179,7 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
             }
             break;
         case 3:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 a4->mUnk_01 = 0xc8;
                 a3->func_v2(a4, 1);
                 return 1;
@@ -217,7 +217,7 @@ void CCaptureResultState::func_ov003_020fb4a8() {
 
 void CCaptureResultState::func_ov003_020fb5f8(CCaptureContext *a1) {
     a1->func_ov003_020d41c8(0);
-    data_020b617c.func_0202208c(0x16f);
+    gSoundManager.StartSeqArc(0x16f);
     if (a1->mUnk_8c.mUnk_20 != 0) {
         a1->func_ov003_020d3d80(0xa);
         return;
@@ -226,8 +226,8 @@ void CCaptureResultState::func_ov003_020fb5f8(CCaptureContext *a1) {
         a1->func_ov003_020d3d80(0xb);
         return;
     }
-    data_020b61b0.func_02022538(0, 0x1e, 1);
-    data_020b61b0.func_02022538(1, 0x1e, 1);
+    gScreenFaders.StartFadeOut(0, 0x1e, 1);
+    gScreenFaders.StartFadeOut(1, 0x1e, 1);
     mUnk_06 = 0;
     mUnk_04 = 3;
 }

@@ -106,7 +106,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
                 mUnk_90->mFiles = &mUnk_18;
                 mUnk_90->SetAnimation(0, 0x1000, 0);
                 mUnk_04 = gMessageFiles.FindOrLoad(0x10000e9);
-                data_020b617c.func_0202208c(0x15a);
+                gSoundManager.StartSeqArc(0x15a);
                 func_ov003_02109744_inline(2);
             }
             break;
@@ -131,10 +131,10 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
                     a1->mUnk_df4.func_ov003_02112b94(6);
                     mUnk_16++;
                     func_ov003_02109744_inline(4);
-                    data_020b617c.func_0202208c(0x16f);
+                    gSoundManager.StartSeqArc(0x16f);
                     mUnk_0c = 0;
                 } else {
-                    data_020b617c.func_0202208c(0x16f);
+                    gSoundManager.StartSeqArc(0x16f);
                     func_ov003_02109744_inline(5);
                 }
             }
@@ -142,7 +142,7 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
         case 4:
             if (a1->mUnk_df4.mUnk_10 == 0) {
                 if (mUnk_0c == 0) {
-                    data_020b617c.func_0202208c(0x15a);
+                    gSoundManager.StartSeqArc(0x15a);
                     mUnk_0c = 1;
                 }
                 if (a->mPressed != 0 || (u16) (b->mPressed & 1) != 0) {
@@ -154,9 +154,9 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
                         a1->mUnk_df4.func_ov003_02112b94(6);
                         mUnk_0c = 0;
                         mUnk_16++;
-                        data_020b617c.func_0202208c(0x16f);
+                        gSoundManager.StartSeqArc(0x16f);
                     } else {
-                        data_020b617c.func_0202208c(0x16f);
+                        gSoundManager.StartSeqArc(0x16f);
                         func_ov003_02109744_inline(5);
                     }
                 }
@@ -168,9 +168,9 @@ s32 CSkyCaptureAddBrowserState::func_ov003_02109744(CSkyContext *a1, s32 a2, CCa
             a1->mUnk_e44 = 4;
             break;
     }
-    if (data_020b617c.func_02021c7c(0x57) == 0 && data_020b617c.func_02021c7c(0x58) == 0) {
-        data_020b617c.func_020219b4(0x58);
-        data_020b617c.func_02021b1c(0x57, 0);
+    if (gSoundManager.IsSeqPlaying(0x57) == 0 && gSoundManager.IsSeqPlaying(0x58) == 0) {
+        gSoundManager.LoadSeqGroup(0x58);
+        gSoundManager.StartSeq(0x57, 0);
     }
     mUnk_10 = a1->mUnk_23b0->func_ov003_020d41dc();
     mUnk_90->AdvanceAnimation();

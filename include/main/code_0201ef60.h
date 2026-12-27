@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-struct UnkStruct_0201e44c;
+struct MessageBanner;

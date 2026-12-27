@@ -96,8 +96,8 @@ void CDemoContinueState::func_v0(CDemoContext *param_1) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 9, 0x2f, 0x1d, 2);
     a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 2) & ~5;
     a1->mUnk_1c8 = a1->mUnk_1c8 | 0x30;
-    data_020b61b0.func_020224f0(0, 8, 0);
-    data_020b61b0.func_020224f0(1, 8, 0);
+    gScreenFaders.StartFadeIn(0, 8, 0);
+    gScreenFaders.StartFadeIn(1, 8, 0);
     mUnk_08 = 0;
     mUnk_0c = 0;
     mUnk_10 = 1;
@@ -113,7 +113,7 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
     v2 = &gMessageWindow;
     switch (v1) {
         case 0:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 v2->StartMessage(0x10000e8, 0xb, 0, 1, 0, 1, 1, 0);
                 mUnk_04 = 1;
             }
@@ -154,12 +154,12 @@ void CDemoContinueState::func_v1(CDemoContext *param_1, s32 a2) {
             break;
         case 7:
             param_1->mUnk_1c8 = param_1->mUnk_1c8 & ~0x10 & ~0x20;
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_04 = 8;
             break;
         case 8:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 if ((mUnk_08 & 1) != 0) {
                     param_1->func_ov028_020d2924(1, 1, 1);
                 }

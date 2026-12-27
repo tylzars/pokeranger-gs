@@ -19,7 +19,7 @@ struct BackupManager;
 class CCapturePokemon;
 
 class IDrawableListener;
-class UnkStruct_020b61b0;
+class ScreenFaders;
 struct Unk01ff8050B;
 struct ScriptBlock;
 struct Unk02022610;
@@ -593,5 +593,5 @@ extern Unk020b6208 data_020b6208;
 
 extern UnkStruct_020287f4 data_020b6468;
 
-void func_02022694(void);
-void func_020226a8(void);
+void EnableScreenFaders(void);
+void DisableScreenFaders(void);

@@ -104,7 +104,7 @@ void CCommuCaptureContext::Init(struct Unk01ff8050B **a1) {
     mUnk_224 = 0;
     mUnk_21c = 0;
     mUnk_214 = 0;
-    data_020b617c.func_02021e1c();
+    gSoundManager.func_02021e1c();
     mUnk_208 = (struct Unkov003_020fefb4B *) data_ov003_0212282c;
     func_ov003_020d1d38();
     v1 = func_ov003_020ffa44(this);

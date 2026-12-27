@@ -21,7 +21,7 @@ struct ScreenCopy;
 struct Unk0201b7f8;
 struct ScrollList;
 struct Unk020a1e78;
-class UnkStruct_020b617c;
+class SoundManager;
 struct Unk020bd31c;
 class CSingleDigitCounter;
 class CDoubleDigitCounter;
@@ -50,7 +50,7 @@ struct Unkov027_020dec64C {
     /* 1fa4 */ struct Unk0201b7f8 *mUnk_1fa4;
     /* 1fa8 */ u8 pad_1fa8[0x20];
     /* 1fc8 */ struct Unk020bd31c *mUnk_1fc8;
-    /* 1fcc */ UnkStruct_020b617c *mUnk_1fcc;
+    /* 1fcc */ SoundManager *mUnk_1fcc;
     /* 1fd0 */ s32 mUnk_1fd0;
     /* 1fd4 */ u8 pad_1fd4[0x18];
     /* 1fec */ s32 mUnk_1fec;
@@ -263,7 +263,7 @@ public:
 
     /* 0010 */ MenuManager mUnk_10;
     /* 2398 */ class MessageFiles *mUnk_2398;
-    /* 239c */ UnkStruct_020b617c *mUnk_239c;
+    /* 239c */ SoundManager *mUnk_239c;
     /* 23a0 */ s32 mUnk_23a0;
     /* 23a4 */ s32 mUnk_23a4;
     /* 23a8 */ s32 mUnk_23a8;

@@ -19,23 +19,23 @@ s32 func_ov023_020d12f8(s32 *a0) {
 }
 
 s32 func_ov023_020d1330(UnkS32x3 *a0) {
-    data_020b61b0.func_020224f0(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    gScreenFaders.StartFadeIn(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
 s32 func_ov023_020d134c(UnkS32x3 *a0) {
-    data_020b61b0.func_02022538(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
+    gScreenFaders.StartFadeOut(a0->mUnk_00, a0->mUnk_04, a0->mUnk_08);
     return 0;
 }
 
 s32 func_ov023_020d1368(s32 *a0) {
-    class UnkStruct_020b61b0 *v1;
+    class ScreenFaders *v1;
 
-    v1 = &data_020b61b0;
+    v1 = &gScreenFaders;
     if (!v1) {
         return 0;
     }
-    return v1->func_02022664(*a0);
+    return v1->IsFading(*a0);
 }
 
 s32 func_ov023_020d1390(UnkS32x3 *a0) {
@@ -403,7 +403,7 @@ s32 func_ov023_020d19b4(Unkov023_020d19b4Z *a0) {
     v1 = a0->mUnk_04;
     v2 = func_ov023_020d12d8(a0->mUnk_00);
     if (v2) {
-        v3 = data_ov023_020d9470.mUnk_1878.mUnk_00.func_02021700();
+        v3 = data_ov023_020d9470.mUnk_1878.mUnk_00.GetScriptBlock();
         v2->mUnk_720.func_02065940(v2->mUnk_744, 0x80);
         v2->mUnk_720.Reset();
         v2->mUnk_720.StartNamedFunction(v3, v1);

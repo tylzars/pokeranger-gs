@@ -188,12 +188,12 @@ s32 CCommuWaitingRoomState::func_ov002_02115fa8(CFieldContext *a1) {
 }
 
 s32 CCommuWaitingRoomState::func_ov002_02115ffc(CFieldContext *a1, CCommuDataManager *a2) {
-    class UnkStruct_020b61b0 *v1;
+    class ScreenFaders *v1;
     s32 v2;
 
-    v1 = &data_020b61b0;
+    v1 = &gScreenFaders;
     data_020b7cc8 = 0;
-    if (v1->func_02022664(0) || v1->func_02022664(1)) {
+    if (v1->IsFading(0) || v1->IsFading(1)) {
         return 0;
     }
     if (mUnk_94 != 0x2d && mUnk_94 != 0x2f) {
@@ -254,8 +254,8 @@ s32 CCommuWaitingRoomState::func_ov002_02116170(CCommuDataManager *a1) {
 }
 
 void CCommuWaitingRoomState::func_ov002_02116240(s32 a1) {
-    data_020b61b0.func_02022538(0, 0x1e, 1);
-    data_020b61b0.func_02022538(1, 0x1e, 1);
+    gScreenFaders.StartFadeOut(0, 0x1e, 1);
+    gScreenFaders.StartFadeOut(1, 0x1e, 1);
     mUnk_90 = 1;
     mUnk_94 = a1;
     mUnk_98 = 5;

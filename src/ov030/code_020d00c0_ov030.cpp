@@ -38,8 +38,8 @@ void CSignMemoScene::InitGraphics() {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
 }
 
 void CSignMemoScene::LoadResource() {
@@ -51,9 +51,9 @@ void CSignMemoScene::LoadResource() {
 }
 
 void CSignMemoScene::func_v15() {
-    data_020b617c.func_02021c8c();
-    data_020b617c.func_02021d6c(0x1fc);
-    data_020b617c.func_02021d6c(0x1fb);
+    gSoundManager.func_02021c8c();
+    gSoundManager.LoadGroup(0x1fc);
+    gSoundManager.LoadGroup(0x1fb);
     mUnk_14->func_ov030_020d05e0();
     mUnk_14->mUnk_64 = mPrevSceneId;
     mUnk_14->mUnk_58 |= 8;

@@ -19,7 +19,7 @@ void CFieldNormalStateBase::func_v0(CFieldContext *a1) {
         v2->mUnk_0c = &v1->mUnk_b0;
         v2->mUnk_70 = 0;
     }
-    data_020b617c.func_02022028();
+    gSoundManager.func_02022028();
     v1->mUnk_2184->func_ov002_02116a40_inline();
     v1->mUnk_b0.mUnk_5c = 0;
 }

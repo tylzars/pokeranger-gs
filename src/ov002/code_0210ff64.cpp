@@ -177,7 +177,7 @@ void CCommuContext::func_ov002_021100d8(s32 a1) {
                     s32 i = mUnk_23a8 + a1;
                     if (i >= 60) {
                         if (func_ov002_021100d8_inline2(b->func_v29())) {
-                            data_020b617c.func_0202208c(0x1f7);
+                            gSoundManager.StartSeqArc(0x1f7);
                         }
                         i = 0;
                     }
@@ -359,7 +359,7 @@ void CCommuPlayerManage::func_v9(s32 a1, CCommuDataManager *a2) {
                         case 3: {
                             if (e != 3) {
                                 CFieldContext *context = data_ov002_021260e0;
-                                data_020b617c.func_0202209c(
+                                gSoundManager.StartSeqArcWithVolume(
                                     29, context->func_ov002_020d8a9c(d->GetPosition(), 48, 96, 0x260));
                             }
                             Unk020031ac h;

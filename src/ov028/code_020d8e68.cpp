@@ -118,12 +118,12 @@ void CDemoSkyState::func_v1(CDemoContext *param_1, s32 a2) {
             break;
         case 1:
             a1->mUnk_1c8 = a1->mUnk_1c8 & ~0x40;
-            data_020b61b0.func_02022538(0, 4, 2);
-            data_020b61b0.func_02022538(1, 4, 2);
+            gScreenFaders.StartFadeOut(0, 4, 2);
+            gScreenFaders.StartFadeOut(1, 4, 2);
             mUnk_04 = 2;
             break;
         case 2:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 a1->mUnk_1c4 = 5;
             }
             break;

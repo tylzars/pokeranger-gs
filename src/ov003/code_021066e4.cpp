@@ -222,8 +222,8 @@ void CSkyCaptureBeforeState::func_v0(CStaffrollContext *a1) {
     mUnk_2c.func_ov003_02115c60(o);
     mUnk_2c.func_ov003_02115bac(0x1000115, 0);
     func_ov003_02117438(a->mUnk_23b0);
-    data_020b617c.func_020219b4(0x55);
-    data_020b617c.func_02021b1c(0x54, 0);
+    gSoundManager.LoadSeqGroup(0x55);
+    gSoundManager.StartSeq(0x54, 0);
     mUnk_20 = SYSTEM_WORK_PTR->mVblankCount;
     *(OSTick *) &mUnk_24 = OS_GetTick();
     mUnk_18 = 0;
@@ -249,20 +249,20 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             mUnk_18 = 1;
         case 1:
             if (mUnk_1c > 12) {
-                data_020b61b0.func_02022538(0, 8, 2);
+                gScreenFaders.StartFadeOut(0, 8, 2);
                 mUnk_1c = 0;
                 mUnk_18 = 2;
             } else if ((mUnk_1c >> 1) & 1) {
-                data_020b61b0.func_02022538(0, 0, 2);
+                gScreenFaders.StartFadeOut(0, 0, 2);
             } else {
-                data_020b61b0.func_020224f0(0, 0, 0);
+                gScreenFaders.StartFadeIn(0, 0, 0);
             }
             break;
         case 2:
-            if (data_020b61b0.func_02022664(0) == 0) {
-                data_020b617c.func_02021dc8();
-                data_020b617c.func_02021d6c(0xaf);
-                data_020b61b0.func_020224f0(0, 4, 0);
+            if (gScreenFaders.IsFading(0) == 0) {
+                gSoundManager.func_02021dc8();
+                gSoundManager.LoadGroup(0xaf);
+                gScreenFaders.StartFadeIn(0, 4, 0);
                 mUnk_1c = 0;
                 mUnk_18 = 4;
             }
@@ -270,13 +270,13 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
         case 3:
             break;
         case 4:
-            if (data_020b61b0.func_02022664(0) == 0) {
-                data_020b61b0.func_02022538(0, 4, 2);
+            if (gScreenFaders.IsFading(0) == 0) {
+                gScreenFaders.StartFadeOut(0, 4, 2);
                 mUnk_18 = 5;
             }
             break;
         case 5:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 func_ov003_02107494(a);
                 a->mUnk_222c = 0x3000c3;
                 func_ov003_0210fb5c(a->mUnk_e58);
@@ -286,11 +286,11 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             }
             break;
         case 6:
-            data_020b61b0.func_020224f0(0, 8, 0);
+            gScreenFaders.StartFadeIn(0, 8, 0);
             mUnk_18 = 7;
             break;
         case 7:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 CSkyPlayer *q = &a->mUnk_18;
 
                 Unk020031acB v(*q->GetPosition());
@@ -306,7 +306,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
                 if (mUnk_278 == 0) {
                     mUnk_18 = 9;
                 } else {
-                    data_020b61b0.func_02022538(0, 16, 1);
+                    gScreenFaders.StartFadeOut(0, 16, 1);
                     mUnk_18 = 15;
                 }
             }
@@ -320,7 +320,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             v.mUnk_00 = 0x80000;
             v.mUnk_04 = v1;
             mUnk_2c.func_ov003_02115eac(&v, 10, 1);
-            data_020b617c.func_0202208c(0x164);
+            gSoundManager.StartSeqArc(0x164);
             a->mUnk_df4.func_ov003_02112b74(4);
             mUnk_18 = 13;
             break;
@@ -342,7 +342,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
                 v.mUnk_04 = p->GetPosition()->mUnk_04;
                 v.mUnk_00 = -0x80000;
                 mUnk_2c.func_ov003_02115eac(&v, 10, 1);
-                data_020b617c.func_020220dc(0x21a, 64);
+                gSoundManager.StartStream(0x21a, 64);
                 mUnk_18 = 10;
             }
             break;
@@ -369,13 +369,13 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             }
             break;
         case 15:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 struct ActorData *k;
 
-                data_020b617c.func_02021d6c(0x150);
-                data_020b617c.func_02021d6c(0x151);
-                data_020b617c.func_0202208c(0x75);
-                data_020b61b0.func_020224f0(0, 1, 0);
+                gSoundManager.LoadGroup(0x150);
+                gSoundManager.LoadGroup(0x151);
+                gSoundManager.StartSeqArc(0x75);
+                gScreenFaders.StartFadeIn(0, 1, 0);
                 a->mUnk_cfc.func_ov003_02101e2c(31, 31, 0, 0x10000);
                 k = data_ov003_0211e4dc.FindData(data_ov003_02126550.mUnk_10, 0xffff, 5);
                 for (s32 i = 2; i < 4; i++) {
@@ -396,10 +396,10 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             break;
         case 16:
             if (mUnk_1c == 40) {
-                data_020b617c.func_0202208c(0x76);
+                gSoundManager.StartSeqArc(0x76);
             }
             if (!func_ov003_02107998()) {
-                data_020b61b0.func_02022538(0, 0, 2);
+                gScreenFaders.StartFadeOut(0, 0, 2);
                 mUnk_1c = 0;
                 func_ov003_02106bbc_inline(2)->func_ov003_0210b998(0x4000, 30);
                 func_ov003_02106bbc_inline(2)->func_ov003_0210ba24(0, 30);
@@ -411,7 +411,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             break;
         case 17:
             if (mUnk_1c == 1) {
-                data_020b61b0.func_020224f0(0, 4, 0);
+                gScreenFaders.StartFadeIn(0, 4, 0);
             }
             if (!func_ov003_02106bbc_inline(3)->func_ov003_02106bbc_inline2()) {
                 mUnk_1c = 0;
@@ -420,7 +420,7 @@ void CSkyCaptureBeforeState::Proc(CSkyContext *a, s32 b) {
             break;
         case 18:
             if (mUnk_1c == 60) {
-                data_020b617c.func_020220cc(
+                gSoundManager.StartStreamTwin(
                     data_020bd37c.func_0205f25c(data_ov003_02126550.mUnk_14[0].mUnk_08[0].mDirectionKind)->mUnk_2e, 64);
             }
             if (mUnk_1c >= 120) {

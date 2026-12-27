@@ -161,8 +161,8 @@ void CDemoErrorState::func_v0(CDemoContext *param_1) {
     }
     mUnk_08 = v4;
     p->StartMessage(v3, v2, 0, 1, 0, 1, 1, 0);
-    data_020b61b0.func_020224f0(0, 8, 0);
-    data_020b61b0.func_020224f0(1, 8, 0);
+    gScreenFaders.StartFadeIn(0, 8, 0);
+    gScreenFaders.StartFadeIn(1, 8, 0);
     mUnk_04 = 0;
 }
 
@@ -174,20 +174,20 @@ void CDemoErrorState::func_v1(CDemoContext *param_1, s32 a2) {
     v1 = mUnk_04;
     switch (v1) {
         case 0:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 mUnk_04 = mUnk_08;
             }
             break;
         case 3:
             v2 = (a1->mUnk_1c8 & 8) != 0;
             if (v2 == 0 && gMessageWindow.IsMessageActive() == 0 && func_ov028_020d28c0(a1, 9) == 1) {
-                data_020b61b0.func_02022538(0, 8, 1);
-                data_020b61b0.func_02022538(1, 8, 1);
+                gScreenFaders.StartFadeOut(0, 8, 1);
+                gScreenFaders.StartFadeOut(1, 8, 1);
                 mUnk_04 = 4;
             }
             break;
         case 4:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 a1->mUnk_168.func_ov028_020d5ac4();
                 a1->mUnk_1c4 = 2;
             }

@@ -45,14 +45,14 @@ void CCommuFieldGameOverState::func_v0(CFieldContext *a1) {
     mUnk_14 = 0;
     data_020b874c.mUnk_f90 = 0;
     mUnk_14 = 0;
-    data_020b617c.func_02021c30(0);
-    data_020b617c.func_02021968(0x35);
-    data_020b617c.func_02021b1c(0x34, 0);
+    gSoundManager.StopSeq(0);
+    gSoundManager.LoadSeqGroupTwin(0x35);
+    gSoundManager.StartSeq(0x34, 0);
     a1->func_v11(-1)->func_ov002_02100c18();
 }
 
 void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
-    UnkStruct_020b61b0 *v0 = &data_020b61b0;
+    ScreenFaders *v0 = &gScreenFaders;
     CCommuDataManager *v1;
     s32 v3;
     s32 i;
@@ -96,14 +96,14 @@ void CCommuFieldGameOverState::Proc(CFieldContext *a1, s32 a2) {
             data_020b874c.mUnk_1048[v1->func_v29()] = 1;
             func_02043c74(5, 0);
             mUnk_10 = 5;
-            v0->func_02022538(1, 0x3c, 1);
-            v0->func_02022538(0, 0x3c, 1);
+            v0->StartFadeOut(1, 0x3c, 1);
+            v0->StartFadeOut(0, 0x3c, 1);
             break;
         case 5:
-            if (v0->func_02022664(0) != 0) {
+            if (v0->IsFading(0) != 0) {
                 break;
             }
-            if (v0->func_02022664(1) != 0) {
+            if (v0->IsFading(1) != 0) {
                 break;
             }
             CCommuDataManager *v2 = data_020b99f8_inline();

@@ -101,8 +101,8 @@ void CDemoTitleState::func_v0(CDemoContext *param_1) {
     a1->mUnk_16c.mUnk_00 = (a1->mUnk_16c.mUnk_00 | 5) & ~2;
     a1->mUnk_1c8 = a1->mUnk_1c8 | 4;
     SetVisiblePlane_inline((GetVisiblePlane_inline() | 3) & ~0x18);
-    data_020b61b0.func_020225d8(0);
-    data_020b61b0.func_020225d8(1);
+    gScreenFaders.SetMaxBrightness(0);
+    gScreenFaders.SetMaxBrightness(1);
     v1 = &a1->mUnk_120;
     v1->mUnk_18[1].mUnk_14 = v1->mUnk_18[0].mUnk_14 = 0;
     v1->func_ov028_020d2c7c(0, 0, 0, 0x10000);
@@ -129,12 +129,12 @@ void CDemoTitleState::func_v1(CDemoContext *param_1, s32 a2) {
             if (func_ov028_020d28c0(a1, 9) != 1) {
                 return;
             }
-            data_020b61b0.func_02022538(0, 8, 1);
-            data_020b61b0.func_02022538(1, 8, 1);
+            gScreenFaders.StartFadeOut(0, 8, 1);
+            gScreenFaders.StartFadeOut(1, 8, 1);
             mUnk_04 = 1;
             break;
         case 1:
-            if (data_020b61b0.func_02022664(0) != 0) {
+            if (gScreenFaders.IsFading(0) != 0) {
                 return;
             }
             switch (a1->mUnk_660) {

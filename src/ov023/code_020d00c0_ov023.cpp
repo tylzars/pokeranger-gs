@@ -44,23 +44,23 @@ void CWaterScene::InitGraphics() {
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
 }
 
 void CWaterScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "WaterScene.cpp", 0x90, __FUNCTION__);
     mUnk_14 = &data_ov023_020d9470;
     func_ov023_020d0314();
-    data_020b61b0.func_020224f0(0, 0x1e, 0);
-    data_020b61b0.func_020224f0(1, 0x1e, 0);
+    gScreenFaders.StartFadeIn(0, 0x1e, 0);
+    gScreenFaders.StartFadeIn(1, 0x1e, 0);
 }
 
 void CWaterScene::func_ov023_020d0314() {
     SetSyscallPage(5, data_ov023_020d8c80);
-    data_020b617c.func_02021c8c();
-    data_020b617c.func_02021d6c(0xb0);
-    data_020b617c.func_02021c30(0);
+    gSoundManager.func_02021c8c();
+    gSoundManager.LoadGroup(0xb0);
+    gSoundManager.StopSeq(0);
     mUnk_14->func_ov023_020d0690();
     mUnk_14->func_ov023_020d08c0();
     mUnk_10 = (CWaterState *) mUnk_14->func_v1(3);
@@ -75,7 +75,7 @@ void CWaterScene::ReleaseResource() {
     mUnk_14->func_ov023_020d09d8();
     mUnk_14 = 0;
     func_0206515c();
-    data_020b617c.func_02021c30(0x14);
+    gSoundManager.StopSeq(0x14);
 }
 
 s32 CWaterScene::func_v2() {

@@ -75,7 +75,7 @@ public:
     CScriptData();
     virtual ~CScriptData();
     virtual s32 OnLoad();
-    ScriptBlock *func_02021700();
+    ScriptBlock *GetScriptBlock();
 };
 
 struct ActorDataRequest;

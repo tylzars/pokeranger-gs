@@ -31,7 +31,7 @@ s32 CFieldUpperSingle::func_v7() {
 
     mUnk_08.Update(0x1000);
     if (mUnk_2394 == 6) {
-        if (mUnk_239c == 0 && data_020b61b0.func_02022664(1) == 0) {
+        if (mUnk_239c == 0 && gScreenFaders.IsFading(1) == 0) {
             v1 = mUnk_2398;
             if (v1 >= 0) {
                 mUnk_08.SetButtonAnimation(1, v1, 1);
@@ -43,7 +43,7 @@ s32 CFieldUpperSingle::func_v7() {
             mUnk_239c = v2 + 1;
         } else if (v2 == 0x1e) {
             if (mUnk_2398 >= 0) {
-                data_020b617c.func_0202208c(5);
+                gSoundManager.StartSeqArc(5);
                 mUnk_08.SetButtonAnimation(1, mUnk_2398, 2);
             }
             mUnk_23a0 = mUnk_23a0 | (1 << mUnk_2398);

@@ -160,9 +160,9 @@ void CCaptureScene::ReleaseResource() {
         data_ov003_0211dde0 = 0;
     }
     func_0206515c();
-    data_020b617c.func_02021c30(0);
-    data_020b617c.func_020220ac(0x152, 0);
-    data_020b617c.func_0202215c();
+    gSoundManager.StopSeq(0);
+    gSoundManager.StopSeqArc(0x152, 0);
+    gSoundManager.StopPitchedSeqArc();
     gBinaryFileLoadManage->SetAsync(0, "CaptureScene.cpp", 0x130, __FUNCTION__);
 }
 

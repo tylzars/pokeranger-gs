@@ -150,13 +150,13 @@ void CGameTitleScene::LoadResource() {
     mUnk_14->mUnk_1e0.func_ov028_020d78c4();
     mUnk_14->mUnk_1e0.func_ov028_020d7910((s8 *) "title_init");
     mUnk_14->mUnk_1e0.func_ov028_020d78e0((s8 *) "title_main");
-    data_020b61b0.func_020224f0(0, 0x1e, 1);
-    data_020b61b0.func_020224f0(1, 0x1e, 1);
+    gScreenFaders.StartFadeIn(0, 0x1e, 1);
+    gScreenFaders.StartFadeIn(1, 0x1e, 1);
 }
 
 void CGameTitleScene::func_v14() {
     SetSyscallPage(0xe, data_ov028_020dceb4);
-    data_020b617c.func_02021d6c(0xfb);
+    gSoundManager.LoadGroup(0xfb);
     mUnk_14->func_ov028_020d233c();
     mUnk_10->func_v0(mUnk_14);
     mUnk_14->mUnk_1c4 = 0;

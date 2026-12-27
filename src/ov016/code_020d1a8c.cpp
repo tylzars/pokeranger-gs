@@ -87,17 +87,17 @@ void CFieldMenuSuspendScene::LoadResource() {
     gMessageWindow.Init(1, 0, 1);
     gMessageFiles.FindOrLoad(0x100010e);
     gMessageFiles.FindOrLoad(0x10000eb);
-    data_020b617c.func_02021c8c();
+    gSoundManager.func_02021c8c();
     gDisplaySystem.EnableDisplays();
     mUnk_10.Init(1, 0);
     mUnk_2398.func_0205f88c();
     data_020bd32c.func_0205e43c(0, 0);
     func_020227d8()->func_020228ec(0x41);
     ((gBinaryFileLoadManage))->SetAsync(v1, "FieldMenuSuspendScene.cpp", 0x9b, __FUNCTION__);
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 0x1e, 1);
-    data_020b61b0.func_020224f0(1, 0x1e, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 0x1e, 1);
+    gScreenFaders.StartFadeIn(1, 0x1e, 1);
 }
 
 void CFieldMenuSuspendScene::ReleaseResource() {
@@ -115,7 +115,7 @@ s32 CFieldMenuSuspendScene::func_v2() {
     gMessageWindow.Update();
     v1 = mUnk_24e0;
     if (v1 == 0) {
-        if (data_020b61b0.func_02022664(0) == 0) {
+        if (gScreenFaders.IsFading(0) == 0) {
             mUnk_24e0 = 1;
             return -2;
         }
@@ -124,12 +124,12 @@ s32 CFieldMenuSuspendScene::func_v2() {
             if (func_020227d8()->func_02022800() != 0) {
                 return -2;
             }
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_24e0 = 2;
             return -2;
         }
-        if (v1 == 2 && data_020b61b0.func_02022664(0) == 0) {
+        if (v1 == 2 && gScreenFaders.IsFading(0) == 0) {
             data_020bd32c.func_0205c4b0(0, 8);
             return 0x14;
         }

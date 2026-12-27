@@ -148,7 +148,7 @@ void Unkov003_020ea56cV::func_ov003_020ea1c8() {
 
     v1 = data_ov003_0211e4dc.FindData(0x18dc, 1, 0x45);
     if (data_ov003_0211e224->func_ov003_020d40cc() != 0) {
-        data_020b617c.func_02022058();
+        gSoundManager.func_02022058();
         gHeaps.SetCurrent(3);
         RequestActorData(&mUnk_4b4, mUnk_4f0->mUnk_00 + 0x6b7, 0x38, 0x4c, 0, 0, 0, 0, 0, 0);
         v2 = mUnk_4f8;
@@ -208,7 +208,7 @@ s32 Unkov003_020ea56cV::func_ov003_020ea378() {
             } else {
                 mUnk_f8.SetData(v2, 0);
             }
-            mUnk_2c = mUnk_d8->func_02021700();
+            mUnk_2c = mUnk_d8->GetScriptBlock();
             mUnk_30.Reset();
             v7 = data_ov003_0211e4dc.FindData(0x18e3, 1, 0x45);
             if (v7 != 0) {

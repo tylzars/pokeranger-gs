@@ -55,13 +55,13 @@ void CSignMemoOverwriteState::func_v0(CSignMemoContext *a1) {
     CSignMemoInputState::func_v0(a1);
     mUnk_c84 = 2;
     data_020bd32c.func_0205c43c(0xf, data_ov030_020d5ed0.func_ov030_020d0a58(a1->mUnk_9c));
-    data_020b61b0.func_020224f0(0, 0xf, 1);
-    data_020b61b0.func_020224f0(1, 0xf, 1);
+    gScreenFaders.StartFadeIn(0, 0xf, 1);
+    gScreenFaders.StartFadeIn(1, 0xf, 1);
     mUnk_04 = 1;
 }
 
 void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
-    UnkStruct_020b61b0 *v1 = &data_020b61b0;
+    ScreenFaders *v1 = &gScreenFaders;
     s32 v2;
     s32 v3;
 
@@ -74,7 +74,7 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
         case 4:
             break;
         case 5:
-            if (v1->func_02022664(0) != 0) {
+            if (v1->IsFading(0) != 0) {
                 return;
             }
             v2 = data_020b6d20.mUnk_c08;
@@ -99,13 +99,13 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x4);
             data_020b6d20.mUnk_c14 = 0x7fff;
-            v1->func_020224f0(0, 0xf, 1);
-            v1->func_020224f0(1, 0xf, 1);
+            v1->StartFadeIn(0, 0xf, 1);
+            v1->StartFadeIn(1, 0xf, 1);
             mUnk_04 = 8;
             break;
         }
         case 8:
-            if (v1->func_02022664(0) != 0) {
+            if (v1->IsFading(0) != 0) {
                 return;
             }
             gMessageWindow.StartMessage(0x1000104, 0x22, 0, 1, 0, 1, 1, 0);
@@ -125,28 +125,28 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
             gMessageWindow.CloseMessageWindow();
             if (v3 == MESSAGE_CHOICE_LEFT) {
                 data_020b6d20.func_0203f0f0(a1->mUnk_9c, 1);
-                v1->func_02022538(0, 0xf, 1);
-                v1->func_02022538(1, 0xf, 1);
+                v1->StartFadeOut(0, 0xf, 1);
+                v1->StartFadeOut(1, 0xf, 1);
                 mUnk_04 = 6;
             } else {
-                v1->func_02022538(0, 0xf, 1);
-                v1->func_02022538(1, 0xf, 1);
+                v1->StartFadeOut(0, 0xf, 1);
+                v1->StartFadeOut(1, 0xf, 1);
                 mUnk_04 = 10;
             }
             break;
         case 10:
-            if (v1->func_02022664(0) != 0) {
+            if (v1->IsFading(0) != 0) {
                 return;
             }
             GXS_SetVisiblePlane(0x10);
-            mUnk_0c->func_02020abc();
+            mUnk_0c->DiscardStroke();
             (mUnk_10.GetActor(1))->Enable();
-            v1->func_020224f0(0, 0xf, 1);
-            v1->func_020224f0(1, 0xf, 1);
+            v1->StartFadeIn(0, 0xf, 1);
+            v1->StartFadeIn(1, 0xf, 1);
             mUnk_04 = 1;
             break;
         case 6:
-            if (v1->func_02022664(0) == 0) {
+            if (v1->IsFading(0) == 0) {
                 a1->mUnk_54 = 1;
             }
             break;
@@ -154,7 +154,7 @@ void CSignMemoOverwriteState::func_v1(CSignMemoContext *a1, s32 a2) {
 }
 
 s32 CSignMemoOverwriteState::func_v8(CSignMemoContext *a1) {
-    mUnk_0c->func_02020bc8();
+    mUnk_0c->GetScore();
     return mUnk_3c == a1->mUnk_9c;
 }
 

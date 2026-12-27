@@ -258,7 +258,7 @@ void CFieldTargetObject::func_ov002_020ee218(s32 a1) {
         return;
     }
     if (mUnk_7c0 == 0) {
-        data_020b617c.func_0202208c(a1);
+        gSoundManager.StartSeqArc(a1);
         return;
     }
     v1 = data_ov002_021260e0;
@@ -266,7 +266,7 @@ void CFieldTargetObject::func_ov002_020ee218(s32 a1) {
     if (v2 <= 0) {
         return;
     }
-    data_020b617c.func_0202209c(a1, v2);
+    gSoundManager.StartSeqArcWithVolume(a1, v2);
 }
 
 s32 CFieldTargetObject::func_v53(s32 a1, s32 a2) {
@@ -372,11 +372,11 @@ s32 CFieldTargetObject::func_v1(CFieldContext *a1, s32 a2, s32 a3) {
                     a1->mUnk_1f48->mUnk_18 = 1;
                     a1->mUnk_1f48->func_ov002_021068a8(2, 1, 1, 0);
                     func_ov002_020f7764(0x3f0, 0xb4);
-                    data_020b617c.func_0202208c(4);
+                    gSoundManager.StartSeqArc(4);
                     data_ov002_021298b0.func_ov002_020ecc30(&mUnk_804);
                 }
             } else {
-                struct ScriptBlock *v5 = data_ov002_021260e0->mUnk_2030.func_02021700();
+                struct ScriptBlock *v5 = data_ov002_021260e0->mUnk_2030.GetScriptBlock();
                 if (v5 != 0) {
                     char v4[32];
 
@@ -463,10 +463,10 @@ s32 CFieldTargetObject::func_ov002_020ee93c(CFieldContext *a1) {
                         a1->mUnk_1f48->mUnk_18 = 1;
                         a1->mUnk_1f48->func_ov002_021068a8(2, 1, 1, 0);
                         func_ov002_020f7764(0x3f0, 0xb4);
-                        data_020b617c.func_0202208c(4);
+                        gSoundManager.StartSeqArc(4);
                     }
                 } else {
-                    v3 = data_ov002_021260e0->mUnk_2030.func_02021700();
+                    v3 = data_ov002_021260e0->mUnk_2030.GetScriptBlock();
                     if (v3 != 0) {
                         mUnk_87c.mStackTop = (mUnk_87c.mStackTop - 1);
                         *mUnk_87c.mStackTop = mUnk_08;

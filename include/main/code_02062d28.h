@@ -19,7 +19,7 @@ struct Unk020114d4;
 Mover;
 struct ScriptBlock;
 struct LoadedMessageFile;
-class UnkStruct_020b617c;
+class SoundManager;
 class CPokemonSkill;
 class CTutorialManage;
 struct Unkov002_020ea6c4;
@@ -281,7 +281,7 @@ struct Unk020108b8 {
     /* 3b88 */ u8 pad_3b88[0x2c];
     /* 3bb4 */ s32 mUnk_3bb4;
     /* 3bb8 */ u8 pad_3bb8[0x43c];
-    /* 3ff4 */ UnkStruct_020b617c *mUnk_3ff4;
+    /* 3ff4 */ SoundManager *mUnk_3ff4;
 };
 
 struct UnkStruct_02062f84 {

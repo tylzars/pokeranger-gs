@@ -117,12 +117,12 @@ s32 Unkov003_020e92ac::func_ov003_020e93ac(s32 a1) {
             mUnk_c54 = 0;
             if (mUnk_c68->mUnk_159 == 1) {
                 mUnk_c60 = 1;
-                data_020b61b0.func_02022538(0, 5, 2);
+                gScreenFaders.StartFadeOut(0, 5, 2);
             }
         }
     }
-    if (mUnk_c60 == 1 && data_020b61b0.func_02022664(0) == 0) {
-        data_020b61b0.func_020224f0(0, 5, 2);
+    if (mUnk_c60 == 1 && gScreenFaders.IsFading(0) == 0) {
+        gScreenFaders.StartFadeIn(0, 5, 2);
         mUnk_c60 = 0;
     }
     v6 = mUnk_c64 == 1;

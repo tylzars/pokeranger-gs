@@ -47,26 +47,26 @@ u8 data_ov023_020d93bc[5] = "init";
 
 void Unkov023_020d7dfc::func_ov023_020d7ec0() {
     mUnk_30.func_02065940(mUnk_54, 0x80);
-    mUnk_30.RunNamedFunction(mUnk_00.func_02021700(), data_ov023_020d93bc, 0);
+    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), data_ov023_020d93bc, 0);
 }
 
 void Unkov023_020d7dfc::func_ov023_020d7efc(s8 *a1) {
     mUnk_30.Reset();
-    mUnk_30.StartNamedFunction(mUnk_00.func_02021700(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
 }
 
 void Unkov023_020d7dfc::func_ov023_020d7f2c(s8 *a1) {
-    if (mUnk_30.RunNamedFunction(mUnk_18.func_02021700(), a1, 0) != -1) {
+    if (mUnk_30.RunNamedFunction(mUnk_18.GetScriptBlock(), a1, 0) != -1) {
         return;
     }
-    mUnk_30.RunNamedFunction(mUnk_00.func_02021700(), a1, 0);
+    mUnk_30.RunNamedFunction(mUnk_00.GetScriptBlock(), a1, 0);
 }
 
 void Unkov023_020d7dfc::func_ov023_020d7f80(s8 *a1) {
-    if (mUnk_30.StartNamedFunction(mUnk_18.func_02021700(), a1) != 0) {
+    if (mUnk_30.StartNamedFunction(mUnk_18.GetScriptBlock(), a1) != 0) {
         return;
     }
-    mUnk_30.StartNamedFunction(mUnk_00.func_02021700(), a1);
+    mUnk_30.StartNamedFunction(mUnk_00.GetScriptBlock(), a1);
 }
 
 s32 Unkov023_020d7dfc::func_ov023_020d7fc8() {

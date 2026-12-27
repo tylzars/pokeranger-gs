@@ -80,14 +80,14 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
                 reg_G2_WIN0H = 0xff;
                 reg_G2_WIN0V = 0x6060;
                 mUnk_10 = 0x60;
-                data_020b61b0.func_020224f0(0, 5, 1);
+                gScreenFaders.StartFadeIn(0, 5, 1);
                 a1->func_v4();
                 if (func_ov003_020d1634() != 0) {
                     a1->func_v19();
                 }
                 a1->mUnk_20 = 1;
                 a1->mUnk_48 = 1;
-                data_020b617c.func_0202208c(0x162);
+                gSoundManager.StartSeqArc(0x162);
                 func_ov003_020fcd44(2);
             }
             break;
@@ -121,7 +121,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
             if (mUnk_08 >= 120) {
                 if (a1->func_v17() != 0 || func_ov003_020fd49c(a1) != 0 || mUnk_18 != 0) {
                     a1->mUnk_31 = 0;
-                    data_020b61b0.func_02022538(0, 5, 2);
+                    gScreenFaders.StartFadeOut(0, 5, 2);
                     func_ov003_020fcd44(6);
                 } else {
                     mUnk_08 = 120;
@@ -133,7 +133,7 @@ s32 CCaptureIntrusionState::func_ov003_020fcd54(CCaptureContext *a1, s32 a2, CCa
         case 5:
             if (func_ov003_020fd49c(a1) != 0) {
                 a1->mUnk_31 = 0;
-                data_020b61b0.func_02022538(0, 5, 2);
+                gScreenFaders.StartFadeOut(0, 5, 2);
                 func_ov003_020fcd44(6);
             }
             break;
@@ -297,7 +297,7 @@ s32 CCaptureIntrusionState::func_ov003_020fd4e0(CCaptureContext *a1) {
 CCaptureDataChangeState::CCaptureDataChangeState() {}
 
 void CCaptureDataChangeState::Init(CCaptureContext *a1) {
-    data_020b61b0.func_02022538(0, 5, 2);
+    gScreenFaders.StartFadeOut(0, 5, 2);
     mUnk_08 = 0;
     mUnk_0a = 0;
 }
@@ -310,7 +310,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
     s32 v1;
     CBinaryFileLoadManage *v2;
     s32 v3;
-    class UnkStruct_020b617c *v5;
+    class SoundManager *v5;
     CCapturePokemonManage *v7;
     CBinaryFileLoadManage *v8;
     s32 v9;
@@ -329,18 +329,18 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                         data_ov003_0211e230->mUnk_00[0]->func_ov003_020e2e68();
                         data_ov003_0211e230->func_ov003_020e4a8c();
                     }
-                    v5 = &data_020b617c;
+                    v5 = &gSoundManager;
                     v5->func_02021dc8();
-                    v5->func_02021d6c(0x87);
-                    v5->func_02021d6c(0x7f);
-                    v5->func_02021d6c(0x73);
-                    v5->func_02021d6c(0x8f);
+                    v5->LoadGroup(0x87);
+                    v5->LoadGroup(0x7f);
+                    v5->LoadGroup(0x73);
+                    v5->LoadGroup(0x8f);
                     if (a1->func_ov003_020d40cc() && (*&data_ov003_0211e230) &&
                         data_ov003_0211e230->mUnk_00[0]->mUnk_33b0 != 0) {
-                        v5->func_02021d6c(0xd2);
-                        v5->func_02021d6c(0xbc);
+                        v5->LoadGroup(0xd2);
+                        v5->LoadGroup(0xbc);
                     }
-                    v5->func_02021c40(0x100);
+                    v5->SetSeqTempoRatio(0x100);
                     v7 = data_ov003_0211e22c;
                     if (v7->func_ov003_020f3ef4() != 0) {
                         v7->func_ov003_020f3f4c();
@@ -356,7 +356,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
             v8 = (*&gBinaryFileLoadManage);
             v9 = v8->mQueueReadIndex != v8->mQueueWriteIndex;
             if (v9 == 0) {
-                data_020b617c.func_02021e10();
+                gSoundManager.func_02021e10();
                 mUnk_08 = 0;
                 mUnk_0a = 2;
                 v10 = data_ov003_0211e230;

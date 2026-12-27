@@ -110,7 +110,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                 mUnk_94.mFiles = &mUnk_1c;
                 mUnk_94.SetAnimation(0, 0x1000, 0);
                 mUnk_08 = gMessageFiles.FindOrLoad(0x10000e9);
-                data_020b617c.func_0202208c(0x15a);
+                gSoundManager.StartSeqArc(0x15a);
                 func_ov003_020fb8a8_inline(2);
             }
             break;
@@ -135,10 +135,10 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                     a1->mUnk_08->func_ov003_020d5c54(4);
                     mUnk_10++;
                     func_ov003_020fb8a8_inline(4);
-                    data_020b617c.func_0202208c(0x16f);
+                    gSoundManager.StartSeqArc(0x16f);
                     mUnk_14 = 0;
                 } else {
-                    data_020b617c.func_0202208c(0x16f);
+                    gSoundManager.StartSeqArc(0x16f);
                     func_ov003_020fb8a8_inline(5);
                 }
             }
@@ -146,7 +146,7 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
         case 4:
             if (a1->mUnk_08->mUnk_10 == 0) {
                 if (mUnk_14 == 0) {
-                    data_020b617c.func_0202208c(0x15a);
+                    gSoundManager.StartSeqArc(0x15a);
                     mUnk_14 = 1;
                 }
                 if (a1->func_ov003_020d4110() != 0) {
@@ -157,9 +157,9 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
                         a1->mUnk_08->func_ov003_020d5c54(4);
                         mUnk_14 = 0;
                         mUnk_10++;
-                        data_020b617c.func_0202208c(0x16f);
+                        gSoundManager.StartSeqArc(0x16f);
                     } else {
-                        data_020b617c.func_0202208c(0x16f);
+                        gSoundManager.StartSeqArc(0x16f);
                         func_ov003_020fb8a8_inline(5);
                     }
                 }
@@ -170,13 +170,13 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
             if (a1->func_ov003_020d3ca4() != 0) {
                 a1->func_ov003_020d3d80(11);
             } else {
-                data_020b61b0.func_02022538(0, 30, 1);
-                data_020b61b0.func_02022538(1, 30, 1);
+                gScreenFaders.StartFadeOut(0, 30, 1);
+                gScreenFaders.StartFadeOut(1, 30, 1);
                 func_ov003_020fb8a8_inline(6);
             }
             break;
         case 6:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 a4->mUnk_01 = 200;
                 a3->func_v2(a4, 1);
                 return 1;
@@ -188,9 +188,9 @@ s32 CCaptureAddBrowserState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureComma
         mUnk_94.AdvanceAnimation();
         mUnk_11c->func_v9(0);
     }
-    if (data_020b617c.func_02021c7c(0x57) == 0 && data_020b617c.func_02021c7c(0x58) == 0) {
-        data_020b617c.func_020219b4(0x58);
-        data_020b617c.func_02021b1c(0x57, 0);
+    if (gSoundManager.IsSeqPlaying(0x57) == 0 && gSoundManager.IsSeqPlaying(0x58) == 0) {
+        gSoundManager.LoadSeqGroup(0x58);
+        gSoundManager.StartSeq(0x57, 0);
     }
     return 0;
 }

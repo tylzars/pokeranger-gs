@@ -71,7 +71,7 @@ void ScrollList::SetButtonAnimations(s32 upPressedAnim, s32 upAnim, s32 upDisabl
 void ScrollList::Update() {
     CTouchPanel *touch;
     s32 pressedId;
-    UnkStruct_020b617c *sound = &data_020b617c;
+    SoundManager *sound = &gSoundManager;
     s32 repeatedId;
 
     if (mEnabled == FALSE) {
@@ -154,7 +154,7 @@ void ScrollList::Update() {
                 s32 cursorX = mManager->GetComponentX(0, mCursorId);
                 s32 row = (touchY - mY) / 0x10;
                 if (row < mItemCount) {
-                    sound->func_0202208c(0xf2);
+                    sound->StartSeqArc(0xf2);
                     mRow = row;
                     mManager->SetComponentPosition(0, mCursorId, cursorX, mCursorHomeY + row * 0x10);
                 }
@@ -172,7 +172,7 @@ void ScrollList::Update() {
 }
 
 void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
-    UnkStruct_020b617c *sound = &data_020b617c;
+    SoundManager *sound = &gSoundManager;
     s32 scrollX = mManager->GetBgScrollX(0, 0);
     s32 scrollY = mManager->GetBgScrollY(0, 0);
     s32 isImmediate = 0;
@@ -188,7 +188,7 @@ void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
                 mManager->StartComponentMove(0, mCursorId, upX, upY - 0x10, frames);
                 mRow--;
                 if (mSoundEnabled != FALSE) {
-                    sound->func_0202208c(0xf2);
+                    sound->StartSeqArc(0xf2);
                 }
                 return;
             }
@@ -208,7 +208,7 @@ void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
             }
             mScroll--;
             if (mSoundEnabled != FALSE) {
-                sound->func_0202208c(0xf2);
+                sound->StartSeqArc(0xf2);
             }
             if (mScroll == 0 && mBarY != mBarMinY) {
                 mBarY = mBarMinY;
@@ -223,7 +223,7 @@ void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
                 mManager->StartComponentMove(0, mCursorId, downX, downY + 0x10, frames);
                 mRow++;
                 if (mSoundEnabled != FALSE) {
-                    sound->func_0202208c(0xf2);
+                    sound->StartSeqArc(0xf2);
                 }
                 return;
             }
@@ -243,7 +243,7 @@ void ScrollList::Move(s32 direction, s32 frames, s32 movesCursor) {
             }
             mScroll++;
             if (mSoundEnabled != FALSE) {
-                sound->func_0202208c(0xf2);
+                sound->StartSeqArc(0xf2);
             }
             if (mScroll == mItemCount - mVisibleRowCount) {
                 mBarY = mBarMaxY;

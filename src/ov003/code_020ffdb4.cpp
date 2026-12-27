@@ -137,7 +137,7 @@ void CSkyScene::ReleaseResource() {
     mUnk_14->func_v5();
     mUnk_14 = 0;
     func_0206515c();
-    data_020b617c.func_02021c30(0x14);
+    gSoundManager.StopSeq(0x14);
     gMessageWindow.ReleaseMessageWindow();
 }
 

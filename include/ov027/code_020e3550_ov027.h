@@ -7,7 +7,7 @@ class UnkStruct_ov027_020e3984;
 class UnkStruct_ov027_020e3748;
 class UnkStruct_ov027_020e3460;
 class MenuManager;
-class UnkStruct_020b617c;
+class SoundManager;
 
 class UnkStruct_ov027_020e3984;
 class UnkStruct_ov027_020e3984;

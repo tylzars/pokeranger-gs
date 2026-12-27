@@ -55,7 +55,7 @@
 #include "fx_mtx44.h"
 
 void Unkov003_020e45d8::func_ov003_020e4864(s32 a1) {
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
     CCaptureContext *v2;
     u32 v3;
     CCapturePlayer *v4;
@@ -64,7 +64,7 @@ void Unkov003_020e45d8::func_ov003_020e4864(s32 a1) {
     s32 v7;
     s32 v8;
 
-    v1 = (&data_020b617c);
+    v1 = (&gSoundManager);
     mUnk_10 = func_ov003_020e4d80(mUnk_00);
     v2 = data_ov003_0211e224;
     for (v3 = 0; v3 < 4; v3++) {
@@ -92,12 +92,12 @@ void Unkov003_020e45d8::func_ov003_020e4864(s32 a1) {
         func_ov003_020e4aec();
     }
     if (func_ov003_020e4f10(mUnk_00) == 0) {
-        v1->func_0202215c();
+        v1->StopPitchedSeqArc();
     }
     if (func_ov003_020e4f88(mUnk_00) != 0) {
         return;
     }
-    v1->func_020220ac(0x152, 0);
+    v1->StopSeqArc(0x152, 0);
 }
 
 void Unkov003_020e45d8::func_ov003_020e4948() {

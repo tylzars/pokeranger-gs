@@ -824,7 +824,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 *b, 
             break;
         }
         case 0x8f:
-            data_020b617c.func_0202208c(0xa4);
+            gSoundManager.StartSeqArc(0xa4);
             break;
         case 0x90: {
             struct Unk02023f64 f;
@@ -837,7 +837,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 *b, 
             } else {
                 f.mUnk_00 = 0;
                 f.mUnk_04 = 0x8000;
-                data_020b617c.func_0202208c(0xa4);
+                gSoundManager.StartSeqArc(0xa4);
             }
             func_02023f64_inline2(&b->mUnk_34, &f);
             break;
@@ -864,7 +864,7 @@ CEnvEffectBase *UnkStruct_020287f4::func_02023f64(s32 a, UnkStruct_02023088 *b, 
             break;
         }
         case 0x34:
-            data_020b617c.func_0202208c(0x1de);
+            gSoundManager.StartSeqArc(0x1de);
             break;
         case 0x33:
             b->mUnk_54 = 2;
@@ -1051,7 +1051,7 @@ s32 UnkStruct_020287f4::func_02024b2c(s32 a1, UnkStruct_02023088 *a2, s32 a3) {
     v1 = a1;
     switch (v1) {
         case 0x34:
-            data_020b617c.func_0202208c(0x1de);
+            gSoundManager.StartSeqArc(0x1de);
             break;
         case 0x59:
         case 0x5a:
@@ -3353,7 +3353,7 @@ void UnkStruct_020287f4::func_02027cac(s32 a1) {
                         mUnk_4e8.func_02029d8c(v8 + 1);
                     }
                     if (v7 - 1 == 0x29) {
-                        data_020b617c.func_02021d6c(0x17e);
+                        gSoundManager.LoadGroup(0x17e);
                     }
                 }
             }

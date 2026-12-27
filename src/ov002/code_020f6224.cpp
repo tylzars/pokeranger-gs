@@ -618,11 +618,11 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     }
     if (v5 >= 0 && a1 != 0) {
         if (mUnk_7c0 == 0) {
-            data_020b617c.func_0202208c(v5);
+            gSoundManager.StartSeqArc(v5);
         } else {
             v9 = v1->func_ov002_020d8a9c(GetPosition(), 0, 0x60, 0x15e);
             if (v9 > 0) {
-                data_020b617c.func_0202209c(v5, v9);
+                gSoundManager.StartSeqArcWithVolume(v5, v9);
             }
         }
     }

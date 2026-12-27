@@ -59,34 +59,34 @@
 #include "main/code_020667e0.h"
 #include "main/code_02005188.h"
 
-UnkStruct_020b617c::UnkStruct_020b617c() {
-    mUnk_00 = 0;
+SoundManager::SoundManager() {
+    mSoundSystem = NULL;
 }
 
-UnkStruct_020b617c::~UnkStruct_020b617c() {
+SoundManager::~SoundManager() {
     SoundSystem *v1;
 
-    v1 = mUnk_00;
-    if (v1 != 0) {
+    v1 = mSoundSystem;
+    if (v1 != NULL) {
         delete v1;
-        mUnk_00 = 0;
+        mSoundSystem = NULL;
     }
 }
 
-void UnkStruct_020b617c::func_02021770() {
-    SoundSystem *v1;
-    SoundSystem *v2;
+void SoundManager::Init() {
+    SoundSystem *soundSystem;
+    SoundSystem *newSoundSystem;
 
-    v1 = mUnk_00;
-    if (!v1) {
-        v2 = new SoundSystem();
-        mUnk_00 = v2;
-        v2->Init();
+    soundSystem = mSoundSystem;
+    if (!soundSystem) {
+        newSoundSystem = new SoundSystem();
+        mSoundSystem = newSoundSystem;
+        newSoundSystem->Init();
     } else {
-        v1->ClearSeqHeap();
-        mUnk_00->ResetHeap();
+        soundSystem->ClearSeqHeap();
+        mSoundSystem->ResetHeap();
     }
-    mUnk_04 = -1;
+    mBaseHeapState = -1;
     mUnk_08 = -1;
     mUnk_0c = -1;
     mUnk_10 = -1;
@@ -96,337 +96,337 @@ void UnkStruct_020b617c::func_02021770() {
     data_020bd32c.func_0205c43c(6, 0);
     data_020bd32c.func_0205c43c(7, 0);
     data_020bd32c.func_0205c43c(8, 0);
-    mUnk_20 = -1;
-    mUnk_24 = -1;
+    mSavedSeqGroup = -1;
+    mSavedSeqNumber = -1;
 }
 
-void UnkStruct_020b617c::func_02021814() {
-    mUnk_04 = -1;
+void SoundManager::ResetSavedStates() {
+    mBaseHeapState = -1;
     mUnk_08 = -1;
     mUnk_0c = -1;
     mUnk_10 = -1;
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    mUnk_20 = -1;
-    mUnk_24 = -1;
+    mSavedSeqGroup = -1;
+    mSavedSeqNumber = -1;
 }
 
-void UnkStruct_020b617c::func_02021840() {
-    mUnk_00->Update();
+void SoundManager::Update() {
+    mSoundSystem->Update();
 }
 
-void UnkStruct_020b617c::func_02021850() {
-    s32 v1;
-    SoundSystem *v2;
+void SoundManager::LoadMapSeqGroup() {
+    s32 seqGroup;
+    SoundSystem *soundSystem;
 
-    if (func_02021af8() != 0) {
+    if (HasStoredSeq() != 0) {
         return;
     }
     if (func_02021c0c() != 0) {
         return;
     }
-    v1 = data_020bd32c.func_0205d944();
-    v2 = mUnk_00;
-    if (v1 == v2->mSeqGroup) {
+    seqGroup = data_020bd32c.func_0205d944();
+    soundSystem = mSoundSystem;
+    if (seqGroup == soundSystem->mSeqGroup) {
         return;
     }
-    v2->StopSeq(0);
-    mUnk_00->ClearSeqHeap();
-    mUnk_00->LoadSeqGroup(v1);
+    soundSystem->StopSeq(0);
+    mSoundSystem->ClearSeqHeap();
+    mSoundSystem->LoadSeqGroup(seqGroup);
 }
 
-void UnkStruct_020b617c::func_020218b4() {
-    s32 v1;
+void SoundManager::RestoreMapSeqGroup() {
+    s32 seqGroup;
 
-    v1 = data_020bd32c.func_0205d944();
-    func_02021b7c();
+    seqGroup = data_020bd32c.func_0205d944();
+    ClearStoredSeq();
     func_02021bb4();
-    mUnk_00->StopSeq(0);
-    mUnk_00->ClearSeqHeap();
-    mUnk_00->LoadSeqGroup(v1);
+    mSoundSystem->StopSeq(0);
+    mSoundSystem->ClearSeqHeap();
+    mSoundSystem->LoadSeqGroup(seqGroup);
 }
 
-void UnkStruct_020b617c::func_02021900(s32 a1) {
-    s32 v1;
+void SoundManager::StartMapSeq(s32 fadeFrames) {
+    s32 seqNumber;
 
     if (data_020bd32c.func_0205c3a4(6) != 0) {
         return;
     }
-    v1 = data_020bd32c.func_0205d980();
-    if (v1 == mUnk_00->mSeqNumber && func_02021c7c(v1) != 0) {
+    seqNumber = data_020bd32c.func_0205d980();
+    if (seqNumber == mSoundSystem->mSeqNumber && IsSeqPlaying(seqNumber) != 0) {
         return;
     }
-    mUnk_00->StartSeq(v1, a1);
+    mSoundSystem->StartSeq(seqNumber, fadeFrames);
 }
 
-void UnkStruct_020b617c::func_02021968(s32 a1) {
-    mUnk_00->StopSeq(0);
-    mUnk_00->ClearSeqHeap();
-    mUnk_00->LoadSeqGroup(a1);
+void SoundManager::LoadSeqGroupTwin(s32 seqGroup) {
+    mSoundSystem->StopSeq(0);
+    mSoundSystem->ClearSeqHeap();
+    mSoundSystem->LoadSeqGroup(seqGroup);
 }
 
-void UnkStruct_020b617c::func_02021998() {
-    mUnk_20 = mUnk_00->mSeqGroup;
-    mUnk_24 = mUnk_00->mSeqNumber;
+void SoundManager::SaveSeq() {
+    mSavedSeqGroup = mSoundSystem->mSeqGroup;
+    mSavedSeqNumber = mSoundSystem->mSeqNumber;
 }
 
-void UnkStruct_020b617c::func_020219b4(s32 a1) {
-    mUnk_00->StopSeq(0);
-    mUnk_00->ClearSeqHeap();
-    mUnk_00->LoadSeqGroup(a1);
+void SoundManager::LoadSeqGroup(s32 seqGroup) {
+    mSoundSystem->StopSeq(0);
+    mSoundSystem->ClearSeqHeap();
+    mSoundSystem->LoadSeqGroup(seqGroup);
 }
 
-void UnkStruct_020b617c::func_020219e4(s32 a1) {
-    mUnk_00->StopSeq(0);
-    mUnk_00->ClearSeqHeap();
-    mUnk_00->LoadSeqGroup(a1);
+void SoundManager::LoadSeqGroupOtherTwin(s32 seqGroup) {
+    mSoundSystem->StopSeq(0);
+    mSoundSystem->ClearSeqHeap();
+    mSoundSystem->LoadSeqGroup(seqGroup);
 }
 
-void UnkStruct_020b617c::func_02021a14() {
-    mUnk_00->StopSeq(0);
-    mUnk_00->ClearSeqHeap();
-    mUnk_00->LoadSeqGroup(mUnk_20);
-    mUnk_20 = -1;
+void SoundManager::LoadSavedSeqGroup() {
+    mSoundSystem->StopSeq(0);
+    mSoundSystem->ClearSeqHeap();
+    mSoundSystem->LoadSeqGroup(mSavedSeqGroup);
+    mSavedSeqGroup = -1;
 }
 
-void UnkStruct_020b617c::func_02021a48(s32 a1) {
-    mUnk_00->StartSeq(mUnk_24, a1);
-    mUnk_24 = -1;
+void SoundManager::StartSavedSeq(s32 fadeFrames) {
+    mSoundSystem->StartSeq(mSavedSeqNumber, fadeFrames);
+    mSavedSeqNumber = -1;
 }
 
-s32 UnkStruct_020b617c::func_02021a6c() {
-    s32 v1;
+BOOL SoundManager::HasSavedSeq() {
+    s32 savedGroup;
 
-    v1 = mUnk_20;
-    if (v1 == -1) {
-        if (v1 == -1 && mUnk_24 == -1) {
-            return 0;
+    savedGroup = mSavedSeqGroup;
+    if (savedGroup == -1) {
+        if (savedGroup == -1 && mSavedSeqNumber == -1) {
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-void UnkStruct_020b617c::func_02021a8c() {
-    mUnk_00->StopSeq(0);
-    mUnk_00->ClearSeqHeap();
-    mUnk_00->LoadSeqGroup(data_020bd32c.func_0205c3a4(7));
+void SoundManager::LoadStoredSeqGroup() {
+    mSoundSystem->StopSeq(0);
+    mSoundSystem->ClearSeqHeap();
+    mSoundSystem->LoadSeqGroup(data_020bd32c.func_0205c3a4(7));
 }
 
-void UnkStruct_020b617c::func_02021ac8(s32 a1) {
-    mUnk_00->StartSeq(data_020bd32c.func_0205c3a4(8), a1);
+void SoundManager::StartStoredSeq(s32 fadeFrames) {
+    mSoundSystem->StartSeq(data_020bd32c.func_0205c3a4(8), fadeFrames);
 }
 
-BOOL UnkStruct_020b617c::func_02021af8() {
+BOOL SoundManager::HasStoredSeq() {
     return data_020bd32c.func_0205c3a4(6) == 1;
 }
 
-void UnkStruct_020b617c::func_02021b1c(s32 a1, s32 a2) {
-    mUnk_00->StartSeq(a1, a2);
+void SoundManager::StartSeq(s32 seqNumber, s32 fadeFrames) {
+    mSoundSystem->StartSeq(seqNumber, fadeFrames);
 }
 
-void UnkStruct_020b617c::func_02021b2c() {
+void SoundManager::StoreSeq() {
     data_020bd32c.func_0205c43c(6, 1);
-    data_020bd32c.func_0205c43c(7, mUnk_00->mSeqGroup & 0xff);
-    data_020bd32c.func_0205c43c(8, mUnk_00->mSeqNumber & 0xff);
+    data_020bd32c.func_0205c43c(7, mSoundSystem->mSeqGroup & 0xff);
+    data_020bd32c.func_0205c43c(8, mSoundSystem->mSeqNumber & 0xff);
 }
 
-void UnkStruct_020b617c::func_02021b7c() {
+void SoundManager::ClearStoredSeq() {
     data_020bd32c.func_0205c43c(6, 0);
 }
 
-void UnkStruct_020b617c::func_02021b98() {
+void SoundManager::func_02021b98() {
     data_020bd32c.func_0205c43c(0x1a, 1);
 }
 
-void UnkStruct_020b617c::func_02021bb4() {
+void SoundManager::func_02021bb4() {
     data_020bd32c.func_0205c43c(0x1a, 0);
 }
 
-void UnkStruct_020b617c::func_02021bd0(s32 a1) {
-    mUnk_00->StopSeq(0);
-    mUnk_00->ClearSeqHeap();
-    mUnk_00->LoadSeqGroup(0x19);
-    mUnk_00->StartSeq(0x18, 0);
+void SoundManager::func_02021bd0(s32 unused) {
+    mSoundSystem->StopSeq(0);
+    mSoundSystem->ClearSeqHeap();
+    mSoundSystem->LoadSeqGroup(0x19);
+    mSoundSystem->StartSeq(0x18, 0);
 }
 
-BOOL UnkStruct_020b617c::func_02021c0c() {
+BOOL SoundManager::func_02021c0c() {
     return data_020bd32c.func_0205c3a4(0x1a) == 1;
 }
 
-void UnkStruct_020b617c::func_02021c30(s32 a1) {
-    mUnk_00->StopSeq(a1);
+void SoundManager::StopSeq(s32 fadeFrames) {
+    mSoundSystem->StopSeq(fadeFrames);
 }
 
-void UnkStruct_020b617c::func_02021c40(s32 a1) {
-    mUnk_00->SetSeqTempoRatio(a1);
+void SoundManager::SetSeqTempoRatio(s32 ratio) {
+    mSoundSystem->SetSeqTempoRatio(ratio);
 }
 
-void UnkStruct_020b617c::func_02021c50(s32 a1) {
-    mUnk_00->SetSeqVolume(a1);
+void SoundManager::SetSeqVolume(s32 volume) {
+    mSoundSystem->SetSeqVolume(volume);
 }
 
-void UnkStruct_020b617c::func_02021c60(s32 a1, s32 a2) {
-    mUnk_00->MoveSeqVolume(a1, a2);
+void SoundManager::MoveSeqVolume(s32 volume, s32 frames) {
+    mSoundSystem->MoveSeqVolume(volume, frames);
 }
 
-s32 UnkStruct_020b617c::func_02021c70() {
-    return mUnk_00->mSeqTempoRatio;
+s32 SoundManager::GetSeqTempoRatio() {
+    return mSoundSystem->mSeqTempoRatio;
 }
 
-s32 UnkStruct_020b617c::func_02021c7c(s32 a1) {
-    return mUnk_00->IsSeqPlaying(a1);
+BOOL SoundManager::IsSeqPlaying(s32 seqNumber) {
+    return mSoundSystem->IsSeqPlaying(seqNumber);
 }
 
-void UnkStruct_020b617c::func_02021c8c() {
-    mUnk_04 = -1;
+void SoundManager::func_02021c8c() {
+    mBaseHeapState = -1;
     mUnk_08 = -1;
     mUnk_0c = -1;
     mUnk_10 = -1;
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    mUnk_00->ResetHeap();
-    mUnk_00->LoadGroup(0xe5);
-    func_02021e64();
+    mSoundSystem->ResetHeap();
+    mSoundSystem->LoadGroup(0xe5);
+    SaveBaseHeapState();
 }
 
-void UnkStruct_020b617c::func_02021cd4(s32 a1) {
-    mUnk_00->LoadGroup(a1);
+void SoundManager::LoadGroupTwin(s32 group) {
+    mSoundSystem->LoadGroup(group);
 }
 
-void UnkStruct_020b617c::func_02021ce4() {
+void SoundManager::func_02021ce4() {
     func_02021e8c();
 }
 
-void UnkStruct_020b617c::func_02021cf0(s32 a1) {
-    mUnk_00->LoadGroup(a1);
+void SoundManager::LoadGroupOtherTwin(s32 group) {
+    mSoundSystem->LoadGroup(group);
 }
 
-void UnkStruct_020b617c::func_02021d00() {
+void SoundManager::func_02021d00() {
     func_02021eb4();
 }
 
-void UnkStruct_020b617c::func_02021d0c(s32 a1) {
+void SoundManager::func_02021d0c(s32 group) {
     func_02021fbc();
-    if (a1 >= 0) {
-        mUnk_00->LoadGroup(a1);
+    if (group >= 0) {
+        mSoundSystem->LoadGroup(group);
     }
     func_02021edc();
 }
 
-void UnkStruct_020b617c::func_02021d3c(s32 a1) {
+void SoundManager::func_02021d3c(s32 group) {
     func_02021ff4();
-    if (a1 >= 0) {
-        mUnk_00->LoadGroup(a1);
+    if (group >= 0) {
+        mSoundSystem->LoadGroup(group);
     }
     func_02021f04();
 }
 
-void UnkStruct_020b617c::func_02021d6c(s32 a1) {
-    mUnk_00->LoadGroup(a1);
+void SoundManager::LoadGroup(s32 group) {
+    mSoundSystem->LoadGroup(group);
 }
 
-void UnkStruct_020b617c::func_02021d7c() {
-    mUnk_04 = -1;
+void SoundManager::func_02021d7c() {
+    mBaseHeapState = -1;
     mUnk_08 = -1;
     mUnk_0c = -1;
     mUnk_10 = -1;
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    mUnk_00->ResetHeap();
-    mUnk_00->LoadGroup(0x1fb);
-    func_02021e64();
+    mSoundSystem->ResetHeap();
+    mSoundSystem->LoadGroup(0x1fb);
+    SaveBaseHeapState();
 }
 
-void UnkStruct_020b617c::func_02021dc8() {
-    mUnk_04 = -1;
+void SoundManager::func_02021dc8() {
+    mBaseHeapState = -1;
     mUnk_08 = -1;
     mUnk_0c = -1;
     mUnk_10 = -1;
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    mUnk_00->ResetHeap();
-    mUnk_00->LoadGroup(0xd0);
+    mSoundSystem->ResetHeap();
+    mSoundSystem->LoadGroup(0xd0);
     func_02021f2c();
 }
 
-void UnkStruct_020b617c::func_02021e10() {
+void SoundManager::func_02021e10() {
     func_02021f54();
 }
 
-void UnkStruct_020b617c::func_02021e1c() {
-    mUnk_04 = -1;
+void SoundManager::func_02021e1c() {
+    mBaseHeapState = -1;
     mUnk_08 = -1;
     mUnk_0c = -1;
     mUnk_10 = -1;
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    mUnk_00->ResetHeap();
-    mUnk_00->LoadGroup(0xd1);
+    mSoundSystem->ResetHeap();
+    mSoundSystem->LoadGroup(0xd1);
     func_02021f2c();
 }
 
-void UnkStruct_020b617c::func_02021e64() {
-    if (mUnk_04 != -1) {
+void SoundManager::SaveBaseHeapState() {
+    if (mBaseHeapState != -1) {
         return;
     }
-    mUnk_04 = mUnk_00->SaveHeapState();
+    mBaseHeapState = mSoundSystem->SaveHeapState();
 }
 
-void UnkStruct_020b617c::func_02021e8c() {
+void SoundManager::func_02021e8c() {
     if (mUnk_08 != -1) {
         return;
     }
-    mUnk_08 = mUnk_00->SaveHeapState();
+    mUnk_08 = mSoundSystem->SaveHeapState();
 }
 
-void UnkStruct_020b617c::func_02021eb4() {
+void SoundManager::func_02021eb4() {
     if (mUnk_0c != -1) {
         return;
     }
-    mUnk_0c = mUnk_00->SaveHeapState();
+    mUnk_0c = mSoundSystem->SaveHeapState();
 }
 
-void UnkStruct_020b617c::func_02021edc() {
+void SoundManager::func_02021edc() {
     if (mUnk_10 != -1) {
         return;
     }
-    mUnk_10 = mUnk_00->SaveHeapState();
+    mUnk_10 = mSoundSystem->SaveHeapState();
 }
 
-void UnkStruct_020b617c::func_02021f04() {
+void SoundManager::func_02021f04() {
     if (mUnk_14 != -1) {
         return;
     }
-    mUnk_14 = mUnk_00->SaveHeapState();
+    mUnk_14 = mSoundSystem->SaveHeapState();
 }
 
-void UnkStruct_020b617c::func_02021f2c() {
+void SoundManager::func_02021f2c() {
     if (mUnk_18 != -1) {
         return;
     }
-    mUnk_18 = mUnk_00->SaveHeapState();
+    mUnk_18 = mSoundSystem->SaveHeapState();
 }
 
-void UnkStruct_020b617c::func_02021f54() {
+void SoundManager::func_02021f54() {
     if (mUnk_1c != -1) {
         return;
     }
-    mUnk_1c = mUnk_00->SaveHeapState();
+    mUnk_1c = mSoundSystem->SaveHeapState();
 }
 
-void UnkStruct_020b617c::func_02021f7c() {
-    s32 v1;
+void SoundManager::LoadBaseHeapState() {
+    s32 level;
 
-    v1 = mUnk_04;
-    if (v1 == -1) {
+    level = mBaseHeapState;
+    if (level == -1) {
         return;
     }
-    mUnk_00->LoadHeapState(v1);
+    mSoundSystem->LoadHeapState(level);
     mUnk_08 = -1;
     mUnk_0c = -1;
     mUnk_10 = -1;
@@ -435,361 +435,361 @@ void UnkStruct_020b617c::func_02021f7c() {
     mUnk_1c = -1;
 }
 
-void UnkStruct_020b617c::func_02021fbc() {
-    s32 v1;
+void SoundManager::func_02021fbc() {
+    s32 level;
 
-    v1 = mUnk_0c;
-    if (v1 == -1) {
+    level = mUnk_0c;
+    if (level == -1) {
         return;
     }
-    mUnk_00->LoadHeapState(v1);
+    mSoundSystem->LoadHeapState(level);
     mUnk_10 = -1;
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
 }
 
-void UnkStruct_020b617c::func_02021ff4() {
-    s32 v1;
+void SoundManager::func_02021ff4() {
+    s32 level;
 
-    v1 = mUnk_10;
-    if (v1 == -1) {
+    level = mUnk_10;
+    if (level == -1) {
         return;
     }
-    mUnk_00->LoadHeapState(v1);
+    mSoundSystem->LoadHeapState(level);
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
 }
 
-void UnkStruct_020b617c::func_02022028() {
-    s32 v1;
+void SoundManager::func_02022028() {
+    s32 level;
 
-    v1 = mUnk_14;
-    if (v1 == -1) {
+    level = mUnk_14;
+    if (level == -1) {
         return;
     }
-    mUnk_00->LoadHeapState(v1);
+    mSoundSystem->LoadHeapState(level);
     mUnk_18 = -1;
     mUnk_1c = -1;
 }
 
-void UnkStruct_020b617c::func_02022058() {
-    s32 v1;
+void SoundManager::func_02022058() {
+    s32 level;
 
-    v1 = mUnk_1c;
-    if (v1 == -1) {
+    level = mUnk_1c;
+    if (level == -1) {
         return;
     }
-    mUnk_00->LoadHeapState(v1);
+    mSoundSystem->LoadHeapState(level);
     mUnk_08 = -1;
     mUnk_0c = -1;
     mUnk_10 = -1;
 }
 
-void UnkStruct_020b617c::func_0202208c(s32 a1) {
-    mUnk_00->StartSeqArc(a1);
+void SoundManager::StartSeqArc(s32 index) {
+    mSoundSystem->StartSeqArc(index);
 }
 
-void UnkStruct_020b617c::func_0202209c(s32 a1, s32 a2) {
-    mUnk_00->StartSeqArcWithVolume(a1, a2);
+void SoundManager::StartSeqArcWithVolume(s32 index, s32 volume) {
+    mSoundSystem->StartSeqArcWithVolume(index, volume);
 }
 
-void UnkStruct_020b617c::func_020220ac(s32 a1, s32 a2) {
-    mUnk_00->StopSeqArc(a1, a2);
+void SoundManager::StopSeqArc(s32 index, s32 fadeFrames) {
+    mSoundSystem->StopSeqArc(index, fadeFrames);
 }
 
-void UnkStruct_020b617c::func_020220bc(s32 a1) {
-    mUnk_00->SetSeqArcVolume(a1);
+void SoundManager::SetSeqArcVolume(s32 volume) {
+    mSoundSystem->SetSeqArcVolume(volume);
 }
 
-void UnkStruct_020b617c::func_020220cc(s32 a1, s32 a2) {
-    mUnk_00->StartStream(a1, a2);
+void SoundManager::StartStreamTwin(s32 streamNo, s32 pan) {
+    mSoundSystem->StartStream(streamNo, pan);
 }
 
-void UnkStruct_020b617c::func_020220dc(s32 a1, s32 a2) {
-    mUnk_00->StartStream(a1, a2);
+void SoundManager::StartStream(s32 streamNo, s32 pan) {
+    mSoundSystem->StartStream(streamNo, pan);
 }
 
-void UnkStruct_020b617c::func_020220ec(s32 a1) {
-    mUnk_00->StopStream(a1);
+void SoundManager::StopStream(s32 fadeFrames) {
+    mSoundSystem->StopStream(fadeFrames);
 }
 
-s32 UnkStruct_020b617c::func_020220fc() {
-    return mUnk_00->IsStreamPlaying();
+BOOL SoundManager::IsStreamPlaying() {
+    return mSoundSystem->IsStreamPlaying();
 }
 
-void UnkStruct_020b617c::func_0202210c() {
-    mUnk_04 = -1;
+void SoundManager::ResetHeap() {
+    mBaseHeapState = -1;
     mUnk_08 = -1;
     mUnk_0c = -1;
     mUnk_10 = -1;
     mUnk_14 = -1;
     mUnk_18 = -1;
     mUnk_1c = -1;
-    mUnk_00->ResetHeap();
+    mSoundSystem->ResetHeap();
 }
 
-void UnkStruct_020b617c::func_0202213c(s32 a1) {
-    mUnk_00->StartPitchedSeqArc(a1);
+void SoundManager::StartPitchedSeqArc(s32 index) {
+    mSoundSystem->StartPitchedSeqArc(index);
 }
 
-void UnkStruct_020b617c::func_0202214c(s32 a1) {
-    mUnk_00->SetPitchedSeqArcPitch(a1);
+void SoundManager::SetPitchedSeqArcPitch(s32 pitch) {
+    mSoundSystem->SetPitchedSeqArcPitch(pitch);
 }
 
-void UnkStruct_020b617c::func_0202215c() {
-    mUnk_00->StopPitchedSeqArc();
+void SoundManager::StopPitchedSeqArc() {
+    mSoundSystem->StopPitchedSeqArc();
 }
 
 CFaderBase::CFaderBase() {
-    func_020221a8(this);
+    ResetFader(this);
 }
 
 CFaderBase::~CFaderBase() {}
 
-void func_020221a8(CFaderBase *a0) {
-    a0->func_020221b4();
+void ResetFader(CFaderBase *fader) {
+    fader->Reset();
 }
 
-void CFaderBase::func_020221b4() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_1c = 0;
-    mUnk_10 = 1;
+void CFaderBase::Reset() {
+    mIsStarted = FALSE;
+    mTimer = 0;
+    mBrightness = 0;
+    mMode = 1;
 }
 
-void CFaderBase::func_020221d0(s32 a1) {
-    s32 v1;
-    s32 v2;
+void CFaderBase::Update(s32 frames) {
+    s32 timer;
+    s32 remaining;
 
-    v1 = mUnk_08;
-    if (v1 <= 0) {
+    timer = mTimer;
+    if (timer <= 0) {
         return;
     }
-    v2 = v1 - a1;
-    mUnk_08 = v2;
-    if (v2 < 0) {
-        mUnk_08 = 0;
+    remaining = timer - frames;
+    mTimer = remaining;
+    if (remaining < 0) {
+        mTimer = 0;
     }
-    if (mUnk_04 != 1) {
+    if (mIsStarted != TRUE) {
         return;
     }
-    func_02022234();
+    ComputeBrightness();
 }
 
-void CFaderBase::func_02022204() {
-    if (mUnk_20 == 0) {
+void CFaderBase::WriteBrightness() {
+    if (mIsPending == FALSE) {
         return;
     }
-    func_v3(mUnk_1c);
-    mUnk_20 = 0;
+    SetBrightness(mBrightness);
+    mIsPending = FALSE;
 }
 
-void CFaderBase::func_02022234() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void CFaderBase::ComputeBrightness() {
+    s32 timer;
+    s32 brightness;
+    s32 frameCount;
 
-    v1 = mUnk_08;
-    if (v1 < 0) {
-        v2 = mUnk_18;
-        mUnk_08 = 0;
+    timer = mTimer;
+    if (timer < 0) {
+        brightness = mEndBrightness;
+        mTimer = 0;
     } else {
-        v3 = mUnk_0c;
-        v2 = (v1 * mUnk_14 + mUnk_18 * (v3 - v1)) / v3;
+        frameCount = mFrameCount;
+        brightness = (timer * mStartBrightness + mEndBrightness * (frameCount - timer)) / frameCount;
     }
-    mUnk_1c = v2;
-    mUnk_20 = 1;
+    mBrightness = brightness;
+    mIsPending = TRUE;
 }
 
-void CFaderBase::func_02022284(s32 a1, s16 a2, s32 a3) {
-    if (a1 == 0) {
-        func_v3(a3);
-        mUnk_20 = 0;
-        mUnk_08 = 0;
-        mUnk_0c = 0;
-        mUnk_1c = a3;
+void CFaderBase::StartFade(s32 frames, s16 startBrightness, s32 endBrightness) {
+    if (frames == 0) {
+        SetBrightness(endBrightness);
+        mIsPending = FALSE;
+        mTimer = 0;
+        mFrameCount = 0;
+        mBrightness = endBrightness;
         return;
     }
-    mUnk_04 = 1;
-    mUnk_0c = a1;
-    mUnk_08 = a1;
-    mUnk_14 = a2;
-    mUnk_1c = a2;
-    mUnk_18 = a3;
-    mUnk_20 = 1;
+    mIsStarted = TRUE;
+    mFrameCount = frames;
+    mTimer = frames;
+    mStartBrightness = startBrightness;
+    mBrightness = startBrightness;
+    mEndBrightness = endBrightness;
+    mIsPending = TRUE;
 }
 
-void CFaderBase::func_020222e4(s32 a1, s32 a2) {
-    s32 v1;
+void CFaderBase::StartFadeIn(s32 frames, s32 newMode) {
+    s32 mode;
 
-    if (a2 != 0) {
-        mUnk_10 = a2;
+    if (newMode != 0) {
+        mMode = newMode;
     }
-    v1 = mUnk_10;
-    if (v1 == 2) {
-        func_02022284(a1, 0x10, 0);
+    mode = mMode;
+    if (mode == 2) {
+        StartFade(frames, 0x10, 0);
         return;
     }
-    if (v1 != 1) {
+    if (mode != 1) {
         return;
     }
-    func_02022284(a1, -0x10, 0);
+    StartFade(frames, -0x10, 0);
 }
 
-void CFaderBase::func_02022324(s32 a1, s32 a2) {
-    s32 v1;
+void CFaderBase::StartFadeOut(s32 frames, s32 newMode) {
+    s32 mode;
 
-    if (a2 != 0) {
-        mUnk_10 = a2;
+    if (newMode != 0) {
+        mMode = newMode;
     }
-    v1 = mUnk_10;
-    if (v1 == 2) {
-        func_02022284(a1, func_v2(), 0x10);
+    mode = mMode;
+    if (mode == 2) {
+        StartFade(frames, GetBrightness(), 0x10);
         return;
     }
-    if (v1 != 1) {
+    if (mode != 1) {
         return;
     }
-    func_02022284(a1, func_v2(), -0x10);
+    StartFade(frames, GetBrightness(), -0x10);
 }
 
-s32 CFaderBase::func_020223a4() {
-    s32 v1;
+BOOL CFaderBase::IsFadedOut() {
+    s32 brightness;
 
-    if (mUnk_08 > 0) {
-        return mUnk_18 == 0x10;
+    if (mTimer > 0) {
+        return mEndBrightness == 0x10;
     }
-    v1 = func_v2();
-    return v1 == 0x10 || v1 == -0x10;
+    brightness = GetBrightness();
+    return brightness == 0x10 || brightness == -0x10;
 }
 
-UnkStruct_020b61b0::UnkStruct_020b61b0() {
-    func_02022474();
+ScreenFaders::ScreenFaders() {
+    Init();
 }
 
-UnkStruct_020b61b0::~UnkStruct_020b61b0() {
-    func_02022494();
+ScreenFaders::~ScreenFaders() {
+    Release();
 }
 
-void UnkStruct_020b61b0::func_02022474() {
-    mUnk_48 = 1;
-    func_020221a8(&mUnk_00);
-    func_020221a8(&mUnk_24);
+void ScreenFaders::Init() {
+    mEnabled = TRUE;
+    ResetFader(&mMainFader);
+    ResetFader(&mSubFader);
 }
 
-void UnkStruct_020b61b0::func_02022494() {
-    mUnk_00.func_020221b4();
-    mUnk_24.func_020221b4();
+void ScreenFaders::Release() {
+    mMainFader.Reset();
+    mSubFader.Reset();
 }
 
-void UnkStruct_020b61b0::func_020224ac(s32 a1) {
-    if (mUnk_48 == 0) {
+void ScreenFaders::Update(s32 frames) {
+    if (mEnabled == FALSE) {
         return;
     }
-    mUnk_00.func_020221d0(a1);
-    mUnk_24.func_020221d0(a1);
+    mMainFader.Update(frames);
+    mSubFader.Update(frames);
 }
 
-void UnkStruct_020b61b0::func_020224d8() {
-    mUnk_00.func_02022204();
-    mUnk_24.func_02022204();
+void ScreenFaders::WriteBrightness() {
+    mMainFader.WriteBrightness();
+    mSubFader.WriteBrightness();
 }
 
-void UnkStruct_020b61b0::func_020224f0(s32 a1, s32 a2, s32 a3) {
-    func_02022694();
-    if (a1 == 0) {
-        mUnk_00.func_020222e4(a2, a3);
+void ScreenFaders::StartFadeIn(s32 screen, s32 frames, s32 mode) {
+    EnableScreenFaders();
+    if (screen == 0) {
+        mMainFader.StartFadeIn(frames, mode);
         return;
     }
-    mUnk_24.func_020222e4(a2, a3);
+    mSubFader.StartFadeIn(frames, mode);
 }
 
-void UnkStruct_020b61b0::func_02022538(s32 a1, s32 a2, s32 a3) {
-    func_02022694();
-    if (a1 == 0) {
-        mUnk_00.func_02022324(a2, a3);
+void ScreenFaders::StartFadeOut(s32 screen, s32 frames, s32 mode) {
+    EnableScreenFaders();
+    if (screen == 0) {
+        mMainFader.StartFadeOut(frames, mode);
         return;
     }
-    mUnk_24.func_02022324(a2, a3);
+    mSubFader.StartFadeOut(frames, mode);
 }
 
-UnkStruct_020b61b0 data_020b61b0;
+ScreenFaders gScreenFaders;
 
-s32 UnkStruct_020b61b0::func_02022580(s32 a1) {
-    if (a1 == 0) {
-        return mUnk_00.func_020223a4();
+BOOL ScreenFaders::IsFadedOut(s32 screen) {
+    if (screen == 0) {
+        return mMainFader.IsFadedOut();
     }
-    return mUnk_24.func_020223a4();
+    return mSubFader.IsFadedOut();
 }
 
-void UnkStruct_020b61b0::func_020225a0(s32 a1) {
-    CFaderBase *v1;
+void ScreenFaders::SetMinBrightness(s32 screen) {
+    CFaderBase *fader;
 
-    if (a1 == 0) {
-        mUnk_00.mUnk_1c = -0x10;
-        v1 = &mUnk_00;
-        v1->func_v3(-0x10);
+    if (screen == 0) {
+        mMainFader.mBrightness = -0x10;
+        fader = &mMainFader;
+        fader->SetBrightness(-0x10);
         return;
     }
-    mUnk_24.mUnk_1c = -0x10;
-    v1 = &mUnk_24;
-    v1->func_v3(-0x10);
+    mSubFader.mBrightness = -0x10;
+    fader = &mSubFader;
+    fader->SetBrightness(-0x10);
 }
 
-void UnkStruct_020b61b0::func_020225d8(s32 a1) {
-    CFaderBase *v1;
+void ScreenFaders::SetMaxBrightness(s32 screen) {
+    CFaderBase *fader;
 
-    if (a1 == 0) {
-        mUnk_00.mUnk_1c = 0x10;
-        v1 = &mUnk_00;
-        v1->func_v3(0x10);
+    if (screen == 0) {
+        mMainFader.mBrightness = 0x10;
+        fader = &mMainFader;
+        fader->SetBrightness(0x10);
         return;
     }
-    mUnk_24.mUnk_1c = 0x10;
-    v1 = &mUnk_24;
-    v1->func_v3(0x10);
+    mSubFader.mBrightness = 0x10;
+    fader = &mSubFader;
+    fader->SetBrightness(0x10);
 }
 
-s32 UnkStruct_020b61b0::func_02022610(s32 a1) {
-    CFaderBase *v1;
+s32 ScreenFaders::GetBrightness(s32 screen) {
+    CFaderBase *fader;
 
-    if (a1 == 0) {
-        v1 = &mUnk_00;
-        return v1->func_v2();
+    if (screen == 0) {
+        fader = &mMainFader;
+        return fader->GetBrightness();
     }
-    v1 = &mUnk_24;
-    return v1->func_v2();
+    fader = &mSubFader;
+    return fader->GetBrightness();
 }
 
-s32 CFaderMain::func_v2() {
+s32 CFaderMain::GetBrightness() {
     return GetMasterBrightnessValue((vu16 *) 0x400006c);
 }
 
-s32 CFaderSub::func_v2() {
+s32 CFaderSub::GetBrightness() {
     return GetMasterBrightnessValue((vu16 *) 0x400106c);
 }
 
-s32 UnkStruct_020b61b0::func_02022664(s32 a1) {
-    if (a1 == 0) {
-        return mUnk_00.mUnk_08 > 0;
+BOOL ScreenFaders::IsFading(s32 screen) {
+    if (screen == 0) {
+        return mMainFader.mTimer > 0;
     }
-    return mUnk_24.mUnk_08 > 0;
+    return mSubFader.mTimer > 0;
 }
 
-void func_02022694(void) {
-    data_020b61b0.mUnk_48 = 1;
+void EnableScreenFaders(void) {
+    gScreenFaders.mEnabled = TRUE;
 }
 
-void func_020226a8(void) {
-    data_020b61b0.mUnk_48 = 0;
+void DisableScreenFaders(void) {
+    gScreenFaders.mEnabled = FALSE;
 }
 
-inline void CFaderSub::func_v3(s32 a1) {
-    GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, a1);
+inline void CFaderSub::SetBrightness(s32 brightness) {
+    GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, brightness);
 }
 
-inline void CFaderMain::func_v3(s32 a1) {
+inline void CFaderMain::SetBrightness(s32 a1) {
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, a1);
 }

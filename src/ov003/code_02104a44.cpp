@@ -233,61 +233,61 @@ s32 func_ov003_02104e5c(s32 *args) {
 }
 
 s32 func_ov003_02104e88(s32 *args) {
-    data_020b617c.func_020219e4(args[0]);
+    gSoundManager.LoadSeqGroupOtherTwin(args[0]);
     return 0;
 }
 
 s32 func_ov003_02104ea4(s32 *args) {
-    data_020b617c.func_02021b1c(args[0], args[1]);
+    gSoundManager.StartSeq(args[0], args[1]);
     return 0;
 }
 
 s32 func_ov003_02104ec0(s32 *args) {
-    data_020b617c.func_02021c30(args[0]);
+    gSoundManager.StopSeq(args[0]);
     return 0;
 }
 
 void func_ov003_02104edc(s32 *args) {
-    data_020b617c.func_02021c7c(args[0]);
+    gSoundManager.IsSeqPlaying(args[0]);
 }
 
 s32 func_ov003_02104ef4(s32 *args) {
-    data_020b617c.func_02021c40(args[0]);
+    gSoundManager.SetSeqTempoRatio(args[0]);
     return 0;
 }
 
 s32 func_ov003_02104f10(s32 *args) {
-    data_020b617c.func_02021c50(args[0]);
+    gSoundManager.SetSeqVolume(args[0]);
     return 0;
 }
 
 s32 func_ov003_02104f2c(s32 *args) {
-    data_020b617c.func_02021d6c(args[0]);
+    gSoundManager.LoadGroup(args[0]);
     return 0;
 }
 
 s32 func_ov003_02104f48(s32 *args) {
-    data_020b617c.func_0202208c(args[0]);
+    gSoundManager.StartSeqArc(args[0]);
     return 0;
 }
 
 s32 func_ov003_02104f64(s32 *args) {
-    data_020b617c.func_0202209c(args[0], args[1]);
+    gSoundManager.StartSeqArcWithVolume(args[0], args[1]);
     return 0;
 }
 
 s32 func_ov003_02104f80(s32 *args) {
-    data_020b617c.func_020220ac(args[0], args[1]);
+    gSoundManager.StopSeqArc(args[0], args[1]);
     return 0;
 }
 
 s32 func_ov003_02104f9c(s32 *args) {
-    data_020b617c.func_020220cc(args[0], 0x40);
+    gSoundManager.StartStreamTwin(args[0], 0x40);
     return 0;
 }
 
 s32 func_ov003_02104fbc(s32 *args) {
-    data_020b617c.func_020220ec(args[0]);
+    gSoundManager.StopStream(args[0]);
     return 0;
 }
 

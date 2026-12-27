@@ -120,8 +120,8 @@ void CMultiPlayQuestStartScene::InitGraphics() {
     func_v19();
     OS_WaitVBlankIntr();
     gDisplaySystem.EnableDisplays();
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020224f0(0, 0x1e, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.StartFadeIn(0, 0x1e, 1);
 }
 
 void CMultiPlayQuestStartScene::ReleaseResource() {

@@ -49,14 +49,14 @@ static inline BOOL func_ov002_020e0920_inline(CFieldContext *a0, Unk020031ac *a1
 }
 
 void CFieldGetoffPokemonState::func_v0(CFieldContext *a1) {
-    UnkStruct_020b617c *v2;
+    SoundManager *v2;
     Unk0205f25c *v3;
 
     func_ov002_020f6224(&mUnk_14);
     mUnk_0c = 0;
     mUnk_04 = 0;
     a1->mUnk_1f64 = 0xbacf;
-    v2 = &data_020b617c;
+    v2 = &gSoundManager;
     switch (a1->func_v11(-1)->mUnk_83c) {
         case 0:
             mUnk_5c = 0x761;
@@ -75,7 +75,7 @@ void CFieldGetoffPokemonState::func_v0(CFieldContext *a1) {
             break;
         case 3:
             mUnk_5c = 0x7a9;
-            v2->func_020220cc(0x17d, 0x40);
+            v2->StartStreamTwin(0x17d, 0x40);
             v3 = data_020bd37c.func_0205f25c(0xfb);
             break;
     }
@@ -207,7 +207,7 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             a->func_v11(-1)->mDrawImp.ClearOutline();
             a->func_v11(-1)->mHeightMotion.StartAccelerated(0x1a000, 0, -0x3000, 0x333);
             a->func_v11(-1)->func_v5(0x100, 0);
-            data_020b617c.func_0202208c(8);
+            gSoundManager.StartSeqArc(8);
             CFieldPlayer *v1 = a->func_v11(-1);
             a->mUnk_1dfc.DeleteData(v1->mUnk_820);
             CFieldPlayer *v2 = a->func_v11(-1);
@@ -256,9 +256,9 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
         case 10:
             mUnk_10->func_v5(2, 0);
             mUnk_10->func_v22(a->mUnk_b0.mUnk_70);
-            data_020b617c.func_020220cc(mUnk_58, 0x40);
+            gSoundManager.StartStreamTwin(mUnk_58, 0x40);
             mUnk_04 = 11;
-            data_020b617c.func_02021c30(60);
+            gSoundManager.StopSeq(60);
             break;
         case 11:
             if (!func_ov002_020e0dc4_inline(mUnk_10)) {
@@ -281,13 +281,13 @@ void CFieldGetoffPokemonState::Proc(CFieldContext *a, s32 b) {
             a->func_v11(-1)->mUnk_828 = 0;
             a->mUnk_1f18 = 1;
             a->mUnk_1f1c = 0;
-            data_020b617c.func_02021bb4();
-            if (data_020b617c.func_02021af8()) {
-                data_020b617c.func_02021a8c();
-                data_020b617c.func_02021ac8(0);
+            gSoundManager.func_02021bb4();
+            if (gSoundManager.HasStoredSeq()) {
+                gSoundManager.LoadStoredSeqGroup();
+                gSoundManager.StartStoredSeq(0);
             } else {
-                data_020b617c.func_020218b4();
-                data_020b617c.func_02021900(0);
+                gSoundManager.RestoreMapSeqGroup();
+                gSoundManager.StartMapSeq(0);
             }
             (a->func_v11(-1))->func_ov002_020f7724(0x1cc, 0x18);
             a->mUnk_b0.func_ov002_020d3bc8();

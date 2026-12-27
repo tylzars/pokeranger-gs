@@ -64,8 +64,8 @@ void CFieldToSignState::func_v0(CFieldContext *param_1) {
     mUnk_08 = 0;
     param_1->mUnk_1f64 = 0xcbaff;
     if (data_020bd32c.func_0205c3a4(0xf) != 0) {
-        data_020b61b0.func_02022538(0, 0x1e, 2);
-        data_020b61b0.func_02022538(1, 0x1e, 2);
+        gScreenFaders.StartFadeOut(0, 0x1e, 2);
+        gScreenFaders.StartFadeOut(1, 0x1e, 2);
         mUnk_04 = 5;
     }
     v1 = param_1->mUnk_1f48;
@@ -109,8 +109,8 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
             mUnk_10->SetFacingAngle(0x4000);
             mUnk_10->Enable();
             a1->func_v11(-1)->Disable();
-            data_020b617c.func_02021d6c(0xea);
-            data_020b617c.func_0202208c(0x23);
+            gSoundManager.LoadGroup(0xea);
+            gSoundManager.StartSeqArc(0x23);
             mUnk_08 = !data_020bd32c.func_0205c3a4_inline2() ? 13 : 10;
             mUnk_04 = 3;
             break;
@@ -129,14 +129,14 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
             }
             mUnk_10->func_v5(0x4000, 0);
             mUnk_10->mHeightMotion.StartJump(0x100000, 90, 0);
-            data_020b617c.func_02021d6c(0xe9);
-            data_020b617c.func_0202208c(0x22);
-            data_020b61b0.func_02022538(0, 15, 2);
-            data_020b61b0.func_02022538(1, 15, 2);
+            gSoundManager.LoadGroup(0xe9);
+            gSoundManager.StartSeqArc(0x22);
+            gScreenFaders.StartFadeOut(0, 15, 2);
+            gScreenFaders.StartFadeOut(1, 15, 2);
             mUnk_04 = 5;
             break;
         case 5:
-            if (data_020b61b0.func_02022664(0) != 0) {
+            if (gScreenFaders.IsFading(0) != 0) {
                 break;
             }
             data_ov002_02126138.func_v5(mUnk_10);

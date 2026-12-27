@@ -233,7 +233,7 @@ void CFieldUpper::func_ov002_02106884() {
 void CFieldUpper::func_ov002_021068a8(s32 a1, s32 a2, s32 a3, s32 a4) {
     HeapSet *v3;
     s32 v4;
-    UnkStruct_020b61b0 *v5;
+    ScreenFaders *v5;
 
     mUnk_14 = 0;
     if (a2 != 0) {
@@ -263,15 +263,15 @@ void CFieldUpper::func_ov002_021068a8(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (mUnk_18 == 0) {
         return;
     }
-    v5 = &data_020b61b0;
-    if (((v5))->func_02022580(1) != 0) {
+    v5 = &gScreenFaders;
+    if (((v5))->IsFadedOut(1) != 0) {
         return;
     }
-    (v5)->func_02022538(1, 0xa, 1);
+    (v5)->StartFadeOut(1, 0xa, 1);
 }
 
 s32 CFieldUpper::func_ov002_02106970(s32 a1) {
-    __typeof__(data_020b61b0) &w = data_020b61b0;
+    __typeof__(gScreenFaders) &w = gScreenFaders;
     s32 v1;
     CBinaryFileLoadManage *v2;
     CUpperScreenBase *v3;
@@ -305,7 +305,7 @@ s32 CFieldUpper::func_ov002_02106970(s32 a1) {
                 if (mUnk_18 == 0) {
                     mUnk_10 = 0;
                 } else {
-                    w.func_020224f0(1, 0xa, 1);
+                    w.StartFadeIn(1, 0xa, 1);
                     mUnk_10 = 4;
                 }
             }
@@ -329,7 +329,7 @@ s32 CFieldUpper::func_ov002_02106970(s32 a1) {
         if (mUnk_18 == 0) {
             mUnk_10 = 0;
         } else {
-            w.func_020224f0(1, 0xa, 1);
+            w.StartFadeIn(1, 0xa, 1);
             mUnk_10 = 4;
         }
     }
@@ -338,19 +338,19 @@ s32 CFieldUpper::func_ov002_02106970(s32 a1) {
 
 void CFieldUpper::func_ov002_02106b74() {
     s32 v1;
-    UnkStruct_020b61b0 *v2;
+    ScreenFaders *v2;
     s32 v3;
     CUpperScreenBase *v4;
     CUpperScreenBase *v5;
     CUpperScreenBase *v6;
 
     v1 = mUnk_10;
-    v2 = &data_020b61b0;
+    v2 = &gScreenFaders;
     switch (v1) {
         case 0:
             break;
         case 1:
-            if (v2->func_02022664(1) != 0) {
+            if (v2->IsFading(1) != 0) {
                 return;
             }
             v3 = func_ov002_02106970(0) != 0 ? 3 : 2;
@@ -384,10 +384,10 @@ void CFieldUpper::func_ov002_02106b74() {
                 return;
             }
             mUnk_10 = 4;
-            v2->func_020224f0(1, 0xa, 1);
+            v2->StartFadeIn(1, 0xa, 1);
             return;
         case 4:
-            if (v2->func_02022664(1) == 0) {
+            if (v2->IsFading(1) == 0) {
                 mUnk_10 = 0;
             }
             return;

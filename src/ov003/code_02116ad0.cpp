@@ -100,7 +100,7 @@ void CSkyCapturePokemon::func_v2(s32 a1) {
         v7 = mUnk_3ffc + 1;
         mUnk_3ffc = v7;
         if (v7 == 0xf) {
-            data_020b617c.func_0202208c(0x167);
+            gSoundManager.StartSeqArc(0x167);
         } else if (v7 == 0x1e) {
             Unk020031ac *pos = GetPosition();
             s32 py = pos->mUnk_04;

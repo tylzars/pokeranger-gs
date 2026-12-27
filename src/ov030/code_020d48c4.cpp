@@ -48,12 +48,12 @@ void CSignMemoRegisterState::func_v0(CSignMemoContext *param_1) {
     v2->Disable();
     func_ov030_020d4cf4();
     GXS_SetVisiblePlane(2);
-    data_020b61b0.func_020224f0(0, 0x1e, 1);
-    data_020b61b0.func_020224f0(1, 0x1e, 1);
+    gScreenFaders.StartFadeIn(0, 0x1e, 1);
+    gScreenFaders.StartFadeIn(1, 0x1e, 1);
 }
 
 void CSignMemoRegisterState::func_v1(CSignMemoContext *param_1, s32 a2) {
-    class UnkStruct_020b61b0 *v1;
+    class ScreenFaders *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -69,12 +69,12 @@ void CSignMemoRegisterState::func_v1(CSignMemoContext *param_1, s32 a2) {
     s32 v14;
     s32 v15;
 
-    v1 = &data_020b61b0;
+    v1 = &gScreenFaders;
     CSignMemoInputState::func_v1((param_1), a2);
     v2 = mUnk_04;
     switch (v2) {
         case 5:
-            v3 = v1->func_02022664(0);
+            v3 = v1->IsFading(0);
             if (v3 != 0) {
                 return;
             }
@@ -99,15 +99,15 @@ void CSignMemoRegisterState::func_v1(CSignMemoContext *param_1, s32 a2) {
             v7 = mUnk_10.GetActor(1);
             v7->Disable();
             func_v14();
-            mUnk_0c->func_02020abc();
+            mUnk_0c->DiscardStroke();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x10);
-            v1->func_020224f0(0, 0xf, 2);
-            v1->func_020224f0(1, 0xf, 2);
+            v1->StartFadeIn(0, 0xf, 2);
+            v1->StartFadeIn(1, 0xf, 2);
             mUnk_04 = 8;
             return;
         case 8:
-            v8 = v1->func_02022664(0);
+            v8 = v1->IsFading(0);
             if (v8 != 0) {
                 return;
             }
@@ -131,16 +131,16 @@ void CSignMemoRegisterState::func_v1(CSignMemoContext *param_1, s32 a2) {
                 return;
             }
             gMessageWindow.CloseMessageWindow();
-            (v1)->func_02022538(0, 0x1e, 1);
-            (v1)->func_02022538(1, 0x1e, 1);
+            (v1)->StartFadeOut(0, 0x1e, 1);
+            (v1)->StartFadeOut(1, 0x1e, 1);
             mUnk_04 = 6;
             return;
         case 6:
-            v14 = v1->func_02022664(0);
+            v14 = v1->IsFading(0);
             if (v14 != 0) {
                 return;
             }
-            data_020b617c.func_02021c30(0x14);
+            gSoundManager.StopSeq(0x14);
             v2 = param_1->mUnk_60;
             v15 = param_1->mUnk_64;
             if (v2 < 0) {
@@ -151,7 +151,7 @@ void CSignMemoRegisterState::func_v1(CSignMemoContext *param_1, s32 a2) {
 }
 
 s32 CSignMemoRegisterState::func_v8(CSignMemoContext *a1) {
-    mUnk_0c->func_02020bc8();
+    mUnk_0c->GetScore();
     return mUnk_3c == a1->mUnk_9c;
 }
 

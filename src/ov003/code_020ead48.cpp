@@ -60,7 +60,7 @@ void Unkov003_020ea56cV::func_ov003_020eae54() {
     mUnk_f8.func_v5(8, 1);
     mUnk_f8.SetFacingAngle(mUnk_10);
     mUnk_f8.mAlpha = 0x1f;
-    data_020b617c.func_020220cc(mUnk_4f0->mUnk_2e, 0x40);
+    gSoundManager.StartStreamTwin(mUnk_4f0->mUnk_2e, 0x40);
     mUnk_26 = 1;
     mUnk_24 = 0x3c;
     mUnk_14 = 0;
@@ -75,7 +75,7 @@ void Unkov003_020ea56cV::func_ov003_020eaed4() {
         return;
     }
     mUnk_24 = 0x32;
-    data_020b617c.func_020220cc(mUnk_4f0->mUnk_2e, 0x40);
+    gSoundManager.StartStreamTwin(mUnk_4f0->mUnk_2e, 0x40);
     mUnk_2dc->mHeightMotion.StartJump(0x14000, 0x1e, 0);
     mUnk_2e0.func_v5(1, 1);
     mUnk_26 = 5;

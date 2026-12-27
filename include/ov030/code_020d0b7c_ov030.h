@@ -15,7 +15,7 @@
 #include "main/code_0203e6e4.h"
 
 struct BgFiles;
-class UnkStruct_0201fa34;
+class SignRecognizer;
 class CSignMemoContext;
 class CSignMemoListState;
 struct Unkov030_020d0f5c;
@@ -84,7 +84,7 @@ public:
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ s32 mUnk_08;
-    /* 00c */ UnkStruct_0201fa34 *mUnk_0c;
+    /* 00c */ SignRecognizer *mUnk_0c;
     /* 010 */ CActorManage mUnk_10;
     /* 024 */ s32 mUnk_24;
     /* 028 */ s32 mUnk_28;

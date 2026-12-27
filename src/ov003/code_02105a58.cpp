@@ -162,17 +162,17 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
             }
             break;
         case 4:
-            if (data_020b61b0.func_02022610(0) != 0) {
-                data_020b61b0.func_020224f0(0, 1, 0);
+            if (gScreenFaders.GetBrightness(0) != 0) {
+                gScreenFaders.StartFadeIn(0, 1, 0);
             }
             func_ov003_02105c30_inline()->func_ov003_020e2fa4();
-            data_020b617c.func_020219b4(0x57);
-            data_020b617c.func_02021b1c(0x56, 0);
+            gSoundManager.LoadSeqGroup(0x57);
+            gSoundManager.StartSeq(0x56, 0);
             a1->mUnk_23b0->mUnk_10 = 2;
             mUnk_04 = 3;
             break;
         case 3:
-            if (data_020b617c.func_02021c7c(0x56) == 0) {
+            if (gSoundManager.IsSeqPlaying(0x56) == 0) {
                 data_ov003_0211e224->func_v4();
                 data_ov003_0211e228->func_ov003_020f84e0();
                 a1->mUnk_23b0->mUnk_60.func_ov003_020d4fc0();
@@ -199,7 +199,7 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
                     } else {
                         s32 v5 = a1->mUnk_23b0->mUnk_60.mUnk_29;
                         if (v5 > 0) {
-                            data_020b617c.func_0202208c(0x16f);
+                            gSoundManager.StartSeqArc(0x16f);
                             a1->mUnk_23b0->mUnk_60.mUnk_28 = 1;
                             data_020bd31c->func_0205a3a4(2);
                             mUnk_1c = 0;
@@ -228,7 +228,7 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
             break;
         case 10:
             a1->mUnk_23b0->func_ov003_020d41c8(0);
-            data_020b617c.func_0202208c(0x16f);
+            gSoundManager.StartSeqArc(0x16f);
             data_020b797c.mUnk_15c.mUnk_00 = 1;
             if (a1->mUnk_23b0->mUnk_8c.mUnk_20 == 0) {
                 mUnk_04 = 8;
@@ -244,13 +244,13 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
         case 5:
             if (++mUnk_1c > 0xa0) {
                 data_020b797c.mUnk_15c.mUnk_00 = 2;
-                data_020b61b0.func_02022538(0, 0x3c, 2);
-                data_020b61b0.func_02022538(1, 0x3c, 2);
+                gScreenFaders.StartFadeOut(0, 0x3c, 2);
+                gScreenFaders.StartFadeOut(1, 0x3c, 2);
                 mUnk_04 = 7;
             }
             break;
         case 7:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 s32 v3 = (*(CBinaryFileLoadManage **) &gBinaryFileLoadManage)->mIsAsync;
                 (*(CBinaryFileLoadManage **) &gBinaryFileLoadManage)
                     ->SetAsync(0, "SkyCaptureState.cpp", 0x13e, __FUNCTION__);
@@ -268,8 +268,8 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
             }
             break;
         case 6:
-            if (data_020b61b0.func_02022610(0) != 0) {
-                data_020b61b0.func_020224f0(0, 1, 0);
+            if (gScreenFaders.GetBrightness(0) != 0) {
+                gScreenFaders.StartFadeIn(0, 1, 0);
             }
             data_020b797c.mUnk_15c.mUnk_00 = 3;
             a1->mUnk_e44 = 4;

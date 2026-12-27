@@ -182,7 +182,7 @@ CSkyShotObject *CSkyShotObjectManage::func_ov003_02111e4c(Unk020031ac a1, Unk020
                 VEC_Normalize(&d, &n);
                 set278_(v5, n);
                 v5->mFixedSortKey = 0xb80;
-                data_020b617c.func_0202208c(0x53);
+                gSoundManager.StartSeqArc(0x53);
                 return v5;
             }
         }

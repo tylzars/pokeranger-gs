@@ -370,21 +370,21 @@ void CMultiPlayQuestFailureScene::func_v24() {
                 v3 = TRUE;
             }
             if (v3) {
-                data_020b61b0.func_02022538(0, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, 1);
                 func_ov026_020e0d40(4);
             }
             break;
         }
         case 4:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 mUnk_23c8.func_ov026_020defc4();
                 func_ov026_020e0330();
-                data_020b61b0.func_020224f0(0, 0x1e, 1);
+                gScreenFaders.StartFadeIn(0, 0x1e, 1);
                 func_ov026_020e0d40(5);
             }
             break;
         case 5:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 func_ov026_020e0d40(6);
             }
             break;

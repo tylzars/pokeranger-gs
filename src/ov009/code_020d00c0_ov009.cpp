@@ -40,10 +40,10 @@
 #include "unk_virtuals.h"
 
 struct Unk02022610;
-s32 func_02022664(Unk02022610 *a0, s32 a1);
+s32 IsFading(Unk02022610 *a0, s32 a1);
 
 CDictionaryScene::CDictionaryScene() {
-    data_020b617c.func_02021d7c();
+    gSoundManager.func_02021d7c();
 }
 
 CDictionaryScene::~CDictionaryScene() {}
@@ -180,10 +180,10 @@ void CDictionaryScene::LoadResource() {
     mUnk_25a0->InitBoxes(0xa);
     func_ov009_020d29cc(0x13b3);
     mUnk_20.SetScrollListEnabled(0);
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 0x1e, 1);
-    data_020b61b0.func_020224f0(1, 0x1e, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 0x1e, 1);
+    gScreenFaders.StartFadeIn(1, 0x1e, 1);
 }
 
 void CDictionaryScene::ReleaseResource() {
@@ -205,7 +205,7 @@ s32 CDictionaryScene::func_v2() {
     s32 v3;
 
     if (mUnk_10 == -1) {
-        if (data_020b61b0.func_02022664(0) != 0) {
+        if (gScreenFaders.IsFading(0) != 0) {
             mUnk_20.Update(0x1000);
             return -2;
         }
@@ -236,7 +236,7 @@ s32 CDictionaryScene::func_v2() {
         mUnk_20.Update(0x1000);
         return func_ov009_020d1764();
     }
-    if (v3 == 5 && data_020b61b0.func_02022664(0) == 0) {
+    if (v3 == 5 && gScreenFaders.IsFading(0) == 0) {
         data_020bd32c.func_0205c4b0(0, 7);
         return 0x14;
     }
@@ -387,13 +387,13 @@ s32 CDictionaryScene::func_ov009_020d1218() {
     if (mUnk_20.IsScreenMoving(0) == 1) {
         return -2;
     }
-    UnkStruct_020b617c *a = &data_020b617c;
+    SoundManager *a = &gSoundManager;
     switch (mUnk_20.GetPressedButtonId(1)) {
         case 5:
             if (mUnk_14 != 0) {
                 mUnk_14 = 0;
                 func_ov009_020d1218_inline(this);
-                a->func_0202208c(0xf1);
+                a->StartSeqArc(0xf1);
                 func_ov009_020d0e58(mUnk_14);
                 return -2;
             }
@@ -402,7 +402,7 @@ s32 CDictionaryScene::func_ov009_020d1218() {
             if (mUnk_14 != 1) {
                 mUnk_14 = 1;
                 func_ov009_020d1218_inline(this);
-                a->func_0202208c(0xf1);
+                a->StartSeqArc(0xf1);
                 func_ov009_020d0e58(mUnk_14);
                 return -2;
             }
@@ -411,26 +411,26 @@ s32 CDictionaryScene::func_ov009_020d1218() {
             if (mUnk_14 != 2) {
                 mUnk_14 = 2;
                 func_ov009_020d1218_inline(this);
-                a->func_0202208c(0xf1);
+                a->StartSeqArc(0xf1);
                 func_ov009_020d0e58(mUnk_14);
                 return -2;
             }
             break;
         case 0:
-            a->func_0202208c(0xe7);
+            a->StartSeqArc(0xe7);
             mUnk_20.SetButtonAnimation(0, 0, 1);
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             mUnk_20.SetScrollListEnabled(0);
             return -2;
     }
     CPadKey *b = gKeyInput.GetPadKey();
     if (b->func_ov016_020d0b0c_inline(2)) {
-        a->func_0202208c(0xe7);
+        a->StartSeqArc(0xe7);
         mUnk_20.SetButtonAnimation(0, 0, 1);
-        data_020b61b0.func_02022538(0, 0x1e, 1);
-        data_020b61b0.func_02022538(1, 0x1e, 1);
+        gScreenFaders.StartFadeOut(0, 0x1e, 1);
+        gScreenFaders.StartFadeOut(1, 0x1e, 1);
         mUnk_10 = 5;
         mUnk_20.SetScrollListEnabled(0);
         return -2;
@@ -442,7 +442,7 @@ s32 CDictionaryScene::func_ov009_020d1218() {
             mUnk_14--;
         }
         func_ov009_020d1218_inline(this);
-        a->func_0202208c(0xf1);
+        a->StartSeqArc(0xf1);
         func_ov009_020d0e58(mUnk_14);
         return -2;
     }
@@ -453,7 +453,7 @@ s32 CDictionaryScene::func_ov009_020d1218() {
             mUnk_14++;
         }
         func_ov009_020d1218_inline(this);
-        a->func_0202208c(0xf1);
+        a->StartSeqArc(0xf1);
         func_ov009_020d0e58(mUnk_14);
         return -2;
     }
@@ -461,14 +461,14 @@ s32 CDictionaryScene::func_ov009_020d1218() {
 }
 
 void CDictionaryScene::func_ov009_020d168c() {
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
 
     if (mUnk_20.IsScreenMoving(0) == 1) {
         return;
     }
-    v1 = &data_020b617c;
+    v1 = &gSoundManager;
     if (mUnk_20.GetPressedButtonId(1) == 4 && mUnk_20.IsScreenMoving(0) == 0) {
-        v1->func_0202208c(0xe6);
+        v1->StartSeqArc(0xe6);
         func_ov009_020d2580();
         mUnk_25a4 = 1;
         return;
@@ -482,26 +482,26 @@ void CDictionaryScene::func_ov009_020d168c() {
     if (mUnk_252c <= 0) {
         return;
     }
-    v1->func_0202208c(0xe6);
+    v1->StartSeqArc(0xe6);
     func_ov009_020d2580();
     mUnk_25a4 = 1;
 }
 
 s32 CDictionaryScene::func_ov009_020d1764() {
     s32 v1;
-    class UnkStruct_020b617c *v2;
+    class SoundManager *v2;
     s32 v3;
     CPadKey *v4;
     s32 v5;
 
     v1 = mUnk_25a4;
-    v2 = &data_020b617c;
+    v2 = &gSoundManager;
     switch (v1) {
         case 0:
             v3 = mUnk_20.GetPressedButtonId(1);
             switch (v3) {
                 case 0:
-                    v2->func_0202208c(0xe7);
+                    v2->StartSeqArc(0xe7);
                     mUnk_20.SetButtonAnimation(0, 0, 1);
                     func_ov009_020d2094();
                     mUnk_25a4 = 1;
@@ -518,7 +518,7 @@ s32 CDictionaryScene::func_ov009_020d1764() {
                     v4 = gKeyInput.GetPadKey();
                     v5 = v4->mPressed;
                     if ((u16) (v5 & 2) != 0) {
-                        v2->func_0202208c(0xe7);
+                        v2->StartSeqArc(0xe7);
                         mUnk_20.SetButtonAnimation(0, 0, 1);
                         func_ov009_020d2094();
                         mUnk_25a4 = 1;
@@ -566,7 +566,7 @@ s32 CDictionaryScene::func_ov009_020d1764() {
 void CDictionaryScene::func_ov009_020d19b0() {
     s32 v1;
 
-    data_020b617c.func_0202208c(0xf1);
+    gSoundManager.StartSeqArc(0xf1);
     mUnk_2534++;
     mUnk_20.SetButtonAnimation(0, 8, 1);
     v1 = mUnk_20.GetComponentX(0, 0x10);
@@ -667,7 +667,7 @@ s32 data_ov009_020d2df0[124] = {
 void CDictionaryScene::func_ov009_020d1d04() {
     s32 v1;
 
-    data_020b617c.func_0202208c(0xf1);
+    gSoundManager.StartSeqArc(0xf1);
     mUnk_2534--;
     mUnk_20.SetButtonAnimation(0, 9, 3);
     v1 = mUnk_20.GetComponentX(0, 0xf);

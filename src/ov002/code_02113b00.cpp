@@ -112,8 +112,8 @@ void CCommuWaitingRoom::InitGraphics() {
     SetBgPriority(3, 0);
     GX_SetVisiblePlane(3);
     gDisplaySystem.EnableDisplays();
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
     v1 = data_020b99f8;
     v1->func_02044610(v1->func_v29(), data_020bd32c.func_0205c3a4_inline()->mUnk_04);
     data_020b874c.mUnk_1020 = -1;
@@ -136,7 +136,7 @@ void CCommuWaitingRoom::ReleaseResource() {
         mUnk_14 = 0;
     }
     func_0206515c();
-    data_020b617c.func_02021c30(0x14);
+    gSoundManager.StopSeq(0x14);
     gMessageWindow.ReleaseMessageWindow();
     func_ov002_020d3fac();
     gGameSystem.mFlags.mUpdatesInput = 1;
@@ -190,12 +190,12 @@ void CCommuWaitingRoom::LoadResource() {
     a.mUnk_44 = 0;
     a.mUnk_48 = 0x20000000;
     InitData(&a, TRUE);
-    data_020b617c.func_02021968(0x4a);
-    data_020b617c.func_02021b1c(0x49, 0);
+    gSoundManager.LoadSeqGroupTwin(0x4a);
+    gSoundManager.StartSeq(0x49, 0);
     mUnk_1c = mUnk_14->func_v11(-1);
-    data_020b61b0.func_020224f0(0, 30, 1);
-    data_020b61b0.func_020224f0(1, 30, 1);
-    func_020226a8();
+    gScreenFaders.StartFadeIn(0, 30, 1);
+    gScreenFaders.StartFadeIn(1, 30, 1);
+    DisableScreenFaders();
 }
 
 BOOL CCommuWaitingRoom::func_v11() {
@@ -206,7 +206,7 @@ BOOL CCommuWaitingRoom::func_v11() {
 }
 
 s32 CCommuWaitingRoom::func_v2() {
-    func_02022694();
+    EnableScreenFaders();
     gMessageWindow.Update();
     func_ov002_020d337c(mUnk_14, mUnk_20);
 }

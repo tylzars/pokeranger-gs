@@ -54,12 +54,12 @@
 #include "main/code_02062d28.h"
 
 CFieldMenuScene::CFieldMenuScene() {
-    UnkStruct_020b617c *v1 = &data_020b617c;
+    SoundManager *v1 = &gSoundManager;
 
     v1->func_02021d7c();
-    if (v1->func_02021c7c(0x30) == 0) {
-        v1->func_02021968(0x31);
-        v1->func_02021b1c(0x30, 0);
+    if (v1->IsSeqPlaying(0x30) == 0) {
+        v1->LoadSeqGroupTwin(0x31);
+        v1->StartSeq(0x30, 0);
     }
     mUnk_239c.func_0205f6d4(&mUnk_14);
 }
@@ -202,10 +202,10 @@ void CFieldMenuScene::LoadResource() {
     a0->mUnk_2508 = data_020bd32c.func_0205c418(0);
     (a0)->func_ov016_020d19e0();
     a0->mUnk_239c.func_0205f88c();
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 0x1e, 1);
-    data_020b61b0.func_020224f0(1, 0x1e, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 0x1e, 1);
+    gScreenFaders.StartFadeIn(1, 0x1e, 1);
 }
 
 void CFieldMenuScene::ReleaseResource() {
@@ -217,9 +217,9 @@ void CFieldMenuScene::ReleaseResource() {
 s32 CFieldMenuScene::func_v2() {
     CTouchPanel *p = gTouchInput.GetTouchPanel();
     MessageFiles *r = &gMessageFiles;
-    UnkStruct_020b617c *t = &data_020b617c;
+    SoundManager *t = &gSoundManager;
 
-    if (mUnk_10 == 0 && data_020b61b0.func_02022664(0)) {
+    if (mUnk_10 == 0 && gScreenFaders.IsFading(0)) {
         mUnk_14.Update(0x1000);
         return -2;
     }
@@ -250,7 +250,7 @@ s32 CFieldMenuScene::func_v2() {
             a = e[mUnk_2508];
         }
         if (a >= 0) {
-            t->func_0202208c(0xf2);
+            t->StartSeqArc(0xf2);
             mUnk_250c = mUnk_2508;
             mUnk_2508 = a;
             func_ov016_020d19e0();
@@ -291,7 +291,7 @@ s32 CFieldMenuScene::func_v2() {
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 1, 1, 2);
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 2, 1, 2);
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                t->func_0202208c(0xe6);
+                t->StartSeqArc(0xe6);
                 mUnk_24e4 = 16;
                 break;
             case 1:
@@ -300,7 +300,7 @@ s32 CFieldMenuScene::func_v2() {
                 mUnk_14.PrintLabelText(0, 12, r->GetMessage(0x010000e5, 3), 41, 2, 1, 1, 0);
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 3, 1, 2);
                 mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                t->func_0202208c(0xe6);
+                t->StartSeqArc(0xe6);
                 mUnk_24e4 = 19;
                 break;
             case 2:
@@ -310,11 +310,11 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.PrintLabelText(0, 13, r->GetMessage(0x010000e5, 2), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 4, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                    t->func_0202208c(0xe6);
+                    t->StartSeqArc(0xe6);
                     data_020bd32c.func_0205c43c(0x21, 0);
                     mUnk_24e4 = 17;
                 } else {
-                    t->func_0202208c(0xe1);
+                    t->StartSeqArc(0xe1);
                 }
                 break;
             case 3:
@@ -324,10 +324,10 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.PrintLabelText(0, 14, r->GetMessage(0x010000e5, 9), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 5, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                    t->func_0202208c(0xe6);
+                    t->StartSeqArc(0xe6);
                     mUnk_24e4 = 49;
                 } else {
-                    t->func_0202208c(0xe1);
+                    t->StartSeqArc(0xe1);
                 }
                 break;
             case 4:
@@ -337,10 +337,10 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.PrintLabelText(0, 15, r->GetMessage(0x010000e5, 4), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 6, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                    t->func_0202208c(0xe6);
+                    t->StartSeqArc(0xe6);
                     mUnk_24e4 = 15;
                 } else {
-                    t->func_0202208c(0xe1);
+                    t->StartSeqArc(0xe1);
                 }
                 break;
             case 5:
@@ -351,10 +351,10 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 7, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     data_020bd32c.func_0205c4b0(0, 0);
-                    t->func_0202208c(0xe6);
+                    t->StartSeqArc(0xe6);
                     mUnk_24e4 = 8;
                 } else {
-                    t->func_0202208c(0xe1);
+                    t->StartSeqArc(0xe1);
                 }
                 break;
             case 6:
@@ -365,10 +365,10 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 8, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
                     data_020bd32c.func_0205c4b0(0, 0);
-                    t->func_0202208c(0xe6);
+                    t->StartSeqArc(0xe6);
                     mUnk_24e4 = 10;
                 } else {
-                    t->func_0202208c(0xe1);
+                    t->StartSeqArc(0xe1);
                 }
                 break;
             case 7:
@@ -378,10 +378,10 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.PrintLabelText(0, 18, r->GetMessage(0x010000e5, 7), 41, 2, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 9, 1, 2);
                     mUnk_14.func_ov016_020d0b0c_inline5(0, 10, 1, 2);
-                    t->func_0202208c(0xe6);
+                    t->StartSeqArc(0xe6);
                     mUnk_24e4 = 9;
                 } else {
-                    t->func_0202208c(0xe1);
+                    t->StartSeqArc(0xe1);
                 }
                 break;
             case 8:
@@ -390,37 +390,37 @@ s32 CFieldMenuScene::func_v2() {
                     mUnk_14.ClearLabel(0, 19, 0);
                     mUnk_14.PrintLabelText(0, 19, r->GetMessage(0x010000e5, 8), 41, 7, 1, 1, 0);
                     mUnk_14.func_ov016_020d0b0c_inline3(0, 10, 0, 1);
-                    t->func_0202208c(0xe6);
+                    t->StartSeqArc(0xe6);
                     mUnk_24e4 = 21;
                 }
                 break;
             case 9:
-                t->func_0202208c(0xe7);
+                t->StartSeqArc(0xe7);
                 mUnk_14.SetButtonAnimation(0, 0, 1);
                 mUnk_24e4 = 1;
                 break;
         }
         if (mUnk_24e4 != -2) {
             if (mUnk_24e4 == 1) {
-                t->func_02021c30(30);
+                t->StopSeq(30);
             }
-            data_020b61b0.func_02022538(0, 30, 1);
-            data_020b61b0.func_02022538(1, 30, 1);
+            gScreenFaders.StartFadeOut(0, 30, 1);
+            gScreenFaders.StartFadeOut(1, 30, 1);
             mUnk_10 = 5;
             return -2;
         }
     }
-    if (mUnk_10 == 5 && !data_020b61b0.func_02022664(0)) {
+    if (mUnk_10 == 5 && !gScreenFaders.IsFading(0)) {
         return mUnk_24e4;
     }
     return -2;
 }
 
-class UnkStruct_020b61b0;
+class ScreenFaders;
 
 struct Unk02022610;
-void func_020225a0(UnkStruct_020b61b0 *a0, s32 a1);
-s32 func_02022664(Unk02022610 *a0, s32 a1);
+void SetMinBrightness(ScreenFaders *a0, s32 a1);
+s32 IsFading(Unk02022610 *a0, s32 a1);
 
 void CFieldMenuScene::func_v3() {
     mUnk_14.Draw();

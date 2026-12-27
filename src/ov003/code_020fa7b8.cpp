@@ -115,20 +115,20 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
         case 0:
             if (a1->mUnk_2b >= 1u) {
                 if (a1->func_ov003_020d40cc() != 0) {
-                    if (data_020b61b0.func_02022610(1) != 0) {
-                        if (data_020b61b0.func_02022664(1) != 0) {
-                            data_020b61b0.func_020224f0(0, 8, 0);
+                    if (gScreenFaders.GetBrightness(1) != 0) {
+                        if (gScreenFaders.IsFading(1) != 0) {
+                            gScreenFaders.StartFadeIn(0, 8, 0);
                             mUnk_04 = 1;
                             mUnk_06 = 0;
                         }
                     } else {
-                        data_020b61b0.func_020224f0(0, 8, 0);
+                        gScreenFaders.StartFadeIn(0, 8, 0);
                         mUnk_04 = 1;
                         mUnk_06 = 0;
                     }
                 } else if (a1->mUnk_2e != 0) {
-                    data_020b61b0.func_020224f0(1, 2, 0);
-                    data_020b61b0.func_020224f0(0, 2, 0);
+                    gScreenFaders.StartFadeIn(1, 2, 0);
+                    gScreenFaders.StartFadeIn(0, 2, 0);
                     mUnk_04 = 1;
                     mUnk_06 = 0;
                     mUnk_08 = 0;
@@ -137,7 +137,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
             break;
         case 1:
             if (a1->func_ov003_020d40cc() != 0) {
-                if (data_020b61b0.func_02022664(0) == 0) {
+                if (gScreenFaders.IsFading(0) == 0) {
                     if (a1->func_ov003_020d40cc() == 0 && a1->func_ov003_020d40fc() != 0) {
                         a1->func_ov003_020d351c(data_020b797c.mUnk_13c.mUnk_00);
                     }
@@ -148,7 +148,7 @@ s32 CCaptureNormalState::func_ov003_020fa820(CCaptureContext *a1, s32 a2, CCaptu
                     a1->mUnk_2a = 1;
                 }
             } else {
-                if (data_020b61b0.func_02022664(0) == 0) {
+                if (gScreenFaders.IsFading(0) == 0) {
                     if (a1->func_ov003_020d40cc() == 0 && a1->func_ov003_020d40fc() != 0) {
                         a1->func_ov003_020d351c(data_020b797c.mUnk_13c.mUnk_00);
                     }

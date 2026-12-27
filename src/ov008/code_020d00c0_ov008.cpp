@@ -58,7 +58,7 @@
 #include "main/code_020218b4.h"
 
 CBrowserScene::CBrowserScene() {
-    data_020b617c.func_02021d7c();
+    gSoundManager.func_02021d7c();
     func_020601d4(&mUnk_2b98, &mUnk_2c);
 }
 
@@ -238,10 +238,10 @@ void CBrowserScene::LoadResource() {
     mUnk_2b98.func_0206084c();
     func_ov008_020d3e74();
     mUnk_2c.SetScrollListEnabled(0);
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 30, 1);
-    data_020b61b0.func_020224f0(1, 30, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 30, 1);
+    gScreenFaders.StartFadeIn(1, 30, 1);
 }
 
 void CBrowserScene::ReleaseResource() {
@@ -252,14 +252,14 @@ void CBrowserScene::ReleaseResource() {
 }
 
 s32 CBrowserScene::func_v2() {
-    UnkStruct_020b617c *a = &data_020b617c;
+    SoundManager *a = &gSoundManager;
     s32 b;
     s32 c;
     s32 d;
     u16 e;
 
     if (mUnk_10 == -1) {
-        if (data_020b61b0.func_02022664(0) != 0) {
+        if (gScreenFaders.IsFading(0) != 0) {
             mUnk_2c.Update(0x1000);
             if (mUnk_2b98.mUnk_34 == 0 && mUnk_1c == 0) {
                 c = mUnk_23b4[mUnk_2c.GetScrollSelectedIndex()];
@@ -318,7 +318,7 @@ s32 CBrowserScene::func_v2() {
                 if (mUnk_1c != 0 || mUnk_14 != 0) {
                     mUnk_14 = 0;
                     mUnk_18 = 0;
-                    a->func_0202208c(0xf1);
+                    a->StartSeqArc(0xf1);
                     mUnk_1c = 0;
                     func_ov008_020d28a4(mUnk_14);
                     mUnk_2c.ResetScrollList(mUnk_2b88);
@@ -332,7 +332,7 @@ s32 CBrowserScene::func_v2() {
             case 1:
                 if (mUnk_1c != 1) {
                     mUnk_14 = 1;
-                    a->func_0202208c(0xf1);
+                    a->StartSeqArc(0xf1);
                     mUnk_1c = 1;
                     mUnk_2b98.func_02060750(-1);
                     func_ov008_020d41c8();
@@ -343,7 +343,7 @@ s32 CBrowserScene::func_v2() {
             case 2:
                 if (mUnk_1c != 2) {
                     mUnk_14 = 2;
-                    a->func_0202208c(0xf1);
+                    a->StartSeqArc(0xf1);
                     mUnk_1c = 2;
                     mUnk_2b98.func_02060750(-1);
                     func_ov008_020d41c8();
@@ -354,7 +354,7 @@ s32 CBrowserScene::func_v2() {
             case 3:
                 if (mUnk_1c != 3) {
                     mUnk_14 = 3;
-                    a->func_0202208c(0xf1);
+                    a->StartSeqArc(0xf1);
                     mUnk_1c = 3;
                     mUnk_2b98.func_02060750(-1);
                     func_ov008_020d41c8();
@@ -363,10 +363,10 @@ s32 CBrowserScene::func_v2() {
                 }
                 break;
             case 5:
-                a->func_0202208c(0xe7);
+                a->StartSeqArc(0xe7);
                 mUnk_2c.SetButtonAnimation(0, 5, 1);
-                data_020b61b0.func_02022538(0, 0x1e, 1);
-                data_020b61b0.func_02022538(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mUnk_10 = 5;
                 mUnk_2bd4 = 0x14;
                 mUnk_2c.SetScrollListEnabled(0);
@@ -374,17 +374,17 @@ s32 CBrowserScene::func_v2() {
         }
         e = gKeyInput.GetPadKey()->mPressed;
         if ((u16) (e & 2)) {
-            a->func_0202208c(0xe7);
+            a->StartSeqArc(0xe7);
             mUnk_2c.SetButtonAnimation(0, 5, 1);
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             mUnk_2bd4 = 0x14;
             mUnk_2c.SetScrollListEnabled(0);
             return -2;
         }
         if ((u16) (e & 0x200)) {
-            a->func_0202208c(0xf1);
+            a->StartSeqArc(0xf1);
             if (mUnk_14 == 0) {
                 mUnk_1c = mUnk_14 = 3;
             } else {
@@ -406,7 +406,7 @@ s32 CBrowserScene::func_v2() {
             return -2;
         }
         if ((u16) (e & 0x100)) {
-            a->func_0202208c(0xf1);
+            a->StartSeqArc(0xf1);
             if (mUnk_14 == 3) {
                 mUnk_1c = mUnk_14 = 0;
             } else {
@@ -428,7 +428,7 @@ s32 CBrowserScene::func_v2() {
             return -2;
         }
     }
-    if (mUnk_10 == 5 && data_020b61b0.func_02022664(0) == 0) {
+    if (mUnk_10 == 5 && gScreenFaders.IsFading(0) == 0) {
         if (mUnk_2bd4 == 0x14) {
             data_020bd32c.func_0205c4b0(0, 5);
         } else {
@@ -450,14 +450,14 @@ s32 CBrowserScene::func_ov008_020d1644() {
 
 s32 CBrowserScene::func_ov008_020d164c() {
     s32 v1;
-    class UnkStruct_020b617c *v2;
+    class SoundManager *v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
 
     v1 = mUnk_28;
-    v2 = &data_020b617c;
+    v2 = &gSoundManager;
     if (v1 != 0) {
         v3 = v1 - 1;
         mUnk_28 = v3;
@@ -478,7 +478,7 @@ s32 CBrowserScene::func_ov008_020d164c() {
         return 1;
     }
     if (mUnk_2c.GetPressedButtonId(1) == 0xa) {
-        v2->func_0202208c(0xe6);
+        v2->StartSeqArc(0xe6);
         mUnk_2c.SetButtonAnimation(0, 0xa, 1);
         v5 = mUnk_2c.GetComponentX(0, 0x11);
         mUnk_2c.SetComponentPosition(0, 0x11, v5, mUnk_2c.GetComponentY(0, 0x11) + 1);
@@ -486,7 +486,7 @@ s32 CBrowserScene::func_ov008_020d164c() {
         return 1;
     }
     if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) != 0) {
-        v2->func_0202208c(0xe6);
+        v2->StartSeqArc(0xe6);
         mUnk_2c.SetButtonAnimation(0, 0xa, 1);
         v6 = mUnk_2c.GetComponentX(0, 0x11);
         mUnk_2c.SetComponentPosition(0, 0x11, v6, mUnk_2c.GetComponentY(0, 0x11) + 1);
@@ -498,14 +498,14 @@ s32 CBrowserScene::func_ov008_020d164c() {
 
 s32 CBrowserScene::func_ov008_020d1818() {
     s32 v1;
-    class UnkStruct_020b617c *v2;
+    class SoundManager *v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
 
     v1 = mUnk_28;
-    v2 = &data_020b617c;
+    v2 = &gSoundManager;
     if (v1 != 0) {
         v3 = v1 - 1;
         mUnk_28 = v3;
@@ -526,7 +526,7 @@ s32 CBrowserScene::func_ov008_020d1818() {
         return 1;
     }
     if (mUnk_2c.GetPressedButtonId(1) == 0xa) {
-        v2->func_0202208c(0xe6);
+        v2->StartSeqArc(0xe6);
         mUnk_2c.SetButtonAnimation(0, 0xa, 1);
         v5 = mUnk_2c.GetComponentX(0, 0x11);
         mUnk_2c.SetComponentPosition(0, 0x11, v5, mUnk_2c.GetComponentY(0, 0x11) + 1);
@@ -534,7 +534,7 @@ s32 CBrowserScene::func_ov008_020d1818() {
         return 1;
     }
     if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) != 0) {
-        v2->func_0202208c(0xe6);
+        v2->StartSeqArc(0xe6);
         mUnk_2c.SetButtonAnimation(0, 0xa, 1);
         v6 = mUnk_2c.GetComponentX(0, 0x11);
         mUnk_2c.SetComponentPosition(0, 0x11, v6, mUnk_2c.GetComponentY(0, 0x11) + 1);
@@ -566,7 +566,7 @@ s32 CBrowserScene::func_ov008_020d1a7c() {
     s32 v5;
     s32 v6;
     struct Unkov008_020d1a7cZ sp14 = {0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11};
-    UnkStruct_020b617c *pS = &data_020b617c;
+    SoundManager *pS = &gSoundManager;
 
     v2 = mUnk_28;
     if (v2 != 0) {
@@ -589,7 +589,7 @@ s32 CBrowserScene::func_ov008_020d1a7c() {
         return 1;
     }
     if (mUnk_2c.GetPressedButtonId(1) == 0xa) {
-        pS->func_0202208c(0xe6);
+        pS->StartSeqArc(0xe6);
         mUnk_2c.SetButtonAnimation(0, 0xa, 1);
         v5 = mUnk_2c.GetComponentX(0, 0x11);
         mUnk_2c.SetComponentPosition(0, 0x11, v5, mUnk_2c.GetComponentY(0, 0x11) + 1);
@@ -597,7 +597,7 @@ s32 CBrowserScene::func_ov008_020d1a7c() {
         return 1;
     }
     if ((u16) (gKeyInput.GetPadKey()->mPressed & 1) != 0) {
-        pS->func_0202208c(0xe6);
+        pS->StartSeqArc(0xe6);
         mUnk_2c.SetButtonAnimation(0, 0xa, 1);
         v6 = mUnk_2c.GetComponentX(0, 0x11);
         mUnk_2c.SetComponentPosition(0, 0x11, v6, mUnk_2c.GetComponentY(0, 0x11) + 1);
@@ -618,7 +618,7 @@ s32 CBrowserScene::func_ov008_020d1a7c() {
 s32 CBrowserScene::func_ov008_020d1d18() {
     s32 a[10] = {40, 72, 104, 136, 168, 40, 72, 104, 136, 168};
     s32 b[10] = {60, 60, 60, 60, 60, 92, 92, 92, 92, 92};
-    UnkStruct_020b617c *t = &data_020b617c;
+    SoundManager *t = &gSoundManager;
     s32 c[18] = {24, 56, 88, 120, 152, 184, 24, 56, 88, 120, 152, 184, 24, 56, 88, 120, 152, 184};
     s32 d[18] = {56, 56, 56, 56, 56, 56, 80, 80, 80, 80, 80, 80, 104, 104, 104, 104, 104, 104};
     mUnk_24 = mUnk_20;
@@ -634,7 +634,7 @@ s32 CBrowserScene::func_ov008_020d1d18() {
                     s32 j = g + 0x20;
                     s32 k = h + 0x20;
                     if (e > g && e < j && f > h && f < k) {
-                        t->func_0202208c(0xf2);
+                        t->StartSeqArc(0xf2);
                         mUnk_20 = i;
                         mUnk_2c.SetComponentPosition(0, 11, a[mUnk_20], b[mUnk_20]);
                         return 1;
@@ -648,7 +648,7 @@ s32 CBrowserScene::func_ov008_020d1d18() {
                     s32 j = g + 0x20;
                     s32 k = h + 0x18;
                     if (e > g && e < j && f > h && f < k) {
-                        t->func_0202208c(0xf2);
+                        t->StartSeqArc(0xf2);
                         mUnk_20 = i;
                         mUnk_2c.SetComponentPosition(0, 12, c[mUnk_20], d[mUnk_20]);
                         return 1;
@@ -662,7 +662,7 @@ s32 CBrowserScene::func_ov008_020d1d18() {
                     s32 j = g + 0x20;
                     s32 k = h + 0x18;
                     if (e > g && e < j && f > h && f < k) {
-                        t->func_0202208c(0xf2);
+                        t->StartSeqArc(0xf2);
                         mUnk_20 = i;
                         mUnk_2c.SetComponentPosition(0, 12, c[mUnk_20], d[mUnk_20]);
                         return 1;
@@ -675,13 +675,13 @@ s32 CBrowserScene::func_ov008_020d1d18() {
     switch (mUnk_1c) {
         case 1:
             if ((q->func_ov016_020d0b0c_inline(0x40) || q->func_ov016_020d0b0c_inline2(0x40)) && mUnk_20 > 4) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 -= 5;
                 mUnk_2c.SetComponentPosition(0, 11, a[mUnk_20], b[mUnk_20]);
                 return 1;
             }
             if ((q->func_ov016_020d0b0c_inline(0x80) || q->func_ov016_020d0b0c_inline2(0x80)) && mUnk_20 < 5) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 += 5;
                 if (mUnk_20 == 9) {
                     mUnk_20 = 8;
@@ -691,14 +691,14 @@ s32 CBrowserScene::func_ov008_020d1d18() {
             }
             if ((q->func_ov016_020d0b0c_inline(0x10) || q->func_ov016_020d0b0c_inline2(0x10)) && mUnk_20 != 4 &&
                 mUnk_20 != 8) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 += 1;
                 mUnk_2c.SetComponentPosition(0, 11, a[mUnk_20], b[mUnk_20]);
                 return 1;
             }
             if ((q->func_ov016_020d0b0c_inline(0x20) || q->func_ov016_020d0b0c_inline2(0x20)) && mUnk_20 != 0 &&
                 mUnk_20 != 5) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 -= 1;
                 mUnk_2c.SetComponentPosition(0, 11, a[mUnk_20], b[mUnk_20]);
                 return 1;
@@ -706,27 +706,27 @@ s32 CBrowserScene::func_ov008_020d1d18() {
             break;
         case 2:
             if ((q->func_ov016_020d0b0c_inline(0x40) || q->func_ov016_020d0b0c_inline2(0x40)) && mUnk_20 > 5) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 -= 6;
                 mUnk_2c.SetComponentPosition(0, 12, c[mUnk_20], d[mUnk_20]);
                 return 1;
             }
             if ((q->func_ov016_020d0b0c_inline(0x80) || q->func_ov016_020d0b0c_inline2(0x80)) && mUnk_20 < 12) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 += 6;
                 mUnk_2c.SetComponentPosition(0, 12, c[mUnk_20], d[mUnk_20]);
                 return 1;
             }
             if ((q->func_ov016_020d0b0c_inline(0x10) || q->func_ov016_020d0b0c_inline2(0x10)) && mUnk_20 != 5 &&
                 mUnk_20 != 11 && mUnk_20 != 17) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 += 1;
                 mUnk_2c.SetComponentPosition(0, 12, c[mUnk_20], d[mUnk_20]);
                 return 1;
             }
             if ((q->func_ov016_020d0b0c_inline(0x20) || q->func_ov016_020d0b0c_inline2(0x20)) && mUnk_20 != 0 &&
                 mUnk_20 != 6 && mUnk_20 != 12) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 -= 1;
                 mUnk_2c.SetComponentPosition(0, 12, c[mUnk_20], d[mUnk_20]);
                 return 1;
@@ -734,13 +734,13 @@ s32 CBrowserScene::func_ov008_020d1d18() {
             break;
         case 3:
             if ((q->func_ov016_020d0b0c_inline(0x40) || q->func_ov016_020d0b0c_inline2(0x40)) && mUnk_20 > 5) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 -= 6;
                 mUnk_2c.SetComponentPosition(0, 12, c[mUnk_20], d[mUnk_20]);
                 return 1;
             }
             if ((q->func_ov016_020d0b0c_inline(0x80) || q->func_ov016_020d0b0c_inline2(0x80)) && mUnk_20 < 6) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 += 6;
                 if (mUnk_20 == 11) {
                     mUnk_20 = 10;
@@ -750,7 +750,7 @@ s32 CBrowserScene::func_ov008_020d1d18() {
             }
             if ((q->func_ov016_020d0b0c_inline(0x10) || q->func_ov016_020d0b0c_inline2(0x10)) && mUnk_20 != 5 &&
                 mUnk_20 != 11 && mUnk_20 != 17) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 += 1;
                 if (mUnk_20 == 11) {
                     mUnk_20 = 5;
@@ -760,7 +760,7 @@ s32 CBrowserScene::func_ov008_020d1d18() {
             }
             if ((q->func_ov016_020d0b0c_inline(0x20) || q->func_ov016_020d0b0c_inline2(0x20)) && mUnk_20 != 0 &&
                 mUnk_20 != 6 && mUnk_20 != 12) {
-                t->func_0202208c(0xf2);
+                t->StartSeqArc(0xf2);
                 mUnk_20 -= 1;
                 mUnk_2c.SetComponentPosition(0, 12, c[mUnk_20], d[mUnk_20]);
                 return 1;
@@ -1268,7 +1268,7 @@ void CBrowserScene::func_ov008_020d3e74() {
 s32 CBrowserScene::func_ov008_020d3f9c() {
     CTouchPanel *v1;
     CPadKey *v2;
-    UnkStruct_020b617c *v3;
+    SoundManager *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -1280,7 +1280,7 @@ s32 CBrowserScene::func_ov008_020d3f9c() {
     }
     v1 = gTouchInput.GetTouchPanel();
     v2 = gKeyInput.GetPadKey();
-    v3 = &data_020b617c;
+    v3 = &gSoundManager;
     if (mUnk_2bd0 == 1) {
         if (v1->mPressed != 0) {
             v4 = v1->mX;
@@ -1291,12 +1291,12 @@ s32 CBrowserScene::func_ov008_020d3f9c() {
                 v6 = 0;
             }
             if (v6 != 0) {
-                v3->func_0202208c(0xe6);
+                v3->StartSeqArc(0xe6);
                 mUnk_2c.QueueScreenCopy(0, 0x9f);
                 v7 = mUnk_2c.GetComponentX(0, 0x12);
                 mUnk_2c.SetComponentPosition(0, 0x12, v7, mUnk_2c.GetComponentY(0, 0x12) + 1);
-                data_020b61b0.func_02022538(0, 0x1e, 1);
-                data_020b61b0.func_02022538(1, 0x1e, 1);
+                gScreenFaders.StartFadeOut(0, 0x1e, 1);
+                gScreenFaders.StartFadeOut(1, 0x1e, 1);
                 mUnk_10 = 5;
                 mUnk_2bd4 = 0xa;
                 mUnk_2c.SetScrollListEnabled(0);
@@ -1304,12 +1304,12 @@ s32 CBrowserScene::func_ov008_020d3f9c() {
             }
         }
         if ((u16) (v2->mPressed & 1) != 0 && mUnk_1c == 0) {
-            v3->func_0202208c(0xe6);
+            v3->StartSeqArc(0xe6);
             mUnk_2c.QueueScreenCopy(0, 0x9f);
             v8 = mUnk_2c.GetComponentX(0, 0x12);
             mUnk_2c.SetComponentPosition(0, 0x12, v8, mUnk_2c.GetComponentY(0, 0x12) + 1);
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             mUnk_10 = 5;
             mUnk_2bd4 = 0xa;
             mUnk_2c.SetScrollListEnabled(0);

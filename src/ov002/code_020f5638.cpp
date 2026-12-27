@@ -50,7 +50,7 @@ s32 CFieldTargetObjectTreasureEffect::func_v33(s32 a1) {
     v1 = data_ov002_021260e0;
     v2 = v1->func_ov002_020d8a9c(GetPosition(), 0x30, 0x60, 0x260);
     if (v2 > 0) {
-        data_020b617c.func_0202209c(data_ov002_02123c90[a1], v2);
+        gSoundManager.StartSeqArcWithVolume(data_ov002_02123c90[a1], v2);
     }
     return 0;
 }

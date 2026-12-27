@@ -90,7 +90,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                 b->mUnk_b0.func_ov002_020d3bb0(*&d, 0x4000);
                 return;
             }
-            if (data_020b61b0.func_02022664(0)) {
+            if (gScreenFaders.IsFading(0)) {
                 return;
             }
             mUnk_48 = 1;
@@ -102,7 +102,7 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             return;
         }
         case 4:
-            if (!data_020b61b0.func_02022664(0)) {
+            if (!gScreenFaders.IsFading(0)) {
                 mUnk_48 = 5;
             }
             return;
@@ -123,25 +123,25 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             b->func_v11(-1)->mHeightMotion.mBaseHeight = 0;
             data_ov002_0212cc64[0] = 0;
             data_ov002_0212cc64[1] = 0;
-            struct ScriptBlock *e = b->mUnk_56a0.func_02021700();
+            struct ScriptBlock *e = b->mUnk_56a0.GetScriptBlock();
             if ((e == NULL || !mUnk_58.StartNamedFunction(e, b->func_ov002_020d85b0())) &&
-                data_020b61b0.func_02022610(0)) {
-                data_020b61b0.func_020224f0(0, 16, 1);
+                gScreenFaders.GetBrightness(0)) {
+                gScreenFaders.StartFadeIn(0, 16, 1);
             }
             b->func_ov002_020d85bc();
             mUnk_48 = 5;
             return;
         }
         case 6:
-            if (data_020b61b0.func_02022664(0)) {
+            if (gScreenFaders.IsFading(0)) {
                 return;
             }
             mUnk_48 = 7;
-            data_020b61b0.func_020224f0(0, 30, 1);
+            gScreenFaders.StartFadeIn(0, 30, 1);
             b->mUnk_1f64 = 0xc8aff;
             return;
         case 7:
-            if (!data_020b61b0.func_02022664(0)) {
+            if (!gScreenFaders.IsFading(0)) {
                 mUnk_48 = 8;
             }
             return;
@@ -179,9 +179,9 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             return;
         }
         case 9: {
-            data_020b617c.func_020219b4(0x55);
-            data_020b617c.func_02021b1c(0x54, 0);
-            struct ScriptBlock *e = b->mUnk_2000.func_02021700();
+            gSoundManager.LoadSeqGroup(0x55);
+            gSoundManager.StartSeq(0x54, 0);
+            struct ScriptBlock *e = b->mUnk_2000.GetScriptBlock();
             if (e != NULL) {
                 mUnk_58.StartNamedFunction(e, "sToCapture");
             }

@@ -64,17 +64,17 @@ void CCommuFieldAreaChangeState::func_v4(CFieldContext *a1) {}
 
 void CCommuFieldAreaChangeState::Proc(CFieldContext *a1, s32 a2) {
     CCommuDataManager *v1 = data_020b99f8;
-    UnkStruct_020b61b0 *p = &data_020b61b0;
+    ScreenFaders *p = &gScreenFaders;
     s32 v3 = v1->func_v29();
 
     switch (mUnk_04) {
         case 0:
-            (p)->func_02022538(0, 0xf, 1);
-            (p)->func_02022538(1, 0xf, 1);
+            (p)->StartFadeOut(0, 0xf, 1);
+            (p)->StartFadeOut(1, 0xf, 1);
             mUnk_04 = 1;
             break;
         case 1:
-            if (p->func_02022664(0) == 0) {
+            if (p->IsFading(0) == 0) {
                 mUnk_04 = 7;
             }
             break;

@@ -215,18 +215,18 @@ void CFieldScene::LoadResource() {
     }
 
     if (!g) {
-        UnkStruct_020b617c *l = &data_020b617c;
-        if (l->func_02021a6c()) {
-            l->func_02021a14();
-            l->func_02021a48(0);
+        SoundManager *l = &gSoundManager;
+        if (l->HasSavedSeq()) {
+            l->LoadSavedSeqGroup();
+            l->StartSavedSeq(0);
         } else if (l->func_02021c0c()) {
             l->func_02021bd0(0);
-        } else if (l->func_02021af8()) {
-            l->func_02021a8c();
-            l->func_02021ac8(0);
+        } else if (l->HasStoredSeq()) {
+            l->LoadStoredSeqGroup();
+            l->StartStoredSeq(0);
         } else if (!data_020bd32c.func_0205c3a4(31)) {
-            l->func_020218b4();
-            l->func_02021900(0);
+            l->RestoreMapSeqGroup();
+            l->StartMapSeq(0);
         } else {
             data_020bd32c.func_0205c43c(31, 0);
         }
@@ -336,13 +336,13 @@ void CFieldScene::LoadResource() {
         }
     }
 
-    UnkStruct_020b61b0 *t = &data_020b61b0;
+    ScreenFaders *t = &gScreenFaders;
     if (mUnk_14->mUnk_1f14 != 7 && mUnk_14->mUnk_1f14 != 20) {
-        t->func_020224f0(0, 30, 0);
-        t->func_020224f0(1, 30, 0);
+        t->StartFadeIn(0, 30, 0);
+        t->StartFadeIn(1, 30, 0);
     } else {
-        t->func_02022538(0, 0, 0);
-        t->func_02022538(1, 0, 0);
+        t->StartFadeOut(0, 0, 0);
+        t->StartFadeOut(1, 0, 0);
     }
     mUnk_14->mUnk_21c0 = 0;
 }
@@ -371,7 +371,7 @@ void CFieldScene::InitData(Unk02113de0 *a1, s32 a2) {
     if (a2 != 0) {
         gMessageWindow.Init(1, 0, 1);
     }
-    data_020b617c.func_02021c8c();
+    gSoundManager.func_02021c8c();
     v1 = (Unk0203f4a8 *) a1;
     mUnk_14->func_v2(v1);
     mUnk_10->func_v0(mUnk_14);
@@ -398,7 +398,7 @@ void CFieldScene::ReleaseResource() {
     mUnk_14 = 0;
     func_0206515c();
     if (data_ov002_021260e0->mUnk_1f2c != 0x29) {
-        data_020b617c.func_02021c30(0x14);
+        gSoundManager.StopSeq(0x14);
     }
     gMessageWindow.ReleaseMessageWindow();
     gMessageFiles.UnloadAll();

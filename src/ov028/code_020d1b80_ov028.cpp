@@ -57,12 +57,12 @@ void CDemoScene::InitGraphics() {
     reg_G3_VIEWPORT = 0xbfff0000;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     if (GetMasterBrightnessValue(&reg_GX_MASTER_BRIGHT) > 0) {
-        data_020b61b0.func_020225d8(0);
-        data_020b61b0.func_020225d8(1);
+        gScreenFaders.SetMaxBrightness(0);
+        gScreenFaders.SetMaxBrightness(1);
         return;
     }
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
 }
 
 extern "C" char SDK_OVERLAY_OV000_ID[];
@@ -91,13 +91,13 @@ void CDemoScene::LoadResource() {
 
 void CDemoScene::func_v14() {
     SetSyscallPage(0xe, &data_ov028_020dceb4);
-    data_020b617c.func_02021c8c();
-    data_020b617c.func_02021d6c(0x1fb);
-    data_020b617c.func_02021d6c(0x14f);
-    data_020b617c.func_02021d6c(0xfe);
-    data_020b617c.func_02021d6c(0xfb);
-    data_020b617c.func_02021d6c(0x1fc);
-    data_020b617c.func_02021c30(0);
+    gSoundManager.func_02021c8c();
+    gSoundManager.LoadGroup(0x1fb);
+    gSoundManager.LoadGroup(0x14f);
+    gSoundManager.LoadGroup(0xfe);
+    gSoundManager.LoadGroup(0xfb);
+    gSoundManager.LoadGroup(0x1fc);
+    gSoundManager.StopSeq(0);
     mUnk_14->func_ov028_020d233c();
     mUnk_10->func_v0(mUnk_14);
     mUnk_14->mUnk_1c4 = 0;
@@ -109,7 +109,7 @@ void CDemoScene::ReleaseResource() {
     mUnk_14->func_ov028_020d2410();
     mUnk_14 = 0;
     func_0206515c();
-    data_020b617c.func_02021c30(0x14);
+    gSoundManager.StopSeq(0x14);
 }
 
 s32 CDemoScene::func_v2() {

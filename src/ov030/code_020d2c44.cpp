@@ -100,15 +100,15 @@ void CSignMemoInputState::func_v0(CSignMemoContext *a1) {
     gMessageWindow.Init(3, 0, 1);
     mUnk_08 = 0;
     mUnk_30 = 0;
-    mUnk_38 = 0;
-    mUnk_34 = 0;
+    mUnk_38 = SIGN_STATUS_STOPPED;
+    mUnk_34 = SIGN_STATUS_STOPPED;
     mUnk_c80 = NULL;
     mUnk_c84 = 3;
     a1->mUnk_90 = 0;
     a1->mUnk_58 &= ~4;
-    mUnk_0c = new UnkStruct_0201fa34();
-    mUnk_0c->func_0201fad4(0x230f, 0x2310);
-    mUnk_0c->func_02020b70();
+    mUnk_0c = new SignRecognizer();
+    mUnk_0c->Init(0x230f, 0x2310);
+    mUnk_0c->SetMemoMode();
     func_v10(a1, 4);
     func_v11(a1);
     a1->func_ov030_020d08a8(0x1000104);
@@ -130,16 +130,16 @@ void CSignMemoInputState::func_v1(CSignMemoContext *a1, s32 a2) {
 }
 
 void CSignMemoInputState::func_v6(CSignMemoContext *a1) {
-    UnkStruct_020b61b0 *fade = &data_020b61b0;
-    UnkStruct_020b617c *snd = &data_020b617c;
+    ScreenFaders *fade = &gScreenFaders;
+    SoundManager *snd = &gSoundManager;
     s32 v3;
 
     switch (mUnk_04) {
         case 1:
-            if (fade->func_02022664(0) != 0) {
+            if (fade->IsFading(0) != 0) {
                 return;
             }
-            mUnk_0c->func_0201fd40();
+            mUnk_0c->Start();
             mUnk_04 = mUnk_c8c == 1 ? 2 : 3;
             return;
         case 2:
@@ -161,8 +161,8 @@ void CSignMemoInputState::func_v6(CSignMemoContext *a1) {
                 return;
             }
             if (v3 < 0) {
-                fade->func_02022538(0, 0xf, 1);
-                fade->func_02022538(1, 0xf, 1);
+                fade->StartFadeOut(0, 0xf, 1);
+                fade->StartFadeOut(1, 0xf, 1);
                 mUnk_04 = 6;
             }
             return;
@@ -170,25 +170,25 @@ void CSignMemoInputState::func_v6(CSignMemoContext *a1) {
             mUnk_24 = mUnk_24 + 1;
             func_v13(2);
             if (mUnk_24 == 0x64) {
-                snd->func_0202208c(0xec);
+                snd->StartSeqArc(0xec);
             }
             if (mUnk_24 != 0x78) {
                 return;
             }
-            fade->func_02022538(0, 0xf, 2);
-            fade->func_02022538(1, 0xf, 2);
+            fade->StartFadeOut(0, 0xf, 2);
+            fade->StartFadeOut(1, 0xf, 2);
             mUnk_04 = 5;
             return;
     }
 }
 
 void CSignMemoInputState::func_v5(CSignMemoContext *a1) {
-    UnkStruct_0201fa34 *v1;
+    SignRecognizer *v1;
     CActorManage *v2;
 
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 0, 0, 0);
-    mUnk_0c->func_0201fd58();
-    mUnk_0c->func_0201fcec();
+    mUnk_0c->Stop();
+    mUnk_0c->Release();
     v1 = mUnk_0c;
     if (v1) {
         delete v1;
@@ -225,7 +225,7 @@ void CSignMemoInputState::func_v3() {
     v6 = &mUnk_10;
     v6->func_v3();
     data_020b7b38.func_02041d28();
-    mUnk_0c->func_02020b80();
+    mUnk_0c->Draw();
     data_ov030_020d5e30.func_ov030_020d0700();
 }
 
@@ -234,42 +234,42 @@ void CSignMemoInputState::func_v4() {
 }
 
 s32 CSignMemoInputState::func_v7(CSignMemoContext *a1) {
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = (&data_020b617c);
+    v1 = (&gSoundManager);
     func_v13(0);
     v2 = func_v9();
     if (v2 == 0) {
-        mUnk_0c->func_0201fd68();
+        mUnk_0c->Update();
         mUnk_34 = mUnk_38;
-        v3 = mUnk_0c->func_02020bd4();
+        v3 = mUnk_0c->GetStatus();
         mUnk_38 = v3;
-        if (v3 == 2) {
+        if (v3 == SIGN_STATUS_DRAWING) {
             if (CountSeqArcPlayers(0, 0xed) == 0) {
-                v1->func_0202208c(0xed);
+                v1->StartSeqArc(0xed);
             }
-        } else if (v3 == 4) {
-            v1->func_020220ac(0xed, 0);
-            v4 = mUnk_0c->func_02020bbc() >> 1;
+        } else if (v3 == SIGN_STATUS_FINISHED) {
+            v1->StopSeqArc(0xed, 0);
+            v4 = mUnk_0c->GetPatternIndex() >> 1;
             mUnk_3c = v4;
             if (v4 != -1) {
                 if (func_v8(a1) == 1) {
                     v2 = 1;
-                    v1->func_0202208c(0xea);
+                    v1->StartSeqArc(0xea);
                 } else {
-                    mUnk_0c->func_02020abc();
-                    v1->func_0202208c(0xeb);
+                    mUnk_0c->DiscardStroke();
+                    v1->StartSeqArc(0xeb);
                 }
             } else {
-                v1->func_0202208c(0xeb);
+                v1->StartSeqArc(0xeb);
             }
         }
     } else {
-        v1->func_020220ac(0xed, 0);
-        v1->func_0202208c(0xe7);
+        v1->StopSeqArc(0xed, 0);
+        v1->StartSeqArc(0xe7);
     }
     return v2;
 }

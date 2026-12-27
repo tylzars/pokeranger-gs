@@ -94,8 +94,8 @@ void func_ov003_020da43c(Unkov003_020da348 *a0) {
     if (data_020b797c.mUnk_6c[0].mUnk_19 == 0) {
         return;
     }
-    data_020b617c.func_02021d6c(0xd2);
-    data_020b617c.func_02021d6c(0xbc);
+    gSoundManager.LoadGroup(0xd2);
+    gSoundManager.LoadGroup(0xbc);
     a0->mUnk_04.func_ov003_020daef8();
     a0->mUnk_04.func_ov003_020daff8();
     a0->mUnk_1610.func_ov003_020dc34c();
@@ -142,7 +142,7 @@ void Unkov003_020da348::func_ov003_020da4c8(s32 a1) {
                 b0.mUnk_00 = 0x80000;
                 b0.mUnk_04 = 0x60000;
                 mUnk_04.mHeightMotion.StartLinear(0x40000, 0, 0x2d);
-                data_020b617c.func_02021c60(data_ov003_0211e538.mUnk_04->mUnk_06, 0x2d);
+                gSoundManager.MoveSeqVolume(data_ov003_0211e538.mUnk_04->mUnk_06, 0x2d);
                 mUnk_04.mMover.StartMoveByFrames(&b0, 0x2d);
                 mUnk_00 = 3;
             }

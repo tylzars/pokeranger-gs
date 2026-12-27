@@ -45,9 +45,9 @@
 #include "main/code_0205b768.h"
 
 CNameEntryUsScene::CNameEntryUsScene() {
-    data_020b617c.func_02021d7c();
-    data_020b617c.func_02021968(0x31);
-    data_020b617c.func_02021b1c(0x30, 0x1e);
+    gSoundManager.func_02021d7c();
+    gSoundManager.LoadSeqGroupTwin(0x31);
+    gSoundManager.StartSeq(0x30, 0x1e);
 }
 
 CNameEntryUsScene::~CNameEntryUsScene() {}
@@ -233,10 +233,10 @@ void CNameEntryUsScene::LoadResource() {
     func_ov021_020d1b14();
     func_ov021_020d1b78();
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 25, 26, 5);
-    data_020b61b0.func_020225a0(0);
-    data_020b61b0.func_020225a0(1);
-    data_020b61b0.func_020224f0(0, 30, 1);
-    data_020b61b0.func_020224f0(1, 30, 1);
+    gScreenFaders.SetMinBrightness(0);
+    gScreenFaders.SetMinBrightness(1);
+    gScreenFaders.StartFadeIn(0, 30, 1);
+    gScreenFaders.StartFadeIn(1, 30, 1);
 }
 
 void CNameEntryUsScene::ReleaseResource() {
@@ -245,13 +245,13 @@ void CNameEntryUsScene::ReleaseResource() {
 }
 
 s32 CNameEntryUsScene::func_v2() {
-    UnkStruct_020b617c *t = &data_020b617c;
+    SoundManager *t = &gSoundManager;
     MessageFiles *r = &gMessageFiles;
     CPadKey *p = gKeyInput.GetPadKey();
     CTouchPanel *q = gTouchInput.GetTouchPanel();
 
     mUnk_14.Update(0x1000);
-    if (mUnk_10 == 0 && !data_020b61b0.func_02022664(0)) {
+    if (mUnk_10 == 0 && !gScreenFaders.IsFading(0)) {
         if (mUnk_23f4 == 0 && mUnk_23f0 == -1) {
             func_ov021_020d1350();
             if (func_ov021_020d1598()) {
@@ -283,7 +283,7 @@ s32 CNameEntryUsScene::func_v2() {
             if (mUnk_23a0 > 0) {
                 mUnk_23a0--;
                 func_ov021_020d1eb4();
-                t->func_0202208c(0xe7);
+                t->StartSeqArc(0xe7);
             }
             func_ov021_020d1d98(mUnk_23a0, -1, -1);
             mUnk_23a4 = -1;
@@ -327,11 +327,11 @@ s32 CNameEntryUsScene::func_v2() {
                 } else if (p->func_ov016_020d0b0c_inline(0x20) && mUnk_26cc == 1) {
                     b = 0;
                     mUnk_26cc = 0;
-                    t->func_0202208c(0xf2);
+                    t->StartSeqArc(0xf2);
                 } else if (p->func_ov016_020d0b0c_inline(0x10) && mUnk_26cc == 0) {
                     b = 1;
                     mUnk_26cc = 1;
-                    t->func_0202208c(0xf2);
+                    t->StartSeqArc(0xf2);
                 }
                 if (b != -1) {
                     if (mUnk_26cc == 0) {
@@ -342,16 +342,16 @@ s32 CNameEntryUsScene::func_v2() {
                 }
                 if (a != -1) {
                     if (mUnk_26cc == 0) {
-                        t->func_0202208c(0xef);
+                        t->StartSeqArc(0xef);
                         mUnk_14.QueueScreenCopy(0, 2);
                         mUnk_14.func_ov016_020d0b0c_inline3(0, 83, 0, 1);
                         mUnk_14.func_ov016_020d0b0c_inline3(0, 85, 0, 1);
                         mUnk_10 = 5;
-                        t->func_02021c30(30);
-                        data_020b61b0.func_02022538(0, 30, 1);
-                        data_020b61b0.func_02022538(1, 30, 1);
+                        t->StopSeq(30);
+                        gScreenFaders.StartFadeOut(0, 30, 1);
+                        gScreenFaders.StartFadeOut(1, 30, 1);
                     } else {
-                        t->func_0202208c(0xe4);
+                        t->StartSeqArc(0xe4);
                         mUnk_14.QueueScreenCopy(0, 4);
                         mUnk_14.func_ov016_020d0b0c_inline3(0, 84, 0, 1);
                         mUnk_14.func_ov016_020d0b0c_inline3(0, 85, 0, 1);
@@ -379,7 +379,7 @@ s32 CNameEntryUsScene::func_v2() {
                 break;
         }
     } else if (mUnk_10 == 5) {
-        if (!data_020b61b0.func_02022664(0)) {
+        if (!gScreenFaders.IsFading(0)) {
             return 1;
         }
     }
@@ -397,7 +397,7 @@ void CNameEntryUsScene::func_v7(s32 a1) {
 }
 
 void CNameEntryUsScene::func_ov021_020d1350() {
-    class UnkStruct_020b617c *v1;
+    class SoundManager *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -407,7 +407,7 @@ void CNameEntryUsScene::func_ov021_020d1350() {
     s32 v8;
     s32 v9;
 
-    v1 = &data_020b617c;
+    v1 = &gSoundManager;
     v2 = mUnk_23f4;
     if (v2 != 0 || (v3 = mUnk_23f0) != -1) {
         return;
@@ -421,7 +421,7 @@ void CNameEntryUsScene::func_ov021_020d1350() {
         }
         func_ov021_020d1b14();
         func_ov021_020d1b78();
-        v1->func_0202208c(0xf1);
+        v1->StartSeqArc(0xf1);
         return;
     }
     if ((u16) (v4 & 0x100) != 0) {
@@ -432,7 +432,7 @@ void CNameEntryUsScene::func_ov021_020d1350() {
         }
         func_ov021_020d1b14();
         func_ov021_020d1b78();
-        v1->func_0202208c(0xf1);
+        v1->StartSeqArc(0xf1);
         return;
     }
     v9 = mUnk_14.GetPressedButtonId(1);
@@ -444,7 +444,7 @@ void CNameEntryUsScene::func_ov021_020d1350() {
             mUnk_23ac = 0;
             func_ov021_020d1b14();
             func_ov021_020d1b78();
-            v1->func_0202208c(0xf1);
+            v1->StartSeqArc(0xf1);
             break;
         case 9:
             if (mUnk_23ac == 1) {
@@ -453,7 +453,7 @@ void CNameEntryUsScene::func_ov021_020d1350() {
             mUnk_23ac = 1;
             func_ov021_020d1b14();
             func_ov021_020d1b78();
-            v1->func_0202208c(0xf1);
+            v1->StartSeqArc(0xf1);
             break;
         case 0xa:
             if (mUnk_23ac == 2) {
@@ -462,7 +462,7 @@ void CNameEntryUsScene::func_ov021_020d1350() {
             mUnk_23ac = 2;
             func_ov021_020d1b14();
             func_ov021_020d1b78();
-            v1->func_0202208c(0xf1);
+            v1->StartSeqArc(0xf1);
             break;
     }
 }
@@ -494,7 +494,7 @@ void CNameEntryUsScene::func_ov021_020d14ec() {
 }
 
 s32 CNameEntryUsScene::func_ov021_020d1598() {
-    UnkStruct_020b617c *t = &data_020b617c;
+    SoundManager *t = &gSoundManager;
     s32 a = mUnk_23a8;
     CPadKey *p = gKeyInput.GetPadKey();
 
@@ -566,7 +566,7 @@ s32 CNameEntryUsScene::func_ov021_020d1598() {
         return 0;
     }
     func_ov021_020d1894();
-    t->func_0202208c(0xf2);
+    t->StartSeqArc(0xf2);
     return 1;
 }
 
@@ -611,7 +611,7 @@ void CNameEntryUsScene::func_ov021_020d1894() {
 }
 
 void CNameEntryUsScene::func_ov021_020d1934(s32 a1) {
-    UnkStruct_020b617c *v1;
+    SoundManager *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -620,7 +620,7 @@ void CNameEntryUsScene::func_ov021_020d1934(s32 a1) {
     s32 v7;
     s32 v8;
 
-    v1 = &data_020b617c;
+    v1 = &gSoundManager;
     if (a1 < 0x48) {
         v2 = mUnk_23f8[mUnk_23ac][a1 - 0xc];
         if (v2 == 0xa) {
@@ -642,7 +642,7 @@ void CNameEntryUsScene::func_ov021_020d1934(s32 a1) {
         }
         mUnk_23a0 = v5 + 1;
         func_ov021_020d1eb4();
-        v1->func_0202208c(0xe6);
+        v1->StartSeqArc(0xe6);
         return;
     }
     if (a1 == 0x4a) {
@@ -653,7 +653,7 @@ void CNameEntryUsScene::func_ov021_020d1934(s32 a1) {
         if (v6 > 0) {
             mUnk_23a0 = v6 - 1;
             func_ov021_020d1eb4();
-            v1->func_0202208c(0xe7);
+            v1->StartSeqArc(0xe7);
         }
         func_ov021_020d1d98(mUnk_23a0, -1, -1);
         mUnk_23a4 = -1;
@@ -677,7 +677,7 @@ void CNameEntryUsScene::func_ov021_020d1934(s32 a1) {
     }
     mUnk_23a0 = v8 + 1;
     func_ov021_020d1eb4();
-    v1->func_0202208c(0xe6);
+    v1->StartSeqArc(0xe6);
 }
 
 void CNameEntryUsScene::func_ov021_020d1b14() {
@@ -831,7 +831,7 @@ void CNameEntryUsScene::func_ov021_020d1f2c() {
 
 void CNameEntryUsScene::func_ov021_020d20f8() {
     s32 v1;
-    class UnkStruct_020b617c *v2;
+    class SoundManager *v2;
     class MessageFiles *v3;
     s32 v4;
     s32 v5;
@@ -841,7 +841,7 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
     char sp14[52];
 
     v1 = 0;
-    v2 = &data_020b617c;
+    v2 = &gSoundManager;
     v3 = &gMessageFiles;
     v4 = 0;
     while (v4 < 8) {
@@ -852,7 +852,7 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
         }
     }
     if (v1 > 0 || mUnk_23b0[0].mUnk_04 == -1) {
-        v2->func_0202208c(0xe5);
+        v2->StartSeqArc(0xe5);
         mUnk_14.SetButtonAnimation(0, 0x4c, 0x15);
         mUnk_23a8 = 0x40;
         func_ov021_020d1894();
@@ -876,5 +876,5 @@ void CNameEntryUsScene::func_ov021_020d20f8() {
         mUnk_14.PrintLabelText(0, 0x54, v3->GetMessage(0x10000ff, 0x10), 0x20, 0, 1, 1, 0);
         return;
     }
-    v2->func_0202208c(0xe1);
+    v2->StartSeqArc(0xe1);
 }

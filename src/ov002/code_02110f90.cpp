@@ -58,7 +58,7 @@ static inline s32 func_ov002_02110fd4_inline(CCommuDataManager *a, s32 b) {
 }
 
 void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
-    UnkStruct_020b61b0 *v0 = &data_020b61b0;
+    ScreenFaders *v0 = &gScreenFaders;
     CCommuDataManager *v1;
     s32 v2;
     s32 i;
@@ -99,7 +99,7 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
             if (v2 == 0) {
                 break;
             }
-            if (v0->func_02022664(0) != 0) {
+            if (v0->IsFading(0) != 0) {
                 break;
             }
             data_020b874c.mUnk_1048[v1->func_v29()] = 0;
@@ -115,7 +115,7 @@ void CCommuFieldClearState::Proc(CFieldContext *a1, s32 a2) {
             if (v1->func_v12() == 0) {
                 break;
             }
-            if (v0->func_02022664(0) != 0) {
+            if (v0->IsFading(0) != 0) {
                 break;
             }
             data_020b874c.mUnk_1048[v1->func_v29()] = 0;

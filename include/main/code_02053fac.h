@@ -16,7 +16,7 @@ struct ScriptBlock;
 struct Unk02054708;
 class CActorEffectPokemonSkill;
 class ScriptRunner;
-class UnkStruct_020b617c;
+class SoundManager;
 class CPokemonSkill;
 class CSkyCapturePokemon;
 

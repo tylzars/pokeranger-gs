@@ -71,7 +71,7 @@ CMultiPlayMenuScene::CMultiPlayMenuScene(s32 a1) {
     mUnk_23bc = 1;
     mUnk_23c0 = 0;
     mUnk_2398 = &gMessageFiles;
-    mUnk_239c = &data_020b617c;
+    mUnk_239c = &gSoundManager;
 }
 
 CMultiPlayMenuScene::~CMultiPlayMenuScene() {}
@@ -93,7 +93,7 @@ void CMultiPlayMenuScene::InitGraphics() {
 void CMultiPlayMenuScene::LoadResource() {
     gBinaryFileLoadManage->SetAsync(0, "MultiPlayMenu.cpp", 0x2f, __FUNCTION__);
     mUnk_10.Init(1, 0);
-    mUnk_239c->func_0202210c();
+    mUnk_239c->ResetHeap();
     func_v22();
     mUnk_23a8 = 1;
 }
@@ -298,28 +298,28 @@ void CMultiPlayMenuScene::func_02062474(s32 a1, s32 a2) {
     if (func_020624bc(a2) != 0) {
         return;
     }
-    mUnk_239c->func_02021968(a1);
-    mUnk_239c->func_02021b1c(a2, 0);
+    mUnk_239c->LoadSeqGroupTwin(a1);
+    mUnk_239c->StartSeq(a2, 0);
 }
 
 s32 CMultiPlayMenuScene::func_020624bc(s32 a1) {
-    return mUnk_239c->func_02021c7c(a1);
+    return mUnk_239c->IsSeqPlaying(a1);
 }
 
 void CMultiPlayMenuScene::func_020624d0(s32 a1) {
-    mUnk_239c->func_02021c30(a1);
+    mUnk_239c->StopSeq(a1);
 }
 
 void CMultiPlayMenuScene::func_020624e4(s32 a1) {
-    mUnk_239c->func_02021d6c(a1);
+    mUnk_239c->LoadGroup(a1);
 }
 
 void CMultiPlayMenuScene::func_020624f8(s32 a1) {
-    mUnk_239c->func_0202208c(a1);
+    mUnk_239c->StartSeqArc(a1);
 }
 
 void CMultiPlayMenuScene::func_0206250c(s32 a1) {
-    mUnk_239c->func_020220ac(a1, 0);
+    mUnk_239c->StopSeqArc(a1, 0);
 }
 
 s32 CMultiPlayMenuScene::func_02062524() {
@@ -356,44 +356,44 @@ void CRangerNetScene::func_02062598(s32 a1) {
 }
 
 void CMultiPlayMenuScene::func_020625b0() {
-    UnkStruct_020b61b0 *v1;
+    ScreenFaders *v1;
 
     if (mUnk_23b8 == 0) {
         return;
     }
-    v1 = &data_020b61b0;
+    v1 = &gScreenFaders;
     if (mUnk_23bc == 1) {
-        v1->func_020225a0(0);
-        v1->func_020225a0(1);
-        v1->func_020224f0(0, 0x1e, 1);
-        v1->func_020224f0(1, 0x1e, 1);
+        v1->SetMinBrightness(0);
+        v1->SetMinBrightness(1);
+        v1->StartFadeIn(0, 0x1e, 1);
+        v1->StartFadeIn(1, 0x1e, 1);
         return;
     }
-    v1->func_020225d8(0);
-    v1->func_020225d8(1);
-    v1->func_020224f0(0, 0x1e, 2);
-    v1->func_020224f0(1, 0x1e, 2);
+    v1->SetMaxBrightness(0);
+    v1->SetMaxBrightness(1);
+    v1->StartFadeIn(0, 0x1e, 2);
+    v1->StartFadeIn(1, 0x1e, 2);
 }
 
 void CMultiPlayMenuScene::func_02062658() {
-    UnkStruct_020b61b0 *v1;
+    ScreenFaders *v1;
 
     mUnk_23a4 = 1;
     if (mUnk_23b8 == 0) {
         return;
     }
-    v1 = &data_020b61b0;
+    v1 = &gScreenFaders;
     if (mUnk_23bc == 1) {
-        v1->func_02022538(0, 0x1e, 1);
-        v1->func_02022538(1, 0x1e, 1);
+        v1->StartFadeOut(0, 0x1e, 1);
+        v1->StartFadeOut(1, 0x1e, 1);
         return;
     }
-    v1->func_02022538(0, 0x1e, 2);
-    v1->func_02022538(1, 0x1e, 2);
+    v1->StartFadeOut(0, 0x1e, 2);
+    v1->StartFadeOut(1, 0x1e, 2);
 }
 
 s32 CMultiPlayMenuScene::func_020626d0() {
-    return data_020b61b0.func_02022664(0);
+    return gScreenFaders.IsFading(0);
 }
 
 void CMultiPlayMenuScene::func_020626e8(s32 a1) {

@@ -121,7 +121,7 @@ void CCapturePokemon::func_v26() {
     mUnk_28c.func_ov003_020f7a48();
     mUnk_23f = 0;
     mUnk_240 = 0;
-    mUnk_3ff4 = (&data_020b617c);
+    mUnk_3ff4 = (&gSoundManager);
 }
 
 void CCapturePokemon::func_v27() {
@@ -386,9 +386,9 @@ void CCapturePokemon::func_ov003_020efaf4(s32 a1) {
     }
     if (v1 == 0x3c) {
         if (mUnk_1e8 == 1) {
-            mUnk_3ff4->func_0202208c(0x169);
+            mUnk_3ff4->StartSeqArc(0x169);
         } else {
-            mUnk_3ff4->func_0202208c(0x16a);
+            mUnk_3ff4->StartSeqArc(0x16a);
         }
     }
     mUnk_211--;
@@ -471,8 +471,8 @@ void CCapturePokemon::func_ov003_020efc34(s32 a1) {
             if (v4 != 0) {
                 mUnk_218 = v4 - 1;
                 if (mUnk_218 == 0x13) {
-                    mUnk_3ff4->func_020220ac(0x142, 0);
-                    mUnk_3ff4->func_0202208c(0x14d);
+                    mUnk_3ff4->StopSeqArc(0x142, 0);
+                    mUnk_3ff4->StartSeqArc(0x14d);
                 }
                 if (mUnk_218 == 0) {
                     mUnk_21a = 2;
@@ -544,7 +544,7 @@ void CCapturePokemon::func_ov003_020efe80(s32 a1) {
 
 void CCapturePokemon::func_ov003_020efebc(s32 a1) {
     if (mUnk_702 == 9 && mUnk_6e4 == 10) {
-        mUnk_3ff4->func_0202208c(0x103);
+        mUnk_3ff4->StartSeqArc(0x103);
     }
     if (mUnk_702 == 10) {
         UnkStruct_020edb9cD *v1 = &mUnk_250[mUnk_224];
@@ -606,7 +606,7 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
             switch (mUnk_700) {
                 case 0:
                     if (mUnk_6e4 == 59) {
-                        mUnk_3ff4->func_0202208c(0x124);
+                        mUnk_3ff4->StartSeqArc(0x124);
                     }
                     if (mUnk_6e4 > 30) {
                         if (mAnimPlayer.func_ov003_020efebc_inline()) {
@@ -620,7 +620,7 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
                     break;
                 case 1:
                     if (mUnk_6e4 == 20) {
-                        mUnk_3ff4->func_0202208c(0x124);
+                        mUnk_3ff4->StartSeqArc(0x124);
                         SetPositionXY(mUnk_6f8, mUnk_6fc);
                         func_v5(0x4000000, 0);
                         mUnk_700 = 2;
@@ -640,7 +640,7 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
             }
         } else if (mUnk_24c->mUnk_3e == 13) {
             if (mUnk_6e4 == 59) {
-                mUnk_3ff4->func_0202208c(0x124);
+                mUnk_3ff4->StartSeqArc(0x124);
             }
             if (mUnk_6e4 > 50) {
                 mAlpha = (s32) (4096.0f * (0.1f * (mUnk_6e4 - 50))) * 31 >> 12;
@@ -649,7 +649,7 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
                 SetPositionXY(0x140000, 0);
             }
             if (mUnk_6e4 == 10) {
-                mUnk_3ff4->func_0202208c(0x124);
+                mUnk_3ff4->StartSeqArc(0x124);
                 SetPositionXY(mUnk_6f8, mUnk_6fc);
             }
             if (mUnk_6e4 < 10) {
@@ -661,7 +661,7 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
             }
         } else {
             if (mUnk_6e4 == 59) {
-                mUnk_3ff4->func_0202208c(0x124);
+                mUnk_3ff4->StartSeqArc(0x124);
             }
             if (mUnk_6e4 > 50) {
                 s32 v4 = mUnk_6e4 - 50;
@@ -672,7 +672,7 @@ void CCapturePokemon::func_ov003_020efebc(s32 a1) {
                 SetPositionXY(0x140000, 0);
             }
             if (mUnk_6e4 == 10) {
-                mUnk_3ff4->func_0202208c(0x124);
+                mUnk_3ff4->StartSeqArc(0x124);
                 SetPositionXY(mUnk_6f8, mUnk_6fc);
             }
             if (mUnk_6e4 < 10) {
@@ -1292,7 +1292,7 @@ void CCapturePokemon::func_ov003_020f1a0c() {
     mUnk_23c = 0;
     mUnk_238 = 0;
     mUnk_21a = 1;
-    mUnk_3ff4->func_0202208c(0x142);
+    mUnk_3ff4->StartSeqArc(0x142);
     v1 = &data_020b797c.mUnk_13c;
     v2 = data_ov003_0211e22c->mUnk_1e;
     v3 = (v1->mUnk_06 & 1) != 0 ? 0xf0 : v2 * 6 + 0x3c;
@@ -1802,7 +1802,7 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
             s32 v7 = a2->mUnk_00.mUnk_06;
             mMover.StartMoveByFrames(&v6, v7);
             mHeightMotion.StartJump(a2->mUnk_00.mUnk_04 << 12, v7, 0);
-            mUnk_3ff4->func_0202208c(0x114);
+            mUnk_3ff4->StartSeqArc(0x114);
             func_ov003_020f0a7c(1);
             func_ov003_020f26f4_inline(this);
             return TRUE;
@@ -1873,7 +1873,7 @@ BOOL CCapturePokemon::func_v30(s32 a1, Unkov003_020f26f4 *a2) {
             mMover.StartMoveByFrames_inline();
             func_ov003_020f1904(mUnk_6e8);
             func_ov003_020f0a7c(1);
-            mUnk_3ff4->func_020220cc(mUnk_24c->mUnk_2e, 64);
+            mUnk_3ff4->StartStreamTwin(mUnk_24c->mUnk_2e, 64);
             func_ov003_020f26f4_inline(this);
             return TRUE;
         case 17:

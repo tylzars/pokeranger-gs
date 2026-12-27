@@ -89,8 +89,8 @@ void CSignMemoNewState::func_v0(CSignMemoContext *param_1) {
     GXS_SetVisiblePlane(0x10);
     a0->CSignMemoInputState::func_v0(param_1);
     data_020bd32c.func_0205c43c(0xf, 0);
-    data_020b61b0.func_020224f0(0, 0xf, 1);
-    data_020b61b0.func_020224f0(1, 0xf, 1);
+    gScreenFaders.StartFadeIn(0, 0xf, 1);
+    gScreenFaders.StartFadeIn(1, 0xf, 1);
     a0->mUnk_04 = 1;
 }
 
@@ -99,7 +99,7 @@ CSignMemoNewState data_ov030_020f1100;
 void CSignMemoNewState::func_v1(CSignMemoContext *param_1, s32 a2) {
     CSignMemoNewState *a0 = this;
     CSignMemoContext *a1 = param_1;
-    class UnkStruct_020b61b0 *v1;
+    class ScreenFaders *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -113,12 +113,12 @@ void CSignMemoNewState::func_v1(CSignMemoContext *param_1, s32 a2) {
     CPadKey *v12;
     s32 v13;
 
-    v1 = &data_020b61b0;
+    v1 = &gScreenFaders;
     a0->CSignMemoInputState::func_v1(a1, a2);
     v2 = a0->mUnk_04;
     switch (v2) {
         case 5:
-            v3 = v1->func_02022664(0);
+            v3 = v1->IsFading(0);
             if (v3 != 0) {
                 return;
             }
@@ -146,15 +146,15 @@ void CSignMemoNewState::func_v1(CSignMemoContext *param_1, s32 a2) {
             v7 = a0->mUnk_10.GetActor(1);
             v7->Disable();
             a0->func_v14();
-            a0->mUnk_0c->func_02020abc();
+            a0->mUnk_0c->DiscardStroke();
             GX_SetVisiblePlane(0x19);
             GXS_SetVisiblePlane(0x10);
-            v1->func_020224f0(0, 0xf, 2);
-            v1->func_020224f0(1, 0xf, 2);
+            v1->StartFadeIn(0, 0xf, 2);
+            v1->StartFadeIn(1, 0xf, 2);
             a0->mUnk_04 = 8;
             return;
         case 8:
-            v8 = v1->func_02022664(0);
+            v8 = v1->IsFading(0);
             if (v8 != 0) {
                 return;
             }
@@ -178,12 +178,12 @@ void CSignMemoNewState::func_v1(CSignMemoContext *param_1, s32 a2) {
                 return;
             }
             gMessageWindow.CloseMessageWindow();
-            (v1)->func_02022538(0, 0xf, 1);
-            (v1)->func_02022538(1, 0xf, 1);
+            (v1)->StartFadeOut(0, 0xf, 1);
+            (v1)->StartFadeOut(1, 0xf, 1);
             a0->mUnk_04 = 6;
             return;
         case 6:
-            v2 = v1->func_02022664(0);
+            v2 = v1->IsFading(0);
             if (v2 == 0) {
                 v2 = 1;
                 a1->mUnk_54 = v2;
@@ -197,7 +197,7 @@ s32 CSignMemoNewState::func_v8(CSignMemoContext *a1) {
     s32 v1;
     s32 v2;
 
-    a0->mUnk_0c->func_02020bc8();
+    a0->mUnk_0c->GetScore();
     v1 = a0->mUnk_3c;
     v2 = data_020bd32c.func_0205c3a4_inline()->mUnk_5d0c[v1] != 0;
     if (v2 == 0 && data_ov030_020d5ed0.func_ov030_020d0968(v1) >= 0) {

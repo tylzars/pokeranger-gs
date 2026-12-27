@@ -6,7 +6,7 @@
 #include "main/code_02013b3c.h"
 
 class MessageFiles;
-class UnkStruct_020b617c;
+class SoundManager;
 
 class CStylerCustomScene : public CScene {
 public:
@@ -52,7 +52,7 @@ public:
     /* 0028 */ s32 mUnk_28;
     /* 002c */ s32 mUnk_2c;
     /* 0030 */ MenuManager mUnk_30;
-    /* 23b8 */ UnkStruct_020b617c *mUnk_23b8;
+    /* 23b8 */ SoundManager *mUnk_23b8;
     /* 23bc */ MessageFiles *mUnk_23bc;
     /* 23c0 */ s32 mUnk_23c0[7];
     /* 23dc */ s32 mUnk_23dc[7];

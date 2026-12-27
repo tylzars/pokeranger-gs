@@ -187,15 +187,15 @@ static inline void func_ov002_020e457c_inline7(CFieldActor *a, s32 b) {
     a->mUnk_7c8 = b;
 }
 
-static inline void func_ov002_020e457c_inline8(UnkStruct_020b61b0 *a, s32 b, s32 c, s32 d) {
-    if (a->func_02022580(b) != 1) {
-        a->func_02022538(b, c, d);
+static inline void func_ov002_020e457c_inline8(ScreenFaders *a, s32 b, s32 c, s32 d) {
+    if (a->IsFadedOut(b) != 1) {
+        a->StartFadeOut(b, c, d);
     }
 }
 
 void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
     MessageWindow *p = &gMessageWindow;
-    UnkStruct_020b61b0 *q = &data_020b61b0;
+    ScreenFaders *q = &gScreenFaders;
 
     switch (mUnk_04) {
         case 0:
@@ -228,7 +228,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1ea4, mUnk_58->mData->mFileId, 0x3b, 5, 0, 0, 0, 0, 0, 0) != 0) {
                 mUnk_04 = 3;
             }
-            data_020b617c.func_02021d6c(0x152);
+            gSoundManager.LoadGroup(0x152);
             a->func_v11(-1)->SetFacingAngle(0x4000);
             break;
         case 3:
@@ -329,7 +329,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             }
             break;
         case 9:
-            data_020b617c.func_0202208c(0x77);
+            gSoundManager.StartSeqArc(0x77);
             data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->GetPosition()->mUnk_00 >> 12,
                                         a->func_v11(-1)->GetPosition()->mUnk_04 >> 12, 0);
             data_020b6468.func_020260d0(0x7e, 0x802, 0);
@@ -348,10 +348,10 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             mUnk_04 = 12;
             break;
         case 12:
-            if (q->func_02022664(0) != 0) {
+            if (q->IsFading(0) != 0) {
                 return;
             }
-            if (q->func_02022664(1) != 0) {
+            if (q->IsFading(1) != 0) {
                 return;
             }
             data_020b6468.func_020266dc(0x7e, 0);
@@ -420,7 +420,7 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             data_020b6468.func_02028cec(0x7e, a->func_v11(-1)->GetPosition()->mUnk_00 >> 12,
                                         a->func_v11(-1)->GetPosition()->mUnk_04 >> 12, 0);
             data_020b6468.func_020260d0(0x7e, 0x802, 0);
-            data_020b617c.func_02021d6c(0x152);
+            gSoundManager.LoadGroup(0x152);
             gBinaryFileLoadManage->SetAsync(1, "FieldTeleportState.cpp", 0x251, __FUNCTION__);
             mUnk_64 = 0;
             mUnk_04 = 14;
@@ -430,13 +430,13 @@ void CFieldTeleportState::Proc(CFieldContext *a, s32 b) {
             if (mUnk_64++ <= 30) {
                 return;
             }
-            data_020b617c.func_0202208c(0x77);
-            q->func_020224f0(1, 0x3c, 2);
-            q->func_020224f0(0, 0x3c, 2);
+            gSoundManager.StartSeqArc(0x77);
+            q->StartFadeIn(1, 0x3c, 2);
+            q->StartFadeIn(0, 0x3c, 2);
             mUnk_04 = 15;
             break;
         case 15:
-            if (q->func_02022664(0) != 0) {
+            if (q->IsFading(0) != 0) {
                 return;
             }
             data_020b6468.func_020266dc(0x7e, 0);

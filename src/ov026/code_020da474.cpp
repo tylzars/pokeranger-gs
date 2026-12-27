@@ -76,7 +76,7 @@ void CMultiPlayDeokisisCheckScene::func_v22() {
     gMessageWindow.Init(1, 0, 1);
     a0->mUnk_2398->FindOrLoad(0x10000e8);
     a0->mUnk_2398->FindOrLoad(0x100010e);
-    data_020b617c.func_02021c8c();
+    gSoundManager.func_02021c8c();
     a0->mUnk_23c8.Unload();
     a0->mUnk_23c8.mBg = 4;
     a0->mUnk_23c8.LoadFile(&a0->mUnk_23c8.mCharFile, 0xb72, 0);
@@ -147,14 +147,14 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
             }
             break;
         case 2:
-            data_020b61b0.func_020224f0(0, 0x1e, 1);
-            data_020b61b0.func_020224f0(1, 0x1e, 1);
+            gScreenFaders.StartFadeIn(0, 0x1e, 1);
+            gScreenFaders.StartFadeIn(1, 0x1e, 1);
             v3->StartMessage(0x10000e8, 0xd, 0, 1, 1, 1, 1, 0);
             func_ov026_020daad0(10);
             break;
         case 3:
-            data_020b61b0.func_020224f0(0, 0x1e, 1);
-            data_020b61b0.func_020224f0(1, 0x1e, 1);
+            gScreenFaders.StartFadeIn(0, 0x1e, 1);
+            gScreenFaders.StartFadeIn(1, 0x1e, 1);
             v3->StartMessage(0x100010e, 0x3b, 0, 1, 1, 1, 1, 0);
             func_ov026_020daad0(4);
             break;
@@ -181,12 +181,12 @@ void CMultiPlayDeokisisCheckScene::func_v24() {
             func_ov026_020daad0(8);
             break;
         case 8:
-            data_020b61b0.func_02022538(0, 0x1e, 1);
-            data_020b61b0.func_02022538(1, 0x1e, 1);
+            gScreenFaders.StartFadeOut(0, 0x1e, 1);
+            gScreenFaders.StartFadeOut(1, 0x1e, 1);
             func_ov026_020daad0(9);
             break;
         case 9:
-            if (data_020b61b0.func_02022664(0) != 0) {
+            if (gScreenFaders.IsFading(0) != 0) {
                 return;
             }
             func_v27(0x22);

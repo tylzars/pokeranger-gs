@@ -137,7 +137,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
     switch (mUnk_4c) {
         case 0:
             if (mUnk_7b0.mUnk_a8 == 1) {
-                data_020b617c.func_0202208c(4);
+                gSoundManager.StartSeqArc(4);
                 mUnk_7a8->func_ov002_020f7764(0x7fca, -1);
                 mUnk_574 = 1;
                 mUnk_4c = 1;
@@ -215,7 +215,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
             }
             break;
         case 13: {
-            if (data_020b617c.func_020220fc() != 0) {
+            if (gSoundManager.IsStreamPlaying() != 0) {
                 return;
             }
             func_ov002_020dc53c();
@@ -251,7 +251,7 @@ void CFieldTargetClearState::Proc(CFieldContext *a1, s32 a2) {
                             a1->mUnk_1df8 = this;
                             func_ov002_020dbcd4_inline(mUnk_7a8->GetPosition());
                             mUnk_7a8->func_ov002_020f7764(0x7fca, -1);
-                            data_020b617c.func_0202208c(4);
+                            gSoundManager.StartSeqArc(4);
                             mUnk_4c = 1;
                         } else {
                             func_ov002_020dea04();
@@ -596,8 +596,8 @@ s32 CFieldTargetClearState::func_ov002_020dcaa0(CFieldContext *a1) {
                 func_ov002_020dd59c(a1);
                 func_ov002_020dd0b8(a1);
                 func_ov002_020de71c();
-                if (data_020b61b0.func_02022610(0) != 0) {
-                    data_020b61b0.func_020224f0(0, 16, 1);
+                if (gScreenFaders.GetBrightness(0) != 0) {
+                    gScreenFaders.StartFadeIn(0, 16, 1);
                 }
                 mUnk_2c4 = 20;
             } else {
@@ -760,7 +760,7 @@ void CFieldTargetClearState::func_v0(s32 a1, void *a2) {
                 } else {
                     mUnk_7a8 = 0;
                     mUnk_4c = 0xc;
-                    data_020b617c.func_0202208c(0x20);
+                    gSoundManager.StartSeqArc(0x20);
                 }
             } else if (mUnk_74 == 0) {
                 mUnk_78[mUnk_74] = mUnk_7a8;
@@ -770,8 +770,8 @@ void CFieldTargetClearState::func_v0(s32 a1, void *a2) {
                 v4 = 1;
             }
             if (v4 == 1) {
-                data_020b617c.func_0202208c(5);
-                data_020b617c.func_0202208c(0xe3);
+                gSoundManager.StartSeqArc(5);
+                gSoundManager.StartSeqArc(0xe3);
                 mUnk_7ac->func_ov002_020f7764(0x21f, -1);
                 mUnk_7a8->func_ov002_020f7764(0x21f, -1);
                 if (mUnk_54 != 1) {
@@ -832,7 +832,7 @@ s32 CFieldTargetClearState::func_ov002_020dd3bc() {
             }
             v3 = &mUnk_2e4;
             if (mUnk_2d0 <= 4) {
-                v4 = v3->func_02021700();
+                v4 = v3->GetScriptBlock();
                 if (v4) {
                     mUnk_584.func_02065940(mUnk_5a8, 0x80);
                     mUnk_584.StartNamedFunction(v4, data_ov002_02120f04[mUnk_2d0]);
@@ -921,7 +921,7 @@ void CFieldTargetClearState::func_ov002_020dd648(s32 a1) {
     if (a1 & 1) {
         if (mUnk_54 == 0) {
             if (v == 4) {
-                data_020b61b0.func_02022538(0, 0x10, 1);
+                gScreenFaders.StartFadeOut(0, 0x10, 1);
                 mUnk_68 = 1;
             } else {
                 data_020b6468.func_02023648(0x102);
@@ -939,7 +939,7 @@ void CFieldTargetClearState::func_ov002_020dd648(s32 a1) {
             }
         } else {
             if (v == 0) {
-                data_020b61b0.func_02022538(0, 0x10, 1);
+                gScreenFaders.StartFadeOut(0, 0x10, 1);
             } else {
                 data_020b6468.func_02023648(0x102);
                 data_020b6468.mUnk_7ee = 1;
@@ -965,7 +965,7 @@ void CFieldTargetClearState::func_ov002_020dd648(s32 a1) {
     } else {
         if (mUnk_54 == 0) {
             if (v == 4) {
-                data_020b61b0.func_020224f0(0, 0x10, 1);
+                gScreenFaders.StartFadeIn(0, 0x10, 1);
                 mUnk_58 = 1;
             } else {
                 data_020b6468.func_020266dc(0x102, -1);
@@ -975,7 +975,7 @@ void CFieldTargetClearState::func_ov002_020dd648(s32 a1) {
         } else {
             mUnk_58 = 1;
             if (v == 0) {
-                data_020b61b0.func_020224f0(0, 0x10, 1);
+                gScreenFaders.StartFadeIn(0, 0x10, 1);
             } else {
                 data_020b6468.func_020266dc(0x102, -1);
                 data_020b6468.mUnk_7ef = 1;
@@ -1419,12 +1419,12 @@ s32 CFieldTargetClearState::func_ov002_020de4b8() {
 
     v1 = &mUnk_2fc;
     v2 = 0;
-    if (data_020b617c.func_020220fc() == 0) {
+    if (gSoundManager.IsStreamPlaying() == 0) {
         v3 = v1->mUnk_02;
         if (v3 >= v1->mUnk_00) {
             v2 = 1;
         } else {
-            data_020b617c.func_020220cc(v1->mUnk_04[v3], 0x40);
+            gSoundManager.StartStreamTwin(v1->mUnk_04[v3], 0x40);
             v1->mUnk_02 = v1->mUnk_02 + 1;
         }
     }

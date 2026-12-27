@@ -323,12 +323,12 @@ void CEnvEffectAvalanche::func_v3(IDrawableListener *a1) {
 void CEnvEffectAvalanche::func_v19() {
     func_02031c6c();
     CEnvEffectBase::func_v18(1, -1);
-    data_020b617c.func_0202208c(0x1e7);
+    gSoundManager.StartSeqArc(0x1e7);
     mUnk_f8 = 1;
 }
 
 void CEnvEffectAvalanche::func_v20() {
-    data_020b617c.func_020220ac(0x1e7, 0x3c);
+    gSoundManager.StopSeqArc(0x1e7, 0x3c);
     mUnk_f8 = 4;
 }
 

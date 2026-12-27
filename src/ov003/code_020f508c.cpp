@@ -1144,7 +1144,7 @@ void CCapturePokemon::func_ov003_020f708c(s32 a1) {
     switch (v2) {
         case 0:
             if (mUnk_6e4 == 0x27) {
-                mUnk_3ff4->func_0202208c(0x124);
+                mUnk_3ff4->StartSeqArc(0x124);
             }
             v3 = mUnk_6e4;
             if (v3 > 0x1e) {
@@ -1165,7 +1165,7 @@ void CCapturePokemon::func_ov003_020f708c(s32 a1) {
             if (mUnk_6e4 != 0x14) {
                 return;
             }
-            mUnk_3ff4->func_0202208c(0x124);
+            mUnk_3ff4->StartSeqArc(0x124);
             SetPositionXY(mUnk_6f8, mUnk_6fc);
             func_v5(0x400, 0);
             mUnk_700 = 2;

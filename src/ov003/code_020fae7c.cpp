@@ -82,8 +82,8 @@ s32 CCaptureRunawayState::func_ov003_020faee8(CCaptureContext *a1, s32 a2, CCapt
         return 1;
     }
     if (v1 == 0x1e) {
-        data_020b61b0.func_02022538(0, 0x1e, 1);
-        data_020b61b0.func_02022538(1, 0x1e, 1);
+        gScreenFaders.StartFadeOut(0, 0x1e, 1);
+        gScreenFaders.StartFadeOut(1, 0x1e, 1);
     }
     return 0;
 }

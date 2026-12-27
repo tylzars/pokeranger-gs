@@ -285,18 +285,18 @@ s32 CWaterPlayer::func_ov023_020d6cc8(s32 a1, s32 a2) {
             if (v3 <= 0) {
                 mUnk_72c = 0;
                 d->mUnk_1854 |= 8;
-                data_020b617c.func_0202208c(0x1e);
+                gSoundManager.StartSeqArc(0x1e);
             } else {
-                data_020b617c.func_0202208c(0x1d);
+                gSoundManager.StartSeqArc(0x1d);
                 v4 = mUnk_730;
                 v5 = v4 * 0x14;
                 v6 = v4 * 0x28;
                 v7 = v5 / 0x64;
                 v8 = v6 / 0x64;
                 if (v2 > v7 && mUnk_72c <= v7) {
-                    data_020b617c.func_0202208c(0x26);
+                    gSoundManager.StartSeqArc(0x26);
                 } else if (v2 > v8 && mUnk_72c <= v8) {
-                    data_020b617c.func_0202208c(0x25);
+                    gSoundManager.StartSeqArc(0x25);
                 }
             }
             d->mUnk_1870->func_0205a2a8(mUnk_72c, 1);

@@ -347,5 +347,5 @@ public:
     /* 3a78 */ CActor mUnk_3a78;
     /* 3c4c */ CActor mUnk_3c4c;
     /* 3e20 */ CActor mUnk_3e20;
-    /* 3ff4 */ UnkStruct_020b617c *mUnk_3ff4;
+    /* 3ff4 */ SoundManager *mUnk_3ff4;
 };

@@ -320,7 +320,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
 
     switch (CCaptureState::CCaptureState::mUnk_04) {
         case 0:
-            data_020b61b0.func_020224f0(0, 2, 0);
+            gScreenFaders.StartFadeIn(0, 2, 0);
             mUnk_70 = 0x60;
             mUnk_06 = 0;
             CCaptureState::CCaptureState::mUnk_04 = 1;
@@ -349,7 +349,7 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
             break;
         case 2:
             if ((GetActor(2))->mAnimPlayer.mElapsedTime >= 0x2c000) {
-                data_020b617c.func_020220dc(0x21a, 0x40);
+                gSoundManager.StartStream(0x21a, 0x40);
                 ((GetActor(0)))->Enable();
                 sp0.mUnk_00 = 0xa8000;
                 sp0.mUnk_04 = 0x88000;
@@ -388,13 +388,13 @@ void CCaptureBeforeState::func_v1(CCaptureContext *a1, s32 a2) {
         case 7:
             mUnk_06 = mUnk_06 + 1;
             if (mUnk_06 > 9) {
-                data_020b61b0.func_02022538(0, 8, 2);
+                gScreenFaders.StartFadeOut(0, 8, 2);
                 CCaptureState::CCaptureState::mUnk_04 = 8;
                 mUnk_06 = 0;
             }
             break;
         case 8:
-            if (data_020b61b0.func_02022664(0) == 0) {
+            if (gScreenFaders.IsFading(0) == 0) {
                 p1->func_ov003_020d3d80(1);
             }
             break;
