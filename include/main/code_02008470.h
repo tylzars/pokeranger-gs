@@ -26,7 +26,7 @@ struct Unk02008cdcZ {
     ~Unk02008cdcZ();
     /* 00 */ s32 mUnk_00;
     /* 04 */ CBinaryFile mUnk_04;
-    /* 1c */ u8 mUnk_1c[0x8];
+    /* 1c */ NNSG2dFont mUnk_1c;
 };
 
 struct Unk020aa714 {

@@ -81,7 +81,7 @@ void CEnvEffectStormEdge::func_v7(void *p) {
     func_v5(0xf0);
 }
 
-void CEnvEffectStormEdge::func_0202e8fc(s32 a1, s32 a2, u16 *a3, u16 *a4) {
+void CEnvEffectStormEdge::func_0202e8fc(s32 a1, s32 a2, s16 *a3, s16 *a4) {
     u16 v1;
     Vec3 *v2;
     Vec3 *v3;
@@ -132,7 +132,7 @@ void CEnvEffectStormEdge::func_0202ea08() {
     AddCommandListTexCoord(&sp18, 0, 0);
     v3 = (((s64) (mUnk_84 << 0xc) << 0xc) / (mUnk_f4 / 2));
     v4 = mUnk_f0;
-    func_0202e8fc(mUnk_f0->mUnk_00, v4->mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
+    func_0202e8fc(mUnk_f0->mUnk_00, v4->mUnk_02, &sp16, &sp14);
     AddCommandListVertex(&sp18, sp16, sp14, 0);
     v5 = 1;
     if (mUnk_f4 > 1) {
@@ -140,7 +140,7 @@ void CEnvEffectStormEdge::func_0202ea08() {
             AddCommandListTexCoord(&sp18, (v5 & 1) != 0 ? mUnk_80 << 0xc : 0,
                                    MUL_FIXED12_ROUNDED_S64(v3, (v5 + 1) >> 1));
             v9 = mUnk_f0;
-            func_0202e8fc(v9[v5].mUnk_00, v9[v5].mUnk_02, (u16 *) &sp16, (u16 *) &sp14);
+            func_0202e8fc(v9[v5].mUnk_00, v9[v5].mUnk_02, &sp16, &sp14);
             AddCommandListVertexXy(&sp18, sp16, sp14);
             v5++;
         } while (v5 < mUnk_f4);

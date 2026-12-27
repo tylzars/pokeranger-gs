@@ -286,11 +286,11 @@ s32 func_ov026_020d1ff0(struct Unk020031ac *a0) {
     return v1;
 }
 
-void func_ov026_020d201c(s32 *a0) {
+void func_ov026_020d201c(struct Unkov026_020d201c *a0) {
     s32 v1;
 
     for (v1 = 0; v1 < 4; v1++) {
-        a0[v1] = 2;
+        a0->mUnk_00.mUnk_00[v1] = 2;
     }
 }
 

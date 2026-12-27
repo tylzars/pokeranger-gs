@@ -229,7 +229,7 @@ void Unk0200b91c::func_0200ba24(s32 a1) {
     v2 = 0;
     if (v1 > 0) {
         do {
-            *(u16 *) ((u8 *) this + (v2 * 0x8)) = 0x200;
+            mUnk_00[v2].mAttrs[0] = 0x200;
             v2++;
         } while (v2 < v1);
     }

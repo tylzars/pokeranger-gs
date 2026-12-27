@@ -104,18 +104,18 @@ void func_020579f0(void) {
     data_020b4da4.func_0201d5ac();
 }
 
-s32 func_02057a04(s32 a0) {
-    data_020b617c.func_02021968(((s32 *) a0)[0]);
+s32 func_02057a04(s32 *a0) {
+    data_020b617c.func_02021968(a0[0]);
     return 0;
 }
 
-s32 func_02057a20(s32 a0) {
-    data_020b617c.func_02021b1c(((s32 *) a0)[0], ((s32 *) a0)[1]);
+s32 func_02057a20(s32 *a0) {
+    data_020b617c.func_02021b1c(a0[0], a0[1]);
     return 0;
 }
 
-s32 func_02057a3c(s32 a0) {
-    data_020b617c.func_02021c30(((s32 *) a0)[0]);
+s32 func_02057a3c(s32 *a0) {
+    data_020b617c.func_02021c30(a0[0]);
     return 0;
 }
 

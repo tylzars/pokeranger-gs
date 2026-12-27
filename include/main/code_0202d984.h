@@ -170,7 +170,7 @@ struct Unk0202ef24V {
 
 class CEnvEffectStormEdge : public CEnvEffectBase {
 public:
-    void func_0202e8fc(s32 a1, s32 a2, u16 *a3, u16 *a4);
+    void func_0202e8fc(s32 a1, s32 a2, s16 *a3, s16 *a4);
     void func_0202ea08();
     void func_0202ed8c(s32 a1, struct Unk0202ed8c *a2);
     CEnvEffectStormEdge();

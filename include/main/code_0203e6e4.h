@@ -519,7 +519,7 @@ struct Unkov026_020d201c {
 
 struct UnkStruct_020dfbb0B : public Unkov026_020d201c {
     UnkStruct_020dfbb0B() {
-        func_ov026_020d201c((s32 *) this);
+        func_ov026_020d201c(this);
     }
 };
 

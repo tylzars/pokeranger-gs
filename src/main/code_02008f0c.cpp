@@ -49,22 +49,11 @@ void Unk02008f0c::func_02008f9c(s32 a1, s32 a2) {
 
 NNSG2dFont *Unk02008f0c::func_02008fb8(s32 a1) {
     s32 v2;
-    s32 v4;
-    s32 v3;
-    s32 v1;
 
-    v1 = ((s32 *) this)[0];
-    v2 = 0;
-    if (v1 > 0) {
-        v3 = ((s32 *) this)[1];
-        v4 = v3;
-        do {
-            if (a1 == *(s32 *) v4) {
-                return (NNSG2dFont *) (v3 + v2 * 0x24 + 0x1c);
-            }
-            v2++;
-            v4 += 0x24;
-        } while (v2 < v1);
+    for (v2 = 0; v2 < mUnk_00; v2++) {
+        if (a1 == mUnk_04[v2].mUnk_00) {
+            return &mUnk_04[v2].mUnk_1c;
+        }
     }
     return 0;
 }
