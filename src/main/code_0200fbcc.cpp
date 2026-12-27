@@ -332,7 +332,7 @@ void func_0201029c(CTextureBase **a0) {
     if (v1 == 0) {
         return;
     }
-    data_020ab014.func_0200c37c((u32) v1);
+    data_020ab014.func_0200c37c(v1);
     *a0 = 0;
 }
 
