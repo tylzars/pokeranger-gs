@@ -7,9 +7,10 @@
 #include "main/code_0200ab40.h"
 #include "main/code_0200b4c0.h"
 #include "ov003/code_020d00c0_ov003.h"
-struct Unkov028_020dd188_2;
+#include "main/code_0200910c.h"
+struct Unk02057ec8D;
 
-struct Unkov026_020dcfac_3;
+struct Unk02057ec8E;
 class CCaptureResultState;
 class CCaptureAddBrowserState;
 class CCaptureContext;
@@ -65,73 +66,6 @@ struct Unk02013730_21 {
     /* 36 */ u16 mUnk_36;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
-};
-
-struct Unkov026_020dcfac_3 {
-    /* 00 */ u8 mUnk_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ struct Unkov028_020dd188_2 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ s8 mUnk_21;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ u8 pad_40[0x49];
-    /* 89 */ u8 mUnk_89;
-    /* 8a */ u8 mUnk_8a;
-    /* 8b */ u8 pad_8b[0x1];
-};
-
-struct Unkov028_020dd188_2 {
-    /* 000 */ struct Unk020a1e78 *mUnk_00;
-    /* 004 */ struct Unkov026_020d065c *mUnk_04;
-    /* 008 */ struct Unkov026_020d065c *mUnk_08;
-    /* 00c */ s32 (*mUnk_0c)(...);
-    /* 010 */ s32 (*mUnk_10)(...);
-    /* 014 */ struct Unkov026_020d065c *mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
-    /* 020 */ u8 mUnk_20[0x4];
-    /* 024 */ s32 mUnk_24;
-    /* 028 */ u8 pad_28[0x44];
-    /* 06c */ s32 mUnk_6c;
-    /* 070 */ s32 mUnk_70;
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ u16 mUnk_78;
-    /* 07a */ u8 pad_7a[0x2];
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ s32 mUnk_80;
-    /* 084 */ s32 mUnk_84;
-    /* 088 */ s32 mUnk_88;
-    /* 08c */ s32 mUnk_8c;
-    /* 090 */ u8 pad_90[0x20];
-    /* 0b0 */ struct Unk02013730_21 mUnk_b0;
-    /* 0f0 */ s32 mUnk_f0;
-    /* 0f4 */ s32 mUnk_f4;
-    /* 0f8 */ s32 mUnk_f8;
-    /* 0fc */ u8 pad_fc[0x24];
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ u16 mUnk_124;
-    /* 126 */ u8 pad_126[0x2];
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s32 mUnk_12c;
-    /* 130 */ s32 mUnk_130;
-    /* 134 */ u8 pad_134[0x8];
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ u8 pad_140[0x4];
-    /* 144 */ s32 mUnk_144;
-    /* 148 */ Unkov026_020dcfac_3 mUnk_148;
 };
 
 extern u8 data_ov003_0211c494[];
