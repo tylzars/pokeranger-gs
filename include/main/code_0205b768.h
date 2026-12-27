@@ -2,6 +2,7 @@
 
 #include "unk_plain_types.h"
 #include "types.h"
+#include "main/code_0201071c.h"
 
 struct CommandListWriter;
 
@@ -32,6 +33,12 @@ struct Unk020bd32cP {
         x = a;
         y = b;
     }
+};
+
+// Room for the largest actor save record, that of a wild Pokemon.
+struct Unk020bd32cE {
+    Unk02010a20T mUnk_00;
+    u8 pad_fc[0x214 - sizeof(Unk02010a20T)];
 };
 
 struct Unk020bd320A {
@@ -157,10 +164,11 @@ struct Unk020bd320A {
     /* 5d0c */ Unk020bd32cC<31> mUnk_5d0c;
     /* 5d2b */ u8 mUnk_5d2b[0x1e];
     /* 5d49 */ u8 mUnk_5d49[0x14];
-    /* 5d5d */ u8 mUnk_5d5d;
+    /* 5d5d */ s8 mUnk_5d5d;
     /* 5d5e */ u8 pad_5d5e[0x2];
     /* 5d60 */ s32 mUnk_5d60;
-    /* 5d64 */ u8 pad_5d64[0x2dbc];
+    /* 5d64 */ Unk020bd32cE mUnk_5d64[0x16];
+    /* 8b1c */ u8 pad_8b1c[0x4];
 };
 
 extern const s8 data_0209c524[0xc];

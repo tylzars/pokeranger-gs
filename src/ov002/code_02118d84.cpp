@@ -2703,7 +2703,7 @@ s32 func_ov002_0211c754(struct UnkS32x7 *a0) {
     s32 v6 = a0->mUnk_18;
     CFieldActor *v7 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v7) {
-        struct Unk020031ac *pos = (struct Unk020031ac *) v7->func_v11();
+        struct Unk020031ac *pos = v7->func_v11();
         struct Unk020031ac start = *pos;
         struct Unk020031ac end;
         start.mUnk_00 += v2 << 0xc;
@@ -2774,7 +2774,7 @@ s32 func_ov002_0211c93c(struct UnkS32x5 *a0) {
     UnkStruct_020287f4 *d = &data_020b6468;
     CFieldActor *v5 = func_ov002_02118414(a0->mUnk_00, 1);
     if (v5) {
-        d->func_020288f8(v5, (s32) v1, (u16) (u16) v2, (u16) (u16) v3, (s32) v4);
+        d->func_020288f8(v5, v1, (u16) (u16) v2, (u16) (u16) v3, v4);
     }
     return 0;
 }

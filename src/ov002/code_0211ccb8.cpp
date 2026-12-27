@@ -308,7 +308,7 @@ static inline u8 Bit0(s32 v) {
 
 s32 func_ov002_0211d084(struct Unk020031ac *a0) {
     s32 state = a0->mUnk_04;
-    Unk020bd32cA *slot = data_020bd32c.func_0205c3a4_inline();
+    Unk020bd320A *slot = data_020bd32c.func_0205c3a4_inline();
     s32 bit = Bit0(*(s32 *) slot);
     s32 id = a0->mUnk_00;
     s32 value = state + bit * 2;

@@ -7,4 +7,3 @@
 class CActor;
 class CActorManage;
 class CFieldActor;
-

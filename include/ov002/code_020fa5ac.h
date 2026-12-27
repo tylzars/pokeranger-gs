@@ -53,5 +53,3 @@ struct Unkov002_020faaec {
     /* 1e8 */ struct Unkov002_020fe7dcC mUnk_1e8;
     /* 210 */ s8 mUnk_210;
 };
-
-

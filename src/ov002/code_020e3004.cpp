@@ -112,9 +112,7 @@ void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {
             a1->func_v11(-1)->func_v7();
             data_020b617c.func_02021d6c(0xea);
             data_020b617c.func_0202208c(0x23);
-            mUnk_08 = !data_020bd32c.func_0205c3a4_inline2()
-                          ? 13
-                          : 10;
+            mUnk_08 = !data_020bd32c.func_0205c3a4_inline2() ? 13 : 10;
             mUnk_04 = 3;
             break;
         }

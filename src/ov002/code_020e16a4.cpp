@@ -454,8 +454,8 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
             struct Unk02010668 *r = mUnk_04.mUnk_24;
             switch (k >> 12 & 0xf) {
                 case 2: {
-                    CFieldPokemon *s = (CFieldPokemon *) (&data_ov002_0212981c)
-                                           ->CActorManage::func_02012e2c(mUnk_148[k & 0xf]);
+                    CFieldPokemon *s =
+                        (CFieldPokemon *) (&data_ov002_0212981c)->CActorManage::func_02012e2c(mUnk_148[k & 0xf]);
                     Unk0205f25c *d = s->mUnk_838;
                     s->func_02010668(r, a1->func_ov002_020da3fc(k >> 4 & 0xf));
                     s->func_v6();

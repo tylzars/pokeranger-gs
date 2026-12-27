@@ -532,7 +532,7 @@ void CFieldPokemon::func_ov002_020ff078(s32 a1, s32 a2, Unk020031ac *a3, s32 a4)
     Unk020031ac *v6;
     Unk020031ac sp10;
 
-    v1 = (CActor *) mUnk_5b0[0];
+    v1 = mUnk_5b0[0];
     if (!v1) {
         v2 = func_v11();
         s32 tV5 = v2->mUnk_00;

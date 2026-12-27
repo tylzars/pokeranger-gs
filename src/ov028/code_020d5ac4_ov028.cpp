@@ -581,7 +581,7 @@ void CDemoLargeBmpMap::func_ov028_020d6930(s32 a1, s32 a2, struct Unkov028_020d6
                 NNS_GfdRegisterNewVramTransferTask(0, mUnk_e1e0 + v15, v4->mUnk_10 + v19, mUnk_e1d4 * 16);
             }
             mUnk_a8.func_ov028_020d76f0(v20 + v12 * 32, mUnk_e1e4 + ((u8 *) v4)[(u32) ((m << 1) + k + 4)] * 32,
-                                      mUnk_3c->mUnk_08[0]);
+                                        mUnk_3c->mUnk_08[0]);
         }
     }
 }
@@ -662,7 +662,7 @@ s32 CDemoLargeBmpMapLayerPlane::func_v2(s32 a1, struct Unk020031ac *a2) {
     struct Unk0200d080 *p2 = (struct Unk0200d080 *) a2;
     u8 spc[48];
 
-    Unk020031ac rp = *(Unk020031ac *) &p2->mUnk_00;
+    Unk020031ac rp = *&p2->mUnk_00;
     rp.mUnk_00 -= 0x80000;
     rp.mUnk_04 -= 0x60000;
     MTX_Identity43_(mUnk_d130);

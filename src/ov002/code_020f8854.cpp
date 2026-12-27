@@ -176,7 +176,7 @@ BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Unk020031ac *a, const Unk0200
                         s32 v24;
                         Unk020031ac v23;
                         func_ov002_020f88ac_inline3(p, v13->mUnk_00 << 12, v13->mUnk_02 << 12);
-                        if (func_ov002_020f94d4(&p, (Unk020031ac *) a, c, &v9, &v24, (Unk020031ac *) &v23)) {
+                        if (func_ov002_020f94d4(&p, (Unk020031ac *) a, c, &v9, &v24, &v23)) {
                             if (v24 < t) {
                                 t = v24;
                                 v5 = v23;
@@ -187,7 +187,7 @@ BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Unk020031ac *a, const Unk0200
                         s32 v24;
                         Unk020031ac v23;
                         func_ov002_020f88ac_inline3(p, v14->mUnk_00 << 12, v14->mUnk_02 << 12);
-                        if (func_ov002_020f94d4(&p, (Unk020031ac *) a, c, &v9, &v24, (Unk020031ac *) &v23)) {
+                        if (func_ov002_020f94d4(&p, (Unk020031ac *) a, c, &v9, &v24, &v23)) {
                             if (v24 < t) {
                                 t = v24;
                                 v5 = v23;
@@ -216,7 +216,7 @@ BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Unk020031ac *a, const Unk0200
                         s32 v24;
                         Unk020031ac v23;
                         func_ov002_020f88ac_inline3(p, v13->mUnk_00 << 12, v13->mUnk_02 << 12);
-                        if (func_ov002_020f94d4(&p, (Unk020031ac *) a, c, &v9, &v24, (Unk020031ac *) &v23)) {
+                        if (func_ov002_020f94d4(&p, (Unk020031ac *) a, c, &v9, &v24, &v23)) {
                             if (v24 < t) {
                                 t = v24;
                                 v5 = v23;
@@ -227,7 +227,7 @@ BOOL UnkStruct_020f8854::func_ov002_020f88ac(const Unk020031ac *a, const Unk0200
                         s32 v24;
                         Unk020031ac v23;
                         func_ov002_020f88ac_inline3(p, v14->mUnk_00 << 12, v14->mUnk_02 << 12);
-                        if (func_ov002_020f94d4(&p, (Unk020031ac *) a, c, &v9, &v24, (Unk020031ac *) &v23)) {
+                        if (func_ov002_020f94d4(&p, (Unk020031ac *) a, c, &v9, &v24, &v23)) {
                             if (v24 < t) {
                                 t = v24;
                                 v5 = v23;

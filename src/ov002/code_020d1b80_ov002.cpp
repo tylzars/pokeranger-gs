@@ -352,7 +352,7 @@ Unk0203f4a8 *CFieldContext::func_v31() {
 }
 
 static inline void func_ov002_020d31d4_inline_j(struct Unk020031ac a0) {
-    Unk020bd32cA *p;
+    Unk020bd320A *p;
 
     p = data_020bd32c.func_0205c3a4_inline();
     p->mUnk_24.mUnk_00 = a0.mUnk_00;
@@ -449,7 +449,7 @@ s32 CFieldScene::func_v2() {
 }
 
 static inline void func_ov002_020d31d4_inline(struct Unk020031ac a0) {
-    Unk020bd32cA *p;
+    Unk020bd320A *p;
 
     p = data_020bd32c.func_0205c3a4_inline();
     p->mUnk_24.mUnk_00 = a0.mUnk_00;

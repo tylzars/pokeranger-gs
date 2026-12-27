@@ -181,7 +181,7 @@ void CCommuTextPrimitive::func_v5(s32 a1) {
                     }
                 } else {
                     v5 = data_ov002_0211fbc4[v3 - 4];
-                    v1->mUnk_16 = (short) 0x3c;
+                    v1->mUnk_16 = 0x3c;
                     v4 = (s32) data_020aa770.func_0200918c(0x1000112, v5);
                 }
                 func_ov002_02113628(v4);

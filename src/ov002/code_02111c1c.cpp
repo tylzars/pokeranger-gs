@@ -362,7 +362,7 @@ void CCommuFieldTargetClearState::func_ov002_021123dc() {
     v3 = (s32) v1->func_02024c78((s32) 0x10d);
     v4 = 0xf00;
     for (v2 = 0; v2 < 0x11; v2++) {
-        v6 = (CActor *) v1->mUnk_4e8.func_0202a30c();
+        v6 = v1->mUnk_4e8.func_0202a30c();
         v6->func_02010668((Unk02010668 *) v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {

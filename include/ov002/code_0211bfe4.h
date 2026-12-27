@@ -15,7 +15,6 @@ struct Unkov002_02119068 {
     /* 4 */ CCapturePokemon *mUnk_04;
 };
 
-
 s32 func_ov002_0211bfe4(struct Unk020031ac *a0);
 s32 func_ov002_0211c11c(s32 *a0);
 s32 func_ov002_0211c20c(void);

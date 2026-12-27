@@ -19,20 +19,8 @@
 
 Unkov002_020ec7a8 data_ov002_021298b0;
 
-static inline s32 func_ov002_020ebfe0_mul(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
-static inline s32 func_ov002_020ebfe0_sin(u16 a0) {
-    return FX_SinCosTable_[(a0 >> 4) * 2];
-}
-
-static inline s32 func_ov002_020ebfe0_cos(u16 a0) {
-    return FX_SinCosTable_[(a0 >> 4) * 2 + 1];
-}
-
-void CFieldFollowTrail::func_ov002_020ebfe0(struct Unk020031ac *a1, struct Unk020031ac *a2, struct Unk020031ac *a3, s32 a4,
-                                            s32 a5, s32 a6) {
+void CFieldFollowTrail::func_ov002_020ebfe0(struct Unk020031ac *a1, struct Unk020031ac *a2, struct Unk020031ac *a3,
+                                            s32 a4, s32 a5, s32 a6) {
     struct Unk020031ac b8;
 
     func_ov002_020ec3c4(a1, a2, &b8);

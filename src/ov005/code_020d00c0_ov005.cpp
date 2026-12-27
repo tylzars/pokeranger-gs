@@ -264,7 +264,8 @@ s32 CCommuAreaChangeScene::FieldInit() {
                     }
                 }
                 if (mUnk_14 == party) {
-                    struct Unk020400f8B *q = func_02040068((CMapPlacementDataLayerActor *) file->func_0203fdd8(5), place);
+                    struct Unk020400f8B *q =
+                        func_02040068((CMapPlacementDataLayerActor *) file->func_0203fdd8(5), place);
 
                     data_ov005_020d13a0.mUnk_ac = q->mUnk_00;
                     data_ov005_020d13a0.mUnk_b0 = q->mUnk_02;

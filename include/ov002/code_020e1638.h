@@ -4,7 +4,6 @@
 #include "ov002/code_020d2f50.h"
 #include "ov002/code_020d6408_types.h"
 
-
 class CFieldGetoffPokemonState : public CFieldState {
 public:
     CFieldGetoffPokemonState() : mUnk_0c(0) {}
@@ -24,4 +23,3 @@ public:
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
 };
-

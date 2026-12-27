@@ -28,4 +28,3 @@ struct Unkov002_020dfeec {
 
     /* 0 */ CFieldMapJumpState mUnk_00;
 };
-

@@ -88,7 +88,7 @@ void CCommuFieldMapJumpState::Proc(CFieldContext *a1, s32 a2) {
             v6 = (v1->func_v11());
             v1->mUnk_b0.mUnk_14 = v6->mUnk_00;
             v1->mUnk_b0.mUnk_18 = v6->mUnk_04;
-            v7 = (CCommuFieldUpper *) ((CCommuContext *) a1)->mUnk_2434;
+            v7 = ((CCommuContext *) a1)->mUnk_2434;
             if (v7 != 0) {
                 v7->func_0204c1c8();
                 v8 = (int *) (v1->func_v11());

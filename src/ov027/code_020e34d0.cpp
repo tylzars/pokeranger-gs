@@ -197,7 +197,8 @@ s32 UnkStruct_ov027_020e3748::func_ov027_020e393c() {
 }
 
 UnkStruct_ov027_020e3984::UnkStruct_ov027_020e3984()
-    : mUnk_00(0), mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1c(0), mUnk_20(0xd9), mUnk_24(0), mUnk_3c(9), mUnk_40(0), mUnk_44(0), mUnk_48(0), mUnk_4c(0), mUnk_50(0) {}
+    : mUnk_00(0), mUnk_04(0), mUnk_08(0), mUnk_0c(0), mUnk_10(0), mUnk_14(0), mUnk_18(0), mUnk_1c(0), mUnk_20(0xd9),
+      mUnk_24(0), mUnk_3c(9), mUnk_40(0), mUnk_44(0), mUnk_48(0), mUnk_4c(0), mUnk_50(0) {}
 
 UnkStruct_ov027_020e3984::~UnkStruct_ov027_020e3984() {
     mUnk_24.func_ov027_020e4a28();

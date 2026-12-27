@@ -842,9 +842,8 @@ s32 CCapturePokemon::func_ov003_020f06f8() {
 }
 
 void CCapturePokemon::func_ov003_020f0a7c(s32 a1) {
-    Unkov003_020f8084 *v1;
+    Unkov003_020f7d70 *v1;
     CPokemonSkill *v2;
-    struct Unkov003_020f1a0c *v3;
 
     if (!data_ov003_0211e224->func_ov003_020d40cc()) {
         mUnk_148.mUnk_18 = 0x1000;

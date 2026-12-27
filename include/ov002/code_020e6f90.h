@@ -8,4 +8,3 @@
 
 struct Unk02012934;
 class CFieldPartyNpc;
-

@@ -13,7 +13,6 @@ struct Unkov002_02105590;
 
 extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(s32 szByte, s32 is4pltt, s32 opt);
 
-
 #include "main/code_02012314.h"
 
 struct CLargeBmpMapBase;

@@ -91,4 +91,3 @@ struct Unkov028_020d6460 {
     /* 8 */ u8 mUnk_08[6];
     /* e */ u8 mUnk_0e[5];
 };
-

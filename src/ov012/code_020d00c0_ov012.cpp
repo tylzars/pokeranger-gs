@@ -331,9 +331,9 @@ void CSubMap002Scene::func_ov012_020d0e58() {
     }
     if (mUnk_23b0 != mUnk_23b4 && mUnk_23b4 >= 0) {
         if (mUnk_23b0 >= 0) {
-            (&mUnk_14)->func_02016c84(0, tbl.mUnk_00[mUnk_23b0].mUnk_00[1], mUnk_2458[mUnk_23b0]);
+            mUnk_14.func_02016c84(0, tbl.mUnk_00[mUnk_23b0].mUnk_00[1], mUnk_2458[mUnk_23b0]);
         }
-        (&mUnk_14)->func_02016c84(0, tbl.mUnk_00[mUnk_23b4].mUnk_00[1], tbl.mUnk_00[mUnk_23b4].mUnk_00[5]);
+        mUnk_14.func_02016c84(0, tbl.mUnk_00[mUnk_23b4].mUnk_00[1], tbl.mUnk_00[mUnk_23b4].mUnk_00[5]);
         mUnk_23b0 = mUnk_23b4;
     }
     if (v3 < 0) {
@@ -343,9 +343,6 @@ void CSubMap002Scene::func_ov012_020d0e58() {
     s32 v10 = data_020b7954.func_0203f478(v3)->mUnk_1a;
     mUnk_14.func_02016878(0, 0xc, 0);
     mUnk_14.func_02016878(0, 0xd, 0);
-    (&mUnk_14)
-        ->func_02016750(0, 0xc, (void *) (s32) msg->func_0200918c(0x100010a, v10), 0x34, 6, 7,
-                        1, 0);
-    (&mUnk_14)
-        ->func_02016750(0, 0xd, (msg->func_0200918c(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
+    (&mUnk_14)->func_02016750(0, 0xc, (void *) (s32) msg->func_0200918c(0x100010a, v10), 0x34, 6, 7, 1, 0);
+    (&mUnk_14)->func_02016750(0, 0xd, (msg->func_0200918c(0x100010a, v9 + 0xd)), 0x34, 6, 1, 1, 0);
 }

@@ -8,11 +8,6 @@ class UnkStruct_02016094;
 struct Unk0205f450;
 struct Unk0205f25c;
 
-struct Unkov003_02106bbc_112 {
-    /* 00 */ u8 pad_00[0x2e];
-    /* 2e */ u16 mUnk_2e;
-};
-
 extern class UnkStruct_020bd444 data_020bd444;
 
 void func_02060010(u8 *a0);

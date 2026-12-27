@@ -108,8 +108,7 @@ void CFieldPartyNpc::func_v2(s32 a1) {
                     if (v14 == 0) {
                         v14 = 0x1ccc;
                     }
-                    mUnk_904.func_ov002_020ebfe0(&sp14, v12, &spc, 0x20000,
-                                                 (v14 + 0x800) * a1, 1);
+                    mUnk_904.func_ov002_020ebfe0(&sp14, v12, &spc, 0x20000, (v14 + 0x800) * a1, 1);
                     Unk020031acB delta = CFieldPartyNpc_func_v2_delta(spc, sp14);
                     if (delta.mUnk_00 != 0 || delta.mUnk_04 != 0) {
                         mUnk_b0.CFieldPartyNpc_func_v2_inline(spc.mUnk_00, spc.mUnk_04);

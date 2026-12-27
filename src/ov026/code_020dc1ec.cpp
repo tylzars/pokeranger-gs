@@ -131,7 +131,7 @@ void func_ov026_020dc350(class CMultiPlayQuestSelectMemberScene *a0) {
     a0->mUnk_2418 = 0;
 }
 
-void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, CMultiPlayQuestSelectMemberScene *a1) {
+void func_ov026_020dc368(struct Unkov026_020d20e0Z *a0, class CMultiPlayQuestSelectMemberScene *a1) {
     func_ov026_020d20cc(a0);
     if (func_ov026_020d22b8(a1->mUnk_2420) <= 0) {
         return;

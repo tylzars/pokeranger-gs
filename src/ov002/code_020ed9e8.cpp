@@ -8,8 +8,7 @@
 #include "ov002/code_020da1d0.h"
 #include "code_02076ecc.h"
 
-CFieldTargetObject::CFieldTargetObject()
-    : mUnk_858(0), mUnk_875(0) {
+CFieldTargetObject::CFieldTargetObject() : mUnk_858(0), mUnk_875(0) {
     mUnk_7f4.mUnk_00 = 0;
     mUnk_7f4.mUnk_04 = 0;
     mUnk_7f4.mUnk_08 = 0;

@@ -191,9 +191,6 @@ void CCommuFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
 
 void CCommuFieldAuthoringEventState::func_v3() {}
 
-s32 ExecInstructions(...);
-s32 func_02021b1c(...);
-
 void CCommuFieldAuthoringEventState::func_v4(CFieldContext *param_1) {
     data_ov002_02126138.func_02012ae0();
     param_1->mUnk_1ea4.func_0200e978();

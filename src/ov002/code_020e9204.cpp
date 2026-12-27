@@ -146,7 +146,7 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
         v13 = 1;
         if (data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) &a1->mUnk_b0.mUnk_04.mUnk_00, &sp10, 0x7000, 0,
                                                     v13) == 0 &&
-            data_ov002_0212981c.func_ov002_020eaec8((Unk020031ac *) v3, &sp10, 0x7000, 0, v13) == 0) {
+            data_ov002_0212981c.func_ov002_020eaec8(v3, &sp10, 0x7000, 0, v13) == 0) {
             mUnk_14.mUnk_100 = 0;
             mUnk_14.func_ov002_020ec2b4(&sp10);
             mUnk_14.func_ov002_020ec2b4(v3);
@@ -156,8 +156,7 @@ void CFieldCompanionState::func_ov002_020e946c(CFieldPokemon *a1, s32 a2) {
         if (v15 == 0) {
             v15 = 0x1ccc;
         }
-        mUnk_14.func_ov002_020ebfe0(&a1->mUnk_b0.mUnk_04, v3, &sp10, v4,
-                                    (v15 + 0x800) * a2, v13);
+        mUnk_14.func_ov002_020ebfe0(&a1->mUnk_b0.mUnk_04, v3, &sp10, v4, (v15 + 0x800) * a2, v13);
         s32 dx = (sp10.mUnk_00 >> 0xc) - (a1->mUnk_b0.mUnk_04.mUnk_00 >> 0xc);
         s32 dy = (sp10.mUnk_04 >> 0xc) - (a1->mUnk_b0.mUnk_04.mUnk_04 >> 0xc);
         if (dx != 0 || dy != 0) {

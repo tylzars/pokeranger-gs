@@ -10,7 +10,6 @@
 class IDrawableListener;
 
 class CFieldUpperMap;
-struct Unkov002_02113460U;
 struct Unkov002_02113460Y;
 
 class CCaptureBG;

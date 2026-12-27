@@ -110,8 +110,7 @@ s32 CMultiPlayTradeScene::func_ov026_020e37c0(struct Unkov026_020de35cX a1) {
         s32 i;
 
         for (i = 0; i < 8; i++) {
-            if (v1[i].mUnk_00 != a1.mUnk_00[i].mUnk_00 ||
-                v1[i].mUnk_04 != a1.mUnk_00[i].mUnk_04) {
+            if (v1[i].mUnk_00 != a1.mUnk_00[i].mUnk_00 || v1[i].mUnk_04 != a1.mUnk_00[i].mUnk_04) {
                 break;
             }
         }
@@ -1023,7 +1022,7 @@ void CMultiPlayTradeScene::func_ov026_020e5b24() {
         list.mUnk_00[v3].mUnk_04 = -1;
         list.mUnk_00[v3].mUnk_00 = -1;
     }
-    if (this->func_ov026_020e37c0(list) == 0) {
+    if (func_ov026_020e37c0(list) == 0) {
         return;
     }
     if (func_02062540() == 0) {

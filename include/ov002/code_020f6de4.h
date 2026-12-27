@@ -7,5 +7,4 @@ class CActorEffect;
 
 class CFieldContext;
 
-
 void func_020517e8(CActorEffect *a0, s32 a1);

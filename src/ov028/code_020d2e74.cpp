@@ -70,14 +70,6 @@ void Unkov028_020dd714::func_ov028_020d2f10(s32 a1) {
     func_ov028_020d2fd4();
 }
 
-static inline s16 func_020d2fd4_sin(u16 angle) {
-    return FX_SinCosTable_[(angle >> 4) * 2];
-}
-
-static inline s16 func_020d2fd4_cos(u16 angle) {
-    return FX_SinCosTable_[(angle >> 4) * 2 + 1];
-}
-
 void Unkov028_020dd714::func_ov028_020d2fd4() {
     Vec3 center = *mUnk_104;
     u16 yaw = mUnk_58;

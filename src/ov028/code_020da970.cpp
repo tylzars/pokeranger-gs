@@ -79,15 +79,8 @@
 #include "main/code_0205167c.h"
 #include "geometry_rotation_and_camera_matrices.h"
 
-s32 func_ov028_020d9e38(...);
-
-s32 func_ov028_020d9e38(...);
-
-static inline s32 mul020da970(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
 void CDemoWave::func_v4(s32 a1) {
-    mUnk_14 -= mul020da970(mUnk_8e0, 0x88);
+    mUnk_14 -= FX_Mul(mUnk_8e0, 0x88);
     mUnk_14 = (u16) (mUnk_14 - 0x88);
     mUnk_10 -= FX_Mul(mUnk_8e0, 0x5b);
     mUnk_10 = (u16) (mUnk_10 + 0x5b);

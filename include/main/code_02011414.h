@@ -2,8 +2,9 @@
 
 #include "types.h"
 
-class CActorEffect;
+class CTextureBase;
 
+class CActorEffect;
 #include "ov002/code_020d6408_types.h"
 #include "main/code_0200fbcc.h"
 #include "main/code_02010000.h"

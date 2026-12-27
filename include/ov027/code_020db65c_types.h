@@ -53,8 +53,7 @@ public:
     void func_ov027_020e41d4(s32 a1, s32 a2);
     void func_ov027_020e4220(s32 a1, s32 a2);
     void func_ov027_020e4350(s32 a1);
-    void func_ov027_020e3a00(CRangerNetScene *a1, UnkStruct_02016094 *a2,
-                         UnkStruct_020aa770 *a3, s32 a4);
+    void func_ov027_020e3a00(CRangerNetScene *a1, UnkStruct_02016094 *a2, UnkStruct_020aa770 *a3, s32 a4);
 
     /* 00 */ CRangerNetScene *mUnk_00;
     /* 04 */ class UnkStruct_02016094 *mUnk_04;

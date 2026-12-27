@@ -279,7 +279,7 @@ void CFieldTargetObjectManage::func_ov002_020ed57c(CCommuDataManager *a1) {
         v4 = (CFieldTargetObject *) mUnk_08[v2];
         if (v4 && v4->mUnk_04_0 != 0) {
             v5 = v4->mUnk_08;
-            v4->func_v29(a1->func_02043e98((s32) v5));
+            v4->func_v29(a1->func_02043e98(v5));
             v6 = v4->mUnk_876;
             if (v6 == 3 || v6 == 0x20) {
                 v7 = v3->func_0204c220(v1);

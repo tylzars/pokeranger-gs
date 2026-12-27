@@ -501,7 +501,8 @@ s32 CFieldPartyManage::func_ov002_020eb1e8() {
         if ((mUnk_1c & 2) != 0 && data_ov002_02129858.func_ov002_020eb8e0() == 1) {
             return 1;
         }
-        if ((mUnk_1c & 4) != 0 && (v6 = (CFieldCompanionState *) data_ov002_021260e0->mUnk_12c->mUnk_804) && (v6->mUnk_130 & 2) == 0) {
+        if ((mUnk_1c & 4) != 0 && (v6 = (CFieldCompanionState *) data_ov002_021260e0->mUnk_12c->mUnk_804) &&
+            (v6->mUnk_130 & 2) == 0) {
             return 1;
         }
     } else {
@@ -522,7 +523,8 @@ s32 CFieldPartyManage::func_ov002_020eb1e8() {
             data_ov002_02129858.func_ov002_020eb958() == 1) {
             return 1;
         }
-        if ((mUnk_1c & 4) != 0 && (v11 = (CFieldCompanionState *) data_ov002_021260e0->mUnk_12c->mUnk_804) && (v11->mUnk_130 & 1) == 0) {
+        if ((mUnk_1c & 4) != 0 && (v11 = (CFieldCompanionState *) data_ov002_021260e0->mUnk_12c->mUnk_804) &&
+            (v11->mUnk_130 & 1) == 0) {
             return 1;
         }
     }

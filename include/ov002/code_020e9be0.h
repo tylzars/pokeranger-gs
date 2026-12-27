@@ -14,4 +14,3 @@ class CFieldCompanionState;
 struct Unk01ff8050B;
 struct Unk020031ac;
 struct Unk02010668;
-

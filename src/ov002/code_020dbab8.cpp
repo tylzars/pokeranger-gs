@@ -1319,7 +1319,7 @@ void CFieldTargetClearState::func_ov002_020de014() {
             v1->mUnk_02++;
         }
         if (v4 == 1) {
-            if (func_02055e38((CPokemonSkill *) &mUnk_85c[i]) == 1) {
+            if (func_02055e38(&mUnk_85c[i]) == 1) {
                 mUnk_85c[i].func_v9();
             }
             func_ov002_020ddd6c(i, 1);
@@ -1467,7 +1467,7 @@ void CFieldTargetClearState::func_ov002_020de528() {
     v4 = 0x1000;
     for (v2 = 0; v2 < 0x11; v2++) {
         v6 = v1->mUnk_4e8.func_0202a30c();
-        (v6)->func_02010668((Unk02010668 *) v3, 0);
+        v6->func_02010668((Unk02010668 *) v3, 0);
         v6->mUnk_08 = v2 | 0x40000000;
         if (v2 == 0) {
             v6->func_v5(1, 0);

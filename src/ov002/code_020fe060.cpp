@@ -27,7 +27,7 @@ void CFieldWildPokemon::func_ov002_020fe060(s32 a1, s32 a2) {
     }
     mUnk_bd2 = a1;
     mUnk_bd3 = v2;
-    func_020403f8(v1, mUnk_bd2, v2, (s16 *) &sp6, (s16 *) &sp4);
+    func_020403f8(v1, mUnk_bd2, v2, &sp6, &sp4);
     v3 = sp4 * 0x1000;
     sp8.mUnk_00 = sp6 * 0x1000;
     sp8.mUnk_04 = v3;

@@ -349,7 +349,7 @@ void Unkov003_020f7d70::func_ov003_020f80cc(s32 a1, CCapturePokemon *a2, Unk0200
     v2->func_v4(a2, a3);
 }
 
-s32 Unkov003_020f8084::func_ov003_020f8114() {
+s32 Unkov003_020f7d70::func_ov003_020f8114() {
     CPokemonSkill *v1;
 
     v1 = mUnk_30;

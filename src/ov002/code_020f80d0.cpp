@@ -239,7 +239,7 @@ UnkStruct_020f8854 *func_ov002_020f8580(s32 a0, s32 a1) {
 }
 
 UnkStruct_020f8854::UnkStruct_020f8854(struct Unk020f88acG *a1, struct Unkov002_020f8580B *a2,
-                                     struct Unkov002_020f8580B *a3) {
+                                       struct Unkov002_020f8580B *a3) {
     u32 i;
 
     mUnk_00 = a1;
