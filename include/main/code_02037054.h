@@ -150,7 +150,7 @@ public:
     virtual void Advance();
     void InitParticleBuffers();
     void AdvanceOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
-    s32 AdvanceFastOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
+    void AdvanceFastOrbitParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void AdvanceGrowingOrbitState10(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void AdvanceSpinningParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);
     void AdvanceAreaParticle(struct MassEmitterParticle *particle, struct MassEmitterSprite *sprite);

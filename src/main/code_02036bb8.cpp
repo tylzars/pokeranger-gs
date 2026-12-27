@@ -175,26 +175,17 @@ void CEnvEffMassEmitter::Update(u32 frameCount) {
 typedef void (CEnvEffMassEmitter::*MassEmitterStateFunc)(struct MassEmitterParticle *particle,
                                                          struct MassEmitterSprite *sprite);
 
-MassEmitterStateFunc gMassEmitterStateFuncs[20] = {&CEnvEffMassEmitter::AdvanceOrbitParticle,
-                                                   &CEnvEffMassEmitter::AdvanceSpinningParticle,
-                                                   &CEnvEffMassEmitter::AdvanceAreaParticle,
-                                                   &CEnvEffMassEmitter::PlaceParticleAtPoint,
-                                                   &CEnvEffMassEmitter::AdvanceConvergeState4,
-                                                   &CEnvEffMassEmitter::AdvanceBurstParticle,
-                                                   &CEnvEffMassEmitter::AdvanceOrbitParticle,
-                                                   &CEnvEffMassEmitter::AdvanceOrbitParticle,
-                                                   &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle,
-                                                   (MassEmitterStateFunc) &CEnvEffMassEmitter::AdvanceFastOrbitParticle,
-                                                   &CEnvEffMassEmitter::AdvanceGrowingOrbitState10,
-                                                   &CEnvEffMassEmitter::ShowParticleAtPoint,
-                                                   &CEnvEffMassEmitter::AdvanceFallingParticle,
-                                                   &CEnvEffMassEmitter::AdvanceConvergeState13,
-                                                   &CEnvEffMassEmitter::AdvanceConvergeState14,
-                                                   &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle,
-                                                   &CEnvEffMassEmitter::AdvanceRadialState16,
-                                                   &CEnvEffMassEmitter::AdvanceGrowingOrbitState17,
-                                                   &CEnvEffMassEmitter::AdvanceRadialState18,
-                                                   &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle};
+MassEmitterStateFunc gMassEmitterStateFuncs[20] = {
+    &CEnvEffMassEmitter::AdvanceOrbitParticle,         &CEnvEffMassEmitter::AdvanceSpinningParticle,
+    &CEnvEffMassEmitter::AdvanceAreaParticle,          &CEnvEffMassEmitter::PlaceParticleAtPoint,
+    &CEnvEffMassEmitter::AdvanceConvergeState4,        &CEnvEffMassEmitter::AdvanceBurstParticle,
+    &CEnvEffMassEmitter::AdvanceOrbitParticle,         &CEnvEffMassEmitter::AdvanceOrbitParticle,
+    &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle, &CEnvEffMassEmitter::AdvanceFastOrbitParticle,
+    &CEnvEffMassEmitter::AdvanceGrowingOrbitState10,   &CEnvEffMassEmitter::ShowParticleAtPoint,
+    &CEnvEffMassEmitter::AdvanceFallingParticle,       &CEnvEffMassEmitter::AdvanceConvergeState13,
+    &CEnvEffMassEmitter::AdvanceConvergeState14,       &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle,
+    &CEnvEffMassEmitter::AdvanceRadialState16,         &CEnvEffMassEmitter::AdvanceGrowingOrbitState17,
+    &CEnvEffMassEmitter::AdvanceRadialState18,         &CEnvEffMassEmitter::AdvanceFlashingOrbitParticle};
 const struct Unk0209bdb8 gMassEmitterFadeOutRamp = {2, {0, 0}, 4096, -128, 0};
 const struct Unk0209bdb8 gMassEmitterStopFadeRamp = {2, {0, 0}, 0x1000, -64, 0};
 const struct Unk0209bdb8 gMassEmitterFastFadeRamp = {2, {0, 0}, 2048, -256, 0};
@@ -702,8 +693,8 @@ void CEnvEffMassEmitter::AdvanceOrbitParticle(struct MassEmitterParticle *partic
         << 0xc;
 }
 
-s32 CEnvEffMassEmitter::AdvanceFastOrbitParticle(struct MassEmitterParticle *particle,
-                                                 struct MassEmitterSprite *sprite) {
+void CEnvEffMassEmitter::AdvanceFastOrbitParticle(struct MassEmitterParticle *particle,
+                                                  struct MassEmitterSprite *sprite) {
     s32 index;
     s32 radius;
     s32 sinValue;
@@ -714,7 +705,6 @@ s32 CEnvEffMassEmitter::AdvanceFastOrbitParticle(struct MassEmitterParticle *par
     u32 angle;
     u32 endLimit;
     s32 isAnimDone;
-    s32 newRadius;
 
     index = particle->mAngle >> 4 << 1;
     radius = particle->mRadius;
@@ -736,18 +726,14 @@ s32 CEnvEffMassEmitter::AdvanceFastOrbitParticle(struct MassEmitterParticle *par
     isAnimDone = sprite->mScaleAnim.func_020307c4(1);
     if (particle->mUnk_6c == 0 && isAnimDone == 1) {
         mAnimRecords[0]->func_020305c4(&sprite->mScaleAnim);
-        isAnimDone = 1;
-        sprite->mScaleAnim.mUnk_00.mUnk_00 = isAnimDone;
+        sprite->mScaleAnim.mUnk_00.mUnk_00 = 1;
     }
-    if (hasLapped != TRUE) {
-        return isAnimDone;
+    if (hasLapped == TRUE) {
+        particle->mDelayTimer = 0xff;
+        particle->mRadius =
+            particle->mBaseRadius + (u16) MATH_Rand16_i2(&gRandContext, particle->mMaxRadius - particle->mBaseRadius)
+            << 0xc;
     }
-    particle->mDelayTimer = 0xff;
-    newRadius =
-        particle->mBaseRadius + (u16) MATH_Rand16_i2(&gRandContext, particle->mMaxRadius - particle->mBaseRadius)
-        << 0xc;
-    particle->mRadius = newRadius;
-    return newRadius;
 }
 
 void CEnvEffMassEmitter::AdvanceGrowingOrbitState10(struct MassEmitterParticle *particle,
