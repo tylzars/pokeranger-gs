@@ -409,7 +409,7 @@ void CFieldScene::ReleaseResource() {
 
 s32 CFieldScene::func_v2() {
     s32 r;
-    s32 d;
+    Unk020bd32c *d;
     CFieldContext *v;
     CActorManage *q;
     CActor *e;
@@ -418,7 +418,7 @@ s32 CFieldScene::func_v2() {
     u16 c;
 
     r = -2;
-    d = (s32) &data_020bd32c;
+    d = &data_020bd32c;
     mUnk_14->mUnk_21c0++;
     v = mUnk_14;
     if (v->mUnk_21bc == 1 || !(v->mUnk_21c0 & 1)) {

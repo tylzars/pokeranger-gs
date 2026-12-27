@@ -893,7 +893,7 @@ void CCommuDataManager::func_020440f0(s32 a1) {
     data_020b874c.mUnk_c4.mUnk_10 = a1;
 }
 
-s32 func_02044134(s32 a0, s32 a1, s32 a2) {
+s32 func_02044134(CCommuDataManager *a0, s32 a1, s32 a2) {
     return 1;
 }
 

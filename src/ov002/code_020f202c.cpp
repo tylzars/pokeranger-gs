@@ -113,7 +113,7 @@ s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
     CFieldContext *v4;
     CFieldPlayer *v5;
     Unk020031ac *v6;
-    s32 v7;
+    CCommuDataManager *v7;
 
     v1 = CFieldTargetObject::func_v33(0);
     if (v1 != 0 && data_020ab588.func_0200de98() == 3 && (v2 = data_ov002_021260e0)) {
@@ -122,7 +122,7 @@ s32 CFieldTargetObjectDropItem::func_v33(s32 a1) {
         v5 = v4->func_v11(-1);
         v6 = v5->func_v11();
         if (ComputeApproxLength(v6->mUnk_00 - v3->mUnk_00, v6->mUnk_04 - v3->mUnk_04) < 0xc000 &&
-            (v7 = (s32) data_020b99f8) != 0) {
+            (v7 = data_020b99f8) != 0) {
             func_02044134(v7, mUnk_924, -1);
         }
     }
