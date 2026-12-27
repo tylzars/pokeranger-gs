@@ -542,8 +542,8 @@ void CFieldWildPokemon::func_ov002_020fbddc(s32 a1) {
                 EnvEffectParams sp20 __attribute__((aligned(4)));
                 sp20.mEffectId = 0xf;
                 Vec2 *p = GetPosition();
-                sp20.mPosition.mUnk_00 = p->mX;
-                sp20.mPosition.mUnk_04 = p->mY;
+                sp20.mPosition.mX = p->mX;
+                sp20.mPosition.mY = p->mY;
                 gEnvEffectManage.SpawnEffect(&sp20);
                 func_ov002_020f6cf8();
             }
@@ -643,8 +643,8 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
                 EnvEffectParams b;
                 b.mEffectId = 0xf;
                 Vec2 *p = GetPosition();
-                b.mPosition.mUnk_00 = p->mX;
-                b.mPosition.mUnk_04 = p->mY;
+                b.mPosition.mX = p->mX;
+                b.mPosition.mY = p->mY;
                 gEnvEffectManage.SpawnEffect(&b);
                 mUnk_5e0.Disable();
             }
@@ -663,8 +663,8 @@ void CFieldWildPokemon::func_ov002_020fc0fc(s32 a1) {
                 EnvEffectParams b __attribute__((aligned(4)));
                 b.mEffectId = 0xf;
                 Vec2 *p = GetPosition();
-                b.mPosition.mUnk_00 = p->mX;
-                b.mPosition.mUnk_04 = p->mY;
+                b.mPosition.mX = p->mX;
+                b.mPosition.mY = p->mY;
                 gEnvEffectManage.SpawnEffect(&b);
             }
             func_ov002_020fc0fc_inline(mUnk_838->mUnk_25, 1);

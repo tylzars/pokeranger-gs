@@ -625,9 +625,9 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         case 1:
         case 2:
         case 3:
-            d->mUnk_1d8.func_0204f3a8(e * 30 + 300);
+            d->mUnk_1d8.Show(e * 30 + 300);
             if (c->mUnk_2434 != NULL) {
-                c->mUnk_2434->mNormalScreen->mMessageBar->func_0204ef0c(15);
+                c->mUnk_2434->mNormalScreen->mMessageBar->RequestMessage(15);
             }
             func_ov002_020ee218(0x1f2);
             return;
@@ -635,7 +635,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
         case 5:
         case 6: {
             s32 f = (e - 3) * 20;
-            d->mUnk_1d8.func_0204f3a8(f + 200);
+            d->mUnk_1d8.Show(f + 200);
             s32 g = b->GetAid();
             if (func_ov002_020f51d0_inline1(g) < func_ov002_020f51d0_inline2(g)) {
                 if (f + func_ov002_020f51d0_inline1(g) > func_ov002_020f51d0_inline2(g)) {
@@ -645,7 +645,7 @@ void UnkStruct_020f51d0::func_ov002_020f51d0() {
                 }
             }
             if (c->mUnk_2434 != NULL) {
-                c->mUnk_2434->mNormalScreen->mMessageBar->func_0204ef0c(16);
+                c->mUnk_2434->mNormalScreen->mMessageBar->RequestMessage(16);
             }
             func_ov002_020ee218(0x1f2);
             return;

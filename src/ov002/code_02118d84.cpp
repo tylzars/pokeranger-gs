@@ -675,7 +675,7 @@ s32 func_ov002_0211973c(struct Vec2 *a0) {
 
     v1 = func_ov002_02118414(a0->mX, 1);
     if (v1 != 0) {
-        v1->mUnk_1d8.func_0204f3a8(a0->mY);
+        v1->mUnk_1d8.Show(a0->mY);
     }
     return 0;
 }
@@ -685,7 +685,7 @@ s32 func_ov002_0211976c(s32 *a0) {
 
     v1 = func_ov002_02118414(*a0, 1);
     if (v1 != 0) {
-        v1->mUnk_1d8.func_0204f508();
+        v1->mUnk_1d8.Hide();
     }
     return 0;
 }
@@ -1885,7 +1885,7 @@ s32 func_ov002_0211b32c(char **a0) {
 
     data_020bd32c.func_0205c4d4(*a0, 1);
     v1 = data_ov002_021260e0;
-    data_020bd2ac.func_0204efdc(v1->func_v20());
+    gSignSceneData.SetCaptureBgIndex(v1->func_v20());
     v2 = data_ov002_021260e0;
     if (v2->mUnk_1f2c < 0) {
         v2->mUnk_1f2c = SCENE_ID_SIGN;
@@ -1899,7 +1899,7 @@ s32 func_ov002_0211b390(char **a0) {
 
     data_020bd32c.func_0205c4d4(*a0, 0);
     v1 = data_ov002_021260e0;
-    data_020bd2ac.func_0204efdc(v1->func_v20());
+    gSignSceneData.SetCaptureBgIndex(v1->func_v20());
     v2 = data_ov002_021260e0;
     if (v2->mUnk_1f2c < 0) {
         v2->mUnk_1f2c = SCENE_ID_SIGN;
@@ -1908,11 +1908,11 @@ s32 func_ov002_0211b390(char **a0) {
 }
 
 void func_ov002_0211b3f4(void) {
-    data_020bd2ac.func_0204efd4();
+    gSignSceneData.GetSignIndex();
 }
 
 void func_ov002_0211b408(void) {
-    data_020bd2ac.func_0204eff4();
+    gSignSceneData.GetSignScore();
 }
 
 s32 func_ov002_0211b41c(void) {
@@ -2050,7 +2050,7 @@ s32 func_ov002_0211b700(struct Unkov002_0211b700 *a0) {
     data_020bd32c.func_0205c4d4(a0->mUnk_00, 1);
     data_020bd32c.func_0205c43c(0x1d, v1 & 0xff);
     v2 = data_ov002_021260e0;
-    data_020bd2ac.func_0204efdc(v2->func_v20());
+    gSignSceneData.SetCaptureBgIndex(v2->func_v20());
     v3 = data_ov002_021260e0;
     if (v3->mUnk_1f2c < 0) {
         v3->mUnk_1f2c = SCENE_ID_SIGN_REGISTER;
@@ -2067,7 +2067,7 @@ s32 func_ov002_0211b778(struct Unkov002_0211b700 *a0) {
     data_020bd32c.func_0205c4d4(a0->mUnk_00, 0);
     data_020bd32c.func_0205c43c(0x1d, v1 & 0xff);
     v2 = data_ov002_021260e0;
-    data_020bd2ac.func_0204efdc(v2->func_v20());
+    gSignSceneData.SetCaptureBgIndex(v2->func_v20());
     v3 = data_ov002_021260e0;
     if (v3->mUnk_1f2c < 0) {
         v3->mUnk_1f2c = SCENE_ID_SIGN_REGISTER;
@@ -2527,8 +2527,8 @@ s32 func_ov002_0211c2b0(struct Unkov002_02119644 *a0) {
     v4 = a0->mUnk_0c;
     v5 = a0->mUnk_10;
     EnvEffectParams b0;
-    b0.mPosition.mUnk_00 = v2 << 0xc;
-    b0.mPosition.mUnk_04 = v3 << 0xc;
+    b0.mPosition.mX = v2 << 0xc;
+    b0.mPosition.mY = v3 << 0xc;
     gEnvEffectManage.SetEffectParams(0x2f, v1, &b0);
     b0.mHeight = v5;
     b0.mAngle = v4 + 0x4000;
@@ -2562,16 +2562,16 @@ s32 func_ov002_0211c37c(struct UnkS32x3 *a0) {
     v3 = a0->mUnk_08;
     EnvEffectParams sp0;
     sp0.mEffectId = 0x33;
-    sp0.mPosition.mUnk_00 = (v1 << 0xc);
-    sp0.mPosition.mUnk_04 = v2 - 0xff << 0xc;
+    sp0.mPosition.mX = (v1 << 0xc);
+    sp0.mPosition.mY = v2 - 0xff << 0xc;
     sp0.mStartDelay = v3;
     sp0.mSortsByY = 0;
     sp0.mDrawOrder = v2 + 8;
     gEnvEffectManage.SpawnEffect(&sp0);
     sp0.Init();
-    sp0.mPosition.mUnk_00 = (v1 << 0xc);
+    sp0.mPosition.mX = (v1 << 0xc);
     sp0.mEffectId = 0x34;
-    sp0.mPosition.mUnk_04 = v2 + 4 << 0xc;
+    sp0.mPosition.mY = v2 + 4 << 0xc;
     sp0.mStartDelay = v3 + 5;
     sp0.mSortsByY = 0;
     sp0.mDrawOrder = v2 + 0xc;
@@ -2579,8 +2579,8 @@ s32 func_ov002_0211c37c(struct UnkS32x3 *a0) {
     v5 = 0;
     while (v5 < 3) {
         sp0.mEffectId = 0x35;
-        sp0.mPosition.mUnk_00 = (v1 << 0xc);
-        sp0.mPosition.mUnk_04 = v2 - 7 << 0xc;
+        sp0.mPosition.mX = (v1 << 0xc);
+        sp0.mPosition.mY = v2 - 7 << 0xc;
         sp0.mStartDelay = v3 + 7 + (v5 << 3);
         sp0.mSortsByY = 0;
         sp0.mDrawOrder = -0x100;
@@ -2589,8 +2589,8 @@ s32 func_ov002_0211c37c(struct UnkS32x3 *a0) {
     }
     v9 = data_020c20bc_inline(8) + 4;
     sp0.mEffectId = 0x36;
-    sp0.mPosition.mUnk_00 = v1 + 4 + v9 << 0xc;
-    sp0.mPosition.mUnk_04 = v2 + 1 << 0xc;
+    sp0.mPosition.mX = v1 + 4 + v9 << 0xc;
+    sp0.mPosition.mY = v2 + 1 << 0xc;
     sp0.mStartDelay = v3 + v9;
     sp0.mSortsByY = 0;
     sp0.mDrawOrder = v2 + 0xa;
@@ -2599,8 +2599,8 @@ s32 func_ov002_0211c37c(struct UnkS32x3 *a0) {
     gEnvEffectManage.SpawnEffect(&sp0);
     s32 v11 = data_020c20bc_inline(8) + 4;
     sp0.mEffectId = 0x36;
-    sp0.mPosition.mUnk_00 = v1 - 4 - v11 << 0xc;
-    sp0.mPosition.mUnk_04 = v2 + 1 << 0xc;
+    sp0.mPosition.mX = v1 - 4 - v11 << 0xc;
+    sp0.mPosition.mY = v2 + 1 << 0xc;
     sp0.mStartDelay = v3 + v11;
     sp0.mSortsByY = 0;
     sp0.mDrawOrder = v2 + 0xa;
@@ -2654,8 +2654,8 @@ s32 func_ov002_0211c648(struct Unkov002_02119644 *a0) {
     v3 = a0->mUnk_08;
     v4 = a0->mUnk_0c;
     EnvEffectParams b0;
-    b0.mPosition.mUnk_00 = v3 << 0xc;
-    b0.mPosition.mUnk_04 = v4 - 0x1c << 0xc;
+    b0.mPosition.mX = v3 << 0xc;
+    b0.mPosition.mY = v4 - 0x1c << 0xc;
     gEnvEffectManage.SetEffectParams(v1, v2, &b0);
     return 0;
 }
@@ -2811,7 +2811,7 @@ s32 func_ov002_0211ca34(struct UnkS32x4 *a0) {
     EnvEffectParams sp8;
 
     sp8.mEffectId = v3;
-    sp8.mPosition = *(Unk02023f64 *) &p;
+    sp8.mPosition = *(EnvEffectPoint *) &p;
     sp8.mAngle = v4;
     sp8.mEmitSpeed = 0x3400;
     gEnvEffectManage.SpawnEffect(&sp8);

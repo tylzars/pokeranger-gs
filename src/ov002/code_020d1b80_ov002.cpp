@@ -176,7 +176,7 @@ void CFieldScene::LoadResource() {
         e->func_0205c5c8();
     } else if (mPrevSceneId == SCENE_ID_SIGN) {
         s32 v;
-        switch (data_020bd2ac.func_0204efd4()) {
+        switch (gSignSceneData.GetSignIndex()) {
             case 0:
             case 1:
             case 2:
@@ -184,7 +184,7 @@ void CFieldScene::LoadResource() {
                 i = TRUE;
                 break;
             case 3:
-                v = data_020bd2ac.func_0204eff4();
+                v = gSignSceneData.GetSignScore();
                 data_020bd32c.func_0205c3a4_inline()->mUnk_30 = v;
                 mUnk_14->func_ov002_020d8568("sRideRatys", FALSE, 0);
                 func_ov002_020d1cec_inline(7);
@@ -193,15 +193,15 @@ void CFieldScene::LoadResource() {
                 func_ov002_020d1cec_inline(20);
                 break;
             default:
-                if (data_020bd2ac.func_0204efd4() >= 10) {
+                if (gSignSceneData.GetSignIndex() >= 10) {
                     char j[32];
-                    v = data_020bd2ac.func_0204efd4() - 10;
+                    v = gSignSceneData.GetSignIndex() - 10;
                     OS_SPrintf(j, "sSecSign%02d", v);
                     mUnk_14->func_ov002_020d8568(j, FALSE, 0);
                     func_ov002_020d1cec_inline(7);
-                } else if (data_020bd2ac.func_0204efd4() >= 5) {
+                } else if (gSignSceneData.GetSignIndex() >= 5) {
                     char k[32];
-                    v = data_020bd2ac.func_0204efd4() - 5;
+                    v = gSignSceneData.GetSignIndex() - 5;
                     OS_SPrintf(k, "sLegSign%02d", v);
                     mUnk_14->func_ov002_020d8568(k, FALSE, 0);
                     func_ov002_020d1cec_inline(7);
@@ -237,7 +237,7 @@ void CFieldScene::LoadResource() {
     MIi_CpuClearFast(0, m, sizeof(Unk0203f4a8));
     gFieldMapDataManage.func_ov002_020d1cec_inline(b, m);
     if (i) {
-        switch (data_020bd2ac.func_0204efd4()) {
+        switch (gSignSceneData.GetSignIndex()) {
             case 0:
                 m->mUnk_a8 = data_020bd32c.func_0205c3a4_inline2() ? 0x6ae : 0x6a3;
                 break;

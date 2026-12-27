@@ -208,150 +208,180 @@ public:
     /* 148 */ CDrawImp mDrawImp;
 };
 
-struct UnkStruct_020507c0B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
+struct EffectAngleParams {
+    /* 0 */ s32 mSpeed;
+    /* 4 */ u16 mAngle;
 };
 
-struct UnkStruct_020507c0C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ Vec2 mUnk_04;
-    /* c */ u16 mUnk_0c;
+struct EffectGoalParams {
+    /* 0 */ s32 mSpeed;
+    /* 4 */ Vec2 mGoal;
+    /* c */ u16 mAngle;
 };
 
-struct UnkStruct_020507c0D {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
+struct EffectJumpParams {
+    /* 0 */ s32 mSpeed;
+    /* 4 */ s32 mHeight;
+    /* 8 */ u16 mAngle;
+    /* a */ u16 mFrameCount;
 };
 
-struct UnkStruct_020507c0F {
+struct EffectRayStartParams {
     /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u16 mUnk_14;
+    /* 14 */ u16 mAngle;
 };
 
-struct UnkStruct_020507c0G {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct EffectOrbitParams {
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
+    /* 08 */ s32 mRadius;
     /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ s16 mUnk_1a;
+    /* 14 */ s32 mRadiusYScale;
+    /* 18 */ u16 mAngle;
+    /* 1a */ s16 mAnglePerCall;
 };
 
-struct Unk0205103cC {
+struct EffectJumpAngleView {
     /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ u16 mAngle;
 };
 
-struct Unk0205103cD {
+struct EffectRayParams {
     /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
+    /* 08 */ s32 mSpeed;
+    /* 0c */ s32 mScalePerCall;
+    /* 10 */ s32 mScaleLimit;
+    /* 14 */ u16 mAngle;
+    /* 16 */ u16 mAnglePerCall;
 };
 
-struct Unk0205103cE {
+struct EffectOrbitGrowParams {
     /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 0c */ s32 mRadiusLimit;
+    /* 10 */ s32 mRadiusPerCall;
+    /* 14 */ s32 mRadiusYScale;
 };
 
-struct Unk0205103cF {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+struct EffectWaveParams {
+    /* 00 */ s32 mSpeed;
+    /* 04 */ s32 mAmplitude;
+    /* 08 */ s32 mAmplitudePerCall;
+    /* 0c */ u16 mAngle;
+    /* 0e */ u16 mWaveAnglePerCall;
 };
 
-struct UnkStruct_020507c0E {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+struct EffectDropParams {
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
+    /* 08 */ s32 mOffsetX;
+    /* 0c */ s32 mHeight;
+    /* 10 */ u16 mFrameCount;
 };
 
-union UnkStruct_020507c0H {
-    s32 mUnk_00;
-    UnkStruct_020507c0B mUnk_00_1;
-    UnkStruct_020507c0C mUnk_00_2;
-    UnkStruct_020507c0D mUnk_00_3;
-    UnkStruct_020507c0E mUnk_00_4;
-    UnkStruct_020507c0F mUnk_00_5;
-    UnkStruct_020507c0G mUnk_00_6;
-    struct Unk0205f634 mUnk_00_7;
-    struct Unk0205103cC mUnk_00_8;
-    struct Unk0205103cD mUnk_00_9;
-    struct Unk0205103cE mUnk_00_10;
-    struct Unk0205103cF mUnk_00_11;
+// CActorEffect.mEffectState
+#define EFFECT_STATE_NONE 0
+#define EFFECT_STATE_START 1
+#define EFFECT_STATE_MAIN 2
+#define EFFECT_STATE_END 3
+#define EFFECT_STATE_DONE 4
+// CActorEffect.mEnteredState when the call changed no state
+#define EFFECT_STATE_UNCHANGED 5
+// State lengths that wait for an event instead of counting frames
+#define EFFECT_DURATION_UNTIL_ANIM_END -2
+#define EFFECT_DURATION_UNTIL_HEIGHT_END -3
+#define EFFECT_DURATION_UNTIL_MOVE_END -4
+// CActorEffect.mStartFadeKind and mEndFadeKind; any other value fades the alpha
+#define EFFECT_FADE_BY_SCALE 1
+// CActorEffect.mScaleAnimKind
+#define EFFECT_SCALE_ANIM_NONE 0
+#define EFFECT_SCALE_ANIM_PING_PONG 1
+#define EFFECT_SCALE_ANIM_ONCE 2
+// CActorEffect.mMotionKind
+#define EFFECT_MOTION_NONE 0
+#define EFFECT_MOTION_ANGLE 1
+#define EFFECT_MOTION_GOAL 2
+#define EFFECT_MOTION_CURVE 4
+#define EFFECT_MOTION_JUMP 5
+#define EFFECT_MOTION_FALL 6
+#define EFFECT_MOTION_RAY 7
+#define EFFECT_MOTION_DROP 8
+#define EFFECT_MOTION_ORBIT 9
+#define EFFECT_MOTION_WAVE 10
+union EffectMotionParams {
+    s32 mSpeed;
+    EffectAngleParams mAngle;
+    EffectGoalParams mGoal;
+    EffectJumpParams mJump;
+    EffectDropParams mDrop;
+    EffectRayStartParams mRayStart;
+    EffectOrbitParams mOrbit;
+    struct Unk0205f634 mCurve;
+    struct EffectJumpAngleView mJumpAngle;
+    struct EffectRayParams mRay;
+    struct EffectOrbitGrowParams mOrbitGrow;
+    struct EffectWaveParams mWave;
 };
 
+// An actor that lives through a start, a main and an end state while moving by its motion kind.
 class CActorEffect : public CActor {
 public:
-    void func_02050b60();
-    void func_02050b9c();
-    void func_02050c00(s32 a1);
-    s32 func_02050f2c();
-    void func_02051a1c();
-    void func_0205167c(s32 a1);
-    void func_02051c24();
-    void func_02051794(void *a1);
-    void func_020517b0(void *a1);
-    void func_020517cc(void *a1);
+    void ResetParams();
+    void ResetParamsTwin();
+    void UpdateEffect(s32 a1);
+    s32 UpdateFade();
+    void FinishStartState();
+    void UpdateScaleAnim(s32 a1);
+    void StartMotion();
+    void SetMotionParams(void *a1);
+    void SetSpeedChangeParams(void *a1);
+    void SetScaleAnimParams(void *a1);
     CActorEffect();
     virtual ~CActorEffect();
     virtual void func_v2(s32 a1);
     virtual void func_v3();
-    virtual s32 func_v22(s32 a1, s32 a2, s32 a3);
-    virtual s32 func_v23(s32 a1);
-    virtual void func_v24();
-    virtual void func_v25(s32 a1);
-    virtual void func_v26();
-    virtual void func_v27();
-    s32 func_02051784(s32 a1, struct ActorData *a2);
-    void func_0205209c();
+    virtual s32 StartEffect(s32 a1, s32 a2, s32 a3);
+    virtual s32 StopEffect(s32 a1);
+    virtual void RefreshHitCircle();
+    virtual void UpdateMotion(s32 a1);
+    virtual void SetupStateAnim();
+    virtual void ApplyStateData();
+    BOOL SetStateData(s32 a1, struct ActorData *a2);
+    void StartScaleAnim();
 
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ u8 mUnk_1e4;
-    /* 1e5 */ u8 mUnk_1e5;
-    /* 1e6 */ u8 mUnk_1e6;
-    /* 1e7 */ u8 mUnk_1e7;
-    /* 1e8 */ u8 mUnk_1e8;
-    /* 1e9 */ u8 mUnk_1e9;
-    /* 1ea */ u16 mUnk_1ea;
-    /* 1ec */ u16 mUnk_1ec;
+    /* 1d4 */ s32 mStartDuration;
+    /* 1d8 */ s32 mMainDuration;
+    /* 1dc */ s32 mEndDuration;
+    /* 1e0 */ s32 mStateFrames;
+    /* 1e4 */ u8 mStartFadeKind;
+    /* 1e5 */ u8 mEndFadeKind;
+    /* 1e6 */ u8 mEffectState;
+    /* 1e7 */ u8 mEnteredState;
+    /* 1e8 */ u8 mEffectKind;
+    /* 1e9 */ u8 mIsScaleShrinking;
+    /* 1ea */ u16 mMotionAngle;
+    /* 1ec */ u16 mAnglePerCall;
     /* 1ee */ u8 pad_1ee[0x2];
-    /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ s32 mUnk_1f8;
-    /* 1fc */ s32 mUnk_1fc;
-    /* 200 */ Vec2 mUnk_200;
-    /* 208 */ Vec2 mUnk_208;
-    /* 210 */ Vec2 mUnk_210;
-    /* 218 */ s32 mUnk_218;
-    /* 21c */ s32 mUnk_21c;
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ UnkStruct_020507c0H mUnk_224;
-    /* 240 */ u16 mUnk_240;
-    /* 242 */ u16 mUnk_242;
-    /* 244 */ s32 mUnk_244;
-    /* 248 */ s32 mUnk_248;
-    /* 24c */ u8 mUnk_24c;
+    /* 1f0 */ s32 mMotionSpeed;
+    /* 1f4 */ s32 mFadeScale;
+    /* 1f8 */ s32 mAnimScale;
+    /* 1fc */ s32 mOrbitRadius;
+    /* 200 */ Vec2 mWaveCenter;
+    /* 208 */ Vec2 mRayStart;
+    /* 210 */ Vec2 mRayEnd;
+    /* 218 */ s32 mHitX;
+    /* 21c */ s32 mHitY;
+    /* 220 */ s32 mHitRadius;
+    /* 224 */ EffectMotionParams mMotionParams;
+    /* 240 */ u16 mIsRotatedToMotion;
+    /* 242 */ u16 mMotionKind;
+    /* 244 */ s32 mSpeedChangePerCall;
+    /* 248 */ s32 mSpeedLimit;
+    /* 24c */ u8 mUseSpeedChange;
     /* 24d */ u8 pad_24d[0x3];
-    /* 250 */ Unk02056c88Y mUnk_250;
-    /* 25c */ u8 mUnk_25c;
+    /* 250 */ Unk02056c88Y mScaleAnimValues;
+    /* 25c */ u8 mScaleAnimKind;
     /* 25d */ u8 pad_25d[0x3];
-    /* 260 */ struct ActorData *mUnk_260[3];
+    /* 260 */ struct ActorData *mStateData[3];
 };
 
 class CActorManage {

@@ -148,7 +148,7 @@ void CReleaseScene::LoadResource() {
     CPlayerGauge *v9;
 
     gCaptureBG.Load(0x1a04, 0x1a05);
-    gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
+    gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
     gCaptureBG.mColor = 0x4a52;
     if (gCaptureBG.mLoadState == 3) {
         gCaptureBG.BuildCommandLists();

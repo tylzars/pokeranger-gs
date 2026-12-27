@@ -587,7 +587,7 @@ s32 CPokemonSkill::func_v10(s32 a1) {
                 c = TRUE;
             }
             mUnk_198[i].func_v2(a1);
-            if (mUnk_198[i].mUnk_1e7 != 5) {
+            if (mUnk_198[i].mEnteredState != EFFECT_STATE_UNCHANGED) {
                 func_v13(&mUnk_198[i]);
             }
             if (c && !mUnk_198[i].IsMoving()) {
@@ -595,7 +595,7 @@ s32 CPokemonSkill::func_v10(s32 a1) {
             }
         } else {
             mUnk_198[i].func_v2(a1);
-            if (mUnk_198[i].mUnk_1e7 != 5) {
+            if (mUnk_198[i].mEnteredState != EFFECT_STATE_UNCHANGED) {
                 func_v13(&mUnk_198[i]);
             }
         }
@@ -603,9 +603,10 @@ s32 CPokemonSkill::func_v10(s32 a1) {
             mUnk_19 |= 2;
         }
         if (mUnk_198[i].func_02053858_inline()) {
-            if (mUnk_198[i].mUnk_242 == 5 || mUnk_198[i].mUnk_242 == 6 || mUnk_198[i].mUnk_242 == 8) {
+            if (mUnk_198[i].mMotionKind == EFFECT_MOTION_JUMP || mUnk_198[i].mMotionKind == EFFECT_MOTION_FALL ||
+                mUnk_198[i].mMotionKind == EFFECT_MOTION_DROP) {
                 if (mUnk_17c == 0) {
-                    if (mUnk_198[i].mUnk_1e7 == 2) {
+                    if (mUnk_198[i].mEnteredState == EFFECT_STATE_MAIN) {
                         if (mUnk_180->mUnk_0e) {
                             gSoundManager.StartSeqArc(mUnk_180->mUnk_0e);
                             mUnk_17c = 10;
@@ -613,17 +614,17 @@ s32 CPokemonSkill::func_v10(s32 a1) {
                         if (mUnk_198[i].func_02053858_inline3()) {
                             mUnk_19 |= 4;
                         }
-                        if (mUnk_198[i].mUnk_242 == 8) {
+                        if (mUnk_198[i].mMotionKind == EFFECT_MOTION_DROP) {
                             mUnk_198[i].func_02053858_inline2(0);
                         }
-                    } else if ((mUnk_17 & 8) && mUnk_198[i].mUnk_1e6 == 2) {
+                    } else if ((mUnk_17 & 8) && mUnk_198[i].mEffectState == EFFECT_STATE_MAIN) {
                         if (mUnk_180->mUnk_0e) {
                             gSoundManager.StartSeqArc(mUnk_180->mUnk_0e);
                             mUnk_17c = 10;
                         }
                     }
                 }
-                if (mUnk_19c && mUnk_198[i].mUnk_1e6 == 1) {
+                if (mUnk_19c && mUnk_198[i].mEffectState == EFFECT_STATE_START) {
                     mUnk_19c[i].func_v2(a1);
                     s32 d = FX_Mul(mUnk_184->mUnk_00, mUnk_184->mUnk_23 << 12);
                     Vec2 *p = mUnk_198[i].GetPosition();
@@ -638,11 +639,11 @@ s32 CPokemonSkill::func_v10(s32 a1) {
                         mUnk_19c[i].func_02053858_inline4(0, 0);
                     }
                 }
-            } else if (mUnk_17c == 0 && (mUnk_17 & 4) && (u32) (mUnk_198[i].mUnk_1e6 - 1) <= 1) {
+            } else if (mUnk_17c == 0 && (mUnk_17 & 4) && (u32) (mUnk_198[i].mEffectState - 1) <= 1) {
                 gSoundManager.StartSeqArc(mUnk_180->mUnk_0c);
                 mUnk_17c = 10;
             }
-            if (mUnk_198[i].mUnk_242 == 9 && mUnk_188) {
+            if (mUnk_198[i].mMotionKind == EFFECT_MOTION_ORBIT && mUnk_188) {
                 switch (mUnk_18) {
                     case 0: {
                         Vec2 r;
@@ -777,10 +778,10 @@ s32 CPokemonSkill::func_02053fac() {
             v12 = 0;
             if (mUnk_18c > 0) {
                 do {
-                    mUnk_198[v12].func_02051784(1, v2);
-                    mUnk_198[v12].func_02051784(0, v4);
-                    mUnk_198[v12].func_02051784(2, v6);
-                    mUnk_198[v12].mUnk_220 = mUnk_184->mUnk_14 << 0xc;
+                    mUnk_198[v12].SetStateData(1, v2);
+                    mUnk_198[v12].SetStateData(0, v4);
+                    mUnk_198[v12].SetStateData(2, v6);
+                    mUnk_198[v12].mHitRadius = mUnk_184->mUnk_14 << 0xc;
                     v13 = &mUnk_198[v12];
                     v12++;
                     v13->mDrawImp.mAngle = 0;
@@ -792,7 +793,7 @@ s32 CPokemonSkill::func_02053fac() {
             if (v14) {
                 v15 = v14->mUnk_12;
                 if (v15 != 0) {
-                    mUnk_1a0.func_02051784(1, v10);
+                    mUnk_1a0.SetStateData(1, v10);
                     mUnk_1a0.mDrawImp.mPaletteNumber = mUnk_184->mUnk_19;
                     mUnk_1a0.mUsesFixedSortKey = 1;
                     mUnk_1a0.mFixedSortKey = mUnk_08 + 0x401;
@@ -828,7 +829,7 @@ void CPokemonSkill::func_v12() {
 
     for (v1 = 0; v1 < mUnk_18c; v1++) {
         mUnk_198[v1].func_v3();
-        if (mUnk_19c && mUnk_198[v1].mUnk_1e6 == 1) {
+        if (mUnk_19c && mUnk_198[v1].mEffectState == EFFECT_STATE_START) {
             if (mUnk_19c[v1].mDrawImp.mScaleX > 0) {
                 mUnk_19c[v1].func_v3();
             }
@@ -860,7 +861,7 @@ void CPokemonSkill::func_020542f0(CActor *a1) {
             z9 = 0;
             v2 = mUnk_198;
             v3 = &v2[v1];
-            v3->func_v23(0);
+            v3->StopEffect(0);
             mUnk_198[v1].mUnk_270 = z9;
             mUnk_80[v1] = (CActorEffectPokemonSkill *) z9;
             v1++;
@@ -994,8 +995,8 @@ void CPokemonSkill::func_02054640() {
     }
     do {
         v2 = &mUnk_198[v1];
-        if (v2->mUnk_1e6 == 2) {
-            v2->func_v23(mUnk_180->mUnk_14);
+        if (v2->mEffectState == EFFECT_STATE_MAIN) {
+            v2->StopEffect(mUnk_180->mUnk_14);
         }
         v1++;
     } while (v1 < mUnk_18c);
@@ -1028,10 +1029,10 @@ void CPokemonSkill::func_02054710(CActorEffectPokemonSkill *a1, Vec2 *a2) {
     a1->mUnk_270 = 0;
     if ((mUnk_6c & 1) != 0) {
         a1->mUnk_271_1 = 0;
-        a1->func_v24();
+        a1->RefreshHitCircle();
     } else {
         a1->mUnk_271_1 = 1;
-        a1->func_v24();
+        a1->RefreshHitCircle();
     }
     if ((mUnk_6c & 1) != 0) {
         a1->mUnk_271_4 = 1;
@@ -1052,7 +1053,7 @@ void CPokemonSkill::func_02054710(CActorEffectPokemonSkill *a1, Vec2 *a2) {
                 v5 = &mUnk_1a0;
                 v5->SetPositionXY(a2->mX, a2->mY);
                 v6 = &mUnk_1a0;
-                v6->func_v22(0, 0xa, 0);
+                v6->StartEffect(0, 0xa, 0);
             }
         }
     }
@@ -1089,10 +1090,10 @@ void CPokemonSkill::func_02054830(CActorEffectPokemonSkill *a1) {
     v3 = mUnk_6c;
     v4 = v3 & 0x20;
     SetBits0c(&a1->mUnk_271, v3 & 0x10, v4);
-    a1->func_02051794(&mUnk_24);
-    a1->func_020517b0(&mUnk_44);
-    a1->func_020517cc(&pad_4d[3]);
-    a1->mUnk_1ec = mUnk_60;
+    a1->SetMotionParams(&mUnk_24);
+    a1->SetSpeedChangeParams(&mUnk_44);
+    a1->SetScaleAnimParams(&pad_4d[3]);
+    a1->mAnglePerCall = mUnk_60;
     mUnk_6d++;
 }
 
@@ -1151,7 +1152,8 @@ void CPokemonSkill::func_02054900(s32 a1) {
             break;
     }
     func_02054830(v3);
-    v3->func_v22(mUnk_180->mUnk_10, mUnk_16 != 1 ? mUnk_180->mUnk_12 : -4, mUnk_180->mUnk_14);
+    v3->StartEffect(mUnk_180->mUnk_10, mUnk_16 != 1 ? mUnk_180->mUnk_12 : EFFECT_DURATION_UNTIL_MOVE_END,
+                    mUnk_180->mUnk_14);
     func_v13(v3);
     func_02054710(v3, &v2);
 }
@@ -1183,7 +1185,7 @@ void CPokemonSkill::func_02054cbc(u16 a1) {
     func_02054830((CActorEffectPokemonSkill *) ((u8 *) v2 + v1));
     v8 = mUnk_180;
     v9 = (CActorEffectPokemonSkill *) ((u8 *) v2 + v1);
-    v9->func_v22(v8->mUnk_10, v8->mUnk_12, v8->mUnk_14);
+    v9->StartEffect(v8->mUnk_10, v8->mUnk_12, v8->mUnk_14);
     func_v13((CActorEffectPokemonSkill *) ((u8 *) v2 + v1));
     func_02054710((CActorEffectPokemonSkill *) ((u8 *) v2 + v1), &b0);
 }
@@ -1219,7 +1221,7 @@ void CPokemonSkill::func_02054d8c(s32 a1) {
     func_02054830((CActorEffectPokemonSkill *) ((u8 *) v2 + v1));
     v11 = mUnk_180;
     v12 = (CActorEffectPokemonSkill *) ((u8 *) v2 + v1);
-    v12->func_v22(v11->mUnk_10, v11->mUnk_12, v11->mUnk_14);
+    v12->StartEffect(v11->mUnk_10, v11->mUnk_12, v11->mUnk_14);
     func_v13((CActorEffectPokemonSkill *) ((u8 *) v2 + v1));
     func_02054710((CActorEffectPokemonSkill *) ((u8 *) v2 + v1), &sp10);
 }
@@ -1245,7 +1247,7 @@ void CPokemonSkill::func_02054e98(s32 a1) {
     actor->SetPositionXY(pos.mX, pos.mY);
     func_02054830(actor);
     struct Unk02053650 *data = mUnk_180;
-    actor->func_v22(data->mUnk_10, data->mUnk_12, data->mUnk_14);
+    actor->StartEffect(data->mUnk_10, data->mUnk_12, data->mUnk_14);
     func_v13(actor);
     func_02054710(actor, &pos);
 }
@@ -1282,7 +1284,7 @@ void CPokemonSkill::func_02054fe4(s32 a1, s32 a2, s32 a3, s32 a4) {
     mUnk_40 = done;
     func_02054830(actor);
     struct Unk02053650 *data = mUnk_180;
-    actor->func_v22(data->mUnk_10, data->mUnk_12, data->mUnk_14);
+    actor->StartEffect(data->mUnk_10, data->mUnk_12, data->mUnk_14);
     func_v13(actor);
     func_02054710(actor, &pos);
 }
@@ -1306,7 +1308,7 @@ void CPokemonSkill::func_02055154(struct Vec2 *a1) {
     func_02054830(&v2[v1]);
     v4 = mUnk_180;
     v5 = &v2[v1];
-    v5->func_v22(v4->mUnk_10, v4->mUnk_12, v4->mUnk_14);
+    v5->StartEffect(v4->mUnk_10, v4->mUnk_12, v4->mUnk_14);
     func_v13(&v2[v1]);
     func_02054710(&v2[v1], 0);
 }
@@ -1338,7 +1340,7 @@ void CPokemonSkill::func_020551f0(struct Vec2 *a1, s32 a2, s32 a3) {
     func_02054830(q);
     v6 = mUnk_180;
     v7 = q;
-    v7->func_v22(v6->mUnk_10, v6->mUnk_12, v6->mUnk_14);
+    v7->StartEffect(v6->mUnk_10, v6->mUnk_12, v6->mUnk_14);
     func_v13(q);
     func_02054710(q, 0);
 }
@@ -1361,7 +1363,7 @@ void CPokemonSkill::func_020552ac(struct Vec2 *a1, s32 a2, s32 a3, s32 a4) {
     mUnk_34h = a4;
     func_02054830(actor);
     struct Unk02053650 *data = mUnk_180;
-    actor->func_v22(a4, data->mUnk_12, data->mUnk_14);
+    actor->StartEffect(a4, data->mUnk_12, data->mUnk_14);
     func_v13(actor);
     func_02054710(actor, 0);
 }
@@ -1424,7 +1426,7 @@ Unk02055da8C *CPokemonSkill::func_02055370(s32 a1) {
     }
     func_02054830((CActorEffectPokemonSkill *) (v2 + v1));
     v7 = mUnk_180;
-    ((CActorEffectPokemonSkill *) (v2 + v1))->func_v22(v7->mUnk_10, v7->mUnk_12, v7->mUnk_14);
+    ((CActorEffectPokemonSkill *) (v2 + v1))->StartEffect(v7->mUnk_10, v7->mUnk_12, v7->mUnk_14);
     func_v13((CActorEffectPokemonSkill *) (v2 + v1));
     func_02054710((v2 + v1), 0);
     v9 = mUnk_184;
@@ -1435,7 +1437,7 @@ Unk02055da8C *CPokemonSkill::func_02055370(s32 a1) {
     v10->SetPositionXY(sp0.mX, sp0.mY);
     v11 = mUnk_180;
     v12 = &mUnk_1a0;
-    return (Unk02055da8C *) (v12->func_v22(v11->mUnk_10, v11->mUnk_12, 0));
+    return (Unk02055da8C *) (v12->StartEffect(v11->mUnk_10, v11->mUnk_12, 0));
 }
 
 s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
@@ -1483,7 +1485,7 @@ s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
     }
     func_02054830(actor);
     struct Unk02053650 *data = mUnk_180;
-    actor->func_v22(data->mUnk_10, data->mUnk_12, data->mUnk_14);
+    actor->StartEffect(data->mUnk_10, data->mUnk_12, data->mUnk_14);
     func_v13(actor);
     func_02054710(actor, 0);
     Unk02055da8C *extra = mUnk_184;
@@ -1492,7 +1494,7 @@ s32 CPokemonSkill::func_020555d0(s32 a1, s32 a2, s32 a3, u16 a4) {
     }
     mUnk_1a0.SetPositionXY(pos.mX, pos.mY);
     data = mUnk_180;
-    return mUnk_1a0.func_v22(data->mUnk_10, data->mUnk_12, 0);
+    return mUnk_1a0.StartEffect(data->mUnk_10, data->mUnk_12, 0);
 }
 
 Unk02055da8C *CPokemonSkill::func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a5, u16 a6) {
@@ -1544,7 +1546,7 @@ Unk02055da8C *CPokemonSkill::func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a
     }
     func_02054830(&v2[v1]);
     v5 = o->mUnk_180;
-    v2[v1].func_v22(v5->mUnk_10, v5->mUnk_12, v5->mUnk_14);
+    v2[v1].StartEffect(v5->mUnk_10, v5->mUnk_12, v5->mUnk_14);
     o->func_v13(&v2[v1]);
     func_02054710(&v2[v1], 0);
     v7 = o->mUnk_184;
@@ -1555,7 +1557,7 @@ Unk02055da8C *CPokemonSkill::func_02055830(s32 a1, s32 a2, u16 a3, s32 a4, s32 a
     v8->SetPositionXY(a1, a2);
     v9 = o->mUnk_180;
     v10 = &o->mUnk_1a0;
-    return (Unk02055da8C *) (v10->func_v22(v9->mUnk_10, v9->mUnk_12, 0));
+    return (Unk02055da8C *) (v10->StartEffect(v9->mUnk_10, v9->mUnk_12, 0));
 }
 
 #pragma opt_propagation off
@@ -1578,7 +1580,7 @@ void CPokemonSkill::func_020559c0(s32 a1, s16 a2) {
     mUnk_40 = done;
     func_02054830(actor);
     struct Unk02053650 *data = mUnk_180;
-    actor->func_v22(data->mUnk_10, data->mUnk_12, data->mUnk_14);
+    actor->StartEffect(data->mUnk_10, data->mUnk_12, data->mUnk_14);
     func_v13(actor);
     func_02054710(actor, &pos);
 }
@@ -1608,7 +1610,7 @@ void CPokemonSkill::func_02055b04(s32 a1, s32 a2, s32 a3, s32 a4, u16 a5, u16 a6
     o->mUnk_3e = a6;
     func_02054830(actor);
     v10 = o->mUnk_180;
-    actor->func_v22(v10->mUnk_10, v10->mUnk_12, v10->mUnk_14);
+    actor->StartEffect(v10->mUnk_10, v10->mUnk_12, v10->mUnk_14);
     o->func_v13(actor);
     func_02054710(actor, 0);
 }
@@ -1633,7 +1635,7 @@ void CPokemonSkill::func_02055bec(s32 a1, s32 a2, s32 a3, u16 a4) {
     func_02055bec_move(mUnk_180->mUnk_00, a2, a3, angle, a4, mUnk_180->mUnk_18 == 3);
     func_02054830(actor);
     struct Unk02053650 *data = mUnk_180;
-    actor->func_v22(data->mUnk_10, data->mUnk_12, data->mUnk_14);
+    actor->StartEffect(data->mUnk_10, data->mUnk_12, data->mUnk_14);
     func_v13(actor);
     func_02054710(actor, 0);
 }
@@ -1650,7 +1652,7 @@ void CPokemonSkill::func_v13(CActorEffectPokemonSkill *a1) {
     s32 v1;
     s32 v2;
 
-    v2 = a1->mUnk_1e6 != 1;
+    v2 = a1->mEffectState != EFFECT_STATE_START;
     switch (mUnk_184->mUnk_1e[v2]) {
         case 2:
             a1->mUsesFixedSortKey = 1;
@@ -1693,11 +1695,11 @@ static inline BOOL func_02055e5c_inline(struct UnkS32x4 *a, struct Vec2 *p) {
 void CPokemonSkill::func_02055e5c(struct UnkS32x4 *a1) {
     for (s32 i = 0; i < mUnk_18c; i++) {
         CActorEffectPokemonSkill *v2 = &mUnk_198[i];
-        if (v2->mEnabled != 0 && v2->mUnk_1e6 != 1) {
+        if (v2->mEnabled != 0 && v2->mEffectState != EFFECT_STATE_START) {
             struct Vec2 *v4 = v2->GetPosition();
             s32 v9 = func_02055e5c_inline(a1, v4);
             if (v9 == 0) {
-                mUnk_198[i].func_v23(0);
+                mUnk_198[i].StopEffect(0);
                 mUnk_198[i].Disable();
             }
         }
@@ -1822,16 +1824,16 @@ CActorEffectPokemonSkill *func_02056300(CPokemonSkill *a0, struct UnkS32x3 *a1) 
         for (v2 = 0; v2 < v1; v2++) {
             v3 = v2 < a0->mUnk_18c ? &a0->mUnk_198[v2] : 0;
             v4 = 0;
-            v5 = v3->mUnk_1e6;
-            if (v5 != 0 && v5 != 4) {
+            v5 = v3->mEffectState;
+            if (v5 != EFFECT_STATE_NONE && v5 != EFFECT_STATE_DONE) {
                 v4 = 1;
             }
             if (v4 != 0) {
                 v6 = v3->func_02056c28(0);
                 if (v6 != 0) {
-                    v7 = v3->mUnk_242;
-                    if (v7 != 7) {
-                        sp8 = *(struct Unk02056300C *) &v3->mUnk_218;
+                    v7 = v3->mMotionKind;
+                    if (v7 != EFFECT_MOTION_RAY) {
+                        sp8 = *(struct Unk02056300C *) &v3->mHitX;
                         if (sp8.mUnk_08 != 0) {
                             v10 = sp8.mUnk_00.mX - a1->mUnk_00;
                             if (v10 < 0) {

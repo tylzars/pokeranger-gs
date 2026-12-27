@@ -2465,110 +2465,110 @@ _ZN19CCommuFieldUpperMapD0Ev kind:function(arm,size=0x2c) addr:0x0204e580
 _ZN19CCommuFieldUpperMap17ScrollAndCopyViewEii kind:function(arm,size=0xc) addr:0x0204e5ac
 _ZN19CCommuFieldUpperMap21ScrollAndCopyNewTilesEii kind:function(arm,size=0xc) addr:0x0204e5b8
 _ZN19CCommuFieldUpperMap14LoadScreenFileEi kind:function(arm,size=0xc) addr:0x0204e5c4
-_ZN18UnkStruct_0204e5d0C1Ev kind:function(arm,size=0x4) addr:0x0204e5d0
-_ZN18UnkStruct_0204e5d0D1Ev kind:function(arm,size=0x4) addr:0x0204e5d4
-_ZN18UnkStruct_0204e5d013func_0204e5d8EP11MenuManagerP17CCommuDataManager kind:function(arm,size=0x48) addr:0x0204e5d8
-_ZN18UnkStruct_0204e5d013func_0204e620Ev kind:function(arm,size=0x20) addr:0x0204e620
-_ZN18UnkStruct_0204e5d013func_0204e640Ev kind:function(arm,size=0x10) addr:0x0204e640
-_ZN18UnkStruct_0204e5d013func_0204e650EPciii kind:function(arm,size=0x398) addr:0x0204e650
-_ZN18UnkStruct_0204e5d013func_0204e9e8Ev kind:function(arm,size=0x22c) addr:0x0204e9e8
-_ZN18UnkStruct_0204e5d013func_0204ec14Ev kind:function(arm,size=0x124) addr:0x0204ec14
-_ZN18UnkStruct_0204e5d013func_0204ed38Ev kind:function(arm,size=0x1d4) addr:0x0204ed38
-_ZN18UnkStruct_0204e5d013func_0204ef0cEi kind:function(arm,size=0x18) addr:0x0204ef0c
-_ZN18UnkStruct_0204e5d013func_0204ef24EPKv kind:function(arm,size=0xa0) addr:0x0204ef24
-_ZN18UnkStruct_020bd2acC1Ev kind:function(arm,size=0x4) addr:0x0204efc4
-_ZN18UnkStruct_020bd2acD1Ev kind:function(arm,size=0x4) addr:0x0204efc8
-_ZN18UnkStruct_020bd2ac13func_0204efccEi kind:function(arm,size=0x8) addr:0x0204efcc
-_ZN18UnkStruct_020bd2ac13func_0204efd4Ev kind:function(arm,size=0x8) addr:0x0204efd4
-_ZN18UnkStruct_020bd2ac13func_0204efdcEi kind:function(arm,size=0x8) addr:0x0204efdc
-_ZN18UnkStruct_020bd2ac13func_0204efe4Ev kind:function(arm,size=0x8) addr:0x0204efe4
-_ZN18UnkStruct_020bd2ac13func_0204efecEi kind:function(arm,size=0x8) addr:0x0204efec
-_ZN18UnkStruct_020bd2ac13func_0204eff4Ev kind:function(arm,size=0x8) addr:0x0204eff4
+_ZN15CommuMessageBarC1Ev kind:function(arm,size=0x4) addr:0x0204e5d0
+_ZN15CommuMessageBarD1Ev kind:function(arm,size=0x4) addr:0x0204e5d4
+_ZN15CommuMessageBar4InitEP11MenuManagerP17CCommuDataManager kind:function(arm,size=0x48) addr:0x0204e5d8
+_ZN15CommuMessageBar6UpdateEv kind:function(arm,size=0x20) addr:0x0204e620
+_ZN15CommuMessageBar11ArrangeTextEv kind:function(arm,size=0x10) addr:0x0204e640
+_ZN15CommuMessageBar15FormatQuestTextEPciii kind:function(arm,size=0x398) addr:0x0204e650
+_ZN15CommuMessageBar16UpdateStatusTextEv kind:function(arm,size=0x22c) addr:0x0204e9e8
+_ZN15CommuMessageBar14UpdateSlideOutEv kind:function(arm,size=0x124) addr:0x0204ec14
+_ZN15CommuMessageBar13UpdateSlideInEv kind:function(arm,size=0x1d4) addr:0x0204ed38
+_ZN15CommuMessageBar14RequestMessageEi kind:function(arm,size=0x18) addr:0x0204ef0c
+_ZN15CommuMessageBar9PrintTextEPKv kind:function(arm,size=0xa0) addr:0x0204ef24
+_ZN13SignSceneDataC1Ev kind:function(arm,size=0x4) addr:0x0204efc4
+_ZN13SignSceneDataD1Ev kind:function(arm,size=0x4) addr:0x0204efc8
+_ZN13SignSceneData12SetSignIndexEi kind:function(arm,size=0x8) addr:0x0204efcc
+_ZN13SignSceneData12GetSignIndexEv kind:function(arm,size=0x8) addr:0x0204efd4
+_ZN13SignSceneData17SetCaptureBgIndexEi kind:function(arm,size=0x8) addr:0x0204efdc
+_ZN13SignSceneData17GetCaptureBgIndexEv kind:function(arm,size=0x8) addr:0x0204efe4
+_ZN13SignSceneData12SetSignScoreEi kind:function(arm,size=0x8) addr:0x0204efec
+_ZN13SignSceneData12GetSignScoreEv kind:function(arm,size=0x8) addr:0x0204eff4
 _ZN6CActorC1Ev kind:function(arm,size=0x15c) addr:0x0204effc weak
 _ZN10CActorIconC1Ev kind:function(arm,size=0xa0) addr:0x0204f158
 _ZN10CActorIconD1Ev kind:function(arm,size=0x38) addr:0x0204f1f8
-_ZN10CActorIcon13func_0204f230EP16CActorDataManageP6CActoriii kind:function(arm,size=0x94) addr:0x0204f230
-_ZN10CActorIcon13func_0204f2c4Eiii kind:function(arm,size=0x7c) addr:0x0204f2c4
-_ZN10CActorIcon13func_0204f340Ev kind:function(arm,size=0x68) addr:0x0204f340
-_ZN10CActorIcon13func_0204f3a8Ei kind:function(arm,size=0x160) addr:0x0204f3a8
-_ZN10CActorIcon13func_0204f508Ev kind:function(arm,size=0x48) addr:0x0204f508
-_ZN10CActorIcon7func_v0Ei kind:function(arm,size=0x1cc) addr:0x0204f550
-_ZN10CActorIcon13func_0204f71cEv kind:function(arm,size=0x40) addr:0x0204f71c
-_ZN10CActorIcon13func_0204f75cEi kind:function(arm,size=0x78) addr:0x0204f75c
-_ZN10CActorIcon13func_0204f7d4Ei kind:function(arm,size=0xa8) addr:0x0204f7d4
-_ZN10CActorIcon13func_0204f87cEi kind:function(arm,size=0x7c) addr:0x0204f87c
-_ZN10CActorIcon13func_0204f8f8Ei kind:function(arm,size=0x64) addr:0x0204f8f8
-_ZN10CActorIcon13func_0204f95cEi kind:function(arm,size=0xa8) addr:0x0204f95c
-_ZN10CActorIcon13func_0204fa04Ei kind:function(arm,size=0xbc) addr:0x0204fa04
-_ZN10CActorIcon13func_0204fac0Ei kind:function(arm,size=0xa8) addr:0x0204fac0
-_ZN10CActorIcon13func_0204fb68Ei kind:function(arm,size=0x140) addr:0x0204fb68
-_ZN10CActorIcon13func_0204fca8Ei kind:function(arm,size=0x7c) addr:0x0204fca8
-_ZN10CActorIcon13func_0204fd24Ei kind:function(arm,size=0x84) addr:0x0204fd24
-_ZN10CActorIcon13func_0204fda8Ei kind:function(arm,size=0x7c) addr:0x0204fda8
-_ZN10CActorIcon13func_0204fe24Ei kind:function(arm,size=0x84) addr:0x0204fe24
-_ZN10CActorIcon13func_0204fea8Ei kind:function(arm,size=0x7c) addr:0x0204fea8
-_ZN10CActorIcon13func_0204ff24Ei kind:function(arm,size=0x34) addr:0x0204ff24
-_ZN10CActorIcon13func_0204ff58Ei kind:function(arm,size=0x7c) addr:0x0204ff58
-_ZN10CActorIcon13func_0204ffd4Ei kind:function(arm,size=0x34) addr:0x0204ffd4
-_ZN10CActorIcon13func_02050008Ei kind:function(arm,size=0x7c) addr:0x02050008
-_ZN10CActorIcon13func_02050084Ei kind:function(arm,size=0x34) addr:0x02050084
-_ZN10CActorIcon13func_020500b8Ei kind:function(arm,size=0x14c) addr:0x020500b8
-_ZN10CActorIcon13func_02050204Ei kind:function(arm,size=0x10c) addr:0x02050204
-_ZN10CActorIcon13func_02050310Ei kind:function(arm,size=0x14c) addr:0x02050310
-_ZN10CActorIcon13func_0205045cEi kind:function(arm,size=0x10c) addr:0x0205045c
-_ZN10CActorIcon13func_02050568Ei kind:function(arm,size=0x14c) addr:0x02050568
-_ZN10CActorIcon13func_020506b4Ei kind:function(arm,size=0x10c) addr:0x020506b4
+_ZN10CActorIcon5SetupEP16CActorDataManageP6CActoriii kind:function(arm,size=0x94) addr:0x0204f230
+_ZN10CActorIcon9SetOffsetEiii kind:function(arm,size=0x7c) addr:0x0204f2c4
+_ZN10CActorIcon5ResetEv kind:function(arm,size=0x68) addr:0x0204f340
+_ZN10CActorIcon4ShowEi kind:function(arm,size=0x160) addr:0x0204f3a8
+_ZN10CActorIcon4HideEv kind:function(arm,size=0x48) addr:0x0204f508
+_ZN10CActorIcon6UpdateEi kind:function(arm,size=0x1cc) addr:0x0204f550
+_ZN10CActorIcon4DrawEv kind:function(arm,size=0x40) addr:0x0204f71c
+_ZN10CActorIcon10SetupKind0Ei kind:function(arm,size=0x78) addr:0x0204f75c
+_ZN10CActorIcon11UpdateKind0Ei kind:function(arm,size=0xa8) addr:0x0204f7d4
+_ZN10CActorIcon10SetupKind1Ei kind:function(arm,size=0x7c) addr:0x0204f87c
+_ZN10CActorIcon11UpdateKind1Ei kind:function(arm,size=0x64) addr:0x0204f8f8
+_ZN10CActorIcon10SetupKind2Ei kind:function(arm,size=0xa8) addr:0x0204f95c
+_ZN10CActorIcon11UpdateKind2Ei kind:function(arm,size=0xbc) addr:0x0204fa04
+_ZN10CActorIcon10SetupKind3Ei kind:function(arm,size=0xa8) addr:0x0204fac0
+_ZN10CActorIcon11UpdateKind3Ei kind:function(arm,size=0x140) addr:0x0204fb68
+_ZN10CActorIcon10SetupKind4Ei kind:function(arm,size=0x7c) addr:0x0204fca8
+_ZN10CActorIcon11UpdateKind4Ei kind:function(arm,size=0x84) addr:0x0204fd24
+_ZN10CActorIcon10SetupKind5Ei kind:function(arm,size=0x7c) addr:0x0204fda8
+_ZN10CActorIcon11UpdateKind5Ei kind:function(arm,size=0x84) addr:0x0204fe24
+_ZN10CActorIcon10SetupKind6Ei kind:function(arm,size=0x7c) addr:0x0204fea8
+_ZN10CActorIcon11UpdateKind6Ei kind:function(arm,size=0x34) addr:0x0204ff24
+_ZN10CActorIcon10SetupKind7Ei kind:function(arm,size=0x7c) addr:0x0204ff58
+_ZN10CActorIcon11UpdateKind7Ei kind:function(arm,size=0x34) addr:0x0204ffd4
+_ZN10CActorIcon10SetupKind8Ei kind:function(arm,size=0x7c) addr:0x02050008
+_ZN10CActorIcon11UpdateKind8Ei kind:function(arm,size=0x34) addr:0x02050084
+_ZN10CActorIcon18SetupNumberKind100Ei kind:function(arm,size=0x14c) addr:0x020500b8
+_ZN10CActorIcon19UpdateNumberKind100Ei kind:function(arm,size=0x10c) addr:0x02050204
+_ZN10CActorIcon18SetupNumberKind200Ei kind:function(arm,size=0x14c) addr:0x02050310
+_ZN10CActorIcon19UpdateNumberKind200Ei kind:function(arm,size=0x10c) addr:0x0205045c
+_ZN10CActorIcon18SetupNumberKind300Ei kind:function(arm,size=0x14c) addr:0x02050568
+_ZN10CActorIcon19UpdateNumberKind300Ei kind:function(arm,size=0x10c) addr:0x020506b4
 _ZN12CActorEffectC2Ev kind:function(arm,size=0x190) addr:0x020507c0
 _ZN12CActorEffectC1Ev kind:function(arm,size=0x190) addr:0x02050950
 _ZN12CActorEffectD1Ev kind:function(arm,size=0x28) addr:0x02050ae0
 _ZN12CActorEffectD0Ev kind:function(arm,size=0x30) addr:0x02050b08
 _ZN12CActorEffectD2Ev kind:function(arm,size=0x28) addr:0x02050b38
-_ZN12CActorEffect13func_02050b60Ev kind:function(arm,size=0x3c) addr:0x02050b60
-_ZN12CActorEffect13func_02050b9cEv kind:function(arm,size=0x3c) addr:0x02050b9c
+_ZN12CActorEffect11ResetParamsEv kind:function(arm,size=0x3c) addr:0x02050b60
+_ZN12CActorEffect15ResetParamsTwinEv kind:function(arm,size=0x3c) addr:0x02050b9c
 _ZN12CActorEffect7func_v2Ei kind:function(arm,size=0x28) addr:0x02050bd8
-_ZN12CActorEffect13func_02050c00Ei kind:function(arm,size=0x32c) addr:0x02050c00
-_ZN12CActorEffect13func_02050f2cEv kind:function(arm,size=0x110) addr:0x02050f2c
-_ZN12CActorEffect8func_v25Ei kind:function(arm,size=0x640) addr:0x0205103c
-_ZN12CActorEffect13func_0205167cEi kind:function(arm,size=0xe8) addr:0x0205167c
+_ZN12CActorEffect12UpdateEffectEi kind:function(arm,size=0x32c) addr:0x02050c00
+_ZN12CActorEffect10UpdateFadeEv kind:function(arm,size=0x110) addr:0x02050f2c
+_ZN12CActorEffect12UpdateMotionEi kind:function(arm,size=0x640) addr:0x0205103c
+_ZN12CActorEffect15UpdateScaleAnimEi kind:function(arm,size=0xe8) addr:0x0205167c
 _ZN12CActorEffect7func_v3Ev kind:function(arm,size=0x20) addr:0x02051764
-_ZN12CActorEffect13func_02051784EiP9ActorData kind:function(arm,size=0x10) addr:0x02051784
-_ZN12CActorEffect13func_02051794EPv kind:function(arm,size=0x1c) addr:0x02051794
-_ZN12CActorEffect13func_020517b0EPv kind:function(arm,size=0x1c) addr:0x020517b0
-_ZN12CActorEffect13func_020517ccEPv kind:function(arm,size=0x1c) addr:0x020517cc
-_Z13func_020517e8P12CActorEffecti kind:function(arm,size=0xb4) addr:0x020517e8
-_ZN12CActorEffect8func_v22Eiii kind:function(arm,size=0x104) addr:0x0205189c
-_ZN12CActorEffect8func_v23Ei kind:function(arm,size=0x7c) addr:0x020519a0
-_ZN12CActorEffect13func_02051a1cEv kind:function(arm,size=0x44) addr:0x02051a1c
-_ZN12CActorEffect8func_v26Ev kind:function(arm,size=0x128) addr:0x02051a60
-_ZN12CActorEffect8func_v27Ev kind:function(arm,size=0x9c) addr:0x02051b88
-_ZN12CActorEffect13func_02051c24Ev kind:function(arm,size=0x478) addr:0x02051c24
-_ZN12CActorEffect13func_0205209cEv kind:function(arm,size=0x38) addr:0x0205209c
-_ZN12CActorEffect8func_v24Ev kind:function(arm,size=0x48) addr:0x020520d4
+_ZN12CActorEffect12SetStateDataEiP9ActorData kind:function(arm,size=0x10) addr:0x02051784
+_ZN12CActorEffect15SetMotionParamsEPv kind:function(arm,size=0x1c) addr:0x02051794
+_ZN12CActorEffect20SetSpeedChangeParamsEPv kind:function(arm,size=0x1c) addr:0x020517b0
+_ZN12CActorEffect18SetScaleAnimParamsEPv kind:function(arm,size=0x1c) addr:0x020517cc
+_Z20SetEffectFacingAngleP12CActorEffecti kind:function(arm,size=0xb4) addr:0x020517e8
+_ZN12CActorEffect11StartEffectEiii kind:function(arm,size=0x104) addr:0x0205189c
+_ZN12CActorEffect10StopEffectEi kind:function(arm,size=0x7c) addr:0x020519a0
+_ZN12CActorEffect16FinishStartStateEv kind:function(arm,size=0x44) addr:0x02051a1c
+_ZN12CActorEffect14SetupStateAnimEv kind:function(arm,size=0x128) addr:0x02051a60
+_ZN12CActorEffect14ApplyStateDataEv kind:function(arm,size=0x9c) addr:0x02051b88
+_ZN12CActorEffect11StartMotionEv kind:function(arm,size=0x478) addr:0x02051c24
+_ZN12CActorEffect14StartScaleAnimEv kind:function(arm,size=0x38) addr:0x0205209c
+_ZN12CActorEffect16RefreshHitCircleEv kind:function(arm,size=0x48) addr:0x020520d4
 _ZN18CActorEffectBullet7func_v2Ei kind:function(arm,size=0xc) addr:0x0205211c
 _ZN18CActorEffectBullet7func_v3Ev kind:function(arm,size=0xc) addr:0x02052128
-_ZN18CActorEffectBullet8func_v22Eiii kind:function(arm,size=0xc) addr:0x02052134
-_ZN18CActorEffectBullet8func_v23Ei kind:function(arm,size=0xc) addr:0x02052140
-_ZN18CActorEffectBullet8func_v28EPv kind:function(arm,size=0x1c) addr:0x0205214c
+_ZN18CActorEffectBullet11StartEffectEiii kind:function(arm,size=0xc) addr:0x02052134
+_ZN18CActorEffectBullet10StopEffectEi kind:function(arm,size=0xc) addr:0x02052140
+_ZN18CActorEffectBullet19SetMotionParamsTwinEPv kind:function(arm,size=0x1c) addr:0x0205214c
 _ZN18CActorEffectBulletD0Ev kind:function(arm,size=0x1c) addr:0x02052168 weak
 _ZN18CActorEffectBulletD1Ev kind:function(arm,size=0x14) addr:0x02052184 weak
 _ZN18CActorEffectDirect7func_v2Ei kind:function(arm,size=0xc) addr:0x02052198
 _ZN18CActorEffectDirect7func_v3Ev kind:function(arm,size=0xc) addr:0x020521a4
-_ZN18CActorEffectDirect8func_v22Eiii kind:function(arm,size=0xc) addr:0x020521b0
-_ZN18CActorEffectDirect8func_v23Ei kind:function(arm,size=0xc) addr:0x020521bc
+_ZN18CActorEffectDirect11StartEffectEiii kind:function(arm,size=0xc) addr:0x020521b0
+_ZN18CActorEffectDirect10StopEffectEi kind:function(arm,size=0xc) addr:0x020521bc
 _ZN18CActorEffectDirect8func_v28Ev kind:function(arm,size=0x4) addr:0x020521c8
 _ZN18CActorEffectDirectD1Ev kind:function(arm,size=0x14) addr:0x020521cc
 _ZN18CActorEffectDirectD0Ev kind:function(arm,size=0x1c) addr:0x020521e0
 _ZN21CActorEffectExplosion7func_v2Ei kind:function(arm,size=0xc) addr:0x020521fc
 _ZN21CActorEffectExplosion7func_v3Ev kind:function(arm,size=0xc) addr:0x02052208
-_ZN21CActorEffectExplosion8func_v22Eiii kind:function(arm,size=0xc) addr:0x02052214
-_ZN21CActorEffectExplosion8func_v23Ei kind:function(arm,size=0xc) addr:0x02052220
+_ZN21CActorEffectExplosion11StartEffectEiii kind:function(arm,size=0xc) addr:0x02052214
+_ZN21CActorEffectExplosion10StopEffectEi kind:function(arm,size=0xc) addr:0x02052220
 _ZN21CActorEffectExplosion8func_v28Ev kind:function(arm,size=0x4) addr:0x0205222c
 _ZN21CActorEffectExplosionD1Ev kind:function(arm,size=0x14) addr:0x02052230
 _ZN21CActorEffectExplosionD0Ev kind:function(arm,size=0x1c) addr:0x02052244
 _ZN16CActorEffectLump7func_v2Ei kind:function(arm,size=0xc) addr:0x02052260
 _ZN16CActorEffectLump7func_v3Ev kind:function(arm,size=0xc) addr:0x0205226c
-_ZN16CActorEffectLump8func_v22Eiii kind:function(arm,size=0xc) addr:0x02052278
-_ZN16CActorEffectLump8func_v23Ei kind:function(arm,size=0xc) addr:0x02052284
+_ZN16CActorEffectLump11StartEffectEiii kind:function(arm,size=0xc) addr:0x02052278
+_ZN16CActorEffectLump10StopEffectEi kind:function(arm,size=0xc) addr:0x02052284
 _ZN16CActorEffectLumpD1Ev kind:function(arm,size=0x14) addr:0x02052290
 _ZN16CActorEffectLumpD0Ev kind:function(arm,size=0x1c) addr:0x020522a4
 _ZN18CActorEffectManageC2Ev kind:function(arm,size=0x2c) addr:0x020522c0
@@ -2642,7 +2642,7 @@ _ZN13CPokemonSkill13func_02054640Ev kind:function(arm,size=0x84) addr:0x02054640
 _ZN13CPokemonSkill13func_020546c4Ev kind:function(arm,size=0x44) addr:0x020546c4
 _Z13func_02054708P11Unk02054708 kind:function(arm,size=0x8) addr:0x02054708
 _ZN13CPokemonSkill13func_02054710EP24CActorEffectPokemonSkillP4Vec2 kind:function(arm,size=0x108) addr:0x02054710
-_ZN24CActorEffectPokemonSkill8func_v24Ev kind:function(arm,size=0x18) addr:0x02054818 weak
+_ZN24CActorEffectPokemonSkill16RefreshHitCircleEv kind:function(arm,size=0x18) addr:0x02054818 weak
 _ZN13CPokemonSkill13func_02054830EP24CActorEffectPokemonSkill kind:function(arm,size=0xd0) addr:0x02054830
 _ZN13CPokemonSkill13func_02054900Ei kind:function(arm,size=0x3bc) addr:0x02054900
 _ZN13CPokemonSkill13func_02054cbcEt kind:function(arm,size=0xd0) addr:0x02054cbc
@@ -2687,8 +2687,8 @@ _ZN24CActorEffectPokemonSkill13func_02056878EP12Unk02055da8C kind:function(arm,s
 _ZN24CActorEffectPokemonSkill7func_v2Ei kind:function(arm,size=0x4c) addr:0x020568a8
 _ZN24CActorEffectPokemonSkill13func_020568f4Ev kind:function(arm,size=0x150) addr:0x020568f4
 _ZN24CActorEffectPokemonSkill13func_02056a44Ev kind:function(arm,size=0x124) addr:0x02056a44
-_ZN24CActorEffectPokemonSkill8func_v26Ev kind:function(arm,size=0x60) addr:0x02056b68
-_ZN24CActorEffectPokemonSkill8func_v27Ev kind:function(arm,size=0x60) addr:0x02056bc8
+_ZN24CActorEffectPokemonSkill14SetupStateAnimEv kind:function(arm,size=0x60) addr:0x02056b68
+_ZN24CActorEffectPokemonSkill14ApplyStateDataEv kind:function(arm,size=0x60) addr:0x02056bc8
 _ZN24CActorEffectPokemonSkill13func_02056c28Ei kind:function(arm,size=0x48) addr:0x02056c28
 _ZN24CActorEffectPokemonSkill13func_02056c70Ev kind:function(arm,size=0x18) addr:0x02056c70
 _ZN24CActorEffectPokemonSkill9SaveStateEP12Unk02010a20T kind:function(arm,size=0x114) addr:0x02056c88
@@ -4889,16 +4889,16 @@ gNpcEntryColumns kind:data(any) addr:0x0209c358
 gEnemyEntryColumns kind:data(any) addr:0x0209c370
 gObjectEntryColumns kind:data(byte[22]) addr:0x0209c38c
 gScanBssid kind:data(any) addr:0x0209c3a4 local
-@5272 kind:data(any) addr:0x0209c3ac local
-@5192 kind:data(any) addr:0x0209c3d4 local
-@5194 kind:data(any) addr:0x0209c3fc local
-@5231 kind:data(any) addr:0x0209c424 local
-@5233 kind:data(any) addr:0x0209c44c local
-@5270 kind:data(any) addr:0x0209c474 local
+@5271 kind:data(any) addr:0x0209c3ac local
+@5191 kind:data(any) addr:0x0209c3d4 local
+@5193 kind:data(any) addr:0x0209c3fc local
+@5230 kind:data(any) addr:0x0209c424 local
+@5232 kind:data(any) addr:0x0209c44c local
+@5269 kind:data(any) addr:0x0209c474 local
 data_0209c49c kind:data(any) addr:0x0209c49c
-@6295 kind:data(any) addr:0x0209c4e4 local
-@6028 kind:data(any) addr:0x0209c50c local
-@6058 kind:data(any) addr:0x0209c514 local
+@6294 kind:data(any) addr:0x0209c4e4 local
+@6027 kind:data(any) addr:0x0209c50c local
+@6057 kind:data(any) addr:0x0209c514 local
 data_0209c51c kind:data(any) addr:0x0209c51c
 data_0209c524 kind:data(any) addr:0x0209c524
 data_0209c530 kind:data(any) addr:0x0209c530
@@ -5099,11 +5099,11 @@ _ZTS9CNANRFile kind:data(byte[11]) addr:0x020a26a4 weak
 _ZTI9CNANRFile kind:data(any) addr:0x020a26b0 weak
 _ZTV9CNANRFile kind:data(any) addr:0x020a26bc
 _ZTI11CGameSystem kind:data(any) addr:0x020a26d0 weak
-__FUNCTION__$4280 kind:data(byte[11]) addr:0x020a26d8 local
+__FUNCTION__$4279 kind:data(byte[11]) addr:0x020a26d8 local
 _ZTS11CGameSystem kind:data(byte[14]) addr:0x020a26e4 weak
 _ZTV11CGameSystem kind:data(any) addr:0x020a26f4
-@4491 kind:data(byte[10]) addr:0x020a2704 local
-@4492 kind:data(byte[15]) addr:0x020a2710 local
+@4490 kind:data(byte[10]) addr:0x020a2704 local
+@4491 kind:data(byte[15]) addr:0x020a2710 local
 _ZTS6CScene kind:data(any) addr:0x020a2720 weak
 _ZTI6CScene kind:data(any) addr:0x020a2728 weak
 _ZTV6CScene kind:data(any) addr:0x020a2730 weak
@@ -5515,7 +5515,7 @@ gCommuAreaFiles kind:data(any) addr:0x020a7250
 _ZTI10CCommuIcon kind:data(any) addr:0x020a7c50 weak
 _ZTV10CCommuIcon kind:data(any) addr:0x020a7c58
 _ZTS10CCommuIcon kind:data(byte[13]) addr:0x020a7c64 weak
-sCommuIconDataIds$3075 kind:data(any) addr:0x020a7c74 local
+sCommuIconDataIds$3074 kind:data(any) addr:0x020a7c74 local
 _ZTI16CCommuFieldUpper kind:data(any) addr:0x020a7c84 weak
 _ZTS16CCommuFieldUpper kind:data(byte[19]) addr:0x020a7c8c weak
 _ZTV16CCommuFieldUpper kind:data(any) addr:0x020a7ca0
@@ -5544,14 +5544,14 @@ _ZTV22CCommuFieldUpperNormal kind:data(any) addr:0x020a7e20
 _ZTI19CCommuFieldUpperMap kind:data(any) addr:0x020a7e60 weak
 _ZTS19CCommuFieldUpperMap kind:data(byte[22]) addr:0x020a7e6c weak
 _ZTV19CCommuFieldUpperMap kind:data(any) addr:0x020a7e84
-@4780 kind:data(byte[13]) addr:0x020a7eb4 local
-@4781 kind:data(byte[13]) addr:0x020a7ec4 local
-@4782 kind:data(byte[2]) addr:0x020a7ed4 local
-@4783 kind:data(byte[2]) addr:0x020a7ed8 local
-@4784 kind:data(byte[15]) addr:0x020a7edc local
-@4785 kind:data(byte[11]) addr:0x020a7eec local
-@4786 kind:data(byte[3]) addr:0x020a7ef8 local
-@4787 kind:data(byte[11]) addr:0x020a7efc local
+@4779 kind:data(byte[13]) addr:0x020a7eb4 local
+@4780 kind:data(byte[13]) addr:0x020a7ec4 local
+@4781 kind:data(byte[2]) addr:0x020a7ed4 local
+@4782 kind:data(byte[2]) addr:0x020a7ed8 local
+@4783 kind:data(byte[15]) addr:0x020a7edc local
+@4784 kind:data(byte[11]) addr:0x020a7eec local
+@4785 kind:data(byte[3]) addr:0x020a7ef8 local
+@4786 kind:data(byte[11]) addr:0x020a7efc local
 _ZTI10CActorIcon kind:data(any) addr:0x020a7f08 weak
 _ZTV10CActorIcon kind:data(any) addr:0x020a7f10
 _ZTS10CActorIcon kind:data(byte[13]) addr:0x020a7f1c weak
@@ -5587,7 +5587,7 @@ data_020a833c kind:data(any) addr:0x020a833c
 data_020a8360 kind:data(any) addr:0x020a8360
 _ZTV20CCapturePokemonSkill kind:data(any) addr:0x020a8600
 _ZTV13CPokemonSkill kind:data(any) addr:0x020a8644
-@10333 kind:data(byte[5]) addr:0x020a8688 local
+@10332 kind:data(byte[5]) addr:0x020a8688 local
 _ZTI24CActorEffectPokemonSkill kind:data(any) addr:0x020a8690 weak
 _ZTS24CActorEffectPokemonSkill kind:data(byte[27]) addr:0x020a869c weak
 _ZTV24CActorEffectPokemonSkill kind:data(any) addr:0x020a86b8
@@ -5830,12 +5830,12 @@ gWhitePalette kind:bss addr:0x020ab224
 gPalettePool kind:bss(size=0x210) addr:0x020ab234
 @2403 kind:bss addr:0x020ab444 local
 gDLChainProcessor kind:bss(size=0x24) addr:0x020ab450
-@4140 kind:bss addr:0x020ab474 local
-@4141 kind:bss addr:0x020ab480 local
+@4139 kind:bss addr:0x020ab474 local
+@4140 kind:bss addr:0x020ab480 local
 gDefaultCamera kind:bss addr:0x020ab48c
 gRenderer kind:bss(size=0x18) addr:0x020ab4a0
 gVramThreadStack kind:bss addr:0x020ab4b8
-@4301 kind:bss addr:0x020ab4bc local
+@4300 kind:bss addr:0x020ab4bc local
 gVramThread kind:bss addr:0x020ab4c8
 gGameSystem kind:bss(size=0x9800) addr:0x020ab588
 gSceneCallbacks kind:bss addr:0x020b4d88
@@ -5926,11 +5926,11 @@ gCommuAreaChoiceTable kind:bss(size=0x1c) addr:0x020bcf0c
 gCommuQuestTable kind:bss(size=0x1c) addr:0x020bcf34
 @3400 kind:bss addr:0x020bcf50 local
 gCommuAreaObjectTable kind:bss(size=0x1c) addr:0x020bcf5c
-@5801 kind:bss addr:0x020bcf78 local
+@5800 kind:bss addr:0x020bcf78 local
 gCommuFieldUpperNormal kind:bss(size=0x31c) addr:0x020bcf84
-@2146 kind:bss addr:0x020bd2a0 local
-data_020bd2ac kind:bss(size=0xc) addr:0x020bd2ac
-@7706 kind:bss addr:0x020bd2b8 local
+@2145 kind:bss addr:0x020bd2a0 local
+gSignSceneData kind:bss(size=0xc) addr:0x020bd2ac
+@7705 kind:bss addr:0x020bd2b8 local
 data_020bd2c4 kind:bss(size=0x54) addr:0x020bd2c4
 data_020bd318 kind:bss(size=0x4) addr:0x020bd318
 data_020bd31c kind:bss(size=0x4) addr:0x020bd31c

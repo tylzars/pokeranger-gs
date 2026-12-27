@@ -61,205 +61,205 @@
 #include "main/code_02010668.h"
 
 CActorEffect::CActorEffect() {
-    mUnk_1e8 = 0;
+    mEffectKind = 0;
     for (s32 i = 0; i < 3; i++) {
-        mUnk_260[i] = 0;
+        mStateData[i] = NULL;
     }
-    func_02050b60();
+    ResetParams();
 }
 
 CActorEffect::~CActorEffect() {
-    func_02050b9c();
+    ResetParamsTwin();
 }
 
-void CActorEffect::func_02050b60() {
-    mUnk_1e6 = 0;
-    mUnk_242 = 0;
-    mUnk_240 = 1;
-    mUnk_25c = 0;
-    mUnk_244 = 0;
-    mUnk_248 = 0;
-    mUnk_24c = 0;
-    mUnk_1ec = 0;
-    mUnk_1f4 = 0x1000;
+void CActorEffect::ResetParams() {
+    mEffectState = EFFECT_STATE_NONE;
+    mMotionKind = EFFECT_MOTION_NONE;
+    mIsRotatedToMotion = TRUE;
+    mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
+    mSpeedChangePerCall = 0;
+    mSpeedLimit = 0;
+    mUseSpeedChange = FALSE;
+    mAnglePerCall = 0;
+    mFadeScale = 0x1000;
 }
 
-void CActorEffect::func_02050b9c() {
-    mUnk_1e6 = 0;
-    mUnk_242 = 0;
-    mUnk_240 = 1;
-    mUnk_244 = 0;
-    mUnk_248 = 0;
-    mUnk_24c = 0;
-    mUnk_25c = 0;
-    mUnk_1ec = 0;
-    mUnk_1f4 = 0x1000;
+void CActorEffect::ResetParamsTwin() {
+    mEffectState = EFFECT_STATE_NONE;
+    mMotionKind = EFFECT_MOTION_NONE;
+    mIsRotatedToMotion = TRUE;
+    mSpeedChangePerCall = 0;
+    mSpeedLimit = 0;
+    mUseSpeedChange = FALSE;
+    mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
+    mAnglePerCall = 0;
+    mFadeScale = 0x1000;
 }
 
-void CActorEffect::func_v2(s32 a1) {
-    if (mUnk_1e6 == 4) {
+void CActorEffect::func_v2(s32 elapsedFrames) {
+    if (mEffectState == EFFECT_STATE_DONE) {
         Disable();
         return;
     }
-    func_02050c00(a1);
+    UpdateEffect(elapsedFrames);
 }
 
-void CActorEffect::func_02050c00(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
+void CActorEffect::UpdateEffect(s32 elapsedFrames) {
+    s32 oldState;
+    s32 oldFrames;
+    s32 state;
+    s32 startDuration;
+    BOOL isHeightMoving;
+    BOOL isStartAnimDone;
+    s32 mainDuration;
+    BOOL isMainHeightMoving;
+    BOOL isMainAnimDone;
+    BOOL isEndAnimDone;
+    s32 newState;
+    s32 height;
+    s32 fadeScale;
+    s32 animScale;
+    s32 scale;
 
-    v1 = mUnk_1e6;
-    v2 = mUnk_1e0;
-    mUnk_1e7 = 5;
-    v3 = mUnk_1e6;
-    switch (v3) {
-        case 1:
-            v4 = mUnk_1d4;
-            if (v4 > 0) {
-                mUnk_1e0 = mUnk_1e0 + a1;
-                if (v2 >= mUnk_1d4) {
-                    func_02051a1c();
+    oldState = mEffectState;
+    oldFrames = mStateFrames;
+    mEnteredState = EFFECT_STATE_UNCHANGED;
+    state = mEffectState;
+    switch (state) {
+        case EFFECT_STATE_START:
+            startDuration = mStartDuration;
+            if (startDuration > 0) {
+                mStateFrames = mStateFrames + elapsedFrames;
+                if (oldFrames >= mStartDuration) {
+                    FinishStartState();
                 }
-            } else if (v4 == -2) {
-                v6 = mAnimPlayer.mCommandPos == 0;
-                if (v6 != 0) {
-                    func_02051a1c();
+            } else if (startDuration == EFFECT_DURATION_UNTIL_ANIM_END) {
+                isStartAnimDone = mAnimPlayer.mCommandPos == 0;
+                if (isStartAnimDone != FALSE) {
+                    FinishStartState();
                 }
-                func_v26();
-            } else if (v4 == -3) {
-                v5 = (mHeightMotion.mFlags & 0x80000000) != 0;
-                if (v5 == 0) {
-                    func_02051a1c();
+                SetupStateAnim();
+            } else if (startDuration == EFFECT_DURATION_UNTIL_HEIGHT_END) {
+                isHeightMoving = (mHeightMotion.mFlags & 0x80000000) != 0;
+                if (isHeightMoving == FALSE) {
+                    FinishStartState();
                 }
-            } else if (v4 == -4 && IsMoving() == 0) {
-                func_02051a1c();
+            } else if (startDuration == EFFECT_DURATION_UNTIL_MOVE_END && IsMoving() == 0) {
+                FinishStartState();
             }
             break;
-        case 2:
-            v7 = mUnk_1d8;
-            if (v7 > 0) {
-                mUnk_1e0 = mUnk_1e0 + a1;
-                if (v2 >= mUnk_1d8) {
-                    mUnk_1e0 = 0;
-                    func_v23(mUnk_1dc);
+        case EFFECT_STATE_MAIN:
+            mainDuration = mMainDuration;
+            if (mainDuration > 0) {
+                mStateFrames = mStateFrames + elapsedFrames;
+                if (oldFrames >= mMainDuration) {
+                    mStateFrames = 0;
+                    StopEffect(mEndDuration);
                 }
-            } else if (v7 == -2) {
-                v9 = mAnimPlayer.mCommandPos == 0;
-                if (v9 != 0) {
-                    mUnk_1e0 = 0;
-                    func_v23(mUnk_1dc);
+            } else if (mainDuration == EFFECT_DURATION_UNTIL_ANIM_END) {
+                isMainAnimDone = mAnimPlayer.mCommandPos == 0;
+                if (isMainAnimDone != FALSE) {
+                    mStateFrames = 0;
+                    StopEffect(mEndDuration);
                 }
-            } else if (v7 == -3) {
-                v8 = (mHeightMotion.mFlags & 0x80000000) != 0;
-                if (v8 == 0) {
-                    func_v23(mUnk_1dc);
+            } else if (mainDuration == EFFECT_DURATION_UNTIL_HEIGHT_END) {
+                isMainHeightMoving = (mHeightMotion.mFlags & 0x80000000) != 0;
+                if (isMainHeightMoving == FALSE) {
+                    StopEffect(mEndDuration);
                 }
-            } else if (v7 == -4 && IsMoving() == 0) {
-                func_v23(mUnk_1dc);
+            } else if (mainDuration == EFFECT_DURATION_UNTIL_MOVE_END && IsMoving() == 0) {
+                StopEffect(mEndDuration);
             }
             break;
-        case 3:
-            if (mUnk_1dc == -2) {
-                v10 = mAnimPlayer.mCommandPos == 0;
-                if (v10 != 0) {
-                    mUnk_1e0 = 0;
-                    mUnk_1e6 = 4;
+        case EFFECT_STATE_END:
+            if (mEndDuration == EFFECT_DURATION_UNTIL_ANIM_END) {
+                isEndAnimDone = mAnimPlayer.mCommandPos == 0;
+                if (isEndAnimDone != FALSE) {
+                    mStateFrames = 0;
+                    mEffectState = EFFECT_STATE_DONE;
                 }
             } else {
-                mUnk_1e0 = mUnk_1e0 + a1;
-                if (v2 >= mUnk_1dc) {
-                    mUnk_1e0 = 0;
-                    mUnk_1e6 = 4;
+                mStateFrames = mStateFrames + elapsedFrames;
+                if (oldFrames >= mEndDuration) {
+                    mStateFrames = 0;
+                    mEffectState = EFFECT_STATE_DONE;
                 }
             }
             break;
     }
-    v11 = mUnk_1e6;
-    if (v1 != v11) {
-        mUnk_1e7 = v11;
+    newState = mEffectState;
+    if (oldState != newState) {
+        mEnteredState = newState;
     }
-    if ((u32) ((mUnk_1e6 + 0xff) & 0xff) <= 2) {
-        CActor::func_v2(a1);
-        mUnk_218 = GetPosition()->mX;
-        v12 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-        mUnk_21c = GetPosition()->mY - v12;
+    if ((u32) ((mEffectState + 0xff) & 0xff) <= 2) {
+        CActor::func_v2(elapsedFrames);
+        mHitX = GetPosition()->mX;
+        height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
+        mHitY = GetPosition()->mY - height;
     }
-    func_02050f2c();
-    func_v25(a1);
-    func_0205167c(a1);
-    if (mUnk_242 == 7) {
+    UpdateFade();
+    UpdateMotion(elapsedFrames);
+    UpdateScaleAnim(elapsedFrames);
+    if (mMotionKind == EFFECT_MOTION_RAY) {
         return;
     }
-    v13 = mUnk_1f4;
-    v14 = mUnk_1f8;
-    v15 = FX_Mul(v13, v14);
-    mDrawImp.mScaleX = v15;
-    mDrawImp.mScaleY = v15;
+    fadeScale = mFadeScale;
+    animScale = mAnimScale;
+    scale = FX_Mul(fadeScale, animScale);
+    mDrawImp.mScaleX = scale;
+    mDrawImp.mScaleY = scale;
 }
 
-s32 CActorEffect::func_02050f2c() {
-    s32 v3;
-    s32 v4;
+s32 CActorEffect::UpdateFade() {
+    s32 frames;
+    s32 length;
     s32 v7;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v14;
-    s32 v15;
+    s32 remaining;
+    s32 endLength;
+    s32 fadeScale;
+    s32 framesRemaining;
+    s32 alpha;
 
-    if (mUnk_1e6 == 1) {
-        if (mUnk_1e4 == 1) {
-            if (mUnk_1e0 >= mUnk_1d4) {
-                mUnk_1f4 = 0x1000;
+    if (mEffectState == EFFECT_STATE_START) {
+        if (mStartFadeKind == EFFECT_FADE_BY_SCALE) {
+            if (mStateFrames >= mStartDuration) {
+                mFadeScale = 0x1000;
             } else {
-                v3 = mUnk_1e0 << 0xc;
-                v4 = mUnk_1d4 << 0xc;
-                mUnk_1f4 = (((s64) v3 << 0xc) / v4);
+                frames = mStateFrames << 0xc;
+                length = mStartDuration << 0xc;
+                mFadeScale = (((s64) frames << 0xc) / length);
             }
         } else {
-            if (mUnk_1e0 >= mUnk_1d4) {
+            if (mStateFrames >= mStartDuration) {
                 mAlpha = 0x1f;
             } else {
-                mAlpha = ((mUnk_1e0 << 5) - mUnk_1e0) / mUnk_1d4;
+                mAlpha = ((mStateFrames << 5) - mStateFrames) / mStartDuration;
             }
         }
     }
-    v7 = mUnk_1e6;
-    if (v7 != 3 || (v7 = (s32) mUnk_260[2]) != 0) {
+    v7 = mEffectState;
+    if (v7 != EFFECT_STATE_END || (v7 = (s32) mStateData[2]) != 0) {
         return v7;
     }
-    if (mUnk_1e5 == 1) {
-        if (mUnk_1e0 >= mUnk_1dc) {
-            mUnk_1f4 = 0x1000;
+    if (mEndFadeKind == EFFECT_FADE_BY_SCALE) {
+        if (mStateFrames >= mEndDuration) {
+            mFadeScale = 0x1000;
             return 0x1000;
         }
-        v10 = mUnk_1dc - mUnk_1e0 << 0xc;
-        v11 = mUnk_1dc << 0xc;
-        v12 = (((s64) v10 << 0xc) / v11);
-        mUnk_1f4 = v12;
-        return v12;
+        remaining = mEndDuration - mStateFrames << 0xc;
+        endLength = mEndDuration << 0xc;
+        fadeScale = (((s64) remaining << 0xc) / endLength);
+        mFadeScale = fadeScale;
+        return fadeScale;
     }
-    if (mUnk_1e0 >= mUnk_1dc) {
+    if (mStateFrames >= mEndDuration) {
         mAlpha = 0;
         return 0;
     }
-    v14 = mUnk_1dc - mUnk_1e0;
-    v15 = ((v14 << 5) - v14) / mUnk_1dc;
-    mAlpha = v15;
-    return v15;
+    framesRemaining = mEndDuration - mStateFrames;
+    alpha = ((framesRemaining << 5) - framesRemaining) / mEndDuration;
+    mAlpha = alpha;
+    return alpha;
 }
 
 static inline s32 func_0205103c_inline5(u16 a) {
@@ -278,372 +278,372 @@ static inline BOOL func_0205103c_inline2(CActorEffect *a) {
 
 static inline void func_0205103c_inline3(CActorEffect *a, u16 b, s32 c) {
     s32 d = FX_CosIdx(b);
-    a->mUnk_210.mX = a->mUnk_208.mX + FX_Mul(d, c);
+    a->mRayEnd.mX = a->mRayStart.mX + FX_Mul(d, c);
     d = FX_SinIdx(b);
-    a->mUnk_210.mY = a->mUnk_208.mY + FX_Mul(d, c);
+    a->mRayEnd.mY = a->mRayStart.mY + FX_Mul(d, c);
 }
 
 static inline void func_0205103c_inline4(CActorEffect *a, CActorEffect *b, u16 c, s32 d) {
     s32 e = FX_CosIdx(c);
     s32 f = func_0205103c_inline5(c);
-    a->SetPositionXY(b->mUnk_200.mX + FX_Mul(e, d), b->mUnk_200.mY + FX_Mul(f, d));
+    a->SetPositionXY(b->mWaveCenter.mX + FX_Mul(e, d), b->mWaveCenter.mY + FX_Mul(f, d));
 }
 
-void CActorEffect::func_v25(s32 a1) {
-    CActorEffect *a = this;
+void CActorEffect::UpdateMotion(s32 elapsedFrames) {
+    CActorEffect *self = this;
 
-    if (a->mUnk_240 == 0 && a->mUnk_1ec != 0) {
-        func_0205103c_inline(a, a->mUnk_1ec + a->mDrawImp.mAngle);
+    if (self->mIsRotatedToMotion == FALSE && self->mAnglePerCall != 0) {
+        func_0205103c_inline(self, self->mAnglePerCall + self->mDrawImp.mAngle);
     }
-    if (a->mUnk_24c == 1) {
-        if (a->mUnk_1f0 == a->mUnk_248) {
-            a->mUnk_244 = 0;
-            a->mUnk_248 = 0;
-            a->mUnk_24c = 0;
+    if (self->mUseSpeedChange == TRUE) {
+        if (self->mMotionSpeed == self->mSpeedLimit) {
+            self->mSpeedChangePerCall = 0;
+            self->mSpeedLimit = 0;
+            self->mUseSpeedChange = FALSE;
         } else {
-            a->mUnk_1f0 += a->mUnk_244;
-            if (a->mUnk_244 >= 0) {
-                if (a->mUnk_1f0 >= a->mUnk_248) {
-                    a->mUnk_1f0 = a->mUnk_248;
+            self->mMotionSpeed += self->mSpeedChangePerCall;
+            if (self->mSpeedChangePerCall >= 0) {
+                if (self->mMotionSpeed >= self->mSpeedLimit) {
+                    self->mMotionSpeed = self->mSpeedLimit;
                 }
-            } else if (a->mUnk_1f0 <= a->mUnk_248) {
-                a->mUnk_1f0 = a->mUnk_248;
+            } else if (self->mMotionSpeed <= self->mSpeedLimit) {
+                self->mMotionSpeed = self->mSpeedLimit;
             }
         }
     }
-    switch (a->mUnk_242) {
-        case 0:
+    switch (self->mMotionKind) {
+        case EFFECT_MOTION_NONE:
             break;
-        case 1:
-            if (a->mUnk_24c == 1) {
-                a->mMover.StartAngleMove(a->mFacingAngle, a->mUnk_1f0);
+        case EFFECT_MOTION_ANGLE:
+            if (self->mUseSpeedChange == TRUE) {
+                self->mMover.StartAngleMove(self->mFacingAngle, self->mMotionSpeed);
             }
             break;
-        case 4: {
-            struct Unk0205f634 *b = &a->mUnk_224.mUnk_00_7;
-            b->mUnk_04 += b->mUnk_06;
-            a->mMover.StartAngleMove(b->mUnk_04, a->mUnk_1f0);
-            if (a->mUnk_240 != 0) {
-                func_0205103c_inline(a, b->mUnk_04 - 0x4000);
+        case EFFECT_MOTION_CURVE: {
+            struct Unk0205f634 *curve = &self->mMotionParams.mCurve;
+            curve->mUnk_04 += curve->mUnk_06;
+            self->mMover.StartAngleMove(curve->mUnk_04, self->mMotionSpeed);
+            if (self->mIsRotatedToMotion != FALSE) {
+                func_0205103c_inline(self, curve->mUnk_04 - 0x4000);
             }
             break;
         }
-        case 9:
-            if (a->mUnk_1fc != a->mUnk_224.mUnk_00_10.mUnk_0c) {
-                a->mUnk_1fc += a->mUnk_224.mUnk_00_10.mUnk_10;
-                if (a->mUnk_1fc >= a->mUnk_224.mUnk_00_10.mUnk_0c) {
-                    a->mUnk_1fc = a->mUnk_224.mUnk_00_10.mUnk_0c;
+        case EFFECT_MOTION_ORBIT:
+            if (self->mOrbitRadius != self->mMotionParams.mOrbitGrow.mRadiusLimit) {
+                self->mOrbitRadius += self->mMotionParams.mOrbitGrow.mRadiusPerCall;
+                if (self->mOrbitRadius >= self->mMotionParams.mOrbitGrow.mRadiusLimit) {
+                    self->mOrbitRadius = self->mMotionParams.mOrbitGrow.mRadiusLimit;
                 }
-                s32 b = a->mUnk_1fc;
-                s32 c = FX_Mul(b, a->mUnk_224.mUnk_00_10.mUnk_14);
-                a->mMover.mRadiusX = b;
-                a->mMover.mRadiusY = c;
+                s32 radius = self->mOrbitRadius;
+                s32 radiusY = FX_Mul(radius, self->mMotionParams.mOrbitGrow.mRadiusYScale);
+                self->mMover.mRadiusX = radius;
+                self->mMover.mRadiusY = radiusY;
             }
             break;
-        case 10: {
-            struct Unk0205103cF *b = &a->mUnk_224.mUnk_00_11;
-            b->mUnk_04 += b->mUnk_08;
-            s32 c = FX_CosIdx(b->mUnk_0c);
-            a->mUnk_200.mX += FX_Mul(c, a->mUnk_1f0);
-            c = FX_SinIdx(b->mUnk_0c);
-            a->mUnk_200.mY += FX_Mul(c, a->mUnk_1f0);
-            a->mUnk_1ea += b->mUnk_0e;
-            c = func_0205103c_inline5(a->mUnk_1ea);
-            func_0205103c_inline4(this, a, b->mUnk_0c + 0x4000, FX_Mul(c, b->mUnk_04));
+        case EFFECT_MOTION_WAVE: {
+            struct EffectWaveParams *wave = &self->mMotionParams.mWave;
+            wave->mAmplitude += wave->mAmplitudePerCall;
+            s32 trig = FX_CosIdx(wave->mAngle);
+            self->mWaveCenter.mX += FX_Mul(trig, self->mMotionSpeed);
+            trig = FX_SinIdx(wave->mAngle);
+            self->mWaveCenter.mY += FX_Mul(trig, self->mMotionSpeed);
+            self->mMotionAngle += wave->mWaveAnglePerCall;
+            trig = func_0205103c_inline5(self->mMotionAngle);
+            func_0205103c_inline4(this, self, wave->mAngle + 0x4000, FX_Mul(trig, wave->mAmplitude));
             break;
         }
     }
-    if (a->mUnk_1e6 == 2) {
-        switch (a->mUnk_242) {
-            case 0:
+    if (self->mEffectState == EFFECT_STATE_MAIN) {
+        switch (self->mMotionKind) {
+            case EFFECT_MOTION_NONE:
                 break;
-            case 5: {
-                struct Unk0205103cC *b = &a->mUnk_224.mUnk_00_8;
-                if (!func_0205103c_inline2(a)) {
-                    a->mMover.StartAngleMove(b->mUnk_08, 0);
+            case EFFECT_MOTION_JUMP: {
+                struct EffectJumpAngleView *jump = &self->mMotionParams.mJumpAngle;
+                if (!func_0205103c_inline2(self)) {
+                    self->mMover.StartAngleMove(jump->mAngle, 0);
                 }
                 break;
             }
-            case 6:
-            case 8:
-                a = this;
+            case EFFECT_MOTION_FALL:
+            case EFFECT_MOTION_DROP:
+                self = this;
                 break;
-            case 7: {
-                struct Unk0205103cD *b = &a->mUnk_224.mUnk_00_9;
-                if (a->mDrawImp.mScaleX < b->mUnk_10) {
-                    a->mUnk_1ea += b->mUnk_16;
-                    SetFacingAngle(a->mUnk_1ea);
-                    func_0205103c_inline(a, a->mUnk_1ea);
-                    s32 c = b->mUnk_0c + a->mDrawImp.mScaleX;
-                    if (c >= b->mUnk_10) {
-                        c = b->mUnk_10;
+            case EFFECT_MOTION_RAY: {
+                struct EffectRayParams *ray = &self->mMotionParams.mRay;
+                if (self->mDrawImp.mScaleX < ray->mScaleLimit) {
+                    self->mMotionAngle += ray->mAnglePerCall;
+                    SetFacingAngle(self->mMotionAngle);
+                    func_0205103c_inline(self, self->mMotionAngle);
+                    s32 scaleX = ray->mScalePerCall + self->mDrawImp.mScaleX;
+                    if (scaleX >= ray->mScaleLimit) {
+                        scaleX = ray->mScaleLimit;
                     }
-                    a->mDrawImp.mScaleX = c;
-                    a->mDrawImp.mScaleY = 0x1000;
-                    func_0205103c_inline3(a, a->mUnk_1ea, c << 7);
-                } else if (b->mUnk_16 != 0) {
-                    a->mUnk_1ea += b->mUnk_16;
-                    SetFacingAngle(a->mUnk_1ea);
-                    func_0205103c_inline(a, a->mUnk_1ea);
-                    func_0205103c_inline3(a, a->mUnk_1ea, b->mUnk_10 << 7);
+                    self->mDrawImp.mScaleX = scaleX;
+                    self->mDrawImp.mScaleY = 0x1000;
+                    func_0205103c_inline3(self, self->mMotionAngle, scaleX << 7);
+                } else if (ray->mAnglePerCall != 0) {
+                    self->mMotionAngle += ray->mAnglePerCall;
+                    SetFacingAngle(self->mMotionAngle);
+                    func_0205103c_inline(self, self->mMotionAngle);
+                    func_0205103c_inline3(self, self->mMotionAngle, ray->mScaleLimit << 7);
                 }
                 break;
             }
         }
     }
-    if (a->mUnk_1e6 == 3) {
-        switch (a->mUnk_242) {
-            case 7: {
-                struct Unk0205103cD *b = &a->mUnk_224.mUnk_00_9;
-                a->mMover.StartAngleMove(b->mUnk_14, b->mUnk_08);
-                a->mUnk_208 = *GetPosition();
-                func_0205103c_inline3(a, a->mFacingAngle, a->mDrawImp.mScaleX << 7);
+    if (self->mEffectState == EFFECT_STATE_END) {
+        switch (self->mMotionKind) {
+            case EFFECT_MOTION_RAY: {
+                struct EffectRayParams *endRay = &self->mMotionParams.mRay;
+                self->mMover.StartAngleMove(endRay->mAngle, endRay->mSpeed);
+                self->mRayStart = *GetPosition();
+                func_0205103c_inline3(self, self->mFacingAngle, self->mDrawImp.mScaleX << 7);
                 break;
             }
         }
     }
 }
 
-void CActorEffect::func_0205167c(s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+void CActorEffect::UpdateScaleAnim(s32 elapsedFrames) {
+    s32 kind;
+    s32 scale;
+    s32 grown;
+    s32 upper;
+    s32 shrunk;
+    s32 lower;
+    s32 change;
+    s32 raised;
+    s32 raisedLimit;
+    s32 lowered;
+    s32 loweredLimit;
 
-    v1 = mUnk_25c;
-    switch (v1) {
-        case 1:
-            v2 = mUnk_1f8;
-            if (mUnk_1e9 == 0) {
-                v4 = v2 + mUnk_250.mUnk_00[2];
-                mUnk_1f8 = v4;
-                v5 = mUnk_250.mUnk_00[1];
-                if (v4 < v5) {
+    kind = mScaleAnimKind;
+    switch (kind) {
+        case EFFECT_SCALE_ANIM_PING_PONG:
+            scale = mAnimScale;
+            if (mIsScaleShrinking == FALSE) {
+                grown = scale + mScaleAnimValues.mUnk_00[2];
+                mAnimScale = grown;
+                upper = mScaleAnimValues.mUnk_00[1];
+                if (grown < upper) {
                     return;
                 }
-                mUnk_1f8 = v5;
-                mUnk_1e9 = 1;
+                mAnimScale = upper;
+                mIsScaleShrinking = TRUE;
                 return;
             }
-            v6 = v2 - mUnk_250.mUnk_00[2];
-            mUnk_1f8 = v6;
-            v7 = mUnk_250.mUnk_00[0];
-            if (v6 > v7) {
+            shrunk = scale - mScaleAnimValues.mUnk_00[2];
+            mAnimScale = shrunk;
+            lower = mScaleAnimValues.mUnk_00[0];
+            if (shrunk > lower) {
                 return;
             }
-            mUnk_1f8 = v7;
-            mUnk_1e9 = 0;
+            mAnimScale = lower;
+            mIsScaleShrinking = FALSE;
             break;
-        case 2:
-            v8 = mUnk_250.mUnk_00[2];
-            if (v8 > 0) {
-                v9 = mUnk_1f8 + v8;
-                mUnk_1f8 = v9;
-                v10 = mUnk_250.mUnk_00[1];
-                if (v9 < v10) {
+        case EFFECT_SCALE_ANIM_ONCE:
+            change = mScaleAnimValues.mUnk_00[2];
+            if (change > 0) {
+                raised = mAnimScale + change;
+                mAnimScale = raised;
+                raisedLimit = mScaleAnimValues.mUnk_00[1];
+                if (raised < raisedLimit) {
                     return;
                 }
-                mUnk_1f8 = v10;
-                mUnk_25c = 0;
+                mAnimScale = raisedLimit;
+                mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
                 return;
             }
-            if (v8 < 0) {
-                v11 = mUnk_1f8 + v8;
-                mUnk_1f8 = v11;
-                v12 = mUnk_250.mUnk_00[1];
-                if (v11 > v12) {
+            if (change < 0) {
+                lowered = mAnimScale + change;
+                mAnimScale = lowered;
+                loweredLimit = mScaleAnimValues.mUnk_00[1];
+                if (lowered > loweredLimit) {
                     return;
                 }
-                mUnk_1f8 = v12;
-                mUnk_25c = 0;
+                mAnimScale = loweredLimit;
+                mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
                 return;
             }
-            mUnk_1f8 = mUnk_250.mUnk_00[1];
-            mUnk_25c = 0;
+            mAnimScale = mScaleAnimValues.mUnk_00[1];
+            mScaleAnimKind = EFFECT_SCALE_ANIM_NONE;
             break;
     }
 }
 
 void CActorEffect::func_v3() {
-    if ((u32) ((mUnk_1e6 + 0xff) & 0xff) > 2) {
+    if ((u32) ((mEffectState + 0xff) & 0xff) > 2) {
         return;
     }
     CActor::func_v3();
 }
 
-s32 CActorEffect::func_02051784(s32 a1, struct ActorData *a2) {
-    mUnk_260[a1] = a2;
+BOOL CActorEffect::SetStateData(s32 stateIndex, struct ActorData *data) {
+    mStateData[stateIndex] = data;
     return 1;
 }
 
-void CActorEffect::func_02051794(void *a1) {
-    MIi_CpuCopyFast(a1, &mUnk_224, 0x20);
+void CActorEffect::SetMotionParams(void *params) {
+    MIi_CpuCopyFast(params, &mMotionParams, 0x20);
 }
 
-void CActorEffect::func_020517b0(void *a1) {
-    MIi_CpuCopyFast(a1, &mUnk_244, 0xc);
+void CActorEffect::SetSpeedChangeParams(void *params) {
+    MIi_CpuCopyFast(params, &mSpeedChangePerCall, 0xc);
 }
 
-void CActorEffect::func_020517cc(void *a1) {
-    MIi_CpuCopyFast(a1, &mUnk_250, 0x10);
+void CActorEffect::SetScaleAnimParams(void *params) {
+    MIi_CpuCopyFast(params, &mScaleAnimValues, 0x10);
 }
 
-void func_020517e8(CActorEffect *a0, s32 a1) {
-    a0->SetFacingAngle(a1);
-    if (a0->mUnk_240 != 0 && a0->mAnimPlayer.mDirectionKind == 0) {
-        a0->func_02053858_inline2(a1 - 0x4000);
+void SetEffectFacingAngle(CActorEffect *effect, s32 angle) {
+    effect->SetFacingAngle(angle);
+    if (effect->mIsRotatedToMotion != FALSE && effect->mAnimPlayer.mDirectionKind == 0) {
+        effect->func_02053858_inline2(angle - 0x4000);
         return;
     }
-    a0->func_02053858_inline2(0);
+    effect->func_02053858_inline2(0);
 }
 
-s32 CActorEffect::func_v22(s32 a1, s32 a2, s32 a3) {
-    if (a1) {
-        mUnk_1e6 = 1;
-    } else if (a2) {
-        mUnk_1e6 = 2;
-    } else if (a3) {
-        mUnk_1e6 = 3;
+s32 CActorEffect::StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration) {
+    if (startDuration) {
+        mEffectState = EFFECT_STATE_START;
+    } else if (mainDuration) {
+        mEffectState = EFFECT_STATE_MAIN;
+    } else if (endDuration) {
+        mEffectState = EFFECT_STATE_END;
     } else {
-        mUnk_1e6 = 4;
+        mEffectState = EFFECT_STATE_DONE;
     }
-    mUnk_1e0 = 0;
-    mUnk_1d4 = a1;
-    mUnk_1d8 = a2;
-    mUnk_1dc = a3;
-    mUnk_1f4 = 0x1000;
+    mStateFrames = 0;
+    mStartDuration = startDuration;
+    mMainDuration = mainDuration;
+    mEndDuration = endDuration;
+    mFadeScale = 0x1000;
     mAlpha = 0x1f;
-    if (a1) {
-        if (mUnk_1e4 == 1) {
-            mUnk_1f4 = 0;
+    if (startDuration) {
+        if (mStartFadeKind == EFFECT_FADE_BY_SCALE) {
+            mFadeScale = 0;
         } else {
             mAlpha = 0;
         }
     }
-    SetData(0, 0);
-    func_v26();
-    func_02051c24();
-    func_0205209c();
-    if (mUnk_242 != 7) {
-        mDrawImp.mScaleY = mDrawImp.mScaleX = FX_Mul(mUnk_1f4, mUnk_1f8);
+    SetData(NULL, NULL);
+    SetupStateAnim();
+    StartMotion();
+    StartScaleAnim();
+    if (mMotionKind != EFFECT_MOTION_RAY) {
+        mDrawImp.mScaleY = mDrawImp.mScaleX = FX_Mul(mFadeScale, mAnimScale);
     }
-    if (mUnk_1e6 == 4) {
+    if (mEffectState == EFFECT_STATE_DONE) {
         return 0;
     }
     Enable();
     return 1;
 }
 
-s32 CActorEffect::func_v23(s32 a1) {
-    s32 v1;
+s32 CActorEffect::StopEffect(s32 endDuration) {
+    s32 state;
 
-    v1 = a1 != 0 ? 3 : 4;
-    mUnk_1e6 = v1;
-    if (mUnk_242 == 3) {
+    state = endDuration != 0 ? EFFECT_STATE_END : EFFECT_STATE_DONE;
+    mEffectState = state;
+    if (mMotionKind == 3) {
         mMover.StartMoveByFrames_inline();
     }
-    if (mUnk_242 == 7) {
-        mUnk_1f4 = 0x1000;
+    if (mMotionKind == EFFECT_MOTION_RAY) {
+        mFadeScale = 0x1000;
     }
     mAlpha = 0x1f;
-    func_v26();
-    mUnk_1e0 = 0;
-    mUnk_1dc = a1;
+    SetupStateAnim();
+    mStateFrames = 0;
+    mEndDuration = endDuration;
     return 1;
 }
 
-void CActorEffect::func_02051a1c() {
-    mUnk_1e0 = 0;
-    if (mUnk_1d8 != 0) {
-        mUnk_1e6 = 2;
-        func_v26();
+void CActorEffect::FinishStartState() {
+    mStateFrames = 0;
+    if (mMainDuration != 0) {
+        mEffectState = EFFECT_STATE_MAIN;
+        SetupStateAnim();
         return;
     }
-    func_v23(mUnk_1dc);
+    StopEffect(mEndDuration);
 }
 
-void CActorEffect::func_v26() {
-    switch (mUnk_1e6) {
-        case 1:
-            if (mUnk_260[0]) {
-                SetData(mUnk_260[0], 0);
-                func_v5(1, 1);
-            } else if (mUnk_260[1]) {
-                SetData(mUnk_260[1], 0);
-                func_v5(1, 1);
+void CActorEffect::SetupStateAnim() {
+    switch (mEffectState) {
+        case EFFECT_STATE_START:
+            if (mStateData[0]) {
+                SetData(mStateData[0], NULL);
+                func_v5(1, TRUE);
+            } else if (mStateData[1]) {
+                SetData(mStateData[1], NULL);
+                func_v5(1, TRUE);
             }
             break;
-        case 2:
-            if (mData != mUnk_260[1] && mUnk_260[1]) {
-                SetData(mUnk_260[1], 0);
-                func_v5(1, 1);
+        case EFFECT_STATE_MAIN:
+            if (mData != mStateData[1] && mStateData[1]) {
+                SetData(mStateData[1], NULL);
+                func_v5(1, TRUE);
             }
             break;
-        case 3:
-            if (mUnk_260[2]) {
-                SetData(mUnk_260[2], 0);
-                func_v5(1, 0);
-            } else if (mData != mUnk_260[1] && mUnk_260[1]) {
-                SetData(mUnk_260[1], 0);
-                func_v5(1, 1);
+        case EFFECT_STATE_END:
+            if (mStateData[2]) {
+                SetData(mStateData[2], NULL);
+                func_v5(1, FALSE);
+            } else if (mData != mStateData[1] && mStateData[1]) {
+                SetData(mStateData[1], NULL);
+                func_v5(1, TRUE);
             }
             break;
     }
 }
 
-void CActorEffect::func_v27() {
-    s32 v1;
-    ActorData *v2;
-    ActorData *v3;
-    ActorData *v4;
-    ActorData *v5;
-    ActorData *v6;
+void CActorEffect::ApplyStateData() {
+    s32 state;
+    ActorData *startData;
+    ActorData *startMainData;
+    ActorData *mainData;
+    ActorData *endData;
+    ActorData *endMainData;
 
-    v1 = mUnk_1e6;
-    switch (v1) {
-        case 1:
-            v2 = mUnk_260[0];
-            if (v2 != 0) {
-                SetData(v2, 0);
+    state = mEffectState;
+    switch (state) {
+        case EFFECT_STATE_START:
+            startData = mStateData[0];
+            if (startData != NULL) {
+                SetData(startData, NULL);
                 return;
             }
-            v3 = mUnk_260[1];
-            if (v3 == 0) {
+            startMainData = mStateData[1];
+            if (startMainData == NULL) {
                 return;
             }
-            SetData(v3, 0);
+            SetData(startMainData, NULL);
             break;
-        case 2:
-            v4 = mUnk_260[1];
-            if (v4 == 0) {
+        case EFFECT_STATE_MAIN:
+            mainData = mStateData[1];
+            if (mainData == NULL) {
                 return;
             }
-            SetData(v4, 0);
+            SetData(mainData, NULL);
             break;
-        case 3:
-            v5 = mUnk_260[2];
-            if (v5 != 0) {
-                SetData(v5, 0);
+        case EFFECT_STATE_END:
+            endData = mStateData[2];
+            if (endData != NULL) {
+                SetData(endData, NULL);
                 return;
             }
-            v6 = mUnk_260[1];
-            if (v6 == 0) {
+            endMainData = mStateData[1];
+            if (endMainData == NULL) {
                 return;
             }
-            SetData(v6, 0);
+            SetData(endMainData, NULL);
             break;
     }
 }
 
-static inline void func_02051c24_inline(CActorEffect *a0, const u16 &a1) {
-    if (a0->mUnk_240 != 0) {
+static inline void StartMotion_inline(CActorEffect *a0, const u16 &a1) {
+    if (a0->mIsRotatedToMotion != FALSE) {
         a0->mDrawImp.mAngle = a1 - 0x4000;
         a0->mDrawImp.mSin = FX_SinIdx(a0->mDrawImp.mAngle);
         a0->mDrawImp.mCos = FX_CosIdx(a0->mDrawImp.mAngle);
@@ -652,109 +652,110 @@ static inline void func_02051c24_inline(CActorEffect *a0, const u16 &a1) {
     }
 }
 
-void CActorEffect::func_02051c24() {
-    Vec2 b24;
-    Vec2 b16;
-    Vec2 b8;
+void CActorEffect::StartMotion() {
+    Vec2 goal;
+    Vec2 center;
+    Vec2 dropGoal;
 
-    mUnk_1f0 = 0;
-    switch (mUnk_242) {
-        case 1: {
-            UnkStruct_020507c0B *v1 = &mUnk_224.mUnk_00_1;
-            mMover.StartAngleMove(v1->mUnk_04, v1->mUnk_00);
-            func_02051c24_inline(this, v1->mUnk_04);
-            mUnk_1f0 = v1->mUnk_00;
+    mMotionSpeed = 0;
+    switch (mMotionKind) {
+        case EFFECT_MOTION_ANGLE: {
+            EffectAngleParams *angleParams = &mMotionParams.mAngle;
+            mMover.StartAngleMove(angleParams->mAngle, angleParams->mSpeed);
+            StartMotion_inline(this, angleParams->mAngle);
+            mMotionSpeed = angleParams->mSpeed;
             break;
         }
-        case 2: {
-            UnkStruct_020507c0C *v1 = &mUnk_224.mUnk_00_2;
-            s32 v2 = v1->mUnk_04.mX;
-            s32 v3 = v1->mUnk_04.mY;
-            b24.mX = v2;
-            b24.mY = v3;
-            StartMoveBySpeed(&b24, v1->mUnk_00);
-            func_02051c24_inline(this, v1->mUnk_0c);
-            mUnk_1f0 = v1->mUnk_00;
+        case EFFECT_MOTION_GOAL: {
+            EffectGoalParams *goalParams = &mMotionParams.mGoal;
+            s32 goalX = goalParams->mGoal.mX;
+            s32 goalY = goalParams->mGoal.mY;
+            goal.mX = goalX;
+            goal.mY = goalY;
+            StartMoveBySpeed(&goal, goalParams->mSpeed);
+            StartMotion_inline(this, goalParams->mAngle);
+            mMotionSpeed = goalParams->mSpeed;
             break;
         }
-        case 4: {
-            UnkStruct_020507c0B *v1 = &mUnk_224.mUnk_00_1;
-            mMover.StartAngleMove(v1->mUnk_04, v1->mUnk_00);
-            func_02051c24_inline(this, v1->mUnk_04);
-            mUnk_1f0 = v1->mUnk_00;
+        case EFFECT_MOTION_CURVE: {
+            EffectAngleParams *curveParams = &mMotionParams.mAngle;
+            mMover.StartAngleMove(curveParams->mAngle, curveParams->mSpeed);
+            StartMotion_inline(this, curveParams->mAngle);
+            mMotionSpeed = curveParams->mSpeed;
             break;
         }
-        case 5: {
-            UnkStruct_020507c0D *v1 = &mUnk_224.mUnk_00_3;
-            mMover.StartAngleMove(v1->mUnk_08, v1->mUnk_00);
-            mHeightMotion.StartJump(v1->mUnk_04, v1->mUnk_0a, 0);
-            func_02051c24_inline(this, v1->mUnk_08);
-            mUnk_1f0 = v1->mUnk_00;
+        case EFFECT_MOTION_JUMP: {
+            EffectJumpParams *jumpParams = &mMotionParams.mJump;
+            mMover.StartAngleMove(jumpParams->mAngle, jumpParams->mSpeed);
+            mHeightMotion.StartJump(jumpParams->mHeight, jumpParams->mFrameCount, 0);
+            StartMotion_inline(this, jumpParams->mAngle);
+            mMotionSpeed = jumpParams->mSpeed;
             break;
         }
-        case 6: {
-            UnkStruct_020507c0B *v1 = &mUnk_224.mUnk_00_1;
-            s32 v2 = v1->mUnk_00;
-            s32 v3 = (v1->mUnk_04 + 1) * v1->mUnk_04 / 2;
-            mHeightMotion.StartAccelerated(v2, 0, 0, ((s64) v2 << 12) / (v3 << 12));
+        case EFFECT_MOTION_FALL: {
+            EffectAngleParams *fallParams = &mMotionParams.mAngle;
+            s32 fallHeight = fallParams->mSpeed;
+            s32 fallSum = (fallParams->mAngle + 1) * fallParams->mAngle / 2;
+            mHeightMotion.StartAccelerated(fallHeight, 0, 0, ((s64) fallHeight << 12) / (fallSum << 12));
             break;
         }
-        case 8: {
-            UnkStruct_020507c0E *v1 = &mUnk_224.mUnk_00_4;
-            SetPositionXY(v1->mUnk_00 - v1->mUnk_08, v1->mUnk_04);
-            u16 v2 = v1->mUnk_10;
-            s32 v3 = v1->mUnk_04;
-            b8.mX = v1->mUnk_00;
-            b8.mY = v3;
-            mMover.StartMoveByFrames(&b8, v2);
-            mHeightMotion.StartFall(v1->mUnk_0c, v1->mUnk_10);
+        case EFFECT_MOTION_DROP: {
+            EffectDropParams *dropParams = &mMotionParams.mDrop;
+            SetPositionXY(dropParams->mX - dropParams->mOffsetX, dropParams->mY);
+            u16 dropFrames = dropParams->mFrameCount;
+            s32 dropY = dropParams->mY;
+            dropGoal.mX = dropParams->mX;
+            dropGoal.mY = dropY;
+            mMover.StartMoveByFrames(&dropGoal, dropFrames);
+            mHeightMotion.StartFall(dropParams->mHeight, dropParams->mFrameCount);
             break;
         }
-        case 7:
-            mUnk_1ea = mUnk_224.mUnk_00_5.mUnk_14;
+        case EFFECT_MOTION_RAY:
+            mMotionAngle = mMotionParams.mRayStart.mAngle;
             mDrawImp.mScaleX = 0;
             mDrawImp.mScaleY = 0x1000;
-            SetFacingAngle(mUnk_1ea);
-            mDrawImp.ClearAfterimages_inline(mUnk_1ea);
-            mUnk_208 = *GetPosition();
-            mUnk_210 = *GetPosition();
+            SetFacingAngle(mMotionAngle);
+            mDrawImp.ClearAfterimages_inline(mMotionAngle);
+            mRayStart = *GetPosition();
+            mRayEnd = *GetPosition();
             break;
-        case 9: {
-            UnkStruct_020507c0G *v1 = &mUnk_224.mUnk_00_6;
-            mUnk_1fc = v1->mUnk_08;
-            s32 v2 = v1->mUnk_04;
-            b16.mX = v1->mUnk_00;
-            b16.mY = v2;
-            mMover.StartEllipseMove(&b16, mUnk_1fc, FX_Mul(mUnk_1fc, v1->mUnk_14), v1->mUnk_18, v1->mUnk_1a);
+        case EFFECT_MOTION_ORBIT: {
+            EffectOrbitParams *orbitParams = &mMotionParams.mOrbit;
+            mOrbitRadius = orbitParams->mRadius;
+            s32 centerY = orbitParams->mY;
+            center.mX = orbitParams->mX;
+            center.mY = centerY;
+            mMover.StartEllipseMove(&center, mOrbitRadius, FX_Mul(mOrbitRadius, orbitParams->mRadiusYScale),
+                                    orbitParams->mAngle, orbitParams->mAnglePerCall);
             break;
         }
-        case 10:
-            mUnk_200.mX = GetPosition()->mX;
-            mUnk_200.mY = GetPosition()->mY;
-            mUnk_1f0 = mUnk_224.mUnk_00;
+        case EFFECT_MOTION_WAVE:
+            mWaveCenter.mX = GetPosition()->mX;
+            mWaveCenter.mY = GetPosition()->mY;
+            mMotionSpeed = mMotionParams.mSpeed;
             break;
     }
 }
 
-void CActorEffect::func_0205209c() {
-    s32 v1;
+void CActorEffect::StartScaleAnim() {
+    s32 kind;
 
-    mUnk_1f8 = 0x1000;
-    v1 = mUnk_25c;
-    if (v1 != 1) {
-        if (v1 == 2) {
-            mUnk_1f8 = mUnk_250.mUnk_00[0];
+    mAnimScale = 0x1000;
+    kind = mScaleAnimKind;
+    if (kind != EFFECT_SCALE_ANIM_PING_PONG) {
+        if (kind == EFFECT_SCALE_ANIM_ONCE) {
+            mAnimScale = mScaleAnimValues.mUnk_00[0];
         }
         return;
     }
-    mUnk_1f8 = mUnk_250.mUnk_00[0];
-    mUnk_1e9 = 0;
+    mAnimScale = mScaleAnimValues.mUnk_00[0];
+    mIsScaleShrinking = FALSE;
 }
 
-void CActorEffect::func_v24() {
-    s32 v1;
+void CActorEffect::RefreshHitCircle() {
+    s32 height;
 
-    mUnk_218 = GetPosition()->mX;
-    v1 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-    mUnk_21c = GetPosition()->mY - v1;
+    mHitX = GetPosition()->mX;
+    height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
+    mHitY = GetPosition()->mY - height;
 }

@@ -5,18 +5,18 @@
 #include "types.h"
 #include "main/code_02000b98.h"
 
-struct Unk02023f64 {
-    Unk02023f64() {}
-    Unk02023f64(const Unk02023f64 &a) {
-        Unk02023f64 *p = this;
-        s32 x = a.mUnk_00;
-        s32 y = a.mUnk_04;
-        p->mUnk_00 = x;
-        p->mUnk_04 = y;
+struct EnvEffectPoint {
+    EnvEffectPoint() {}
+    EnvEffectPoint(const EnvEffectPoint &a) {
+        EnvEffectPoint *p = this;
+        s32 x = a.mX;
+        s32 y = a.mY;
+        p->mX = x;
+        p->mY = y;
     }
 
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
 };
 
 struct Random32BitState {

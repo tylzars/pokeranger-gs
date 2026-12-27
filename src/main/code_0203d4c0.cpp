@@ -56,10 +56,10 @@ void CEnvEffectEmitterMap::SetupFromMapParams(EnvEffectParams *params, struct Un
     record = &mOwnEmitterRecord;
     mParamRecords[0] = files->mUnk_10;
     mAnimRecords[0] = files->mUnk_14;
-    mUnk_60 = params->mPosition.mUnk_00;
-    mUnk_64 = params->mPosition.mUnk_04;
-    mEndPosition.mX = params->mEndPosition.mUnk_00;
-    mEndPosition.mY = params->mEndPosition.mUnk_04;
+    mUnk_60 = params->mPosition.mX;
+    mUnk_64 = params->mPosition.mY;
+    mEndPosition.mX = params->mEndPosition.mX;
+    mEndPosition.mY = params->mEndPosition.mY;
     mRecordCount = 1;
     mTimer = params->mDuration;
     mScaleX = params->mScaleX;
@@ -160,8 +160,8 @@ void CEnvEffectEmitterMap::UpdateFrame() {
                 if (halfSpreadY) {
                     offsetY = (MATH_Rand16_i(&gRandContext, record->mSpreadY) - halfSpreadY) << 12;
                 }
-                params.mPosition.mUnk_00 = mPositionX + offsetX;
-                params.mPosition.mUnk_04 = mPositionY + offsetY;
+                params.mPosition.mX = mPositionX + offsetX;
+                params.mPosition.mY = mPositionY + offsetY;
                 if (mEndPosition.mX == 0xffff) {
                     params.mDuration = record->mDuration;
                 } else {

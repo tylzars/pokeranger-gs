@@ -614,7 +614,7 @@ void CFieldUpperNormal::func_ov002_02107f5c() {
     for (i = 0; i < count; i++) {
         v12 = (CFieldActor *) v5->GetActor(i);
         if (v12 != 0 && v12->mEnabled != 0) {
-            v13 = v12->mUnk_1d8.mUnk_3b4;
+            v13 = v12->mUnk_1d8.mKind;
             switch (v13) {
                 case 7:
                     v14 = 1;

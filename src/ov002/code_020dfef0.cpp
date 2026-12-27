@@ -47,8 +47,8 @@ void CFieldRidePokemonState::func_v0(CFieldContext *param_1) {
     }
     mUnk_68 = 0;
     param_1->mUnk_1f64 = 0xbacf;
-    v3 = data_020bd2ac.func_0204efd4();
-    v5 = data_020bd2ac.func_0204eff4();
+    v3 = gSignSceneData.GetSignIndex();
+    v5 = gSignSceneData.GetSignScore();
     mUnk_6a = -1;
     mUnk_6e = 0;
     switch (v3) {

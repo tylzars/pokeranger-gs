@@ -359,12 +359,12 @@ void CEnvEffectEmitPrim::SetParams(EnvEffectParams *params) {
         mIsRotated = TRUE;
         mRotationZ = params->mAngle;
     }
-    x = params->mPosition.mUnk_00;
+    x = params->mPosition.mX;
     if (x != 0xffff) {
         mPositionX = x;
         mX = x >> 0xc;
     }
-    y = params->mPosition.mUnk_04;
+    y = params->mPosition.mY;
     if (y != 0xffff) {
         mPositionY = y;
         mY = y >> 0xc;

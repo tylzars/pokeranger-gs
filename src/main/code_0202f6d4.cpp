@@ -423,12 +423,12 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
     mVelocityX = FX_Mul(value, cosine);
     mVelocityY = FX_Mul(value, sine);
     CEnvEffectBase::SetVisible(TRUE, -1);
-    if (params->mEndPosition.mUnk_00 != 0xffff) {
+    if (params->mEndPosition.mX != 0xffff) {
         travelTime = params->mTravelFrames << 12;
-        mVelocityX = ((s64) (params->mEndPosition.mUnk_00 - mPositionX) << 12) / travelTime;
-        mEndX = params->mEndPosition.mUnk_00;
-        mVelocityY = ((s64) (params->mEndPosition.mUnk_04 - mPositionY) << 12) / travelTime;
-        mEndY = params->mEndPosition.mUnk_04;
+        mVelocityX = ((s64) (params->mEndPosition.mX - mPositionX) << 12) / travelTime;
+        mEndX = params->mEndPosition.mX;
+        mVelocityY = ((s64) (params->mEndPosition.mY - mPositionY) << 12) / travelTime;
+        mEndY = params->mEndPosition.mY;
         mHasEndPosition = TRUE;
     }
     if (params->mDuration != 0xffff) {
@@ -489,11 +489,11 @@ void CEnvEfParamPrim::SetupFromParams(EnvEffectParams *params) {
     }
     switch (mFollowsActor) {
         case 1:
-            if (params->mPosition.mUnk_00 != 0xffff) {
-                mActorOffsetX = params->mPosition.mUnk_00;
+            if (params->mPosition.mX != 0xffff) {
+                mActorOffsetX = params->mPosition.mX;
             }
-            if (params->mPosition.mUnk_04 != 0xffff) {
-                mActorOffsetY = params->mPosition.mUnk_04;
+            if (params->mPosition.mY != 0xffff) {
+                mActorOffsetY = params->mPosition.mY;
             }
             break;
     }
@@ -533,12 +533,12 @@ void CEnvEfParamPrim::SetParams(EnvEffectParams *params) {
         mIsRotated = TRUE;
         mRotationAngle = params->mAngle;
     }
-    x = params->mPosition.mUnk_00;
+    x = params->mPosition.mX;
     if (x != 0xffff) {
         mPositionX = x;
         mX = x >> 0xc;
     }
-    y = params->mPosition.mUnk_04;
+    y = params->mPosition.mY;
     if (y != 0xffff) {
         mPositionY = y;
         mY = y >> 0xc;

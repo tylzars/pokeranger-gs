@@ -43,737 +43,737 @@
 
 CActorIcon::CActorIcon() {
     for (s32 i = 0; i < 2; i++) {
-        mUnk_04[i].Disable();
+        mIcons[i].Disable();
     }
-    mUnk_3ac = 0;
-    mUnk_3b4 = -1;
-    mUnk_3b0 = 0;
-    mUnk_3b8 = 0;
-    mUnk_3bc = 0;
-    mUnk_3c0 = 0;
-    mUnk_3c4 = 0;
-    mUnk_3c8 = 0;
-    mUnk_3cc = 0;
+    mDataManager = NULL;
+    mKind = -1;
+    mOwner = NULL;
+    mOffsetX = 0;
+    mOffsetY = 0;
+    mOffsetHeight = 0;
+    mX = 0;
+    mY = 0;
+    mHeight = 0;
     mUnk_3d0 = 0;
-    mUnk_3d4 = 0;
+    mShownFrames = 0;
 }
 
 CActorIcon::~CActorIcon() {
-    func_0204f340();
+    Reset();
 }
 
-void CActorIcon::func_0204f230(CActorDataManage *a1, CActor *a2, s32 a3, s32 a4, s32 a5) {
-    CActor *v1;
-    CActor *v2;
-    CActor *v3;
+void CActorIcon::Setup(CActorDataManage *dataManager, CActor *owner, s32 offsetX, s32 offsetY, s32 offsetHeight) {
+    CActor *xActor;
+    CActor *yActor;
+    CActor *heightActor;
 
-    func_0204f340();
-    mUnk_3b0 = a2;
-    mUnk_3ac = a1;
-    mUnk_3b8 = a3;
-    mUnk_3c0 = a5;
-    mUnk_3bc = a4;
-    v1 = mUnk_3b0;
-    mUnk_3c4 = mUnk_3b8 + v1->GetPosition()->mX;
-    v2 = mUnk_3b0;
-    mUnk_3c8 = mUnk_3bc + v2->GetPosition()->mY;
-    v3 = mUnk_3b0;
-    mUnk_3cc = mUnk_3c0 + (v3->mHeightMotion.mBaseHeight + v3->mHeightMotion.mOffset);
+    Reset();
+    mOwner = owner;
+    mDataManager = dataManager;
+    mOffsetX = offsetX;
+    mOffsetHeight = offsetHeight;
+    mOffsetY = offsetY;
+    xActor = mOwner;
+    mX = mOffsetX + xActor->GetPosition()->mX;
+    yActor = mOwner;
+    mY = mOffsetY + yActor->GetPosition()->mY;
+    heightActor = mOwner;
+    mHeight = mOffsetHeight + (heightActor->mHeightMotion.mBaseHeight + heightActor->mHeightMotion.mOffset);
 }
 
-void CActorIcon::func_0204f2c4(s32 a1, s32 a2, s32 a3) {
-    CActor *v1;
-    CActor *v2;
-    CActor *v3;
+void CActorIcon::SetOffset(s32 offsetX, s32 offsetY, s32 offsetHeight) {
+    CActor *xActor;
+    CActor *yActor;
+    CActor *heightActor;
 
-    mUnk_3b8 = a1;
-    mUnk_3c0 = a3;
-    mUnk_3bc = a2;
-    v1 = mUnk_3b0;
-    if (!v1) {
+    mOffsetX = offsetX;
+    mOffsetHeight = offsetHeight;
+    mOffsetY = offsetY;
+    xActor = mOwner;
+    if (!xActor) {
         return;
     }
-    mUnk_3c4 = mUnk_3b8 + v1->GetPosition()->mX;
-    v2 = mUnk_3b0;
-    mUnk_3c8 = mUnk_3bc + v2->GetPosition()->mY;
-    v3 = mUnk_3b0;
-    mUnk_3cc = mUnk_3c0 + (v3->mHeightMotion.mBaseHeight + v3->mHeightMotion.mOffset);
+    mX = mOffsetX + xActor->GetPosition()->mX;
+    yActor = mOwner;
+    mY = mOffsetY + yActor->GetPosition()->mY;
+    heightActor = mOwner;
+    mHeight = mOffsetHeight + (heightActor->mHeightMotion.mBaseHeight + heightActor->mHeightMotion.mOffset);
 }
 
-void CActorIcon::func_0204f340() {
-    s32 v2;
-    CActor *v3;
+void CActorIcon::Reset() {
+    s32 i;
+    CActor *current;
 
-    CActor *v1 = mUnk_04;
-    v2 = 0;
+    CActor *icon = mIcons;
+    i = 0;
     do {
-        v3 = v1;
-        v3->Disable();
-        v2++;
-        v1++;
-    } while (v2 < 2);
-    mUnk_3b4 = -1;
-    mUnk_3b0 = 0;
-    mUnk_3b8 = 0;
-    mUnk_3bc = 0;
-    mUnk_3c0 = 0;
-    mUnk_3c4 = 0;
-    mUnk_3c8 = 0;
-    mUnk_3cc = 0;
+        current = icon;
+        current->Disable();
+        i++;
+        icon++;
+    } while (i < 2);
+    mKind = -1;
+    mOwner = NULL;
+    mOffsetX = 0;
+    mOffsetY = 0;
+    mOffsetHeight = 0;
+    mX = 0;
+    mY = 0;
+    mHeight = 0;
     mUnk_3d0 = 0;
-    mUnk_3d4 = 0;
-    mUnk_3ac = 0;
+    mShownFrames = 0;
+    mDataManager = NULL;
 }
 
-void CActorIcon::func_0204f3a8(s32 a1) {
-    CActor *v1;
-    CActor *v2;
-    CActor *v3;
-    s32 v4;
+void CActorIcon::Show(s32 kind) {
+    CActor *xActor;
+    CActor *yActor;
+    CActor *heightActor;
+    s32 baseHeight;
 
-    mUnk_3b4 = a1;
+    mKind = kind;
     mUnk_3d0 = 0;
-    mUnk_3d4 = 0;
-    v1 = mUnk_3b0;
-    mUnk_3c4 = mUnk_3b8 + v1->GetPosition()->mX;
-    v2 = mUnk_3b0;
-    mUnk_3c8 = mUnk_3bc + v2->GetPosition()->mY;
-    v3 = mUnk_3b0;
-    v4 = v3->mHeightMotion.mBaseHeight;
-    mUnk_3cc = mUnk_3c0 + (v4 + v3->mHeightMotion.mOffset);
-    switch (a1) {
+    mShownFrames = 0;
+    xActor = mOwner;
+    mX = mOffsetX + xActor->GetPosition()->mX;
+    yActor = mOwner;
+    mY = mOffsetY + yActor->GetPosition()->mY;
+    heightActor = mOwner;
+    baseHeight = heightActor->mHeightMotion.mBaseHeight;
+    mHeight = mOffsetHeight + (baseHeight + heightActor->mHeightMotion.mOffset);
+    switch (kind) {
         case 0:
-            func_0204f75c(v4);
+            SetupKind0(baseHeight);
             break;
         case 1:
-            func_0204f87c(v4);
+            SetupKind1(baseHeight);
             break;
         case 2:
-            func_0204f95c(v4);
+            SetupKind2(baseHeight);
             break;
         case 3:
-            func_0204fac0(v4);
+            SetupKind3(baseHeight);
             break;
         case 4:
-            func_0204fca8(v4);
+            SetupKind4(baseHeight);
             break;
         case 5:
-            func_0204fda8(v4);
+            SetupKind5(baseHeight);
             break;
         case 7:
-            func_0204ff58(v4);
+            SetupKind7(baseHeight);
             break;
         case 8:
-            func_02050008(v4);
+            SetupKind8(baseHeight);
             break;
         case 6:
-            func_0204fea8(v4);
+            SetupKind6(baseHeight);
             break;
         default:
-            if (a1 >= 0x64 && a1 < 0xc8) {
-                func_020500b8(v4);
-            } else if (a1 >= 0xc8 && a1 < 0x12c) {
-                func_02050310(v4);
-            } else if (a1 >= 0x12c) {
-                func_02050568(v4);
+            if (kind >= 0x64 && kind < 0xc8) {
+                SetupNumberKind100(baseHeight);
+            } else if (kind >= 0xc8 && kind < 0x12c) {
+                SetupNumberKind200(baseHeight);
+            } else if (kind >= 0x12c) {
+                SetupNumberKind300(baseHeight);
             }
             break;
     }
 }
 
-void CActorIcon::func_0204f508() {
-    s32 v2;
-    CActor *v3;
+void CActorIcon::Hide() {
+    s32 i;
+    CActor *current;
 
-    CActor *v1 = mUnk_04;
-    v2 = 0;
+    CActor *icon = mIcons;
+    i = 0;
     do {
-        v3 = v1;
-        v3->Disable();
-        v2++;
-        v1++;
-    } while (v2 < 2);
-    mUnk_3b4 = -1;
+        current = icon;
+        current->Disable();
+        i++;
+        icon++;
+    } while (i < 2);
+    mKind = -1;
     mUnk_3d0 = 0;
-    mUnk_3d4 = 0;
+    mShownFrames = 0;
 }
 
-void CActorIcon::func_v0(s32 a1) {
-    CActor *v1;
-    CActor *v2;
-    CActor *v3;
-    s32 v4;
-    s32 v6;
-    CActor *v7;
+void CActorIcon::Update(s32 elapsedFrames) {
+    CActor *xActor;
+    CActor *yActor;
+    CActor *heightActor;
+    s32 kind;
+    s32 i;
+    CActor *current;
 
-    if (mUnk_3b4 == -1) {
+    if (mKind == -1) {
         return;
     }
-    v1 = mUnk_3b0;
-    mUnk_3c4 = mUnk_3b8 + v1->GetPosition()->mX;
-    v2 = mUnk_3b0;
-    mUnk_3c8 = mUnk_3bc + v2->GetPosition()->mY;
-    v3 = mUnk_3b0;
-    mUnk_3cc = mUnk_3c0 + (v3->mHeightMotion.mBaseHeight + v3->mHeightMotion.mOffset);
-    v4 = mUnk_3b4;
-    switch (v4) {
+    xActor = mOwner;
+    mX = mOffsetX + xActor->GetPosition()->mX;
+    yActor = mOwner;
+    mY = mOffsetY + yActor->GetPosition()->mY;
+    heightActor = mOwner;
+    mHeight = mOffsetHeight + (heightActor->mHeightMotion.mBaseHeight + heightActor->mHeightMotion.mOffset);
+    kind = mKind;
+    switch (kind) {
         case 0:
-            func_0204f7d4(a1);
+            UpdateKind0(elapsedFrames);
             break;
         case 1:
-            func_0204f8f8(a1);
+            UpdateKind1(elapsedFrames);
             break;
         case 2:
-            func_0204fa04(a1);
+            UpdateKind2(elapsedFrames);
             break;
         case 3:
-            func_0204fb68(a1);
+            UpdateKind3(elapsedFrames);
             break;
         case 4:
-            func_0204fd24(a1);
+            UpdateKind4(elapsedFrames);
             break;
         case 5:
-            func_0204fe24(a1);
+            UpdateKind5(elapsedFrames);
             break;
         case 7:
-            func_0204ffd4(a1);
+            UpdateKind7(elapsedFrames);
             break;
         case 8:
-            func_02050084(a1);
+            UpdateKind8(elapsedFrames);
             break;
         case 6:
-            func_0204ff24(a1);
+            UpdateKind6(elapsedFrames);
             break;
         default:
-            if (v4 >= 0x64 && v4 < 0xc8) {
-                func_02050204(a1);
-            } else if (v4 >= 0xc8 && v4 < 0x12c) {
-                func_0205045c(a1);
-            } else if (v4 >= 0x12c) {
-                func_020506b4(a1);
+            if (kind >= 0x64 && kind < 0xc8) {
+                UpdateNumberKind100(elapsedFrames);
+            } else if (kind >= 0xc8 && kind < 0x12c) {
+                UpdateNumberKind200(elapsedFrames);
+            } else if (kind >= 0x12c) {
+                UpdateNumberKind300(elapsedFrames);
             }
             break;
     }
-    CActor *v5 = mUnk_04;
-    v6 = 0;
+    CActor *icon = mIcons;
+    i = 0;
     do {
-        v7 = v5;
-        v7->func_v2(a1);
-        v6++;
-        v5++;
-    } while (v6 < 2);
-    mUnk_3d4 = mUnk_3d4 + a1;
+        current = icon;
+        current->func_v2(elapsedFrames);
+        i++;
+        icon++;
+    } while (i < 2);
+    mShownFrames = mShownFrames + elapsedFrames;
 }
 
-void CActorIcon::func_0204f71c() {
-    s32 v2;
-    CActor *v3;
+void CActorIcon::Draw() {
+    s32 i;
+    CActor *current;
 
-    CActor *v1 = mUnk_04;
-    v2 = 0;
+    CActor *icon = mIcons;
+    i = 0;
     do {
-        if (v1->mEnabled != 0) {
-            v3 = v1;
-            v3->func_v3();
+        if (icon->mEnabled != 0) {
+            current = icon;
+            current->func_v3();
         }
-        v2++;
-        v1++;
-    } while (v2 < 2);
+        i++;
+        icon++;
+    } while (i < 2);
 }
 
-void CActorIcon::func_0204f75c(s32 a1) {
-    class CActorDataManage *v1;
-    CActor *v2;
-    CActor *v3;
-    CActor *v4;
-    CActor *v5;
+void CActorIcon::SetupKind0(s32 unused) {
+    class CActorDataManage *dataManager;
+    CActor *owner;
+    CActor *animIcon;
+    CActor *enabledIcon;
+    CActor *disabledIcon;
 
-    v1 = mUnk_3ac;
-    if (v1 == 0 || !((v2 = mUnk_3b0))) {
+    dataManager = mDataManager;
+    if (dataManager == NULL || !((owner = mOwner))) {
         return;
     }
-    mUnk_04[0].SetData(v1->FindData(0x2340, -1, 5), 0);
-    v3 = &mUnk_04[0];
-    v3->func_v5(1, 0);
-    v4 = &mUnk_04[0];
-    v4->Enable();
-    v5 = &mUnk_04[1];
-    v5->Disable();
+    mIcons[0].SetData(dataManager->FindData(0x2340, -1, 5), NULL);
+    animIcon = &mIcons[0];
+    animIcon->func_v5(1, FALSE);
+    enabledIcon = &mIcons[0];
+    enabledIcon->Enable();
+    disabledIcon = &mIcons[1];
+    disabledIcon->Disable();
 }
 
-void CActorIcon::func_0204f7d4(s32 a1) {
-    s32 v1;
-    s32 v2;
-    CActor *v3;
-    s32 v4;
+void CActorIcon::UpdateKind0(s32 unused) {
+    s32 frames;
+    s32 cycleFrame;
+    CActor *icon;
+    s32 scale;
 
-    v1 = mUnk_3d4;
-    v2 = v1 % 0x78;
-    v3 = &mUnk_04[0];
-    v3->SetPositionAndHeight(mUnk_3c4 + (FX_SinIdx((u16) (v2 << 0xa)) << 1), mUnk_3c8,
-                             mUnk_3cc + (u16) (v2 >> 3 << 0xc));
-    v4 = 0x1000;
-    if (v2 < 0x1e) {
-        v4 = (v2 << 0xc) / 0x1e;
+    frames = mShownFrames;
+    cycleFrame = frames % 0x78;
+    icon = &mIcons[0];
+    icon->SetPositionAndHeight(mX + (FX_SinIdx((u16) (cycleFrame << 0xa)) << 1), mY,
+                               mHeight + (u16) (cycleFrame >> 3 << 0xc));
+    scale = 0x1000;
+    if (cycleFrame < 0x1e) {
+        scale = (cycleFrame << 0xc) / 0x1e;
     }
-    mUnk_04[0].mDrawImp.mScaleX = v4;
-    mUnk_04[0].mDrawImp.mScaleY = v4;
+    mIcons[0].mDrawImp.mScaleX = scale;
+    mIcons[0].mDrawImp.mScaleY = scale;
 }
 
-void CActorIcon::func_0204f87c(s32 a1) {
-    class CActorDataManage *v1;
-    CActor *v2;
-    CActor *v3;
-    CActor *v4;
-    CActor *v5;
+void CActorIcon::SetupKind1(s32 unused) {
+    class CActorDataManage *dataManager;
+    CActor *owner;
+    CActor *animIcon;
+    CActor *enabledIcon;
+    CActor *disabledIcon;
 
-    v1 = mUnk_3ac;
-    if (v1 == 0 || !((v2 = mUnk_3b0))) {
+    dataManager = mDataManager;
+    if (dataManager == NULL || !((owner = mOwner))) {
         return;
     }
-    mUnk_04[0].SetData(v1->FindData(0x2341, -1, 5), 0);
-    v3 = &mUnk_04[0];
-    v3->func_v5(1, 0);
-    v4 = &mUnk_04[0];
-    v4->Enable();
-    v5 = &mUnk_04[1];
-    v5->Disable();
+    mIcons[0].SetData(dataManager->FindData(0x2341, -1, 5), NULL);
+    animIcon = &mIcons[0];
+    animIcon->func_v5(1, FALSE);
+    enabledIcon = &mIcons[0];
+    enabledIcon->Enable();
+    disabledIcon = &mIcons[1];
+    disabledIcon->Disable();
 }
 
-void CActorIcon::func_0204f8f8(s32 a1) {
-    s32 v1;
-    CActor *v2;
+void CActorIcon::UpdateKind1(s32 unused) {
+    s32 frames;
+    CActor *icon;
 
-    v1 = mUnk_3d4;
-    v2 = &mUnk_04[0];
-    v2->SetPositionAndHeight(mUnk_3c4 + (FX_SinIdx((u16) (v1 << 0xa)) << 2), mUnk_3c8,
-                             mUnk_3cc + (u16) (v1 >> 1 << 0xc));
-    mUnk_04[0].mDrawImp.mScaleX = 0x1000;
-    mUnk_04[0].mDrawImp.mScaleY = 0x1000;
+    frames = mShownFrames;
+    icon = &mIcons[0];
+    icon->SetPositionAndHeight(mX + (FX_SinIdx((u16) (frames << 0xa)) << 2), mY, mHeight + (u16) (frames >> 1 << 0xc));
+    mIcons[0].mDrawImp.mScaleX = 0x1000;
+    mIcons[0].mDrawImp.mScaleY = 0x1000;
 }
 
-void CActorIcon::func_0204f95c(s32 a1) {
-    class CActorDataManage *v1;
-    CActor *v2;
-    ActorData *v3;
-    CActor *v4;
-    CActor *v5;
-    CActor *v6;
-    CActor *v7;
+void CActorIcon::SetupKind2(s32 unused) {
+    class CActorDataManage *dataManager;
+    CActor *owner;
+    ActorData *data;
+    CActor *firstAnimIcon;
+    CActor *firstIcon;
+    CActor *secondAnimIcon;
+    CActor *secondIcon;
 
-    v1 = mUnk_3ac;
-    if (v1 == 0 || !((v2 = mUnk_3b0))) {
+    dataManager = mDataManager;
+    if (dataManager == NULL || !((owner = mOwner))) {
         return;
     }
-    v3 = v1->FindData(0x2342, -1, 5);
-    mUnk_04[0].SetData(v3, 0);
-    v4 = &mUnk_04[0];
-    v4->func_v5(1, 0);
-    v5 = &mUnk_04[0];
-    v5->Enable();
-    mUnk_04[1].SetData(v3, 0);
-    v6 = &mUnk_04[1];
-    v6->func_v5(1, 0);
-    v7 = &mUnk_04[1];
-    v7->Enable();
+    data = dataManager->FindData(0x2342, -1, 5);
+    mIcons[0].SetData(data, NULL);
+    firstAnimIcon = &mIcons[0];
+    firstAnimIcon->func_v5(1, FALSE);
+    firstIcon = &mIcons[0];
+    firstIcon->Enable();
+    mIcons[1].SetData(data, NULL);
+    secondAnimIcon = &mIcons[1];
+    secondAnimIcon->func_v5(1, FALSE);
+    secondIcon = &mIcons[1];
+    secondIcon->Enable();
 }
 
-void CActorIcon::func_0204fa04(s32 a1) {
-    CActor *v1;
-    CActor *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void CActorIcon::UpdateKind2(s32 unused) {
+    CActor *leftIcon;
+    CActor *rightIcon;
+    s32 frames;
+    s32 shiftedFrames;
+    s32 scaleValue;
+    s32 firstScale;
+    s32 shiftedScaleValue;
+    s32 secondScale;
 
-    v1 = &mUnk_04[0];
-    v1->SetPositionAndHeight(mUnk_3c4 - 0x4000, mUnk_3c8, mUnk_3cc);
-    v2 = &mUnk_04[1];
-    v2->SetPositionAndHeight(mUnk_3c4 + 0x4000, mUnk_3c8, mUnk_3cc);
-    v3 = mUnk_3d4;
-    v4 = v3 + 0xa;
-    v5 = v3 % 0x14 << 0xc;
-    v6 = v5 / 0x14;
-    mUnk_04[0].mDrawImp.mScaleX = v6;
-    mUnk_04[0].mDrawImp.mScaleY = v6;
-    v7 = v4 % 0x14 << 0xc;
-    v8 = v7 / 0x14;
-    mUnk_04[1].mDrawImp.mScaleX = -v8;
-    mUnk_04[1].mDrawImp.mScaleY = v8;
+    leftIcon = &mIcons[0];
+    leftIcon->SetPositionAndHeight(mX - 0x4000, mY, mHeight);
+    rightIcon = &mIcons[1];
+    rightIcon->SetPositionAndHeight(mX + 0x4000, mY, mHeight);
+    frames = mShownFrames;
+    shiftedFrames = frames + 0xa;
+    scaleValue = frames % 0x14 << 0xc;
+    firstScale = scaleValue / 0x14;
+    mIcons[0].mDrawImp.mScaleX = firstScale;
+    mIcons[0].mDrawImp.mScaleY = firstScale;
+    shiftedScaleValue = shiftedFrames % 0x14 << 0xc;
+    secondScale = shiftedScaleValue / 0x14;
+    mIcons[1].mDrawImp.mScaleX = -secondScale;
+    mIcons[1].mDrawImp.mScaleY = secondScale;
 }
 
-void CActorIcon::func_0204fac0(s32 a1) {
-    class CActorDataManage *v1;
-    CActor *v2;
-    ActorData *v3;
-    CActor *v4;
-    CActor *v5;
-    CActor *v6;
-    CActor *v7;
+void CActorIcon::SetupKind3(s32 unused) {
+    class CActorDataManage *dataManager;
+    CActor *owner;
+    ActorData *data;
+    CActor *firstAnimIcon;
+    CActor *firstIcon;
+    CActor *secondAnimIcon;
+    CActor *secondIcon;
 
-    v1 = mUnk_3ac;
-    if (v1 == 0 || !((v2 = mUnk_3b0))) {
+    dataManager = mDataManager;
+    if (dataManager == NULL || !((owner = mOwner))) {
         return;
     }
-    v3 = v1->FindData(0x2343, -1, 5);
-    mUnk_04[0].SetData(v3, 0);
-    v4 = &mUnk_04[0];
-    v4->func_v5(1, 0);
-    v5 = &mUnk_04[0];
-    v5->Enable();
-    mUnk_04[1].SetData(v3, 0);
-    v6 = &mUnk_04[1];
-    v6->func_v5(1, 0);
-    v7 = &mUnk_04[1];
-    v7->Enable();
+    data = dataManager->FindData(0x2343, -1, 5);
+    mIcons[0].SetData(data, NULL);
+    firstAnimIcon = &mIcons[0];
+    firstAnimIcon->func_v5(1, FALSE);
+    firstIcon = &mIcons[0];
+    firstIcon->Enable();
+    mIcons[1].SetData(data, NULL);
+    secondAnimIcon = &mIcons[1];
+    secondAnimIcon->func_v5(1, FALSE);
+    secondIcon = &mIcons[1];
+    secondIcon->Enable();
 }
 
-void CActorIcon::func_0204fb68(s32 a1) {
-    s32 v1;
-    CActor *v2;
-    s32 v3;
-    CActor *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+void CActorIcon::UpdateKind3(s32 unused) {
+    s32 frames;
+    CActor *leftIcon;
+    s32 shiftedFrames;
+    CActor *rightIcon;
+    s32 scaleFrames;
+    s32 scaleValue;
+    s32 shiftedScaleFrames;
+    s32 firstScale;
+    s32 shiftedScaleValue;
+    s32 secondScale;
 
-    v1 = mUnk_3d4;
-    v2 = &mUnk_04[0];
-    v2->SetPositionAndHeight(mUnk_3c4 - (v1 % 0x14 << 0xc), mUnk_3c8, mUnk_3cc + ((v1 >> 1) % 0xa << 0xc));
-    v3 = mUnk_3d4 + 0xa;
-    v4 = &mUnk_04[1];
-    v4->SetPositionAndHeight(mUnk_3c4 + (v3 % 0x14 << 0xc), mUnk_3c8, mUnk_3cc + ((v3 >> 1) % 0xa << 0xc));
-    v5 = mUnk_3d4;
-    v6 = v5 % 0x14 << 0xc;
-    v7 = v5 + 0xa;
-    v8 = v6 / 0x14;
-    v9 = v7 % 0x14 << 0xc;
-    mUnk_04[0].mDrawImp.mScaleX = v8;
-    v10 = v9 / 0x14;
-    mUnk_04[0].mDrawImp.mScaleY = v8;
-    mUnk_04[1].mDrawImp.mScaleX = -v10;
-    mUnk_04[1].mDrawImp.mScaleY = v10;
+    frames = mShownFrames;
+    leftIcon = &mIcons[0];
+    leftIcon->SetPositionAndHeight(mX - (frames % 0x14 << 0xc), mY, mHeight + ((frames >> 1) % 0xa << 0xc));
+    shiftedFrames = mShownFrames + 0xa;
+    rightIcon = &mIcons[1];
+    rightIcon->SetPositionAndHeight(mX + (shiftedFrames % 0x14 << 0xc), mY,
+                                    mHeight + ((shiftedFrames >> 1) % 0xa << 0xc));
+    scaleFrames = mShownFrames;
+    scaleValue = scaleFrames % 0x14 << 0xc;
+    shiftedScaleFrames = scaleFrames + 0xa;
+    firstScale = scaleValue / 0x14;
+    shiftedScaleValue = shiftedScaleFrames % 0x14 << 0xc;
+    mIcons[0].mDrawImp.mScaleX = firstScale;
+    secondScale = shiftedScaleValue / 0x14;
+    mIcons[0].mDrawImp.mScaleY = firstScale;
+    mIcons[1].mDrawImp.mScaleX = -secondScale;
+    mIcons[1].mDrawImp.mScaleY = secondScale;
 }
 
-void CActorIcon::func_0204fca8(s32 a1) {
-    class CActorDataManage *v1;
-    CActor *v2;
-    CActor *v3;
-    CActor *v4;
-    CActor *v5;
+void CActorIcon::SetupKind4(s32 unused) {
+    class CActorDataManage *dataManager;
+    CActor *owner;
+    CActor *animIcon;
+    CActor *enabledIcon;
+    CActor *disabledIcon;
 
-    v1 = mUnk_3ac;
-    if (v1 == 0 || !((v2 = mUnk_3b0))) {
+    dataManager = mDataManager;
+    if (dataManager == NULL || !((owner = mOwner))) {
         return;
     }
-    mUnk_04[0].SetData(v1->FindData(0x2344, -1, 5), 0);
-    v3 = &mUnk_04[0];
-    v3->func_v5(1, 0);
-    v4 = &mUnk_04[0];
-    v4->Enable();
-    v5 = &mUnk_04[1];
-    v5->Disable();
+    mIcons[0].SetData(dataManager->FindData(0x2344, -1, 5), NULL);
+    animIcon = &mIcons[0];
+    animIcon->func_v5(1, FALSE);
+    enabledIcon = &mIcons[0];
+    enabledIcon->Enable();
+    disabledIcon = &mIcons[1];
+    disabledIcon->Disable();
 }
 
-void CActorIcon::func_0204fd24(s32 a1) {
-    CActor *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void CActorIcon::UpdateKind4(s32 unused) {
+    CActor *icon;
+    s32 frames;
+    s32 scaleY;
+    s32 shrink;
+    s32 growth;
 
-    v1 = &mUnk_04[0];
-    v1->SetPositionAndHeight(mUnk_3c4, mUnk_3c8, mUnk_3cc);
-    v2 = mUnk_3d4;
-    v3 = 0x1000;
-    if (v2 < 0xa) {
-        v5 = v2 << 0xd;
-        v3 = v5 / 0xa;
-    } else if (v2 < 0xf) {
-        v4 = v2 - 0xa << 0xc;
-        v3 = 0x2000 - v4 / 5;
+    icon = &mIcons[0];
+    icon->SetPositionAndHeight(mX, mY, mHeight);
+    frames = mShownFrames;
+    scaleY = 0x1000;
+    if (frames < 0xa) {
+        growth = frames << 0xd;
+        scaleY = growth / 0xa;
+    } else if (frames < 0xf) {
+        shrink = frames - 0xa << 0xc;
+        scaleY = 0x2000 - shrink / 5;
     }
-    mUnk_04[0].mDrawImp.mScaleX = 0x1000;
-    mUnk_04[0].mDrawImp.mScaleY = v3;
+    mIcons[0].mDrawImp.mScaleX = 0x1000;
+    mIcons[0].mDrawImp.mScaleY = scaleY;
 }
 
-void CActorIcon::func_0204fda8(s32 a1) {
-    class CActorDataManage *v1;
-    CActor *v2;
-    CActor *v3;
-    CActor *v4;
-    CActor *v5;
+void CActorIcon::SetupKind5(s32 unused) {
+    class CActorDataManage *dataManager;
+    CActor *owner;
+    CActor *animIcon;
+    CActor *enabledIcon;
+    CActor *disabledIcon;
 
-    v1 = mUnk_3ac;
-    if (v1 == 0 || !((v2 = mUnk_3b0))) {
+    dataManager = mDataManager;
+    if (dataManager == NULL || !((owner = mOwner))) {
         return;
     }
-    mUnk_04[0].SetData(v1->FindData(0x2345, -1, 5), 0);
-    v3 = &mUnk_04[0];
-    v3->func_v5(1, 0);
-    v4 = &mUnk_04[0];
-    v4->Enable();
-    v5 = &mUnk_04[1];
-    v5->Disable();
+    mIcons[0].SetData(dataManager->FindData(0x2345, -1, 5), NULL);
+    animIcon = &mIcons[0];
+    animIcon->func_v5(1, FALSE);
+    enabledIcon = &mIcons[0];
+    enabledIcon->Enable();
+    disabledIcon = &mIcons[1];
+    disabledIcon->Disable();
 }
 
-void CActorIcon::func_0204fe24(s32 a1) {
-    CActor *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void CActorIcon::UpdateKind5(s32 unused) {
+    CActor *icon;
+    s32 frames;
+    s32 scaleY;
+    s32 shrink;
+    s32 growth;
 
-    v1 = &mUnk_04[0];
-    v1->SetPositionAndHeight(mUnk_3c4, mUnk_3c8, mUnk_3cc);
-    v2 = mUnk_3d4;
-    v3 = 0x1000;
-    if (v2 < 0xa) {
-        v5 = v2 << 0xd;
-        v3 = v5 / 0xa;
-    } else if (v2 < 0xf) {
-        v4 = v2 - 0xa << 0xc;
-        v3 = 0x2000 - v4 / 5;
+    icon = &mIcons[0];
+    icon->SetPositionAndHeight(mX, mY, mHeight);
+    frames = mShownFrames;
+    scaleY = 0x1000;
+    if (frames < 0xa) {
+        growth = frames << 0xd;
+        scaleY = growth / 0xa;
+    } else if (frames < 0xf) {
+        shrink = frames - 0xa << 0xc;
+        scaleY = 0x2000 - shrink / 5;
     }
-    mUnk_04[0].mDrawImp.mScaleX = 0x1000;
-    mUnk_04[0].mDrawImp.mScaleY = v3;
+    mIcons[0].mDrawImp.mScaleX = 0x1000;
+    mIcons[0].mDrawImp.mScaleY = scaleY;
 }
 
-void CActorIcon::func_0204fea8(s32 a1) {
-    if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
+void CActorIcon::SetupKind6(s32 unused) {
+    if (mDataManager == NULL || mOwner == NULL) {
         return;
     }
-    mUnk_04[0].SetData(mUnk_3ac->FindData(0x1000170, -1, 5), 0);
-    mUnk_04[0].func_v5(1, 0);
-    mUnk_04[0].Enable();
-    mUnk_04[1].Disable();
+    mIcons[0].SetData(mDataManager->FindData(0x1000170, -1, 5), NULL);
+    mIcons[0].func_v5(1, FALSE);
+    mIcons[0].Enable();
+    mIcons[1].Disable();
 }
 
-void CActorIcon::func_0204ff24(s32 a1) {
-    CActor *v1;
+void CActorIcon::UpdateKind6(s32 unused) {
+    CActor *icon;
 
-    v1 = &mUnk_04[0];
-    v1->SetPositionAndHeight(mUnk_3c4, mUnk_3c8, mUnk_3cc);
-    mUnk_04[0].mDrawImp.mScaleX = 0x1000;
-    mUnk_04[0].mDrawImp.mScaleY = 0x1000;
+    icon = &mIcons[0];
+    icon->SetPositionAndHeight(mX, mY, mHeight);
+    mIcons[0].mDrawImp.mScaleX = 0x1000;
+    mIcons[0].mDrawImp.mScaleY = 0x1000;
 }
 
-void CActorIcon::func_0204ff58(s32 a1) {
-    if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
+void CActorIcon::SetupKind7(s32 unused) {
+    if (mDataManager == NULL || mOwner == NULL) {
         return;
     }
-    mUnk_04[0].SetData(mUnk_3ac->FindData(0x2347, -1, 5), 0);
-    mUnk_04[0].func_v5(1, 0);
-    mUnk_04[0].Enable();
-    mUnk_04[1].Disable();
+    mIcons[0].SetData(mDataManager->FindData(0x2347, -1, 5), NULL);
+    mIcons[0].func_v5(1, FALSE);
+    mIcons[0].Enable();
+    mIcons[1].Disable();
 }
 
-void CActorIcon::func_0204ffd4(s32 a1) {
-    CActor *v1;
+void CActorIcon::UpdateKind7(s32 unused) {
+    CActor *icon;
 
-    v1 = &mUnk_04[0];
-    v1->SetPositionAndHeight(mUnk_3c4, mUnk_3c8, mUnk_3cc);
-    mUnk_04[0].mDrawImp.mScaleX = 0x1000;
-    mUnk_04[0].mDrawImp.mScaleY = 0x1000;
+    icon = &mIcons[0];
+    icon->SetPositionAndHeight(mX, mY, mHeight);
+    mIcons[0].mDrawImp.mScaleX = 0x1000;
+    mIcons[0].mDrawImp.mScaleY = 0x1000;
 }
 
-void CActorIcon::func_02050008(s32 a1) {
-    if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
+void CActorIcon::SetupKind8(s32 unused) {
+    if (mDataManager == NULL || mOwner == NULL) {
         return;
     }
-    mUnk_04[0].SetData(mUnk_3ac->FindData(0x2348, -1, 5), 0);
-    mUnk_04[0].func_v5(1, 0);
-    mUnk_04[0].Enable();
-    mUnk_04[1].Disable();
+    mIcons[0].SetData(mDataManager->FindData(0x2348, -1, 5), NULL);
+    mIcons[0].func_v5(1, FALSE);
+    mIcons[0].Enable();
+    mIcons[1].Disable();
 }
 
-void CActorIcon::func_02050084(s32 a1) {
-    CActor *v1;
+void CActorIcon::UpdateKind8(s32 unused) {
+    CActor *icon;
 
-    v1 = &mUnk_04[0];
-    v1->SetPositionAndHeight(mUnk_3c4, mUnk_3c8, mUnk_3cc);
-    mUnk_04[0].mDrawImp.mScaleX = 0x1000;
-    mUnk_04[0].mDrawImp.mScaleY = 0x1000;
+    icon = &mIcons[0];
+    icon->SetPositionAndHeight(mX, mY, mHeight);
+    mIcons[0].mDrawImp.mScaleX = 0x1000;
+    mIcons[0].mDrawImp.mScaleY = 0x1000;
 }
 
-void CActorIcon::func_020500b8(s32 a1) {
-    s32 v3;
-    struct ActorData *v4;
-    s32 v5;
-    s32 v6;
+void CActorIcon::SetupNumberKind100(s32 unused) {
+    s32 number;
+    struct ActorData *data;
+    s32 ones;
+    s32 tens;
 
-    if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
+    if (mDataManager == NULL || mOwner == NULL) {
         return;
     }
-    v4 = mUnk_3ac->FindData(0x2349, -1, 5);
-    v3 = mUnk_3b4 - 0x64;
-    v5 = v3 % 0xa;
-    v6 = v3 / 0xa;
-    mUnk_04[0].SetData(v4, 0);
-    mUnk_04[0].func_v5(1 << v5, 0);
-    mUnk_04[0].Enable();
-    if (v6 > 0) {
-        mUnk_04[1].SetData(v4, 0);
-        mUnk_04[1].func_v5(1 << v6, 0);
-        mUnk_04[1].Enable();
+    data = mDataManager->FindData(0x2349, -1, 5);
+    number = mKind - 0x64;
+    ones = number % 0xa;
+    tens = number / 0xa;
+    mIcons[0].SetData(data, NULL);
+    mIcons[0].func_v5(1 << ones, FALSE);
+    mIcons[0].Enable();
+    if (tens > 0) {
+        mIcons[1].SetData(data, NULL);
+        mIcons[1].func_v5(1 << tens, FALSE);
+        mIcons[1].Enable();
     } else {
-        mUnk_04[1].Disable();
+        mIcons[1].Disable();
     }
-    if (v6 > 0) {
-        mUnk_04[0].mDrawImp.mScaleX = 0x2000;
-        mUnk_04[0].mDrawImp.mScaleY = 0x2000;
-        mUnk_04[1].mDrawImp.mScaleX = 0x2000;
-        mUnk_04[1].mDrawImp.mScaleY = 0x2000;
-    } else if (v5 > 4) {
-        mUnk_04[0].mDrawImp.mScaleX = 0x1666;
-        mUnk_04[0].mDrawImp.mScaleY = 0x1666;
+    if (tens > 0) {
+        mIcons[0].mDrawImp.mScaleX = 0x2000;
+        mIcons[0].mDrawImp.mScaleY = 0x2000;
+        mIcons[1].mDrawImp.mScaleX = 0x2000;
+        mIcons[1].mDrawImp.mScaleY = 0x2000;
+    } else if (ones > 4) {
+        mIcons[0].mDrawImp.mScaleX = 0x1666;
+        mIcons[0].mDrawImp.mScaleY = 0x1666;
     } else {
-        mUnk_04[0].mDrawImp.mScaleX = 0x1000;
-        mUnk_04[0].mDrawImp.mScaleY = 0x1000;
+        mIcons[0].mDrawImp.mScaleX = 0x1000;
+        mIcons[0].mDrawImp.mScaleY = 0x1000;
     }
-    func_02050204(1);
+    UpdateNumberKind100(1);
 }
 
-void CActorIcon::func_02050204(s32 a1) {
-    struct Unk0209c3d4 b0 = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
-    struct Unk0209c3d4 b1 = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
-    s32 v1 = 0;
-    s32 v2 = v1;
+void CActorIcon::UpdateNumberKind100(s32 unused) {
+    struct Unk0209c3d4 tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
+    struct Unk0209c3d4 onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
+    s32 tensHeight = 0;
+    s32 onesHeight = tensHeight;
 
-    if (mUnk_3d4 < 0xa) {
-        v1 = b0.mUnk_00[mUnk_3d4];
-        v2 = b1.mUnk_00[mUnk_3d4];
+    if (mShownFrames < 0xa) {
+        tensHeight = tensHeights.mUnk_00[mShownFrames];
+        onesHeight = onesHeights.mUnk_00[mShownFrames];
     }
-    if (mUnk_3b4 - 0x64 < 0xa) {
-        mUnk_04[0].SetPositionAndHeight(mUnk_3c4, mUnk_3c8, mUnk_3cc + (v2 << 0xc));
+    if (mKind - 0x64 < 0xa) {
+        mIcons[0].SetPositionAndHeight(mX, mY, mHeight + (onesHeight << 0xc));
     } else {
-        mUnk_04[0].SetPositionAndHeight(mUnk_3c4 + 0x8000, mUnk_3c8, mUnk_3cc + (v2 << 0xc));
-        mUnk_04[1].SetPositionAndHeight(mUnk_3c4 - 0x8000, mUnk_3c8, mUnk_3cc + (v1 << 0xc));
+        mIcons[0].SetPositionAndHeight(mX + 0x8000, mY, mHeight + (onesHeight << 0xc));
+        mIcons[1].SetPositionAndHeight(mX - 0x8000, mY, mHeight + (tensHeight << 0xc));
     }
-    if (mUnk_3d4 > 0x3c) {
-        func_0204f508();
+    if (mShownFrames > 0x3c) {
+        Hide();
     }
 }
 
-void CActorIcon::func_02050310(s32 a1) {
-    s32 v3;
-    struct ActorData *v4;
-    s32 v5;
-    s32 v6;
+void CActorIcon::SetupNumberKind200(s32 unused) {
+    s32 number;
+    struct ActorData *data;
+    s32 ones;
+    s32 tens;
 
-    if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
+    if (mDataManager == NULL || mOwner == NULL) {
         return;
     }
-    v4 = mUnk_3ac->FindData(0x234a, -1, 5);
-    v3 = mUnk_3b4 - 0xc8;
-    v5 = v3 % 0xa;
-    v6 = v3 / 0xa;
-    mUnk_04[0].SetData(v4, 0);
-    mUnk_04[0].func_v5(1 << v5, 0);
-    mUnk_04[0].Enable();
-    if (v6 > 0) {
-        mUnk_04[1].SetData(v4, 0);
-        mUnk_04[1].func_v5(1 << v6, 0);
-        mUnk_04[1].Enable();
+    data = mDataManager->FindData(0x234a, -1, 5);
+    number = mKind - 0xc8;
+    ones = number % 0xa;
+    tens = number / 0xa;
+    mIcons[0].SetData(data, NULL);
+    mIcons[0].func_v5(1 << ones, FALSE);
+    mIcons[0].Enable();
+    if (tens > 0) {
+        mIcons[1].SetData(data, NULL);
+        mIcons[1].func_v5(1 << tens, FALSE);
+        mIcons[1].Enable();
     } else {
-        mUnk_04[1].Disable();
+        mIcons[1].Disable();
     }
-    if (v6 > 0) {
-        mUnk_04[0].mDrawImp.mScaleX = 0x2000;
-        mUnk_04[0].mDrawImp.mScaleY = 0x2000;
-        mUnk_04[1].mDrawImp.mScaleX = 0x2000;
-        mUnk_04[1].mDrawImp.mScaleY = 0x2000;
-    } else if (v5 > 4) {
-        mUnk_04[0].mDrawImp.mScaleX = 0x1666;
-        mUnk_04[0].mDrawImp.mScaleY = 0x1666;
+    if (tens > 0) {
+        mIcons[0].mDrawImp.mScaleX = 0x2000;
+        mIcons[0].mDrawImp.mScaleY = 0x2000;
+        mIcons[1].mDrawImp.mScaleX = 0x2000;
+        mIcons[1].mDrawImp.mScaleY = 0x2000;
+    } else if (ones > 4) {
+        mIcons[0].mDrawImp.mScaleX = 0x1666;
+        mIcons[0].mDrawImp.mScaleY = 0x1666;
     } else {
-        mUnk_04[0].mDrawImp.mScaleX = 0x1000;
-        mUnk_04[0].mDrawImp.mScaleY = 0x1000;
+        mIcons[0].mDrawImp.mScaleX = 0x1000;
+        mIcons[0].mDrawImp.mScaleY = 0x1000;
     }
-    func_0205045c(1);
+    UpdateNumberKind200(1);
 }
 
-void CActorIcon::func_0205045c(s32 a1) {
-    struct Unk0209c3d4 b0 = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
-    struct Unk0209c3d4 b1 = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
-    s32 v1 = 0;
-    s32 v2 = v1;
+void CActorIcon::UpdateNumberKind200(s32 unused) {
+    struct Unk0209c3d4 tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
+    struct Unk0209c3d4 onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
+    s32 tensHeight = 0;
+    s32 onesHeight = tensHeight;
 
-    if (mUnk_3d4 < 0xa) {
-        v1 = b0.mUnk_00[mUnk_3d4];
-        v2 = b1.mUnk_00[mUnk_3d4];
+    if (mShownFrames < 0xa) {
+        tensHeight = tensHeights.mUnk_00[mShownFrames];
+        onesHeight = onesHeights.mUnk_00[mShownFrames];
     }
-    if (mUnk_3b4 - 0xc8 < 0xa) {
-        mUnk_04[0].SetPositionAndHeight(mUnk_3c4, mUnk_3c8, mUnk_3cc + (v2 << 0xc));
+    if (mKind - 0xc8 < 0xa) {
+        mIcons[0].SetPositionAndHeight(mX, mY, mHeight + (onesHeight << 0xc));
     } else {
-        mUnk_04[0].SetPositionAndHeight(mUnk_3c4 + 0x8000, mUnk_3c8, mUnk_3cc + (v2 << 0xc));
-        mUnk_04[1].SetPositionAndHeight(mUnk_3c4 - 0x8000, mUnk_3c8, mUnk_3cc + (v1 << 0xc));
+        mIcons[0].SetPositionAndHeight(mX + 0x8000, mY, mHeight + (onesHeight << 0xc));
+        mIcons[1].SetPositionAndHeight(mX - 0x8000, mY, mHeight + (tensHeight << 0xc));
     }
-    if (mUnk_3d4 > 0x3c) {
-        func_0204f508();
+    if (mShownFrames > 0x3c) {
+        Hide();
     }
 }
 
-void CActorIcon::func_02050568(s32 a1) {
-    s32 v3;
-    struct ActorData *v4;
-    s32 v5;
-    s32 v6;
+void CActorIcon::SetupNumberKind300(s32 unused) {
+    s32 number;
+    struct ActorData *data;
+    s32 ones;
+    s32 tens;
 
-    if (mUnk_3ac == 0 || mUnk_3b0 == 0) {
+    if (mDataManager == NULL || mOwner == NULL) {
         return;
     }
-    v4 = mUnk_3ac->FindData(0x234b, -1, 5);
-    v3 = mUnk_3b4 - 0x12c;
-    v5 = v3 % 0xa;
-    v6 = v3 / 0xa;
-    mUnk_04[0].SetData(v4, 0);
-    mUnk_04[0].func_v5(1 << v5, 0);
-    mUnk_04[0].Enable();
-    if (v6 > 0) {
-        mUnk_04[1].SetData(v4, 0);
-        mUnk_04[1].func_v5(1 << v6, 0);
-        mUnk_04[1].Enable();
+    data = mDataManager->FindData(0x234b, -1, 5);
+    number = mKind - 0x12c;
+    ones = number % 0xa;
+    tens = number / 0xa;
+    mIcons[0].SetData(data, NULL);
+    mIcons[0].func_v5(1 << ones, FALSE);
+    mIcons[0].Enable();
+    if (tens > 0) {
+        mIcons[1].SetData(data, NULL);
+        mIcons[1].func_v5(1 << tens, FALSE);
+        mIcons[1].Enable();
     } else {
-        mUnk_04[1].Disable();
+        mIcons[1].Disable();
     }
-    if (v6 > 0) {
-        mUnk_04[0].mDrawImp.mScaleX = 0x2000;
-        mUnk_04[0].mDrawImp.mScaleY = 0x2000;
-        mUnk_04[1].mDrawImp.mScaleX = 0x2000;
-        mUnk_04[1].mDrawImp.mScaleY = 0x2000;
-    } else if (v5 > 4) {
-        mUnk_04[0].mDrawImp.mScaleX = 0x1666;
-        mUnk_04[0].mDrawImp.mScaleY = 0x1666;
+    if (tens > 0) {
+        mIcons[0].mDrawImp.mScaleX = 0x2000;
+        mIcons[0].mDrawImp.mScaleY = 0x2000;
+        mIcons[1].mDrawImp.mScaleX = 0x2000;
+        mIcons[1].mDrawImp.mScaleY = 0x2000;
+    } else if (ones > 4) {
+        mIcons[0].mDrawImp.mScaleX = 0x1666;
+        mIcons[0].mDrawImp.mScaleY = 0x1666;
     } else {
-        mUnk_04[0].mDrawImp.mScaleX = 0x1000;
-        mUnk_04[0].mDrawImp.mScaleY = 0x1000;
+        mIcons[0].mDrawImp.mScaleX = 0x1000;
+        mIcons[0].mDrawImp.mScaleY = 0x1000;
     }
-    func_020506b4(1);
+    UpdateNumberKind300(1);
 }
 
-void CActorIcon::func_020506b4(s32 a1) {
-    struct Unk0209c3d4 b0 = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
-    struct Unk0209c3d4 b1 = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
-    s32 v1 = 0;
-    s32 v2 = v1;
+void CActorIcon::UpdateNumberKind300(s32 unused) {
+    struct Unk0209c3d4 tensHeights = {4, 5, 6, 7, 8, 6, 4, 2, 0, 0};
+    struct Unk0209c3d4 onesHeights = {2, 3, 4, 5, 6, 7, 8, 6, 4, 2};
+    s32 tensHeight = 0;
+    s32 onesHeight = tensHeight;
 
-    if (mUnk_3d4 < 0xa) {
-        v1 = b0.mUnk_00[mUnk_3d4];
-        v2 = b1.mUnk_00[mUnk_3d4];
+    if (mShownFrames < 0xa) {
+        tensHeight = tensHeights.mUnk_00[mShownFrames];
+        onesHeight = onesHeights.mUnk_00[mShownFrames];
     }
-    if (mUnk_3b4 - 0x12c < 0xa) {
-        mUnk_04[0].SetPositionAndHeight(mUnk_3c4, mUnk_3c8, mUnk_3cc + (v2 << 0xc));
+    if (mKind - 0x12c < 0xa) {
+        mIcons[0].SetPositionAndHeight(mX, mY, mHeight + (onesHeight << 0xc));
     } else {
-        mUnk_04[0].SetPositionAndHeight(mUnk_3c4 + 0x8000, mUnk_3c8, mUnk_3cc + (v2 << 0xc));
-        mUnk_04[1].SetPositionAndHeight(mUnk_3c4 - 0x8000, mUnk_3c8, mUnk_3cc + (v1 << 0xc));
+        mIcons[0].SetPositionAndHeight(mX + 0x8000, mY, mHeight + (onesHeight << 0xc));
+        mIcons[1].SetPositionAndHeight(mX - 0x8000, mY, mHeight + (tensHeight << 0xc));
     }
-    if (mUnk_3d4 > 0x3c) {
-        func_0204f508();
+    if (mShownFrames > 0x3c) {
+        Hide();
     }
 }

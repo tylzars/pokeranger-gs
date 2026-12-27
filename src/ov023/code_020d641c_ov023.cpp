@@ -92,7 +92,7 @@ void CWaterPlayer::func_v2(s32 a1) {
     mUnk_1dc.mUnk_04 = ty + v4;
     func_ov023_020d7030();
     v1 = &mUnk_340;
-    v1->func_v0(a1);
+    v1->Update(a1);
     if (mUnk_1d8 & 0x4000000) {
         *&mUnk_1d8 = (*(volatile u32 *) &mUnk_1d8 & ~0x4000000) | 0x8000000;
     }
@@ -115,7 +115,7 @@ void CWaterPlayer::func_v2(s32 a1) {
 void CWaterPlayer::func_v3() {
     CWaterActor::func_v3();
     if ((mUnk_1d8 & 0x8000000) != 0) {
-        mUnk_340.func_0204f71c();
+        mUnk_340.Draw();
     }
     if (mUnk_740.mEnabled) {
         mUnk_740.func_v3();
@@ -322,9 +322,9 @@ void CWaterPlayer::func_ov023_020d6eec(s32 a1, s32 a2) {
     mUnk_1dc.mUnk_08 = 0x7000;
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0x100;
-    mUnk_340.func_0204f230(&data_ov023_020d9470.mUnk_1814, this, 0, 0, 0x20000);
+    mUnk_340.Setup(&data_ov023_020d9470.mUnk_1814, this, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
-        CActor *p = Get_(mUnk_340.mUnk_04, i);
+        CActor *p = Get_(mUnk_340.mIcons, i);
         p->mUsesFixedSortKey = 1;
         p->mFixedSortKey = 0x102;
     }
@@ -386,10 +386,10 @@ void CWaterPlayer::func_ov023_020d7144(s32 a1) {
     }
     v1 = mAnimPlayer.GetPoint(0);
     if (v1) {
-        mUnk_340.func_0204f2c4(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
+        mUnk_340.SetOffset(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }
     mUnk_1d8 = mUnk_1d8 | 0x4000000;
-    mUnk_340.func_0204f3a8(a1);
+    mUnk_340.Show(a1);
 }
 
 void CWaterPlayer::func_ov023_020d71b0() {
@@ -397,7 +397,7 @@ void CWaterPlayer::func_ov023_020d71b0() {
         return;
     }
     *(u32 *) &mUnk_1d8 = *(u32 *) &mUnk_1d8 & ~0xc000000;
-    mUnk_340.func_0204f508();
+    mUnk_340.Hide();
 }
 
 void CWaterPlayer::func_ov023_020d71d8(s32 a1, s32 a2) {
@@ -431,8 +431,8 @@ void CWaterPlayer::func_ov023_020d7280() {
     EnvEffectParams sp0;
     sp0.mEffectId = 0x1e;
     v2 = (GetPosition());
-    sp0.mPosition.mUnk_00 = v2->mX;
-    sp0.mPosition.mUnk_04 = v2->mY;
+    sp0.mPosition.mX = v2->mX;
+    sp0.mPosition.mY = v2->mY;
     mUnk_950 = gEnvEffectManage.SpawnEffect(&sp0);
 }
 

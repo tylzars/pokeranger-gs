@@ -73,7 +73,7 @@ CFieldActor::CFieldActor() {
     mUnk_7dc = 0;
     mUsesAngleSnap = 1;
     mUnk_7da = 0x7fff;
-    mUnk_1d8.func_0204f230(&data_ov002_021260f0, this, 0, 0, 0x20000);
+    mUnk_1d8.Setup(&data_ov002_021260f0, this, 0, 0, 0x20000);
     mUnk_7b6 = 0;
     mUnk_7b8 = 0x18;
     mUnk_7ba = 0;
@@ -190,7 +190,7 @@ static inline BOOL func_v2_inline2(s32 a0, s32 a1) {
 }
 
 static inline BOOL func_v2_inline4(CActorEffect *a0) {
-    return a0->mUnk_1e6 != 0 && a0->mUnk_1e6 != 4;
+    return a0->mEffectState != EFFECT_STATE_NONE && a0->mEffectState != EFFECT_STATE_DONE;
 }
 
 static inline BOOL func_v2_inline3(u32 a0, u32 a1) {
@@ -256,14 +256,14 @@ void CFieldActor::func_v2(s32 a1) {
             func_v5(1, 0);
         }
     }
-    if (func_v2_inline2(mUnk_1d8.mUnk_3b4, -1)) {
+    if (func_v2_inline2(mUnk_1d8.mKind, -1)) {
         v7 = mAnimPlayer.GetPoint(0);
         if (v7) {
-            mUnk_1d8.func_0204f2c4(v7->mUnk_00 << 4, 0, (v7->mUnk_04 - v7->mUnk_02) << 4);
+            mUnk_1d8.SetOffset(v7->mUnk_00 << 4, 0, (v7->mUnk_04 - v7->mUnk_02) << 4);
         } else {
-            mUnk_1d8.func_0204f2c4(0, 0, 0x20000);
+            mUnk_1d8.SetOffset(0, 0, 0x20000);
         }
-        mUnk_1d8.func_v0(a1);
+        mUnk_1d8.Update(a1);
     }
     if (mUnk_5e0.mEnabled) {
         Unk020031acB v4 = func_v2_inline(*GetPosition(), mAnimPlayer.mOffset);
@@ -317,17 +317,17 @@ void CFieldActor::func_v2(s32 a1) {
             case 1:
                 if (v6->func_ov002_020d9e58(v5)) {
                     if (!func_v2_inline4(mUnk_5b0[i])) {
-                        mUnk_5b0[i]->func_v22(v9, -1, 0);
+                        mUnk_5b0[i]->StartEffect(v9, -1, 0);
                     }
                 } else {
                     if (func_v2_inline4(mUnk_5b0[i])) {
-                        mUnk_5b0[i]->func_v23(0);
+                        mUnk_5b0[i]->StopEffect(0);
                     }
                 }
                 break;
             case 0:
             default:
-                func_020517e8(mUnk_5b0[i], (u16) (mFacingAngle + mUnk_7bc));
+                SetEffectFacingAngle(mUnk_5b0[i], (u16) (mFacingAngle + mUnk_7bc));
                 break;
         }
         mUnk_5b0[i]->func_v2(a1);
@@ -367,7 +367,7 @@ void CFieldActor::func_v3() {
         mDrawImp.mColor = mUnk_7da;
     }
     CActor::func_v3();
-    mUnk_1d8.func_0204f71c();
+    mUnk_1d8.Draw();
     if (mUnk_5e0.mEnabled) {
         s32 show = 1;
         CMapPlacementDataLayerFloorAttribute *v8 =
@@ -636,11 +636,11 @@ void CFieldActor::func_ov002_020f7a40(s32 a1, s32 a2) {
     sp4.mEffectId = v6 + 0x190 + mUnk_7ba;
     v10 = (GetPosition());
     v11 = v10->mX;
-    sp4.mPosition.mUnk_00 = v11;
+    sp4.mPosition.mX = v11;
     v12 = v10->mY;
-    sp4.mPosition.mUnk_04 = v12;
-    sp4.mPosition.mUnk_00 = v11 + (mUnk_7b4 << 0xc);
-    sp4.mPosition.mUnk_04 = v12 + (mUnk_7b5 << 0xc);
+    sp4.mPosition.mY = v12;
+    sp4.mPosition.mX = v11 + (mUnk_7b4 << 0xc);
+    sp4.mPosition.mY = v12 + (mUnk_7b5 << 0xc);
     sp4.mAngle = mFacingAngle;
     sp4.mEmitSpeed = v1->func_v11(-1)->mUnk_7f8;
     gEnvEffectManage.SpawnEffect(&sp4);
@@ -728,9 +728,9 @@ void CFieldActor::func_ov002_020f7fdc() {
 
     v1 = mAnimPlayer.GetPoint(0);
     if (v1) {
-        mUnk_1d8.func_0204f2c4(v1->mUnk_00 << 4, 0, (v1->mUnk_04 - v1->mUnk_02) << 4);
+        mUnk_1d8.SetOffset(v1->mUnk_00 << 4, 0, (v1->mUnk_04 - v1->mUnk_02) << 4);
     } else {
-        mUnk_1d8.func_0204f2c4(0, 0, 0x20000);
+        mUnk_1d8.SetOffset(0, 0, 0x20000);
     }
-    mUnk_1d8.func_v0(1);
+    mUnk_1d8.Update(1);
 }

@@ -336,21 +336,21 @@ void CEnvEffectRain::func_v28() {
 }
 
 s32 CEnvEffectRain::func_v2(s32 baseDepth, struct Vec2 *viewPosition) {
-    struct Unk02023f64 point __attribute__((aligned(4)));
-    struct Unk02023f64 *position = (struct Unk02023f64 *) viewPosition;
+    struct EnvEffectPoint point __attribute__((aligned(4)));
+    struct EnvEffectPoint *position = (struct EnvEffectPoint *) viewPosition;
     s32 viewX;
     s32 viewY;
 
     G3_RestoreMtx(0);
-    point.mUnk_00 = position->mUnk_00 >> 12;
-    point.mUnk_04 = position->mUnk_04 >> 12;
-    viewX = point.mUnk_00 - 128;
+    point.mX = position->mX >> 12;
+    point.mY = position->mY >> 12;
+    viewX = point.mX - 128;
     mViewX = viewX;
-    viewY = point.mUnk_04 - 96;
+    viewY = point.mY - 96;
     mViewY = viewY;
     G3_Translate(viewX, viewY, baseDepth + mDepthCount);
-    point.mUnk_00 = viewX;
-    point.mUnk_04 = viewY;
+    point.mX = viewX;
+    point.mY = viewY;
     if (mIsPlaced == FALSE) {
         if (mUpdateFrames <= 2) {
             mUpdateFrames++;

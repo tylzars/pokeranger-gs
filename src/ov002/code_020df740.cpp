@@ -120,7 +120,7 @@ void CFieldToCaptureState::func_v0(CFieldContext *a1) {
     if (v2->mUnk_02 == 0xffff) {
         v2->mUnk_02 = v1->func_v20();
     }
-    data_020bd2ac.func_0204efdc(v2->mUnk_02);
+    gSignSceneData.SetCaptureBgIndex(v2->mUnk_02);
     v2->mUnk_10 = v1->mUnk_22b8;
     v6->mPlayers[0].mLevelPoints = data_020bd32c.func_0205c3a4_inline5();
     v3 = &v6->mPlayers[0];

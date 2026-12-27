@@ -347,7 +347,7 @@ void CFieldTargetClearState::func_ov002_020dc588() {
         v2 = mUnk_78[v1];
         if (v2 != 0) {
             v2->mDrawImp.ClearOutline();
-            mUnk_78[v1]->mUnk_1d8.func_0204f508();
+            mUnk_78[v1]->mUnk_1d8.Hide();
         }
     }
     v3 = mUnk_7a8;
@@ -748,7 +748,7 @@ void CFieldTargetClearState::func_v0(s32 a1, void *a2) {
             mUnk_578 = 1;
             v4 = 0;
             if (mUnk_7ac->mUnk_920->mUnk_15 > 1) {
-                mUnk_7a8->mUnk_1d8.func_0204f3a8(6);
+                mUnk_7a8->mUnk_1d8.Show(6);
                 mUnk_7a8->func_ov002_020f7764(0x21f, -1);
                 mUnk_7ac->func_ov002_020f7764(0x7fca, -1);
                 mUnk_78[mUnk_74] = mUnk_7a8;
@@ -799,7 +799,7 @@ void CFieldTargetClearState::func_v0(s32 a1, void *a2) {
             if (mUnk_54 == 1) {
                 if (mUnk_7a8 != 0) {
                     mUnk_7a8->mDrawImp.ClearOutline();
-                    mUnk_7a8->mUnk_1d8.func_0204f508();
+                    mUnk_7a8->mUnk_1d8.Hide();
                 }
                 func_ov002_020dea04();
             }
@@ -1977,7 +1977,7 @@ void CFieldTargetClearState::func_ov002_020df30c(s32 a1, struct Vec2 a2, s32 a3)
     EnvEffectParams sp0;
 
     sp0.mEffectId = a1;
-    sp0.mPosition = *(struct Unk02023f64 *) &a2;
+    sp0.mPosition = *(struct EnvEffectPoint *) &a2;
     sp0.mSortsByY = 0;
     sp0.mDrawOrder = (a2.mY >> 0xc) + 0x80 + mUnk_2cc;
     sp0.mStartDelay = a3;

@@ -43,7 +43,7 @@ struct Unkov002_020d4140D;
 struct Unkov002_020dcee0;
 struct Unkov002_020ea54cB;
 struct Unkov002_020f4670;
-class UnkStruct_0204e5d0;
+class CommuMessageBar;
 class CFieldContext;
 struct Unkov002_02126138;
 struct Unkov003_020fc6b8B;

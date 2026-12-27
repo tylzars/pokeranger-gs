@@ -91,7 +91,7 @@ void CCommuIcon::Update(s32 elapsedFrames) {
             }
             CCommuFieldUpper *fieldUpper = gCommuFieldUpper;
             if (fieldUpper) {
-                fieldUpper->mNormalScreen->mMessageBar->func_0204ef0c(messageId);
+                fieldUpper->mNormalScreen->mMessageBar->RequestMessage(messageId);
             }
             mActors[i]->func_v5(1, 1);
             mActors[i]->SetFacingAngle(0);

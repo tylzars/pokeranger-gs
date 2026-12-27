@@ -1437,8 +1437,8 @@ void CFieldPlayerControl::func_ov002_02104cdc(CFieldContext *a1) {
                 *(Vec2 *) &v2.mPosition = *mUnk_08->GetPosition();
                 v4 = (s16 *) mUnk_08->mAnimPlayer.GetPoint(1);
                 if (v4) {
-                    v2.mPosition.mUnk_00 += v4[0] << 4;
-                    v2.mPosition.mUnk_04 += (v4[1] - v4[2]) << 4;
+                    v2.mPosition.mX += v4[0] << 4;
+                    v2.mPosition.mY += (v4[1] - v4[2]) << 4;
                 }
                 gEnvEffectManage.SpawnEffect((&v2));
                 a1->mUnk_b0.mUnk_5c = 1;

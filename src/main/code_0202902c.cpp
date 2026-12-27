@@ -139,15 +139,15 @@ void CEnvEffectBase::Release() {
 
 // Sets the draw matrix at this depth and returns the depth units taken.
 s32 CEnvEffectBase::func_v2(s32 depth, struct Vec2 *camera) {
-    struct Unk02023f64 *cameraPos = (struct Unk02023f64 *) camera;
-    struct Unk02023f64 position __attribute__((aligned(4)));
+    struct EnvEffectPoint *cameraPos = (struct EnvEffectPoint *) camera;
+    struct EnvEffectPoint position __attribute__((aligned(4)));
 
     G3_RestoreMtx(0);
     if (mFollowsCamera == TRUE) {
-        s32 cameraY = cameraPos->mUnk_04;
-        position.mUnk_00 = (cameraPos->mUnk_00 >> 12) - 128;
-        position.mUnk_04 = (cameraY >> 12) - 96;
-        G3_Translate(position.mUnk_00, position.mUnk_04, depth + mDepthCount);
+        s32 cameraY = cameraPos->mY;
+        position.mX = (cameraPos->mX >> 12) - 128;
+        position.mY = (cameraY >> 12) - 96;
+        G3_Translate(position.mX, position.mY, depth + mDepthCount);
     } else {
         G3_Translate(0, 0, depth + mDepthCount);
     }

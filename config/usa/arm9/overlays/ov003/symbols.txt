@@ -1953,11 +1953,11 @@ _ZN17Unkov003_0211926419func_ov003_021193dcEv kind:function(arm,size=0x18) addr:
 _ZN17Unkov003_0211926419func_ov003_021193f4Ei kind:function(arm,size=0x194) addr:0x021193f4
 _ZN17Unkov003_0211926419func_ov003_02119588Ev kind:function(arm,size=0x30) addr:0x02119588
 @6858 kind:data(any) addr:0x021195b8 local
-@8512 kind:data(any) addr:0x021195d0 local
+@8511 kind:data(any) addr:0x021195d0 local
 data_ov003_021195e0 kind:data(any) addr:0x021195e0
 data_ov003_021195e8 kind:data(any) addr:0x021195e8
-@9273 kind:data(any) addr:0x02119628 local
-@9240 kind:data(any) addr:0x02119638 local
+@9272 kind:data(any) addr:0x02119628 local
+@9239 kind:data(any) addr:0x02119638 local
 data_ov003_02119654 kind:data(any) addr:0x02119654 local
 data_ov003_0211966c kind:data(any) addr:0x0211966c
 data_ov003_02119688 kind:data(any) addr:0x02119688
@@ -2092,17 +2092,17 @@ _ZTV25CCaptureCommandManageData kind:data(any) addr:0x0211a80c weak
 _ZTS21CCaptureCommandManage kind:data(any) addr:0x0211a81c weak
 _ZTS25CCaptureCommandManageData kind:data(any) addr:0x0211a834 weak
 _ZTV21CCaptureCommandManage kind:data(any) addr:0x0211a850
-__FUNCTION__$8055 kind:data(byte[5]) addr:0x0211a870 local
-__FUNCTION__$8197 kind:data(byte[5]) addr:0x0211a878 local
+__FUNCTION__$8054 kind:data(byte[5]) addr:0x0211a870 local
+__FUNCTION__$8196 kind:data(byte[5]) addr:0x0211a878 local
 _ZTI15CCaptureContext kind:data(any) addr:0x0211a880 weak
 _ZTS15CCaptureContext kind:data(byte[18]) addr:0x0211a888 weak
 data_ov003_0211a89c kind:data(any) addr:0x0211a89c
 data_ov003_0211a8cc kind:data(any) addr:0x0211a8cc
 data_ov003_0211a914 kind:data(any) addr:0x0211a914
 _ZTV15CCaptureContext kind:data(any) addr:0x0211aa28
-@9469 kind:data(byte[19]) addr:0x0211aa88 local
-@9532 kind:data(byte[5]) addr:0x0211aa9c local
-@9533 kind:data(byte[5]) addr:0x0211aaa4 local
+@9468 kind:data(byte[19]) addr:0x0211aa88 local
+@9531 kind:data(byte[5]) addr:0x0211aa9c local
+@9532 kind:data(byte[5]) addr:0x0211aaa4 local
 _ZTI35CCapturePokemonSkillActorDataManage kind:data(any) addr:0x0211aaac weak
 _ZTI34CCaptureBeforeEventActorDataManage kind:data(any) addr:0x0211aab8 weak
 _ZTI23CCaptureActorDataManage kind:data(any) addr:0x0211aac4 weak
@@ -2444,14 +2444,14 @@ data_ov003_0211de04 kind:bss(size=0x2c) addr:0x0211de04
 data_ov003_0211de30 kind:bss(size=0x100) addr:0x0211de30
 @6613 kind:bss addr:0x0211df30 local
 data_ov003_0211df3c kind:bss(size=0x1ec) addr:0x0211df3c
-@8150 kind:bss addr:0x0211e128 local
+@8149 kind:bss addr:0x0211e128 local
 data_ov003_0211e134 kind:bss(size=0xf0) addr:0x0211e134
 data_ov003_0211e224 kind:bss addr:0x0211e224
 data_ov003_0211e228 kind:bss addr:0x0211e228
 data_ov003_0211e22c kind:bss addr:0x0211e22c
 data_ov003_0211e230 kind:bss addr:0x0211e230
 data_ov003_0211e234 kind:bss addr:0x0211e234
-@8051 kind:bss addr:0x0211e238 local
+@8050 kind:bss addr:0x0211e238 local
 data_ov003_0211e244 kind:bss(size=0x204) addr:0x0211e244
 @5565 kind:bss addr:0x0211e448 local
 @5564 kind:bss addr:0x0211e454 local
@@ -2460,22 +2460,22 @@ data_ov003_0211e46c kind:bss addr:0x0211e46c
 data_ov003_0211e4a4 kind:bss addr:0x0211e4a4
 data_ov003_0211e4dc kind:bss(size=0x38) addr:0x0211e4dc
 data_ov003_0211e514 kind:bss(size=0x4) addr:0x0211e514
-@6867 kind:bss addr:0x0211e518 local
+@6866 kind:bss addr:0x0211e518 local
 data_ov003_0211e524 kind:bss(size=0x14) addr:0x0211e524
 data_ov003_0211e538 kind:bss addr:0x0211e538
-@7323 kind:bss(size=0xc) addr:0x0211e540 local
+@7322 kind:bss(size=0xc) addr:0x0211e540 local
 @6804 kind:bss addr:0x0211e54c local
 data_ov003_0211e558 kind:bss(size=0x24) addr:0x0211e558
 data_ov003_0211e57c kind:bss addr:0x0211e57c
-@6657 kind:bss addr:0x0211e588 local
-@6658 kind:bss addr:0x0211e594 local
+@6656 kind:bss addr:0x0211e588 local
+@6657 kind:bss addr:0x0211e594 local
 data_ov003_0211e5a0 kind:bss addr:0x0211e5a0
 data_ov003_0211e5bc kind:bss addr:0x0211e5bc
 data_ov003_0211e5d8 kind:bss(size=0x80) addr:0x0211e5d8
 data_ov003_0211e658 kind:bss(size=0x4) addr:0x0211e658
 data_ov003_0211e65c kind:bss(size=0x38) addr:0x0211e65c
 data_ov003_0211e694 kind:bss(size=0x1) addr:0x0211e694
-@6904 kind:bss addr:0x0211e698 local
+@6903 kind:bss addr:0x0211e698 local
 data_ov003_0211e6a4 kind:bss(size=0x3abc) addr:0x0211e6a4
 data_ov003_02122160 kind:bss addr:0x02122160
 data_ov003_02122164 kind:bss addr:0x02122164
@@ -2529,7 +2529,7 @@ data_ov003_021258bc kind:bss addr:0x021258bc
 data_ov003_021258dc kind:bss(size=0x97c) addr:0x021258dc
 @7703 kind:bss addr:0x02126258 local
 data_ov003_02126264 kind:bss(size=0x98) addr:0x02126264
-@7794 kind:bss addr:0x021262fc local
+@7793 kind:bss addr:0x021262fc local
 data_ov003_02126308 kind:bss(size=0x20) addr:0x02126308
 @7449 kind:bss addr:0x02126328 local
 data_ov003_02126334 kind:bss(size=0xbc) addr:0x02126334

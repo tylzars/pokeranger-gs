@@ -59,22 +59,22 @@
 #include "main/code_02003060.h"
 #include "fixed_arctangent.h"
 
-void CActorEffectBullet::func_v2(s32 a1) {
-    CActorEffect::func_v2(a1);
+void CActorEffectBullet::func_v2(s32 elapsedFrames) {
+    CActorEffect::func_v2(elapsedFrames);
 }
 
 void CActorEffectBullet::func_v3() {
     CActorEffect::func_v3();
 }
 
-s32 CActorEffectBullet::func_v22(s32 a1, s32 a2, s32 a3) {
-    CActorEffect::func_v22(a1, a2, a3);
+s32 CActorEffectBullet::StartEffect(s32 startDuration, s32 mainDuration, s32 endDuration) {
+    CActorEffect::StartEffect(startDuration, mainDuration, endDuration);
 }
 
-s32 CActorEffectBullet::func_v23(s32 a1) {
-    CActorEffect::func_v23(a1);
+s32 CActorEffectBullet::StopEffect(s32 endDuration) {
+    CActorEffect::StopEffect(endDuration);
 }
 
-void CActorEffectBullet::func_v28(void *a1) {
-    MIi_CpuCopyFast(a1, &mUnk_224, 0x20);
+void CActorEffectBullet::SetMotionParamsTwin(void *params) {
+    MIi_CpuCopyFast(params, &mMotionParams, 0x20);
 }

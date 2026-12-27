@@ -63,10 +63,10 @@ void CFieldActorManage::func_ov002_02105c3c() {
     for (; v1 < mCapacity; v1++) {
         v2 = (CFieldNpc *) mActors[v1];
         if (v2 && v2->mEnabled != 0) {
-            switch (v2->mUnk_1d8.mUnk_3b4) {
+            switch (v2->mUnk_1d8.mKind) {
                 case 7:
                 case 8:
-                    v2->mUnk_1d8.func_0204f508();
+                    v2->mUnk_1d8.Hide();
                     break;
             }
         }
@@ -104,7 +104,7 @@ void CFieldActorManage::func_ov002_02105cac() {
                     break;
             }
             if (v5 > 0 && (v6 = (CFieldNpc *) FindActor(v3->mUnk_08))) {
-                v6->mUnk_1d8.func_0204f3a8(v5);
+                v6->mUnk_1d8.Show(v5);
                 v6->func_ov002_020f7fdc();
             }
         }

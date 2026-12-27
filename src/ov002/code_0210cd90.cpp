@@ -335,7 +335,7 @@ void CCommuContext::func_v4(s32 a, CCommuDataManager *b) {
                             p->SetFacingAngle(gCommuData.mPlayers[i].mPlayerState.mAngle);
                             p->func_ov002_0210b72c();
                         }
-                    } else if (p->mUnk_7f4 != 3 && p->mUnk_7f4 != 5 && p->mUnk_1d8.mUnk_3b4 == 4) {
+                    } else if (p->mUnk_7f4 != 3 && p->mUnk_7f4 != 5 && p->mUnk_1d8.mKind == 4) {
                         p->func_ov002_0210b764();
                     }
                     if (!v5 || func_ov002_0210dccc_inline2(i, q)) {

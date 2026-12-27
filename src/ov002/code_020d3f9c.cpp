@@ -1295,13 +1295,13 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                 if (mUnk_22ba == 1 && (d->mUnk_12 & 0x10) != 0) {
                     CActorEffect *t = mUnk_22fc.func_v9(0);
 
-                    t->func_02051784(1, mUnk_22c4.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
+                    t->SetStateData(1, mUnk_22c4.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
                     p->mUnk_5b0[0] = t;
                     p->mUnk_5d0[0] = 1;
                     p->mUnk_5c0[0] = -1;
                     t->SetColor(0x1f);
                     t->SetPosition(p->GetPosition());
-                    t->func_v22(0, -1, 0);
+                    t->StartEffect(0, -1, 0);
                     t->mFixedSortKey = 0x81f;
                     t->mUsesFixedSortKey = 1;
                     mUnk_22fc.func_ov002_020db248(t, 0);
@@ -1411,9 +1411,9 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                             f++;
                         }
                         t = mUnk_22fc.func_v9(0);
-                        t->func_02051784(1, mUnk_1edc.FindOrLoadData(f, 1, 5, 0, 0, 0, 0, 0, 0));
+                        t->SetStateData(1, mUnk_1edc.FindOrLoadData(f, 1, 5, 0, 0, 0, 0, 0, 0));
                         t->mUsesFixedSortKey = 1;
-                        t->func_v22(0, -1, 0);
+                        t->StartEffect(0, -1, 0);
                         t->mAlpha = 0x10;
                         mUnk_22fc.func_ov002_020db248(t, 0);
                         mUnk_22fc.func_ov002_020db310(t, 0);
@@ -1498,12 +1498,12 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                             struct UnkS16x3 *w1;
                             CActorEffect *t = mUnk_22fc.func_v9(0);
 
-                            t->func_02051784(1, mUnk_22c4.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
+                            t->SetStateData(1, mUnk_22c4.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
                             p->mUnk_5b0[0] = t;
                             p->mUnk_5d0[0] = 1;
                             p->mUnk_5c0[0] = 1;
                             t->SetColor(0x1f);
-                            t->func_v22(f, -1, 0);
+                            t->StartEffect(f, -1, 0);
                             t->mFixedSortKey = 0x81f;
                             t->mUsesFixedSortKey = 1;
                             mUnk_22fc.func_ov002_020db248(t, 1);
@@ -1523,12 +1523,12 @@ void CFieldContext::func_ov002_020d6408(Unk0203f4a8 *a, s32 b, s32 c) {
                                 struct UnkS16x3 *w1;
                                 CActorEffect *t = mUnk_22fc.func_v9(0);
 
-                                t->func_02051784(1, mUnk_22c4.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
+                                t->SetStateData(1, mUnk_22c4.FindOrLoadData(0x18e5, 1, 5, 0, 0, 0, 0, 0, 0));
                                 p->mUnk_5b0[i1] = t;
                                 p->mUnk_5d0[i1] = 1;
                                 p->mUnk_5c0[i1] = i1 + 1;
                                 t->SetColor(0x3ff);
-                                t->func_v22(f, -1, 0);
+                                t->StartEffect(f, -1, 0);
                                 t->mFixedSortKey = 0x81f;
                                 t->mUsesFixedSortKey = 1;
                                 mUnk_22fc.func_ov002_020db248(t, 1);
@@ -2489,7 +2489,7 @@ void CFieldTargetObject::Disable() {
     for (s32 v1 = 0; v1 < 4; v1++) {
         v2 = mUnk_5b0[v1];
         if (v2) {
-            v2->func_v23(0);
+            v2->StopEffect(0);
         }
     }
     mUnk_818.mUnk_18 = mUnk_818.mUnk_18 & ~2;

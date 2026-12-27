@@ -1397,8 +1397,8 @@ void CEnvEffMassEmitter::AdvanceFlashingOrbitParticle(struct MassEmitterParticle
     if (particle->mDelayTimer == 1) {
         EnvEffectParams params;
         params.mEffectId = 0x54;
-        params.mPosition.mUnk_00 = sprite->mPosition.mX;
-        params.mPosition.mUnk_04 = sprite->mPosition.mY;
+        params.mPosition.mX = sprite->mPosition.mX;
+        params.mPosition.mY = sprite->mPosition.mY;
         gEnvEffectManage.SpawnEffect(&params);
         particle->mDelayTimer = 0;
     }

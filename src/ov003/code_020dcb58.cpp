@@ -2628,18 +2628,18 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
                 for (v9 = 0; v9 < v10; v9++) {
                     v11 = v9 < v6->mUnk_18c ? &v6->mUnk_198[v9] : 0;
                     v13 = 0;
-                    if (v11->mUnk_1e6 != 0 && v11->mUnk_1e6 != 4) {
+                    if (v11->mEffectState != EFFECT_STATE_NONE && v11->mEffectState != EFFECT_STATE_DONE) {
                         v13 = 1;
                     }
                     if (v13 != 0 && v11->func_02056c28(0) != 0) {
                         v7 = &b1c;
                         v8 = &b2c;
-                        if (v11->mUnk_242 != 7) {
-                            v14 = v11->mUnk_218;
-                            v15 = v11->mUnk_21c;
+                        if (v11->mMotionKind != EFFECT_MOTION_RAY) {
+                            v14 = v11->mHitX;
+                            v15 = v11->mHitY;
                             b2c.x = v14;
                             b2c.y = v15;
-                            v14 = v11->mUnk_220;
+                            v14 = v11->mHitRadius;
                             b2c.z = v14;
                             if (v14 != 0) {
                                 if (v14 < 0x14000) {
@@ -2678,12 +2678,12 @@ s32 CCapturePlayer::func_ov003_020e1c74() {
                                 }
                             }
                         } else {
-                            v14 = v11->mUnk_208.mX;
-                            v15 = v11->mUnk_208.mY;
+                            v14 = v11->mRayStart.mX;
+                            v15 = v11->mRayStart.mY;
                             b1c.mUnk_00.mX = v14;
                             b1c.mUnk_00.mY = v15;
-                            v14 = v11->mUnk_210.mX;
-                            v15 = v11->mUnk_210.mY;
+                            v14 = v11->mRayEnd.mX;
+                            v15 = v11->mRayEnd.mY;
                             b1c.mUnk_08.mX = v14;
                             b1c.mUnk_08.mY = v15;
                             v14 = v11->func_02056c70();

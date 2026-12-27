@@ -10,7 +10,7 @@ class MenuManager;
 struct Unk01ff8050B;
 struct Unk02016538;
 struct CommuAreaObjectEntry;
-class UnkStruct_0204e5d0;
+class CommuMessageBar;
 class CCommuDataManager;
 class CCommuFieldUpperNormal;
 class CCommuFieldUpperMap;
@@ -140,7 +140,7 @@ public:
     /* 14a */ u8 pad_14a[0x2];
     /* 14c */ s32 mSlotAids[4];
     /* 15c */ s32 mShownSlotAids[4];
-    /* 16c */ class UnkStruct_0204e5d0 *mMessageBar;
+    /* 16c */ class CommuMessageBar *mMessageBar;
     /* 170 */ s32 mShownPlayerSexes[4];
     /* 180 */ struct ObjFiles *mPaletteFiles;
     /* 184 */ u8 mStateIconPalettes[0x100];

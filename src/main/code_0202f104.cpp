@@ -63,10 +63,10 @@ void CEnvEffectEmitter::SetupFromParams(EnvEffectParams *a1, Unk020268d4 *a2) {
     mEffectId = a1->mEffectId;
     mParamRecords[0] = a2->mUnk_10;
     mAnimRecords[0] = a2->mUnk_14;
-    mUnk_60 = a1->mPosition.mUnk_00;
-    mUnk_64 = a1->mPosition.mUnk_04;
-    mEndPosition.mX = a1->mEndPosition.mUnk_00;
-    mEndPosition.mY = a1->mEndPosition.mUnk_04;
+    mUnk_60 = a1->mPosition.mX;
+    mUnk_64 = a1->mPosition.mY;
+    mEndPosition.mX = a1->mEndPosition.mX;
+    mEndPosition.mY = a1->mEndPosition.mY;
     mRecordCount = 1;
     mTimer = a1->mDuration;
     mScaleX = a1->mScaleX;
@@ -181,12 +181,12 @@ void CEnvEffectEmitter::UpdateFrame() {
                     if (v5) {
                         v7 = (MATH_Rand16_i(&gRandContext, v1->mSpreadY) - v5) << 12;
                     }
-                    v2.mPosition.mUnk_00 = mPositionX + v6;
-                    v2.mPosition.mUnk_04 = mPositionY + v7;
+                    v2.mPosition.mX = mPositionX + v6;
+                    v2.mPosition.mY = mPositionY + v7;
                     if (v2.mParamIndex == 0x20) {
                         v2.mEffectId = 45;
                         v2.mDuration = mTimer + 2;
-                        v2.mDrawOrder = (v2.mPosition.mUnk_04 >> 12) - 33;
+                        v2.mDrawOrder = (v2.mPosition.mY >> 12) - 33;
                         v2.mSortsByY = FALSE;
                     }
                     if (mEndPosition.mX != 0xffff) {
@@ -226,8 +226,8 @@ void CEnvEffectEmitter::EmitRing(EnvEmitterRecord *a1, EnvEffectParams *a2) {
     }
     v3 = 0;
     while (v3 < v1) {
-        a2->mPosition.mUnk_00 = mPositionX;
-        a2->mPosition.mUnk_04 = mPositionY;
+        a2->mPosition.mX = mPositionX;
+        a2->mPosition.mY = mPositionY;
         a2->mEffectId = GetEffectId();
         a2->mDuration = 8;
         a2->mTravelFrames = 8;

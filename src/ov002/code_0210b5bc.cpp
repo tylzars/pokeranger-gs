@@ -132,15 +132,15 @@ void CCommuPlayer::func_v3() {
 
 void CCommuPlayer::func_ov002_0210b72c() {
     func_ov002_02100678();
-    if (mUnk_1d8.mUnk_3b4 == 4) {
+    if (mUnk_1d8.mKind == 4) {
         return;
     }
-    mUnk_1d8.func_0204f3a8(4);
+    mUnk_1d8.Show(4);
     gSoundManager.StartSeqArc(0);
 }
 
 void CCommuPlayer::func_ov002_0210b764() {
-    mUnk_1d8.func_0204f508();
+    mUnk_1d8.Hide();
 }
 
 void CCommuPlayer::func_ov002_0210b774(s32 a1) {
@@ -263,7 +263,7 @@ void CCommuPlayer::func_v35() {
     a0->mUnk_848 = 0;
     a0->SetColor(0x7fff);
     a0->mAlpha = 0x1f;
-    a0->mUnk_1d8.func_0204f508();
+    a0->mUnk_1d8.Hide();
     a0->ClearSolidColor();
     v1 = a0->mUnk_7f4;
     if (v1 == 3 || v1 == 8) {

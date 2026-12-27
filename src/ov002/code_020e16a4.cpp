@@ -333,7 +333,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                         mUnk_120[i] = -1;
                         mUnk_170 = n << 4 | 0x2000 | i;
                         if (((u32) mUnk_148[i] >> 16 & 0xfff) == 0x803) {
-                            func_ov002_020e18b4_inline8(&data_020bd32c, data_020bd2ac.func_0204eff4() == 1000);
+                            func_ov002_020e18b4_inline8(&data_020bd32c, gSignSceneData.GetSignScore() == 1000);
                         }
                         s->SetData(r, a1->func_ov002_020da3fc(n));
                         s->Enable();
@@ -410,7 +410,7 @@ void CFieldAuthoringEventState::Proc(CFieldContext *a1, s32 a2) {
                             b = 1;
                             mUnk_170 = n << 4 | 0x2000 | i;
                             if (((u32) mUnk_148[i] >> 16 & 0xfff) == 0x803) {
-                                func_ov002_020e18b4_inline8(&data_020bd32c, data_020bd2ac.func_0204eff4() == 1000);
+                                func_ov002_020e18b4_inline8(&data_020bd32c, gSignSceneData.GetSignScore() == 1000);
                             }
                             mUnk_178 = 1;
                             break;

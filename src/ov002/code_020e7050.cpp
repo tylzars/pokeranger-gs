@@ -138,7 +138,7 @@ void CMultiPlayPartnerAddFieldPartyState::Proc(CFieldContext *a, s32 a2) {
             if (mUnk_0c.func_ov002_020f6258(&a->mUnk_1e34, c->mUnk_00 + 0x6b7, 3, 12, a->func_ov002_020da130(mUnk_64),
                                             a->func_ov002_020da178(), 0, 0, 0, 0)) {
                 data_020bd32c.func_0205c790(mUnk_50, 0x58010fff, -1);
-                BOOL e = data_020bd2ac.func_0204eff4() == 1000;
+                BOOL e = gSignSceneData.GetSignScore() == 1000;
                 data_020bd32c.func_0205c3a4_inline()->mUnk_00_12 = e;
             }
             mUnk_04 = 1;

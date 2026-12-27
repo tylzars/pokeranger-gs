@@ -156,11 +156,11 @@ _ZTS18CDoubleScreenActor kind:data(byte[21]) addr:0x020d29ec weak
 _ZTS19CDoubleScreenObject kind:data(byte[22]) addr:0x020d2a04 weak
 _ZTV19CDoubleScreenObject kind:data(any) addr:0x020d2a1c
 _ZTV18CDoubleScreenActor kind:data(any) addr:0x020d2a7c
-@4537 kind:data(byte[5]) addr:0x020d2adc local
-@4538 kind:data(byte[5]) addr:0x020d2ae4 local
+@4536 kind:data(byte[5]) addr:0x020d2adc local
+@4537 kind:data(byte[5]) addr:0x020d2ae4 local
 data_ov025_020d2b00 kind:bss addr:0x020d2b00
 @5657 kind:bss addr:0x020d2b04 local
 data_ov025_020d2b10 kind:bss(size=0x3e0) addr:0x020d2b10
 data_ov025_020d2ef0 kind:bss(size=0x20) addr:0x020d2ef0
-@4556 kind:bss addr:0x020d2f10 local
+@4555 kind:bss addr:0x020d2f10 local
 data_ov025_020d2f1c kind:bss(size=0x18) addr:0x020d2f1c

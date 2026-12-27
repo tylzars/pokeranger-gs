@@ -31,8 +31,8 @@
 void CActorEffectPokemonSkill::func_02056878(struct Unk02055da8C *a1) {
     mUnk_26c = a1;
     if (a1) {
-        mUnk_1e4 = a1->mUnk_20;
-        mUnk_1e5 = mUnk_26c->mUnk_21;
+        mStartFadeKind = a1->mUnk_20;
+        mEndFadeKind = mUnk_26c->mUnk_21;
     }
     mUnk_271 = 0;
     mUnk_270 = 0;
@@ -41,7 +41,7 @@ void CActorEffectPokemonSkill::func_02056878(struct Unk02055da8C *a1) {
 void CActorEffectPokemonSkill::func_v2(s32 a1) {
     s32 v1;
 
-    if (mUnk_242 == 7) {
+    if (mMotionKind == EFFECT_MOTION_RAY) {
         mUnk_271 |= 1;
     }
     v1 = mUnk_270;
@@ -70,17 +70,17 @@ void CActorEffectPokemonSkill::func_020568f4() {
     s32 v15;
 
     if ((mUnk_271 & 1) == 0 && (v2 = mUnk_26c)) {
-        v3 = mUnk_1e6;
+        v3 = mEffectState;
         v4 = mDrawImp.mScaleX;
         v5 = mDrawImp.mScaleY;
         switch (v3) {
-            case 1:
+            case EFFECT_STATE_START:
                 v6 = v2->mUnk_00;
                 v7 = v2->mUnk_02;
                 v4 = FX_Mul(v4, v6);
                 v5 = FX_Mul(v5, v7);
                 break;
-            case 2:
+            case EFFECT_STATE_MAIN:
                 v8 = v2->mUnk_04;
                 v9 = v2->mUnk_06;
                 v4 = FX_Mul(v4, v8);
@@ -89,7 +89,7 @@ void CActorEffectPokemonSkill::func_020568f4() {
                 v5 = (v10 >> 12);
                 mDrawImp.mScaleY = v5;
                 break;
-            case 3:
+            case EFFECT_STATE_END:
                 v11 = v2->mUnk_08;
                 v12 = v2->mUnk_0a;
                 v4 = FX_Mul(v4, v11);
@@ -136,14 +136,14 @@ void CActorEffectPokemonSkill::func_02056a44() {
     s64 v11;
     s32 v12;
 
-    v1 = mUnk_1e6;
+    v1 = mEffectState;
     if ((u32) ((v1 + 0xff) & 0xff) > 2) {
         return;
     }
-    if (v1 == 1) {
-        mUnk_218 = GetPosition()->mX + (mUnk_26c->mUnk_1a * 0x1000);
+    if (v1 == EFFECT_STATE_START) {
+        mHitX = GetPosition()->mX + (mUnk_26c->mUnk_1a * 0x1000);
         v3 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-        mUnk_21c = GetPosition()->mY - v3 + (mUnk_26c->mUnk_1c * 0x1000);
+        mHitY = GetPosition()->mY - v3 + (mUnk_26c->mUnk_1c * 0x1000);
         v4 = mUnk_26c->mUnk_14 * 0x1000;
         v5 = mDrawImp.mScaleX;
         v6 = (s64) v4 * v5;
@@ -151,12 +151,12 @@ void CActorEffectPokemonSkill::func_02056a44() {
         if (v7 < 0) {
             v7 = -v7;
         }
-        mUnk_220 = v7;
+        mHitRadius = v7;
         return;
     }
-    mUnk_218 = GetPosition()->mX + (mUnk_26c->mUnk_1b * 0x1000);
+    mHitX = GetPosition()->mX + (mUnk_26c->mUnk_1b * 0x1000);
     v8 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-    mUnk_21c = GetPosition()->mY - v8 + (mUnk_26c->mUnk_1d << 0xc);
+    mHitY = GetPosition()->mY - v8 + (mUnk_26c->mUnk_1d << 0xc);
     v9 = mUnk_26c->mUnk_15 << 0xc;
     v10 = mDrawImp.mScaleX;
     v11 = (s64) v9 * v10;
@@ -164,41 +164,41 @@ void CActorEffectPokemonSkill::func_02056a44() {
     if (v12 < 0) {
         v12 = -v12;
     }
-    mUnk_220 = v12;
+    mHitRadius = v12;
 }
 
-void CActorEffectPokemonSkill::func_v26() {
+void CActorEffectPokemonSkill::SetupStateAnim() {
     ActorData *v1;
 
-    CActorEffect::func_v26();
+    CActorEffect::SetupStateAnim();
     v1 = mData;
-    if (v1 == mUnk_260[0]) {
+    if (v1 == mStateData[0]) {
         mDrawImp.mPaletteNumber = mUnk_26c->mUnk_16;
         return;
     }
-    if (v1 == mUnk_260[1]) {
+    if (v1 == mStateData[1]) {
         mDrawImp.mPaletteNumber = mUnk_26c->mUnk_17;
         return;
     }
-    if (v1 == mUnk_260[2]) {
+    if (v1 == mStateData[2]) {
         mDrawImp.mPaletteNumber = mUnk_26c->mUnk_18;
     }
 }
 
-void CActorEffectPokemonSkill::func_v27() {
+void CActorEffectPokemonSkill::ApplyStateData() {
     ActorData *v1;
 
-    CActorEffect::func_v27();
+    CActorEffect::ApplyStateData();
     v1 = mData;
-    if (v1 == mUnk_260[0]) {
+    if (v1 == mStateData[0]) {
         mDrawImp.mPaletteNumber = mUnk_26c->mUnk_16;
         return;
     }
-    if (v1 == mUnk_260[1]) {
+    if (v1 == mStateData[1]) {
         mDrawImp.mPaletteNumber = mUnk_26c->mUnk_17;
         return;
     }
-    if (v1 == mUnk_260[2]) {
+    if (v1 == mStateData[2]) {
         mDrawImp.mPaletteNumber = mUnk_26c->mUnk_18;
     }
 }
@@ -207,10 +207,10 @@ s32 CActorEffectPokemonSkill::func_02056c28(s32 a1) {
     if ((mUnk_271 & 2) == 0 || mUnk_270 != 0) {
         return 0;
     }
-    if (mUnk_220 == 0) {
+    if (mHitRadius == 0) {
         return 0;
     }
-    return (u32) (mUnk_1e6 - 1) <= 1;
+    return (u32) (mEffectState - 1) <= 1;
 }
 
 s32 CActorEffectPokemonSkill::func_02056c70() {
@@ -222,30 +222,30 @@ s32 CActorEffectPokemonSkill::func_02056c70() {
 
 void CActorEffectPokemonSkill::SaveState(struct Unk02010a20T *a1) {
     CActor::SaveState(a1);
-    a1->mUnk_88 = mUnk_1d4;
-    a1->mUnk_8c = mUnk_1d8;
-    a1->mUnk_90 = mUnk_1dc;
-    a1->mUnk_94 = mUnk_1e0;
-    a1->mUnk_98 = mUnk_1e6;
-    a1->mUnk_99 = mUnk_1e7;
-    a1->mUnk_9a = mUnk_1e9;
-    a1->mUnk_9c = mUnk_1ea;
-    a1->mUnk_9e = mUnk_1ec;
+    a1->mUnk_88 = mStartDuration;
+    a1->mUnk_8c = mMainDuration;
+    a1->mUnk_90 = mEndDuration;
+    a1->mUnk_94 = mStateFrames;
+    a1->mUnk_98 = mEffectState;
+    a1->mUnk_99 = mEnteredState;
+    a1->mUnk_9a = mIsScaleShrinking;
+    a1->mUnk_9c = mMotionAngle;
+    a1->mUnk_9e = mAnglePerCall;
     a1->mUnk_a0 = mDrawImp.mAngle;
-    a1->mUnk_a4 = mUnk_1f0;
-    a1->mUnk_a8 = mUnk_1f4;
-    a1->mUnk_ac = mUnk_1f8;
-    a1->mUnk_b0 = mUnk_1fc;
-    a1->mUnk_b4 = mUnk_200.mX;
-    a1->mUnk_b8 = mUnk_200.mY;
-    a1->mUnk_bc = mUnk_224;
-    a1->mUnk_d8 = mUnk_240;
-    a1->mUnk_da = mUnk_242;
-    a1->mUnk_dc = mUnk_244;
-    a1->mUnk_e0 = mUnk_248;
-    a1->mUnk_e4 = mUnk_24c;
-    a1->mUnk_e8 = mUnk_250;
-    a1->mUnk_f4 = mUnk_25c;
+    a1->mUnk_a4 = mMotionSpeed;
+    a1->mUnk_a8 = mFadeScale;
+    a1->mUnk_ac = mAnimScale;
+    a1->mUnk_b0 = mOrbitRadius;
+    a1->mUnk_b4 = mWaveCenter.mX;
+    a1->mUnk_b8 = mWaveCenter.mY;
+    a1->mUnk_bc = mMotionParams;
+    a1->mUnk_d8 = mIsRotatedToMotion;
+    a1->mUnk_da = mMotionKind;
+    a1->mUnk_dc = mSpeedChangePerCall;
+    a1->mUnk_e0 = mSpeedLimit;
+    a1->mUnk_e4 = mUseSpeedChange;
+    a1->mUnk_e8 = mScaleAnimValues;
+    a1->mUnk_f4 = mScaleAnimKind;
     a1->mUnk_f8 = mUnk_271;
     a1->mUnk_f9 = mEnabled != 0;
 }
@@ -253,37 +253,37 @@ void CActorEffectPokemonSkill::SaveState(struct Unk02010a20T *a1) {
 void CActorEffectPokemonSkill::RestoreState(struct Unk02010a20T *a1) {
     u16 v4;
 
-    mUnk_1d4 = a1->mUnk_88;
-    mUnk_1d8 = a1->mUnk_8c;
-    mUnk_1dc = a1->mUnk_90;
-    mUnk_1e0 = a1->mUnk_94;
-    mUnk_1e6 = a1->mUnk_98;
-    mUnk_1e7 = a1->mUnk_99;
-    mUnk_1e9 = a1->mUnk_9a;
-    mUnk_1ea = a1->mUnk_9c;
-    mUnk_1ec = a1->mUnk_9e;
-    mUnk_1f0 = a1->mUnk_a4;
-    mUnk_1f4 = a1->mUnk_a8;
-    mUnk_1f8 = a1->mUnk_ac;
-    mUnk_1fc = a1->mUnk_b0;
-    mUnk_200.mX = a1->mUnk_b4;
-    mUnk_200.mY = a1->mUnk_b8;
-    mUnk_224 = a1->mUnk_bc;
-    mUnk_240 = a1->mUnk_d8;
-    mUnk_242 = a1->mUnk_da;
-    mUnk_244 = a1->mUnk_dc;
-    mUnk_248 = a1->mUnk_e0;
-    mUnk_24c = a1->mUnk_e4;
-    mUnk_250 = a1->mUnk_e8;
-    mUnk_25c = a1->mUnk_f4;
+    mStartDuration = a1->mUnk_88;
+    mMainDuration = a1->mUnk_8c;
+    mEndDuration = a1->mUnk_90;
+    mStateFrames = a1->mUnk_94;
+    mEffectState = a1->mUnk_98;
+    mEnteredState = a1->mUnk_99;
+    mIsScaleShrinking = a1->mUnk_9a;
+    mMotionAngle = a1->mUnk_9c;
+    mAnglePerCall = a1->mUnk_9e;
+    mMotionSpeed = a1->mUnk_a4;
+    mFadeScale = a1->mUnk_a8;
+    mAnimScale = a1->mUnk_ac;
+    mOrbitRadius = a1->mUnk_b0;
+    mWaveCenter.mX = a1->mUnk_b4;
+    mWaveCenter.mY = a1->mUnk_b8;
+    mMotionParams = a1->mUnk_bc;
+    mIsRotatedToMotion = a1->mUnk_d8;
+    mMotionKind = a1->mUnk_da;
+    mSpeedChangePerCall = a1->mUnk_dc;
+    mSpeedLimit = a1->mUnk_e0;
+    mUseSpeedChange = a1->mUnk_e4;
+    mScaleAnimValues = a1->mUnk_e8;
+    mScaleAnimKind = a1->mUnk_f4;
     mUnk_271 = a1->mUnk_f8;
     if (a1->mUnk_f9 != 0) {
         Enable();
-        func_v27();
+        ApplyStateData();
         v4 = a1->mUnk_a0;
         func_02053858_inline2(v4);
         CActor::RestoreState(a1);
-        func_02050f2c();
+        UpdateFade();
         func_02056a44();
         return;
     }
@@ -294,12 +294,12 @@ void CActorEffectPokemonSkill::func_02056f20(struct Unk02056f20B *a1) {
     struct Vec2 *v1;
     s32 v2;
 
-    a1->mUnk_00 = mUnk_1d4;
-    a1->mUnk_04 = mUnk_1d8;
-    a1->mUnk_08 = mUnk_1dc;
-    a1->mUnk_0c = mUnk_1e0;
-    a1->mUnk_10 = mUnk_1e6;
-    a1->mUnk_11 = mUnk_1e7;
+    a1->mUnk_00 = mStartDuration;
+    a1->mUnk_04 = mMainDuration;
+    a1->mUnk_08 = mEndDuration;
+    a1->mUnk_0c = mStateFrames;
+    a1->mUnk_10 = mEffectState;
+    a1->mUnk_11 = mEnteredState;
     v1 = (GetPosition());
     a1->mUnk_14 = v1->mX;
     a1->mUnk_18 = v1->mY;
@@ -312,18 +312,18 @@ void CActorEffectPokemonSkill::func_02056f20(struct Unk02056f20B *a1) {
 void CActorEffectPokemonSkill::func_02056fa4(Unk02056f20B *a1) {
     s32 v2;
 
-    mUnk_1d4 = a1->mUnk_00;
-    mUnk_1d8 = a1->mUnk_04;
-    mUnk_1dc = a1->mUnk_08;
-    mUnk_1e0 = a1->mUnk_0c;
-    mUnk_1e6 = a1->mUnk_10;
-    mUnk_1e7 = a1->mUnk_11;
+    mStartDuration = a1->mUnk_00;
+    mMainDuration = a1->mUnk_04;
+    mEndDuration = a1->mUnk_08;
+    mStateFrames = a1->mUnk_0c;
+    mEffectState = a1->mUnk_10;
+    mEnteredState = a1->mUnk_11;
     SetPositionXY(a1->mUnk_14, a1->mUnk_18);
     mUnk_271 = a1->mUnk_12;
     if (a1->mUnk_13 != 0) {
         Enable();
-        func_v27();
-        func_0205209c();
+        ApplyStateData();
+        StartScaleAnim();
         func_v5(1, 0);
         v2 = a1->mUnk_1c;
         while (v2 > 0) {
@@ -335,9 +335,9 @@ void CActorEffectPokemonSkill::func_02056fa4(Unk02056f20B *a1) {
                 v2 = 0;
             }
         }
-        mUnk_1f4 = 0x1000;
+        mFadeScale = 0x1000;
         mAlpha = 0x1f;
-        func_02050f2c();
+        UpdateFade();
         func_02056a44();
         return;
     }

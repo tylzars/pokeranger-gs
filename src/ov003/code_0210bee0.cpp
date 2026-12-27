@@ -112,7 +112,7 @@ void CSkyPlayer::func_v2(s32 a1) {
 
     func_ov003_0210c2e8(a1);
     v1 = &mUnk_2c0;
-    v1->func_v0(a1);
+    v1->Update(a1);
     if ((*(volatile s32 *) &mUnk_1e8 & 0x2000000) != 0) {
         mUnk_1e8 = (mUnk_1e8 & ~0x2000000) | 0x40000000;
     }
@@ -894,7 +894,7 @@ void CSkyPlayer::func_v3() {
     func_ov003_0210c724();
     func_ov003_0210d69c();
     if ((mUnk_1e8 & 0x40000000) != 0) {
-        mUnk_2c0.func_0204f71c();
+        mUnk_2c0.Draw();
     }
     if (mUnk_6b8.mEnabled) {
         v1 = &mUnk_6b8;
@@ -937,7 +937,7 @@ struct P2_ {
     s32 x, y;
 };
 static inline CActor *GetIconActor(CActorIcon *icon, s32 i) {
-    return i < 2 ? &icon->mUnk_04[i] : 0;
+    return i < 2 ? &icon->mIcons[i] : 0;
 }
 
 void func_ov003_0210d70c(CSkyPlayer *actor, Unkov003_02122cd8 *a1, CActorDataManage *a2) {
@@ -970,7 +970,7 @@ void func_ov003_0210d70c(CSkyPlayer *actor, Unkov003_02122cd8 *a1, CActorDataMan
     }
     actor->mUnk_8b4.func_ov003_0210b4e0(0x20);
     actor->mUnk_1e8 |= 0x80;
-    actor->mUnk_2c0.func_0204f230(&v2->mUnk_e08, actor, 0, 0, 0x20000);
+    actor->mUnk_2c0.Setup(&v2->mUnk_e08, actor, 0, 0, 0x20000);
     for (s32 i = 0; i < 2; i++) {
         CActor *p = GetIconActor(&actor->mUnk_2c0, i);
         p->mUsesFixedSortKey = 1;
@@ -1098,10 +1098,10 @@ void CSkyPlayer::func_ov003_0210dbcc(s32 a1) {
     }
     v1 = mAnimPlayer.GetPoint(0);
     if (v1) {
-        mUnk_2c0.func_0204f2c4(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
+        mUnk_2c0.SetOffset(v1->mUnk_00 << 4, 0, v1->mUnk_04 - v1->mUnk_02 << 4);
     }
     mUnk_1e8 = mUnk_1e8 | 0x2000000;
-    mUnk_2c0.func_0204f3a8(a1);
+    mUnk_2c0.Show(a1);
 }
 
 void CSkyPlayer::func_ov003_0210dc38() {
@@ -1109,7 +1109,7 @@ void CSkyPlayer::func_ov003_0210dc38() {
         return;
     }
     *(u32 *) &mUnk_1e8 = *(u32 *) &mUnk_1e8 & ~0x42000000;
-    mUnk_2c0.func_0204f508();
+    mUnk_2c0.Hide();
 }
 
 void CSkyPlayer::func_ov003_0210dc60() {

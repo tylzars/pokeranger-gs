@@ -138,7 +138,7 @@ void CGameSystem::InitSystem(struct GameSystemParams *params) {
     gPaletteFiles.LoadPaletteFile(0, 0x1000116);
     gPaletteFiles.LoadPaletteFile(1, 0x1000117);
     gMessageFiles.Init();
-    data_020bd2ac.func_0204efcc(-1);
+    gSignSceneData.SetSignIndex(-1);
     GetBackupScript()->Init();
     gHeaps.SetCurrent(2);
     gScreenFaders.Init();

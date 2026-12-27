@@ -61,14 +61,14 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
             v3 = mUnk_f4;
             v6 = v5 < v3->mUnk_18c ? &v3->mUnk_198[v5] : 0;
             s32 v8 = 0;
-            if (v6->mUnk_1e6 != 0 && v6->mUnk_1e6 != 4) {
+            if (v6->mEffectState != EFFECT_STATE_NONE && v6->mEffectState != EFFECT_STATE_DONE) {
                 v8 = 1;
             }
             if (v8 == 0 || v6->func_02056c28(0) == 0) {
                 continue;
             }
-            if (v6->mUnk_242 != 7) {
-                Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &v6->mUnk_218;
+            if (v6->mMotionKind != EFFECT_MOTION_RAY) {
+                Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &v6->mHitX;
                 v7 = v2->func_ov003_020f3c80(&pos);
                 if (v7 == 0) {
                     continue;
@@ -76,7 +76,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 if (mUnk_4f8->mUnk_09 != 0) {
                     v6->mUnk_270 = mUnk_4f8->mUnk_09 + 1;
                 } else {
-                    v6->func_v23(0);
+                    v6->StopEffect(0);
                 }
                 for (s32 v9 = 0; v9 < 8; v9++) {
                     if (((u32) v7 & (1 << v9)) != 0) {
@@ -115,7 +115,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 struct Unkov003_020eb170D b64;
                 struct Vec2 b24[8];
 
-                b64 = *(struct Unkov003_020eb170D *) &v6->mUnk_208;
+                b64 = *(struct Unkov003_020eb170D *) &v6->mRayStart;
                 v7 = v2->func_ov003_020f3d04(b24, &b64, v6->func_02056c70());
                 if (v7 == 0) {
                     continue;
@@ -123,7 +123,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 if (mUnk_4f8->mUnk_09 != 0) {
                     v6->mUnk_270 = mUnk_4f8->mUnk_09 + 1;
                 } else {
-                    v6->func_v23(0);
+                    v6->StopEffect(0);
                 }
                 for (s32 v11 = 0; v11 < 8; v11++) {
                     if ((v7 & (1 << v11)) != 0) {
@@ -228,8 +228,8 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                             v11 = 0;
                         }
                         if (v11->func_02053858_inline() && v11->func_02056c28(0) != 0) {
-                            if (v11->mUnk_242 != 7) {
-                                Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &v11->mUnk_218;
+                            if (v11->mMotionKind != EFFECT_MOTION_RAY) {
+                                Unkov003_020e16d0V pos = *(Unkov003_020e16d0V *) &v11->mHitX;
                                 if (pos.mUnk_08 != 0) {
                                     v15 = &mUnk_f8;
                                     if (v15->func_v22(&pos) != 0) {
@@ -240,7 +240,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
                             } else {
                                 Quad_b4f4 sp1c;
                                 struct UnkS32x3 sp10;
-                                *&sp1c = *(struct Quad_b4f4 *) &v11->mUnk_208;
+                                *&sp1c = *(struct Quad_b4f4 *) &v11->mRayStart;
                                 v20 = v11->func_02056c70();
                                 set_xy_b4f4(&sp10, mUnk_f8.mUnk_1d4.mX, mUnk_f8.mUnk_1d4.mY);
                                 sp10.mUnk_08 = mUnk_f8.mUnk_1d4.mUnk_08 + v20;

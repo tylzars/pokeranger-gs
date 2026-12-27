@@ -208,7 +208,7 @@ void CCommuFieldTargetClearState::func_ov002_021120a0() {
     v1 = mUnk_08;
     if (v1 != 0) {
         v1->mDrawImp.ClearOutline();
-        mUnk_08->mUnk_1d8.func_0204f508();
+        mUnk_08->mUnk_1d8.Hide();
     }
     v2 = mUnk_0c;
     if (v2 == 0) {
@@ -332,7 +332,7 @@ void CCommuFieldTargetClearState::func_ov002_0211234c() {
     v1 = mUnk_08;
     if (v1 != 0) {
         v1->mDrawImp.ClearOutline();
-        mUnk_08->mUnk_1d8.func_0204f508();
+        mUnk_08->mUnk_1d8.Hide();
     }
     func_ov002_021124c8();
     mUnk_bc = 0xb;

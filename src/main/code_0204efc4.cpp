@@ -1,32 +1,32 @@
 #include "main/code_0204e55c.h"
 
-UnkStruct_020bd2ac data_020bd2ac;
+SignSceneData gSignSceneData;
 
-UnkStruct_020bd2ac::UnkStruct_020bd2ac() {}
+SignSceneData::SignSceneData() {}
 
-UnkStruct_020bd2ac::~UnkStruct_020bd2ac() {}
+SignSceneData::~SignSceneData() {}
 
-struct Unk0204efdc *UnkStruct_020bd2ac::func_0204efcc(s32 a1) {
-    mUnk_00 = a1;
+struct SignSceneDataBase *SignSceneData::SetSignIndex(s32 signIndex) {
+    mSignIndex = signIndex;
     return this;
 }
 
-s32 UnkStruct_020bd2ac::func_0204efd4() {
-    return mUnk_00;
+s32 SignSceneData::GetSignIndex() {
+    return mSignIndex;
 }
 
-void UnkStruct_020bd2ac::func_0204efdc(s32 a1) {
-    mUnk_08 = a1;
+void SignSceneData::SetCaptureBgIndex(s32 bgIndex) {
+    mCaptureBgIndex = bgIndex;
 }
 
-s32 UnkStruct_020bd2ac::func_0204efe4() {
-    return mUnk_08;
+s32 SignSceneData::GetCaptureBgIndex() {
+    return mCaptureBgIndex;
 }
 
-void UnkStruct_020bd2ac::func_0204efec(s32 a1) {
-    mUnk_04 = a1;
+void SignSceneData::SetSignScore(s32 score) {
+    mSignScore = score;
 }
 
-s32 UnkStruct_020bd2ac::func_0204eff4() {
-    return mUnk_04;
+s32 SignSceneData::GetSignScore() {
+    return mSignScore;
 }

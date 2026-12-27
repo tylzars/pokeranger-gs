@@ -230,10 +230,10 @@ void EnvEffectParamsBase::Init() {
     mScaleY = 0;
     mScaleX = 0;
     mSpeed = 0;
-    mPosition.mUnk_00 = 0xffff;
-    mPosition.mUnk_04 = 0xffff;
-    mEndPosition.mUnk_00 = 0xffff;
-    mEndPosition.mUnk_04 = 0xffff;
+    mPosition.mX = 0xffff;
+    mPosition.mY = 0xffff;
+    mEndPosition.mX = 0xffff;
+    mEndPosition.mY = 0xffff;
     mRepeatMode = 0;
     mFlipMode = 0;
     mPolygonId = -1;
@@ -714,8 +714,8 @@ s32 EnvEffectManage::AddEmitter(s32 emitterNumber, EnvEffectParams *params) {
                 s32 j;
 
                 MIi_CpuClear16(0, &emitterSetup, sizeof(emitterSetup));
-                emitterSetup.mPositionX = params->mPosition.mUnk_00;
-                emitterSetup.mPositionY = params->mPosition.mUnk_04;
+                emitterSetup.mPositionX = params->mPosition.mX;
+                emitterSetup.mPositionY = params->mPosition.mY;
                 emitterSetup.mOverrides[0].mUnk_00 = params->mAngle;
                 emitterSetup.mAngle = params->mAngle;
                 emitterSetup.mOverrides[0].mUnk_02 = params->mDuration;
@@ -755,12 +755,12 @@ static inline u16 CreateEffect_inline(u32 a) {
     return (gRandContext.mValue >> 16) * a >> 16;
 }
 
-static inline void CreateEffect_inline2(struct Unk02023f64 *a, struct Unk02023f64 *b) {
+static inline void CreateEffect_inline2(struct EnvEffectPoint *a, struct EnvEffectPoint *b) {
     s32 c[2];
 
-    c[0] = a->mUnk_00 + ((s32 *) b)[0];
-    c[1] = a->mUnk_04 + ((s32 *) b)[1];
-    *a = *(struct Unk02023f64 *) c;
+    c[0] = a->mX + ((s32 *) b)[0];
+    c[1] = a->mY + ((s32 *) b)[1];
+    *a = *(struct EnvEffectPoint *) c;
 }
 
 CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *params, s32 partIndex) {
@@ -819,13 +819,13 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             isHandled = TRUE;
             break;
         case 0x91: {
-            struct Unk02023f64 f;
+            struct EnvEffectPoint f;
             if (partIndex == 1) {
-                f.mUnk_00 = (8 - CreateEffect_inline(4)) << 12;
-                f.mUnk_04 = 0x4000;
+                f.mX = (8 - CreateEffect_inline(4)) << 12;
+                f.mY = 0x4000;
             } else {
-                f.mUnk_00 = (8 - CreateEffect_inline(4)) << 12;
-                f.mUnk_04 = -0x1c000;
+                f.mX = (8 - CreateEffect_inline(4)) << 12;
+                f.mY = -0x1c000;
             }
             CreateEffect_inline2(&params->mPosition, &f);
             break;
@@ -834,16 +834,16 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
             gSoundManager.StartSeqArc(0xa4);
             break;
         case 0x90: {
-            struct Unk02023f64 f;
+            struct EnvEffectPoint f;
             if (partIndex == 1) {
-                f.mUnk_00 = (12 - CreateEffect_inline(4)) << 12;
-                f.mUnk_04 = (CreateEffect_inline(4) + 4) << 12;
+                f.mX = (12 - CreateEffect_inline(4)) << 12;
+                f.mY = (CreateEffect_inline(4) + 4) << 12;
             } else if (partIndex == 2) {
-                f.mUnk_00 = (-12 - CreateEffect_inline(8)) << 12;
-                f.mUnk_04 = (-4 - CreateEffect_inline(4)) << 12;
+                f.mX = (-12 - CreateEffect_inline(8)) << 12;
+                f.mY = (-4 - CreateEffect_inline(4)) << 12;
             } else {
-                f.mUnk_00 = 0;
-                f.mUnk_04 = 0x8000;
+                f.mX = 0;
+                f.mY = 0x8000;
                 gSoundManager.StartSeqArc(0xa4);
             }
             CreateEffect_inline2(&params->mPosition, &f);
@@ -862,8 +862,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0xe: {
             struct Unk020270cc f;
             FillEffectSetup(effectId, &f);
-            f.mUnk_08 = params->mPosition.mUnk_00 >> 12;
-            f.mUnk_0c = params->mPosition.mUnk_04 >> 12;
+            f.mUnk_08 = params->mPosition.mX >> 12;
+            f.mUnk_0c = params->mPosition.mY >> 12;
             effect = new CEnvEffectRoar();
             effect->Reset();
             effect->Setup(&f);
@@ -883,8 +883,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0x80: {
             struct Unk020270cc f;
             FillEffectSetup(effectId, &f);
-            f.mUnk_08 = params->mPosition.mUnk_00 >> 12;
-            f.mUnk_0c = params->mPosition.mUnk_04 >> 12;
+            f.mUnk_08 = params->mPosition.mX >> 12;
+            f.mUnk_0c = params->mPosition.mY >> 12;
             effect = new CEnvEffectPokemonTeleport();
             effect->Reset();
             effect->mInstanceIndex = params->mInstanceIndex;
@@ -919,8 +919,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0xf5: {
             struct Unk0202b244 f;
             f.mUnk_28 = effectId;
-            f.mUnk_08 = params->mPosition.mUnk_00 >> 12;
-            f.mUnk_0c = params->mPosition.mUnk_04 >> 12;
+            f.mUnk_08 = params->mPosition.mX >> 12;
+            f.mUnk_0c = params->mPosition.mY >> 12;
             f.mUnk_20 = 0x20;
             f.mUnk_1c = 0;
             f.mUnk_24 = 0x1f;
@@ -939,8 +939,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffect(s32 effectId, EnvEffectParams *par
         case 0xf7: {
             struct Unk0202b244 f;
             f.mUnk_28 = effectId;
-            f.mUnk_08 = params->mPosition.mUnk_00 >> 12;
-            f.mUnk_0c = params->mPosition.mUnk_04 >> 12;
+            f.mUnk_08 = params->mPosition.mX >> 12;
+            f.mUnk_0c = params->mPosition.mY >> 12;
             f.mUnk_20 = 0x20;
             f.mUnk_1c = 0;
             f.mUnk_24 = 0x1f;
@@ -1276,8 +1276,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             }
             params.mSortsByY = FALSE;
             params.mDrawOrder = 0x400;
-            params.mPosition.mUnk_00 = 0x80000;
-            params.mPosition.mUnk_04 = 0x30000;
+            params.mPosition.mX = 0x80000;
+            params.mPosition.mY = 0x30000;
             AddPresetParamPrim(effectId, &params, 0, 0);
             break;
     }
@@ -1335,8 +1335,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             v5.mParamIndex = 60;
             v5.mSortsByY = FALSE;
             v5.mDrawOrder = 192;
-            v5.mPosition.mUnk_00 = 0xe8000;
-            v5.mPosition.mUnk_04 = 0xd0000;
+            v5.mPosition.mX = 0xe8000;
+            v5.mPosition.mY = 0xd0000;
             v6 = AddParamPrim(&v5, 0);
             if (v6 != -1) {
                 effect = mEffects[v6];
@@ -1348,8 +1348,8 @@ CEnvEffectBase *EnvEffectManage::CreateEffectInstance(s32 effectId, s32 instance
             s32 v6;
             v5.mEffectId = effectId;
             v5.mParamIndex = 61;
-            v5.mPosition.mUnk_00 = 0xe0000;
-            v5.mPosition.mUnk_04 = 0x58000;
+            v5.mPosition.mX = 0xe0000;
+            v5.mPosition.mY = 0x58000;
             v6 = AddParamPrim(&v5, 0);
             if (v6 != -1) {
                 effect = mEffects[v6];
@@ -3299,8 +3299,8 @@ void EnvEffectManage::AddMapEmitter(const struct MapEmitterPlacement *placement,
     s32 y = positions[positionIndex].mUnk_02 << 12;
     v7.mX = positions[positionIndex].mUnk_00 << 12;
     v7.mY = y;
-    v6.mPosition.mUnk_00 = v7.mX;
-    v6.mPosition.mUnk_04 = v7.mY;
+    v6.mPosition.mX = v7.mX;
+    v6.mPosition.mY = v7.mY;
     v6.mAngle = 0;
     if (!placement->mDuration) {
         v6.mDuration = block.mUnk_10->mDuration;
@@ -3751,10 +3751,10 @@ void EnvEffectManage::SetSpawnScale(s32 percentX, s32 percentY) {
 }
 
 void EnvEffectManage::SetSpawnPoints(struct Vec2 start, struct Vec2 end) {
-    mSpawnParams.mPosition.mUnk_00 = start.mX;
-    mSpawnParams.mPosition.mUnk_04 = start.mY;
-    mSpawnParams.mEndPosition.mUnk_00 = end.mX;
-    mSpawnParams.mEndPosition.mUnk_04 = end.mY;
+    mSpawnParams.mPosition.mX = start.mX;
+    mSpawnParams.mPosition.mY = start.mY;
+    mSpawnParams.mEndPosition.mX = end.mX;
+    mSpawnParams.mEndPosition.mY = end.mY;
 }
 
 void EnvEffectManage::SpawnWithParams(s32 effectId, s32 frames) {
@@ -3777,10 +3777,10 @@ void EnvEffectManage::SpawnBetween(s32 effectId, struct Vec2 start, struct Vec2 
     EnvEffectParams params;
 
     params.mEffectId = effectId;
-    params.mPosition.mUnk_00 = start.mX;
-    params.mPosition.mUnk_04 = start.mY;
-    params.mEndPosition.mUnk_00 = end.mX;
-    params.mEndPosition.mUnk_04 = end.mY;
+    params.mPosition.mX = start.mX;
+    params.mPosition.mY = start.mY;
+    params.mEndPosition.mX = end.mX;
+    params.mEndPosition.mY = end.mY;
     params.mDuration = duration;
     gEnvEffectManage.SpawnEffect(&params);
 }
@@ -3861,8 +3861,8 @@ void EnvEffectManage::UpdateActorEmitter(s32 recordIndex) {
                 v.mX = p->GetPosition()->mX + (x << 4);
                 s32 h = p->mHeightMotion.mBaseHeight + p->mHeightMotion.mOffset;
                 v.mY = p->GetPosition()->mY - h + (y << 4);
-                f.mPosition.mUnk_00 = v.mX;
-                f.mPosition.mUnk_04 = v.mY;
+                f.mPosition.mX = v.mX;
+                f.mPosition.mY = v.mY;
                 f.mAngle = q->mAngle;
                 f.mSpeed = q->mSpeed;
                 gEnvEffectManage.SpawnEffect((&f));
@@ -3920,8 +3920,8 @@ void EnvEffectManage::AddEffectAt(s32 effectId, s32 screenX, s32 screenY, CSkyAc
             params.mInstanceIndex = instanceIndex;
         }
         params.mEffectId = effectId;
-        params.mPosition.mUnk_00 = fxX;
-        params.mPosition.mUnk_04 = fxY;
+        params.mPosition.mX = fxX;
+        params.mPosition.mY = fxY;
         params.mActor = actor;
         SpawnEffect((&params));
         return;

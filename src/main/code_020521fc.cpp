@@ -28,12 +28,12 @@ void CActorEffectExplosion::func_v3() {
     CActorEffect::func_v3();
 }
 
-s32 CActorEffectExplosion::func_v22(s32 a1, s32 a2, s32 a3) {
-    CActorEffect::func_v22(a1, a2, a3);
+s32 CActorEffectExplosion::StartEffect(s32 a1, s32 a2, s32 a3) {
+    CActorEffect::StartEffect(a1, a2, a3);
 }
 
-s32 CActorEffectExplosion::func_v23(s32 a1) {
-    CActorEffect::func_v23(a1);
+s32 CActorEffectExplosion::StopEffect(s32 a1) {
+    CActorEffect::StopEffect(a1);
 }
 
 void CActorEffectExplosion::func_v28() {}

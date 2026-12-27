@@ -161,7 +161,7 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
                 delete mMessageBar;
                 mMessageBar = NULL;
             }
-            mMessageBar = new UnkStruct_0204e5d0;
+            mMessageBar = new CommuMessageBar;
             gHeaps.SetCurrent(heapIndex);
         }
         case 1: {
@@ -191,7 +191,7 @@ s32 CCommuFieldUpperNormal::LoadScreen() {
             }
             s32 heapIndex = gHeaps.mCurrentIndex;
             gHeaps.SetCurrent(1);
-            mMessageBar->func_0204e5d8(mMenuManager, mCommuDataManager);
+            mMessageBar->Init(mMenuManager, mCommuDataManager);
             mLoadStep = 4;
             if (mMap) {
                 delete mMap;
@@ -351,7 +351,7 @@ s32 CCommuFieldUpperNormal::UpdateScreen() {
     UpdateObjectMarkers(mCommuDataManager);
     UpdateSharedCaptureMarks(mCommuDataManager);
     if (mMessageBar != NULL) {
-        mMessageBar->func_0204e620();
+        mMessageBar->Update();
     }
     UpdateLinkLevelIcon();
     heapIndex = gHeaps.mCurrentIndex;
@@ -380,12 +380,12 @@ void CCommuFieldUpperNormal::DrawScreen() {
 void CCommuFieldUpperNormal::func_v9() {}
 
 void CCommuFieldUpperNormal::UpdateBeforeVBlank() {
-    struct UnkStruct_0204e5d0 *messageBar;
+    struct CommuMessageBar *messageBar;
     CFieldUpperMap *map;
 
     messageBar = mMessageBar;
     if (messageBar != NULL) {
-        messageBar->func_0204e640();
+        messageBar->ArrangeText();
     }
     map = mMap;
     if (map == NULL) {

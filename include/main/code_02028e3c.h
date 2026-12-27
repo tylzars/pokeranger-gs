@@ -14,7 +14,7 @@ struct Unk02028f20Z;
 struct Unk01ff8050B;
 class EnvEffectManage;
 struct EnvEffectMaterial;
-struct Unk02023f64;
+struct EnvEffectPoint;
 class CTexture;
 struct EnvEffectQuad;
 class EnvEffectCache;

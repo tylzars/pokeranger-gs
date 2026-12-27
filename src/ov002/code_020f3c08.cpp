@@ -200,10 +200,10 @@ void CFieldTargetObjectSpout::func_ov002_020f40bc(s32 a1) {
             break;
     }
     v2 = GetPosition();
-    sp0.mPosition.mUnk_00 = v2->mX;
+    sp0.mPosition.mX = v2->mX;
     v3 = v2->mY;
     sp0.mDuration = a1;
-    sp0.mPosition.mUnk_04 = v3;
+    sp0.mPosition.mY = v3;
     sp0.mAngle = mUnk_92c;
     gEnvEffectManage.AddEmitterForEffect(&sp0);
 }

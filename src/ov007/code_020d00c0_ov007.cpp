@@ -169,29 +169,29 @@ void CSignScene::LoadResource() {
         b->FindOrLoad(0x100010b);
     }
     func_ov007_020d1ebc();
-    data_020bd2ac.func_0204efcc(mUnk_58f8);
+    gSignSceneData.SetSignIndex(mUnk_58f8);
     gCaptureBG.Load(0x1a04, 0x1a05);
     switch (mUnk_591c) {
         case 0:
-            gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
+            gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
             break;
         case 1:
             gCaptureBG.LoadByIndex(0x1d);
             break;
         case 2:
-            gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
+            gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
             break;
         case 3:
             gCaptureBG.LoadByIndex(0x1e);
             break;
         case 4:
-            gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
+            gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
             break;
         case 5:
-            gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
+            gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
             break;
         case 6:
-            gCaptureBG.LoadByIndex(data_020bd2ac.func_0204efe4());
+            gCaptureBG.LoadByIndex(gSignSceneData.GetCaptureBgIndex());
             break;
     }
     gCaptureBG.mColor = 0x4a52;
@@ -562,15 +562,15 @@ void CSignScene::func_ov007_020d1554() {
     }
     if (mUnk_58f8 == -1) {
         d->StartSeqArc(0xeb);
-        data_020bd2ac.func_0204efcc(mUnk_58f8);
-        data_020bd2ac.func_0204efec(mUnk_58fc);
+        gSignSceneData.SetSignIndex(mUnk_58f8);
+        gSignSceneData.SetSignScore(mUnk_58fc);
         return;
     }
     d->StartSeqArc(0xea);
     mUnk_5900 = 2;
     mUnk_5904 = 0;
-    data_020bd2ac.func_0204efcc(mUnk_58f8);
-    data_020bd2ac.func_0204efec(mUnk_58fc);
+    gSignSceneData.SetSignIndex(mUnk_58f8);
+    gSignSceneData.SetSignScore(mUnk_58fc);
     gFieldCaptureLine.StorePoints(mUnk_58f8, 0);
 }
 

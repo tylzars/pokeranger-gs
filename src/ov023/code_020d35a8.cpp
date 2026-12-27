@@ -30,7 +30,7 @@
 #include "fx_sincos.h"
 
 CWaterEnemyObject::CWaterEnemyObject() : mUnk_71c(0), mUnk_71e(0), mUnk_948(0), mUnk_956(0) {
-    mUnk_33c.func_0204f230(&data_ov023_020d9460->mUnk_1814, this, 0, 0, 0x20000);
+    mUnk_33c.Setup(&data_ov023_020d9460->mUnk_1814, this, 0, 0, 0x20000);
 }
 
 static inline s32 func_ov023_020d37d4_inline(s32 a0) {
@@ -81,7 +81,7 @@ void CWaterEnemyObject::func_v2(s32 a1) {
     }
     CActor::func_v2(a1);
     v1 = &mUnk_33c;
-    v1->func_v0(a1);
+    v1->Update(a1);
     mUnk_1dc.mUnk_00 = mUnk_1e8 + GetPosition()->mX;
     mUnk_1dc.mUnk_04 =
         func_ov023_020d37d4_inline2(mUnk_1ec + GetPosition()->mY, mHeightMotion.mBaseHeight + mHeightMotion.mOffset);
@@ -204,7 +204,7 @@ void CWaterEnemyObject::func_ov023_020d3bcc() {
 
 void CWaterEnemyObject::func_v3() {
     if ((mUnk_1d8 & 0x2000000) == 0) {
-        mUnk_33c.func_0204f71c();
+        mUnk_33c.Draw();
     }
     CWaterActor::func_v3();
 }
@@ -259,10 +259,10 @@ void CWaterEnemyObject::func_ov023_020d3d70() {
     }
     v2 = mAnimPlayer.GetPoint(0);
     if (v2) {
-        mUnk_33c.func_0204f2c4(v2->mUnk_00 << 4, 0, v2->mUnk_04 - v2->mUnk_02 << 4);
+        mUnk_33c.SetOffset(v2->mUnk_00 << 4, 0, v2->mUnk_04 - v2->mUnk_02 << 4);
     }
     mUnk_1d8 = mUnk_1d8 | 0x80000000;
-    mUnk_33c.func_0204f3a8(3);
+    mUnk_33c.Show(3);
 }
 
 void CWaterEnemyObject::func_ov023_020d3de0() {
@@ -270,7 +270,7 @@ void CWaterEnemyObject::func_ov023_020d3de0() {
         return;
     }
     *(u32 *) &mUnk_1d8 = *(u32 *) &mUnk_1d8 & -0x80000001;
-    mUnk_33c.func_0204f508();
+    mUnk_33c.Hide();
 }
 
 void CWaterEnemyObject::func_ov023_020d3e08(Vec2 *a1, s32 a2, s32 a3) {

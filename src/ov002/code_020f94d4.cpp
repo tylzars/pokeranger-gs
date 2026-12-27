@@ -388,7 +388,7 @@ s32 CFieldPokemon::func_ov002_020f9ff8() {
 s32 CFieldPokemon::func_ov002_020fa070(s32 a1) {
     switch (a1) {
         case 0:
-            mUnk_1d8.func_0204f508();
+            mUnk_1d8.Hide();
             break;
         case 3:
             func_ov002_020fa0f4(1);
@@ -413,10 +413,10 @@ s32 CFieldPokemon::func_ov002_020fa070(s32 a1) {
 }
 
 void CFieldPokemon::func_ov002_020fa0f4(s32 a1) {
-    if (a1 == mUnk_1d8.mUnk_3b4) {
+    if (a1 == mUnk_1d8.mKind) {
         return;
     }
-    mUnk_1d8.func_0204f3a8(a1);
+    mUnk_1d8.Show(a1);
 }
 
 void CFieldPokemon::func_ov002_020fa110() {
@@ -779,8 +779,8 @@ void CFieldPokemon::func_v39() {
     }
     EnvEffectParams b;
     v3 = GetPosition();
-    b.mPosition.mUnk_00 = v3->mX;
-    b.mPosition.mUnk_04 = v3->mY;
+    b.mPosition.mX = v3->mX;
+    b.mPosition.mY = v3->mY;
     switch (v1) {
         case 2:
         case 5:

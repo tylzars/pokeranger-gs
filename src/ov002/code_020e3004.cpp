@@ -77,7 +77,7 @@ void CFieldToSignState::func_v0(CFieldContext *param_1) {
 }
 
 void CFieldToSignState::func_v4(CFieldContext *param_1) {
-    data_020bd2ac.func_0204efdc(param_1->func_v20());
+    gSignSceneData.SetCaptureBgIndex(param_1->func_v20());
 }
 
 void CFieldToSignState::Proc(CFieldContext *a1, s32 a2) {

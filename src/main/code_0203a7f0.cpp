@@ -144,8 +144,8 @@ void CEnvEffectEventSign::Advance() {
             onceEffectId = GetEffectId() + 2;
             onceX = oncePosition.mX;
             onceY = oncePosition.mY;
-            onceParams.mPosition.mUnk_00 = onceX;
-            onceParams.mPosition.mUnk_04 = onceY;
+            onceParams.mPosition.mX = onceX;
+            onceParams.mPosition.mY = onceY;
             onceParams.mEffectId = onceEffectId;
             onceParams.mSortsByY = FALSE;
             onceParams.mDrawOrder = mUnk_04 + 0x40;
@@ -160,8 +160,8 @@ void CEnvEffectEventSign::Advance() {
             repeatY = repeatPosition.mY;
             repeatParams.mSortsByY = FALSE;
             repeatParams.mEffectId = repeatEffectId;
-            repeatParams.mPosition.mUnk_00 = repeatX;
-            repeatParams.mPosition.mUnk_04 = repeatY;
+            repeatParams.mPosition.mX = repeatX;
+            repeatParams.mPosition.mY = repeatY;
             repeatParams.mDrawOrder = mUnk_04 + 0x80;
             gEnvEffectManage.SpawnEffect(&repeatParams);
         }

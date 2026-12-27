@@ -313,7 +313,7 @@ s32 func_ov002_0211eb10(struct Unkov002_0211eb10Y *a0) {
 }
 
 s32 func_ov002_0211eb20(struct Unkov002_0211eb20Z *a0) {
-    a0->mUnk_00->mUnk_1d8.func_0204f3a8(a0->mUnk_04);
+    a0->mUnk_00->mUnk_1d8.Show(a0->mUnk_04);
     return 0;
 }
 

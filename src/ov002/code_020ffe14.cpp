@@ -118,7 +118,7 @@ void CFieldPlayer::func_ov002_02100188(s32 a1) {
         mUnk_82c = v1;
         if (v1 <= 0) {
             func_ov002_021005e0();
-            mUnk_1d8.func_0204f508();
+            mUnk_1d8.Hide();
             mUnk_82c = 0;
             ClearSolidColor();
         } else if ((v1 & 4) != 0) {
@@ -352,7 +352,7 @@ s32 CFieldPlayer::func_v34(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
             gSoundManager.StartSeqArc(0x25);
         }
         if (d > 0) {
-            mUnk_1d8.func_0204f3a8(d + 100);
+            mUnk_1d8.Show(d + 100);
         }
         mHeightMotion.mBaseHeight = 0;
         CMapPlacementDataLayerFloorAttribute *m =
@@ -500,7 +500,7 @@ void CFieldPlayer::func_v35() {
     mUnk_880 = 0;
     SetColor(0x7fff);
     mAlpha = 0x1f;
-    mUnk_1d8.func_0204f508();
+    mUnk_1d8.Hide();
     ClearSolidColor();
     func_ov002_021005e0();
 }
@@ -510,7 +510,7 @@ void CFieldPlayer::func_v36() {
     mUnk_848 = 0;
     SetColor(0x7fff);
     mAlpha = 0x1f;
-    mUnk_1d8.func_0204f508();
+    mUnk_1d8.Hide();
     ClearSolidColor();
 }
 

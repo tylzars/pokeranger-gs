@@ -188,10 +188,10 @@ public:
     /* 28 */ s32 mUnk_28;
     /* 2c */ BOOL mSortsByY;
     /* 30 */ s32 mDrawOrder;
-    /* 34 */ struct Unk02023f64 mPosition;
-    /* 3c */ struct Unk02023f64 mEndPosition;
-    /* 44 */ struct Unk02023f64 mUnk_44;
-    /* 4c */ struct Unk02023f64 mUnk_4c;
+    /* 34 */ struct EnvEffectPoint mPosition;
+    /* 3c */ struct EnvEffectPoint mEndPosition;
+    /* 44 */ struct EnvEffectPoint mUnk_44;
+    /* 4c */ struct EnvEffectPoint mUnk_4c;
     /* 54 */ s32 mRepeatMode;
     /* 58 */ s32 mFlipMode;
     /* 5c */ s32 mPolygonId;

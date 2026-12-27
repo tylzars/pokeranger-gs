@@ -55,7 +55,7 @@ void CWaterShotObject::func_v2(s32 a1) {
             v2 = mUnk_278 + 1;
             mUnk_278 = v2;
             if (v2 > 0x78) {
-                func_v23(0);
+                StopEffect(0);
             }
             break;
     }
@@ -67,7 +67,7 @@ void CWaterShotObject::func_v2(s32 a1) {
             mUnk_2a8 = 0xa;
         }
         v4 = mUnk_2a8 * mUnk_2a0->mUnk_1c;
-        mUnk_1f4 = v4 / 0xa;
+        mFadeScale = v4 / 0xa;
     }
     CActorEffect::func_v2(a1);
 }
@@ -127,7 +127,7 @@ void CWaterShotObject::func_ov023_020d48bc() {
     mUnk_270 = mUnk_270 & ~2;
     data_ov023_020d9460->mUnk_18.func_ov023_020d6cc8(mUnk_2a0->mUnk_28, mUnk_27c);
     mUnk_26c = 1;
-    func_v23(1);
+    StopEffect(1);
 }
 
 void CWaterShotObject::func_ov023_020d4968() {
@@ -154,7 +154,7 @@ void CWaterShotObject::func_ov023_020d4968() {
     mUnk_270 = mUnk_270 & ~2;
     data_ov023_020d9460->mUnk_18.func_ov023_020d6cc8(mUnk_2a0->mUnk_28, mUnk_27c);
     mUnk_26c = 1;
-    func_v23(1);
+    StopEffect(1);
 }
 
 void CWaterShotObject::func_ov023_020d4a74() {
@@ -202,7 +202,7 @@ void CWaterShotObject::func_ov023_020d4a74() {
         return;
     }
     mUnk_270 = v7 | 0x10;
-    mUnk_220 = mUnk_2a0->mUnk_08;
+    mHitRadius = mUnk_2a0->mUnk_08;
     mUnk_278 = 0;
     func_v5(2, 0);
     gSoundManager.StartSeqArc(0x1be);
@@ -215,7 +215,7 @@ static inline s32 In4bf4(Vec2 *p, s32 t, s32 b) {
     return 0;
 }
 void CWaterShotObject::func_ov023_020d4bf4() {
-    s32 h = mUnk_220;
+    s32 h = mHitRadius;
     s32 t, b;
     b = (h << 2) + 0x100000;
     t = -h;
@@ -223,7 +223,7 @@ void CWaterShotObject::func_ov023_020d4bf4() {
         if (In4bf4(GetPosition(), t, b)) {
             return;
         }
-        func_v23(0);
+        StopEffect(0);
         return;
     }
     if (In4bf4(GetPosition(), t, b)) {
@@ -244,7 +244,7 @@ s32 CWaterShotObject::func_ov023_020d4cf8() {
     if ((mUnk_270 & 2) == 0) {
         return 0;
     }
-    return data_ov023_020d9460->mUnk_18.func_ov023_020d5a7c((struct UnkS32x3 *) &mUnk_218);
+    return data_ov023_020d9460->mUnk_18.func_ov023_020d5a7c((struct UnkS32x3 *) &mHitX);
 }
 
 CWaterShotObject::~CWaterShotObject() {}

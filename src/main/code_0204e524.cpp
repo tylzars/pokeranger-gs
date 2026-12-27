@@ -17,103 +17,106 @@ CCommuFieldUpperMap::CCommuFieldUpperMap() {
 
 CCommuFieldUpperMap::~CCommuFieldUpperMap() {}
 
-void CCommuFieldUpperMap::ScrollAndCopyView(s32 a1, s32 a2) {
-    CFieldUpperMap::ScrollAndCopyView(a1, a2);
+void CCommuFieldUpperMap::ScrollAndCopyView(s32 centerX, s32 centerY) {
+    CFieldUpperMap::ScrollAndCopyView(centerX, centerY);
 }
 
-void CCommuFieldUpperMap::ScrollAndCopyNewTiles(s32 a1, s32 a2) {
-    CFieldUpperMap::ScrollAndCopyNewTiles(a1, a2);
+void CCommuFieldUpperMap::ScrollAndCopyNewTiles(s32 centerX, s32 centerY) {
+    CFieldUpperMap::ScrollAndCopyNewTiles(centerX, centerY);
 }
 
-void CCommuFieldUpperMap::LoadScreenFile(s32 a1) {
-    CFieldUpperMap::LoadScreenFile(a1);
+void CCommuFieldUpperMap::LoadScreenFile(s32 fileId) {
+    CFieldUpperMap::LoadScreenFile(fileId);
 }
 
-UnkStruct_0204e5d0::UnkStruct_0204e5d0() {}
+CommuMessageBar::CommuMessageBar() {}
 
-UnkStruct_0204e5d0::~UnkStruct_0204e5d0() {}
+CommuMessageBar::~CommuMessageBar() {}
 
-void UnkStruct_0204e5d0::func_0204e5d8(MenuManager *a1, CCommuDataManager *a2) {
-    mUnk_04 = a1;
-    mUnk_08 = a2;
-    mUnk_00 = 0;
-    mUnk_50 = -1;
-    mUnk_54 = -1;
-    mUnk_04->InitLabelTextBox(1, 0x36, 0, 0x1000115, -1, -1);
+void CommuMessageBar::Init(MenuManager *menuManager, CCommuDataManager *commuDataManager) {
+    mMenuManager = menuManager;
+    mCommuDataManager = commuDataManager;
+    mFlags = 0;
+    mStatusMessageIndex = -1;
+    mRemainingCount = -1;
+    mMenuManager->InitLabelTextBox(1, 0x36, 0, 0x1000115, -1, -1);
 }
 
-void UnkStruct_0204e5d0::func_0204e620() {
-    func_0204e9e8();
-    func_0204ec14();
-    func_0204ed38();
+void CommuMessageBar::Update() {
+    UpdateStatusText();
+    UpdateSlideOut();
+    UpdateSlideIn();
 }
 
-void UnkStruct_0204e5d0::func_0204e640() {
-    mUnk_04->ArrangeText();
+void CommuMessageBar::ArrangeText() {
+    mMenuManager->ArrangeText();
 }
 
-void UnkStruct_0204e5d0::func_0204e650(char *a1, s32 a2, s32 a3, s32 a4) {
-    const char *v1;
-    const char *v2;
-    const char *v3;
-    MessageFiles *v4;
-    s32 v5;
-    char v6[128];
-    char v7[128];
-    char v8[128];
-    char v9[128];
-    char v10[128];
+void CommuMessageBar::FormatQuestText(char *out, s32 targetKind, s32 targetPokemonId, s32 count) {
+    const char *prefix;
+    const char *iconSpace;
+    const char *goalText;
+    MessageFiles *messages;
+    s32 lineWidth;
+    char lineCase1[128];
+    char lineCase2[128];
+    char goalCase2[128];
+    char lineCase5[128];
+    char goalCase5[128];
 
-    v4 = &gMessageFiles;
-    v1 = v4->GetMessage(0x1000112, 8);
-    v2 = "            ";
-    v3 = a3 == 0 ? v4->GetMessage(0x1000112, a2 + 5) : v4->GetMessage(0x1000112, a2 + 2);
+    messages = &gMessageFiles;
+    prefix = messages->GetMessage(0x1000112, 8);
+    iconSpace = "            ";
+    goalText = targetPokemonId == 0 ? messages->GetMessage(0x1000112, targetKind + 5)
+                                    : messages->GetMessage(0x1000112, targetKind + 2);
     switch (data_020bd32c.func_0205eb40()) {
         case 1:
         case 3:
-            if (a3 == 0) {
-                OS_SPrintf(a1, "%s%s%d%s%s%s", v1, " ", a4, " ", v3, "!");
+            if (targetPokemonId == 0) {
+                OS_SPrintf(out, "%s%s%d%s%s%s", prefix, " ", count, " ", goalText, "!");
             } else {
-                if (a2 != 0) {
-                    OS_SPrintf(v6, "%s%s%d%s%s%s%s", v1, " ", a4, " ", v3, v2, "!");
+                if (targetKind != 0) {
+                    OS_SPrintf(lineCase1, "%s%s%d%s%s%s%s", prefix, " ", count, " ", goalText, iconSpace, "!");
                 } else {
-                    OS_SPrintf(v6, "%s%s%d%s%s", v1, " ", a4, v2, "!");
+                    OS_SPrintf(lineCase1, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
                 }
-                mUnk_60 = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) v6, 0) - 32;
-                OS_SPrintf(a1, "%s", v6);
+                mIconOffsetX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) lineCase1, 0) - 32;
+                OS_SPrintf(out, "%s", lineCase1);
             }
             break;
         case 2:
         case 4:
-            if (a3 == 0) {
-                OS_SPrintf(a1, "%s%s%d%s%s%s", v1, " ", a4, " ", v3, "!");
+            if (targetPokemonId == 0) {
+                OS_SPrintf(out, "%s%s%d%s%s%s", prefix, " ", count, " ", goalText, "!");
             } else {
-                if (a2 != 0) {
-                    OS_SPrintf(v7, "%s%s%d%s%s%s", v1, " ", a4, v2, v3, "!");
-                    v5 = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) v7, 0);
-                    OS_SPrintf(v8, "%s", v3);
-                    mUnk_60 = v5 - 32 - NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) v8, 0);
+                if (targetKind != 0) {
+                    OS_SPrintf(lineCase2, "%s%s%d%s%s%s", prefix, " ", count, iconSpace, goalText, "!");
+                    lineWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) lineCase2, 0);
+                    OS_SPrintf(goalCase2, "%s", goalText);
+                    mIconOffsetX = lineWidth - 32 -
+                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) goalCase2, 0);
                 } else {
-                    OS_SPrintf(v7, "%s%s%d%s%s", v1, " ", a4, v2, "!");
-                    mUnk_60 = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) v7, 0) - 32;
+                    OS_SPrintf(lineCase2, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
+                    mIconOffsetX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) lineCase2, 0) - 32;
                 }
-                OS_SPrintf(a1, "%s", v7);
+                OS_SPrintf(out, "%s", lineCase2);
             }
             break;
         case 5:
-            if (a3 == 0) {
-                OS_SPrintf(a1, "%s%d%s%s%s", v1, a4, " ", v3, "!");
+            if (targetPokemonId == 0) {
+                OS_SPrintf(out, "%s%d%s%s%s", prefix, count, " ", goalText, "!");
             } else {
-                if (a2 != 0) {
-                    OS_SPrintf(v9, "%s%s%d%s%s%s", v1, " ", a4, v2, v3, "!");
-                    v5 = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) v9, 0);
-                    OS_SPrintf(v10, "%s", v3);
-                    mUnk_60 = v5 - 32 - NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) v10, 0);
+                if (targetKind != 0) {
+                    OS_SPrintf(lineCase5, "%s%s%d%s%s%s", prefix, " ", count, iconSpace, goalText, "!");
+                    lineWidth = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) lineCase5, 0);
+                    OS_SPrintf(goalCase5, "%s", goalText);
+                    mIconOffsetX = lineWidth - 32 -
+                                   NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) goalCase5, 0);
                 } else {
-                    OS_SPrintf(v9, "%s%s%d%s%s", v1, " ", a4, v2, "!");
-                    mUnk_60 = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) v9, 0) - 32;
+                    OS_SPrintf(lineCase5, "%s%s%d%s%s", prefix, " ", count, iconSpace, "!");
+                    mIconOffsetX = NNSi_G2dFontGetStringWidth(gFonts.FindFont(0x1000115), -1, (u8 *) lineCase5, 0) - 32;
                 }
-                OS_SPrintf(a1, "%s", v9);
+                OS_SPrintf(out, "%s", lineCase5);
             }
             break;
     }
@@ -133,206 +136,206 @@ static inline BOOL i_(u64 f, u64 m) {
     return FALSE;
 }
 
-void UnkStruct_0204e5d0::func_0204e9e8() {
-    CCommuDataManager *v1;
-    s32 v2;
-    s32 v3;
-    struct CommuPlayerStatus *v4;
-    s32 v7;
-    s32 v5;
-    s32 v6;
-    struct CommuQuest *v8;
-    s32 v9;
-    s32 v10;
-    struct CommuQuest *v12;
-    s32 v13;
-    s32 v14;
+void CommuMessageBar::UpdateStatusText() {
+    CCommuDataManager *manager;
+    s32 aid;
+    BOOL isAlertSet;
+    struct CommuPlayerStatus *status;
+    s32 messageIndex;
+    s32 remaining;
+    BOOL isTargetReached;
+    struct CommuQuest *quest;
+    s32 targetKind;
+    BOOL isQuestEnded;
+    struct CommuQuest *textQuest;
+    BOOL hasTargetIcon;
+    s32 flags;
 
-    v1 = mUnk_08;
-    v2 = v1->GetAid();
-    if (mUnk_08->GetPlayerMode(v2 & 0xff) == 4) {
-        if ((mUnk_00 & 0x80) != 0) {
-            v3 = 1;
+    manager = mCommuDataManager;
+    aid = manager->GetAid();
+    if (mCommuDataManager->GetPlayerMode(aid & 0xff) == 4) {
+        if ((mFlags & 0x80) != 0) {
+            isAlertSet = TRUE;
         } else {
-            v3 = 0;
+            isAlertSet = FALSE;
         }
-        if (v3 == 0) {
-            mUnk_00 = mUnk_00 | 0x81;
+        if (isAlertSet == FALSE) {
+            mFlags = mFlags | 0x81;
         }
         return;
     }
-    v4 = &gCommuData.mPlayerStatuses[v2];
-    mUnk_00 = mUnk_00 & ~0x80;
-    v7 = -1;
-    v5 = 0;
-    v6 = (*&v4->mFlags & 0x1000000000000ULL) != 0;
-    if (v6 == 0) {
-        v8 = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
-        v5 = v8->mTargetCount - gCommuData.mQuestCatchCount;
-        if (v5 <= 0) {
-            v7 = 1;
-            v5 = 0;
+    status = &gCommuData.mPlayerStatuses[aid];
+    mFlags = mFlags & ~0x80;
+    messageIndex = -1;
+    remaining = 0;
+    isTargetReached = (*&status->mFlags & 0x1000000000000ULL) != 0;
+    if (isTargetReached == FALSE) {
+        quest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
+        remaining = quest->mTargetCount - gCommuData.mQuestCatchCount;
+        if (remaining <= 0) {
+            messageIndex = 1;
+            remaining = 0;
         } else {
-            v9 = v8->mTargetKind;
-            if (v8->mTargetPokemonId == 0) {
-                v7 = v9 + 5;
+            targetKind = quest->mTargetKind;
+            if (quest->mTargetPokemonId == 0) {
+                messageIndex = targetKind + 5;
             } else {
-                v7 = v9 + 2;
+                messageIndex = targetKind + 2;
             }
         }
     } else {
-        v10 = (gCommuData.mPlayerStatuses[0].mFlags & 0x2000000000000ULL) != 0;
-        if (v10 != 0) {
-            if (mUnk_0c[0] != 0) {
-                mUnk_00 = (mUnk_00 | 0x21) & ~0x52;
-                mUnk_0c[0] = 0;
+        isQuestEnded = (gCommuData.mPlayerStatuses[0].mFlags & 0x2000000000000ULL) != 0;
+        if (isQuestEnded != FALSE) {
+            if (mStatusText[0] != 0) {
+                mFlags = (mFlags | 0x21) & ~0x52;
+                mStatusText[0] = 0;
             }
         } else {
-            v7 = 1;
+            messageIndex = 1;
         }
     }
-    if (v7 == -1) {
+    if (messageIndex == -1) {
         return;
     }
-    if (v7 == mUnk_50 && (v7 != mUnk_50 || mUnk_54 == v5)) {
+    if (messageIndex == mStatusMessageIndex && (messageIndex != mStatusMessageIndex || mRemainingCount == remaining)) {
         return;
     }
-    mUnk_00 = mUnk_00 | 0x21;
-    mUnk_50 = v7;
-    mUnk_54 = v5;
-    MessageFiles *v11 = &gMessageFiles;
-    if (v7 == 1) {
-        CopyString(mUnk_0c, v11->GetMessage(0x1000112, 1));
+    mFlags = mFlags | 0x21;
+    mStatusMessageIndex = messageIndex;
+    mRemainingCount = remaining;
+    MessageFiles *messages = &gMessageFiles;
+    if (messageIndex == 1) {
+        CopyString(mStatusText, messages->GetMessage(0x1000112, 1));
     } else {
-        v12 = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
-        func_0204e650(mUnk_0c, v12->mTargetKind, v12->mTargetPokemonId, (u16) v5);
+        textQuest = gCommuQuestTable.GetQuest(gCommuData.mQuestId);
+        FormatQuestText(mStatusText, textQuest->mTargetKind, textQuest->mTargetPokemonId, (u16) remaining);
     }
-    v13 = 1;
-    if (v7 != 2 && v7 != 3 && v7 != 4) {
-        v13 = 0;
+    hasTargetIcon = TRUE;
+    if (messageIndex != 2 && messageIndex != 3 && messageIndex != 4) {
+        hasTargetIcon = FALSE;
     }
-    v14 = mUnk_00;
-    if (v13 != 0) {
-        mUnk_00 = v14 | 0x40;
+    flags = mFlags;
+    if (hasTargetIcon != FALSE) {
+        mFlags = flags | 0x40;
     } else {
-        mUnk_00 = v14 & ~0x40;
+        mFlags = flags & ~0x40;
     }
 }
 
-void UnkStruct_0204e5d0::func_0204ec14() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void CommuMessageBar::UpdateSlideOut() {
+    s32 x;
+    s32 y;
+    BOOL isRequested;
+    s32 timer;
+    s32 timeRemaining;
 
-    if (mUnk_04->IsScreenMoving(1) == 0) {
-        v1 = mUnk_04->GetComponentX(1, 0x36);
-        v2 = mUnk_04->GetComponentY(1, 0x36);
-        if (v1 == -0x100) {
-            mUnk_00 = mUnk_00 & ~0x12;
+    if (mMenuManager->IsScreenMoving(1) == FALSE) {
+        x = mMenuManager->GetComponentX(1, 0x36);
+        y = mMenuManager->GetComponentY(1, 0x36);
+        if (x == -0x100) {
+            mFlags = mFlags & ~0x12;
             return;
         }
-        v3 = (mUnk_00 & 1) != 0;
-        if (v3 == 1) {
-            mUnk_00 = mUnk_00 | 4;
-            mUnk_04->StartComponentMove(1, 0x36, -0x100, v2, 0x1e);
+        isRequested = (mFlags & 1) != 0;
+        if (isRequested == TRUE) {
+            mFlags = mFlags | 4;
+            mMenuManager->StartComponentMove(1, 0x36, -0x100, y, 0x1e);
             return;
         }
-        mUnk_00 = mUnk_00 & ~4;
-        v4 = mUnk_4c;
-        if (v4 == 0) {
+        mFlags = mFlags & ~4;
+        timer = mHideTimer;
+        if (timer == 0) {
             return;
         }
-        v5 = v4 - 1;
-        mUnk_4c = v5;
-        if (v5 > 0) {
+        timeRemaining = timer - 1;
+        mHideTimer = timeRemaining;
+        if (timeRemaining > 0) {
             return;
         }
-        mUnk_04->StartComponentMove(1, 0x36, -0x100, v2, 0x1e);
-        mUnk_00 = mUnk_00 | 0x25;
+        mMenuManager->StartComponentMove(1, 0x36, -0x100, y, 0x1e);
+        mFlags = mFlags | 0x25;
         return;
     }
-    mUnk_00 = mUnk_00 | 4;
+    mFlags = mFlags | 4;
 }
 
-void UnkStruct_0204e5d0::func_0204ed38() {
-    s32 v1 __attribute__((aligned(4)));
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    const void *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    MenuManager *v9;
-    s32 v10;
-    s32 v12;
+void CommuMessageBar::UpdateSlideIn() {
+    s32 flags __attribute__((aligned(4)));
+    BOOL isRequested;
+    BOOL isShown;
+    BOOL hasStatusText;
+    const void *text;
+    BOOL isAlert;
+    s32 y;
+    BOOL hasIcon;
+    MenuManager *menuManager;
+    s32 iconX;
+    s32 iconY;
 
-    v1 = mUnk_00;
-    v2 = (v1 & 1) != 0;
-    if (v2 == 1) {
-        v3 = (v1 & 2) != 0;
-        if (v3 == 0) {
-            v4 = (v1 & 0x20) != 0;
-            if (v4 != 0) {
-                mUnk_4c = 0;
-                v5 = mUnk_0c;
+    flags = mFlags;
+    isRequested = (flags & 1) != 0;
+    if (isRequested == TRUE) {
+        isShown = (flags & 2) != 0;
+        if (isShown == FALSE) {
+            hasStatusText = (flags & 0x20) != 0;
+            if (hasStatusText != FALSE) {
+                mHideTimer = 0;
+                text = mStatusText;
             } else {
-                v6 = (v1 & 0x80) != 0;
-                if (v6 != 0) {
-                    mUnk_4c = 0;
-                    v5 = gCommuData.mMessageText;
+                isAlert = (flags & 0x80) != 0;
+                if (isAlert != FALSE) {
+                    mHideTimer = 0;
+                    text = gCommuData.mMessageText;
                 } else {
-                    v5 = gMessageFiles.GetMessage(0x1000112, mUnk_58);
-                    mUnk_4c = 0xb4;
+                    text = gMessageFiles.GetMessage(0x1000112, mMessageIndex);
+                    mHideTimer = 0xb4;
                 }
             }
-            func_0204ef24(v5);
-            mUnk_00 |= 6;
-            v7 = mUnk_04->GetComponentY(1, 0x36);
-            mUnk_04->SetComponentPosition(1, 0x36, 0x100, v7);
-            mUnk_04->StartComponentMove(1, 0x36, 8, v7, 0x1e);
+            PrintText(text);
+            mFlags |= 6;
+            y = mMenuManager->GetComponentY(1, 0x36);
+            mMenuManager->SetComponentPosition(1, 0x36, 0x100, y);
+            mMenuManager->StartComponentMove(1, 0x36, 8, y, 0x1e);
         }
     }
-    v8 = (mUnk_00 & 0x10) != 0;
-    v9 = mUnk_04;
-    if (v8 != 0) {
-        v10 = v9->GetComponentX(1, 0x36);
-        v10 = mUnk_60 + v10;
-        v12 = mUnk_04->GetExtObjY(1, 0x3a);
-        mUnk_04->SetExtObjPosition(1, 0x3a, v10, v12);
-        mUnk_04->SetExtObjVisible(1, 0x3a, 1);
-        mUnk_04->SetComponentPosition(1, 0x39, v10, v12);
-        mUnk_04->SetButtonVisible(1, 0x39, 1);
+    hasIcon = (mFlags & 0x10) != 0;
+    menuManager = mMenuManager;
+    if (hasIcon != FALSE) {
+        iconX = menuManager->GetComponentX(1, 0x36);
+        iconX = mIconOffsetX + iconX;
+        iconY = mMenuManager->GetExtObjY(1, 0x3a);
+        mMenuManager->SetExtObjPosition(1, 0x3a, iconX, iconY);
+        mMenuManager->SetExtObjVisible(1, 0x3a, TRUE);
+        mMenuManager->SetComponentPosition(1, 0x39, iconX, iconY);
+        mMenuManager->SetButtonVisible(1, 0x39, TRUE);
         return;
     }
-    v9->SetExtObjVisible(1, 0x3a, 0);
-    mUnk_04->SetButtonVisible(1, 0x39, 0);
+    menuManager->SetExtObjVisible(1, 0x3a, FALSE);
+    mMenuManager->SetButtonVisible(1, 0x39, FALSE);
 }
 
-void UnkStruct_0204e5d0::func_0204ef0c(s32 a1) {
-    mUnk_58 = a1;
-    mUnk_00 = (mUnk_00 & ~0x20) | 1;
+void CommuMessageBar::RequestMessage(s32 messageIndex) {
+    mMessageIndex = messageIndex;
+    mFlags = (mFlags & ~0x20) | 1;
 }
 
-void UnkStruct_0204e5d0::func_0204ef24(const void *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CommuMessageBar::PrintText(const void *text) {
+    s32 flags;
+    BOOL hasStatusText;
+    s32 shownFlags;
+    BOOL hasTargetIcon;
 
-    v1 = mUnk_00 & ~1;
-    mUnk_00 = v1;
-    v2 = (v1 & 0x20) != 0;
-    if (v2 != 0) {
-        v3 = mUnk_00 | 8;
-        mUnk_00 = v3;
-        v4 = (v3 & 0x40) != 0;
-        if (v4 != 0) {
-            mUnk_00 = mUnk_00 | 0x10;
+    flags = mFlags & ~1;
+    mFlags = flags;
+    hasStatusText = (flags & 0x20) != 0;
+    if (hasStatusText != FALSE) {
+        shownFlags = mFlags | 8;
+        mFlags = shownFlags;
+        hasTargetIcon = (shownFlags & 0x40) != 0;
+        if (hasTargetIcon != FALSE) {
+            mFlags = mFlags | 0x10;
         }
     }
-    mUnk_04->ClearLabel(1, 0x36, 0);
-    mUnk_04->PrintLabelText(1, 0x36, (void *) a1, 0, 1, 1, 0, 0);
+    mMenuManager->ClearLabel(1, 0x36, 0);
+    mMenuManager->PrintLabelText(1, 0x36, (void *) text, 0, 1, 1, 0, 0);
 }

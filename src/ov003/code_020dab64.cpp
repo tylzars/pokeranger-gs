@@ -549,17 +549,17 @@ s32 CCapturePichuSupport::func_ov003_020dbd2c() {
             for (j = 0; j < n; j++) {
                 CActorEffectPokemonSkill *v9 = j < self->mUnk_3d0[i].mUnk_18c ? &self->mUnk_3d0[i].mUnk_198[j] : 0;
                 s32 v8 = 0;
-                s32 v10 = v9->mUnk_1e6;
-                if (v10 != 0 && v10 != 4) {
+                s32 v10 = v9->mEffectState;
+                if (v10 != EFFECT_STATE_NONE && v10 != EFFECT_STATE_DONE) {
                     v8 = 1;
                 }
                 if (v8 != 0 && v9->func_02056c28(0) != 0 && v9->mUnk_270 == 0) {
                     Unkov003_020e16d0V sp18;
-                    s32 y = v9->mUnk_21c;
-                    s32 x = v9->mUnk_218;
+                    s32 y = v9->mHitY;
+                    s32 x = v9->mHitX;
                     sp18.mY = y;
                     sp18.mX = x;
-                    sp18.mUnk_08 = v9->mUnk_220;
+                    sp18.mUnk_08 = v9->mHitRadius;
                     if (i == 3) {
                         sp18.mY -= 0x56000;
                         sp18.mY += FX_Mul(v9->mDrawImp.mScaleX, 0x50000);
@@ -609,12 +609,12 @@ void CCapturePichuSupport::func_ov003_020dbfcc() {
             for (s32 j = 0; j < n; j++) {
                 CActorEffectPokemonSkill *v8 = j < mUnk_3d0[i].mUnk_18c ? &mUnk_3d0[i].mUnk_198[j] : 0;
                 s32 v7 = 0;
-                s32 v9 = v8->mUnk_1e6;
-                if (v9 != 0 && v9 != 4) {
+                s32 v9 = v8->mEffectState;
+                if (v9 != EFFECT_STATE_NONE && v9 != EFFECT_STATE_DONE) {
                     v7 = 1;
                 }
                 if (v7 != 0 && v8->func_02056c28(0) != 0) {
-                    v8->func_v23(0);
+                    v8->StopEffect(0);
                 }
             }
             mUnk_3d0[i].func_02054620();

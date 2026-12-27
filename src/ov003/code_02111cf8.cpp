@@ -216,8 +216,8 @@ void CSkyShotObjectManage::func_ov003_021120fc(struct Vec2 a1, s32 a2, s32 a3) {
     EnvEffectParams sp0;
 
     sp0.mEffectId = 0x23;
-    sp0.mPosition.mUnk_00 = a1.mX;
-    sp0.mPosition.mUnk_04 = a1.mY;
+    sp0.mPosition.mX = a1.mX;
+    sp0.mPosition.mY = a1.mY;
     sp0.mSortsByY = 0;
     sp0.mDrawOrder = a3;
     sp0.mDuration = a2;
@@ -254,8 +254,8 @@ void CSkyShotObjectManage::func_ov003_02112160(s32 a1, struct Vec2 a2, struct Ve
             v1->mUnk_1f4 = 0x70000;
             break;
     }
-    sp0.mPosition = *(struct Unk02023f64 *) &a2;
-    sp0.mEndPosition = *(struct Unk02023f64 *) &a3;
+    sp0.mPosition = *(struct EnvEffectPoint *) &a2;
+    sp0.mEndPosition = *(struct EnvEffectPoint *) &a3;
     sp0.mSortsByY = 0;
     sp0.mDrawOrder = a6;
     sp0.mDuration = a4;

@@ -146,13 +146,13 @@ s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_
             v4 = (CWaterShotObject *) a0->func_ov023_020d4184(0);
             if (v4) {
                 v4->mUnk_2a0 = v1;
-                v4->func_02051784(1, v1->mUnk_00);
+                v4->SetStateData(1, v1->mUnk_00);
                 v5 = v1->mUnk_04;
                 if (v5 != 0) {
-                    v4->func_02051784(2, v5);
+                    v4->SetStateData(2, v5);
                 }
                 v4->func_ov023_020d4cd4();
-                v4->mUnk_220 = v1->mUnk_08;
+                v4->mHitRadius = v1->mUnk_08;
                 v4->mUnk_290 = v1->mUnk_0c;
                 v4->mUnk_27c = v1->mUnk_14;
                 Vec2 pos = Add41e0(*a1->GetPosition(), *(Vec2 *) &a2);
@@ -163,7 +163,7 @@ s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_
                 v16 = v1->mUnk_1c;
                 v4->func_ov002_020f63c8_inline(v16, v16);
                 v4->func_02053858_inline2(0);
-                v4->func_v22(0, -1, 0);
+                v4->StartEffect(0, -1, 0);
                 v18 = v1->mUnk_18;
                 switch (v18) {
                     case 0:
@@ -175,7 +175,7 @@ s32 func_ov023_020d41e0(CWaterShotObjectManage *a0, CActor *a1, struct Unkov023_
                         v4->mUnk_270 |= 8;
                         break;
                     case 2:
-                        v4->mUnk_220 = v1->mUnk_20 >> 1;
+                        v4->mHitRadius = v1->mUnk_20 >> 1;
                         v4->mUnk_274 = 7;
                         break;
                     case 3:

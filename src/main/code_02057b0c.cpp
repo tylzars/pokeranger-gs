@@ -737,8 +737,8 @@ void CPlayerGauge::func_0205a3a4(s32 a1) {
 
 void CPlayerGauge::func_0205a3b0(s32 a1, s32 a2) {
     func_0205a2a8(a2, 0);
-    mUnk_2b54.func_02051784(1, mUnk_2dc0);
-    mUnk_2b54.func_v22(0, 0x78, 0);
+    mUnk_2b54.SetStateData(1, mUnk_2dc0);
+    mUnk_2b54.StartEffect(0, 0x78, 0);
 }
 
 void CPlayerGauge::func_0205a400(s32 a1) {
@@ -1159,7 +1159,7 @@ s32 CPlayerGauge::func_0205ae88() {
     s32 v2;
 
     v2 = 0;
-    if (mUnk_2b54.mUnk_1e6 != 0 && mUnk_2b54.mUnk_1e6 != 4) {
+    if (mUnk_2b54.mEffectState != EFFECT_STATE_NONE && mUnk_2b54.mEffectState != EFFECT_STATE_DONE) {
         v2 = 1;
     }
     return v2;

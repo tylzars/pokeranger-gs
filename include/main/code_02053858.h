@@ -11,7 +11,7 @@ struct Unk02056f20B;
 class CActorEffectPokemonSkill : public CActorEffect {
 public:
     BOOL func_02053858_inline() {
-        return mUnk_1e6 != 0 && mUnk_1e6 != 4;
+        return mEffectState != EFFECT_STATE_NONE && mEffectState != EFFECT_STATE_DONE;
     }
     BOOL func_02053858_inline3() {
         return (mUnk_271 & 0x10) != 0;
@@ -21,12 +21,12 @@ public:
     virtual void func_v2(s32 a1);
     virtual void SaveState(struct Unk02010a20T *a1);
     virtual void RestoreState(struct Unk02010a20T *a1);
-    virtual void func_v24() {
+    virtual void RefreshHitCircle() {
         func_020568f4();
         func_02056a44();
     }
-    virtual void func_v26();
-    virtual void func_v27();
+    virtual void SetupStateAnim();
+    virtual void ApplyStateData();
     void func_020568f4();
     void func_02056a44();
     s32 func_02056c28(s32 a1);

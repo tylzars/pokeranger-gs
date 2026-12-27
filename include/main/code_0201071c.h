@@ -69,7 +69,7 @@ struct Unk02010a20T {
     /* b0 */ s32 mUnk_b0;
     /* b4 */ s32 mUnk_b4;
     /* b8 */ s32 mUnk_b8;
-    /* bc */ UnkStruct_020507c0H mUnk_bc;
+    /* bc */ EffectMotionParams mUnk_bc;
     /* d8 */ u16 mUnk_d8;
     /* da */ u16 mUnk_da;
     /* dc */ s32 mUnk_dc;

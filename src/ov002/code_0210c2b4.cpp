@@ -124,14 +124,14 @@ void CCommuPokemonManage::func_ov002_0210c444(s32 a1, CCommuDataManager *a2) {
 }
 
 void CCommuPokemonManage::func_ov002_0210c520(CFieldWildPokemon *a1) {
-    if (a1 == 0 || a1->mUnk_1d8.mUnk_3b4 == 4) {
+    if (a1 == 0 || a1->mUnk_1d8.mKind == 4) {
         return;
     }
     a1->func_v50(0);
     a1->func_ov002_020febf0(a1->GetPosition(), 1);
     a1->func_v48(3);
     a1->mUnk_80c = 3;
-    a1->mUnk_1d8.func_0204f3a8(4);
+    a1->mUnk_1d8.Show(4);
 }
 
 CActor *CCommuPokemonManage::func_v8() {
@@ -265,8 +265,8 @@ void CCommuPokemonManage::func_ov002_0210c978(CCommuDataManager *a1, CFieldWildP
         case 3:
             a2->func_v50(0);
             a2->func_ov002_020fecac(a2->GetPosition());
-            if (a2->mUnk_1d8.mUnk_3b4 != 4) {
-                a2->mUnk_1d8.func_0204f3a8(4);
+            if (a2->mUnk_1d8.mKind != 4) {
+                a2->mUnk_1d8.Show(4);
             }
             break;
         case 4: {

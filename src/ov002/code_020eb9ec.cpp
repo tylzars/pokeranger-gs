@@ -140,7 +140,7 @@ void CFieldNpc::Disable() {
     for (s32 v1 = 0; v1 < 4; v1++) {
         v2 = mUnk_5b0[v1];
         if (v2) {
-            v2->func_v23(0);
+            v2->StopEffect(0);
         }
     }
 }
