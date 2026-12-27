@@ -801,7 +801,7 @@ s32 func_ov003_02102ed0(void) {
     v2 = (data_ov003_0211e230);
     while (TRUE) {
         v3 = v2->mUnk_00[v1];
-        if (!v3 || v3->mUnk_159 != 1) {
+        if (!v3 || v3->mKind != 1) {
             v1++;
             if (v1 < 4) {
                 continue;
@@ -811,7 +811,7 @@ s32 func_ov003_02102ed0(void) {
         }
         break;
     }
-    return v3->mUnk_170.CLineBase::mUnk_08 != 0;
+    return v3->mStylerLine.CLineBase::mUnk_08 != 0;
 }
 
 s32 func_ov003_02102f1c(UnkS32x7 *a0) {

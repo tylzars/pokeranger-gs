@@ -21,7 +21,7 @@
 #include "ov003/code_020e3874.h"
 #include "ov003/code_020dd640.h"
 
-s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
+s32 CCapturePlayer::ExecCircleCommand(union Unkov003_020e3874 *a1) {
     CCapturePlayer *p = this;
     u8 *args = a1->mUnk_00_3;
     s32 v1;
@@ -52,12 +52,12 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
     if (args[2] == 0) {
         return 0;
     }
-    if (p->mUnk_44c8->func_ov003_020d40cc() != 0) {
-        v6 = p->mUnk_92;
-        this->func_ov003_020e26e8((u16) (v6 + 1));
-        v7 = p->mUnk_92;
+    if (p->mContext->func_ov003_020d40cc() != 0) {
+        v6 = p->mComboCount;
+        this->SetComboCount((u16) (v6 + 1));
+        v7 = p->mComboCount;
         if (v6 < 0x63) {
-            p->mUnk_33a8->ShowCount(v7, FALSE);
+            p->mComboCounter->ShowCount(v7, FALSE);
         }
     }
     if (func_ov003_020d1634() == 0) {
@@ -70,11 +70,11 @@ s32 CCapturePlayer::func_ov003_020e3fb4(union Unkov003_020e3874 *a1) {
         do {
             v10 = v9->mUnk_08 & 0xff;
             if ((args[2] & (1 << v10)) != 0) {
-                v11 = func_ov003_020e2afc(v9, v3, v2);
+                v11 = ComputeCircleDamage(v9, v3, v2);
                 if (args[1] != 0) {
                     v11 = (s16) v11 * 0x1334 << 4 >> 0x10;
                 }
-                v8->func_v4(v10, 1, v11, 0, p->mUnk_92 & 0xff, p->mUnk_170.mUnk_48);
+                v8->func_v4(v10, 1, v11, 0, p->mComboCount & 0xff, p->mStylerLine.mUnk_48);
             }
             v9 = CCapturePokemonManage::Next(&spc);
         } while (v9 != 0);
@@ -94,7 +94,7 @@ static inline s32 BitE413c(s32 n) {
 static inline u8 BitE413d(s32 b, s32 n) {
     return b << n;
 }
-s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
+s32 CCapturePlayer::ExecAssistCommand(Unkov003_020eb170B *a1) {
     s32 v1;
     CCaptureCommandManage *v2;
     CCapturePokemonManage *v3;
@@ -121,22 +121,22 @@ s32 CCapturePlayer::func_ov003_020e413c(Unkov003_020eb170B *a1) {
         v4 = gPokemonSkillTable.GetEntry(v1);
         v5 = v4->mUnk_08;
         v6 = v4->mUnk_02;
-        if (!mUnk_44c8->func_ov003_020d40cc() && (v5 == 1 || v5 == 4)) {
+        if (!mContext->func_ov003_020d40cc() && (v5 == 1 || v5 == 4)) {
             v7 = v4->mUnk_07;
             v6 = (gPokemonSkillTable.FindEntry(v4->mUnk_06, v7 / 0xa * 0xa + 7))->mUnk_02;
         }
-        if (!mUnk_44c8->func_ov003_020d40cc() && v5 == 3) {
+        if (!mContext->func_ov003_020d40cc() && v5 == 3) {
             v6 >>= 1;
         }
-        if (mUnk_44c8->func_ov003_020d40cc()) {
-            v8 = a1->mUnk_04 != 0 ? func_ov003_020e27f8(a1) : func_ov003_020e27c0(a1);
+        if (mContext->func_ov003_020d40cc()) {
+            v8 = a1->mUnk_04 != 0 ? ComputePartnerAssistDamage(a1) : ComputePartyAssistDamage(a1);
             v9 = v8;
-            v10 = mUnk_44c8;
+            v10 = mContext;
             if ((v10->mUnk_2d & 1) != 0) {
                 v9 = v10->mUnk_c0;
             }
         } else {
-            v9 = func_ov003_020e2908(a1);
+            v9 = ComputeMultiPlayDamage(a1);
         }
         spc.Init(v3);
         v11 = CCapturePokemonManage::Next(&spc);
@@ -176,7 +176,7 @@ struct Unkov003_020e433c {
     /* 07 */ u8 mUnk_07;
 };
 
-s32 CCapturePlayer::func_ov003_020e433c(Unkov003_020e433c *a1) {
+s32 CCapturePlayer::ExecPichuSupportCommand(Unkov003_020e433c *a1) {
     CCaptureCommandManage *v1;
     s32 v2;
     u16 v3;
@@ -207,7 +207,7 @@ s32 CCapturePlayer::func_ov003_020e433c(Unkov003_020e433c *a1) {
     return 1;
 }
 
-void CCapturePlayer::func_ov003_020e43ec() {
+void CCapturePlayer::UpdateAndDrawChargeAnim() {
     s32 v1;
     s32 v2;
     CActor *v3;
@@ -220,61 +220,61 @@ void CCapturePlayer::func_ov003_020e43ec() {
     CActor *v13;
     CActor *v14;
 
-    v1 = mUnk_44b9;
+    v1 = mChargeAnimStep;
     switch (v1) {
         case 1:
-            v2 = 0x2000 - mUnk_44ba * 0x333;
-            v3 = &mUnk_3764;
+            v2 = 0x2000 - mChargeAnimFrames * 0x333;
+            v3 = &mChargeMarker;
             v3->mDrawImp.mScaleX = v2;
             v3->mDrawImp.mScaleY = v2;
-            mUnk_3590.mAlpha = 1;
-            v4 = mUnk_44ba;
+            mChargeEffect.mAlpha = 1;
+            v4 = mChargeAnimFrames;
             if (v4 < 8) {
-                mUnk_44ba = v4 + 1;
+                mChargeAnimFrames = v4 + 1;
             } else {
-                mUnk_44b9 = 2;
-                mUnk_44ba = 0;
-                mUnk_3590.SetAnim(1, 1);
-                mUnk_3590.mAlpha = 0x1f;
+                mChargeAnimStep = 2;
+                mChargeAnimFrames = 0;
+                mChargeEffect.SetAnim(1, 1);
+                mChargeEffect.mAlpha = 0x1f;
             }
             break;
         case 2:
-            v6 = &mUnk_3764;
+            v6 = &mChargeMarker;
             v6->mDrawImp.mScaleX = 0x1000;
             v6->mDrawImp.mScaleY = 0x1000;
-            v7 = mUnk_3590.mAnimPlayer.mCommandPos == 0;
+            v7 = mChargeEffect.mAnimPlayer.mCommandPos == 0;
             if (v7 != 0) {
-                mUnk_44b9 = 3;
-                mUnk_44ba = 0;
+                mChargeAnimStep = 3;
+                mChargeAnimFrames = 0;
             }
             break;
         case 3:
-            v8 = 0x1666 - mUnk_44ba * 0x266;
-            v9 = &mUnk_3764;
+            v8 = 0x1666 - mChargeAnimFrames * 0x266;
+            v9 = &mChargeMarker;
             v9->mDrawImp.mScaleX = v8;
             v9->mDrawImp.mScaleY = v8;
-            v10 = mUnk_44ba;
+            v10 = mChargeAnimFrames;
             if (v10 < 8) {
-                mUnk_44ba = v10 + 1;
+                mChargeAnimFrames = v10 + 1;
             } else {
-                mUnk_44b9 = 0;
-                mUnk_44ba = 0;
-                mUnk_44bb = 0;
+                mChargeAnimStep = 0;
+                mChargeAnimFrames = 0;
+                mUnused44bb = 0;
             }
             break;
     }
-    if (mUnk_44b9 == 2) {
-        mUnk_3590.SetPositionXY(mUnk_134.mX << 0xc, mUnk_134.mY - 0x18 << 0xc);
-        mUnk_3590.Draw();
+    if (mChargeAnimStep == 2) {
+        mChargeEffect.SetPositionXY(mTouchPos.mX << 0xc, mTouchPos.mY - 0x18 << 0xc);
+        mChargeEffect.Draw();
     }
-    if (mUnk_44b9 == 0) {
+    if (mChargeAnimStep == 0) {
         return;
     }
-    v13 = &mUnk_3764;
-    v13->SetPositionXY(mUnk_134.mX << 0xc, mUnk_134.mY - 0x18 << 0xc);
-    v14 = &mUnk_3764;
+    v13 = &mChargeMarker;
+    v13->SetPositionXY(mTouchPos.mX << 0xc, mTouchPos.mY - 0x18 << 0xc);
+    v14 = &mChargeMarker;
     v14->Draw();
-    mUnk_3eb4.Draw();
+    mChargeUpActor.Draw();
 }
 
 Unkov003_020e45d8::Unkov003_020e45d8() {
@@ -305,9 +305,9 @@ void Unkov003_020e45d8::func_ov003_020e461c(s32 a1, s32 a2, CCaptureContext *a3)
     for (u32 v1 = 0; v1 < 4; v1++) {
         if (mUnk_00[v1]) {
             if (a3->func_ov003_020d40cc() && v1 != 0) {
-                mUnk_00[v1]->func_ov003_020dd34c(0);
+                mUnk_00[v1]->Init(0);
             } else {
-                mUnk_00[v1]->func_ov003_020dd34c(1);
+                mUnk_00[v1]->Init(1);
             }
         }
     }
@@ -357,9 +357,9 @@ void Unkov003_020e45d8::func_ov003_020e47c0() {
     for (v1 = 0; v1 < 4; v1++) {
         v2 = (mUnk_00[v1]);
         if (v2) {
-            v3 = v2->mUnk_159;
+            v3 = v2->mKind;
             if (v3 != 0) {
-                v2->func_ov003_020de054();
+                v2->Reset();
             }
         }
     }
@@ -385,11 +385,11 @@ void func_ov003_020e4824(CCapturePlayer **a0, s32 a1, UnkU8x2 *a2, s32 a3) {
         return;
     }
     v2 = a3 != 0;
-    v1->mUnk_16c = v2;
+    v1->mTouchPointCount = v2;
     if (a3 == 0) {
         return;
     }
-    SetVec2At((Vec2 *) &v1->mUnk_164, a2->mUnk_00, a2->mUnk_01, 0);
+    SetVec2At((Vec2 *) &v1->mTouchPoints, a2->mUnk_00, a2->mUnk_01, 0);
 }
 
 Unkov003_020e45d8 data_ov003_0211e558;

@@ -229,15 +229,15 @@ void Unkov003_02126550::func_ov003_02116774(s32 a1, s32 a2, s32 a3, s32 a4, Vec2
     c->mCommands = a5.mY;
 }
 
-void CSkyCapturePlayer::func_v10(s32 a1) {
-    func_v13(6, 0);
-    func_ov003_020dd8c8();
+void CSkyCapturePlayer::Load(s32 a1) {
+    AddAssist(6, 0);
+    LoadActors();
 }
 
-s32 CSkyCapturePlayer::func_v13(s32 a1, s32 a2) {
+s32 CSkyCapturePlayer::AddAssist(s32 a1, s32 a2) {
     s32 v1;
 
-    if (mUnk_273c.func_ov003_020e94d4(a1, 1)) {
+    if (mPokeAssist.func_ov003_020e94d4(a1, 1)) {
         v1 = 1;
     } else {
         v1 = 0;
@@ -245,18 +245,18 @@ s32 CSkyCapturePlayer::func_v13(s32 a1, s32 a2) {
     return v1;
 }
 
-s32 CSkyCapturePlayer::func_v15() {
+s32 CSkyCapturePlayer::CheckGaugeButtons() {
     CSkyCaptureContext *v1;
     CPlayerGauge *v2;
     s32 v3;
     CPlayerGauge *v4;
     s32 v5;
 
-    if (mUnk_159 == 1 && mUnk_16c != 0) {
+    if (mKind == 1 && mTouchPointCount != 0) {
         v1 = data_ov003_02123148->mUnk_23b0;
-        if (func_ov003_020e0bac() == 0) {
-            if (mUnk_144 >= 0xa) {
-                v4 = mUnk_44bc;
+        if (IsTouching() == FALSE) {
+            if (mTouchStateFrames >= 0xa) {
+                v4 = mGauge;
                 v5 = v4->mState;
                 if (v5 == PLAYER_GAUGE_STATE_SMALL) {
                     if (v5 == PLAYER_GAUGE_STATE_SMALL) {
@@ -269,22 +269,22 @@ s32 CSkyCapturePlayer::func_v15() {
                 }
             }
             v1->mUnk_388.func_ov003_0211784c();
-        } else if (func_ov003_020e0b88() != 0) {
-            if (func_v16() != 0) {
+        } else if (IsTouchPressed() != FALSE) {
+            if (CheckAssistButton() != 0) {
                 return 1;
             }
-            if (func_ov003_020e0aa8() != 0) {
+            if (CheckRunawayButton() != 0) {
                 return 1;
             }
-            v2 = mUnk_44bc;
+            v2 = mGauge;
             v3 = v2->mState;
-            if (v3 != PLAYER_GAUGE_STATE_SMALL && v3 != PLAYER_GAUGE_STATE_HIDDEN && mUnk_44c8->mUnk_10 == 1 &&
+            if (v3 != PLAYER_GAUGE_STATE_SMALL && v3 != PLAYER_GAUGE_STATE_HIDDEN && mContext->mUnk_10 == 1 &&
                 v2->IsValueEffectPlaying() == 0) {
                 v2->mStateFrames = 0;
                 v2->SetState(PLAYER_GAUGE_STATE_HIDING);
                 v2->mSwapsWithSmall = TRUE;
             }
-            if (mUnk_44c8->mUnk_10 == 1) {
+            if (mContext->mUnk_10 == 1) {
                 v1->mUnk_388.func_ov003_021178d4();
             }
         }
@@ -292,7 +292,7 @@ s32 CSkyCapturePlayer::func_v15() {
     return 0;
 }
 
-s32 CSkyCapturePlayer::func_v16() {
+s32 CSkyCapturePlayer::CheckAssistButton() {
     CCaptureCommandManage *v1;
     CSkyCaptureContext *v2;
     s32 v3;
@@ -303,10 +303,10 @@ s32 CSkyCapturePlayer::func_v16() {
         return 0;
     }
     v2 = data_ov003_02123148->mUnk_23b0;
-    if (mUnk_273c.mUnk_c54 == 0 && v2->mUnk_388.func_ov003_02117930() == 1) {
+    if (mPokeAssist.mUnk_c54 == 0 && v2->mUnk_388.func_ov003_02117930() == 1) {
         v2->mUnk_388.mUnk_1d4 = v2->mUnk_388.mUnk_1d4 & ~8;
         v2->mUnk_388.func_ov003_021178d4();
-        v3 = mUnk_158;
+        v3 = mPlayerIndex;
         sp0.mUnk_01 = 0x85;
         sp0.mUnk_04.mUnk_00_3[0] = 0;
         sp0.mUnk_04.mUnk_00_3[1] = 0;
@@ -318,8 +318,8 @@ s32 CSkyCapturePlayer::func_v16() {
     return 0;
 }
 
-void CSkyCapturePlayer::func_ov003_02116a60() {
-    mUnk_273c.func_ov003_020e96cc();
+void CSkyCapturePlayer::EndPokeAssist() {
+    mPokeAssist.func_ov003_020e96cc();
     if (gScreenFaders.GetBrightness(0) == 0) {
         return;
     }

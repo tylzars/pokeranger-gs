@@ -119,7 +119,7 @@ static inline CCapturePlayer *func_ov003_02105c30_inline() {
 
     for (i = 0; i < 4; i++) {
         CCapturePlayer *p = data_ov003_0211e230->mUnk_00[i];
-        if (p != 0 && p->mUnk_159 == 1) {
+        if (p != 0 && p->mKind == 1) {
             return p;
         }
     }
@@ -165,7 +165,7 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
             if (gScreenFaders.GetBrightness(0) != 0) {
                 gScreenFaders.StartFadeIn(0, 1, 0);
             }
-            func_ov003_02105c30_inline()->func_ov003_020e2fa4();
+            func_ov003_02105c30_inline()->InitResultValues();
             gSoundManager.LoadSeqGroup(0x57);
             gSoundManager.StartSeq(0x56, 0);
             a1->mUnk_23b0->mUnk_10 = 2;
@@ -194,8 +194,8 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
                         break;
                     }
                     CCapturePlayer *v2 = func_ov003_02105c30_inline();
-                    if (v2->mUnk_f4 == 0) {
-                        v2->mUnk_f0 = 1;
+                    if (v2->mIsResultDone == FALSE) {
+                        v2->mIsSkipRequested = TRUE;
                     } else {
                         s32 v5 = a1->mUnk_23b0->mUnk_60.mUnk_29;
                         if (v5 > 0) {
@@ -282,8 +282,8 @@ void CSkyCaptureState::Proc(CSkyContext *a1, s32 a2) {
         v5->mUnk_388.mUnk_1d4 &= ~8;
         v5->mUnk_388.func_ov003_021178d4();
         CCapturePlayer *v4 = func_ov003_020d0fc4()->mUnk_00[0];
-        ((CSkyCapturePlayer *) v4)->func_ov003_02116a60();
-        func_ov003_020dfa94(v4);
+        ((CSkyCapturePlayer *) v4)->EndPokeAssist();
+        ClearCaptureLine(v4);
     }
 }
 
@@ -429,7 +429,7 @@ void CSkyCaptureState::func_ov003_021065f4(CSkyContext *a1) {
     if (v3 != 0) {
         return;
     }
-    v4 = v1->mUnk_273c.mUnk_c54 != 0;
+    v4 = v1->mPokeAssist.mUnk_c54 != 0;
     if (v4 != 0) {
         return;
     }

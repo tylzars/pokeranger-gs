@@ -302,7 +302,7 @@ void func_ov003_02117438(CSkyCaptureContext *a0) {
     v4 = 0;
     v2->mUnk_20 = v4;
     v5 = data_ov003_0211e230->mUnk_00[0];
-    v6 = &v5->mUnk_98;
+    v6 = &v5->mStats;
     v6->mUnk_48 = v4;
     v6->mUnk_4e = v4;
     v6->mUnk_4c = v4;
@@ -318,8 +318,8 @@ void func_ov003_02117438(CSkyCaptureContext *a0) {
         v4++;
         v7->mY = 0;
     } while (v4 < 8);
-    v5->func_v12(0, 1);
-    v5->mUnk_ec = 0;
+    v5->Setup(0, 1);
+    v5->mEarnedPoints = 0;
     a0->mUnk_388.func_ov003_021176e4();
     a0->mUnk_388.func_ov003_021176f8();
 }

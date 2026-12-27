@@ -51,8 +51,8 @@ struct UnkStruct_020dce30 {
     /* 1e4 */ CCaptureStylerChargePoint mUnk_1e4;
 };
 
-extern const struct UnkU16x4 data_ov003_021195e0;
-extern const struct Unkov003_021195e8 data_ov003_021195e8[4];
+extern const struct UnkU16x4 gPichuSupportRollSettings;
+extern const struct Unkov003_021195e8 gPichuSupportSkillSettings[4];
 
 void func_ov003_020dcb38(struct Unkov003_020dcb38 *a0);
 void func_ov003_020dcb54(void);

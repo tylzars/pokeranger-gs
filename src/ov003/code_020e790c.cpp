@@ -413,11 +413,11 @@ void Unkov003_020e461c::func_ov003_020e877c(s32 a1) {
     do {
         v6 = v3[v4];
         if (v6) {
-            v7 = v6->mUnk_159;
+            v7 = v6->mKind;
             if (v7 != 0) {
-                v8 = v6->mUnk_23c;
+                v8 = v6->mDeltaState;
                 if (v8 == 2) {
-                    if (v6->mUnk_170.GetFirstPoint(&sp0) != FALSE) {
+                    if (v6->mStylerLine.GetFirstPoint(&sp0) != FALSE) {
                         mUnk_13c[v4].mX = sp0.mX;
                         mUnk_13c[v4].mY = sp0.mY;
                     }
@@ -512,14 +512,14 @@ s32 Unkov003_020e461c::func_ov003_020e88ec(u32 a1, s32 a2) {
         }
     }
     v6 = data_ov003_0211e230;
-    v6->mUnk_00[a1]->mUnk_170.GetFirstPoint(&sp8);
+    v6->mUnk_00[a1]->mStylerLine.GetFirstPoint(&sp8);
     v7 = v6->mUnk_00[a2];
-    if (v7->mUnk_23c == 3) {
+    if (v7->mDeltaState == 3) {
         CCaptureDeltaLine *v8 = &mUnk_1c[a2];
         sp0.mX = v8->mUnk_0c.mX;
         sp0.mY = v8->mUnk_0c.mY;
     } else {
-        v7->mUnk_170.GetFirstPoint(&sp0);
+        v7->mStylerLine.GetFirstPoint(&sp0);
     }
     func_ov003_020e78a0(&mUnk_1c[a1]);
     mUnk_1c[a1].mUnk_24 = 0;
@@ -552,7 +552,7 @@ s32 Unkov003_020e461c::func_ov003_020e8a94(s32 a1) {
 static inline CCapturePlayer *find020e8c3c(Unkov003_020e45d8 *v2, s32 v4) {
     for (s32 v5 = 0; v5 < 4; v5++) {
         CCapturePlayer *p = v2->mUnk_00[v5];
-        if (p && p->mUnk_159 != 0 && v4 == p->mUnk_158) {
+        if (p && p->mKind != 0 && v4 == p->mPlayerIndex) {
             return p;
         }
     }
@@ -703,20 +703,20 @@ s32 Unkov003_020e461c::func_ov003_020e8f80(s32 a1, Vec2 *a2) {
     for (u8 k = 0; k < 4; k++) {
         s32 i = k;
         if (a1 != i && (v3 = func_ov003_020e8f80_inline(v1, i)) != 0) {
-            if (v3->mUnk_23c == 2) {
+            if (v3->mDeltaState == 2) {
                 if (mUnk_0d[i] == 0xff) {
                     if (mUnk_0d[a1] == 0xff && i < a1) {
-                        b0.mX = v3->mUnk_134.mX << 0xc;
-                        b0.mY = v3->mUnk_134.mY << 0xc;
-                        if (v2->mUnk_170.func_ov003_020e6070(&b0) != 0) {
+                        b0.mX = v3->mTouchPos.mX << 0xc;
+                        b0.mY = v3->mTouchPos.mY << 0xc;
+                        if (v2->mStylerLine.func_ov003_020e6070(&b0) != 0) {
                             continue;
                         }
                     }
-                    if (v3->mUnk_170.func_ov003_020e6070(a2) != 0) {
+                    if (v3->mStylerLine.func_ov003_020e6070(a2) != 0) {
                         return i;
                     }
                 }
-            } else if (v3->mUnk_23c == 3) {
+            } else if (v3->mDeltaState == 3) {
                 if (a1 != mUnk_11[i] && mUnk_0d[i] == 0xff && mUnk_0d[a1] != 0xff) {
                     v4 = &mUnk_1c[i];
                     b1.mX = a2->mX - v4->mUnk_0c.mX;

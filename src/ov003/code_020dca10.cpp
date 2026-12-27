@@ -92,55 +92,56 @@
 #include "ov003/code_021198c8.h"
 #include "main/code_020596a0.h"
 
-void CCapturePichuSupportBigIcon::func_ov003_020dca10() {
-    mUnk_1e4 = 0x8000;
-    mUnk_1e8 = 0x800;
+void CCapturePichuSupportBigIcon::StartBounce() {
+    mBounceSpeed = 0x8000;
+    mBounceGravity = 0x800;
 }
 
-void CCapturePichuSupportBigIcon::func_ov003_020dca24() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void CCapturePichuSupportBigIcon::UpdateBounce() {
+    s32 gravity;
+    s32 height;
+    s32 speed;
+    s32 newHeight;
 
-    v1 = mUnk_1e8;
-    if (v1 == 0) {
+    gravity = mBounceGravity;
+    if (gravity == 0) {
         return;
     }
-    v2 = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
-    v3 = mUnk_1e4 - v1;
-    mUnk_1e4 = v3;
-    v4 = v2 + v3;
-    if (v4 < 0) {
-        v4 = 0;
-        mUnk_1e8 = v4;
-    } else if (v4 > 0x28000) {
-        v4 = (v4 - 0x28000 >> 1) + 0x28000;
+    height = mHeightMotion.mBaseHeight + mHeightMotion.mOffset;
+    speed = mBounceSpeed - gravity;
+    mBounceSpeed = speed;
+    newHeight = height + speed;
+    if (newHeight < 0) {
+        newHeight = 0;
+        mBounceGravity = newHeight;
+    } else if (newHeight > 0x28000) {
+        newHeight = (newHeight - 0x28000 >> 1) + 0x28000;
     }
-    mHeightMotion.mBaseHeight = v4;
+    mHeightMotion.mBaseHeight = newHeight;
 }
 
-s32 CCapturePichuSupportBigIcon::func_ov003_020dca70() {
-    CCapturePlayer *v1;
-    s32 v2 __attribute__((aligned(4)));
+BOOL CCapturePichuSupportBigIcon::ShouldSink() {
+    CCapturePlayer *player;
+    s32 isDrawing __attribute__((aligned(4)));
 
-    v1 = func_ov003_020d0fc4()->mUnk_00[0];
-    v2 = v1->mUnk_170.CLineBase::mUnk_08 != 0;
-    if (v2 != 0 || (v1->mUnk_272c == 0) == 0 || gPlayerGauge->mState != PLAYER_GAUGE_STATE_SHOWN) {
-        return 1;
+    player = func_ov003_020d0fc4()->mUnk_00[0];
+    isDrawing = player->mStylerLine.CLineBase::mUnk_08 != 0;
+    if (isDrawing != 0 || (player->mAssistState == CAPTURE_ASSIST_NONE) == FALSE ||
+        gPlayerGauge->mState != PLAYER_GAUGE_STATE_SHOWN) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void CCapturePichuSupportBigIcon::Disable() {
-    CCapturePichuSupportBigIcon *a0 = this;
-    a0->SetPositionAndHeight(0xc0000, 0xf0000, 0);
-    a0->mDrawImp.mScaleX = 0x1000;
-    a0->mDrawImp.mScaleY = 0x1000;
-    a0->mHeightMotion.StartJump(0, 0, 0);
-    a0->mUnk_1e8 = 0;
-    a0->mUnk_1d8 = 0;
-    a0->CActor::Update(1);
+    CCapturePichuSupportBigIcon *self = this;
+    self->SetPositionAndHeight(0xc0000, 0xf0000, 0);
+    self->mDrawImp.mScaleX = 0x1000;
+    self->mDrawImp.mScaleY = 0x1000;
+    self->mHeightMotion.StartJump(0, 0, 0);
+    self->mBounceGravity = 0;
+    self->mFlags = 0;
+    self->CActor::Update(1);
 }
 
 typedef s32 (*FN)(...);

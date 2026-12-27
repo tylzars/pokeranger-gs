@@ -130,7 +130,7 @@ static inline CCapturePlayer *func_ov003_020fc174_inline() {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *a = data_ov003_0211e230->mUnk_00[i];
 
-        if (a != NULL && a->mUnk_159 != 0 && a->mUnk_158 == 0) {
+        if (a != NULL && a->mKind != 0 && a->mPlayerIndex == 0) {
             return a;
         }
     }
@@ -268,7 +268,7 @@ s32 CCaptureCheckReleaseState::func_ov003_020fc6b8(CCaptureContext *a1) {
     v2 = 0;
     while (TRUE) {
         v3 = v1[v2];
-        if (!v3 || !v3->mUnk_159 || v3->mUnk_158 != 0) {
+        if (!v3 || !v3->mKind || v3->mPlayerIndex != 0) {
             v2++;
             if (v2 < 4) {
                 continue;

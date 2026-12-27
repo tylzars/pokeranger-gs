@@ -115,7 +115,7 @@ static inline CCapturePlayer *func_ov003_020d6144_inline() {
 
     for (i = 0; i < 4; i++) {
         v0 = data_ov003_0211e230->mUnk_00[i];
-        if (v0 != NULL && v0->mUnk_159 == 1) {
+        if (v0 != NULL && v0->mKind == 1) {
             return v0;
         }
     }
@@ -531,10 +531,10 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
     mMenuManager.SetButtonAnimation(1, 0x14, v4 / 10);
     mMenuManager.SetButtonAnimation(1, 0x13, v3 % 10);
     mMenuManager.SetButtonAnimation(1, 0x12, v3 / 10);
-    if (mUnk_24e4 == 0 && mPlayer->mUnk_98.mUnk_48 != 0) {
+    if (mUnk_24e4 == 0 && mPlayer->mStats.mUnk_48 != 0) {
         mMenuManager.SetButtonVisible(1, 8, TRUE);
     }
-    value = mPlayer->mUnk_98.mUnk_4c;
+    value = mPlayer->mStats.mUnk_4c;
     mShortestLoopFrames = value;
     v4 = value % 60 * 100 / 60;
     v3 = value / 60;
@@ -546,7 +546,7 @@ void CCaptureUpperNormalScreen::UpdateNumbers() {
     mMenuManager.SetButtonAnimation(1, 0x1e, v4 / 10 + 0xe);
     mMenuManager.SetButtonAnimation(1, 0x1d, v3 % 10);
     mMenuManager.SetButtonAnimation(1, 0x1c, v3 / 10);
-    mHighestComboCount = mPlayer->mUnk_98.mUnk_4e;
+    mHighestComboCount = mPlayer->mStats.mUnk_4e;
     mMenuManager.SetButtonAnimation(1, 0x22, mHighestComboCount % 10);
     mMenuManager.SetButtonAnimation(1, 0x21, mHighestComboCount / 10);
 }

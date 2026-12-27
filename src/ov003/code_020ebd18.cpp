@@ -477,9 +477,9 @@ s32 Unkov003_020eb7c4::func_ov003_020ec814() {
     v2 = data_ov003_0211e224->func_ov003_020d40cc();
     if (v2 != 0) {
         v3 = mUnk_eb4;
-        v4 = v3->mUnk_98.mUnk_51;
+        v4 = v3->mStats.mUnk_51;
         if (v4 != 0) {
-            v3->mUnk_98.mUnk_51 = 0;
+            v3->mStats.mUnk_51 = 0;
         }
     }
     return 1;

@@ -500,7 +500,7 @@ static inline CCapturePlayer *func_ov003_020d2a64_inline(Unkov003_020e45d8 *a) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *p = a->mUnk_00[i];
 
-        if (p != NULL && p->mUnk_159 == 1) {
+        if (p != NULL && p->mKind == 1) {
             return p;
         }
     }
@@ -583,7 +583,7 @@ void CCaptureContext::func_ov003_020d2a64(s32 a1) {
             b |= mUnk_2e != 0 ? 0x10 : 0;
         }
         func_ov003_020d1634();
-        data_ov003_0211e234->mUnk_d8[v->mUnk_158] = b;
+        data_ov003_0211e234->mUnk_d8[v->mPlayerIndex] = b;
         if (func_ov003_020d1634()) {
             if (func_v17() == 0) {
                 func_ov003_020d2ec0();
@@ -594,7 +594,7 @@ void CCaptureContext::func_ov003_020d2a64(s32 a1) {
             func_ov003_020d2f6c();
         }
     } else {
-        enum Unkov003_020d2a64E k = (enum Unkov003_020d2a64E) v->mUnk_158;
+        enum Unkov003_020d2a64E k = (enum Unkov003_020d2a64E) v->mPlayerIndex;
 
         data_ov003_0211e234->mUnk_d8[k] = 0;
     }
@@ -641,7 +641,7 @@ void CCaptureContext::func_ov003_020d2ec0() {
             return;
         }
         for (i = 0; i < 4; i++) {
-            if (data_ov003_0211e230->mUnk_00[i]->mUnk_159 == 2 && (data_ov003_0211e234->mUnk_d8[i] & 0xf) != 1) {
+            if (data_ov003_0211e230->mUnk_00[i]->mKind == 2 && (data_ov003_0211e234->mUnk_d8[i] & 0xf) != 1) {
                 return;
             }
         }
@@ -826,7 +826,7 @@ void CCaptureContext::func_v7() {
     v3 = data_ov003_0211e230;
     while (TRUE) {
         v4 = v3->mUnk_00[v2];
-        if (!v4 || v4->mUnk_159 != 1) {
+        if (!v4 || v4->mKind != 1) {
             v2++;
             if (v2 < 4) {
                 continue;
@@ -839,7 +839,7 @@ void CCaptureContext::func_v7() {
     if (!v4) {
         return;
     }
-    v4->func_ov003_020df790();
+    v4->DrawPartyMenu();
 }
 
 void CCaptureContext::func_v8() {
@@ -969,7 +969,7 @@ void func_ov003_020d3724(void *a0, s32 a1) {
     if (v1 == 0) {
         return;
     }
-    v1->func_v10(a1 & 0xff);
+    v1->Load(a1 & 0xff);
 }
 
 void CCaptureContext::func_ov003_020d3754(s32 a1) {
@@ -977,7 +977,7 @@ void CCaptureContext::func_ov003_020d3754(s32 a1) {
     struct Unkov003_0211de30 *r = func_v20();
 
     if (p != 0) {
-        p->func_v12((u8) a1, r->mUnk_04[a1].mUnk_01);
+        p->Setup((u8) a1, r->mUnk_04[a1].mUnk_01);
     }
 }
 
@@ -1027,7 +1027,7 @@ void CCaptureContext::func_v19() {
     for (s32 i = 0; i < 4; i++) {
         struct Unkov003_0211de30A *e = &r->mUnk_04[i];
         CCapturePlayer *p = data_ov003_0211e230->mUnk_00[i];
-        if (e != 0 && p != 0 && (e->mUnk_01 = p->mUnk_159) != 0) {
+        if (e != 0 && p != 0 && (e->mUnk_01 = p->mKind) != 0) {
             e->mUnk_04 = p->func_v2();
         }
     }
@@ -1075,7 +1075,7 @@ s32 CCaptureContext::func_ov003_020d3a14() {
 static inline CCapturePlayer *func_ov003_020d3a5c_inline(Unkov003_020e45d8 *manager) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *p = manager->mUnk_00[i];
-        if (p != 0 && p->mUnk_159 == 1) {
+        if (p != 0 && p->mKind == 1) {
             return p;
         }
     }
@@ -1101,10 +1101,10 @@ void CCaptureContext::func_ov003_020d3a5c() {
         d->mUnk_04 = p->mUnk_08;
         d->mUnk_00 = p->mUnk_04;
         d->mUnk_09 = mUnk_60.GetBrowserState();
-        d->mUnk_0a = p->mUnk_8c;
+        d->mUnk_0a = p->mIsUndamaged;
         d->mUnk_0c = c->mPlayers[0].mPartyCount;
         for (s32 i = 0; i < d->mUnk_0c; i++) {
-            d->mIsPartyRemoved[i] = p->mUnk_20[i].mUnk_0b == 0 ? 1 : 0;
+            d->mIsPartyRemoved[i] = p->mParty[i].mUsesLeft == 0 ? 1 : 0;
         }
     } else {
         b->mResult = 4;
@@ -1171,7 +1171,7 @@ s32 CCaptureContext::func_ov003_020d3ca4() {
     v2 = data_ov003_0211e230;
     for (;;) {
         v3 = (s32) v2->mUnk_00[v1];
-        if (!(v3 == 0 || ((CCapturePlayer *) v3)->mUnk_159 != 1)) {
+        if (!(v3 == 0 || ((CCapturePlayer *) v3)->mKind != 1)) {
             break;
         }
         v1++;

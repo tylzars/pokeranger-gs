@@ -15,7 +15,7 @@
 #include "ov003/code_020de234.h"
 #include "ov003/code_020e3874.h"
 
-s32 CCapturePlayer::func_ov003_020e34f8() {
+s32 CCapturePlayer::WritePlayerRecord() {
     CCaptureCommandManage *v1;
     s32 v2;
     s32 v4;
@@ -25,38 +25,38 @@ s32 CCapturePlayer::func_ov003_020e34f8() {
     s32 v8;
 
     v1 = data_ov003_0211e234;
-    v2 = mUnk_44c8->func_ov003_020d40cc();
-    if (v2 != 0 || (v2 = mUnk_159) != 1) {
+    v2 = mContext->func_ov003_020d40cc();
+    if (v2 != 0 || (v2 = mKind) != 1) {
         return v2;
     }
-    v5 = &v1->mUnk_08[mUnk_158];
-    mUnk_23d = mUnk_23c;
-    mUnk_23c = 0;
-    v4 = mUnk_94;
+    v5 = &v1->mUnk_08[mPlayerIndex];
+    mPrevDeltaState = mDeltaState;
+    mDeltaState = 0;
+    v4 = mLineBits;
 
     if ((v4 & 1) != 0) {
-        mUnk_23c = 1;
-        if (mUnk_170.mUnk_48 == 1) {
-            mUnk_23c = 2;
+        mDeltaState = 1;
+        if (mStylerLine.mUnk_48 == 1) {
+            mDeltaState = 2;
         }
     } else if ((v4 & 4) != 0) {
-        mUnk_23c = 3;
+        mDeltaState = 3;
     } else if ((v4 & 0x10) != 0) {
-        mUnk_23c = 0;
+        mDeltaState = 0;
     }
-    v5->mUnk_01 = mUnk_23c;
-    if (mUnk_23c == 3) {
-        v5->mUnk_01 = v5->mUnk_01 | (mUnk_15d << 3);
+    v5->mUnk_01 = mDeltaState;
+    if (mDeltaState == 3) {
+        v5->mUnk_01 = v5->mUnk_01 | (mJoinPlayerIndex << 3);
     }
     v6 = v5->mUnk_02 & ~0x38;
     v5->mUnk_02 = v6;
-    v5->mUnk_02 = (v6 & 0xff) | (mUnk_1c << 3);
+    v5->mUnk_02 = (v6 & 0xff) | (mLineSerial << 3);
     v5->mUnk_01 = v5->mUnk_01 & ~0x20;
-    v7 = mUnk_33ac;
+    v7 = mAssistManage;
     if (v7 != 0 && v7->func_ov003_020ec94c() == 2) {
         v5->mUnk_01 = v5->mUnk_01 | 0x20;
     }
-    v8 = mUnk_1a;
+    v8 = mBoostBits;
     if ((v8 & 4) != 0) {
         v8 = v5->mUnk_01 | 0x80;
         v5->mUnk_01 = v8;
@@ -64,7 +64,7 @@ s32 CCapturePlayer::func_ov003_020e34f8() {
     return v8;
 }
 
-void CCapturePlayer::func_ov003_020e3610(Unkov003_020d11d4C *a1) {
+void CCapturePlayer::ReadPlayerRecord(Unkov003_020d11d4C *a1) {
     s32 v1;
     s32 v2;
     struct Unkov003_020eb7c4 *v3;
@@ -87,68 +87,68 @@ void CCapturePlayer::func_ov003_020e3610(Unkov003_020d11d4C *a1) {
 
     if (a1->mUnk_00 != 0) {
         v1 = a1->mUnk_02 & 7;
-        if (mUnk_1b != v1) {
-            mUnk_1b = v1;
-            func_ov003_020e3874(a1->mUnk_00, (union Unkov003_020e3874 *) a1->mUnk_04);
+        if (mCommandSerial != v1) {
+            mCommandSerial = v1;
+            ExecCommand(a1->mUnk_00, (union Unkov003_020e3874 *) a1->mUnk_04);
         }
     }
-    if (!mUnk_44c8->func_ov003_020d40cc()) {
+    if (!mContext->func_ov003_020d40cc()) {
         v2 = a1->mUnk_03 & 3;
         if (v2 == 0) {
-            mUnk_1d = 0;
+            mAssistCommandSerial = 0;
         }
-        if (v2 != mUnk_1d) {
-            v3 = mUnk_33ac;
+        if (v2 != mAssistCommandSerial) {
+            v3 = mAssistManage;
             v4 = &sp0;
             v5 = v3->mUnk_ed5;
             v6 = v5 <= 0 ? 0 : v3->mUnk_ec8;
             sp0.mUnk_00_2[0] = v6->mUnk_02;
-            v7 = mUnk_33ac;
+            v7 = mAssistManage;
             v8 = v7->mUnk_ed5;
             v9 = v8 <= 0 ? 0 : v7->mUnk_ec8;
             sp0.mUnk_00_2[1] = v9->mUnk_04;
             v10 = (a1->mUnk_03 & 4) != 0;
             sp0.mUnk_00_3[4] = v10;
             sp0.mUnk_00_3[5] = 1;
-            func_ov003_020e3874(0x8d, v4);
-            mUnk_1d = v2;
+            ExecCommand(0x8d, v4);
+            mAssistCommandSerial = v2;
         }
     }
-    if (mUnk_159 != 1) {
-        mUnk_23d = mUnk_23c;
-        mUnk_23c = a1->mUnk_01 & 7;
-        v11 = mUnk_23d;
+    if (mKind != 1) {
+        mPrevDeltaState = mDeltaState;
+        mDeltaState = a1->mUnk_01 & 7;
+        v11 = mPrevDeltaState;
         if (v11 == 1) {
-            v12 = mUnk_23c;
+            v12 = mDeltaState;
             if (v12 == 2) {
-                v13 = mUnk_160;
+                v13 = mLinkedPlayer;
                 if (!v13) {
-                    mUnk_170.mUnk_48 = 1;
-                    mUnk_170.mUnk_4a = 0;
-                    func_ov003_020e2e08(0x218);
-                    func_ov003_020df904(1);
-                    v14 = &mUnk_3764;
+                    mStylerLine.mUnk_48 = 1;
+                    mStylerLine.mUnk_4a = 0;
+                    StartStreamIfOwn(0x218);
+                    SetStylerTipData(1);
+                    v14 = &mChargeMarker;
                     v14->SetAnim(0x10, 1);
                 }
             }
         }
-        if ((u32) ((mUnk_23d + 0xff) & 0xff) <= 1 && mUnk_23c == 3) {
-            func_ov003_020e23f4(a1->mUnk_01 >> 3 & 3);
+        if ((u32) ((mPrevDeltaState + 0xff) & 0xff) <= 1 && mDeltaState == 3) {
+            JoinDelta(a1->mUnk_01 >> 3 & 3);
         }
-        if (mUnk_23d == 3 && mUnk_23c != 3) {
-            func_ov003_020e23b8();
+        if (mPrevDeltaState == 3 && mDeltaState != 3) {
+            LeaveDelta();
         }
-        if (mUnk_23d != 0 && mUnk_1c != ((a1->mUnk_02 >> 3) & 7)) {
-            func_ov003_020dfa94(this);
+        if (mPrevDeltaState != 0 && mLineSerial != ((a1->mUnk_02 >> 3) & 7)) {
+            ClearCaptureLine(this);
         }
         if ((a1->mUnk_01 & 0x20) != 0) {
-            mUnk_33ac->func_ov003_020ec814();
+            mAssistManage->func_ov003_020ec814();
         }
     }
-    if (mUnk_44c8->func_ov003_020d40cc()) {
+    if (mContext->func_ov003_020d40cc()) {
         return;
     }
-    if (!((a1->mUnk_01 & 0x80) != 0) || !((v15 = mUnk_33ac))) {
+    if (!((a1->mUnk_01 & 0x80) != 0) || !((v15 = mAssistManage))) {
         return;
     }
     v16 = v15->mUnk_ed5;

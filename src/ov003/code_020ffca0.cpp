@@ -80,11 +80,11 @@ CCommuCapturePlayer::CCommuCapturePlayer() {}
 CCommuCapturePlayer::~CCommuCapturePlayer() {}
 
 s32 CCommuCapturePlayer::func_v4() {
-    return GetPlayerGauge(mUnk_158)[1];
+    return GetPlayerGauge(mPlayerIndex)[1];
 }
 
 s32 CCommuCapturePlayer::func_v2() {
-    return gCommuData.mPlayers[mUnk_158].mPlayerState.mGauge[0];
+    return gCommuData.mPlayers[mPlayerIndex].mPlayerState.mGauge[0];
 }
 
 s32 CCommuCapturePlayer::func_v6() {
@@ -113,4 +113,4 @@ void CCommuCapturePlayer::func_v7(s32 a1) {}
 
 void CCommuCapturePlayer::func_v9(s32 a1) {}
 
-void CCommuCapturePlayer::func_v14(CCapturePokemon *a1) {}
+void CCommuCapturePlayer::OnPokemonCaptured(CCapturePokemon *a1) {}

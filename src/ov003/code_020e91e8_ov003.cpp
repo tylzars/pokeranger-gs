@@ -44,7 +44,7 @@
 #include "ov003/code_02116654.h"
 #include "ov003/code_02116e04.h"
 
-const Unkov003_020e9580D data_ov003_021196f4[7] = {
+const PokeAssistData data_ov003_021196f4[7] = {
     {{0, 0, 1}, 10}, {{0, 0, 0}, 0},        {{5242930, 150, 1}, 15}, {{20, 0, 1}, 15},
     {{0, 0, 1}, 10}, {{327681, 15, 1}, 15}, {{1, 0, 0}, 5},
 };
@@ -59,7 +59,7 @@ void Unkov003_020e9210::func_ov003_020e921c() {
     mUnk_00 = data_ov003_021196f4;
 }
 
-const Unkov003_020e9580D *Unkov003_020e9210::func_ov003_020e922c(s32 a1) {
+const PokeAssistData *Unkov003_020e9210::func_ov003_020e922c(s32 a1) {
     return mUnk_00 + a1;
 }
 

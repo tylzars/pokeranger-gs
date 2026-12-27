@@ -83,7 +83,7 @@ void CCaptureResultState::Init(CCaptureContext *a1) {
     v2 = (data_ov003_0211e230);
     while (TRUE) {
         v3 = (v2->mUnk_00[v1]);
-        if (!v3 || v3->mUnk_159 != 1) {
+        if (!v3 || v3->mKind != 1) {
             v1++;
             if (v1 < 4) {
                 continue;
@@ -94,7 +94,7 @@ void CCaptureResultState::Init(CCaptureContext *a1) {
         break;
     }
     mUnk_08 = v3;
-    v3->func_ov003_020e2fa4();
+    v3->InitResultValues();
     if (a1->mUnk_8c.mUnk_20 != 0) {
         gBrowserTable.NopBrowserTable();
         gBrowserTable.Load(0x9b5);
@@ -138,8 +138,8 @@ s32 CCaptureResultState::ProcMain(CCaptureContext *a1, s32 a2, CCaptureCommandMa
                     mUnk_06 = v2 + 1;
                 } else if (a1->func_ov003_020d4110() != 0) {
                     v3 = mUnk_08;
-                    if (v3->mUnk_f4 == 0) {
-                        v3->mUnk_f0 = 1;
+                    if (v3->mIsResultDone == FALSE) {
+                        v3->mIsSkipRequested = TRUE;
                     } else {
                         v4 = a1->mUnk_60.mUnk_29;
                         if (v4 > 0) {

@@ -68,7 +68,7 @@ s32 Unkov003_020eb7c4::func_ov003_020eca68() {
         if (mUnk_ed0->mUnk_22 >= 3 && mUnk_ed0->mUnk_22 < 4) {
             b = TRUE;
         }
-        if (b && a->func_ov003_020d1188(mUnk_eb4->mUnk_158) != 0) {
+        if (b && a->func_ov003_020d1188(mUnk_eb4->mPlayerIndex) != 0) {
             return mUnk_ed0->func_ov003_020eb170();
         }
     }

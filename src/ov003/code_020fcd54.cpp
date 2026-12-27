@@ -325,7 +325,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                 if (v3 == 0) {
                     a1->func_v4();
                     if (a1->func_ov003_020d40cc() && (*&data_ov003_0211e230)) {
-                        data_ov003_0211e230->mUnk_00[0]->func_ov003_020e2e68();
+                        data_ov003_0211e230->mUnk_00[0]->ResetCombo();
                         data_ov003_0211e230->func_ov003_020e4a8c();
                     }
                     v5 = &gSoundManager;
@@ -335,7 +335,7 @@ s32 CCaptureDataChangeState::func_ov003_020fd550(CCaptureContext *a1) {
                     v5->LoadGroup(0x73);
                     v5->LoadGroup(0x8f);
                     if (a1->func_ov003_020d40cc() && (*&data_ov003_0211e230) &&
-                        data_ov003_0211e230->mUnk_00[0]->mUnk_33b0 != 0) {
+                        data_ov003_0211e230->mUnk_00[0]->mPichuSupport != 0) {
                         v5->LoadGroup(0xd2);
                         v5->LoadGroup(0xbc);
                     }

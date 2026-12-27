@@ -179,7 +179,7 @@ void CCaptureCommandManage::func_ov003_020d0bac() {
 static inline CCapturePlayer *func_ov003_020d0c58_inline(CCapturePlayer **a) {
     for (s32 b = 0; b < 4; b++) {
         CCapturePlayer *c = a[b];
-        if (c != NULL && c->mUnk_159 == 1) {
+        if (c != NULL && c->mKind == 1) {
             return c;
         }
     }
@@ -189,7 +189,7 @@ static inline CCapturePlayer *func_ov003_020d0c58_inline(CCapturePlayer **a) {
 static inline CCapturePlayer *func_ov003_020d0c58_inline2(CCapturePlayer **a, u32 b) {
     for (s32 c = 0; c < 4; c++) {
         CCapturePlayer *d = a[c];
-        if (d != NULL && d->mUnk_159 != 0 && b == d->mUnk_158) {
+        if (d != NULL && d->mKind != 0 && b == d->mPlayerIndex) {
             return d;
         }
     }
@@ -206,20 +206,20 @@ static inline void func_ov003_020d0c58_inline3(u8 a, u8 *b) {
 
 static inline void func_ov003_020d0c58_inline4(CCaptureCommandManage *a, s32 e, s32 k, s32 l, s32 i, s32 j,
                                                CCapturePlayer *g, CCapturePlayer *h) {
-    if (g->mUnk_160 == 0 && h->mUnk_160 == 0) {
-        if (g->mUnk_170.CLineBase::mUnk_08 != 0 && h->mUnk_170.CLineBase::mUnk_08 != 0 && k == g->mUnk_1c &&
-            l == h->mUnk_1c) {
+    if (g->mLinkedPlayer == 0 && h->mLinkedPlayer == 0) {
+        if (g->mStylerLine.CLineBase::mUnk_08 != 0 && h->mStylerLine.CLineBase::mUnk_08 != 0 && k == g->mLineSerial &&
+            l == h->mLineSerial) {
             struct Unkov003_020d1578B v;
             v.mUnk_01 = 0x84;
             v.mUnk_00 = i;
             v.mUnk_04.mUnk_00_3[0] = j;
             a->func_v3(&v, 1);
         } else if (e == i) {
-            if (k == g->mUnk_1c && g->mUnk_170.CLineBase::mUnk_08 != 0) {
-                func_ov003_020dfa94(g);
+            if (k == g->mLineSerial && g->mStylerLine.CLineBase::mUnk_08 != 0) {
+                ClearCaptureLine(g);
             }
-        } else if (e == j && l == h->mUnk_1c && h->mUnk_170.CLineBase::mUnk_08 != 0) {
-            func_ov003_020dfa94(h);
+        } else if (e == j && l == h->mLineSerial && h->mStylerLine.CLineBase::mUnk_08 != 0) {
+            ClearCaptureLine(h);
         }
     }
 }
@@ -233,7 +233,7 @@ void CCaptureCommandManage::func_ov003_020d0c58() {
     CCapturePlayer **c = func_ov003_020d0fc4()->mUnk_00;
     CCapturePlayer *d = func_ov003_020d0c58_inline(c);
     u8 f = mUnk_04;
-    u8 e = d->mUnk_158;
+    u8 e = d->mPlayerIndex;
     if (f == 0) {
         return;
     }
@@ -286,9 +286,9 @@ void CCaptureCommandManage::func_ov003_020d0fd4() {
     do {
         v4 = v1[v2];
         if (v4) {
-            v5 = v4->mUnk_159;
+            v5 = v4->mKind;
             if (v5 != 0) {
-                v4->func_ov003_020e3610(v3);
+                v4->ReadPlayerRecord(v3);
             }
         }
         v2++;
@@ -362,7 +362,7 @@ s32 CCaptureCommandManage::func_ov003_020d1188(s32 a1) {
 
     v1 = func_ov003_020d0fc4()->mUnk_00;
     if (v1) {
-        if (v1[a1] && ((v3 = mUnk_08[a1].mUnk_02 & 7) == v1[a1]->mUnk_1b || v3 == 0)) {
+        if (v1[a1] && ((v3 = mUnk_08[a1].mUnk_02 & 7) == v1[a1]->mCommandSerial || v3 == 0)) {
             return 1;
         }
     }

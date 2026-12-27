@@ -241,7 +241,7 @@ public:
         return mUnk_1e6;
     }
 
-    BOOL func_ov003_020e16d0_inline() {
+    BOOL HitPokemonInSharedCircle_inline() {
         return mUnk_1ea != 0;
     }
     void func_ov003_020f12e0(s32 a1, s32 a2);

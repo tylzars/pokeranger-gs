@@ -115,7 +115,7 @@ s32 Unkov003_020e92ac::func_ov003_020e93ac(s32 a1) {
             v5 = mUnk_c54;
             v5->func_v3();
             mUnk_c54 = 0;
-            if (mUnk_c68->mUnk_159 == 1) {
+            if (mUnk_c68->mKind == 1) {
                 mUnk_c60 = 1;
                 gScreenFaders.StartFadeOut(0, 5, 2);
             }
@@ -182,16 +182,16 @@ s32 Unkov003_020e92ac::func_ov003_020e9580(s32 a1) {
     func_ov003_020e9580_set(a1);
     mUnk_c54->func_v5();
     CCapturePlayer *o = mUnk_c68;
-    const struct Unkov003_020e9580D *d = mUnk_c54->mUnk_54;
-    if (o->mUnk_159 == 1) {
+    const struct PokeAssistData *d = mUnk_c54->mUnk_54;
+    if (o->mKind == 1) {
         s32 n = mUnk_c54->mUnk_04;
         mUnk_c68->func_v7((u8) (s8) (o->func_v6() - n));
         CPlayerGauge *g = gPlayerGauge;
         SetSecondGaugeValue(g, mUnk_c68->func_v6());
     }
-    mUnk_c5c = d->mUnk_0c * 0x3c;
+    mUnk_c5c = d->mDurationSeconds * 0x3c;
     s32 tbl[3] = {0x1000, 0x1333, 0x1666};
-    mUnk_c5c = mUnk_c5c * tbl[mUnk_c68->mUnk_16] >> 0xc;
+    mUnk_c5c = mUnk_c5c * tbl[mUnk_c68->mAssistTimeUpgrade] >> 0xc;
     return 1;
 }
 

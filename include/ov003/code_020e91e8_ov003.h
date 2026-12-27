@@ -39,7 +39,7 @@ public:
     /* 0c */ s32 mUnk_0c;
     /* 10 */ CCapturePlayer *mUnk_10;
     /* 14 */ s32 mUnk_14[0x10];
-    /* 54 */ const struct Unkov003_020e9580D *mUnk_54;
+    /* 54 */ const struct PokeAssistData *mUnk_54;
 };
 
 class CCapturePokeAssistMaelstrom : public CCapturePokeAssist {
@@ -116,15 +116,15 @@ struct Unkov003_020e99d0Z {
     /* 4000 */ s32 mUnk_4000;
 };
 
-extern const struct Unkov003_020e9580D data_ov003_021196f4[7];
+extern const struct PokeAssistData data_ov003_021196f4[7];
 
 // Hands out the rows of the capture assist table.
 class Unkov003_020e9210 {
 public:
     void func_ov003_020e9210();
     void func_ov003_020e921c();
-    const struct Unkov003_020e9580D *func_ov003_020e922c(s32 a1);
+    const struct PokeAssistData *func_ov003_020e922c(s32 a1);
 
-    /* 00 */ const struct Unkov003_020e9580D *mUnk_00;
+    /* 00 */ const struct PokeAssistData *mUnk_00;
 };
 s32 func_ov003_020e9b44(s32 a0, s32 a1);

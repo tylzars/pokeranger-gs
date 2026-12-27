@@ -157,7 +157,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb088() {
         v5 = data_ov003_0211e230;
         while (TRUE) {
             v6 = v5->mUnk_00[v4];
-            if (!v6 || v6->mUnk_159 != 1) {
+            if (!v6 || v6->mKind != 1) {
                 v4++;
                 if (v4 < 4) {
                     continue;
@@ -168,7 +168,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb088() {
             break;
         }
         v7 = v1->mUnk_07;
-        v6->func_ov003_020df7d4(v8[v7], 0, v7);
+        v6->RecoverGauge(v8[v7], 0, v7);
         return 1;
     }
     return 0;

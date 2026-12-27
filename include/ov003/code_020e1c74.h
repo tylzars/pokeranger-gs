@@ -10,4 +10,4 @@ class CCapturePlayer;
 class CCapturePlayer;
 struct Unkov003_020e461c;
 
-s32 func_ov003_020e20b8(void);
+s32 IsHitCheckSkipped(void);

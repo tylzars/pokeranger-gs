@@ -226,7 +226,7 @@ void CCommuCaptureContext::func_v5(s32 a1) {
         BOOL d;
         u8 *p = (u8 *) &gCommuData.mCapturePlayers[0].mUnk_08.mUnk_08;
         for (s32 i = 0; i < 4; i++, p += sizeof(struct Unk020b9404)) {
-            if (data_ov003_0211e230->mUnk_00[i]->mUnk_159 == 1) {
+            if (data_ov003_0211e230->mUnk_00[i]->mKind == 1) {
                 u8 b[16];
                 u8 c = a->mPointCounts[a->mReadIndex];
 

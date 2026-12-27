@@ -154,7 +154,7 @@ static inline CCapturePlayer *Unk020fe2b8_Find(void) {
 
     for (i = 0; i < 4; i++) {
         CCapturePlayer *v = v1->mUnk_00[i];
-        if (v && v->mUnk_159 == 1) {
+        if (v && v->mKind == 1) {
             return v;
         }
     }
@@ -162,7 +162,7 @@ static inline CCapturePlayer *Unk020fe2b8_Find(void) {
 }
 
 s32 func_ov003_020fe2b8(s32 *a0) {
-    Unk020fe2b8_Find()->mUnk_33b0->func_ov003_020da888(*a0);
+    Unk020fe2b8_Find()->mPichuSupport->RequestStart(*a0);
     return 0;
 }
 
@@ -189,7 +189,7 @@ s32 func_ov003_020fe370(void) {
     v2 = data_ov003_0211e230;
     while (TRUE) {
         v3 = v2->mUnk_00[v1];
-        if (!v3 || v3->mUnk_159 != 1) {
+        if (!v3 || v3->mKind != 1) {
             v1++;
             if (v1 < 4) {
                 continue;
@@ -199,7 +199,7 @@ s32 func_ov003_020fe370(void) {
         }
         break;
     }
-    return v3->mUnk_170.CLineBase::mUnk_08 != 0;
+    return v3->mStylerLine.CLineBase::mUnk_08 != 0;
 }
 
 s32 func_ov003_020fe3bc(s32 *args) {

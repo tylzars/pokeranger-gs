@@ -43,33 +43,33 @@ void CCaptureUpperPokemonScreen::InitScreen() {
 }
 
 s32 CCaptureUpperPokemonScreen::LoadScreen() {
-    CCaptureUpperPokemonScreen *a0 = this;
-    if (a0->mUnk_23e0 == 0) {
-        if (a0->mUnk_08->TryFinishLoad() != 0 && a0->mUnk_0c->TryFinishLoad() != 0 &&
-            a0->mUnk_10->TryFinishLoad() != 0 && a0->mUnk_14->TryFinishLoad() != 0 &&
-            a0->mUnk_18->TryFinishLoad() != 0) {
-            SetPokemonDetailMenuManager(&a0->mUnk_1c, &a0->mUnk_54);
-            a0->mUnk_1c.Init();
-            a0->mUnk_23e0 = 1;
+    CCaptureUpperPokemonScreen *self = this;
+    if (self->mUnk_23e0 == 0) {
+        if (self->mUnk_08->TryFinishLoad() != 0 && self->mUnk_0c->TryFinishLoad() != 0 &&
+            self->mUnk_10->TryFinishLoad() != 0 && self->mUnk_14->TryFinishLoad() != 0 &&
+            self->mUnk_18->TryFinishLoad() != 0) {
+            SetPokemonDetailMenuManager(&self->mUnk_1c, &self->mUnk_54);
+            self->mUnk_1c.Init();
+            self->mUnk_23e0 = 1;
         }
         return 0;
     }
-    return a0->mUnk_1c.AdvanceLoad();
+    return self->mUnk_1c.AdvanceLoad();
 }
 
 void CCaptureUpperPokemonScreen::ReleaseScreen() {
-    s32 v1 __attribute__((aligned(4)));
+    s32 index __attribute__((aligned(4)));
 
     gMessageFiles.Unload(0x100010c);
     gMessageFiles.Unload(0x1000106);
     gMessageFiles.Unload(0x1000108);
     gMessageFiles.Unload(0x1000109);
     gMessageFiles.Unload(0x100003d);
-    v1 = 0;
+    index = 0;
     do {
-        (&mUnk_08)[v1] = 0;
-        v1++;
-    } while (v1 < 5);
+        (&mUnk_08)[index] = NULL;
+        index++;
+    } while (index < 5);
     NopPokemonDetail(&mUnk_1c, 0);
     mUnk_54.Release();
 }
@@ -91,50 +91,50 @@ void CCaptureUpperPokemonScreen::UpdateBeforeVBlank() {
     mUnk_54.ArrangeText();
 }
 
-void UnkStruct_ov003_020d9b80::func_ov003_020d9b80() {
-    struct CapturePlayerEntry *w = gCaptureData.mPlayers;
+void CapturePartyList::InitFromCapture() {
+    struct CapturePlayerEntry *playerEntry = gCaptureData.mPlayers;
     s32 i;
-    CapturePokemonEntry *x = gCaptureData.mPokemon;
+    CapturePokemonEntry *targetEntry = gCaptureData.mPokemon;
     mPokemonCount = 0;
     for (s32 i = 0; i < 8; i++) {
         mBrowserNumbers[i] = -1;
     }
-    for (i = 0; i < w->mPartyCount; i++) {
-        mPokemonIds[i] = w->mPartyPokemonIds[i];
+    for (i = 0; i < playerEntry->mPartyCount; i++) {
+        mPokemonIds[i] = playerEntry->mPartyPokemonIds[i];
         if (mPokemonIds[i] < 0) {
             break;
         }
-        struct PokeParam *v5 = gPokeParamTable.GetEntry(mPokemonIds[i]);
-        mBrowserNumbers[i] = v5->mBrowserNumber;
-        mIconIndices[i] = v5->mIconNumber;
-        mUnk_64[i] = v5->mFieldMoveKind;
-        mRowAnims[i] = v5->mFieldMoveLevel;
-        mUnk_a4[i] = v5->mAssistKind;
+        struct PokeParam *pokeParam = gPokeParamTable.GetEntry(mPokemonIds[i]);
+        mBrowserNumbers[i] = pokeParam->mBrowserNumber;
+        mIconIndices[i] = pokeParam->mIconNumber;
+        mUnk_64[i] = pokeParam->mFieldMoveKind;
+        mRowAnims[i] = pokeParam->mFieldMoveLevel;
+        mUnk_a4[i] = pokeParam->mAssistKind;
         mPokemonCount++;
     }
-    mPokemonIds[mPokemonCount] = x->mPokemonId;
+    mPokemonIds[mPokemonCount] = targetEntry->mPokemonId;
     if (mPokemonIds[mPokemonCount] >= 0) {
-        struct PokeParam *v8 = gPokeParamTable.GetEntry(mPokemonIds[mPokemonCount]);
-        mBrowserNumbers[mPokemonCount] = v8->mBrowserNumber;
-        mIconIndices[mPokemonCount] = v8->mIconNumber;
-        mUnk_64[mPokemonCount] = v8->mFieldMoveKind;
-        mRowAnims[mPokemonCount] = v8->mFieldMoveLevel;
-        mUnk_a4[mPokemonCount] = v8->mAssistKind;
+        struct PokeParam *targetParam = gPokeParamTable.GetEntry(mPokemonIds[mPokemonCount]);
+        mBrowserNumbers[mPokemonCount] = targetParam->mBrowserNumber;
+        mIconIndices[mPokemonCount] = targetParam->mIconNumber;
+        mUnk_64[mPokemonCount] = targetParam->mFieldMoveKind;
+        mRowAnims[mPokemonCount] = targetParam->mFieldMoveLevel;
+        mUnk_a4[mPokemonCount] = targetParam->mAssistKind;
         mPokemonCount++;
     }
-    mUnk_14c = gMessageFiles.FindOrLoad(0x10000e4);
-    mUnk_150 = gMessageFiles.FindOrLoad(0x100010c);
-    mUnk_148 = 0;
+    mListMessages = gMessageFiles.FindOrLoad(0x10000e4);
+    mNameMessages = gMessageFiles.FindOrLoad(0x100010c);
+    mLoadStep = 0;
 }
 
-s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
-    s32 v1;
+s32 CapturePartyList::AdvanceLoad() {
+    s32 fileBase;
 
-    switch (mUnk_148) {
+    switch (mLoadStep) {
         case 0:
-            if (mUnk_14c->TryFinishLoad() != 0 && mUnk_150->TryFinishLoad() != 0) {
+            if (mListMessages->TryFinishLoad() != 0 && mNameMessages->TryFinishLoad() != 0) {
                 mMenuManager->StartLoadMenu(1, 0x136d, 0x3900, 0x1400, 0, 1, 0);
-                mUnk_148 = 1;
+                mLoadStep = 1;
             }
             break;
         case 1:
@@ -152,34 +152,35 @@ s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
                     mMenuManager->SetButtonVisible(1, i + 8, 0);
                 }
                 for (s32 i = 0; i < mPokemonCount; i++) {
-                    v1 = mIconIndices[i] * 4;
-                    mIconFiles[i] = mMenuManager->LoadObjFiles(1, v1 + 0xe7a, v1 + 0xe79, v1 + 0xe7b, v1 + 0xe7c, 1, 1);
+                    fileBase = mIconIndices[i] * 4;
+                    mIconFiles[i] = mMenuManager->LoadObjFiles(1, fileBase + 0xe7a, fileBase + 0xe79, fileBase + 0xe7b,
+                                                               fileBase + 0xe7c, 1, 1);
                 }
                 for (s32 i = 0; i < mPokemonCount; i++) {
-                    v1 = mUnk_64[i] * 4;
-                    s32 v2 = v1 + 0xe4a;
-                    s32 v3 = v1 + 0xe49;
-                    s32 v4 = v1 + 0xe4b;
-                    s32 v5 = v1 + 0xe4c;
-                    s32 v6 = i == 0 ? 2 : -2;
-                    mUnk_108[i] = mMenuManager->LoadObjFiles(1, v2, v3, v4, v5, v6, 1);
+                    fileBase = mUnk_64[i] * 4;
+                    s32 cellId = fileBase + 0xe4a;
+                    s32 animId = fileBase + 0xe49;
+                    s32 charId = fileBase + 0xe4b;
+                    s32 paletteId = fileBase + 0xe4c;
+                    s32 paletteSpec = i == 0 ? 2 : -2;
+                    mUnk_108[i] = mMenuManager->LoadObjFiles(1, cellId, animId, charId, paletteId, paletteSpec, 1);
                     mMenuManager->SetButtonAnimation(1, i + 8, mRowAnims[i]);
                 }
                 for (s32 i = 0; i < mPokemonCount; i++) {
-                    v1 = mUnk_a4[i] * 4;
-                    s32 v2 = v1 + 0xe02;
-                    s32 v3 = v1 + 0xe01;
-                    s32 v4 = v1 + 0xe03;
-                    s32 v5 = v1 + 0xe04;
-                    s32 v6 = i == 0 ? 2 : -2;
-                    mUnk_128[i] = mMenuManager->LoadObjFiles(1, v2, v3, v4, v5, v6, 1);
+                    fileBase = mUnk_a4[i] * 4;
+                    s32 cellId = fileBase + 0xe02;
+                    s32 animId = fileBase + 0xe01;
+                    s32 charId = fileBase + 0xe03;
+                    s32 paletteId = fileBase + 0xe04;
+                    s32 paletteSpec = i == 0 ? 2 : -2;
+                    mUnk_128[i] = mMenuManager->LoadObjFiles(1, cellId, animId, charId, paletteId, paletteSpec, 1);
                 }
-                mUnk_148 = 2;
+                mLoadStep = 2;
             }
             break;
         case 2:
             if (mMenuManager->AdvanceObjLoads()) {
-                MessageFiles *v2 = &gMessageFiles;
+                MessageFiles *messages = &gMessageFiles;
                 for (s32 i = 0; i < mPokemonCount; i++) {
                     mMenuManager->SetExtObjAnimation(1, i + 0x20, mIconFiles[i], 0);
                 }
@@ -191,13 +192,13 @@ s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
                 }
                 mMenuManager->InitLabelTextBox(1, 0x29, 0, 0x1000115, -1, -1);
                 for (s32 i = 0; i < mPokemonCount; i++) {
-                    mMenuManager->PrintLabelText(1, 0x29, v2->GetMessage(0x100010c, mBrowserNumbers[i]), 0x29,
+                    mMenuManager->PrintLabelText(1, 0x29, messages->GetMessage(0x100010c, mBrowserNumbers[i]), 0x29,
                                                  i * 0x16 - 1, 1, 1, 1);
                 }
                 if (mPokemonCount < 8) {
                     SetRowVisible(7, FALSE);
                 }
-                mUnk_148 = 3;
+                mLoadStep = 3;
             }
             break;
         case 3:
@@ -207,7 +208,7 @@ s32 UnkStruct_ov003_020d9b80::func_ov003_020d9cf8() {
 }
 
 CCaptureUpperPartyScreen::CCaptureUpperPartyScreen() {
-    mUnk_24e4 = 0;
+    mIsListInited = FALSE;
 }
 
 CCaptureUpperPartyScreen::~CCaptureUpperPartyScreen() {}
@@ -215,45 +216,45 @@ CCaptureUpperPartyScreen::~CCaptureUpperPartyScreen() {}
 void CCaptureUpperPartyScreen::OnLoaded() {}
 
 void CCaptureUpperPartyScreen::InitDisplay() {
-    InitPartyListSubScreen(&mUnk_08);
+    InitPartyListSubScreen(&mPartyList);
 }
 
 void CCaptureUpperPartyScreen::InitScreen() {
-    mUnk_15c.Init(1, data_ov003_0211e224->func_ov003_020d4088());
-    mUnk_24e4 = 0;
+    mMenuManager.Init(1, data_ov003_0211e224->func_ov003_020d4088());
+    mIsListInited = FALSE;
 }
 
 s32 CCaptureUpperPartyScreen::LoadScreen() {
-    UnkStruct_ov003_020d9b80 *v1;
+    CapturePartyList *list;
 
-    v1 = &mUnk_08;
-    if (mUnk_24e4 == 0) {
-        v1->SetMenuManager(&mUnk_15c);
-        mUnk_08.func_ov003_020d9b80();
-        mUnk_24e4 = 1;
+    list = &mPartyList;
+    if (mIsListInited == FALSE) {
+        list->SetMenuManager(&mMenuManager);
+        mPartyList.InitFromCapture();
+        mIsListInited = TRUE;
         return 0;
     }
-    return v1->func_ov003_020d9cf8();
+    return list->AdvanceLoad();
 }
 
 void CCaptureUpperPartyScreen::ReleaseScreen() {
-    ReleasePartyList(&mUnk_08);
-    mUnk_15c.Release();
+    ReleasePartyList(&mPartyList);
+    mMenuManager.Release();
 }
 
 s32 CCaptureUpperPartyScreen::UpdateScreen() {
-    mUnk_15c.Update(0x1000);
+    mMenuManager.Update(0x1000);
     return -2;
 }
 
 void CCaptureUpperPartyScreen::DrawScreen() {
-    mUnk_15c.Draw();
+    mMenuManager.Draw();
 }
 
 void CCaptureUpperPartyScreen::func_v9() {
-    mUnk_15c.NopMenuManager();
+    mMenuManager.NopMenuManager();
 }
 
 void CCaptureUpperPartyScreen::UpdateBeforeVBlank() {
-    mUnk_15c.ArrangeText();
+    mMenuManager.ArrangeText();
 }

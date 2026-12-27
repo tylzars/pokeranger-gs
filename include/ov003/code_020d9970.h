@@ -10,19 +10,19 @@ struct Unk01ff8050B;
 class CCapturePichuSupportBigIcon;
 class CCapturePichuSupport;
 struct CaptureSetup;
-struct Unkov003_020da348;
+struct CapturePichuSupportControl;
 struct Unkov003_020dcb38;
 
 struct Vec2;
-class UnkStruct_ov003_020d9b80 : public PartyList {
+class CapturePartyList : public PartyList {
 public:
-    /* 148 */ u8 mUnk_148;
+    /* 148 */ u8 mLoadStep;
     /* 149 */ u8 pad_149[0x3];
-    /* 14c */ struct LoadedMessageFile *mUnk_14c;
-    /* 150 */ struct LoadedMessageFile *mUnk_150;
+    /* 14c */ struct LoadedMessageFile *mListMessages;
+    /* 150 */ struct LoadedMessageFile *mNameMessages;
 
-    void func_ov003_020d9b80();
-    s32 func_ov003_020d9cf8();
+    void InitFromCapture();
+    s32 AdvanceLoad();
 };
 
 class CCaptureUpperPartyScreen : public CUpperScreenBase {
@@ -39,42 +39,46 @@ public:
     virtual void func_v9();
     virtual void UpdateBeforeVBlank();
 
-    /* 0008 */ UnkStruct_ov003_020d9b80 mUnk_08;
-    /* 015c */ MenuManager mUnk_15c;
-    /* 24e4 */ s32 mUnk_24e4;
+    /* 0008 */ CapturePartyList mPartyList;
+    /* 015c */ MenuManager mMenuManager;
+    /* 24e4 */ BOOL mIsListInited;
 };
 
 class CCapturePichuSupportBigIcon : public CActor {
 public:
     CCapturePichuSupportBigIcon();
-    void func_ov003_020dca10();
-    void func_ov003_020dca24();
+    void StartBounce();
+    void UpdateBounce();
     virtual ~CCapturePichuSupportBigIcon();
     virtual void Update(s32 a1);
     virtual void Draw();
     virtual void Disable();
 
     BOOL func_ov003_020dc3b0_inline() {
-        return mUnk_1e8 != 0;
+        return mBounceGravity != 0;
     }
-    s32 func_ov003_020dca70();
-    void func_ov003_020dc34c();
-    void func_ov003_020dc364();
-    void func_ov003_020dc884();
-    void func_ov003_020dc8ac();
-    void func_ov003_020dc938();
-    s32 func_ov003_020dc96c(struct Vec2 *a1);
-    void func_ov003_020dc808(s32 a1);
-    void func_ov003_020dc90c();
+    BOOL ShouldSink();
+    void ResetIcon();
+    void Load();
+    void StartEnter();
+    void StartSink();
+    void Reshow();
+    BOOL IsTapped(struct Vec2 *a1);
+    void StartRise(s32 a1);
+    void StartLeave();
 
-    /* 1d4 */ s32 mUnk_1d4;
-    /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ s32 mUnk_1e8;
+    /* 1d4 */ s32 mUnused1d4;
+    /* 1d8 */ s32 mFlags;
+    /* 1dc */ s32 mState;
+    /* 1e0 */ s32 mFrames;
+    /* 1e4 */ s32 mBounceSpeed;
+    /* 1e8 */ s32 mBounceGravity;
 };
 
+#define PICHU_SUPPORT_STATE_IDLE 0
+#define PICHU_SUPPORT_STATE_ENTER 1
+#define PICHU_SUPPORT_STATE_ATTACK 3
+#define PICHU_SUPPORT_STATE_LEAVE 4
 class CCapturePichuSupport : public CCaptureActor {
 public:
     CCapturePichuSupport();
@@ -82,68 +86,68 @@ public:
     virtual void Update(s32 a1);
     virtual void Draw();
     virtual void Disable();
-    void func_ov003_020daef8();
-    void func_ov003_020daff8();
-    void func_ov003_020db394(s32 a1, s32 a2);
-    void func_ov003_020db440();
-    void func_ov003_020db4ec();
-    void func_ov003_020db504();
-    void func_ov003_020db620();
-    void func_ov003_020db6ac();
-    void func_ov003_020db6d4();
-    void func_ov003_020db71c();
-    void func_ov003_020db958();
-    void func_ov003_020dbab0();
-    void func_ov003_020dbc04();
-    void func_ov003_020dbfcc();
-    s32 func_ov003_020dbd2c();
-    void func_ov003_020dafcc();
+    void Init();
+    void LoadActors();
+    void StartEnter(s32 a1, s32 a2);
+    void UpdateEnter();
+    void FinishAttack();
+    void RequestLeave();
+    void UpdateLeave();
+    void StartAttack();
+    void UpdateAttack();
+    void UpdateFirstAttack();
+    void UpdateSecondAttack();
+    void UpdateThirdAttack();
+    void UpdateFourthAttack();
+    void StopSkillEffects();
+    s32 CheckSkillHits();
+    void ReleaseSkills();
 
-    /* 01e4 */ s32 mUnk_1e4;
-    /* 01e8 */ s32 mUnk_1e8;
-    /* 01ec */ s32 mUnk_1ec;
-    /* 01f0 */ u16 mUnk_1f0;
-    /* 01f2 */ u16 mUnk_1f2;
-    /* 01f4 */ u16 mUnk_1f4;
-    /* 01f6 */ u16 mUnk_1f6;
-    /* 01f8 */ struct PokeParam *mUnk_1f8;
-    /* 01fc */ CActor mUnk_1fc;
-    /* 03d0 */ CCapturePokemonSkill mUnk_3d0[4];
+    /* 01e4 */ s32 mState;
+    /* 01e8 */ s32 mFlags;
+    /* 01ec */ s32 mWaitTimer;
+    /* 01f0 */ u16 mSkillIndex;
+    /* 01f2 */ u16 mSkillCount;
+    /* 01f4 */ u16 mStep;
+    /* 01f6 */ u16 mAttackAngle;
+    /* 01f8 */ struct PokeParam *mPokeParam;
+    /* 01fc */ CActor mHitEffect;
+    /* 03d0 */ CCapturePokemonSkill mSkills[4];
     /* 1400 */ u8 pad_1400[0x24];
-    /* 1424 */ s32 mUnk_1424;
+    /* 1424 */ s32 mLeaveTimer;
     /* 1428 */ u8 pad_1428[0x4];
-    /* 142c */ s32 mUnk_142c;
-    /* 1430 */ s32 mUnk_1430;
-    /* 1434 */ CActor mUnk_1434;
-    /* 1608 */ s32 mUnk_1608;
+    /* 142c */ s32 mPower;
+    /* 1430 */ s32 mPowerScale;
+    /* 1434 */ CActor mShadow;
+    /* 1608 */ s32 mShadowScale;
 };
 
-struct Unkov003_020da348 {
-    void func_ov003_020da39c();
-    void func_ov003_020da414();
-    Unkov003_020da348();
-    ~Unkov003_020da348();
-    void func_ov003_020da4c8(s32 a1);
-    s32 func_ov003_020da83c();
-    void func_ov003_020da888(s32 a1);
-    s32 func_ov003_020da8bc();
-    s32 func_ov003_020daa18();
-    s32 func_ov003_020daa50();
-    void func_ov003_020daae4();
-    void func_ov003_020dab1c();
-    void func_ov003_020dab38();
+struct CapturePichuSupportControl {
+    void Init();
+    void Release();
+    CapturePichuSupportControl();
+    ~CapturePichuSupportControl();
+    void Update(s32 a1);
+    s32 Draw();
+    void RequestStart(s32 a1);
+    BOOL ShouldStart();
+    BOOL IsIconTapped();
+    s32 Stop();
+    void Disable();
+    void Resume();
+    void CheckSkillHits();
 
-    /* 0000 */ u8 mUnk_00;
+    /* 0000 */ u8 mState;
     /* 0001 */ u8 pad_01[0x3];
-    /* 0004 */ CCapturePichuSupport mUnk_04;
-    /* 1610 */ CCapturePichuSupportBigIcon mUnk_1610;
-    /* 17fc */ s32 mUnk_17fc;
-    /* 1800 */ s32 mUnk_1800;
-    /* 1804 */ s32 mUnk_1804;
-    /* 1808 */ s32 mUnk_1808;
-    /* 180c */ s32 mUnk_180c;
+    /* 0004 */ CCapturePichuSupport mSupport;
+    /* 1610 */ CCapturePichuSupportBigIcon mBigIcon;
+    /* 17fc */ s32 mFlags;
+    /* 1800 */ s32 mBaseRollRange;
+    /* 1804 */ s32 mRollRange;
+    /* 1808 */ s32 mRollWeight;
+    /* 180c */ s32 mRollTimer;
 };
 
-extern struct Unkov003_020dcb38 data_ov003_0211e538;
+extern struct Unkov003_020dcb38 gPichuSupportSettings;
 
-void func_ov003_020da43c(struct Unkov003_020da348 *a0);
+void LoadPichuSupport(struct CapturePichuSupportControl *control);

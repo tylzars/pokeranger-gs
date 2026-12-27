@@ -1103,7 +1103,7 @@ void CCapturePokemon::func_ov003_020f12e0(s32 a1, s32 a2) {
         v8 = data_ov003_0211e230;
         for (v7 = 0; v7 < 4; v7++) {
             v9 = v8->mUnk_00[v7];
-            if (v9 && v9->mUnk_159 == 1) {
+            if (v9 && v9->mKind == 1) {
                 return;
             }
         }
@@ -1347,7 +1347,7 @@ static inline CCapturePlayer *func_ov003_020f1d14_inline() {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *a = data_ov003_0211e230->mUnk_00[i];
 
-        if (a != NULL && a->mUnk_159 == 1) {
+        if (a != NULL && a->mKind == 1) {
             return a;
         }
     }
@@ -1357,7 +1357,7 @@ static inline CCapturePlayer *func_ov003_020f1d14_inline() {
 void CCapturePokemon::func_ov003_020f1d14() {
     CCaptureContext *v1;
 
-    func_ov003_020f1d14_inline()->func_v14(this);
+    func_ov003_020f1d14_inline()->OnPokemonCaptured(this);
     v1 = data_ov003_0211e224;
     if (v1->func_ov003_020d40cc()) {
         v1->func_ov003_020d3c10(mUnk_1e6);

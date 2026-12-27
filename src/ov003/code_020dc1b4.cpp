@@ -70,35 +70,35 @@ CCapturePichuSupportBigIcon::CCapturePichuSupportBigIcon() {}
 
 CCapturePichuSupportBigIcon::~CCapturePichuSupportBigIcon() {}
 
-void CCapturePichuSupportBigIcon::func_ov003_020dc34c() {
-    mUnk_1d8 = 0;
-    mUnk_1e8 = 0;
-    mUnk_1dc = 0;
+void CCapturePichuSupportBigIcon::ResetIcon() {
+    mFlags = 0;
+    mBounceGravity = 0;
+    mState = 0;
 }
 
-void func_ov003_020dc360(CCapturePichuSupportBigIcon *a0) {}
+void NopCapturePichuSupportBigIcon(CCapturePichuSupportBigIcon *a0) {}
 
-void CCapturePichuSupportBigIcon::func_ov003_020dc364() {
-    SetData(gCaptureActorDataManage.FindData(0x1aae, 0xff, 0x4c), 0);
+void CCapturePichuSupportBigIcon::Load() {
+    SetData(gCaptureActorDataManage.FindData(0x1aae, 0xff, 0x4c), NULL);
     mUsesFixedSortKey = 1;
     mFixedSortKey = 0x1028;
 }
 
-void CCapturePichuSupportBigIcon::Update(s32 a1) {
-    Vec2 b8;
-    Vec2 b0;
-    s32 v1;
+void CCapturePichuSupportBigIcon::Update(s32 frames) {
+    Vec2 dropPos;
+    Vec2 centerPos;
+    s32 scale;
 
-    if (!(mUnk_1d8 & 1)) {
+    if (!(mFlags & 1)) {
         return;
     }
-    mUnk_1d8 &= ~2;
-    switch (mUnk_1dc) {
+    mFlags &= ~2;
+    switch (mState) {
         case 2:
             if (IsMoving() == 0) {
-                func_ov003_020dca10();
+                StartBounce();
                 gSoundManager.StartSeqArc(0x170);
-                mUnk_1dc = 3;
+                mState = 3;
             }
             break;
         case 3:
@@ -106,174 +106,174 @@ void CCapturePichuSupportBigIcon::Update(s32 a1) {
                 SetAnim(2, 0);
             }
             if (!func_ov003_020dc3b0_inline()) {
-                b8.mX = GetPosition()->mX;
-                b8.mY = 0xb0000;
-                mMover.StartMoveByFrames(&b8, 0xa);
-                mUnk_1dc = 0xc;
+                dropPos.mX = GetPosition()->mX;
+                dropPos.mY = 0xb0000;
+                mMover.StartMoveByFrames(&dropPos, 0xa);
+                mState = 0xc;
             }
             break;
         case 0xc:
             if (IsMoving() == 0) {
                 SetAnim(4, 0);
-                mUnk_1e0 = 0;
-                mUnk_1dc = 4;
+                mFrames = 0;
+                mState = 4;
             }
             break;
         case 4:
-            if (func_ov003_020dc96c(GetPosition()) == 1) {
+            if (IsTapped(GetPosition()) == TRUE) {
                 SetAnim(1, 0);
                 mHeightMotion.StartJump(0x8000, 0x14, 0);
                 gSoundManager.StartStreamTwin(0xac, 0x40);
-                mUnk_1d8 |= 2;
-                mUnk_1e0 = 0;
-                mUnk_1dc = 5;
-            } else if (!(data_ov003_0211e224->mUnk_2d & 1) && func_ov003_020dca70() == 1) {
-                func_ov003_020dc8ac();
-                mUnk_1dc = 0xa;
+                mFlags |= 2;
+                mFrames = 0;
+                mState = 5;
+            } else if (!(data_ov003_0211e224->mUnk_2d & 1) && ShouldSink() == TRUE) {
+                StartSink();
+                mState = 0xa;
             }
             break;
         case 0xa:
-            if (IsMoving() == 0 && func_ov003_020dca70() == 0) {
-                func_ov003_020dc808(0xb0000);
-                mUnk_1dc = 0xb;
+            if (IsMoving() == 0 && ShouldSink() == FALSE) {
+                StartRise(0xb0000);
+                mState = 0xb;
             }
             break;
         case 0xb:
             if (IsMoving() == 0) {
                 SetAnim(4, 0);
-                mUnk_1e0 = 0;
-                mUnk_1dc = 4;
+                mFrames = 0;
+                mState = 4;
             }
             break;
         case 5:
             if (!mHeightMotion.func_ov002_020e71a8_inline()) {
                 SetAnim(4, 0);
-                mUnk_1e0 = 0;
-                mUnk_1dc = 6;
+                mFrames = 0;
+                mState = 6;
             }
             break;
         case 6:
-            mUnk_1e0++;
-            if (mUnk_1e0 >= 0xf) {
+            mFrames++;
+            if (mFrames >= 0xf) {
                 SetAnim(8, 0);
-                mUnk_1dc = 7;
+                mState = 7;
             }
             break;
         case 7:
             if (mAnimPlayer.func_ov003_020efebc_inline() == 1) {
-                b0.mX = 0x80000;
-                b0.mY = 0x60000;
-                mMover.StartMoveByFrames(&b0, 0x2d);
+                centerPos.mX = 0x80000;
+                centerPos.mY = 0x60000;
+                mMover.StartMoveByFrames(&centerPos, 0x2d);
                 gSoundManager.StartSeqArc(0x171);
                 mHeightMotion.StartJump(0x40000, 0x2d, 0);
-                mUnk_1e0 = 0;
-                mUnk_1dc = 8;
+                mFrames = 0;
+                mState = 8;
             }
             break;
         case 8:
-            mUnk_1e0++;
-            v1 = 0x1000 - mUnk_1e0 * 0x999 / 0x2d;
-            mDrawImp.mScaleX = v1;
-            mDrawImp.mScaleY = v1;
+            mFrames++;
+            scale = 0x1000 - mFrames * 0x999 / 0x2d;
+            mDrawImp.mScaleX = scale;
+            mDrawImp.mScaleY = scale;
             if (IsMoving() == 0) {
                 SetPositionXY(0xc0000, 0xf0000);
-                mUnk_1d8 &= ~1;
-                mUnk_1dc = 0;
+                mFlags &= ~1;
+                mState = 0;
             }
             break;
         case 9:
             if (IsMoving() == 0) {
-                mUnk_1d8 &= ~1;
-                mUnk_1dc = 0;
+                mFlags &= ~1;
+                mState = 0;
             }
             break;
     }
-    CActor::Update(a1);
-    func_ov003_020dca24();
+    CActor::Update(frames);
+    UpdateBounce();
 }
 
 void CCapturePichuSupportBigIcon::Draw() {
-    if ((mUnk_1d8 & 1) == 0) {
+    if ((mFlags & 1) == 0) {
         return;
     }
     CActor::Draw();
 }
 
-void CCapturePichuSupportBigIcon::func_ov003_020dc808(s32 a1) {
+void CCapturePichuSupportBigIcon::StartRise(s32 targetY) {
     CCapturePichuSupportBigIcon *icon = this;
-    Vec2 sp0;
+    Vec2 targetPos;
 
     icon->SetPositionXY(0xc0000, 0xf0000);
     icon->mDrawImp.mScaleX = 0x1000;
     icon->mDrawImp.mScaleY = 0x1000;
-    sp0.mX = 0xc0000;
-    sp0.mY = a1;
-    icon->StartMoveBySpeed(&sp0, 0x8000);
+    targetPos.mX = 0xc0000;
+    targetPos.mY = targetY;
+    icon->StartMoveBySpeed(&targetPos, 0x8000);
     icon->SetAnim(1, 0);
-    icon->mUnk_1e0 = 0;
+    icon->mFrames = 0;
 }
 
-void CCapturePichuSupportBigIcon::func_ov003_020dc884() {
-    func_ov003_020dc808(0xc0000);
-    mUnk_1d8 = mUnk_1d8 | 1;
-    mUnk_1dc = 2;
+void CCapturePichuSupportBigIcon::StartEnter() {
+    StartRise(0xc0000);
+    mFlags = mFlags | 1;
+    mState = 2;
 }
 
-void CCapturePichuSupportBigIcon::func_ov003_020dc8ac() {
-    Vec2 sp0;
+void CCapturePichuSupportBigIcon::StartSink() {
+    Vec2 targetPos;
 
     SetAnim(1, 0);
-    sp0.mX = GetPosition()->mX;
-    sp0.mY = 0xf0000;
-    StartMoveBySpeed(&sp0, 0x8000);
+    targetPos.mX = GetPosition()->mX;
+    targetPos.mY = 0xf0000;
+    StartMoveBySpeed(&targetPos, 0x8000);
 }
 
-void CCapturePichuSupportBigIcon::func_ov003_020dc90c() {
-    s32 v1;
+void CCapturePichuSupportBigIcon::StartLeave() {
+    s32 state;
 
-    v1 = mUnk_1dc;
-    if (!(v1 == 0 || v1 == 8 || v1 == 9)) {
-        func_ov003_020dc8ac();
-        mUnk_1dc = 9;
+    state = mState;
+    if (!(state == 0 || state == 8 || state == 9)) {
+        StartSink();
+        mState = 9;
     }
 }
 
-void CCapturePichuSupportBigIcon::func_ov003_020dc938() {
-    mUnk_1d8 = mUnk_1d8 | 1;
+void CCapturePichuSupportBigIcon::Reshow() {
+    mFlags = mFlags | 1;
     SetAnim(1, 0);
-    mUnk_1dc = 0xa;
+    mState = 0xa;
 }
 
-static inline BOOL func_ov003_020dc96c_inline(s32 px, s32 py, s32 x, s32 y, s32 w, s32 h) {
+static inline BOOL IsTapped_inline(s32 px, s32 py, s32 x, s32 y, s32 w, s32 h) {
     if (px >= x && px < x + w && py >= y && py < y + h) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 CCapturePichuSupportBigIcon::func_ov003_020dc96c(Vec2 *a1) {
-    s32 v1;
-    CTouchPanel *v2;
-    s32 v3;
-    s32 v5;
-    s32 v7;
-    s32 v8;
+BOOL CCapturePichuSupportBigIcon::IsTapped(Vec2 *center) {
+    s32 isChoosing;
+    CTouchPanel *panel;
+    s32 touchX;
+    s32 touchY;
+    s32 unused7;
+    s32 isInside;
 
-    if (func_ov003_020d0fc4()->mUnk_00[0]->mUnk_272c == 1) {
-        v1 = 1;
+    if (func_ov003_020d0fc4()->mUnk_00[0]->mAssistState == CAPTURE_ASSIST_CHOOSING) {
+        isChoosing = 1;
     } else {
-        v1 = 0;
+        isChoosing = 0;
     }
-    if (v1 == 0) {
-        v2 = gTouchInput.GetTouchPanel();
-        if (v2->mPressed != 0) {
-            v5 = v2->mY << 0xc;
-            v3 = v2->mX << 0xc;
-            v8 = func_ov003_020dc96c_inline(v3, v5, a1->mX - 0x8000, a1->mY - 0x10000, 0x20000, 0x30000);
-            if (v8 == 1) {
-                return 1;
+    if (isChoosing == 0) {
+        panel = gTouchInput.GetTouchPanel();
+        if (panel->mPressed != 0) {
+            touchY = panel->mY << 0xc;
+            touchX = panel->mX << 0xc;
+            isInside = IsTapped_inline(touchX, touchY, center->mX - 0x8000, center->mY - 0x10000, 0x20000, 0x30000);
+            if (isInside == 1) {
+                return TRUE;
             }
         }
     }
-    return 0;
+    return FALSE;
 }

@@ -83,22 +83,22 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
     v3 = v2->mUnk_00[a0->mUnk_04];
     switch (v1) {
         case 3:
-            return v3->mUnk_159 != 0;
+            return v3->mKind != 0;
         case 4:
-            return v3->mUnk_134.mX;
+            return v3->mTouchPos.mX;
         case 5:
-            return v3->mUnk_134.mY;
+            return v3->mTouchPos.mY;
         case 6:
             return v3->func_v2();
         case 7:
-            return v3->mUnk_92;
+            return v3->mComboCount;
         case 0xc:
-            return v3->mUnk_14;
+            return v3->mMaxChargeLevel;
         case 9:
-            if (!v3->func_ov003_020e0978()) {
+            if (!v3->GetActiveAssist()) {
                 return -0xff;
             }
-            v4 = v3->func_ov003_020e0978();
+            v4 = v3->GetActiveAssist();
             if (v4->mUnk_28 == 0) {
                 v5 = &v4->mUnk_f8;
             } else {
@@ -109,10 +109,10 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
             }
             return v5->GetPosition()->mX >> 0xc;
         case 0xa:
-            if (!v3->func_ov003_020e0978()) {
+            if (!v3->GetActiveAssist()) {
                 return -0xff;
             }
-            v4 = v3->func_ov003_020e0978();
+            v4 = v3->GetActiveAssist();
             if (v4->mUnk_28 == 0) {
                 v5 = &v4->mUnk_f8;
             } else {
@@ -124,10 +124,10 @@ s32 func_ov003_020fde3c(UnkS32x3 *a0) {
             return v5->GetPosition()->mY >> 0xc;
         case 0xb:
             v10 = a0->mUnk_08;
-            if (!v3->func_ov003_020e0978()) {
+            if (!v3->GetActiveAssist()) {
                 return -0xff;
             }
-            return v3->func_ov003_020e0978()->func_ov003_020eb7a8(v10);
+            return v3->GetActiveAssist()->func_ov003_020eb7a8(v10);
     }
     return 0;
 }

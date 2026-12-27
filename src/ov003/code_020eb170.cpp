@@ -81,22 +81,22 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 for (s32 v9 = 0; v9 < 8; v9++) {
                     if (((u32) v7 & (1 << v9)) != 0) {
                         if (pos.mUnk_08 <= 0x8000) {
-                            mUnk_4ec->mUnk_33ac->func_ov003_020ec8dc(&pos);
+                            mUnk_4ec->mAssistManage->func_ov003_020ec8dc(&pos);
                         } else {
                             CCaptureActor *v10 = func_ov003_020eb170_inline((s32) v2, v9);
                             if (v10 != 0) {
                                 struct Vec2 b04 = v10->func_1d4_inline();
-                                mUnk_4ec->mUnk_33ac->func_ov003_020ec8dc(&b04);
+                                mUnk_4ec->mAssistManage->func_ov003_020ec8dc(&b04);
                             }
                         }
                     }
                 }
-                if (mUnk_4ec->mUnk_159 == 1) {
+                if (mUnk_4ec->mKind == 1) {
                     struct Unkov003_020eb170 b74;
                     struct Unkov003_020eb170B *v12;
                     u16 v13;
 
-                    b74.mUnk_00 = mUnk_4ec->mUnk_158;
+                    b74.mUnk_00 = mUnk_4ec->mPlayerIndex;
                     b74.mUnk_01 = 0x8d;
                     v12 = &b74.mUnk_04;
                     v13 = mUnk_02;
@@ -106,7 +106,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                     if (data_ov003_0211e224->func_ov003_020d40cc()) {
                         v12->mUnk_04 = mUnk_15;
                     } else {
-                        v12->mUnk_04 = (mUnk_4ec->mUnk_1a & 4) != 0;
+                        v12->mUnk_04 = (mUnk_4ec->mBoostBits & 4) != 0;
                     }
                     v1->func_v2(&b74, 1);
                 }
@@ -127,15 +127,15 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                 }
                 for (s32 v11 = 0; v11 < 8; v11++) {
                     if ((v7 & (1 << v11)) != 0) {
-                        mUnk_4ec->mUnk_33ac->func_ov003_020ec8dc(b24);
+                        mUnk_4ec->mAssistManage->func_ov003_020ec8dc(b24);
                     }
                 }
-                if (mUnk_4ec->mUnk_159 == 1) {
+                if (mUnk_4ec->mKind == 1) {
                     struct Unkov003_020eb170 b18;
                     struct Unkov003_020eb170B *v12;
                     u16 v13;
 
-                    b18.mUnk_00 = mUnk_4ec->mUnk_158;
+                    b18.mUnk_00 = mUnk_4ec->mPlayerIndex;
                     b18.mUnk_01 = 0x8d;
                     v12 = &b18.mUnk_04;
                     v13 = mUnk_02;
@@ -145,7 +145,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb170() {
                     if (data_ov003_0211e224->func_ov003_020d40cc()) {
                         v12->mUnk_04 = mUnk_15;
                     } else {
-                        v12->mUnk_04 = (mUnk_4ec->mUnk_1a & 4) != 0;
+                        v12->mUnk_04 = (mUnk_4ec->mBoostBits & 4) != 0;
                     }
                     v1->func_v2(&b18, 1);
                 }
@@ -197,7 +197,7 @@ s32 Unkov003_020ea56cV::func_ov003_020eb4f4() {
     s32 v24;
     ActorIterator sp8;
 
-    if (mUnk_4ec->mUnk_159 != 1) {
+    if (mUnk_4ec->mKind != 1) {
         return 0;
     }
     v1 = data_ov003_0211e22c;

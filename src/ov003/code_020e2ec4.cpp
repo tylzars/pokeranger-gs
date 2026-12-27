@@ -98,44 +98,44 @@ typedef s32 (*FN)(...);
 
 typedef s32 (*FN)(...);
 
-void CCapturePlayer::func_v14(CCapturePokemon *a1) {
+void CCapturePlayer::OnPokemonCaptured(CCapturePokemon *a1) {
     u32 v1;
     s32 v3;
     s32 v6;
     s32 v7;
     s32 t5;
 
-    func_ov003_020e2f94(a1->mUnk_248->mUnk_34);
+    AddEarnedPoints(a1->mUnk_248->mUnk_34);
     v1 = a1->mUnk_23e;
-    if (mUnk_98.mUnk_4f < v1) {
-        mUnk_98.mUnk_4f = v1;
+    if (mStats.mUnk_4f < v1) {
+        mStats.mUnk_4f = v1;
     }
     v3 = a1->mUnk_24c->mBrowserNumber;
     for (s32 v2 = 0; v2 < 8; v2++) {
-        if (v3 == mUnk_98.mUnk_00[v2].mX) {
-            mUnk_98.mUnk_00[v2].mY++;
+        if (v3 == mStats.mUnk_00[v2].mX) {
+            mStats.mUnk_00[v2].mY++;
             break;
         }
-        if (mUnk_98.mUnk_00[v2].mX == 0) {
-            mUnk_98.mUnk_00[v2].mX = v3;
-            mUnk_98.mUnk_00[v2].mY = 1;
+        if (mStats.mUnk_00[v2].mX == 0) {
+            mStats.mUnk_00[v2].mX = v3;
+            mStats.mUnk_00[v2].mY = 1;
             break;
         }
     }
-    v6 = mUnk_17;
+    v6 = mCaptureRecovery;
     t5 = func_v2();
     v7 = t5 + v6;
     if (v7 > func_v4()) {
         v7 = func_v4();
     }
-    func_ov003_020df8bc(v7 & 0xff);
+    SetGaugeValueAndShow(v7 & 0xff);
 }
 
-void CCapturePlayer::func_ov003_020e2f94(s32 a1) {
-    mUnk_ec += a1;
+void CCapturePlayer::AddEarnedPoints(s32 a1) {
+    mEarnedPoints += a1;
 }
 
-void CCapturePlayer::func_ov003_020e2fa4() {
+void CCapturePlayer::InitResultValues() {
     s32 v2;
     struct LevelRow *v3;
     struct LevelRow *v4;
@@ -149,18 +149,18 @@ void CCapturePlayer::func_ov003_020e2fa4() {
 
     s32 v1 = mUnk_08;
     if (v1 == 0x63) {
-        mUnk_10c = 0x63;
-        mUnk_100 = 0;
-        mUnk_104 = 1;
-        mUnk_108 = 0;
-        mUnk_10a = 0;
-        mUnk_f8 = 0;
-        mUnk_11c = 0x1000;
+        mNewLevel = 0x63;
+        mNewLevelPoints = 0;
+        mNewPointsNeeded = 1;
+        mPowerGain = 0;
+        mGaugeMaxGain = 0;
+        mIsLevelUp = FALSE;
+        mPointsBarRate = 0x1000;
         return;
     }
-    v2 = mUnk_ec + mUnk_04;
+    v2 = mEarnedPoints + mUnk_04;
     v3 = gLevelTable.GetEntry(v1);
-    mUnk_130 = func_v4() - v3->mGaugeMax;
+    mGaugeMaxBonus = func_v4() - v3->mGaugeMax;
     v4 = gLevelTable.GetEntry(v1);
     v5 = v4->mPointsNeeded;
     v6 = 0;
@@ -176,34 +176,34 @@ void CCapturePlayer::func_ov003_020e2fa4() {
         }
         v5 = v4->mPointsNeeded;
     }
-    mUnk_fc = mUnk_ec;
-    mUnk_10c = v1;
-    mUnk_100 = v2;
-    mUnk_104 = v5;
-    mUnk_108 = v4->mUnk_06 - v3->mUnk_06;
-    mUnk_10a = v4->mGaugeMax - v3->mGaugeMax;
-    mUnk_f8 = v6;
-    mUnk_10e = 0;
-    mUnk_110 = 0;
-    mUnk_114 = v3->mPointsNeeded;
-    mUnk_118 = 0;
-    mUnk_11a = 0;
-    mUnk_120 = mUnk_04 * 0x1000;
-    mUnk_124 = 0;
-    v7 = mUnk_120;
-    v8 = mUnk_114 * 0x1000;
-    mUnk_11c = (((s64) v7 * 0x1000) / v8);
-    v9 = mUnk_114 * 0x1000;
-    mUnk_128 = (((s64) v9 << 0xc) / 0x20000);
-    v11 = mUnk_114 - mUnk_04;
-    v12 = mUnk_ec >= v11 ? mUnk_ec - v11 : -1;
-    mUnk_12c = v12;
-    mUnk_04 = mUnk_100;
-    mUnk_f0 = 0;
-    mUnk_f4 = 0;
+    mResultPoints = mEarnedPoints;
+    mNewLevel = v1;
+    mNewLevelPoints = v2;
+    mNewPointsNeeded = v5;
+    mPowerGain = v4->mUnk_06 - v3->mUnk_06;
+    mGaugeMaxGain = v4->mGaugeMax - v3->mGaugeMax;
+    mIsLevelUp = v6;
+    mShownLevelUps = 0;
+    mShownPoints = 0;
+    mShownPointsNeeded = v3->mPointsNeeded;
+    mShownPowerGain = 0;
+    mShownGaugeMaxGain = 0;
+    mBarPointsFx = mUnk_04 * 0x1000;
+    mCountedPointsFx = 0;
+    v7 = mBarPointsFx;
+    v8 = mShownPointsNeeded * 0x1000;
+    mPointsBarRate = (((s64) v7 * 0x1000) / v8);
+    v9 = mShownPointsNeeded * 0x1000;
+    mPointsPerFrameFx = (((s64) v9 << 0xc) / 0x20000);
+    v11 = mShownPointsNeeded - mUnk_04;
+    v12 = mEarnedPoints >= v11 ? mEarnedPoints - v11 : -1;
+    mOverflowPoints = v12;
+    mUnk_04 = mNewLevelPoints;
+    mIsSkipRequested = FALSE;
+    mIsResultDone = FALSE;
 }
 
-void CCapturePlayer::func_ov003_020e3164() {
+void CCapturePlayer::SkipPointCount() {
     struct LevelRow *v1;
     CPlayerGauge *v2;
     s32 v3;
@@ -212,32 +212,32 @@ void CCapturePlayer::func_ov003_020e3164() {
     s32 v6;
 
     gLevelTable.GetEntry(mUnk_08);
-    mUnk_08 = mUnk_10c;
-    mUnk_04 = mUnk_100;
+    mUnk_08 = mNewLevel;
+    mUnk_04 = mNewLevelPoints;
     v1 = gLevelTable.GetEntry(mUnk_08);
-    if (mUnk_f8 != 0) {
-        func_v5((v1->mGaugeMax + mUnk_130) & 0xff);
+    if (mIsLevelUp != FALSE) {
+        func_v5((v1->mGaugeMax + mGaugeMaxBonus) & 0xff);
         v3 = func_v4();
-        v2 = mUnk_44bc;
+        v2 = mGauge;
         v2->mGaugeMax = v3;
         v2->mMaxDigits.SetNumber(v3, TRUE);
-        func_ov003_020df8bc(func_v4());
+        SetGaugeValueAndShow(func_v4());
     }
-    mUnk_10e = (mUnk_f8 != 0) & 0xff;
-    mUnk_110 = mUnk_fc;
-    mUnk_114 = mUnk_104;
-    mUnk_118 = mUnk_108;
-    mUnk_11a = mUnk_10a;
-    v5 = mUnk_100 << 0xc;
-    mUnk_120 = v5;
-    v6 = mUnk_114 << 0xc;
-    mUnk_11c = (((s64) v5 << 0xc) / v6);
+    mShownLevelUps = (mIsLevelUp != FALSE) & 0xff;
+    mShownPoints = mResultPoints;
+    mShownPointsNeeded = mNewPointsNeeded;
+    mShownPowerGain = mPowerGain;
+    mShownGaugeMaxGain = mGaugeMaxGain;
+    v5 = mNewLevelPoints << 0xc;
+    mBarPointsFx = v5;
+    v6 = mShownPointsNeeded << 0xc;
+    mPointsBarRate = (((s64) v5 << 0xc) / v6);
     if (mUnk_08 == 0x63) {
-        mUnk_11c = 0x1000;
+        mPointsBarRate = 0x1000;
     }
 }
 
-s32 CCapturePlayer::func_ov003_020e3298() {
+s32 CCapturePlayer::UpdatePointCount() {
     s32 v1;
     s32 v2;
     struct LevelRow *v3;
@@ -263,62 +263,62 @@ s32 CCapturePlayer::func_ov003_020e3298() {
     if (v1 == 0x63) {
         return 2;
     }
-    if (mUnk_ec == 0) {
+    if (mEarnedPoints == 0) {
         return 2;
     }
     v2 = 0;
     v3 = gLevelTable.GetEntry(v1);
-    if (mUnk_12c >= 0) {
-        mUnk_120 = mUnk_120 + mUnk_128;
-        mUnk_124 = mUnk_124 + mUnk_128;
-        v6 = mUnk_114;
-        v7 = mUnk_120;
+    if (mOverflowPoints >= 0) {
+        mBarPointsFx = mBarPointsFx + mPointsPerFrameFx;
+        mCountedPointsFx = mCountedPointsFx + mPointsPerFrameFx;
+        v6 = mShownPointsNeeded;
+        v7 = mBarPointsFx;
         v8 = v6 * 0x1000;
         if (v7 >= v6 << 0xc) {
-            mUnk_120 = 0;
-            mUnk_124 = 0;
+            mBarPointsFx = 0;
+            mCountedPointsFx = 0;
             v2 = 1;
             v9 = mUnk_08 + 1;
             mUnk_08 = v9;
             v10 = gLevelTable.GetEntry(v9 & 0xff);
-            func_v5((v10->mGaugeMax + mUnk_130) & 0xff);
+            func_v5((v10->mGaugeMax + mGaugeMaxBonus) & 0xff);
             v11 = func_v4();
-            v12 = mUnk_44bc;
+            v12 = mGauge;
             v12->mGaugeMax = v11;
             v12->mMaxDigits.SetNumber(v11, v2);
-            func_ov003_020df8bc(func_v4());
-            mUnk_10e = mUnk_10e + 1;
-            mUnk_114 = v10->mPointsNeeded;
-            mUnk_118 = mUnk_118 + (u16) (v10->mUnk_06 - v3->mUnk_06);
-            mUnk_11a = mUnk_11a + (u16) (v10->mGaugeMax - v3->mGaugeMax);
-            v13 = mUnk_12c;
-            mUnk_ec = v13;
-            v14 = mUnk_114;
+            SetGaugeValueAndShow(func_v4());
+            mShownLevelUps = mShownLevelUps + 1;
+            mShownPointsNeeded = v10->mPointsNeeded;
+            mShownPowerGain = mShownPowerGain + (u16) (v10->mUnk_06 - v3->mUnk_06);
+            mShownGaugeMaxGain = mShownGaugeMaxGain + (u16) (v10->mGaugeMax - v3->mGaugeMax);
+            v13 = mOverflowPoints;
+            mEarnedPoints = v13;
+            v14 = mShownPointsNeeded;
             v15 = v13 > v14 ? v13 - v14 : -1;
-            mUnk_12c = v15;
-            v16 = mUnk_114 << 0xc;
-            mUnk_128 = (((s64) v16 << 0xc) / 0x20000);
-            mUnk_11c = 0x1000;
+            mOverflowPoints = v15;
+            v16 = mShownPointsNeeded << 0xc;
+            mPointsPerFrameFx = (((s64) v16 << 0xc) / 0x20000);
+            mPointsBarRate = 0x1000;
         } else {
-            mUnk_11c = (((s64) v7 << 0xc) / v8);
+            mPointsBarRate = (((s64) v7 << 0xc) / v8);
         }
     } else {
-        mUnk_120 = mUnk_120 + mUnk_128;
-        mUnk_124 = mUnk_124 + mUnk_128;
-        v17 = mUnk_100;
+        mBarPointsFx = mBarPointsFx + mPointsPerFrameFx;
+        mCountedPointsFx = mCountedPointsFx + mPointsPerFrameFx;
+        v17 = mNewLevelPoints;
         v18 = v17 << 0xc;
-        if (mUnk_120 >= v17 << 0xc) {
-            mUnk_120 = v18;
-            mUnk_ec = v2;
+        if (mBarPointsFx >= v17 << 0xc) {
+            mBarPointsFx = v18;
+            mEarnedPoints = v2;
         }
-        v19 = mUnk_120;
-        v20 = mUnk_114 << 0xc;
-        mUnk_11c = (((s64) v19 << 0xc) / v20);
+        v19 = mBarPointsFx;
+        v20 = mShownPointsNeeded << 0xc;
+        mPointsBarRate = (((s64) v19 << 0xc) / v20);
     }
-    if (mUnk_ec == 0) {
-        mUnk_110 = mUnk_fc;
+    if (mEarnedPoints == 0) {
+        mShownPoints = mResultPoints;
     } else {
-        mUnk_110 = mUnk_fc - mUnk_ec + (mUnk_124 >> 0xc);
+        mShownPoints = mResultPoints - mEarnedPoints + (mCountedPointsFx >> 0xc);
     }
     return v2 != 0;
 }

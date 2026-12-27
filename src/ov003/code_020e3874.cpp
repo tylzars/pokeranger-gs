@@ -16,18 +16,18 @@
 #include "ov003/code_020f37b8.h"
 #include "main/code_0201071c.h"
 
-static inline CCapturePlayer *func_ov003_020e3874_inline(struct Unkov003_020e45d8 *a0, s32 a1) {
+static inline CCapturePlayer *ExecCommand_inline(struct Unkov003_020e45d8 *a0, s32 a1) {
     for (s32 i = 0; i < 4; i++) {
         CCapturePlayer *b = a0->mUnk_00[i];
-        if (b != 0 && b->mUnk_159 != 0 && a1 == b->mUnk_158) {
+        if (b != 0 && b->mKind != 0 && a1 == b->mPlayerIndex) {
             return b;
         }
     }
     return 0;
 }
 
-s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
-    if (mUnk_44c8->mUnk_2a == 0 && (a1 == 0x89 || a1 == 0x8a || a1 == 0x8d)) {
+s32 CCapturePlayer::ExecCommand(s32 a1, union Unkov003_020e3874 *a2) {
+    if (mContext->mUnk_2a == 0 && (a1 == 0x89 || a1 == 0x8a || a1 == 0x8d)) {
         return 0;
     }
     switch (a1) {
@@ -36,151 +36,151 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
             s8 b = a2->mUnk_00.mUnk_00;
             s32 c = a2->mUnk_00.mUnk_02;
             s32 d = a2->mUnk_00.mUnk_04;
-            if (mUnk_160 != 0) {
-                func_ov003_020dfa94(mUnk_160);
+            if (mLinkedPlayer != 0) {
+                ClearCaptureLine(mLinkedPlayer);
             }
-            func_ov003_020e22d4();
-            func_ov003_020dfa94(this);
+            StartRisingParticles();
+            ClearCaptureLine(this);
             if (a1 == 0x82) {
                 data_ov003_0211e22c->func_ov003_020f404c(c << 0xc, d << 0xc);
             }
-            func_ov003_020dfb58(b, c << 0xc, d << 0xc);
-            if (mUnk_159 == 1) {
+            ShowDamage(b, c << 0xc, d << 0xc);
+            if (mKind == 1) {
                 s32 e = func_v2() - b;
                 if (e <= 0) {
                     func_v3(0);
-                    func_ov003_020dfc9c();
+                    StartGaugeEmpty();
                 } else {
-                    s32 f = mUnk_44bc->mGaugeRatio;
+                    s32 f = mGauge->mGaugeRatio;
                     func_v3((u8) e);
                     if (b == 0) {
-                        func_ov003_020e2d90(0x163);
+                        StartSeqArcIfOwn(0x163);
                     } else {
                         s32 g = func_v2();
                         s32 h = (g << 0xc) / func_v4();
-                        func_ov003_020e2d90(0x165);
+                        StartSeqArcIfOwn(0x165);
                         if (f > 0x333 && h <= 0x333) {
-                            func_ov003_020e2d90(0x151);
+                            StartSeqArcIfOwn(0x151);
                         } else if (f > 0x666 && h <= 0x666) {
-                            func_ov003_020e2d90(0x150);
+                            StartSeqArcIfOwn(0x150);
                         }
                     }
                 }
-                if (mUnk_159 == 1 && b != 0) {
-                    mUnk_44bc->SetGaugeValue(func_v2(), TRUE);
-                    mUnk_98.mUnk_48 = 1;
-                    mUnk_8c = 0;
-                    if (mUnk_33b0 != 0) {
-                        mUnk_33b0->mUnk_17fc |= 2;
+                if (mKind == 1 && b != 0) {
+                    mGauge->SetGaugeValue(func_v2(), TRUE);
+                    mStats.mUnk_48 = 1;
+                    mIsUndamaged = FALSE;
+                    if (mPichuSupport != 0) {
+                        mPichuSupport->mFlags |= 2;
                     }
                 }
             } else {
-                func_ov003_020e2d90(0x163);
+                StartSeqArcIfOwn(0x163);
             }
             return 1;
         }
         case 0x83:
-            if (mUnk_160 != 0) {
-                func_ov003_020dfa94(mUnk_160);
+            if (mLinkedPlayer != 0) {
+                ClearCaptureLine(mLinkedPlayer);
             }
-            func_ov003_020e22d4();
-            func_ov003_020dfa94(this);
-            func_ov003_020e2d90(0x163);
+            StartRisingParticles();
+            ClearCaptureLine(this);
+            StartSeqArcIfOwn(0x163);
             return 1;
         case 0x84: {
-            CCapturePlayer *b = func_ov003_020e3874_inline(mUnk_44c0, a2->mUnk_00_3[0]);
-            if (mUnk_160 != 0) {
+            CCapturePlayer *b = ExecCommand_inline(mPlayerManage, a2->mUnk_00_3[0]);
+            if (mLinkedPlayer != 0) {
                 return 0;
             }
-            if (!(mUnk_94 & 1) || b == 0 || !(b->mUnk_94 & 1)) {
+            if (!(mLineBits & 1) || b == 0 || !(b->mLineBits & 1)) {
                 return 0;
             }
-            if ((mUnk_94 & 1) && b != 0 && (b->mUnk_94 & 1)) {
+            if ((mLineBits & 1) && b != 0 && (b->mLineBits & 1)) {
                 Vec2 c;
-                mUnk_170.GetFirstPoint(&c);
-                if (b->mUnk_170.func_ov003_020e5e70(&c) == 0) {
-                    if (mUnk_159 == 1) {
-                        func_ov003_020dfa94(this);
-                        func_ov003_020dfa94(b);
+                mStylerLine.GetFirstPoint(&c);
+                if (b->mStylerLine.func_ov003_020e5e70(&c) == 0) {
+                    if (mKind == 1) {
+                        ClearCaptureLine(this);
+                        ClearCaptureLine(b);
                         return 1;
                     }
-                    if (b->mUnk_159 == 1) {
-                        func_ov003_020dfa94(this);
-                        func_ov003_020dfa94(b);
+                    if (b->mKind == 1) {
+                        ClearCaptureLine(this);
+                        ClearCaptureLine(b);
                         return 1;
                     }
                 }
-                mUnk_160 = b;
-                mUnk_170.mUnk_48 = 0;
-                mUnk_170.mUnk_4a = 0;
-                mUnk_170.mUnk_60 = &b->mUnk_170;
-                mUnk_170.mUnk_50 = 0x380000;
-                b->mUnk_160 = this;
-                b->mUnk_170.mUnk_48 = 0;
-                b->mUnk_170.mUnk_4a = 0;
-                b->mUnk_170.mUnk_60 = &mUnk_170;
-                b->mUnk_170.mUnk_50 = 0x380000;
-                mUnk_3590.SetData(mUnk_33b4, 0);
-                mUnk_3590.RestartAnim();
-                mUnk_3590.SetAnim(1, 1);
-                mUnk_3590.mUsesFixedSortKey = 1;
-                mUnk_3590.mFixedSortKey = 0x846;
-                func_ov003_020df904(0);
-                mUnk_33bc.SetAnim(0x10, 0);
-                b->mUnk_3590.SetData(mUnk_33b4, 0);
-                b->mUnk_3590.RestartAnim();
-                b->mUnk_3590.SetAnim(1, 1);
-                b->mUnk_3590.mUsesFixedSortKey = 1;
-                b->mUnk_3590.mFixedSortKey = 0x846;
-                b->func_ov003_020df904(0);
-                b->mUnk_33bc.SetAnim(0x10, 0);
-                func_ov003_020e2d90(0x175);
-                mUnk_3b0c.SetAnim(1, 1);
+                mLinkedPlayer = b;
+                mStylerLine.mUnk_48 = 0;
+                mStylerLine.mUnk_4a = 0;
+                mStylerLine.mUnk_60 = &b->mStylerLine;
+                mStylerLine.mUnk_50 = 0x380000;
+                b->mLinkedPlayer = this;
+                b->mStylerLine.mUnk_48 = 0;
+                b->mStylerLine.mUnk_4a = 0;
+                b->mStylerLine.mUnk_60 = &mStylerLine;
+                b->mStylerLine.mUnk_50 = 0x380000;
+                mChargeEffect.SetData(mChargeEffectData, 0);
+                mChargeEffect.RestartAnim();
+                mChargeEffect.SetAnim(1, 1);
+                mChargeEffect.mUsesFixedSortKey = 1;
+                mChargeEffect.mFixedSortKey = 0x846;
+                SetStylerTipData(0);
+                mStylerTip.SetAnim(0x10, 0);
+                b->mChargeEffect.SetData(mChargeEffectData, 0);
+                b->mChargeEffect.RestartAnim();
+                b->mChargeEffect.SetAnim(1, 1);
+                b->mChargeEffect.mUsesFixedSortKey = 1;
+                b->mChargeEffect.mFixedSortKey = 0x846;
+                b->SetStylerTipData(0);
+                b->mStylerTip.SetAnim(0x10, 0);
+                StartSeqArcIfOwn(0x175);
+                mLinkEffect.SetAnim(1, 1);
             }
             return 1;
         }
         case 0x85: {
             s32 b = a2->mUnk_00_3[0];
-            if (mUnk_273c.mUnk_c58 > b) {
-                mUnk_273c.func_ov003_020e9580(b);
+            if (mPokeAssist.mUnk_c58 > b) {
+                mPokeAssist.func_ov003_020e9580(b);
             } else {
-                mUnk_273c.func_ov003_020e96cc();
+                mPokeAssist.func_ov003_020e96cc();
             }
             return 1;
         }
         case 0x86: {
             s32 b[2];
-            mUnk_1f = a2->mUnk_00_2[0];
+            mPartyIndex = a2->mUnk_00_2[0];
             b[0] = a2->mUnk_00_2[1] << 0xc;
             b[1] = a2->mUnk_00_2[2] << 0xc;
             s32 c = a2->mUnk_00_2[3];
-            mUnk_33ac->func_ov003_020ec630(mUnk_1f);
-            mUnk_33ac->func_ov003_020ec748((struct Unkov003_020eb7c4 *) b, c);
-            if (mUnk_44c8->func_ov003_020d40cc() != 0) {
-                func_ov003_020e0990();
-                if (mUnk_98.mUnk_51 == 1) {
-                    mUnk_98.mUnk_51 = 2;
+            mAssistManage->func_ov003_020ec630(mPartyIndex);
+            mAssistManage->func_ov003_020ec748((struct Unkov003_020eb7c4 *) b, c);
+            if (mContext->func_ov003_020d40cc() != 0) {
+                CheckEffectiveAssist();
+                if (mStats.mUnk_51 == 1) {
+                    mStats.mUnk_51 = 2;
                 }
             }
-            func_ov003_020e2d90(0x124);
+            StartSeqArcIfOwn(0x124);
             return 1;
         }
         case 0x89:
-            func_ov003_020e3fb4(a2);
+            ExecCircleCommand(a2);
             break;
         case 0x8a:
-            if (mUnk_44c8->func_ov003_020d40cc() == 0) {
+            if (mContext->func_ov003_020d40cc() == 0) {
                 CCapturePokemonManage *b = data_ov003_0211e22c;
                 if (b->func_ov003_020f3b38() == 0) {
                     return 0;
                 }
-                mUnk_44c0->func_ov003_020e4cf4(a2->mUnk_00_3[3]);
+                mPlayerManage->func_ov003_020e4cf4(a2->mUnk_00_3[3]);
                 if (a2->mUnk_00_3[2] == 0) {
-                    func_ov003_020e2d90(0x148);
-                    mUnk_44c0->mUnk_18 = 0;
+                    StartSeqArcIfOwn(0x148);
+                    mPlayerManage->mUnk_18 = 0;
                     return 0;
                 }
-                func_ov003_020e2d90(0x148);
+                StartSeqArcIfOwn(0x148);
                 if (func_ov003_020d1634() == 0) {
                     return 0;
                 }
@@ -191,19 +191,19 @@ s32 CCapturePlayer::func_ov003_020e3874(s32 a1, union Unkov003_020e3874 *a2) {
                 while ((e = c.Next()) != 0) {
                     s32 f = e->mUnk_08 & 0xff;
                     if (a2->mUnk_00_3[2] & (1 << f)) {
-                        d->func_ov003_020d14b4(f, mUnk_44c0->mUnk_20->mUnk_08);
+                        d->func_ov003_020d14b4(f, mPlayerManage->mUnk_20->mUnk_08);
                     }
                 }
             }
             break;
         case 0x8c:
-            func_ov003_020e49e8(mUnk_44c0->mUnk_00, a2->mUnk_00_2[0], 0, a2->mUnk_00_2[1]);
+            func_ov003_020e49e8(mPlayerManage->mUnk_00, a2->mUnk_00_2[0], 0, a2->mUnk_00_2[1]);
             return 1;
         case 0x8d:
-            func_ov003_020e413c((Unkov003_020eb170B *) a2);
+            ExecAssistCommand((Unkov003_020eb170B *) a2);
             break;
         case 0x8e:
-            func_ov003_020e433c((Unkov003_020e433c *) a2);
+            ExecPichuSupportCommand((Unkov003_020e433c *) a2);
             break;
     }
     return 0;

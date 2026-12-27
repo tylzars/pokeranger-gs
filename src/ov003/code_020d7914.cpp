@@ -102,7 +102,7 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
                 index = 0;
                 for (;;) {
                     player = data_ov003_0211e230->mUnk_00[index];
-                    if (!(!player || player->mUnk_159 != 1)) {
+                    if (!(!player || player->mKind != 1)) {
                         break;
                     }
                     index++;
@@ -113,7 +113,7 @@ s32 CCaptureUpperResultScreen::LoadScreen() {
                     break;
                 }
                 mPlayer = player;
-                mLevelUp = (struct Unkov003_020d8ee0Y *) &mPlayer->mUnk_f0;
+                mLevelUp = (struct Unkov003_020d8ee0Y *) &mPlayer->mIsSkipRequested;
                 InitValues();
                 mMenuManager.Init(1, data_ov003_0211e224->func_ov003_020d4088());
                 mMenuManager.StartLoadMenu(1, 0x1374, 0x2000, 0x2000, 7, 0, 0);
@@ -172,8 +172,8 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
             }
             break;
         case CAPTURE_RESULT_STATE_BONUS:
-            if (player->mUnk_f0 != 0) {
-                player->mUnk_f0 = 0;
+            if (player->mIsSkipRequested != FALSE) {
+                player->mIsSkipRequested = FALSE;
                 if (mStep < 2) {
                     SkipBonusRows();
                 }
@@ -181,8 +181,8 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
             UpdateBonusPhase();
             break;
         case CAPTURE_RESULT_STATE_LEVEL_UP:
-            if (player->mUnk_f0 != 0) {
-                player->mUnk_f0 = 0;
+            if (player->mIsSkipRequested != FALSE) {
+                player->mIsSkipRequested = FALSE;
                 if (mStep < 2) {
                     SkipLevelUp(0);
                 }
@@ -190,7 +190,7 @@ s32 CCaptureUpperResultScreen::UpdateScreen() {
             UpdateLevelUp();
             break;
         case CAPTURE_RESULT_STATE_END:
-            player->mUnk_f4 = 1;
+            player->mIsResultDone = TRUE;
             mState = CAPTURE_RESULT_STATE_WAIT_CLOSE;
             break;
         case CAPTURE_RESULT_STATE_WAIT_CLOSE:
@@ -630,7 +630,7 @@ void CCaptureUpperResultScreen::UpdateLevelUp() {
                 RefreshLevelDisplay();
                 return;
             }
-            levelResult = mPlayer->func_ov003_020e3298();
+            levelResult = mPlayer->UpdatePointCount();
             RefreshLevelValues();
             RefreshLevelDisplay();
             if (levelResult == 0) {
@@ -867,7 +867,7 @@ void CCaptureUpperResultScreen::SkipLevelUp(s32 isSilent) {
     mMenuManager.SetButtonsAndExtObjsVisible(0, TRUE);
     player = mPlayer;
     oldLevel = player->mUnk_08;
-    player->func_ov003_020e3164();
+    player->SkipPointCount();
     hasRisen = mPlayer->mUnk_08 > oldLevel;
     PrintPanelLabels();
     mMenuManager.SetButtonVisible(0, 4, FALSE);
